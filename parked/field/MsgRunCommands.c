@@ -278,7 +278,7 @@ void PartyPickClose(MsgShopArgs *args);
 void SndSetBankVolume(u8 a, u8 b, u8 c);
 void SndSetLoop(u8 a, s32 b);
 void TextClear(s32 arg);
-void TextUpload(s32 arg);
+void TextUploadBoth(s32 arg);
 void TextFill(s32 a, s32 b, s32 c);
 void MenuFreeTextures(s32 arg);
 void MenuSetupStatusLabels(void);
@@ -948,11 +948,11 @@ void MsgRunCommands(void) {
             b[0] = *(gMsgCursor++);
             TextClear(0);
             if (b[0] != 0x80) {
-                TextUpload(0);
-                TextUpload(1);
+                TextUploadBoth(0);
+                TextUploadBoth(1);
                 if (!EvtScnrFlagGet(0x8DF)) {
-                    TextUpload(2);
-                    TextUpload(3);
+                    TextUploadBoth(2);
+                    TextUploadBoth(3);
                 }
             }
             if (b[0] == 1) {

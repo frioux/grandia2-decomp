@@ -12,24 +12,24 @@ extern s32 mcStatusInsertedPort; /* the port whose card has just gone in, or -1 
 extern s32 mcStatusPollWait; /* frames to the next look at a port */
 extern s32 mcStatusBusyFrames; /* frames the running command has taken */
 
-void func_002544A8(void) {
+void mcStub1B0(void) {
 }
 
 void mcSetCompleteCallback(McCallback callback) {
     mcCompleteCallback = callback;
 }
 
-void func_002544C0(void) {
+void mcStub1B8(void) {
 }
 
-void func_002544C8(void) {
+void mcStub1BC(void) {
 }
 
 void mcSetProgressCallback(McCallback callback) {
     mcProgressCallback = callback;
 }
 
-void func_002544E0(void) {
+void mcStub1C4(void) {
 }
 
 /* Once a frame: the save's next step, or what the last command did. */
@@ -275,7 +275,7 @@ s32 mcUnmount(void) {
     return 0;
 }
 
-void func_00254C18(void) {
+void mcStub1D0(void) {
 }
 
 s32 mcNotifyComplete(s32 drive, s32 what, s32 result, s32 size) {

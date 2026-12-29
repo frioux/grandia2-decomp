@@ -40,7 +40,7 @@ typedef struct {
 } MemberSlot;
 
 extern NJS_TEXANIM D_00242870;
-extern NJS_TEXANIM gMenuDigitAnim[];
+extern NJS_TEXANIM gMenuNumberAnim[];
 extern NJS_TEXLIST msgFaceTexList;
 extern NJS_TEXLIST gMenuTexList;
 extern MemberSlot *gShopCards;
@@ -90,7 +90,7 @@ void ShopDrawMemberCards(void) {
         DrawSprite2D(&sprite, 0, -16.0f, 0x22);
         if (gShopScreen & 0xFF) {
             sprite.tlist = &gMenuTexList;
-            sprite.tanim = gMenuDigitAnim;
+            sprite.tanim = gMenuNumberAnim;
             if ((gShopScreen & 0xF00) == 0x100) {
                 cat = gShopCursor.category; sel = gShopCursor.selected;
             } else {

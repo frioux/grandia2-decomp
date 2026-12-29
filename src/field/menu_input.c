@@ -91,7 +91,7 @@ s32 MemberEquip(SaveMember *member, s8 slot, s16 item, s32 flag);
 void MenuDrawMemberSets(s32 id, s32 line, s32 kind);
 void MenuDrawSetSkillColumn(s32 item, s32 group, s32 first);
 s32 SkillBookLevelUp(s16 id, s16 line);
-s32 SkillBookLearnMagic(s16 id, s16 line);
+s32 SetSkillBookLevelUp(s16 id, s16 line);
 s32 MemberSkillLevelUp(s16 id, s16 line);
 void MenuDrawItemHelp(s32 item, s32 page);
 void MenuDrawSetSkillName(s32 id, s32 index);
@@ -1134,7 +1134,7 @@ void MenuUpgradePageInput(void) {
         break;
     case 0x4110:
         if (gFieldPad->pressed & PAD_A) {
-            if (SkillBookLearnMagic(gOwnedSetSkillIds[set], setPart) == 1) {
+            if (SetSkillBookLevelUp(gOwnedSetSkillIds[set], setPart) == 1) {
                 MsgPlaySound(0xD);
                 MenuDrawSetSkillColumn(gOwnedSetSkillIds[set], 0, 4);
             } else {

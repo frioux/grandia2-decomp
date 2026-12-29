@@ -12,7 +12,7 @@ extern u8 njBlendDstMode;
 extern s32 njTexFilterMode;
 extern s32 njTexClamp;
 extern s32 njTexFlip;
-extern s32 D_002E8470;
+extern s32 njSystemAttr18;
 extern u8 njTexShadingMode;
 extern u8 njMipmapAdjustValue;
 extern u8 njSuperSample;
@@ -147,7 +147,7 @@ void njGetSystemAttr(void *attr) {
     *(u8 *)((u8 *)(attr) + 0x15) = (u8) njSuperSample;
     *(u8 *)((u8 *)(attr) + 0x16) = (u8) njBlendSrcMode;
     *(u8 *)((u8 *)(attr) + 0x17) = (u8) njBlendDstMode;
-    *(u8 *)((u8 *)(attr) + 0x18) = (u8) D_002E8470;
+    *(u8 *)((u8 *)(attr) + 0x18) = (u8) njSystemAttr18;
     *(u8 *)((u8 *)(attr) + 0x19) = (u8) njTexShadingMode;
 }
 
@@ -186,7 +186,7 @@ void njHermiteSpline(void) {
 }
 
 void func_002594B0(s32 value) {
-    D_002E8470 = value;
+    njSystemAttr18 = value;
 }
 
 void njInit3D(s32 buffer, s32 size) {

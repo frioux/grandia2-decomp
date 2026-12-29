@@ -61,7 +61,7 @@ typedef struct  {
     s32 suffix;
 } Number;
 extern NJS_TEXANIM gShopTextAnim[];
-extern NJS_TEXANIM gMenuDigitAnim[];
+extern NJS_TEXANIM gMenuNumberAnim[];
 extern NJS_TEXLIST gMenuTexList;
 extern NJS_TEXLIST gMenuTextTexList;
 extern MovingWindow *gMovingWindows;
@@ -107,7 +107,7 @@ void ShopDrawBuyEquipPage(void) {
     ShopDrawConfirm(multiple);
     MenuDrawTextCell(gShopTextAnim, 11, window[4].window.x + 24.0f, window[4].window.y + 120.0f);
     MenuDrawTextCell(gShopTextAnim, 13, window[4].window.x + 384.0f, window[4].window.y + 120.0f);
-    MenuDrawCell(gMenuDigitAnim, 32, window[4].window.x + 408.0f, window[4].window.y + 120.0f);
+    MenuDrawCell(gMenuNumberAnim, 32, window[4].window.x + 408.0f, window[4].window.y + 120.0f);
     gShopTextAnim[6].texid = 15;
     for (i = 0; i < 4; i++) {
         sprite.p.x = window[4].window.x;
@@ -136,7 +136,7 @@ void ShopDrawBuyEquipPage(void) {
                 s64 lower = 2; /* matching quirk: 64 bits wide */
 
                 sprite.tlist = &gMenuTexList;
-                sprite.tanim = gMenuDigitAnim;
+                sprite.tanim = gMenuNumberAnim;
                 sprite.p.x = (window[4].window.x + 120.0f) + ((next - 1) * 120);
                 sprite.p.y = (window[4].window.y + (k * 24)) + 4.0f;
                 switch (k) {

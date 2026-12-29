@@ -20,14 +20,14 @@ double rint(double) __attribute__((const));
 s32 finitef(f32) __attribute__((const));
 s32 isnanf(f32) __attribute__((const));
 f32 dptofp(double);
-extern const s32 _LIB_VERSION;
+extern const s32 __fdlib_version;
 extern const double __infinity;
 f32 powf(f32 x, f32 y) {
     f32 z;
     struct exception exc;
 
     z = __ieee754_powf(x, y);
-    if (_LIB_VERSION == -1 || isnanf(y)) return z;
+    if (__fdlib_version == -1 || isnanf(y)) return z;
     if (isnanf(x)) {
         if (y == 0.0f) {
             exc.type = 1;
@@ -36,7 +36,7 @@ f32 powf(f32 x, f32 y) {
             exc.arg1 = (double)x;
             exc.arg2 = (double)y;
             exc.retval = x;
-            if (_LIB_VERSION == -1 || _LIB_VERSION == 2) exc.retval = 1.0;
+            if (__fdlib_version == -1 || __fdlib_version == 2) exc.retval = 1.0;
             else if (!matherr(&exc)) {
                 *__errno() = 33;
             }
@@ -54,7 +54,7 @@ f32 powf(f32 x, f32 y) {
             exc.arg1 = (double)x;
             exc.arg2 = (double)y;
             exc.retval = 0.0;
-            if (_LIB_VERSION != 0) exc.retval = 1.0;
+            if (__fdlib_version != 0) exc.retval = 1.0;
             else if (!matherr(&exc)) {
                 *__errno() = 33;
             }
@@ -68,11 +68,11 @@ f32 powf(f32 x, f32 y) {
             exc.err = 0;
             exc.arg1 = (double)x;
             exc.arg2 = (double)y;
-            if (_LIB_VERSION == 0)
+            if (__fdlib_version == 0)
                 exc.retval = 0.0;
             else
                 exc.retval = -__infinity;
-            if (_LIB_VERSION == 2)
+            if (__fdlib_version == 2)
                 *__errno() = 33;
             else if (!matherr(&exc)) {
                 *__errno() = 33;
@@ -91,11 +91,11 @@ f32 powf(f32 x, f32 y) {
                 exc.err = 0;
                 exc.arg1 = (double)x;
                 exc.arg2 = (double)y;
-                if (_LIB_VERSION == 0)
+                if (__fdlib_version == 0)
                     exc.retval = 0.0;
                 else
                     exc.retval = 0.0 / 0.0;
-                if (_LIB_VERSION == 2)
+                if (__fdlib_version == 2)
                     *__errno() = 33;
                 else if (!matherr(&exc)) {
                     *__errno() = 33;
@@ -109,7 +109,7 @@ f32 powf(f32 x, f32 y) {
                 exc.err = 0;
                 exc.arg1 = (double)x;
                 exc.arg2 = (double)y;
-                if (_LIB_VERSION == 0) {
+                if (__fdlib_version == 0) {
                     exc.retval = 3.40282347e+38F;
                     y *= 0.5;
                     if (x < 0.0 && rint(y) != y) exc.retval = -3.40282347e+38F;
@@ -118,7 +118,7 @@ f32 powf(f32 x, f32 y) {
                     y *= 0.5;
                     if (x < 0.0 && rint(y) != y) exc.retval = -__infinity;
                 }
-                if (_LIB_VERSION == 2)
+                if (__fdlib_version == 2)
                     *__errno() = 34;
                 else if (!matherr(&exc)) {
                     *__errno() = 34;
@@ -136,7 +136,7 @@ f32 powf(f32 x, f32 y) {
         exc.arg1 = (double)x;
         exc.arg2 = (double)y;
         exc.retval = 0.0;
-        if (_LIB_VERSION == 2)
+        if (__fdlib_version == 2)
             *__errno() = 34;
         else if (!matherr(&exc)) {
             *__errno() = 34;

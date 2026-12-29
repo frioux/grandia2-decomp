@@ -21,9 +21,9 @@ typedef struct {
 extern u16 gMovieKeepDisplay;
 extern s32 gMovieResult;
 extern s32 gMovieShowInfo;
-extern s32 D_0010CBA0[];
-extern s32 D_0010CBB8[];
-extern s32 *D_0010BC84; /* a block of hardware registers */
+extern s32 gMovieSavedRegisters[];
+extern s32 gMovieClearedRegisters[];
+extern s32 *gMovieRegisters; /* a block of hardware registers */
 extern u8 gMovieTexInfo[];
 extern u8 gMovieTexMemList[];
 extern u8 gMovieTexNames[];
@@ -117,13 +117,13 @@ s32 MovieMain(s32 argument) {
     }
     if (gMovieTable.movies[gMovieIndex].monoFormat == 0) {
         for (i = 0; i < 6; i++) {
-            D_0010CBA0[i] = D_0010BC84[i];
+            gMovieSavedRegisters[i] = gMovieRegisters[i];
         }
         for (i = 0; i < 6; i++) {
-            D_0010BC84[i] = 0;
+            gMovieRegisters[i] = 0;
         }
         for (i = 0; i < 6; i++) {
-            D_0010CBB8[i] = D_0010BC84[i];
+            gMovieClearedRegisters[i] = gMovieRegisters[i];
         }
     }
     for (;;) {
@@ -144,12 +144,12 @@ s32 MovieMain(s32 argument) {
         vmsLcdUpdateBoot();
         njWaitVSync();
     }
-    ((volatile s32 *) D_0010BC84)[0] = 0xF1F;
-    ((volatile s32 *) D_0010BC84)[5] = 0xF0F;
-    ((volatile s32 *) D_0010BC84)[4] = 0xF1F;
-    ((volatile s32 *) D_0010BC84)[1] = 0xF0F;
-    ((volatile s32 *) D_0010BC84)[2] = 0xF1F;
-    ((volatile s32 *) D_0010BC84)[3] = 0xF0F;
+    ((volatile s32 *) gMovieRegisters)[0] = 0xF1F;
+    ((volatile s32 *) gMovieRegisters)[5] = 0xF0F;
+    ((volatile s32 *) gMovieRegisters)[4] = 0xF1F;
+    ((volatile s32 *) gMovieRegisters)[1] = 0xF0F;
+    ((volatile s32 *) gMovieRegisters)[2] = 0xF1F;
+    ((volatile s32 *) gMovieRegisters)[3] = 0xF0F;
     /* matching quirk: this slot read through an s32 */
     movDestroy();
     if (gMovieTable.movies[gMovieIndex].id == gStaffRollMovie) {

@@ -19,7 +19,7 @@ extern s32 *gMenuEntryLists; /* 256 to a kind of equipment */
 extern ItemRecord *gItemTable;
 extern u16 gMenuPage;
 extern NJS_TEXANIM gMenuEquipTextAnim[];
-extern NJS_TEXANIM gMenuDigitAnim[];
+extern NJS_TEXANIM gMenuNumberAnim[];
 extern NJS_TEXLIST gMenuTexList;
 extern NJS_TEXLIST gMenuTextTexList;
 extern void MenuDrawHelpWindow(void);
@@ -108,7 +108,7 @@ void MenuEquipDrawWindows(void) {
                 MenuDrawTextCell(gMenuEquipTextAnim, 2, screen[1].window.x + 120.0f, screen[1].window.y + (i * 0x18));
                 sprite.p.x = screen[1].window.x + 120.0f;
                 sprite.tlist = &gMenuTexList;
-                sprite.tanim = gMenuDigitAnim;
+                sprite.tanim = gMenuNumberAnim;
                 sprite.p.y = screen[1].window.y + (i * 0x18);
                 sprite.p.x += 60.0f;
                 gMenuEquipTextAnim[2].texid++;
@@ -338,7 +338,7 @@ void MenuEquipDrawPage(void) {
             DrawSprite2D(&sprite, 5, -16.0f, 0x22);
             sprite.p.x = (screen[4].window.x + 168.0f) + 12.0f;
             sprite.tlist = &gMenuTexList;
-            sprite.tanim = gMenuDigitAnim;
+            sprite.tanim = gMenuNumberAnim;
             sprite.p.y = screen[4].window.y;
             MenuDrawNumber(entry + 1, &sprite, -16.0f, 1, 3);
             DrawSprite2D(&sprite, 12, -16.0f, 0x22);

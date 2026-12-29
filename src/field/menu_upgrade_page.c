@@ -62,7 +62,7 @@ extern s32 gMenuListedItemCount;
 extern s32 gOwnedSetSkillIds[];
 extern Mark gMenuSetSkillMarks[][8];
 extern s32 gOwnedSetSkillCount;
-extern NJS_TEXANIM gMenuDigitAnim[];
+extern NJS_TEXANIM gMenuNumberAnim[];
 extern NJS_TEXANIM gMenuMemberMarkAnim[];
 extern NJS_TEXANIM gMenuArrowAnim[];
 extern s32 EvtScnrFlagGet(s32 flag);
@@ -288,7 +288,7 @@ void MenuUpgradeDrawPage(void) {
         MenuDrawItemLine(gOwnedSetSkillIds[entry], 2, screen[2].window.x + 24.0f, screen[2].window.y);
         MenuDrawTextCell(gMenuUpgradeTextAnim, 9, screen[2].window.x + 24.0f, screen[2].window.y + 24.0f);
         sprite.tlist = &gMenuTexList;
-        sprite.tanim = gMenuDigitAnim;
+        sprite.tanim = gMenuNumberAnim;
         sprite.p.x = screen[2].window.x + 168.0f;
         sprite.p.y = screen[2].window.y + 24.0f;
         MenuDrawNumber(SetSkillBookLevelTotal(gOwnedSetSkillIds[entry]), &sprite, -16.0f, 1, 2);
@@ -355,7 +355,7 @@ void MenuUpgradeDrawPage(void) {
         MenuDrawItemIconName(gMenuListedItemIds[egg], 2, screen[2].window.x + 24.0f, screen[2].window.y);
         MenuDrawTextCell(gMenuUpgradeTextAnim, 9, screen[2].window.x + 24.0f, screen[2].window.y + 24.0f);
         sprite.tlist = &gMenuTexList;
-        sprite.tanim = gMenuDigitAnim;
+        sprite.tanim = gMenuNumberAnim;
         sprite.p.x = screen[2].window.x + 168.0f;
         sprite.p.y = screen[2].window.y + 24.0f;
         MenuDrawNumber(SkillBookLevelTotal(gMenuListedItemIds[egg]), &sprite, -16.0f, 1, 2);

@@ -44,16 +44,16 @@ s32 mcSaveWriteFile(const char *name, const void *data, s32 size);
 s32 mcSaveLoadIcon(const char *name, void **buffer, s32 *size);
 s32 mcSaveGetCardInfo(s32 port);
 
-void func_00253520(void) {
+void mcStub19C(void) {
 }
 
-void func_00253528(void) {
+void mcStub1A0(void) {
 }
 
-void func_00253530(void) {
+void mcStub1A4(void) {
 }
 
-void func_00253538(void) {
+void mcStub280(void) {
 }
 
 /* Start saving: fill in the work area and the icon description. */

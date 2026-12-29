@@ -23,7 +23,7 @@ extern NJS_TEXLIST gMenuTexList;
 /* matching quirk: gcse's tables hash symbols by name, so the label changes the registers */
 extern NJS_TEXLIST gMenuTextTexList __asm__("gMenuTextTexList");
 extern NJS_TEXANIM gShopTextAnim[];
-extern NJS_TEXANIM gMenuDigitAnim[];
+extern NJS_TEXANIM gMenuNumberAnim[];
 extern void FadeGet(f32 *a, f32 *b);
 extern void MenuMovingWindowDraw(MovingWindow *window, s32 style);
 extern void MenuMovingWindowDrawDivider(MovingWindow *window, s32 style);
@@ -112,7 +112,7 @@ void ShopDrawTotals(void) {
         DrawSprite2D(&sprite, 2, -16.0f, 0x22);
         sprite.p.x += 108.0f;
         sprite.tlist = &gMenuTexList;
-        sprite.tanim = gMenuDigitAnim;
+        sprite.tanim = gMenuNumberAnim;
         MenuDrawNumber(save->gold, &sprite, -16.0f, 1, 7);
         DrawSprite2D(&sprite, 24, -16.0f, 0x22);
     }
@@ -240,7 +240,7 @@ void ShopDrawPriceLine(void) {
     sprite.p.y = y;
     DrawSprite2D(&sprite, 10, -16.0f, 0x22);
     sprite.tlist = &gMenuTexList;
-    sprite.tanim = gMenuDigitAnim;
+    sprite.tanim = gMenuNumberAnim;
     sprite.p.x = x + 384.0f + 12.0f;
     MenuDrawNumber(price, &sprite, -16.0f, 1, 7);
     DrawSprite2D(&sprite, 24, -16.0f, 0x22);
@@ -303,7 +303,7 @@ void ShopDrawItemRow(NJS_POINT2 pos, u16 category, s16 index, s16 row) {
     number.digits = 7;
     MenuDrawNumberEx(&sprite, &number);
     sprite.tlist = &gMenuTexList;
-    sprite.tanim = gMenuDigitAnim;
+    sprite.tanim = gMenuNumberAnim;
     DrawSprite2D(&sprite, 24, -16.0f, 0x22);
     sprite.p.x += 48.0f;
     number.value = *count;
@@ -452,7 +452,7 @@ void ShopDrawBuyEquipPage(void) {
     ShopDrawConfirm(multiple);
     MenuDrawTextCell(gShopTextAnim, 11, window[4].window.x + 24.0f, window[4].window.y + 120.0f);
     MenuDrawTextCell(gShopTextAnim, 13, window[4].window.x + 384.0f, window[4].window.y + 120.0f);
-    MenuDrawCell(gMenuDigitAnim, 32, window[4].window.x + 408.0f, window[4].window.y + 120.0f);
+    MenuDrawCell(gMenuNumberAnim, 32, window[4].window.x + 408.0f, window[4].window.y + 120.0f);
     gShopTextAnim[6].texid = 15;
     for (i = 0; i < 4; i++) {
         sprite.p.x = window[4].window.x;
@@ -481,7 +481,7 @@ void ShopDrawBuyEquipPage(void) {
                 s64 lower = 2; /* matching quirk: 64 bits wide */
 
                 sprite.tlist = &gMenuTexList;
-                sprite.tanim = gMenuDigitAnim;
+                sprite.tanim = gMenuNumberAnim;
                 sprite.p.x = (window[4].window.x + 120.0f) + ((next - 1) * 120);
                 sprite.p.y = (window[4].window.y + (k * 24)) + 4.0f;
                 switch (k) {

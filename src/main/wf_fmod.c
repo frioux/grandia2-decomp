@@ -16,24 +16,24 @@ struct exception {
 };
 s32 isnanf(f32) __attribute__((const));
 f32 dptofp(double);
-extern s32 _LIB_VERSION;
+extern s32 __fdlib_version;
 f32 fmodf(f32 x, f32 y) {
     f32 z;
     struct exception exc;
 
     z = __ieee754_fmodf(x, y);
-    if (_LIB_VERSION == -1 || isnanf(y) || isnanf(x)) return z;
+    if (__fdlib_version == -1 || isnanf(y) || isnanf(x)) return z;
     if (y == 0.0f) {
         exc.type = 1;
         exc.name = STR_003FECE8;
         exc.err = 0;
         exc.arg1 = (double)x;
         exc.arg2 = (double)y;
-        if (_LIB_VERSION == 0)
+        if (__fdlib_version == 0)
             exc.retval = x;
         else
             exc.retval = 0.0 / 0.0;
-        if (_LIB_VERSION == 2)
+        if (__fdlib_version == 2)
             *__errno() = 33;
         else if (!matherr(&exc)) {
             *__errno() = 33;

@@ -22,7 +22,7 @@ extern MovingWindow *gMovingWindows;
 extern u16 gMenuPage;
 extern s32 gOwnedSetSkillIds[];
 extern NJS_TEXANIM gMenuSetSkillTextAnim[];
-extern NJS_TEXANIM gMenuDigitAnim[];
+extern NJS_TEXANIM gMenuNumberAnim[];
 extern NJS_TEXLIST gMenuTexList;
 extern NJS_TEXLIST gMenuTextTexList;
 extern void MenuDrawHelpWindow(void);
@@ -112,7 +112,7 @@ void MenuSetSkillDrawWindows(void) {
             place.mode = 0;
             MenuDrawMemberFace(&place, state, who, m->level);
             sprite.tlist = &gMenuTexList;
-            sprite.tanim = gMenuDigitAnim;
+            sprite.tanim = gMenuNumberAnim;
             if (gMenuPage == 0x5200) {
             memcpy(&buf[0], m, sizeof(SaveMember));
             (*(s32 (**)(void *, void *, s32))memcpySlot)(&buf[1], m, sizeof(SaveMember));
@@ -354,7 +354,7 @@ void MenuSetSkillDrawPage(void) {
             MenuDrawHighlightBar(0x108, 0x28, screen[2].window.x, (screen[2].window.y + 48.0f) + (slot * 40.0f));
         } else {
             sprite.tlist = &gMenuTexList;
-            sprite.tanim = gMenuDigitAnim;
+            sprite.tanim = gMenuNumberAnim;
             sprite.p.x = screen[2].window.x + 216.0f;
             sprite.p.y = screen[2].window.y;
             MenuDrawNumber(entry + 1, &sprite, -16.0f, 1, 2);

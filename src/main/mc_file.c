@@ -7,7 +7,7 @@
 extern s32 mcInitialized;
 extern s32 mcGetDiskInfoBusy;
 
-extern sceMcTblGetDir D_40A240;
+extern sceMcTblGetDir mcFindEntry;
 
 /* a card's blocks, and the value volume date fields the port answers with */
 #define MC_CARD_BLOCKS 0x3E7C
@@ -20,169 +20,169 @@ extern void *memset(void *memory, s32 value, u32 size);
 extern void *memcpy(void *destination, const void *source, u32 size);
 extern char *strcpy(char *destination, const char *source);
 
-void func_002526D0(void) {
+void mcStub04C(void) {
 }
 
-void func_002526D8(void) {
+void mcStub050(void) {
 }
 
-void func_002526E0(void) {
+void mcStub054(void) {
 }
 
-void func_002526E8(void) {
+void mcStub058(void) {
 }
 
-void func_002526F0(void) {
+void mcStub05C(void) {
 }
 
-void func_002526F8(void) {
+void mcStub060(void) {
 }
 
-void func_00252700(void) {
+void mcStub064(void) {
 }
 
-void func_00252708(void) {
+void mcStub068(void) {
 }
 
-void func_00252710(void) {
+void mcStub06C(void) {
 }
 
-void func_00252718(void) {
+void mcStub070(void) {
 }
 
-void func_00252720(void) {
+void mcStub074(void) {
 }
 
-void func_00252728(void) {
+void mcStub078(void) {
 }
 
-void func_00252730(void) {
+void mcStub07C(void) {
 }
 
-void func_00252738(void) {
+void mcStub080(void) {
 }
 
-void func_00252740(void) {
+void mcStub084(void) {
 }
 
-void func_00252748(void) {
+void mcStub088(void) {
 }
 
-void func_00252750(void) {
+void mcStub08C(void) {
 }
 
-void func_00252758(void) {
+void mcStub090(void) {
 }
 
-void func_00252760(void) {
+void mcStub094(void) {
 }
 
-void func_00252768(void) {
+void mcStub098(void) {
 }
 
-void func_00252770(void) {
+void mcStub09C(void) {
 }
 
-void func_00252778(void) {
+void mcStub0A0(void) {
 }
 
-void func_00252780(void) {
+void mcStub0A4(void) {
 }
 
-void func_00252788(void) {
+void mcStub0A8(void) {
 }
 
-void func_00252790(void) {
+void mcStub0AC(void) {
 }
 
-void func_00252798(void) {
+void mcStub0B0(void) {
 }
 
-void func_002527A0(void) {
+void mcStub0B4(void) {
 }
 
-void func_002527A8(void) {
+void mcStub0B8(void) {
 }
 
-void func_002527B0(void) {
+void mcStub0BC(void) {
 }
 
-void func_002527B8(void) {
+void mcStub0C0(void) {
 }
 
-void func_002527C0(void) {
+void mcStub0C4(void) {
 }
 
-void func_002527C8(void) {
+void mcStub0C8(void) {
 }
 
-void func_002527D0(void) {
+void mcStub0CC(void) {
 }
 
-void func_002527D8(void) {
+void mcStub0D0(void) {
 }
 
-void func_002527E0(void) {
+void mcStub0D4(void) {
 }
 
-void func_002527E8(void) {
+void mcStub0D8(void) {
 }
 
-void func_002527F0(void) {
+void mcStub0DC(void) {
 }
 
-void func_002527F8(void) {
+void mcStub0E0(void) {
 }
 
-void func_00252800(void) {
+void mcStub0E4(void) {
 }
 
-void func_00252808(void) {
+void mcStub0E8(void) {
 }
 
-void func_00252810(void) {
+void mcStub0EC(void) {
 }
 
-void func_00252818(void) {
+void mcStub0F0(void) {
 }
 
-void func_00252820(void) {
+void mcStub0F4(void) {
 }
 
-void func_00252828(void) {
+void mcStub0F8(void) {
 }
 
-void func_00252830(void) {
+void mcStub0FC(void) {
 }
 
-void func_00252838(void) {
+void mcStub100(void) {
 }
 
-void func_00252840(void) {
+void mcStub104(void) {
 }
 
-void func_00252848(void) {
+void mcStub108(void) {
 }
 
-void func_00252850(void) {
+void mcStub10C(void) {
 }
 
-void func_00252858(void) {
+void mcStub110(void) {
 }
 
-void func_00252860(void) {
+void mcStub114(void) {
 }
 
-void func_00252868(void) {
+void mcStub118(void) {
 }
 
-void func_00252870(void) {
+void mcStub11C(void) {
 }
 
-void func_00252878(void) {
+void mcStub120(void) {
 }
 
-void func_00252880(void) {
+void mcStub124(void) {
 }
 
 /* Waits for the running command, seeing to what it did. */
@@ -222,19 +222,19 @@ u32 mcCalcSaveSize(s32 icons, s32 eyecatch, s32 size) {
     return (u32)(size + 0x25F) >> 9;
 }
 
-void func_002529E8(void) {
+void mcStub130(void) {
 }
 
-void func_002529F0(void) {
+void mcStub134(void) {
 }
 
 void mcDeleteFile(void) {
 }
 
-void func_00252A00(void) {
+void mcStub13C(void) {
 }
 
-void func_00252A08(void) {
+void mcStub140(void) {
 }
 
 s32 mcCheckSync(void) {
@@ -244,19 +244,19 @@ s32 mcCheckSync(void) {
     return (sceMcSync(0, &command, &result) != 0) ? 0 : -1;
 }
 
-void func_00252A40(void) {
+void mcStub148(void) {
 }
 
-void func_00252A48(void) {
+void mcStub14C(void) {
 }
 
-void func_00252A50(void) {
+void mcStub150(void) {
 }
 
-void func_00252A58(void) {
+void mcStub154(void) {
 }
 
-void func_00252A60(void) {
+void mcStub158(void) {
 }
 
 s32 mcFormatStart(s32 drive) {
@@ -272,7 +272,7 @@ s32 mcFormatStart(s32 drive) {
     return result;
 }
 
-void func_00252AD0(void) {
+void mcStub160(void) {
 }
 
 /* what a card with `free` clusters free holds */
@@ -496,10 +496,10 @@ u16 mcGetFileSize(s32 drive, const char *name) {
     /* no value on failure */
 }
 
-void func_002530D0(void) {
+void mcStub170(void) {
 }
 
-void func_002530D8(void) {
+void mcStub174(void) {
 }
 
 /* Starts libmc and looks at both ports; later calls have them looked at again. */
@@ -537,7 +537,7 @@ s32 mcFindFile(s32 drive, const char *name) {
     s32 cmd;
     s32 result;
 
-    r = sceMcGetDir(drive, 0, name, 0, 1, &D_40A240);
+    r = sceMcGetDir(drive, 0, name, 0, 1, &mcFindEntry);
     if (r < 0) {
         return MC_ERR_FAILED;
     }
@@ -560,10 +560,10 @@ s32 mcFindFile(s32 drive, const char *name) {
     return MC_ERR_FAILED;
 }
 
-void func_00253258(void) {
+void mcStub180(void) {
 }
 
-void func_00253260(void) {
+void mcStub184(void) {
 }
 
 /* Open a file of the save and start reading it. */
@@ -597,7 +597,7 @@ s32 mcReadStart(s32 slot, const char *name, void *buffer, s32 sectors) {
     return -1;
 }
 
-void func_00253378(void) {
+void mcStub18C(void) {
 }
 
 /* Lay a save file out in a buffer: the header, then its data. */
@@ -607,7 +607,7 @@ u32 mcMakeSaveImage(McSaveHeader *out, McSaveHeader *head) {
     return (head->size + 0x25F) >> 9;
 }
 
-void func_00253470(void) {
+void mcStub194(void) {
 }
 
 /* Tells the callback what mounting the port's card came to. */

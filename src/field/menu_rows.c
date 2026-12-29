@@ -22,7 +22,7 @@ extern void MenuDrawCell(NJS_TEXANIM *tanim, s32 n, f32 x, f32 y);
 extern void MenuDrawTextCell(NJS_TEXANIM *tanim, s32 n, f32 x, f32 y);
 extern void MenuDrawNumberEx(NJS_SPRITE *sprite, MenuNumber *number);
 extern SkillRecord *gSkillTable;
-extern NJS_TEXANIM gMenuDigitAnim[] __asm__("gMenuDigitAnim"); /* matching quirk: the label */
+extern NJS_TEXANIM gMenuNumberAnim[] __asm__("gMenuNumberAnim"); /* matching quirk: the label */
 extern NJS_TEXANIM gMenuSkillIconAnim[];
 extern NJS_TEXANIM gMenuSmallLabelAnim[];
 extern s32 ScriptVarCompare(u8 width, u16 offset, u32 value, u8 op);
@@ -184,7 +184,7 @@ void MenuDrawMemberSkillRow(MenuPlace *pos, s32 member, s32 slot) {
             DrawSprite2D(&sprite, 2, -16.0f, 0x22);
         }
     }
-    sprite.tanim = gMenuDigitAnim;
+    sprite.tanim = gMenuNumberAnim;
     sprite.p.x = pos->x + 240.0f;
     sprite.p.y = pos->y;
     if ((gMenuPage & 0xF000) != 0x4000) {
@@ -401,7 +401,7 @@ void MenuDrawBookSkillRow(MenuPlace *place, s32 id, s32 level, s32 member) {
                     DrawSprite2D(&sprite, 2, -16.0f, 0x22);
                 }
             }
-            sprite.tanim = gMenuDigitAnim;
+            sprite.tanim = gMenuNumberAnim;
             sprite.p.x = place->x + 240.0f;
             sprite.p.y = place->y;
             if ((gMenuPage & 0xF000) != 0x4000) {

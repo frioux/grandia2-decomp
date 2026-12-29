@@ -41,7 +41,7 @@ extern NJS_TEXLIST gMenuTexList;
 /* matching quirk: gcse's tables hash symbols by name, so the label changes the registers */
 extern NJS_TEXLIST gMenuTextTexList __asm__("gMenuTextTexList");
 extern NJS_TEXANIM gShopTextAnim[];
-extern NJS_TEXANIM gMenuDigitAnim[];
+extern NJS_TEXANIM gMenuNumberAnim[];
 extern void FadeGet(f32 *a, f32 *b);
 extern void MenuMovingWindowDraw(MovingWindow *window, s32 style);
 extern void MenuMovingWindowDrawDivider(MovingWindow *window, s32 style);
@@ -91,7 +91,7 @@ void ShopDrawTotals(void) {
         DrawSprite2D(&sprite, 2, -16.0f, 0x22);
         sprite.p.x += 108.0f;
         sprite.tlist = &gMenuTexList;
-        sprite.tanim = gMenuDigitAnim;
+        sprite.tanim = gMenuNumberAnim;
         MenuDrawNumber(save->money, &sprite, -16.0f, 1, 7);
         DrawSprite2D(&sprite, 24, -16.0f, 0x22);
     }

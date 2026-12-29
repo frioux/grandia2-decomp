@@ -29,8 +29,8 @@ typedef struct {
 } Vertex;
 
 extern s32 gsMemFreeUnits;
-extern void func_0025F618();
-extern f32 *func_0025DCA8(Vertex *, Vertex *, Vertex *, f32 *, f32, f32, f32, f32);
+extern void sysPrefetch();
+extern f32 *thStripEmitClipped(Vertex *, Vertex *, Vertex *, f32 *, f32, f32, f32, f32);
 
 s32 gsMemGetFree(void) {
     return gsMemFreeUnits;
@@ -48,7 +48,7 @@ f32 *thStripEmitCulled(s16 *list, Vertex *verts, s32 count, f32 *out, f32 du, f3
         n = *(list++);
         sign = 1.0f;
         a = &verts[*(list++)];
-        func_0025F618(a);
+        sysPrefetch(a);
         if (n < 0) {
             sign = -sign;
             n = -n;
@@ -56,12 +56,12 @@ f32 *thStripEmitCulled(s16 *list, Vertex *verts, s32 count, f32 *out, f32 du, f3
         b = &verts[*(list++)];
         n -= 2;
         open = 0;
-        func_0025F618(b);
+        sysPrefetch(b);
         do {
             f32 area;
             s32 clip;
             c = &verts[*(list++)];
-            func_0025F618(c);
+            sysPrefetch(c);
             clip = 0;
             if (((a->w <= 1.0f) || (b->w <= 1.0f)) || (c->w <= 1.0f)) {
                 area = 1.0f;
@@ -84,7 +84,7 @@ f32 *thStripEmitCulled(s16 *list, Vertex *verts, s32 count, f32 *out, f32 du, f3
                 if (clip != 0) {
                     if (((a->w > 1.0f) || (b->w > 1.0f)) || (c->w > 1.0f)) {
                         if (((((c->cx * ((b->w * a->cy) - (b->cy * a->w))) + (c->cy * ((b->cx * a->w) - (b->w * a->cx)))) + (c->w * ((b->cy * a->cx) - (b->cx * a->cy)))) * sign) < 0.0f) {
-                            out = func_0025DCA8(a, b, c, out, du, red, green, blue);
+                            out = thStripEmitClipped(a, b, c, out, du, red, green, blue);
                         }
                     }
                 }
@@ -92,7 +92,7 @@ f32 *thStripEmitCulled(s16 *list, Vertex *verts, s32 count, f32 *out, f32 du, f3
             a = b;
             sign = -sign;
             b = c;
-            func_0025F618(list + 1);
+            sysPrefetch(list + 1);
         }
         while ((--n) != 0);
         if (open != 0) {

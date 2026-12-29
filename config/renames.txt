@@ -9289,3 +9289,112 @@ field MsgBuiltinTypeSize MsgCommandTypeSize vector helper instance that sits in 
 field gBattleTransitionSavedColor gBattleTransitionSavedIntensity it saves a FieldLight's intensity[0]
 field gBattleTransitionSavedColorAlt gBattleTransitionSavedIntensityAlt it saves a FieldLight's intensity[0]
 field D_00247280 gMapConfig FldCamConfigGet returns it; a MapConfig
+all func_00250C18 sysAlertChangedStub empty, called with the new result at the start of the boot card check and on every change
+all func_002515F8 padSetRawReport padGetPeripheral calls it with 1 where it returns the controller's own record and 0 otherwise
+all D_002AF3A0 padRawReport the flag that function sets
+all D_0040A240 mcFindEntry the sceMcGetDir table of mcFindFile, one entry past mcDirEntry
+all func_00251F68 afsStub000 empty, in afs.c, slot 0x100000 of the table the overlays call through
+all func_00251FB8 afsStub008 empty, in afs.c, slot 0x100008 of the table the overlays call through
+all func_00251FC0 afsStub00C empty, in afs.c, slot 0x10000C of the table the overlays call through
+all func_00251FC8 afsStub010 empty, in afs.c, slot 0x100010 of the table the overlays call through
+all func_00251FE0 afsStub01C empty, in afs.c, slot 0x10001C of the table the overlays call through
+all func_00251FE8 afsStub020 empty, in afs.c, slot 0x100020 of the table the overlays call through
+all func_00252678 afsStub040 empty, in afs.c, slot 0x100040 of the table the overlays call through
+all func_00252680 afsStub044 empty, in afs.c, slot 0x100044 of the table the overlays call through
+all func_002526D0 mcStub04C empty, in mc_file.c, slot 0x10004C of the table the overlays call through
+all func_002526D8 mcStub050 empty, in mc_file.c, slot 0x100050 of the table the overlays call through
+all func_002526E0 mcStub054 empty, in mc_file.c, slot 0x100054 of the table the overlays call through
+all func_002526E8 mcStub058 empty, in mc_file.c, slot 0x100058 of the table the overlays call through
+all func_002526F0 mcStub05C empty, in mc_file.c, slot 0x10005C of the table the overlays call through
+all func_002526F8 mcStub060 empty, in mc_file.c, slot 0x100060 of the table the overlays call through
+all func_00252700 mcStub064 empty, in mc_file.c, slot 0x100064 of the table the overlays call through
+all func_00252708 mcStub068 empty, in mc_file.c, slot 0x100068 of the table the overlays call through
+all func_00252710 mcStub06C empty, in mc_file.c, slot 0x10006C of the table the overlays call through
+all func_00252718 mcStub070 empty, in mc_file.c, slot 0x100070 of the table the overlays call through
+all func_00252720 mcStub074 empty, in mc_file.c, slot 0x100074 of the table the overlays call through
+all func_00252728 mcStub078 empty, in mc_file.c, slot 0x100078 of the table the overlays call through
+all func_00252730 mcStub07C empty, in mc_file.c, slot 0x10007C of the table the overlays call through
+all func_00252738 mcStub080 empty, in mc_file.c, slot 0x100080 of the table the overlays call through
+all func_00252740 mcStub084 empty, in mc_file.c, slot 0x100084 of the table the overlays call through
+all func_00252748 mcStub088 empty, in mc_file.c, slot 0x100088 of the table the overlays call through
+all func_00252750 mcStub08C empty, in mc_file.c, slot 0x10008C of the table the overlays call through
+all func_00252758 mcStub090 empty, in mc_file.c, slot 0x100090 of the table the overlays call through
+all func_00252760 mcStub094 empty, in mc_file.c, slot 0x100094 of the table the overlays call through
+all func_00252768 mcStub098 empty, in mc_file.c, slot 0x100098 of the table the overlays call through
+all func_00252770 mcStub09C empty, in mc_file.c, slot 0x10009C of the table the overlays call through
+all func_00252778 mcStub0A0 empty, in mc_file.c, slot 0x1000A0 of the table the overlays call through
+all func_00252780 mcStub0A4 empty, in mc_file.c, slot 0x1000A4 of the table the overlays call through
+all func_00252788 mcStub0A8 empty, in mc_file.c, slot 0x1000A8 of the table the overlays call through
+all func_00252790 mcStub0AC empty, in mc_file.c, slot 0x1000AC of the table the overlays call through
+all func_00252798 mcStub0B0 empty, in mc_file.c, slot 0x1000B0 of the table the overlays call through
+all func_002527A0 mcStub0B4 empty, in mc_file.c, slot 0x1000B4 of the table the overlays call through
+all func_002527A8 mcStub0B8 empty, in mc_file.c, slot 0x1000B8 of the table the overlays call through
+all func_002527B0 mcStub0BC empty, in mc_file.c, slot 0x1000BC of the table the overlays call through
+all func_002527B8 mcStub0C0 empty, in mc_file.c, slot 0x1000C0 of the table the overlays call through
+all func_002527C0 mcStub0C4 empty, in mc_file.c, slot 0x1000C4 of the table the overlays call through
+all func_002527C8 mcStub0C8 empty, in mc_file.c, slot 0x1000C8 of the table the overlays call through
+all func_002527D0 mcStub0CC empty, in mc_file.c, slot 0x1000CC of the table the overlays call through
+all func_002527D8 mcStub0D0 empty, in mc_file.c, slot 0x1000D0 of the table the overlays call through
+all func_002527E0 mcStub0D4 empty, in mc_file.c, slot 0x1000D4 of the table the overlays call through
+all func_002527E8 mcStub0D8 empty, in mc_file.c, slot 0x1000D8 of the table the overlays call through
+all func_002527F0 mcStub0DC empty, in mc_file.c, slot 0x1000DC of the table the overlays call through
+all func_002527F8 mcStub0E0 empty, in mc_file.c, slot 0x1000E0 of the table the overlays call through
+all func_00252800 mcStub0E4 empty, in mc_file.c, slot 0x1000E4 of the table the overlays call through
+all func_00252808 mcStub0E8 empty, in mc_file.c, slot 0x1000E8 of the table the overlays call through
+all func_00252810 mcStub0EC empty, in mc_file.c, slot 0x1000EC of the table the overlays call through
+all func_00252818 mcStub0F0 empty, in mc_file.c, slot 0x1000F0 of the table the overlays call through
+all func_00252820 mcStub0F4 empty, in mc_file.c, slot 0x1000F4 of the table the overlays call through
+all func_00252828 mcStub0F8 empty, in mc_file.c, slot 0x1000F8 of the table the overlays call through
+all func_00252830 mcStub0FC empty, in mc_file.c, slot 0x1000FC of the table the overlays call through
+all func_00252838 mcStub100 empty, in mc_file.c, slot 0x100100 of the table the overlays call through
+all func_00252840 mcStub104 empty, in mc_file.c, slot 0x100104 of the table the overlays call through
+all func_00252848 mcStub108 empty, in mc_file.c, slot 0x100108 of the table the overlays call through
+all func_00252850 mcStub10C empty, in mc_file.c, slot 0x10010C of the table the overlays call through
+all func_00252858 mcStub110 empty, in mc_file.c, slot 0x100110 of the table the overlays call through
+all func_00252860 mcStub114 empty, in mc_file.c, slot 0x100114 of the table the overlays call through
+all func_00252868 mcStub118 empty, in mc_file.c, slot 0x100118 of the table the overlays call through
+all func_00252870 mcStub11C empty, in mc_file.c, slot 0x10011C of the table the overlays call through
+all func_00252878 mcStub120 empty, in mc_file.c, slot 0x100120 of the table the overlays call through
+all func_00252880 mcStub124 empty, in mc_file.c, slot 0x100124 of the table the overlays call through
+all func_002529E8 mcStub130 empty, in mc_file.c, slot 0x100130 of the table the overlays call through
+all func_002529F0 mcStub134 empty, in mc_file.c, slot 0x100134 of the table the overlays call through
+all func_00252A00 mcStub13C empty, in mc_file.c, slot 0x10013C of the table the overlays call through
+all func_00252A08 mcStub140 empty, in mc_file.c, slot 0x100140 of the table the overlays call through
+all func_00252A40 mcStub148 empty, in mc_file.c, slot 0x100148 of the table the overlays call through
+all func_00252A48 mcStub14C empty, in mc_file.c, slot 0x10014C of the table the overlays call through
+all func_00252A50 mcStub150 empty, in mc_file.c, slot 0x100150 of the table the overlays call through
+all func_00252A58 mcStub154 empty, in mc_file.c, slot 0x100154 of the table the overlays call through
+all func_00252A60 mcStub158 empty, in mc_file.c, slot 0x100158 of the table the overlays call through
+all func_00252AD0 mcStub160 empty, in mc_file.c, slot 0x100160 of the table the overlays call through
+all func_002530D0 mcStub170 empty, in mc_file.c, slot 0x100170 of the table the overlays call through
+all func_002530D8 mcStub174 empty, in mc_file.c, slot 0x100174 of the table the overlays call through
+all func_00253258 mcStub180 empty, in mc_file.c, slot 0x100180 of the table the overlays call through
+all func_00253260 mcStub184 empty, in mc_file.c, slot 0x100184 of the table the overlays call through
+all func_00253378 mcStub18C empty, in mc_file.c, slot 0x10018C of the table the overlays call through
+all func_00253470 mcStub194 empty, in mc_file.c, slot 0x100194 of the table the overlays call through
+all func_00253520 mcStub19C empty, in mc_save.c, slot 0x10019C of the table the overlays call through
+all func_00253528 mcStub1A0 empty, in mc_save.c, slot 0x1001A0 of the table the overlays call through
+all func_00253530 mcStub1A4 empty, in mc_save.c, slot 0x1001A4 of the table the overlays call through
+all func_00253538 mcStub280 empty, in mc_save.c, slot 0x100280 of the table the overlays call through
+all func_002544A8 mcStub1B0 empty, in mc_status.c, slot 0x1001B0 of the table the overlays call through
+all func_002544C0 mcStub1B8 empty, in mc_status.c, slot 0x1001B8 of the table the overlays call through
+all func_002544C8 mcStub1BC empty, in mc_status.c, slot 0x1001BC of the table the overlays call through
+all func_002544E0 mcStub1C4 empty, in mc_status.c, slot 0x1001C4 of the table the overlays call through
+all func_00254C18 mcStub1D0 empty, in mc_status.c, slot 0x1001D0 of the table the overlays call through
+all njCameraScreenX njClipZNear njSetCamera stores -nclip here (the field njSetCameraDepth clamps as the near plane); not a screen position
+all njCameraScreenY njClipZFar same, -fclip
+all D_002E8470 njSystemAttr18 one byte of the njGetSystemAttr record that nothing else explains
+all func_0025DCA8 thStripEmitClipped empty stub; given a strip triangle crossing the near limit that faces front, the output pointer and colour scales, returns the new output pointer
+all func_0025F618 sysPrefetch empty stub; thStripEmitCulled passes it each vertex and the next index before they are read
+field gMenuDigitAnim gMenuNumberAnim the cells MenuDrawNumber draws; with this name MenuDrawBookSkillRow matches without the asm label in menu_rows.c (gcse orders its addresses by a hash of the name), and every other user still matches
+all _LIB_VERSION __fdlib_version newlib's <math.h> defines _LIB_VERSION as __fdlib_version: the variable's linker name; read by every w_/wf_ wrapper
+field TextUpload TextUploadBoth copies both text bitmaps to textures; the name TextUpload is also text.h's rectangle type, which keeps the text modules from including it
+field D_00236E54 gSaveSystemFlags4Ptr ScriptVarsBind points it at byte 4 of the save data's systemFlags; nothing in field reads it
+field D_00236E58 gSaveSystemFlags6Ptr the same for byte 6
+field SkillBookLearnMagic SetSkillBookLevelUp raises a rank in an item's book of set skills (gSetSkillBookTable, gSetSkillTable), paid with the points of the skill's kind
+movie D_0010CBA0 gMovieSavedRegisters six words copied from the registers at D_0010BC84 before they are zeroed; printed by the debug lines
+movie D_0010CBB8 gMovieClearedRegisters the same six read back after zeroing; printed beside them
+movie D_0010BC84 gMovieRegisters pointer to the six hardware registers that are saved, zeroed, and written fixed values at shutdown
+title D_00187B30 gCardSpareBuffer part of gCardBuffers after gCardSaveImage; set, never read
+title D_00187B34 gCardSpareBuffer2 the part after that; set, never read
+title MenuTableAdd MenuWindowAdd takes a free MenuWindow of gMenuWindowSlots, same body as the field's MenuWindowAdd

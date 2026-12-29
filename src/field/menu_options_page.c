@@ -15,7 +15,7 @@ extern void MenuDrawWindow(MenuWindow *window, s32 style);
 extern const MenuWindow gMenuOptionsWindowPlace;
 extern PageAnims gMenuOptionsPageAnims;
 extern Lengths gMenuOptionsChoiceLengths;
-extern NJS_TEXANIM gMenuDigitAnim[];
+extern NJS_TEXANIM gMenuNumberAnim[];
 extern s32 gMenuOptionsCursor;
 extern s32 gMenuOptionValues[4];
 extern void MenuDrawTextCell(NJS_TEXANIM *tanim, s32 n, f32 x, f32 y);
@@ -45,9 +45,9 @@ void MenuOptionsDrawPage(void) {
     Lengths lengths = gMenuOptionsChoiceLengths;
     s32 row = gMenuOptionsCursor;
     s32 i;
-    MenuDrawCell(gMenuDigitAnim, 32, window.x + 88.0f, window.y + 16.0f);
+    MenuDrawCell(gMenuNumberAnim, 32, window.x + 88.0f, window.y + 16.0f);
     if (row == 0) {
-        MenuDrawCell(gMenuDigitAnim, 32, window.x + 375.0f, window.y + 324.0f);
+        MenuDrawCell(gMenuNumberAnim, 32, window.x + 375.0f, window.y + 324.0f);
     }
     MenuDrawScreenIcon(7, 32.0f, 40.0f);
     MenuDrawTextCell(anims.anim, 1, 70.0f, 44.0f);
@@ -70,7 +70,7 @@ void MenuDrawPlayTime(s32 time, f32 x, f32 y) {
 
     sprite.tlist = &gMenuTexList;
     sprite.ang = 0;
-    sprite.tanim = gMenuDigitAnim;
+    sprite.tanim = gMenuNumberAnim;
     sprite.sy = sprite.sx = 1.0f;
     sprite.p.y = y;
     sprite.p.z = 0.0f;

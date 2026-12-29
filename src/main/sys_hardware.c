@@ -54,7 +54,7 @@ void func_0025F608(void) {
 void func_0025F610(void) {
 }
 
-void func_0025F618(void) {
+void sysPrefetch(void) {
 }
 
 void sySetImask(void) {

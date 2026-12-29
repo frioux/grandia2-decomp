@@ -472,7 +472,7 @@ matched at the first try after that.
 | Difference | What closed it |
 | --- | --- |
 | totals worked out in other registers and copied back | no locals at all: `m->hp += gear->hp;` and `if (m->hp >= 1000)` on the field itself (`MemberEquip`, 4190 to 0) |
-| `lbu; sll; sra; move` of a field the draft reads once | read the field where it is used, every time, through an `s8`; separate `if`s that each `return -1` (`SkillBookLearnMagic`) |
+| `lbu; sll; sra; move` of a field the draft reads once | read the field where it is used, every time, through an `s8`; separate `if`s that each `return -1` (`SetSkillBookLevelUp`) |
 | `lui` of two or three table pointers at the top, though they are used only later | `Item *item = gItemTable;` at the declaration, then `item += id;`. The order of the declarations is the order of the `lui`s |
 | the table's base read again after the pointer was stepped | `(u8 *)gItemTable + item->data`: the global again, not a copy of it |
 | `&G[i]` with the wrong operand order or register | `p = G; p += i;` (also `ops; ops += pc * 3;`), or the reverse, `G[i].field` written out everywhere |

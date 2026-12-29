@@ -28,7 +28,7 @@ extern u32 gMenuRedrawFlags;
 extern s32 gMenuFrame;
 extern NJS_TEXANIM gMenuItemAnims[];
 extern NJS_TEXANIM gMenuMemberLabelAnim[];
-extern NJS_TEXANIM gMenuDigitAnim[];
+extern NJS_TEXANIM gMenuNumberAnim[];
 extern NJS_TEXANIM gMenuItemIconAnim[];
 extern NJS_TEXANIM gMenuMemberMarkAnim[];
 extern NJS_TEXANIM gMenuArrowAnim[];
@@ -135,8 +135,8 @@ void MenuItemDrawPage(void) {
         MenuDrawTextCell(gMenuItemAnims, 1, 70.0f, 44.0f);
         gMenuItemAnims[3].texid = 0;
         MenuDrawTextCell(gMenuItemAnims, 3, wins.window[0].x + 336.0f, wins.window[0].y);
-        MenuDrawCell(gMenuDigitAnim, 0x1E, wins.window[0].x + 360.0f, wins.window[0].y);
-        MenuDrawCell(gMenuDigitAnim, 0x1F, wins.window[0].x + 456.0f, wins.window[0].y);
+        MenuDrawCell(gMenuNumberAnim, 0x1E, wins.window[0].x + 360.0f, wins.window[0].y);
+        MenuDrawCell(gMenuNumberAnim, 0x1F, wins.window[0].x + 456.0f, wins.window[0].y);
         for (i = 0; i < 6; i++) {
             Six icons = gMenuItemIconsInit;
             MenuDrawCell(gMenuItemAnims, i + 5, tabs.x + (i * 48.0f), tabs.y);
@@ -153,7 +153,7 @@ void MenuItemDrawPage(void) {
         MenuDrawCell(gMenuArrowAnim, 1,
                      ((tabs.x + 24.0f) + ((bank * 24.0f) * 2.0f)) + fabsf((gMenuFrame % 24) - 12.0f), tabs.y);
         sprite.tlist = &gMenuTexList;
-        sprite.tanim = gMenuDigitAnim;
+        sprite.tanim = gMenuNumberAnim;
         sprite.p.x = wins.window[0].x + 216.0f;
         sprite.p.y = wins.window[0].y;
         if (gMenuEntryListCounts[bank] != 0) {

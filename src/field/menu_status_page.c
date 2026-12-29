@@ -26,7 +26,7 @@ extern s32 gMenuMemberStates[];
 extern s32 gMenuFrame;
 extern NJS_TEXANIM gMenuStatusTextAnim[];
 extern NJS_TEXANIM gMenuMemberLabelAnim[];
-extern NJS_TEXANIM gMenuDigitAnim[];
+extern NJS_TEXANIM gMenuNumberAnim[];
 extern NJS_TEXANIM gMenuMemberMarkAnim[];
 extern NJS_TEXANIM gMenuArrowAnim[];
 extern NJS_TEXLIST gMenuTexList;
@@ -135,7 +135,7 @@ void MenuStatusDrawPage(void) {
                 MenuDrawTextCell(gMenuStatusTextAnim, 2, (screen[1].window.x + (i * 144.0f)) + 12.0f, ((screen[1].window.y + 144.0f) + (j * 24.0f)) - 4.0f);
                 sprite.tlist = &gMenuTexList;
                 gMenuStatusTextAnim[2].texid++;
-                sprite.tanim = gMenuDigitAnim;
+                sprite.tanim = gMenuNumberAnim;
 sprite.p.x = (screen[1].window.x + (i * 144.0f)) + 12.0f;
 sprite.p.y = ((screen[1].window.y + 144.0f) + (j * 24.0f)) - 4.0f;
 sprite.p.x += 60.0f;
@@ -190,7 +190,7 @@ sprite.p.x += 60.0f;
                     MenuDrawTextCell(gMenuStatusTextAnim, 2, (windows.windows[1].x + (j * 144.0f)) + 12.0f, ((windows.windows[1].y + 216.0f) + (i * 24.0f)) - 4.0f);
                     sprite.tlist = &gMenuTexList;
                     gMenuStatusTextAnim[2].texid++;
-                    sprite.tanim = gMenuDigitAnim;
+                    sprite.tanim = gMenuNumberAnim;
                     sprite.p.x = ((windows.windows[1].x + (j * 144.0f)) + 12.0f) + 60.0f;
                     sprite.p.y = ((windows.windows[1].y + 216.0f) + (i * 24.0f)) - 4.0f;
                     switch (j + (i * 2)) {
@@ -225,15 +225,15 @@ sprite.p.x += 60.0f;
         sprite.p.x = (windows.windows[2].x + 120.0f) + 12.0f;
         sprite.p.y = windows.windows[2].y;
         sprite.tlist = &gMenuTexList;
-        sprite.tanim = gMenuDigitAnim;
+        sprite.tanim = gMenuNumberAnim;
         MenuDrawNumber(m->exp, &sprite, -16.0f, 1, 7);
-        MenuDrawCell(gMenuDigitAnim, 17, (windows.windows[2].x + 216.0f) + 12.0f, windows.windows[2].y);
+        MenuDrawCell(gMenuNumberAnim, 17, (windows.windows[2].x + 216.0f) + 12.0f, windows.windows[2].y);
         MenuDrawTextCell(gMenuStatusTextAnim, 4, windows.windows[2].x + 24.0f, windows.windows[2].y + 24.0f);
         sprite.p.x = (windows.windows[2].x + 120.0f) + 12.0f;
         sprite.p.y = windows.windows[2].y + 24.0f;
         sprite.tlist = &gMenuTexList;
-        sprite.tanim = gMenuDigitAnim;
+        sprite.tanim = gMenuNumberAnim;
         MenuDrawNumber(m->nextExp, &sprite, -16.0f, 1, 7);
-        MenuDrawCell(gMenuDigitAnim, 17, (windows.windows[2].x + 216.0f) + 12.0f, windows.windows[2].y + 24.0f);
+        MenuDrawCell(gMenuNumberAnim, 17, (windows.windows[2].x + 216.0f) + 12.0f, windows.windows[2].y + 24.0f);
     }
 }

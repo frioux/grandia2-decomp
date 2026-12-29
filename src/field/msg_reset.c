@@ -19,8 +19,8 @@ extern u8 *gSaveTimeOfDayPtr;
 extern u8 *gSaveMenuSetPtr;
 extern u8 *gSaveMembersPtr;
 extern u8 *gSaveAreaPtr;
-extern u8 *D_00236E54;
-extern u8 *D_00236E58;
+extern u8 *gSaveSystemFlags4Ptr;
+extern u8 *gSaveSystemFlags6Ptr;
 extern u8 *gSaveData; /* the saved game's state */
 extern s8 gDebugEnabled;
 extern u8 gMsgWideFont;  /* wide font */
@@ -118,8 +118,8 @@ void ScriptVarsBind(void) {
     gSaveMembersPtr = gSaveData + 0x524;
     gSaveMapNumber = gSaveData + 0x428;
     gSaveAreaPtr = gSaveData + 0x526;
-    D_00236E54 = gSaveData + 0x528;
-    D_00236E58 = gSaveData + 0x52A;
+    gSaveSystemFlags4Ptr = gSaveData + 0x528;
+    gSaveSystemFlags6Ptr = gSaveData + 0x52A;
     gSaveMenuSetPtr = gSaveData + 0x42B;
     if (gDebugEnabled == 1 && !(gFieldProgramArg & 0x11)) {
         ScriptVarWrite(1, 8, FieldIniMainFlagGet());

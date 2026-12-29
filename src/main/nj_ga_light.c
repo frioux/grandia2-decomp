@@ -45,7 +45,7 @@ s32 func_0025DCA0(void) {
     return 0;
 }
 
-s32 func_0025DCA8(void) {
+s32 thStripEmitClipped(void) {
     return 0;
 }
 

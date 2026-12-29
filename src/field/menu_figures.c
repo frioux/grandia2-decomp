@@ -61,7 +61,7 @@ typedef struct {
 } FaceAnims;
 
 extern NJS_TEXLIST gMenuTexList;
-extern NJS_TEXANIM gMenuDigitAnim[];
+extern NJS_TEXANIM gMenuNumberAnim[];
 extern void MenuDrawNumber(s32 value, NJS_SPRITE *sprite, f32 pri, s32 arg2, u8 digits);
 extern void MemberRecalcStats(SaveMember *member, s32 a, s32 b, s32 c, s32 d);
 extern NJS_TEXANIM gMenuMemberStatAnim;
@@ -74,7 +74,7 @@ void MenuDrawMemberLevel(s32 index, f32 x, f32 y) {
     NJS_SPRITE sprite;
 
     sprite.tlist = &gMenuTexList;
-    sprite.tanim = gMenuDigitAnim;
+    sprite.tanim = gMenuNumberAnim;
     sprite.ang = 0;
     sprite.sx = 1.0f;
     sprite.sy = 1.0f;
@@ -132,7 +132,7 @@ void MenuDrawMemberStat(s32 index, s32 label, f32 x, f32 y) {
             DrawSprite2D(&sprite, 0, -16.0f, 0x22);
             anim.texid++;
             sprite.tlist = &gMenuTexList;
-            sprite.tanim = gMenuDigitAnim;
+            sprite.tanim = gMenuNumberAnim;
             sprite.p.x += 56.0f;
             switch (row + (column * 3)) {
                 case 0:
@@ -167,7 +167,7 @@ void MenuDrawMemberAilments(SaveMember *member, f32 x, f32 y) {
     sprite.p.x = sprite.p.x + 12.0f;
     sprite.p.y = y + 6.0f;
     sprite.tlist = &gMenuTexList;
-    sprite.tanim = gMenuDigitAnim;
+    sprite.tanim = gMenuNumberAnim;
     sprite.ang = 0;
     sprite.sx = 1.0f;
     sprite.sy = 1.0f;

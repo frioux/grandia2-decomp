@@ -708,7 +708,7 @@ s32 SaveFileWrite(s32 port, s32 x, s32 y) {
     to.minute = from.minute;
     to.second = from.second;
     to.pad7 = from.pad7;
-    if (func_00253538(port, STR_00244AF8, x, y, &to, 0x800000FF) != 0) {
+    if (mcStub280(port, STR_00244AF8, x, y, &to, 0x800000FF) != 0) {
         return -1;
     }
     return gMcOperation = MC_SAVING;

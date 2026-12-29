@@ -7,14 +7,14 @@ extern s32 njVertexBuffer[];
 extern f32 njConstantMaterial[];
 extern f32 njScreen[];
 extern u32 thTexAutoGbix[];
-extern f32 njCameraScreenY[];
+extern f32 njClipZFar[];
 extern u32 njCurrentTextureNum[];
 extern u32 njTextureLoadStatus[];
 extern s32 njMatrixStackSize[];
 extern s32 njMatrixStackDepth[];
 extern f32 njAspectX[];
 extern f32 njAspectY[];
-extern f32 njCameraScreenX[];
+extern f32 njClipZNear[];
 extern s32 njTexMemList[];
 extern s32 njCurrentTexList[];
 extern s32 njMatrixStack[];
@@ -99,11 +99,11 @@ void thDrawInit(void) {
     njScreen[4] = 240.0f;
     njAspectX[0] = 1.0f;
     njAspectY[0] = 1.0f;
-    njCameraScreenX[0] = 1.0f;
+    njClipZNear[0] = 1.0f;
     njTexMemList[0] = 0;
     njCurrentTexList[0] = 0;
     njMatrixStack[0] = 0;
-    njCameraScreenY[0] = 60000.0f;
+    njClipZFar[0] = 60000.0f;
     njCurrentMatrix[0] = 0;
     for (i = 0; i < 16; i++) {
         if ((((i == 0) || (i == 5)) || (i == 10)) || (i == 15)) {

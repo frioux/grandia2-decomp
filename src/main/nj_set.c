@@ -47,7 +47,7 @@ extern s32 njBlendDstMode;
 extern s32 njTexFilterMode;
 extern s32 njTexClamp;
 extern s32 njTexFlip;
-extern s32 D_002E8470;
+extern s32 njSystemAttr18;
 extern s32 njTexShadingMode;
 extern s32 njMipmapAdjustValue;
 extern s32 njSuperSample;
@@ -73,8 +73,8 @@ extern void gsSetClearColor(s32, s32, s32, s32);
 extern MatrixCopy njViewMatrix;
 extern MatrixCopy njCameraMatrix;
 extern MatrixCopy *njMatrixStack;
-extern f32 njCameraScreenX;
-extern f32 njCameraScreenY;
+extern f32 njClipZNear;
+extern f32 njClipZFar;
 extern f32 njAspectX;
 extern s32 njMatrixStackDepth;
 extern MatrixCopy njIdentityMatrix;
@@ -132,8 +132,8 @@ void njSetCamera(NJS_CAMERA *c) {
     njMultiMatrix((NJS_MATRIX *)njMatrixStack, (NJS_MATRIX *)&njCameraMatrix);
     njViewMatrix = *njMatrixStack;
     njScreen.dist = njScreen.w / njAspectX / (njTan(c->ang / 2) * 2.0f);
-    njCameraScreenX = -c->nclip;
-    njCameraScreenY = -c->fclip;
+    njClipZNear = -c->nclip;
+    njClipZFar = -c->fclip;
     thScreenPacketUpdate();
 }
 
@@ -436,7 +436,7 @@ void njSetSystemAttr(void *attr) {
     njSuperSample = (s32) *(s8 *)((u8 *)(attr) + 0x15);
     njBlendSrcMode = (s32) *(s8 *)((u8 *)(attr) + 0x16);
     njBlendDstMode = (s32) *(s8 *)((u8 *)(attr) + 0x17);
-    D_002E8470 = (s32) *(s8 *)((u8 *)(attr) + 0x18);
+    njSystemAttr18 = (s32) *(s8 *)((u8 *)(attr) + 0x18);
     njTexShadingMode = (s32) *(s8 *)((u8 *)(attr) + 0x19);
 }
 

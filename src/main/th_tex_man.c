@@ -34,7 +34,7 @@ extern s32 thTexBufferCount;
 extern s32 njTexFilterMode;
 extern s32 njTexClamp;
 extern s32 njTexFlip;
-extern s32 D_002E8470;
+extern s32 njSystemAttr18;
 extern s32 njSuperSample;
 
 void thTexBufferInit(void) {
@@ -142,7 +142,7 @@ void thTexStateReset(void) {
     njTexFilterMode = 0;
     njTexClamp = 0;
     njTexFlip = 0;
-    D_002E8470 = 0;
+    njSystemAttr18 = 0;
     njTexShadingMode = 2;
     njMipmapAdjustValue = 4;
     njSuperSample = 0;

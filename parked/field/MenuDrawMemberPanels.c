@@ -62,7 +62,7 @@ extern NJS_TEXANIM D_00240F80;
 extern Panel gMenuMemberPanels[];
 extern NJS_TEXLIST msgFaceTexList;
 extern NJS_TEXLIST gMenuTexList;
-extern NJS_TEXANIM gMenuDigitAnim[];
+extern NJS_TEXANIM gMenuNumberAnim[];
 extern NJS_TEXANIM gMenuElementIconAnim[];
 extern s32 gMenuMemberCount;
 extern s32 gMenuMembers[];
@@ -139,7 +139,7 @@ void MenuDrawMemberPanels(void) {
         }
         sprite.p.x = panel->x + 64.0f;
         sprite.p.y = panel->y + 0.0f;
-        sprite.tanim = gMenuDigitAnim;
+        sprite.tanim = gMenuNumberAnim;
         sprite.tlist = &gMenuTexList;
         DrawSprite2D(&sprite, 13, pri, 0x22);
         sprite.p.x += 32.0f;

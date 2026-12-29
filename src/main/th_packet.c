@@ -98,8 +98,8 @@ extern s32 thScreenPacketCount;
 extern E thScreenPackets[];
 extern f32 njAspectX;
 extern f32 njAspectY;
-extern f32 njCameraScreenX;
-extern f32 njCameraScreenY;
+extern f32 njClipZNear;
+extern f32 njClipZFar;
 extern char D_003FE020[];
 extern Source thEasyLightPackets[];
 extern s32 thEasyLightPacketCount;
@@ -359,7 +359,7 @@ E *__th_get_pkt_screen_idx(void) {
     s32 i;
     E **slot; /* the odd return is needed to match */
     for (i = 0; i < thScreenPacketCount; i++, e++) {
-        if (e->v[0] == njAspectX && e->v[1] == njAspectY && e->v[2] == njCameraScreenX && e->v[3] == njCameraScreenY
+        if (e->v[0] == njAspectX && e->v[1] == njAspectY && e->v[2] == njClipZNear && e->v[3] == njClipZFar
             && e->v[4] == njScreen.scale && e->v[5] == njScreen.cx && e->v[6] == njScreen.cy) {
             return e;
         }
@@ -373,8 +373,8 @@ E *__th_get_pkt_screen_idx(void) {
     e = &thScreenPackets[i];
     e->v[0] = njAspectX;
     e->v[1] = njAspectY;
-    e->v[2] = njCameraScreenX;
-    e->v[3] = njCameraScreenY;
+    e->v[2] = njClipZNear;
+    e->v[3] = njClipZFar;
     e->v[4] = njScreen.scale;
     e->v[5] = njScreen.cx;
     e->v[6] = njScreen.cy;

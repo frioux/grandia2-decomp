@@ -4,7 +4,7 @@
 extern s32 gAfsNeedsReset;
 
 /* the empty functions are the library's calls that do nothing on this machine */
-void func_00251F68(void) {
+void afsStub000(void) {
 }
 
 void afsClose(AfsStream *stream) {
@@ -14,13 +14,13 @@ void afsClose(AfsStream *stream) {
     }
 }
 
-void func_00251FB8(void) {
+void afsStub008(void) {
 }
 
-void func_00251FC0(void) {
+void afsStub00C(void) {
 }
 
-void func_00251FC8(void) {
+void afsStub010(void) {
 }
 
 s32 afsGetSize(AfsStream *stream) {
@@ -31,10 +31,10 @@ s32 afsGetSectors(AfsStream *stream) {
     return stream->sectors;
 }
 
-void func_00251FE0(void) {
+void afsStub01C(void) {
 }
 
-void func_00251FE8(void) {
+void afsStub020(void) {
 }
 
 s32 afsGetPartitionState(s32 partition) {
@@ -189,10 +189,10 @@ void afsRead(AfsStream *stream, s32 sectors, void *buffer) {
     NO_TAIL_CALL();
 }
 
-void func_00252678(void) {
+void afsStub040(void) {
 }
 
-void func_00252680(void) {
+void afsStub044(void) {
 }
 
 void afsStop(AfsStream *stream) {

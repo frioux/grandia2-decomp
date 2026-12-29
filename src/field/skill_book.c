@@ -111,7 +111,7 @@ s32 SetSkillBookLevelTotal(s32 member) {
 }
 
 /* raises a set skill of an item's book, paid for with the points of its kind */
-s32 SkillBookLearnMagic(s16 id, s16 slot) {
+s32 SetSkillBookLevelUp(s16 id, s16 slot) {
     ItemRecord *items = gItemTable;
     SaveStatus *pack = gSaveData;
     BookSkillSet *sets;

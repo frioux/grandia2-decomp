@@ -13,8 +13,8 @@ extern u16 gMovieKeepDisplay;
 extern s32 gMovieResult;
 extern s32 gMovieShowInfo;
 extern s16 gMovieVolume;
-extern s32 D_0010CBA0;
-extern s32 D_0010CBB8;
+extern s32 gMovieSavedRegisters;
+extern s32 gMovieClearedRegisters;
 extern void MovieFrameStub(void);
 extern void StaffRollDraw(void);
 
@@ -241,7 +241,7 @@ s32 MovieUpdate(void) {
         (*(void (**)(s32, s32 *))syMallocStatSlot)(gMovieHeapStats, gMovieHeapFree);
         (*(void (**)(char *, char *, s32))sprintfSlot)(gMovieDebugText, STR_0010C890, sysDemoMode);
         (*(void (**)(s32, char *))njPrintCSlot)(0x20001, gMovieDebugText);
-        (*(void (**)(char *, char *, s32, s32))sprintfSlot)(gMovieDebugText, STR_0010C8A8, D_0010CBA0, D_0010CBB8);
+        (*(void (**)(char *, char *, s32, s32))sprintfSlot)(gMovieDebugText, STR_0010C8A8, gMovieSavedRegisters, gMovieClearedRegisters);
         (*(void (**)(s32, char *))njPrintCSlot)(0x20002, gMovieDebugText);
         (*(void (**)(char *, char *, s32, s32))sprintfSlot)(gMovieDebugText, STR_0010C8C8, gMoviePlayerParams.workSize, *gMovieHeapFree);
         (*(void (**)(s32, char *))njPrintCSlot)(0x20003, gMovieDebugText);
@@ -254,7 +254,7 @@ s32 MovieUpdate(void) {
         (*(void (**)(s32, char *))njPrintCSlot)(0x20006, gMovieDebugText);
         (*(void (**)(char *, char *, s32))sprintfSlot)(gMovieDebugText, STR_0010C928, (s16)gMovieVolume);
         (*(void (**)(s32, char *))njPrintCSlot)(0x20007, gMovieDebugText);
-        (*(void (**)(char *, char *, s32))sprintfSlot)(gMovieDebugText, STR_0010C938, D_0010CBA0);
+        (*(void (**)(char *, char *, s32))sprintfSlot)(gMovieDebugText, STR_0010C938, gMovieSavedRegisters);
         (*(void (**)(s32, char *))njPrintCSlot)(0x20008, gMovieDebugText);
         value = njCalcTexture(0);
         (*(void (**)(char *, char *, s32))sprintfSlot)(gMovieDebugText, STR_0010C950, value);

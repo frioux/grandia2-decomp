@@ -28,7 +28,7 @@ extern u32 syCblCheckBroadcast(void);
 
 void initAlert(void);
 void exitAlert(void);
-void func_00250C18(s32 result);
+void sysAlertChangedStub(s32 result);
 void drawAlert(s32 index);
 
 /* What a port holds: no card, one with no room, or one a save fits on. */
@@ -105,7 +105,7 @@ void checkSaveArea(void) {
         initAlert();
         njSetBackColor(0, 0, 0);
         result = sysCardCheckResult();
-        func_00250C18(result);
+        sysAlertChangedStub(result);
         while (1) {
             mcStat(0);
             pad = padGetPeripheral(0);
@@ -114,7 +114,7 @@ void checkSaveArea(void) {
                 if (result == BOOT_CARD_FULL) {
                     break;
                 }
-                func_00250C18(result);
+                sysAlertChangedStub(result);
                 printf(STR_003FA938, sysCardSlotState[0], sysCardSlotState[1]);
                 sysCardSlotStateChanged = 0;
             }
@@ -174,7 +174,7 @@ void exitAlert(void) {
 }
 
 /* does nothing */
-void func_00250C18(s32 result) {
+void sysAlertChangedStub(s32 result) {
 }
 
 /* index: the BOOT_CARD_* whose picture is shown */

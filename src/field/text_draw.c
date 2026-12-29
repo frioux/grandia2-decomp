@@ -110,7 +110,7 @@ void TextClear(void) {
 }
 
 /* copies both text bitmaps to their textures, from texture `page` on */
-void TextUpload(s32 page) {
+void TextUploadBoth(s32 page) {
     (*(s32 (**)(s32 *))njSetTextureSlot)(&gTextTexList);
     (*(s32 (**)(s32, s32, s32, s32))njReLoadTextureNumSlot)(page, gTextWork, NJD_TEXATTR_TYPE_MEMORY, 0);
     if (EvtScnrFlagGet(0x8DF) != 0) {

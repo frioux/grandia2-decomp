@@ -330,7 +330,7 @@ s32 CardFormat(s32 port, s32 x, s32 y) {
     to.minute = from.minute;
     to.second = from.second;
     to.pad7 = from.pad7;
-    if (func_00253538(port, gCardFormatFileName, x, y, &to,
+    if (mcStub280(port, gCardFormatFileName, x, y, &to,
                                                                0x800000FF) != 0) {
         return -1;
     }

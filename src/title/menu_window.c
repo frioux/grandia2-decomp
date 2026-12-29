@@ -13,7 +13,7 @@ extern void DrawSprite2D(NJS_SPRITE *, s32, f32, u32);
 #define njSetConstantMaterialFn (*(void (**)(NJS_ARGB *))njSetConstantMaterialSlot)
 
 /* takes a free window and returns its number; 0 also when none is free */
-s32 MenuTableAdd(s32 state, s32 width, s32 height, f32 pri) {
+s32 MenuWindowAdd(s32 state, s32 width, s32 height, f32 pri) {
     MenuWindow *window = gMenuWindowSlots;
     s32 i = 0;
     s32 found;

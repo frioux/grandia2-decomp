@@ -56,7 +56,7 @@ typedef struct {
 extern void MenuMemberPanelsMove();
 extern void MenuDrawMemberPanels();
 extern s32 gMenuMemberPanelFlags;
-extern NJS_TEXANIM gMenuDigitAnim[];
+extern NJS_TEXANIM gMenuNumberAnim[];
 extern NJS_TEXLIST gMsgTexList;
 extern NJS_TEXLIST gMenuTexList;
 extern const NJS_TEXANIM gMenuNumberThinAnim;
@@ -322,7 +322,7 @@ void MenuDrawNumber(s32 value, NJS_SPRITE *sprite, f32 pri, s32 arg2, u8 arg3) {
     number.pri = pri;
     number.color = 0;
     number.wide = 0;
-    if (sprite->tanim != gMenuDigitAnim) {
+    if (sprite->tanim != gMenuNumberAnim) {
         number.wide = 1;
     }
     number.suffix = 0;
@@ -418,7 +418,7 @@ void MenuDrawNumberEx(NJS_SPRITE *sprite, MenuNumber *number) {
             copy.p.x = sprite->p.x;
             copy.p.y = sprite->p.y;
             copy.tlist = &gMenuTexList;
-            copy.tanim = gMenuDigitAnim;
+            copy.tanim = gMenuNumberAnim;
             copy.ang = 0;
             copy.sx = 1.0f;
             copy.sy = 1.0f;

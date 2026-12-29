@@ -31,7 +31,7 @@ extern u32 gMenuRedrawFlags;
 extern s32 gMenuFrame;
 extern NJS_TEXANIM gMenuSkillTextAnim[];
 extern NJS_TEXANIM gMenuMemberLabelAnim[];
-extern NJS_TEXANIM gMenuDigitAnim[];
+extern NJS_TEXANIM gMenuNumberAnim[];
 extern NJS_TEXANIM gMenuMemberMarkAnim[];
 extern NJS_TEXANIM gMenuArrowAnim[];
 extern NJS_TEXLIST gMenuTexList;
@@ -174,7 +174,7 @@ void MenuSkillDrawPage(void) {
             if (row >= 6) {
             sprite.p.x = (screen[2].window.x + 216.0f) + 12.0f;
             sprite.tlist = &gMenuTexList;
-            sprite.tanim = gMenuDigitAnim;
+            sprite.tanim = gMenuNumberAnim;
             sprite.p.y = screen[2].window.y + 1.0f;
             MenuDrawNumber(row / 6, &sprite, -16.0f, 1, 2);
             DrawSprite2D(&sprite, 12, -16.0f, 0x22);

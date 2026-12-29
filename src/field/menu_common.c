@@ -70,7 +70,7 @@ extern NJS_TEXLIST gMenuHeadingTexList;
 extern s32 gMenuRedrawFlags;
 extern TotalsWindows gMenuTotalsWindowPlaces;
 extern Anims gMenuTotalsAnims;
-extern NJS_TEXANIM gMenuDigitAnim[];
+extern NJS_TEXANIM gMenuNumberAnim[];
 extern void MenuDrawNumber(s32 value, NJS_SPRITE *sprite, f32 pri, s32 arg2, u8 digits);
 extern const MenuWindow gMenuHelpWindowPlace;
 extern SpeakerAnims gMsgPortraitAnims;
@@ -184,11 +184,11 @@ void MenuDrawTotalsWindow(s32 which) {
         sprite.p.y = windows.window[which].y + i * 24.0f;
         DrawSprite2D(&sprite, i, -16.0f, 0x22);
         sprite.tlist = &gMenuTexList;
-        sprite.tanim = gMenuDigitAnim;
+        sprite.tanim = gMenuNumberAnim;
         sprite.p.x = windows.window[which].x + 216.0f - 6.0f;
         DrawSprite2D(&sprite, i + 22, -16.0f, 0x22);
     }
-    sprite.tanim = gMenuDigitAnim;
+    sprite.tanim = gMenuNumberAnim;
     sprite.p.x = windows.window[which].x + 144.0f + 6.0f;
     sprite.p.y = windows.window[which].y;
     MenuDrawNumber(save->skillPoints, &sprite, -16.0f, 1, 5);

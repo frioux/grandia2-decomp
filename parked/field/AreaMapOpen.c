@@ -55,7 +55,7 @@ extern u8 *gAreaMapLinks;
 extern Cursor gAreaMapCursor;
 extern Spot gAreaMapSpots[];
 extern u8 gTextEdgeStyle;
-extern u8 *D_00236E58;
+extern u8 *gSaveSystemFlags6Ptr;
 extern u8 gMsgTextColor;
 extern s32 gTextWork;
 extern struct Info { u8 pad[0x2C]; } *gTextTexInfo;
@@ -158,12 +158,12 @@ s32 AreaMapOpen(void) {
             list = gAreaMapPlaceList;
             open = gAreaMapPlaceOpen;
             for (i = 0; i < 8; i++) {
-            if ((D_00236E58[i / 4] >> (7 - ((i * 2) & 7))) & 1) {
+            if ((gSaveSystemFlags6Ptr[i / 4] >> (7 - ((i * 2) & 7))) & 1) {
                 u8 buf[0x50];
                 TextRender render;
                 u8 after[0x40];
                 *list++ = i;
-                if ((D_00236E58[i / 4] >> (7 - (((i * 2) + 1) & 7))) & 1) {
+                if ((gSaveSystemFlags6Ptr[i / 4] >> (7 - (((i * 2) + 1) & 7))) & 1) {
                     *open++ = 1;
                     gMsgTextColor = 0xF;
                 } else {
@@ -187,7 +187,7 @@ s32 AreaMapOpen(void) {
             }
         }
             for (i = 0; i < 8; i++) {
-            if ((D_00236E58[i / 4] >> (7 - ((i * 2) & 7))) & 1) {
+            if ((gSaveSystemFlags6Ptr[i / 4] >> (7 - ((i * 2) & 7))) & 1) {
                 u8 buf[0x50];
                 TextRender render;
                 u8 after[0x40];

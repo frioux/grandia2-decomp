@@ -81,3 +81,6 @@ gCtorsRun = 0x0010D1F8; // type:u32 libgcc, set once the constructors have run
 
 // Named by tools/rename.py (config/renames.txt).
 MovieFrameStub = 0x001097D8; // empty, called once a frame by MovieUpdate
+gMovieRegisters = 0x0010BC84; // type:u32 pointer to the six hardware registers that are saved, zeroed, and written fixed values at shutdown
+gMovieSavedRegisters = 0x0010CBA0; // type:u32 six words copied from the registers at D_0010BC84 before they are zeroed, printed by the debug lines
+gMovieClearedRegisters = 0x0010CBB8; // type:u32 the same six read back after zeroing, printed beside them

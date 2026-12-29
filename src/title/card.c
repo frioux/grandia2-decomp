@@ -17,8 +17,8 @@ extern volatile s32 gTitleWorkBuffer;
 extern u8 *gCardBuffers; /* one allocation, divided into the three below */
 extern u8 *gCardFileList;
 extern u8 *gCardSaveImage;
-extern u8 *D_00187B30;             /* the rest of gCardBuffers: set, never read */
-extern u8 *D_00187B34;
+extern u8 *gCardSpareBuffer;             /* the rest of gCardBuffers: set, never read */
+extern u8 *gCardSpareBuffer2;
 
 extern void *TitleHeapAlloc(s32 size);
 extern void TitleHeapFree(void *block);
@@ -297,9 +297,9 @@ void CardAllocBuffers(void) {
         p += 0x568;
         gCardSaveImage = p;
         p += 0x2404;
-        D_00187B30 = p;
+        gCardSpareBuffer = p;
         p += 0xE88;
-        D_00187B34 = p;
+        gCardSpareBuffer2 = p;
     }
 }
 

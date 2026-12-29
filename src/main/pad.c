@@ -17,13 +17,13 @@ extern PDS_PERIPHERAL padPeripheral;
 extern u8 padPortIds[];
 extern u8 vmsLcdHandles[];
 
-extern s32 D_002AF3A0;
+extern s32 padRawReport;
 extern s32 pdVmsLcdIsReady(s32 handle);
 extern s32 pdVmsLcdWrite(s32 handle, void *image);
 
 void padRepeatSet(s32 delay, s32 interval);
 void padStickToButtons(s16 x, s16 y, u32 *press, u32 *on);
-void func_002515F8(s32 value);
+void padSetRawReport(s32 value);
 
 #define PAD_REPEAT_BUTTONS (PDD_DGT_KU | PDD_DGT_KD | PDD_DGT_KL | PDD_DGT_KR)
 
@@ -90,10 +90,10 @@ PDS_PERIPHERAL *padGetPeripheral(void *owner) {
     padPeripheral.y2 = 0;
     return &padPeripheral;
     run:
-    func_002515F8(0);
+    padSetRawReport(0);
     /* kind is never set: the disc tests a register nothing wrote */
     if (kind == 4) {
-        func_002515F8(1);
+        padSetRawReport(1);
         return pad;
     }
     padPeripheral = *pad;
@@ -200,6 +200,6 @@ s32 sysCheckVmsWarning(void) {
 }
 
 /* Set to whether the game is being given the pad's own report. */
-void func_002515F8(s32 value) {
-    D_002AF3A0 = value;
+void padSetRawReport(s32 value) {
+    padRawReport = value;
 }

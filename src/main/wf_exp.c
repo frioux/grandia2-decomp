@@ -16,7 +16,7 @@ s32 matherr(struct exception *);
 f32 dptofp(double);
 double __extendsfdf2(f32) __attribute__((const));
 extern double __infinity;
-extern s32 _LIB_VERSION;
+extern s32 __fdlib_version;
 f32 func_0027E748(f32) __attribute__((const));
 f32 __ieee754_expf(f32);
 
@@ -25,18 +25,18 @@ f32 expf(f32 x) {
     struct exception exc;
 
     z = __ieee754_expf(x);
-    if (_LIB_VERSION == -1) return z;
+    if (__fdlib_version == -1) return z;
     if (finitef(x)) {
         if (x > 8.8721679688e+01f) {
             exc.type = 3;
             exc.name = STR_003FECD8;
             exc.err = 0;
             exc.arg1 = exc.arg2 = __extendsfdf2(x);
-            if (_LIB_VERSION == 0)
+            if (__fdlib_version == 0)
                 exc.retval = 3.4028234663852886e+38;
             else
                 exc.retval = __infinity;
-            if (_LIB_VERSION == 2)
+            if (__fdlib_version == 2)
                 *__errno() = 34;
             else if (!matherr(&exc)) {
                 *__errno() = 34;
@@ -50,7 +50,7 @@ f32 expf(f32 x) {
             exc.err = 0;
             exc.arg1 = exc.arg2 = __extendsfdf2(x);
             exc.retval = 0.0;
-            if (_LIB_VERSION == 2)
+            if (__fdlib_version == 2)
                 *__errno() = 34;
             else if (!matherr(&exc)) {
                 *__errno() = 34;
