@@ -1,4 +1,3 @@
-/* Score 250: registers in the party set-up loops. */
 #include "common.h"
 
 typedef struct {
@@ -52,13 +51,12 @@ typedef struct {
 } Name;
 
 extern Name D_00238978[];
-extern s8 gDebugEnabled;
-#define FLAG gDebugEnabled
-#define FLAG gDebugEnabled
+/* matching quirk: gcse numbers these two by a hash of their names, so the labels decide their registers */
+extern s8 gDebugEnabled __asm__("gDebugEnabled");
 extern Saved *D_0023A35C;
 extern Member *gMembers;
 extern Level *D_0023A364;
-extern s32 D_0023A3A4;
+extern s32 D_0023A3A4 __asm__("D_0023A3A4+0");
 extern s32 func_00206898(void);
 extern Member *MemberEquip(Member *member, s8 stat, s16 amount, s32 arg3);
 
@@ -66,7 +64,7 @@ extern Member *MemberEquip(Member *member, s8 stat, s16 amount, s32 arg3);
 void MenuCommitPartyChanges(void) {
     Member *member;
     Saved *saved;
-    Level *level;
+    Level *level = D_0023A364;
     s32 i;
     s32 j;
     s32 exp;
@@ -85,7 +83,7 @@ void MenuCommitPartyChanges(void) {
             level += i * 99;
         }
         member->exp = exp;
-        if (FLAG == 1 && !(D_0023A3A4 & 0x10)) {
+        if (gDebugEnabled == 1 && !(D_0023A3A4 & 0x10)) {
             member->exp += func_00206898();
         }
         exp = member->exp;

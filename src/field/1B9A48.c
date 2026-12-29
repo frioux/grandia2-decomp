@@ -1,5 +1,3 @@
-/* Score 260: right length; registers and order differ. */
-/* G: 8 */
 #include "common.h"
 #include "slots.h"
 
@@ -92,7 +90,7 @@ void MenuDrawMemberStat(s32 index, s32 label, f32 x, f32 y) {
     sprite.sx = 1.0f;
     sprite.sy = 1.0f;
     sprite.p.z = 0.0f;
-    ((s32 (**)(void *, void *, s32)) memcpySlot)[0](&member, source, sizeof(Member));
+    ((void *(*)(void *, void *, s32))*(s32 *)memcpySlot)(&member, source, sizeof(Member));
     MemberRecalcStats(&member, 0, 0, 0, 3);
     anim.texid = label;
     for (column = 0; column < 2; column++) {

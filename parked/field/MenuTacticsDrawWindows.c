@@ -35,7 +35,7 @@ extern MenuState gMenuState;
 extern Party *gSaveData;
 extern Chara *gMembers;
 extern s32 gMenuMemberCount;
-extern s32 gMenuMembers[];
+extern const s32 gMenuMembers[];
 extern u16 gMenuPage;
 extern void MenuDrawHighlightBar(s32 width, s32 height, f32 x, f32 y);
 extern void MenuTacticsDrawChoices(s32 chosen);

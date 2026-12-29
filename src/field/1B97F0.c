@@ -1,4 +1,3 @@
-/* Score 390: right length; registers, operands or order differ. */
 #include "common.h"
 #include "field_draw.h"
 #include "slots.h"
@@ -14,7 +13,7 @@ typedef struct {
     u8 unk28[0x44];
 } Member;
 
-#define sysMemcpy (((s32 (**)(void *, void *, s32))memcpySlot)[0])
+#define sysMemcpy ((void *(*)(void *, void *, s32))*(s32 *)memcpySlot)
 
 extern Member *gMembers;
 extern NJS_TEXLIST gMenuTexList;
@@ -27,11 +26,11 @@ void MenuDrawMemberLevel(s32 index, f32 x, f32 y) {
     Member member;
     NJS_SPRITE sprite;
 
+    sprite.tlist = &gMenuTexList;
+    sprite.tanim = gMenuDigitAnim;
     sprite.ang = 0;
     sprite.sx = 1.0f;
     sprite.sy = 1.0f;
-    sprite.tlist = &gMenuTexList;
-    sprite.tanim = gMenuDigitAnim;
     sprite.p.z = 0.0f;
     sysMemcpy(&member, &gMembers[index], sizeof(Member));
     MemberRecalcStats(&member, 0, 0, 0, 3);

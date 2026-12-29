@@ -1,5 +1,3 @@
-/* Score 210: right length; which registers hold the looked-up object and its
- * model, and one loop-bound instruction. */
 #include "common.h"
 #include "slots.h"
 
@@ -38,6 +36,7 @@ extern Obj1CF6F8 *PartyMemberGet(s32 index);
 void PartyTrailRefill(void) {
     s32 place = 0;
     s32 i;
+    s32 count = 0;
     f32 *from;
     Trail1CF6F8 *trail = PartyGetState()->trail;
     trail->head = 0;
@@ -51,16 +50,14 @@ void PartyTrailRefill(void) {
             f32 step;
             s32 k;
             s32 end;
-            k = 5;
-            o->follow = k;
-            end = place + k;
+            count = 5;
+            o->follow = count;
+            end = place + count;
             dx = to[0] - from[0];
             dz = to[1] - from[1];
             step = sqrtf((((dx / 5.0f) * (dx / 5.0f)) + ((dz / 5.0f) * (dz / 5.0f))) + ((dz / 5.0f) * (dz / 5.0f)));
-            do {
-            }
-            while (0);
-            for (k = place; k < (place + 7); k++) {
+
+            for (k = place; k < end + 2; k++) {
                 f32 r = (k - place) / 5.0f;
                 Entry1CF6F8 *e = &trail->entries[k];
                 e->unkC = 0;

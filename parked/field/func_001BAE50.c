@@ -101,9 +101,9 @@ void func_001BAE50(SpellPlace *place, s32 id, s32 level, s32 member) {
         sprite.p.y = place->y;
         sprite.sy = 1.0f;
         sprite.p.x = place->x + 24.0f;
-        sprite.ang = 0;
-        sprite.sx = 1.0f;
         sprite.p.z = 0.0f;
+        sprite.sx = 1.0f;
+        sprite.ang = 0;
         sprite.tanim = D_00237A60;
         DrawSprite2D(&sprite, 1, -16.0f, 0x22);
         sprite.tlist = &gMenuTexList;

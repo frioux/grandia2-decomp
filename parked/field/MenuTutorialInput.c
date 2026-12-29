@@ -177,7 +177,7 @@ s32 SndSetVolume(s32 handle, s32 volume, s32 time);
 void SndFree(s32 handle);
 extern FieldPad *gFieldPad;
 extern u16 gMenuPage;
-extern u8 gMenuWheelPages[];
+extern const u8 gMenuWheelPages[];
 extern void MsgPlaySound(s32 sound);
 
 inline static s32 Zero(s32 page, s32 other, s32 zero) {

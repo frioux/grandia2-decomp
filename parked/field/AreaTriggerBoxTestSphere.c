@@ -1,6 +1,8 @@
 /* Score 1200: the collision loops; register use differs. */
 #include "common.h"
 #include "slots.h"
+#undef njUnitMatrix
+#define njUnitMatrix ((s32 (*)(s32))*(s32 *)njUnitMatrixSlot)
 
 typedef struct  {
     u8 pad0[8];

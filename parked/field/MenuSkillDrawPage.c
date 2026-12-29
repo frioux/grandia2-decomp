@@ -41,7 +41,7 @@ extern s32 gMenuState[];
 extern s32 gMenuMemberCount;
 extern s32 gMenuMembers[];
 extern s32 gMenuMemberStates[];
-extern u32 gMenuRedrawFlags;
+extern const u32 gMenuRedrawFlags;
 extern s32 gMenuFrame;
 extern Member *gMembers;
 extern Row *D_0023A380;

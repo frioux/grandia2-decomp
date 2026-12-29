@@ -1,4 +1,3 @@
-/* Score 360: registers of the hoisted loads before the loop. */
 #include "common.h"
 #include "field_draw.h"
 
@@ -10,14 +9,13 @@ typedef struct {
     f32 pri;
     s32 color;
     s32 wide; /* 1: the second set of digits; 2: the icon set */
-    s32 suffix;
 } Number;
 
 extern NJS_TEXLIST gMsgTexList;
 extern NJS_TEXLIST gMenuTexList;
 extern NJS_TEXANIM gMenuDigitAnim[];
 extern NJS_TEXANIM D_00242300;
-extern NJS_TEXANIM D_00242318;
+extern const NJS_TEXANIM D_00242318;
 extern s32 FldIntToDigits(s32 value, u8 *out, s32 length);
 extern s32 FldIntToDigitsN(s32 value, u8 *out, s32 length);
 
@@ -32,13 +30,12 @@ void MenuDrawNumberEx(NJS_SPRITE *sprite, Number *number) {
     s32 i;
     s32 length;
     u8 *d;
-    s32 suffix;
 
     tlist = sprite->tlist;
     tanim = sprite->tanim;
     thin = D_00242300;
     wide = D_00242318;
-    suffix = number->suffix;
+
     sprite->tlist = &gMsgTexList;
     for (i = 0; i < 2; i++) {
         if (i == 0) {
@@ -67,7 +64,7 @@ void MenuDrawNumberEx(NJS_SPRITE *sprite, Number *number) {
             break;
         }
     }
-    if (suffix == 3) {
+    if (number->suffix == 3) {
         sprite->tanim = &wide;
         sprite->tanim->u1 = 0xB4;
         sprite->tanim->u2 = 0xC0;

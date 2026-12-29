@@ -58,7 +58,7 @@ f32 AreaTriggerBoxDistance(f32 *at, Box1D15A8 *box, f32 reach) {
     if (!(flags & 4)) {
         turned = 0;
     }
-    (*((void (**)(void)) njPushMatrixExSlot))();
+    ((s32 (*)(void))*(s32 *)njPushMatrixExSlot)();
     x = box->x;
     y = box->y;
     z = box->z;
