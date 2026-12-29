@@ -1,3 +1,4 @@
+/* score 1470 */
 /* 2060: structure right, register allocation and the loop-invariant shifts differ. */
 #include "common.h"
 
@@ -13,15 +14,14 @@ extern void FlushCache(s32);
 extern void sceGsExecLoadImage(u8 *, s32);
 extern void sceGsSyncPath(s32, s32);
 
-/* Interrupts off, retried until the CPU's status register agrees. */
-static __inline__ void disable(void) {
+inline static void disable(void) {
     u32 status;
-
     do {
-        __asm__ volatile("di");
-        __asm__ volatile("sync.p");
-        __asm__ volatile("mfc0 %0, $12" : "=r"(status));
-    } while (status & 0x10000);
+        asm volatile("di");
+        asm volatile("sync.p");
+        asm volatile("mfc0 %0, $12" : "=r"(status));
+    }
+    while (status & 0x10000);
 }
 
 void func_00273690(u32 *tex, s32 data) {
@@ -34,25 +34,24 @@ void func_00273690(u32 *tex, s32 data) {
     s32 step;
     s32 y;
     s32 addr;
-
     if (info[7] == 0) {
         thBitBlt_Entry(tex, data);
         return;
     }
-    format = ((u16 *)tex)[13] & 0x7F00;
+    format = ((u16 *) tex)[13] & 0x7F00;
     switch (format) {
-    case 0x500:
-        psm = 0x14;
-        break;
-    case 0x600:
-    case 0x700:
-    case 0x800:
-        if (format == 0x500 || format == 0x600) {
+        case 0x500:
+            psm = 0x14;
+            break;
+        case 0x600:
+        case 0x700:
+        case 0x800:
+            if ((format == 0x500) || (format == 0x600)) {
             psm = 0x14;
         } else {
             psm = 0x13;
         }
-        break;
+            break;
     }
     addr = data;
     lines = (func_00272630(tex) + 0x7FFFE) / 0x7FFFF;
@@ -60,16 +59,18 @@ void func_00273690(u32 *tex, s32 data) {
     height = func_00273D48(info);
     step = height / lines;
     while (height > 0) {
-        s32 h = step < height ? step : height;
-
+        s32 h = (step < height) ? (step) : (height);
         sceGsSetDefLoadImage(D_BBB3F0, info[7], bw, psm, 0, y, func_00273CF8(info), h);
         height -= step;
         FlushCache(0);
-        y += step;
         disable();
         sceGsExecLoadImage(D_BBB3F0, addr);
         sceGsSyncPath(0, 0);
-        __asm__ volatile("ei");
+        asm volatile("ei");
         addr += func_00272678(tex, step);
+        do {
+        }
+        while (0);
+        y += step;
     }
 }

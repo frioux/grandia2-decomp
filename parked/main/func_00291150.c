@@ -1,4 +1,4 @@
-/* score 685: the order the globals are loaded in and which register holds the texture word. */
+/* score 405: the order the globals are loaded in and which register holds the texture word. */
 #include "common.h"
 /* G: 8 */
 
@@ -11,13 +11,15 @@ u64 *func_00291150(u64 *p, s32 x, s32 y) {
     u32 *w = (u32 *) p;
     u64 tex;
     u64 high;
-    y = ((y >> 1) + 0x800) - (D_00401A90 >> 1);
+    s32 temp_new;
     tex = D_00401A84 | 0x29404000;
     tex |= 1UL << 61;
     high = 0xE800UL << 20;
     tex |= (((u64) D_00401A88) << 37) | high;
     tex |= 1UL << 52;
+    temp_new = (y >> 1) + 0x800;
     x = (x + 0x800) - (D_00401A8C >> 1);
+    y = temp_new - (D_00401A90 >> 1);
     p[0] = 0x1000000000000008UL;
     p[1] = 0xE;
     p[2] = 0;

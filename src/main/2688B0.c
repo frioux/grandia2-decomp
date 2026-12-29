@@ -33,3 +33,49 @@ void func_002689E0(f32 *m, s32 angle) {
     m[1] = sinf(a);
     m[5] = cosf(a);
 }
+
+typedef struct  {
+    f32 m[4][4];
+} M;
+extern M *D_002E6BA0;
+
+typedef struct  {
+    f32 w;
+    f32 x;
+    f32 y;
+    f32 z;
+} Quat;
+extern s64 __extendsfdf2(f32);
+extern s64 sqrt(s64);
+extern f32 dptofp(s64);
+static __inline__ f32 sqrtf_(f32 v) { __extendsfdf2(v); return dptofp(sqrt(__extendsfdf2(v))); }
+
+void func_00268A78(M *m, Quat *q) {
+    f32 w;
+    f32 x;
+    f32 y;
+    f32 z;
+    f32 s;
+    if (m == 0) {
+        m = D_002E6BA0;
+    }
+    func_0025D860((f32 *)m);
+    w = q->w;
+    x = q->x;
+    y = q->y;
+    z = q->z;
+    s = 1.0f / sqrtf_(w * w + x * x + y * y + z * z);
+    w *= s;
+    x *= s;
+    y *= s;
+    z *= s;
+    m->m[0][0] = 1.0f - 2.0f * (y * y + z * z);
+    m->m[1][0] = 2.0f * x * y - 2.0f * z * w;
+    m->m[1][1] = 1.0f - 2.0f * (x * x + z * z);
+    m->m[0][1] = 2.0f * x * y + 2.0f * z * w;
+    m->m[2][0] = 2.0f * x * z + 2.0f * y * w;
+    m->m[0][2] = 2.0f * x * z - 2.0f * y * w;
+    m->m[2][1] = 2.0f * y * z - 2.0f * x * w;
+    m->m[1][2] = 2.0f * y * z + 2.0f * x * w;
+    m->m[2][2] = 1.0f - 2.0f * (x * x + y * y);
+}

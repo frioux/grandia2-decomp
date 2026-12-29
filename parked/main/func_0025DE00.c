@@ -1,4 +1,4 @@
-/* levers best, score 348. */
+/* levers best, score 348; note the disc uses index [i + 1] for every array in the loop, this draft does not. */
 #include "common.h"
 
 typedef struct  {

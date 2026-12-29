@@ -1,34 +1,39 @@
 /* Sony PS2 SDK library code: see THIRD_PARTY.md. */
-/* score 970 */
+/* score 340: registers of the two strings and the form of the second copy loop. */
 #include "common.h"
-s32 printf(const char *, ...);
-void sceSifExitRpc(void);
+
+s32 printf();
+void func_002A7400(void);
 void sceSifInitRpc(s32);
 s32 sceSifRebootIop(char *);
-s32 sceSifResetIop(char *, s32);
-extern char _sceSifRebootUdnlStr[];
-extern char _sceSifRebootTooLongFmt[];
+s32 func_002A99B0(char *, s32);
+extern char D_004012D0[];
+extern char D_004012E0[];
+
 s32 sceSifRebootIop(char *arg0) {
     char buf[0x50];
     char *s;
     char *src;
     u8 *d;
-    src = _sceSifRebootUdnlStr;
-    for (s = arg0; *s != 0; s++) {
+    src = D_004012D0;
+    for (s = arg0; (*s) != 0; s++) {
     }
-    if ((u32)(s + 11 - arg0) > 0x50) {
-        printf(_sceSifRebootTooLongFmt, arg0);
+    if (((u32) ((s + 11) - arg0)) > 0x50) {
+        printf(D_004012E0, d);
         return 0;
     }
     sceSifInitRpc(0);
-    sceSifExitRpc();
+    func_002A7400();
     d = buf;
-    while (*src != 0) {
-        *d++ = *src++;
+    while ((*src) != 0) {
+        do {
+            *(d++) = *(src++);
+        }
+        while (0);
     }
-    while (*arg0 != 0) {
-        *d++ = *arg0++;
+    for (s = arg0; (*s) != 0; s++) {
+        *(d++) = *s;
     }
     *d = 0;
-    return sceSifResetIop(buf, 0);
+    return func_002A99B0(buf, 0);
 }

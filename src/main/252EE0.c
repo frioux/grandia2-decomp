@@ -1,4 +1,3 @@
-/* score 75: the saved registers holding the name and the -2 are swapped. */
 #include "common.h"
 
 typedef struct  {
@@ -86,11 +85,11 @@ s32 func_00252EE0(s32 slot, const char *name, Info *info) {
         info->unk11 = 0;
         return 0;
     }
-    do {
-        if (result == (-2)) {
-            return -0xFD;
-        }
+    if (result == (-2)) {
+        return -0xFD;
     }
-    while (0);
-    return (result < (-10)) ? (-0xFF) : (-0xFB);
+    if (result < (-10)) {
+        return -0xFF;
+    }
+    return -0xFB;
 }

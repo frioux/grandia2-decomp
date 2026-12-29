@@ -1,4 +1,4 @@
-/* permuter best, score 380: the allocator tick (merges free neighbours onto the spare list).
+/* permuter best, score 350: the allocator tick (merges free neighbours onto the spare list).
    It may carry permuter constructs; check them against the disc before trusting one. */
 #include "common.h"
 
@@ -20,6 +20,8 @@ void func_00270B40(void) {
     Block *spare = D_00BBB308;
     Block *next;
     Block *prev;
+    s16 temp_new;
+    temp_new = prev->size;
     do {
         s32 size = b->size;
         do {
@@ -30,7 +32,7 @@ void func_00270B40(void) {
                 } else {
                     prev = b->prev;
                     available += (b->size = size & 0x1FFFFFFF);
-                    if ((prev == 0) || (prev->size <= 0)) {
+                    if ((prev == 0) || (temp_new <= 0)) {
                         goto check;
                     }
                     merge:

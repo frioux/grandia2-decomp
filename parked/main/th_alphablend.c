@@ -1,4 +1,4 @@
-/* 10: one move reads a different register. */
+/* score 5: the zero of case 10 goes to the other saved register. */
 #include "common.h"
 
 /* a GS register write: value, register number, and what else the packet needs */
@@ -27,8 +27,7 @@ void th_alphablend(Reg *reg) {
         case 6:
             break;
         case 10:
-            b = 0;
-            a = b;
+            a = b = 0;
             d = 2;
             break;
         }
@@ -50,7 +49,7 @@ void th_alphablend(Reg *reg) {
             scePrintf(D_003FE670, njBlendDstMode);
         }
     } else {
-        scePrintf(D_003FE6A8, 0);
+        scePrintf(D_003FE6A8, D_002E718C);
     }
     reg->unk8 = 0x42;
     reg->reg = number;

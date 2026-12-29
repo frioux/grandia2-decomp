@@ -1,5 +1,5 @@
+/* score 20 */
 #include "common.h"
-/* score 110: the fade counter is decremented one instruction later, and one register pair is stored in the other order. */
 
 typedef struct  {
     u64 data;
@@ -16,6 +16,7 @@ void func_00260808(void);
 void func_0025FCF8(void) {
     Tag *p;
     s32 count;
+    s32 temp_new;
     if (D_002E70C8 == 0) {
         return;
     }
@@ -25,9 +26,12 @@ void func_0025FCF8(void) {
     p++;
     D_002E70C8--;
     p->reg = 0x3F;
+    do {
+    }
+    while (0);
     p->data = 0;
     p++;
-    p->data = func_0025FF88() | (((u64) 0x9D00) << 17);
+    p->data = func_0025FF88(count) | (((u64) 0x9D00) << 17);
     p->reg = 0x4E;
     p++;
     p->data = 0x30000;
@@ -83,7 +87,8 @@ void func_0025FCF8(void) {
     p->data = 0;
     func_002604D8();
     p++;
-    count = (((s32) p) - ((s32) D_00420180)) >> 4;
+    temp_new = (((s32) p) - ((s32) D_00420180)) >> 4;
+    count = temp_new;
     func_00260530(D_00420180, count);
     func_00260808();
 }

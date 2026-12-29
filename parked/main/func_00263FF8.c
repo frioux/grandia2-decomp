@@ -1,4 +1,4 @@
-/* score 680: the disc builds -2 and -1 with lui and ori, and schedules the fog stores earlier. */
+/* score 610: the disc builds -2 and -1 with lui and ori, and schedules the fog stores earlier. */
 #include "common.h"
 
 typedef struct  {
@@ -15,7 +15,7 @@ extern f32 D_002E7174;
 extern u32 D_008459D4;
 extern u32 D_008459D8;
 extern s32 D_00845C74;
-extern s8 D_00845C68;
+extern s16 D_00845C68;
 extern s32 D_00855780;
 extern s32 D_008554F8;
 extern s32 D_00845C6C;
@@ -34,7 +34,7 @@ void func_00263FF8(void) {
     p->zFar = zFar;
     p->zNear = zNear;
     p->scale = 1.0f / (zFar - zNear);
-    p->unused = 0;
+    p->unused = -0x800;
     D_008459D4 = 0xFFFFFFFE;
     D_008459D8 = 0xFFFFFFFF;
     D_00845C74 = 2;

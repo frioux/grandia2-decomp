@@ -1,4 +1,4 @@
-/* score 1097: the disc keeps one fewer saved register in the walk over the heap. */
+/* score 977: the disc keeps fewer saved registers in the walk over the heap. */
 #include "common.h"
 
 typedef struct {
@@ -53,15 +53,15 @@ void *memAlloc(s32 size) {
                 break;
             }
             {
-                Block *block = &D_0040DAD0[next];
+                s32 *size_ = &D_0040DAD0[next].size;
                 u32 gap = lowest - prev;
 
                 if (last != 0x400) {
                     gap -= D_0040DAD0[last].size;
                 }
-                scePrintf(STR_003FD4E8, block->data, block->size, gap, total);
+                scePrintf(STR_003FD4E8, D_0040DAD0[next].data, *size_, gap, total);
                 prev = lowest;
-                total += block->size;
+                total += *size_;
             }
         }
         for (;;) {
