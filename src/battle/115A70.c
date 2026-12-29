@@ -12,18 +12,18 @@ typedef struct {
     s32 color;
     s32 uv;
 } Quad00115A70;
-extern Fade00115A70 *D_0016CBD4;
-extern u8 D_0016CBE8[];
-extern void func_0010B0B0(Quad00115A70 *, s32);
-extern void func_0010DEB8(Quad00115A70 *, f32, s32, u32);
-extern void func_0010B130(Quad00115A70 *);
+extern Fade00115A70 *btlScreenEffectFade;
+extern u8 btlScreenFxTexList[];
+extern void BtlKeyListAlloc8(Quad00115A70 *, s32);
+extern void BtlDrawTriangle2D(Quad00115A70 *, f32, s32, u32);
+extern void BtlKeyListFree8(Quad00115A70 *);
 
-void func_00115A70(void) {
-    Fade00115A70 *fade = D_0016CBD4;
+void FrameEffectBlurDraw(void) {
+    Fade00115A70 *fade = btlScreenEffectFade;
     Quad00115A70 quad;
     s32 i;
     ((void (*)(s32))*(s32 *)njTextureFilterModeSlot)(0);
-    ((s32 (*)(void *))*(s32 *)njSetTextureSlot)(D_0016CBE8);
+    ((s32 (*)(void *))*(s32 *)njSetTextureSlot)(btlScreenFxTexList);
     ((s32 (*)(s32))*(s32 *)njSetTextureNumSlot)(0);
     switch (fade->state) {
         case 0:
@@ -34,7 +34,7 @@ void func_00115A70(void) {
             if (fade->color > 0xFF606060) {
             fade->color += 0xFFFDFDFE;
         }
-            func_0010B0B0(&quad, 4);
+            BtlKeyListAlloc8(&quad, 4);
             ((f32 *)quad.position)[0] = 0.0f;
             ((f32 *)quad.position)[1] = 0.0f;
             ((f32 *)quad.position)[2] = 640.0f;
@@ -54,8 +54,8 @@ void func_00115A70(void) {
             for (i = 0; i < 4; i++) {
             ((u32 *)quad.color)[i] = fade->color;
         }
-            func_0010DEB8(&quad, -3.0f, 2, 0x80000022);
-            func_0010B130(&quad);
+            BtlDrawTriangle2D(&quad, -3.0f, 2, 0x80000022);
+            BtlKeyListFree8(&quad);
             break;
     }
     ((void (*)(s32))*(s32 *)njTextureFilterModeSlot)(1);

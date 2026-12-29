@@ -10,7 +10,7 @@ extern Slot0010A498 btlEnemies[8];
 extern u8 D_001655DC[8];
 
 /* Gives each kind of enemy in the encounter's list a slot of its own. */
-void func_0010A498(void) {
+void BtlEnemyRecordsInit(void) {
     Slot0010A498 *slot;
     u8 *code;
     s32 i;

@@ -2,7 +2,7 @@
 #include "slots.h"
 #include "battle.h"
 
-extern s32 D_0016CB3C;
+extern s32 btlHeldSeHandle;
 extern s32 D_0016CB40;
 
 /* Loads a sample bank from data in steps, one a call; 1 when it is loaded. */
@@ -14,7 +14,7 @@ s32 BankLoadAsync(s32 bank, void *data) {
         for (handle = 0x40; handle < 0x60; handle++) {
 ((s32 (*)(s32))*(s32 *)sdStopSlot)(handle);
         }
-        D_0016CB3C = 0x40;
+        btlHeldSeHandle = 0x40;
         D_0016CB40 = bank;
         return 0;
     } else if (D_0016CB40 == -1) {

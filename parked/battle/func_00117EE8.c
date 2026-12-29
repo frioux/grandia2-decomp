@@ -1,10 +1,10 @@
 /* Parked: score 170. At the end of the loop over the chunks the disc loads the next header into one register and
-   copies it to the other (as in func_0012A910). */
+   copies it to the other (as in EnvStageZoneInit). */
 #include "common.h"
 #include "slots.h"
 
 /* Shakes every vertex of a model about where it rests. */
-void func_00117EE8(s32 *part, s32 *rest, f32 width, f32 height, f32 depth) {
+void ModelVlistJitter(s32 *part, s32 *rest, f32 width, f32 height, f32 depth) {
     s32 header;
     f32 *to;
     f32 *from;

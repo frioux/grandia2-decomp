@@ -32,9 +32,9 @@ typedef struct {
     u8 pad0[0x1E8];
     Member0010A8F0 *members;
 } Party0010A8F0;
-extern Party0010A8F0 *D_00161804;
+extern Party0010A8F0 *btlHandoff;
 extern s32 btlReward;
-extern Level0010A8F0 (*D_00161B08)[99];
+extern Level0010A8F0 (*gLevelTables)[99];
 
 /* Adds n to v, which stays within 0 and max. */
 #define ADD(v, n, max)  \
@@ -48,7 +48,7 @@ extern Level0010A8F0 (*D_00161B08)[99];
 
 /* Gives the party its experience and raises the levels it reaches. */
 void func_0010A8F0(void) {
-    Member0010A8F0 *member = D_00161804->members;
+    Member0010A8F0 *member = btlHandoff->members;
     Level0010A8F0 *next;
     s32 i;
 
@@ -56,7 +56,7 @@ void func_0010A8F0(void) {
         if (member->hp > 0) {
             ADD(member->experience, btlReward, 9999999);
             if (member->level < 99) {
-                next = D_00161B08[0] + member->level + i * 99;
+                next = gLevelTables[0] + member->level + i * 99;
                 while (member->level < 99 && member->experience >= next->experience) {
                     member->level++;
                     ADD(member->maxHp, next->gain4, 9999);

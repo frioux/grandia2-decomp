@@ -44,7 +44,7 @@ extern char D_001673E0[];
 extern char D_001673F0[];
 extern char D_00167400[];
 
-void func_00114880(void) {
+void BtlDebugTexturePage(void) {
     Corner00114880 corner[4];
     Texture00114880 *texture;
     Image00114880 *image;

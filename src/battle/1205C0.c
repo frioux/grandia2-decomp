@@ -14,13 +14,13 @@ typedef struct {
     void (*draw)(void);
 } Unk16D4E8;
 extern Unk16D4E8 btlSparks[];
-extern void *func_0010F410(s32);
-extern void func_00120A80(void);
+extern void *BattleAlloc(s32);
+extern void BtlSparkBurstUpdate(void);
 extern void SparkDraw(void);
-extern void func_00120EC8(void);
-extern void func_00121260(void);
+extern void BtlShardBurstUpdate(void);
+extern void BtlShardBurstDraw(void);
 
-void func_001205C0(s32 type, Vec3 *pos, s32 arg2) {
+void SparkSpawn(s32 type, Vec3 *pos, s32 arg2) {
     Unk16D4E8 *e = btlSparks;
     s32 i;
     void **work;
@@ -43,14 +43,14 @@ void func_001205C0(s32 type, Vec3 *pos, s32 arg2) {
     case 4:
     case 5:
     case 6:
-        work = func_0010F410(0x104);
-        e->update = func_00120A80;
+        work = BattleAlloc(0x104);
+        e->update = BtlSparkBurstUpdate;
         e->draw = SparkDraw;
         break;
     case 8:
-        work = func_0010F410(0x274);
-        e->update = func_00120EC8;
-        e->draw = func_00121260;
+        work = BattleAlloc(0x274);
+        e->update = BtlShardBurstUpdate;
+        e->draw = BtlShardBurstDraw;
         break;
     default:
         return;

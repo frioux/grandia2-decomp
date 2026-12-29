@@ -1,7 +1,7 @@
 #include "common.h"
 
 /* Copies a glyph of 24 rows into a 16-bit image: its set pixels in white. */
-void func_00116770(u8 *glyph, u16 *image, s32 offset, s32 width, f32 stride) {
+void TextGlyphBlitShadowed(u8 *glyph, u16 *image, s32 offset, s32 width, f32 stride) {
     s32 row;
     s32 n;
 

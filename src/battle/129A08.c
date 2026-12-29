@@ -49,7 +49,7 @@ typedef struct {
 
 extern Unit00129A08 D_00161B18_[] asm("btlUnits");
 extern s32 BtlCircleSegIntersect(Point00129A08 *, Circle00129A08 *, Segment00129A08 *);
-extern void func_00129750(Sweep00129A08 *, s32, s32);
+extern void BtlPathMarkBlockedSide(Sweep00129A08 *, s32, s32);
 
 #define DIST(ax, az, bx, bz) njSqrt(((ax) - (bx)) * ((ax) - (bx)) + ((az) - (bz)) * ((az) - (bz)))
 
@@ -133,7 +133,7 @@ s32 BtlPathAvoidHeading(Unit00129A08 *unit, Vec3f *target, f32 reach, s32 mode) 
         }
     }
     if (nearest < 12) {
-        func_00129750(p, nearest, 0);
+        BtlPathMarkBlockedSide(p, nearest, 0);
     }
     {
         u8 *src = (u8 *) &p->saved;
@@ -144,7 +144,7 @@ s32 BtlPathAvoidHeading(Unit00129A08 *unit, Vec3f *target, f32 reach, s32 mode) 
         }
     }
     if (nearest < 12) {
-        func_00129750(p, nearest, 1);
+        BtlPathMarkBlockedSide(p, nearest, 1);
     }
     if (p->left > 0x8000) {
         if (p->right <= 0x7FFF) {

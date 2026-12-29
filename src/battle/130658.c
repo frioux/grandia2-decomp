@@ -38,8 +38,8 @@ typedef struct {
     Colour00130658 end_colour;  /* +0x2C */
 } Trail00130658;
 
-extern Trail00130658 *D_0016F2E8[];
-extern void *func_0010F410(s32);
+extern Trail00130658 *pointTrails[];
+extern void *BattleAlloc(s32);
 extern void BattleFree(void *);
 
 #define PUSH (*(void (**)(void)) njPushMatrixExSlot)
@@ -58,7 +58,7 @@ extern void BattleFree(void *);
 
 /* Draws the trails: a tube through each one's samples, thinning and fading
    from the newest to the oldest. */
-void func_00130658(void) {
+void FxTrailDraw(void) {
     Vec00130658 point;
     Vec00130658 ring;
     s32 yaw;
@@ -87,13 +87,13 @@ void func_00130658(void) {
     f32 *walk2;
 
     for (i = 0; i < 16; i++) {
-        trail = D_0016F2E8[i];
+        trail = pointTrails[i];
         if (trail == NULL) {
             continue;
         }
         yaw = 0;
         flip = 0;
-        vertices = func_0010F410((trail->sides + 1) << 5);
+        vertices = BattleAlloc((trail->sides + 1) << 5);
         PUSH();
         njUnitMatrix(0);
         SAMPLE(sample, trail->head);

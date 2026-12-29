@@ -19,14 +19,14 @@ typedef struct {
     f32 scale;
 } MovieView;
 
-extern s32 D_00161884;
-extern s32 D_00161894;
+extern s32 btlAbortStatus;
+extern s32 btlMovieReady;
 extern void *btlMoviePlayer;
 extern MovieView btlMovieView;
 
 static inline void MovieViewReset(f32 width, f32 height) {
     btlMovieView.unk0 = 0xFF;
-    D_00161894 = 1;
+    btlMovieReady = 1;
     btlMovieView.scale = 1.0f;
     btlMovieView.width = width;
     btlMovieView.height = height;
@@ -37,10 +37,10 @@ static inline void MovieViewReset(f32 width, f32 height) {
 }
 
 /* Starts the movie system, once, for use in the battle. */
-void func_00114D80(void) {
+void BtlMovieInit(void) {
     Params00114D80 params;
 
-    if (D_00161894 == 0 && D_00161884 == 0) {
+    if (btlMovieReady == 0 && btlAbortStatus == 0) {
         (*(void (**)(void *, s32, s32))memsetSlot)(&params, 0, sizeof(params));
         params.unk0 = 0x38;
         params.unkC = 2;

@@ -47,14 +47,14 @@ typedef struct {
     s32 unk110;
     s32 unk114;
 } State0011C588;
-extern s32 D_00164AC8;
-extern f32 D_001656D0[];
+extern s32 btlPartyLeft;
+extern f32 btlChar3Gauge[];
 extern s32 SePlay();
-extern s32 func_0011C9A8(Unit0011C588 *unit, s32 value, s32 kind, f32 amount);
-extern void func_001383A8();
-extern void func_0011A2C8(Unit0011C588 *unit, s32 state);
+extern s32 BtlUnitHitReact(Unit0011C588 *unit, s32 value, s32 kind, f32 amount);
+extern void BtlHudStatusIconShow();
+extern void BtlUnitSetState(Unit0011C588 *unit, s32 state);
 
-s32 func_0011C588(Unit0011C588 *unit, s32 flags) {
+s32 UnitStatusApply(Unit0011C588 *unit, s32 flags) {
     State0011C588 *state = (State0011C588 *)(((u8 *)unit) + 0x124);
     if (flags <= 0xFFFF) {
         flags &= ~state->immune;
@@ -87,7 +87,7 @@ s32 func_0011C588(Unit0011C588 *unit, s32 flags) {
                 if (unit->unk0 >= 4) {
                     unit->unk74 = 5;
                 }
-                func_0011C9A8(unit, unit->unkA8, 0x42, 0.0f);
+                BtlUnitHitReact(unit, unit->unkA8, 0x42, 0.0f);
                 unit->unkDC = 0x80;
                 unit->unkE0 = 1;
                 unit->flags &= ~4;
@@ -107,7 +107,7 @@ s32 func_0011C588(Unit0011C588 *unit, s32 flags) {
                 if (unit->unk0 >= 4) {
                     unit->unk74 = 5;
                 }
-                func_0011C9A8(unit, unit->unkA8, 0x41, 0.0f);
+                BtlUnitHitReact(unit, unit->unkA8, 0x41, 0.0f);
                 unit->unkDC = 0x80;
                 unit->unkE0 = 1;
                 unit->flags &= ~4;
@@ -120,20 +120,20 @@ s32 func_0011C588(Unit0011C588 *unit, s32 flags) {
                 state->unkF8 = (s32)((state->unk110 * (((((s32 (*)(void))*(s32 *)syRandSlot)() * (1.0f / 32768.0f)) * 0.5f) + 0.75f)) * 2.0f);
             }
         }
-        func_001383A8(unit, flags);
+        BtlHudStatusIconShow(unit, flags);
         return flags;
     } else {
         flags &= state->status;
         state->status &= ~flags;
         if (flags & 0x80) {
             if (unit->unk0 < 4) {
-                D_00164AC8++;
+                btlPartyLeft++;
                 state->unk10 = state->unkC;
                 state->status = 0;
                 unit->flags = 0;
                 unit->unkE0 = 0;
                 unit->unkDC = 0x80;
-                func_0011A2C8(unit, 0x40);
+                BtlUnitSetState(unit, 0x40);
                 unit->flags |= 8;
                 unit->unk54 = 1;
                 unit->unkC0 = 1;
@@ -141,9 +141,9 @@ s32 func_0011C588(Unit0011C588 *unit, s32 flags) {
                 unit->unkC4 = -64.0f;
                 unit->unkC8 = 1.0f;
                 if ((*unit->kind) == 3) {
-                    D_001656D0[0] += ((((s32 (*)(void))*(s32 *)syRandSlot)() * (1.0f / 32768.0f)) * 20.0f) + 30.0f;
-                    if (100.0f <= D_001656D0[0]) {
-                        D_001656D0[1] = 0.25f;
+                    btlChar3Gauge[0] += ((((s32 (*)(void))*(s32 *)syRandSlot)() * (1.0f / 32768.0f)) * 20.0f) + 30.0f;
+                    if (100.0f <= btlChar3Gauge[0]) {
+                        btlChar3Gauge[1] = 0.25f;
                     }
                 }
             }

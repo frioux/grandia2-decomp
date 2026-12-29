@@ -7,7 +7,7 @@ typedef struct {
 
 /* Walks a list of records (frame, tag, length, data) that a negative frame
    ends to the one with this tag; returns its frame and where its data starts. */
-f32 func_0010C130(Obj10C130 *o, s32 tag, s16 **out) {
+f32 BtlMotionKeyTime(Obj10C130 *o, s32 tag, s16 **out) {
     s16 *p = o->records;
     f32 frame;
 

@@ -36,11 +36,11 @@ typedef struct {
     s32 node;
 } Walk0010D9C0;
 
-#undef func_0010D9C0
-extern void func_0010D9C0(Walk0010D9C0 *, Object0010D8F0 *);
+#undef ModelCalcNodePoints
+extern void ModelCalcNodePoints(Walk0010D9C0 *, Object0010D8F0 *);
 
 /* Poses a unit's model and moves `count` vertices with the nodes they are on. */
-void func_0010D8F0(Unit0010D8F0 *unit, void *vertices, s32 count) {
+void BtlUnitCalcModelPoints(Unit0010D8F0 *unit, void *vertices, s32 count) {
     Walk0010D9C0 walk;
     Object0010D8F0 *object = unit->object;
 
@@ -57,7 +57,7 @@ void func_0010D8F0(Unit0010D8F0 *unit, void *vertices, s32 count) {
     walk.vertices = vertices;
     walk.count = count;
     walk.next = walk.node = 0;
-    func_0010D9C0(&walk, unit->object);
+    ModelCalcNodePoints(&walk, unit->object);
     njPopMatrixEx();
     NO_TAIL_CALL();
 }

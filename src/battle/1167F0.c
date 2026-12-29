@@ -1,7 +1,7 @@
 #include "common.h"
 
-/* As func_00116770, with a shadow two pixels to the right and two rows down. */
-void func_001167F0(u8 *glyph, u16 *image, s32 offset, s32 width, f32 stride) {
+/* As TextGlyphBlitShadowed, with a shadow two pixels to the right and two rows down. */
+void TextGlyphBlit(u8 *glyph, u16 *image, s32 offset, s32 width, f32 stride) {
     u16 *shadow;
     s32 row;
     s32 n;

@@ -20,15 +20,15 @@ typedef struct {
     s32 index[3];
 } Nearest00123278;
 
-extern Lamp00123278 D_00164B98[];
-extern s32 D_0016D74C;
-extern Nearest00123278 D_0016D730;
-extern f32 D_0016D724;
-extern s32 func_00123150(void *, f32 *, f32);
-extern void func_00122778(void);
+extern Lamp00123278 btlLightSlots[];
+extern s32 btlLightSlotCount;
+extern Nearest00123278 btlLightPicked;
+extern f32 envDimCur;
+extern s32 UtilPointInTurnedRect(void *, f32 *, f32);
+extern void EnvLightApplyPickedGa(void);
 
 /* Picks the three lights nearest to a thing, when any are lit. */
-s32 func_00123278(Thing00123278 *thing) {
+s32 EnvLightSelectForZoneGa(Thing00123278 *thing) {
     s32 best[3];
     f32 distance[3];
     s32 i;
@@ -36,16 +36,16 @@ s32 func_00123278(Thing00123278 *thing) {
     s32 j_b;
     Lamp00123278 *lamp;
 
-    if (D_0016D74C > 0) {
+    if (btlLightSlotCount > 0) {
         s32 *b = best;
         f32 *d = distance;
         for (j_b = 0; j_b < 3; j_b++) {
             *b++ = 16;
             *d++ = 99999.9f;
         }
-        for (i = 0, lamp = D_00164B98; i < 16; i++, lamp++) {
+        for (i = 0, lamp = btlLightSlots; i < 16; i++, lamp++) {
             if ((lamp->flags & 0x30000) == 0x30000 && lamp->unk4 > 0.0f && lamp->unk14 > 0.0f) {
-                if (func_00123150(thing->area, &lamp->x, lamp->radius)) {
+                if (UtilPointInTurnedRect(thing->area, &lamp->x, lamp->radius)) {
                     for (j = 0; j < 3; j++) {
                         if (lamp->y < distance[j]) {
                             if (j < 2) {
@@ -64,15 +64,15 @@ s32 func_00123278(Thing00123278 *thing) {
                 }
             }
         }
-        D_0016D730.index[0] = best[0];
-        D_0016D730.index[1] = best[1];
-        D_0016D730.index[2] = best[2];
-    } else if (D_0016D724 >= 1.0f) {
+        btlLightPicked.index[0] = best[0];
+        btlLightPicked.index[1] = best[1];
+        btlLightPicked.index[2] = best[2];
+    } else if (envDimCur >= 1.0f) {
         return 0;
     }
-    if (D_0016D730.index[0] == 16 && D_0016D724 >= 1.0f) {
+    if (btlLightPicked.index[0] == 16 && envDimCur >= 1.0f) {
         return 0;
     }
-    func_00122778();
+    EnvLightApplyPickedGa();
     return 1;
 }

@@ -71,7 +71,7 @@ extern s32 D_00164ECC;
 #define LINE_DISTANCE ((f32 (*)(Vec0010CD10 *, Line0010CD10 *, s32))*(s32 *)njDistanceP2LSlot)
 #define DOT (*(f32 (**)(Vec0010CD10 *, Vec0010CD10 *)) njInnerProductSlot)
 
-s32 func_0010CD10(Unit0010CD10 *unit) {
+s32 BtlAreaTargetMask(Unit0010CD10 *unit) {
     f32 range;
     s32 area;
     s32 min = 0x40;

@@ -49,19 +49,19 @@ typedef struct {
     s32 marks[1];
 } MarkStack0011B338;
 
-extern MarkStack0011B338 D_00164ED0;
-extern f32 D_00164E98[];
-extern void func_0012EBF8(Object0011B338 *);
-extern void func_0011B920(s32);
-extern s32 func_00122150(Vec0011B338 *, Object0011B338 *);
-extern void func_001187E0(Model0011B338 *);
-extern void func_00118970(Model0011B338 *);
-extern void func_0012EED0(Object0011B338 *);
+extern MarkStack0011B338 modelNodeHook;
+extern f32 btlUnitBlend[];
+extern void FxUnitDraw(Object0011B338 *);
+extern void BtlUnitPartDispToggle(s32);
+extern s32 EnvLightPickNearest(Vec0011B338 *, Object0011B338 *);
+extern void ModelDrawHooked(Model0011B338 *);
+extern void ModelMultiDrawHooked(Model0011B338 *);
+extern void FxAfterimageDraw(Object0011B338 *);
 extern void DrawViewSet(s32);
 
 /* Draws an object: its model at its place, posed by its motion (blended with a
    second one), faded by its alpha. */
-void func_0011B338(Object0011B338 *object) {
+void UnitDraw(Object0011B338 *object) {
     f32 colour[4];
     Model0011B338 *model;
     if (object->before != NULL) {
@@ -71,7 +71,7 @@ void func_0011B338(Object0011B338 *object) {
         object->update(object);
     }
     if ((object->flags & 1) && (object->alpha > 0.0f)) {
-        func_0012EBF8(object);
+        FxUnitDraw(object);
         if (object->hidden != 0) {
             return;
         }
@@ -82,7 +82,7 @@ void func_0011B338(Object0011B338 *object) {
             colour[0] = object->alpha - 1.0f;
             ((void (*)(f32 *))*(s32 *)njSetConstantMaterialSlot)(colour);
         }
-        func_0011B920(object->type);
+        BtlUnitPartDispToggle(object->type);
         ((void (*)(void *))*(s32 *)njSetTextureSlot)(object->texture);
         model = object->model;
         model->pos.x = object->pos.x + object->offset.x;
@@ -94,25 +94,25 @@ void func_0011B338(Object0011B338 *object) {
         model->scale.x = object->scale.x;
         model->scale.y = object->scale.y;
         model->scale.z = object->scale.z;
-        if (D_00164ED0.top >= 0) {
+        if (modelNodeHook.top >= 0) {
             ((void (*)(s32, f32))*(s32 *)njSetCnkMotionSlot)(object->motion, object->frame);
-            if (!func_00122150(&object->pos, object)) {
-                func_001187E0(object->model);
-                if ((D_00164E98[object->type] > 0.0f) || (object->flags & 0x10)) {
+            if (!EnvLightPickNearest(&object->pos, object)) {
+                ModelDrawHooked(object->model);
+                if ((btlUnitBlend[object->type] > 0.0f) || (object->flags & 0x10)) {
                     DrawViewSet(0);
                 }
             } else {
-                func_00118970(object->model);
+                ModelMultiDrawHooked(object->model);
             }
-            D_00164ED0.top = -1;
+            modelNodeHook.top = -1;
         } else {
-            if (!func_00122150(&object->pos, object)) {
+            if (!EnvLightPickNearest(&object->pos, object)) {
                 if (object->blended == 0) {
                     ((void (*)(Model0011B338 *, s32, f32))*(s32 *)njCnkEasyDrawMotionSlot)(object->model, object->motion, object->frame);
                 } else {
                     ((void (*)(Model0011B338 *, s32, s32, f32))*(s32 *)njCnkEasyDrawShapeMotionSlot)(object->model, object->motion, object->blended, object->frame);
                 }
-                if ((D_00164E98[object->type] > 0.0f) || (object->flags & 0x10)) {
+                if ((btlUnitBlend[object->type] > 0.0f) || (object->flags & 0x10)) {
                     DrawViewSet(0);
                 }
             } else {
@@ -124,12 +124,12 @@ void func_0011B338(Object0011B338 *object) {
             }
         }
         if (object->flags & 2) {
-            func_0012EED0(object);
+            FxAfterimageDraw(object);
         }
         colour[0] = colour[1] = colour[2] = colour[3] = 1.0f;
         ((void (*)(f32 *))*(s32 *)njSetConstantMaterialSlot)(colour);
         ((void (*)(s32))*(s32 *)njControl3DSlot)(0x100);
-        func_0011B920(object->type);
+        BtlUnitPartDispToggle(object->type);
     }
     if (object->after != NULL) {
         object->after(object);

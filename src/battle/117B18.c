@@ -1,7 +1,7 @@
 #include "common.h"
 
 /* The length in words of a list of chunks, its end mark included. */
-s32 func_00117B18(s32 *chunk) {
+s32 ChunkVListSize(s32 *chunk) {
     s32 size = 0;
     s32 count;
 

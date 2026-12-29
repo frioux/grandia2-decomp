@@ -48,15 +48,15 @@ typedef struct {
 } Given00131708;
 
 extern Unit00131708 D_00161B18_[] asm("btlUnits");
-extern void *D_0016F528[] ;
+extern void *btlDropObjs[] ;
 extern Spoils00131708 btlReward;
 extern s32 D_00165DA8[];
 extern s32 D_00165DC8;
 extern s32 btlStartMode;
-extern Given00131708 *D_00161804;
+extern Given00131708 *btlHandoff;
 extern Tiers00131708 D_0016F660;
 extern s32 D_00166178[];
-extern u8 D_00164F74[];
+extern u8 btlItemCounts[];
 extern Item00131708 *gItems;
 extern s32 gSpecialBattle;
 
@@ -81,7 +81,7 @@ void func_00131708(void) {
     {
         void **slot;
 
-        for (k = 0, slot = D_0016F528; k < 8; k++, slot++) {
+        for (k = 0, slot = btlDropObjs; k < 8; k++, slot++) {
             *slot = NULL;
         }
     }
@@ -98,8 +98,8 @@ void func_00131708(void) {
         D_0016F660.low = 100;
         D_0016F660.high = 500;
     } else {
-        D_0016F660.low = D_00161804->low;
-        D_0016F660.high = D_00161804->high;
+        D_0016F660.low = btlHandoff->low;
+        D_0016F660.high = btlHandoff->high;
     }
     bonus = 0;
     for (i = 0, unit = D_00161B18_; i < 4; i++, unit++) {
@@ -119,7 +119,7 @@ void func_00131708(void) {
                         break;
                     }
                 }
-                if (n >= 4 || (s8) D_00164F74[stats->item[1]] > 0) {
+                if (n >= 4 || (s8) btlItemCounts[stats->item[1]] > 0) {
                     stats->item[1] = 0;
                 } else {
                     for (n = 0; n < 4; n++) {
@@ -140,7 +140,7 @@ void func_00131708(void) {
                         break;
                     }
                 }
-                if (j >= 4 || (s8) D_00164F74[stats->item[0]] > 0) {
+                if (j >= 4 || (s8) btlItemCounts[stats->item[0]] > 0) {
                     stats->item[0] = 0;
                 } else {
                     for (j = 0; j < 4; j++) {

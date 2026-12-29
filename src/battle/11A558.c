@@ -45,16 +45,16 @@ extern u8 *gPartyMoves;
 extern s32 gSpecialBattle;
 
 extern void SePlay(s32, Vec0011A558 *);
-extern void func_0011BA80(Unit0011A558 *, s32, s32);
+extern void BtlUnitPartDispSet(Unit0011A558 *, s32, s32);
 extern void PtclBtlDustSpawn(s32, s32, f32, f32);
-extern void func_0012F400(Unit0011A558 *, s32, Point0011A558 *, s32, s32);
-extern void func_0012F5B8(s32);
-extern void func_0012FE20(s32, s32, s32);
-extern void func_0012FEA8(s32, Point0011A558 *);
+extern void FxTraceStart(Unit0011A558 *, s32, Point0011A558 *, s32, s32);
+extern void FxTraceStopAll(s32);
+extern void FxTraceSetColorKind(s32, s32, s32);
+extern void FxTraceSetPoint(s32, Point0011A558 *);
 
 /* Runs the events of a unit's motion up to its frame; the ones for the caller
    are listed at D_00165650. Returns their number. */
-s32 func_0011A558(Unit0011A558 *unit, s32 n) {
+s32 UnitMotionEventsRun(Unit0011A558 *unit, s32 n) {
     Point0011A558 point[2];
     s16 *cmd = unit->events;
     s16 *start = cmd;
@@ -73,7 +73,7 @@ s32 func_0011A558(Unit0011A558 *unit, s32 n) {
             if (code >= 0x400) {
                 switch (code) {
                 case 0x400:
-                    func_0011BA80(unit, cmd[3], cmd[2]);
+                    BtlUnitPartDispSet(unit, cmd[3], cmd[2]);
                     break;
                 case 0x401:
                     if (cmd[2] == 0) {
@@ -96,16 +96,16 @@ s32 func_0011A558(Unit0011A558 *unit, s32 n) {
                 case 0x404:
                     switch (cmd[2]) {
                     case 0:
-                        func_0012F5B8(unit->id);
+                        FxTraceStopAll(unit->id);
                         break;
                     case 1:
                         point[0].value = cmd[4];
                         point[1].value = cmd[5];
                         if (btlActingUnit != 12 || btlPhase != 0x80 || gSpecialBattle >= 0x65) {
                             point[0].x = point[0].y = point[0].z = point[1].x = point[1].y = point[1].z = 0.0f;
-                            func_0012F400(unit, cmd[3], point, 8, 8);
+                            FxTraceStart(unit, cmd[3], point, 8, 8);
                         } else {
-                            func_0012F400(unit, cmd[3], point, 8, 1);
+                            FxTraceStart(unit, cmd[3], point, 8, 1);
                         }
                         if (unit->id < 4) {
                             if ((u32) (unit->action - 0x85) < 2) {
@@ -113,22 +113,22 @@ s32 func_0011A558(Unit0011A558 *unit, s32 n) {
                                     s8 *item = (s8 *) gItems + *(s32 *) (gItems + unit->weapon * 0x50 + 0x44);
 
                                     if (item[0xB]) {
-                                        func_0012FE20(unit->id, cmd[3], 1);
+                                        FxTraceSetColorKind(unit->id, cmd[3], 1);
                                     } else if (item[0xC]) {
-                                        func_0012FE20(unit->id, cmd[3], 2);
+                                        FxTraceSetColorKind(unit->id, cmd[3], 2);
                                     } else if (item[0xD]) {
-                                        func_0012FE20(unit->id, cmd[3], 3);
+                                        FxTraceSetColorKind(unit->id, cmd[3], 3);
                                     } else if (item[0xE]) {
-                                        func_0012FE20(unit->id, cmd[3], 4);
+                                        FxTraceSetColorKind(unit->id, cmd[3], 4);
                                     } else if (item[0xF]) {
-                                        func_0012FE20(unit->id, cmd[3], 5);
+                                        FxTraceSetColorKind(unit->id, cmd[3], 5);
                                     }
                                 }
                             } else if (unit->action == 0xA2) {
                                 s8 *move = (s8 *) gPartyMoves + unit->move * 0x6C;
 
                                 if (move[0x2F] > 0) {
-                                    func_0012FE20(unit->id, cmd[3], move[0x2E] + 1);
+                                    FxTraceSetColorKind(unit->id, cmd[3], move[0x2E] + 1);
                                 }
                             }
                         } else if (unit->action == 0xA5) {
@@ -136,7 +136,7 @@ s32 func_0011A558(Unit0011A558 *unit, s32 n) {
                                 s8 *skill = (s8 *) unit->stats + (unit->skill * 0x3C + 0xDC);
 
                                 if (skill[0x33] > 0) {
-                                    func_0012FE20(unit->id, cmd[3], skill[0x32] + 1);
+                                    FxTraceSetColorKind(unit->id, cmd[3], skill[0x32] + 1);
                                 }
                             }
                         }
@@ -148,10 +148,10 @@ s32 func_0011A558(Unit0011A558 *unit, s32 n) {
                     point[0].x = cmd[3] * 0.1f;
                     point[0].y = cmd[5] * 0.1f;
                     point[0].z = cmd[4] * -0.1f;
-                    func_0012FEA8(unit->id, point);
+                    FxTraceSetPoint(unit->id, point);
                     break;
                 case 0x406:
-                    func_0012FE20(unit->id, cmd[2], cmd[3]);
+                    FxTraceSetColorKind(unit->id, cmd[2], cmd[3]);
                     break;
                 case 0x7FFF:
                     SePlay(cmd[2], &unit->position);

@@ -18,11 +18,11 @@ typedef struct {
     s32 count;
 } Trail00130550;
 
-extern Trail00130550 *D_0016F2E8[];
+extern Trail00130550 *pointTrails[];
 
 /* Slides each weapon trail one step: the next point is where its base is now,
    with the direction it moved in. */
-void FxTraceSparkUpdate(void) {
+void FxTrailUpdate(void) {
     Trail00130550 *e;
     f32 x, y, z;
     f32 *from;
@@ -31,7 +31,7 @@ void FxTraceSparkUpdate(void) {
     s32 i;
 
     for (i = 0; i < 16; i++) {
-        e = D_0016F2E8[i];
+        e = pointTrails[i];
         if (e != NULL) {
             from = &e->points[e->index].pos.x;
             x = -*from++;

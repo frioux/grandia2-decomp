@@ -4,7 +4,7 @@
 extern u8 *D_0016CC08;      /* two bytes a glyph: its left edge and its width */
 
 /* Length of the first line of text that is at most `limit` wide. */
-s32 func_00117700(u8 *text, s32 length, s32 limit) {
+s32 TextLineFit(u8 *text, s32 length, s32 limit) {
     s32 count = 0;
     s32 width = 0;
     s32 fit;

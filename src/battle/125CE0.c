@@ -20,10 +20,10 @@ typedef struct {
     s32 mode;                   /* +0x30 */
 } Follow00125DE0;
 
-extern Follow00125DE0 D_00165778;
-extern void func_00125DE0(BattleCamera *, CameraShot *);
+extern Follow00125DE0 btlCamMotion;
+extern void BtlCamProcMotion(BattleCamera *, CameraShot *);
 
-void func_00125CE0(void *model, Clip00125DE0 *clip, s32 time) {
+void BtlCamMotionStart(void *model, Clip00125DE0 *clip, s32 time) {
     BattleCamera *camera = &btlCamera;
 
     camera->time = time;
@@ -37,18 +37,18 @@ void func_00125CE0(void *model, Clip00125DE0 *clip, s32 time) {
     camera->yaw = camera->from_yaw = (u16)btlCameraShot.yaw;
     camera->roll = camera->from_roll = (u16)btlCameraShot.roll;
     camera->distance = camera->from_distance = btlCameraShot.distance;
-    camera->shot = func_00125DE0;
-    D_00165778.model = model;
-    D_00165778.clip = clip;
-    D_00165778.speed = 0.5f;
-    D_00165778.frame = 0.0f;
-    D_00165778.offset.x = 0.0f;
-    D_00165778.offset.y = 0.0f;
-    D_00165778.offset.z = 0.0f;
-    D_00165778.height = 0.0f;
-    D_00165778.distance = 0.0f;
-    D_00165778.pitch = 0;
-    D_00165778.yaw = 0;
-    D_00165778.roll = 0;
-    D_00165778.mode = 0;
+    camera->shot = BtlCamProcMotion;
+    btlCamMotion.model = model;
+    btlCamMotion.clip = clip;
+    btlCamMotion.speed = 0.5f;
+    btlCamMotion.frame = 0.0f;
+    btlCamMotion.offset.x = 0.0f;
+    btlCamMotion.offset.y = 0.0f;
+    btlCamMotion.offset.z = 0.0f;
+    btlCamMotion.height = 0.0f;
+    btlCamMotion.distance = 0.0f;
+    btlCamMotion.pitch = 0;
+    btlCamMotion.yaw = 0;
+    btlCamMotion.roll = 0;
+    btlCamMotion.mode = 0;
 }

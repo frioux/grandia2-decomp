@@ -85,19 +85,19 @@ typedef struct {
     s32 unkC;
 } Gauge0010A540;
 extern Unit0010A540 btlUnits[];
-extern Party0010A540 *D_00161804;
-extern s32 D_00164AD8[4];
+extern Party0010A540 *btlHandoff;
+extern s32 btlUnitHeldItem[4];
 extern s32 btlPhase;
 extern Spoils0010A540 btlReward;
-extern Gauge0010A540 D_001656D0;
-extern s32 D_001656DC;
+extern Gauge0010A540 btlChar3Gauge;
+extern s32 btlRageDisabled;
 extern Save0010A540 btlOptions;
 
 extern void func_0010A8F0(void);
 
 /* Writes the party back to the save data after a battle: health, items won,
    the experience gauge. */
-void func_0010A540(void) {
+void BtlResultsStore(void) {
     Unit0010A540 *unit;
     Member0010A540 *member;
     Stats0010A540 *stats;
@@ -125,26 +125,26 @@ void func_0010A540(void) {
     for (i = 4, unit = &btlUnits[4]; i < 12; i++, unit++) {
         if (unit->state == 1) {
             id = unit->kind->id;
-            for (j = 0; j < D_00161804->quotaCount; j++) {
-                if ((id == D_00161804->quota[j].id) && (D_00161804->quota[j].left > 0)) {
+            for (j = 0; j < btlHandoff->quotaCount; j++) {
+                if ((id == btlHandoff->quota[j].id) && (btlHandoff->quota[j].left > 0)) {
                     break;
                 }
             }
-            if (j < D_00161804->quotaCount) {
-                D_00161804->quota[j].left--;
+            if (j < btlHandoff->quotaCount) {
+                btlHandoff->quota[j].left--;
             }
         }
     }
     for (i = 0; i < 4; i++) {
-        if (D_00164AD8[i] > 0) {
+        if (btlUnitHeldItem[i] > 0) {
 
-            btlOptions.items[D_00164AD8[i]] += 1;
-            if (btlOptions.items[D_00164AD8[i]] < 0) {
-                btlOptions.items[D_00164AD8[i]] = 0;
-            } else if (btlOptions.items[D_00164AD8[i]] > 99) {
-                btlOptions.items[D_00164AD8[i]] = 99;
+            btlOptions.items[btlUnitHeldItem[i]] += 1;
+            if (btlOptions.items[btlUnitHeldItem[i]] < 0) {
+                btlOptions.items[btlUnitHeldItem[i]] = 0;
+            } else if (btlOptions.items[btlUnitHeldItem[i]] > 99) {
+                btlOptions.items[btlUnitHeldItem[i]] = 99;
             }
-            D_00164AD8[i] = 0;
+            btlUnitHeldItem[i] = 0;
         }
     }
     if (btlPhase == 2) {
@@ -159,12 +159,12 @@ void func_0010A540(void) {
             }
         }
     }
-    if ((D_001656D0.unk8 > 0) || (D_001656DC != 0)) {
+    if ((btlChar3Gauge.unk8 > 0) || (btlRageDisabled != 0)) {
         btlOptions.gauge = 0;
     } else {
-        btlOptions.gauge = D_001656D0.gauge;
+        btlOptions.gauge = btlChar3Gauge.gauge;
     }
-    *D_00161804->save = btlOptions;
+    *btlHandoff->save = btlOptions;
     if (btlPhase == 2) {
         func_0010A8F0();
     }

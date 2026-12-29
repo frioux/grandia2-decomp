@@ -2,7 +2,7 @@
 
 /* Moves the texture coordinates of a chunk list's strips by (du, dv), a turn at
    most away from 0. A chunk already moved has bit 15 set. */
-void func_00117D18(u16 *cmd, s16 du, s16 dv) {
+void ModelPlistScrollUv(u16 *cmd, s16 du, s16 dv) {
     u16 word;
     s32 op;
     s16 *p;

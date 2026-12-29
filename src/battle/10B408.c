@@ -1,7 +1,7 @@
 #include "common.h"
 
 /* Splits a colour into hue (an angle, 0x10000 a turn), saturation and value. */
-void func_0010B408(u32 colour, s32 *hue, f32 *saturation, f32 *value) {
+void UtilRgbToHsv(u32 colour, s32 *hue, f32 *saturation, f32 *value) {
     s32 r = colour & 0xFF;
     u32 g = (colour >> 8) & 0xFF;
     u32 b = (colour >> 16) & 0xFF;

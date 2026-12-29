@@ -22,7 +22,7 @@ typedef struct {
     s32 pitch;
 } Light0012A910;
 
-void func_0012A910(Object0012A910 *object, Light0012A910 *light) {
+void EnvStageZoneInit(Object0012A910 *object, Light0012A910 *light) {
     f32 direction[4];
     u8 *chunk;
     u8 *point;

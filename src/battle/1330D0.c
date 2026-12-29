@@ -35,20 +35,20 @@ typedef struct {
     f32 scroll;
     f32 level;
 } Unk16F940;
-extern Unk16F670 D_0016F670[];
+extern Unk16F670 btlIpPanels[];
 extern s32 D_00165DE8[];
-extern Unk165DD0 D_00165DD0;
+extern Unk165DD0 btlIpGauge;
 extern Unk16F940 D_0016F940;
 extern s32 btlHudHideFlags;
 extern void BtlHudDmgInit(void);
 
 /* Resets the gauges and panels of the battle display. */
-void func_001330D0(void) {
+void IpInit(void) {
     s32 i;
     Unk16F670 *e;
     btlHudHideFlags = 0x100E;
     BtlHudDmgInit();
-    e = D_0016F670;
+    e = btlIpPanels;
     for (i = 0; i < 4; i++) {
         e->id = 1;
         e->value = 1;
@@ -70,12 +70,12 @@ void func_001330D0(void) {
         D_00165DE8[i] = 0;
         e++;
     }
-    D_00165DD0.width = 128.0f;
-    D_00165DD0.index = 4;
-    D_00165DD0.opening = 0;
-    D_00165DD0.fade = 0.0f;
+    btlIpGauge.width = 128.0f;
+    btlIpGauge.index = 4;
+    btlIpGauge.opening = 0;
+    btlIpGauge.fade = 0.0f;
     D_0016F940.scroll = 0;
     D_0016F940.state = 0;
-    D_00165DD0.count = 0;
-    D_00165DD0.unk8 = 0;
+    btlIpGauge.count = 0;
+    btlIpGauge.unk8 = 0;
 }
