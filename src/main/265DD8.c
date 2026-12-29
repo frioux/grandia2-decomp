@@ -96,3 +96,59 @@ Packet *__th_get_pkt_light_ga_pt(void) {
     }
     return packet;
 }
+
+typedef struct {
+    f32 unk0;
+    f32 color[3];
+    u8 pad10[0xC];
+    f32 unk1C;
+    f32 unk20;
+    f32 unk24;
+    f32 unk28;
+    f32 unk2C;
+} Light;
+
+typedef struct {
+    f32 unk0;
+    f32 unk4;
+    f32 unk8;
+    void *color;
+    f32 unk10;
+    f32 unk14;
+    f32 unk18;
+} LightPacket;
+
+extern s32 thLightPacketCount;
+extern LightPacket thLightPackets[];
+extern Light njCnkMultiLights[];
+extern Light njCnkSimpleMultiLights[];
+extern char D_003FD9F0[];
+
+LightPacket *__th_get_multilight1_pt(s32 index, s32 kind) {
+    LightPacket *packet;
+
+    if (thLightPacketCount >= 0x4B0) {
+        scePrintf(D_003FD9F0, 0x4B0);
+        return thLightPackets;
+    }
+    packet = &thLightPackets[thLightPacketCount++];
+    if (kind == 0x20) {
+        packet->unk0 = njCnkMultiLights[index].unk28;
+        packet->unk4 = njCnkMultiLights[index].unk2C;
+        packet->color = __th_get_pkt_rgb_pt(njCnkMultiLights[index].color[0], njCnkMultiLights[index].color[1],
+                                            njCnkMultiLights[index].color[2]);
+        packet->unk10 = njCnkMultiLights[index].unk1C;
+        packet->unk14 = njCnkMultiLights[index].unk20;
+        packet->unk18 = njCnkMultiLights[index].unk24;
+    } else {
+        packet->unk0 = njCnkSimpleMultiLights[index].unk28;
+        packet->unk4 = njCnkSimpleMultiLights[index].unk2C;
+        packet->color = __th_get_pkt_rgb_pt(njCnkSimpleMultiLights[index].color[0], njCnkSimpleMultiLights[index].color[1],
+                                            njCnkSimpleMultiLights[index].color[2]);
+        packet->unk10 = njCnkSimpleMultiLights[index].unk1C;
+        packet->unk14 = njCnkSimpleMultiLights[index].unk20;
+        packet->unk18 = njCnkSimpleMultiLights[index].unk24;
+    }
+    packet->unk8 = 1.0f;
+    return packet;
+}

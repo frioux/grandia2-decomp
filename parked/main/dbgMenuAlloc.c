@@ -40,7 +40,7 @@ Menu *dbgMenuAlloc(char *title, char **labels, s32 *flags, s32 count, u32 width,
     dbgMenus[i].count = count;
     dbgMenus[i].unk10 = 0;
     dbgMenus[i].unk30 = 0;
-    dbgMenuMeasure(&w, &h, &top, &dbgMenus[i], 0);
+    dbgMenuMeasure(&w, &h, &top, &dbgMenus[i]);
     dbgMenus[i].dx = 0;
     dbgMenus[i].dy = 0;
     dbgMenus[i].w = w;
