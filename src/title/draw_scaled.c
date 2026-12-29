@@ -12,7 +12,7 @@ typedef struct {
     f32 x;
     f32 y;
     f32 spriteY;
-    u8 unkC[8];
+    u8 rest[8];         /* to the next entry */
 } ScaleFactors;
 
 extern ScreenScale titleScreenScale[];
@@ -188,16 +188,10 @@ void ScreenUnscalePoint(void *src, void *dest, NJS_POINT2 *point) {
     }
 }
 
-typedef struct {
-    u8 unk0[4];
-    NJS_POINT2 min;
-    NJS_POINT2 max;
-} Box;
-
-void SetScreenScaled(Box *box) {
-    box->min.x *= kScale[titleScreenScaleIndex].x;
-    box->max.x *= kScale[titleScreenScaleIndex].x;
-    box->min.y *= kScale[titleScreenScaleIndex].y;
-    box->max.y *= kScale[titleScreenScaleIndex].y;
-    (*(void (**)(Box *))njSetScreenSlot)(box);
+void SetScreenScaled(NJS_SCREEN *screen) {
+    screen->w *= kScale[titleScreenScaleIndex].x;
+    screen->cx *= kScale[titleScreenScaleIndex].x;
+    screen->h *= kScale[titleScreenScaleIndex].y;
+    screen->cy *= kScale[titleScreenScaleIndex].y;
+    (*(void (**)(NJS_SCREEN *))njSetScreenSlot)(screen);
 }

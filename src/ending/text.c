@@ -923,6 +923,6 @@ void TextMapSet(s32 x, s32 y, s32 stride, u16 color) {
     if (gTextMapSelect == 1) {
         bitmap = gTextTileMap;
     }
-    pixel = (u16 *)((((u8 *)bitmap) + ((y * stride) * 2)) + (x * 2));
+    pixel = (u16 *)bitmap + y * stride + x;
     *pixel = color;
 }
