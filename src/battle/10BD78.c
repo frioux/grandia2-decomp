@@ -22,14 +22,14 @@ typedef struct {
     s32 v[8];
 } DigitTable;
 
-extern DigitTable D_00166318;
+extern DigitTable btlPowersOfTen;
 extern s32 UtilSplitDigits(s32, s32 *);
 
 #define DRAW(s, a) ((void (*)(GlyphSprite *, f32))*(s32 *)njDrawQuadTextureSlot)(s, a)
 
 /* Draws a number with a font of ten digits and the mark that stands for one too
  * large; a negative count of digits sets it flush right. */
-void func_0010BD78(s32 value, s32 digits, GlyphSprite *sprite, Glyph *font, f32 z) {
+void BtlDrawNumber(s32 value, s32 digits, GlyphSprite *sprite, Glyph *font, f32 z) {
     s32 right;
     DigitTable work;
     s32 i;
@@ -44,7 +44,7 @@ void func_0010BD78(s32 value, s32 digits, GlyphSprite *sprite, Glyph *font, f32 
     } else {
         right = 0;
     }
-    work = D_00166318;
+    work = btlPowersOfTen;
     if (value >= work.v[digits - 1]) {
         sprite->uv = font[10].uv;
         if (right) {

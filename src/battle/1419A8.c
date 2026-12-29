@@ -163,7 +163,7 @@ extern Glyph D_0016A2B8[];
 extern Uv D_0016A448[];
 extern Glyph D_0016AF98[];
 extern void WindowDraw(Box *);
-extern void func_0010BD78(s32, s32, Rect *, Uv *, f32);
+extern void BtlDrawNumber(s32, s32, Rect *, Uv *, f32);
 extern void BtlSpriteDraw(Scale *, Glyph *, f32, f32, f32);
 
 #define DrawBanner ((void (*)(Banner *)) * (s32 *)njDrawQuadTextureExSlot)
@@ -237,20 +237,20 @@ void BtlCaptionDraw(void) {
         DrawRect(&rect, 5.0f / 7.0f);
         rect.x0 = box->x + 84.0f;
         rect.y0 = box->y + 0.0f + 24.0f;
-        func_0010BD78(sheet->unk18, -4, &rect, uv - 23, 5.0f / 7.0f);
+        BtlDrawNumber(sheet->unk18, -4, &rect, uv - 23, 5.0f / 7.0f);
         rect.x0 += 12.0f;
-        func_0010BD78(sheet->unk14, 4, &rect, uv - 23, 5.0f / 7.0f);
+        BtlDrawNumber(sheet->unk14, 4, &rect, uv - 23, 5.0f / 7.0f);
         rect.x0 = box->x + 84.0f;
         rect.y0 = box->y + 0.0f + 48.0f;
-        func_0010BD78(sheet->unk20, -4, &rect, uv - 23, 5.0f / 7.0f);
+        BtlDrawNumber(sheet->unk20, -4, &rect, uv - 23, 5.0f / 7.0f);
         rect.x0 += 12.0f;
-        func_0010BD78(sheet->unk1C, 4, &rect, uv - 23, 5.0f / 7.0f);
+        BtlDrawNumber(sheet->unk1C, 4, &rect, uv - 23, 5.0f / 7.0f);
     }
     rect.x0 = box->x + 84.0f;
     rect.y0 = box->y + 0.0f;
-    func_0010BD78(sheet->unk10, -4, &rect, uv - 23, 5.0f / 7.0f);
+    BtlDrawNumber(sheet->unk10, -4, &rect, uv - 23, 5.0f / 7.0f);
     rect.x0 += 12.0f;
-    func_0010BD78(sheet->unkC, 4, &rect, uv - 23, 5.0f / 7.0f);
+    BtlDrawNumber(sheet->unkC, 4, &rect, uv - 23, 5.0f / 7.0f);
     scale.unk8 = 0;
     scale.unkC = 0;
     scale.sx = 1.0f;

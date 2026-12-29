@@ -1046,3 +1046,7 @@ WindowDraw = 0x0013D898; // draws a window, shaded back, four corners, four edge
 ListWindowCount = 0x0013E598; // counts the entries of each page of the list window
 ListWindowUpdate = 0x0013F218; // per frame input of the list window, returns the choice
 PartySheetInit = 0x0014B378; // fills a party member's sheet from the save's record and level table
+BtlDrawNumber = 0x0010BD78; // draws a number digit by digit from a ten digit font, flush left or right
+TextGlyphTextureLoad = 0x00117270; // draws one character into a texture and returns its width
+btlAreaKind = 0x00164ECC; // type:u32 the kind of area of the action being aimed, stored by BtlAreaTargetMask and switched on by BtlUnitHitAreaTargets (checked, 10CD10.c still matches under this name, btlTargetArea and btlTargetShape do not)
+btlPowersOfTen = 0x00166318; // type:u32 the limits a number is compared with to see whether it has too many digits

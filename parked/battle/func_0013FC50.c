@@ -145,7 +145,7 @@ extern Glyph D_0016B098[];
 extern Item *gItems;
 extern Move *gPartyMoves;
 extern void WindowDraw(Box *);
-extern void func_0010BD78(s32, s32, Rect *, Uv *, f32);
+extern void BtlDrawNumber(s32, s32, Rect *, Uv *, f32);
 extern void BtlSpriteDraw(Scale *, Glyph *, f32, f32, f32);
 extern void BtlMenuDrawCursorFrame(f32, f32, f32, f32, f32, f32);
 extern f32 fabsf(f32);
@@ -283,7 +283,7 @@ void BtlUnitInfoDraw(void) {
     number.y0 = w->name.y + 12.0f - 8.0f;
     if (sel->mode == 0) {
         if (sel->who != 4) {
-            func_0010BD78(btlOptions.counts[w->entries[sel->pick[sel->who]]], 2, &number, D_0016A0D8, 0.50505048f);
+            BtlDrawNumber(btlOptions.counts[w->entries[sel->pick[sel->who]]], 2, &number, D_0016A0D8, 0.50505048f);
         }
         entry = w->entries[sel->pick[sel->who]];
         if ((u32)(entry - 0x2BD) < 10) {
@@ -295,14 +295,14 @@ void BtlUnitInfoDraw(void) {
                 }
             }
             number.x0 = w->name.x + 188.0f + 28.0f;
-            func_0010BD78(sum, 2, &number, D_0016A0D8, 0.50505048f);
+            BtlDrawNumber(sum, 2, &number, D_0016A0D8, 0.50505048f);
         }
     } else {
         if (w->entries[sel->pick[sel->who]] > 0) {
             if (sel->who == 0) {
-                func_0010BD78((s32)floorf(gPartyMoves[w->entries[sel->pick[0]]].cost * btlUnitSpCostRate[w->actor->kind] + 0.001f), 2, &number, D_0016A0D8, 0.50505048f);
+                BtlDrawNumber((s32)floorf(gPartyMoves[w->entries[sel->pick[0]]].cost * btlUnitSpCostRate[w->actor->kind] + 0.001f), 2, &number, D_0016A0D8, 0.50505048f);
             } else {
-                func_0010BD78((s32)floorf(gPartyMoves[w->entries[sel->pick[sel->who]]].cost * btlUnitMpCostRate[w->actor->kind] + 0.001f), 2, &number, D_0016A0D8, 0.50505048f);
+                BtlDrawNumber((s32)floorf(gPartyMoves[w->entries[sel->pick[sel->who]]].cost * btlUnitMpCostRate[w->actor->kind] + 0.001f), 2, &number, D_0016A0D8, 0.50505048f);
             }
         }
     }
@@ -330,7 +330,7 @@ void BtlUnitInfoDraw(void) {
                     DrawRect(&number, 0.571428597f);
                     number.y0 += offset;
                     number.x0 = w->list.x + 4.0f + 24.0f + 212.0f;
-                    func_0010BD78(btlOptions.counts[w->entries[sel->top[sel->who] + i_n2 - first]], 2, &number, D_0016A0D8, 0.571428597f);
+                    BtlDrawNumber(btlOptions.counts[w->entries[sel->top[sel->who] + i_n2 - first]], 2, &number, D_0016A0D8, 0.571428597f);
                 }
             }
             number.y0 += 28.0f;
@@ -341,9 +341,9 @@ void BtlUnitInfoDraw(void) {
             number.x0 = w->list.x + 4.0f + 24.0f + 212.0f + 24.0f;
             if (entry > 0) {
                 if (sel->who == 0) {
-                    func_0010BD78((s32)floorf(gPartyMoves[entry].cost * btlUnitSpCostRate[w->actor->kind] + 0.001f), -2, &number, D_0016A0D8, 0.571428597f);
+                    BtlDrawNumber((s32)floorf(gPartyMoves[entry].cost * btlUnitSpCostRate[w->actor->kind] + 0.001f), -2, &number, D_0016A0D8, 0.571428597f);
                 } else {
-                    func_0010BD78((s32)floorf(gPartyMoves[entry].cost * btlUnitMpCostRate[w->actor->kind] + 0.001f), -2, &number, D_0016A0D8, 0.571428597f);
+                    BtlDrawNumber((s32)floorf(gPartyMoves[entry].cost * btlUnitMpCostRate[w->actor->kind] + 0.001f), -2, &number, D_0016A0D8, 0.571428597f);
                 }
             }
             number.y0 += 28.0f;
