@@ -10,6 +10,7 @@
 #include "sd.h"
 #include "field_pad.h"
 #include "slots.h"
+#include "snd_manager.h"
 
 /* MsgState.flags */
 #define MSG_RUN_ON_REQUEST 0x01
@@ -105,51 +106,6 @@ typedef struct {
 
 #define MSG_CHANNELS 11
 #define MSG_SE_CHANNEL 10 /* the message system's own effects */
-
-/* One of the sound manager's handles. */
-typedef struct {
-    s8 used;
-    u8 flags;
-    s16 sound;
-    s8 state; /* the driver's state, as SndUpdateSlots last saw it */
-    u8 bank;
-    u16 position; /* of a playing sound, from 1 */
-} SndSlot;
-
-/* A sound placed in the map; the manager has 64. */
-typedef struct {
-    s16 sound;
-    u8 pad2[2];
-    s16 handle; /* < 0: not playing */
-    s16 unk6;
-    u8 pad8[4];
-    u16 flags; /* 1: looping */
-    u8 padE[0x16];
-    s32 volume;
-    u8 pad28[0x44];
-} SndEmitter;
-
-/* The sound manager (0x237238). */
-typedef struct {
-    s32 emitterCount;
-    SndEmitter *emitters;
-    s32 slotCount;
-    SndSlot *slots;
-    s32 voiceCount;
-    struct {
-        s16 sound;
-        s16 unk2;
-    } voices[16];
-} SndManager;
-
-/* The driver's status of a handle, the part the field's own copies declare. */
-typedef struct {
-    s8 state;
-    s8 type;
-    s8 bank;
-    u8 unk3;
-    s32 position;
-} SndStatus;
 
 /* The sound driver, through the main executable's table at 0x102200. The tables
  * are words, not function pointers: read as such, an entry is loaded after the

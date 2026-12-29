@@ -1,12 +1,15 @@
+/* The sound manager's volume call; the title program's is written differently. */
 #include "common.h"
-#include "battle.h"
-#include "sound_slots.h"
+#include "slots.h"
+#include "snd_manager.h"
+#include "sd_client.h"
 
-extern s32 SoundLimitGet(s32);
+s32 SoundLimitGet(s32 key);
 
+/* sets a handle's volume, capped by the sound bank's limit */
 void SoundSetVolume(s32 handle, s32 volume, s32 time) {
     SdVolumeRequest request = { handle, volume, time };
-    SoundStatus status;
+    SndStatus status;
     s32 limit;
     s32 level;
 
@@ -15,7 +18,7 @@ void SoundSetVolume(s32 handle, s32 volume, s32 time) {
     level = *&volume;
     volume++;
     volume--;
-    mSdGetStatus(handle, &status);
+    sdGetStatus(handle, &status);
     limit = SoundLimitGet(status.bank);
     if (limit >= 0 && limit < level) {
         request.volume = limit;

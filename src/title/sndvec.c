@@ -9,6 +9,17 @@
 extern s32 VuVecDot();
 extern s32 InvSqrt();
 
+/* the size in bytes that goes with a type number */
+s32 func_00182FD0(s16 *id) {
+    if (*id == 0x29) {
+        return 0x18;
+    }
+    if (*id == 0x2A) {
+        return 0x1C;
+    }
+    return 0x18;
+}
+
 void VecAddDirSnd(f32 *dst, f32 *a, f32 *b) {
     *dst++ = *a++ + *b++;
     *dst++ = *a++ + *b++;

@@ -65,10 +65,10 @@ s32 SndInit(void) {
     {
         SndManager *m = &gSndManager;
 
-        m->voiceCount = 0x10;
+        m->limits.count = 0x10;
         for (i = 0; i < 16; i++) {
-            m->voices[i].sound = -1;
-            m->voices[i].unk2 = 0;
+            m->limits.entries[i].key = -1;
+            m->limits.entries[i].value = 0;
         }
     }
     return 0;

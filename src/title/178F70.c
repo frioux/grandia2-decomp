@@ -1,7 +1,7 @@
 #include "common.h"
 #include "title_menu.h"
 #include "field_draw.h"
-#include "sound_slots.h"
+#include "snd_manager.h"
 #include "slots.h"
 
 extern u32 gTitleIdleFrames;
@@ -46,7 +46,7 @@ extern s8 TitleIsDebugMode(void);
 #define DRAW_SPRITE(s, n, pri) njDrawSprite2D(s, n, pri, 0x21)
 
 s32 TitleMenuUpdate(void) {
-    SoundStatus status;
+    SndStatus status;
     s32 color;
     f32 alpha;
     Pad *pad;
@@ -59,7 +59,7 @@ s32 TitleMenuUpdate(void) {
     if (TitleIsDebugMode() != 0) {
         TitlePrintDebugInfo();
     }
-    (*(void (**)(s32, SoundStatus *))sdGetStatusSlot)(gTitleSoundHandles, &status);
+    (*(void (**)(s32, SndStatus *))sdGetStatusSlot)(gTitleSoundHandles, &status);
     if (status.state == 2) {
         SoundPlay(gTitleSoundHandles, 0x6BC);
         SoundSetVolume(gTitleSoundHandles, 0xFF, 0);
