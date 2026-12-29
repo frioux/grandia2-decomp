@@ -1,4 +1,3 @@
-/* Parked: score 250. */
 #include "common.h"
 
 typedef struct {
@@ -28,9 +27,7 @@ void func_0012E2A0(Unk12E2A0 *p) {
     } else if (step == 0x18 || step == 0x44) {
         s->phase = 3;
     }
-    step++;
-    s->step = step;
-    if (step >= 0x71) {
+    if (++s->step >= 0x71) {
         s->step = -1;
     }
 }
