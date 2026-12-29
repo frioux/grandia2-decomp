@@ -1,4 +1,4 @@
-// Parked: score 45.
+// Parked: score 40. The request fields are stored in another order.
 #include "common.h"
 #pragma nosched
 
@@ -10,17 +10,17 @@ typedef struct {
     s32 unk10[4];
 } Request;
 
-static inline void sendRequest(Request *request, s32 arg0, s32 arg1, s32 arg2) {
-    request->unkC = arg2;
+static inline void sendRequest(Request *request, s32 arg1, s32 arg0, s32 arg2) {
     request->unk4 = arg1;
     request->unk0 = arg0;
+    request->unkC = arg2;
     request->unk8 = arg2;
     (*(s32 (**)(Request *))0x10159C)(request);
 }
 
-void func_00108940(void) {
+void MovieInitLibrary(void) {
     Request request;
 
     (*(s32 (**)(void *, s32, s32))0x10199C)(&request, 0, 0x20);
-    sendRequest(&request, 0x38, 5, 2);
+    sendRequest(&request, 5, 0x38, 2);
 }

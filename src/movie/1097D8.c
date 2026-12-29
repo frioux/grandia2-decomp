@@ -1,14 +1,14 @@
-/* func_001097E0 is third-party library code (libgcc2's __do_global_dtors): see THIRD_PARTY.md. */
+/* __do_global_dtors is third-party library code (libgcc2's __do_global_dtors): see THIRD_PARTY.md. */
 #include "common.h"
 
-extern void (**D_0010C4EC)(void);
+extern void (**gDtorNext)(void);
 
 void func_001097D8(void) {
 }
 
-void func_001097E0(void) {
-    while (*D_0010C4EC != 0) {
-        ++D_0010C4EC;
-        (*(D_0010C4EC - 1))();
+void __do_global_dtors(void) {
+    while (*gDtorNext != 0) {
+        ++gDtorNext;
+        (*(gDtorNext - 1))();
     }
 }

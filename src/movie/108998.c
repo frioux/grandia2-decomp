@@ -7,14 +7,14 @@ typedef struct {
     u8 pad9[0x14 - 9];
 } Movie;
 
-extern Movie D_0010B280[];
-extern s32 D_0010CB88;
-extern u8 D_0010CB9A;
+extern Movie gMovieTable[];
+extern s32 gMovieIndex;
+extern u8 gStaffRollMovie;
 
-void func_00108998(void) {
+void MovieShutdownDisplay(void) {
     (*(void (**)(s32))0x100A3C)(0);
     (*(void (**)(s32, s32))0x10032C)(0, 0);
-    if (D_0010B280[D_0010CB88].id == D_0010CB9A) {
+    if (gMovieTable[gMovieIndex].id == gStaffRollMovie) {
         (*(void (**)(void))0x10065C)();
     } else {
         (*(void (**)(void))0x10065C)();

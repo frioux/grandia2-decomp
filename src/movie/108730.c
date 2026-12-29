@@ -1,9 +1,9 @@
 #include "common.h"
 
-extern s32 D_0010C3D8;
-extern char D_0010C3E0[];
+extern s32 gMovieErrorCount;
+extern char gMovieErrorMessage[];
 
-void func_00108730(s32 arg0, char *message) {
-    D_0010C3D8++;
-    (*(s32 (**)(char *, char *, s32))0x1019B4)(D_0010C3E0, message, 0x100);
+void MovieErrorCallback(s32 arg0, char *message) {
+    gMovieErrorCount++;
+    (*(s32 (**)(char *, char *, s32))0x1019B4)(gMovieErrorMessage, message, 0x100);
 }
