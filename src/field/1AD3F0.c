@@ -15,33 +15,33 @@ typedef struct {
 } Places;
 
 extern Places D_00240198;
-extern u16 D_002397EC;
+extern u16 gMenuPage;
 
-void func_001BF0A0(Place *place, s32 arg);
-void func_001BF8F8(Place *place, s32 arg);
-void func_001B9070(void);
+void MenuDrawWindow(Place *place, s32 arg);
+void MenuDrawWindowDivider(Place *place, s32 arg);
+void MenuDrawHelpWindow(void);
 
-void func_001AD3F0(void) {
+void MenuItemDrawWindows(void) {
     Places places = D_00240198;
 
-    switch (D_002397EC) {
+    switch (gMenuPage) {
     case 0:
-        func_001BF0A0(&places.place[0], 0);
-        func_001BF8F8(&places.place[4], 0);
+        MenuDrawWindow(&places.place[0], 0);
+        MenuDrawWindowDivider(&places.place[4], 0);
         break;
     case 0x100:
     case 0x110:
     case 0x120:
-        func_001BF0A0(&places.place[2], 0);
-        func_001B9070();
-        if (D_002397EC != 0x110) {
-            func_001BF0A0(&places.place[1], 0);
+        MenuDrawWindow(&places.place[2], 0);
+        MenuDrawHelpWindow();
+        if (gMenuPage != 0x110) {
+            MenuDrawWindow(&places.place[1], 0);
         }
         break;
     case 0x130:
-        func_001BF0A0(&places.place[2], 0);
-        func_001BF0A0(&places.place[1], 0);
-        func_001B9070();
+        MenuDrawWindow(&places.place[2], 0);
+        MenuDrawWindow(&places.place[1], 0);
+        MenuDrawHelpWindow();
         break;
     }
 }

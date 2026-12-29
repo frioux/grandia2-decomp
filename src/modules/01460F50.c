@@ -1,16 +1,14 @@
 #include "common.h"
+#include "btl_slots.h"
 
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
-extern u8 D_00101970[];
-extern u8 D_00108140[];
-extern u8 D_0010823C[];
 
 void func_01460F50(s32 a0, s32 a1) {
     switch (M(s32, a1, 0x1c)) {
     case 0:
-        (*(s32 (**)(s32, s32))D_00108140)(0x57d, 0);
-        (*(s32 (**)(s32, s32))D_00108140)(0x57e, 0);
+        SePlayHeld(0x57d, 0);
+        SePlayHeld(0x57e, 0);
         break;
     case 242:
     case 150:
@@ -21,20 +19,20 @@ void func_01460F50(s32 a0, s32 a1) {
         M(f32, a1, 0x24) = 1.0f;
         break;
     case 0x10e:
-        (*(s32 (**)(s32, s32))D_00108140)(0x580, 0);
-        (*(s32 (**)(s32, s32))D_00108140)(0x581, 0);
+        SePlayHeld(0x580, 0);
+        SePlayHeld(0x581, 0);
         break;
     case 0x14a:
-        (*(s32 (**)(s32, s32))D_00108140)(0x582, 0);
+        SePlayHeld(0x582, 0);
         break;
     case 0x1da:
-        (*(s32 (**)(s32, s32))D_00108140)(0x584, 0);
+        SePlayHeld(0x584, 0);
         break;
     case 0x230:
-        (*(s32 (**)(s32, s32))D_00108140)(0x583, 0);
+        SePlayHeld(0x583, 0);
         break;
     case 0x4d0:
-        (*(s32 (**)(s32, s32))D_00108140)(0x586, 0);
+        SePlayHeld(0x586, 0);
         break;
     }
     switch (M(s32, a1, 0x1c)) {
@@ -68,15 +66,15 @@ void func_01460F50(s32 a0, s32 a1) {
         break;
     }
     if (M(s32, a1, 0x20) > 0) {
-        if (((((f32)((*(s32 (**)(void))D_00101970)())) / 32768.0f) <= M(f32, a1, 0x24))) {
-            (*(s32 (**)(s32, s32, s32, s32))D_0010823C)(0x57f, 8, ((s32)((((f32)((*(s32 (**)(void))D_00101970)())) / 32768.0f) * 255.0f)), 0);
+        if (((((f32)(syRand())) / 32768.0f) <= M(f32, a1, 0x24))) {
+            SePlayEx(0x57f, 8, ((s32)((((f32)(syRand())) / 32768.0f) * 255.0f)), 0);
             M(f32, a1, 0x24) = 0.029411765f;
             M(s32, a1, 0x20)--;
         }
     }
     if (M(s32, a1, 0x28) > 0) {
-        if (((((f32)((*(s32 (**)(void))D_00101970)())) / 32768.0f) <= M(f32, a1, 0x2c))) {
-            (*(s32 (**)(s32, s32, s32, s32))D_0010823C)(0x585, 8, ((s32)((((f32)((*(s32 (**)(void))D_00101970)())) / 32768.0f) * 255.0f)), 0);
+        if (((((f32)(syRand())) / 32768.0f) <= M(f32, a1, 0x2c))) {
+            SePlayEx(0x585, 8, ((s32)((((f32)(syRand())) / 32768.0f) * 255.0f)), 0);
             M(f32, a1, 0x2c) = 0.055555556f;
             M(s32, a1, 0x28)--;
         }

@@ -18,7 +18,7 @@ extern S2306B0Actor *D_002498A4;
 extern s16 D_002498A8;
 extern s16 D_002498AA;
 extern s16 D_002498B0;
-extern void func_0022F750(S2306B0Model *, s32);
+extern void ChrObjSetMotionNumberMiniGameDraw(S2306B0Model *, s32);
 extern s32 SndAlloc(s32);
 extern void SndPlay(s32, s32);
 
@@ -35,7 +35,7 @@ void func_002306B0(void) {
         D_002498A4->angle = -0x4000;
         model->x = 4200.0f;
         model->z = 1000.0f;
-        func_0022F750(model, 1);
+        ChrObjSetMotionNumberMiniGameDraw(model, 1);
         D_002498AA = 0;
         break;
     case 1:
@@ -43,7 +43,7 @@ void func_002306B0(void) {
         D_002498A4->angle = -0x4000;
         model->x = 4200.0f;
         model->z = 650.0f;
-        func_0022F750(model, 1);
+        ChrObjSetMotionNumberMiniGameDraw(model, 1);
         D_002498AA = 1;
         break;
     case 2:
@@ -51,7 +51,7 @@ void func_002306B0(void) {
         D_002498A4->angle = -0x4000;
         model->x = 4200.0f;
         model->z = 300.0f;
-        func_0022F750(model, 1);
+        ChrObjSetMotionNumberMiniGameDraw(model, 1);
         D_002498AA = 2;
         break;
     case 3:
@@ -59,7 +59,7 @@ void func_002306B0(void) {
         D_002498A4->angle = 0;
         model->x = 4200.0f;
         model->z -= 50.0f;
-        func_0022F750(model, 3);
+        ChrObjSetMotionNumberMiniGameDraw(model, 3);
         D_002498AA = -1;
         D_002498A0++;
         break;
@@ -68,7 +68,7 @@ void func_002306B0(void) {
         D_002498A4->angle = 0;
         model->x = 4200.0f;
         model->z -= 50.0f;
-        func_0022F750(model, 3);
+        ChrObjSetMotionNumberMiniGameDraw(model, 3);
         D_002498AA = -1;
         D_002498A0++;
         break;
@@ -77,7 +77,7 @@ void func_002306B0(void) {
         D_002498A4->angle = 0x8000;
         model->x = 4200.0f;
         model->z += 50.0f;
-        func_0022F750(model, 3);
+        ChrObjSetMotionNumberMiniGameDraw(model, 3);
         D_002498AA = -1;
         D_002498A0++;
         break;
@@ -86,7 +86,7 @@ void func_002306B0(void) {
         D_002498A4->angle = 0x8000;
         model->x = 4200.0f;
         model->z += 50.0f;
-        func_0022F750(model, 3);
+        ChrObjSetMotionNumberMiniGameDraw(model, 3);
         D_002498AA = -1;
         D_002498A0++;
         break;
@@ -96,7 +96,7 @@ void func_002306B0(void) {
         model = D_002498A4->model;
         D_002498A4->angle = -0x4000;
         model->x += 53.4f;
-        func_0022F750(model, 3);
+        ChrObjSetMotionNumberMiniGameDraw(model, 3);
         D_002498A0++;
         break;
     case 10:
@@ -104,7 +104,7 @@ void func_002306B0(void) {
     case 12:
         D_002498A4->angle = -0x4000;
         D_002498A4->model->x = 4360.0f;
-        func_0022F750(D_002498A4->model, 1);
+        ChrObjSetMotionNumberMiniGameDraw(D_002498A4->model, 1);
         break;
     case 13:
     case 14:
@@ -112,7 +112,7 @@ void func_002306B0(void) {
         model = D_002498A4->model;
         D_002498A4->angle = 0x4000;
         model->x -= 53.4f;
-        func_0022F750(model, 3);
+        ChrObjSetMotionNumberMiniGameDraw(model, 3);
         D_002498A0++;
         break;
     }

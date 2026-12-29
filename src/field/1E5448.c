@@ -1,7 +1,7 @@
 #include "common.h"
 
 /* A cubic spline with knots h apart: its value at x. */
-f32 func_001E5448(s32 h, f32 *y, s32 n, f32 *m, s32 x) {
+f32 MapSplineEval(s32 h, f32 *y, s32 n, f32 *m, s32 x) {
     s32 k = (x + h) / h;
     f32 hh = h * h;
     f32 a = k * h - x;

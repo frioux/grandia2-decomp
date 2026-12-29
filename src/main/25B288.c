@@ -1,7 +1,7 @@
 #include "common.h"
 
-extern s32 D_002E74F8;
+extern s32 njDrawFlags;
 
-void func_0025B288(void) {
-    D_002E74F8 &= 0xFFFFFFFE;
+void njQuadTextureEnd(void) {
+    njDrawFlags &= 0xFFFFFFFE;
 }

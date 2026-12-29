@@ -9,10 +9,10 @@ typedef struct {
     f32 unk2C;
 } Unk2E7230;
 
-extern Unk2E7230 D_002E7230[];
+extern Unk2E7230 njCnkSimpleMultiLights[];
 
-void func_00257AF0(s32 index, f32 x, f32 y, f32 z) {
-    D_002E7230[index].unk10[0] = x;
-    D_002E7230[index].unk10[1] = y;
-    D_002E7230[index].unk10[2] = z;
+void njCnkSetSimpleMultiLightPoint(s32 index, f32 x, f32 y, f32 z) {
+    njCnkSimpleMultiLights[index].unk10[0] = x;
+    njCnkSimpleMultiLights[index].unk10[1] = y;
+    njCnkSimpleMultiLights[index].unk10[2] = z;
 }

@@ -1,4 +1,5 @@
 #include "common.h"
+#include "slots.h"
 
 extern s32 func_001217A0(s32);
 extern void func_00121848(s32);
@@ -22,9 +23,9 @@ void func_0011F7E0(void *arg0) {
         func_00121A68(temp_v0, (*(f32 *)((u8 *)(arg0) + 0x20)), (*(f32 *)((u8 *)(arg0) + 0x24)), (*(f32 *)((u8 *)(arg0) + 0x28)));
         func_00121B18((*(s32 *)((u8 *)(arg0) + 0xC)), 1.0f, 5.0f, 0.2f, -0.2f);
         func_00121B68((*(s32 *)((u8 *)(arg0) + 0xC)), 128.0f, 256.0f);
-        (*(f32 *)((u8 *)(arg0) + 0x20)) = (f32) ((*(f32 *)((u8 *)(arg0) + 0x20)) + ((((f32) (*(s32 (**)())0x101970)() * 0.000030517578f) - 0.5f) * 40.0f));
-        (*(f32 *)((u8 *)(arg0) + 0x24)) = (f32) ((*(f32 *)((u8 *)(arg0) + 0x24)) + ((((f32) (*(s32 (**)())0x101970)() * 0.000030517578f) - 0.5f) * 40.0f));
-        temp_f0 = (f32) (*(s32 (**)())0x101970)() * 0.000030517578f;
+        (*(f32 *)((u8 *)(arg0) + 0x20)) = (f32) ((*(f32 *)((u8 *)(arg0) + 0x20)) + ((((f32) (*(s32 (**)())syRandSlot)() * 0.000030517578f) - 0.5f) * 40.0f));
+        (*(f32 *)((u8 *)(arg0) + 0x24)) = (f32) ((*(f32 *)((u8 *)(arg0) + 0x24)) + ((((f32) (*(s32 (**)())syRandSlot)() * 0.000030517578f) - 0.5f) * 40.0f));
+        temp_f0 = (f32) (*(s32 (**)())syRandSlot)() * 0.000030517578f;
         (*(s32 *)((u8 *)(arg0) + 4)) = (s32) ((*(s32 *)((u8 *)(arg0) + 4)) + 1);
         (*(f32 *)((u8 *)(arg0) + 0x28)) = (f32) ((*(f32 *)((u8 *)(arg0) + 0x28)) + ((temp_f0 - 0.5f) * 40.0f));
     case 1:
@@ -77,7 +78,7 @@ void func_0011F9C0(Unk16D2C8 *e) {
     {
         inv = 2.0f - t;
         half = (t / inv) * 0.5f;
-        ((s32 (*)(Unk10F748 *)) *(s32 *)0x100A14)(D_0016D4DC);
+        ((s32 (*)(Unk10F748 *)) *(s32 *)njSetTextureSlot)(D_0016D4DC);
         o = D_0016D4D8;
         o->x = e->x;
         o->unk18 = e->unk18;
@@ -91,10 +92,10 @@ void func_0011F9C0(Unk16D2C8 *e) {
         o->sz = inv;
         o->sy = inv;
         o->sx = inv;
-        ((s32 (*)(f32, f32, f32)) *(s32 *)0x10334C)(half, half, half);
-        ((void (*)(s32)) *(s32 *)0x103364)(0);
-        ((void (*)(void)) *(s32 *)0x103370)();
-        ((void (*)(Unk10F748 *)) *(s32 *)0x103304)(D_0016D4D8);
+        ((s32 (*)(f32, f32, f32)) *(s32 *)njCnkSetGaMultiAmbientSlot)(half, half, half);
+        ((void (*)(s32)) *(s32 *)njCnkSetGaMultiLightNumSlot)(0);
+        ((void (*)(void)) *(s32 *)njCnkSetGaMultiLightMatricesSlot)();
+        ((void (*)(Unk10F748 *)) *(s32 *)njCnkGaMultiDrawObjectSlot)(D_0016D4D8);
     }
 }
 
@@ -123,7 +124,7 @@ typedef struct {
 extern void *func_0010F410(s32 size);
 extern void BattleFree(void *memory);
 
-#define RANDOM() (((s32 (*)(void))*(s32 *)0x101970)() * (1.0f / 32768.0f))
+#define RANDOM() (((s32 (*)(void))*(s32 *)syRandSlot)() * (1.0f / 32768.0f))
 
 /* Throws a burst of sparks and fades it over 128 frames. */
 void func_0011FAC0(Burst0011FAC0 *burst) {

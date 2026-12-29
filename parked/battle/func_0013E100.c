@@ -56,7 +56,7 @@ extern s32 D_00170008[];
 extern s32 D_0017001C[];
 extern s32 D_00164AD8[];
 extern u8 D_00164F74[];
-extern Actor D_00161B18[];
+extern Actor btlUnits[];
 extern u8 D_001692B0[][0x14];
 extern u8 D_00169260[][0x14];
 extern u8 D_001692BB[];
@@ -82,7 +82,7 @@ void func_0013E100(s32 mode, void *actor) {
     menu->unk7C0 = 0;
     for (i = 0; i < 4; i++) {
         if (D_00164AD8[i] > 0) {
-            Actor *member = &D_00161B18[i];
+            Actor *member = &btlUnits[i];
             if ((member->item != 0xA3) && ((member->item >= 0x80) || ((*((s32 *) (((u8 *) member) + 0x94))) != 0xA3))) {
                 if ((++D_00164F74[D_00164AD8[i]]) >= 100) {
                     D_00164F74[D_00164AD8[i]] = 99;

@@ -1,14 +1,7 @@
 /* Sony PS2 SDK library code: see THIRD_PARTY.md. */
 #include "common.h"
+#include "sce_mc.h"
 
-typedef struct SemaParam {
-    s32 currentCount;
-    s32 maxCount;
-    s32 initCount;
-    s32 numWaitThreads;
-    u32 attr;
-    u32 option;
-} SemaParam;
 s32 CreateSema(SemaParam *);
 void SetAlarm(s32, void (*)(), s32);
 void WaitSema(s32);

@@ -2,7 +2,7 @@
 #include "common.h"
 
 void _iReleaseAlarm(void);
-void func_002A5800(void) {
+void iReleaseAlarm(void) {
     _iReleaseAlarm();
     __asm__ volatile("sync");
 }

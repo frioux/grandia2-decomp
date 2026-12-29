@@ -1,5 +1,6 @@
-/* PARKED at score 2507: register allocation differs in the emitter loop. */
+/* PARKED at score 2437: register allocation differs in the emitter loop. */
 #include "common.h"
+#include "slots.h"
 
 typedef struct  {
     f32 x;
@@ -82,24 +83,24 @@ typedef struct  {
     u8 pad4C[4];
     f32 distance;
 } Camera;
-extern Emitters D_00237238;
+extern Emitters gSndManager;
 extern f32 D_00237228;
 extern f32 D_0023722C[];
 extern s32 D_00237230;
-extern Camera D_00239DB8;
+extern Camera camField;
 extern s32 D_00246748;
 extern s32 D_002467E8;
 extern double D_0023FFD0;
 
-Listener *func_001CEE38(s32 index);
-s16 func_0019C318(s16 handle);
+Listener *PartyMemberGet(s32 index);
+s16 SndSlotAlloc(s16 handle);
 void SndSetVolume(s32 handle, s32 volume, s32 time);
-s32 func_0019E450(void);
-void func_0019CCE0(Emitter *emitter, Vector *position);
-void func_0019CE88(Emitter *emitter, Vector *position);
-void func_002148A8();
+s32 SndGetStreamHandle(void);
+void SndEmitterTrackPosition(Emitter *emitter, Vector *position);
+void SndEmitterCylinderPosition(Emitter *emitter, Vector *position);
+void MtxTransformFull();
 
-void func_0019D180(void) {
+void SndUpdateEmitters(void) {
     OpenRequest open;
     PlayRequest request;
     Status status;
@@ -114,20 +115,20 @@ void func_0019D180(void) {
     s32 i;
     s32 j;
     f32 base;
-    listener = func_001CEE38(0);
-    count = D_00237238.count;
+    listener = PartyMemberGet(0);
+    count = gSndManager.count;
     facing.z = 1.0f;
-    origin.x = 0.0f;
+    ((union { __typeof__(origin.x) v; char b; } *) &(origin.x))->v = 0.0f;
     origin.y = 0.0f;
     origin.z = 0.0f;
     facing.x = 0.0f;
     facing.y = 0.0f;
-    (*((void (**)(Point *, Point *)) 0x102228))(&origin, &facing);
-    (*((void (**)(f32)) 0x102204))(D_00237228);
-    base = D_00239DB8.distance;
+    (*((void (**)(Point *, Point *)) sdSetListener_3Slot))(&origin, &facing);
+    (*((void (**)(f32)) func_0027A8B0_3Slot))(D_00237228);
+    base = camField.distance;
     if (D_00246748 != 0) {
         for (i = 0; i < count; i++) {
-            Emitter *emitter = &D_00237238.emitters[i];
+            Emitter *emitter = &gSndManager.emitters[i];
             f32 x;
             f32 y;
             f32 z;
@@ -137,7 +138,7 @@ void func_0019D180(void) {
             if (emitter->state == 0) {
                 s32 handle = emitter->handle;
                 if (handle == (-1)) {
-                    handle = func_0019C318(handle);
+                    handle = SndSlotAlloc(handle);
                     emitter->handle = handle;
                 }
                 open.handle = handle;
@@ -147,27 +148,27 @@ void func_0019D180(void) {
                 }
                 while (0);
                 open.unk8 = 0;
-                if ((*((s32 (**)(OpenRequest *)) 0x102220))(&open) != 0) {
+                if ((*((s32 (**)(OpenRequest *)) sdPrepare_3Slot))(&open) != 0) {
                     continue;
                 }
                 SndSetVolume(emitter->handle, emitter->volume, 0);
-                D_00237238.voices[handle].playing = 1;
-                D_00237238.voices[handle].used = 1;
-                D_00237238.voices[handle].sound = emitter->sound;
+                gSndManager.voices[handle].playing = 1;
+                gSndManager.voices[handle].used = 1;
+                gSndManager.voices[handle].sound = emitter->sound;
                 emitter->state = 1;
                 emitter->timer = 0;
             }
-            (*((void (**)(s32, Status *)) 0x10222C))(emitter->handle, &status);
+            (*((void (**)(s32, Status *)) sdGetStatusSlot))(emitter->handle, &status);
             if (emitter->state >= 2) {
                 if (((s16) (++emitter->timer)) >= (emitter->delay + emitter->extra)) {
                     if (emitter->flags & 0x20) {
-                        emitter->extra = (s32) (((((f32) (*((s32 (**)(void)) 0x101970))()) * (1.0f / 32768.0f)) - 0.5f) * (((f32) emitter->scatter) * 2.0f));
+                        emitter->extra = (s32) (((((f32) syRand()) * (1.0f / 32768.0f)) - 0.5f) * (((f32) emitter->scatter) * 2.0f));
                     }
                     emitter->timer = 0;
                     if (emitter->flags & 4) {
                         emitter->state = 0;
                         if (status.state > 0) {
-                            (*((void (**)(s32)) 0x102240))(emitter->handle);
+                            sdStop(emitter->handle);
                         }
                         continue;
                     }
@@ -177,7 +178,7 @@ void func_0019D180(void) {
             if (emitter->flags & 8) {
                 if (((s16) emitter->timer) == 0) {
                     for (j = 0; j < 3; j++) {
-                        emitter->jitter[j] = ((((f32) (*((s32 (**)(void)) 0x101970))()) * (1.0f / 32768.0f)) - 0.5f) * (((f32) emitter->shake) * 2.0f);
+                        emitter->jitter[j] = ((((f32) syRand()) * (1.0f / 32768.0f)) - 0.5f) * (((f32) emitter->shake) * 2.0f);
                     }
                 }
             }
@@ -192,10 +193,10 @@ void func_0019D180(void) {
             }
             switch (emitter->shape) {
                 case 1:
-                    func_0019CCE0(emitter, &position);
+                    SndEmitterTrackPosition(emitter, &position);
                     break;
                 case 2:
-                    func_0019CE88(emitter, &position);
+                    SndEmitterCylinderPosition(emitter, &position);
                     break;
             }
             if (emitter->flags & 2) {
@@ -203,13 +204,13 @@ void func_0019D180(void) {
                 f32 dx = position.x - node->position.x;
                 f32 dy = position.y - node->position.y;
                 f32 dz = position.z - node->position.z;
-                if ((*((f32 (**)(f32)) 0x100A4C))(((dx * dx) + (dy * dy)) + (dz * dz)) < D_0023FFD0) {
+                if (njSqrt(((dx * dx) + (dy * dy)) + (dz * dz)) < D_0023FFD0) {
                     near = 1;
                 }
             }
             if (emitter->height > 0) {
-                f32 level = ((D_00239DB8.y - D_00239DB8.floor) * 0.25f) + D_00239DB8.floor;
-                position.y = level - ((level - position.y) / (*((f32 (**)(f32, f32)) 0x101968))(2.0f, (f32) emitter->height));
+                f32 level = ((camField.y - camField.floor) * 0.25f) + camField.floor;
+                position.y = level - ((level - position.y) / (*((f32 (**)(f32, f32)) powfSlot))(2.0f, (f32) emitter->height));
             }
             if (emitter->flags & 8) {
                 position.x += emitter->jitter[0];
@@ -217,7 +218,7 @@ void func_0019D180(void) {
                 position.z += emitter->jitter[2];
             }
             position.w = 1.0f;
-            func_002148A8(&position, &view, request);
+            MtxTransformFull(&position, &view, request);
             view.w = 0.0f;
             request.handle = emitter->handle;
             x = view.x;
@@ -234,7 +235,7 @@ void func_0019D180(void) {
             emitter->heard.y = y;
             emitter->heard.z = z;
             if (emitter->distance > 0) {
-                f32 scale = 1.0f / (*((f32 (**)(f32, f32)) 0x101968))(2.0f, ((f32) emitter->distance) * 0.2f);
+                f32 scale = 1.0f / (*((f32 (**)(f32, f32)) powfSlot))(2.0f, ((f32) emitter->distance) * 0.2f);
                 z *= scale;
                 do {
                 }
@@ -246,19 +247,19 @@ void func_0019D180(void) {
             request.y = y;
             request.z = z;
             if ((((s16) emitter->timer) <= 0) || (!(emitter->flags & 4))) {
-                if ((*((s32 (**)(PlayRequest *)) 0x10223C))(&request) != 0) {
-                    (*((void (**)(s32)) 0x102240))(emitter->handle);
+                if ((*((s32 (**)(PlayRequest *)) sdPlayAt_3Slot))(&request) != 0) {
+                    sdStop(emitter->handle);
                 }
             }
         }
         if ((near == 1) && (D_00237230 == 0)) {
-            s32 handle = func_0019E450();
-            (*((void (**)(s32, Status *)) 0x10222C))(handle, &music);
+            s32 handle = SndGetStreamHandle();
+            (*((void (**)(s32, Status *)) sdGetStatusSlot))(handle, &music);
             D_002467E8 = (music.position >> 8) - 1;
             SndSetVolume(handle, 0xE6, 0xF5);
         } else
             if ((near == 0) && (D_00237230 == 1)) {
-            SndSetVolume(func_0019E450(), D_002467E8, 0xF5);
+            SndSetVolume(SndGetStreamHandle(), D_002467E8, 0xF5);
         }
         D_00237230 = near;
     }

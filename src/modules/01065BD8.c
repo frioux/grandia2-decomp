@@ -1,14 +1,9 @@
 #include "common.h"
+#include "btl_slots.h"
 
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
-extern u8 D_00108100[];
-extern u8 D_00108104[];
-extern u8 D_0010810C[];
-extern u8 D_00108110[];
-extern u8 D_00108230[];
-extern u8 D_00108248[];
-extern u8 D_00108384[];
+extern u8 btlReadBufferPtr[];
 
 void func_01065BD8(s32 a0) {
     s32 v4;
@@ -18,21 +13,21 @@ void func_01065BD8(s32 a0) {
     v8 = M(s32, a0, 0x120);
     switch (M(s32, v4, 0x10)) {
     case 1:
-        (*(s32 (**)(s32, s32, s32))D_00108248)(4, ((((*(s32 *)v8) - 1) * 16) + 12), 0);
+        ArchiveReadAsync(4, ((((*(s32 *)v8) - 1) * 16) + 12), 0);
         M(s32, v4, 0x10)++;
         break;
     case 2:
-        if ((*(s32 (**)(s32, s32, s32))D_00108248)(0, 0, 0)) {
-            vC = (*(s32 (**)(s32, s32))D_0010810C)(*(s32 *)(*(s32 *)D_00108384), 1);
-            *(s32 *)v4 = (*(s32 (**)(s32))D_00108104)(((u8 *)&vC));
-            M(s32, v4, 0x4) = (*(s32 (**)(s32, s32))D_00108110)(*(s32 *)(*(s32 *)D_00108384), 2);
-            M(s32, v4, 0x8) = (*(s32 (**)(s32, s32))D_00108110)(*(s32 *)(*(s32 *)D_00108384), 3);
+        if (ArchiveReadAsync(0, 0, 0)) {
+            vC = PackEntry(*(s32 *)(*(s32 *)btlReadBufferPtr), 1);
+            *(s32 *)v4 = func_0010F748(((u8 *)&vC));
+            M(s32, v4, 0x4) = PackEntryCopy(*(s32 *)(*(s32 *)btlReadBufferPtr), 2);
+            M(s32, v4, 0x8) = PackEntryCopy(*(s32 *)(*(s32 *)btlReadBufferPtr), 3);
             M(s32, v4, 0x10)++;
         }
         break;
     case 3:
-        if ((*(s32 (**)(s32, s32))D_00108230)(0x35c, (*(s32 (**)(s32, s32))D_0010810C)(*(s32 *)(*(s32 *)D_00108384), 0))) {
-            (*(s32 (**)(s32))D_00108100)(*(s32 *)(*(s32 *)D_00108384));
+        if (BankLoadAsync(0x35c, PackEntry(*(s32 *)(*(s32 *)btlReadBufferPtr), 0))) {
+            BattleFree(*(s32 *)(*(s32 *)btlReadBufferPtr));
             M(s32, v4, 0x10) = 0;
         }
         break;

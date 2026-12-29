@@ -1,7 +1,8 @@
 #include "common.h"
+#include "slots.h"
 
-void func_00204338(void) {
+void McSyncWait(void) {
     do {
 
-    } while ((*(s32 (**)())0x10021C)() != 0);
+    } while (mcCheckSync() != 0);
 }

@@ -1,21 +1,22 @@
 #include "field_heap.h"
+#include "slots.h"
 
 /* records a block allocated elsewhere */
-void func_00208CD8(void *block) {
+void FieldHeapRecord(void *block) {
     D_0023A440.entries[D_0023A440.count].block = block;
     D_0023A440.entries[D_0023A440.count].size = 0;
     D_0023A440.count++;
 }
 
-void func_00208D08(void) {
+void FieldHeapFreeAll(void) {
     s32 i;
     s32 free;
     s32 largest;
 
     for (i = D_0023A440.count - 1; i >= 0; i--) {
         if (D_0023A440.entries[i].block != NULL) {
-            (*(void (**)(void *)) 0x101798)(D_0023A440.entries[i].block);
-            (*(void (**)(s32 *, s32 *)) 0x1017B8)(&free, &largest);
+            memFree(D_0023A440.entries[i].block);
+            func_0025F2C8(&free, &largest);
         }
         D_0023A440.entries[i].block = NULL;
         D_0023A440.entries[i].size = 0;

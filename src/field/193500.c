@@ -1,8 +1,8 @@
 #include "common.h"
 #include "field_msg.h"
 
-u8 *MsgFind(u16 id);
-u8 *MsgSkipPrelude(u8 *script);
+u8 *EvtScnrFind(u16 id);
+u8 *MsgSkipLeadOps(u8 *script);
 
 /* Copies name `face`, a line of the map's name message, to `name`; returns the
  * number of characters in it. */
@@ -13,14 +13,14 @@ s32 MsgNameCopy(s32 face, char *name) {
     u8 *script;
     u8 *p;
     u32 code;
-    if (func_00192360(0x8F9) != 0) {
-        script = MsgFind(0x1101);
+    if (EvtScnrFlagGet(0x8F9) != 0) {
+        script = EvtScnrFind(0x1101);
     } else {
-        script = MsgFind(0x1100);
+        script = EvtScnrFind(0x1100);
     }
     if (script != (u8 *)-1) {
         gWin.flags &= ~WIN_PAGE_DONE;
-        script = MsgSkipPrelude(script);
+        script = MsgSkipLeadOps(script);
         if (*script < 3) {
             name[0] = 0;
             return 0;

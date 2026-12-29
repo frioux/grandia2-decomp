@@ -1,4 +1,5 @@
 #include "common.h"
+#include "slots.h"
 
 typedef struct {
     u32 flags;
@@ -97,7 +98,7 @@ s32 func_00122150(f32 *at, Object00122150 *object) {
     }
     for (i = 0, lamp = D_00164B98; i < 16; i++, lamp++) {
         if ((lamp->flags & 0x10000) && !(lamp->flags & Skip(object))) {
-            away = (*(f32 (**)(f32 *, f32 *))0x1005C4)(at, lamp->place);
+            away = (*(f32 (**)(f32 *, f32 *))njDistanceP2PSlot)(at, lamp->place);
             if (away < lamp->reach[1] && lamp->level > 0.0f && lamp->fade > 0.0f) {
                 KEEP(away);
             }

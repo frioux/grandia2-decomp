@@ -1,4 +1,4 @@
-/* score 1687: the disc recomputes the light entry address for each group of fields and keeps the base and offset in saved registers. */
+/* score 1502: the disc recomputes the light entry address for each group of fields and keeps the base and offset in saved registers. */
 #include "common.h"
 
 typedef struct {
@@ -22,10 +22,10 @@ typedef struct {
     f32 unk18;
 } Packet;
 
-extern s32 D_00845C78;
-extern Packet D_00845C80[];
-extern Light D_002E73A8[];
-extern Light D_002E7230[];
+extern s32 thLightPacketCount;
+extern Packet thLightPackets[];
+extern Light njCnkMultiLights[];
+extern Light njCnkSimpleMultiLights[];
 extern char D_003FD9F0[];
 void scePrintf(const char *, ...);
 void *__th_get_pkt_rgb_pt(f32, f32, f32);
@@ -34,19 +34,19 @@ Packet *__th_get_multilight1_pt(s32 index, s32 kind) {
     Packet *packet;
     Light *table;
 
-    if (D_00845C78 >= 0x4B0) {
+    if (thLightPacketCount >= 0x4B0) {
         scePrintf(D_003FD9F0, 0x4B0);
-        return D_00845C80;
+        return thLightPackets;
     }
-    packet = &D_00845C80[D_00845C78++];
+    packet = &thLightPackets[thLightPacketCount++];
     {
-        Light *l = kind == 0x20 ? &D_002E73A8[index] : &D_002E7230[index];
-        packet->unk0 = l->unk28;
-        packet->unk4 = l->unk2C;
+        Light *l = kind == 0x20 ? &njCnkMultiLights[index] : &njCnkSimpleMultiLights[index];
         packet->color = __th_get_pkt_rgb_pt(l->color[0], l->color[1], l->color[2]);
+        packet->unk4 = l->unk2C;
+        packet->unk0 = l->unk28;
         packet->unk10 = l->unk1C;
         packet->unk14 = l->unk20;
-        packet->unk18 = l->unk24;
+        { s32 tmp_ = l->unk24; packet->unk18 = tmp_; }
     }
     packet->unk8 = 1.0f;
     return packet;

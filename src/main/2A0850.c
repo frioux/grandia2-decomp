@@ -21,7 +21,7 @@ union double_union {
     u32 i[2];
 };
 extern const double __mprec_tens[];
-extern const double D_00401078[];
+extern const double __mprec_bigtens[];
 double dpdiv(double, double);
 s32 quorem(_Bigint *, _Bigint *);
 _Bigint *Balloc(struct _reent *, s32);
@@ -165,13 +165,13 @@ char *_dtoa_r(struct _reent *ptr, double _d, s32 mode, s32 ndigits, s32 *decpt, 
             j = k >> 4;
             if (j & 0x10) {
                 j &= 0x10 - 1;
-                d.d = dpdiv(d.d, D_00401078[5 - 1]);
+                d.d = dpdiv(d.d, __mprec_bigtens[5 - 1]);
                 ieps++;
             }
             for (; j; j >>= 1, i++)
                 if (j & 1) {
                     ieps++;
-                    ds *= D_00401078[i];
+                    ds *= __mprec_bigtens[i];
                 }
             d.d = dpdiv(d.d, ds);
         } else if ((j1 = -k) != 0) {
@@ -179,7 +179,7 @@ char *_dtoa_r(struct _reent *ptr, double _d, s32 mode, s32 ndigits, s32 *decpt, 
             for (j = j1 >> 4; j; j >>= 1, i++)
                 if (j & 1) {
                     ieps++;
-                    d.d *= D_00401078[i];
+                    d.d *= __mprec_bigtens[i];
                 }
         }
         if (k_check && d.d < 1. && ilim > 0) {

@@ -7,7 +7,7 @@ extern char D_003FC878[];
 extern char D_003FC890[];
 extern char D_003FC8A8[];
 extern char D_003FC8C0[];
-extern s32 func_0025F090();
+extern s32 memAlloc();
 
 void njLoadTexturePvmFile(void) {
     scePrintf(D_003FC848);
@@ -33,6 +33,6 @@ void njLoadTextureYUV420NumG(void) {
     scePrintf(D_003FC8C0);
 }
 
-s32 func_0025A2F8(void) {
-    return func_0025F090();
+s32 njMalloc(void) {
+    return memAlloc();
 }

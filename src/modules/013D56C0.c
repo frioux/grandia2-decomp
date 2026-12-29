@@ -1,12 +1,9 @@
 #include "common.h"
+#include "btl_slots.h"
 
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
-extern u8 D_00100428[];
-extern u8 D_001004D8[];
-extern u8 D_001004DC[];
-extern u8 D_001004E0[];
-extern u8 D_00108370[];
+extern u8 btlLightPtr[];
 
 void func_013D56C0(s32 a0, f32 a1) {
     s32 v8;
@@ -74,7 +71,7 @@ void func_013D56C0(s32 a0, f32 a1) {
     f32 v100;
     f32 v104;
     f32 v108;
-    v8 = *(s32 *)D_00108370;
+    v8 = *(s32 *)btlLightPtr;
     if (0.0f < a1) {
         vC = (a1 * (*(f32 *)a0 - M(f32, v8, 0x14)));
         v10 = (a1 * (M(f32, a0, 0x4) - M(f32, v8, 0x18)));
@@ -88,8 +85,8 @@ void func_013D56C0(s32 a0, f32 a1) {
         v18 = 0.0f;
         v1C = 0.0f;
     }
-    (*(s32 (**)(f32, f32, f32))D_001004DC)((M(f32, v8, 0x14) + vC), (M(f32, v8, 0x18) + v10), (M(f32, v8, 0x1c) + v14));
-    (*(s32 (**)(f32, f32))D_001004E0)(((M(f32, v8, 0x10) * *(f32 *)v8) + v18), (M(f32, v8, 0x8) + v1C));
-    (*(s32 (**)(s32, s32, s32))D_00100428)(0, ((*(s32 *)D_00108370) + 60), ((u8 *)&v100));
-    (*(s32 (**)(f32, f32, f32))D_001004D8)(v100, v104, v108);
+    njCnkSetEasyLightColor((M(f32, v8, 0x14) + vC), (M(f32, v8, 0x18) + v10), (M(f32, v8, 0x1c) + v14));
+    njCnkSetEasyLightIntensity(((M(f32, v8, 0x10) * *(f32 *)v8) + v18), (M(f32, v8, 0x8) + v1C));
+    njCalcVector(0, ((*(s32 *)btlLightPtr) + 60), ((u8 *)&v100));
+    njCnkSetEasyLight(v100, v104, v108);
 }

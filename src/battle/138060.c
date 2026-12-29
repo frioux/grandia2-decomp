@@ -16,10 +16,10 @@ typedef struct {
     f32 unk2C;
 } Unk16F950;
 
-extern Unk16F950 D_0016F950[32];
+extern Unk16F950 btlHudDamageNums[32];
 
-void func_00138060(s32 value, Vec *position, s32 flags) {
-    Unk16F950 *p = D_0016F950;
+void BtlHudDamageNumSpawn(s32 value, Vec *position, s32 flags) {
+    Unk16F950 *p = btlHudDamageNums;
     s32 i;
 
     for (i = 0; i < 32; i++, p++) {

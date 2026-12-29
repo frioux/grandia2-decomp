@@ -1,14 +1,14 @@
 #include "common.h"
 
-extern volatile s32 D_0040FF60;
+extern volatile s32 gsVblankCount;
 s32 vblankCount(void) {
-    return D_0040FF60;
+    return gsVblankCount;
 }
 
-extern s32 D_00820B9C;
-extern s32 D_00420B08;
-extern s32 D_002E70C4;
-extern s32 D_420B10[];
+extern s32 vifSendingIndex;
+extern s32 vifLastSentIndex;
+extern s32 vifDmaTimerCount;
+extern s32 vifBufferState[];
 
 /* Interrupts off, retried until the CPU's status register agrees. */
 static __inline__ void disable(void) {
@@ -21,16 +21,16 @@ static __inline__ void disable(void) {
     } while (status & 0x10000);
 }
 
-s32 func_00260340(void) {
+s32 vifDmaHandler(void) {
     s32 slot;
 
     disable();
-    slot = D_00820B9C;
+    slot = vifSendingIndex;
     if (slot != -1) {
-        D_002E70C4 = *(volatile s32 *)0x10000800;
-        D_420B10[slot] = 4;
-        D_00420B08 = slot;
-        D_00820B9C = -1;
+        vifDmaTimerCount = *(volatile s32 *)0x10000800;
+        vifBufferState[slot] = 4;
+        vifLastSentIndex = slot;
+        vifSendingIndex = -1;
     }
     __asm__ volatile("sync");
     __asm__ volatile("ei");

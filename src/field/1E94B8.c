@@ -1,12 +1,5 @@
 #include "common.h"
-
-typedef struct OccEntry {
-    s16 timer;
-    s16 state;
-    u8 pad4[0x12];
-    u16 flags;
-    u8 pad18[8];
-} OccEntry;
+#include "field_occ.h"
 
 typedef struct OccRot {
     s16 target;
@@ -54,24 +47,24 @@ typedef struct RotFlare {
     f32 angle;
 } RotFlare;
 
-void *func_0020DD80(s32);
-void *func_00216C98(void *, s32);
-void func_001E72D8(void *, s32 *);
-void func_001E7090(void *, s32 *);
-void func_001E6B68(void *, s32 *);
-void func_001E6920(void *, s32 *);
-void func_001E6EE8(void *, f32 *);
-void func_001E6778(void *, f32 *);
-RotArea *func_001E1B18(s32);
-RotChr *func_001D51C8(s32);
-RotEnemy *func_0020D248(s16);
-RotEnemy *func_001CEE38(s16);
-RotFlare *func_0021F738(s16);
-void func_00224BD8(s32);
-void func_00224B10(s16 *, s16 *, f32 *, f32 *);
-void func_00224BE8(f32 *);
-void func_001F1F00(OccEntry *, f32 *);
-void func_001E3F18(OccEntry *);
+void *FldObjGet(s32);
+void *ChrModelFindPart(void *, s32);
+void ChrObjGetAngleOccOp(void *, s32 *);
+void ChrObjSetAngleOccOp(void *, s32 *);
+void ObjGetAngleOccOp(void *, s32 *);
+void ObjSetAngleOccOp(void *, s32 *);
+void ChrObjSetRotationOccOp(void *, f32 *);
+void ObjSetRotationOccOp(void *, f32 *);
+RotArea *EvtAreaGet(s32);
+RotChr *ChrTenantGet(s32);
+RotEnemy *PartyGetMemberById(s16);
+RotEnemy *PartyMemberGet(s16);
+RotFlare *FldBgFindById(s16);
+void FldLensFlareSetOn(s32);
+void FldLensFlareGet(s16 *, s16 *, f32 *, f32 *);
+void FldLensFlareSet(f32 *);
+void OccInterpVec(OccEntry *, f32 *);
+void OccEnd(OccEntry *);
 
 typedef f32 Vec4[4] __attribute__((aligned(16)));
 
@@ -79,9 +72,9 @@ static inline s32 DegToAng(f32 x) {
     return (s32)((double)x * 65536.0 / 360.0);
 }
 
-void func_001E94B8(OccEntry *o) {
+void OccRotateForward(OccEntry *o) {
     RotChr *c;
-    OccRot *s = (OccRot *)((u8 *)(o) + 0x20);
+    OccRot *s = (OccRot *)o->params.raw;
     Vec4 v;
     Vec4 eye1;
     Vec4 at1;
@@ -103,43 +96,43 @@ void func_001E94B8(OccEntry *o) {
             o->timer++;
             break;
         }
-        switch (((OccRot *)((u8 *)(o) + 0x20))->target) {
+        switch (((OccRot *)o->params.raw)->target) {
         case 0:
             if (o->flags & 0x100) {
-                model = func_0020DD80(s->id);
+                model = FldObjGet(s->id);
                 if (model == 0) {
                     return;
                 }
                 for (i = s->part; i <= s->last; i++) {
-                    void *p = func_00216C98(model, i);
+                    void *p = ChrModelFindPart(model, i);
                     if (p != 0) {
-                        func_001E72D8(p, (s32 *)v);
+                        ChrObjGetAngleOccOp(p, (s32 *)v);
                         for (k = 0; k < 3; k++) {
                             if (s->delta[k] != 0) {
                                 ((s32 *)v)[k] += s->delta[k];
                             }
                         }
-                        func_001E7090(p, (s32 *)v);
+                        ChrObjSetAngleOccOp(p, (s32 *)v);
                     }
                 }
             } else {
                 for (i = 0; i < s->last + 1; i++) {
-                    void *n = func_0020DD80(s->id + i);
+                    void *n = FldObjGet(s->id + i);
                     if (n != 0) {
-                        func_001E6B68(n, (s32 *)v);
+                        ObjGetAngleOccOp(n, (s32 *)v);
                         for (k = 0; k < 3; k++) {
                             if (s->delta[k] != 0) {
                                 ((s32 *)v)[k] += s->delta[k];
                             }
                         }
-                        func_001E6920(n, (s32 *)v);
+                        ObjSetAngleOccOp(n, (s32 *)v);
                     }
                 }
             }
             break;
         case 1:
             for (i = 0; i < s->last + 1; i++) {
-                a = func_001E1B18(s->id + i);
+                a = EvtAreaGet(s->id + i);
                 if (a != 0) {
                     for (k = 0; k < 3; k++) {
                         if (s->delta[k] != 0) {
@@ -151,7 +144,7 @@ void func_001E94B8(OccEntry *o) {
             break;
         case 2:
             for (i = 0; i < s->last + 1; i++) {
-                RotChr *c = func_001D51C8(s->id + i);
+                RotChr *c = ChrTenantGet(s->id + i);
                 RotModel *m = c->model;
                 m->rot[0] += s->delta[0];
                 c->angle += s->delta[1];
@@ -163,9 +156,9 @@ void func_001E94B8(OccEntry *o) {
             RotEnemy *e;
             RotModel *m;
             if (s->target == 3) {
-                e = func_0020D248(s->id);
+                e = PartyGetMemberById(s->id);
             } else {
-                e = func_001CEE38(s->id);
+                e = PartyMemberGet(s->id);
             }
             if (e == 0) {
                 goto fail;
@@ -177,20 +170,20 @@ void func_001E94B8(OccEntry *o) {
             break;
         }
         case 5:
-            f = func_0021F738(s->id);
+            f = FldBgFindById(s->id);
             if (f == 0) {
                 goto fail;
             }
             f->angle = (f32)((double)f->angle + (double)s->delta[2] * 360.0 * (1.0 / 65536.0));
             break;
         case 6:
-            func_00224BD8(0);
-            func_00224B10(&cam1[0], &cam1[1], eye1, at1);
+            FldLensFlareSetOn(0);
+            FldLensFlareGet(&cam1[0], &cam1[1], eye1, at1);
             ang = (double)*(s32 *)&s->to[2] * 360.0 * (1.0 / 65536.0);
             if (__builtin_fabsf(ang) >= 0.1) {
                 eye1[3] += ang;
             }
-            func_00224BE8(eye1);
+            FldLensFlareSet(eye1);
             break;
         }
         s->count = s->interval;
@@ -199,21 +192,21 @@ void func_001E94B8(OccEntry *o) {
     case 2:
     case 3:
     case 4:
-        func_001F1F00(o, v);
-        switch (((OccRot *)((u8 *)(o) + 0x20))->target) {
+        OccInterpVec(o, v);
+        switch (((OccRot *)o->params.raw)->target) {
         case 0: {
-            void *h = func_0020DD80(s->id);
+            void *h = FldObjGet(s->id);
             if (o->flags & 0x100) {
-                func_001E6EE8(func_00216C98(h, s->part), v);
+                ChrObjSetRotationOccOp(ChrModelFindPart(h, s->part), v);
             } else {
-                func_001E6778(h, v);
+                ObjSetRotationOccOp(h, v);
             }
             break;
         }
         case 1: {
             s32 *r;
             f32 *src;
-            r = func_001E1B18(s->id)->rot;
+            r = EvtAreaGet(s->id)->rot;
             src = v;
             for (k = 0; k < 3; k++) {
                 *r++ = (s32)((double)*src++ * 65536.0 / 360.0);
@@ -221,7 +214,7 @@ void func_001E94B8(OccEntry *o) {
             break;
         }
 case 2: {
-            RotChr *c = func_001D51C8(s->id);
+            RotChr *c = ChrTenantGet(s->id);
             RotModel *m = c->model;
             m->rot[0] = (s32)((double)v[0] * 65536.0 / 360.0);
             c->angle = (s32)((double)v[1] * 65536.0 / 360.0);
@@ -233,9 +226,9 @@ case 2: {
             RotEnemy *e;
             RotModel *m;
             if (s->target == 3) {
-                e = func_0020D248(s->id);
+                e = PartyGetMemberById(s->id);
             } else {
-                e = func_001CEE38(s->id);
+                e = PartyMemberGet(s->id);
             }
             m = e->model;
             m->rot[0] = (s32)((double)v[0] * 65536.0 / 360.0);
@@ -244,21 +237,21 @@ case 2: {
             break;
         }
         case 5: {
-            RotFlare *g = func_0021F738(s->id);
+            RotFlare *g = FldBgFindById(s->id);
             if (g == 0) {
         fail:
-                func_001E3F18(o);
+                OccEnd(o);
                 return;
             }
             g->angle += v[2];
             break;
         }
         case 6:
-            func_00224B10(&cam2[0], &cam2[1], eye1, at2);
+            FldLensFlareGet(&cam2[0], &cam2[1], eye1, at2);
             if (__builtin_fabsf(s->to[2]) >= 0.1) {
                 eye1[3] = v[2];
             }
-            func_00224BE8(eye1);
+            FldLensFlareSet(eye1);
             break;
         }
         break;

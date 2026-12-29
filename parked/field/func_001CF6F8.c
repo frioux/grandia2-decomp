@@ -1,5 +1,7 @@
-/* Score 620: the constant 5 and the stride 20 are hoisted differently. */
+/* Score 210: right length; which registers hold the looked-up object and its
+ * model, and one loop-bound instruction. */
 #include "common.h"
+#include "slots.h"
 
 typedef struct {
     u8 pad0[8];
@@ -30,21 +32,18 @@ typedef struct {
     Trail1CF6F8 *trail;
 } Field1CF6F8;
 
-extern Field1CF6F8 *func_001CBB48(void);
-extern Obj1CF6F8 *func_001CEE38(s32 index);
+extern Field1CF6F8 *PartyGetState(void);
+extern Obj1CF6F8 *PartyMemberGet(s32 index);
 
-/* lay the trail through the places the party stands */
-void func_001CF6F8(void) {
+void PartyTrailRefill(void) {
     s32 place = 0;
     s32 i;
     f32 *from;
-    Trail1CF6F8 *trail = func_001CBB48()->trail;
-
+    Trail1CF6F8 *trail = PartyGetState()->trail;
     trail->head = 0;
-    from = func_001CEE38(0)->model->pos;
+    from = PartyMemberGet(0)->model->pos;
     for (i = 1; i < 4; i++) {
-        Obj1CF6F8 *o = func_001CEE38(i);
-
+        Obj1CF6F8 *o = PartyMemberGet(i);
         if (o != 0) {
             f32 *to = o->model->pos;
             f32 dx;
@@ -52,20 +51,22 @@ void func_001CF6F8(void) {
             f32 step;
             s32 k;
             s32 end;
-
-            o->follow = 5;
-            end = place + 5;
+            k = 5;
+            o->follow = k;
+            end = place + k;
             dx = to[0] - from[0];
             dz = to[1] - from[1];
-            step = (*(f32 (**)(f32))0x101994)((dx / 5.0f) * (dx / 5.0f) + (dz / 5.0f) * (dz / 5.0f) + (dz / 5.0f) * (dz / 5.0f));
-            for (k = place; k < place + 7; k++) {
+            step = sqrtf((((dx / 5.0f) * (dx / 5.0f)) + ((dz / 5.0f) * (dz / 5.0f))) + ((dz / 5.0f) * (dz / 5.0f)));
+            do {
+            }
+            while (0);
+            for (k = place; k < (place + 7); k++) {
                 f32 r = (k - place) / 5.0f;
                 Entry1CF6F8 *e = &trail->entries[k];
-
                 e->unkC = 0;
-                e->pos[0] = from[0] + dx * r;
-                e->pos[1] = from[1] + dz * r;
-                e->pos[2] = from[2] + dz * r;
+                e->pos[0] = from[0] + (dx * r);
+                e->pos[1] = from[1] + (dz * r);
+                e->pos[2] = from[2] + (dz * r);
                 e->length = step;
             }
             place = end;

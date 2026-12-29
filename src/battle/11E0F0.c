@@ -38,7 +38,7 @@ typedef struct {
     Stats11E120 stats;
 } Unit11E120;
 
-extern s32 D_00165648;
+extern s32 btlActingUnit;
 extern void func_0011CB08(Reaction11E120 *);
 extern void func_0011C9A8(BattleUnit *, s32, s32, f32);
 extern void func_00137438(s32, BattleUnit *);
@@ -52,7 +52,7 @@ void UnitHitReaction(BattleUnit *unit, s32 facing, s32 flags, f32 power) {
     if (stats->hp <= 0) {
         return;
     }
-    if (unit->id == D_00165648) {
+    if (unit->id == btlActingUnit) {
         return;
     }
     if (!(flags & 4)) {
@@ -110,12 +110,12 @@ typedef struct {
     Stats11E278 stats;
 } Unit11E278;
 
-extern s32 D_00165640;
+extern s32 btlPhase;
 extern Vec3f *UnitPartPosition(s32, s32);
 extern void func_001205C0(s32, Vec3f *, s32);
 extern void func_001206A8(BattleUnit *, s32, f32, f32, f32);
 extern void func_0012E4A0(BattleUnit *);
-extern void func_00138060(s32, Vec3f *, s32);
+extern void BtlHudDamageNumSpawn(s32, Vec3f *, s32);
 extern u32 SePlay(s32, f32 *);
 extern void func_0011BD68(BattleUnit *, s32, s32, s32);
 
@@ -123,7 +123,7 @@ extern void func_0011BD68(BattleUnit *, s32, s32, s32);
 void func_0011E278(BattleUnit *unit, s32 damage, s32 flags) {
     Stats11E278 *stats = &((Unit11E278 *) unit)->stats;
     Vec3f pos;
-    if ((D_00165640 != 0x80) && (damage >= 0)) {
+    if ((btlPhase != 0x80) && (damage >= 0)) {
         return;
     }
     if (stats->hp <= 0) {
@@ -141,7 +141,7 @@ void func_0011E278(BattleUnit *unit, s32 damage, s32 flags) {
             func_0012E4A0(unit);
         }
         if (flags & 1) {
-            func_00138060(damage, &pos, 5);
+            BtlHudDamageNumSpawn(damage, &pos, 5);
         }
         SePlay(0x17, unit->position);
         if (!(stats->status & 6)) {
@@ -156,7 +156,7 @@ void func_0011E278(BattleUnit *unit, s32 damage, s32 flags) {
             stats->hp = stats->max_hp;
         }
         if (flags & 1) {
-            func_00138060(-damage, &pos, 1);
+            BtlHudDamageNumSpawn(-damage, &pos, 1);
         }
         SePlay(0xA, unit->position);
         return;

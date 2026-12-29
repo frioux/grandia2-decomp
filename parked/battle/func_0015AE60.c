@@ -1,5 +1,6 @@
 /* Parked: score 1506. 32 bytes short: the disc keeps more constants in saved registers. */
 #include "common.h"
+#include "slots.h"
 #pragma nosched
 
 typedef struct  {
@@ -23,7 +24,7 @@ typedef struct  {
     u32 status;
     u8 unk1C4[0x90];
 } Actor;
-extern Actor D_00161B18[];
+extern Actor btlUnits[];
 extern Move *gPartyMoves;
 
 s32 func_0015AE60(void) {
@@ -36,12 +37,12 @@ s32 func_0015AE60(void) {
 
     for (i = 0; i < 4; i++) {
         score[i] = 0.0f;
-        if (D_00161B18[i].state >= 0x40) {
+        if (btlUnits[i].state >= 0x40) {
 
             for (bit = 1; bit < 0x80; bit *= 2) {
-                if (D_00161B18[i].status & bit) {
+                if (btlUnits[i].status & bit) {
                     for (j = 0; j < 4; j++) {
-                        Actor *actor = &D_00161B18[j];
+                        Actor *actor = &btlUnits[j];
 
                         if (actor->state == 0xA0 && actor->target < 4) {
                             Move *move = &gPartyMoves[actor->move];
@@ -59,7 +60,7 @@ s32 func_0015AE60(void) {
         }
     }
     for (i = 0; i < 4; i++) {
-        score[i] += ((s32 (*)(void))*(s32 *)0x101970)() * 0.000030517578f * 0.5f;
+        score[i] += ((s32 (*)(void))*(s32 *)syRandSlot)() * 0.000030517578f * 0.5f;
     }
     best = 2.0f;
     pick = 4;

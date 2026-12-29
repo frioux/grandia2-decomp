@@ -37,8 +37,8 @@ typedef struct  {
     u8 unk0[0x23];
     u8 options;
 } Flags;
-extern Flags D_00164F50;
-extern Unit D_00161B18[];
+extern Flags btlOptions;
+extern Unit btlUnits[];
 extern Menu *D_00170420;
 extern void *func_0010F410(s32);
 
@@ -53,15 +53,15 @@ void func_00143348(void) {
     menu->unk14 = 1;
     menu->state = 0;
     for (i = 0; i < 4; i++) {
-        menu->unk28[i] = D_00161B18[i].unk1E8;
+        menu->unk28[i] = btlUnits[i].unk1E8;
     }
     for (count = 0; count < 4; count++) {
-        if (D_00161B18[count].state == 0) {
+        if (btlUnits[count].state == 0) {
             break;
         }
     }
     menu->count = count;
-    menu->choice = D_00164F50.options & 0xF;
+    menu->choice = btlOptions.options & 0xF;
     menu->marks[1] = (menu->marks[2] = (menu->marks[3] = (menu->marks[0] = 0.0f)));
     box = &menu->boxes[0];
     if (menu->choice == 0) {

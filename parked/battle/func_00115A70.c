@@ -1,4 +1,6 @@
 /* Parked: score 260. The constants of the uv stores are loaded after the positions rather than before. */
+#include "common.h"
+
 
 typedef struct  {
     s32 state;

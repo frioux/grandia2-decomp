@@ -1,7 +1,7 @@
 #include "common.h"
 
 extern s32 sceMcSync(s32, s32 *, s32 *);
-extern void func_00254550(s32, s32, s32, s32);
+extern void mcOnSyncResult(s32, s32, s32, s32);
 
 void func_002526D0(void) {
 }
@@ -168,13 +168,13 @@ void func_00252878(void) {
 void func_00252880(void) {
 }
 
-void func_00252888(void) {
+void mcSyncWait(void) {
     s32 a;
     s32 b;
     s32 result;
 
     while ((result = sceMcSync(0, &a, &b)) >= 0) {
-        func_00254550(0, result, a, b);
+        mcOnSyncResult(0, result, a, b);
         if (sceMcSync(1, &a, &b) < 0) {
             break;
         }

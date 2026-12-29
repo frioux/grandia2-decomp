@@ -1,18 +1,21 @@
-/* Score 1721: right length; registers, operands or order differ, jump table differs. */
+/* Score 1716: right length; registers, operands or order differ, jump table differs. */
 #include "common.h"
+#include "slots.h"
 
-typedef struct  {
+typedef struct {
     s8 kind;
     s8 scope;
     u8 pad2[4];
     s8 cures;
     u8 sub;
 } Effect1C7F50;
-typedef struct  {
+
+typedef struct {
     s16 max;
     s16 cur;
 } Pool1C7F50;
-typedef struct  {
+
+typedef struct {
     u8 pad0[0x1C];
     Pool1C7F50 pool[3];
     s16 stat[6];
@@ -20,31 +23,35 @@ typedef struct  {
     u8 status;
     u8 pad68[4];
 } Member1C7F50;
-typedef struct  {
+
+typedef struct {
     s16 v[14];
 } Gain1C7F50;
-typedef struct  {
+
+typedef struct {
     u8 pad0[8];
     s32 coin;
     s32 point;
     Gain1C7F50 gain[8];
 } Purse1C7F50;
-typedef struct  {
+
+typedef struct {
     u8 pad0[8];
     s32 coin;
     s32 point;
 } Pack1C7F50;
-extern Pack1C7F50 *D_0023A358;
-extern Member1C7F50 *D_0023A360;
-extern Purse1C7F50 *D_0023A3A8;
-extern s32 D_0023739C;
-extern s32 D_002373A0[];
-extern s32 func_001C9288(Member1C7F50 *member, s32 slot, s32 item, s32 column, s32 mode);
 
-s32 func_001C7F50(Effect1C7F50 *e, s32 who) {
+extern Pack1C7F50 *gSaveData;
+extern Member1C7F50 *gMembers;
+extern Purse1C7F50 *gMenuPartyChanges;
+extern s32 gMenuMemberCount;
+extern s32 gMenuMembers[];
+extern s32 MemberRecalcStats(Member1C7F50 *member, s32 slot, s32 item, s32 column, s32 mode);
+
+s32 ItemEffectCanApply(Effect1C7F50 *e, s32 who) {
     s32 targets[4];
     Member1C7F50 now;
-    Pack1C7F50 *pack = D_0023A358;
+    Pack1C7F50 *pack = gSaveData;
     Member1C7F50 *member;
     Gain1C7F50 *gain;
     s32 count;
@@ -57,25 +64,25 @@ s32 func_001C7F50(Effect1C7F50 *e, s32 who) {
         count = 1;
     } else
         if (e->scope == 3) {
-        count = D_0023739C;
+        count = gMenuMemberCount;
         for (i = 0; i < count; i++) {
-            targets[i] = D_002373A0[i];
+            targets[i] = gMenuMembers[i];
         }
     } else
         if (e->kind == 0xF) {
         switch (e->sub) {
             case 0x3D:
-                if ((pack->coin + D_0023A3A8->coin) > 99998) {
+                if ((pack->coin + gMenuPartyChanges->coin) > 99998) {
                 return 0;
             }
                 return 1;
             case 0x3E:
-                if ((pack->point + D_0023A3A8->point) > 99998) {
+                if ((pack->point + gMenuPartyChanges->point) > 99998) {
                 return 0;
             }
                 return 1;
             case 0x4A: {
-                s32 sum = pack->coin + D_0023A3A8->coin;
+                s32 sum = gMenuPartyChanges->coin + pack->coin;
                 if (sum <= 99998) {
                     return 1;
                 }
@@ -88,10 +95,10 @@ s32 func_001C7F50(Effect1C7F50 *e, s32 who) {
         return 0;
     }
     for (i = 0; i < count; i++) {
-        member = &D_0023A360[targets[i]];
-        gain = &D_0023A3A8->gain[targets[i]];
-        (*((s32 (**)(Member1C7F50 *, Member1C7F50 *, s32)) 0x1019A0))(&now, member, sizeof(Member1C7F50));
-        func_001C9288(&now, 0, 0, 0, 3);
+        member = &gMembers[targets[i]];
+        gain = &gMenuPartyChanges->gain[targets[i]];
+        (*(s32 (**)(Member1C7F50 *, Member1C7F50 *, s32))memcpySlot)(&now, member, sizeof(Member1C7F50));
+        MemberRecalcStats(&now, 0, 0, 0, 3);
         if (member->status & e->cures) {
             return 1;
         }

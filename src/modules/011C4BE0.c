@@ -1,10 +1,8 @@
 #include "common.h"
+#include "btl_slots.h"
 
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
-extern u8 D_00100944[];
-extern u8 D_00100AA4[];
-extern u8 D_00108114[];
 
 void func_011C4BE0(s32 a0, s32 a1) {
     s32 v8;
@@ -19,16 +17,16 @@ void func_011C4BE0(s32 a0, s32 a1) {
     s32 pad2C;
     f32 v30;
     v8 = M(s32, M(s32, a1, 0xc), 0x118);
-    vC = (*(s32 (**)(s32, s32))D_00108114)(*(s32 *)(M(s32, a1, 0xc)), 1);
-    v10 = (*(s32 (**)(s32, s32))D_00108114)(M(s32, v8, 0x14c), 1);
+    vC = UnitPartPosition(*(s32 *)(M(s32, a1, 0xc)), 1);
+    v10 = UnitPartPosition(M(s32, v8, 0x14c), 1);
     v20 = (*(f32 *)v10 - *(f32 *)vC);
     v24 = (M(f32, v10, 0x4) - M(f32, vC, 0x4));
     v28 = (M(f32, v10, 0x8) - M(f32, vC, 0x8));
-    v30 = ((*(f32 (**)(s32))D_00100AA4)(((u8 *)&v20)) + M(f32, v8, 0x154));
+    v30 = ((*(f32 (**)(s32))njUnitVectorSlot)(((u8 *)&v20)) + M(f32, v8, 0x154));
     v20 = ((v20 * v30) * 0.5f);
     v24 = ((v24 * v30) * 0.5f);
     v28 = ((v28 * v30) * 0.5f);
-    v30 = (((*(f32 (**)(s32))D_00100944)(((u8 *)&v20)) / 9e+02f) * 1.8e+03f);
+    v30 = ((njScalor(((u8 *)&v20)) / 9e+02f) * 1.8e+03f);
     if (v30 < 6e+02f) {
         M(f32, a0, 0x58) = 6e+02f;
     } else {

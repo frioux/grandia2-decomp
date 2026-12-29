@@ -1,5 +1,6 @@
 #include "common.h"
 #include "battle.h"
+#include "slots.h"
 
 typedef struct {
     f32 alpha;
@@ -46,10 +47,10 @@ void func_0012E4C8(Unit0012E4C8 *unit) {
     if (ripple->size <= 1.5f) {
         for (i = 0; i < 2; i++) {
             if (ripple->age[i] <= 0.0f) {
-                if ((*(s32 (**)(void))0x101970)() * (1.0f / 32768.0f) <= 1.5f - 2.0f * ripple->age[i == 0]) {
+                if (syRand() * (1.0f / 32768.0f) <= 1.5f - 2.0f * ripple->age[i == 0]) {
                     ripple->side[i] = i;
                     ripple->age[i] = 4.0f / 3.0f;
-                    ripple->angle[i] = (s32)((*(s32 (**)(void))0x101970)() * (1.0f / 32768.0f) * 65536.0f);
+                    ripple->angle[i] = (s32)(syRand() * (1.0f / 32768.0f) * 65536.0f);
                 }
             } else {
                 ripple->age[i] -= 1.0f / 24.0f;

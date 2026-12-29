@@ -5,20 +5,20 @@ typedef struct {
     u8 unk0[0x67];
     u8 status;
 } Fighter;
-extern NJS_TEXLIST D_002397D0;
-extern NJS_TEXANIM D_002410E0[];
+extern NJS_TEXLIST gMenuTexList;
+extern NJS_TEXANIM gMenuDigitAnim[];
 extern NJS_TEXANIM D_00241E68[];
 
 /* the status icons of one character */
-void func_001B9CB8(Fighter *fighter, f32 x, f32 y) {
+void MenuDrawMemberAilments(Fighter *fighter, f32 x, f32 y) {
     NJS_SPRITE sprite;
     u16 bits;
 
     sprite.p.x = x;
     sprite.p.x = sprite.p.x + 12.0f;
     sprite.p.y = y + 6.0f;
-    sprite.tlist = &D_002397D0;
-    sprite.tanim = D_002410E0;
+    sprite.tlist = &gMenuTexList;
+    sprite.tanim = gMenuDigitAnim;
     sprite.ang = 0;
     sprite.sx = 1.0f;
     sprite.sy = 1.0f;

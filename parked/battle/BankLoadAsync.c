@@ -1,5 +1,6 @@
 /* Parked, BankLoadAsync. Score ~900: the switch dispatch and the SdBankRequest stores differ. */
 #include "common.h"
+#include "slots.h"
 
 typedef struct  {
     s32 handle;
@@ -47,8 +48,8 @@ typedef struct  {
     f32 gauge;
     u8 padCC[0x254 - 0xCC];
 } BattleUnit;
-extern BattleUnit D_00161B18[];
-extern u32 D_00164EC8;
+extern BattleUnit btlUnits[];
+extern u32 btlUnitMask;
 
 typedef struct  {
     f32 x;
@@ -99,8 +100,8 @@ struct CameraShot {
     s32 view;
     s32 view_unit;
 };
-extern CameraShot D_001656E8;
-extern BattleCamera D_16D768;
+extern CameraShot btlCameraShot;
+extern BattleCamera btlCamera;
 
 #pragma nosched
 extern s32 D_0016CB3C;
@@ -111,13 +112,13 @@ s32 BankLoadAsync(s32 bank, void *data) {
     switch (D_0016CB40) {
         case 0:
             for (handle = 0x40; handle < 0x60; handle++) {
-            ((s32 (**)(s32)) 0x102240)[0](handle);
+            ((s32 (**)(s32)) sdStopSlot)[0](handle);
         }
             D_0016CB3C = 0x40;
             D_0016CB40 = bank;
             break;
         case -1:
-            if (((s32 (**)()) 0x10224C)[0](data) == 0) {
+            if (((s32 (**)()) sdLoading_2Slot)[0](data) == 0) {
             D_0016CB40 = 0;
             return 1;
         }
@@ -128,7 +129,7 @@ s32 BankLoadAsync(s32 bank, void *data) {
             request.unkC = 0;
             request.unk0 = 0;
             request.data = data;
-            ((s32 (**)(void *)) 0x102248)[0](&request);
+            ((s32 (**)(void *)) sdLoadBankSlot)[0](&request);
             D_0016CB40 = -1;
         }
     }

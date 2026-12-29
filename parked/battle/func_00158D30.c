@@ -1,5 +1,6 @@
 /* Parked: score 485. Casting a skill: the two motion resets load their arguments in another order. */
 #include "common.h"
+#include "slots.h"
 
 typedef struct  {
     f32 x;
@@ -69,7 +70,7 @@ typedef struct  {
     ActorData *data;
     u8 unk124[0x130];
 } Actor;
-extern Actor D_00161B18[];
+extern Actor btlUnits[];
 extern s32 gSpecialBattle;
 extern s32 func_00158A78(Actor *);
 extern s32 func_0012A490(Actor *);
@@ -97,7 +98,7 @@ inline static void SetMotion(Actor *actor, Motion *motion, s32 flags, s32 sound,
 }
 
 void func_00158D30(Actor *actor) {
-    Actor *target = &D_00161B18[actor->target];
+    Actor *target = &btlUnits[actor->target];
     ActorData *data = actor->data;
     Point point;
     switch (actor->state) {
@@ -131,7 +132,7 @@ void func_00158D30(Actor *actor) {
                 func_0010C1B0(actor);
                 if ((KeyListFind(actor, 3, 0) != 0) && (func_0010C748(actor) != 0)) {
                 Skill *skill = &data->skills[actor->skill];
-                s32 angle = (s32) (((*((f32 (**)(f32, f32)) 0x10190C))(actor->position.x - target->position.x, actor->position.z - target->position.z) * 65536.0) / 6.283184);
+                s32 angle = (s32) ((atan2f(actor->position.x - target->position.x, actor->position.z - target->position.z) * 65536.0) / 6.283184);
                 if (skill->strength > 0) {
                     UnitHitReaction(target, angle, ((skill->element + 1) << 8) | 3, 0.0f);
                 } else {
@@ -140,7 +141,7 @@ void func_00158D30(Actor *actor) {
             }
                 if (KeyListFind(actor, 1, 0) != 0) {
                 if (func_0010C748(actor) != 0) {
-                    func_0011CE28(actor, target, (s32) (((*((f32 (**)(f32, f32)) 0x10190C))(actor->position.x - target->position.x, actor->position.z - target->position.z) * 65536.0) / 6.283184));
+                    func_0011CE28(actor, target, (s32) ((atan2f(actor->position.x - target->position.x, actor->position.z - target->position.z) * 65536.0) / 6.283184));
                 }
                 actor->flags &= 0xFFFFFFFE;
                 actor->state++;

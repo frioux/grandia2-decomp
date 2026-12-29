@@ -1,31 +1,47 @@
 #include "common.h"
 
-extern s32 func_00207490(s32);
-extern void *D_00246D88[];
+extern s32 FldMemAlloc(s32);
+extern void *chrTenants[];
 
-void func_001D3CA0(s32 arg0) {
+void ChrTenantAlloc(s32 arg0) {
     s32 temp_v0;
-    *((s32 *) (((u8 *) D_00246D88[0]) + 0)) = arg0;
+    *((s32 *) (((u8 *) chrTenants[0]) + 0)) = arg0;
     if (arg0 != 0) {
-        temp_v0 = func_00207490(arg0 * 0xBC);
+        temp_v0 = FldMemAlloc(arg0 * 0xBC);
         if (temp_v0 != 0) {
-            *((s32 *) (((u8 *) D_00246D88[0]) + 4)) = temp_v0;
+            *((s32 *) (((u8 *) chrTenants[0]) + 4)) = temp_v0;
             return;
         }
-        *((s32 *) (((u8 *) D_00246D88[0]) + 0)) = 0;
-        *((s32 *) (((u8 *) D_00246D88[0]) + 4)) = 0;
+        *((s32 *) (((u8 *) chrTenants[0]) + 0)) = 0;
+        *((s32 *) (((u8 *) chrTenants[0]) + 4)) = 0;
     }
 }
 
-extern struct { u8 *base; u8 *next; } D_00238C90;
+typedef struct {
+    s32 count;
+} ListHeader;
+
+extern struct { u8 *base; u8 *next; } vuMtxPool;
 extern u8 D_0023A1A8[];
-extern s32 *D_00246D90;
-extern s32 func_002093F8(void *p);
-extern s32 func_00209718(void);
+extern ListHeader *D_00246D90;
+extern ListHeader *fldModelTable;
+extern s32 MdlPoolSelect(void *p);
+extern s32 MdlPoolReset(void);
+extern void func_0020D460(void);
+extern void func_00209678(void);
 
 void func_001D3CF8(void) {
-    func_002093F8(D_0023A1A8);
-    func_00209718();
-    D_00238C90.next = D_00238C90.base;
-    *D_00246D90 = 0;
+    MdlPoolSelect(D_0023A1A8);
+    MdlPoolReset();
+    vuMtxPool.next = vuMtxPool.base;
+    D_00246D90->count = 0;
+}
+
+void FrameListsReset(void) {
+    MdlPoolSelect(D_0023A1A8);
+    func_0020D460();
+    func_00209678();
+    fldModelTable->count = 0;
+    vuMtxPool.next = vuMtxPool.base;
+    D_00246D90->count = 0;
 }

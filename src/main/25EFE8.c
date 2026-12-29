@@ -14,19 +14,19 @@ typedef struct {
     s32 size;
 } Block;
 
-extern Block D_0040DAD0[0x400];
-extern s32 D_002E6AFC;
-extern s32 D_002E6B00;
+extern Block syMallocBlocks[0x400];
+extern s32 syMallocUsedSize;
+extern s32 syMallocFreeSize;
 extern void func_0029A410(void *);
 
-void func_0025F000(void *ptr) {
+void memFree(void *ptr) {
     s32 i;
 
     for (i = 0; i < 0x400; i++) {
-        if (D_0040DAD0[i].ptr == ptr) {
-            D_002E6AFC -= D_0040DAD0[i].size;
-            D_002E6B00 += D_0040DAD0[i].size;
-            D_0040DAD0[i].ptr = 0;
+        if (syMallocBlocks[i].ptr == ptr) {
+            syMallocUsedSize -= syMallocBlocks[i].size;
+            syMallocFreeSize += syMallocBlocks[i].size;
+            syMallocBlocks[i].ptr = 0;
             break;
         }
     }

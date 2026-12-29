@@ -2,9 +2,9 @@
 
 extern char D_003FD210[];
 extern void scePrintf(char *);
-extern f32 D_002E7518;
-extern f32 D_002E751C;
-extern f32 D_002E7520;
+extern f32 njCnkGaMultiAmbientR;
+extern f32 njCnkGaMultiAmbientG;
+extern f32 njCnkGaMultiAmbientB;
 
 void func_0025DC70(void) {
 }
@@ -73,8 +73,8 @@ void njCnkGaMultiVertexVN(void) {
     scePrintf(D_003FD210);
 }
 
-void func_0025DD00(f32 fparg0, f32 fparg1, f32 fparg2) {
-    D_002E7518 = fparg0;
-    D_002E751C = fparg1;
-    D_002E7520 = fparg2;
+void njCnkSetGaMultiAmbient(f32 fparg0, f32 fparg1, f32 fparg2) {
+    njCnkGaMultiAmbientR = fparg0;
+    njCnkGaMultiAmbientG = fparg1;
+    njCnkGaMultiAmbientB = fparg2;
 }

@@ -1,4 +1,5 @@
 #include "common.h"
+#include "slots.h"
 
 extern s32 func_00185F48();
 
@@ -13,8 +14,8 @@ void func_001834E0(f32 *in, f32 *out) {
     s = func_00185F48(len);
     z *= s;
     x *= s;
-    (*(void (**)(f32))0x101994)(len);
-    angle = (*(f32 (**)(f32))0x101904)(-z);
+    (*(void (**)(f32))sqrtfSlot)(len);
+    angle = acosf(-z);
     if (angle < 0.7853981f) {
         *out++ = 0.0f;
         out[0] = y;

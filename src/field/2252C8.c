@@ -1,4 +1,5 @@
 #include "common.h"
+#include "slots.h"
 
 typedef struct {
     f32 x;
@@ -27,13 +28,13 @@ typedef struct {
     f32 z;
 } S249738;
 
-extern s32 D_0023B1A0;
-extern S23B188 *D_0023B188;
-extern S23B184 *D_0023B184;
+extern s32 gFldRainDropCount;
+extern S23B188 *gFldRainDropFlags;
+extern S23B184 *gFldRainDrops;
 extern S249738 D_249738[4];
 extern void func_002249A0(void);
 
-void func_002252C8(void) {
+void FldRainDraw(void) {
     S2252C8Vert v[4];
     s32 drawn = 0;
     s32 i = 0;
@@ -41,7 +42,7 @@ void func_002252C8(void) {
     S249738 *pos;
 
     func_002249A0();
-    (*(void (**)(s32))0x100A28)(0x1000);
+    njSetTextureNumG(0x1000);
     v[0].u = 0.0f;
     v[0].v = 0.0f;
     v[0].color = 0x7FFFFFFF;
@@ -54,9 +55,9 @@ void func_002252C8(void) {
     v[3].u = 1.0f;
     v[3].v = 1.0f;
     v[3].color = 0x7FFFFFFF;
-    for (; i < D_0023B1A0; i++) {
-        if (D_0023B188[i].active != 0) {
-            pos = (S249738 *)&D_0023B184[i].x;
+    for (; i < gFldRainDropCount; i++) {
+        if (gFldRainDropFlags[i].active != 0) {
+            pos = (S249738 *)&gFldRainDrops[i].x;
             v[0].x = pos->x + D_249738[0].x;
             v[0].y = pos->y + D_249738[0].y;
             v[0].z = pos->z + D_249738[0].z;
@@ -70,7 +71,7 @@ void func_002252C8(void) {
             v[3].y = pos->y + D_249738[3].y;
             v[3].z = pos->z + D_249738[3].z;
             drawn++;
-            (*(void (**)(S2252C8Vert *, s32, s32))0x100620)(v, 4, 0);
+            njDrawTexture3D(v, 4, 0);
             if (drawn >= 0x11) {
                 break;
             }

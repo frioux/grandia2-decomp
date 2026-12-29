@@ -1,21 +1,21 @@
 #include "common.h"
+#include "btl_slots.h"
 
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
-extern u8 D_00108100[];
 
 void func_010633E8(s32 a0) {
     s32 v4;
     v4 = M(s32, a0, 0x118);
-    (*(s32 (**)(s32))D_00108100)(*(s32 *)v4);
-    (*(s32 (**)(s32))D_00108100)(M(s32, v4, 0x4));
-    (*(s32 (**)(s32))D_00108100)(M(s32, v4, 0x8));
-    (*(s32 (**)(s32))D_00108100)(M(s32, v4, 0xc));
-    (*(s32 (**)(s32))D_00108100)(M(s32, v4, 0x10));
-    (*(s32 (**)(s32))D_00108100)(M(s32, v4, 0x14));
-    (*(s32 (**)(s32))D_00108100)(M(s32, v4, 0x18));
-    (*(s32 (**)(s32))D_00108100)(M(s32, v4, 0x1c));
-    (*(s32 (**)(s32))D_00108100)(M(s32, v4, 0x20));
-    (*(s32 (**)(s32))D_00108100)(M(s32, v4, 0x24));
-    (*(s32 (**)(s32))D_00108100)(M(s32, a0, 0x118));
+    BattleFree(*(s32 *)v4);
+    BattleFree(M(s32, v4, 0x4));
+    BattleFree(M(s32, v4, 0x8));
+    BattleFree(M(s32, v4, 0xc));
+    BattleFree(M(s32, v4, 0x10));
+    BattleFree(M(s32, v4, 0x14));
+    BattleFree(M(s32, v4, 0x18));
+    BattleFree(M(s32, v4, 0x1c));
+    BattleFree(M(s32, v4, 0x20));
+    BattleFree(M(s32, v4, 0x24));
+    BattleFree(M(s32, a0, 0x118));
 }

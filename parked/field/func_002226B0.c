@@ -1,5 +1,6 @@
 /* score 1375 - order of the final state copy */
 #include "common.h"
+#include "slots.h"
 
 typedef struct  {
     u8 pad0[4];
@@ -23,12 +24,12 @@ typedef struct  {
     f32 z;
     f32 angle;
 } S249768;
-extern s32 D_00239DB8[];
+extern s32 camField[];
 extern S249768 D_00249768;
-extern void *D_0023B184;
-extern void *D_0023B188;
-extern void *D_0023B18C;
-extern s32 D_0023B1A0;
+extern void *gFldRainDrops;
+extern void *gFldRainDropFlags;
+extern void *gFldRainSplashes;
+extern s32 gFldRainDropCount;
 extern f32 D_0023B1A4;
 extern f32 D_0023B1A8;
 extern f32 D_0023B1AC;
@@ -40,52 +41,52 @@ extern f32 D_0023B1CC;
 extern s32 D_0023B1F0;
 extern void *FieldHeapAlloc(s32);
 extern void FieldHeapFree();
-extern void func_002238F8(s32);
-extern void func_00223A28(s32);
-extern S2226B0Camera *func_00212DB8(void);
+extern void FldRainDropKill(s32);
+extern void FldRainSplashKill(s32);
+extern S2226B0Camera *CamGet(void);
 
-void func_002226B0(S2226B0 *obj) {
+void FldRainStart(S2226B0 *obj) {
     s32 count;
     s32 drops;
     f32 value;
     f32 size;
     s32 i;
     S2226B0Camera *camera;
-    if (D_0023B1A0 > 0) {
+    if (gFldRainDropCount > 0) {
         return;
     }
     value = (obj->bottom - obj->top) / obj->spacing;
     value = __builtin_fabsf(value);
-    value = (*((f32 (**)(f32)) 0x101928))(value);
-    count = (s32) (*((f32 (**)(f32)) 0x101928))(value * obj->density);
+    value = (*((f32 (**)(f32)) ceilf_3Slot))(value);
+    count = (s32) (*((f32 (**)(f32)) ceilf_3Slot))(value * obj->density);
     size = (obj->density * 0.2f) + 0.1f;
     D_0023B1CC = size;
     drops = (s32) (size * 32.0f);
-    D_0023B184 = FieldHeapAlloc(count * 0x18);
-    D_0023B188 = FieldHeapAlloc(count * 8);
-    D_0023B18C = FieldHeapAlloc(drops << 4);
-    if (((D_0023B184 == 0) || (D_0023B188 == 0)) || (D_0023B18C == 0)) {
-        if (D_0023B18C != 0) {
-            FieldHeapFree(D_0023B18C);
-            D_0023B18C = 0;
+    gFldRainDrops = FieldHeapAlloc(count * 0x18);
+    gFldRainDropFlags = FieldHeapAlloc(count * 8);
+    gFldRainSplashes = FieldHeapAlloc(drops << 4);
+    if (((gFldRainDrops == 0) || (gFldRainDropFlags == 0)) || (gFldRainSplashes == 0)) {
+        if (gFldRainSplashes != 0) {
+            FieldHeapFree(gFldRainSplashes);
+            gFldRainSplashes = 0;
         }
-        if (D_0023B188 != 0) {
-            FieldHeapFree(D_0023B188);
-            D_0023B188 = 0;
+        if (gFldRainDropFlags != 0) {
+            FieldHeapFree(gFldRainDropFlags);
+            gFldRainDropFlags = 0;
         }
-        if (D_0023B184 != 0) {
+        if (gFldRainDrops != 0) {
             FieldHeapFree();
-            D_0023B184 = 0;
+            gFldRainDrops = 0;
         }
         return;
     }
     for (i = 0; i < count; i++) {
-        func_002238F8(i);
+        FldRainDropKill(i);
     }
     for (i = 0; i < drops; i++) {
-        func_00223A28(i);
+        FldRainSplashKill(i);
     }
-    D_0023B1A0 = count;
+    gFldRainDropCount = count;
     D_0023B1B8[0] = obj->x;
     D_0023B1A4 = obj->top;
     D_0023B1B8[1] = obj->spacing;
@@ -102,9 +103,9 @@ void func_002226B0(S2226B0 *obj) {
     while (0);
     D_0023B1F0 = (s32) obj->frames;
     D_0023B1C4 = obj->speed;
-    camera = func_00212DB8();
+    camera = CamGet();
     D_00249768.x = camera->position[0];
     D_00249768.y = camera->position[1];
     D_00249768.z = camera->position[2];
-    D_00249768.angle = (((double) D_00239DB8[0x16]) * 360.0) / 65536.0;
+    D_00249768.angle = (((double) camField[0x16]) * 360.0) / 65536.0;
 }

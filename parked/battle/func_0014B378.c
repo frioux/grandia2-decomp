@@ -61,7 +61,7 @@ typedef struct  {
 extern Sheet *D_00161B04;
 extern Kind *D_00161B00;
 extern Level (*D_00161B08)[99];
-extern s32 D_00161800;
+extern s32 btlStartMode;
 extern s32 gSpecialBattle;
 extern Sheet *func_0010F410(s32);
 
@@ -71,7 +71,7 @@ void func_0014B378(Actor *actor, Member *member) {
     int new_var;
     s32 exp;
     actor->speed = D_00161B00[member->id - 1].speed;
-    if ((((u32) (gSpecialBattle - 0x65)) < 5) || (D_00161800 == 0)) {
+    if ((((u32) (gSpecialBattle - 0x65)) < 5) || (btlStartMode == 0)) {
         sheet = func_0010F410(0x6C);
         member->sheet = sheet;
         if (((u32) (gSpecialBattle - 0x65)) < 5) {

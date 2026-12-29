@@ -1,6 +1,6 @@
 #include "common.h"
 
-extern s32 func_00254F88(s32);
+extern s32 gdFsGetStat(s32);
 
 
 typedef struct {
@@ -16,10 +16,10 @@ typedef struct {
     u8 pad2[0x40];
 } Entry;
 
-extern Entry D_00401E20[];
+extern Entry gAfsPartitions[];
 
-s32 func_00252010(Task *task) {
-    switch (func_00254F88(D_00401E20[task->index].handle)) {
+s32 afsGetState(Task *task) {
+    switch (gdFsGetStat(gAfsPartitions[task->index].handle)) {
     case 1:
         task->result = 0;
         return 3;

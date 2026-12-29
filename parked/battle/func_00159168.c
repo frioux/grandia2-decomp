@@ -63,7 +63,7 @@ typedef struct  {
     ActorData *data;
     u8 unk124[0x130];
 } Actor;
-extern Actor D_00161B18[];
+extern Actor btlUnits[];
 extern s32 func_00158A78(Actor *);
 extern void *func_0010F410(s32);
 extern void func_0010C1B0(Actor *);
@@ -80,7 +80,7 @@ extern void SoundSetVolume(s32, s32, s32);
 void func_00159168(Actor *actor) {
     Work *work = actor->work;
     ActorData *data = actor->data;
-    Actor *target = D_00161B18;
+    Actor *target = btlUnits;
     target += actor->target;
     switch (actor->state) {
         case 0:

@@ -1,24 +1,24 @@
 #include "common.h"
 
-extern s32 func_00272F40(s32, u32);
-extern void *D_002E6D18;
+extern s32 thTex_Load_TEXNAME(s32, u32);
+extern void *njCurrentTexList;
 
 s32 func_0025A098(void) {
     return 0x1;
 }
 
-s32 func_0025A0A0(u32 arg0) {
+s32 njLoadTextureNum(u32 arg0) {
     s32 var_v0;
-    if (D_002E6D18) {
+    if (njCurrentTexList) {
         var_v0 = -1;
     } else {
         var_v0 = -1;
     }
-    if (D_002E6D18 != 0) {
-        if (arg0 >= ((u32) (*((u32 *) (((u8 *) D_002E6D18) + 4))))) {
+    if (njCurrentTexList != 0) {
+        if (arg0 >= ((u32) (*((u32 *) (((u8 *) njCurrentTexList) + 4))))) {
             return -1;
         }
-        var_v0 = func_00272F40((*((s32 *) (((u8 *) D_002E6D18) + 0))) + (arg0 * 0xC), arg0);
+        var_v0 = thTex_Load_TEXNAME((*((s32 *) (((u8 *) njCurrentTexList) + 0))) + (arg0 * 0xC), arg0);
         return var_v0;
     }
     return var_v0;
@@ -40,29 +40,29 @@ extern char D_003FC7E0[];
 extern char D_003FC818[];
 
 void scePrintf();
-Texture *func_00272918(s32);
-void func_00273470(s32 *, s32 *);
-void func_002739E8(Texture *, u8 *, s32);
+Texture *thTexMemListGet(s32);
+void thTexInfoCopy(s32 *, s32 *);
+void thTexLoadPixels(Texture *, u8 *, s32);
 u8 *thTex_Get_Image(Texture *);
 void thTex_Load_Conv(Texture *, u8 *, s32, u8 *, s32);
-void func_00273690(Texture *, u8 *);
+void thTexLoadImage(Texture *, u8 *);
 
 /* replace part of a texture's pixels */
 s32 njLoadTexturePartLow(Texture *texture, u8 *data, s32 offset) {
     Texture *entry;
     u8 *image;
     Sub *sub;
-    entry = func_00272918(texture->id);
+    entry = thTexMemListGet(texture->id);
     if (entry == ((void *) 0)) {
         scePrintf(D_003FC7B0, texture->id);
         for (;;) {
         }
     }
     if (texture != entry) {
-        func_00273470((s32 *) (((u8 *) texture) + 0x14), (s32 *) (((u8 *) entry) + 0x14));
+        thTexInfoCopy((s32 *) (((u8 *) texture) + 0x14), (s32 *) (((u8 *) entry) + 0x14));
     }
     if (offset == 0) {
-        func_002739E8(entry, data, 0);
+        thTexLoadPixels(entry, data, 0);
     } else {
         sub = &entry->sub;
         switch ((*((u16 *) (((u8 *) entry) + 0x1A))) & 0x7F00) {
@@ -93,10 +93,10 @@ s32 njLoadTexturePartLow(Texture *texture, u8 *data, s32 offset) {
         }
         image = thTex_Get_Image(entry);
         thTex_Load_Conv(entry, data - offset, offset, image, 0);
-        func_00273690(entry, image);
+        thTexLoadImage(entry, image);
     }
     if (texture != entry) {
-        func_00273470((s32 *) (((u8 *) entry) + 0x14), (s32 *) (((u8 *) texture) + 0x14));
+        thTexInfoCopy((s32 *) (((u8 *) entry) + 0x14), (s32 *) (((u8 *) texture) + 0x14));
     }
     return 1;
 }

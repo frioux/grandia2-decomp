@@ -17,7 +17,7 @@ typedef struct HitList {
     s32 count;
     HitShape shapes[1];
 } HitList;
-extern HitList *D_00238EEC;
+extern HitList *mapBorderHitList;
 
 void func_001DCCB8(Circle *c, f32 *pos, f32 r) {
     f32 y = c->y;
@@ -28,7 +28,7 @@ void func_001DCCB8(Circle *c, f32 *pos, f32 r) {
     f32 dz = pos[2] - z;
     r += cr;
     if (((dx * dx) + (dz * dz)) < (r * r)) {
-        HitList *list = D_00238EEC;
+        HitList *list = mapBorderHitList;
         s32 n = list->count;
         HitShape *s = &list->shapes[n];
         do {

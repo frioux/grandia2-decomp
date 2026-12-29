@@ -1,6 +1,7 @@
 #include "common.h"
+#include "slots.h"
 
-extern void *D_00161870;
+extern void *btlReadFile;
 extern s32 D_00161884;
 extern void func_00144880(void);
 extern void func_00144888(void);
@@ -9,26 +10,26 @@ extern void *func_0010F410(s32 size);
 void *ArchiveRead(s32 archive, s32 entry, void *buffer) {
     s32 sectors;
     s32 status;
-    D_00161870 = 0;
+    btlReadFile = 0;
     do {
         func_00144880();
         if (D_00161884 < 0) {
             return 0;
         }
-        D_00161870 = (*((void *(**)(s32, s32)) 0x100038))(archive, entry);
+        btlReadFile = (*((void *(**)(s32, s32)) afsOpenSlot))(archive, entry);
     }
-    while (D_00161870 == 0);
-    sectors = (*((s32 (**)(void *)) 0x100018))(D_00161870);
+    while (btlReadFile == 0);
+    sectors = afsGetSectors(btlReadFile);
     if (sectors <= 0) {
-        (*((void (**)(void *)) 0x100004))(D_00161870);
-        D_00161870 = 0;
+        afsClose(btlReadFile);
+        btlReadFile = 0;
     } else {
         if (buffer == 0) {
             buffer = func_0010F410(sectors << 11);
         }
-        (*((void (**)(void *, s32, void *)) 0x10003C))(D_00161870, sectors, buffer);
+        afsRead(btlReadFile, sectors, buffer);
         do {
-            status = (*((s32 (**)(void *)) 0x100028))(D_00161870);
+            status = afsGetState(btlReadFile);
             func_00144888();
             if (D_00161884 < 0) {
                 return 0;
@@ -41,22 +42,22 @@ void *ArchiveRead(s32 archive, s32 entry, void *buffer) {
                 if (D_00161884 < 0) {
                     return 0;
                 }
-                (*((void (**)(void)) 0x100AB0))();
-                (*((void (**)(void)) 0x100AB0))();
-                (*((void (**)(void)) 0x100AB0))();
-                (*((void (**)(void)) 0x100AB0))();
-                (*((void (**)(void)) 0x100AB0))();
-                (*((void (**)(void)) 0x100AB0))();
-                (*((void (**)(void)) 0x100AB0))();
-                (*((void (**)(void)) 0x100AB0))();
-                (*((void (**)(void)) 0x100AB0))();
-                (*((void (**)(void)) 0x100AB0))();
-                (*((void (**)(void *, s32, void *)) 0x10003C))(D_00161870, sectors, buffer);
+                njWaitVSync();
+                njWaitVSync();
+                njWaitVSync();
+                njWaitVSync();
+                njWaitVSync();
+                njWaitVSync();
+                njWaitVSync();
+                njWaitVSync();
+                njWaitVSync();
+                njWaitVSync();
+                afsRead(btlReadFile, sectors, buffer);
             }
         }
         while (status != 3);
-        (*((void (**)(void *)) 0x100004))(D_00161870);
-        D_00161870 = 0;
+        afsClose(btlReadFile);
+        btlReadFile = 0;
         /* no-op pair: only its effect on register allocation matches the disc */
         buffer++;
         buffer--;

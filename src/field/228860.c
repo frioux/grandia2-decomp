@@ -11,16 +11,16 @@ typedef struct {
     Entry98 *entries;
 } EntryTable;
 
-extern EntryTable *D_0023B2C4;
+extern EntryTable *gParticleList;
 
 /* the entry at an index, and the one with an id */
 
-Entry98 *func_00228860(s32 id) {
+Entry98 *ParticleFindById(s32 id) {
     s32 i;
 
-    for (i = 0; i < D_0023B2C4->count; i++) {
-        if (D_0023B2C4->entries[i].id == id) {
-            return &D_0023B2C4->entries[i];
+    for (i = 0; i < gParticleList->count; i++) {
+        if (gParticleList->entries[i].id == id) {
+            return &gParticleList->entries[i];
         }
     }
     return NULL;

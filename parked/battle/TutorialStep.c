@@ -1,5 +1,6 @@
 /* Parked: score 315. The tutorial script interpreter; a few loads of the camera blend and two jumps differ. */
 #include "common.h"
+#include "slots.h"
 
 typedef struct {
     s32 kind;
@@ -48,7 +49,7 @@ typedef struct {
     s32 unk14;
 } Frame;
 
-extern Frame D_00161808;
+extern Frame btlPads;
 extern s32 D_00161818;
 extern s32 D_00165B30;
 
@@ -59,7 +60,6 @@ extern void func_001395F8(s32 arg0);
 extern s32 func_00117270(s32 character, s32 line, s32 x);
 
 extern Tutorial *gTutorial;
-#define Cos (*(f32 (**)(s32))0x100598)
 #define Word(script) ((script)[0] + ((script)[1] << 8))
 
 static inline s32 ReadWord(Tutorial *t) {
@@ -100,9 +100,9 @@ void TutorialStep(void) {
                 return;
             }
             t->state = 1;
-            D_00161808.unk14 = 0;
-            D_00161808.unk10 = 0;
-            D_00161808.unk8 = 0;
+            btlPads.unk14 = 0;
+            btlPads.unk10 = 0;
+            btlPads.unk8 = 0;
             t->alpha = 1.0f;
             t->face = 0;
             break;
@@ -170,7 +170,7 @@ void TutorialStep(void) {
                 f32 blend;
 
                 camera->zoom = (camera->zoom - camera->blend) * (camera->time * 0.0625f) + camera->blend;
-                blend = (Cos(camera->time << 11) + 1.0f) * 0.5f;
+                blend = (njCos(camera->time << 11) + 1.0f) * 0.5f;
                 camera->position[0] = (camera->goal[0] - camera->position[0]) * blend + camera->position[0];
                 camera->position[1] = (camera->goal[1] - camera->position[1]) * blend + camera->position[1];
                 camera->position[3] = (camera->goal[3] - camera->position[3]) * blend + camera->position[3];

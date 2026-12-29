@@ -1,30 +1,14 @@
 /* Sony PS2 SDK library code: see THIRD_PARTY.md. */
 #include "common.h"
+#include "sce_mc.h"
 
 typedef struct {
     u32 header[9];
     void *serve;
 } sceSifClientData;
-typedef struct {
-    s32 fd;
-    s32 port;
-    s32 slot;
-    s32 size;
-    s32 offset;
-    s32 origin;
-    void *buffer;
-    void *param;
-    u8 data[16];
-} McParam;
-typedef struct {
-    s32 result;
-    s32 mcservVersion;
-    s32 mcmanVersion;
-} McRecv;
-
-extern sceSifClientData D_01147B40;
-extern McParam D_01147BC0;
-extern McRecv D_01149100;
+extern sceSifClientData _sceMcClient;
+extern McParam _sceMcCmdArg;
+extern McRecv _sceMcRecvBuf;
 void printf(const char *, ...);
 void sceSifInitRpc(s32);
 s32 sceSifBindRpc(sceSifClientData *, u32, s32);
@@ -39,31 +23,31 @@ s32 sceMcInit(void) {
 
     sceSifInitRpc(0);
     while (1) {
-        if (sceSifBindRpc(&D_01147B40, 0x80000400, 0) < 0) {
+        if (sceSifBindRpc(&_sceMcClient, 0x80000400, 0) < 0) {
             printf(D_00400628);
             while (1) {
             }
         }
-        if (D_01147B40.serve != 0) {
+        if (_sceMcClient.serve != 0) {
             break;
         }
         for (i = 0x100000; i != 0; i--) {
         }
     }
-    r = sceSifCallRpc(&D_01147B40, 0xFE, 0, &D_01147BC0, 0x30, &D_01149100, 0xC, NULL, NULL);
+    r = sceSifCallRpc(&_sceMcClient, 0xFE, 0, &_sceMcCmdArg, 0x30, &_sceMcRecvBuf, 0xC, NULL, NULL);
     if (r < 0) {
-        D_01147B40.serve = 0;
+        _sceMcClient.serve = 0;
         return r - 100;
     }
-    if (D_01149100.mcservVersion < 0x20A) {
+    if (_sceMcRecvBuf.mcservVersion < 0x20A) {
         printf(D_00400640);
-        D_01147B40.serve = 0;
+        _sceMcClient.serve = 0;
         return -120;
     }
-    if (D_01149100.mcmanVersion < 0x20E) {
+    if (_sceMcRecvBuf.mcmanVersion < 0x20E) {
         printf(D_00400668);
-        D_01147B40.serve = 0;
+        _sceMcClient.serve = 0;
         return -121;
     }
-    return D_01149100.result;
+    return _sceMcRecvBuf.result;
 }

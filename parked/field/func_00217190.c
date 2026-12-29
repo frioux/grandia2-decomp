@@ -1,5 +1,6 @@
 /* score 2010 - near miss, registers or instruction order differ */
 #include "common.h"
+#include "slots.h"
 
 typedef struct  {
     s32 unk0;
@@ -48,17 +49,17 @@ extern f32 D_0023AF70;
 extern f32 D_0023AF74;
 extern f32 D_0023AF78;
 extern s32 D_0023AFE0;
-extern s32 D_00239EC4;
+extern s32 gDrawObjects;
 extern s32 (*D_0023AF28[2])(f32 *, f32);
 extern void func_002170A0(void);
 extern void func_002148B0();
-extern void func_00214410();
-extern void func_00214658();
-extern void func_00214698();
-extern void func_002146B8();
-extern S216FB0 *func_00217028(S217190 *, s32);
-extern void func_002174F0(void *);
-extern void func_002178F0();
+extern void MtxLoad();
+extern void MtxTranslateVec();
+extern void MtxRotateVec();
+extern void MtxScaleV();
+extern S216FB0 *ChrModelFindMotion(S217190 *, s32);
+extern void FieldNodeDraw(void *);
+extern void ModelDrawNode();
 extern u8 func_00219428(f32 *, f32);
 extern void func_00219698(void);
 
@@ -74,7 +75,7 @@ void func_00217190(S217190 *obj) {
     if ((!(mask & 8)) && (obj->active != 0)) {
         func_002170A0();
         func_002148B0(obj->matrix);
-        (*((void (**)(void)) 0x10087C))();
+        (*((void (**)(void)) njPushMatrixExSlot))();
         flags = obj->flags;
         D_0023AF16 = obj->alpha;
         D_0023AF11 = 0;
@@ -87,24 +88,24 @@ void func_00217190(S217190 *obj) {
             D_0023AF78 = obj->colour[3];
         }
         if (obj->extra != 0) {
-            (*((void (**)(void *)) 0x100A14))(obj->extra);
+            (*((void (**)(void *)) njSetTextureSlot))(obj->extra);
         }
         if (flags & 0x80) {
-            func_00214410(obj->child);
+            MtxLoad(obj->child);
         }
         if (!(mask & 1)) {
-            func_00214658(obj->unk8);
+            MtxTranslateVec(obj->unk8);
         }
         if (!(mask & 2)) {
-            func_00214698(obj->unk14);
+            MtxRotateVec(obj->unk14);
         }
         if (!(mask & 4)) {
             D_0023AF10 = 1;
-            func_002146B8(obj->unk20);
+            MtxScaleV(obj->unk20);
         }
         found = 0;
         if (flags & 0x400) {
-            motion = func_00217028(obj, obj->motion);
+            motion = ChrModelFindMotion(obj, obj->motion);
             if (motion != 0) {
                 frames = (s32 *) motion->unk4;
                 found = 1;
@@ -124,7 +125,7 @@ void func_00217190(S217190 *obj) {
                 if (mode != 0) {
                     draw:
                     D_0023AF12 = 1;
-                    D_00239EC4++;
+                    gDrawObjects++;
                     if (mode == 2) {
                         D_0023AF12 = 0;
                     }
@@ -132,28 +133,28 @@ void func_00217190(S217190 *obj) {
                     func_00219698();
                     func_002148B0(obj->matrix);
                     if (!found) {
-                        func_002174F0(obj->matrix);
+                        FieldNodeDraw(obj->matrix);
                     } else {
                         D_0023AF54 = frames[0];
                         D_0023AF58 = ((S216FB0 *) frames)->unk8;
                         D_0023AF4C = ((S216FB0 *) frames)->unkA.byte & 0xF;
                         D_0023AF1A = (((S216FB0 *) frames)->unkA.half >> 6) & 3;
-                        (*((void (**)(void *, f32)) 0x100970))(frames, obj->frame);
+                        (*((void (**)(void *, f32)) njSetCnkMotionSlot))(frames, obj->frame);
                         D_0023AFE0 = 0;
                         if (table != 0) {
                             D_0023AFE0 = 1;
-                            (*((void (**)(s32, f32, s32)) 0x1004D4))(table, obj->frame, 0x29);
+                            (*((void (**)(s32, f32, s32)) njCnkSetShapeMotionSlot))(table, obj->frame, 0x29);
                         }
                         do {
                         }
                         while (0);
-                        func_002178F0(obj->matrix);
+                        ModelDrawNode(obj->matrix);
                     }
                 }
             }
         }
         while (0);
-        (*((void (**)(void)) 0x10080C))();
+        njPopMatrixEx();
         D_0023AF10 = 0;
     }
 }

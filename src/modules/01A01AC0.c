@@ -1,16 +1,10 @@
 #include "common.h"
+#include "btl_slots.h"
 
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
-extern u8 D_00100A44[];
-extern u8 D_00101970[];
-extern u8 D_001080A8[];
-extern u8 D_001080C4[];
-extern u8 D_001080D8[];
-extern u8 D_0010813C[];
-extern u8 D_00108214[];
-extern u8 D_001082F8[];
-extern u8 D_00108338[];
+extern u8 btlUnitsPtr[];
+extern u8 btlUnitMaskPtr[];
 
 void func_01A01AC0(s32 a0) {
     s32 v4;
@@ -22,20 +16,20 @@ void func_01A01AC0(s32 a0) {
     if (*(f32 *)v8 <= 0.0f) return;
     switch (M(s32, v8, 0x4)) {
     case 0:
-        M(f32, v8, 0x14) = (*(f32 (**)(s32))D_00100A44)(((M(s32, v8, 0x8)) * 0x800));
+        M(f32, v8, 0x14) = njSin(((M(s32, v8, 0x8)) * 0x800));
         M(f32, v8, 0x24) = (((f32)(M(s32, v8, 0x8))) / 8.0f);
-        (*(s32 (**)(f32))D_0010813C)(M(f32, v8, 0x24));
+        EnvShadowSetLightBlend(M(f32, v8, 0x24));
         if (M(s32, v8, 0x8) >= 8) {
             M(s32, v8, 0x4)++;
             M(s32, v8, 0x8) = 0;
         }
         break;
     case 1:
-        M(f32, v8, 0x14) = (((((f32)((*(s32 (**)(void))D_00101970)())) / 32768.0f) * 0.2f) + 0.9f);
+        M(f32, v8, 0x14) = (((((f32)(syRand())) / 32768.0f) * 0.2f) + 0.9f);
         M(f32, v8, 0x24) = (M(f32, v8, 0x14) - 0.1f);
         M(f32, v8, 0x24) = (M(f32, v8, 0x24) * M(f32, v8, 0x24));
         if (M(s32, v8, 0x8) >= 240) {
-            (*(s32 (**)(s32, f32, f32, f32, f32, s32))D_00108214)(40, 2e+01f, 0.0f, 15.0f, 0.0f, 0);
+            func_00126978(40, 2e+01f, 0.0f, 15.0f, 0.0f, 0);
             M(s32, v8, 0x4)++;
         }
         break;
@@ -44,12 +38,12 @@ void func_01A01AC0(s32 a0) {
         *(f32 *)v8 = (*(f32 *)v8 - 0.03125f);
         M(f32, v8, 0x24) = *(f32 *)v8;
         if (*(f32 *)v8 <= 0.0f) {
-            (*(s32 (**)(s32))D_001080C4)(M(s32, v8, 0x20));
+            func_00121848(M(s32, v8, 0x20));
             M(s32, v8, 0x20) = -1;
-            (*(s32 (**)(f32))D_0010813C)(0.0f);
+            EnvShadowSetLightBlend(0.0f);
             M(s32, v8, 0x4) = 0;
         } else {
-            (*(s32 (**)(f32))D_0010813C)(M(f32, v8, 0x24));
+            EnvShadowSetLightBlend(M(f32, v8, 0x24));
         }
         break;
     }
@@ -63,16 +57,16 @@ void func_01A01AC0(s32 a0) {
     }
     M(s32, v8, 0x8)++;
     if (M(s32, v8, 0x20) >= 0) {
-        (*(s32 (**)(s32, f32))D_001080D8)(M(s32, v8, 0x20), M(f32, v8, 0x24));
+        func_00121AB0(M(s32, v8, 0x20), M(f32, v8, 0x24));
     }
     vC = 1;
     v10 = 0;
     while (v10 < 12) {
-        if (((*(s32 *)(*(s32 *)D_00108338)) & vC)) {
-            if (((M(s32, ((v10 * 0x254) + (*(s32 *)D_001082F8)), 0x60)) & 4)) {
-                (*(s32 (**)(s32, s32, f32, s32))D_001080A8)(((v10 * 0x254) + (*(s32 *)D_001082F8)), M(s32, a0, 0xa8), 0.5f, 3);
+        if (((*(s32 *)(*(s32 *)btlUnitMaskPtr)) & vC)) {
+            if (((M(s32, ((v10 * 0x254) + (*(s32 *)btlUnitsPtr)), 0x60)) & 4)) {
+                func_0012A5B0(((v10 * 0x254) + (*(s32 *)btlUnitsPtr)), M(s32, a0, 0xa8), 0.5f, 3);
             } else {
-                (*(s32 (**)(s32, s32, f32, s32))D_001080A8)(((v10 * 0x254) + (*(s32 *)D_001082F8)), M(s32, a0, 0xa8), 1.5f, 3);
+                func_0012A5B0(((v10 * 0x254) + (*(s32 *)btlUnitsPtr)), M(s32, a0, 0xa8), 1.5f, 3);
             }
         }
         v10 = (v10 + 1);

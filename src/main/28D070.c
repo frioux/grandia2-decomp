@@ -39,57 +39,57 @@ typedef struct {
 } sceMpeg;
 
 extern sceMpeg *_sceMpegCurMp;
-extern s32 D_003F8D58[2][2];
-extern s32 D_003F8D68;
+extern s32 f_code[2][2];
+extern s32 intra_dc_precision;
 extern s32 picture_structure;
 extern s32 top_field_first;
 extern s32 frame_pred_frame_dct;
-extern s32 D_003F8D78;
-extern s32 D_003F8D7C;
+extern s32 concealment_motion_vectors;
+extern s32 intra_vlc_format;
 extern s32 repeat_first_field;
-extern s32 D_003F8D84;
+extern s32 chroma_420_type;
 extern s32 progressive_frame;
-extern s32 D_003F8D8C;
-extern s32 D_003F8D90;
-extern s32 D_003F8D94;
+extern s32 composite_display_flag;
+extern s32 v_axis;
+extern s32 field_sequence;
 extern s32 D_003F8D98;
-extern s32 D_003F8D9C;
+extern s32 burst_amplitude;
 extern s32 D_003F8DA0;
-extern s32 D_003F9474;
-extern s32 D_003F9478;
+extern s32 q_scale_type;
+extern s32 alternate_scan;
 
 void _pictureCodingExtension(void) {
     SceMpegSys *p;
 
     p = _sceMpegCurMp->sys;
-    D_003F8D58[0][0] = _getBits(4);
-    D_003F8D58[0][1] = _getBits(4);
-    D_003F8D58[1][0] = _getBits(4);
-    D_003F8D58[1][1] = _getBits(4);
-    D_003F8D68 = _getBits(2);
-    *(volatile u32 *)0x10002010 = (*(volatile u32 *)0x10002010 & 0xFFFCFFFF) | (D_003F8D68 << 16);
+    f_code[0][0] = _getBits(4);
+    f_code[0][1] = _getBits(4);
+    f_code[1][0] = _getBits(4);
+    f_code[1][1] = _getBits(4);
+    intra_dc_precision = _getBits(2);
+    *(volatile u32 *)0x10002010 = (*(volatile u32 *)0x10002010 & 0xFFFCFFFF) | (intra_dc_precision << 16);
     picture_structure = _getBits(2);
     if (p->firstFieldStructure == 0) {
         p->firstFieldStructure = picture_structure;
     }
     top_field_first = _getBits(1);
     frame_pred_frame_dct = _getBits(1);
-    D_003F8D78 = _getBits(1);
-    D_003F9474 = _getBits(1);
-    *(volatile u32 *)0x10002010 = (*(volatile u32 *)0x10002010 & 0xFFBFFFFF) | (D_003F9474 << 22);
-    D_003F8D7C = _getBits(1);
-    *(volatile u32 *)0x10002010 = (*(volatile u32 *)0x10002010 & 0xFFDFFFFF) | (D_003F8D7C << 21);
-    D_003F9478 = _getBits(1);
-    *(volatile u32 *)0x10002010 = (*(volatile u32 *)0x10002010 & 0xFFEFFFFF) | (D_003F9478 << 20);
+    concealment_motion_vectors = _getBits(1);
+    q_scale_type = _getBits(1);
+    *(volatile u32 *)0x10002010 = (*(volatile u32 *)0x10002010 & 0xFFBFFFFF) | (q_scale_type << 22);
+    intra_vlc_format = _getBits(1);
+    *(volatile u32 *)0x10002010 = (*(volatile u32 *)0x10002010 & 0xFFDFFFFF) | (intra_vlc_format << 21);
+    alternate_scan = _getBits(1);
+    *(volatile u32 *)0x10002010 = (*(volatile u32 *)0x10002010 & 0xFFEFFFFF) | (alternate_scan << 20);
     repeat_first_field = _getBits(1);
-    D_003F8D84 = _getBits(1);
+    chroma_420_type = _getBits(1);
     progressive_frame = _getBits(1);
-    D_003F8D8C = _getBits(1);
-    if (D_003F8D8C != 0) {
-        D_003F8D90 = _getBits(1);
-        D_003F8D94 = _getBits(3);
+    composite_display_flag = _getBits(1);
+    if (composite_display_flag != 0) {
+        v_axis = _getBits(1);
+        field_sequence = _getBits(3);
         D_003F8D98 = _getBits(1);
-        D_003F8D9C = _getBits(7);
+        burst_amplitude = _getBits(7);
         D_003F8DA0 = _getBits(8);
     }
 }

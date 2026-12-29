@@ -1,30 +1,20 @@
 #include "common.h"
+#include "field_entrance.h"
+#include "slots.h"
 
-/* the map's entry points (docs/map-loading.md) */
-typedef struct {
-    u16 id;
-    u8 pad2[0x2A];
-} EntryPoint;
-
-typedef struct {
-    u32 count;
-    EntryPoint *entries;
-} EntryTable;
-
-extern EntryTable *D_002395B0;
-extern u8 *D_002395B4;
+extern u8 *gMcWork;
 extern s32 D_00247388;
-extern void func_00204828(void);
+extern void McCallbacksInit(void);
 
-s32 func_00204248(s32 index) {
-    if (index < 0 || index >= (s32) D_002395B0->count) {
+s32 MapEntranceGet(s32 index) {
+    if (index < 0 || index >= (s32) mapEntrances->count) {
         return 0;
     }
-    return (s32) D_002395B0->entries + index * 0x2C;
+    return (s32) mapEntrances->entries + index * 0x2C;
 }
 
-EntryPoint *func_00204280(u16 id) {
-    EntryTable *table = D_002395B0;
+EntryPoint *MapEntranceFindById(u16 id) {
+    EntryTable *table = mapEntrances;
     u32 count = table->count;
     EntryPoint *entry = table->entries;
     u32 i;
@@ -34,13 +24,13 @@ EntryPoint *func_00204280(u16 id) {
             return entry;
         }
     }
-    if (D_002395B0->count != 0) {
-        return D_002395B0->entries;
+    if (mapEntrances->count != 0) {
+        return mapEntrances->entries;
     }
     return NULL;
 }
 
-void func_002042E0(void) {
-    (*(s32 (**)(u8 *, s32, s32)) 0x10199C)(D_002395B4, 0, 0xB8);
-    D_00247388 = (*(s32 (**)(s32, s32, s32, void (*)(void))) 0x100250)(0x7A, 0xFF, 0, func_00204828);
+void McInit(void) {
+    (*(s32 (**)(u8 *, s32, s32)) memsetSlot)(gMcWork, 0, 0xB8);
+    D_00247388 = (*(s32 (**)(s32, s32, s32, void (*)(void))) mcInitSlot)(0x7A, 0xFF, 0, McCallbacksInit);
 }

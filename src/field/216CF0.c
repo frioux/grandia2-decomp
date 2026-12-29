@@ -10,15 +10,15 @@ typedef struct {
     u32 count;
 } S216CF0;
 
-extern S216CF0 *func_00216FB0(S216CF0Obj *, s32);
+extern S216CF0 *ChrModelGetMotion(S216CF0Obj *, s32);
 
-f32 func_00216CF0(S216CF0Obj *arg0, s32 arg1) {
+f32 ChrModelMotionLastFrame(S216CF0Obj *arg0, s32 arg1) {
     S216CF0 *e;
 
     if (arg0 == 0) {
         return 0.0f;
     }
-    e = func_00216FB0(arg0, arg1);
+    e = ChrModelGetMotion(arg0, arg1);
     if (e == 0) {
         return 0.0f;
     }

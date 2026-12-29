@@ -1,4 +1,5 @@
 #include "common.h"
+#include "slots.h"
 
 typedef struct {
     u8 pad0[8];
@@ -46,13 +47,13 @@ typedef struct {
     Motion001D7E20 *motions[4];
 } Act001D7E20;
 
-extern void func_001CF6A8(void *trail, f32 *pos, s32 value);
-extern s32 func_001D9F08(Act001D7E20 *o, f32 *pos, s32 arg2);
-extern void func_001D5068(Act001D7E20 *o, s32 motion, f32 *pos);
-extern f32 func_00214760(f32 *a, f32 *b);
-extern f32 func_00214870(f32 x);
+extern void ChrTrailFill(void *trail, f32 *pos, s32 value);
+extern s32 ChrTenantFindAreaPoint(Act001D7E20 *o, f32 *pos, s32 arg2);
+extern void ChrTenantAreaGetPoint(Act001D7E20 *o, s32 motion, f32 *pos);
+extern f32 VuVecDot(f32 *a, f32 *b);
+extern f32 InvSqrt(f32 x);
 
-s32 func_001D7E20(void *arg0, Act001D7E20 *o, s32 mode, s32 frames) {
+s32 ChrTenantOpWarpToPoint(void *arg0, Act001D7E20 *o, s32 mode, s32 frames) {
     f32 pos[3];
     f32 d[4];
     s32 motion;
@@ -65,7 +66,7 @@ s32 func_001D7E20(void *arg0, Act001D7E20 *o, s32 mode, s32 frames) {
         o->unk1C = 0;
         o->unk20 = 0;
         if (o->sub != 0) {
-            func_001CF6A8(o->sub->trail, o->model->pos, 0);
+            ChrTrailFill(o->sub->trail, o->model->pos, 0);
         }
     } else if (o->state == 5) {
         o->state = 0;
@@ -92,27 +93,27 @@ s32 func_001D7E20(void *arg0, Act001D7E20 *o, s32 mode, s32 frames) {
             if (o->motions[o->area]->count == 0) {
                 motion = 1;
             } else {
-                motion = (*(s32 (**)(void))0x101970)() % o->motions[o->area]->count + 1;
+                motion = syRand() % o->motions[o->area]->count + 1;
             }
             break;
         case 8:
-            motion = func_001D9F08(o, pos, 0);
+            motion = ChrTenantFindAreaPoint(o, pos, 0);
             break;
         case 9:
-            motion = func_001D9F08(o, pos, 1);
+            motion = ChrTenantFindAreaPoint(o, pos, 1);
             break;
         default:
             motion = mode;
             break;
         }
-        func_001D5068(o, motion, o->pos);
+        ChrTenantAreaGetPoint(o, motion, o->pos);
         m = o->model;
         d[0] = o->pos[0] - m->pos[0];
         d[1] = o->pos[1] - m->pos[1];
         d[2] = o->pos[2] - m->pos[2];
         d[3] = 0;
-        func_00214870(func_00214760(d, d));
-        o->unk14 = (*(f32 (**)(f32))0x101994)(func_00214760(d, d));
+        InvSqrt(VuVecDot(d, d));
+        o->unk14 = sqrtf(VuVecDot(d, d));
         o->unk18 = d[0];
         o->unk1C = d[1];
         o->unk20 = d[2];

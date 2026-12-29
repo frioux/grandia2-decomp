@@ -1,13 +1,6 @@
 #include "common.h"
+#include "snd_manager.h"
 
-typedef struct {
-    s8 used;
-    u8 unk1;
-    s16 sound;
-    u8 state;
-    u8 unk5;
-    s16 unk6;
-} SoundSlot;
 typedef struct {
     s8 state;
     u8 unk1;
@@ -15,19 +8,13 @@ typedef struct {
     u8 unk3;
     s32 unk4;
 } SoundStatus;
-typedef struct {
-    s32 voiceCount;
-    u8 *voices;
-    s32 slotCount;
-    SoundSlot *slots;
-} SoundWork;
-extern SoundWork D_0017FBC0;
-s32 func_0017BB80(void) {
+extern SoundWork endingSndManager;
+s32 SoundAllocSlot(void) {
     s32 i;
 
-    for (i = 0; i < D_0017FBC0.slotCount; i++) {
-        if (D_0017FBC0.slots[i].used == 0) {
-            D_0017FBC0.slots[i].used = 1;
+    for (i = 0; i < endingSndManager.slotCount; i++) {
+        if (endingSndManager.slots[i].used == 0) {
+            endingSndManager.slots[i].used = 1;
             return i;
         }
     }

@@ -1,4 +1,4 @@
-/* score 160 - near miss, registers or instruction order differ */
+/* score 55 - near miss, registers or instruction order differ */
 #include "common.h"
 
 typedef struct S21C850 {
@@ -32,6 +32,8 @@ S21C850 *func_0021C850(S21C850Obj *obj, s32 index) {
         } else {
             while ((node->next == 0) && (depth > 0)) {
                 node = D_002494B0[--depth];
+                node->child++;
+                node->child--;
             }
             if (node->next == 0) {
                 return 0;

@@ -19,7 +19,7 @@ typedef struct {
     } slots[6];
 } Row001C9D00;
 
-extern Member001C9D00 *D_0023A368;
+extern Member001C9D00 *mapModelTable;
 extern Row001C9D00 *D_0023A378;
 
 s32 func_001C9D00(s32 member) {
@@ -33,8 +33,8 @@ s32 func_001C9D00(s32 member) {
         u8 *data;
         Item001C9D00 *it;
 
-        entry = &D_0023A368[member];
-        data = (u8 *)D_0023A368;
+        entry = &mapModelTable[member];
+        data = (u8 *)mapModelTable;
         item = entry->item;
         if (item == 0xFFFFFFFF) {
             return -1;

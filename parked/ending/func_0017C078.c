@@ -1,5 +1,6 @@
 // Parked: score 3320. The voice update; some registers and the debug branch differ.
 #include "common.h"
+#include "slots.h"
 
 typedef struct {
     s32 handle;
@@ -60,15 +61,13 @@ typedef struct {
 extern f32 D_0017FBB0;
 extern f32 D_0017FBB4;
 extern s32 D_0017FBB8;
-extern Work183BC8 D_0017FBC0;
-extern s32 func_0017BB80();
+extern Work183BC8 endingSndManager;
+extern s32 SoundAllocSlot();
 extern void func_0017C898(s32, s32, s32);
-extern s32 func_0017CEE0(void);
-extern void func_0017DF58(f32 *, f32 *);
+extern s32 SoundGetStreamSlot(void);
+extern void MtxTransformFull(f32 *, f32 *);
 
-#define RANDOM (*(s32 (**)(void))0x101970)
-#define STATUS (*(s32 (**)(s32, Status183BC8 *))0x10222C)
-#define STOP (*(void (**)(s32))0x102240)
+#define STATUS (*(s32 (**)(s32, Status183BC8 *))sdGetStatusSlot)
 
 void func_0017C078(void) {
     Stream183BC8 request;
@@ -84,7 +83,7 @@ void func_0017C078(void) {
     f32 x;
     f32 y;
     f32 z;
-    s32 count = D_0017FBC0.count;
+    s32 count = endingSndManager.count;
     s32 handle;
     s32 i;
     s32 j;
@@ -96,33 +95,33 @@ void func_0017C078(void) {
     origin[2] = 0;
     up[0] = 0;
     up[1] = 0;
-    (*(void (**)(s32 *, s32 *))0x102228)(origin, up);
-    (*(void (**)(f32))0x102204)(D_0017FBB0);
+    (*(void (**)(s32 *, s32 *))sdSetListener_3Slot)(origin, up);
+    (*(void (**)(f32))func_0027A8B0_3Slot)(D_0017FBB0);
     if (*(s32 *)0x18F078 == 0) {
         return;
     }
     for (i = 0; i < count; i++) {
-        voice = &D_0017FBC0.voices[i];
+        voice = &endingSndManager.voices[i];
         if (!(voice->flags & 1)) {
             continue;
         }
         if (voice->state == 0) {
             handle = voice->handle;
             if (handle == -1) {
-                handle = func_0017BB80(handle);
+                handle = SoundAllocSlot(handle);
                 voice->handle = handle;
             }
             request.handle = handle;
             request.sound = voice->sound;
             request.unk8 = 0;
             request.unkC = 0;
-            if ((*(s32 (**)(Stream183BC8 *))0x102220)(&request) != 0) {
+            if ((*(s32 (**)(Stream183BC8 *))sdPrepare_3Slot)(&request) != 0) {
                 continue;
             }
             func_0017C898(voice->handle, voice->volume, 0);
-            D_0017FBC0.slots[handle].used = 1;
-            D_0017FBC0.slots[handle].unk1 = 1;
-            D_0017FBC0.slots[handle].sound = voice->sound;
+            endingSndManager.slots[handle].used = 1;
+            endingSndManager.slots[handle].unk1 = 1;
+            endingSndManager.slots[handle].sound = voice->sound;
             voice->state = 1;
             voice->time = 0;
         }
@@ -131,13 +130,13 @@ void func_0017C078(void) {
             voice->time++;
             if ((s16)voice->time >= voice->period + voice->delay) {
                 if (voice->flags & 0x20) {
-                    voice->delay = ((f32)RANDOM() * 0.000030517578f - 0.5f) * (2.0f * (f32)voice->periodJitter);
+                    voice->delay = ((f32)syRand() * 0.000030517578f - 0.5f) * (2.0f * (f32)voice->periodJitter);
                 }
                 voice->time = 0;
                 if (voice->flags & 4) {
                     voice->state = 0;
                     if (status.state > 0) {
-                        STOP(voice->handle);
+                        sdStop(voice->handle);
                     }
                     continue;
                 }
@@ -147,7 +146,7 @@ void func_0017C078(void) {
         if (voice->flags & 8) {
             if ((s16)voice->time == 0) {
                 for (j = 2; j >= 0; j--) {
-                    voice->offset[2 - j] = ((f32)RANDOM() * 0.000030517578f - 0.5f) * (2.0f * (f32)voice->jitter);
+                    voice->offset[2 - j] = ((f32)syRand() * 0.000030517578f - 0.5f) * (2.0f * (f32)voice->jitter);
                 }
             }
             if (voice->flags & 8) {
@@ -157,7 +156,7 @@ void func_0017C078(void) {
             }
         }
         point[3] = 1.0f;
-        func_0017DF58(point, moved);
+        MtxTransformFull(point, moved);
         moved[3] = 0.0f;
         at.handle = voice->handle;
         x = moved[0];
@@ -171,7 +170,7 @@ void func_0017C078(void) {
         voice->position[1] = y;
         voice->position[2] = z;
         if (voice->rolloff > 0) {
-            f32 scale = 1.0f / (*(f32 (**)(f32, f32))0x101968)(2.0f, voice->rolloff);
+            f32 scale = 1.0f / (*(f32 (**)(f32, f32))powfSlot)(2.0f, voice->rolloff);
 
             z *= scale;
             x *= scale;
@@ -181,19 +180,19 @@ void func_0017C078(void) {
         at.position[1] = y;
         at.position[2] = z;
         if ((s16)voice->time <= 0 || !(voice->flags & 4)) {
-            if ((*(s32 (**)(PlayAt183BC8 *))0x10223C)(&at) != 0) {
-                STOP(voice->handle);
+            if ((*(s32 (**)(PlayAt183BC8 *))sdPlayAt_3Slot)(&at) != 0) {
+                sdStop(voice->handle);
             }
         }
     }
     __asm__ volatile("li %0, 1" : "=r"(off));
     if (!off && D_0017FBB8 == 0) {
-        handle = func_0017CEE0();
+        handle = SoundGetStreamSlot();
         STATUS(handle, &query);
         *(s32 *)0x18F108 = (query.position >> 8) - 1;
         func_0017C898(handle, 0xE6, 0xF5);
     } else if (D_0017FBB8 == 1) {
-        func_0017C898(func_0017CEE0(), *(s32 *)0x18F108, 0xF5);
+        func_0017C898(SoundGetStreamSlot(), *(s32 *)0x18F108, 0xF5);
     }
     D_0017FBB8 = 0;
 }

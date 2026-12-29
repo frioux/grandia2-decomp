@@ -1,5 +1,6 @@
 /* Parked: score 170. Two temporaries are in other registers. */
 #include "common.h"
+#include "slots.h"
 
 typedef struct {
     f32 x;
@@ -19,8 +20,8 @@ typedef struct {
     f32 bottom;
 } Mode;
 
-extern Mode D_0018CFA8[];
-extern s32 D_00187C10;
+extern Mode titleScreenScale[];
+extern s32 titleScreenScaleIndex;
 
 void func_001818E8(Shape *shape, s32 arg1, s32 arg2) {
     Point *point = shape->points;
@@ -30,13 +31,13 @@ void func_001818E8(Shape *shape, s32 arg1, s32 arg2) {
         f32 x = point->x;
         f32 y = point->y;
 //P
-        x *= D_0018CFA8[D_00187C10].x;
-        y *= D_0018CFA8[D_00187C10].top;
+        x *= titleScreenScale[titleScreenScaleIndex].x;
+        y *= titleScreenScale[titleScreenScaleIndex].top;
 //E
         point->y = y;
         point->x = x;
     }
-    (*(void (**)(Shape *, s32, s32))0x1005E8)(shape, arg1, arg2);
+    (*(void (**)(Shape *, s32, s32))njDrawPolygon2DSlot)(shape, arg1, arg2);
 }
 
 void func_00181978(Shape *shape, s32 arg1, s32 arg2) {
@@ -47,11 +48,11 @@ void func_00181978(Shape *shape, s32 arg1, s32 arg2) {
         f32 x = point->x;
         f32 y = point->y;
 //P
-        x *= D_0018CFA8[D_00187C10].x;
-        y *= D_0018CFA8[D_00187C10].bottom;
+        x *= titleScreenScale[titleScreenScaleIndex].x;
+        y *= titleScreenScale[titleScreenScaleIndex].bottom;
 //E
         point->y = y;
         point->x = x;
     }
-    (*(void (**)(Shape *, s32, s32))0x1005E8)(shape, arg1, arg2);
+    (*(void (**)(Shape *, s32, s32))njDrawPolygon2DSlot)(shape, arg1, arg2);
 }

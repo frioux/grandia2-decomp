@@ -38,9 +38,9 @@ typedef struct {
     f32 unk24C;
 } Object;
 
-extern f32 D_001656E8[];
-extern s32 D_00165648;
-extern void func_0012A0C8(Object *object, f32 *position, s32 a, f32 speed, f32 range);
+extern f32 btlCameraShot[];
+extern s32 btlActingUnit;
+extern void BtlUnitMoveToward(Object *object, f32 *position, s32 a, f32 speed, f32 range);
 
 void func_00150998(Object *object) {
     Record *record = object->record;
@@ -64,9 +64,9 @@ void func_00150998(Object *object) {
         object->state++;
         object->unk4C = 0;
         object->unk44 = length - 1.0f;
-        object->x = D_001656E8[8];
+        object->x = btlCameraShot[8];
         object->unk90 = 0.0f;
-        object->z = D_001656E8[10];
+        object->z = btlCameraShot[10];
     case 1:
         break;
     default:
@@ -74,8 +74,8 @@ void func_00150998(Object *object) {
     }
     speed = object->unk15C * 9.6f;
     scale = 0.01f;
-    if (D_00165648 == 12) {
+    if (btlActingUnit == 12) {
         scale = object->unk24C;
     }
-    func_0012A0C8(object, &object->x, 2, speed * scale, 10.0f);
+    BtlUnitMoveToward(object, &object->x, 2, speed * scale, 10.0f);
 }

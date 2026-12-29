@@ -1,6 +1,7 @@
-/* Score 3045: works out a member's figures from the skills in the six
+/* Score 2980: works out a member's figures from the skills in the six
  * places. Logic complete; the original keeps the three tables' addresses in
  * saved registers, which this does not, and the registers differ. */
+#pragma cc 991111-01
 #include "common.h"
 /* G: 8 */
 
@@ -48,11 +49,11 @@ typedef struct {
     s8 bonus[5];
 } Member;
 
-extern u8 *D_0023A368;
+extern u8 *mapModelTable;
 extern SkillTable *D_0023A378;
 extern Effect *D_0023A384[];
 
-Member *func_001C9288(Member *m, s16 slot, s16 item, s16 level, s16 mode) {
+Member *MemberRecalcStats(Member *m, s16 slot, s16 item, s16 level, s16 mode) {
     s16 hp = m->maxHp;
     s16 sp = m->maxSp;
     s16 mp = m->maxMp;
@@ -61,7 +62,7 @@ Member *func_001C9288(Member *m, s16 slot, s16 item, s16 level, s16 mode) {
     }
     while (0);
     if (mode == 0) {
-        Item *items = (Item *) D_0023A368;
+        Item *items = (Item *) mapModelTable;
         Item *it = &items[item];
         Skill *skill = (Skill *) (((u8 *) items) + it->skill);
         SkillTable *table = &D_0023A378[skill->table];
@@ -76,7 +77,7 @@ Member *func_001C9288(Member *m, s16 slot, s16 item, s16 level, s16 mode) {
     }
     for (i = 0; i < m->count; i++) {
         if (m->item[i] != 0) {
-            Item *items = (Item *) D_0023A368;
+            Item *items = (Item *) mapModelTable;
             Item *it = &items[m->item[i]];
             Skill *skill = (Skill *) (((u8 *) items) + it->skill);
             SkillTable *table = &D_0023A378[skill->table];

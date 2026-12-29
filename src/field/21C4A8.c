@@ -1,7 +1,7 @@
 #include "common.h"
 
-f32 func_00214760(f32 *a, f32 *b); /* dot product */
-f32 func_00214870(f32 x);  /* 1 / sqrt */
+f32 VuVecDot(f32 *a, f32 *b); /* dot product */
+f32 InvSqrt(f32 x);  /* 1 / sqrt */
 
 
 
@@ -9,7 +9,7 @@ f32 func_00214870(f32 x);  /* 1 / sqrt */
 
 
 
-void func_0021C4A8(f32 *r, f32 *a, f32 *b) {
+void VecMidClip(f32 *r, f32 *a, f32 *b) {
     *r++ = (*a++ + *b++) * 0.5f;
     r[0] = (a[0] + b[0]) * 0.5f;
     r[1] = (a[1] + b[1]) * 0.5f;

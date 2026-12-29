@@ -1,4 +1,5 @@
 #include "common.h"
+#include "slots.h"
 
 typedef struct {
     f32 x;
@@ -30,12 +31,12 @@ void func_0010D9C0(Walk0010D9C0 *walk, Node0010D9C0 *node) {
     Vertex0010D9C0 *v;
     Position0010D9C0 pos;
 
-    (*(void (**)(void))0x10087C)();
-    (*(void (**)(s32, Node0010D9C0 *, s32))0x1004BC)(0, node, 0);
+    (*(void (**)(void))njPushMatrixExSlot)();
+    (*(void (**)(s32, Node0010D9C0 *, s32))njCnkMotionTransformXYZSlot)(0, node, 0);
     v = &walk->vertices[walk->next];
     while (walk->node == v->index && walk->next < walk->count) {
         pos = *(Position0010D9C0 *)v;
-        (*(void (**)(s32, Position0010D9C0 *, Vertex0010D9C0 *))0x100414)(0, &pos, v);
+        (*(void (**)(s32, Position0010D9C0 *, Vertex0010D9C0 *))njCalcPointSlot)(0, &pos, v);
         v++;
         walk->next++;
     }
@@ -43,7 +44,7 @@ void func_0010D9C0(Walk0010D9C0 *walk, Node0010D9C0 *node) {
     if (walk->next < walk->count && node->child != 0) {
         func_0010D9C0(walk, node->child);
     }
-    (*(void (**)(void))0x10080C)();
+    njPopMatrixEx();
     if (walk->next < walk->count && node->next != 0) {
         func_0010D9C0(walk, node->next);
     }

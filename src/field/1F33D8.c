@@ -1,8 +1,8 @@
 #include "common.h"
 
-extern u8 *D_00236E28;
+extern u8 *gScriptVars;
 
-s32 func_001F33D8(s16 type, s16 id, s32 on) {
+s32 EvtFlagSetByType(s16 type, s16 id, s32 on) {
     s32 idx = id >> 3;
     s32 bit = (u16)id & 7;
     u8 *p;
@@ -10,25 +10,25 @@ s32 func_001F33D8(s16 type, s16 id, s32 on) {
 
     switch (type) {
     case 0:
-        p = &D_00236E28[idx + 0x80];
+        p = &gScriptVars[idx + 0x80];
         break;
     case 1:
-        p = &D_00236E28[idx + 0x100];
+        p = &gScriptVars[idx + 0x100];
         break;
     case 2:
-        p = &D_00236E28[idx + 0x140];
+        p = &gScriptVars[idx + 0x140];
         break;
     case 3:
-        p = &D_00236E28[idx + 0x150];
+        p = &gScriptVars[idx + 0x150];
         break;
     case 4:
-        p = &D_00236E28[idx + 0x1F0];
+        p = &gScriptVars[idx + 0x1F0];
         break;
     case 5:
-        p = &D_00236E28[idx + 0x210];
+        p = &gScriptVars[idx + 0x210];
         break;
     case 6:
-        p = &D_00236E28[idx + 0x218];
+        p = &gScriptVars[idx + 0x218];
         break;
     default:
         return 0;

@@ -1,18 +1,8 @@
 #include "common.h"
+#include "btl_slots.h"
 
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
-extern u8 D_00100478[];
-extern u8 D_00100588[];
-extern u8 D_0010066C[];
-extern u8 D_00100670[];
-extern u8 D_00100A14[];
-extern u8 D_00103304[];
-extern u8 D_0010334C[];
-extern u8 D_00103364[];
-extern u8 D_00103370[];
-extern u8 D_001080E8[];
-extern u8 D_001081E8[];
 
 void func_01076E60(s32 a0) {
     s32 v4;
@@ -20,24 +10,24 @@ void func_01076E60(s32 a0) {
     f32 vC;
     s32 v10;
     v4 = M(s32, a0, 0x118);
-    (*(s32 (**)(void))D_0010066C)();
+    njFogDisable();
     if (0.0f < M(f32, v4, 0x18)) {
         v8 = (v4 + 24);
-        (*(s32 (**)(s32))D_00100A14)(M(s32, v4, 0xc));
+        njSetTexture(M(s32, v4, 0xc));
         M(f32, M(s32, v4, 0x10), 0x8) = M(f32, v8, 0x8);
         M(f32, M(s32, v4, 0x10), 0xc) = M(f32, v8, 0xc);
         M(f32, M(s32, v4, 0x10), 0x10) = M(f32, v8, 0x10);
         M(f32, M(s32, v4, 0x10), 0x20) = M(f32, M(s32, v4, 0x10), 0x24) = M(f32, M(s32, v4, 0x10), 0x28) = (M(f32, v8, 0x4) * 0.3f);
-        (*(s32 (**)(s32, s32, s32))D_001081E8)(M(s32, v4, 0x10), 0, ((s16)(((f32)(M(s32, v8, 0x14))) * 8.0f)));
+        func_00117C88(M(s32, v4, 0x10), 0, ((s16)(((f32)(M(s32, v8, 0x14))) * 8.0f)));
         vC = (*(f32 *)v8 * 0.5f);
-        (*(s32 (**)(f32, f32, f32))D_0010334C)(vC, vC, vC);
-        (*(s32 (**)(s32))D_00103364)(0);
-        (*(s32 (**)(void))D_00103370)();
-        (*(s32 (**)(s32))D_00103304)(M(s32, v4, 0x10));
-        (*(s32 (**)(s32, s32, s32))D_001081E8)(M(s32, v4, 0x10), 0, ((s16)(-(((f32)(M(s32, v8, 0x14))) * 8.0f))));
+        njCnkSetGaMultiAmbient(vC, vC, vC);
+        njCnkSetGaMultiLightNum(0);
+        njCnkSetGaMultiLightMatrices();
+        njCnkGaMultiDrawObject(M(s32, v4, 0x10));
+        func_00117C88(M(s32, v4, 0x10), 0, ((s16)(-(((f32)(M(s32, v8, 0x14))) * 8.0f))));
     }
-    (*(s32 (**)(void))D_00100670)();
-    (*(s32 (**)(s32))D_001080E8)(1);
+    njFogEnable();
+    DrawViewSet(1);
     v8 = ((M(s32, a0, 0x118)) + 48);
     v10 = 0;
     for (; v10 < 64; v10 = (v10 + 1), v8 = (v8 + 64)) {
@@ -51,9 +41,9 @@ void func_01076E60(s32 a0) {
         M(f32, M(s32, v4, 0x14), 0x20) = (M(f32, v8, 0x4) * *(f32 *)v8);
         M(f32, M(s32, v4, 0x14), 0x24) = (M(f32, v8, 0x4) * *(f32 *)v8);
         M(f32, M(s32, v4, 0x14), 0x28) = (M(f32, v8, 0x4) * *(f32 *)v8);
-        (*(s32 (**)(s32))D_00100478)(M(s32, v4, 0x14));
+        njCnkEasyDrawObject(M(s32, v4, 0x14));
     }
-    (*(s32 (**)(s32))D_001080E8)(0);
-    (*(s32 (**)(s32, s32))D_00100588)(0, 8);
-    (*(s32 (**)(s32, s32))D_00100588)(1, 6);
+    DrawViewSet(0);
+    njColorBlendingMode(0, 8);
+    njColorBlendingMode(1, 6);
 }

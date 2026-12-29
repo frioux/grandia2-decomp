@@ -11,7 +11,7 @@ typedef struct {
 extern Table17FBD0 D_00237248;
 
 
-s32 func_0019C5A0(s32 key) {
+s32 SndLimitGet(s32 key) {
     s32 i;
     Table17FBD0 *t = &D_00237248;
 

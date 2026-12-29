@@ -1,4 +1,5 @@
 #include "common.h"
+#include "btl_slots.h"
 
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
@@ -6,21 +7,10 @@ typedef struct { s32 w[3]; } Block12;
 
 typedef struct { s32 w[13]; } Block52;
 
-extern u8 D_00100AA4[];
-extern u8 D_00108050[];
-extern u8 D_00108054[];
-extern u8 D_00108058[];
-extern u8 D_0010805C[];
-extern u8 D_00108098[];
-extern u8 D_001080FC[];
-extern u8 D_00108114[];
-extern u8 D_001081C0[];
-extern u8 D_0010822C[];
-extern u8 D_00108234[];
-extern u8 D_001082F8[];
+extern u8 btlUnitsPtr[];
 extern u8 D_00108310[];
-extern u8 D_0010833C[];
-extern u8 D_0010835C[];
+extern u8 btlActingUnitPtr[];
+extern u8 btlRewardPtr[];
 extern s32 func_01960EE8(s32);
 extern s32 func_01960F30(s32);
 extern s32 func_01961828();
@@ -36,15 +26,15 @@ void func_01960F80(s32 a0) {
         switch (M(s32, a0, 0x54)) {
         case 0:
             M(s32, a0, 0x4c) = 0;
-            if (M(s32, ((*(s32 *)D_001082F8) + 0x950), 0x134) <= 0) {
+            if (M(s32, ((*(s32 *)btlUnitsPtr) + 0x950), 0x134) <= 0) {
                 M(s32, a0, 0x50) = 2;
                 return;
             }
-            M(s32, a0, 0x118) = (*(s32 (**)(s32))D_001080FC)(84);
+            M(s32, a0, 0x118) = func_0010F410(84);
             v8 = M(s32, a0, 0x118);
-            (*(s32 (**)(s32, s32))D_0010822C)(21, (a0 + 128));
-            (*(s32 (**)(s32))D_00108054)(a0);
-            (*(s32 (**)(s32, s32, s32, s32))D_0010805C)(2, 64, a0, 0);
+            SePlay(21, (a0 + 128));
+            func_0011A370(a0);
+            CameraStart(2, 64, a0, 0);
             M(s32, a0, 0x54)++;
         case 1:
             func_01960EE8(a0);
@@ -58,27 +48,27 @@ void func_01960F80(s32 a0) {
     case 1:
         switch (M(s32, a0, 0x54)) {
         case 0:
-            (*(s32 (**)(s32, s32))D_00108098)(((M(s32, a0, 0x250)) & 0xffff), (a0 + 128));
+            func_00131F40(((M(s32, a0, 0x250)) & 0xffff), (a0 + 128));
             if ((((M(s32, a0, 0x250)) & 0xffff) < 3)) {
-                M(s32, *(s32 *)D_0010835C, 0x4) = ((M(s32, *(s32 *)D_0010835C, 0x4)) + (M(s32, v4, 0xb8)));
+                M(s32, *(s32 *)btlRewardPtr, 0x4) = ((M(s32, *(s32 *)btlRewardPtr, 0x4)) + (M(s32, v4, 0xb8)));
             }
             M(s32, a0, 0x250) = 0;
-            *(s32 *)(*(s32 *)D_0010835C) = ((*(s32 *)(*(s32 *)D_0010835C)) + (M(s32, v4, 0xac)));
-            M(s32, *(s32 *)D_0010835C, 0x8) = ((M(s32, *(s32 *)D_0010835C, 0x8)) + (M(s32, v4, 0xb0)));
-            M(s32, *(s32 *)D_0010835C, 0xc) = ((M(s32, *(s32 *)D_0010835C, 0xc)) + (M(s32, v4, 0xb4)));
+            *(s32 *)(*(s32 *)btlRewardPtr) = ((*(s32 *)(*(s32 *)btlRewardPtr)) + (M(s32, v4, 0xac)));
+            M(s32, *(s32 *)btlRewardPtr, 0x8) = ((M(s32, *(s32 *)btlRewardPtr, 0x8)) + (M(s32, v4, 0xb0)));
+            M(s32, *(s32 *)btlRewardPtr, 0xc) = ((M(s32, *(s32 *)btlRewardPtr, 0xc)) + (M(s32, v4, 0xb4)));
             vC = 39;
-            *(Block52 *)v8 = *(Block52 *)((*(s32 (**)(s32, s32))D_00108234)(M(s32, ((*(s32 *)D_001082F8) + 0x950), 0x20), ((u8 *)&vC)));
+            *(Block52 *)v8 = *(Block52 *)(func_0010DB10(M(s32, ((*(s32 *)btlUnitsPtr) + 0x950), 0x20), ((u8 *)&vC)));
             M(s32, v8, 0x30) = 0;
-            (*(s32 (**)(s32, s32))D_001081C0)(M(s32, ((*(s32 *)D_001082F8) + 0x950), 0x20), 39);
-            M(Block12, v8, 52) = *(Block12 *)((*(s32 (**)(s32, s32))D_00108114)(4, 39));
-            M(f32, v8, 0x40) = (M(f32, v8, 0x34) - M(f32, ((*(s32 *)D_001082F8) + 0x950), 0x80));
-            M(f32, v8, 0x48) = (M(f32, v8, 0x3c) - M(f32, ((*(s32 *)D_001082F8) + 0x950), 0x88));
+            func_0010D790(M(s32, ((*(s32 *)btlUnitsPtr) + 0x950), 0x20), 39);
+            M(Block12, v8, 52) = *(Block12 *)(UnitPartPosition(4, 39));
+            M(f32, v8, 0x40) = (M(f32, v8, 0x34) - M(f32, ((*(s32 *)btlUnitsPtr) + 0x950), 0x80));
+            M(f32, v8, 0x48) = (M(f32, v8, 0x3c) - M(f32, ((*(s32 *)btlUnitsPtr) + 0x950), 0x88));
             M(s32, v8, 0x44) = 0;
-            (*(s32 (**)(s32))D_00100AA4)((v8 + 64));
+            njUnitVector((v8 + 64));
             M(f32, v8, 0x40) = (M(f32, v8, 0x40) * 2.0f);
             M(f32, v8, 0x48) = (M(f32, v8, 0x48) * 2.0f);
             M(f32, v8, 0x44) = 15.0f;
-            M(s32, v8, 0x18) = M(s32, ((*(s32 *)D_001082F8) + 0x950), 0xa8);
+            M(s32, v8, 0x18) = M(s32, ((*(s32 *)btlUnitsPtr) + 0x950), 0xa8);
             M(f32, v8, 0x4c) = 1.0f;
             M(s32, a0, 0x100) = func_01961828;
             M(s32, a0, 0x4c) = 0;
@@ -93,7 +83,7 @@ void func_01960F80(s32 a0) {
                 }
             }
             if (M(s32, a0, 0x4c) == 32) {
-                (*(s32 (**)(s32))D_00108058)(*(s32 *)a0);
+                func_0011A400(*(s32 *)a0);
             }
             M(f32, v8, 0x34) = (M(f32, v8, 0x34) + M(f32, v8, 0x40));
             M(f32, v8, 0x38) = (M(f32, v8, 0x38) + M(f32, v8, 0x44));
@@ -110,10 +100,10 @@ void func_01960F80(s32 a0) {
             break;
         case 2:
             if (M(s32, a0, 0x4c) >= 4) {
-                if (!((*(s32 *)(*(s32 *)D_00108310) <= 0) || (*(s32 *)(*(s32 *)D_0010833C) != 12))) {
-                    (*(s32 (**)(s32, s32, s32, s32))D_0010805C)(1, 128, 0, 0);
+                if (!((*(s32 *)(*(s32 *)D_00108310) <= 0) || (*(s32 *)(*(s32 *)btlActingUnitPtr) != 12))) {
+                    CameraStart(1, 128, 0, 0);
                 }
-                (*(s32 (**)(s32, s32))D_00108050)(a0, 1);
+                func_0011A2C8(a0, 1);
                 func_01960F30(a0);
                 return;
             }
@@ -122,15 +112,15 @@ void func_01960F80(s32 a0) {
         break;
     case 2:
         if (M(s32, a0, 0x4c) >= 32) {
-            (*(s32 (**)(s32, s32))D_00108098)(((M(s32, a0, 0x250)) & 0xffff), (a0 + 128));
+            func_00131F40(((M(s32, a0, 0x250)) & 0xffff), (a0 + 128));
             if ((((M(s32, a0, 0x250)) & 0xffff) < 3)) {
-                M(s32, *(s32 *)D_0010835C, 0x4) = ((M(s32, *(s32 *)D_0010835C, 0x4)) + (M(s32, v4, 0xb8)));
+                M(s32, *(s32 *)btlRewardPtr, 0x4) = ((M(s32, *(s32 *)btlRewardPtr, 0x4)) + (M(s32, v4, 0xb8)));
             }
             M(s32, a0, 0x250) = 0;
-            *(s32 *)(*(s32 *)D_0010835C) = ((*(s32 *)(*(s32 *)D_0010835C)) + (M(s32, v4, 0xac)));
-            M(s32, *(s32 *)D_0010835C, 0x8) = ((M(s32, *(s32 *)D_0010835C, 0x8)) + (M(s32, v4, 0xb0)));
-            M(s32, *(s32 *)D_0010835C, 0xc) = ((M(s32, *(s32 *)D_0010835C, 0xc)) + (M(s32, v4, 0xb4)));
-            (*(s32 (**)(s32, s32))D_00108050)(a0, 1);
+            *(s32 *)(*(s32 *)btlRewardPtr) = ((*(s32 *)(*(s32 *)btlRewardPtr)) + (M(s32, v4, 0xac)));
+            M(s32, *(s32 *)btlRewardPtr, 0x8) = ((M(s32, *(s32 *)btlRewardPtr, 0x8)) + (M(s32, v4, 0xb0)));
+            M(s32, *(s32 *)btlRewardPtr, 0xc) = ((M(s32, *(s32 *)btlRewardPtr, 0xc)) + (M(s32, v4, 0xb4)));
+            func_0011A2C8(a0, 1);
         }
         break;
     }

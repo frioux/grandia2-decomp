@@ -2,6 +2,7 @@
 /* Parked: matches in isolation; its jump table would pad .rodata 4 bytes past
  * the end of COPYLOGO.BIN. */
 #include "common.h"
+#include "slots.h"
 
 typedef struct {
     u8 pad0[0x10];
@@ -23,7 +24,7 @@ s32 func_001083E0(void) {
     s32 fade;
     s32 result;
 
-    D_0010AE00 = (*(Pad * (**)(s32))0x103E24)(0);
+    D_0010AE00 = padGetPeripheral(0);
     D_00108939 = fade = func_00108670();
     if ((D_0010AE00->pressed & 8) && D_0010AC98 >= 0xF0) {
         D_0010AE04 = 0;

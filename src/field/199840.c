@@ -1,9 +1,10 @@
 #include "common.h"
+#include "ninja.h"
 #include "field_obj.h"
 
 /* The same from three values. */
-void ObjSetRotationXYZ(FieldObj *out, f32 x, f32 y, f32 z) {
-    out->ang[0] = (s32)(x * 65536.0 / 360.0);
-    out->ang[1] = (s32)(y * 65536.0 / 360.0);
-    out->ang[2] = (s32)(z * 65536.0 / 360.0);
+void ObjSetRotationXYZ(NJS_OBJECT *o, f32 x, f32 y, f32 z) {
+    o->ang[0] = x * 65536.0 / 360.0;
+    o->ang[1] = y * 65536.0 / 360.0;
+    o->ang[2] = z * 65536.0 / 360.0;
 }

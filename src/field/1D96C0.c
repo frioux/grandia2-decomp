@@ -2,48 +2,61 @@
 
 extern s32 SndAlloc(s32);
 extern void SndPlay(s32, s32);
-extern void func_00192308(s32, s32);
+extern void EvtScnrFlagSet(s32, s32);
 
-s32 func_001D96C0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-    SndPlay(SndAlloc(arg3), arg3);
+typedef struct {
+    u8 pad0[8];
+    s16 id;
+} CmdData;
+
+typedef struct {
+    u8 pad0[8];
+    u16 flags;
+    u8 padA[0x42];
+    CmdData *data;
+} CmdTask;
+
+/* A command handler; the last two arguments are the command's. */
+s32 ChrTenantOpPlaySe(s32 arg0, s32 arg1, s32 arg2, s32 sound) {
+    SndPlay(SndAlloc(sound), sound);
     return 0;
 }
 
-s16 func_001D96F8(s32 arg0, void *arg1) {
-    s16 var_v0;
-    u16 temp_a0;
-    void *temp_v1;
-    temp_v1 = *((void **) (((u8 *) arg1) + 0x4C));
-    *((u16 *) (((u8 *) arg1) + 8)) = (u16) ((*((u16 *) (((u8 *) arg1) + 8))) & 0xFFFC);
-    var_v0 = *((s16 *) (((u8 *) temp_v1) + 8));
-    temp_a0 = (u16) (*((s16 *) (((u8 *) temp_v1) + 8)));
-    if (var_v0 != 0) {
-        if (var_v0 < 0x3E9) {
-            func_00192308((temp_a0 + 0xF80) & 0xFFFF, 1);
+s16 ChrTenantOpHide(s32 arg0, CmdTask *task) {
+    CmdData *data = task->data;
+    s16 id;
+    u16 flag;
+
+    task->flags &= ~3;
+    id = data->id;
+    flag = data->id;
+    if (id != 0) {
+        if (id <= 1000) {
+            EvtScnrFlagSet((u16)(flag + 0xF80), 1);
         } else {
-            func_00192308((temp_a0 + 0x618) & 0xFFFF, 1);
+            EvtScnrFlagSet((u16)(flag + 0x618), 1);
         }
-        var_v0 = 0;
+        id = 0;
     }
-    return var_v0;
+    return id;
 }
 
-s32 func_001D9758(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-    if (arg2 != 0) {
-        func_00192308(arg2 & 0xFFFF, 1);
+s32 ChrTenantOpSetFlags(s32 arg0, s32 arg1, s32 first, s32 second) {
+    if (first != 0) {
+        EvtScnrFlagSet(first & 0xFFFF, 1);
     }
-    if (arg3 != 0) {
-        func_00192308(arg3 & 0xFFFF, 1);
+    if (second != 0) {
+        EvtScnrFlagSet(second & 0xFFFF, 1);
     }
     return 0;
 }
 
-s32 func_001D97A0(s32 arg0, void *arg1) {
-    *((u16 *) (((u8 *) arg1) + 8)) = (u16) ((*((u16 *) (((u8 *) arg1) + 8))) & 0xFFFB);
+s32 ChrTenantOpGroundOff(s32 arg0, CmdTask *task) {
+    task->flags &= ~4;
     return 0;
 }
 
-s32 func_001D97B8(s32 arg0, void *arg1) {
-    *((u16 *) (((u8 *) arg1) + 8)) = (u16) ((*((u16 *) (((u8 *) arg1) + 8))) | 4);
+s32 ChrTenantOpGroundOn(s32 arg0, CmdTask *task) {
+    task->flags |= 4;
     return 0;
 }

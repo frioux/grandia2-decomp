@@ -1,9 +1,9 @@
 #include "common.h"
 
-f32 func_00214760(f32 *a, f32 *b); /* dot product */
-f32 func_00214870(f32 x);  /* 1 / sqrt */
+f32 VuVecDot(f32 *a, f32 *b); /* dot product */
+f32 InvSqrt(f32 x);  /* 1 / sqrt */
 
-void func_00191618(void *arg0) {
+void VecRotateQuarterDir(void *arg0) {
     f32 temp_f0;
 
     temp_f0 = -*(f32 *)((u8 *)(arg0) + 8);
@@ -14,7 +14,7 @@ void func_00191618(void *arg0) {
 void VecNormalizeDir(f32 *v) {
     f32 s;
 
-    s = func_00214870(func_00214760(v, v));
+    s = InvSqrt(VuVecDot(v, v));
     v[0] *= s;
     v[1] *= s;
     v[2] *= s;

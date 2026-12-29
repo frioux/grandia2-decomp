@@ -1,7 +1,8 @@
 #include "common.h"
+#include "field_light.h"
 
-void func_001FAC68(void *arg0, f32 fparg0, f32 fparg1, f32 fparg2) {
-    *((f32 *) (((u8 *) arg0) + 0x10)) = fparg0;
-    *((f32 *) (((u8 *) arg0) + 0x14)) = fparg1;
-    *((f32 *) (((u8 *) arg0) + 0x18)) = fparg2;
+void LightSetDirectionXYZState(FieldLight *light, f32 x, f32 y, f32 z) {
+    light->unk10[0] = x;
+    light->unk10[1] = y;
+    light->unk10[2] = z;
 }

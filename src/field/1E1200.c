@@ -1,4 +1,5 @@
 #include "common.h"
+#include "slots.h"
 
 typedef struct Vec4 {
     f32 x;
@@ -28,17 +29,17 @@ typedef struct Area {
     f32 radius;
 } Area;
 
-#define SQRT(x) (*(f32 (**)(f32))0x101994)(x)
+#define SQRT(x) sqrtf(x)
 
-void func_00214658(Vec4 *);
-void func_00214698(s32 *);
-void func_002148A8(Vec4 *, Vec4 *);
-s32 func_001E1420(f32 *, f32, Area *);
-s32 func_001E16B8(f32 *, f32, Area *);
-s32 func_001E1940(f32 *, f32, Area *);
+void MtxTranslateVec(Vec4 *);
+void MtxRotateVec(s32 *);
+void MtxTransformFull(Vec4 *, Vec4 *);
+s32 EvtAreaHitBox(f32 *, f32, Area *);
+s32 EvtAreaHitCapsule(f32 *, f32, Area *);
+s32 EvtAreaHitCylinder(f32 *, f32, Area *);
 
 /* Says whether a sphere touches an area: first roughly, then by its shape. */
-s32 func_001E1200(f32 *pos, Area *a, f32 r) {
+s32 EvtAreaHitTest(f32 *pos, Area *a, f32 r) {
     Vec4 at, ofs;
     f32 *p;
     f32 x, y, z, dx, dy, dz, d, radius;
@@ -62,12 +63,12 @@ s32 func_001E1200(f32 *pos, Area *a, f32 r) {
         ofs.y = a->ofs[1];
         ofs.z = a->ofs[2];
         ofs.w = 1.0f;
-        (*(s32 (**)(void))0x10087C)();
-        (*(void (**)(s32))0x100A98)(0);
-        func_00214658(&at);
-        func_00214698((s32 *)p);
-        func_002148A8(&ofs, &ofs);
-        (*(void (**)(void))0x10080C)();
+        njPushMatrixEx();
+        njUnitMatrix(0);
+        MtxTranslateVec(&at);
+        MtxRotateVec((s32 *)p);
+        MtxTransformFull(&ofs, &ofs);
+        njPopMatrixEx();
         x = ofs.x;
         y = ofs.y;
         z = ofs.z;
@@ -94,11 +95,11 @@ s32 func_001E1200(f32 *pos, Area *a, f32 r) {
     if (d < r + radius) {
         switch (a->shape) {
         case 0:
-            return func_001E1420(pos, r, a);
+            return EvtAreaHitBox(pos, r, a);
         case 1:
-            return func_001E16B8(pos, r, a);
+            return EvtAreaHitCapsule(pos, r, a);
         case 2:
-            return func_001E1940(pos, r, a);
+            return EvtAreaHitCylinder(pos, r, a);
         case 3:
             return 1;
         }

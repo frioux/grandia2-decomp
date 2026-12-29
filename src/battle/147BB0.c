@@ -21,8 +21,8 @@ typedef struct {
     f32 gauge;
     u8 padCC[0x254 - 0xCC];
 } BattleUnit;
-extern BattleUnit D_00161B18[];
-extern u32 D_00164EC8;
+extern BattleUnit btlUnits[];
+extern u32 btlUnitMask;
 
 typedef struct {
     f32 x;
@@ -73,8 +73,8 @@ struct CameraShot {
     s32 view;
     s32 view_unit;
 };
-extern CameraShot D_001656E8;
-extern BattleCamera D_16D768;
+extern CameraShot btlCameraShot;
+extern BattleCamera btlCamera;
 extern Vec3f *UnitPartPosition(s32, s32);
 extern void CameraStart(s32, s32, s32, s32);
 
@@ -90,9 +90,9 @@ void func_00147BB0(BattleCamera *camera, CameraShot *shot) {
         at = UnitPartPosition(4, 1);
         camera->x = at->x;
         camera->pitch = 0x3E00;
-        camera->y = at->y + D_00161B18[4].height * 0.2f;
+        camera->y = at->y + btlUnits[4].height * 0.2f;
         camera->z = at->z;
-        facing = D_00161B18[4].facing;
+        facing = btlUnits[4].facing;
         if (((facing + 0x8000) & 0xFFFF) > 0x8000) {
             low = facing;
             camera->yaw = (low + 0x7800) & 0xFFFF;

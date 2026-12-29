@@ -2,11 +2,11 @@
 #include "common.h"
 
 extern u8 D_00187C50[];
-extern s32 D_00187B50;
-extern u8 D_00187B54;
+extern s32 gCardMessageRows;
+extern u8 gCardPortShown;
 extern void func_0017EB20(u8 *p, void *b, s32 c, s32 d);
 
-void func_0017A5E0(u8 *text) {
+void CardDrawMessage(u8 *text) {
     u8 line[0x40];
     u8 *out = line;
     s32 row = 1;
@@ -22,7 +22,7 @@ void func_0017A5E0(u8 *text) {
             y = row++ + 4;
         } else if ((s8)*text == '%' && (s8)text[1] == 'd') {
             text += 2;
-            *out = D_00187B54 + '1';
+            *out = gCardPortShown + '1';
             out++;
         } else {
             *out = *text;
@@ -32,5 +32,5 @@ void func_0017A5E0(u8 *text) {
     }
     *out = 0;
     func_0017EB20(line, D_00187C50, y, 0x200);
-    D_00187B50 = row;
+    gCardMessageRows = row;
 }

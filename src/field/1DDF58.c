@@ -1,4 +1,5 @@
 #include "common.h"
+#include "slots.h"
 
 typedef struct Tri {
     s32 kind;
@@ -17,19 +18,19 @@ typedef struct Tris {
     Tri tris[1];
 } Tris;
 
-extern Tris *D_00238EE8;
-extern s32 D_00239E88;
+extern Tris *gMapPolyList;
+extern s32 mapPolyHitFlags;
 
-s32 func_001DE7B8(f32 *, f32 *, f32, Tri *);
-s32 func_001DEC60(f32 *, f32 *, f32, Tri *);
-f32 func_001DEEE0(f32 *, Tri *);
-f32 func_001DF030(f32 *, Tri *);
+s32 MapPolyHitTest(f32 *, f32 *, f32, Tri *);
+s32 MapPolyWallSlide(f32 *, f32 *, f32, Tri *);
+f32 MapPolyHeightAt(f32 *, Tri *);
+f32 MapPolyNearestVertexHeight(f32 *, Tri *);
 
-#define SQRT(x) (*(f32 (**)(f32))0x101994)(x)
+#define SQRT(x) sqrtf(x)
 
 /* Changes the move of something at pos for the triangles around it, and
  * returns the kind of the ground it ends on. */
-s32 func_001DDF58(f32 *vel, f32 *pos, f32 dy) {
+s32 MapPolyResolve(f32 *vel, f32 *pos, f32 dy) {
     f32 t[4];
     s32 found2;
     Tri *items;
@@ -48,7 +49,7 @@ s32 func_001DDF58(f32 *vel, f32 *pos, f32 dy) {
     f32 top;
     f32 vy;
 
-    n = D_00238EE8->count;
+    n = gMapPolyList->count;
     t[0] = pos[0];
     t[1] = pos[1];
     t[2] = pos[2];
@@ -60,7 +61,7 @@ s32 func_001DDF58(f32 *vel, f32 *pos, f32 dy) {
     t[0] = pos[0] + vel[0];
     t[1] = y0 + vel[1];
     t[2] = pos[2] + vel[2];
-    items = D_00238EE8->tris;
+    items = gMapPolyList->tris;
     for (i = 0; i < n; i++) {
         it = &items[i];
         if (__builtin_fabsf(it->ny) >= 0.6427876f) {
@@ -86,8 +87,8 @@ s32 func_001DDF58(f32 *vel, f32 *pos, f32 dy) {
     pos[1] += dy;
     for (i = 0; i < n; i++) {
         it = &items[i];
-        if (it->kind == 2 && func_001DE7B8(pos, vel, dy, it) && func_001DEC60(pos, vel, dy, it)) {
-            D_00239E88 |= 2;
+        if (it->kind == 2 && MapPolyHitTest(pos, vel, dy, it) && MapPolyWallSlide(pos, vel, dy, it)) {
+            mapPolyHitFlags |= 2;
         }
     }
     found1 = 0;
@@ -105,10 +106,10 @@ s32 func_001DDF58(f32 *vel, f32 *pos, f32 dy) {
         if (it->kind == 2) {
             continue;
         }
-        if (!func_001DE7B8(pos, vel, 1.0f, it)) {
+        if (!MapPolyHitTest(pos, vel, 1.0f, it)) {
             continue;
         }
-        h = func_001DEEE0(t, it);
+        h = MapPolyHeightAt(t, it);
         dh = h - py;
         if (__builtin_fabsf(dh) < 0.01f && !found1) {
             best = h;
@@ -124,7 +125,7 @@ s32 func_001DDF58(f32 *vel, f32 *pos, f32 dy) {
                     found1 = 1;
                     ground1 = it->ground;
                     continue;
-                } else if (func_001DF030(t, it) - py <= lim) {
+                } else if (MapPolyNearestVertexHeight(t, it) - py <= lim) {
                     best = h;
                     found1 = 1;
                     ground1 = it->ground;
@@ -140,12 +141,12 @@ s32 func_001DDF58(f32 *vel, f32 *pos, f32 dy) {
     }
     if (found1) {
         vel[1] = best - py;
-        D_00239E88 |= 1;
+        mapPolyHitFlags |= 1;
         return ground1;
     }
     if (found2) {
         vel[1] = top - py;
-        D_00239E88 |= 1;
+        mapPolyHitFlags |= 1;
         return ground2;
     }
     return 0;

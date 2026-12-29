@@ -18,7 +18,7 @@ extern char D_00244940[];
 extern char D_00244950[];
 
 /* The text for a result code. */
-char *func_00204628(s32 code) {
+char *McErrorString(s32 code) {
     switch (code) {
     case 0:
         return D_00244860;

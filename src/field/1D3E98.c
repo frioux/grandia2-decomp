@@ -1,4 +1,5 @@
 #include "common.h"
+#include "slots.h"
 
 typedef struct {
     u8 active;
@@ -30,15 +31,15 @@ typedef struct {
     Obj1D3E98 *objs;
 } List1D3E98;
 
-extern List1D3E98 *D_00246D88;
+extern List1D3E98 *chrTenants;
 extern u8 D_0023980C;
 extern u8 D_0023AF11;
-extern s32 func_00207658(s32 a, s32 b);
+extern s32 ScriptFlagsGet(s32 a, s32 b);
 extern void func_00217190(s32 model);
 extern void func_0021BA88(s32 model, u32 flag, f32 alpha);
 
 /* draw the objects' models, blinking every other frame */
-void func_001D3E98(void) {
+void ChrTenantDrawPass(void) {
     s32 frame;
     s32 i;
     s32 n;
@@ -48,9 +49,9 @@ void func_001D3E98(void) {
     if (!(D_0023980C & 2)) {
         return;
     }
-    frame = func_00207658(0x18, 0xC0) >> 6;
-    n = D_00246D88->count;
-    objs = D_00246D88->objs;
+    frame = ScriptFlagsGet(0x18, 0xC0) >> 6;
+    n = chrTenants->count;
+    objs = chrTenants->objs;
     for (i = 0; i < n; i++) {
         Obj1D3E98 *o = &objs[i];
 
@@ -69,9 +70,9 @@ void func_001D3E98(void) {
             }
             func_00217190(o->model);
             if (o->flags & 8) {
-                (*(void (**)(s32))0x100594)(0x2400);
+                njControl3D(0x2400);
                 func_0021BA88(o->model, o->mode < 1U, o->alpha);
-                (*(void (**)(s32))0x100594)(0);
+                njControl3D(0);
             }
         } else if (o->slots != 0) {
             for (j = 0; j < 4; j++) {
@@ -81,9 +82,9 @@ void func_001D3E98(void) {
                     if (model != 0) {
                         func_00217190(model);
                         if (o->flags & 8) {
-                            (*(void (**)(s32))0x100594)(0x2400);
+                            njControl3D(0x2400);
                             func_0021BA88(model, o->mode < 1U, o->alpha);
-                            (*(void (**)(s32))0x100594)(0);
+                            njControl3D(0);
                         }
                     }
                 }

@@ -232,7 +232,7 @@ taken by surprise).
 | 0 | fades the sound, opens the battle program's file (0x1FB120), counts the battle in the save data (word at +0x10), frees field blocks, takes a 2 MB buffer |
 | 1 | runs the transition effect (`FieldBattleTransitionTick`, until it returns 1) while `FieldBattleLoadTick` reads `BATTLE.BIN` and a data file in the background |
 | 2 | waits for that reading to finish (`D_0023944C` 3) and 30 frames |
-| 3 | runs the battle: calls 0x108000 with 1 and the parameter block (`FieldBattleRun`). The call returns when the battle is over. Then reloads the area's sound bank (`func_0019CB00`). A result (+0x1E0 of the block) of 1 or 2 ends the field: `gFieldExit` 1, next program 3, the title. Otherwise places the camera and fades in |
+| 3 | runs the battle: calls 0x108000 with 1 and the parameter block (`FieldBattleRun`). The call returns when the battle is over. Then reloads the area's sound bank (`SndLoadGroupBank`). A result (+0x1E0 of the block) of 1 or 2 ends the field: `gFieldExit` 1, next program 3, the title. Otherwise places the camera and fades in |
 | 4 | writes each monster group's survivors back to the encounter record; when none are left, sets the group's game flag and counts the win (word at +0x14) |
 | 5 to 8 | wait for the field's own data to be read back, then state 2 |
 

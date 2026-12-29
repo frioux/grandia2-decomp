@@ -1,49 +1,40 @@
 #include "common.h"
+#include "field_pad.h"
 
-typedef struct  {
-    u8 pad0[8];
-    u32 flags;
-    u8 padC[0xC];
-    u16 buttons;
-    u16 pressed;
-    s16 unk1C;
-    s16 turn;
-} S221EC8Pad;
 typedef struct  {
     s32 active;
     f32 level;
 } S221DB0;
-extern S221EC8Pad *gFieldPad;
-extern s32 D_0023B258;
+extern s32 gScreenIdleFrames;
 extern u16 D_00236CEA;
-extern s32 func_002074E8(void);
-extern S221DB0 *func_00221DB0(void);
+extern s32 MsgBlocksPlay(void);
+extern S221DB0 *ScreenDimGet(void);
 
-void func_00221EC8(void) {
+void ScreenSaverUpdate(void) {
     S221DB0 *e;
-    int new_var;
-    D_0023B258++;
-    new_var = gFieldPad->flags;
+    int new_var; /* matching quirk */
+    gScreenIdleFrames++;
+    new_var = gFieldPad->held;
     new_var = gFieldPad->turn | new_var;
-    if ((new_var | (gFieldPad->buttons | gFieldPad->pressed)) | gFieldPad->unk1C) {
+    if ((new_var | (gFieldPad->buttons | gFieldPad->buttonsPressed)) | gFieldPad->unk1C) {
         if (gFieldPad->turn) {
-            D_0023B258 = 0;
+            gScreenIdleFrames = 0;
         } else {
-            D_0023B258 = 0;
+            gScreenIdleFrames = 0;
         }
     }
-    if ((func_002074E8() != 0) && (!(D_00236CEA & 8))) {
-        D_0023B258 = 0;
+    if ((MsgBlocksPlay() != 0) && (!(D_00236CEA & 8))) {
+        gScreenIdleFrames = 0;
     }
-    if (D_0023B258 >= 9000) {
-        e = func_00221DB0();
+    if (gScreenIdleFrames >= 9000) {
+        e = ScreenDimGet();
         e->active = 1;
         e->level += 0.01f;
         if (0.7f <= e->level) {
             e->level = 0.7f;
         }
     } else {
-        e = func_00221DB0();
+        e = ScreenDimGet();
         if (e->active == 1) {
             if (e->level == 0.0f) {
                 e->active = 0;

@@ -12,6 +12,6 @@ void njCalcScreen(void) {
     scePrintf(D_003FBDF0);
 }
 
-s32 func_00256D48(void) {
+s32 njCalcTexture(void) {
     return 0x500000;
 }

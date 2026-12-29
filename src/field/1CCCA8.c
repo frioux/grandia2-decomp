@@ -1,4 +1,5 @@
 #include "common.h"
+#include "slots.h"
 
 typedef struct {
     u8 pad0[8];
@@ -24,7 +25,7 @@ extern s32 SndAlloc(s32 sound);
 extern void SndPlayAt(s32 handle, s32 sound, f32 *pos);
 
 /* the sound of a footstep */
-void func_001CCCA8(Obj1CCCA8 *o) {
+void PartyMemberStepSound(Obj1CCCA8 *o) {
     s32 limit;
     s8 step;
     f32 speed;
@@ -79,15 +80,15 @@ typedef struct {
     Model1CCDA0 *model;
 } Obj1CCDA0;
 
-extern s32 func_001CEC80(f32 x, f32 z);
+extern s32 FldDirXZToAngle(f32 x, f32 z);
 
-void func_001CCDA0(Obj1CCDA0 *o) {
+void PartyMemberFaceVelocity(Obj1CCDA0 *o) {
     if (o->flags & 0x80) {
         f32 x = o->unk14;
         f32 z = o->unk1C;
 
-        if ((*(f32 (**)(f32))0x101994)(x * x + z * z) > 0.5f) {
-            s32 a = func_001CEC80(x, z);
+        if (sqrtf(x * x + z * z) > 0.5f) {
+            s32 a = FldDirXZToAngle(x, z);
             Model1CCDA0 *m;
             s32 v;
             s32 turned;
@@ -132,17 +133,17 @@ typedef struct {
     s32 extra;
 } Obj1CCE50;
 extern s32 D_00239E84;
-extern u8 D_00239E88;
-extern void func_00213B48(void);
-extern void func_001CE748(Obj1CCE50 *o, s32 extra);
+extern u8 mapPolyHitFlags;
+extern void CamTiltModeSet(void);
+extern void FldObjMoveCmdUpdate(Obj1CCE50 *o, s32 extra);
 extern Floor1CCE50 *func_001DE748(f32 *pos, f32 *vel, f32 radius);
-extern void func_001D1020(Obj1CCE50 *o);
-extern void func_001CCBE0(Obj1CCE50 *o, f32 speed);
-extern void func_001CB900(Model1CCE50 *model);
+extern void AreaTriggerUpdate(Obj1CCE50 *o);
+extern void PartyMemberSelectMotion(Obj1CCE50 *o, f32 speed);
+extern void ObjMotionHoldEndPartyModel(Model1CCE50 *model);
 
 /* one frame of a figure the player walks: the floor's push, gravity, collision and the move.
    The empty loops stand for checks compiled out of the game; the code differs without them. */
-void func_001CCE50(Obj1CCE50 *o) {
+void PartyLeaderPhysics(Obj1CCE50 *o) {
     f32 len;
     f32 x;
     f32 y;
@@ -154,10 +155,10 @@ void func_001CCE50(Obj1CCE50 *o) {
     model = o->model;
     speed = o->speed;
     if (speed > 11.99f) {
-        func_00213B48();
+        CamTiltModeSet();
     }
     if (o->extra != 0) {
-        func_001CE748(o, o->extra);
+        FldObjMoveCmdUpdate(o, o->extra);
     }
     floor = o->floor;
     do {
@@ -186,7 +187,7 @@ void func_001CCE50(Obj1CCE50 *o) {
     x = o->velX;
     y = o->velY;
     z = o->velZ;
-    len = (*((f32(**)(f32))0x101994))(((x * x) + (y * y)) + (z * z));
+    len = sqrtf(((x * x) + (y * y)) + (z * z));
     do {
     } while (0);
     o->unk5 = 0;
@@ -199,14 +200,14 @@ void func_001CCE50(Obj1CCE50 *o) {
         if (touch != 0) {
             D_00239E84 = touch;
             o->floor = func_001DE748(pos, &o->velX, 40.0f);
-            o->unk5 = D_00239E88;
+            o->unk5 = mapPolyHitFlags;
         }
     }
-    func_001D1020(o);
+    AreaTriggerUpdate(o);
     x = o->velX;
     y = o->velY;
     z = o->velZ;
-    len = (*((f32(**)(f32))0x101994))(((x * x) + (y * y)) + (z * z));
+    len = sqrtf(((x * x) + (y * y)) + (z * z));
     if (0.1f <= len) {
         o->speed = len;
         o->model->pos[0] += o->velX;
@@ -222,11 +223,11 @@ void func_001CCE50(Obj1CCE50 *o) {
     if (o->heading & 0x8000) {
         o->heading -= 0x10000;
     }
-    len = (*((f32(**)(f32))0x101994))((x * x) + (z * z));
-    func_001CCBE0(o, len);
-    func_001CCCA8((Obj1CCCA8 *)o);
-    func_001CCDA0((Obj1CCDA0 *)o);
-    func_001CB900(o->model);
+    len = sqrtf((x * x) + (z * z));
+    PartyMemberSelectMotion(o, len);
+    PartyMemberStepSound((Obj1CCCA8 *)o);
+    PartyMemberFaceVelocity((Obj1CCDA0 *)o);
+    ObjMotionHoldEndPartyModel(o->model);
     if ((o->floor != 0) && (o->extra == 0)) {
         if (len > 0.5f) {
             o->velX *= 0.5f;

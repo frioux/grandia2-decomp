@@ -1,11 +1,8 @@
 #include "common.h"
+#include "btl_slots.h"
 
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
-extern u8 D_00108050[];
-extern u8 D_00108080[];
-extern u8 D_001080A8[];
-extern u8 D_00108190[];
 
 void func_010052C0(s32 a0) {
     s32 v4;
@@ -31,28 +28,28 @@ void func_010052C0(s32 a0) {
             M(s32, a0, 0x34) = 0;
             M(s32, a0, 0x54)++;
         case 1:
-            (*(s32 (**)(s32, s32, f32, s32))D_001080A8)(a0, ((M(s32, a0, 0xa8)) + 0x8000), M(f32, a0, 0x108), 1);
+            func_0012A5B0(a0, ((M(s32, a0, 0xa8)) + 0x8000), M(f32, a0, 0x108), 1);
             M(f32, a0, 0x84) = (M(f32, a0, 0x84) + M(f32, a0, 0x10c));
             M(f32, a0, 0x10c) = (M(f32, a0, 0x10c) - 2.0f);
             if (M(f32, a0, 0x84) < 0.0f) {
                 M(f32, a0, 0x108) = (M(f32, a0, 0x108) * 0.75f);
                 M(s32, a0, 0x84) = 0;
                 M(s32, a0, 0x60) = ((M(s32, a0, 0x60)) & 0xfffffffd);
-                (*(s32 (**)(s32, f32, f32, s32))D_00108080)(128, M(f32, a0, 0x80), M(f32, a0, 0x88), 0);
+                PtclBtlDustSpawn(128, M(f32, a0, 0x80), M(f32, a0, 0x88), 0);
                 M(s32, a0, 0x54)++;
             }
             break;
         case 2:
-            (*(s32 (**)(s32, s32, f32, s32))D_001080A8)(a0, ((M(s32, a0, 0xa8)) + 0x8000), M(f32, a0, 0x108), 3);
+            func_0012A5B0(a0, ((M(s32, a0, 0xa8)) + 0x8000), M(f32, a0, 0x108), 3);
             M(f32, a0, 0x108) = (M(f32, a0, 0x108) - 1.0f);
             if (M(f32, a0, 0x108) <= 0.0f) {
-                (*(s32 (**)(s32, s32))D_00108050)(a0, 64);
+                func_0011A2C8(a0, 64);
             }
             break;
         }
         break;
     }
-    if ((*(s32 (**)(s32, s32, s32))D_00108190)(a0, 2, 0)) {
+    if (KeyListFind(a0, 2, 0)) {
         M(s32, a0, 0x3c) = 0;
     }
 }

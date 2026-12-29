@@ -1,5 +1,6 @@
 #include "common.h"
+#include "slots.h"
 
 void func_0010DEB8(void) {
-    (*(void (**)(void))0x100648)();
+    (*(void (**)(void))njDrawTriangle2DSlot)();
 }

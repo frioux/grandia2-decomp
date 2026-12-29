@@ -36,10 +36,10 @@ typedef struct  {
     Record *record;
     u8 unk124[0x130];
 } Actor;
-extern Actor D_00161B18[];
+extern Actor btlUnits[];
 extern f32 D_00166088[];
 extern s32 D_001660B8[];
-extern s32 D_00165648;
+extern s32 btlActingUnit;
 extern void func_0011E278(Actor *, s32, s32);
 extern void func_0011E418(Actor *);
 extern void ShakeOffset(Actor *, f32, f32, f32);
@@ -64,9 +64,9 @@ void func_00152B18(Actor *actor) {
         switch (actor->step) {
             case 0:
                 if (D_001660B8[actor->index] > 0) {
-                if (((D_00166088[actor->index] > 0.0f) && (D_00166088[actor->index] >= (((s32 (*)(void)) (*((s32 *) 0x101970)))() * 0.000030517578f))) && (D_00165648 == 0xC)) {
+                if (((D_00166088[actor->index] > 0.0f) && (D_00166088[actor->index] >= (((s32 (*)(void)) (*((s32 *) 0x101970)))() * 0.000030517578f))) && (btlActingUnit == 0xC)) {
                     s32 mark = D_001660B8[actor->index];
-                    func_0011E278(&D_00161B18[mark >> 16], (s32) ((mark & 0xFFFF) * 0.1f), 1);
+                    func_0011E278(&btlUnits[mark >> 16], (s32) ((mark & 0xFFFF) * 0.1f), 1);
                 }
                 D_001660B8[actor->index] = 0;
             }

@@ -1,10 +1,8 @@
 #include "common.h"
+#include "btl_slots.h"
 
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
-extern u8 D_00108140[];
-extern u8 D_00108214[];
-extern u8 D_00108218[];
 extern u8 D_01046040[];
 
 void func_0103BB20(s32 a0, s32 a1, s32 a2, s32 a3) {
@@ -19,33 +17,33 @@ void func_0103BB20(s32 a0, s32 a1, s32 a2, s32 a3) {
     } else if (a1 == 183) {
         M(s32, v10, 0x54)++;
     } else if (a1 == 250) {
-        (*(s32 (**)(s32, f32, f32, f32, f32, s32))D_00108214)(160, 0.0f, 5.0f, 0.0f, 5.0f, 1);
-        (*(s32 (**)(f32, f32))D_00108218)(-13.333313f, -1e+01f);
+        func_00126978(160, 0.0f, 5.0f, 0.0f, 5.0f, 1);
+        func_001269F8(-13.333313f, -1e+01f);
     }
     switch (a1) {
     case 2:
-        (*(s32 (**)(s32, s32))D_00108140)(0x233, 0);
+        SePlayHeld(0x233, 0);
         break;
     case 38:
-        (*(s32 (**)(s32, s32))D_00108140)(0x934, 0);
+        SePlayHeld(0x934, 0);
         break;
     case 76:
-        (*(s32 (**)(s32, s32))D_00108140)(0x935, 0);
+        SePlayHeld(0x935, 0);
         break;
     case 113:
-        (*(s32 (**)(s32, s32))D_00108140)(0x936, 0);
+        SePlayHeld(0x936, 0);
         break;
     case 151:
-        (*(s32 (**)(s32, s32))D_00108140)(0x937, 0);
+        SePlayHeld(0x937, 0);
         break;
     case 188:
-        (*(s32 (**)(s32, s32))D_00108140)(0x938, 0);
+        SePlayHeld(0x938, 0);
         break;
     case 226:
-        (*(s32 (**)(s32, s32))D_00108140)(0x939, 0);
+        SePlayHeld(0x939, 0);
         break;
     case 0x107:
-        (*(s32 (**)(s32, s32))D_00108140)(0x93a, 0);
+        SePlayHeld(0x93a, 0);
         break;
     }
 }

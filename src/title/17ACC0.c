@@ -15,9 +15,9 @@ extern u8 *D_0018C81C;
 extern u8 *D_0018C820;
 extern u8 *D_0018C824;
 extern u8 *D_0018C830;
-extern void func_0017A5E0(u8 *text);
+extern void CardDrawMessage(u8 *text);
 
-void func_0017ACC0(s32 kind) {
+void CardShowMessage(s32 kind) {
     Info info;
 
     info.unk0 = D_00187C50;
@@ -30,16 +30,16 @@ void func_0017ACC0(s32 kind) {
 
     switch (kind) {
     case 0:
-        func_0017A5E0(D_0018C81C);
+        CardDrawMessage(D_0018C81C);
         break;
     case 1:
-        func_0017A5E0(D_0018C820);
+        CardDrawMessage(D_0018C820);
         break;
     case 2:
-        func_0017A5E0(D_0018C824);
+        CardDrawMessage(D_0018C824);
         break;
     case 3:
-        func_0017A5E0(D_0018C830);
+        CardDrawMessage(D_0018C830);
         break;
     }
 }

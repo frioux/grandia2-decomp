@@ -1,4 +1,5 @@
 #include "common.h"
+#include "slots.h"
 
 typedef struct {
     u8 pad0[8];
@@ -48,13 +49,13 @@ typedef struct {
     Line1D4B08 *line;
 } Obj1D4B08;
 
-extern Point1D4B08 *func_001CF4E8(Trail1D4B08 *trail, s32 index);
-extern f32 func_001CF528(Trail1D4B08 *trail, s32 from, s32 to);
-extern s32 func_001CEC80(f32 x, f32 z);
-extern void func_001D39B0(Model1D4B08 *model);
+extern Point1D4B08 *ChrTrailGet(Trail1D4B08 *trail, s32 index);
+extern f32 ChrTrailSumDist(Trail1D4B08 *trail, s32 from, s32 to);
+extern s32 FldDirXZToAngle(f32 x, f32 z);
+extern void ObjMotionHoldEndTenantModel(Model1D4B08 *model);
 
 /* move the followers of a line along its trail */
-void func_001D4B08(Obj1D4B08 *o) {
+void ChrTenantUpdateChain(Obj1D4B08 *o) {
     Line1D4B08 *line = o->line;
     s32 held;
     s32 spring;
@@ -81,7 +82,7 @@ void func_001D4B08(Obj1D4B08 *o) {
         }
         m = link->model;
         if (!started) {
-            func_001CF4E8(trail, at);
+            ChrTrailGet(trail, at);
             started = 1;
             prevHalf = m->length * 0.5f;
             if (prevHalf > 200.0f) {
@@ -89,7 +90,7 @@ void func_001D4B08(Obj1D4B08 *o) {
             }
             continue;
         }
-        func_001CF4E8(trail, at + link->gap);
+        ChrTrailGet(trail, at + link->gap);
         half = m->length * 0.5f;
         if (half > 200.0f) {
             half = 200.0f;
@@ -105,9 +106,9 @@ void func_001D4B08(Obj1D4B08 *o) {
                 f32 want;
 
                 gap = link->gap;
-                d = func_001CF528(trail, at, at + gap);
+                d = ChrTrailSumDist(trail, at, at + gap);
                 want = prevHalf + half + 120.0f;
-                func_001CF528(trail, at + gap - 1, at + gap);
+                ChrTrailSumDist(trail, at + gap - 1, at + gap);
                 if (spring) {
                     if (d > want + 100.0f) {
                         speed = 1;
@@ -140,21 +141,21 @@ void func_001D4B08(Obj1D4B08 *o) {
         }
         at += gap;
         {
-            Point1D4B08 *p = func_001CF4E8(trail, at);
+            Point1D4B08 *p = ChrTrailGet(trail, at);
             f32 dx = p->x - m->x;
             f32 dz = p->z - m->z;
             f32 dy;
 
             dy = p->y - m->y;
             m->floor = p->floor;
-            if ((*(f32 (**)(f32))0x101994)(dx * dx + dz * dz) >= 1.0f) {
-                m->heading = (func_001CEC80(dx, dz) - 0x8000) & 0xFFFF;
+            if (sqrtf(dx * dx + dz * dz) >= 1.0f) {
+                m->heading = (FldDirXZToAngle(dx, dz) - 0x8000) & 0xFFFF;
                 m->flags &= 0xFEFF;
             }
             m->x += dx;
             m->y += dy;
             m->z += dz;
-            func_001D39B0(m);
+            ObjMotionHoldEndTenantModel(m);
         }
         prevHalf = half;
     }

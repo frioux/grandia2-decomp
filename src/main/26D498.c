@@ -1,6 +1,6 @@
 #include "common.h"
 
-void func_0026D498(u16 c, u8 *r, u8 *g, u8 *b, u8 *a, u8 format) {
+void pvrUnpackColor16(u16 c, u8 *r, u8 *g, u8 *b, u8 *a, u8 format) {
     switch (format) {
     case 0:
         *a = (c & 0x8000) >> 8;

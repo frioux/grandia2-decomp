@@ -1,7 +1,7 @@
 #include "common.h"
 #include "field_draw.h"
 
-extern MovingWindow *D_0023848C;
+extern MovingWindow *gMovingWindows;
 
 static inline void Finish(MovingWindow *moving) {
     while (moving->frames != 0) {
@@ -11,8 +11,8 @@ static inline void Finish(MovingWindow *moving) {
     }
 }
 
-void func_001C0000(s32 index, s32 side, s32 style) {
-    MovingWindow *moving = D_0023848C;
+void MenuWindowSlide(s32 index, s32 side, s32 style) {
+    MovingWindow *moving = gMovingWindows;
     moving += index;
 
     Finish(moving);

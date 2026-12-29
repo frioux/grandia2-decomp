@@ -1,5 +1,6 @@
 /* The result screen's item and level-up lists. */
 #include "common.h"
+#include "slots.h"
 
 typedef struct  {
     u8 name[0x50];
@@ -20,7 +21,7 @@ typedef struct  {
 } Screen147FB0;
 extern Screen147FB0 *D_001708FC;
 extern Item147FB0 *gItems;
-extern Results147FB0 D_00165680;
+extern Results147FB0 btlReward;
 extern u8 D_0016AB40[5][0x12];
 extern void TextRender(void *, s32, s32);
 
@@ -42,14 +43,14 @@ void func_00147FB0(void) {
         ((void (*)()) (*((s32 *) 0x100A20)))(line, header, i + 0x120, 0x40800000);
     }
     ((s32 (*)()) (*((s32 *) 0x10077C)))(&screen->cursor);
-    ((void (**)(void *)) 0x101798)[0](image);
+    memFree(image);
     ((s32 (*)(u8 **)) (*((s32 *) 0x100A14)))(&screen->cursor);
-    for (j = 0; (j < 8) && (D_00165680.drops[j].unk0 != 0); j++) {
+    for (j = 0; (j < 8) && (btlReward.drops[j].unk0 != 0); j++) {
         /* matching quirk */
         do {
         }
         while (0);
-        TextRender(&gItems[D_00165680.drops[j].item], j, 0x112);
+        TextRender(&gItems[btlReward.drops[j].item], j, 0x112);
     }
     for (j = 0; j < 5; j++) {
         TextRender(D_0016AB40[j], j + 8, 0x112);

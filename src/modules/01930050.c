@@ -1,13 +1,10 @@
 #include "common.h"
+#include "btl_slots.h"
 
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
 typedef struct { u8 b[60]; } Block60;
 
-extern u8 D_001080FC[];
-extern u8 D_0010810C[];
-extern u8 D_00108110[];
-extern u8 D_0010824C[];
 extern u8 D_0010837C[];
 extern u8 D_00108388[];
 extern u8 D_00108398[];
@@ -27,7 +24,7 @@ void func_01930050(s32 a0) {
     *(s32 *)((u8 *)&((struct { u8 b[4]; } *)(*(s32 *)D_00108398))[*(s32 *)a0]) = func_01933680;
     M(s32, a0, 0xfc) = func_019337B8;
     M(s32, a0, 0x8) = ((M(s32, a0, 0x8)) | 32);
-    M(s32, a0, 0x11c) = (*(s32 (**)(s32))D_001080FC)(0xae4);
+    M(s32, a0, 0x11c) = func_0010F410(0xae4);
     v4 = M(s32, a0, 0x11c);
     *(s32 *)v4 = 0;
     M(s32, v4, 0xc) = 0;
@@ -37,10 +34,10 @@ void func_01930050(s32 a0) {
     M(s32, v4, 0x14) = 0;
     M(s32, v4, 0xab0) = -1;
     M(f32, v4, 0xab4) = M(f32, v4, 0xac0) = M(f32, v4, 0xacc) = M(f32, v4, 0xad8) = 0.0f;
-    if (!(*(s32 (**)(s32, s32, s32))D_0010824C)(6, 66, *(s32 *)(*(s32 *)D_00108388))) return;
+    if (!ArchiveRead(6, 66, *(s32 *)(*(s32 *)D_00108388))) return;
     vC = 0;
     while (vC < 6) {
-        v8 = (*(s32 (**)(s32, s32))D_0010810C)(*(s32 *)(*(s32 *)D_00108388), (vC + (*(s32 *)(*(s32 *)D_0010837C) ? 10 : 0)));
+        v8 = PackEntry(*(s32 *)(*(s32 *)D_00108388), (vC + (*(s32 *)(*(s32 *)D_0010837C) ? 10 : 0)));
         M(Block60, (({ register s32 b = v4; b; }) + ({ (vC) * 0x12c; })), 32) = *(Block60 *)v8;
         M(Block60, (({ register s32 b = v4; b; }) + ({ (vC) * 0x12c; })), 92) = ((Block60 *)v8)[1];
         M(Block60, (({ register s32 b = v4; b; }) + ({ (vC) * 0x12c; })), 152) = ((Block60 *)v8)[2];
@@ -50,7 +47,7 @@ void func_01930050(s32 a0) {
     }
     vC = 0;
     while (vC < 3) {
-        v8 = (*(s32 (**)(s32, s32))D_0010810C)(*(s32 *)(*(s32 *)D_00108388), (!(*(s32 *)(*(s32 *)D_0010837C)) ? (vC + 6) : (vC + 16)));
+        v8 = PackEntry(*(s32 *)(*(s32 *)D_00108388), (!(*(s32 *)(*(s32 *)D_0010837C)) ? (vC + 6) : (vC + 16)));
         M(Block60, (({ register s32 b = v4; b; }) + ({ (vC) * 0x12c; })), 0x728) = *(Block60 *)v8;
         M(Block60, (({ register s32 b = v4; b; }) + ({ (vC) * 0x12c; })), 0x764) = ((Block60 *)v8)[1];
         M(Block60, (({ register s32 b = v4; b; }) + ({ (vC) * 0x12c; })), 0x7a0) = ((Block60 *)v8)[2];
@@ -58,5 +55,5 @@ void func_01930050(s32 a0) {
         M(Block60, (({ register s32 b = v4; b; }) + ({ (vC) * 0x12c; })), 0x818) = ((Block60 *)v8)[4];
         vC = (vC + 1);
     }
-    M(s32, v4, 0xaac) = (*(s32 (**)(s32, s32))D_00108110)(*(s32 *)(*(s32 *)D_00108388), 20);
+    M(s32, v4, 0xaac) = PackEntryCopy(*(s32 *)(*(s32 *)D_00108388), 20);
 }

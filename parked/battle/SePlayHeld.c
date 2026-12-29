@@ -1,12 +1,13 @@
-/* Parked: score 323. As SePlay, with handles 0x40-0x5F. */
+/* Parked: score 320. As SePlay, with handles 0x40-0x5F. */
 #include "common.h"
+#include "slots.h"
 
 typedef struct  {
     s32 handle;
     s32 sound;
+    s32 unk10;
     s32 unk8;
     s32 unkC;
-    s32 unk10;
 } SdPlayRequest;
 typedef struct  {
     s32 handle;
@@ -47,8 +48,8 @@ typedef struct  {
     f32 gauge;
     u8 padCC[0x254 - 0xCC];
 } BattleUnit;
-extern BattleUnit D_00161B18[];
-extern u32 D_00164EC8;
+extern BattleUnit btlUnits[];
+extern u32 btlUnitMask;
 
 typedef struct  {
     f32 x;
@@ -99,8 +100,8 @@ struct CameraShot {
     s32 view;
     s32 view_unit;
 };
-extern CameraShot D_001656E8;
-extern BattleCamera D_16D768;
+extern CameraShot btlCameraShot;
+extern BattleCamera btlCamera;
 extern s32 D_0016CB3C;
 extern s32 D_0016CB44;
 extern s32 D_0016CB48[];
@@ -134,8 +135,8 @@ s32 SePlayHeld(s32 sound, f32 *position) {
             }
             while (0);
             request.unkC = 0;
-            if (((s32 (**)(void *)) 0x102238)[0](&request) != 0) {
-                ((s32 (**)(s32)) 0x102240)[0](D_0016CB3C);
+            if (sdPlay(&request) != 0) {
+                ((s32 (**)(s32)) sdStopSlot)[0](D_0016CB3C);
             }
         } else {
             at.sound = sound;
@@ -149,8 +150,8 @@ s32 SePlayHeld(s32 sound, f32 *position) {
             }
             while (0);
             at.position[2] = position[2];
-            if (((s32 (**)()) 0x10223C)[0]() != 0) {
-                ((s32 (**)(s32)) 0x102240)[0](D_0016CB3C);
+            if (((s32 (**)()) sdPlayAt_3Slot)[0]() != 0) {
+                ((s32 (**)(s32)) sdStopSlot)[0](D_0016CB3C);
             }
         }
         volume.volume = 0xFF;
@@ -158,6 +159,6 @@ s32 SePlayHeld(s32 sound, f32 *position) {
     }
     while (0);
     volume.time = 0;
-    ((s32 (**)(void *)) 0x10221C)[0](&volume);
+    sdSetVolume(&volume);
     return D_0016CB3C;
 }

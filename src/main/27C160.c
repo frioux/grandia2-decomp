@@ -2,7 +2,7 @@
 
 extern void iopCommand(s32, s32, s32, s32);
 
-s32 func_0027C160(void *arg0) {
+s32 audioDecReset(void *arg0) {
     iopCommand(0x228, 1, 0, 0);
     *((s32 *) (((u8 *) arg0) + 0)) = 0;
     *((s32 *) (((u8 *) arg0) + 0x2C)) = 0;

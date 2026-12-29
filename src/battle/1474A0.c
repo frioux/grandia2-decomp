@@ -18,12 +18,12 @@ typedef struct {
     s32 step;
 } Script;
 
-extern void func_00147500(Camera *camera, Script *script);
+extern void BtlStartCamDefaultZoom(Camera *camera, Script *script);
 extern void CameraStart(s32 a, s32 b, s32 c, void (*f)(Camera *, Script *));
 
-void func_001474A0(Camera *camera, Script *script) {
+void BtlStartCamDefault(Camera *camera, Script *script) {
     if (script->step != 0) {
-        CameraStart(0, 0xA0, 0, func_00147500);
+        CameraStart(0, 0xA0, 0, BtlStartCamDefaultZoom);
         return;
     }
     camera->unk54 = 0;

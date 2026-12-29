@@ -55,13 +55,13 @@ typedef struct  {
     ActorData *data;
     u8 unk124[0x130];
 } Actor;
-extern Actor D_00161B18[];
+extern Actor btlUnits[];
 extern f32 D_00164E98[];
 extern s32 gSpecialBattle;
 extern void func_00138B18(Actor *actor);
 extern void func_001206A8(Actor *actor, s32 kind, f32 r, f32 g, f32 b);
 extern s32 SePlay(s32 sound, Vec3 *position);
-extern void func_0012C2D8(s32 a, s32 b, f32 x, f32 z);
+extern void PtclBtlDustSpawn(s32 a, s32 b, f32 x, f32 z);
 extern s32 func_0012A5B0(Actor *actor, s32 angle, s32 flags, f32 distance);
 extern void func_0011E418(Actor *actor);
 extern void func_0010C988(Point *out, s32 kind);
@@ -90,7 +90,7 @@ void func_00158210(Actor *actor) {
                 f32 z;
                 f32 left;
                 f32 right;
-                actor->angle = (s32) ((((f32 (*)(f32, f32)) (*((s32 *) 0x10190C)))((&D_00161B18[actor->target])->position.x - actor->position.x, (&D_00161B18[actor->target])->position.z - actor->position.z) * 65536.0) / 6.283184);
+                actor->angle = (s32) ((((f32 (*)(f32, f32)) (*((s32 *) 0x10190C)))((&btlUnits[actor->target])->position.x - actor->position.x, (&btlUnits[actor->target])->position.z - actor->position.z) * 65536.0) / 6.283184);
                 x = (((f32 (*)(s32)) (*((s32 *) 0x100A44)))(actor->angle + 0x4000) * 100.0f) + actor->position.x;
                 z = (((f32 (*)(s32)) (*((s32 *) 0x100598)))(actor->angle + 0x4000) * 100.0f) + actor->position.z;
                 left = x * x;
@@ -137,10 +137,10 @@ void func_00158210(Actor *actor) {
             }
             case 1:
                 if ((actor->unk4C < 6) && (!(actor->unk4C & 1))) {
-                func_0012C2D8(2, 0, actor->position.x, actor->position.z);
+                PtclBtlDustSpawn(2, 0, actor->position.x, actor->position.z);
             }
             {
-                s32 angle = (s32) ((((f32 (*)(f32, f32)) (*((s32 *) 0x10190C)))((&D_00161B18[actor->target])->position.x - actor->position.x, (&D_00161B18[actor->target])->position.z - actor->position.z) * 65536.0) / 6.283184);
+                s32 angle = (s32) ((((f32 (*)(f32, f32)) (*((s32 *) 0x10190C)))((&btlUnits[actor->target])->position.x - actor->position.x, (&btlUnits[actor->target])->position.z - actor->position.z) * 65536.0) / 6.283184);
                 actor->angle = angle;
                 func_0012A5B0(actor, angle + 0x4000, 3, (1.0f - ((f32 (*)(s32)) (*((s32 *) 0x100A44)))(actor->unk4C << 10)) * actor->side);
             }
@@ -181,7 +181,7 @@ void func_00158210(Actor *actor) {
             }
                 actor->position.x = actor->goal.x;
                 actor->position.z = actor->goal.z;
-                actor->angle = (s32) ((((f32 (*)(f32, f32)) (*((s32 *) 0x10190C)))((&D_00161B18[actor->target])->position.x - actor->position.x, (&D_00161B18[actor->target])->position.z - actor->position.z) * 65536.0) / 6.283184);
+                actor->angle = (s32) ((((f32 (*)(f32, f32)) (*((s32 *) 0x10190C)))((&btlUnits[actor->target])->position.x - actor->position.x, (&btlUnits[actor->target])->position.z - actor->position.z) * 65536.0) / 6.283184);
                 actor->unk4C = 0;
                 actor->step++;
             case 2:
@@ -193,7 +193,7 @@ void func_00158210(Actor *actor) {
                 break;
             case 3:
                 func_0012A5B0(actor, 0, 3, 0.0f);
-                actor->angle = (s32) ((((f32 (*)(f32, f32)) (*((s32 *) 0x10190C)))((&D_00161B18[actor->target])->position.x - actor->position.x, (&D_00161B18[actor->target])->position.z - actor->position.z) * 65536.0) / 6.283184);
+                actor->angle = (s32) ((((f32 (*)(f32, f32)) (*((s32 *) 0x10190C)))((&btlUnits[actor->target])->position.x - actor->position.x, (&btlUnits[actor->target])->position.z - actor->position.z) * 65536.0) / 6.283184);
                 actor->alpha += 0.0625f;
                 if (actor->alpha > 1.0f) {
                 actor->alpha = 1.0f;

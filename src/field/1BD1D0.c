@@ -1,15 +1,16 @@
 #include "common.h"
+#include "slots.h"
 
-extern void func_00192308(s32, s32);
-extern void func_001BCD78();
-extern void func_001BD108();
+extern void EvtScnrFlagSet(s32, s32);
+extern void MenuCommitPartyChanges();
+extern void DebugGiveAllItems();
 extern void func_00205468(s32);
 extern s32 func_002068A8(s32);
 extern s32 func_002068B8();
 extern s32 func_002068C8();
 extern u8 D_0023729C;
-extern s8 D_002397FD;
-extern void *D_0023A358[];
+extern s8 gDebugEnabled;
+extern void *gSaveData[];
 extern s32 D_0023A3A0;
 extern s32 D_0023A3A4;
 
@@ -19,11 +20,11 @@ void func_001BD1D0(void) {
     s32 temp_v0_3;
     s32 temp_v0_4;
     void *temp_s0;
-    temp_s0 = D_0023A358[0];
-    if ((*((s32 (**)()) 0x10175C))() == 2) {
-        func_00192308(0x8CA, 1);
+    temp_s0 = gSaveData[0];
+    if ((*((s32 (**)()) syCblCheckBroadcastSlot))() == 2) {
+        EvtScnrFlagSet(0x8CA, 1);
     }
-    func_001BCD78();
+    MenuCommitPartyChanges();
     if (D_0023A3A4 & 1) {
         func_00205468(D_0023A3A0);
         D_0023729C = 0xFF;
@@ -32,8 +33,8 @@ void func_001BD1D0(void) {
         if (temp_v0 > 0x98967E) {
             *((s32 *) (((u8 *) temp_s0) + 0x1C)) = 0x98967F;
         }
-        if ((*((s32 (**)()) 0x10175C))() == 2) {
-            func_00192308(0x8CA, 1);
+        if ((*((s32 (**)()) syCblCheckBroadcastSlot))() == 2) {
+            EvtScnrFlagSet(0x8CA, 1);
         }
     } else
         if (D_0023A3A4 & 0x10) {
@@ -45,22 +46,22 @@ void func_001BD1D0(void) {
         *((s8 *) (((u8 *) temp_s0) + 0x8D)) = 1;
         *((s8 *) (((u8 *) temp_s0) + 0x9F)) = 1;
     } else {
-        func_001BD108();
-        if (D_002397FD == 1) {
+        DebugGiveAllItems();
+        if (gDebugEnabled == 1) {
             temp_v0_2 = func_002068A8(1);
-            *((s32 *) (((u8 *) D_0023A358[0]) + 4)) = temp_v0_2;
+            *((s32 *) (((u8 *) gSaveData[0]) + 4)) = temp_v0_2;
             if (temp_v0_2 > 0x98967E) {
-                *((s32 *) (((u8 *) D_0023A358[0]) + 4)) = 0x98967F;
+                *((s32 *) (((u8 *) gSaveData[0]) + 4)) = 0x98967F;
             }
             temp_v0_3 = func_002068B8();
-            *((s32 *) (((u8 *) D_0023A358[0]) + 8)) = temp_v0_3;
+            *((s32 *) (((u8 *) gSaveData[0]) + 8)) = temp_v0_3;
             if (temp_v0_3 > 0x1869E) {
-                *((s32 *) (((u8 *) D_0023A358[0]) + 8)) = 0x1869F;
+                *((s32 *) (((u8 *) gSaveData[0]) + 8)) = 0x1869F;
             }
             temp_v0_4 = func_002068C8();
-            *((s32 *) (((u8 *) D_0023A358[0]) + 0xC)) = temp_v0_4;
+            *((s32 *) (((u8 *) gSaveData[0]) + 0xC)) = temp_v0_4;
             if (temp_v0_4 > 0x1869E) {
-                *((s32 *) (((u8 *) D_0023A358[0]) + 0xC)) = 0x1869F;
+                *((s32 *) (((u8 *) gSaveData[0]) + 0xC)) = 0x1869F;
             }
         }
     }

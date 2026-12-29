@@ -1,4 +1,5 @@
 #include "common.h"
+#include "slots.h"
 
 typedef struct {
     u8 pad0[2];
@@ -14,24 +15,24 @@ typedef struct {
     s32 unk2C[3];
 } S21F540;
 
-extern s32 *D_0024950C;
+extern s32 *gFldBgList;
 extern void *D_00249508;
-extern S21F540 *func_0021F700(s32);
+extern S21F540 *FldBgGet(s32);
 extern void FieldHeapFree(void *);
 
-void func_0021F540(void) {
+void FldBgReset(void) {
     S21F540 *bg;
     s32 count;
     s32 i;
     s32 j;
 
-    count = *D_0024950C;
+    count = *gFldBgList;
     for (i = 0; i < count; i++) {
-        bg = func_0021F700(i);
+        bg = FldBgGet(i);
         if (bg->flags & 1) {
             for (j = 0; j < 4; j++) {
                 if (bg->buffers[j] != 0) {
-                    (*(void (**)(s32))0x1008BC)(bg->buffers[j]);
+                    (*(void (**)(s32))njReleaseTextureNumGSlot)(bg->buffers[j]);
                 }
             }
         }
@@ -53,7 +54,7 @@ void func_0021F540(void) {
     {
         void *block = D_00249508;
 
-        *D_0024950C = 0;
+        *gFldBgList = 0;
         if (block != 0) {
             FieldHeapFree(block);
             D_00249508 = 0;

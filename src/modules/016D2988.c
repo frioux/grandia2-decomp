@@ -1,14 +1,8 @@
 #include "common.h"
+#include "btl_slots.h"
 
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
-extern u8 D_00100598[];
-extern u8 D_00100628[];
-extern u8 D_0010080C[];
-extern u8 D_0010087C[];
-extern u8 D_00100938[];
-extern u8 D_00100A44[];
-extern u8 D_00100A74[];
 
 #define v10 ((u8 *)verts + 0)
 #define v14 ((u8 *)verts + 4)
@@ -119,13 +113,13 @@ void func_016D2988(s32 a0) {
                 verts[v1C8][5].w = v1C4.w;
                 v1C8 = (v1C8 + 1);
             }
-            (*(s32 (**)(void))D_0010087C)();
+            njPushMatrixEx();
             v1CC = ((struct { u8 pad[12]; struct { f32 a; u8 p[84]; } e[1]; } *)v8)->e[v1C0].a;
             v1C8 = ((struct { u8 pad[192]; struct { s32 a; u8 p[84]; } e[1]; } *)v8)->e[v1C0].a;
-            (*(s32 (**)(s32, f32, f32, f32))D_00100A74)(0, (M(f32, a0, 0x8) + ((*(f32 (**)(s32))D_00100A44)(v1C8) * ((2e+02f - (v1CC * 2e+02f)) - 2e+02f))), M(f32, a0, 0xc), (M(f32, a0, 0x10) + ((*(f32 (**)(s32))D_00100598)(v1C8) * ((2e+02f - (v1CC * 2e+02f)) - 2e+02f))));
-            (*(s32 (**)(s32, f32, f32, f32))D_00100938)(0, v1CC, v1CC, v1CC);
-            (*(s32 (**)(s32, s32))D_00100628)(((u8 *)v10), 18);
-            (*(s32 (**)(void))D_0010080C)();
+            njTranslate(0, (M(f32, a0, 0x8) + (njSin(v1C8) * ((2e+02f - (v1CC * 2e+02f)) - 2e+02f))), M(f32, a0, 0xc), (M(f32, a0, 0x10) + (njCos(v1C8) * ((2e+02f - (v1CC * 2e+02f)) - 2e+02f))));
+            njScale(0, v1CC, v1CC, v1CC);
+            njDrawTexture3DExSetData(((u8 *)v10), 18);
+            njPopMatrixEx();
             v1C0 = (v1C0 + 1);
         }
     }

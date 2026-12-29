@@ -17,12 +17,12 @@ typedef struct {
     s8 bank[16]; /* 2: loaded */
 } SdIopStatus;
 
-extern SdIopStatus *D_004017A0;
-extern s32 D_003F4D00[24]; /* loudness of each voice */
-extern s32 D_003F4D60[24];
-extern s8 D_003F4DC0[24];
-extern s32 D_003F4DD8[24];
-extern SdHandle *D_003F4E38[24];
+extern SdIopStatus *sndIopStatus;
+extern s32 sndSeVoiceVol[24]; /* loudness of each voice */
+extern s32 sndSeVoiceTimer[24];
+extern s8 sndSeVoiceState[24];
+extern s32 sndSeVoiceType[24];
+extern SdHandle *sndSeVoiceHandle[24];
 extern s32 iopCommand(s32, s32, s32, s32);
 extern s32 sdAllocVoice(s32 loudness);
 extern s32 sdRelease(SdHandle *h);
@@ -61,7 +61,7 @@ s32 sdPlay(SdPlayRequest *request) {
     case 3:
         switch (h->type) {
         case 5:
-            if (D_004017A0->bank[bank] == 0) {
+            if (sndIopStatus->bank[bank] == 0) {
                 return -2;
             }
             if (request->volume >= 256) {
@@ -81,7 +81,7 @@ s32 sdPlay(SdPlayRequest *request) {
                 iopCommand(0x238, (h->voice << 24) | pitch, (bank << 16) | (s8)h->sample, (left << 16) | right);
                 h->pitch = pitch;
                 h->left = left;
-                D_003F4D00[h->voice] = left + right;
+                sndSeVoiceVol[h->voice] = left + right;
                 h->right = right;
             }
             h->volume = request->volume;
@@ -99,7 +99,7 @@ s32 sdPlay(SdPlayRequest *request) {
         h->handle = request->handle;
         switch (sound->type & 0x7F) {
         case 5:
-            if (D_004017A0->bank[bank] != 2) {
+            if (sndIopStatus->bank[bank] != 2) {
                 return -2;
             }
             if (request->volume >= 256) {
@@ -140,11 +140,11 @@ s32 sdPlay(SdPlayRequest *request) {
             h->right = right;
             h->position = 0;
             h->voice = voice;
-            D_003F4E38[voice] = h;
-            D_003F4D00[voice] = left + right;
-            D_003F4DD8[voice] = h->type;
-            D_003F4D60[voice] = h->duration = sound->u.s.duration;
-            D_003F4DC0[voice] = 1;
+            sndSeVoiceHandle[voice] = h;
+            sndSeVoiceVol[voice] = left + right;
+            sndSeVoiceType[voice] = h->type;
+            sndSeVoiceTimer[voice] = h->duration = sound->u.s.duration;
+            sndSeVoiceState[voice] = 1;
             h->state = 3;
             } else {
                 return -0xB;

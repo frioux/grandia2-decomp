@@ -1,11 +1,9 @@
 #include "common.h"
+#include "btl_slots.h"
 
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
-extern u8 D_00108050[];
-extern u8 D_00108190[];
-extern u8 D_0010821C[];
-extern u8 D_0010833C[];
+extern u8 btlActingUnitPtr[];
 
 void func_011B0E78(s32 a0) {
     s32 v4;
@@ -33,7 +31,7 @@ void func_011B0E78(s32 a0) {
         case 2:
         case 3:
             if (M(s32, a0, 0x54) == 2) {
-                if ((*(s32 (**)(s32, s32, s32))D_00108190)(a0, 2, 0)) {
+                if (KeyListFind(a0, 2, 0)) {
                     M(s32, a0, 0x3c) = 0;
                     M(s32, a0, 0x4c) = 0;
                     M(s32, a0, 0x54)++;
@@ -43,7 +41,7 @@ void func_011B0E78(s32 a0) {
                     M(s32, a0, 0x50)++;
                     M(s32, a0, 0x54) = 0;
                 } else {
-                    (*(s32 (**)(s32, s32))D_00108050)(a0, 64);
+                    func_0011A2C8(a0, 64);
                 }
             }
             break;
@@ -55,10 +53,10 @@ void func_011B0E78(s32 a0) {
             M(s32, a0, 0x108) = 0;
             M(s32, a0, 0x54)++;
         case 1:
-            if (*(s32 *)(*(s32 *)D_0010833C) == 12) {
+            if (*(s32 *)(*(s32 *)btlActingUnitPtr) == 12) {
                 if (0.0f <= M(f32, a0, 0x108)) {
                     if (68.0f <= M(f32, a0, 0x108)) {
-                        (*(s32 (**)(s32))D_0010821C)(*(s32 *)a0);
+                        func_00136A68(*(s32 *)a0);
                         M(f32, a0, 0x108) = -1.0f;
                     }
                     M(f32, a0, 0x108) = (M(f32, a0, 0x108) + 1.0f);
@@ -69,7 +67,7 @@ void func_011B0E78(s32 a0) {
                 }
             }
             if (!((M(s32, a0, 0x1c0)) & 6)) {
-                (*(s32 (**)(s32, s32))D_00108050)(a0, 64);
+                func_0011A2C8(a0, 64);
             }
             break;
         }

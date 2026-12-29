@@ -1,15 +1,10 @@
 #include "common.h"
+#include "btl_slots.h"
 
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
 typedef struct { s32 w[3]; } Block12;
 
-extern u8 D_00101970[];
-extern u8 D_00102240[];
-extern u8 D_0010805C[];
-extern u8 D_0010806C[];
-extern u8 D_00108090[];
-extern u8 D_00108140[];
 
 void func_01400EA8(s32 a0, s32 a1) {
     s32 v8;
@@ -31,7 +26,7 @@ void func_01400EA8(s32 a0, s32 a1) {
             *(Block12 *)v10 = M(Block12, a1, 252);
             M(f32, v10, 0x10) = 1.0f;
             M(f32, v10, 0x14) = 1.0f;
-            M(s32, v10, 0xc) = ((s32)((((f32)((*(s32 (**)(void))D_00101970)())) / 32768.0f) * 32.0f));
+            M(s32, v10, 0xc) = ((s32)((((f32)(syRand())) / 32768.0f) * 32.0f));
             v18 = (v18 + 1);
         } else {
             v8 = (v8 - 1);
@@ -54,10 +49,10 @@ void func_01400EA8(s32 a0, s32 a1) {
         M(s32, v18, 0x4)--;
         if (!(M(s32, v18, 0x4))) {
             if (M(s32, a1, 0xec) != -1) {
-                (*(s32 (**)(s32))D_00102240)(M(s32, a1, 0xec));
+                sdStop(M(s32, a1, 0xec));
             }
             if (M(s32, a1, 0xf0) != -1) {
-                (*(s32 (**)(s32))D_00102240)(M(s32, a1, 0xf0));
+                sdStop(M(s32, a1, 0xf0));
             }
         }
         if (M(s32, v18, 0x4) < 0) {
@@ -78,21 +73,21 @@ void func_01400EA8(s32 a0, s32 a1) {
         M(f32, a1, 0x104) = (M(f32, a1, 0x104) + (M(f32, a1, 0x110) * 3e+01f));
         M(f32, a1, 0xf4) = (M(f32, a1, 0xf4) - 3e+01f);
         if (M(f32, a1, 0xf4) < 0.0f) {
-            (*(s32 (**)(s32, s32))D_0010806C)(a0, 0);
-            (*(s32 (**)(s32, u32, s32, s32))D_00108090)(1, 0xffc0c0c0, 0xc0c0c0, 30);
+            func_0011DEB0(a0, 0);
+            func_00117848(1, 0xffc0c0c0, 0xc0c0c0, 30);
             M(s32, a1, 0xd14)++;
             if (M(s32, a1, 0xe8) != -1) {
-                (*(s32 (**)(s32))D_00102240)(M(s32, a1, 0xe8));
+                sdStop(M(s32, a1, 0xe8));
             }
-            M(s32, a1, 0xec) = (*(s32 (**)(s32, s32))D_00108140)(0x619, (a1 + 252));
-            M(s32, a1, 0xf0) = (*(s32 (**)(s32, s32))D_00108140)(0x61f, (a1 + 252));
+            M(s32, a1, 0xec) = SePlayHeld(0x619, (a1 + 252));
+            M(s32, a1, 0xf0) = SePlayHeld(0x61f, (a1 + 252));
             M(s32, a1, 0xe0) = 0;
             M(s32, a1, 0xdc)++;
         }
         break;
     case 1:
         if (!(v8 || vC)) {
-            (*(s32 (**)(s32, s32, s32, s32))D_0010805C)(1, 64, 0, 0);
+            CameraStart(1, 64, 0, 0);
             M(s32, a1, 0xe0) = 0;
             M(s32, a1, 0xdc)++;
         }

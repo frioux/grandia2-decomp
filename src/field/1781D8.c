@@ -1,7 +1,8 @@
 #include "common.h"
+#include "field_light.h"
 
-void func_001781D8(void *arg0, f32 fparg0, f32 fparg1, f32 fparg2) {
-    *((f32 *) (((u8 *) arg0) + 0x28)) = fparg0;
-    *((f32 *) (((u8 *) arg0) + 0x2C)) = fparg1;
-    *((f32 *) (((u8 *) arg0) + 0x30)) = fparg2;
+void LightSetColor(FieldLight *light, f32 r, f32 g, f32 b) {
+    light->color[0] = r;
+    light->color[1] = g;
+    light->color[2] = b;
 }

@@ -1,4 +1,5 @@
 #include "common.h"
+#include "slots.h"
 
 typedef struct {
     u8 pad0[8];
@@ -34,18 +35,18 @@ typedef struct {
     s32 floor;
 } Obj1CD670;
 
-extern Pack1CD670 *D_0023A358;
+extern Pack1CD670 *gSaveData;
 extern s32 D_002397F8;
-extern s8 D_00239840;
+extern s8 gParty;
 extern s32 D_002397F4;
-extern s8 D_002397FD;
+extern s8 gDebugEnabled;
 extern s32 D_00238A68;
 extern s8 D_00239804;
-extern Obj1CD670 *func_001CEE38(s32 index);
-extern void func_002147A0(s32 angle, f32 *a, f32 *b);
+extern Obj1CD670 *PartyMemberGet(s32 index);
+extern void MtxSinCos(s32 angle, f32 *a, f32 *b);
 
 /* turns the pad into the leader's velocity and heading */
-void func_001CD670(Pad1CD670 *pad, Cam1CD670 *cam) {
+void PartyPadMove(Pad1CD670 *pad, Cam1CD670 *cam) {
     f32 v[2];
     s32 still = 1;
     s32 run = 0;
@@ -59,7 +60,7 @@ void func_001CD670(Pad1CD670 *pad, Cam1CD670 *cam) {
     Obj1CD670 *o;
 
     run = (pad->held & 2) != 0 ? still : 0;
-    run ^= D_0023A358->flags & 1;
+    run ^= gSaveData->flags & 1;
     x = 0.0f;
     y = 0.0f;
     speed = 0.0f;
@@ -91,7 +92,7 @@ void func_001CD670(Pad1CD670 *pad, Cam1CD670 *cam) {
         still = 0;
         x = pad->stick.axis.x;
         y = pad->stick.axis.y;
-        speed = (*(f32 (**)(f32))0x101994)(x * x + y * y);
+        speed = sqrtf(x * x + y * y);
         if (0.1f < speed) {
             x /= speed;
             y /= speed;
@@ -123,21 +124,21 @@ void func_001CD670(Pad1CD670 *pad, Cam1CD670 *cam) {
             }
         }
     }
-    o = func_001CEE38(0);
-    if (D_00239840 == 1) {
+    o = PartyMemberGet(0);
+    if (gParty == 1) {
         still = 1;
     }
     if (o->pose == 4) {
         still = 1;
     }
-    if (func_001CEE38(0)->floor == 0) {
+    if (PartyMemberGet(0)->floor == 0) {
         still = 1;
     }
     if (D_002397F4 & 1) {
         still = 1;
     }
     if (still == 0) {
-        if (D_002397FD == 1 && (pad->held & 6) == 6) {
+        if (gDebugEnabled == 1 && (pad->held & 6) == 6) {
             speed = 100.0f;
         }
         if (!(D_00238A68 & 2) && 10.0f < speed) {
@@ -146,7 +147,7 @@ void func_001CD670(Pad1CD670 *pad, Cam1CD670 *cam) {
         if (speed <= 0.1f) {
             speed = 0.0f;
         }
-        func_002147A0(cam->angle, &v[0], &v[1]);
+        MtxSinCos(cam->angle, &v[0], &v[1]);
         dx = x * v[1] + y * v[0];
         dz = -x * v[0] + y * v[1];
         dz *= speed;
@@ -158,9 +159,9 @@ void func_001CD670(Pad1CD670 *pad, Cam1CD670 *cam) {
             y = -1.0f;
         }
         if (0.0f < x) {
-            heading = (s32)((*(f32 (**)(f32))0x101904)(y) * 65536.0 / 6.283184) + 0x8000;
+            heading = (s32)(acosf(y) * 65536.0 / 6.283184) + 0x8000;
         } else {
-            heading = (*(f32 (**)(f32))0x101904)(-y) * 65536.0 / 6.283184;
+            heading = acosf(-y) * 65536.0 / 6.283184;
         }
         o->speed = speed;
         o->vel[0] = dx;

@@ -25,8 +25,8 @@ typedef struct {
     s32 unk28;
 } Stream;
 
-extern void func_00288AD0();
-extern void func_00288BB8();
+extern void _sceMpegResetMpeg2Flag();
+extern void _sceMpegResetIpu();
 extern s32 _sceMpegBitstreamFramenum;
 extern Stream *_sceMpegFwdRefFrame;
 extern Stream *_sceMpegBwdRefFrame;
@@ -35,7 +35,7 @@ extern Stream *_sceMpegBwdRefTop;
 extern Stream *_sceMpegFwdRefBottom;
 extern Stream *_sceMpegBwdRefBottom;
 
-void func_00288330(Decoder *d, s32 *a, s32 *b, s32 *c) {
+void sceMpegGetDecodeMode(Decoder *d, s32 *a, s32 *b, s32 *c) {
     State *state = d->state;
 
     *a = state->unk94;
@@ -47,7 +47,7 @@ s32 sceMpegIsEnd(Decoder *d) {
     return d->state->unk0;
 }
 
-s32 func_00288360(Decoder *d) {
+s32 sceMpegIsRefBuffEmpty(Decoder *d) {
     return d->state->unk4 == 0;
 }
 
@@ -60,9 +60,9 @@ void sceMpegReset(Decoder *d) {
     d->unk8 = 0;
     state->unk80 = -1;
     state->unkAC = 0;
-    func_00288BB8();
+    _sceMpegResetIpu();
     _sceMpegBitstreamFramenum = 0;
-    func_00288AD0();
+    _sceMpegResetMpeg2Flag();
 }
 
 s32 sceMpegClearRefBuff(void) {

@@ -52,11 +52,11 @@ typedef struct  {
     s8 doubleCoins;
     s8 doubleGold;
 } Flags;
-extern s32 D_00165640;
-extern Flags D_00164F50;
-extern Reward D_00165680;
+extern s32 btlPhase;
+extern Flags btlOptions;
+extern Reward btlReward;
 extern Screen *D_001708FC;
-extern Unit D_00161B18[];
+extern Unit btlUnits[];
 extern Level *D_00161B08;
 extern void PanelSetValue(s32, s32, s32);
 extern void *func_0010F410(s32);
@@ -68,39 +68,39 @@ void func_00147D30(s32 arg) {
     Box *box2;
     Box *box3;
     s32 i;
-    D_00165640 = 2;
+    btlPhase = 2;
     PanelSetValue(4, 0x12, 1);
-    if (D_00164F50.doubleBonus > 0) {
-        D_00165680.bonus *= 2;
+    if (btlOptions.doubleBonus > 0) {
+        btlReward.bonus *= 2;
     }
-    if (D_00164F50.doubleExperience > 0) {
-        D_00165680.experience *= 2;
+    if (btlOptions.doubleExperience > 0) {
+        btlReward.experience *= 2;
     }
-    if (D_00164F50.doubleCoins > 0) {
-        D_00165680.coins *= 2;
+    if (btlOptions.doubleCoins > 0) {
+        btlReward.coins *= 2;
     }
-    if (D_00164F50.doubleGold > 0) {
-        D_00165680.gold *= 2;
+    if (btlOptions.doubleGold > 0) {
+        btlReward.gold *= 2;
     }
     D_001708FC = func_0010F410(0x178);
     screen = D_001708FC;
     screen->unkC = arg;
     screen->state = 0;
-    screen->experience = D_00165680.experience;
+    screen->experience = btlReward.experience;
     screen->slide[3] = 1024.0f;
-    screen->bonus = D_00165680.bonus;
+    screen->bonus = btlReward.bonus;
     screen->slide[0] = 1024.0f;
     screen->unkC = arg;
     screen->slide[1] = 1024.0f;
-    screen->coins = D_00165680.coins;
+    screen->coins = btlReward.coins;
     screen->slide[2] = 1024.0f;
-    screen->gold = D_00165680.gold;
-    for (i = 0, unit = D_00161B18; i < 4; i++, unit++) {
+    screen->gold = btlReward.gold;
+    for (i = 0, unit = btlUnits; i < 4; i++, unit++) {
         if (unit->state > 0) {
             if (unit->level >= 0x63) {
                 screen->left[i] = 0;
             } else {
-                s32 record = (*D_00161B18[i].record) - 1;
+                s32 record = (*btlUnits[i].record) - 1;
                 screen->left[i] = D_00161B08[(record * 0x63) + unit->level].experience - unit->experience;
             }
         } else {

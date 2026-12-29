@@ -42,11 +42,11 @@ typedef struct {
 } GsStoreImage;
 u64 GsGetIMR(void);
 u64 GsPutIMR(u64);
-extern const u128 D_003F8AC0;
-extern char D_003FFB00[];
-extern char D_003FFB38[];
-extern char D_003FFB68[];
-extern char D_003FFBA8[];
+extern const u128 _sceGsMskPath3Clear;
+extern char _sceGsStoreImageDmaTimeoutStr[];
+extern char _sceGsStoreImageGsTimeoutStr[];
+extern char _sceGsStoreImageRecvTimeoutStr[];
+extern char _sceGsStoreImageVif1TimeoutStr[];
 s32 sceGsExecStoreImage(GsStoreImage *sp, u128 *dstaddr) {
     union { u128 q; u8 b[16]; } tmp;
     s32 w;
@@ -157,7 +157,7 @@ s32 sceGsExecStoreImage(GsStoreImage *sp, u128 *dstaddr) {
     }
     while (*((volatile u32 *)0x10009000) & 0x100) {
         if (count++ > 0x1000000) {
-            printf(D_003FFB00);
+            printf(_sceGsStoreImageDmaTimeoutStr);
             return -1;
         }
     }
@@ -172,14 +172,14 @@ s32 sceGsExecStoreImage(GsStoreImage *sp, u128 *dstaddr) {
     *((volatile u32 *)0x10009000) = 0x101;
     while (*((volatile u32 *)0x10009000) & 0x100) {
         if (count++ > 0x1000000) {
-            printf(D_003FFB00);
+            printf(_sceGsStoreImageDmaTimeoutStr);
             return -1;
         }
     }
     while (!(*((volatile u64 *)0x12001000) & 2)) {
         if (count++ > 0x1000000) {
-            printf(D_003FFB38);
-            *((volatile u128 *)0x10005000) = D_003F8AC0;
+            printf(_sceGsStoreImageGsTimeoutStr);
+            *((volatile u128 *)0x10005000) = _sceGsMskPath3Clear;
             return -1;
         }
     }
@@ -195,7 +195,7 @@ s32 sceGsExecStoreImage(GsStoreImage *sp, u128 *dstaddr) {
         *((volatile u32 *)0x10009000) = 0x100;
         while (*((volatile u32 *)0x10009000) & 0x100) {
             if (count++ > 0x1000000) {
-                printf(D_003FFB68);
+                printf(_sceGsStoreImageRecvTimeoutStr);
                 *((volatile u64 *)0x12001000) = 0x100;
                 *((volatile u64 *)0x12001040) = 0;
                 *((volatile u32 *)0x10003000) = 1;
@@ -207,7 +207,7 @@ s32 sceGsExecStoreImage(GsStoreImage *sp, u128 *dstaddr) {
     for (i = 0; i < rest; i++) {
         while (!(*((volatile u32 *)0x10003C00) & 0x1F000000)) {
             if (count++ > 0x1000000) {
-                printf(D_003FFBA8);
+                printf(_sceGsStoreImageVif1TimeoutStr);
                 *((volatile u64 *)0x12001000) = 0x100;
                 *((volatile u64 *)0x12001040) = 0;
                 *((volatile u32 *)0x10003000) = 1;
@@ -220,7 +220,7 @@ s32 sceGsExecStoreImage(GsStoreImage *sp, u128 *dstaddr) {
     if (odd) {
         while (!(*((volatile u32 *)0x10003C00) & 0x1F000000)) {
             if (count++ > 0x1000000) {
-                printf(D_003FFBA8);
+                printf(_sceGsStoreImageVif1TimeoutStr);
                 *((volatile u64 *)0x12001000) = 0x100;
                 *((volatile u64 *)0x12001040) = 0;
                 *((volatile u32 *)0x10003000) = 1;
@@ -235,7 +235,7 @@ s32 sceGsExecStoreImage(GsStoreImage *sp, u128 *dstaddr) {
         for (i = 0; i < pad; i++) {
             while (!(*((volatile u32 *)0x10003C00) & 0x1F000000)) {
                 if (count++ > 0x1000000) {
-                    printf(D_003FFBA8);
+                    printf(_sceGsStoreImageVif1TimeoutStr);
                     *((volatile u64 *)0x12001000) = 0x100;
                     *((volatile u64 *)0x12001040) = 0;
                     *((volatile u32 *)0x10003000) = 1;
@@ -250,6 +250,6 @@ s32 sceGsExecStoreImage(GsStoreImage *sp, u128 *dstaddr) {
     *((volatile u64 *)0x12001040) = 0;
     GsPutIMR(imr);
     *((volatile u64 *)0x12001000) = 2;
-    *((volatile u128 *)0x10005000) = D_003F8AC0;
+    *((volatile u128 *)0x10005000) = _sceGsMskPath3Clear;
     return 0;
 }

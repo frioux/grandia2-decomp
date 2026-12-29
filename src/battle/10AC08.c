@@ -1,4 +1,5 @@
 #include "common.h"
+#include "slots.h"
 
 typedef struct {
     s32 id;
@@ -34,13 +35,13 @@ typedef struct {
     f32 z;                  /* +0x14 */
 } Camera0010AC08;
 
-extern Unit0010AC08 D_00161B18[];
+extern Unit0010AC08 btlUnits[];
 extern Unit0010AC08 D_00162468[];
 extern Camera0010AC08 D_00165738;
-extern s32 D_00165648;
+extern s32 btlActingUnit;
 extern s32 D_00164ACC;
 extern s32 D_001661AC;
-extern s32 D_00165640;
+extern s32 btlPhase;
 extern void func_0011A370(Unit0010AC08 *);
 extern void func_0011A2C8(Unit0010AC08 *, s32);
 extern void func_00136A68(s32);
@@ -58,7 +59,7 @@ void func_0010AC08(void) {
             unit->unk68 = 0;
             unit->hp = 0;
             unit->flags60 = 8;
-            if (D_00165648 == 12) {
+            if (btlActingUnit == 12) {
                 func_0011A370(unit);
             }
             func_0011A2C8(unit, 2);
@@ -75,8 +76,8 @@ void func_0010AC08(void) {
             D_00164ACC--;
         }
     }
-    D_001661AC = ((s32)((*(f32 (**)(f32, f32))0x10190C)(D_00165738.x, D_00165738.z) * 65536.0 / 6.283184) - 0x8000) & 0xFFFF;
-    for (i = 0, unit = D_00161B18; i < 4; i++, unit++) {
+    D_001661AC = ((s32)(atan2f(D_00165738.x, D_00165738.z) * 65536.0 / 6.283184) - 0x8000) & 0xFFFF;
+    for (i = 0, unit = btlUnits; i < 4; i++, unit++) {
         if (unit->state >= 0x40) {
             break;
         }
@@ -101,5 +102,5 @@ void func_0010AC08(void) {
             }
         }
     }
-    D_00165640 = 0x81;
+    btlPhase = 0x81;
 }

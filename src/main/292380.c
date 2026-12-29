@@ -32,49 +32,49 @@ typedef struct {
     u16 unkC;
 } Pad;
 
-extern Widget D_01142090[];
-extern Pad D_003F9F20;
-extern s32 D_00401924;
-extern s32 D_00401928;
-extern s32 D_00401940;
-extern s32 func_002902E8(s32, s32, u32, u32, s32, s32);
-extern void func_00291EE8(Widget *);
+extern Widget dbgWidgets[];
+extern Pad dbgPointer;
+extern s32 dbgCellWidth;
+extern s32 dbgCellHeight;
+extern s32 dbgHoldCount;
+extern s32 dbgPointInRect(s32, s32, u32, u32, s32, s32);
+extern void dbgSliderDrag(Widget *);
 
 /* Keep the widgets that are being held down up to date. */
-void func_00292380(void) {
+void dbgWidgetsUpdate(void) {
     s32 i;
 
     for (i = 0x7F; i >= 0; i--) {
-        if (D_01142090[i].owner != 0 && (D_01142090[i].flags & 0x80)) {
-            if (D_01142090[i].type == 5) {
-                if (D_003F9F20.held & 1) {
-                    func_00291EE8(&D_01142090[i]);
+        if (dbgWidgets[i].owner != 0 && (dbgWidgets[i].flags & 0x80)) {
+            if (dbgWidgets[i].type == 5) {
+                if (dbgPointer.held & 1) {
+                    dbgSliderDrag(&dbgWidgets[i]);
                 } else {
-                    D_01142090[i].flags = (D_01142090[i].flags & ~0x80) ^ 2;
+                    dbgWidgets[i].flags = (dbgWidgets[i].flags & ~0x80) ^ 2;
                 }
-            } else if (D_01142090[i].type == 6) {
-                if (!(D_003F9F20.held & 1)) {
-                    D_01142090[i].flags &= ~0x80;
+            } else if (dbgWidgets[i].type == 6) {
+                if (!(dbgPointer.held & 1)) {
+                    dbgWidgets[i].flags &= ~0x80;
                     break;
                 }
-                if (func_002902E8(D_01142090[i].x, D_01142090[i].y, D_01142090[i].w, D_01142090[i].h,
-                                  D_003F9F20.x / D_00401924 - D_01142090[i].owner->x,
-                                  D_003F9F20.y / D_00401928 - D_01142090[i].owner->y) != 0) {
-                    s32 at = D_01142090[i].value + D_003F9F20.y / D_00401928 - D_01142090[i].owner->y - D_01142090[i].y;
+                if (dbgPointInRect(dbgWidgets[i].x, dbgWidgets[i].y, dbgWidgets[i].w, dbgWidgets[i].h,
+                                  dbgPointer.x / dbgCellWidth - dbgWidgets[i].owner->x,
+                                  dbgPointer.y / dbgCellHeight - dbgWidgets[i].owner->y) != 0) {
+                    s32 at = dbgWidgets[i].value + dbgPointer.y / dbgCellHeight - dbgWidgets[i].owner->y - dbgWidgets[i].y;
 
-                    if (D_01142090[i].at != at) {
-                        D_01142090[i].at = at;
-                        D_00401940 = 0;
+                    if (dbgWidgets[i].at != at) {
+                        dbgWidgets[i].at = at;
+                        dbgHoldCount = 0;
                     }
                 }
             } else {
-                if (func_002902E8(D_01142090[i].x, D_01142090[i].y, D_01142090[i].w, D_01142090[i].h,
-                                  D_003F9F20.x / D_00401924 - D_01142090[i].owner->x,
-                                  D_003F9F20.y / D_00401928 - D_01142090[i].owner->y) == 0) {
-                    D_01142090[i].flags = (D_01142090[i].flags & ~0x80) ^ 2;
+                if (dbgPointInRect(dbgWidgets[i].x, dbgWidgets[i].y, dbgWidgets[i].w, dbgWidgets[i].h,
+                                  dbgPointer.x / dbgCellWidth - dbgWidgets[i].owner->x,
+                                  dbgPointer.y / dbgCellHeight - dbgWidgets[i].owner->y) == 0) {
+                    dbgWidgets[i].flags = (dbgWidgets[i].flags & ~0x80) ^ 2;
                 }
             }
         }
     }
-    D_00401940++;
+    dbgHoldCount++;
 }

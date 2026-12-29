@@ -1,19 +1,29 @@
 #include "common.h"
 
-void func_0020B708(void *arg0, s32 arg1, s32 arg2) {
+typedef struct {
+    u8 pad0[0x32];
+    u16 unk32;
+} S20B708_arg0;
+
+void ChrObjSetFlagsParty(S20B708_arg0 *arg0, s32 arg1, s32 arg2) {
     if (arg2 != 0) {
-        *((u16 *) (((u8 *) arg0) + 0x32)) = (u16) ((*((u16 *) (((u8 *) arg0) + 0x32))) | arg1);
+        arg0->unk32 = (u16) ((arg0->unk32) | arg1);
         return;
     }
-    *((u16 *) (((u8 *) arg0) + 0x32)) = (u16) ((*((u16 *) (((u8 *) arg0) + 0x32))) & (~arg1));
+    arg0->unk32 = (u16) ((arg0->unk32) & (~arg1));
 }
 
-void func_0020B730(void *arg0, s32 arg1, s32 arg2) {
+typedef struct {
+    u8 pad0[0x38];
+    u16 unk38;
+} S20B730_arg0;
+
+void ChrObjSetFlags2Party(S20B730_arg0 *arg0, s32 arg1, s32 arg2) {
     if (arg2 != 0) {
-        *((u16 *) (((u8 *) arg0) + 0x38)) = (u16) ((*((u16 *) (((u8 *) arg0) + 0x38))) | arg1);
+        arg0->unk38 = (u16) ((arg0->unk38) | arg1);
         return;
     }
-    *((u16 *) (((u8 *) arg0) + 0x38)) = (u16) ((*((u16 *) (((u8 *) arg0) + 0x38))) & (~arg1));
+    arg0->unk38 = (u16) ((arg0->unk38) & (~arg1));
 }
 
 typedef struct {
@@ -32,22 +42,22 @@ typedef struct {
     Slot slots[1];
 } SlotList;
 
-extern SlotList *D_0023A8EC;
+extern SlotList *gFieldPartyModels;
 
-void *func_0020B758(void) {
+void *FieldPartyShownAlloc(void) {
     s32 i;
 
-    for (i = 0; i < D_0023A8EC->count; i++) {
-        if (D_0023A8EC->slots[i].used == 0) {
-            D_0023A8EC->slots[i].used = 1;
-            return &D_0023A8EC->slots[i].data;
+    for (i = 0; i < gFieldPartyModels->count; i++) {
+        if (gFieldPartyModels->slots[i].used == 0) {
+            gFieldPartyModels->slots[i].used = 1;
+            return &gFieldPartyModels->slots[i].data;
         }
     }
     return 0;
 }
 
 s32 func_0020B7A8(s32 id) {
-    SlotList *list = D_0023A8EC;
+    SlotList *list = gFieldPartyModels;
     s32 i;
     s32 count;
 

@@ -1,13 +1,14 @@
 /* Parked: score 465. Registers and the order of the four stores differ. */
 #include "common.h"
 #include "field_draw.h"
+#include "slots.h"
 
 extern u16 D_0018F074;
 extern NJS_TEXANIM D_0018C180[];
 
-#define Draw (*(s32 (**)(NJS_SPRITE *, s32, f32, u32))0x100614)
+#define Draw (*(s32 (**)(NJS_SPRITE *, s32, f32, u32))njDrawSprite2DSlot)
 
-void func_00182008(NJS_SPRITE *sprite) {
+void TitleDrawMarkers(NJS_SPRITE *sprite) {
     s32 u = (D_0018F074 >> 2) * 0x18;
     s32 last;
 

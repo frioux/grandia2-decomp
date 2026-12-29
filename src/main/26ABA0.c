@@ -2,7 +2,7 @@
 
 extern s32 __th_get_polyvtx_buff_pt(s32);
 extern void memcpy(s32, s32, s32);
-extern s32 D_00844E88;
+extern s32 thPolygonEntryCount;
 
 typedef struct {
     s32 unk0;
@@ -13,9 +13,9 @@ typedef struct {
     f32 z;
 } Entry;
 
-extern Entry D_840388[];
+extern Entry thPolygonEntries[];
 
-void func_0026ABA0(Entry *o, s32 arg1, s32 count, s32 data) {
+void thPolygonEntryCopyVertices(Entry *o, s32 arg1, s32 count, s32 data) {
     s32 size;
     s32 buffer;
 
@@ -29,7 +29,7 @@ void func_0026ABA0(Entry *o, s32 arg1, s32 count, s32 data) {
         s32 size16 = count * 0x10;
         s32 buffer16 = __th_get_polyvtx_buff_pt(size16);
 
-        D_840388[D_00844E88].vertices = (void *)buffer16;
+        thPolygonEntries[thPolygonEntryCount].vertices = (void *)buffer16;
         memcpy(buffer16, data, size16);
     }
 }
@@ -78,31 +78,31 @@ typedef struct {
 } Plain;
 
 extern char D_003FDE80[];
-extern f32 func_0026AA10(f32);
+extern f32 thInvDepth(f32);
 extern void scePrintf(char *, ...);
 
 /* Queue a strip of lines through a run of points, closing it if asked. */
-void func_0026AC48(Draw *draw, s32 textured, s32 count, s32 closed) {
+void thPolygonEntryLineStrip(Draw *draw, s32 textured, s32 count, s32 closed) {
     Lines *lines = draw->lines;
     s32 total = count + (closed != 0);
-    f32 z = func_0026AA10(draw->depth);
+    f32 z = thInvDepth(draw->depth);
     u32 flags = draw->flags;
     s32 i;
 
-    D_840388[D_00844E88].z = z;
+    thPolygonEntries[thPolygonEntryCount].z = z;
     if (flags & 2) {
-        D_840388[D_00844E88].flags |= 0x10;
+        thPolygonEntries[thPolygonEntryCount].flags |= 0x10;
     } else if (flags & 1) {
         scePrintf(D_003FDE80);
         for (;;) {
         }
     } else {
-        D_840388[D_00844E88].flags |= 8;
+        thPolygonEntries[thPolygonEntryCount].flags |= 8;
     }
     if (textured) {
         Textured *v = (Textured *)__th_get_polyvtx_buff_pt(total * sizeof(Textured));
 
-        D_840388[D_00844E88].vertices = v;
+        thPolygonEntries[thPolygonEntryCount].vertices = v;
         for (i = 0; i < count; i++) {
             v->x = lines->points[i].x;
             v->y = lines->points[i].y;
@@ -123,7 +123,7 @@ void func_0026AC48(Draw *draw, s32 textured, s32 count, s32 closed) {
     } else {
         Plain *v = (Plain *)__th_get_polyvtx_buff_pt(total * sizeof(Plain));
 
-        D_840388[D_00844E88].vertices = v;
+        thPolygonEntries[thPolygonEntryCount].vertices = v;
         for (i = 0; i < count; i++) {
             v->x = lines->points[i].x;
             v->y = lines->points[i].y;

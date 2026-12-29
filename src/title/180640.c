@@ -1,5 +1,6 @@
 #include "common.h"
 #include "field_draw.h"
+#include "slots.h"
 
 typedef struct {
     f32 a;
@@ -18,7 +19,7 @@ typedef struct {
     f32 pri;
 } Window180640;
 
-extern NJS_TEXLIST D_00187C48;
+extern NJS_TEXLIST titleTexList;
 extern NJS_TEXANIM D_0018D628;
 extern void func_00181A08(NJS_SPRITE *, s32, f32, u32);
 
@@ -36,9 +37,9 @@ void func_00180640(Window180640 *w) {
     tint.b = 1.0f;
     tint.g = 1.0f;
     tint.r = 1.0f;
-    (*(void (**)(Argb180640 *))0x100980)(&tint);
+    (*(void (**)(Argb180640 *))njSetConstantMaterialSlot)(&tint);
     width = w->width;
-    sprite.tlist = &D_00187C48;
+    sprite.tlist = &titleTexList;
     sprite.tanim = &D_0018D628;
     sprite.ang = 0;
     sprite.p.z = 0;
@@ -85,5 +86,5 @@ void func_00180640(Window180640 *w) {
     white.b = 1.0f;
     white.g = 1.0f;
     white.r = 1.0f;
-    (*(void (**)(Argb180640 *))0x100980)(&white);
+    (*(void (**)(Argb180640 *))njSetConstantMaterialSlot)(&white);
 }

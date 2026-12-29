@@ -16,7 +16,7 @@ typedef struct {
 } ManagerList;
 
 extern s32 D_00236B5C;
-extern ManagerList *func_0019C260(void);
+extern ManagerList *SndGetManager(void);
 
 void DebugSoMgrPage(void) {
     ManagerList *list;
@@ -34,7 +34,7 @@ void DebugSoMgrPage(void) {
         }
     }
     i = 0;
-    list = func_0019C260();
+    list = SndGetManager();
     DebugPuts(0x20002, STR_0023DEF0);
     for (; i < 32; i++) {
         s32 n;

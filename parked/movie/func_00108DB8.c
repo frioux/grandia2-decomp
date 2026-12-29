@@ -1,5 +1,6 @@
 // Parked: score 20.
 #include "common.h"
+#include "slots.h"
 
 typedef struct {
     u16 volume;
@@ -86,13 +87,13 @@ s32 func_00108DB8(void) {
     Pad *pad0;
     Pad *pad1;
 
-    (*(void (**)(void))0x1015F8)();
-    pad0 = (*(Pad *(**)(s32))0x101614)(6);
-    pad1 = (*(Pad *(**)(s32))0x103E24)(0);
+    func_00256BB8();
+    pad0 = pdGetPeripheral(6);
+    pad1 = padGetPeripheral(0);
     if (**(s32 **)0x104014 > 0) {
         if (pad0->pressed & 8) {
             if (D_0010C4E4 != NULL) {
-                (*(void (**)(Player *, s32))0x1015B8)(D_0010C4E4, 0);
+                (*(void (**)(Player *, s32))movSetBrightnessSlot)(D_0010C4E4, 0);
             }
             D_0010CB90 = D_0010B280[D_0010CB88].skipResult;
             stop = 1;
@@ -102,13 +103,13 @@ s32 func_00108DB8(void) {
         }
         if (pad0->pressed & 0x200) {
             if (D_0010C4E4 != NULL) {
-                (*(void (**)(Player *, s32))0x1015B8)(D_0010C4E4, 0);
+                (*(void (**)(Player *, s32))movSetBrightnessSlot)(D_0010C4E4, 0);
             }
             D_0010CB90 = 0;
             stop = 1;
         }
         if (pad0->pressed & 0x10) {
-            (*(void (**)(s32, u32))0x103E34)(0, 0xFFFFFFFFu);
+            (*(void (**)(s32, u32))func_00250730Slot)(0, 0xFFFFFFFFu);
         }
         if (pad0->repeat & 0x40) {
             D_0010CB98--;
@@ -130,7 +131,7 @@ s32 func_00108DB8(void) {
     }
     if (stop == 0 && (pad1->pressed & 8) && D_0010CB8C == 0) {
         if (D_0010C4E4 != NULL) {
-            (*(void (**)(Player *, s32))0x1015B8)(D_0010C4E4, 0);
+            (*(void (**)(Player *, s32))movSetBrightnessSlot)(D_0010C4E4, 0);
         }
         D_0010CB90 = D_0010B280[D_0010CB88].skipResult;
         stop = 1;
@@ -138,7 +139,7 @@ s32 func_00108DB8(void) {
     if (D_0010C4E4 != NULL) {
         status = D_0010C4E4->vtbl->getStatus(D_0010C4E4);
         if ((u32)(status - 3) < 2) {
-            (*(void (**)(Player *, s32))0x1015B8)(D_0010C4E4, 0);
+            (*(void (**)(Player *, s32))movSetBrightnessSlot)(D_0010C4E4, 0);
             stop = 1;
             D_0010CB90 = D_0010B280[D_0010CB88].endResult;
         }
@@ -149,32 +150,32 @@ s32 func_00108DB8(void) {
             D_0010C4E4->vtbl->getTime(D_0010C4E4, &samples, &rate);
             func_00109390(rate, samples, &hours, &minutes, &seconds, &centis);
             frames = minutes * 6000 + seconds * 100 + centis;
-            extra = (*(s32 (**)(Player *))0x101564)(D_0010C4E4);
+            extra = (*(s32 (**)(Player *))func_002569A8_2Slot)(D_0010C4E4);
         }
-        (*(void (**)(s32, s32 *))0x1017B8)(D_0010CA80, D_0010CA84);
-        (*(void (**)(char *, char *, s32))0x101998)(D_0010CA88, STR_0010C890, **(s32 **)0x104018);
-        (*(void (**)(s32, char *))0x100818)(0x20001, D_0010CA88);
-        (*(void (**)(char *, char *, s32, s32))0x101998)(D_0010CA88, STR_0010C8A8, D_0010CBA0, D_0010CBB8);
-        (*(void (**)(s32, char *))0x100818)(0x20002, D_0010CA88);
-        (*(void (**)(char *, char *, s32, s32))0x101998)(D_0010CA88, STR_0010C8C8, D_0010D0D0.bufferSize, *D_0010CA84);
-        (*(void (**)(s32, char *))0x100818)(0x20003, D_0010CA88);
-        (*(void (**)(char *, char *, s32))0x101998)(D_0010CA88, STR_0010C8E0, status);
-        (*(void (**)(s32, char *))0x100818)(0x20004, D_0010CA88);
-        (*(void (**)(char *, char *, s32, s32, s32, s32, s32))0x101998)(D_0010CA88, STR_0010C8F0, hours, minutes,
+        (*(void (**)(s32, s32 *))func_0025F2C8Slot)(D_0010CA80, D_0010CA84);
+        (*(void (**)(char *, char *, s32))sprintfSlot)(D_0010CA88, STR_0010C890, **(s32 **)0x104018);
+        (*(void (**)(s32, char *))njPrintCSlot)(0x20001, D_0010CA88);
+        (*(void (**)(char *, char *, s32, s32))sprintfSlot)(D_0010CA88, STR_0010C8A8, D_0010CBA0, D_0010CBB8);
+        (*(void (**)(s32, char *))njPrintCSlot)(0x20002, D_0010CA88);
+        (*(void (**)(char *, char *, s32, s32))sprintfSlot)(D_0010CA88, STR_0010C8C8, D_0010D0D0.bufferSize, *D_0010CA84);
+        (*(void (**)(s32, char *))njPrintCSlot)(0x20003, D_0010CA88);
+        (*(void (**)(char *, char *, s32))sprintfSlot)(D_0010CA88, STR_0010C8E0, status);
+        (*(void (**)(s32, char *))njPrintCSlot)(0x20004, D_0010CA88);
+        (*(void (**)(char *, char *, s32, s32, s32, s32, s32))sprintfSlot)(D_0010CA88, STR_0010C8F0, hours, minutes,
                                                                       seconds, centis, frames);
-        (*(void (**)(s32, char *))0x100818)(0x20005, D_0010CA88);
-        (*(void (**)(char *, char *, s32))0x101998)(D_0010CA88, STR_0010C918, extra);
-        (*(void (**)(s32, char *))0x100818)(0x20006, D_0010CA88);
-        (*(void (**)(char *, char *, s32))0x101998)(D_0010CA88, STR_0010C928, (s16)D_0010CB98);
-        (*(void (**)(s32, char *))0x100818)(0x20007, D_0010CA88);
-        (*(void (**)(char *, char *, s32))0x101998)(D_0010CA88, STR_0010C938, D_0010CBA0);
-        (*(void (**)(s32, char *))0x100818)(0x20008, D_0010CA88);
-        value = (*(s32 (**)(s32))0x100420)(0);
-        (*(void (**)(char *, char *, s32))0x101998)(D_0010CA88, STR_0010C950, value);
-        (*(void (**)(s32, char *))0x100818)(0x20009, D_0010CA88);
+        (*(void (**)(s32, char *))njPrintCSlot)(0x20005, D_0010CA88);
+        (*(void (**)(char *, char *, s32))sprintfSlot)(D_0010CA88, STR_0010C918, extra);
+        (*(void (**)(s32, char *))njPrintCSlot)(0x20006, D_0010CA88);
+        (*(void (**)(char *, char *, s32))sprintfSlot)(D_0010CA88, STR_0010C928, (s16)D_0010CB98);
+        (*(void (**)(s32, char *))njPrintCSlot)(0x20007, D_0010CA88);
+        (*(void (**)(char *, char *, s32))sprintfSlot)(D_0010CA88, STR_0010C938, D_0010CBA0);
+        (*(void (**)(s32, char *))njPrintCSlot)(0x20008, D_0010CA88);
+        value = njCalcTexture(0);
+        (*(void (**)(char *, char *, s32))sprintfSlot)(D_0010CA88, STR_0010C950, value);
+        (*(void (**)(s32, char *))njPrintCSlot)(0x20009, D_0010CA88);
     }
     func_00109478();
     func_001097D8();
-    (*(void (**)(void))0x10152C)();
+    movUpdate();
     return stop ? -1 : 0;
 }

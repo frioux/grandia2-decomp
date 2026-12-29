@@ -1,20 +1,33 @@
 #include "common.h"
 
-extern s32 D_0023B184;
-extern s32 D_0023B188;
+extern s32 gFldRainDrops;
+extern s32 gFldRainDropFlags;
 
-void func_002238F8(s32 arg0) {
-    void *temp_v0;
-    void *temp_v1;
-    *((u8 *) ((arg0 * 8) + D_0023B188)) = 0;
-    temp_v0 = D_0023B184 + (arg0 * 0x18);
-    *((f32 *) (((u8 *) temp_v0) + 0xC)) = -8000.0f;
-    temp_v1 = temp_v0 + 0xC;
-    *((f32 *) (((u8 *) temp_v1) + 8)) = -8000.0f;
-    *((f32 *) (((u8 *) temp_v1) + 4)) = -8000.0f;
-    *((f32 *) (((u8 *) temp_v0) + 0)) = (f32) (*((f32 *) (((u8 *) temp_v0) + 0xC)));
-    *((f32 *) (((u8 *) temp_v0) + 4)) = (f32) (*((f32 *) (((u8 *) temp_v1) + 4)));
-    *((f32 *) (((u8 *) temp_v0) + 8)) = (f32) (*((f32 *) (((u8 *) temp_v1) + 8)));
+typedef struct {
+    f32 unk0;
+    f32 unk4;
+    f32 unk8;
+    f32 unkC;
+} S2238F8_temp_v0;
+
+typedef struct {
+    u8 pad0[0x4];
+    f32 unk4;
+    f32 unk8;
+} S2238F8_temp_v1;
+
+void FldRainDropKill(s32 arg0) {
+    S2238F8_temp_v0 *temp_v0;
+    S2238F8_temp_v1 *temp_v1;
+    *((u8 *) ((arg0 * 8) + gFldRainDropFlags)) = 0;
+    temp_v0 = gFldRainDrops + (arg0 * 0x18);
+    temp_v0->unkC = -8000.0f;
+    temp_v1 = (u8 *) temp_v0 + 0xC;
+    temp_v1->unk8 = -8000.0f;
+    temp_v1->unk4 = -8000.0f;
+    temp_v0->unk0 = (f32) (temp_v0->unkC);
+    temp_v0->unk4 = (f32) (temp_v1->unk4);
+    temp_v0->unk8 = (f32) (temp_v1->unk8);
 }
 
 typedef struct {
@@ -40,14 +53,14 @@ typedef struct {
     f32 z;
 } Vec223958;
 
-extern S23B18C *D_0023B18C;
+extern S23B18C *gFldRainSplashes;
 extern f32 D_0023B1AC;
-extern S223830Cam *func_00212DB8(void);
-extern f32 func_001F23B0(f32);
+extern S223830Cam *CamGet(void);
+extern f32 OccRandSpread(f32);
 extern s32 func_00224278(Vec223958 *, f32 *);
 
-void func_00223958(s32 i) {
-    S23B18C *e = &D_0023B18C[i];
+void FldRainSplashSpawn(s32 i) {
+    S23B18C *e = &gFldRainSplashes[i];
     S223830Cam *cam;
     Vec223958 pos;
     f32 ground[4];
@@ -56,10 +69,10 @@ void func_00223958(s32 i) {
     e->unk2 = 0;
     e->active = 1;
     e->unk3 = 4;
-    cam = func_00212DB8();
-    pos.x = cam->x + func_001F23B0(D_0023B1AC);
+    cam = CamGet();
+    pos.x = cam->x + OccRandSpread(D_0023B1AC);
     pos.y = cam->y;
-    pos.z = cam->z + func_001F23B0(D_0023B1AC);
+    pos.z = cam->z + OccRandSpread(D_0023B1AC);
     if (func_00224278(&pos, ground) == 1) {
         e->x = pos.x;
         e->y = ground[0] + 1.0f;

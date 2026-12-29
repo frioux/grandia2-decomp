@@ -1,11 +1,12 @@
 #include "common.h"
 #include "field_msg.h"
+#include "slots.h"
 
-f32 func_00196BA8(void *arg0, void *arg1) {
+f32 VecDotB(void *arg0, void *arg1) {
     return (*(f32 *)((u8 *)(arg0) + 0) * *(f32 *)((u8 *)(arg1) + 0)) + (*(f32 *)((u8 *)(arg0) + 4) * *(f32 *)((u8 *)(arg1) + 4)) + (*(f32 *)((u8 *)(arg0) + 8) * *(f32 *)((u8 *)(arg1) + 8));
 }
 
-f32 func_00214870(f32 x);
+f32 InvSqrt(f32 x);
 
 /* Snaps a direction to whichever of the four axis directions in the ground
  * plane it is nearest; y is kept. */
@@ -14,13 +15,13 @@ void VecSnapToAxisB(f32 *in, f32 *out) {
     f32 y = in[0];
     f32 z = in[1];
     f32 lengthSq = x * x + z * z;
-    f32 scale = func_00214870(lengthSq);
+    f32 scale = InvSqrt(lengthSq);
     f32 angle;
 
     z *= scale;
     x *= scale;
-    (*(f32 (**)(f32))0x101994)(lengthSq);
-    angle = (*(f32 (**)(f32))0x101904)(-z);
+    sqrtf(lengthSq);
+    angle = acosf(-z);
     if (angle < 0.7853981f) {
         *out++ = 0;
         out[0] = y;

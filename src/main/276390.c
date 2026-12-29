@@ -9,7 +9,7 @@ typedef struct {
     s32 position;
 } FsHandle;
 
-extern FsHandle D_003F2BD0[];
+extern FsHandle sndStrmSlots[];
 extern s32 iopCommand(s32 command, s32 a, s32 b, s32 c);
 extern void iopUpdate(void);
 extern void iopDelay(void);
@@ -22,7 +22,7 @@ s32 fsReadSectors(void *destination, s32 lba, s32 sectors) {
     s32 done;
     s32 count;
 
-    D_003F2BD0[0].busy = 1;
+    sndStrmSlots[0].busy = 1;
     do {
     loop:
         if (iopCommand(0x101, 0, lba, sectors) == 0) {

@@ -11,15 +11,15 @@ typedef struct  {
     s32 address;
     s32 unkC;
 } Transfer0010FA80;
-extern s32 D_00161800;
+extern s32 btlStartMode;
 extern s32 D_001657F0;
 extern s32 D_001656DC;
 extern void *D_001657D0[];
-extern void *D_001664F8[];
+extern void *btlCharacterBanks[];
 extern s32 D_00161878;
 extern s32 D_00161AD8;
 extern char D_00161AE0[];
-extern Voice0010FA80 D_00163708[];
+extern Voice0010FA80 btlParty[];
 extern char D_00166518[];
 extern char D_00166520[];
 extern char D_00166530[];
@@ -41,20 +41,20 @@ void SoundLoadBanks(void) {
     s32 j;
     void *data;
     D_001657F0 = 0;
-    if (D_00161800 == 0) {
+    if (btlStartMode == 0) {
         ((void (*)(char *)) (*((s32 *) 0x100300)))(D_00166518);
         for (i = 0; i < 4; i++) {
-            if (D_00163708[i].bank != 0) {
-                if ((D_001656DC != 0) && (D_00163708[i].bank == 3)) {
+            if (btlParty[i].bank != 0) {
+                if ((D_001656DC != 0) && (btlParty[i].bank == 3)) {
                     if (func_00144890(D_001657D0[7], D_00161878) == 0) {
                         return;
                     }
-                    data = D_001664F8[7];
+                    data = btlCharacterBanks[7];
                 } else {
-                    if (func_00144890(D_001657D0[D_00163708[i].bank - 1], D_00161878) == 0) {
+                    if (func_00144890(D_001657D0[btlParty[i].bank - 1], D_00161878) == 0) {
                         return;
                     }
-                    data = D_001664F8[D_00163708[i].bank - 1];
+                    data = btlCharacterBanks[btlParty[i].bank - 1];
                 }
                 transfer.data = data;
                 do {

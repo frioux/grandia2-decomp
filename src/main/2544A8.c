@@ -1,10 +1,10 @@
 #include "common.h"
 
-extern s32 D_0040A300;
+extern s32 mcCompleteCallback;
 
 void func_002544A8(void) {
 }
 
-void func_002544B0(s32 arg0) {
-    D_0040A300 = arg0;
+void mcSetCompleteCallback(s32 arg0) {
+    mcCompleteCallback = arg0;
 }

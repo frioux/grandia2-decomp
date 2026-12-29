@@ -37,7 +37,7 @@ typedef struct Obj {
 extern Tri *D_00238DF0;
 
 s32 func_001DB8F8(u8 *);
-void func_001DC380(Tri *);
+void MapPolyAdd(Tri *);
 s32 func_001DF0C8(Vec4 *, Tri *, f32);
 s32 func_001DF268(Vec4 *, Tri *, f32);
 
@@ -126,7 +126,7 @@ void func_001DC430(Obj *o, f32 *pos, f32 r) {
                     if (func_001DF0C8(&at, D_00238DF0, r) && func_001DF268(&at, D_00238DF0, r)) {
                         D_00238DF0->attr = (s32)o;
                         D_00238DF0->unk34 = 30.0f;
-                        func_001DC380(D_00238DF0);
+                        MapPolyAdd(D_00238DF0);
                     }
                     cmd += step + extra;
                     if (0.0f < sign) {

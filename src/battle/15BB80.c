@@ -1,4 +1,5 @@
 #include "common.h"
+#include "slots.h"
 
 /* An actor as the choice of a move sees it. */
 typedef struct {
@@ -47,7 +48,7 @@ s32 func_0015BB80(Actor *actor, s32 slot, s32 target) {
     Choice *choice = &D_00161AFC[*actor->record][slot];
 
     if (!(actor->status & 0x40) && choice->level > 0) {
-        if (actor->unk144 >= (s32)(*(f32 (**)(f32))0x10193C)(gPartyMoves[choice->move].cost * D_00166028[actor->index] + 0.001f)) {
+        if (actor->unk144 >= (s32)floorf(gPartyMoves[choice->move].cost * D_00166028[actor->index] + 0.001f)) {
             actor->move = choice->move;
             actor->level = choice->level;
             actor->target = target;

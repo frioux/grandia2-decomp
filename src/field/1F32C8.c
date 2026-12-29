@@ -1,8 +1,8 @@
 #include "common.h"
 
-extern u8 *D_00236E28;
+extern u8 *gScriptVars;
 
-s32 func_001F32C8(s16 type, s16 index) {
+s32 EvtFlagGetByType(s16 type, s16 index) {
     u8 *flags;
     s32 byte;
     s32 bit;
@@ -11,25 +11,25 @@ s32 func_001F32C8(s16 type, s16 index) {
     bit = index & 7;
     switch (type) {
     case 0:
-        flags = D_00236E28 + (byte + 0x80);
+        flags = gScriptVars + (byte + 0x80);
         break;
     case 1:
-        flags = D_00236E28 + (byte + 0x100);
+        flags = gScriptVars + (byte + 0x100);
         break;
     case 2:
-        flags = D_00236E28 + (byte + 0x140);
+        flags = gScriptVars + (byte + 0x140);
         break;
     case 3:
-        flags = D_00236E28 + (byte + 0x150);
+        flags = gScriptVars + (byte + 0x150);
         break;
     case 4:
-        flags = D_00236E28 + (byte + 0x1F0);
+        flags = gScriptVars + (byte + 0x1F0);
         break;
     case 5:
-        flags = D_00236E28 + (byte + 0x210);
+        flags = gScriptVars + (byte + 0x210);
         break;
     case 6:
-        flags = D_00236E28 + (byte + 0x218);
+        flags = gScriptVars + (byte + 0x218);
         break;
     default:
         return 0;

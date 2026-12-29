@@ -1,31 +1,32 @@
 #include "common.h"
+#include "ninja.h"
 
-void func_00189A70(void *arg0, void *arg1) {
-    *(s32 *)((u8 *)(arg1) + 0) = (s32) *(s32 *)((u8 *)(arg0) + 0x14);
-    *(s32 *)((u8 *)(arg1) + 4) = (s32) *(s32 *)((u8 *)(arg0) + 0x18);
-    *(s32 *)((u8 *)(arg1) + 8) = (s32) *(s32 *)((u8 *)(arg0) + 0x1C);
+void ObjGetAngleC(NJS_OBJECT *o, s32 *ang) {
+    ang[0] = o->ang[0];
+    ang[1] = o->ang[1];
+    ang[2] = o->ang[2];
 }
 
-void func_00189A90(void *arg0, void *arg1) {
-    *(f32 *)((u8 *)(arg1) + 0) = (f32) *(f32 *)((u8 *)(arg0) + 0x20);
-    *(f32 *)((u8 *)(arg1) + 4) = (f32) *(f32 *)((u8 *)(arg0) + 0x24);
-    *(f32 *)((u8 *)(arg1) + 8) = (f32) *(f32 *)((u8 *)(arg0) + 0x28);
+void ObjGetScaleC(NJS_OBJECT *o, NJS_VECTOR *scl) {
+    scl->x = o->scl.x;
+    scl->y = o->scl.y;
+    scl->z = o->scl.z;
 }
 
-void func_00189AB0(void *arg0, f32 *arg1, f32 *arg2, f32 *arg3) {
-    *arg1 = *(f32 *)((u8 *)(arg0) + 0x20);
-    *arg2 = *(f32 *)((u8 *)(arg0) + 0x24);
-    *arg3 = *(f32 *)((u8 *)(arg0) + 0x28);
+void ObjGetScaleXYZC(NJS_OBJECT *o, f32 *x, f32 *y, f32 *z) {
+    *x = o->scl.x;
+    *y = o->scl.y;
+    *z = o->scl.z;
 }
 
-void func_00189AD0(void *arg0, void *arg1) {
-    *(f32 *)((u8 *)(arg0) + 8) = (f32) (*(f32 *)((u8 *)(arg0) + 8) + *(f32 *)((u8 *)(arg1) + 0));
-    *(f32 *)((u8 *)(arg0) + 0xC) = (f32) (*(f32 *)((u8 *)(arg0) + 0xC) + *(f32 *)((u8 *)(arg1) + 4));
-    *(f32 *)((u8 *)(arg0) + 0x10) = (f32) (*(f32 *)((u8 *)(arg0) + 0x10) + *(f32 *)((u8 *)(arg1) + 8));
+void ObjTranslateC(NJS_OBJECT *o, NJS_VECTOR *d) {
+    o->pos.x += d->x;
+    o->pos.y += d->y;
+    o->pos.z += d->z;
 }
 
-void func_00189B08(void *arg0, f32 fparg0, f32 fparg1, f32 fparg2) {
-    *(f32 *)((u8 *)(arg0) + 8) = (f32) (*(f32 *)((u8 *)(arg0) + 8) + fparg0);
-    *(f32 *)((u8 *)(arg0) + 0xC) = (f32) (*(f32 *)((u8 *)(arg0) + 0xC) + fparg1);
-    *(f32 *)((u8 *)(arg0) + 0x10) = (f32) (*(f32 *)((u8 *)(arg0) + 0x10) + fparg2);
+void ObjTranslateXYZC(NJS_OBJECT *o, f32 x, f32 y, f32 z) {
+    o->pos.x += x;
+    o->pos.y += y;
+    o->pos.z += z;
 }

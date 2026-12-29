@@ -50,11 +50,11 @@ typedef struct {
     u8 unk22[0x2E];
 } Record;
 
-extern Actor D_00161B18[];
+extern Actor btlUnits[];
 extern Record *D_00161B00;
-extern f32 D_0016564C;
+extern f32 btlAverageSpeed;
 extern s32 D_00164AC8;
-extern s32 D_00165640;
+extern s32 btlPhase;
 extern s32 func_00159610(Actor *, s32, s32);
 extern f32 func_0010C130(Actor *, s32, s32);
 extern void func_0010C908(Actor *, f32);
@@ -82,8 +82,8 @@ void func_00152E28(Actor *actor) {
     case 0:
         actor->unkC0 = 1;
         actor->charge = D_00161B00[data->record - 1].time * 0.0001f;
-        actor->rate = actor->speedStat / D_0016564C / (D_00164AC8 * 60.0f + 240.0f);
-        if (actor->target < 4 || D_00161B18[actor->target].state < 0x40) {
+        actor->rate = actor->speedStat / btlAverageSpeed / (D_00164AC8 * 60.0f + 240.0f);
+        if (actor->target < 4 || btlUnits[actor->target].state < 0x40) {
             actor->target = func_00159610(actor, 0, 0x1004);
         }
         actor->sub = 0;
@@ -113,7 +113,7 @@ void func_00152E28(Actor *actor) {
             actor->sub++;
         case 1:
             func_0010C1B0(actor);
-            if (actor->charge <= 0.0f || D_00165640 != 0x80) {
+            if (actor->charge <= 0.0f || btlPhase != 0x80) {
                 actor->sub = 0;
                 actor->step++;
             }

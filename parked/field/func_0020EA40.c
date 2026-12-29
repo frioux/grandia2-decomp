@@ -32,15 +32,15 @@ typedef struct {
 } S23A918;
 
 extern S20EA40File *D_00248F68;
-extern s32 *D_0023A3D4;
-extern s32 D_0023A1F0;
+extern s32 *gFieldWorkBuffer;
+extern s32 gFldTreasurePool;
 extern S20EA40Ids *D_0023AD1C;
 extern s32 D_0023AD20;
 extern u32 *D_0023AD4C;
 extern S23A918 D_0023A918;
-extern void func_00233048(void);
-extern void func_002093F8(s32 *);
-extern void func_00234420(void *, u32 *, u32);
+extern void FileChunkParse(void);
+extern void MdlPoolSelect(s32 *);
+extern void ChrModelRemapTextureIds(void *, u32 *, u32);
 extern S20EA40Entry *func_0020ECD0(void *, s32);
 
 void func_0020EA40(void) {
@@ -51,11 +51,11 @@ void func_0020EA40(void) {
     u32 j;
     u32 k;
 
-    D_00248F68 = (S20EA40File *)D_0023A3D4;
+    D_00248F68 = (S20EA40File *)gFieldWorkBuffer;
     pos = 0;
     n = 0;
-    func_00233048();
-    func_002093F8(&D_0023A1F0);
+    FileChunkParse();
+    MdlPoolSelect(&gFldTreasurePool);
     for (i = 0; i < D_00248F68->count; i++) {
         if (D_00248F68->chunks[pos].tag == 0x594D4D44) {
             pos++;
@@ -79,7 +79,7 @@ void func_0020EA40(void) {
                     }
                 }
                 *D_0023AD4C = D_0023AD1C->count;
-                func_00234420(data, D_0023AD4C, D_0023AD1C->count);
+                ChrModelRemapTextureIds(data, D_0023AD4C, D_0023AD1C->count);
             }
             D_0023AD1C = 0;
             entry = func_0020ECD0(data, D_0023AD20);

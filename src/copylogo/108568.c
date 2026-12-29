@@ -1,4 +1,5 @@
 #include "common.h"
+#include "slots.h"
 
 typedef struct {
     f32 x;
@@ -25,5 +26,5 @@ void func_00108568(s8 unused) {
     sprite->unk14 = 0;
     sprite->texture = D_00108900;
     sprite->rect = D_00108908;
-    (*(void (**)(Sprite *, f32, s32, s32))0x100614)(sprite, -1500.0f, 0, 0x21);
+    (*(void (**)(Sprite *, f32, s32, s32))njDrawSprite2DSlot)(sprite, -1500.0f, 0, 0x21);
 }

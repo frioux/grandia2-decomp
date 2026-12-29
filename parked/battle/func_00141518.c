@@ -1,6 +1,7 @@
 /* Parked: score 2453. Popup set-up; frame and register use still far off. */
 #include "common.h"
 #include "battle.h"
+#include "slots.h"
 
 typedef struct {
     s32 time;
@@ -21,7 +22,7 @@ typedef struct {
 extern Popup141518 *D_001703F8;
 extern void *func_0010F410(s32);
 
-#define mAlloc (*(void *(**)(s32))0x1017A8)
+#define mAlloc (*(void *(**)(s32))memAllocSlot)
 
 /* Makes the popup of an owner, or restarts it for a new one. */
 void func_00141518(s32 owner, s32 arg) {
@@ -41,14 +42,14 @@ void func_00141518(s32 owner, s32 arg) {
         D_001703F8->unk44 = 0.0f;
         image = mAlloc(0x4000);
         *(s32 *)image = 0;
-        (*(s32 (**)(s32 *, void *, s32, s32, s32))0x100A18)(header, image, 0x8902, 0x100, 0x20);
+        (*(s32 (**)(s32 *, void *, s32, s32, s32))njSetTextureInfoSlot)(header, image, 0x8902, 0x100, 0x20);
         D_001703F8->cursor = D_001703F8->lines;
         D_001703F8->count = 2;
         line = D_001703F8->lines;
         for (i = 2; i > 0; i--, line += 0xC) {
-            (*(void (**)(u8 *, s32 *, s32, f32))0x100A20)(line, header, i + 0x120, 4.0f);
+            (*(void (**)(u8 *, s32 *, s32, f32))njSetTextureNameSlot)(line, header, i + 0x120, 4.0f);
     }
-        (*(void (**)(u8 **))0x10077C)(&D_001703F8->cursor);
+        (*(void (**)(u8 **))njLoadTextureSlot)(&D_001703F8->cursor);
         mAllocFree(image);
     } else if (D_001703F8->owner != owner) {
         D_001703F8->arg = arg;

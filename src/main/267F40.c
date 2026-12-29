@@ -4,27 +4,27 @@ typedef struct {
     s32 type;
     u8 pad[0x68];
 } E;
-extern E D_00B891F0[];
-extern s32 D_00B891EC;
-extern E *D_00BB5760[];
-extern s32 D_00BB5C10;
+extern E thDrawEntries[];
+extern s32 thDrawEntryCount;
+extern E *thModifierEntries[];
+extern s32 thModifierEntryCount;
 extern char D_003FDC10[];
 extern char D_003FDC40[];
 extern void scePrintf(char *, ...);
 
-E *func_00267F40(void) {
+E *__th_drawentry_modifier(void) {
     E *e;
 
-    if (D_00B891EC >= 0x640) {
-        scePrintf(D_003FDC10, D_00B891EC);
-        return D_00BB5760[0];
+    if (thDrawEntryCount >= 0x640) {
+        scePrintf(D_003FDC10, thDrawEntryCount);
+        return thModifierEntries[0];
     }
-    if (D_00BB5C10 >= 0x12C) {
-        scePrintf(D_003FDC40, D_00BB5C10);
-        return D_00BB5760[0x12C - 1];
+    if (thModifierEntryCount >= 0x12C) {
+        scePrintf(D_003FDC40, thModifierEntryCount);
+        return thModifierEntries[0x12C - 1];
     }
-    e = &D_00B891F0[D_00B891EC++];
-    D_00BB5760[D_00BB5C10++] = e;
+    e = &thDrawEntries[thDrawEntryCount++];
+    thModifierEntries[thModifierEntryCount++] = e;
     e->type = 1;
     return e;
 }

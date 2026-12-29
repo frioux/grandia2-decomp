@@ -1,16 +1,9 @@
 #include "common.h"
+#include "snd_manager.h"
 
-typedef struct {
-    s16 key;
-    u16 value;
-} Entry17FBD0;
-typedef struct {
-    s32 count;
-    Entry17FBD0 entries[0x100];
-} Table17FBD0;
 extern Table17FBD0 D_00237248;
 
-s32 func_0019C550(s32 key) {
+s32 SndLimitRemove(s32 key) {
     s32 i;
     Table17FBD0 *t = &D_00237248;
 

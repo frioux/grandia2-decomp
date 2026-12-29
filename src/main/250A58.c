@@ -2,27 +2,27 @@
 
 extern s32 printf(const char *, ...);
 extern char D_003FA940[], D_003FA950[], D_003FA958[], D_003FA968[], D_003FA978[], D_003FA988[];
-extern s32 func_0025EF30(void);
-extern void func_0025C598(f32, f32);
-extern void func_00259688(s32, s32, s32, s32, s32);
-extern void func_00254CD0(char *);
-extern u8 D_002B3630[], D_002B35D8[][0xC], D_002AF460[];
-extern void func_002595D8(u8 *, s32);
-extern void *D_002B3628;
-extern void *func_0025F090(s32);
-extern void func_00259660(void *, s32);
-extern void func_0025D268(u8 *, char *, s32, s32);
-extern s32 func_0025A028(u8 *);
-extern void func_0025F000(void *);
-extern void func_00258FD0(void);
-extern void func_0025D238(u8 *);
+extern s32 syCblCheckBroadcast(void);
+extern void njSetAspect(f32, f32);
+extern void njInitVertexBuffer(s32, s32, s32, s32, s32);
+extern void gdFsChangeDir(char *);
+extern u8 sysAlertTexMemList[], sysAlertTexNames[][0xC], sysAlertTexlist[];
+extern void njInitTexture(u8 *, s32);
+extern void *sysAlertTextureBuffer;
+extern void *memAlloc(s32);
+extern void njInitTextureBuffer(void *, s32);
+extern void njSetTextureName(u8 *, char *, s32, s32);
+extern s32 njLoadTexture(u8 *);
+extern void memFree(void *);
+extern void njExitTexture(void);
+extern void njSetTexture(u8 *);
 
-void func_00250A58(void) {
+void initAlert(void) {
     f32 y;
 
     printf(D_003FA940);
     {
-        s32 type = func_0025EF30();
+        s32 type = syCblCheckBroadcast();
 
         if (type == 1) {
             goto one;
@@ -44,21 +44,21 @@ void func_00250A58(void) {
         y = 1.09f;
     done:;
     }
-    func_0025C598(1.0f, y);
-    func_00259688(0x27100, 0, 0x27100, 0, 0);
-    func_00254CD0(D_003FA950);
-    func_002595D8(D_002B3630, 0x80);
-    D_002B3628 = func_0025F090(0x200080);
-    func_00259660(D_002B3628, 0x200080);
-    func_0025D268(D_002B35D8[0], D_003FA958, 0, 0x800000);
-    func_0025D268(D_002B35D8[1], D_003FA968, 1, 0x800000);
-    func_0025D268(D_002B35D8[2], D_003FA978, 2, 0x800000);
-    func_0025D268(D_002B35D8[3], D_003FA988, 3, 0x800000);
-    if (func_0025A028(D_002AF460) == -1) {
-        func_0025F000(D_002B3628);
-        func_00258FD0();
+    njSetAspect(1.0f, y);
+    njInitVertexBuffer(0x27100, 0, 0x27100, 0, 0);
+    gdFsChangeDir(D_003FA950);
+    njInitTexture(sysAlertTexMemList, 0x80);
+    sysAlertTextureBuffer = memAlloc(0x200080);
+    njInitTextureBuffer(sysAlertTextureBuffer, 0x200080);
+    njSetTextureName(sysAlertTexNames[0], D_003FA958, 0, 0x800000);
+    njSetTextureName(sysAlertTexNames[1], D_003FA968, 1, 0x800000);
+    njSetTextureName(sysAlertTexNames[2], D_003FA978, 2, 0x800000);
+    njSetTextureName(sysAlertTexNames[3], D_003FA988, 3, 0x800000);
+    if (njLoadTexture(sysAlertTexlist) == -1) {
+        memFree(sysAlertTextureBuffer);
+        njExitTexture();
     } else {
-        func_0025F000(D_002B3628);
-        func_0025D238(D_002AF460);
+        memFree(sysAlertTextureBuffer);
+        njSetTexture(sysAlertTexlist);
     }
 }

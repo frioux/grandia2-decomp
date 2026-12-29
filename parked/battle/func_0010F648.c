@@ -1,7 +1,7 @@
 /* Parked: score 630 (levers). */
 #include "common.h"
 
-u8 *func_0010F648(u32 *base, u8 *list) {
+u8 *RelocateByPof0(u32 *base, u8 *list) {
     u32 *p;
     u32 *start;
     s32 count;

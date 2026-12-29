@@ -1,20 +1,21 @@
 #include "common.h"
+#include "slots.h"
 
-extern s32 func_001FA328(void);
-extern void func_001F8288(void);
+extern s32 FieldSoftResetRequested(void);
+extern void FieldSoftReset(void);
 
-s32 func_00207BD8(s32 a, s32 b, s32 c) {
+s32 FieldGdFsRead(s32 a, s32 b, s32 c) {
     s32 result;
 
-    while ((*(s32 (**)(void))0x10036C)() != 0) {
-        if (func_001FA328() == 1) {
-            func_001F8288();
+    while (gdFsGetReadingFile() != 0) {
+        if (FieldSoftResetRequested() == 1) {
+            FieldSoftReset();
         }
     }
-    result = (*(s32 (**)(s32, s32, s32))0x10038C)(a, b, c);
+    result = gdFsRead(a, b, c);
     if (result != 0) {
-        if (func_001FA328() == 1) {
-            func_001F8288();
+        if (FieldSoftResetRequested() == 1) {
+            FieldSoftReset();
         }
         return result;
     }

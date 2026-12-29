@@ -1,5 +1,6 @@
 /* Parked: score 8441. Creates and places the enemies; loop registers and the order of the loads differ. */
 #include "common.h"
+#include "slots.h"
 
 typedef struct {
     f32 x;
@@ -109,14 +110,13 @@ typedef struct {
 
 extern Encounter D_001655C8;
 extern Actor D_00162468[];
-extern Record D_00163A88[];
+extern Record btlEnemies[];
 extern s32 D_00164ACC;
 extern s32 D_00164AD4;
 extern s32 D_00164AF8[];
 extern s32 gSpecialBattle;
 extern void func_0014BF38(Actor *actor, Record *record);
 
-#define Random (*(s32 (**)(void))0x101970)
 
 static inline void SetMotion(Actor *actor, Motion *motion, s32 flags, f32 start) {
     u32 frames = motion->frames;
@@ -154,7 +154,7 @@ void func_0014C290(Point *places) {
             Actor *actor = &D_00162468[count];
             Record *record;
 
-            record = D_00163A88;
+            record = btlEnemies;
             for (j = 0; j < 8; j++, record++) {
                 if (record->id == D_001655C8.ids[i]) {
                     break;
@@ -164,7 +164,7 @@ void func_0014C290(Point *places) {
                 break;
             }
             actor->unk8 = 5;
-            actor->data = &D_00163A88[j];
+            actor->data = &btlEnemies[j];
             {
                 Motion *motion = record->motion;
                 s32 flags = record->motionFlags;
@@ -238,7 +238,7 @@ void func_0014C290(Point *places) {
         }
         for (i = 0; i < D_00164ACC; i++) {
             for (j_n5 = i + 1; j_n5 < D_00164ACC; j_n5++) {
-                if (Random() * (1.0f / 32768.0f) < 0.5f) {
+                if (syRand() * (1.0f / 32768.0f) < 0.5f) {
                     s32 swap = order[j_n5];
 
                     order[j_n5] = order[i];
@@ -260,7 +260,7 @@ void func_0014C290(Point *places) {
         order[i] = i;
     }
     for (i_n8 = 0; i_n8 < D_00164ACC; i_n8++) {
-        weight[i_n8] = (f32)D_00162468[i_n8].data->weight / (f32)total * (Random() * (1.0f / 32768.0f));
+        weight[i_n8] = (f32)D_00162468[i_n8].data->weight / (f32)total * (syRand() * (1.0f / 32768.0f));
     }
     for (i_n9 = 0; i_n9 < D_00164ACC - 1; i_n9++) {
         for (j_n10 = i_n9 + 1; j_n10 < D_00164ACC; j_n10++) {

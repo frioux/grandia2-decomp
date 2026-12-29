@@ -8,30 +8,30 @@ typedef struct {
 } sceSifClientData;
 
 #define UNCACHED(p) ((u32)(p) | 0x20000000)
-extern volatile s32 D_003F9F50;
-extern volatile s32 D_003F9F54;
-extern volatile s32 D_003F9F58;
+extern volatile s32 _sceCdNCmdSema;
+extern volatile s32 _sceCdSCmdSema;
+extern volatile s32 _sceCdCbSema;
 extern volatile s32 _sceCdCbCmd;
-extern s32 D_01147500[];
-extern sceSifClientData D_01147920;
-s32 func_00295EB8(s32);
+extern s32 _sceCdSCmdRecvBuf[];
+extern sceSifClientData _sceCdSCmdClient;
+s32 _sceCdCheckSCmd(s32);
 s32 sceSifCallRpc(sceSifClientData *, s32, s32, void *, s32, void *, s32, void *, void *);
 void SignalSema(s32);
 
-s32 func_00296508(void) {
+s32 sceCdGetReadPos(void) {
     s32 *buf;
 
-    if (func_00295EB8(0x1E) == 0) {
+    if (_sceCdCheckSCmd(0x1E) == 0) {
         return 0;
     }
-    buf = D_01147500;
+    buf = _sceCdSCmdRecvBuf;
     _sceCdCbCmd = 8;
-    if (sceSifCallRpc(&D_01147920, 0x16, 0, NULL, 0, buf, 4, NULL, NULL) < 0) {
-        SignalSema(D_003F9F54);
+    if (sceSifCallRpc(&_sceCdSCmdClient, 0x16, 0, NULL, 0, buf, 4, NULL, NULL) < 0) {
+        SignalSema(_sceCdSCmdSema);
         _sceCdCbCmd = 0;
         return 0;
     }
     _sceCdCbCmd = 0;
-    SignalSema(D_003F9F54);
+    SignalSema(_sceCdSCmdSema);
     return *(s32 *)UNCACHED(buf);
 }

@@ -32,13 +32,13 @@ s32 SePlayEx(s32 sound, s32 arg1, s32 arg2, s32 arg3) {
     /* The loop that runs once is what gets the disc's instruction order. */
     do {
         request.unk10 = arg3;
-        if (mSdPlay(&request) != 0) {
+        if (sdPlay(&request) != 0) {
             mSdStop(D_0016CB3C);
         }
         volume.volume = 0xFF;
         volume.handle = D_0016CB3C;
     } while (0);
     volume.time = 0;
-    mSdSetVolume(&volume);
+    sdSetVolume(&volume);
     return D_0016CB3C;
 }

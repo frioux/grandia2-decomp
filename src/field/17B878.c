@@ -54,10 +54,10 @@ void DebugProgramCallPage(void) {
             break;
         }
     }
-    DebugPuts(0xA0002, STR_0023C718);
-    DebugPuts((D_002364F4 + 4) | 0x10000, D_0023C508);
-    DebugPrintf(0x20004, STR_0023C728, D_002364F8[D_00236520]);
+    njPrintC(0xA0002, STR_0023C718);
+    njPrintC((D_002364F4 + 4) | 0x10000, D_0023C508);
+    njPrint(0x20004, STR_0023C728, D_002364F8[D_00236520]);
     if (D_00236520 == 0) {
-        DebugPrintf(0x20005, STR_0023C740, D_00236524);
+        njPrint(0x20005, STR_0023C740, D_00236524);
     }
 }

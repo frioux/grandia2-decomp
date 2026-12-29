@@ -16,15 +16,15 @@ void func_0017AF78(s32 kind) {
     }
 }
 
-extern s32 D_00187B38;
-extern void func_0017AA10(s32 i, void *out);
-extern void func_0017A0D8(s32 a, void *b);
+extern s32 gCardState;
+extern void CardFileName(s32 i, void *out);
+extern void CardDeleteFile(s32 a, void *b);
 
-void func_0017AFD0(s32 arg0, s32 arg1) {
+void CardDeleteSlot(s32 arg0, s32 arg1) {
     u8 unused[0x60];
     u8 buffer[0x20];
 
-    func_0017AA10(arg1 & 0xFF, buffer);
-    func_0017A0D8(arg0, buffer);
-    D_00187B38 = 4;
+    CardFileName(arg1 & 0xFF, buffer);
+    CardDeleteFile(arg0, buffer);
+    gCardState = 4;
 }

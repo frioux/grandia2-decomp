@@ -1,5 +1,6 @@
 /* FieldHeapFree: the search loop exit is laid out differently. */
 #include "common.h"
+#include "slots.h"
 
 typedef struct {
     void *block;
@@ -24,7 +25,7 @@ void FieldHeapFree(void *block) {
     count = D_0023A440.count;
     for (i = count - 1; i >= 0; i--) {
         if (D_0023A440.entries[i].block == block) {
-            (*(void (**)(void *)) 0x101798)(block);
+            memFree(block);
             for (j = i; j < count; j++) {
                 D_0023A440.entries[j].block = D_0023A440.entries[j + 1].block;
                 D_0023A440.entries[j].size = D_0023A440.entries[j + 1].size;

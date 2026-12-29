@@ -7,7 +7,7 @@ typedef f32 sceVu0FVECTOR[4];
 typedef f32 sceVu0FMATRIX[4][4];
 typedef s32 sceVu0IVECTOR[4];
 
-extern s128 D_003F9620[];
+extern s128 sceVpu0ResetPacket[];
 
 void sceVu0DropShadowMatrix(sceVu0FMATRIX m, sceVu0FVECTOR lp, f32 a, f32 b, f32 c, s32 mode) {
     if (mode) {
@@ -237,6 +237,6 @@ void sceVpu0Reset(void) {
         "ori $8, $8, 2\n"
         "ctc2 $8, $vi28\n"
         "sync.p\n");
-    *(volatile s128 *)0x10004000 = D_003F9620[0];
-    *(volatile s128 *)0x10004000 = D_003F9620[1];
+    *(volatile s128 *)0x10004000 = sceVpu0ResetPacket[0];
+    *(volatile s128 *)0x10004000 = sceVpu0ResetPacket[1];
 }

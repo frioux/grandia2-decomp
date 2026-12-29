@@ -46,7 +46,7 @@ high byte groups maps into areas: changing it reloads extra data.
    - step 0 falls into step 1;
    - step 1 calls `FieldMapLoad(gFieldMapRequest)` each frame until it returns
      1 (skipped when the number did not change);
-   - step 2, when the area changed, calls `func_0019CB00(map & 0xFF00)`;
+   - step 2, when the area changed, calls `SndLoadGroupBank(map & 0xFF00)`;
    - step 3 calls `MsgMapReset` (clears the script variables of the map),
      sets `gFieldMap` and returns 1.
 5. **Start**: the later steps of the transition (matched).
@@ -54,11 +54,11 @@ high byte groups maps into areas: changing it reloads extra data.
 | step | state 1 (`FieldStateMapChange`) | state 5 (`FieldStateMapChange1000`) |
 |---|---|---|
 | 2 | requests message 0x1000 of the new map | the same |
-| 3 | `MsgTick` until that message ends, then `MsgRunBuiltin` | `MsgTick` until it ends, then waits for `func_001A2D20` |
+| 3 | `MsgTick` until that message ends, then `MsgRunBuiltin` | `MsgTick` until it ends, then waits for `MenuLoadResources` |
 | 4 | `MsgTick` until the built-in message ends | requests message 0x1001 |
 | 5 | waits for `func_00225B28` | waits for `func_001C58C0` (the screen's own loading), then state 6 |
 | 6 | waits for `func_0021FC10` | |
-| 7 | waits for `func_001A2D20` (party data) | |
+| 7 | waits for `MenuLoadResources` (party data) | |
 | 8 | requests message 0x1001 | |
 | 9 | places the player at `gFieldEntry` (`FieldPlaceAtEntry`), requests message 0xE000, clears the program argument, enters state 2 and fades in | |
 

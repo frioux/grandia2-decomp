@@ -1,7 +1,7 @@
 #include "common.h"
 
-extern void func_00214448(void);
+extern void MtxSetTranslationVec(void);
 
-void func_00214658(void) {
-    func_00214448();
+void MtxTranslateVec(void) {
+    MtxSetTranslationVec();
 }

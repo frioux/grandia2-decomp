@@ -1,4 +1,5 @@
 #include "common.h"
+#include "slots.h"
 
 extern s32 D_16C330;
 
@@ -14,7 +15,7 @@ void func_0010F3B0(void) {
         var_s1 -= 1;
         var_s0 += 1;
         if (temp_v0 != 0) {
-            (*(s32 (**)(s32))0x101798)(temp_v0);
+            (*(s32 (**)(s32))memFreeSlot)(temp_v0);
         }
     } while (var_s1 >= 0);
 }

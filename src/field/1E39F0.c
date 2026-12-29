@@ -1,18 +1,19 @@
 #include "common.h"
+#include "field_occ.h"
 
-extern s32 func_00207490(s32);
-extern void *D_00238F68[];
+extern void *FldMemAlloc(s32 size);
 
-void func_001E39F0(s32 arg0) {
-    s32 temp_v0;
-    *((s32 *) (((u8 *) D_00238F68[0]) + 0)) = arg0;
-    if (arg0 != 0) {
-        temp_v0 = func_00207490(arg0 * 0x78);
-        if (temp_v0 != 0) {
-            *((s32 *) (((u8 *) D_00238F68[0]) + 4)) = temp_v0;
+void OccAlloc(s32 count) {
+    OccEntry *items;
+
+    occTable->count = count;
+    if (count != 0) {
+        items = FldMemAlloc(count * sizeof(OccEntry));
+        if (items != NULL) {
+            occTable->items = items;
             return;
         }
-        *((s32 *) (((u8 *) D_00238F68[0]) + 0)) = 0;
-        *((s32 *) (((u8 *) D_00238F68[0]) + 4)) = 0;
+        occTable->count = 0;
+        occTable->items = NULL;
     }
 }

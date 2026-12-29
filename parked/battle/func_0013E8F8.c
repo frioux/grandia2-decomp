@@ -1,5 +1,6 @@
 /* Parked: score 7440. Builds the battle menu's list; the frame is 16 bytes too large (two constants get hoisted). */
 #include "common.h"
+#include "slots.h"
 
 typedef struct  {
     s32 character;
@@ -172,7 +173,7 @@ void func_0013E8F8(void) {
                 if (learned->level > 0) {
                     *(list++) = inline_fn(learned);
                     *entry = learned->level;
-                    if ((((s32) (*((f32 (**)(f32)) 0x10193C))((D_00166028[actor->index] * gPartyMoves[inline_fn(learned)].cost) + 0.001f)) > actor->mp) || (actor->status & 0x40)) {
+                    if ((((s32) floorf((D_00166028[actor->index] * gPartyMoves[inline_fn(learned)].cost) + 0.001f)) > actor->mp) || (actor->status & 0x40)) {
                         *entry += 0x100;
                     }
                 } else {
@@ -201,7 +202,7 @@ void func_0013E8F8(void) {
                     if (learned->level > 0) {
                         *(list++) = inline_fn(learned);
                         entries[n] = learned->level;
-                        if (((((s32) (*((f32 (**)(f32)) 0x10193C))((gPartyMoves[learned->move].cost * D_00166058[actor->index]) + 0.001f)) > actor->sp) || (actor->status & 0x20)) || (actor->flags & 0x800)) {
+                        if (((((s32) floorf((gPartyMoves[learned->move].cost * D_00166058[actor->index]) + 0.001f)) > actor->sp) || (actor->status & 0x20)) || (actor->flags & 0x800)) {
                             entries[n] += 0x100;
                         }
                     } else {

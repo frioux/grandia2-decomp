@@ -1,14 +1,14 @@
 #include "common.h"
 
-extern s32 D_002E6AF0;
-extern s32 *D_0040A71C;
-extern s32 *D_0040A718;
-extern s32 D_0040A724;
-extern s32 D_0040A6D0;
+extern s32 movPicture;
+extern s32 *movPlayerHandlePtr;
+extern s32 *movPlayerHandle;
+extern s32 movSizeCallback;
+extern s32 movPlayerWork;
 
-void func_00256A20(void) {
-    D_0040A718 = &D_0040A6D0;
-    D_0040A71C = (s32 *)&D_0040A718;
-    D_0040A724 = 0;
-    D_002E6AF0 = 0;
+void movPlayerInit(void) {
+    movPlayerHandle = &movPlayerWork;
+    movPlayerHandlePtr = (s32 *)&movPlayerHandle;
+    movSizeCallback = 0;
+    movPicture = 0;
 }

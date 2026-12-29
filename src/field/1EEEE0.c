@@ -1,24 +1,5 @@
 #include "common.h"
-
-typedef struct OccEntry {
-    s16 timer;
-    s16 state;
-    u8 pad4[0x12];
-    u16 flags;
-    u8 pad18[8];
-} OccEntry;
-
-typedef struct OccChrMove {
-    s16 target;
-    s16 id;
-    f32 pos[3];
-    f32 speed;
-    s16 yaw;
-    s16 mode;
-    s16 time;
-    s16 area;
-    f32 vel[3];
-} OccChrMove;
+#include "field_occ.h"
 
 typedef struct OccModel {
     u8 pad0[8];
@@ -41,19 +22,19 @@ typedef struct OccFoe {
     void *area;
 } OccFoe;
 
-OccChr *func_001D51C8(s32);
-OccFoe *func_0020D248(s32);
-OccFoe *func_001CEE38(s32);
-void *func_001E1B18(s32);
-s32 func_001F32C8(s32, s32);
-s32 func_001F33D8(s16, s16, s32);
-void func_001E7800(void *, s32, s32);
-void func_001E7620(void *, s32);
-void func_001F7758(void *, f32 *, s32, f32);
-void func_001F78D0(void *, f32 *, s32, f32);
+OccChr *ChrTenantGet(s32);
+OccFoe *PartyGetMemberById(s32);
+OccFoe *PartyMemberGet(s32);
+void *EvtAreaGet(s32);
+s32 EvtFlagGetByType(s32, s32);
+s32 EvtFlagSetByType(s16, s16, s32);
+void ChrObjSetFlagsOccOp(void *, s32, s32);
+void ChrObjSetMotionNumberOccOp(void *, s32);
+void FldObjMoveTo(void *, f32 *, s32, f32);
+void FldObjMoveToDirect(void *, f32 *, s32, f32);
 
-void func_001EEEE0(OccEntry *o) {
-    OccChrMove *a = (OccChrMove *)((u8 *)(o) + 0x20);
+void OccChrMoveForwardStart(OccEntry *o) {
+    OccChrMove *a = (OccChrMove *)o->params.raw;
     s32 fl;
     s32 i;
     f32 f;
@@ -73,7 +54,7 @@ void func_001EEEE0(OccEntry *o) {
     }
     switch (a->target) {
     case 0: {
-        OccChr *c = func_001D51C8(a->id);
+        OccChr *c = ChrTenantGet(a->id);
         OccModel *m;
         if (c == 0 || (m = c->model) == 0) {
             break;
@@ -94,7 +75,7 @@ void func_001EEEE0(OccEntry *o) {
             if (a->mode != 0) {
                 return;
             }
-            func_001F7758(c, a->pos, fl, a->speed);
+            FldObjMoveTo(c, a->pos, fl, a->speed);
             NO_TAIL_CALL();
             return;
         }
@@ -111,9 +92,9 @@ void func_001EEEE0(OccEntry *o) {
         OccFoe *c;
         OccModel *m;
         if (a->target == 1) {
-            c = func_0020D248(a->id);
+            c = PartyGetMemberById(a->id);
         } else {
-            c = func_001CEE38(a->id);
+            c = PartyMemberGet(a->id);
         }
         if (c == 0 || (m = c->model) == 0) {
             break;
@@ -134,7 +115,7 @@ void func_001EEEE0(OccEntry *o) {
             if (a->mode != 0) {
                 return;
             }
-            func_001F78D0(c, a->pos, fl, a->speed);
+            FldObjMoveToDirect(c, a->pos, fl, a->speed);
             NO_TAIL_CALL();
             return;
         }
@@ -145,17 +126,17 @@ void func_001EEEE0(OccEntry *o) {
             c->angle = (s32)((double)a->yaw * 65536.0 / 360.0);
         }
         if (o->flags & 0x800) {
-            c->area = func_001E1B18(a->area);
+            c->area = EvtAreaGet(a->area);
         }
         return;
     }
     case 2: {
-        OccFoe *lead = func_001CEE38(0);
+        OccFoe *lead = PartyMemberGet(0);
         for (i = 1; i < 4; i++) {
-            OccFoe *q = func_001CEE38(i);
+            OccFoe *q = PartyMemberGet(i);
             if (q != 0) {
                 if (a->speed > 0.0f) {
-                    func_001F78D0(q, lead->model->pos, fl, a->speed);
+                    FldObjMoveToDirect(q, lead->model->pos, fl, a->speed);
                 } else {
                     OccModel *from = lead->model;
                     OccModel *to = q->model;
@@ -171,22 +152,22 @@ void func_001EEEE0(OccEntry *o) {
         return;
     }
     case 3: {
-        OccFoe *c = func_0020D248(9);
-        if (func_001F32C8(1, 0xCE) == 0) {
+        OccFoe *c = PartyGetMemberById(9);
+        if (EvtFlagGetByType(1, 0xCE) == 0) {
             if (a->speed > 0.0f) {
                 c->flags |= 0x40;
-                func_001E7800(c->model, 0x1C00, 1);
-                func_001E7800(c->model, 0x300, 0);
+                ChrObjSetFlagsOccOp(c->model, 0x1C00, 1);
+                ChrObjSetFlagsOccOp(c->model, 0x300, 0);
                 if (o->flags & 0x100) {
-                    func_001E7620(c->model, 4);
+                    ChrObjSetMotionNumberOccOp(c->model, 4);
                     NO_TAIL_CALL();
                 } else {
-                    func_001E7620(c->model, 2);
+                    ChrObjSetMotionNumberOccOp(c->model, 2);
                     NO_TAIL_CALL();
                 }
             } else {
                 c->flags &= ~0x40;
-                func_001F33D8(1, 0xCE, 1);
+                EvtFlagSetByType(1, 0xCE, 1);
                 NO_TAIL_CALL();
             }
             return;
@@ -194,15 +175,15 @@ void func_001EEEE0(OccEntry *o) {
         break;
     }
     case 4:
-        if (func_001F32C8(1, 0xCE) != 0) {
-            func_001F33D8(1, 0xCE, 0);
+        if (EvtFlagGetByType(1, 0xCE) != 0) {
+            EvtFlagSetByType(1, 0xCE, 0);
             o->timer = 0x5A;
             return;
         }
         break;
     case 6: {
-        OccFoe *lead = func_001CEE38(0);
-        OccChr *c = func_001D51C8(a->id);
+        OccFoe *lead = PartyMemberGet(0);
+        OccChr *c = ChrTenantGet(a->id);
         if (c != 0) {
             if (lead != 0) {
                 c->model->pos[0] = lead->model->pos[0];

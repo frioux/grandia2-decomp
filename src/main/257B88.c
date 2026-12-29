@@ -2,8 +2,8 @@
 
 extern char D_003FC0C8[];
 extern void scePrintf(char *);
-extern void func_00266490(s32);
-extern void func_00268540(s32, s32);
+extern void thCnkLightSet(s32);
+extern void thCnkDrawModel(s32, s32);
 
 void func_00257B88(void) {
 }
@@ -12,7 +12,7 @@ void njCnkSetUvScroll(void) {
     scePrintf(D_003FC0C8);
 }
 
-void func_00257BA0(s32 arg0) {
-    func_00266490(0x1E);
-    func_00268540(arg0, 0);
+void njCnkSimpleDrawModel(s32 arg0) {
+    thCnkLightSet(0x1E);
+    thCnkDrawModel(arg0, 0);
 }

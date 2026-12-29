@@ -29,8 +29,8 @@ typedef struct  {
     Texture *items;
     s32 count;
 } Bank;
-extern Party D_00163708[];
-extern s32 *D_00161874;
+extern Party btlParty[];
+extern s32 *btlReadBuffer;
 extern void *D_001657F0;
 extern Texture D_00165E00[];
 extern volatile Bank D_00165E40;
@@ -65,9 +65,9 @@ void func_0014FE08(Actor *actor) {
                     if (ArchiveReadAsync(2, 0x11, 0) != 0) {
                     image = images;
                     texture = D_00165E00;
-                    party = D_00163708;
+                    party = btlParty;
                     for (i = 3; i >= 0; i--) {
-                        ((void (*)(Image *, void *, s32, s32, s32)) (*((s32 *) 0x100A18)))(image, PackEntry(D_00161874, (party->character == 0) ? (0) : (party->character - 1)), 0, 0, 0);
+                        ((void (*)(Image *, void *, s32, s32, s32)) (*((s32 *) 0x100A18)))(image, PackEntry(btlReadBuffer, (party->character == 0) ? (0) : (party->character - 1)), 0, 0, 0);
                         {
                             u32 *p = ((u32 *(*)(s32 *, s32 *, u32)) (*((s32 *) 0x100778)))(sizeA, &baseA, image->words);
                             if (p != 0) {
@@ -81,7 +81,7 @@ void func_0014FE08(Actor *actor) {
                         party++;
                     }
                     for (i = 0; i < 1; i++) {
-                        ((void (*)(Image *, void *, s32, s32, s32)) (*((s32 *) 0x100A18)))(image, PackEntry(D_00161874, i + 7), 0, 0, 0);
+                        ((void (*)(Image *, void *, s32, s32, s32)) (*((s32 *) 0x100A18)))(image, PackEntry(btlReadBuffer, i + 7), 0, 0, 0);
                         {
                             u32 *p = ((u32 *(*)(s32 *, s32 *, u32)) (*((s32 *) 0x100778)))(sizeB, &baseB, image->words);
                             if (p != 0) {
@@ -110,8 +110,8 @@ void func_0014FE08(Actor *actor) {
                     D_00170908++;
                 } else {
                     D_00170904 = 1;
-                    D_001657F0 = PackEntryCopy(D_00161874, 8);
-                    BattleFree(D_00161874);
+                    D_001657F0 = PackEntryCopy(btlReadBuffer, 8);
+                    BattleFree(btlReadBuffer);
                     cast->state++;
                 }
                     break;

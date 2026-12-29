@@ -16,17 +16,17 @@ typedef struct {
     u8 pad[0x107C];
     E file[1];
 } W;
-extern W *D_002E6AE0;
+extern W *gdFsWork;
 extern s32 fsClose(s32);
 
-void func_00254D90(E *f) {
+void gdFsClose(E *f) {
     s32 i;
 
-    for (i = 0; i < D_002E6AE0->count; i++) {
-        if (D_002E6AE0->file[i].open != 0 && f == &D_002E6AE0->file[i]) {
+    for (i = 0; i < gdFsWork->count; i++) {
+        if (gdFsWork->file[i].open != 0 && f == &gdFsWork->file[i]) {
             while (fsClose(f->handle) < 0) {
             }
-            D_002E6AE0->file[i].open = 0;
+            gdFsWork->file[i].open = 0;
             break;
         }
     }

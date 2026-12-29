@@ -1,6 +1,7 @@
 #include "common.h"
 #pragma oldas
 #include "battle.h"
+#include "slots.h"
 
 typedef struct {
     s32 actor;
@@ -34,9 +35,9 @@ typedef struct {
     s32 step;
 } LoadWork;
 
-extern ActorLines *D_00161B14;
+extern ActorLines *btlMoveVoices;
 extern Move *gPartyMoves;
-extern void *D_00161874;
+extern void *btlReadBuffer;
 extern void VoicePlayStream(s32 sound);
 extern s32 ArchiveReadAsync(s32 archive, s32 entry, void *buffer);
 extern u8 *PackEntry(s32 *pack, s32 i);
@@ -54,7 +55,7 @@ void func_00156010(Object *object) {
     case 1: {
         s32 move = object->move - 1;
 
-        VoicePlayStream(((D_00161B14 + *record) - 1)->line[move][(*(s32 (**)(void))0x101970)() * (1.0f / 32768) < 0.5f ? 0 : 1]);
+        VoicePlayStream(((btlMoveVoices + *record) - 1)->line[move][syRand() * (1.0f / 32768) < 0.5f ? 0 : 1]);
         work->step++;
         break;
     }
@@ -75,10 +76,10 @@ void func_00156010(Object *object) {
         }
         break;
     case 3:
-        stream = PackEntry(D_00161874, 0);
+        stream = PackEntry(btlReadBuffer, 0);
         work->unk0 = func_0010F748(&stream);
-        work->unk4 = PackEntryCopy(D_00161874, 1);
-        BattleFree(D_00161874);
+        work->unk4 = PackEntryCopy(btlReadBuffer, 1);
+        BattleFree(btlReadBuffer);
         work->step++;
         break;
     case 4:
@@ -283,7 +284,7 @@ s32 func_001564E8(PartyObject *object) {
         object->position = object->home;
         return 0;
     }
-    object->mp -= (s32)(*(f32 (**)(f32))0x10193C)(move->cost * D_00166028[object->actor] + 0.001f);
+    object->mp -= (s32)floorf(move->cost * D_00166028[object->actor] + 0.001f);
     if (object->mp < 0) {
         object->mp = 0;
     } else if (object->maxMp < object->mp) {

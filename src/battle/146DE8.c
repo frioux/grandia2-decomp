@@ -22,8 +22,8 @@ typedef struct {
     u8 unk24[0x1E4];
 } Enemy;
 
-extern Party D_00163708[4];
-extern Enemy D_00163A88[8];
+extern Party btlParty[4];
+extern Enemy btlEnemies[8];
 extern void *D_00161AB8;
 extern void *D_00161AC0;
 extern void *D_00161AC8;
@@ -32,7 +32,7 @@ extern void func_0010D5D8(void *a, void *b, void *c);
 extern void func_00146D88(void *model);
 
 void func_00146DE8(void) {
-    Party *member = D_00163708;
+    Party *member = btlParty;
     Enemy *enemy;
     s32 i;
     s32 j;
@@ -49,7 +49,7 @@ void func_00146DE8(void) {
             }
         }
     }
-    enemy = D_00163A88;
+    enemy = btlEnemies;
     for (j = 0; j < 8; j++, enemy++) {
         if (enemy->kind != 0) {
             if (enemy->model != 0) {

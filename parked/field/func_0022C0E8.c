@@ -11,25 +11,25 @@ s32 dpadd();
 s32 dpmul();
 s32 dptofp();
 s32 fptodp();
-s32 *func_001CEE38();
-s32 *func_0020D248();
-s32 func_00212DC8();
-s32 func_00229AF8();
-s32 func_0022BE78();
-s32 func_0022C058();
+s32 *PartyMemberGet();
+s32 *PartyGetMemberById();
+s32 CamLockSet();
+s32 GphWipeStart();
+s32 ChrObjSetMotionNumberMiniGame();
+s32 ChrObjSetFlagsMiniGame();
 s32 func_0022C9F0();
 s32 func_0022CAC8();
 s32 func_0022CC78();
 s32 func_0022D520();
 s32 func_0022D658();
-s32 func_0022D810();
+s32 FieldBarSlideDraw();
 s32 func_0022D960();
 s32 func_0022DA78();
-s32 func_0022DE00();
+s32 MiniGameQuadDraw();
 s32 func_0022DEC8();
 s32 func_0022E060();
 s32 litodp();
-extern s32 D_00239DB8;
+extern s32 camField;
 extern s32 D_0023B380;
 extern s16 D_0023B382;
 extern s16 D_0023B384;
@@ -82,24 +82,24 @@ s16 func_0022C0E8(s32 arg1) {
             goto block_77;
         case 5:
             func_0022DA78(var_a0);
-            func_00212DC8(0, 1);
-            func_00212DC8(1, 1);
+            CamLockSet(0, 1);
+            CamLockSet(1, 1);
             var_a0 = 0x4000;
             var_a1 = 0xA;
-            (*(s32 *)((u8 *)(&(D_00239DB8)) + 0x5C)) = 1.55f;
-            (*(s32 *)((u8 *)(&(D_00239DB8)) + 0x48)) = 100.0f;
-            (*(s32 *)((u8 *)(&(D_00239DB8)) + 0x54)) = 0x71C;
-            (*(s32 *)((u8 *)(&(D_00239DB8)) + 0x58)) = 0x4000;
+            (*(s32 *)((u8 *)(&(camField)) + 0x5C)) = 1.55f;
+            (*(s32 *)((u8 *)(&(camField)) + 0x48)) = 100.0f;
+            (*(s32 *)((u8 *)(&(camField)) + 0x54)) = 0x71C;
+            (*(s32 *)((u8 *)(&(camField)) + 0x58)) = 0x4000;
             (*(s32 *)((u8 *)&D_0023B380 - 0x4C80)) = 0xA;
-            (*(s32 *)((u8 *)(&(D_00239DB8)) + 0x44)) = 0;
-            (*(s32 *)((u8 *)(&(D_00239DB8)) + 0x4C)) = 0;
+            (*(s32 *)((u8 *)(&(camField)) + 0x44)) = 0;
+            (*(s32 *)((u8 *)(&(camField)) + 0x4C)) = 0;
             /* fallthrough */
         case 10:
             func_0022D960(var_a0, var_a1);
             (*(s32 *)((u8 *)&D_0023B380 - 0x4C80)) = 0xB;
             /* fallthrough */
         case 11:
-            func_00229AF8(2, 0, 1);
+            GphWipeStart(2, 0, 1);
             var_v1 = 0xC;
 block_56:
             (*(s32 *)((u8 *)&D_0023B380 - 0x4C80)) = var_v1;
@@ -125,8 +125,8 @@ block_56:
             temp_f0 = dptofp(dpmul(litodp(*(s16 *)0x249808), 0xFF00 << 0x2E));
             (*(s32 *)((u8 *)(&(D_0023B398)) + 0x104)) = dptofp(dpadd(fptodp(temp_f0), 0xFF80 << 0x2E));
             (*(s32 *)((u8 *)(&(D_0023B398)) + 0x10C)) = dptofp(dpadd(fptodp(temp_f0), 0xFF90 << 0x2E));
-            func_0022DE00(&D_0023B398 + 0xC8);
-            func_0022DE00(&D_0023B398 + 0xF0);
+            MiniGameQuadDraw(&D_0023B398 + 0xC8);
+            MiniGameQuadDraw(&D_0023B398 + 0xF0);
             var_v0_2 = *(s32 *)0x249824;
             if (var_v0_2 == 0) {
                 (*(s32 *)((u8 *)&D_0023B380 - 0x4C80)) = 0xF;
@@ -140,8 +140,8 @@ block_56:
         case 16:
             (*(s32 *)((u8 *)(&(D_0023B398)) + 0x15C)) = 0.5f;
             (*(s32 *)((u8 *)(&(D_0023B398)) + 0x154)) = 0;
-            func_0022DE00(&D_0023B398 + 0x140);
-            func_0022D810();
+            MiniGameQuadDraw(&D_0023B398 + 0x140);
+            FieldBarSlideDraw();
             temp_a2 = *(s32 *)0x249826;
             if (temp_a2 == 0) {
                 (*(s32 *)((u8 *)&D_0023B380 - 0x4C80)) = 0x11;
@@ -212,11 +212,11 @@ block_75:
                 (*(s32 *)((u8 *)(&(D_0023B398)) + 0x12C)) = 0x3F000000;
                 (*(s32 *)((u8 *)(&(D_0023B398)) + 0x134)) = 1.0f;
             }
-            func_0022DE00(&D_0023B4B0);
+            MiniGameQuadDraw(&D_0023B4B0);
             if (((*(s32 *)((u8 *)&D_249810 - 0x67F0)) < 2) && ((s16) (*(s32 *)((u8 *)(&(D_249810)) + 0x2)) < 2)) {
                 if ((*(s32 *)0x249824 == 0) || (var_v0_2 = *(s32 *)0x249824, (((*(s32 *)((u8 *)(gFieldPad) + 0x10)) & 2) != 0))) {
                     *(s32 *)0x249808 = (s16) ((u16) *(s32 *)0x249808 + 1);
-                    func_00229AF8(2, 0, 0, 0x250000);
+                    GphWipeStart(2, 0, 0, 0x250000);
                     (*(s32 *)((u8 *)&D_0023B380 - 0x4C80)) = 0x16;
                     *(s32 *)0x249824 = 0x1E;
                     goto block_76;
@@ -232,7 +232,7 @@ block_75:
             }
             goto block_77;
         case 30:
-            func_00229AF8(2, 0, 0);
+            GphWipeStart(2, 0, 0);
             var_v1 = 0x1F;
             goto block_56;
         case 31:
@@ -246,12 +246,12 @@ block_75:
             temp_v1_2 = *(void **)0x249868;
             var_s1 = 2;
             (*(s32 *)((u8 *)(temp_v1_2) + 0x8)) = (u16) ((*(s32 *)((u8 *)(temp_v1_2) + 0x8)) & ~0x40);
-            func_0022BE78((*(s32 *)((u8 *)(temp_v1_2) + 0x24)), 1);
-            func_0022C058((*(s32 *)((u8 *)((*(void **)0x249868)) + 0x24)), 0x1000, 1);
+            ChrObjSetMotionNumberMiniGame((*(s32 *)((u8 *)(temp_v1_2) + 0x24)), 1);
+            ChrObjSetFlagsMiniGame((*(s32 *)((u8 *)((*(void **)0x249868)) + 0x24)), 0x1000, 1);
             temp_v1_3 = *(void **)0x24986C;
             (*(s32 *)((u8 *)(temp_v1_3) + 0x8)) = (u16) ((*(s32 *)((u8 *)(temp_v1_3) + 0x8)) & ~0x40);
-            func_0022BE78((*(s32 *)((u8 *)(temp_v1_3) + 0xC)), 1);
-            func_0022C058((*(s32 *)((u8 *)((*(void **)0x24986C)) + 0xC)), 0x1000, 1);
+            ChrObjSetMotionNumberMiniGame((*(s32 *)((u8 *)(temp_v1_3) + 0xC)), 1);
+            ChrObjSetFlagsMiniGame((*(s32 *)((u8 *)((*(void **)0x24986C)) + 0xC)), 0x1000, 1);
             var_a2 = &D_2497E8;
             var_v1_2 = (*(s32 *)((u8 *)((*(void **)0x249868)) + 0x24)) + 8;
             var_v0_4 = (*(s32 *)((u8 *)((*(void **)0x24986C)) + 0xC)) + 8;
@@ -269,14 +269,14 @@ block_75:
             if (D_0023B382 != 0) {
                 var_s1_2 = 1;
                 do {
-                    temp_v1_4 = func_001CEE38(var_s1_2);
+                    temp_v1_4 = PartyMemberGet(var_s1_2);
                     var_s1_2 += 1;
                     if (temp_v1_4 != NULL) {
                         (*(s32 *)((u8 *)(temp_v1_4) + 0x8)) = (u16) ((*(s32 *)((u8 *)(temp_v1_4) + 0x8)) | 1);
                     }
                 } while (var_s1_2 < 4);
             }
-            temp_v0 = func_0020D248(9);
+            temp_v0 = PartyGetMemberById(9);
             if (temp_v0 != NULL) {
                 (*(s32 *)((u8 *)(temp_v0) + 0x8)) = (u16) ((*(s32 *)((u8 *)(temp_v0) + 0x8)) | 1);
             }
@@ -288,10 +288,10 @@ block_75:
             goto block_76;
         case 34:
             (*(s32 *)((u8 *)&D_0023B380 - 0x4C80)) = 0;
-            func_00212DC8(0, 0);
-            func_00212DC8(1, 0);
-            (*(s32 *)((u8 *)(&(D_00239DB8)) + 0x54)) = 0xCCC;
-            (*(s32 *)((u8 *)(&(D_00239DB8)) + 0x5C)) = 1.0f;
+            CamLockSet(0, 0);
+            CamLockSet(1, 0);
+            (*(s32 *)((u8 *)(&(camField)) + 0x54)) = 0xCCC;
+            (*(s32 *)((u8 *)(&(camField)) + 0x5C)) = 1.0f;
             if ((s16) (*(s32 *)((u8 *)(&(D_249810)) + 0x2)) < (*(s32 *)((u8 *)&D_249810 - 0x67F0))) {
                 ScriptVarWrite(0, 0x12, 2);
                 *(s16 *)0x2497E0 = 1;
@@ -347,7 +347,7 @@ block_78:
             *(s32 *)0x249828 = (s16) ((u16) *(s16 *)0x249828 - 1);
             (*(s32 *)((u8 *)(&(D_0023B398)) + 0x154)) = 0x3F000000;
             (*(s32 *)((u8 *)(&(D_0023B398)) + 0x15C)) = 1.0f;
-            func_0022DE00(&D_0023B398 + 0x140);
+            MiniGameQuadDraw(&D_0023B398 + 0x140);
         }
         if ((s16) *(s32 *)0x249826 > 0) {
             temp_v0_2 = *(s32 *)0x249826 - 1;

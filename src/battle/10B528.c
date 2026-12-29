@@ -1,10 +1,11 @@
 #include "common.h"
+#include "slots.h"
 
 typedef struct BtlSeg {
     f32 x0, z0;
     f32 x1, z1;
 } BtlSeg;
-s32 func_0010B528(f32 *out, BtlSeg *a, BtlSeg *b) {
+s32 BtlSegIntersect(f32 *out, BtlSeg *a, BtlSeg *b) {
     f32 ax0, ay0, ax1, ay1, bx0, by0, bx1, by1;
     f32 dxa, dya, dxb, dyb;
     f32 ma, mb, ca, cb;
@@ -75,11 +76,10 @@ typedef struct {
     Point0010B770 a, b;
 } Pair0010B770;
 
-#define NORMALIZE (*(void (**)(f32 *))0x100AA4)
-#define SQRT (*(f32 (**)(f32))0x100A4C)
+#define NORMALIZE (*(void (**)(f32 *))njUnitVectorSlot)
 
 /* Where a segment's line crosses a circle; bits say which crossings are on the segment. */
-s32 func_0010B770(Point0010B770 *out, Circle0010B770 *circle, Segment0010B770 *seg) {
+s32 BtlCircleSegIntersect(Point0010B770 *out, Circle0010B770 *circle, Segment0010B770 *seg) {
     Point0010B770 end[2];
     f32 normal[3];
     Point0010B770 cross[2];
@@ -116,12 +116,12 @@ s32 func_0010B770(Point0010B770 *out, Circle0010B770 *circle, Segment0010B770 *s
         x = (c2 - c1) / (m1 - m2);
         y = m1 * x + c1;
     }
-    d = SQRT((x - circle->x) * (x - circle->x) + (y - circle->y) * (y - circle->y));
+    d = njSqrt((x - circle->x) * (x - circle->x) + (y - circle->y) * (y - circle->y));
     hit = 0;
     if (circle->radius < d) {
         return 0;
     }
-    half = SQRT(circle->radius * circle->radius - d * d);
+    half = njSqrt(circle->radius * circle->radius - d * d);
     end[0].x = seg->x1 - seg->x0;
     end[0].y = seg->y1 - seg->y0;
     end[1].x = 0.0f;

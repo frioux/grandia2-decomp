@@ -1,4 +1,5 @@
 #include "common.h"
+#include "slots.h"
 
 typedef struct {
     u8 pad0[3];
@@ -27,30 +28,30 @@ typedef struct {
     Model1CBD20 *model;
 } Obj1CBD20;
 
-extern u8 *func_001CBB48(void);
+extern u8 *PartyGetState(void);
 extern u8 *D_00246D60;
-extern Obj1CBD20 *func_0020D248(s32 id);
-extern Obj1CBD20 *func_001CEE38(s32 index);
+extern Obj1CBD20 *PartyGetMemberById(s32 id);
+extern Obj1CBD20 *PartyMemberGet(s32 index);
 extern s32 func_0021A4C0(s32 kind);
-extern Node1CBD20 *func_0021A508(s32 kind);
+extern Node1CBD20 *FldPointLightAdd(s32 kind);
 extern void func_002183D0(Node1CBD20 *node, Model1CBD20 *model, s32 arg2);
-extern void func_001CA300(Node1CBD20 *node, f32 x, f32 y);
-extern void func_001CA350(Node1CBD20 *node, f32 x, f32 y, f32 z);
-extern void func_001CA2C8(Node1CBD20 *node, f32 x, f32 y);
-extern s32 func_002075C0(s32 index, s32 bit, s32 value);
+extern void LightSetRangeParty(Node1CBD20 *node, f32 x, f32 y);
+extern void LightSetPositionXYZParty(Node1CBD20 *node, f32 x, f32 y, f32 z);
+extern void LightSetIntensityParty(Node1CBD20 *node, f32 x, f32 y);
+extern s32 ScriptFlagTestBit(s32 index, s32 bit, s32 value);
 
 /* set the walkers back for a new area */
-void func_001CBD20(void) {
+void PartyModelsSetup(void) {
     Obj1CBD20 *o;
     Model1CBD20 *m;
     s32 i;
     s32 found;
     Node1CBD20 *node;
 
-    D_00246D60 = func_001CBB48();
+    D_00246D60 = PartyGetState();
     D_00246D60[1] = 0;
     for (i = 1; i < 10; i++) {
-        o = func_0020D248(i);
+        o = PartyGetMemberById(i);
         if (o != 0) {
             m = o->model;
             o->unk4 = 0;
@@ -65,32 +66,32 @@ void func_001CBD20(void) {
             m->unk38 = 1;
         }
     }
-    o = func_001CEE38(0);
+    o = PartyMemberGet(0);
     o->flags |= 0x800;
-    o = func_0020D248(8);
+    o = PartyGetMemberById(8);
     m = o->model;
     m->unk38 = 1;
     m->unk40 = 0;
     if (m->handle != 0) {
-        (*(void (**)(s32))0x1008AC)(m->handle);
+        (*(void (**)(s32))njReleaseTextureSlot)(m->handle);
         m->handle = 0;
     }
     found = func_0021A4C0(0xFF);
     node = (Node1CBD20 *)found;
     if (found == 0) {
-        node = func_0021A508(0xFF);
+        node = FldPointLightAdd(0xFF);
         func_002183D0(node, m, 1);
-        func_001CA300(node, 100.0f, 500.0f);
-        func_001CA350(node, 0.0f, 0.0f, 0.0f);
-        func_001CA2C8(node, 1.0f, 0.0f);
+        LightSetRangeParty(node, 100.0f, 500.0f);
+        LightSetPositionXYZParty(node, 0.0f, 0.0f, 0.0f);
+        LightSetIntensityParty(node, 1.0f, 0.0f);
     }
-    if (func_002075C0(0x19, 2, 1) != 0) {
+    if (ScriptFlagTestBit(0x19, 2, 1) != 0) {
         o->flags |= 1;
         node->flags |= 1;
     } else {
         o->flags &= 0xFFFE;
     }
-    o = func_0020D248(9);
+    o = PartyGetMemberById(9);
     m = o->model;
     o->flags &= 0xFBFA;
     m->unk38 = 1;

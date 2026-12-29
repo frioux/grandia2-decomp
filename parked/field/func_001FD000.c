@@ -1,5 +1,6 @@
 /* the map list builder: the toupper result is copied to a0 on the disc and name[4] is loaded there too. */
 #include "common.h"
+#include "slots.h"
 
 typedef struct {
     u8 pad0[0xA];
@@ -38,12 +39,12 @@ void func_001FD000(void) {
     for (i = 0; i < dir->count; i++) {
         s8 *name = entries[i].name;
 
-        if (name[0] != '.' && (*(s32 (**)(s32)) 0x1019A4)(name[0]) < 'G' && name[4] == '.') {
+        if (name[0] != '.' && toupper(name[0]) < 'G' && name[4] == '.') {
             s32 number = 0;
             s32 j;
 
             for (j = 0; j < 4; j++) {
-                s32 c = (*(s32 (**)(s32)) 0x1019A4)(name[j]);
+                s32 c = toupper(name[j]);
                 s32 digit = c - '0';
 
                 if (c > '9') {

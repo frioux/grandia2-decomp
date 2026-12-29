@@ -15,38 +15,38 @@ typedef struct {
     s32 unk28[2];
 } E;
 extern u32 D_002E73D8;
-extern f32 D_002E7390, D_002E7394, D_002E7398;
-extern f32 D_002E739C, D_002E73A0, D_002E73A4;
-extern E D_002E73A8[];
-extern void func_00256D60(M *, Vec *, Vec *);
-extern void func_00256C70(M *, Vec *, Vec *);
+extern f32 njCnkEasyMultiLightVecX, njCnkEasyMultiLightVecY, njCnkEasyMultiLightVecZ;
+extern f32 njCnkEasyMultiLightViewVecX, njCnkEasyMultiLightViewVecY, njCnkEasyMultiLightViewVecZ;
+extern E njCnkMultiLights[];
+extern void njCalcVector(M *, Vec *, Vec *);
+extern void njCalcPoint(M *, Vec *, Vec *);
 
-void func_002575F8(void) {
+void njCnkSetEasyMultiLightMatrices(void) {
     Vec v;
     Vec w;
     E *e;
     s32 i;
 
     if (D_002E73D8 & 1) {
-        v.x = D_002E7390;
-        v.y = D_002E7394;
-        v.z = D_002E7398;
-        func_00256D60(0, &v, &v);
-        D_002E739C = v.x;
-        D_002E73A0 = v.y;
-        D_002E73A4 = v.z;
+        v.x = njCnkEasyMultiLightVecX;
+        v.y = njCnkEasyMultiLightVecY;
+        v.z = njCnkEasyMultiLightVecZ;
+        njCalcVector(0, &v, &v);
+        njCnkEasyMultiLightViewVecX = v.x;
+        njCnkEasyMultiLightViewVecY = v.y;
+        njCnkEasyMultiLightViewVecZ = v.z;
     } else {
-        D_002E739C = D_002E7390;
-        D_002E73A0 = D_002E7394;
-        D_002E73A4 = D_002E7398;
+        njCnkEasyMultiLightViewVecX = njCnkEasyMultiLightVecX;
+        njCnkEasyMultiLightViewVecY = njCnkEasyMultiLightVecY;
+        njCnkEasyMultiLightViewVecZ = njCnkEasyMultiLightVecZ;
     }
     for (i = 2; i < 7; i++) {
-        e = &D_002E73A8[i];
+        e = &njCnkMultiLights[i];
         if (e->flags & 1) {
             w.x = e->local.x;
             w.y = e->local.y;
             w.z = e->local.z;
-            func_00256C70(0, &w, &w);
+            njCalcPoint(0, &w, &w);
             e->world.x = w.x;
             e->world.y = w.y;
             e->world.z = w.z;

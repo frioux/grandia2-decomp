@@ -4,15 +4,15 @@ extern struct {
     u32 base;
     u32 next;
     u32 end;
-} D_00238C90;
+} vuMtxPool;
 
-u32 func_001D3D98(void) {
-    u32 p = D_00238C90.next;
+u32 VuMtxPoolAlloc(void) {
+    u32 p = vuMtxPool.next;
     u32 next = p + 0x1778;
 
-    if (next >= D_00238C90.end) {
+    if (next >= vuMtxPool.end) {
         return 0;
     }
-    D_00238C90.next = next;
+    vuMtxPool.next = next;
     return p;
 }

@@ -1,12 +1,8 @@
 #include "common.h"
+#include "btl_slots.h"
 
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
-extern u8 D_00108050[];
-extern u8 D_0010809C[];
-extern u8 D_001080A0[];
-extern u8 D_00108118[];
-extern u8 D_00108190[];
 
 void func_01131FC0(s32 a0) {
     s32 v4;
@@ -14,7 +10,7 @@ void func_01131FC0(s32 a0) {
     case 0:
         switch (M(s32, a0, 0x54)) {
         case 0:
-            M(f32, a0, 0x108) = (*(f32 (**)(s32))D_00108118)(*(s32 *)a0);
+            M(f32, a0, 0x108) = func_00118688(*(s32 *)a0);
             M(f32, a0, 0x10c) = 56.0f;
             M(s32, a0, 0xa4) = 0;
             M(s32, a0, 0x4c) = 1;
@@ -34,7 +30,7 @@ void func_01131FC0(s32 a0) {
             }
             M(f32, a0, 0x40) = M(f32, a0, 0x44);
             M(s32, a0, 0x34) = 0;
-            (*(s32 (**)(s32, s32, s32))D_0010809C)(a0, 5, 2);
+            func_0012ECA0(a0, 5, 2);
             M(s32, a0, 0x54)++;
         case 1:
             if (__builtin_fabsf(M(f32, a0, 0x10c)) < 32.0f) {
@@ -43,7 +39,7 @@ void func_01131FC0(s32 a0) {
                 M(s32, a0, 0xa8) = ((M(s32, a0, 0xa8)) + 0x1c00);
             }
             M(s32, a0, 0xa8) = ((M(s32, a0, 0xa8)) & 0xffff);
-            if ((*(s32 (**)(s32, s32, s32))D_00108190)(a0, 2, 0)) {
+            if (KeyListFind(a0, 2, 0)) {
                 M(s32, a0, 0x3c) = 0;
             }
             if (!(!(M(f32, a0, 0x10c) < 4.0f) || (M(s32, a0, 0xa4) < -0x7fff))) {
@@ -54,8 +50,8 @@ void func_01131FC0(s32 a0) {
             if (!(!(M(f32, a0, 0x10c) < 0.0f) || !(M(f32, a0, 0x84) < M(f32, a0, 0x108)))) {
                 M(s32, a0, 0x84) = 0;
                 M(s32, a0, 0xa4) = 0;
-                (*(s32 (**)(s32))D_001080A0)(a0);
-                (*(s32 (**)(s32, s32))D_00108050)(a0, 64);
+                func_0012ED98(a0);
+                func_0011A2C8(a0, 64);
             }
             break;
         }

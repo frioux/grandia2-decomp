@@ -47,8 +47,8 @@ typedef struct  {
     f32 gauge;
     u8 padCC[0x254 - 0xCC];
 } BattleUnit;
-extern BattleUnit D_00161B18[];
-extern u32 D_00164EC8;
+extern BattleUnit btlUnits[];
+extern u32 btlUnitMask;
 
 typedef struct  {
     f32 x;
@@ -99,8 +99,8 @@ struct CameraShot {
     s32 view;
     s32 view_unit;
 };
-extern CameraShot D_001656E8;
-extern BattleCamera D_16D768;
+extern CameraShot btlCameraShot;
+extern BattleCamera btlCamera;
 
 typedef struct Node0010D640 Node0010D640;
 struct Node0010D640 {
@@ -117,7 +117,7 @@ typedef struct  {
     s32 target;
 } Walk0010D640;
 
-void func_0010D640(Walk0010D640 *walk, Node0010D640 **slot) {
+void SwapTreeNode(Walk0010D640 *walk, Node0010D640 **slot) {
     if (walk->index == walk->target) {
         Node0010D640 *old = *slot;
         Node0010D640 *node;
@@ -156,10 +156,10 @@ void func_0010D640(Walk0010D640 *walk, Node0010D640 **slot) {
     }
     if ((++walk->index) <= walk->target) {
         if ((*slot)->child != ((void *) 0)) {
-            func_0010D640(walk, &(*slot)->child);
+            SwapTreeNode(walk, &(*slot)->child);
         }
         if ((walk->index <= walk->target) && ((*slot)->sibling != ((void *) 0))) {
-            func_0010D640(walk, &(*slot)->sibling);
+            SwapTreeNode(walk, &(*slot)->sibling);
         }
     }
 }

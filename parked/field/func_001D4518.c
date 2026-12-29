@@ -1,5 +1,6 @@
 /* Score 5150: register allocation and the order of the float work. */
 #include "common.h"
+#include "slots.h"
 
 typedef struct  {
     u8 pad0[8];
@@ -44,16 +45,16 @@ typedef struct  {
     s32 script;
 } Obj1D4518;
 extern s32 D_00239E84;
-extern s32 D_00239E88;
-extern void func_001D4088(s32 script);
+extern s32 mapPolyHitFlags;
+extern void ChrTenantStepMove(s32 script);
 extern Floor1D4518 *func_001DE748(f32 *pos, f32 *vel, f32 radius);
-extern void func_001CF5F0(void *trail, f32 *pos, s32 frame);
-extern void func_001D4B08(Obj1D4518 *o);
-extern void func_001D3998(Model1D4518 *m, s32 motion);
-extern void func_001D39B0();
-extern f32 func_00214870(f32 x);
+extern void ChrTrailPush(void *trail, f32 *pos, s32 frame);
+extern void ChrTenantUpdateChain(Obj1D4518 *o);
+extern void ObjSetMotionNumberTenantModel(Model1D4518 *m, s32 motion);
+extern void ObjMotionHoldEndTenantModel();
+extern f32 InvSqrt(f32 x);
 
-void func_001D4518(Obj1D4518 *o) {
+void ChrTenantMoveUpdate(Obj1D4518 *o) {
     f32 next[4];
     Model1D4518 *m = o->model;
     Model1D4518 *to;
@@ -69,7 +70,7 @@ void func_001D4518(Obj1D4518 *o) {
     u32 touch;
     s32 heading;
     if (o->script != 0) {
-        func_001D4088(o->script);
+        ChrTenantStepMove(o->script);
     }
     floor = o->floor;
     if (((floor != 0) && (floor->kind == 0x10)) && (floor->flags & 1)) {
@@ -80,7 +81,7 @@ void func_001D4518(Obj1D4518 *o) {
     }
     x = o->vel[0];
     z = o->vel[2];
-    slide = (*((f32 (**)(f32)) 0x101994))((x * x) + (z * z));
+    slide = sqrtf((x * x) + (z * z));
     v = o->vel;
     if (o->flags & 4) {
         if ((o->floor != 0) && (slide < 0.01f)) {
@@ -95,7 +96,7 @@ void func_001D4518(Obj1D4518 *o) {
     x = *(v++);
     y = v[0];
     z = v[1];
-    len = (*((f32 (**)(f32)) 0x101994))(((x * x) + (y * y)) + (z * z));
+    len = sqrtf(((x * x) + (y * y)) + (z * z));
     if (!(len < 0.01f)) {
         touch = (o->flags >> 10) & 3;
         if (!(o->flags & 0x10)) {
@@ -106,8 +107,8 @@ void func_001D4518(Obj1D4518 *o) {
         if (touch != 0) {
             D_00239E84 = touch;
             o->floor = func_001DE748(o->model->pos, o->vel, o->radius);
-            o->touched = D_00239E88;
-            if (D_00239E88 & 4) {
+            o->touched = mapPolyHitFlags;
+            if (mapPolyHitFlags & 4) {
                 o->vel[0] = 0.0f;
                 o->vel[1] = 0.0f;
                 o->vel[2] = 0.0f;
@@ -120,9 +121,9 @@ void func_001D4518(Obj1D4518 *o) {
         if (lead->trail != 0) {
             if ((lead->flags & 8) || ((!(o->speed < 0.1f)) && (o->pose != 0x15))) {
                 to = o->model;
-                func_001CF5F0(lead->trail, to->pos, to->frame);
+                ChrTrailPush(lead->trail, to->pos, to->frame);
                 o->lead->flags |= 0x10;
-                func_001D4B08(o);
+                ChrTenantUpdateChain(o);
             }
         }
     }
@@ -136,32 +137,32 @@ void func_001D4518(Obj1D4518 *o) {
     to->pos[0] = next[0];
     to->pos[1] = next[1];
     to->pos[2] = next[2];
-    o->speed = (*((f32 (**)(f32)) 0x101994))(((x * x) + (y * y)) + (z * z));
+    o->speed = sqrtf(((x * x) + (y * y)) + (z * z));
     do {
     }
     while (0);
     if (!(o->flags & 0x40)) {
         m->bits |= 0xC00;
-        len = (*((f32 (**)(f32)) 0x101994))((x * x) + (z * z));
+        len = sqrtf((x * x) + (z * z));
         if (o->unkA & 2) {
-            func_001D3998(m, 4);
+            ObjSetMotionNumberTenantModel(m, 4);
         } else
             if (len < 0.01f) {
-            func_001D3998(m, 1);
+            ObjSetMotionNumberTenantModel(m, 1);
         } else
             if (len < 0.1f) {
-            func_001D3998(m, 1);
+            ObjSetMotionNumberTenantModel(m, 1);
         } else
             if (len < 11.99f) {
-            func_001D3998(m, 2);
+            ObjSetMotionNumberTenantModel(m, 2);
         } else {
-            func_001D3998(m, 3);
+            ObjSetMotionNumberTenantModel(m, 3);
         }
     }
     if (o->flags & 0x80) {
         len = (x * x) + (z * z);
-        if (!((*((f32 (**)(f32)) 0x101994))(len) < 0.1f)) {
-            inv = func_00214870(len);
+        if (!(sqrtf(len) < 0.1f)) {
+            inv = InvSqrt(len);
             z *= inv;
             x *= inv;
             if (1.0f < z) {
@@ -171,9 +172,9 @@ void func_001D4518(Obj1D4518 *o) {
                 z = -1.0f;
             }
             if (0.0f < x) {
-                heading = -((s32) (((*((f32 (**)(f32)) 0x101904))(-z) * 65536.0) / 6.283184));
+                heading = -((s32) ((acosf(-z) * 65536.0) / 6.283184));
             } else {
-                heading = ((*((f32 (**)(f32)) 0x101904))(-z) * 65536.0) / 6.283184;
+                heading = (acosf(-z) * 65536.0) / 6.283184;
             }
             o->heading = heading;
         }
@@ -183,9 +184,9 @@ void func_001D4518(Obj1D4518 *o) {
         o->heading += 0xFFFF0000;
     }
     o->model->angle = (o->heading - 0x8000) & 0xFFFF;
-    func_001D39B0(m, touch);
+    ObjMotionHoldEndTenantModel(m, touch);
     if ((o->floor != 0) && (o->script == 0)) {
-        if (0.5f < (*((f32 (**)(f32)) 0x101994))((x * x) + (z * z))) {
+        if (0.5f < sqrtf((x * x) + (z * z))) {
             o->vel[0] *= 0.5f;
             o->vel[2] *= 0.5f;
         } else {

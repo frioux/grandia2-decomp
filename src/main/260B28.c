@@ -1,22 +1,22 @@
 #include "common.h"
 
-extern void func_00260428();
-extern s32 D_00820B88;
-extern s32 D_00820BA8;
+extern void vifAlignQword();
+extern s32 vifRecordEndPtr;
+extern s32 gsPacketPtr;
 
-void func_00260B28(void) {
-    func_00260428();
-    D_00820B88 = D_00820BA8;
+void vifRecordEnd(void) {
+    vifAlignQword();
+    vifRecordEndPtr = gsPacketPtr;
 }
 
-extern volatile s32 D_00420B00;
-extern volatile s32 D_00420B10[];
+extern volatile s32 vifBuildIndex;
+extern volatile s32 vifBufferState[];
 
-void func_00260B58(void) {
+void vifWaitPacketSent(void) {
     s32 i;
 
-    while (D_00420B10[D_00420B00 ^ 1] == 2) {
-        for (i = 0; i < 100 && D_00420B10[D_00420B00 ^ 1] == 2; i++) {
+    while (vifBufferState[vifBuildIndex ^ 1] == 2) {
+        for (i = 0; i < 100 && vifBufferState[vifBuildIndex ^ 1] == 2; i++) {
         }
     }
 }

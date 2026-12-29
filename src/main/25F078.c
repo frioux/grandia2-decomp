@@ -1,10 +1,10 @@
 #include "common.h"
 
-void func_0025F078(void) {
+void syHwFinish(void) {
 }
 
-void func_0025F080(void) {
+void syHwInit(void) {
 }
 
-void func_0025F088(void) {
+void syHwInit2(void) {
 }

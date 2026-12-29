@@ -16,7 +16,7 @@ typedef struct {
 } Entry;
 extern Entry D_00237978[4];
 
-void func_001BD3C8(s32 arg0) {
+void MenuMemberPanelsShow(s32 arg0) {
     if (arg0 == 0) {
         D_00237970 |= 0x1000;
         return;
@@ -24,7 +24,7 @@ void func_001BD3C8(s32 arg0) {
     D_00237970 &= 0xFFF;
 }
 
-void func_001BD3F0(s32 slot, s32 kind, s32 value) {
+void MenuMemberPanelSetState(s32 slot, s32 kind, s32 value) {
     Entry *entry;
     s32 i;
 

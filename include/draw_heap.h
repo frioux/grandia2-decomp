@@ -11,6 +11,6 @@ typedef struct {
     s32 extra; /* bytes that could be given back */
 } HeapNode;
 
-extern HeapNode D_00B322A8[0x578];
+extern HeapNode sysHeapNodes[0x578];
 
 #endif

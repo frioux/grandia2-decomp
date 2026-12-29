@@ -1,4 +1,5 @@
 #include "common.h"
+#include "slots.h"
 
 typedef struct {
     f32 fade;
@@ -20,12 +21,12 @@ typedef struct {
     Piece0012CE48 *piece[4]; /* +0x24 */
 } Burst0012CE48;
 
-extern Burst0012CE48 *D_0016E958[];
+extern Burst0012CE48 *ptclBtlDustGroups[];
 extern void BattleFree(void *);
 
 /* Moves the four pieces of a burst, and frees it after twenty-four frames. */
-void func_0012CE48(s32 index) {
-    Burst0012CE48 *burst = D_0016E958[index];
+void PtclBtlDustSprayUpdate(s32 index) {
+    Burst0012CE48 *burst = ptclBtlDustGroups[index];
     Piece0012CE48 *piece;
     s32 i;
     s32 j;
@@ -33,8 +34,8 @@ void func_0012CE48(s32 index) {
     for (i = 0; i < 4; i++) {
         piece = burst->piece[i];
         if (piece != NULL) {
-            piece->x = burst->x + burst->reachX[i / 2] * (*(f32 (**)(s32))0x100A44)((s32)(burst->time * 682.6667f));
-            piece->z = burst->z + burst->reachZ[i / 2] * (*(f32 (**)(s32))0x100A44)((s32)(burst->time * 682.6667f));
+            piece->x = burst->x + burst->reachX[i / 2] * njSin((s32)(burst->time * 682.6667f));
+            piece->z = burst->z + burst->reachZ[i / 2] * njSin((s32)(burst->time * 682.6667f));
             if (i & 1) {
                 piece->x += burst->reachX[i / 2] * 0.25f;
                 piece->z += burst->reachZ[i / 2] * 0.25f;
@@ -49,7 +50,7 @@ void func_0012CE48(s32 index) {
                 *(s32 *)burst->piece[j] = 0;
             }
         }
-        BattleFree(D_0016E958[index]);
-        D_0016E958[index] = NULL;
+        BattleFree(ptclBtlDustGroups[index]);
+        ptclBtlDustGroups[index] = NULL;
     }
 }

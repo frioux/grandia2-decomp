@@ -1,4 +1,4 @@
-/* score 1050 - same size, register allocation and instruction order differ */
+/* score 925 - near miss, registers or instruction order differ */
 #include "common.h"
 
 typedef struct  {
@@ -36,29 +36,29 @@ typedef struct  {
 } S23A8EC;
 extern S248580 D_00248580[];
 extern S239F20 D_00239F20[];
-extern S239840 D_00239840;
-extern S23A8EC *D_0023A8EC;
+extern S239840 gParty;
+extern S23A8EC *gFieldPartyModels;
 extern u8 *D_00238AA0;
 extern u8 *D_00248570;
 extern u8 *D_00248578;
 extern u8 *D_00248724;
-extern void *func_00208AE0();
-extern s32 func_001CF490();
-extern s32 func_002093F8(S239F20 *);
-extern s32 func_002094E0(u8 *, u8 *);
+extern void *FieldStaticAlloc32();
+extern s32 ChrTrailReset();
+extern s32 MdlPoolSelect(S239F20 *);
+extern s32 MdlPoolLayout(u8 *, u8 *);
 
 void func_0020B870(void) {
     S23A8EC *table;
     S248580 *e;
     u8 *buf;
     s32 i;
-    table = func_00208AE0(0x800);
-    D_0023A8EC = table;
+    table = FieldStaticAlloc32(0x800);
+    gFieldPartyModels = table;
     table->count = 16;
     for (i = 0; i < 16; i++) {
         table->slots[i].unk0 = -0x1;
     }
-    buf = func_00208AE0(0xB3C00);
+    buf = FieldStaticAlloc32(0xB3C00);
     e = D_00248580;
     e->unk0 = 0;
     e->unk4 = buf;
@@ -77,7 +77,6 @@ void func_0020B870(void) {
     e->unk4 = buf;
     e->unk8 = buf;
     buf += 0x24000;
-    e->unk0 = 0;
     e->unkC = buf;
     e->unk10 = buf;
     e->unk14 = buf;
@@ -86,6 +85,7 @@ void func_0020B870(void) {
     e->unk18 = buf;
     e->unk2 = 0;
     e->unk3 = 0;
+    e->unk0 = 0;
     for (i = 2; i < 5; i++) {
         D_00248580[i].unk4 = buf;
         D_00248580[i].unk8 = buf;
@@ -100,8 +100,8 @@ void func_0020B870(void) {
         D_00248580[i].unk18 = buf;
     }
     D_00248578 = D_00248570 + 0xB3C00;
-    D_00238AA0 = func_00208AE0(0x2600, buf);
-    D_00239840.unk44 = func_001CF490(D_00238AA0);
+    D_00238AA0 = FieldStaticAlloc32(0x2600, buf);
+    gParty.unk44 = ChrTrailReset(D_00238AA0);
     for (i = 0; i < 5; i++) {
         D_00239F20[i].unk0 = 2;
         D_00239F20[i].unk4 = 4;
@@ -109,9 +109,9 @@ void func_0020B870(void) {
         D_00239F20[i].unkC = 0x50;
         D_00239F20[i].unk10 = 0x64;
         D_00239F20[i].unk14 = 0xA;
-        func_002093F8(&D_00239F20[i]);
+        MdlPoolSelect(&D_00239F20[i]);
         e = &D_00248580[i];
-        func_002094E0(e->unk10, e->unk18);
+        MdlPoolLayout(e->unk10, e->unk18);
     }
-    D_00248724 = func_00208AE0(0x22000);
+    D_00248724 = FieldStaticAlloc32(0x22000);
 }

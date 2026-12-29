@@ -1,5 +1,6 @@
 /* Parked: score 155. The three loads of the motion reset are in another order. */
 #include "common.h"
+#include "slots.h"
 
 typedef struct  {
     s32 unk0;
@@ -74,8 +75,8 @@ void func_001577C8(Actor *actor) {
                 actor->step++;
                 actor->last = actor->end;
             case 1: {
-                f32 x = (*((f32 (**)(s32)) 0x100A44))(actor->angle) * 5.0f;
-                ShakeOffset(actor, x, 0.0f, (*((f32 (**)(s32)) 0x100598))(actor->angle) * 5.0f);
+                f32 x = njSin(actor->angle) * 5.0f;
+                ShakeOffset(actor, x, 0.0f, njCos(actor->angle) * 5.0f);
                 if (8 <= actor->timer) {
                     actor->timer = -1;
                     actor->shakeX = (actor->shakeY = (actor->shakeZ = 0.0f));

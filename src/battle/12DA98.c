@@ -1,4 +1,5 @@
 #include "common.h"
+#include "slots.h"
 
 extern u32 __fixunssfsi(f32);
 
@@ -40,12 +41,12 @@ void func_0012DA98(Unit0012DA98 *unit) {
     s32 i;
 
     cloud = &D_0016E9D8[unit->id];
-    (*(void (**)(void))0x10066C)();
-    (*(void (**)(s32, s32))0x100588)(0, 8);
-    (*(void (**)(s32, s32))0x100588)(1, 10);
-    (*(s32 (**)(void *))0x100A14)(D_00161AC0);
-    (*(void (**)(s32))0x100884)(1);
-    (*(void (**)(s32, u32))0x1009F4)(7, (__fixunssfsi(unit->fade * 4278190080.0f) & 0xFF000000) | 0xFFFFFF);
+    njFogDisable();
+    njColorBlendingMode(0, 8);
+    njColorBlendingMode(1, 10);
+    njSetTexture(D_00161AC0);
+    njQuadTextureStart(1);
+    njSetQuadTexture(7, (__fixunssfsi(unit->fade * 4278190080.0f) & 0xFF000000) | 0xFFFFFF);
     mote = cloud->mote;
     sprite.unk8 = 0;
     sprite.unkC = 0;
@@ -60,8 +61,8 @@ void func_0012DA98(Unit0012DA98 *unit) {
             }
             func_001191E8(&sprite, D_00167E68, mote->x, mote->y + mote->rise, mote->z, 0.0f);
     }
-    (*(void (**)(void))0x100880)();
-    (*(void (**)(s32, s32))0x100588)(0, 8);
-    (*(void (**)(s32, s32))0x100588)(1, 6);
-    (*(void (**)(void))0x100670)();
+    njQuadTextureEnd();
+    njColorBlendingMode(0, 8);
+    njColorBlendingMode(1, 6);
+    njFogEnable();
 }

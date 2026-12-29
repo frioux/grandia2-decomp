@@ -6,7 +6,7 @@ typedef struct {
     u8 pad4C[0x20];
 } Member;
 
-extern Member *D_0023A360;
+extern Member *gMembers;
 
 typedef struct {
     void *texture;
@@ -42,43 +42,43 @@ typedef struct {
 
 extern Entry *D_0023A37C;
 extern Row *D_0023A380;
-extern Save *D_0023A358;
-extern u16 D_002397EC;
-extern u8 D_00236DF9; /* text colour */
+extern Save *gSaveData;
+extern u16 gMenuPage;
+extern u8 gMsgTextColor; /* text colour */
 extern s32 D_002388E0[];
-extern s32 D_002397D8;
+extern s32 gMenuTextTexList;
 extern s32 D_002388EC;
-extern s32 D_002397E0;
+extern s32 gMenuHeadingTexList;
 
-void func_001A3FE0(s16 item, s32 row);
+void MenuDrawItemName(s16 item, s32 row);
 s32 ScriptVarCompare(u8 width, u16 offset, u32 value, u8 op);
-void func_0019FE38(TextRender *render, s32 length);
-void func_0019FA00(s32 file, void *slot, s32 offset, s32 size);
-void func_001A4BB0(s32 id, s32 index, s32 line, s32 member);
+void TextRenderSjisString(TextRender *render, s32 length);
+void TextDrawSjisProportional(s32 file, void *slot, s32 offset, s32 size);
+void MenuDrawSlotEntry(s32 id, s32 index, s32 line, s32 member);
 
-void func_001A5040(s32 member, s32 row) {
-    Member *m = &D_0023A360[member];
+void MenuDrawEquipment(s32 member, s32 row) {
+    Member *m = &gMembers[member];
 
-    func_001A3FE0(m->item[0], row++);
-    func_001A3FE0(m->item[1], row++);
-    func_001A3FE0(m->item[2], row++);
-    func_001A3FE0(m->item[3], row++);
-    func_001A3FE0(m->item[4], row++);
-    func_001A3FE0(m->item[5], row);
+    MenuDrawItemName(m->item[0], row++);
+    MenuDrawItemName(m->item[1], row++);
+    MenuDrawItemName(m->item[2], row++);
+    MenuDrawItemName(m->item[3], row++);
+    MenuDrawItemName(m->item[4], row++);
+    MenuDrawItemName(m->item[5], row);
 }
 
 /* Draws the name of entry `index`, or a placeholder while variable 8 does not
  * pass the comparison with `value`. */
-void func_001A50D0(s32 index, u16 value) {
+void MenuDrawSkillName(s32 index, u16 value) {
     Entry *entry = D_0023A37C;
 
     entry += index;
     if (ScriptVarCompare(1, 8, value, 4) != 0) {
-        func_0019FA00(D_002388EC, &D_002397E0, 0, 0x200);
+        TextDrawSjisProportional(D_002388EC, &gMenuHeadingTexList, 0, 0x200);
     } else {
         TextRender r;
 
-        r.texture = &D_002397E0;
+        r.texture = &gMenuHeadingTexList;
         r.page = 0;
         r.width = 0x1E0;
         r.height = 0x18;
@@ -86,15 +86,15 @@ void func_001A50D0(s32 index, u16 value) {
         r.y = 0;
         r.stride = 0x200;
         r.text = entry->name;
-        func_0019FE38(&r, 0x28);
+        TextRenderSjisString(&r, 0x28);
     }
 }
 
 /* Lists the six skills of `member` from text line `line` on, greying the ones
  * whose next rank costs more than the points held. */
-void func_001A5180(s32 member, s32 line) {
+void MenuDrawSkills(s32 member, s32 line) {
     Row *row = D_0023A380;
-    Save *save = D_0023A358;
+    Save *save = gSaveData;
     s32 i;
 
     row += member + 1;
@@ -102,26 +102,26 @@ void func_001A5180(s32 member, s32 line) {
         Entry *entry = D_0023A37C;
 
         entry += row->slot[i].entry;
-        if (D_002397EC == 0x4010) {
+        if (gMenuPage == 0x4010) {
             s32 rank = row->slot[i].rank;
 
             if (save->points < entry->need[rank]) {
-                D_00236DF9 = 0xE;
+                gMsgTextColor = 0xE;
             } else if (rank < 5) {
-                D_00236DF9 = 0xF;
+                gMsgTextColor = 0xF;
             } else {
-                D_00236DF9 = 0xE;
+                gMsgTextColor = 0xE;
             }
         } else {
-            D_00236DF9 = 0xE;
+            gMsgTextColor = 0xE;
         }
         if (row->slot[i].entry == 0 || ScriptVarCompare(1, 8, row->slot[i].value, 4) != 0) {
-            func_0019FA00(D_002388E0[1], &D_002397D8, line++, 0x100);
+            TextDrawSjisProportional(D_002388E0[1], &gMenuTextTexList, line++, 0x100);
         } else if (row->slot[i].rank == 0) {
-            func_0019FA00(D_002388E0[0], &D_002397D8, line++, 0x100);
+            TextDrawSjisProportional(D_002388E0[0], &gMenuTextTexList, line++, 0x100);
         } else {
-            func_001A4BB0(-1, row->slot[i].entry, line++, member);
+            MenuDrawSlotEntry(-1, row->slot[i].entry, line++, member);
         }
     }
-    D_00236DF9 = 0xF;
+    gMsgTextColor = 0xF;
 }

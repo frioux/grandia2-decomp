@@ -1,12 +1,7 @@
 /* Sony PS2 SDK library code: see THIRD_PARTY.md. */
 #include "common.h"
+#include "sce_sif.h"
 
-typedef void (*sceSifCmdHandler)(void *pkt, void *data);
-
-typedef struct sceSifCmdHandlerData {
-    sceSifCmdHandler handler;
-    void *harg;
-} sceSifCmdHandlerData;
 extern sceSifCmdHandlerData *_sceSifCmdDataSysHandlers;
 extern sceSifCmdHandlerData *_sceSifCmdDataUsrHandlers;
 void sceSifRemoveCmdHandler(s32 arg0) {

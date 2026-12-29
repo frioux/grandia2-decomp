@@ -1,21 +1,21 @@
 #include "ninja.h"
 
-void func_0025C228(f32 *m, s32 angle) {
-    f32 s = func_0025D528(angle);
-    f32 c = func_00257DD0(angle);
+void njRotateY(f32 *m, s32 angle) {
+    f32 s = njSin(angle);
+    f32 c = njCos(angle);
 
     if (m == 0) {
-        m = D_002E6BA0;
+        m = njCurrentMatrix;
     }
     njTurnRowsWholeY(m, s, c);
 }
 
-void func_0025C320(f32 *m, s32 angle) {
-    f32 s = func_0025D528(angle);
-    f32 c = func_00257DD0(angle);
+void njRotateZ(f32 *m, s32 angle) {
+    f32 s = njSin(angle);
+    f32 c = njCos(angle);
 
     if (m == 0) {
-        m = D_002E6BA0;
+        m = njCurrentMatrix;
     }
     njTurnRowsWhole(m, 0, 4, s, c);
 }

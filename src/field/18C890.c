@@ -20,18 +20,18 @@ extern char *D_00236C18[];
 extern s32 D_00236C20; /* row */
 extern s32 D_00236C24; /* cursor line */
 extern s32 D_00236C28; /* background shown */
-extern s32 func_0021F6F0(void);
-extern Background *func_0021F700(s32);
-extern void func_0021F778(s32);
-extern void func_0021F8C8(s32);
+extern s32 FldBgGetCount(void);
+extern Background *FldBgGet(s32);
+extern void FldBgLoadTextures(s32);
+extern void FldBgReleaseTextures(s32);
 
 /* "BG": shows and edits one background */
 void DebugBgPage(void) {
     s32 count;
     Background *bg;
 
-    count = func_0021F6F0();
-    bg = func_0021F700(D_00236C28);
+    count = FldBgGetCount();
+    bg = FldBgGet(D_00236C28);
     if (gFieldPad->held & 0x200) {
         if (!(gFieldPad->held & 2)) {
             if (gFieldPad->pressed & 0x10) {
@@ -70,9 +70,9 @@ void DebugBgPage(void) {
             D_00236C24 = 1;
             if (gFieldPad->pressed & 2) {
                 if (bg->flags & 1) {
-                    func_0021F8C8(bg->id);
+                    FldBgReleaseTextures(bg->id);
                 } else {
-                    func_0021F778(bg->id);
+                    FldBgLoadTextures(bg->id);
                 }
             }
             break;
@@ -141,19 +141,19 @@ void DebugBgPage(void) {
             break;
         }
     }
-    bg = func_0021F700(D_00236C28);
-    DebugPrintf(0xA0002, STR_0023F208);
-    DebugPuts((D_00236C24 + 5) | 0x10000, STR_0023F218);
-    DebugPrintf(0xA0003, STR_0023F220, count);
-    DebugPrintf(0x20005, STR_0023F230, D_00236C28);
+    bg = FldBgGet(D_00236C28);
+    njPrint(0xA0002, STR_0023F208);
+    njPrintC((D_00236C24 + 5) | 0x10000, STR_0023F218);
+    njPrint(0xA0003, STR_0023F220, count);
+    njPrint(0x20005, STR_0023F230, D_00236C28);
     if (bg != NULL) {
-        DebugPrintf(0xF0005, STR_0023F240, bg->id);
-        DebugPrintf(0x20006, STR_0023F250, D_00236C08[bg->flags & 1], D_00236C10[bg->flags & 1]);
-        DebugPrintf(0x20007, STR_0023F260, D_00236C18[DebugFlagBit(bg->flags, 1)]);
-        DebugPrintf(0x20008, STR_0023F270, (s8)bg->flags);
-        DebugPrintf(0x20009, STR_0023F280, bg->unk8);
-        DebugPrintf(0x2000A, STR_0023F290, bg->unkC);
-        DebugPrintf(0x2000B, STR_0023F2A0, bg->unk14, bg->unk18);
-        DebugPrintf(0x2000C, STR_0023F2B8, bg->unk10);
+        njPrint(0xF0005, STR_0023F240, bg->id);
+        njPrint(0x20006, STR_0023F250, D_00236C08[bg->flags & 1], D_00236C10[bg->flags & 1]);
+        njPrint(0x20007, STR_0023F260, D_00236C18[DebugFlagBit(bg->flags, 1)]);
+        njPrint(0x20008, STR_0023F270, (s8)bg->flags);
+        njPrint(0x20009, STR_0023F280, bg->unk8);
+        njPrint(0x2000A, STR_0023F290, bg->unkC);
+        njPrint(0x2000B, STR_0023F2A0, bg->unk14, bg->unk18);
+        njPrint(0x2000C, STR_0023F2B8, bg->unk10);
     }
 }

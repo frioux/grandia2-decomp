@@ -1,5 +1,6 @@
 /* Parked: score 765, same size. The repeating version of the enemy attack state machine; motion store order. */
 #include "common.h"
+#include "slots.h"
 
 typedef struct {
     u32 unk0;
@@ -104,10 +105,10 @@ typedef struct {
     f32 z;
 } Vec2;
 
-extern Actor D_00161B18[];
+extern Actor btlUnits[];
 extern Creature *D_00161B00;
 extern s32 D_00164ACC;
-extern s32 D_00165648;
+extern s32 btlActingUnit;
 extern s32 D_00165F08[];
 extern s32 gSpecialBattle;
 extern f32 func_0010C130(Actor *, s32, s32);
@@ -119,18 +120,14 @@ extern void func_0010C988(Vec2 *, s32);
 extern void func_0011A2C8(Actor *, s32);
 extern void func_0011CE28(Actor *, Actor *, s32);
 extern void func_001206A8(Actor *, s32, f32, f32, f32);
-extern void func_00129058(Actor *, f32, f32);
+extern void BtlUnitMoveClamped(Actor *, f32, f32);
 extern s32 func_0012A490(Actor *);
 extern void func_0012A5B0(Actor *, s32, s32, f32);
 extern void func_0012E220(Actor *, f32);
 extern s32 KeyListFind(Actor *, s32, s32);
 extern void SePlay(s32, Vec3 *);
 
-#define ATAN2 (*(f32 (**)(f32, f32))0x10190C)
-#define ANGLE(x, z) ((s32)((double)ATAN2(x, z) * 65536.0 / 6.283185307179586))
-#define SQRT (*(f32 (**)(f32))0x100A4C)
-#define SIN (*(f32 (**)(s32))0x100A44)
-#define COS (*(f32 (**)(s32))0x100598)
+#define ANGLE(x, z) ((s32)((double)atan2f(x, z) * 65536.0 / 6.283185307179586))
 
 static inline void SetMotion(Actor *actor, Motion *motion, s32 flags, f32 start) {
     u32 frames;
@@ -151,12 +148,12 @@ static inline f32 Distance(Actor *a, Actor *b) {
     f32 dx = a->position.x - b->position.x;
     f32 dz = a->position.z - b->position.z;
 
-    return SQRT(dx * dx + dz * dz);
+    return njSqrt(dx * dx + dz * dz);
 }
 
 void func_00153898(Actor *actor) {
     Data *data = actor->data;
-    Actor *target = &D_00161B18[actor->target];
+    Actor *target = &btlUnits[actor->target];
     Vec2 home;
     f32 step;
     s32 i;
@@ -236,12 +233,12 @@ void func_00153898(Actor *actor) {
                         if (actor->time >= 0xE) {
                             actor->angle = ANGLE(target->position.x - actor->position.x, target->position.z - actor->position.z);
                             step = Distance(target, actor) - (actor->radius + target->radius + D_00161B00[data->kind - 1].reach);
-                            (*(s32 (**)(void))0x10087C)();
+                            njPushMatrixEx();
                             step *= 0.1f;
                             for (i = 9; i >= 0; i--) {
-                                func_00129058(actor, SIN(actor->angle) * step, COS(actor->angle) * step);
+                                BtlUnitMoveClamped(actor, njSin(actor->angle) * step, njCos(actor->angle) * step);
                             }
-                            (*(void (**)(void))0x10080C)();
+                            njPopMatrixEx();
                             func_001206A8(actor, 0, 1.0f, 1.0f, 1.0f);
                             actor->step++;
                         }
@@ -281,7 +278,7 @@ void func_00153898(Actor *actor) {
                     actor->unk34 = 0;
                     actor->last = actor->end;
                     func_0010C908(actor, actor->resume);
-                    actor->speed = actor->agility * 9.6f * (D_00165648 == 0xC ? actor->scale : 0.01f);
+                    actor->speed = actor->agility * 9.6f * (btlActingUnit == 0xC ? actor->scale : 0.01f);
                     if (actor->speed > 12.0f) {
                         actor->speed = 12.0f;
                     }

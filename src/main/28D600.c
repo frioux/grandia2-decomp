@@ -9,7 +9,7 @@ extern s32 repeat_first_field;
 extern s32 frame_center_horizontal_offset;
 extern s32 frame_center_vertical_offset;
 
-void func_0028D600(void) {
+void _pictureDisplayExtension(void) {
     s32 temp_s0;
     s32 var_s1;
     s32 var_s2;

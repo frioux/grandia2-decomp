@@ -31,17 +31,17 @@ typedef struct  {
     ActorData *data;
     u8 unk124[0x130];
 } Actor;
-extern Hits D_0016FF50[];
-extern Popup D_001700A0[];
-extern Popup D_001701C0[];
-extern Actor D_00161B18[];
+extern Hits btlHudUnitGauges[];
+extern Popup btlHudEnemyComboPopups[];
+extern Popup btlHudPartyComboPopups[];
+extern Actor btlUnits[];
 extern s32 gSpecialBattle;
 extern s32 func_0010BAF0(s32, s32 *);
 extern f32 *UnitPartPosition(s32, s32);
-extern void func_0010E080(s32, f32 *, f32 *);
+extern void UtilWorldToScreen(s32, f32 *, f32 *);
 
 void func_00136A68(s32 index) {
-    Hits *hits = &D_0016FF50[index];
+    Hits *hits = &btlHudUnitGauges[index];
     f32 screen[2];
     Popup *slot;
     s32 digits[8];
@@ -52,7 +52,7 @@ void func_00136A68(s32 index) {
     f32 width;
     f32 offset;
     if ((hits->count >= 2) || ((((!ally) && (hits->count > 0)) && (gSpecialBattle > 0)) && (gSpecialBattle < 10))) {
-        slot = (!ally) ? (D_001700A0) : (D_001701C0);
+        slot = (!ally) ? (btlHudEnemyComboPopups) : (btlHudPartyComboPopups);
         found = 1;
         if (slot->value != 0) {
             for (i = 1; found = i < 8, slot++, found; i++) {
@@ -62,7 +62,7 @@ void func_00136A68(s32 index) {
             }
         }
         if (found) {
-            Popup *p = (!ally) ? (D_001700A0) : (D_001701C0);
+            Popup *p = (!ally) ? (btlHudEnemyComboPopups) : (btlHudPartyComboPopups);
             last = 0;
             for (i = 7; i >= 0; i--) {
                 if (last < p->value) {
@@ -75,8 +75,8 @@ void func_00136A68(s32 index) {
             slot->count = hits->count;
             slot->bonus = hits->total;
             slot->kind = index;
-            slot->name = (ally) ? (D_00161B18[index].data->record - 1) : (D_00161B18[index].data->kind);
-            func_0010E080(0, UnitPartPosition(index, 1), screen);
+            slot->name = (ally) ? (btlUnits[index].data->record - 1) : (btlUnits[index].data->kind);
+            UtilWorldToScreen(0, UnitPartPosition(index, 1), screen);
             screen[0] -= 41.0f;
             screen[1] += 48.0f;
             slot->y = 0.0f;

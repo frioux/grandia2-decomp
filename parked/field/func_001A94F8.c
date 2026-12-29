@@ -1,5 +1,6 @@
 /* PARKED at score 2260: 3400: the memory card save and load screen; close in length, the slot and card-info registers are swapped and some state stores share tails differently */
 #include "common.h"
+#include "slots.h"
 
 typedef struct  {
     u8 pad0[8];
@@ -27,13 +28,13 @@ extern s32 D_002372A8;
 extern s32 D_002372AC;
 extern s32 D_002372B0;
 extern s32 D_002372B4;
-extern s32 D_002372C0[];
+extern s32 gMenuState[];
 extern u8 D_002373E0;
-extern s32 D_002386C0[];
+extern s32 gMenuCardText[];
 extern s32 D_0023875C;
-extern u8 D_002397D8[];
-extern u16 D_002397EC;
-extern s8 D_002397FD;
+extern u8 gMenuTextTexList[];
+extern u16 gMenuPage;
+extern s8 gDebugEnabled;
 extern Slot *D_0023A390;
 extern u8 gFieldMenuOpen;
 extern Pad *gFieldPad;
@@ -43,25 +44,25 @@ extern s32 D_0024680C;
 extern s32 D_0024683C;
 
 void MsgPlaySound(s32 sound);
-void func_0019FA00(s32 text, void *window, s32 line, s32 flags);
+void TextDrawSjisProportional(s32 text, void *window, s32 line, s32 flags);
 void func_001A3E50(s32 flag);
-void func_001A93E8();
-void func_001ACB18(s32 index);
+void MenuCardRowsDraw();
+void MenuDrawCardMessage(s32 index);
 void func_001B51A8(s32 lit);
-CardInfo *func_00204360(s32 port);
+CardInfo *McGetWork(s32 port);
 void func_00204AE0(s32 port);
 void func_00204B48(s32 port);
-void func_00204C30(s32 port, s32 row);
-void func_00205E10(s32 value);
-void func_00205FC0(s32 port, s32 row);
+void McUpdate(s32 port, s32 row);
+void SaveMessageDraw(s32 value);
+void SaveSlotRead(s32 port, s32 row);
 void func_00206148(s32 which);
 s32 func_002061B8(s32 port);
 s32 func_00206218(s32 port, s32 row);
-s32 func_00206568(s32 port, s32 row);
-s32 func_002065E8(void);
-s32 func_00206708(void);
+s32 SaveFileRead(s32 port, s32 row);
+s32 SaveFileAnalyze(void);
+s32 McGetOperation(void);
 
-void func_001A94F8(void) {
+void MenuCardPageUpdate(void) {
     u8 unused[16];
     CardData *data;
     s32 count;
@@ -73,29 +74,29 @@ void func_001A94F8(void) {
     s32 lines;
     Slot *slots;
     CardInfo *info;
-    port = D_002372C0[0x32];
+    port = gMenuState[0x32];
     oldScroll = D_0024683C;
     count = 10;
-    if (D_002397FD != 0) {
+    if (gDebugEnabled != 0) {
         count = 0x17;
     }
     oldPort = port;
-    lines = (D_002397EC & 0xF) ? (2) : (6);
+    lines = (gMenuPage & 0xF) ? (2) : (6);
     slots = D_0023A390;
-    sub = D_002372C0[0x31];
+    sub = gMenuState[0x31];
     D_002372A4 = port;
-    row = D_002372C0[0x30];
-    info = func_00204360(port);
+    row = gMenuState[0x30];
+    info = McGetWork(port);
     if (D_0024680C >= 0xA8C) {
         func_00206148(3);
-        func_0019FA00(D_0023875C, D_002397D8, 6, 0x200);
+        TextDrawSjisProportional(D_0023875C, gMenuTextTexList, 6, 0x200);
         slots->result = 3;
         D_00237298 = 5;
         D_0024680C = 0;
         func_00204B48(port);
         asm("");
     } else
-        if ((*((s32 (**)(s32)) 0x1002A0))(port) != 0) {
+        if (mcStat(port) != 0) {
         if (D_00237298 == 7) {
             D_00237298 = 1;
         }
@@ -105,8 +106,8 @@ void func_001A94F8(void) {
         do {
         }
         while (0);
-        func_00204C30(port, row);
-        if (func_00206708() == 6) {
+        McUpdate(port, row);
+        if (McGetOperation() == 6) {
             D_0024680C = 0;
         } else {
             D_0024680C++;
@@ -154,7 +155,7 @@ void func_001A94F8(void) {
                 func_00206148(1);
                 D_00237298 = 5;
             } else {
-                s32 r = func_00206708();
+                s32 r = McGetOperation();
                 if (r != 6) {
                     D_00246808 = r;
                 }
@@ -164,16 +165,16 @@ void func_001A94F8(void) {
             if (D_00246808 == 2) {
                 if (D_00246804 < 2) {
                     do {
-                        if (func_00206708() == 6) {
+                        if (McGetOperation() == 6) {
                             slots += row;
                             if (D_00246804 != 0) {
                                 if (slots->result == 0) {
-                                    slots->result = func_002065E8();
+                                    slots->result = SaveFileAnalyze();
                                 }
-                                func_00205FC0(port, row);
+                                SaveSlotRead(port, row);
                             }
                             if (D_00246804 == 0) {
-                                slots->result = func_00206568(port, row);
+                                slots->result = SaveFileRead(port, row);
                             }
                             D_00246804++;
                         }
@@ -191,29 +192,29 @@ void func_001A94F8(void) {
             } else {
                 if (D_00246804 == 0) {
                     if (D_002372B0 > 0) {
-                        func_00205E10(D_002372B0);
+                        SaveMessageDraw(D_002372B0);
                         D_002372B0 = 0;
                         D_002372B4 = 0x3C;
                     } else {
-                        func_00205E10(0);
+                        SaveMessageDraw(0);
                     }
-                    (*((void (**)(void *, s32, s32)) 0x10199C))(D_0023A390, 0, count * 0x3C);
+                    (*((void (**)(void *, s32, s32)) memsetSlot))(D_0023A390, 0, count * 0x3C);
                 }
                 if (D_002372B4 != 0) {
                     D_002372B4--;
                 }
                 if ((count >= D_00246804) || (D_002372B4 != 0)) {
-                    if (func_00206708() == 6) {
+                    if (McGetOperation() == 6) {
                         if (D_00246804 != 0) {
                             slots += D_00246804 - 1;
                             if (slots->result == 0) {
-                                slots->result = func_002065E8();
+                                slots->result = SaveFileAnalyze();
                             }
-                            func_00205FC0(port, D_00246804 - 1);
+                            SaveSlotRead(port, D_00246804 - 1);
                             slots++;
                         }
                         if (D_00246804 < count) {
-                            slots->result = func_00206568(port, D_00246804);
+                            slots->result = SaveFileRead(port, D_00246804);
                         }
                         D_00246804++;
                     }
@@ -234,9 +235,9 @@ void func_001A94F8(void) {
         } else
             if (D_00237298 == 4) {
             if ((slots->result == 0xFFFFFF01) || (slots->result == 0xFFFFFF03)) {
-                func_00205FC0(port, 0);
+                SaveSlotRead(port, 0);
             } else {
-                func_001A93E8();
+                MenuCardRowsDraw();
             }
             D_00237298++;
         } else
@@ -251,7 +252,7 @@ void func_001A94F8(void) {
         } else {
             D_00246808 = 6;
             D_002373E0 = 0;
-            info = func_00204360(port);
+            info = McGetWork(port);
             data = (CardData *) (((u8 *) info) + 0x14);
             if (((((u32) (slots->result - 1)) < 2) || (slots->result == 4)) || (slots->result == 3)) {
                 if (gFieldPad->pressed & 2) {
@@ -264,42 +265,42 @@ void func_001A94F8(void) {
                     }
                     while (0);
                     D_00237298 = 1;
-                    func_00205E10(0);
-                    func_0019FA00(D_002386C0[4], D_002397D8, 6, 0x200);
-                    func_0019FA00((D_002397EC != 0xE000) ? (D_002386C0[13]) : (D_002386C0[12]), D_002397D8, 0xB, 0x80);
+                    SaveMessageDraw(0);
+                    TextDrawSjisProportional(gMenuCardText[4], gMenuTextTexList, 6, 0x200);
+                    TextDrawSjisProportional((gMenuPage != 0xE000) ? (gMenuCardText[13]) : (gMenuCardText[12]), gMenuTextTexList, 0xB, 0x80);
                 }
             } else
                 if ((slots->result != 0xFFFFFF01) && (info->unk4C != 1)) {
                 func_00204B48(port);
                 func_00204AE0(port);
                 D_00237298 = 1;
-                D_002397EC &= 0xFFCD;
-                func_00205E10(0);
-                func_0019FA00(D_002386C0[4], D_002397D8, 6, 0x200);
+                gMenuPage &= 0xFFCD;
+                SaveMessageDraw(0);
+                TextDrawSjisProportional(gMenuCardText[4], gMenuTextTexList, 6, 0x200);
             } else
                 if ((slots->result == 0xFFFFFF01) && (info->unk4C == 1)) {
                 func_00204B48(port);
                 func_00204AE0(port);
                 D_00237298 = 1;
-                D_002397EC &= 0xFFCD;
-                func_00205E10(0);
-                func_0019FA00(D_002386C0[4], D_002397D8, 6, 0x200);
+                gMenuPage &= 0xFFCD;
+                SaveMessageDraw(0);
+                TextDrawSjisProportional(gMenuCardText[4], gMenuTextTexList, 6, 0x200);
             } else
-                if (D_002397EC & 2) {
+                if (gMenuPage & 2) {
                 if (gFieldPad->pressed & 6) {
-                    D_002397EC &= 0xFFFD;
+                    gMenuPage &= 0xFFFD;
                     MsgPlaySound(3);
                 }
             } else
-                if ((D_002397EC == 0xE000) || (D_002397EC == 0xE001)) {
+                if ((gMenuPage == 0xE000) || (gMenuPage == 0xE001)) {
                 if (slots->result == 0xFFFFFF03) {
                     sub = 1;
-                    D_002397EC = 0xE020;
+                    gMenuPage = 0xE020;
                 } else
                     if ((slots->result != 0xFFFFFF01) && (slots->result != 0xFFFFFF03)) {
                     if (D_002372AC != 0) {
                         if ((D_002372AC == 1) || (gFieldPad->pressed != 0)) {
-                            func_0019FA00(D_002386C0[4], D_002397D8, 6, 0x200);
+                            TextDrawSjisProportional(gMenuCardText[4], gMenuTextTexList, 6, 0x200);
                             D_002372AC = 0;
                         } else {
                             D_002372AC--;
@@ -313,8 +314,8 @@ void func_001A94F8(void) {
                     } else
                         if (gFieldPad->pressed & 0x400) {
                         D_0024683C = row;
-                        D_002397EC ^= 1;
-                        lines = (D_002397EC & 0xF) ? (2) : (6);
+                        gMenuPage ^= 1;
+                        lines = (gMenuPage & 0xF) ? (2) : (6);
                         if ((row + lines) >= count) {
                             D_0024683C = row - lines;
                             if ((row - lines) < 0) {
@@ -340,7 +341,7 @@ void func_001A94F8(void) {
                     }
                     while (0);
                     if (oldScroll != D_0024683C) {
-                        func_001A93E8();
+                        MenuCardRowsDraw();
                     }
                     if (gFieldPad->pressed & 0x30) {
                         MsgPlaySound(1);
@@ -357,7 +358,7 @@ void func_001A94F8(void) {
                         } else {
                             sub = 1;
                             MsgPlaySound(2);
-                            D_002397EC += 0x10;
+                            gMenuPage += 0x10;
                         }
                     }
                 } else
@@ -396,11 +397,11 @@ void func_001A94F8(void) {
                     func_00204B48(oldPort);
                     func_00204AE0(port);
                     D_00237298 = 1;
-                    func_001ACB18(port);
-                    func_00205E10(0);
+                    MenuDrawCardMessage(port);
+                    SaveMessageDraw(0);
                 }
             } else
-                if ((D_002397EC != 0xE020) && (D_002397EC != 0xE021)) {
+                if ((gMenuPage != 0xE020) && (gMenuPage != 0xE021)) {
                 if (gFieldPad->pressed & 0x40) {
                     MsgPlaySound(1);
                     sub = 0;
@@ -413,7 +414,7 @@ void func_001A94F8(void) {
                     MsgPlaySound(2);
                     if (sub == 0) {
                         if (func_00206218(port, row) == 0) {
-                            func_00205E10(1);
+                            SaveMessageDraw(1);
                             D_002373E0 = 1;
                             D_00246808 = 2;
                             D_00237298 = 6;
@@ -423,11 +424,11 @@ void func_001A94F8(void) {
                             D_00237298 = 5;
                         }
                     }
-                    D_002397EC -= 0x10;
+                    gMenuPage -= 0x10;
                 } else
                     if (gFieldPad->pressed & 2) {
                     MsgPlaySound(3);
-                    D_002397EC -= 0x10;
+                    gMenuPage -= 0x10;
                 }
             } else {
                 if (gFieldPad->pressed & 0x40) {
@@ -442,7 +443,7 @@ void func_001A94F8(void) {
                     MsgPlaySound(2);
                     if (sub == 0) {
                         if (func_002061B8(port) == 0) {
-                            func_00205E10(3);
+                            SaveMessageDraw(3);
                             D_002373E0 = 1;
                             D_00246808 = 7;
                             D_00237298 = 7;
@@ -455,10 +456,10 @@ void func_001A94F8(void) {
                         func_00204B48(port);
                         func_00204AE0(port);
                         D_00237298 = 1;
-                        func_001ACB18(port);
-                        func_00205E10(0);
+                        MenuDrawCardMessage(port);
+                        SaveMessageDraw(0);
                     }
-                    D_002397EC -= 0x20;
+                    gMenuPage -= 0x20;
                 } else
                     if (gFieldPad->pressed & 2) {
                     do {
@@ -490,17 +491,17 @@ void func_001A94F8(void) {
                     func_00204B48(oldPort);
                     func_00204AE0(port);
                     D_00237298 = 1;
-                    func_001ACB18(port);
-                    func_00205E10(0);
-                    D_002397EC -= 0x20;
+                    MenuDrawCardMessage(port);
+                    SaveMessageDraw(0);
+                    gMenuPage -= 0x20;
                 }
             }
         }
-        D_002372C0[0x31] = sub;
-        D_002372C0[0x30] = row;
-        D_002372C0[0x32] = port;
-        func_00204C30(port, row);
-        if (func_00206708() == 6) {
+        gMenuState[0x31] = sub;
+        gMenuState[0x30] = row;
+        gMenuState[0x32] = port;
+        McUpdate(port, row);
+        if (McGetOperation() == 6) {
             D_0024680C = 0;
         } else {
             D_0024680C++;

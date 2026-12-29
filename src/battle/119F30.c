@@ -1,4 +1,5 @@
 #include "common.h"
+#include "slots.h"
 
 extern s32 D_001657B0;
 extern s32 D_001655D0;
@@ -29,7 +30,7 @@ void func_00119F30(void *pack) {
             id = 0x2B;
             break;
         }
-        if ((*(s32 (**)(void))0x101970)() * 0.000030517578125f < 0.5f) {
+        if (syRand() * 0.000030517578125f < 0.5f) {
             id++;
         }
     } else {
@@ -91,9 +92,9 @@ struct Unit0011A088 {
     u8 pad15C[0xF8];
 };
 
-extern Unit0011A088 D_00161B18[];
-extern f32 D_0016564C;
-extern s32 D_00165648;
+extern Unit0011A088 btlUnits[];
+extern f32 btlAverageSpeed;
+extern s32 btlActingUnit;
 extern s32 D_00161884;
 extern s32 D_00164AC8;
 extern s32 D_00165C48;
@@ -110,18 +111,18 @@ void func_0011A088(void) {
     s32 k;
     s32 j;
 
-    D_0016564C = 0.0f;
+    btlAverageSpeed = 0.0f;
     n = 0;
-    for (j = 0, other = D_00161B18; j < 4; j++, other++) {
+    for (j = 0, other = btlUnits; j < 4; j++, other++) {
         if (other->alive != 0) {
             n++;
-            D_0016564C += other->speed;
+            btlAverageSpeed += other->speed;
         }
     }
-    D_0016564C /= n;
-    D_00165648 = 12;
+    btlAverageSpeed /= n;
+    btlActingUnit = 12;
     func_0011B8B0();
-    for (i = 0, unit = D_00161B18; i < 4; i++, unit++) {
+    for (i = 0, unit = btlUnits; i < 4; i++, unit++) {
         if (unit->alive != 0) {
             if (unit->type->think != NULL) {
                 unit->type->think(unit);
@@ -129,7 +130,7 @@ void func_0011A088(void) {
             if (D_00161884 < 0) {
                 return;
             }
-            unit->pace = unit->speed / D_0016564C;
+            unit->pace = unit->speed / btlAverageSpeed;
             unit->pace /= D_00164AC8 * 60.0f + 240.0f;
         }
         D_001661B0[i] = 0;
@@ -142,7 +143,7 @@ void func_0011A088(void) {
             if (D_00161884 < 0) {
                 return;
             }
-            unit->pace = unit->speed / D_0016564C;
+            unit->pace = unit->speed / btlAverageSpeed;
             unit->pace /= D_00164AC8 * 60.0f + 240.0f;
         }
     }

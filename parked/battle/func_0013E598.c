@@ -51,7 +51,7 @@ typedef struct  {
     s8 bag2[200];
     s8 bag3[100];
 } Bags;
-extern u8 D_00164F50[];
+extern u8 btlOptions[];
 extern u8 *gItems;
 extern SpellBook *D_00161AF4;
 extern TrickBook *D_00161AFC;
@@ -135,7 +135,7 @@ void func_0013E598(void) {
             }
         }
         trick = D_00161AFC[*m->actor->record].tricks;
-        points = (D_00164F50[0x42C] << 8) + D_00164F50[0x42D];
+        points = (btlOptions[0x42C] << 8) + btlOptions[0x42D];
         if (((u32) (gSpecialBattle - 0x65)) < 5) {
             trick = D_00161AFC[(gSpecialBattle < 0x68) ? (gSpecialBattle - 93) : (gSpecialBattle - 92)].tricks;
         }

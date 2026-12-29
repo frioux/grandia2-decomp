@@ -24,13 +24,13 @@ typedef struct  {
     s32 list[12];
     s32 count;
 } Targets;
-extern Actor D_00161B18[];
-extern volatile s32 D_00164EC8;
+extern Actor btlUnits[];
+extern volatile s32 btlUnitMask;
 extern s32 func_00159610(Actor *actor, s32 kind, s32 flags);
-extern Targets *D_001703A0;
-extern f32 (*D_00100A4C)(f32);
-extern Targets *D_001703A0;
-extern f32 (*D_00100A4C)(f32);
+extern Targets *btlTargetMenu;
+extern f32 (*njSqrtSlot)(f32);
+extern Targets *btlTargetMenu;
+extern f32 (*njSqrtSlot)(f32);
 
 void func_00139648(s32 kind, s32 mode, s32 unused, s32 first, s32 last) {
     Actor *new_var;
@@ -53,112 +53,112 @@ void func_00139648(s32 kind, s32 mode, s32 unused, s32 first, s32 last) {
             last = 12;
             break;
         case 3:
-            D_001703A0->count = 13;
-            D_001703A0->actor->target = D_001703A0->actor->index;
-            D_00164EC8 = 0;
+            btlTargetMenu->count = 13;
+            btlTargetMenu->actor->target = btlTargetMenu->actor->index;
+            btlUnitMask = 0;
             for (first = 0; first < 4; first++) {
-            new_var = D_00161B18;
+            new_var = btlUnits;
             if (mode == 1) {
-                if (D_00161B18[first].state >= 2) {
-                    D_00164EC8 |= 1 << first;
+                if (btlUnits[first].state >= 2) {
+                    btlUnitMask |= 1 << first;
                 }
             } else
                 if (new_var[first].state >= 0x40) {
-                D_00164EC8 |= 1 << first;
+                btlUnitMask |= 1 << first;
             }
         }
             return;
         case 6:
         case 15:
-            D_001703A0->count = 14;
-            D_001703A0->actor->target = func_00159610(D_001703A0->actor, 0, 0x1004);
-            D_00164EC8 = 0;
+            btlTargetMenu->count = 14;
+            btlTargetMenu->actor->target = func_00159610(btlTargetMenu->actor, 0, 0x1004);
+            btlUnitMask = 0;
             for (first = (kind == 15) ? (0) : (4); first < 12; first++) {
             if (new_var[first].state >= 0x40) {
-                D_00164EC8 |= 1 << first;
+                btlUnitMask |= 1 << first;
             }
         }
             return;
         case 8:
         case 10:
         case 12:
-            D_001703A0->count = 1;
-            D_001703A0->cursor = 0;
-            D_001703A0->list[0] = (D_001703A0->actor->target = D_001703A0->actor->index);
+            btlTargetMenu->count = 1;
+            btlTargetMenu->cursor = 0;
+            btlTargetMenu->list[0] = (btlTargetMenu->actor->target = btlTargetMenu->actor->index);
             return;
     }
-    temp_new = D_00161B18[first].index;
+    temp_new = btlUnits[first].index;
     {
         s32 *list;
-        D_001703A0->count = 0;
-        list = D_001703A0->list;
+        btlTargetMenu->count = 0;
+        list = btlTargetMenu->list;
         for (; first < last; first++) {
             if (mode != 1) {
-                if (D_00161B18[first].state >= 0x40) {
+                if (btlUnits[first].state >= 0x40) {
                     *(list++) = temp_new;
-                    D_001703A0->count++;
+                    btlTargetMenu->count++;
                 } else
                     if (new_var[first].state >= 2) {
                     *(list++) = temp_new;
-                    D_001703A0->count++;
+                    btlTargetMenu->count++;
                 }
             }
         }
     }
     {
-        s32 *a = D_001703A0->list;
-        for (i_n2 = 0; i_n2 < (D_001703A0->count - 1); i_n2++, a++) {
+        s32 *a = btlTargetMenu->list;
+        for (i_n2 = 0; i_n2 < (btlTargetMenu->count - 1); i_n2++, a++) {
             s32 *b = a + 1;
-            for (j = i_n2 + 1; j < D_001703A0->count; j++, b++) {
+            for (j = i_n2 + 1; j < btlTargetMenu->count; j++, b++) {
                 s32 x = *a;
                 s32 y = *b;
-                if (D_00161B18[y].position.x < D_00161B18[x].position.x) {
+                if (btlUnits[y].position.x < btlUnits[x].position.x) {
                     *a = y;
                     *b = x;
                 }
             }
         }
     }
-    i = D_001703A0->count;
+    i = btlTargetMenu->count;
     if (mode == 1) {
-        s32 *list = D_001703A0->list;
-        for (i = 0; i < D_001703A0->count; i++, list++) {
-            if (((*list) == D_001703A0->actor->target) && (D_00161B18[*list].state == 2)) {
+        s32 *list = btlTargetMenu->list;
+        for (i = 0; i < btlTargetMenu->count; i++, list++) {
+            if (((*list) == btlTargetMenu->actor->target) && (btlUnits[*list].state == 2)) {
                 break;
             }
         }
-        if (i >= D_001703A0->count) {
-            list = D_001703A0->list;
-            for (i = 0; i < D_001703A0->count; i++, list++) {
-                if (D_00161B18[*list].state == 2) {
+        if (i >= btlTargetMenu->count) {
+            list = btlTargetMenu->list;
+            for (i = 0; i < btlTargetMenu->count; i++, list++) {
+                if (btlUnits[*list].state == 2) {
                     break;
                 }
             }
         }
     }
-    if (i < D_001703A0->count) {
-        D_001703A0->cursor = i;
+    if (i < btlTargetMenu->count) {
+        btlTargetMenu->cursor = i;
     } else {
-        s32 *list = D_001703A0->list;
-        for (i = 0; i < D_001703A0->count; i++, list++) {
-            if ((*list) == D_001703A0->actor->target) {
+        s32 *list = btlTargetMenu->list;
+        for (i = 0; i < btlTargetMenu->count; i++, list++) {
+            if ((*list) == btlTargetMenu->actor->target) {
                 break;
             }
         }
-        if (i < D_001703A0->count) {
-            D_001703A0->cursor = i;
+        if (i < btlTargetMenu->count) {
+            btlTargetMenu->cursor = i;
         } else {
             f32 best = 99999.9f;
-            list = D_001703A0->list;
-            for (i = 0; i < D_001703A0->count; i++, list++) {
-                f32 z = D_00161B18[*list].position.z - D_001703A0->actor->position.z;
-                f32 distance = D_00100A4C(((new_var[*list].position.x - D_001703A0->actor->position.x) * (new_var[*list].position.x - D_001703A0->actor->position.x)) + (z * z));
+            list = btlTargetMenu->list;
+            for (i = 0; i < btlTargetMenu->count; i++, list++) {
+                f32 z = btlUnits[*list].position.z - btlTargetMenu->actor->position.z;
+                f32 distance = njSqrtSlot(((new_var[*list].position.x - btlTargetMenu->actor->position.x) * (new_var[*list].position.x - btlTargetMenu->actor->position.x)) + (z * z));
                 if (distance < best) {
                     best = distance;
-                    D_001703A0->cursor = i;
+                    btlTargetMenu->cursor = i;
                 }
             }
         }
     }
-    D_001703A0->actor->target = D_001703A0->list[D_001703A0->cursor];
+    btlTargetMenu->actor->target = btlTargetMenu->list[btlTargetMenu->cursor];
 }

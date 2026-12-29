@@ -11,7 +11,7 @@ void func_0025F610(void) {
 void func_0025F618(void) {
 }
 
-void func_0025F620(void) {
+void sySetImask(void) {
 }
 
 void func_0025F628(void) {
@@ -20,7 +20,7 @@ void func_0025F628(void) {
 void func_0025F630(void) {
 }
 
-s32 func_0025F638(void) {
+s32 syRand(void) {
     return func_0029BA38() & 0x7FFF;
 }
 
@@ -31,28 +31,28 @@ void func_0025F658(void *p) {
 
 extern void ChangeThreadPriority(s32, s32);
 extern s32 GetThreadId(void);
-extern void func_0025EE00(char *);
-extern void func_0025FBB0(void);
-extern void func_00260238(void);
-extern void func_00260EC8(void);
-extern void func_002610E0(void);
-extern void func_0026A730(void);
-extern void func_00270858(void);
-extern s32 func_00270948(s32);
-extern s32 func_00270A58(s32, s32, s32);
-extern void func_00270D20(void);
+extern void syMallocSetFreeSize(char *);
+extern void gsSwapBuffers(void);
+extern void gsSwapThreadInit(void);
+extern void vifInit(void);
+extern void dmaReset(void);
+extern void thDrawSystemInit(void);
+extern void gsMemInit(void);
+extern s32 gsMemAlloc(s32);
+extern s32 gsMemAllocTexture(s32, s32, s32);
+extern void gsMemMarkPermanent(void);
 extern void func_00285720(void);
-extern void func_00290408(s32, s32, s32, s32);
-extern void func_002915D8(s32, s32, s32, s32);
+extern void dbgUiInit(s32, s32, s32, s32);
+extern void dbgPointerInit(s32, s32, s32, s32);
 extern s32 func_0029A3E8(char *);
 extern void func_0029A410(s32);
 extern void iopDelay(void);
 extern void printf(const char *, ...);
 extern void sdInit(void);
-extern s32 D_002E6AEC;
+extern s32 movGsPage;
 extern char D_003FD510[], D_003FD530[], D_003FD550[];
 
-void func_0025F668(void) {
+void sysInitHardware(void) {
     s32 h;
     s32 a;
     u32 work;
@@ -64,19 +64,19 @@ void func_0025F668(void) {
     *(volatile s32 *)0x10000800 = 0;
     ChangeThreadPriority(GetThreadId(), 2);
     func_00285720();
-    func_002610E0();
-    func_00260EC8();
-    func_00260238();
-    func_00270858();
-    a = func_00270948(0xC00);
-    func_00290408(0x280, 0x1C0, a, func_00270948(0x200));
-    a = func_00270948(0xC0);
-    func_002915D8(0x280, 0x1C0, a, func_00270948(0x20));
-    D_002E6AEC = func_00270A58(0x10, 0x1C0, 0);
-    func_0026A730();
-    func_00270D20();
-    func_0025FBB0();
-    func_0025FBB0();
+    dmaReset();
+    vifInit();
+    gsSwapThreadInit();
+    gsMemInit();
+    a = gsMemAlloc(0xC00);
+    dbgUiInit(0x280, 0x1C0, a, gsMemAlloc(0x200));
+    a = gsMemAlloc(0xC0);
+    dbgPointerInit(0x280, 0x1C0, a, gsMemAlloc(0x20));
+    movGsPage = gsMemAllocTexture(0x10, 0x1C0, 0);
+    thDrawSystemInit();
+    gsMemMarkPermanent();
+    gsSwapBuffers();
+    gsSwapBuffers();
     sdInit();
     iopDelay();
     iopDelay();
@@ -86,5 +86,5 @@ void func_0025F668(void) {
     }
     func_0029A410(h);
     printf(D_003FD550, work);
-    func_0025EE00((char *) work);
+    syMallocSetFreeSize((char *) work);
 }

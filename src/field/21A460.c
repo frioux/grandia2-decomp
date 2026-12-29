@@ -1,17 +1,17 @@
 #include "common.h"
 
-extern s32 *D_0024945C;
+extern s32 *gFldPointLights;
 
-s32 func_0021A460(void) {
-    return *D_0024945C;
+s32 FldPointLightGetCount(void) {
+    return *gFldPointLights;
 }
 
-s32 func_0021A470(s32 arg0) {
-    *D_0024945C = arg0;
+s32 FldPointLightSetCount(s32 arg0) {
+    *gFldPointLights = arg0;
     return arg0;
 }
 
-void *func_0021A488(s32 arg0) {
+void *FldPointLightGet(s32 arg0) {
     s8 *temp_v1;
     temp_v1 = *((s32 **) 0x24945C);
     if ((arg0 >= (*(*((s32 **) 0x24945C)))) || (arg0 < 0)) {
@@ -27,7 +27,7 @@ typedef struct {
     u8 padA[0x3E];
 } S24945C;
 
-#define TABLE ((S24945C *)D_0024945C)
+#define TABLE ((S24945C *)gFldPointLights)
 
 s16 *func_0021A4C0(s32 arg0) {
     s32 i;

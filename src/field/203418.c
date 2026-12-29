@@ -49,24 +49,24 @@ typedef struct Desc {
 } Desc;
 
 extern u32 D_00239538;
-extern u8 D_0023A1F0[];
+extern u8 gFldTreasurePool[];
 
-void func_001F3B50(s32);
-Item *func_001F3BD0(s16);
+void FldTreasureSetCount(s32);
+Item *FldTreasureGet(s16);
 s32 func_002033F8(s16);
-void *func_0020ED18(s32);
-s32 func_002093F8(void *);
+void *FldTreasureModelFindById(s32);
+s32 MdlPoolSelect(void *);
 Fig *func_00209950(void *);
 void func_0021CCF8(Turns *, u8 *, f32 *);
 
 /* Sets up what lies on the floor of a map from its descriptions. */
-void func_00203418(Desc *descs, s32 n) {
+void FldTreasurePlace(Desc *descs, s32 n) {
     s32 i;
     s32 j;
     void *model;
-    func_001F3B50(n);
+    FldTreasureSetCount(n);
     for (i = 0; i < n; i++) {
-        Item *item = func_001F3BD0(i);
+        Item *item = FldTreasureGet(i);
         Desc *d = &descs[i];
         Fig *fig;
         s32 id;
@@ -82,81 +82,81 @@ void func_00203418(Desc *descs, s32 n) {
                 item->keep = 0;
                 item->time = D_00239538++;
                 id = func_002033F8(d->arg);
-                model = func_0020ED18(id);
+                model = FldTreasureModelFindById(id);
                 break;
             case 1:
                 item->kind = 0;
                 item->keep = 0;
                 item->time = D_00239538++;
                 id = 0x35;
-                model = func_0020ED18(id);
+                model = FldTreasureModelFindById(id);
                 break;
             case 2:
                 item->kind = 0;
                 item->keep = 1;
                 id = 0x36;
-                model = func_0020ED18(id);
+                model = FldTreasureModelFindById(id);
                 break;
             case 3:
                 item->kind = 0;
                 item->keep = 1;
                 id = 0x37;
-                model = func_0020ED18(id);
+                model = FldTreasureModelFindById(id);
                 break;
             case 4:
                 item->kind = 1;
                 item->keep = 1;
                 id = 0x38;
-                model = func_0020ED18(id);
+                model = FldTreasureModelFindById(id);
                 break;
             case 5:
                 item->keep = 0;
                 item->kind = 1;
                 id = 0x39;
                 item->time = D_00239538++;
-                model = func_0020ED18(id);
+                model = FldTreasureModelFindById(id);
                 break;
             case 6:
                 item->kind = 2;
                 id = 0x3D;
-                model = func_0020ED18(id);
+                model = FldTreasureModelFindById(id);
                 break;
             case 7:
                 item->kind = 3;
                 id = 0x3E;
-                model = func_0020ED18(id);
+                model = FldTreasureModelFindById(id);
                 break;
             case 8:
                 item->kind = 3;
                 id = 0x3F;
-                model = func_0020ED18(id);
+                model = FldTreasureModelFindById(id);
                 break;
             case 9:
                 item->kind = 3;
                 id = 0x40;
-                model = func_0020ED18(id);
+                model = FldTreasureModelFindById(id);
                 break;
             case 10:
                 item->kind = 3;
                 id = 0x3E;
-                model = func_0020ED18(id);
+                model = FldTreasureModelFindById(id);
                 break;
             case 11:
                 item->kind = 3;
                 id = 0x41;
-                model = func_0020ED18(id);
+                model = FldTreasureModelFindById(id);
                 break;
             case 12:
                 item->kind = 4;
                 id = 0x42;
-                model = func_0020ED18(id);
+                model = FldTreasureModelFindById(id);
                 break;
         }
         if (model == 0) {
             item->model = 0;
             continue;
         }
-        func_002093F8(D_0023A1F0);
+        MdlPoolSelect(gFldTreasurePool);
         item->state = 3;
         fig = func_00209950(model);
         fig->pos[0] = d->pos[0];

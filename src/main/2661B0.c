@@ -20,17 +20,17 @@ typedef struct {
     u8 pad10[0x20];
 } Light;
 
-extern s32 D_0084DFC0;
-extern Packet D_0084DFC8[];
-extern s32 D_002E7380;
-extern f32 D_002E7384, D_002E7388, D_002E738C;
-extern f32 D_002E739C, D_002E73A0, D_002E73A4;
-extern Light D_002E73A8[];
-extern s32 D_002E7204;
-extern f32 D_002E7208, D_002E720C, D_002E7210;
-extern f32 D_002E7220, D_002E7224, D_002E7228;
-extern Light D_002E7230[];
-extern u8 D_002E7108[];
+extern s32 thLightSetPacketCount;
+extern Packet thLightSetPackets[];
+extern s32 njCnkEasyMultiLightNum;
+extern f32 njCnkEasyMultiAmbientR, njCnkEasyMultiAmbientG, njCnkEasyMultiAmbientB;
+extern f32 njCnkEasyMultiLightViewVecX, njCnkEasyMultiLightViewVecY, njCnkEasyMultiLightViewVecZ;
+extern Light njCnkMultiLights[];
+extern s32 njCnkSimpleMultiLightNum;
+extern f32 njCnkSimpleMultiAmbientR, njCnkSimpleMultiAmbientG, njCnkSimpleMultiAmbientB;
+extern f32 njCnkSimpleMultiLightViewVecX, njCnkSimpleMultiLightViewVecY, njCnkSimpleMultiLightViewVecZ;
+extern Light njCnkSimpleMultiLights[];
+extern u8 thZeroColor[];
 extern char D_003FDA50[];
 void scePrintf(const char *, ...);
 void *__th_get_multilight1_pt(s32, s32);
@@ -40,47 +40,47 @@ Packet *__th_get_pkt_light_em_pt(s32 kind) {
     Packet *packet;
     s32 i;
 
-    if (D_0084DFC0 >= 0x1F4) {
+    if (thLightSetPacketCount >= 0x1F4) {
         scePrintf(D_003FDA50, 0x1F4, kind);
-        return D_0084DFC8;
+        return thLightSetPackets;
     }
-    packet = &D_0084DFC8[D_0084DFC0++];
+    packet = &thLightSetPackets[thLightSetPacketCount++];
     packet->count = 0;
     if (kind == 0x20) {
-        for (i = 2; i <= D_002E7380; i++) {
-            if (D_002E73A8[i].flags & 1) {
+        for (i = 2; i <= njCnkEasyMultiLightNum; i++) {
+            if (njCnkMultiLights[i].flags & 1) {
                 void *light = __th_get_multilight1_pt(i, kind);
                 packet->lights[packet->count++] = light;
             }
         }
-        packet->color = __th_get_pkt_rgb_pt(D_002E7384, D_002E7388, D_002E738C);
-        if (D_002E73A8[1].flags & 1) {
-            packet->ambient = __th_get_pkt_rgb_pt(D_002E73A8[1].color[0], D_002E73A8[1].color[1], D_002E73A8[1].color[2]);
+        packet->color = __th_get_pkt_rgb_pt(njCnkEasyMultiAmbientR, njCnkEasyMultiAmbientG, njCnkEasyMultiAmbientB);
+        if (njCnkMultiLights[1].flags & 1) {
+            packet->ambient = __th_get_pkt_rgb_pt(njCnkMultiLights[1].color[0], njCnkMultiLights[1].color[1], njCnkMultiLights[1].color[2]);
             packet->scale = 0.65f;
         } else {
             packet->scale = 0.0f;
-            packet->ambient = D_002E7108;
+            packet->ambient = thZeroColor;
         }
-        packet->direction.x = D_002E739C;
-        packet->direction.y = D_002E73A0;
-        packet->direction.z = D_002E73A4;
+        packet->direction.x = njCnkEasyMultiLightViewVecX;
+        packet->direction.y = njCnkEasyMultiLightViewVecY;
+        packet->direction.z = njCnkEasyMultiLightViewVecZ;
     } else {
-        for (i = 2; i <= D_002E7204; i++) {
-            if (D_002E7230[i].flags == 1) {
+        for (i = 2; i <= njCnkSimpleMultiLightNum; i++) {
+            if (njCnkSimpleMultiLights[i].flags == 1) {
                 void *light = __th_get_multilight1_pt(i, kind);
                 packet->lights[packet->count++] = light;
             }
         }
-        packet->color = __th_get_pkt_rgb_pt(D_002E7208, D_002E720C, D_002E7210);
-        if (D_002E7230[1].flags == 1) {
-            packet->ambient = __th_get_pkt_rgb_pt(D_002E7230[1].color[0], D_002E7230[1].color[1], D_002E7230[1].color[2]);
+        packet->color = __th_get_pkt_rgb_pt(njCnkSimpleMultiAmbientR, njCnkSimpleMultiAmbientG, njCnkSimpleMultiAmbientB);
+        if (njCnkSimpleMultiLights[1].flags == 1) {
+            packet->ambient = __th_get_pkt_rgb_pt(njCnkSimpleMultiLights[1].color[0], njCnkSimpleMultiLights[1].color[1], njCnkSimpleMultiLights[1].color[2]);
         } else {
-            packet->ambient = D_002E7108;
+            packet->ambient = thZeroColor;
         }
-        packet->direction.x = D_002E7220;
-        packet->direction.y = D_002E7224;
-        packet->direction.z = D_002E7228;
+        packet->direction.x = njCnkSimpleMultiLightViewVecX;
+        packet->direction.y = njCnkSimpleMultiLightViewVecY;
+        packet->direction.z = njCnkSimpleMultiLightViewVecZ;
     }
-    packet->extra = D_002E7108;
+    packet->extra = thZeroColor;
     return packet;
 }

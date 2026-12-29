@@ -10,27 +10,27 @@ typedef struct {
     u8 members;
 } Save;
 
-extern Party D_00239840;
-extern Save *D_0023A358;
+extern Party gParty;
+extern Save *gSaveData;
 extern s32 D_0023A8E0;
 extern s32 D_0023A8E4;
-extern void func_0020CCB0(s32);
-extern void func_0020CF50(s32);
+extern void FieldPartyModelAdd(s32);
+extern void PartyAddMember(s32);
 
 /* loads the party's models one a call; 1 when done */
-s32 func_0020C518(void) {
+s32 FieldPartyLoadStep(void) {
     if (D_0023A8E0 == 0) {
-        D_00239840.count = (D_0023A8E4 = 0);
+        gParty.count = (D_0023A8E4 = 0);
         D_0023A8E0 = 1;
     }
-    if ((D_0023A358->members >> (7 - D_0023A8E4)) & 1) {
+    if ((gSaveData->members >> (7 - D_0023A8E4)) & 1) {
         s32 id = D_0023A8E4 + 1;
 
-        func_0020CCB0(id);
-        func_0020CF50(id);
+        FieldPartyModelAdd(id);
+        PartyAddMember(id);
     }
     D_0023A8E4++;
-    if (D_00239840.count >= 4 || D_0023A8E4 == 8) {
+    if (gParty.count >= 4 || D_0023A8E4 == 8) {
         do {
             D_0023A8E0 = 0;
         } while (0);

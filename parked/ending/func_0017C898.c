@@ -24,5 +24,5 @@ void func_0017C898(s32 handle, s32 volume, s32 time) {
     if (limit >= 0 && limit < volume) {
         request.volume = limit;
     }
-    mSdSetVolume(&request);
+    sdSetVolume(&request);
 }

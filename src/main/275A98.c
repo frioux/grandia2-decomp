@@ -1,13 +1,13 @@
 #include "fs.h"
 /* G: 8 */
 
-extern IopStatus *D_004017A0;
-extern s32 D_004017BC;
-extern s32 D_004017F4;
-extern void *D_00401800; /* current directory */
-extern void *D_003F2BB0[7];
-extern FsHandle D_003F2BD0[];
-extern char D_003F2C40[];
+extern IopStatus *sndIopStatus;
+extern s32 sndStrmFetchSlot;
+extern s32 sndFsDirStackDepth;
+extern void *sndFsCurDir; /* current directory */
+extern void *sndFsDirStack[7];
+extern FsHandle sndStrmSlots[];
+extern char sndStrmLastName[];
 
 extern s32 fsFind(char *path, FsInfo *info);
 extern s32 fsAvailable(s32 handle, void *info);
@@ -16,11 +16,11 @@ extern s32 fsStartTransfer(u32 handle, u8 *destination, s32 sectors);
 extern s32 fsPumpTransfer(u32 handle);
 extern s32 fsTransferDone(void);
 extern s32 fsFetch(u8 *source, u8 *destination, s32 size);
-extern u8 D_004017B9;
-extern s16 D_004017C0;
-extern u8 *D_004017DC;
-extern s32 D_004017E4;
-extern s32 D_004017E8;
+extern u8 sndStrmFetchWrapped;
+extern s16 sndIopWaitSeq;
+extern u8 *sndStrmFetchDst2;
+extern s32 sndStrmFetchCount;
+extern s32 sndStrmFetchRemain;
 
 s32 fsStartTransfer(u32 handle, u8 *destination, s32 sectors) {
     IopStatus *iop;
@@ -29,15 +29,15 @@ s32 fsStartTransfer(u32 handle, u8 *destination, s32 sectors) {
     s32 count;
     s32 bytes;
 
-    if (handle >= 4 || D_004017BC >= 0) {
+    if (handle >= 4 || sndStrmFetchSlot >= 0) {
         return -2;
     }
     if (fsTransferDone() == 0) {
         return -0xF;
     }
-    iop = D_004017A0;
-    if (D_004017C0 != 0) {
-        elapsed = iop->count - D_004017C0;
+    iop = sndIopStatus;
+    if (sndIopWaitSeq != 0) {
+        elapsed = iop->count - sndIopWaitSeq;
         if (elapsed < -0x7FFF) {
             elapsed += 0x10000;
         }
@@ -55,21 +55,21 @@ s32 fsStartTransfer(u32 handle, u8 *destination, s32 sectors) {
     count = iop->files[handle].capacity - iop->files[handle].readAt;
     if (count < sectors) {
         bytes = count << 11;
-        D_004017B9 = 1;
-        D_004017E8 = sectors - count;
-        D_004017DC = destination + bytes;
-        D_004017E4 = count;
+        sndStrmFetchWrapped = 1;
+        sndStrmFetchRemain = sectors - count;
+        sndStrmFetchDst2 = destination + bytes;
+        sndStrmFetchCount = count;
     } else {
         count = sectors;
-        D_004017B9 = 0;
-        D_004017E4 = count;
+        sndStrmFetchWrapped = 0;
+        sndStrmFetchCount = count;
         bytes = count << 11;
-        D_004017E8 = 0;
-        D_004017DC = 0;
+        sndStrmFetchRemain = 0;
+        sndStrmFetchDst2 = 0;
     }
     if (fsFetch(source, destination, bytes) != 0) {
         return -0x100;
     }
-    D_004017BC = handle;
+    sndStrmFetchSlot = handle;
     return 0;
 }

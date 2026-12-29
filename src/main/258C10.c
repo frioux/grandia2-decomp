@@ -25,9 +25,9 @@ typedef struct  {
     f32 depth;
     s32 attr;
 } Arg;
-extern void func_00266A08(s32, s32, Arg *, List *);
+extern void thSprite3DEntry(s32, s32, Arg *, List *);
 
-void func_00258C10(Anim *anim, s32 index, s32 attr) {
+void njDrawSprite3D(Anim *anim, s32 index, s32 attr) {
     Arg arg;
     f32 depth = anim->depth;
     Sprite *sprite = &anim->sprites[index];
@@ -36,5 +36,5 @@ void func_00258C10(Anim *anim, s32 index, s32 attr) {
     arg.depth = depth;
     arg.anim = anim;
     arg.attr = attr;
-    func_00266A08(tex, index, &arg, anim->list);
+    thSprite3DEntry(tex, index, &arg, anim->list);
 }

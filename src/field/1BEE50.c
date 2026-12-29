@@ -1,5 +1,6 @@
 #include "common.h"
 #include "field_draw.h"
+#include "slots.h"
 
 typedef struct {
     u32 tag;
@@ -12,7 +13,7 @@ typedef struct {
     Chunk chunks[1];
 } ChunkList;
 
-#define mMemCopy32 (((void (**)(s32 *, void *, s32))0x1007B4)[0])
+#define mMemCopy32 (((void (**)(s32 *, void *, s32))njMemCopy32Slot)[0])
 
 extern void *FieldHeapAlloc(s32 size);
 extern s32 FieldHeapFree(void *block);
@@ -21,16 +22,16 @@ extern s32 FieldReadState(s32 read);
 extern s32 FieldReadSectors(s32 read);
 extern void *FieldReadData(s32 read);
 extern s32 FieldReadFree(s32 read);
-extern s32 func_00233048(void *data, s32 sectors, s32 arg);
-extern s32 func_001BD3C8(s32 arg);
-extern s32 func_001BD3F0(s32 a, s32 b, s32 c);
+extern s32 FileChunkParse(void *data, s32 sectors, s32 arg);
+extern s32 MenuMemberPanelsShow(s32 arg);
+extern s32 MenuMemberPanelSetState(s32 a, s32 b, s32 c);
 
 extern s8 D_00238260;
 extern u8 *D_00238264;
 extern s32 D_00246B98;
 extern ChunkList *D_00246AC8;
 extern void *D_00236E38;
-extern s32 D_0023A3D4;
+extern s32 gFieldWorkBuffer;
 extern MenuWindow D_002378C8[];
 
 static inline void ClearWindows(void) {
@@ -42,7 +43,7 @@ static inline void ClearWindows(void) {
     }
 }
 /* loads the menu's data file, one step a call; returns 1 when it is all there */
-s32 func_001BEE50(void) {
+s32 MenuLoadResourcePack(void) {
     switch (D_00238260) {
     case 1: {
         D_00246B98 = FieldReadStart(0xA1, 0xB, FieldHeapAlloc);
@@ -62,8 +63,8 @@ s32 func_001BEE50(void) {
         mMemCopy32(D_00236E38, data, (sectors << 11) >> 5);
         FieldHeapFree(data);
         FieldReadFree(read);
-        D_00246AC8 = (ChunkList *)D_0023A3D4;
-        func_00233048(D_00236E38, sectors, D_0023A3D4);
+        D_00246AC8 = (ChunkList *)gFieldWorkBuffer;
+        FileChunkParse(D_00236E38, sectors, gFieldWorkBuffer);
         {
             ChunkList *list = D_00246AC8;
 
@@ -85,8 +86,8 @@ s32 func_001BEE50(void) {
         break;
     }
     case 3: {
-        func_001BD3C8(1);
-        func_001BD3F0(4, 0x10, 1);
+        MenuMemberPanelsShow(1);
+        MenuMemberPanelSetState(4, 0x10, 1);
         ClearWindows();
         D_00238260++;
         break;

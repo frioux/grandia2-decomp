@@ -11,16 +11,16 @@ typedef struct {
     Entry98 *entries;
 } EntryTable;
 
-extern EntryTable *D_0023B2C0;
+extern EntryTable *gParticleEmitterList;
 
 /* the entry at an index, and the one with an id */
 
-Entry98 *func_002287E8(s32 id) {
+Entry98 *ParticleEmitterFindById(s32 id) {
     s32 i;
 
-    for (i = 0; i < D_0023B2C0->count; i++) {
-        if (D_0023B2C0->entries[i].id == id) {
-            return &D_0023B2C0->entries[i];
+    for (i = 0; i < gParticleEmitterList->count; i++) {
+        if (gParticleEmitterList->entries[i].id == id) {
+            return &gParticleEmitterList->entries[i];
         }
     }
     return NULL;

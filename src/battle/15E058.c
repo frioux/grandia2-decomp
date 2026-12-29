@@ -1,8 +1,8 @@
 #include "common.h"
 #include "battle.h"
 
-extern s32 D_00170910[];
+extern s32 btlEffects[];
 
 void func_0015E058(void) {
-    D_00170910[2]++;
+    btlEffects[2]++;
 }

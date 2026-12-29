@@ -47,8 +47,8 @@ typedef struct  {
     f32 gauge;
     u8 padCC[0x254 - 0xCC];
 } BattleUnit;
-extern BattleUnit D_00161B18[];
-extern u32 D_00164EC8;
+extern BattleUnit btlUnits[];
+extern u32 btlUnitMask;
 
 typedef struct  {
     f32 x;
@@ -99,9 +99,9 @@ struct CameraShot {
     s32 view;
     s32 view_unit;
 };
-extern CameraShot D_001656E8;
-extern BattleCamera D_16D768;
-extern s32 D_00161800;
+extern CameraShot btlCameraShot;
+extern BattleCamera btlCamera;
+extern s32 btlStartMode;
 extern void *D_00161878;
 
 typedef struct  {
@@ -117,12 +117,12 @@ extern void *PackEntry(void *, s32);
 extern u32 *func_0010F748();
 extern void func_0010F878(void *, u32 *);
 
-void func_00131490(void) {
+void EffectTexturesLoad(void) {
     void *entry;
     u32 *list;
     u32 *shared;
     s32 i;
-    if (D_00161800 == 0) {
+    if (btlStartMode == 0) {
         if (ArchiveRead(2, 0xE, D_00161878) == 0) {
             return;
         }

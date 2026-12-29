@@ -27,18 +27,18 @@ typedef struct TriList {
     Tri items[1];
 } TriList;
 
-extern TriList *D_00238EE8;
+extern TriList *gMapPolyList;
 
 void func_00232C68(void *, s32, f32);
 void func_00232F68(Vec3 *, Vec4 *, Vec4 *, u32);
 
 /* Debug drawing of the listed triangles and three lines. */
-void func_001DD3D0(void *a, void *b, void *c, f32 la, f32 lb) {
+void MapPolyDebugDraw(void *a, void *b, void *c, f32 la, f32 lb) {
     s32 i;
-    s32 n = D_00238EE8->count;
+    s32 n = gMapPolyList->count;
 
     for (i = 0; i < n; i++) {
-        Tri *t = &D_00238EE8->items[i];
+        Tri *t = &gMapPolyList->items[i];
         Vec4 u, v;
 
         u.x = t->p0.x + t->e1.x;

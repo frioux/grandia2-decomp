@@ -1,13 +1,7 @@
 /* PARKED at score 2565: same length; which saved registers hold two address halves and the two floats differs. */
 #include "common.h"
+#include "field_pad.h"
 
-typedef struct  {
-    u8 pad0[8];
-    u32 held;
-    u32 unkC;
-    u32 pressed;
-} DebugPad;
-extern DebugPad *gFieldPad;
 extern s32 gDebugPage;
 
 inline static u64 DebugFlagBit(u64 v, s32 n) {
@@ -49,22 +43,22 @@ extern s32 D_002364A0;
 extern s32 D_002364A4;
 extern s32 D_002364A8;
 extern s32 D_002364AC;
-extern char *D_00236490[];
+extern char *gDebugOffOn[];
 extern char *D_002364B0[];
 extern char *D_002364C8[];
 extern s8 D_002397FE;
 extern DebugBits D_0023980D;
 extern DebugView D_00239E28;
 
-DebugCamera *func_00212DB8(void);
-void func_00212DC8(s32 a, s32 b);
-void func_00212908(void);
-void func_001FCDF8(s32 index);
+DebugCamera *CamGet(void);
+void CamLockSet(s32 a, s32 b);
+void CamRoomInit(void);
+void FieldCamSetZoomMode(s32 index);
 f32 fabsf(f32 x);
 
 void DebugCameraPage(void) {
     s32 changed = 0;
-    DebugCamera *camera = func_00212DB8();
+    DebugCamera *camera = CamGet();
     if (gFieldPad->held & 0x200) {
         if (gFieldPad->pressed & 0x10) {
             D_002364A0--;
@@ -99,10 +93,10 @@ void DebugCameraPage(void) {
             }
                 if (changed) {
                 if (D_002364AC == 0) {
-                    func_00212DC8(0, 0);
+                    CamLockSet(0, 0);
                     camera->flags &= ~7;
                 } else {
-                    func_00212DC8(0, 1);
+                    CamLockSet(0, 1);
                 }
                 if (D_002364AC == 1) {
                     camera->flags &= ~6;
@@ -329,8 +323,8 @@ void DebugCameraPage(void) {
                 D_002364A8 = 4;
             }
                 if (gFieldPad->held & 2) {
-                func_001FCDF8(D_002364A8);
-                func_00212908();
+                FieldCamSetZoomMode(D_002364A8);
+                CamRoomInit();
             }
                 break;
             case 11:
@@ -424,7 +418,7 @@ void DebugCameraPage(void) {
     }
     ((void (*)(s32, const char *, ...)) (*((s32 *) 0x100810)))(0x2000C, STR_0023C268, D_002364C8[(camera->flags >> 1) & 1]);
     ((void (*)(s32, const char *, ...)) (*((s32 *) 0x100810)))(0x2000D, STR_0023C278, camera->rate);
-    ((void (*)(s32, const char *, ...)) (*((s32 *) 0x100810)))(0x2000E, STR_0023C288, D_00236490[D_002397FE]);
+    ((void (*)(s32, const char *, ...)) (*((s32 *) 0x100810)))(0x2000E, STR_0023C288, gDebugOffOn[D_002397FE]);
     ((void (*)(s32, const char *, ...)) (*((s32 *) 0x100810)))(0x2000F, STR_0023C298, (camera->fov * 360.0) / 65536.0);
     ((void (*)(s32, const char *, ...)) (*((s32 *) 0x100810)))(0x20010, STR_0023C2A8, D_00239E28.dist);
     ((void (*)(s32, const char *, ...)) (*((s32 *) 0x100810)))(0x20011, STR_0023C2C0, camera->scale);
@@ -435,5 +429,5 @@ void DebugCameraPage(void) {
     ((void (*)(s32, const char *, ...)) (*((s32 *) 0x100810)))(0x20017, STR_0023C320, D_00239E28.width);
     ((void (*)(s32, const char *, ...)) (*((s32 *) 0x100810)))(0x20018, STR_0023C338, D_00239E28.height);
     ((void (*)(s32, const char *, ...)) (*((s32 *) 0x100810)))(0x20019, STR_0023C350, D_00239E28.unk10, D_00239E28.unk14);
-    ((void (*)(s32, const char *, ...)) (*((s32 *) 0x100810)))(0x2001B, STR_0023C370, D_00236490[D_0023980D.bit]);
+    ((void (*)(s32, const char *, ...)) (*((s32 *) 0x100810)))(0x2001B, STR_0023C370, gDebugOffOn[D_0023980D.bit]);
 }

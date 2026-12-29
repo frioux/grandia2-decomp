@@ -10,40 +10,40 @@ typedef struct {
     s16 count;
 } Party;
 
-extern s32 D_0023739C; /* entries in the list */
-extern s32 D_002373A0[];
-extern s32 D_002373C0[];
-extern Party D_00239840;
+extern s32 gMenuMemberCount; /* entries in the list */
+extern s32 gMenuMembers[];
+extern s32 gMenuMemberStates[];
+extern Party gParty;
 
-s32 func_00192360(s32 flag);
+s32 EvtScnrFlagGet(s32 flag);
 s32 ScriptVarRead(s32 kind, s32 index);
-Member *func_001CEE38(s32 index);
+Member *PartyMemberGet(s32 index);
 
-void func_001A4540(void) {
+void MenuBuildPartyOrder(void) {
     s32 i;
     s32 seen;
     Member *member;
 
-    D_0023739C = 0;
-    if (func_00192360(0x8DF)) {
-        D_002373A0[D_0023739C] = ScriptVarRead(0, 0x11C) + 6;
-        D_002373C0[D_0023739C] = 0;
-        D_0023739C++;
+    gMenuMemberCount = 0;
+    if (EvtScnrFlagGet(0x8DF)) {
+        gMenuMembers[gMenuMemberCount] = ScriptVarRead(0, 0x11C) + 6;
+        gMenuMemberStates[gMenuMemberCount] = 0;
+        gMenuMemberCount++;
         return;
     }
     seen = 0;
-    for (i = 0; seen < D_00239840.count; i++) {
-        member = func_001CEE38(i);
+    for (i = 0; seen < gParty.count; i++) {
+        member = PartyMemberGet(i);
         if (member != NULL) {
             seen++;
-            if (!func_00192360((u16)(member->id + 0x84F))) {
-                D_002373A0[D_0023739C] = member->id - 1;
+            if (!EvtScnrFlagGet((u16)(member->id + 0x84F))) {
+                gMenuMembers[gMenuMemberCount] = member->id - 1;
                 if (member->id == 7) {
-                    D_002373C0[D_0023739C] = 3;
+                    gMenuMemberStates[gMenuMemberCount] = 3;
                 } else {
-                    D_002373C0[D_0023739C] = member->id - 1;
+                    gMenuMemberStates[gMenuMemberCount] = member->id - 1;
                 }
-                D_0023739C++;
+                gMenuMemberCount++;
             }
         }
     }

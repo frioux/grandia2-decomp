@@ -1,5 +1,6 @@
 /* Parked: score 4853. Creates and places the party; loop registers and the order of the loads differ. */
 #include "common.h"
+#include "slots.h"
 
 typedef struct {
     f32 x;
@@ -113,8 +114,8 @@ typedef struct {
 } Encounter;
 
 extern Encounter D_001655C8;
-extern Actor D_00161B18[];
-extern Record D_00163708[];
+extern Actor btlUnits[];
+extern Record btlParty[];
 extern s32 D_00164AC8;
 extern s32 D_00164AD0;
 extern s32 D_00164AD8[];
@@ -122,7 +123,6 @@ extern s32 D_00164AF8[];
 extern void func_0014B378(Actor *actor, Record *record);
 extern void func_0014B630(Actor *actor, Record *record);
 
-#define Random (*(s32 (**)(void))0x101970)
 
 /* Creates the party's combatants, places them and orders their turns. */
 void func_0014B890(Formation *formation) {
@@ -140,15 +140,15 @@ void func_0014B890(Formation *formation) {
     s32 total;
 
     for (i = 0; i < 12; i++) {
-        D_00161B18[i].index = i;
-        D_00161B18[i].kind = 0;
-        D_00161B18[i].unk4 = 0;
+        btlUnits[i].index = i;
+        btlUnits[i].kind = 0;
+        btlUnits[i].unk4 = 0;
     }
     count = 0;
     for (i_n1 = 0; i_n1 < 4; i_n1++) {
         if (D_001655C8.party[i_n1]) {
-            Actor *actor = &D_00161B18[count];
-            Record *record = D_00163708;
+            Actor *actor = &btlUnits[count];
+            Record *record = btlParty;
 
             for (j = 0; j < 4; j++, record++) {
                 if (record->id == D_001655C8.party[i_n1]) {
@@ -159,7 +159,7 @@ void func_0014B890(Formation *formation) {
                 break;
             }
             actor->unk8 = 5;
-            actor->data = &D_00163708[j];
+            actor->data = &btlParty[j];
             func_0014B378(actor, record);
             {
                 Motion *motion = record->motion;
@@ -219,7 +219,7 @@ void func_0014B890(Formation *formation) {
     D_00164AD0 = count;
     D_00164AC8 = count;
     for (i = 0; i < 4; i++) {
-        Actor *actor = &D_00161B18[i];
+        Actor *actor = &btlUnits[i];
 
         if (actor->kind > 0 && actor->unk134 <= 0) {
             Record *data = actor->data;
@@ -235,7 +235,7 @@ void func_0014B890(Formation *formation) {
             actor->state = 2;
             actor->unkC8 = 1.0f;
             D_00164AC8--;
-            actor->angle = (s32)(Random() * (1.0f / 32768.0f) * 65536.0f);
+            actor->angle = (s32)(syRand() * (1.0f / 32768.0f) * 65536.0f);
         }
     }
     for (i = 0; i < D_00164AD0; i++) {
@@ -243,7 +243,7 @@ void func_0014B890(Formation *formation) {
     }
     for (i = 0; i < D_00164AD0; i++) {
         for (j_n6 = i + 1; j_n6 < D_00164AC8; j_n6++) {
-            if (Random() * (1.0f / 32768.0f) < 0.5f) {
+            if (syRand() * (1.0f / 32768.0f) < 0.5f) {
                 s32 swap = order[j_n6];
 
                 order[j_n6] = order[i];
@@ -252,7 +252,7 @@ void func_0014B890(Formation *formation) {
         }
     }
     for (i_n7 = 0; i_n7 < D_00164AD0; i_n7++) {
-        Actor *actor = &D_00161B18[i_n7];
+        Actor *actor = &btlUnits[i_n7];
 
         actor->position.x = actor->goal.x = formation->party[order[i_n7]].x;
         actor->position.y = actor->goal.y = 0.0f;
@@ -260,7 +260,7 @@ void func_0014B890(Formation *formation) {
     }
     total = 0;
     {
-        Actor *actor = D_00161B18;
+        Actor *actor = btlUnits;
         s32 left = D_00164AC8;
         s32 *slot = order;
 
@@ -274,8 +274,8 @@ void func_0014B890(Formation *formation) {
         }
     }
     for (i_n8 = 0; i_n8 < D_00164AC8; i_n8++) {
-        Actor *actor = &D_00161B18[order[i_n8]];
-        s32 random = Random();
+        Actor *actor = &btlUnits[order[i_n8]];
+        s32 random = syRand();
 
         weight[i_n8] = (f32)actor->data->stats->weight / (f32)total * (random * (1.0f / 32768.0f));
     }
@@ -291,7 +291,7 @@ void func_0014B890(Formation *formation) {
         }
     }
     for (i = 0; i < D_00164AC8; i++) {
-        Actor *actor = &D_00161B18[order[i]];
+        Actor *actor = &btlUnits[order[i]];
 
         actor->unkC8 = (i + 0.5f) * 0.25f;
         actor->unkC4 = 200.0f - actor->unkC8 * 200.0f;

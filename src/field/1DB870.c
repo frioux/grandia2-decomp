@@ -1,7 +1,6 @@
 #include "common.h"
+#include "field_mapwall.h"
 
-extern s32 *D_00238DEC;
-
-s32 func_001DB870(void) {
-    return *D_00238DEC;
+s32 MapWallGetCount(void) {
+    return mapWallList->count;
 }

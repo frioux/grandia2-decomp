@@ -42,26 +42,25 @@ typedef struct {
     s32 points;
 } Save;
 
-extern Item *D_0023A368;
-extern Member *D_0023A360;
+extern Item *mapModelTable;
+extern Member *gMembers;
 extern Entry *D_0023A37C;
 extern Set *D_0023A374;
-extern Save *D_0023A358;
-extern u16 D_002397EC;
-extern u8 D_00236DF9;
+extern Save *gSaveData;
+extern u16 gMenuPage;
+extern u8 gMsgTextColor;
 extern s32 D_002388E0[];
-extern s32 D_002397D8;
+extern s32 gMenuTextTexList;
 
-void func_0019FE38(TextRender *render, s32 length);
-void func_0019FA00(s32 file, void *slot, s32 offset, s32 size);
+void TextDrawSjisProportional(s32 file, void *slot, s32 offset, s32 size);
 
-void func_001A4BB0(s32 id, s32 index, s32 line, s32 member) {
-    Save *save = D_0023A358;
-    Member *m = D_0023A360;
+void MenuDrawSlotEntry(s32 id, s32 index, s32 line, s32 member) {
+    Save *save = gSaveData;
+    Member *m = gMembers;
     Set *set = D_0023A374;
     Entry *entry = D_0023A37C;
-    Item *item = D_0023A368;
-    u8 *base = (u8 *) D_0023A368;
+    Item *item = mapModelTable;
+    u8 *base = (u8 *) mapModelTable;
     s32 total;
     s32 i;
 
@@ -82,43 +81,43 @@ void func_001A4BB0(s32 id, s32 index, s32 line, s32 member) {
     } else if (index != -1 && index != 0) {
         entry += index;
     }
-    if (D_002397EC == 0x1100) {
+    if (gMenuPage == 0x1100) {
         if (id != -1 && m->level >= entry->level) {
             switch (entry->kind) {
             case 1:
             case 8:
-                D_00236DF9 = 0xF;
+                gMsgTextColor = 0xF;
                 break;
             default:
-                D_00236DF9 = 0xE;
+                gMsgTextColor = 0xE;
                 break;
             }
         } else {
-            D_00236DF9 = 0xE;
+            gMsgTextColor = 0xE;
         }
-    } else if (D_002397EC == 0x4210) {
+    } else if (gMenuPage == 0x4210) {
         s32 rank = set->skill[index].rank;
 
         if (save->points < entry->need[rank]) {
-            D_00236DF9 = 0xE;
+            gMsgTextColor = 0xE;
         } else if (total < set->skill[index].limit) {
-            D_00236DF9 = 0xE;
+            gMsgTextColor = 0xE;
         } else if (rank >= 5) {
-            D_00236DF9 = 0xE;
+            gMsgTextColor = 0xE;
         } else {
-            D_00236DF9 = 0xF;
+            gMsgTextColor = 0xF;
         }
     }
     if (id != -1 || index != id) {
         if (id != -1 && set->skill[index].rank == 0) {
-            if (D_002397EC == 0x1100) {
-                D_00236DF9 = 0xE;
+            if (gMenuPage == 0x1100) {
+                gMsgTextColor = 0xE;
             }
-            func_0019FA00(D_002388E0[0], &D_002397D8, line, 0x100);
+            TextDrawSjisProportional(D_002388E0[0], &gMenuTextTexList, line, 0x100);
         } else {
             TextRender r;
     
-            r.texture = &D_002397D8;
+            r.texture = &gMenuTextTexList;
             r.page = line;
             r.width = 0xD8;
             r.height = 0x18;
@@ -126,21 +125,21 @@ void func_001A4BB0(s32 id, s32 index, s32 line, s32 member) {
             r.y = 0;
             r.stride = 0x100;
             r.text = entry->name;
-            func_0019FE38(&r, 0x12);
+            TextRenderSjisString(&r, 0x12);
         }
     } else {
-        func_0019FA00(D_002388E0[1], &D_002397D8, line, 0x100);
+        TextDrawSjisProportional(D_002388E0[1], &gMenuTextTexList, line, 0x100);
     }
-    D_00236DF9 = 0xF;
+    gMsgTextColor = 0xF;
 }
 
 extern s32 D_002388E4;
 extern s32 D_002388EC;
-extern s32 D_002397E0;
+extern s32 gMenuHeadingTexList;
 
-void func_001A4E50(s32 id, s32 index)
+void MenuDrawSlotSkillHelp(s32 id, s32 index)
 {
-  Item *item = D_0023A368;
+  Item *item = mapModelTable;
   Set *set = D_0023A374;
   Entry *entry = D_0023A37C;
   u8 *base = (u8 *) item;
@@ -152,7 +151,7 @@ void func_001A4E50(s32 id, s32 index)
     item += id;
     if (item->link != 0xFFFFFFFF)
     {
-      next = (Link *) ((u8 *) D_0023A368 + item->link);
+      next = (Link *) ((u8 *) mapModelTable + item->link);
     }
     set += next->set;
     total = 0;
@@ -172,12 +171,12 @@ void func_001A4E50(s32 id, s32 index)
   {
     if ((id != (-1)) && (total < set->skill[index].limit))
     {
-      func_0019FA00(D_002388EC, &D_002397E0, 0, 0x200);
+      TextDrawSjisProportional(D_002388EC, &gMenuHeadingTexList, 0, 0x200);
     }
     else
     {
       TextRender r;
-      r.texture = &D_002397E0;
+      r.texture = &gMenuHeadingTexList;
       r.page = 0;
       r.width = 0x1E0;
       r.height = 0x18;
@@ -185,11 +184,11 @@ void func_001A4E50(s32 id, s32 index)
       r.y = 0;
       r.stride = 0x200;
       r.text = (u8 *) entry + 0x44;
-      func_0019FE38(&r, 0x28);
+      TextRenderSjisString(&r, 0x28);
     }
   }
   else
   {
-    func_0019FA00(D_002388E4, &D_002397E0, 0, 0x200);
+    TextDrawSjisProportional(D_002388E4, &gMenuHeadingTexList, 0, 0x200);
   }
 }

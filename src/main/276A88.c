@@ -8,7 +8,7 @@ extern u32 *gsSetXyz(u32 *, s32, s32, s32);
 extern u32 *gsSetUv(u32 *, s32, s32);
 extern u32 *gsSetRgbaq(u32 *, s32, s32, s32, s32, s32);
 
-u32 *func_00276A88(u32 *dst, Rect *r, u32 color) {
+u32 *MovGsSpriteFlat(u32 *dst, Rect *r, u32 color) {
     u32 *p = gsSetPrim(dst, 6, 0, 0, 0, 0, 0, 1, 0, 0);
 
     p = gsSetXyz(p, r->x, r->y, 0);

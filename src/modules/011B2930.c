@@ -1,12 +1,8 @@
 #include "common.h"
+#include "btl_slots.h"
 
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
-extern u8 D_00100880[];
-extern u8 D_00100884[];
-extern u8 D_001009F4[];
-extern u8 D_00100A14[];
-extern u8 D_00108150[];
 extern u8 D_011B6E90[];
 
 void func_011B2930(s32 a0) {
@@ -24,18 +20,18 @@ void func_011B2930(s32 a0) {
     v4 = M(s32, a0, 0x118);
     if (((M(s32, v4, 0x1c) <= 0) || (M(f32, v4, 0x20) <= 0.0f))) {
     } else {
-        (*(s32 (**)(s32))D_00100A14)((v4 + 20));
-        (*(s32 (**)(s32))D_00100884)(1);
-        (*(s32 (**)(s32, s32))D_001009F4)(0, 0);
+        njSetTexture((v4 + 20));
+        njQuadTextureStart(1);
+        njSetQuadTexture(0, 0);
         v30 = (v4 + 28);
         v10[0] = v10[1] = 1.5f;
         *(s32 *)&v10[2] = 0;
         *(s32 *)&v10[3] = 0;
         v34.w = 0xffffffff;
         v34.sb[3] = ((s32)(M(f32, v30, 0x4) * 255.0f));
-        (*(s32 (**)(s32, s32))D_001009F4)(0, v34.w);
+        njSetQuadTexture(0, v34.w);
         if (*(s32 *)v30 == 1) {
-            (*(s32 (**)(s32, s32, f32, f32, f32, f32))D_00108150)(((u8 *)v10), D_011B6E90, M(f32, v30, 0xc), M(f32, v30, 0x10), M(f32, v30, 0x14), 0.0f);
+            func_001191E8(((u8 *)v10), D_011B6E90, M(f32, v30, 0xc), M(f32, v30, 0x10), M(f32, v30, 0x14), 0.0f);
         }
         v38 = (v30 + 44);
         v34.w = 0;
@@ -43,8 +39,8 @@ void func_011B2930(s32 a0) {
             if (*(s32 *)v38 <= 0) continue;
             v10[0] = M(f32, v38, 0x4);
             v10[1] = (M(f32, v38, 0x4) * M(f32, v38, 0x8));
-            (*(s32 (**)(s32, s32, f32, f32, f32, f32))D_00108150)(((u8 *)v10), D_011B6E90, M(f32, v38, 0xc), M(f32, v38, 0x10), M(f32, v38, 0x14), 0.0f);
+            func_001191E8(((u8 *)v10), D_011B6E90, M(f32, v38, 0xc), M(f32, v38, 0x10), M(f32, v38, 0x14), 0.0f);
         }
-        (*(s32 (**)(void))D_00100880)();
+        njQuadTextureEnd();
     }
 }

@@ -1,12 +1,5 @@
 #include "common.h"
-
-typedef struct OccEntry {
-    s16 timer;
-    s16 state;
-    u8 pad4[0x12];
-    u16 flags;
-    u8 pad18[8];
-} OccEntry;
+#include "field_occ.h"
 
 typedef struct OccExit {
     u8 pad0[4];
@@ -36,44 +29,44 @@ typedef struct ExitChr {
 
 extern s32 D_00239424;
 
-void func_001E3F18(OccEntry *);
-ExitChr *func_001CEE38(s32);
-s32 func_001F33D8(s16, s16, s32);
-void func_001F7BE0(void);
-s32 func_002075C0(s32, s32, s32);
-void func_0020D248(s32);
-void func_001F7A48(s32, s32);
-void func_001F7AB0(s32, f32);
+void OccEnd(OccEntry *);
+ExitChr *PartyMemberGet(s32);
+s32 EvtFlagSetByType(s16, s16, s32);
+void FldMoveCmdGlobalAdd23(void);
+s32 ScriptFlagTestBit(s32, s32, s32);
+void PartyGetMemberById(s32);
+void FldMoveCmdGlobalAdd11(s32, s32);
+void FldMoveCmdGlobalAdd12(s32, f32);
 s32 SndAlloc(s32);
 void SndPlay(s32, s32);
-void func_00207688(s32, s32);
-void func_001F78D0(ExitChr *, f32 *, s32, f32);
+void FldInputLockSet(s32, s32);
+void FldObjMoveToDirect(ExitChr *, f32 *, s32, f32);
 
-void func_001E7B30(OccEntry *o) {
-    OccExit *s = (OccExit *)((u8 *)(o) + 0x20);
+void OccMapJumpForwardStart(OccEntry *o) {
+    OccExit *s = (OccExit *)o->params.raw;
     ExitChr *e;
     s32 type;
     s32 time;
     f32 pos[3];
 
     if (D_00239424 < 10) {
-        func_001E3F18(o);
+        OccEnd(o);
         return;
     }
-    e = func_001CEE38(0);
-    func_001F33D8(1, 0xC5, 1);
-    func_001F7BE0();
+    e = PartyMemberGet(0);
+    EvtFlagSetByType(1, 0xC5, 1);
+    FldMoveCmdGlobalAdd23();
     s->snd1 = 0;
     s->snd2 = 0;
     if (o->flags & 0x400) {
-        if (func_002075C0(0x19, 2, 1) != 0) {
-            func_001F33D8(1, 0xCD, 0);
+        if (ScriptFlagTestBit(0x19, 2, 1) != 0) {
+            EvtFlagSetByType(1, 0xCD, 0);
             s->snd1 = 1;
         }
-        if (func_002075C0(0x19, 1, 1) != 0) {
-            func_001F33D8(1, 0xCE, 0);
+        if (ScriptFlagTestBit(0x19, 1, 1) != 0) {
+            EvtFlagSetByType(1, 0xCE, 0);
             s->snd2 = 1;
-            func_0020D248(9);
+            PartyGetMemberById(9);
         }
     } else {
         s->snd1 = 0;
@@ -93,19 +86,19 @@ void func_001E7B30(OccEntry *o) {
     case 0:
         break;
     case 1:
-        func_001F7A48(0, 0);
-        func_001F7AB0(time, 1.0f);
+        FldMoveCmdGlobalAdd11(0, 0);
+        FldMoveCmdGlobalAdd12(time, 1.0f);
         break;
     case 2:
-        func_001F7A48(0xFFFFFF, 0);
-        func_001F7AB0(time, 1.0f);
+        FldMoveCmdGlobalAdd11(0xFFFFFF, 0);
+        FldMoveCmdGlobalAdd12(time, 1.0f);
         break;
     case 3:
         s->wait = 2;
         SndPlay(SndAlloc(0xF), 0xF);
         return;
     }
-    func_00207688(0, 1);
+    FldInputLockSet(0, 1);
     e->vel[0] = 0;
     e->vel[1] = 0;
     e->vel[2] = 0;
@@ -149,6 +142,6 @@ void func_001E7B30(OccEntry *o) {
         break;
     }
     if (s->dir != 0) {
-        func_001F78D0(e, pos, 0, 10.0f);
+        FldObjMoveToDirect(e, pos, 0, 10.0f);
     }
 }

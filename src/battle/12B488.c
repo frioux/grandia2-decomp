@@ -1,15 +1,16 @@
 #include "common.h"
 #include "battle.h"
+#include "slots.h"
 
 extern void func_0012BCB8();
-extern s32 D_00161800;
+extern s32 btlStartMode;
 extern s32 gSpecialBattle;
 extern s32 D_16D91C;
 extern s32 D_0016D8E8;
 
 void func_0012B488(void) {
-    if ((D_00161800 == 0) || (gSpecialBattle >= 0x65)) {
-        (*(s32 (**)(s32 *))0x1008AC)(&D_16D91C);
+    if ((btlStartMode == 0) || (gSpecialBattle >= 0x65)) {
+        (*(s32 (**)(s32 *))njReleaseTextureSlot)(&D_16D91C);
     }
     func_0012BCB8();
 }

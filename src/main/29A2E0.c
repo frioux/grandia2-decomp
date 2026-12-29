@@ -3,6 +3,6 @@
 
 extern s8 ctypeTable;
 
-s32 func_0029A2E0(s32 arg0) {
+s32 isxdigit(s32 arg0) {
     return (*(arg0 + (&ctypeTable))) & 7;
 }

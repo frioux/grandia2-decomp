@@ -1,5 +1,6 @@
 /* score 140 - near miss, registers or instruction order differ */
 #include "common.h"
+#include "slots.h"
 
 typedef struct  {
     u8 pad0[0x34];
@@ -13,7 +14,7 @@ void func_002170A0(S2170A0 *obj) {
     int new_var;
     f32 new_var2;
     if (obj->alpha == 0xFF) {
-        (*((void (**)(s32)) 0x100594))((*(*((s32 **) 0x102034))) & (~0x830));
+        njControl3D((*(*((s32 **) 0x102034))) & (~0x830));
     } else {
         new_var = obj->alpha;
         a = new_var / 255.0f;
@@ -34,8 +35,8 @@ void func_002170A0(S2170A0 *obj) {
         }
         if (!obj) {
         }
-        (*((void (**)(s32)) 0x100594))((*(*((s32 **) 0x102034))) | new_var);
-        (*((void (**)(u32, s32)) 0x10097C))(0xFFFFFFFF, 0x800);
-        (*((void (**)(f32 *)) 0x100980))(color);
+        njControl3D((*(*((s32 **) 0x102034))) | new_var);
+        njSetConstantAttr(0xFFFFFFFF, 0x800);
+        njSetConstantMaterial(color);
     }
 }

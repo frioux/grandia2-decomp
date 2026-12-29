@@ -1,8 +1,8 @@
 #include "common.h"
 
-extern void func_00185998(f32 *, f32 *, s32);
+extern void MtxTransform(f32 *, f32 *, s32);
 
-void func_00185998(f32 *in, f32 *out, s32 full) {
+void MtxTransform(f32 *in, f32 *out, s32 full) {
     f32 v[4];
     f32 *m = **(f32 ***)0x10200C;
 
@@ -22,6 +22,6 @@ void func_00185998(f32 *in, f32 *out, s32 full) {
     }
 }
 
-void func_00185B28(f32 *v) {
-    func_00185998(v, v, 0);
+void MtxTransformInPlace(f32 *v) {
+    MtxTransform(v, v, 0);
 }

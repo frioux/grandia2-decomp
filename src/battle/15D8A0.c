@@ -1,5 +1,6 @@
 #include "common.h"
 #include "battle.h"
+#include "slots.h"
 
 typedef struct {
     u8 pad0[0x58];
@@ -38,7 +39,7 @@ void func_0015D8A0(Actor15D8A0 *actor) {
     if (func_0015BD28(actor) != 0) {
         return;
     }
-    if ((f32)(*(s32 (**)(void))0x101970)() * 3.0517578125e-05f < 0.7f) {
+    if ((f32)syRand() * 3.0517578125e-05f < 0.7f) {
         actor->target = func_00159610(actor, 0, 4);
         func_0011A2C8(actor, 0x84);
         return;

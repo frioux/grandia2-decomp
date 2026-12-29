@@ -125,7 +125,7 @@ static inline fp_number_type *fpmul_parts(fp_number_type *a, fp_number_type *b, 
         return tmp;
 }
 
-FLO_type func_00235BD8(FLO_type arg_a, FLO_type arg_b) {
+FLO_type fpmul(FLO_type arg_a, FLO_type arg_b) {
         fp_number_type a;
         fp_number_type b;
         fp_number_type tmp;

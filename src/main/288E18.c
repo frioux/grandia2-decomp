@@ -1,5 +1,6 @@
 /* Sony PS2 SDK library code (libmpeg; its decoder follows MSSG mpeg2decode): see THIRD_PARTY.md. */
 #include "common.h"
+#include "sce_mpeg.h"
 
 struct sceMpeg;
 void _extensionAndUserData(void);
@@ -22,18 +23,6 @@ typedef struct sceIpuDmaEnv {
     u32 ipubp;
     u32 ipuctrl;
 } sceIpuDmaEnv;
-
-typedef struct SceMpegCallback {
-    s32 (*func)(void *mp, void *cbdata, void *anyData);
-    void *data;
-} SceMpegCallback;
-
-typedef struct SceMpegStrCallback {
-    u64 key;
-    u64 mask;
-    s32 (*func)(void *mp, void *cbdata, void *anyData);
-    void *data;
-} SceMpegStrCallback;
 
 typedef struct SceMpegSys {
     s32 isEnd;

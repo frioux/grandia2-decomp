@@ -1,38 +1,37 @@
 #include "common.h"
+#include "field_obj.h"
+#include "field_evtarea.h"
 
-void func_001E3880(void *arg0, s32 arg1, s32 arg2) {
-    if (arg2 != 0) {
-        *((u16 *) (((u8 *) arg0) + 0x32)) = (u16) ((*((u16 *) (((u8 *) arg0) + 0x32))) | arg1);
-        return;
+void ChrObjSetFlagsOcc(FieldObj2 *node, s32 mask, s32 on) {
+    if (on) {
+        node->flags |= mask;
+    } else {
+        node->flags &= ~mask;
     }
-    *((u16 *) (((u8 *) arg0) + 0x32)) = (u16) ((*((u16 *) (((u8 *) arg0) + 0x32))) & (~arg1));
 }
 
-void func_001E38A8(void *arg0, s32 arg1, s32 arg2) {
-    if (arg2 != 0) {
-        *((u16 *) (((u8 *) arg0) + 0x38)) = (u16) ((*((u16 *) (((u8 *) arg0) + 0x38))) | arg1);
-        return;
+void ChrObjSetFlags2Occ(FieldObj2 *node, s32 mask, s32 on) {
+    if (on) {
+        node->motion |= mask;
+    } else {
+        node->motion &= ~mask;
     }
-    *((u16 *) (((u8 *) arg0) + 0x38)) = (u16) ((*((u16 *) (((u8 *) arg0) + 0x38))) & (~arg1));
 }
 
-void func_001E38D0(void *arg0, void *arg1) {
-    f32 temp_f0;
-    f32 temp_f1;
-    f32 temp_f2;
-    f32 temp_f3;
-    f32 temp_f4;
-    f32 temp_f5;
-    temp_f3 = *((f32 *) (((u8 *) arg1) + 0));
-    temp_f4 = *((f32 *) (((u8 *) arg1) + 4));
-    temp_f5 = *((f32 *) (((u8 *) arg1) + 8));
-    temp_f1 = temp_f3 - (*((f32 *) (((u8 *) arg0) + 0x14)));
-    temp_f2 = temp_f4 - (*((f32 *) (((u8 *) arg0) + 0x18)));
-    *((f32 *) (((u8 *) arg0) + 0x14)) = temp_f3;
-    temp_f0 = temp_f5 - (*((f32 *) (((u8 *) arg0) + 0x1C)));
-    *((f32 *) (((u8 *) arg0) + 0x18)) = temp_f4;
-    *((f32 *) (((u8 *) arg0) + 0x1C)) = temp_f5;
-    *((f32 *) (((u8 *) arg0) + 0x20)) = temp_f1;
-    *((f32 *) (((u8 *) arg0) + 0x24)) = temp_f2;
-    *((f32 *) (((u8 *) arg0) + 0x28)) = temp_f0;
+/* Moves the area there and keeps the step it took. */
+void EvtAreaSetPosOcc(EvtArea *area, f32 *pos) {
+    f32 x = pos[0];
+    f32 y = pos[1];
+    f32 z = pos[2];
+
+    f32 dx = x - area->pos[0];
+    f32 dy = y - area->pos[1];
+    f32 dz = z - area->pos[2];
+
+    area->pos[0] = x;
+    area->pos[1] = y;
+    area->pos[2] = z;
+    area->move[0] = dx;
+    area->move[1] = dy;
+    area->move[2] = dz;
 }

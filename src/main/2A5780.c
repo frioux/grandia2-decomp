@@ -2,7 +2,7 @@
 #include "common.h"
 
 void _iDisableIntc(void);
-void func_002A5780(void) {
+void iDisableIntc(void) {
     _iDisableIntc();
     __asm__ volatile("sync");
 }

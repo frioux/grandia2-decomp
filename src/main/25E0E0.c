@@ -239,7 +239,7 @@ static inline s32 dead(s8 v) {
     return v < 0 ? -v : v;
 }
 
-u32 func_0025E348(P *p, s32 port) {
+u32 pdReadPad(P *p, s32 port) {
     u8 buf[0x20];
     s32 i;
 
@@ -271,10 +271,10 @@ u32 func_0025E348(P *p, s32 port) {
     return buf[1] >> 4;
 }
 
-extern u8 D_0040D400[];
+extern u8 pdActAlign[];
 s32 scePadGetState(s32, s32);
 s32 scePadInfoMode(s32, s32, s32, s32);
-s32 func_0027D9B0(s32, s32, s32, s32);
+s32 scePadSetMainMode(s32, s32, s32, s32);
 s32 scePadInfoPressMode(s32, s32);
 s32 scePadInfoAct(s32, s32, s32, s32);
 s32 scePadSetActAlign(s32, s32, u8 *);
@@ -282,7 +282,7 @@ s32 scePadEnterPressMode(s32, s32);
 s32 scePadGetReqState(s32, s32);
 
 /* step the set-up of a controller and read it */
-void func_0025E478(P *pad, s32 port) {
+void pdUpdatePad(P *pad, s32 port) {
     s32 state;
     s32 mode;
     s32 current;
@@ -321,7 +321,7 @@ void func_0025E478(P *pad, s32 port) {
         }
         pad->state++;
     case 0x29:
-        if (func_0027D9B0(port, 0, 1, 3) == 1) {
+        if (scePadSetMainMode(port, 0, 1, 3) == 1) {
             pad->state++;
         }
         break;
@@ -338,12 +338,12 @@ void func_0025E478(P *pad, s32 port) {
         if (scePadInfoAct(port, 0, -1, 0) == 0) {
             pad->state = 0x63;
         }
-        D_0040D400[0] = 0;
-        D_0040D400[1] = 1;
+        pdActAlign[0] = 0;
+        pdActAlign[1] = 1;
         for (i = 2; i < 6; i++) {
-            D_0040D400[i] = 0xFF;
+            pdActAlign[i] = 0xFF;
         }
-        if (scePadSetActAlign(port, 0, D_0040D400) != 0) {
+        if (scePadSetActAlign(port, 0, pdActAlign) != 0) {
             pad->state++;
         }
         break;
@@ -369,7 +369,7 @@ void func_0025E478(P *pad, s32 port) {
         if (state != 6 && state != 2) {
             break;
         }
-        kind = func_0025E348(pad, port);
+        kind = pdReadPad(pad, port);
         if (kind == 0) {
             break;
         }

@@ -1,4 +1,5 @@
-/* score 405. The entry is filled in another order. */
+#pragma nosched
+/* score 380. The entry is filled in another order. */
 #include "common.h"
 
 #define TAG(a, b, c, d) ((a) | (b) << 8 | (c) << 16 | (d) << 24)
@@ -29,8 +30,8 @@ typedef struct Holder {
     } *model;
 } Holder;
 
-Holder *func_0020D248(s32);
-Table *func_00209F30(s32);
+Holder *PartyGetMemberById(s32);
+Table *MdlPoolGetModel(s32);
 
 #define NEXT(c) ((Chunk *)((u8 *)(c) + (c)->size + 8))
 
@@ -63,13 +64,13 @@ void func_00200348(s32 id, u8 *data, s32 size, s32 shared) {
             n = 0;
             table = 0;
             if (shared && (which & 0x80)) {
-                Holder *h = func_0020D248(which & 0x7F);
+                Holder *h = PartyGetMemberById(which & 0x7F);
 
                 if (h != 0) {
                     table = h->model->table;
                 }
             } else {
-                table = func_00209F30(which);
+                table = MdlPoolGetModel(which);
             }
         } else {
             if (tag == TAG('N', 'M', 'D', 'M')) {

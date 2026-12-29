@@ -1,14 +1,8 @@
 #include "common.h"
 #include "battle.h"
+#include "slots.h"
+#include "snd_manager.h"
 
-typedef struct {
-    s8 used;
-    u8 unk1;
-    s16 sound;
-    u8 state;
-    u8 unk5;
-    s16 unk6;
-} SoundSlot;
 typedef struct {
     s8 state;
     s8 kind;
@@ -16,13 +10,7 @@ typedef struct {
     u8 unk3;
     s32 unk4;
 } SoundStatus;
-typedef struct {
-    s32 voiceCount;
-    u8 *voices;
-    s32 slotCount;
-    SoundSlot *slots;
-} SoundWork;
-extern SoundWork D_0018C9B0;
+extern SoundWork titleSndManager;
 
 extern s32 func_00184100(s32, s32);
 extern s32 func_001836D0(void);
@@ -37,8 +25,8 @@ s32 func_00184190(s32 sound) {
     SoundSlot *slot;
     SoundStatus status;
 
-    for (i = 0; i < D_0018C9B0.slotCount; i++) {
-        slot = &D_0018C9B0.slots[i];
+    for (i = 0; i < titleSndManager.slotCount; i++) {
+        slot = &titleSndManager.slots[i];
         if (slot->used != 0 && slot->sound == sound) {
             do {
                 if (slot->unk1 & 1) {
@@ -80,9 +68,9 @@ s32 func_001842F8(void) {
     if (D_0018F0FC == 0) {
         return 1;
     }
-    (*(s32 (**)(s32, StreamStatus *))0x10222C)(D_0018F100, &status);
+    (*(s32 (**)(s32, StreamStatus *))sdGetStatusSlot)(D_0018F100, &status);
     if (status.busy != 0) {
-        (*(void (**)(s32))0x102240)(D_0018F100);
+        sdStop(D_0018F100);
         func_001842A8();
         return 0;
     }

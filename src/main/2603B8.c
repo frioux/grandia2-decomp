@@ -1,9 +1,9 @@
 #include "common.h"
 
-extern s32 D_00820B98;
-extern u32 *D_00820BA8;
+extern s32 vifUnpackAddr;
+extern u32 *gsPacketPtr;
 
-void func_002603B8(void) {
-    *D_00820BA8++ = 0x17000000;
-    D_00820B98 = 0;
+void vifAddMscnt(void) {
+    *gsPacketPtr++ = 0x17000000;
+    vifUnpackAddr = 0;
 }

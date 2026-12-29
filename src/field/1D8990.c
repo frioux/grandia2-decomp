@@ -1,4 +1,5 @@
 #include "common.h"
+#include "slots.h"
 
 typedef struct {
     u8 pad0[8];
@@ -46,10 +47,10 @@ typedef struct {
     Motion001D8990 *motions[4];
 } Act001D8990;
 
-extern void func_001DA4A8(f32 *out, f32 dist, f32 pitch, f32 yaw);
-extern s32 func_001D9AA8(Act001D8990 *o, f32 *pos, s32 arg2, s32 arg3);
+extern void FieldPolarOffset(f32 *out, f32 dist, f32 pitch, f32 yaw);
+extern s32 ChrTenantMoveToward(Act001D8990 *o, f32 *pos, s32 arg2, s32 arg3);
 
-s32 func_001D8990(void *arg0, Act001D8990 *o, s32 range, s32 frames) {
+s32 ChrTenantOpWalkRandomDir(void *arg0, Act001D8990 *o, s32 range, s32 frames) {
     f32 v[4];
     f32 unused[4];
     f32 dist;
@@ -67,15 +68,15 @@ s32 func_001D8990(void *arg0, Act001D8990 *o, s32 range, s32 frames) {
         o->state = 9;
         o->timer = frames;
         a = 180 - (s32)(o->model->ang[1] * 360.0 / 65536.0);
-        r2 = (*(s32 (**)(void))0x101970)() % 180 - 89;
+        r2 = syRand() % 180 - 89;
         o->angle = a - r2;
     }
     dist = range;
-    func_001DA4A8(v, dist, 90.0f, o->angle);
+    FieldPolarOffset(v, dist, 90.0f, o->angle);
     m = o->model;
     o->pos[0] = m->pos[0] + v[0] * dist;
     o->pos[1] = m->pos[1];
     o->pos[2] = m->pos[2] + v[2] * dist;
-    func_001D9AA8(o, o->pos, range, 1);
+    ChrTenantMoveToward(o, o->pos, range, 1);
     return 1;
 }

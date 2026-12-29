@@ -43,20 +43,20 @@ typedef struct {
     f32 unk60;
 } Object;
 
-extern u8 D_00239ED8[];
-extern void func_002093F8(void *);
-extern s32 func_00209F30(s16);
+extern u8 gFldModelPool[];
+extern void MdlPoolSelect(void *);
+extern s32 MdlPoolGetModel(s16);
 extern Object *func_00209950(s32);
-extern void func_0020DC18(Object *);
+extern void FldObjAdd(Object *);
 extern void func_001DBFD8(s32);
 
-void func_00200D30(MapRecord30 *records, s32 count) {
+void MapModelPlace(MapRecord30 *records, s32 count) {
     s32 i;
 
-    func_002093F8(D_00239ED8);
+    MdlPoolSelect(gFldModelPool);
     for (i = 0; i < count; i++) {
         MapRecord30 *record = &records[i];
-        s32 model = func_00209F30(record->model);
+        s32 model = MdlPoolGetModel(record->model);
         Object *object;
         s32 kind;
 
@@ -64,7 +64,7 @@ void func_00200D30(MapRecord30 *records, s32 count) {
             continue;
         }
         object = func_00209950(model);
-        func_0020DC18(object);
+        FldObjAdd(object);
         if (!(record->flags & 1)) {
             object->flags &= ~1;
             object->flags &= ~2;

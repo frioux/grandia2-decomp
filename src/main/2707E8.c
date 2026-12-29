@@ -10,16 +10,16 @@ typedef struct Node {
     s32 frames;
 } Node;
 
-extern Node D_00BB8B08[];
-extern Node *D_00BBB308; /* head of the unused entries */
-extern Node *D_00BBB30C; /* head of the block list */
-extern Node *D_00BBB310;
-extern Node *D_00BBB314;
-extern s32 D_00BBB318; /* free units */
+extern Node gsMemNodes[];
+extern Node *gsMemSpareList; /* head of the unused entries */
+extern Node *gsMemList; /* head of the block list */
+extern Node *gsMemListHead;
+extern Node *gsMemListTail;
+extern s32 gsMemFreeUnits; /* free units */
 extern void printf(char *);
 
-Node *func_002707E8(void) {
-    Node *head = D_00BBB308;
+Node *gsMemNodeGet(void) {
+    Node *head = gsMemSpareList;
     Node *node = head->next;
 
     if (node == 0) {
@@ -34,34 +34,34 @@ Node *func_002707E8(void) {
     return node;
 }
 
-void func_00270858(void) {
+void gsMemInit(void) {
     Node *n;
     s32 i;
 
-    D_00BBB318 = 0x1440;
-    D_00BBB30C = D_00BB8B08;
-    D_00BBB310 = D_00BBB314 = D_00BB8B08 + 1;
-    D_00BBB308 = D_00BB8B08 + 2;
+    gsMemFreeUnits = 0x1440;
+    gsMemList = gsMemNodes;
+    gsMemListHead = gsMemListTail = gsMemNodes + 1;
+    gsMemSpareList = gsMemNodes + 2;
     for (i = 3; i < 511; i++) {
-        D_00BB8B08[i].next = &D_00BB8B08[i + 1];
-        D_00BB8B08[i].prev = &D_00BB8B08[i - 1];
-        D_00BB8B08[i].size = 0;
+        gsMemNodes[i].next = &gsMemNodes[i + 1];
+        gsMemNodes[i].prev = &gsMemNodes[i - 1];
+        gsMemNodes[i].size = 0;
     }
-    D_00BB8B08[0].next = 0;
-    D_00BB8B08[2].next = &D_00BB8B08[3];
-    D_00BB8B08[511].prev = &D_00BB8B08[510];
-    D_00BB8B08[2].size = 0;
-    D_00BB8B08[511].next = 0;
-    D_00BB8B08[2].prev = 0;
-    D_00BB8B08[1].next = 0;
-    D_00BB8B08[1].prev = 0;
-    D_00BB8B08[0].prev = 0;
-    n = func_002707E8();
+    gsMemNodes[0].next = 0;
+    gsMemNodes[2].next = &gsMemNodes[3];
+    gsMemNodes[511].prev = &gsMemNodes[510];
+    gsMemNodes[2].size = 0;
+    gsMemNodes[511].next = 0;
+    gsMemNodes[2].prev = 0;
+    gsMemNodes[1].next = 0;
+    gsMemNodes[1].prev = 0;
+    gsMemNodes[0].prev = 0;
+    n = gsMemNodeGet();
     n->size = 0x1440;
     n->addr = 0x2BC0;
-    n->prev = D_00BBB30C;
-    n->next = D_00BBB30C->next;
-    D_00BBB30C->next = n;
+    n->prev = gsMemList;
+    n->next = gsMemList->next;
+    gsMemList->next = n;
     if (n->next != 0) {
         n->next->prev = n;
     }

@@ -15,7 +15,7 @@ typedef struct MapPolyTri {
     u8 pad44[0xC];
 } MapPolyTri;
 
-f32 func_001DF030(VuVec3 *a, MapPolyTri *p) {
+f32 MapPolyNearestVertexHeight(VuVec3 *a, MapPolyTri *p) {
     f32 dx;
     f32 dz;
     f32 y;

@@ -1,14 +1,14 @@
 #include "common.h"
+#include "field_occ.h"
 
-extern s32 D_002392B8;
+/* A kind without a backward handler just stops. */
+void OccCallBackward(OccEntry *o) {
+    OccFunc func = occBackwardTable[o->kind];
 
-void func_001E4030(void *arg0) {
-    s32 (*temp_v0)();
-    temp_v0 = *((s32 *) (((*((s16 *) (((u8 *) arg0) + 0x18))) * 4) + ((u8 *) (&D_002392B8))));
-    if (temp_v0 == 0) {
-        *((s16 *) (((u8 *) arg0) + 2)) = 0;
-        *((u16 *) (((u8 *) arg0) + 0x16)) = (u16) ((*((u16 *) (((u8 *) arg0) + 0x16))) & 0xFFCF);
+    if (func == NULL) {
+        o->state = 0;
+        o->flags &= 0xFFCF;
         return;
     }
-    temp_v0();
+    func(o);
 }

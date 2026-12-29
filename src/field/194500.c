@@ -1,12 +1,13 @@
 #include "common.h"
 #include "field_msg.h"
+#include "slots.h"
 
-extern u8 *D_00236E24; /* command or character being read */
+extern u8 *gMsgCursor; /* command or character being read */
 
 /* Reads a character of one or two bytes; returns how many. */
 s32 MsgReadChar(u16 *out) {
     s32 length = 1;
-    u8 *p = D_00236E24;
+    u8 *p = gMsgCursor;
     u16 c = *p++;
 
     *out = c;
@@ -14,13 +15,13 @@ s32 MsgReadChar(u16 *out) {
         *out = c | (*p++ << 8);
         length = 2;
     }
-    D_00236E24 = p;
+    gMsgCursor = p;
     return length;
 }
 
 /*
  * The page-text control codes (below 0x20) that MsgLayout meets
- * (docs/voice-hooks.md, "Page codes"). D_00236E24 is the byte after the code.
+ * (docs/voice-hooks.md, "Page codes"). gMsgCursor is the byte after the code.
  */
 
 /* What the font functions take. */
@@ -52,48 +53,48 @@ typedef struct {
     u8 pad8[10];
 } PortraitRecord;
 
-extern u8 D_00236DF9;    /* text color */
-extern u8 D_00236E09;    /* kind of the open box */
+extern u8 gMsgTextColor;    /* text color */
+extern u8 gMsgBoxKind;    /* kind of the open box */
 extern u16 D_00236E12;   /* animation bank */
-extern u8 *D_00236E24;   /* the byte being read */
-extern s32 D_00236E78;
+extern u8 *gMsgCursor;   /* the byte being read */
+extern s32 gTextWork;
 extern s32 D_00236E7C;
-extern u8 D_00236E8E;    /* fast-forwarding */
-extern u8 D_00236E8F;    /* waiting for a sound to load */
+extern u8 gMsgFastForward;    /* fast-forwarding */
+extern u8 gMsgSoundWait;    /* waiting for a sound to load */
 extern u16 D_00236E90;   /* channel waited on */
-extern u16 D_00236E96;   /* text speed, frames a step */
+extern u16 gMsgCharDelay;   /* text speed, frames a step */
 extern u16 D_00237292;
 extern u8 D_002397C8[];
 extern MsgFade D_00236DC8;
-extern PortraitRecord D_002381D0[];
+extern PortraitRecord gMenuTutorialArrows[];
 
-u8 *MsgReadU16(u8 *p, u16 *value);
-u8 *MsgReadU32(u8 *p, s32 *value);
-u8 *ScriptFlagOp(u8 *p);
+u8 *EvtScnrReadU16(u8 *p, u16 *value);
+u8 *EvtScnrReadU32(u8 *p, s32 *value);
+u8 *EvtScnrOpFlag(u8 *p);
 s32 ScriptVarRead(s32 width, s32 var);
 void SaveWordToVar(void);
 void MsgPlayChannelSound(u8 channel, s16 sound, u8 volume);
 void MsgPortraitSet(u8 face, u8 side);
 void MsgPageBreak(void);
 void MsgNewLine(void);
-void MsgSystemBox(void);
+void MsgCodeWinNotice(void);
 void MsgNextSpeaker();
 void MsgArrowShow(u16 kind, u16 where);
-void func_001925E8(s32 value);
-void func_00192600(s32 value);
-void func_00193978(void);
-void func_001952A0(void);
-u8 *func_001953A0(u8 *p);
-void func_00195518(void);
-void func_0019DE98(u8, u8, u8);
-void func_0019E508(u8, u8);
-void func_0019F220(DigitDraw *draw);
-void func_001A08A8(s32, s32, s32);
-s32 func_001B7058(s32 value, u8 *digits, s32 size);
-ActorAnim *func_001E3AC8(s32 actor);
-void func_001E4248(s16 actor);
-s8 *func_001F2B88(s32 actor);
-void func_001F3110(s16 actor);
+void SaveWordAdd(s32 value);
+void SaveWordSub(s32 value);
+void MsgBoxTextClear(void);
+void MsgChoiceBegin(void);
+u8 *MsgEventBoxBegin(u8 *p);
+void MsgPageEnd(void);
+void SndSetBankVolume(u8, u8, u8);
+void SndSetLoop(u8, u8);
+void TextDrawAtCursor(DigitDraw *draw);
+void TextFill(s32, s32, s32);
+s32 FldIntToDigits(s32 value, u8 *digits, s32 size);
+ActorAnim *OccFindById(s32 actor);
+void OccWakeById(s16 actor);
+s8 *OccsFindById(s32 actor);
+void OccsWakeById(s16 actor);
 
 /* `next` is what MsgReadChar read ahead; it is not used. */
 void MsgPageCode(u8 code, u16 next) {
@@ -106,14 +107,14 @@ void MsgPageCode(u8 code, u16 next) {
     u8 unused[0x120]; /* frame space nothing here touches */
     u16 digit[8];
     MsgFade *fade = &D_00236DC8;
-    u8 *p = D_00236E24;
+    u8 *p = gMsgCursor;
 
     switch (code) {
     /* end of the message: close once dismissed */
     case 0x00:
     case 0x01:
     case 0x02:
-        func_00195518();
+        MsgPageEnd();
         gWin.flags |= WIN_CLOSING;
         break;
 
@@ -128,30 +129,30 @@ void MsgPageCode(u8 code, u16 next) {
         arg[1] = *p++;
         switch (arg[0]) {
         case 0:
-            func_001E4248(D_00236E12 + arg[1]);
+            OccWakeById(D_00236E12 + arg[1]);
             gWin.flags |= WIN_LAYOUT | WIN_PAUSE;
             break;
         case 1:
-            func_001F3110(D_00236E12 + arg[1]);
+            OccsWakeById(D_00236E12 + arg[1]);
             gWin.flags |= WIN_LAYOUT | WIN_PAUSE;
             break;
         case 2: {
-            ActorAnim *anim = func_001E3AC8(D_00236E12 + arg[1]);
+            ActorAnim *anim = OccFindById(D_00236E12 + arg[1]);
 
             if (anim != NULL && (anim->flags & 0x10)) {
                 p -= 3;
-                D_00236E24 = p;
+                gMsgCursor = p;
                 gWin.flags |= WIN_LAYOUT | WIN_PAUSE;
                 return;
             }
             break;
         }
         case 3: {
-            s8 *busy = func_001F2B88(D_00236E12 + arg[1]);
+            s8 *busy = OccsFindById(D_00236E12 + arg[1]);
 
             if (busy != NULL && *busy) {
                 p -= 3;
-                D_00236E24 = p;
+                gMsgCursor = p;
                 gWin.flags |= WIN_LAYOUT | WIN_PAUSE;
                 return;
             }
@@ -162,7 +163,7 @@ void MsgPageCode(u8 code, u16 next) {
 
     /* game flag */
     case 0x0B:
-        p = ScriptFlagOp(p);
+        p = EvtScnrOpFlag(p);
         break;
 
     case 0x0D: {
@@ -170,13 +171,13 @@ void MsgPageCode(u8 code, u16 next) {
 
         arg[0] = *p++;
         fade->now = (fade->now - fade->start) * ((f32)fade->frames * 0.0625f) + fade->start;
-        t = ((*(f32 (**)(s32))0x100598)(fade->frames << 11) + 1.0f) * 0.5f;
+        t = (njCos(fade->frames << 11) + 1.0f) * 0.5f;
         fade->value[0] = (fade->to[0] - fade->value[0]) * t + fade->value[0];
         fade->value[1] = (fade->to[1] - fade->value[1]) * t + fade->value[1];
         fade->value[2] = (fade->to[2] - fade->value[2]) * t + fade->value[2];
         fade->value[3] = (fade->to[3] - fade->value[3]) * t + fade->value[3];
         if (arg[0] == 0) {
-            p = MsgReadU16(MsgReadU16(MsgReadU16(MsgReadU16(p, &value[0]), &value[1]), &value[2]), &value[3]);
+            p = EvtScnrReadU16(EvtScnrReadU16(EvtScnrReadU16(EvtScnrReadU16(p, &value[0]), &value[1]), &value[2]), &value[3]);
             fade->mode = 2;
             fade->frames = 0x10;
             fade->start = 1.0f;
@@ -196,37 +197,37 @@ void MsgPageCode(u8 code, u16 next) {
 
     /* save data operations; kind 3 draws variable 0x120 in digits */
     case 0x13:
-        arg[0] = *D_00236E24++;
+        arg[0] = *gMsgCursor++;
         if (arg[0] != 3) {
-            D_00236E24 = MsgReadU32(D_00236E24, number);
+            gMsgCursor = EvtScnrReadU32(gMsgCursor, number);
         }
         switch (arg[0]) {
         case 0:
             SaveWordToVar();
             break;
         case 1:
-            func_001925E8(number[0]);
+            SaveWordAdd(number[0]);
             break;
         case 2:
-            func_00192600(number[0]);
+            SaveWordSub(number[0]);
             break;
         case 3: {
             s32 i;
 
             number[0] = ScriptVarRead(2, 0x120);
-            func_001B7058(number[0], digits, 7);
+            FldIntToDigits(number[0], digits, 7);
             draw.surface = D_002397C8;
             for (i = 0; digits[i] != 0; i++) {
                 if (gBoxes[0].kind != 0xFF) {
                     draw.layer = 0;
                     digit[0] = digits[i] + 0x30;
                     draw.text = digit;
-                    func_0019F220(&draw);
+                    TextDrawAtCursor(&draw);
                 } else if (gBoxes[1].kind != 0xFF) {
                     draw.layer = 1;
                     digit[0] = digits[i] + 0x30;
                     draw.text = digit;
-                    func_0019F220(&draw);
+                    TextDrawAtCursor(&draw);
                 }
                 gWin.x += 0x18;
             }
@@ -239,7 +240,7 @@ void MsgPageCode(u8 code, u16 next) {
     case 0x14:
         arg[0] = *p++;
         arg[1] = *p++;
-        p = MsgReadU16(p, &value[0]);
+        p = EvtScnrReadU16(p, &value[0]);
         arg[2] = *p++;
         switch (arg[1]) {
         case 0:
@@ -247,14 +248,14 @@ void MsgPageCode(u8 code, u16 next) {
             break;
         case 1:
             gChannels[arg[0]].handle = ((s32 (*)(u16))SndAlloc)(value[0]);
-            D_00236E8F = 1;
+            gMsgSoundWait = 1;
             D_00236E90 = gChannels[arg[0]].handle;
             return;
         case 2:
             sdGetStatus(gChannels[arg[0]].handle, &status);
             if (status.state == SD_LOADING) {
-                D_00236E8F = 1;
-                D_00236E24 -= 6;
+                gMsgSoundWait = 1;
+                gMsgCursor -= 6;
                 D_00236E90 = gChannels[arg[0]].handle;
                 return;
             }
@@ -269,7 +270,7 @@ void MsgPageCode(u8 code, u16 next) {
             } else {
                 SndSetVolume(gChannels[arg[0]].handle, arg[2], 0);
             }
-            D_00236E8F = 0;
+            gMsgSoundWait = 0;
             break;
         case 3:
             if (gChannels[arg[0]].handle != -1) {
@@ -279,7 +280,7 @@ void MsgPageCode(u8 code, u16 next) {
             }
             break;
         case 4:
-            D_00236E8F = 1;
+            gMsgSoundWait = 1;
             D_00236E90 = gChannels[arg[0]].handle;
             return;
         }
@@ -296,10 +297,10 @@ void MsgPageCode(u8 code, u16 next) {
             SndSetVolume(gChannels[arg[1]].handle, arg[2], arg[3]);
             break;
         case 1:
-            func_0019DE98(arg[1], arg[2], arg[3]);
+            SndSetBankVolume(arg[1], arg[2], arg[3]);
             break;
         case 2:
-            func_0019E508(arg[1], arg[2] & 1);
+            SndSetLoop(arg[1], arg[2] & 1);
             break;
         }
         break;
@@ -310,13 +311,13 @@ void MsgPageCode(u8 code, u16 next) {
         case 0x11:
             arg[1] = *p++;
             if (arg[1] < 8) {
-                (arg[1] + D_002381D0)->unk7 = 0;
+                (arg[1] + gMenuTutorialArrows)->unk7 = 0;
             }
             break;
         case 0x12:
             arg[1] = *p++;
             if (arg[1] < 8) {
-                (arg[1] + D_002381D0)->unk7 = -1;
+                (arg[1] + gMenuTutorialArrows)->unk7 = -1;
             }
             break;
         }
@@ -329,25 +330,25 @@ void MsgPageCode(u8 code, u16 next) {
             if (!(gWin.flags & WIN_CHOICE)) {
                 gWin.x = 0;
                 gWin.line += 2;
-                func_00193978();
+                MsgBoxTextClear();
             }
         }
         if (arg[0] != 0x20 && arg[0] != 0) {
-            func_001A08A8(D_00236E78, 0, 0x20000);
-            func_001A08A8(D_00236E7C, 0, 0x2000);
+            TextFill(gTextWork, 0, 0x20000);
+            TextFill(D_00236E7C, 0, 0x2000);
         }
         if (arg[0] == 0) {
-            func_00195518();
+            MsgPageEnd();
         } else if (arg[0] == 0x20) {
-            p = func_001953A0(p);
+            p = MsgEventBoxBegin(p);
         } else if (arg[0] == 0x40) {
-            func_001952A0();
+            MsgChoiceBegin();
         } else if (arg[0] == 0x80) {
-            MsgSystemBox();
-        } else if (D_00236E09 != 0xFF) {
+            MsgCodeWinNotice();
+        } else if (gMsgBoxKind != 0xFF) {
             MsgNextSpeaker(arg[0]);
         }
-        D_00236E09 = arg[0];
+        gMsgBoxKind = arg[0];
         break;
 
     /* portrait: side, face */
@@ -364,7 +365,7 @@ void MsgPageCode(u8 code, u16 next) {
     /* page complete, dismissed without a button */
     case 0x1B:
         gWin.flags |= 0x8000 | WIN_PAGE_DONE | WIN_PAUSE;
-        if (D_00236E09 == 2) {
+        if (gMsgBoxKind == 2) {
             MsgArrowShow(1, 0);
         } else {
             MsgArrowShow(1, 1);
@@ -375,20 +376,20 @@ void MsgPageCode(u8 code, u16 next) {
     case 0x1C:
         arg[0] = *p++;
         if (arg[0] == 0) {
-            D_00236E96 = 0;
-            D_00236E8E |= 3;
+            gMsgCharDelay = 0;
+            gMsgFastForward |= 3;
             gWin.flags = (gWin.flags & ~WIN_TIMER) | WIN_LAYOUT;
         } else {
-            if (D_00236E8E == 3) {
-                D_00236E8E = 0;
+            if (gMsgFastForward == 3) {
+                gMsgFastForward = 0;
             }
-            if (D_00236E8E != 0) {
+            if (gMsgFastForward != 0) {
                 break;
             }
             if (arg[0] == 0xFF) {
-                D_00236E96 = 1;
+                gMsgCharDelay = 1;
             } else {
-                D_00236E96 = arg[0];
+                gMsgCharDelay = arg[0];
             }
         }
         break;
@@ -398,19 +399,19 @@ void MsgPageCode(u8 code, u16 next) {
         arg[0] = *p++;
         if (arg[0] == 0xFF) {
             arg[1] = *p++;
-            if (D_00236E8E == 3) {
-                D_00236E8E = 0;
+            if (gMsgFastForward == 3) {
+                gMsgFastForward = 0;
             }
-            if (D_00236E8E == 0) {
+            if (gMsgFastForward == 0) {
                 gWin.flags |= WIN_TIMER | WIN_PAUSE;
                 gWin.timer = arg[1];
             }
         } else if (gChannels[arg[0]].handle != -1) {
             SdStatus stream;
 
-            p = MsgReadU16(p, &value[0]);
+            p = EvtScnrReadU16(p, &value[0]);
             sdGetStatus(gChannels[arg[0]].handle, &stream);
-            if (func_00192360(0x8CA)) {
+            if (EvtScnrFlagGet(0x8CA)) {
                 if (!((f32)(stream.position * 1.2) < value[0])) {
                     break;
                 }
@@ -419,7 +420,7 @@ void MsgPageCode(u8 code, u16 next) {
             }
             if (stream.state != 0) {
                 p -= 4;
-                D_00236E24 = p;
+                gMsgCursor = p;
                 gWin.flags |= WIN_TIMER | WIN_PAUSE;
                 return;
             }
@@ -429,12 +430,12 @@ void MsgPageCode(u8 code, u16 next) {
     /* text color */
     case 0x1E:
         arg[0] = *p++;
-        D_00236DF9 = arg[0];
+        gMsgTextColor = arg[0];
         break;
 
     case 0x1F:
         MsgNewLine();
         break;
     }
-    D_00236E24 = p;
+    gMsgCursor = p;
 }

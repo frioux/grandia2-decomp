@@ -1,11 +1,11 @@
 #include "common.h"
 
-extern s32 D_00187B28;
+extern s32 gCardPorts;
 
-void func_0017A218(s32 arg0) {
+void CardClearPort(s32 arg0) {
     s32 (*new_var)(void *, s32, s32);
     void *temp_v1;
-    temp_v1 = D_00187B28 + (arg0 * 0x5C);
+    temp_v1 = gCardPorts + (arg0 * 0x5C);
     *((s32 *) (((u8 *) temp_v1) + 8)) = 0;
     *((s32 *) (((u8 *) temp_v1) + 0xC)) = 0;
     *((s32 *) (((u8 *) temp_v1) + 0x10)) = 0;
@@ -16,7 +16,7 @@ void func_0017A218(s32 arg0) {
     new_var(temp_v1 + 0x14, 0, 0x38);
 }
 
-char *func_0017A270(s32 code) {
+char *CardErrorName(s32 code) {
     switch (code) {
     case 0:
         return STR_0018CBB0;

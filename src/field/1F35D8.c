@@ -1,0 +1,21 @@
+#include "common.h"
+#include "slots.h"
+#pragma cc 991111-01
+
+/* The heading in degrees from one place to another. */
+f32 FldCalcYaw(f32 *to, f32 *from) {
+    f32 x = to[0] - from[0];
+    f32 z = to[2] - from[2];
+    f32 r = acosf(x / njSqrt(x * x + z * z));
+    f32 a = (double)r * 180.0 / 3.141592;
+
+    if (from[2] > to[2]) {
+        a -= 90.0f;
+        if (a < 0.0f) {
+            a += 360.0f;
+        }
+    } else {
+        a = 270.0f - a;
+    }
+    return a;
+}

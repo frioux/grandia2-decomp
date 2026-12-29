@@ -52,7 +52,7 @@ typedef struct  {
 } Sprite;
 extern u8 D_00161AC0[];
 extern Sprite D_0016C1A0;
-extern Camera D_001656E8;
+extern Camera btlCameraShot;
 extern void func_001191E8(Glyph *, Sprite *, f32, f32, f32, f32);
 extern void func_00121A68(s32, f32, f32, f32);
 extern void func_00121AB0(s32, f32);
@@ -119,9 +119,9 @@ void func_0015ED00(Effect *effect, Actor *target) {
         ((void (*)(s32)) (*((s32 *) 0x1004E8)))(3);
         ((void (*)(s32, s32)) (*((s32 *) 0x1004FC)))(1, 0);
         ((void (*)(f32, f32, f32)) (*((s32 *) 0x1004E4)))(0.0f, 0.0f, 0.0f);
-        direction.x = target->position.x - D_001656E8.position.x;
-        direction.y = target->position.y - D_001656E8.position.y;
-        direction.z = target->position.z - D_001656E8.position.z;
+        direction.x = target->position.x - btlCameraShot.position.x;
+        direction.y = target->position.y - btlCameraShot.position.y;
+        direction.z = target->position.z - btlCameraShot.position.z;
         ((void (*)(Vec *)) (*((s32 *) 0x100AA4)))(&direction);
         half = (effect->flare * effect->size) * 0.5f;
         ((void (*)(s32, f32, f32, f32)) (*((s32 *) 0x1004EC)))(2, half, half, half);

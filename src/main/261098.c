@@ -4,15 +4,14 @@ typedef struct {
     u8 bytes[0x14];
 } Unk261098;
 
-extern Unk261098 D_00820BD8[];
+extern Unk261098 dmaEnvs[];
 extern void sceDmaGetEnv(Unk261098 *);
 extern s32 sceDmaPutEnv(void *);
-extern s32 D_820BD8;
 
-void func_00261098(s32 index) {
-    sceDmaGetEnv(&D_00820BD8[index]);
+void dmaGetEnv(s32 index) {
+    sceDmaGetEnv(&dmaEnvs[index]);
 }
 
-s32 func_002610B0(s32 arg0) {
-    return sceDmaPutEnv((s32 *) ((arg0 * 0x14) + ((u8 *) (&D_820BD8))));
+s32 dmaPutEnv(s32 arg0) {
+    return sceDmaPutEnv((s32 *) ((arg0 * 0x14) + ((u8 *) (&dmaEnvs))));
 }

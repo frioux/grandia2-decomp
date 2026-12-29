@@ -1,4 +1,5 @@
 #include "common.h"
+#include "slots.h"
 
 typedef struct {
     f32 x;
@@ -64,8 +65,8 @@ extern s32 D_0016B958[];
 extern s32 D_001660B8[];
 extern f32 D_00166088[];
 extern s32 D_001661B0[];
-extern s32 D_00165648;
-extern Actor D_00161B18[];
+extern s32 btlActingUnit;
+extern Actor btlUnits[];
 
 extern void SePlay(s32 sound, Vec3 *position);
 extern void func_0011E278(Actor *actor, s32 damage, s32 flags);
@@ -75,7 +76,6 @@ extern void func_0011A2C8(Actor *actor, s32 command);
 extern void func_00136A68(s32 index);
 extern void ShakeOffset(Actor *actor, f32 x, f32 y, f32 z);
 
-#define Random (*(s32 (**)(void))0x101970)
 
 static inline void SetMotion(Actor *actor, Motion *motion, s32 flags, f32 start) {
     u32 frames = motion->frames;
@@ -106,8 +106,8 @@ void func_00151130(Actor *actor) {
                 f32 *chance = &D_00166088[actor->index];
 
                 if (*chance > 0.0f) {
-                    if (Random() * (1.0f / 32768.0f) <= *chance && D_00165648 == 0xC) {
-                        func_0011E278(&D_00161B18[D_001660B8[actor->index] >> 16], (s32)((D_001660B8[actor->index] & 0xFFFF) * 0.1f), 1);
+                    if (syRand() * (1.0f / 32768.0f) <= *chance && btlActingUnit == 0xC) {
+                        func_0011E278(&btlUnits[D_001660B8[actor->index] >> 16], (s32)((D_001660B8[actor->index] & 0xFFFF) * 0.1f), 1);
                     }
                 }
                 D_001660B8[actor->index] = 0;
@@ -119,9 +119,9 @@ void func_00151130(Actor *actor) {
             actor->last = actor->end;
             actor->unk4C = 0;
         case 1: {
-            f32 x = (*(f32 (**)(s32))0x100A44)(actor->model) * 5.0f;
+            f32 x = njSin(actor->model) * 5.0f;
 
-            ShakeOffset(actor, x, 0.0f, (*(f32 (**)(s32))0x100598)(actor->model) * 5.0f);
+            ShakeOffset(actor, x, 0.0f, njCos(actor->model) * 5.0f);
             if (actor->unk4C >= 7) {
                 actor->step++;
                 actor->unk4C = -1;
@@ -164,7 +164,7 @@ void func_00151130(Actor *actor) {
                 func_0012A5B0(actor, actor->model + 0x8000, 3, actor->timer);
                 actor->timer -= 1.0f;
             }
-            if (D_00165648 == 0xC) {
+            if (btlActingUnit == 0xC) {
                 if (actor->wait >= 0.0f) {
                     if (actor->wait >= 68.0f) {
                         func_00136A68(actor->index);

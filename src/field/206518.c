@@ -1,36 +1,37 @@
 #include "common.h"
+#include "slots.h"
 
-extern s32 D_002395C4;
-extern void func_00204E70(u8, char *);
-extern void func_00204490(s32, char *);
+extern s32 gMcOperation;
+extern void SaveFileName(u8, char *);
+extern void McDelete(s32, char *);
 
-void func_00206518(s32 port, s32 file) {
+void SaveFileDelete(s32 port, s32 file) {
     u8 unused[0x60];
     char name[0x20];
 
-    func_00204E70(file, name);
-    func_00204490(port, name);
-    D_002395C4 = 4;
+    SaveFileName(file, name);
+    McDelete(port, name);
+    gMcOperation = 4;
 }
 
-extern s32 D_002395B8;
-extern s32 func_00204378(s32, char *, s32);
+extern s32 gSaveFileBuffer;
+extern s32 McRead(s32, char *, s32);
 
-s32 func_00206568(s32 port, s32 file) {
+s32 SaveFileRead(s32 port, s32 file) {
     u8 unused[0x60];
     char name[0x20];
     s32 result;
 
-    func_00204E70(file, name);
-    result = (*(s32 (**)(s32, char *)) 0x100244)(port, name);
+    SaveFileName(file, name);
+    result = mcGetFileSize(port, name);
     if (result <= 0) {
         return result;
     }
-    result = func_00204378(port, name, D_002395B8);
+    result = McRead(port, name, gSaveFileBuffer);
     if (result != 0) {
         return result;
     }
-    D_002395C4 = 3;
+    gMcOperation = 3;
     return 0;
 }
 
@@ -41,9 +42,9 @@ typedef struct {
 
 extern s32 D_0023A38C;
 
-s32 func_002065E8(void) {
+s32 SaveFileAnalyze(void) {
     Info info;
-    s32 result = (*(s32 (**)(Info *, s32)) 0x100200)(&info, D_002395B8);
+    s32 result = mcAnalyzeSaveImage(&info, gSaveFileBuffer);
 
     if (result == 0) {
         D_0023A38C = info.size;

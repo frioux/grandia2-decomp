@@ -1,5 +1,6 @@
 // Parked: score 105. The loops over the points use another pointer register.
 #include "common.h"
+#include "slots.h"
 
 typedef struct  {
     f32 x;
@@ -14,14 +15,14 @@ typedef struct  {
     u8 unk8[0xC];
 } Scale181700;
 extern Scale181700 D_0018CFB0[];
-extern s32 D_00187C10;
+extern s32 titleScreenScaleIndex;
 
 void func_00181700(Shape181700 *shape, s32 shadow, f32 pri, f32 dx) {
     Point points[4];
     Point *old = shape->points;
     float new_var;
-    f32 sx = D_0018CFB0[D_00187C10].x;
-    f32 sy = D_0018CFB0[D_00187C10].y;
+    f32 sx = D_0018CFB0[titleScreenScaleIndex].x;
+    f32 sy = D_0018CFB0[titleScreenScaleIndex].y;
     s32 i;
     {
         Point *d;
@@ -41,20 +42,20 @@ void func_00181700(Shape181700 *shape, s32 shadow, f32 pri, f32 dx) {
     for (i = 0; i < 2; i++) {
         points[i].x += dx;
     }
-    (*((void (**)(Shape181700 *, s32, f32, u32)) 0x100648))(shape, 2, pri, 0x80000062);
+    (*((void (**)(Shape181700 *, s32, f32, u32)) njDrawTriangle2DSlot))(shape, 2, pri, 0x80000062);
     if (shadow) {
         for (i = 0; i <= (4 - 1); i++) {
             points[i].x += 1.0f;
         }
-        (*((void (**)(Shape181700 *, s32, f32, u32)) 0x100648))(shape, 2, pri, 0x80000062);
+        (*((void (**)(Shape181700 *, s32, f32, u32)) njDrawTriangle2DSlot))(shape, 2, pri, 0x80000062);
         for (i = 0; i < 4; i++) {
             (*(points + i)).y += 1.0f;
         }
-        (*((void (**)(Shape181700 *, s32, f32, u32)) 0x100648))(shape, 2, pri, 0x80000062);
+        (*((void (**)(Shape181700 *, s32, f32, u32)) njDrawTriangle2DSlot))(shape, 2, pri, 0x80000062);
         for (i = 0; i < 4; i++) {
             points[i].x -= 1.0f;
         }
-        (*((void (**)(Shape181700 *, s32, f32, u32)) 0x100648))(shape, 2, pri, 0x80000062);
+        (*((void (**)(Shape181700 *, s32, f32, u32)) njDrawTriangle2DSlot))(shape, 2, pri, 0x80000062);
     }
     shape->points = old;
 }

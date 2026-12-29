@@ -15,11 +15,11 @@ typedef struct  {
     s32 first;
     s32 second;
 } Choice;
-extern Unit D_00161B18[];
+extern Unit btlUnits[];
 
 void func_0015A0F8(Choice *choice, s32 start, s32 end, s32 ascending) {
     f32 best[2];
-    Unit *unit = &D_00161B18[start];
+    Unit *unit = &btlUnits[start];
     Unit *other;
     s32 i;
     u16 j;
@@ -30,7 +30,7 @@ void func_0015A0F8(Choice *choice, s32 start, s32 end, s32 ascending) {
     for (i = start; i < end; i++, unit++) {
         if (unit->state >= 0x40) {
             f32 count = (((s32 (*)()) (*((s32 *) ((short) 0x101970))))(start) * 0.000030517578f) * 0.5f;
-            for (j = start, other = &D_00161B18[start]; j < end; j++, other++) {
+            for (j = start, other = &btlUnits[start]; j < end; j++, other++) {
                 if (other->state >= 0x40) {
                     f32 dx = unit->x - other->x;
                     f32 dz = unit->z - other->z;

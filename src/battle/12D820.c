@@ -1,4 +1,5 @@
 #include "common.h"
+#include "slots.h"
 
 typedef struct {
     f32 size;
@@ -26,7 +27,7 @@ typedef struct {
 } Unit0012D820;
 
 extern Cloud0012D820 D_0016E9D8[];
-extern s32 D_00165640;
+extern s32 btlPhase;
 extern void BattleFree(void *);
 
 /* Ages the motes around a charged unit and starts new ones. */
@@ -43,19 +44,19 @@ void func_0012D820(Unit0012D820 *unit) {
             s32 angle;
 
             mote = &cloud->mote[cloud->next];
-            reach = unit->radius * ((*(s32 (**)(void))0x101970)() * (1.0f / 32768.0f));
-            angle = (s32)((*(s32 (**)(void))0x101970)() * (1.0f / 32768.0f) * 65536.0f);
-            mote->size = (*(s32 (**)(void))0x101970)() * (1.0f / 32768.0f) * 0.5f + 0.5f;
-            mote->x = unit->x + (*(f32 (**)(s32))0x100A44)(angle) * reach;
+            reach = unit->radius * (syRand() * (1.0f / 32768.0f));
+            angle = (s32)(syRand() * (1.0f / 32768.0f) * 65536.0f);
+            mote->size = syRand() * (1.0f / 32768.0f) * 0.5f + 0.5f;
+            mote->x = unit->x + njSin(angle) * reach;
             mote->y = unit->y;
-            mote->z = unit->z + (*(f32 (**)(s32))0x100598)(angle) * reach;
+            mote->z = unit->z + njCos(angle) * reach;
             mote->rise = 0.0f;
             if (++cloud->next >= 0x20) {
                 cloud->next = 0;
             }
             cloud->wait = 0.0f;
         }
-        if (unit->charge < 2 || unit->level == 0.0f || D_00165640 != 0x80) {
+        if (unit->charge < 2 || unit->level == 0.0f || btlPhase != 0x80) {
             cloud->wait = 0.0f;
             cloud->next = 0x20;
         }

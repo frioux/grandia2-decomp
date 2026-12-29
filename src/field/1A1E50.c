@@ -1,4 +1,5 @@
 #include "common.h"
+#include "slots.h"
 #pragma nosched
 
 /* A loaded file's slot: `buffer` is set while it holds one. */
@@ -7,17 +8,17 @@ typedef struct {
     s32 buffer;
 } FileSlot;
 
-extern FileSlot *D_002397B8;
-extern FileSlot *D_002397C0;
+extern FileSlot *msgFaceTexList;
+extern FileSlot *gMsgTexList;
 extern FileSlot *D_002397C8;
-extern FileSlot *D_002397D0;
-extern FileSlot *D_002397D8;
-extern FileSlot *D_002397E0;
-extern s32 D_00239890;
+extern FileSlot *gMenuTexList;
+extern FileSlot *gMenuTextTexList;
+extern FileSlot *gMenuHeadingTexList;
+extern s32 gFieldTexList;
 
 s32 FieldGetState(void);
 
-#define fileFree (*(s32 (**)(FileSlot **))0x1008AC)
+#define fileFree (*(s32 (**)(FileSlot **))njReleaseTextureSlot)
 
 #define FREE(slot)                              \
     if (slot->buffer != 0) {                    \
@@ -27,27 +28,27 @@ s32 FieldGetState(void);
     }
 
 /* Frees the files of the groups in `mask`. */
-void func_001A1E50(s32 mask) {
+void MenuFreeTextures(s32 mask) {
     if (mask & 1) {
-        FREE(D_002397D8)
+        FREE(gMenuTextTexList)
         if (!(mask & 0x80)) {
-            FREE(D_002397E0)
+            FREE(gMenuHeadingTexList)
         }
     }
     if (mask & 2) {
-        FREE(D_002397C0)
+        FREE(gMsgTexList)
         FREE(D_002397C8)
     }
     if (mask & 4) {
-        FREE(D_002397B8)
+        FREE(msgFaceTexList)
     }
     if (mask & 8) {
-        FREE(D_002397D0)
+        FREE(gMenuTexList)
     }
     if (mask & 0x10) {
         FREE(D_002397C8)
     }
     if (FieldGetState() == 2) {
-        (*(void (**)(s32, s32))0x100684)(D_00239890, 0x200);
+        func_002590A8(gFieldTexList, 0x200);
     }
 }

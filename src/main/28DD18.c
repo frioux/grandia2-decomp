@@ -1,5 +1,6 @@
 /* Sony PS2 SDK library code: see THIRD_PARTY.md. */
 #include "common.h"
+#include "sce_mpeg.h"
 
 typedef struct sceIpuDmaEnv {
     u32 d4madr;
@@ -12,18 +13,6 @@ typedef struct sceIpuDmaEnv {
     u32 ipubp;
     u32 ipuctrl;
 } sceIpuDmaEnv;
-
-typedef struct SceMpegCallback {
-    s32 (*func)(void *mp, void *cbdata, void *anyData);
-    void *data;
-} SceMpegCallback;
-
-typedef struct SceMpegStrCallback {
-    u64 key;
-    u64 mask;
-    s32 (*func)(void *mp, void *cbdata, void *anyData);
-    void *data;
-} SceMpegStrCallback;
 
 typedef struct SceMpegSys {
     s32 isEnd;
@@ -77,27 +66,6 @@ typedef struct sceMpeg {
     SceMpegSys *sys;
 } sceMpeg;
 
-typedef struct SceMpegPicture {
-    u32 addr;
-    s32 width;
-    s32 height;
-    s32 mbWidth;
-    s32 mbHeight;
-    u8 pad14[4];
-    s64 pts;
-    s64 dts;
-    s32 ref;
-    s32 pictureCodingType;
-    s32 pictureStructure;
-    s32 progressiveSequence;
-    s32 progressiveFrame;
-    s32 topFieldFirst;
-    s32 repeatFirstField;
-    s32 frameCenterOffset[6];
-    s32 displayHorizontalSize;
-    s32 displayVerticalSize;
-    u8 pad64[4];
-} SceMpegPicture;
 extern sceMpeg *_sceMpegCurMp;
 struct SceMpegPicture;
 struct sceMpeg;

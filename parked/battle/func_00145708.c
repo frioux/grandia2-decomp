@@ -1,5 +1,6 @@
 /* Parked: score 3765. The loading steps of the common pictures; loop registers and request set-up are ordered differently. */
 #include "common.h"
+#include "slots.h"
 
 typedef struct  {
     u8 unk0[0x2C];
@@ -29,8 +30,8 @@ typedef struct  {
     u8 unk124[0x130];
 } Actor;
 extern s32 *D_00161878;
-extern s16 *D_00161B14;
-extern Actor D_00161B18[];
+extern s16 *btlMoveVoices;
+extern Actor btlUnits[];
 extern TextureList D_00161AC0;
 extern TextureList D_00161AC8;
 extern TextureList *D_00161AD0;
@@ -52,14 +53,14 @@ extern s32 D_00170438;
 
 inline static void Upload(Texture *texture, Image *image, u8 *data, void *rect, s32 *width) {
     s32 *header;
-    (*((void (**)(Image *, u8 *, s32, s32, s32)) 0x100A18))(image, data, 0, 0, 0);
-    header = (*((s32 *(**)(void *, s32 *, s32)) 0x100778))(rect, width, *((s32 *) image));
+    (*((void (**)(Image *, u8 *, s32, s32, s32)) njSetTextureInfoSlot))(image, data, 0, 0, 0);
+    header = (*((s32 *(**)(void *, s32 *, s32)) njLoadPvrHeaderSlot))(rect, width, *((s32 *) image));
     if (header != ((void *) 0)) {
         header--;
         header--;
         *header |= 0x8000;
     }
-    (*((void (**)(Texture *, Image *, s32, s32)) 0x100A20))(texture, image, 0, 0x40000000);
+    (*((void (**)(Texture *, Image *, s32, s32)) njSetTextureNameSlot))(texture, image, 0, 0x40000000);
 }
 
 void func_00145708(void) {
@@ -132,11 +133,11 @@ void func_00145708(void) {
                 Texture *texture = D_170848;
                 Image *image = faces;
                 for (i = 0; i < 4; i++) {
-                    s32 character = (D_00161B18[i].kind) ? (D_00161B18[i].data->character - 1) : (0);
+                    s32 character = (btlUnits[i].kind) ? (btlUnits[i].data->character - 1) : (0);
                     Upload(texture++, image++, PackEntry(D_00161878, character + 0x20), &third, &width3);
                 }
                 for (i = 0; i < 4; i++) {
-                    s32 character = (D_00161B18[i].kind) ? (D_00161B18[i].data->character - 1) : (0);
+                    s32 character = (btlUnits[i].kind) ? (btlUnits[i].data->character - 1) : (0);
                     Upload(texture++, image++, PackEntry(D_00161878, character + 0x19), &fourth, &width4);
                 }
                 D_1708A8.textures = D_170848;
@@ -176,7 +177,7 @@ void func_00145708(void) {
             D_00170430++;
             break;
         case 7:
-            D_00161B14 = PackEntryCopy(D_00161878, 9);
+            btlMoveVoices = PackEntryCopy(D_00161878, 9);
             D_00170430++;
             break;
         case 8:

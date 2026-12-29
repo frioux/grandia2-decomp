@@ -1,6 +1,7 @@
 /* Sony PS2 SDK library code: see THIRD_PARTY.md. */
 /* volatile in delay slots */
 #include "common.h"
+#include "sce_mpeg.h"
 
 typedef struct sceIpuDmaEnv {
     u32 d4madr;
@@ -13,18 +14,6 @@ typedef struct sceIpuDmaEnv {
     u32 ipubp;
     u32 ipuctrl;
 } sceIpuDmaEnv;
-
-typedef struct SceMpegCallback {
-    s32 (*func)(void *mp, void *cbdata, void *anyData);
-    void *data;
-} SceMpegCallback;
-
-typedef struct SceMpegStrCallback {
-    u64 key;
-    u64 mask;
-    s32 (*func)(void *mp, void *cbdata, void *anyData);
-    void *data;
-} SceMpegStrCallback;
 
 typedef struct SceMpegSys {
     s32 isEnd;
@@ -132,4 +121,54 @@ s32 _sceMpegCscFromHandler(void) {
     _sceMpegCscState.done++;
     ExitHandler();
     return 0;
+}
+
+typedef struct  {
+    volatile s32 count;
+    u32 addr;
+    u32 size;
+    u32 limit;
+} Transfer;
+/* keep: D_003F9580 */ /* the colour conversion state, seen as another type */
+extern Transfer D_003F9580;
+extern s32 _sceMpegCscError;
+extern char D_004001F8[];
+
+s32 AddDmacHandler(s32, void *, s32);
+s32 EnableDmac(s32);
+s32 DisableDmac(s32);
+s32 RemoveDmacHandler(s32, s32);
+s32 _sceMpegError(char *);
+
+void _sceMpegCscMulti(u8 *data, s32 size) {
+    s32 new_var;
+    s32 rest;
+    s32 id;
+    s32 event[6];
+    rest = size - 0x3FF;
+    new_var = 0x3FF;
+    D_003F9580.count = (_sceMpegCscError = 0);
+    D_003F9580.addr = ((u32) (data + (64 * (16 * (size - new_var))))) & 0xFFFFFFF;
+    D_003F9580.size = 0xFFC0;
+    D_003F9580.limit = new_var;
+    while ((*((volatile s32 *) 0x10002010)) < 0) {
+    }
+    id = AddDmacHandler(3, _sceMpegCscFromHandler, 0);
+    *((volatile u32 *) 0x1000E010) = 8;
+    EnableDmac(3);
+    *((volatile u32 *) 0x1000B010) = ((u32) data) & 0xFFFFFFF;
+    *((volatile u32 *) 0x1000B020) = rest << 6;
+    *((volatile u32 *) 0x1000B000) = 0x100;
+    *((volatile u32 *) 0x10002000) = (size - new_var) | 0x70000000;
+    event[0] = 4;
+    _sceMpegDoCallback(_sceMpegCurMp, event);
+    while (D_003F9580.count < 2) {
+    }
+    if (_sceMpegCscError != 0) {
+        _sceMpegError(D_004001F8);
+    }
+    while ((*((volatile s32 *) 0x10002010)) < 0) {
+    }
+    DisableDmac(3);
+    RemoveDmacHandler(3, id);
 }

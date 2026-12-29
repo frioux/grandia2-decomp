@@ -21,7 +21,7 @@ typedef struct {
     s32 unkB4;
 } Act001D7778;
 
-s32 func_001D7778(void *arg0, Act001D7778 *o, s32 arg2, s32 frames) {
+s32 ChrTenantOpWait(void *arg0, Act001D7778 *o, s32 arg2, s32 frames) {
     o->angle = o->value * 360.0 / 65536.0;
     if (o->timer > 0) {
         o->timer--;

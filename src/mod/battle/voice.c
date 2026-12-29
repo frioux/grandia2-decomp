@@ -10,8 +10,8 @@
 
 #define BATTLE_MAP 0xFFFE /* the pack's map number for battle text */
 #define TUTORIAL_FIRST 0x65 /* the number of the first tutorial battle */
-#define NOTE_MESSAGE D_00165674
-#define NOTE_WINDOW (D_00170900 != NULL ? D_00170900->wait : 0)
+#define NOTE_MESSAGE gSpecialBattle
+#define NOTE_WINDOW (gTutorial != NULL ? gTutorial->wait : 0)
 
 /* The tutorial's state. */
 typedef struct {
@@ -25,8 +25,8 @@ typedef struct {
     s32 wait;   /* nonzero: the page waits for a button */
 } Tutorial;
 
-extern Tutorial *D_00170900;
-extern s32 D_00165674; /* the battle's number */
+extern Tutorial *gTutorial;
+extern s32 gSpecialBattle; /* the battle's number */
 
 #include "mod_voice.h"
 
@@ -56,12 +56,12 @@ u32 modBattleEnd(u32 a, u32 b, u32 c, u32 d) {
 u32 modTutorialLoad(u32 a, u32 b, u32 c, u32 d) {
 #ifdef MOD_VOICE_TEST
     /* the program started by the debug disc has no battle number */
-    if (D_00165674 < TUTORIAL_FIRST) {
-        D_00165674 = TUTORIAL_FIRST;
+    if (gSpecialBattle < TUTORIAL_FIRST) {
+        gSpecialBattle = TUTORIAL_FIRST;
     }
 #endif
     /* while the battle loads, so that no page waits for the disc */
-    if (D_00165674 >= TUTORIAL_FIRST) {
+    if (gSpecialBattle >= TUTORIAL_FIRST) {
         loadIndex(BATTLE_MAP);
     }
     return TutorialLoad(a, b, c, d);
@@ -69,10 +69,10 @@ u32 modTutorialLoad(u32 a, u32 b, u32 c, u32 d) {
 
 /* hook: TutorialStep = modTutorialStep */
 void modTutorialStep(void) {
-    Tutorial *t = D_00170900;
+    Tutorial *t = gTutorial;
     u8 *script = t->script;
     s32 wait = t->wait;
-    u32 part = D_00165674 - TUTORIAL_FIRST;
+    u32 part = gSpecialBattle - TUTORIAL_FIRST;
 
     TutorialStep();
     /* one call can dismiss a page and draw the next */
@@ -99,7 +99,7 @@ u32 voiceFrames; /* shows the test that the battle runs */
 
 /* hook: func_0014DEA8 = modBattleFrame */
 u32 modBattleFrame(u32 a, u32 b, u32 c, u32 d) {
-    if (playing != 0 && (D_00170900 == NULL || D_00170900->active == 0)) {
+    if (playing != 0 && (gTutorial == NULL || gTutorial->active == 0)) {
         stop();
     }
     setLengths();

@@ -11,13 +11,13 @@ typedef struct S2345F0 {
     u16 type;
 } S2345F0;
 
-extern void func_00234540(S2345F0 *, s32);
+extern void ChrModelMarkStrips(S2345F0 *, s32);
 
-void func_002345F0(S2345F0 *node, s32 arg1) {
+void ChrModelMarkStripsWalk(S2345F0 *node, s32 arg1) {
 top:
     if (!(node->flags & 0x1000) && node->type != 6) {
         if (!(node->state & 8)) {
-            func_00234540(node->link, arg1);
+            ChrModelMarkStrips(node->link, arg1);
         }
     } else {
         if (node->state & 8) {
@@ -27,10 +27,10 @@ top:
         goto top;
     }
     if (!(node->state & 0x10) && node->child != 0) {
-        func_002345F0(node->child, arg1);
+        ChrModelMarkStripsWalk(node->child, arg1);
     }
     if (node->next != 0) {
-        func_002345F0(node->next, arg1);
+        ChrModelMarkStripsWalk(node->next, arg1);
     }
 }
 
@@ -57,10 +57,10 @@ typedef struct {
     S234278 *set;
 } S2346A8;
 
-extern S234328Tex *func_00234328(s32);
-void func_002345F0(S2345F0 *, s32);
+extern S234328Tex *TexEntryFindOrFree(s32);
+void ChrModelMarkStripsWalk(S2345F0 *, s32);
 
-s32 func_002346A8(S2346A8 *obj, s32 oldId, s32 newId) {
+s32 ChrModelSwapTexture(S2346A8 *obj, s32 oldId, s32 newId) {
     S234278 *set;
     S234278Entry *entry;
     S234328Tex *oldTex;
@@ -69,14 +69,14 @@ s32 func_002346A8(S2346A8 *obj, s32 oldId, s32 newId) {
 
     if (obj != 0) {
         set = obj->set;
-        oldTex = func_00234328(oldId);
+        oldTex = TexEntryFindOrFree(oldId);
         if (oldTex == 0) {
             return 0;
         }
         for (i = 0; i < set->count; i++) {
             entry = &set->entries[i];
             if (entry->tex == oldTex) {
-                newTex = func_00234328(newId);
+                newTex = TexEntryFindOrFree(newId);
                 if (newTex == 0) {
                     return 0;
                 }
@@ -85,7 +85,7 @@ s32 func_002346A8(S2346A8 *obj, s32 oldId, s32 newId) {
                     oldTex->refs--;
                 }
                 newTex->refs++;
-                func_002345F0((S2345F0 *)obj->tree, i);
+                ChrModelMarkStripsWalk((S2345F0 *)obj->tree, i);
                 return 1;
             }
         }

@@ -1,5 +1,6 @@
 /* Parked: score 140, same size. An item throw state machine; float registers of the cast rate, store order of the motion reset. */
 #include "common.h"
+#include "slots.h"
 
 typedef struct {
     u32 unk0;
@@ -103,10 +104,10 @@ typedef struct {
     s8 counts[0x400];
 } Save;
 
-extern Actor D_00161B18[];
+extern Actor btlUnits[];
 extern Item *gItems;
 extern Creature *D_00161B00;
-extern Save D_00164F50;
+extern Save btlOptions;
 extern s32 D_00164ACC;
 extern s32 D_00164AD8[];
 extern f32 D_00166168[];
@@ -124,9 +125,7 @@ extern void SoundSetVolume(s32, s32, s32);
 extern void *func_0010F410(s32);
 extern void BattleFree(void *);
 
-#define ATAN2 (*(f32 (**)(f32, f32))0x10190C)
-#define ANGLE(x, z) ((s32)((double)ATAN2(x, z) * 65536.0 / 6.283185307179586))
-#define Random (*(s32 (**)(void))0x101970)
+#define ANGLE(x, z) ((s32)((double)atan2f(x, z) * 65536.0 / 6.283185307179586))
 
 static inline void SetMotion(Actor *actor, Motion *motion, s32 flags, f32 start) {
     u32 frames;
@@ -153,7 +152,7 @@ static inline void Return(Actor *actor, Data *data) {
 void func_00154CE8(Actor *actor) {
     Data *data = actor->data;
     Work *work = actor->work;
-    Actor *target = &D_00161B18[actor->target];
+    Actor *target = &btlUnits[actor->target];
     s32 old;
     f32 key;
 
@@ -196,7 +195,7 @@ void func_00154CE8(Actor *actor) {
 {
                 Skill *skill = (Skill *)((u8 *)gItems + gItems[actor->item].skill);
                 if ((skill->flags & 0x80) && skill->type == 1 && !(target->status & 0x80)) {
-                    D_00164F50.counts[actor->item]++;
+                    btlOptions.counts[actor->item]++;
                     {
                         Motion *arg1 = data->idle;
                         s32 arg2 = data->idleFlags;
@@ -288,8 +287,8 @@ void func_00154CE8(Actor *actor) {
             if (D_00164AD8[actor->index] > 0) {
                 Skill *skill = (Skill *)((u8 *)gItems + gItems[actor->item].skill);
                 if (skill->keep < 100) {
-                    if (Random() * (1.0f / 32768.0f) >= skill->keep * 0.01f) {
-                        D_00164F50.counts[actor->item]++;
+                    if (syRand() * (1.0f / 32768.0f) >= skill->keep * 0.01f) {
+                        btlOptions.counts[actor->item]++;
                     }
                 }
                 D_00164AD8[actor->index] = 0;

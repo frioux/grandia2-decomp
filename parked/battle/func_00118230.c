@@ -1,4 +1,4 @@
-/* Parked: the permuter's best so far. */
+/* Parked: score 20 (decomp-permuter's best; its temporaries are not the source's). */
 #include "common.h"
 
 typedef struct  {
@@ -10,7 +10,7 @@ typedef struct  {
 } Unit00118230;
 extern s32 D_16CC30[];
 extern void *D_16CC60[];
-extern Unit00118230 D_00161B18[];
+extern Unit00118230 btlUnits[];
 extern s32 D_00164ED0;
 extern void func_001181D8(s32, s32 *);
 extern void *func_0010F410(s32);
@@ -25,11 +25,13 @@ void func_00118230(void) {
     void **out;
     loaded = D_16CC30;
     i = 11;
+    count++;
+    count--;
     do {
         *(loaded++) = 0;
     }
     while ((--i) >= 0);
-    unit = D_00161B18;
+    unit = btlUnits;
     out = D_16CC60;
     for (j = 11; j >= 0; j--) {
         out++;

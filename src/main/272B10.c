@@ -6,16 +6,16 @@ typedef struct {
     s32 unk34;
     u8 pad2[0x44 - 0x38];
 } E;
-extern E *D_002E6D1C;
-extern u32 D_002E6D20;
+extern E *njTexMemList;
+extern u32 njTexMemCount;
 
-s32 func_00272B10(u32 id) {
-    E *e = D_002E6D1C;
+s32 thTexMemListDelete(u32 id) {
+    E *e = njTexMemList;
     E *found;
     u32 i;
     E **slot;
 
-    for (i = 0; i < D_002E6D20; i++, e++) {
+    for (i = 0; i < njTexMemCount; i++, e++) {
  /* needed to match */
         if (e->id == id) {
             found = e;

@@ -15,9 +15,9 @@ void njSetUserLight(void) {
     scePrintf(D_003FD0B0);
 }
 
-extern void (*D_0040B844)(void);
-extern s32 D_0040B848;
-extern void func_00256BC0(void);
+extern void (*njVSyncCallback)(void);
+extern s32 njVSyncHandlerId;
+extern void njVSyncHandler(void);
 extern s32 func_002A4740(s32, void (*)(void), s32);
 extern s32 RemoveIntcHandler(s32, s32);
 
@@ -32,19 +32,19 @@ static inline void disable(void) {
 }
 
 /* int with no value: with void the -1 lands in another register */
-s32 func_0025D420(void (*handler)(void)) {
+s32 njSetVSyncFunction(void (*handler)(void)) {
     if (handler != 0) {
         disable();
-        if (D_0040B844 == 0) {
-            D_0040B848 = func_002A4740(2, func_00256BC0, 0);
+        if (njVSyncCallback == 0) {
+            njVSyncHandlerId = func_002A4740(2, njVSyncHandler, 0);
         }
-        D_0040B844 = handler;
+        njVSyncCallback = handler;
         __asm__ volatile("ei");
     } else {
         disable();
-        RemoveIntcHandler(2, D_0040B848);
-        D_0040B844 = 0;
-        D_0040B848 = -1;
+        RemoveIntcHandler(2, njVSyncHandlerId);
+        njVSyncCallback = 0;
+        njVSyncHandlerId = -1;
         __asm__ volatile("ei");
     }
 }

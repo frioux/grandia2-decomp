@@ -1,7 +1,7 @@
 #include "common.h"
 
-extern s32 D_00820BA4;
+extern s32 vifDirectCount;
 
-void func_00260590(s32 arg0) {
-    D_00820BA4 = arg0;
+void vifDirectSetCount(s32 arg0) {
+    vifDirectCount = arg0;
 }

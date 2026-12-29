@@ -17,8 +17,8 @@ void njGetLightMotion(void) {
     scePrintf(D_003FC520);
 }
 
-extern void *D_002E6BA0;
-extern void func_002694B8(void *, void *);
-void func_00259270(void *a) {
-    func_002694B8(a, D_002E6BA0);
+extern void *njCurrentMatrix;
+extern void thMtxCopy(void *, void *);
+void njGetMatrix(void *a) {
+    thMtxCopy(a, njCurrentMatrix);
 }

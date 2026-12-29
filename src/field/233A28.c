@@ -1,7 +1,8 @@
 #include "common.h"
+#include "slots.h"
 
-extern s32 D_00239890;
+extern s32 gFieldTexList;
 
 void func_00233A28(void) {
-    (*(void (**)(s32, s32))0x100684)(D_00239890, 0x200);
+    func_002590A8(gFieldTexList, 0x200);
 }

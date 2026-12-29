@@ -1,6 +1,6 @@
 #include "common.h"
 
-void func_001CA330(void *arg0, void *arg1) {
+void LightGetPositionParty(void *arg0, void *arg1) {
     if (arg1) {
         *((f32 *) (((u8 *) arg1) + 0)) = (f32) (*((f32 *) (((u8 *) arg0) + 4)));
     } else {

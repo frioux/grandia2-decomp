@@ -12,7 +12,7 @@ typedef struct {
 } Unk12EB70;
 
 extern Unk16E9D8 D_0016E9D8[];
-extern s32 D_00165640;
+extern s32 btlPhase;
 extern void func_0012D358(Unk12EB70 *);
 extern void func_0012DA98(Unk12EB70 *);
 extern void func_0012E010(Unk12EB70 *);
@@ -20,7 +20,7 @@ extern void func_0012E358(Unk12EB70 *);
 extern void func_0012E6E8(Unk12EB70 *);
 
 void func_0012EBF8(Unk12EB70 *p) {
-    if (D_00165640 != 0x80) {
+    if (btlPhase != 0x80) {
         return;
     }
     if (D_0016E9D8[p->id].state > 0) {

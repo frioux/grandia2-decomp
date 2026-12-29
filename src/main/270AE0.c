@@ -7,10 +7,10 @@ typedef struct N {
     s32 unkC;
     s32 unk10;
 } N;
-extern N **D_00BBB30C;
+extern N **gsMemList;
 
-void func_00270AE0(s32 key) {
-    N *n = *D_00BBB30C;
+void gsMemFree(s32 key) {
+    N *n = *gsMemList;
 
     while (n->unk8 != key) {
         if (n->next == 0) {

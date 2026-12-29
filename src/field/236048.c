@@ -6,7 +6,7 @@
 extern void func_00235850(u32 *, void *);
 extern s32 func_00235F30(void *, void *);
 
-void func_00236048(f32 fparg0, f32 fparg1) {
+void fpcmp(f32 fparg0, f32 fparg1) {
     u8 sp[48];
     *((f32 *) (sp + 0x20)) = fparg0;
     *((f32 *) (sp + 0x24)) = fparg1;

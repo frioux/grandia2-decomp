@@ -1,53 +1,37 @@
 #include "common.h"
+#include "field_obj.h"
 
-void func_001F59D0(void *arg0, s32 arg1, s32 arg2) {
-    if (arg2 != 0) {
-        *((u16 *) (((u8 *) arg0) + 0x32)) = (u16) ((*((u16 *) (((u8 *) arg0) + 0x32))) | arg1);
-        return;
+void ChrObjSetFlagsMoveCmd(FieldObj2 *node, s32 mask, s32 on) {
+    if (on) {
+        node->flags |= mask;
+    } else {
+        node->flags &= ~mask;
     }
-    *((u16 *) (((u8 *) arg0) + 0x32)) = (u16) ((*((u16 *) (((u8 *) arg0) + 0x32))) & (~arg1));
 }
 
-void func_001F59F8(void *arg0, s32 arg1, s32 arg2) {
-    if (arg2 != 0) {
-        *((u16 *) (((u8 *) arg0) + 0x38)) = (u16) ((*((u16 *) (((u8 *) arg0) + 0x38))) | arg1);
-        return;
+void ChrObjSetFlags2MoveCmd(FieldObj2 *node, s32 mask, s32 on) {
+    if (on) {
+        node->motion |= mask;
+    } else {
+        node->motion &= ~mask;
     }
-    *((u16 *) (((u8 *) arg0) + 0x38)) = (u16) ((*((u16 *) (((u8 *) arg0) + 0x38))) & (~arg1));
 }
 
-typedef struct Character {
-    s16 id;
-    s8 group;
-    s8 member;
-    s8 state;
-    u8 pad5[0x1F];
-    struct Character *next;
-} Character;
+#include "field_movecmd.h"
 
-typedef struct {
-    s32 used;
-    Character character;
-} CharacterSlot;
+extern FldMoveCmdPool *FieldStaticAlloc32(s32);
+extern FldMoveCmdPool *fldMoveCmdPool;
+extern FldMoveCmd *fldMoveCmdGlobalList;
 
-typedef struct {
-    s32 capacity;
-    CharacterSlot slots[1];
-} CharacterPool;
-
-extern CharacterPool *func_00208AE0(s32);
-extern CharacterPool *D_002471C0;
-extern Character *D_002471C8;
-
-/* empties the character pool and the character list */
-void func_001F5A20(void) {
-    CharacterPool *pool;
+/* Allocates the pool of move commands and empties the global list. */
+void FldMoveCmdPoolInit(void) {
+    FldMoveCmdPool *pool;
     s32 i;
 
-    D_002471C0 = pool = func_00208AE0(0x2C04);
-    D_002471C0->capacity = 0x100;
-    for (i = 0; i < D_002471C0->capacity; i++) {
-        D_002471C0->slots[i].used = 0;
+    fldMoveCmdPool = pool = FieldStaticAlloc32(0x2C04);
+    fldMoveCmdPool->count = 0x100;
+    for (i = 0; i < fldMoveCmdPool->count; i++) {
+        fldMoveCmdPool->slots[i].used = 0;
     }
-    D_002471C8 = NULL;
+    fldMoveCmdGlobalList = NULL;
 }

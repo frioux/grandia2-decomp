@@ -1,15 +1,8 @@
 #include "common.h"
+#include "btl_slots.h"
 
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
-extern u8 D_00100598[];
-extern u8 D_00100A44[];
-extern u8 D_00101970[];
-extern u8 D_001080C4[];
-extern u8 D_001080D8[];
-extern u8 D_00108114[];
-extern u8 D_0010813C[];
-extern u8 D_001081E8[];
 
 void func_01908470(s32 a0) {
     s32 v4;
@@ -25,7 +18,7 @@ void func_01908470(s32 a0) {
             M(f32, v8, 0x4) = 1.0f;
             (*(s32 *)v8)++;
         }
-        (*(s32 (**)(f32))D_0010813C)(M(f32, v8, 0x4));
+        EnvShadowSetLightBlend(M(f32, v8, 0x4));
         break;
     case 2:
         break;
@@ -35,20 +28,20 @@ void func_01908470(s32 a0) {
             M(s32, v8, 0x4) = 0;
             *(s32 *)v8 = 0;
             M(s32, a0, 0x104) = 0;
-            (*(s32 (**)(s32))D_001080C4)(M(s32, v8, 0x8));
+            func_00121848(M(s32, v8, 0x8));
             M(s32, v8, 0x8) = -1;
         }
-        (*(s32 (**)(f32))D_0010813C)(M(f32, v8, 0x4));
+        EnvShadowSetLightBlend(M(f32, v8, 0x4));
         M(f32, M(s32, v4, 0xc), 0x20) = M(f32, M(s32, v4, 0xc), 0x28) = (((1.0f - M(f32, v8, 0x4)) * 0.5f) + 1.0f);
         break;
     }
-    (*(s32 (**)(s32, s32, s32))D_001081E8)(M(s32, v4, 0xc), 0, 5);
-    vC = (*(s32 (**)(s32, s32))D_00108114)(*(s32 *)a0, 71);
-    M(f32, M(s32, v4, 0xc), 0x8) = (*(f32 *)vC - ((*(f32 (**)(s32))D_00100A44)(M(s32, a0, 0xa8)) * 2e+02f));
+    func_00117C88(M(s32, v4, 0xc), 0, 5);
+    vC = UnitPartPosition(*(s32 *)a0, 71);
+    M(f32, M(s32, v4, 0xc), 0x8) = (*(f32 *)vC - (njSin(M(s32, a0, 0xa8)) * 2e+02f));
     M(f32, M(s32, v4, 0xc), 0xc) = (M(f32, vC, 0x4) - 1.3e+02f);
-    M(f32, M(s32, v4, 0xc), 0x10) = (M(f32, vC, 0x8) - ((*(f32 (**)(s32))D_00100598)(M(s32, a0, 0xa8)) * 2e+02f));
+    M(f32, M(s32, v4, 0xc), 0x10) = (M(f32, vC, 0x8) - (njCos(M(s32, a0, 0xa8)) * 2e+02f));
     M(s32, M(s32, v4, 0xc), 0x18) = M(s32, a0, 0xa8);
     if (M(s32, v8, 0x8) >= 0) {
-        (*(s32 (**)(s32, f32))D_001080D8)(M(s32, v8, 0x8), (M(f32, v8, 0x4) * (((((f32)((*(s32 (**)(void))D_00101970)())) / 32768.0f) * 0.4f) + 0.6f)));
+        func_00121AB0(M(s32, v8, 0x8), (M(f32, v8, 0x4) * (((((f32)(syRand())) / 32768.0f) * 0.4f) + 0.6f)));
     }
 }

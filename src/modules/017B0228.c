@@ -1,13 +1,9 @@
 #include "common.h"
+#include "btl_slots.h"
 
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
-extern u8 D_001008AC[];
-extern u8 D_0010805C[];
-extern u8 D_00108064[];
-extern u8 D_00108100[];
-extern u8 D_001081E8[];
-extern u8 D_001082F8[];
+extern u8 btlUnitsPtr[];
 extern s32 func_017B0058(s32, s32);
 extern s32 func_017B0780();
 extern s32 func_017B0950();
@@ -18,20 +14,20 @@ void func_017B0228(s32 a0) {
     s32 vC;
     f32 v10;
     v8 = M(s32, a0, 0x14);
-    vC = ((*(s32 *)D_001082F8) + ((M(s32, M(s32, a0, 0x18), 0x58)) * 0x254));
+    vC = ((*(s32 *)btlUnitsPtr) + ((M(s32, M(s32, a0, 0x18), 0x58)) * 0x254));
     switch (M(s32, a0, 0x8)) {
     case 0:
         *(s32 *)v8 = 1;
         M(s32, v8, 0x4) = 0;
         M(s32, a0, 0x24) = func_017B0780;
         M(s32, a0, 0xc) = 0;
-        (*(s32 (**)(s32, s32, s32, s32))D_0010805C)(2, 128, M(s32, a0, 0x18), 0);
+        CameraStart(2, 128, M(s32, a0, 0x18), 0);
         M(s32, a0, 0x8)++;
     case 1:
     case 2:
         func_017B0058(a0, v8);
         if (M(s32, a0, 0xc) == 64) {
-            (*(s32 (**)(s32, s32, s32, s32))D_0010805C)(0, 120, vC, func_017B0950);
+            CameraStart(0, 120, vC, func_017B0950);
             M(s32, M(s32, a0, 0x18), 0x50)++;
             M(s32, M(s32, a0, 0x18), 0x54) = 0;
         }
@@ -47,7 +43,7 @@ void func_017B0228(s32 a0) {
         M(s32, a0, 0x8)++;
     case 4:
         M(s32, M(s32, v8, 0x8), 0x18) = ((M(s32, M(s32, v8, 0x8), 0x18)) + 0x200);
-        (*(s32 (**)(s32, s32, s32))D_001081E8)(M(s32, v8, 0x8), 4, -2);
+        func_00117C88(M(s32, v8, 0x8), 4, -2);
         if (M(s32, a0, 0xc) < 32) {
             if (M(f32, v8, 0x4) < 1.0f) {
                 M(f32, v8, 0x4) = (M(f32, v8, 0x4) + 0.05f);
@@ -63,7 +59,7 @@ void func_017B0228(s32 a0) {
                 M(s32, M(s32, a0, 0x18), 0x50)++;
                 M(s32, M(s32, a0, 0x18), 0x54) = 0;
             } else if (M(s32, a0, 0xc) == 95) {
-                (*(s32 (**)(s32, s32, s32))D_00108064)(M(s32, a0, 0x18), vC, 0);
+                func_0011CE28(M(s32, a0, 0x18), vC, 0);
             }
         } else if (M(s32, a0, 0xc) < 127) {
             if (0.0f < M(f32, v8, 0x4)) {
@@ -76,15 +72,15 @@ void func_017B0228(s32 a0) {
         }
         break;
     case 5:
-        (*(s32 (**)(s32))D_001008AC)(M(s32, v8, 0xc));
-        (*(s32 (**)(s32))D_00108100)(M(s32, v8, 0xc));
-        (*(s32 (**)(s32))D_00108100)(M(s32, v8, 0x8));
-        (*(s32 (**)(s32))D_00108100)(M(s32, a0, 0x14));
+        njReleaseTexture(M(s32, v8, 0xc));
+        BattleFree(M(s32, v8, 0xc));
+        BattleFree(M(s32, v8, 0x8));
+        BattleFree(M(s32, a0, 0x14));
         *(s32 *)a0 = 0;
         M(s32, a0, 0x24) = 0;
         M(s32, M(s32, a0, 0x18), 0x50)++;
         M(s32, M(s32, a0, 0x18), 0x54) = 0;
-        (*(s32 (**)(s32, s32, s32, s32))D_0010805C)(1, 64, 0, 0);
+        CameraStart(1, 64, 0, 0);
         break;
     }
 }

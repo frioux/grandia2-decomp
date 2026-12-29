@@ -1,12 +1,12 @@
 #include "common.h"
 
-extern u32 D_00845994;
-extern f32 D_008459A0, D_008459A4, D_008459A8, D_008459AC;
+extern u32 njCnkDiffuseColor;
+extern f32 njCnkDiffuseAlpha, njCnkDiffuseR, njCnkDiffuseG, njCnkDiffuseB;
 
-void func_00261308(u32 c) {
-    D_00845994 = c;
-    D_008459A0 = (s32)(c >> 25) * (1.0f / 128.0f);
-    D_008459A4 = (s32)((c >> 16) & 0xFF) * 0.00392157f;
-    D_008459A8 = (s32)((c & 0xFF00) >> 8) * 0.00392157f;
-    D_008459AC = (s32)(c & 0xFF) * 0.00392157f;
+void njCnkSetDiffuse(u32 c) {
+    njCnkDiffuseColor = c;
+    njCnkDiffuseAlpha = (s32)(c >> 25) * (1.0f / 128.0f);
+    njCnkDiffuseR = (s32)((c >> 16) & 0xFF) * 0.00392157f;
+    njCnkDiffuseG = (s32)((c & 0xFF00) >> 8) * 0.00392157f;
+    njCnkDiffuseB = (s32)(c & 0xFF) * 0.00392157f;
 }

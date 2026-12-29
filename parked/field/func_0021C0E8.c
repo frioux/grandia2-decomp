@@ -31,8 +31,8 @@ typedef struct {
 
 extern u8 D_0023980B;
 extern u8 D_0023980C;
-extern s32 func_001D3DF8(void);
-extern S21C0E8Actor *func_001D51C8(s32);
+extern s32 ChrTenantGetCount(void);
+extern S21C0E8Actor *ChrTenantGet(s32);
 extern void func_0021B808(void *, f32);
 
 void func_0021C0E8(void) {
@@ -45,9 +45,9 @@ void func_0021C0E8(void) {
     if (D_0023980C & 2) {
         mask = (s8)D_0023980B >> 1;
         if (mask != 0) {
-            count = func_001D3DF8();
+            count = ChrTenantGetCount();
             for (i = 0; i < count; i++) {
-                actor = func_001D51C8(i);
+                actor = ChrTenantGet(i);
                 if ((actor->flags & 0x1000) && (actor->flags & 1) && (actor->flags & 8)) {
                     if (*(u16 *)&actor->flags & 0x10) {
                         if (!(mask & 2)) {

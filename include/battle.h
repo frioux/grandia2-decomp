@@ -3,26 +3,26 @@
 #define BATTLE_H
 
 #include "common.h"
+#include "slots.h"
 
 /* Calls into the main executable go through its tables (docs/binaries.md);
  * each name is the function the slot points to. */
 /* likely njReleaseTexture: main names are in alphabetical order */
-#define mReleaseTexture (((s32 (**)(void *))0x1008AC)[0])
-#define mSdPlay (((s32 (**)(void *))0x102238)[0])
-#define mSdPlayAt (((s32 (**)(void *))0x10223C)[0])
-#define mSdStop (((s32 (**)(s32))0x102240)[0])
-#define mSdSetVolume (((s32 (**)(void *))0x10221C)[0])
-#define mSdGetStatus (((s32 (**)(s32, void *))0x10222C)[0])
-#define mSdPlayStream (((s32 (**)(void *))0x102220)[0])
-#define mSdLoadBank (((s32 (**)(void *))0x102248)[0])
-#define mSdFlush (((s32 (**)(void))0x102250)[0])
-#define mSdLoading (((s32 (**)(void))0x10224C)[0])
-#define mDebugPrint (((s32 (**)(s32, const char *, ...))0x100810)[0])
-#define mSystemSync (((s32 (**)(void))0x100AB0)[0])
-#define mMemCopy4 (((s32 (**)(void *, void *, s32))0x1007B8)[0])
-#define mMemCopy32 (((s32 (**)(void *, void *, s32))0x1007B4)[0])
-#define mAlloc (((void *(**)(s32))0x1017A8)[0])
-#define mAllocFree (((s32 (**)(void *))0x101798)[0])
+#define mReleaseTexture (((s32 (**)(void *))njReleaseTextureSlot)[0])
+#define mSdPlay (((s32 (**)(void *))sdPlaySlot)[0])
+#define mSdPlayAt (((s32 (**)(void *))sdPlayAt_3Slot)[0])
+#define mSdStop (((s32 (**)(s32))sdStopSlot)[0])
+#define mSdGetStatus (((s32 (**)(s32, void *))sdGetStatusSlot)[0])
+#define mSdPlayStream (((s32 (**)(void *))sdPrepare_3Slot)[0])
+#define mSdLoadBank (((s32 (**)(void *))sdLoadBankSlot)[0])
+#define mSdFlush (((s32 (**)(void))sdFlushSlot)[0])
+#define mSdLoading (((s32 (**)(void))sdLoading_2Slot)[0])
+#define mDebugPrint (((s32 (**)(s32, const char *, ...))njPrintSlot)[0])
+#define mSystemSync (((s32 (**)(void))njWaitVSyncSlot)[0])
+#define mMemCopy4 (((s32 (**)(void *, void *, s32))njMemCopy4Slot)[0])
+#define mMemCopy32 (((s32 (**)(void *, void *, s32))njMemCopy32Slot)[0])
+#define mAlloc (((void *(**)(s32))memAllocSlot)[0])
+#define mAllocFree (((s32 (**)(void *))memFreeSlot)[0])
 
 /* Requests of the main executable's sound driver (docs/voice-hooks.md). */
 typedef struct {
@@ -85,8 +85,8 @@ typedef struct {
     u8 padCC[0x254 - 0xCC];
 } BattleUnit;
 
-extern BattleUnit D_00161B18[];
-extern u32 D_00164EC8; /* bit i: unit i is in the fight (likely) */
+extern BattleUnit btlUnits[];
+extern u32 btlUnitMask; /* bit i: unit i is in the fight (likely) */
 
 typedef struct {
     f32 x, y, z;
@@ -95,7 +95,7 @@ typedef struct {
 typedef struct BattleCamera BattleCamera;
 typedef struct CameraShot CameraShot;
 
-/* The camera move in progress (D_16D768): from one view to another over
+/* The camera move in progress (btlCamera): from one view to another over
  * `duration` frames; the shot function sets the view to end at. Angles are
  * 0x10000 to the turn. */
 struct BattleCamera {
@@ -125,7 +125,7 @@ struct BattleCamera {
     f32 smooth_distance; /* +0x80 */
 };
 
-/* The camera director (D_001656E8): which shot runs, and the view as it is. */
+/* The camera director (btlCameraShot): which shot runs, and the view as it is. */
 struct CameraShot {
     s32 kind;           /* +0x0 */
     s32 timer;          /* +0x4 */
@@ -144,6 +144,17 @@ struct CameraShot {
     s32 view_unit;      /* +0x48 */
 };
 
-extern CameraShot D_001656E8;
-extern BattleCamera D_16D768;
+extern CameraShot btlCameraShot;
+extern BattleCamera btlCamera;
+/* One of the sixteen spark effects (btlSparks). */
+typedef struct {
+    void *data;             /* its pieces */
+    s32 type;
+    f32 x, y, z;            /* +0x8 */
+    u8 pad14[8];
+    void (*update)(s32);    /* +0x1C */
+} SparkSlot;
+
+extern SparkSlot btlSparks[];
+
 #endif

@@ -1,11 +1,11 @@
 #include "common.h"
 
-extern void func_00268A78(u8 *, s32);
-extern s32 func_0025A3E0(s32, u8 *);
+extern void thMtxFromQuat(u8 *, s32);
+extern s32 njMultiMatrix(s32, u8 *);
 
-void func_0025B2F8(s32 a) {
+void njQuaternion(s32 a) {
     u8 buffer[64];
 
-    func_00268A78(buffer, a);
-    func_0025A3E0(0, buffer);
+    thMtxFromQuat(buffer, a);
+    njMultiMatrix(0, buffer);
 }

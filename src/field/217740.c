@@ -1,8 +1,9 @@
 #include "common.h"
+#include "slots.h"
 
 extern u8 D_0023AF10;
 extern s32 (*D_0023AF28[2])(f32 *, f32);
-extern void func_002178F0();
+extern void ModelDrawNode();
 
 typedef struct {
     u8 pad0[8];
@@ -11,9 +12,9 @@ typedef struct {
     f32 unk18;
 } S217490;
 
-void func_00217740(S217490 *arg0) {
+void ModelDrawNodeChecked(S217490 *arg0) {
     if (D_0023AF28[D_0023AF10 & 1](arg0->unkC, arg0->unk18) != 0) {
-        func_002178F0(arg0->unk8);
+        ModelDrawNode(arg0->unk8);
     }
 }
 
@@ -26,11 +27,11 @@ typedef struct {
 
 extern s8 D_0023AF1A;
 extern u8 D_249418[];
-extern void func_00214658();
-extern void func_00214698();
-extern void func_002146B8();
+extern void MtxTranslateVec();
+extern void MtxRotateVec();
+extern void MtxScaleV();
 
-void func_002177A0(S2177A0 *obj, s32 mask, s32 *args) {
+void ModelNodeApplyTransform(S2177A0 *obj, s32 mask, s32 *args) {
     s32 v[4];
     void *p;
     s32 mode = D_0023AF1A;
@@ -38,34 +39,34 @@ void func_002177A0(S2177A0 *obj, s32 mask, s32 *args) {
     if (mask & 1) {
         p = obj->unkC;
         if (*args++ != 0) {
-            (*(void (**)(s32 *, s32))0x1006B0)(v, mode);
+            njGetCnkMotionPosition(v, mode);
             p = v;
         }
-        func_00214658(p);
+        MtxTranslateVec(p);
     }
     if (mask & 2) {
         p = obj->unk18;
         if (*args++ != 0) {
-            (*(void (**)(s32 *, s32))0x1006A8)(v, mode);
+            njGetCnkMotionRotate(v, mode);
             p = v;
         }
-        func_00214698(p);
+        MtxRotateVec(p);
     }
     if (mask & 0x2000) {
         if (*args++ != 0) {
-            (*(void (**)(u8 *, s32))0x1006A4)(D_249418, 0);
-            (*(void (**)(u8 *))0x100888)(D_249418);
+            njGetCnkMotionQuaternion(D_249418, 0);
+            njQuaternion(D_249418);
         } else {
-            func_00214698(obj->unk18);
+            MtxRotateVec(obj->unk18);
         }
     }
     if (mask & 4) {
         p = obj->unk24;
         if (*args != 0) {
-            (*(void (**)(s32 *, s32))0x1006AC)(v, mode);
+            njGetCnkMotionScale(v, mode);
             p = v;
         }
-        func_002146B8(p);
+        MtxScaleV(p);
     }
 }
 
@@ -104,35 +105,35 @@ extern void func_002148B0(f32 *);
 extern void func_0021A5E8(S2178F0Model *);
 extern void func_0021AE98(void *, f32, f32);
 
-void func_002178F0(s32 arg) {
+void ModelDrawNode(s32 arg) {
     S2178F0 *node = (S2178F0 *) arg;
     u32 mask;
     S2178F0Model *model;
     s32 saved;
     do {
         if (node->flags & 0x1000) {
-            func_00217740((S217490 *) node);
+            ModelDrawNodeChecked((S217490 *) node);
             return;
         }
         func_002148B0(&node->unkC[1]);
-        (*((void (**)(void)) 0x10087C))();
+        (*((void (**)(void)) njPushMatrixExSlot))();
         mask = node->mask;
         D_0023AF50 = node;
         D_0023AF1C = node->mode;
         if (mask & 0x40) {
             if (!(mask & 1)) {
-                func_00214658(node->unkC);
+                MtxTranslateVec(node->unkC);
             }
             if (!(mask & 2)) {
-                func_00214698(node->unk18);
+                MtxRotateVec(node->unk18);
             }
             if (!(mask & 4)) {
-                func_002146B8(node->unk24);
+                MtxScaleV(node->unk24);
             }
             model = node->model;
         } else {
-            func_002177A0((S2177A0 *) node, D_0023AF58, D_0023AF54);
-            (*((void (**)(void)) 0x100974))();
+            ModelNodeApplyTransform((S2177A0 *) node, D_0023AF58, D_0023AF54);
+            njCnkNextMotionNode();
             D_0023AF54 += D_0023AF4C * 2;
             do {
             } while (0);
@@ -141,13 +142,13 @@ void func_002178F0(s32 arg) {
         saved = 0;
         do {
             if ((D_0023AFE0 != 0) && (!(mask & 0x80))) {
-                if ((*((s32 (**)(void *, s32, s32)) 0x10049C))(&node->mask, D_0023AF68, 0) != 0) {
+                if (func_00257398(&node->mask, D_0023AF68, 0) != 0) {
                     saved = model->handle;
                     model->handle = D_0023AF68;
                 }
             }
         }
-        while (0);
+        while (0); /* matching quirk */
         D_0023AF60 = node->unk3C;
         D_0023AF64 = node->unk40;
         if (((u16) D_0023AF1C) & 0x80) {
@@ -160,24 +161,24 @@ void func_002178F0(s32 arg) {
                 do {
                     if (((model->range == 0.0f) || (D_0023AF12 == 0)) || (D_0023AF28[D_0023AF10 & 1](model->position, model->range) != 0)) {
                         if (D_0023AF1C == 0x2A) {
-                            (*((void (**)(s32)) 0x100594))(0x40200000);
+                            njControl3D(0x40200000);
                             func_0021A5E8(model);
-                            (*((void (**)(s32)) 0x100594))(0x40200000);
+                            njControl3D(0x40200000);
                         } else {
                             func_0021A5E8(model);
                         }
                     }
                 }
-                while (0);
+                while (0); /* matching quirk */
             }
         }
         if (saved != 0) {
             model->handle = saved;
         }
         if ((!(mask & 0x10)) && (node->child != 0)) {
-            func_002178F0((s32) node->child);
+            ModelDrawNode((s32) node->child);
         }
-        (*((void (**)(void)) 0x10080C))();
+        njPopMatrixEx();
         node = node->next;
     }
     while (node != 0);

@@ -1,6 +1,6 @@
 #include "common.h"
 
-void func_00234790(void) {
+void TexEntriesPin(void) {
     s32 temp_v0;
     s32 var_a0;
     void *var_v1;
@@ -19,7 +19,7 @@ void func_00234790(void) {
     }
 }
 
-void func_002347F0(void) {
+void TexEntriesUnpin(void) {
     s32 temp_v0;
     s32 var_a0;
     void *var_v1;

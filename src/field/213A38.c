@@ -1,4 +1,5 @@
 #include "common.h"
+#include "slots.h"
 
 typedef struct {
     s32 unk0;
@@ -15,5 +16,5 @@ void func_00213A38(S249298 *src, f32 scale) {
     D_00249298 = *src;
     D_00239E14 = scale;
     D_00249298.unk4 *= scale;
-    (*(void (**)(S249298 *))0x100A04)(&D_00249298);
+    (*(void (**)(S249298 *))njSetScreenSlot)(&D_00249298);
 }

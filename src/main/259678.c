@@ -1,32 +1,32 @@
 #include "common.h"
 
-extern s32 D_002E6E34;
+extern s32 thTexAutoGbix;
 
-void func_00259678(s32 value) {
-    D_002E6E34 = value;
+void thSetTexAutoGbix(s32 value) {
+    thTexAutoGbix = value;
 }
 
-void func_00259688(void) {
+void njInitVertexBuffer(void) {
 }
 
-f32 func_00259690(void *arg0, void *arg1) {
+f32 njInnerProduct(void *arg0, void *arg1) {
     return (*(f32 *)((u8 *)(arg0) + 0) * *(f32 *)((u8 *)(arg1) + 0)) + (*(f32 *)((u8 *)(arg0) + 4) * *(f32 *)((u8 *)(arg1) + 4)) + (*(f32 *)((u8 *)(arg0) + 8) * *(f32 *)((u8 *)(arg1) + 8));
 }
 
 #pragma cc 991111-01
-f32 func_00257E80(f32 *);
-void func_002694B8(f32 *, f32 *);
-extern f32 *D_002E6BA0;
+f32 njDetMatrix(f32 *);
+void thMtxCopy(f32 *, f32 *);
+extern f32 *njCurrentMatrix;
 extern f32 D_003FC668;
 
-s32 func_002596C0(f32 *o) {
+s32 njInvertMatrix(f32 *o) {
     f32 m[16];
     f32 det;
     f32 inv;
     if (o == ((void *) 0)) {
-        o = D_002E6BA0;
+        o = njCurrentMatrix;
     }
-    det = func_00257E80(o);
+    det = njDetMatrix(o);
     if (det == 0.0f) {
         o[15] = (o[14] = (o[13] = (o[12] = (o[11] = (o[10] = (o[9] = (o[8] = (o[7] = (o[6] = (o[5] = (o[4] = (o[3] = (o[2] = (o[1] = (o[0] = D_003FC668)))))))))))))));
         return 0;
@@ -35,7 +35,7 @@ s32 func_002596C0(f32 *o) {
     }
     while (0);
     inv = 1.0f / det;
-    func_002694B8(m, o);
+    thMtxCopy(m, o);
     o[0] = (((((((m[5] * m[10]) * m[15]) + ((m[6] * m[11]) * m[13])) + ((m[7] * m[9]) * m[14])) - ((m[7] * m[10]) * m[13])) - ((m[6] * m[9]) * m[15])) - ((m[5] * m[11]) * m[14])) * inv;
     o[4] = (-(((((((m[4] * m[10]) * m[15]) + ((m[6] * m[11]) * m[12])) + ((m[7] * m[8]) * m[14])) - ((m[7] * m[10]) * m[12])) - ((m[6] * m[8]) * m[15])) - ((m[4] * m[11]) * m[14]))) * inv;
     o[8] = (((((((m[4] * m[9]) * m[15]) + ((m[5] * m[11]) * m[12])) + ((m[7] * m[8]) * m[13])) - ((m[7] * m[9]) * m[12])) - ((m[5] * m[8]) * m[15])) - ((m[4] * m[11]) * m[13])) * inv;

@@ -1,10 +1,10 @@
 #include "common.h"
 
-extern void func_001BD460(s32 *);
+extern void MenuMemberPanelsMove(s32 *);
 extern s32 D_00237970;
 extern s32 D_00237978;
 
-void func_001BD380(void) {
+void MenuMemberPanelsInit(void) {
     s32 *var_a0;
     s32 var_v0;
     char new_var;
@@ -19,5 +19,5 @@ void func_001BD380(void) {
         var_a0 += 8;
     }
     while (var_v0 >= 0);
-    func_001BD460(var_a0);
+    MenuMemberPanelsMove(var_a0);
 }

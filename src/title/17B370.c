@@ -1,5 +1,6 @@
 #include "common.h"
-extern void func_0017BEB8(void);
+#include "slots.h"
+extern void CardFreeTextures(void);
 extern void func_001827B8(void);
 typedef struct {
     s32 unk0;
@@ -11,7 +12,7 @@ typedef struct {
 extern u8 D_00187CC0[];
 
 void func_0017B370(void) {
-    func_0017BEB8();
+    CardFreeTextures();
     func_001827B8();
 }
 
@@ -20,10 +21,10 @@ s32 func_0017B390(s32 a) {
     Status17FC98 *p;
     s32 result;
 
-    (*(s32 (**)(u8 *, s32))0x100684)(D_00187CC0, 0x80);
-    p = (*(Status17FC98 *(**)(void))0x1006F0)();
+    (*(s32 (**)(u8 *, s32))func_002590A8Slot)(D_00187CC0, 0x80);
+    p = func_00259440();
     do {
-        result = (*(s32 (**)(s32))0x10077C)(a);
+        result = njLoadTexture(a);
         if (p->unk8 != 0) {
             return -1;
         }

@@ -2,10 +2,10 @@
 
 void *memset(void *, int, u32);
 void *memcpy(void *, const void *, u32);
-s32 func_00270088(s32, s32, u8 *, u8 *);
+s32 pvrUnswizzle4Page(s32, s32, u8 *, u8 *);
 
 /* reorder the blocks of a texture, a 128x128 page at a time */
-s32 func_00270580(s32 width, s32 height, u8 *dst, u8 *src) {
+s32 pvrUnswizzle4(s32 width, s32 height, u8 *dst, u8 *src) {
     u8 page[0x2000];
     u8 work[0x2000];
     s32 ny;
@@ -46,7 +46,7 @@ s32 func_00270580(s32 width, s32 height, u8 *dst, u8 *src) {
                 q += 0x100;
                 p += pitchIn * nx;
             }
-            func_00270088(0x80, 0x80, page, work);
+            pvrUnswizzle4Page(0x80, 0x80, page, work);
             p = (dst + ((pitchOut * y) * (nx << 7))) + (pitchOut * x);
             q = page;
             for (i = 0; i < lines; i++) {

@@ -3,7 +3,7 @@
 extern s32 D_002397B4;
 extern s32 D_00239788;
 
-s32 func_00207778(void) {
+s32 FieldErrorGet(void) {
     return D_002397B4;
 }
 

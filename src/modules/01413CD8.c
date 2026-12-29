@@ -1,13 +1,9 @@
 #include "common.h"
+#include "btl_slots.h"
 
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
-extern u8 D_00100588[];
-extern u8 D_00100594[];
-extern u8 D_00100618[];
-extern u8 D_00100980[];
-extern u8 D_00100AA4[];
-extern u8 D_00108314[];
+extern u8 btlCameraShotPtr[];
 
 void func_01413CD8(s32 a0, s32 a1) {
     s32 pad8;
@@ -46,8 +42,8 @@ void func_01413CD8(s32 a0, s32 a1) {
     s32 v78;
     s32 v7C;
     f32 v80;
-    (*(s32 (**)(s32, s32))D_00100588)(0, 8);
-    (*(s32 (**)(s32, s32))D_00100588)(1, 6);
+    njColorBlendingMode(0, 8);
+    njColorBlendingMode(1, 6);
     v60 = 0;
     v64 = 0.078431375f;
     v68 = 0.078431375f;
@@ -70,19 +66,19 @@ void func_01413CD8(s32 a0, s32 a1) {
         while (((u32)v78 < v7C)) {
             if (0.0f < M(f32, v78, 0x8)) {
                 v60 = M(f32, v78, 0x8);
-                (*(s32 (**)(s32))D_00100980)(((u8 *)&v60));
-                (*(s32 (**)(s32))D_00100594)(32);
-                v50 = (M(f32, v78, 0x1c) - M(f32, *(s32 *)D_00108314, 0x20));
-                v54 = (M(f32, v78, 0x20) - M(f32, *(s32 *)D_00108314, 0x24));
-                v58 = (M(f32, v78, 0x24) - M(f32, *(s32 *)D_00108314, 0x28));
-                (*(s32 (**)(s32))D_00100AA4)(((u8 *)&v50));
+                njSetConstantMaterial(((u8 *)&v60));
+                njControl3D(32);
+                v50 = (M(f32, v78, 0x1c) - M(f32, *(s32 *)btlCameraShotPtr, 0x20));
+                v54 = (M(f32, v78, 0x20) - M(f32, *(s32 *)btlCameraShotPtr, 0x24));
+                v58 = (M(f32, v78, 0x24) - M(f32, *(s32 *)btlCameraShotPtr, 0x28));
+                njUnitVector(((u8 *)&v50));
                 v80 = (M(f32, v78, 0xc) * 128.0f);
                 v40 = ((s32)((1.0f - M(f32, v78, 0x8)) * 24.0f));
                 v10 = (M(f32, v78, 0x1c) - (v50 * v80));
                 v14 = (M(f32, v78, 0x20) - (v54 * v80));
                 v18 = (M(f32, v78, 0x24) - (v58 * v80));
                 v1C = v20 = M(f32, v78, 0xc);
-                (*(s32 (**)(s32, s32, s32))D_00100618)(((u8 *)&v10), 0, M(s32, v78, 0x18));
+                njDrawSprite3D(((u8 *)&v10), 0, M(s32, v78, 0x18));
             }
             v78 = (v78 + 40);
         }

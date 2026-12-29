@@ -1,11 +1,12 @@
 #include "common.h"
+#include "slots.h"
 
-extern void func_001F8288();
-extern s32 func_001FA328();
+extern void FieldSoftReset();
+extern s32 FieldSoftResetRequested();
 
 void func_00207C98(s32 arg0, s32 arg1, s32 arg2) {
-    if (func_001FA328() == 1) {
-        func_001F8288();
+    if (FieldSoftResetRequested() == 1) {
+        FieldSoftReset();
     }
-    (*(s32 (**)(s32, s32, s32))0x10039C)(arg0, arg1, arg2);
+    (*(s32 (**)(s32, s32, s32))gdFsReqRd32Slot)(arg0, arg1, arg2);
 }

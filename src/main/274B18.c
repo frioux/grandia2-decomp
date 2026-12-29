@@ -9,20 +9,20 @@ extern s32 sceCdMmode(s32);
 extern s32 sceSifRebootIop(const char *);
 extern s32 sceSifSyncIop(void);
 extern void func_002A8E80(void);
-extern void func_002A9248(void);
-extern void func_002A83D8(void);
+extern void sceSifLoadFileReset(void);
+extern void sceFsReset(void);
 extern void iopLoadModule(const char *path);
 extern void iopDelay(void);
 extern s32 iopBindDriver(void);
 extern void SifSetDChain(void);
-extern u8 D_00DBD180[];
-extern u8 D_003EAB00[0x8000];
-extern u8 *D_004017B4;
-extern u32 *D_0040179C;
-extern s32 D_004017A0;
-extern s32 D_004017A4;
-extern s32 D_004017A8;
-extern s32 D_004017AC;
+extern u8 sndIopCmdBuf[];
+extern u8 sndPcmBuf[0x8000];
+extern u8 *sndIopCmdBufPtr;
+extern u32 *sndIopHeader;
+extern s32 sndIopStatus;
+extern s32 sndIopStatusAddr;
+extern s32 sndIopCmdAddr;
+extern s32 sndIopHeaderWord14;
 
 /* Restart the I/O processor with the sound driver's modules and fetch its addresses. */
 void sdInit(void) {
@@ -38,10 +38,10 @@ void sdInit(void) {
     }
     sceSifInitRpc(0);
     func_002A8E80();
-    func_002A9248();
+    sceSifLoadFileReset();
     sceCdInit(0);
     sceCdMmode(2);
-    func_002A83D8();
+    sceFsReset();
     iopLoadModule(STR_003FE818);
     iopLoadModule(STR_003FE838);
     iopLoadModule(STR_003FE858);
@@ -55,11 +55,11 @@ void sdInit(void) {
     iopBindDriver();
     for (i = 0x1F3; i >= 0; i--) {
     }
-    D_004017B4 = D_00DBD180;
+    sndIopCmdBufPtr = sndIopCmdBuf;
     for (i = 0; i < 0x8000; i++) {
-        D_003EAB00[i] = 0;
+        sndPcmBuf[i] = 0;
     }
-    D_0040179C = (u32 *) 0x20107000;
+    sndIopHeader = (u32 *) 0x20107000;
     do {
         for (i = 0x1F3; i >= 0; i--) {
         }
@@ -67,12 +67,12 @@ void sdInit(void) {
     for (i = 0x1F3; i >= 0; i--) {
     }
     {
-        s32 *answer = (s32 *) D_0040179C;
+        s32 *answer = (s32 *) sndIopHeader;
 
-        D_004017A4 = answer[1];
-        D_004017A8 = answer[3];
-        D_004017AC = answer[5];
+        sndIopStatusAddr = answer[1];
+        sndIopCmdAddr = answer[3];
+        sndIopHeaderWord14 = answer[5];
     }
-    D_004017A0 = 0x20107100;
+    sndIopStatus = 0x20107100;
     SifSetDChain();
 }

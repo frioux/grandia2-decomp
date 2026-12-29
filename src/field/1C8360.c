@@ -1,0 +1,89 @@
+#include "common.h"
+#include "slots.h"
+
+/* use an item on a member; one with a chance of lasting may not be used up */
+
+typedef struct {
+    u8 id;
+    u8 kind;
+    u16 unk2;
+    u16 unk4;
+    u8 unk6;
+    u8 unk7;
+    u16 unk8;
+} Use1C8360;
+
+typedef struct {
+    u8 id;
+    s8 kind;
+    u16 unk2;
+    u8 pad4[0x12];
+    s8 unk16;
+    u8 pad17[5];
+    s8 rate;
+    u8 unk1D;
+} Effect1C8360;
+
+typedef struct {
+    u8 pad0[0x48];
+    u32 effect;
+    u8 pad4C[4];
+} Item1C8360;
+
+typedef struct {
+    u8 pad0[0x67];
+    u8 status;
+    u8 pad68[4];
+} Member1C8360;
+
+typedef struct {
+    u8 pad0[0x24];
+    s8 count[0x654];
+} Pack1C8360;
+
+extern Pack1C8360 *gSaveData;
+extern Item1C8360 *mapModelTable;
+extern Member1C8360 *gMembers;
+extern s32 ItemEffectCanApply(Use1C8360 *use, s32 member);
+extern void ItemEffectApply(Use1C8360 *use, s32 member);
+
+s32 ItemUse(s16 id, s32 member) {
+    Use1C8360 use;
+    Pack1C8360 *pack = gSaveData;
+    Item1C8360 *item = &mapModelTable[id];
+    Member1C8360 *m = gMembers;
+    Effect1C8360 *effect;
+    s32 rate;
+    m += member;
+    if ((pack->count[id] != 0) && (item->effect != 0xFFFFFFFF)) {
+        effect = (Effect1C8360 *) (((u8 *) mapModelTable) + item->effect);
+        if ((effect->kind == 1) && (m->status & 0x80)) {
+            if (!(effect->unk16 & 0x80)) {
+                return -1;
+            }
+        }
+        use.id = effect->id;
+        use.kind = effect->kind;
+        use.unk2 = effect->unk2;
+        use.unk4 = 0;
+        use.unk6 = effect->unk16;
+        use.unk7 = effect->unk1D;
+        use.unk8 = 0;
+        if (ItemEffectCanApply(&use, member) != 0) {
+            goto done;
+        }
+    }
+    return -1;
+done:
+    ItemEffectApply(&use, member);
+    rate = effect->rate;
+    if (rate == 0) {
+        return 1;
+    }
+    if (rate != 100) {
+        if (rate > syRand() * 0.000030517578f * 100.0f) {
+            return 1;
+        }
+    }
+    return --pack->count[id];
+}

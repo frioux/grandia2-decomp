@@ -1,33 +1,26 @@
 #include "common.h"
+#include "field_movecmd.h"
 
-void func_001F69B0(u8 *p) {
-    *(s32 *)(p + -0x4) = 0;
+/* The command's slot is the word before it. */
+void FldMoveCmdFree(FldMoveCmd *cmd) {
+    *(s32 *)((u8 *)cmd - 4) = 0;
 }
 
-typedef struct Character {
-    s16 id;
-    s8 group;
-    s8 member;
-    s8 state;
-    u8 pad5[0x1F];
-    struct Character *next;
-} Character;
+extern FldMoveCmd *fldMoveCmdGlobalList;
 
-extern Character *D_002471C8;
+/* Cancels the global commands with an id. */
+s32 FldMoveCmdGlobalCancel(s16 id) {
+    FldMoveCmd *cmd = fldMoveCmdGlobalList;
 
-/* sets the state of the characters with an id to 2 */
-s32 func_001F69B8(s16 id) {
-    Character *character = D_002471C8;
-
-    if (character == NULL) {
+    if (cmd == NULL) {
         return 0;
     }
-    if (character->id == id) {
-        character->state = 2;
+    if (cmd->id == id) {
+        cmd->state = 2;
     }
-    for (; character->next != NULL; character = character->next) {
-        if (character->next->id == id) {
-            character->next->state = 2;
+    for (; cmd->next != NULL; cmd = cmd->next) {
+        if (cmd->next->id == id) {
+            cmd->next->state = 2;
             return 1;
         }
     }

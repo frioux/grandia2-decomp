@@ -1,12 +1,5 @@
 #include "common.h"
-
-typedef struct OccEntry {
-    s16 timer;
-    s16 state;
-    u8 pad4[0x12];
-    u16 flags;
-    u8 pad18[8];
-} OccEntry;
+#include "field_occ.h"
 
 typedef struct OccWarp {
     s16 map;
@@ -26,22 +19,22 @@ typedef struct WarpCam {
     f32 yaw;
 } WarpCam;
 
-extern u8 *D_0023A358;
+extern u8 *gSaveData;
 extern s32 D_00239E10;
 extern f32 D_0023AF0C;
 
-WarpCam *func_001FCDD8(void);
-void *func_001CEE38(s32);
+WarpCam *FldCamConfigGet(void);
+void *PartyMemberGet(s32);
 s32 FieldBattleTransitionTick(void);
 void func_00227DD8(s32);
 void func_00228008(s32);
 void func_00227FE0(void);
 void func_00228030(void);
-void func_00223798(void);
+void FldRainFree(void);
 void FieldMapRequest(s32, s32);
 
-void func_001E7E50(OccEntry *o) {
-    OccWarp *s = (OccWarp *)((u8 *)(o) + 0x20);
+void OccMapJumpForward(OccEntry *o) {
+    OccWarp *s = (OccWarp *)o->params.raw;
     if (--s->wait > 0) {
         switch ((o->flags & 0x100) ? s->battle : 1) {
         case 0:
@@ -63,8 +56,8 @@ void func_001E7E50(OccEntry *o) {
         }
         s->frame++;
     } else {
-        WarpCam *cam = func_001FCDD8();
-        func_001CEE38(0);
+        WarpCam *cam = FldCamConfigGet();
+        PartyMemberGet(0);
         D_0023AF0C = (double)D_00239E10 * 360.0 * (1.0 / 65536.0) - cam->yaw;
         if (D_0023AF0C > 180.0f) {
             D_0023AF0C -= 360.0f;
@@ -79,8 +72,8 @@ void func_001E7E50(OccEntry *o) {
         if (s->showPanel) {
             func_00228030();
         }
-        func_00223798();
-        D_0023A358[0x668] = s->point;
+        FldRainFree();
+        gSaveData[0x668] = s->point;
         FieldMapRequest(s->map, s->entry);
     }
 }

@@ -1,5 +1,6 @@
 #include "common.h"
 #include "battle.h"
+#include "slots.h"
 
 extern s32 *D_001703F8;
 
@@ -21,13 +22,13 @@ void MessageInit(void) {
     s32 *image;
     TexList *list;
     gMessage = 0;
-    image = ((s32 *(*)(s32)) *(s32 *)0x1017A8)(0x4000);
+    image = ((s32 *(*)(s32)) *(s32 *)memAllocSlot)(0x4000);
     *image = 0;
-    ((void (*)(void *, s32 *, s32, s32, s32)) *(s32 *)0x100A18)(param, image, 0x8902, 0x100, 0x20);
+    ((void (*)(void *, s32 *, s32, s32, s32)) *(s32 *)njSetTextureInfoSlot)(param, image, 0x8902, 0x100, 0x20);
     list = &D_00170418;
     list->count = 1;
     list->texture = D_00170408;
-    ((void (*)(void *, void *, s32, s32)) *(s32 *)0x100A20)(list->texture, param, 0xFD, 0x40800000);
-    ((void (*)(void *)) *(s32 *)0x10077C)(list);
-    ((void (*)(s32 *)) *(s32 *)0x101798)(image);
+    ((void (*)(void *, void *, s32, s32)) *(s32 *)njSetTextureNameSlot)(list->texture, param, 0xFD, 0x40800000);
+    ((void (*)(void *)) *(s32 *)njLoadTextureSlot)(list);
+    ((void (*)(s32 *)) *(s32 *)memFreeSlot)(image);
 }

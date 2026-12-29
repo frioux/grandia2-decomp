@@ -1,4 +1,5 @@
 #include "common.h"
+#include "slots.h"
 
 typedef struct {
     s32 unk0;
@@ -14,10 +15,10 @@ s32 func_00179638(s32 a) {
     Status17FC98 *p;
     s32 result;
 
-    (*(s32 (**)(u8 *, s32))0x100684)(D_0017FC98, 0x80);
-    p = (*(Status17FC98 *(**)(void))0x1006F0)();
+    (*(s32 (**)(u8 *, s32))func_002590A8Slot)(D_0017FC98, 0x80);
+    p = func_00259440();
     do {
-        result = (*(s32 (**)(s32))0x10077C)(a);
+        result = njLoadTexture(a);
         if (p->unk8 != 0) {
             return -1;
         }
@@ -63,11 +64,11 @@ void func_001796F8(void) {
     func_0017A5D8(D_00182870, 0, 0x20000);
     p = D_00181E98;
     for (i = 0; i < 0x18; i++, e++, p++) {
-        (*(s32 (**)(Sprite181E98 *, u8 *, s32, s32, s32))0x100A18)(p, D_00182870, 0x8902, 0x200, 0x20);
+        (*(s32 (**)(Sprite181E98 *, u8 *, s32, s32, s32))njSetTextureInfoSlot)(p, D_00182870, 0x8902, 0x200, 0x20);
         /* no effect on the values, but it decides the saved registers */
         e++;
         e--;
-        (*(void (**)(Entry182738 *, Sprite181E98 *, s32, s32))0x100A20)(e, p, i + 0x89000000, 0x40800000);
+        (*(void (**)(Entry182738 *, Sprite181E98 *, s32, s32))njSetTextureNameSlot)(e, p, i + 0x89000000, 0x40800000);
     }
     D_0017FC40.entries = D_00182738;
     {

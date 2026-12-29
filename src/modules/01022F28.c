@@ -1,17 +1,9 @@
 #include "common.h"
+#include "btl_slots.h"
 
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
-extern u8 D_0010077C[];
-extern u8 D_00100A18[];
-extern u8 D_00100A20[];
-extern u8 D_00108100[];
-extern u8 D_00108104[];
-extern u8 D_0010810C[];
-extern u8 D_00108110[];
-extern u8 D_00108230[];
-extern u8 D_00108248[];
-extern u8 D_00108384[];
+extern u8 btlReadBufferPtr[];
 
 void func_01022F28(s32 a0) {
     s32 v4;
@@ -26,14 +18,14 @@ void func_01022F28(s32 a0) {
     v8 = M(s32, a0, 0x120);
     switch (M(s32, v4, 0x998)) {
     case 1:
-        (*(s32 (**)(s32, s32, s32))D_00108248)(4, ((((*(s32 *)v8) - 1) * 16) + 11), 0);
+        ArchiveReadAsync(4, ((((*(s32 *)v8) - 1) * 16) + 11), 0);
         M(s32, v4, 0x998)++;
         break;
     case 2:
-        if ((*(s32 (**)(s32, s32, s32))D_00108248)(0, 0, 0)) {
-            vC = (*(s32 (**)(s32, s32))D_0010810C)(*(s32 *)(*(s32 *)D_00108384), 1);
-            *(s32 *)v4 = (*(s32 (**)(s32))D_00108104)(((u8 *)&vC));
-            M(s32, v4, 0x4) = (*(s32 (**)(s32, s32))D_00108110)(*(s32 *)(*(s32 *)D_00108384), 2);
+        if (ArchiveReadAsync(0, 0, 0)) {
+            vC = PackEntry(*(s32 *)(*(s32 *)btlReadBufferPtr), 1);
+            *(s32 *)v4 = func_0010F748(((u8 *)&vC));
+            M(s32, v4, 0x4) = PackEntryCopy(*(s32 *)(*(s32 *)btlReadBufferPtr), 2);
             M(s32, v4, 0x998)++;
         }
         break;
@@ -42,20 +34,20 @@ void func_01022F28(s32 a0) {
         v14 = (v4 + 16);
         v10 = 0;
         while (v10 < 3) {
-            (*(s32 (**)(s32, s32, s32, s32, s32))D_00100A18)(v18, (*(s32 (**)(s32, s32))D_0010810C)(*(s32 *)(*(s32 *)D_00108384), (v10 + 3)), 0, 0, 0);
-            (*(s32 (**)(s32, s32, s32, s32))D_00100A20)(v14, v18, 0, 0x40000000);
+            njSetTextureInfo(v18, PackEntry(*(s32 *)(*(s32 *)btlReadBufferPtr), (v10 + 3)), 0, 0, 0);
+            njSetTextureName(v14, v18, 0, 0x40000000);
             v10 = (v10 + 1);
             v14 = (v14 + 12);
             v18 = (v18 + 44);
         }
         M(s32, v4, 0x8) = (v4 + 16);
         M(s32, v4, 0xc) = 3;
-        (*(s32 (**)(s32))D_0010077C)((v4 + 8));
+        njLoadTexture((v4 + 8));
         M(s32, v4, 0x998)++;
         break;
     case 4:
-        if ((*(s32 (**)(s32, s32))D_00108230)(0x34d, (*(s32 (**)(s32, s32))D_0010810C)(*(s32 *)(*(s32 *)D_00108384), 0))) {
-            (*(s32 (**)(s32))D_00108100)(*(s32 *)(*(s32 *)D_00108384));
+        if (BankLoadAsync(0x34d, PackEntry(*(s32 *)(*(s32 *)btlReadBufferPtr), 0))) {
+            BattleFree(*(s32 *)(*(s32 *)btlReadBufferPtr));
             M(s32, v4, 0x998) = 0;
         }
         break;

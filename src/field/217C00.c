@@ -1,7 +1,14 @@
 #include "common.h"
 
-void func_00217C00(void *arg0, f32 fparg0, f32 fparg1, f32 fparg2) {
-    *((f32 *) (((u8 *) arg0) + 0x10)) = fparg0;
-    *((f32 *) (((u8 *) arg0) + 0x14)) = fparg1;
-    *((f32 *) (((u8 *) arg0) + 0x18)) = fparg2;
+typedef struct {
+    u8 pad0[0x10];
+    f32 unk10;
+    f32 unk14;
+    f32 unk18;
+} S217C00_arg0;
+
+void LightSetDirectionXYZDraw(S217C00_arg0 *arg0, f32 fparg0, f32 fparg1, f32 fparg2) {
+    arg0->unk10 = fparg0;
+    arg0->unk14 = fparg1;
+    arg0->unk18 = fparg2;
 }

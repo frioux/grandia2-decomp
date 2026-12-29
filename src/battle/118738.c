@@ -15,15 +15,15 @@ typedef struct {
     f32 radius;
 } Sphere00118738;
 
-extern Unit00118738 D_00161B18[];
+extern Unit00118738 btlUnits[];
 extern Sphere00118738 *UnitPartPosition(s32, s32);
 
 f32 func_00118738(s32 unit) {
     Sphere00118738 *s;
     f32 top;
 
-    if (D_00161B18[unit].flying != 0) {
-        return D_00161B18[unit].height;
+    if (btlUnits[unit].flying != 0) {
+        return btlUnits[unit].height;
     }
     top = 500.0f;
     s = UnitPartPosition(unit, 0);

@@ -1,9 +1,8 @@
 #include "common.h"
+#include "btl_slots.h"
 
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
-extern u8 D_00100618[];
-extern u8 D_00100980[];
 extern u8 D_01495D70[];
 
 void func_01492700(s32 a0) {
@@ -36,10 +35,10 @@ void func_01492700(s32 a0) {
             v18 = M(f32, v4, 0xc);
             v34 = v38 = v3C = 1.0f;
             v30 = *(f32 *)v4;
-            (*(s32 (**)(s32))D_00100980)(((u8 *)&v30));
-            (*(s32 (**)(s32, s32, s32))D_00100618)(((u8 *)&v10), 0, 51);
+            njSetConstantMaterial(((u8 *)&v30));
+            njDrawSprite3D(((u8 *)&v10), 0, 51);
             v30 = v34 = v38 = v3C = 1.0f;
-            (*(s32 (**)(s32))D_00100980)(((u8 *)&v30));
+            njSetConstantMaterial(((u8 *)&v30));
         }
         v8 = (v8 + 1);
         v4 = (v4 + 32);

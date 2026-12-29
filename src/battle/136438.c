@@ -1,16 +1,16 @@
 #include "common.h"
 #include "battle.h"
 
-extern s32 D_16F950;
-extern s32 D_16FF50;
-extern s32 D_1700A0;
-extern s32 D_1701C0;
-extern s32 D_1702E0;
-extern s32 D_170310;
+extern s32 btlHudDamageNums;
+extern s32 btlHudUnitGauges;
+extern s32 btlHudEnemyComboPopups;
+extern s32 btlHudPartyComboPopups;
+extern s32 btlHudStatusIcons;
+extern s32 btlHudStatChanges;
 extern s32 D_170340;
 extern s32 D_170370;
 
-void func_00136438(void) {
+void BtlHudDmgInit(void) {
     s32 *var_v0;
     s32 *var_v0_2;
     s32 *var_v0_3;
@@ -28,7 +28,7 @@ void func_00136438(void) {
     s32 var_v1_7;
     s32 var_v1_8;
     var_v1 = 0x1F;
-    var_v0 = &D_16F950;
+    var_v0 = &btlHudDamageNums;
     var_v1_3 = 1;
     do {
         *var_v0 = 0;
@@ -36,7 +36,7 @@ void func_00136438(void) {
         var_v0 += 12;
     }
     while (var_v1 >= 0);
-    var_v0_2 = &D_16FF50;
+    var_v0_2 = &btlHudUnitGauges;
     var_v1_2 = 0xB;
     do {
         *var_v0_2 = -var_v1_3;
@@ -45,7 +45,7 @@ void func_00136438(void) {
     }
     while (var_v1_2 >= 0);
     var_v1_3 = 7;
-    var_v0_3 = &D_1700A0;
+    var_v0_3 = &btlHudEnemyComboPopups;
     do {
         *var_v0_3 = 0;
         var_v1_3 -= 1;
@@ -53,7 +53,7 @@ void func_00136438(void) {
     }
     while (var_v1_3 >= 0);
     var_v1_4 = 7;
-    var_v0_4 = &D_1701C0;
+    var_v0_4 = &btlHudPartyComboPopups;
     do {
         *var_v0_4 = 0;
         var_v1_4 -= 1;
@@ -61,7 +61,7 @@ void func_00136438(void) {
     }
     while (var_v1_4 >= 0);
     var_v1_5 = 0xB;
-    var_v0_5 = &D_1702E0;
+    var_v0_5 = &btlHudStatusIcons;
     do {
         *var_v0_5 = 0;
         var_v1_5 -= 1;
@@ -69,7 +69,7 @@ void func_00136438(void) {
     }
     while (var_v1_5 >= 0);
     var_v1_6 = 0xB;
-    var_v0_6 = &D_170310;
+    var_v0_6 = &btlHudStatChanges;
     do {
         *var_v0_6 = 0;
         var_v1_6 -= 1;
@@ -123,7 +123,7 @@ void func_00136590(Bar136590 *bar) {
             continue;
         }
         if (++bar->timer >= 0x81) {
-            Order1700A0 *order = (bar->unit >= 4) ? (Order1700A0 *)&D_1700A0 : (Order1700A0 *)&D_1701C0;
+            Order1700A0 *order = (bar->unit >= 4) ? (Order1700A0 *)&btlHudEnemyComboPopups : (Order1700A0 *)&btlHudPartyComboPopups;
 
             for (j = 0; j < 8; j++, order++) {
                 if (bar->amount < order->order) {

@@ -1,4 +1,6 @@
 #include "common.h"
+#include "field_camera.h"
+#include "slots.h"
 
 extern u8 D_00239DBC[];
 extern u8 D_00239DC8[];
@@ -12,27 +14,27 @@ u8 *func_00212E88(void) {
     return D_00239DC8;
 }
 
-void func_00212E98(void *arg0, void *arg1) {
-    f32 temp_f1;
-    f32 temp_f1_2;
-    s16 temp_a0;
+void CamPadZoom(CamPad *pad, FieldCamera *camera) {
+    f32 dist;
+    f32 dist2;
+    s16 stick;
 
-    if (*(s32 *)((u8 *)(arg0) + 8) & 0x200) {
-        temp_a0 = *(s16 *)((u8 *)(arg0) + 0x1C);
-        if (temp_a0 >= 0x33) {
-            temp_f1 = *(f32 *)((u8 *)(arg1) + 0x50);
-            *(f32 *)((u8 *)(arg1) + 0x50) = (f32) (temp_f1 + (temp_f1 * 0.02f));
+    if (pad->held & CAM_PAD_STICK) {
+        stick = pad->stickX;
+        if (stick >= 0x33) {
+            dist = camera->dist;
+            camera->dist = dist + (dist * 0.02f);
         }
-        if (temp_a0 < -0x32) {
-            temp_f1_2 = *(f32 *)((u8 *)(arg1) + 0x50);
-            *(f32 *)((u8 *)(arg1) + 0x50) = (f32) (temp_f1_2 - (temp_f1_2 * 0.02f));
+        if (stick < -0x32) {
+            dist2 = camera->dist;
+            camera->dist = dist2 - (dist2 * 0.02f);
         }
     }
 }
 
-f32 func_00212F00(s32 arg0) {
+f32 CamFovDistance(s32 arg0) {
     f32 temp_f20;
 
     temp_f20 = D_00239E30 * 0.5f;
-    return temp_f20 * (*(f32 (**)(s32))0x100A60)(0x4000 - (arg0 >> 1));
+    return temp_f20 * njTan(0x4000 - (arg0 >> 1));
 }

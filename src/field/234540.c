@@ -5,7 +5,7 @@ typedef struct  {
     s16 *code;
 } S234540;
 
-void func_00234540(S234540 *arg0, s32 arg1) {
+void ChrModelMarkStrips(S234540 *arg0, s32 arg1) {
     s16 *p;
     s32 found = 0;
     s32 op;

@@ -1,5 +1,6 @@
-/* Parked: score 415. The loop over the units keeps its pointer 8 past the unit. */
+/* Parked: score 350. The loop over the units keeps its pointer 8 past the unit. */
 #include "common.h"
+#pragma cc 991111-01
 /* G: 8 */
 
 typedef struct  {
@@ -48,8 +49,8 @@ typedef struct  {
     f32 gauge;
     u8 padCC[0x254 - 0xCC];
 } BattleUnit;
-extern BattleUnit D_00161B18[];
-extern u32 D_00164EC8;
+extern BattleUnit btlUnits[];
+extern u32 btlUnitMask;
 
 typedef struct  {
     f32 x;
@@ -100,8 +101,8 @@ struct CameraShot {
     s32 view;
     s32 view_unit;
 };
-extern CameraShot D_001656E8;
-extern BattleCamera D_16D768;
+extern CameraShot btlCameraShot;
+extern BattleCamera btlCamera;
 
 typedef struct  {
     s32 id;
@@ -115,7 +116,7 @@ typedef struct  {
     f32 step;
     f32 target;
 } Dim00123488;
-extern Unit00123488 D_00161B18_[] asm("D_00161B18");
+extern Unit00123488 D_00161B18_[] asm("btlUnits");
 extern Dim00123488 D_0016D720;
 extern s32 D_0016189C;
 extern void func_0012B4D0(s32);

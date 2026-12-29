@@ -1,4 +1,5 @@
 #include "common.h"
+#include "slots.h"
 
 typedef struct {
     s32 unk0;
@@ -9,29 +10,29 @@ typedef struct {
     f32 fadeStep;
 } Unk00187B08;
 
-extern Unk00187B08 D_00187B08;
+extern Unk00187B08 titleFade;
 
-void func_00179CA0(s32 a, f32 b) {
-    D_00187B08.unkC = a;
-    D_00187B08.unk4 = b;
+void FadeSet(s32 a, f32 b) {
+    titleFade.unkC = a;
+    titleFade.unk4 = b;
 }
 
-void func_00179CB8(s32 *a, f32 *b) {
-    *a = D_00187B08.unkC;
-    *b = D_00187B08.unk4;
+void FadeGet(s32 *a, f32 *b) {
+    *a = titleFade.unkC;
+    *b = titleFade.unk4;
 }
 
-void func_00179CD8(s32 mode) {
+void FadeBegin(s32 mode) {
     switch (mode) {
     case 0:
-        D_00187B08.unk0 = 1;
-        D_00187B08.fadeStep = -0.06f;
-        D_00187B08.fade = 0.0f;
+        titleFade.unk0 = 1;
+        titleFade.fadeStep = -0.06f;
+        titleFade.fade = 0.0f;
         break;
     case 1:
-        D_00187B08.unk0 = 1;
-        D_00187B08.fade = 1.0f;
-        D_00187B08.fadeStep = 0.06f;
+        titleFade.unk0 = 1;
+        titleFade.fade = 1.0f;
+        titleFade.fadeStep = 0.06f;
         break;
     }
 }
@@ -52,9 +53,8 @@ typedef struct {
 
 extern u8 *D_0018BA7C;
 
-#define SetState (*(void (**)(s32, s32))0x100588)
 
-void func_00179D40(FadeParam *p) {
+void FadeDraw(FadeParam *p) {
     f32 f;
     s32 a;
     Vertex *v;
@@ -62,14 +62,14 @@ void func_00179D40(FadeParam *p) {
     f32 rhw;
 
     if (p->active != 0) {
-        if (D_00187B08.unk4 != D_00187B08.fade) {
-            D_00187B08.unk4 += D_00187B08.fadeStep;
+        if (titleFade.unk4 != titleFade.fade) {
+            titleFade.unk4 += titleFade.fadeStep;
         }
-        if (D_00187B08.unk4 >= 1.0f) {
-            D_00187B08.unk4 = 1.0f;
+        if (titleFade.unk4 >= 1.0f) {
+            titleFade.unk4 = 1.0f;
         }
-        if (D_00187B08.unk4 <= 0.0f) {
-            D_00187B08.unk4 = 0.0f;
+        if (titleFade.unk4 <= 0.0f) {
+            titleFade.unk4 = 0.0f;
         }
         v = (Vertex *)(D_0018BA7C + 0xE000);
         a = p->alpha * 255.0f;
@@ -96,11 +96,11 @@ void func_00179D40(FadeParam *p) {
             v[3].z = rhw;
             v[3].color = color;
             if (a == 0xFF) {
-                (*(void (**)(Vertex *, s32, s32))0x1005E4)(v, 4, 0);
+                njDrawPolygon(v, 4, 0);
             } else {
-                SetState(0, 8);
-                SetState(1, 6);
-                (*(void (**)(Vertex *, s32, s32))0x1005E4)(v, 4, 1);
+                njColorBlendingMode(0, 8);
+                njColorBlendingMode(1, 6);
+                njDrawPolygon(v, 4, 1);
             }
         }
     }

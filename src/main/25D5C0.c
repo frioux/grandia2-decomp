@@ -4,7 +4,7 @@ extern char D_003FD108[];
 extern void scePrintf(char *);
 extern char D_003FD118[];
 extern char D_003FD128[];
-extern s32 D_002E847C;
+extern s32 njSuperSample;
 extern f32 tanf(f32);
 
 void njStopDisplay(void) {
@@ -19,10 +19,10 @@ void njSubVector(void) {
     scePrintf(D_003FD128);
 }
 
-void func_0025D5F0(s32 value) {
-    D_002E847C = value;
+void njSuperSampleMode(s32 value) {
+    njSuperSample = value;
 }
 
-f32 func_0025D600(s32 x) {
+f32 njTan(s32 x) {
     return tanf(x * 6.283184 / 65536.0);
 }

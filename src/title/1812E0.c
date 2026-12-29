@@ -1,4 +1,5 @@
 #include "common.h"
+#include "slots.h"
 
 typedef struct {
     f32 v[29];
@@ -11,18 +12,18 @@ typedef struct {
     f32 bottom;
 } Mode;
 
-extern Mode D_0018CFA8[];
-extern s32 D_00187C10;
+extern Mode titleScreenScale[];
+extern s32 titleScreenScaleIndex;
 
 void func_001812E0(Prim1812E0 *src) {
     Prim1812E0 prim = *src;
-    prim.v[11] *= D_0018CFA8[D_00187C10].x;
-    prim.v[13] *= D_0018CFA8[D_00187C10].x;
-    prim.v[5] *= D_0018CFA8[D_00187C10].x;
-    prim.v[16] *= D_0018CFA8[D_00187C10].x;
-    prim.v[12] *= D_0018CFA8[D_00187C10].top;
-    prim.v[14] *= D_0018CFA8[D_00187C10].top;
-    prim.v[6] *= D_0018CFA8[D_00187C10].top;
-    prim.v[17] *= D_0018CFA8[D_00187C10].top;
-    (*(void (**)(Prim1812E0 *))0x100608)(&prim);
+    prim.v[11] *= titleScreenScale[titleScreenScaleIndex].x;
+    prim.v[13] *= titleScreenScale[titleScreenScaleIndex].x;
+    prim.v[5] *= titleScreenScale[titleScreenScaleIndex].x;
+    prim.v[16] *= titleScreenScale[titleScreenScaleIndex].x;
+    prim.v[12] *= titleScreenScale[titleScreenScaleIndex].top;
+    prim.v[14] *= titleScreenScale[titleScreenScaleIndex].top;
+    prim.v[6] *= titleScreenScale[titleScreenScaleIndex].top;
+    prim.v[17] *= titleScreenScale[titleScreenScaleIndex].top;
+    (*(void (**)(Prim1812E0 *))njDrawScrollSlot)(&prim);
 }
