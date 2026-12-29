@@ -1,5 +1,6 @@
+/* score 20. The tag is read from the chunk at each test (no variable). Open: the
+ * index byte is in a1 on the disc, a0 here. */
 #pragma nosched
-/* score 380. The entry is filled in another order. */
 #include "common.h"
 
 #define TAG(a, b, c, d) ((a) | (b) << 8 | (c) << 16 | (d) << 24)
@@ -75,15 +76,15 @@ void func_00200348(s32 id, u8 *data, s32 size, s32 shared) {
             if (c->tag == TAG('N', 'M', 'D', 'M')) {
                 e = 0;
                 if (table != 0) {
-{ Entry *es; s32 which2; u8 *m;
-e = table->entries;
-e += n;
-which2 = index[n];
-e->extra = 0;
-n++;
-e->index = which2;
-e->model = (u8 *)c + 8;
-}
+                    { Entry *es; s32 which2; u8 *m;
+                        e = table->entries;
+                        e += n;
+                        which2 = index[n];
+                        e->extra = 0;
+                        n++;
+                        e->index = which2;
+                        e->model = (u8 *)c + 8;
+                    }
                 }
                 c = NEXT(c);
             }
@@ -106,7 +107,7 @@ e->model = (u8 *)c + 8;
             }
         }
         c = NEXT(c);
-    next:
+        next:
         if (!((u8 *)c < end)) {
             break;
         }

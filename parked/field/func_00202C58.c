@@ -1,7 +1,9 @@
-/* score 2340. The loop over a slot's links counts the other way. */
+/* score 295. The model is a union (its stores keep their order). The disc counts j up
+ * with a signed compare; a signed j is reversed here, an unsigned one is not. */
 #include "common.h"
 
-typedef struct Model {
+typedef union Model {
+    struct {
     s16 kind;
     s16 id;
     u8 pad4[4];
@@ -10,6 +12,7 @@ typedef struct Model {
     s32 heading;
     u8 pad1C[0x44];
     f32 height;
+    } u;
 } Model;
 
 typedef struct Part {
@@ -28,9 +31,7 @@ typedef struct Set {
 
 typedef struct Place {
     u8 pad0[0x14];
-    f32 x;
-    f32 y;
-    f32 z;
+    f32 pos[3];
 } Place;
 
 typedef struct Slot {
@@ -86,12 +87,10 @@ void ChrObjSetMotionMapLoad(Model *, f32, s32);
 
 /* Sets up an enemy from its description in the map. */
 void func_00202C58(Obj *o, Desc *d) {
-    Set *set;
+    Slot *slots = d->slots;
     Model *m;
-    Part *part;
-    Place *p;
-    s32 shadow;
-    s32 i, j;
+    s32 i;
+    u32 j;
 
     o->kind = 0x15;
     o->id = d->id;
@@ -109,48 +108,53 @@ void func_00202C58(Obj *o, Desc *d) {
     o->set = 0;
     o->unk6 = 0;
     for (i = 0; i < 4; i++) {
-        o->places[i] = ChrTenantAreaGet(d->slots[i].place);
+        o->places[i] = ChrTenantAreaGet(slots[i].place);
     }
     for (i = 0; i < 4; i++) {
         for (j = 0; j < 5; j++) {
-            o->links[i][j] = ChrTenantTrackGet(d->slots[i].link[j]);
+            o->links[i][j] = ChrTenantTrackGet(slots[i].link[j]);
         }
     }
     if (o->flags & 0x10) {
-        set = func_001D52B8();
-        o->set = set;
+        Set *made = func_001D52B8();
+
+        o->set = made;
         func_00202A70(0, o, d);
-        m = set->model;
+        m = made->model;
     } else {
         m = func_00202A00(d->model);
     }
     if (m != 0) {
+        f32 *q;
+        Set *set;
+
+        m->u.heading = o->heading + 0x8000;
         o->model = m;
-        m->heading = o->heading + 0x8000;
-        m->kind = 0;
-        m->id = d->id + 1000;
-        m->heading = o->heading + 0x8000;
+        m->u.kind = 0;
+        m->u.id = d->id + 1000;
+        m->u.heading = o->heading + 0x8000;
         if (o->unkA & 2) {
             ChrObjSetMotionMapLoad(m, 0.0f, 4);
         } else {
             ChrObjSetMotionMapLoad(m, 0.0f, 1);
         }
-        p = o->places[0];
         set = o->set;
-        m->pos[0] = p->x;
-        m->pos[1] = p->y;
-        m->pos[2] = p->z;
+        q = o->places[0]->pos;
+        m->u.pos[0] = q[0];
+        m->u.pos[1] = q[1];
+        m->u.pos[2] = q[2];
         if (set != 0) {
-            part = set->parts;
-            for (i = 2; i >= 0; i--, part++) {
-                if (part->model != 0) {
-                    part->model->pos[0] = m->pos[0];
-                    part->model->pos[1] = m->pos[1];
-                    part->model->pos[2] = m->pos[2];
+            for (i = 0; i < 3; i++) {
+                Model *part = set->parts[i].model;
+
+                if (part != 0) {
+                    part->u.pos[0] = m->u.pos[0];
+                    part->u.pos[1] = m->u.pos[1];
+                    part->u.pos[2] = m->u.pos[2];
                 }
             }
             if (set->shadow != 0) {
-                ChrTrailFill(set->shadow, m->pos, o->time);
+                ChrTrailFill(set->shadow, m->u.pos, o->time);
             }
         }
     }
@@ -159,17 +163,19 @@ void func_00202C58(Obj *o, Desc *d) {
     o->unk46 = 0;
     o->unk48 = 0;
     if (o->flags & 0x10) {
-        o->reach = m->height * 0.5f;
-        if (100.0f < o->reach) {
+        f32 reach = m->u.height * 0.5f;
+
+        o->reach = reach;
+        if (100.0f < reach) {
             o->reach = 100.0f;
         }
-        if (o->reach < 40.0f) {
+        if (reach < 40.0f) {
             o->reach = 40.0f;
         }
     } else {
         o->reach = 40.0f;
     }
-    o->move[3] = 0.0f;
     o->move[1] = 0.0f;
     o->move[2] = 0.0f;
+    o->move[3] = 0.0f;
 }
