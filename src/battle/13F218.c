@@ -1,4 +1,3 @@
-/* Parked: score 1815. The command target chooser; a few registers and the last state stores differ. */
 #include "common.h"
 #include "slots.h"
 
@@ -28,8 +27,14 @@ typedef struct {
     Sheet sheet;
 } Member;
 
+/* A state word; as a union its stores keep their place among the others. */
+typedef union {
+    s32 value;
+    u8 bytes[4];
+} StateWord;
+
 typedef struct {
-    s32 state;
+    StateWord state;
     s32 time;
     u8 unk8[8];
     Member *actor;
@@ -91,19 +96,19 @@ extern s32 TextWidth(char *, s32);
 extern void func_0013EE38(void);
 extern void func_0014A520(Member *, Sheet *, s32);
 
-#define RELEASE (*(s32 (**)(void *))njReleaseTextureSlot)
+#define RELEASE (*(s32(**)(void *))njReleaseTextureSlot)
 
-#define GIVE_BACK(slot)                                       \
-    {                                                         \
-        if (sheet->slot > 0) {                                \
-            btlOptions.counts[sheet->slot]++;                 \
-            if (btlOptions.counts[sheet->slot] < 0) {         \
-                btlOptions.counts[sheet->slot] = 0;           \
-            } else if (btlOptions.counts[sheet->slot] >= 0x64) { \
-                btlOptions.counts[sheet->slot] = 0x63;        \
-            }                                                 \
-        }                                                     \
-        sheet->slot = item;                                   \
+#define GIVE_BACK(slot)                                                                                                \
+    {                                                                                                                  \
+        if (sheet->slot > 0) {                                                                                         \
+            btlOptions.counts[sheet->slot]++;                                                                          \
+            if (btlOptions.counts[sheet->slot] < 0) {                                                                  \
+                btlOptions.counts[sheet->slot] = 0;                                                                    \
+            } else if (btlOptions.counts[sheet->slot] >= 0x64) {                                                       \
+                btlOptions.counts[sheet->slot] = 0x63;                                                                 \
+            }                                                                                                          \
+        }                                                                                                              \
+        sheet->slot = item;                                                                                            \
     }
 
 s32 func_0013F218(void) {
@@ -116,9 +121,8 @@ s32 func_0013F218(void) {
     s32 count;
     s32 item;
     s32 type;
-    char (*names)[0x14];
 
-    if (menu->state == 0xFF) {
+    if (menu->state.value == 0xFF) {
         RELEASE(menu->texture0);
         RELEASE(menu->texture1);
         RELEASE(menu->texture2);
@@ -134,24 +138,24 @@ s32 func_0013F218(void) {
                 btlOptions.counts[item]--;
                 result = 3;
                 switch ((s8)(gItems[item].kind - 4)) {
-                    case 0:
-                        GIVE_BACK(equip[0]);
-                        break;
-                    case 1:
-                        GIVE_BACK(equip[1]);
-                        break;
-                    case 2:
-                        GIVE_BACK(equip[2]);
-                        break;
-                    case 3:
-                        GIVE_BACK(equip[3]);
-                        break;
-                    case 4:
-                        GIVE_BACK(equip[4]);
-                        break;
-                    case 5:
-                        GIVE_BACK(equip[5]);
-                        break;
+                case 0:
+                    GIVE_BACK(equip[0]);
+                    break;
+                case 1:
+                    GIVE_BACK(equip[1]);
+                    break;
+                case 2:
+                    GIVE_BACK(equip[2]);
+                    break;
+                case 3:
+                    GIVE_BACK(equip[3]);
+                    break;
+                case 4:
+                    GIVE_BACK(equip[4]);
+                    break;
+                case 5:
+                    GIVE_BACK(equip[5]);
+                    break;
                 }
                 func_0014A520(menu->actor, sheet, type);
             } else {
@@ -170,7 +174,7 @@ s32 func_0013F218(void) {
         D_001703C0 = 0;
         return result;
     }
-    if ((u32)(menu->state - 0x10) < 0x10) {
+    if ((u32)(menu->state.value - 0x10) < 0x10) {
         if (menu->delay > 0) {
             menu->delay--;
             return 0;
@@ -196,14 +200,17 @@ s32 func_0013F218(void) {
                     }
                 } while (menu->counts[D_001703C8.page] <= 0);
             }
-            menu->state = 0x30;
-            menu->unk138 = 0.0f;
-            menu->unk164 = 0.0f;
+            menu->state.value = 0x30;
+            menu->unk138 = menu->unk164 = 0.0f;
             njSetTexture(menu->texture0);
             menu->buffer ^= 1;
-            names = D_001703C8.mode == 0 ? D_001692B0 : D_00169260;
-            TextRender(names[D_001703C8.page], menu->buffer, 0x14);
-            menu->width = TextWidth(names[D_001703C8.page], 0xC);
+            if (D_001703C8.mode == 0) {
+                TextRender(D_001692B0[D_001703C8.page], menu->buffer, 0x14);
+                menu->width = TextWidth(D_001692B0[D_001703C8.page], 0xC);
+            } else {
+                TextRender(D_00169260[D_001703C8.page], menu->buffer, 0x14);
+                menu->width = TextWidth(D_00169260[D_001703C8.page], 0xC);
+            }
             return 0;
         }
         if (btlPads.held & 0x10) {
@@ -229,13 +236,13 @@ s32 func_0013F218(void) {
             }
         } else if (btlPads.held & 0x40) {
             if (cursor > 0) {
-                cursor -= 6;
                 top -= 6;
-                if (cursor < 0) {
-                    cursor = 0;
-                }
+                cursor -= 6;
                 if (top < 0) {
                     top = 0;
+                }
+                if (cursor < 0) {
+                    cursor = 0;
                 }
             }
         } else if (btlPads.held & 0x80) {
@@ -263,13 +270,14 @@ s32 func_0013F218(void) {
             if (btlPads.held & 2) {
                 SePlay(3, 0);
                 menu->time = 0;
-            } else if (menu->counts[D_001703C8.page] != 0 && !(menu->flags[D_001703C8.cursor[D_001703C8.page]] & 0x100)) {
-                SePlay(2, 0);
             } else {
-                SePlay(8, 0);
-                return 0;
+                if (menu->counts[D_001703C8.page] == 0 || (menu->flags[D_001703C8.cursor[D_001703C8.page]] & 0x100)) {
+                    SePlay(8, 0);
+                    return 0;
+                }
+                SePlay(2, 0);
             }
-            menu->state = 0x20;
+            menu->state.value = 0x20;
         }
     }
     return 0;
