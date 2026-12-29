@@ -1,4 +1,3 @@
-/* Score 45: the float registers of the products are one round different. */
 #include "common.h"
 #include "field_draw.h"
 #include "slots.h"
@@ -13,8 +12,9 @@ typedef struct {
 
 void DrawQuadTexture(QuadTexture *quad, f32 pri) {
     quad->x1 *= gScreenScale[gScreenScaleIndex].x;
-    quad->x2 = gScreenScale[gScreenScaleIndex].x * quad->x2;
+    quad->x2 *= gScreenScale[gScreenScaleIndex].x;
     quad->y1 *= gScreenScale[gScreenScaleIndex].y;
     quad->y2 *= gScreenScale[gScreenScaleIndex].y;
-    (*(void (**)(QuadTexture *, f32))njSetScreenSlot)(quad, pri);
+    /* pri is not passed on: it is still in its register. */
+    (*(void (**)(QuadTexture *))njSetScreenSlot)(quad);
 }

@@ -1,4 +1,3 @@
-/* Score 40: only the float registers of the loop differ, the 1.0 of v[3] should rank above sx, sy and sz. */
 #include "common.h"
 #include "field_evtarea.h"
 #include "slots.h"
@@ -58,6 +57,8 @@ s32 AreaBoxCornersHit(f32 *at, EvtArea *area) {
     sz = area->shapeData.box[2] * 0.5f - 20.0f;
     for (i = 0; i < 8; i++) {
         q = D_00238B90[i];
+        /* w is set twice, here and below; the compiler drops this one. */
+        v[3] = 1.0f;
         v[0] = *q++;
         v[1] = *q++;
         v[2] = *q++;

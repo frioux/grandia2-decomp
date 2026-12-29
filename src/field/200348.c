@@ -1,5 +1,3 @@
-/* score 20. The tag is read from the chunk at each test (no variable). Open: the
- * index byte is in a1 on the disc, a0 here. */
 #pragma nosched
 #include "common.h"
 
@@ -76,15 +74,17 @@ void MdlFileLoadTables(s32 id, u8 *data, s32 size, s32 shared) {
             if (c->tag == TAG('N', 'M', 'D', 'M')) {
                 e = 0;
                 if (table != 0) {
-                    { Entry *es; s32 which2; u8 *m;
-                        e = table->entries;
-                        e += n;
-                        which2 = index[n];
-                        e->extra = 0;
-                        n++;
-                        e->index = which2;
-                        e->model = (u8 *)c + 8;
-                    }
+                    u8 *entries = (u8 *)table->entries;
+                    s32 offset = n * sizeof(Entry);
+                    u8 *from = index + n;
+                    s32 which;
+
+                    e = (Entry *)(entries + offset);
+                    which = *from;
+                    e->extra = 0;
+                    n++;
+                    e->index = which;
+                    e->model = (u8 *)c + 8;
                 }
                 c = NEXT(c);
             }

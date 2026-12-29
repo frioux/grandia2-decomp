@@ -1,5 +1,4 @@
-/* Score 275: the compass, which points at the chosen one of the map's places. The registers which hold the address of
- * gSaveData in the loop that finds the next place differ. */
+/* The compass, which points at the chosen one of the map's places. */
 #include "common.h"
 #include "field_draw.h"
 
@@ -135,21 +134,22 @@ s32 FieldCompassDraw(void) {
         if ((gMsgState & 0xF000) == 0xE000) {
             MsgClose();
         }
+        i = 0;
         if (gMsgState == 0xEF00) {
-            i = 0;
             do {
-                do {
+                /* matching quirk: two equal arms, merged by the compiler */
+                if (gSaveData != 0) {
+                    gSaveData->place++;
+                } else {
                     gSaveData->place++;
                 }
-                while (0);
                 if (gSaveData->place >= gFieldCompassPlaces.count) {
                     gSaveData->place = 0;
                 }
                 if (!EvtScnrFlagGet((u16) (gSaveData->place + 0x860))) {
                     break;
                 }
-            }
-            while ((++i) < gFieldCompassPlaces.count);
+            } while (++i < gFieldCompassPlaces.count);
         }
         place = gFieldMapCompassPlaces;
         place += gFieldCompassPlaces.index[gSaveData->place];

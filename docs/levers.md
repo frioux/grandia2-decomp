@@ -625,3 +625,20 @@ the first group before anything else.
 | a copy of a base register ahead of one of two equal wait loops, hoisted by the loop pass | the loop counts its turns in a variable nothing reads: `s32 spins = 0; while (btlElapsedVblanks <= 0) { spins++; }`, in an inline function used in both arms. The dead count leaves no code (`BtlMainLoop`, 125 to 0). An empty wait loop has the same instructions otherwise |
 | two constants stored side by side have each other's registers, and swapping the stores does not help | one of them is a variable set at the top of the block, ahead of a call: `s32 step = 1; SePlay(...); ... unit->next_step = step;`. The constant is loaded again after the call, but its place in the allocation order is the variable's (`BtlUnitApplyDamage`) |
 | the same with three float constants in a block, in `$f0` to `$f2` | count the values that live only in that block. For exactly three, local-alloc sorts them with a hand-written exchange that gets some orders wrong; for four or more it calls `qsort`. A pointer variable of the block's own, where ours reuses the function's `p`, is the fourth (`FrameEffectSlideDraw`; "Register N used ... in block B" in the `-da` dump `.lreg` lists them) |
+
+### FIELD's parked near misses
+
+| Sign | Lever |
+| --- | --- |
+| a constant hoisted out of a loop ranks below the loop's other registers, only registers differ | the store of it is written twice in the loop (`v[3] = 1.0f;` before and after filling `v[0]` to `v[2]`): the first is dead and dropped, but its use counted (`AreaBoxCornersHit`, `AreaTriggerBoxTestSphere`) |
+| float products in the wrong registers in a function that ends in a call through a slot | the call does not pass the function's own float parameter on: it is still in its register, and passing it adds an instruction that lengthens the lives (`DrawQuadTexture`) |
+| a loaded byte and the pointer it is stored through swap registers, under `#pragma nosched` | the order of the statements decides whose life is longer: compute the entry's address in parts (base, offset, sum), and store the byte a statement later (`MdlFileLoadTables`) |
+| a loop's registers for the high half of a global's address differ, and a plain `for` has them right but for a test ahead of the loop | the loop is a `do`-`while`, and a statement in it stands in two equal arms (`if (gSaveData != 0) { place++; } else { place++; }`); a counter cleared in the delay slot of the test around the loop is cleared before that test (`FieldCompassDraw`, 275 to 0; the permuter found the arms) |
+| zeros stored to float fields leave in another order than the disc's | store them as integers (`MenuWindowsSetup`, 230 to 60 with a dropped double store) |
+
+`tools/fast/check.py` takes many files at once (thousands a run, about 600 a second without `--diff`):
+write every combination to a file of its own in `build/` and sort the scores when `variants.py`, which
+prints only the best, hides the ones that get one thing right.
+
+`tools/permute.py` loses the body of a `static inline` in some files (`MenuWindowsSetup`): score its best
+with `check.py` before believing it.

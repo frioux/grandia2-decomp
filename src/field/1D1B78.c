@@ -1,4 +1,3 @@
-/* Score 150: only register choices differ. The 1.0 should rank above sx, sy and sz, and `out` stepped above `i` (an exact tie here). */
 #include "common.h"
 #include "field_evtarea.h"
 #include "slots.h"
@@ -58,6 +57,8 @@ s32 AreaTriggerBoxTestSphere(void *arg0, EvtArea *area) {
     sz = area->shapeData.box[2] * 0.5f - 20.0f;
     for (i = 0; i < 8; i++, out += 4) {
         p = D_00238B10[i];
+        /* w is set twice, here and below; the compiler drops this one. */
+        v[3] = 1.0f;
         v[0] = *p++;
         v[1] = *p++;
         v[2] = *p++;
