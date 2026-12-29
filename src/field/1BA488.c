@@ -1,16 +1,7 @@
 #include "common.h"
+#include "field_menu.h"
 #include "field_draw.h"
 #include "slots.h"
-
-typedef struct {
-    s32 value;
-    s32 digits;
-    s32 padding;
-    f32 pri;
-    s32 color;
-    s32 wide;
-    s32 suffix;
-} Number;
 
 typedef struct {
     s8 kind;
@@ -49,12 +40,12 @@ extern u16 gMenuPage;
 extern s32 ScriptVarCompare(u8 width, u16 offset, u32 value, u8 op);
 extern f32 WornItemCostRate(s32 member, s32 arg);
 extern s32 MenuDrawNumber(s32 value, f32 pri, NJS_SPRITE *sprite, s32 arg2, u8 digits);
-extern void MenuDrawNumberEx(NJS_SPRITE *sprite, Number *number);
+extern void MenuDrawNumberEx(NJS_SPRITE *sprite, MenuNumber *number);
 
 /* one of a member's skills: name, icon, level, cost and what the next level costs */
 void MenuDrawMemberSkillRow(RowPos *pos, s32 member, s32 slot) {
     NJS_SPRITE sprite;
-    Number number;
+    MenuNumber number;
     Row *row = gMemberSkillTable;
     SkillInfo *info = gSkillTable;
     s32 i;

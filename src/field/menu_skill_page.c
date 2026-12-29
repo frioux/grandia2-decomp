@@ -1,5 +1,6 @@
 /* Menu: the skill page. */
 #include "common.h"
+#include "field_menu.h"
 #include "field_menu_state.h"
 #include "field_skill.h"
 #include "field_item.h"
@@ -19,13 +20,6 @@ typedef struct {
 typedef struct {
     MenuWindow windows[7];
 } SkillPageWindows;
-
-typedef struct {
-    f32 x;
-    f32 y;
-    u16 name;
-    s16 mode;
-} SpellPlace;
 
 extern s32 gMenuMembers[];
 extern const SkillPageWindows gMenuSkillWindowPlaces;
@@ -51,12 +45,12 @@ extern NJS_TEXLIST gMenuTexList;
 extern void MenuDrawSlotSkillHelp(s16 id, s32 index);
 extern void MenuDrawSkillName(s8 arg0, u16 arg1);
 extern void MenuDrawDescriptionText(void);
-extern void MenuDrawMemberFace(SpellPlace *place, s32 state, s32 member, s32 level);
+extern void MenuDrawMemberFace(MenuPlace *place, s32 state, s32 member, s32 level);
 extern void MenuDrawMemberLevel(f32 x, f32 y, s32 member);
 extern void MenuDrawMemberAilments(f32 x, f32 y, SaveMember *member);
 extern void MenuDrawItemIconName(f32 x, f32 y, s32 item, s32 count);
-extern void MenuDrawMemberSkillRow(SpellPlace *place, s32 member, s32 slot);
-extern void MenuDrawBookSkillRow(SpellPlace *place, s32 egg, s32 index, s32 member);
+extern void MenuDrawMemberSkillRow(MenuPlace *place, s32 member, s32 slot);
+extern void MenuDrawBookSkillRow(MenuPlace *place, s32 egg, s32 index, s32 member);
 extern void MenuDrawTextCell(f32 x, f32 y, NJS_TEXANIM *tanim, s32 n);
 extern void MenuDrawCell(f32 x, f32 y, NJS_TEXANIM *tanim, s32 n);
 extern void MenuDrawScreenIcon(f32 x, f32 y, s32 n);
@@ -128,7 +122,7 @@ void MenuSkillDrawWindows(void) {
 void MenuSkillDrawPage(void) {
     NJS_SPRITE sprite;
     SkillPageWindows windows = gMenuSkillWindowPlaces;
-    SpellPlace place;
+    MenuPlace place;
     s32 id2;
     s32 state2;
     SaveMember *m = gMembers;

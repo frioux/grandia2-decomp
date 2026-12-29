@@ -1,4 +1,5 @@
 #include "common.h"
+#include "field_menu.h"
 #include "field_draw.h"
 
 typedef struct {
@@ -21,20 +22,11 @@ typedef struct {
     s8 count[0x400];
 } SaveItems;
 
-typedef struct {
-    s32 value;
-    s32 unk4;
-    s32 unk8;
-    f32 pri;
-    s32 unk10;
-    s32 wide;
-    s32 unk18;
-} Number;
 extern SaveItems *gSaveData;
 extern u16 gMenuPage;
 extern void MenuDrawCell(NJS_TEXANIM *tanim, s32 n, f32 x, f32 y);
 extern void MenuDrawTextCell(NJS_TEXANIM *tanim, s32 n, f32 x, f32 y);
-extern void MenuDrawNumberEx(NJS_SPRITE *sprite, Number *number);
+extern void MenuDrawNumberEx(NJS_SPRITE *sprite, MenuNumber *number);
 
 void MenuDrawItemLine(s32 item, s32 count, f32 x, f32 y) {
     NJS_SPRITE sprite;
@@ -64,7 +56,7 @@ void MenuDrawItemLine(s32 item, s32 count, f32 x, f32 y) {
 /* one line of the item list: icon, how many are held, the count of a stack */
 void MenuDrawItemRow(s32 item, s32 value, f32 x, f32 y) {
     NJS_SPRITE sprite;
-    Number number;
+    MenuNumber number;
     SaveItems *save = gSaveData;
     Item *items = gItemTable;
     s8 *count;
@@ -73,26 +65,26 @@ void MenuDrawItemRow(s32 item, s32 value, f32 x, f32 y) {
     if (item != 0) {
         count = save->count;
         number.value = count[item];
-        number.unk4 = 2;
+        number.digits = 2;
         number.pri = -16.0f;
-        number.unk8 = 1;
+        number.padding = 1;
         number.wide = 0;
-        number.unk18 = 3;
+        number.suffix = 3;
         entry = &items[item];
         if (gMenuPage == 0) {
             if (items[item].unk48 != 0xFFFFFFFF) {
                 if (items[item].type == 1) {
-                    number.unk10 = 0;
+                    number.color = 0;
                 } else if (3 == items[item].type || items[item].type == 0xD) {
-                    number.unk10 = 0;
+                    number.color = 0;
                 } else {
-                    number.unk10 = 4;
+                    number.color = 4;
                 }
             } else {
-                number.unk10 = 4;
+                number.color = 4;
             }
         } else {
-            number.unk10 = 0;
+            number.color = 0;
         }
         sprite.tlist = &gMenuTexList;
         sprite.ang = 0;

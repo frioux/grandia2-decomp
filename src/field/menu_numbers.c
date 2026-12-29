@@ -1,6 +1,7 @@
 /* The menu's numbers, the hue ramp, play time and loading the menu's files.
  * DrawQuadTexture, still assembly, sits between this and menu_scaled.c. */
 #include "common.h"
+#include "field_menu.h"
 #include "field_draw.h"
 #include "slots.h"
 
@@ -23,16 +24,6 @@ typedef struct {
 } QuadTextureEx;
 
 /* a number to draw with the menu's digit sprites */
-typedef struct {
-    s32 value;
-    s32 digits;
-    s32 padding;
-    f32 pri;
-    s32 color;
-    s32 wide;
-    s32 suffix;
-} Number;
-
 typedef struct {
     u8 b;
     u8 g;
@@ -82,7 +73,7 @@ extern void *gMenuPackData;
 extern s32 gFieldWorkBuffer;
 extern MenuWindow D_002378C8[];
 
-void MenuDrawNumberEx(NJS_SPRITE *sprite, Number *number);
+void MenuDrawNumberEx(NJS_SPRITE *sprite, MenuNumber *number);
 
 /* the decimal digits of a value, and how many */
 s32 SplitDigits(s32 value, u8 *digits) {
@@ -125,7 +116,7 @@ s32 SplitDigits(s32 value, u8 *digits) {
 
 /* a number with the menu's digit sprites */
 void MenuDrawNumber(s32 value, NJS_SPRITE *sprite, s32 arg2, u8 arg3, f32 pri) {
-    Number number;
+    MenuNumber number;
 
     number.value = value;
     number.digits = arg3;
@@ -141,7 +132,7 @@ void MenuDrawNumber(s32 value, NJS_SPRITE *sprite, s32 arg2, u8 arg3, f32 pri) {
 }
 
 /* draws a number at the sprite's position, moving it past the digits */
-void MenuDrawNumberEx(NJS_SPRITE *sprite, Number *number) {
+void MenuDrawNumberEx(NJS_SPRITE *sprite, MenuNumber *number) {
     u8 digits[16];
     NJS_SPRITE copy;
     NJS_TEXANIM thin;

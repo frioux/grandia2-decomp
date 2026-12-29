@@ -1,5 +1,6 @@
 /* Menu: the equipment page. */
 #include "common.h"
+#include "field_menu.h"
 #include "field_menu_state.h"
 #include "field_item.h"
 #include "field_member.h"
@@ -9,23 +10,6 @@
 typedef struct {
     MenuWindow window[10];
 } EquipPageWindows;
-
-typedef struct {
-    f32 x;
-    f32 y;
-    s16 unk8;
-    s16 side;
-} MemberPlace;
-
-typedef struct {
-    s32 value;
-    s32 digits;
-    s32 padding;
-    f32 pri;
-    s32 color;
-    s32 wide;
-    s32 suffix;
-} Number;
 
 extern s32 gMenuMembers[];
 extern s32 gMenuMemberStates[];
@@ -42,11 +26,11 @@ extern void MenuDrawHelpWindow(void);
 extern void MenuDrawWindow(MenuWindow *window, s32 style);
 extern void MenuDrawScreenIcon(s32 n, f32 x, f32 y);
 extern void MenuDrawTextCell(NJS_TEXANIM *tanim, s32 n, f32 x, f32 y);
-extern void MenuDrawMemberFace(MemberPlace *place, s32 state, s32 member, s32 level);
+extern void MenuDrawMemberFace(MenuPlace *place, s32 state, s32 member, s32 level);
 extern s32 MemberRecalcStats(SaveMember *member, s16 slot, s32 item, s32 arg3, s32 mode);
 extern void MemberEquip(SaveMember *member, s8 slot, s32 item, s32 mode);
 extern void MenuDrawNumber(s32 value, NJS_SPRITE *sprite, f32 pri, s32 arg2, u8 digits);
-extern void MenuDrawNumberEx(NJS_SPRITE *sprite, Number *number);
+extern void MenuDrawNumberEx(NJS_SPRITE *sprite, MenuNumber *number);
 extern void MenuDrawMemberElements(SaveMember *member, f32 x, f32 y);
 extern void MenuMovingWindowDrawDivider(MovingWindow *window, s32 style);
 extern s32 gMenuMemberCount;
@@ -73,9 +57,9 @@ void MenuEquipDrawWindows(void) {
     EquipPageWindows windows = gMenuEquipWindowPlaces;
     MovingWindow *screen;
     NJS_SPRITE sprite;
-    MemberPlace place;
+    MenuPlace place;
     SaveMember buf[2];
-    Number number;
+    MenuNumber number;
     MovingWindow w;
     s32 who;
     s32 slot;
@@ -109,7 +93,7 @@ void MenuEquipDrawWindows(void) {
             MenuDrawTextCell(gMenuEquipTextAnim, 1, 70.0f, 44.0f);
             place.x = screen[1].window.x;
             place.y = screen[1].window.y;
-            place.side = 0;
+            place.mode = 0;
             MenuDrawMemberFace(&place, state, who, m->level);
             memcpy(&buf[0], m, sizeof(SaveMember));
             MemberRecalcStats(&buf[0], 0, 0, 0, 3);

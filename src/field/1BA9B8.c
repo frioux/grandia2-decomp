@@ -1,23 +1,6 @@
 #include "common.h"
+#include "field_menu.h"
 #include "field_draw.h"
-
-typedef struct {
-    f32 x;
-    f32 y;
-    u16 name;
-    s16 mode;
-    s16 mark;
-} SkillPlace;
-
-typedef struct {
-    s32 value;
-    s32 digits;
-    s32 padding;
-    f32 pri;
-    s32 color;
-    s32 wide;
-    s32 suffix;
-} Number;
 
 typedef struct {
     s8 skill;
@@ -56,12 +39,12 @@ extern NJS_TEXANIM gMenuSmallLabelAnim[];
 extern NJS_TEXLIST gMsgTexList;
 extern NJS_TEXLIST gMenuTexList;
 extern NJS_TEXLIST gMenuTextTexList;
-extern void MenuDrawNumberEx(NJS_SPRITE *sprite, Number *number);
+extern void MenuDrawNumberEx(NJS_SPRITE *sprite, MenuNumber *number);
 
 /* one skill of a set book: name, icon, rank and what the next rank costs */
-void MenuDrawSetSkillRow(SkillPlace *place, s32 id, s32 level) {
+void MenuDrawSetSkillRow(MenuPlace *place, s32 id, s32 level) {
     NJS_SPRITE sprite;
-    Number number;
+    MenuNumber number;
     Item *item = gItemTable;
     SkillTree *tree = gSetSkillBookTable;
     Skill *skill = gSetSkillTable;

@@ -1,22 +1,6 @@
 #include "common.h"
+#include "field_menu.h"
 #include "field_draw.h"
-
-typedef struct {
-    f32 x;
-    f32 y;
-    s16 unk8;
-    s16 side; /* -1: no icon; 0: above; 1: to the right */
-} MemberPlace;
-
-typedef struct {
-    s32 value;
-    s32 digits;
-    s32 padding;
-    f32 pri;
-    s32 color;
-    s32 wide;
-    s32 suffix;
-} Number;
 
 typedef struct {
     NJS_TEXANIM anim[2];
@@ -29,13 +13,13 @@ extern NJS_TEXLIST msgFaceTexList;
 extern NJS_TEXLIST gMsgTexList;
 extern NJS_TEXLIST gMenuTexList;
 extern s32 EvtScnrFlagGet(u16 flag);
-extern void MenuDrawNumberEx(NJS_SPRITE *sprite, Number *number);
+extern void MenuDrawNumberEx(NJS_SPRITE *sprite, MenuNumber *number);
 
 /* a member's face, level and state at one place on the screen */
-void MenuDrawMemberFace(MemberPlace *place, s32 state, s32 member, s32 level) {
+void MenuDrawMemberFace(MenuPlace *place, s32 state, s32 member, s32 level) {
     NJS_SPRITE sprite;
     FaceAnims anims = gMenuMemberFaceAnims;
-    Number number;
+    MenuNumber number;
 
     sprite.tlist = &msgFaceTexList;
     sprite.tanim = anims.anim;
@@ -72,7 +56,7 @@ void MenuDrawMemberFace(MemberPlace *place, s32 state, s32 member, s32 level) {
     MenuDrawNumberEx(&sprite, &number);
     sprite.tlist = &gMenuTexList;
     sprite.tanim = gMenuMemberLabelAnim;
-    switch (place->side) {
+    switch (place->mode) {
     case 0:
         sprite.p.x = place->x;
         sprite.p.y = place->y - 48.0f;

@@ -1,5 +1,6 @@
 /* Drawing in the menu's own scale: shapes, sprites, numbers and colours. */
 #include "common.h"
+#include "field_menu.h"
 #include "field_draw.h"
 #include "slots.h"
 
@@ -22,16 +23,6 @@ typedef struct {
 } QuadTextureEx;
 
 /* a number to draw with the menu's digit sprites */
-typedef struct {
-    s32 value;
-    s32 digits;
-    s32 padding;
-    f32 pri;
-    s32 color;
-    s32 wide;
-    s32 suffix;
-} Number;
-
 typedef struct {
     u8 b;
     u8 g;

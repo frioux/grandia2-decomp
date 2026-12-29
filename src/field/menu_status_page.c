@@ -1,5 +1,6 @@
 /* Menu: the status page. */
 #include "common.h"
+#include "field_menu.h"
 #include "field_member.h"
 #include "field_menu_state.h"
 #include "field_draw.h"
@@ -10,15 +11,6 @@
 typedef struct {
     MenuWindow windows[9];
 } StatusPageWindows;
-
-typedef struct {
-    f32 x;
-    f32 y;
-    u16 name;
-    s16 mode;
-    s16 mark;
-    u8 unkE[0x2];
-} SkillPlace;
 
 extern StatusPageWindows gMenuStatusWindowPlaces;
 extern StatusPageWindows gMenuStatusWindowPlaces;
@@ -38,11 +30,11 @@ extern NJS_TEXANIM gMenuDigitAnim[];
 extern NJS_TEXANIM gMenuMemberMarkAnim[];
 extern NJS_TEXANIM gMenuArrowAnim[];
 extern NJS_TEXLIST gMenuTexList;
-extern void MenuDrawMemberFace(SkillPlace *place, s32 state, s32 member, s32 level);
+extern void MenuDrawMemberFace(MenuPlace *place, s32 state, s32 member, s32 level);
 extern void MenuDrawMemberLevel(s32 member, f32 x, f32 y);
 extern void MenuDrawMemberAilments(SaveMember *member, f32 x, f32 y);
 extern void MenuDrawMemberElements(SaveMember *member, f32 x, f32 y);
-extern void MenuDrawSetSkillRow(SkillPlace *place, s32 id, s32 level);
+extern void MenuDrawSetSkillRow(MenuPlace *place, s32 id, s32 level);
 extern void MenuDrawEquipRow(s32 value, s32 name, f32 x, f32 y);
 extern void MenuDrawTextCell(NJS_TEXANIM *tanim, s32 n, f32 x, f32 y);
 extern void MenuDrawCell(NJS_TEXANIM *tanim, s32 n, f32 x, f32 y);
@@ -86,7 +78,7 @@ void MenuStatusDrawPage(void) {
     NJS_SPRITE sprite;
     StatusPageWindows windows = gMenuStatusWindowPlaces;
     SaveMember copy;
-    SkillPlace place;
+    MenuPlace place;
     s32 who;
     s32 page;
     s32 id;

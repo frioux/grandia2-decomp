@@ -1,22 +1,7 @@
 #include "common.h"
+#include "field_menu.h"
 #include "field_draw.h"
 #include "slots.h"
-
-typedef struct {
-    f32 x;
-    f32 y;
-    u16 name;
-} SpellPlace;
-
-typedef struct {
-    s32 value;
-    s32 digits;
-    s32 padding;
-    f32 pri;
-    s32 color;
-    s32 wide;
-    s32 suffix;
-} Number;
 
 typedef struct {
     s8 spell;
@@ -62,12 +47,12 @@ extern NJS_TEXLIST gMenuTextTexList;
 extern u16 gMenuPage;
 extern f32 WornItemCostRate();
 extern void MenuDrawNumber(s32 value, NJS_SPRITE *sprite, f32 pri, s32 arg2, u8 digits);
-extern void MenuDrawNumberEx(NJS_SPRITE *sprite, Number *number);
+extern void MenuDrawNumberEx(NJS_SPRITE *sprite, MenuNumber *number);
 
 /* one skill of a skill book: name, icon, rank, cost and what the next rank costs */
-void MenuDrawBookSkillRow(SpellPlace *place, s32 id, s32 level, s32 member) {
+void MenuDrawBookSkillRow(MenuPlace *place, s32 id, s32 level, s32 member) {
     NJS_SPRITE sprite;
-    Number number;
+    MenuNumber number;
     Item *item = gItemTable;
     SpellTree *tree = gSkillBookTable;
     Spell *spell = gSkillTable;
