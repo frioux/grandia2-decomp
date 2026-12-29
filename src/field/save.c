@@ -65,6 +65,7 @@ extern s32 gMcOperation;
 extern s32 gMcUpdateFrames; /* since the card was last busy */
 extern s32 gMenuCardStep;
 extern u8 gFieldMenuOpen;
+extern u8 gDebugEnabled;
 extern u16 gMenuPage;
 extern u16 gFieldMap;
 extern s32 gFieldProgramArg;

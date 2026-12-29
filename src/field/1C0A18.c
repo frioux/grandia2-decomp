@@ -2,6 +2,7 @@
 #include "field_draw.h"
 #include "field_menu.h"
 #include "slots.h"
+#include "field_camera.h"
 
 typedef struct {
     f32 unk0;
@@ -10,13 +11,6 @@ typedef struct {
     f32 x2;
     f32 y2;
 } Quad;
-
-typedef struct {
-    s32 unk0;
-    f32 unk4;
-    f32 x1;
-    f32 y1;
-} Surface;
 
 typedef struct {
     u16 id;
@@ -44,7 +38,6 @@ typedef struct {
     f32 m[16];
 } Camera;
 
-extern Surface gFieldDisplay;
 extern NJS_TEXLIST gMenuTexList;
 extern NJS_TEXANIM gMenuScreenIconAnim[];
 extern NJS_TEXANIM gMenuPointerAnim[];
@@ -68,9 +61,9 @@ void MenuTutorialDraw(void) {
     s32 i;
     s32 n;
 
-    quad.unk0 = gFieldDisplay.unk4;
-    quad.x1 = gFieldDisplay.x1;
-    quad.y1 = gFieldDisplay.y1;
+    quad.unk0 = gFieldDisplay.screen.dist;
+    quad.x1 = gFieldDisplay.screen.w;
+    quad.y1 = gFieldDisplay.screen.h;
     quad.x2 = gMenuWheel.unk30;
     quad.y2 = gMenuWheel.unk34 + 64.0f;
     DrawQuadTexture(&quad);
@@ -178,9 +171,9 @@ void MenuTutorialDraw(void) {
     njCnkSetGaMultiLightMatrices();
     ((void (*)(void *)) (*(s32 *)njCnkGaMultiDrawObjectSlot))(gMenuPackModelChunk);
     ((void (*)(s32)) (*(s32 *)njTextureFilterModeSlot))(0);
-    window.unk0 = gFieldDisplay.unk4;
-    window.x1 = gFieldDisplay.x1;
-    window.y1 = gFieldDisplay.y1;
+    window.unk0 = gFieldDisplay.screen.dist;
+    window.x1 = gFieldDisplay.screen.w;
+    window.y1 = gFieldDisplay.screen.h;
     window.x2 = 320.0f;
     window.y2 = 240.0f;
     DrawQuadTexture(&window);

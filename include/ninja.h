@@ -15,6 +15,13 @@ typedef struct {
 
 typedef s32 NJS_ANGLE3[3];
 
+/* where the picture is projected to */
+typedef struct {
+    f32 dist;
+    f32 w, h;
+    f32 cx, cy;
+} NJS_SCREEN;
+
 /* Stores through the union are in no alias set of their own, so the compiler
  * keeps them in order with the stores around them. */
 typedef union {

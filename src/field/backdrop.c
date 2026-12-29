@@ -127,7 +127,7 @@ void FldBgReset(void) {
         for (j = 1; j >= 0; j--) {
             bg->pos[j] = 0;
         }
-        /* the last of the four is left */
+        /* clears three of the four textures; leaving the last looks unintended */
         for (j = 2; j >= 0; j--) {
             bg->texIds[j] = 0;
         }

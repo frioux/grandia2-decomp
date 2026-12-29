@@ -3,6 +3,8 @@
 #include "slots.h"
 #include "field_read.h"
 #include "field_heap.h"
+#include "field_camera.h"
+#include "field_map.h"
 
 typedef struct {
     s32 pad0;
@@ -111,7 +113,6 @@ typedef struct {
 extern void *gBattleBuffer;
 extern s32 EvtScnrFlagGet(s32);
 extern Actor *PartyMemberGet(s32);
-extern u8 *FldCamConfigGet(void);
 extern Model *FldTreasureModelFindById(s32);
 extern Model *ChrModelFindMotion(Body *, s32);
 extern s32 FldSkyParamsGet(void);
@@ -192,7 +193,7 @@ extern void OccRotToVecStub(Vec *, Vec *);
 extern void OccVecToRotStub(Vec *, Vec *);
 extern void FldMoveCmdGlobalAdd11(s32, s32);
 extern void FieldDraw(void);
-extern s32 CamScrExec(s32, u8 *, s32);
+extern u32 CamScrExec(u32, FieldCamera *, s32 *);
 extern Camera *FldPointLightFindById(s32);
 extern void FadeSet(u32, f32);
 extern s32 gFieldBattleTransitionKind;
@@ -200,7 +201,6 @@ extern s32 gFieldDrawSuppressed;
 extern s32 gFieldBattleTransitionFrame;
 extern s32 gBattleTransitionCamScript;
 extern s32 gBattleTransitionCamScriptAlt;
-extern u8 camField[];
 extern f32 gBattleTransitionSavedAngle[2];
 extern f32 gBattleTransitionSavedColor;
 extern f32 gBattleTransitionSavedColorAlt;
@@ -292,7 +292,7 @@ void FieldBattleParamsFill(Encounter *encounter) {
     gBattleParams->unk20C = FldSkyParamsGet();
     gBattleParams->unk210 = gFontGlyphData;
     {
-        s32 *from = (s32 *) (FldCamConfigGet() + 0x34);
+        s32 *from = FldCamConfigGet()->battle;
 
         for (i = 0; i < 3; i++) {
             gBattleParams->unk214[i] = from[i];
@@ -602,7 +602,7 @@ s32 FieldBattleTransitionTick(void) {
         FieldDraw();
         switch (gFieldBattleTransitionKind) {
         case 0:
-            gBattleTransitionCamScript = CamScrExec(gBattleTransitionCamScript, camField, 0);
+            gBattleTransitionCamScript = CamScrExec(gBattleTransitionCamScript, &camField, NULL);
             if (gFieldBattleTransitionFrame == 15) {
                 FadeSet(0, 0.0f);
                 FldMoveCmdGlobalAdd12(30, 1.0f);
@@ -615,7 +615,7 @@ s32 FieldBattleTransitionTick(void) {
             }
             break;
         case 1:
-            gBattleTransitionCamScriptAlt = CamScrExec(gBattleTransitionCamScriptAlt, camField, 0);
+            gBattleTransitionCamScriptAlt = CamScrExec(gBattleTransitionCamScriptAlt, &camField, NULL);
             if (gFieldBattleTransitionFrame == 15) {
                 FadeSet(0, 0.0f);
                 FldMoveCmdGlobalAdd12(30, 1.0f);

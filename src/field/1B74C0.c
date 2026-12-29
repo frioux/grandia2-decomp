@@ -1,6 +1,8 @@
 /* The compass, which points at the chosen one of the map's places. */
 #include "common.h"
 #include "field_draw.h"
+#include "field_camera.h"
+#include "field_map.h"
 
 typedef struct {
     NJS_TEXANIM anim[9];
@@ -27,37 +29,17 @@ typedef struct {
 } Party;
 
 typedef struct {
-    u8 pad0[0x58];
-    s32 heading;
-} View;
-
-typedef struct {
-    u8 pad0[0x10];
-    s32 held;
-    u8 pad14[4];
-    u16 stickX;
-    u16 stickY;
-} Pad;
-
-typedef struct {
     u8 pad0[0x14];
     f32 velX;
     f32 velY;
     f32 velZ;
 } Actor;
 
-typedef struct {
-    u8 pad0[0xC];
-    f32 angle;
-} Camera;
-
 extern Anims D_00240BE0;
 extern Place *gFieldMapCompassPlaces;
 extern Party *gSaveData;
 extern PlaceList gFieldCompassPlaces;
 extern NJS_SPRITE *gFieldCompassSprites;
-extern View camField;
-extern Pad *gFieldPad;
 extern u8 gFieldMenuOpen;
 extern u8 gFieldShopOpen;
 extern u16 gMsgState;
@@ -70,7 +52,6 @@ extern f32 gFieldCompassDistance;
 extern s32 EvtScnrFlagGet(s32 flag);
 extern s32 FieldGetState(void);
 extern s32 FieldCamGetZoomMode(void);
-extern Camera *FldCamConfigGet(void);
 extern s32 FogIsOn(void);
 extern f32 *PartyLeaderGetPosition(void);
 extern void FadeGet(f32 *x, f32 *y);
@@ -83,8 +64,8 @@ s32 FieldCompassDraw(void) {
     NJS_POINT3 way;
     Place *place = gFieldMapCompassPlaces;
     Anims anims = D_00240BE0;
-    f32 stickX;
-    f32 stickY;
+    f32 fadeColor;
+    f32 fade;
     f32 *at;
     f32 x;
     f32 z;
@@ -115,7 +96,7 @@ s32 FieldCompassDraw(void) {
     for (i = 0; i < 16; i++) {
         gFieldCompassSprites[i].tanim = anims.anim;
     }
-    gFieldCompassSprites[12].ang = camField.heading - ((s32) ((FldCamConfigGet()->angle * 65536.0) / 360.0));
+    gFieldCompassSprites[12].ang = camField.yaw - ((s32) ((FldCamConfigGet()->yaw * 65536.0) / 360.0));
     ((void (*)(NJS_SPRITE *, s32, f32, u32)) (*((s32 *) 0x100614)))(&gFieldCompassSprites[12], 7, -16.1f, 0x21);
     ((void (*)(NJS_SPRITE *, s32, f32, u32)) (*((s32 *) 0x100614)))(&gFieldCompassSprites[13], 8, -16.2f, 0x21);
     if (gFieldCompassPlaces.count == 0) {
@@ -128,9 +109,9 @@ s32 FieldCompassDraw(void) {
     at = PartyLeaderGetPosition();
     x = at[0];
     z = -at[2];
-    gFieldCompassSprites[0].ang = camField.heading;
-    FadeGet(&stickX, &stickY);
-    if (((gFieldPad->held & 0x208) == 0x200) && (stickY == 0.0f)) {
+    gFieldCompassSprites[0].ang = camField.yaw;
+    FadeGet(&fadeColor, &fade);
+    if (((gFieldPad->pressed & (PAD_Y | PAD_START)) == PAD_Y) && (fade == 0.0f)) {
         if ((gMsgState & 0xF000) == 0xE000) {
             MsgClose();
         }
@@ -166,7 +147,7 @@ s32 FieldCompassDraw(void) {
         }
     }
     actor = PartyMemberGet(0);
-    if (((((actor->velX == 0.0f) && (actor->velY == 0.0f)) && (actor->velZ == 0.0f)) && (gFieldPad->stickY == 0.0f)) && (gFieldPad->stickX == 0.0f)) {
+    if (((((actor->velX == 0.0f) && (actor->velY == 0.0f)) && (actor->velZ == 0.0f)) && (gFieldPad->triggerL == 0.0f)) && (gFieldPad->triggerR == 0.0f)) {
         D_00246A7C = ((f32 (*)(f32)) (*((s32 *) 0x101978)))((f32) gFieldPlayFrames);
         gFieldCompassSprites[0].ang += turn + ((s32) ((D_00246A7C * 65536.0) / 360.0));
     } else {

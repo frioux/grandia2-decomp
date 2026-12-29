@@ -6,6 +6,7 @@
 #include "field_evtarea.h"
 #include "field_light.h"
 #include "field_treasure.h"
+#include "field_map.h"
 
 /* bank 1's flags */
 #define FLAG_MAP_JUMP 0xC5
@@ -37,7 +38,6 @@ void FldObjMoveToDirect(FieldActor *, f32 *, s32, f32);
 extern u8 *gSaveData;
 extern s32 gCamAngleYaw;
 extern f32 gCamEntryYawOffset;
-FldCamConfig *FldCamConfigGet(void);
 FldBg *FldBgFindById(s16);
 s32 FieldBattleTransitionTick(void);
 void GuestPerchStep(s32);
@@ -213,7 +213,7 @@ void OccMapJumpForward(OccEntry *o) {
         }
         s->frame++;
     } else {
-        FldCamConfig *cam = FldCamConfigGet();
+        MapConfig *cam = FldCamConfigGet();
         PartyMemberGet(0);
         gCamEntryYawOffset = (double)gCamAngleYaw * 360.0 * (1.0 / 65536.0) - cam->yaw;
         if (gCamEntryYawOffset > 180.0f) {

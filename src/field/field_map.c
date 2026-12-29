@@ -3,15 +3,10 @@
 #include "field_msg.h"
 #include "field_vec.h"
 #include "slots.h"
-
-typedef struct {
-    u8 unk0[0x4];
-    u8 view[0x1C];
-    s32 unk20;
-    u8 unk24[0x2C];
-    f32 distance;
-    s32 angle;
-} Camera;
+#include "field_camera.h"
+#include "field_entrance.h"
+#include "field_map.h"
+#include "save_file.h"
 
 typedef struct {
     u8 unk0[0xA];
@@ -38,36 +33,16 @@ typedef struct {
     f32 z;
 } Vec;
 
-/* one of the map's entry points */
-typedef struct {
-    u16 id;
-    u16 pad2;
-    Vec position;
-    u8 unk10[0x4];
-    s16 camera;
-    s16 cameraArg;
-    s16 cameraFrames;
-    u8 unk1A[0x2];
-    u8 cameraData[0xC];
-    f32 angle;
-} EntryPoint;
-
 typedef struct {
     u8 unk0[0x20];
     s32 heading;
 } Actor;
 
-typedef struct {
-    u8 unk0[0x60];
-    Vec position;
-} SavedPlace;
-
 typedef struct MapWall MapWall;
 
-extern u8 D_247280[];
+extern MapConfig D_247280;
+extern EntryPoint *MapEntranceFindById(s32);
 extern s16 gFieldCamZoomMode;
-extern Camera camField;
-extern f32 gCamScreen;
 extern f32 CamFovDistance(s32);
 extern MapList *gFieldMapList;
 extern s32 gFieldArenaBase;
@@ -108,11 +83,9 @@ extern void ParticleReset(void);
 extern void FieldTexListInit(void);
 extern void TexMapIdsRelease(void);
 extern s32 gFieldProgramArg;
-extern SavedPlace *gFieldArgData;
 extern s32 gFieldEntryBackHeading;
 extern void PartySetPositionAll(Vec *);
 extern void FldMoveCmdGlobalAdd12(s32, f32);
-extern EntryPoint *MapEntranceFindById(s32);
 extern Actor *PartyMemberGet(s32);
 extern void FldObjMoveVelocityDirect(Actor *, void *, s32, f32);
 extern s32 gFieldAreaChanged;
@@ -311,8 +284,8 @@ void VecSnapToAxisMap(f32 *in, f32 *out) {
     }
 }
 
-u8 *FldCamConfigGet(void) {
-    return D_247280;
+MapConfig *FldCamConfigGet(void) {
+    return &D_247280;
 }
 
 s16 FieldCamGetZoomMode(void) {
@@ -324,22 +297,22 @@ void FieldCamSetZoomMode(s32 zoom) {
     gFieldCamZoomMode = zoom;
     switch (zoom) {
     case 0:
-        camField.distance = 2400.0f;
-        camField.angle = 0x1555;
-        njSetCameraAngle(camField.view, 0xE38);
+        camField.dist = 2400.0f;
+        camField.pitch = 0x1555;
+        njSetCameraAngle(camField.eye, 0xE38);
         break;
     case 1:
-        camField.distance = 1400.0f;
-        camField.angle = 0xE38;
-        njSetCameraAngle(camField.view, 0x1555);
+        camField.dist = 1400.0f;
+        camField.pitch = 0xE38;
+        njSetCameraAngle(camField.eye, 0x1555);
         break;
     case 2:
-        camField.distance = 4500.0f;
-        camField.angle = 0x16C1;
-        njSetCameraAngle(camField.view, 0x888);
+        camField.dist = 4500.0f;
+        camField.pitch = 0x16C1;
+        njSetCameraAngle(camField.eye, 0x888);
         break;
     }
-    gCamScreen = CamFovDistance(camField.unk20);
+    gFieldDisplay.screen.dist = CamFovDistance(camField.fov);
 }
 
 s32 FieldArenaInit(s32 base) {
@@ -519,9 +492,9 @@ void FieldPlaceAtEntry(void) {
 
     if (gFieldEntry == -1) {
         if (gFieldProgramArg & 1) {
-            position.x = gFieldArgData->position.x;
-            position.y = gFieldArgData->position.y;
-            position.z = gFieldArgData->position.z;
+            position.x = gFieldArgData->pos[0];
+            position.y = gFieldArgData->pos[1];
+            position.z = gFieldArgData->pos[2];
             PartySetPositionAll(&position);
         }
         FldMoveCmdGlobalAdd12(0x1E, 0.0f);
@@ -535,7 +508,7 @@ void FieldPlaceAtEntry(void) {
         PartySetPositionAll(&position);
         return;
     }
-    PartySetPositionAll(&entry->position);
+    PartySetPositionAll((Vec *) entry->pos);
     for (i = 0; i < 4; i++) {
         Actor *member = PartyMemberGet(i);
 
@@ -544,21 +517,21 @@ void FieldPlaceAtEntry(void) {
         }
     }
     actor = PartyMemberGet(0);
-    if (entry->camera >= 0) {
-        if (entry->camera == 1) {
-            FldMoveCmdGlobalAdd12(entry->cameraArg, 0.0f);
+    if (entry->enter >= 0) {
+        if (entry->enter == 1) {
+            FldMoveCmdGlobalAdd12(entry->fadeFrames, 0.0f);
         }
-        if (entry->cameraFrames > 0) {
-            FldObjMoveVelocityDirect(actor, entry->cameraData, 0, entry->cameraFrames);
+        if (entry->walkFrames > 0) {
+            FldObjMoveVelocityDirect(actor, entry->walk, 0, entry->walkFrames);
         }
     } else {
         FldMoveCmdGlobalAdd12(0x1E, 0.0f);
-        switch (entry->camera) {
+        switch (entry->enter) {
         case -1:
-            FldObjMoveVelocityDirect(actor, entry->cameraData, 0, 20.0f);
+            FldObjMoveVelocityDirect(actor, entry->walk, 0, 20.0f);
             break;
         case -3:
-            FldObjMoveVelocityDirect(actor, entry->cameraData, 0, 40.0f);
+            FldObjMoveVelocityDirect(actor, entry->walk, 0, 40.0f);
             break;
         case -2:
             break;
@@ -672,6 +645,6 @@ s32 FieldMapListHas(s32 map) {
     return 0;
 }
 
-s32 MapEntranceGetCurrent(void) {
-    return (s32)MapEntranceFindById(gFieldEntry);
+EntryPoint *MapEntranceGetCurrent(void) {
+    return MapEntranceFindById(gFieldEntry);
 }

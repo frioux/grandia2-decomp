@@ -6,10 +6,6 @@
 #include "field_party.h"
 #include "field_tenant.h"
 
-/* the rain as FldRainGetSetup gives it */
-typedef struct {
-    f32 v[16];
-} RainSetup;
 #include "field_gph.h"
 #include "field_chr.h"
 
@@ -22,9 +18,9 @@ f32 OccRandSpread(f32);
 void ChrObjSetPositionOccOp(FieldNode *, f32 *);
 extern void GphWipeStop(OccWipe *);
 extern void GphWipeStart(s16, s16, s16);
-void FldRainStart(void *);
-void FldRainGetSetup(RainSetup *, f32 *);
-void FldRainSetSetup(RainSetup *, s32);
+void FldRainStart(RainStart *);
+void FldRainGetSetup(f32 *, f32 *);
+void FldRainSetSetup(f32 *, s32);
 void FldRainUpdate(void);
 void FldRainSetFlags(void *, s32);
 void FldRainFree(void);
@@ -276,46 +272,46 @@ void OccWipeForward(OccEntry *o) {
 /* starts the rain (running it ahead if asked), stops it or changes its setup */
 void OccRainForward(OccEntry *o) {
     OccRain *s = &o->params.rain;
-    RainSetup setup;
-    f32 extra[12];
+    f32 setup[RAIN_SETUP_SIZE];
+    f32 counts[12];
     s32 i;
-    s32 v;
+    s32 splashMode;
 
     switch (o->params.rain.action) {
     case OCC_RAIN_START:
-        FldRainStart(&o->params.rain.setup);
+        FldRainStart(&o->params.rain.start);
         if (s->preroll > 0) {
-            FldRainGetSetup(&setup, extra);
-            v = setup.v[13];
-            setup.v[13] = 0;
-            FldRainSetSetup(&setup, 0x2000);
+            FldRainGetSetup(setup, counts);
+            splashMode = setup[RAIN_SPLASH_MODE];
+            setup[RAIN_SPLASH_MODE] = 0;
+            FldRainSetSetup(setup, 1 << RAIN_SPLASH_MODE);
             for (i = 0; i < s->preroll; i++) {
                 FldRainUpdate();
             }
-            setup.v[13] = v;
-            FldRainSetSetup(&setup, 0x2000);
+            setup[RAIN_SPLASH_MODE] = splashMode;
+            FldRainSetSetup(setup, 1 << RAIN_SPLASH_MODE);
         }
         if (o->flags & OCC_OPTION_1) {
-            FldRainSetFlags(s->flags, 0xFFFF);
+            FldRainSetFlags(s->look, RAIN_ALL);
         }
         break;
     case OCC_RAIN_STOP:
         FldRainFree();
         break;
     case OCC_RAIN_CHANGE:
-        FldRainGetSetup(&setup, extra);
-        setup.v[1] = s->values[0];
-        setup.v[2] = s->values[1];
-        setup.v[3] = s->values[2];
-        setup.v[4] = s->values[3];
-        setup.v[5] = s->values[4];
-        setup.v[6] = s->values[5];
-        setup.v[7] = s->values[6];
-        setup.v[8] = s->values[7];
-        setup.v[13] = s->fall;
-        FldRainSetSetup(&setup, 0xFFFF);
+        FldRainGetSetup(setup, counts);
+        setup[RAIN_TOP] = s->start.top;
+        setup[RAIN_BOTTOM] = s->start.bottom;
+        setup[RAIN_SPREAD] = s->start.spread;
+        setup[RAIN_DROP_RATE] = s->start.dropRate;
+        setup[RAIN_VELOCITY_X] = s->start.velocity[0];
+        setup[RAIN_VELOCITY_Y] = s->start.velocity[1];
+        setup[RAIN_VELOCITY_Z] = s->start.velocity[2];
+        setup[RAIN_STREAK] = s->start.streak;
+        setup[RAIN_SPLASH_MODE] = s->start.splashMode;
+        FldRainSetSetup(setup, RAIN_ALL);
         if (o->flags & OCC_OPTION_1) {
-            FldRainSetFlags(o->params.rain.flags, 0xFFFF);
+            FldRainSetFlags(o->params.rain.look, RAIN_ALL);
         }
         break;
     }

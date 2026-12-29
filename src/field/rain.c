@@ -7,35 +7,14 @@
 #include "ninja.h"
 #include "slots.h"
 #include "field_camera.h"
+#include "field_heap.h"
+#include "field_model.h"
+#include "field_rain.h"
 
 #define DrawLines(lines, count, mode)                                                                        \
     (*(void (**)(RainLines *, s32, s32)) njDrawLine3DSlot)(lines, count, mode)
 #define DrawSplash(vertices) (*(void (**)(SplashVertex *, s32)) njDrawTexture3DExSetDataSlot)(vertices, 4)
 #pragma cc 991111-01
-
-typedef struct {
-    u8 pad0[4];
-    f32 top;
-    f32 bottom;
-    f32 unkC;
-    f32 density;
-    f32 x;
-    f32 spacing;
-    f32 z;
-    f32 speed;
-    f32 frames;
-} S2226B0;
-
-typedef struct {
-    u8 pad0[0x44];
-    f32 position[3];
-} S2226B0Camera;
-
-typedef struct {
-    f32 x;
-    f32 y;
-    f32 z;
-} S249768;
 
 typedef struct {
     NJS_VECTOR head;
@@ -54,18 +33,6 @@ typedef struct {
     s8 period;
     NJS_VECTOR pos;
 } RainSplash;
-
-typedef struct {
-    u8 pad0[0x2C];
-    void *node;
-    u8 pad30[2];
-    u16 flags;
-} RainModel;
-
-typedef struct {
-    s32 count;
-    RainModel *models[1];
-} RainModelTable;
 
 typedef struct {
     s32 head;
@@ -88,247 +55,37 @@ typedef struct {
     s32 count;
 } RainLines;
 
+/* a triangle of a model part that rain falls on */
 typedef struct {
-    s16 v[3];
+    s16 v[3];     /* its corners, in gFldRainVerts */
     s16 pad6;
-    f32 plane[3];
+    f32 cx;       /* its middle, from above */
+    f32 cz;
+    f32 radius;
 } RoofTriangle;
 
-typedef struct {
-    f32 x;
-    f32 y;
-    f32 z;
-} Vec223830;
+#define RAIN_VERTS_MAX 0x400
+#define RAIN_TRIS_MAX  0x400
 
+/* a chunk of vertices, as the Ninja library has them */
 typedef struct {
-    Vec223830 prev;
-    Vec223830 pos;
-} S23B184;
-
-typedef struct {
-    u8 pad0[0x44];
-    f32 x;
-    f32 y;
-    f32 z;
-} S223830Cam;
-
-typedef struct {
-    u8 active;
-    u8 pad1[7];
-} S23B188;
-
-typedef struct {
-    f32 unk0;
-    f32 unk4;
-    f32 unk8;
-    f32 unkC;
-} S2238F8_temp_v0;
-
-typedef struct {
-    u8 pad0[0x4];
-    f32 unk4;
-    f32 unk8;
-} S2238F8_temp_v1;
-
-typedef struct {
-    u8 active;
-    u8 unk1;
-    u8 unk2;
-    u8 unk3;
-    f32 x;
-    f32 y;
-    f32 z;
-} S23B18C;
-
-typedef struct {
-    f32 x;
-    f32 y;
-    f32 z;
-} Vec223958;
-
-typedef struct {
-    u8 pad0[0x4];
-    f32 unk4;
-    f32 unk8;
-    f32 unkC;
-    f32 unk10;
-    f32 unk14;
-    f32 unk18;
-    f32 unk1C;
-    f32 unk20;
-    u8 pad24[0x4];
-    f32 unk28;
-    f32 unk2C;
-    f32 unk30;
-    f32 unk34;
-    f32 unk38;
-} S223B30_arg0;
-
-typedef struct {
-    s32 unk0;
-    s32 unk4;
-    u8 unk8;
-    u8 pad9[0x3];
-    u8 unkC;
-    u8 padD[0x3];
-    u8 unk10;
-    u8 pad11[0x3];
-    u8 unk14;
-} S223CC0_arg0;
-
-typedef struct {
-    s16 type;
+    s16 type;     /* VERTEX_* */
     s16 size;
     s16 offset;
     s16 count;
     f32 data[1];
 } VertexChunk;
 
-typedef struct {
-    VertexChunk *vertices;
-    s16 *strips;
-    f32 centre[3];
-    f32 radius;
-} RoofModel;
+#define VERTEX_NORMAL       0x29 /* 6 words a vertex */
+#define VERTEX_NORMAL_COLOR 0x2A /* 7 */
 
-typedef struct RoofNode {
-    s16 flags;
-    s16 pad2;
-    s32 state;
-    union {
-        RoofModel *model;
-        struct RoofNode *link;
-    } u;
-    u8 padC[0x24];
-    struct RoofNode *child;
-    struct RoofNode *next;
-    u16 command;
-    u16 unk3A;
-} RoofNode;
-
-typedef struct {
-    f32 x, y, z;
-} RoofVertex;
-
-typedef struct {
-    s16 v[3];
-    s16 pad;
-    f32 cx;
-    f32 cz;
-    f32 radius;
-} S224140Tri;
-
-typedef struct {
-    f32 x;
-    f32 y;
-    f32 z;
-} S224140Vec;
-
-typedef struct {
-    f32 x;
-    f32 y;
-    f32 z;
-} S224458Vec;
-
+/* a point seen from above */
 typedef struct {
     f32 x;
     f32 z;
-} S224458Point;
-
-typedef struct {
-    f32 x;
-    f32 y;
-} Point2;
-
-typedef struct {
-    Point2 from;
-    Point2 to;
-} Line2;
-
-typedef struct  {
-    f32 x;
-    f32 y;
-    f32 z;
-} S224838Vec;
-
-
-
-typedef struct {
-    u8 pad0[0x54];
-    s32 pitch;
-    s32 yaw;
-} S212DB8;
-
-typedef struct {
-    f32 unk0;
-    f32 unk4;
-} S224B10_arg3;
-
-typedef struct {
-    f32 x;
-    f32 z;
-    f32 length;
-    f32 angle;
-} S224BE8;
-
-typedef struct  {
-    f32 x;
-    f32 z;
-} S23B210;
-
-typedef struct {
-    u16 unk0;
-    u16 unk2;
-    u16 unk4;
-    u16 unk6;
-} S23B218;
-
-typedef struct {
-    s16 x;
-    s16 y;
-    s16 z;
-    s16 w;
-} S224F30;
-
-typedef struct  {
-    f32 x;
-    f32 y;
-    f32 z;
-    f32 s;
-    f32 t;
-    s32 colour;
-} S224FC0Vertex;
-
-typedef struct  {
-    s16 size;
-    s16 distance;
-    s16 alpha;
-    u16 flags;
-} S224FC0Flare;
-
-typedef struct {
-    f32 x;
-    f32 y;
-    f32 z;
-    f32 u;
-    f32 v;
-    s32 color;
-} S2252C8Vert;
-
-typedef struct {
-    s8 active;
-    u8 pad1[7];
-} S23B1882;
-
-typedef struct {
-    u8 pad0[0xC];
-    f32 x;
-    f32 y;
-    f32 z;
-} S23B1842;
+} RoofPoint;
 
 extern f32 gFldRainCameraYaw;
-extern FieldCamera camField;
 extern NJS_VECTOR gFldRainPrevLookAt;
 extern RainDrop *gFldRainDrops;
 extern RainDropState *gFldRainDropFlags;
@@ -343,16 +100,12 @@ extern f32 gFldRainStreakLength;
 extern s32 gFldRainSplashCount;
 extern f32 gFldRainSplashRate;
 extern s32 gFldRainSplashMode;
-extern void *FieldHeapAlloc(s32);
-extern void FieldHeapFree(void *);
-extern FieldCamera *CamGet(void);
-extern RainModelTable *fldModelTable;
 extern f32 gFldRainDropAccum;
 extern f32 gFldRainSplashAccum;
 extern s32 gFldRainVertexCount;
 extern s32 gFldRainTriCount;
 extern s32 gFldRainCameraMode;
-extern RoofVertex *gFldRainVerts;
+extern NJS_VECTOR *gFldRainVerts;
 extern RoofTriangle *gFldRainTris;
 extern s32 gFldRainAdditive;
 extern s32 gFldRainHeadAlpha;
@@ -364,49 +117,46 @@ extern s32 gFldRainQuadsOn;
 extern NJS_VECTOR gFldRainSplashCorners[4];
 extern f32 OccRandSpread(f32);
 extern s32 gFldRainTriCull;
-extern f32 gFldRainVelocityY;
-extern f32 gFldRainVelocityZ;
-extern u16 gFldLensFlareMask;
+extern s16 gFldLensFlareMask;
 extern u16 gFldLensFlareOn;
 extern f32 gFldLensFlareScale;
 extern f32 gFldLensFlareDefaultDistance;
 extern f32 gFldLensFlareDistance;
 extern f32 gFldLensFlareAngle;
-extern s32 gFldLensFlareOffset;
+extern LensFlareOffset gFldLensFlareOffset;
 extern s16 gFldLensFlareLevel;
-extern S23B218 gFldLensFlareColors[8];
+extern LensFlarePart gFldLensFlareColors[8];
 
 void FldRainDropSpawn(s32 i);
-void FldRainDropKill(s32 arg0);
+void FldRainDropKill(s32 i);
 void FldRainSplashSpawn(s32 i);
-void FldRainSplashKill(s32 arg0);
-void FldRainTrisGather(RoofNode *node);
+void FldRainSplashKill(s32 i);
+void FldRainTrisGather(FieldNode *node);
 void FldRainTrisInit(void);
-s32 FldRainGroundHeight(S224140Vec *at, f32 *height);
-s32 FldRainTriContains(S224458Vec *v, S224458Vec *at);
-s32 FldRainTriSideTest(Line2 *line, Point2 *p, Point2 *q);
-s32 FldRainTriHeight(S224838Vec *tri, S224838Vec *at, f32 *height);
+s32 FldRainGroundHeight(NJS_VECTOR *at, f32 *height);
+s32 FldRainTriContains(NJS_VECTOR *v, NJS_VECTOR *at);
+s32 FldRainTriSideTest(RoofPoint *line, RoofPoint *p, RoofPoint *q);
+s32 FldRainTriHeight(NJS_VECTOR *tri, NJS_VECTOR *at, f32 *height);
 void FldRainDropQuadBuild(void);
 void FldRainDraw(void);
 
-void FldRainStart(S2226B0 *obj) {
+/* the drops there can be at once follow from the rate and how long one falls */
+void FldRainStart(RainStart *start) {
     s32 count;
     s32 drops;
     s32 i;
     void *splashes;
-    S2226B0Camera *camera;
+    FieldCamera *camera;
 
     if (gFldRainDropCount > 0) {
         return;
     }
-    count = (s32) (*(f32(**)(f32)) ceilf_3Slot)(
-        (*(f32(**)(f32)) ceilf_3Slot)(__builtin_fabsf((obj->bottom - obj->top) / obj->spacing)) *
-        obj->density);
-    gFldRainSplashRate = obj->density * 0.2f + 0.1f;
+    count = ceilf_3(ceilf_3(__builtin_fabsf((start->bottom - start->top) / start->velocity[1])) * start->dropRate);
+    gFldRainSplashRate = start->dropRate * 0.2f + 0.1f;
     drops = gFldRainSplashRate * 32.0f;
-    gFldRainDrops = FieldHeapAlloc(count * 0x18);
-    gFldRainDropFlags = FieldHeapAlloc(count * 8);
-    gFldRainSplashes = splashes = FieldHeapAlloc(drops * 16);
+    gFldRainDrops = FieldHeapAlloc(count * sizeof(RainDrop));
+    gFldRainDropFlags = FieldHeapAlloc(count * sizeof(RainDropState));
+    gFldRainSplashes = splashes = FieldHeapAlloc(drops * sizeof(RainSplash));
     if (gFldRainDrops == NULL || gFldRainDropFlags == NULL || splashes == NULL) {
         if (gFldRainSplashes != NULL) {
             FieldHeapFree(gFldRainSplashes);
@@ -429,20 +179,20 @@ void FldRainStart(S2226B0 *obj) {
         FldRainSplashKill(i);
     }
     gFldRainDropCount = count;
-    gFldRainSpawnHeight = obj->top;
-    gFldRainFloorHeight = obj->bottom;
-    gFldRainSpread = obj->unkC;
-    gFldRainDropRate = obj->density;
-    ((f32 *) &gFldRainVelocity)[0] = obj->x;
-    ((f32 *) &gFldRainVelocity)[1] = obj->spacing;
-    ((f32 *) &gFldRainVelocity)[2] = obj->z;
-    gFldRainStreakLength = obj->speed;
-    gFldRainSplashMode = obj->frames;
+    gFldRainSpawnHeight = start->top;
+    gFldRainFloorHeight = start->bottom;
+    gFldRainSpread = start->spread;
+    gFldRainDropRate = start->dropRate;
+    gFldRainVelocity.x = start->velocity[0];
+    gFldRainVelocity.y = start->velocity[1];
+    gFldRainVelocity.z = start->velocity[2];
+    gFldRainStreakLength = start->streak;
+    gFldRainSplashMode = start->splashMode;
     gFldRainSplashCount = drops;
-    camera = ((S2226B0Camera * (*)(void)) CamGet)();
-    (*(S249768 *) &gFldRainPrevLookAt).x = camera->position[0];
-    (*(S249768 *) &gFldRainPrevLookAt).y = camera->position[1];
-    (*(S249768 *) &gFldRainPrevLookAt).z = camera->position[2];
+    camera = CamGet();
+    gFldRainPrevLookAt.x = camera->lookAt[0];
+    gFldRainPrevLookAt.y = camera->lookAt[1];
+    gFldRainPrevLookAt.z = camera->lookAt[2];
     gFldRainCameraYaw = camField.yaw * 360.0 / 65536.0;
 }
 
@@ -561,14 +311,14 @@ void FldRainUpdate(void) {
     } else {
         count = 0;
     }
-    gFldRainVerts = FieldHeapAlloc(0x3000);
-    gFldRainTris = FieldHeapAlloc(0x5000);
+    gFldRainVerts = FieldHeapAlloc(RAIN_VERTS_MAX * sizeof(NJS_VECTOR));
+    gFldRainTris = FieldHeapAlloc(RAIN_TRIS_MAX * sizeof(RoofTriangle));
     if (gFldRainVerts != NULL && gFldRainTris != NULL) {
         gFldRainVertexCount = 0;
         gFldRainTriCount = 0;
         for (j = 0; j < fldModelTable->count; j++) {
-            if (fldModelTable->models[j]->flags & 1) {
-                FldRainTrisGather(fldModelTable->models[j]->node);
+            if (fldModelTable->items[j]->attr & 1) {
+                FldRainTrisGather(fldModelTable->items[j]->root);
             }
         }
         FldRainTrisInit();
@@ -596,7 +346,6 @@ void FldRainDrawAll(void) {
     RainSplash *splash;
     RoofTriangle *tri;
     NJS_VECTOR *points;
-    NJS_VECTOR *vertex;
     s32 *edgeColors;
     s32 head, tail, color;
     f32 u, v;
@@ -611,7 +360,7 @@ void FldRainDrawAll(void) {
     }
     head = (gFldRainHeadShade << 16) + (gFldRainHeadShade << 8) + gFldRainHeadShade;
     tail = (gFldRainTailShade << 16) + (gFldRainTailShade << 8) + gFldRainTailShade;
-    colors = FieldHeapAlloc(gFldRainDropCount * 8);
+    colors = FieldHeapAlloc(gFldRainDropCount * sizeof(RainColor));
     if (colors == NULL) {
         return;
     }
@@ -649,7 +398,7 @@ void FldRainDrawAll(void) {
     if ((*(s32(**)(s32)) njSetTextureNumGSlot)(0x2001) != 1) {
         (*(s32(**)(s32)) njSetTextureNumGSlot)(0x1000);
     }
-    if (gFldRainSplashMode & 2) {
+    if (gFldRainSplashMode & RAIN_SPLASH_UP) {
         FldRainDropQuadBuild();
     }
     (*(void (**)(s32)) njDrawTexture3DExStartSlot)(1);
@@ -670,7 +419,7 @@ void FldRainDrawAll(void) {
             q[1].color = color;
             q[2].color = color;
             q[3].color = color;
-            if (gFldRainSplashMode & 1) {
+            if (gFldRainSplashMode & RAIN_SPLASH_FLAT) {
                 q[0].x = splash->pos.x - 32.0f;
                 q[0].y = splash->pos.y;
                 q[0].z = splash->pos.z - 32.0f;
@@ -689,7 +438,7 @@ void FldRainDrawAll(void) {
                 q[3].v = v + 0.75f;
                 DrawSplash(q);
             }
-            if (gFldRainSplashMode & 2) {
+            if (gFldRainSplashMode & RAIN_SPLASH_UP) {
                 q[0].x = splash->pos.x + gFldRainSplashCorners[0].x;
                 q[0].y = splash->pos.y + gFldRainSplashCorners[0].y;
                 q[0].z = splash->pos.z + gFldRainSplashCorners[0].z;
@@ -733,22 +482,21 @@ void FldRainDrawAll(void) {
         edgeColors[i] = 0xFF808080;
     }
     for (i = 0; i < gFldRainTriCount; i++) {
-        tri = (RoofTriangle *) (i * sizeof(RoofTriangle) + (s32) gFldRainTris);
-        a = tri->v[0];
-        b = tri->v[1];
-        c = tri->v[2];
+        a = gFldRainTris[i].v[0];
+        b = gFldRainTris[i].v[1];
+        c = gFldRainTris[i].v[2];
         if (a >= gFldRainVertexCount || b >= gFldRainVertexCount || c >= gFldRainVertexCount) {
             break;
         }
-        points[0].x = (*(NJS_VECTOR * *) &gFldRainVerts)[a].x;
-        points[0].y = (*(NJS_VECTOR * *) &gFldRainVerts)[a].y + 1.0f;
-        points[0].z = (*(NJS_VECTOR * *) &gFldRainVerts)[a].z;
-        points[1].x = (*(NJS_VECTOR * *) &gFldRainVerts)[b].x;
-        points[1].y = (*(NJS_VECTOR * *) &gFldRainVerts)[b].y + 1.0f;
-        points[1].z = (*(NJS_VECTOR * *) &gFldRainVerts)[b].z;
-        points[2].x = (*(NJS_VECTOR * *) &gFldRainVerts)[c].x;
-        points[2].y = (*(NJS_VECTOR * *) &gFldRainVerts)[c].y + 1.0f;
-        points[2].z = (*(NJS_VECTOR * *) &gFldRainVerts)[c].z;
+        points[0].x = gFldRainVerts[a].x;
+        points[0].y = gFldRainVerts[a].y + 1.0f;
+        points[0].z = gFldRainVerts[a].z;
+        points[1].x = gFldRainVerts[b].x;
+        points[1].y = gFldRainVerts[b].y + 1.0f;
+        points[1].z = gFldRainVerts[b].z;
+        points[2].x = gFldRainVerts[c].x;
+        points[2].y = gFldRainVerts[c].y + 1.0f;
+        points[2].z = gFldRainVerts[c].z;
         points[3].x = points[0].x;
         points[3].y = points[0].y;
         points[3].z = points[0].z;
@@ -760,13 +508,13 @@ void FldRainDrawAll(void) {
 
 void FldRainFree(void) {
     if (gFldRainDropCount > 0) {
-        FieldHeapFree((void *)(*(s32 *) &gFldRainSplashes));
-        FieldHeapFree((*(S23B188 * *) &gFldRainDropFlags));
-        FieldHeapFree((*(S23B184 * *) &gFldRainDrops));
-        (*(s32 *) &gFldRainSplashes) = 0;
-        (*(S23B188 * *) &gFldRainDropFlags) = 0;
-        (*(S23B184 * *) &gFldRainDrops) = 0;
-        (*(s32 *) &gFldRainDropAccum) = 0;
+        FieldHeapFree(gFldRainSplashes);
+        FieldHeapFree(gFldRainDropFlags);
+        FieldHeapFree(gFldRainDrops);
+        gFldRainSplashes = NULL;
+        gFldRainDropFlags = NULL;
+        gFldRainDrops = NULL;
+        gFldRainDropAccum = 0;
         gFldRainDropCount = 0;
         gFldRainSplashCount = 0;
         gFldRainVertexCount = 0;
@@ -775,161 +523,166 @@ void FldRainFree(void) {
 }
 
 void FldRainDropSpawn(s32 i) {
-    S223830Cam *cam = ((S223830Cam * (*)(void)) CamGet)();
-    S23B184 *e;
-    Vec223830 *pos;
+    FieldCamera *camera = CamGet();
+    RainDrop *drop;
+    NJS_VECTOR *tail;
 
-    (*(S23B188 * *) &gFldRainDropFlags)[i].active = 1;
-    e = &(*(S23B184 * *) &gFldRainDrops)[i];
-    pos = &e->pos;
-    e->pos.x = cam->x + OccRandSpread(gFldRainSpread);
-    pos->y = cam->y + gFldRainSpawnHeight;
-    pos->z = cam->z + OccRandSpread(gFldRainSpread);
-    e->prev.x = e->pos.x;
-    e->prev.y = pos->y;
-    e->prev.z = pos->z;
+    gFldRainDropFlags[i].active = 1;
+    drop = &gFldRainDrops[i];
+    tail = &drop->tail;
+    drop->tail.x = camera->lookAt[0] + OccRandSpread(gFldRainSpread);
+    tail->y = camera->lookAt[1] + gFldRainSpawnHeight;
+    tail->z = camera->lookAt[2] + OccRandSpread(gFldRainSpread);
+    drop->head.x = drop->tail.x;
+    drop->head.y = tail->y;
+    drop->head.z = tail->z;
 }
 
-void FldRainDropKill(s32 arg0) {
-    S2238F8_temp_v0 *temp_v0;
-    S2238F8_temp_v1 *temp_v1;
-    *((u8 *) ((arg0 * 8) + (*(s32 *) &gFldRainDropFlags))) = 0;
-    temp_v0 = (*(s32 *) &gFldRainDrops) + (arg0 * 0x18);
-    temp_v0->unkC = -8000.0f;
-    temp_v1 = (u8 *) temp_v0 + 0xC;
-    temp_v1->unk8 = -8000.0f;
-    temp_v1->unk4 = -8000.0f;
-    temp_v0->unk0 = (f32) (temp_v0->unkC);
-    temp_v0->unk4 = (f32) (temp_v1->unk4);
-    temp_v0->unk8 = (f32) (temp_v1->unk8);
+/* frees a drop and puts it far out of sight */
+void FldRainDropKill(s32 i) {
+    RainDrop *drop;
+    NJS_VECTOR *tail;
+
+    gFldRainDropFlags[i].active = 0;
+    drop = &gFldRainDrops[i];
+    tail = &drop->tail;
+    drop->tail.x = -8000.0f;
+    tail->z = -8000.0f;
+    tail->y = -8000.0f;
+    drop->head.x = drop->tail.x;
+    drop->head.y = tail->y;
+    drop->head.z = tail->z;
 }
 
+/* a splash somewhere near the point the camera looks at, if there is ground */
 void FldRainSplashSpawn(s32 i) {
-    S23B18C *e = &(*(S23B18C * *) &gFldRainSplashes)[i];
-    S223830Cam *cam;
-    Vec223958 pos;
-    f32 ground[4];
+    RainSplash *splash = &gFldRainSplashes[i];
+    FieldCamera *camera;
+    NJS_VECTOR pos;
+    f32 ground;
 
-    e->unk1 = 0;
-    e->unk2 = 0;
-    e->active = 1;
-    e->unk3 = 4;
-    cam = ((S223830Cam * (*)(void)) CamGet)();
-    pos.x = cam->x + OccRandSpread(gFldRainSpread);
-    pos.y = cam->y;
-    pos.z = cam->z + OccRandSpread(gFldRainSpread);
-    if (FldRainGroundHeight(&pos, ground) == 1) {
-        e->x = pos.x;
-        e->y = ground[0] + 1.0f;
-        e->z = pos.z;
+    splash->frame = 0;
+    splash->tick = 0;
+    splash->active = 1;
+    splash->period = 4;
+    camera = CamGet();
+    pos.x = camera->lookAt[0] + OccRandSpread(gFldRainSpread);
+    pos.y = camera->lookAt[1];
+    pos.z = camera->lookAt[2] + OccRandSpread(gFldRainSpread);
+    if (FldRainGroundHeight(&pos, &ground) == 1) {
+        splash->pos.x = pos.x;
+        splash->pos.y = ground + 1.0f;
+        splash->pos.z = pos.z;
     } else {
-        e->active = 0;
+        splash->active = 0;
     }
 }
 
-void FldRainSplashKill(s32 arg0) {
-    s32 temp_new;
-    temp_new = arg0 * 0x10;
-    *((*(u8 * *) &gFldRainSplashes) + temp_new) = 0;
+void FldRainSplashKill(s32 i) {
+    RainSplash *splash = gFldRainSplashes;
+
+    splash += i;
+    splash->active = 0;
 }
 
-void FldRainGetSetup(f32 *out, f32 *out2) {
-    out[0] = gFldRainDropCount;
-    out[1] = gFldRainSpawnHeight;
-    out[2] = gFldRainFloorHeight;
-    out[3] = gFldRainSpread;
-    out[4] = gFldRainDropRate;
-    out[5] = ((f32 *) &gFldRainVelocity)[0];
-    out[6] = ((f32 *) &gFldRainVelocity)[1];
-    out[7] = ((f32 *) &gFldRainVelocity)[2];
-    out[8] = gFldRainStreakLength;
-    out[9] = gFldRainSplashCount;
-    out[10] = gFldRainSplashRate;
-    out[11] = gFldRainTriCull;
-    out[12] = gFldRainShowRoofs;
-    out[13] = gFldRainSplashMode;
-    out[14] = gFldRainQuadsOn;
-    out2[0] = gFldRainVertexCount;
-    out2[1] = gFldRainTriCount;
+/* counts gets the vertices and triangles gathered */
+void FldRainGetSetup(f32 *setup, f32 *counts) {
+    setup[RAIN_DROP_COUNT] = gFldRainDropCount;
+    setup[RAIN_TOP] = gFldRainSpawnHeight;
+    setup[RAIN_BOTTOM] = gFldRainFloorHeight;
+    setup[RAIN_SPREAD] = gFldRainSpread;
+    setup[RAIN_DROP_RATE] = gFldRainDropRate;
+    setup[RAIN_VELOCITY_X] = gFldRainVelocity.x;
+    setup[RAIN_VELOCITY_Y] = gFldRainVelocity.y;
+    setup[RAIN_VELOCITY_Z] = gFldRainVelocity.z;
+    setup[RAIN_STREAK] = gFldRainStreakLength;
+    setup[RAIN_SPLASH_COUNT] = gFldRainSplashCount;
+    setup[RAIN_SPLASH_RATE] = gFldRainSplashRate;
+    setup[RAIN_TRI_CULL] = gFldRainTriCull;
+    setup[RAIN_SHOW_ROOFS] = gFldRainShowRoofs;
+    setup[RAIN_SPLASH_MODE] = gFldRainSplashMode;
+    setup[RAIN_QUADS] = gFldRainQuadsOn;
+    counts[0] = gFldRainVertexCount;
+    counts[1] = gFldRainTriCount;
 }
 
-void FldRainSetSetup(S223B30_arg0 *arg0, s32 arg1) {
-    if (arg1 & 2) {
-        gFldRainSpawnHeight = (arg0->unk4);
+/* changes the values whose bits are set, in the order of RainSetup */
+void FldRainSetSetup(f32 *setup, s32 which) {
+    if (which & (1 << RAIN_TOP)) {
+        gFldRainSpawnHeight = setup[RAIN_TOP];
     }
-    if (arg1 & 4) {
-        gFldRainFloorHeight = (arg0->unk8);
+    if (which & (1 << RAIN_BOTTOM)) {
+        gFldRainFloorHeight = setup[RAIN_BOTTOM];
     }
-    if (arg1 & 8) {
-        gFldRainSpread = (arg0->unkC);
+    if (which & (1 << RAIN_SPREAD)) {
+        gFldRainSpread = setup[RAIN_SPREAD];
     }
-    if (arg1 & 0x10) {
-        gFldRainDropRate = (arg0->unk10);
+    if (which & (1 << RAIN_DROP_RATE)) {
+        gFldRainDropRate = setup[RAIN_DROP_RATE];
     }
-    if (arg1 & 0x20) {
-        (*(f32 *) &gFldRainVelocity) = (arg0->unk14);
+    if (which & (1 << RAIN_VELOCITY_X)) {
+        gFldRainVelocity.x = setup[RAIN_VELOCITY_X];
     }
-    if (arg1 & 0x40) {
-        gFldRainVelocityY = (arg0->unk18);
+    if (which & (1 << RAIN_VELOCITY_Y)) {
+        gFldRainVelocity.y = setup[RAIN_VELOCITY_Y];
     }
-    if (arg1 & 0x80) {
-        gFldRainVelocityZ = (arg0->unk1C);
+    if (which & (1 << RAIN_VELOCITY_Z)) {
+        gFldRainVelocity.z = setup[RAIN_VELOCITY_Z];
     }
-    if (arg1 & 0x100) {
-        gFldRainStreakLength = (arg0->unk20);
+    if (which & (1 << RAIN_STREAK)) {
+        gFldRainStreakLength = setup[RAIN_STREAK];
     }
-    if (arg1 & 0x400) {
-        gFldRainSplashRate = (arg0->unk28);
+    if (which & (1 << RAIN_SPLASH_RATE)) {
+        gFldRainSplashRate = setup[RAIN_SPLASH_RATE];
     }
-    if (arg1 & 0x800) {
-        gFldRainTriCull = (s32) (arg0->unk2C) & 1;
+    if (which & (1 << RAIN_TRI_CULL)) {
+        gFldRainTriCull = (s32) setup[RAIN_TRI_CULL] & 1;
     }
-    if (arg1 & 0x1000) {
-        gFldRainShowRoofs = (s32) (arg0->unk30) & 1;
+    if (which & (1 << RAIN_SHOW_ROOFS)) {
+        gFldRainShowRoofs = (s32) setup[RAIN_SHOW_ROOFS] & 1;
     }
-    if (arg1 & 0x2000) {
-        gFldRainSplashMode = (s32) (arg0->unk34) & 3;
+    if (which & (1 << RAIN_SPLASH_MODE)) {
+        gFldRainSplashMode = (s32) setup[RAIN_SPLASH_MODE] & 3;
     }
-    if (arg1 & 0x4000) {
-        gFldRainQuadsOn = (s32) (arg0->unk38) & 1;
+    if (which & (1 << RAIN_QUADS)) {
+        gFldRainQuadsOn = (s32) setup[RAIN_QUADS] & 1;
     }
 }
 
-void FldRainGetFlags(s32 *out) {
-    out[0] = gFldRainCameraMode;
-    out[1] = gFldRainAdditive;
-    out[2] = gFldRainHeadAlpha;
-    out[3] = gFldRainTailAlpha;
-    out[4] = gFldRainHeadShade;
-    out[5] = gFldRainTailShade;
+void FldRainGetFlags(s32 *look) {
+    look[RAIN_CAMERA_MODE] = gFldRainCameraMode;
+    look[RAIN_ADDITIVE] = gFldRainAdditive;
+    look[RAIN_HEAD_ALPHA] = gFldRainHeadAlpha;
+    look[RAIN_TAIL_ALPHA] = gFldRainTailAlpha;
+    look[RAIN_HEAD_SHADE] = gFldRainHeadShade;
+    look[RAIN_TAIL_SHADE] = gFldRainTailShade;
 }
 
-void FldRainSetFlags(S223CC0_arg0 *arg0, s32 arg1) {
-    if (arg1 & 1) {
-        gFldRainCameraMode = arg0->unk0 & 1;
+void FldRainSetFlags(s32 *look, s32 which) {
+    if (which & (1 << RAIN_CAMERA_MODE)) {
+        gFldRainCameraMode = look[RAIN_CAMERA_MODE] & 1;
     }
-    if (arg1 & 2) {
-        gFldRainAdditive = arg0->unk4 & 1;
+    if (which & (1 << RAIN_ADDITIVE)) {
+        gFldRainAdditive = look[RAIN_ADDITIVE] & 1;
     }
-    if (arg1 & 4) {
-        gFldRainHeadAlpha = (s32) arg0->unk8;
+    if (which & (1 << RAIN_HEAD_ALPHA)) {
+        gFldRainHeadAlpha = look[RAIN_HEAD_ALPHA] & 0xFF;
     }
-    if (arg1 & 8) {
-        gFldRainTailAlpha = (s32) arg0->unkC;
+    if (which & (1 << RAIN_TAIL_ALPHA)) {
+        gFldRainTailAlpha = look[RAIN_TAIL_ALPHA] & 0xFF;
     }
-    if (arg1 & 0x10) {
-        gFldRainHeadShade = (s32) arg0->unk10;
+    if (which & (1 << RAIN_HEAD_SHADE)) {
+        gFldRainHeadShade = look[RAIN_HEAD_SHADE] & 0xFF;
     }
-    if (arg1 & 0x20) {
-        gFldRainTailShade = (s32) arg0->unk14;
+    if (which & (1 << RAIN_TAIL_SHADE)) {
+        gFldRainTailShade = look[RAIN_TAIL_SHADE] & 0xFF;
     }
 }
 
 /* gathers the vertices and triangles of the model parts that rain falls on, near the camera */
-void FldRainTrisGather(RoofNode *node) {
+void FldRainTrisGather(FieldNode *node) {
     FieldCamera *camera;
-    RoofModel *model;
-    RoofVertex *vertex;
+    FieldNodeModel *model;
     RoofTriangle *tri;
     RoofTriangle *last;
     f32 *data;
@@ -944,9 +697,9 @@ void FldRainTrisGather(RoofNode *node) {
     u32 mode;
     s16 size;
     camera = CamGet();
-    if (node->flags == 0x1001) {
-        if (node->u.link != NULL) {
-            FldRainTrisGather(node->u.link);
+    if ((s16) node->flags == (FIELD_NODE_BOUNDS | 1)) {
+        if (node->model != NULL) {
+            FldRainTrisGather((FieldNode *) node->model);
         }
         return;
     }
@@ -956,22 +709,22 @@ void FldRainTrisGather(RoofNode *node) {
     if (node->next != NULL) {
         FldRainTrisGather(node->next);
     }
-    if (!(node->unk3A & 1)) {
+    if (!(node->hidden & 1)) {
         return;
     }
-    model = node->u.model;
+    model = node->model;
     first = gFldRainVertexCount;
     if (model == NULL) {
         return;
     }
-    data = (f32 *) model->vertices;
-    p = model->strips;
+    data = (f32 *) model->vlist;
+    p = model->plist;
     if (data == NULL || p == NULL) {
         return;
     }
     type = ((VertexChunk *) data)->type;
     count = ((VertexChunk *) data)->count;
-    if (type != 0x29 && type != 0x2A) {
+    if (type != VERTEX_NORMAL && type != VERTEX_NORMAL_COLOR) {
         return;
     }
     dx = fabsf(model->centre[0] - camera->lookAt[0]);
@@ -986,15 +739,14 @@ void FldRainTrisGather(RoofNode *node) {
     }
     data += 2;
     for (i = 0; i < count; i++) {
-        vertex = (RoofVertex *) (gFldRainVertexCount * sizeof(RoofVertex) + (s32) gFldRainVerts);
-        vertex->x = *data++;
-        vertex->y = *data++;
-        vertex->z = *data;
+        gFldRainVerts[gFldRainVertexCount].x = *data++;
+        gFldRainVerts[gFldRainVertexCount].y = *data++;
+        gFldRainVerts[gFldRainVertexCount].z = *data;
         gFldRainVertexCount++;
-        if (gFldRainVertexCount >= 0x400) {
+        if (gFldRainVertexCount >= RAIN_VERTS_MAX) {
             break;
         }
-        if (type == 0x29) {
+        if (type == VERTEX_NORMAL) {
             data += 4;
         } else {
             data += 5;
@@ -1030,14 +782,14 @@ void FldRainTrisGather(RoofNode *node) {
             case 0:
                 extra = 0;
                 break;
-            case 0x4000:
+            case 0x4000: /* never: the shift has left 0 to 3 (looks unintended) */
                 extra = 1;
                 break;
             }
             for (j = 0; j < strips; j++) {
                 len = *p++;
                 len = len > -1 ? len : -len;
-                if (gFldRainTriCount + len - 2 >= 0x400) {
+                if (gFldRainTriCount + len - 2 >= RAIN_TRIS_MAX) {
                     done = 1;
                     break;
                 }
@@ -1072,9 +824,10 @@ void FldRainTrisGather(RoofNode *node) {
     } while (!done);
 }
 
+/* works out each triangle's middle and reach, seen from above */
 void FldRainTrisInit(void) {
-    S224140Vec p[3];
-    S224140Tri *tri;
+    NJS_VECTOR p[3];
+    RoofTriangle *tri;
     f32 cx;
     f32 cz;
     f32 dx;
@@ -1083,9 +836,9 @@ void FldRainTrisInit(void) {
     s32 j;
 
     for (i = 0; i < gFldRainTriCount; i++) {
-        tri = &(*(S224140Tri * *) &gFldRainTris)[i];
+        tri = &gFldRainTris[i];
         for (j = 0; j < 3; j++) {
-            S224140Vec *v = &(*(S224140Vec * *) &gFldRainVerts)[tri->v[j]];
+            NJS_VECTOR *v = &gFldRainVerts[tri->v[j]];
 
             p[j].x = v->x;
             p[j].y = v->y;
@@ -1105,10 +858,11 @@ void FldRainTrisInit(void) {
     }
 }
 
-s32 FldRainGroundHeight(S224140Vec *at, f32 *height) {
-    S224140Vec p[3];
+/* the highest triangle above or below a point; 0 if there is none */
+s32 FldRainGroundHeight(NJS_VECTOR *at, f32 *height) {
+    NJS_VECTOR p[3];
     f32 y;
-    S224140Tri *tri;
+    RoofTriangle *tri;
     f32 dx;
     f32 dz;
     f32 reach;
@@ -1117,9 +871,9 @@ s32 FldRainGroundHeight(S224140Vec *at, f32 *height) {
     s32 j;
 
     for (i = 0; i < gFldRainTriCount; i++) {
-        tri = &(*(S224140Tri * *) &gFldRainTris)[i];
+        tri = &gFldRainTris[i];
         for (j = 0; j < 3; j++) {
-            S224140Vec *v = &(*(S224140Vec * *) &gFldRainVerts)[tri->v[j]];
+            NJS_VECTOR *v = &gFldRainVerts[tri->v[j]];
 
             p[j].x = v->x;
             p[j].y = v->y;
@@ -1151,9 +905,10 @@ s32 FldRainGroundHeight(S224140Vec *at, f32 *height) {
     return found;
 }
 
-s32 FldRainTriContains(S224458Vec *v, S224458Vec *at) {
-    S224458Point tri[3];
-    S224458Point p;
+/* whether a triangle holds a point, seen from above */
+s32 FldRainTriContains(NJS_VECTOR *v, NJS_VECTOR *at) {
+    RoofPoint tri[3];
+    RoofPoint p;
     s32 i;
 
     for (i = 0; i < 3; i++) {
@@ -1195,55 +950,55 @@ s32 FldRainTriContains(S224458Vec *v, S224458Vec *at) {
 }
 
 /* whether two points lie on the same side of a line */
-s32 FldRainTriSideTest(Line2 *line, Point2 *p, Point2 *q) {
-    f32 dx, dy;
+s32 FldRainTriSideTest(RoofPoint *line, RoofPoint *p, RoofPoint *q) {
+    f32 dx, dz;
     double a;
     f32 slope, base;
     f32 atQ;
 
-    a = line->to.x - line->from.x;
+    a = line[1].x - line[0].x;
     if (a < 0.0) {
         a = 0.0 - a;
     }
     dx = a;
-    a = line->to.y - line->from.y;
+    a = line[1].z - line[0].z;
     if (a < 0.0) {
         a = 0.0 - a;
     }
-    dy = a;
-    if (dx == 0.0f && dy == 0.0f) {
+    dz = a;
+    if (dx == 0.0f && dz == 0.0f) {
         return 0;
     }
     if (dx == 0.0f) {
-        if ((line->from.x <= p->x && line->from.x <= q->x) || (p->x < line->from.x && q->x < line->from.x))
+        if ((line[0].x <= p->x && line[0].x <= q->x) || (p->x < line[0].x && q->x < line[0].x))
             return 1;
         return 0;
     }
-    if (dy == 0.0f) {
-        if ((line->from.y <= p->y && line->from.y <= q->y) || (p->y < line->from.y && q->y < line->from.y))
+    if (dz == 0.0f) {
+        if ((line[0].z <= p->z && line[0].z <= q->z) || (p->z < line[0].z && q->z < line[0].z))
             return 1;
         return 0;
     }
-    if (dy < dx) {
-        dx = line->to.x - line->from.x;
-        dy = line->to.y - line->from.y;
-        slope = dy / dx;
-        base = -(slope * line->from.x) + line->from.y;
+    if (dz < dx) {
+        dx = line[1].x - line[0].x;
+        dz = line[1].z - line[0].z;
+        slope = dz / dx;
+        base = -(slope * line[0].x) + line[0].z;
         atQ = slope * q->x + base;
-        if (slope * p->x + base <= p->y) {
-            if (q->y < atQ)
+        if (slope * p->x + base <= p->z) {
+            if (q->z < atQ)
                 return 0;
         } else {
-            if (atQ <= q->y)
+            if (atQ <= q->z)
                 return 0;
         }
     } else {
-        dx = line->to.x - line->from.x;
-        dy = line->to.y - line->from.y;
-        slope = dx / dy;
-        base = -(slope * line->from.y) + line->from.x;
-        atQ = slope * q->y + base;
-        if (slope * p->y + base <= p->x) {
+        dx = line[1].x - line[0].x;
+        dz = line[1].z - line[0].z;
+        slope = dx / dz;
+        base = -(slope * line[0].z) + line[0].x;
+        atQ = slope * q->z + base;
+        if (slope * p->z + base <= p->x) {
             if (q->x < atQ)
                 return 0;
         } else {
@@ -1254,7 +1009,8 @@ s32 FldRainTriSideTest(Line2 *line, Point2 *p, Point2 *q) {
     return 1;
 }
 
-s32 FldRainTriHeight(S224838Vec *tri, S224838Vec *at, f32 *height) {
+/* the height of a triangle at a point; 0 if it stands too steep */
+s32 FldRainTriHeight(NJS_VECTOR *tri, NJS_VECTOR *at, f32 *height) {
     f32 ax;
     f32 ay;
     f32 az;
@@ -1264,6 +1020,7 @@ s32 FldRainTriHeight(S224838Vec *tri, S224838Vec *at, f32 *height) {
     f32 ny;
     f32 nz;
     f32 length;
+
     ax = tri[1].x - tri[0].x;
     ay = tri[1].y - tri[0].y;
     az = tri[1].z - tri[0].z;
@@ -1276,24 +1033,26 @@ s32 FldRainTriHeight(S224838Vec *tri, S224838Vec *at, f32 *height) {
     if (ny == 0.0f || length == 0.0f) {
         return 0;
     }
+    /* too steep: more than 80 degrees */
     if (__builtin_fabsf(ny / length) < 0.1736) {
         return 0;
     }
-    *height = ((((-nx) * (at->x - tri->x)) - (nz * (at->z - tri->z))) / ny) + tri->y;
+    *height = ((((-nx) * (at->x - tri[0].x)) - (nz * (at->z - tri[0].z))) / ny) + tri[0].y;
     return 1;
 }
 
+/* the corners of a splash that jumps up, turned to the camera */
 void FldRainDropQuadBuild(void) {
-    S212DB8 *cam;
-    NJS_VECTOR b;
-    NJS_VECTOR a;
+    FieldCamera *cam;
+    NJS_VECTOR turned;
+    NJS_VECTOR tilted;
     s32 i;
-    f32 sa;
-    f32 ca;
-    f32 sb;
-    f32 cb;
+    f32 cosPitch;
+    f32 sinPitch;
+    f32 cosYaw;
+    f32 sinYaw;
 
-    cam = ((S212DB8 * (*)(void)) CamGet)();
+    cam = CamGet();
     gFldRainSplashCorners[0].x = -32.0f;
     gFldRainSplashCorners[0].y = 64.0f;
     gFldRainSplashCorners[0].z = 0.0f;
@@ -1306,112 +1065,113 @@ void FldRainDropQuadBuild(void) {
     gFldRainSplashCorners[3].x = 32.0f;
     gFldRainSplashCorners[3].y = 0.0f;
     gFldRainSplashCorners[3].z = 0.0f;
-    sa = njCos(-cam->pitch);
-    ca = njSin(-cam->pitch);
-    sb = njCos(cam->yaw);
-    cb = njSin(cam->yaw);
+    cosPitch = njCos(-cam->pitch);
+    sinPitch = njSin(-cam->pitch);
+    cosYaw = njCos(cam->yaw);
+    sinYaw = njSin(cam->yaw);
     for (i = 0; i < 4; i++) {
-        a.x = gFldRainSplashCorners[i].x;
-        a.y = gFldRainSplashCorners[i].y * sa - gFldRainSplashCorners[i].z * ca;
-        a.z = gFldRainSplashCorners[i].y * ca + gFldRainSplashCorners[i].z * sa;
-        b.x = a.x * sb + a.z * cb;
-        b.y = a.y;
-        b.z = -(a.x * cb) + a.z * sb;
-        gFldRainSplashCorners[i].x = b.x;
-        gFldRainSplashCorners[i].y = b.y;
-        gFldRainSplashCorners[i].z = b.z;
+        tilted.x = gFldRainSplashCorners[i].x;
+        tilted.y = gFldRainSplashCorners[i].y * cosPitch - gFldRainSplashCorners[i].z * sinPitch;
+        tilted.z = gFldRainSplashCorners[i].y * sinPitch + gFldRainSplashCorners[i].z * cosPitch;
+        turned.x = tilted.x * cosYaw + tilted.z * sinYaw;
+        turned.y = tilted.y;
+        turned.z = -(tilted.x * sinYaw) + tilted.z * cosYaw;
+        gFldRainSplashCorners[i].x = turned.x;
+        gFldRainSplashCorners[i].y = turned.y;
+        gFldRainSplashCorners[i].z = turned.z;
     }
 }
 
-void FldLensFlareGet(u16 *arg0, u16 *arg1, void *arg2, S224B10_arg3 *arg3) {
-    f32 temp_f_0;
-    f32 temp_f_2;
-    *arg0 = gFldLensFlareMask;
-    *arg1 = gFldLensFlareOn;
-    *((f32 *) (((u8 *) arg2) + 0)) = (f32) gFldLensFlareScale;
-    temp_f_0 = gFldLensFlareDefaultDistance;
-    temp_f_2 = gFldLensFlareDistance;
-    *((f32 *) (((u8 *) arg2) + 0xC)) = (f32) gFldLensFlareAngle;
-    *((f32 *) (((u8 *) arg2) + 8)) = (f32) temp_f_2;
-    *((f32 *) (((u8 *) arg2) + 4)) = (f32) temp_f_0;
-    arg3->unk0 = (f32) (*((f32 *) (((u8 *) (&gFldLensFlareOffset)) + 0)));
-    arg3->unk4 = (f32) (-(*((f32 *) (((u8 *) (&gFldLensFlareOffset)) + 4))));
+/* the offset is given with y down */
+void FldLensFlareGet(u16 *mask, u16 *on, f32 *setup, LensFlareOffset *offset) {
+    *mask = gFldLensFlareMask;
+    *on = gFldLensFlareOn;
+    setup[LENS_FLARE_SCALE] = gFldLensFlareScale;
+    setup[LENS_FLARE_DEFAULT_DISTANCE] = gFldLensFlareDefaultDistance;
+    setup[LENS_FLARE_DISTANCE] = gFldLensFlareDistance;
+    setup[LENS_FLARE_ANGLE] = gFldLensFlareAngle;
+    offset->x = gFldLensFlareOffset.x;
+    offset->y = -gFldLensFlareOffset.y;
 }
 
 s16 FldLensFlareGetLevel(void) {
     return gFldLensFlareLevel;
 }
 
-s16 FldLensFlareSetLevel(s16 arg0) {
-    if (arg0 < 0) {
+s16 FldLensFlareSetLevel(s16 level) {
+    if (level < 0) {
         gFldLensFlareLevel = 0;
-    } else if (arg0 >= 0x100) {
+    } else if (level >= 0x100) {
         gFldLensFlareLevel = 0xFF;
     } else {
-        gFldLensFlareLevel = arg0;
+        gFldLensFlareLevel = level;
     }
     return gFldLensFlareLevel;
 }
 
 void FldLensFlareSetMask(s16 value) {
-    (*(s16 *) &gFldLensFlareMask) = value;
+    gFldLensFlareMask = value;
 }
 
-void FldLensFlareSetOn(s32 arg0) {
-    gFldLensFlareOn = arg0 & 1;
+void FldLensFlareSetOn(s32 on) {
+    gFldLensFlareOn = on & 1;
 }
 
-void FldLensFlareSet(S224BE8 *in) {
-    f32 c;
-    f32 s;
+/* places the light by angle and distance, unless FldLensFlareSetOffset does it (gFldLensFlareOn) */
+void FldLensFlareSet(f32 *setup) {
+    f32 cosine;
+    f32 sine;
     f32 zero;
 
-    if (0.0f < in->x) {
-        gFldLensFlareScale = in->x;
+    if (0.0f < setup[LENS_FLARE_SCALE]) {
+        gFldLensFlareScale = setup[LENS_FLARE_SCALE];
     }
-    if (0.0f < in->z) {
-        gFldLensFlareDefaultDistance = in->z;
+    if (0.0f < setup[LENS_FLARE_DEFAULT_DISTANCE]) {
+        gFldLensFlareDefaultDistance = setup[LENS_FLARE_DEFAULT_DISTANCE];
     }
     if (!(gFldLensFlareOn & 1)) {
-        if (0.0f < in->length) {
-            gFldLensFlareDistance = in->length;
+        if (0.0f < setup[LENS_FLARE_DISTANCE]) {
+            gFldLensFlareDistance = setup[LENS_FLARE_DISTANCE];
         } else {
             gFldLensFlareDistance = gFldLensFlareDefaultDistance;
         }
-        if (180.0f <= in->angle) {
-            in->angle -= 360.0f;
+        if (180.0f <= setup[LENS_FLARE_ANGLE]) {
+            setup[LENS_FLARE_ANGLE] -= 360.0f;
         }
-        if (in->angle < -180.0f) {
-            in->angle += 360.0f;
+        if (setup[LENS_FLARE_ANGLE] < -180.0f) {
+            setup[LENS_FLARE_ANGLE] += 360.0f;
         }
-        gFldLensFlareAngle = in->angle;
-        c = njCos((s32)((-gFldLensFlareAngle * 65536.0) / 360.0));
-        s = njSin((s32)((-gFldLensFlareAngle * 65536.0) / 360.0));
+        gFldLensFlareAngle = setup[LENS_FLARE_ANGLE];
+        cosine = njCos((s32)((-gFldLensFlareAngle * 65536.0) / 360.0));
+        sine = njSin((s32)((-gFldLensFlareAngle * 65536.0) / 360.0));
         zero = 0.0f;
-        ((f32 *) &gFldLensFlareOffset)[0] = gFldLensFlareDistance * c - s * zero;
-        ((f32 *) &gFldLensFlareOffset)[1] = gFldLensFlareDistance * s + c * zero;
+        gFldLensFlareOffset.x = gFldLensFlareDistance * cosine - sine * zero;
+        gFldLensFlareOffset.y = gFldLensFlareDistance * sine + cosine * zero;
     }
 }
 
-void FldLensFlareSetOffset(S23B210 *in) {
+/* places the light at a point of the screen */
+void FldLensFlareSetOffset(LensFlareOffset *offset) {
     f32 x;
-    f32 z;
+    f32 y;
     f32 length;
     f32 angle;
+
     if (gFldLensFlareOn & 1) {
-        x = in->x;
-        z = -in->z;
-        (*(S23B210 *) &gFldLensFlareOffset).x = x;
-        (*(S23B210 *) &gFldLensFlareOffset).z = z;
-        length = njSqrt((x * x) + (z * z));
+        x = offset->x;
+        y = -offset->y;
+        gFldLensFlareOffset.x = x;
+        gFldLensFlareOffset.y = y;
+        length = njSqrt((x * x) + (y * y));
         if (length != 0.0f) {
             angle = x / length;
             angle = acosf(angle);
             angle = (((s32) ((angle * 65536.0) / 6.283184)) * 360.0) / 65536.0;
-            if (0.0f <= z) {
+            if (0.0f <= y) {
                 angle = -angle;
             }
         } else {
+            /* the distance taken for an angle (looks unintended) */
             angle = gFldLensFlareDistance;
         }
         gFldLensFlareDistance = length;
@@ -1419,103 +1179,102 @@ void FldLensFlareSetOffset(S23B210 *in) {
     }
 }
 
-void FldLensFlareGetColor(s32 arg0, u16 *arg1) {
-    arg0 &= 7;
-    arg1[0] = gFldLensFlareColors[arg0].unk0;
-    arg1[1] = gFldLensFlareColors[arg0].unk2;
-    arg1[2] = gFldLensFlareColors[arg0].unk4;
-    arg1[3] = gFldLensFlareColors[arg0].unk6;
+void FldLensFlareGetColor(s32 number, LensFlarePart *out) {
+    number &= 7;
+    out->size = gFldLensFlareColors[number].size;
+    out->distance = gFldLensFlareColors[number].distance;
+    out->alpha = gFldLensFlareColors[number].alpha;
+    out->flags = gFldLensFlareColors[number].flags;
 }
 
-void FldLensFlareSetColor(s32 arg0, S224F30 *arg1) {
-    arg0 &= 7;
-    if (arg1->x > 0) {
-        gFldLensFlareColors[arg0].unk0 = arg1->x;
+void FldLensFlareSetColor(s32 number, LensFlarePart *part) {
+    number &= 7;
+    if (part->size > 0) {
+        gFldLensFlareColors[number].size = part->size;
     }
-    gFldLensFlareColors[arg0].unk2 = arg1->y;
-    if (arg1->z < 0) {
-        gFldLensFlareColors[arg0].unk4 = 0;
-    } else if (arg1->z >= 0x100) {
-        gFldLensFlareColors[arg0].unk4 = 0xFF;
+    gFldLensFlareColors[number].distance = part->distance;
+    if (part->alpha < 0) {
+        gFldLensFlareColors[number].alpha = 0;
+    } else if (part->alpha >= 0x100) {
+        gFldLensFlareColors[number].alpha = 0xFF;
     } else {
-        gFldLensFlareColors[arg0].unk4 = arg1->z;
+        gFldLensFlareColors[number].alpha = part->alpha;
     }
-    gFldLensFlareColors[arg0].unk6 = arg1->w & 1;
+    gFldLensFlareColors[number].flags = part->flags & 1;
 }
 
 void FldLensFlareDraw(void) {
-    S224FC0Vertex quad[4];
-    f32 sine;
+    SplashVertex quad[4];
     f32 cosine;
+    f32 sine;
     f32 scale;
     f32 fade;
     s32 i;
-    S224FC0Flare *flare;
+    LensFlarePart *flare;
 
-    if ((*(s16 *) &gFldLensFlareMask) != 0) {
-        sine = ((f32 (*)(s32)) (*((s32 *) 0x100598)))(((-gFldLensFlareAngle) * 65536.0) / 360.0);
-        cosine = ((f32 (*)(s32)) (*((s32 *) 0x100A44)))(((-gFldLensFlareAngle) * 65536.0) / 360.0);
+    if (gFldLensFlareMask != 0) {
+        cosine = SLOT_AS_INT(njCos)(((-gFldLensFlareAngle) * 65536.0) / 360.0);
+        sine = SLOT_AS_INT(njSin)(((-gFldLensFlareAngle) * 65536.0) / 360.0);
         scale = (gFldLensFlareDistance / gFldLensFlareDefaultDistance) * gFldLensFlareScale;
         quad[0].z = 4.0f;
-        quad[0].s = 0.0f;
-        quad[0].t = 0.0f;
+        quad[0].u = 0.0f;
+        quad[0].v = 0.0f;
         quad[1].z = 4.0f;
-        quad[1].s = 0.0f;
-        quad[1].t = 1.0f;
+        quad[1].u = 0.0f;
+        quad[1].v = 1.0f;
         quad[2].z = 4.0f;
-        quad[2].s = 1.0f;
-        quad[2].t = 0.0f;
+        quad[2].u = 1.0f;
+        quad[2].v = 0.0f;
         quad[3].z = 4.0f;
-        quad[3].s = 1.0f;
-        quad[3].t = 1.0f;
-        ((void (*)(s32, s32)) (*((s32 *) 0x100588)))(1, 0xA);
+        quad[3].u = 1.0f;
+        quad[3].v = 1.0f;
+        SLOT_AS_INT(njColorBlendingMode)(1, 0xA);
         fade = gFldLensFlareLevel / 255.0f;
         for (i = 0; i < 8; i++) {
-            f32 r;
+            f32 distance;
             f32 x;
             f32 y;
-            f32 h;
-            s32 colour;
+            f32 half;
+            s32 color;
 
-            if (((*(s16 *) &gFldLensFlareMask) >> i) & 1) {
-                flare = &((S224FC0Flare *) &gFldLensFlareColors)[i];
-                if (flare->flags & 1) {
-                    r = flare->distance / scale;
+            if ((gFldLensFlareMask >> i) & 1) {
+                flare = &gFldLensFlareColors[i];
+                if (flare->flags & LENS_FLARE_NEARER) {
+                    distance = flare->distance / scale;
                 } else {
-                    r = flare->distance * scale;
+                    distance = flare->distance * scale;
                 }
-                x = (r * sine) - (cosine * 0.0f);
+                x = (distance * cosine) - (sine * 0.0f);
                 x += 319.0f;
-                y = (r * cosine) + (sine * 0.0f);
+                y = (distance * sine) + (cosine * 0.0f);
                 y += 239.0f;
-                h = flare->size;
-                colour = flare->alpha * fade;
-                colour = (colour << 24) + 0xFFFFFF;
-                quad[0].x = x - h;
-                quad[0].y = y - h;
-                quad[0].colour = colour;
-                quad[1].x = x - h;
-                quad[1].y = y + h;
-                quad[1].colour = colour;
-                quad[2].x = x + h;
-                quad[2].y = y - h;
-                quad[2].colour = colour;
-                quad[3].x = x + h;
-                quad[3].y = y + h;
-                quad[3].colour = colour;
-                ((void (*)(S224FC0Vertex *, s32, s32, s32)) (*((s32 *) 0x10061C)))(quad, 4, 0x2002 + i, 1);
+                half = flare->size;
+                color = flare->alpha * fade;
+                color = (color << 24) + 0xFFFFFF;
+                quad[0].x = x - half;
+                quad[0].y = y - half;
+                quad[0].color = color;
+                quad[1].x = x - half;
+                quad[1].y = y + half;
+                quad[1].color = color;
+                quad[2].x = x + half;
+                quad[2].y = y - half;
+                quad[2].color = color;
+                quad[3].x = x + half;
+                quad[3].y = y + half;
+                quad[3].color = color;
+                SLOT_AS_INT(njDrawTexture)(quad, 4, 0x2002 + i, 1);
             }
         }
-        ((void (*)(s32, s32)) (*((s32 *) 0x100588)))(0, 8);
-        ((void (*)(s32, s32)) (*((s32 *) 0x100588)))(1, 6);
+        SLOT_AS_INT(njColorBlendingMode)(0, 8);
+        SLOT_AS_INT(njColorBlendingMode)(1, 6);
     }
 }
 
 void FldRainDraw(void) {
-    S2252C8Vert v[4];
+    SplashVertex v[4];
     s32 drawn = 0;
     s32 i = 0;
-
     NJS_VECTOR *pos;
 
     FldRainDropQuadBuild();
@@ -1533,8 +1292,8 @@ void FldRainDraw(void) {
     v[3].v = 1.0f;
     v[3].color = 0x7FFFFFFF;
     for (; i < gFldRainDropCount; i++) {
-        if ((*(S23B1882 * *) &gFldRainDropFlags)[i].active != 0) {
-            pos = (NJS_VECTOR *)&(*(S23B1842 * *) &gFldRainDrops)[i].x;
+        if (gFldRainDropFlags[i].active != 0) {
+            pos = &gFldRainDrops[i].tail;
             v[0].x = pos->x + gFldRainSplashCorners[0].x;
             v[0].y = pos->y + gFldRainSplashCorners[0].y;
             v[0].z = pos->z + gFldRainSplashCorners[0].z;

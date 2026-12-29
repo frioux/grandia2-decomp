@@ -1,34 +1,28 @@
 #include "common.h"
 #include "field_msg.h"
 #include "slots.h"
-
-typedef struct {
-    u8 pad0[8];
-    s16 quietStream; /* 1: the stream plays quieter */
-    s16 soundControl; /* what sdControl command 1 takes */
-} Entry;
+#include "field_map.h"
 
 extern s32 D_00237230;
 extern s32 gSndSoundControl;
 extern s32 gSndEmittersEnabled;
 
-Entry *FldCamConfigGet(void);
 
 /* takes up the sound settings of the map's camera config */
 s32 SndApplyMapSettings(void) {
-    Entry *entry;
+    MapConfig *map;
     s32 handle;
     s32 value;
 
     gSndEmittersEnabled = 1;
-    entry = FldCamConfigGet();
-    value = entry->soundControl;
+    map = FldCamConfigGet();
+    value = map->soundControl;
     gSndSoundControl = value;
     sdControl(1, &gSndSoundControl);
     D_00237230 = 0;
     handle = SndGetStreamHandle();
     if (handle >= 0) {
-        if (entry->quietStream == 1) {
+        if (map->quietStream == 1) {
             SndSetVolume(handle, 0xEB, 0xF5);
         }
     }

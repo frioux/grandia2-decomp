@@ -1,6 +1,7 @@
 /* Occasion handlers: state sets, movies and backgrounds. */
 #include "common.h"
 #include "field_occ.h"
+#include "field_map.h"
 
 typedef struct {
     u8 pad0;
@@ -15,7 +16,6 @@ void FogSetColor(s32);
 void FogSetRange(f32, f32, f32, f32);
 void FogGetColor(s32 *);
 void FogGetRange(f32 *, f32 *, f32 *, f32 *);
-FldCamConfig *FldCamConfigGet(void);
 void MiniGameStart(void);
 void LaneGameStart(void);
 PartyState *PartyGetState(void);
@@ -33,7 +33,7 @@ void OccStateSetForwardStart(OccEntry *o) {
     s32 c;
     f32 range[4];
     f32 z[4];
-    TimeFog *fog;
+    MapTimeSetting *fog;
     s32 r, g, b;
     s32 cr, cg, cb;
 
@@ -87,14 +87,14 @@ void OccStateSetForwardStart(OccEntry *o) {
         s->rangeFrom[1] = range[1];
         s->zFrom[0] = z[0];
         s->zFrom[1] = z[1];
-        fog = (TimeFog *)(*gSaveTimeOfDayPtr * sizeof(TimeFog) + (s32)FldCamConfigGet()->fogs);
-        cr = fog->color[0] * 255.0f;
-        cg = fog->color[1] * 255.0f;
-        cb = fog->color[2] * 255.0f;
-        z[0] = fog->z0;
-        range[0] = fog->z2;
-        z[1] = fog->z1;
-        range[1] = fog->z3;
+        fog = (MapTimeSetting *)(*gSaveTimeOfDayPtr * sizeof(MapTimeSetting) + (s32)FldCamConfigGet()->times);
+        cr = fog->fogColor[0] * 255.0f;
+        cg = fog->fogColor[1] * 255.0f;
+        cb = fog->fogColor[2] * 255.0f;
+        z[0] = fog->fogNear;
+        range[0] = fog->fogNearAmount;
+        z[1] = fog->fogFar;
+        range[1] = fog->fogFarAmount;
         s->colorStep[0] = cr - s->colorFrom[0];
         s->colorStep[1] = cg - s->colorFrom[1];
         s->colorStep[2] = cb - s->colorFrom[2];
@@ -132,7 +132,7 @@ void OccStateSetForward(OccEntry *o) {
     s32 cb;
     s32 color;
     f32 r;
-    TimeFog *e;
+    MapTimeSetting *e;
 
     if (o->params.stateSet.action != OCC_SET_MAP_FOG) {
         return;
@@ -148,14 +148,14 @@ void OccStateSetForward(OccEntry *o) {
     z[1] = s->zFrom[1] + s->zStep[1] * r;
     color = (cr << 16) + (cg << 8) + cb;
     if (s->count == s->time) {
-        FldCamConfig *m = FldCamConfigGet();
+        MapConfig *m = FldCamConfigGet();
 
-        /* matching quirk: an integer sum, not &m->fogs[n], to get the operand
+        /* matching quirk: an integer sum, not &m->times[n], to get the operand
            order */
-        e = (TimeFog *)(*gSaveTimeOfDayPtr * sizeof(TimeFog) + (u32)m->fogs);
-        FogSetColor(((s32)(e->color[0] * 255.0f) << 16) + ((s32)(e->color[1] * 255.0f) << 8) +
-                      (s32)(e->color[2] * 255.0f));
-        FogSetRange(e->z0, e->z2, e->z1, e->z3);
+        e = (MapTimeSetting *)(*gSaveTimeOfDayPtr * sizeof(MapTimeSetting) + (u32)m->times);
+        FogSetColor(((s32)(e->fogColor[0] * 255.0f) << 16) + ((s32)(e->fogColor[1] * 255.0f) << 8) +
+                      (s32)(e->fogColor[2] * 255.0f));
+        FogSetRange(e->fogNear, e->fogNearAmount, e->fogFar, e->fogFarAmount);
     } else {
         FogSetColor(color);
         FogSetRange(z[0], range[0], z[1], range[1]);

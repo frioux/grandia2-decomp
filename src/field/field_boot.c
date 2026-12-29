@@ -3,6 +3,7 @@
 #include "field_msg.h"
 #include "field_vec.h"
 #include "slots.h"
+#include "field_camera.h"
 
 typedef struct {
     s32 unk0;
@@ -10,12 +11,6 @@ typedef struct {
     s32 unk8;
     s32 unkC;
 } Blocks;
-
-typedef struct {
-    s32 mode;
-    u8 unk4[0x28];
-    f32 scale;
-} Screen;
 
 typedef struct {
     s8 kind;
@@ -74,7 +69,6 @@ extern s32 gFieldProgramDirName;
 extern s32 gFieldMapDirName;
 extern s32 D_00244568;
 extern s32 gFieldMenuDirName;
-extern Screen gFieldDisplay;
 extern s8 gDebugDisplayFrameCount;
 extern s32 D_00239818;
 extern s32 gFieldHeapFreeAtStart;
@@ -399,7 +393,7 @@ void FieldNinjaInit(void) {
     }
     gLibVersion = (*(u32 (**)(void))njVersionSlot)();
     gFieldDisplay.mode = mode;
-    gFieldDisplay.scale = scale;
+    gFieldDisplay.aspect = scale;
     gDebugDisplayFrameCount = 1;
     (*(void (**)(s32))func_0025D260Slot)(0x120000);
     njChangeSystem(mode, D_00239818, gDebugDisplayFrameCount);

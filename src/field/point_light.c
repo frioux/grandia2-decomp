@@ -39,11 +39,7 @@ typedef struct {
 } LightViewList;
 
 extern f32 gLightSpecThreshold[3];
-extern f32 gLightSpecThresholdY;
-extern f32 gLightSpecThresholdZ;
 extern f32 gLightSpecOffset[3];
-extern f32 gLightSpecOffsetY;
-extern f32 gLightSpecOffsetZ;
 extern PointLightSet *gFldPointLights;
 extern LightViewList *gFldLightViewList;
 extern void *FieldStaticAlloc32(s32);
@@ -87,10 +83,10 @@ void LightGetSpecThreshold(f32 *x, f32 *y, f32 *z) {
         *x = gLightSpecThreshold[0];
     }
     if (y != NULL) {
-        *y = gLightSpecThresholdY;
+        *y = gLightSpecThreshold[1];
     }
     if (z != NULL) {
-        *z = gLightSpecThresholdZ;
+        *z = gLightSpecThreshold[2];
     }
 }
 
@@ -105,10 +101,10 @@ void LightGetSpecOffset(f32 *x, f32 *y, f32 *z) {
         *x = gLightSpecOffset[0];
     }
     if (y != NULL) {
-        *y = gLightSpecOffsetY;
+        *y = gLightSpecOffset[1];
     }
     if (z != NULL) {
-        *z = gLightSpecOffsetZ;
+        *z = gLightSpecOffset[2];
     }
 }
 
@@ -209,7 +205,7 @@ void FldPointLightInit(void) {
     }
     gFldPointLights->count = 7;
     gFldPointLights->lights[1].flags = FIELD_LIGHT_ON;
-    ((void (*)(s32)) *(s32 *) njCnkSetEasyMultiLightSlot)(4);
+    SLOT_AS_INT(njCnkSetEasyMultiLight)(4);
     njCnkSetSimpleMultiLight(4);
     func_0025DC70();
     njCnkSetGaMultiLightNum(4);
@@ -546,7 +542,7 @@ void FldPointLightApplyChr(void) {
     LightView *item;
     FieldLight *light;
     PointLightSet *set;
-    LightViewList *camera;
+    LightViewList *list;
 
     scale = gFldLightDiffuseIntensity * ((4 - gModelLightDimStep) * 0.25f);
     set = gFldPointLights;
@@ -564,12 +560,12 @@ void FldPointLightApplyChr(void) {
         njPushMatrixEx();
         slot = 2;
         njUnitMatrix(0);
-        camera = gFldLightViewList;
-        r = camera->views[1].color[0];
-        g = camera->views[1].color[1];
-        b = camera->views[1].color[2];
+        list = gFldLightViewList;
+        r = list->views[1].color[0];
+        g = list->views[1].color[1];
+        b = list->views[1].color[2];
         njCnkSetEasyMultiLightColor(1, r * scale, g * scale, b * scale);
-        njCnkSetEasyMultiLightVector(camera->views[1].pos[0], camera->views[1].pos[1], camera->views[1].pos[2]);
+        njCnkSetEasyMultiLightVector(list->views[1].pos[0], list->views[1].pos[1], list->views[1].pos[2]);
         njCnkSetEasyMultiLightSwitch(1, 1);
         item = gModelLightList;
         if (item != NULL) {
@@ -627,66 +623,66 @@ void FldPointLightApplyChr(void) {
     }
 }
 
-void FldPointLightApplyToModel(s32 arg0, s32 arg1) {
-    s32 temp_s0;
+void FldPointLightApplyToModel(s32 flags, s32 mode) {
+    s32 method = flags & 6;
 
-    temp_s0 = arg0 & 6;
-    if (temp_s0 == 0) {
-        FldPointLightApplyEasy(arg1);
+    if (method == 0) {
+        FldPointLightApplyEasy(mode);
     }
-    if (temp_s0 == 2) {
-        FldPointLightApplySimple(arg1);
+    if (method == 2) {
+        FldPointLightApplySimple(mode);
     }
-    if (temp_s0 == 4) {
-        FldPointLightApplyGa(arg1);
+    if (method == 4) {
+        FldPointLightApplyGa(mode);
     }
 }
 
 void FldPointLightApplyEasy(s32 unused) {
     f32 scale;
-    s32 matrix;
+    s32 slot;
     s32 count;
     LightView *item;
+    LightViewList *list;
+
     scale = gFldLightDiffuseIntensity * ((4 - gModelLightDimStep) * 0.25f);
-    if (gModelLightList == 0) {
-        f32 *v;
+    if (gModelLightList == NULL) {
+        f32 *color;
+        f32 r;
+        f32 g;
+
         njCnkSetEasyLightIntensity(scale + (gModelSpecularLevel * 0.333f), gFldLightAmbientIntensity);
         njCnkSetEasyLight(gFldLightViewList->views[1].pos[0], gFldLightViewList->views[1].pos[1], gFldLightViewList->views[1].pos[2]);
         if (0.0f < gFldLightDiffuseIntensity) {
-            v = &gFldPointLights->lights[1].color[0];
+            color = &gFldPointLights->lights[1].color;
         } else {
-            v = &gFldPointLights->lights[0].color[0];
+            color = &gFldPointLights->lights[0].color;
         }
-        {
-            f32 x = *(v++);
-            f32 y = *(v++);
-            njCnkSetEasyLightColor(x, y, *v);
-        }
+        r = *color++;
+        g = *color++;
+        njCnkSetEasyLightColor(r, g, *color);
         return;
     }
     njPushMatrixEx();
     count = 1;
     njUnitMatrix(0);
-    {
-        LightViewList *camera;
-        camera = gFldLightViewList;
-        njCnkSetEasyMultiLightColor(1, scale * gFldPointLights->lights[1].color[0], scale * gFldPointLights->lights[1].color[1], scale * gFldPointLights->lights[1].color[2]);
-        njCnkSetEasyMultiLightVector(camera->views[1].pos[0], camera->views[1].pos[1], camera->views[1].pos[2]);
-    }
+    list = gFldLightViewList;
+    njCnkSetEasyMultiLightColor(1, scale * gFldPointLights->lights[1].color[0], scale * gFldPointLights->lights[1].color[1],
+                                scale * gFldPointLights->lights[1].color[2]);
+    njCnkSetEasyMultiLightVector(list->views[1].pos[0], list->views[1].pos[1], list->views[1].pos[2]);
     njCnkSetEasyMultiLightSwitch(1, 1);
-    if (gModelLightList != 0) {
+    if (gModelLightList != NULL) {
         item = gModelLightList;
-        matrix = 2;
+        slot = 2;
         do {
             FieldLight *light = &gFldPointLights->lights[item->light];
             count++;
-            njCnkSetEasyMultiLightPoint(matrix, item->pos[0], item->pos[1], item->pos[2]);
-            njCnkSetEasyMultiLightRange(matrix, light->range[0], light->range[1]);
-            njCnkSetEasyMultiLightColor(matrix, item->color[0] * item->intensity, item->color[1] * item->intensity, item->color[2] * item->intensity);
-            njCnkSetEasyMultiLightSwitch(matrix, 1);
+            njCnkSetEasyMultiLightPoint(slot, item->pos[0], item->pos[1], item->pos[2]);
+            njCnkSetEasyMultiLightRange(slot, light->range[0], light->range[1]);
+            njCnkSetEasyMultiLightColor(slot, item->color[0] * item->intensity, item->color[1] * item->intensity, item->color[2] * item->intensity);
+            njCnkSetEasyMultiLightSwitch(slot, 1);
             item = item->next;
-            matrix++;
-            if (matrix >= 5) {
+            slot++;
+            if (slot >= 5) {
                 break;
             }
         }
@@ -744,6 +740,8 @@ void FldPointLightApplySimple(s32 mode) {
                     njCnkSetEasyMultiLightPoint(slot, light->pos[0], light->pos[1],
                                                 light->pos[2]);
                     njCnkSetEasyMultiLightRange(slot, light->range[0], light->range[1]);
+                    /* the ambient level, red and green as red, green and blue; it looks
+                     * unintended */
                     njCnkSetEasyMultiLightColor(slot, light->intensity[0] * light->ambient,
                                                 light->intensity[0] * light->color[0],
                                                 light->intensity[0] * light->color[1]);
@@ -796,6 +794,7 @@ void FldPointLightApplyGa(s32 unused) {
     set = gFldPointLights;
     sunOn = set->lights[1].flags & 1;
     scale = gFldLightDiffuseIntensity * ((4 - gModelLightDimStep) * 0.25f);
+    /* green for blue as well, which looks unintended */
     njCnkSetGaMultiLightColor(1, scale * set->lights[1].color[0], scale * set->lights[1].color[1], scale * set->lights[1].color[1]);
     if (gModelSpecularLevel != 0) {
         njCnkSetGaMultiLightSpecular(1, 1);
@@ -805,7 +804,7 @@ void FldPointLightApplyGa(s32 unused) {
     } else {
         njCnkSetGaMultiLightSpecular(1, 0);
     }
-    if (gModelLightList != 0) {
+    if (gModelLightList != NULL) {
         node = gModelLightList;
         for (i = 2; i < 5 && node != 0; i++) {
             light = &gFldPointLights->lights[node->light];

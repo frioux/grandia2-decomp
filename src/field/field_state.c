@@ -4,6 +4,7 @@
 #include "slots.h"
 #include "field_pad.h"
 #include "field_light.h"
+#include "field_camera.h"
 
 typedef struct {
     u8 unk0[0x8];
@@ -148,7 +149,6 @@ extern s32 gPerfMenuTicks;
 extern s32 gFieldDrawSuppressed;
 extern s8 gDebugShowEvtAreas;
 extern s32 gCamFollowId;
-extern u8 camField[];
 extern u8 gFieldViewMatrix[];
 extern u8 gFieldInvViewMatrix[];
 extern void DebugDrawMapWalls(void);
@@ -159,7 +159,7 @@ extern void EvtAreaDebugDrawList(s32);
 extern void FldTreasureUpdate(void);
 extern void FldObjDrawAll(void);
 extern void CamFollowLeader(void);
-extern void CamApply(u8 *);
+extern void CamApply(FieldCamera *);
 extern void ViewFrustumUpdate(void);
 extern void FldPointLightSetupRender(void);
 extern void ShadowUpdateAngles(void);
@@ -782,7 +782,7 @@ void FieldDraw(void) {
     if (gFieldDrawSuppressed == 0 && FieldErrorGet() == 0) {
         MsgAutoCloseHold();
         CamFollowLeader();
-        CamApply(camField);
+        CamApply(&camField);
         njGetMatrix(gFieldViewMatrix);
         njSetMatrix(gFieldInvViewMatrix, gFieldViewMatrix);
         njInvertMatrix(gFieldInvViewMatrix);

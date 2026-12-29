@@ -1,5 +1,6 @@
 #include "common.h"
 #include "slots.h"
+#include "field_camera.h"
 
 typedef struct {
     u8 pad0[8];
@@ -18,11 +19,6 @@ typedef struct {
     u8 pad0[0x20];
     u16 flags;
 } Pack1CD670;
-
-typedef struct {
-    u8 pad0[0x58];
-    s32 angle;
-} Cam1CD670;
 
 typedef struct {
     u8 pad0[4];
@@ -46,7 +42,7 @@ extern Obj1CD670 *PartyMemberGet(s32 index);
 extern void MtxSinCos(s32 angle, f32 *a, f32 *b);
 
 /* turns the pad into the leader's velocity and heading */
-void PartyPadMove(Pad1CD670 *pad, Cam1CD670 *cam) {
+void PartyPadMove(Pad1CD670 *pad, FieldCamera *cam) {
     f32 v[2];
     s32 still = 1;
     s32 run = 0;
@@ -147,7 +143,7 @@ void PartyPadMove(Pad1CD670 *pad, Cam1CD670 *cam) {
         if (speed <= 0.1f) {
             speed = 0.0f;
         }
-        MtxSinCos(cam->angle, &v[0], &v[1]);
+        MtxSinCos(cam->yaw, &v[0], &v[1]);
         dx = x * v[1] + y * v[0];
         dz = -x * v[0] + y * v[1];
         dz *= speed;
@@ -165,7 +161,7 @@ void PartyPadMove(Pad1CD670 *pad, Cam1CD670 *cam) {
         }
         o->speed = speed;
         o->vel[0] = dx;
-        o->heading = heading + cam->angle;
+        o->heading = heading + cam->yaw;
         o->vel[2] = dz;
     } else {
         if (gFieldCollisionMode != 0) {

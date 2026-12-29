@@ -1,6 +1,7 @@
 #include "common.h"
 #include "slots.h"
 #include "field_pad.h"
+#include "field_camera.h"
 
 typedef struct {
     f32 x;
@@ -54,7 +55,6 @@ extern void PartyLeaderPhysics(Member *m);
 extern void PartyMemberPhysics(Member *m);
 extern void PartyGuestPhysics(s32 arg0);
 extern s32 PartyGetMemberById(s32 arg0);
-extern u8 camField[];
 extern Party *gPartyStatePtr;
 
 /* Walks the party for a frame. The leader goes where the pad says and leaves a
@@ -91,7 +91,7 @@ void PartyUpdate(Party *party) {
         case 0:
         case 3:
         case 4:
-            PartyPadMove(gFieldPad, camField);
+            PartyPadMove(gFieldPad, &camField);
             break;
         case 2:
             PartyMemberUpdateModel(m, 0);

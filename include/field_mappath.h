@@ -4,6 +4,7 @@
 
 #include "common.h"
 
+/* the paths a map's scripts move things along: eight short and eight long */
 typedef struct MapPathSmall {
     f32 x[64];
     f32 y[64];

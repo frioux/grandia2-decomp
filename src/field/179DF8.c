@@ -1,37 +1,10 @@
 #include "common.h"
 #include "field_pad.h"
 #include "slots.h"
+#include "field_camera.h"
 
 extern s32 gDebugPage;
 
-typedef struct {
-    u16 flags;
-    u16 unk2;
-    f32 ax;
-    f32 ay;
-    f32 az;
-    u8 unk10[0xC];
-    s32 angz;
-    s32 fov;
-    f32 nearZ;
-    f32 farZ;
-    u8 unk2C[0x18];
-    f32 bx;
-    f32 by;
-    f32 bz;
-    f32 scale;
-    s32 angx;
-    s32 angy;
-    f32 rate;
-} DebugCamera;
-typedef struct {
-    f32 unk0;
-    f32 dist;
-    f32 width;
-    f32 height;
-    f32 unk10;
-    f32 unk14;
-} DebugView;
 extern s32 D_002364A0;
 extern s32 D_002364A4;
 extern s32 D_002364A8;
@@ -41,9 +14,7 @@ extern char *D_002364B0[];
 extern char *D_002364C8[];
 extern s8 gCamTiltEnabled;
 extern s8 gCamLimitsEnabled; /* bit 0; the rest is not used */
-extern DebugView gFieldDisplay;
 
-DebugCamera *CamGet(void);
 void CamLockSet(s32 a, s32 b);
 void CamRoomInit(void);
 void FieldCamSetZoomMode(s32 index);
@@ -51,7 +22,7 @@ f32 fabsf(f32 x);
 
 void DebugCameraPage(void) {
     s32 changed = 0;
-    DebugCamera *camera = CamGet();
+    FieldCamera *camera = CamGet();
     if (gFieldPad->held & 0x200) {
         if (gFieldPad->pressed & 0x10) {
             D_002364A0--;
@@ -109,26 +80,26 @@ void DebugCameraPage(void) {
             switch (D_002364AC) {
             case 1:
                 if (gFieldPad->held & 0x40) {
-                    camera->angx -= 0x30;
+                    camera->pitch -= 0x30;
                 }
                 if (gFieldPad->held & 0x80) {
-                    camera->angx += 0x30;
+                    camera->pitch += 0x30;
                 }
                 break;
             case 2:
                 if (gFieldPad->pressed & 0x40) {
-                    camera->bx -= 10.0f;
+                    camera->lookAt[0] -= 10.0f;
                 }
                 if (gFieldPad->pressed & 0x80) {
-                    camera->bx += 10.0f;
+                    camera->lookAt[0] += 10.0f;
                 }
                 break;
             case 3:
                 if (gFieldPad->pressed & 0x40) {
-                    camera->ax -= 10.0f;
+                    camera->eye[0] -= 10.0f;
                 }
                 if (gFieldPad->pressed & 0x80) {
-                    camera->ax += 10.0f;
+                    camera->eye[0] += 10.0f;
                 }
                 break;
             }
@@ -138,26 +109,26 @@ void DebugCameraPage(void) {
             switch (D_002364AC) {
             case 1:
                 if (gFieldPad->held & 0x40) {
-                    camera->angy -= 0x30;
+                    camera->yaw -= 0x30;
                 }
                 if (gFieldPad->held & 0x80) {
-                    camera->angy += 0x30;
+                    camera->yaw += 0x30;
                 }
                 break;
             case 2:
                 if (gFieldPad->pressed & 0x40) {
-                    camera->by -= 10.0f;
+                    camera->lookAt[1] -= 10.0f;
                 }
                 if (gFieldPad->pressed & 0x80) {
-                    camera->by += 10.0f;
+                    camera->lookAt[1] += 10.0f;
                 }
                 break;
             case 3:
                 if (gFieldPad->pressed & 0x40) {
-                    camera->ay -= 10.0f;
+                    camera->eye[1] -= 10.0f;
                 }
                 if (gFieldPad->pressed & 0x80) {
-                    camera->ay += 10.0f;
+                    camera->eye[1] += 10.0f;
                 }
                 break;
             }
@@ -167,26 +138,26 @@ void DebugCameraPage(void) {
             switch (D_002364AC) {
             case 1:
                 if (gFieldPad->held & 0x40) {
-                    camera->angz -= 0x30;
+                    camera->roll -= 0x30;
                 }
                 if (gFieldPad->held & 0x80) {
-                    camera->angz += 0x30;
+                    camera->roll += 0x30;
                 }
                 break;
             case 2:
                 if (gFieldPad->pressed & 0x40) {
-                    camera->bz -= 10.0f;
+                    camera->lookAt[2] -= 10.0f;
                 }
                 if (gFieldPad->pressed & 0x80) {
-                    camera->bz += 10.0f;
+                    camera->lookAt[2] += 10.0f;
                 }
                 break;
             case 3:
                 if (gFieldPad->pressed & 0x40) {
-                    camera->az -= 10.0f;
+                    camera->eye[2] -= 10.0f;
                 }
                 if (gFieldPad->pressed & 0x80) {
-                    camera->az += 10.0f;
+                    camera->eye[2] += 10.0f;
                 }
                 break;
             }
@@ -219,10 +190,10 @@ void DebugCameraPage(void) {
         case 5:
             D_002364A4 = 0xD;
             if (gFieldPad->held & 0x40) {
-                camera->rate -= 0.01f;
+                camera->zoom -= 0.01f;
             }
             if (gFieldPad->held & 0x80) {
-                camera->rate += 0.01f;
+                camera->zoom += 0.01f;
             }
             break;
         case 6:
@@ -242,7 +213,7 @@ void DebugCameraPage(void) {
             D_002364A4 = 0xF;
             moved = 0;
             fov = camera->fov;
-            scale = camera->scale;
+            scale = camera->dist;
             if (gFieldPad->held & 0x200) {
                 if (gFieldPad->held & 0x40) {
                     fov -= 0x5B;
@@ -259,15 +230,15 @@ void DebugCameraPage(void) {
                     fov = 0x638E;
                 }
                 if (moved) {
-                    f32 half = gFieldDisplay.width * 0.5f;
-                    f32 dist = gFieldDisplay.dist;
+                    f32 half = gFieldDisplay.screen.w * 0.5f;
+                    f32 dist = gFieldDisplay.screen.dist;
                     half *= njTan(0x4000 - (fov >> 1));
                     camera->fov = fov;
-                    gFieldDisplay.dist = half;
+                    gFieldDisplay.screen.dist = half;
                     scale = scale / dist * half;
-                    camera->scale = scale;
+                    camera->dist = scale;
                     ((void (*)(s32))(*(s32 *) func_0025D020Slot))(fov);
-                    njSetCameraAngle(&camera->ax, fov);
+                    njSetCameraAngle(&camera->eye[0], fov);
                 }
             }
             break;
@@ -275,7 +246,7 @@ void DebugCameraPage(void) {
         case 8:
             D_002364A4 = 0x10;
             if (gFieldPad->held & 0x200) {
-                f32 dist = gFieldDisplay.dist;
+                f32 dist = gFieldDisplay.screen.dist;
                 s32 fov;
                 if (gFieldPad->held & 0x40) {
                     dist -= dist * 0.03125f;
@@ -283,22 +254,22 @@ void DebugCameraPage(void) {
                 if (gFieldPad->held & 0x80) {
                     dist += dist * 0.03125f;
                 }
-                fov = ((s32) (((*(f32(**)(f32)) atanfSlot)((gFieldDisplay.width * 0.5f) / dist) * 65536.0) /
+                fov = ((s32) (((*(f32(**)(f32)) atanfSlot)((gFieldDisplay.screen.w * 0.5f) / dist) * 65536.0) /
                               6.283184)) *
                       2;
                 camera->fov = fov;
                 ((void (*)(s32))(*(s32 *) func_0025D020Slot))(fov);
-                gFieldDisplay.dist = dist;
-                njSetCameraAngle(&camera->ax, fov);
+                gFieldDisplay.screen.dist = dist;
+                njSetCameraAngle(&camera->eye[0], fov);
             }
             break;
         case 9:
             D_002364A4 = 0x11;
             if (gFieldPad->held & 0x40) {
-                camera->scale -= camera->scale * 0.02f;
+                camera->dist -= camera->dist * 0.02f;
             }
             if (gFieldPad->held & 0x80) {
-                camera->scale += camera->scale * 0.02f;
+                camera->dist += camera->dist * 0.02f;
             }
             break;
         case 10:
@@ -323,55 +294,55 @@ void DebugCameraPage(void) {
         case 11:
             D_002364A4 = 0x14;
             if (gFieldPad->held & 0x40) {
-                camera->nearZ -= camera->nearZ * 0.02f;
+                camera->clipNear -= camera->clipNear * 0.02f;
             }
             if (gFieldPad->held & 0x80) {
-                camera->nearZ += camera->nearZ * 0.02f;
+                camera->clipNear += camera->clipNear * 0.02f;
             }
             break;
         case 12:
             D_002364A4 = 0x15;
             if (gFieldPad->held & 0x40) {
-                camera->farZ -= camera->farZ * 0.02f;
+                camera->clipFar -= camera->clipFar * 0.02f;
             }
             if (gFieldPad->held & 0x80) {
-                camera->farZ += camera->farZ * 0.02f;
+                camera->clipFar += camera->clipFar * 0.02f;
             }
             break;
         case 13:
             D_002364A4 = 0x17;
             if (gFieldPad->held & 0x40) {
-                gFieldDisplay.width -= 10.0f;
+                gFieldDisplay.screen.w -= 10.0f;
             }
             if (gFieldPad->held & 0x80) {
-                gFieldDisplay.width += 10.0f;
+                gFieldDisplay.screen.w += 10.0f;
             }
             break;
         case 14:
             D_002364A4 = 0x18;
             if (gFieldPad->held & 0x40) {
-                gFieldDisplay.height -= 10.0f;
+                gFieldDisplay.screen.h -= 10.0f;
             }
             if (gFieldPad->held & 0x80) {
-                gFieldDisplay.height += 10.0f;
+                gFieldDisplay.screen.h += 10.0f;
             }
             break;
         case 15:
             D_002364A4 = 0x19;
             if (gFieldPad->held & 0x40) {
-                gFieldDisplay.unk10 -= 10.0f;
+                gFieldDisplay.screen.cx -= 10.0f;
             }
             if (gFieldPad->held & 0x80) {
-                gFieldDisplay.unk10 += 10.0f;
+                gFieldDisplay.screen.cx += 10.0f;
             }
             break;
         case 16:
             D_002364A4 = 0x1A;
             if (gFieldPad->held & 0x40) {
-                gFieldDisplay.unk14 -= 10.0f;
+                gFieldDisplay.screen.cy -= 10.0f;
             }
             if (gFieldPad->held & 0x80) {
-                gFieldDisplay.unk14 += 10.0f;
+                gFieldDisplay.screen.cy += 10.0f;
             }
             break;
         case 17:
@@ -387,41 +358,41 @@ void DebugCameraPage(void) {
     }
     njPrintC(0xA0002, STR_0023C160);
     njPrintC(D_002364A4 | 0x10000, STR_0023C168);
-    njPrint(0x20005, STR_0023C170, camera->ax, camera->ay, camera->az);
-    njPrint(0x20006, STR_0023C198, camera->bx, camera->by, camera->bz);
-    njPrint(0x20007, STR_0023C1C0, (camera->angx * 360.0) / 65536.0, (camera->angy * 360.0) / 65536.0,
-            (camera->angz * 360.0) / 65536.0);
+    njPrint(0x20005, STR_0023C170, camera->eye[0], camera->eye[1], camera->eye[2]);
+    njPrint(0x20006, STR_0023C198, camera->lookAt[0], camera->lookAt[1], camera->lookAt[2]);
+    njPrint(0x20007, STR_0023C1C0, (camera->pitch * 360.0) / 65536.0, (camera->yaw * 360.0) / 65536.0,
+            (camera->roll * 360.0) / 65536.0);
     njPrint(0x20008, STR_0023C1E0, D_002364AC);
     switch (D_002364AC) {
     case 0:
     case 1:
-        njPrint(0x20009, STR_0023C1F0, (camera->angx * 360.0) / 65536.0);
-        njPrint(0x2000A, STR_0023C208, (camera->angy * 360.0) / 65536.0);
-        njPrint(0x2000B, STR_0023C220, (camera->angz * 360.0) / 65536.0);
+        njPrint(0x20009, STR_0023C1F0, (camera->pitch * 360.0) / 65536.0);
+        njPrint(0x2000A, STR_0023C208, (camera->yaw * 360.0) / 65536.0);
+        njPrint(0x2000B, STR_0023C220, (camera->roll * 360.0) / 65536.0);
         break;
     case 2:
-        njPrint(0x20009, STR_0023C238, camera->bx);
-        njPrint(0x2000A, STR_0023C208, camera->by);
-        njPrint(0x2000B, STR_0023C220, camera->bz);
+        njPrint(0x20009, STR_0023C238, camera->lookAt[0]);
+        njPrint(0x2000A, STR_0023C208, camera->lookAt[1]);
+        njPrint(0x2000B, STR_0023C220, camera->lookAt[2]);
         break;
     case 3:
-        njPrint(0x20009, STR_0023C250, camera->ax);
-        njPrint(0x2000A, STR_0023C208, camera->ay);
-        njPrint(0x2000B, STR_0023C220, camera->az);
+        njPrint(0x20009, STR_0023C250, camera->eye[0]);
+        njPrint(0x2000A, STR_0023C208, camera->eye[1]);
+        njPrint(0x2000B, STR_0023C220, camera->eye[2]);
         break;
     }
     njPrint(0x2000C, STR_0023C268, D_002364C8[(camera->flags >> 1) & 1]);
-    njPrint(0x2000D, STR_0023C278, camera->rate);
+    njPrint(0x2000D, STR_0023C278, camera->zoom);
     njPrint(0x2000E, STR_0023C288, gDebugOffOn[gCamTiltEnabled]);
     njPrint(0x2000F, STR_0023C298, (camera->fov * 360.0) / 65536.0);
-    njPrint(0x20010, STR_0023C2A8, gFieldDisplay.dist);
-    njPrint(0x20011, STR_0023C2C0, camera->scale);
+    njPrint(0x20010, STR_0023C2A8, gFieldDisplay.screen.dist);
+    njPrint(0x20011, STR_0023C2C0, camera->dist);
     njPrint(0x20012, STR_0023C2D8, D_002364B0[D_002364A8]);
-    njPrint(0x20014, STR_0023C2E8, fabsf(camera->nearZ));
-    njPrint(0x20015, STR_0023C300, fabsf(camera->farZ));
+    njPrint(0x20014, STR_0023C2E8, fabsf(camera->clipNear));
+    njPrint(0x20015, STR_0023C300, fabsf(camera->clipFar));
     njPrintC(0x20016, STR_0023C318);
-    njPrint(0x20017, STR_0023C320, gFieldDisplay.width);
-    njPrint(0x20018, STR_0023C338, gFieldDisplay.height);
-    njPrint(0x20019, STR_0023C350, gFieldDisplay.unk10, gFieldDisplay.unk14);
+    njPrint(0x20017, STR_0023C320, gFieldDisplay.screen.w);
+    njPrint(0x20018, STR_0023C338, gFieldDisplay.screen.h);
+    njPrint(0x20019, STR_0023C350, gFieldDisplay.screen.cx, gFieldDisplay.screen.cy);
     njPrint(0x2001B, STR_0023C370, gDebugOffOn[gCamLimitsEnabled & 1]);
 }

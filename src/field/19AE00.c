@@ -1,5 +1,6 @@
 #include "common.h"
 #include "field_partypick.h"
+#include "field_map.h"
 
 extern void MsgRequest(u16, s32);
 extern u16 gPartyPickMessage;
@@ -20,7 +21,6 @@ extern u8 gPartyPickSlots[];
 extern s8 gPartyPickMotionsStarted;
 
 Actor *ChrTenantFindById(u8 index);
-PartyPickConfig *FldCamConfigGet();
 void *FldObjFindById(u8 index);
 void PartyPickMotionA(s32 state, void *pose, void *effect);
 void PartyPickMotionB(s32 state, void *pose, void *effect);
@@ -33,7 +33,7 @@ void PartyPickMotionE(s32 state, void *pose, void *effect);
 void PartyPickAnimate(PartyPickScreen *screen) {
     s32 state;
     s32 i;
-    PartyPickConfig *party;
+    MapConfig *party;
 
     if (gPartyPickMotionsStarted == 0) {
         state = 0;
