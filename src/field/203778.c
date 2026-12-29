@@ -1,4 +1,3 @@
-/* score 2080. The box case is scheduled in another order. */
 #include "common.h"
 
 typedef struct SndModel {
@@ -32,7 +31,12 @@ typedef struct SndEmitter {
     s16 shape;
     s16 flags;
     void *attach;
-    f32 pos[3];
+    union {
+        f32 v[3];
+        struct {
+            f32 x, y, z;
+        } at;
+    } pos;
     s32 range;
     s32 volume;
     s32 pad28;
@@ -41,7 +45,13 @@ typedef struct SndEmitter {
     u16 unk32;
     u16 unk34;
     u16 unk36;
-    f32 box[12];
+    union {
+        f32 v[12];
+        struct {
+            f32 dir[3];
+            f32 radius;
+        } cone;
+    } box;
     s32 unk68;
 } SndEmitter;
 
@@ -49,7 +59,7 @@ SndEmitter *func_0019C2C0(s32);
 void func_0019C308(s32);
 SndModel *ChrTenantGetChecked(s32);
 void *FldObjGet(s32);
-void AnglesToVec(f32 *, s32, s32);
+s32 AnglesToVec(f32 *, s32, s32);
 
 /* Sets the map's sound sources up from its list of them. */
 void FldSndEmitterLoad(SndEmitterSrc *src, s32 n) {
@@ -68,31 +78,35 @@ void FldSndEmitterLoad(SndEmitterSrc *src, s32 n) {
         d->flags = s->flags;
         switch (d->shape) {
         case 1: {
-            d->pos[0] = (f32)(s->pos[0] + s->pos2[0]) * 0.5f;
-            d->box[0] = (f32)s->pos[0] - d->pos[0];
-            d->pos[1] = (f32)(s->pos[1] + s->pos2[1]) * 0.5f;
-            d->box[1] = (f32)s->pos[1] - d->pos[1];
-            d->pos[2] = (f32)(s->pos[2] + s->pos2[2]) * 0.5f;
-            d->box[2] = (f32)s->pos[2] - d->pos[2];
-            d->box[3] = (f32)s->pos2[0] - d->pos[0];
-            d->box[4] = (f32)s->pos2[1] - d->pos[1];
-            d->box[5] = (f32)s->pos2[2] - d->pos[2];
+            f32 left;
+
+            left = s->pos[0];
+            d->pos.v[0] = (f32)(s->pos[0] + s->pos2[0]) * 0.5f;
+            left -= d->pos.v[0];
+            d->pos.v[1] = (f32)(s->pos[1] + s->pos2[1]) * 0.5f;
+            d->pos.v[2] = (f32)(s->pos[2] + s->pos2[2]) * 0.5f;
+            d->box.v[0] = left;
+            d->box.v[1] = (f32)s->pos[1] - d->pos.v[1];
+            d->box.v[2] = (f32)s->pos[2] - d->pos.v[2];
+            d->box.v[3] = (f32)s->pos2[0] - d->pos.v[0];
+            d->box.v[4] = (f32)s->pos2[1] - d->pos.v[1];
+            d->box.v[5] = (f32)s->pos2[2] - d->pos.v[2];
             break;
         }
         case 2: {
-            f32 *b = d->box;
-            d->pos[0] = s->pos[0];
-            d->pos[1] = s->pos[1];
-            d->pos[2] = s->pos[2];
+            f32 *b = d->box.cone.dir;
+            d->pos.v[0] = s->pos[0];
+            d->pos.v[1] = s->pos[1];
+            d->pos.v[2] = s->pos[2];
             AnglesToVec(b, (s32)((double)s->pos2[0] * 65536.0 / 360.0), (s32)((double)s->pos2[1] * 65536.0 / 360.0));
-            d->box[3] = s->pos2[2];
+            d->box.cone.radius = s->pos2[2];
             break;
         }
         case 0:
         default:
-            d->pos[0] = s->pos[0];
-            d->pos[1] = s->pos[1];
-            d->pos[2] = s->pos[2];
+            d->pos.v[0] = s->pos[0];
+            d->pos.v[1] = s->pos[1];
+            d->pos.v[2] = s->pos[2];
             break;
         }
         switch (s->attachKind) {
