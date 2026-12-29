@@ -1,7 +1,8 @@
 /* PARKED at score 1025: a0/v1 and v0/v1 of a few reloads from the prints on, the -1 of
  * `n / 8` in the first list (the disc shares the loop's), and s7/s8 exchanged. The
  * last depends on the letters of gFieldMap's name (gcse's hash) and on the size of
- * the function; with other names for the globals the score is 555. `none` makes the reloads of the head of the function right. */
+ * the function; with other names for the globals the score is 555.
+ * `none` makes the reloads of the head of the function right. */
 #pragma oldas
 #include "common.h"
 #include "field_debug.h"
