@@ -2,7 +2,8 @@
    constant address of memcpySlot in a register (1490 here when written so): then slot + 1 must be
    computed before the second memcpy, while source still holds its register, and that needs k = 0
    to come after it in the first scheduling pass (a block boundary before the loop over k that gcse
-   still sees and the scheduler does not). */
+   still sees and the scheduler does not).
+   The variable for i + 1 that did it in ShopDrawBuyEquipPage does not here (2703 placings). */
 #include "common.h"
 #include "field_draw.h"
 
