@@ -1,4 +1,5 @@
 #include "common.h"
+#include "slots.h"
 
 /* Parked: score 420. The spoils roll: registers in the backward search and in the float product. */
 
@@ -48,12 +49,12 @@ typedef struct {
     s32 low;                    /* +0x218 */
 } Given00131708;
 
-extern Unit00131708 D_00161B18_[] asm("D_00161B18");
+extern Unit00131708 D_00161B18_[] asm("btlUnits");
 extern void *D_16F528_[] asm("D_16F528");
-extern Spoils00131708 D_00165680;
+extern Spoils00131708 btlReward;
 extern s32 D_00165DA8[];
 extern s32 D_00165DC8;
-extern s32 D_00161800;
+extern s32 btlStartMode;
 extern Given00131708 *D_00161804;
 extern Tiers00131708 D_16F660;
 extern s32 D_00166178[];
@@ -61,7 +62,7 @@ extern u8 D_00164F74[];
 extern Item00131708 *gItems;
 extern s32 gSpecialBattle;
 
-#define RandF() ((f32) (*(s32 (**)(void)) 0x101970)() * 0.000030517578125f)
+#define RandF() ((f32) syRand() * 0.000030517578125f)
 
 void func_00131708(void) {
     f32 rate[2];
@@ -83,15 +84,15 @@ void func_00131708(void) {
         }
     }
     for (m = 0; m < 8; m++) {
-        D_00165680.items[m].item = 0;
+        btlReward.items[m].item = 0;
         D_00165DA8[m] = 0;
     }
-    D_00165680.gold = 0;
+    btlReward.gold = 0;
     D_00165DC8 = 0;
-    D_00165680.exp = 0;
-    D_00165680.unk8 = 0;
-    D_00165680.unkC = 0;
-    if (D_00161800 == 0) {
+    btlReward.exp = 0;
+    btlReward.unk8 = 0;
+    btlReward.unkC = 0;
+    if (btlStartMode == 0) {
         D_16F660.low = 100;
         D_16F660.high = 500;
     } else {

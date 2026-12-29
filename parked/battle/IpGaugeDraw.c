@@ -1,4 +1,5 @@
 #include "common.h"
+#include "slots.h"
 /* Parked: score 3052. The four unit panels as real C; float loads and stores are ordered differently. */
 #pragma oldas
 
@@ -67,9 +68,9 @@ typedef struct {
 } Frame00134C80;
 
 extern Panel00134C80 D_16F670[];
-extern Unit00134C80 D_00161B18_[] asm("D_00161B18");
+extern Unit00134C80 D_00161B18_[] asm("btlUnits");
 extern Shared00134C80 D_16F940;
-extern s32 D_00161880;
+extern s32 btlFrameCount;
 extern u8 D_00161AC0;
 extern void *D_00161AD0;
 extern void *D_00161AD4;
@@ -80,23 +81,17 @@ extern Frame00134C80 D_001680F0;
 extern Frame00134C80 D_00168110[];
 extern Frame00134C80 D_0016A618[];
 extern u8 D_0016A2D8;
-extern u32 func_0010B188(s32, f32, f32);
+extern u32 UtilHsvToRgb(s32, f32, f32);
 extern void func_0010BD78(s32, s32, f32 *, void *, f32);
 extern void func_00118B08(Style00134C80 *, Frame00134C80 *, f32, f32, f32);
 extern void func_00135F80(Vertex00134C80 *, Panel00134C80 *, f32, f32);
 
-#define SetState    (*(void (**)(s32, s32))0x100588)
-#define SetTexture  (*(void (**)(void *))0x100A14)
-#define Begin       (*(void (**)(s32))0x100884)
-#define SetColour   (*(void (**)(s32, u32))0x1009F4)
-#define DrawQuad    (*(void (**)(Quad00134C80 *, f32))0x100600)
-#define DrawStrip   (*(void (**)(Vertex00134C80 *, s32, s32))0x1005E4)
-#define End         (*(void (**)(void))0x100880)
-#define SIN         (*(f32 (**)(s32))0x100A44)
-#define FRACT       (*(f32 (**)(f32))0x100678)
+#define SetTexture  (*(void (**)(void *))njSetTextureSlot)
+#define DrawQuad    (*(void (**)(Quad00134C80 *, f32))njDrawQuadTextureSlot)
+#define DrawStrip   (*(void (**)(Vertex00134C80 *, s32, s32))njDrawPolygonSlot)
 
 /* Draws the four unit panels and their gauges. */
-void func_00134C80(void) {
+void IpGaugeDraw(void) {
     Quad00134C80 quad;
     Style00134C80 style;
     Vertex00134C80 v[4];
@@ -112,36 +107,36 @@ void func_00134C80(void) {
     s32 i;
     s32 j;
 
-    Begin(1);
+    njQuadTextureStart(1);
     for (panel = D_16F670, unit = D_00161B18_, i = 0; i < 4; i++, panel++, unit++) {
         if (unit->state >= 2 && panel->state >= 0x10 && panel->value == 1) {
             SetTexture(&D_00161AC0);
             if (unit->hp >= unit->hp_max) {
-                if (!(D_00161880 & 4)) {
-                    SetColour(4, 0xFF80FFB0);
+                if (!(btlFrameCount & 4)) {
+                    njSetQuadTexture(4, 0xFF80FFB0);
                 } else {
-                    SetColour(4, 0xFFA0F0E7);
+                    njSetQuadTexture(4, 0xFFA0F0E7);
                 }
             } else if (unit->hp <= 0) {
-                SetColour(4, 0xFFA00000);
+                njSetQuadTexture(4, 0xFFA00000);
             } else if ((f32) unit->hp < (f32) unit->hp_max * 0.1f) {
-                if (!(D_00161880 & 0x10)) {
-                    SetColour(4, 0xFFF02000);
+                if (!(btlFrameCount & 0x10)) {
+                    njSetQuadTexture(4, 0xFFF02000);
                 } else {
-                    SetColour(4, 0xFFA00000);
+                    njSetQuadTexture(4, 0xFFA00000);
                 }
             } else if ((f32) unit->hp < (f32) unit->hp_max * 0.25f) {
-                SetColour(4, 0xFFF07008);
+                njSetQuadTexture(4, 0xFFF07008);
             } else if ((f32) unit->hp < (f32) unit->hp_max * 0.5f) {
-                SetColour(4, 0xFFFFE830);
+                njSetQuadTexture(4, 0xFFFFE830);
             } else {
-                SetColour(4, 0xFFFFFFFF);
+                njSetQuadTexture(4, 0xFFFFFFFF);
             }
             quad.x0 = panel->x + panel->jitter_x + 140.0f;
             quad.y0 = (f32) (panel->y + panel->jitter_y) + 0.0;
             func_0010BD78(unit->hp, -4, &quad.x0, &D_0016A2D8, 0.4f);
-            SetColour(6, 0xC0FFFFFF);
-            u = (f32) ((D_00161880 << 2) & 0x1FF) * 0.00390625f;
+            njSetQuadTexture(6, 0xC0FFFFFF);
+            u = (f32) ((btlFrameCount << 2) & 0x1FF) * 0.00390625f;
 
             quad.u0 = u;
             quad.v0 = 0.1171875f;
@@ -189,7 +184,7 @@ void func_00134C80(void) {
             DrawQuad(&quad, 0.390625f);
 
             SetTexture(D_00161AD0);
-            SetColour(i + 4, 0xFFFFFFFF);
+            njSetQuadTexture(i + 4, 0xFFFFFFFF);
             quad.u0 = quad.v0 = 0.0625f;
             quad.u1 = quad.v1 = 0.93359375f;
             quad.x0 = panel->x + panel->jitter_x + 0.0f - 4.0f;
@@ -202,19 +197,19 @@ void func_00134C80(void) {
             style.angle = 0;
             style.flags = 0;
             if ((D_00164F70 & 0x1F000000) == 0x10000000 && unit->mark != 0) {
-                SetColour(2, 0xFFFFFFFF);
+                njSetQuadTexture(2, 0xFFFFFFFF);
                 style.scaleX = style.scaleY = 0.5f;
                 func_00118B08(&style, &D_0016A618[unit->mark], panel->x + panel->jitter_x + 80.0f,
                               panel->y + panel->jitter_y + 52.0f, 0.3875969f);
                 style.scaleX = style.scaleY = 1.0f;
             }
-            SetColour(3, 0xFFFFFFFF);
+            njSetQuadTexture(3, 0xFFFFFFFF);
             func_00118B08(&style, &D_00168090, panel->x + panel->jitter_x + 56.0f,
                           panel->y + panel->jitter_y + 8.0f, 0.3968254f);
             for (j = 0; j < 8; j++) {
                 if (panel->icons[j].state != 0) {
                     style.scaleX = style.scaleY = panel->icons[j].scale;
-                    SetColour(1, ((u32) (panel->icons[j].level * 4278190080.0f) & 0xFF000000) | 0xFFFFFF);
+                    njSetQuadTexture(1, ((u32) (panel->icons[j].level * 4278190080.0f) & 0xFF000000) | 0xFFFFFF);
                     func_00118B08(&style, &D_00168110[j],
                                   panel->x + panel->jitter_x + 12.0f + panel->icons[j].value,
                                   panel->y + panel->jitter_y + 72.0f - (panel->icons[j].scale - 1.0f) * 8.0f,
@@ -223,7 +218,7 @@ void func_00134C80(void) {
             }
             style.scaleX = style.scaleY = 1.0f;
             SetTexture(&D_00161AC0);
-            SetColour(4, 0xFFFFFFFF);
+            njSetQuadTexture(4, 0xFFFFFFFF);
             func_00118B08(&style, &D_001680F0, panel->x + panel->jitter_x + 52.0f,
                           panel->y + panel->jitter_y + 27.5f, 0.393700778f);
             func_00118B08(&style, &D_001680F0, panel->x + panel->jitter_x + 52.0f,
@@ -232,12 +227,12 @@ void func_00134C80(void) {
                           panel->y + panel->jitter_y + 51.5f, 0.393700778f);
         }
     }
-    End();
+    njQuadTextureEnd();
     if (D_001656DC != 0) {
         return;
     }
-    SetState(0, 8);
-    SetState(1, 0xA);
+    njColorBlendingMode(0, 8);
+    njColorBlendingMode(1, 0xA);
     for (i = 0, panel = D_16F670, unit = D_00161B18_; i < 4; i++, panel++, unit++) {
         if (unit->state >= 2 && panel->state >= 0x10 && unit->models->id == 3) {
             v[0].z = v[3].z = v[2].z = v[1].z = 0.3846154f;
@@ -248,7 +243,7 @@ void func_00134C80(void) {
                     if (8.0f < at) {
                         at -= 8.0f;
                     }
-                    colour = func_0010B188((s32) ((0.9f - D_16F940.level * 0.8f + SIN(D_00161880 << 8) * 0.1f) * 45056.0f + 1024.0f),
+                    colour = UtilHsvToRgb((s32) ((0.9f - D_16F940.level * 0.8f + njSin(btlFrameCount << 8) * 0.1f) * 45056.0f + 1024.0f),
                                            1.0f, 0.75f);
                     v[3].colour = v[2].colour = colour;
                     func_00135F80(&v[2], panel, at, D_16F940.level * 0.6f);
@@ -256,7 +251,7 @@ void func_00134C80(void) {
                     do {
                         v[0] = v[2];
                         v[1] = v[3];
-                        step = FRACT(at);
+                        step = njFraction(at);
                         if (step == 0.0f) {
                             step = 1.0f;
                         }
@@ -301,9 +296,9 @@ void func_00134C80(void) {
             case 3:
                 v[3].colour = v[1].colour = 0xFF0000;
                 if (D_16F940.state == 2) {
-                    stretch = SIN((D_00161880 & 0x7F) * 160);
+                    stretch = njSin((btlFrameCount & 0x7F) * 160);
                     stretch = (stretch + stretch) * D_16F940.level;
-                    colour = (((0x80 - (D_00161880 & 0x7F)) * 0x1FE0000) & 0xFF000000) + 0xFF0000;
+                    colour = (((0x80 - (btlFrameCount & 0x7F)) * 0x1FE0000) & 0xFF000000) + 0xFF0000;
                 } else {
                     stretch = 1.0f - D_16F940.level;
                     stretch = stretch * stretch * 10.0f + 2.0f;
@@ -318,9 +313,9 @@ void func_00134C80(void) {
                     DrawStrip(v, 4, 1);
                 }
                 if (D_16F940.state == 2) {
-                    stretch = SIN(((D_00161880 + 0x30) & 0x7F) * 160);
+                    stretch = njSin(((btlFrameCount + 0x30) & 0x7F) * 160);
                     stretch = (stretch + stretch) * D_16F940.level;
-                    colour = (((0x80 - ((D_00161880 + 0x30) & 0x7F)) * 0x1FE0000) & 0xFF000000) + 0xFF0000;
+                    colour = (((0x80 - ((btlFrameCount + 0x30) & 0x7F)) * 0x1FE0000) & 0xFF000000) + 0xFF0000;
                 } else {
                     stretch = 1.0f - D_16F940.level;
                     stretch = stretch * stretch * stretch * stretch * 8.0f + 1.0f;
@@ -338,6 +333,6 @@ void func_00134C80(void) {
             }
         }
     }
-    SetState(0, 8);
-    SetState(1, 6);
+    njColorBlendingMode(0, 8);
+    njColorBlendingMode(1, 6);
 }

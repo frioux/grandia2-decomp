@@ -1,4 +1,5 @@
 #include "common.h"
+#include "slots.h"
 
 /* Parked: score 735. Slides each weapon trail one step; the float registers and two pointer reads differ. */
 
@@ -21,9 +22,9 @@ typedef struct {
 
 extern Trail00130550 *D_0016F2E8[] asm("D_0016F2E8");
 
-#define Notify (*(void (**)(Vec00130550 *))0x100AA4)
+#define Notify (*(void (**)(Vec00130550 *))njUnitVectorSlot)
 
-void func_00130550(void) {
+void FxTraceSparkUpdate(void) {
     Trail00130550 *e;
     Vec00130550 *v;
     f32 x, y, z;

@@ -1,5 +1,6 @@
 #include "common.h"
 #include "battle.h"
+#include "slots.h"
 
 /* Picks the angle to walk at, going round the units in the way. */
 
@@ -46,14 +47,13 @@ typedef struct {
     u8 padAC[0x1A8];
 } Unit00129A08;
 
-extern Unit00129A08 D_00161B18_[] asm("D_00161B18");
-extern s32 func_0010B770(Point00129A08 *, Circle00129A08 *, Segment00129A08 *);
+extern Unit00129A08 D_00161B18_[] asm("btlUnits");
+extern s32 BtlCircleSegIntersect(Point00129A08 *, Circle00129A08 *, Segment00129A08 *);
 extern void func_00129750(Sweep00129A08 *, s32, s32);
 
-#define SQRT (*(f32 (**)(f32)) 0x100A4C)
-#define DIST(ax, az, bx, bz) SQRT(((ax) - (bx)) * ((ax) - (bx)) + ((az) - (bz)) * ((az) - (bz)))
+#define DIST(ax, az, bx, bz) njSqrt(((ax) - (bx)) * ((ax) - (bx)) + ((az) - (bz)) * ((az) - (bz)))
 
-s32 func_00129A08(Unit00129A08 *unit, Vec3f *target, s32 mode, f32 reach) {
+s32 BtlPathAvoidHeading(Unit00129A08 *unit, Vec3f *target, s32 mode, f32 reach) {
     Sweep00129A08 sweep;
     Sweep00129A08 *p = &sweep;
     Segment00129A08 seg;
@@ -69,8 +69,8 @@ s32 func_00129A08(Unit00129A08 *unit, Vec3f *target, s32 mode, f32 reach) {
     s32 b;
     s32 value;
 
-    p->angle = (s32) ((*(f32 (**)(f32, f32)) 0x10190C)(target->x - unit->x, target->z - unit->z) * 65536.0 / 6.283184) & 0xFFFF;
-    if (((f32 (*)(f32)) *(s32 *) 0x100A4C)((target->x - unit->x) * (target->x - unit->x) + (target->z - unit->z) * (target->z - unit->z)) <= reach) {
+    p->angle = (s32) (atan2f(target->x - unit->x, target->z - unit->z) * 65536.0 / 6.283184) & 0xFFFF;
+    if (((f32 (*)(f32)) *(s32 *) njSqrtSlot)((target->x - unit->x) * (target->x - unit->x) + (target->z - unit->z) * (target->z - unit->z)) <= reach) {
         return p->angle + 0x40000;
     }
     p->x = unit->x;
@@ -104,7 +104,7 @@ s32 func_00129A08(Unit00129A08 *unit, Vec3f *target, s32 mode, f32 reach) {
             circle.x = other->x;
             circle.z = other->z;
             circle.radius = other->radius + p->radius;
-            result = func_0010B770(&point, &circle, &seg);
+            result = BtlCircleSegIntersect(&point, &circle, &seg);
             if (result == 1) {
                 p->marks.hit[i] = 0;
             } else if (result > 0) {
@@ -155,7 +155,7 @@ s32 func_00129A08(Unit00129A08 *unit, Vec3f *target, s32 mode, f32 reach) {
     if (p->right <= 0x7FFF) {
         return (p->angle + p->left + 0x1000) & 0xFFFF;
     }
-    if (SQRT(unit->x * unit->x + unit->z * unit->z) + unit->radius > 810.0f) {
+    if (njSqrt(unit->x * unit->x + unit->z * unit->z) + unit->radius > 810.0f) {
         if (p->left < 0x10000 - p->right) {
             return (p->angle + p->left + 0x1000) & 0xFFFF;
         }

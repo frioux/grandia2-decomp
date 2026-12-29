@@ -1,4 +1,5 @@
 #include "common.h"
+#include "slots.h"
 
 /* Parked: score 5075. The damage routine as real C: two saved registers are swapped and the motion setup is scheduled differently. */
 
@@ -105,19 +106,19 @@ typedef struct {
     f32 z;
 } View0011BD68;
 
-extern Unit0011BD68 D_00161B18_[] asm("D_00161B18");
+extern Unit0011BD68 D_00161B18_[] asm("btlUnits");
 extern s32 D_00165DE8[];
 extern s32 D_00165C50[];
 extern f32 D_00165E48[];
-extern s32 D_00108040;
-extern s32 D_00165648;
+extern s32 btlFlags;
+extern s32 btlActingUnit;
 extern s32 D_00165C48;
 extern s32 D_00165678;
 extern s32 D_00164AC8;
 extern s32 D_00164ACC;
-extern f32 D_0016564C;
+extern f32 btlAverageSpeed;
 extern s32 D_001661AC;
-extern s32 D_00165640;
+extern s32 btlPhase;
 extern s32 D_00161888;
 extern s32 D_0016188C;
 extern Item0011BD68 *gItems;
@@ -154,7 +155,7 @@ void func_0011BD68(Unit0011BD68 *unit, s32 damage, s32 push, s32 stun) {
     }
     vital->hp -= damage;
     if (vital->hp <= 0) {
-        if (D_00108040 & 0x400000) {
+        if (btlFlags & 0x400000) {
             vital->hp = vital->max;
             vital->status = 0;
             vital->effects[3] = 0;
@@ -170,10 +171,10 @@ void func_0011BD68(Unit0011BD68 *unit, s32 damage, s32 push, s32 stun) {
             vital->effects[0] = 0;
             unit->reaction = 0;
             if (unit->owner != 0 && D_00161B18_[unit->owner].state < 0x40) {
-                if (D_00165648 == unit->owner) {
+                if (btlActingUnit == unit->owner) {
                     unit->reaction = 8;
                 }
-            } else if (D_00165648 == 12) {
+            } else if (btlActingUnit == 12) {
                 func_0011A370(unit);
             } else if (D_00165C48 < 0) {
                 D_00165C48 = unit->id;
@@ -253,7 +254,7 @@ void func_0011BD68(Unit0011BD68 *unit, s32 damage, s32 push, s32 stun) {
                     }
                     return;
                 }
-                D_001661AC = ((s32) ((*(f32 (**)(f32, f32)) 0x10190C)(D_00165738.x, D_00165738.z) * 65536.0 / 6.283184) - 0x8000) & 0xFFFF;
+                D_001661AC = ((s32) (atan2f(D_00165738.x, D_00165738.z) * 65536.0 / 6.283184) - 0x8000) & 0xFFFF;
                 if (D_00161B18_[unit->attacker].state >= 0x40) {
                     leader = unit->attacker;
                 } else {
@@ -281,7 +282,7 @@ void func_0011BD68(Unit0011BD68 *unit, s32 damage, s32 push, s32 stun) {
                         }
                     }
                 }
-                D_00165640 = 0x81;
+                btlPhase = 0x81;
                 return;
             }
         }
@@ -289,7 +290,7 @@ void func_0011BD68(Unit0011BD68 *unit, s32 damage, s32 push, s32 stun) {
     if (stun > 0) {
         SePlay(0x14, &unit->pos);
         unit->stun = (f32) stun * 0.0001f;
-        unit->stun_step = (f32) unit->vital.agility / D_0016564C / ((f32) D_00164AC8 * 60.0f + 240.0f);
+        unit->stun_step = (f32) unit->vital.agility / btlAverageSpeed / ((f32) D_00164AC8 * 60.0f + 240.0f);
         unit->next_state = 0x80;
         unit->next_step = 1;
         unit->knock = 0;
@@ -297,7 +298,7 @@ void func_0011BD68(Unit0011BD68 *unit, s32 damage, s32 push, s32 stun) {
             func_00156CA8(unit, 1);
         }
         func_00117848(1, 0xC0FFFFFF, 0xFFFFFF, 0x10);
-        if (D_00165648 == 12) {
+        if (btlActingUnit == 12) {
             D_00161888 = 2;
             D_0016188C = 0x30;
         }

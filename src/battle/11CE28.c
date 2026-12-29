@@ -1,4 +1,5 @@
 #include "common.h"
+#include "slots.h"
 
 typedef struct {
     s32 id;
@@ -77,8 +78,8 @@ typedef struct {
     u8 pad2F[0x21];
 } Move0011CE28;
 
-extern s32 D_00165640;
-extern s32 D_00165648;
+extern s32 btlPhase;
+extern s32 btlActingUnit;
 extern Move0011CE28 *D_00161B00;
 extern s32 D_00165E78[];
 extern f32 D_00165EA8[];
@@ -97,13 +98,13 @@ extern void func_0011CD30(Unit0011CE28 *, Unit0011CE28 *);
 extern void func_0011E488(Hit0011CE28 *);
 extern void func_0011F6F0(s32, s32, f32 *, s32);
 extern void func_00137438(s32, Unit0011CE28 *);
-extern void func_00138060(s32, f32 *, s32);
+extern void BtlHudDamageNumSpawn(s32, f32 *, s32);
 extern void func_001387B0(Unit0011CE28 *, s32);
 extern f32 *UnitPartPosition(s32, s32);
 extern s32 SePlay(s32, f32 *);
 
-#define RAND() (*(s32 (**)(void))0x101970)()
-#define ROUND (*(f32 (**)(f32))0x101928)
+#define RAND() syRand()
+#define ROUND (*(f32 (**)(f32))ceilf_3Slot)
 
 #define RANGE(value, max)           \
     if (value < 0) {                \
@@ -141,7 +142,7 @@ void func_0011CE28(Unit0011CE28 *attacker, Unit0011CE28 *target, s32 facing) {
     f32 r;
     s32 move;
 
-    if (D_00165640 != 0x80) {
+    if (btlPhase != 0x80) {
         return;
     }
     hit.attacker = attacker;
@@ -163,7 +164,7 @@ void func_0011CE28(Unit0011CE28 *attacker, Unit0011CE28 *target, s32 facing) {
             return;
         }
         target->attacker = attacker->id;
-        if (D_00165648 == 0xC) {
+        if (btlActingUnit == 0xC) {
             if (target->state == 0x44) {
                 return;
             }
@@ -283,7 +284,7 @@ void func_0011CE28(Unit0011CE28 *attacker, Unit0011CE28 *target, s32 facing) {
                 }
                 break;
             }
-            func_00138060(hit.damage, UnitPartPosition(target->id, 1), hit.flags & 0xF);
+            BtlHudDamageNumSpawn(hit.damage, UnitPartPosition(target->id, 1), hit.flags & 0xF);
             SePlay(0xA, target->pos);
             return;
         }
@@ -351,7 +352,7 @@ void func_0011CE28(Unit0011CE28 *attacker, Unit0011CE28 *target, s32 facing) {
             break;
         }
     }
-    if (D_00165648 == 0xC && (hit.flags & 0xF) == 5) {
+    if (btlActingUnit == 0xC && (hit.flags & 0xF) == 5) {
         if (D_00165EA8[attacker->id] > 0.0f) {
             value = ROUND((f32) hit.damage * D_00165EA8[attacker->id]);
             if (vital->hp < value) {
@@ -359,7 +360,7 @@ void func_0011CE28(Unit0011CE28 *attacker, Unit0011CE28 *target, s32 facing) {
             }
             attacker->vital.hp += value;
             RANGE(attacker->vital.hp, attacker->vital.hp_max)
-            func_00138060(value, UnitPartPosition(attacker->id, 1), 1);
+            BtlHudDamageNumSpawn(value, UnitPartPosition(attacker->id, 1), 1);
             SePlay(0xA, target->pos);
         }
         if (D_00165ED8[attacker->id] > 0.0f) {
@@ -371,7 +372,7 @@ void func_0011CE28(Unit0011CE28 *attacker, Unit0011CE28 *target, s32 facing) {
             RANGE(vital->mp, vital->mp_max)
             attacker->vital.mp += value;
             RANGE(attacker->vital.mp, attacker->vital.mp_max)
-            func_00138060(value, UnitPartPosition(attacker->id, 1), 2);
+            BtlHudDamageNumSpawn(value, UnitPartPosition(attacker->id, 1), 2);
             SePlay(0xA, target->pos);
         }
         if (attacker->id >= 4 || attacker->models->id != 3) {
@@ -386,7 +387,7 @@ void func_0011CE28(Unit0011CE28 *attacker, Unit0011CE28 *target, s32 facing) {
             }
             attacker->vital.hp += value;
             RANGE(attacker->vital.hp, attacker->vital.hp_max)
-            func_00138060(value, UnitPartPosition(attacker->id, 1), 1);
+            BtlHudDamageNumSpawn(value, UnitPartPosition(attacker->id, 1), 1);
             SePlay(0xA, target->pos);
         } else if (hit.type < 0x33) {
             value = ROUND((f32) hit.damage * ((f32) (hit.type - 0x28) * 0.1f));
@@ -397,7 +398,7 @@ void func_0011CE28(Unit0011CE28 *attacker, Unit0011CE28 *target, s32 facing) {
             RANGE(vital->mp, vital->mp_max)
             attacker->vital.mp += value;
             RANGE(attacker->vital.mp, attacker->vital.mp_max)
-            func_00138060(value, UnitPartPosition(attacker->id, 1), 2);
+            BtlHudDamageNumSpawn(value, UnitPartPosition(attacker->id, 1), 2);
             SePlay(0xA, target->pos);
             return;
         }

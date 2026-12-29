@@ -1,5 +1,6 @@
 /* Parked: score 975. Register choice in the ring loops, the loop test of k, the vertex add. */
 #include "common.h"
+#include "slots.h"
 #pragma oldas
 
 typedef struct {
@@ -42,18 +43,10 @@ extern Trail00130658 *D_16F2E8[];
 extern void *func_0010F410(s32);
 extern void BattleFree(void *);
 
-#define PUSH (*(void (**)(void)) 0x10087C)
-#define UNIT (*(void (**)(s32)) 0x100A98)
-#define POP (*(void (**)(void)) 0x10080C)
-#define ROTY (*(void (**)(s32, s32)) 0x100924)
-#define ROTX (*(void (**)(s32, s32)) 0x10091C)
-#define TURN (*(void (**)(s32, Vec00130658 *, Vertex00130658 *)) 0x100414)
-#define DRAW (*(void (**)(Vertex00130658 *, s32)) 0x1005F8)
-#define SQRT (*(f32 (**)(f32)) 0x100A4C)
-#define ATAN2 (*(f32 (**)(f32, f32)) 0x10190C)
-#define ASIN (*(f32 (**)(f32)) 0x101904)
-#define COS (*(f32 (**)(s32)) 0x100A44)
-#define SIN (*(f32 (**)(s32)) 0x100598)
+#define PUSH (*(void (**)(void)) njPushMatrixExSlot)
+#define ROTY (*(void (**)(s32, s32)) njRotateYSlot)
+#define TURN (*(void (**)(s32, Vec00130658 *, Vertex00130658 *)) njCalcPointSlot)
+#define DRAW (*(void (**)(Vertex00130658 *, s32)) njDrawPolygon3DExSetDataSlot)
 
 #define SAMPLE(s, n) s = (Sample00130658 *) ((n) * 24 + (s32) trail->samples)
 static inline void Add(Vertex00130658 *d, Vec00130658 *p) {
@@ -91,37 +84,37 @@ void func_00130658(void) {
         flip = 0;
         vertices = func_0010F410((trail->sides + 1) << 5);
         PUSH();
-        UNIT(0);
+        njUnitMatrix(0);
         SAMPLE(sample, trail->head);
-        if (SQRT(sample->direction.x * sample->direction.x + sample->direction.z * sample->direction.z) >= 1.0f) {
+        if (njSqrt(sample->direction.x * sample->direction.x + sample->direction.z * sample->direction.z) >= 1.0f) {
             SAMPLE(sample, trail->head);
-            yaw = ATAN2(sample->direction.x, sample->direction.z) * 65536.0 / 6.283184;
+            yaw = atan2f(sample->direction.x, sample->direction.z) * 65536.0 / 6.283184;
         }
         ROTY(0, yaw);
-        ROTX(0, ASIN(trail->samples[trail->head].direction.y) * 65536.0 / 6.283184);
+        njRotateX(0, acosf(trail->samples[trail->head].direction.y) * 65536.0 / 6.283184);
         first = trail->colour;
         first.c.a = first.c.a * *trail->alpha;
         point.y = 0.0f;
         for (j = sides = trail->sides; j >= 0; j--) {
-            point.x = (f32) trail->radius * COS((j << 16) / trail->sides);
-            point.z = (f32) trail->radius * SIN((j << 16) / trail->sides);
+            point.x = (f32) trail->radius * njSin((j << 16) / trail->sides);
+            point.z = (f32) trail->radius * njCos((j << 16) / trail->sides);
             v = &vertices[j * 2];
             TURN(0, &point, v);
             SAMPLE(sample, trail->head);
             v->colour = first.all;
             ADD(v, sample);
         }
-        POP();
+        njPopMatrixEx();
         for (k = 1; k < trail->count; k++) {
             PUSH();
-            UNIT(0);
+            njUnitMatrix(0);
             index = trail->head - k;
             if (index < 0) {
                 index += trail->size;
             }
             SAMPLE(sample, index);
-            if (SQRT(sample->direction.x * sample->direction.x + sample->direction.z * sample->direction.z) >= 1.0f) {
-                s32 turn = ATAN2(trail->samples[index].direction.x, trail->samples[index].direction.z) * 65536.0 / 6.283184;
+            if (njSqrt(sample->direction.x * sample->direction.x + sample->direction.z * sample->direction.z) >= 1.0f) {
+                s32 turn = atan2f(trail->samples[index].direction.x, trail->samples[index].direction.z) * 65536.0 / 6.283184;
 
                 if (((turn - yaw + 0x4000) & 0xFFFF) > 0x7FFF) {
                     flip ^= 0x8000;
@@ -129,7 +122,7 @@ void func_00130658(void) {
                 yaw = turn;
             }
             ROTY(0, yaw);
-            ROTX(0, ASIN(trail->samples[index].direction.y) * 65536.0 / 6.283184);
+            njRotateX(0, acosf(trail->samples[index].direction.y) * 65536.0 / 6.283184);
             t = (f32) k / (f32) (trail->count - 1);
             colour.c.a = ((trail->end_colour.c.a - trail->colour.c.a) * t + trail->colour.c.a) * *trail->alpha;
             colour.c.r = (trail->end_colour.c.r - trail->colour.c.r) * t + trail->colour.c.r;
@@ -139,9 +132,9 @@ void func_00130658(void) {
             ring.y = 0.0f;
             for (j = trail->sides; j >= 0; j--) {
                 angle = (j << 16) / trail->sides;
-                ring.x = radius * COS(angle + flip);
+                ring.x = radius * njSin(angle + flip);
                 angle = (j << 16) / trail->sides;
-                ring.z = radius * SIN(angle + flip);
+                ring.z = radius * njCos(angle + flip);
                 v = &vertices[j * 2] + (k & 1);
                 TURN(0, &ring, v);
                 index = trail->head - k;
@@ -152,7 +145,7 @@ void func_00130658(void) {
                 v->colour = colour.all;
                 ADD(v, sample);
             }
-            POP();
+            njPopMatrixEx();
             DRAW(vertices, (trail->sides + 1) << 1);
         }
         BattleFree(vertices);

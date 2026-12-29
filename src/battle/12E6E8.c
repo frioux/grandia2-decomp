@@ -1,4 +1,5 @@
 #include "common.h"
+#include "slots.h"
 
 typedef struct {
     s32 id;                 /* +0x0 */
@@ -31,8 +32,8 @@ extern u32 __fixunssfsi(f32);
 extern f32 *UnitPartPosition(s32, s32);
 extern void func_001191E8(Sprite0012E6E8 *, void *, f32, f32, f32, f32);
 
-#define BLEND(a, b) (*(void (**)(s32, s32)) 0x100588)(a, b)
-#define TEXTURE(n, a) (*(void (**)(s32, u32)) 0x1009F4)(n, a)
+#define BLEND(a, b) njColorBlendingMode(a, b)
+#define TEXTURE(n, a) njSetQuadTexture(n, a)
 #define ALPHA(a) ((__fixunssfsi(a) & 0xFF000000) | 0xFFFFFF)
 
 void func_0012E6E8(Unit0012E6E8 *unit) {
@@ -48,9 +49,9 @@ void func_0012E6E8(Unit0012E6E8 *unit) {
     }
     BLEND(0, 8);
     BLEND(1, 0xA);
-    (*(void (**)(void)) 0x10066C)();
-    (*(void (**)(s32 *)) 0x100A14)(&D_00161AC0);
-    (*(void (**)(s32)) 0x100884)(1);
+    njFogDisable();
+    (*(void (**)(s32 *)) njSetTextureSlot)(&D_00161AC0);
+    njQuadTextureStart(1);
     TEXTURE(0, 0);
     pos = UnitPartPosition(unit->id, 1);
     sprite.flags = 4;
@@ -66,17 +67,17 @@ void func_0012E6E8(Unit0012E6E8 *unit) {
             func_001191E8(&sprite, &D_00167E48, pos[0], pos[1], pos[2], 0.29585797f);
         }
     }
-    (*(void (**)(void)) 0x100880)();
+    njQuadTextureEnd();
     BLEND(0, 8);
     BLEND(1, 6);
-    (*(void (**)(void)) 0x100670)();
+    njFogEnable();
     if (mark->burst > 0.0f) {
         at = UnitPartPosition(unit->id, 1);
-        (*(void (**)(s32)) 0x100884)(1);
+        njQuadTextureStart(1);
         flash.flags = 4;
         flash.angle = 0;
         if (mark->burst > 1.5f) {
-            flash.width = flash.height = unit->size * 0.01f + (*(f32 (**)(s32)) 0x100A44)((s32) ((mark->burst - 1.5f) * 16384.0f));
+            flash.width = flash.height = unit->size * 0.01f + njSin((s32) ((mark->burst - 1.5f) * 16384.0f));
             TEXTURE(0xE, ALPHA(unit->alpha * 4278190080.0f * mark->alpha * (2.5f - mark->burst)));
         } else if (mark->burst >= 1.0f) {
             flash.width = flash.height = unit->size * 0.01f;
@@ -86,6 +87,6 @@ void func_0012E6E8(Unit0012E6E8 *unit) {
             TEXTURE(0xE, ALPHA(unit->alpha * 4278190080.0f * mark->alpha * mark->burst));
         }
         func_001191E8(&flash, &D_00167E48, at[0], at[1], at[2], 0.29411763f);
-        (*(void (**)(void)) 0x100880)();
+        njQuadTextureEnd();
     }
 }

@@ -1,4 +1,5 @@
 #include "common.h"
+#include "slots.h"
 
 /* Parked: score 865. The registers of the two result globals and of the side selection. */
 
@@ -59,16 +60,15 @@ typedef struct {
     u8 pad124[0x130];
 } Unit0010CD10;
 
-extern Unit0010CD10 D_00161B18_[] asm("D_00161B18");
+extern Unit0010CD10 D_00161B18_[] asm("btlUnits");
 extern Item0010CD10 *gItems;
 extern Move0010CD10 *gPartyMoves;
-extern s32 D_00164EC8;
+extern s32 btlUnitMask;
 extern s32 D_00164ECC;
 
-#define SQRT (*(f32 (**)(f32)) 0x100A4C)
-#define NORMALIZE (*(void (**)(Vec0010CD10 *)) 0x100AA4)
-#define LINE_DISTANCE (*(f32 (**)(Vec0010CD10 *, Line0010CD10 *, s32)) 0x1005C0)
-#define DOT (*(f32 (**)(Vec0010CD10 *, Vec0010CD10 *)) 0x100730)
+#define NORMALIZE (*(void (**)(Vec0010CD10 *)) njUnitVectorSlot)
+#define LINE_DISTANCE (*(f32 (**)(Vec0010CD10 *, Line0010CD10 *, s32)) njDistanceP2LSlot)
+#define DOT (*(f32 (**)(Vec0010CD10 *, Vec0010CD10 *)) njInnerProductSlot)
 
 s32 func_0010CD10(Unit0010CD10 *unit) {
     f32 range;
@@ -134,7 +134,7 @@ s32 func_0010CD10(Unit0010CD10 *unit) {
         }
         for (; i >= 0; i--, other++) {
             if (other->state >= min &&
-                SQRT((other->pos.x - target->pos.x) * (other->pos.x - target->pos.x) +
+                njSqrt((other->pos.x - target->pos.x) * (other->pos.x - target->pos.x) +
                      (other->pos.z - target->pos.z) * (other->pos.z - target->pos.z)) <= range) {
                 mask |= 1 << other->id;
             }
@@ -235,7 +235,7 @@ s32 func_0010CD10(Unit0010CD10 *unit) {
         }
         for (; i >= 0; i--, other++) {
             if (other->state >= min &&
-                SQRT((other->pos.x - target->pos.x) * (other->pos.x - target->pos.x) +
+                njSqrt((other->pos.x - target->pos.x) * (other->pos.x - target->pos.x) +
                      (other->pos.z - target->pos.z) * (other->pos.z - target->pos.z)) <= range) {
                 mask |= 1 << other->id;
             }
@@ -244,7 +244,7 @@ s32 func_0010CD10(Unit0010CD10 *unit) {
     case 13:
         for (i = 0, other = D_00161B18_; i < 12; i++, other++) {
             if (other->state >= min &&
-                SQRT((other->pos.x - target->pos.x) * (other->pos.x - target->pos.x) +
+                njSqrt((other->pos.x - target->pos.x) * (other->pos.x - target->pos.x) +
                      (other->pos.z - target->pos.z) * (other->pos.z - target->pos.z)) <= range) {
                 mask |= 1 << other->id;
             }
@@ -259,6 +259,6 @@ s32 func_0010CD10(Unit0010CD10 *unit) {
         break;
     }
     D_00164ECC = area;
-    D_00164EC8 = mask;
+    btlUnitMask = mask;
     return mask;
 }

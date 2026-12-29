@@ -1,4 +1,5 @@
 #include "common.h"
+#include "slots.h"
 
 /* Parked: score 3929. The shadow quads under the units; float registers and the stack of the two branches. */
 
@@ -37,21 +38,18 @@ typedef struct {
     Vec00125100 light;          /* +0x3C */
 } Stage00125100;
 
-extern Unit00125100 D_00161B18_[] asm("D_00161B18");
+extern Unit00125100 D_00161B18_[] asm("btlUnits");
 extern s32 D_00161AB8;
-extern f32 D_0016D760;
+extern f32 envShadowLightBlend;
 extern Vec00125100 *D_0016D75C;
 extern f32 D_00164E58[];
-extern Stage00125100 D_00164B50;
+extern Stage00125100 btlLight;
 extern Shadow00125100 D_001655E8;
 extern Part00125100 *UnitPartPosition(s32, s32);
 
-#define SQRT (*(f32 (**)(f32)) 0x100A4C)
-#define NORMALIZE (*(void (**)(Vec00125100 *)) 0x100AA4)
-#define BEGIN (*(void (**)(void)) 0x10087C)
-#define END (*(void (**)(void)) 0x10080C)
-#define MATRIX (*(void (**)(s32, f32 *)) 0x1007E8)
-#define DRAW (*(void (**)(Vertex00125100 *, s32)) 0x100628)
+#define NORMALIZE (*(void (**)(Vec00125100 *)) njUnitVectorSlot)
+#define BEGIN (*(void (**)(void)) njPushMatrixExSlot)
+#define DRAW (*(void (**)(Vertex00125100 *, s32)) njDrawTexture3DExSetDataSlot)
 
 #define SIDES(dir)                                              \
     if (dir.y <= -0.999f) {                                     \
@@ -61,7 +59,7 @@ extern Part00125100 *UnitPartPosition(s32, s32);
         c = 0.0f;                                               \
         e = 0.0f;                                               \
     } else {                                                    \
-        e = -SQRT(1.0f - dir.y * dir.y);                        \
+        e = -njSqrt(1.0f - dir.y * dir.y);                        \
         d = fabsf(dir.y);                                       \
         dir.y = 0.0f;                                           \
         NORMALIZE(&dir);                                        \
@@ -129,16 +127,16 @@ void func_00125100(void) {
     f32 d;
     f32 e;
 
-    (*(void (**)(s32 *)) 0x100A14)(&D_00161AB8);
-    (*(void (**)(s32)) 0x100A24)(0);
-    (*(void (**)(s32)) 0x10062C)(1);
-    if (D_0016D760 == 0.0f) {
+    (*(void (**)(s32 *)) njSetTextureSlot)(&D_00161AB8);
+    (*(void (**)(s32)) njSetTextureNumSlot)(0);
+    (*(void (**)(s32)) njDrawTexture3DExStartSlot)(1);
+    if (envShadowLightBlend == 0.0f) {
         Vec00125100 dir;
         Vertex00125100 verts[4];
 
         BEGIN();
-        MATRIX(0, D_00164E58);
-        dir = D_00164B50.light;
+        njMultiMatrix(0, D_00164E58);
+        dir = btlLight.light;
         NORMALIZE(&dir);
         SIDES(dir)
                 VERTICES()
@@ -148,7 +146,7 @@ void func_00125100(void) {
                 PARTS()
             }
         }
-        END();
+        njPopMatrixEx();
     } else {
         Vertex00125100 verts[4];
         Vec00125100 v;
@@ -161,21 +159,21 @@ void func_00125100(void) {
                 v.y = unit->pos.y - D_0016D75C->y;
                 v.z = unit->pos.z - D_0016D75C->z;
                 NORMALIZE(&v);
-                v.x = (v.x - D_00164B50.light.x) * D_0016D760 + D_00164B50.light.x;
-                v.z = (v.z - D_00164B50.light.z) * D_0016D760 + D_00164B50.light.z;
-                v.y = (v.y - D_00164B50.light.y) * D_0016D760 + D_00164B50.light.y;
+                v.x = (v.x - btlLight.light.x) * envShadowLightBlend + btlLight.light.x;
+                v.z = (v.z - btlLight.light.z) * envShadowLightBlend + btlLight.light.z;
+                v.y = (v.y - btlLight.light.y) * envShadowLightBlend + btlLight.light.y;
                 D_00164E58[6] = -v.z / v.y;
                 D_00164E58[4] = -v.x / v.y;
                 NORMALIZE(&v);
                 SIDES(v)
                 BEGIN();
-                MATRIX(0, D_00164E58);
+                njMultiMatrix(0, D_00164E58);
                 PARTS()
-                END();
+                njPopMatrixEx();
             }
         }
-        D_00164E58[6] = -D_00164B50.light.z / D_00164B50.light.y;
-        D_00164E58[4] = -D_00164B50.light.x / D_00164B50.light.y;
+        D_00164E58[6] = -btlLight.light.z / btlLight.light.y;
+        D_00164E58[4] = -btlLight.light.x / btlLight.light.y;
     }
-    (*(void (**)(void)) 0x100624)();
+    (*(void (**)(void)) njDrawTexture3DExEndSlot)();
 }

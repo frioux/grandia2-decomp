@@ -39,15 +39,15 @@ typedef struct {
 } Map0011A558;
 
 extern Map0011A558 D_00165650;
-extern s32 D_00165640;
-extern s32 D_00165648;
+extern s32 btlPhase;
+extern s32 btlActingUnit;
 extern u8 *gItems;
 extern u8 *gPartyMoves;
 extern s32 gSpecialBattle;
 
 extern void SePlay(s32, Vec0011A558 *);
 extern void func_0011BA80(Unit0011A558 *, s32, s32);
-extern void func_0012C2D8(s32, s32, f32, f32);
+extern void PtclBtlDustSpawn(s32, s32, f32, f32);
 extern void func_0012F400(Unit0011A558 *, s32, Point0011A558 *, s32, s32);
 extern void func_0012F5B8(s32);
 extern void func_0012FE20(s32, s32, s32);
@@ -87,7 +87,7 @@ s32 func_0011A558(Unit0011A558 *unit, s32 n) {
                 }
                 break;
             case 0x402:
-                func_0012C2D8(0x80, 0, unit->position.x, unit->position.z);
+                PtclBtlDustSpawn(0x80, 0, unit->position.x, unit->position.z);
                 break;
             case 0x403:
                 if (cmd[2] == 1) {
@@ -104,7 +104,7 @@ s32 func_0011A558(Unit0011A558 *unit, s32 n) {
                 case 1:
                     point[0].value = cmd[4];
                     point[1].value = cmd[5];
-                    if (D_00165648 != 12 || D_00165640 != 0x80 || gSpecialBattle >= 0x65) {
+                    if (btlActingUnit != 12 || btlPhase != 0x80 || gSpecialBattle >= 0x65) {
                         point[0].x = point[0].y = point[0].z = point[1].x = point[1].y = point[1].z = 0.0f;
                         func_0012F400(unit, cmd[3], point, 8, 8);
                     } else {

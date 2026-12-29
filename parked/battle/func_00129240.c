@@ -1,5 +1,6 @@
 /* Parked: score 2770. The wall, circles and target rings; the two colour fills and register choice differ. */
 #include "common.h"
+#include "slots.h"
 
 typedef struct  {
     f32 x;
@@ -35,13 +36,13 @@ typedef struct  {
     f32 z;
     u8 pad8C[0x1C8];
 } Unit00129240;
-extern Unit00129240 D_00161B18[];
+extern Unit00129240 btlUnits[];
 extern Ring00129240 D_0016D828[];
 extern void func_0010AE68();
 extern void func_0010AED8();
 
-#define COS(a) ((f32 (*)(s32))*(s32 *)0x100A44)(a)
-#define SIN(a) ((f32 (*)(s32))*(s32 *)0x100598)(a)
+#define COS(a) ((f32 (*)(s32))*(s32 *)njSinSlot)(a)
+#define SIN(a) ((f32 (*)(s32))*(s32 *)njCosSlot)(a)
 
 static inline void Fill(Strip00129240 *strip, u32 colour, s32 count) {
     s32 i;
@@ -79,7 +80,7 @@ void func_00129240(void) {
         wall.points[0].z = wall.points[1].z = SIN(i << 11) * 900.0f;
         wall.points[2].x = wall.points[3].x = COS((i + 1) << 11) * 900.0f;
         wall.points[2].z = wall.points[3].z = SIN((i + 1) << 11) * 900.0f;
-        ((void (*)(Strip00129240 *, s32, s32))*(s32 *)0x10064C)(&wall, 2, 0x62);
+        ((void (*)(Strip00129240 *, s32, s32))*(s32 *)func_00258FA0Slot)(&wall, 2, 0x62);
     }
     func_0010AED8(&wall);
     n = 16;
@@ -87,7 +88,7 @@ void func_00129240(void) {
     for (i = 0; i < (n + 1) * 2; i++) {
         circle.colours[i] = 0x4000C000;
     }
-    for (k = 0, unit = D_00161B18; k < 12; k++, unit++) {
+    for (k = 0, unit = btlUnits; k < 12; k++, unit++) {
         if (unit->state >= 2) {
             for (j = 0; j <= n; j++) {
                 angle = (s32)((f32)(j << 16) / (f32)n);
@@ -98,7 +99,7 @@ void func_00129240(void) {
                 circle.points[j * 2].y = 0.0f;
                 circle.points[j * 2 + 1].y = 100.0f;
             }
-            ((void (*)(Strip00129240 *, s32, s32))*(s32 *)0x10064C)(&circle, n * 2, 0x62);
+            ((void (*)(Strip00129240 *, s32, s32))*(s32 *)func_00258FA0Slot)(&circle, n * 2, 0x62);
         }
     }
     func_0010AED8(&circle);
@@ -106,7 +107,7 @@ void func_00129240(void) {
         ring[i * 2].y = 0.0f;
         ring[i * 2 + 1].y = 200.0f;
     }
-    ((s32 (*)(s32))*(s32 *)0x1005FC)(1);
+    ((s32 (*)(s32))*(s32 *)njDrawPolygon3DExStartSlot)(1);
     for (k = 0, mark = D_0016D828; k < 12; k++, mark++) {
         if (mark->colour > 0xFFFFFF) {
             mark->colour -= 0x2000000;
@@ -119,8 +120,8 @@ void func_00129240(void) {
                 ring[j * 2].x = ring[j * 2 + 1].x = mark->x + mark->radius * COS(angle);
                 ring[j * 2].z = ring[j * 2 + 1].z = mark->z + mark->radius * SIN(angle);
             }
-            ((void (*)(Vertex00129240 *, s32))*(s32 *)0x1005F8)(ring, 0x22);
+            ((void (*)(Vertex00129240 *, s32))*(s32 *)njDrawPolygon3DExSetDataSlot)(ring, 0x22);
         }
     }
-    ((void (*)(void))*(s32 *)0x1005F4)();
+    ((void (*)(void))*(s32 *)njDrawPolygon3DExEndSlot)();
 }

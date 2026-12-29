@@ -1,4 +1,5 @@
 #include "common.h"
+#include "slots.h"
 #pragma oldas
 
 typedef struct {
@@ -36,12 +37,12 @@ typedef struct {
 } Spoils00131F40;
 
 extern void *func_0010F410(s32);
-extern Spoils00131F40 D_00165680;
+extern Spoils00131F40 btlReward;
 extern s32 D_00165DA8[];
 extern s32 D_00165DC8;
 extern Effect00131F40 *D_16F528[];
 extern u8 *gItems;
-#define Rand() ((s32 (*)(void)) *(s32 *) 0x101970)()
+#define Rand() ((s32 (*)(void)) *(s32 *) syRandSlot)()
 #define RandF() ((f32) Rand() * 0.000030517578f)
 
 void func_00131F40(s32 type, Vec00131F40 *position) {
@@ -109,18 +110,18 @@ void func_00131F40(s32 type, Vec00131F40 *position) {
             effect->unk10 = 10.0f;
             effect->position.y = 100.0f;
             for (k = 0; k < 8; k++) {
-                if (D_00165680.items[k].count > 0 && D_00165680.items[k].item == type) {
-                    D_00165680.items[k].count++;
+                if (btlReward.items[k].count > 0 && btlReward.items[k].item == type) {
+                    btlReward.items[k].count++;
                     return;
                 }
             }
             for (k = 0; k < 7; k++) {
-                if (D_00165680.items[k].count == 0) {
+                if (btlReward.items[k].count == 0) {
                     break;
                 }
             }
-            D_00165680.items[k].count = 1;
-            D_00165680.items[k].item = type;
+            btlReward.items[k].count = 1;
+            btlReward.items[k].item = type;
         }
     }
 }

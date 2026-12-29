@@ -1,5 +1,6 @@
 #include "common.h"
 #include "battle.h"
+#include "slots.h"
 #pragma cc 991111-01
 
 typedef struct {
@@ -24,18 +25,16 @@ typedef struct {
 
 extern View00126A10 D_00165738;
 extern Shake00126A10 D_00165C88;
-extern s32 D_00161880;
+extern s32 btlFrameCount;
 extern s32 D_00161890;
-extern s32 D_00161898;
+extern s32 btlMoviePlayer;
 extern s32 D_00164B48;
-extern volatile s32 D_00108040;
-extern void func_00126680(void);
+extern volatile s32 btlFlags;
+extern void BtlCamBlend(void);
 extern void func_0010E170(f32 *);
 
-#define RandF() ((f32) (*(s32 (**)(void)) 0x101970)() * 0.000030517578125f)
-#define COS (*(f32 (**)(s32)) 0x100A44)
-#define SIN (*(f32 (**)(s32)) 0x100598)
-#define APPLY (*(void (**)(View00126A10 *)) 0x10095C)
+#define RandF() ((f32) syRand() * 0.000030517578125f)
+#define APPLY (*(void (**)(View00126A10 *)) njSetCameraSlot)
 
 void func_00126A10(void) {
     f32 cos_pitch;
@@ -47,56 +46,56 @@ void func_00126A10(void) {
     f32 t;
     f32 noise;
 
-    BattleCamera *camera = &D_16D768;
+    BattleCamera *camera = &btlCamera;
 
     if (D_00161890 <= 0) {
-        if ((D_00108040 & 0xFFFF) != 0) {
+        if ((btlFlags & 0xFFFF) != 0) {
             if (--camera->time <= 0) {
                 camera->duration = 0;
             }
         } else if (D_00164B48 != 2) {
-            camera->shot(camera, &D_001656E8);
-            func_00126680();
+            camera->shot(camera, &btlCameraShot);
+            BtlCamBlend();
         }
     }
-    if (D_001656E8.kind & 0x2000) {
-        D_00165738.eye.x = D_001656E8.offset.x;
-        D_00165738.eye.y = D_001656E8.offset.y;
-        D_00165738.eye.z = D_001656E8.offset.z;
-        D_00165738.look.x = D_001656E8.target.x - D_001656E8.offset.x;
-        D_00165738.look.y = D_001656E8.target.y - D_001656E8.offset.y;
-        D_00165738.look.z = D_001656E8.target.z - D_001656E8.offset.z;
-        D_001656E8.distance = (*(f32 (**)(Vec3f *, Vec3f *)) 0x1005C4)(&D_001656E8.target, &D_001656E8.offset);
-        D_001656E8.pitch = (*(f32 (**)(f32)) 0x101904)(-D_00165738.look.y / D_001656E8.distance) * 65536.0 / 6.283184;
-        D_001656E8.distance /= D_001656E8.unk40;
-        D_001656E8.yaw = ((f32 (*)(f32, f32)) *(s32 *) 0x10190C)(D_00165738.look.x, D_00165738.look.z) * 65536.0 / 6.283184;
+    if (btlCameraShot.kind & 0x2000) {
+        D_00165738.eye.x = btlCameraShot.offset.x;
+        D_00165738.eye.y = btlCameraShot.offset.y;
+        D_00165738.eye.z = btlCameraShot.offset.z;
+        D_00165738.look.x = btlCameraShot.target.x - btlCameraShot.offset.x;
+        D_00165738.look.y = btlCameraShot.target.y - btlCameraShot.offset.y;
+        D_00165738.look.z = btlCameraShot.target.z - btlCameraShot.offset.z;
+        btlCameraShot.distance = (*(f32 (**)(Vec3f *, Vec3f *)) njDistanceP2PSlot)(&btlCameraShot.target, &btlCameraShot.offset);
+        btlCameraShot.pitch = acosf(-D_00165738.look.y / btlCameraShot.distance) * 65536.0 / 6.283184;
+        btlCameraShot.distance /= btlCameraShot.unk40;
+        btlCameraShot.yaw = ((f32 (*)(f32, f32)) *(s32 *) atan2fSlot)(D_00165738.look.x, D_00165738.look.z) * 65536.0 / 6.283184;
     } else {
-        cos_pitch = COS(D_001656E8.pitch);
-        sin_pitch = SIN(D_001656E8.pitch);
-        cos_yaw = COS(D_001656E8.yaw);
-        sin_yaw = SIN(D_001656E8.yaw);
-        distance = D_001656E8.distance * D_001656E8.unk40;
+        cos_pitch = njSin(btlCameraShot.pitch);
+        sin_pitch = njCos(btlCameraShot.pitch);
+        cos_yaw = njSin(btlCameraShot.yaw);
+        sin_yaw = njCos(btlCameraShot.yaw);
+        distance = btlCameraShot.distance * btlCameraShot.unk40;
         D_00165738.look.x = distance * cos_pitch * cos_yaw;
         D_00165738.look.y = -(distance * sin_pitch);
         D_00165738.look.z = distance * cos_pitch * sin_yaw;
-        if (D_001656E8.kind & 0x1000) {
-            D_00165738.eye.x = D_001656E8.offset.x;
-            D_00165738.eye.y = D_001656E8.offset.y;
-            D_00165738.eye.z = D_001656E8.offset.z;
-            D_001656E8.target.x = D_001656E8.offset.x + D_00165738.look.x;
-            D_001656E8.target.y = D_001656E8.offset.y + D_00165738.look.y;
-            D_001656E8.target.z = D_001656E8.offset.z + D_00165738.look.z;
+        if (btlCameraShot.kind & 0x1000) {
+            D_00165738.eye.x = btlCameraShot.offset.x;
+            D_00165738.eye.y = btlCameraShot.offset.y;
+            D_00165738.eye.z = btlCameraShot.offset.z;
+            btlCameraShot.target.x = btlCameraShot.offset.x + D_00165738.look.x;
+            btlCameraShot.target.y = btlCameraShot.offset.y + D_00165738.look.y;
+            btlCameraShot.target.z = btlCameraShot.offset.z + D_00165738.look.z;
         } else {
-            D_00165738.eye.x = D_001656E8.offset.x = D_001656E8.target.x - D_00165738.look.x;
-            D_00165738.eye.y = D_001656E8.offset.y = D_001656E8.target.y - D_00165738.look.y;
-            D_00165738.eye.z = D_001656E8.offset.z = D_001656E8.target.z - D_00165738.look.z;
-            if (D_001656E8.offset.y < 5.0f && (D_00108040 & 0xFFFF) == 0) {
+            D_00165738.eye.x = btlCameraShot.offset.x = btlCameraShot.target.x - D_00165738.look.x;
+            D_00165738.eye.y = btlCameraShot.offset.y = btlCameraShot.target.y - D_00165738.look.y;
+            D_00165738.eye.z = btlCameraShot.offset.z = btlCameraShot.target.z - D_00165738.look.z;
+            if (btlCameraShot.offset.y < 5.0f && (btlFlags & 0xFFFF) == 0) {
                 D_00165738.eye.y = 5.0f;
-                D_00165738.look.y = D_001656E8.target.y - 5.0f;
+                D_00165738.look.y = btlCameraShot.target.y - 5.0f;
             }
         }
     }
-    D_00165738.roll = D_001656E8.roll;
+    D_00165738.roll = btlCameraShot.roll;
     if (D_00165C88.mode != 0) {
         if (D_00164B48 != 2) {
             if (D_00165C88.time > 0) {
@@ -106,7 +105,7 @@ void func_00126A10(void) {
                 }
             }
         }
-        if (D_00161880 & 1) {
+        if (btlFrameCount & 1) {
             D_00165C88.previous = D_00165C88.offset;
             if (D_00165C88.time <= 0) {
                 D_00165C88.offset = D_00165C88.to + D_00165C88.to_noise * RandF();
@@ -115,7 +114,7 @@ void func_00126A10(void) {
                 noise = RandF();
                 D_00165C88.offset = (D_00165C88.from - D_00165C88.to) * t + D_00165C88.to + ((D_00165C88.from_noise - D_00165C88.to_noise) * t + D_00165C88.to_noise) * noise;
             }
-            if (D_00161880 & 2) {
+            if (btlFrameCount & 2) {
                 D_00165C88.offset = -D_00165C88.offset;
             }
         }
@@ -134,8 +133,8 @@ void func_00126A10(void) {
             view[4] = D_00165C88.previous + 240.0f;
             func_0010E170(view);
             APPLY(&D_00165738);
-            if (D_00161898 != 0 && D_00165C88.unk28 < 0.0f) {
-                (*(void (**)(s32, f32, f32)) 0x1015C8)(D_00161898, D_00165C88.unk24, D_00165C88.unk28 + D_00165C88.offset);
+            if (btlMoviePlayer != 0 && D_00165C88.unk28 < 0.0f) {
+                (*(void (**)(s32, f32, f32)) func_00256B00Slot)(btlMoviePlayer, D_00165C88.unk24, D_00165C88.unk28 + D_00165C88.offset);
             }
         }
     } else {

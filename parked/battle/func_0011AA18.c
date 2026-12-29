@@ -1,4 +1,5 @@
 #include "common.h"
+#include "slots.h"
 
 /* Parked: score 230. The unit per-frame update; two registers differ and the mp regen converts its maximum once too few. */
 
@@ -75,10 +76,10 @@ typedef struct Unit0011AA18 {
     Vital0011AA18 vital;        /* +0x124 */
 } Unit0011AA18;
 
-extern s32 D_00165640;
-extern s32 D_00165648;
+extern s32 btlPhase;
+extern s32 btlActingUnit;
 extern s32 D_00165C50[];
-extern f32 D_0016564C;
+extern f32 btlAverageSpeed;
 extern s32 D_00164AC8;
 extern s32 D_001656D8;
 extern f32 D_001675C0[];
@@ -91,13 +92,13 @@ extern void func_001387B0(Unit0011AA18 *);
 extern void func_0011E278(Unit0011AA18 *, s32, s32);
 extern void func_0011C588(Unit0011AA18 *, s32);
 extern void *UnitPartPosition(Unit0011AA18 *, s32);
-extern void func_00138060(s32, void *, s32);
+extern void BtlHudDamageNumSpawn(s32, void *, s32);
 extern void SePlay(s32, Vec0011AA18 *);
 extern s32 func_0011A558(Unit0011AA18 *, s32);
 extern void func_0012EDF0(Unit0011AA18 *);
 extern void func_0012EB70(Unit0011AA18 *);
 
-#define RandF() ((f32) (*(s32 (**)(void)) 0x101970)() * 0.000030517578125f)
+#define RandF() ((f32) syRand() * 0.000030517578125f)
 
 static inline void Stage0011AA18(Vital0011AA18 *vital, s32 which) {
     vital->stage[which]--;
@@ -118,13 +119,13 @@ void func_0011AA18(Unit0011AA18 *unit) {
     s32 n;
     s32 max;
 
-    if (D_00165640 == 0x80 && D_00165648 == 12) {
+    if (btlPhase == 0x80 && btlActingUnit == 12) {
         if (D_00165C50[unit->id] > 0) {
             D_00165C50[unit->id]--;
         } else if (unit->delay > 0) {
             unit->delay--;
         } else if (unit->push > 0.0f) {
-            unit->push -= (f32) unit->vital.agility / D_0016564C / ((f32) D_00164AC8 * 60.0f + 240.0f);
+            unit->push -= (f32) unit->vital.agility / btlAverageSpeed / ((f32) D_00164AC8 * 60.0f + 240.0f);
             if (unit->push < 0.0f) {
                 unit->push = 0.0f;
             }
@@ -234,7 +235,7 @@ void func_0011AA18(Unit0011AA18 *unit) {
                 } else if (vital->mp_max < vital->mp) {
                     vital->mp = vital->mp_max;
                 }
-                func_00138060((s32) ((f32) vital->mp_max * D_001660E8[unit->id]), UnitPartPosition(unit, 1), 2);
+                BtlHudDamageNumSpawn((s32) ((f32) vital->mp_max * D_001660E8[unit->id]), UnitPartPosition(unit, 1), 2);
                 SePlay(10, &unit->pos);
             }
         }
@@ -270,7 +271,7 @@ void func_0011AA18(Unit0011AA18 *unit) {
             unit->height = goal;
         }
     }
-    if (D_00165648 == 12 || (unit->reaction & 8)) {
+    if (btlActingUnit == 12 || (unit->reaction & 8)) {
         if (unit->before != NULL) {
             unit->before(unit);
         }

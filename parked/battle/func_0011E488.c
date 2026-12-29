@@ -1,4 +1,5 @@
 #include "common.h"
+#include "slots.h"
 
 /* Parked: score 9785. What one hit does, as real C; one saved register too many and the order of loads differ. */
 
@@ -162,9 +163,9 @@ typedef struct {
     s32 action;                 /* +0x44 */
 } Hit0011E488;
 
-extern volatile s32 D_00108040;
+extern volatile s32 btlFlags;
 extern Move0011E488 *D_00161B00;
-extern s32 D_00165648;
+extern s32 btlActingUnit;
 extern f32 D_001656D0;
 extern s32 D_00165F38[];
 extern s32 D_00165F68[];
@@ -175,7 +176,7 @@ extern f32 D_00167630[];
 extern Item0011E488 *gItems;
 extern Skill0011E488 *gPartyMoves;
 
-#define RAND() (*(s32 (**)(void))0x101970)()
+#define RAND() syRand()
 #define RANDF() ((f32) RAND() * 0.000030517578125f)
 
 #define WEAKNESS(element_, base)                                        \
@@ -210,7 +211,7 @@ void func_0011E488(Hit0011E488 *hit) {
     hit->kind = 0x41;
     attacker = hit->attacker;
     hit->element = -1;
-    hit->fixed = (D_00108040 >> 20) & 1;
+    hit->fixed = (btlFlags >> 20) & 1;
     offence = &attacker->vital;
     hit->stun = 0;
     hit->push = 0;
@@ -465,7 +466,7 @@ void func_0011E488(Hit0011E488 *hit) {
     }
 done:
     if (!hit->fixed) {
-        if (D_00165648 == 0xC) {
+        if (btlActingUnit == 0xC) {
             damage *= RANDF() * 0.2f + 0.9f;
         } else {
             damage *= RANDF() * 0.1f + 0.95f;

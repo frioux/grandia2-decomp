@@ -1,4 +1,5 @@
 #include "common.h"
+#include "slots.h"
 
 /* Parked: score 885. The unit panels update; only the merged tail of the two slide cases differs. */
 
@@ -48,7 +49,7 @@ typedef struct {
     f32 level;
 } Shared001342B8;
 
-extern Unit001342B8 D_00161B18_[] asm("D_00161B18");
+extern Unit001342B8 D_00161B18_[] asm("btlUnits");
 extern Vital001342B8 D_00161C3C[];
 extern Panel001342B8 D_16F670[];
 extern s32 D_00165DE8[];
@@ -230,7 +231,7 @@ void func_001342B8(void) {
             func_00134198(&panel->icons[7], at);
             if (D_00165DE8[i] > 0) {
                 if (!(D_00165DE8[i] & 1)) {
-                    panel->jitter_x = ((f32) (*(s32 (**)(void)) 0x101970)() * 0.000030517578125f - 0.5f) * (f32) D_00165DE8[i] * 0.625f;
+                    panel->jitter_x = ((f32) syRand() * 0.000030517578125f - 0.5f) * (f32) D_00165DE8[i] * 0.625f;
                     if (D_00165DE8[i] & 2) {
                         panel->jitter_y = (f32) -D_00165DE8[i] * 0.25f;
                     } else {
