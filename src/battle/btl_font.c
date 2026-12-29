@@ -5,7 +5,7 @@
 #define ALLOC (*(void *(**)(s32))memAllocSlot)
 #define BIT(out, bits) *out++ = (bits & 0x80) ? 0xFF : 0
 
-typedef struct  {
+typedef struct {
     u8 pad0[0x210];
     s32 unk210;
 } Unk00161804;
@@ -26,7 +26,7 @@ typedef struct {
     s32 stride;
 } Rect00116878;
 
-typedef struct  {
+typedef struct {
     s32 width;
     s32 height;
     s32 unk8;

@@ -33,7 +33,7 @@ typedef struct {
     f32 time;
 } Anim0010C908;
 
-typedef struct  {
+typedef struct {
     f32 x;
     f32 y;
 } Spot0010C988;
@@ -305,7 +305,7 @@ s32 BtlUnitAttackReaches(Actor *unit) {
             radius = skill->radius2;
         }
     } else {
-        Skill *move = &((EnemyData *)unit->data)->skills[unit->skill];
+        EnemySkill *move = &((EnemyData *)unit->data)->skills[unit->skill];
 
         reach = move->reach;
         radius = move->radius;
@@ -459,10 +459,10 @@ s32 BtlAreaTargetMask(Actor *unit) {
         }
         }
     } else {
-        Skill *skill = &((EnemyData *)unit->data)->skills[unit->skill];
+        EnemySkill *skill = &((EnemyData *)unit->data)->skills[unit->skill];
 
         range = skill->range;
-        area = skill->kind;
+        area = skill->area;
     }
     mask = 0;
     target = &btlUnits[unit->target];

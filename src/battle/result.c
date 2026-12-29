@@ -58,10 +58,10 @@ void ResultOpen(s32 arg) {
     screen->rowY = 1024.0f;
     screen->magic = btlReward.magic;
     for (i = 0, unit = btlUnits; i < 4; i++, unit++) {
-        if (unit->life > 0 && unit->unk128 < 99) {
+        if (unit->life > 0 && unit->sheet.level < 99) {
             s32 kind = *(s32 *)btlUnits[i].data - 1;
 
-            screen->left[i] = gLevelTables[kind * 99 + unit->unk128].experience - unit->unk12C;
+            screen->left[i] = gLevelTables[kind * 99 + unit->sheet.level].experience - unit->sheet.experience;
         } else {
             screen->left[i] = 0;
         }

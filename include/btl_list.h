@@ -7,6 +7,7 @@
 #include "btl_actor.h"
 #include "btl_options.h"
 #include "btl_panel.h"
+#include "btl_tables.h"
 
 typedef struct {
     void *file;
@@ -60,31 +61,6 @@ typedef struct {
     s32 cursor[5];
 } ListMemory;
 
-/* a skill or spell of gPartyMoves (0x6C bytes), as the window shows it */
-typedef struct {
-    u8 unk0;
-    s8 type;
-    u8 name[0x12];
-    s16 cost;               /* +0x14 */
-    u8 unk16;
-    s8 icon;
-    u8 unk18[0x2C];
-    u8 text[0x28];          /* +0x44 */
-} PartyMove;
-
-/* an item of gItems (0x50 bytes) */
-typedef struct {
-    u8 name[0x12];
-    u8 text[0x28];
-    u8 kind;                /* +0x3A */
-    u8 unk3B[3];
-    s8 icon;
-    u8 unk3F[5];
-    s32 users;              /* +0x44: index of a byte with a bit per character */
-    u32 effect;             /* all ones: not usable in battle */
-    u8 unk4C[4];
-} ListItem;
-
 /* a spell learned */
 typedef struct {
     s8 id;
@@ -102,8 +78,6 @@ typedef struct {
     ListSpell spells[18];
 } EggSpells;
 
-extern ListItem *gItems;
-extern PartyMove *gPartyMoves;
 extern SkillSet *btlChrSkills;
 extern EggSpells *btlEggSpells;
 

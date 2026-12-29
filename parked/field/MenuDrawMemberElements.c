@@ -4,7 +4,8 @@
  * loop (it does in the first) and i * 48 stays a multiplication, so that loop was
  * larger until the last jump pass, over the limit of 10 blocks or 100 instructions.
  * In plain C, drawing the icon and moving p.x in two equal arms (resist > 0 or not)
- * gives 465 without any do-while; which arms were really doubled is not known. */
+ * gives 465 without any do-while; which arms were really doubled is not known (2234
+ * combinations of the icon, the move and the two number arms: none under 465). */
 #include "common.h"
 #include "field_draw.h"
 

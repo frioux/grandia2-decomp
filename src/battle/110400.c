@@ -1,5 +1,6 @@
 #include "common.h"
 #include "battle.h"
+#include "btl_actor.h"
 
 extern s32 btlVoiceStream;
 

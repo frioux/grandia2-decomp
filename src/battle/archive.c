@@ -2,6 +2,7 @@
 #include "common.h"
 #include "battle.h"
 #include "slots.h"
+#include "btl_actor.h"
 
 extern void *btlReadFile;
 /* the stream, while a read runs */

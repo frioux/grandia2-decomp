@@ -1,12 +1,12 @@
 #include "common.h"
 #include "slots.h"
 
-typedef struct  {
+typedef struct {
     f32 x;
     f32 y;
     f32 pad[2];
 } Point00135F80;
-typedef struct  {
+typedef struct {
     u8 pad0[0x10];
     f32 x;
     f32 y;

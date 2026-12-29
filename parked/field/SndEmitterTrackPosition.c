@@ -1,6 +1,7 @@
-/* score 265: only registers. p is given a register as if it were used in more
- * than one block (a1 on the disc), and ax, ay and bz are allocated in another
- * order. */
+/* PARKED at score 230: only registers. On the disc p is in a1 and ax is allocated
+ * after bz. Both come right if the last arm has a few more instructions that use p
+ * and vanish before allocation; `p = position;` there gives the registers of p but
+ * leaves a copy. Not found by every order of the statements and declarations. */
 #include "common.h"
 #include "slots.h"
 #include "snd_manager.h"
@@ -12,14 +13,14 @@ void SndEmitterTrackPosition(SndEmitter *emitter, f32 *position) {
     f32 *p;
     f32 px, py, pz;
     f32 ax, ay, az;
+    f32 length, inverse, t;
     f32 bx, by, bz;
     f32 ex, ey, ez;
     f32 dx, dy, dz;
-    f32 length, inverse, t;
 
-    ax = emitter->from[0];
     ay = emitter->from[1];
     az = emitter->from[2];
+    ax = emitter->from[0];
     ax += position[0];
     ay += position[1];
     az += position[2];
@@ -41,9 +42,9 @@ void SndEmitterTrackPosition(SndEmitter *emitter, f32 *position) {
     dz = bz - az;
     length = sqrtf(dx * dx + dy * dy + dz * dz);
     inverse = 1.0f / length;
-    dx *= inverse;
     dy *= inverse;
     dz *= inverse;
+    dx *= inverse;
     t = dx * ex + dy * ey + dz * ez;
     if (t < 0.0f) {
         position[0] = ax;
@@ -58,10 +59,11 @@ void SndEmitterTrackPosition(SndEmitter *emitter, f32 *position) {
         dy *= t;
         dz *= t;
         dx += ax;
+        position[0] = dx;
         dy += ay;
         dz += az;
-        position[0] = dx;
         position[1] = dy;
         position[2] = dz;
     }
 }
+

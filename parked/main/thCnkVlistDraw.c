@@ -6,8 +6,8 @@ s32 thCnkVlistHasVertexNF();
 s32 thTransformVertexNormal(f32 *, s32);
 s32 scePrintf(s32 *, s16 *, s16 *, s32);
 extern s32 njVertexBuffer;
-extern s32 D_002E6C14;
-extern s32 D_002E706C;
+extern s32 thVertexCount;
+extern s32 thVlistVertexCount;
 extern s32 D_002E7070;
 extern s32 cnkMorphVertices;
 
@@ -131,12 +131,12 @@ s32 thCnkVlistDraw(s16 *arg0, s32 arg1, s32 arg2) {
             var_s0 = temp_fp_2;
             if (!(var_s2 & 0x8000)) {
                 D_002E7070 = 0;
-                D_002E706C = 0;
+                thVlistVertexCount = 0;
             }
             temp_s2 = var_s2 & 0xFFFF7FFF;
             temp_s6 = var_t1 << 6;
             temp_v1 = temp_s2 & 0xFF;
-            D_002E6C14 += temp_s7;
+            thVertexCount += temp_s7;
             sp74 = temp_v1;
             var_s1 = sp6C + temp_s6;
             if (temp_v1 != 0x29) {
@@ -432,7 +432,7 @@ s32 thCnkVlistDraw(s16 *arg0, s32 arg1, s32 arg2) {
             }
             D_002E7070 += var_t3;
             if ((var_s5 == 0x200) || ((var_v0_2 = var_s3 - 4, sp74 != 0x2C))) {
-                D_002E706C += temp_s7;
+                thVlistVertexCount += temp_s7;
                 var_v0_2 = var_s3 - 4;
             }
             temp_fp_3 = (s16 *) (((u8 *) temp_fp_2) + var_v0_2);

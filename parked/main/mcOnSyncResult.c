@@ -9,7 +9,7 @@ extern s32 mcPollPort;
 extern s32 D_002E652C;
 extern s32 mcPortStatus;
 extern s32 D_002E666C;
-extern s32 D_002E6670;
+extern s32 mcFormatProgress;
 extern s32 mcReadSize;
 extern s32 mcReadFd;
 extern s32 mcCurrentDrive;
@@ -56,12 +56,12 @@ s32 mcOnSyncResult(s32 arg0, s32 *arg1, u32 arg2, s32 arg3) {
             block_4:
             *((s32 *) (((s8 *) (&D_002E666C)) + 0)) = var_v0_2;
         }
-        D_002E6670 = 0;
+        mcFormatProgress = 0;
         goto block_112;
     }
     if (var_a1 == ((s32 *) 1)) {
         var_a2 -= 1;
-        D_002E6670 = 0;
+        mcFormatProgress = 0;
         *((s32 *) (((s8 *) (&D_002E666C)) + 0)) = 8;
         switch (var_a2) {
             case 4:
@@ -184,9 +184,9 @@ s32 mcOnSyncResult(s32 arg0, s32 *arg1, u32 arg2, s32 arg3) {
         var_v0 = 0;
         do {
             if (var_a1 == ((void *) 0)) {
-                var_a1 = &D_002E6670;
-                temp_a0 = D_002E6670 + 1;
-                D_002E6670 = temp_a0;
+                var_a1 = &mcFormatProgress;
+                temp_a0 = mcFormatProgress + 1;
+                mcFormatProgress = temp_a0;
                 if (var_a2 != 5) {
                     if (((s32) var_a2) < 6) {
                         if (var_a2 != 3) {
@@ -208,9 +208,9 @@ s32 mcOnSyncResult(s32 arg0, s32 *arg1, u32 arg2, s32 arg3) {
                         var_v0 = 0;
                         if (var_a2 == 0x10) {
                             if (temp_a0 >= 0x186) {
-                                D_002E6670 = 0x186;
+                                mcFormatProgress = 0x186;
                             }
-                            var_a2_5 = D_002E6670;
+                            var_a2_5 = mcFormatProgress;
                             var_a0 = mcCurrentDrive;
                             var_a1_2 = 3;
                             var_a3 = 0x186;
@@ -235,7 +235,7 @@ s32 mcOnSyncResult(s32 arg0, s32 *arg1, u32 arg2, s32 arg3) {
                             block_25:
                             return -1;
                         }
-                            sceMcClose(mcReadFd, (u32) (&D_002E6670), temp_a3_3);
+                            sceMcClose(mcReadFd, (u32) (&mcFormatProgress), temp_a3_3);
                             var_a3 = mcReadSize;
                             var_a0 = mcCurrentDrive;
                             var_a2_5 = arg3;

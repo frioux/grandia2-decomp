@@ -1,33 +1,11 @@
 /* The ENV page of the battle's debug menu: fog and light, and its ENCOUNT page. */
 #include "common.h"
 #include "slots.h"
+#include "btl_env.h"
+#include "btl_pad.h"
 
-typedef struct  {
-    u32 unk0[2];
-    u32 held;
-    u32 unkC;
-    u32 pressed;
-    u32 unk14[8];
-} Pad00110F20;
-typedef struct  {
-    u8 b : 8, g : 8, r : 8, a : 8;
-} FogColor;
-typedef struct  {
-    u8 pad0[0x2C];
-    f32 level;
-    u8 pad30[0xC];
-    u32 colour[3];
-    u32 unk48;
-} EnvStage;
-extern Pad00110F20 btlPads[];
 extern s32 btlDebugCursor;
-extern FogColor btlFogRgb;
-extern f32 btlFogNear;
-extern f32 btlFogFar;
-extern EnvStage envStageParam;
-extern s32 btlFogTable[];
 extern f32 btlCameraShotDistance;
-extern s32 btlFogPending;
 extern char D_001669A8[];
 extern char D_001669B0[];
 extern char D_001669C0[];
@@ -83,25 +61,25 @@ void DebugEnvPage(void) {
                 btlFogFar += step * 100.0f;
                 break;
             case 5:
-                envStageParam.level += step * 0.01f;
-                if (1.0f < envStageParam.level) {
-                envStageParam.level = 1.0f;
+                envStageParam.flare += step * 0.01f;
+                if (1.0f < envStageParam.flare) {
+                envStageParam.flare = 1.0f;
             }
-                if (envStageParam.level < 0.0f) {
-                envStageParam.level = 0.0f;
+                if (envStageParam.flare < 0.0f) {
+                envStageParam.flare = 0.0f;
             }
                 break;
             case 6:
-                envStageParam.colour[0] = (envStageParam.colour[0] + ((s32) (step * 16777216.0f))) & 0xFF000000;
+                envStageParam.shadowAlpha = (envStageParam.shadowAlpha + ((s32) (step * 16777216.0f))) & 0xFF000000;
                 break;
             case 7:
-                envStageParam.colour[1] = (envStageParam.colour[1] + ((s32) (step * 65536.0f))) & 0xFF0000;
+                envStageParam.shadowRed = (envStageParam.shadowRed + ((s32) (step * 65536.0f))) & 0xFF0000;
                 break;
             case 8:
-                envStageParam.colour[2] = (envStageParam.colour[2] + ((s32) (step * 256.0f))) & 0xFF00;
+                envStageParam.shadowGreen = (envStageParam.shadowGreen + ((s32) (step * 256.0f))) & 0xFF00;
                 break;
             case 9:
-                envStageParam.unk48 = (envStageParam.unk48 + ((s32) step)) & 0xFF;
+                envStageParam.shadowBlue = (envStageParam.shadowBlue + ((s32) step)) & 0xFF;
                 break;
         }
         if (btlDebugCursor < 5) {
@@ -123,30 +101,18 @@ void DebugEnvPage(void) {
     ((s32 (*)(s32, s32, s32)) *(s32 *)njPrintHSlot)(0xC000B, btlFogRgb.b, 2);
     ((s32 (*)(s32, const char *, ...)) *(s32 *)njPrintSlot)(0x3000C, D_001669E0, btlFogNear);
     ((s32 (*)(s32, const char *, ...)) *(s32 *)njPrintSlot)(0x3000D, D_001669F0, btlFogFar);
-    ((s32 (*)(s32, const char *, ...)) *(s32 *)njPrintSlot)(0x3000E, D_00166A00, envStageParam.level);
+    ((s32 (*)(s32, const char *, ...)) *(s32 *)njPrintSlot)(0x3000E, D_00166A00, envStageParam.flare);
     ((s32 (*)(s32, const char *, ...)) *(s32 *)njPrintSlot)(0x170009, STR_00166A10);
     ((s32 (*)(s32, const char *, ...)) *(s32 *)njPrintSlot)(0x17000A, STR_00166A18);
     ((s32 (*)(s32, const char *, ...)) *(s32 *)njPrintSlot)(0x17000B, STR_00166A20);
     ((s32 (*)(s32, const char *, ...)) *(s32 *)njPrintSlot)(0x17000C, STR_00166A28);
     ((void (*)(s32, const char *, ...)) *(s32 *)njPrintSlot)(0x17000D, STR_00166A30);
-    ((s32 (*)(s32, s32, s32)) *(s32 *)njPrintHSlot)(0x20000A, envStageParam.colour[0] >> 24, 2);
-    ((void (*)(s32, s32, s32)) *(s32 *)njPrintHSlot)(0x20000B, envStageParam.colour[1] >> 16, 2);
-    ((s32 (*)(s32, s32, s32)) *(s32 *)njPrintHSlot)(0x20000C, envStageParam.colour[2] >> 8, 2);
-    ((void (*)(s32, s32, s32)) *(s32 *)njPrintHSlot)(0x20000D, envStageParam.unk48, 2);
+    ((s32 (*)(s32, s32, s32)) *(s32 *)njPrintHSlot)(0x20000A, envStageParam.shadowAlpha >> 24, 2);
+    ((void (*)(s32, s32, s32)) *(s32 *)njPrintHSlot)(0x20000B, envStageParam.shadowRed >> 16, 2);
+    ((s32 (*)(s32, s32, s32)) *(s32 *)njPrintHSlot)(0x20000C, envStageParam.shadowGreen >> 8, 2);
+    ((void (*)(s32, s32, s32)) *(s32 *)njPrintHSlot)(0x20000D, envStageParam.shadowBlue, 2);
 }
 
-typedef struct {
-    s32 count;                  /* +0x0 */
-    s32 kind;                   /* +0x4 */
-    s32 pace;                   /* +0x8 */
-    s32 unkC;                   /* +0xC */
-    u8 party[4];                /* +0x10 */
-    u8 enemies[8];              /* +0x14 */
-} Setup00111550;
-
-extern u32 btlDebugPadPressed;
-extern Setup00111550 btlStageSetup;
-extern s32 btlEnemyAltSet;
 extern char *D_001657F8[];
 extern char *D_00165820[];
 extern void DbgBtlPrintCursor(s32, s32);
@@ -188,22 +154,22 @@ s32 DebugEncountPage(void) {
                 }
             } while (D_001657F8[*value] == 0);
         } else if (btlDebugCursor == 12) {
-            if (btlStageSetup.pace <= 0) {
-                btlStageSetup.pace = 2;
+            if (btlStageSetup.advantage <= 0) {
+                btlStageSetup.advantage = 2;
             } else {
-                btlStageSetup.pace -= 1;
+                btlStageSetup.advantage -= 1;
             }
         } else if (btlDebugCursor == 13) {
-            if (btlStageSetup.count < 2) {
-                btlStageSetup.count = 0x7F;
+            if (btlStageSetup.stage < 2) {
+                btlStageSetup.stage = 0x7F;
             } else {
-                btlStageSetup.count -= 1;
+                btlStageSetup.stage -= 1;
             }
         } else if (btlDebugCursor == 14) {
-            if (btlStageSetup.kind <= 0) {
-                btlStageSetup.kind = 7;
+            if (btlStageSetup.view <= 0) {
+                btlStageSetup.view = 7;
             } else {
-                btlStageSetup.kind -= 1;
+                btlStageSetup.view -= 1;
             }
         } else {
             btlEnemyAltSet ^= 1;
@@ -226,22 +192,22 @@ s32 DebugEncountPage(void) {
                 }
             } while (D_001657F8[*value] == 0);
         } else if (btlDebugCursor == 12) {
-            if (btlStageSetup.pace >= 2) {
-                btlStageSetup.pace = 0;
+            if (btlStageSetup.advantage >= 2) {
+                btlStageSetup.advantage = 0;
             } else {
-                btlStageSetup.pace += 1;
+                btlStageSetup.advantage += 1;
             }
         } else if (btlDebugCursor == 13) {
-            if (btlStageSetup.count >= 0x80) {
-                btlStageSetup.count = 1;
+            if (btlStageSetup.stage >= 0x80) {
+                btlStageSetup.stage = 1;
             } else {
-                btlStageSetup.count += 1;
+                btlStageSetup.stage += 1;
             }
         } else if (btlDebugCursor == 14) {
-            if (btlStageSetup.kind >= 7) {
-                btlStageSetup.kind = 0;
+            if (btlStageSetup.view >= 7) {
+                btlStageSetup.view = 0;
             } else {
-                btlStageSetup.kind += 1;
+                btlStageSetup.view += 1;
             }
         } else {
             btlEnemyAltSet ^= 1;
@@ -267,7 +233,7 @@ s32 DebugEncountPage(void) {
         VPRINT((i + 10) | 0xF0000, STR_00166A90, i, D_001657F8[*value++]);
     }
     PRINT(0xF000F, STR_00166A98);
-    switch (btlStageSetup.pace) {
+    switch (btlStageSetup.advantage) {
         case 0:
             PRINT(0x100010, STR_00166AA8);
             break;
@@ -278,7 +244,7 @@ s32 DebugEncountPage(void) {
             PRINT(0x100010, STR_00166AC8);
             break;
     }
-    PRINT(0xF0011, STR_00166AD0, btlStageSetup.count);
-    PRINT(0xF0012, STR_00166AE0, btlStageSetup.kind);
+    PRINT(0xF0011, STR_00166AD0, btlStageSetup.stage);
+    PRINT(0xF0012, STR_00166AE0, btlStageSetup.view);
     VPRINT(0xF0013, STR_00166AE8, btlEnemyAltSet);
 }

@@ -1,6 +1,8 @@
 /* 2D drawing for the battle: scroll planes, triangles, polygons, sprites, projecting a point. */
 #include "common.h"
 #include "slots.h"
+#include "btl_draw.h"
+#include "btl_camera.h"
 
 #define DRAW (*(void (**)(Sprite0010E198 *, s32, f32, s32))njDrawTriangle2DSlot)
 
@@ -21,24 +23,6 @@ typedef struct {
 } CoordList;
 
 typedef struct {
-    s32 unk0[4];
-    f32 height;
-    s32 unk14[3];
-} Unk10E000;
-
-typedef struct {
-    f32 x;
-    f32 y;
-    f32 z;
-} Vec0010E080;
-
-typedef struct {
-    u8 pad0[0x14];
-    Vec0010E080 eye;
-    Vec0010E080 origin;
-} Camera0010E080;
-
-typedef struct {
     f32 x;
     f32 y;
 } Vec0010E198;
@@ -48,7 +32,6 @@ typedef struct {
 } Sprite0010E198;
 
 extern s32 btlTextureMemory;
-extern Camera0010E080 btlCameraShot;
 
 void BtlGraphicsInit(void) {
     njReleaseTextureAll();
@@ -115,26 +98,26 @@ void BtlDrawSprite2D(void) {
     (*(void (**)(void))njDrawSprite2DSlot)();
 }
 
-void BtlDrawSprite2DAspect(Unk10E000 *p, s32 arg1, s32 arg2) {
-    Unk10E000 copy = *p;
+void BtlDrawSprite2DAspect(BtlSprite *p, s32 arg1, s32 arg2) {
+    BtlSprite copy = *p;
 
-    copy.height *= 0.91f;
-    (*(void (**)(Unk10E000 *, s32, s32))njDrawSprite2DSlot)(&copy, arg1, arg2);
+    copy.sy *= 0.91f;
+    (*(void (**)(BtlSprite *, s32, s32))njDrawSprite2DSlot)(&copy, arg1, arg2);
     NO_TAIL_CALL();
 }
 
-void UtilWorldToScreen(void *arg0, Vec0010E080 *point, f32 *out) {
-    Vec0010E080 from;
-    Vec0010E080 to;
+void UtilWorldToScreen(s32 matrix, NJS_VECTOR *point, f32 *out) {
+    NJS_VECTOR from;
+    NJS_VECTOR to;
 
-    from.x = btlCameraShot.eye.x - btlCameraShot.origin.x;
-    from.y = btlCameraShot.eye.y - btlCameraShot.origin.y;
-    from.z = btlCameraShot.eye.z - btlCameraShot.origin.z;
-    to.x = point->x - btlCameraShot.origin.x;
-    to.y = point->y - btlCameraShot.origin.y;
-    to.z = point->z - btlCameraShot.origin.z;
-    if (0.0f < (*(f32 (**)(Vec0010E080 *, Vec0010E080 *))njInnerProductSlot)(&from, &to)) {
-        njProjectScreen(arg0, point, out);
+    from.x = btlCameraShot.target.x - btlCameraShot.eye.x;
+    from.y = btlCameraShot.target.y - btlCameraShot.eye.y;
+    from.z = btlCameraShot.target.z - btlCameraShot.eye.z;
+    to.x = point->x - btlCameraShot.eye.x;
+    to.y = point->y - btlCameraShot.eye.y;
+    to.z = point->z - btlCameraShot.eye.z;
+    if (0.0f < (*(f32 (**)(NJS_VECTOR *, NJS_VECTOR *))njInnerProductSlot)(&from, &to)) {
+        njProjectScreen(matrix, point, out);
     } else {
         out[1] = out[0] = 32767.0f;
     }

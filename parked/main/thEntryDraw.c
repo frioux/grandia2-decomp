@@ -19,7 +19,7 @@ extern s32 njBlendSrcMode;
 extern s32 njBlendDstMode;
 extern s32 njTexClamp;
 extern s32 njTexFlip;
-extern s32 D_820E40;
+extern s32 thEntryDrawPacket;
 extern s32 thPacketBuffer;
 extern s32 sysHeapNodes;
 
@@ -290,9 +290,9 @@ void thEntryDraw(void *arg0, s32 arg1, s64 arg2, void *arg3) {
                             temp_v0_3 = sp0 + 1;
                             sp0 = temp_v0_3;
                             var_a0_3 = *((s32 *) 0x8554F8);
-                            var_a2_3 = &D_820E40;
-                            var_a1_3 = &D_820E40;
-                            temp_t1_25 = (temp_v0_3 * 0x10) + (&D_820E40);
+                            var_a2_3 = &thEntryDrawPacket;
+                            var_a1_3 = &thEntryDrawPacket;
+                            temp_t1_25 = (temp_v0_3 * 0x10) + (&thEntryDrawPacket);
                             var_fp_2 = 0;
                             *((f32 *) (((s8 *) temp_t1_25) + 0)) = (f32) (*(*((f32 **) (((s8 *) var_a0_3) + 0x20))));
                             temp_t1_26 = temp_t1_25 + 4;
@@ -354,7 +354,7 @@ void thEntryDraw(void *arg0, s32 arg1, s64 arg2, void *arg3) {
                             }
                             vifUnpackBegin((u32) var_a0_3, (s64) var_a1_3, (u32) var_a2_3, 0x850000);
                             var_a1_2 = (u32) sp0;
-                            var_a0_2 = &D_820E40;
+                            var_a0_2 = &thEntryDrawPacket;
                             goto block_30;
                         }
                     }
@@ -424,7 +424,7 @@ void thEntryDraw(void *arg0, s32 arg1, s64 arg2, void *arg3) {
                 var_s0 = 0;
             }
             vifUnpackBegin(0x820000U, temp_a1, 0x820000U, temp_a3);
-            vifUnpackAddQwords(&D_820E40, sp0, &D_820E40);
+            vifUnpackAddQwords(&thEntryDrawPacket, sp0, &thEntryDrawPacket);
             vifUnpackEnd(0x6C);
             if (var_s0 != 0) {
                 thScreenPacketSend(*((s32 *) 0x845C68));
@@ -544,9 +544,9 @@ void thEntryDraw(void *arg0, s32 arg1, s64 arg2, void *arg3) {
                                     } else {
                                         var_v0_2 = temp_a2_3 << 0x2F;
                                     }
-                                    *((s64 *) (((s8 *) (&D_820E40)) + 0x20)) = (s64) ((temp_a3_3 | var_v0_2) | (0xC000 << 0x2E));
+                                    *((s64 *) (((s8 *) (&thEntryDrawPacket)) + 0x20)) = (s64) ((temp_a3_3 | var_v0_2) | (0xC000 << 0x2E));
                                     vifUnpackBegin(temp_a0_3, temp_a1_6, (u32) temp_a2_3, temp_a3_3);
-                                    vifUnpackAddQwords(&D_820E40, 3);
+                                    vifUnpackAddQwords(&thEntryDrawPacket, 3);
                                     vifUnpackAddQwords(var_s2, temp_s0 * 3);
                                     vifUnpackEnd(0x6C);
                                     vifAddFlusha();
@@ -588,9 +588,9 @@ void thEntryDraw(void *arg0, s32 arg1, s64 arg2, void *arg3) {
                                     } else {
                                         var_v0_3 = temp_a2_5 << 0x2F;
                                     }
-                                    *((s64 *) (((s8 *) (&D_820E40)) + 0x10)) = (s64) ((temp_a3_4 | var_v0_3) | (0xC000 << 0x2E));
+                                    *((s64 *) (((s8 *) (&thEntryDrawPacket)) + 0x10)) = (s64) ((temp_a3_4 | var_v0_3) | (0xC000 << 0x2E));
                                     vifUnpackBegin(temp_a0_4, temp_a1_8, (u32) temp_a2_5, temp_a3_4);
-                                    vifUnpackAddQwords(&D_820E40, 2);
+                                    vifUnpackAddQwords(&thEntryDrawPacket, 2);
                                     vifUnpackAddQwords(var_s2_2, temp_s0_2 * 3);
                                     vifUnpackEnd(0x6C);
                                     vifAddFlusha();
@@ -630,9 +630,9 @@ void thEntryDraw(void *arg0, s32 arg1, s64 arg2, void *arg3) {
                                     } else {
                                         var_v0_4 = temp_a2_7 << 0x2F;
                                     }
-                                    *((s64 *) (((s8 *) (&D_820E40)) + 0x10)) = (s64) ((temp_a3_5 | var_v0_4) | (0xC000 << 0x2E));
+                                    *((s64 *) (((s8 *) (&thEntryDrawPacket)) + 0x10)) = (s64) ((temp_a3_5 | var_v0_4) | (0xC000 << 0x2E));
                                     vifUnpackBegin(temp_a0_5, temp_a1_10, (u32) temp_a2_7, temp_a3_5);
-                                    vifUnpackAddQwords(&D_820E40, 2);
+                                    vifUnpackAddQwords(&thEntryDrawPacket, 2);
                                     vifUnpackAddQwords(var_s3, temp_s0_3 * 2);
                                     vifUnpackEnd(0x6C);
                                     vifAddFlusha();
@@ -656,18 +656,18 @@ void thEntryDraw(void *arg0, s32 arg1, s64 arg2, void *arg3) {
                                 if (temp_v1_18 > 0) {
                                 var_s0_2 = temp_v1_18;
                                 temp_s6_2 = (0x3025C000 << 0x20) | 0x8003;
-                                *((s64 *) (((s8 *) (&D_820E40)) + 0x10)) = temp_s6_2;
+                                *((s64 *) (((s8 *) (&thEntryDrawPacket)) + 0x10)) = temp_s6_2;
                                 loop_96:
                                 var_s0_2 -= 1;
                                 vifUnpackBegin();
-                                vifUnpackAddQwords(&D_820E40, 2);
+                                vifUnpackAddQwords(&thEntryDrawPacket, 2);
                                 vifUnpackAddQwords(var_s1_4, 9);
                                 var_s1_4 += 0x90;
                                 vifUnpackEnd(0x6C);
                                 vifAddFlusha();
                                 vifAddMscnt();
                                 if (var_s0_2 != 0) {
-                                    *((s64 *) (((s8 *) (&D_820E40)) + 0x10)) = temp_s6_2;
+                                    *((s64 *) (((s8 *) (&thEntryDrawPacket)) + 0x10)) = temp_s6_2;
                                     goto loop_96;
                                 }
                             }
