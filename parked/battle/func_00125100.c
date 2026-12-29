@@ -47,9 +47,9 @@ extern Stage00125100 btlLight;
 extern Shadow00125100 D_001655E8;
 extern Part00125100 *UnitPartPosition(s32, s32);
 
-#define NORMALIZE (*(void (**)(Vec00125100 *)) njUnitVectorSlot)
-#define BEGIN (*(void (**)(void)) njPushMatrixExSlot)
-#define DRAW (*(void (**)(Vertex00125100 *, s32)) njDrawTexture3DExSetDataSlot)
+#define NORMALIZE ((void (*)(Vec00125100 *))*(s32 *)njUnitVectorSlot)
+#define BEGIN ((void (*)(void))*(s32 *)njPushMatrixExSlot)
+#define DRAW ((void (*)(Vertex00125100 *, s32))*(s32 *)njDrawTexture3DExSetDataSlot)
 
 #define SIDES(dir)                                              \
     if (dir.y <= -0.999f) {                                     \
@@ -127,9 +127,9 @@ void func_00125100(void) {
     f32 d;
     f32 e;
 
-    (*(void (**)(s32 *)) njSetTextureSlot)(&D_00161AB8);
-    (*(void (**)(s32)) njSetTextureNumSlot)(0);
-    (*(void (**)(s32)) njDrawTexture3DExStartSlot)(1);
+    ((void (*)(s32 *))*(s32 *)njSetTextureSlot)(&D_00161AB8);
+    ((void (*)(s32))*(s32 *)njSetTextureNumSlot)(0);
+    ((void (*)(s32))*(s32 *)njDrawTexture3DExStartSlot)(1);
     if (envShadowLightBlend == 0.0f) {
         Vec00125100 dir;
         Vertex00125100 verts[4];
@@ -175,5 +175,5 @@ void func_00125100(void) {
         D_00164E58[6] = -btlLight.light.z / btlLight.light.y;
         D_00164E58[4] = -btlLight.light.x / btlLight.light.y;
     }
-    (*(void (**)(void)) njDrawTexture3DExEndSlot)();
+    ((void (*)(void))*(s32 *)njDrawTexture3DExEndSlot)();
 }

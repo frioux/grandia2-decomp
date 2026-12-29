@@ -87,23 +87,22 @@ s32 func_0011C588(Unit0011C588 *unit, s32 flags) {
                 if (unit->unk0 >= 4) {
                     unit->unk74 = 5;
                 }
-                do {
+                
                     func_0011C9A8(unit, unit->unkA8, 0x42, 0.0f);
                     unit->unkDC = 0x80;
                     unit->unkE0 = 1;
                     unit->flags &= 0xFFFFFFFB;
                     unit->unkD4 = 1.0f;
                     unit->unkD0 = 0.0f;
-                }
-                while (0);
+                
                 unit->unkC0 = 0;
                 unit->unkC8 = 1.0f;
                 unit->unkCC = 0.0f;
                 unit->unkD8 = 0;
                 if (flags & 2) {
-                    state->unkF4 = (s32) ((state->unk110 * (((((s32 (*)(void)) (*((s32 *) 0x101970)))() * (1.0f / 32768.0f)) * 0.5f) + 0.75f)) * 1.5f);
+                    state->unkF4 = (s32) ((state->unk110 * (((((s32 (*)(void))*(s32 *)0x101970)() * (1.0f / 32768.0f)) * 0.5f) + 0.75f)) * 1.5f);
                 } else {
-                    state->unkF4 = (s32) (state->unk110 * (((((s32 (*)(void)) (*((s32 *) 0x101970)))() * (1.0f / 32768.0f)) * 0.5f) + 0.75f));
+                    state->unkF4 = (s32) (state->unk110 * (((((s32 (*)(void))*(s32 *)0x101970)() * (1.0f / 32768.0f)) * 0.5f) + 0.75f));
                 }
             }
             if (flags & 8) {
@@ -120,7 +119,7 @@ s32 func_0011C588(Unit0011C588 *unit, s32 flags) {
                 unit->unkD4 = 1.0f;
                 unit->unkD8 = 0;
                 unit->unkD0 = 0.0f;
-                state->unkF8 = (s32) ((state->unk110 * (((((s32 (*)(void)) (*((s32 *) 0x101970)))() * (1.0f / 32768.0f)) * 0.5f) + 0.75f)) * 2.0f);
+                state->unkF8 = (s32) ((state->unk110 * (((((s32 (*)(void))*(s32 *)0x101970)() * (1.0f / 32768.0f)) * 0.5f) + 0.75f)) * 2.0f);
             }
         }
         func_001383A8(unit, flags);
@@ -144,7 +143,7 @@ unit->unkC0 = 1;
                 unit->unkC4 = -64.0f;
                 unit->unkC8 = 1.0f;
                 if ((*unit->kind) == 3) {
-                    D_001656D0[0] += ((((s32 (*)(void)) (*((s32 *) 0x101970)))() * (1.0f / 32768.0f)) * 20.0f) + 30.0f;
+                    D_001656D0[0] += ((((s32 (*)(void))*(s32 *)0x101970)() * (1.0f / 32768.0f)) * 20.0f) + 30.0f;
                     if (100.0f <= D_001656D0[0]) {
                         D_001656D0[1] = 0.25f;
                     }

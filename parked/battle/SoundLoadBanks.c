@@ -42,7 +42,7 @@ void SoundLoadBanks(void) {
     void *data;
     D_001657F0 = 0;
     if (btlStartMode == 0) {
-        ((void (*)(char *)) (*((s32 *) 0x100300)))(D_00166518);
+        ((void (*)(char *))*(s32 *)0x100300)(D_00166518);
         for (i = 0; i < 4; i++) {
             if (btlParty[i].bank != 0) {
                 if ((D_001656DC != 0) && (btlParty[i].bank == 3)) {
@@ -59,15 +59,14 @@ void SoundLoadBanks(void) {
                 transfer.data = data;
                 do {
                     transfer.unk0 = 0;
-                }
-                while (0);
+                } while (0);
                 transfer.address = D_00161878;
                 transfer.unkC = 0;
-                ((void (*)(Transfer0010FA80 *)) (*((s32 *) 0x102248)))(&transfer);
-                ((void (*)(void)) (*((s32 *) 0x102250)))();
+                (*(s32 (**)(Transfer0010FA80 *))0x102248)(&transfer);
+                ((void (*)(void))*(s32 *)0x102250)();
             }
         }
-        ((void (*)(char *)) (*((s32 *) 0x100300)))(D_00166520);
+        ((void (*)(char *))*(s32 *)0x100300)(D_00166520);
         if (func_00144890(D_00161AE0, D_00161878) == 0) {
             return;
         }
@@ -75,20 +74,20 @@ void SoundLoadBanks(void) {
         transfer.data = (void *) D_00161AD8;
         transfer.address = D_00161878;
         transfer.unkC = 0;
-        ((s32 (*)(Transfer0010FA80 *)) (*((s32 *) 0x102248)))(&transfer);
-        ((void (*)(void)) (*((s32 *) 0x102250)))();
-        ((void (*)(char *)) (*((s32 *) 0x100300)))(D_00166530);
+        ((s32 (*)(Transfer0010FA80 *))*(s32 *)0x102248)(&transfer);
+        ((void (*)(void))*(s32 *)0x102250)();
+        ((void (*)(char *))*(s32 *)0x100300)(D_00166530);
     }
     D_0016CB38 = 0;
     D_0016CB3C = 0x40;
     D_0016CB44 = 0;
     D_0016CB40 = 0;
     D_0016CB34 = 0;
-    ((s32 (*)(f32)) (*((s32 *) 0x102204)))(10.0f);
+    ((s32 (*)(f32))*(s32 *)0x102204)(10.0f);
     channel.volume = 0xFF;
     channel.pitch = 0;
     for (j = 0; j < 0x80; j++) {
         channel.voice = j;
-        ((void (*)(void *)) (*((s32 *) 0x10221C)))(&channel);
+        ((void (*)(void *))*(s32 *)0x10221C)(&channel);
     }
 }
