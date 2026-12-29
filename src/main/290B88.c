@@ -26,3 +26,30 @@ void dbgWindowsDraw(void) {
         } while (dbgDrawNext != -1);
     }
 }
+
+void dbgWindowSetLayer(E *w, s32 priority) {
+    u32 size = sizeof(E);
+    u32 id;
+    E *n;
+    E *p;
+    s32 i;
+
+    id = ((u32) w - (u32) dbgWindows) / size;
+    i = w->next;
+    n = &dbgWindows[i];
+    p = &dbgWindows[w->prev];
+    n->prev = w->prev;
+    p->next = w->next;
+    i = 0;
+    if (w->z < priority) {
+        i = w->next;
+    }
+    w->z = priority;
+    while (priority >= dbgWindows[i].z) {
+        i = dbgWindows[i].next;
+    }
+    w->prev = dbgWindows[i].prev;
+    dbgWindows[i].prev = id;
+    w->next = i;
+    dbgWindows[w->prev].next = id;
+}
