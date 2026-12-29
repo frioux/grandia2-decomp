@@ -79,7 +79,7 @@ inline static void SetSpriteAt(NJS_SPRITE *sprite, f32 x, f32 y, NJS_TEXLIST *tl
     sprite->tanim = tanim;
 }
 
-void func_001BA488(RowPos *pos, s32 member, s32 slot) {
+void MenuDrawMemberSkillRow(RowPos *pos, s32 member, s32 slot) {
     NJS_SPRITE sprite;
     Number number;
     Skill *set;

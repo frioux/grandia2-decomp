@@ -1,3 +1,4 @@
+/* Parked: score 40. The registers holding the high halves of btlUnitMask and D_00164ECC are each other's. */
 #include "common.h"
 #include "slots.h"
 
@@ -67,7 +68,7 @@ extern s32 btlUnitMask;
 extern s32 D_00164ECC;
 
 #define NORMALIZE (*(void (**)(Vec0010CD10 *)) njUnitVectorSlot)
-#define LINE_DISTANCE (*(f32 (**)(Vec0010CD10 *, Line0010CD10 *, s32)) njDistanceP2LSlot)
+#define LINE_DISTANCE ((f32 (*)(Vec0010CD10 *, Line0010CD10 *, s32))*(s32 *)njDistanceP2LSlot)
 #define DOT (*(f32 (**)(Vec0010CD10 *, Vec0010CD10 *)) njInnerProductSlot)
 
 s32 BtlAreaTargetMask(Unit0010CD10 *unit) {
@@ -124,14 +125,8 @@ s32 BtlAreaTargetMask(Unit0010CD10 *unit) {
         break;
     case 2:
     case 5:
-        i = 7;
-        other = D_00161B18_;
-        if (target->id >= 4) {
-            other = &D_00161B18_[4];
-        }
-        if (target->id <= 3) {
-            i = 3;
-        }
+        other = D_00161B18_; if (target->id >= 4) other += 4;
+        i = target->id <= 3 ? 3 : 7;
         for (; i >= 0; i--, other++) {
             if (other->state >= min &&
                 njSqrt((other->pos.x - target->pos.x) * (other->pos.x - target->pos.x) +
@@ -142,14 +137,8 @@ s32 BtlAreaTargetMask(Unit0010CD10 *unit) {
         break;
     case 3:
     case 6:
-        i = 7;
-        other = D_00161B18_;
-        if (target->id >= 4) {
-            other = &D_00161B18_[4];
-        }
-        if (target->id <= 3) {
-            i = 3;
-        }
+        other = D_00161B18_; if (target->id >= 4) other += 4;
+        i = target->id <= 3 ? 3 : 7;
         for (; i >= 0; i--, other++) {
             if (other->state >= min) {
                 mask |= 1 << other->id;
@@ -173,19 +162,11 @@ s32 BtlAreaTargetMask(Unit0010CD10 *unit) {
         line.dir.x = dir.x;
         line.dir.y = dir.y;
         line.dir.z = dir.z;
-        i = 7;
-        other = D_00161B18_;
-        if (target->id >= 4) {
-            other = &D_00161B18_[4];
-        }
-        if (target->id <= 3) {
-            i = 3;
-        }
+        other = D_00161B18_; if (target->id >= 4) other += 4;
+        i = target->id <= 3 ? 3 : 7;
         for (; i >= 0; i--, other++) {
             if (other->state >= min) {
-                pos.x = other->pos.x;
-                pos.y = 0.0f;
-                pos.z = other->pos.z;
+pos.x = other->pos.x; pos.z = other->pos.z; pos.y = 0.0f;
                 if (LINE_DISTANCE(&pos, &line, 0) <= range) {
                     rel.x = other->pos.x - unit->pos.x;
                     rel.y = 0.0f;
@@ -205,34 +186,7 @@ s32 BtlAreaTargetMask(Unit0010CD10 *unit) {
     case 10:
     case 11:
     case 12:
-        if (area == 10) {
-            other = D_00161B18_;
-            i = 3;
-            if (unit->id < 4) {
-                other = &D_00161B18_[4];
-            }
-            if (unit->id <= 3) {
-                i = 7;
-            }
-        } else if (area == 12) {
-            other = D_00161B18_;
-            i = 7;
-            if (unit->id >= 4) {
-                other = &D_00161B18_[4];
-            }
-            if (unit->id <= 3) {
-                i = 3;
-            }
-        } else {
-            other = D_00161B18_;
-            i = 7;
-            if (target->id <= 3) {
-                i = 3;
-            }
-            if (target->id >= 4) {
-                other = &D_00161B18_[4];
-            }
-        }
+if (area == 10) { other = unit->id >= 4 ? D_00161B18_ : &D_00161B18_[4]; i = unit->id <= 3 ? 7 : 3; } else if (area == 12) { other = unit->id >= 4 ? &D_00161B18_[4] : D_00161B18_; i = unit->id <= 3 ? 3 : 7; } else { other = target->id >= 4 ? &D_00161B18_[4] : D_00161B18_; i = target->id <= 3 ? 3 : 7; }
         for (; i >= 0; i--, other++) {
             if (other->state >= min &&
                 njSqrt((other->pos.x - target->pos.x) * (other->pos.x - target->pos.x) +

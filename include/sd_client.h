@@ -47,7 +47,7 @@ typedef struct {
     s32 unk0;
     s32 bank;
     void *data;
-    s32 unkC;
+    void *unkC;
 } SdBankRequest;
 
 /* The stream and emitter calls, typed for their requests. */

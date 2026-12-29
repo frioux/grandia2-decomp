@@ -1,4 +1,4 @@
-/* Parked: score 1400. The order of the loads and stores of the light differs. */
+/* Parked: score 1525. The order of the loads and stores of the light differs. */
 #include "common.h"
 
 typedef struct  {

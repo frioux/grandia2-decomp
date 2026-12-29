@@ -53,7 +53,7 @@ extern void BtlPathMarkBlockedSide(Sweep00129A08 *, s32, s32);
 
 #define DIST(ax, az, bx, bz) njSqrt(((ax) - (bx)) * ((ax) - (bx)) + ((az) - (bz)) * ((az) - (bz)))
 
-s32 BtlPathAvoidHeading(Unit00129A08 *unit, Vec3f *target, s32 mode, f32 reach) {
+s32 BtlPathAvoidHeading(Unit00129A08 *unit, Vec3f *target, f32 reach, s32 mode) {
     Sweep00129A08 sweep;
     Sweep00129A08 *p = &sweep;
     Segment00129A08 seg;

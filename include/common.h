@@ -18,4 +18,18 @@ typedef int s128 __attribute__((mode(TI)));    /* 128 bits, as sq stores */
  * it the compiler jumps. */
 #define NO_TAIL_CALL() __asm__("")
 
+/* For a file that begins in the middle of an original one. The compiler numbers
+ * a file's string literals, and which registers the addresses of globals get
+ * can depend on the numbers. Before the first function,
+ *   NUMBER_STRINGS(STRINGS_10("a") STRINGS_1("b"))
+ * makes the numbers start at 11; nothing of it reaches the object
+ * (tools/fast/g2fix.h). Each piece needs a name of its own. */
+#define STRINGS_1(name) string_before("@before " name);
+#define STRINGS_2(name) STRINGS_1(name "0") STRINGS_1(name "1")
+#define STRINGS_5(name) STRINGS_2(name "2") STRINGS_2(name "3") STRINGS_1(name "4")
+#define STRINGS_10(name) STRINGS_5(name "5") STRINGS_5(name "6")
+#define NUMBER_STRINGS(strings) \
+    extern void string_before(const char *); \
+    extern __inline__ void strings_before(void) { strings }
+
 #endif

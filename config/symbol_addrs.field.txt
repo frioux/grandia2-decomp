@@ -4310,3 +4310,6 @@ FldTreasureSwitchTick = 0x001F6340; // blinks the switches the leader is near an
 FieldMemLayoutInit = 0x001F8B28; // gives each field work area its place, one after the other rounded up to 32 bytes
 MdlFileLoadTracks = 0x001FFF00; // reads the motion tracks and their lines from the chunks of a model file
 MdlFileLoadTables = 0x00200348; // reads one map's models from chunks into the tables they belong to
+MenuDrawMemberSkillRow = 0x001BA488; // [body] a member's skill at a row, name, icon, level, cost and next level's cost, from gMemberSkillTable, the same shape as MenuDrawSetSkillRow
+MenuDrawBookSkillRow = 0x001BAE50; // [body] a skill of a skill book (gSkillBookTable) at a row, the same shape as MenuDrawSetSkillRow
+MenuDrawGradientBox = 0x001BC248; // [copy] title's DrawGradientBox, a rectangle with a colour in each corner

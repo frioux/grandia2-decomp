@@ -7502,3 +7502,10 @@ field func_001F8B28 FieldMemLayoutInit gives each field work area its place, one
 field func_001FFF00 MdlFileLoadTracks reads the motion tracks and their lines from the chunks of a model file
 field func_00200348 MdlFileLoadTables reads one map's models from chunks into the tables they belong to
 field func_001F6340 FldTreasureSwitchTick blinks the switches the leader is near and turns off those an area owns
+battle func_0012CA30 PtclBtlDustDraw draws what PtclBtlDustSpawn makes: puffs, then marks on the ground
+battle func_00131708 BtlSpoilsRoll decides what each beaten enemy drops: item, or purse
+battle func_0010A8F0 BtlPartyLevelUp adds the experience and raises levels, stats from the level table, to 99
+battle btlFogColor btlFogRgb DebugEnvPage (parked, 180) closes with this name beside btlFogNear and btlFogFar: gcse hashes the names, and this one gives the disc's register order
+field func_001BA488 MenuDrawMemberSkillRow [body] a member's skill at a row, name, icon, level, cost and next level's cost, from gMemberSkillTable; the same shape as MenuDrawSetSkillRow
+field func_001BAE50 MenuDrawBookSkillRow [body] a skill of a skill book (gSkillBookTable) at a row, the same shape as MenuDrawSetSkillRow
+field func_001BC248 MenuDrawGradientBox [copy] title's DrawGradientBox, a rectangle with a colour in each corner

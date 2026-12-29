@@ -237,6 +237,44 @@ write the C that has the property; most of them are ordinary source.
 | an argument's sum added in another order | the grouping: `width + (32 - rest)` against `width + 32 - rest` |
 | a string or small table among the file's strings that ours lacks | a `const char name[] = STR_XXXXXXXX;` at file scope, or a local array with an initialiser; then `decomp.py rodata` |
 
+The same, from the battle overlay (0x108000-0x136000):
+
+| Difference | What closed it |
+| --- | --- |
+| `sw $zero` stores of a clearing in another order | the fields' true types: a pointer cleared with `NULL`, a float with `0.0f`. All are `sw $zero`, but each type orders differently. The function that reads the block has the types (`func_00125CE0`) |
+| `sh` stores (texture coordinates) that wait for the float stores before them, or a pointer reloaded after each | the element is a union, `union { s32 all; struct { s16 u, v; } s; }` (`func_00115F20`). Remove the `do { } while (0)` the permuter put there |
+| copies of three floats, each load after the last store | one of the two vectors is in a union |
+| `lbu`/`addiu` of `*p++` on both ways out of a loop's end, entered by a jump into the middle | nothing special: `if (*p++ != 0)` at the top of the loop. The load is moved to the edges by gcse; do not write it at the bottom (`func_00116770`) |
+| a loop that ours lays out without the disc's alignment `nop`, the parameter and the count in each other's register | `for (;;) { if (end) { return size; } ... }`, the return inside the loop (`func_00117B18`) |
+| two loops over a table: ours keeps the table's address over the first, or a pointer 8 past the element | a pointer variable of its own for each loop, or the table by index in one and by pointer in the other: `check.py` all of them (`func_00123488`, `func_0012CA30`) |
+| the same in an `if` and its `else` | a pointer variable for each branch (`func_001182E8`) |
+| constants loaded early and in another order than they are stored | arguments of a `static inline` (`func_00114D80`) |
+| constants of a clearing loop loaded after its pointers | the pointers are locals that walk: `*b++ = 16; *d++ = 1.0f;` (`func_00123278`) |
+| a value kept over the last call that nothing reads | a last `if` like the ones before it, updating a local that is then dead (`func_0012DDF0`) |
+| the test after a failed call jumping back into the middle of the first test's branch | the early return written out both times, not nested `if`s (`func_001085E0`) |
+| registers of three or more `lui` for globals exchanged, all else the same | the globals' *names*: gcse hashes them, and the order of its table is the order of the registers. Give them other names to see (`func_00110F20` matches with the right ones); a name in place of `D_XXXXXXXX` may close it or open it |
+| a float stored through a chain, the first field last | which values share a chain: `a.x = d.x = x;` before the sums, not each corner in turn (`func_0012CA30`) |
+| our own temporaries for values the compiler could have kept itself (a level byte, a base, a count), and no match | take them all out: `member->level++`, `next->experience` read from memory each time. gcse makes the temporaries (`func_0010A8F0`, `func_0010A540`) |
+| all of a file's registers off in each of several loops | one variable for each loop, not one for the function: a variable used in one block is allocated before the global ones (`func_00130658`, `func_0012F938`). It works the other way too, see "used for two things" above (`BtlUnitMoveToward`: `rel` holds an angle, then a constant) |
+| three floats read or written with an `addiu 4` between, then offsets 0 and 4 | `*to++ += *from++;` for each axis, a pointer variable for each walk (`func_00130658`, `FxTrailUpdate`, `func_0011B338`, `func_0012FF00`) |
+| a call's pointer in `v1` where ours has `v0`, or the reverse, and what follows shifted | the return type of the call *before*: `s32` where nothing uses it, or `void` (`njPopMatrixEx` in `func_00130658`, `njUnitVector` in `func_0012A910`) |
+| two spill slots exchanged, nothing else (score 7) | the slots follow the numbers gcse gave its registers, by a hash whose table grows with the function. The source has a few instructions more or fewer before optimising: here pointers for both sides of a sum. Add dummy assignments to see that this is it, then look for the real ones (`func_00130658`) |
+| `addiu` of a symbol and then of the field's offset, where ours has the sum in one | `do { } while (0)` in front of the statement, so probably a macro of that form (`func_0010A540`) |
+| a table's pointer loaded before a branch and used on both sides, the index scaled on each | the table in a local: `samples = trail->samples;` and then `i >= 0 ? &samples[i] : &samples[i + n]` (`func_00130658`) |
+| an exit test at the top of the body, not rotated to the bottom with the others | the body is inside `if (going) { ... } else { break; }` (`func_0011A558`) |
+| tests' constants loaded inside a loop that is entered at its test | `goto next;` into the middle of `for (;;)` (`func_00117D18`) |
+| the tail of two `case`s merged on the disc and not in ours, or merged too early | the same statements in both, but the scale a variable of its own in each (`func_001342B8`) |
+| the arms of an `if` chain that pick from a table share too much | look the element up in each arm, `lamp = &lamps[index[1]];` (`func_00121D60`) |
+| `lbu` with a register holding -15 where ours has `andi 0xf1` | the bytes are `s8` (`func_0010A540`) |
+| a plain register copy where ours has `andi 0xff` | a cast on a value already known to fit, `(u8)` or `(s16)` (`func_0010B408`). `(u16)x` and `x & 0xFFFF` differ as well: equal-looking tails with one of each are not merged |
+| the base of a loop's stores at the second of two elements | a pointer for each, `c = out[0].color; c2 = out[1].color;` (`func_0012FF00`) |
+| two products stored in the wrong order, the registers of their factors exchanged | `sum_z` before `sum_x`: the order of the sums, not only of the loads (`BtlCamCalcUnitsCentre`) |
+| registers of string addresses exchanged | the numbers of the string literals, which gcse hashes: write the strings `STR_XXXXXXXX`, and if the file is the middle of an original one, count the strings before it with `NUMBER_STRINGS(STRINGS_10("a") STRINGS_2("b"))` (`include/common.h`, `SoundTest`). Nothing of it reaches the object |
+
+A parked draft can also be wrong in what it does: an argument left out
+(`&at` in `SePlay`), a count or an index off by one, rows of a table paired
+with the wrong result. Compare what it does with the disc before how.
+
 The same from the field program (0x1D8F40-0x204A00), mostly a shape of source
 the drafts do not suggest:
 
