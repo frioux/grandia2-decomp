@@ -1,3 +1,6 @@
+/* score 40: the two loads of px and pz after the second MtxTransformFull are swapped,
+ * and px stands for a temporary in the slide (f7, the disc has f1). */
+#pragma cc 991111-01
 #include "common.h"
 #include "slots.h"
 
@@ -21,6 +24,10 @@ typedef struct Area {
     f32 size[3];
 } Area;
 
+typedef struct Vec4 {
+    f32 x, y, z, w;
+} __attribute__((aligned(16))) Vec4;
+
 extern f32 D_00238E78[6][4];
 extern f32 D_00246DF8[4];
 extern f32 D_00246E08[4];
@@ -31,134 +38,144 @@ void MtxRotateXYZ(s32, s32, s32);
 void MtxTransformFull(f32 *, f32 *);
 f32 InvSqrt(f32);
 
-#define GET(p, v, x, y, z) \
-    p = (v);               \
-    x = *p++;              \
-    y = p[0];              \
-    z = p[1]
-
-static inline f32 *put(f32 *p, f32 x, f32 y, f32 z) {
-    *p++ = x;
-    p[0] = y;
-    p[1] = z;
-    return p;
-}
-
-/* score about 6000. The frame and the flow agree; the pointer the vectors are
- * loaded through, and so the saved registers, differ. */
-
-/* Stops a body moving by a velocity at one box; 1 when it now stands on it and
+/* Stops a body moving by v at one box; 1 when it now stands on it and
  * 2 when it slides along a side. */
-s32 MapHtaHitBox(f32 *at, f32 *move, Area *o, f32 h) {
-    f32 bn[4];
-    f32 bp[4];
-    f32 *p;
-    f32 cx, cy, cz;
-    f32 bx, by, bz;
+s32 MapHtaHitBox(f32 *pos, f32 *v, Area *o, f32 h) {
+    Vec4 bn, bp;
+    f32 *p, *q;
+    f32 x, y, z;
     f32 nx, ny, nz;
+    f32 cx, cy, cz;
     f32 px, py, pz;
-    f32 qy;
-    f32 dx, dy, dz;
+    f32 dx, dy, dz, ty;
     f32 r0x, r0y, r0z;
     f32 r1x, r1y, r1z;
-    f32 ex, ey, ez;
-    f32 dn, vn, bd, bv, best, y, gy, k, s;
+    f32 d, dn, vn, s, k, bd, gy, t;
+    s32 i, ground, flags;
+    s32 hit;
+    f32 best, bv;
     s32 turned, scaled;
-    s32 ground, hit, i;
-    s32 flags;
-    Model *m;
 
-    GET(p, move, bx, by, bz);
     flags = o->flags;
-    if (sqrtf(bx * bx + by * by + bz * bz) < 1.0f) {
-        move[2] = 0;
-        move[0] = 0;
-        move[1] = 0;
+    p = v;
+    x = *p++;
+    y = *p++;
+    z = *p;
+    d = x * x + y * y + z * z;
+    if (sqrtf(d) < 1.0f) {
+        v[0] = 0.0f;
+        v[1] = 0.0f;
+        v[2] = 0.0f;
         return 0;
     }
     (*(void (**)(void))njPushMatrixExSlot)();
-    cx = cy = cz = 0;
-    m = o->parent;
-    if (m != 0) {
-        cx = m->pos[0];
-        cy = m->pos[1];
-        cz = m->pos[2];
+    cx = cy = cz = 0.0f;
+    if (o->parent != 0) {
+        cx = o->parent->pos[0];
+        cy = o->parent->pos[1];
+        cz = o->parent->pos[2];
     }
     cx += o->pos[0];
     cy += o->pos[1];
     cz += o->pos[2];
-    turned = flags & 4;
-    scaled = flags & 8;
     hit = 0;
     ground = 0;
-    best = 0;
+    best = 0.0f;
+
     for (i = 0; i < 6; i++) {
-        bx = o->size[0] * 0.5f;
-        by = o->size[1] * 0.5f;
-        bz = o->size[2] * 0.5f;
-        GET(p, D_00238E78[i], nx, ny, nz);
-        if (scaled) {
-            bx *= o->scale[0];
-            by *= o->scale[1];
-            bz *= o->scale[2];
+        p = D_00238E78[i];
+        nx = *p++;
+        ny = *p++;
+        nz = *p;
+        x = o->size[0];
+        y = o->size[1];
+        z = o->size[2];
+        d = 0.5f;
+        x *= d;
+        y *= d;
+        z *= d;
+        if (flags & 8) {
+            x *= o->scale[0];
+            y *= o->scale[1];
+            z *= o->scale[2];
         }
-        bx *= nx;
-        by *= ny;
-        bz *= nz;
-        if (turned) {
-            p = put(D_00246E08, o->offset[0] + bx, o->offset[1] + by, o->offset[2] + bz);
-            p[2] = 1.0f;
-            p = put(D_00246E18, cx, cy, cz);
-            p = put(D_00246DF8, nx, ny, nz);
-            p[2] = 0;
+        x *= nx;
+        y *= ny;
+        z *= nz;
+        if (flags & 4) {
+            f32 ox = o->offset[0] + x;
+            f32 oy = o->offset[1] + y;
+            f32 oz = o->offset[2] + z;
+            q = D_00246E08;
+            *q++ = ox;
+            *q++ = oy;
+            *q++ = oz;
+            *q = 1.0f;
+            q = D_00246E18;
+            *q++ = cx;
+            *q++ = cy;
+            *q = cz;
+            q = D_00246DF8;
+            *q++ = nx;
+            *q++ = ny;
+            *q++ = nz;
+            *q = 0.0f;
             njUnitMatrix(0);
             MtxSetTranslationVec(D_00246E18);
             MtxRotateXYZ(o->turn[0], o->turn[1], o->turn[2]);
             MtxTransformFull(D_00246DF8, D_00246DF8);
-            GET(p, D_00246DF8, nx, ny, nz);
-            MtxTransformFull(D_00246E08, D_00246DF8);
-            GET(p, D_00246DF8, px, py, pz);
+            p = D_00246DF8;
+            nx = *p++;
+            ny = *p++;
+            nz = *p;
+            p = D_00246DF8;
+            MtxTransformFull(D_00246E08, p);
+            px = *p++;
+            py = *p++;
+            pz = *p;
         } else {
-            px = bx + cx;
-            py = by + cy;
-            pz = bz + cz;
+            px = x + cx;
+            py = y + cy;
+            do { pz = z + cz; } while (0);
         }
-        p = at;
-        dx = *p++;
-        qy = p[0];
-        dz = p[1];
-        dx -= px;
-        qy += h;
+        p = pos;
+        dx = *p++ - px;
+        s = *p++ + h;
+        dz = *p;
+        dy = s - py;
         dz -= pz;
-        dy = qy - py;
-        if (!(ny < 0.0f) && !(ny < 0.64278757f)) {
-            y = py - (nx * dx + nz * dz) / ny - qy + h;
-            if (y < 0.0f) {
-                if (y < move[1]) {
-                    hit = 0;
-                    goto skip;
-                }
-                if (y <= 50.1f) {
-                    gy = y;
-                    goto set;
-                }
-            } else if (y <= 50.1f) {
-                gy = y;
-            set:
+        do {
+            if (ny < 0.0f) {
+                break;
+            }
+            if (ny < 0.64278757f) {
+                break;
+            }
+            y = py - (nx * dx + nz * dz) / ny;
+            d = y - s + h;
+            if (d < 0.0f && d < v[1]) {
+                hit = 0;
+                break;
+            }
+            if (d <= 50.1f) {
+                gy = d;
                 ground = 1;
             }
-        skip:;
-        }
+        } while (0);
         dn = nx * dx + dy * ny + nz * dz;
-        GET(p, move, bx, by, bz);
-        s = bx * nx + by * ny + bz * nz;
+        p = v;
+        x = *p++;
+        y = *p++;
+        z = *p;
+        d = x * nx + y * ny + z * nz;
+        s = d;
         vn = -s;
-        y = dn - vn;
-        if (h < y) {
+        d = dn - vn;
+        if (h < d) {
             hit = 0;
             break;
         }
-        if (y < 0.0f) {
+        if (d < 0.0f) {
             continue;
         }
         if (0.0f < s) {
@@ -167,18 +184,18 @@ s32 MapHtaHitBox(f32 *at, f32 *move, Area *o, f32 h) {
         if (__builtin_fabsf(vn) < 0.001f) {
             continue;
         }
-        y = __builtin_fabsf(y);
-        if (best < y) {
+        t = __builtin_fabsf(d);
+        if (best < t) {
+            best = t;
             bd = dn;
-            bn[0] = nx;
-            best = y;
-            bn[1] = ny;
-            bn[2] = nz;
+            bn.x = nx;
+            bn.y = ny;
+            bn.z = nz;
             bv = vn;
-            bp[0] = px;
+            bp.x = px;
+            bp.y = py;
+            bp.z = pz;
             hit++;
-            bp[1] = py;
-            bp[2] = pz;
         }
     }
     njPopMatrixEx();
@@ -186,56 +203,70 @@ s32 MapHtaHitBox(f32 *at, f32 *move, Area *o, f32 h) {
         return 0;
     }
     if (ground) {
-        move[1] = gy;
+        v[1] = gy;
         return 1;
     }
-    nx = bn[0];
-    ny = bn[1];
-    nz = bn[2];
+    nx = bn.x;
+    ny = bn.y;
+    nz = bn.z;
     if (bd < h) {
-        k = h - bd;
-        r1x = bx;
-        r1y = by;
-        r1z = bz;
-        r0x = nx * k;
-        r0y = ny * k;
-        r0z = nz * k;
+        s = h - bd;
+        r1x = x;
+        r1y = y;
+        r1z = z;
+        r0x = nx * s;
+        r0y = ny * s;
+        r0z = nz * s;
     } else {
-        k = (bd - h) / bv;
-        r0x = bx * k;
-        r0y = by * k;
-        r0z = bz * k;
-        s = 1.0f - k;
-        r1x = bx * s;
-        r1y = by * s;
-        r1z = bz * s;
+        px = bd - h;
+        s = px / bv;
+        k = 1.0f - s;
+        r0x = x * s;
+        r0y = y * s;
+        r1x = x * k;
+        r1y = y * k;
+        r1z = z * k;
+        r0z = z * s;
     }
-    s = -bv;
-    nx *= s;
-    ny *= s;
-    nz *= s;
-    ex = bx - nx;
-    ey = by - ny;
-    ez = bz - nz;
-    y = ex * ex + ey * ey + ez * ez;
-    if (y < 0.01f) {
-        p = put(move, r0x, r0y, r0z);
+    d = -bv;
+    nx *= d;
+    ny *= d;
+    nz *= d;
+    x -= nx;
+    y -= ny;
+    z -= nz;
+    d = x * x + y * y + z * z;
+    if (d < 0.01f) {
+        p = v;
+        *p++ = r0x;
+        *p++ = r0y;
+        *p = r0z;
         return 2;
     }
-    s = InvSqrt(y);
-    ex *= s;
-    ey *= s;
-    ez *= s;
-    s = r1x * ex + r1y * ey + r1z * ez;
-    ex *= s;
-    ey *= s;
-    ez *= s;
-    if (!(ny < 0.64278757f)) {
-        ey = 0.0f;
+    d = InvSqrt(d);
+    x *= d;
+    y *= d;
+    z *= d;
+    d = r1x * x + r1y * y + r1z * z;
+    x *= d;
+    y *= d;
+    z *= d;
+    if (ny < 0.64278757f) {
+        r0x += x;
+        r0y += y;
+        r0z += z;
+        p = v;
+        *p++ = r0x;
+        *p++ = r0y;
+        *p = r0z;
+    } else {
+        r0x += x;
+        r0y += 0.0f;
+        r0z += z;
+        p = v;
+        *p++ = r0x;
+        *p++ = r0y;
+        *p = r0z;
     }
-    r0x += ex;
-    r0y += ey;
-    r0z += ez;
-    p = put(move, r0x, r0y, r0z);
     return 2;
 }

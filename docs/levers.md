@@ -313,6 +313,20 @@ only then look at what is left.
 | `return` value set up in each branch | written out there; no `goto fail` and no `if` around the whole body |
 | one of two identical shifts done twice | bit-field stores beside a plain `s32` temporary (`sceGsSetDefDBuff`) |
 
+### The map's collision code, by hand (0x1DBFD8-0x1E0400)
+
+| Difference | What closed it |
+| --- | --- |
+| everything a little off in a function that leaves early with 0: the branch delay slots taken from the wrong side, two extra instructions, the arguments' saved registers swapped | the body is in `do { ... } while (0);`, left by `break`, with `hit = 0;` in front and one `return hit;` behind (`MapPolyWallSlide`, 1290 to 225 from this alone) |
+| a constant hoisted out of the loops on the disc, loaded in place by ours; a parameter's priority too low | the code that uses it is written out in both arms (store, test, `return`, fill in); the compiler merges the copies afterwards, but they count when it hoists and allocates (`MapPolyGridAddModel`) |
+| the first instruction of both arms (`cmd += step`) in the delay slot of the branch over them, and a copy before a load in each arm | the statement is written in both arms, not before the `if` (`MapCollFigureGather`) |
+| a stack variable reloaded, its copy in another register | one variable, changed in place: `step = skip + 1; ... step += extra;`, not a second one for the sum (`MapCollFigureGather`) |
+| bounds kept in registers here and on the stack on the disc | the centre is a variable of its own: `x0 = cx - cr; x1 = cx + cr;`, not `x0 -= cr` (`MapPolyGridAddModel`); then the order, all lower bounds before the upper ones |
+| a parameter read once gets the first saved register, which the disc gives to a loop's variable | it is read through a pointer that is used again later (`p2 = pos;`): that one is allocated with the rest of the function, after the busier variables |
+| a scratch pointer (`p = w; *p++ ...`) folded into offsets of the parameter | one `p` for the whole function, first used in an early block and last used after the last use of what it copies |
+| a compare and the loads before it interleaved, one side only | a `do { ... } while (0)` (a macro) around a part: nothing is scheduled across it, and what is inside weighs more in the allocation |
+| two float registers swapped, one a temporary in a block | reuse a variable of the function for a later intermediate value (`px = bd - h; s = px / bv;`): it changes the allocation order |
+
 The word-at-a-time string routines (`strlen`, `strcpy`, `memchr`, `memcpy`,
 `memset`, `strcmp` and the rest) are probably not output of this compiler: they start on
 4-aligned addresses, keep an extra copy of the incoming argument and fill delay
