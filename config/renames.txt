@@ -7579,3 +7579,7 @@ field func_00230A30 LaneGameTargetsUpdate steps every target of the game
 field D_00249814 gMiniGameArm the arm's position: won at 300, lost at -300, and picks the motion frame of both actors
 field D_00249824 gMiniGameTimer counts down one a frame, the states of MiniGameUpdate wait for 0
 field D_00249810 gMiniGameWins rounds won by each side, two end the match
+battle D_00164ECC btlAreaKind the kind of area of the action being aimed, stored by BtlAreaTargetMask and switched on by BtlUnitHitAreaTargets (checked: 10CD10.c still matches under this name; btlTargetArea and btlTargetShape do not)
+battle func_0010BD78 BtlDrawNumber draws a number digit by digit from a ten digit font, flush left or right
+battle func_00117270 TextGlyphTextureLoad draws one character into a texture and returns its width
+battle D_00166318 btlPowersOfTen the limits a number is compared with to see whether it has too many digits

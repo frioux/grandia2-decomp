@@ -28,10 +28,10 @@ typedef struct  {
 typedef struct  {
     s32 v[8];
 } Table0010BD78;
-extern Table0010BD78 D_00166318;
+extern Table0010BD78 btlPowersOfTen;
 extern s32 UtilSplitDigits(s32, s32 *);
 
-void func_0010BD78(s32 value, s32 digits, Sprite0010BD78 *sprite, Font0010BD78 *font, f32 alpha) {
+void BtlDrawNumber(s32 value, s32 digits, Sprite0010BD78 *sprite, Font0010BD78 *font, f32 alpha) {
     Table0010BD78 work;
     s32 negative;
     s32 first;
@@ -44,7 +44,7 @@ void func_0010BD78(s32 value, s32 digits, Sprite0010BD78 *sprite, Font0010BD78 *
     } else {
         negative = 0;
     }
-    work = D_00166318;
+    work = btlPowersOfTen;
     if (value >= work.v[digits - 1]) {
         sprite->uv = font->minus.uv;
         if (negative) {

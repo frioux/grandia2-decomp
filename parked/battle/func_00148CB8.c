@@ -118,7 +118,7 @@ extern Glyph D_0016AF98[];
 extern Glyph D_0016B098[];
 extern Item *gItems;
 extern void WindowDraw(Box *);
-extern void func_0010BD78(s32, s32, Rect *, Uv *, f32);
+extern void BtlDrawNumber(s32, s32, Rect *, Uv *, f32);
 extern s32 UtilSplitDigits(s32, s32 *);
 extern void BtlSpriteDraw(Scale *, Glyph *, f32, f32, f32);
 
@@ -249,16 +249,16 @@ void BtlResultDraw(void) {
         y = w->party.y;
         small.x0 = x + 136.0f + 212.0f;
         small.y0 = y + 0.0f;
-        func_0010BD78(w->value20, -7, &small, D_0016AC18, SCALE);
+        BtlDrawNumber(w->value20, -7, &small, D_0016AC18, SCALE);
         small.x0 = x + 112.0f + 236.0f;
         small.y0 = y + 32.0f;
-        func_0010BD78(w->value28, -5, &small, D_0016AC18, SCALE);
+        BtlDrawNumber(w->value28, -5, &small, D_0016AC18, SCALE);
         small.x0 = x + 112.0f + 236.0f;
         small.y0 = y + 32.0f + 24.0f;
-        func_0010BD78(w->value2C, -5, &small, D_0016AC18, SCALE);
+        BtlDrawNumber(w->value2C, -5, &small, D_0016AC18, SCALE);
         small.x0 = x + 136.0f + 212.0f;
         small.y0 = y + 80.0f;
-        func_0010BD78(w->value24, -7, &small, D_0016AC18, SCALE);
+        BtlDrawNumber(w->value24, -7, &small, D_0016AC18, SCALE);
     }
     {
         f32 x;
@@ -282,7 +282,7 @@ void BtlResultDraw(void) {
                 DrawRect(&small, SCALE);
                 at += D_0016AC18[24].v1;
                 small.x0 = at;
-                func_0010BD78(btlReward.list[i * 2].count, 2, &small, D_0016AC18, SCALE);
+                BtlDrawNumber(btlReward.list[i * 2].count, 2, &small, D_0016AC18, SCALE);
             }
             if (btlReward.list[i * 2 + 1].count == 0) {
                 break;
@@ -299,7 +299,7 @@ void BtlResultDraw(void) {
                 DrawRect(&small, SCALE);
                 at += 12.0f;
                 small.x0 = at;
-                func_0010BD78(btlReward.list[i * 2 + 1].count, 2, &small, D_0016AC18, SCALE);
+                BtlDrawNumber(btlReward.list[i * 2 + 1].count, 2, &small, D_0016AC18, SCALE);
                 small.y0 += 32.0f;
             }
         }
@@ -315,22 +315,22 @@ void BtlResultDraw(void) {
         for (i = 0; i < 4; i++) {
             if (btlUnits[i].hp > 0) {
                 small.y0 = y + 124.0f;
-                func_0010BD78(btlUnits[i].unk12C, -7, &small, D_0016AC18, SCALE);
+                BtlDrawNumber(btlUnits[i].unk12C, -7, &small, D_0016AC18, SCALE);
                 small.y0 = y + 152.0f;
-                func_0010BD78(w->counters[i], -7, &small, D_0016AC18, SCALE);
+                BtlDrawNumber(w->counters[i], -7, &small, D_0016AC18, SCALE);
                 small.x0 += 112.0f;
             }
         }
     }
     small.x0 = 276.0f;
     small.y0 = w->rowY;
-    func_0010BD78(btlOptions.unk8, -5, &small, D_0016AC18, SCALE);
+    BtlDrawNumber(btlOptions.unk8, -5, &small, D_0016AC18, SCALE);
     small.x0 = 276.0f;
     small.y0 = w->rowY + 28.0f;
-    func_0010BD78(btlOptions.unkC, -5, &small, D_0016AC18, SCALE);
+    BtlDrawNumber(btlOptions.unkC, -5, &small, D_0016AC18, SCALE);
     small.x0 = 548.0f;
     small.y0 = w->rowY;
-    func_0010BD78(btlOptions.unk4, -7, &small, D_0016AC18, SCALE);
+    BtlDrawNumber(btlOptions.unk4, -7, &small, D_0016AC18, SCALE);
 
     njSetTexture(D_00165E40);
     scale.unkC = 0;

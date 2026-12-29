@@ -82,7 +82,7 @@ extern Frame00134C80 D_00168110[];
 extern Frame00134C80 D_0016A618[];
 extern u8 D_0016A2D8;
 extern u32 UtilHsvToRgb(s32, f32, f32);
-extern void func_0010BD78(s32, s32, f32 *, void *, f32);
+extern void BtlDrawNumber(s32, s32, f32 *, void *, f32);
 extern void BtlSpriteDraw(Style00134C80 *, Frame00134C80 *, f32, f32, f32);
 extern void func_00135F80(Vertex00134C80 *, Panel00134C80 *, f32, f32);
 
@@ -135,7 +135,7 @@ void IpGaugeDraw(void) {
             }
             quad.x0 = panel->x + panel->jitter_x + 140.0f;
             quad.y0 = (f32) (panel->y + panel->jitter_y) + 0.0;
-            func_0010BD78(unit->hp, -4, &quad.x0, &D_0016A2D8, 0.4f);
+            BtlDrawNumber(unit->hp, -4, &quad.x0, &D_0016A2D8, 0.4f);
             njSetQuadTexture(6, 0xC0FFFFFF);
             u = (f32) ((btlFrameCount << 2) & 0x1FF) * 0.00390625f;
 

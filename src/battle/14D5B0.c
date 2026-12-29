@@ -56,7 +56,7 @@ extern void BtlFadeStart(s32 a, s32 b, s32 c, s32 d);
 extern void BtlTextClear(s32 line, s32 length);
 extern s32 TutorialCondition(s32 condition);
 extern void func_001395F8(s32 arg0);
-extern s32 func_00117270(s32 character, s32 line, s32 x);
+extern s32 TextGlyphTextureLoad(s32 character, s32 line, s32 x);
 
 extern Tutorial *gTutorial;
 #define Word(script) ((script)[0] + ((script)[1] << 8))
@@ -231,7 +231,7 @@ void TutorialStep(void) {
             } else {
                 character = *t->script++;
             }
-            t->width += func_00117270(character, t->line, t->width);
+            t->width += TextGlyphTextureLoad(character, t->line, t->width);
             return;
         }
         }
