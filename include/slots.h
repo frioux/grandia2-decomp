@@ -470,8 +470,11 @@
 #define njDrawPolygon3DSlot 0x1005EC
 #define njDrawPolygon3DExSlot 0x1005F0
 #define njDrawPolygon3DExEndSlot 0x1005F4
+#define njDrawPolygon3DExEnd ((void (*)(void))*(s32 *)njDrawPolygon3DExEndSlot)
 #define njDrawPolygon3DExSetDataSlot 0x1005F8
+#define njDrawPolygon3DExSetData ((void (*)(void *, s32))*(s32 *)njDrawPolygon3DExSetDataSlot)
 #define njDrawPolygon3DExStartSlot 0x1005FC
+#define njDrawPolygon3DExStart ((void (*)(s32))*(s32 *)njDrawPolygon3DExStartSlot)
 #define njDrawQuadTextureSlot 0x100600
 #define njDrawQuadTexture ((void (*)(void *, f32))*(s32 *)njDrawQuadTextureSlot)
 #define njDrawQuadTextureExSlot 0x100604
@@ -1770,6 +1773,7 @@
 #define njCnkGaMultiDrawModelSlot 0x103300
 #define njCnkGaMultiDrawModel ((void (*)(void *))*(s32 *)njCnkGaMultiDrawModelSlot)
 #define njCnkGaMultiDrawObjectSlot 0x103304
+#define njCnkGaMultiDrawObject ((void (*)(void *))*(s32 *)njCnkGaMultiDrawObjectSlot)
 #define func_0025DC70Slot 0x103308
 #define func_0025DC70 ((void (*)(void))*(s32 *)func_0025DC70Slot)
 #define func_0025DC78_3Slot 0x10330C

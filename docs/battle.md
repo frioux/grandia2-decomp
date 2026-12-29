@@ -14,7 +14,7 @@ modules (`BTL_*`), which is something else.
 | 10AE68–10BAF0 | `btl_util` | sort and key lists, colour conversion, segment intersection |
 | 10BAF0–10C048 | `btl_number` | numbers drawn with digit sprites |
 | 10C048–10D310 | `btl_unit_util` | motion events and times, turning, attack reach, open spots, area targets |
-| 10D310–10D898 | `model_util` | vector length, unit speeds, model bounds, swapping and hiding nodes |
+| 10D310–10D8F0 | `model_util` | vector length, how solid units are drawn, a model's bounds, swapping and hiding nodes |
 | 10D8F0–10DC80 | `model_points` | a unit's model points, finding nodes, texture numbers |
 | 10DC80–10E350 | `btl_draw` | 2D drawing, projecting a point |
 | 10E350–10E890 | `dbg_menu` | the debug menu's cursor and toggles |
@@ -30,11 +30,13 @@ modules (`BTL_*`), which is something else.
 | 1173A0–117828 | `btl_text` | clearing a line's texture, outlined quads, the width of a text and where a line breaks |
 | 117828–117B18 | `btl_fade` | the screen fade |
 | 117B18–1181D8 | `model_uv` | copying vertex and polygon lists, scrolling texture coordinates, jitter |
-| 1182E8–118B08 | `unit_parts` | separately posed parts and their spheres, drawing a tree with a hook |
+| 1181D8–118B08 | `unit_parts` | where the parts of the posed models are, as spheres; drawing a tree with a function called at some of its nodes |
 | 118B08–119F30 | `btl_sprite` | sprites on screen and in the world |
 | 119F30–11B8B0 | `units` | the units each frame: turn gauge, ailments, motion events, drawing; who acts |
-| 11B8B0–11BD10 | `unit_hide` | hiding and showing parts of a unit's model |
+| 11B8B0–11BD68 | `unit_hide` | hiding and showing parts of a unit's model |
 | 11BD68–11F588 | `hit` | blows: damage, ailments, reactions, sparks and numbers (`include/btl_hit.h`) |
+| 11F588–120588 | `fx_hit` | the effect of a blow on each unit: a ring of light, a flash or sparks |
+| 120588–1215C0 | `fx_spark` | bursts of sparks and shards, and the picture of a unit that fades (afterimage) |
 | 1215C0–124B08 | `env_light` | the sun, the ground light and the point lights, which of them a drawing gets, the darkening of the field (`include/btl_env.h`); the debug menu's page for them |
 | 124B08–125068 | `env_flare` | lens flares |
 | 125068–1259E8 | `env_shadow` | ground shadows |
