@@ -149,8 +149,13 @@ void func_00151EE8(Actor *actor) {
                     }
                     actor->home = actor->position;
                     func_00138B18(actor);
-                    actor->time = 0;
-                    SetMotion(actor, data->walk, data->walkFlags, 0.0f);
+                    {
+                        Motion *arg1 = data->walk;
+                        s32 arg2 = data->walkFlags;
+
+                        actor->time = 0;
+                        SetMotion(actor, arg1, arg2, 0.0f);
+                    }
                     if (actor->options & 0x100) {
                         func_001206A8(actor, 0, 1.0f, 1.0f, 1.0f);
                         SePlay(0x1B, &actor->position);
@@ -161,8 +166,13 @@ void func_00151EE8(Actor *actor) {
                     }
                     SePlay(0x1A, &actor->position);
                     if (D_00166118[actor->index] > 0.0f && Random() <= D_00166118[actor->index]) {
-                        actor->flags &= ~8;
-                        SetMotion(actor, data->dodge, data->dodgeFlags, 0.0f);
+                        {
+                            Motion *arg1 = data->dodge;
+                            s32 arg2 = data->dodgeFlags;
+
+                            actor->flags &= ~8;
+                            SetMotion(actor, arg1, arg2, 0.0f);
+                        }
                         actor->unk34 = 0;
                         actor->last = actor->end;
                         if (data->kind == 5) {

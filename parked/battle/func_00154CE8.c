@@ -198,8 +198,13 @@ void func_00154CE8(Actor *actor) {
                 if ((skill->flags & 0x80) && skill->type == 1 && !(target->status & 0x80)) {
                     D_00164F50.counts[actor->item]++;
                     actor->frame = 0.0f;
-                    D_00164AD8[actor->index] = 0;
-                    SetMotion(actor, data->idle, data->idleFlags, 0.0f);
+                    {
+                        Motion *arg1 = data->idle;
+                        s32 arg2 = data->idleFlags;
+
+                        D_00164AD8[actor->index] = 0;
+                        SetMotion(actor, arg1, arg2, 0.0f);
+                    }
                     actor->unkC0 = 1;
                     actor->wait = D_00161B00[data->kind - 1].speed * 0.0001f - D_00166168[actor->index];
                     actor->previous = actor->position;

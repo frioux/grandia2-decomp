@@ -120,17 +120,16 @@ extern void SePlay(s32, Vec3 *);
 #define COS (*(f32 (**)(s32))0x100598)
 
 static inline void SetMotion(Actor *actor, Motion *motion, s32 flags, f32 start) {
-    u32 frames;
+    u32 frames = motion->frames;
 
     if (start < 0.0f) {
         start = 0.0f;
     }
-    frames = motion->frames;
-    actor->motion = motion;
     actor->unk34 = flags;
     actor->last = start;
-    actor->frame = start;
     actor->unk30 = flags;
+    actor->frame = start;
+    actor->motion = motion;
     actor->end = (f32)frames - 1.0f;
 }
 
@@ -238,8 +237,13 @@ void func_001543B8(Actor *actor) {
                     }
                     break;
                 case 2:
-                    actor->flags |= 1;
-                    SetMotion(actor, data->strike, data->strikeFlags, 0.0f);
+                    {
+                        Motion *arg1 = data->strike;
+                        s32 arg2 = data->strikeFlags;
+
+                        actor->flags |= 1;
+                        SetMotion(actor, arg1, arg2, 0.0f);
+                    }
                     actor->unk34 = 0;
                     actor->last = actor->end;
                     actor->speed = actor->agility * 9.6f * (D_00165648 == 0xC ? actor->scale : 0.01f);

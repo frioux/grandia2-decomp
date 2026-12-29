@@ -262,8 +262,8 @@ void func_00155660(Actor *actor) {
                         actor->angle = ANGLE(target->position.x - actor->position.x, target->position.z - actor->position.z);
                     }
                     VoicePlayStored();
-                    SetMotion(actor, work->motion, work->flags, 0.0f);
                     actor->unk2C = 0;
+                    SetMotion(actor, work->motion, work->flags, 0.0f);
                     actor->step++;
                     actor->unk34 = 0;
                     actor->last = actor->end;
