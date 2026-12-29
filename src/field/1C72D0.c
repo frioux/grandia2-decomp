@@ -1,6 +1,3 @@
-/* Score 430: pays out what has been won, the party's totals and each
- * member's gains, all at once or a step a frame. Same size and shape; a few
- * saved registers differ. */
 #include "common.h"
 #include "slots.h"
 
@@ -63,14 +60,16 @@ void MenuApplyPartyChanges(s32 all) {
     s32 i;
     s32 who;
     s32 n;
-    Member *m;
+    Member *m = gMembers;
     Gain *g;
     if ((gMenuPartyChanges == 0) || ((gMenuPage & 0xF000) == 0xE000)) {
         return;
     }
     if (all) {
         for (i = 0; i < gMenuMemberCount; i++) {
-            gMenuPartyChanges->gain[gMenuMembers[i]].shown = 0;
+            who = gMenuMembers[i];
+            g = &gMenuPartyChanges->gain[who];
+            g->shown = 0;
         }
     }
     if (gMenuPartyChanges->flags == 0) {

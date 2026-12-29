@@ -1,4 +1,3 @@
-/* Score 735: 1 instructions longer than the disc. */
 #include "common.h"
 
 typedef struct {
@@ -177,7 +176,7 @@ s32 SndSetVolume(s32 handle, s32 volume, s32 time);
 void SndFree(s32 handle);
 extern FieldPad *gFieldPad;
 extern u16 gMenuPage;
-extern const u8 gMenuWheelPages[];
+extern const s8 gMenuWheelPages[];
 extern void MsgPlaySound(s32 sound);
 
 inline static s32 Zero(s32 page, s32 other, s32 zero) {
@@ -188,8 +187,8 @@ inline static s32 One(s32 page, s32 other, s32 one) {
     return (page != 1) ? (other) : (one);
 }
 
+
 void MenuTutorialInput(void) {
-    s32 c;
     if (D_00237938.unk34 < 160.0f) {
         return;
     }
@@ -198,82 +197,58 @@ void MenuTutorialInput(void) {
     }
     if (gFieldPad->pressed & 0xC0) {
         MsgPlaySound(1);
-        do {
-            do {
-                do {
-                    if (gFieldPad->pressed & 0x40) {
-                        s32 choice = D_00237938.choice;
-                        if (choice < 4) {
-                            do {
-                                {
-                                    s32 lo = choice - 1;
-                                    s32 hi = choice + 1;
-                                    c = (D_00237938.page <= 1) ? (lo) : (hi);
-                                }
-                            }
-                            while (0);
-                            D_00237938.choice = c & 3;
-                        } else {
-                            do {
-                                {
-                                    s32 lo = choice - 1;
-                                    s32 hi = choice + 1;
-                                    c = (D_00237938.page <= 1) ? (lo) : (hi);
-                                }
-                            }
-                            while (0);
-                            D_00237938.choice = c | 4;
-                        }
-                        do {
-                            {
-                                s32 lo = D_00237938.turn - 0x4000;
-                                s32 hi = D_00237938.turn + 0x4000;
-                                D_00237938.turn = (D_00237938.page <= 1) ? (lo) : (hi);
-                            }
-                        }
-                        while (0);
-                    } else {
-                        s32 choice = D_00237938.choice;
-                        if (choice < 4) {
-                            do {
-                                {
-                                    s32 lo = choice + 1;
-                                    s32 hi = choice - 1;
-                                    c = (D_00237938.page <= 1) ? (lo) : (hi);
-                                }
-                            }
-                            while (0);
-                            D_00237938.choice = c & 3;
-                        } else {
-                            do {
-                                {
-                                    s32 lo = choice + 1;
-                                    s32 hi = choice - 1;
-                                    c = (D_00237938.page <= 1) ? (lo) : (hi);
-                                }
-                            }
-                            while (0);
-                            D_00237938.choice = c | 4;
-                        }
-                        do {
-                            {
-                                s32 lo = D_00237938.turn + 0x4000;
-                                s32 hi = D_00237938.turn - 0x4000;
-                                D_00237938.turn = (D_00237938.page <= 1) ? (lo) : (hi);
-                            }
-                        }
-                        while (0);
-                    }
+        if (gFieldPad->pressed & 0x40) {
+            s32 turn;
+
+            if (D_00237938.choice < 4) {
+                s32 next = D_00237938.choice + 1;
+
+                if (D_00237938.page <= 1) {
+                    next = D_00237938.choice - 1;
                 }
-                while (0);
+                D_00237938.choice = next & 3;
+            } else {
+                s32 next = D_00237938.choice + 1;
+
+                if (D_00237938.page <= 1) {
+                    next = D_00237938.choice - 1;
+                }
+                D_00237938.choice = next | 4;
             }
-            while (0);
+            turn = D_00237938.turn + 0x4000;
+
+            if (D_00237938.page <= 1) {
+                turn = D_00237938.turn - 0x4000;
+            }
+            D_00237938.turn = turn;
+        } else {
+            s32 turn;
+
+            if (D_00237938.choice < 4) {
+                s32 next = D_00237938.choice - 1;
+
+                if (D_00237938.page <= 1) {
+                    next = D_00237938.choice + 1;
+                }
+                D_00237938.choice = next & 3;
+            } else {
+                s32 next = D_00237938.choice - 1;
+
+                if (D_00237938.page <= 1) {
+                    next = D_00237938.choice + 1;
+                }
+                D_00237938.choice = next | 4;
+            }
+            turn = D_00237938.turn - 0x4000;
+
+            if (D_00237938.page <= 1) {
+                turn = D_00237938.turn + 0x4000;
+            }
+            D_00237938.turn = turn;
         }
-        while (0);
         if (D_00237938.turn < (-0x10000)) {
             D_00237938.turn += 0x10000;
-        } else
-            if (D_00237938.turn > 0x10000) {
+        } else if (D_00237938.turn > 0x10000) {
             D_00237938.turn -= 0x10000;
         }
     }
@@ -309,8 +284,7 @@ void MenuTutorialInput(void) {
         D_00237938.page &= 3;
         if (D_00237938.spin > 0x10000) {
             D_00237938.spin -= 0x10000;
-        } else
-            if (D_00237938.spin < (-0x10000)) {
+        } else if (D_00237938.spin < (-0x10000)) {
             D_00237938.spin += 0x10000;
         }
     }
@@ -338,6 +312,6 @@ void MenuTutorialInput(void) {
         }
         D_00237938.turn = 0;
         D_00237938.spin = 0;
-        gMenuPage = gMenuWheelPages[D_00237938.choice] << 12;
+        gMenuPage = gMenuWheelPages[D_00237938.choice] * 0x1000;
     }
 }
