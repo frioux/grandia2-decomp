@@ -22,7 +22,7 @@ typedef struct {
 extern Actor btlUnits[];
 extern f32 D_00166128[];
 extern void func_00159F08(Pick *, s32, s32);
-extern void func_0015A028(Pick *, s32, s32);
+extern void TurnGaugeFindRearmost(Pick *, s32, s32);
 extern void func_0015A0F8(Pick *, s32, s32, s32);
 extern void func_0015A338(Pick *, s32, s32, s32);
 extern void func_0015A538(Pick *, s32, s32, s32, s32);
@@ -111,7 +111,7 @@ s32 func_00159610(Actor *self, s32 mode, s32 range) {
             func_00159F08(&pick, from, to);
             break;
         case 5:
-            func_0015A028(&pick, from, to);
+            TurnGaugeFindRearmost(&pick, from, to);
             break;
         case 6:
             if (Random() < 0.6f) {

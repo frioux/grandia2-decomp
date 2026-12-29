@@ -56,7 +56,7 @@ extern void func_00118B08(Glyph *, Sprite *, f32, f32, f32);
 #define DrawQuad (*(void (**)(Quad *, f32))njDrawQuadTextureSlot)
 
 /* Draws each unit's health bar and the number floating off it. */
-void func_00136FA8(void) {
+void DamageGaugesDraw(void) {
     Gauge *gauge = btlHudUnitGauges;
     Point screen;
     Quad quad;
@@ -121,7 +121,7 @@ void func_00136FA8(void) {
 }
 
 /* Counts damage on a unit's bar. A negative amount only holds it on screen. */
-void func_00137438(s32 amount, Actor *unit) {
+void DamageGaugeAdd(s32 amount, Actor *unit) {
     Gauge *gauge = &btlHudUnitGauges[unit->id];
     s32 hits = gauge->amount;
 

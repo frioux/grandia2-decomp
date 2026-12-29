@@ -362,8 +362,8 @@ extern unsigned char func_00158A78Slot[];
 #define func_00158A78 (*(s32 (**)(s32))func_00158A78Slot)
 extern unsigned char func_0014E698Slot[];
 #define func_0014E698 (*(s32 (**)(s32, s32))func_0014E698Slot)
-extern unsigned char func_001564E8Slot[];
-#define func_001564E8 (*(s32 (**)(s32))func_001564E8Slot)
+extern unsigned char ActionPartyMoveBeginSlot[];
+#define ActionPartyMoveBegin (*(s32 (**)(s32))ActionPartyMoveBeginSlot)
 extern unsigned char func_0010AFD0Slot[];
 #define func_0010AFD0 (*(s32 (**)(s32, s32))func_0010AFD0Slot)
 extern unsigned char func_0010B058Slot[];

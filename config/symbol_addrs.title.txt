@@ -116,3 +116,4 @@ TitleMenuSelectUpdate = 0x00181E58; // named by the title menu lane from its beh
 TitleDrawMenuItems = 0x00182138; // named by the title menu lane from its behaviour
 TitleDebugMenuUpdate = 0x00182318; // named by the title menu lane from its behaviour
 TitleDrawDebugMenu = 0x001824D8; // named by the title menu lane from its behaviour
+TitleDrawLoadScreen = 0x0017CE88; // list of saved games and the chosen one's party (parked)

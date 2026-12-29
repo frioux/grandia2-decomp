@@ -269,7 +269,7 @@ static inline void SetReady(PartyObject *object, Motion *animation, void *motion
 
 /* Starts a party move that the member's module performs: pays for it and calls
  * out its name. */
-s32 func_001564E8(PartyObject *object) {
+s32 ActionPartyMoveBegin(PartyObject *object) {
     PartyMove *move = &((PartyMove *)gPartyMoves)[object->move];
 
     if (D_00164ACC <= 0) {

@@ -39,7 +39,7 @@ extern void FadeDraw(Fade178F70 *p);
 extern void func_0017B2A0(void);
 extern s32 func_0017B370(void);
 extern void func_0017BFE0(void);
-extern void func_0017CE88(void);
+extern void TitleDrawLoadScreen(void);
 extern void func_0017DE50(s32 player, u32 *mask);
 extern void func_0017E098(s32 which);
 extern void func_0017E230(s32 which);
@@ -120,7 +120,7 @@ s32 TitleMenuUpdate(void) {
             break;
         }
     case 0xF3:
-        func_0017CE88();
+        TitleDrawLoadScreen();
         func_001828E0();
         break;
     case 0x5:
@@ -141,7 +141,7 @@ s32 TitleMenuUpdate(void) {
             D_0018EF80++;
         } else {
             D_0018EF80 = 0;
-            func_0017CE88();
+            TitleDrawLoadScreen();
             func_001828E0();
         }
         if (D_0018EF80 >= 4) {

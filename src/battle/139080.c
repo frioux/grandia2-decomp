@@ -16,7 +16,7 @@ extern void *D_00161AD4;
 extern void func_001388E0(void);
 extern void func_00138CA8(void);
 extern void func_00137A90(void);
-extern void func_00136FA8(void);
+extern void DamageGaugesDraw(void);
 extern void func_001366B8(void *list);
 extern void func_00138558(void);
 extern void func_00138258(void);
@@ -33,7 +33,7 @@ void BtlHudDmgDraw(void) {
     func_00137A90();
     i = btlActingUnit;
     if (i == 12 || btlUnits[i].kind != 0x81) {
-        func_00136FA8();
+        DamageGaugesDraw();
     }
     func_001366B8(btlHudEnemyComboPopups);
     func_001366B8(btlHudPartyComboPopups);

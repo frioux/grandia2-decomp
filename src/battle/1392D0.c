@@ -61,7 +61,7 @@ extern void SePlay(s32, s32);
 extern void func_00126508(void);
 extern Window *btlTargetMenu;
 
-void func_00139318(Actor *actor) {
+void CommandWindowOpen(Actor *actor) {
     Window *w;
     s32 rank;
     s32 i;

@@ -111,7 +111,7 @@ static inline void SetMotion(Actor *actor, Motion *motion, s32 flags, f32 start)
 }
 
 /* Closes on the target, then readies the blow. */
-void func_0014E828(Actor *actor) {
+void ActionApproach(Actor *actor) {
     Actor *target = &btlUnits[actor->target];
     ActorData *data = actor->data;
     f32 dx;

@@ -34,7 +34,7 @@ typedef struct {
 } Object14EE68;
 
 extern s32 func_0010C1B0(Object14EE68 *);
-extern void func_00139318(Object14EE68 *);
+extern void CommandWindowOpen(Object14EE68 *);
 
 static inline void Start14EE68(Object14EE68 *object, Motion14EE68 *motion, s32 speed) {
     object->frame = 0.0f;
@@ -54,7 +54,7 @@ void func_0014EE68(Object14EE68 *object) {
     }
     func_0010C1B0(object);
     if (object->step == 0) {
-        func_00139318(object);
+        CommandWindowOpen(object);
         object->step++;
         Start14EE68(object, motions->first, motions->first_speed);
         object->loop = 0;

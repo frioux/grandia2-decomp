@@ -84,7 +84,7 @@ void func_0015E070(void) {
 }
 
 /* Draws the running effect and the units' own effects over the scene. */
-void func_0015E210(void) {
+void ScreenEffectDraw(void) {
     Effect170910 *effect = &btlEffects;
     f32 colour[4];
     s32 i;

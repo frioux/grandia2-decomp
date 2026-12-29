@@ -41,7 +41,7 @@ typedef struct {
 extern s32 btlActingUnit;
 extern void func_0011CB08(Reaction11E120 *);
 extern void func_0011C9A8(BattleUnit *, s32, s32, f32);
-extern void func_00137438(s32, BattleUnit *);
+extern void DamageGaugeAdd(s32, BattleUnit *);
 
 /* Makes a living unit react to a hit of some strength from a direction. */
 void UnitHitReaction(BattleUnit *unit, s32 facing, s32 flags, f32 power) {
@@ -91,7 +91,7 @@ void UnitHitReaction(BattleUnit *unit, s32 facing, s32 flags, f32 power) {
             second.action = 0x41;
             func_0011CB08(&second);
         } else if (flags & 2) {
-            func_00137438(0, unit);
+            DamageGaugeAdd(0, unit);
         }
         func_0011C9A8(unit, facing, 0x41, power);
     }

@@ -24,7 +24,7 @@ void func_01073E08(s32 a0) {
     case 0:
         switch (M(s32, a0, 0x54)) {
         case 0:
-            if (!(func_001564E8(a0))) return;
+            if (!(ActionPartyMoveBegin(a0))) return;
             CameraStart(0, 64, a0, func_01075888);
             M(s32, a0, 0x118) = func_0010F410(0x168);
             v4 = M(s32, a0, 0x118);

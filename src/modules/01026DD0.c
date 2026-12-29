@@ -23,7 +23,7 @@ void func_01026DD0(s32 a0) {
     case 0:
         switch (M(s32, a0, 0x54)) {
         case 0:
-            if (!(func_001564E8(a0))) return;
+            if (!(ActionPartyMoveBegin(a0))) return;
             PanelSetValue(4, 18, 1);
             func_001332E0(0);
             *(s32 *)D_01029904 = a0;

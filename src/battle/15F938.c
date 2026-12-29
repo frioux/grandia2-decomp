@@ -23,7 +23,7 @@ u32 func_0015F960(s32 arg0) {
 }
 
 /* Applies one MIPS relocation to a module's text. */
-s32 func_0015F970(u8 *text, Rel rel, s32 low) {
+s32 ModuleRelocate(u8 *text, Rel rel, s32 low) {
     u32 word = func_0015F8C8(text, rel.offset);
     u32 part;
     switch (rel.info & 0xFF) {

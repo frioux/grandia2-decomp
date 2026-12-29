@@ -4495,3 +4495,15 @@ title func_00182138 TitleDrawMenuItems named by the title menu lane from its beh
 title func_00182318 TitleDebugMenuUpdate named by the title menu lane from its behaviour
 title func_001824D8 TitleDrawDebugMenu named by the title menu lane from its behaviour
 battle func_0012F148 FxTraceColoursInit clears the effect trail slot arrays and fills the trail colour table read by the trail effects
+title func_0017CE88 TitleDrawLoadScreen list of saved games and the chosen one's party (parked)
+battle func_00137438 DamageGaugeAdd adds an amount to a unit's damage gauge record and holds it on screen
+battle func_00136FA8 DamageGaugesDraw draws each unit's health bar and the number floating off it
+battle func_00139318 CommandWindowOpen allocates the window of the command menu, fills it and plays a sound when none is open
+battle func_0013ADF8 CommandWindowUpdate per frame camera, spin and zoom of the command menu window
+battle func_00147FB0 ResultListsDraw draws the item list and level-up lines of the result screen
+battle func_0014B630 ActorLoadStats copies a kind record's stats and skills into a unit
+battle func_0014E828 ActionApproach closes on the target and then readies the blow
+battle func_001564E8 ActionPartyMoveBegin pays for a party move and calls out its name
+battle func_0015A028 TurnGaugeFindRearmost picks the two units furthest behind on the turn gauge
+battle func_0015E210 ScreenEffectDraw draws the running effect and the units' own effects over the scene
+battle func_0015F970 ModuleRelocate applies one ELF relocation of a loaded module (MIPS32, 26, HI16, LO16)

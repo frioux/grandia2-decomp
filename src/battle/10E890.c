@@ -118,7 +118,7 @@ extern void PanelSetValue(void);
 extern void func_00136A68(void);
 extern void func_00138B18(void);
 extern void func_0014E698(void);
-extern void func_001564E8(void);
+extern void ActionPartyMoveBegin(void);
 extern void func_00156718(void);
 extern void ActionSetHandler(void);
 extern void func_00156CA8(void);
@@ -253,7 +253,7 @@ void ExportTableInit(void) {
     *calls++ = func_00156CA8;
     *calls++ = func_00158A78;
     *calls++ = func_0014E698;
-    *calls++ = func_001564E8;
+    *calls++ = ActionPartyMoveBegin;
     *calls++ = func_0010AE68;
     *calls++ = func_0010AED8;
     *calls++ = func_0010AFD0;

@@ -30,7 +30,7 @@ extern s32 D_0018CE08;
 extern s32 D_0018D130;
 extern s32 D_0018DE40;
 
-void func_0017CE88(void) {
+void TitleDrawLoadScreen(void) {
     u8 sp[304];
     f32 sp0;
     f32 sp4;

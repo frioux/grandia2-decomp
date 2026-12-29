@@ -79,7 +79,7 @@ extern void func_0011F6F0(s32, s32, f32 *, s32);
 extern void func_001205C0(s32, f32 *, s32);
 extern void func_001206A8(Unit0011CB08 *, s32, f32, f32, f32);
 extern void func_00117848(s32, s32, s32, s32);
-extern void func_00137438(s32, f32 *);
+extern void DamageGaugeAdd(s32, f32 *);
 extern void BtlHudDamageNumSpawn(s32, f32 *, s32);
 extern s32 SePlay(s32, f32 *);
 
@@ -99,9 +99,9 @@ void func_0011CB08(Reaction0011CB08 *hit) {
         }
     } else {
         if (hit->unkC >= 0) {
-            func_00137438(hit->unkC, (f32 *)unit);
+            DamageGaugeAdd(hit->unkC, (f32 *)unit);
         } else if (hit->unkC == -1) {
-            func_00137438(0, (f32 *)unit);
+            DamageGaugeAdd(0, (f32 *)unit);
         }
         if (hit->action != 0x45) {
             func_0011F6F0(1, unit->id, at, hit->facing);

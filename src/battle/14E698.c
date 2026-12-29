@@ -1,7 +1,7 @@
 #include "common.h"
 
 extern void func_0014E820(void);
-extern void func_0014E828(void);
+extern void ActionApproach(void);
 extern void func_0014EE68(void);
 extern void func_0014EFB0(void);
 extern void func_0014F208(void);
@@ -56,7 +56,7 @@ void func_0014E698(ScriptedObject *object, s32 command) {
         object->routine = object->previous;
         return;
     case 0x80:
-        object->routine = func_0014E828;
+        object->routine = ActionApproach;
         return;
     case 0x81:
         object->routine = func_0014EE68;

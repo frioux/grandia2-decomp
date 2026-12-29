@@ -51,7 +51,7 @@ typedef struct {
 extern u8 D_0016C248[];
 extern s32 func_0015F8C8(u8 *p, s32 offset);
 extern s32 func_0015F938(s32 value, s32 bits);
-extern s32 func_0015F970(u8 *text, Rel rel, s32 low);
+extern s32 ModuleRelocate(u8 *text, Rel rel, s32 low);
 
 /* Relocates a module in place and returns its entry point. */
 void *func_0015FAC8(u8 *file) {
@@ -90,7 +90,7 @@ void *func_0015FAC8(u8 *file) {
                         }
                     }
                 }
-                func_0015F970(text, ((Rel *)rels)[j], low);
+                ModuleRelocate(text, ((Rel *)rels)[j], low);
             }
         }
     }

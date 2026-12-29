@@ -121,7 +121,7 @@ extern s32 D_00164AD0;
 extern s32 D_00164AD8[];
 extern s32 D_00164AF8[];
 extern void func_0014B378(Actor *actor, Record *record);
-extern void func_0014B630(Actor *actor, Record *record);
+extern void ActorLoadStats(Actor *actor, Record *record);
 
 
 /* Creates the party's combatants, places them and orders their turns. */
@@ -211,7 +211,7 @@ void func_0014B890(Formation *formation) {
             actor->flags = 0;
             actor->unk64 = 0;
             actor->timer = 0;
-            func_0014B630(actor, record);
+            ActorLoadStats(actor, record);
             count++;
         }
         D_00164AD8[i_n1] = 0;

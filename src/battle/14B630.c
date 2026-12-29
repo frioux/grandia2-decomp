@@ -119,7 +119,7 @@ extern s32 btlStartMode;
 extern s32 gSpecialBattle;
 extern void func_0014A520(Unit *, Stats *, Data *);
 
-void func_0014B630(Unit *unit, Source *source, s32 unused) {
+void ActorLoadStats(Unit *unit, Source *source, s32 unused) {
     Stats *stats = &unit->stats;
     Data *data = source->data;
     Kind *kind = &D_00161B00[source->id - 1];

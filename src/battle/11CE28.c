@@ -97,7 +97,7 @@ extern void func_0011CB08(Hit0011CE28 *);
 extern void func_0011CD30(Unit0011CE28 *, Unit0011CE28 *);
 extern void func_0011E488(Hit0011CE28 *);
 extern void func_0011F6F0(s32, s32, f32 *, s32);
-extern void func_00137438(s32, Unit0011CE28 *);
+extern void DamageGaugeAdd(s32, Unit0011CE28 *);
 extern void BtlHudDamageNumSpawn(s32, f32 *, s32);
 extern void func_001387B0(Unit0011CE28 *, s32);
 extern f32 *UnitPartPosition(s32, s32);
@@ -256,7 +256,7 @@ void func_0011CE28(Unit0011CE28 *attacker, Unit0011CE28 *target, s32 facing) {
         if ((hit.flags & 0xF) < 4) {
             switch (hit.flags & 0xF) {
             case 1:
-                func_00137438(-1, target);
+                DamageGaugeAdd(-1, target);
                 vital->hp += hit.damage;
                 RANGE(vital->hp, vital->hp_max)
                 if (hit.damage >= 1000) {

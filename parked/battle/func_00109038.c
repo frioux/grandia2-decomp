@@ -51,14 +51,14 @@ extern void func_001203A0(void);
 extern void func_00120758(void);
 extern void PtclBtlDustUpdate(void);
 extern void func_00132410(void);
-extern void func_0013ADF8(void);
+extern void CommandWindowUpdate(void);
 extern void func_0013DD70(void);
 extern void func_001361E8(void);
 extern void func_00117868(void);
 extern void SoundUpdate(void);
 extern void func_0011B7E0(void);
 extern void func_00130E40(void);
-extern void func_0015E210(void);
+extern void ScreenEffectDraw(void);
 extern void func_0012BA08(void);
 extern void func_0012CA30(void);
 extern void func_001324E8(void);
@@ -127,7 +127,7 @@ s32 func_00109038(void) {
             } else {
                 D_00161890--;
             }
-            func_0013ADF8();
+            CommandWindowUpdate();
             func_0013DD70();
             func_001361E8();
             func_00117868();
@@ -164,7 +164,7 @@ s32 func_00109038(void) {
     ((void (*)(s32)) *(s32 *)njTextureFilterModeSlot)(1);
     func_0011B7E0();
     func_00130E40();
-    func_0015E210();
+    ScreenEffectDraw();
     func_0012BA08();
     func_0012CA30();
     func_001324E8();

@@ -64,7 +64,7 @@ extern Actor btlUnits[];
 extern char D_0016ABA0[];
 extern char D_0016ABC8[];
 extern char D_0016ABF0[];
-extern void func_00147FB0(void);
+extern void ResultListsDraw(void);
 extern void func_00148148(void);
 extern void func_00148158(void);
 extern s32 func_00148210(s32 *, s32);
@@ -105,7 +105,7 @@ void func_00148470(void) {
     }
     switch (win->state) {
         case 0:
-            func_00147FB0();
+            ResultListsDraw();
             win->unk8 = 1;
             win->timer = 0x40;
             win->state++;

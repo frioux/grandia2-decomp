@@ -102,7 +102,7 @@ static inline void Turn(s32 *remaining, s32 *angle) {
     }
 }
 
-void func_0013ADF8(void) {
+void CommandWindowUpdate(void) {
     s32 i;
 
     if (btlTargetMenu == 0) {

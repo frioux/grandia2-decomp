@@ -19,7 +19,7 @@ void func_01041460(s32 a0) {
     case 0:
         switch (M(s32, a0, 0x54)) {
         case 0:
-            if (!(func_001564E8(a0))) return;
+            if (!(ActionPartyMoveBegin(a0))) return;
             M(s32, a0, 0x118) = func_0010F410(12);
             v4 = M(s32, a0, 0x118);
             M(s32, v4, 0x8) = 1;

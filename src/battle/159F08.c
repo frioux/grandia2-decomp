@@ -54,7 +54,7 @@ void func_00159F08(Pick *pick, s32 from, s32 to) {
 }
 
 /* The two units furthest behind on the turn gauge. */
-void func_0015A028(Pick *pick, s32 from, s32 to) {
+void TurnGaugeFindRearmost(Pick *pick, s32 from, s32 to) {
     f32 best[2];
     Actor *actor;
     f32 place;
