@@ -1,4 +1,4 @@
-/* Parked: score 460, same size. An item throw state machine; float registers of the cast rate, store order of the motion reset. */
+/* Parked: score 140, same size. An item throw state machine; float registers of the cast rate, store order of the motion reset. */
 #include "common.h"
 
 typedef struct {
@@ -197,13 +197,19 @@ void func_00154CE8(Actor *actor) {
                 Skill *skill = (Skill *)((u8 *)gItems + gItems[actor->item].skill);
                 if ((skill->flags & 0x80) && skill->type == 1 && !(target->status & 0x80)) {
                     D_00164F50.counts[actor->item]++;
-                    actor->frame = 0.0f;
                     {
                         Motion *arg1 = data->idle;
                         s32 arg2 = data->idleFlags;
+                        u32 frames;
 
+                        actor->motion = arg1;
+                        actor->unk30 = arg2;
                         D_00164AD8[actor->index] = 0;
-                        SetMotion(actor, arg1, arg2, 0.0f);
+                        frames = arg1->frames;
+                        actor->unk34 = arg2;
+                        actor->last = 0.0f;
+                        actor->frame = 0.0f;
+                        actor->end = (f32)frames - 1.0f;
                     }
                     actor->unkC0 = 1;
                     actor->wait = D_00161B00[data->kind - 1].speed * 0.0001f - D_00166168[actor->index];
