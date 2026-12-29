@@ -6,6 +6,7 @@
 #include "sys_vars.h"
 #include "card.h"
 #include "title_menu.h"
+#include "programs.h"
 
 typedef struct {
     f32 a, r, g, b;
@@ -55,7 +56,7 @@ void TitlePressStartUpdate(void) {
                 break;
             }
         }
-        gTitleState = 1;
+        gTitleState = TITLE_MENU;
         gTitleCursor = 1;
     }
 }
@@ -99,24 +100,24 @@ void TitleMenuSelectUpdate(void) {
         switch (gTitleCursor) {
         case 0:
             gTitleFading = -1;
-            gTitleState |= 0xF0;
+            gTitleState |= TITLE_LEAVING;
             FadeBegin(1);
             if (gTitleDebugMenu != 0) {
                 gTitleResult = 0;
                 if (titlePad->held & PAD_Y) {
-                    gTitleResult = 0x100000;
+                    gTitleResult = NEXT_PROGRAM(PROGRAM_FIELD, 0x10);
                 }
             } else {
-                gTitleResult = 0x100000;
+                gTitleResult = NEXT_PROGRAM(PROGRAM_FIELD, 0x10);
             }
             break;
         case 1:
-            gTitleState = 5;
+            gTitleState = TITLE_TO_LOAD;
             FadeBegin(1);
             break;
         case 2:
             gTitleCursor = 0;
-            gTitleState = 2;
+            gTitleState = TITLE_DEBUG_MENU;
             break;
         }
         break;
@@ -220,7 +221,7 @@ void TitleDebugMenuUpdate(void) {
             FadeBegin(1);
         }
         if (gTitleCursor == 2) {
-            gTitleResult = (gTitleDebugNumber << 16) + 4;
+            gTitleResult = (gTitleDebugNumber << 16) + PROGRAM_MOVIE;
             *gTitleSaveData = gTitleDebugNumber & 0x7F;
             gTitleFading = -1;
             FadeBegin(1);
@@ -228,7 +229,7 @@ void TitleDebugMenuUpdate(void) {
     }
     if (titlePad->pressed & PAD_B) {
         SoundPlayEffect(3);
-        gTitleState = 1;
+        gTitleState = TITLE_MENU;
         gTitleCursor = 2;
     }
     if (gTitleCursor == 2) {

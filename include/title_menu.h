@@ -37,6 +37,19 @@ struct NJS_TEXLIST {
     s32 nbTexture;
 };
 
+/* gTitleState; TITLE_LEAVING set while a state's picture fades out */
+enum {
+    TITLE_PRESS_START,
+    TITLE_MENU,
+    TITLE_DEBUG_MENU,
+    TITLE_LOAD,
+    TITLE_TO_LOAD = 5,
+    TITLE_FROM_LOAD,
+    TITLE_WARN_NO_CARD,
+    TITLE_WARN_NO_SAVE
+};
+#define TITLE_LEAVING 0xF0
+
 #define titleSetTextureInfo(info, image, format, width, height) \
     (*(void (**)(NJS_TEXINFO *, void *, s32, s32, s32))njSetTextureInfoSlot)(info, image, format, width, height)
 #define titleSetTextureName(name, info, index, attr) \

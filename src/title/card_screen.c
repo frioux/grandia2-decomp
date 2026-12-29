@@ -51,10 +51,10 @@ void CardScreenClose(void) {
     if (gTitleFading != -1) {
         gTitleCursor = 1;
         gCardScreenPhase = CARD_PHASE_IDLE;
-        gTitleState = 6;
+        gTitleState = TITLE_FROM_LOAD;
         FadeBegin(1);
     } else {
-        gTitleState |= 0xF0;
+        gTitleState |= TITLE_LEAVING;
     }
 }
 

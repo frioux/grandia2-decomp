@@ -1,8 +1,12 @@
+/* The title screen's state machine, one step a frame. */
 #include "common.h"
 #include "title_menu.h"
 #include "field_draw.h"
+#include "field_pad.h"
 #include "snd_manager.h"
 #include "slots.h"
+#include "sys_vars.h"
+#include "programs.h"
 
 extern u32 gTitleIdleFrames;
 extern s32 gTitleExitFrames;
@@ -45,6 +49,7 @@ extern s8 TitleIsDebugMode(void);
 
 #define DRAW_SPRITE(s, n, pri) njDrawSprite2D(s, n, pri, 0x21)
 
+/* steps and draws the current state; -1 when the program is done */
 s32 TitleMenuUpdate(void) {
     SndStatus status;
     s32 color;
@@ -68,7 +73,7 @@ s32 TitleMenuUpdate(void) {
     if (TitleIsDebugMode() != 0) {
         pad = pdGetPeripheral(6);
     }
-    if (TitleIsDebugMode() != 0 && (pad->held & 0x202) && (pad->pressed & 8)) {
+    if (TitleIsDebugMode() != 0 && (pad->held & 0x202) && (pad->pressed & PAD_START)) {
         gTitleDebugMenu = ~gTitleDebugMenu & 1;
     }
     if (titlePad->pressed != 0) {
@@ -77,39 +82,39 @@ s32 TitleMenuUpdate(void) {
     FadeDraw(&titleFade);
     FadeGet(&color, &alpha);
     switch (gTitleState) {
-    case 0x0:
+    case TITLE_PRESS_START:
         if (alpha == 0.0f) {
             TitlePressStartUpdate();
         }
-    case 0xF0:
+    case TITLE_LEAVING | TITLE_PRESS_START:
         TitleDrawPrompt();
         break;
-    case 0x1:
+    case TITLE_MENU:
         if (alpha == 0.0f) {
             TitleMenuSelectUpdate();
         }
-    case 0xF1:
+    case TITLE_LEAVING | TITLE_MENU:
         TitleDrawMenuItems();
         break;
-    case 0x2:
+    case TITLE_DEBUG_MENU:
         if (alpha == 0.0f) {
             TitleDebugMenuCursor();
             TitleDebugMenuUpdate();
         }
         TitleDrawDebugMenu();
         break;
-    case 0x3:
+    case TITLE_LOAD:
         if (alpha == 0.0f) {
             CardPageUpdate();
         }
         if ((gTitleState & 0xF) != 3 && gTitleState != 6) {
             break;
         }
-    case 0xF3:
+    case TITLE_LEAVING | TITLE_LOAD:
         TitleDrawLoadScreen();
         MenuBackgroundDraw();
         break;
-    case 0x5:
+    case TITLE_TO_LOAD:
         if (alpha == 1.0f) {
             gTitleFadeFrames++;
         } else {
@@ -119,10 +124,10 @@ s32 TitleMenuUpdate(void) {
         if (gTitleFadeFrames >= 4) {
             CardScreenOpen();
             FadeBegin(0);
-            gTitleState = 3;
+            gTitleState = TITLE_LOAD;
         }
         break;
-    case 0x6:
+    case TITLE_FROM_LOAD:
         if (alpha == 1.0f) {
             gTitleFadeFrames++;
         } else {
@@ -133,25 +138,25 @@ s32 TitleMenuUpdate(void) {
         if (gTitleFadeFrames >= 4) {
             CardFreeGraphics();
             FadeBegin(0);
-            gTitleState = 1;
+            gTitleState = TITLE_MENU;
         }
         break;
-    case 0x7:
-        if (titlePad->pressed & 8) {
-            gTitleState = 0xF7;
+    case TITLE_WARN_NO_CARD:
+        if (titlePad->pressed & PAD_START) {
+            gTitleState = TITLE_LEAVING | TITLE_WARN_NO_CARD;
             gTitleFading = -1;
             FadeBegin(1);
         }
-    case 0xF7:
+    case TITLE_LEAVING | TITLE_WARN_NO_CARD:
         TitleDrawCardWarning(0);
         break;
-    case 0x8:
-        if (titlePad->pressed & 8) {
-            gTitleState = 0xF8;
+    case TITLE_WARN_NO_SAVE:
+        if (titlePad->pressed & PAD_START) {
+            gTitleState = TITLE_LEAVING | TITLE_WARN_NO_SAVE;
             gTitleFading = -1;
             FadeBegin(1);
         }
-    case 0xF8:
+    case TITLE_LEAVING | TITLE_WARN_NO_SAVE:
         TitleDrawCardWarning(1);
         break;
     }
@@ -166,15 +171,15 @@ s32 TitleMenuUpdate(void) {
         gTitleSprite.p.y = 416.0f;
         DRAW_SPRITE(&gTitleSprite, 0xD, -16.0f);
     }
-    if (gTitleState == 0 && gTitleFading != -1) {
+    if (gTitleState == TITLE_PRESS_START && gTitleFading != -1) {
         time = ++gTitleIdleFrames;
-        flags = **(u32 **)0x104018;
+        flags = sysDemoMode;
         if (!(flags & 1)) {
             if (time >= 0x384) {
                 if (gTitleResult != 0) {
-                    gTitleResult = (gTitleResult << 16) + 4;
+                    gTitleResult = (gTitleResult << 16) + PROGRAM_MOVIE;
                 } else {
-                    gTitleResult = 2;
+                    gTitleResult = PROGRAM_COPYLOGO;
                 }
                 gTitleFading = -1;
                 FadeBegin(1);
@@ -182,15 +187,15 @@ s32 TitleMenuUpdate(void) {
         } else if (time >= 0x258) {
             switch ((flags >> 16) & 1) {
             case 0:
-                gTitleResult = 0x20004;
+                gTitleResult = NEXT_PROGRAM(PROGRAM_MOVIE, 2);
                 break;
             case 1:
-                gTitleResult = 0x30004;
+                gTitleResult = NEXT_PROGRAM(PROGRAM_MOVIE, 3);
                 break;
             }
             gTitleFading = -1;
             FadeBegin(1);
-            **(u32 **)0x104018 ^= 0x10000;
+            sysDemoMode ^= 0x10000;
         }
     }
     if (gTitleFading == -1) {
@@ -202,24 +207,24 @@ s32 TitleMenuUpdate(void) {
                     gTitleFading = 0;
                     TitleSetupCardWarning(0);
                     FadeBegin(0);
-                    gTitleState = 7;
+                    gTitleState = TITLE_WARN_NO_CARD;
                     SoundStopAll();
                 } else if (!(gTitleCardFlags & 0xFFFF00)) {
                     gTitleExitFrames = 0;
                     gTitleFading = 0;
                     TitleSetupCardWarning(1);
                     FadeBegin(0);
-                    gTitleState = 8;
+                    gTitleState = TITLE_WARN_NO_SAVE;
                     SoundStopAll();
                 }
             }
             if ((u8)(gTitleState + 9) < 2) {
                 (*(void (**)(u8 *))njReleaseTextureSlot)(titleTextTexList);
             }
-            if (gTitleState == 0xF3) {
+            if (gTitleState == (TITLE_LEAVING | TITLE_LOAD)) {
                 CardFreeGraphics();
             }
-            if (gTitleState != 7 && gTitleState != 8) {
+            if (gTitleState != TITLE_WARN_NO_CARD && gTitleState != TITLE_WARN_NO_SAVE) {
                 SoundStopAll();
                 return -1;
             }

@@ -1,8 +1,18 @@
+/* The full-screen fade to and from black. */
 #include "common.h"
 #include "title_menu.h"
 #include "slots.h"
 
+/* a corner of the quad drawn over the screen */
+typedef struct {
+    f32 x;
+    f32 y;
+    f32 z;
+    u32 color;
+} Vertex;
+
 extern ScreenFade titleFade;
+extern u8 *gTitleWorkBuffer;
 
 void FadeSet(s32 color, f32 alpha) {
     titleFade.color = color;
@@ -16,12 +26,12 @@ void FadeGet(s32 *color, f32 *alpha) {
 
 void FadeBegin(s32 mode) {
     switch (mode) {
-    case 0:
+    case 0: /* in, from black */
         titleFade.active = 1;
         titleFade.step = -0.06f;
         titleFade.target = 0.0f;
         break;
-    case 1:
+    case 1: /* out, to black */
         titleFade.active = 1;
         titleFade.target = 1.0f;
         titleFade.step = 0.06f;
@@ -29,16 +39,7 @@ void FadeBegin(s32 mode) {
     }
 }
 
-typedef struct {
-    f32 x;
-    f32 y;
-    f32 z;
-    u32 color;
-} Vertex;
-
-extern u8 *gTitleWorkBuffer;
-
-
+/* steps the fade and draws it over everything */
 void FadeDraw(ScreenFade *p) {
     f32 f;
     s32 a;
