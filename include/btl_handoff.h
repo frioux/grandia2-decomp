@@ -26,9 +26,9 @@ typedef struct {
     s16 maxHp;              /* +0x1C */
     s16 hp;
     s16 stat20;
-    u16 stat22;
+    s16 stat22;
     s16 stat24;
-    u16 stat26;
+    s16 stat26;
     s16 stat28;
     s16 stat2A;
     s16 stat2C;
@@ -36,11 +36,13 @@ typedef struct {
     s16 stat30;
     s16 stat32;
     u8 unk34[0xC];
-    u16 stat40[6];
+    s16 stat40[6];          /* what is carried and equipped */
     s8 unk4C;               /* up to 6, raised by levels */
-    u8 unk4D[0x1A];
-    s8 state;               /* +0x67 */
-    u8 unk68;
+    s8 skills[6];           /* +0x4D: the special skills equipped */
+    s8 skillLevels[6];
+    u8 unk59[0xE];
+    u8 state;               /* +0x67 */
+    s8 tactics;
     u8 unk69[3];
 } PartyRecord;
 

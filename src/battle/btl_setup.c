@@ -486,7 +486,7 @@ void BtlResultsStore(void) {
             member->stat40[4] = sheet->stat3C[4][0];
             member->stat40[5] = sheet->stat3C[5][0];
             member->state = sheet->status & ~0xE;
-            member->unk68 = sheet->unkC4;
+            member->tactics = sheet->unkC4;
         }
     }
     for (i = 4, unit = &btlUnits[4]; i < 12; i++, unit++) {
