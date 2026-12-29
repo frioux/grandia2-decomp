@@ -377,6 +377,10 @@ the first group before anything else.
 | saved registers of counter and pointer exchanged between similar loops | variables of their own for each loop |
 | chains of load, shift, convert, store done strictly one after the other | one variable takes every step: `c = colors[i]; c = Fade(c, alpha); vertex[i].color = c;` |
 | **Types** | |
+| a load from a table comes before float stores (or a structure copy) that ours keeps it behind; a store or a constant next to it is early or late too | **the table is `const`**: `extern const Glyph D_X[];`. A load from it depends on no store. Try it on every glyph, `Uv` and rate table of a drawing function before looking at orders (`func_0013B598` 360 to 0, `BtlResultDraw` 375 to 0, `BtlUnitInfoDraw` 5535 to 4890) |
+| one of two stores of arguments, side by side, is later | one is a pointer (a unit), not an `s32`: look at what the callers pass (`BtlCaptionShow`, 190 to 0) |
+| a run of pointers copied from record to unit: the loads' order or two registers are off by one place | the fields' pointer types differ: copy them directly, no locals, and give each pair its own type (`BtlEnemiesCreate`: two `void *`, then `Motion *`) |
+| pointers of calls alternate `v0`, `v1` out of step | a call was made to return `s32` to hide another difference: set all of them back to `void` first (`func_0013B598`) |
 | loads of a run of copies in another order, in groups | the scheduler groups them by type. The field and the global it is copied to have the same type, or a load moves away from the others (`BattleLoad`); numbers that are copied between structs are often pointers (`func_0014C290`) |
 | stores of colours among floats in another order | the colour is `NJS_COLOR` (`include/ninja.h`), a union: stores to it stay where they are written. `include/btl_panel.h` has the windows' struct |
 | a zero stored among floats in another place | the field is an `f32` or a pointer, not an `s32` (or the reverse) |
@@ -428,5 +432,8 @@ the first group before anything else.
 | `v0` and `v1` exchanged after calls, all through a function | a callee declared `s32` that is `void` (or the reverse): compare with its declaration in matched files (`func_00148CB8`) |
 | the `lui` of a global kept in a register over a loop with two exits | `for (i = 0; i < 4; i++) { if (list[i].count == 0) { break; } ... }`, not `i < 4 && list[i].count != 0` in the header (`func_00148CB8`, 1295 to 445) |
 | only the stack slots of spilled variables differ | the slots go by the order of declaration: a counter declared in a block round its loop comes after the compiler's own (`func_0014A520`) |
+| the frame is larger than the disc's by one structure, and late structures lie where early ones did | two sibling blocks: what the second half uses is declared in the second (`BtlUnitInfoDraw`: a box, then two tints and a scale) |
+| `li 5`, `slt`, `addu`, `addiu 6`, `movz` for the end of a list's rows | one `?:` with the count written out twice, `end = LEFT <= 5 ? LEFT + i : i + 6;`, after the index and the pointer to the first row; the index starts at the first row itself, without a `first` (`BtlUnitInfoDraw`, 4890 to 0 with the same three statements in its three lists) |
+| `sw zero` where the disc stores `0.0f` from a float register | the stores are chained: `a = b = 0.0f;` |
 | many per-unit tables cleared with the stores in another order | write them in address order, each with its real type (`func_0014A520`) |
 | twenty vertices' stores in another order | chains in ascending order, `v[0].x = v[2].x = v[4].x = ...`; heights stepped in a `switch` first and copied to the others after it (`func_0013CB10`) |
