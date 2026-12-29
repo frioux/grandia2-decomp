@@ -1,155 +1,128 @@
-/* score 9611: a compiling draft from the disc's code, not yet worked on. */
+/* score 2550: same code; registers of the second half (the disc keeps x and the half-pel bit in t9, dy in s5). */
+/* Sony PS2 SDK library code (libmpeg; its decoder follows MSSG mpeg2decode): see THIRD_PARTY.md. */
 #include "common.h"
+#include "sce_mpeg.h"
 
-extern s32 D_003F9488;
-extern s32 D_003F94A8;
-extern s32 _sceMpegMbSlots;
-extern s32 _sceMpegSprPred;
+typedef struct {
+    u8 *dst;
+    s32 x;
+    s32 rows0;
+    s32 rows1;
+    s32 stride;
+    u8 *src0;
+    u8 *src1;
+} PredArg;
+typedef void (*PredFunc)(void *);
+extern u8 *_sceMpegSprPred;
+extern SceMpegMbSlots _sceMpegMbSlots;
+extern PredFunc D_003F9488[];
+extern PredFunc D_003F94A8[];
 
-void _formPrediction(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg_sp0, s32 arg_sp8, s32 arg_sp10) {
-    s32 sp0;
-    s64 sp4;
-    s32 sp8;
-    s32 spC;
-    s32 sp10;
-    s32 *temp_t4_3;
-    s32 temp_a0;
-    s32 temp_a0_2;
-    s32 temp_a0_3;
-    s32 temp_a1;
-    s32 temp_a2;
-    u16 temp_a2_2;
-    s32 temp_a2_3;
-    s32 temp_a3;
-    s32 temp_fp;
-    s32 temp_s1;
-    s16 temp_s3;
-    s32 temp_s7;
-    u16 temp_t0;
-    u8 temp_t1;
-    s16 temp_t1_2;
-    s32 temp_t2;
-    s32 temp_t3;
-    s32 temp_t4;
-    s32 temp_t4_2;
-    s32 temp_t5;
-    s32 temp_t5_3;
-    s32 temp_t6;
-    s32 temp_t8;
-    s32 temp_t9;
-    s32 temp_t9_2;
-    s32 temp_v0;
-    s32 temp_v0_2;
-    s32 temp_v0_3;
-    s32 temp_v0_4;
-    s32 temp_v0_5;
-    s32 temp_v0_6;
-    s32 var_a2;
-    s32 var_v0;
-    s32 var_v1;
-    void *temp_a2_4;
-    void *temp_s0;
-    void *temp_t5_2;
-    temp_s1 = 0;
-    temp_t8 = 0;
-    temp_s3 = 0;
-    temp_s7 = *((s32 *) (((s8 *) ((s32 *) (((u8 *) (&_sceMpegMbSlots)) + temp_t5))) + 0x12C));
-    sp4 = 0;
-    {
-        u32 tmp_ = (*((s32 *) (((s8 *) (&_sceMpegMbSlots)) + 0x280))) * 0x140;
-        temp_t5 = tmp_;
-    }
-    sp0 = arg2;
-    temp_t1 = temp_s1 >> 1;
-    sp8 = _sceMpegSprPred;
-    temp_t4 = temp_s7 * 0x1C;
-    temp_s0 = temp_t5 + (temp_t4 + ((&_sceMpegMbSlots) + 0xB8));
-    temp_t5_2 = temp_t5 + (temp_t4 + ((&_sceMpegMbSlots) + 0x48));
-    if (arg_sp8 != 0) {
-        var_v1 = arg3 + arg1;
-        var_v0 = (arg_sp0 >> 1) * 2;
+/* Queue one prediction for the current macroblock: the blocks of src to fetch
+ * and the arguments and routines that build the luma and chroma from them. */
+#define LY(a) ((a) + sfield + yoff + y)
+#define CY(a) ((a) + sfield + yoff2 + (y >> 1))
+#define XX (x + (dx >> 1))
+#define CX ((x >> 1) + (dx >> 1))
+#define HX xh
+#define HY yh
+#define BB buf
+#define SPLITB(o) c->src0 = buf + ((cbx - bx) * 2 + (cby - by)) * 0x180 + ((yy << 3) + 0x100); c->src1 = buf + ((cbx - bx) * 2 + (cby - by)) * 0x180 + ((yy << 3) + 0x400)
+#define XXX (x + (dx >> 1))
+#define CXX ((x >> 1) + (dx >> 1))
+void _formPrediction(SceMpegPicture *src, s32 sfield, s32 dfield, s32 yoff, s32 h, s32 x, s32 y, s32 dx, s32 dy, s32 fieldFlag, s32 avg) {
+    s32 n = _sceMpegMbSlots.slot[_sceMpegMbSlots.cur].predCount;
+    PredArg *l = (PredArg *)&_sceMpegMbSlots.slot[_sceMpegMbSlots.cur].predArgA[n];
+    PredArg *c = (PredArg *)&_sceMpegMbSlots.slot[_sceMpegMbSlots.cur].predArgB[n];
+    u8 *pred = _sceMpegSprPred;
+    s32 xh, yh, lumaFunc;
+    s32 xx, yy, bx, by, mb;
+    s32 cbx, cby;
+    s32 yoff2, h2;
+    u8 *buf;
+
+    xx = XXX;
+    if (fieldFlag) {
+        yy = LY((dy >> 1) << 1);
     } else {
-        var_v0 = arg_sp0 >> 1;
-        var_v1 = arg3 + arg1;
+        yy = LY(dy >> 1);
     }
-    temp_v0 = var_v0 + temp_s3;
-    temp_t3 = ((s32) (temp_t1 + sp4)) >> 4;
-    temp_t6 = ((s32) (temp_v0 + var_v1)) >> 4;
-    *((s32 *) (((s8 *) temp_t5_2) + 4)) = (s32) ((temp_t1 + sp4) % 16);
-    sp10 = (temp_t3 * (*((s32 *) (((s8 *) arg0) + 0x10)))) + temp_t6;
-    temp_a2 = (temp_v0 + var_v1) % 16;
-    *((s32 *) (((s8 *) temp_t5_2) + 0)) = (s32) (sp8 + ((sp0 + arg3) << 5));
-    temp_t9 = arg_sp0 & 1;
-    if (temp_t9 != 0) {
-        if ((temp_a2 + (temp_t8 << arg_sp8)) < 0x10) {
-            *((s32 *) (((s8 *) temp_t5_2) + 8)) = temp_t8;
-            goto block_12;
+    bx = xx >> 4;
+    by = yy >> 4;
+    mb = bx * src->mbHeight + by;
+    yy -= by << 4;
+    l->x = xx - (bx << 4);
+    l->dst = pred + ((dfield + yoff) << 5);
+    HX = dx & 1;
+    HY = dy & 1;
+
+
+    if (HY) {
+        if (yy + (h << fieldFlag) >= 16) {
+            l->rows0 = (16 >> fieldFlag) - (yy >> fieldFlag) - 1;
+            l->rows1 = h - l->rows0;
+        } else {
+            l->rows0 = h;
+            l->rows1 = 0;
         }
-        temp_v0_2 = ((0x10 >> arg_sp8) - (temp_a2 >> arg_sp8)) - 1;
-        *((s32 *) (((s8 *) temp_t5_2) + 8)) = temp_v0_2;
-        *((s32 *) (((s8 *) temp_t5_2) + 0xC)) = (s32) (temp_t8 - temp_v0_2);
-    } else
-        if ((temp_a2 + (temp_t8 << arg_sp8)) >= 0x11) {
-        temp_v0_3 = (0x10 >> arg_sp8) - (temp_a2 >> arg_sp8);
-        *((s32 *) (((s8 *) temp_t5_2) + 8)) = temp_v0_3;
-        *((s32 *) (((s8 *) temp_t5_2) + 0xC)) = (s32) (temp_t8 - temp_v0_3);
     } else {
-        *((s32 *) (((s8 *) temp_t5_2) + 8)) = temp_t8;
-        block_12:
-        *((s32 *) (((s8 *) temp_t5_2) + 0xC)) = 0;
-    }
-    temp_t1_2 = temp_a2 * 0x10;
-    temp_a0 = temp_s1 + (((u32) temp_s1) >> 0x1F);
-    temp_fp = arg_sp10 * 4;
-    temp_a1 = (*(((*((s32 *) (((s8 *) (&_sceMpegMbSlots)) + 0x280))) * 0x140) + (&_sceMpegMbSlots))) + (temp_s7 * 0x600);
-    spC = (temp_fp | ((temp_s1 & 1) * 2)) | temp_t9;
-    temp_t4_2 = arg_sp0 + (((u32) arg_sp0) >> 0x1F);
-    temp_a0_2 = temp_a0 >> 2;
-    temp_v0_4 = sp4 >> 1;
-    *((s32 *) (((s8 *) temp_t5_2) + 0x10)) = (s32) (0x10 << arg_sp8);
-    *((s32 *) (((s8 *) temp_t5_2) + 0x14)) = (s32) (temp_a1 + temp_t1_2);
-    temp_a3 = arg3 >> 1;
-    *((s32 *) (((s8 *) temp_t5_2) + 0x18)) = (s32) (temp_a1 + (temp_t1_2 + 0x300));
-    temp_t0 = temp_t8 >> 1;
-    if (arg_sp8 != 0) {
-        var_a2 = (((temp_t4_2 >> 2) * 2) + (temp_s3 >> 1)) + (temp_a3 + arg1);
-    } else {
-        var_a2 = ((temp_t4_2 >> 2) + (temp_s3 >> 1)) + (temp_a3 + arg1);
-    }
-    temp_a2_2 = var_a2 % 8;
-    temp_t9_2 = (temp_t4_2 >> 1) & 1;
-    *((s32 *) (((s8 *) temp_s0) + 4)) = (s32) ((temp_a0_2 + temp_v0_4) % 8);
-    *((s32 *) (((s8 *) temp_s0) + 0)) = (s32) (sp8 + (((sp0 + temp_a3) * 0x10) + 0x200));
-    if (temp_t9_2 != 0) {
-        if ((temp_a2_2 + (temp_t0 << arg_sp8)) < 8) {
-            *((s32 *) (((s8 *) temp_s0) + 8)) = temp_t0;
-            goto block_25;
+        if (yy + (h << fieldFlag) > 16) {
+            l->rows0 = (16 >> fieldFlag) - (yy >> fieldFlag);
+            l->rows1 = h - l->rows0;
+        } else {
+            l->rows0 = h;
+            l->rows1 = 0;
         }
-        temp_v0_5 = ((8 >> arg_sp8) - (temp_a2_2 >> arg_sp8)) - 1;
-        *((s32 *) (((s8 *) temp_s0) + 8)) = temp_v0_5;
-        *((s32 *) (((s8 *) temp_s0) + 0xC)) = (s32) (temp_t0 - temp_v0_5);
-    } else
-        if ((temp_a2_2 + (temp_t0 << arg_sp8)) >= 9) {
-        temp_v0_6 = (8 >> arg_sp8) - (temp_a2_2 >> arg_sp8);
-        *((s32 *) (((s8 *) temp_s0) + 8)) = temp_v0_6;
-        *((s32 *) (((s8 *) temp_s0) + 0xC)) = (s32) (temp_t0 - temp_v0_6);
-    } else {
-        *((s32 *) (((s8 *) temp_s0) + 8)) = temp_t0;
-        block_25:
-        *((s32 *) (((s8 *) temp_s0) + 0xC)) = 0;
     }
-    *((s32 *) (((s8 *) temp_s0) + 0x10)) = (s32) (8 << arg_sp8);
-    temp_t2 = (*((s32 *) (((s8 *) (&_sceMpegMbSlots)) + 0x280))) * 0x140;
-    temp_t5_3 = *((s32 *) (((s8 *) arg0) + 0));
-    temp_a0_3 = (((((((s32) (temp_a0_2 + temp_v0_4)) >> 3) - temp_t3) * 2) + ((var_a2 >> 3) - temp_t6)) * 0x180) + temp_a1;
-    temp_t4_3 = temp_t2 + ((&_sceMpegMbSlots) + 0x12C);
-    temp_a2_4 = (&_sceMpegMbSlots) + ((temp_s7 * 4) + temp_t2);
-    *((s32 *) (((s8 *) temp_s0) + 0x14)) = (s32) (temp_a0_3 + (temp_a2_3 + 0x100));
-    *((s32 *) (((s8 *) temp_a2_4) + 8)) = (s32) (temp_t5_3 + (sp10 * 0x180));
-    temp_a2_3 = temp_a2_2 * 8;
-    *((s32 *) (((s8 *) temp_s0) + 0x18)) = (s32) (temp_a0_3 + (temp_a2_3 + 0x400));
-    *((s32 *) (((s8 *) temp_a2_4) + 0x28)) = (s32) (*((s32 *) ((spC * 4) + ((u8 *) (&D_003F9488)))));
-    *temp_t4_3 += 1;
-    *((s32 *) (((s8 *) temp_a2_4) + 0x18)) = (s32) (((sp10 + (*((s32 *) (((s8 *) arg0) + 0x10)))) * 0x180) + temp_t5_3);
-    *((s32 *) (((s8 *) temp_a2_4) + 0x38)) = (s32) (*((((temp_fp | (((temp_a0 >> 1) & 1) * 2)) | temp_t9_2) * 4) + (&D_003F94A8)));
+
+
+    buf = _sceMpegMbSlots.slot[_sceMpegMbSlots.cur].predBuf + n * 0x600; lumaFunc = (avg << 2) | (HX << 1) | HY;
+    l->src1 = buf + ((yy << 4) + 0x300);
+    l->src0 = buf + (yy << 4);
+    l->stride = 16 << fieldFlag;
+    dx /= 2;
+    yoff2 = yoff >> 1;
+    xx = CXX;
+    dy /= 2;
+    h2 = h >> 1;
+    if (fieldFlag) {
+        yy = CY((dy >> 1) << 1);
+    } else {
+        yy = CY(dy >> 1);
+    }
+    cbx = xx >> 3;
+    cby = yy >> 3;
+    yy -= cby << 3;
+    c->x = xx - (cbx << 3);
+    c->dst = pred + (((dfield + yoff2) << 4) + 0x200);
+    HX = dx & 1;
+    HY = dy & 1;
+
+
+    if (HY) {
+        if (yy + (h2 << fieldFlag) >= 8) {
+            c->rows0 = (8 >> fieldFlag) - (yy >> fieldFlag) - 1;
+            c->rows1 = h2 - c->rows0;
+        } else {
+            c->rows0 = h2;
+            c->rows1 = 0;
+        }
+    } else {
+        if (yy + (h2 << fieldFlag) > 8) {
+            c->rows0 = (8 >> fieldFlag) - (yy >> fieldFlag);
+            c->rows1 = h2 - c->rows0;
+        } else {
+            c->rows0 = h2;
+            c->rows1 = 0;
+        }
+    }
+
+
+    c->stride = 8 << fieldFlag;
+    SPLITB(0);
+    _sceMpegMbSlots.slot[_sceMpegMbSlots.cur].predSrcA[n] = (u8 *)src->addr + mb * 0x180;
+    _sceMpegMbSlots.slot[_sceMpegMbSlots.cur].predFuncA[n] = D_003F9488[lumaFunc];
+    _sceMpegMbSlots.slot[_sceMpegMbSlots.cur].predSrcB[n] = (u8 *)src->addr + (mb + src->mbHeight) * 0x180;
+    _sceMpegMbSlots.slot[_sceMpegMbSlots.cur].predFuncB[n] = D_003F94A8[(avg << 2) | (HX << 1) | HY];
+    _sceMpegMbSlots.slot[_sceMpegMbSlots.cur].predCount++;
 }
