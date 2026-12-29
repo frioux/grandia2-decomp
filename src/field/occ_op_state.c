@@ -2,21 +2,6 @@
 #include "common.h"
 #include "field_occ.h"
 
-/* the fog of one time of day, in the map's camera settings */
-typedef struct {
-    u8 unk0[0x58];
-    f32 color[3];
-    f32 z0;
-    f32 z1;
-    f32 z2;
-    f32 z3;
-} TimeFog;
-
-typedef struct {
-    u8 unk0[0x4C];
-    TimeFog *fogs;
-} FldCamConfig;
-
 typedef struct {
     u8 pad0;
     u8 flags;
@@ -192,8 +177,8 @@ s32 OccBgForward(OccEntry *o) {
         FldBgLoadTextures(o->params.bg.id);
         bg = FldBgFindById(o->params.bg.id);
         if (bg != 0) {
-            bg->x = args->x;
-            bg->y = args->y;
+            bg->pos[0] = args->x;
+            bg->pos[1] = args->y;
             bg->scale[0] = args->scaleX;
             bg->scale[1] = args->scaleY;
             bg->angle = args->angle;

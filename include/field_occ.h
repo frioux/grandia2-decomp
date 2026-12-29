@@ -19,17 +19,24 @@ typedef struct OccCond {
     OccCondTerm terms[2];
 } OccCond;
 
+/* OccMapJump.fade */
+#define OCC_FADE_NONE 0
+#define OCC_FADE_BLACK 1
+#define OCC_FADE_WHITE 2
+#define OCC_FADE_BATTLE 3           /* the battle's transition */
+
 typedef struct OccMapJump {
     s16 map;
     s16 entrance;
-    s16 fade;
+    s16 fade;           /* OCC_FADE_*, with OCC_OPTION_1; else black */
     s16 fadeTime;
-    s16 walkDir;
-    u16 unkA;
+    s16 walkDir;        /* 0 stays, 1 to 8 by eighths, 9 to (x, z) */
+    u8 unkA;            /* goes to the save data with the jump */
+    u8 padB;
     f32 x;
     f32 z;
-    s8 unk14;
-    s8 unk15;
+    s8 guestAttached;   /* its animation is played out too */
+    s8 guestPerched;    /* likewise */
     s16 wait;
     s16 frame;
 } OccMapJump;
@@ -348,6 +355,30 @@ typedef struct OccPartTexAttach {
 #define OCC_ATTACH_ON 0
 #define OCC_ATTACH_OFF 1
 
+typedef struct OccScript {
+    u16 msg;
+    u8 pad2[2];
+    f32 pos[3];         /* the leader turns to it, with OCC_OPTION_1 */
+} OccScript;
+
+/* the fog of one time of day, in the map's camera settings */
+typedef struct TimeFog {
+    u8 unk0[0x58];
+    f32 color[3];
+    f32 z0;
+    f32 z1;
+    f32 z2;
+    f32 z3;
+} TimeFog;
+
+/* the map's camera settings */
+typedef struct FldCamConfig {
+    u8 unk0[0xC];
+    f32 yaw;
+    u8 unk10[0x3C];
+    TimeFog *fogs;
+} FldCamConfig;
+
 typedef struct OccStateSet {
     s16 action;         /* OCC_SET_* */
     s16 on;
@@ -383,8 +414,7 @@ typedef struct FldBg {
     u8 unk6[2];
     f32 scale[2];
     f32 angle;
-    f32 x;
-    f32 y;
+    f32 pos[2];
 } FldBg;
 
 typedef struct OccBg {
@@ -563,8 +593,17 @@ typedef struct OccQuake {
     s32 time;
 } OccQuake;
 
+/* OccMove.target */
+#define OCC_MOVE_OBJ_OBJECT 0       /* and, with OCC_OPTION_1, its parts */
+#define OCC_MOVE_OBJ_AREA 1
+#define OCC_MOVE_OBJ_LIGHT 3
+#define OCC_MOVE_OBJ_BG 4
+#define OCC_MOVE_OBJ_TREASURE 5
+#define OCC_MOVE_OBJ_FLARE 6        /* the lens flare's source */
+#define OCC_MOVE_OBJ_FLARE_AT 7     /* and its offset on the screen */
+
 typedef struct OccMove {
-    s16 target;             /* 0 models, 1 event areas, 3 lights, ... */
+    s16 target;             /* OCC_MOVE_OBJ_* */
     s16 ease;
     s16 id;
     s16 part;
@@ -615,6 +654,7 @@ typedef struct OccRain {
 typedef union OccParams {
     u8 raw[0x58];
     OccMapJump mapJump;
+    OccScript script;
     OccFrameAnim frameAnim;
     OccMove move;
     OccTween tween;
