@@ -1,33 +1,31 @@
-/* Score 40: v0, v1 and a0 are dealt out differently where the item is looked up. */
 #include "common.h"
 
 typedef struct {
     u8 pad0[0x40];
     s16 wear[6];
     u8 pad4C[0x20];
-} Member1CA070;
+} Member;
 
 typedef struct {
     u8 pad0[0x44];
     s32 book;
     u8 pad48[8];
-} Item1CA070;
+} Item;
 
 typedef struct {
     u8 pad0[0x1A];
     u8 kind;
-} Book1CA070;
+} Book;
 
-extern Member1CA070 *gMembers;
-extern Item1CA070 *gItemTable;
+extern Member *gMembers;
+extern Item *gItemTable;
 extern f32 D_00246C80;
 
 /* the rate the worn things leave of a cost */
 f32 WornItemCostRate(s32 index, s32 magic) {
-    Member1CA070 *member = gMembers;
-    Item1CA070 *items;
-    Item1CA070 *item = gItemTable;
-    Book1CA070 *book;
+    Member *member = gMembers;
+    Item *item = gItemTable;
+    Book *book;
     s32 worn;
     s32 i;
 
@@ -55,14 +53,9 @@ f32 WornItemCostRate(s32 index, s32 magic) {
                 break;
         }
         if (worn != -1) {
-            {
-                do {
-                    item = gItemTable;
-                    items = item;
-                    item += worn;
-                    book = (Book1CA070 *) ((u8 *) items + item->book);
-                } while (0);
-            }
+            item = gItemTable;
+            item += worn;
+            book = (Book *) ((u8 *) gItemTable + item->book);
             if (magic == 0) {
                 switch (book->kind) {
                     case 0x6A:

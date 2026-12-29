@@ -1,48 +1,20 @@
 /* Score 1370: the collision loops; register use differs. */
 #include "common.h"
+#include "field_evtarea.h"
 #include "slots.h"
 
-typedef struct  {
-    u8 pad0[8];
-    f32 x;
-    f32 y;
-    f32 z;
-} Parent1D1B78;
-typedef struct  {
-    u8 pad0[7];
-    s8 flags;
-    u8 pad8[4];
-    Parent1D1B78 *parent;
-    u8 pad10[4];
-    f32 x;
-    f32 y;
-    f32 z;
-    u8 pad20[0xC];
-    f32 offset[3];
-    u8 rot[0xC];
-    u8 angle[0xC];
-    u8 pad50[4];
-    f32 size[3];
-} Box1D1B78;
-typedef struct  {
-    u8 pad0[5];
-    s8 kind;
-} Thing1D1B78;
-typedef f32 Vec1D1B78[4];
-extern Vec1D1B78 *gFieldWorkBuffer;
-extern Vec1D1B78 D_00238B90[8];
+typedef f32 Vec4[4];
+extern Vec4 *gFieldWorkBuffer;
+extern Vec4 D_00238B90[8];
 extern void MtxTranslate(f32 x, f32 y, f32 z);
-extern void MtxRotateVec(u8 *rot);
-extern void MtxScaleV(u8 *angle);
+extern void MtxRotateVec(s32 *rot);
+extern void MtxScaleV(f32 *scale);
 extern void MtxTransformFull(f32 *v, f32 *out);
-extern Thing1D1B78 *D_00246D84;
-extern s32 EvtAreaGetCount(void);
-extern Thing1D1B78 *EvtAreaGet(s32 index);
-extern s32 EvtAreaHitTest(f32 *point, Thing1D1B78 *thing, f32 radius);
+extern EvtArea *D_00246D84;
 
-s32 func_001D1DF0(f32 *at, Box1D1B78 *box) {
+s32 func_001D1DF0(f32 *at, EvtArea *area) {
     f32 v[4];
-    Vec1D1B78 *points = gFieldWorkBuffer;
+    Vec4 *points = gFieldWorkBuffer;
     s32 flag;
     f32 *out = points[0];
     s32 turned;
@@ -58,31 +30,31 @@ s32 func_001D1DF0(f32 *at, Box1D1B78 *box) {
     s32 n;
     s32 hit;
 
-    flag = box->flags;
+    flag = (s8) area->flags;
     (*(void (**)(void))njPushMatrixExSlot)();
     njUnitMatrix(0);
     turned = 0;
     if (flag & 4) {
         turned = 1;
     }
-    x = box->x;
-    y = box->y;
-    z = box->z;
-    if (box->parent != 0) {
-        x += box->parent->x;
-        y += box->parent->y;
-        z += box->parent->z;
+    x = area->pos[0];
+    y = area->pos[1];
+    z = area->pos[2];
+    if (area->link != 0) {
+        x += area->link->pos[0];
+        y += area->link->pos[1];
+        z += area->link->pos[2];
     }
     p = at;
     x += *p++;
     MtxTranslate(x, y + p[0], z + p[1]);
     if (turned) {
-        MtxRotateVec(box->rot);
+        MtxRotateVec(area->rot);
     }
-    MtxScaleV(box->angle);
-    sx = box->size[0] * 0.5f - 20.0f;
-    sy = box->size[1] * 0.5f - 20.0f;
-    sz = box->size[2] * 0.5f - 20.0f;
+    MtxScaleV(area->scale);
+    sx = area->shapeData.box[0] * 0.5f - 20.0f;
+    sy = area->shapeData.box[1] * 0.5f - 20.0f;
+    sz = area->shapeData.box[2] * 0.5f - 20.0f;
     for (i = 0; i < 8; i++) {
         v[3] = 1.0f;
         p = D_00238B90[i];
@@ -93,11 +65,11 @@ s32 func_001D1DF0(f32 *at, Box1D1B78 *box) {
         v[1] *= sy;
         v[2] *= sz;
         if (turned) {
-            v[0] += box->offset[0];
+            v[0] += area->ofs[0];
             do {
-                v[1] += box->offset[1];
+                v[1] += area->ofs[1];
             } while (0);
-            v[2] += box->offset[2];
+            v[2] += area->ofs[2];
         }
         MtxTransformFull(v, out);
         out += 4;
@@ -107,8 +79,8 @@ s32 func_001D1DF0(f32 *at, Box1D1B78 *box) {
     out = points[0];
     for (i = 0; i < 8; i++) {
         for (j = 0; j < n; j++) {
-            Thing1D1B78 *t = EvtAreaGet(j);
-                if (t->kind == 2 && t != D_00246D84) {
+            EvtArea *t = EvtAreaGet(j);
+                if (t->target == 2 && t != D_00246D84) {
                     if (EvtAreaHitTest(out, t, 18.0f) != 0) {
                         hit = 1;
                         break;
