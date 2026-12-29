@@ -106,8 +106,8 @@ extern void func_001BA9B8(Place *place, s32 id, s32 level);
 extern void func_001BAE50(Place *place, s32 egg, s32 index, s32 member);
 extern void func_001BBBC8(s32 n, f32 x, f32 y);
 extern void MenuDrawTextCell(NJS_TEXANIM *tanim, s32 n, f32 x, f32 y);
-extern void MenuDrawCell(NJS_TEXANIM *tanim, s32 n, f32 x, f32 y);
-extern void MenuDrawHighlightBar(s32 width, s32 height, f32 x, f32 y);
+extern void MenuDrawCell(f32 x, f32 y, NJS_TEXANIM *tanim, s32 n);
+extern void MenuDrawHighlightBar(f32 x, f32 y, s32 width, s32 height);
 extern void MenuDrawRainbowCursor(s32 width, s32 height, f32 x, f32 y);
 extern void MenuDrawNumber(s32 value, NJS_SPRITE *sprite, f32 pri, s32 arg2, u8 digits);
 extern s32 func_001C9B80(s32 item);
@@ -155,8 +155,8 @@ void MenuUpgradeDrawPage(void) {
     page = spell / 6;
     id = gMenuMembers[caster];
     if (!(gMenuPage & 0xF0)) {
-        MenuDrawCell(gMenuArrowAnim, 0, (((columns.column[(gMenuPage & 0xF00) >> 8] * 48) + 328.0f) - 24.0f) - __builtin_fabsf((gMenuFrame % 24) - 12.0f), 48.0f);
-        MenuDrawCell(gMenuArrowAnim, 1, (((columns.column[(gMenuPage & 0xF00) >> 8] * 48) + 328.0f) + 24.0f) + __builtin_fabsf((gMenuFrame % 24) - 12.0f), 48.0f);
+        MenuDrawCell((((columns.column[(gMenuPage & 0xF00) >> 8] * 48) + 328.0f) - 24.0f) - __builtin_fabsf((gMenuFrame % 24) - 12.0f), 48.0f, gMenuArrowAnim, 0);
+        MenuDrawCell((((columns.column[(gMenuPage & 0xF00) >> 8] * 48) + 328.0f) + 24.0f) + __builtin_fabsf((gMenuFrame % 24) - 12.0f), 48.0f, gMenuArrowAnim, 1);
     }
     switch (gMenuPage) {
         case 0x4000:
@@ -208,10 +208,10 @@ void MenuUpgradeDrawPage(void) {
             place.p.y += 40.0f;
             place.p.name++;
         }
-            MenuDrawHighlightBar(screen->skills.window.width, 0x28, screen->skills.window.x, (screen->skills.window.y + 48.0f) + (row * 40.0f));
+            MenuDrawHighlightBar(screen->skills.window.x, (screen->skills.window.y + 48.0f) + (row * 40.0f), screen->skills.window.width, 0x28);
             if (gMenuMemberCount > 1) {
-            MenuDrawCell(gMenuArrowAnim, 0, (screen->members.window.x - 24.0f) - __builtin_fabsf((gMenuFrame % 24) - 12.0f), screen->members.window.y - 56.0f);
-            MenuDrawCell(gMenuArrowAnim, 1, (screen->members.window.x + 96.0f) + __builtin_fabsf((gMenuFrame % 24) - 12.0f), screen->members.window.y - 56.0f);
+            MenuDrawCell((screen->members.window.x - 24.0f) - __builtin_fabsf((gMenuFrame % 24) - 12.0f), screen->members.window.y - 56.0f, gMenuArrowAnim, 0);
+            MenuDrawCell((screen->members.window.x + 96.0f) + __builtin_fabsf((gMenuFrame % 24) - 12.0f), screen->members.window.y - 56.0f, gMenuArrowAnim, 1);
         }
             MenuDrawDescriptionText();
             if (gMenuRedrawFlags & 0x40) {
@@ -238,7 +238,7 @@ void MenuUpgradeDrawPage(void) {
                     }
                 }
             }
-            MenuDrawHighlightBar(0xE0, 0x18, (windows.window[0].x + 24.0f) + ((entry & 1) * 240.0f), ((windows.window[0].y + 48.0f) + ((entry / 2) * 24.0f)) - 4.0f);
+            MenuDrawHighlightBar((windows.window[0].x + 24.0f) + ((entry & 1) * 240.0f), ((windows.window[0].y + 48.0f) + ((entry / 2) * 24.0f)) - 4.0f, 0xE0, 0x18);
         }
             break;
         case 0x4110:
@@ -262,10 +262,10 @@ void MenuUpgradeDrawPage(void) {
             place.p.y += 40.0f;
             place.p.name++;
         }
-            MenuDrawHighlightBar(screen->skills.window.width, 0x28, screen->skills.window.x, ((screen->skills.window.y + 48.0f) + ((slot % 6) * 40.0f)) - 4.0f);
+            MenuDrawHighlightBar(screen->skills.window.x, ((screen->skills.window.y + 48.0f) + ((slot % 6) * 40.0f)) - 4.0f, screen->skills.window.width, 0x28);
             if (gOwnedSetSkillCount > 1) {
-            MenuDrawCell(gMenuArrowAnim, 0, (screen->list.window.x - 24.0f) - __builtin_fabsf((gMenuFrame % 24) - 12.0f), screen->list.window.y);
-            MenuDrawCell(gMenuArrowAnim, 1, ((screen->list.window.x + 264.0f) - 12.0f) + __builtin_fabsf((gMenuFrame % 24) - 12.0f), screen->list.window.y);
+            MenuDrawCell((screen->list.window.x - 24.0f) - __builtin_fabsf((gMenuFrame % 24) - 12.0f), screen->list.window.y, gMenuArrowAnim, 0);
+            MenuDrawCell(((screen->list.window.x + 264.0f) - 12.0f) + __builtin_fabsf((gMenuFrame % 24) - 12.0f), screen->list.window.y, gMenuArrowAnim, 1);
         }
             func_001BBBC8(0x10, 40.0f, 408.0f);
             MenuDrawDescriptionText();
@@ -287,7 +287,7 @@ void MenuUpgradeDrawPage(void) {
                     MenuDrawItemIconName(D_002468C0[(i * 2) + j], ((i * 2) + 4) + j, (windows.window[0].x + 24.0f) + (j * 240), ((windows.window[0].y + 48.0f) + (i * 24)) - 4.0f);
                 }
             }
-            MenuDrawHighlightBar(0xE0, 0x18, (windows.window[0].x + 24.0f) + ((egg & 1) * 240.0f), ((windows.window[0].y + 48.0f) + ((egg / 2) * 24.0f)) - 4.0f);
+            MenuDrawHighlightBar((windows.window[0].x + 24.0f) + ((egg & 1) * 240.0f), ((windows.window[0].y + 48.0f) + ((egg / 2) * 24.0f)) - 4.0f, 0xE0, 0x18);
         }
             break;
         case 0x4210: {
@@ -316,7 +316,7 @@ void MenuUpgradeDrawPage(void) {
             D_00237D18[11].texid++;
         }
             D_00237D18[11].texid = 0xF;
-            MenuDrawHighlightBar(0x48, 0x18, (screen->skills.window.x + 12.0f) + ((spell / 6) * 96), screen->skills.window.y + 1.0f);
+            MenuDrawHighlightBar((screen->skills.window.x + 12.0f) + ((spell / 6) * 96), screen->skills.window.y + 1.0f, 0x48, 0x18);
             MenuDrawItemIconName(D_002468C0[egg], 2, screen->list.window.x + 24.0f, screen->list.window.y);
             do {
         }
@@ -334,20 +334,20 @@ void MenuUpgradeDrawPage(void) {
                 }
                 while (0);
                 if (element >= 7) {
-                    MenuDrawCell(D_00241D60, 0, screen->list.window.x + 216.0f, screen->list.window.y + 24.0f);
+                    MenuDrawCell(screen->list.window.x + 216.0f, screen->list.window.y + 24.0f, D_00241D60, 0);
                 } else
                     if (element == 6) {
-                    MenuDrawCell(D_00241D60, 3, screen->list.window.x + 216.0f, screen->list.window.y + 24.0f);
+                    MenuDrawCell(screen->list.window.x + 216.0f, screen->list.window.y + 24.0f, D_00241D60, 3);
                 } else {
-                    MenuDrawCell(D_00241D60, element, screen->list.window.x + 216.0f, screen->list.window.y + 24.0f);
+                    MenuDrawCell(screen->list.window.x + 216.0f, screen->list.window.y + 24.0f, D_00241D60, element);
                 }
             }
         }
             MenuDrawTextCell(D_00237D18, 7, screen->list.window.x + 12.0f, (screen->list.window.y + 72.0f) - 2.0f);
             MenuDrawTextCell(D_00237D18, 8, screen->list.window.x + 12.0f, (screen->list.window.y + 96.0f) - 2.0f);
             if (D_00246900 > 1) {
-            MenuDrawCell(gMenuArrowAnim, 0, (screen->list.window.x - 24.0f) - __builtin_fabsf((gMenuFrame % 24) - 12.0f), screen->list.window.y);
-            MenuDrawCell(gMenuArrowAnim, 1, ((screen->list.window.x + 264.0f) - 12.0f) + __builtin_fabsf((gMenuFrame % 24) - 12.0f), screen->list.window.y);
+            MenuDrawCell((screen->list.window.x - 24.0f) - __builtin_fabsf((gMenuFrame % 24) - 12.0f), screen->list.window.y, gMenuArrowAnim, 0);
+            MenuDrawCell(((screen->list.window.x + 264.0f) - 12.0f) + __builtin_fabsf((gMenuFrame % 24) - 12.0f), screen->list.window.y, gMenuArrowAnim, 1);
         }
             place.p.x = screen->skills.window.x;
             place.p.y = (screen->skills.window.y + 48.0f) - 4.0f;
@@ -359,7 +359,7 @@ void MenuUpgradeDrawPage(void) {
                 place.p.name++;
             }
         }
-            MenuDrawHighlightBar(screen->skills.window.width, 0x28, screen->skills.window.x, ((screen->skills.window.y + 48.0f) + ((spell % 6) * 40.0f)) - 4.0f);
+            MenuDrawHighlightBar(screen->skills.window.x, ((screen->skills.window.y + 48.0f) + ((spell % 6) * 40.0f)) - 4.0f, screen->skills.window.width, 0x28);
             sprite.tanim = gMenuArrowAnim;
             if (spell >= 6) {
             sprite.p.x = (screen->skills.window.x - 24.0f) - __builtin_fabsf((gMenuFrame % 24) - 12.0f);

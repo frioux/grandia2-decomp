@@ -1,4 +1,3 @@
-/* Score 545: right length; the saved registers are allotted differently. */
 #include "common.h"
 #include "field_draw.h"
 
@@ -19,7 +18,7 @@ extern s32 D_00246868[4];
 extern void MenuDrawTextCell(NJS_TEXANIM *tanim, s32 n, f32 x, f32 y);
 extern void MenuDrawCell(NJS_TEXANIM *tanim, s32 n, f32 x, f32 y);
 extern void MenuDrawScreenIcon(s32 n, f32 x, f32 y);
-extern void MenuDrawHighlightBar(s32 width, s32 height, f32 x, f32 y);
+extern void MenuDrawHighlightBar(f32 x, f32 y, s32 width, s32 height);
 
 void MenuOptionsDrawPage(void) {
     MenuWindow window = D_00240A98;
@@ -41,10 +40,7 @@ void MenuOptionsDrawPage(void) {
         anims.anim[2].texid++;
         MenuDrawTextCell(anims.anim, 2, window.x + 280.0f, (window.y + 28.0f) + (i * 72.0f));
         anims.anim[2].texid++;
-        MenuDrawHighlightBar(lengths.length[i][D_00246868[i]] * 12, 24, (window.x + 280.0f) + (D_00246868[i] * (12 * (lengths.length[i][0] + 1))), (window.y + 28.0f) + (i * 72));
+        MenuDrawHighlightBar((window.x + 280.0f) + (D_00246868[i] * (12 * (lengths.length[i][0] + 1))), (window.y + 28.0f) + (i * 72), lengths.length[i][D_00246868[i]] * 12, 24);
     }
-    do {
-        MenuDrawHighlightBar(192, 48, window.x + 8.0f, (row * 72) + (window.y + 16.0f));
-    }
-    while (0);
+    MenuDrawHighlightBar(window.x + 8.0f, window.y + 16.0f + row * 72, 192, 48);
 }

@@ -51,7 +51,7 @@ extern void ObjSetMotionPartyModel(Model *model, s32 motion, f32 time);
 extern void ObjSetMotionNumberPartyModel(Model *model, s32 motion);
 extern void ObjMotionHoldEndPartyModel(Model *model);
 extern s32 PartyGetCount(void);
-extern void func_001CDD18(Model *model, s32 from, s32 to, Vec *out, f32 fromArg, f32 toArg);
+extern void func_001CDD18(Model *model, s32 from, f32 fromArg, f32 toArg, s32 to, Vec *out);
 extern void *ChrTrailGet(void *trail, s32 back);
 extern void func_001F78D0(Member *m, void *to, s32 flags, f32 time);
 extern void func_001F7988(Member *m, void *to, s32 flags, f32 time);
@@ -158,7 +158,7 @@ void PartyMemberUpdateModel(Member *m, s32 order) {
             if (D_00238A9C == 0) {
                 ObjSetMotionNumberPartyModel(model, 8);
                 model->time = 0;
-                func_001CDD18(model, 1, 8, &at, model->time, model->time);
+                func_001CDD18(model, 1, model->time, model->time, 8, &at);
                 model->pos.x -= at.x;
                 model->pos.y -= at.y;
                 model->pos.z -= at.z;
@@ -219,7 +219,7 @@ void PartyMemberUpdateModel(Member *m, s32 order) {
                 m->speed = -d;
             }
         } else {
-            func_001CDD18(model, 1, 7, &at, 0.0f, ChrModelMotionLastFrame(model, 7));
+            func_001CDD18(model, 1, 0.0f, ChrModelMotionLastFrame(model, 7), 7, &at);
             {
                 d = low - at.y;
                 if (d <= y) {
@@ -272,7 +272,7 @@ void PartyMemberUpdateModel(Member *m, s32 order) {
                 m->heading += 0x8000;
                 heading = m->heading;
             } else {
-                func_001CDD18(model, 1, 7, &at, 0.0f, model->time);
+                func_001CDD18(model, 1, 0.0f, model->time, 7, &at);
                 model->pos.x += at.x;
                 model->pos.y += at.y;
                 model->pos.z += at.z;
