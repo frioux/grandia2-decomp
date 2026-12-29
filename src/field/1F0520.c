@@ -36,7 +36,7 @@ extern void PartTexDetach(void *, s32, Prop *);
 
 /* script: hangs a prop on a bone of a prop, a map actor or a party member,
    or takes it off */
-void func_001F0520(Command *command) {
+void OccPartTexAttachForward(Command *command) {
     Attach *args = &command->args;
     void *model;
     Prop *prop;

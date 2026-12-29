@@ -2,7 +2,7 @@
 #include "sound_slots.h"
 
 extern SoundWork titleSndManager;
-s32 func_001836D0(void) {
+s32 SoundAllocSlot(void) {
     s32 i;
 
     for (i = 0; i < titleSndManager.slotCount; i++) {

@@ -76,7 +76,7 @@ void func_010534C0(s32 a0) {
             v80.w = 0xff8264ff;
             v80.sb[3] = ((s32)(M(f32, v8, 0x24) * 255.0f));
             njSetQuadTexture(*(s32 *)v50, v80.w);
-            func_001191E8(((u8 *)v60), D_010599F0, M(f32, v50, 0x8), M(f32, v50, 0xc), M(f32, v50, 0x10), 0.0f);
+            BtlSpriteDraw3d(((u8 *)v60), D_010599F0, M(f32, v50, 0x8), M(f32, v50, 0xc), M(f32, v50, 0x10), 0.0f);
         }
         njQuadTextureEnd();
         njColorBlendingMode(0, 8);

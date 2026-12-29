@@ -14,10 +14,10 @@ typedef struct {
     Argb8 colors[4];
 } Gradient;
 
-extern void func_001815E0(NJS_POINT2COL *poly, s32 n, f32 pri, u32 attr);
+extern void DrawTriangle2DScaled(NJS_POINT2COL *poly, s32 n, f32 pri, u32 attr);
 
 /* a rectangle with a colour in each corner */
-void func_00182E68(const Gradient box) {
+void DrawGradientBox(const Gradient box) {
     NJS_POINT2COL poly;
     NJS_POINT2 points[4];
     Argb8 colors[4];
@@ -39,5 +39,5 @@ void func_00182E68(const Gradient box) {
     poly.p[0].y = poly.p[1].y = box.y;
     poly.p[1].x = poly.p[3].x = poly.p[0].x + box.width;
     poly.p[2].y = poly.p[3].y = poly.p[0].y + box.height;
-    func_001815E0(&poly, 2, -15.9f, 0x62);
+    DrawTriangle2DScaled(&poly, 2, -15.9f, 0x62);
 }

@@ -2,10 +2,10 @@
 #include "field_draw.h"
 
 extern void MenuDrawWindow(MenuWindow *window, s32 style);
-extern const MenuWindow D_00240A98;
+extern const MenuWindow gMenuOptionsWindowPlace;
 
 void MenuOptionsDrawWindows(void) {
-    MenuWindow window = D_00240A98;
+    MenuWindow window = gMenuOptionsWindowPlace;
 
     MenuDrawWindow(&window, 0);
 }

@@ -34,16 +34,16 @@ typedef struct  {
 extern char D_00183080[];
 extern char D_00183088[];
 extern Sound17BEB0 endingSndManager;
-extern s32 func_0017B438();
-extern File17BEB0 *func_0017B410();
-extern u8 *func_0017D180(s32);
+extern s32 EndingGdFsChangeDirRetry();
+extern File17BEB0 *EndingGdFsOpen();
+extern u8 *EndingHeapAlloc(s32);
 
-s32 func_0017BEB0(void) {
+s32 SoundInit(void) {
     File17BEB0 *file;
     s32 i;
     s32 j;
-    func_0017B438(D_00183080);
-    file = func_0017B410(D_00183088, 0);
+    EndingGdFsChangeDirRetry(D_00183080);
+    file = EndingGdFsOpen(D_00183088, 0);
     if (file != ((void *) 0)) {
         s32 unused[4];
         Dma17BEB0 dma;
@@ -63,8 +63,8 @@ s32 func_0017BEB0(void) {
         }
     }
     endingSndManager.unk0 = 0;
-    endingSndManager.buffer = func_0017D180(0x1B00);
-    endingSndManager.voices = (Voice17BEB0 *) func_0017D180(0x800);
+    endingSndManager.buffer = EndingHeapAlloc(0x1B00);
+    endingSndManager.voices = (Voice17BEB0 *) EndingHeapAlloc(0x800);
     endingSndManager.volume = 0x40;
     for (j = 0; j < 0x100; j++) {
         Voice17BEB0 *voice = &endingSndManager.voices[j];

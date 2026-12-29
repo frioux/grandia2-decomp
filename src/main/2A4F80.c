@@ -5,7 +5,7 @@ extern s32 sceTtyWrite(s32, s32);
 extern s32 sceTtyInit();
 extern s32 _sceTtyInitDone;
 
-s32 func_002A4F80(s32 arg0, s32 arg1, s32 arg2) {
+s32 ttyGlueWrite(s32 arg0, s32 arg1, s32 arg2) {
     if (((u32) (arg0 - 1)) < 2U) {
         if (_sceTtyInitDone == 0) {
             if (sceTtyInit() != 0) {

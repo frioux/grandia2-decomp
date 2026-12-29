@@ -1,13 +1,13 @@
 #include "common.h"
 #include "battle.h"
 
-extern void func_0011A2C8(u8 *, s32);
+extern void BtlUnitSetState(u8 *, s32);
 
-void func_0011E0F0(u8 *p, s32 value) {
+void BtlUnitSetReactionHandler(u8 *p, s32 value) {
     if (*(s32 *)(p + 0x134) > 0) {
         *(f32 *)(p + 0x3C) = 0.5f;
         *(s32 *)(p + 0xEC) = value;
-        func_0011A2C8(p, 0x7F);
+        BtlUnitSetState(p, 0x7F);
     }
 }
 
@@ -39,9 +39,9 @@ typedef struct {
 } Unit11E120;
 
 extern s32 btlActingUnit;
-extern void func_0011CB08(Reaction11E120 *);
-extern void func_0011C9A8(BattleUnit *, s32, s32, f32);
-extern void func_00137438(s32, BattleUnit *);
+extern void BtlHitShowEffect(Reaction11E120 *);
+extern void BtlUnitHitReact(BattleUnit *, s32, s32, f32);
+extern void DamageGaugeAdd(s32, BattleUnit *);
 
 /* Makes a living unit react to a hit of some strength from a direction. */
 void UnitHitReaction(BattleUnit *unit, s32 facing, s32 flags, f32 power) {
@@ -70,9 +70,9 @@ void UnitHitReaction(BattleUnit *unit, s32 facing, s32 flags, f32 power) {
                 first.unk3C = -1;
             }
             first.action = 0x41;
-            func_0011CB08(&first);
+            BtlHitShowEffect(&first);
         }
-        func_0011C9A8(unit, facing, 0x43, power);
+        BtlUnitHitReact(unit, facing, 0x43, power);
     } else {
         if (flags & 1) {
             second.unit = unit;
@@ -89,11 +89,11 @@ void UnitHitReaction(BattleUnit *unit, s32 facing, s32 flags, f32 power) {
                 second.unk3C = -1;
             }
             second.action = 0x41;
-            func_0011CB08(&second);
+            BtlHitShowEffect(&second);
         } else if (flags & 2) {
-            func_00137438(0, unit);
+            DamageGaugeAdd(0, unit);
         }
-        func_0011C9A8(unit, facing, 0x41, power);
+        BtlUnitHitReact(unit, facing, 0x41, power);
     }
 }
 
@@ -112,15 +112,15 @@ typedef struct {
 
 extern s32 btlPhase;
 extern Vec3f *UnitPartPosition(s32, s32);
-extern void func_001205C0(s32, Vec3f *, s32);
-extern void func_001206A8(BattleUnit *, s32, f32, f32, f32);
-extern void func_0012E4A0(BattleUnit *);
+extern void SparkSpawn(s32, Vec3f *, s32);
+extern void FxAfterimageSnapshot(BattleUnit *, s32, f32, f32, f32);
+extern void FxStoredDamageMarkBurst(BattleUnit *);
 extern void BtlHudDamageNumSpawn(s32, Vec3f *, s32);
 extern u32 SePlay(s32, f32 *);
-extern void func_0011BD68(BattleUnit *, s32, s32, s32);
+extern void BtlUnitApplyDamage(BattleUnit *, s32, s32, s32);
 
 /* Takes a unit's hit points away, or gives them back for a negative amount. */
-void func_0011E278(BattleUnit *unit, s32 damage, s32 flags) {
+void BtlUnitChangeHp(BattleUnit *unit, s32 damage, s32 flags) {
     Stats11E278 *stats = &((Unit11E278 *) unit)->stats;
     Vec3f pos;
     if ((btlPhase != 0x80) && (damage >= 0)) {
@@ -132,20 +132,20 @@ void func_0011E278(BattleUnit *unit, s32 damage, s32 flags) {
     pos = *UnitPartPosition(unit->id, 1);
     if (damage >= 0) {
         if (!(flags & 2)) {
-            func_001205C0(1, &pos, unit->facing);
-            if (!((*((s32 *) (&unit->pad8[0]))) & 0x20)) {
-                func_001206A8(unit, 0, 1.0f, 0.0f, 0.0f);
+            SparkSpawn(1, &pos, unit->facing);
+            if (!(unit->flags & 0x20)) {
+                FxAfterimageSnapshot(unit, 0, 1.0f, 0.0f, 0.0f);
             }
         }
         if (flags & 4) {
-            func_0012E4A0(unit);
+            FxStoredDamageMarkBurst(unit);
         }
         if (flags & 1) {
             BtlHudDamageNumSpawn(damage, &pos, 5);
         }
         SePlay(0x17, unit->position);
         if (!(stats->status & 6)) {
-            func_0011C9A8(unit, unit->facing, 0x41, 0.0f);
+            BtlUnitHitReact(unit, unit->facing, 0x41, 0.0f);
         }
     } else {
         stats->hp -= damage;
@@ -161,5 +161,5 @@ void func_0011E278(BattleUnit *unit, s32 damage, s32 flags) {
         SePlay(0xA, unit->position);
         return;
     }
-    func_0011BD68(unit, damage, 0, 0);
+    BtlUnitApplyDamage(unit, damage, 0, 0);
 }

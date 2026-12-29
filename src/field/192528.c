@@ -1,34 +1,34 @@
 #include "common.h"
+#include "field_save.h"
 
-extern u8 *gSaveData; /* the save data */
 void ScriptVarWrite(u8 width, u16 offset, u32 value);
 
-/* Variable 0x120 = whether the save data's count `index` is not zero. */
-void SaveCountTest(s16 index) {
-    if (((s8 *)gSaveData + index)[0x24]) {
+/* Variable 0x120 = whether the party has item `index`. */
+void SaveItemTest(s16 index) {
+    if (gSaveData->itemCount[index]) {
         ScriptVarWrite(2, 0x120, 1);
     } else {
         ScriptVarWrite(2, 0x120, 0);
     }
 }
 
-void SaveCountAdd(s16 index) {
-    s8 *count = (s8 *)gSaveData + 0x24;
+void SaveItemAdd(s16 index) {
+    s8 *count = gSaveData->itemCount;
 
     if (count[index] < 99) {
         count[index]++;
     }
 }
 
-void SaveCountRemove(s16 index) {
-    s8 *count = (s8 *)gSaveData + 0x24;
+void SaveItemRemove(s16 index) {
+    s8 *count = gSaveData->itemCount;
 
     if (count[index]) {
         count[index]--;
     }
 }
 
-/* Variable 0x120 = the save data's word at +4. */
-void SaveWordToVar(void) {
-    ScriptVarWrite(2, 0x120, *(s32 *)(gSaveData + 4));
+/* Variable 0x120 = the party's gold. */
+void SaveGoldToVar(void) {
+    ScriptVarWrite(2, 0x120, gSaveData->gold);
 }

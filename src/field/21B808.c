@@ -28,17 +28,17 @@ typedef struct  {
     f32 from[3];
     f32 to[3];
 } S23B040;
-extern S21B808Model *D_00239E58;
-extern S23B040 D_0023B040;
-extern s32 D_0023B058;
+extern S21B808Model *gShadowModel;
+extern S23B040 gShadowJointPose;
+extern s32 gShadowYaw;
 extern void MtxTranslateVec(f32 *);
 extern void MtxRotateVec(f32 *);
-extern void func_00216848(S21B808 *, s32, s32, f32, S23B040 *);
+extern void ChrModelGetPartXform(S21B808 *, s32, s32, f32, S23B040 *);
 extern void MtxTransformFull(f32 *, f32 *);
-extern S21B808Part *func_0021C850(S21B808 *, s32);
-extern s32 func_00214B68(f32 *, f32);
+extern S21B808Part *ChrModelGetPartByIndex(S21B808 *, s32);
+extern s32 ViewRadiusTest(f32 *, f32);
 
-void func_0021B808(S21B808 *obj) {
+void ShadowDrawModel(S21B808 *obj) {
     S21B808Model *model;
     S21B808Part *part;
     s32 index;
@@ -50,7 +50,7 @@ void func_0021B808(S21B808 *obj) {
     if (obj == 0) {
         return;
     }
-    model = D_00239E58;
+    model = gShadowModel;
     model->flags &= ~1;
     model->flags &= ~2;
     model->flags &= ~4;
@@ -60,20 +60,20 @@ void func_0021B808(S21B808 *obj) {
     time = obj->time;
     MtxTranslateVec(obj->from);
     MtxRotateVec(obj->to);
-    func_00216848(obj, 0, index, time, &D_0023B040);
-    MtxTranslateVec(D_0023B040.from);
-    MtxRotateVec(D_0023B040.to);
-    func_00216848(obj, 1, index, time, &D_0023B040);
-    MtxTranslateVec(D_0023B040.from);
-    MtxRotateVec(D_0023B040.to);
+    ChrModelGetPartXform(obj, 0, index, time, &gShadowJointPose);
+    MtxTranslateVec(gShadowJointPose.from);
+    MtxRotateVec(gShadowJointPose.to);
+    ChrModelGetPartXform(obj, 1, index, time, &gShadowJointPose);
+    MtxTranslateVec(gShadowJointPose.from);
+    MtxRotateVec(gShadowJointPose.to);
     v[0] = 0.0f;
     v[1] = 0.0f;
     v[2] = 0.0f;
     v[3] = 1.0f;
     MtxTransformFull(v, v);
-    part = func_0021C850(obj, 1);
+    part = ChrModelGetPartByIndex(obj, 1);
     model->position[0] = v[0];
-    model->unk18 = D_0023B058 + 0x8000;
+    model->unk18 = gShadowYaw + 0x8000;
     model->position[1] = v[1] - part->height;
     model->position[2] = v[2];
     ((void (*)(void)) (*((s32 *) 0x10080C)))();
@@ -86,7 +86,7 @@ void func_0021B808(S21B808 *obj) {
     v[0] = 0.0f;
     v[1] = 0.0f;
     v[2] = 0.0f;
-    visible = func_00214B68(model->position, obj->size);
+    visible = ViewRadiusTest(model->position, obj->size);
     new_var2 = obj->size;
     model->scale[1] = 1.0f;
     half = (new_var2 * 0.025f) * 0.5f;

@@ -1,5 +1,4 @@
 /* Sony PS2 SDK library code: see THIRD_PARTY.md. */
-/* score 175 */
 #include "common.h"
 
 /* volatile in delay slots */
@@ -252,4 +251,58 @@ s32 sceGsExecStoreImage(GsStoreImage *sp, u128 *dstaddr) {
     *((volatile u64 *)0x12001000) = 2;
     *((volatile u128 *)0x10005000) = _sceGsMskPath3Clear;
     return 0;
+}
+
+typedef struct {
+    s16 unk0;
+    s16 unk2;
+    s16 unk4;
+    s16 unk6;
+    s32 unk8;
+    s32 unkC;
+} Info;
+typedef struct {
+    u64 pmode;
+    u64 smode2;
+    u64 dispfb;
+    u64 display;
+    u64 bgcolor;
+} DispEnv;
+Info *sceGsGetGParam(void);
+extern char D_003FFCD0[];
+
+/* Horizontal magnification: how often the width goes into 2560 dots. */
+#define MAGH(w) (((w) + 2559) / (w))
+
+void sceGsDefDispEnv(DispEnv *disp, s16 psm, s16 w, s16 h, s16 dx, s16 dy) {
+    Info *gp;
+
+    gp = sceGsGetGParam();
+    disp->pmode = 0x66;
+    if (gp->unk0 != 0) {
+        if (gp->unk4 != 0) {
+            disp->smode2 = 3;
+        } else {
+            disp->smode2 = 1;
+        }
+    } else {
+        disp->smode2 = 2;
+    }
+    disp->dispfb = ((u64) (psm & 0xF) << 15) | ((u64) (((w + 63) >> 6) & 0x3F) << 9);
+    if (gp->unk2 == 2) {
+        if (gp->unk0 == 1) {
+            disp->display = ((u64) (MAGH(w) - 1) << 23) | ((u64) (gp->unk4 ? h * 2 - 1 : h - 1) << 44) | (((u64) (dx * MAGH(w)) + 0x27C) & 0xFFF) | ((u64) ((dy + 50) & 0xFFF) << 12) | ((u64) (MAGH(w) * w - 1) << 32);
+        } else {
+            disp->display = ((u64) (MAGH(w) - 1) << 23) | ((u64) (h - 1) << 44) | (((u64) (dx * MAGH(w)) + 0x27C) & 0xFFF) | ((u64) ((dy + 25) & 0xFFF) << 12) | ((u64) (MAGH(w) * w - 1) << 32);
+        }
+    } else if (gp->unk2 == 3) {
+        if (gp->unk0 == 1) {
+            disp->display = ((u64) (MAGH(w) - 1) << 23) | ((u64) (gp->unk4 ? h * 2 - 1 : h - 1) << 44) | (((u64) (dx * MAGH(w)) + 0x290) & 0xFFF) | ((u64) ((dy + 72) & 0xFFF) << 12) | ((u64) (MAGH(w) * w - 1) << 32);
+        } else {
+            disp->display = ((u64) (MAGH(w) - 1) << 23) | ((u64) (h - 1) << 44) | (((u64) (dx * MAGH(w)) + 0x290) & 0xFFF) | ((u64) ((dy + 36) & 0xFFF) << 12) | ((u64) (MAGH(w) * w - 1) << 32);
+        }
+    } else {
+        printf(D_003FFCD0, gp->unk2);
+    }
+    disp->bgcolor = 0;
 }

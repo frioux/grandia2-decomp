@@ -5,15 +5,15 @@
 
 extern SoundWork titleSndManager;
 
-extern s32 func_00184100(s32, s32);
-extern s32 func_001836D0(void);
-extern s32 D_0018F0FC;
-extern s32 D_0018F100;
-extern s32 D_0018F104;
-extern void func_00184410(s32 handle, s32 arg, s32 c);
-extern void func_001843A0(s32 handle, s32 x);
+extern s32 SoundStartInSlot(s32, s32);
+extern s32 SoundAllocSlot(void);
+extern s32 gSavedStream;
+extern s32 gSavedStreamSlot;
+extern s32 gSavedStreamPosition;
+extern void SoundSetVolume(s32 handle, s32 arg, s32 c);
+extern void SoundPlay(s32 handle, s32 x);
 
-s32 func_00184190(s32 sound) {
+s32 SoundPlayOnce(s32 sound) {
     s32 i;
     SoundSlot *slot;
     SoundStatus status;
@@ -27,7 +27,7 @@ s32 func_00184190(s32 sound) {
                     if (mSdGetStatus(i, &status) != -3) {
                         return i;
                     }
-                    func_00184100(i, sound);
+                    SoundStartInSlot(i, sound);
                     return i;
                 }
                 mSdGetStatus(i, &status);
@@ -37,13 +37,13 @@ s32 func_00184190(s32 sound) {
             } while (0);
         }
     }
-    func_00184100(func_001836D0(), sound);
+    SoundStartInSlot(SoundAllocSlot(), sound);
 }
 
-s32 func_001842A8(void) {
-    if (D_0018F0FC != 0) {
-        D_0018F100 = func_00184190(D_0018F0FC);
-        func_00184410(D_0018F100, D_0018F104, 0);
+s32 SoundRestartSaved(void) {
+    if (gSavedStream != 0) {
+        gSavedStreamSlot = SoundPlayOnce(gSavedStream);
+        SoundSetVolume(gSavedStreamSlot, gSavedStreamPosition, 0);
     } else {
         return 0;
     }
@@ -56,22 +56,22 @@ typedef struct {
     u8 unk4[0xC];
 } StreamStatus;
 
-s32 func_001842F8(void) {
+s32 SoundSavedStreamTick(void) {
     StreamStatus status;
 
-    if (D_0018F0FC == 0) {
+    if (gSavedStream == 0) {
         return 1;
     }
-    (*(s32 (**)(s32, StreamStatus *))sdGetStatusSlot)(D_0018F100, &status);
+    (*(s32 (**)(s32, StreamStatus *))sdGetStatusSlot)(gSavedStreamSlot, &status);
     if (status.busy != 0) {
-        sdStop(D_0018F100);
-        func_001842A8();
+        sdStop(gSavedStreamSlot);
+        SoundRestartSaved();
         return 0;
     }
     if (status.state == 1) {
         return 0;
     } else if (status.state == 2) {
-        func_001843A0(D_0018F100, D_0018F0FC);
+        SoundPlay(gSavedStreamSlot, gSavedStream);
         return 1;
     }
 }

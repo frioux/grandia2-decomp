@@ -12,10 +12,10 @@ typedef struct {
 } Rect00116878;
 
 extern s32 TextWidth(u8 *, s32);
-extern s32 func_00116B98(s32, void *);
-extern void func_00116770(void *, void *, s32, s32, f32);
-extern void func_001167F0(void *, void *, s32, s32, f32);
-extern void func_0010C048(void *, s32, s32);
+extern s32 TextGlyphDecode(s32, void *);
+extern void TextGlyphBlitShadowed(void *, void *, s32, s32, f32);
+extern void TextGlyphBlit(void *, void *, s32, s32, f32);
+extern void UtilFillWords(void *, s32, s32);
 
 #define ALLOC (*(void *(**)(s32))memAllocSlot)
 
@@ -34,10 +34,10 @@ void TextRender(u8 *text, void *texture, s32 flags) {
     wide = flags & 0x200;
     if (wide) {
         image = ALLOC(0x8000);
-        func_0010C048(image, 0x2000, 0);
+        UtilFillWords(image, 0x2000, 0);
     } else {
         image = ALLOC(0x4000);
-        func_0010C048(image, 0x1000, 0);
+        UtilFillWords(image, 0x1000, 0);
     }
     glyph = ALLOC(0x240);
     length = flags & 0xFF;
@@ -56,19 +56,19 @@ void TextRender(u8 *text, void *texture, s32 flags) {
                 width = *text | (text[1] << 8);
                 length--;
                 text++;
-                func_00116B98(width, glyph);
+                TextGlyphDecode(width, glyph);
                 if (flags & 0x400) {
-                    func_00116770(glyph, image, x, 0x18, wide ? 512.0f : 256.0f);
+                    TextGlyphBlitShadowed(glyph, image, x, 0x18, wide ? 512.0f : 256.0f);
                 } else {
-                    func_001167F0(glyph, image, x, 0x18, wide ? 512.0f : 256.0f);
+                    TextGlyphBlit(glyph, image, x, 0x18, wide ? 512.0f : 256.0f);
                 }
                 x += 0x18;
             } else {
-                width = func_00116B98(*text, glyph);
+                width = TextGlyphDecode(*text, glyph);
                 if (flags & 0x400) {
-                    func_00116770(glyph, image, x, width, wide ? 512.0f : 256.0f);
+                    TextGlyphBlitShadowed(glyph, image, x, width, wide ? 512.0f : 256.0f);
                 } else {
-                    func_001167F0(glyph, image, x, width, wide ? 512.0f : 256.0f);
+                    TextGlyphBlit(glyph, image, x, width, wide ? 512.0f : 256.0f);
                 }
                 x += width;
             }

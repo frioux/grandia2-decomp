@@ -1,13 +1,13 @@
 #include "common.h"
 
 extern void BattleFree(void *);
-extern s32 D_16F278;
+extern s32 fxTraceStrips;
 
-void func_0012F3B0(s32 arg0) {
+void FxTraceStripFree(s32 arg0) {
     void **temp_s0;
     void *temp_v0;
     if (arg0 >= 0) {
-        temp_s0 = (s32 *) ((arg0 * 4) + ((u8 *) (&D_16F278)));
+        temp_s0 = (s32 *) ((arg0 * 4) + ((u8 *) (&fxTraceStrips)));
         temp_v0 = *temp_s0;
         if (temp_v0 != 0) {
             BattleFree(*((void **) (((u8 *) temp_v0) + 0x1C)));
@@ -49,18 +49,18 @@ typedef struct {
     Vec0012F400 angle;          /* +0xB4 */
 } Unit0012F400;
 
-extern Trail0012F400 *D_0016F2B8[];
-extern void *func_0010F410(s32);
-extern s32 func_0012F2C8(s32);
+extern Trail0012F400 *fxUnitTraces[];
+extern void *BattleAlloc(s32);
+extern s32 FxTraceStripAlloc(s32);
 
 /* Gives a unit's blade one more pair of points for its trail. */
-void func_0012F400(Unit0012F400 *unit, s32 blade, Point0012F400 *points, s32 length, s32 type) {
-    Trail0012F400 *trail = D_0016F2B8[unit->id];
+void FxTraceStart(Unit0012F400 *unit, s32 blade, Point0012F400 *points, s32 length, s32 type) {
+    Trail0012F400 *trail = fxUnitTraces[unit->id];
     s32 i;
     s32 j;
 
     if (trail == NULL) {
-        trail = D_0016F2B8[unit->id] = func_0010F410(0x7C);
+        trail = fxUnitTraces[unit->id] = BattleAlloc(0x7C);
         trail->handle[1] = -1;
         trail->handle[0] = -1;
         trail->unk2C[3] = 0xFF;
@@ -74,7 +74,7 @@ void func_0012F400(Unit0012F400 *unit, s32 blade, Point0012F400 *points, s32 len
         trail->size = unit->size;
     }
     if (trail->handle[blade] < 0) {
-        trail->handle[blade] = func_0012F2C8(length * type);
+        trail->handle[blade] = FxTraceStripAlloc(length * type);
     }
     blade *= 2;
     for (i = 0; i < 2; i++) {

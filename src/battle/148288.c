@@ -31,13 +31,13 @@ typedef struct {
     s32 flash[4];
 } Screen;
 
-extern Screen *D_001708FC;
+extern Screen *btlResult;
 extern Unit btlUnits[];
-extern Level *D_00161B08;
+extern Level *gLevelTables;
 extern void SePlay(s32, f32 *);
 
-void func_00148288(s32 amount) {
-    Screen *screen = D_001708FC;
+void BtlResultExpStep(s32 amount) {
+    Screen *screen = btlResult;
     Unit *unit;
     s32 i;
 
@@ -47,7 +47,7 @@ void func_00148288(s32 amount) {
         if (unit->state > 0 && unit->hp > 0) {
             s32 level = unit->level;
 
-            next = &D_00161B08[level + (*btlUnits[i].record - 1) * 0x63];
+            next = &gLevelTables[level + (*btlUnits[i].record - 1) * 0x63];
             unit->experience += amount;
             if (unit->experience < 0) {
                 unit->experience = 0;

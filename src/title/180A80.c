@@ -1,10 +1,10 @@
 #include "common.h"
 #include "field_draw.h"
 
-extern void func_00180640();
+extern void MenuDrawWindowDivider();
 
 /* moves a window a step nearer to its place and draws it */
-void func_00180A80(MovingWindow *m, s32 kind) {
+void MenuMovingWindowDrawDivider(MovingWindow *m, s32 kind) {
     MenuWindow w;
 
     if (m->frames != 0) {
@@ -19,5 +19,5 @@ void func_00180A80(MovingWindow *m, s32 kind) {
     w.y = m->window.y;
     w.alpha = m->window.alpha;
     w.pri = m->window.pri;
-    func_00180640(&w, kind);
+    MenuDrawWindowDivider(&w, kind);
 }

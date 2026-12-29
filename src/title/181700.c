@@ -21,7 +21,7 @@ extern s32 titleScreenScaleIndex;
 
 /* draws a strip of two triangles, scaled for the screen mode and moved by dx;
    with a shadow it is drawn three times more, a pixel to each side */
-void func_00181700(Shape181700 *shape, s32 shadow, f32 pri, f32 dx) {
+void DrawTriangle2DOutlineScaled(Shape181700 *shape, s32 shadow, f32 pri, f32 dx) {
     Point points[4];
     Point *old = shape->points;
     f32 sx = D_0018CFB0[titleScreenScaleIndex].x;

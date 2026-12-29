@@ -46,9 +46,9 @@ typedef struct {
 extern u8 gFldModelPool[];
 extern void MdlPoolSelect(void *);
 extern s32 MdlPoolGetModel(s16);
-extern Object *func_00209950(s32);
+extern Object *ChrModelCreate(s32);
 extern void FldObjAdd(Object *);
-extern void func_001DBFD8(s32);
+extern void MapPolyGridAddModel(s32);
 
 void MapModelPlace(MapRecord30 *records, s32 count) {
     s32 i;
@@ -63,7 +63,7 @@ void MapModelPlace(MapRecord30 *records, s32 count) {
         if (model == 0) {
             continue;
         }
-        object = func_00209950(model);
+        object = ChrModelCreate(model);
         FldObjAdd(object);
         if (!(record->flags & 1)) {
             object->flags &= ~1;
@@ -101,7 +101,7 @@ void MapModelPlace(MapRecord30 *records, s32 count) {
         object->unk60 = record->unk2C;
         if (record->flags & 1) {
             object->unk32 |= 1;
-            func_001DBFD8(object->unk2C);
+            MapPolyGridAddModel(object->unk2C);
         }
     }
 }

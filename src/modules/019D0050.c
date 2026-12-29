@@ -5,7 +5,7 @@
 
 typedef struct { u8 b[60]; } Block60;
 
-extern u8 D_00108388[];
+extern u8 btlWorkBufferPtr[];
 
 void func_019D0050(s32 a0) {
     s32 v4;
@@ -13,14 +13,14 @@ void func_019D0050(s32 a0) {
     s32 vC;
     M(s32, a0, 0x64) = ((M(s32, a0, 0x64)) | 2);
     M(s32, a0, 0x8) = ((M(s32, a0, 0x8)) | 32);
-    M(s32, a0, 0x11c) = func_0010F410(0x83c);
+    M(s32, a0, 0x11c) = BattleAlloc(0x83c);
     v4 = M(s32, a0, 0x11c);
     *(s32 *)v4 = 0;
     M(s32, v4, 0x4) = 0;
-    if (!ArchiveRead(6, 124, *(s32 *)(*(s32 *)D_00108388))) return;
+    if (!ArchiveRead(6, 124, *(s32 *)(*(s32 *)btlWorkBufferPtr))) return;
     vC = 0;
     while (vC < 7) {
-        v8 = PackEntry(*(s32 *)(*(s32 *)D_00108388), vC);
+        v8 = PackEntry(*(s32 *)(*(s32 *)btlWorkBufferPtr), vC);
         M(Block60, (({ register s32 b = v4; b; }) + ({ (vC) * 0x12c; })), 8) = *(Block60 *)v8;
         M(Block60, (({ register s32 b = v4; b; }) + ({ (vC) * 0x12c; })), 68) = ((Block60 *)v8)[1];
         M(Block60, (({ register s32 b = v4; b; }) + ({ (vC) * 0x12c; })), 128) = ((Block60 *)v8)[2];

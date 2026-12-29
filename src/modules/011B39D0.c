@@ -10,9 +10,9 @@ extern u8 btlActingUnitPtr[];
 extern s32 func_011B3698(s32);
 extern s32 func_011B3938(s32);
 extern s32 func_011B4638();
-extern s32 func_011B4970(s32);
+extern s32 FxMod11BSpawn2(s32);
 extern s32 func_011B4EF0(s32);
-extern s32 func_011B5078(s32);
+extern s32 FxMod11BSpawn3(s32);
 extern s32 func_011B52B8(s32);
 
 void func_011B39D0(s32 a0) {
@@ -28,8 +28,8 @@ void func_011B39D0(s32 a0) {
     case 0:
         switch (M(s32, a0, 0x54)) {
         case 0:
-            if (!func_00158A78(a0)) return;
-            M(s32, a0, 0x118) = func_0010F410(0xab4);
+            if (!BtlEnemyMoveBegin(a0)) return;
+            M(s32, a0, 0x118) = BattleAlloc(0xab4);
             v4 = M(s32, a0, 0x118);
             v10 = (v4 + 12);
             v14 = 0;
@@ -50,7 +50,7 @@ void func_011B39D0(s32 a0) {
             M(s32, a0, 0x54)++;
         case 1:
             func_011B3698(a0);
-            func_0010C1B0(a0);
+            BtlUnitTurnToTarget(a0);
             if (!(M(s32, v4, 0xaac))) {
                 M(s32, a0, 0x50)++;
                 M(s32, a0, 0x54) = 0;
@@ -100,30 +100,30 @@ void func_011B39D0(s32 a0) {
         case 1:
             if (KeyListFind(a0, 3, 0)) {
                 M(s32, v4, 0xab0) = SePlayHeld(0x5e4, (a0 + 128));
-                func_00126978(30, 3e+01f, 0.0f, 2e+01f, 0.0f, 0);
+                BtlCamShakeStart(30, 3e+01f, 0.0f, 2e+01f, 0.0f, 0);
                 M(s32, a0, 0x104) = func_011B4638;
                 v14 = 0;
                 while (v14 < 32) {
-                    func_011B4970(a0);
+                    FxMod11BSpawn2(a0);
                     v14 = (v14 + 1);
                 }
-                func_011B5078(a0);
-                func_011B5078(a0);
-                func_011B5078(a0);
+                FxMod11BSpawn3(a0);
+                FxMod11BSpawn3(a0);
+                FxMod11BSpawn3(a0);
                 M(s32, a0, 0x54)++;
                 M(s32, a0, 0x4c) = 0;
             }
             break;
         case 2:
             if (M(s32, a0, 0x4c) < 8) {
-                func_011B5078(a0);
-                func_011B5078(a0);
-                func_011B5078(a0);
+                FxMod11BSpawn3(a0);
+                FxMod11BSpawn3(a0);
+                FxMod11BSpawn3(a0);
             } else if (M(s32, a0, 0x4c) == 60) {
                 sdStop(M(s32, v4, 0xab0));
             }
             if (KeyListFind(a0, 1, 0)) {
-                func_0011DEB0(a0, 0);
+                BtlUnitHitAreaTargets(a0, 0);
             }
             if (M(f32, a0, 0x38) == M(f32, a0, 0x40)) {
                 M(s32, a0, 0x50)++;
@@ -141,7 +141,7 @@ void func_011B39D0(s32 a0) {
             M(f32, a0, 0x38) = M(f32, a0, 0x40) = 0.0f;
             M(f32, a0, 0x44) = (((f32)((u32)(M(s32, M(s32, a0, 0x28), 0x4)))) - 1.0f);
             M(s32, a0, 0xa8) = ((s32)((((double)atan2f((M(f32, a0, 0x8c) - M(f32, a0, 0x80)), (M(f32, a0, 0x94) - M(f32, a0, 0x88)))) * 65536.0) / 6.283184));
-            func_0010C908(a0, func_0010C130(a0, 3, 0));
+            BtlMotionSetTime(a0, BtlMotionKeyTime(a0, 3, 0));
             M(s32, a0, 0x54)++;
         case 1:
             if (BtlUnitMoveToward(a0, (a0 + 140), (((((f32)(M(s32, a0, 0x15c))) * 9.6f) * (*(s32 *)(*(s32 *)btlActingUnitPtr) == 12 ? M(f32, a0, 0x24c) : 0.01f)) * 2.0f), 5e+01f, 0)) {
@@ -168,7 +168,7 @@ void func_011B39D0(s32 a0) {
         break;
     case 4:
         if (M(s32, a0, 0x4c) >= 4) {
-            func_00158C98(a0);
+            BtlEnemyStartRecovery(a0);
             func_011B3938(a0);
         }
         return;

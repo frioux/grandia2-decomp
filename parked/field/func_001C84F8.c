@@ -54,9 +54,9 @@ typedef struct {
     s32 v[8];
 } Stats1C84F8;
 
-extern Set1C84F8 *D_0023A374;
+extern Set1C84F8 *gSkillBookTable;
 extern Member1C84F8 *gMembers;
-extern Skill1C84F8 *D_0023A37C;
+extern Skill1C84F8 *gSkillTable;
 extern u16 gMenuPage;
 extern f32 WornItemCostRate(s32 member, s32 magic);
 extern void MemberAddSetSkillBonus(Member1C84F8 *member, Stats1C84F8 *stats);
@@ -66,10 +66,10 @@ extern void ItemEffectApply(Use1C84F8 *use, s32 target);
 s32 MemberUseSkill(s16 who, s16 book, s16 slot, s32 target) {
     Use1C84F8 use;
     Stats1C84F8 stats;
-    Set1C84F8 *set = D_0023A374;
+    Set1C84F8 *set = gSkillBookTable;
     Member1C84F8 *member = &gMembers[who];
     Member1C84F8 *other = &gMembers[target];
-    Skill1C84F8 *skill = D_0023A37C;
+    Skill1C84F8 *skill = gSkillTable;
     s16 cost;
     set += book;
     skill += set->slot[slot].skill;

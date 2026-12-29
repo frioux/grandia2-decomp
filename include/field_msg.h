@@ -112,8 +112,8 @@ typedef struct {
     u8 flags;
     s16 sound;
     s8 state; /* the driver's state, as SndUpdateSlots last saw it */
-    u8 unk5;
-    u16 unk6; /* volume */
+    u8 bank;
+    u16 position; /* of a playing sound, from 1 */
 } SndSlot;
 
 /* A sound placed in the map; the manager has 64. */
@@ -148,7 +148,7 @@ typedef struct {
     s8 type;
     s8 bank;
     u8 unk3;
-    s32 unk4;
+    s32 position;
 } SndStatus;
 
 /* The sound driver, through the main executable's table at 0x102200. The tables
@@ -193,16 +193,16 @@ static inline void SndSendBank(s16 *bank) {
 
 extern MsgState gMsgState;
 extern MsgWindow gMsgWindow;
-extern MsgChannel D_00236D28[MSG_CHANNELS];
+extern MsgChannel gMsgChannels[MSG_CHANNELS];
 
-extern MsgBox D_00236CD0[2];
+extern MsgBox gMsgBoxes[2];
 extern MsgPortrait gMsgPortraits[MSG_PORTRAITS];
 
 #define gMsg gMsgState
-#define gBoxes D_00236CD0
+#define gBoxes gMsgBoxes
 #define gPortraits gMsgPortraits
 #define gWin gMsgWindow
-#define gChannels D_00236D28
+#define gChannels gMsgChannels
 
 s32 EvtScnrFlagGet(s32 flag);
 SndManager *SndGetManager(void);

@@ -1,14 +1,14 @@
 #include "common.h"
 #include "slots.h"
 
-extern s32 mcReqQueue;
+extern s32 gTexMapIdCount;
 extern void func_00233A28(volatile unsigned long long);
 extern void TexEntryClear(void *);
-extern s32 D_0023BAD4;
+extern s32 gTexMapIds;
 
-void func_00233A88(s32 arg0) {
-    *(s32 *)((u8 *)(&(&mcReqQueue)[mcReqQueue]) + 4) = arg0;
-    mcReqQueue += 1;
+void TexMapIdAdd(s32 arg0) {
+    *(s32 *)((u8 *)(&(&gTexMapIdCount)[gTexMapIdCount]) + 4) = arg0;
+    gTexMapIdCount += 1;
 }
 
 typedef struct {
@@ -17,7 +17,7 @@ typedef struct {
     u16 unk40;
 } S233AB0_temp_s0;
 
-void func_00233AB0(void) {
+void TexMapIdsRelease(void) {
     s32 temp_s3;
     s32 temp_s4;
     s32 temp_s5;
@@ -31,13 +31,13 @@ void func_00233AB0(void) {
     temp_s4 = *(*((s32 **) 0x1020C0));
     var_a0 = 0;
     temp_s6 = *(*((s32 **) 0x1020BC));
-    temp_s5 = mcReqQueue;
+    temp_s5 = gTexMapIdCount;
     if (temp_s5 > 0) {
         var_v0 = 0 * 4;
         do {
             var_v0 = var_a0 * 4;
             var_s1 = 0;
-            temp_s3 = *((s32 *) (var_v0 + ((u8 *) (&D_0023BAD4))));
+            temp_s3 = *((s32 *) (var_v0 + ((u8 *) (&gTexMapIds))));
             if (temp_s4 > 0) {
                 do {
                     var_v0_2 = var_s1 * 0x44;
@@ -58,7 +58,7 @@ void func_00233AB0(void) {
         }
         while (var_a0 < temp_s5);
     }
-    mcReqQueue = 0;
+    gTexMapIdCount = 0;
     func_00233A28(var_a0);
 }
 
@@ -67,13 +67,13 @@ typedef struct  {
     s32 ids[1];
 } S23BAD0;
 
-s32 func_00233BC8(s32 arg0) {
+s32 TexMapIdRemove(s32 arg0) {
     int new_var; /* matching quirk */
     s32 i;
-    new_var = ((S23BAD0 *) &mcReqQueue)->count;
+    new_var = ((S23BAD0 *) &gTexMapIdCount)->count;
     for (i = 0; i < new_var; i++) {
-        if (((S23BAD0 *) &mcReqQueue)->ids[i] == arg0) {
-            ((S23BAD0 *) &mcReqQueue)->ids[i] = 0;
+        if (((S23BAD0 *) &gTexMapIdCount)->ids[i] == arg0) {
+            ((S23BAD0 *) &gTexMapIdCount)->ids[i] = 0;
             return 0;
         }
     }

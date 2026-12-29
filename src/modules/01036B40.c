@@ -16,7 +16,7 @@ void func_01036B40(s32 a0) {
     if (1.0f <= *(f32 *)v8) {
         M(s32, v8, 0x4)--;
         if (M(s32, v8, 0x4) <= 0) {
-            func_0011DEB0(a0, 0);
+            BtlUnitHitAreaTargets(a0, 0);
             *(f32 *)v8 = (*(f32 *)v8 - 0.020833334f);
         }
     } else {

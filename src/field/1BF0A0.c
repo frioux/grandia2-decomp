@@ -22,7 +22,7 @@ typedef union {
 #define njSetConstantMaterialFn (*(void (**)(Argb *))njSetConstantMaterialSlot)
 
 extern NJS_TEXLIST gMsgTexList;
-extern NJS_TEXANIM D_002415D8[];
+extern NJS_TEXANIM gMenuWindowFrameAnim[];
 extern void DrawTriangle2DScaled(NJS_POINT2COL *poly, s32 n, f32 pri, u32 attr);
 
 /* draws a window: the shaded square and the frame round it, in one of two colours */
@@ -67,7 +67,7 @@ void MenuDrawWindow(MenuWindow *window, s32 style) {
     argb.r = 1.0f;
     njSetConstantMaterialFn(&argb);
     sprite.tlist = &gMsgTexList;
-    sprite.tanim = D_002415D8;
+    sprite.tanim = gMenuWindowFrameAnim;
     sprite.ang = 0;
     sprite.sx = 1.0f;
     sprite.sy = 1.0f;

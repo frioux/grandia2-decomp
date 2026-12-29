@@ -1,14 +1,14 @@
 #include "common.h"
 #include "slots.h"
 
-extern s32 D_00248724;
-extern s32 D_00248728;
+extern s32 gFieldPartyTexBuffer;
+extern s32 gFieldPartyTexSize;
 extern s32 FieldAfsOpenRetry(s32, s32);
 extern void FieldAfsReadStart(s32, s32, s32);
 extern s32 FieldAfsGetState(s32);
 extern s32 TexChunksLoadFree(s32, s32);
 
-void func_0020BBF0(s32 keep) {
+void FieldPartyTexLoad(s32 keep) {
     s32 unused[4];
     s32 file;
     s32 sectors;
@@ -23,8 +23,8 @@ void func_0020BBF0(s32 keep) {
   do { } while (new_var);
         size = sectors << 11;
         do {
-            buffer = D_00248724;
-            D_00248728 = size;
+            buffer = gFieldPartyTexBuffer;
+            gFieldPartyTexSize = size;
         }
         while (new_var);
     } else {

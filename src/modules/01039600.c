@@ -4,7 +4,7 @@
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
 
-void func_01039600(s32 a0, s32 a1) {
+void BtlMod103CameraShot5(s32 a0, s32 a1) {
     f32 v8;
     f32 vC;
     f32 v10;

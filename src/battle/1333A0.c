@@ -10,17 +10,17 @@ typedef struct {
     f32 width;
 } Unk165DD0;
 
-extern Unk165DD0 D_00165DD0;
+extern Unk165DD0 btlIpGauge;
 
 void IpGaugeUpdate(void) {
     s32 n;
     Unk165DD0 *s;
 
-    D_00165DD0.fade -= 0.025f;
-    if (D_00165DD0.fade < 0.0f) {
-        D_00165DD0.fade = 0.0f;
+    btlIpGauge.fade -= 0.025f;
+    if (btlIpGauge.fade < 0.0f) {
+        btlIpGauge.fade = 0.0f;
     }
-    s = &D_00165DD0;
+    s = &btlIpGauge;
     if (s->opening == 0) {
         n = s->count;
         if (n <= 0) {

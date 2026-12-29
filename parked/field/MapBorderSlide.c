@@ -20,7 +20,7 @@ extern Walls *mapBorderHitList;
 extern s32 mapPolyHitFlags;
 
 s32 MapBorderSlideWall(void *, VuVec3 *, VuVec3 *, f32);
-s32 func_001DF568(void *, VuVec3 *, VuVec3 *, f32);
+s32 MapBorderSlideCircle(void *, VuVec3 *, VuVec3 *, f32);
 
 s32 MapBorderSlide(VuVec3 *v, VuVec3 *pos, f32 r) {
     s32 n;
@@ -44,7 +44,7 @@ s32 MapBorderSlide(VuVec3 *v, VuVec3 *pos, f32 r) {
                 hit = MapBorderSlideWall(w->shape, v, pos, r);
                 break;
             case 2:
-                hit = func_001DF568(w->shape, v, pos, r);
+                hit = MapBorderSlideCircle(w->shape, v, pos, r);
                 break;
         }
         if (hit) {

@@ -5,7 +5,7 @@
 extern SoundWork endingSndManager;
 extern s32 gSavedStream;
 extern s32 gSavedStreamSlot;
-extern s32 D_0018322C;
+extern s32 gSavedStreamPosition;
 
 void SoundSuspend(void) {
     s32 i;
@@ -23,7 +23,7 @@ void SoundSuspend(void) {
                         found = 1;
                         gSavedStreamSlot = i;
                         gSavedStream = slot->sound;
-                        D_0018322C = (status.position >> 8) - 1;
+                        gSavedStreamPosition = (status.position >> 8) - 1;
                     }
                 } else if (!(endingSndManager.slots[i].flags & 1)) {
                     slot->used = 0;

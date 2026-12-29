@@ -23,15 +23,15 @@ void func_01150110(s32 a0) {
     case 0:
         switch (M(s32, a0, 0x54)) {
         case 0:
-            if (!(func_00158A78(a0))) return;
+            if (!(BtlEnemyMoveBegin(a0))) return;
             M(s32, a0, 0x4c) = 0;
-            M(s32, a0, 0x118) = func_0010F410(64);
+            M(s32, a0, 0x118) = BattleAlloc(64);
             v4 = M(s32, a0, 0x118);
             M(s32, v4, 0x10) = 1;
             M(s32, a0, 0x54)++;
         case 1:
             func_01150908(a0);
-            func_0010C1B0(a0);
+            BtlUnitTurnToTarget(a0);
             if (!((M(s32, a0, 0x4c) < 65) || M(s32, v4, 0x10))) {
                 M(s32, a0, 0x50)++;
                 M(s32, a0, 0x54) = 0;
@@ -56,7 +56,7 @@ void func_01150110(s32 a0) {
                 M(s32, v4, 0x18) = 1;
                 v10[0] = v10[1] = v10[2] = 0.0f;
                 *(s32 *)&v10[3] = 17;
-                func_0010D8F0(a0, ((u8 *)v10), 1);
+                BtlUnitCalcModelPoints(a0, ((u8 *)v10), 1);
                 M(Block12, v4, 40) = *(Block12 *)((u8 *)v10);
                 M(s32, v4, 0x20) = 0;
                 M(s32, v4, 0x24) = M(s32, a0, 0xa8);
@@ -64,8 +64,8 @@ void func_01150110(s32 a0) {
                 M(f32, v4, 0x34) = ((M(f32, vC, 0x80) - v10[0]) / v20);
                 M(f32, v4, 0x38) = ((((M(f32, vC, 0x84) + M(f32, M(s32, M(s32, vC, 0x20), 0x2c), 0xc)) - M(f32, v4, 0x2c)) / v20) - ((v20 / 2.0f) * -1.0f));
                 M(f32, v4, 0x3c) = ((M(f32, vC, 0x88) - v10[2]) / v20);
-                M(s32, v4, 0x14) = PointTrailCreate((v4 + 40), 0, 16, 8, 1e+01f, 0.0f);
-                func_00130518(M(s32, v4, 0x14), 0xff806000, 0x806000);
+                M(s32, v4, 0x14) = FxTrailCreate((v4 + 40), 0, 16, 8, 1e+01f, 0.0f);
+                PointTrailSetColors(M(s32, v4, 0x14), 0xff806000, 0x806000);
                 M(s32, a0, 0x104) = func_01150B28;
                 M(s32, a0, 0x50)++;
                 M(s32, a0, 0x54) = 0;
@@ -100,7 +100,7 @@ void func_01150110(s32 a0) {
             M(f32, a0, 0x38) = M(f32, a0, 0x40) = 0.0f;
             M(f32, a0, 0x44) = (((f32)((u32)(M(s32, M(s32, a0, 0x28), 0x4)))) - 1.0f);
             M(Block12, a0, 140) = M(Block12, a0, 128);
-            func_00158C98(a0);
+            BtlEnemyStartRecovery(a0);
             BattleFree(*(s32 *)v4);
             BattleFree(M(s32, v4, 0x8));
             BattleFree(M(s32, v4, 0x4));

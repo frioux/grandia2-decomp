@@ -55,7 +55,7 @@ typedef struct Desc {
 
 void ChrTenantSlotsMoveCancel(Obj *);
 void ChrTenantSetFlagsFromDef(Obj *, Desc *);
-void func_00202A70(s32, Obj *, Desc *);
+void ChrTenantSetupModels(s32, Obj *, Desc *);
 void ChrTrailFill(s32, f32 *, s32);
 
 /* Puts an enemy back at its place as its description says. */
@@ -79,7 +79,7 @@ void ChrTenantSetup(Obj *o, Desc *d) {
         o->unkB8 = 0;
         ChrTenantSetFlagsFromDef(o, d);
         set = o->set;
-        func_00202A70(1, o, d);
+        ChrTenantSetupModels(1, o, d);
         m = set->model;
         shadow = set->shadow;
         m->heading = 0x8000 + o->heading;

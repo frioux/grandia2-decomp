@@ -15,15 +15,15 @@ struct Player00114E50 {
     PlayerFuncs00114E50 *funcs;
 };
 
-extern s32 D_00161894;
+extern s32 btlMovieReady;
 extern Player00114E50 *btlMoviePlayer;
-extern void *D_0016CB9C;
+extern void *btlMovieWork;
 extern void BattleFree(void *);
 
-void func_00114ED8(void) {
+void BtlMovieUpdate(void) {
     s32 status;
 
-    if (D_00161894 != 0) {
+    if (btlMovieReady != 0) {
         func_00256BB8();
         movUpdate();
         if (btlMoviePlayer != 0) {
@@ -31,7 +31,7 @@ void func_00114ED8(void) {
             if ((u32)(status - 3) < 2) {
                 btlMoviePlayer->funcs->stop(btlMoviePlayer);
                 btlMoviePlayer->funcs->destroy(btlMoviePlayer);
-                BattleFree(D_0016CB9C);
+                BattleFree(btlMovieWork);
                 btlMoviePlayer = 0;
             }
         }

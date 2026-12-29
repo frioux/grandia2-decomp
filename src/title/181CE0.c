@@ -6,8 +6,8 @@ typedef struct {
     f32 a, r, g, b;
 } NJS_ARGB;
 
-extern NJS_TEXLIST D_00187C60;
-extern NJS_TEXANIM D_0018C180;
+extern NJS_TEXLIST titleScreenTexList;
+extern NJS_TEXANIM gTitleTexAnims;
 extern s32 gPromptAngle; /* angle in degrees, for the pulse */
 
 /* the pulsing prompt below the title, unless bit 0 of the word at 0x104018 hides it */
@@ -17,8 +17,8 @@ void TitleDrawPrompt(void) {
         NJS_SPRITE sprite;
 
         sprite.ang = 0;
-        sprite.tlist = &D_00187C60;
-        sprite.tanim = &D_0018C180;
+        sprite.tlist = &titleScreenTexList;
+        sprite.tanim = &gTitleTexAnims;
         sprite.p.x = 177.0f;
         sprite.p.y = 328.0f;
         sprite.sx = 1.0f;

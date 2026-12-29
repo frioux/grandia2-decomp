@@ -5,9 +5,9 @@
 
 extern u8 btlUnitsPtr[];
 extern u8 btlUnitMaskPtr[];
-extern s32 func_01680658();
+extern s32 FxMod168Update();
 
-s32 func_01680000(s32 a0) {
+s32 FxMod168Entry(s32 a0) {
     s32 v4;
     f32 v8;
     f32 vC;
@@ -17,7 +17,7 @@ s32 func_01680000(s32 a0) {
     s32 v1C;
     s32 v20;
     s32 v24;
-    M(s32, a0, 0x14) = func_0010F410(48);
+    M(s32, a0, 0x14) = BattleAlloc(48);
     v4 = M(s32, a0, 0x14);
     v1C = 1;
     v20 = (v1C << 12);
@@ -50,5 +50,5 @@ s32 func_01680000(s32 a0) {
     M(s32, v4, 0x24) = (((s32)((((f32)(syRand())) / 32768.0f) * 16384.0f)) + 0x6000);
     M(s32, v4, 0x28) = 0;
     M(s32, v4, 0x2c) = 0;
-    return func_01680658;
+    return FxMod168Update;
 }

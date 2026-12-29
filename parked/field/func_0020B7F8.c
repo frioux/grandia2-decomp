@@ -26,7 +26,7 @@ typedef struct  {
 } Slot;
 extern Slot *PartyGetMemberById(s32);
 
-void func_0020B7F8(void) {
+void FieldPartyMotionsReset(void) {
     s32 i;
     for (i = 1; i < 10; i++) {
         Slot *slot = PartyGetMemberById(i);

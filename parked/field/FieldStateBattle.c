@@ -75,30 +75,30 @@ extern void FieldBattleLoadTick(void);
 extern s32 FieldBattleTransitionTick(void);
 extern void FieldMapCacheFree(void);
 extern void FieldMapFreeKeptFiles(void);
-extern s32 func_001FF1C0(void);
+extern s32 FieldMapKeptFilesLoad(void);
 extern void FieldSetState(s32);
 extern s32 ScriptFlagTestBit(s32, s32, s32);
 extern void ScriptFlagsSet(s32, s32, s32);
-extern void func_0020D2D8(void);
-extern void func_0020D320(void);
-extern void func_00213330(void);
+extern void FieldPartyExtraTexRelease(void);
+extern void FieldPartyExtraTexReload(void);
+extern void CamMatrixStackInit(void);
 extern void FldBgReset(void);
 extern s32 FldBgReadFile(void);
 extern void func_002220E8(void);
 extern void func_00233A28(void);
 extern void TexEntriesPin(void);
 extern void TexEntriesUnpin(void);
-extern s32 D_00237234;
+extern s32 gSndGroupBankId;
 extern s8 D_00238D56;
 extern BattleParams *gBattleParams;
 extern Encounter *gBattleEncounter;
-extern s32 D_0023944C;
+extern s32 gBattleLoadStep;
 extern u32 D_00239450;
 extern s32 D_00239454;
 extern s8 gFieldExit;
 extern s8 gFieldNextProgram;
-extern void *D_0023A238;
-extern s32 D_0023A350;
+extern void *gBattleDataBuffer;
+extern s32 gFieldMapDir;
 extern SaveData *gSaveData;
 extern s32 D_002471E8;
 extern s32 D_002471EC;
@@ -115,10 +115,10 @@ void FieldStateBattle(void) {
     case 0:
         SndSaveAmbientAndStop();
         SndSetVolume(SndGetStreamHandle(), 0, 10);
-        D_0023944C = 0;
+        gBattleLoadStep = 0;
         ScriptFlagsSet(0x1A, 7, 1);
         FieldBattleProgramLoad();
-        func_0025F2C8(&D_002471E8, &D_002471EC);
+        syMallocStat(&D_002471E8, &D_002471EC);
         FldBgReset();
         if (++gSaveData->battles > 9999998) {
             gSaveData->battles = 9999999;
@@ -126,10 +126,10 @@ void FieldStateBattle(void) {
         MenuFreeTextures(6);
         FieldMapFreeKeptFiles();
         FieldMapCacheFree();
-        func_0020D2D8();
-        func_0025F2C8(&D_002471E8, &D_002471EC);
-        D_0023A238 = (*(void *(**)(s32)) memAllocSlot)(0x200000);
-        func_0025F2C8(&D_002471E8, &D_002471EC);
+        FieldPartyExtraTexRelease();
+        syMallocStat(&D_002471E8, &D_002471EC);
+        gBattleDataBuffer = (*(void *(**)(s32)) memAllocSlot)(0x200000);
+        syMallocStat(&D_002471E8, &D_002471EC);
         if (D_002471E8 != D_002471EC) {
             func_001FADD8();
         }
@@ -154,7 +154,7 @@ void FieldStateBattle(void) {
             D_002471F8 = 29;
             SndSetVolume(D_002471FC, 0, 0xB4);
         }
-        if (D_0023944C != 3) {
+        if (gBattleLoadStep != 3) {
             break;
         }
         if (--D_002471F8 > 0) {
@@ -162,14 +162,14 @@ void FieldStateBattle(void) {
         }
         SndFree(SndGetStreamHandle());
         D_00238D56 = 0;
-        gBattleParams->files = D_0023A238;
-        D_0023944C = 0;
+        gBattleParams->files = gBattleDataBuffer;
+        gBattleLoadStep = 0;
         D_00239454 = 0;
         D_00239450++;
     case 3:
         TexEntriesPin();
         func_00233A28();
-        func_0025F2C8(&D_002471F0, &D_002471F4);
+        syMallocStat(&D_002471F0, &D_002471F4);
         {
             s32 changed = 0;
 
@@ -185,11 +185,11 @@ void FieldStateBattle(void) {
         }
         njSetVSyncFunction(0);
         FieldBattleRun();
-        func_00213330();
-        SndLoadGroupBank(D_00237234);
+        CamMatrixStackInit();
+        SndLoadGroupBank(gSndGroupBankId);
         TexEntriesUnpin();
         FieldVSyncInstall();
-        D_0023A238 = 0;
+        gBattleDataBuffer = 0;
         {
             s32 result = gBattleParams->result;
 
@@ -227,7 +227,7 @@ void FieldStateBattle(void) {
         func_00233A28();
         MenuTextReset();
         MenuLoadFaceTextures(0);
-        (*(void (**)(s32)) gdFsSetDirSlot)(D_0023A350);
+        (*(void (**)(s32)) gdFsSetDirSlot)(gFieldMapDir);
         enemy = 0;
         group = gBattleEncounter->group;
         D_00239454 = 0;
@@ -264,7 +264,7 @@ void FieldStateBattle(void) {
         D_00239450++;
     }
     case 5:
-        if (func_001FF1C0() == 0) {
+        if (FieldMapKeptFilesLoad() == 0) {
             break;
         }
         D_00239450++;
@@ -274,7 +274,7 @@ void FieldStateBattle(void) {
         }
         D_00239450++;
     case 7:
-        func_0020D320();
+        FieldPartyExtraTexReload();
         D_00239450++;
     case 8:
         if (SndAmbientTick() != 0) {

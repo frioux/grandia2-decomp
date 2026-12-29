@@ -1,7 +1,7 @@
 /* Parked: score 280. */
 #include "common.h"
 
-s32 func_00117B18(s32 *p) {
+s32 ChunkVListSize(s32 *p) {
     s32 *q = p;
     s32 size = 0;
     s32 word;

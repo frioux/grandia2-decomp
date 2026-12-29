@@ -203,6 +203,8 @@ def normalise(tree, contents, scopes, respell, ours):
         file.parent.mkdir(parents=True, exist_ok=True)
         source = text(data)
         words = {**respell.get("all", {}), **respell.get(scope_of(path), {})}
+        if path.startswith(("src/modules/", "parked/modules/")):
+            words.update(respell.get("modules", {}))
         if words:
             source = re.sub(rf"\b({'|'.join(words)})(Slot)?\b", lambda m: words[m[1]] + (m[2] or ""), source)
         # names this side keeps as addresses in a file stay so there

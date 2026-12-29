@@ -117,10 +117,10 @@ typedef struct  {
     s32 unk2C;
     s32 unk30;
 } CameraPath;
-extern CameraPath D_00165778;
-extern void func_00125DE0(BattleCamera *, CameraShot *);
+extern CameraPath btlCamMotion;
+extern void BtlCamProcMotion(BattleCamera *, CameraShot *);
 
-void func_00125CE0(u32 flags, s32 unk4, s32 time) {
+void BtlCamMotionStart(u32 flags, s32 unk4, s32 time) {
     BattleCamera *camera = &btlCamera;
     s32 pitch;
     s32 yaw;
@@ -137,32 +137,32 @@ void func_00125CE0(u32 flags, s32 unk4, s32 time) {
     roll = (u16) btlCameraShot.roll;
     camera->from_offset = btlCameraShot.offset;
     camera->offset = camera->from_offset;
-    D_00165778.flags = flags;
+    btlCamMotion.flags = flags;
     camera->pitch = pitch;
-    D_00165778.unk4 = unk4;
+    btlCamMotion.unk4 = unk4;
     camera->from_yaw = yaw;
     camera->yaw = yaw;
     camera->from_roll = roll;
     camera->roll = roll;
     camera->from_pitch = pitch;
-    D_00165778.unk8 = 0.5f;
+    btlCamMotion.unk8 = 0.5f;
     camera->distance = distance;
     camera->from_distance = distance;
-    camera->shot = func_00125DE0;
+    camera->shot = BtlCamProcMotion;
     do {
     }
     while (0);
-    D_00165778.unkC = 0;
-    D_00165778.unk10 = 0;
-    D_00165778.unk14 = 0;
-    D_00165778.unk18 = 0;
-    D_00165778.unk1C = 0;
-    D_00165778.unk20 = 0;
-    D_00165778.unk24 = 0;
-    D_00165778.unk30 = 0;
+    btlCamMotion.unkC = 0;
+    btlCamMotion.unk10 = 0;
+    btlCamMotion.unk14 = 0;
+    btlCamMotion.unk18 = 0;
+    btlCamMotion.unk1C = 0;
+    btlCamMotion.unk20 = 0;
+    btlCamMotion.unk24 = 0;
+    btlCamMotion.unk30 = 0;
     do {
     }
     while (0);
-    D_00165778.unk28 = 0;
-    D_00165778.unk2C = 0;
+    btlCamMotion.unk28 = 0;
+    btlCamMotion.unk2C = 0;
 }

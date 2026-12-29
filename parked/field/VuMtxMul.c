@@ -20,7 +20,7 @@ typedef struct  {
 } S23A878;
 extern S23A878 *gMdlPool;
 
-S209EE0 *VuMtxMul(s32 arg0, s32 arg1) {
+S209EE0 *MdlPoolAddModel(s32 arg0, s32 arg1) {
     S209EE0List *list = gMdlPool->list;
     S209EE0List *new_var3;
     s32 n = list->count++;

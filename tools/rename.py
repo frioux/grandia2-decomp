@@ -13,7 +13,8 @@ are applied. `-n` in front says what would happen and writes nothing. `old` may 
 be a name, to replace one with another.
 
 scope is where `old` means this address: `all` (the main executable and the
-slot tables, seen from everywhere) or an overlay, whose addresses other
+slot tables, seen from everywhere), `modules` (the battle modules' own
+functions, src/modules/) or an overlay, whose addresses other
 programs use for other things. Words are replaced whole in src/, parked/ and
 include/ of the scope and in docs/ (a parked file keeps its own name, which
 whoever is matching it may be editing), and the address gets its line in
@@ -27,7 +28,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 LOG = ROOT / "config/renames.txt"
-SCOPES = ("all", "main", "field", "battle", "title", "movie", "ending", "copylogo")
+SCOPES = ("all", "main", "field", "battle", "title", "movie", "ending", "copylogo", "modules")
 OVERLAYS = SCOPES[2:]
 ADDRESS = re.compile(r"(?:func|D)_([0-9A-F]{8})$")
 # `extern type name;` or `extern type name[];` on a line of its own
@@ -194,7 +195,9 @@ def admit(lines, new):
 
     def seen_from(scope):
         """The symbol files whose names a name of this scope must not repeat."""
-        return list(files) if scope == "all" else [symbol_file("all"), symbol_file(scope)]
+        # the battle modules run inside the battle and use its names
+        both = ["battle", "modules"] if scope in ("battle", "modules") else [scope]
+        return list(files) if scope == "all" else [symbol_file(s) for s in ["all", *both]]
 
     def code(scope):
         if scope not in used:

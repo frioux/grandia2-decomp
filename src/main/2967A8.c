@@ -17,7 +17,7 @@ s32 _sceCdCheckSCmd(s32);
 s32 sceSifCallRpc(sceSifClientData *, s32, s32, void *, s32, void *, s32, void *, void *);
 void SignalSema(s32);
 
-s32 func_002967A8(Str8 *out, s32 *status) {
+s32 sceCdRI(Str8 *out, s32 *status) {
     s32 r;
 
     if (_sceCdCheckSCmd(4) == 0) {

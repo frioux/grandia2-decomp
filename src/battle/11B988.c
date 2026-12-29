@@ -16,7 +16,7 @@ typedef struct {
 
 
 
-void func_0011B988(Range0011B988 *range, Node0011B988 *node) {
+void ModelTreeFindNode(Range0011B988 *range, Node0011B988 *node) {
   next:
     if (range->index == range->last) {
         if (node->unk4 != 0) {
@@ -27,7 +27,7 @@ void func_0011B988(Range0011B988 *range, Node0011B988 *node) {
         return;
     }
     if (node->child != 0) {
-        func_0011B988(range, node->child);
+        ModelTreeFindNode(range, node->child);
     }
     if (range->index > range->last) {
         return;

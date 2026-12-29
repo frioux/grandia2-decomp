@@ -11,7 +11,7 @@ extern s32 _sceCdDebug;
 extern volatile s32 _sceCdNCmdSema;
 extern volatile s32 _sceCdSCmdSema;
 extern volatile s32 _sceCdCbSema;
-extern s32 D_003F9F78;
+extern s32 _sceCdDiskReadyBind;
 extern s32 _sceCdSCmdRecvBuf[];
 extern sceSifClientData _sceCdDiskReadyClient;
 extern s32 _sceCdDiskReadySendBuf;
@@ -45,7 +45,7 @@ s32 sceCdDiskReady(s32 arg0) {
     }
     do {
         sceSifInitRpc(0);
-        i = D_003F9F78;
+        i = _sceCdDiskReadyBind;
     } while (0);
     if (i < 0) {
         while (1) {
@@ -63,7 +63,7 @@ s32 sceCdDiskReady(s32 arg0) {
             for (i = 0x100000; i != -1; i--) {
             }
         }
-        D_003F9F78 = 0;
+        _sceCdDiskReadyBind = 0;
     }
     _sceCdDiskReadySendBuf = arg0;
     sceSifWriteBackDCache(&_sceCdDiskReadySendBuf, 4);

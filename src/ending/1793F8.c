@@ -1,6 +1,6 @@
 #include "common.h"
 
-s32 func_001793F8(void) {
+s32 EndingSoftResetRequested(void) {
     return 0;
 }
 
@@ -13,7 +13,7 @@ typedef struct {
 
 extern Unk00187B08 endingFade;
 
-void func_00179400(s32 a, f32 b) {
+void FadeSet(s32 a, f32 b) {
     endingFade.unkC = a;
     endingFade.unk4 = b;
 }

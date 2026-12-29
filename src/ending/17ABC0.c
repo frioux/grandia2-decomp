@@ -4,12 +4,12 @@ extern u16 D_0017FACC;
 extern u16 D_0017FACE;
 extern u8 D_0017FAD0;
 extern u16 D_0017FAD2;
-extern u16 *D_00182870;
-extern u16 *D_00182874;
+extern u16 *gTextWork;
+extern u16 *gTextTileMap;
 extern u16 *D_00182878;
-extern u8 *D_0018287C;
-extern u8 D_0018288C;
-extern s32 D_00183184;
+extern u8 *gFontGlyphs;
+extern u8 gTextColor;
+extern s32 gTextMapSelect;
 extern u16 *D_00183188;
 
 typedef struct {
@@ -18,7 +18,7 @@ typedef struct {
 } GlyphTarget;
 
 /* draws a character of the one-bit font into the 4444 page, with its shadow or outline */
-void func_0017ABC0(u16 code, s32 stride, s32 x, s32 y) {
+void FontDrawGlyphSecond(u16 code, s32 stride, s32 x, s32 y) {
     GlyphTarget target; /* nothing reads it */
     s32 size;
     s32 cols;
@@ -34,7 +34,7 @@ void func_0017ABC0(u16 code, s32 stride, s32 x, s32 y) {
     s32 more;
     u8 bits;
 
-    D_00183184 = 0;
+    gTextMapSelect = 0;
     if (code == 0x20) {
         cols = 0xC;
         size = 0x120;
@@ -43,7 +43,7 @@ void func_0017ABC0(u16 code, s32 stride, s32 x, s32 y) {
         size = 0x240;
     }
     D_0017FACC = 0;
-    switch (D_0018288C & 0xF) {
+    switch (gTextColor & 0xF) {
     case 0:
         D_0017FACC = 6;
         break;
@@ -94,7 +94,7 @@ void func_0017ABC0(u16 code, s32 stride, s32 x, s32 y) {
         break;
     }
     D_0017FACE = 0;
-    switch (D_0018288C & 0xF0) {
+    switch (gTextColor & 0xF0) {
     case 0:
         D_0017FACE = 6;
         break;
@@ -146,10 +146,10 @@ void func_0017ABC0(u16 code, s32 stride, s32 x, s32 y) {
     }
     if (code >= 0x100) {
         u16 wide = 0xD0;
-        glyph = D_0018287C + ((code & 0xFF) - 0x20) * (size >> 3);
+        glyph = gFontGlyphs + ((code & 0xFF) - 0x20) * (size >> 3);
         glyph += (((code & 0xF00) >> 8) + 1) * ((size >> 3) * wide);
     } else {
-        glyph = D_0018287C + (code - 0x20) * (size >> 3);
+        glyph = gFontGlyphs + (code - 0x20) * (size >> 3);
     }
     col = 0;
     n = 0;
@@ -160,14 +160,14 @@ void func_0017ABC0(u16 code, s32 stride, s32 x, s32 y) {
         dst = D_00182878 + y + x;
         base = D_00182878;
         limit = D_00183188;
-    } else if (D_00183184 == 1) {
-        dst = D_00182874 + y + x;
-        base = D_00182874;
+    } else if (gTextMapSelect == 1) {
+        dst = gTextTileMap + y + x;
+        base = gTextTileMap;
         limit = D_00182878;
     } else {
-        dst = D_00182870 + y + x;
-        base = D_00182870;
-        limit = D_00182874;
+        dst = gTextWork + y + x;
+        base = gTextWork;
+        limit = gTextTileMap;
     }
     switch (D_0017FAD0) {
     case 0:
@@ -192,7 +192,7 @@ void func_0017ABC0(u16 code, s32 stride, s32 x, s32 y) {
                 }
                 switch (D_0017FAD0) {
                 case 1:
-                    if (under >= D_00182870 && under < D_00183188) {
+                    if (under >= gTextWork && under < D_00183188) {
                         *under = 0xF000;
                         if (*(dst - 1) != D_0017FACC) {
                             *(dst - 1) = 0xF000;
@@ -209,7 +209,7 @@ void func_0017ABC0(u16 code, s32 stride, s32 x, s32 y) {
                     }
                     /* fall through */
                 case 0:
-                    if (shade >= D_00182870 && shade < D_00183188) {
+                    if (shade >= gTextWork && shade < D_00183188) {
                         *shade = 0xF000;
                     }
                     break;

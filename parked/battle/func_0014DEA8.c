@@ -1,5 +1,6 @@
-/* Parked: score 560 (permuter). The tutorial window's choices and cursor; two saved registers are exchanged and the cursor's corner stores are ordered differently. */
+/* Parked: score 60 (permuter). The tutorial window's choices and cursor; two saved registers are exchanged and the cursor's corner stores are ordered differently. */
 #include "common.h"
+#pragma oldas
 
 typedef struct  {
     f32 x0;
@@ -36,10 +37,10 @@ typedef struct  {
     s32 flags;
 } Tutorial;
 extern Tutorial *gTutorial;
-extern u8 *D_00161AD4;
+extern u8 *btlMenuTextures;
 extern s32 btlFrameCount;
-extern void func_0014E238(s32 *);
-extern void func_0014E528(s32 *);
+extern void TutorialSpotlightDraw(s32 *);
+extern void TutorialArrowDraw(s32 *);
 extern void func_0013D898(Box *);
 
 inline float inline_fn(Box *arg0, Tutorial *arg1) {
@@ -50,7 +51,7 @@ inline float inline_fn2() {
     return 100.0f / 65.0f;
 }
 
-void func_0014DEA8(void) {
+void TutorialDraw(void) {
     Tutorial *tutorial = gTutorial;
     Quad quad;
     Box *box;
@@ -59,12 +60,12 @@ void func_0014DEA8(void) {
     if (tutorial == 0) {
         return;
     }
-    ((void (*)(u8 *)) (*((s32 *) 0x100A14)))(tutorial->pane);
+    ((s32 (*)(u8 *)) (*((s32 *) 0x100A14)))(tutorial->pane);
     if (tutorial->focus != 0) {
-        func_0014E238(&tutorial->focus);
+        TutorialSpotlightDraw(&tutorial->focus);
     }
     if (tutorial->flags & 1) {
-        func_0014E528(&tutorial->flags);
+        TutorialArrowDraw(&tutorial->flags);
     }
     box = &tutorial->box;
     if (tutorial->state == 0) {
@@ -98,7 +99,7 @@ void func_0014DEA8(void) {
     quad.y1 = quad.y0 + 24.0f;
     ((void (*)(Quad *, f32)) (*((s32 *) 0x100600)))(&quad, inline_fn2());
     if (tutorial->cursor != 0) {
-        ((void (*)(u8 *)) (*((s32 *) 0x100A14)))(D_00161AD4);
+        ((s32 (*)(u8 *)) (*((s32 *) 0x100A14)))(btlMenuTextures);
         ((void (*)(s32, u32)) (*((s32 *) 0x1009F4)))(1, color);
         if (tutorial->cursor == 1) {
             quad.u0 = 0.2109375f;

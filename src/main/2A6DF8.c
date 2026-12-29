@@ -3,13 +3,13 @@
 
 extern s32 RemoveDmacHandler(s32, s32);
 extern s32 DisableDmac(s32);
-extern s32 D_003FA73C;
+extern s32 _sceSifCmdInitDone;
 extern s32 _sceSifCmdDmacHandlerId;
 
 void sceSifExitCmd(void) {
     DisableDmac(5);
     RemoveDmacHandler(5, _sceSifCmdDmacHandlerId);
-    D_003FA73C = 0;
+    _sceSifCmdInitDone = 0;
 }
 
 typedef struct {
@@ -19,7 +19,7 @@ typedef struct {
 } S;
 extern S _sceSifCmdData;
 
-s32 func_002A6E30(s32 a, s32 b) {
+s32 sceSifSetCmdBuffer(s32 a, s32 b) {
     s32 old = _sceSifCmdData.unk14;
 
     _sceSifCmdData.unk14 = a;

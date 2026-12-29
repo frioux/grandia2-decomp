@@ -57,7 +57,7 @@ typedef struct {
     s32 unk4;
     s32 unk8;
 } W;
-extern W D_002E4F48;
+extern W sysWarningFontGlyphs;
 extern W *sysTextFont;
 extern void *sysTextImage;
 extern u8 sysTextTexInfo[], sysTextTexName[], sysTextTexlist[];
@@ -72,7 +72,7 @@ extern void njReLoadTextureNum(s32, void *, s32, s32);
 extern void sysWarningQuadInit(s32, s32);
 
 void sysWarningTextInit(void) {
-    sysTextFont = &D_002E4F48;
+    sysTextFont = &sysWarningFontGlyphs;
     sysTextFont->unk0 = func_0025EE50(0);
     sysTextFont->unk4 = 4;
     sysTextImage = memAlloc(0x100000);

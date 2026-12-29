@@ -17,9 +17,9 @@ void func_0193C318(s32 a0) {
         M(f32, ((struct { u8 pad[20]; struct { s32 a; } e[1]; } *)v4)->e[v8].a, 0xc) = 0.1f;
         v8 = (v8 + 1);
     }
-    M(s32, v4, 0x6c) = func_001217A0(0x10000);
-    func_00121A68(M(s32, v4, 0x6c), 0.0f, -1e+03f, 0.0f);
-    func_00121B18(M(s32, v4, 0x6c), 1.0f, 2.0f, 1.2f, 6.0f);
-    func_00121B68(M(s32, v4, 0x6c), 3e+03f, 4e+03f);
+    M(s32, v4, 0x6c) = EnvLightAlloc(0x10000);
+    EnvLightSetPosition(M(s32, v4, 0x6c), 0.0f, -1e+03f, 0.0f);
+    EnvLightSetColor(M(s32, v4, 0x6c), 1.0f, 2.0f, 1.2f, 6.0f);
+    EnvLightSetRange(M(s32, v4, 0x6c), 3e+03f, 4e+03f);
     M(s32, v4, 0x70) = 0;
 }

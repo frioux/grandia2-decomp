@@ -31,7 +31,7 @@ extern s32 pdVmsLcdWrite();
 extern s32 vmsLcdFrame;
 extern s32 vmsLcdLastFrame;
 extern u8 vmsLcdShown[];
-extern u8 D_002E4ED8[];
+extern u8 padPortIds[];
 extern u8 vmsLcdHandles[];
 
 void vmsLcdUpdate(s32 arg0) {
@@ -45,7 +45,7 @@ void vmsLcdUpdate(s32 arg0) {
     for (i = 0; i < 8; i++) {
         spr = pdVmsLcdIsReady(vmsLcdHandles[i]);
         if (spr == 1) {
-            u8 *p = pdGetPeripheral(D_002E4ED8[i >> 1]);
+            u8 *p = pdGetPeripheral(padPortIds[i >> 1]);
             s32 a = **(s32 **)(p + 0x30);
 
             if (a == spr && (*(s32 *)(p + 4) & 0xF06FE) == 0xF06FE) {

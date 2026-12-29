@@ -12,7 +12,7 @@ typedef struct {
 
 extern ScreenFade endingFade;
 
-void func_00179438(s32 mode) {
+void FadeBegin(s32 mode) {
     switch (mode) {
     case 0:
         endingFade.active = 1;
@@ -43,9 +43,9 @@ typedef struct {
     u8 unk0[0x2000];
     FlashVertex v[4];
 } FlashPacket;
-extern FlashPacket *D_0018285C;
+extern FlashPacket *gEndingWorkBuffer;
 
-void func_001794A0(Flash *f) {
+void FadeDraw(Flash *f) {
     FlashPacket *p;
     FlashVertex *v;
     u32 alpha;
@@ -61,7 +61,7 @@ void func_001794A0(Flash *f) {
         if (endingFade.alpha <= 0.0f) {
             endingFade.alpha = 0.0f;
         }
-        p = D_0018285C;
+        p = gEndingWorkBuffer;
         v = p->v;
         alpha = (s32)(f->alpha * 255.0f);
         if ((s32)alpha != 0) {

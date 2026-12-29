@@ -3,7 +3,7 @@
 
 extern CamPad *gFieldPad;
 
-void func_00212D90(void) {
+void CamPadTurnUpdate(void) {
     if (!(camField.flags & 1)) {
         CamPadTurn(gFieldPad, &camField);
     }

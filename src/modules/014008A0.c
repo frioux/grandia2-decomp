@@ -10,7 +10,7 @@ extern s32 func_01400348(s32);
 extern s32 func_014007B8(s32);
 extern s32 func_01400EA8(s32, s32);
 extern s32 func_014014E0();
-extern s32 func_01401A00();
+extern s32 BtlMod140CameraShot();
 
 void func_014008A0(s32 a0) {
     s32 v4;
@@ -24,11 +24,11 @@ void func_014008A0(s32 a0) {
     case 0:
         switch (M(s32, a0, 0x54)) {
         case 0:
-            if (!(func_00158A78(a0))) {
+            if (!(BtlEnemyMoveBegin(a0))) {
                 return;
             } else {
                 M(s32, a0, 0x4c) = 0;
-                M(s32, a0, 0x118) = func_0010F410(0xd30);
+                M(s32, a0, 0x118) = BattleAlloc(0xd30);
                 v4 = M(s32, a0, 0x118);
                 M(s32, v4, 0x8) = 1;
                 M(s32, v4, 0xdc) = 0;
@@ -41,7 +41,7 @@ void func_014008A0(s32 a0) {
                 M(s32, a0, 0x54)++;
             }
         case 1:
-            func_0010C1B0(a0);
+            BtlUnitTurnToTarget(a0);
             func_01400348(a0);
             if (!(M(s32, v4, 0x8))) {
                 M(s32, a0, 0x50)++;
@@ -67,7 +67,7 @@ void func_014008A0(s32 a0) {
             if (KeyListFind(a0, 3, 0)) {
                 func_01400108(a0, v4);
                 M(s32, v4, 0xe8) = SePlayHeld(0x61d, 0);
-                CameraStart(0, 64, a0, func_01401A00);
+                CameraStart(0, 64, a0, BtlMod140CameraShot);
                 M(s32, a0, 0x104) = func_014014E0;
                 M(s32, a0, 0x54)++;
             }
@@ -90,11 +90,11 @@ void func_014008A0(s32 a0) {
             M(f32, a0, 0x38) = M(f32, a0, 0x40) = 0.0f;
             M(f32, a0, 0x44) = (((f32)((u32)(M(s32, M(s32, a0, 0x28), 0x4)))) - 1.0f);
             if (*(s32 *)(*(s32 *)gSpecialBattlePtr) < 101) {
-                func_0010C988(((u8 *)v10), 1);
+                BtlFindOpenSpots(((u8 *)v10), 1);
                 M(f32, a0, 0x8c) = v10[0];
                 M(f32, a0, 0x94) = v10[1];
             }
-            func_00158C98(a0);
+            BtlEnemyStartRecovery(a0);
             func_014007B8(a0);
             break;
         }

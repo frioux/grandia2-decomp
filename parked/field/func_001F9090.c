@@ -11,7 +11,7 @@ typedef struct {
 extern Entry D_00239380[];
 extern char D_00244578[];
 extern char *FieldStaticAlloc32(s32);
-extern void FieldGdFsCloseRetry(char *);
+extern void FieldGdFsChangeDirRetry(char *);
 extern void FieldAfsLoadPartitionRetry(s32, s32, char *, u16);
 
 void func_001F9090(void) {
@@ -23,7 +23,7 @@ void func_001F9090(void) {
     buffer = FieldStaticAlloc32(0xC18);
     offset = 0;
 //E
-    FieldGdFsCloseRetry(D_00244578);
+    FieldGdFsChangeDirRetry(D_00244578);
     {
         s32 kind;
 

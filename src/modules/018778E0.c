@@ -21,11 +21,11 @@ void func_018778E0(s32 a0) {
             M(f32, a0, 0x10c) = (((((f32)(syRand())) / 32768.0f) * 1e+01f) + 15.0f);
             M(s32, a0, 0x54)++;
         case 1:
-            func_0012A5B0(a0, (((M(s32, a0, 0xa8)) + 0x8000) & 0xffff), M(f32, a0, 0x10c), 3);
+            BtlUnitMoveDir(a0, (((M(s32, a0, 0xa8)) + 0x8000) & 0xffff), M(f32, a0, 0x10c), 3);
             M(f32, a0, 0x84) = (M(f32, a0, 0x84) + M(f32, a0, 0x108));
             if (M(f32, a0, 0x84) <= 0.0f) {
                 M(s32, a0, 0x84) = 0;
-                func_0011A2C8(a0, 64);
+                BtlUnitSetState(a0, 64);
             } else {
                 M(f32, a0, 0x108) = (M(f32, a0, 0x108) - 1.0f);
             }

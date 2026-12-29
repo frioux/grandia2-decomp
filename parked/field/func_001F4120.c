@@ -22,10 +22,10 @@ typedef struct Gimmick {
     Part *model;
 } Gimmick;
 
-Part *func_0021C850(void *, s32);
+Part *ChrModelGetPartByIndex(void *, s32);
 
 /* Plays one frame of a gimmick giving way; says whether it has finished. */
-s32 func_001F4120(Gimmick *g, s32 t) {
+s32 FldTreasureTakeStep(Gimmick *g, s32 t) {
 
     s32 kind = g->kind;
     s32 open = g->open;
@@ -47,7 +47,7 @@ s32 func_001F4120(Gimmick *g, s32 t) {
             }
         } else if (open == 1) {
             if (t < 20) {
-                Part *p = func_0021C850(g->model, 1);
+                Part *p = ChrModelGetPartByIndex(g->model, 1);
                 p->flags &= ~2;
                 if (p != 0) {
                     p->rot -= 0x333;
@@ -70,7 +70,7 @@ s32 func_001F4120(Gimmick *g, s32 t) {
                 return 0;
             }
         } else {
-            Part *p = func_0021C850(g->model, 1);
+            Part *p = ChrModelGetPartByIndex(g->model, 1);
             if (t < 20) {
                 p->flags ^= 8;
                 return 0;

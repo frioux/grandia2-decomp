@@ -7,7 +7,7 @@
 typedef struct {
     char *data; /* address of the block */
     s32 size;
-    u32 kind;  /* 1: in use, 2: descriptor in use, 4: can be given back */
+    s32 kind;  /* 1: in use, 2: descriptor in use, 4: can be given back */
     s32 extra; /* bytes that could be given back */
 } HeapNode;
 

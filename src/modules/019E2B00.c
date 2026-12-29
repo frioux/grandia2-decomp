@@ -4,7 +4,7 @@
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
 
-void func_019E2B00(s32 a0) {
+void FxMod19ESpawn(s32 a0) {
     s32 v4;
     s32 v8;
     f32 vC;

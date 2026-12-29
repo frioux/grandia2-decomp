@@ -20,16 +20,16 @@ typedef struct {
     u64 testaddr;
 } DrawEnv;
 
-s16 func_00286C98(s16, s16, s16);
+s16 sceGszbufaddr(s16, s16, s16);
 
 s32 sceGsSetDefDrawEnv(DrawEnv *draw, s16 psm, s16 w, s16 h, s16 ztest, s16 zpsm) {
     draw->frameaddr = 0x4C;
     draw->frame = ((u64)(((w + 63) >> 6) & 0x3F) << 16) | ((u64)(psm & 0xF) << 24);
     draw->zbufaddr = 0x4E;
     if (ztest == 0) {
-        draw->zbuf = (u64)func_00286C98(psm, w, h) | ((u64)(zpsm & 0xF) << 24) | ((u64)1 << 32);
+        draw->zbuf = (u64)sceGszbufaddr(psm, w, h) | ((u64)(zpsm & 0xF) << 24) | ((u64)1 << 32);
     } else {
-        draw->zbuf = (u64)func_00286C98(psm, w, h) | ((u64)(zpsm & 0xF) << 24);
+        draw->zbuf = (u64)sceGszbufaddr(psm, w, h) | ((u64)(zpsm & 0xF) << 24);
     }
     draw->xyoffsetaddr = 0x18;
     draw->xyoffset = (((u64)2048 - (s16)(w >> 1)) << 4) | (((u64)2048 - (s16)(h >> 1)) << 36);

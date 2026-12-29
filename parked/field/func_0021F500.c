@@ -1,7 +1,7 @@
 /* score 95 - the copy of the table address lands in another register */
 #include "common.h"
 
-extern s32 D_00249508;
+extern s32 gFldBgHeapBlock;
 extern u32 gFldBgList;
 
 u32 func_0021F500(u32 table) {
@@ -16,6 +16,6 @@ u32 func_0021F500(u32 table) {
     } else {
         aligned = end;
     }
-    D_00249508 = 0;
+    gFldBgHeapBlock = 0;
     return aligned;
 }

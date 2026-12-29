@@ -1,10 +1,10 @@
 #include "common.h"
 #include "battle.h"
 
-extern s32 D_001703C0;
-extern s32 D_001703C8;
+extern s32 btlUnitInfo;
+extern s32 btlSelectMenuMemory;
 
-void func_0013E0E8(void) {
-    D_001703C0 = 0;
-    D_001703C8 = -1;
+void BtlUnitInfoInit(void) {
+    btlUnitInfo = 0;
+    btlSelectMenuMemory = -1;
 }

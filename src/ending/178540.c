@@ -3,7 +3,7 @@
 
 f32 InvSqrt(f32);
 
-void func_00178540(f32 *in, f32 *out) {
+void VecSnapToAxisEnding(f32 *in, f32 *out) {
     /* matching quirk: a post-increment and then offsets from it */
     f32 x = *in++;
     f32 z = in[1];
@@ -37,31 +37,31 @@ void func_00178540(f32 *in, f32 *out) {
 }
 
 extern s32 D_0017FA00;
-extern s32 D_0017FC24;
-extern volatile s32 D_0017FC2C;
+extern s32 gEndingResult;
+extern volatile s32 gEndingVsyncCount;
 
 void func_0017E078(void);
-void func_00178740(void);
-void func_00178A30(void);
-s32 func_00178CF0(void);
+void EndingInit(void);
+void EndingShutdown(void);
+s32 EndingUpdate(void);
 
-s32 func_00178668(void) {
+s32 EndingMain(void) {
     s32 done;
 
     func_0017E078();
     njSetBorderColor(0);
-    func_00178740();
+    EndingInit();
     D_0017FA00 = 0;
     do {
-        D_0017FC2C = 0;
-        done = func_00178CF0();
-        if ((D_0017FC2C == 0) && (D_0017FC2C == 0)) {
-            while (D_0017FC2C == 0) {
+        gEndingVsyncCount = 0;
+        done = EndingUpdate();
+        if ((gEndingVsyncCount == 0) && (gEndingVsyncCount == 0)) {
+            while (gEndingVsyncCount == 0) {
             }
         }
         vmsLcdUpdateBoot();
         njWaitVSync();
     } while (done == 0);
-    func_00178A30();
-    return D_0017FC24;
+    EndingShutdown();
+    return gEndingResult;
 }

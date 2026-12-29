@@ -37,7 +37,7 @@ void func_01771450(s32 a0, s32 a1) {
                     if (M(s32, v10, 0x4) == M(s32, v8, 0x4)) {
                         v30 = 0;
                         if (M(s32, a1, 0x3f0)) {
-                            func_0011DEB0(M(s32, a0, 0x18), 0);
+                            BtlUnitHitAreaTargets(M(s32, a0, 0x18), 0);
                             M(s32, a1, 0x3f0) = 0;
                             v30 = 1;
                         }

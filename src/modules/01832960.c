@@ -3,7 +3,7 @@
 
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
-extern u8 D_00108310[];
+extern u8 btlEnemiesLeftPtr[];
 extern u8 btlActingUnitPtr[];
 extern u8 btlRewardPtr[];
 extern s32 func_01832808(s32);
@@ -17,14 +17,14 @@ void func_01832960(s32 a0) {
     case 0:
         switch (M(s32, a0, 0x54)) {
         case 0:
-            M(s32, a0, 0x118) = func_0010F410(12);
+            M(s32, a0, 0x118) = BattleAlloc(12);
             v8 = M(s32, a0, 0x118);
             SePlay(21, (a0 + 128));
-            func_0011A370(a0);
+            BtlSchedActStart(a0);
             *(s32 *)(*(s32 *)btlActingUnitPtr) = *(s32 *)a0;
             CameraStart(2, 64, a0, 0);
             SoundSetVolume(126, 128, 240);
-            func_001332E0(0);
+            IpGaugeSetShown(0);
             M(s32, a0, 0x28) = M(s32, v4, 0x38);
             M(s32, a0, 0x2c) = M(s32, v4, 0x4c);
             M(s32, a0, 0x30) = M(s32, a0, 0x34) = M(s32, v4, 0x60);
@@ -55,7 +55,7 @@ void func_01832960(s32 a0) {
             M(s32, a0, 0x34) = 0;
             M(f32, a0, 0x3c) = 0.5f;
             M(f32, a0, 0x68) = 2e+01f;
-            func_00131F40(((M(s32, a0, 0x250)) & 0xffff), (a0 + 128));
+            BtlEnemyDrop(((M(s32, a0, 0x250)) & 0xffff), (a0 + 128));
             if ((((M(s32, a0, 0x250)) & 0xffff) < 3)) {
                 M(s32, *(s32 *)btlRewardPtr, 0x4) = ((M(s32, *(s32 *)btlRewardPtr, 0x4)) + (M(s32, v4, 0xb8)));
             }
@@ -72,18 +72,18 @@ void func_01832960(s32 a0) {
                 } else {
                     M(f32, a0, 0x68) = (M(f32, a0, 0x68) - 3.0f);
                 }
-                func_0012A5B0(a0, ((M(s32, a0, 0xa8)) + 0x8000), M(f32, a0, 0x68), 3);
+                BtlUnitMoveDir(a0, ((M(s32, a0, 0xa8)) + 0x8000), M(f32, a0, 0x68), 3);
             }
             if (KeyListFind(a0, 2, 0)) {
                 M(s32, a0, 0x3c) = 0;
             }
             if (M(f32, a0, 0x3c) <= 0.0f) {
-                if (!((*(s32 *)(*(s32 *)D_00108310) <= 0) || (*(s32 *)(*(s32 *)btlActingUnitPtr) != 12))) {
+                if (!((*(s32 *)(*(s32 *)btlEnemiesLeftPtr) <= 0) || (*(s32 *)(*(s32 *)btlActingUnitPtr) != 12))) {
                     CameraStart(1, 128, 0, 0);
                 }
                 M(s32, a0, 0x50)++;
                 M(s32, a0, 0x54) = 0;
-                func_0011A400(*(s32 *)a0);
+                BtlSchedActFinish(*(s32 *)a0);
                 return;
             }
             break;

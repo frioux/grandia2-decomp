@@ -1,4 +1,4 @@
-/* Parked: score 205 (permuter). The motion is loaded before the events on the disc. */
+/* Parked: score 155. The three loads of the motion reset are in another order. */
 #include "common.h"
 #include "slots.h"
 
@@ -10,7 +10,7 @@ typedef struct  {
     s32 index;
     u8 unk4[0x24];
     Motion *motion;
-    s32 unk2C;
+    s32 sound;
     s32 unk30;
     s32 unk34;
     f32 frame;
@@ -44,33 +44,36 @@ struct ActorData {
     u8 unk40[0x10];
     s32 unk50;
 };
-extern s32 D_001660B8[];
+extern s32 btlUnitPendingReflect[];
 extern void ShakeOffset(Actor *actor, f32 x, f32 y, f32 z);
-extern void func_0011A2C8(void *object, s32 command);
+extern void BtlUnitSetState(void *object, s32 command);
 
-void func_001577C8(Actor *actor) {
-    Motion *new_var2;
-    u32 new_var3;
-    f32 new_var;
+static inline void SetMotion(Actor *actor, Motion *motion, s32 flags, f32 start) {
+    u32 frames = motion->frames;
+
+    if (start < 0.0f) {
+        start = 0.0f;
+    }
+    actor->motion = motion;
+    actor->unk34 = flags;
+    actor->unk30 = flags;
+    actor->last = start;
+    actor->frame = start;
+    actor->end = (f32)frames - 1.0f;
+}
+
+void BtlEnemyStateHitBlocked(Actor *actor) {
     struct ActorData *data = actor->data;
     if (actor->delay == 0) {
         switch (actor->step) {
-            case 0: {
-                s32 events = data->unk50;
-                Motion *motion = new_var2 = data->motion;
-                actor->motion = motion;
-                actor->unk34 = events;
-                D_001660B8[actor->index] = 0;
+            case 0:
+                actor->sound = data->unk3C;
+                btlUnitPendingReflect[actor->index] = 0;
                 actor->timer = 1;
-                new_var = (actor->last = 0.0f);
-                new_var3 = motion->frames;
-                actor->unk2C = data->unk3C;
-                actor->unk30 = events;
-                actor->frame = new_var;
-                actor->last = (actor->end = new_var3 - 1.0f);
+                SetMotion(actor, data->motion, data->unk50, 0.0f);
                 actor->unk30 = (actor->unk34 = 0);
                 actor->step++;
-            }
+                actor->last = actor->end;
             case 1: {
                 f32 x = njSin(actor->angle) * 5.0f;
                 ShakeOffset(actor, x, 0.0f, njCos(actor->angle) * 5.0f);
@@ -85,7 +88,7 @@ void func_001577C8(Actor *actor) {
                 if ((actor->frame == actor->last) || (actor->timer >= 0x32)) {
                 actor->speed = 0;
                 actor->frame = actor->last;
-                func_0011A2C8(actor, 0x40);
+                BtlUnitSetState(actor, 0x40);
             }
                 break;
         }

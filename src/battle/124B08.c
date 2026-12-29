@@ -1,7 +1,7 @@
 #include "common.h"
 
-extern f32 D_00161AAC;
+extern f32 btlFlareStrength;
 
-void func_00124B08(void) {
-    D_00161AAC = 1.0f;
+void EnvFlareInit(void) {
+    btlFlareStrength = 1.0f;
 }

@@ -6,7 +6,7 @@ void gdFsGetSysHn(void) {
 void func_00255090(void) {
 }
 
-s32 func_00255098(void) {
+s32 gdFsGetTransStat(void) {
     return 0;
 }
 

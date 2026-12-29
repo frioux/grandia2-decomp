@@ -3,9 +3,9 @@
 #include "battle.h"
 
 extern SndManager gSndManager;
-extern s32 D_002467DC;
-extern s32 D_002467E0;
-extern s32 D_002467E4;
+extern s32 gSndAmbientNumber;
+extern s32 gSndAmbientHandle;
+extern s32 gSndAmbientVolume;
 
 void SndSaveAmbient(void) {
     s32 i;
@@ -21,9 +21,9 @@ void SndSaveAmbient(void) {
                 if (status.type == 4) {
                     if (status.bank == 0xE && found == 0) {
                         found = 1;
-                        D_002467E0 = i;
-                        D_002467DC = slot->sound;
-                        D_002467E4 = (status.unk4 >> 8) - 1;
+                        gSndAmbientHandle = i;
+                        gSndAmbientNumber = slot->sound;
+                        gSndAmbientVolume = (status.position >> 8) - 1;
                     }
                 } else if (!(gSndManager.slots[i].flags & 1)) {
                     slot->used = 0;
@@ -34,6 +34,6 @@ void SndSaveAmbient(void) {
         }
     }
     if (found == 0) {
-        D_002467DC = 0;
+        gSndAmbientNumber = 0;
     }
 }

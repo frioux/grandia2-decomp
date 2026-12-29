@@ -1,16 +1,16 @@
 #include "common.h"
 
-extern void func_0017D1A8(s32);
-extern s32 D_00182870;
-extern s32 D_0018287C;
-extern s32 D_00182880;
-extern s32 D_00182884;
+extern void EndingHeapFree(s32);
+extern s32 gTextWork;
+extern s32 gFontGlyphs;
+extern s32 gFontCodeTable;
+extern s32 gFontMargins;
 
-void func_00179880(s32 arg0) {
+void TextFree(s32 arg0) {
     if (arg0 != 0) {
-        func_0017D1A8(D_0018287C);
-        func_0017D1A8(D_00182880);
-        func_0017D1A8(D_00182884);
+        EndingHeapFree(gFontGlyphs);
+        EndingHeapFree(gFontCodeTable);
+        EndingHeapFree(gFontMargins);
     }
-    func_0017D1A8(D_00182870);
+    EndingHeapFree(gTextWork);
 }

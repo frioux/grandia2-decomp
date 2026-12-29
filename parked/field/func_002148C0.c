@@ -15,37 +15,37 @@ typedef struct  {
     f32 near;
     f32 far;
 } S239DB8;
-extern S239E28 D_00239E28;
+extern S239E28 gFieldDisplay;
 extern volatile S239DB8 camField;
 extern f32 D_002493F8;
 extern f32 D_002493FC;
-extern f32 D_00249400;
-extern f32 D_00249404;
-extern f32 D_00249408;
-extern f32 D_0024940C;
-extern f32 D_00249410;
-extern f32 D_00249414;
+extern f32 gViewRadiusScaleX;
+extern f32 gViewSlopeX;
+extern f32 gViewRadiusScaleY;
+extern f32 gViewSlopeY;
+extern f32 gViewFarZ;
+extern f32 gViewNearZ;
 
-void func_002148C0(void) {
+void ViewFrustumUpdate(void) {
     f32 width;
     f32 height;
     f32 cosine;
     s32 temp_new;
-    width = (D_00239E28.width * 0.5f) - 15.0f;
+    width = (gFieldDisplay.width * 0.5f) - 15.0f;
     D_002493F8 = *(*((f32 **) 0x102020));
-    height = (D_00239E28.height * 0.5f) - 18.0f;
+    height = (gFieldDisplay.height * 0.5f) - 18.0f;
     width /= D_002493F8;
     D_002493FC = *(*((f32 **) 0x102024));
     height /= D_002493FC;
-    temp_new = D_00239E28.unk18;
+    temp_new = gFieldDisplay.unk18;
     width /= temp_new;
     height /= temp_new;
     cosine = (*((f32 (**)()) cosfSlot))((*((f32 (**)(f32)) atanfSlot))(width), temp_new);
-    D_00249404 = width;
-    D_00249400 = 1.0f / cosine;
+    gViewSlopeX = width;
+    gViewRadiusScaleX = 1.0f / cosine;
     cosine = cosf((*((f32 (**)()) atanfSlot))());
-    D_0024940C = height;
-    D_00249408 = 1.0f / cosine;
-    D_00249410 = __builtin_fabsf(camField.far);
-    D_00249414 = __builtin_fabsf(camField.near);
+    gViewSlopeY = height;
+    gViewRadiusScaleY = 1.0f / cosine;
+    gViewFarZ = __builtin_fabsf(camField.far);
+    gViewNearZ = __builtin_fabsf(camField.near);
 }

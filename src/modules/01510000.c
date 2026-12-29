@@ -7,9 +7,9 @@ extern u8 gItemsPtr[];
 extern u8 gPartyMovesPtr[];
 extern u8 btlUnitsPtr[];
 extern u8 btlUnitMaskPtr[];
-extern s32 func_01510910();
+extern s32 FxMod151Update();
 
-s32 func_01510000(s32 a0) {
+s32 FxMod151Entry(s32 a0) {
     s32 v4;
     s32 v8;
     s32 vC;
@@ -20,7 +20,7 @@ s32 func_01510000(s32 a0) {
     f32 v20;
     f32 v24;
     f32 v28;
-    M(s32, a0, 0x14) = func_0010F410(0x3ad0);
+    M(s32, a0, 0x14) = BattleAlloc(0x3ad0);
     v4 = M(s32, a0, 0x14);
     v8 = 0;
     while (v8 < 12) {
@@ -85,7 +85,7 @@ s32 func_01510000(s32 a0) {
             if (v20 < M(f32, v10, 0x88)) {
                 v20 = M(f32, v10, 0x88);
             }
-            v28 = func_00118688(vC);
+            v28 = BtlUnitTop(vC);
             if (v24 < v28) {
                 v24 = v28;
             }
@@ -110,5 +110,5 @@ s32 func_01510000(s32 a0) {
         v10 = (v10 + 0x254);
     }
     M(f32, v4, 0x10) = v28;
-    return func_01510910;
+    return FxMod151Update;
 }

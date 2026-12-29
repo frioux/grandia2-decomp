@@ -12,7 +12,7 @@ void njYawCameraInterest(void) {
     scePrintf(D_003FD1F8);
 }
 
-void func_0025DBF0(s32 value) {
+void thSetPolygonSortEnabled(s32 value) {
     thPolygonSortEnabled = value;
 }
 

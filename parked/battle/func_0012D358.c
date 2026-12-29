@@ -16,7 +16,7 @@ typedef struct {
     u8 padC[4];
 } Mark0012D358;
 
-/* func_001191E8's sprite and frame */
+/* BtlSpriteDraw3d's sprite and frame */
 typedef struct {
     f32 width, height;
     s32 angle;
@@ -30,18 +30,18 @@ typedef struct {
     f32 u0, v0, u1, v1;
 } Frame0012D358;
 
-extern Mark0012D358 D_16E9D8[];
+extern Mark0012D358 fxCastAuras[];
 extern Frame0012D358 D_00165D50;
-extern s32 D_00161AC0;
+extern s32 btlFxTexList;
 extern u32 __fixunssfsi(f32);
 extern f32 *UnitPartPosition(s32, s32);
-extern void func_001191E8(Sprite0012D358 *, Frame0012D358 *, f32, f32, f32, f32);
+extern void BtlSpriteDraw3d(Sprite0012D358 *, Frame0012D358 *, f32, f32, f32, f32);
 
 #define BLEND(a, b) njColorBlendingMode(a, b)
 #define COLOUR(a) njSetQuadTexture(0x11, (__fixunssfsi(a) & 0xFF000000) | 0xFFFFFF)
 
-void func_0012D358(Unit0012D358 *unit) {
-    Mark0012D358 *mark = &D_16E9D8[unit->id];
+void FxCastAuraDraw(Unit0012D358 *unit) {
+    Mark0012D358 *mark = &fxCastAuras[unit->id];
     Sprite0012D358 sprite;
     f32 *pos;
     f32 rise;
@@ -58,7 +58,7 @@ void func_0012D358(Unit0012D358 *unit) {
     njFogDisable();
     BLEND(0, 8);
     BLEND(1, 0xA);
-    (*(void (**)(s32 *)) njSetTextureSlot)(&D_00161AC0);
+    (*(void (**)(s32 *)) njSetTextureSlot)(&btlFxTexList);
     njQuadTextureStart(1);
     t = mark->time;
     if (t < 0.4f) {
@@ -94,14 +94,14 @@ void func_0012D358(Unit0012D358 *unit) {
     sprite.angle = 0;
     D_00165D50.originY = D_00165D50.height + rise + unit->size * 0.2f;
     for (i = 0; i < 7; i++) {
-        func_001191E8(&sprite, &D_00165D50, pos[0], pos[1], pos[2], 0.0f);
+        BtlSpriteDraw3d(&sprite, &D_00165D50, pos[0], pos[1], pos[2], 0.0f);
         sprite.angle += 0x2492;
     }
     sprite.angle = 0x1249;
     D_00165D50.height *= 0.7f;
     D_00165D50.originY = D_00165D50.height + rise + unit->size * 0.2f;
     for (i = 0; i < 7; i++) {
-        func_001191E8(&sprite, &D_00165D50, pos[0], pos[1], pos[2], 0.0f);
+        BtlSpriteDraw3d(&sprite, &D_00165D50, pos[0], pos[1], pos[2], 0.0f);
         sprite.angle += 0x2492;
     }
     njQuadTextureEnd();

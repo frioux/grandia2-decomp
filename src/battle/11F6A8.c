@@ -1,10 +1,10 @@
 #include "common.h"
 #include "slots.h"
 
-extern s32 D_0016D4DC;
-extern s32 D_0016D4E4;
+extern s32 fxHitRingTexList;
+extern s32 fxHitFlashTexList;
 
-void func_0011F6A8(void) {
-    njReleaseTexture(D_0016D4DC);
-    njReleaseTexture(D_0016D4E4);
+void FxHitRelease(void) {
+    njReleaseTexture(fxHitRingTexList);
+    njReleaseTexture(fxHitFlashTexList);
 }

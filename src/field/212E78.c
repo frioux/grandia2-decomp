@@ -6,7 +6,7 @@ extern u8 D_00239DBC[];
 extern u8 D_00239DC8[];
 extern f32 D_00239E30;
 
-u8 *func_00212E78(void) {
+u8 *CamGetEye(void) {
     return D_00239DBC;
 }
 

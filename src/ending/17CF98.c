@@ -4,7 +4,7 @@
 
 extern SoundWork endingSndManager;
 
-s32 SoundSetVoiceKeep(s32 id, s32 keep) {
+s32 SoundSetLoop(s32 id, s32 keep) {
     s32 i;
     SoundStatus status;
     Voice *voice;

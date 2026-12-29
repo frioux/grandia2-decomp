@@ -1,12 +1,12 @@
 #include "common.h"
 #include "slots.h"
 
-extern void EvtScnrInputUpdate(s32);
+extern void McUnmount(s32);
 extern void func_00204B58();
 
-void func_00204C08(s32 arg0) {
+void SaveCardClose(s32 arg0) {
     func_00204B58();
-    EvtScnrInputUpdate(arg0);
+    McUnmount(arg0);
 }
 
 typedef struct  {
@@ -22,10 +22,10 @@ typedef struct  {
     s32 unk4C;
     u8 pad50[0xC];
 } S204C30Slot;
-extern s32 D_00237298;
+extern s32 gMenuCardStep;
 extern S204C30Slot *gMcWork;
 extern s32 gMcOperation;
-extern s32 D_0024738C;
+extern s32 gMcUpdateFrames;
 extern S204C30Info *McGetWork();
 extern void EvtScnrFlagSet(s32, s32);
 extern void SaveFileName(u8, char *);
@@ -33,7 +33,7 @@ extern void SaveFileName(u8, char *);
 void McUpdate(s32 slot, s32 file) {
     char name[0x20];
     S204C30Info *info;
-    D_0024738C++;
+    gMcUpdateFrames++;
     info = McGetWork(slot);
     EvtScnrFlagSet(0x8D0, 0);
     switch (gMcOperation) {
@@ -69,7 +69,7 @@ void McUpdate(s32 slot, s32 file) {
                 } else {
                     *(*((s32 **) 0x104010)) = 1;
                 }
-                D_0024738C = 0;
+                gMcUpdateFrames = 0;
             }
         }
         while (0); /* matching quirk */
@@ -84,7 +84,7 @@ void McUpdate(s32 slot, s32 file) {
             break;
     }
     if (((*(*((s32 **) 0x104010))) == 1) || ((*(*((s32 **) 0x104010))) == 2)) {
-        if (D_0024738C >= 15) {
+        if (gMcUpdateFrames >= 15) {
             if (slot) {
                 *(*((s32 **) 0x104010)) = 0;
             } else {
@@ -117,8 +117,8 @@ void McUpdate(s32 slot, s32 file) {
         }
             break;
         case 6:
-            if (D_00237298 == 1) {
-            D_00237298 = 2;
+            if (gMenuCardStep == 1) {
+            gMenuCardStep = 2;
         }
             break;
     }

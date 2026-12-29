@@ -14,29 +14,29 @@ typedef struct {
     s32 count;
 } List17B830;
 
-extern Item17B830 D_00189EC0[];
+extern Item17B830 titleTextTexNames[];
 extern List17B830 titleTextTexList;
-extern u8 *D_0018BA88;
-extern s32 func_0017B390();
-extern s32 func_00184F48();
-extern s32 func_00184FC0();
-extern s32 func_00185008();
-extern u8 *func_00185278();
-extern s32 func_001852A0();
+extern u8 *gCardFaceTextureData;
+extern s32 TitleLoadTexture();
+extern s32 TitleAfsOpenRetry();
+extern s32 TitleAfsReadStart();
+extern s32 TitleAfsGetState();
+extern u8 *TitleHeapAlloc();
+extern s32 TitleHeapFree();
 
-void func_0017B830(void) {
+void CardLoadFaceTextures(void) {
     Tex17B830 tex[8];
-    s32 file = func_00184F48(0xA0, 0xB);
+    s32 file = TitleAfsOpenRetry(0xA0, 0xB);
     s32 sectors = (*(s32 (**)(s32))afsGetSectorsSlot)(file);
     u8 *p;
     s32 i;
 
-    D_0018BA88 = func_00185278(sectors << 11);
-    func_00184FC0(file, sectors, D_0018BA88);
-    while (func_00185008(file) != 3) {
+    gCardFaceTextureData = TitleHeapAlloc(sectors << 11);
+    TitleAfsReadStart(file, sectors, gCardFaceTextureData);
+    while (TitleAfsGetState(file) != 3) {
     }
     (*(void (**)(s32))afsCloseSlot)(file);
-    p = D_0018BA88;
+    p = gCardFaceTextureData;
     p += 4;
     p += *(s32 *)p + 4;
     for (i = 0; i < 7; i++) {
@@ -55,11 +55,11 @@ void func_0017B830(void) {
         h = *(s16 *)p;
         p += 2;
         (*(void (**)(Tex17B830 *, u8 *, s32, s32, s32))njSetTextureInfoSlot)(&tex[i], p, flags | 0x8000, w, h);
-        (*(void (**)(Item17B830 *, Tex17B830 *, u32, u32))njSetTextureNameSlot)(&D_00189EC0[i], &tex[i], 0x8B000000 + i, 0x40800000);
+        (*(void (**)(Item17B830 *, Tex17B830 *, u32, u32))njSetTextureNameSlot)(&titleTextTexNames[i], &tex[i], 0x8B000000 + i, 0x40800000);
         p += size - 8;
     }
-    titleTextTexList.items = D_00189EC0;
+    titleTextTexList.items = titleTextTexNames;
     titleTextTexList.count = 7;
-    func_0017B390(&titleTextTexList);
-    func_001852A0(D_0018BA88);
+    TitleLoadTexture(&titleTextTexList);
+    TitleHeapFree(gCardFaceTextureData);
 }

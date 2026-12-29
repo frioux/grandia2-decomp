@@ -1,11 +1,11 @@
 /* score 22734: a compiling draft from the disc's code, not yet worked on. */
 #include "common.h"
 
-extern s32 func_00255940();
+extern s32 movFloatToFixed4();
 extern s32 vifDirectBegin();
 
-s32 func_00255940();
-s32 func_0025FF88(s32, s32);
+s32 movFloatToFixed4();
+s32 gsGetZbufPage(s32, s32);
 s32 vifAddFlusha(s64);
 s32 vifDirectBegin();
 s32 vifDirectAddQwords(s32 *, s32);
@@ -17,10 +17,10 @@ s32 vifCloseDmaTag();
 extern s32 movTextureBase;
 extern f32 movPosX;
 extern f32 movPosY;
-extern f32 D_0040187C;
-extern f32 D_00401880;
+extern f32 movWidth;
+extern f32 movHeight;
 extern f32 movDepth;
-extern s32 D_00401888;
+extern s32 movVisible;
 extern s32 movHalfWidth;
 extern s32 movHalfHeight;
 extern s32 D_40A760;
@@ -101,7 +101,7 @@ void movDrawFrame(s32 arg0, s32 arg1, s32 arg2) {
     sp4 = arg1 >> 4;
     sp8 = arg2 >> 4;
     sp0 = arg0;
-    if (D_00401888 != 0) {
+    if (movVisible != 0) {
         temp_f1 = 65536.0f - movDepth;
         if (temp_f1 >= 0.0f) {
             var_f0 = temp_f1 + 0.5f;
@@ -126,7 +126,7 @@ void movDrawFrame(s32 arg0, s32 arg1, s32 arg2) {
         sp18 = 0 << 0x20;
         temp_s1_3 = temp_s1_2 + 0x10;
         if (temp_a1 == 0) {
-            temp_v0_2 = func_0025FF88(1, temp_a1) | 0x3A000000;
+            temp_v0_2 = gsGetZbufPage(1, temp_a1) | 0x3A000000;
             *((s64 *) (((s8 *) temp_s1_3) + 8)) = 0x4E;
             *((s64 *) (((s8 *) temp_s1_2) + 0x10)) = temp_v0_2;
             var_s1 = temp_s1_3 + 0x10;
@@ -136,7 +136,7 @@ void movDrawFrame(s32 arg0, s32 arg1, s32 arg2) {
                 goto block_9;
             }
         } else {
-            temp_v0_3 = func_0025FF88(1, temp_a1) | (0x9D00 << 0x11);
+            temp_v0_3 = gsGetZbufPage(1, temp_a1) | (0x9D00 << 0x11);
             *((s64 *) (((s8 *) temp_s1_3) + 8)) = 0x4E;
             *((s64 *) (((s8 *) temp_s1_2) + 0x10)) = temp_v0_3;
             var_s1 = temp_s1_3 + 0x10;
@@ -182,8 +182,8 @@ void movDrawFrame(s32 arg0, s32 arg1, s32 arg2) {
         var_a2 = 0;
         temp_f28 = (2048.0f - ((f32) movHalfWidth)) + movPosX;
         temp_f27 = (2048.0f - ((f32) movHalfHeight)) + movPosY;
-        temp_f22 = D_0040187C / ((f32) arg1);
-        temp_f23 = D_00401880 / ((f32) arg2);
+        temp_f22 = movWidth / ((f32) arg1);
+        temp_f23 = movHeight / ((f32) arg2);
         if (sp4 > 0) {
             temp_f29 = (f32) sp8;
             sp40 = sp8 << 8;
@@ -239,7 +239,7 @@ void movDrawFrame(s32 arg0, s32 arg1, s32 arg2) {
                 *((s64 *) (((s8 *) temp_s1_12) + 8)) = 6;
                 *((s64 *) (((s8 *) temp_s1_13) + 8)) = (s64) ((((0x4134 << 0x10) | 0x1341) << 0x10) | 0x3413);
                 temp_s1_14 = temp_s1_13 + 0x10;
-                *((s32 *) (((s8 *) temp_s1_13) + 0x10)) = func_00255940(sp30, 0x3F000000);
+                *((s32 *) (((s8 *) temp_s1_13) + 0x10)) = movFloatToFixed4(sp30, 0x3F000000);
                 *((s32 *) (((s8 *) temp_s1_14) + 4)) = 8;
                 *((s32 *) (((s8 *) temp_s1_14) + 8)) = 0;
                 *((s32 *) (((s8 *) temp_s1_14) + 0xC)) = 0;
@@ -249,8 +249,8 @@ void movDrawFrame(s32 arg0, s32 arg1, s32 arg2) {
                 *((s32 *) (((s8 *) temp_s1_15) + 0xC)) = (s32) (*((s32 *) (((s8 *) (&movDrawColor)) + 0xC)));
                 *((s32 *) (((s8 *) temp_s1_14) + 0x10)) = (s32) (*((s32 *) 0x40B7E0));
                 temp_s1_16 = temp_s1_15 + 0x10;
-                *((s32 *) (((s8 *) temp_s1_15) + 0x10)) = func_00255940((s64) (temp_f28 + ((temp_f26 * 16.0f) * temp_f22)));
-                *((s32 *) (((s8 *) temp_s1_16) + 4)) = func_00255940((s64) (temp_f27 + ((((f32) var_s3) * temp_f23) * temp_f29)));
+                *((s32 *) (((s8 *) temp_s1_15) + 0x10)) = movFloatToFixed4((s64) (temp_f28 + ((temp_f26 * 16.0f) * temp_f22)));
+                *((s32 *) (((s8 *) temp_s1_16) + 4)) = movFloatToFixed4((s64) (temp_f27 + ((((f32) var_s3) * temp_f23) * temp_f29)));
                 *((s32 *) (((s8 *) temp_s1_16) + 8)) = temp_s4;
                 *((s32 *) (((s8 *) temp_s1_16) + 0xC)) = 0;
                 temp_f1_3 = (f32) ((s32) temp_f22);
@@ -268,7 +268,7 @@ void movDrawFrame(s32 arg0, s32 arg1, s32 arg2) {
                     block_29:
                     var_f12 = 0x41800000;
                 }
-                *((s32 *) (((s8 *) temp_s1_16) + 0x10)) = func_00255940(var_f12);
+                *((s32 *) (((s8 *) temp_s1_16) + 0x10)) = movFloatToFixed4(var_f12);
                 *((s32 *) (((s8 *) temp_s1_17) + 4)) = 8;
                 *((s32 *) (((s8 *) temp_s1_17) + 8)) = 0;
                 *((s32 *) (((s8 *) temp_s1_17) + 0xC)) = 0;
@@ -278,14 +278,14 @@ void movDrawFrame(s32 arg0, s32 arg1, s32 arg2) {
                 *((s32 *) (((s8 *) temp_s1_18) + 8)) = (s32) (*((s32 *) (((s8 *) (&movDrawColor)) + 0x28)));
                 *((s32 *) (((s8 *) temp_s1_18) + 0xC)) = (s32) (*((s32 *) (((s8 *) (&movDrawColor)) + 0x1C)));
                 temp_s1_19 = temp_s1_18 + 0x10;
-                *((s32 *) (((s8 *) temp_s1_18) + 0x10)) = func_00255940((s64) (temp_f21 + (temp_f22 * 16.0f)));
+                *((s32 *) (((s8 *) temp_s1_18) + 0x10)) = movFloatToFixed4((s64) (temp_f21 + (temp_f22 * 16.0f)));
                 temp_f21 = temp_f28 + ((temp_f26 * 16.0f) * temp_f22);
                 temp_f20 = temp_f27 + ((((f32) var_s3) * temp_f23) * temp_f29);
                 *((s32 *) (((s8 *) temp_s1_19) + 8)) = temp_s4;
                 *((s32 *) (((s8 *) temp_s1_19) + 4)) = temp_v0_4;
                 temp_s1_20 = temp_s1_19 + 0x10;
-                *((s32 *) (((s8 *) temp_s1_19) + 0x10)) = func_00255940(0x3F000000);
-                temp_v0_4 = func_00255940((s64) temp_f20);
+                *((s32 *) (((s8 *) temp_s1_19) + 0x10)) = movFloatToFixed4(0x3F000000);
+                temp_v0_4 = movFloatToFixed4((s64) temp_f20);
                 *((s32 *) (((s8 *) temp_s1_19) + 0xC)) = 0;
                 *((s32 *) (((s8 *) temp_s1_20) + 8)) = 0;
                 *((s32 *) (((s8 *) temp_s1_20) + 4)) = sp40;
@@ -296,9 +296,9 @@ void movDrawFrame(s32 arg0, s32 arg1, s32 arg2) {
                 *((s32 *) (((s8 *) temp_s1_21) + 8)) = (s32) (*((s32 *) (((s8 *) (&movDrawColor)) + 0x28)));
                 *((s32 *) (((s8 *) temp_s1_21) + 0xC)) = (s32) (*((s32 *) (((s8 *) (&movDrawColor)) + 0x2C)));
                 temp_s1_22 = temp_s1_21 + 0x10;
-                *((s32 *) (((s8 *) temp_s1_21) + 0x10)) = func_00255940((s64) temp_f21);
-                temp_s0 = func_00255940((s64) temp_f20);
-                *((s32 *) (((s8 *) temp_s1_22) + 4)) = (s32) (temp_s0 + func_00255940((s64) ((temp_f23 * 16.0f) * temp_f29)));
+                *((s32 *) (((s8 *) temp_s1_21) + 0x10)) = movFloatToFixed4((s64) temp_f21);
+                temp_s0 = movFloatToFixed4((s64) temp_f20);
+                *((s32 *) (((s8 *) temp_s1_22) + 4)) = (s32) (temp_s0 + movFloatToFixed4((s64) ((temp_f23 * 16.0f) * temp_f29)));
                 *((s32 *) (((s8 *) temp_s1_22) + 8)) = temp_s4;
                 *((s32 *) (((s8 *) temp_s1_22) + 0xC)) = 0;
                 temp_f1_4 = (f32) ((s32) temp_f22);
@@ -316,7 +316,7 @@ void movDrawFrame(s32 arg0, s32 arg1, s32 arg2) {
                     block_35:
                     var_f12_2 = 0x41800000;
                 }
-                *((s32 *) (((s8 *) temp_s1_22) + 0x10)) = func_00255940(var_f12_2);
+                *((s32 *) (((s8 *) temp_s1_22) + 0x10)) = movFloatToFixed4(var_f12_2);
                 *((s32 *) (((s8 *) temp_s1_23) + 4)) = sp40;
                 *((s32 *) (((s8 *) temp_s1_23) + 8)) = 0;
                 *((s32 *) (((s8 *) temp_s1_23) + 0xC)) = 0;
@@ -326,9 +326,9 @@ void movDrawFrame(s32 arg0, s32 arg1, s32 arg2) {
                 *((s32 *) (((s8 *) temp_s1_24) + 8)) = (s32) (*((s32 *) (((s8 *) (&movDrawColor)) + 0x38)));
                 *((s32 *) (((s8 *) temp_s1_24) + 0xC)) = (s32) (*((s32 *) (((s8 *) (&movDrawColor)) + 0x3C)));
                 temp_s1_25 = temp_s1_24 + 0x10;
-                *((s32 *) (((s8 *) temp_s1_24) + 0x10)) = func_00255940((s64) ((temp_f28 + ((temp_f26 * 16.0f) * temp_f22)) + (temp_f22 * 16.0f)));
-                temp_s0_2 = func_00255940((s64) (temp_f27 + ((((f32) var_s3) * temp_f23) * temp_f29)));
-                temp_s0_3 = temp_s0_2 + func_00255940((s64) ((temp_f23 * 16.0f) * temp_f29));
+                *((s32 *) (((s8 *) temp_s1_24) + 0x10)) = movFloatToFixed4((s64) ((temp_f28 + ((temp_f26 * 16.0f) * temp_f22)) + (temp_f22 * 16.0f)));
+                temp_s0_2 = movFloatToFixed4((s64) (temp_f27 + ((((f32) var_s3) * temp_f23) * temp_f29)));
+                temp_s0_3 = temp_s0_2 + movFloatToFixed4((s64) ((temp_f23 * 16.0f) * temp_f29));
                 *((s32 *) (((s8 *) temp_s1_25) + 8)) = temp_s4;
                 *((s32 *) (((s8 *) temp_s1_25) + 4)) = temp_s0_3;
                 *((s32 *) (((s8 *) temp_s1_25) + 0xC)) = 0;

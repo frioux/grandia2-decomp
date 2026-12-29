@@ -20,14 +20,14 @@ typedef struct {
     f32 width;
 } Screen00114D80;
 
-extern s32 D_00161884;
-extern s32 D_00161894;
+extern s32 btlAbortStatus;
+extern s32 btlMovieReady;
 extern s32 btlMoviePlayer;
 extern Screen00114D80 btlMovieView;
 
-void func_00114D80(void) {
+void BtlMovieInit(void) {
     Params00114D80 params;
-    if ((D_00161894 == 0) && (D_00161884 == 0)) {
+    if ((btlMovieReady == 0) && (btlAbortStatus == 0)) {
         (*((void (**)(void *, s32, s32)) memsetSlot))(&params, 0, sizeof(params));
         params.unk0 = 0x38;
         params.unkC = 2;
@@ -38,7 +38,7 @@ void func_00114D80(void) {
         while (0);
         (*((void (**)(void *)) func_00256A20_2Slot))(&params);
         btlMovieView.unk0 = 0xFF;
-        D_00161894 = 1;
+        btlMovieReady = 1;
         btlMovieView.width = 640.0f;
         btlMovieView.height = 480.0f;
         btlMovieView.scale = 1.0f;

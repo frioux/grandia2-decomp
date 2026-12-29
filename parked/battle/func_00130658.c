@@ -1,4 +1,4 @@
-/* Parked: score 975. Register choice in the ring loops, the loop test of k, the vertex add. */
+/* Parked: score 970. Register choice in the ring loops, the loop test of k, the vertex add. */
 #include "common.h"
 #include "slots.h"
 #pragma oldas
@@ -39,8 +39,8 @@ typedef struct {
     Colour00130658 end_colour;  /* +0x2C */
 } Trail00130658;
 
-extern Trail00130658 *D_16F2E8[];
-extern void *func_0010F410(s32);
+extern Trail00130658 *pointTrails[];
+extern void *BattleAlloc(s32);
 extern void BattleFree(void *);
 
 #define PUSH (*(void (**)(void)) njPushMatrixExSlot)
@@ -55,13 +55,14 @@ static inline void Add(Vertex00130658 *d, Vec00130658 *p) {
     d->z += p->z;
 }
 #define ADD(v, sample) Add(v, &sample->position)
-void func_00130658(void) {
+void FxTrailDraw(void) {
     Vec00130658 point;
     Vec00130658 ring;
     s32 yaw;
     s32 flip;
     s32 i;
     s32 j;
+    s32 j_b;
     s32 k;
     s32 index;
     Trail00130658 *trail;
@@ -76,13 +77,13 @@ void func_00130658(void) {
     s32 sides;
 
     for (i = 0; i < 16; i++) {
-        trail = D_16F2E8[i];
+        trail = pointTrails[i];
         if (trail == NULL) {
             continue;
         }
         yaw = 0;
         flip = 0;
-        vertices = func_0010F410((trail->sides + 1) << 5);
+        vertices = BattleAlloc((trail->sides + 1) << 5);
         PUSH();
         njUnitMatrix(0);
         SAMPLE(sample, trail->head);
@@ -95,10 +96,10 @@ void func_00130658(void) {
         first = trail->colour;
         first.c.a = first.c.a * *trail->alpha;
         point.y = 0.0f;
-        for (j = sides = trail->sides; j >= 0; j--) {
-            point.x = (f32) trail->radius * njSin((j << 16) / trail->sides);
-            point.z = (f32) trail->radius * njCos((j << 16) / trail->sides);
-            v = &vertices[j * 2];
+        for (j_b = sides = trail->sides; j_b >= 0; j_b--) {
+            point.x = (f32) trail->radius * njSin((j_b << 16) / trail->sides);
+            point.z = (f32) trail->radius * njCos((j_b << 16) / trail->sides);
+            v = &vertices[j_b * 2];
             TURN(0, &point, v);
             SAMPLE(sample, trail->head);
             v->colour = first.all;

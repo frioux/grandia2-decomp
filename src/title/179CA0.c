@@ -36,7 +36,7 @@ typedef struct {
     u32 color;
 } Vertex;
 
-extern u8 *D_0018BA7C;
+extern u8 *gTitleWorkBuffer;
 
 
 void FadeDraw(ScreenFade *p) {
@@ -56,7 +56,7 @@ void FadeDraw(ScreenFade *p) {
         if (titleFade.alpha <= 0.0f) {
             titleFade.alpha = 0.0f;
         }
-        v = (Vertex *)(D_0018BA7C + 0xE000);
+        v = (Vertex *)(gTitleWorkBuffer + 0xE000);
         a = p->alpha * 255.0f;
         if (a != 0) {
             if ((u32)a >= 0x100) {

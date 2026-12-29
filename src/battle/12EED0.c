@@ -32,12 +32,12 @@ typedef struct {
     Model0012EED0 *model;
 } Unit0012EED0;
 
-extern Trail0012EED0 *D_00165DA0;
+extern Trail0012EED0 *fxAfterimage;
 extern void DrawViewSet(s32);
 
 /* Draws the after images behind a unit, fading from one colour to another. */
-void func_0012EED0(Unit0012EED0 *unit) {
-    Trail0012EED0 *trail = D_00165DA0;
+void FxAfterimageDraw(Unit0012EED0 *unit) {
+    Trail0012EED0 *trail = fxAfterimage;
     Pose0012EED0 *pose;
     Model0012EED0 *model;
     f32 colour[4];
@@ -64,7 +64,7 @@ void func_0012EED0(Unit0012EED0 *unit) {
         if (index < 0) {
             index += trail->size;
         }
-        pose = &D_00165DA0->pose[index];
+        pose = &fxAfterimage->pose[index];
         model = unit->model;
         model->place[0] = pose->place[0];
         model->turn[0] = pose->turn[0];

@@ -4,7 +4,7 @@
 extern void FieldSoftReset();
 extern s32 FieldSoftResetRequested();
 
-void func_00207C98(s32 arg0, s32 arg1, s32 arg2) {
+void FieldGdFsReqRead(s32 arg0, s32 arg1, s32 arg2) {
     if (FieldSoftResetRequested() == 1) {
         FieldSoftReset();
     }

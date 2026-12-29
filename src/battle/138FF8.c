@@ -10,26 +10,26 @@ extern Unk161B18 btlUnits[];
 extern s32 btlActingUnit;
 extern u8 btlHudEnemyComboPopups[];
 extern u8 btlHudPartyComboPopups[];
-extern void func_00137500(void);
+extern void BtlHudDamageNumsUpdate(void);
 extern void BtlHudGaugeUpdate(void);
-extern void func_00136590(void *list);
-extern void func_00138128(void);
-extern void func_00138428(void);
-extern void func_00138830(void);
-extern void func_00138B98(void);
+extern void BtlHudComboPopupsUpdate(void *list);
+extern void BtlHudStatusIconsUpdate(void);
+extern void BtlHudStatChangesUpdate(void);
+extern void BtlHudLabelMarksUpdate(void);
+extern void BtlHudMissMarkersUpdate(void);
 
 void BtlHudDmgUpdate(void) {
     s32 i;
 
-    func_00137500();
+    BtlHudDamageNumsUpdate();
     i = btlActingUnit;
     if (i == 12 || btlUnits[i].kind != 0x81) {
         BtlHudGaugeUpdate();
     }
-    func_00136590(btlHudEnemyComboPopups);
-    func_00136590(btlHudPartyComboPopups);
-    func_00138128();
-    func_00138428();
-    func_00138830();
-    func_00138B98();
+    BtlHudComboPopupsUpdate(btlHudEnemyComboPopups);
+    BtlHudComboPopupsUpdate(btlHudPartyComboPopups);
+    BtlHudStatusIconsUpdate();
+    BtlHudStatChangesUpdate();
+    BtlHudLabelMarksUpdate();
+    BtlHudMissMarkersUpdate();
 }

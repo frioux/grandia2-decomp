@@ -12,40 +12,40 @@ typedef struct {
     u8 unk4[0x204];
 } Enemy;
 
-extern s32 D_0017042C;
-extern s32 D_00170430;
-extern void *D_00161878;
+extern s32 btlLoadUnit;
+extern s32 btlPictureStage;
+extern void *btlWorkBuffer;
 extern Party btlParty[];
 extern Enemy D_00163268[];
-extern s32 func_00146230(Party *member);
-extern s32 func_00146AF0(Enemy *enemy);
-extern void func_00145708(void);
-extern void func_00108AB8(void);
+extern s32 BtlChrMotionsLoadAsync(Party *member);
+extern s32 BtlEnemyMotionsLoadAsync(Enemy *enemy);
+extern void BtlLoadCommonPictures(void);
+extern void BtlScreenTexRelease(void);
 
-s32 func_00146C80(void) {
-    if (D_0017042C < 4) {
-        if (btlParty[D_0017042C].character != 0) {
-            if (func_00146230(&btlParty[D_0017042C]) != 0) {
-                D_0017042C++;
+s32 BtlLoadAsyncStep(void) {
+    if (btlLoadUnit < 4) {
+        if (btlParty[btlLoadUnit].character != 0) {
+            if (BtlChrMotionsLoadAsync(&btlParty[btlLoadUnit]) != 0) {
+                btlLoadUnit++;
             }
         } else {
-            D_0017042C++;
+            btlLoadUnit++;
         }
-    } else if (D_0017042C < 12) {
-        if (D_00163268[D_0017042C].kind != 0) {
-            if (func_00146AF0(&D_00163268[D_0017042C]) != 0) {
-                D_0017042C++;
+    } else if (btlLoadUnit < 12) {
+        if (D_00163268[btlLoadUnit].kind != 0) {
+            if (BtlEnemyMotionsLoadAsync(&D_00163268[btlLoadUnit]) != 0) {
+                btlLoadUnit++;
             }
         } else {
-            D_0017042C++;
+            btlLoadUnit++;
         }
-    } else if (D_0017042C == 12) {
-        func_00145708();
-        if (D_00170430 == 0) {
-            D_0017042C++;
-            memFree(D_00161878);
-            D_00161878 = 0;
-            func_00108AB8();
+    } else if (btlLoadUnit == 12) {
+        BtlLoadCommonPictures();
+        if (btlPictureStage == 0) {
+            btlLoadUnit++;
+            memFree(btlWorkBuffer);
+            btlWorkBuffer = 0;
+            BtlScreenTexRelease();
             return 1;
         }
     } else {

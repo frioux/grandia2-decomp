@@ -5,5 +5,5 @@
 
 
 void func_018C0058(s32 a0) {
-    func_0010D790(M(s32, a0, 0x8), 115);
+    ModelToggleNodeHidden(M(s32, a0, 0x8), 115);
 }

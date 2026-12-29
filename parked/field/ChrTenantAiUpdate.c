@@ -46,12 +46,12 @@ typedef struct {
 typedef s32 (*Command1D72C8Fn)(Script1D72C8 *script, Act1D72C8 *o, s32 arg2, s32 arg3);
 extern s16 D_00238D18[];
 extern Command1D72C8Fn D_00238CA0[];
-extern void func_001D6F60(s32 sound, f32 *pos);
+extern void ChrTenantSoundPlayAt(s32 sound, f32 *pos);
 extern void ChrTenantAiSetMode(Act1D72C8 *o, s32 state);
 extern s32 ChrTenantCanSeeLeader(Act1D72C8 *o);
 extern s32 ChrTenantCheckLeaveArea(Act1D72C8 *o, Script1D72C8 *script);
 extern void ChrTenantSlotsMoveCancel(Act1D72C8 *o);
-extern void func_001D55A8(Act1D72C8 *o, s32 arg1, s32 arg2, f32 arg3, f32 arg4);
+extern void ChrTenantSlotsMoveAdd42(Act1D72C8 *o, s32 arg1, s32 arg2, f32 arg3, f32 arg4);
 
 inline static void Rearm(Act1D72C8 *o) {
     Sub1D72C8 *p = o->sub;
@@ -68,13 +68,13 @@ void ChrTenantAiUpdate(Act1D72C8 *o, Script1D72C8 *script) {
         if ((o->mode == 1) || (o->mode == 3)) {
             if ((--o->sub->timer) <= 0) {
                 if (o) {
-                    func_001D6F60(o->sub->sound, o->model->pos);
+                    ChrTenantSoundPlayAt(o->sub->sound, o->model->pos);
                     Rearm(o);
                 } else {
                     do {
                     }
                     while (0);
-                    func_001D6F60(o->sub->sound, o->model->pos);
+                    ChrTenantSoundPlayAt(o->sub->sound, o->model->pos);
                     Rearm(o);
                 }
             }
@@ -122,7 +122,7 @@ void ChrTenantAiUpdate(Act1D72C8 *o, Script1D72C8 *script) {
             if (o->mode == 2) {
                 if (o->sub != 0) {
                     ChrTenantSlotsMoveCancel(o);
-                    func_001D55A8(o, 0, 0, 0.0f, 0.0f);
+                    ChrTenantSlotsMoveAdd42(o, 0, 0, 0.0f, 0.0f);
                 }
             }
             o->pc = 0;

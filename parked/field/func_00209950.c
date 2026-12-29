@@ -67,13 +67,13 @@ typedef struct {
     s32 unk6C;
 } S209950;
 
-extern S209950 *func_00209478(void);
+extern S209950 *MdlPoolAllocModel(void);
 extern S209950Node *func_00209740(void *);
 extern s32 ChrModelCountParts(S209950Node *);
-extern S209950Entry *func_00209E40(s32);
+extern S209950Entry *MdlPoolAllocWords(s32);
 extern S209950Node *func_00209D90(S209950 *, s32);
 
-S209950 *func_00209950(S209950Src *src) {
+S209950 *ChrModelCreate(S209950Src *src) {
     S209950 *obj;
     S209950Node *root;
     S209950Node *node;
@@ -86,7 +86,7 @@ S209950 *func_00209950(S209950Src *src) {
     s32 count;
     s32 unused[4];
 
-    obj = func_00209478();
+    obj = MdlPoolAllocModel();
     unk8 = src->unk8;
     root = func_00209740(src->source);
     obj->unk0 = 0;
@@ -130,7 +130,7 @@ S209950 *func_00209950(S209950Src *src) {
         }
         list = 0;
         if (n > 0) {
-            list = func_00209E40(n + 1);
+            list = MdlPoolAllocWords(n + 1);
             obj->list = list;
         }
         root = obj->root;

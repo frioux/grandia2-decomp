@@ -9,7 +9,7 @@ extern s32 func_01820718();
 void func_01820220(s32 a0) {
     s32 v4;
     s32 v8;
-    v4 = M(s32, a0, 0x11c) = func_0010F410(0x114);
+    v4 = M(s32, a0, 0x11c) = BattleAlloc(0x114);
     M(s32, v4, 0x110) = 0;
     v8 = 0;
     while (v8 < 4) {

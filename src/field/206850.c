@@ -1,17 +1,17 @@
 #include "common.h"
 
-extern s32 D_002396D0;
-extern s32 D_002396D4;
-extern s8 D_2473F0;
+extern s32 gFieldIniStartMap;
+extern s32 gFieldIniStartPoint;
+extern s8 gFieldIniPartyMembers;
 
-s32 func_00206850(void) {
-    return D_002396D0;
+s32 FieldIniStartMapGet(void) {
+    return gFieldIniStartMap;
 }
 
-s32 func_00206860(void) {
-    return D_002396D4;
+s32 FieldIniStartPointGet(void) {
+    return gFieldIniStartPoint;
 }
 
-s8 func_00206870(s32 arg0) {
-    return *(arg0 + (&D_2473F0));
+s8 FieldIniPartyMemberGet(s32 arg0) {
+    return *(arg0 + (&gFieldIniPartyMembers));
 }

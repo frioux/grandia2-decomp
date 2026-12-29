@@ -2,14 +2,14 @@
 
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
-extern s32 func_01030070();
-extern s32 func_010300D8();
-extern s32 func_01031B50();
+extern s32 BtlMod103Load();
+extern s32 BtlMod103Init();
+extern s32 BtlMod103Command();
 
-void func_01030000(s32 a0) {
-    M(s32, a0, 0x18) = func_01030070;
-    M(s32, a0, 0x14) = func_01031B50;
-    M(s32, a0, 0x1c) = func_010300D8;
+void BtlMod103Entry(s32 a0) {
+    M(s32, a0, 0x18) = BtlMod103Load;
+    M(s32, a0, 0x14) = BtlMod103Command;
+    M(s32, a0, 0x1c) = BtlMod103Init;
     M(s32, a0, 0x28) = 24;
     M(s32, a0, 0x2c) = 25;
 }

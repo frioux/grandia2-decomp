@@ -102,7 +102,7 @@ struct CameraShot {
 extern CameraShot btlCameraShot;
 extern BattleCamera btlCamera;
 
-void func_0010B408(u32 colour, s32 *hue, f32 *saturation, f32 *value) {
+void UtilRgbToHsv(u32 colour, s32 *hue, f32 *saturation, f32 *value) {
     s32 r = colour & 0xFF;
     u32 g = (colour >> 8) & 0xFF;
     u32 b = (colour >> 16) & 0xFF;

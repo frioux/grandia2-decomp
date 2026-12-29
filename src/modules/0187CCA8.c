@@ -6,8 +6,8 @@
 typedef struct { s32 w[3]; } Block12;
 
 extern u8 btlUnitsPtr[];
-extern s32 func_018737D0(s32);
-extern s32 func_01873B58(s32);
+extern s32 BtlMod187MovePay(s32);
+extern s32 BtlMod187MoveRelease(s32);
 extern s32 func_0187D460(s32);
 
 void func_0187CCA8(s32 a0) {
@@ -30,14 +30,14 @@ void func_0187CCA8(s32 a0) {
     case 0:
         switch (M(s32, a0, 0x54)) {
         case 0:
-            if (!(func_018737D0(a0))) break;
-            M(s32, a0, 0x118) = func_0010F410(16);
+            if (!(BtlMod187MovePay(a0))) break;
+            M(s32, a0, 0x118) = BattleAlloc(16);
             v4 = M(s32, a0, 0x118);
             M(s32, v4, 0x8) = 1;
             M(s32, v4, 0xc) = M(s32, v8, 0x50);
             M(s32, a0, 0x54)++;
         case 1:
-            func_0010C460(v8, 32, 0x100);
+            BtlUnitTurnToTargetAt(v8, 32, 0x100);
             M(s32, a0, 0xa8) = M(s32, v8, 0xa8);
             func_0187D460(a0);
             if (!(M(s32, v4, 0x8))) {
@@ -52,7 +52,7 @@ void func_0187CCA8(s32 a0) {
         case 0:
             v10 = M(s32, a0, 0x30);
             M(s32, a0, 0x30) = M(s32, v4, 0x4);
-            v14 = func_0010C130(a0, 3, 0);
+            v14 = BtlMotionKeyTime(a0, 3, 0);
             M(s32, a0, 0x30) = v10;
             EffectLoad(M(s32, v8, 0x78), v8, v14);
             M(s32, a0, 0xa8) = M(s32, v8, 0xa8) = ((s32)((((double)(atan2f((M(f32, vC, 0x80) - M(f32, a0, 0x80)), (M(f32, vC, 0x88) - M(f32, a0, 0x88))))) * 65536.0) / 6.283184));
@@ -72,7 +72,7 @@ void func_0187CCA8(s32 a0) {
             M(s32, a0, 0x54)++;
         case 1:
             if (KeyListFind(a0, 3, 0)) {
-                func_0015E058();
+                EffectAdvanceStep();
                 M(s32, a0, 0x54)++;
             }
             break;
@@ -81,7 +81,7 @@ void func_0187CCA8(s32 a0) {
     case 3:
         switch (M(s32, a0, 0x54)) {
         case 0:
-            func_0010C908(a0, (M(f32, a0, 0x44) + 0.5f));
+            BtlMotionSetTime(a0, (M(f32, a0, 0x44) + 0.5f));
             M(f32, a0, 0x44) = (((f32)((u32)(M(s32, M(s32, a0, 0x28), 0x4)))) - 1.0f);
             M(f32, a0, 0x40) = M(f32, a0, 0x44);
             M(s32, a0, 0x34) = 0;
@@ -99,9 +99,9 @@ void func_0187CCA8(s32 a0) {
             v10 = M(s32, v8, 0x120);
             M(s32, v8, 0xc0) = 1;
             M(f32, v8, 0xc8) = (((f32)(((struct { u8 pad[0x104]; struct { s16 a; u8 p[58]; } e[1]; } *)v10)->e[M(s32, v8, 0x74)].a)) * 0.0001f);
-            func_0011A400(*(s32 *)a0);
+            BtlSchedActFinish(*(s32 *)a0);
             SoundSetVolume(126, 255, 245);
-            func_01873B58(a0);
+            BtlMod187MoveRelease(a0);
             BattleFree(*(s32 *)v4);
             BattleFree(M(s32, v4, 0x4));
             BattleFree(M(s32, a0, 0x118));

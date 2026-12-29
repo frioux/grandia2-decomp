@@ -2,19 +2,19 @@
 #include "battle.h"
 #include "slots.h"
 
-extern void func_0012BCB8();
+extern void EnvSkyRelease();
 extern s32 btlStartMode;
 extern s32 gSpecialBattle;
 extern s32 D_16D91C;
-extern s32 D_0016D8E8;
+extern s32 envStage;
 
-void func_0012B488(void) {
+void EnvStageRelease(void) {
     if ((btlStartMode == 0) || (gSpecialBattle >= 0x65)) {
         (*(s32 (**)(s32 *))njReleaseTextureSlot)(&D_16D91C);
     }
-    func_0012BCB8();
+    EnvSkyRelease();
 }
 
-void func_0012B4D0(s32 value) {
-    D_0016D8E8 = value;
+void EnvStageSetFlags(s32 value) {
+    envStage = value;
 }

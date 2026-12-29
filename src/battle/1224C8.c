@@ -29,7 +29,7 @@ typedef struct {
 
 extern Light00122550 btlLight;
 
-void func_001224C8(void) {
+void EnvLightSetWhite(void) {
     Light00122550 *c = &btlLight;
     Vec3 v;
 
@@ -43,10 +43,10 @@ typedef struct {
     s32 index[3];
 } Nearest00122550;
 
-extern Nearest00122550 D_0016D730;
+extern Nearest00122550 btlLightPicked;
 
 /* Hands the ambient light and up to three lamps to the renderer. */
-void func_00122550(void) {
+void EnvLightApplyPicked(void) {
     Light00122550 *light;
     Lamp00122550 *lamps;
     Lamp00122550 *lamp;
@@ -57,11 +57,11 @@ void func_00122550(void) {
     f32 g;
     f32 b;
 
-    if (D_0016D730.index[2] != 16) {
+    if (btlLightPicked.index[2] != 16) {
         njCnkSetEasyMultiLight(4);
-    } else if (D_0016D730.index[1] != D_0016D730.index[2]) {
+    } else if (btlLightPicked.index[1] != btlLightPicked.index[2]) {
         njCnkSetEasyMultiLight(3);
-    } else if (D_0016D730.index[0] != D_0016D730.index[1]) {
+    } else if (btlLightPicked.index[0] != btlLightPicked.index[1]) {
         njCnkSetEasyMultiLight(2);
     } else {
         njCnkSetEasyMultiLight(1);
@@ -75,23 +75,23 @@ void func_00122550(void) {
     njCnkSetEasyMultiAmbient(r * light->fade, g * light->fade, b * light->fade);
     for (i = 0; i < 3; i++) {
         if (i == 0) {
-            if (D_0016D730.index[0] == 16) {
+            if (btlLightPicked.index[0] == 16) {
                 break;
             }
             slot = 2;
-            lamp = &lamps[D_0016D730.index[0]];
+            lamp = &lamps[btlLightPicked.index[0]];
         } else if (i == 1) {
-            if (D_0016D730.index[1] == 16) {
+            if (btlLightPicked.index[1] == 16) {
                 break;
             }
             slot = 3;
-            lamp = &lamps[D_0016D730.index[1]];
+            lamp = &lamps[btlLightPicked.index[1]];
         } else {
-            if (D_0016D730.index[2] == 16) {
+            if (btlLightPicked.index[2] == 16) {
                 break;
             }
             slot = 4;
-            lamp = &lamps[D_0016D730.index[2]];
+            lamp = &lamps[btlLightPicked.index[2]];
         }
         njCnkSetEasyMultiLightColor(slot, lamp->colour[0] * lamp->fade * lamp->level,
                                                    lamp->colour[1] * lamp->fade * lamp->level,
@@ -103,8 +103,8 @@ void func_00122550(void) {
     njCnkSetEasyMultiLightMatrices();
 }
 
-/* The same as func_00122550 for the other renderer, at half the lamps. */
-void func_00122778(void) {
+/* The same as EnvLightApplyPicked for the other renderer, at half the lamps. */
+void EnvLightApplyPickedGa(void) {
     Light00122550 *light;
     Lamp00122550 *lamps;
     Lamp00122550 *lamp;
@@ -116,11 +116,11 @@ void func_00122778(void) {
     f32 b;
 
     func_0025DC70();
-    if (D_0016D730.index[2] != 16) {
+    if (btlLightPicked.index[2] != 16) {
         njCnkSetGaMultiLightNum(4);
-    } else if (D_0016D730.index[1] != D_0016D730.index[2]) {
+    } else if (btlLightPicked.index[1] != btlLightPicked.index[2]) {
         njCnkSetGaMultiLightNum(3);
-    } else if (D_0016D730.index[0] != D_0016D730.index[1]) {
+    } else if (btlLightPicked.index[0] != btlLightPicked.index[1]) {
         njCnkSetGaMultiLightNum(2);
     } else {
         njCnkSetGaMultiLightNum(1);
@@ -134,23 +134,23 @@ void func_00122778(void) {
     njCnkSetGaMultiAmbient(r * light->unk20 * light->fade, g * light->unk20 * light->fade, b * light->unk20 * light->fade);
     for (i = 0; i < 3; i++) {
         if (i == 0) {
-            if (D_0016D730.index[0] == 16) {
+            if (btlLightPicked.index[0] == 16) {
                 break;
             }
             slot = 2;
-            lamp = &lamps[D_0016D730.index[0]];
+            lamp = &lamps[btlLightPicked.index[0]];
         } else if (i == 1) {
-            if (D_0016D730.index[1] == 16) {
+            if (btlLightPicked.index[1] == 16) {
                 break;
             }
             slot = 3;
-            lamp = &lamps[D_0016D730.index[1]];
+            lamp = &lamps[btlLightPicked.index[1]];
         } else {
-            if (D_0016D730.index[2] == 16) {
+            if (btlLightPicked.index[2] == 16) {
                 break;
             }
             slot = 4;
-            lamp = &lamps[D_0016D730.index[2]];
+            lamp = &lamps[btlLightPicked.index[2]];
         }
         njCnkSetGaMultiLightColor(slot, lamp->colour[0] * lamp->fade * lamp->level * 0.5f,
                                                    lamp->colour[1] * lamp->fade * lamp->level * 0.5f,
@@ -197,10 +197,9 @@ typedef struct {
         } \
     }
 
-extern Lamp00122150 D_00164B98[];
-extern Nearest00122150 D_16D730;
-extern s32 D_0016D74C;
-extern void func_00122550(void);
+extern Lamp00122150 btlLightSlots[];
+extern s32 btlLightSlotCount;
+extern void EnvLightApplyPicked(void);
 
 typedef struct {
     f32 x0, z0, x1, z1;
@@ -208,7 +207,7 @@ typedef struct {
 
 
 /* Picks the lamps that reach into a box on the ground. */
-s32 func_00122A10(Box00122A10 *box) {
+s32 EnvLightPickForBox(Box00122A10 *box) {
     s32 nearest[3];
     f32 distance[3];
     Lamp00122150 *lamp;
@@ -218,7 +217,7 @@ s32 func_00122A10(Box00122A10 *box) {
     s32 k;
     s32 hit;
 
-    if (D_0016D74C <= 0) {
+    if (btlLightSlotCount <= 0) {
         return 0;
     }
     {
@@ -230,7 +229,7 @@ s32 func_00122A10(Box00122A10 *box) {
             *d++ = 99999.9f;
         }
     }
-    for (i = 0, lamp = D_00164B98; i < 16; i++, lamp++) {
+    for (i = 0, lamp = btlLightSlots; i < 16; i++, lamp++) {
         if ((lamp->flags & 0x30000) == 0x30000 && lamp->level > 0.0f && lamp->fade > 0.0f) {
             hit = 0;
             reach = njSqrt(lamp->reach[1] * lamp->reach[1] - lamp->place[1] * lamp->place[1]);
@@ -257,21 +256,21 @@ s32 func_00122A10(Box00122A10 *box) {
             }
         }
     }
-    D_16D730.index[0] = nearest[0];
-    D_16D730.index[1] = nearest[1];
-    D_16D730.index[2] = nearest[2];
+    btlLightPicked.index[0] = nearest[0];
+    btlLightPicked.index[1] = nearest[1];
+    btlLightPicked.index[2] = nearest[2];
     if (nearest[0] == 16) {
         return 0;
     }
-    func_00122550();
+    EnvLightApplyPicked();
     return 1;
 }
 
-extern void func_00122778(void);
-extern f32 D_0016D724;
+extern void EnvLightApplyPickedGa(void);
+extern f32 envDimCur;
 
 /* The same, keeping the lamps already picked unless they have faded out. */
-s32 func_00122D90(Box00122A10 *box) {
+s32 EnvLightPickForBoxGa(Box00122A10 *box) {
     s32 nearest[3];
     f32 distance[3];
     Lamp00122150 *lamp;
@@ -281,7 +280,7 @@ s32 func_00122D90(Box00122A10 *box) {
     s32 k;
     s32 hit;
 
-    if (D_0016D74C > 0) {
+    if (btlLightSlotCount > 0) {
         {
             s32 *n = nearest;
             f32 *d = distance;
@@ -291,7 +290,7 @@ s32 func_00122D90(Box00122A10 *box) {
                 *d++ = 99999.9f;
             }
         }
-        for (i = 0, lamp = D_00164B98; i < 16; i++, lamp++) {
+        for (i = 0, lamp = btlLightSlots; i < 16; i++, lamp++) {
             if ((lamp->flags & 0x30000) == 0x30000 && lamp->level > 0.0f && lamp->fade > 0.0f) {
                 hit = 0;
                 reach = njSqrt(lamp->reach[1] * lamp->reach[1] - lamp->place[1] * lamp->place[1]);
@@ -318,16 +317,16 @@ s32 func_00122D90(Box00122A10 *box) {
                 }
             }
         }
-        D_16D730.index[0] = nearest[0];
-        D_16D730.index[1] = nearest[1];
-        D_16D730.index[2] = nearest[2];
-    } else if (1.0f <= D_0016D724) {
+        btlLightPicked.index[0] = nearest[0];
+        btlLightPicked.index[1] = nearest[1];
+        btlLightPicked.index[2] = nearest[2];
+    } else if (1.0f <= envDimCur) {
         return 0;
     }
-    if (D_16D730.index[0] == 16 && 1.0f <= D_0016D724) {
+    if (btlLightPicked.index[0] == 16 && 1.0f <= envDimCur) {
         return 0;
     }
-    func_00122778();
+    EnvLightApplyPickedGa();
     return 1;
 }
 
@@ -340,7 +339,7 @@ typedef struct {
 
 /* Tests whether a point of the ground is inside a turned rectangle that is
  * widened by `margin`. */
-s32 func_00123150(Area123150 *area, Vec3f *point, f32 margin) {
+s32 UtilPointInTurnedRect(Area123150 *area, Vec3f *point, f32 margin) {
     f32 local[4];
     f32 out[4];
     f32 box[8];

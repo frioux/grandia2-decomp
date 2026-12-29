@@ -2,7 +2,7 @@
 
 /* Splits a number into its eight decimal digits and returns how many of the
  * leading ones are zero. */
-s32 func_0010BAF0(s32 value, s32 *digits) {
+s32 UtilSplitDigits(s32 value, s32 *digits) {
     s32 rest = value;
 
     digits[0] = digits[1] = digits[2] = digits[3] = digits[4] = digits[5] = digits[6] = digits[7] = 0;

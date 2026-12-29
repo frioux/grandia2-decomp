@@ -3,9 +3,9 @@
 #include "sound_slots.h"
 
 extern SoundWork titleSndManager;
-extern void func_00184410(s32, s32, s32);
+extern void SoundSetVolume(s32, s32, s32);
 
-void func_00184BF8(void) {
+void SoundFadeOutStreams(void) {
     s32 i;
     SoundStatus status;
     SoundSlot *slot;
@@ -17,12 +17,12 @@ void func_00184BF8(void) {
                 switch (status.kind) {
                 case 4:
                     if (status.bank != 0xE) {
-                        func_00184410(i, 0, 0x30);
+                        SoundSetVolume(i, 0, 0x30);
                     }
                     break;
                 case 5:
                     if (slot->used != 0) {
-                        func_00184410(i, 0, 0x30);
+                        SoundSetVolume(i, 0, 0x30);
                     }
                     break;
                 }

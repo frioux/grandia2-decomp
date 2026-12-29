@@ -54,10 +54,10 @@ typedef struct {
 
 extern Actor btlUnits[];
 extern s32 btlActingUnit;
-extern s32 D_001661AC;
-extern void func_0012F5B8(s32);
+extern s32 btlCameraFacingYaw;
+extern void FxTraceStopAll(s32);
 extern s32 BtlUnitMoveToward(Actor *, Vec *, s32, f32, f32);
-extern void func_0012A5B0(Actor *, s32, s32, f32);
+extern void BtlUnitMoveDir(Actor *, s32, s32, f32);
 static inline void SetMotion(Actor *actor, Motion *motion, s32 flags, f32 start) {
     u32 frames = motion->frames;
 
@@ -88,7 +88,7 @@ void func_0014EFB0(Actor *actor) {
             actor->goal = target->position;
             SetMotion(actor, data->charge, data->chargeArg, 0.0f);
             actor->alpha = 1.0f;
-            func_0012F5B8(actor->index);
+            FxTraceStopAll(actor->index);
             actor->timer = 0;
             actor->step++;
         }
@@ -105,9 +105,9 @@ void func_0014EFB0(Actor *actor) {
         case 0:
             SetMotion(actor, data->start, data->startArg, 0.0f);
             actor->step++;
-            actor->angle = (D_001661AC + 0x6000) & 0xFFFF;
+            actor->angle = (btlCameraFacingYaw + 0x6000) & 0xFFFF;
         case 1:
-            func_0012A5B0(actor, 0, 3, 0.0f);
+            BtlUnitMoveDir(actor, 0, 3, 0.0f);
             break;
         }
         break;

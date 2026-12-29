@@ -13,22 +13,22 @@ typedef struct  {
 } Transfer0010FA80;
 extern s32 btlStartMode;
 extern s32 D_001657F0;
-extern s32 D_001656DC;
+extern s32 btlRageDisabled;
 extern void *D_001657D0[];
 extern void *btlCharacterBanks[];
-extern s32 D_00161878;
+extern s32 btlWorkBuffer;
 extern s32 D_00161AD8;
 extern char D_00161AE0[];
 extern Voice0010FA80 btlParty[];
 extern char D_00166518[];
 extern char D_00166520[];
 extern char D_00166530[];
-extern s32 D_0016CB34;
+extern s32 btlVoiceStream;
 extern s32 D_0016CB38;
-extern s32 D_0016CB3C;
+extern s32 btlHeldSeHandle;
 extern s32 D_0016CB40;
-extern s32 D_0016CB44;
-extern s32 func_00144890(void *, s32);
+extern s32 btlFrameSeCount;
+extern s32 BtlFileLoad(void *, s32);
 
 void SoundLoadBanks(void) {
     Transfer0010FA80 transfer;
@@ -45,13 +45,13 @@ void SoundLoadBanks(void) {
         ((void (*)(char *)) (*((s32 *) 0x100300)))(D_00166518);
         for (i = 0; i < 4; i++) {
             if (btlParty[i].bank != 0) {
-                if ((D_001656DC != 0) && (btlParty[i].bank == 3)) {
-                    if (func_00144890(D_001657D0[7], D_00161878) == 0) {
+                if ((btlRageDisabled != 0) && (btlParty[i].bank == 3)) {
+                    if (BtlFileLoad(D_001657D0[7], btlWorkBuffer) == 0) {
                         return;
                     }
                     data = btlCharacterBanks[7];
                 } else {
-                    if (func_00144890(D_001657D0[btlParty[i].bank - 1], D_00161878) == 0) {
+                    if (BtlFileLoad(D_001657D0[btlParty[i].bank - 1], btlWorkBuffer) == 0) {
                         return;
                     }
                     data = btlCharacterBanks[btlParty[i].bank - 1];
@@ -61,29 +61,29 @@ void SoundLoadBanks(void) {
                     transfer.unk0 = 0;
                 }
                 while (0);
-                transfer.address = D_00161878;
+                transfer.address = btlWorkBuffer;
                 transfer.unkC = 0;
                 ((void (*)(Transfer0010FA80 *)) (*((s32 *) 0x102248)))(&transfer);
                 ((void (*)(void)) (*((s32 *) 0x102250)))();
             }
         }
         ((void (*)(char *)) (*((s32 *) 0x100300)))(D_00166520);
-        if (func_00144890(D_00161AE0, D_00161878) == 0) {
+        if (BtlFileLoad(D_00161AE0, btlWorkBuffer) == 0) {
             return;
         }
         transfer.unk0 = 0;
         transfer.data = (void *) D_00161AD8;
-        transfer.address = D_00161878;
+        transfer.address = btlWorkBuffer;
         transfer.unkC = 0;
         ((s32 (*)(Transfer0010FA80 *)) (*((s32 *) 0x102248)))(&transfer);
         ((void (*)(void)) (*((s32 *) 0x102250)))();
         ((void (*)(char *)) (*((s32 *) 0x100300)))(D_00166530);
     }
     D_0016CB38 = 0;
-    D_0016CB3C = 0x40;
-    D_0016CB44 = 0;
+    btlHeldSeHandle = 0x40;
+    btlFrameSeCount = 0;
     D_0016CB40 = 0;
-    D_0016CB34 = 0;
+    btlVoiceStream = 0;
     ((s32 (*)(f32)) (*((s32 *) 0x102204)))(10.0f);
     channel.volume = 0xFF;
     channel.pitch = 0;

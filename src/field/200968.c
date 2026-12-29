@@ -40,7 +40,7 @@ typedef struct Holder {
 void *FldObjGet(s32);
 Holder *ChrTenantGet(s32);
 Holder *PartyGetMemberById(s32);
-void func_002183D0(Light *, void *, s32);
+void FldPointLightAttachPart(Light *, void *, s32);
 
 #define TURNS(d) ((s32)((double)(d) * 65536.0 / 360.0))
 
@@ -76,7 +76,7 @@ void FldPointLightAddRecord(Light *o, Desc *d) {
     if (d->part == 0) {
         o->follow = follow;
     } else {
-        func_002183D0(o, follow, d->part);
+        FldPointLightAttachPart(o, follow, d->part);
     }
     o->pos[0] = d->pos[0];
     o->pos[1] = d->pos[1];

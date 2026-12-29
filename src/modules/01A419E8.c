@@ -24,7 +24,7 @@ void func_01A419E8(s32 a0) {
     case 3:
         if (ArchiveReadAsync(0, 0, 0)) {
             v8 = PackEntry(*(s32 *)(*(s32 *)btlReadBufferPtr), 0);
-            *(s32 *)v4 = func_0010F748(((u8 *)&v8));
+            *(s32 *)v4 = BtlChunkUnpackAlloc(((u8 *)&v8));
             M(s32, v4, 0x4) = PackEntryCopy(*(s32 *)(*(s32 *)btlReadBufferPtr), 1);
             BattleFree(*(s32 *)(*(s32 *)btlReadBufferPtr));
             M(s32, v4, 0x8)++;

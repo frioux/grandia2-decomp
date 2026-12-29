@@ -277,20 +277,6 @@ static long paired_low(const struct object *ob, size_t i) {
     return -1;
 }
 
-/* -S: build/modules/skew.txt (tools/modules.py), "STEM SKEW" lines saying where
- * modulo 16 a module function's .rodata starts, as g2cc reads it. The code
- * cannot say: before the tables are padded the references to what follows them
- * imply a base the padding has not been taken out of. */
-static char *skews;
-
-static int module_skew(const char *func) {
-    if (!skews || strncmp(func, "func_", 5)) return -1;
-    size_t n = strlen(func + 5);
-    for (const char *line = skews; line; line = strchr(line, '\n'), line = line ? line + 1 : NULL)
-        if (!strncmp(line, func + 5, n) && line[n] == ' ') return atoi(line + n + 1);
-    return -1;
-}
-
 /* Where the disc's code says the object's .rodata starts: the value most of
  * the references to it, in the functions compared, imply. References to what
  * comes ahead of the first jump table (strings, doubles) go first: until the
@@ -600,8 +586,6 @@ static void process(struct job *j, int worker) {
     size_t osize = 0;
     uint32_t base = 0;
     int have_base = 0;
-    int skew = module_skew(j->funcs[0]);
-    if (skew > 0) align_tables(s, asmtext, len, skew);
     for (int pass = 0; pass < 2; pass++) {
         unlink(o);
         if (run(aargv[0], aargv, e)) {
@@ -615,7 +599,7 @@ static void process(struct job *j, int worker) {
         obj = (unsigned char *)read_file(o, &osize);
         if (!obj || !parse(obj, osize, &ob)) { fail(j, "no object"); goto out; }
         have_base = ob.rodatasize && rodata_base(&ob, j->funcs, j->nfunc, &base);
-        if (pass || skew >= 0 || !have_base || !(base % 16) || !align_tables(s, asmtext, len, base % 16)) break;
+        if (pass || !have_base || !(base % 16) || !align_tables(s, asmtext, len, base % 16)) break;
     }
     if (keepdir) {
         char kept[600];
@@ -671,12 +655,11 @@ int main(int argc, char **argv) {
     int threads = 1, opt;
     const char *image_path = NULL;
     int later = 0;
-    while ((opt = getopt(argc, argv, "j:I:w:c:C:a:A:i:v:k:S:FWL")) != -1) {
+    while ((opt = getopt(argc, argv, "j:I:w:c:C:a:A:i:v:k:FWL")) != -1) {
         if (opt == 'L') { later = 1; continue; }
         if (opt == 'F' || opt == 'W') return fix_stdin(opt == 'W', later);
         else if (opt == 'k') keepdir = optarg;
-        else if (opt == 'S') skews = read_file(optarg, NULL);
-        else if (opt == 'j') threads = atoi(optarg);
+               else if (opt == 'j') threads = atoi(optarg);
         else if (opt == 'I') incdir = optarg;
         else if (opt == 'w') workdir = optarg;
         else if (opt == 'c') cc1 = optarg;
@@ -688,7 +671,7 @@ int main(int argc, char **argv) {
     }
     if (image_path) image = (unsigned char *)read_file(image_path, &image_size);
     if (!incdir || !workdir || !cc1 || !as || !image || threads < 1) {
-        fputs("usage: g2score -j N -I include -w workdir -c cc1 [-C later-cc1] -a ee-as [-A old-as] -i image -v vram [-S module-skews]\n", stderr);
+        fputs("usage: g2score -j N -I include -w workdir -c cc1 [-C later-cc1] -a ee-as [-A old-as] -i image -v vram\n", stderr);
         return 2;
     }
     maxqueue = 4 * threads;

@@ -2,7 +2,7 @@
 
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
-void func_016126C8(s32 a0, s32 a1) {
+void BtlMod161CameraShot(s32 a0, s32 a1) {
     s32 v8;
     s32 vC;
     if (!M(s32, a1, 0x8)) {

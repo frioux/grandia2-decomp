@@ -1,10 +1,10 @@
 #include "common.h"
 #include "battle.h"
 
-extern void *func_0010F410(s32 size);
+extern void *BattleAlloc(s32 size);
 extern u8 *RelocateByPof0(s32 *base, u8 *stream);
 
-void *func_0010F748(u8 **stream) {
+void *BtlChunkUnpackAlloc(u8 **stream) {
     u8 *p = *stream;
     u8 *end;
     s32 size;
@@ -14,7 +14,7 @@ void *func_0010F748(u8 **stream) {
     size = *((s32 *)p)++;
     end = p + size;
     size = (u32)(size + 3) >> 2;
-    block = func_0010F410(size * 4);
+    block = BattleAlloc(size * 4);
     mMemCopy4(block, p, size);
     RelocateByPof0(block, end);
     end += 4;
@@ -23,7 +23,7 @@ void *func_0010F748(u8 **stream) {
     return block;
 }
 
-void func_0010F7F0(u8 **stream, void *dest) {
+void BtlChunkUnpack(u8 **stream, void *dest) {
     u8 *p = *stream;
     u8 *end;
     s32 size;

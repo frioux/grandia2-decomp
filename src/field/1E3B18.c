@@ -17,7 +17,7 @@ void OccWake(s16);
 
 #include "field_occ.h"
 
-extern s16 D_00238F70[];
+extern s16 gOccKindPassTable[];
 void OccUpdate(void) {
     s32 pass;
     s32 i;
@@ -31,7 +31,7 @@ void OccUpdate(void) {
     for (pass = 0; pass < 2; pass++) {
         for (i = 0; i < occTable->count; i++) {
             e = &occTable->items[i];
-            if (D_00238F70[e->kind] != pass) {
+            if (gOccKindPassTable[e->kind] != pass) {
                 continue;
             }
             if (e->flags & 0x10) {

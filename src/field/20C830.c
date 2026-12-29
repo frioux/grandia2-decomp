@@ -26,13 +26,13 @@ typedef struct  {
     S20C830Data *display[6];
 } S20C830Party;
 extern S20C830List *gFieldPartyModels;
-extern u32 *D_00239E58;
+extern u32 *gShadowModel;
 extern S20C830Party gParty;
 extern S20C830Data D_248438[6];
 extern S20C830Image D_248138[6];
-extern s32 D_0023A890[];
+extern s32 gPartyOrderKeys[];
 
-void func_0020C830(void) {
+void FieldPartyArrange(void) {
     s32 which;
     s32 i;
     s32 j;
@@ -41,7 +41,7 @@ void func_0020C830(void) {
     s32 key;
     S20C830Data *data;
     s16 temp_new;
-    *D_00239E58 &= ~1;
+    *gShadowModel &= ~1;
     temp_new = gParty.count;
     if (temp_new >= 2) {
         which = 1;
@@ -58,11 +58,11 @@ void func_0020C830(void) {
     }
     temp_new = gParty.count;
     for (i = 0; i < temp_new; i++) {
-        gFieldPartyModels->slots[i].data.flags = D_00239E58;
-        key = D_0023A890[gFieldPartyModels->slots[i].data.id];
+        gFieldPartyModels->slots[i].data.flags = gShadowModel;
+        key = gPartyOrderKeys[gFieldPartyModels->slots[i].data.id];
         inserted = 0;
         for (j = 0; j < i; j++) {
-            if (key < D_0023A890[gFieldPartyModels->slots[j].data.id]) {
+            if (key < gPartyOrderKeys[gFieldPartyModels->slots[j].data.id]) {
                 for (k = j; k < i; k++) {
                     gParty.order[k + 1] = gParty.order[k];
                 }

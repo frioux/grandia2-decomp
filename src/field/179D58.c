@@ -1,21 +1,18 @@
 #include "common.h"
+#include "field_party.h"
+#include "field_pad.h"
 
-extern void *PartyMemberGet(s32);
-extern void *gFieldPad[];
-
+/* debug: with Y and X held, up and down move the leader in height */
 void DebugMoveLeaderHeight(void) {
-    void *temp_a0;
-    void *temp_v0;
-    void *temp_v0_2;
-    if (((*((s32 *) (((u8 *) gFieldPad[0]) + 0xC))) & 0x200) && ((*((s32 *) (((u8 *) gFieldPad[0]) + 8))) & 0x400)) {
-        temp_a0 = PartyMemberGet(0);
-        if ((*((s32 *) (((u8 *) gFieldPad[0]) + 8))) & 0x10) {
-            temp_v0 = *((void **) (((u8 *) temp_a0) + 0x24));
-            *((f32 *) (((u8 *) temp_v0) + 0xC)) = (f32) ((*((f32 *) (((u8 *) temp_v0) + 0xC))) + 10.0f);
+    FieldActor *leader;
+
+    if ((gFieldPad->down & PAD_Y) && (gFieldPad->held & PAD_X)) {
+        leader = PartyMemberGet(0);
+        if (gFieldPad->held & PAD_UP) {
+            leader->model->pos[1] += 10.0f;
         }
-        if ((*((s32 *) (((u8 *) gFieldPad[0]) + 8))) & 0x20) {
-            temp_v0_2 = *((void **) (((u8 *) temp_a0) + 0x24));
-            *((f32 *) (((u8 *) temp_v0_2) + 0xC)) = (f32) ((*((f32 *) (((u8 *) temp_v0_2) + 0xC))) - 10.0f);
+        if (gFieldPad->held & PAD_DOWN) {
+            leader->model->pos[1] -= 10.0f;
         }
     }
 }

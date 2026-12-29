@@ -57,12 +57,12 @@ extern s32 D_0018F078;
 extern s32 D_0018F108;
 extern s32 D_0018C9A8;
 extern Work183BC8 titleSndManager;
-extern s32 func_001836D0();
-extern void func_00184410(s32, s32, s32);
-extern s32 func_00184A60(void);
-extern void func_00185F80(f32 *, f32 *);
+extern s32 SoundAllocSlot();
+extern void SoundSetVolume(s32, s32, s32);
+extern s32 SoundGetStreamSlot(void);
+extern void MtxTransformFull(f32 *, f32 *);
 
-void func_00183BC8(void) {
+void SoundUpdateEmitters(void) {
     Stream183BC8 request;
     PlayAt183BC8 at;
     Status183BC8 status;
@@ -103,7 +103,7 @@ void func_00183BC8(void) {
             if (voice->handle != -1) {
                 handle = voice->handle;
             } else {
-                handle = func_001836D0();
+                handle = SoundAllocSlot();
                 voice->handle = handle;
             }
             request.handle = handle;
@@ -113,7 +113,7 @@ void func_00183BC8(void) {
             if (((s32 (*)(Stream183BC8 *))*(s32 *)sdPrepare_3Slot)(&request) != 0) {
                 continue;
             }
-            func_00184410(voice->handle, voice->volume, 0);
+            SoundSetVolume(voice->handle, voice->volume, 0);
             titleSndManager.slots[handle].used = 1;
             titleSndManager.slots[handle].sound = voice->sound;
             titleSndManager.slots[handle].unk1 = 1;
@@ -151,7 +151,7 @@ void func_00183BC8(void) {
             }
         }
         point[3] = 1.0f;
-        func_00185F80(point, moved);
+        MtxTransformFull(point, moved);
         moved[3] = 0.0f;
         at.handle = voice->handle;
         x = moved[0];
@@ -181,13 +181,13 @@ void func_00183BC8(void) {
         }
     }
     if (near == 1 && D_0018C9A8 == 0) {
-        s32 handle = func_00184A60();
+        s32 handle = SoundGetStreamSlot();
 
         (*((s32 (**)(s32, Status183BC8 *)) sdGetStatusSlot))(handle, &query);
         D_0018F108 = (query.position >> 8) - 1;
-        func_00184410(handle, 0xE6, 0xF5);
+        SoundSetVolume(handle, 0xE6, 0xF5);
     } else if (near == 0 && D_0018C9A8 == 1) {
-        func_00184410(func_00184A60(), D_0018F108, 0xF5);
+        SoundSetVolume(SoundGetStreamSlot(), D_0018F108, 0xF5);
     }
     D_0018C9A8 = near;
 }

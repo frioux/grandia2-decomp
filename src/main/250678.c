@@ -21,7 +21,7 @@ void sysInputInit(void) {
     sysCheckVmsWarning();
 }
 
-void func_00250698(void) {
+void sysLoadLogoTexture(void) {
     s32 buffer;
 
     njInitTexture(&sysTexMem, 1);

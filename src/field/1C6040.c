@@ -2,21 +2,21 @@
 
 extern void MenuFreeTextures();
 extern void FieldHeapFree();
-extern s8 D_00237290;
-extern s32 D_00238628;
+extern s8 gTextEdgeStyle;
+extern s32 gAreaMapLinks;
 extern s8 D_002397E8;
-extern s32 D_00246C30;
-extern s32 D_00246C20;
-extern s32 D_00246C1C;
-extern s32 D_00246C18;
+extern s32 gAreaMapShown;
+extern s32 gAreaMapWork;
+extern s32 gAreaMapPlaceOpen;
+extern s32 gAreaMapPlaceList;
 
 void AreaMapClose(void) {
-    D_00246C30 = 0;
+    gAreaMapShown = 0;
     D_002397E8 = 0;
-    D_00237290 = 0;
-    FieldHeapFree(D_00246C20);
-    FieldHeapFree(D_00246C1C);
-    FieldHeapFree(D_00246C18);
-    FieldHeapFree(D_00238628);
+    gTextEdgeStyle = 0;
+    FieldHeapFree(gAreaMapWork);
+    FieldHeapFree(gAreaMapPlaceOpen);
+    FieldHeapFree(gAreaMapPlaceList);
+    FieldHeapFree(gAreaMapLinks);
     MenuFreeTextures(1);
 }

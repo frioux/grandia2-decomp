@@ -88,10 +88,10 @@ void func_010428A8(s32 a0) {
         *(s32 *)&v80[3] = M(s32, vC, 0x24);
         if ((M(s32, vC, 0x24)) & 1) {
             M(f32, ((u8 *)&((struct { u8 b[32]; } *)D_01045FB8)[M(s32, vC, 0x20)]), 0x8) = 128.0f;
-            func_001191E8(((u8 *)v80), ((u8 *)&((struct { u8 b[32]; } *)D_01045FB8)[M(s32, vC, 0x20)]), M(f32, vC, 0x10), 0.0f, M(f32, vC, 0x14), 0.0f);
+            BtlSpriteDraw3d(((u8 *)v80), ((u8 *)&((struct { u8 b[32]; } *)D_01045FB8)[M(s32, vC, 0x20)]), M(f32, vC, 0x10), 0.0f, M(f32, vC, 0x14), 0.0f);
             M(s32, ((u8 *)&((struct { u8 b[32]; } *)D_01045FB8)[M(s32, vC, 0x20)]), 0x8) = 0;
         } else {
-            func_001191E8(((u8 *)v80), ((u8 *)&((struct { u8 b[32]; } *)D_01045FB8)[M(s32, vC, 0x20)]), M(f32, vC, 0x10), 0.0f, M(f32, vC, 0x14), 0.0f);
+            BtlSpriteDraw3d(((u8 *)v80), ((u8 *)&((struct { u8 b[32]; } *)D_01045FB8)[M(s32, vC, 0x20)]), M(f32, vC, 0x10), 0.0f, M(f32, vC, 0x14), 0.0f);
         }
     }
     njQuadTextureEnd();

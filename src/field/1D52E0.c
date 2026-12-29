@@ -12,7 +12,7 @@ typedef struct {
 
 extern void FldMoveCmdFree(void *);
 
-void func_001D52E0(OwnerD52E0 *o, CmdD52E0 *n) {
+void ChrTenantMoveCmdRemove(OwnerD52E0 *o, CmdD52E0 *n) {
     CmdD52E0 *cur;
     CmdD52E0 *prev;
 

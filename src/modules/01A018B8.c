@@ -23,13 +23,13 @@ void func_01A018B8(s32 a0) {
     M(f32, v8, 0x14) = 1.0f;
     M(s32, v8, 0x18) = 0;
     M(f32, v8, 0x1c) = 1.0f;
-    M(s32, v8, 0x20) = func_001217A0(0x50000);
+    M(s32, v8, 0x20) = EnvLightAlloc(0x50000);
     *(Block12 *)((u8 *)&v10) = *(Block12 *)(UnitPartPosition(*(s32 *)a0, 30));
     v10 = (v10 + (njSin(M(s32, a0, 0xa8)) * 2e+02f));
     v18 = (v18 + (njCos(M(s32, a0, 0xa8)) * 2e+02f));
-    func_00121A68(M(s32, v8, 0x20), v10, v14, v18);
-    func_00121B18(M(s32, v8, 0x20), 1.0f, 0.5f, 1.0f, 3.0f);
-    func_00121B68(M(s32, v8, 0x20), 1e+03f, 2e+03f);
-    func_00125098(M(s32, v8, 0x20));
+    EnvLightSetPosition(M(s32, v8, 0x20), v10, v14, v18);
+    EnvLightSetColor(M(s32, v8, 0x20), 1.0f, 0.5f, 1.0f, 3.0f);
+    EnvLightSetRange(M(s32, v8, 0x20), 1e+03f, 2e+03f);
+    EnvShadowSetLightSlot(M(s32, v8, 0x20));
     M(s32, v8, 0x24) = 0;
 }

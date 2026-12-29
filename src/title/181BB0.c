@@ -23,7 +23,7 @@ typedef struct {
     Point max;
 } Box;
 
-void func_00181BB0(Box *box) {
+void SetScreenScaled(Box *box) {
     box->min.x *= titleScreenScale[titleScreenScaleIndex].x;
     box->max.x *= titleScreenScale[titleScreenScaleIndex].x;
     box->min.y *= titleScreenScale[titleScreenScaleIndex].top;

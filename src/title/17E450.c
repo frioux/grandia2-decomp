@@ -1,9 +1,9 @@
 #include "common.h"
 
-extern u16 *D_0018BA9C; /* character codes by number */
+extern u16 *gFontCodeTable; /* character codes by number */
 
 /* The font code of the character at `text`; returns which font it is in. */
-s32 func_0017E450(u16 *out, u16 *text) {
+s32 FontSjisFromCode(u16 *out, u16 *text) {
     u16 code;
     s32 font;
 
@@ -15,7 +15,7 @@ s32 func_0017E450(u16 *out, u16 *text) {
     } else {
         code = *text - 0x20;
     }
-    *out = D_0018BA9C[code];
+    *out = gFontCodeTable[code];
     if (*out <= 0x889E) {
         font = 2;
     } else {

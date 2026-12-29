@@ -52,9 +52,9 @@ extern s32 progressive_frame;
 extern s32 composite_display_flag;
 extern s32 v_axis;
 extern s32 field_sequence;
-extern s32 D_003F8D98;
+extern s32 sub_carrier;
 extern s32 burst_amplitude;
-extern s32 D_003F8DA0;
+extern s32 sub_carrier_phase;
 extern s32 q_scale_type;
 extern s32 alternate_scan;
 
@@ -88,8 +88,8 @@ void _pictureCodingExtension(void) {
     if (composite_display_flag != 0) {
         v_axis = _getBits(1);
         field_sequence = _getBits(3);
-        D_003F8D98 = _getBits(1);
+        sub_carrier = _getBits(1);
         burst_amplitude = _getBits(7);
-        D_003F8DA0 = _getBits(8);
+        sub_carrier_phase = _getBits(8);
     }
 }

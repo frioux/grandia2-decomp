@@ -23,8 +23,8 @@ typedef struct Tri {
     s32 attr;
 } Tri;
 
-extern Tri *D_00238DF0;
-extern Vec4 D_00246E78[];
+extern Tri *gMapPolyBoxTriangle;
+extern Vec4 gMapPolyBoxPoints[];
 
 f32 InvSqrt(f32);
 void MapPolyAdd(Tri *);
@@ -36,41 +36,41 @@ void MapPolyAddTriangle(s32 attr, s32 a, s32 b, s32 c) {
     f32 *d;
     f32 x, y, z, ax, ay, az, bx, by, bz, nx, ny, nz, s;
 
-    p = &D_00246E78[a].x;
+    p = &gMapPolyBoxPoints[a].x;
     x = *p++;
     y = *p++;
     z = *p;
-    d = &D_00238DF0->p0.x;
+    d = &gMapPolyBoxTriangle->p0.x;
     *d++ = x;
     *d++ = y;
     *d = z;
-    p = &D_00246E78[b].x;
+    p = &gMapPolyBoxPoints[b].x;
     ax = *p++ - x;
     ay = *p++ - y;
     az = *p - z;
-    d = &D_00238DF0->e1.x;
+    d = &gMapPolyBoxTriangle->e1.x;
     *d++ = ax;
     *d++ = ay;
     *d = az;
-    p = &D_00246E78[c].x;
+    p = &gMapPolyBoxPoints[c].x;
     bx = *p++ - x;
     by = *p++ - y;
     bz = *p - z;
-    d = &D_00238DF0->e2.x;
+    d = &gMapPolyBoxTriangle->e2.x;
     *d++ = bx;
     *d++ = by;
     *d = bz;
     nx = ay * bz - az * by;
     ny = az * bx - ax * bz;
     nz = ax * by - ay * bx;
-    D_00238DF0->attr = attr;
+    gMapPolyBoxTriangle->attr = attr;
     s = InvSqrt(nx * nx + ny * ny + nz * nz);
-    d = &D_00238DF0->n.x;
+    d = &gMapPolyBoxTriangle->n.x;
     nx *= s;
     ny *= s;
     nz *= s;
     *d++ = nx;
     *d++ = ny;
     *d = nz;
-    MapPolyAdd(D_00238DF0);
+    MapPolyAdd(gMapPolyBoxTriangle);
 }

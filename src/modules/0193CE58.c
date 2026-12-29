@@ -12,12 +12,12 @@ void func_0193CE58(s32 a0) {
     *(f32 *)v8 = 1.0f;
     M(s32, v8, 0x4) = 0;
     M(s32, v8, 0x8) = 0;
-    M(s32, v8, 0xc) = func_001217A0(0x30000);
-    func_00121A68(M(s32, v8, 0xc), 0.0f, 25.0f, 0.0f);
-    func_00121B18(M(s32, v8, 0xc), 1.0f, 0.5f, 0.5f, 1.5f);
-    func_00121B68(M(s32, v8, 0xc), 2e+02f, 1e+03f);
+    M(s32, v8, 0xc) = EnvLightAlloc(0x30000);
+    EnvLightSetPosition(M(s32, v8, 0xc), 0.0f, 25.0f, 0.0f);
+    EnvLightSetColor(M(s32, v8, 0xc), 1.0f, 0.5f, 0.5f, 1.5f);
+    EnvLightSetRange(M(s32, v8, 0xc), 2e+02f, 1e+03f);
     M(f32, M(s32, v4, 0x40), 0x8) = M(f32, M(s32, v4, 0x40), 0x10) = 0.0f;
     M(f32, M(s32, v4, 0x40), 0xc) = 0.1f;
     M(s32, M(s32, v4, 0x40), 0x14) = M(s32, M(s32, v4, 0x40), 0x18) = M(s32, M(s32, v4, 0x40), 0x1c) = 0;
-    func_00125098(M(s32, v8, 0xc));
+    EnvShadowSetLightSlot(M(s32, v8, 0xc));
 }

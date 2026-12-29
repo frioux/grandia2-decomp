@@ -32,12 +32,14 @@ typedef struct  {
     s32 visible;
 } Gauge;
 typedef struct  {
-    u8 unk0[8];
+    s32 id;
+    u8 unk4[4];
     u32 flags;
     f32 alpha;
     u8 unk10[0x120];
     s32 maxHp;
-    u8 unk134[0x120];
+    s32 hp;
+    u8 unk138[0x11C];
 } Actor;
 typedef struct  {
     u8 unk0[0x20];
@@ -47,14 +49,14 @@ extern Actor btlUnits[];
 extern Sprite D_00168380[];
 extern Sprite D_001684C0;
 extern s32 *UnitPartPosition(s32, s32);
-extern s32 func_0010BAF0(s32, s32 *);
+extern s32 UtilSplitDigits(s32, s32 *);
 extern void UtilWorldToScreen(s32, s32 *, Point *);
-extern void func_00118B08(Glyph *, Sprite *, f32, f32, f32);
+extern void BtlSpriteDraw(Glyph *, Sprite *, f32, f32, f32);
 
 #define DrawQuad (*(void (**)(Quad *, f32))njDrawQuadTextureSlot)
 
 /* Draws each unit's health bar and the number floating off it. */
-void func_00136FA8(void) {
+void DamageGaugesDraw(void) {
     Gauge *gauge = btlHudUnitGauges;
     Point screen;
     Quad quad;
@@ -105,15 +107,43 @@ void func_00136FA8(void) {
                 glyph.unkC = 0;
                 glyph.width = ((rest * rest) * 4.0f) + 1.0f;
                 glyph.height = gauge->pop * (njSin(gauge->time << 12) + 1.0f);
-                n = func_0010BAF0(gauge->amount, digits);
+                n = UtilSplitDigits(gauge->amount, digits);
                 x = screen.x - ((((8 - n) * 16.0f) * glyph.width) * 0.5f);
                 for (; n < 8; n++) {
-                    func_00118B08(&glyph, &D_00168380[digits[n]], x, screen.y - 12.0f, 0.41666666f);
+                    BtlSpriteDraw(&glyph, &D_00168380[digits[n]], x, screen.y - 12.0f, 0.41666666f);
                     x += glyph.width * 16.0f;
                 }
                 glyph.height = gauge->pop;
-                func_00118B08(&glyph, &D_001684C0, x + 8.0f, screen.y - 12.0f, 0.41666666f);
+                BtlSpriteDraw(&glyph, &D_001684C0, x + 8.0f, screen.y - 12.0f, 0.41666666f);
             }
         }
+    }
+}
+
+/* Counts damage on a unit's bar. A negative amount only holds it on screen. */
+void DamageGaugeAdd(s32 amount, Actor *unit) {
+    Gauge *gauge = &btlHudUnitGauges[unit->id];
+    s32 hits = gauge->amount;
+
+    if (hits <= 0) {
+        gauge->bar = 0;
+        hits = 0;
+        gauge->lost = unit->hp;
+        gauge->shown = (f32)(unit->maxHp - gauge->lost) / (f32)unit->maxHp * 76.0f + 4.0f;
+        gauge->amount = 0;
+        gauge->pop = 0;
+        gauge->visible = 0;
+    }
+    if (amount >= 0) {
+        gauge->amount = hits + 1; /* matching quirk */
+        hits++;
+        gauge->bar += amount;
+    } else {
+        gauge->visible = 0x60;
+    }
+    if (hits >= 3) {
+        gauge->time = 0xC;
+    } else {
+        gauge->time = 0;
     }
 }

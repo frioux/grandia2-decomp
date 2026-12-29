@@ -1,10 +1,10 @@
 #include "common.h"
 
-extern s32 D_00238878[];
+extern s32 gMenuTacticHelpTexts[];
 extern void *gMenuHeadingTexList;
 
-void TextDrawSjisProportional(s32 id, void **out, s32 arg2, s32 arg3);
+void TextDrawSjisProportional(s32 text, void **texList, s32 line, s32 flags);
 
 void MenuDrawTacticHelp(s32 index) {
-    TextDrawSjisProportional(D_00238878[index], &gMenuHeadingTexList, 0, 0x200);
+    TextDrawSjisProportional(gMenuTacticHelpTexts[index], &gMenuHeadingTexList, 0, 0x200);
 }

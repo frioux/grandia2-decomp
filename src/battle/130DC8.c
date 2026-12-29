@@ -1,9 +1,9 @@
 #include "common.h"
 
 extern void FxTraceUnitUpdate(s32, s32 *);
-extern void FxTraceSparkUpdate();
+extern void FxTrailUpdate();
 extern s32 btlUnits;
-extern s32 D_16F2B8;
+extern s32 fxUnitTraces;
 
 void FxTraceUpdate(void) {
     s32 *var_s0;
@@ -11,7 +11,7 @@ void FxTraceUpdate(void) {
     s32 temp_a0;
     s32 var_s1;
 
-    var_s2 = &D_16F2B8;
+    var_s2 = &fxUnitTraces;
     var_s1 = 0xB;
     var_s0 = &btlUnits;
     do {
@@ -25,5 +25,5 @@ void FxTraceUpdate(void) {
         var_s2 += 1;
         var_s0 += 149;
     } while (var_s1 >= 0);
-    FxTraceSparkUpdate();
+    FxTrailUpdate();
 }

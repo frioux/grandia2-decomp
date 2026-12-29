@@ -5,11 +5,11 @@ extern u16 D_00187B72;
 extern u8 D_00187B74;
 extern u16 D_00187B76;
 extern u16 *titleTextWork;
-extern u16 *D_0018BA90;
+extern u16 *gTextTileMap;
 extern u16 *D_0018BA94;
-extern u8 *D_0018BA98;
-extern u8 D_0018BAA8;
-extern s32 D_0018EFA0;
+extern u8 *gFontGlyphs;
+extern u8 gTextColor;
+extern s32 gTextMapSelect;
 extern u16 *D_0018EFA4;
 
 typedef struct {
@@ -18,7 +18,7 @@ typedef struct {
 } GlyphTarget;
 
 /* draws a character of the one-bit font into the 4444 page, with its shadow or outline */
-void func_0017F220(u16 code, s32 stride, s32 x, s32 y) {
+void FontDrawGlyph(u16 code, s32 stride, s32 x, s32 y) {
     GlyphTarget target; /* nothing reads it */
     s32 size;
     s32 cols;
@@ -34,7 +34,7 @@ void func_0017F220(u16 code, s32 stride, s32 x, s32 y) {
     s32 more;
     u8 bits;
 
-    D_0018EFA0 = 0;
+    gTextMapSelect = 0;
     if (code == 0x20) {
         cols = 0xC;
         size = 0x120;
@@ -43,7 +43,7 @@ void func_0017F220(u16 code, s32 stride, s32 x, s32 y) {
         size = 0x240;
     }
     D_00187B70 = 0;
-    switch (D_0018BAA8 & 0xF) {
+    switch (gTextColor & 0xF) {
     case 0:
         D_00187B70 = 6;
         break;
@@ -94,7 +94,7 @@ void func_0017F220(u16 code, s32 stride, s32 x, s32 y) {
         break;
     }
     D_00187B72 = 0;
-    switch (D_0018BAA8 & 0xF0) {
+    switch (gTextColor & 0xF0) {
     case 0:
         D_00187B72 = 6;
         break;
@@ -146,10 +146,10 @@ void func_0017F220(u16 code, s32 stride, s32 x, s32 y) {
     }
     if (code >= 0x100) {
         u16 wide = 0xD0;
-        glyph = D_0018BA98 + ((code & 0xFF) - 0x20) * (size >> 3);
+        glyph = gFontGlyphs + ((code & 0xFF) - 0x20) * (size >> 3);
         glyph += (((code & 0xF00) >> 8) + 1) * ((size >> 3) * wide);
     } else {
-        glyph = D_0018BA98 + (code - 0x20) * (size >> 3);
+        glyph = gFontGlyphs + (code - 0x20) * (size >> 3);
     }
     col = 0;
     n = 0;
@@ -160,14 +160,14 @@ void func_0017F220(u16 code, s32 stride, s32 x, s32 y) {
         dst = D_0018BA94 + y + x;
         base = D_0018BA94;
         limit = D_0018EFA4;
-    } else if (D_0018EFA0 == 1) {
-        dst = D_0018BA90 + y + x;
-        base = D_0018BA90;
+    } else if (gTextMapSelect == 1) {
+        dst = gTextTileMap + y + x;
+        base = gTextTileMap;
         limit = D_0018BA94;
     } else {
         dst = titleTextWork + y + x;
         base = titleTextWork;
-        limit = D_0018BA90;
+        limit = gTextTileMap;
     }
     switch (D_00187B74) {
     case 0:

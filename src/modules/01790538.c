@@ -9,10 +9,10 @@ extern s32 func_017904C8(s32);
 extern s32 func_017909A0();
 extern s32 func_01791508(s32, s32);
 extern s32 func_017915A8(s32);
-extern s32 func_01791A30();
-extern s32 func_01791B00();
+extern s32 BtlMod179CameraShot();
+extern s32 BtlMod179CameraShot2();
 
-void func_01790538(s32 a0) {
+void FxMod179Update(s32 a0) {
     s32 v4;
     s32 v8;
     v4 = M(s32, a0, 0x14);
@@ -22,13 +22,13 @@ void func_01790538(s32 a0) {
         M(s32, v4, 0x48) = 0;
         M(s32, v4, 0x68) = 1;
         M(s32, a0, 0xc) = 0;
-        CameraStart(0, 64, M(s32, a0, 0x18), func_01791A30);
+        CameraStart(0, 64, M(s32, a0, 0x18), BtlMod179CameraShot);
         M(s32, a0, 0x8)++;
     case 1:
         func_01790240(a0);
         if (M(s32, a0, 0xc) < 33) {
-            func_0010D370(0, 7, (1.0f - (((f32)(M(s32, a0, 0xc))) / 32.0f)));
-            func_0010D370(M(s32, a0, 0x18), 3, 1.0f);
+            BtlUnitsSetSpeed(0, 7, (1.0f - (((f32)(M(s32, a0, 0xc))) / 32.0f)));
+            BtlUnitsSetSpeed(M(s32, a0, 0x18), 3, 1.0f);
         } else if (!(M(s32, v4, 0x68))) {
             M(s32, M(s32, a0, 0x18), 0x50)++;
             M(s32, M(s32, a0, 0x18), 0x54) = 0;
@@ -42,7 +42,7 @@ void func_01790538(s32 a0) {
             SePlayHeld(0xb68, 0);
         }
         SePlayHeld(0xb69, 0);
-        CameraStart(0, 32, M(s32, a0, 0x18), func_01791B00);
+        CameraStart(0, 32, M(s32, a0, 0x18), BtlMod179CameraShot2);
         func_01791508(a0, (v8 + 128));
         M(s32, a0, 0x24) = func_017909A0;
         M(s32, a0, 0xc) = 0;
@@ -59,10 +59,10 @@ void func_01790538(s32 a0) {
         break;
     case 5:
         if (M(s32, a0, 0xc) < 32) {
-            func_0010D370(0, 7, (((f32)(M(s32, a0, 0xc))) / 32.0f));
-            func_0010D370(M(s32, a0, 0x18), 3, 1.0f);
+            BtlUnitsSetSpeed(0, 7, (((f32)(M(s32, a0, 0xc))) / 32.0f));
+            BtlUnitsSetSpeed(M(s32, a0, 0x18), 3, 1.0f);
         } else {
-            func_0010D370(0, 7, 1.0f);
+            BtlUnitsSetSpeed(0, 7, 1.0f);
             M(s32, a0, 0x8)++;
             M(s32, a0, 0xc) = 0;
         }

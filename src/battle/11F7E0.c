@@ -1,14 +1,14 @@
 #include "common.h"
 #include "slots.h"
 
-extern s32 func_001217A0(s32);
-extern void func_00121848(s32);
-extern void func_00121A68(s32, f32, f32, f32);
-extern void func_00121AB0(s32, f32);
-extern void func_00121B18(s32, f32, f32, f32, f32);
-extern void func_00121B68(s32, f32, f32);
+extern s32 EnvLightAlloc(s32);
+extern void EnvLightFree(s32);
+extern void EnvLightSetPosition(s32, f32, f32, f32);
+extern void EnvLightSetIntensity(s32, f32);
+extern void EnvLightSetColor(s32, f32, f32, f32, f32);
+extern void EnvLightSetRange(s32, f32, f32);
 
-void func_0011F7E0(void *arg0) {
+void FxHitRingSlotUpdate(void *arg0) {
     f32 temp_f0;
     f32 temp_f1;
     s32 temp_v0;
@@ -18,11 +18,11 @@ void func_0011F7E0(void *arg0) {
     switch (temp_v1) {
     case 0:
         (*(s32 *)((u8 *)(arg0) + 8)) = 0;
-        temp_v0 = func_001217A0(0x10000);
+        temp_v0 = EnvLightAlloc(0x10000);
         (*(s32 *)((u8 *)(arg0) + 0xC)) = temp_v0;
-        func_00121A68(temp_v0, (*(f32 *)((u8 *)(arg0) + 0x20)), (*(f32 *)((u8 *)(arg0) + 0x24)), (*(f32 *)((u8 *)(arg0) + 0x28)));
-        func_00121B18((*(s32 *)((u8 *)(arg0) + 0xC)), 1.0f, 5.0f, 0.2f, -0.2f);
-        func_00121B68((*(s32 *)((u8 *)(arg0) + 0xC)), 128.0f, 256.0f);
+        EnvLightSetPosition(temp_v0, (*(f32 *)((u8 *)(arg0) + 0x20)), (*(f32 *)((u8 *)(arg0) + 0x24)), (*(f32 *)((u8 *)(arg0) + 0x28)));
+        EnvLightSetColor((*(s32 *)((u8 *)(arg0) + 0xC)), 1.0f, 5.0f, 0.2f, -0.2f);
+        EnvLightSetRange((*(s32 *)((u8 *)(arg0) + 0xC)), 128.0f, 256.0f);
         (*(f32 *)((u8 *)(arg0) + 0x20)) = (f32) ((*(f32 *)((u8 *)(arg0) + 0x20)) + ((((f32) (*(s32 (**)())syRandSlot)() * 0.000030517578f) - 0.5f) * 40.0f));
         (*(f32 *)((u8 *)(arg0) + 0x24)) = (f32) ((*(f32 *)((u8 *)(arg0) + 0x24)) + ((((f32) (*(s32 (**)())syRandSlot)() * 0.000030517578f) - 0.5f) * 40.0f));
         temp_f0 = (f32) (*(s32 (**)())syRandSlot)() * 0.000030517578f;
@@ -34,10 +34,10 @@ void func_0011F7E0(void *arg0) {
         if (temp_v1_2 < 0x2A) {
             temp_f1 = 1.0f - ((f32) temp_v1_2 * 0.023809524f);
             (*(f32 *)((u8 *)(arg0) + 0x14)) = temp_f1;
-            func_00121AB0((*(s32 *)((u8 *)(arg0) + 0xC)), temp_f1);
+            EnvLightSetIntensity((*(s32 *)((u8 *)(arg0) + 0xC)), temp_f1);
             return;
         }
-        func_00121848((*(s32 *)((u8 *)(arg0) + 0xC)));
+        EnvLightFree((*(s32 *)((u8 *)(arg0) + 0xC)));
         (*(s32 *)((u8 *)(arg0) + 0)) = 0;
         return;
     }
@@ -67,10 +67,10 @@ typedef struct {
     f32 x, y, z;
 } Unk16D2C8;
 
-extern Unk10F748 *D_0016D4D8;
-extern Unk10F748 *D_0016D4DC;
+extern Unk10F748 *fxHitRingModel;
+extern Unk10F748 *fxHitRingTexList;
 
-void func_0011F9C0(Unk16D2C8 *e) {
+void FxHitRingSlotDraw(Unk16D2C8 *e) {
     f32 t = e->t;
     f32 inv;
     f32 half;
@@ -78,8 +78,8 @@ void func_0011F9C0(Unk16D2C8 *e) {
     {
         inv = 2.0f - t;
         half = (t / inv) * 0.5f;
-        ((s32 (*)(Unk10F748 *)) *(s32 *)njSetTextureSlot)(D_0016D4DC);
-        o = D_0016D4D8;
+        ((s32 (*)(Unk10F748 *)) *(s32 *)njSetTextureSlot)(fxHitRingTexList);
+        o = fxHitRingModel;
         o->x = e->x;
         o->unk18 = e->unk18;
         o->y = e->y;
@@ -95,7 +95,7 @@ void func_0011F9C0(Unk16D2C8 *e) {
         ((s32 (*)(f32, f32, f32)) *(s32 *)njCnkSetGaMultiAmbientSlot)(half, half, half);
         ((void (*)(s32)) *(s32 *)njCnkSetGaMultiLightNumSlot)(0);
         ((void (*)(void)) *(s32 *)njCnkSetGaMultiLightMatricesSlot)();
-        ((void (*)(Unk10F748 *)) *(s32 *)njCnkGaMultiDrawObjectSlot)(D_0016D4D8);
+        ((void (*)(Unk10F748 *)) *(s32 *)njCnkGaMultiDrawObjectSlot)(fxHitRingModel);
     }
 }
 
@@ -121,20 +121,20 @@ typedef struct {
     f32 y;
     f32 z;
 } Burst0011FAC0;
-extern void *func_0010F410(s32 size);
+extern void *BattleAlloc(s32 size);
 extern void BattleFree(void *memory);
 
 #define RANDOM() (((s32 (*)(void))*(s32 *)syRandSlot)() * (1.0f / 32768.0f))
 
 /* Throws a burst of sparks and fades it over 128 frames. */
-void func_0011FAC0(Burst0011FAC0 *burst) {
+void FxHitSparksSlotUpdate(Burst0011FAC0 *burst) {
     Spark0011FAC0 *spark;
     f32 rate;
     s32 i;
     switch (burst->state) {
     case 0:
             if (burst->kind == 2 || burst->kind == 5 || burst->kind == 7) {
-            spark = (burst->sparks = func_0010F410(16 * (sizeof(Spark0011FAC0))));
+            spark = (burst->sparks = BattleAlloc(16 * (sizeof(Spark0011FAC0))));
             for (i = 16; i > 0; i--, spark++) {
                 spark->vx = (RANDOM() - 0.5f) * 6.0f;
                 spark->vy = ((RANDOM() - 0.5f) * 6.0f) + 8.0f;
@@ -147,7 +147,7 @@ void func_0011FAC0(Burst0011FAC0 *burst) {
                 spark->spin = (s32) ((RANDOM() - 0.5f) * 16384.0f);
             }
         } else {
-            spark = (burst->sparks = func_0010F410(12 * (sizeof(Spark0011FAC0))));
+            spark = (burst->sparks = BattleAlloc(12 * (sizeof(Spark0011FAC0))));
             for (i = 12; i > 0; i--, spark++) {
                 spark->vx = (RANDOM() - 0.5f) * 3.0f;
                 spark->vy = ((RANDOM() - 0.5f) * 3.0f) + 4.5f;

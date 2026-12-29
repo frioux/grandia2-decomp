@@ -1,6 +1,6 @@
 #include "common.h"
 
-void func_0022EFD0(u8 *p, s8 value) {
+void ChrObjSetAlphaMiniGameDraw(u8 *p, s8 value) {
     *(s8 *)(p + 0x36) = value;
 }
 
@@ -9,7 +9,7 @@ typedef struct {
     u8 unk36;
 } S22EFD8_arg0;
 
-void func_0022EFD8(S22EFD8_arg0 *arg0, s32 *arg1) {
+void ChrObjGetAlphaMiniGameDraw(S22EFD8_arg0 *arg0, s32 *arg1) {
     *arg1 = (s32) arg0->unk36;
 }
 

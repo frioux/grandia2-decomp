@@ -37,7 +37,7 @@ s32 _scePrintfDoubleToInt(double x) {
 }
 
 /* The bit pattern of a long as a double, returned as an unsigned number. */
-double func_002A6250(long value) {
+double _scePrintfLongToDouble(long value) {
     s64 exponent = 0;
     u64 sign = 0;
     u64 rest;

@@ -7,13 +7,13 @@ typedef struct Node1181D8 {
     struct Node1181D8 *next;
 } Node1181D8;
 
-void func_001181D8(Node1181D8 *node, s32 *count) {
+void ModelTreeCountNodes(Node1181D8 *node, s32 *count) {
     Node1181D8 *other;
     do {
         other = node->child;
         (*count)++;
         if (other != 0) {
-            func_001181D8(other, count);
+            ModelTreeCountNodes(other, count);
         }
         do {
             other = node->next;

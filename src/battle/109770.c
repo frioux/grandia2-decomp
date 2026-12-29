@@ -1,38 +1,38 @@
 #include "common.h"
 #include "slots.h"
 
-extern s32 D_00161884;
+extern s32 btlAbortStatus;
 extern s32 btlStartMode;
-extern void *D_00161878;
-extern void *D_00161AB0;
-extern void *D_00161AF4;
-extern void *D_00161AFC;
+extern void *btlWorkBuffer;
+extern void *btlTextureMemory;
+extern void *btlEggSpells;
+extern void *btlChrSkills;
 extern void *D_0016C314;
 extern void *D_0016C310;
 extern void *D_0016C318;
-extern void func_00114E50(void);
-extern void func_0010FD80(void);
-extern void func_0010F3B0(void);
+extern void BtlMovieExit(void);
+extern void SoundStopAll(void);
+extern void BattlePoolFreeAll(void);
 
 
-void func_00109770(void) {
-    if (D_00161884 >= -1) {
-        func_00114E50();
-        func_0010FD80();
-        func_0010F3B0();
+void BtlFreeMemory(void) {
+    if (btlAbortStatus >= -1) {
+        BtlMovieExit();
+        SoundStopAll();
+        BattlePoolFreeAll();
     }
     if (btlStartMode == 0) {
         memFree(D_0016C314);
-        memFree(D_00161AB0);
+        memFree(btlTextureMemory);
         func_0025E1F8();
         func_00258FB8();
-        memFree(D_00161AFC);
-        memFree(D_00161AF4);
+        memFree(btlChrSkills);
+        memFree(btlEggSpells);
     }
     memFree(D_0016C310);
     memFree(D_0016C318);
-    if (D_00161878 != 0) {
-        memFree(D_00161878);
+    if (btlWorkBuffer != 0) {
+        memFree(btlWorkBuffer);
     }
     njSetVSyncFunction(0);
     thSetDrawFrameCallback(0);

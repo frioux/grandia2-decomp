@@ -1,7 +1,7 @@
 #include "common.h"
 #include "slots.h"
 
-/* Parked: score 5075. The damage routine as real C: two saved registers are swapped and the motion setup is scheduled differently. */
+/* Parked: score 5055. The damage routine as real C: two saved registers are swapped and the motion setup is scheduled differently. */
 
 typedef struct {
     f32 x, y, z;
@@ -108,28 +108,28 @@ typedef struct {
 
 extern Unit0011BD68 D_00161B18_[] asm("btlUnits");
 extern s32 D_00165DE8[];
-extern s32 D_00165C50[];
-extern f32 D_00165E48[];
+extern s32 btlHitStoredDamage[];
+extern f32 btlUnitKnockbackScale[];
 extern s32 btlFlags;
 extern s32 btlActingUnit;
-extern s32 D_00165C48;
+extern s32 btlPendingFocusUnit;
 extern s32 D_00165678;
-extern s32 D_00164AC8;
-extern s32 D_00164ACC;
+extern s32 btlPartyLeft;
+extern s32 btlEnemiesLeft;
 extern f32 btlAverageSpeed;
-extern s32 D_001661AC;
+extern s32 btlCameraFacingYaw;
 extern s32 btlPhase;
-extern s32 D_00161888;
-extern s32 D_0016188C;
+extern s32 btlSlowSkip;
+extern s32 btlSlowTimer;
 extern Item0011BD68 *gItems;
 extern u8 *gPartyMoves;
-extern View0011BD68 D_00165738;
-extern void func_0011A370(Unit0011BD68 *);
-extern void func_0011A2C8(Unit0011BD68 *, s32);
-extern void func_00136A68(s32);
-extern s32 func_00159610(Unit0011BD68 *, s32, s32);
-extern void func_00156CA8(Unit0011BD68 *, s32);
-extern void func_00117848(s32, u32, u32, s32);
+extern View0011BD68 btlCameraView;
+extern void BtlSchedActStart(Unit0011BD68 *);
+extern void BtlUnitSetState(Unit0011BD68 *, s32);
+extern void BtlHudComboPopupAdd(s32);
+extern s32 AiPickTarget(Unit0011BD68 *, s32, s32);
+extern void AiEnemyChooseCommand(Unit0011BD68 *, s32);
+extern void BtlFadeStart(s32, u32, u32, s32);
 extern void SePlay(s32, Vec0011BD68 *);
 
 static inline void SetMotion0011BD68(Unit0011BD68 *unit, Clip0011BD68 *clip, s32 model) {
@@ -140,11 +140,12 @@ static inline void SetMotion0011BD68(Unit0011BD68 *unit, Clip0011BD68 *clip, s32
     unit->end = 0.0f;
 }
 
-void func_0011BD68(Unit0011BD68 *unit, s32 damage, s32 push, s32 stun) {
+void BtlUnitApplyDamage(Unit0011BD68 *unit, s32 damage, s32 push, s32 stun) {
     Vital0011BD68 *vital = &unit->vital;
     Unit0011BD68 *other;
     Model0011BD68 *models;
     s32 i;
+    s32 i_b;
     s32 leader;
     s32 action;
     s32 wait;
@@ -175,15 +176,15 @@ void func_0011BD68(Unit0011BD68 *unit, s32 damage, s32 push, s32 stun) {
                     unit->reaction = 8;
                 }
             } else if (btlActingUnit == 12) {
-                func_0011A370(unit);
-            } else if (D_00165C48 < 0) {
-                D_00165C48 = unit->id;
+                BtlSchedActStart(unit);
+            } else if (btlPendingFocusUnit < 0) {
+                btlPendingFocusUnit = unit->id;
             }
-            func_0011A2C8(unit, 2);
+            BtlUnitSetState(unit, 2);
             unit->next_state = 0x80;
             unit->next_step = 1;
-            func_00136A68(unit->id);
-            D_00165C50[unit->id] = 0;
+            BtlHudComboPopupAdd(unit->id);
+            btlHitStoredDamage[unit->id] = 0;
             unit->knock = 0;
             unit->stun = 1.0f;
             if (unit->id < 4) {
@@ -193,11 +194,11 @@ void func_0011BD68(Unit0011BD68 *unit, s32 damage, s32 push, s32 stun) {
                 unit->speed = 0.5f;
                 D_00165678 = 2;
                 unit->end = (f32) (u32) unit->clip->frames - 1.0f;
-                D_00164AC8--;
+                btlPartyLeft--;
                 unit->loop = unit->end;
                 unit->last_model = 0;
                 unit->pos.y = 0.0f;
-                if (D_00164AC8 <= 0) {
+                if (btlPartyLeft <= 0) {
                     return;
                 }
                 for (i = 0, other = D_00161B18_; i < 12; i++, other++) {
@@ -221,17 +222,17 @@ void func_0011BD68(Unit0011BD68 *unit, s32 damage, s32 push, s32 stun) {
                                     }
                                 }
                             }
-                            other->target = func_00159610(other, 1, 0x1004);
+                            other->target = AiPickTarget(other, 1, 0x1004);
                         } else {
-                            other->target = func_00159610(other, 0, 0x1004);
+                            other->target = AiPickTarget(other, 0, 0x1004);
                         }
                     }
                 }
                 return;
             } else {
-                for (i = 4; i < 12; i++) {
-                    if (D_00161B18_[i].state >= 0x40 && D_00161B18_[i].owner == unit->id) {
-                        func_0011BD68(&D_00161B18_[i], 9999999, 0, 0);
+                for (i_b = 4; i_b < 12; i_b++) {
+                    if (D_00161B18_[i_b].state >= 0x40 && D_00161B18_[i_b].owner == unit->id) {
+                        BtlUnitApplyDamage(&D_00161B18_[i_b], 9999999, 0, 0);
                     }
                 }
                 models = unit->models;
@@ -239,22 +240,22 @@ void func_0011BD68(Unit0011BD68 *unit, s32 damage, s32 push, s32 stun) {
                 unit->extra = models->fall_extra;
                 unit->end = (f32) (u32) models->fall->frames - 1.0f;
                 unit->last_model = 0;
-                D_00164ACC--;
+                btlEnemiesLeft--;
                 unit->pos.y = 0.0f;
                 unit->loop = unit->end;
-                if (D_00164ACC > 0) {
+                if (btlEnemiesLeft > 0) {
                     for (i = 0, other = D_00161B18_; i < 12; i++, other++) {
                         if (other->state >= 0x40 && other->target == unit->id) {
                             if (i < 4) {
-                                other->target = func_00159610(other, 0, 0x1004);
+                                other->target = AiPickTarget(other, 0, 0x1004);
                             } else {
-                                other->target = func_00159610(other, 1, 0x1004);
+                                other->target = AiPickTarget(other, 1, 0x1004);
                             }
                         }
                     }
                     return;
                 }
-                D_001661AC = ((s32) (atan2f(D_00165738.x, D_00165738.z) * 65536.0 / 6.283184) - 0x8000) & 0xFFFF;
+                btlCameraFacingYaw = ((s32) (atan2f(btlCameraView.x, btlCameraView.z) * 65536.0 / 6.283184) - 0x8000) & 0xFFFF;
                 if (D_00161B18_[unit->attacker].state >= 0x40) {
                     leader = unit->attacker;
                 } else {
@@ -273,7 +274,7 @@ void func_0011BD68(Unit0011BD68 *unit, s32 damage, s32 push, s32 stun) {
                             if (other->state >= 0x80) {
                                 other->last_model = 0;
                                 other->model = 0;
-                                func_0011A2C8(other, 0x82);
+                                BtlUnitSetState(other, 0x82);
                             } else {
                                 other->next_state = 0x82;
                                 other->next_step = 0;
@@ -290,17 +291,17 @@ void func_0011BD68(Unit0011BD68 *unit, s32 damage, s32 push, s32 stun) {
     if (stun > 0) {
         SePlay(0x14, &unit->pos);
         unit->stun = (f32) stun * 0.0001f;
-        unit->stun_step = (f32) unit->vital.agility / btlAverageSpeed / ((f32) D_00164AC8 * 60.0f + 240.0f);
+        unit->stun_step = (f32) unit->vital.agility / btlAverageSpeed / ((f32) btlPartyLeft * 60.0f + 240.0f);
         unit->next_state = 0x80;
         unit->next_step = 1;
         unit->knock = 0;
         if (unit->id >= 4 && unit->rank >= 5) {
-            func_00156CA8(unit, 1);
+            AiEnemyChooseCommand(unit, 1);
         }
-        func_00117848(1, 0xC0FFFFFF, 0xFFFFFF, 0x10);
+        BtlFadeStart(1, 0xC0FFFFFF, 0xFFFFFF, 0x10);
         if (btlActingUnit == 12) {
-            D_00161888 = 2;
-            D_0016188C = 0x30;
+            btlSlowSkip = 2;
+            btlSlowTimer = 0x30;
         }
     } else if (push > 0) {
         if (unit->stun > 0.0f) {
@@ -310,7 +311,7 @@ void func_0011BD68(Unit0011BD68 *unit, s32 damage, s32 push, s32 stun) {
             } else {
                 k = (f32) push * 0.0002f;
             }
-            unit->push += k * unit->push_scale * D_00165E48[unit->id];
+            unit->push += k * unit->push_scale * btlUnitKnockbackScale[unit->id];
             unit->push_scale -= 0.25f;
             if (unit->push_scale < 0.25f) {
                 unit->push_scale = 0.25f;

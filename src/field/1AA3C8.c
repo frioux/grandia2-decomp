@@ -1,108 +1,98 @@
 #include "common.h"
 #include "field_debug.h"
 #include "slots.h"
+#include "field_menu_state.h"
+#include "field_card.h"
 
-typedef struct {
-    u8 pad0[0xC0];
-    s32 row;
-    s32 answer;
-    s32 page;
-} PageData;
-typedef struct {
-    u32 state;
-    u8 pad4[0x38];
-} CardEntry;
 typedef struct {
     u8 pad0[0x4C];
     s32 unk4C;
 } CardInfo;
-extern s32 D_00237298;
-extern PageData gMenuState;
+extern s32 gMenuCardStep;
 extern void *gMenuEntryLists;
 extern s32 gMenuMemberCount;
 extern s32 gMenuMembers[];
 extern u16 gMenuPage;
 extern s8 gDebugEnabled;
-extern s32 D_0023A38C;
-extern CardEntry *D_0023A390;
+extern s32 gSaveImageData;
 extern s8 gFieldMenuOpen;
-extern s32 D_0024683C;
 
 void FieldHeapFree(void *p);
 void MsgPlaySound(s32 sound);
-void func_00188CE8(void);
+void MenuOpenFlagsClear(void);
 void MenuFreeTextures(s32 value);
 void func_001A3E50(s32 value);
 void MenuDrawEntryName(u8 *entry);
 void MenuBuildPartyOrder(void);
 void MenuCardRowsDraw(void);
 CardInfo *McGetWork(s32 page);
-void func_00204AE0(s32 page);
-void func_00204B48(s32 page);
-void func_00204C08(s32 page);
+void SaveCardOpen(s32 page);
+void SaveCardSwitchOut(s32 page);
+void SaveCardClose(s32 page);
 void McUpdate(s32 page, s32 row);
-void func_00205468(s32 value);
+void SaveGameApply(s32 value);
 void SaveSlotRead(s32 page, s32 row);
 void SaveFileRead(s32 page, s32 row);
 void SaveFileAnalyze(void);
 s32 PartyAddMember(s32 id);
 s32 FieldPartyRemove(s32 id);
 
+/* cursor handling of the load screen: the save list, then the confirmation */
 void MenuCardListInput(void) {
     s32 unused[4];
-    s32 page = gMenuState.page;
+    s32 page = gMenuState.card.port;
     s32 count = gDebugEnabled ? 0x17 : 0xA;
-    CardEntry *entry = D_0023A390;
-    s32 answer = gMenuState.answer;
-    s32 row = gMenuState.row;
+    CardEntry *entry = gMenuSaveList;
+    s32 answer = gMenuState.card.answer;
+    s32 row = gMenuState.card.row;
     s32 oldPage = page;
     CardInfo *info = McGetWork(page);
     s32 i;
     void *heap;
 
-    switch (D_00237298) {
+    switch (gMenuCardStep) {
         case 1:
             break;
         case 2:
-            (*(void (**)(void *, s32, s32))memsetSlot)(D_0023A390, 0, count * sizeof(CardEntry));
+            (*(void (**)(void *, s32, s32))memsetSlot)(gMenuSaveList, 0, count * sizeof(CardEntry));
             for (i = 0; i < count; i++) {
                 SaveSlotRead(page, i);
                 if ((entry->state == 0xFFFFFF01) || (entry->state == 0xFFFFFF03)) {
-                    D_00237298 = 0;
-                    MenuDrawEntryName((u8 *)&D_0023A390[row]);
+                    gMenuCardStep = 0;
+                    MenuDrawEntryName((u8 *)&gMenuSaveList[row]);
                     return;
                 }
                 entry++;
             }
             MenuCardRowsDraw();
-            MenuDrawEntryName((u8 *)&D_0023A390[row]);
-            D_00237298 = 0;
+            MenuDrawEntryName((u8 *)&gMenuSaveList[row]);
+            gMenuCardStep = 0;
             break;
         default:
             if ((entry->state != 0xFFFFFF01) && (info->unk4C != 1)) {
-                D_00237298 = 1;
+                gMenuCardStep = 1;
             }
             if (gMenuPage == 0xE800) {
-                if (gFieldPad->pressed & 0x20) {
+                if (gFieldPad->pressed & PAD_DOWN) {
                     row++;
                 }
-                if (gFieldPad->pressed & 0x10000) {
+                if (gFieldPad->pressed & PAD_TRIGGER_R) {
                     page++;
                 }
-                if (gFieldPad->pressed & 0x10) {
+                if (gFieldPad->pressed & PAD_UP) {
                     row--;
                 }
-                if (gFieldPad->pressed & 0x20000) {
+                if (gFieldPad->pressed & PAD_TRIGGER_L) {
                     page--;
                 }
                 if (row < 0) {
-                    D_0024683C = count - 6;
+                    gMenuCardTopRow = count - CARD_PAGE_ROWS;
                     row = count - 1;
                     MenuCardRowsDraw();
                 }
                 if (row >= count) {
                     row = 0;
-                    D_0024683C = 0;
+                    gMenuCardTopRow = 0;
                     MenuCardRowsDraw();
                 }
                 if (page < 0) {
@@ -111,51 +101,51 @@ void MenuCardListInput(void) {
                 if (page >= 2) {
                     page = 0;
                 }
-                if (row >= (D_0024683C + 6)) {
-                    D_0024683C++;
+                if (row >= (gMenuCardTopRow + CARD_PAGE_ROWS)) {
+                    gMenuCardTopRow++;
                     MenuCardRowsDraw();
                 }
-                if (row < D_0024683C) {
-                    D_0024683C--;
+                if (row < gMenuCardTopRow) {
+                    gMenuCardTopRow--;
                     MenuCardRowsDraw();
                 }
-                if (gFieldPad->pressed & 0x30) {
+                if (gFieldPad->pressed & (PAD_UP | PAD_DOWN)) {
                     MsgPlaySound(1);
-                    MenuDrawEntryName((u8 *)&D_0023A390[row]);
+                    MenuDrawEntryName((u8 *)&gMenuSaveList[row]);
                 }
-                if (gFieldPad->pressed & 0x30000) {
+                if (gFieldPad->pressed & (PAD_TRIGGER_R | PAD_TRIGGER_L)) {
                     MsgPlaySound(1);
-                    func_00204B48(oldPage);
-                    func_00204AE0(page);
-                    D_00237298 = 1;
+                    SaveCardSwitchOut(oldPage);
+                    SaveCardOpen(page);
+                    gMenuCardStep = 1;
                 }
-                if (gFieldPad->pressed & 4) {
-                    if (D_0023A390[row].state == 0) {
+                if (gFieldPad->pressed & PAD_A) {
+                    if (gMenuSaveList[row].state == 0) {
                         MsgPlaySound(2);
                         gMenuPage = 0xE810;
                     } else {
                         MsgPlaySound(4);
                     }
                 }
-                if (gFieldPad->pressed & 2) {
+                if (gFieldPad->pressed & PAD_B) {
                     MsgPlaySound(3);
-                    func_00204C08(oldPage);
-                    func_00188CE8();
+                    SaveCardClose(oldPage);
+                    MenuOpenFlagsClear();
                     func_001A3E50(1);
                     gFieldMenuOpen = 3;
                     gFieldPad->held = 0;
                     gFieldPad->pressed = 0;
                 }
             } else {
-                if (gFieldPad->pressed & 0x40) {
+                if (gFieldPad->pressed & PAD_LEFT) {
                     MsgPlaySound(1);
                     answer = 0;
                 }
-                if (gFieldPad->pressed & 0x80) {
+                if (gFieldPad->pressed & PAD_RIGHT) {
                     MsgPlaySound(1);
                     answer = 1;
                 }
-                if (gFieldPad->pressed & 4) {
+                if (gFieldPad->pressed & PAD_A) {
                     MsgPlaySound(2);
                     if (answer == 0) {
                         MenuBuildPartyOrder();
@@ -166,10 +156,10 @@ void MenuCardListInput(void) {
                         while (mcStat(page) != 0) {
                         }
                         SaveFileAnalyze();
-                        func_00205468(D_0023A38C);
-                        D_00237298 = 1;
-                        func_00204C08(page);
-                        func_00188CE8();
+                        SaveGameApply(gSaveImageData);
+                        gMenuCardStep = 1;
+                        SaveCardClose(page);
+                        MenuOpenFlagsClear();
                         MenuFreeTextures(1);
                         heap = gMenuEntryLists;
                         gFieldMenuOpen = 0;
@@ -181,15 +171,15 @@ void MenuCardListInput(void) {
                     }
                     gMenuPage = 0xE800;
                 }
-                if (gFieldPad->pressed & 2) {
+                if (gFieldPad->pressed & PAD_B) {
                     MsgPlaySound(3);
                     gMenuPage = 0xE800;
                 }
             }
             break;
     }
-    gMenuState.answer = answer;
-    gMenuState.row = row;
-    gMenuState.page = page;
+    gMenuState.card.answer = answer;
+    gMenuState.card.row = row;
+    gMenuState.card.port = page;
     McUpdate(page, row);
 }

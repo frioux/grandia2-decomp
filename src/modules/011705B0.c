@@ -10,7 +10,7 @@ extern s32 func_01170108(s32);
 extern s32 func_011704C8(s32);
 extern s32 func_01170F18();
 extern s32 func_011714B0(s32);
-extern s32 func_01171960();
+extern s32 BtlMod117CameraShot();
 
 void func_011705B0(s32 a0) {
     s32 v4;
@@ -24,16 +24,16 @@ void func_011705B0(s32 a0) {
     case 0:
         switch (M(s32, a0, 0x54)) {
         case 0:
-            if (!(func_00158A78(a0))) return;
-            CameraStart(0, 64, a0, func_01171960);
+            if (!(BtlEnemyMoveBegin(a0))) return;
+            CameraStart(0, 64, a0, BtlMod117CameraShot);
             M(s32, a0, 0x4c) = 0;
-            M(s32, a0, 0x118) = func_0010F410(112);
+            M(s32, a0, 0x118) = BattleAlloc(112);
             v4 = M(s32, a0, 0x118);
             M(s32, v4, 0x24) = 1;
             M(s32, a0, 0x54)++;
         case 1:
             func_01170108(a0);
-            func_0010C1B0(a0);
+            BtlUnitTurnToTarget(a0);
             if (!((M(s32, a0, 0x4c) < 65) || M(s32, v4, 0x24))) {
                 M(s32, a0, 0x50)++;
                 M(s32, a0, 0x54) = 0;
@@ -63,8 +63,8 @@ void func_011705B0(s32 a0) {
                 M(f32, v4, 0x4c) = 1.0f;
                 M(f32, v4, 0x64) = (((njSqrt((((M(f32, vC, 0x80) - M(f32, v4, 0x40)) * (M(f32, vC, 0x80) - M(f32, v4, 0x40))) + ((M(f32, vC, 0x88) - M(f32, v4, 0x48)) * (M(f32, vC, 0x88) - M(f32, v4, 0x48))))) * 0.5f) * 2e+01f) / njSqrt((((njSqrt((((M(f32, vC, 0x80) - M(f32, v4, 0x40)) * (M(f32, vC, 0x80) - M(f32, v4, 0x40))) + ((M(f32, vC, 0x88) - M(f32, v4, 0x48)) * (M(f32, vC, 0x88) - M(f32, v4, 0x48))))) * 0.5f) * (njSqrt((((M(f32, vC, 0x80) - M(f32, v4, 0x40)) * (M(f32, vC, 0x80) - M(f32, v4, 0x40))) + ((M(f32, vC, 0x88) - M(f32, v4, 0x48)) * (M(f32, vC, 0x88) - M(f32, v4, 0x48))))) * 0.5f)) + 1e+04f)));
                 M(s32, v4, 0x54) = ((s32)(njSqrt((((M(f32, vC, 0x80) - M(f32, v4, 0x40)) * (M(f32, vC, 0x80) - M(f32, v4, 0x40))) + ((M(f32, vC, 0x88) - M(f32, v4, 0x48)) * (M(f32, vC, 0x88) - M(f32, v4, 0x48))))) / M(f32, v4, 0x64)));
-                M(s32, v4, 0x2c) = PointTrailCreate((v4 + 64), (v4 + 76), 32, 4, (M(f32, M(s32, *(s32 *)v4, 0x4), 0x14) * 0.125f), 0.0f);
-                func_00130518(M(s32, v4, 0x2c), 0xff708078, 0x708078);
+                M(s32, v4, 0x2c) = FxTrailCreate((v4 + 64), (v4 + 76), 32, 4, (M(f32, M(s32, *(s32 *)v4, 0x4), 0x14) * 0.125f), 0.0f);
+                PointTrailSetColors(M(s32, v4, 0x2c), 0xff708078, 0x708078);
                 M(s32, v4, 0x50) = 0;
                 M(s32, v4, 0x60) = 0;
                 M(s32, a0, 0x104) = func_01170F18;
@@ -77,7 +77,7 @@ void func_011705B0(s32 a0) {
                 sdStop(M(s32, v4, 0x68));
                 sdStop(M(s32, v4, 0x6c));
                 M(s32, a0, 0x104) = 0;
-                func_001304C8(M(s32, v4, 0x2c));
+                PointTrailFree(M(s32, v4, 0x2c));
                 M(s32, a0, 0x50)++;
                 M(s32, a0, 0x54) = 0;
                 M(s32, a0, 0x4c) = 0;
@@ -94,7 +94,7 @@ void func_011705B0(s32 a0) {
             M(f32, a0, 0x38) = M(f32, a0, 0x40) = 0.0f;
             M(f32, a0, 0x44) = (((f32)((u32)(M(s32, M(s32, a0, 0x28), 0x4)))) - 1.0f);
             M(Block12, a0, 140) = M(Block12, a0, 128);
-            func_00158C98(a0);
+            BtlEnemyStartRecovery(a0);
             func_011704C8(a0);
         }
         break;

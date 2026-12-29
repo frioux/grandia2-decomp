@@ -35,3 +35,26 @@ void vifUnpackEnd(u32 format) {
         vifSplitDmaTag();
     }
 }
+
+extern volatile s32 vifBuildIndex;
+extern volatile s32 vifBufferState[];
+extern volatile u8 vifPacketData[][0x200000];
+extern void DisableIntc(s32);
+extern void EnableIntc(s32);
+
+/* Wait for a free buffer and begin a packet in it, or go on with the open one. */
+s32 vifPacketBegin(void) {
+again:
+    if (vifBufferState[vifBuildIndex] == 0 || vifBufferState[vifBuildIndex] == 4) {
+        DisableIntc(2);
+        vifBufferState[vifBuildIndex] = 1;
+        gsPacketPtr = vifDmaTagPtr = (u32 *) vifPacketData[vifBuildIndex];
+        EnableIntc(2);
+    } else if (vifBufferState[vifBuildIndex] == 1) {
+        gsPacketPtr = vifDmaTagPtr;
+    } else {
+        goto again;
+    }
+    vifUnpackTotalBytes = 0;
+    return vifBuildIndex;
+}

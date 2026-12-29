@@ -1,4 +1,4 @@
-/* Parked: score 6319. Creates and places the party; loop registers and the order of the loads differ. */
+/* Parked: score 4853. Creates and places the party; loop registers and the order of the loads differ. */
 #include "common.h"
 #include "slots.h"
 
@@ -51,8 +51,8 @@ struct Actor {
     u8 *unk24;
     Motion *motion;
     s32 sound;
-    s32 unk30;
     s32 unk34;
+    s32 unk30;
     f32 frame;
     f32 unk3C;
     f32 last;
@@ -67,8 +67,8 @@ struct Actor {
     u8 unk68[4];
     s32 timer;
     u8 unk70[0x10];
-    Vec3 position;
     Vec3 goal;
+    Vec3 position;
     u8 unk98[0xC];
     s32 unkA4;
     s32 angle;
@@ -113,23 +113,29 @@ typedef struct {
     u8 party[4];
 } Encounter;
 
-extern Encounter D_001655C8;
+extern Encounter btlStageSetup;
 extern Actor btlUnits[];
 extern Record btlParty[];
-extern s32 D_00164AC8;
-extern s32 D_00164AD0;
-extern s32 D_00164AD8[];
-extern s32 D_00164AF8[];
+extern s32 btlPartyLeft;
+extern s32 btlPartyCountAtStart;
+extern s32 btlUnitHeldItem[];
+extern s32 btlUnitCallbacks[];
 extern void func_0014B378(Actor *actor, Record *record);
-extern void func_0014B630(Actor *actor, Record *record);
+extern void ActorLoadStats(Actor *actor, Record *record);
 
 
 /* Creates the party's combatants, places them and orders their turns. */
-void func_0014B890(Formation *formation) {
+void BtlPartyCreate(Formation *formation) {
     s32 order[4];
     f32 weight[4];
     s32 i;
+    s32 i_n9;
+    s32 i_n8;
+    s32 i_n7;
+    s32 i_n1;
     s32 j;
+    s32 j_n10;
+    s32 j_n6;
     s32 count;
     s32 total;
 
@@ -139,13 +145,13 @@ void func_0014B890(Formation *formation) {
         btlUnits[i].unk4 = 0;
     }
     count = 0;
-    for (i = 0; i < 4; i++) {
-        if (D_001655C8.party[i]) {
+    for (i_n1 = 0; i_n1 < 4; i_n1++) {
+        if (btlStageSetup.party[i_n1]) {
             Actor *actor = &btlUnits[count];
             Record *record = btlParty;
 
             for (j = 0; j < 4; j++, record++) {
-                if (record->id == D_001655C8.party[i]) {
+                if (record->id == btlStageSetup.party[i_n1]) {
                     break;
                 }
             }
@@ -165,10 +171,9 @@ void func_0014B890(Formation *formation) {
                 actor->unk20 = a;
                 actor->unk24 = sound;
                 actor->unk30 = flags;
-                actor->motion = motion;
                 actor->unk34 = flags;
-                actor->last = 0.0f;
-                actor->frame = 0.0f;
+                actor->motion = motion;
+                actor->frame = actor->last = 0.0f;
                 actor->end = (f32)frames - 1.0f;
             }
             actor->unk3C = 0.5f;
@@ -184,7 +189,7 @@ void func_0014B890(Formation *formation) {
             record->setup(actor, 0x80);
             actor->state = 1;
             actor->unkEC = 0;
-            D_00164AF8[actor->index] = 0;
+            btlUnitCallbacks[actor->index] = 0;
             actor->unkF0 = 0;
             actor->unkF4 = 0;
             actor->unkF8 = 0;
@@ -206,13 +211,13 @@ void func_0014B890(Formation *formation) {
             actor->flags = 0;
             actor->unk64 = 0;
             actor->timer = 0;
-            func_0014B630(actor, record);
+            ActorLoadStats(actor, record);
             count++;
         }
-        D_00164AD8[i] = 0;
+        btlUnitHeldItem[i_n1] = 0;
     }
-    D_00164AC8 = count;
-    D_00164AD0 = count;
+    btlPartyCountAtStart = count;
+    btlPartyLeft = count;
     for (i = 0; i < 4; i++) {
         Actor *actor = &btlUnits[i];
 
@@ -229,34 +234,34 @@ void func_0014B890(Formation *formation) {
             data->setup(actor, 2);
             actor->state = 2;
             actor->unkC8 = 1.0f;
-            D_00164AC8--;
+            btlPartyLeft--;
             actor->angle = (s32)(syRand() * (1.0f / 32768.0f) * 65536.0f);
         }
     }
-    for (i = 0; i < D_00164AD0; i++) {
+    for (i = 0; i < btlPartyCountAtStart; i++) {
         order[i] = i;
     }
-    for (i = 0; i < D_00164AD0; i++) {
-        for (j = i + 1; j < D_00164AC8; j++) {
+    for (i = 0; i < btlPartyCountAtStart; i++) {
+        for (j_n6 = i + 1; j_n6 < btlPartyLeft; j_n6++) {
             if (syRand() * (1.0f / 32768.0f) < 0.5f) {
-                s32 swap = order[j];
+                s32 swap = order[j_n6];
 
-                order[j] = order[i];
+                order[j_n6] = order[i];
                 order[i] = swap;
             }
         }
     }
-    for (i = 0; i < D_00164AD0; i++) {
-        Actor *actor = &btlUnits[i];
+    for (i_n7 = 0; i_n7 < btlPartyCountAtStart; i_n7++) {
+        Actor *actor = &btlUnits[i_n7];
 
-        actor->position.x = actor->goal.x = formation->party[order[i]].x;
+        actor->position.x = actor->goal.x = formation->party[order[i_n7]].x;
         actor->position.y = actor->goal.y = 0.0f;
-        actor->position.z = actor->goal.z = formation->party[order[i]].z;
+        actor->position.z = actor->goal.z = formation->party[order[i_n7]].z;
     }
     total = 0;
     {
         Actor *actor = btlUnits;
-        s32 left = D_00164AC8;
+        s32 left = btlPartyLeft;
         s32 *slot = order;
 
         while (left) {
@@ -268,24 +273,24 @@ void func_0014B890(Formation *formation) {
             actor++;
         }
     }
-    for (i = 0; i < D_00164AC8; i++) {
-        Actor *actor = &btlUnits[order[i]];
+    for (i_n8 = 0; i_n8 < btlPartyLeft; i_n8++) {
+        Actor *actor = &btlUnits[order[i_n8]];
         s32 random = syRand();
 
-        weight[i] = (f32)actor->data->stats->weight / (f32)total * (random * (1.0f / 32768.0f));
+        weight[i_n8] = (f32)actor->data->stats->weight / (f32)total * (random * (1.0f / 32768.0f));
     }
-    for (i = 0; i < D_00164AC8 - 1; i++) {
-        for (j = i + 1; j < D_00164AC8; j++) {
-            if (weight[order[i]] < weight[order[j]]) {
-                s32 first = order[i];
-                s32 second = order[j];
+    for (i_n9 = 0; i_n9 < btlPartyLeft - 1; i_n9++) {
+        for (j_n10 = i_n9 + 1; j_n10 < btlPartyLeft; j_n10++) {
+            if (weight[order[i_n9]] < weight[order[j_n10]]) {
+                s32 first = order[i_n9];
+                s32 second = order[j_n10];
 
-                order[i] = second;
-                order[j] = first;
+                order[i_n9] = second;
+                order[j_n10] = first;
             }
         }
     }
-    for (i = 0; i < D_00164AC8; i++) {
+    for (i = 0; i < btlPartyLeft; i++) {
         Actor *actor = &btlUnits[order[i]];
 
         actor->unkC8 = (i + 0.5f) * 0.25f;

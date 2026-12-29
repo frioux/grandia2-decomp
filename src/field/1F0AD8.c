@@ -1,7 +1,7 @@
 #include "common.h"
 
-extern void func_001FBB58(s32);
+extern void FieldCallProgram(s32);
 
 void OccMovieForward(u8 *object) {
-    func_001FBB58(*(s16 *) (object + 0x20));
+    FieldCallProgram(*(s16 *) (object + 0x20));
 }

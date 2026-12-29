@@ -1,11 +1,11 @@
 #include "common.h"
 
-extern u8 D_00187C68;
+extern u8 gTextHalfWidth;
 
-u8 func_0017E5B8(u16);
-void func_0017E5C8(u16 *, s32 *, s32 *);
+u8 FontIsHalfWidth(u16);
+void FontGlyphMargins(u16 *, s32 *, s32 *);
 
-void func_0017E630(u8 *p, s32 *x, u32 count) {
+void TextMeasure(u8 *p, s32 *x, u32 count) {
     u16 code;
     s32 left;
     s32 width;
@@ -19,12 +19,12 @@ void func_0017E630(u8 *p, s32 *x, u32 count) {
             if (*s >= 0xF0) {
                 code += *s++ << 8;
             }
-            func_0017E5C8(&code, &left, &width);
-            D_00187C68 = func_0017E5B8(code);
+            FontGlyphMargins(&code, &left, &width);
+            gTextHalfWidth = FontIsHalfWidth(code);
             if (*x != 0) {
                 *x -= left;
             }
-            if (D_00187C68 == 0) {
+            if (gTextHalfWidth == 0) {
                 if ((u32)(left + width + 3) >= 0x18) {
                     *x += 0x18;
                 } else {

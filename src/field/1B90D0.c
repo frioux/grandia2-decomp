@@ -26,16 +26,16 @@ typedef struct {
 #define njSetConstantMaterialFn (*(void (**)(Argb *))njSetConstantMaterialSlot)
 
 extern Speaker gMsgPortraits[3];
-extern SpeakerAnims D_00240D90;
-extern NJS_TEXANIM D_002421B8[];
+extern SpeakerAnims gMsgPortraitAnims;
+extern NJS_TEXANIM gMsgUiPartsAnim[];
 extern NJS_TEXLIST msgFaceTexList;
 extern NJS_TEXLIST gMsgTexList;
-extern NJS_TEXLIST D_002397C8;
+extern NJS_TEXLIST gTextTexList;
 
 /* draws each speaker's face and the name box under it */
 void MsgDrawPortraits(void) {
     NJS_SPRITE sprite;
-    SpeakerAnims anims = D_00240D90;
+    SpeakerAnims anims = gMsgPortraitAnims;
     Argb argb;
     s32 i;
     s32 width;
@@ -91,7 +91,7 @@ void MsgDrawPortraits(void) {
                 DrawSprite2D(&sprite, 0, -1.2f, 0x22);
             }
             if (gMsgPortraits[i].length != 0 && gMsgPortraits[i].place == 0 && gMsgPortraits[i].unk3 == 0) {
-                sprite.tlist = &D_002397C8;
+                sprite.tlist = &gTextTexList;
                 sprite.p.y += 103.0f;
                 if (gMsgPortraits[i].boxBlink & 1) {
                     gMsgPortraits[i].boxBlink++;
@@ -104,7 +104,7 @@ void MsgDrawPortraits(void) {
                 }
                 DrawSprite2D(&sprite, 1, -1.1f, 0x22);
                 sprite.tlist = &gMsgTexList;
-                sprite.tanim = D_002421B8;
+                sprite.tanim = gMsgUiPartsAnim;
                 sprite.p.x = 16.0f;
                 sprite.p.y -= 4.0f;
                 if (gMsgPortraits[i].length < 8) {

@@ -9,7 +9,7 @@ typedef struct {
 } Sequence;
 
 extern Sequence gphWipe;
-extern s8 D_00239ECC;
+extern s8 gFieldPlayFramesThisTick;
 extern void NoteLogAdd(s32, s32);
 extern void WipeDrawSlide(void *);
 extern void WipeDrawDiagonal(void *);
@@ -51,7 +51,7 @@ void WipeUpdate(void) {
         WipeDrawSlideFast(&gphWipe);
         break;
     }
-    if (D_00239ECC != 0 && gphWipe.mode != 2) {
+    if (gFieldPlayFramesThisTick != 0 && gphWipe.mode != 2) {
         gphWipe.step++;
     }
 }

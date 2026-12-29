@@ -267,7 +267,7 @@ typedef struct PathHead {
 
 extern PathWork *mapPathWork;
 extern PathHead *fldPathTable;
-extern PathEvent *D_00239544;
+extern PathEvent *fldPathEventData;
 
 void ObjMoveToOccOp(GphModel *, f32 *);
 void EvtAreaSetPosOccOp(void *, f32 *);
@@ -358,7 +358,7 @@ void OccPathForward(OccEntry *o) {
     }
     q = &fldPathTable[s->path];
     if (q->eventCount > 0) {
-        base = &D_00239544[q->eventStart];
+        base = &fldPathEventData[q->eventStart];
         for (i = 0; i < q->eventCount; i++) {
             ev = &base[i];
             if (ev->frame == s->frame) {

@@ -12,7 +12,7 @@ void func_001395F8(s32 arg0) {
     }
 }
 
-void func_00139610(f32 *x, f32 *y) {
+void BtlTargetMenuGetPos(f32 *x, f32 *y) {
     if (btlTargetMenu == 0) {
         *x = *y = 1024.0f;
     } else {

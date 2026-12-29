@@ -4,7 +4,7 @@
 extern void printf(s32 *);
 extern s32 D_003FEA90;
 
-s32 func_0027CD10(void) {
+s32 sceDmaCallback(void) {
     printf(&D_003FEA90);
     return 0;
 }

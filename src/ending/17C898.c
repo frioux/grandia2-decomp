@@ -2,9 +2,9 @@
 #include "battle.h"
 #include "sound_slots.h"
 
-extern s32 func_0017BE08(s32);
+extern s32 SoundLimitGet(s32);
 
-void func_0017C898(s32 handle, s32 volume, s32 time) {
+void SoundSetVolume(s32 handle, s32 volume, s32 time) {
     SdVolumeRequest request = { handle, volume, time };
     SoundStatus status;
     s32 limit;
@@ -16,7 +16,7 @@ void func_0017C898(s32 handle, s32 volume, s32 time) {
     volume++;
     volume--;
     mSdGetStatus(handle, &status);
-    limit = func_0017BE08(status.bank);
+    limit = SoundLimitGet(status.bank);
     if (limit >= 0 && limit < level) {
         request.volume = limit;
     }

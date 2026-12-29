@@ -13,9 +13,9 @@ extern s32 func_01061220();
 extern s32 func_010618D0(s32);
 extern s32 func_01061AE0(s32);
 extern s32 func_01062B40(s32);
-extern s32 func_01062C50();
+extern s32 BtlMod106CameraShot();
 
-void func_010606F8(s32 a0) {
+void BtlMod106Move85Proc(s32 a0) {
     s32 v4;
     s32 v8;
     s32 vC;
@@ -27,9 +27,9 @@ void func_010606F8(s32 a0) {
     case 0:
         switch (M(s32, a0, 0x54)) {
         case 0:
-            if (!func_001564E8(a0)) return;
-            CameraStart(0, 64, a0, func_01062C50);
-            M(s32, a0, 0x118) = func_0010F410(0x894);
+            if (!ActionPartyMoveBegin(a0)) return;
+            CameraStart(0, 64, a0, BtlMod106CameraShot);
+            M(s32, a0, 0x118) = BattleAlloc(0x894);
             v4 = M(s32, a0, 0x118);
             M(s32, v4, 0x24) = 0;
             vC = 1;
@@ -55,7 +55,7 @@ void func_010606F8(s32 a0) {
             M(s32, a0, 0x4c) = 0;
             M(s32, a0, 0x54)++;
         case 1:
-            func_0010C1B0(a0);
+            BtlUnitTurnToTarget(a0);
             func_01060208(a0);
             if (!(!(M(f32, a0, 0x38) == M(f32, a0, 0x40)) || (M(s32, a0, 0x28) != M(s32, v8, 0x40)))) {
                 M(s32, a0, 0x28) = M(s32, v8, 0x44);
@@ -64,8 +64,8 @@ void func_010606F8(s32 a0) {
                 M(f32, a0, 0x44) = (((f32)((u32)(M(s32, M(s32, a0, 0x28), 0x4)))) - 1.0f);
             }
             if (M(s32, a0, 0x4c) < 33) {
-                func_0010D370(0, 7, (1.0f - (((f32)(M(s32, a0, 0x4c))) / 32.0f)));
-                func_0010D370(a0, 3, 1.0f);
+                BtlUnitsSetSpeed(0, 7, (1.0f - (((f32)(M(s32, a0, 0x4c))) / 32.0f)));
+                BtlUnitsSetSpeed(a0, 3, 1.0f);
             } else if (!(M(s32, v4, 0x890) || (M(s32, a0, 0x28) != M(s32, v8, 0x44)))) {
                 M(s32, a0, 0x50)++;
                 M(s32, a0, 0x54) = 0;
@@ -105,7 +105,7 @@ void func_010606F8(s32 a0) {
             break;
         case 4:
             if (KeyListFind(a0, 3, 0)) {
-                func_0010D790(M(s32, a0, 0x20), M(s32, v8, 0x28));
+                ModelToggleNodeHidden(M(s32, a0, 0x20), M(s32, v8, 0x28));
                 M(s32, a0, 0x54)++;
             }
         case 5:
@@ -117,11 +117,11 @@ void func_010606F8(s32 a0) {
             break;
         case 6:
             if (M(s32, a0, 0x4c) < 32) {
-                func_0010D370(0, 7, (((f32)(M(s32, a0, 0x4c))) / 32.0f));
-                func_0010D370(a0, 1, 1.0f);
+                BtlUnitsSetSpeed(0, 7, (((f32)(M(s32, a0, 0x4c))) / 32.0f));
+                BtlUnitsSetSpeed(a0, 1, 1.0f);
             } else {
                 M(s32, a0, 0x104) = 0;
-                func_0010D370(0, 7, 1.0f);
+                BtlUnitsSetSpeed(0, 7, 1.0f);
                 M(s32, a0, 0x4c) = 0;
                 M(s32, a0, 0x50)++;
                 M(s32, a0, 0x54) = 0;
@@ -136,7 +136,7 @@ void func_010606F8(s32 a0) {
             M(f32, a0, 0x38) = M(f32, a0, 0x40) = 0.0f;
             M(f32, a0, 0x44) = (((f32)((u32)(M(s32, M(s32, a0, 0x28), 0x4)))) - 1.0f);
             M(Block12, a0, 140) = M(Block12, a0, 128);
-            func_00156718(a0);
+            BtlChrStartRecovery(a0);
             func_01060610(a0);
             return;
         }

@@ -45,20 +45,20 @@ void SndCueListPlay(CueList *list) {
 }
 
 extern void func_001B51A8(s32);
-extern void func_001F91E8(void);
+extern void FieldSystemInit(void);
 extern s32 FieldShutdown(void);
 extern s32 FieldFrameTick(void);
 extern void func_00234A28(void);
-extern s32 D_0023936C;
+extern s32 gFieldSystemInitDone;
 extern volatile s32 gFieldVSyncCount;
 extern s8 gFieldExit;
 extern s8 gFixed30Fps;
-extern s32 D_00239E90;
+extern s32 gPerfFrameTicks;
 extern s8 gFieldNextProgram;
-extern s32 D_0023A3A0;
-extern s32 D_0023A3A4;
-extern char D_00244468[];
-extern char D_00244478[];
+extern s32 gFieldArgData;
+extern s32 gFieldProgramArg;
+extern char gFieldMainEnterFormat[];
+extern char gFieldMainExitFormat[];
 
 /* The field's main function, which its entry jumps to: a frame until the tick
    or a flag says to leave, then the number of the program to run next. */
@@ -66,12 +66,12 @@ s32 FieldMain(s32 arg0, s32 arg1) {
     s32 start;
 
     func_00234A28();
-    (*(void (**)(char *)) scePrintfSlot)(D_00244468);
-    D_0023A3A4 = arg0;
-    D_0023A3A0 = arg1;
-    D_0023936C = 0;
-    func_001F91E8();
-    D_0023936C = 1;
+    (*(void (**)(char *)) scePrintfSlot)(gFieldMainEnterFormat);
+    gFieldProgramArg = arg0;
+    gFieldArgData = arg1;
+    gFieldSystemInitDone = 0;
+    FieldSystemInit();
+    gFieldSystemInitDone = 1;
     for (;;) {
         gFieldVSyncCount = 0;
         start = syTmrGetCount();
@@ -79,7 +79,7 @@ s32 FieldMain(s32 arg0, s32 arg1) {
         if (FieldFrameTick() < 0) {
             break;
         }
-        D_00239E90 = syTmrDiffCount(start, syTmrGetCount());
+        gPerfFrameTicks = syTmrDiffCount(start, syTmrGetCount());
         if (gFieldExit == 1) {
             break;
         }
@@ -97,6 +97,6 @@ s32 FieldMain(s32 arg0, s32 arg1) {
     FieldShutdown();
     **(s32 **) 0x104010 = 0;
     func_001B51A8(0);
-    (*(void (**)(char *, s32)) scePrintfSlot)(D_00244478, gFieldNextProgram | 0x10000);
+    (*(void (**)(char *, s32)) scePrintfSlot)(gFieldMainExitFormat, gFieldNextProgram | 0x10000);
     return gFieldNextProgram | 0x10000;
 }

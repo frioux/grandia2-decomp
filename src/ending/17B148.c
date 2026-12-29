@@ -1,14 +1,14 @@
 #include "common.h"
 
-extern u16 *D_00182870;
-extern u16 *D_00182874;
-extern s32 D_00183184;
+extern u16 *gTextWork;
+extern u16 *gTextTileMap;
+extern s32 gTextMapSelect;
 
-void func_0017B148(s32 x, s32 y, s32 stride, u16 color) {
-    u16 *buffer = D_00182870;
+void TextMapSet(s32 x, s32 y, s32 stride, u16 color) {
+    u16 *buffer = gTextWork;
     u16 *temp_new;
-    if (D_00183184 == 1) {
-        buffer = D_00182874;
+    if (gTextMapSelect == 1) {
+        buffer = gTextTileMap;
     }
     temp_new = (u16 *) ((((u8 *) buffer) + ((y * stride) * 2)) + (x * 2));
     *temp_new = color;

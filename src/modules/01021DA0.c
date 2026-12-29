@@ -42,7 +42,7 @@ void func_01021DA0(s32 a0) {
         M(s32, v8, 0x1c) = 0;
         M(f32, v8, 0xc) = (M(f32, vC, 0x80) - ((njSin(M(s32, a0, 0xa8)) * 2e+01f) * 3.0f));
         M(f32, v8, 0x14) = (M(f32, vC, 0x88) - ((njCos(M(s32, a0, 0xa8)) * 2e+01f) * 3.0f));
-        M(f32, v8, 0x10) = (((M(f32, UnitPartPosition(M(s32, a0, 0x58), 1), 0x4) + func_00118688(M(s32, a0, 0x58))) * 0.5f) + 2.4e+02f);
+        M(f32, v8, 0x10) = (((M(f32, UnitPartPosition(M(s32, a0, 0x58), 1), 0x4) + BtlUnitTop(M(s32, a0, 0x58))) * 0.5f) + 2.4e+02f);
         M(s32, v8, 0x4) = -20;
         (*(s32 *)v8)++;
     case 5:
@@ -52,8 +52,8 @@ void func_01021DA0(s32 a0) {
         M(f32, v8, 0x1c) = (M(f32, v8, 0x1c) - 1.0f);
         if (!(M(s32, v8, 0x4))) {
             func_01022650(a0);
-            func_0011DEB0(a0, 0);
-            func_00117848(1, 0xc0ffffff, 0xffffff, 16);
+            BtlUnitHitAreaTargets(a0, 0);
+            BtlFadeStart(1, 0xc0ffffff, 0xffffff, 16);
             M(f32, v8, 0x1c) = (M(f32, v8, 0x1c) * -0.6f);
             M(f32, v8, 0x18) = (M(f32, v8, 0x18) * 0.75f);
             M(f32, v8, 0x20) = (M(f32, v8, 0x20) * 0.75f);

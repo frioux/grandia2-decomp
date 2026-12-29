@@ -2,10 +2,10 @@
 #include "slots.h"
 
 extern void DrawViewSet(s32);
-extern void func_00123650();
+extern void EnvLightFadeUpdate();
 
-void func_00123750(void) {
-    func_00123650();
+void EnvLightUpdate(void) {
+    EnvLightFadeUpdate();
     DrawViewSet(0);
 }
 
@@ -83,13 +83,13 @@ extern Pad00123770 btlPads[];
 extern s32 btlDebugCursor;
 extern s32 btlDebugUnit;
 extern s32 btlDebugColumn;
-extern Light00123770 D_00164B98[];
+extern Light00123770 btlLightSlots[];
 extern Ambient00123770 btlLight;
-extern Vec00123770 D_16D750;
-extern s32 D_0016D74C;
-extern Shadow00123770 D_00164E58;
+extern Vec00123770 envShadowLightDir;
+extern s32 btlLightSlotCount;
+extern Shadow00123770 envShadowMatrix;
 extern View00123770 btlCameraShot;
-extern u8 D_00161AC0[];
+extern u8 btlFxTexList[];
 extern char D_00167770[];
 extern char D_00167788[];
 extern char D_001677A0[];
@@ -114,15 +114,15 @@ extern char D_001678A0[];
 extern char D_001678B0[];
 extern char D_001678C0[];
 extern char D_001678D0[];
-extern void func_0010E350(s32, s32);
-extern void func_0010E3A8(s16, s32, s32);
+extern void DbgBtlPrintCursor(s32, s32);
+extern void DbgBtlPrintOnOff(s16, s32, s32);
 
 #define PRINT ((s32 (*)(s32, const char *, ...)) *(s32 *)njPrintSlot)
 #define RENDER_STATE ((s32 (*)(s32, s32)) *(s32 *)njColorBlendingModeSlot)
 
 /* The debug menu's pages for the sixteen point lights and the ambient light,
    which also draws a marker over each light. */
-void func_00123770(void) {
+void DbgBtlEnvLightPage(void) {
     Sprite00123770 sprite;
     f32 colour[4];
     Light00123770 *light;
@@ -133,7 +133,7 @@ void func_00123770(void) {
     s32 i;
 
     if (btlDebugUnit < 0x10) {
-        light = &D_00164B98[btlDebugUnit];
+        light = &btlLightSlots[btlDebugUnit];
         if (btlPads[1].held & 0x200) {
             dx = njSin((s32)(((f32 (*)(f32, f32)) *(s32 *)atan2fSlot)(btlPads[1].stickY, btlPads[1].stickX) * 65536.0 / 6.283184) - btlCameraShot.yaw);
             dz = njCos((s32)(((f32 (*)(f32, f32)) *(s32 *)atan2fSlot)(btlPads[1].stickY, btlPads[1].stickX) * 65536.0 / 6.283184) - btlCameraShot.yaw);
@@ -167,14 +167,14 @@ void func_00123770(void) {
                         btlDebugUnit = 0;
                     }
                 }
-                light = &D_00164B98[btlDebugUnit];
+                light = &btlLightSlots[btlDebugUnit];
                 break;
             case 1:
                 light->flags ^= 0x10000;
                 if (light->flags & 0x10000) {
-                    D_0016D74C++;
+                    btlLightSlotCount++;
                 } else {
-                    D_0016D74C--;
+                    btlLightSlotCount--;
                 }
                 break;
             case 2:
@@ -235,17 +235,17 @@ void func_00123770(void) {
             light->flags ^= 1 << btlDebugColumn;
         }
         if (btlDebugCursor < 9) {
-            func_0010E350(1, btlDebugCursor + 9);
+            DbgBtlPrintCursor(1, btlDebugCursor + 9);
         } else {
-            func_0010E350(0x14, btlDebugCursor + 1);
+            DbgBtlPrintCursor(0x14, btlDebugCursor + 1);
         }
         PRINT(0x30009, D_00167788, btlDebugUnit);
         PRINT(0x3000A, D_001677A0);
-        func_0010E3A8(9, 0xA, light->flags & 0x10000);
+        DbgBtlPrintOnOff(9, 0xA, light->flags & 0x10000);
         PRINT(0x3000B, D_001677A8);
-        func_0010E3A8(0xA, 0xB, light->flags & 0x20000);
+        DbgBtlPrintOnOff(0xA, 0xB, light->flags & 0x20000);
         PRINT(0x3000C, D_001677B0);
-        func_0010E3A8(0xA, 0xC, light->flags & 0x40000);
+        DbgBtlPrintOnOff(0xA, 0xC, light->flags & 0x40000);
         PRINT(0x3000D, D_001677B8, light->strength);
         PRINT(0x3000E, D_001677C8, light->colour[0]);
         PRINT(0x3000F, D_001677D8, light->colour[1]);
@@ -346,24 +346,24 @@ void func_00123770(void) {
                 btlLight.unk38 += step * 10.0f;
                 break;
             case 16:
-                D_16D750.x += step * 0.01f;
+                envShadowLightDir.x += step * 0.01f;
                 break;
             case 17:
-                D_16D750.y += step * 0.01f;
+                envShadowLightDir.y += step * 0.01f;
                 break;
             case 18:
-                D_16D750.z += step * 0.01f;
+                envShadowLightDir.z += step * 0.01f;
                 break;
             }
-            btlLight.dir = D_16D750;
+            btlLight.dir = envShadowLightDir;
             (*(void (**)(Vec00123770 *))njUnitVectorSlot)(&btlLight.dir);
-            D_00164E58.unk10 = -btlLight.dir.x / btlLight.dir.y;
-            D_00164E58.unk18 = -btlLight.dir.z / btlLight.dir.y;
+            envShadowMatrix.unk10 = -btlLight.dir.x / btlLight.dir.y;
+            envShadowMatrix.unk18 = -btlLight.dir.z / btlLight.dir.y;
         }
         if (btlDebugCursor < 7) {
-            func_0010E350(1, btlDebugCursor + 9);
+            DbgBtlPrintCursor(1, btlDebugCursor + 9);
         } else {
-            func_0010E350(0x14, btlDebugCursor + 3);
+            DbgBtlPrintCursor(0x14, btlDebugCursor + 3);
         }
         PRINT(0x30009, D_00167868);
         PRINT(0x3000A, D_001677B8, btlLight.unk4);
@@ -382,17 +382,17 @@ void func_00123770(void) {
         PRINT(0x160010, D_00167808, btlLight.unk30);
         PRINT(0x160011, D_00167818, btlLight.unk34);
         PRINT(0x160012, D_00167828, btlLight.unk38);
-        PRINT(0x160013, D_001678A0, D_16D750.x);
-        PRINT(0x160014, D_001678B0, D_16D750.y);
-        PRINT(0x160015, D_001678C0, D_16D750.z);
+        PRINT(0x160013, D_001678A0, envShadowLightDir.x);
+        PRINT(0x160014, D_001678B0, envShadowLightDir.y);
+        PRINT(0x160015, D_001678C0, envShadowLightDir.z);
     }
     PRINT(0x10007, D_001678D0);
     sprite.width = 1.0f;
     sprite.unk14 = 0;
-    sprite.texture = D_00161AC0;
+    sprite.texture = btlFxTexList;
     sprite.unk1C = D_00167770;
     sprite.height = 1.0f;
-    each = D_00164B98;
+    each = btlLightSlots;
     ((void (*)(s32, s32)) *(s32 *)njColorBlendingModeSlot)(0, 8);
     RENDER_STATE(1, 0xA);
     for (i = 0; i < 0x10; i++, each++) {

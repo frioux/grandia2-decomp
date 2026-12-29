@@ -107,7 +107,7 @@ typedef struct  {
     f32 position[3];
     u8 padC[0x248];
 } UnitPosition;
-extern UnitPosition D_00161B98[];
+extern UnitPosition btlUnitPositions[];
 extern s32 D_00165730;
 extern f32 D_0016D7EC;
 extern f32 D_0016D7F0;
@@ -126,7 +126,7 @@ void BtlCamProcChaseUnit(BattleCamera *camera, CameraShot *shot) {
                 D_0016D7F0 = (D_0016D7EC = (D_0016D7F4 = 0.0f));
                 shot->step = 1;
             }
-            position = D_00161B98[D_00165730].position;
+            position = btlUnitPositions[D_00165730].position;
             camera->x = position[0];
             camera->y = position[1] + 100.0f;
             camera->z = position[2];
@@ -189,7 +189,7 @@ void BtlCamProcChaseUnit(BattleCamera *camera, CameraShot *shot) {
             }
             camera->offset.x += D_0016D7EC;
             camera->offset.z += D_0016D7F0;
-            position = D_00161B98[btlCameraShot.view_unit].position;
+            position = btlUnitPositions[btlCameraShot.view_unit].position;
             dx = position[0] - camera->x;
             if (__builtin_fabsf(dx) < 50.0f) {
                 if (D_0016D7F4 > 0.0f) {

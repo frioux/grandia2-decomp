@@ -3,12 +3,12 @@
 
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
-extern u8 D_015E1840[];
+extern u8 gFxMod15EEffect[];
 
 void func_015E1210(s32 a0, s32 a1, s32 a2, s32 a3) {
     s32 v10;
     s32 v14;
-    v10 = *(s32 *)D_015E1840;
+    v10 = *(s32 *)gFxMod15EEffect;
     v14 = M(s32, v10, 0x14);
     if (a1 < 21) {
         if (a1 >= 11) {
@@ -22,9 +22,9 @@ void func_015E1210(s32 a0, s32 a1, s32 a2, s32 a3) {
     } else if (a1 == 162) {
         M(s32, v14, 0x1c)++;
     } else if (a1 == 200) {
-        func_0011DEB0(M(s32, v10, 0x18), 0);
-        func_00126978(50, 15.0f, 0.0f, 5.0f, 0.0f, 1);
-        func_001269F8(-26.666687f, -2e+01f);
+        BtlUnitHitAreaTargets(M(s32, v10, 0x18), 0);
+        BtlCamShakeStart(50, 15.0f, 0.0f, 5.0f, 0.0f, 1);
+        BtlCamShakeSetMoviePos(-26.666687f, -2e+01f);
     }
     switch (a1) {
     case 54:

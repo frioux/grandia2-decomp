@@ -33,8 +33,8 @@ typedef struct Box {
     f32 scale[3];
 } Box;
 
-extern Vec4 D_00238DF8[];
-extern Vec4 D_00246E78[];
+extern Vec4 gMapPolyBoxCorners[];
+extern Vec4 gMapPolyBoxPoints[];
 
 void MtxSetTranslationVec(f32 *);
 void MtxRotateXYZ(s32, s32, s32);
@@ -81,8 +81,8 @@ void MapPolyAddBox(Box *o) {
 
         MtxTransScale(o->size[0] * sx, o->size[1] * sy, o->size[2] * sz);
     }
-    src = D_00238DF8;
-    dst = D_00246E78;
+    src = gMapPolyBoxCorners;
+    dst = gMapPolyBoxPoints;
     MtxTransformFull(src, dst);
     MtxTransformFull(++src, ++dst);
     MtxTransformFull(++src, ++dst);
@@ -111,7 +111,7 @@ typedef struct EvtAreaList {
     EvtArea *items[1];
 } EvtAreaList;
 
-extern EvtAreaList *D_00238EF0;
+extern EvtAreaList *gEvtAreaNearList;
 
 /* Lists the areas of target 2 whose sphere reaches `pos`. */
 void EvtAreaGatherNear(f32 *pos, f32 r) {
@@ -183,7 +183,7 @@ void EvtAreaGatherNear(f32 *pos, f32 r) {
                 radius *= scale;
             }
             if (d < r + radius) {
-                EvtAreaList *l = D_00238EF0;
+                EvtAreaList *l = gEvtAreaNearList;
                 s32 c = l->count;
 
                 k = c;

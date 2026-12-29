@@ -34,23 +34,23 @@ typedef struct  {
     f32 colour[4];
     void *child;
 } S217190;
-extern u8 D_0023AF10;
+extern u8 gFieldNodeScaleDepth;
 extern u8 D_0023AF11;
-extern s8 D_0023AF12;
+extern s8 gFieldNodeCullEnabled;
 extern u8 D_0023AF13;
 extern s8 D_0023AF14;
-extern u8 D_0023AF16;
-extern s8 D_0023AF1A;
-extern u8 D_0023AF4C;
-extern s32 D_0023AF54;
-extern s32 D_0023AF58;
+extern u8 gModelLightDimStep;
+extern s8 gModelMotionInterp;
+extern u8 gModelMotionElements;
+extern s32 gModelMotionData;
+extern s32 gModelMotionType;
 extern f32 D_0023AF6C;
 extern f32 D_0023AF70;
 extern f32 D_0023AF74;
 extern f32 D_0023AF78;
-extern s32 D_0023AFE0;
+extern s32 gFieldNodeShapeActive;
 extern s32 gDrawObjects;
-extern s32 (*D_0023AF28[2])(f32 *, f32);
+extern s32 (*gFieldNodeCullFuncs[2])(f32 *, f32);
 extern void func_002170A0(void);
 extern void func_002148B0();
 extern void MtxLoad();
@@ -63,7 +63,7 @@ extern void ModelDrawNode();
 extern u8 func_00219428(f32 *, f32);
 extern void func_00219698(void);
 
-void func_00217190(S217190 *obj) {
+void ChrModelDraw(S217190 *obj) {
     S216FB0 *motion;
     s32 mask;
     u16 flags;
@@ -77,7 +77,7 @@ void func_00217190(S217190 *obj) {
         func_002148B0(obj->matrix);
         (*((void (**)(void)) njPushMatrixExSlot))();
         flags = obj->flags;
-        D_0023AF16 = obj->alpha;
+        gModelLightDimStep = obj->alpha;
         D_0023AF11 = 0;
         D_0023AF13 = (obj->flags >> 3) & 3;
         if (flags & 0x40) {
@@ -100,7 +100,7 @@ void func_00217190(S217190 *obj) {
             MtxRotateVec(obj->unk14);
         }
         if (!(mask & 4)) {
-            D_0023AF10 = 1;
+            gFieldNodeScaleDepth = 1;
             MtxScaleV(obj->unk20);
         }
         found = 0;
@@ -119,15 +119,15 @@ void func_00217190(S217190 *obj) {
         do {
             if (!(obj->time <= 0.0f)) {
                 do {
-                    mode = D_0023AF28[D_0023AF10 & 1](obj->vec, obj->time);
+                    mode = gFieldNodeCullFuncs[gFieldNodeScaleDepth & 1](obj->vec, obj->time);
                 }
                 while (0);
                 if (mode != 0) {
                     draw:
-                    D_0023AF12 = 1;
+                    gFieldNodeCullEnabled = 1;
                     gDrawObjects++;
                     if (mode == 2) {
-                        D_0023AF12 = 0;
+                        gFieldNodeCullEnabled = 0;
                     }
                     D_0023AF14 = func_00219428(obj->vec, obj->time);
                     func_00219698();
@@ -135,14 +135,14 @@ void func_00217190(S217190 *obj) {
                     if (!found) {
                         FieldNodeDraw(obj->matrix);
                     } else {
-                        D_0023AF54 = frames[0];
-                        D_0023AF58 = ((S216FB0 *) frames)->unk8;
-                        D_0023AF4C = ((S216FB0 *) frames)->unkA.byte & 0xF;
-                        D_0023AF1A = (((S216FB0 *) frames)->unkA.half >> 6) & 3;
+                        gModelMotionData = frames[0];
+                        gModelMotionType = ((S216FB0 *) frames)->unk8;
+                        gModelMotionElements = ((S216FB0 *) frames)->unkA.byte & 0xF;
+                        gModelMotionInterp = (((S216FB0 *) frames)->unkA.half >> 6) & 3;
                         (*((void (**)(void *, f32)) njSetCnkMotionSlot))(frames, obj->frame);
-                        D_0023AFE0 = 0;
+                        gFieldNodeShapeActive = 0;
                         if (table != 0) {
-                            D_0023AFE0 = 1;
+                            gFieldNodeShapeActive = 1;
                             (*((void (**)(s32, f32, s32)) njCnkSetShapeMotionSlot))(table, obj->frame, 0x29);
                         }
                         do {
@@ -155,6 +155,6 @@ void func_00217190(S217190 *obj) {
         }
         while (0);
         njPopMatrixEx();
-        D_0023AF10 = 0;
+        gFieldNodeScaleDepth = 0;
     }
 }

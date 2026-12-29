@@ -20,10 +20,10 @@ typedef struct {
 } S224BE8;
 
 extern f32 D_0023B200;
-extern f32 D_0023B204;
-extern f32 D_0023B208;
-extern f32 D_0023B20C;
-extern f32 D_0023B210[2];
+extern f32 gFldLensFlareDefaultDistance;
+extern f32 gFldLensFlareDistance;
+extern f32 gFldLensFlareAngle;
+extern f32 gFldLensFlareOffset[2];
 
 void FldLensFlareSet(S224BE8 *in) {
     f32 c;
@@ -34,13 +34,13 @@ void FldLensFlareSet(S224BE8 *in) {
         D_0023B200 = in->x;
     }
     if (0.0f < in->z) {
-        D_0023B204 = in->z;
+        gFldLensFlareDefaultDistance = in->z;
     }
     if (!(gFldLensFlareOn & 1)) {
         if (0.0f < in->length) {
-            D_0023B208 = in->length;
+            gFldLensFlareDistance = in->length;
         } else {
-            D_0023B208 = D_0023B204;
+            gFldLensFlareDistance = gFldLensFlareDefaultDistance;
         }
         if (180.0f <= in->angle) {
             in->angle -= 360.0f;
@@ -48,11 +48,11 @@ void FldLensFlareSet(S224BE8 *in) {
         if (in->angle < -180.0f) {
             in->angle += 360.0f;
         }
-        D_0023B20C = in->angle;
-        c = njCos((s32)((-D_0023B20C * 65536.0) / 360.0));
-        s = njSin((s32)((-D_0023B20C * 65536.0) / 360.0));
+        gFldLensFlareAngle = in->angle;
+        c = njCos((s32)((-gFldLensFlareAngle * 65536.0) / 360.0));
+        s = njSin((s32)((-gFldLensFlareAngle * 65536.0) / 360.0));
         zero = 0.0f;
-        D_0023B210[0] = D_0023B208 * c - s * zero;
-        D_0023B210[1] = D_0023B208 * s + c * zero;
+        gFldLensFlareOffset[0] = gFldLensFlareDistance * c - s * zero;
+        gFldLensFlareOffset[1] = gFldLensFlareDistance * s + c * zero;
     }
 }

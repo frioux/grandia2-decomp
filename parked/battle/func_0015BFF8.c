@@ -29,11 +29,11 @@ typedef struct  {
 } Actor;
 extern Actor btlUnits[];
 extern Move *gPartyMoves;
-extern s32 func_0015B810(Actor *, s32);
-extern s32 func_00159610(Actor *, s32, s32);
-extern void func_0011A2C8(Actor *, s32);
+extern s32 AiSelectSpell(Actor *, s32);
+extern s32 AiPickTarget(Actor *, s32, s32);
+extern void BtlUnitSetState(Actor *, s32);
 
-s32 func_0015BFF8(Actor *actor, s32 category) {
+s32 AiUseSupportSpell(Actor *actor, s32 category) {
     f32 roll;
     s32 count;
     Actor *new_var;
@@ -88,7 +88,7 @@ s32 func_0015BFF8(Actor *actor, s32 category) {
         }
         total = 0.0f;
         for (i = count; i >= 0; i--) {
-            if (func_0015B810(actor, ids[i]) != 0) {
+            if (AiSelectSpell(actor, ids[i]) != 0) {
                 total += weight[i];
             } else {
                 weight[i] = 0.0f;
@@ -104,14 +104,14 @@ s32 func_0015BFF8(Actor *actor, s32 category) {
                 break;
             }
         }
-        if (func_0015B810(actor, ids[i]) == 0) {
+        if (AiSelectSpell(actor, ids[i]) == 0) {
             return 0;
         }
     }
     switch (category) {
         case 1: {
             s32 blocked;
-            actor->target = func_00159610(actor, 0, 7);
+            actor->target = AiPickTarget(actor, 0, 7);
             new_var = &btlUnits[actor->target];
             blocked = gPartyMoves[actor->move].status & (*new_var).ailments;
             if (blocked != 0) {
@@ -126,7 +126,7 @@ s32 func_0015BFF8(Actor *actor, s32 category) {
         }
         while (0);
         case 2:
-            actor->target = func_00159610(actor, 0, 4);
+            actor->target = AiPickTarget(actor, 0, 4);
             switch (actor->move) {
             case 0x1D:
                 if (btlUnits[actor->target].stats[0] < (-4)) {
@@ -209,6 +209,6 @@ s32 func_0015BFF8(Actor *actor, s32 category) {
         }
             break;
     }
-    func_0011A2C8(actor, 0xA0);
+    BtlUnitSetState(actor, 0xA0);
     return 1;
 }

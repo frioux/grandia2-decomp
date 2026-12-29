@@ -1,10 +1,10 @@
 #include "common.h"
 #include "slots.h"
 
-void func_00113F48(void) {
+void DebugItemDataPage(void) {
 }
 
-void func_00113F50(void) {
+void DebugMagicDataPage(void) {
 }
 
 typedef struct {
@@ -33,24 +33,24 @@ extern char D_001672C8[];
 extern char D_001672E0[];
 extern char D_001672F0[];
 extern void DebugDisplayPage(void);
-extern void func_00114880(void);
-extern void func_00114390(void);
-extern void func_0010E350(s32, s32);
-extern void func_0010E3A8(s16, s32, s32);
+extern void BtlDebugTexturePage(void);
+extern void DbgBtlTestMenu(void);
+extern void DbgBtlPrintCursor(s32, s32);
+extern void DbgBtlPrintOnOff(s16, s32, s32);
 
 #define PRINT ((s32 (*)(s32, const char *, ...)) *(s32 *)njPrintSlot)
 
 /* The debug menu's page of switches. */
-void func_00113F58(void) {
+void DbgBtlSwitchMenu(void) {
     switch ((s32)btlFlags & 0xFFF0) {
         case 0x1410:
             DebugDisplayPage();
             return;
         case 0x1420:
-            func_00114880();
+            BtlDebugTexturePage();
             return;
         case 0x1430:
-            func_00114390();
+            DbgBtlTestMenu();
             return;
     }
     if (btlPads[1].pressed & 0x10) {
@@ -128,22 +128,22 @@ void func_00113F58(void) {
         }
     }
     PRINT(0x10007, D_00167250);
-    func_0010E350(1, btlDebugCursor + 9);
+    DbgBtlPrintCursor(1, btlDebugCursor + 9);
     if (btlFlags & 0x200000) {
         PRINT(0x30009, D_00167260);
     } else {
         PRINT(0x30009, D_00167270);
     }
     PRINT(0x3000A, D_00167280);
-    func_0010E3A8(0xC, 0xA, btlFlags & 0x40000);
+    DbgBtlPrintOnOff(0xC, 0xA, btlFlags & 0x40000);
     PRINT(0x3000B, D_00167290);
-    func_0010E3A8(0xB, 0xB, btlFlags & 0x20000);
+    DbgBtlPrintOnOff(0xB, 0xB, btlFlags & 0x20000);
     PRINT(0x3000C, D_00167298);
-    func_0010E3A8(0x11, 0xC, ((s32)btlFlags >> 20 ^ 1) & 1);
+    DbgBtlPrintOnOff(0x11, 0xC, ((s32)btlFlags >> 20 ^ 1) & 1);
     PRINT(0x3000D, D_001672A8);
-    func_0010E3A8(0xC, 0xD, btlFlags & 0x400000);
+    DbgBtlPrintOnOff(0xC, 0xD, btlFlags & 0x400000);
     PRINT(0x3000E, D_001672B8);
-    func_0010E3A8(0xC, 0xE, btlFlags & 0x800000);
+    DbgBtlPrintOnOff(0xC, 0xE, btlFlags & 0x800000);
     PRINT(0x3000F, D_001672C8);
     ((void (*)(s32, const char *, ...)) *(s32 *)njPrintSlot)(0x30010, D_001672E0);
     ((void (*)(s32, const char *, ...)) *(s32 *)njPrintSlot)(0x30011, D_001672F0);

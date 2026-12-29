@@ -1,9 +1,9 @@
 #include "common.h"
 
-extern u8 D_00187C50[];
+extern u8 titleCardTextTexList[];
 extern s32 gCardMessageRows;
 extern u8 gCardPortShown;
-extern void func_0017EB20();
+extern void TextDrawSjisProportional();
 
 s32 CardDrawMessage(u8 *text) {
     u8 line[0x40];
@@ -12,7 +12,7 @@ s32 CardDrawMessage(u8 *text) {
     while ((*text) != 0) {
         if (((s8) (*text)) == '\n') {
             *out = 0;
-            func_0017EB20(line, D_00187C50, row + 4, 0x200);
+            TextDrawSjisProportional(line, titleCardTextTexList, row + 4, 0x200);
             row += 1;
             out = line;
             text++;
@@ -27,7 +27,7 @@ s32 CardDrawMessage(u8 *text) {
         }
     }
     *out = 0;
-    func_0017EB20(line, D_00187C50, row + 4, 0x200);
+    TextDrawSjisProportional(line, titleCardTextTexList, row + 4, 0x200);
     row++;
     gCardMessageRows = row;
     return row;

@@ -25,7 +25,7 @@ typedef struct {
     u8 unk30[2];
     u16 flags;
     u8 unk34[2];
-    u8 unk36;
+    u8 alpha;
     u8 unk37;
     s16 motion;
     u8 unk3A[6];

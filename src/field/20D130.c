@@ -19,21 +19,21 @@ typedef struct {
     s16 id;
 } Member;
 
-extern Entry D_00248580[];
+extern Entry gFieldPartyModelSlots[];
 extern Party gParty;
 extern s32 PartyGetCount(void);
 extern Member *PartyMemberGet(s32);
-extern s32 func_0020BB40(s32);
+extern s32 FieldPartyModelSlotFind(s32);
 
 /* takes the party member `id` out of the list */
 s32 FieldPartyRemove(s32 id) {
-    s32 index = func_0020BB40(id);
+    s32 index = FieldPartyModelSlotFind(id);
 
     if (index != -1) {
         s32 count;
         s32 i;
 
-        Entry *entry = &D_00248580[index];
+        Entry *entry = &gFieldPartyModelSlots[index];
 
         entry->count = 0;
         count = PartyGetCount();

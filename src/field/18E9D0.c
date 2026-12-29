@@ -2,10 +2,10 @@
 #include "field_debug.h"
 #include "slots.h"
 
-extern s16 D_00236C5A; /* result of the last step */
-extern u16 D_00236C5C; /* frames */
-extern s32 D_00239458; /* effect */
-extern char D_0023F330[];
+extern s16 gDebugEncountDone; /* result of the last step */
+extern u16 gDebugEncountFrames; /* frames */
+extern s32 gFieldBattleTransitionKind; /* effect */
+extern char gDebugNumberFormat[];
 extern void DrawScreenBlack(void);
 extern void FldMoveCmdGlobalAdd12(s32, f32);
 extern s32 FieldBattleTransitionTick(void);
@@ -17,41 +17,41 @@ void DebugEncountEffectPage(void) {
 
     njPrint(0xA0002, STR_0023F540);
     if (FieldGetState() == 2) {
-        njPrint(0x30004, D_0023F330, D_00239458);
-        if (D_00236C5A == 0) {
-            D_00236C5A = FieldBattleTransitionTick();
-            frames = D_00236C5C + 1;
-            D_00236C5C = frames;
+        njPrint(0x30004, gDebugNumberFormat, gFieldBattleTransitionKind);
+        if (gDebugEncountDone == 0) {
+            gDebugEncountDone = FieldBattleTransitionTick();
+            frames = gDebugEncountFrames + 1;
+            gDebugEncountFrames = frames;
             njPrint(0x30005, STR_0023F550, (s16)frames);
-            if (D_00239458 >= 4) {
+            if (gFieldBattleTransitionKind >= 4) {
                 DrawScreenBlack();
             }
-            if (D_00236C5A == 1) {
+            if (gDebugEncountDone == 1) {
                 FldMoveCmdGlobalAdd12(0, 0.0f);
             }
-        } else if (gFieldPad->held & 0x200) {
-            if (gFieldPad->pressed & 0x40) {
-                D_00239458 -= 1;
-                if (D_00239458 < 0) {
-                    D_00239458 = 0;
+        } else if (gFieldPad->held & PAD_Y) {
+            if (gFieldPad->pressed & PAD_LEFT) {
+                gFieldBattleTransitionKind -= 1;
+                if (gFieldBattleTransitionKind < 0) {
+                    gFieldBattleTransitionKind = 0;
                 }
             }
-            if (gFieldPad->pressed & 0x80) {
-                D_00239458 += 1;
-                if (D_00239458 >= 12) {
-                    D_00239458 = 11;
+            if (gFieldPad->pressed & PAD_RIGHT) {
+                gFieldBattleTransitionKind += 1;
+                if (gFieldBattleTransitionKind >= 12) {
+                    gFieldBattleTransitionKind = 11;
                 }
             }
-            if (gFieldPad->pressed & 2) {
-                D_00236C5A = 0;
-                D_00236C5C = 0;
+            if (gFieldPad->pressed & PAD_B) {
+                gDebugEncountDone = 0;
+                gDebugEncountFrames = 0;
             }
         }
         njPrintC(0x30006, STR_0023F560);
         njPrintC(0x40007, STR_0023F568);
         njPrintC(0x40008, STR_0023F570);
         njPrintC(0x40009, STR_0023F578);
-        switch (D_00239458) {
+        switch (gFieldBattleTransitionKind) {
         case 0:
             njPrintC(0xB0007, STR_0023F580);
             njPrintC(0xB0008, STR_0023F598);
@@ -89,7 +89,7 @@ typedef struct {
     } w;
 } Vertex;
 
-/* a white-out style quad over the whole 640x480 screen */
+/* a black quad over the whole 640x480 screen */
 void DrawScreenBlack(void) {
     Vertex v[4];
 

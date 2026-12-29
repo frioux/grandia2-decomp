@@ -4,8 +4,8 @@
 typedef struct {
     u8 unk0[0x10];
 } Clock;
-extern Clock D_0023A3C8;
-extern s32 D_00246AC4;
+extern Clock gFieldStartDate;
+extern s32 gPlayTimeSessionSeconds;
 
 void PlayTimeSessionSeconds(void) {
     Clock now;
@@ -14,6 +14,6 @@ void PlayTimeSessionSeconds(void) {
 
     (*(void (**)(Clock *))syRtcGetDateSlot)(&now);
     syRtcDateToCount(&now, &end);
-    syRtcDateToCount(&D_0023A3C8, &start);
-    D_00246AC4 = end - start;
+    syRtcDateToCount(&gFieldStartDate, &start);
+    gPlayTimeSessionSeconds = end - start;
 }

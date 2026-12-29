@@ -28,7 +28,7 @@ void func_019D0BA0(s32 a0, s32 a1) {
         while (v8 < 8) {
             if (!((M(s32, vC, 0x48) < 64) || (*(s32 *)vC == *(s32 *)a0))) {
                 M(s32, vC, 0x4) = *(s32 *)a0;
-                func_0011E278(vC, 0x1869f, 0);
+                BtlUnitChangeHp(vC, 0x1869f, 0);
                 M(s32, vC, 0x4) = 0;
             }
             v8 = (v8 + 1);

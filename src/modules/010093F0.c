@@ -62,7 +62,7 @@ void func_010093F0(s32 a0) {
             vC = (vC + 20);
         }
         if (M(s32, v4, 0x64) >= 64) {
-            func_00117848(1, 0xc0ffffff, 0xc000f0, 16);
+            BtlFadeStart(1, 0xc0ffffff, 0xc000f0, 16);
             func_01008FA0(a0);
             M(s32, a0, 0xc) = 0;
             M(s32, v4, 0x5c) = 0;

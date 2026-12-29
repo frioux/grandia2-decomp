@@ -22,10 +22,10 @@ typedef struct {
 } Box179D18;
 
 extern u16 D_0017FAD2;
-extern s32 D_00182870;
+extern s32 gTextWork;
 extern s32 D_00182878;
 
-void func_00179D18(Rect179D18 *r) {
+void TextUploadRect(Rect179D18 *r) {
     Box179D18 rect;
     s32 w = r->w;
     s32 rem = w % 32;
@@ -48,6 +48,6 @@ void func_00179D18(Rect179D18 *r) {
     if (D_0017FAD2 & 2) {
         (*((s32 (**)(s32, s32, s32, Box179D18 *)) njReLoadRectangleTexturePartNumSlot))(r->unk4, D_00182878, 0x40000000, &rect);
     } else {
-        (*((s32 (**)(s32, s32, s32, Box179D18 *)) njReLoadRectangleTexturePartNumSlot))(r->unk4, D_00182870, 0x40000000, &rect);
+        (*((s32 (**)(s32, s32, s32, Box179D18 *)) njReLoadRectangleTexturePartNumSlot))(r->unk4, gTextWork, 0x40000000, &rect);
     }
 }

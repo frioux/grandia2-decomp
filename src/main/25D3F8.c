@@ -18,7 +18,7 @@ void njSetUserLight(void) {
 extern void (*njVSyncCallback)(void);
 extern s32 njVSyncHandlerId;
 extern void njVSyncHandler(void);
-extern s32 func_002A4740(s32, void (*)(void), s32);
+extern s32 AddIntcHandler(s32, void (*)(void), s32);
 extern s32 RemoveIntcHandler(s32, s32);
 
 static inline void disable(void) {
@@ -36,7 +36,7 @@ s32 njSetVSyncFunction(void (*handler)(void)) {
     if (handler != 0) {
         disable();
         if (njVSyncCallback == 0) {
-            njVSyncHandlerId = func_002A4740(2, njVSyncHandler, 0);
+            njVSyncHandlerId = AddIntcHandler(2, njVSyncHandler, 0);
         }
         njVSyncCallback = handler;
         __asm__ volatile("ei");

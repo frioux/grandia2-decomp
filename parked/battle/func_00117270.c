@@ -12,9 +12,9 @@ typedef struct  {
     s32 unk14;
     s32 unk18;
 } Surface00117270;
-extern void func_0010C048(void *, s32, s32);
-extern s32 func_00116B98(s32, void *);
-extern void func_00116770(void *, void *, s32, s32, f32);
+extern void UtilFillWords(void *, s32, s32);
+extern s32 TextGlyphDecode(s32, void *);
+extern void TextGlyphBlitShadowed(void *, void *, s32, s32, f32);
 
 s32 func_00117270(u16 text, void *tex, s32 width) {
     void *image;
@@ -23,11 +23,11 @@ s32 func_00117270(u16 text, void *tex, s32 width) {
     s32 size;
     Surface00117270 surface;
     image = (*((void *(**)(s32)) memAllocSlot))(0x800);
-    func_0010C048(image, 0x200, 0);
+    UtilFillWords(image, 0x200, 0);
     buffer = (*((void *(**)(s32)) memAllocSlot))(0x240);
-    len = func_00116B98(text, buffer);
+    len = TextGlyphDecode(text, buffer);
     size = len + 1;
-    func_00116770(buffer, image, 0, len, 32.0f);
+    TextGlyphBlitShadowed(buffer, image, 0, len, 32.0f);
     (*((s32 (**)(void *)) memFreeSlot))(buffer);
     surface.height = 0x20;
     surface.width = size;

@@ -3,7 +3,7 @@
 
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
-extern s32 func_01A076E0(f32);
+extern s32 __fixunssfsi_m19F(f32);
 
 void func_019FB100(s32 a0) {
     s32 v4;
@@ -102,7 +102,7 @@ void func_019FB100(s32 a0) {
         v3C = v6C = v40 = v58 = 0.0f;
         v54 = v84 = v70 = v88 = 1.0f;
         v34 = v4C = v64 = v7C = 0.05f;
-        v44 = v5C = v74 = v8C = (((func_01A076E0((*(f32 *)vC * 4.27819e+09f))) & (-0x1000000)) + 0xffffff);
+        v44 = v5C = v74 = v8C = (((__fixunssfsi_m19F((*(f32 *)vC * 4.27819e+09f))) & (-0x1000000)) + 0xffffff);
         v90 = (M(f32, vC, 0x8) * 2.5e+02f);
         v30 = v60 = (M(f32, vC, 0xc) - v90);
         v38 = v50 = (M(f32, vC, 0x10) - v90);

@@ -4,7 +4,7 @@
 
 extern SoundWork endingSndManager;
 
-void SoundPauseAll(void) {
+void SoundStopDriver(void) {
     s32 i;
     SoundStatus status;
 

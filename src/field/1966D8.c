@@ -1,6 +1,6 @@
 #include "common.h"
 
-s32 func_001966D8(s16 *type) {
+s32 MsgBuiltinTypeSize(s16 *type) {
     s16 t = *type;
 
     if (t == 0x29) {

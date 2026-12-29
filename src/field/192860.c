@@ -2,8 +2,8 @@
 #include "field_msg.h"
 
 extern u8 gMsgTextColor;  /* text color */
-extern u16 D_00237292;
-extern u8 D_002397C8[];
+extern u16 gTextFlags;
+extern u8 gTextTexList[];
 
 /* A request to render a line of text into video memory. */
 typedef struct {
@@ -13,9 +13,9 @@ typedef struct {
     s32 height;
     s32 x;
     s32 y;
-    s32 unk18;
+    s32 stride;
     char *text;
-    s32 unk20[4];
+    s32 pad20[4];
 } TextRender;
 
 void MsgPortraitUpload(s32 slot, u8 face);
@@ -42,7 +42,7 @@ void MsgPortraitShow(u16 index, u8 face, u8 side) {
             gPortraits[index].named++;
         }
         if (length != 0) {
-            render.font = D_002397C8;
+            render.font = gTextTexList;
             if (gPortraits[index].named == 1) {
                 render.page = 5;
             } else {
@@ -56,14 +56,14 @@ void MsgPortraitShow(u16 index, u8 face, u8 side) {
                 render.x = 0;
                 render.width = width;
             }
-            D_00237292 |= 2;
-            render.unk18 = 0x100;
+            gTextFlags |= 2;
+            render.stride = 0x100;
             render.y = 0;
             render.text = name;
             gMsgTextColor = 0xF;
             TextRenderString(&render, length);
             gMsgTextColor = 0xF;
-            D_00237292 &= ~2;
+            gTextFlags &= ~2;
         }
     } else {
         gPortraits[index].nameLength = 0;

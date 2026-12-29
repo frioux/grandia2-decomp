@@ -4,44 +4,44 @@
 #include "sound_slots.h"
 #include "slots.h"
 
-extern u32 D_00187A80;
-extern s32 D_00187A8C;
-extern u32 D_00187A90;
-extern NJS_SPRITE D_00187A98;
-extern s32 D_00187AF0;
+extern u32 gTitleIdleFrames;
+extern s32 gTitleExitFrames;
+extern u32 gTitleCardFlags;
+extern NJS_SPRITE gTitleSprite;
+extern s32 gTitleSoundHandles;
 extern ScreenFade titleFade;
 extern s8 gTitleFading;
 extern u8 gTitleState;
 extern s32 gTitleResult;
-extern s32 D_00187C28;
+extern s32 gTitleDebugMenu;
 extern Pad *titlePad;
 extern u8 titleTextTexList[];
-extern s32 D_0018EF80;
+extern s32 gTitleFadeFrames;
 
 extern void TitlePrintDebugInfo(void);
 extern void FadeGet(s32 *color, f32 *alpha);
 extern void FadeBegin(s32 mode);
 extern void FadeDraw(ScreenFade *p);
-extern void func_0017B2A0(void);
-extern s32 func_0017B370(void);
-extern void func_0017BFE0(void);
-extern void func_0017CE88(void);
-extern void func_0017DE50(s32 player, u32 *mask);
-extern void func_0017E098(s32 which);
-extern void func_0017E230(s32 which);
+extern void CardScreenOpen(void);
+extern s32 CardFreeGraphics(void);
+extern void CardPageUpdate(void);
+extern void TitleDrawLoadScreen(void);
+extern void CardCheckPorts(s32 player, u32 *mask);
+extern void TitleSetupCardWarning(s32 which);
+extern void TitleDrawCardWarning(s32 which);
 extern void TitlePressStartUpdate(void);
 extern void TitleDrawPrompt(void);
 extern void TitleMenuSelectUpdate(void);
 extern void TitleDrawMenuItems(void);
 extern void TitleDebugMenuUpdate(void);
 extern void TitleDrawDebugMenu(void);
-extern void func_00182658(void);
-extern void func_001828E0(void);
-extern void func_00183760(void);
-extern s32 func_001843A0(s32 handle, s32 sound);
-extern s32 func_00184410(s32 handle, s32 volume, s32 time);
-extern void func_001845C0(void);
-extern s8 func_001852E8(void);
+extern void TitleDebugMenuCursor(void);
+extern void MenuBackgroundDraw(void);
+extern void SoundUpdateSlots(void);
+extern s32 SoundPlay(s32 handle, s32 sound);
+extern s32 SoundSetVolume(s32 handle, s32 volume, s32 time);
+extern void SoundStopAll(void);
+extern s8 TitleIsDebugMode(void);
 
 #define DRAW_SPRITE(s, n, pri) njDrawSprite2D(s, n, pri, 0x21)
 
@@ -56,23 +56,23 @@ s32 TitleMenuUpdate(void) {
     (*(void (**)(s32))njTextureFilterModeSlot)(0);
     njColorBlendingMode(0, 8);
     njColorBlendingMode(1, 6);
-    if (func_001852E8() != 0) {
+    if (TitleIsDebugMode() != 0) {
         TitlePrintDebugInfo();
     }
-    (*(void (**)(s32, SoundStatus *))sdGetStatusSlot)(D_00187AF0, &status);
+    (*(void (**)(s32, SoundStatus *))sdGetStatusSlot)(gTitleSoundHandles, &status);
     if (status.state == 2) {
-        func_001843A0(D_00187AF0, 0x6BC);
-        func_00184410(D_00187AF0, 0xFF, 0);
+        SoundPlay(gTitleSoundHandles, 0x6BC);
+        SoundSetVolume(gTitleSoundHandles, 0xFF, 0);
     }
     titlePad = padGetPeripheral(1);
-    if (func_001852E8() != 0) {
+    if (TitleIsDebugMode() != 0) {
         pad = pdGetPeripheral(6);
     }
-    if (func_001852E8() != 0 && (pad->held & 0x202) && (pad->pressed & 8)) {
-        D_00187C28 = ~D_00187C28 & 1;
+    if (TitleIsDebugMode() != 0 && (pad->held & 0x202) && (pad->pressed & 8)) {
+        gTitleDebugMenu = ~gTitleDebugMenu & 1;
     }
     if (titlePad->pressed != 0) {
-        D_00187A80 = 0;
+        gTitleIdleFrames = 0;
     }
     FadeDraw(&titleFade);
     FadeGet(&color, &alpha);
@@ -93,45 +93,45 @@ s32 TitleMenuUpdate(void) {
         break;
     case 0x2:
         if (alpha == 0.0f) {
-            func_00182658();
+            TitleDebugMenuCursor();
             TitleDebugMenuUpdate();
         }
         TitleDrawDebugMenu();
         break;
     case 0x3:
         if (alpha == 0.0f) {
-            func_0017BFE0();
+            CardPageUpdate();
         }
         if ((gTitleState & 0xF) != 3 && gTitleState != 6) {
             break;
         }
     case 0xF3:
-        func_0017CE88();
-        func_001828E0();
+        TitleDrawLoadScreen();
+        MenuBackgroundDraw();
         break;
     case 0x5:
         if (alpha == 1.0f) {
-            D_0018EF80++;
+            gTitleFadeFrames++;
         } else {
-            D_0018EF80 = 0;
+            gTitleFadeFrames = 0;
             TitleDrawMenuItems();
         }
-        if (D_0018EF80 >= 4) {
-            func_0017B2A0();
+        if (gTitleFadeFrames >= 4) {
+            CardScreenOpen();
             FadeBegin(0);
             gTitleState = 3;
         }
         break;
     case 0x6:
         if (alpha == 1.0f) {
-            D_0018EF80++;
+            gTitleFadeFrames++;
         } else {
-            D_0018EF80 = 0;
-            func_0017CE88();
-            func_001828E0();
+            gTitleFadeFrames = 0;
+            TitleDrawLoadScreen();
+            MenuBackgroundDraw();
         }
-        if (D_0018EF80 >= 4) {
-            func_0017B370();
+        if (gTitleFadeFrames >= 4) {
+            CardFreeGraphics();
             FadeBegin(0);
             gTitleState = 1;
         }
@@ -143,7 +143,7 @@ s32 TitleMenuUpdate(void) {
             FadeBegin(1);
         }
     case 0xF7:
-        func_0017E230(0);
+        TitleDrawCardWarning(0);
         break;
     case 0x8:
         if (titlePad->pressed & 8) {
@@ -152,22 +152,22 @@ s32 TitleMenuUpdate(void) {
             FadeBegin(1);
         }
     case 0xF8:
-        func_0017E230(1);
+        TitleDrawCardWarning(1);
         break;
     }
     if ((gTitleState & 0xF) != 3 && gTitleState != 4 && (gTitleState & 0xF) < 6) {
-        D_00187A98.p.x = 0.0f;
-        D_00187A98.p.y = 0.0f;
-        DRAW_SPRITE(&D_00187A98, 0, -32.0f);
-        D_00187A98.p.x = 95.0f;
-        D_00187A98.p.y = 384.0f;
-        DRAW_SPRITE(&D_00187A98, 1, -16.0f);
-        D_00187A98.p.x = 163.0f;
-        D_00187A98.p.y = 416.0f;
-        DRAW_SPRITE(&D_00187A98, 0xD, -16.0f);
+        gTitleSprite.p.x = 0.0f;
+        gTitleSprite.p.y = 0.0f;
+        DRAW_SPRITE(&gTitleSprite, 0, -32.0f);
+        gTitleSprite.p.x = 95.0f;
+        gTitleSprite.p.y = 384.0f;
+        DRAW_SPRITE(&gTitleSprite, 1, -16.0f);
+        gTitleSprite.p.x = 163.0f;
+        gTitleSprite.p.y = 416.0f;
+        DRAW_SPRITE(&gTitleSprite, 0xD, -16.0f);
     }
     if (gTitleState == 0 && gTitleFading != -1) {
-        time = ++D_00187A80;
+        time = ++gTitleIdleFrames;
         flags = **(u32 **)0x104018;
         if (!(flags & 1)) {
             if (time >= 0x384) {
@@ -194,37 +194,37 @@ s32 TitleMenuUpdate(void) {
         }
     }
     if (gTitleFading == -1) {
-        if (++D_00187A8C >= 0x1E) {
+        if (++gTitleExitFrames >= 0x1E) {
             if ((u8)(gTitleState + 0x10) < 2) {
-                func_0017DE50(0xFF, &D_00187A90);
-                if (!(D_00187A90 & 0xFF)) {
-                    D_00187A8C = 0;
+                CardCheckPorts(0xFF, &gTitleCardFlags);
+                if (!(gTitleCardFlags & 0xFF)) {
+                    gTitleExitFrames = 0;
                     gTitleFading = 0;
-                    func_0017E098(0);
+                    TitleSetupCardWarning(0);
                     FadeBegin(0);
                     gTitleState = 7;
-                    func_001845C0();
-                } else if (!(D_00187A90 & 0xFFFF00)) {
-                    D_00187A8C = 0;
+                    SoundStopAll();
+                } else if (!(gTitleCardFlags & 0xFFFF00)) {
+                    gTitleExitFrames = 0;
                     gTitleFading = 0;
-                    func_0017E098(1);
+                    TitleSetupCardWarning(1);
                     FadeBegin(0);
                     gTitleState = 8;
-                    func_001845C0();
+                    SoundStopAll();
                 }
             }
             if ((u8)(gTitleState + 9) < 2) {
                 (*(void (**)(u8 *))njReleaseTextureSlot)(titleTextTexList);
             }
             if (gTitleState == 0xF3) {
-                func_0017B370();
+                CardFreeGraphics();
             }
             if (gTitleState != 7 && gTitleState != 8) {
-                func_001845C0();
+                SoundStopAll();
                 return -1;
             }
         }
     }
-    func_00183760();
+    SoundUpdateSlots();
     return 0;
 }
