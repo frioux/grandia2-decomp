@@ -79,6 +79,19 @@ typedef struct {
     u32 num;
 } NJS_POINT2COL;
 
+/* a corner of the textured polygons of njDrawTexture */
+typedef struct {
+    f32 x, y, z;
+    f32 u, v;
+    NJS_COLOR col;
+} NJS_TEXTURE_VTX;
+
+/* the two corners njDrawQuadTexture takes, with their part of the texture */
+typedef struct {
+    f32 x1, y1, x2, y2;
+    f32 u1, v1, u2, v2;
+} NJS_QUAD_TEXTURE;
+
 /* a list of coloured points for the drawing functions */
 typedef struct {
     NJS_VECTOR *p;

@@ -3,10 +3,7 @@
 
 extern s32 gAfsNeedsReset;
 
-extern void *memset(void *memory, s32 value, u32 size);
-extern void *memcpy(void *destination, const void *source, u32 size);
-extern char *strcpy(char *destination, const char *source);
-
+/* the empty functions are the library's calls that do nothing on this machine */
 void func_00251F68(void) {
 }
 
@@ -44,23 +41,23 @@ s32 afsGetPartitionState(s32 partition) {
     return gAfsPartitions[partition].tocSize;
 }
 
-/* 1 idle, 2 reading, 3 done, 4 failed, from the file's state. */
+/* AFS_STATE_*, from the file's state. */
 s32 afsGetState(AfsStream *stream) {
     switch (gdFsGetStat(gAfsPartitions[stream->partition].file)) {
-    case 1:
-        stream->state = 0;
-        return 3;
-    case 0:
-        stream->state = 0;
-        return 1;
-    case 2:
-        stream->state = 2;
-        return 2;
+    case GDFS_STAT_DONE:
+        stream->state = AFS_STATE_CLOSED;
+        return AFS_STATE_DONE;
+    case GDFS_STAT_IDLE:
+        stream->state = AFS_STATE_CLOSED;
+        return AFS_STATE_IDLE;
+    case GDFS_STAT_READING:
+        stream->state = AFS_STATE_READING;
+        return AFS_STATE_READING;
     case -25:
-    case 5:
+    case GDFS_STAT_ERROR:
     default:
-        stream->state = 4;
-        return 4;
+        stream->state = AFS_STATE_FAILED;
+        return AFS_STATE_FAILED;
     }
 }
 
@@ -119,18 +116,18 @@ AfsStream *afsOpenByName(const char *name) {
         while (1) {
         }
     }
-    partition = i + 0x100;
+    partition = i + AFS_FILE_PARTITIONS;
     strcpy(gAfsPartitions[partition].name, name);
     {
         GdFsFile *file = gdFsOpen(gAfsPartitions[partition].name, 0);
         GdFsFile **kept = &gAfsPartitions[partition].file;
 
         *kept = file;
-        do { /* matching quirk */
+        do { /* matching quirk: the plain `if` allocates other registers */
             if (file != 0) {
                 *(&gAfsPartitions[partition].dir) = *(*kept)->owner->dir;
                 stream->used = 1;
-                stream->state = 0;
+                stream->state = AFS_STATE_CLOSED;
                 stream->file = *kept;
                 stream->size = stream->file->size;
                 stream->partition = partition;
@@ -167,7 +164,7 @@ AfsStream *afsOpen(s32 partition, s32 entry) {
                 }
             }
             stream->used = 1;
-            stream->state = 0;
+            stream->state = AFS_STATE_CLOSED;
             stream->size = gAfsPartitions[partition].toc->entries[entry].size;
             stream->partition = partition;
             stream->file = gAfsPartitions[partition].file;
@@ -179,15 +176,16 @@ AfsStream *afsOpen(s32 partition, s32 entry) {
     return 0;
 }
 
-/* Starts reading the open file, as one request or in pieces. */
-void afsRead(AfsStream *stream, s32 sectors, s32 pieces) {
-    stream->state = 2;
-    if (pieces != 0) {
-        ((s32 (*)(GdFsFile *))gdFsReqRd32)(gAfsPartitions[stream->partition].file);
+/* Starts reading the open file into buffer, or without one has the drive read
+ * ahead. */
+void afsRead(AfsStream *stream, s32 sectors, void *buffer) {
+    stream->state = AFS_STATE_READING;
+    if (buffer != 0) {
+        gdFsReqRd32(gAfsPartitions[stream->partition].file, sectors, buffer);
         NO_TAIL_CALL();
         return;
     }
-    ((s32 (*)(GdFsFile *))gdFsReqDrvRead)(gAfsPartitions[stream->partition].file);
+    gdFsReqDrvRead(gAfsPartitions[stream->partition].file, sectors);
     NO_TAIL_CALL();
 }
 
@@ -199,5 +197,5 @@ void func_00252680(void) {
 
 void afsStop(AfsStream *stream) {
     gdFsStop(gAfsPartitions[stream->partition].file);
-    stream->state = 1;
+    stream->state = AFS_STATE_IDLE;
 }

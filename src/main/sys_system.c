@@ -1,10 +1,6 @@
 /* Bringing the machine's libraries up and down, and SYSTEM.INI. */
 #include "system.h"
 
-extern s32 sysDebugMode;
-extern s32 sysDemoMode;
-extern s32 sysProgramNumber;
-extern s32 sysVmsWarningEnabled;
 extern s32 sysIniLoadProgram;
 extern s32 pdPeripheralWork;
 extern s32 pdPeripheralWork2;
@@ -12,19 +8,17 @@ extern s32 sysCacheWorkRaw;
 extern s32 sysStackWorkRaw;
 extern s32 D_002E6E70;
 
-extern s32 gdFsInit(s32 count, s32 work, s32 entries, s32 directory);
-extern void gdFsFinish();
 extern void njInitSystem(s32 mode, s32 frame, s32 count);
-extern void njExitSystem();
+extern void njExitSystem(void);
 extern void pdInitPeripheral(s32, s32 *, s32 *);
-extern void pdExitPeripheral();
-extern void syHwInit();
-extern void syHwInit2();
-extern void syHwFinish();
+extern void pdExitPeripheral(void);
+extern void syHwInit(void);
+extern void syHwInit2(void);
+extern void syHwFinish(void);
 extern void syMallocInit(s32, s32, s32);
-extern void syMallocFinish();
-extern void syRtcInit();
-extern void syRtcFinish();
+extern void syMallocFinish(void);
+extern void syRtcInit(void);
+extern void syRtcFinish(void);
 extern void sySetImask(s32 mask);
 extern char *strstr(const char *, const char *);
 extern s32 sscanf(const char *, const char *, ...);
@@ -45,9 +39,8 @@ void sysSystemInit(s32 mode, s32 frame, s32 count) {
     sySetImask(0);
     work = (((s32) (&sysCacheWorkRaw)) & 0xFFFFFFE0) + 0x20;
     directory = ((s32) (&sysStackWorkRaw)) & 0xFFFFFFE0;
-    do {
+    while (gdFsInit(0x10, (GdFsWork *)work, 0x800, (GdFsDir *)(directory + 0x20)) != 0) {
     }
-    while (gdFsInit(0x10, work, 0x800, directory + 0x20) != 0);
 }
 
 void sysSystemExit(void) {
@@ -114,7 +107,7 @@ s32 sysIniReadLine(const char *source, char *line, s32 *position) {
         result = -1;
         goto end;
     }
-    do { /* the wrapper is needed to match */
+    do { /* matching quirk: the wrapper and the gotos give the disc's layout */
     loop:
         if (source[*position] == '\r') {
             if (source[++(*position)] == '\n') {
@@ -129,7 +122,7 @@ s32 sysIniReadLine(const char *source, char *line, s32 *position) {
             goto loop;
         }
         result = (i != 0) ? 0 : -1;
-    } while (0); /* the loop form is what gets the disc's branch layout */
+    } while (0);
 end:
     line[i] = 0;
     return result;
