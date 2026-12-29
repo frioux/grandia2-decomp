@@ -24,10 +24,39 @@
    as the guard does) but gcc homes it in v0 (sharing the load temp's).  Four
    wrong-operand rows: sll/sra dest, bne src, andi src.  levers (3367),
    permute (646k iterations) and variants (16 combinations of new_var type,
-     empty-loop spelling, mask spelling) all bottom out at 25.  Next ideas:
-     put a block boundary or a conflicting pseudo in v0 over the bottom block
-     (gcc shares v0 between the load temp and the cast here, the disc does
-     not); or make the cast's qty conflict with the load temp. */
+     empty-loop spelling, mask spelling) all bottom out at 25.
+
+   Findings from the 2026-12-29 second pass (all still 25 or worse, but they
+   narrow where the answer is):
+
+   - The disc's bottom chain (lhu v0; daddu a1,v0; sll v1,a1; sra v1,v1;
+     bne v1,a2; andi v1,v1 in the delay slot) has the sll-TEMP, the cast and
+     type all sharing v1; ours shares v0 between the load temp and the cast.
+     The cast qty is bottom-block-local in this source shape, so local-alloc's
+     first-free scan hands it v0.
+   - `word = *(u16*)p; NO_TAIL_CALL(); head = (s16)word;` (mask at the bottom,
+     type separate) reproduces the detour copy AND blocks the refold: head
+     lands in v1 with sra writing it.  But that family shifts every other
+     register up by one (p->a1, word->a2, const->a3, type->a0) because head's
+     pseudo is then also live in the guard block and conflicts there.
+   - Mask-at-top structure (head the ONLY loop variable, `head &= 0xFF` as the
+     first statement of the body, `head = (s16)(word = *(u16*)p)` at the
+     bottom) is CONFIRMED to produce the disc's two andi v1,v1 (gcc duplicates
+     the loop-head mask into the back-edge delay slot and retargets the bne to
+     the slti) and puts head in v1 - score 130 with a memory-clobber barrier
+     `__asm__("" : : : "memory")` between the load and the cast.  Plain
+     NO_TAIL_CALL does NOT stop that refold in this shape (the "extra lh" is
+     CSE chasing through the copy to the load, not combine); the memory
+     clobber does - but it also drops the detour copy (lhu goes straight into
+     word's home) and the sll temp still lands in v0.
+   - The detour copy (lhu into a temp + daddu into word) only appears with the
+     assignment-as-expression spelling, which cannot take a barrier between
+     the load and the cast; the barrier needs separate statements, which load
+     straight into word.  These two requirements still have no common
+     spelling.
+   - A NO_TAIL_CALL between `type = head;` and `type &= 0xFF;` at the guard
+     (to keep that move alive so type coalesces with head into v1) compiles to
+     the same 25. */
 #include "common.h"
 #include "ninja.h"
 
