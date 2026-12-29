@@ -1,6 +1,6 @@
 # Levers: what closes a mismatch with this compiler
 
-Measured with ee-gcc 2.9-ee-991111 `-O2` on this code base. `tools/fast/levers.py`
+Measured with ee-gcc 2.9-ee-991111-01 `-O2` on this code base. `tools/fast/levers.py`
 tries all of them; this is what to try by hand, and in which order.
 
 Some of its rewrites are not behaviour-preserving (another argument, another
@@ -24,12 +24,15 @@ Some library code was assembled with the older `as` (`#pragma oldas`). Signs:
 an `mflo` in front of a `jal` with a `nop` in its slot, or the `dsll32` of a
 `dli` in front of a `jal`, where the default assembler moves it into the slot.
 
-## Files compiled with the later compiler
+## The compiler
 
-Most of libm comes from `#pragma cc 991111-01`, a later build of the same
-ee-gcc 2.9. Where `fabsf` is a call, the file also needs `#pragma nobuiltin`. This
-compiler writes the two `nop`s in front of a divide itself, so the fix-ups do
-not add them.
+Everything is compiled with ee-gcc 2.9-ee-991111-01. It writes the two `nop`s
+in front of a divide itself. The earlier build, 2.9-ee-991111, was the default
+once, with `#pragma cc 991111-01` on the files that needed the later one (most
+of libm); every file turned out to match with the later build, and 57 functions
+of the game do not with the earlier one. `#pragma cc 991111` still selects the
+earlier build for a file. Where `fabsf` is a call, the file needs
+`#pragma nobuiltin`.
 
 ## A function followed within its padding
 
@@ -328,7 +331,7 @@ the drafts do not suggest:
 | `sw zero` where a load is scheduled too early | the field is an `f32` cleared with `0.0f`: another alias set |
 | a sum's loads in a strange tree | the flat sum: the compiler rebalances long ones itself |
 | the same expression computed twice, one float register for all | a macro with a shared variable, not an inline function |
-| scores that no rewrite moves | the pragmas (`#pragma cc 991111-01`, `oldas`, `nosched`), tried again after each real improvement: one that helped a bad draft can be what keeps a good one from matching |
+| scores that no rewrite moves | the pragmas (`oldas`, `nosched`), tried again after each real improvement: one that helped a bad draft can be what keeps a good one from matching |
 
 ### The small overlays' last functions (title, movie, ending, copylogo)
 
@@ -484,7 +487,6 @@ matched at the first try after that.
 | an aligned label with nothing jumping to it from above | an outer `while (1)` that always returns or breaks (`ChrTenantAiUpdate`) |
 | a hoisted constant that lands after the others | the loop pass has a budget: two more small statements in the body, or two fewer |
 | a store kept in front of a loop that ours drops, or a pointer hoisted though the disc sets it in the loop | a pointer that walks over two things in turn, or is set twice in the loop, has no known base |
-| a delay slot filled in one build of the compiler and not in the other | `#pragma cc 991111-01` (`MemberRecalcStats`) |
 | two `lui` or two globals swapped, all else right | the order in which the symbols are hashed: a label, `extern T x[] __asm__("x");`, moves one. The name itself matters, so a rename can break or make such a match |
 | a body moved out of line, just past an earlier jump, with its test at the bottom | an `if (...) break;` out of a `while (cond) { ...; break; }` or a `do { } while (0)`; or one `for (;;)` round a `switch` where the draft has two nested loops (`ChrTenantStepMove`) |
 | a `nop` before a label in the middle of the code | the start of a loop, a `do { } while (0)` included, 8-aligns the next label after it, whichever that is. So the `nop` says where a loop starts, and a label at 4 mod 8 rules a wrapper out just before it |
@@ -511,7 +513,6 @@ three orders you doubt.
 | --- | --- |
 | two loads or stores exchanged, everything else right | the types of the fields: `s32`, `f32`, pointers and `u16` may pass each other, two of one type may not. The levers `word_type` and `const_data` try it |
 | stores in reverse, or scattered, in one block | write them in field order; the value whose last use comes last in the source comes out first |
-| other nops around `div.s` or `sqrt.s`, or a branch slot that is empty | `#pragma cc 991111-01` (0x2148C0, 0x216848, 0x2170A0, 0x224FC0, 0x225E80) |
 | the temporary after a call is `v1`, ours is `v0` | the callee returns a value that is ignored: declare it `s32` (0x20C108, 0x20EA40, 0x225C00, 0x229518, 0x22C0E8). It also stops two tails from merging |
 | a 1.0 or a sum kept in a second register across several loops | the same expression with a constant operand in each loop (`t0 + 1.0f`, `t0` being 0): partial redundancy elimination joins them, and only later are they folded (the backdrops, 0x21FDE8-0x220EA0) |
 | all of a function's address arguments computed at the top | plain calls: the compiler hoists them itself (0x204EA8). The order of the spill slots depends on the number of instructions, so close the length first |

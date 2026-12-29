@@ -1,7 +1,6 @@
 /* Third-party library code (newlib, fdlibm-derived): see THIRD_PARTY.md. */
 #include "common.h"
 #include "fdlibm.h"
-#pragma cc 991111-01
 
 f32 expm1f(f32 x) {
     f32 y, hi, lo, c, t, e, hxs, hfx, r1;

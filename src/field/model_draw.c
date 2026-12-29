@@ -6,8 +6,6 @@
 #include "common.h"
 #include "slots.h"
 
-#pragma cc 991111-01
-
 typedef struct {
     u16 *type;
     s32 unk4;

@@ -2,7 +2,6 @@
 #include "common.h"
 #include "fdlibm.h"
 #pragma nobuiltin
-#pragma cc 991111-01
 
 f32 atanf(f32);
 f32 func_0027E748(f32);

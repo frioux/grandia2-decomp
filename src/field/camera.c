@@ -12,7 +12,6 @@
 #include "ninja.h"
 #include "field_pad.h"
 
-#pragma cc 991111-01
 #define RAD_TO_ANG(n) ((n) * 65536.0 / (2.0 * 3.141592))
 
 typedef struct {

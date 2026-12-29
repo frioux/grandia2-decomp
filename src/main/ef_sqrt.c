@@ -1,7 +1,6 @@
 /* Third-party library code (newlib, fdlibm-derived): see THIRD_PARTY.md. */
 #include "common.h"
 #include "fdlibm.h"
-#pragma cc 991111-01
 
 f32 __ieee754_sqrtf(f32 x) {
     f32 z;

@@ -3,7 +3,7 @@
  *
  *   g2cc [-b binary] [-s skew] [-n] in.c out.o [flag...]
  *
- * The compiler is Sony's ee-gcc 2.9-ee-991111; its assembly gets the fix-ups
+ * The compiler is Sony's ee-gcc 2.9-ee-991111-01; its assembly gets the fix-ups
  * of g2fix.h and goes through the assembler shipped with ee-gcc 2.96, which
  * reproduces the original delay slots and float instructions (the current GNU
  * assembler does not). A file that needs a different small-data limit says so
@@ -14,9 +14,9 @@
  * so that it survives the preprocessor in the permuter and the levers).
  * Some library files were assembled with the 1999 assembler, which leaves delay
  * slots empty where the later one moves `dli`'s second half or an `mflo` into
- * them: `#pragma oldas`. Most of libm was compiled by the later build of the
- * compiler, `#pragma cc 991111-01`, and some of it with `-fno-builtin` (fabsf
- * is then a call), `#pragma nobuiltin`.
+ * them: `#pragma oldas`. A file can ask for the earlier build, 2.9-ee-991111, with
+ * `#pragma cc 991111`; nothing on the disc needs it. Some of libm was compiled
+ * with `-fno-builtin` (fabsf is then a call), `#pragma nobuiltin`.
  * The battle modules were built without optimisation (frame pointers, every
  * variable in memory), but for a few functions that say `#pragma O2`;
  * `#pragma O0` says the same elsewhere.
@@ -341,7 +341,7 @@ int main(int argc, char **argv) {
     make_directories(asmpath);
     int has_strings = strings(code, binary, header);
 
-    int later = pragma(code, "cc 991111-01");
+    int later = !pragma(code, "cc 991111");
     char *cc[17 + nflags];
     int n = 0;
     cc[n++] = format("%s/tools/compilers/ee-gcc2.9-991111%s/bin/ee-gcc", root, later ? "-01" : "");
