@@ -1,48 +1,14 @@
 /* Loading the map's event areas. */
 #include "common.h"
 #include "slots.h"
+#include "field_evtarea.h"
+#include "field_tenant.h"
 
 typedef struct {
     f32 x;
     f32 y;
     f32 z;
 } VuVec3;
-
-typedef struct {
-    u8 unk0[0x8];
-    f32 pos[3];
-} AreaModel;
-
-typedef struct {
-    u8 unk0[0xC];
-    AreaModel *model;
-} AreaChr;
-
-typedef struct {
-    s16 kind;
-    s16 id;
-    s8 state;
-    s8 target;
-    s8 shape;
-    u8 flags;
-    s8 mode;
-    u8 chk;
-    s8 attr;
-    s8 result;
-    AreaModel *link;
-    u16 start;
-    s16 count;
-    f32 pos[3];
-    u8 unk20[0xC];
-    f32 ofs[3];
-    s32 rot[3];
-    f32 scale[3];
-    f32 radius;
-    union {
-        f32 v[9];
-        f32 corner[2][3];
-    } box;
-} Area;
 
 typedef struct {
     s8 type;
@@ -62,19 +28,18 @@ typedef struct {
     VuVec3 rot;
     f32 r;
     f32 h;
-} AreaSrc;
+} EvtAreaRecord;
 
 extern s32 gEvtAreaShapeCodes[];
 extern s32 gEvtAreaChkCodes[];
 extern s32 gEvtAreaAttrCodes[];
 extern s32 gEvtAreaModeCodes[];
-AreaChr *ChrTenantGet(s32);
-Area *EvtAreaGet(s32);
+TenantChr *ChrTenantGet(s32);
 void EvtAreaSetCount(s32);
-AreaModel *FldObjGet(s32);
+EvtAreaLink *FldObjGet(s32);
 
 /* Sets the areas up from the map's list of them. */
-void EvtAreaLoad(AreaSrc *src, s32 n) {
+void EvtAreaLoad(EvtAreaRecord *src, s32 n) {
     f32 cx, cy, cz;
     f32 h, r;
     f32 x, y, z;
@@ -82,11 +47,11 @@ void EvtAreaLoad(AreaSrc *src, s32 n) {
 
     EvtAreaSetCount(n);
     for (i = 0; i < n; i++) {
-        AreaSrc *s = &src[i];
+        EvtAreaRecord *s = &src[i];
         f32 (**root)(f32) = (f32 (**)(f32))sqrtfSlot; /* matching quirk */
-        Area *o = EvtAreaGet(i);
+        EvtArea *o = EvtAreaGet(i);
         o->id = i;
-        o->kind = 0x10;
+        o->unk0 = 0x10;
         o->state = 0;
         o->target = s->target;
         o->flags = s->flags;
@@ -101,7 +66,7 @@ void EvtAreaLoad(AreaSrc *src, s32 n) {
                 o->link = FldObjGet(s->linkId);
                 break;
             case 2:
-                o->link = ChrTenantGet(s->linkId)->model;
+                o->link = (EvtAreaLink *)ChrTenantGet(s->linkId)->model;
                 break;
             }
         }
@@ -110,7 +75,7 @@ void EvtAreaLoad(AreaSrc *src, s32 n) {
             o->flags &= ~4;
         }
         o->chk = gEvtAreaChkCodes[s->chk];
-        o->attr = gEvtAreaAttrCodes[s->attr];
+        o->unkA = gEvtAreaAttrCodes[s->attr];
         o->mode = gEvtAreaModeCodes[s->mode];
         o->scale[0] = 1.0f;
         o->scale[1] = 1.0f;
@@ -121,7 +86,7 @@ void EvtAreaLoad(AreaSrc *src, s32 n) {
         o->result = 0;
         switch (s->type) {
         case 0: {
-            f32 *b = o->box.v;
+            f32 *b = o->shapeData.box;
             cx = (s->p1.x + s->p0.x) * 0.5f;
             cy = (s->p1.y + s->p0.y) * 0.5f;
             cz = (s->p1.z + s->p0.z) * 0.5f;
@@ -132,7 +97,7 @@ void EvtAreaLoad(AreaSrc *src, s32 n) {
             o->pos[0] = cx;
             o->pos[1] = cy;
             o->pos[2] = cz;
-            o->box.v[0] = __builtin_fabsf(s->p0.x - s->p1.x);
+            o->shapeData.box[0] = __builtin_fabsf(s->p0.x - s->p1.x);
             b[1] = __builtin_fabsf(s->p0.y - s->p1.y);
             b[2] = __builtin_fabsf(s->p0.z - s->p1.z);
             break;
@@ -146,7 +111,7 @@ void EvtAreaLoad(AreaSrc *src, s32 n) {
             o->pos[0] = cx;
             o->pos[1] = cy;
             o->pos[2] = cz;
-            b = o->box.v;
+            b = o->shapeData.box;
             b[0] = s->p0.x - cx;
             b[1] = s->p0.y - cy;
             b[2] = s->p0.z - cz;
@@ -154,14 +119,14 @@ void EvtAreaLoad(AreaSrc *src, s32 n) {
             b[4] = s->p1.y - cy;
             b[5] = s->p1.z - cz;
             b[6] = s->h;
-            x = o->box.v[0];
-            y = o->box.v[1];
-            z = o->box.v[2];
+            x = o->shapeData.box[0];
+            y = o->shapeData.box[1];
+            z = o->shapeData.box[2];
             o->radius = (*root)(x * x + y * y + z * z);
             break;
         }
         case 2: {
-            f32 *b = o->box.v;
+            f32 *b = o->shapeData.box;
             r = s->r;
             h = s->h;
             cx = s->p0.x;
@@ -171,7 +136,7 @@ void EvtAreaLoad(AreaSrc *src, s32 n) {
             o->pos[2] = cz;
             o->pos[1] = cy;
             o->radius = (*root)(r * r + h * 0.25f * h);
-            o->box.v[0] = 0.0f;
+            o->shapeData.box[0] = 0.0f;
             b[3] = r;
             b[4] = h;
             b[2] = 0.0f;
