@@ -33,7 +33,7 @@ s32 ChrTenantOpSightOff(void *ctl, TenantChr *c) {
 }
 
 /* it sees again */
-s32 ChrTenantOpSightOn(s32 arg0, TenantChr *c) {
+s32 ChrTenantOpSightOn(s32 ctl, TenantChr *c) {
     c->record->senses |= TENANT_SENSE_SIGHT;
     return 0;
 }
@@ -84,8 +84,8 @@ s32 ChrTenantOpDisappear(void *ctl, TenantChr *c) {
 }
 
 /* puts other tenants on their script of having noticed the leader */
-s32 ChrTenantOpRestartAi(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-    ChrTenantAiRestart(arg2, arg3);
+s32 ChrTenantOpRestartAi(s32 ctl, s32 c, s32 id, s32 count) {
+    ChrTenantAiRestart(id, count);
     return 0;
 }
 
@@ -268,13 +268,13 @@ s32 ChrTenantOpStartOccs(void *ctl, void *c, s32 id, u16 sub) {
 }
 
 /* plays a sound */
-s32 ChrTenantOpPlaySe(s32 arg0, s32 arg1, s32 arg2, s32 sound) {
+s32 ChrTenantOpPlaySe(s32 ctl, s32 c, s32 unused, s32 sound) {
     SndPlay(SndAlloc(sound), sound);
     return 0;
 }
 
 /* hides it for good: sets the scenario flag of its record */
-s16 ChrTenantOpHide(s32 arg0, TenantChr *c) {
+s16 ChrTenantOpHide(s32 ctl, TenantChr *c) {
     TenantRecord *record = c->record;
     s16 id;
     u16 flag;
@@ -294,7 +294,7 @@ s16 ChrTenantOpHide(s32 arg0, TenantChr *c) {
 }
 
 /* sets one or two scenario flags */
-s32 ChrTenantOpSetFlags(s32 arg0, s32 arg1, s32 first, s32 second) {
+s32 ChrTenantOpSetFlags(s32 ctl, s32 c, s32 first, s32 second) {
     if (first != 0) {
         EvtScnrFlagSet(first & 0xFFFF, 1);
     }
@@ -305,13 +305,13 @@ s32 ChrTenantOpSetFlags(s32 arg0, s32 arg1, s32 first, s32 second) {
 }
 
 /* leaves the ground */
-s32 ChrTenantOpGroundOff(s32 arg0, TenantChr *c) {
+s32 ChrTenantOpGroundOff(s32 ctl, TenantChr *c) {
     c->flags &= ~TENANT_GROUND;
     return 0;
 }
 
 /* stands on the ground again */
-s32 ChrTenantOpGroundOn(s32 arg0, TenantChr *c) {
+s32 ChrTenantOpGroundOn(s32 ctl, TenantChr *c) {
     c->flags |= TENANT_GROUND;
     return 0;
 }
@@ -368,7 +368,7 @@ s32 ChrTenantOpTurnTo(s32 who, TenantChr *c, s32 target, s32 speed) {
 }
 
 /* starts the script again */
-s32 ChrTenantOpLoop(s32 arg0, TenantChr *c) {
+s32 ChrTenantOpLoop(s32 ctl, TenantChr *c) {
     c->pc = 0;
     return 1;
 }

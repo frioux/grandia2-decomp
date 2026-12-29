@@ -97,7 +97,7 @@ extern void SndBankFlush(void *bank);
 extern void FieldMapSetup(void);
 extern void MdlFileLoadTables(s32, s32, s32, s32);
 
-void FieldMapKeptTablesLoad(s32 arg0);
+void FieldMapKeptTablesLoad(s32 id);
 s32 FieldMapPoolSetup(MdlPool *pool, s32 *list);
 void FieldMapChunksSetup(FieldChunkList *d);
 s32 MdlFileLoadTracks(FieldChunk *c, FieldChunk *end);
