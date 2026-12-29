@@ -1,4 +1,4 @@
-/* score 2235: same size, the saved registers and extra copies of an address differ. */
+/* score 1650: same size, the saved registers and extra copies of an address differ. */
 #include "common.h"
 
 typedef struct  {
@@ -50,7 +50,7 @@ void func_00274648(void) {
     f32 right;
     f32 bottom;
     u32 page;
-    pad = func_0025EAD0(0, 0);
+    pad = func_0025EAD0(0);
     z = 30000.0f;
     if (pad->pressed & 0x100) {
         D_003E99F4 = (D_003E99F4 + 1) & 1;
@@ -84,11 +84,11 @@ void func_00274648(void) {
                 do {
             }
             while ((D_002E6D1C[++D_003E99F0].id == (-1)) && (((u32) D_003E99F0) < D_002E6D20));
-            if (!(((u32) D_003E99F0) < D_002E6D20)) {
+            if (!(((s16) D_003E99F0) < D_002E6D20)) {
                 D_003E99F0 = D_00DBCE5C;
             }
             t = &D_002E6D1C[D_003E99F0];
-            scePrintf(D_003FE798, D_003E99F0, t->unk34, t->width, t->height, t->unk2C, t->unk18, t->unk1C, t->id, t->unk40, q);
+            scePrintf(D_003FE798, D_003E99F0, t->unk34, t->width, t->height, t->unk2C, t->unk18, t->unk1C, t->id, t->unk40);
             {
                 u32 shown = D_002E6D1C[D_003E99F0].page;
                 if (shown < 64) {

@@ -1,21 +1,20 @@
 /* Sony PS2 SDK library code: see THIRD_PARTY.md. */
-/* score 3210 */
+/* score 1590 */
 #include "common.h"
 
-typedef struct {
+typedef struct  {
     s16 lbn;
 } sceCdRChain;
-typedef struct {
+typedef struct  {
     u32 header[9];
     void *serve;
 } sceSifClientData;
-typedef struct {
+typedef struct  {
     u8 trycount;
     u8 spindlctrl;
     u8 datapattern;
     u8 pad;
 } sceCdRMode;
-
 extern s32 D_003F9F40;
 extern s32 D_003F9F50;
 extern volatile s32 D_003F9F5C;
@@ -23,6 +22,7 @@ extern volatile s32 _sceCdCbCmd;
 extern sceSifClientData D_011467C0;
 extern u32 D_01146940[];
 extern s32 D_01146C80;
+
 s32 func_00295010(s32);
 s32 sceCdNCmdDiskReady(void);
 void _sceCdGenericCallback(s32 *);
@@ -41,7 +41,7 @@ s32 sceCdReadChain(sceCdRChain *tag, sceCdRMode *mode) {
     s32 j;
     s32 n;
     s32 ss;
-
+    s32 temp_new;
     if (sceCdNCmdDiskReady() == 6) {
         return 0;
     }
@@ -51,32 +51,42 @@ s32 sceCdReadChain(sceCdRChain *tag, sceCdRMode *mode) {
     if (D_003F9F40 > 0) {
         printf(D_00400308);
     }
-    for (i = 0; tag->lbn != 0xFFFFFFFF;) {
+    temp_new = tag->lbn;
+    for (i = 0; temp_new != 0xFFFFFFFF;) {
         i++;
-        D_01146940[i] = tag->lbn;
-        tag = (sceCdRChain *)((u32 *)tag + 1);
-        if (i >= 0xC0) {
-            break;
+        D_01146940[i] = temp_new;
+        tag = (sceCdRChain *) (((u32 *) tag) + 1);
+        do {
+            if (i >= 0xC0) {
+                break;
+            }
         }
+        while (0);
     }
-    n = i / 3 * 3;
+    n = (i / 3) * 3;
     D_01146940[n] = 0xFFFFFFFF;
     D_01146940[n + 1] = 0xFFFFFFFF;
     D_01146940[n + 2] = 0xFFFFFFFF;
-    ((u8 *)D_01146940)[0x30C] = mode->trycount;
-    ((u8 *)D_01146940)[0x30D] = mode->spindlctrl;
-    ((u8 *)D_01146940)[0x30E] = mode->datapattern;
-    D_01146940[0xC4] = (u32)&D_01146C80;
+    ((u8 *) D_01146940)[0x30C] = mode->trycount;
+    ((u8 *) D_01146940)[0x30D] = mode->spindlctrl;
+    ((u8 *) D_01146940)[0x30E] = mode->datapattern;
+    D_01146940[0xC4] = (u32) (&D_01146C80);
     switch (mode->datapattern) {
-    case 0:
-        ss = 0x800;
-        break;
-    case 1:
-        ss = 0x918;
-        break;
-    case 2:
-        ss = 0x924;
-        break;
+        do {
+        }
+        while (0);
+        case 0:
+            ss = 0x800;
+            break;
+        case 1:
+            ss = 0x918;
+            break;
+            do {
+        }
+        while (0);
+        case 2:
+            ss = 0x924;
+            break;
     }
     D_01146C80 = 0;
     if (D_003F9F40 > 0) {
@@ -87,17 +97,17 @@ s32 sceCdReadChain(sceCdRChain *tag, sceCdRMode *mode) {
             if (D_003F9F40 > 0) {
                 printf(D_00400338, D_01146940[j + 1], D_01146940[j] * ss);
             }
-            sceSifWriteBackDCache((void *)D_01146940[j + 1], D_01146940[j] * ss);
+            sceSifWriteBackDCache((void *) D_01146940[j + 1], D_01146940[j] * ss);
         }
     }
-    sceSifWriteBackDCache(D_01146940, 0x318);
+    sceSifWriteBackDCache(D_01146940, 0x18);
     sceSifWriteBackDCache(&D_01146C80, 4);
     if (D_003F9F40 > 0) {
         printf(D_00400368);
     }
     _sceCdCbCmd = 1;
     D_003F9F5C = 1;
-    if (sceSifCallRpc(&D_011467C0, 0xF, 1, D_01146940, 0x314, NULL, 0, _sceCdGenericCallback, &_sceCdCbCmd) < 0) {
+    if (sceSifCallRpc(&D_011467C0, 0xF, 1, D_01146940, 0x314, (void *) 0, 0, _sceCdGenericCallback, &_sceCdCbCmd) < 0) {
         _sceCdCbCmd = 0;
         D_003F9F5C = 0;
         SignalSema(D_003F9F50);

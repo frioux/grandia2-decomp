@@ -1,96 +1,98 @@
 /* Sony PS2 SDK library code: see THIRD_PARTY.md. */
-/* score 1425 */
+/* score 1350 */
 #include "common.h"
+
 typedef struct sceSifCmdHdr {
-      u32 psize : 8;
-      u32 dsize : 24;
-      u32 dest;
-      s32 fcode;
-      u32 opt;
+    u32 psize : 8;
+    u32 dsize : 24;
+    u32 dest;
+    s32 fcode;
+    u32 opt;
 } sceSifCmdHdr;
 typedef struct sceSifDmaData {
-      u32 data;       
-      u32 addr;       
-      u32 size;
-      u32 mode;
+    u32 data;
+    u32 addr;
+    u32 size;
+    u32 mode;
 } sceSifDmaData;
 u32 SifSetDma(sceSifDmaData *sdd, s32 len);
 typedef struct _sif_rpc_data {
-      void *paddr;
-      u32 pid;
-      s32 tid;
-      u32 mode;
+    void *paddr;
+    u32 pid;
+    s32 tid;
+    u32 mode;
 } sceSifRpcData;
 typedef void (*sceSifEndFunc)(void *);
 typedef void *(*sceSifRpcFunc)(u32 fno, void *data, s32 size);
 struct _sif_serve_data;
 typedef struct _sif_client_data {
-      sceSifRpcData rpcd;
-      u32 command;
-      void *buff;
-      void *cbuff;
-      sceSifEndFunc func;
-      void *para;
-      struct _sif_serve_data *serve;
+    sceSifRpcData rpcd;
+    u32 command;
+    void *buff;
+    void *cbuff;
+    sceSifEndFunc func;
+    void *para;
+    struct _sif_serve_data *serve;
 } sceSifClientData;
 struct _sif_queue_data;
 typedef struct _sif_serve_data {
-      u32 command;
-      sceSifRpcFunc func;
-      void *buff;
-      s32 size;
-      sceSifRpcFunc cfunc;
-      void *cbuff;
-      s32 csize;
-      sceSifClientData *client;
-      void *paddr;
-      u32 fno;
-      void *receive;
-      s32 rsize;
-      s32 rmode;
-      u32 rid;
-      struct _sif_serve_data *link;
-      struct _sif_serve_data *next;
-      struct _sif_queue_data *base;
+    u32 command;
+    sceSifRpcFunc func;
+    void *buff;
+    s32 size;
+    sceSifRpcFunc cfunc;
+    void *cbuff;
+    s32 csize;
+    sceSifClientData *client;
+    void *paddr;
+    u32 fno;
+    void *receive;
+    s32 rsize;
+    s32 rmode;
+    u32 rid;
+    struct _sif_serve_data *link;
+    struct _sif_serve_data *next;
+    struct _sif_queue_data *base;
 } sceSifServeData;
 typedef struct _sif_queue_data {
-      s32 key;
-      s32 active;
-      struct _sif_serve_data *link;
-      struct _sif_serve_data *start;
-      struct _sif_serve_data *end;
-      struct _sif_queue_data *next;
+    s32 key;
+    s32 active;
+    struct _sif_serve_data *link;
+    struct _sif_serve_data *start;
+    struct _sif_serve_data *end;
+    struct _sif_queue_data *next;
 } sceSifQueueData;
 typedef struct sceSifRpcPktHeader {
-      sceSifCmdHdr sifcmd;
-      s32 rec_id;
-      void *pkt_addr;
-      s32 rpc_id;
+    sceSifCmdHdr sifcmd;
+    s32 rec_id;
+    void *pkt_addr;
+    s32 rpc_id;
 } sceSifRpcPktHeader;
 typedef union sceSifRpcPkt {
-      sceSifRpcPktHeader hdr;
-      u8 data[0x40];
+    sceSifRpcPktHeader hdr;
+    u8 data[0x40];
 } sceSifRpcPkt;
 typedef struct sceSifRpcCtrl {
-      s32 pid;
-      sceSifRpcPkt *pkt_table;
-      s32 pkt_table_len;
-      s32 unused1;
-      s32 unused2;
-      sceSifRpcPkt *rdata_table;
-      s32 rdata_table_len;
-      sceSifRpcPkt *client_table;
-      s32 client_table_len;
-      s32 rdata_table_idx;
-      sceSifQueueData *active_queue;
+    s32 pid;
+    sceSifRpcPkt *pkt_table;
+    s32 pkt_table_len;
+    s32 unused1;
+    s32 unused2;
+    sceSifRpcPkt *rdata_table;
+    s32 rdata_table_len;
+    sceSifRpcPkt *client_table;
+    s32 client_table_len;
+    s32 rdata_table_idx;
+    sceSifQueueData *active_queue;
 } sceSifRpcCtrl;
 extern sceSifRpcCtrl _sceSifRpcData;
+
 struct _sif_queue_data;
 struct _sif_serve_data;
 struct sceSifCmdHdr;
 void func_002A7F48(struct _sif_serve_data *);
 u32 sceSifSendCmd(s32, s32, s32, s32, s32, s32);
-typedef struct {
+typedef struct  {
     u8 pad0[0x10];
     s32 rpc_id;
     s32 pad14;
@@ -103,6 +105,7 @@ s32 DIntr(void);
 s32 EIntr(void);
 Rend *_rpc_get_fpacket2(void *, s32);
 Rend *_rpc_get_fpacket(void *);
+
 void func_002A7F48(sceSifServeData *sd) {
     sceSifDmaData dmat[2];
     Rend *rend;
@@ -113,7 +116,7 @@ void func_002A7F48(sceSifServeData *sd) {
     s32 i;
     len = 0;
     rec = sd->func(sd->fno, sd->buff, sd->size);
-    if (rec != ((void *)0)) {
+    if (rec != ((void *) 0)) {
         len = sd->rsize;
     }
     if (sd->size > 0) {
@@ -132,7 +135,7 @@ void func_002A7F48(sceSifServeData *sd) {
     rend->cid = 0x8000000A;
     rend->client = sd->client;
     if (sd->rmode != 0) {
-        while (sceSifSendCmd(0x80000008, rend, 0x40, rec, (s32)sd->receive, len) == 0) {
+        while (sceSifSendCmd(0x80000008, rend, 0x40, rec, (s32) sd->receive, len) == 0) {
         }
         return;
     }
@@ -141,21 +144,25 @@ void func_002A7F48(sceSifServeData *sd) {
     count = 0;
     if (len > 0) {
         count = 1;
-        dmat[0].data = (u32)rec;
-        dmat[0].addr = (u32)sd->receive;
+        dmat[0].data = (u32) rec;
+        dmat[0].addr = (u32) sd->receive;
         dmat[0].size = len;
         dmat[0].mode = 0;
     }
-    dmat[count].data = (u32)rend;
-    dmat[count].addr = (u32)sd->paddr;
+    dmat[count].data = (u32) rend;
+    dmat[count].addr = (u32) sd->paddr;
     dmat[count].size = 0x40;
     dmat[count].mode = 0;
     count++;
     do {
-        id = SifSetDma(dmat, count);
+        do {
+            id = SifSetDma(dmat, count);
+        }
+        while (0);
         if (id == 0) {
-            for (i = 0x100000; i != -1; i--) {
+            for (i = 0x100000; i != (-1); i--) {
             }
         }
-    } while (id == 0);
+    }
+    while (id == 0);
 }

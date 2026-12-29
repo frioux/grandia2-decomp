@@ -1,4 +1,4 @@
-/* score 1369: register allocation of the DMA setup and the constants of the fill loop differ. */
+/* score 1280: register allocation of the DMA setup and the constants of the fill loop differ. */
 #include "common.h"
 /* G: 8 */
 
@@ -40,7 +40,7 @@ extern u16 D_00401A40;
 extern s32 D_00401A48;
 extern u32 D_00401A4C;
 extern s32 D_00401A50;
-extern Bank *D_00401A54;
+extern Bank *D_00401A54[];
 extern IopStatus *D_004017A0;
 extern Dma D_01140700;
 extern Sound *sdSoundTable;
@@ -104,23 +104,26 @@ void func_0027B068(void) {
             u32 *ids = (u32 *) (((u32) D_003F4F90) | 0x20000000);
             u32 *totals = (u32 *) (((u32) (D_003F4F90 - 0x10)) | 0x20000000);
             Note *note = (Note *) (((u32) (D_003F4F90 + 0x7F0)) | 0x20000000);
-            for (i = 0; i < D_00401A54->count; i++) {
+            for (i = 0; i < D_00401A54[0]->count; i++) {
                 u32 id = *ids;
-                if (id >= 0x1B59) {
-                    scePrintf(D_003FE9A0, id, *totals);
-                } else {
-                    s32 low;
-                    sdSoundTable[id].flags |= 0x80;
-                    low = note->low;
-                    if (low <= 0) {
-                        low = 0;
+                do {
+                    if (id >= 0x1B59) {
+                        scePrintf(D_003FE9A0, id, *totals);
                     } else {
-                        low = (u16) low;
+                        s32 low;
+                        sdSoundTable[id].flags |= 0x80;
+                        low = note->low;
+                        if (low <= 0) {
+                            low = 0;
+                        } else {
+                            low = (u16) low;
+                        }
+                        sdSoundTable[*ids].info = low | ((note->high & 0x7FFF) << 16);
+                        sdSoundTable[*ids].index = i;
+                        sdSoundTable[*ids].bank = D_00401A50;
                     }
-                    sdSoundTable[*ids].info = low | ((note->high & 0x7FFF) << 16);
-                    sdSoundTable[*ids].index = i;
-                    sdSoundTable[*ids].bank = D_00401A50;
                 }
+                while (0);
                 ids++;
                 note++;
             }

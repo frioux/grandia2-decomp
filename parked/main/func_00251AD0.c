@@ -1,8 +1,8 @@
-/* score 625: the saves and argument copies of the prologue are in another order. */
+/* score 535: the saves and argument copies of the prologue are in another order. */
 #include "common.h"
 
 extern s32 func_0025EE60(void *, s32, u8 *);
-extern s32 func_0025EE58(void *, s32);
+extern s32 func_0025EE58();
 extern s32 func_0025EE40(void);
 extern void func_0025EE48(void);
 extern void func_00251C28(void *, s32, s32, s32);
@@ -15,9 +15,10 @@ void func_00251AD0(u8 *font, void *text, s16 c, s16 x, s16 y) {
     s32 i;
     s32 col;
     do {
-    } while (0);
+    }
+    while (0);
     func_0025EE60(text, c, size);
-    font += func_0025EE58(text, c);
+    font += func_0025EE58(text, c, font);
     if (func_0025EE40() == 0) {
         for (i = 0; i < (size[1] * size[0]);) {
             u32 bits = *(font++);

@@ -1,6 +1,7 @@
+/* score 13585 */
 #include "common.h"
 
-s32 func_00254C20(s32, s32, s32, s32);
+s32 func_00254C20();
 s32 func_00254C58(s32, s32, s32, s32);
 s32 sceMcClose(s32, u32, s32);
 s32 sceMcGetInfo(s32, s32, void *, s32 *);
@@ -9,6 +10,10 @@ extern s32 D_002E652C;
 extern s32 D_002E6530;
 extern s32 D_002E666C;
 extern s32 D_002E6670;
+extern s32 D_0040A28C;
+extern s32 D_0040A288;
+extern s32 D_0040A290;
+extern s32 D_0040A294;
 
 s32 func_00254550(s32 *arg1, u32 arg2, s32 arg3) {
     s32 var_a1_2;
@@ -62,7 +67,7 @@ s32 func_00254550(s32 *arg1, u32 arg2, s32 arg3) {
             case 4:
                 if (arg3 >= 0) {
                 var_v0 = 0;
-                if (arg3 == (*((s32 *) 0x40A28C))) {
+                if (arg3 == D_0040A28C) {
                     goto block_79;
                 }
                 return var_v0;
@@ -77,8 +82,10 @@ s32 func_00254550(s32 *arg1, u32 arg2, s32 arg3) {
                 case -4:
                     var_a2_2 = -0xF9;
                     break;
-                default:
-                    { f32 tmp_ = ((arg3 ^ (-5)) == 0) ? (-0xF5) : (-0xFF); var_a2_2 = tmp_; }
+                default: {
+                    f32 tmp_ = ((arg3 ^ (-5)) == 0) ? (-0xF5) : (-0xFF);
+                    var_a2_2 = tmp_;
+                }
                     break;
             }
                 ;
@@ -86,9 +93,9 @@ s32 func_00254550(s32 *arg1, u32 arg2, s32 arg3) {
             case 5:
                 switch (arg3) {
                 default:
-                    temp_a3 = *((s32 *) 0x40A28C);
+                    temp_a3 = D_0040A28C;
                     if (arg3 == temp_a3) {
-                    sceMcClose(*((s32 *) 0x40A288), var_a2, temp_a3);
+                    sceMcClose(D_0040A288, var_a2, temp_a3);
                 }
                     ;
                     goto block_25;
@@ -144,9 +151,9 @@ s32 func_00254550(s32 *arg1, u32 arg2, s32 arg3) {
                 goto block_112;
             case 15:
                 if (arg3 < 0) {
-                func_00254C20(*((s32 *) 0x40A290), 3, -0xFF, 0);
+                func_00254C20(D_0040A290, 3, -0xFF, 0, var_a2_6);
             } else {
-                temp_a1 = *((s32 *) 0x40A290);
+                temp_a1 = D_0040A290;
                 temp_v0_3 = temp_a1 << 5;
                 *(temp_v0_3 + ((&D_002E6530) + 0x14)) = 1;
                 temp_a3_2 = temp_v0_3 + ((&D_002E6530) + 0x10);
@@ -203,7 +210,7 @@ s32 func_00254550(s32 *arg1, u32 arg2, s32 arg3) {
                             D_002E6670 = 0x186;
                         }
                         var_a2_5 = D_002E6670;
-                        var_a0 = *((s32 *) 0x40A290);
+                        var_a0 = D_0040A290;
                         var_a1_2 = 3;
                         var_a3 = 0x186;
                         goto block_93;
@@ -212,21 +219,24 @@ s32 func_00254550(s32 *arg1, u32 arg2, s32 arg3) {
                 }
                 switch (arg3) {
                     default:
-                        temp_a3_3 = *((s32 *) 0x40A28C);
+                        temp_a3_3 = D_0040A28C;
                         if (arg3 != temp_a3_3) {
-                        *((s32 *) 0x40A294) = temp_v0_4;
-                        func_00254C58(*((s32 *) 0x40A290), 0xC, *((s32 *) 0x40A294), temp_a3_3);
-                        temp_a1_2 = *((s32 *) 0x40A28C);
-                        { s32 tmp_ = (*((s32 *) 0x40A294)) + (temp_a1_2 / 14); temp_v0_4 = tmp_; }
+                        D_0040A294 = temp_v0_4;
+                        func_00254C58(D_0040A290, 0xC, D_0040A294, temp_a3_3);
+                        temp_a1_2 = D_0040A28C;
+                        {
+                            s32 tmp_ = D_0040A294 + (temp_a1_2 / 14);
+                            temp_v0_4 = tmp_;
+                        }
                         if (temp_a1_2 < temp_v0_4) {
-                            *((s32 *) 0x40A294) = temp_a1_2;
+                            D_0040A294 = temp_a1_2;
                         }
                         block_25:
                         return -1;
                     }
-                        sceMcClose(*((s32 *) 0x40A288), (u32) (&D_002E6670), temp_a3_3);
-                        var_a3 = *((s32 *) 0x40A28C);
-                        var_a0 = *((s32 *) 0x40A290);
+                        sceMcClose(D_0040A288, (u32) (&D_002E6670), temp_a3_3);
+                        var_a3 = D_0040A28C;
+                        var_a0 = D_0040A290;
                         var_a2_5 = arg3;
                         var_a1_2 = 0xC;
                         block_93:
@@ -238,6 +248,8 @@ s32 func_00254550(s32 *arg1, u32 arg2, s32 arg3) {
                     var_a2_3 = -0xFD;
                         block_106:
                     ;
+                        ;
+                        ;
                         ;
                         ;
                         goto block_112;
@@ -257,9 +269,9 @@ s32 func_00254550(s32 *arg1, u32 arg2, s32 arg3) {
             } else {
                 if (arg3 >= 0) {
                     var_v0 = -1;
-                    if (arg3 == (*((s32 *) 0x40A28C))) {
+                    if (arg3 == D_0040A28C) {
                         block_79:
-                        sceMcClose(*((s32 *) 0x40A288), (u32) var_a1, (s32) var_a2);
+                        sceMcClose(D_0040A288, (u32) var_a1, (s32) var_a2);
                         return -1;
                     }
                     return var_v0;
@@ -278,7 +290,7 @@ s32 func_00254550(s32 *arg1, u32 arg2, s32 arg3) {
                         var_a2_6 = ((arg3 ^ (-5)) == 0) ? (-0xF5) : (-0xFF);
                         break;
                 }
-                func_00254C58(*((s32 *) 0x40A290), 0xB, var_a2_6, 0);
+                func_00254C58(D_0040A290, 0xB, var_a2_6, 0);
                 ;
                 block_112:
                 var_v0 = 0;

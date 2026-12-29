@@ -1,3 +1,4 @@
+/* score 545 */
 /* 955: the order list node allocator; register allocation and the end of the loop differ. */
 #include "common.h"
 
@@ -10,7 +11,6 @@ typedef struct Node {
     struct Node *next;
     u8 pad30[4];
 } Node;
-
 extern Node D_00B72408[];
 extern s32 D_00B891A8;
 extern Node *D_00B891AC;
@@ -23,7 +23,6 @@ Node *func_0026A138(Node *tail) {
     Node *node = D_00B72408;
     Node *end = D_00B72408 + 0x708;
     Node *spare;
-
     spare = D_00B891AC;
     D_00B891AC = 0;
     if (tail != 0) {
@@ -48,13 +47,19 @@ Node *func_0026A138(Node *tail) {
     }
     for (; node < end; node++) {
         if (!(node->flags & 1)) {
-            if (spare != 0) {
-                D_00B891AC = node;
-                return spare;
+            do {
+                if (spare != 0) {
+                    D_00B891AC = node;
+                    return spare;
+                }
             }
+            while (0);
             node->flags = 1;
             node->next = 0;
-            node->unk24 = -1;
+            do {
+                node->unk24 = -1;
+            }
+            while (0);
             if (tail != 0) {
                 tail->next = node;
             }

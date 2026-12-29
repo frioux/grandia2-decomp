@@ -1,4 +1,4 @@
-/* score 2190: the order of the stores, and 12 bytes of addresses. */
+/* score 2135: the order of the stores, and 12 bytes of addresses. */
 #include "common.h"
 
 extern s32 D_002E6BD8[];
@@ -15,7 +15,7 @@ extern s16 D_002E6CD0[];
 extern f32 D_002E6BC0[];
 extern f32 D_002E6BC4[];
 extern f32 D_002E6BB8[];
-extern s32 D_002E6D1C[];
+extern s16 D_002E6D1C[];
 extern s32 D_002E6D18[];
 extern s32 D_002E6BA4[];
 extern s32 D_002E6BA0[];
@@ -52,7 +52,7 @@ extern s32 D_00845984;
 extern s32 D_00845988;
 extern s16 D_0084598C;
 extern s16 D_0084598E;
-extern s32 D_00845994;
+extern u32 D_00845994;
 extern f32 D_008459A0;
 extern f32 D_008459A4;
 extern f32 D_008459A8;

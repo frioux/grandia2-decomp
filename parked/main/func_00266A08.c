@@ -1,4 +1,4 @@
-/* score 850: load order when the node is set up, and register choice around the matrix copy. */
+/* score 640: load order when the node is set up, and register choice around the matrix copy. */
 #include "common.h"
 
 typedef struct  {
@@ -53,7 +53,7 @@ extern Matrix *D_002E6BA0;
 extern s32 D_002E7154;
 extern s32 D_00845C68;
 extern Node *func_0026A138(Node *);
-extern void *__th_get_poly3dpool_buffer(s32);
+extern void *__th_get_poly3dpool_buffer();
 extern void func_00265BC8(u8 *, u8 *, u8 *, u8 *);
 extern void func_002689E0(f32 *, f32 *);
 extern void func_0025D860(f32 *);
@@ -71,6 +71,7 @@ void func_00266A08(s32 texture, s32 cell, Draw *draw) {
     f32 *v;
     u8 color[4];
     Entry *entry;
+    s32 temp_new;
     node->texture = texture;
     node->blend = (D_002E718C << 4) | D_002E7190;
     flags = node->flags;
@@ -87,7 +88,7 @@ void func_00266A08(s32 texture, s32 cell, Draw *draw) {
         prim |= 0x40;
     }
     node->unk24 = -1;
-    packet = __th_get_poly3dpool_buffer(10);
+    packet = __th_get_poly3dpool_buffer();
     node->packet = packet;
     packet[0] = 0x10;
     packet[1] = 0x1A;
@@ -124,10 +125,11 @@ void func_00266A08(s32 texture, s32 cell, Draw *draw) {
     v[13] = color[1];
     v[14] = color[2];
     v[15] = color[3];
+    temp_new = v + 16;
     if ((draw->flags & 1) && sprite->matrix) {
-        func_002689E0(v + 16, sprite->matrix);
+        func_002689E0(temp_new, sprite->matrix);
     } else {
-        func_0025D860(v + 16);
+        func_0025D860(temp_new);
     }
     if (draw->flags & 0x20) {
         entry = func_00267FF0();

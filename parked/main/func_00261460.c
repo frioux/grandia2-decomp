@@ -1,7 +1,7 @@
-/* score 660: registers of the header set-up and the order of the zero stores. */
+/* score 455: registers of the header set-up and the order of the zero stores. */
 #include "common.h"
 
-typedef struct {
+typedef struct  {
     u8 unk0[0xC];
     s32 unkC;
     s32 unk10;
@@ -13,34 +13,36 @@ typedef struct {
     s32 unk28;
     s32 unk2C;
 } Draw;
-
-typedef struct {
+typedef struct  {
     s32 count;
     s32 type;
     u32 tag;
     s32 unkC;
 } MeshHead;
-
-typedef struct {
-    f32 x, y, z, w;
+typedef struct  {
+    f32 x;
+    f32 y;
+    f32 z;
+    f32 w;
     u8 unk10[0x10];
     s32 unk20;
     s32 unk24;
     s32 unk28;
     f32 q;
 } Vert;
-
-typedef struct {
-    f32 x, y, z;
+typedef struct  {
+    f32 x;
+    f32 y;
+    f32 z;
     u8 unkC[0x34];
 } Point;
-
-typedef struct {
+typedef struct  {
     MeshHead *mesh;
-    s32 unk4, unk8, unkC;
+    s32 unk4;
+    s32 unk8;
+    s32 unkC;
 } MeshSlot;
-
-extern s32 func_00269D98(s32);
+extern s32 func_00269D98();
 extern s32 D_002E718C;
 extern s32 D_002E7190;
 extern Point *D_002E6C0C;
@@ -55,7 +57,6 @@ void func_00261460(s16 *indices) {
     Point *points;
     MeshHead *mesh;
     Vert *v;
-
     int flags = *indices;
     count = flags & 0x3FFF;
     extra = (flags & 0xC000) >> 14;
@@ -67,7 +68,7 @@ void func_00261460(s16 *indices) {
     D_B891B8.unk10 = 0;
     D_B891B8.unk2C = 0;
     indices++;
-    D_B891B8.unk24 = func_00269D98(count * 0x90 + 0x10);
+    D_B891B8.unk24 = func_00269D98((count * 0x90) + 0x10, flags);
     mesh = D_B322A8[D_B891B8.unk24].mesh;
     mesh->type = 1;
     D_B891B8.unkC = 1;
@@ -76,8 +77,7 @@ void func_00261460(s16 *indices) {
     v = (Vert *) (mesh + 1);
     for (i = 0; i < count; i++) {
         for (j = 2; j >= 0; j--) {
-                        Point *p = &points[*indices++];
-
+            Point *p = &points[*(indices++)];
             v->x = p->x;
             v->y = p->y;
             v++;

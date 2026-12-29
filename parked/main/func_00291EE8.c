@@ -1,8 +1,8 @@
-/* score 50: the registers of the maximum and the span are swapped. */
+/* score 45: the registers of the maximum and the span are swapped. */
 #include "common.h"
-#pragma cc 991111-01
 /* G: 8 */
 
+#pragma cc 991111-01
 typedef struct  {
     u8 pad0[0x10];
     s32 x;
@@ -39,7 +39,7 @@ extern s32 D_00401928;
 
 inline static s32 Scale(s32 at, s32 lo, s32 hi, u32 range) {
     s32 span = hi - lo;
-    f32 t = (f32) at / (f32) range;
+    f32 t = ((f32) at) / ((f32) range);
     t *= span;
     return ((s32) ((t >= 0.0f) ? (t + 0.5f) : (t - 0.5f))) + lo;
 }
@@ -51,11 +51,14 @@ void func_00291EE8(Slider *s) {
         return;
     }
     old = s->value;
-    if (s->flags & 0x10) {
-        s->value = Scale(((D_003F9F20.y / D_00401928) - s->owner->y) - s->y, s->min, s->max, s->height - 1);
-    } else {
-        s->value = Scale(((D_003F9F20.x / D_00401924) - s->owner->x) - s->x, s->min, s->max, s->width - 1);
+    do {
+        if (s->flags & 0x10) {
+            s->value = Scale(((D_003F9F20.y / D_00401928) - s->owner->y) - s->y, s->min, s->max, s->height - 1);
+        } else {
+            s->value = Scale(((D_003F9F20.x / D_00401924) - s->owner->x) - s->x, s->min, s->max, s->width - 1);
+        }
     }
+    while (0);
     if (s->value < s->min) {
         s->value = s->min;
     } else

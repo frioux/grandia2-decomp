@@ -1,4 +1,4 @@
-/* score 1485: register choice for the packet and the order of the constant stores. */
+/* score 1435: register choice for the packet and the order of the constant stores. */
 #include "common.h"
 
 typedef struct  {
@@ -7,7 +7,7 @@ typedef struct  {
 } Sprite;
 extern u64 D_00820F80[];
 extern void func_00273BB8(void *);
-extern u64 func_0025FF88(s32);
+extern u64 func_0025FF88();
 extern void func_002610E8();
 
 void func_002640D0(s32 *mode, Sprite *sprite, s32 half) {
@@ -41,14 +41,14 @@ void func_002640D0(s32 *mode, Sprite *sprite, s32 half) {
     } else {
         blend = 0;
     }
-    if ((*mode) & 0x80) {
+    temp_new = (*mode) & 0x100;
+    if ((*mode) & 0x100) {
         blend = 0;
     }
-    temp_new = (*mode) & 0x100;
     if (temp_new) {
         blend = 1;
     }
     packet[(count * 2) + 1] = 0x4E;
-    packet[count * 2] = (func_0025FF88(1) | (blend << 32)) | 0x3A000000;
+    packet[count * 2] = (func_0025FF88() | (blend << 32)) | 0x3A000000;
     func_002610E8(packet, count + 1, count);
 }
