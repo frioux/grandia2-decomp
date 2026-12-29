@@ -35,7 +35,7 @@ s32 AreaTriggerBoxTestSphere(void *arg0, EvtArea *area) {
     s32 k;
 
     ((s32 (*)(void))*(s32 *)njPushMatrixExSlot)();
-    (*(void (**)(s32))njUnitMatrixSlot)(0);
+    njUnitMatrix(0);
     turned = 0;
     if (flag & 4) {
         turned = 1;

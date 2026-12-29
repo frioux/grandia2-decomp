@@ -1,7 +1,7 @@
-/* Score 30: one lwc1 is loaded in another order. */
 #include "common.h"
 #include "field_draw.h"
 
+/* draws a sprite whose place and size are for a 640 by 480 screen */
 void DrawSpriteScaled(NJS_SPRITE *sprite, s32 n, f32 pri, u32 attr) {
     NJS_SPRITE copy = *sprite;
     copy.p.x *= gScreenScale[gScreenScaleIndex].x;

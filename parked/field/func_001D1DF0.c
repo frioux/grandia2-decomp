@@ -33,7 +33,7 @@ s32 func_001D1DF0(f32 *at, EvtArea *area) {
 
     flag = (s8) area->flags;
     ((s32 (*)(void))*(s32 *)njPushMatrixExSlot)();
-    (*(void (**)(s32))njUnitMatrixSlot)(0);
+    njUnitMatrix(0);
     turned = 0;
     if (flag & 4) {
         turned = 1;
