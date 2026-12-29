@@ -28,7 +28,7 @@ void ShopWindowsPreset(u32 preset) {
     case 0:
         for (i = 0; i < 6; i++, panel++) {
             SetWindow(&panel->window, gShopWindowPlaces[i].width, gShopWindowPlaces[i].height, gShopWindowPlaces[i].x, gShopWindowPlaces[i].y);
-            panel->window.unk0 = 3;
+            panel->window.state = 3;
             panel->window.alpha = 1.0f;
             if (i == 5) {
                 panel->window.pri = -33.0f;
