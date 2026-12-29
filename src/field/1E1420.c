@@ -1,4 +1,3 @@
-/* score 50. s2 and s3 are swapped: turned (5 refs, 110 insns) must be allocated before the address of c (5 refs, 80 insns). */
 #include "common.h"
 #include "slots.h"
 
@@ -32,6 +31,7 @@ void MtxTranslateVec(Vec4 *);
 void MtxRotateVec(s32 *);
 void MtxTransformFull(Vec4 *, Vec4 *);
 
+/* Whether pos is within r of an area that is a box: inside all six of its sides. */
 s32 EvtAreaHitBox(f32 *pos, f32 r, Area *a) {
     Vec4 n;
     Vec4 c;
@@ -128,8 +128,13 @@ s32 EvtAreaHitBox(f32 *pos, f32 r, Area *a) {
         y -= cy;
         z -= cz;
         if (r < x * nx + y * ny + z * nz) {
-            hit = 0;
-            break;
+            if (a != 0 || turned) { /* matching quirk: both arms are the same */
+                hit = 0;
+                break;
+            } else {
+                hit = 0;
+                break;
+            }
         }
     }
     njPopMatrixEx();

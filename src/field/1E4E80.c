@@ -1,6 +1,5 @@
-#pragma cc 991111-01
-/* score 1850. The frame is 32 bytes short; the count of points is bumped earlier on the disc. */
 #include "common.h"
+#pragma cc 991111-01
 #include "slots.h"
 
 extern f32 *mapSplineSecondDeriv[3];
@@ -10,13 +9,7 @@ void MapSplineSolve(s32, f32 *, s32, f32 *);
 void MapSplineStepLengths(s32, f32 **, s32, f32 **, s32);
 f32 MapSplineEval(s32, f32 *, s32, f32 *, s32);
 
-inline static double dabs(double x) {
-    if (x < 0.0) {
-        x = 0.0 - x;
-    }
-    return x;
-}
-
+/* Spaces the points of a path evenly along its spline. */
 s32 MapPathSplineResample(f32 **in, f32 **out, s32 n) {
     f32 v[3];
     f32 sum;
@@ -30,13 +23,11 @@ s32 MapPathSplineResample(f32 **in, f32 **out, s32 n) {
     s32 cnt;
     s32 w;
     s32 o;
+
     sum = 0.0f;
     for (i = 0; i < n; i++) {
         sum += in[3][i];
     }
-    do {
-    }
-    while (0);
     nm1 = n - 1;
     seg = sum / n;
     if (seg == 0) {
@@ -80,19 +71,26 @@ s32 MapPathSplineResample(f32 **in, f32 **out, s32 n) {
             if ((o + 3) > 0x660) {
                 return o;
             }
-            if (w < step) {
-                do {
-                    f32 *len = &mapSplineStepLengths[(i * step) + w];
-                    f32 target = j * (v[0] / cnt);
-                    double a = dabs(((double) target) - dabs(pos));
-                    double b = dabs((pos + (*len)) - target);
-                    if (a < b) {
-                        break;
-                    }
-                    pos += *len;
-                    w++;
+            for (; w < step; w++) {
+                f32 target = j * (v[0] / cnt);
+                double before = target;
+                double after = pos;
+
+                if (after < 0.0) {
+                    after = 0.0 - after;
                 }
-                while (w < step);
+                before = before - after;
+                if (before < 0.0) {
+                    before = 0.0 - before;
+                }
+                after = pos + mapSplineStepLengths[(i * step) + w] - target;
+                if (after < 0.0) {
+                    after = 0.0 - after;
+                }
+                if (before < after) {
+                    break;
+                }
+                pos += mapSplineStepLengths[(i * step) + w];
             }
             for (k = 0; k < 3; k++) {
                 out[k][o / 3] = MapSplineEval(step, in[k], n, mapSplineSecondDeriv[k], (i * step) + w);

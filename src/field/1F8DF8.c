@@ -59,5 +59,5 @@ void func_001F8DF8(void) {
     njControl3D(0);
     CamFollowRequest(0xFF);
     njSetBorderColor(0);
-    NO_TAIL_CALL();
+
 }
