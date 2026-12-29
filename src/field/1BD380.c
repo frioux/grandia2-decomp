@@ -1,23 +1,27 @@
 #include "common.h"
+#include "field_draw.h"
 
-extern void MenuMemberPanelsMove(s32 *);
+extern void MenuMemberPanelsMove();
 extern s32 gMenuMemberPanelFlags;
-extern s32 gMenuMemberPanels;
+/* one of the four member panels that slide on and off the screen */
+typedef struct {
+    u32 state; /* MENU_PANEL_* */
+    s32 unk4;
+    s32 timer;
+    f32 alpha;
+    NJS_POINT2 pos;
+    NJS_POINT2 from; /* where the running slide began */
+} MenuPanel;
+
+extern MenuPanel gMenuMemberPanels[4];
 
 void MenuMemberPanelsInit(void) {
-    s32 *var_a0;
-    s32 var_v0;
-    char new_var;
+    s32 i;
+
     gMenuMemberPanelFlags = 0x101E;
-    var_a0 = &gMenuMemberPanels;
-    new_var = 1;
-    var_v0 = 3;
-    do {
-        *((s32 *) (((u8 *) var_a0) + 0)) = 0;
-        var_v0 -= 1;
-        *((s32 *) (((u8 *) var_a0) + 4)) = new_var;
-        var_a0 += 8;
+    for (i = 0; i < 4; i++) {
+        gMenuMemberPanels[i].state = 0;
+        gMenuMemberPanels[i].unk4 = 1;
     }
-    while (var_v0 >= 0);
-    MenuMemberPanelsMove(var_a0);
+    MenuMemberPanelsMove();
 }
