@@ -158,6 +158,12 @@ typedef struct {
     u8 unk4E[2];
 } ChrParam; /* 0x50 */
 
+/* one of an enemy's sets of skills to choose between */
+typedef struct {
+    s8 condition;           /* when this set applies */
+    s8 weight[5];
+} ActionSet;
+
 /* the numbers an enemy starts with */
 typedef struct {
     u8 name[0x12];
@@ -190,10 +196,7 @@ typedef struct {
     u8 unk42[2];
     u8 ability;             /* +0x44 */
     u8 unk45[0x1B];
-    struct {                /* +0x60: which of its skills it picks when */
-        s8 condition;
-        s8 weight[5];
-    } patterns[4];
+    ActionSet patterns[4];  /* +0x60 */
 } EnemyTemplate; /* 0x78 */
 
 #endif

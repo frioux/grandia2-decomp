@@ -9,7 +9,7 @@ extern s32 njVertexBuffer;
 extern s32 D_002E6C14;
 extern s32 D_002E706C;
 extern s32 D_002E7070;
-extern s32 D_002E71B4;
+extern s32 cnkMorphVertices;
 
 s32 thCnkVlistDraw(s16 *arg0, s32 arg1, s32 arg2) {
     s32 sp18;
@@ -274,9 +274,9 @@ s32 thCnkVlistDraw(s16 *arg0, s32 arg1, s32 arg2) {
                     temp_a0_2 = *((void **) 0xBB8AFC);
                     *((s32 *) (((s8 *) temp_a0_2) + 0xC)) = (s32) ((*((s32 *) (((s8 *) temp_a0_2) + 0xC))) | 0x400);
                 }
-                var_a3 = &D_002E71B4;
+                var_a3 = &cnkMorphVertices;
                 if (sp60 != 0) {
-                    if (D_002E71B4 != 0) {
+                    if (cnkMorphVertices != 0) {
                         var_s4_4 = 0;
                         if (temp_s7 > 0) {
                             var_s5 = temp_s2 & 0xFF00;

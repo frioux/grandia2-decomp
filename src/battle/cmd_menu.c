@@ -1,10 +1,10 @@
 /* The command menu's input and per-frame update, and the camera that shows a move's goal. */
 #include "common.h"
+#include "btl_actor.h"
 #include "btl_options.h"
 #include "ninja.h"
 #include "btl_cmd_menu.h"
 #include "slots.h"
-#include "btl_actor.h"
 
 typedef struct {
     u8 unk0[0x16];
@@ -24,12 +24,6 @@ typedef struct {
 } Item;
 
 typedef struct {
-    u8 unk0[0x22];
-    s16 speed;
-    u8 unk24[0x2C];
-} Stat;
-
-typedef struct {
     u8 unk0[0x8];
     s32 pressed;
     u8 unkC[0x4];
@@ -39,7 +33,7 @@ typedef struct {
 
 extern Pad btlPads;
 extern u32 btlPadPressed;
-extern Stat *btlChrParams;
+extern ChrParam *btlChrParams;
 /* the position of the first unit, in the array of units */
 extern u8 btlUnitPositions[][0x254];
 extern u8 btlOptionFlags;
@@ -439,7 +433,7 @@ void BtlCmdMenuInput(void) {
             actor->goal.x = btlTargetMenu->spots[btlTargetMenu->spot].x;
             actor->goal.z = btlTargetMenu->spots[btlTargetMenu->spot].z;
             actor->turnPhase = 1;
-            actor->charge = btlChrParams[((MemberData *)actor->data)->character - 1].speed * 0.0001f;
+            actor->charge = btlChrParams[((MemberData *)actor->data)->character - 1].evadeWait * 0.0001f;
             actor->flags |= 0x10;
             BtlUnitSetState(actor, 0x80);
             BtlTargetMenuSetState(0);

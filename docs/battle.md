@@ -95,7 +95,27 @@ over the fight: `hud_combo.c` (finished combos at the sides), `hud_gauge.c`
   which command it allows (`btl_tutorial.h`). It asks the result screen how far
   it is (`BtlResultIsAtStep`).
 
-The statistics of units (0x14A140–0x14C290) are still one file per function.
+`unit_stats.c` (0x14A140–0x14C290) works out each fighter's sheet (abilities,
+equipment, special skills, level; an enemy's figures) and creates the party.
+
+## The fighters' turns (0x14E698–0x15F278)
+
+| File | Does |
+| --- | --- |
+| `party_state.c` | a party member's turn: waiting, approaching, attacking |
+| `party_victory.c`, `party_victory_cam.c` | the victory poses and their camera (the camera alone needs another compiler) |
+| `party_escape.c` | running from a battle |
+| `party_hit.c` | being hit, guarding, knocked out, dodging, defending |
+| `party_item.c`, `party_magic.c`, `party_cast.c` | items, magic and skills |
+| `party_combo.c`, `party_critical.c` | the combo and the critical attack |
+| `ai_action.c`, `enemy_state.c`, `enemy_move.c` | which action an enemy takes, its states and its moves |
+| `ai_target.c`, `ai_party.c`, `ai_tactics.c` | picking targets; party members acting on their own |
+| `effect.c` | the screen-wide effect and the magic circle under a unit (`btl_effect.h`) |
+
+`include/btl_actor.h` has the unit (`Actor`, whose tail is also handled alone as
+`ActorSheet`), the two kinds of unit data (`MemberData`, `EnemyData`) and a
+character's fixed figures (`ChrParam`). The record a party member is saved in is
+`PartyRecord` (`btl_handoff.h`).
 
 ## Engine copies and libraries (0x15F278–end)
 
@@ -103,6 +123,3 @@ The statistics of units (0x14A140–0x14C290) are still one file per function.
 and links loaded code and `module_entry.c` is the entry of a loaded module.
 The rest is libgcc: `gcc_dtors.c`, `gcc_ctors.c`, `gcc_main.c`, `fp_double.c`,
 `fp_float.c`, `muldi3.c`.
-
-Between 0x14E698 and 0x15F278 (party states, enemy states, targeting, the AI
-and effects) the files are still named by address.

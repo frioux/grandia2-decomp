@@ -28,7 +28,7 @@ typedef NJS_VECTOR ActorVec;
 
 /* the numbers a unit fights with */
 typedef struct {
-    s32 name;               /* +0x0: the SaveMember or EnemyTemplate, whose name comes first */
+    void *name;             /* +0x0: the SaveMember or EnemyTemplate, whose name comes first */
     s32 level;
     s32 experience;         /* +0x8 */
     s32 maxHp;              /* +0xC */
@@ -190,10 +190,7 @@ typedef struct Actor {
     void (*afterDraw)();
     void (*drawState)();    /* +0x100: these two only while the state lasts */
     void (*draw)();         /* +0x104 */
-    union {                 /* +0x108: what the state needs to remember */
-        struct { f32 wait, brake, unk110, side; } v;
-        ActorVec origin;
-    } keep;
+    f32 vars[4];            /* +0x108: what the state needs to remember */
     void *work;             /* +0x118 */
     s32 *unk11C;
     void *data;             /* +0x120: MemberData or EnemyData */
@@ -207,7 +204,7 @@ typedef struct {
     NJS_OBJECT *model;      /* +0x8 */
     void *module;           /* +0xC: its code */
     SaveMember *record;     /* +0x10 */
-    void (*setState)();     /* +0x14 */
+    void (*setState)(Actor *unit, s32 state); /* +0x14 */
     void (*setup)();        /* +0x18 */
     void (*start)();        /* +0x1C */
     BtlTexList textures;    /* +0x20 */
@@ -230,7 +227,7 @@ typedef struct {
     NJS_OBJECT *model;      /* +0x8 */
     BtlTexList *textures;
     void *module;           /* +0x10: its code */
-    void (*setState)();     /* +0x14 */
+    void (*setState)(Actor *unit, s32 state); /* +0x14 */
     void (*setup)();        /* +0x18 */
     void (*start)();        /* +0x1C */
     void (*cleanup)();      /* +0x20 */

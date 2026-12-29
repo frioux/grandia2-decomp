@@ -14,7 +14,7 @@
 #define FIELD_NODE_STATIC       0x40 /* placed by its own transform, not by a motion */
 
 typedef struct {
-    u8 pad0[4];
+    s32 shape;                      /* vertex data a face animation swaps */
     s16 *keys;
     f32 centre[3];
     f32 radius;

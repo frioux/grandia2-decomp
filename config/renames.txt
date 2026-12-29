@@ -8520,3 +8520,72 @@ battle func_0012B4E0 EnvStageUpdate empty; the frame loop calls it among the oth
 battle func_001395F8 BtlTargetMenuSetCost writes its argument to the open target menu's cost
 battle func_0015FD38 __do_global_dtors libgcc2's destructor walk, as in the small programs
 battle func_0015F6B8 MtxRotateXYZForward only passes its three angles to MtxRotateXYZ
+all D_002E71B4 cnkMorphVertices njCnkShapeGetVertex's result is stored there per vertex by thCnkVlistDraw (stride 0xC or 0x18), only while a shape motion is drawn
+all D_00BB8B04 cnkMorphParts what the morphed vertices hold: 0 positions, 1 normals, 2 both (thCnkVlistDraw)
+field func_002089A0 FieldArenaAlloc32Copy1 same code as FieldArenaAlloc32 (32-aligned bump allocation from a FieldArena); uncalled in the sources
+field func_002089E8 FieldArenaAlloc32Copy2 same code as FieldArenaAlloc32
+field func_00208A30 FieldArenaAlloc32Copy3 same code as FieldArenaAlloc32
+field func_00213CD0 CamScrTableEntry returns script `index` of the camScrTable offset table, or 0 when out of range
+field D_00245700 gCtorList libgcc, constructor count and pointers, as in the small programs
+field _fpadd_parts_d __fpadd_parts_d libgcc routine built from src/lib, as named in the small programs
+field dpadd __adddf3 libgcc routine built from src/lib, as named in the small programs
+field dpsub __subdf3 libgcc routine built from src/lib, as named in the small programs
+field dpmul __muldf3 libgcc routine built from src/lib, as named in the small programs
+field dpdiv __divdf3 libgcc routine built from src/lib, as named in the small programs
+field dpcmp __cmpdf2 libgcc routine built from src/lib, as named in the small programs
+field litodp __floatsidf libgcc routine built from src/lib, as named in the small programs
+field dptoli __fixdfsi libgcc routine built from src/lib, as named in the small programs
+field dptoul __fixunsdfsi libgcc routine built from src/lib, as named in the small programs
+field dptofp __truncdfsf2 libgcc routine built from src/lib, as named in the small programs
+field _fpadd_parts_f __fpadd_parts_f libgcc routine built from src/lib, as named in the small programs
+field fpadd __addsf3 libgcc routine built from src/lib, as named in the small programs
+field fpsub __subsf3 libgcc routine built from src/lib, as named in the small programs
+field fpmul __mulsf3 libgcc routine built from src/lib, as named in the small programs
+field fpdiv __divsf3 libgcc routine built from src/lib, as named in the small programs
+field fpcmp __cmpsf2 libgcc routine built from src/lib, as named in the small programs
+field sitofp __floatsisf libgcc routine built from src/lib, as named in the small programs
+field fptosi __fixsfsi libgcc routine built from src/lib, as named in the small programs
+field fptoui __fixunssfsi libgcc routine built from src/lib, as named in the small programs
+field fptodp __extendsfdf2 libgcc routine built from src/lib, as named in the small programs
+field func_001E4240 OccStubReturn0 an empty function returning 0 in the occ module
+field func_001E7910 OccOpStub an empty function in the occ_op_object module
+field func_001FAC20 FieldStateStub an empty function in the field_state module
+field func_001FADD8 FieldBattleStub an empty function FieldStateBattle calls
+field NodeSetPosDeltaXYZCond ObjMoveToXYZMoveCmd the XYZ form of ObjMoveToVecMoveCmd: delta to a point, then set it; sits where the other modules have ObjMoveToXYZ
+field ObjMoveToVecMoveCmd ObjMoveToMoveCmd one naming scheme with the other copies (XxxOccOp, XxxOccs): no Vec
+field ObjOrbitVecMoveCmd ObjOrbitMoveCmd same scheme
+field ChrObjSetRotationVecMoveCmd ChrObjSetRotationMoveCmd same scheme
+field ChrObjSetRotationXYZVecMoveCmd ChrObjSetRotationXYZMoveCmd same scheme
+field ChrObjGetRotationVecMoveCmd ChrObjGetRotationMoveCmd same scheme
+field ChrObjGetRotationXYZVecMoveCmd ChrObjGetRotationXYZMoveCmd same scheme
+field ChrObjOrbitVecMoveCmd ChrObjOrbitMoveCmd same scheme
+field ChrObjMotionLastFrameVecMoveCmd ChrObjMotionLastFrameMoveCmd same scheme
+field D_00239360 gFieldBattleStartedByContact set to 1 by FieldMonsterContact as it starts a battle
+field D_00239450 gFieldBattleStep the step of FieldStateBattle's switch
+field D_00239454 gFieldBattleCounter FieldStateBattle's counter in a step: frames, then monsters left
+field D_002471E8 gFieldHeapFreeBeforeBattle syMallocStat before the battle, compared afterwards
+field D_002471EC gFieldHeapLargestBeforeBattle its second value
+field D_002471F0 gFieldHeapFreeAfterBattle syMallocStat after the battle
+field D_002471F4 gFieldHeapLargestAfterBattle its second value
+field D_002471F8 gFieldBattleFadeFrames counts down from 30 while the battle sound fades
+field D_002471FC gFieldBattleStartSound the SndAlloc handle of the battle's starting sound
+field D_00249A18 __thenan_df named by the lane
+field D_00249A30 __thenan_sf named by the lane
+field func_00234A48 __pack_d same shape as the donor tree's libgcc function of this name
+field func_00234B78 __unpack_d same shape as the donor tree's libgcc function of this name
+field func_00235328 __fpcmp_parts_d same shape as the donor tree's libgcc function of this name
+field func_00235740 __pack_f same shape as the donor tree's libgcc function of this name
+field func_00235850 __unpack_f same shape as the donor tree's libgcc function of this name
+field func_00235F30 __fpcmp_parts_f same shape as the donor tree's libgcc function of this name
+field func_002356B8 __make_dp libgcc routine built from src/lib, as named in the small programs
+field func_002362B0 __make_fp libgcc routine built from src/lib, as named in the small programs
+field FieldIniCurrency1Get FieldIniSkillPointsGet FieldIni's two-letter key whose value the new game puts in SaveStatus.skillPoints (1BD1D0.c)
+field FieldIniCurrency2Get FieldIniMagicPointsGet as FieldIniSkillPointsGet, SaveStatus.magicPoints
+field D_002396E8 gFieldIniSkillPoints what FieldIniSkillPointsGet returns
+field D_002396EC gFieldIniMagicPoints what FieldIniMagicPointsGet returns
+field D_00238738 gMenuCardRowText the card list's messages for a row without a save, an array of its own after gMenuCardText (SaveRowTextDraw)
+field D_002395BC gSaveNewImage where SaveFileWriteStart builds the save to be written
+field D_002395C0 gSaveVisual the picture SaveFileWriteStart puts in a card file's header
+field gCamTurnPressureR gCamTurnTriggerL how hard the left shoulder button was last pressed: Ninja's peripheral has r at 0x18 and l at 0x1A, and this is compared with 0x1A
+field gCamTurnPressureL gCamTurnTriggerR as gCamTurnTriggerL, compared with 0x18
+field D_00247390 gFieldPadState FieldPadRead's copy of the controller, with the repeats added
