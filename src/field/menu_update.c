@@ -2,6 +2,7 @@
  * The menu's update each frame.
  */
 #include "common.h"
+#include "field_menu.h"
 #include "slots.h"
 #include "field_pad.h"
 
@@ -9,7 +10,6 @@ extern s8 gDebugWindowSwitch;
 extern u16 gMsgState;
 extern s32 gMsgTransition;
 extern u32 gMenuRedrawFlags;
-extern f32 D_0023796C;
 extern u16 gMenuPage;
 extern s8 gDebugEnabled;
 extern s32 gFieldTexList;
@@ -165,7 +165,7 @@ void MenuUpdate(void) {
                     switch (gMenuPage) {
                     case 0xFFFF:
                         MenuWheelUpdate();
-                        if ((!(D_0023796C < 160.0f)) && (fade == 0.0f)) {
+                        if ((!(gMenuWheel.unk34 < 160.0f)) && (fade == 0.0f)) {
                             if (gFieldPad->pressed & PAD_A) {
                                 gFieldMenuOpen = 0x63;
                                 MenuWindowsSetup();
