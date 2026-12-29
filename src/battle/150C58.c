@@ -1,37 +1,8 @@
 #include "common.h"
+#include "btl_actor.h"
 #include "btl_motion.h"
 #include "slots.h"
 
-typedef struct {
-    s32 index;
-    u8 unk4[0x24];
-    Motion *motion;
-    s32 unk2C;
-    void *events;
-    void *nextEvents;
-    f32 frame;
-    f32 speed;
-    f32 last;
-    f32 end;
-    u8 unk48[4];
-    s32 timer;
-    s32 delay;
-    s32 step;
-    u8 unk58[0x10];
-    f32 push;
-    u8 unk6C[0x14];
-    f32 x;
-    f32 y;
-    f32 z;
-    u8 unk8C[0xC];
-    f32 shakeX;
-    f32 shakeY;
-    f32 shakeZ;
-    u8 unkA4[4];
-    s32 angle;
-    u8 unkAC[0x74];
-    struct ActorData *data;
-} Actor;
 struct ActorData {
     u8 unk0[0x50];
     Motion *motion;
@@ -43,9 +14,9 @@ extern void ShakeOffset(Actor *actor, f32 x, f32 y, f32 z);
 extern void BtlUnitSetState(void *object, s32 command);
 
 void BtlChrStateHitBlocked(Actor *actor) {
-    struct ActorData *data = actor->data;
+    struct ActorData *data = ((struct ActorData *)actor->data);
 
-    if (actor->delay == 0) {
+    if (actor->state == 0) {
         switch (actor->step) {
         case 0:
             btlUnitPendingReflect[actor->index] = 0;
@@ -54,17 +25,17 @@ void BtlChrStateHitBlocked(Actor *actor) {
             actor->speed = 1.0f;
             actor->events = actor->nextEvents = NULL;
             actor->step++;
-            actor->y = 0;
-            actor->timer = 0;
+            actor->position.y = 0;
+            actor->time = 0;
         case 1: {
             f32 x = njSin(actor->angle) * 5.0f;
             ShakeOffset(actor, x, 0.0f, njCos(actor->angle) * 5.0f);
-            if (actor->timer >= 7) {
-                actor->timer = -1;
-                actor->shakeZ = 0.0f;
-                actor->shakeY = 0.0f;
+            if (actor->time >= 7) {
+                actor->time = -1;
+                actor->shake.z = 0.0f;
+                actor->shake.y = 0.0f;
                 actor->step++;
-                actor->shakeX = 0.0f;
+                actor->shake.x = 0.0f;
             }
             break;
         }

@@ -1,4 +1,5 @@
 #include "common.h"
+#include "btl_actor.h"
 #include "slots.h"
 
 typedef struct {
@@ -9,13 +10,6 @@ typedef struct {
 typedef struct {
     s32 record;
 } ActorData;
-
-typedef struct {
-    u8 unk0[0x118];
-    Cast *cast;
-    u8 unk11C[4];
-    ActorData *data;
-} Actor;
 
 typedef struct {
     s32 character;
@@ -54,8 +48,8 @@ extern void BattleFree(void *);
 extern void VoicePlayStream(s32);
 
 void ResultPortraitLoad(Actor *actor) {
-    Cast *cast = actor->cast;
-    ActorData *data = actor->data;
+    Cast *cast = ((Cast *)actor->work);
+    ActorData *data = ((ActorData *)actor->data);
 
     switch (cast->state) {
     case 1:

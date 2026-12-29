@@ -1,4 +1,5 @@
 #include "common.h"
+#include "btl_actor.h"
 
 typedef struct {
     u8 unk0[0xC8];
@@ -9,12 +10,6 @@ typedef struct {
     u8 unkDC[0x44];
     s32 unk120;
 } Sheet;
-
-typedef struct {
-    s32 index;
-    u8 unk4[0x60];
-    s32 flags;
-} Actor;
 
 extern f32 btlUnitKnockbackScale[];
 extern s32 btlUnitSpTakeBonus[];
@@ -53,7 +48,7 @@ void BtlUnitAbilityApply(Actor *actor, Sheet *sheet, s32 ability) {
             break;
         }
     } else if (ability < 0x4C) {
-        actor->flags |= 0x100;
+        actor->options |= 0x100;
         sheet->unkD4 += (ability - 0x46) * 5;
         sheet->unkD8 += (ability - 0x46) * 15;
     } else if (ability < 0x51) {
@@ -93,16 +88,16 @@ void BtlUnitAbilityApply(Actor *actor, Sheet *sheet, s32 ability) {
             sheet->unk120 += 2;
             break;
         case 0x76:
-            actor->flags |= 0x200;
+            actor->options |= 0x200;
             break;
         case 0x77:
             sheet->evade = 0.0f;
             break;
         case 0x79:
-            actor->flags |= 0x400;
+            actor->options |= 0x400;
             break;
         case 0x7A:
-            actor->flags |= 0x800;
+            actor->options |= 0x800;
             break;
         }
     }

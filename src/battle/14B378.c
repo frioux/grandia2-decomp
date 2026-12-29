@@ -1,4 +1,5 @@
 #include "common.h"
+#include "btl_actor.h"
 
 typedef struct {
     s32 exp;
@@ -43,14 +44,6 @@ typedef struct {
     Sheet *sheet;
 } Member;
 typedef struct {
-    u8 unk0[0x70];
-    f32 speed;
-    u8 unk74[0xB8];
-    s32 exp;
-    u8 unk130[0x30];
-    s32 bonus[6];
-} Actor;
-typedef struct {
     s32 exp;
     s16 gains[6];
     u8 unk10[0x2C];
@@ -69,7 +62,7 @@ void PartySheetInit(Actor *actor, Member *member) {
     Level *row;
     s32 i;
     s32 exp;
-    actor->speed = btlChrParams[member->id - 1].speed;
+    actor->radius = btlChrParams[member->id - 1].speed;
     if ((((u32)(gSpecialBattle - 0x65)) < 5) || (btlStartMode == 0)) {
         sheet = BattleAlloc(0x6C);
         member->sheet = sheet;
@@ -80,15 +73,15 @@ void PartySheetInit(Actor *actor, Member *member) {
             if (gSpecialBattle >= 0x68) {
                 n++;
             }
-            actor->exp = btlChrParams[n].exp;
-            actor->bonus[0] = btlChrParams[n].gains[0];
-            actor->bonus[1] = btlChrParams[n].gains[1];
-            actor->bonus[2] = btlChrParams[n].gains[2];
-            actor->bonus[3] = btlChrParams[n].gains[3];
-            actor->bonus[4] = btlChrParams[n].gains[4];
-            actor->bonus[5] = btlChrParams[n].gains[5];
+            actor->unk12C = btlChrParams[n].exp;
+            actor->held[0] = btlChrParams[n].gains[0];
+            actor->held[1] = btlChrParams[n].gains[1];
+            actor->held[2] = btlChrParams[n].gains[2];
+            actor->held[3] = btlChrParams[n].gains[3];
+            actor->item = btlChrParams[n].gains[4];
+            actor->egg = btlChrParams[n].gains[5];
         }
-        exp = actor->exp;
+        exp = actor->unk12C;
         sheet->level = 0;
         sheet->skill = 0;
         sheet->exp = exp;

@@ -1,4 +1,5 @@
 #include "common.h"
+#include "btl_actor.h"
 #pragma cc 991111-01
 #include "slots.h"
 
@@ -11,16 +12,6 @@ typedef struct {
     u8 unk0[8];
     s32 time;
 } Clip;
-typedef struct {
-    u8 unk0[0x38];
-    f32 frame;
-    u8 unk3C[0x44];
-    Vec position;
-    u8 unk8C[0x1C];
-    s32 angle;
-    u8 unkAC[0x6C];
-    Clip *clip;
-} Actor;
 typedef struct {
     u8 unk0[8];
     s32 done;
@@ -47,7 +38,7 @@ typedef struct {
 extern s32 btlCameraFacingYaw;
 
 void BtlCamProcCircleBehind(View *view, Track *track) {
-    Vec spot;
+    ActorVec spot;
     f32 t;
     f32 ease;
     f32 rest;
@@ -58,7 +49,7 @@ void BtlCamProcCircleBehind(View *view, Track *track) {
         spot = track->actor->position;
         spot.x += Sin(track->actor->angle) * 10.0f;
         spot.z += Cos(track->actor->angle) * 10.0f;
-        t = track->actor->frame < track->actor->clip->time ? track->actor->frame / track->actor->clip->time : 1.0f;
+        t = track->actor->frame < ((Clip *)track->actor->work)->time ? track->actor->frame / ((Clip *)track->actor->work)->time : 1.0f;
         ease = Sin((s32)(t * 16384.0f));
         rest = 1.0f - ease;
         length = njSqrt(spot.x * spot.x + spot.z * spot.z) * 0.002f * 2048.0f;

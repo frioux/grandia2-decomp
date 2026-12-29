@@ -1,4 +1,5 @@
 #include "common.h"
+#include "btl_actor.h"
 #include "btl_motion.h"
 #include "slots.h"
 
@@ -62,35 +63,6 @@ typedef struct {
 } Data;
 
 typedef struct {
-    s32 index;
-    u8 unk4[8];
-    f32 alpha;
-    u8 unk10[0x10];
-    void *keys;
-    u8 unk24[4];
-    Motion *motion;
-    Motion *shape;
-    void *events;
-    void *nextEvents;
-    f32 frame;
-    u8 unk3C[4];
-    f32 last;
-    f32 end;
-    u8 unk48[4];
-    s32 time;
-    s32 state;
-    s32 step;
-    u8 unk58[0x50];
-    s32 angle;
-    u8 unkAC[0x58];
-    void (*draw)(void);
-    u8 unk108[0x10];
-    Work *work;
-    u8 unk11C[4];
-    Data *data;
-} Actor;
-
-typedef struct {
     u8 unk0[0xC];
     f32 alpha;
     u8 unk10[0x38];
@@ -144,8 +116,8 @@ extern void BtlUnitPartDispSet(Actor *, s32, s32);
     model.scaleX = model.scaleY = model.scaleZ = 1.0f
 
 void ActionPartyVictory(Actor *actor) {
-    Data *data = actor->data;
-    Work *work = actor->work;
+    Data *data = ((Data *)actor->data);
+    Work *work = ((Work *)actor->work);
     Point point;
     s32 key;
     s32 key2;
@@ -166,13 +138,13 @@ void ActionPartyVictory(Actor *actor) {
             }
 
             SET_MOTION(actor, data->motion, data->motionEvents, 0.0f);
-            actor->alpha = 1.0f;
+            actor->fade = 1.0f;
             actor->angle = (btlCameraFacingYaw + 0x6000) & 0xFFFF;
             FxTraceStopAll(actor->index);
             {
                 Work *made = BattleAlloc(0x14);
 
-                actor->work = made;
+                ((Work *)actor->work) = made;
                 work = made;
                 if (data->kind == 1) {
                     Thrown *thrown = BattleAlloc(0x44);

@@ -18,10 +18,10 @@ typedef struct {
 /* btlUnits: 4 members, 8 enemies. `data` depends on which it is. */
 typedef struct Actor {
     s32 index;              /* +0x0 */
-    u8 unk4[4];
+    s32 unk4;
     s32 visible;            /* +0x8: bit 0 */
     f32 fade;               /* +0xC */
-    f32 offset[3];          /* +0x10 */
+    ActorVec offset;        /* +0x10 */
     f32 unk1C;
     void *keys;             /* +0x20 */
     void *texture;
@@ -39,8 +39,8 @@ typedef struct Actor {
     s32 step;
     s32 target;             /* +0x58 */
     s32 unk5C;
-    s32 flags;              /* +0x60 */
-    s32 options;
+    u32 flags;              /* +0x60 */
+    u32 options;
     f32 push;               /* +0x68 */
     s32 timer;
     f32 radius;             /* +0x70 */
@@ -56,10 +56,10 @@ typedef struct Actor {
     s32 unkB0;
     f32 scale[3];           /* +0xB4 */
     s32 unkC0;
-    s32 unkC4;
+    f32 unkC4;
     f32 charge;             /* +0xC8: the wait for its turn */
     f32 rate;
-    s32 unkD0;
+    f32 unkD0;
     f32 unkD4;
     s32 halted;             /* +0xD8 */
     s32 queued;             /* +0xDC: the state it goes to next */

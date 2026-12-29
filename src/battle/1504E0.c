@@ -1,4 +1,5 @@
 #include "common.h"
+#include "btl_actor.h"
 #include "btl_motion.h"
 
 typedef struct  {
@@ -17,39 +18,6 @@ typedef struct  {
     void *startArg;
     void *waitArg;
 } ActorData;
-typedef struct  {
-    s32 index;
-    u8 unk4[8];
-    f32 alpha;
-    u8 unk10[0x18];
-    Motion *motion;
-    Motion *shape;
-    void *events;
-    void *nextEvents;
-    f32 frame;
-    f32 speed;
-    f32 last;
-    f32 end;
-    s32 state;
-    s32 timer;
-    s32 step;
-    s32 sub;
-    u8 unk58[8];
-    s32 flags;
-    u8 unk64[0x1C];
-    Vec position;
-    Vec goal;
-    u8 unk98[0x30];
-    f32 charge;
-    f32 rate;
-    u8 unkD0[0x50];
-    ActorData *data;
-    u8 unk124[0x38];
-    s32 speedStat;
-    u8 unk160[0xEC];
-    f32 scale;
-    u8 unk250[4];
-} Actor;
 typedef struct  {
     u8 unk0[0x20];
     f32 x;
@@ -80,19 +48,19 @@ extern void IpGaugeSetShown(s32);
 extern void BtlFadeStart(s32, s32, s32, s32);
 
 void ActionPartyEscape(Actor *actor) {
-    ActorData *data = actor->data;
+    ActorData *data = ((ActorData *)actor->data);
     u8 status[4];
     s32 i;
-    switch (actor->step) {
+    switch (actor->state) {
         case 0:
             if (btlEnemiesLeft <= 0) {
             actor->goal = actor->position;
             BtlUnitSetState(actor, 0x83);
         } else {
-            if (actor->sub == 0) {
+            if (actor->step == 0) {
                 actor->rate = 0.0055555557f;
                 SET_MOTION(actor, data->start, data->startArg, 0.0f);
-                actor->sub++;
+                actor->step++;
             } else
                 if ((actor->frame == actor->last) && (actor->motion == data->start)) {
                 SET_MOTION(actor, data->wait, data->waitArg, 0.0f);
@@ -106,47 +74,47 @@ void ActionPartyEscape(Actor *actor) {
                 SoundSetVolume(0x7E, 0xE0, 0xE6);
                 MessageShow(btlEscapeMessages[data->record], 0x28, 0xB4);
                 btlPhase = 0x82;
-                actor->step++;
-                actor->sub = 0;
+                actor->state++;
+                actor->step = 0;
             }
         }
             break;
         case 1:
-            switch (actor->sub) {
+            switch (actor->step) {
             case 0:
                 VoicePlayStream(btlEscapeVoices[data->record - 1]);
-                actor->timer = 0;
-                actor->sub++;
+                actor->time = 0;
+                actor->step++;
             case 1:
                 BtlUnitTurnToTarget(actor);
                 ((s32 (*)(s32, s32 *)) (*((s32 *) 0x10222C)))(0x7D, status);
                 if (((u32) (status[0] - 1)) < 2) {
-                actor->sub = 0;
-                actor->step++;
+                actor->step = 0;
+                actor->state++;
             }
                 break;
         }
             break;
         case 2:
-            switch (actor->sub) {
+            switch (actor->step) {
             case 0:
                 VoicePlayStored();
                 SET_MOTION(actor, data->charge, data->chargeArg, 0.0f);
-                actor->timer = 0;
+                actor->time = 0;
                 actor->goal.x = btlCameraShot.x;
-                actor->sub++;
+                actor->step++;
                 actor->goal.y = 0;
                 actor->goal.z = btlCameraShot.z;
             case 1:
-                BtlUnitMoveToward(actor, &actor->goal.x, 2, (actor->speedStat * 9.6f) * ((btlActingUnit == 0xC) ? (actor->scale) : (0.01f)), 10.0f);
-                if (actor->timer == 0x1E) {
+                BtlUnitMoveToward(actor, &actor->goal.x, 2, (actor->moveSpeed * 9.6f) * ((btlActingUnit == 0xC) ? (actor->paceScale) : (0.01f)), 10.0f);
+                if (actor->time == 0x1E) {
                 Actor *other = btlUnits;
                 for (i = 3; i >= 0; i--) {
-                    if ((other->state >= 0x40) && (other != actor)) {
+                    if ((other->life >= 0x40) && (other != actor)) {
                         BtlUnitSetState(other, 0x89);
                         other->speed = 0.5f;
                         other->flags |= 8;
-                        other->alpha = 1.0f;
+                        other->fade = 1.0f;
                         other->nextEvents = 0;
                         other->events = 0;
                         FxTraceStopAll(other->index);
@@ -155,13 +123,13 @@ void ActionPartyEscape(Actor *actor) {
                 }
                 IpGaugeSetShown(0);
             } else
-                if (actor->timer == 0x3C) {
+                if (actor->time == 0x3C) {
                 BtlFadeStart(1, 0, 0xFF000000, 0x78);
             } else
-                if (actor->timer == 0xD2) {
+                if (actor->time == 0xD2) {
                 MessageClose();
             } else
-                if (actor->timer == 0xDC) {
+                if (actor->time == 0xDC) {
                 btlAbortStatus = 1;
             }
                 break;
