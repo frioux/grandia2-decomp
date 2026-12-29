@@ -1,5 +1,5 @@
 /* PARKED at score 610: structure and size match; FPU register allocation, the
- * prologue save order and the load order of D_00239DBC differ. */
+ * prologue save order and the load order of gCamFieldEye differ. */
 #include "common.h"
 #include "slots.h"
 
@@ -13,7 +13,7 @@ typedef struct  {
     Vector axis;
     f32 radius;
 } Cylinder;
-extern Vector D_00239DBC;
+extern Vector gCamFieldEye;
 
 f32 InvSqrt(f32 x);
 
@@ -39,7 +39,7 @@ void SndEmitterCylinderPosition(Cylinder *c, Vector *pos) {
     x = *(p++);
     y = p[0];
     z = p[1];
-    q = (f32 *) (&D_00239DBC);
+    q = (f32 *) (&gCamFieldEye);
     tx = *(q++);
     do {
         do {

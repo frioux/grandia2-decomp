@@ -10,7 +10,7 @@ extern u8 btlUnitSpAttackBonusPtr[];
 extern u8 btlChar3GaugePtr[];
 extern u8 btlPhasePtr[];
 
-void func_01030228(s32 a0) {
+void BtlMod103After(s32 a0) {
     s32 v4;
     s32 v8;
     f32 vC;

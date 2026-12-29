@@ -2,16 +2,16 @@
 #include "field_evtarea.h"
 #include "slots.h"
 
-extern f32 D_00238AA8[6][4];
+extern f32 gEvtAreaBoxNormals[6][4];
 extern void MtxTranslateVec(f32 *v);
 extern void MtxRotateVec(s32 *rot);
 extern void MtxTransformFull(f32 *v, f32 *out);
-extern f32 D_00246D74;
-extern f32 D_00246D78;
-extern f32 D_00246D7C;
-extern f32 D_00246D80;
+extern f32 gAreaBoxSideNormalX;
+extern f32 gAreaBoxSideNormalY;
+extern f32 gAreaBoxSideNormalZ;
+extern f32 gAreaBoxSideExtent;
 
-/* whether `at` is within `reach` of one side of the box at most; the normal and half extent of that side go to D_00246D74 on */
+/* whether `at` is within `reach` of one side of the box at most; the normal and half extent of that side go to gAreaBoxSideNormalX on */
 s32 AreaTriggerBoxFacing(f32 *at, EvtArea *area, f32 reach) {
     f32 v[4];
     f32 w[4];
@@ -76,7 +76,7 @@ s32 AreaTriggerBoxFacing(f32 *at, EvtArea *area, f32 reach) {
         ex *= sx;
         ey *= sy;
         ez *= sz;
-        p = D_00238AA8[i];
+        p = gEvtAreaBoxNormals[i];
         nx = *p++;
         ny = *p++;
         nz = *p++;
@@ -141,10 +141,10 @@ s32 AreaTriggerBoxFacing(f32 *at, EvtArea *area, f32 reach) {
             break;
         }
         edge = size + (i >> 1);
-        D_00246D80 = *edge;
-        D_00246D74 = -nx;
-        D_00246D78 = ny;
-        D_00246D7C = -nz;
+        gAreaBoxSideExtent = *edge;
+        gAreaBoxSideNormalX = -nx;
+        gAreaBoxSideNormalY = ny;
+        gAreaBoxSideNormalZ = -nz;
     }
     njPopMatrixEx();
     return r;

@@ -2,7 +2,7 @@
 #include "field_msg.h"
 
 extern u8 *gMsgBuiltBuffer; /* buffer for a script built in memory */
-extern s16 D_0023982C;
+extern s16 gMsgBuiltinPending;
 extern u8 *gSaveData; /* the saved game's state */
 
 typedef struct {
@@ -15,7 +15,7 @@ extern Code3 gMsgBuiltinMiddleCode;
 void MsgBufferAlloc(void);
 void MsgReset(void);
 
-/* Runs a built-in message (id 0x1FFF) with D_0023982C (likely a sound) in it,
+/* Runs a built-in message (id 0x1FFF) with gMsgBuiltinPending (likely a sound) in it,
  * once no message sound is playing. */
 void MsgRunBuiltin(void) {
     Code3 start = gMsgBuiltinStartCode;
@@ -29,23 +29,23 @@ void MsgRunBuiltin(void) {
     last = 2;
     handle = gChannels[0].handle;
     if (handle != -1) {
-        D_0023982C = -1;
+        gMsgBuiltinPending = -1;
         return;
     }
-    if (D_0023982C != handle) {
+    if (gMsgBuiltinPending != handle) {
         MsgBufferAlloc();
         sysMemset(gMsgBuiltBuffer, 0, 0x400);
         sysMemcpy(gMsgBuiltBuffer, &start, 3);
-        sysMemcpy(gMsgBuiltBuffer + 3, &D_0023982C, 2);
+        sysMemcpy(gMsgBuiltBuffer + 3, &gMsgBuiltinPending, 2);
         sysMemcpy(gMsgBuiltBuffer + 5, &end, 1);
         sysMemcpy(gMsgBuiltBuffer + 6, &middle, 3);
-        sysMemcpy(gMsgBuiltBuffer + 9, &D_0023982C, 2);
+        sysMemcpy(gMsgBuiltBuffer + 9, &gMsgBuiltinPending, 2);
         sysMemcpy(gMsgBuiltBuffer + 0xB, &end, 1);
         sysMemcpy(gMsgBuiltBuffer + 0xC, &last, 1);
         MsgReset();
         gMsg.id = 0x1FFF;
         gMsg.script = gMsgBuiltBuffer;
         gSaveData[0x22] |= 0x80; /* bit 7 of the page flags */
-        D_0023982C = handle;
+        gMsgBuiltinPending = handle;
     }
 }

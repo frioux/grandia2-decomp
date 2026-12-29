@@ -7,12 +7,12 @@ typedef struct { s32 w[3]; } Block12;
 
 extern s32 func_01088918(s32);
 extern s32 func_01088D38(s32);
-extern s32 func_010897E0();
+extern s32 BtlMod108Move100Draw();
 extern s32 func_01089B00(s32);
 extern s32 func_01089D80(s32);
 extern s32 func_0108A1A0(s32);
-extern s32 func_0108A2F0();
-extern s32 func_0108A670();
+extern s32 BtlMod108CameraShot9();
+extern s32 BtlMod108CameraShot10();
 
 void BtlMod108Move100Proc(s32 a0) {
     s32 v4;
@@ -53,7 +53,7 @@ void BtlMod108Move100Proc(s32 a0) {
             if (!(M(s32, v4, 0xf10) || (M(s32, a0, 0x28) != M(s32, v8, 0x44)))) {
                 M(s32, a0, 0x50)++;
                 M(s32, a0, 0x54) = 0;
-                CameraStart(0, 0, a0, func_0108A2F0);
+                CameraStart(0, 0, a0, BtlMod108CameraShot9);
             }
             break;
         }
@@ -81,7 +81,7 @@ void BtlMod108Move100Proc(s32 a0) {
             }
             break;
         case 2:
-            M(s32, a0, 0x104) = func_010897E0;
+            M(s32, a0, 0x104) = BtlMod108Move100Draw;
             CameraStart(8, 0, a0, 0);
             M(s32, a0, 0x4c) = 0;
             M(s32, a0, 0x54)++;
@@ -90,7 +90,7 @@ void BtlMod108Move100Proc(s32 a0) {
                 SePlayHeld(0x987, 0);
                 SePlayHeld(0x988, 0);
                 func_01089B00(a0);
-                CameraStart(0, 0, a0, func_0108A670);
+                CameraStart(0, 0, a0, BtlMod108CameraShot10);
                 BtlUnitsSetSpeed(a0, 2, 1.0f);
                 M(s32, a0, 0x24) = (v8 + 32);
                 M(s32, a0, 0x20) = M(s32, v8, 0x8);

@@ -1,10 +1,10 @@
 #include "common.h"
 #include "slots.h"
 
-extern s32 gBattleDataBuffer;
+extern s32 gBattleBuffer;
 
 void FieldBattleParamsFree(void) {
-    if (gBattleDataBuffer != 0) {
-        (*(s32 (**)(s32))memFreeSlot)(gBattleDataBuffer);
+    if (gBattleBuffer != 0) {
+        (*(s32 (**)(s32))memFreeSlot)(gBattleBuffer);
     }
 }

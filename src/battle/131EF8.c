@@ -1,10 +1,10 @@
 #include "common.h"
 #include "slots.h"
 
-extern s32 D_0016F54C;
-extern s32 D_0016F554;
+extern s32 btlDropCoinTextures;
+extern s32 btlDropCoinTexturesKind1;
 
 void BtlDropModelsRelease(void) {
-    njReleaseTexture(D_0016F54C);
-    njReleaseTexture(D_0016F554);
+    njReleaseTexture(btlDropCoinTextures);
+    njReleaseTexture(btlDropCoinTexturesKind1);
 }

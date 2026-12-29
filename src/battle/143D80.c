@@ -66,13 +66,13 @@ extern Save btlOptions;
 extern Screen btlIpGauge;
 extern Unit btlUnits[];
 extern s32 btlPhase;
-extern s32 D_0016572C;
+extern s32 btlCameraShotView;
 extern u8 btlFxTexList[];
 extern void *btlMenuTexList;
 extern void *btlMenuTextures;
-extern Sprite D_0016A618[];
-extern Sprite D_0016A858[];
-extern Sprite D_0016A758[];
+extern Sprite menuTacticsSprites[];
+extern Sprite menuAutoCamSprites[];
+extern Sprite menuTacticsFaceSprites[];
 extern void BtlSpriteDraw(Scale *, Sprite *, f32, f32, f32);
 extern void WindowDraw(Box *);
 extern void BtlMenuDrawCursorFrame(f32, f32, f32, f32, f32, f32);
@@ -94,10 +94,10 @@ void MenuTacticsDraw(void) {
             scale.sx = 1.0f;
             scale.unk8 = 0;
             scale.unkC = 0;
-            BtlSpriteDraw(&scale, &D_0016A858[D_0016572C], 208.0f, btlIpGauge.y + 416.0f, 5.0f / 13.0f);
+            BtlSpriteDraw(&scale, &menuAutoCamSprites[btlCameraShotView], 208.0f, btlIpGauge.y + 416.0f, 5.0f / 13.0f);
             njSetTexture(btlMenuTextures);
             njSetQuadTexture(2, 0xFFFFFFFF);
-            BtlSpriteDraw(&scale, &D_0016A618[btlOptions.flags & 0xF], 64.0f, btlIpGauge.y + 416.0f, 5.0f / 13.0f);
+            BtlSpriteDraw(&scale, &menuTacticsSprites[btlOptions.flags & 0xF], 64.0f, btlIpGauge.y + 416.0f, 5.0f / 13.0f);
             njQuadTextureEnd();
         } else {
             Unit *unit = btlUnits;
@@ -116,7 +116,7 @@ void MenuTacticsDraw(void) {
                 other.sx = 1.0f;
                 other.unk8 = 0;
                 other.unkC = 0;
-                BtlSpriteDraw(&other, &D_0016A858[D_0016572C], 208.0f, btlIpGauge.y + 416.0f, 5.0f / 13.0f);
+                BtlSpriteDraw(&other, &menuAutoCamSprites[btlCameraShotView], 208.0f, btlIpGauge.y + 416.0f, 5.0f / 13.0f);
                 njQuadTextureEnd();
             }
         }
@@ -137,15 +137,15 @@ void MenuTacticsDraw(void) {
             scale.sx = 1.0f;
             scale.unk8 = 0;
             scale.unkC = 0;
-            BtlSpriteDraw(&scale, &D_0016A618[10], box->x + 16.0f + 40.0f, box->y + 8.0f + 0.0f, 25.0f / 49.0f);
+            BtlSpriteDraw(&scale, &menuTacticsSprites[10], box->x + 16.0f + 40.0f, box->y + 8.0f + 0.0f, 25.0f / 49.0f);
             if (menu->unk8 < 0x20 && menu->cursor != 1) {
                 color &= 0xFFFFFF;
                 color |= (s32)(box->alpha * 128.0f) << 24;
                 Alpha(color);
             }
-            BtlSpriteDraw(&scale, &D_0016A618[9], box->x + 16.0f + 0.0f, box->y + 8.0f + 42.0f, 25.0f / 49.0f);
+            BtlSpriteDraw(&scale, &menuTacticsSprites[9], box->x + 16.0f + 0.0f, box->y + 8.0f + 42.0f, 25.0f / 49.0f);
             BtlSpriteDraw(
-                &scale, &D_0016A618[menu->title], box->x + 16.0f + 80.0f, box->y + 8.0f + 42.0f, 25.0f / 49.0f);
+                &scale, &menuTacticsSprites[menu->title], box->x + 16.0f + 80.0f, box->y + 8.0f + 42.0f, 25.0f / 49.0f);
             for (i = 0; i < 4; i++) {
                 if (menu->fades[i] > 0.0f) {
                     if (menu->unk8 < 0x20 && menu->cursor != i + 2) {
@@ -157,11 +157,11 @@ void MenuTacticsDraw(void) {
                     }
                     njSetTexture(btlMenuTextures);
                     njSetQuadTexture(2, color);
-                    BtlSpriteDraw(&scale, &D_0016A618[menu->rows[i]], box->x + 16.0f + 80.0f,
+                    BtlSpriteDraw(&scale, &menuTacticsSprites[menu->rows[i]], box->x + 16.0f + 80.0f,
                         box->y + 8.0f + 84.0f + i * 36.0f, 25.0f / 49.0f);
                     njSetTexture(btlMenuTexList);
                     njSetQuadTexture(i, color);
-                    BtlSpriteDraw(&scale, &D_0016A758[btlUnits[i].data->kind], box->x + 16.0f + 0.0f,
+                    BtlSpriteDraw(&scale, &menuTacticsFaceSprites[btlUnits[i].data->kind], box->x + 16.0f + 0.0f,
                         box->y + 8.0f + 84.0f + i * 36.0f, 0.505050505f);
                 }
             }
@@ -194,14 +194,14 @@ void MenuTacticsDraw(void) {
             big.sx = 1.0f;
             big.unk8 = 0;
             big.unkC = 0;
-            BtlSpriteDraw(&big, &D_0016A618[0], box->x + 4.0f, box->y + 4.0f, 0.561797752f);
-            BtlSpriteDraw(&big, &D_0016A618[1], box->x + 4.0f, box->y + 4.0f + 36.0f, 0.561797752f);
-            BtlSpriteDraw(&big, &D_0016A618[2], box->x + 4.0f, box->y + 4.0f + 72.0f, 0.561797752f);
-            BtlSpriteDraw(&big, &D_0016A618[3], box->x + 4.0f, box->y + 4.0f + 108.0f, 0.561797752f);
-            BtlSpriteDraw(&big, &D_0016A618[4], box->x + 4.0f + 136.0f, box->y + 4.0f, 0.561797752f);
-            BtlSpriteDraw(&big, &D_0016A618[5], box->x + 4.0f + 136.0f, box->y + 4.0f + 36.0f, 0.561797752f);
-            BtlSpriteDraw(&big, &D_0016A618[6], box->x + 4.0f + 136.0f, box->y + 4.0f + 72.0f, 0.561797752f);
-            BtlSpriteDraw(&big, &D_0016A618[7], box->x + 4.0f + 136.0f, box->y + 4.0f + 108.0f, 0.561797752f);
+            BtlSpriteDraw(&big, &menuTacticsSprites[0], box->x + 4.0f, box->y + 4.0f, 0.561797752f);
+            BtlSpriteDraw(&big, &menuTacticsSprites[1], box->x + 4.0f, box->y + 4.0f + 36.0f, 0.561797752f);
+            BtlSpriteDraw(&big, &menuTacticsSprites[2], box->x + 4.0f, box->y + 4.0f + 72.0f, 0.561797752f);
+            BtlSpriteDraw(&big, &menuTacticsSprites[3], box->x + 4.0f, box->y + 4.0f + 108.0f, 0.561797752f);
+            BtlSpriteDraw(&big, &menuTacticsSprites[4], box->x + 4.0f + 136.0f, box->y + 4.0f, 0.561797752f);
+            BtlSpriteDraw(&big, &menuTacticsSprites[5], box->x + 4.0f + 136.0f, box->y + 4.0f + 36.0f, 0.561797752f);
+            BtlSpriteDraw(&big, &menuTacticsSprites[6], box->x + 4.0f + 136.0f, box->y + 4.0f + 72.0f, 0.561797752f);
+            BtlSpriteDraw(&big, &menuTacticsSprites[7], box->x + 4.0f + 136.0f, box->y + 4.0f + 108.0f, 0.561797752f);
             njQuadTextureEnd();
             if (menu->pick < 4) {
                 BtlMenuDrawCursorFrame(list->x + 4.0f + 64.0f, list->y + 4.0f + menu->pick * 36.0f + 16.0f, 64.0f, 16.0f,

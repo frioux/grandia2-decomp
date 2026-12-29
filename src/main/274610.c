@@ -47,7 +47,7 @@ extern u32 njTexMemCount;
 extern s32 thTexViewIndex;
 extern s32 thTexViewEnabled;
 extern s32 thTexViewBank;
-extern s32 D_00DBCE5C;
+extern s32 thTexViewLastIndex;
 extern char D_003FE740[];
 extern char D_003FE788[];
 extern char D_003FE798[];
@@ -71,13 +71,13 @@ void thTexDebugView(void) {
         return;
     }
     if ((pad->pressed & 0x4000) && thTexViewIndex > 0) {
-        D_00DBCE5C = thTexViewIndex;
+        thTexViewLastIndex = thTexViewIndex;
         thTexViewIndex--;
         while (njTexMemList[thTexViewIndex].id == -1 && thTexViewIndex >= 0) {
             thTexViewIndex--;
         }
         if (thTexViewIndex < 0) {
-            thTexViewIndex = D_00DBCE5C;
+            thTexViewIndex = thTexViewLastIndex;
         }
         scePrintf(D_003FE740, thTexViewIndex, njTexMemList[thTexViewIndex].unk34, njTexMemList[thTexViewIndex].width, njTexMemList[thTexViewIndex].height, njTexMemList[thTexViewIndex].unk2C, njTexMemList[thTexViewIndex].unk18, njTexMemList[thTexViewIndex].unk1C, njTexMemList[thTexViewIndex].id, njTexMemList[thTexViewIndex].unk40);
         if (njTexMemList[thTexViewIndex].page < 64) {
@@ -86,13 +86,13 @@ void thTexDebugView(void) {
         }
     }
     if ((pad->pressed & 0x8000) && thTexViewIndex < njTexMemCount) {
-        D_00DBCE5C = thTexViewIndex;
+        thTexViewLastIndex = thTexViewIndex;
         thTexViewIndex++;
         while (njTexMemList[thTexViewIndex].id == -1 && thTexViewIndex < njTexMemCount) {
             thTexViewIndex++;
         }
         if (thTexViewIndex >= njTexMemCount) {
-            thTexViewIndex = D_00DBCE5C;
+            thTexViewIndex = thTexViewLastIndex;
         }
         scePrintf(D_003FE798, thTexViewIndex, njTexMemList[thTexViewIndex].unk34, njTexMemList[thTexViewIndex].width, njTexMemList[thTexViewIndex].height, njTexMemList[thTexViewIndex].unk2C, njTexMemList[thTexViewIndex].unk18, njTexMemList[thTexViewIndex].unk1C, njTexMemList[thTexViewIndex].id, njTexMemList[thTexViewIndex].unk40);
         if (njTexMemList[thTexViewIndex].page < 64) {

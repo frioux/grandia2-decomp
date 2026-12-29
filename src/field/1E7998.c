@@ -6,7 +6,7 @@ void LightGetIntensityOccOp(FieldLight *light, f32 *x, f32 *y) {
     *y = light->intensity[1];
 }
 
-void func_001E79B0(FieldLight *light, f32 x, f32 y) {
+void LightSetSpotAnglesOccOp(FieldLight *light, f32 x, f32 y) {
     light->spotAngle[0] = x;
     light->spotAngle[1] = y;
 }

@@ -42,7 +42,7 @@ extern SkillInfo *gSkillTable;
 extern NJS_TEXANIM gMenuItemNameAnim[];
 extern NJS_TEXLIST gMenuTexList;
 extern NJS_TEXLIST gMenuTextTexList;
-extern NJS_TEXANIM D_00241FA8[];
+extern NJS_TEXANIM gMenuSkillIconAnim[];
 extern NJS_TEXANIM gMenuSmallLabelAnim[];
 extern NJS_TEXANIM gMenuDigitAnim[];
 extern u16 gMenuPage;
@@ -82,7 +82,7 @@ void MenuDrawMemberSkillRow(RowPos *pos, s32 member, s32 slot) {
     gMenuItemNameAnim[1].texid = pos->frame;
     DrawSprite2D(&sprite, 1, -16.0f, 0x22);
     sprite.tlist = &gMenuTexList;
-    sprite.tanim = D_00241FA8;
+    sprite.tanim = gMenuSkillIconAnim;
     sprite.p.x = pos->x;
     sprite.p.y = pos->y;
     DrawSprite2D(&sprite, info->icon, -16.0f, 0x22);

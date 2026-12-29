@@ -17,7 +17,7 @@ typedef struct  {
 } S224FC0Flare;
 extern s16 gFldLensFlareMask;
 extern s16 gFldLensFlareLevel;
-extern f32 D_0023B200;
+extern f32 gFldLensFlareScale;
 extern f32 gFldLensFlareDefaultDistance;
 extern f32 gFldLensFlareDistance;
 extern f32 gFldLensFlareAngle;
@@ -35,7 +35,7 @@ void FldLensFlareDraw(void) {
     if (gFldLensFlareMask != 0) {
         sine = ((f32 (*)(s32)) (*((s32 *) 0x100598)))(((-gFldLensFlareAngle) * 65536.0) / 360.0);
         cosine = ((f32 (*)(s32)) (*((s32 *) 0x100A44)))(((-gFldLensFlareAngle) * 65536.0) / 360.0);
-        scale = (gFldLensFlareDistance / gFldLensFlareDefaultDistance) * D_0023B200;
+        scale = (gFldLensFlareDistance / gFldLensFlareDefaultDistance) * gFldLensFlareScale;
         quad[0].z = 4.0f;
         quad[0].s = 0.0f;
         quad[0].t = 0.0f;

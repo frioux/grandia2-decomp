@@ -58,7 +58,7 @@ void CardScreenClose(void) {
     }
 }
 
-/* what func_00259440 returns: any of the three errors gives up */
+/* what njGetTextureLoadStatus returns: any of the three errors gives up */
 typedef struct {
     s32 unk0;
     s32 unk4;
@@ -78,8 +78,8 @@ s32 TitleLoadTexture(struct NJS_TEXLIST *list) {
     DriveStatus *status;
     s32 result;
 
-    (*(s32 (**)(u8 *, s32))func_002590A8Slot)(gTitleTexMemList, 0x80);
-    status = (*(DriveStatus *(**)(void))func_00259440Slot)();
+    (*(s32 (**)(u8 *, s32))njGarbageTextureSlot)(gTitleTexMemList, 0x80);
+    status = (*(DriveStatus *(**)(void))njGetTextureLoadStatusSlot)();
     do {
         result = (*(s32 (**)(struct NJS_TEXLIST *))njLoadTextureSlot)(list);
         if (status->unk8 != 0) {

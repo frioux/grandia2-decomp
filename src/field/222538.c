@@ -25,7 +25,7 @@ typedef union {
     u8 bytes[4];
 } FadeAlphaBytes;
 
-extern FadeAlpha D_0023B174;
+extern FadeAlpha gScreenFadeAlpha;
 
 void ScreenFadeDraw(FadeState *fade) {
     FadeVertex *v;
@@ -36,14 +36,14 @@ void ScreenFadeDraw(FadeState *fade) {
         return;
     }
     v = gFieldWorkBuffer;
-    if ((D_0023B174.level = fade->level * 255.0f) == 0) {
+    if ((gScreenFadeAlpha.level = fade->level * 255.0f) == 0) {
         return;
     }
-    if (D_0023B174.level >= 0x100) {
-        D_0023B174.level = 0xFF;
+    if (gScreenFadeAlpha.level >= 0x100) {
+        gScreenFadeAlpha.level = 0xFF;
     }
     z = 1.0f / fade->z;
-    color = fade->rgb | (D_0023B174.level << 24);
+    color = fade->rgb | (gScreenFadeAlpha.level << 24);
     v[0].x = 0.0f;
     v[0].y = 0.0f;
     v[0].z = z;
@@ -60,7 +60,7 @@ void ScreenFadeDraw(FadeState *fade) {
     v[3].y = 480.0f;
     v[3].z = z;
     v[3].color = color;
-    if (((FadeAlphaBytes *) &D_0023B174)->level == 0xFF) {
+    if (((FadeAlphaBytes *) &gScreenFadeAlpha)->level == 0xFF) {
         (*(void (**)(FadeVertex *, s32, s32)) njDrawPolygonSlot)(v, 4, 0);
     } else {
         njColorBlendingMode(0, 8);

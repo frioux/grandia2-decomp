@@ -7,7 +7,7 @@ extern u8 btlUnitsPtr[];
 extern u8 btlUnitMaskPtr[];
 extern s32 FxMod105Spawn(s32);
 extern s32 BtlMod105CameraShot3();
-extern s32 func_010549A8();
+extern s32 BtlMod105Move80Reaction();
 
 void func_01053B50(s32 a0) {
     s32 v4;
@@ -55,11 +55,11 @@ void func_01053B50(s32 a0) {
                 if (((*(s32 *)(*(s32 *)btlUnitMaskPtr)) & vC)) {
                     BtlHitResolve(a0, v10, ((M(s32, a0, 0xa8)) + 0x8000));
                     if (!((M(s32, v10, 0x60)) & 4)) {
-                        BtlUnitSetReactionHandler(v10, func_010549A8);
+                        BtlUnitSetReactionHandler(v10, BtlMod105Move80Reaction);
                         if (M(s32, v10, 0x4)) {
                             v14 = (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)btlUnitsPtr))[M(s32, v10, 0x4)]);
                             UnitHitReaction(v14, ((M(s32, v14, 0xa8)) + 0x8000), 0.0f, 0);
-                            BtlUnitSetReactionHandler(v14, func_010549A8);
+                            BtlUnitSetReactionHandler(v14, BtlMod105Move80Reaction);
                         }
                     }
                 }

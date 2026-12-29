@@ -4,7 +4,7 @@
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
 extern u8 btlUnitsPtr[];
-extern s32 func_013511D0();
+extern s32 BtlMod135MoveDraw();
 extern s32 func_01351820(s32);
 extern s32 BtlMod135CameraShot2();
 
@@ -25,7 +25,7 @@ void func_013515E8(s32 a0) {
                 CameraStart(0, 32, a0, BtlMod135CameraShot2);
                 BtlCamShakeStart(20, 1e+01f, 5.0f, 5.0f, 2.0f, 0);
                 func_01351820(a0);
-                M(s32, a0, 0x104) = func_013511D0;
+                M(s32, a0, 0x104) = BtlMod135MoveDraw;
             }
             M(s32, v4, 0xc) = (((M(s32, v4, 0xc)) + 0x1000) & 0xffff);
         } else {

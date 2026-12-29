@@ -57,7 +57,7 @@ typedef struct {
     s16 speed;
     u8 unk3E[0x12];
 } Kind;
-extern Sheet *D_00161B04;
+extern Sheet *btlChrRecords;
 extern Kind *btlChrParams;
 extern Level *gLevelTables;
 extern s32 btlStartMode;
@@ -127,6 +127,6 @@ void PartySheetInit(Actor *actor, Member *member) {
         sheet->unk68 = 0;
         sheet->unk67 = 0;
     } else {
-        member->sheet = &D_00161B04[member->id - 1];
+        member->sheet = &btlChrRecords[member->id - 1];
     }
 }

@@ -13,21 +13,21 @@ typedef struct {
 
 extern s16 gLaneGameLane;
 extern u16 gLaneGameScore;
-extern S2498B8 D_2498B8[];
-extern S249908 *D_249908[];
+extern S2498B8 gLaneGameTargets[];
+extern S249908 *gLaneGameItemModels[];
 extern s32 SndAlloc(s32);
 extern void SndPlay(s32, s32);
 
 s32 LaneGameTryCatch(void) {
     s32 i = gLaneGameLane;
-    S2498B8 *e = &D_2498B8[i];
+    S2498B8 *e = &gLaneGameTargets[i];
     s32 flags = e->flags;
     s32 result = 0;
 
     if ((flags & 1) && __builtin_fabsf(e->angle - 0.0f) < 70.0f) {
         e->flags = flags & -2;
         result = 1;
-        D_249908[i]->unk4 |= 8;
+        gLaneGameItemModels[i]->unk4 |= 8;
         gLaneGameScore++;
         SndPlay(SndAlloc(9), 9);
     }

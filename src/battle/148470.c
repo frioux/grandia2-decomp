@@ -57,7 +57,7 @@ extern Totals btlOptions;
 extern s32 btlPadPressed;
 extern s32 btlFrameCount;
 extern s32 btlAbortStatus;
-extern s32 D_001661A8;
+extern s32 btlVictoryPropTexList;
 extern Actor btlUnits[];
 extern char D_0016ABA0[];
 extern char D_0016ABC8[];
@@ -170,7 +170,7 @@ void BtlResultUpdate(void) {
             break;
         case 4:
             if (--win->timer <= 0) {
-                if (D_001661A8 != 0) {
+                if (btlVictoryPropTexList != 0) {
                     btlUnits[win->unkC].unk104 = 0;
                 }
                 for (i = 0; i < 8; i++) {

@@ -10,10 +10,10 @@ extern u8 gSpecialBattlePtr[];
 extern s32 func_01250AE0(s32);
 extern s32 func_01250BA8(s32);
 extern s32 func_01251DE0(s32, s32);
-extern s32 func_012520C8();
+extern s32 BtlMod125Move1Draw();
 extern s32 BtlMod125CameraShot();
 
-void func_01250EB8(s32 a0) {
+void BtlMod125Move1Proc(s32 a0) {
     s32 v4;
     s32 v8;
     s32 vC;
@@ -77,7 +77,7 @@ void func_01250EB8(s32 a0) {
             M(f32, a0, 0x44) = (((f32)((u32)(M(s32, M(s32, a0, 0x28), 0x4)))) - 1.0f);
             M(s32, a0, 0x54)++;
         case 1:
-            if (KeyListFind(a0, 3, 0)) {
+            if (BtlMotionEventFind(a0, 3, 0)) {
                 vC = UnitPartPosition(M(s32, v8, 0x14), 1);
                 M(Block12, v8, 24) = M(Block12, a0, 128);
                 M(s32, v8, 0x30) = 0;
@@ -95,8 +95,8 @@ void func_01250EB8(s32 a0) {
             M(f32, a0, 0x80) = (M(f32, v8, 0x18) + (M(f32, v8, 0x24) * M(f32, v8, 0x30)));
             M(f32, a0, 0x84) = (M(f32, v8, 0x1c) + (M(f32, v8, 0x28) * M(f32, v8, 0x30)));
             M(f32, a0, 0x88) = (M(f32, v8, 0x20) + (M(f32, v8, 0x2c) * M(f32, v8, 0x30)));
-            if (KeyListFind(a0, 3, 0)) {
-                M(s32, a0, 0x104) = func_012520C8;
+            if (BtlMotionEventFind(a0, 3, 0)) {
+                M(s32, a0, 0x104) = BtlMod125Move1Draw;
                 M(s32, v8, 0x40) = 1;
                 M(s32, v8, 0x48) = 0;
                 M(s32, a0, 0x4c) = 0;
@@ -105,7 +105,7 @@ void func_01250EB8(s32 a0) {
             break;
         case 3:
             func_01251DE0(a0, v8);
-            if (KeyListFind(a0, 3, 0)) {
+            if (BtlMotionEventFind(a0, 3, 0)) {
                 vC = (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)btlUnitsPtr))[M(s32, v8, 0x14)]);
                 v10 = (s32)((u8 *)&((struct { u8 pad[220]; struct { u8 b[60]; } e[1]; } *)(M(s32, a0, 0x120)))->e[M(s32, a0, 0x74)]);
                 v14 = (M(s8, v10, 0x33) > 0 ? (((M(s8, v10, 0x32)) + 1) << 8) : 0);
@@ -125,7 +125,7 @@ void func_01250EB8(s32 a0) {
             if ((((f32)syRand()) / 32768.0f) < 0.13333334f) {
                 UnitHitReaction(v14, M(s32, v14, 0xa8), 0.0f, ((((f32)syRand()) / 32768.0f) < 0.25f ? 1 : 0));
             }
-            if (KeyListFind(a0, 3, 0)) {
+            if (BtlMotionEventFind(a0, 3, 0)) {
                 M(s32, v8, 0x38)++;
                 if (M(s32, v8, 0x38) == 2) {
                     BtlMotionSetTime(a0, (M(f32, a0, 0x44) + 0.5f));
@@ -152,7 +152,7 @@ void func_01250EB8(s32 a0) {
             M(f32, a0, 0x80) = (M(f32, v8, 0x18) + (M(f32, v8, 0x24) * M(f32, v8, 0x30)));
             M(f32, a0, 0x84) = (M(f32, v8, 0x1c) + (M(f32, v8, 0x28) * M(f32, v8, 0x30)));
             M(f32, a0, 0x88) = (M(f32, v8, 0x20) + (M(f32, v8, 0x2c) * M(f32, v8, 0x30)));
-            if (KeyListFind(a0, 3, 0)) {
+            if (BtlMotionEventFind(a0, 3, 0)) {
                 BtlCamShakeStart(32, 8.0f, 0.0f, 8.0f, 0.0f, 0);
                 M(s32, a0, 0x54)++;
             }

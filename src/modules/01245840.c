@@ -6,7 +6,7 @@
 extern u8 btlCameraShotPtr[];
 extern u8 D_01247D90[];
 
-void func_01245840(s32 a0) {
+void BtlMod124Draw2(s32 a0) {
     s32 v4;
     s32 pad8;
     s32 padC;

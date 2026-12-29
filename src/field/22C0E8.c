@@ -40,24 +40,24 @@ typedef struct {
 extern s16 gMiniGameState;
 extern s16 gMiniGameLevel;
 extern s16 gMiniGameSoundCount;
-extern s32 D_0023B390;
+extern s32 gMiniGameSound;
 extern QuadDesc gMiniGameQuads[];
-extern s16 D_002497E0;
-extern f32 D_002497E8[2][3];
-extern s32 D_00249800[2];
-extern s16 D_00249808;
+extern s16 gMiniGameResult;
+extern f32 gMiniGameSavedPositions[2][3];
+extern s32 gMiniGameSavedAngles[2];
+extern s16 gMiniGameRound;
 extern s16 gMiniGameWins[2];
 extern f32 gMiniGameArm;
-extern s16 D_0024981C;
-extern s16 D_0024981E;
-extern s16 D_00249820;
-extern s16 D_00249822;
+extern s16 gMiniGameClockMinutes;
+extern s16 gMiniGameClockSeconds;
+extern s16 gMiniGameClockFrames;
+extern s16 gMiniGameStartTiming;
 extern s16 gMiniGameTimer;
 extern s16 gFieldBarSlideFrame;
-extern s16 D_00249828;
-extern s16 D_0024982A;
-extern MiniActor *D_00249868;
-extern MiniObject *D_0024986C;
+extern s16 gMiniGameGoTimer;
+extern s16 gMiniGameScriptedDelay;
+extern MiniActor *gMiniGamePlayerActor;
+extern MiniObject *gMiniGameRivalActor;
 
 extern s32 GphWipeStart(s32, s32, s32);
 extern void ScriptVarWrite(s32, s32, s32);
@@ -76,9 +76,9 @@ extern void MiniGamePlayerUpdate(void);
 extern void MiniGameRivalUpdate(void);
 extern void MiniGamePullUpdate(void);
 extern void MiniGameDrawMarks(void);
-extern void func_0022D658(void);
-extern void func_0022D960(void);
-extern void func_0022DA78(void);
+extern void MiniGameGaugesDraw(void);
+extern void MiniGameRoundReset(void);
+extern void MiniGameSetup(void);
 extern void MiniGameSetScales(void);
 extern void MiniGameSoundUpdate(void);
 
@@ -105,7 +105,7 @@ s32 MiniGameUpdate(void) {
         }
         break;
     case 5:
-        func_0022DA78();
+        MiniGameSetup();
         CamLockSet(0, 1);
         CamLockSet(1, 1);
         camField.lookAt[0] = 0.0f;
@@ -116,7 +116,7 @@ s32 MiniGameUpdate(void) {
         camField.zoom = 1.55f;
         gMiniGameState = 10;
     case 10:
-        func_0022D960();
+        MiniGameRoundReset();
         gMiniGameState = 11;
     case 11:
         GphWipeStart(2, 0, 1);
@@ -137,7 +137,7 @@ s32 MiniGameUpdate(void) {
         gMiniGameTimer = 60;
         gMiniGameState = 14;
     case 14:
-        u = D_00249808 * 0.125;
+        u = gMiniGameRound * 0.125;
         gMiniGameQuads[6].u0 = u + 0.5;
         gMiniGameQuads[6].u1 = u + 0.625;
         MiniGameQuadDraw(&gMiniGameQuads[5]);
@@ -159,12 +159,12 @@ s32 MiniGameUpdate(void) {
             gMiniGameState = 17;
         }
         if (gFieldPad->held & 0x10000 && gFieldBarSlideFrame < 15) {
-            D_00249822 = -gFieldBarSlideFrame;
+            gMiniGameStartTiming = -gFieldBarSlideFrame;
             gMiniGameState = 18;
         }
         break;
     case 17:
-        D_00249822 = 15 - gMiniGameTimer;
+        gMiniGameStartTiming = 15 - gMiniGameTimer;
         MiniGameSetScales();
         if (gMiniGameTimer == 0 || gFieldPad->held & 0x10000) {
             gMiniGameState = 18;
@@ -174,7 +174,7 @@ s32 MiniGameUpdate(void) {
         break;
     case 18:
         MiniGameSetScales();
-        if (D_00249822 == 0) {
+        if (gMiniGameStartTiming == 0) {
             SndPlay(SndAlloc(0xDC0), 0xDC0);
         }
         gMiniGameState = 19;
@@ -182,14 +182,14 @@ s32 MiniGameUpdate(void) {
         MiniGamePlayerUpdate();
         MiniGameRivalUpdate();
         MiniGamePullUpdate();
-        D_00249820++;
-        if (D_00249820 == 30) {
-            D_00249820 = 0;
-            D_0024981E++;
+        gMiniGameClockFrames++;
+        if (gMiniGameClockFrames == 30) {
+            gMiniGameClockFrames = 0;
+            gMiniGameClockSeconds++;
         }
-        if (D_0024981E == 60) {
-            D_0024981E = 0;
-            D_0024981C++;
+        if (gMiniGameClockSeconds == 60) {
+            gMiniGameClockSeconds = 0;
+            gMiniGameClockMinutes++;
         }
         if (gMiniGameArm >= 300.0f) {
             if (gMiniGameLevel == 0) {
@@ -205,7 +205,7 @@ s32 MiniGameUpdate(void) {
         break;
     case 20:
         gMiniGameSoundCount = 5;
-        SndFree(D_0023B390);
+        SndFree(gMiniGameSound);
         gMiniGameTimer = 90;
         gMiniGameState = 21;
     case 21:
@@ -219,7 +219,7 @@ s32 MiniGameUpdate(void) {
         MiniGameQuadDraw(&gMiniGameQuads[7]);
         if (gMiniGameWins[0] < 2 && gMiniGameWins[1] < 2) {
             if (gMiniGameTimer == 0 || gFieldPad->pressed & 2) {
-                D_00249808++;
+                gMiniGameRound++;
                 GphWipeStart(2, 0, 0);
                 gMiniGameTimer = 30;
                 gMiniGameState = 22;
@@ -245,18 +245,18 @@ s32 MiniGameUpdate(void) {
         break;
     case 32:
         mask = ~0x40;
-        D_00249868->flags &= mask;
-        ChrObjSetMotionNumberMiniGame(D_00249868->model, 1);
-        ChrObjSetFlagsMiniGame(D_00249868->model, 0x1000, 1);
-        D_0024986C->flags &= mask;
-        ChrObjSetMotionNumberMiniGame(D_0024986C->model, 1);
-        ChrObjSetFlagsMiniGame(D_0024986C->model, 0x1000, 1);
+        gMiniGamePlayerActor->flags &= mask;
+        ChrObjSetMotionNumberMiniGame(gMiniGamePlayerActor->model, 1);
+        ChrObjSetFlagsMiniGame(gMiniGamePlayerActor->model, 0x1000, 1);
+        gMiniGameRivalActor->flags &= mask;
+        ChrObjSetMotionNumberMiniGame(gMiniGameRivalActor->model, 1);
+        ChrObjSetFlagsMiniGame(gMiniGameRivalActor->model, 0x1000, 1);
         for (i = 0; i < 3; i++) {
-            D_00249868->model->pos[i] = D_002497E8[0][i];
-            D_0024986C->model->pos[i] = D_002497E8[1][i];
+            gMiniGamePlayerActor->model->pos[i] = gMiniGameSavedPositions[0][i];
+            gMiniGameRivalActor->model->pos[i] = gMiniGameSavedPositions[1][i];
         }
-        D_00249868->angle = D_00249800[0];
-        D_0024986C->angle = D_00249800[1];
+        gMiniGamePlayerActor->angle = gMiniGameSavedAngles[0];
+        gMiniGameRivalActor->angle = gMiniGameSavedAngles[1];
         if (gMiniGameLevel != 0) {
             for (i = 1; i < 4; i++) {
                 member = PartyMemberGet(i);
@@ -269,7 +269,7 @@ s32 MiniGameUpdate(void) {
         if (member != NULL) {
             member->flags |= 1;
         }
-        SndFree(D_0023B390);
+        SndFree(gMiniGameSound);
         gMiniGameState = 33;
         break;
     case 33:
@@ -283,15 +283,15 @@ s32 MiniGameUpdate(void) {
         camField.zoom = 1.0f;
         if (gMiniGameWins[0] > gMiniGameWins[1]) {
             ScriptVarWrite(0, 0x12, 2);
-            D_002497E0 = 1;
+            gMiniGameResult = 1;
         } else {
             ScriptVarWrite(0, 0x12, 1);
-            D_002497E0 = 0;
+            gMiniGameResult = 0;
         }
         break;
     case 50:
         if (ScriptVarRead(0, 0x13C) == 2) {
-            D_0024982A = 600;
+            gMiniGameScriptedDelay = 600;
             gMiniGameState = 15;
         }
         break;
@@ -299,8 +299,8 @@ s32 MiniGameUpdate(void) {
     if (gMiniGameTimer > 0) {
         gMiniGameTimer--;
     }
-    if (D_00249828 > 0) {
-        D_00249828--;
+    if (gMiniGameGoTimer > 0) {
+        gMiniGameGoTimer--;
         gMiniGameQuads[8].u0 = 0.5f;
         gMiniGameQuads[8].u1 = 1.0f;
         MiniGameQuadDraw(&gMiniGameQuads[8]);
@@ -308,16 +308,16 @@ s32 MiniGameUpdate(void) {
     if (gFieldBarSlideFrame > 0) {
         gFieldBarSlideFrame--;
         if (gFieldBarSlideFrame == 0) {
-            D_00249828 = 30;
+            gMiniGameGoTimer = 30;
             gMiniGameSoundCount = 1;
-            SndPlay(D_0023B390, 0x6C2);
-            SndSetVolume(D_0023B390, 0xF5, 0x64);
+            SndPlay(gMiniGameSound, 0x6C2);
+            SndSetVolume(gMiniGameSound, 0xF5, 0x64);
         }
     }
     if ((gMiniGameState >= 10 && gMiniGameState < 30) || gMiniGameState == 50) {
         MiniGameDrawMarks();
-        func_0022D658();
+        MiniGameGaugesDraw();
         MiniGameSoundUpdate();
     }
-    return D_002497E0;
+    return gMiniGameResult;
 }

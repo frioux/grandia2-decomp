@@ -53,7 +53,7 @@ typedef struct {
 } Camera;
 
 extern Anims D_00240BE0;
-extern Place *D_0023A394;
+extern Place *gFieldMapCompassPlaces;
 extern Party *gSaveData;
 extern PlaceList gFieldCompassPlaces;
 extern NJS_SPRITE *gFieldCompassSprites;
@@ -82,7 +82,7 @@ extern Actor *PartyMemberGet(s32 index);
 
 s32 FieldCompassDraw(void) {
     NJS_POINT3 way;
-    Place *place = D_0023A394;
+    Place *place = gFieldMapCompassPlaces;
     Anims anims = D_00240BE0;
     f32 stickX;
     f32 stickY;
@@ -151,7 +151,7 @@ s32 FieldCompassDraw(void) {
             }
             while ((++i) < gFieldCompassPlaces.count);
         }
-        place = D_0023A394;
+        place = gFieldMapCompassPlaces;
         place += gFieldCompassPlaces.index[gSaveData->place];
         gFieldCompassDistance = 99999.0f;
     }

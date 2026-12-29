@@ -155,16 +155,16 @@ typedef struct {
 
 extern Gate *btlTargetMenu;
 extern void *D_001703A4;
-extern Model *D_001703A8;
-extern void *D_001703AC;
-extern Model *D_001703B0;
-extern void *D_001703B4;
+extern Model *btlTargetAllyModel;
+extern void *btlTargetAllyTextures;
+extern Model *btlTargetEnemyModel;
+extern void *btlTargetEnemyTextures;
 extern Model *D_001703B8;
 extern Unit btlUnits[];
 extern u8 btlFxTexList[];
 extern void *btlMenuTextures;
 extern u8 D_001689A0[];
-extern Glyph D_00168A58[];
+extern Glyph btlWheelLabelGlyph[];
 extern u8 btlCameraView[];
 extern f32 BtlUnitTop(s32);
 extern void DrawViewSet(s32);
@@ -177,7 +177,7 @@ extern void BtlSpriteDraw(Scale *, Glyph *, f32, f32, f32);
 #define DrawModel ((void (*)(Model *)) * (s32 *)njCnkEasyDrawObjectSlot)
 #define SetBank ((void (*)(s32)) * (s32 *)njTextureFilterModeSlot)
 
-void func_0013B598(void) {
+void CommandWheelDraw(void) {
     View view;
     Object object;
     Sprite sprite;
@@ -198,7 +198,7 @@ void func_0013B598(void) {
         return;
     }
     if (btlTargetMenu->kind == 0x45) {
-        njSetTextureFn(D_001703AC);
+        njSetTextureFn(btlTargetAllyTextures);
         njCnkSetEasyLightColorFn(1.0f, 1.0f, 1.0f);
         njCnkSetEasyLightIntensityFn(0.0f, 1.0f);
         njCnkSetEasyLightFn(1.0f, 0.0f, 0.0f);
@@ -223,11 +223,11 @@ void func_0013B598(void) {
     } else if ((btlTargetMenu->kind & 0x40) && btlTargetMenu->closing < 13) {
         unit = &btlUnits[btlTargetMenu->command->target];
         if (unit->id < 4) {
-            njSetTextureFn(D_001703AC);
-            model = D_001703A8;
+            njSetTextureFn(btlTargetAllyTextures);
+            model = btlTargetAllyModel;
         } else {
-            njSetTextureFn(D_001703B4);
-            model = D_001703B0;
+            njSetTextureFn(btlTargetEnemyTextures);
+            model = btlTargetEnemyModel;
         }
         njCnkSetEasyLightColorFn(1.0f, 1.0f, 1.0f);
         njCnkSetEasyLightIntensityFn(0.0f, 1.0f);
@@ -386,7 +386,7 @@ void func_0013B598(void) {
         scale.sx = 1.0f;
         scale.unk8 = 0;
         scale.unkC = 0;
-        BtlSpriteDraw(&scale, &D_00168A58[btlTargetMenu->selected], btlTargetMenu->window.x + 64.0f,
+        BtlSpriteDraw(&scale, &btlWheelLabelGlyph[btlTargetMenu->selected], btlTargetMenu->window.x + 64.0f,
             btlTargetMenu->window.y + 56.0f, 0.625f);
         njQuadTextureEndFn();
         njColorBlendingModeFn(0, 8);
@@ -397,8 +397,8 @@ void func_0013B598(void) {
         quad[1].x = x;
         y = btlTargetMenu->window.y + 56.0f;
         quad[0].z = quad[1].z = quad[2].z = 1.0f / 1.62f;
-        y += D_00168A58[btlTargetMenu->selected].height;
-        x += D_00168A58[btlTargetMenu->selected].width;
+        y += btlWheelLabelGlyph[btlTargetMenu->selected].height;
+        x += btlWheelLabelGlyph[btlTargetMenu->selected].width;
         quad[2].x = x;
         quad[2].y = quad[1].y = y;
         quad[0].color = 0xFFA0A0C0;

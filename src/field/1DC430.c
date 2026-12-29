@@ -38,8 +38,8 @@ extern Tri *gMapPolyBoxTriangle;
 
 s32 CollTypeSize(u8 *);
 void MapPolyAdd(Tri *);
-s32 func_001DF0C8(Vec4 *, Tri *, f32);
-s32 func_001DF268(Vec4 *, Tri *, f32);
+s32 MapPolyBoundsTouchSphere(Vec4 *, Tri *, f32);
+s32 MapPolyPlaneTouchSphere(Vec4 *, Tri *, f32);
 
 /* Adds the triangles of a model's strips that a sphere above pos reaches. */
 void MapCollFigureGather(Obj *o, f32 *pos, f32 r) {
@@ -134,7 +134,7 @@ void MapCollFigureGather(Obj *o, f32 *pos, f32 r) {
                 *d = p2[2] - z;
                 /* matching quirk: do ... while (0) */
                 do {
-                    if (func_001DF0C8(&at, gMapPolyBoxTriangle, r) && func_001DF268(&at, gMapPolyBoxTriangle, r)) {
+                    if (MapPolyBoundsTouchSphere(&at, gMapPolyBoxTriangle, r) && MapPolyPlaneTouchSphere(&at, gMapPolyBoxTriangle, r)) {
                         gMapPolyBoxTriangle->attr = (s32)o;
                         gMapPolyBoxTriangle->unk34 = 30.0f;
                         MapPolyAdd(gMapPolyBoxTriangle);

@@ -119,7 +119,7 @@ extern void BtlUnitMoveClamped(Actor *, f32, f32);
 extern s32 BtlUnitApproachTarget(Actor *);
 extern void BtlUnitMoveDir(Actor *, s32, s32, f32);
 extern void FxFailLabelShow(Actor *, f32);
-extern s32 KeyListFind(Actor *, s32, s32);
+extern s32 BtlMotionEventFind(Actor *, s32, s32);
 extern void SePlay(s32, Vec3 *);
 
 #define ANGLE(x, z) ((s32)((double)atan2f(x, z) * 65536.0 / 6.283184))
@@ -254,7 +254,7 @@ void ActionPartyCombo(Actor *actor) {
             if (actor->speed < 0.0f) {
                 actor->speed = 0.0f;
             }
-            if (KeyListFind(actor, 1, 0)) {
+            if (BtlMotionEventFind(actor, 1, 0)) {
                 actor->flags &= ~1;
                 actor->fade = 1.0f;
                 actor->repeat--;

@@ -13,14 +13,14 @@ extern void *FieldGdFsOpen(char *name, s32 dir);
 extern s32 FieldGdFsRead(void *file, s32 sectors, void *buffer);
 extern s32 gFieldIniStartMap;
 extern s32 gFieldIniStartPoint;
-extern s8 D_002396D8;
+extern s8 gFieldIniDevMode;
 extern s32 gFieldIniMainFlag;
-extern s32 D_002396E0;
+extern s32 gFieldIniExp;
 extern s32 gFieldIniGold;
 extern s32 D_002396E8;
 extern s32 D_002396EC;
 extern s8 gFieldIniAllItems;
-extern s8 D_002396F1;
+extern s8 gFieldIniMonsterContact;
 extern s8 gDebugEnabled;
 extern s8 D_00239800;
 extern s8 gPerfShow;
@@ -98,10 +98,10 @@ void FieldIniRead(void) {
             } else if (strncmp(text, STR_00244B50, 15) == 0) {
                 text = IniReadWord(IniSkipAssign(text + 15), &word);
                 if (strncmp(word, STR_00244B60, 2) == 0) {
-                    D_002396D8 = 1;
+                    gFieldIniDevMode = 1;
                 }
                 if (strncmp(word, STR_00244B68, 3) == 0) {
-                    D_002396D8 = 0;
+                    gFieldIniDevMode = 0;
                 }
                 text = IniLineEnd(text);
             } else if (strncmp(text, STR_00244B70, 10) == 0) {
@@ -135,10 +135,10 @@ void FieldIniRead(void) {
                 text = IniReadWord(IniSkipAssign(text + 7), &word);
                 FieldMonsterContactSet(1);
                 if (strncmp(word, STR_00244B60, 2) == 0) {
-                    D_002396F1 = 1;
+                    gFieldIniMonsterContact = 1;
                 }
                 if (strncmp(word, STR_00244B68, 3) == 0) {
-                    D_002396F1 = 0;
+                    gFieldIniMonsterContact = 0;
                 }
                 text = IniLineEnd(text);
             } else if (strncmp(text, STR_00244BA0, 4) == 0) {
@@ -154,7 +154,7 @@ void FieldIniRead(void) {
                 text = IniReadDecimal(IniSkipAssign(text + 9), &gFieldIniMainFlag);
                 text = IniLineEnd(text);
             } else if (strncmp(text, STR_00244BB8, 3) == 0) {
-                text = IniReadDecimal(IniSkipAssign(text + 3), &D_002396E0);
+                text = IniReadDecimal(IniSkipAssign(text + 3), &gFieldIniExp);
                 text = IniLineEnd(text);
             } else if (strncmp(text, STR_00244BC0, 4) == 0) {
                 text = IniReadDecimal(IniSkipAssign(text + 4), &gFieldIniGold);

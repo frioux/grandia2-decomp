@@ -107,13 +107,13 @@ typedef struct {
 } View0011BD68;
 
 extern Unit0011BD68 D_00161B18_[] asm("btlUnits");
-extern s32 D_00165DE8[];
+extern s32 btlIpPanelShake[];
 extern s32 btlHitStoredDamage[];
 extern f32 btlUnitKnockbackScale[];
 extern s32 btlFlags;
 extern s32 btlActingUnit;
 extern s32 btlPendingFocusUnit;
-extern s32 D_00165678;
+extern s32 btlVictoryVariant;
 extern s32 btlPartyLeft;
 extern s32 btlEnemiesLeft;
 extern f32 btlAverageSpeed;
@@ -152,7 +152,7 @@ void BtlUnitApplyDamage(Unit0011BD68 *unit, s32 damage, s32 push, s32 stun) {
     f32 k;
 
     if (damage > 0 && unit->id < 4) {
-        D_00165DE8[unit->id] = 0x20;
+        btlIpPanelShake[unit->id] = 0x20;
     }
     vital->hp -= damage;
     if (vital->hp <= 0) {
@@ -192,7 +192,7 @@ void BtlUnitApplyDamage(Unit0011BD68 *unit, s32 damage, s32 push, s32 stun) {
                 SetMotion0011BD68(unit, models->down, models->down_model);
                 unit->frame = 3.0f;
                 unit->speed = 0.5f;
-                D_00165678 = 2;
+                btlVictoryVariant = 2;
                 unit->end = (f32) (u32) unit->clip->frames - 1.0f;
                 btlPartyLeft--;
                 unit->loop = unit->end;
@@ -328,7 +328,7 @@ void BtlUnitApplyDamage(Unit0011BD68 *unit, s32 damage, s32 push, s32 stun) {
             unit->delay = wait;
         }
     }
-    if (D_00165678 == 0 && unit->id < 4) {
-        D_00165678 = 1;
+    if (btlVictoryVariant == 0 && unit->id < 4) {
+        btlVictoryVariant = 1;
     }
 }

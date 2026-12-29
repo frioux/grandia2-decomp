@@ -6,7 +6,7 @@
 extern u8 btlMoviePlayerPtr[];
 extern u8 D_01882FE0[];
 
-void func_01875548(s32 a0, s32 a1, s32 a2, s32 a3) {
+void BtlMod187MovieCallback(s32 a0, s32 a1, s32 a2, s32 a3) {
     s32 v10;
     v10 = *(s32 *)D_01882FE0;
     if (a1 == 3) {

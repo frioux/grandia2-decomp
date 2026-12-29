@@ -8,8 +8,8 @@ extern s32 func_01810330(s32, s32);
 extern s32 func_01810490(s32, s32);
 extern s32 func_01811FD8(s32);
 extern s32 func_018123E8(s32);
-extern s32 func_01812B00();
-extern s32 func_01812D18();
+extern s32 FxMod181Draw();
+extern s32 BtlMod181CameraShot();
 
 void FxMod181Update(s32 a0) {
     s32 v4;
@@ -23,7 +23,7 @@ void FxMod181Update(s32 a0) {
     case 0:
         *(s32 *)v4 = 0;
         M(s32, v4, 0x30) = 1;
-        M(s32, a0, 0x24) = func_01812B00;
+        M(s32, a0, 0x24) = FxMod181Draw;
         M(s32, a0, 0xc) = 0;
         CameraStart(4, 128, M(s32, a0, 0x18), 0);
         M(s32, a0, 0x8)++;
@@ -47,7 +47,7 @@ void FxMod181Update(s32 a0) {
                 M(s32, M(s32, a0, 0x18), 0x50)++;
                 M(s32, M(s32, a0, 0x18), 0x54) = 0;
             } else if (M(s32, a0, 0xc) == 128) {
-                CameraStart(0, 0x100, M(s32, a0, 0x18), func_01812D18);
+                CameraStart(0, 0x100, M(s32, a0, 0x18), BtlMod181CameraShot);
             }
         }
         if (!((M(s32, a0, 0x8) != 3) || M(s32, v4, 0x30))) {

@@ -48,7 +48,7 @@ typedef struct {
 
 extern s32 EvtScnrFlagGet(s32);
 extern Member *PartyMemberGet(s32);
-extern s32 func_001D3E08(void);
+extern s32 ChrTenantCountGet(void);
 extern Monster *ChrTenantGet(s32);
 extern s32 FieldModelTouchesParty(Model *);
 extern void FieldBattleStart(Monster *);
@@ -68,7 +68,7 @@ void FieldMonsterContact(void) {
     if (gFieldMonsterContactOn == 0 || ScriptFlagTestBit(0x19, 0, 1) != 0 || EvtScnrFlagGet(0x8F0) == 1 || MsgBlocksPlay() == 1) {
         return;
     }
-    count = func_001D3E08();
+    count = ChrTenantCountGet();
     ScriptFlagsSet(0x1A, 0x30, 0);
     for (i = 0; i < count; i++) {
         Monster *monster = ChrTenantGet(i);

@@ -7,7 +7,7 @@ extern u8 btlUnitsPtr[];
 extern u8 gSpecialBattlePtr[];
 extern s32 func_011E0148(s32);
 extern s32 func_011E0430(s32);
-extern s32 func_011E10B0();
+extern s32 BtlMod11EDraw();
 extern s32 func_011E1550(s32);
 
 void func_011E04F8(s32 a0) {
@@ -102,10 +102,10 @@ void func_011E04F8(s32 a0) {
                 v14 = (v14 + 52);
             }
             njPopMatrixEx();
-            M(s32, a0, 0x104) = func_011E10B0;
+            M(s32, a0, 0x104) = BtlMod11EDraw;
             M(s32, a0, 0x54)++;
         case 1:
-            if (KeyListFind(a0, 3, 0)) {
+            if (BtlMotionEventFind(a0, 3, 0)) {
                 SePlayHeld(0x594, (a0 + 128));
                 M(s32, v4, 0x14) = 0;
                 M(s32, a0, 0x54)++;

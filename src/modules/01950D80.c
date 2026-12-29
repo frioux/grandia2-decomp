@@ -13,7 +13,7 @@ extern u8 btlActingUnitPtr[];
 extern u8 btlRewardPtr[];
 extern s32 func_01950CE8(s32);
 extern s32 func_01950D30(s32);
-extern s32 func_01951628();
+extern s32 BtlMod195DrawExtra();
 
 void func_01950D80(s32 a0) {
     s32 v4;
@@ -70,7 +70,7 @@ void func_01950D80(s32 a0) {
             M(f32, v8, 0x44) = 15.0f;
             M(s32, v8, 0x18) = M(s32, ((*(s32 *)btlUnitsPtr) + 0x950), 0xa8);
             M(f32, v8, 0x4c) = 1.0f;
-            M(s32, a0, 0x100) = func_01951628;
+            M(s32, a0, 0x100) = BtlMod195DrawExtra;
             M(s32, a0, 0x4c) = 0;
             M(s32, a0, 0x54)++;
         case 1:

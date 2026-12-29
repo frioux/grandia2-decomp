@@ -4,7 +4,7 @@
 extern u8 btlMoviePlayerPtr[];
 extern u8 D_01046048[];
 
-void func_0103F308(s32 a0, s32 a1, s32 a2, s32 a3) {
+void BtlMod103Move77MovieFrame(s32 a0, s32 a1, s32 a2, s32 a3) {
     s32 v10;
     v10 = *(s32 *)D_01046048;
     if (a1 == 30) {

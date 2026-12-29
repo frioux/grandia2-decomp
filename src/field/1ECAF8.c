@@ -53,7 +53,7 @@ MotEnemy *PartyMemberGet(s16);
 void OccEnd(OccEntry *);
 void ChrObjSetFlagsOccOp(MotModel *, s32, s32);
 void ChrModelGetPartOffset(MotModel *, s16, f32, RootStep *);
-void func_002002A0(s16);
+void FieldMapKeptTablesLoad(s16);
 
 static inline s32 WrapAngle(s32 a, s32 b) {
     a = (a + b) & 0xFFFF;
@@ -149,7 +149,7 @@ void OccMotionCtrlForward(OccEntry *o) {
         }
         break;
     case 1:
-        func_002002A0(s->unkC);
+        FieldMapKeptTablesLoad(s->unkC);
         NO_TAIL_CALL();
         break;
     }

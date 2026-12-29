@@ -22,31 +22,31 @@ typedef struct {
 
 extern S249860 *gMiniGamePlayer;
 extern S249860 *gMiniGameRival;
-extern S249868 *D_00249868;
-extern S24986C *D_0024986C;
+extern S249868 *gMiniGamePlayerActor;
+extern S24986C *gMiniGameRivalActor;
 extern S249814 gMiniGameArm;
-extern f32 D_00249818;
-extern s16 D_0024981C;
-extern s16 D_0024981E;
-extern s16 D_00249820;
-extern s16 D_00249822;
+extern f32 gMiniGameArmBoost;
+extern s16 gMiniGameClockMinutes;
+extern s16 gMiniGameClockSeconds;
+extern s16 gMiniGameClockFrames;
+extern s16 gMiniGameStartTiming;
 extern s16 gFieldBarSlideFrame;
-extern s16 D_00249828;
+extern s16 gMiniGameGoTimer;
 extern s16 gMiniGameSoundCount;
 extern s16 gMiniGameSoundDelay;
 extern s16 gMiniGameFallSoundDone;
 extern s16 gMiniGameEmptySoundDone;
 extern s16 gMiniGameSoundTimer;
 extern s16 gMiniGameBoostTimer;
-extern s32 D_0023B390;
+extern s32 gMiniGameSound;
 extern void ChrObjSetMotionFrameMiniGame(void *, f32);
 extern s32 SndAlloc(s32);
 
-void func_0022D960(void) {
+void MiniGameRoundReset(void) {
     f32 frame;
 
     gMiniGameArm.frame = 0.0f;
-    D_00249818 = 6.0f;
+    gMiniGameArmBoost = 6.0f;
     gMiniGamePlayer->x = 65535.0f;
     gMiniGamePlayer->unk14 = 0.0f;
     gMiniGamePlayer->y = 0.0f;
@@ -56,19 +56,19 @@ void func_0022D960(void) {
     gMiniGameEmptySoundDone = 0;
     gMiniGameSoundTimer = 0;
     gFieldBarSlideFrame = 0;
-    D_00249828 = 0;
+    gMiniGameGoTimer = 0;
     gMiniGameBoostTimer = 0;
-    D_0024981C = 0;
-    D_0024981E = 0;
-    D_00249820 = 0;
-    D_00249822 = 0;
+    gMiniGameClockMinutes = 0;
+    gMiniGameClockSeconds = 0;
+    gMiniGameClockFrames = 0;
+    gMiniGameStartTiming = 0;
     gMiniGamePlayer->unk10 = 0;
     frame = gMiniGameArm.frame;
-    ChrObjSetMotionFrameMiniGame(D_00249868->obj, frame);
+    ChrObjSetMotionFrameMiniGame(gMiniGamePlayerActor->obj, frame);
     gMiniGameRival->x = 65535.0f;
     gMiniGameRival->unk14 = frame;
     gMiniGameRival->y = frame;
     gMiniGameRival->unk10 = 0;
-    ChrObjSetMotionFrameMiniGame(D_0024986C->obj, frame);
-    D_0023B390 = SndAlloc(0x6C2);
+    ChrObjSetMotionFrameMiniGame(gMiniGameRivalActor->obj, frame);
+    gMiniGameSound = SndAlloc(0x6C2);
 }

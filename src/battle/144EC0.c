@@ -87,17 +87,17 @@ extern TextureList *btlMenuTextures;
 extern u8 *btlEggSpells;
 extern u8 *btlChrSkills;
 extern u8 *btlChrParams;
-extern u8 *D_00161B04;
+extern u8 *btlChrRecords;
 extern u8 *gLevelTables;
-extern u8 *D_00161B0C;
-extern u8 *D_00161B10;
+extern u8 *btlSkillLevels;
+extern u8 *gSkills;
 extern Save164F50 btlOptions;
 extern Texture D_170450[];
 extern Texture D_1708B0[];
 extern TextureList D_1708F0;
-extern void *D_0017043C;
-extern s32 D_00170440;
-extern s32 D_00170444;
+extern void *btlArchiveBuffer;
+extern s32 btlArchiveCount;
+extern s32 btlArchiveBufferUsed;
 extern s32 btlLoadUnit;
 extern s32 btlPictureStage;
 extern s32 btlPictureStep;
@@ -111,16 +111,16 @@ extern void *ArchiveRead(s32, s32, void *);
 extern ModuleInit ModuleEntry(void *);
 extern u8 *PackEntry(void *, s32);
 extern s32 BattleAlloc(s32);
-extern void BtlBgmLoad(void *);
+extern void BtlFormationLoad(void *);
 extern void EffectTexturesLoad(void);
 extern void BtlChrModelLoad(void *);
 extern void EnemyModelLoad(void *);
 
 void BattleLoad(void) {
     if (btlStartMode == 0) {
-        D_0017043C = BattleAlloc(0xC18);
-        D_00170440 = 1;
-        D_00170444 = 0;
+        btlArchiveBuffer = BattleAlloc(0xC18);
+        btlArchiveCount = 1;
+        btlArchiveBufferUsed = 0;
         ArchiveOpen(STR_0016A8E0, 0xA6);
         ArchiveOpen(STR_0016A8E8, 0x12);
         ArchiveOpen(STR_0016A8F0, 0x3C);
@@ -133,8 +133,8 @@ void BattleLoad(void) {
     }
     if (btlStartMode == 0) {
         if ((gPartyMoves = ArchiveRead(2, 7, 0)) == 0 || (btlChrParams = ArchiveRead(2, 8, 0)) == 0 ||
-            (gLevelTables = ArchiveRead(2, 0xA, 0)) == 0 || (D_00161B0C = ArchiveRead(2, 0xC, 0)) == 0 ||
-            (D_00161B10 = ArchiveRead(2, 9, 0)) == 0 || (gItems = ArchiveRead(2, 6, 0)) == 0) {
+            (gLevelTables = ArchiveRead(2, 0xA, 0)) == 0 || (btlSkillLevels = ArchiveRead(2, 0xC, 0)) == 0 ||
+            (gSkills = ArchiveRead(2, 9, 0)) == 0 || (gItems = ArchiveRead(2, 6, 0)) == 0) {
             return;
         }
         if (btlOptions.moves[0] == 1) {
@@ -193,10 +193,10 @@ void BattleLoad(void) {
         btlEggSpells = btlHandoff->unk1F4;
         gPartyMoves = btlHandoff->unk1FC;
         btlChrSkills = btlHandoff->unk200;
-        D_00161B04 = btlHandoff->unk1E8;
+        btlChrRecords = btlHandoff->unk1E8;
         gLevelTables = btlHandoff->unk1EC;
-        D_00161B0C = btlHandoff->unk1F8;
-        D_00161B10 = btlHandoff->unk204;
+        btlSkillLevels = btlHandoff->unk1F8;
+        gSkills = btlHandoff->unk204;
         gItems = btlHandoff->unk1F0;
         btlMenuTextures = btlHandoff->unk1D8;
     }
@@ -351,7 +351,7 @@ void BattleLoad(void) {
         btlFlareTexList.textures = D_170450;
         btlFlareTexList.count = 0x2B;
         ((s32 (*)(void *)) * (s32 *)njLoadTextureSlot)(&btlFlareTexList);
-        BtlBgmLoad(btlWorkBuffer);
+        BtlFormationLoad(btlWorkBuffer);
         btlLoadUnit = 0;
         btlPictureStage = 1;
         btlPictureStep = 1;

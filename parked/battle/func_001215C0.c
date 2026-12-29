@@ -41,7 +41,7 @@ extern f32 envShadowMatrix[];
 extern Dim001215C0 btlLightFade;
 extern s32 btlLightSlotCount;
 
-void func_001215C0(void) {
+void EnvLightReset(void) {
     View001215C0 *view = &envStageParam;
     Light001215C0 *light = &btlLight;
     s32 i;

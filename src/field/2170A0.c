@@ -15,7 +15,7 @@ typedef struct {
     f32 b;
 } ConstantMaterial;
 
-void func_002170A0(S2170A0 *obj) {
+void ChrModelAlphaSet(S2170A0 *obj) {
     ConstantMaterial color;
     f32 alpha;
     s32 mode;

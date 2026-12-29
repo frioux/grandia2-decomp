@@ -16,8 +16,8 @@ extern s32 BtlMod19FMoveRelease(s32);
 extern s32 BtlMod19FMoveFinish(s32);
 extern s32 func_01A03DA8(s32);
 extern s32 func_01A04088(s32);
-extern s32 func_01A050B0();
-extern s32 func_01A05400();
+extern s32 BtlMod19FMovieCallback4();
+extern s32 BtlMod19FUnit7Attack0Reaction();
 
 void func_01A04168(s32 a0) {
     s32 v4;
@@ -73,7 +73,7 @@ void func_01A04168(s32 a0) {
         case 0:
             if (M(s32, a0, 0x4c) == 50) {
                 BtlMoviePlay(D_01A07B10, 2);
-                movSetSizeCallback(*(s32 *)(*(s32 *)btlMoviePlayerPtr), func_01A050B0, *(s32 *)(*(s32 *)btlMoviePlayerPtr));
+                movSetSizeCallback(*(s32 *)(*(s32 *)btlMoviePlayerPtr), BtlMod19FMovieCallback4, *(s32 *)(*(s32 *)btlMoviePlayerPtr));
                 M(s32, a0, 0x54)++;
             }
             break;
@@ -91,7 +91,7 @@ void func_01A04168(s32 a0) {
             }
             break;
         case 2:
-            if (KeyListFind(a0, 3, 0)) {
+            if (BtlMotionEventFind(a0, 3, 0)) {
                 ((s32 (*)(s32, s32))(M(s32, *(s32 *)(*(s32 *)(*(s32 *)btlMoviePlayerPtr)), 0x28)))(*(s32 *)(*(s32 *)btlMoviePlayerPtr), 0);
                 movSetBrightness(*(s32 *)(*(s32 *)btlMoviePlayerPtr), 255);
                 movSetDarkness(*(s32 *)(*(s32 *)btlMoviePlayerPtr), 0);
@@ -164,7 +164,7 @@ void func_01A04168(s32 a0) {
                 M(s32, a0, 0x54)++;
             } else {
                 UnitHitReaction(v10, M(s32, v10, 0xa8), 0.0f, 0);
-                BtlUnitSetReactionHandler(v10, func_01A05400);
+                BtlUnitSetReactionHandler(v10, BtlMod19FUnit7Attack0Reaction);
             }
             M(s32, a0, 0x4c) = 0;
             M(s32, a0, 0x54)++;

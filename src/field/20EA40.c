@@ -33,7 +33,7 @@ typedef struct {
 extern S20EA40File *gFldTreasureChunks;
 extern S20EA40File *gFieldWorkBuffer;
 extern s32 gFldTreasurePool;
-extern S20EA40Ids *D_0023AD1C;
+extern S20EA40Ids *gFldTreasureChunkTexIds;
 extern s32 gFldTreasureTexList;
 extern S20EA40Ids *gFldTreasureTexRemap;
 extern S23A918 gFldTreasureTexIds;
@@ -61,24 +61,24 @@ void FldTreasureModelsLoad(void *data, s32 size) {
             id++;
         }
         if (gFldTreasureChunks->chunks[chunk].tag == 0x4C584947) {
-            D_0023AD1C = gFldTreasureChunks->chunks[chunk].data;
+            gFldTreasureChunkTexIds = gFldTreasureChunks->chunks[chunk].data;
             chunk++;
         }
         if (gFldTreasureChunks->chunks[chunk].tag == 0x4D434A4E) {
             model = gFldTreasureChunks->chunks[chunk].data;
-            if (D_0023AD1C != NULL) {
-                for (i = 0; i < D_0023AD1C->count; i++) {
+            if (gFldTreasureChunkTexIds != NULL) {
+                for (i = 0; i < gFldTreasureChunkTexIds->count; i++) {
                     for (j = 0; j < gFldTreasureTexIds.count; j++) {
-                        if (D_0023AD1C->ids[i] == gFldTreasureTexIds.slots[j]) {
+                        if (gFldTreasureChunkTexIds->ids[i] == gFldTreasureTexIds.slots[j]) {
                             gFldTreasureTexRemap->ids[i] = j;
                             break;
                         }
                     }
                 }
-                gFldTreasureTexRemap->count = D_0023AD1C->count;
+                gFldTreasureTexRemap->count = gFldTreasureChunkTexIds->count;
                 ChrModelRemapTextureIds(model, gFldTreasureTexRemap);
             }
-            D_0023AD1C = NULL;
+            gFldTreasureChunkTexIds = NULL;
             entry = FldTreasureModelAdd(model, gFldTreasureTexList);
             entry->index = id;
             id++;

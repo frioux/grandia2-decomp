@@ -12,7 +12,7 @@ extern u8 D_0106B060[];
 extern u8 D_0106B0A4[];
 extern s32 func_01067940(s32);
 extern s32 func_01067C30(s32);
-extern s32 func_01068E90();
+extern s32 BtlMod106Move88MovieFrame();
 extern s32 BtlMod106CameraShot10();
 
 void BtlMod106Move88Proc(s32 a0) {
@@ -66,7 +66,7 @@ void BtlMod106Move88Proc(s32 a0) {
         case 0:
             if (M(s32, a0, 0x4c) == 50) {
                 BtlMoviePlay(D_0106B060, 1);
-                movSetSizeCallback(*(s32 *)(*(s32 *)btlMoviePlayerPtr), func_01068E90, *(s32 *)(*(s32 *)btlMoviePlayerPtr));
+                movSetSizeCallback(*(s32 *)(*(s32 *)btlMoviePlayerPtr), BtlMod106Move88MovieFrame, *(s32 *)(*(s32 *)btlMoviePlayerPtr));
                 M(s32, a0, 0x4c) = 0;
                 M(s32, a0, 0x54)++;
             }

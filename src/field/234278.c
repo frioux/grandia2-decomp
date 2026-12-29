@@ -20,14 +20,14 @@ typedef struct {
     s32 ids[1];
 } TexIds;
 
-extern TexSet *func_00209FA8(void);
-extern TexSlot *func_00209F68(s32);
+extern TexSet *MdlPoolAllocTexSet(void);
+extern TexSlot *MdlPoolAllocTexSlots(s32);
 extern TexEntry *TexEntryFindOrFree(s32);
 
 TexSet *TexListCreate(TexIds *ids) {
     s32 count = ids->count;
-    TexSet *set = func_00209FA8();
-    TexSlot *slots = func_00209F68(count);
+    TexSet *set = MdlPoolAllocTexSet();
+    TexSlot *slots = MdlPoolAllocTexSlots(count);
     TexEntry *tex;
     s32 i;
     s32 unused[4];

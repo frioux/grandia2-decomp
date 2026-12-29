@@ -2,11 +2,11 @@
 
 extern volatile s32 gsSwapBothFields;
 
-void func_0025FB98(void) {
+void gsZoomTransitionStart(void) {
     gsSwapBothFields = 0x1C;
 }
 
-extern void func_0025FCF8(void);
+extern void gsZoomTransitionDraw(void);
 extern void vifWaitPacketSent(void);
 extern void videoPktPost(void);
 extern void vifCloseDmaTag(void);
@@ -26,7 +26,7 @@ extern char D_003FD5E0[];
 void gsSwapBuffers(void) {
     s32 i;
     gsVblankSinceSwap = 0;
-    func_0025FCF8();
+    gsZoomTransitionDraw();
     vifWaitPacketSent();
     DisableIntc(2);
     videoPktPost();
@@ -56,20 +56,20 @@ void gsSwapBuffers(void) {
 }
 
 extern volatile s32 gsSwapBothFields;
-extern u64 D_00420180[];
+extern u64 gsBothFieldsPacket[];
 
 u64 gsGetZbufPage();
 void vifDirectBegin(void);
 void vifDirectAddQwords(void *, s32);
 void vifDirectEnd(void);
 
-void func_0025FCF8(void) {
+void gsZoomTransitionDraw(void) {
     u64 *p;
     s32 count;
     if (gsSwapBothFields == 0) {
         return;
     }
-    p = D_00420180;
+    p = gsBothFieldsPacket;
     p[0] = 0x1000000000000008;
     p[1] = 0xE;
     p += 2;
@@ -135,7 +135,7 @@ void func_0025FCF8(void) {
     p[0] = 0;
     vifDirectBegin();
     p += 2;
-    count = (p - D_00420180) >> 1;
-    vifDirectAddQwords(D_00420180, count);
+    count = (p - gsBothFieldsPacket) >> 1;
+    vifDirectAddQwords(gsBothFieldsPacket, count);
     vifDirectEnd();
 }

@@ -8,7 +8,7 @@ extern u8 btlActingUnitPtr[];
 extern u8 gSpecialBattlePtr[];
 extern s32 func_01086328(s32);
 extern s32 func_01086658(s32);
-extern s32 func_01087920();
+extern s32 BtlMod108Move99Draw();
 extern s32 FxMod108Spawn2(s32);
 extern s32 func_01087EB8(s32);
 extern s32 BtlMod108CameraShot5();
@@ -85,7 +85,7 @@ void BtlMod108Move99Proc(s32 a0) {
             M(s32, a0, 0x54)++;
         case 1:
             BtlUnitTurnToTarget(a0);
-            if (KeyListFind(a0, 3, 0)) {
+            if (BtlMotionEventFind(a0, 3, 0)) {
                 M(s32, a0, 0x54)++;
             }
             break;
@@ -120,7 +120,7 @@ void BtlMod108Move99Proc(s32 a0) {
     case 2:
         switch (M(s32, a0, 0x54)) {
         case 0:
-            M(s32, a0, 0x104) = func_01087920;
+            M(s32, a0, 0x104) = BtlMod108Move99Draw;
             M(s32, a0, 0x28) = *(s32 *)v4;
             M(s32, a0, 0x2c) = 0;
             M(s32, a0, 0x30) = M(s32, a0, 0x34) = M(s32, v4, 0x4);
@@ -144,14 +144,14 @@ void BtlMod108Move99Proc(s32 a0) {
                 BtlUnitMoveToward(a0, (vC + 128), M(f32, a0, 0x108), 0.0f, 0);
                 M(f32, a0, 0x108) = (M(f32, a0, 0x108) - (((((f32)(M(s32, a0, 0x15c))) * 9.6f) * (*(s32 *)(*(s32 *)btlActingUnitPtr) == 12 ? M(f32, a0, 0x24c) : 0.01f)) / 2e+01f));
             }
-            if (KeyListFind(a0, 1, 0)) {
+            if (BtlMotionEventFind(a0, 1, 0)) {
                 UnitHitReaction(vC, (((M(s32, a0, 0xa8)) + 0x8000) & 0xffff), 0.0f, 3);
                 FxMod108Spawn2(a0);
                 if (M(s32, a0, 0x54) == 2) {
                     SePlayHeld(0x3a5, 0);
                 }
             }
-            if (KeyListFind(a0, 3, 0)) {
+            if (BtlMotionEventFind(a0, 3, 0)) {
                 if (M(s32, a0, 0x54) == 1) {
                     CameraStart(0, 0, a0, BtlMod108CameraShot6);
                 } else {
@@ -161,7 +161,7 @@ void BtlMod108Move99Proc(s32 a0) {
             }
             break;
         case 3:
-            if (KeyListFind(a0, 1, 0)) {
+            if (BtlMotionEventFind(a0, 1, 0)) {
                 UnitHitReaction(vC, ((M(s32, a0, 0xa8)) + 0x8000), 0.0f, 3);
                 EnvStageSetFlags(1);
                 EnvSkySetColor(1.0f, 1.0f, 1.0f);
@@ -176,7 +176,7 @@ void BtlMod108Move99Proc(s32 a0) {
             }
             break;
         case 4:
-            if (KeyListFind(a0, 1, 0)) {
+            if (BtlMotionEventFind(a0, 1, 0)) {
                 CameraStart(0, 0, a0, BtlMod108CameraShot8);
                 FxMod108Spawn2(a0);
                 BtlHitResolve(a0, vC, ((M(s32, a0, 0xa8)) + 0x8000));
@@ -186,13 +186,13 @@ void BtlMod108Move99Proc(s32 a0) {
         case 7:
             BtlUnitMoveDir(a0, ((M(s32, a0, 0xa8)) + 0x8000), 2.0f, 3);
         case 5:
-            if (KeyListFind(a0, 3, 0)) {
+            if (BtlMotionEventFind(a0, 3, 0)) {
                 M(s32, a0, 0x54)++;
             }
             break;
         case 6:
         case 8:
-            if (KeyListFind(a0, 3, 0)) {
+            if (BtlMotionEventFind(a0, 3, 0)) {
                 M(s32, a0, 0x54) = 7;
                 FxAfterimageStop(a0);
                 FxTraceStopAll(*(s32 *)a0);

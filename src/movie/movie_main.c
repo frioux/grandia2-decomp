@@ -227,7 +227,7 @@ void MovieInitDisplay(void) {
         (*(void (**)(s32))njPrintSizeSlot)(0xC);
     }
     njSetConstantAttr(0xFFFFFFFFu, 0x602000);
-    (*(void (**)(void *, s32))func_00254E88Slot)(MovieDiscErrorCallback, 0);
+    (*(void (**)(void *, s32))gdFsEntryErrFuncSlot)(MovieDiscErrorCallback, 0);
     (*(void (**)(void *))njSetVSyncFunctionSlot)(MovieVsyncCallback);
     njSetBackColor(0, 0, 0);
 }
@@ -247,7 +247,7 @@ void MovieInitLibrary(void) {
 /* removes the callbacks and releases the textures */
 void MovieShutdownDisplay(void) {
     njSetVSyncFunction(0);
-    func_00254E88(0, 0);
+    gdFsEntryErrFunc(0, 0);
     /* matching quirk: the disc tests which movie this is, then does the same either way */
     if (gMovieTable.movies[gMovieIndex].id == gStaffRollMovie) {
         IpPanelUpdate();

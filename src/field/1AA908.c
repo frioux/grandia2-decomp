@@ -13,7 +13,7 @@ typedef struct {
     s8 row[4];
 } Allowed;
 
-extern u8 D_00236CD1;
+extern u8 gMsgBoxFlags;
 extern u8 gMsgWindow;
 extern Allowed gMenuTutorialAllowed;
 extern s32 gMenuState[][6]; /* the cursor rows of each screen */
@@ -52,7 +52,7 @@ void MenuTutorialFilterInput(void) {
         gFieldPad->pressed &= ~PAD_B;
         EvtScnrFlagSet(0x8DB, 0);
         EvtScnrFlagSet(0x8DA, 0);
-        if (gMsgWindow == 1 || (D_00236CD1 & 4)) {
+        if (gMsgWindow == 1 || (gMsgBoxFlags & 4)) {
             gFieldPad->pressed = 0;
             return;
         }

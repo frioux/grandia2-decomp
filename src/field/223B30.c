@@ -1,18 +1,18 @@
 #include "common.h"
 
 extern f32 gFldRainSpawnHeight;
-extern f32 D_0023B1A8;
+extern f32 gFldRainFloorHeight;
 extern f32 gFldRainSpread;
-extern f32 D_0023B1B0;
-extern f32 D_0023B1B8;
-extern f32 D_0023B1BC;
-extern f32 D_0023B1C0;
-extern f32 D_0023B1C4;
-extern f32 D_0023B1CC;
+extern f32 gFldRainDropRate;
+extern f32 gFldRainVelocity;
+extern f32 gFldRainVelocityY;
+extern f32 gFldRainVelocityZ;
+extern f32 gFldRainStreakLength;
+extern f32 gFldRainSplashRate;
 extern s32 gFldRainTriCull;
-extern s32 D_0023B1EC;
-extern s32 D_0023B1F0;
-extern s32 D_0023B1F4;
+extern s32 gFldRainShowRoofs;
+extern s32 gFldRainSplashMode;
+extern s32 gFldRainQuadsOn;
 
 typedef struct {
     u8 pad0[0x4];
@@ -37,55 +37,55 @@ void FldRainSetSetup(S223B30_arg0 *arg0, s32 arg1) {
         gFldRainSpawnHeight = (arg0->unk4);
     }
     if (arg1 & 4) {
-        D_0023B1A8 = (arg0->unk8);
+        gFldRainFloorHeight = (arg0->unk8);
     }
     if (arg1 & 8) {
         gFldRainSpread = (arg0->unkC);
     }
     if (arg1 & 0x10) {
-        D_0023B1B0 = (arg0->unk10);
+        gFldRainDropRate = (arg0->unk10);
     }
     if (arg1 & 0x20) {
-        D_0023B1B8 = (arg0->unk14);
+        gFldRainVelocity = (arg0->unk14);
     }
     if (arg1 & 0x40) {
-        D_0023B1BC = (arg0->unk18);
+        gFldRainVelocityY = (arg0->unk18);
     }
     if (arg1 & 0x80) {
-        D_0023B1C0 = (arg0->unk1C);
+        gFldRainVelocityZ = (arg0->unk1C);
     }
     if (arg1 & 0x100) {
-        D_0023B1C4 = (arg0->unk20);
+        gFldRainStreakLength = (arg0->unk20);
     }
     if (arg1 & 0x400) {
-        D_0023B1CC = (arg0->unk28);
+        gFldRainSplashRate = (arg0->unk28);
     }
     if (arg1 & 0x800) {
         gFldRainTriCull = (s32) (arg0->unk2C) & 1;
     }
     if (arg1 & 0x1000) {
-        D_0023B1EC = (s32) (arg0->unk30) & 1;
+        gFldRainShowRoofs = (s32) (arg0->unk30) & 1;
     }
     if (arg1 & 0x2000) {
-        D_0023B1F0 = (s32) (arg0->unk34) & 3;
+        gFldRainSplashMode = (s32) (arg0->unk34) & 3;
     }
     if (arg1 & 0x4000) {
-        D_0023B1F4 = (s32) (arg0->unk38) & 1;
+        gFldRainQuadsOn = (s32) (arg0->unk38) & 1;
     }
 }
 
-extern s32 D_0023B1D0;
-extern s32 D_0023B1D4;
-extern s32 D_0023B1D8;
-extern s32 D_0023B1DC;
-extern s32 D_0023B1E0;
-extern s32 D_0023B1E4;
+extern s32 gFldRainCameraMode;
+extern s32 gFldRainAdditive;
+extern s32 gFldRainHeadAlpha;
+extern s32 gFldRainTailAlpha;
+extern s32 gFldRainHeadShade;
+extern s32 gFldRainTailShade;
 
 void FldRainGetFlags(s32 *out) {
-    out[0] = D_0023B1D0;
-    out[1] = D_0023B1D4;
-    out[2] = D_0023B1D8;
-    out[3] = D_0023B1DC;
-    out[4] = D_0023B1E0;
-    out[5] = D_0023B1E4;
+    out[0] = gFldRainCameraMode;
+    out[1] = gFldRainAdditive;
+    out[2] = gFldRainHeadAlpha;
+    out[3] = gFldRainTailAlpha;
+    out[4] = gFldRainHeadShade;
+    out[5] = gFldRainTailShade;
 }

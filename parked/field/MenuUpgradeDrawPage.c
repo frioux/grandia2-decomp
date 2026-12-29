@@ -65,7 +65,7 @@ typedef struct {
 } Columns;
 
 extern Windows D_002406D0;
-extern Columns D_002406C0;
+extern Columns gMenuUpgradeIcons;
 extern s32 gMenuState[];
 extern s32 gMenuMemberCount;
 extern s32 gMenuMembers[];
@@ -144,7 +144,7 @@ void MenuUpgradeDrawPage(void) {
     spells = gSkillTable;
     teach = gSkillBookTable;
     items = gItemTable;
-    columns = D_002406C0;
+    columns = gMenuUpgradeIcons;
     screen = gMovingWindows;
     sprite.tlist = &gMenuTexList;
     sprite.tanim = gMenuUpgradeTextAnim;

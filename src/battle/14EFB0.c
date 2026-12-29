@@ -55,7 +55,7 @@ extern s32 btlCameraFacingYaw;
 extern void FxTraceStopAll(s32);
 extern s32 BtlUnitMoveToward(Actor *, Vec *, s32, f32, f32);
 extern void BtlUnitMoveDir(Actor *, s32, s32, f32);
-void func_0014EFB0(Actor *actor) {
+void ActionPartyVictoryFollow(Actor *actor) {
     ActorData *data = actor->data;
 
     switch (actor->state) {

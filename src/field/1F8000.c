@@ -44,7 +44,7 @@ void SndCueListPlay(CueList *list) {
     }
 }
 
-extern void func_001B51A8(s32);
+extern void MenuCardBeepSet(s32);
 extern void FieldSystemInit(void);
 extern s32 FieldShutdown(void);
 extern s32 FieldFrameTick(void);
@@ -96,7 +96,7 @@ s32 FieldMain(s32 arg0, s32 arg1) {
     njSetVSyncFunction(0);
     FieldShutdown();
     **(s32 **) 0x104010 = 0;
-    func_001B51A8(0);
+    MenuCardBeepSet(0);
     (*(void (**)(char *, s32)) scePrintfSlot)(gFieldMainExitFormat, gFieldNextProgram | 0x10000);
     return gFieldNextProgram | 0x10000;
 }

@@ -4,7 +4,7 @@ void FadeGet(f32 *color, f32 *rate);
 void FadeSet(s32 color, f32 rate);
 void FldMoveCmdGlobalAdd12(s32 code, f32 value);
 
-void func_001A3E50(s32 flag) {
+void MenuScreenFade(s32 flag) {
     f32 v[2];
 
     FadeGet(&v[0], &v[1]);

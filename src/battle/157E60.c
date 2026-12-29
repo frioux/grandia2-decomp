@@ -70,7 +70,7 @@ extern void ShakeOffset(Actor *actor, f32 x, f32 y, f32 z);
 extern void BtlUnitMoveDir(Actor *, s32, s32, f32);
 extern void BtlUnitSetState(void *object, s32 command);
 extern void BtlEnemyDrop(u16, f32 *);
-extern s32 KeyListFind(Actor *, s32, s32 *);
+extern s32 BtlMotionEventFind(Actor *, s32, s32 *);
 
 void BtlEnemyStateDie(Actor *actor) {
     struct ActorData *data = actor->data;
@@ -141,7 +141,7 @@ void BtlEnemyStateDie(Actor *actor) {
             break;
         }
     }
-    if (KeyListFind(actor, 2, 0) != 0) {
+    if (BtlMotionEventFind(actor, 2, 0) != 0) {
         actor->speed = 0.0f;
     }
 }

@@ -55,8 +55,8 @@ typedef struct {
 } Flags;
 
 extern Menu *btlTargetMenu;
-extern Menu *D_001703A8;
-extern Menu *D_001703B0;
+extern Menu *btlTargetAllyModel;
+extern Menu *btlTargetEnemyModel;
 extern s32 btlPhase;
 extern s32 btlActingUnit;
 extern Actor btlUnits[];
@@ -225,9 +225,9 @@ void BtlCmdMenuUpdate(void) {
         }
         if (btlTargetMenu->state & 0x40) {
             if (btlUnits[btlTargetMenu->unit->unk58].unk0 < 4) {
-                D_001703A8->unit = (Unit *)((u8 *)D_001703A8->unit + 0x200);
+                btlTargetAllyModel->unit = (Unit *)((u8 *)btlTargetAllyModel->unit + 0x200);
             } else {
-                D_001703B0->unit = (Unit *)((u8 *)D_001703B0->unit - 0x200);
+                btlTargetEnemyModel->unit = (Unit *)((u8 *)btlTargetEnemyModel->unit - 0x200);
             }
         }
         switch (btlTargetMenu->phase) {

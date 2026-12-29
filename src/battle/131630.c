@@ -100,10 +100,10 @@ struct CameraShot {
 };
 extern CameraShot btlCameraShot;
 extern BattleCamera btlCamera;
-extern s32 *D_0016F548;
-extern u32 *D_0016F54C[];
-extern s32 *D_0016F550;
-extern u32 *D_0016F554;
+extern s32 *btlDropCoinModel;
+extern u32 *btlDropCoinTextures[];
+extern s32 *btlDropCoinModelKind1;
+extern u32 *btlDropCoinTexturesKind1;
 extern void *PackEntry(void *, s32);
 extern u32 *BtlChunkUnpackAlloc(void *);
 extern void BtlTexListLoadPack(void *, u32 *);
@@ -111,13 +111,13 @@ extern void BtlTexListLoadPack(void *, u32 *);
 void BtlDropModelsLoad(void *pack) {
     void *entry;
     entry = PackEntry(pack, 7);
-    D_0016F54C[0] = BtlChunkUnpackAlloc(&entry);
-    D_0016F548 = BtlChunkUnpackAlloc(&entry);
-    *D_0016F548 &= 0xFFFFFFF8;
+    btlDropCoinTextures[0] = BtlChunkUnpackAlloc(&entry);
+    btlDropCoinModel = BtlChunkUnpackAlloc(&entry);
+    *btlDropCoinModel &= 0xFFFFFFF8;
     entry = PackEntry(pack, 8);
-    D_0016F554 = BtlChunkUnpackAlloc(&entry);
-    D_0016F550 = BtlChunkUnpackAlloc(&entry);
-    *D_0016F550 &= 0xFFFFFFF8;
-    BtlTexListLoadPack(pack, D_0016F54C[0]);
-    BtlTexListLoadPack(pack, D_0016F554);
+    btlDropCoinTexturesKind1 = BtlChunkUnpackAlloc(&entry);
+    btlDropCoinModelKind1 = BtlChunkUnpackAlloc(&entry);
+    *btlDropCoinModelKind1 &= 0xFFFFFFF8;
+    BtlTexListLoadPack(pack, btlDropCoinTextures[0]);
+    BtlTexListLoadPack(pack, btlDropCoinTexturesKind1);
 }

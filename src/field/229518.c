@@ -68,7 +68,7 @@ typedef struct {
 } View;
 
 extern View gFieldDisplay;
-extern f32 D_00239E14;
+extern f32 gCamZoom;
 extern EmitterTable *gParticleEmitterList;
 extern NJS_TEXTURE_VTX *gFieldWorkBuffer;
 extern void MtxTransformFull(Vec4 *, Vec4 *);
@@ -94,7 +94,7 @@ void ParticleDrawQuads(void) {
     aspect = gFieldDisplay.aspect;
     distance = gFieldDisplay.distance;
     cx = gFieldDisplay.cx;
-    zoom = D_00239E14;
+    zoom = gCamZoom;
     cy = gFieldDisplay.cy;
     quad.u1 = 0.0f;
     quad.v1 = 0.0f;
@@ -162,7 +162,7 @@ void ParticleDrawQuads(void) {
                 quad.y1 = y - size;
                 quad.x2 = x + size;
                 quad.y2 = y + size;
-                (*(void (**)(NJS_QUAD_TEXTURE *, f32)) func_002585F8Slot)(&quad, near);
+                (*(void (**)(NJS_QUAD_TEXTURE *, f32)) thDrawQuadTextureProjectedSlot)(&quad, near);
                 njQuadTextureEnd();
             }
         }

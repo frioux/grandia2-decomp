@@ -26,43 +26,43 @@ typedef struct Party {
     s16 unk0;
     s16 count;
 } Party;
-extern u8 D_00238D56;
-extern f32 D_00238DD8[];
+extern u8 gChrTenantIconShown;
+extern f32 gChrTenantIcon[];
 extern Party gParty;
 extern u8 gMsgTexList[];
-extern u8 D_00242258[];
-extern u8 D_00246DC0[];
-extern u8 D_00246DB0[];
+extern u8 gFieldStatusIconAnim[];
+extern u8 gPartyStatusNew[];
+extern u8 gPartyStatusSeen[];
 extern Member *gMembers;
 
 s32 ScriptFlagTestBit(s32, s32, s32);
 Chr *PartyMemberGet(s32);
 
-void func_001DA7D0(void) {
+void FieldHeadIconsDraw(void) {
     Text t;
     s32 i;
     s32 k;
-    if (D_00238D56 != 0) {
+    if (gChrTenantIconShown != 0) {
         t.scale[0] = 1.0f;
         t.scale[1] = 1.0f;
         t.unk14 = 0;
         t.unk18 = gMsgTexList;
-        t.unk1C = D_00242258;
-        t.pos[0] = D_00238DD8[0] + 0.0f;
-        t.pos[1] = D_00238DD8[1] + 250.0f;
-        t.pos[2] = D_00238DD8[2] + 0.0f;
-        ((void (*)(Text *, s32, s32)) (*((s32 *) 0x100618)))(&t, (s32) (D_00238DD8[3] - 1.0f), 0x30);
+        t.unk1C = gFieldStatusIconAnim;
+        t.pos[0] = gChrTenantIcon[0] + 0.0f;
+        t.pos[1] = gChrTenantIcon[1] + 250.0f;
+        t.pos[2] = gChrTenantIcon[2] + 0.0f;
+        ((void (*)(Text *, s32, s32)) (*((s32 *) 0x100618)))(&t, (s32) (gChrTenantIcon[3] - 1.0f), 0x30);
     }
     for (i = 0; i < gParty.count; i++) {
         if (ScriptFlagTestBit(0x19, 0, 1) != 0) {
             Chr *c = PartyMemberGet(i);
             Member *m = &gMembers[c->member - 1];
-            u8 *seen = &D_00246DB0[i];
+            u8 *seen = &gPartyStatusSeen[i];
             if (m->status != (*seen)) {
-                D_00246DC0[i] = m->status & (~(*seen));
+                gPartyStatusNew[i] = m->status & (~(*seen));
                 *seen = m->status;
             }
-            if (D_00246DC0[i] != 0) {
+            if (gPartyStatusNew[i] != 0) {
                 Model *model = c->model;
                 t.scale[0] = 2.0f;
                 t.scale[1] = 2.0f;
@@ -71,15 +71,15 @@ void func_001DA7D0(void) {
                 t.pos[2] = model->pos[2] + 0.0f;
                 t.unk14 = 0;
                 t.unk18 = gMsgTexList;
-                t.unk1C = D_00242258;
+                t.unk1C = gFieldStatusIconAnim;
                 for (k = 0; k < 8; k++) {
-                    if ((D_00246DC0[i] >> k) & 1) {
+                    if ((gPartyStatusNew[i] >> k) & 1) {
                         ((void (*)(Text *, s32, s32)) (*((s32 *) 0x100618)))(&t, k, 0x30);
                     }
                 }
             }
         } else {
-            D_00246DC0[i] = 0;
+            gPartyStatusNew[i] = 0;
         }
     }
 }

@@ -26,7 +26,7 @@ extern f32 btlFogNear;
 extern f32 btlFogFar;
 extern EnvStage envStageParam;
 extern s32 btlFogTable[];
-extern f32 D_00165720;
+extern f32 btlCameraShotDistance;
 extern s32 btlFogPending;
 extern char D_001669A8[];
 extern char D_001669B0[];
@@ -105,7 +105,7 @@ void DebugEnvPage(void) {
                 break;
         }
         if (btlDebugCursor < 5) {
-            func_002590D8(btlFogTable, btlFogNear * BtlCamFovScale(), (btlFogFar - D_00165720) + (D_00165720 * BtlCamFovScale()));
+            njGenerateFogTable3(btlFogTable, btlFogNear * BtlCamFovScale(), (btlFogFar - btlCameraShotDistance) + (btlCameraShotDistance * BtlCamFovScale()));
             btlFogPending = 1;
         }
     }

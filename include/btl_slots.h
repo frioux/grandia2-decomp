@@ -378,8 +378,8 @@ extern unsigned char BtlCircleSegIntersectSlot[];
 #define BtlCircleSegIntersect (*(s32 (**)(s32, s32, s32))BtlCircleSegIntersectSlot)
 extern unsigned char UtilFillWordsSlot[];
 #define UtilFillWords (*(s32 (**)(s32, s32, s32))UtilFillWordsSlot)
-extern unsigned char KeyListFindSlot[];
-#define KeyListFind (*(s32 (**)(s32, s32, s32))KeyListFindSlot)
+extern unsigned char BtlMotionEventFindSlot[];
+#define BtlMotionEventFind (*(s32 (**)(s32, s32, s32))BtlMotionEventFindSlot)
 extern unsigned char BtlUnitTurnToTargetSlot[];
 #define BtlUnitTurnToTarget (*(s32 (**)(s32))BtlUnitTurnToTargetSlot)
 extern unsigned char BtlUnitAttackReachesSlot[];

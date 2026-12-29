@@ -8,7 +8,7 @@ typedef struct { s32 w[3]; } Block12;
 extern u8 btlUnitsPtr[];
 extern s32 func_01170108(s32);
 extern s32 func_011704C8(s32);
-extern s32 func_01170F18();
+extern s32 BtlMod117Draw();
 extern s32 func_011714B0(s32);
 extern s32 BtlMod117CameraShot();
 
@@ -54,7 +54,7 @@ void func_011705B0(s32 a0) {
             M(s32, a0, 0x34) = 0;
             M(s32, a0, 0x54)++;
         case 1:
-            if (KeyListFind(a0, 3, 0)) {
+            if (BtlMotionEventFind(a0, 3, 0)) {
                 M(s32, *(s32 *)v4, 0x18) = M(s32, a0, 0xa8);
                 v10 = UnitPartPosition(*(s32 *)a0, 31);
                 M(f32, *(s32 *)v4, 0x8) = M(f32, v4, 0x40) = M(f32, v4, 0x30) = *(f32 *)v10;
@@ -67,7 +67,7 @@ void func_011705B0(s32 a0) {
                 PointTrailSetColors(M(s32, v4, 0x2c), 0xff708078, 0x708078);
                 M(s32, v4, 0x50) = 0;
                 M(s32, v4, 0x60) = 0;
-                M(s32, a0, 0x104) = func_01170F18;
+                M(s32, a0, 0x104) = BtlMod117Draw;
                 M(s32, a0, 0x54)++;
             }
             break;

@@ -55,7 +55,7 @@ extern void PartyPadMove(s32 pad, void *arg1);
 extern void PartyMemberUpdateModel(Member *m, s32 order);
 extern void PartyLeaderPhysics(Member *m);
 extern void PartyMemberPhysics(Member *m);
-extern void func_001CD498(s32 arg0);
+extern void PartyGuestPhysics(s32 arg0);
 extern s32 PartyGetMemberById(s32 arg0);
 extern u8 camField[];
 extern Party *gPartyStatePtr;
@@ -284,5 +284,5 @@ void PartyUpdate(Party *arg0) {
         }
     }
     while (0);
-    func_001CD498(PartyGetMemberById(9));
+    PartyGuestPhysics(PartyGetMemberById(9));
 }

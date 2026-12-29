@@ -32,8 +32,8 @@ extern s32 btlPauseState;
 extern s32 btlPhase;
 extern s32 btlPhaseStep;
 extern s32 btlFrameCount;
-extern s32 D_00165678;
-extern f32 D_001655AC;
+extern s32 btlVictoryVariant;
+extern f32 btlChar3GaugeStart;
 extern Unk1656D0 btlChar3Gauge;
 extern volatile s32 btlElapsedVblanks;
 extern f32 btlStepsToRun;
@@ -46,7 +46,7 @@ extern void EnvStageLoad(void);
 extern void SoundLoadBanks(void);
 extern void BattleLoad(void);
 extern void BtlCamInit(void);
-extern void func_001215C0(void);
+extern void EnvLightReset(void);
 extern void EnvFlareInit(void);
 extern void EnvShadowInit(void);
 extern void BtlUnitsInit(void);
@@ -158,7 +158,7 @@ void BtlLoad(void) {
             return;
         }
     }
-    func_001215C0();
+    EnvLightReset();
     EnvFlareInit();
     EnvShadowInit();
     BtlUnitsInit();
@@ -196,9 +196,9 @@ void BtlLoad(void) {
     btlFrameCount = 0;
     btlElapsedVblanks = 1;
     btlStepsToRun = 0.0f;
-    D_00165678 = 0;
+    btlVictoryVariant = 0;
     if (btlRageDisabled == 0) {
-        btlChar3Gauge.unk0 = D_001655AC;
+        btlChar3Gauge.unk0 = btlChar3GaugeStart;
     } else {
         btlChar3Gauge.unk0 = 0.0f;
     }

@@ -3,7 +3,7 @@
 extern s32 gSaveData;
 extern s32 gNoteLogCount;
 
-void func_002076E8(void) {
+void ScriptVarArea32Clear(void) {
     s32 var_a0;
     s8 *var_v0;
 
@@ -16,7 +16,7 @@ void func_002076E8(void) {
     } while (var_a0 >= 0);
 }
 
-void func_00207720(void) {
+void ScriptVarArea8Clear(void) {
     s32 var_a0;
     s8 *var_v0;
 

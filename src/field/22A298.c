@@ -33,8 +33,8 @@ typedef struct {
 
 extern s8 gFieldPlayFramesThisTick;
 extern WipeVert *gFieldWorkBuffer;
-extern Shard *D_0023B378;
-extern Point (*D_002497D0)[21];
+extern Shard *gGphWipeShards;
+extern Point (*gGphWipeShatterPoints)[21];
 extern void *FieldHeapAlloc(s32);
 extern void FieldHeapFree(void *);
 extern void GphWipeShardSet(Shard *, Point *, Point *, Point *);
@@ -54,7 +54,7 @@ void GphWipeShatterDraw(Wipe *wipe) {
 
     switch (wipe->state) {
     case 0:
-        D_002497D0 = (Point(*)[21]) gFieldWorkBuffer;
+        gGphWipeShatterPoints = (Point(*)[21]) gFieldWorkBuffer;
         p = (f32 *) gFieldWorkBuffer;
         y = 0.0f;
         *p++ = 0.0f;
@@ -88,11 +88,11 @@ void GphWipeShatterDraw(Wipe *wipe) {
         }
         *p++ = 640.0f;
         *p++ = 480.0f;
-        points = D_002497D0;
-        if (D_0023B378 == NULL) {
-            D_0023B378 = FieldHeapAlloc(672 * sizeof(Shard));
+        points = gGphWipeShatterPoints;
+        if (gGphWipeShards == NULL) {
+            gGphWipeShards = FieldHeapAlloc(672 * sizeof(Shard));
         }
-        p = (f32 *) D_0023B378;
+        p = (f32 *) gGphWipeShards;
         for (j = 0; j < 15; j++) {
             for (i = 0; i < 20; i++) {
                 shard = (Shard *) p;
@@ -109,7 +109,7 @@ void GphWipeShatterDraw(Wipe *wipe) {
             left = 9;
             while (left != 0) {
                 n = syRand() * (1.0f / 32768.0f) * 600.0f;
-                shard = &D_0023B378[n];
+                shard = &gGphWipeShards[n];
                 if (shard->flags & 1) {
                     shard->flags = 0;
                     left--;
@@ -136,14 +136,14 @@ void GphWipeShatterDraw(Wipe *wipe) {
         }
         if (time >= 60.0f) {
             wipe->active = 0;
-            FieldHeapFree(D_0023B378);
-            D_0023B378 = NULL;
+            FieldHeapFree(gGphWipeShards);
+            gGphWipeShards = NULL;
             wipe->state = 2;
             return;
         }
     }
     v = gFieldWorkBuffer;
-    shard = D_0023B378;
+    shard = gGphWipeShards;
     for (j = 0; j < 600; j++) {
         if (shard->flags == 0) {
             shard++;

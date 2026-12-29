@@ -101,7 +101,7 @@ extern void BtlChrMoveLoadUpdate(Actor *);
 extern void UnitEffectSetState(s32, s32);
 extern void VoicePlayStored(void);
 extern void EffectAdvanceStep(void);
-extern s32 KeyListFind(Actor *, s32, s32);
+extern s32 BtlMotionEventFind(Actor *, s32, s32);
 extern void EffectLoad(s32, Actor *, f32);
 extern void MessageShow(u8 *, s32, s32);
 extern void SoundSetVolume(s32, s32, s32);
@@ -241,7 +241,7 @@ void BtlChrStateMagic(Actor *actor) {
             actor->last = actor->end;
             actor->step++;
         case 1:
-            if (KeyListFind(actor, 3, 0)) {
+            if (BtlMotionEventFind(actor, 3, 0)) {
                 EffectAdvanceStep();
                 actor->step++;
             }

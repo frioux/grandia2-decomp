@@ -4,9 +4,9 @@
 extern void IpGaugeUpdate();
 extern void IpPanelFrameUpdate();
 extern void BtlHudDmgUpdate();
-extern s32 IpPanelDraw();
-extern s32 func_00133470();
-extern s32 IpGaugeDraw();
+extern s32 BtlRadarDraw();
+extern s32 IpTurnBarDraw();
+extern s32 IpStatusPanelsDraw();
 extern s32 BtlHudDmgDraw();
 extern s32 btlHudHideFlags;
 
@@ -27,16 +27,16 @@ void BtlHudDraw(void) {
         new_var = 4;
         var_v0 = temp_v1 & new_var;
         if (temp_v1 & 1) {
-            IpPanelDraw();
+            BtlRadarDraw();
             ;
         }
         var_v0_2 = btlHudHideFlags & 2;
         if ((btlHudHideFlags & 4) != 0) {
-            IpGaugeDraw();
+            IpStatusPanelsDraw();
             ;
         }
         if ((btlHudHideFlags & 2) != 0) {
-            func_00133470();
+            IpTurnBarDraw();
             var_v0_3 = btlHudHideFlags & 8;
         }
         var_v0_3 = btlHudHideFlags & 8;

@@ -40,31 +40,31 @@ typedef struct {
 
 extern Party btlParty[];
 extern s32 *btlReadBuffer;
-extern void *D_001657F0;
-extern TexName D_00165E00[];
-extern TexList D_00165E40;
-extern s32 D_00170904;
-extern s32 D_00170908;
-extern s32 D_00165678;
-extern s32 D_0016B998[][3];
+extern void *btlExitBank;
+extern TexName btlResultPortraitTexNames[];
+extern TexList btlResultPortraitTexList;
+extern s32 btlSpellPortraitStep;
+extern s32 btlSpellPortraitIndex;
+extern s32 btlVictoryVariant;
+extern s32 btlSpellVoiceStreams[][3];
 extern s32 ArchiveReadAsync(s32, s32, void *);
 extern void *PackEntry(s32 *, s32);
 extern void *PackEntryCopy(s32 *, s32);
 extern void BattleFree(void *);
 extern void VoicePlayStream(s32);
 
-void SpellPortraitLoad(Actor *actor) {
+void ResultPortraitLoad(Actor *actor) {
     Cast *cast = actor->cast;
     ActorData *data = actor->data;
 
     switch (cast->state) {
     case 1:
-        switch (D_00170904) {
+        switch (btlSpellPortraitStep) {
         case 1:
             if (ArchiveReadAsync(2, 0x11, 0) != 0) {
                 TexInfo infos[5];
                 TexInfo *info = infos;
-                TexName *name = D_00165E00;
+                TexName *name = btlResultPortraitTexNames;
                 Party *party = btlParty;
                 s32 i;
 
@@ -98,23 +98,23 @@ void SpellPortraitLoad(Actor *actor) {
                     ((void (*)(TexName *, TexInfo *, s32, s32)) * (s32 *)njSetTextureNameSlot)(
                         name, info, 0, 0x40000000);
                 }
-                D_00165E40.names = D_00165E00;
-                D_00165E40.count = 5;
-                D_00170904++;
-                D_00170908 = 0;
+                btlResultPortraitTexList.names = btlResultPortraitTexNames;
+                btlResultPortraitTexList.count = 5;
+                btlSpellPortraitStep++;
+                btlSpellPortraitIndex = 0;
             }
             break;
         case 2:
-            if (D_00170908 < 5) {
+            if (btlSpellPortraitIndex < 5) {
                 TexList list;
 
-                list.names = &D_00165E00[D_00170908];
+                list.names = &btlResultPortraitTexNames[btlSpellPortraitIndex];
                 list.count = 1;
                 ((s32 (*)(TexList *)) * (s32 *)njLoadTextureSlot)(&list);
-                D_00170908++;
+                btlSpellPortraitIndex++;
             } else {
-                D_00170904 = 1;
-                D_001657F0 = PackEntryCopy(btlReadBuffer, 8);
+                btlSpellPortraitStep = 1;
+                btlExitBank = PackEntryCopy(btlReadBuffer, 8);
                 BattleFree(btlReadBuffer);
                 cast->state++;
             }
@@ -122,7 +122,7 @@ void SpellPortraitLoad(Actor *actor) {
         }
         break;
     case 2:
-        VoicePlayStream(D_0016B998[data->record - 1][D_00165678]);
+        VoicePlayStream(btlSpellVoiceStreams[data->record - 1][btlVictoryVariant]);
         cast->state++;
         break;
     case 3: {

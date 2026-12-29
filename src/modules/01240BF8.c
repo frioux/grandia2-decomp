@@ -9,7 +9,7 @@ extern s32 func_01240168(s32);
 extern s32 func_01240748(s32);
 extern s32 func_01240838(s32, s32);
 extern s32 func_01241258(s32, s32);
-extern s32 func_012426F8();
+extern s32 BtlMod124Draw();
 extern s32 BtlMod124CameraShot2();
 extern s32 BtlMod124CameraShot();
 extern s32 BtlMod124CameraShot3();
@@ -60,9 +60,9 @@ void func_01240BF8(s32 a0) {
             M(s32, a0, 0x34) = 0;
             M(s32, a0, 0x54)++;
         case 1:
-            if (KeyListFind(a0, 3, 0)) {
+            if (BtlMotionEventFind(a0, 3, 0)) {
                 func_01240838(a0, v4);
-                M(s32, a0, 0x104) = func_012426F8;
+                M(s32, a0, 0x104) = BtlMod124Draw;
                 M(s32, v4, 0x170) = 0;
                 M(s32, v4, 0x16c) = 0;
                 M(s32, a0, 0x4c) = 0;

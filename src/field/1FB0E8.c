@@ -49,7 +49,7 @@ void FieldBattleRun(void) {
 }
 
 extern s32 gBattleLoadStep; /* the load's step */
-extern s32 gBattleDataBuffer;
+extern s32 gBattleBuffer;
 extern s32 gBattleDataRead;
 
 extern u8 FieldReadStart(s32 partition, s32 file, void *(*alloc)(s32));
@@ -82,7 +82,7 @@ void FieldBattleLoadTick(void) {
             s32 sectors = FieldReadSectors(gBattleDataRead);
             void *data = FieldReadData(gBattleDataRead);
 
-            (*(void (**)(s32, void *, u32))njMemCopySQSlot)(gBattleDataBuffer, data, (u32)(sectors << 11) >> 5);
+            (*(void (**)(s32, void *, u32))njMemCopySQSlot)(gBattleBuffer, data, (u32)(sectors << 11) >> 5);
             FieldHeapFree(data);
             FieldReadFree(gBattleDataRead);
             gBattleLoadStep++;

@@ -8,11 +8,11 @@ typedef union {
     f32 value;
     u32 word;
 } ieee_float_shape_type;
-extern const f32 D_003FF740[];
+extern const f32 __kernel_tanf_T[];
 #define one ((f32)1.0000000000e+00)
 #define pio4 ((f32)7.8539812565e-01)
 #define pio4lo ((f32)3.7748947079e-08)
-#define T D_003FF740
+#define T __kernel_tanf_T
 f32 __kernel_tanf(f32 x, f32 y, int iy) {
     f32 z, r, v, w, s;
     s32 ix, hx;

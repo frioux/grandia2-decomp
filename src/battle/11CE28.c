@@ -86,7 +86,7 @@ extern f32 btlUnitHpDrainRate[];
 extern f32 btlUnitMpDrainRate[];
 extern s32 btlUnitDamageIgnore[];
 extern f32 btlUnitMpAbsorb[];
-extern f32 D_00167660[];
+extern f32 btlSpeedStageRates[];
 extern f32 btlChar3Gauge[];
 extern s32 btlUnitPendingReflect[];
 extern void BtlUnitSetState(Unit0011CE28 *, s32);
@@ -240,7 +240,7 @@ void BtlHitResolve(Unit0011CE28 *attacker, Unit0011CE28 *target, s32 facing) {
         }
         if (changed > 0) {
             if (changed & 8) {
-                vital->speed = D_00167660[vital->buffs[3] + 5];
+                vital->speed = btlSpeedStageRates[vital->buffs[3] + 5];
             }
             BtlHudStatChangeShow(target, changed);
             value -= vital->buffs[0];

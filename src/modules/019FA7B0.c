@@ -10,7 +10,7 @@ extern s32 BtlMod19FMoveRelease(s32);
 extern s32 BtlMod19FMoveFinish(s32);
 extern s32 func_019F9EF8(s32);
 extern s32 func_019FA5C0(s32);
-extern s32 func_019FB100();
+extern s32 BtlMod19FUnit4Attack2Draw();
 extern s32 func_019FB878(s32);
 extern s32 func_019FB968(s32);
 extern s32 func_019FC0E0(s32);
@@ -81,22 +81,22 @@ void func_019FA7B0(s32 a0) {
             M(f32, a0, 0x40) = M(f32, a0, 0x44);
             M(s32, a0, 0x34) = 0;
             M(s32, v4, 0x394) = 1;
-            M(s32, a0, 0x104) = func_019FB100;
+            M(s32, a0, 0x104) = BtlMod19FUnit4Attack2Draw;
             M(s32, a0, 0x54)++;
         case 1:
-            if (KeyListFind(a0, 3, 0)) {
+            if (BtlMotionEventFind(a0, 3, 0)) {
                 CameraStart(0, 32, a0, BtlMod19FCameraShot7);
                 M(s32, a0, 0x54)++;
             }
             break;
         case 2:
-            if (KeyListFind(a0, 3, 0)) {
+            if (BtlMotionEventFind(a0, 3, 0)) {
                 CameraStart(0, 18, a0, BtlMod19FCameraShot8);
                 M(s32, a0, 0x54)++;
             }
             break;
         case 3:
-            if (KeyListFind(a0, 3, 0)) {
+            if (BtlMotionEventFind(a0, 3, 0)) {
                 func_019FB878(a0);
                 M(s32, a0, 0x54)++;
             }
@@ -111,7 +111,7 @@ void func_019FA7B0(s32 a0) {
             }
             break;
         case 5:
-            if (KeyListFind(a0, 3, 0)) {
+            if (BtlMotionEventFind(a0, 3, 0)) {
                 func_019FC1F0(a0);
                 M(s32, a0, 0x54)++;
             }

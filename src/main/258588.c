@@ -36,7 +36,7 @@ extern f32 thProjectDepth(f32, f32, f32);
 extern s32 thTexMemListFind(s32);
 extern void __th_PolygonEntry(s32, s32, void *, s32, s32);
 
-void func_002585F8(Rect *r, f32 depth) {
+void thDrawQuadTextureProjected(Rect *r, f32 depth) {
     Vertex v[2];
     s32 texture = 0;
     f32 ox = njDisplayOffsetX + 2048.0f;

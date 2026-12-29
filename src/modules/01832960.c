@@ -74,7 +74,7 @@ void func_01832960(s32 a0) {
                 }
                 BtlUnitMoveDir(a0, ((M(s32, a0, 0xa8)) + 0x8000), M(f32, a0, 0x68), 3);
             }
-            if (KeyListFind(a0, 2, 0)) {
+            if (BtlMotionEventFind(a0, 2, 0)) {
                 M(s32, a0, 0x3c) = 0;
             }
             if (M(f32, a0, 0x3c) <= 0.0f) {

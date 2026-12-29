@@ -19,8 +19,8 @@ typedef struct {
 
 extern u8 *gFldLightViewList;
 extern u8 *gFldPointLights;
-extern f32 D_00249460[3];
-extern f32 D_00249470[3];
+extern f32 gLightSpecThreshold[3];
+extern f32 gLightSpecOffset[3];
 extern f32 gFldLightDiffuseIntensity;
 extern f32 gFldLightAmbientIntensity;
 extern f32 gFldLightColorR;
@@ -69,7 +69,7 @@ void FldPointLightApplyGlobal(void) {
     njCnkSetGaMultiExtraColor(src->scale[0], src->scale[1], src->scale[2]);
     njCnkSetEasyMultiLightMatrices();
     njCnkSetSimpleMultiLightMatrices();
-    SpecSetOffset(D_00249470[0], D_00249470[1], D_00249470[2]);
-    SpecSetThreshold(D_00249460[0], D_00249460[1], D_00249460[2]);
+    SpecSetOffset(gLightSpecOffset[0], gLightSpecOffset[1], gLightSpecOffset[2]);
+    SpecSetThreshold(gLightSpecThreshold[0], gLightSpecThreshold[1], gLightSpecThreshold[2]);
     njCnkSetGaMultiLightMatrices();
 }

@@ -106,15 +106,15 @@ typedef struct {
 } Kind;
 
 extern Kind *btlChrParams;
-extern Skill *D_00161B10;
+extern Skill *gSkills;
 extern f32 btlUnitKnockbackScale[];
 extern s32 btlUnitSpTakeBonus[];
 extern f32 btlUnitHpDrainRate[];
 extern f32 btlUnitMpDrainRate[];
 extern s32 btlUnitSpAttackBonus[];
-extern s32 D_00165F38[];
-extern s32 D_00165F68[];
-extern s32 D_00165F98[];
+extern s32 btlUnitSpecialPowerBonus[];
+extern s32 btlUnitHitAttackDown[];
+extern s32 btlUnitHitDefenseDown[];
 extern s32 btlUnitDamageIgnore[];
 extern f32 btlUnitHpRegen[];
 extern f32 btlUnitSpCostRate[];
@@ -128,9 +128,9 @@ extern f32 btlUnitMpAbsorb[];
 extern f32 btlUnitCastBonus[];
 extern f32 btlUnitRecoveryBonus[];
 extern f32 btlUnitItemRecoveryCut[];
-extern s32 D_00166178[];
-extern s32 D_00166188[];
-extern s32 D_00166198[];
+extern s32 btlUnitDropBonus[];
+extern s32 btlUnitHeavyHitBonus[];
+extern s32 btlUnitSchool4StunBonus[];
 extern u8 *gItems;
 extern void BtlUnitAbilityApply(Actor *, Sheet *, s32);
 
@@ -166,9 +166,9 @@ void ActorCalcPartySheet(Actor *actor, Sheet *sheet, Level *level) {
     btlUnitHpDrainRate[actor->index] = 0.0f;
     btlUnitMpDrainRate[actor->index] = 0.0f;
     btlUnitSpAttackBonus[actor->index] = 0;
-    D_00165F38[actor->index] = 0;
-    D_00165F68[actor->index] = 0;
-    D_00165F98[actor->index] = 0;
+    btlUnitSpecialPowerBonus[actor->index] = 0;
+    btlUnitHitAttackDown[actor->index] = 0;
+    btlUnitHitDefenseDown[actor->index] = 0;
     btlUnitDamageIgnore[actor->index] = 0;
     btlUnitHpRegen[actor->index] = 0.0f;
     btlUnitSpCostRate[actor->index] = 1.0f;
@@ -182,9 +182,9 @@ void ActorCalcPartySheet(Actor *actor, Sheet *sheet, Level *level) {
     btlUnitCastBonus[actor->index] = 0.0f;
     btlUnitRecoveryBonus[actor->index] = 0.0f;
     btlUnitItemRecoveryCut[actor->index] = 0.0f;
-    D_00166178[actor->index] = 0;
-    D_00166188[actor->index] = 0;
-    D_00166198[actor->index] = 0;
+    btlUnitDropBonus[actor->index] = 0;
+    btlUnitHeavyHitBonus[actor->index] = 0;
+    btlUnitSchool4StunBonus[actor->index] = 0;
     {
         s32 i;
 
@@ -223,7 +223,7 @@ void ActorCalcPartySheet(Actor *actor, Sheet *sheet, Level *level) {
 
         for (i = 0; i < 6; i++) {
             if (sheet->levels[i] > 0) {
-                skill = &D_00161B10[sheet->skills[i]];
+                skill = &gSkills[sheet->skills[i]];
                 mult = 1;
                 for (j = sheet->levels[i] - 1; j > 0; j--) {
                     mult <<= 1;
@@ -288,13 +288,13 @@ void ActorCalcPartySheet(Actor *actor, Sheet *sheet, Level *level) {
                         sheet->unkC0 += sheet->levels[i];
                         break;
                     case 21:
-                        D_00166178[actor->index] += sheet->levels[i] * 2;
+                        btlUnitDropBonus[actor->index] += sheet->levels[i] * 2;
                         break;
                     case 22:
-                        D_00166188[actor->index] += sheet->levels[i] * 1000;
+                        btlUnitHeavyHitBonus[actor->index] += sheet->levels[i] * 1000;
                         break;
                     case 23:
-                        D_00166198[actor->index] += sheet->levels[i] * 1000;
+                        btlUnitSchool4StunBonus[actor->index] += sheet->levels[i] * 1000;
                         break;
                     }
                 }

@@ -12,8 +12,8 @@ typedef struct {
     s32 unk20;
     s32 model;
 } Actor;
-extern s32 D_0023B2B8;
-extern s32 D_0023B2BC;
+extern s32 gFieldEntryBackHeading;
+extern s32 gFldGuestFlyStep;
 extern Actor *PartyMemberGet(s32);
 extern Actor *PartyGetMemberById(s32);
 extern void VecRotateY(Vec *, s32);
@@ -21,7 +21,7 @@ extern void FldObjMoveToDirect(Actor *, Vec *, s32, f32);
 extern void ChrObjSetMotionNumberGuest(s32, s32);
 extern void ChrObjSetFlagsGuest(s32, s32, s32);
 
-s32 func_00227B20(Vec *from, s32 unused, s32 step) {
+s32 GuestFlyOffStep(Vec *from, s32 unused, s32 step) {
     Actor *leader;
     Actor *actor;
     s32 model;
@@ -31,7 +31,7 @@ s32 func_00227B20(Vec *from, s32 unused, s32 step) {
     leader = PartyMemberGet(0);
     actor = PartyGetMemberById(9);
     model = actor->model;
-    if (D_0023B2BC == 0) {
+    if (gFldGuestFlyStep == 0) {
         actor->flags |= 0x40;
         ChrObjSetFlagsGuest(model, 0x1C00, 1);
         ChrObjSetFlagsGuest(model, 0x300, 0);
@@ -51,7 +51,7 @@ s32 func_00227B20(Vec *from, s32 unused, s32 step) {
         offset.x = (step - 20) * 8 + 70;
         offset.y = (step - 20) * 15 + 160;
         offset.z = (step - 20) * 18 + 200;
-        VecRotateY(&offset, D_0023B2B8);
+        VecRotateY(&offset, gFieldEntryBackHeading);
         pos.x += offset.x;
         pos.y += offset.y;
         pos.z += offset.z;
@@ -60,7 +60,7 @@ s32 func_00227B20(Vec *from, s32 unused, s32 step) {
         offset.x = (step - 10) * 4 + 30;
         offset.y = (step - 10) * 10 + 60;
         offset.z = (step - 10) * 12 + 80;
-        VecRotateY(&offset, D_0023B2B8);
+        VecRotateY(&offset, gFieldEntryBackHeading);
         pos.x += offset.x;
         pos.y += offset.y;
         pos.z += offset.z;
@@ -69,7 +69,7 @@ s32 func_00227B20(Vec *from, s32 unused, s32 step) {
         offset.x = step * 3;
         offset.y = step * 6;
         offset.z = step * 8;
-        VecRotateY(&offset, D_0023B2B8);
+        VecRotateY(&offset, gFieldEntryBackHeading);
         pos.x += offset.x;
         pos.y += offset.y;
         pos.z += offset.z;
@@ -78,6 +78,6 @@ s32 func_00227B20(Vec *from, s32 unused, s32 step) {
         actor->flags &= ~0x40;
         ChrObjSetFlagsGuest(model, 0x400, 0);
     }
-    D_0023B2BC = step;
+    gFldGuestFlyStep = step;
     return 0;
 }

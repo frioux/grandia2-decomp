@@ -4,15 +4,15 @@
 
 typedef f32 Vec4[4];
 extern Vec4 *gFieldWorkBuffer;
-extern Vec4 D_00238C10[8];
+extern Vec4 gEvtAreaBoxCorners[8];
 extern void MtxTranslate(f32 x, f32 y, f32 z);
 extern void MtxRotateVec(s32 *rot);
 extern void MtxScaleV(f32 *scale);
 extern void MtxTransformFull(f32 *v, f32 *out);
-extern EvtArea *D_00246D84;
+extern EvtArea *gAreaTriggerArea;
 
 /* whether all eight corners of the box, moved by `at`, lie in areas of target 5 */
-s32 func_001D2078(f32 *at, EvtArea *area) {
+s32 AreaTriggerBoxInsideAreas(f32 *at, EvtArea *area) {
     f32 v[4];
     Vec4 *points = gFieldWorkBuffer;
     s32 flag = (s8) area->flags;
@@ -58,7 +58,7 @@ s32 func_001D2078(f32 *at, EvtArea *area) {
     sy *= 0.5f;
     sz *= 0.5f;
     for (i = 0; i < 8; i++) {
-        q = D_00238C10[i];
+        q = gEvtAreaBoxCorners[i];
         v[0] = *q++;
         v[1] = *q++;
         v[2] = *q++;
@@ -82,7 +82,7 @@ s32 func_001D2078(f32 *at, EvtArea *area) {
         for (j = 0; j < n; j++) {
             area = EvtAreaGet(j);
 
-            if (area->target == 5 && area != D_00246D84) {
+            if (area->target == 5 && area != gAreaTriggerArea) {
                 if (EvtAreaHitTest(p, area, 0.0f) != 0) {
                     inside++;
                     break;

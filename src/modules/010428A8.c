@@ -5,7 +5,7 @@
 
 extern u8 D_01045FB8[];
 
-void func_010428A8(s32 a0) {
+void BtlMod103Move166Draw(s32 a0) {
     s32 v4;
     union { u32 w; u8 b[4]; s8 sb[4]; u16 h[2]; s16 sh[2]; } v8;
     s32 vC;

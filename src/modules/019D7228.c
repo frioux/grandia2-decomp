@@ -6,7 +6,7 @@
 extern u8 btlUnitsPtr[];
 extern s32 func_019D6ED0(s32);
 extern s32 func_019D7148(s32);
-extern s32 func_019D7920();
+extern s32 BtlMod19DAttack1Draw();
 extern s32 func_019D7C90(s32, s32, s32);
 extern s32 func_019D7D68(s32);
 extern s32 BtlMod19DCameraShot3();
@@ -63,10 +63,10 @@ void func_019D7228(s32 a0) {
             M(s32, a0, 0x34) = 0;
             M(s32, a0, 0x54)++;
         case 1:
-            if (KeyListFind(a0, 3, 0)) {
+            if (BtlMotionEventFind(a0, 3, 0)) {
                 M(s32, a0, 0x4c) = 0;
                 M(s32, a0, 0x54)++;
-                M(s32, a0, 0x104) = func_019D7920;
+                M(s32, a0, 0x104) = BtlMod19DAttack1Draw;
             }
             break;
         case 2:

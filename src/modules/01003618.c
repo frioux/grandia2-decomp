@@ -5,8 +5,8 @@
 
 extern u8 btlUnitsPtr[];
 extern s32 func_01004590(s32);
-extern s32 func_01004C70();
-extern s32 func_01004EB0();
+extern s32 BtlMod100Move62Reaction();
+extern s32 BtlMod100Move62Reaction2();
 extern s32 BtlMod100CameraShot5();
 extern s32 BtlMod100CameraShot6();
 extern s32 BtlMod100CameraShot7();
@@ -85,7 +85,7 @@ void func_01003618(s32 a0) {
                     if (M(s32, (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)btlUnitsPtr))[M(s32, a0, 0x58)]), 0x4)) {
                         UnitHitReaction(vC, (((M(s32, a0, 0xa8)) + 0x8000) & 0xffff), 0.0f, 0);
                     }
-                    BtlUnitSetReactionHandler(vC, func_01004C70);
+                    BtlUnitSetReactionHandler(vC, BtlMod100Move62Reaction);
                     M(s32, a0, 0x60) = ((M(s32, a0, 0x60)) | 2);
                     *(s32 *)v8 = 10;
                     M(f32, v8, 0x18) = 1.0f;
@@ -138,7 +138,7 @@ void func_01003618(s32 a0) {
         M(f32, vC, 0x84) = (M(f32, vC, 0x84) + 2e+01f);
         if (M(s32, v8, 0x4) >= 150) {
             M(s32, v4, 0x154) = 3;
-            BtlUnitSetReactionHandler(vC, func_01004EB0);
+            BtlUnitSetReactionHandler(vC, BtlMod100Move62Reaction2);
             SePlayHeld(0x204, 0);
             M(s32, v8, 0x20) = M(s32, v4, 0x120);
             M(s32, v8, 0x24) = 0;

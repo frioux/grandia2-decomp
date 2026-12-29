@@ -10,7 +10,7 @@ extern void MtxTranslate(f32 x, f32 y, f32 z);
 extern void MtxRotateVec(s32 *rot);
 extern void MtxScaleV(f32 *scale);
 extern void MtxTransformFull(f32 *v, f32 *out);
-extern EvtArea *D_00246D84;
+extern EvtArea *gAreaTriggerArea;
 
 s32 func_001D1DF0(f32 *at, EvtArea *area) {
     f32 v[4];
@@ -80,7 +80,7 @@ s32 func_001D1DF0(f32 *at, EvtArea *area) {
     for (i = 0; i < 8; i++) {
         for (j = 0; j < n; j++) {
             area = EvtAreaGet(j);
-                if (area->target == 2 && area != D_00246D84) {
+                if (area->target == 2 && area != gAreaTriggerArea) {
                     if (EvtAreaHitTest(p, area, 18.0f) != 0) {
                         hit = 1;
                         break;

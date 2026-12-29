@@ -45,8 +45,8 @@ typedef struct {
     Script1D72C8 *table[5][5];
 } Act1D72C8;
 typedef s32 (*Command1D72C8Fn)(Script1D72C8 *script, Act1D72C8 *o, s32 arg2, s32 arg3);
-extern s16 D_00238D18[];
-extern Command1D72C8Fn D_00238CA0[];
+extern s16 gChrTenantOpRunsAtOnce[];
+extern Command1D72C8Fn gChrTenantOpFuncs[];
 extern void ChrTenantSoundPlayAt(s32 sound, f32 *pos);
 extern void ChrTenantAiSetMode(Act1D72C8 *o, s32 state);
 extern s32 ChrTenantCanSeeLeader(Act1D72C8 *o);
@@ -138,7 +138,7 @@ advance:
         return;
 check:
         op = ops[o->pc * 3];
-        if (D_00238D18[op] != 1) {
+        if (gChrTenantOpRunsAtOnce[op] != 1) {
             return;
         }
 body:
@@ -160,7 +160,7 @@ body:
         if (op < 0) {
             return;
         }
-        if (D_00238CA0[op] == 0) {
+        if (gChrTenantOpFuncs[op] == 0) {
             return;
         }
         if (o->sub != 0) {
@@ -183,7 +183,7 @@ body:
                 arg2 += 2;
             }
         }
-        running = D_00238CA0[op](script, o, arg2, arg3);
+        running = gChrTenantOpFuncs[op](script, o, arg2, arg3);
         if (ChrTenantCheckLeaveArea(o, script) != 0) {
             return;
         }

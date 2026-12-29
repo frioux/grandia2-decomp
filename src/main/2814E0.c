@@ -9,13 +9,13 @@ typedef union {
 #define GET_FLOAT_WORD(i, d) do { ieee_float_shape_type gf_u; gf_u.value = (d); (i) = gf_u.word; } while (0)
 #define SET_FLOAT_WORD(d, i) do { ieee_float_shape_type sf_u; sf_u.word = (i); (d) = sf_u.value; } while (0)
 
-extern const f32 D_003FF068[];
-extern const f32 D_003FF080[];
-extern const f32 D_003FF088[];
+extern const f32 __ieee754_expf_halF[];
+extern const f32 __ieee754_expf_ln2HI[];
+extern const f32 __ieee754_expf_ln2LO[];
 
-#define halF D_003FF068
-#define ln2HI D_003FF080
-#define ln2LO D_003FF088
+#define halF __ieee754_expf_halF
+#define ln2HI __ieee754_expf_ln2HI
+#define ln2LO __ieee754_expf_ln2LO
 
 f32 __ieee754_expf(f32 x) {
     f32 y, hi, lo, c, t;

@@ -38,9 +38,9 @@ typedef struct {
 typedef struct {
     u8 bytes[0x10];
 } Half;
-extern u32 D_002E7F30[];
-extern u32 D_002E7FB0[];
-extern u32 D_002E8030[];
+extern u32 pvrSwizzle4PageOrder[];
+extern u32 pvrSwizzle4PageColumn[];
+extern u32 pvrSwizzle4PageRow[];
 extern void *memset(void *, s32, u32);
 extern s32 pvrSwizzle4Block(u8 *, u8 *);
 
@@ -65,7 +65,7 @@ s32 pvrSwizzle4Page(s32 width, s32 height, u8 *in, u8 *out) {
     memset(done, 0, 0x100);
     for (y = 0; y < rows; y++) {
         for (x = 0; x < columns; x++) {
-            which = D_002E7F30[y * columns + x];
+            which = pvrSwizzle4PageOrder[y * columns + x];
             src = in + y * (width64 << 4) + x * 0x10;
             to = block;
             for (i = 0; i < 0x10; i++) {
@@ -74,7 +74,7 @@ s32 pvrSwizzle4Page(s32 width, s32 height, u8 *in, u8 *out) {
                 src += 0x40;
             }
             pvrSwizzle4Block(block, done);
-            dst = out + D_002E8030[which] * (pitch << 3) + D_002E7FB0[which] * 0x20;
+            dst = out + pvrSwizzle4PageRow[which] * (pitch << 3) + pvrSwizzle4PageColumn[which] * 0x20;
             from = done;
             for (i = 0; i < 8; i++) {
                 *(Row *) dst = *(Row *) from;
@@ -86,9 +86,9 @@ s32 pvrSwizzle4Page(s32 width, s32 height, u8 *in, u8 *out) {
     return 0;
 }
 
-extern s32 D_002E80B0[];
-extern s32 D_002E81B0[];
-extern s32 D_002E8130[];
+extern s32 pvrUnswizzle4PageOrder[];
+extern s32 pvrUnswizzle4PageRow[];
+extern s32 pvrUnswizzle4PageColumn[];
 
 /* The inverse of pvrSwizzle4Page. */
 s32 pvrUnswizzle4Page(s32 width, s32 height, u8 *out, u8 *in) {
@@ -111,8 +111,8 @@ s32 pvrUnswizzle4Page(s32 width, s32 height, u8 *out, u8 *in) {
     memset(block, 0, 0x100);
     for (y = 0; y < rows; y++) {
         for (x = 0; x < columns; x++) {
-            which = D_002E80B0[y * columns + x];
-            src = in + D_002E81B0[which] * (pitch << 3) + D_002E8130[which] * 0x20;
+            which = pvrUnswizzle4PageOrder[y * columns + x];
+            src = in + pvrUnswizzle4PageRow[which] * (pitch << 3) + pvrUnswizzle4PageColumn[which] * 0x20;
             to = block;
             for (i = 0; i < 8; i++) {
                 *(Row *) to = *(Row *) src;

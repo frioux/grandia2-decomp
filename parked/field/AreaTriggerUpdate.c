@@ -45,16 +45,16 @@ extern s32 D_00246D64;
 extern Model1D1020 *D_00246D68;
 extern f32 D_00246D6C;
 extern s32 D_00246D70;
-extern f32 D_00246D74[];
-extern f32 D_00246D78[];
-extern f32 D_00246D7C;
-extern f32 D_00246D80;
-extern Thing1D1020 *D_00246D84;
+extern f32 gAreaBoxSideNormalX[];
+extern f32 gAreaBoxSideNormalY[];
+extern f32 gAreaBoxSideNormalZ;
+extern f32 gAreaBoxSideExtent;
+extern Thing1D1020 *gAreaTriggerArea;
 extern Thing1D1020 *EvtAreaGet(s32 index);
 extern f32 AreaTriggerBoxDistance(f32 *at, Thing1D1020 *box, f32 reach);
 extern s32 AreaTriggerBoxFacing(f32 *at, Thing1D1020 *box, f32 reach);
 extern s32 func_001D1DF0(f32 *at, Thing1D1020 *box);
-extern s32 func_001D2078(f32 *at, Thing1D1020 *box);
+extern s32 AreaTriggerBoxInsideAreas(f32 *at, Thing1D1020 *box);
 extern s32 AreaTriggerBoxTestSphere(f32 *at, Thing1D1020 *box);
 extern s32 FldDirXZToAngle(f32 x, f32 z);
 extern s32 FldObjMoveVelocity(Obj1D1020 *o, f32 *v, s32 arg2, f32 arg3);
@@ -111,11 +111,11 @@ void AreaTriggerUpdate(Obj1D1020 *o) {
             if (AreaTriggerBoxFacing(p, found, 50.0f) == 0) {
             break;
         }
-            D_00246D70 = FldDirXZToAngle(D_00246D74[0], D_00246D7C);
+            D_00246D70 = FldDirXZToAngle(gAreaBoxSideNormalX[0], gAreaBoxSideNormalZ);
             o->heading = D_00246D70;
-            p[2] = D_00246D7C * 10.0f;
-            D_00246D84 = found;
-            p[0] = D_00246D74[0] * 10.0f;
+            p[2] = gAreaBoxSideNormalZ * 10.0f;
+            gAreaTriggerArea = found;
+            p[0] = gAreaBoxSideNormalX[0] * 10.0f;
             p[1] = 0.0f;
             if (func_001D1DF0(p, found) != 0) {
             break;
@@ -131,9 +131,9 @@ void AreaTriggerUpdate(Obj1D1020 *o) {
             *((s32 *) (&m->time)) = 0;
             o->flags |= 0x40;
             o->flags &= 0xFF7F;
-            v[0] = (-D_00246D74[0]) + (-D_00246D74[0]);
-            v[1] = D_00246D78[0] + D_00246D78[0];
-            v[2] = (-D_00246D7C) + (-D_00246D7C);
+            v[0] = (-gAreaBoxSideNormalX[0]) + (-gAreaBoxSideNormalX[0]);
+            v[1] = gAreaBoxSideNormalY[0] + gAreaBoxSideNormalY[0];
+            v[2] = (-gAreaBoxSideNormalZ) + (-gAreaBoxSideNormalZ);
             m->anim = 0xB;
             FldObjMoveVelocity(o, v, 0, 10.0f);
             o->heading = D_00246D70;
@@ -162,27 +162,27 @@ void AreaTriggerUpdate(Obj1D1020 *o) {
             m = o->model;
         }
             if ((46.0f < m->time) && (m->time < 90.0f)) {
-            step = D_00246D80 - D_00246D6C;
+            step = gAreaBoxSideExtent - D_00246D6C;
             d = 3.0f;
             if (step < d) {
                 d = step;
             }
-            p[0] = D_00246D74[0] * d;
+            p[0] = gAreaBoxSideNormalX[0] * d;
             p[1] = 0.0f;
-            p[2] = D_00246D7C * d;
-            if (func_001D2078(p, D_00246D84) != 0) {
-                AreaTriggerBoxTestSphere(p, D_00246D84);
+            p[2] = gAreaBoxSideNormalZ * d;
+            if (AreaTriggerBoxInsideAreas(p, gAreaTriggerArea) != 0) {
+                AreaTriggerBoxTestSphere(p, gAreaTriggerArea);
                 if (0.001f < (__builtin_fabsf(p[0]) + __builtin_fabsf(p[2]))) {
                     len = sqrtf((p[0] * p[0]) + (p[2] * p[2]));
-                    o->vel[0] = D_00246D74[0] * len;
-                    o->vel[2] = D_00246D7C * len;
+                    o->vel[0] = gAreaBoxSideNormalX[0] * len;
+                    o->vel[2] = gAreaBoxSideNormalZ * len;
                     m = D_00246D68;
                     m->moveZ = o->vel[2];
                     m->pos[0] += o->vel[0];
                     m->pos[2] += o->vel[2];
                     m->moveX = o->vel[0];
                     D_00246D6C += d;
-                    if (D_00246D80 > D_00246D6C) {
+                    if (gAreaBoxSideExtent > D_00246D6C) {
                         break;
                     }
                 }

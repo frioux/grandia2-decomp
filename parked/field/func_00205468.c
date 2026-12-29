@@ -109,7 +109,7 @@ typedef struct {
 #define TIME_MAX 0x66FF2E2
 #define copy(to, from, size) (*(s32(**)(void *, void *, s32)) memcpySlot)(to, from, size)
 
-extern s16 D_0023982C;
+extern s16 gMsgBuiltinPending;
 extern s32 gFieldProgramArg;
 extern void FieldMapRequest(s32, s32);
 extern s32 EvtScnrFlagGet(s32);
@@ -128,7 +128,7 @@ void SaveGameApply(SaveFile *file) {
     if (data->time > TIME_MAX) {
         data->time = TIME_MAX;
     }
-    D_0023982C = file->chapter;
+    gMsgBuiltinPending = file->chapter;
     pos.x = file->pos[0];
     pos.y = file->pos[1];
     pos.z = file->pos[2];

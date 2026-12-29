@@ -8,7 +8,7 @@ extern u8 modelNodeHookPtr[];
 extern u8 btlUnitBlendPtr[];
 extern s32 func_019A0DB8();
 
-void func_019A0BE8(s32 a0) {
+void BtlMod19ADrawPre(s32 a0) {
     s32 v4;
     v4 = -1;
     if (!(!(0.0f < *(f32 *)((*(s32 *)btlUnitBlendPtr) + 20)) || (M(s32, ((*(s32 *)btlUnitsPtr) + 0xba4), 0x48) < 64))) {

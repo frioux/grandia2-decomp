@@ -34,7 +34,7 @@ typedef struct {
     s32 light[3];
 } View0012CA30;
 
-extern u8 D_00167C08[];
+extern u8 ptclBtlDustAnim[];
 extern u8 btlFlareTexList[];
 extern Dust0012CA30 ptclBtlDustPool[];
 extern View0012CA30 envStageParam;
@@ -51,7 +51,7 @@ void PtclBtlDustDraw(void) {
     f32 w;
 
     sprite.tlist = btlFlareTexList;
-    sprite.tanim = D_00167C08;
+    sprite.tanim = ptclBtlDustAnim;
     sprite.ang = 0;
     for (i = 0; i < 128; i++) {
         if (ptclBtlDustPool[i].size <= 0.0f) {

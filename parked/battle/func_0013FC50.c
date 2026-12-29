@@ -128,20 +128,20 @@ extern u8 btlFxTexList[];
 extern void *btlMenuTextures;
 extern Set *btlEggSpells;
 extern Stock btlOptions;
-extern s32 D_00165DF8;
+extern s32 btlCmdListTextLong;
 extern f32 btlUnitSpCostRate[];
 extern f32 btlUnitMpCostRate[];
 extern Glyph D_001680B0[];
 extern Glyph D_001680D0[];
-extern Glyph D_00168E00[];
-extern Glyph D_00168E40[];
-extern Glyph D_00168E60[];
-extern Glyph D_00168E80[];
+extern Glyph btlListPageGlyph[];
+extern Glyph btlListLessGlyph[];
+extern Glyph btlListMoreGlyph[];
+extern Glyph btlMoveLevelGlyph[];
 extern Glyph D_00168EA0[];
-extern Glyph D_00168FE0[];
+extern Glyph btlMoveTypeGlyph[];
 extern s32 D_00169220[];
-extern Uv D_0016A0D8[];
-extern Glyph D_0016B098[];
+extern Uv btlListDigitUv[];
+extern Glyph btlItemIconGlyph[];
 extern Item *gItems;
 extern Move *gPartyMoves;
 extern void WindowDraw(Box *);
@@ -208,7 +208,7 @@ void BtlUnitInfoDraw(void) {
         rect.x1 = rect.x0 + 240.0f;
         rect.y0 = w->name.y + 32.0f;
         rect.y1 = rect.y0 + 24.0f;
-        if (D_00165DF8 != 0) {
+        if (btlCmdListTextLong != 0) {
             rect.y1 += 50.0f;
             rect.y0 += 50.0f;
         }
@@ -283,7 +283,7 @@ void BtlUnitInfoDraw(void) {
     number.y0 = w->name.y + 12.0f - 8.0f;
     if (sel->mode == 0) {
         if (sel->who != 4) {
-            BtlDrawNumber(btlOptions.counts[w->entries[sel->pick[sel->who]]], 2, &number, D_0016A0D8, 0.50505048f);
+            BtlDrawNumber(btlOptions.counts[w->entries[sel->pick[sel->who]]], 2, &number, btlListDigitUv, 0.50505048f);
         }
         entry = w->entries[sel->pick[sel->who]];
         if ((u32)(entry - 0x2BD) < 10) {
@@ -295,14 +295,14 @@ void BtlUnitInfoDraw(void) {
                 }
             }
             number.x0 = w->name.x + 188.0f + 28.0f;
-            BtlDrawNumber(sum, 2, &number, D_0016A0D8, 0.50505048f);
+            BtlDrawNumber(sum, 2, &number, btlListDigitUv, 0.50505048f);
         }
     } else {
         if (w->entries[sel->pick[sel->who]] > 0) {
             if (sel->who == 0) {
-                BtlDrawNumber((s32)floorf(gPartyMoves[w->entries[sel->pick[0]]].cost * btlUnitSpCostRate[w->actor->kind] + 0.001f), 2, &number, D_0016A0D8, 0.50505048f);
+                BtlDrawNumber((s32)floorf(gPartyMoves[w->entries[sel->pick[0]]].cost * btlUnitSpCostRate[w->actor->kind] + 0.001f), 2, &number, btlListDigitUv, 0.50505048f);
             } else {
-                BtlDrawNumber((s32)floorf(gPartyMoves[w->entries[sel->pick[sel->who]]].cost * btlUnitMpCostRate[w->actor->kind] + 0.001f), 2, &number, D_0016A0D8, 0.50505048f);
+                BtlDrawNumber((s32)floorf(gPartyMoves[w->entries[sel->pick[sel->who]]].cost * btlUnitMpCostRate[w->actor->kind] + 0.001f), 2, &number, btlListDigitUv, 0.50505048f);
             }
         }
     }
@@ -319,10 +319,10 @@ void BtlUnitInfoDraw(void) {
             if (sel->who != 4) {
                 entry = w->entries[sel->top[sel->who] + i_n2 - first];
                 if (btlOptions.counts[entry] >= 2) {
-                    number.uv = D_0016A0D8[25];
-                    height = D_0016A0D8[24].v0;
-                    width = D_0016A0D8[24].u0;
-                    offset = D_0016A0D8[24].v1;
+                    number.uv = btlListDigitUv[25];
+                    height = btlListDigitUv[24].v0;
+                    width = btlListDigitUv[24].u0;
+                    offset = btlListDigitUv[24].v1;
                     number.x0 = w->list.x + 4.0f + 24.0f + 212.0f - width;
                     number.y0 -= offset;
                     number.y1 = number.y0 + height;
@@ -330,7 +330,7 @@ void BtlUnitInfoDraw(void) {
                     DrawRect(&number, 0.571428597f);
                     number.y0 += offset;
                     number.x0 = w->list.x + 4.0f + 24.0f + 212.0f;
-                    BtlDrawNumber(btlOptions.counts[w->entries[sel->top[sel->who] + i_n2 - first]], 2, &number, D_0016A0D8, 0.571428597f);
+                    BtlDrawNumber(btlOptions.counts[w->entries[sel->top[sel->who] + i_n2 - first]], 2, &number, btlListDigitUv, 0.571428597f);
                 }
             }
             number.y0 += 28.0f;
@@ -341,9 +341,9 @@ void BtlUnitInfoDraw(void) {
             number.x0 = w->list.x + 4.0f + 24.0f + 212.0f + 24.0f;
             if (entry > 0) {
                 if (sel->who == 0) {
-                    BtlDrawNumber((s32)floorf(gPartyMoves[entry].cost * btlUnitSpCostRate[w->actor->kind] + 0.001f), -2, &number, D_0016A0D8, 0.571428597f);
+                    BtlDrawNumber((s32)floorf(gPartyMoves[entry].cost * btlUnitSpCostRate[w->actor->kind] + 0.001f), -2, &number, btlListDigitUv, 0.571428597f);
                 } else {
-                    BtlDrawNumber((s32)floorf(gPartyMoves[entry].cost * btlUnitMpCostRate[w->actor->kind] + 0.001f), -2, &number, D_0016A0D8, 0.571428597f);
+                    BtlDrawNumber((s32)floorf(gPartyMoves[entry].cost * btlUnitMpCostRate[w->actor->kind] + 0.001f), -2, &number, btlListDigitUv, 0.571428597f);
                 }
             }
             number.y0 += 28.0f;
@@ -355,14 +355,14 @@ void BtlUnitInfoDraw(void) {
     scale.sx = 1.0f;
     scale.sy = 1.0f;
     if (w->pages >= 2) {
-        BtlSpriteDraw(&scale, D_00168E00, 312.0f - fabsf((f32)(btlFrameCount & 0x1F) - 16.0f), 80.0f, 0.571428597f);
-        BtlSpriteDraw(&scale, &D_00168E00[1], fabsf((f32)(btlFrameCount & 0x1F) - 16.0f) + 584.0f, 80.0f, 0.571428597f);
+        BtlSpriteDraw(&scale, btlListPageGlyph, 312.0f - fabsf((f32)(btlFrameCount & 0x1F) - 16.0f), 80.0f, 0.571428597f);
+        BtlSpriteDraw(&scale, &btlListPageGlyph[1], fabsf((f32)(btlFrameCount & 0x1F) - 16.0f) + 584.0f, 80.0f, 0.571428597f);
     }
     if (sel->top[sel->who] > 0) {
-        BtlSpriteDraw(&scale, D_00168E40, w->list.x - 32.0f + 8.0f - (f32)(btlFrameCount & 0xF), w->list.y + 88.0f - 16.0f, 0.578034699f);
+        BtlSpriteDraw(&scale, btlListLessGlyph, w->list.x - 32.0f + 8.0f - (f32)(btlFrameCount & 0xF), w->list.y + 88.0f - 16.0f, 0.578034699f);
     }
     if (sel->top[sel->who] + 6 < w->counts[sel->who]) {
-        BtlSpriteDraw(&scale, D_00168E60, w->list.x + 272.0f - 8.0f + (f32)(btlFrameCount & 0xF), w->list.y + 88.0f - 16.0f, 0.578034699f);
+        BtlSpriteDraw(&scale, btlListMoreGlyph, w->list.x + 272.0f - 8.0f + (f32)(btlFrameCount & 0xF), w->list.y + 88.0f - 16.0f, 0.578034699f);
     }
 
     if (sel->mode == 0) {
@@ -373,7 +373,7 @@ void BtlUnitInfoDraw(void) {
         if ((u32)(w->entries[sel->pick[sel->who]] - 0x2BD) < 10) {
             njSetTexture(btlFxTexList);
             njSetQuadTexture(4, color);
-            BtlSpriteDraw(&scale, D_00168E80, w->name.x + 188.0f, w->name.y + 4.0f, 0.526315808f);
+            BtlSpriteDraw(&scale, btlMoveLevelGlyph, w->name.x + 188.0f, w->name.y + 4.0f, 0.526315808f);
             njSetTexture(btlMenuTextures);
         }
     } else {
@@ -393,9 +393,9 @@ void BtlUnitInfoDraw(void) {
                 angle = (w->spin << 10) - i_n4 * 0x3000;
                 if (w->open >= 1.0f && angle > 0) {
                     offset = x + njSin(angle) * 1.5f;
-                    BtlSpriteDraw(&scale, D_00168E80, offset, w->name.y + 4.0f + (njCos(angle) - 1.0f) * 4.0f, -1.0f / size);
+                    BtlSpriteDraw(&scale, btlMoveLevelGlyph, offset, w->name.y + 4.0f + (njCos(angle) - 1.0f) * 4.0f, -1.0f / size);
                 } else {
-                    BtlSpriteDraw(&scale, D_00168E80, x, w->name.y + 4.0f, -1.0f / size);
+                    BtlSpriteDraw(&scale, btlMoveLevelGlyph, x, w->name.y + 4.0f, -1.0f / size);
                 }
                 x += njSin((s32)(w->open * 16384.0f)) * 14.0f;
                 size -= 0.0199999996f;
@@ -414,12 +414,12 @@ void BtlUnitInfoDraw(void) {
     if (sel->mode == 0) {
         njSetQuadTexture(4, color);
         for (i = first; i < end; i++) {
-            BtlSpriteDraw(&scale, &D_0016B098[gItems[w->entries[sel->top[sel->who] + i - first]].icon], w->list.x + 4.0f, y, 0.571428597f);
+            BtlSpriteDraw(&scale, &btlItemIconGlyph[gItems[w->entries[sel->top[sel->who] + i - first]].icon], w->list.x + 4.0f, y, 0.571428597f);
             y += 28.0f;
         }
         scale.sx = scale.sy = (njCos(btlFrameCount << 9) - 1.0f) * -0.150000006f + 1.5f;
         offset = scale.sx - 1.0f;
-        BtlSpriteDraw(&scale, &D_0016B098[gItems[w->entries[sel->pick[sel->who]]].icon], w->name.x + 24.0f - w->scroll - offset * 12.0f - 18.0f, 108.0f - offset * 24.0f, 0.50505048f);
+        BtlSpriteDraw(&scale, &btlItemIconGlyph[gItems[w->entries[sel->pick[sel->who]]].icon], w->name.x + 24.0f - w->scroll - offset * 12.0f - 18.0f, 108.0f - offset * 24.0f, 0.50505048f);
     } else {
         for (i_n6 = first; i_n6 < end; i_n6++) {
             if (w->entries[sel->top[sel->who] + i_n6 - first] > 0) {
@@ -430,7 +430,7 @@ void BtlUnitInfoDraw(void) {
                 } else {
                     njSetQuadTexture(4, color);
                 }
-                BtlSpriteDraw(&scale, &D_00168FE0[type], w->list.x + 4.0f, y, 0.571428597f);
+                BtlSpriteDraw(&scale, &btlMoveTypeGlyph[type], w->list.x + 4.0f, y, 0.571428597f);
             }
             y += 28.0f;
         }
@@ -444,7 +444,7 @@ void BtlUnitInfoDraw(void) {
             }
             scale.sx = scale.sy = (njCos(btlFrameCount << 9) - 1.0f) * -0.150000006f + 1.5f;
             offset = scale.sx - 1.0f;
-            BtlSpriteDraw(&scale, &D_00168FE0[type], w->name.x + 24.0f - w->scroll - offset * 12.0f - 18.0f, 108.0f - offset * 24.0f, 0.50505048f);
+            BtlSpriteDraw(&scale, &btlMoveTypeGlyph[type], w->name.x + 24.0f - w->scroll - offset * 12.0f - 18.0f, 108.0f - offset * 24.0f, 0.50505048f);
         }
     }
 

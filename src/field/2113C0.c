@@ -21,12 +21,12 @@ void CamScrSetPos(FieldCamera *camera, s32 axis, s32 value) {
     }
 }
 
-extern s32 D_00248FEC;
-extern s32 D_00248FF0;
-extern s32 D_00248FB4;
-extern s32 D_0024905C;
-extern s32 D_00249060;
-extern s32 D_00249024;
+extern s32 gCamScrStartPitch;
+extern s32 gCamScrStartYaw;
+extern s32 gCamScrStartRoll;
+extern s32 gCamScrMapPitch;
+extern s32 gCamScrMapYaw;
+extern s32 gCamScrMapRoll;
 
 void CamScrSetTurn(FieldCamera *camera, s32 axis, s32 value) {
     f32 v = CamScrArgFloat(value);
@@ -37,25 +37,25 @@ void CamScrSetTurn(FieldCamera *camera, s32 axis, s32 value) {
     if (value == CAM_SCR_SAVESTART) {
         switch (axis) {
         case 0:
-            camera->pitch = D_00248FEC;
+            camera->pitch = gCamScrStartPitch;
             break;
         case 1:
-            camera->yaw = D_00248FF0;
+            camera->yaw = gCamScrStartYaw;
             break;
         case 2:
-            camera->roll = D_00248FB4;
+            camera->roll = gCamScrStartRoll;
             break;
         }
     } else if (value == CAM_SCR_SAVEMAP) {
         switch (axis) {
         case 0:
-            camera->pitch = D_0024905C;
+            camera->pitch = gCamScrMapPitch;
             break;
         case 1:
-            camera->yaw = D_00249060;
+            camera->yaw = gCamScrMapYaw;
             break;
         case 2:
-            camera->roll = D_00249024;
+            camera->roll = gCamScrMapRoll;
             break;
         }
     } else {

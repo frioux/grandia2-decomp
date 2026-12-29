@@ -9,11 +9,11 @@ extern u8 btlUnitsPtr[];
 extern u8 btlUnitMaskPtr[];
 extern s32 func_01852490(s32);
 extern s32 func_01852870(s32);
-extern s32 func_018533A8();
+extern s32 BtlMod185Attack1Draw();
 extern s32 func_01853A58(s32);
 extern s32 func_01853C50(s32);
 extern s32 func_01854C78(s32);
-extern s32 func_01854D88();
+extern s32 BtlMod185CameraShot();
 
 void func_01852958(s32 a0) {
     s32 v4;
@@ -28,7 +28,7 @@ void func_01852958(s32 a0) {
         switch (M(s32, a0, 0x54)) {
         case 0:
             if (!BtlEnemyMoveBegin(a0)) return;
-            CameraStart(0, 64, a0, func_01854D88);
+            CameraStart(0, 64, a0, BtlMod185CameraShot);
             M(s32, a0, 0x118) = BattleAlloc(0x894);
             v4 = M(s32, a0, 0x118);
             M(s32, v4, 0x24) = 0;
@@ -79,15 +79,15 @@ void func_01852958(s32 a0) {
             M(f32, a0, 0x40) = M(f32, a0, 0x44);
             M(s32, a0, 0x34) = 0;
             func_01853A58(a0);
-            M(s32, a0, 0x104) = func_018533A8;
+            M(s32, a0, 0x104) = BtlMod185Attack1Draw;
             M(s32, a0, 0x54)++;
         case 1:
-            if (KeyListFind(a0, 3, 0)) {
+            if (BtlMotionEventFind(a0, 3, 0)) {
                 M(s32, a0, 0x54)++;
             }
             break;
         case 2:
-            if (KeyListFind(a0, 3, 0)) {
+            if (BtlMotionEventFind(a0, 3, 0)) {
                 M(s32, a0, 0x3c) = 0;
                 M(s32, a0, 0x54)++;
             }
@@ -98,7 +98,7 @@ void func_01852958(s32 a0) {
             }
             break;
         case 4:
-            if (KeyListFind(a0, 3, 0)) {
+            if (BtlMotionEventFind(a0, 3, 0)) {
                 BtlUnitPartDispSet(a0, 25, 1);
                 M(s32, a0, 0x54)++;
             }

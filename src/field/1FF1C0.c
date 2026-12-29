@@ -23,7 +23,7 @@ extern s32 FieldReadFree(s32 read);
 extern void FileChunkParse(void *, s32, s32);
 extern void MdlPoolSelect(void *);
 
-s32 func_002002A0(s32);
+s32 FieldMapKeptTablesLoad(s32);
 
 /* Loads the two files of a map's second area, one step a call. */
 s32 FieldMapKeptFilesLoad(void) {
@@ -85,7 +85,7 @@ s32 FieldMapKeptFilesLoad(void) {
         FieldReadFree(handle);
         gFieldKeptFilesStep = 0;
         if (D_00239524 != 0) {
-            func_002002A0(D_00239524);
+            FieldMapKeptTablesLoad(D_00239524);
         }
         return 1;
     }

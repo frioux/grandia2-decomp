@@ -61,7 +61,7 @@ extern W sysWarningFontGlyphs;
 extern W *sysTextFont;
 extern void *sysTextImage;
 extern u8 sysTextTexInfo[], sysTextTexName[], sysTextTexlist[];
-extern s32 func_0025EE50(s32);
+extern s32 sysBiosFontGetData(s32);
 extern void *memAlloc(s32);
 extern void njSetTextureInfo(u8 *, void *, s32, s32, s32);
 extern void njSetTextureName(u8 *, u8 *, s32, s32);
@@ -73,7 +73,7 @@ extern void sysWarningQuadInit(s32, s32);
 
 void sysWarningTextInit(void) {
     sysTextFont = &sysWarningFontGlyphs;
-    sysTextFont->unk0 = func_0025EE50(0);
+    sysTextFont->unk0 = sysBiosFontGetData(0);
     sysTextFont->unk4 = 4;
     sysTextImage = memAlloc(0x100000);
     njSetTextureInfo(sysTextTexInfo, sysTextImage, 0x900, 0x400, 0x200);

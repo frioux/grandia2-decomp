@@ -5,7 +5,7 @@ extern void DbgDrawTwoDigits(s32, s32, s16, s32);
 extern s16 gLaneGameLevel;
 extern s32 gLaneGameGoalByLevel;
 extern s32 gLaneGameQuads;
-extern s16 D_00249898[];
+extern s16 gLaneGameSecondsLeft[];
 extern s16 gLaneGameScore[];
 
 void func_00231188(void) {
@@ -13,7 +13,7 @@ void func_00231188(void) {
 
 void LaneGameDrawScore(void) {
     LaneGameQuadDraw(&gLaneGameQuads);
-    DbgDrawTwoDigits(0x34, 0x4C, D_00249898[0], 0);
+    DbgDrawTwoDigits(0x34, 0x4C, gLaneGameSecondsLeft[0], 0);
     LaneGameQuadDraw((s32 *) (((u8 *) (&gLaneGameQuads)) + 0x28));
     DbgDrawTwoDigits(0x1D6, 0x17A, gLaneGameScore[0], 1);
     LaneGameQuadDraw((s32 *) (((u8 *) (&gLaneGameQuads)) + 0xA0));

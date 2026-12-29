@@ -5,7 +5,7 @@
 
 extern u8 btlCameraShotPtr[];
 
-void func_01121470(s32 a0) {
+void BtlMod112Move1Draw(s32 a0) {
     s32 v4;
     s32 pad8;
     s32 padC;

@@ -19,7 +19,7 @@ s32 SndLimitClear(void) {
 extern SndManager gSndManager;
 
 extern char gSndCommonBankName[];
-extern s32 D_0023A34C;
+extern s32 gFieldDataDir;
 
 void SndLoadCommonBank(s16);
 void *PartyMemberGet(s32);
@@ -32,7 +32,7 @@ s32 SndInit(void) {
     s32 size;
     s32 sectors;
     s32 i;
-    s32 file = FieldGdFsOpen(gSndCommonBankName, D_0023A34C);
+    s32 file = FieldGdFsOpen(gSndCommonBankName, gFieldDataDir);
     if (file != 0) {
         s16 *data;
         gdFsGetFileSize(file, &size);

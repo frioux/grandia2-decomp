@@ -31,24 +31,24 @@ typedef struct TenantChr {
 } TenantChr;
 
 void ChrTenantSlotsMoveAdd41(TenantChr *, s32, s32, f32, f32);
-extern s8 D_00238D56;
-extern f32 D_00238DD8[4];
+extern s8 gChrTenantIconShown;
+extern f32 gChrTenantIcon[4];
 
-s32 func_001D9168(void *ctl, TenantChr *c, s32 radius, s32 time) {
+s32 ChrTenantOpShowIcon(void *ctl, TenantChr *c, s32 radius, s32 time) {
     if (c->wait > 0) {
         c->wait--;
     } else if (c->state == 0x14) {
         c->state = 0;
-        D_00238D56 = 0;
+        gChrTenantIconShown = 0;
         return 0;
     } else {
         c->state = 0x14;
         c->wait = time;
-        D_00238D56 = 1;
-        D_00238DD8[0] = c->model->pos[0];
-        D_00238DD8[1] = c->model->pos[1];
-        D_00238DD8[2] = c->model->pos[2];
-        D_00238DD8[3] = radius;
+        gChrTenantIconShown = 1;
+        gChrTenantIcon[0] = c->model->pos[0];
+        gChrTenantIcon[1] = c->model->pos[1];
+        gChrTenantIcon[2] = c->model->pos[2];
+        gChrTenantIcon[3] = radius;
         c->unk14 = 0;
         c->unk18 = 0;
         c->unk1C = 0;

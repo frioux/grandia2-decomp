@@ -7,7 +7,7 @@ typedef struct { s32 w[3]; } Block12;
 
 extern s32 func_01050200(s32);
 extern s32 func_01050608(s32);
-extern s32 func_01050F18();
+extern s32 BtlMod105Move79Draw();
 extern s32 func_010514F0(s32);
 extern s32 func_01051768(s32);
 extern s32 func_010522E0(s32);
@@ -74,14 +74,14 @@ void BtlMod105Move79Proc(s32 a0) {
             }
             break;
         case 1:
-            if (KeyListFind(a0, 3, 0)) {
+            if (BtlMotionEventFind(a0, 3, 0)) {
                 func_010514F0(a0);
-                M(s32, a0, 0x104) = func_01050F18;
+                M(s32, a0, 0x104) = BtlMod105Move79Draw;
                 M(s32, a0, 0x54)++;
             }
             break;
         case 2:
-            if (KeyListFind(a0, 3, 0)) {
+            if (BtlMotionEventFind(a0, 3, 0)) {
                 SePlayHeld(0x367, 0);
                 M(s32, v4, 0x24) = 2;
                 M(s32, a0, 0x54)++;

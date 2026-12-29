@@ -1,8 +1,8 @@
 #include "common.h"
 #include "field_camera.h"
 
-extern f32 D_00248FF4;
-extern f32 D_00249064;
+extern f32 gCamScrStartZoom;
+extern f32 gCamScrMapZoom;
 
 void CamScrZoomInterpStart(CamScrInterp *tween, CamScrInterpCmd *cmd, FieldCamera *camera) {
     if (cmd->from == CAM_SCR_KEEP) {
@@ -11,9 +11,9 @@ void CamScrZoomInterpStart(CamScrInterp *tween, CamScrInterpCmd *cmd, FieldCamer
         tween->start = CamScrArgFloat(cmd->from);
     }
     if (cmd->to == CAM_SCR_SAVESTART) {
-        tween->end = D_00248FF4;
+        tween->end = gCamScrStartZoom;
     } else if (cmd->to == CAM_SCR_SAVEMAP) {
-        tween->end = D_00249064;
+        tween->end = gCamScrMapZoom;
     } else {
         tween->end = CamScrArgFloat(cmd->to);
     }

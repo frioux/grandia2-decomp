@@ -50,41 +50,41 @@ typedef struct {
     u16 name[9];
 } Name;
 
-extern Name D_00238978[];
+extern Name gMemberNameDefaults[];
 /* matching quirk: gcse numbers symbols by a hash of their names, so the label decides the registers */
 extern s8 gDebugEnabled __asm__("gDebugEnabled+0");
-extern Saved *D_0023A35C;
+extern Saved *gMemberStartTable;
 extern Member *gMembers;
-extern Level *D_0023A364;
+extern Level *gMemberLevelTable;
 extern s32 gFieldProgramArg;
-extern s32 func_00206898(void);
+extern s32 FieldIniExpGet(void);
 extern Member *MemberEquip(Member *member, s8 stat, s16 amount, s32 arg3);
 
 /* rebuilds the members' records from what the save keeps of them */
 void MenuCommitPartyChanges(void) {
     Member *member;
     Saved *saved;
-    Level *level = D_0023A364;
+    Level *level = gMemberLevelTable;
     s32 i;
     s32 j;
     s32 exp;
 
-    for (i = 0, member = gMembers, saved = D_0023A35C; i < 13; saved++, i++, member++) {
+    for (i = 0, member = gMembers, saved = gMemberStartTable; i < 13; saved++, i++, member++) {
         exp = saved->exp;
         {
-            u16 *name = D_00238978[i].name;
+            u16 *name = gMemberNameDefaults[i].name;
 
             for (j = 0; j < 9; j++) {
                 member->name[j] = name[j];
             }
         }
-        level = D_0023A364;
+        level = gMemberLevelTable;
         if (i < 7) {
             level += i * 99;
         }
         member->exp = exp;
         if (gDebugEnabled == 1 && !(gFieldProgramArg & 0x10)) {
-            member->exp += func_00206898();
+            member->exp += FieldIniExpGet();
         }
         exp = member->exp;
         if (exp > 9999998) {

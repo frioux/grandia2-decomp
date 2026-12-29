@@ -22,7 +22,7 @@ typedef struct {
 } Style;
 
 extern Status *btlHudStatusIcons[];
-extern u8 D_00168860[][0x20];
+extern u8 btlHudStatusIconSprites[][0x20];
 extern Vec3f *UnitPartPosition(u32, s32);
 extern void UtilWorldToScreen(s32, Vec3f *, f32 *);
 extern void BtlSpriteDraw(Style *, void *, f32, f32, f32);
@@ -45,7 +45,7 @@ void BtlHudStatusIconsDraw(void) {
             screen[1] -= 64.0f;
             alpha = 1.0f - status->frames / 160.0f;
             style.scaleX = style.scaleY = alpha;
-            BtlSpriteDraw(&style, D_00168860[status->kind], screen[0], screen[1], 0.4273504f);
+            BtlSpriteDraw(&style, btlHudStatusIconSprites[status->kind], screen[0], screen[1], 0.4273504f);
         }
     }
 }
