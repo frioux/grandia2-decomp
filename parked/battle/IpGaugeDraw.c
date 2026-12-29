@@ -1,6 +1,6 @@
 #include "common.h"
 #include "slots.h"
-/* Parked: score 3052. The four unit panels as real C; float loads and stores are ordered differently. */
+/* Parked: score 2962. The four unit panels as real C; float loads and stores are ordered differently. */
 #pragma oldas
 
 typedef struct {
@@ -106,6 +106,7 @@ void IpGaugeDraw(void) {
     f32 stretch;
     s32 i;
     s32 j;
+    s32 j_b;
 
     njQuadTextureStart(1);
     for (panel = D_16F670, unit = D_00161B18_, i = 0; i < 4; i++, panel++, unit++) {
@@ -206,14 +207,14 @@ void IpGaugeDraw(void) {
             njSetQuadTexture(3, 0xFFFFFFFF);
             func_00118B08(&style, &D_00168090, panel->x + panel->jitter_x + 56.0f,
                           panel->y + panel->jitter_y + 8.0f, 0.3968254f);
-            for (j = 0; j < 8; j++) {
-                if (panel->icons[j].state != 0) {
-                    style.scaleX = style.scaleY = panel->icons[j].scale;
-                    njSetQuadTexture(1, ((u32) (panel->icons[j].level * 4278190080.0f) & 0xFF000000) | 0xFFFFFF);
-                    func_00118B08(&style, &D_00168110[j],
-                                  panel->x + panel->jitter_x + 12.0f + panel->icons[j].value,
-                                  panel->y + panel->jitter_y + 72.0f - (panel->icons[j].scale - 1.0f) * 8.0f,
-                                  -1.0f / ((f32) j * 0.02f + -2.52f));
+            for (j_b = 0; j_b < 8; j_b++) {
+                if (panel->icons[j_b].state != 0) {
+                    style.scaleX = style.scaleY = panel->icons[j_b].scale;
+                    njSetQuadTexture(1, ((u32) (panel->icons[j_b].level * 4278190080.0f) & 0xFF000000) | 0xFFFFFF);
+                    func_00118B08(&style, &D_00168110[j_b],
+                                  panel->x + panel->jitter_x + 12.0f + panel->icons[j_b].value,
+                                  panel->y + panel->jitter_y + 72.0f - (panel->icons[j_b].scale - 1.0f) * 8.0f,
+                                  -1.0f / ((f32) j_b * 0.02f + -2.52f));
                 }
             }
             style.scaleX = style.scaleY = 1.0f;

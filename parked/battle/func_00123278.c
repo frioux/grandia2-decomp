@@ -1,4 +1,4 @@
-/* Parked: score 215. The two pointers of the clearing loop are in other registers. */
+/* Parked: score 120. The two pointers of the clearing loop are in other registers. */
 #include "common.h"
 
 typedef struct {
@@ -34,12 +34,13 @@ s32 func_00123278(Thing00123278 *thing) {
     f32 distance[3];
     s32 i;
     s32 j;
+    s32 j_b;
     Lamp00123278 *lamp;
 
     if (D_0016D74C > 0) {
-        for (j = 0; j < 3; j++) {
-            best[j] = 16;
-            distance[j] = 99999.9f;
+        for (j_b = 0; j_b < 3; j_b++) {
+            best[j_b] = 16;
+            distance[j_b] = 99999.9f;
         }
         for (i = 0, lamp = D_00164B98; i < 16; i++, lamp++) {
             if ((lamp->flags & 0x30000) == 0x30000 && lamp->unk4 > 0.0f && lamp->unk14 > 0.0f) {

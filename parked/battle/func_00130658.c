@@ -1,4 +1,4 @@
-/* Parked: score 975. Register choice in the ring loops, the loop test of k, the vertex add. */
+/* Parked: score 970. Register choice in the ring loops, the loop test of k, the vertex add. */
 #include "common.h"
 #include "slots.h"
 #pragma oldas
@@ -62,6 +62,7 @@ void func_00130658(void) {
     s32 flip;
     s32 i;
     s32 j;
+    s32 j_b;
     s32 k;
     s32 index;
     Trail00130658 *trail;
@@ -95,10 +96,10 @@ void func_00130658(void) {
         first = trail->colour;
         first.c.a = first.c.a * *trail->alpha;
         point.y = 0.0f;
-        for (j = sides = trail->sides; j >= 0; j--) {
-            point.x = (f32) trail->radius * njSin((j << 16) / trail->sides);
-            point.z = (f32) trail->radius * njCos((j << 16) / trail->sides);
-            v = &vertices[j * 2];
+        for (j_b = sides = trail->sides; j_b >= 0; j_b--) {
+            point.x = (f32) trail->radius * njSin((j_b << 16) / trail->sides);
+            point.z = (f32) trail->radius * njCos((j_b << 16) / trail->sides);
+            v = &vertices[j_b * 2];
             TURN(0, &point, v);
             SAMPLE(sample, trail->head);
             v->colour = first.all;

@@ -1,4 +1,4 @@
-/* Parked: score 2770. The wall, circles and target rings; the two colour fills and register choice differ. */
+/* Parked: score 2720. The wall, circles and target rings; the two colour fills and register choice differ. */
 #include "common.h"
 #include "slots.h"
 
@@ -65,6 +65,7 @@ void func_00129240(void) {
     s32 n;
     s32 i;
     s32 j;
+    s32 j_b;
     s32 k;
 
     func_0010AE68(&wall, 4);
@@ -90,14 +91,14 @@ void func_00129240(void) {
     }
     for (k = 0, unit = btlUnits; k < 12; k++, unit++) {
         if (unit->state >= 2) {
-            for (j = 0; j <= n; j++) {
-                angle = (s32)((f32)(j << 16) / (f32)n);
+            for (j_b = 0; j_b <= n; j_b++) {
+                angle = (s32)((f32)(j_b << 16) / (f32)n);
                 x = unit->x + unit->radius * COS(angle);
-                circle.points[j * 2].x = circle.points[j * 2 + 1].x = x;
+                circle.points[j_b * 2].x = circle.points[j_b * 2 + 1].x = x;
                 z = unit->z + unit->radius * SIN(angle);
-                circle.points[j * 2].z = circle.points[j * 2 + 1].z = z;
-                circle.points[j * 2].y = 0.0f;
-                circle.points[j * 2 + 1].y = 100.0f;
+                circle.points[j_b * 2].z = circle.points[j_b * 2 + 1].z = z;
+                circle.points[j_b * 2].y = 0.0f;
+                circle.points[j_b * 2 + 1].y = 100.0f;
             }
             ((void (*)(Strip00129240 *, s32, s32))*(s32 *)njDrawTriangle3DSlot)(&circle, n * 2, 0x62);
         }

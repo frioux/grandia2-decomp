@@ -1,4 +1,4 @@
-/* Parked: score 1486. The table and the glyph pointers land in other registers and one is hoisted. */
+/* Parked: score 1461. The table and the glyph pointers land in other registers and one is hoisted. */
 #include "common.h"
 
 typedef struct  {
@@ -36,6 +36,7 @@ void func_0010BD78(s32 value, s32 digits, Sprite0010BD78 *sprite, Font0010BD78 *
     s32 negative;
     s32 first;
     s32 i;
+    s32 i_b;
     sprite->v = sprite->y + font->glyph[0].top;
     if (digits < 0) {
         negative = 1;
@@ -49,7 +50,7 @@ void func_0010BD78(s32 value, s32 digits, Sprite0010BD78 *sprite, Font0010BD78 *
         if (negative) {
             sprite->x -= font->minus.advance * digits;
         }
-        for (i = digits; i > 0; i--) {
+        for (i_b = digits; i_b > 0; i_b--) {
             sprite->u = sprite->x + font->minus.left;
             ((void (*)(Sprite0010BD78 *, f32)) (*((s32 *) 0x100600)))(sprite, alpha);
             sprite->x += font->minus.advance;

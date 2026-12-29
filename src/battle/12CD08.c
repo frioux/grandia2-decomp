@@ -1,4 +1,3 @@
-/* Parked: score about 1000 to 1300. Effect texture lists; the copy loop is shaped differently. */
 #include "common.h"
 
 typedef struct  {
@@ -101,55 +100,50 @@ struct CameraShot {
 };
 extern CameraShot btlCameraShot;
 extern BattleCamera btlCamera;
-extern s32 btlStartMode;
-extern void *D_00161878;
 
 typedef struct  {
-    u8 pad0[0xB8];
-    s32 *main;
-    s32 *lists[64];
-} Given131490;
-extern Given131490 *D_00161804[];
-extern s32 *D_0016F558;
-extern u32 *D_0016F560[64];
-extern s32 ArchiveRead(s32, s32, void *);
-extern void *PackEntry(void *, s32);
-extern u32 *func_0010F748();
-extern void func_0010F878(void *, u32 *);
+    s32 unk0;
+    s32 frame;
+    f32 x;
+    u8 padC[4];
+    f32 z;
+    f32 dx[8];
+    f32 dz[8];
+    struct Piece12CD08 *piece[8];
+} Burst12CD08;
+typedef struct Piece12CD08 {
+    f32 alpha;
+    u8 pad4[0xC];
+    f32 x;
+    u8 pad14[4];
+    f32 z;
+    s32 frame;
+} Piece12CD08;
+extern Burst12CD08 *ptclBtlDustGroups[];
+extern void BattleFree(void *);
 
-void EffectTexturesLoad(void) {
-    void *entry;
-    u32 *list;
-    u32 *shared;
+void PtclBtlDustRingUpdate(s32 index) {
+    Burst12CD08 *burst = ptclBtlDustGroups[index];
+    f32 reach;
     s32 i;
-    if (btlStartMode == 0) {
-        if (ArchiveRead(2, 0xE, D_00161878) == 0) {
-            return;
+    s32 j;
+    reach = ((f32 (*)(s32)) (*((s32 *) 0x100A44)))((s32) (burst->frame * 682.6667f));
+    for (i = 0; i < 8; i++) {
+        Piece12CD08 *piece = burst->piece[i];
+        if (piece != (NULL)) {
+            piece->x = burst->x + (burst->dx[i] * reach);
+            piece->frame = burst->frame;
+            piece->z = burst->z + (burst->dz[i] * reach);
+            piece->alpha -= 0.041666668f;
         }
-        entry = PackEntry(D_00161878, 1);
-        D_0016F558 = (s32 *) func_0010F748(&entry);
-        shared = func_0010F748(&entry, 0);
-        D_0016F560[0] = (s32 *) shared;
-        *shared &= 0xFFFFFFF8;
-        for (i = 1; i < 0x40; i++) {
-            entry = PackEntry(D_00161878, i);
-            if (entry != D_00161878) {
-                list = func_0010F748(&entry);
-                D_0016F560[i] = (s32 *) list;
-                *list &= 0xFFFFFFF8;
-            } else {
-                D_0016F560[i] = D_0016F560[0];
+    }
+    if ((++burst->frame) >= 0x18) {
+        for (j = 0; j < 8; j++) {
+            if (burst->piece[j] != (NULL)) {
+                burst->piece[j]->alpha = 0.0f;
             }
         }
-        func_0010F878(D_00161878, (u32 *) D_0016F558);
-    } else {
-        D_0016F558 = D_00161804[0]->main;
-        for (i = 0; i < 0x40; i++) {
-            D_0016F560[i] = D_00161804[0]->lists[i];
-            if (D_00161804[0]->lists[i] == 0) {
-                D_0016F560[i] = D_00161804[0]->lists[1];
-            }
-            *D_0016F560[i] &= 0xFFFFFFF8;
-        }
+        BattleFree(ptclBtlDustGroups[index]);
+        ptclBtlDustGroups[index] = NULL;
     }
 }

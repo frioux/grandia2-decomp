@@ -31,9 +31,6 @@ void func_0012A910(Object0012A910 *object, Light0012A910 *light) {
     s32 high;
     s32 n;
     f32 top;
-    do {
-    }
-    while (0);
     facing = 0;
     if (!(((f32 (*)(f32)) (*((s32 *) 0x100A4C)))((object->x * object->x) + (object->z * object->z)) < 1.0f)) {
         facing = (s32) ((((f32 (*)(f32, f32)) (*((s32 *) 0x10190C)))(object->x, object->z) * 65536.0) / 6.283184);
@@ -55,12 +52,9 @@ void func_0012A910(Object0012A910 *object, Light0012A910 *light) {
                         top = ((f32 *) point)[1];
                     }
                     header = *((u32 *) chunk);
-                    do {
-                    }
-                    while (0);
                     delta = (delta - facing) & 0xFFFF;
                     point += 0x18;
-                    if (((Chunk0012A910 *) chunk)->type == 0x2A) {
+                    if ((header & 0xFFFF) == 0x2A) {
                         point += 4;
                     }
                     if (delta > 0x8000) {

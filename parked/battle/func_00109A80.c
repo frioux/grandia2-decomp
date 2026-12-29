@@ -1,4 +1,4 @@
-/* Parked: score 6345. Loads a battle's setup; the loops keep other registers. */
+/* Parked: score 5855. Loads a battle's setup; the loops keep other registers. */
 #include "common.h"
 #include "slots.h"
 
@@ -75,7 +75,9 @@ void func_00109A80(void) {
     s32 id;
     s32 key;
     s32 i;
+    s32 i_b;
     s32 j;
+    s32 j_b;
     s32 k;
     s32 n;
     D_001657AC = 0;
@@ -83,8 +85,8 @@ void func_00109A80(void) {
     D_001657B0 = 0;
     if (btlStartMode != 0) {
         *((Save00109A80 *) btlOptions) = *D_00161804->save;
-        for (i = 0; i < 4; i++) {
-            D_001655C8.unk10[i] = 0;
+        for (i_b = 0; i_b < 4; i_b++) {
+            D_001655C8.unk10[i_b] = 0;
         }
         for (i = 0; i < 8; i++) {
             D_001655C8.unk14[i] = 0;
@@ -94,7 +96,7 @@ void func_00109A80(void) {
         }
         n = 0;
         for (i = 0; i < D_00161804->groupCount; i++) {
-            for (j = 0; j < D_00161804->groups[i].count; j++) {
+            for (j_b = 0; j_b < D_00161804->groups[i].count; j_b++) {
                 if (D_00161804->groups[i].id >= 0xC9) {
                     D_00161804->groups[i].id -= 100;
                     D_001656E0 = 1;

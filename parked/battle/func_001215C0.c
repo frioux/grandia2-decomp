@@ -56,12 +56,9 @@ void func_001215C0(void) {
     light->place[0] = view->unk30[0];
     light->place[1] = view->unk30[1];
     light->place[2] = view->unk30[2];
-    D_0016D750[-0x800] = (light->direction[0] = view->fog[0]);
+    D_0016D750[0] = (light->direction[0] = view->fog[0]);
     D_0016D750[1] = (light->direction[1] = view->fog[1]);
-    do {
-        D_0016D750[2] = (light->direction[2] = view->fog[2]);
-    }
-    while (0);
+    D_0016D750[2] = (light->direction[2] = view->fog[2]);
     light->unk0 = 1.0f;
     light->unkC = 1.0f;
     light->unk24 = 1.0f;

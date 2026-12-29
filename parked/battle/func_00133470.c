@@ -140,7 +140,7 @@ void func_00133470(void) {
         t = D_00165DD0.flash;
         style.scaleX = style.scaleY = t * t * 4.0f + 1.0f;
         SetBlendColour((u32) (t * 3221225472.0f) | 0xFFFFFF);
-        func_00118B08(&style, &D_00167F30[0], 496.0f, D_00165DD0.y + 408.0f, 0.41666672f);
+        func_00118B08(&style, &D_00167F30[0], 496.0f, D_00165DD0.y + 408.0f, 0.4166667f);
         t = D_00165DD0.flash;
         style.scaleX = style.scaleY = t * t * 6.0f + 1.0f;
         SetBlendColour((u32) (t * 1610612736.0f) | 0xFFFFFF);

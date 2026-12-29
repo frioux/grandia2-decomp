@@ -1,4 +1,4 @@
-/* Parked: score 360. Status effects; a few stores and one argument are scheduled differently. */
+/* Parked: score 290. Status effects; a few stores and one argument are scheduled differently. */
 #include "common.h"
 
 typedef struct  {
@@ -64,9 +64,6 @@ s32 func_0011C588(Unit0011C588 *unit, s32 flags) {
             state->status = flags;
             state->unkF0 = 0;
             state->unkEC = 0;
-            do {
-            }
-            while (0);
             state->unkE8 = 0;
             state->unkE4 = 0;
             SePlay(0x18, &unit->voice);

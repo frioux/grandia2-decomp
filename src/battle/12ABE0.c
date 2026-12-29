@@ -1,4 +1,3 @@
-/* Parked: score 500. One register short of the disc, the pointer into a line is not kept over the call. */
 #include "common.h"
 
 typedef struct Node0012ABE0 Node0012ABE0;
@@ -78,7 +77,7 @@ void func_0012ABE0(void) {
         count++;
     }
     D_16D8E8.belowCount = count;
-    D_16D8E8.belowBoxes = func_0010F410(count * (sizeof(Box0012ABE0)), node);
+    D_16D8E8.belowBoxes = func_0010F410(count * (sizeof(Box0012ABE0)));
     count = 0;
     for (node = D_16D8E8.above->child->child; node != ((void *) 0); node = node->next) {
         count++;
@@ -107,15 +106,16 @@ void func_0012ABE0(void) {
     if (D_16D8E8.lineCount > 0) {
         line = D_16D8E8.lines;
         for (j = 0, node = D_16D8E8.above->child->child; (node != ((void *) 0)) && (j < D_16D8E8.lineCount); node = node->next) {
-            func_0010D470(node, &low1, &high1, i);
+            part = &line->part;
+            func_0010D470(node, &low1, &high1);
             j++;
-            line->part.colour = node->colour;
-            line->part.x0 = low1.x * node->width;
-            line->part.z0 = low1.z * node->depth;
-            line->part.x1 = high1.x * node->width;
-            line->part.z1 = high1.z * node->depth;
-            line->part.x = node->x;
-            line->part.z = node->z;
+            part->colour = node->colour;
+            part->x0 = low1.x * node->width;
+            part->z0 = low1.z * node->depth;
+            part->x1 = high1.x * node->width;
+            part->z1 = high1.z * node->depth;
+            part->x = node->x;
+            part->z = node->z;
             func_0012A910(node, line);
             line++;
         }
