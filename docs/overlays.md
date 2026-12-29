@@ -43,10 +43,10 @@ on screen), the other when it was not.
 | 17BFE0–17DCF0 | `card_page` | the card screen: input and drawing |
 | 17DCF0–17E368 | `digits`, `card_check`, `card_warning` | number digits, the check before the menu, the warnings |
 | 17E368–17FD70 | `text` | text renderer (shared with the field and ending) |
-| 17FD70–181160 | `menu_window`, `menu_number` | windows and numbers |
+| 17FD70–181160 | `menu_window`, `menu_number` | sliding windows and their dividers; numbers |
 | 181160–181C30 | `menu_util`, `draw_scaled` | helpers; 2D drawing scaled to the video mode |
 | 181C30–1826E0 | `title_screen` | prompt, menu, debug menu |
-| 1826E0–182FD0 | `menu_draw` | the card screen's background, cursor bar, boxes |
+| 1826E0–182FD0 | `menu_draw` | the card screen's tiled background, cells and icons, cursor bar, boxes |
 | 182FD0–184E98 | `sndvec`, `sound`, `sound_volume`, `sound_stop` | sound manager (shared with the field and ending) |
 | 184E98–1852F8 | `system` | disc and heap wrappers with retries |
 | 1852F8–185998 | `ini` | settings file reader |
