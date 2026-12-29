@@ -1,5 +1,6 @@
 #include "common.h"
 #include "slots.h"
+#include "field_menu_state.h"
 
 extern s32 gMenuMemberCount; /* number of choices; -1: none */
 extern s32 gMenuMembers[];
@@ -36,14 +37,8 @@ typedef struct {
     u8 pad0[0xC0];
 } PageWork;
 
-typedef struct {
-    u8 pad0[0xC8];
-    s32 cardPort; /* what SaveCardOpen takes */
-} PageData;
-
 extern s8 gMenuOpenStep;
 extern s8 gMenuOpenWait;
-extern PageData gMenuState;
 extern void *gMenuPackData;
 extern void *gMenuEntryLists;
 extern void *gMovingWindows;
@@ -132,7 +127,7 @@ s32 MenuOpenStep(void) {
                 p += 0x5004;
                 gMcMountArea = p;
             }
-            SaveCardOpen(gMenuState.cardPort);
+            SaveCardOpen(gMenuState.card.port);
             gMenuPartyChanges = 0;
         }
         (*(s32 (**)(void *, s32, s32))memsetSlot)(&gMenuState, 0, 0xC0);

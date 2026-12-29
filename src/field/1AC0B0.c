@@ -1,4 +1,5 @@
 #include "common.h"
+#include "field_menu_state.h"
 
 typedef struct {
     s8 unk0;
@@ -10,7 +11,6 @@ typedef struct {
     Slot slots[6];
 } Row;
 
-extern s32 gMenuState[]; /* the menu's cursors */
 extern s32 gMenuMembers[];
 extern s32 gMenuUpgradeScreenNameText;
 extern s32 gMenuSkillBookTexts[];
@@ -37,12 +37,12 @@ void MenuDrawSetSkillName(s32 member, s32 index);
 void MenuDrawSetSkillColumn(s32 member, s32 arg1, s32 arg2);
 
 void MenuUpgradeSetupText(void) {
-    s32 offset = gMenuState[0x74 / 4];
-    s32 slot = gMenuState[0x64 / 4];
-    s32 first = gMenuState[0x68 / 4];
-    s32 index = gMenuState[0x6C / 4];
-    s32 second = gMenuState[0x70 / 4];
-    s32 member = gMenuMembers[gMenuState[0x60 / 4]];
+    s32 offset = gMenuState.upgrade.part;
+    s32 slot = gMenuState.upgrade.slot;
+    s32 first = gMenuState.upgrade.set;
+    s32 index = gMenuState.upgrade.skill;
+    s32 second = gMenuState.upgrade.item;
+    s32 member = gMenuMembers[gMenuState.upgrade.member];
     Row *row = gMemberSkillTable;
     s32 i;
 

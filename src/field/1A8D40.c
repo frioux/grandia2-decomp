@@ -1,6 +1,7 @@
 #include "common.h"
 #include "field_debug.h"
 #include "slots.h"
+#include "field_menu_state.h"
 
 typedef struct {
     f32 x;
@@ -63,12 +64,6 @@ void MenuDrawScreenAdjustGrid(void) {
 }
 
 typedef struct {
-    u8 pad0[0xA8];
-    s32 cursor;
-    s32 value;
-} DebugOptions;
-
-typedef struct {
     u8 pad0[0x20];
     u16 unk20;
     u8 pad22[0x660 - 0x22];
@@ -76,7 +71,6 @@ typedef struct {
     s32 unk664;
 } SaveOptions;
 
-extern DebugOptions gMenuState;
 extern u16 gMenuPage;
 extern SaveOptions *gSaveData;
 extern u8 *gFieldWorkBuffer;
@@ -90,8 +84,8 @@ void MenuOptionSet(s32 row, s32 value);
 void MenuDrawScreenAdjustGrid(void);
 
 void MenuOptionsPageInput(void) {
-    s32 cursor = gMenuState.cursor;
-    s32 value = gMenuState.value;
+    s32 cursor = gMenuState.options.cursor;
+    s32 value = gMenuState.options.value;
     s32 i;
 
     if (gMenuScreenAdjusting) {
@@ -186,6 +180,6 @@ void MenuOptionsPageInput(void) {
             }
         }
     }
-    gMenuState.cursor = cursor;
-    gMenuState.value = value;
+    gMenuState.options.cursor = cursor;
+    gMenuState.options.value = value;
 }

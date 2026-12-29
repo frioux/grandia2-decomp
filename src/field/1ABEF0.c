@@ -1,7 +1,7 @@
 #include "common.h"
 #include "field_member.h"
+#include "field_menu_state.h"
 
-extern s32 gMenuState[];
 extern s32 gMenuMembers[];
 extern s32 gMenuStatusScreenNameText;
 extern s32 gMenuStatTexts[];
@@ -19,8 +19,8 @@ void MenuDrawEquipment(s32 id, s32 line);
 void MenuDrawMemberSets(s32 id, s32 line, s32 kind);
 
 void MenuStatusSetupText(void) {
-    s32 id = gMenuMembers[gMenuState[0x12]];
-    s32 other = gMenuState[0x13];
+    s32 id = gMenuMembers[gMenuState.status.member];
+    s32 other = gMenuState.status.tab;
     SaveMember *member = gMembers;
     s32 i;
 

@@ -1,10 +1,10 @@
 #include "common.h"
+#include "field_menu_state.h"
 
 extern s32 gMenuOptionsScreenNameText;
 extern s32 gMenuOptionTexts[];
 extern s32 gMenuTextTexList;
 extern s32 gMenuOptionsCursor;
-extern s32 gMenuState[];
 extern u8 *gSaveData;
 extern s32 gMenuOptionValues[];
 extern s32 gMenuOptionOldValues[];
@@ -33,7 +33,7 @@ void MenuOptionsSetupText(void) {
     for (i = 0; i < 4; i++) {
         gMenuOptionOldValues[i] = gMenuOptionValues[i];
         if (i == who) {
-            gMenuState[43] = gMenuOptionValues[i];
+            gMenuState.options.value = gMenuOptionValues[i];
         }
     }
 }

@@ -1,10 +1,12 @@
 #include "common.h"
 #include "field_pad.h"
+#include "field_item.h"
+#include "field_menu_state.h"
 
 extern s32 gMenuOptionValues;
 
-void MenuOptionSet(s32 arg0, s32 arg1) {
-    *((s32 *) ((arg0 * 4) + ((u8 *) (&gMenuOptionValues)))) = arg1;
+void MenuOptionSet(s32 option, s32 value) {
+    *((s32 *) ((option * 4) + ((u8 *) (&gMenuOptionValues)))) = value;
 }
 
 extern s32 gDebugPage;
@@ -12,25 +14,6 @@ extern s32 gDebugPage;
 inline static u64 DebugFlagBit(u64 v, s32 n) {
     return (v >> n) & 1;
 }
-typedef struct  {
-    s32 page;
-    s32 row;
-    s32 who;
-} ItemPage;
-typedef struct  {
-    u8 pad0[0x3A];
-    s8 kind;
-    u8 pad3B[0x48 - 0x3B];
-    u32 unk48;
-    u8 pad4C[4];
-} ItemEntry;
-typedef struct  {
-    u8 unk0;
-    s8 unk1;
-    u8 pad2[0x1D - 2];
-    u8 unk1D;
-} ItemData;
-extern ItemPage gMenuState;
 extern s32 *gMenuEntryLists;
 extern s32 gMenuMemberCount;
 extern s32 gMenuMembers[];
@@ -48,11 +31,12 @@ void MenuWindowSlide(s32 a, s32 b, s32 c);
 void MenuWindowPlaceOffside(s32 a, s32 b, s32 c);
 s32 ItemUse();
 
+/* cursor handling of the item screens: the list, then (0x100 up) who to use one on */
 void MenuItemPageInput(void) {
-    s32 page = gMenuState.page;
-    s32 row = gMenuState.row;
-    s32 who = gMenuState.who;
-    ItemEntry *entry = (ItemEntry *) gItemTable;
+    s32 page = gMenuState.item.page;
+    s32 row = gMenuState.item.row;
+    s32 who = gMenuState.item.who;
+    ItemRecord *entry = (ItemRecord *) gItemTable;
     s32 result;
     u16 mode;
     entry += gMenuEntryLists[(page << 8) + row];
@@ -146,7 +130,7 @@ void MenuItemPageInput(void) {
             MenuDrawItemList(gMenuListTop, 0x10, page, 3);
         }
             if (gFieldPad->pressed & (PAD_UP | PAD_DOWN | PAD_LEFT | PAD_RIGHT | PAD_Y | PAD_X)) {
-            if (row != gMenuState.row) {
+            if (row != gMenuState.item.row) {
                 MsgPlaySound(1);
                 gMenuRedrawFlags |= 0x80;
                 break;
@@ -154,21 +138,21 @@ void MenuItemPageInput(void) {
             MsgPlaySound(4);
         }
             if (gFieldPad->pressed & PAD_A) {
-            if ((entry->unk48 != 0xFFFFFFFF) && (((entry->kind == 1) || (entry->kind == 3)) || (entry->kind == 0xD))) {
-                ItemData *data;
+            if ((entry->use != ITEM_NONE) && (((entry->type == 1) || (entry->type == 3)) || (entry->type == 0xD))) {
+                ItemUseData *data;
                 MsgPlaySound(2);
-                data = (ItemData *) (gItemTable + entry->unk48);
-                if (data->unk1 == 3) {
+                data = (ItemUseData *) (gItemTable + entry->use);
+                if (data->target == 3) {
                     gMenuPage = 0x110;
                 } else
-                    if (entry->kind == 3) {
-                    if (((data->unk1D >= 0x3F) && (data->unk1D <= 0x41)) || (data->unk1D == 0x48)) {
+                    if (entry->type == 3) {
+                    if (((data->useEffect >= 0x3F) && (data->useEffect <= 0x41)) || (data->useEffect == 0x48)) {
                         gMenuPage = 0x100;
                     } else {
                         gMenuPage = 0x120;
                     }
                 } else
-                    if (entry->kind == 0xD) {
+                    if (entry->type == 0xD) {
                     gMenuPage = 0x130;
                 } else {
                     gMenuPage = 0x100;
@@ -233,7 +217,7 @@ void MenuItemPageInput(void) {
         }
             break;
     }
-    gMenuState.page = page;
-    gMenuState.row = row;
-    gMenuState.who = who;
+    gMenuState.item.page = page;
+    gMenuState.item.row = row;
+    gMenuState.item.who = who;
 }

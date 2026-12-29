@@ -1,4 +1,5 @@
 #include "common.h"
+#include "field_menu_state.h"
 
 typedef struct {
     s8 id;
@@ -10,18 +11,6 @@ typedef struct {
     Slot slots[6];
 } Row;
 
-/* where the cursor is on each page of the menu */
-typedef struct {
-    u8 pad0[0x60];
-    s32 member;
-    s32 slot;
-    s32 set;
-    s32 skill;
-    s32 item;
-    s32 part;
-} MenuState;
-
-extern MenuState gMenuState;
 extern s32 gMenuMembers[]; /* the party's members */
 extern u16 gMenuPage;   /* the page shown */
 extern Row *gMemberSkillTable;  /* by member, after a header of the same size */
@@ -40,13 +29,13 @@ void MenuDrawSetSkillColumn(s32 set, s32 group, s32 first);
 /* Draws the texts of whatever the cursor is on: a member's skill, a skill set
  * or an item. */
 void MenuSetSkillSetupHelp(void) {
-    s32 part = gMenuState.part;
-    s32 set = gMenuState.set;
-    s32 skill = gMenuState.skill;
-    s32 member = gMenuMembers[gMenuState.member];
-    s32 item = gMenuState.item;
+    s32 part = gMenuState.upgrade.part;
+    s32 set = gMenuState.upgrade.set;
+    s32 skill = gMenuState.upgrade.skill;
+    s32 member = gMenuMembers[gMenuState.upgrade.member];
+    s32 item = gMenuState.upgrade.item;
     Row *row = gMemberSkillTable;
-    s32 slot = gMenuState.slot;
+    s32 slot = gMenuState.upgrade.slot;
     s32 page;
 
     row += member + 1;

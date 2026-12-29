@@ -1,4 +1,5 @@
 #include "common.h"
+#include "field_menu_state.h"
 
 extern void TextDrawSjisProportional();
 extern s32 MenuSetupScreenLabels();
@@ -24,7 +25,6 @@ extern u8 *gMenuItemHeadingText;
 extern u8 *gMenuItemUseTitleText;
 extern u8 *gMenuItemPage130TitleText;
 extern u8 *gMenuItemTitleText;
-extern s32 gMenuState[]; /* the list's page and row */
 extern s32 *gMenuEntryLists;  /* the items listed, 256 to a page */
 extern u8 *gMenuStatTexts[];
 extern u16 gMenuPage; /* which screen is open */
@@ -40,8 +40,8 @@ s32 MenuWindowSlide(s32 a, s32 b, s32 c);
 /* Draws the item screen that is open, with the description of the item under
  * the cursor. */
 void MenuItemSetupText(void) {
-    s32 page = gMenuState[0];
-    s32 row = gMenuState[1];
+    s32 page = gMenuState.item.page;
+    s32 row = gMenuState.item.row;
 
     switch (gMenuPage) {
     case 0:

@@ -1,17 +1,11 @@
 #include "common.h"
 #include "field_pad.h"
+#include "field_member.h"
+#include "field_menu_state.h"
 
-typedef struct {
-    u8 pad0[0x4C];
-    s8 unk4C;
-    u8 pad4D[0x1F];
-} Member;
-
-extern s32 gMenuState[];
 extern s32 gMenuMembers[];
 extern s32 gMenuMemberCount;
 extern u16 gMenuPage;
-extern Member *gMembers;
 
 void MsgPlaySound(s32 sound);
 void MenuDrawEquipment(s32 id, s32 line);
@@ -20,11 +14,12 @@ void MenuMovingWindowsClear(void);
 void MenuWindowSlide(s32 a, s32 b, s32 c);
 void MenuWindowPlaceOffside(s32 a, s32 b, s32 c);
 
+/* cursor handling of the status screens: picking a member, then the two tabs */
 void MenuStatusPageInput(void) {
-    s32 cursor = gMenuState[0x48 / 4];
-    s32 tab = gMenuState[0x4C / 4];
+    s32 cursor = gMenuState.status.member;
+    s32 tab = gMenuState.status.tab;
     s32 id = gMenuMembers[cursor];
-    Member *m = gMembers;
+    SaveMember *m = gMembers;
 
     m += id;
     if (gMenuPage == 0x3000) {
@@ -89,7 +84,7 @@ void MenuStatusPageInput(void) {
                         MenuDrawEquipment(id, 0xE);
                     }
                     if (tab == 1) {
-                        MenuDrawMemberSets(id, 0xE, m->unk4C);
+                        MenuDrawMemberSets(id, 0xE, m->skillMax);
                     }
                     MenuWindowPlaceOffside(1, 3, 2);
                     MenuWindowSlide(1, 2, 1);
@@ -109,11 +104,11 @@ void MenuStatusPageInput(void) {
                     MenuDrawEquipment(id, 0xE);
                 }
                 if (tab == 1) {
-                    MenuDrawMemberSets(id, 0xE, m->unk4C);
+                    MenuDrawMemberSets(id, 0xE, m->skillMax);
                 }
             }
         }
     }
-    gMenuState[0x48 / 4] = cursor;
-    gMenuState[0x4C / 4] = tab;
+    gMenuState.status.member = cursor;
+    gMenuState.status.tab = tab;
 }

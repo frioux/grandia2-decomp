@@ -1,7 +1,7 @@
 #include "common.h"
 #include "field_member.h"
+#include "field_menu_state.h"
 
-extern s32 gMenuState[];
 extern s32 gMenuMembers[];
 extern s32 gMenuSetSkillScreenNameText;
 extern s32 gMenuStatTexts[];
@@ -27,11 +27,10 @@ void MenuDrawSetSkillColumn(s32 member, s32 arg1, s32 arg2);
 void MenuDrawTacticHelp(s32 kind);
 
 void MenuSetSkillSetupText(void) {
-    /* 30..33: the cursors of the set skill screen */
-    s32 row = gMenuState[32];
-    s32 index = gMenuState[33];
-    s32 slot = gMenuState[31];
-    s32 member = gMenuMembers[gMenuState[30]];
+    s32 row = gMenuState.setSkill.row;
+    s32 index = gMenuState.setSkill.index;
+    s32 slot = gMenuState.setSkill.slot;
+    s32 member = gMenuMembers[gMenuState.setSkill.member];
     SaveMember *m = gMembers;
     s32 i;
 
@@ -68,11 +67,11 @@ void MenuSetSkillSetupText(void) {
 }
 
 void MenuTacticsSetupText(void) {
-    s32 who = gMenuState[36];
+    s32 who = gMenuState.tactics.who;
     SaveMember *m = gMembers;
     u16 mode = gMenuPage;
     u8 *save = gSaveData;
-    s32 element = gMenuState[38];
+    s32 element = gMenuState.tactics.row;
 
     m += gMenuMembers[who - 1];
     switch (mode) {
@@ -96,5 +95,5 @@ void MenuTacticsSetupText(void) {
         MenuDrawTacticHelp(element);
         break;
     }
-    gMenuState[38] = element;
+    gMenuState.tactics.row = element;
 }

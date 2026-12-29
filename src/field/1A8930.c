@@ -1,5 +1,6 @@
 #include "common.h"
 #include "field_pad.h"
+#include "field_menu_state.h"
 
 typedef struct {
     u8 pad0[0x68];
@@ -12,7 +13,6 @@ typedef struct {
     s8 unk23; /* set on the 0x6200 screen */
 } Save;
 
-extern s32 gMenuState[];
 extern s32 gMenuMembers[];
 extern s32 gMenuMemberCount;
 extern u16 gMenuPage;
@@ -28,9 +28,9 @@ void MenuWindowSlide(s32 a, s32 b, s32 c);
  * party places (0x6100) or one of eight entries (0x6110, 0x6200) and storing
  * it. */
 void MenuTacticsPageInput(void) {
-    s32 who = gMenuState[0x90 / 4];
-    s32 slot = gMenuState[0x94 / 4];
-    s32 row = gMenuState[0x98 / 4];
+    s32 who = gMenuState.tactics.who;
+    s32 slot = gMenuState.tactics.slot;
+    s32 row = gMenuState.tactics.row;
     Member *m = gMembers;
     Save *save = gSaveData;
     m += gMenuMembers[who - 1];
@@ -150,7 +150,7 @@ gMenuPage += 0x10;
         }
         break;
     }
-    gMenuState[0x90 / 4] = who;
-    gMenuState[0x94 / 4] = slot;
-    gMenuState[0x98 / 4] = row;
+    gMenuState.tactics.who = who;
+    gMenuState.tactics.slot = slot;
+    gMenuState.tactics.row = row;
 }

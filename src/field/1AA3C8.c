@@ -1,13 +1,8 @@
 #include "common.h"
 #include "field_debug.h"
 #include "slots.h"
+#include "field_menu_state.h"
 
-typedef struct {
-    u8 pad0[0xC0];
-    s32 row;
-    s32 answer;
-    s32 page;
-} PageData;
 typedef struct {
     u32 state;
     u8 pad4[0x38];
@@ -17,7 +12,6 @@ typedef struct {
     s32 unk4C;
 } CardInfo;
 extern s32 gMenuCardStep;
-extern PageData gMenuState;
 extern void *gMenuEntryLists;
 extern s32 gMenuMemberCount;
 extern s32 gMenuMembers[];
@@ -50,11 +44,11 @@ s32 FieldPartyRemove(s32 id);
 
 void MenuCardListInput(void) {
     s32 unused[4];
-    s32 page = gMenuState.page;
+    s32 page = gMenuState.card.port;
     s32 count = gDebugEnabled ? 0x17 : 0xA;
     CardEntry *entry = gMenuSaveList;
-    s32 answer = gMenuState.answer;
-    s32 row = gMenuState.row;
+    s32 answer = gMenuState.card.answer;
+    s32 row = gMenuState.card.row;
     s32 oldPage = page;
     CardInfo *info = McGetWork(page);
     s32 i;
@@ -188,8 +182,8 @@ void MenuCardListInput(void) {
             }
             break;
     }
-    gMenuState.answer = answer;
-    gMenuState.row = row;
-    gMenuState.page = page;
+    gMenuState.card.answer = answer;
+    gMenuState.card.row = row;
+    gMenuState.card.port = page;
     McUpdate(page, row);
 }

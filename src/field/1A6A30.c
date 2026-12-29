@@ -1,16 +1,8 @@
 #include "common.h"
 #include "field_member.h"
 #include "field_debug.h"
+#include "field_menu_state.h"
 
-typedef struct {
-    u8 pad0[0x30];
-    s32 who;
-    s32 slot;
-    s32 row;
-    s32 answer;
-} EquipPage;
-
-extern EquipPage gMenuState;
 extern s32 *gMenuEntryLists;
 extern s32 gMenuMemberCount;
 extern s32 gMenuMembers[];
@@ -30,12 +22,12 @@ void MenuWindowPlaceOffside(s32 a, s32 b, s32 c);
 s32 MemberEquip(SaveMember *member, s8 slot, s16 item, s32 flag);
 
 void MenuEquipPageInput(void) {
-    s32 who = gMenuState.who;
-    s32 slot = gMenuState.slot;
-    s32 row = gMenuState.row;
+    s32 who = gMenuState.equip.who;
+    s32 slot = gMenuState.equip.slot;
+    s32 row = gMenuState.equip.row;
     s32 index = gMenuMembers[who];
     s32 item = gMenuEntryLists[(slot << 8) + row];
-    s32 answer = gMenuState.answer;
+    s32 answer = gMenuState.equip.command;
     SaveMember *member = gMembers;
     s16 worn;
 
@@ -180,7 +172,7 @@ void MenuEquipPageInput(void) {
                     }
                 }
             }
-            if (who != gMenuState.who || slot != gMenuState.slot) {
+            if (who != gMenuState.equip.who || slot != gMenuState.equip.slot) {
                 MsgPlaySound(1);
                 gMenuRedrawFlags |= 0x80;
             }
@@ -241,7 +233,7 @@ void MenuEquipPageInput(void) {
                 MenuDrawItemList(row, 8, slot, 0xE);
             }
             if (gFieldPad->pressed & (PAD_UP | PAD_DOWN | PAD_LEFT | PAD_RIGHT)) {
-                if (row != gMenuState.row) {
+                if (row != gMenuState.equip.row) {
                     MsgPlaySound(1);
                     gMenuRedrawFlags |= 0x80;
                 } else {
@@ -251,8 +243,8 @@ void MenuEquipPageInput(void) {
         }
         break;
     }
-    gMenuState.who = who;
-    gMenuState.slot = slot;
-    gMenuState.row = row;
-    gMenuState.answer = answer;
+    gMenuState.equip.who = who;
+    gMenuState.equip.slot = slot;
+    gMenuState.equip.row = row;
+    gMenuState.equip.command = answer;
 }

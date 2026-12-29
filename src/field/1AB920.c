@@ -1,4 +1,5 @@
 #include "common.h"
+#include "field_menu_state.h"
 
 typedef struct {
     u8 pad0[0x40];
@@ -16,7 +17,6 @@ typedef struct {
     Slot slots[6];
 } Row;
 
-extern s32 gMenuState[];
 extern s32 gMenuMembers[];
 extern s32 gMenuSkillScreenNameText;
 extern s32 gMenuSkillTitleText;
@@ -49,8 +49,8 @@ void MenuDrawSkillName(s8 arg0, u16 arg1);
 void MenuDrawSkills(s32 member, s32 row);
 
 void MenuSkillSetupText(void) {
-    s32 index = gMenuState[0x1C / 4];
-    s32 member = gMenuMembers[gMenuState[0x18 / 4]];
+    s32 index = gMenuState.skill.index;
+    s32 member = gMenuMembers[gMenuState.skill.member];
     Member *m = gMembers;
     Row *row = gMemberSkillTable;
 
@@ -90,10 +90,10 @@ void MenuSkillSetupText(void) {
  * what to equip, 0x2200 the change). The cursor's four values are written back
  * unchanged. */
 void MenuEquipSetupText(void) {
-    s32 who = gMenuState[0x30 / 4];
-    s32 slot = gMenuState[0x34 / 4];
-    s32 row = gMenuState[0x38 / 4];
-    s32 top = gMenuState[0x3C / 4];
+    s32 who = gMenuState.equip.who;
+    s32 slot = gMenuState.equip.slot;
+    s32 row = gMenuState.equip.row;
+    s32 top = gMenuState.equip.command;
     s32 member = gMenuMembers[who];
     Member *m = gMembers;
     s32 i;
@@ -170,8 +170,8 @@ void MenuEquipSetupText(void) {
         MenuDrawListedItemDescription(slot, row);
         break;
     }
-    gMenuState[0x30 / 4] = who;
-    gMenuState[0x34 / 4] = slot;
-    gMenuState[0x38 / 4] = row;
-    gMenuState[0x3C / 4] = top;
+    gMenuState.equip.who = who;
+    gMenuState.equip.slot = slot;
+    gMenuState.equip.row = row;
+    gMenuState.equip.command = top;
 }

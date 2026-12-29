@@ -1,4 +1,5 @@
 #include "common.h"
+#include "field_menu_state.h"
 
 /* What the menu knows of a memory card, past its first 0x14 bytes. */
 typedef struct {
@@ -12,7 +13,6 @@ typedef struct {
 } CardEntry;
 
 extern s32 gMenuCardSaveEmpty;
-extern s32 gMenuState[];
 extern s32 gMenuCardSlotTexts[];
 extern s32 gMenuCardText[];
 extern u8 gMenuTextTexList[];
@@ -32,8 +32,8 @@ void MenuDrawCardMessage(s32 slot) {
 
 /* The texts of the memory card pages, 0xE000 to 0xE810. */
 void MenuCardSetupText(void) {
-    s32 slot = gMenuState[0xC8 / 4];
-    s32 row = gMenuState[0xC0 / 4];
+    s32 slot = gMenuState.card.port;
+    s32 row = gMenuState.card.row;
     CardSpace *card = (CardSpace *)(McGetWork(slot) + 0x14);
 
     switch (gMenuPage) {
