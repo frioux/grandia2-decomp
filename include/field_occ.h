@@ -72,16 +72,41 @@ typedef struct OccTween {
 #define OCC_SCALE_AREA 1
 #define OCC_SCALE_BG 2
 
+/* OccSwitch.target */
+#define OCC_SWITCH_OBJECT 0         /* shown; with OCC_OPTION_1 parts of one */
+#define OCC_SWITCH_AREA 1
+#define OCC_SWITCH_SOUND 2          /* a sound emitter */
+#define OCC_SWITCH_LIGHT 3          /* a point light */
+#define OCC_SWITCH_OCC 4
+#define OCC_SWITCH_OCCS 5
+#define OCC_SWITCH_TENANT 6
+#define OCC_SWITCH_PARTY 7
+#define OCC_SWITCH_OCC_SLEEP 8      /* off only */
+#define OCC_SWITCH_OCCS_SLEEP 9     /* off only */
+#define OCC_SWITCH_FOG 10           /* the fog, and its background */
+#define OCC_SWITCH_BG 11
+#define OCC_SWITCH_PARTICLE 12
+#define OCC_SWITCH_EMITTER 13       /* a particle emitter */
+#define OCC_SWITCH_TREASURE 14
+#define OCC_SWITCH_EMITTER_10 15    /* an emitter's flag 0x10 */
+#define OCC_SWITCH_FLARE 16         /* a lens flare by number */
+#define OCC_SWITCH_FLARES 17        /* lens flares by mask */
+
+/* OccSwitch.mode */
+#define OCC_SWITCH_OFF 0
+#define OCC_SWITCH_ON 1
+#define OCC_SWITCH_BLINK 2
+
 typedef struct OccSwitch {
-    s16 target;
-    s16 mode;
+    s16 target;     /* OCC_SWITCH_* */
+    s16 mode;       /* and these */
     s16 id;
     s16 part;
     s16 last;
     u16 time;
     s16 interval;
-    s16 ramp;
-    s16 sound;
+    s16 ramp;           /* of the blink's interval: 0 none, 1 faster, 2 slower */
+    s16 prewarm;        /* frames a particle emitter turned on is run for */
     s16 cur;
     s16 wait;
 } OccSwitch;
@@ -319,7 +344,9 @@ typedef struct OccMovie {
 
 /* a background picture of the map */
 typedef struct FldBg {
-    u8 unk0[8];
+    u8 unk0[5];
+    u8 flags;       /* 2: shown */
+    u8 unk6[2];
     f32 scale[2];
     f32 angle;
     f32 x;

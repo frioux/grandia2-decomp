@@ -3,6 +3,7 @@
 #pragma oldas
 #include "common.h"
 #include "field_occ.h"
+#include "field_gph.h"
 #include "slots.h"
 
 #define COS(x) cosf(x)
@@ -13,17 +14,6 @@ typedef struct {
     f32 y;
     f32 z;
 } VuVec3;
-
-/* a node of a model's tree; one of kind 0x1001 has a single child */
-typedef struct Node {
-    s16 kind;
-    u8 pad2[0x2];
-    u32 flags;
-    struct Node *only;
-    u8 padC[0x24];
-    struct Node *child;
-    struct Node *sibling;
-} Node;
 
 f32 OccEase(s32 mode, f32 t);
 
@@ -116,9 +106,9 @@ void OccWrapAngles3(s32 *angles) {
 }
 
 /* sets (0), clears (1) or toggles (2) flags of a node and all under it */
-void OccPartTreeSetFlags(Node *node, u32 flags, s32 operation) {
-    Node *child;
-    Node *sibling;
+void OccPartTreeSetFlags(ModelNode *node, u32 flags, s32 operation) {
+    ModelNode *child;
+    ModelNode *sibling;
 
     if (node->kind == 0x1001) {
         child = node->only;

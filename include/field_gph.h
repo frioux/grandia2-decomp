@@ -51,4 +51,15 @@ typedef struct FieldModelPart {
     f32 cullSphere[4];
 } FieldModelPart;
 
+/* A node of a model's tree; one of kind 0x1001 has a single child. */
+typedef struct ModelNode {
+    s16 kind;
+    u8 pad2[0x2];
+    u32 flags;              /* MODEL_* */
+    struct ModelNode *only;
+    u8 padC[0x24];
+    struct ModelNode *child;
+    struct ModelNode *sibling;
+} ModelNode;
+
 #endif
