@@ -84,15 +84,15 @@ typedef struct  {
     u8 pad0[0x30];
     s8 bank[16];
 } SdIopStatus;
-extern SdStreamChannel D_003F2BD0[];
+extern SdStreamChannel sndStrmSlots[];
 extern s8 D_003F4E98[16];
 extern u8 D_003F4F80[];
 extern u32 D_003F4F90[];
 extern char D_003FE970[];
 extern char D_003FE980[];
 extern char D_003FE9A0[];
-extern SdIopStatus *D_004017A0;
-extern s32 D_004017BC;
+extern SdIopStatus *sndIopStatus;
+extern s32 sndStrmFetchSlot;
 extern char D_004018D8[];
 extern s32 D_004018EC;
 extern s32 iopCommand(s32, s32, s32, s32);
@@ -135,7 +135,7 @@ s32 sdPrepare(SdPrepareRequest *request) {
             if (h == ((void *) 0)) {
             return -3;
         }
-            if (D_003F2BD0[((s8) sound->bank) + 2].open != 0) {
+            if (sndStrmSlots[((s8) sound->bank) + 2].open != 0) {
             other = sdFindStream((s8) sound->bank);
             if (other < 0) {
                 iopCommand(0x228, (s8) sound->bank, 0, 0);
@@ -143,7 +143,7 @@ s32 sdPrepare(SdPrepareRequest *request) {
                 sdRelease(sdFindHandle(other));
             }
         }
-            D_003F2BD0[((s8) sound->bank) + 2].open = 1;
+            sndStrmSlots[((s8) sound->bank) + 2].open = 1;
             if (h->state > 0) {
             return -2;
         }
@@ -196,7 +196,7 @@ s32 sdPrepare(SdPrepareRequest *request) {
             }
         }
         while (fsTransferDone() != 1);
-            D_004017BC = -0x10;
+            sndStrmFetchSlot = -0x10;
             if (fsTransfer(request->sector, D_003F4F80, 1) <= 0) {
             return -0xA;
         }
@@ -252,12 +252,12 @@ s32 sdPrepare(SdPrepareRequest *request) {
         }
         while (i < header->count);
             D_003F4E98[bank] = 1;
-            if (D_004017A0->bank[bank] != 2) {
+            if (sndIopStatus->bank[bank] != 2) {
             do {
                 func_00279E00();
                 iopUpdate();
             }
-            while (D_004017A0->bank[bank] != 2);
+            while (sndIopStatus->bank[bank] != 2);
         }
             return bank;
         case 5:

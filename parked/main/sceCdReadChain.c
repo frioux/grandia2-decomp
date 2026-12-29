@@ -15,15 +15,15 @@ typedef struct  {
     u8 datapattern;
     u8 pad;
 } sceCdRMode;
-extern s32 D_003F9F40;
-extern s32 D_003F9F50;
-extern volatile s32 D_003F9F5C;
+extern s32 _sceCdDebug;
+extern s32 _sceCdNCmdSema;
+extern volatile s32 _sceCdNCmdBusy;
 extern volatile s32 _sceCdCbCmd;
-extern sceSifClientData D_011467C0;
+extern sceSifClientData _sceCdNCmdClient;
 extern u32 D_01146940[];
 extern s32 D_01146C80;
 
-s32 func_00295010(s32);
+s32 _sceCdCheckNCmd(s32);
 s32 sceCdNCmdDiskReady();
 void _sceCdGenericCallback(s32 *);
 void printf(const char *, ...);
@@ -45,10 +45,10 @@ s32 sceCdReadChain(sceCdRChain *tag, sceCdRMode *mode) {
     if (sceCdNCmdDiskReady(j) == 6) {
         return 0;
     }
-    if (func_00295010(3) == 0) {
+    if (_sceCdCheckNCmd(3) == 0) {
         return 0;
     }
-    if (D_003F9F40 > 0) {
+    if (_sceCdDebug > 0) {
         printf(D_00400308);
     }
     temp_new = tag->lbn;
@@ -91,12 +91,12 @@ s32 sceCdReadChain(sceCdRChain *tag, sceCdRMode *mode) {
             break;
     }
     D_01146C80 = 0;
-    if (D_003F9F40 > 0) {
+    if (_sceCdDebug > 0) {
         printf(D_00400320);
     }
     for (j = 1; j < n; j += 3) {
         if (!(D_01146940[j + 1] & 1)) {
-            if (D_003F9F40 > 0) {
+            if (_sceCdDebug > 0) {
                 printf(D_00400338, D_01146940[j + 1], D_01146940[j] * ss);
             }
             sceSifWriteBackDCache((void *) D_01146940[j + 1], D_01146940[j] * ss);
@@ -104,21 +104,21 @@ s32 sceCdReadChain(sceCdRChain *tag, sceCdRMode *mode) {
     }
     sceSifWriteBackDCache(D_01146940, 0x18);
     sceSifWriteBackDCache(&D_01146C80, 4);
-    if (D_003F9F40 > 0) {
+    if (_sceCdDebug > 0) {
         printf(D_00400368);
     }
     _sceCdCbCmd = 1;
-    D_003F9F5C = 1;
-    if (sceSifCallRpc(&D_011467C0, 0xF, 1, D_01146940, 0x314, (void *) 0, 0, _sceCdGenericCallback, &_sceCdCbCmd) < 0) {
+    _sceCdNCmdBusy = 1;
+    if (sceSifCallRpc(&_sceCdNCmdClient, 0xF, 1, D_01146940, 0x314, (void *) 0, 0, _sceCdGenericCallback, &_sceCdCbCmd) < 0) {
         _sceCdCbCmd = 0;
         do {
         }
         while (0);
-        D_003F9F5C = 0;
-        SignalSema(D_003F9F50);
+        _sceCdNCmdBusy = 0;
+        SignalSema(_sceCdNCmdSema);
         return 0;
     }
-    if (D_003F9F40 > 0) {
+    if (_sceCdDebug > 0) {
         printf(D_00400380);
     }
     return 1;

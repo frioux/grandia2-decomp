@@ -15,13 +15,13 @@ s32 func_00264228(void *, s32);
 s32 func_0026D268(s32);
 s32 func_00273E40(s32 *, s32 *, void *, s32);
 s32 scePrintf();
-extern s32 D_002E718C;
-extern s32 D_002E7190;
+extern s32 njBlendSrcMode;
+extern s32 njBlendDstMode;
 extern s32 D_002E8468;
 extern s32 D_002E846C;
 extern s32 D_820E40;
 extern s32 D_820F80;
-extern s32 D_B322A8;
+extern s32 sysHeapNodes;
 
 void func_00264568(void *arg0, s32 arg1, s64 arg2, void *arg3) {
     u8 sp[0x400];
@@ -435,8 +435,8 @@ void func_00264568(void *arg0, s32 arg1, s64 arg2, void *arg3) {
             if (temp_s4 != ((void *) 0)) {
                 if (!((*((s32 *) (((s8 *) arg0) + 0))) & 0x40)) {
                     temp_v1_10 = *((u32 *) (((s8 *) temp_s4) + 0x1C));
-                    D_002E7190 = temp_v1_10 & 0xF;
-                    D_002E718C = (temp_v1_10 >> 4) & 0xF;
+                    njBlendDstMode = temp_v1_10 & 0xF;
+                    njBlendSrcMode = (temp_v1_10 >> 4) & 0xF;
                 } else {
                     func_00261130(*((u16 *) (((s8 *) arg0) + 0x4C)));
                 }
@@ -503,7 +503,7 @@ void func_00264568(void *arg0, s32 arg1, s64 arg2, void *arg3) {
                 func_002640D0(arg0, temp_s4, arg1);
                 temp_t0_4 = *((s32 *) (((s8 *) temp_s4) + 0xC));
                 sp4 = temp_t0_4;
-                var_s5 = *(((*((s32 *) (((s8 *) temp_s4) + 0x24))) * 0x10) + (&D_B322A8));
+                var_s5 = *(((*((s32 *) (((s8 *) temp_s4) + 0x24))) * 0x10) + (&sysHeapNodes));
                 if (temp_t0_4 > 0) {
                     loop_56:
                     var_s3 = var_s5 + 0x10;

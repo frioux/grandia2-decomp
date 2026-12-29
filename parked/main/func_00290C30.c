@@ -8,9 +8,9 @@ typedef struct {
     s32 unkC[6];
 } Layer;
 
-extern u8 D_011415D0[];
+extern u8 dbgWindows[];
 
-#define LAYER(i) (&((Layer *) D_011415D0)[i])
+#define LAYER(i) (&((Layer *) dbgWindows)[i])
 
 void func_00290C30(Layer *w, s32 priority) {
     u32 size = sizeof(Layer);
@@ -19,7 +19,7 @@ void func_00290C30(Layer *w, s32 priority) {
     Layer *n;
     Layer *p;
 
-    id = ((u8 *) w - D_011415D0) / size;
+    id = ((u8 *) w - dbgWindows) / size;
     n = LAYER(w->next);
     p = LAYER(w->prev);
     n->prev = w->prev;

@@ -37,7 +37,7 @@ void func_002689E0(f32 *m, s32 angle) {
 typedef struct  {
     f32 m[4][4];
 } M;
-extern M *D_002E6BA0;
+extern M *njCurrentMatrix;
 
 typedef struct  {
     f32 w;
@@ -57,9 +57,9 @@ void func_00268A78(M *m, Quat *q) {
     f32 z;
     f32 s;
     if (m == 0) {
-        m = D_002E6BA0;
+        m = njCurrentMatrix;
     }
-    func_0025D860((f32 *)m);
+    njUnitMatrix((f32 *)m);
     w = q->w;
     x = q->x;
     y = q->y;

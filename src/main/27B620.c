@@ -42,14 +42,14 @@ typedef struct {
     u8 pad[14];
 } SdStreamChannel;
 
-extern SdStreamChannel D_003F2BD0[];
+extern SdStreamChannel sndStrmSlots[];
 extern s32 D_003F4400[];  /* fade step by rate */
 extern s32 D_003F4800[];  /* fade factor by rate */
-extern s32 D_003F4D60[24];
-extern s8 D_003F4DC0[24];
+extern s32 sndSeVoiceTimer[24];
+extern s8 sndSeVoiceState[24];
 extern SdHandle sdHandles[64];
-extern SdIopStatus *D_004017A0;
-extern s8 D_004018A9;     /* paused */
+extern SdIopStatus *sndIopStatus;
+extern s8 sndPaused;     /* paused */
 extern s32 D_004018AC;    /* driver running */
 extern s32 iopCommand(s32, s32, s32, s32);
 extern void func_0027B068(void);
@@ -69,7 +69,7 @@ void sdTick(void) {
         return;
     }
     func_0027B068();
-    if (D_004018A9 != 0) {
+    if (sndPaused != 0) {
         return;
     }
     for (i = 0; i < 64; i++, h++) {
@@ -82,14 +82,14 @@ void sdTick(void) {
         if (h->type == 4 && h->state > 0) {
             switch (h->state) {
             case 1:
-                if ((u32)(D_004017A0->entry[h->bank].state - 3) < 3) {
+                if ((u32)(sndIopStatus->entry[h->bank].state - 3) < 3) {
                     h->state = 2;
                 }
                 break;
             case 2:
                 if (h->voice == 0) {
                     h->voice = 1;
-                    h->duration = D_004017A0->entry[h->bank].duration;
+                    h->duration = sndIopStatus->entry[h->bank].duration;
                 }
                 if (h->sample != 0) {
                     if (iopCommand(0x218, h->bank, 0, 0) != 0) {
@@ -99,9 +99,9 @@ void sdTick(void) {
                 }
                 break;
             default:
-                if ((s8)D_004017A0->entry[h->bank].state == 0xB) {
+                if ((s8)sndIopStatus->entry[h->bank].state == 0xB) {
                     h->state = -1;
-                    D_003F2BD0[h->bank + 2].open = 0;
+                    sndStrmSlots[h->bank + 2].open = 0;
                 }
                 break;
             }
@@ -130,16 +130,16 @@ void sdTick(void) {
         }
     }
     for (i = 0; i < 24; i++) {
-        s32 *hold = D_003F4DC0 + i;
-        s32 *timer = D_003F4D60 + i;
-        if (D_003F4DC0[i] < 0) {
-            D_003F4DC0[i]++;
+        s32 *hold = sndSeVoiceState + i;
+        s32 *timer = sndSeVoiceTimer + i;
+        if (sndSeVoiceState[i] < 0) {
+            sndSeVoiceState[i]++;
         }
         if (*timer > 0) {
             (*timer)--;
-            if (D_003F4DC0[i] > 0 && *timer == 0) {
+            if (sndSeVoiceState[i] > 0 && *timer == 0) {
                 if (iopCommand(0x220, i, 0, 0) != 0) {
-                    D_003F4DC0[i] = -10;
+                    sndSeVoiceState[i] = -10;
                 } else {
                     *timer = 1;
                 }

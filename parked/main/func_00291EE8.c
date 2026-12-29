@@ -33,9 +33,9 @@ typedef struct  {
     u16 unkA;
     u16 unkC;
 } Pad;
-extern Pad D_003F9F20;
-extern s32 D_00401924;
-extern s32 D_00401928;
+extern Pad dbgPointer;
+extern s32 dbgCellWidth;
+extern s32 dbgCellHeight;
 
 inline static s32 Scale(s32 at, s32 lo, s32 hi, u32 range) {
     s32 span = hi - lo;
@@ -46,16 +46,16 @@ inline static s32 Scale(s32 at, s32 lo, s32 hi, u32 range) {
 
 void func_00291EE8(Slider *s) {
     s32 old;
-    if (!(D_003F9F20.held & 1)) {
+    if (!(dbgPointer.held & 1)) {
         s->flags = (s->flags & (~0x80)) ^ 2;
         return;
     }
     old = s->value;
     do {
         if (s->flags & 0x10) {
-            s->value = Scale(((D_003F9F20.y / D_00401928) - s->owner->y) - s->y, s->min, s->max, s->height - 1);
+            s->value = Scale(((dbgPointer.y / dbgCellHeight) - s->owner->y) - s->y, s->min, s->max, s->height - 1);
         } else {
-            s->value = Scale(((D_003F9F20.x / D_00401924) - s->owner->x) - s->x, s->min, s->max, s->width - 1);
+            s->value = Scale(((dbgPointer.x / dbgCellWidth) - s->owner->x) - s->x, s->min, s->max, s->width - 1);
         }
     }
     while (0);

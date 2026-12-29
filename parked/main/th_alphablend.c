@@ -49,7 +49,7 @@ void th_alphablend(Reg *reg) {
             scePrintf(D_003FE670, njBlendDstMode);
         }
     } else {
-        scePrintf(D_003FE6A8, D_002E718C);
+        scePrintf(D_003FE6A8, njBlendSrcMode);
     }
     reg->unk8 = 0x42;
     reg->reg = number;

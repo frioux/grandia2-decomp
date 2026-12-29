@@ -42,12 +42,12 @@ typedef struct  {
     s32 unk8;
     s32 unkC;
 } MeshSlot;
-extern s32 func_00269D98();
-extern s32 D_002E718C;
-extern s32 D_002E7190;
+extern s32 vtxpool_list();
+extern s32 njBlendSrcMode;
+extern s32 njBlendDstMode;
 extern Point *D_002E6C0C;
 extern Draw D_B891B8;
-extern MeshSlot D_B322A8[];
+extern MeshSlot sysHeapNodes[];
 
 void func_00261460(s16 *indices) {
     s32 count;
@@ -61,15 +61,15 @@ void func_00261460(s16 *indices) {
     count = flags & 0x3FFF;
     extra = (flags & 0xC000) >> 14;
     points = D_002E6C0C;
-    D_B891B8.unk1C = (D_002E718C << 4) | D_002E7190;
+    D_B891B8.unk1C = (njBlendSrcMode << 4) | njBlendDstMode;
     D_B891B8.unk20 = 0x1000;
     D_B891B8.unk18 = 5;
     D_B891B8.unk28 = 3;
     D_B891B8.unk10 = 0;
     D_B891B8.unk2C = 0;
     indices++;
-    D_B891B8.unk24 = func_00269D98((count * 0x90) + 0x10, flags);
-    mesh = D_B322A8[D_B891B8.unk24].mesh;
+    D_B891B8.unk24 = vtxpool_list((count * 0x90) + 0x10, flags);
+    mesh = sysHeapNodes[D_B891B8.unk24].mesh;
     mesh->type = 1;
     D_B891B8.unkC = 1;
     mesh->tag = 0x56545848;

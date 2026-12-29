@@ -2,10 +2,10 @@
 
 extern void memset(s32 *, s32, s32);
 extern s32 D_401B20[];
-extern s32 D_401E20;
+extern s32 sndBgmChannels;
 
 void func_002520A8(void) {
-    memset(&D_401E20, 0, 0x83C0);
+    memset(&sndBgmChannels, 0, 0x83C0);
     memset(D_401B20, 0, 0x300);
 }
 
@@ -34,49 +34,49 @@ typedef struct {
     void *arc;
 } Entry;
 
-extern Entry D_00401E20[];
+extern Entry sndBgmChannels[];
 extern s32 D_002E6518;
 extern void func_002520A8(void);
-extern void func_0025F000(void *);
-extern void *func_0025F090(s32);
+extern void memFree(void *);
+extern void *memAlloc(s32);
 extern char *strcpy(char *, const char *);
-extern Disc *func_00255330(const char *, s32);
-extern s32 func_00255538(Disc *, s32, void *);
-extern void func_00254D90(Disc *);
+extern Disc *gdFsOpen(const char *, s32);
+extern s32 gdFsRead(Disc *, s32, void *);
+extern void gdFsClose(Disc *);
 extern void *memcpy(void *, const void *, u32);
 
 /* Load an archive's table of contents. */
-s32 func_002520E0(s32 n, const char *name, s32 unused, s32 count) {
+s32 afsLoadPartition(s32 n, const char *name, s32 unused, s32 count) {
     u8 *buffer;
 
     if (D_002E6518 != 0) {
         func_002520A8();
         D_002E6518 = 0;
     }
-    if (D_00401E20[n].arc != 0) {
-        func_0025F000(D_00401E20[n].arc);
+    if (sndBgmChannels[n].arc != 0) {
+        memFree(sndBgmChannels[n].arc);
     }
-    strcpy(D_00401E20[n].name, name);
-    D_00401E20[n].file = func_00255330(name, 0);
-    if (D_00401E20[n].file == 0) {
+    strcpy(sndBgmChannels[n].name, name);
+    sndBgmChannels[n].file = gdFsOpen(name, 0);
+    if (sndBgmChannels[n].file == 0) {
         return -1;
     }
-    D_00401E20[n].size = count * 8 + 0x10;
-    buffer = func_0025F090(((count * 8 + 0x80F) >> 11 << 11) + 0x800);
-    if (func_00255538(D_00401E20[n].file, (D_00401E20[n].size + 0x7FF) >> 11, buffer) != 0) {
-        func_0025F000(buffer);
-        func_00254D90(D_00401E20[n].file);
+    sndBgmChannels[n].size = count * 8 + 0x10;
+    buffer = memAlloc(((count * 8 + 0x80F) >> 11 << 11) + 0x800);
+    if (gdFsRead(sndBgmChannels[n].file, (sndBgmChannels[n].size + 0x7FF) >> 11, buffer) != 0) {
+        memFree(buffer);
+        gdFsClose(sndBgmChannels[n].file);
         return -1;
     }
     {
-        Info *info = &D_00401E20[n].info;
-        *info = *D_00401E20[n].file->node->info;
+        Info *info = &sndBgmChannels[n].info;
+        *info = *sndBgmChannels[n].file->node->info;
     }
-    func_00254D90(D_00401E20[n].file);
-    D_00401E20[n].arc = func_0025F090(D_00401E20[n].size);
-    memcpy(D_00401E20[n].arc, buffer, D_00401E20[n].size);
-    func_0025F000(buffer);
-    D_00401E20[n].count = count;
+    gdFsClose(sndBgmChannels[n].file);
+    sndBgmChannels[n].arc = memAlloc(sndBgmChannels[n].size);
+    memcpy(sndBgmChannels[n].arc, buffer, sndBgmChannels[n].size);
+    memFree(buffer);
+    sndBgmChannels[n].count = count;
     return 0;
 }
 
@@ -129,7 +129,7 @@ StreamSlot *func_002522D8(const char *name) {
     id = i + 0x100;
     strcpy(D_401E38[id].name, name);
     {
-        FileEntry *f = (FileEntry *) func_00255330(D_401E38[id].name, 0);
+        FileEntry *f = (FileEntry *) gdFsOpen(D_401E38[id].name, 0);
         FileEntry **e = &D_401E38[id].entry;
         *e = f;
         do {

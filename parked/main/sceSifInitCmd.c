@@ -39,14 +39,14 @@ extern s32 _sceSifSregs[32];
 
 struct sceSifCmdHdr;
 void _sceSifCmdChangeAddr(void *, void *);
-void func_002A6B58(void);
+void sceSifInitCmd(void);
 u32 sceSifSendCmd(s32, s32, s32, s32, s32, s32);
 typedef struct  {
     u8 pad0[0xC];
     s32 unkC;
     void *unk10;
 } Pkt;
-s32 func_002A4770(s32, void *, s32);
+s32 AddDmacHandler(s32, void *, s32);
 void FlushCache();
 void SifSetDChain(void);
 s32 SifSetReg(u32, u32);
@@ -57,7 +57,7 @@ void EIntr(void);
 void _sceSifCmdSetSreg(void);
 void _sceSifCmdIntrHandler(void);
 
-void func_002A6B58(void) {
+void sceSifInitCmd(void) {
     s32 i;
     u32 v;
     Pkt *p;
@@ -98,7 +98,7 @@ void func_002A6B58(void) {
     if (!((*((volatile u32 *) 0x1000C000)) & 0x100)) {
         SifSetDChain();
     }
-    _sceSifCmdDmacHandlerId = func_002A4770(5, _sceSifCmdIntrHandler, 0);
+    _sceSifCmdDmacHandlerId = AddDmacHandler(5, _sceSifCmdIntrHandler, 0);
     EnableDmac(5);
     v = SifGetReg(0x80000000);
     _sceSifCmdData.iopbuf = (void *) v;

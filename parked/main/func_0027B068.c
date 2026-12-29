@@ -41,7 +41,7 @@ extern s32 D_00401A48;
 extern u32 D_00401A4C;
 extern s32 D_00401A50;
 extern Bank *D_00401A54[];
-extern IopStatus *D_004017A0;
+extern IopStatus *sndIopStatus;
 extern Dma D_01140700;
 extern Sound *sdSoundTable;
 extern u8 D_003F4E98[];
@@ -73,7 +73,7 @@ void func_0027B068(void) {
             if (size > 0x40000) {
             size = 0x40000;
         }
-            D_01140700.destination = D_004017A0->buffer;
+            D_01140700.destination = sndIopStatus->buffer;
             D_01140700.size = size;
             D_01140700.mode = 0;
             D_00401A40 = SifSetDma(&D_01140700, 1);
@@ -88,13 +88,13 @@ void func_0027B068(void) {
             break;
         case 3:
             iopUpdate();
-            if (D_004017A0->sequence == D_00401A34) {
+            if (sndIopStatus->sequence == D_00401A34) {
             func_00279E00();
             return;
         }
             D_00401A38 -= 0x40000;
             D_00401A3C += 0x40000;
-            D_00401A34 = D_004017A0->sequence;
+            D_00401A34 = sndIopStatus->sequence;
             D_00401A4C += 0x40000;
             if (D_00401A38 > 0) {
             D_004018E0 = 2;
@@ -131,14 +131,14 @@ void func_0027B068(void) {
             D_004018E0++;
             D_003F4E98[D_00401A50] = 1;
         case 4:
-            if (D_004017A0->loaded[D_00401A50] != 2) {
+            if (sndIopStatus->loaded[D_00401A50] != 2) {
             return;
         }
             iopCommand(0x2D4, 0, 0, 0);
             iopUpdate();
             D_004018E0++;
         case 5:
-            if (D_004017A0->sequence == 0) {
+            if (sndIopStatus->sequence == 0) {
             D_004018E0 = 0;
         }
             break;

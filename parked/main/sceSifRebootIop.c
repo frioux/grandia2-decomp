@@ -3,10 +3,10 @@
 #include "common.h"
 
 s32 printf();
-void func_002A7400(void);
+void sceSifExitRpc(void);
 void sceSifInitRpc(s32);
 s32 sceSifRebootIop(char *);
-s32 func_002A99B0(char *, s32);
+s32 sceSifResetIop(char *, s32);
 extern char D_004012D0[];
 extern char D_004012E0[];
 
@@ -23,7 +23,7 @@ s32 sceSifRebootIop(char *arg0) {
         return 0;
     }
     sceSifInitRpc(0);
-    func_002A7400();
+    sceSifExitRpc();
     d = buf;
     while ((*src) != 0) {
         do {
@@ -35,5 +35,5 @@ s32 sceSifRebootIop(char *arg0) {
         *(d++) = *s;
     }
     *d = 0;
-    return func_002A99B0(buf, 0);
+    return sceSifResetIop(buf, 0);
 }

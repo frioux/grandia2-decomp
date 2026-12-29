@@ -14,10 +14,10 @@ typedef struct {
     s32 title;
 } Window;
 
-extern Window D_011415D0[];
-extern s16 D_003F9F20[];
-extern s32 D_00401924;
-extern s32 D_00401928;
+extern Window dbgWindows[];
+extern s16 dbgPointer[];
+extern s32 dbgCellWidth;
+extern s32 dbgCellHeight;
 extern u8 D_00401910;
 extern Window *D_0040191C;
 extern s32 func_002902E8(s32, s32, u32, u32, s32, s32);
@@ -37,34 +37,34 @@ void func_00290EB0(void) {
 
     i = 1;
     if (D_0040191C != 0) {
-        if (!((u16) D_003F9F20[2] & 1)) {
+        if (!((u16) dbgPointer[2] & 1)) {
             D_0040191C = 0;
         } else {
-            func_00290E00(D_0040191C, D_003F9F20[0] / D_00401924, D_003F9F20[1] / D_00401928);
+            func_00290E00(D_0040191C, dbgPointer[0] / dbgCellWidth, dbgPointer[1] / dbgCellHeight);
             return;
         }
         D_0040191C = 0;
     }
     do {
-        Window *w = &D_011415D0[i];
+        Window *w = &dbgWindows[i];
 
         next = w->next;
         if ((w->flags & 5) == 4) {
             w->flags |= 2;
             if (!(w->flags & 8)) {
-                if (func_002902E8(w->x, w->y, w->w, w->h, D_003F9F20[0] / D_00401924, D_003F9F20[1] / D_00401928) != 0) {
-                    hit = func_00292918(D_003F9F20[0] / D_00401924, D_003F9F20[1] / D_00401928, w);
-                    func_00294420(D_003F9F20[0] / D_00401924, D_003F9F20[1] / D_00401928, w);
-                    if (hit != 0 && (u16) D_003F9F20[4] != 0) {
-                        func_00294490(D_003F9F20[0] / D_00401924, D_003F9F20[1] / D_00401928, w);
+                if (func_002902E8(w->x, w->y, w->w, w->h, dbgPointer[0] / dbgCellWidth, dbgPointer[1] / dbgCellHeight) != 0) {
+                    hit = func_00292918(dbgPointer[0] / dbgCellWidth, dbgPointer[1] / dbgCellHeight, w);
+                    func_00294420(dbgPointer[0] / dbgCellWidth, dbgPointer[1] / dbgCellHeight, w);
+                    if (hit != 0 && (u16) dbgPointer[4] != 0) {
+                        func_00294490(dbgPointer[0] / dbgCellWidth, dbgPointer[1] / dbgCellHeight, w);
                     }
                     func_002927C8(D_00401910, w);
                     return;
                 }
             }
             if (w->title != 0) {
-                if (func_002902E8(w->x, w->y - 1, w->w, 1, D_003F9F20[0] / D_00401924, D_003F9F20[1] / D_00401928) != 0) {
-                    func_00290D80(D_003F9F20[0] / D_00401924, D_003F9F20[1] / D_00401928, w);
+                if (func_002902E8(w->x, w->y - 1, w->w, 1, dbgPointer[0] / dbgCellWidth, dbgPointer[1] / dbgCellHeight) != 0) {
+                    func_00290D80(dbgPointer[0] / dbgCellWidth, dbgPointer[1] / dbgCellHeight, w);
                     return;
                 }
             }

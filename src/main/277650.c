@@ -88,10 +88,10 @@ extern volatile s32 D_00401818;
 extern s32 D_00401830;
 extern s32 D_00401834;
 extern s32 D_0040186C;
-extern Display *D_004017A0;
-extern u8 D_003F3680[];
+extern Display *sndIopStatus;
+extern u8 movVoBuf[];
 extern u8 D_0007FFFF[];
-extern u8 D_003F3698[];
+extern u8 movVideoDec[];
 
 s32 videoDecGetState(VideoDec *);
 s32 func_00278408(u8 *);
@@ -108,8 +108,8 @@ s32 sceMpegDemuxPssRing(VideoDec *, u8 *, s32, Ring *, s32);
 s32 voBufIsFull(u8 *);
 s32 func_002772E8(s32);
 s32 func_0027C1D8(u8 *);
-s32 func_002784C8(VideoDec *);
-s32 func_00278598(VideoDec *);
+s32 videoDecFlush(VideoDec *);
+s32 videoDecIsFlushed(VideoDec *);
 s32 func_00277300(void);
 
 s32 func_00277798(VideoDec *vd, Ring *ring) {
@@ -119,7 +119,7 @@ s32 func_00277798(VideoDec *vd, Ring *ring) {
     s32 n;
     if ((D_00401A08 >= 5) && (videoDecGetState(vd) != 3)) {
         if (D_0040186C != 0) {
-            func_00278408(D_003F3698);
+            func_00278408(movVideoDec);
             D_00401A1C = 1;
             return 1;
         }
@@ -180,7 +180,7 @@ s32 func_00277798(VideoDec *vd, Ring *ring) {
             n = sceMpegDemuxPssRing(vd, get, getsize, ring, ring->size);
             if (n == 0) {
                 if ((++D_00401A20) > 0x27100) {
-                    func_00278408(D_003F3698);
+                    func_00278408(movVideoDec);
                     for (n = 0x80000; n != 0; n--) {
                     }
                     D_00401A1C = -3;
@@ -200,7 +200,7 @@ s32 func_00277798(VideoDec *vd, Ring *ring) {
         } else
             if (getsize == 0) {
             if ((++D_00401A20) > 0x186A0) {
-                func_00278408(D_003F3698);
+                func_00278408(movVideoDec);
                 for (n = 0x80000; n != 0; n--) {
                 }
                 D_00401A1C = -4;
@@ -211,8 +211,8 @@ s32 func_00277798(VideoDec *vd, Ring *ring) {
             }
         }
         if (D_00401A0C == 0) {
-            if (voBufIsFull(D_003F3680) != 0) {
-                if (((D_00401A24 == 0) && (D_004017A0->count >= 3)) && (getsize > 0x60000)) {
+            if (voBufIsFull(movVoBuf) != 0) {
+                if (((D_00401A24 == 0) && (sndIopStatus->count >= 3)) && (getsize > 0x60000)) {
                     func_002772E8(1);
                     if (D_00401824 != 0) {
                         func_0027C1D8(D_003F3750);
@@ -234,12 +234,12 @@ s32 func_00277798(VideoDec *vd, Ring *ring) {
             }
             while (0);
             D_00401A1C = 0;
-            if (func_002784C8(vd) == 0) {
+            if (videoDecFlush(vd) == 0) {
                 yield:
                 switchThread();
                 return 1;
             }
-            if (((D_00401A1C != (-2)) && (func_00278598(vd) == 0)) && (videoDecGetState(vd) != 3)) {
+            if (((D_00401A1C != (-2)) && (videoDecIsFlushed(vd) == 0)) && (videoDecGetState(vd) != 3)) {
                 goto yield;
             }
             func_00277300();

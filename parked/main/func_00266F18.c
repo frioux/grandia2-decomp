@@ -4,17 +4,17 @@
 extern s32 func_00266E48();
 
 void *__th_get_poly3dpool_buffer(s32, void *, s32, u8 *);
-s32 func_00256C70(s32, void *, void *, void *);
+s32 njCalcPoint(s32, void *, void *, void *);
 s32 func_00266E48();
-void *func_00267E90();
-void *func_00267FF0();
-void *func_0026A138(s32);
+void *__th_drawentry_opaque();
+void *__th_drawentry_trans();
+void *entry_strip_header(s32);
 s32 scePrintf(s32 *, void *, void *, s32);
-extern void *D_002E6BA0;
+extern void *njCurrentMatrix;
 extern s32 D_002E6BD8;
 extern s32 D_002E7154;
-extern s32 D_002E718C;
-extern s32 D_002E7190;
+extern s32 njBlendSrcMode;
+extern s32 njBlendDstMode;
 extern s32 D_002E7194;
 extern u8 D_002E8468;
 extern u8 D_002E846C;
@@ -83,12 +83,12 @@ void func_00266F18(s32 arg0, void *arg1, s32 arg2, s32 arg3) {
     sp8 = -0x3000;
     sp10 = arg2;
     sp18 = 0;
-    sp14 = func_0026A138(0);
+    sp14 = entry_strip_header(0);
     temp_t1 = sp4 & 7;
     temp_t0 = *((s32 *) (((s8 *) sp14) + 0x18));
     var_s3 = temp_t1 | 8;
     *((s32 *) (((s8 *) sp14) + 0x10)) = arg0;
-    *((s32 *) (((s8 *) sp14) + 0x1C)) = (s32) ((D_002E718C * 0x10) | D_002E7190);
+    *((s32 *) (((s8 *) sp14) + 0x1C)) = (s32) ((njBlendSrcMode * 0x10) | njBlendDstMode);
     *((u8 *) (((s8 *) sp14) + 0x16)) = (u8) D_002E8468;
     *((s32 *) (((s8 *) sp14) + 0x18)) = (s32) (temp_t0 | 0x80);
     *((u8 *) (((s8 *) sp14) + 0x17)) = (u8) D_002E846C;
@@ -340,9 +340,9 @@ void func_00266F18(s32 arg0, void *arg1, s32 arg2, s32 arg3) {
         scePrintf(STR_003FDB30, temp_a1_2, var_s1, (s32) temp_a3);
     }
     if (sp0 != 0) {
-        var_v0_2 = func_00267FF0();
+        var_v0_2 = __th_drawentry_trans();
     } else {
-        var_v0_2 = func_00267E90();
+        var_v0_2 = __th_drawentry_opaque();
     }
     temp_a1_3 = *((s32 *) (((s8 *) var_v0_2) + 0));
     *((s32 *) (((s8 *) var_v0_2) + 0)) = (s32) (temp_a1_3 | 8);
@@ -358,14 +358,14 @@ void func_00266F18(s32 arg0, void *arg1, s32 arg2, s32 arg3) {
     }
     *((void **) (((s8 *) var_v0_2) + 0x64)) = sp18;
     *((void **) (((s8 *) var_v0_2) + 0x68)) = sp14;
-    *((s64 *) (((s8 *) var_v0_2) + 4)) = (s64) (*((s64 *) (((s8 *) D_002E6BA0) + 0)));
-    *((s64 *) (((s8 *) var_v0_2) + 0xC)) = (s64) (*((s64 *) (((s8 *) D_002E6BA0) + 8)));
-    *((s64 *) (((s8 *) var_v0_2) + 0x14)) = (s64) (*((s64 *) (((s8 *) D_002E6BA0) + 0x10)));
-    *((s64 *) (((s8 *) var_v0_2) + 0x1C)) = (s64) (*((s64 *) (((s8 *) D_002E6BA0) + 0x18)));
-    *((s64 *) (((s8 *) var_v0_2) + 0x24)) = (s64) (*((s64 *) (((s8 *) D_002E6BA0) + 0x20)));
-    *((s64 *) (((s8 *) var_v0_2) + 0x2C)) = (s64) (*((s64 *) (((s8 *) D_002E6BA0) + 0x28)));
-    *((s64 *) (((s8 *) var_v0_2) + 0x34)) = (s64) (*((s64 *) (((s8 *) D_002E6BA0) + 0x30)));
-    *((s64 *) (((s8 *) var_v0_2) + 0x3C)) = (s64) (*((s64 *) (((s8 *) D_002E6BA0) + 0x38)));
+    *((s64 *) (((s8 *) var_v0_2) + 4)) = (s64) (*((s64 *) (((s8 *) njCurrentMatrix) + 0)));
+    *((s64 *) (((s8 *) var_v0_2) + 0xC)) = (s64) (*((s64 *) (((s8 *) njCurrentMatrix) + 8)));
+    *((s64 *) (((s8 *) var_v0_2) + 0x14)) = (s64) (*((s64 *) (((s8 *) njCurrentMatrix) + 0x10)));
+    *((s64 *) (((s8 *) var_v0_2) + 0x1C)) = (s64) (*((s64 *) (((s8 *) njCurrentMatrix) + 0x18)));
+    *((s64 *) (((s8 *) var_v0_2) + 0x24)) = (s64) (*((s64 *) (((s8 *) njCurrentMatrix) + 0x20)));
+    *((s64 *) (((s8 *) var_v0_2) + 0x2C)) = (s64) (*((s64 *) (((s8 *) njCurrentMatrix) + 0x28)));
+    *((s64 *) (((s8 *) var_v0_2) + 0x34)) = (s64) (*((s64 *) (((s8 *) njCurrentMatrix) + 0x30)));
+    *((s64 *) (((s8 *) var_v0_2) + 0x3C)) = (s64) (*((s64 *) (((s8 *) njCurrentMatrix) + 0x38)));
     *((s32 *) (((s8 *) var_v0_2) + 0x44)) = (s32) (*((s32 *) 0x845C68));
     *((s32 *) (((s8 *) var_v0_2) + 0x50)) = 0x1A;
     *((s32 *) (((s8 *) var_v0_2) + 0x48)) = (s32) D_002E7154;
@@ -375,6 +375,6 @@ void func_00266F18(s32 arg0, void *arg1, s32 arg2, s32 arg3) {
         *((f32 *) (((s8 *) var_v0_2) + 0x58)) = (f32) (*((f32 *) (((s8 *) temp_v1_4) + 0)));
         *((f32 *) (((s8 *) var_v0_2) + 0x5C)) = (f32) (*((f32 *) (((s8 *) temp_v1_4) + 4)));
         *((f32 *) (((s8 *) var_v0_2) + 0x60)) = (f32) (*((f32 *) (((s8 *) temp_v1_4) + 8)));
-        func_00256C70(0, temp_a1_4, temp_a1_4, var_v0_2);
+        njCalcPoint(0, temp_a1_4, temp_a1_4, var_v0_2);
     }
 }

@@ -90,7 +90,7 @@ extern sceSifRpcCtrl _sceSifRpcData;
 struct _sif_queue_data;
 struct _sif_serve_data;
 struct sceSifCmdHdr;
-void func_002A7F48(struct _sif_serve_data *);
+void sceSifExecRequest(struct _sif_serve_data *);
 u32 sceSifSendCmd(s32, s32, s32, s32, s32, s32);
 typedef struct  {
     u8 pad0[0x10];
@@ -106,7 +106,7 @@ s32 EIntr(void);
 Rend *_rpc_get_fpacket2(void *, s32);
 Rend *_rpc_get_fpacket(void *);
 
-void func_002A7F48(sceSifServeData *sd) {
+void sceSifExecRequest(sceSifServeData *sd) {
     sceSifDmaData dmat[2];
     Rend *rend;
     void *rec;
