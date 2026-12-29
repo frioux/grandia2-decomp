@@ -73,6 +73,16 @@ typedef struct {
     s32 winds;
     s32 particleCount;
     s32 particles;
+    u8 padE8[8];
+    s32 objArenaSize;       /* 0xF0: the sizes of the archive's other files */
+    s32 objKeptSize;
+    s32 tenantArenaSize;
+    s32 tenantKeptSize;
+    s32 texSize;            /* 0x100 */
+    s32 unk104;
+    s32 timeOfDaySize;
+    s32 unk10C;
+    s32 bgSize;             /* 0x110 */
 } MapHeader;
 
 /* what a map looks like at one time of the day */
