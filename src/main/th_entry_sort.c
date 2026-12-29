@@ -1,172 +1,149 @@
 /* The renderer: sorting and drawing the opaque and translucent entries. */
-#include "common.h"
+#include "th_render.h"
 
-typedef struct {
-    u8 unk0[0x60];
-    f32 z;
-} E;
-
-typedef struct {
-    u8 unk0[0x60];
-    f32 depth;
-} Model;
-
-typedef struct {
-    u8 unk0[0x1C];
-    f32 z;
-} Sprite;
-
-extern void thEntryDrawPrimitive(s32 *, s32);
-extern void thEntryDraw();
-extern s32 *thOpaqueEntries;
+extern ThDrawEntry *thOpaqueEntries[];
 extern s32 thOpaqueEntryCount;
+extern ThDrawEntry *thModifierEntries[];
 extern s32 thModifierEntryCount;
-extern s32 thModifierEntries;
+extern ThDrawEntry *thTransEntries[];
 extern s32 thTransEntryCount;
-extern u8 thTransEntries[];
-extern void thPolygonEntryDraw(s32);
-extern f32 njConstantMaterial[];
+extern NJS_ARGB njConstantMaterial;
+extern void thEntryDrawPrimitive(ThDrawEntry *, s32);
+extern void thEntryDraw(ThDrawEntry *, s32);
+extern void thPolygonEntryDraw(ThPolygonEntry *);
 
+/* Draw the opaque list; flag 8 marks the entries with a prebuilt packet. */
 void thOpaqueEntriesDraw(void) {
-    s32 **var_s1;
-    s32 *temp_a0;
-    s32 var_s0;
-    var_s1 = &thOpaqueEntries;
-    var_s0 = 0;
-    if (thOpaqueEntryCount > 0) {
-        do {
-            temp_a0 = *var_s1;
-            if ((*temp_a0) & 8) {
-                thEntryDrawPrimitive(temp_a0, 0);
-            } else {
-                thEntryDraw(temp_a0, 0);
-            }
-            var_s0 += 1;
-            var_s1 += 0x1;
+    ThDrawEntry **next = thOpaqueEntries;
+    s32 i;
+
+    for (i = 0; i < thOpaqueEntryCount; i++, next++) {
+        ThDrawEntry *entry = *next;
+
+        if (entry->flags & 8) {
+            thEntryDrawPrimitive(entry, 0);
+        } else {
+            thEntryDraw(entry, 0);
         }
-        while (var_s0 < thOpaqueEntryCount);
     }
 }
 
+/* draw the modifier volume list */
 void thModifierEntriesDraw(void) {
-    s32 *var_s1;
-    s32 temp_a0;
-    s32 var_s0;
+    ThDrawEntry **next = thModifierEntries;
+    s32 i;
 
-    var_s1 = &thModifierEntries;
-    var_s0 = 0;
-    if (thModifierEntryCount > 0) {
-        do {
-            temp_a0 = *var_s1;
-            var_s0 += 1;
-            var_s1 += 1;
-            thEntryDraw(temp_a0, 1);
-        } while (var_s0 < thModifierEntryCount);
+    for (i = 0; i < thModifierEntryCount; i++) {
+        thEntryDraw(*next++, 1);
     }
 }
 
-void thTransEntriesQuickSort(E **a, s32 low, s32 high) {
-    f32 pivot = a[(low + high) >> 1]->z;
+/* sort entries by view depth, farthest first */
+void thTransEntriesQuickSort(ThDrawEntry **entries, s32 low, s32 high) {
+    f32 pivot = entries[(low + high) >> 1]->pos.z;
     s32 i = low;
     s32 j = high;
 
     while (i <= j) {
-        while (a[i]->z > pivot) {
+        while (entries[i]->pos.z > pivot) {
             i++;
         }
-        while (a[j]->z < pivot) {
+        while (entries[j]->pos.z < pivot) {
             j--;
         }
         if (i <= j) {
-            E *t = a[i];
+            ThDrawEntry *t = entries[i];
 
-            a[i] = a[j];
-            a[j] = t;
+            entries[i] = entries[j];
+            entries[j] = t;
             i++;
             j--;
         }
     }
     if (low < j) {
-        thTransEntriesQuickSort(a, low, j);
+        thTransEntriesQuickSort(entries, low, j);
     }
     if (i < high) {
-        thTransEntriesQuickSort(a, i, high);
+        thTransEntriesQuickSort(entries, i, high);
     }
 }
 
+/* sort the translucent list */
 void thTransEntriesSort(void) {
-    s32 n = thTransEntryCount;
+    s32 count = thTransEntryCount;
 
-    if (n >= 2) {
-        thTransEntriesQuickSort(thTransEntries, 0, n - 1);
+    if (count >= 2) {
+        thTransEntriesQuickSort(thTransEntries, 0, count - 1);
     }
 }
 
-void thPolygonEntriesDraw(s32 *items, s32 count) {
+/* draw a list of polygons in order */
+void thPolygonEntriesDraw(ThPolygonEntry **polygons, s32 count) {
     s32 i;
 
     for (i = 0; i < count; i++) {
-        thPolygonEntryDraw(items[i]);
+        thPolygonEntryDraw(polygons[i]);
     }
 }
 
-void thTransDraw(Model **models, s32 modelCount, Sprite **sprites, s32 spriteCount) {
-    s32 n = 0;
-    s32 m = 0;
-    s32 moreSprites = n < spriteCount;
-    s32 moreModels = m < modelCount;
-    f32 modelDepth;
-    f32 spriteDepth;
+/* Draw the translucent entries and polygons, both sorted, merged by depth. */
+void thTransDraw(ThDrawEntry **entries, s32 entryCount, ThPolygonEntry **polygons, s32 polygonCount) {
+    s32 p = 0;
+    s32 e = 0;
+    s32 morePolygons = p < polygonCount;
+    s32 moreEntries = e < entryCount;
+    f32 entryDepth;
+    f32 polygonDepth;
 
     while (1) {
         s32 have = 0;
 
-        if (moreModels) {
+        if (moreEntries) {
             have = 1;
-            modelDepth = models[m]->depth;
+            entryDepth = entries[e]->pos.z;
         }
-        if (moreSprites) {
+        if (morePolygons) {
             have |= 2;
-            spriteDepth = sprites[n]->z;
-            spriteDepth = 65535.0f - spriteDepth;
+            polygonDepth = polygons[p]->z;
+            polygonDepth = 65535.0f - polygonDepth;
         }
         if (have == 3) {
-            if (spriteDepth <= modelDepth) {
-                while (spriteDepth <= modelDepth) {
-                    thEntryDraw(models[m], 1);
-                    m++;
-                    moreModels = m < modelCount;
-                    if (moreModels) {
-                        modelDepth = models[m]->depth;
+            if (polygonDepth <= entryDepth) {
+                while (polygonDepth <= entryDepth) {
+                    thEntryDraw(entries[e], 1);
+                    e++;
+                    moreEntries = e < entryCount;
+                    if (moreEntries) {
+                        entryDepth = entries[e]->pos.z;
                     } else {
                         break;
                     }
                 }
             } else {
-                while (modelDepth < spriteDepth) {
-                    thPolygonEntryDraw(sprites[n]);
-                    n++;
-                    moreSprites = n < spriteCount;
-                    if (moreSprites) {
-                        spriteDepth = sprites[n]->z;
-                        spriteDepth = 65535.0f - spriteDepth;
+                while (entryDepth < polygonDepth) {
+                    thPolygonEntryDraw(polygons[p]);
+                    p++;
+                    morePolygons = p < polygonCount;
+                    if (morePolygons) {
+                        polygonDepth = polygons[p]->z;
+                        polygonDepth = 65535.0f - polygonDepth;
                     } else {
                         break;
                     }
                 }
             }
         } else if (have == 1) {
-            while (moreModels) {
-                thEntryDraw(models[m], 1);
-                m++;
-                moreModels = m < modelCount;
+            while (moreEntries) {
+                thEntryDraw(entries[e], 1);
+                e++;
+                moreEntries = e < entryCount;
             }
             break;
         } else if (have == 2) {
-            while (moreSprites) {
-                thPolygonEntryDraw(sprites[n]);
-                n++;
-                moreSprites = n < spriteCount;
+            while (morePolygons) {
+                thPolygonEntryDraw(polygons[p]);
+                p++;
+                morePolygons = p < polygonCount;
             }
             break;
         } else {
@@ -175,55 +152,43 @@ void thTransDraw(Model **models, s32 modelCount, Sprite **sprites, s32 spriteCou
     }
 }
 
-void thPolygonEntriesSortPass(s32 arg0, s32 arg1, s32 unused) {
-    s32 var_a1;
-    void *temp_a0;
-    void *temp_v1;
-    void *var_v0;
+/* Move polygons[last + 1] towards the front while it is nearer in front of its
+ * neighbour.
+ * matching quirk: `count` is unused; the caller passes it */
+void thPolygonEntriesSortPass(ThPolygonEntry **polygons, s32 last, s32 count) {
+    s32 i;
 
-    var_a1 = arg1;
-    if (var_a1 >= 0) {
-        var_v0 = (var_a1 * 4) + arg0;
-        do {
-            temp_a0 = (*(void **)((u8 *)(var_v0) + 0));
-            temp_v1 = (*(void **)((u8 *)(var_v0) + 4));
-            var_a1 -= 1;
-            if ((*(f32 *)((u8 *)(temp_v1) + 0x1C)) < (*(f32 *)((u8 *)(temp_a0) + 0x1C))) {
-                (*(void **)((u8 *)(var_v0) + 0)) = temp_v1;
-                (*(void **)((u8 *)(var_v0) + 4)) = temp_a0;
-            }
-            var_v0 -= 4;
-        } while (var_a1 >= 0);
-    }
-}
+    for (i = last; i >= 0; i--) {
+        ThPolygonEntry *a = polygons[i];
+        ThPolygonEntry *b = polygons[i + 1];
 
-void thPolygonEntriesSort(void *arg0, s32 arg1) {
-    s32 temp_s3;
-    s32 var_s1;
-    void *var_s0;
-
-    if (arg1 != 0) {
-        temp_s3 = arg1 - 2;
-        var_s1 = 0;
-        if (temp_s3 >= 0) {
-            var_s0 = arg0;
-            do {
-                if (!((*(f32 *)((u8 *)((*(void **)((u8 *)(var_s0) + 0))) + 0x1C)) <= (*(f32 *)((u8 *)((*(void **)((u8 *)(var_s0) + 4))) + 0x1C)))) {
-                    thPolygonEntriesSortPass(arg0, var_s1, arg1);
-                }
-                var_s1 += 1;
-                var_s0 += 4;
-            } while (temp_s3 >= var_s1);
+        if (b->z < a->z) {
+            polygons[i] = b;
+            polygons[i + 1] = a;
         }
     }
 }
 
+/* insertion sort of the translucent polygons by depth */
+void thPolygonEntriesSort(ThPolygonEntry **polygons, s32 count) {
+    s32 i;
+
+    if (count != 0) {
+        for (i = 0; i <= count - 2; i++) {
+            if (!(polygons[i]->z <= polygons[i + 1]->z)) {
+                thPolygonEntriesSortPass(polygons, i, count);
+            }
+        }
+    }
+}
+
+/* njConstantMaterial as bytes; alpha is halved for the GS */
 s32 thConstantMaterialColor(u8 *r, u8 *g, u8 *b, u8 *a) {
-    *r = njConstantMaterial[1] * 255.0f;
-    *g = njConstantMaterial[2] * 255.0f;
-    *b = njConstantMaterial[3] * 255.0f;
-    if (0.0f < njConstantMaterial[0]) {
-        *a = njConstantMaterial[0] * 128.0f;
+    *r = njConstantMaterial.r * 255.0f;
+    *g = njConstantMaterial.g * 255.0f;
+    *b = njConstantMaterial.b * 255.0f;
+    if (0.0f < njConstantMaterial.a) {
+        *a = njConstantMaterial.a * 128.0f;
     } else {
         *a = 0;
     }

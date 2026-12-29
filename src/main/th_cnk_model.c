@@ -1,61 +1,39 @@
 /* The renderer: drawing a chunk model or object tree. */
 #include "common.h"
-#include "ninja.h"
+#include "th_render.h"
 
-typedef struct {
-    void *model;
-    void *plist;
-} Object;
-
-typedef struct {
-    s32 unk0;
-    s32 unk4;
-    s32 unk8;
-    u32 flags;
-    s32 count;
-} Ctx;
-
-typedef struct {
-    u8 unk0[0x50];
-    s32 kind;
-    s32 unk54;
-    u8 unk58[0xC];
-    s32 unk64;
-    void *data;
-} Entry;
-
-extern Ctx *thCurrentModelCache;
+extern ThModelCache *thCurrentModelCache;
 extern s32 thShapeNodeIndex;
 extern s32 njCnkMotionNode;
 extern s32 njCnkShapeMotion;
 extern u32 thPacketTexId;
-extern u8 thModifierVolumeNode[];
-extern Ctx *thModelCacheGet(Object *);
-extern s32 thCnkPlistHasStripFlag80(Object *);
-extern s32 thCnkVlistDraw(void *, s32, s32);
-extern void thCnkPlistDraw(void *, s32);
+extern ThStripNode thModifierVolumeNode;
+
+extern ThModelCache *thModelCacheGet(NJS_CNK_MODEL *);
+extern s32 thCnkPlistHasStripFlag80(NJS_CNK_MODEL *);
+extern s32 thCnkVlistDraw(s32 *, s32, s32);
+extern void thCnkPlistDraw(s16 *, s32);
 extern void thCnkStripEntries(void);
-extern Entry *__th_drawentry_trans(void);
-extern void thDrawEntrySetState(Entry *, s32);
-extern s32 njPushMatrixEx(void);
+extern ThDrawEntry *__th_drawentry_trans(void);
+extern void thDrawEntrySetState(ThDrawEntry *, s32);
 /* s32: the register choice needs it */
+extern s32 njPushMatrixEx(void);
 extern void njTranslateV(NJS_VECTOR *);
 extern void njRotateEx(s32 *, u32);
 extern void njScaleV(NJS_VECTOR *);
 extern void njPopMatrixEx(void);
-extern char D_003FDCC8[];
-extern void scePrintf(const char *, ...);
 extern s32 njPushMatrix(f32 *);
-extern s32 thMotionNodeMatrix(f32 *, NJS_OBJECT *, s32);
 extern s32 njPopMatrix(s32);
+extern s32 thMotionNodeMatrix(f32 *, NJS_OBJECT *, s32);
+extern void scePrintf(const char *, ...);
 
 /* draw one chunk model: its opaque list, then its polygons */
-s32 thCnkDrawModelFlags(Object *object, s32 clip, u32 flags) {
+s32 thCnkDrawModelFlags(NJS_CNK_MODEL *object, s32 shape, u32 evalflags) {
     s32 restore = 0;
 
     if (object->plist == 0) {
-        if (object->model != 0) {
-            thCnkVlistDraw(object->model, clip, 1);
+        if (object->vlist != 0) {
+            thCnkVlistDraw(object->vlist, shape, 1);
             return; /* without a value: the call becomes a jump */
         }
         return;
@@ -67,44 +45,44 @@ s32 thCnkDrawModelFlags(Object *object, s32 clip, u32 flags) {
     if (thCnkPlistHasStripFlag80(object)) {
         thCurrentModelCache->flags |= 0x120;
     }
-    if (clip != 0) {
+    if (shape != 0) {
         thCurrentModelCache->flags |= 0x20;
     }
-    if (flags & 0x60000000) {
+    if (evalflags & 0x60000000) {
         thCurrentModelCache->flags |= 0x20;
     }
     thPacketTexId = 0xFFFFFFFE;
-    if (njCnkShapeMotion != 0 && clip == 0) {
+    if (njCnkShapeMotion != 0 && shape == 0) {
         restore = 1;
         thShapeNodeIndex = njCnkMotionNode - 1;
         if (njCnkMotionNode - 1 < 0) {
             thShapeNodeIndex = 0;
         }
-        clip = njCnkShapeMotion;
+        shape = njCnkShapeMotion;
         thCurrentModelCache->flags |= 0x20;
     }
     if (thCurrentModelCache->flags & 0x424) {
-        if (object->model != 0 && thCnkVlistDraw(object->model, clip, 0) != 0) {
+        if (object->vlist != 0 && thCnkVlistDraw(object->vlist, shape, 0) != 0) {
             thCurrentModelCache->flags |= 0x60;
         }
     }
     if (thCurrentModelCache->flags & 0x24) {
         if (object->plist != 0) {
-            thCnkPlistDraw(object->plist, clip);
+            thCnkPlistDraw(object->plist, shape);
         } else {
             thCurrentModelCache->flags |= 0x80;
         }
     }
-    thCurrentModelCache->count++;
+    thCurrentModelCache->draws++;
     thCnkStripEntries();
     if (thCurrentModelCache->flags & 0x10) {
-        Entry *entry = __th_drawentry_trans();
+        ThDrawEntry *entry = __th_drawentry_trans();
 
         thDrawEntrySetState(entry, 1);
-        entry->data = thModifierVolumeNode;
-        entry->kind = 0x12;
-        entry->unk64 = 1;
-        entry->unk54 = 0;
+        entry->node = &thModifierVolumeNode;
+        entry->drawType = 0x12;
+        entry->count = 1;
+        entry->lightPacket = 0;
     }
     if (restore) {
         njCnkShapeMotion = 0;
@@ -112,8 +90,9 @@ s32 thCnkDrawModelFlags(Object *object, s32 clip, u32 flags) {
     return 0;
 }
 
-s32 thCnkDrawModel(void *a, s32 b) {
-    return thCnkDrawModelFlags(a, b, 0);
+/* the same with no evalflags */
+s32 thCnkDrawModel(NJS_CNK_MODEL *model, s32 shape) {
+    return thCnkDrawModelFlags(model, shape, 0);
 }
 
 /* draw a model tree (the walk behind njDrawObject) */
@@ -130,33 +109,35 @@ void thCnkDrawObjectTree(NJS_OBJECT *object) {
     do {
         flags = object->evalflags;
         draw = 1;
-        if ((flags & 7) == 7) {
-            if (!(flags & 8)) {
+        if ((flags & NJD_EVAL_UNIT) == NJD_EVAL_UNIT) {
+            if (!(flags & NJD_EVAL_HIDE)) {
                 thCnkDrawModelFlags(object->model, 0, flags);
             }
-            if (!(flags & 0x10)) {
+            if (!(flags & NJD_EVAL_BREAK)) {
                 thCnkDrawObjectTree(object->child);
             }
         } else {
             njPushMatrixEx();
-            if (!(flags & 1)) {
+            if (!(flags & NJD_EVAL_UNIT_POS)) {
                 njTranslateV(&object->pos);
             }
-            if (!(flags & 2)) {
-                clip = flags & 0x20;
+            if (!(flags & NJD_EVAL_UNIT_ANG)) {
+                /* matching quirk: the variable also takes the model's result,
+                   so it holds this flag when the model is not drawn */
+                clip = flags & NJD_EVAL_ZXY_ANG;
                 njRotateEx(object->ang, clip);
             }
-            if (!(flags & 4)) {
+            if (!(flags & NJD_EVAL_UNIT_SCL)) {
                 if (object->scl.x == 0.0f || object->scl.y == 0.0f || object->scl.z == 0.0f) {
                     draw = 0;
                 } else {
                     njScaleV(&object->scl);
                 }
             }
-            if (!(flags & 8) && draw) {
+            if (!(flags & NJD_EVAL_HIDE) && draw) {
                 clip = thCnkDrawModelFlags(object->model, 0, flags);
             }
-            if (!(flags & 0x10) && !((flags & 0x100) && clip)) {
+            if (!(flags & NJD_EVAL_BREAK) && !((flags & NJD_EVAL_CLIP) && clip)) {
                 thCnkDrawObjectTree(object->child);
             }
             njPopMatrixEx();
@@ -166,13 +147,13 @@ void thCnkDrawObjectTree(NJS_OBJECT *object) {
 }
 
 /* draw a model tree while a motion is running */
-void thCnkDrawMotionTree(NJS_OBJECT *object, s32 clip) {
+void thCnkDrawMotionTree(NJS_OBJECT *object, s32 shape) {
     s32 draw = 1;
     u32 flags;
     s32 moved;
 
     if (object == 0) {
-        scePrintf(D_003FDCC8, njCnkMotionNode, 0, clip);
+        scePrintf(STR_003FDCC8, njCnkMotionNode, 0, shape);
         njCnkMotionNode++;
         thShapeNodeIndex++;
         return;
@@ -180,14 +161,14 @@ void thCnkDrawMotionTree(NJS_OBJECT *object, s32 clip) {
     flags = object->evalflags;
     njPushMatrix(0);
     moved = thMotionNodeMatrix(njCurrentMatrix, object, 0);
-    if ((flags & 7) != 7 && !moved) {
-        if (!(flags & 1)) {
+    if ((flags & NJD_EVAL_UNIT) != NJD_EVAL_UNIT && !moved) {
+        if (!(flags & NJD_EVAL_UNIT_POS)) {
             njTranslateV(&object->pos);
         }
-        if (!(flags & 2)) {
-            njRotateEx(object->ang, flags & 0x20);
+        if (!(flags & NJD_EVAL_UNIT_ANG)) {
+            njRotateEx(object->ang, flags & NJD_EVAL_ZXY_ANG);
         }
-        if (!(flags & 4)) {
+        if (!(flags & NJD_EVAL_UNIT_SCL)) {
             if (object->scl.x == 0.0f || object->scl.y == 0.0f || object->scl.z == 0.0f) {
                 draw = 0;
             } else {
@@ -195,16 +176,16 @@ void thCnkDrawMotionTree(NJS_OBJECT *object, s32 clip) {
             }
         }
     }
-    if (!(flags & 8) && draw) {
-        thCnkDrawModelFlags(object->model, clip, flags);
+    if (!(flags & NJD_EVAL_HIDE) && draw) {
+        thCnkDrawModelFlags(object->model, shape, flags);
     }
     thShapeNodeIndex++;
     njCnkMotionNode++;
-    if (!(flags & 0x10)) {
-        thCnkDrawMotionTree(object->child, clip);
+    if (!(flags & NJD_EVAL_BREAK)) {
+        thCnkDrawMotionTree(object->child, shape);
     }
     njPopMatrix(1);
     if (object->sibling != 0) {
-        thCnkDrawMotionTree(object->sibling, clip);
+        thCnkDrawMotionTree(object->sibling, shape);
     }
 }

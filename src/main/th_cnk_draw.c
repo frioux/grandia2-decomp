@@ -1,52 +1,26 @@
 /* The renderer: walking a chunk model's vertex and polygon lists. */
 #include "common.h"
+#include "th_render.h"
 
 typedef struct {
-    u8 unk0[0x14];
-    s16 glyph;
-    u8 unk16[0x2];
-    u32 flags;
-} Node;
-
-typedef struct {
-    s32 unk0;
-    s32 count;
-    Node *nodes;
-    u32 flags;
-} ModelCache;
-
-typedef struct {
-    f32 x;
-    f32 y;
-    f32 z;
-} Vec;
-
-typedef struct {
-    Vec pos;
-    Vec normal;
+    NJS_VECTOR pos;
+    NJS_VECTOR normal;
 } VecNormal;
 
-typedef struct {
-    Vec pos;
-    Vec normal;
-    u8 unk18[0x8];
-    f32 a;
-    f32 r;
-    f32 g;
-    f32 b;
-    u8 unk30[0x8];
-    s32 state;
-    s32 flags;
-} Vertex;
-
-extern ModelCache *thCurrentModelCache;
+extern ThModelCache *thCurrentModelCache;
 extern u32 thPacketTexId;
 extern s32 thPlistCacheDepth;
 extern s16 *thCachedPlists[];
 extern s32 thModifierVolumeSet;
-extern char D_003FD708[];
-extern char D_003FD730[];
-extern char D_003FD758[];
+extern ThVertex *njVertexBuffer;
+extern s32 thVlistVertexTotal;
+extern s32 thVlistVertexCount;
+extern s32 thVlistClippedCount;
+extern u32 cnkMorphVertices;
+extern s32 cnkMorphParts;
+extern NJS_MOTION *njCnkMotion;
+extern s32 thCnkDrawType;
+
 extern s32 thCnkSetTextureAttr(u16, s32);
 extern u32 thTexListGetNum(u32);
 extern void njSetBlendFromAttr(u16);
@@ -54,51 +28,41 @@ extern void njCnkSetDiffuse(u32);
 extern void njCnkSetAmbient(u32);
 extern void njCnkSetSpecular(u32);
 extern void thModifierVolumeGenerate(s16 *);
-extern Node *entry_strip_header(Node *);
-extern void thStripGenerate(Node *, s32, f32, s16 *, s32);
-extern void scePrintf(const char *format, ...);
-extern Vertex *njVertexBuffer;
-extern s32 thVlistVertexTotal;
-extern s32 thVlistVertexCount;
-extern s32 thVlistClippedCount;
-extern u32 cnkMorphVertices;
-extern s32 njCnkMotion;
-extern s32 thCnkDrawType;
-extern s32 cnkMorphParts;
-extern char D_003FD778[];
-extern s32 njCnkShapeGetVertex(Vec *, Vec *, s32);
-extern s32 thTransformVertexNormal(Vertex *, s32);
+extern ThStripNode *entry_strip_header(ThStripNode *);
+extern void thStripGenerate(ThStripNode *, s32, f32, s16 *, s32);
+extern s32 njCnkShapeGetVertex(NJS_VECTOR *, NJS_VECTOR *, s32);
+extern s32 thTransformVertexNormal(ThVertex *, s32);
+extern void scePrintf(const char *, ...);
 
 /* Carry out a polygon list: state changes and runs of polygons. */
-void thCnkPlistDraw(s16 *list, s32 clip) {
+void thCnkPlistDraw(s16 *list, s32 shape) {
     s32 op;
     s32 code;
     s32 length;
     s32 type;
     s32 texture;
-    s16 *strips;
-    Node *node;
+    ThStripNode *node;
     f32 scale;
 
-    while ((op = *list++) != 0xFF) {
+    while ((op = *list++) != NJD_ENDOFF) {
         code = op & 0xFF;
-        if (code < 8) {
-            if (code == 4) {
+        if (code < NJD_TINYOFF) {
+            if (code == NJD_CP) {
                 op = (op >> 8) & 0xFF;
                 thPlistCacheDepth++;
                 thCachedPlists[op] = list;
                 thCurrentModelCache->flags |= 0x20;
                 break;
-            } else if (code == 5) {
+            } else if (code == NJD_DP) {
                 op = (op >> 8) & 0xFF;
-                thCnkPlistDraw(thCachedPlists[op], clip);
+                thCnkPlistDraw(thCachedPlists[op], shape);
                 if (--thPlistCacheDepth < 0) {
                     for (;;) {
                     }
                 }
             }
-        } else if (code < 16) {
-            if (code == 8) {
+        } else if (code < NJD_MATOFF) {
+            if (code == NJD_CT_TID) {
                 s32 n = *list++;
 
                 thCnkSetTextureAttr(op, n);
@@ -106,42 +70,42 @@ void thCnkPlistDraw(s16 *list, s32 clip) {
             }
         } else if (code < 32) {
             length = *list++;
-            if (code == 0x17) {
+            if (code == NJD_CM_DAS) {
                 njSetBlendFromAttr(op);
                 njCnkSetDiffuse(*(u32 *)list);
                 njCnkSetAmbient(*(u32 *)(list + 2));
                 njCnkSetSpecular(*(u32 *)(list + 4));
-            } else if (code == 0x11) {
+            } else if (code == NJD_CM_D) {
                 njSetBlendFromAttr(op);
                 njCnkSetDiffuse(*(u32 *)list);
-            } else if (code == 0x12) {
+            } else if (code == NJD_CM_A) {
                 njSetBlendFromAttr(op);
                 njCnkSetAmbient(*(u32 *)list);
-            } else if (code == 0x13) {
+            } else if (code == NJD_CM_DA) {
                 njSetBlendFromAttr(op);
                 njCnkSetDiffuse(*(u32 *)list);
                 njCnkSetAmbient(*(u32 *)(list + 2));
-            } else if (code == 0x14) {
+            } else if (code == NJD_CM_S) {
                 njSetBlendFromAttr(op);
                 njCnkSetSpecular(*(u32 *)list);
-            } else if (code == 0x15) {
+            } else if (code == NJD_CM_DS) {
                 njSetBlendFromAttr(op);
                 njCnkSetDiffuse(*(u32 *)list);
                 njCnkSetSpecular(*(u32 *)(list + 2));
             } else {
-                scePrintf(D_003FD708, code);
+                scePrintf(STR_003FD708, code);
             }
             list += length;
-        } else if (code < 64) {
+        } else if (code < NJD_STRIPOFF) {
             length = *list++;
-            if (code == 0x38) {
+            if (code == NJD_CO) {
                 thCurrentModelCache->flags |= 0x10;
                 if (thModifierVolumeSet == 0) {
                     thModifierVolumeSet = 1;
                     thModifierVolumeGenerate(list);
                 }
             } else {
-                scePrintf(D_003FD730, code);
+                scePrintf(STR_003FD730, code);
             }
             list += length;
         } else {
@@ -153,53 +117,54 @@ void thCnkPlistDraw(s16 *list, s32 clip) {
                 thCurrentModelCache->flags |= 0x320;
             }
             node = entry_strip_header(thCurrentModelCache->nodes);
-            thCurrentModelCache->count++;
+            thCurrentModelCache->nodeCount++;
             if (thCurrentModelCache->nodes == 0) {
                 thCurrentModelCache->nodes = node;
             }
-            node->glyph = type;
-            if (code == 0x40) {
+            node->attr = type;
+            if (code == NJD_CS) {
                 scale = 1.0f;
-            } else if ((u32)(code - 0x41) < 2) {
+            } else if ((u32)(code - NJD_CS_UVN) < 2) {
                 node->flags |= 2;
                 scale = 1.0f / 1023.0f;
-                if (code == 0x41) {
+                if (code == NJD_CS_UVN) {
                     scale = 0.0039215698f;
                 }
             } else {
-                scePrintf(D_003FD758, code);
+                scePrintf(STR_003FD758, code);
             }
-            thStripGenerate(node, texture, scale, list, clip);
+            thStripGenerate(node, texture, scale, list, shape);
             list += length - 1;
         }
     }
 }
 
+/* whether a vertex list has weighted vertices */
 s32 thCnkVlistHasVertexNF(s16 *p) {
     s32 type = *p++;
     u16 size;
 
-    if (type != 0xFF) {
+    if (type != NJD_ENDOFF) {
         do {
             size = *(u16 *)p;
             p += 3;
-            if ((type & 0xFF) == 0x2C) {
+            if ((type & 0xFF) == NJD_CV_VN_NF) {
                 return 1;
             }
-            p = (s16 *)((u8 *)p + (size * 4 - 4));
+            p += size * 2 - 2;
             type = *p++;
-        } while (type != 0xFF);
+        } while (type != NJD_ENDOFF);
     }
     return 0;
 }
 
 /* Read a model's vertex list into the vertex buffer; true when vertices were transformed. */
 s32 thCnkVlistDraw(s16 *list, s32 shape, s32 transform) {
-    Vec pos;
-    Vec normal;
-    Vertex t;
+    NJS_VECTOR pos;
+    NJS_VECTOR normal;
+    ThVertex t;
     s32 transformed;
-    Vertex *buffer = njVertexBuffer;
+    ThVertex *buffer = njVertexBuffer;
     s16 *start = list;
     s32 type;
     s32 head;
@@ -209,7 +174,7 @@ s32 thCnkVlistDraw(s16 *list, s32 shape, s32 transform) {
     s32 clipped;
     s32 i;
     f32 *data;
-    Vertex *v;
+    ThVertex *v;
 
     if (transform == 0) {
         transformed = thCnkVlistHasVertexNF(list);
@@ -217,7 +182,7 @@ s32 thCnkVlistDraw(s16 *list, s32 shape, s32 transform) {
         transformed = 1;
     }
     clipped = 0;
-    while ((head = *list++) != 0xFF) {
+    while ((head = *list++) != NJD_ENDOFF) {
         size = *(u16 *)list++;
         offset = *list++;
         count = *list++;
@@ -231,7 +196,7 @@ s32 thCnkVlistDraw(s16 *list, s32 shape, s32 transform) {
         v = buffer + offset;
         type = head & 0xFF;
         switch (type) {
-        case 0x22:
+        case NJD_CV:
             for (i = 0; i < count; i++) {
                 v->pos.x = *data++;
                 v->pos.y = *data++;
@@ -241,7 +206,7 @@ s32 thCnkVlistDraw(s16 *list, s32 shape, s32 transform) {
                 v++;
             }
             break;
-        case 0x29:
+        case NJD_CV_VN:
             if (thCnkDrawType != 0x12) {
                 if (transform == 0) {
                     thCurrentModelCache->flags |= 0x400;
@@ -272,14 +237,14 @@ s32 thCnkVlistDraw(s16 *list, s32 shape, s32 transform) {
                             d->normal.y = normal.y;
                             d->normal.z = normal.z;
                         } else if (kind == 1) {
-                            Vec *d = (Vec *)(index * sizeof(Vec) + cnkMorphVertices);
+                            NJS_VECTOR *d = (NJS_VECTOR *)(index * sizeof(NJS_VECTOR) + cnkMorphVertices);
 
                             cnkMorphParts = 0;
                             d->x = pos.x;
                             d->y = pos.y;
                             d->z = pos.z;
                         } else if (kind == 2) {
-                            Vec *d = (Vec *)(index * sizeof(Vec) + cnkMorphVertices);
+                            NJS_VECTOR *d = (NJS_VECTOR *)(index * sizeof(NJS_VECTOR) + cnkMorphVertices);
 
                             cnkMorphParts = 1;
                             d->x = normal.x;
@@ -329,7 +294,7 @@ s32 thCnkVlistDraw(s16 *list, s32 shape, s32 transform) {
                 }
             }
             break;
-        case 0x2C:
+        case NJD_CV_VN_NF:
             for (i = 0; i < count; i++) {
                 u32 word = ((u32 *)data)[6];
                 f32 weight = ((word >> 16) & 0xFF) * 0.0039215697f;
@@ -365,7 +330,7 @@ s32 thCnkVlistDraw(s16 *list, s32 shape, s32 transform) {
                 data++;
             }
             break;
-        case 0x2A:
+        case NJD_CV_VN_D8:
             for (i = 0; i < count; i++) {
                 u32 color;
 
@@ -386,11 +351,11 @@ s32 thCnkVlistDraw(s16 *list, s32 shape, s32 transform) {
             }
             break;
         default:
-            scePrintf(D_003FD778, list - 4, start, type, njCnkMotion, shape, thCnkDrawType);
+            scePrintf(STR_003FD778, list - 4, start, type, njCnkMotion, shape, thCnkDrawType);
             break;
         }
         thVlistClippedCount += clipped;
-        if ((head & 0xFF00) == 0x200 || type != 0x2C) {
+        if ((head & 0xFF00) == 0x200 || type != NJD_CV_VN_NF) {
             thVlistVertexCount += count;
         }
         list += size * 2 - 2;

@@ -1,203 +1,167 @@
 /* The renderer: drawing one queued polygon entry. */
-#include "common.h"
+#include "th_render.h"
 
-typedef struct {
-    u8 unk0[0x18];
-    s32 flags;
-} Sprite;
-
-typedef union {
-    u64 data[2];
-    u32 word[4];
-} GsPacked;
-
-typedef struct {
-    f32 m[16];
-} Matrix;
-
+/* what thEntryDrawPrimitive sends ahead of the prebuilt packet */
 typedef struct {
     s32 command;
-    s32 changed;
-    u8 unk8[0x8];
-    Matrix matrix;
-} Packet;
+    s32 screenChanged;
+    s32 pad[2];
+    s32 matrix[16];
+} ThEntryPacket;
 
-typedef struct {
-    u8 unk0[0xC];
-    s32 count;
-    u32 texture;
-    u8 unk14[0x2];
-    u8 wrapS;
-    u8 wrapT;
-    u32 flags;
-    u32 clamp;
-    u8 unk20[0x10];
-    u8 *data;
-} Mesh;
-
-typedef struct {
-    u32 flags;
-    Matrix matrix;
-    s32 view;
-    u8 unk48[0x4];
-    u16 format;
-    u8 unk4E[0x16];
-    s32 batches;
-    Mesh *mesh;
-} Model;
-
-extern GsPacked thPacketBuffer[];
-extern void th_alphablend(void *);
-extern u64 gsGetZbufPage(void);
-extern void vifDirectSend(void *, s32);
-extern Packet thEntryPacket;
+extern ThQword thPacketBuffer[];
+extern ThEntryPacket thEntryPacket;
 extern s32 thCurrentScreenPacket;
 extern s32 thPacketTexId;
 extern s32 njBlendDstMode;
 extern s32 njBlendSrcMode;
 extern s32 njTexClamp;
 extern s32 njTexFlip;
-extern char D_003FD878[];
-extern char D_003FD8A0[];
-extern void scePrintf(char *, ...);
-extern void vifUnpackBegin();
-extern void vifUnpackAddQwords();
+extern void th_alphablend(ThQword *);
+extern u64 gsGetZbufPage(void);
+extern void vifDirectSend(ThQword *, s32);
+extern void scePrintf(const char *, ...);
+extern void vifUnpackBegin(void);
+extern void vifUnpackAddQwords(void *, s32);
 extern void vifUnpackEnd(s32);
 extern void thScreenPacketSend(s32);
 extern void vifAddFlusha(void);
 extern void vifAddMscnt(void);
 extern void njSetBlendFromAttr(u16);
-extern void thTexBind(s32, void *, s32 *, s32, s32);
-extern void thStripNodeFree(Mesh *);
+extern void thTexBind(s32, ThQword *, s32 *, s32, s32);
+extern void thStripNodeFree(ThStripNode *);
 
-void thEntrySendGsState(s32 *mode, Sprite *sprite, s32 half) {
-    GsPacked *p = thPacketBuffer;
-    GsPacked *color = &p[2];
-    GsPacked *packet;
+/* Send the GS registers a prebuilt entry is drawn with: the test, TEXA, the
+ * blend and the Z buffer (not written for translucent strips). */
+void thEntrySendGsState(ThDrawEntry *entry, ThStripNode *node, s32 modifier) {
+    ThQword *packet = thPacketBuffer;
+    ThQword *texa = &packet[2];
+    ThQword *zbuf;
     s32 count;
-    u64 blend;
+    u64 noZWrite;
     u64 zbp;
-    u64 zbuf;
-    s32 loops;
+    u64 value;
+    s32 nloop;
 
-    loops = sprite->flags & 4 ? 6 : 4;
-    p->data[0] = loops | (1UL << 15) | (1UL << 60);
-    p[0].data[1] = 0xE;
-    p[1].data[1] = 0x47;
-    p[1].data[0] = 0x5000D;
-    color->data[1] = 0x3B;
-    color->word[1] = 0x80;
-    color->word[0] = half ? 0 : 0x80;
-    p[3].data[1] = 0x1A;
-    p[3].data[0] = 1;
+    nloop = node->flags & 4 ? 6 : 4;
+    packet->d[0] = nloop | (1UL << 15) | (1UL << 60);
+    packet[0].d[1] = 0xE;
+    packet[1].d[1] = 0x47;
+    packet[1].d[0] = 0x5000D;
+    texa->d[1] = 0x3B;
+    texa->w[1] = 0x80;
+    texa->w[0] = modifier ? 0 : 0x80;
+    packet[3].d[1] = 0x1A;
+    packet[3].d[0] = 1;
     count = 4;
-    if (sprite->flags & 4) {
+    if (node->flags & 4) {
         count = 6;
-        th_alphablend(p + 4);
-        p[5].data[0] = 0;
-        p[5].data[1] = 0x4A;
-        blend = 1;
+        th_alphablend(packet + 4);
+        packet[5].d[0] = 0;
+        packet[5].d[1] = 0x4A;
+        noZWrite = 1;
     } else {
-        blend = 0;
+        noZWrite = 0;
     }
-    if (*mode & 0x80) {
-        blend = 0;
+    if (entry->flags & 0x80) {
+        noZWrite = 0;
     }
-    if (*mode & 0x100) {
-        blend = 1;
+    if (entry->flags & 0x100) {
+        noZWrite = 1;
     }
-    packet = &thPacketBuffer[count];
-    packet->data[1] = 0x4E;
+    zbuf = &thPacketBuffer[count];
+    zbuf->d[1] = 0x4E;
     zbp = gsGetZbufPage();
-    zbuf = (blend << 32) | 0x3A000000;
-    packet->data[0] = zbp | zbuf;
+    value = (noZWrite << 32) | 0x3A000000;
+    zbuf->d[0] = zbp | value;
     vifDirectSend(thPacketBuffer, ++count);
 }
 
-s32 thTexBindFlags(s32 arg0, s32 arg1, s32 arg2) {
-    s32 temp_v0;
-    s32 temp_v0_2;
-    temp_v0_2 = arg0 != 0;
-    temp_v0_2 = (arg1 != 0) ? (temp_v0_2 | 2) : (arg0 != 0);
-    temp_v0 = temp_v0_2;
-    return (arg2 != 0) ? (temp_v0 | 4) : (temp_v0);
+/* the flags argument of thTexBind
+ * matching quirk: the second arm repeats `trans != 0`; `: flags` leaves other
+ * registers */
+s32 thTexBindFlags(s32 trans, s32 filter, s32 reload) {
+    s32 flags = trans != 0;
+
+    flags = filter != 0 ? flags | 2 : trans != 0;
+    return reload != 0 ? flags | 4 : flags;
 }
 
-void thEntryDrawPrimitive(Model *m, s32 clip) {
-    s32 size = 0;
-    s32 changed;
-    Mesh *mesh;
+/* Draw an entry whose strip is already a VIF packet, then free the strip. */
+void thEntryDrawPrimitive(ThDrawEntry *entry, s32 clip) {
+    s32 qwords = 0;
+    s32 screenChanged;
+    ThStripNode *node;
     u32 flags;
-    u8 *data;
+    ThQword *data;
     s32 left;
     s32 i;
-    if (m == 0) {
-        scePrintf(D_003FD878);
+    if (entry == 0) {
+        scePrintf(STR_003FD878);
     }
     thEntryPacket.command = 4;
-    thEntryPacket.matrix = m->matrix;
-    size = 5;
-    if (thCurrentScreenPacket != m->view) {
-        thCurrentScreenPacket = m->view;
-        changed = 1;
-        thEntryPacket.changed = 1;
+    memcpy(thEntryPacket.matrix, entry->matrix, sizeof(entry->matrix));
+    qwords = 5;
+    if (thCurrentScreenPacket != entry->screenPacket) {
+        thCurrentScreenPacket = entry->screenPacket;
+        screenChanged = 1;
+        thEntryPacket.screenChanged = 1;
     } else {
-        thEntryPacket.changed = 0;
-        changed = 0;
+        thEntryPacket.screenChanged = 0;
+        screenChanged = 0;
     }
     vifUnpackBegin();
-    vifUnpackAddQwords(&thEntryPacket, size);
+    vifUnpackAddQwords(&thEntryPacket, qwords);
     vifUnpackEnd(0x6C);
-    if (changed) {
+    if (screenChanged) {
         thScreenPacketSend(thCurrentScreenPacket);
     }
     vifAddFlusha();
     vifAddMscnt();
-    mesh = m->mesh;
-    if (m->flags & 0x40) {
-        njSetBlendFromAttr(m->format);
+    node = entry->node; /* prebuilt: its `strips` counts the packet's quadwords */
+    if (entry->flags & 0x40) {
+        njSetBlendFromAttr(entry->blendMode);
     } else {
-        u32 clamp = mesh->clamp;
-        njBlendSrcMode = (clamp >> 4) & 0xF;
-        njBlendDstMode = clamp & 0xF;
+        u32 blend = node->blend;
+        njBlendSrcMode = (blend >> 4) & 0xF;
+        njBlendDstMode = blend & 0xF;
     }
-    flags = mesh->flags;
+    flags = node->flags;
     if (((((s32) flags) >> 2) & 1) != clip) {
-        scePrintf(D_003FD8A0, (((s32) flags) >> 2) & 1, clip);
+        scePrintf(STR_003FD8A0, (((s32) flags) >> 2) & 1, clip);
         if (clip) {
-            flags = mesh->flags |= 4;
+            flags = node->flags |= 4;
         } else {
-            flags = mesh->flags &= 0xFFFFFFFB;
+            flags = node->flags &= ~4;
         }
     }
     if (flags & 2) {
-        u32 texture = mesh->texture;
+        u32 texture = node->texture;
         if ((texture != 0xFFFFFFFE) && (texture != thPacketTexId)) {
             thPacketTexId = texture;
-            size = 0;
-            njTexClamp = mesh->wrapS;
-            njTexFlip = mesh->wrapT;
-            thTexBind(thPacketTexId, thPacketBuffer, &size, 0, thTexBindFlags(mesh->flags & 4, 1, 0));
+            qwords = 0;
+            njTexClamp = node->clamp;
+            njTexFlip = node->flip;
+            thTexBind(thPacketTexId, thPacketBuffer, &qwords, 0, thTexBindFlags(node->flags & 4, 1, 0));
         }
     }
-    thEntrySendGsState(m, mesh, clip);
-    data = mesh->data;
-    if (mesh->flags & 0x100) {
+    thEntrySendGsState(entry, node, clip);
+    data = node->data;
+    if (node->flags & 0x100) {
         vifUnpackBegin();
         vifUnpackAddQwords(data, 10);
         vifUnpackEnd(0x6C);
         vifAddFlusha();
         vifAddMscnt();
-    } else
-        if (m->batches == 1) {
+    } else if (entry->count == 1) {
         vifUnpackBegin();
-        vifUnpackAddQwords(data, mesh->count);
+        vifUnpackAddQwords(data, node->strips);
         vifUnpackEnd(0x6C);
         vifAddFlusha();
         vifAddMscnt();
     } else {
-        left = mesh->count;
-        for (i = 0; i < m->batches; i++) {
+        left = node->strips;
+        for (i = 0; i < entry->count; i++) {
             s32 n;
 
             if (left >= 0xD2) {
@@ -211,8 +175,8 @@ void thEntryDrawPrimitive(Model *m, s32 clip) {
             vifUnpackEnd(0x6C);
             vifAddFlusha();
             vifAddMscnt();
-            data += n * 16;
+            data += n;
         }
     }
-    thStripNodeFree(m->mesh);
+    thStripNodeFree(entry->node);
 }

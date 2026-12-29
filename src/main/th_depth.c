@@ -1,75 +1,68 @@
 /* The renderer: depth values. */
-#include "common.h"
-
-typedef struct {
-    f32 v[6];
-} E;
+#include "th_render.h"
 
 extern u32 thPolyVtxBufferUsed;
 extern u8 thPolyVtxBuffer[];
-extern char D_003FDE40[];
-extern void scePrintf(char *, ...);
+extern void scePrintf(const char *, ...);
 
-f32 thDepthBias(f32 fparg0) {
-    return fparg0 + 65535.0f;
+f32 thDepthBias(f32 z) {
+    return z + 65535.0f;
 }
 
-f32 thInvDepth2D(f32 v) {
-    if (v != 0.0f) {
-        v = -(1.0f / v);
+/* The depth buffer value of a 2D sprite's z. */
+f32 thInvDepth2D(f32 z) {
+    if (z != 0.0f) {
+        z = -(1.0f / z);
     } else {
-        v = 0.0f;
+        z = 0.0f;
     }
     /* both arms are the same; the disc still compares */
-    if (v >= -30000.0f) {
-        v += 65535.0f;
+    if (z >= -30000.0f) {
+        z += 65535.0f;
     } else {
-        v += 65535.0f;
+        z += 65535.0f;
     }
-    return v;
+    return z;
 }
 
-f32 thInvDepth(f32 x) {
-    x = x != 0.0f ? -(1.0f / x) : 0.0f;
-    return x + 65535.0f;
+/* The depth buffer value of a view space z. */
+f32 thInvDepth(f32 z) {
+    z = z != 0.0f ? -(1.0f / z) : 0.0f;
+    return z + 65535.0f;
 }
 
-void thPointsInvDepth6(f32 *out, E *e, s32 n) {
+/* Convert the depths of textured vertices; the first is also stored in *first. */
+void thPointsInvDepth6(f32 *first, NJS_TEXTURE_VTX *v, s32 count) {
     s32 i;
 
-    *out = e->v[2] = thInvDepth(e->v[2]);
-    e++;
-    for (i = 1; i < n; i++) {
-        e->v[2] = thInvDepth(e->v[2]);
-        e++;
+    *first = v->z = thInvDepth(v->z);
+    v++;
+    for (i = 1; i < count; i++) {
+        v->z = thInvDepth(v->z);
+        v++;
     }
 }
 
-void thPointsInvDepth4(void *arg0, s32 arg1) {
-    s32 var_s1;
-    void *var_s0;
+/* Convert the depths of untextured vertices. */
+void thPointsInvDepth4(NJS_POLYGON_VTX *v, s32 count) {
+    s32 i;
 
-    var_s0 = arg0;
-    if (arg1 > 0) {
-        var_s1 = arg1;
-        do {
-            var_s1 -= 1;
-            *(f32 *)((u8 *)(var_s0) + 8) = thInvDepth(*(f32 *)((u8 *)(var_s0) + 8));
-            var_s0 += 0x10;
-        } while (var_s1 != 0);
+    for (i = 0; i < count; i++, v++) {
+        v->z = thInvDepth(v->z);
     }
 }
 
+/* Take size bytes of the frame's vertex buffer; halts when it is full. */
 u8 *__th_get_polyvtx_buff_pt(u32 size) {
     u8 *start;
     u32 used = thPolyVtxBufferUsed;
+
     if ((used + size) > 0x1387F) {
-        scePrintf(D_003FDE40, used, size, 0x13880);
+        scePrintf(STR_003FDE40, used, size, 0x13880);
         for (;;) {
         }
     }
+    start = &thPolyVtxBuffer[thPolyVtxBufferUsed];
     thPolyVtxBufferUsed += size;
-    start = &thPolyVtxBuffer[thPolyVtxBufferUsed - size];
-    thPolyVtxBufferUsed = thPolyVtxBufferUsed; /* needed to match */
     return start;
 }

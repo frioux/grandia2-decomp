@@ -1,38 +1,8 @@
 /* The renderer: its heap and strip and model caches. */
-#include "common.h"
 #include "draw_heap.h"
-
-typedef struct {
-    u32 unk0;
-    u32 unk4;
-    u32 unk8;
-    u32 unkC;
-} HeapBlock;
-
-typedef struct Node {
-    u8 unk0[0x18];
-    u32 flags;
-    u8 unk1C[0x8];
-    s32 unk24;
-    u8 unk28[0x4];
-    struct Node *next;
-    u8 unk30[0x4];
-} Node;
-
-typedef struct {
-    s32 unk0;
-    s32 unk4;
-    s32 unk8;
-    s32 flags;
-    s32 unk10;
-    s32 age;
-} E;
+#include "th_render.h"
 
 extern s32 thCurrentScreenPacket;
-extern s32 thPolygonEntryCount;
-extern s32 thOpaquePolygonCount;
-extern s32 thTransPolygonCount;
-extern s32 thFrontPolygonCount;
 extern s32 thCurrentEasyLightPacket;
 extern s32 thCurrentLightPacket;
 extern s32 thScreenPacketCount;
@@ -45,26 +15,23 @@ extern s32 thDrawEntryCount;
 extern s32 thOpaqueEntryCount;
 extern s32 thTransEntryCount;
 extern s32 thModifierEntryCount;
+extern s32 thPolygonEntryCount;
+extern s32 thOpaquePolygonCount;
+extern s32 thTransPolygonCount;
+extern s32 thFrontPolygonCount;
 extern u8 thPolyPool[];
 extern u8 *thPolyPoolPtr;
 extern s32 thHeapUsedCount;
-extern void scePrintf(const char *, ...);
-extern char D_003FDD18[];
-extern char D_003FDD58[];
-extern char D_003FDD78[];
-extern char D_003FDDA0[];
-extern void thHeapNodeClear(HeapNode *);
-extern Node thStripNodes[];
+extern ThStripNode thStripNodes[0x708];
 extern s32 thStripNodeCount;
-extern Node *thStripNodeFreeHint;
+extern ThStripNode *thStripNodeFreeHint;
 extern s32 thStripNodeOverflow;
-extern char D_003FDDC8[];
-extern char D_003FDE08[];
-extern void thStripNodeClear(void *);
-extern void thModelCacheClear(void *);
 extern s32 thModelCacheCount;
-extern E thModelCache[500];
+extern ThModelCache thModelCache[500];
+extern void thHeapNodeClear(HeapNode *node);
+extern void scePrintf(const char *, ...);
 
+/* Start a frame with every per-frame pool empty. */
 void thDrawListsReset(void) {
     thCurrentScreenPacket = 0;
     thCurrentEasyLightPacket = 0;
@@ -86,29 +53,33 @@ void thDrawListsReset(void) {
     thPolyPoolPtr = thPolyPool;
 }
 
-s32 thHeapFindBlockAt(u32 a) {
-    HeapBlock *e = sysHeapNodes;
+/* The index of the block starting at addr, or -1. */
+s32 thHeapFindBlockAt(char *addr) {
+    HeapNode *node = sysHeapNodes;
     s32 i;
 
-    for (i = 0; i < 0x578; i++, e++) {
-        if ((e->unk8 & 2) && e->unk0 == a) {
+    for (i = 0; i < 0x578; i++, node++) {
+        if ((node->kind & 2) && node->data == addr) {
             return i;
         }
     }
     return -1;
 }
 
-s32 thHeapFindBlockBefore(u32 a) {
+/* The index of the block ending at addr, or -1. */
+s32 thHeapFindBlockBefore(char *addr) {
     s32 i;
 
     for (i = 0; i < 0x578; i++) {
-        if ((sysHeapNodes[i].kind & 2) && (u32)sysHeapNodes[i].data + sysHeapNodes[i].size == a) {
+        if ((sysHeapNodes[i].kind & 2) && sysHeapNodes[i].data + sysHeapNodes[i].size == addr) {
             return i;
         }
     }
     return -1;
 }
 
+/* Pick the smallest free block that holds size bytes; also give the free bytes
+ * in all and an unused descriptor. */
 s32 thHeapFindFit(s32 size, s32 *total, HeapNode **best, HeapNode **empty) {
     s32 i;
     HeapNode *fit = 0;
@@ -153,64 +124,67 @@ s32 thHeapFindFit(s32 size, s32 *total, HeapNode **best, HeapNode **empty) {
     return found;
 }
 
+/* Allocate size bytes from the heap; returns the block's index, or 0. */
 s32 vtxpool_list(s32 size) {
     s32 total;
-    HeapNode *found;
-    HeapNode *unused;
+    HeapNode *fit;
+    HeapNode *spare;
     s32 index;
-    s32 old;
+    s32 oldSize;
     s32 rest;
-    index = thHeapFindFit(size, &total, &found, &unused);
-    if (found == 0) {
-        scePrintf(D_003FDD18, total, size);
+
+    index = thHeapFindFit(size, &total, &fit, &spare);
+    if (fit == 0) {
+        scePrintf(STR_003FDD18, total, size);
         return 0;
     }
-    old = found->size;
-    if (old != size) {
-        if ((old != 0x200) && (unused != 0)) {
+    oldSize = fit->size;
+    if (oldSize != size) {
+        if ((oldSize != 0x200) && (spare != 0)) {
             if (size < 0x200) {
-                found->extra = 0x200 - size;
-                found->size = 0x200;
-                rest = old - 0x200;
-                found->kind |= 4;
+                fit->extra = 0x200 - size;
+                fit->size = 0x200;
+                rest = oldSize - 0x200;
+                fit->kind |= 4;
             } else {
-                found->size = size;
-                rest = old - size;
-                found->extra = 0;
-                found->kind &= ~4;
+                fit->size = size;
+                rest = oldSize - size;
+                fit->extra = 0;
+                fit->kind &= ~4;
             }
             if (rest >= 0x200) {
-                unused->data = found->data + found->size;
-                unused->size = rest;
-                unused->kind = 2;
-                unused->extra = 0;
+                spare->data = fit->data + fit->size;
+                spare->size = rest;
+                spare->kind = 2;
+                spare->extra = 0;
             } else {
-                found->size += rest;
-                found->extra += rest;
-                if (found->extra != 0) {
-                    found->kind |= 4;
+                fit->size += rest;
+                fit->extra += rest;
+                if (fit->extra != 0) {
+                    fit->kind |= 4;
                 }
                 if (rest < 0) {
-                    scePrintf(D_003FDD58, rest, unused, found);
-                    scePrintf(D_003FDD78, old, size, found->data, found->size, found->extra, found->kind, unused->size, unused->extra, unused->kind);
+                    scePrintf(STR_003FDD58, rest, spare, fit);
+                    scePrintf(STR_003FDD78, oldSize, size, fit->data, fit->size, fit->extra, fit->kind, spare->size, spare->extra, spare->kind);
                 }
             }
         } else {
-            found->kind |= 4;
-            found->extra = found->size - size;
+            fit->kind |= 4;
+            fit->extra = fit->size - size;
         }
     } else {
-        found->extra = 0;
-        found->kind &= ~4;
+        fit->extra = 0;
+        fit->kind &= ~4;
     }
-    found->kind |= 1;
+    fit->kind |= 1;
     thHeapUsedCount++;
-    if ((s32) found->data >= (s32) sysHeapNodes) {
-        scePrintf(D_003FDDA0, index, thHeapUsedCount, found->data, sysHeapNodes);
+    if ((s32) fit->data >= (s32) sysHeapNodes) {
+        scePrintf(STR_003FDDA0, index, thHeapUsedCount, fit->data, sysHeapNodes);
     }
     return index;
 }
 
+/* Free a block, joining it with its free neighbours. */
 void thHeapFree(s32 n) {
     HeapNode *block = &sysHeapNodes[n];
     s32 other;
@@ -228,7 +202,7 @@ void thHeapFree(s32 n) {
         }
     }
     while (1) {
-        other = thHeapFindBlockBefore((u32) block->data);
+        other = thHeapFindBlockBefore(block->data);
         if (other != -1) {
             if (sysHeapNodes[other].kind & 1) {
                 if (sysHeapNodes[other].kind & 4) {
@@ -251,100 +225,98 @@ void thHeapFree(s32 n) {
     }
 }
 
-Node *entry_strip_header(Node *tail) {
-    Node *node = thStripNodes;
-    Node *end = thStripNodes + 0x708;
-    Node *spare;
-    spare = thStripNodeFreeHint;
+/* Take a strip node and link it to the end of list; returns it. */
+ThStripNode *entry_strip_header(ThStripNode *list) {
+    ThStripNode *node = thStripNodes;
+    ThStripNode *end = thStripNodes + 0x708;
+    ThStripNode *found;
+
+    found = thStripNodeFreeHint;
     thStripNodeFreeHint = 0;
-    if (tail != 0) {
-        while (tail->next != 0) {
-            tail = tail->next;
+    if (list != 0) {
+        while (list->next != 0) {
+            list = list->next;
         }
     }
     if (thStripNodeCount >= 0x708) {
-        scePrintf(D_003FDDC8, thStripNodeCount, thStripNodeOverflow);
+        scePrintf(STR_003FDDC8, thStripNodeCount, thStripNodeOverflow);
         thStripNodeOverflow++;
         return node;
     }
     thStripNodeCount++;
-    if (spare != 0) {
-        spare->flags = 1;
-        spare->unk24 = -1;
-        spare->next = 0;
-        if (tail != 0) {
-            tail->next = spare;
+    if (found != 0) {
+        found->flags = 1;
+        found->heapBlock = -1;
+        found->next = 0;
+        if (list != 0) {
+            list->next = found;
         }
-        return spare;
+        return found;
     }
     for (; node < end; node++) {
         if (!(node->flags & 1)) {
-            if (spare == 0) {
+            if (found == 0) {
                 node->flags = 1;
                 node->next = 0;
-                node->unk24 = -1;
-                if (tail != 0) {
-                    tail->next = node;
+                node->heapBlock = -1;
+                if (list != 0) {
+                    list->next = node;
                 }
-                spare = node;
+                found = node;
             } else {
                 thStripNodeFreeHint = node;
-                return spare;
+                return found;
             }
         }
     }
-    if (spare != 0) {
-        return spare;
+    if (found != 0) {
+        return found;
     }
-    scePrintf(D_003FDE08, thStripNodeCount);
-    return tail;
+    scePrintf(STR_003FDE08, thStripNodeCount);
+    return list;
 }
 
-void thStripNodeFree(void *arg0) {
-    s32 temp_a0;
-    void *temp_a0_2;
-
-    temp_a0 = (*(s32 *)((u8 *)(arg0) + 0x24));
-    if (temp_a0 != -1) {
-        thHeapFree(temp_a0);
+/* Free a strip node, its heap block and the nodes after it. */
+void thStripNodeFree(ThStripNode *node) {
+    if (node->heapBlock != -1) {
+        thHeapFree(node->heapBlock);
     }
-    temp_a0_2 = (*(void **)((u8 *)(arg0) + 0x2C));
-    if (temp_a0_2 != 0) {
-        thStripNodeFree(temp_a0_2);
+    if (node->next != 0) {
+        thStripNodeFree(node->next);
     }
-    thStripNodeClear(arg0);
-    thStripNodeFreeHint = arg0;
-    thStripNodeCount -= 1;
+    thStripNodeClear(node);
+    thStripNodeFreeHint = node;
+    thStripNodeCount--;
 }
 
-void thModelCacheFree(void *arg0) {
-    s32 temp_a0;
-
-    temp_a0 = (*(s32 *)((u8 *)(arg0) + 8));
-    if (temp_a0 != 0) {
-        thStripNodeFree(temp_a0);
+/* Free a cache entry and its strips. */
+void thModelCacheFree(ThModelCache *cache) {
+    if (cache->nodes != 0) {
+        thStripNodeFree(cache->nodes);
     }
-    thModelCacheClear(arg0);
-    thModelCacheCount -= 1;
+    thModelCacheClear(cache);
+    thModelCacheCount--;
 }
 
+/* End of a frame: free the cache entries to rebuild or not drawn for 3 frames. */
 void thModelCacheUpdate(void) {
-    E *e = thModelCache;
+    ThModelCache *cache = thModelCache;
     s32 i;
 
-    for (i = 499; i >= 0; i--, e++) {
-        if (e->flags & 1) {
-            if (e->flags & 2) {
-                if (e->flags & 0x20) {
-                    thModelCacheFree(e);
+    for (i = 499; i >= 0; i--, cache++) {
+        if (cache->flags & 1) {
+            if (cache->flags & 2) {
+                if (cache->flags & 0x20) {
+                    thModelCacheFree(cache);
                 }
             } else {
-                if (++e->age >= 3) {
-                    thModelCacheFree(e);
+                if (++cache->age >= 3) {
+                    thModelCacheFree(cache);
                 }
             }
-            e->unk10 = 0;
-            e->flags &= ~6;
+            cache->draws = 0;
+            /* matching quirk: the disc masks with a sign-extended -7 */
+            cache->flags = (s32)cache->flags & ~6;
         }
     }
 }

@@ -1,5 +1,5 @@
 /* The renderer: polygons in 3D. */
-#include "common.h"
+#include "th_render.h"
 
 #define MAX_STRIP 70
 #define RED(c) ((s32)(((c) & 0xFF0000) >> 16) * 0.0039215697f)
@@ -7,122 +7,17 @@
 #define BLUE(c) ((s32)((c) & 0xFF) * 0.0039215697f)
 #define ALPHA(c) ((s32)((c) >> 25) * (1.0f / 128.0f))
 
+/* one vertex of the strips as the VU takes them, three quadwords */
 typedef struct {
-    f32 x;
-    f32 y;
-    f32 z;
-} Vec;
-
-typedef struct  {
-    u8 r;
-    u8 g;
-    u8 b;
-    u8 pad : 1;
-    u8 a : 7;
-} C;
-
-typedef struct {
-    Vec *pos;
-    u32 *color;
-    s16 *uv;
-} S;
-
-typedef struct {
-    Vec pos;
+    NJS_VECTOR pos;
     f32 u;
-    u8 unk10[0xC];
+    f32 pad[3];
     f32 v;
     f32 r;
     f32 g;
     f32 b;
     f32 a;
-} D;
-
-typedef struct {
-    Vec pos;
-    u32 color;
-} VertexC;
-
-typedef struct {
-    Vec pos;
-    f32 u;
-    f32 v;
-    u32 color;
-} VertexTC;
-
-typedef struct {
-    Vec pos;
-    f32 u;
-    f32 v;
-    u32 color;
-    u32 offset;
-} VertexTCO;
-
-typedef union {
-    u64 d[2];
-    u32 w[4];
-    f32 f[4];
-} Qword;
-
-typedef struct {
-    u8 unk0[0xC];
-    s32 size;
-    s32 texture;
-    u8 unk14[0x2];
-    u8 clamp;
-    u8 flip;
-    u32 flags;
-    u32 blend;
-    u8 unk20[0x4];
-    s32 unk24;
-    u8 unk28[0x8];
-    Qword *packet;
-} Node;
-
-typedef struct {
-    s32 word[16];
-} Matrix;
-
-typedef struct {
-    u32 flags;
-    Matrix matrix;
-    s32 unk44;
-    s32 unk48;
-    s32 blend;
-    s32 kind;
-    u8 unk54[0x4];
-    Vec pos;
-    s32 strips;
-    Node *node;
-} Entry;
-
-typedef struct {
-    f32 x;
-    f32 y;
-    f32 z;
-} V;
-
-typedef struct {
-    f32 x;
-    f32 y;
-    f32 z;
-} P;
-
-typedef struct {
-    f32 x;
-    f32 y;
-    f32 z;
-    f32 w;
-} Q;
-
-typedef struct {
-    s32 key;
-    s32 unk4;
-    s32 unk8;
-    s32 flags;
-    s32 unk10;
-    s32 age;
-} E;
+} ThPoly3DVertex;
 
 extern s32 njBlendSrcMode;
 extern s32 njBlendDstMode;
@@ -130,58 +25,57 @@ extern u8 njTexClamp;
 extern u8 njTexFlip;
 extern u32 njControl3DFlags;
 extern s32 njCnkBlendMode;
-extern Matrix *njCurrentMatrix;
 extern s32 njConstantMaterialPacked;
-extern s32 thCurrentScreenPacket;
-extern Vec *thPolygon3DSortPos;
 extern s32 njCurrentTextureNum;
-extern char D_003FDB30[];
-extern Node *entry_strip_header(Node *);
-extern Qword *__th_get_poly3dpool_buffer(s32);
-extern Entry *__th_drawentry_trans(void);
-extern Entry *__th_drawentry_opaque(void);
-extern void njCalcPoint(void *, Vec *, Vec *);
+extern s32 njDrawFlags;
+extern s32 thCurrentScreenPacket;
+extern NJS_VECTOR *thPolygon3DSortPos;
+extern ThModelCache thModelCache[500];
+extern s32 thModelCacheCount;
+extern ThStripNode *entry_strip_header(ThStripNode *);
+extern ThQword *__th_get_poly3dpool_buffer(s32);
+extern ThDrawEntry *__th_drawentry_trans(void);
+extern ThDrawEntry *__th_drawentry_opaque(void);
+extern void njCalcPoint(f32 *, NJS_VECTOR *, NJS_VECTOR *);
 extern void scePrintf(const char *, ...);
 extern s32 thTexListGetNum(s32);
-extern s32 njDrawFlags;
-extern void thMtxCopy(u8 *, u8 *);
-extern void thCalcPoint(u8 *, Q *, Q *);
-extern E thModelCache[500];
-extern s32 thModelCacheCount;
-extern char D_003FDB70[];
-extern char D_003FDB90[];
+extern void thMtxCopy(f32 *, f32 *);
+extern void thCalcPoint(f32 *, NJS_VECTOR *, NJS_VECTOR *);
 
-void thPolygon3DSetVertex(D *d, S *s, s32 i) {
-
+/* one vertex from a point list, for thPolygon3DAdd's type 3 */
+void thPolygon3DSetVertex(ThPoly3DVertex *vertex, NJS_POINT3COL *points, s32 i) {
     f32 alpha;
-    d->pos.x = s->pos[i].x;
-    d->pos.y = s->pos[i].y;
-    d->pos.z = s->pos[i].z;
-    d->u = s->uv[i * 2] * 0.0039215697f;
-    d->v = s->uv[(i * 2) + 1] * 0.0039215697f;
-    d->r = ((u8 *) (&s->color[i]))[2] * 0.0039215697f;
+
+    vertex->pos.x = points->p[i].x;
+    vertex->pos.y = points->p[i].y;
+    vertex->pos.z = points->p[i].z;
+    vertex->u = ((s16 *)points->tex)[i * 2] * 0.0039215697f;
+    vertex->v = ((s16 *)points->tex)[i * 2 + 1] * 0.0039215697f;
+    vertex->r = points->col[i].argb.r * 0.0039215697f;
     alpha = 1.0f / 128.0f;
-    d->g = ((u8 *) (&s->color[i]))[1] * 0.0039215697f;
-    d->b = ((u8 *) (&s->color[i]))[0] * 0.0039215697f;
+    vertex->g = points->col[i].argb.g * 0.0039215697f;
+    vertex->b = points->col[i].argb.b * 0.0039215697f;
     do {
     } while (0); /* needed to match: it keeps the two sides apart */
-    d->a = ((s32) (s->color[i] >> 25)) * alpha;
+    vertex->a = (s32)(points->col[i].color >> 25) * alpha;
 }
 
-/* Queue a triangle strip, cut into strips of at most 70 vertices. */
+/* Queue a triangle strip, cut into strips of at most 70 vertices. `type` is
+ * the vertex format: 0 textured, 1 textured with offset colour, 2 plain, 3 a
+ * point list (`prim` 1: as separate quads fanned about the first point). */
 void thPolygon3DAdd(s32 texture, void *vertices, s32 count, s32 trans, s32 prim, s32 type) {
-    Entry *entry;
-    Qword *p;
-    D *d;
+    ThDrawEntry *entry;
+    ThQword *p;
+    ThPoly3DVertex *d;
     s32 gsPrim;
     s32 i;
     s32 num = count;
-    Node *node;
+    ThStripNode *node;
     s32 strips = 0;
-    S *arrays;
-    VertexC *vc;
-    VertexTC *vt;
-    VertexTCO *vo;
+    NJS_POINT3COL *points;
+    NJS_POLYGON_VTX *vc;
+    ThTextureVtx *vt;
+    NJS_TEXTUREH_VTX *vo;
     s32 total;
     s32 left;
     s32 index;
@@ -209,11 +103,11 @@ void thPolygon3DAdd(s32 texture, void *vertices, s32 count, s32 trans, s32 prim,
     if (type == 3 && prim == 1) {
         num = num * 4 + 2;
     }
-    node->unk24 = -1;
+    node->heapBlock = -1;
     vo = vertices;
     vc = vertices;
     vt = vertices;
-    arrays = vertices;
+    points = vertices;
     total = 0;
     index = 0;
     left = num;
@@ -227,9 +121,10 @@ void thPolygon3DAdd(s32 texture, void *vertices, s32 count, s32 trans, s32 prim,
         total += left;
         strips++;
     }
-    node->size = strips * 2 + total * 3;
-    p = __th_get_poly3dpool_buffer(node->size);
-    node->packet = p;
+    /* the size of the packet in quadwords, not a number of strips */
+    node->strips = strips * 2 + total * 3;
+    p = __th_get_poly3dpool_buffer(node->strips);
+    node->data = p;
     for (i = 0; i < strips; i++) {
         n = total;
         if (total >= MAX_STRIP) {
@@ -245,32 +140,32 @@ void thPolygon3DAdd(s32 texture, void *vertices, s32 count, s32 trans, s32 prim,
         p->d[1] = 0x412;
         p->d[0] = tag | primTag;
         p++;
-        d = (D *)p;
+        d = (ThPoly3DVertex *)p;
         switch (type) {
         case 2:
             for (j = 0; j < n; j++) {
-                d->pos.x = vc->pos.x;
-                d->pos.y = vc->pos.y;
-                d->pos.z = vc->pos.z;
-                d->r = RED(vc->color);
-                d->g = GREEN(vc->color);
-                d->b = BLUE(vc->color);
-                d->a = ALPHA(vc->color);
+                d->pos.x = vc->x;
+                d->pos.y = vc->y;
+                d->pos.z = vc->z;
+                d->r = RED(vc->col);
+                d->g = GREEN(vc->col);
+                d->b = BLUE(vc->col);
+                d->a = ALPHA(vc->col);
                 vc++;
                 d++;
             }
             break;
         case 1:
             for (j = 0; j < n; j++) {
-                d->pos.x = vo->pos.x;
-                d->pos.y = vo->pos.y;
-                d->pos.z = vo->pos.z;
+                d->pos.x = vo->x;
+                d->pos.y = vo->y;
+                d->pos.z = vo->z;
                 d->u = vo->u;
                 d->v = vo->v;
-                d->r = RED(vo->color) + RED(vo->offset);
-                d->g = GREEN(vo->color) + GREEN(vo->offset);
-                d->b = BLUE(vo->color) + BLUE(vo->offset);
-                d->a = ALPHA(vo->color) + ALPHA(vo->offset);
+                d->r = RED(vo->bcol) + RED(vo->ocol);
+                d->g = GREEN(vo->bcol) + GREEN(vo->ocol);
+                d->b = BLUE(vo->bcol) + BLUE(vo->ocol);
+                d->a = ALPHA(vo->bcol) + ALPHA(vo->ocol);
                 if (d->r > 1.0f) {
                     d->r = 1.0f;
                 }
@@ -289,15 +184,15 @@ void thPolygon3DAdd(s32 texture, void *vertices, s32 count, s32 trans, s32 prim,
             break;
         case 0:
             for (j = 0; j < n; j++) {
-                d->pos.x = vt->pos.x;
-                d->pos.y = vt->pos.y;
-                d->pos.z = vt->pos.z;
+                d->pos.x = vt->x;
+                d->pos.y = vt->y;
+                d->pos.z = vt->z;
                 d->u = vt->u;
                 d->v = vt->v;
-                d->r = RED(vt->color);
-                d->g = GREEN(vt->color);
-                d->b = BLUE(vt->color);
-                d->a = ALPHA(vt->color);
+                d->r = RED(vt->col);
+                d->g = GREEN(vt->col);
+                d->b = BLUE(vt->col);
+                d->a = ALPHA(vt->col);
                 vt++;
                 d++;
             }
@@ -306,41 +201,41 @@ void thPolygon3DAdd(s32 texture, void *vertices, s32 count, s32 trans, s32 prim,
             end = index + n;
             if (prim != 1) {
                 for (; index < end; index++) {
-                    d->pos.x = arrays->pos[index].x;
-                    d->pos.y = arrays->pos[index].y;
-                    d->pos.z = arrays->pos[index].z;
-                    d->u = arrays->uv[index * 2] * 0.0039215697f;
-                    d->v = arrays->uv[index * 2 + 1] * 0.0039215697f;
-                    d->r = ((u8 *)&arrays->color[index])[2] * 0.0039215697f;
-                    d->g = ((u8 *)&arrays->color[index])[1] * 0.0039215697f;
-                    d->b = ((u8 *)&arrays->color[index])[0] * 0.0039215697f;
-                    d->a = (((u8 *)&arrays->color[index])[3] >> 1) * (1.0f / 128.0f);
+                    d->pos.x = points->p[index].x;
+                    d->pos.y = points->p[index].y;
+                    d->pos.z = points->p[index].z;
+                    d->u = ((s16 *)points->tex)[index * 2] * 0.0039215697f;
+                    d->v = ((s16 *)points->tex)[index * 2 + 1] * 0.0039215697f;
+                    d->r = points->col[index].argb.r * 0.0039215697f;
+                    d->g = points->col[index].argb.g * 0.0039215697f;
+                    d->b = points->col[index].argb.b * 0.0039215697f;
+                    d->a = (points->col[index].argb.a >> 1) * (1.0f / 128.0f);
                     d++;
                 }
             } else {
                 if (index == 0) {
-                    thPolygon3DSetVertex(d++, arrays, 0);
+                    thPolygon3DSetVertex(d++, points, 0);
                     index = 2;
-                    thPolygon3DSetVertex(d++, arrays, 1);
-                    thPolygon3DSetVertex(d++, arrays, 1);
-                    thPolygon3DSetVertex(d++, arrays, 2);
+                    thPolygon3DSetVertex(d++, points, 1);
+                    thPolygon3DSetVertex(d++, points, 1);
+                    thPolygon3DSetVertex(d++, points, 2);
                 }
                 while (index < end) {
-                    thPolygon3DSetVertex(d++, arrays, 0);
-                    thPolygon3DSetVertex(d++, arrays, index);
-                    thPolygon3DSetVertex(d++, arrays, index);
+                    thPolygon3DSetVertex(d++, points, 0);
+                    thPolygon3DSetVertex(d++, points, index);
+                    thPolygon3DSetVertex(d++, points, index);
                     index++;
-                    thPolygon3DSetVertex(d++, arrays, index);
+                    thPolygon3DSetVertex(d++, points, index);
                 }
                 if (index == total - 1) {
-                    thPolygon3DSetVertex(d++, arrays, 0);
-                    thPolygon3DSetVertex(d++, arrays, index);
+                    thPolygon3DSetVertex(d++, points, 0);
+                    thPolygon3DSetVertex(d++, points, index);
                 }
             }
             break;
         }
         total -= n;
-        p = (Qword *)d;
+        p = (ThQword *)d;
         if (total < 4) {
             break;
         }
@@ -359,8 +254,8 @@ void thPolygon3DAdd(s32 texture, void *vertices, s32 count, s32 trans, s32 prim,
             break;
         }
     }
-    if (node->packet + node->size != p) {
-        scePrintf(D_003FDB30, node->packet + node->size, p, node->size, ((u32)node->packet - (u32)p) >> 4, strips, num, type);
+    if ((ThQword *)node->data + node->strips != p) {
+        scePrintf(STR_003FDB30, (ThQword *)node->data + node->strips, p, node->strips, ((u32)node->data - (u32)p) >> 4, strips, num, type);
     }
     if (trans) {
         entry = __th_drawentry_trans();
@@ -376,14 +271,14 @@ void thPolygon3DAdd(s32 texture, void *vertices, s32 count, s32 trans, s32 prim,
     }
     if (njControl3DFlags & 0x8000) {
         entry->flags |= 0x40;
-        entry->blend = njCnkBlendMode;
+        entry->blendMode = njCnkBlendMode;
     }
-    entry->strips = strips;
+    entry->count = strips;
     entry->node = node;
-    entry->matrix = *njCurrentMatrix;
-    entry->unk44 = thCurrentScreenPacket;
-    entry->kind = 0x1A;
-    entry->unk48 = njConstantMaterialPacked;
+    memcpy(entry->matrix, njCurrentMatrix, sizeof(entry->matrix));
+    entry->screenPacket = thCurrentScreenPacket;
+    entry->drawType = 0x1A;
+    entry->constantMaterial = njConstantMaterialPacked;
     if (trans) {
         entry->pos.x = thPolygon3DSortPos->x;
         entry->pos.y = thPolygon3DSortPos->y;
@@ -392,128 +287,133 @@ void thPolygon3DAdd(s32 texture, void *vertices, s32 count, s32 trans, s32 prim,
     }
 }
 
-void thPolygon3DPoint3ColEntry(s32 *a, s32 b, s32 flags) {
-    s32 r;
-    s32 bit = 0;
+/* Queue a list of coloured points. */
+void thPolygon3DPoint3ColEntry(NJS_POINT3COL *points, s32 count, s32 attr) {
+    s32 texture;
+    s32 trans = 0;
 
-    if (flags & 0x40) {
-        bit = 1;
+    if (attr & 0x40) {
+        trans = 1;
     }
-    if (flags < 0) {
-        r = thTexListGetNum(njCurrentTextureNum);
+    if (attr < 0) {
+        texture = thTexListGetNum(njCurrentTextureNum);
     } else {
-        r = 0;
+        texture = 0;
     }
     {
-        s32 mode = (flags & 0x20) ? 4 : 2;
+        s32 prim = (attr & 0x20) ? 4 : 2;
 
-        thPolygon3DSortPos = *a;
-        thPolygon3DAdd(r, a, b, bit, mode, 3);
+        thPolygon3DSortPos = points->p;
+        thPolygon3DAdd(texture, points, count, trans, prim, 3);
     }
 }
 
-void thPolygon3DEntry(s32 a, V *src) {
-    V t;
+void thPolygon3DEntry(s32 count, NJS_POLYGON_VTX *vertices) {
+    NJS_VECTOR first;
 
-    t.x = src->x;
-    t.y = src->y;
-    t.z = src->z;
-    thPolygon3DSortPos = &t;
-    thPolygon3DAdd(0, src, a, (njDrawFlags >> 5) & 1, 4, 2);
+    first.x = vertices->x;
+    first.y = vertices->y;
+    first.z = vertices->z;
+    thPolygon3DSortPos = &first;
+    thPolygon3DAdd(0, vertices, count, (njDrawFlags >> 5) & 1, 4, 2);
 }
 
-void thPolygon3DTextureHEntry(s32 a, s32 b, V *src, s32 d) {
-    V t;
+void thPolygon3DTextureHEntry(s32 texture, s32 count, NJS_TEXTUREH_VTX *vertices, s32 trans) {
+    NJS_VECTOR first;
 
-    t.x = src->x;
-    t.y = src->y;
-    t.z = src->z;
-    thPolygon3DSortPos = &t;
-    thPolygon3DAdd(a, src, b, d, 4, 1);
+    first.x = vertices->x;
+    first.y = vertices->y;
+    first.z = vertices->z;
+    thPolygon3DSortPos = &first;
+    thPolygon3DAdd(texture, vertices, count, trans, 4, 1);
 }
 
-void thPolygon3DTextureEntry(s32 a, s32 b, V *src, s32 d) {
-    V t;
+void thPolygon3DTextureEntry(s32 texture, s32 count, ThTextureVtx *vertices, s32 trans) {
+    NJS_VECTOR first;
 
-    t.x = src->x;
-    t.y = src->y;
-    t.z = src->z;
-    thPolygon3DSortPos = &t;
-    thPolygon3DAdd(a, src, b, d, 4, 0);
+    first.x = vertices->x;
+    first.y = vertices->y;
+    first.z = vertices->z;
+    thPolygon3DSortPos = &first;
+    thPolygon3DAdd(texture, vertices, count, trans, 4, 0);
 }
 
-s32 thTransformVertexNormal(P *p, u8 *m) {
-    s32 out = 0;
-    u8 inv[0x30];
-    Q z;
-    Q q;
+/* Transform a position (vectors[0]) by the matrix and a normal (vectors[1]) by
+ * its rotation; returns 1 if the position is outside the depth range. */
+s32 thTransformVertexNormal(NJS_VECTOR *vectors, f32 *matrix) {
+    s32 clipped = 0;
+    NJS_MATRIX rotation;
+    NJS_VECTOR work;
 
-    if (m == 0) {
-        m = njCurrentMatrix;
+    if (matrix == 0) {
+        matrix = njCurrentMatrix;
     }
-    thMtxCopy(inv, m);
-    q.x = p->x;
-    q.y = p->y;
-    q.z = p->z;
-    z.x = 0;
-    z.y = 0;
-    z.z = 0;
-    z.w = 1.0f;
-    thCalcPoint(m, &q, &q);
-    p[0].x = q.x;
-    p[0].y = q.y;
-    p[0].z = q.z;
-    if (q.z < 1.0f) {
-        out = 1;
+    thMtxCopy(rotation, matrix);
+    work.x = vectors->x;
+    work.y = vectors->y;
+    work.z = vectors->z;
+    rotation[12] = 0;
+    rotation[13] = 0;
+    rotation[14] = 0;
+    rotation[15] = 1.0f;
+    thCalcPoint(matrix, &work, &work);
+    vectors[0].x = work.x;
+    vectors[0].y = work.y;
+    vectors[0].z = work.z;
+    if (work.z < 1.0f) {
+        clipped = 1;
     }
-    if (65535.0f < q.z) {
-        out = 1;
+    if (65535.0f < work.z) {
+        clipped = 1;
     }
-    q.x = p[1].x;
-    q.y = p[1].y;
-    q.z = p[1].z;
-    thCalcPoint(inv, &q, &q);
-    p[1].x = q.x;
-    p[1].y = q.y;
-    p[1].z = q.z;
-    return out;
+    work.x = vectors[1].x;
+    work.y = vectors[1].y;
+    work.z = vectors[1].z;
+    thCalcPoint(rotation, &work, &work);
+    vectors[1].x = work.x;
+    vectors[1].y = work.y;
+    vectors[1].z = work.z;
+    return clipped;
 }
 
-E *thModelCacheGet(s32 key) {
-    E *e = thModelCache;
-    E *empty = 0;
+/* Find the model's cache entry, or claim a free one; 0 if all 500 are used. */
+ThModelCache *thModelCacheGet(NJS_CNK_MODEL *model) {
+    ThModelCache *cache = thModelCache;
+    ThModelCache *empty = 0;
     s32 used = 0;
     s32 i = 0;
-    for (; i < 500; i++, e++) {
-        if (e->flags & 1) {
-            if ((e->key == key) && (!(e->flags & 0x20))) {
-                e->flags = (e->flags | 2) & (~4);
-                e->age = 0;
-                return e;
+
+    for (; i < 500; i++, cache++) {
+        if (cache->flags & 1) {
+            if (cache->model == model && !(cache->flags & 0x20)) {
+                /* matching quirk: the disc masks with a sign-extended ~4, so
+                 * flags is signed here */
+                cache->flags = ((s32)cache->flags | 2) & ~4;
+                cache->age = 0;
+                return cache;
             }
             used++;
-        } else
-            if (empty == 0) {
-            empty = e;
+        } else if (empty == 0) {
+            empty = cache;
         }
-        if ((used >= thModelCacheCount) && (empty != 0)) {
+        if (used >= thModelCacheCount && empty != 0) {
             break;
         }
     }
     if (thModelCacheCount >= 500) {
-        scePrintf(D_003FDB70, thModelCacheCount);
+        scePrintf(STR_003FDB70, thModelCacheCount);
         return 0;
     }
     if (empty != 0) {
         empty->flags = 7;
         empty->age = 0;
-        empty->unk10 = 0;
-        empty->unk4 = 0;
+        empty->draws = 0;
+        empty->nodeCount = 0;
         thModelCacheCount++;
-        empty->key = key;
-        empty->unk8 = 0;
+        empty->model = model;
+        empty->nodes = 0;
         return empty;
     }
-    scePrintf(D_003FDB90, thModelCacheCount);
+    scePrintf(STR_003FDB90, thModelCacheCount);
     return 0;
 }

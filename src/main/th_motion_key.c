@@ -1,10 +1,12 @@
 /* The renderer: motion keys and point transforms. */
 #include "common.h"
+#include "th_render.h"
 
+/* find the pair of keys around frame `frame`; past the last, it and the first */
 #define FIND_KEYS(K)                                                               \
     for (i = 0; i < count; i++) {                                                  \
         if (i != count - 1) {                                                      \
-            if (((K *)keys)[i].time <= t && t < ((K *)keys)[i + 1].time) {         \
+            if (((K *)keys)[i].keyframe <= frame && frame < ((K *)keys)[i + 1].keyframe) {         \
                 *prev = &((K *)keys)[i];                                           \
                 *next = &((K *)keys)[i + 1];                                       \
                 return 1;                                                          \
@@ -17,118 +19,78 @@
     }                                                                              \
     return 0
 
+/* per node, for each of n elements: its keys and their number */
 typedef struct {
-    f32 m[4][4];
-} M;
+    void *p[1];
+    s32 nb[1];
+} NJS_MDATA1;
 
 typedef struct {
-    f32 x;
-    f32 y;
-    f32 z;
-} P;
-
-/* a motion: its data, and which kinds of key it has */
-typedef struct {
-    void *data;
-    s32 unk4;
-    u16 mask;
-    u16 count;
-} Motion;
+    void *p[2];
+    s32 nb[2];
+} NJS_MDATA2;
 
 typedef struct {
-    void *keys[1];
-    s32 count[1];
-} Mk1;
+    void *p[3];
+    s32 nb[3];
+} NJS_MDATA3;
 
 typedef struct {
-    void *keys[2];
-    s32 count[2];
-} Mk2;
+    void *p[4];
+    s32 nb[4];
+} NJS_MDATA4;
 
 typedef struct {
-    void *keys[3];
-    s32 count[3];
-} Mk3;
+    void *p[5];
+    s32 nb[5];
+} NJS_MDATA5;
 
-typedef struct {
-    void *keys[4];
-    s32 count[4];
-} Mk4;
-
-typedef struct {
-    void *keys[5];
-    s32 count[5];
-} Mk5;
-
-typedef struct {
-    u32 time;
-    u8 unk4[0xC];
-} K16;
-
-typedef struct {
-    u32 time;
-    u8 unk4[0x10];
-} K20;
-
-typedef struct {
-    u32 time;
-    u8 unk4[0x4];
-} K8;
-
-typedef struct {
-    s32 unk0;
-    s32 unk4;
-    s32 unk8;
-    s32 unkC;
-    s32 unk10;
-    s32 unk14;
-} S;
-
-extern void njMultiMatrix(void *, s32);
-extern void thMtxCopy(void *, void *);
-extern M *njCurrentMatrix;
-extern void thVecCopy(s32, P *);
+extern NJS_MOTION *njCnkMotion;
+extern f32 njCnkMotionFrame;
 extern s32 njCnkMotionNode;
 extern s32 thShapeNodeIndex;
-extern void scePrintf(const char *, ...);
-extern char D_003FD7B8[];
-extern char D_003FD7F8[];
-extern char D_003FD828[];
-extern s32 njCnkMotion;
-extern f32 njCnkMotionFrame;
-extern void __th_MakePolygonPacket(s32, s32, s32, s32, s32);
-extern void movDrawPicture(void);
 
-void thMtxMultiplyTo(void *arg0, s32 arg1, void *arg2) {
-    u8 sp[64];
-    thMtxCopy(sp, arg2);
-    njMultiMatrix(sp, arg1);
-    thMtxCopy(arg0, sp);
+extern void njMultiMatrix(f32 *, f32 *);
+extern void thMtxCopy(f32 *, f32 *);
+extern void thVecCopy(NJS_VECTOR *, NJS_VECTOR *);
+extern void __th_MakePolygonPacket(void *, void *, s32, s32, u32);
+extern void movDrawPicture(void);
+extern void scePrintf(const char *, ...);
+
+/* dst = a * b, through a copy, so that dst may be either */
+void thMtxMultiplyTo(f32 *dst, f32 *b, f32 *a) {
+    NJS_MATRIX m;
+
+    thMtxCopy(m, a);
+    njMultiMatrix(m, b);
+    thMtxCopy(dst, m);
 }
 
-void thCalcPoint(M *m, P *in, s32 a) {
-    P p;
+/* transform a point by a matrix */
+void thCalcPoint(f32 *m, NJS_VECTOR *in, NJS_VECTOR *out) {
+    NJS_VECTOR p;
 
     if (m == 0) {
         m = njCurrentMatrix;
     }
-    p.x = in->x * m->m[0][0] + in->y * m->m[1][0] + in->z * m->m[2][0] + m->m[3][0];
-    p.y = in->x * m->m[0][1] + in->y * m->m[1][1] + in->z * m->m[2][1] + m->m[3][1];
-    p.z = in->x * m->m[0][2] + in->y * m->m[1][2] + in->z * m->m[2][2] + m->m[3][2];
-    thVecCopy(a, &p);
+    p.x = in->x * m[0] + in->y * m[4] + in->z * m[8] + m[12];
+    p.y = in->x * m[1] + in->y * m[5] + in->z * m[9] + m[13];
+    p.z = in->x * m[2] + in->y * m[6] + in->z * m[10] + m[14];
+    thVecCopy(out, &p);
 }
 
-s32 thMotionKeyIndex(Motion *s, s32 want) {
+/* which of a motion's elements is of type `type`, or -1 */
+s32 thMotionKeyIndex(NJS_MOTION *motion, s32 type) {
     s32 i;
     s32 n;
     u32 mask;
     s32 bit;
 
-    if (s == 0) {
+    if (motion == 0) {
         return -1;
     }
-    n = s->count & 0xF;
-    mask = s->mask;
+    n = motion->inp_fn & 0xF;
+    mask = motion->type;
     for (i = 0; i < n; i++) {
         bit = 0;
         if (mask & 1) {
@@ -155,7 +117,7 @@ s32 thMotionKeyIndex(Motion *s, s32 want) {
             bit = (mask & 0x800) ? 0x800 : 0x1000;
         }
         if (bit != 0) {
-            if (want == bit) {
+            if (type == bit) {
                 return i;
             }
             mask &= ~bit;
@@ -164,7 +126,8 @@ s32 thMotionKeyIndex(Motion *s, s32 want) {
     return -1;
 }
 
-s32 __th_getkeypt_main(Motion *m, s32 type, f32 t, void **prev, void **next) {
+/* the keys of one element of the current node around a frame */
+s32 __th_getkeypt_main(NJS_MOTION *motion, s32 type, f32 frame, void **prev, void **next) {
     s32 count = 0;
     void *keys = 0;
     s32 node = njCnkMotionNode;
@@ -172,12 +135,12 @@ s32 __th_getkeypt_main(Motion *m, s32 type, f32 t, void **prev, void **next) {
     s32 n;
     s32 i;
 
-    if (m == 0) {
+    if (motion == 0) {
         return 0;
     }
-    n = m->count & 0xF;
-    idx = thMotionKeyIndex(m, type);
-    if (type == 0x10 || type == 0x20) {
+    n = motion->inp_fn & 0xF;
+    idx = thMotionKeyIndex(motion, type);
+    if (type == NJD_MTYPE_VERT_4 || type == NJD_MTYPE_NORM_5) {
         node = thShapeNodeIndex;
     }
     if (idx < 0 || idx >= n) {
@@ -185,69 +148,73 @@ s32 __th_getkeypt_main(Motion *m, s32 type, f32 t, void **prev, void **next) {
     }
     switch (n) {
         case 1: {
-                Mk1 *p = m->data;
-                keys = p[node].keys[idx];
-                count = p[node].count[idx];
+                NJS_MDATA1 *p = motion->mdata;
+                keys = p[node].p[idx];
+                count = p[node].nb[idx];
                 break;
             }
         case 2: {
-                Mk2 *p = m->data;
-                keys = p[node].keys[idx];
-                count = p[node].count[idx];
+                NJS_MDATA2 *p = motion->mdata;
+                keys = p[node].p[idx];
+                count = p[node].nb[idx];
                 break;
             }
         case 3: {
-                Mk3 *p = m->data;
-                keys = p[node].keys[idx];
-                count = p[node].count[idx];
+                NJS_MDATA3 *p = motion->mdata;
+                keys = p[node].p[idx];
+                count = p[node].nb[idx];
                 break;
             }
         case 4: {
-                Mk4 *p = m->data;
-                keys = p[node].keys[idx];
-                count = p[node].count[idx];
+                NJS_MDATA4 *p = motion->mdata;
+                keys = p[node].p[idx];
+                count = p[node].nb[idx];
                 break;
             }
         case 5: {
-                Mk5 *p = m->data;
-                keys = p[node].keys[idx];
-                count = p[node].count[idx];
+                NJS_MDATA5 *p = motion->mdata;
+                keys = p[node].p[idx];
+                count = p[node].nb[idx];
                 break;
             }
     }
     if (keys != 0) {
-        if (type == 1 || type == 4 || type == 8 || type == 0x40) {
-            FIND_KEYS(K16);
-        } else if (type == 0x2000) {
-            FIND_KEYS(K20);
-        } else if (type == 2) {
-            FIND_KEYS(K16);
-        } else if (type == 0x80 || type == 0x100) {
-            FIND_KEYS(K8);
-        } else if (type == 0x10 || type == 0x20) {
+        if (type == NJD_MTYPE_POS_0 || type == NJD_MTYPE_SCL_2 || type == NJD_MTYPE_VEC_3 ||
+            type == NJD_MTYPE_TARGET_3) {
+            FIND_KEYS(NJS_MKEY_F);
+        } else if (type == NJD_MTYPE_QUAT_1) {
+            FIND_KEYS(NJS_MKEY_QUAT);
+        } else if (type == NJD_MTYPE_ANG_1) {
+            FIND_KEYS(NJS_MKEY_A);
+        } else if (type == NJD_MTYPE_ROLL_6 || type == NJD_MTYPE_ANGLE_7) {
+            FIND_KEYS(NJS_MKEY_A1);
+        } else if (type == NJD_MTYPE_VERT_4 || type == NJD_MTYPE_NORM_5) {
             if (count > 10000) {
-                scePrintf(D_003FD7B8, count);
-                scePrintf(D_003FD7F8, m, m->data, node, idx, m->unk4, m->mask, m->count, n);
+                scePrintf(STR_003FD7B8, count);
+                scePrintf(STR_003FD7F8, motion, motion->mdata, node, idx, motion->nbFrame, motion->type,
+                          motion->inp_fn, n);
                 return 0;
             }
-            FIND_KEYS(K8);
+            FIND_KEYS(NJS_MKEY_P);
         } else {
-            scePrintf(D_003FD828, type);
+            scePrintf(STR_003FD828, type);
         }
     }
     return 0;
 }
 
-s32 thMotionGetKeys(s32 arg0, s32 arg1, s32 arg2) {
-    return __th_getkeypt_main(njCnkMotion, arg0, njCnkMotionFrame, (void **)arg1, (void **)arg2);
+/* the same for the current motion and frame */
+s32 thMotionGetKeys(s32 type, void **prev, void **next) {
+    return __th_getkeypt_main(njCnkMotion, type, njCnkMotionFrame, prev, next);
 }
 
-void thPolygonEntryDraw(S *s) {
-    if (!(s->unk10 & 0x8000)) {
-        __th_MakePolygonPacket(s->unk0, s->unk4, s->unk8, s->unk10, s->unk14);
-        s->unk4 = 0;
+/* draw one queued polygon entry */
+void thPolygonEntryDraw(ThPolygonEntry *entry) {
+    if (!(entry->flags & 0x8000)) {
+        __th_MakePolygonPacket(entry->texture, entry->vertices, entry->count, entry->flags, entry->clut);
+        entry->vertices = 0;
     } else {
         movDrawPicture();
-        s->unk4 = 0;
+        entry->vertices = 0;
     }
 }
