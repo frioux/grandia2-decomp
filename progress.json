@@ -2,9 +2,9 @@
  "binaries": [
   {
    "name": "SLUS_201.94",
-   "functions": 2351,
+   "functions": 2352,
    "matched_functions": 2293,
-   "code": 370892,
+   "code": 370956,
    "matched_code": 311144,
    "game": {
     "functions": 1530,
@@ -32,9 +32,9 @@
      "matched_code": 2204
     },
     "libmpeg and libipu": {
-     "functions": 141,
+     "functions": 142,
      "matched_functions": 140,
-     "code": 32368,
+     "code": 32432,
      "matched_code": 31312
     },
     "libgraph": {
@@ -108,14 +108,14 @@
   {
    "name": "FIELD.BIN",
    "functions": 3459,
-   "matched_functions": 3399,
+   "matched_functions": 3410,
    "code": 772696,
-   "matched_code": 682200,
+   "matched_code": 689984,
    "game": {
     "functions": 3425,
-    "matched_functions": 3365,
+    "matched_functions": 3376,
     "code": 766012,
-    "matched_code": 675516
+    "matched_code": 683300
    },
    "libraries": {
     "libgcc": {
@@ -134,15 +134,15 @@
   },
   {
    "name": "BATTLE.BIN",
-   "functions": 673,
-   "matched_functions": 633,
-   "code": 364156,
-   "matched_code": 304868,
+   "functions": 672,
+   "matched_functions": 656,
+   "code": 364152,
+   "matched_code": 332836,
    "game": {
-    "functions": 638,
-    "matched_functions": 598,
-    "code": 357444,
-    "matched_code": 298156
+    "functions": 637,
+    "matched_functions": 621,
+    "code": 357440,
+    "matched_code": 326124
    },
    "libraries": {
     "libgcc": {
