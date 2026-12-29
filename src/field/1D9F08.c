@@ -1,4 +1,3 @@
-/* score 670. The test of which comparison to take compiles differently. */
 #include "common.h"
 #include "slots.h"
 
@@ -32,7 +31,6 @@ s32 ChrTenantFindAreaPoint(Obj *o, f32 *out, s8 far) {
     f32 v[3];
     f32 best = 0.0f;
     s32 found, i;
-    s32 better;
 
     if (!far) {
         best = 65535.0f;
@@ -51,7 +49,12 @@ s32 ChrTenantFindAreaPoint(Obj *o, f32 *out, s8 far) {
         dy = __builtin_fabsf(v[1] - o->model->pos[1]);
         dz = __builtin_fabsf(v[2] - o->model->pos[2]);
         dist = sqrtf(dx * dx + dy * dy + dz * dz);
-        if (!far ? dist < best : best < dist) {
+        if (!far) {
+            if (dist < best) {
+                best = dist;
+                found = i;
+            }
+        } else if (best < dist) {
             best = dist;
             found = i;
         }

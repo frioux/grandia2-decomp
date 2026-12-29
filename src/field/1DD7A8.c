@@ -1,4 +1,3 @@
-/* score 670. */
 #include "common.h"
 #include "slots.h"
 
@@ -22,7 +21,7 @@ s32 VecAddColl(Vec4 *, Vec4 *, f32 *);
 s32 MapWallSlide(Vec4 *, f32);
 s32 MapCollCellAt(Vec4 *, f32);
 s32 EvtAreaGatherNear(Vec4 *, f32);
-s32 MapPolyDebugDraw(Vec4 *, Vec4 *, Vec4 *, f32, f32);
+s32 MapPolyDebugDraw(Vec4 *, f32, Vec4 *, Vec4 *, f32);
 void *func_001DE358(Vec4 *, Vec4 *, f32);
 s32 MapBorderSlide(Vec4 *, Vec4 *, f32);
 void *func_001DE580(Vec4 *, Vec4 *, f32);
@@ -43,7 +42,8 @@ void *func_001DD7A8(f32 *pos, f32 *move, f32 r) {
     f32 sx;
     f32 sy;
     f32 sz;
-    s32 unused[8];
+    Vec4 unused[2];
+
     ground = 0;
     mapPolyHitFlags = 0;
     if (((__builtin_fabsf(pos[0]) > 18000.0f) || (__builtin_fabsf(pos[1]) > 18000.0f)) || (__builtin_fabsf(pos[2]) > 18000.0f)) {
@@ -61,10 +61,10 @@ void *func_001DD7A8(f32 *pos, f32 *move, f32 r) {
     VecCopyColl(&step, move);
     step.w = 0;
     p = move;
-    sx = *(p++);
-    sy = p[0];
-    sz = p[1];
-    reach = (sqrtf(((sx * sx) + (sy * sy)) + (sz * sz)) * 0.5f) + r;
+    sx = *p++;
+    sy = *p++;
+    sz = *p;
+    reach = sqrtf(sx * sx + sy * sy + sz * sz) * 0.5f + r;
     gMapPolyList = (s32 *) (gFieldWorkBuffer + 0x4000);
     mapBorderHitList = (s32 *) (gFieldWorkBuffer + 0x14000);
     D_00238EF0 = (s32 *) (gFieldWorkBuffer + 0x24000);
@@ -76,13 +76,13 @@ void *func_001DD7A8(f32 *pos, f32 *move, f32 r) {
     EvtAreaGatherNear(&mid, reach);
     mapPolyHitFlags = 0;
     if (gMapCollFlags != 0) {
-        MapPolyDebugDraw(&mid, &from, &to, reach, r);
+        MapPolyDebugDraw(&mid, reach, &from, &to, r);
     }
-    done = 0;
-    count = 0;
+    /* matching quirk: the resets are a block of their own */
     do {
-    }
-    while (0);
+        done = 0;
+        count = 0;
+    } while (0);
     if (D_00239E84 & 4) {
         count = func_001DE358(&step, &from, r) != 0;
     }
@@ -100,26 +100,31 @@ void *func_001DD7A8(f32 *pos, f32 *move, f32 r) {
         if (D_00239E84 & 1) {
             v = MapPolyResolve(&step, &from, r);
             if (v != 0) {
-                if ((done == 1) && (step.y < y)) {
+                if (done == 1 && step.y < y) {
                     step.y = y;
+                } else {
+                    ground = v;
                 }
-                ground = v;
             }
         }
     }
     if (D_00239E84 & 2) {
         MapBorderSlide(&step, &from, r);
     }
-    if ((count >= 2) && (sqrtf((move[0] * move[0]) + (move[2] * move[2])) < 1.0f)) {
+    p = move;
+    sx = *p++;
+    sy = *p++;
+    sz = *p;
+    if (count >= 2 && sqrtf(sx * sx + sz * sz) < 1.0f) {
         p = move;
-        *(p++) = 0;
-        p[0] = 0;
-        p[1] = 0;
+        *p++ = 0;
+        *p++ = 0;
+        *p = 0;
         return ground;
     }
     p = move;
-    *(p++) = step.x;
-    p[0] = step.y;
-    p[1] = step.z;
+    *p++ = step.x;
+    *p++ = step.y;
+    *p = step.z;
     return ground;
 }

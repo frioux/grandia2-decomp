@@ -17,6 +17,7 @@ s32 MapHtaHitArea(Vec3 *, Vec3 *, void *, f32);
 
 void *func_001DE580(Vec3 *v, Vec3 *pos, f32 r) {
     Vec3 cur;
+    f32 *p;
     s32 hits = 0;
     s32 i = 0;
     void *floor = 0;
@@ -25,22 +26,21 @@ void *func_001DE580(Vec3 *v, Vec3 *pos, f32 r) {
     s32 n;
     f32 px = 0.0f;
     {
-        f32 *d = &cur.x;
         f32 *s = &v->x;
-        *(d++) = *(s++);
-        *(d++) = *(s++);
-        *d = *s;
+        cur.x = *s++;
+        cur.y = *s++;
+        cur.z = *s;
     }
     n = D_00238EF0->count;
     for (; i < n; i++) {
-        void *p = D_00238EF0->items[i];
-        s32 hit = MapHtaHitArea(pos, &cur, p, r + 5.0f);
+        void *poly = D_00238EF0->items[i];
+        s32 hit = MapHtaHitArea(pos, &cur, poly, r + 5.0f);
         if (hit != 0) {
             f32 x = cur.x;
             f32 y = cur.y;
             f32 z = cur.z;
             if (hit & 1) {
-                floor = p;
+                floor = poly;
             }
             mapPolyHitFlags |= hit;
             if ((((px * x) + (py * y)) + (pz * z)) > 0.0f) {
@@ -52,19 +52,15 @@ void *func_001DE580(Vec3 *v, Vec3 *pos, f32 r) {
         }
     }
     if (hits >= 2) {
-        v->x = 0.0f;
-        do {
-        }
-        while (0);
-        v->y = 0.0f;
-        v->z = 0.0f;
+        p = &v->x;
+        *p++ = 0;
+        *p++ = 0;
+        *p = 0;
         return 0;
     }
-    v->x = cur.x;
-    do {
-        v->y = cur.y;
-    }
-    while (0);
-    v->z = cur.z;
+    p = &v->x;
+    *p++ = cur.x;
+    *p++ = cur.y;
+    *p = cur.z;
     return floor;
 }

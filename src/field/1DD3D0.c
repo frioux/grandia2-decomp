@@ -33,7 +33,7 @@ void func_00232C68(void *, s32, f32);
 void func_00232F68(Vec3 *, Vec4 *, Vec4 *, u32);
 
 /* Debug drawing of the listed triangles and three lines. */
-void MapPolyDebugDraw(void *a, void *b, void *c, f32 la, f32 lb) {
+void MapPolyDebugDraw(void *a, f32 la, void *b, void *c, f32 lb) {
     s32 i;
     s32 n = gMapPolyList->count;
 
