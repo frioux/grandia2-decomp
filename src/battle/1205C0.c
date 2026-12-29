@@ -1,4 +1,3 @@
-/* Parked: score 20. The disc clears the work's first word before storing its address. */
 #include "common.h"
 
 typedef struct  {
@@ -24,7 +23,7 @@ extern void func_00121260(void);
 void func_001205C0(s32 type, Vec3 *pos, s32 arg2) {
     Unk16D4E8 *e = btlSparks;
     s32 i;
-    s32 *work;
+    void **work;
 
     for (i = 0; i < 0x10; i++, e++) {
         if (e->work == NULL) {
@@ -56,6 +55,6 @@ void func_001205C0(s32 type, Vec3 *pos, s32 arg2) {
     default:
         return;
     }
+    *work = NULL;
     e->work = work;
-    *work = 0;
 }

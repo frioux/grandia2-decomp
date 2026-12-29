@@ -1,4 +1,3 @@
-/* Parked: score 80. The order of the last stores and two registers differ. */
 #include "common.h"
 
 typedef struct  {
@@ -23,25 +22,26 @@ typedef struct  {
     Unk16F670Slot slots[8];
 } Unk16F670;
 typedef struct  {
-    f32 unk0;
-    s32 unk4;
+    f32 fade;
+    s32 index;
     s32 unk8;
-    s32 unkC;
-    s32 unk10;
-    f32 unk14;
+    s32 opening;
+    s32 count;
+    f32 width;
 } Unk165DD0;
-typedef struct  {
-    s32 unk0;
-    s32 unk4;
-    s32 unk8;
+typedef struct {
+    s32 state;
+    f32 scroll;
+    f32 level;
 } Unk16F940;
 extern Unk16F670 D_0016F670[];
 extern s32 D_00165DE8[];
-extern volatile Unk165DD0 D_00165DD0;
-extern volatile Unk16F940 D_0016F940;
+extern Unk165DD0 D_00165DD0;
+extern Unk16F940 D_0016F940;
 extern s32 btlHudHideFlags;
 extern void BtlHudDmgInit(void);
 
+/* Resets the gauges and panels of the battle display. */
 void func_001330D0(void) {
     s32 i;
     Unk16F670 *e;
@@ -69,12 +69,12 @@ void func_001330D0(void) {
         D_00165DE8[i] = 0;
         e++;
     }
-    D_00165DD0.unk14 = 128.0f;
-    D_00165DD0.unk4 = 4;
-    D_00165DD0.unkC = 0;
-    D_00165DD0.unk0 = 0.0f;
-    D_0016F940.unk4 = 0;
+    D_00165DD0.width = 128.0f;
+    D_00165DD0.index = 4;
+    D_00165DD0.opening = 0;
+    D_00165DD0.fade = 0.0f;
+    D_0016F940.scroll = 0;
+    D_0016F940.state = 0;
+    D_00165DD0.count = 0;
     D_00165DD0.unk8 = 0;
-    D_0016F940.unk0 = 0;
-    D_00165DD0.unk10 = 0;
 }

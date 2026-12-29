@@ -1,4 +1,3 @@
-/* Parked: score 25. One register in the check of the last group differs. */
 #include "common.h"
 
 typedef struct {
@@ -51,5 +50,7 @@ void func_0012DDF0(Unit0012DDF0 *unit) {
         y += 40.0f;
     }
     func_0012DCD0(&D_0016EAA8[unit->id][6], y);
-    NO_TAIL_CALL();
+    if (D_0016EAA8[unit->id][6].state > 0) {
+        y += 40.0f;
+    }
 }

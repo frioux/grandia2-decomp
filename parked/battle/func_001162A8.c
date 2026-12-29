@@ -1,4 +1,4 @@
-/* Parked: score 530. */
+/* Parked: score 25. 480 and 380 are in each other's float register in the first quad of state 2. */
 #include "common.h"
 #include "slots.h"
 
@@ -9,10 +9,7 @@ typedef struct  {
     f32 dx;
     f32 dy;
 } Shatter001162A8;
-typedef struct  {
-    s32 u : 16;
-    s32 v : 16;
-} Uv001162A8;
+typedef union { s32 all; struct { s16 u, v; } s; } Uv001162A8;
 typedef struct  {
     s32 position;
     s32 color;
@@ -32,7 +29,8 @@ void func_001162A8(void) {
     f32 *p;
     s32 i;
     (*((void (**)(void *)) njSetTextureSlot))(D_0016CBE8);
-    (*((void (**)(s32)) njSetTextureNumSlot))(0);
+        njSetTextureNum(0);
+
     switch (state->state) {
         case 0:
             njRenderTextureNum(0);
@@ -51,16 +49,14 @@ void func_001162A8(void) {
             p[5] = 480.0f;
             p[6] = 640.0f;
             p[7] = 480.0f;
-            do {
-            } while (0);
-            ((Uv001162A8 *) quad.uv)[0].u = 0;
-            ((Uv001162A8 *) quad.uv)[0].v = 0;
-            ((Uv001162A8 *) quad.uv)[1].u = 160;
-            ((Uv001162A8 *) quad.uv)[1].v = 0;
-            ((Uv001162A8 *) quad.uv)[2].u = 0;
-            ((Uv001162A8 *) quad.uv)[2].v = 240;
-            ((Uv001162A8 *) quad.uv)[3].u = 160;
-            ((Uv001162A8 *) quad.uv)[3].v = 240;
+            ((Uv001162A8 *) quad.uv)[0].s.u = 0;
+            ((Uv001162A8 *) quad.uv)[0].s.v = 0;
+            ((Uv001162A8 *) quad.uv)[1].s.u = 160;
+            ((Uv001162A8 *) quad.uv)[1].s.v = 0;
+            ((Uv001162A8 *) quad.uv)[2].s.u = 0;
+            ((Uv001162A8 *) quad.uv)[2].s.v = 240;
+            ((Uv001162A8 *) quad.uv)[3].s.u = 160;
+            ((Uv001162A8 *) quad.uv)[3].s.v = 240;
             for (i = 0; i < 4; i++) {
             ((u32 *) quad.color)[i] = 0xFFFFFFFF;
         }
@@ -70,8 +66,8 @@ void func_001162A8(void) {
             state->state++;
             break;
         case 2:
-            state->dy += state->frame * 0.25f;
             state->dx += state->frame * 0.0625f;
+            state->dy += state->frame * 0.25f;
             (*((void (**)(void *)) njSetTextureSlot))(D_0016CBE8);
             njSetTextureNum(0);
             func_0010B0B0(&wide, 5);
@@ -95,17 +91,17 @@ void func_001162A8(void) {
             v[1] += state->dy;
             v += 2;
         }
-            ((Uv001162A8 *) wide.uv)[0].u = 0;
-            ((Uv001162A8 *) wide.uv)[0].v = 0;
-            ((Uv001162A8 *) wide.uv)[1].u = 0;
-            ((Uv001162A8 *) wide.uv)[1].v = 240;
-            ((Uv001162A8 *) wide.uv)[2].u = 65;
-            ((Uv001162A8 *) wide.uv)[2].v = 0;
-            ((Uv001162A8 *) wide.uv)[3].u = 65;
-            ((Uv001162A8 *) wide.uv)[3].v = 240;
-            ((Uv001162A8 *) wide.uv)[4].u = 95;
-            ((Uv001162A8 *) wide.uv)[4].v = 0;
-            func_0010DEB8(&wide, -3.0f, 4, 0x80000062);
+            ((Uv001162A8 *) wide.uv)[0].s.u = 0;
+            ((Uv001162A8 *) wide.uv)[0].s.v = 0;
+            ((Uv001162A8 *) wide.uv)[1].s.u = 0;
+            ((Uv001162A8 *) wide.uv)[1].s.v = 240;
+            ((Uv001162A8 *) wide.uv)[2].s.u = 65;
+            ((Uv001162A8 *) wide.uv)[2].s.v = 0;
+            ((Uv001162A8 *) wide.uv)[3].s.u = 65;
+            ((Uv001162A8 *) wide.uv)[3].s.v = 240;
+            ((Uv001162A8 *) wide.uv)[4].s.u = 95;
+            ((Uv001162A8 *) wide.uv)[4].s.v = 0;
+            func_0010DEB8(&wide, -3.0f, 3, 0x80000062);
             p = (f32 *) wide.position;
             p[0] = 260.0f;
             p[1] = 480.0f;
@@ -123,17 +119,17 @@ void func_001162A8(void) {
             v[1] -= state->dy;
             v += 2;
         }
-            ((Uv001162A8 *) wide.uv)[0].u = 65;
-            ((Uv001162A8 *) wide.uv)[0].v = 240;
-            ((Uv001162A8 *) wide.uv)[1].u = 95;
-            ((Uv001162A8 *) wide.uv)[1].v = 0;
-            ((Uv001162A8 *) wide.uv)[2].u = 95;
-            ((Uv001162A8 *) wide.uv)[2].v = 240;
-            ((Uv001162A8 *) wide.uv)[3].u = 160;
-            ((Uv001162A8 *) wide.uv)[3].v = 0;
-            ((Uv001162A8 *) wide.uv)[4].u = 160;
-            ((Uv001162A8 *) wide.uv)[4].v = 240;
-            func_0010DEB8(&wide, -3.0f, 4, 0x80000062);
+            ((Uv001162A8 *) wide.uv)[0].s.u = 65;
+            ((Uv001162A8 *) wide.uv)[0].s.v = 240;
+            ((Uv001162A8 *) wide.uv)[1].s.u = 95;
+            ((Uv001162A8 *) wide.uv)[1].s.v = 0;
+            ((Uv001162A8 *) wide.uv)[2].s.u = 95;
+            ((Uv001162A8 *) wide.uv)[2].s.v = 240;
+            ((Uv001162A8 *) wide.uv)[3].s.u = 160;
+            ((Uv001162A8 *) wide.uv)[3].s.v = 0;
+            ((Uv001162A8 *) wide.uv)[4].s.u = 160;
+            ((Uv001162A8 *) wide.uv)[4].s.v = 240;
+            func_0010DEB8(&wide, -3.0f, 3, 0x80000062);
             func_0010B130(&wide);
             if ((++state->frame) >= 0x40) {
             state->state = 0;

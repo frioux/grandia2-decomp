@@ -1,4 +1,4 @@
-/* Parked: score 125. The battle frame loop; one wait loop keeps its pointer in another register. */
+/* Parked: score 75. The battle frame loop; the first wait loop is not aligned as on the disc. */
 #include "common.h"
 #include "slots.h"
 
@@ -239,7 +239,12 @@ s32 func_00109038(void) {
     }
     if (D_00161894 == 0) {
         if (btlFlags & 0x200000) {
-            WaitVsync();
+            if (D_0016C31C <= 0) {
+            wait:
+                if (D_0016C31C <= 0) {
+                    goto wait;
+                }
+            }
         }
     } else {
         WaitVsync();
