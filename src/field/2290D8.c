@@ -27,8 +27,8 @@ typedef struct {
 typedef struct {
     u8 flags;
     u8 pad1[3];
-    Vec speed;
     Vec pos;
+    Vec speed;
     u8 pad1C[8];
 } Particle;
 
@@ -88,13 +88,13 @@ void func_002290D8(Wind *wind, Emitter *emitter) {
         p = &particles[i];
         if (p->flags & 1) {
             if (wind->kind == 0) {
-                p->speed.x += power * dir.x;
-                p->speed.y += power * dir.y;
-                p->speed.z += power * dir.z;
-            } else {
                 p->pos.x += power * dir.x;
                 p->pos.y += power * dir.y;
                 p->pos.z += power * dir.z;
+            } else {
+                p->speed.x += power * dir.x;
+                p->speed.y += power * dir.y;
+                p->speed.z += power * dir.z;
             }
         }
     }
