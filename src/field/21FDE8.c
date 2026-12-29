@@ -37,14 +37,11 @@ void func_0021FDE8(BgPicture *bg) {
     f32 left;
     f32 top;
     f32 bottom;
-    f32 y0;
     f32 q;
     f32 s;
     f32 t0;
     f32 t1;
-    f32 size;
     f32 wide;
-    f32 high;
     f32 sine;
     f32 cosine;
     s32 color = -1;
