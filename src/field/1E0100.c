@@ -1,8 +1,5 @@
-/* score 2875. Vectors are read and written through shared pointers p and q (the
- * unused y of each triple is what makes p a register of its own). Open: on the
- * disc q too is reloaded (a0 = w->a, then v1 = w->a, each read again), here it
- * folds into w and the second read reuses the first. */
 #include "common.h"
+#pragma cc 991111-01
 #include "slots.h"
 
 typedef struct Fence {
@@ -21,45 +18,45 @@ extern f32 D_00246E28[3];
 f32 InvSqrt(f32);
 s32 MapCollPushCircle(f32 *, f32, f32 *, f32 *, f32);
 
+/* Keeps a circle of radius r moving by v from pos on its side of a wall (a fence
+ * from a to b). Vectors are read and written through p and q. */
 s32 MapHtaHitCapsule(f32 *pos, f32 *v, Shape *o, f32 r) {
     Fence *w = &o->fence;
     f32 *p, *q;
     f32 x, y, z;
-    f32 dx, dy, dz, len, d;
-    f32 rx, ry, rz, nx, nz, mx, my, mz, ax, ay, az, t;
+    f32 dx, dy, dz, len, d, s;
+    f32 rx, ry, rz, nx, nz, mx, my, mz, ax, ay, az, tx, tz;
 
     p = pos;
+    q = o->pos;
     x = *p++;
     y = *p++;
     z = *p;
-    x -= o->pos[0];
-    y -= o->pos[1];
-    z -= o->pos[2];
-    if (!(w->a[1] - 30.0f < y) && !(w->b[1] - 30.0f < y)) {
-        return 0;
-    }
+    x -= *q++;
+    y -= *q++;
+    z -= *q;
+    do { /* matching quirk */
+        if (!(w->a[1] - 30.0f < y) && !(w->b[1] - 30.0f < y)) {
+            return 0;
+        }
+    } while (0);
     if (!(y < w->a[1] + w->height) && !(y < w->b[1] + w->height)) {
         return 0;
     }
     p = w->a;
     q = w->b;
-    dx = *q++;
-    dy = *q++;
-    dz = *q;
-    dx -= *p++;
-    dy -= *p++;
-    dz -= *p;
+    dx = *q++ - *p++;
+    dy = *q++ - *p++;
+    dz = *q - *p;
     d = dx * dx + dz * dz;
     len = sqrtf(d);
     d = InvSqrt(d);
     dx *= d;
     dz *= d;
-    do {
-        q = w->a;
-        rx = x - *q++;
-        ry = y - *q++;
-        rz = z - *q;
-    } while (0);
+    q = w->a;
+    rx = x - *q++;
+    ry = y - *q++;
+    rz = z - *q;
     p = w->a;
     ax = *p++;
     ay = *p++;
@@ -82,15 +79,15 @@ s32 MapHtaHitCapsule(f32 *pos, f32 *v, Shape *o, f32 r) {
     if (r < d) {
         return 0;
     }
-    t = mx * dx + mz * dz;
-    if (len < t) {
+    s = mx * dx + mz * dz;
+    if (len < s) {
         p = D_00246E28;
         *p++ = o->pos[0] + w->b[0];
         *p++ = 0.0f;
         *p = o->pos[2] + w->b[2];
         return MapCollPushCircle(D_00246E28, 0.0f, v, pos, r);
     }
-    if (t < 0.0f) {
+    if (s < 0.0f) {
         p = D_00246E28;
         *p++ = o->pos[0] + w->a[0];
         *p++ = 0.0f;
@@ -106,24 +103,26 @@ s32 MapHtaHitCapsule(f32 *pos, f32 *v, Shape *o, f32 r) {
         rx = *p++;
         ry = *p++;
         rz = *p;
-        t = __builtin_fabsf(nx * rx + nz * rz);
-        if (__builtin_fabsf(t) < 0.001f) {
+        q = v;
+        ry = *q++; /* matching quirk: read again, never used */
+        s = __builtin_fabsf(nx * rx + nz * rz);
+        if (__builtin_fabsf(s) < 0.001f) {
             d = 0.0f;
         } else {
-            d /= t;
+            d /= s;
         }
         mx = d * rx;
         mz = d * rz;
         d = 1.0f - d;
-        rx *= d;
-        rz *= d;
-        len = dx * rx + dz * rz;
-        rx = dx * len;
-        rz = dz * len;
+        tx = d * rx;
+        tz = d * rz;
+        len = dx * tx + dz * tz;
+        tx = dx * len;
+        tz = dz * len;
         p = v;
-        *p++ = mx + rx;
+        *p++ = mx + tx;
         p++;
-        *p = mz + rz;
+        *p = mz + tz;
     } else {
         d = __builtin_fabsf(d);
         p = v;
@@ -131,16 +130,14 @@ s32 MapHtaHitCapsule(f32 *pos, f32 *v, Shape *o, f32 r) {
         ry = *p++;
         rz = *p;
         len = rx * dx + rz * dz;
-        nx *= d;
-        nz *= d;
-        rx = dx * len;
-        rz = dz * len;
-        rx += nx;
-        rz += nz;
+        tx = dx * len;
+        tz = dz * len;
+        tx = tx + nx * d;
+        tz = tz + nz * d;
         p = v;
-        *p++ = rx;
+        *p++ = tx;
         p++;
-        *p = rz;
+        *p = tz;
     }
     return 2;
 }
