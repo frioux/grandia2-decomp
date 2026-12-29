@@ -62,7 +62,7 @@ void func_016F1B90(s32 a0) {
         M(f32, M(s32, v4, 0x8), 0x28) = 1.0f;
         v10[0] = (M(f32, v8, 0x24) - 1.0f);
         njSetConstantMaterial(((u8 *)v10));
-        func_00117C88(M(s32, v4, 0x8), 0, ((s16)((((M(s32, v8, 0x1c)) - (M(s32, v4, 0x9700))) & 0xffff) >> 8)));
+        ModelTreeScrollUv(M(s32, v4, 0x8), 0, ((s16)((((M(s32, v8, 0x1c)) - (M(s32, v4, 0x9700))) & 0xffff) >> 8)));
         M(s32, v4, 0x9700) = M(s32, v8, 0x1c);
         njCnkSetGaMultiAmbient(0.5f, 0.5f, 0.5f);
         njCnkSetGaMultiLightNum(0);

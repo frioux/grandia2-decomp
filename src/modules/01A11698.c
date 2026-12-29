@@ -25,9 +25,9 @@ void func_01A11698(s32 a0) {
         njSetConstantMaterial(((u8 *)&v10));
     }
     njSetTexture(M(s32, ((*(s32 *)btlUnitsPtr) + 0x950), 0x24));
-    func_0010D790(M(s32, ((*(s32 *)btlUnitsPtr) + 0x950), 0x20), 28);
+    ModelToggleNodeHidden(M(s32, ((*(s32 *)btlUnitsPtr) + 0x950), 0x20), 28);
     njCnkEasyDrawObject(v4);
-    func_0010D790(M(s32, ((*(s32 *)btlUnitsPtr) + 0x950), 0x20), 28);
+    ModelToggleNodeHidden(M(s32, ((*(s32 *)btlUnitsPtr) + 0x950), 0x20), 28);
     v10 = v14 = v18 = v1C = 1.0f;
     njSetConstantMaterial(((u8 *)&v10));
     njControl3D(0x100);

@@ -2,20 +2,20 @@
 #include "field_map.h"
 #include "slots.h"
 
-extern s32 D_0023952C;
+extern s32 gFieldKeptFilesStep;
 extern s32 D_00239524;
 extern s32 gFieldMapReads[];
-extern u8 *D_00239500;
-extern u8 *D_00239508;
-extern s32 D_0023958C;
-extern s32 D_00239594;
+extern u8 *gFieldTenantKeptFile;
+extern u8 *gFieldObjKeptFile;
+extern s32 gFieldTenantKeptFileSize;
+extern s32 gFieldObjKeptFileSize;
 extern s32 gFieldWorkBuffer;
-extern s32 D_00247308;
+extern s32 gFieldChunkList;
 extern s32 gFldModelPool;
-extern s32 D_0023A1A8;
+extern s32 gFieldMapModelPool;
 extern void *FieldHeapAlloc(s32 size);
 extern void FieldHeapFree(void *block);
-extern s32 FieldReadStart(s32 partition, s32 file, void *(*alloc)(s32));
+extern u8 FieldReadStart(s32 partition, s32 file, void *(*alloc)(s32));
 extern s32 FieldReadState(s32 read);
 extern void *FieldReadData(s32 read);
 extern s32 FieldReadSectors(s32 read);
@@ -26,17 +26,17 @@ extern void MdlPoolSelect(void *);
 s32 func_002002A0(s32);
 
 /* Loads the two files of a map's second area, one step a call. */
-s32 func_001FF1C0(void) {
+s32 FieldMapKeptFilesLoad(void) {
     s32 handle;
     s32 sectors;
     u8 *buffer;
     PackedFile *packed;
 
-    switch (D_0023952C) {
+    switch (gFieldKeptFilesStep) {
     case 0:
         gFieldMapReads[4] = FieldReadStart(0x81, 3, FieldHeapAlloc);
         gFieldMapReads[5] = FieldReadStart(0x81, 4, FieldHeapAlloc);
-        D_0023952C++;
+        gFieldKeptFilesStep++;
         break;
     case 1:
         handle = gFieldMapReads[4];
@@ -44,7 +44,7 @@ s32 func_001FF1C0(void) {
             break;
         }
         sectors = FieldReadSectors(handle);
-        D_00239508 = 0;
+        gFieldObjKeptFile = 0;
         if (sectors != 0) {
             buffer = FieldReadData(handle);
             packed = (PackedFile *)buffer;
@@ -54,20 +54,20 @@ s32 func_001FF1C0(void) {
                 sysLzExpand(buffer, packed->data);
                 FieldHeapFree(packed);
             }
-            D_00239508 = buffer;
-            D_00247308 = gFieldWorkBuffer;
-            FileChunkParse(buffer, D_00239594, D_00247308);
+            gFieldObjKeptFile = buffer;
+            gFieldChunkList = gFieldWorkBuffer;
+            FileChunkParse(buffer, gFieldObjKeptFileSize, gFieldChunkList);
             MdlPoolSelect(&gFldModelPool);
         }
         FieldReadFree(handle);
-        D_0023952C++;
+        gFieldKeptFilesStep++;
     case 2:
         handle = gFieldMapReads[5];
         if (FieldReadState(handle) != 2) {
             break;
         }
         sectors = FieldReadSectors(handle);
-        D_00239500 = 0;
+        gFieldTenantKeptFile = 0;
         if (sectors != 0) {
             buffer = FieldReadData(handle);
             packed = (PackedFile *)buffer;
@@ -77,13 +77,13 @@ s32 func_001FF1C0(void) {
                 sysLzExpand(buffer, packed->data);
                 FieldHeapFree(packed);
             }
-            D_00239500 = buffer;
-            D_00247308 = gFieldWorkBuffer;
-            FileChunkParse(buffer, D_0023958C, D_00247308);
-            MdlPoolSelect(&D_0023A1A8);
+            gFieldTenantKeptFile = buffer;
+            gFieldChunkList = gFieldWorkBuffer;
+            FileChunkParse(buffer, gFieldTenantKeptFileSize, gFieldChunkList);
+            MdlPoolSelect(&gFieldMapModelPool);
         }
         FieldReadFree(handle);
-        D_0023952C = 0;
+        gFieldKeptFilesStep = 0;
         if (D_00239524 != 0) {
             func_002002A0(D_00239524);
         }

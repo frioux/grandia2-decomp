@@ -26,7 +26,7 @@ void movUpdateColors(void) {
     }
 }
 
-u32 func_00255940(f32 v) {
+u32 movFloatToFixed4(f32 v) {
     s32 whole;
     u16 low;
     u32 hi;

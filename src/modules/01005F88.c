@@ -4,9 +4,9 @@
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
 extern u8 gSpecialBattlePtr[];
-extern s32 func_010061C8();
+extern s32 BtlMod100CameraShot9();
 
-void func_01005F88(s32 a0, s32 a1) {
+void BtlMod100CameraShot3(s32 a0, s32 a1) {
     if (!M(s32, a1, 0x8)) {
         M(f32, a0, 0x34) = M(f32, M(s32, a1, 0xc), 0x80);
         M(f32, a0, 0x38) = 1e+02f;
@@ -29,6 +29,6 @@ void func_01005F88(s32 a0, s32 a1) {
     }
     M(f32, a0, 0x58) = (M(f32, a0, 0x58) - 1.0f);
     if (M(s32, a1, 0x4) >= 65) {
-        CameraStart(0, 96, M(s32, a1, 0xc), func_010061C8);
+        CameraStart(0, 96, M(s32, a1, 0xc), BtlMod100CameraShot9);
     }
 }

@@ -15,14 +15,14 @@ typedef struct {
     s32 marks[1];
 } MarkStack00118848;
 
-extern MarkStack00118848 D_00164ED0;
-extern s32 D_0016CC90;
+extern MarkStack00118848 modelNodeHook;
+extern s32 modelNodeNumber;
 
 /* Draws a model tree, calling back before nodes the mark stack names. */
 void DrawModelTree(Node00118848 *node) {
-    if (D_00164ED0.top >= 0 && D_00164ED0.marks[D_00164ED0.top] == ++D_0016CC90) {
-        D_00164ED0.callback(node, D_0016CC90);
-        while (D_00164ED0.marks[--D_00164ED0.top] == D_0016CC90) {
+    if (modelNodeHook.top >= 0 && modelNodeHook.marks[modelNodeHook.top] == ++modelNodeNumber) {
+        modelNodeHook.callback(node, modelNodeNumber);
+        while (modelNodeHook.marks[--modelNodeHook.top] == modelNodeNumber) {
         }
     }
     (*(void (**)(void))njPushMatrixExSlot)();

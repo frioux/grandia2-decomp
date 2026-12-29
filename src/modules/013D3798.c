@@ -61,7 +61,7 @@ void func_013D3798(s32 a0) {
     M(f32, v1C, 0xc) = 1.0f;
     M(f32, v1C, 0x10) = 1.0f;
     M(s32, v1C, 0x14) = 0;
-    func_0010C048((v8 + 0x4ec), 56, 0);
+    UtilFillWords((v8 + 0x4ec), 56, 0);
     M(f32, v8, 0x4d4) = 1.0f;
     M(f32, v8, 0x4d8) = 1.0f;
     M(f32, v8, 0x4dc) = 1.0f;

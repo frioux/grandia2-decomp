@@ -76,25 +76,25 @@ typedef struct Unit0011AA18 {
 
 extern s32 btlPhase;
 extern s32 btlActingUnit;
-extern s32 D_00165C50[];
+extern s32 btlHitStoredDamage[];
 extern f32 btlAverageSpeed;
-extern s32 D_00164AC8;
-extern s32 D_001656D8;
+extern s32 btlPartyLeft;
+extern s32 btlRageTimer;
 extern f32 D_001675C0[];
 extern f32 D_00167660[];
-extern f32 D_00165FF8[];
-extern f32 D_001660E8[];
-extern void (*D_00164AF8[])(Unit0011AA18 *);
+extern f32 btlUnitHpRegen[];
+extern f32 btlUnitMpRegen[];
+extern void (*btlUnitCallbacks[])(Unit0011AA18 *);
 extern void UnitHitReaction(Unit0011AA18 *, s32, f32, s32);
-extern void func_001387B0(Unit0011AA18 *);
-extern void func_0011E278(Unit0011AA18 *, s32, s32);
-extern void func_0011C588(Unit0011AA18 *, s32);
+extern void BtlHudStatChangeShow(Unit0011AA18 *);
+extern void BtlUnitChangeHp(Unit0011AA18 *, s32, s32);
+extern void UnitStatusApply(Unit0011AA18 *, s32);
 extern void *UnitPartPosition(s32, s32);
 extern void BtlHudDamageNumSpawn(s32, void *, s32);
 extern void SePlay(s32, Vec0011AA18 *);
-extern s32 func_0011A558(Unit0011AA18 *, s32);
-extern void func_0012EDF0(Unit0011AA18 *);
-extern void func_0012EB70(Unit0011AA18 *);
+extern s32 UnitMotionEventsRun(Unit0011AA18 *, s32);
+extern void FxAfterimageUpdate(Unit0011AA18 *);
+extern void FxUnitUpdate(Unit0011AA18 *);
 
 #define RandF() ((f32) syRand() * 0.000030517578125f)
 
@@ -107,7 +107,7 @@ static inline void Stage0011AA18(Vital0011AA18 *vital, s32 which) {
     }
 }
 
-void func_0011AA18(Unit0011AA18 *unit) {
+void UnitTurnTick(Unit0011AA18 *unit) {
     Vital0011AA18 *vital;
     f32 goal;
     f32 h;
@@ -118,12 +118,12 @@ void func_0011AA18(Unit0011AA18 *unit) {
     s32 max;
 
     if (btlPhase == 0x80 && btlActingUnit == 12) {
-        if (D_00165C50[unit->id] > 0) {
-            D_00165C50[unit->id]--;
+        if (btlHitStoredDamage[unit->id] > 0) {
+            btlHitStoredDamage[unit->id]--;
         } else if (unit->delay > 0) {
             unit->delay--;
         } else if (unit->push > 0.0f) {
-            unit->push -= (f32) unit->vital.agility / btlAverageSpeed / ((f32) D_00164AC8 * 60.0f + 240.0f);
+            unit->push -= (f32) unit->vital.agility / btlAverageSpeed / ((f32) btlPartyLeft * 60.0f + 240.0f);
             if (unit->push < 0.0f) {
                 unit->push = 0.0f;
             }
@@ -132,7 +132,7 @@ void func_0011AA18(Unit0011AA18 *unit) {
                 unit->stun -= unit->stun_step;
             } else {
                 k = 1.0f;
-                if (D_001656D8 > 0 && unit->models->kind == 3) {
+                if (btlRageTimer > 0 && unit->models->kind == 3) {
                     k = 2.0f;
                 }
                 if (unit->vital.status & 0x10) {
@@ -169,23 +169,23 @@ void func_0011AA18(Unit0011AA18 *unit) {
                         switch (bits & ~vital->resist) {
                         case 1:
                             Stage0011AA18(vital, 0);
-                            func_001387B0(unit);
+                            BtlHudStatChangeShow(unit);
                             break;
                         case 2:
                             Stage0011AA18(vital, 1);
-                            func_001387B0(unit);
+                            BtlHudStatChangeShow(unit);
                             break;
                         case 4:
                             Stage0011AA18(vital, 2);
-                            func_001387B0(unit);
+                            BtlHudStatChangeShow(unit);
                             break;
                         case 8:
                             Stage0011AA18(vital, 3);
                             vital->haste = D_00167660[vital->stage[3] + 5];
-                            func_001387B0(unit);
+                            BtlHudStatChangeShow(unit);
                             break;
                         default:
-                            func_0011E278(unit, (s32) ((f32) vital->max * 0.05f), 1);
+                            BtlUnitChangeHp(unit, (s32) ((f32) vital->max * 0.05f), 1);
                             break;
                         }
                     } else {
@@ -203,13 +203,13 @@ void func_0011AA18(Unit0011AA18 *unit) {
                         }
                         bits &= ~vital->immune;
                         if (bits == 0) {
-                            func_0011E278(unit, (s32) ((f32) vital->max * 0.05f), 1);
+                            BtlUnitChangeHp(unit, (s32) ((f32) vital->max * 0.05f), 1);
                         } else {
-                            func_0011C588(unit, bits);
+                            UnitStatusApply(unit, bits);
                         }
                     }
                 } else {
-                    func_0011E278(unit, (s32) ((f32) vital->max * 0.01f), 1);
+                    BtlUnitChangeHp(unit, (s32) ((f32) vital->max * 0.01f), 1);
                 }
             }
         }
@@ -218,22 +218,22 @@ void func_0011AA18(Unit0011AA18 *unit) {
                 vital->status &= ~8;
             }
         }
-        if (D_00165FF8[unit->id] > 0.0f) {
+        if (btlUnitHpRegen[unit->id] > 0.0f) {
             if (--vital->regen_timer <= 0) {
                 vital->regen_timer = vital->regen_period;
-                func_0011E278(unit, (s32) ((f32) -vital->max * D_00165FF8[unit->id]), 1);
+                BtlUnitChangeHp(unit, (s32) ((f32) -vital->max * btlUnitHpRegen[unit->id]), 1);
             }
         }
-        if (D_001660E8[unit->id] > 0.0f) {
+        if (btlUnitMpRegen[unit->id] > 0.0f) {
             if (--vital->mp_timer <= 0) {
                 vital->mp_timer = vital->mp_period;
-                vital->mp += (s32) ((f32) vital->mp_max * D_001660E8[unit->id]);
+                vital->mp += (s32) ((f32) vital->mp_max * btlUnitMpRegen[unit->id]);
                 if (vital->mp < 0) {
                     vital->mp = 0;
                 } else if (vital->mp_max < vital->mp) {
                     vital->mp = vital->mp_max;
                 }
-                BtlHudDamageNumSpawn((s32) ((f32) vital->mp_max * D_001660E8[unit->id]), UnitPartPosition(unit->id, 1), 2);
+                BtlHudDamageNumSpawn((s32) ((f32) vital->mp_max * btlUnitMpRegen[unit->id]), UnitPartPosition(unit->id, 1), 2);
                 SePlay(10, &unit->pos);
             }
         }
@@ -276,22 +276,22 @@ void func_0011AA18(Unit0011AA18 *unit) {
         n = 0;
         unit->frame += unit->speed;
         if (unit->loop < unit->frame) {
-            n = func_0011A558(unit, 0);
+            n = UnitMotionEventsRun(unit, 0);
             unit->frame = unit->end;
             unit->model = unit->last_model;
         }
-        func_0011A558(unit, n);
+        UnitMotionEventsRun(unit, n);
         unit->update(unit);
         unit->ticks++;
         if (unit->flags & 2) {
-            func_0012EDF0(unit);
+            FxAfterimageUpdate(unit);
         }
         if (unit->after != NULL) {
             unit->after(unit);
         }
     }
-    if (D_00164AF8[unit->id] != NULL) {
-        D_00164AF8[unit->id](unit);
+    if (btlUnitCallbacks[unit->id] != NULL) {
+        btlUnitCallbacks[unit->id](unit);
     }
-    func_0012EB70(unit);
+    FxUnitUpdate(unit);
 }

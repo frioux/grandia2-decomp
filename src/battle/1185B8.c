@@ -10,19 +10,18 @@ typedef struct {
     s32 unk0[4];
 } Entry001185B8;
 
-extern s32 D_16CC30[];
-extern Entry001185B8 *D_16CC60[];
+extern s32 btlUnitSpheresValid[];
+extern Entry001185B8 *btlUnitSpheres[];
 extern Unit001185B8 btlUnits[];
-extern Entry001185B8 *D_0016CC60;
 
-extern void func_001182E8(Unit001185B8 *);
+extern void UnitPartsUpdate(Unit001185B8 *);
 
 Entry001185B8 *UnitPartPosition(u32 unit, s32 index) {
     if (unit >= 12 || btlUnits[unit].used == 0) {
-        return D_0016CC60;
+        return btlUnitSpheres[0];
     }
-    if (D_16CC30[unit] == 0) {
-        func_001182E8(&btlUnits[unit]);
+    if (btlUnitSpheresValid[unit] == 0) {
+        UnitPartsUpdate(&btlUnits[unit]);
     }
-    return &D_16CC60[unit][index];
+    return &btlUnitSpheres[unit][index];
 }

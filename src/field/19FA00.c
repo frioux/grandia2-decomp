@@ -3,10 +3,10 @@
 #include "field_text.h"
 
 extern s32 gTextWork;
-extern s32 D_00236E7C;
-extern s32 D_00236E80;
+extern s32 gTextSideBitmap;
+extern s32 gTextLineBitmap;
 extern u8 gMsgWideFont;
-extern u16 D_00237292;
+extern u16 gTextFlags;
 
 void TextFill(s32 texture, s32 value, s32 size);
 void FontDrawGlyph(u16 code, s32 stride, s32 x, s32 y);
@@ -25,7 +25,7 @@ void TextDrawSjisProportional(u8 *text, void *texture, s32 page, s32 width) {
 
     if (text != NULL) {
         TextFill(gTextWork, 0, 0x20000);
-        TextFill(D_00236E7C, 0, 0x2000);
+        TextFill(gTextSideBitmap, 0, 0x2000);
         while (*text != 0) {
             if ((u8)(*text + 0x7F) < 0x1F || (u8)(*text + 0x20) < 0x1D) {
                 sjis = *text++ << 8;
@@ -77,8 +77,8 @@ void TextRenderString(TextRender *render, s32 length) {
     s32 newlines = 0;
     u16 code;
 
-    if (D_00237292 & 2) {
-        TextFill(D_00236E80, 0, render->stride * 0x30);
+    if (gTextFlags & 2) {
+        TextFill(gTextLineBitmap, 0, render->stride * 0x30);
     } else {
         TextFill(gTextWork, 0, render->stride * 0x30);
     }
@@ -109,7 +109,7 @@ void TextRenderString(TextRender *render, s32 length) {
                 p++;
             }
         }
-        if (D_00237292 & 2) {
+        if (gTextFlags & 2) {
             FontDrawGlyph(code, render->stride, count * 12 + render->x, 0);
         } else {
             FontDrawGlyph(code, render->stride, (count + newlines) * 12, 0);
@@ -125,7 +125,7 @@ void TextRenderString(TextRender *render, s32 length) {
             newlines++;
         }
     } while (count < length);
-    if (D_00237292 & 2) {
+    if (gTextFlags & 2) {
         render->x = 0;
     }
     TextUploadRect((TextRect *)render);
@@ -142,8 +142,8 @@ void TextRenderSjisString(TextRender *render, s32 length) {
     s32 left;
     s32 right;
 
-    if (D_00237292 & 2) {
-        TextFill(D_00236E80, 0, render->stride * 0x30);
+    if (gTextFlags & 2) {
+        TextFill(gTextLineBitmap, 0, render->stride * 0x30);
     } else {
         TextFill(gTextWork, 0, render->stride * 0x30);
     }
@@ -184,7 +184,7 @@ void TextRenderSjisString(TextRender *render, s32 length) {
             if (x != 0) {
                 x -= left;
             }
-            if (D_00237292 & 2) {
+            if (gTextFlags & 2) {
                 FontDrawGlyph(code, render->stride, x * 12 + render->x, 0);
             } else {
                 FontDrawGlyph(code, render->stride, x + newlines * 12, 0);
@@ -211,7 +211,7 @@ void TextRenderSjisString(TextRender *render, s32 length) {
             }
         } while (count < length);
     }
-    if (D_00237292 & 2) {
+    if (gTextFlags & 2) {
         render->x = 0;
     }
     TextUploadRect((TextRect *)render);
@@ -232,8 +232,8 @@ void TextRenderProportionalString(TextRender *render, s32 length) {
     s32 left;
     s32 right;
 
-    if (D_00237292 & 2) {
-        TextFill(D_00236E80, 0, render->stride * 0x30);
+    if (gTextFlags & 2) {
+        TextFill(gTextLineBitmap, 0, render->stride * 0x30);
     } else {
         TextFill(gTextWork, 0, render->stride * 0x30);
     }
@@ -345,7 +345,7 @@ void TextRenderProportionalString(TextRender *render, s32 length) {
             if (x != 0 && x != 240) {
                 x -= left;
             }
-            if (D_00237292 & 2) {
+            if (gTextFlags & 2) {
                 FontDrawGlyph(code, render->stride, x * 12 + render->x, 0);
             } else {
                 FontDrawGlyph(code, render->stride, x + newlines * 12, 0);
@@ -371,7 +371,7 @@ void TextRenderProportionalString(TextRender *render, s32 length) {
             }
         } while (count < length);
     }
-    if (D_00237292 & 2) {
+    if (gTextFlags & 2) {
         render->x = 0;
     }
     TextUploadRect((TextRect *)render);

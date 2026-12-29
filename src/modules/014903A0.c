@@ -30,22 +30,22 @@ void func_014903A0(s32 a0, s32 a1) {
         break;
     case 3:
         v8 = PackEntry(*(s32 *)(*(s32 *)btlReadBufferPtr), 0);
-        BattleFree(func_0010F748(((u8 *)&v8)));
-        M(s32, a1, 0x48) = func_0010F748(((u8 *)&v8));
+        BattleFree(BtlChunkUnpackAlloc(((u8 *)&v8)));
+        M(s32, a1, 0x48) = BtlChunkUnpackAlloc(((u8 *)&v8));
         *(s32 *)(M(s32, a1, 0x48)) = ((*(s32 *)(M(s32, a1, 0x48))) & 0xfffffff8);
         (*(s32 *)a1)++;
         break;
     case 4:
         vC = PackEntry(*(s32 *)(*(s32 *)btlReadBufferPtr), 1);
-        M(s32, a1, 0x44) = func_0010F748(((u8 *)&vC));
-        M(s32, a1, 0x40) = func_0010F748(((u8 *)&vC));
+        M(s32, a1, 0x44) = BtlChunkUnpackAlloc(((u8 *)&vC));
+        M(s32, a1, 0x40) = BtlChunkUnpackAlloc(((u8 *)&vC));
         *(s32 *)(M(s32, a1, 0x40)) = ((*(s32 *)(M(s32, a1, 0x40))) & 0xfffffff8);
-        func_0010F878(*(s32 *)(*(s32 *)btlReadBufferPtr), M(s32, a1, 0x44));
+        BtlTexListLoadPack(*(s32 *)(*(s32 *)btlReadBufferPtr), M(s32, a1, 0x44));
         (*(s32 *)a1)++;
         break;
     case 5:
         v10 = PackEntry(*(s32 *)(*(s32 *)btlReadBufferPtr), 2);
-        M(s32, a1, 0x4c) = func_0010F748(((u8 *)&v10));
+        M(s32, a1, 0x4c) = BtlChunkUnpackAlloc(((u8 *)&v10));
         *(s32 *)(M(s32, a1, 0x4c)) = ((*(s32 *)(M(s32, a1, 0x4c))) & 0xfffffff8);
         (*(s32 *)a1)++;
         break;

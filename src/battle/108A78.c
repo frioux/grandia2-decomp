@@ -1,11 +1,11 @@
 #include "common.h"
 #include "slots.h"
 
-extern void func_00108998();
-extern s32 D_001657B8;
-extern s32 D_001657C8;
+extern void BtlTexCreateBlank();
+extern s32 btlScreenTexName;
+extern s32 btlScreenTexList;
 
-void func_00108A78(void) {
+void BtlScreenTexCreate(void) {
     njCalcTexture(1);
-    func_00108998(&D_001657B8, &D_001657C8, 0x200, 0x200, 0);
+    BtlTexCreateBlank(&btlScreenTexName, &btlScreenTexList, 0x200, 0x200, 0);
 }

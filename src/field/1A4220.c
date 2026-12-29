@@ -1,23 +1,25 @@
 #include "common.h"
 #include "field_text.h"
+#include "field_item.h"
 
 extern s32 *gMenuEntryLists;
 extern s32 gMenuTextTexList;
 extern s32 gMenuHeadingTexList;
 extern u8 gFieldMenuOpen;
-extern u8 *mapModelTable;
+extern ItemRecord *gItemTable;
 
-void MenuDrawItemDescription(s32 arg0, s32 arg1);
+void MenuDrawItemDescription(s32 item, s32 page);
 
 void MenuDrawListedItemDescription(s32 bank, s32 index) {
     MenuDrawItemDescription(gMenuEntryLists[bank * 256 + index], 0);
 }
 
+/* draws an item's help line */
 void MenuDrawItemHelp(s32 row, s32 page) {
     TextRender r;
-    u8 *entry = mapModelTable;
+    ItemRecord *entry = gItemTable;
 
-    entry += row * 0x50;
+    entry += row;
     if (gFieldMenuOpen != 0 && page == 0) {
         r.texture = &gMenuHeadingTexList;
     } else {
@@ -29,6 +31,6 @@ void MenuDrawItemHelp(s32 row, s32 page) {
     r.x = 0;
     r.y = 0;
     r.stride = 0x200;
-    r.text = entry + 0x12;
+    r.text = entry->help;
     TextRenderProportionalString(&r, 0x28);
 }

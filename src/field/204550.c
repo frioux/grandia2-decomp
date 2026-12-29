@@ -4,7 +4,7 @@
 
 s32 McWorkReset(s32 slot);
 
-s32 EvtScnrInputUpdate(s32 slot) {
+s32 McUnmount(s32 slot) {
     FieldStream *stream = &gMcWork[slot];
 
     if (stream->buffer != NULL && mcStat(slot) == 0) {

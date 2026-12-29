@@ -5,9 +5,9 @@
 
 typedef struct { u8 b[60]; } Block60;
 
-extern u8 D_00108378[];
+extern u8 btlUnitTurnRatePtr[];
 extern u8 D_0010837C[];
-extern u8 D_00108388[];
+extern u8 btlWorkBufferPtr[];
 extern s32 func_018708A8();
 extern s32 func_01870A88();
 extern s32 func_01870BA8();
@@ -21,18 +21,18 @@ void func_01870050(s32 a0) {
     M(s32, a0, 0xf8) = func_01870BA8;
     M(s32, a0, 0x64) = ((M(s32, a0, 0x64)) | 2);
     M(s32, a0, 0x8) = ((M(s32, a0, 0x8)) | 32);
-    *(s32 *)((u8 *)&((struct { u8 b[4]; } *)(*(s32 *)D_00108378))[*(s32 *)a0]) = 32;
-    M(s32, a0, 0x11c) = func_0010F410(0x850);
+    *(s32 *)((u8 *)&((struct { u8 b[4]; } *)(*(s32 *)btlUnitTurnRatePtr))[*(s32 *)a0]) = 32;
+    M(s32, a0, 0x11c) = BattleAlloc(0x850);
     v4 = M(s32, a0, 0x11c);
     *(s32 *)v4 = 0;
     M(s32, v4, 0xc) = 0;
     M(s32, v4, 0x10) = 0;
     M(s32, v4, 0x14) = 0;
     M(s32, v4, 0x18) = 0;
-    if (!ArchiveRead(6, 8, *(s32 *)(*(s32 *)D_00108388))) return;
+    if (!ArchiveRead(6, 8, *(s32 *)(*(s32 *)btlWorkBufferPtr))) return;
     vC = 0;
     while (vC < 4) {
-        v8 = PackEntry(*(s32 *)(*(s32 *)D_00108388), (vC + (*(s32 *)(*(s32 *)D_0010837C) ? 10 : 0)));
+        v8 = PackEntry(*(s32 *)(*(s32 *)btlWorkBufferPtr), (vC + (*(s32 *)(*(s32 *)D_0010837C) ? 10 : 0)));
         M(Block60, (({ register s32 b = v4; b; }) + ({ (vC) * 0x12c; })), 28) = *(Block60 *)v8;
         M(Block60, (({ register s32 b = v4; b; }) + ({ (vC) * 0x12c; })), 88) = ((Block60 *)v8)[1];
         M(Block60, (({ register s32 b = v4; b; }) + ({ (vC) * 0x12c; })), 148) = ((Block60 *)v8)[2];
@@ -42,7 +42,7 @@ void func_01870050(s32 a0) {
     }
     vC = 0;
     while (vC < 3) {
-        v8 = PackEntry(*(s32 *)(*(s32 *)D_00108388), (!(*(s32 *)(*(s32 *)D_0010837C)) ? (vC + 4) : (vC + 14)));
+        v8 = PackEntry(*(s32 *)(*(s32 *)btlWorkBufferPtr), (!(*(s32 *)(*(s32 *)D_0010837C)) ? (vC + 4) : (vC + 14)));
         M(Block60, (({ register s32 b = v4; b; }) + ({ (vC) * 0x12c; })), 0x4cc) = *(Block60 *)v8;
         M(Block60, (({ register s32 b = v4; b; }) + ({ (vC) * 0x12c; })), 0x508) = ((Block60 *)v8)[1];
         M(Block60, (({ register s32 b = v4; b; }) + ({ (vC) * 0x12c; })), 0x544) = ((Block60 *)v8)[2];

@@ -29,7 +29,7 @@ typedef struct  {
     s32 v[8];
 } Table0010BD78;
 extern Table0010BD78 D_00166318;
-extern s32 func_0010BAF0(s32, s32 *);
+extern s32 UtilSplitDigits(s32, s32 *);
 
 void func_0010BD78(s32 value, s32 digits, Sprite0010BD78 *sprite, Font0010BD78 *font, f32 alpha) {
     Table0010BD78 work;
@@ -68,7 +68,7 @@ void func_0010BD78(s32 value, s32 digits, Sprite0010BD78 *sprite, Font0010BD78 *
         ((void (*)(Sprite0010BD78 *, f32)) (*((s32 *) 0x100600)))(sprite, alpha);
         sprite->x += font->glyph[0].advance;
     } else {
-        first = func_0010BAF0(value, work.v);
+        first = UtilSplitDigits(value, work.v);
         if (negative) {
             for (i = first; i < 8; i++) {
                 do {

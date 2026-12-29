@@ -1,15 +1,15 @@
 #include "common.h"
 #include "slots.h"
 
-extern void EvtScnrInputUpdate(void);
+extern void McUnmount(void);
 extern void func_001A3E50(s32);
-extern s32 D_00237298;
+extern s32 gMenuCardStep;
 extern u8 gFieldMenuOpen;
 extern u16 gMenuPage;
-extern void func_00204AE0(s32);
+extern void SaveCardOpen(s32);
 
-void func_00204B48(void) {
-    EvtScnrInputUpdate();
+void SaveCardSwitchOut(void) {
+    McUnmount();
 }
 
 void func_00204B50(void) {
@@ -18,18 +18,18 @@ void func_00204B50(void) {
 void func_00204B58(void) {
 }
 
-void func_00204B60(void) {
+void SaveScreenOpen(void) {
     gFieldMenuOpen = 1;
-    D_00237298 = 1;
+    gMenuCardStep = 1;
     gMenuPage = 0xE000;
     mcInit(0, 0, 0, 0);
     func_001A3E50(1);
 }
 
-void func_00204BB8(s32 arg0) {
+void SaveScreenOpenWithCard(s32 arg0) {
     gFieldMenuOpen = 1;
-    D_00237298 = 1;
+    gMenuCardStep = 1;
     gMenuPage = 0xE800;
     func_00204B50();
-    func_00204AE0(arg0);
+    SaveCardOpen(arg0);
 }

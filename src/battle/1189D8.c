@@ -15,14 +15,14 @@ typedef struct {
     s32 marks[1];
 } MarkStack001189D8;
 
-extern MarkStack001189D8 D_00164ED0;
-extern s32 D_0016CC90;
+extern MarkStack001189D8 modelNodeHook;
+extern s32 modelNodeNumber;
 
 /* DrawModelTree for multi-texture models. */
 void DrawModelTreeMulti(Node001189D8 *node) {
-    if (D_00164ED0.top >= 0 && D_00164ED0.marks[D_00164ED0.top] == ++D_0016CC90) {
-        D_00164ED0.callback(node, D_0016CC90 + 0x1000);
-        while (D_00164ED0.marks[--D_00164ED0.top] == D_0016CC90) {
+    if (modelNodeHook.top >= 0 && modelNodeHook.marks[modelNodeHook.top] == ++modelNodeNumber) {
+        modelNodeHook.callback(node, modelNodeNumber + 0x1000);
+        while (modelNodeHook.marks[--modelNodeHook.top] == modelNodeNumber) {
         }
     }
     (*(void (**)(void))njPushMatrixExSlot)();

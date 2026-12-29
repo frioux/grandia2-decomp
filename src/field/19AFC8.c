@@ -1,5 +1,6 @@
 #include "common.h"
 #include "field_motion.h"
+#include "field_party.h"
 
 typedef struct {
     s32 unk0;
@@ -29,292 +30,287 @@ void ChrModelSetPartVisible(void *model, s32 part, s32 show) {
     }
 }
 
-typedef struct {
-    u8 pad0[0x40];
-    f32 unk40;
-} Pose;
+extern u32 gPartyPickMotionAPhase; /* the phase of the first motion */
+extern s32 gPartyPickMotionAFrames; /* frames into the phase */
+extern s32 gPartyPickMotionALoops; /* times the phase has played */
+extern PartEvent gPartyPickMotionAEvents[];
 
-extern u32 D_00237130; /* the phase of the first motion */
-extern s32 D_00237134; /* frames into the phase */
-extern s32 D_00237138; /* times the phase has played */
-extern PartEvent D_00236EB0[];
-
-void ObjSetMotion(Pose *pose, s16 motion, f32 blend);
-s32 ChrMotIsEnd(Pose *pose);
+void ObjSetMotion(FieldActorModel *pose, s16 motion, f32 blend);
+s32 ChrMotIsEnd(FieldActorModel *pose);
 void FadeGet(s32 *a, f32 *b);
 
 /* Plays motions 1, 2, 3 (three times), 4, 3 (four times), 4 on `pose` and then
  * repeats the last two. `state` 0 starts over. */
-void PartyPickMotionA(s32 state, Pose *pose, s32 arg) {
+void PartyPickMotionA(s32 state, FieldActorModel *pose, s32 arg) {
     s32 a;
     f32 b;
 
     if (state == 0) {
-        D_00237130 = 0;
-        D_00237134 = 0;
+        gPartyPickMotionAPhase = 0;
+        gPartyPickMotionAFrames = 0;
     }
-    switch (D_00237130) {
+    switch (gPartyPickMotionAPhase) {
     case 0:
-        if (D_00237134 == 0) {
+        if (gPartyPickMotionAFrames == 0) {
             ObjSetMotion(pose, 1, 0.0f);
         }
-        D_00237134++;
+        gPartyPickMotionAFrames++;
         FadeGet(&a, &b);
         if (b == 0.0f) {
-            D_00237134 = 0;
-            D_00237130++;
+            gPartyPickMotionAFrames = 0;
+            gPartyPickMotionAPhase++;
         }
         break;
     case 1:
-        if (D_00237134 == 0) {
+        if (gPartyPickMotionAFrames == 0) {
             ObjSetMotion(pose, 2, 0.0f);
         }
-        MotionPartEventsRun(D_00236EB0, pose->unk40, pose, arg);
+        MotionPartEventsRun(gPartyPickMotionAEvents, pose->frame, pose, arg);
         if (ChrMotIsEnd(pose) == 0) {
-            D_00237134++;
+            gPartyPickMotionAFrames++;
             break;
         }
-        D_00237134 = 0;
-        D_00237130++;
+        gPartyPickMotionAFrames = 0;
+        gPartyPickMotionAPhase++;
     case 2:
-        if (D_00237134 == 0) {
+        if (gPartyPickMotionAFrames == 0) {
             ObjSetMotion(pose, 3, 0.0f);
         }
         if (ChrMotIsEnd(pose) == 0) {
-            D_00237134++;
+            gPartyPickMotionAFrames++;
             break;
         }
-        if (D_00237138 < 2) {
-            D_00237138++;
+        if (gPartyPickMotionALoops < 2) {
+            gPartyPickMotionALoops++;
             break;
         }
-        D_00237138 = 0;
-        D_00237134 = 0;
-        D_00237130++;
+        gPartyPickMotionALoops = 0;
+        gPartyPickMotionAFrames = 0;
+        gPartyPickMotionAPhase++;
     case 3:
-        if (D_00237134 == 0) {
+        if (gPartyPickMotionAFrames == 0) {
             ObjSetMotion(pose, 4, 0.0f);
         }
         if (ChrMotIsEnd(pose) == 0) {
-            D_00237134++;
+            gPartyPickMotionAFrames++;
             break;
         }
-        D_00237134 = 0;
-        D_00237130++;
+        gPartyPickMotionAFrames = 0;
+        gPartyPickMotionAPhase++;
     case 4:
-        if (D_00237134 == 0) {
+        if (gPartyPickMotionAFrames == 0) {
             ObjSetMotion(pose, 3, 0.0f);
         }
         if (ChrMotIsEnd(pose) == 0) {
-            D_00237134++;
+            gPartyPickMotionAFrames++;
             break;
         }
-        if (D_00237138 < 3) {
-            D_00237138++;
+        if (gPartyPickMotionALoops < 3) {
+            gPartyPickMotionALoops++;
             break;
         }
-        D_00237138 = 0;
-        D_00237134 = 0;
-        D_00237130++;
+        gPartyPickMotionALoops = 0;
+        gPartyPickMotionAFrames = 0;
+        gPartyPickMotionAPhase++;
     case 5:
-        if (D_00237134 == 0) {
+        if (gPartyPickMotionAFrames == 0) {
             ObjSetMotion(pose, 4, 0.0f);
         }
         if (ChrMotIsEnd(pose) == 0) {
-            D_00237134++;
+            gPartyPickMotionAFrames++;
             break;
         }
-        D_00237134 = 0;
-        D_00237130 = 4;
+        gPartyPickMotionAFrames = 0;
+        gPartyPickMotionAPhase = 4;
         break;
     }
 }
 
-extern u32 D_0023713C; /* the phase of the second motion */
-extern s32 D_00237140;
-extern s32 D_00237144;
-extern PartEvent D_00236ED0[];
-extern PartEvent D_00236F30[];
+extern u32 gPartyPickMotionBPhase; /* the phase of the second motion */
+extern s32 gPartyPickMotionBFrames;
+extern s32 gPartyPickMotionBLoops;
+extern PartEvent gPartyPickMotionBEvents2[];
+extern PartEvent gPartyPickMotionBEvents3[];
 
 /* As PartyPickMotionA, with the second records and state. */
-void PartyPickMotionB(s32 state, Pose *pose, s32 arg) {
+void PartyPickMotionB(s32 state, FieldActorModel *pose, s32 arg) {
     s32 a;
     f32 b;
 
     if (state == 0) {
-        D_0023713C = 0;
-        D_00237140 = 0;
+        gPartyPickMotionBPhase = 0;
+        gPartyPickMotionBFrames = 0;
     }
-    switch (D_0023713C) {
+    switch (gPartyPickMotionBPhase) {
     case 0:
-        if (D_00237140 == 0) {
+        if (gPartyPickMotionBFrames == 0) {
             ObjSetMotion(pose, 1, 0.0f);
         }
-        D_00237140++;
+        gPartyPickMotionBFrames++;
         FadeGet(&a, &b);
         if (b == 0.0f) {
-            D_00237140 = 0;
-            D_0023713C++;
+            gPartyPickMotionBFrames = 0;
+            gPartyPickMotionBPhase++;
         }
         break;
     case 1:
-        if (D_00237140 == 0) {
+        if (gPartyPickMotionBFrames == 0) {
             ObjSetMotion(pose, 2, 0.0f);
         }
-        MotionPartEventsRun(D_00236ED0, pose->unk40, pose, arg);
+        MotionPartEventsRun(gPartyPickMotionBEvents2, pose->frame, pose, arg);
         if (ChrMotIsEnd(pose) == 0) {
-            D_00237140++;
+            gPartyPickMotionBFrames++;
             break;
         }
-        D_00237140 = 0;
-        D_0023713C++;
+        gPartyPickMotionBFrames = 0;
+        gPartyPickMotionBPhase++;
     case 2:
-        if (D_00237140 == 0) {
+        if (gPartyPickMotionBFrames == 0) {
             ObjSetMotion(pose, 3, 0.0f);
         }
-        MotionPartEventsRun(D_00236F30, pose->unk40, pose, arg);
+        MotionPartEventsRun(gPartyPickMotionBEvents3, pose->frame, pose, arg);
         if (ChrMotIsEnd(pose) == 0) {
-            D_00237140++;
+            gPartyPickMotionBFrames++;
             break;
         }
-        if (D_00237144 < 2) {
-            D_00237144++;
+        if (gPartyPickMotionBLoops < 2) {
+            gPartyPickMotionBLoops++;
             break;
         }
-        D_00237144 = 0;
-        D_00237140 = 0;
-        D_0023713C++;
+        gPartyPickMotionBLoops = 0;
+        gPartyPickMotionBFrames = 0;
+        gPartyPickMotionBPhase++;
     case 3:
-        if (D_00237140 == 0) {
+        if (gPartyPickMotionBFrames == 0) {
             ObjSetMotion(pose, 4, 0.0f);
         }
         if (ChrMotIsEnd(pose) == 0) {
-            D_00237140++;
+            gPartyPickMotionBFrames++;
             break;
         }
-        D_00237140 = 0;
-        D_0023713C++;
+        gPartyPickMotionBFrames = 0;
+        gPartyPickMotionBPhase++;
     case 4:
-        if (D_00237140 == 0) {
+        if (gPartyPickMotionBFrames == 0) {
             ObjSetMotion(pose, 3, 0.0f);
         }
-        MotionPartEventsRun(D_00236F30, pose->unk40, pose, arg);
+        MotionPartEventsRun(gPartyPickMotionBEvents3, pose->frame, pose, arg);
         if (ChrMotIsEnd(pose) == 0) {
-            D_00237140++;
+            gPartyPickMotionBFrames++;
             break;
         }
-        if (D_00237144 < 3) {
-            D_00237144++;
+        if (gPartyPickMotionBLoops < 3) {
+            gPartyPickMotionBLoops++;
             break;
         }
-        D_00237144 = 0;
-        D_00237140 = 0;
-        D_0023713C++;
+        gPartyPickMotionBLoops = 0;
+        gPartyPickMotionBFrames = 0;
+        gPartyPickMotionBPhase++;
     case 5:
-        if (D_00237140 == 0) {
+        if (gPartyPickMotionBFrames == 0) {
             ObjSetMotion(pose, 4, 0.0f);
         }
         if (ChrMotIsEnd(pose) == 0) {
-            D_00237140++;
+            gPartyPickMotionBFrames++;
             break;
         }
-        D_00237140 = 0;
-        D_0023713C = 4;
+        gPartyPickMotionBFrames = 0;
+        gPartyPickMotionBPhase = 4;
         break;
     }
 }
 
-extern u32 D_00237148; /* the phase of the third motion */
-extern s32 D_0023714C;
-extern s32 D_00237150;
-extern PartEvent D_00236F80[];
-extern PartEvent D_00236FE8[];
+extern u32 gPartyPickMotionCPhase; /* the phase of the third motion */
+extern s32 gPartyPickMotionCFrames;
+extern s32 gPartyPickMotionCLoops;
+extern PartEvent gPartyPickMotionCEvents2[];
+extern PartEvent gPartyPickMotionCEvents3[];
 
 /* As PartyPickMotionA, with the third records and state. */
-void PartyPickMotionC(s32 state, Pose *pose, s32 arg) {
+void PartyPickMotionC(s32 state, FieldActorModel *pose, s32 arg) {
     s32 a;
     f32 b;
 
     if (state == 0) {
-        D_00237148 = 0;
-        D_0023714C = 0;
+        gPartyPickMotionCPhase = 0;
+        gPartyPickMotionCFrames = 0;
     }
-    switch (D_00237148) {
+    switch (gPartyPickMotionCPhase) {
     case 0:
-        if (D_0023714C == 0) {
+        if (gPartyPickMotionCFrames == 0) {
             ObjSetMotion(pose, 1, 0.0f);
         }
-        D_0023714C++;
+        gPartyPickMotionCFrames++;
         FadeGet(&a, &b);
         if (b == 0.0f) {
-            D_0023714C = 0;
-            D_00237148++;
+            gPartyPickMotionCFrames = 0;
+            gPartyPickMotionCPhase++;
         }
         break;
     case 1:
-        if (D_0023714C == 0) {
+        if (gPartyPickMotionCFrames == 0) {
             ObjSetMotion(pose, 2, 0.0f);
         }
-        MotionPartEventsRun(D_00236F80, pose->unk40, pose, arg);
+        MotionPartEventsRun(gPartyPickMotionCEvents2, pose->frame, pose, arg);
         if (ChrMotIsEnd(pose) == 0) {
-            D_0023714C++;
+            gPartyPickMotionCFrames++;
             break;
         }
-        D_00237150 = 0;
-        D_0023714C = 0;
-        D_00237148++;
+        gPartyPickMotionCLoops = 0;
+        gPartyPickMotionCFrames = 0;
+        gPartyPickMotionCPhase++;
     case 2:
-        if (D_0023714C == 0) {
+        if (gPartyPickMotionCFrames == 0) {
             ObjSetMotion(pose, 3, 0.0f);
         }
-        MotionPartEventsRun(D_00236FE8, pose->unk40, pose, arg);
+        MotionPartEventsRun(gPartyPickMotionCEvents3, pose->frame, pose, arg);
         if (ChrMotIsEnd(pose) == 0) {
-            D_0023714C++;
+            gPartyPickMotionCFrames++;
             break;
         }
-        if (D_00237150 < 2) {
-            D_00237150++;
+        if (gPartyPickMotionCLoops < 2) {
+            gPartyPickMotionCLoops++;
             break;
         }
-        D_00237150 = 0;
-        D_0023714C = 0;
-        D_00237148++;
+        gPartyPickMotionCLoops = 0;
+        gPartyPickMotionCFrames = 0;
+        gPartyPickMotionCPhase++;
     case 3:
-        if (D_0023714C == 0) {
+        if (gPartyPickMotionCFrames == 0) {
             ObjSetMotion(pose, 4, 0.0f);
         }
         if (ChrMotIsEnd(pose) == 0) {
-            D_0023714C++;
+            gPartyPickMotionCFrames++;
             break;
         }
-        D_0023714C = 0;
-        D_00237148++;
+        gPartyPickMotionCFrames = 0;
+        gPartyPickMotionCPhase++;
     case 4:
-        if (D_0023714C == 0) {
+        if (gPartyPickMotionCFrames == 0) {
             ObjSetMotion(pose, 3, 0.0f);
         }
-        MotionPartEventsRun(D_00236FE8, pose->unk40, pose, arg);
+        MotionPartEventsRun(gPartyPickMotionCEvents3, pose->frame, pose, arg);
         if (ChrMotIsEnd(pose) == 0) {
-            D_0023714C++;
+            gPartyPickMotionCFrames++;
             break;
         }
-        if (D_00237150 < 3) {
-            D_00237150++;
+        if (gPartyPickMotionCLoops < 3) {
+            gPartyPickMotionCLoops++;
             break;
         }
-        D_00237150 = 0;
-        D_0023714C = 0;
-        D_00237148++;
+        gPartyPickMotionCLoops = 0;
+        gPartyPickMotionCFrames = 0;
+        gPartyPickMotionCPhase++;
     case 5:
-        if (D_0023714C == 0) {
+        if (gPartyPickMotionCFrames == 0) {
             ObjSetMotion(pose, 4, 0.0f);
         }
         if (ChrMotIsEnd(pose) == 0) {
-            D_0023714C++;
+            gPartyPickMotionCFrames++;
             break;
         }
-        D_0023714C = 0;
-        D_00237148 = 4;
+        gPartyPickMotionCFrames = 0;
+        gPartyPickMotionCPhase = 4;
         break;
     }
 }

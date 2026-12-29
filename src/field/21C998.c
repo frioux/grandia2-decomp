@@ -12,7 +12,7 @@ typedef struct {
 
 extern S249498 D_249498;
 
-S249498 *func_0021C998(u8 *data, s32 want) {
+S249498 *ChunkGetStripMaterial(u8 *data, s32 want) {
     s16 *p = (s16 *)data;
     s32 op;
     s32 code;

@@ -3,7 +3,7 @@
 
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
-extern s32 func_0193D210(s32);
+extern s32 FxMod193Spawn2(s32);
 
 void func_0193C4D8(s32 a0) {
     s32 v4;
@@ -43,7 +43,7 @@ void func_0193C4D8(s32 a0) {
         if (1.0f < M(f32, v4, 0x70)) {
             M(f32, v4, 0x70) = 1.0f;
         }
-        func_00121AB0(M(s32, v4, 0x6c), M(f32, v4, 0x70));
+        EnvLightSetIntensity(M(s32, v4, 0x6c), M(f32, v4, 0x70));
     }
     if (M(s32, v4, 0x74) > 0) {
         switch (M(s32, v4, 0x74)) {
@@ -61,10 +61,10 @@ void func_0193C4D8(s32 a0) {
             if (M(f32, v4, 0x78) <= 0.0f) {
                 M(s32, v4, 0x78) = 0;
                 M(s32, v4, 0x74) = 0;
-                func_00121848(M(s32, v4, 0x6c));
+                EnvLightFree(M(s32, v4, 0x6c));
                 M(s32, v4, 0x6c) = -1;
             } else {
-                func_00121AB0(M(s32, v4, 0x6c), M(f32, v4, 0x78));
+                EnvLightSetIntensity(M(s32, v4, 0x6c), M(f32, v4, 0x78));
             }
             vC = (v4 + 124);
             v8 = 0;
@@ -75,7 +75,7 @@ void func_0193C4D8(s32 a0) {
             }
             break;
         }
-        func_00117C88(M(s32, v4, 0xc), 0, 4);
+        ModelTreeScrollUv(M(s32, v4, 0xc), 0, 4);
     }
     if (!(((M(s32, v4, 0x68) <= 0) || !(0.0f < M(f32, v4, 0x80))) || !(M(s32, v4, 0x74) < 3))) {
         v10 = (((f32)(M(s32, v4, 0x68))) * 0.33f);
@@ -83,7 +83,7 @@ void func_0193C4D8(s32 a0) {
             if (!(1.0f <= v10)) {
                 if (!((((f32)(syRand())) / 32768.0f) < v10)) continue;
             }
-            func_0193D210(a0);
+            FxMod193Spawn2(a0);
         }
     }
 }

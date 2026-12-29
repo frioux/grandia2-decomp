@@ -27,7 +27,7 @@ void func_01200D90(s32 a0) {
         M(f32, *(s32 *)v8, 0xc) = M(f32, v4, 0x10);
         M(f32, *(s32 *)v8, 0x10) = M(f32, v4, 0x14);
         M(s32, *(s32 *)v8, 0x18) = M(s32, v4, 0x24);
-        if (!(func_00122150((v4 + 12), a0))) {
+        if (!(EnvLightPickNearest((v4 + 12), a0))) {
             njCnkEasyDrawObject(*(s32 *)v8);
             DrawViewSet(0);
         } else {

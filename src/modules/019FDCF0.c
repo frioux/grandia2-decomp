@@ -15,8 +15,8 @@ void func_019FDCF0(s32 a0, s32 a1, s32 a2, s32 a3) {
     } else if (a1 == 0x186) {
         M(s32, v10, 0x54)++;
     } else if (a1 == 0x1cc) {
-        func_00126978(0, 1e+01f, 1e+01f, 1e+01f, 1e+01f, 1);
-        func_001269F8(-26.666687f, -2e+01f);
+        BtlCamShakeStart(0, 1e+01f, 1e+01f, 1e+01f, 1e+01f, 1);
+        BtlCamShakeSetMoviePos(-26.666687f, -2e+01f);
     } else if (a1 == 0x1d8) {
         M(s32, v10, 0x54)++;
     }

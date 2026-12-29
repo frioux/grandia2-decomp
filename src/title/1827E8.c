@@ -26,14 +26,14 @@ typedef struct {
     u8 unk5C[0x14];
     u8 color[4];
 } Panel;
-extern s32 *D_0018C7D0;
-extern Panel *D_0018C7D8;
-extern NJS_TEXLIST titleTexList;
+extern s32 *gMenuBackgroundUv;
+extern Panel *gMenuBackground;
+extern NJS_TEXLIST titleCardTexList;
 
-void func_001827E8(void) {
-    s32 *uv = D_0018C7D0;
+void MenuBackgroundInit(void) {
+    s32 *uv = gMenuBackgroundUv;
     f32 depth;
-    Panel *panel = D_0018C7D8;
+    Panel *panel = gMenuBackground;
 
     *uv++ = 0;
     *uv++ = 0x8000;
@@ -50,8 +50,8 @@ void func_001827E8(void) {
     panel->unk30 = 1.0f;
     panel->unk6 = 0;
     panel->unk8 = 0;
-    panel->tlist = &titleTexList;
-    panel->uv = D_0018C7D0;
+    panel->tlist = &titleCardTexList;
+    panel->uv = gMenuBackgroundUv;
     panel->unk14 = 0;
     panel->unk18 = 0;
     panel->unk1C = 0;

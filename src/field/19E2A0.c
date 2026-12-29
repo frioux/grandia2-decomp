@@ -14,7 +14,7 @@ void SndReleaseAll(void) {
         if (gSndManager.slots[i].used != 0) {
             sdGetStatus(i, &status);
             if (status.state > 0) {
-                if ((s8)status.unk2 == 0xE) {
+                if ((s8)status.attr == 0xE) {
                     continue;
                 }
                 sdStop(i);

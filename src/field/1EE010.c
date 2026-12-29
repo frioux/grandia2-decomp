@@ -24,13 +24,13 @@ typedef struct OccVis {
     s16 state;
 } OccVis;
 
-extern s32 D_00239E0C;
-extern s32 D_00239E10;
+extern s32 gCamAnglePitch;
+extern s32 gCamAngleYaw;
 VisModel *FldObjGet(s32);
 VisPart *ChrModelFindPart(VisModel *, s32);
 s32 EvtAreaGetResult(s32);
 
-void func_001EE010(OccEntry *o) {
+void OccCamAngleHideForward(OccEntry *o) {
     OccVis *s = (OccVis *)o->params.raw;
     f32 ang;
     f32 lo;
@@ -45,7 +45,7 @@ void func_001EE010(OccEntry *o) {
         }
     }
     if ((o->flags & 0x200) && show == 1) {
-        ang = D_00239E0C * 360.0 / 65536.0;
+        ang = gCamAnglePitch * 360.0 / 65536.0;
         lo = s->min;
         hi = s->max;
         if (lo > hi) {
@@ -64,7 +64,7 @@ void func_001EE010(OccEntry *o) {
         }
     }
     if ((o->flags & 0x400) && show == 1) {
-        ang = D_00239E10 * 360.0 / 65536.0;
+        ang = gCamAngleYaw * 360.0 / 65536.0;
         lo = s->min2;
         hi = s->max2;
         if (lo > hi) {

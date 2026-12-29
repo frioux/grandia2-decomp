@@ -4,6 +4,6 @@
 extern char D_003FEA10[];
 extern void printf(char *);
 
-void func_0027CAF0(void) {
+void sceDmaSendM(void) {
     printf(D_003FEA10);
 }

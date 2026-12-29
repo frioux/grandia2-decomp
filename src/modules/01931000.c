@@ -6,7 +6,7 @@
 typedef struct { u8 b[60]; } Block60;
 
 extern u8 btlUnitsPtr[];
-extern u8 D_00108360[];
+extern u8 dbgAiSkillPtr[];
 extern u8 btlPhasePtr[];
 extern u8 D_0010837C[];
 
@@ -101,8 +101,8 @@ void func_01931000(s32 a0) {
             v18 = (v18 + 1);
         }
         M(s32, v8, 0x10) = 0;
-        if (*(s32 *)(*(s32 *)D_00108360) < 5) {
-            M(s32, a0, 0x74) = *(s32 *)(*(s32 *)D_00108360);
+        if (*(s32 *)(*(s32 *)dbgAiSkillPtr) < 5) {
+            M(s32, a0, 0x74) = *(s32 *)(*(s32 *)dbgAiSkillPtr);
         } else {
             v18 = (v4 + 1);
             v14 = 0;
@@ -141,7 +141,7 @@ void func_01931000(s32 a0) {
         case 1:
         case 2:
         case 10:
-            M(s32, a0, 0x58) = func_00159610(a0, 1, M(s8, v18, 0x16));
+            M(s32, a0, 0x58) = AiPickTarget(a0, 1, M(s8, v18, 0x16));
             break;
         case 3:
         case 4:
@@ -149,7 +149,7 @@ void func_01931000(s32 a0) {
         case 6:
         case 8:
         default:
-            M(s32, a0, 0x58) = func_00159610(a0, 0, M(s8, v18, 0x16));
+            M(s32, a0, 0x58) = AiPickTarget(a0, 0, M(s8, v18, 0x16));
             break;
         }
     }

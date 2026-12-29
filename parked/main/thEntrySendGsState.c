@@ -1,54 +1,61 @@
-/* score 1435: register choice for the packet and the order of the constant stores. */
+/* score 1480: the same instructions, but the constants and the saved copies are in other registers and the first stores in another order. */
 #include "common.h"
 
-typedef struct  {
+typedef struct {
     u8 unk0[0x18];
     s32 flags;
 } Sprite;
-extern u64 thPacketBuffer[];
+typedef struct {
+    union {
+        u64 data;
+        u32 word[2];
+    } u;
+    u64 reg;
+} GsPacked;
+extern GsPacked thPacketBuffer[];
 extern void th_alphablend(void *);
-extern u64 func_0025FF88();
-extern void vifDirectSend();
+extern u64 gsGetZbufPage(void);
+extern void vifDirectSend(void *, s32);
 
 void thEntrySendGsState(s32 *mode, Sprite *sprite, s32 half) {
-    u64 *packet = thPacketBuffer;
-    u32 *color = (u32 *) (packet + 4);
+    GsPacked *p = thPacketBuffer;
+    GsPacked *color = &p[2];
     s32 count;
     u64 blend;
-    s16 temp_new;
-    {
-        u64 loops = (sprite->flags & 4) ? (6) : (4);
-        packet[0] = (loops | (((u64) 1) << 15)) | (((u64) 1) << 60);
-    }
-    packet[1] = 0xE;
-    packet[5] = 0x3B;
-    packet[3] = 0x47;
-    packet[2] = 0x5000D;
-    packet[7] = 0x1A;
-    color[0] = (half) ? (0) : (0x80);
-    color[1] = 0x80;
-    packet[6] = 1;
-    do {
-    }
-    while (0);
+    u64 zbp;
+    u64 zbuf;
+    s32 loops;
+
+    loops = sprite->flags & 4 ? 6 : 4;
+    p->u.data = loops | (1UL << 15) | (1UL << 60);
+    p[0].reg = 0xE;
+    p[1].reg = 0x47;
+    p[1].u.data = 0x5000D;
+    color->u.word[0] = half ? 0 : 0x80;
+    color->u.word[1] = 0x80;
+    color->reg = 0x3B;
+    p[3].u.data = 1;
+    p[3].reg = 0x1A;
     count = 4;
     if (sprite->flags & 4) {
         count = 6;
-        th_alphablend(packet + 8);
+        th_alphablend(p + 4);
+        p[5].u.data = 0;
+        p[5].reg = 0x4A;
         blend = 1;
-        packet[10] = 0;
-        packet[11] = 0x4A;
     } else {
         blend = 0;
     }
-    temp_new = (*mode) & 0x100;
-    if ((*mode) & 0x100) {
+    if (*mode & 0x80) {
         blend = 0;
     }
-    if (temp_new) {
+    if (*mode & 0x100) {
         blend = 1;
     }
-    packet[(count * 2) + 1] = 0x4E;
-    packet[count * 2] = (func_0025FF88() | (blend << 32)) | 0x3A000000;
-    vifDirectSend(packet, count + 1, count);
+    p = &thPacketBuffer[count];
+    p->reg = 0x4E;
+    zbp = gsGetZbufPage();
+    zbuf = (blend << 32) | 0x3A000000;
+    p->u.data = zbp | zbuf;
+    vifDirectSend(thPacketBuffer, ++count);
 }

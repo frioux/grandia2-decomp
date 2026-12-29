@@ -2,7 +2,7 @@
 
 extern void DbgDrawBox(u8 *, f32 *, u32);
 
-void func_00214A48(u8 *arg0) {
+void DbgDrawSphereBox(u8 *arg0) {
     f32 size[4];
     f32 v = *(f32 *)(arg0 + 0x14) + *(f32 *)(arg0 + 0x14);
 

@@ -8,8 +8,8 @@ typedef struct {
 } Block12;
 extern u8 btlUnitsPtr[];
 extern u8 btlActingUnitPtr[];
-extern s32 func_018737D0(s32);
-extern s32 func_01873B58(s32);
+extern s32 BtlMod187MovePay(s32);
+extern s32 BtlMod187MoveRelease(s32);
 
 void func_018725F8(s32 a0) {
     s32 v4;
@@ -27,7 +27,7 @@ void func_018725F8(s32 a0) {
         case 0:
             switch (M(s32, a0, 0x54)) {
             case 0:
-                if (!func_018737D0(a0))
+                if (!BtlMod187MovePay(a0))
                 return;
                 vC = (s32) ((((double) atan2f(M(f32, v8, 0x80) - M(f32, a0, 0x80), M(f32, v8, 0x88) - M(f32, a0, 0x88))) * 65536.0) / 6.283184);
                 if (0x7fff >= ((((s32) ((((double) atan2f(M(f32, v8, 0x80), M(f32, v8, 0x88))) * 65536.0) / 6.283184)) - vC) & 0xffff)) {
@@ -60,24 +60,24 @@ void func_018725F8(s32 a0) {
                 v10 = M(f32, v8, 0x80) - (M(f32, v8, 0x80) * (v1C / v18));
                 v14 = M(f32, v8, 0x88) - (M(f32, v8, 0x88) * (v1C / v18));
             }
-                func_0012A5B0(a0, (s32) ((((double) atan2f(v10 - M(f32, a0, 0x80), v14 - M(f32, a0, 0x88))) * 65536.0) / 6.283184), (((f32) M(s32, a0, 0x15c)) * 9.6f) * (((*((s32 *) (*((s32 *) btlActingUnitPtr)))) == 12) ? (M(f32, a0, 0x24c)) : (0.01f)), 1);
+                BtlUnitMoveDir(a0, (s32) ((((double) atan2f(v10 - M(f32, a0, 0x80), v14 - M(f32, a0, 0x88))) * 65536.0) / 6.283184), (((f32) M(s32, a0, 0x15c)) * 9.6f) * (((*((s32 *) (*((s32 *) btlActingUnitPtr)))) == 12) ? (M(f32, a0, 0x24c)) : (0.01f)), 1);
                 if (njSqrt(((v10 - M(f32, a0, 0x80)) * (v10 - M(f32, a0, 0x80))) + ((v14 - M(f32, a0, 0x88)) * (v14 - M(f32, a0, 0x88)))) <= 5e+01f) {
                 M(s32, a0, 0x54)++;
             }
             case 2:
-                if ((__builtin_fabsf((f32) func_0010C460(a0, 32, 0x100)) < 4096.0f) && (M(s32, a0, 0x54) == 2)) {
+                if ((__builtin_fabsf((f32) BtlUnitTurnToTargetAt(a0, 32, 0x100)) < 4096.0f) && (M(s32, a0, 0x54) == 2)) {
                 M(s32, a0, 0x54)++;
             }
                 M(s32, a0, 0x6c)--;
                 if (M(s32, a0, 0x6c) <= 0) {
-                func_0012E220(a0, ((f32) ((struct {
+                FxFailLabelShow(a0, ((f32) ((struct {
                     u8 pad[0x104];
                     struct {
                         s16 a;
                         u8 p[58];
                     } e[1];
                 } *) v4)->e[M(s32, a0, 0x74)].a) * 0.0001f);
-                func_01873B58(a0);
+                BtlMod187MoveRelease(a0);
             }
                 break;
             case 3:
@@ -91,10 +91,10 @@ void func_018725F8(s32 a0) {
                 M(s32, a0, 0x34) = 0;
                 M(s32, a0, 0x54)++;
             case 4:
-                func_0010C460(a0, 32, 0x100);
+                BtlUnitTurnToTargetAt(a0, 32, 0x100);
                 if (KeyListFind(a0, 1, 0)) {
-                if (func_0010C748(a0)) {
-                    func_0011CE28(a0, v8, (s32) ((((double) atan2f(M(f32, a0, 0x80) - M(f32, v8, 0x80), M(f32, a0, 0x88) - M(f32, v8, 0x88))) * 65536.0) / 6.283184));
+                if (BtlUnitAttackReaches(a0)) {
+                    BtlHitResolve(a0, v8, (s32) ((((double) atan2f(M(f32, a0, 0x80) - M(f32, v8, 0x80), M(f32, a0, 0x88) - M(f32, v8, 0x88))) * 65536.0) / 6.283184));
                 }
                 M(s32, a0, 0x60) = M(s32, a0, 0x60) & 0xfffffffe;
                 M(s32, a0, 0x50)++;
@@ -115,7 +115,7 @@ void func_018725F8(s32 a0) {
         case 1:
             if ((!M(s32, a0, 0x54)) || (M(f32, a0, 0x38) == M(f32, a0, 0x40))) {
             M(Block12, a0, 140) = M(Block12, a0, 128);
-            func_01873B58(a0);
+            BtlMod187MoveRelease(a0);
         }
             break;
     }

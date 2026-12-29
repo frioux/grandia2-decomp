@@ -5,7 +5,7 @@ extern void scePrintf(char *);
 extern char D_003FC5F8[];
 extern s32 D_002E8470;
 extern s32 njVertexBuffer;
-extern s32 D_002E6C10;
+extern s32 njVertexBufferSize;
 
 void njGetTranslation(void) {
     scePrintf(D_003FC5E0);
@@ -21,5 +21,5 @@ void func_002594B0(s32 value) {
 
 void njInit3D(s32 arg0, s32 arg1) {
     njVertexBuffer = arg0;
-    D_002E6C10 = arg1;
+    njVertexBufferSize = arg1;
 }

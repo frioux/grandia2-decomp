@@ -42,11 +42,11 @@ extern Move *gPartyMoves;
 
 #define SLOT(type, address) ((type)*(s32 *)(address))
 
-extern s32 func_0015B810(Actor *, s32);
-extern s32 func_00159610(Actor *, s32, s32);
-extern void func_0011A2C8(Actor *, s32);
+extern s32 AiSelectSpell(Actor *, s32);
+extern s32 AiPickTarget(Actor *, s32, s32);
+extern void BtlUnitSetState(Actor *, s32);
 
-s32 func_0015BD90(Actor *actor, s32 category) {
+s32 AiTryOffenseSpell(Actor *actor, s32 category) {
     s32 ids[8];
     f32 best = 1.0f;
     s32 move = 0;
@@ -96,7 +96,7 @@ s32 func_0015BD90(Actor *actor, s32 category) {
             break;
         }
         for (; i >= 0; i--) {
-            s32 ok = func_0015B810(actor, ids[i]);
+            s32 ok = AiSelectSpell(actor, ids[i]);
             f32 score = ok + SLOT(s32 (*)(void), 0x101970)() * 0.000030517578f * 0.5f;
 
             if (best <= score) {
@@ -109,11 +109,11 @@ s32 func_0015BD90(Actor *actor, s32 category) {
             actor->level = level;
             actor->move = move;
             if (gPartyMoves[move].usable == 5) {
-                actor->target = func_00159610(actor, 0, 7);
+                actor->target = AiPickTarget(actor, 0, 7);
             } else {
-                actor->target = func_00159610(actor, 0, 4);
+                actor->target = AiPickTarget(actor, 0, 4);
             }
-            func_0011A2C8(actor, 0xA0);
+            BtlUnitSetState(actor, 0xA0);
             return 1;
         }
     }

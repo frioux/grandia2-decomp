@@ -6,7 +6,7 @@ typedef struct {
     void *order;
 } List0010AF88;
 
-void func_0010AF88(List0010AF88 *list) {
+void BtlSortListFree(List0010AF88 *list) {
     memFree(list->items);
     memFree(list->order);
     NO_TAIL_CALL();

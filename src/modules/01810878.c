@@ -3,8 +3,8 @@
 
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
-extern u8 D_00108130[];
-extern u8 D_0010820C[];
+extern u8 UtilWorldToScreenSlot[];
+extern u8 BtlDrawSprite2DAspectSlot[];
 extern u8 btlFrameCountPtr[];
 extern u8 btlCameraShotPtr[];
 extern u8 D_018147C0[];
@@ -38,7 +38,7 @@ void func_01810878(s32 a0, s32 a1) {
     s32 vA8;
     s32 vAC;
     f32 vB0[4];
-    func_0010AFD0(((u8 *)v10), 34);
+    BtlKeyListAlloc12(((u8 *)v10), 34);
     if (*(s32 *)a0 == 1) {
         vC = 0;
         while (vC < 17) {
@@ -189,10 +189,10 @@ void func_01810878(s32 a0, s32 a1) {
     v60[3] = 1.0f;
     v70 = 1.0f;
     M(f32, a0, 0xc) = (M(f32, a0, 0xc) + ((M(f32, a1, 0x2c) - 5e+01f) / 6.0f));
-    (*(s32 (**)(s32, s32, s32))D_00108130)(0, (a0 + 8), ((u8 *)v60));
+    (*(s32 (**)(s32, s32, s32))UtilWorldToScreenSlot)(0, (a0 + 8), ((u8 *)v60));
     M(f32, a0, 0xc) = (M(f32, a0, 0xc) - ((M(f32, a1, 0x2c) - 5e+01f) / 6.0f));
     *(s32 *)&v60[2] = 0;
-    (*(s32 (**)(s32, s32, f32, s32))D_0010820C)(((u8 *)v60), 1, -3.2f, 50);
+    (*(s32 (**)(s32, s32, f32, s32))BtlDrawSprite2DAspectSlot)(((u8 *)v60), 1, -3.2f, 50);
     v80[0] = v80[1] = v80[2] = v80[3] = 1.0f;
     njSetConstantMaterial(((u8 *)v80));
     njColorBlendingMode(0, 8);
@@ -221,5 +221,5 @@ void func_01810878(s32 a0, s32 a1) {
         vB0[0] = vB0[1] = vB0[2] = vB0[3] = 1.0f;
         njSetConstantMaterial(((u8 *)vB0));
     }
-    func_0010B058(((u8 *)v10));
+    BtlKeyListFree12(((u8 *)v10));
 }

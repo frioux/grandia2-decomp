@@ -1,7 +1,11 @@
-/* score 2445: register allocation of the clamps and the packet addresses. */
+/* score 1895: the order of the stores and the frame, which has two more saved registers. */
 #include "common.h"
 
-extern u64 thPacketBuffer[];
+typedef union {
+    u64 d;
+    u32 w[2];
+} Dword;
+extern Dword thPacketBuffer[];
 extern u16 D_0084598C;
 extern u16 D_0084598E;
 extern u16 D_00845990;
@@ -9,26 +13,39 @@ extern u16 D_00845992;
 extern void vifDirectSend();
 
 void thSetScissor(u16 x0, u16 x1, u16 y0, u16 y1) {
+    Dword *packet = thPacketBuffer;
+    Dword *rect = packet + 2;
     s32 top = y0 - 0x10;
     s32 bottom = y1 - 0x10;
-    s16 *packet = thPacketBuffer;
-    u32 *rect = (u32 *) (packet + 2);
-    u32 left;
-    u32 right;
-    top = (top < 0) ? (0) : (top);
-    top = (top < 0x1C0) ? (top) : (0x1BF);
-    bottom = (bottom < 0) ? (0) : (bottom);
-    left = (x0 < 0x280) ? (x0) : (0x27F);
-    right = (x1 < 0x280) ? (x1) : (0x27F);
-    bottom = (bottom < 0x1C0) ? (bottom) : (0x1BF);
-    packet[0] = 0x1000000000008001;
-    rect[1] = top | (bottom << 16);
+    u32 left = x0;
+    u32 right = x1;
+
+    if (top < 0) {
+        top = 0;
+    }
+    if (left >= 0x280) {
+        left = 0x27F;
+    }
+    if (bottom < 0) {
+        bottom = 0;
+    }
+    if (top >= 0x1C0) {
+        top = 0x1BF;
+    }
+    if (bottom >= 0x1C0) {
+        bottom = 0x1BF;
+    }
+    if (right >= 0x280) {
+        right = 0x27F;
+    }
+    packet[0].d = 0x1000000000008001;
+    packet[1].d = 0xE;
+    rect->w[0] = left | (right << 16);
+    rect->w[1] = top | (bottom << 16);
+    rect[1].d = 0x40;
+    D_0084598C = x0;
+    D_00845990 = x1;
     D_0084598E = y0;
     D_00845992 = y1;
-    D_0084598C = x0;
-    packet[1] = 0xE;
-    D_00845990 = x1;
-    rect[0] = left | (right << 16);
-    packet[3] = 0x40;
-    vifDirectSend(packet, 2, bottom);
+    vifDirectSend(packet, 2);
 }

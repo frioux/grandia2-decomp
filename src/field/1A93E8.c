@@ -1,24 +1,19 @@
 #include "common.h"
+#include "field_card.h"
 
-typedef struct {
-    s32 kind;
-    u8 pad4[0x38];
-} Record;
-
-extern Record *D_0023A390;
-extern s32 D_0024683C;
 
 void SaveRowTextDraw(s32 id, s32 slot);
 
+/* draws the six rows of the save list that are on screen */
 void MenuCardRowsDraw(void) {
-    Record *record;
+    CardEntry *entry;
     s32 slot;
     s32 i;
 
-    record = D_0023A390;
-    record += D_0024683C;
-    for (i = D_0024683C, slot = 0; i < D_0024683C + 6; i++, record++, slot++) {
-        switch (record->kind) {
+    entry = gMenuSaveList;
+    entry += gMenuCardTopRow;
+    for (i = gMenuCardTopRow, slot = 0; i < gMenuCardTopRow + CARD_PAGE_ROWS; i++, entry++, slot++) {
+        switch ((s32)entry->state) {
         case 0:
             SaveRowTextDraw(i, slot);
             break;

@@ -5,14 +5,14 @@ typedef struct {
     u8 pad4[0xC];
 } Unk16D828;
 
-extern f32 D_0016D7F8[];
+extern f32 btlUnitDustDistance[];
 extern Unk16D828 D_0016D828[];
-extern s32 D_00165CB8[];
+extern s32 btlUnitTurnRate[];
 
 void func_00128FB0(void) {
     s32 i;
 
-    f32 *p = D_0016D7F8;
+    f32 *p = btlUnitDustDistance;
 
     for (i = 0; i < 12; i++) {
         *p++ = 66.6f;
@@ -21,6 +21,6 @@ void func_00128FB0(void) {
         D_0016D828[i].unk0 = 0;
     }
     for (i = 0; i < 12; i++) {
-        D_00165CB8[i] = 0x80;
+        btlUnitTurnRate[i] = 0x80;
     }
 }

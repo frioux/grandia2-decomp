@@ -1,20 +1,20 @@
 #include "common.h"
 
 extern void FieldHeapFree();
-extern s32 D_00239500;
-extern s32 D_00239508;
-extern s32 D_00247278;
-extern u32 D_00247270;
-extern u32 D_00247274;
+extern s32 gFieldTenantKeptFile;
+extern s32 gFieldObjKeptFile;
+extern s32 gFieldArenaBase;
+extern u32 gFieldArenaEnd;
+extern u32 gFieldArenaTop;
 extern void FieldErrorSet(void);
 
 void FieldArenaReset(void) {
-    D_00247274 = D_00247278;
-    if (D_00239508 != 0) {
-        FieldHeapFree(D_00239508);
+    gFieldArenaTop = gFieldArenaBase;
+    if (gFieldObjKeptFile != 0) {
+        FieldHeapFree(gFieldObjKeptFile);
     }
-    if (D_00239500 != 0) {
-        FieldHeapFree(D_00239500);
+    if (gFieldTenantKeptFile != 0) {
+        FieldHeapFree(gFieldTenantKeptFile);
     }
 }
 
@@ -22,16 +22,16 @@ static inline u32 Align32(u32 x) {
     return (x & 0x1F) ? (x & ~0x1F) + 0x20 : x;
 }
 
-/* The field's arena: D_00247274 is its top, D_00247270 its end. Returns a
+/* The field's arena: gFieldArenaTop is its top, gFieldArenaEnd its end. Returns a
  * 32-byte aligned block, or 0 when it is full. */
 u32 FieldArenaAlloc(u32 size) {
-    u32 block = Align32(D_00247274);
-    u32 next = Align32(D_00247274 + size);
+    u32 block = Align32(gFieldArenaTop);
+    u32 next = Align32(gFieldArenaTop + size);
 
-    if (next >= D_00247270) {
+    if (next >= gFieldArenaEnd) {
         FieldErrorSet();
         return 0;
     }
-    D_00247274 = next;
+    gFieldArenaTop = next;
     return block;
 }

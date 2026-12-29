@@ -3,7 +3,7 @@
 
 extern s32 gDebugMode;
 extern s32 gDebugTopCursor;
-extern char D_0023BE60[]; /* the cursor mark */
+extern char gDebugCursorMark[]; /* the cursor mark */
 extern s32 gDebugMenu1Cursor;
 extern s32 gDebugMenu2Cursor;
 
@@ -13,11 +13,11 @@ s32 DebugGetMode(void) {
 
 /* the top menu: the debug sub menus and tools */
 s32 DebugTopMenu(void) {
-    if (gFieldPad->held & 0x200) {
-        if (gFieldPad->pressed & 0x10) {
+    if (gFieldPad->held & PAD_Y) {
+        if (gFieldPad->pressed & PAD_UP) {
             gDebugTopCursor -= 1;
         }
-        if (gFieldPad->pressed & 0x20) {
+        if (gFieldPad->pressed & PAD_DOWN) {
             gDebugTopCursor += 1;
         }
         if (gDebugTopCursor >= 7) {
@@ -27,7 +27,7 @@ s32 DebugTopMenu(void) {
             gDebugTopCursor = 6;
         }
     }
-    njPrintC((gDebugTopCursor + 4) | 0x20000, D_0023BE60);
+    njPrintC((gDebugTopCursor + 4) | 0x20000, gDebugCursorMark);
     njPrintC(0x20002, STR_0023BE68);
     njPrintC(0x30004, STR_0023BE78);
     njPrintC(0x30005, STR_0023BE88);
@@ -41,11 +41,11 @@ s32 DebugTopMenu(void) {
 
 /* "DEBUG SUB MENU 1": camera, light, performance, program call, map jump, ... */
 s32 DebugMenu1(void) {
-    if (gFieldPad->held & 0x200) {
-        if (gFieldPad->pressed & 0x10) {
+    if (gFieldPad->held & PAD_Y) {
+        if (gFieldPad->pressed & PAD_UP) {
             gDebugMenu1Cursor -= 1;
         }
-        if (gFieldPad->pressed & 0x20) {
+        if (gFieldPad->pressed & PAD_DOWN) {
             gDebugMenu1Cursor += 1;
         }
         if (gDebugMenu1Cursor >= 16) {
@@ -55,7 +55,7 @@ s32 DebugMenu1(void) {
             gDebugMenu1Cursor = 15;
         }
     }
-    njPrintC((gDebugMenu1Cursor + 4) | 0x20000, D_0023BE60);
+    njPrintC((gDebugMenu1Cursor + 4) | 0x20000, gDebugCursorMark);
     njPrintC(0x20002, STR_0023BEE0);
     njPrintC(0x30004, STR_0023BEF8);
     njPrintC(0x30005, STR_0023BF00);
@@ -78,11 +78,11 @@ s32 DebugMenu1(void) {
 
 /* "DEBUG SUB MENU 2": sound, memory, display mode, file mode, ... */
 s32 DebugMenu2(void) {
-    if (gFieldPad->held & 0x200) {
-        if (gFieldPad->pressed & 0x10) {
+    if (gFieldPad->held & PAD_Y) {
+        if (gFieldPad->pressed & PAD_UP) {
             gDebugMenu2Cursor -= 1;
         }
-        if (gFieldPad->pressed & 0x20) {
+        if (gFieldPad->pressed & PAD_DOWN) {
             gDebugMenu2Cursor += 1;
         }
         if (gDebugMenu2Cursor >= 18) {
@@ -92,7 +92,7 @@ s32 DebugMenu2(void) {
             gDebugMenu2Cursor = 17;
         }
     }
-    njPrintC((gDebugMenu2Cursor + 4) | 0x20000, D_0023BE60);
+    njPrintC((gDebugMenu2Cursor + 4) | 0x20000, gDebugCursorMark);
     njPrintC(0x20002, STR_0023BFA0);
     njPrintC(0x30004, STR_0023BFB8);
     njPrintC(0x30005, STR_0023BFC0);

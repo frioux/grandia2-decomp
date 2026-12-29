@@ -67,15 +67,15 @@ typedef struct {
     f32 f[8];
 } Frame00134C80;
 
-extern Panel00134C80 D_16F670[];
+extern Panel00134C80 btlIpPanels[];
 extern Unit00134C80 D_00161B18_[] asm("btlUnits");
 extern Shared00134C80 D_16F940;
 extern s32 btlFrameCount;
-extern u8 D_00161AC0;
-extern void *D_00161AD0;
-extern void *D_00161AD4;
+extern u8 btlFxTexList;
+extern void *btlMenuTexList;
+extern void *btlMenuTextures;
 extern s32 D_00164F70;
-extern s32 D_001656DC;
+extern s32 btlRageDisabled;
 extern Frame00134C80 D_00168090;
 extern Frame00134C80 D_001680F0;
 extern Frame00134C80 D_00168110[];
@@ -83,7 +83,7 @@ extern Frame00134C80 D_0016A618[];
 extern u8 D_0016A2D8;
 extern u32 UtilHsvToRgb(s32, f32, f32);
 extern void func_0010BD78(s32, s32, f32 *, void *, f32);
-extern void func_00118B08(Style00134C80 *, Frame00134C80 *, f32, f32, f32);
+extern void BtlSpriteDraw(Style00134C80 *, Frame00134C80 *, f32, f32, f32);
 extern void func_00135F80(Vertex00134C80 *, Panel00134C80 *, f32, f32);
 
 #define SetTexture  (*(void (**)(void *))njSetTextureSlot)
@@ -109,9 +109,9 @@ void IpGaugeDraw(void) {
     s32 j_b;
 
     njQuadTextureStart(1);
-    for (panel = D_16F670, unit = D_00161B18_, i = 0; i < 4; i++, panel++, unit++) {
+    for (panel = btlIpPanels, unit = D_00161B18_, i = 0; i < 4; i++, panel++, unit++) {
         if (unit->state >= 2 && panel->state >= 0x10 && panel->value == 1) {
-            SetTexture(&D_00161AC0);
+            SetTexture(&btlFxTexList);
             if (unit->hp >= unit->hp_max) {
                 if (!(btlFrameCount & 4)) {
                     njSetQuadTexture(4, 0xFF80FFB0);
@@ -184,7 +184,7 @@ void IpGaugeDraw(void) {
             quad.x0 = panel->x + panel->jitter_x + 52.0f;
             DrawQuad(&quad, 0.390625f);
 
-            SetTexture(D_00161AD0);
+            SetTexture(btlMenuTexList);
             njSetQuadTexture(i + 4, 0xFFFFFFFF);
             quad.u0 = quad.v0 = 0.0625f;
             quad.u1 = quad.v1 = 0.93359375f;
@@ -193,48 +193,48 @@ void IpGaugeDraw(void) {
             quad.y0 = panel->y + panel->jitter_y + 4.0f - 4.0f;
             quad.y1 = quad.y0 + 48.0f + 8.0f;
             DrawQuad(&quad, 0.3875969f);
-            SetTexture(D_00161AD4);
+            SetTexture(btlMenuTextures);
             style.scaleX = style.scaleY = 1.0f;
             style.angle = 0;
             style.flags = 0;
             if ((D_00164F70 & 0x1F000000) == 0x10000000 && unit->mark != 0) {
                 njSetQuadTexture(2, 0xFFFFFFFF);
                 style.scaleX = style.scaleY = 0.5f;
-                func_00118B08(&style, &D_0016A618[unit->mark], panel->x + panel->jitter_x + 80.0f,
+                BtlSpriteDraw(&style, &D_0016A618[unit->mark], panel->x + panel->jitter_x + 80.0f,
                               panel->y + panel->jitter_y + 52.0f, 0.3875969f);
                 style.scaleX = style.scaleY = 1.0f;
             }
             njSetQuadTexture(3, 0xFFFFFFFF);
-            func_00118B08(&style, &D_00168090, panel->x + panel->jitter_x + 56.0f,
+            BtlSpriteDraw(&style, &D_00168090, panel->x + panel->jitter_x + 56.0f,
                           panel->y + panel->jitter_y + 8.0f, 0.3968254f);
             for (j_b = 0; j_b < 8; j_b++) {
                 if (panel->icons[j_b].state != 0) {
                     style.scaleX = style.scaleY = panel->icons[j_b].scale;
                     njSetQuadTexture(1, ((u32) (panel->icons[j_b].level * 4278190080.0f) & 0xFF000000) | 0xFFFFFF);
-                    func_00118B08(&style, &D_00168110[j_b],
+                    BtlSpriteDraw(&style, &D_00168110[j_b],
                                   panel->x + panel->jitter_x + 12.0f + panel->icons[j_b].value,
                                   panel->y + panel->jitter_y + 72.0f - (panel->icons[j_b].scale - 1.0f) * 8.0f,
                                   -1.0f / ((f32) j_b * 0.02f + -2.52f));
                 }
             }
             style.scaleX = style.scaleY = 1.0f;
-            SetTexture(&D_00161AC0);
+            SetTexture(&btlFxTexList);
             njSetQuadTexture(4, 0xFFFFFFFF);
-            func_00118B08(&style, &D_001680F0, panel->x + panel->jitter_x + 52.0f,
+            BtlSpriteDraw(&style, &D_001680F0, panel->x + panel->jitter_x + 52.0f,
                           panel->y + panel->jitter_y + 27.5f, 0.393700778f);
-            func_00118B08(&style, &D_001680F0, panel->x + panel->jitter_x + 52.0f,
+            BtlSpriteDraw(&style, &D_001680F0, panel->x + panel->jitter_x + 52.0f,
                           panel->y + panel->jitter_y + 39.5f, 0.393700778f);
-            func_00118B08(&style, &D_001680F0, panel->x + panel->jitter_x + 52.0f,
+            BtlSpriteDraw(&style, &D_001680F0, panel->x + panel->jitter_x + 52.0f,
                           panel->y + panel->jitter_y + 51.5f, 0.393700778f);
         }
     }
     njQuadTextureEnd();
-    if (D_001656DC != 0) {
+    if (btlRageDisabled != 0) {
         return;
     }
     njColorBlendingMode(0, 8);
     njColorBlendingMode(1, 0xA);
-    for (i = 0, panel = D_16F670, unit = D_00161B18_; i < 4; i++, panel++, unit++) {
+    for (i = 0, panel = btlIpPanels, unit = D_00161B18_; i < 4; i++, panel++, unit++) {
         if (unit->state >= 2 && panel->state >= 0x10 && unit->models->id == 3) {
             v[0].z = v[3].z = v[2].z = v[1].z = 0.3846154f;
             switch (D_16F940.state) {

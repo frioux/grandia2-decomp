@@ -11,18 +11,18 @@ typedef struct {
     u16 time;
 } MsgCursor;
 
-extern MsgCursor D_00236DB0;
+extern MsgCursor gMsgArrow;
 
-void MsgSetColor(s8 value) {
-    gMsgTextColor = value;
+void MsgSetColor(s8 color) {
+    gMsgTextColor = color;
 }
 
 void MsgCursorSet(u8 kind, u16 x, u16 y) {
-    D_00236DB0.kind = kind;
-    D_00236DB0.x = x;
-    D_00236DB0.y = y;
-    D_00236DB0.frame = 0;
-    D_00236DB0.time = 0;
+    gMsgArrow.kind = kind;
+    gMsgArrow.x = x;
+    gMsgArrow.y = y;
+    gMsgArrow.frame = 0;
+    gMsgArrow.time = 0;
 }
 
 #define NAME_SIZE 0x12
@@ -36,8 +36,8 @@ typedef struct {
     u8 b[3];
 } ChoiceTail;
 
-extern Item *mapModelTable;
-extern ChoiceTail D_0023FCE0;
+extern Item *gItemTable;
+extern ChoiceTail gMsgBuiltTail;
 extern u8 *gMsgBuiltBuffer; /* buffer for messages built in memory */
 extern u16 gMsgAutoCloseTimer; /* frames until the message closes itself */
 extern FieldPad *gFieldPad;
@@ -49,7 +49,8 @@ void MsgBufferAlloc(void);
 void MsgTextClear(s32 arg);
 void TextMeasure(u8 *text, u32 *width, s32 length);
 
-/* Builds and runs a choice of up to three items. */
+/* Builds and runs a choice of up to three items: each name quoted, without its
+ * leading spaces, and the whole box as wide as the widest line. */
 void MsgItemChoice(s16 item0, s16 item1, s16 item2) {
     s32 length[3];
     s32 count[3];
@@ -60,7 +61,7 @@ void MsgItemChoice(s16 item0, s16 item1, s16 item2) {
     u16 head = 0x8017;
     u16 next = 0x17;
     u8 box = 2;
-    ChoiceTail tail = D_0023FCE0;
+    ChoiceTail tail = gMsgBuiltTail;
     char label[11] = STR_0023FCE8;
     u16 size;
     s32 i;
@@ -88,12 +89,12 @@ void MsgItemChoice(s16 item0, s16 item1, s16 item2) {
     for (i = 0; i < 3; i++) {
         if (items[i] != 0) {
             j = 0;
-            if (mapModelTable[items[i]].name[0] == 0x20) {
-                while (((++j) < 0x12) && (mapModelTable[items[i]].name[j] == 0x20)) {
+            if (gItemTable[items[i]].name[0] == 0x20) {
+                while (((++j) < 0x12) && (gItemTable[items[i]].name[j] == 0x20)) {
                 }
             }
             for (; j < 0x12; j++) {
-                text[i][length[i]++] = mapModelTable[items[i]].name[j];
+                text[i][length[i]++] = gItemTable[items[i]].name[j];
                 count[i]++;
             }
         }
@@ -121,43 +122,43 @@ void MsgItemChoice(s16 item0, s16 item1, s16 item2) {
     if (width[3] < width[2]) {
         width[3] = width[2];
     }
-    TextMeasure((u8 *) label, &width[3], 11);
+    TextMeasure(label, &width[3], 11);
     offset = 5;
     size |= width[3];
     MsgBufferAlloc();
-    ((void *(*)(void *, s32, s32)) (*((s32 *) 0x10199C)))(gMsgBuiltBuffer, 0, 0x400);
-    ((void *(*)(void *, void *, s32)) (*((s32 *) 0x1019A0)))(gMsgBuiltBuffer, &head, 2);
-    ((void *(*)(void *, void *, s32)) (*((s32 *) 0x1019A0)))(gMsgBuiltBuffer + 2, &size, 2);
-    ((void *(*)(void *, void *, s32)) (*((s32 *) 0x1019A0)))(gMsgBuiltBuffer + 4, text[0], length[0]);
-    ((void *(*)(void *, void *, s32)) (*((s32 *) 0x1019A0)))(gMsgBuiltBuffer + (length[0] + 4), (u8 *) label, 11);
+    sysMemset(gMsgBuiltBuffer, 0, 0x400);
+    sysMemcpy(gMsgBuiltBuffer, &head, 2);
+    sysMemcpy(gMsgBuiltBuffer + 2, &size, 2);
+    sysMemcpy(gMsgBuiltBuffer + 4, text[0], length[0]);
+    sysMemcpy(gMsgBuiltBuffer + (length[0] + 4), label, 11);
     {
         u8 *end = gMsgBuiltBuffer + (length[0] + 15);
         length[0] += 11;
-        ((void *(*)(void *, void *, s32)) (*((s32 *) 0x1019A0)))(end, &newline, 1);
+        sysMemcpy(end, &newline, 1);
     }
     if (items[1] != 0) {
         u8 *line = gMsgBuiltBuffer + 5;
 
         offset = 6;
-        ((void *(*)(void *, void *, s32)) (*((s32 *) 0x1019A0)))(line + length[0], text[1], length[1]);
-        ((void *(*)(void *, void *, s32)) (*((s32 *) 0x1019A0)))((gMsgBuiltBuffer + length[1]) + (length[0] + 5), (u8 *) label, 11);
+        sysMemcpy(line + length[0], text[1], length[1]);
+        sysMemcpy((gMsgBuiltBuffer + length[1]) + (length[0] + 5), label, 11);
         length[1] += 11;
-        ((void *(*)(void *, void *, s32)) (*((s32 *) 0x1019A0)))((gMsgBuiltBuffer + length[1]) + (length[0] + 5), &newline, 1);
+        sysMemcpy((gMsgBuiltBuffer + length[1]) + (length[0] + 5), &newline, 1);
     }
     if (items[2] != 0) {
-        ((void *(*)(void *, void *, s32)) (*((s32 *) 0x1019A0)))((gMsgBuiltBuffer + length[1]) + (length[0] + offset), text[2], length[2]);
-        ((void *(*)(void *, void *, s32)) (*((s32 *) 0x1019A0)))((((gMsgBuiltBuffer + offset) + length[0]) + length[1]) + length[2], (u8 *) label, 11);
+        sysMemcpy((gMsgBuiltBuffer + length[1]) + (length[0] + offset), text[2], length[2]);
+        sysMemcpy((((gMsgBuiltBuffer + offset) + length[0]) + length[1]) + length[2], label, 11);
         length[2] += 11;
     }
-    ((void *(*)(void *, void *, s32)) (*((s32 *) 0x1019A0)))((((gMsgBuiltBuffer + offset) + length[0]) + length[1]) + length[2], tail.b, 3);
+    sysMemcpy((((gMsgBuiltBuffer + offset) + length[0]) + length[1]) + length[2], tail.b, 3);
     offset += 3;
-    ((void *(*)(void *, void *, s32)) (*((s32 *) 0x1019A0)))((((gMsgBuiltBuffer + offset) + length[0]) + length[1]) + length[2], &next, 2);
+    sysMemcpy((((gMsgBuiltBuffer + offset) + length[0]) + length[1]) + length[2], &next, 2);
     offset += 2;
-    ((void *(*)(void *, void *, s32)) (*((s32 *) 0x1019A0)))((((gMsgBuiltBuffer + offset) + length[0]) + length[1]) + length[2], &box, 1);
+    sysMemcpy((((gMsgBuiltBuffer + offset) + length[0]) + length[1]) + length[2], &box, 1);
     MsgReset();
     gMsgState.id = 0xC000;
     gMsgState.script = gMsgBuiltBuffer;
-    gSaveData[0x22] |= 0x80;
-    gFieldPad->pressed &= 0xFFFFFFF9;
+    gSaveData[0x22] |= 0x80; /* bit 7 of the page flags */
+    gFieldPad->pressed &= ~(PAD_A | PAD_B);
     MsgPlaySound(9);
 }

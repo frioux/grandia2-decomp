@@ -1,5 +1,6 @@
+/* score 20. The tag is read from the chunk at each test (no variable). Open: the
+ * index byte is in a1 on the disc, a0 here. */
 #pragma nosched
-/* score 380. The entry is filled in another order. */
 #include "common.h"
 
 #define TAG(a, b, c, d) ((a) | (b) << 8 | (c) << 16 | (d) << 24)
@@ -36,7 +37,7 @@ Table *MdlPoolGetModel(s32);
 #define NEXT(c) ((Chunk *)((u8 *)(c) + (c)->size + 8))
 
 /* Takes the models of one map's chunk into the tables they belong to. */
-void func_00200348(s32 id, u8 *data, s32 size, s32 shared) {
+void MdlFileLoadTables(s32 id, u8 *data, s32 size, s32 shared) {
     Chunk *c = (Chunk *)data;
     u8 *end = (u8 *)c + size;
     Table *table;
@@ -55,9 +56,8 @@ void func_00200348(s32 id, u8 *data, s32 size, s32 shared) {
         return;
     }
     while (c->tag != TAG('G', 'P', 'H', 'D')) {
-        s32 tag = c->tag;
 
-        if (tag == TAG('M', 'I', 'X', 'L')) {
+        if (c->tag == TAG('M', 'I', 'X', 'L')) {
             s32 which = *(u8 *)&c->id;
 
             index = (u8 *)c + 0xA;
@@ -73,23 +73,25 @@ void func_00200348(s32 id, u8 *data, s32 size, s32 shared) {
                 table = MdlPoolGetModel(which);
             }
         } else {
-            if (tag == TAG('N', 'M', 'D', 'M')) {
+            if (c->tag == TAG('N', 'M', 'D', 'M')) {
                 e = 0;
                 if (table != 0) {
-                    e = &table->entries[n];
-                    e->index = index[n];
-                    e->extra = 0;
-                    e->model = (u8 *)c + 8;
-                    n++;
+                    { Entry *es; s32 which2; u8 *m;
+                        e = table->entries;
+                        e += n;
+                        which2 = index[n];
+                        e->extra = 0;
+                        n++;
+                        e->index = which2;
+                        e->model = (u8 *)c + 8;
+                    }
                 }
                 c = NEXT(c);
-                tag = c->tag;
             }
-            if (tag == TAG('P', 'O', 'F', '0')) {
+            if (c->tag == TAG('P', 'O', 'F', '0')) {
                 c = NEXT(c);
-                tag = c->tag;
             }
-            if (tag == TAG('N', 'S', 'S', 'M')) {
+            if (c->tag == TAG('N', 'S', 'S', 'M')) {
                 if (e != 0) {
                     e->extra = (u8 *)c + 8;
                 }
@@ -100,13 +102,12 @@ void func_00200348(s32 id, u8 *data, s32 size, s32 shared) {
                 e[1].model = 0;
                 e[1].extra = 0;
             }
-            tag = c->tag;
-            if (tag != TAG('P', 'O', 'F', '0') && tag != TAG('G', 'A', 'M', 'T')) {
+            if (c->tag != TAG('P', 'O', 'F', '0') && c->tag != TAG('G', 'A', 'M', 'T')) {
                 goto next;
             }
         }
         c = NEXT(c);
-    next:
+        next:
         if (!((u8 *)c < end)) {
             break;
         }

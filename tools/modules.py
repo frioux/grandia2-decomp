@@ -39,6 +39,7 @@ OUT = ROOT / "build/modules"
 ROM = OUT / "modules.rom"
 INDEX = OUT / "index.json"
 SKEWS = OUT / "skew.txt"
+SYMBOLS = ROOT / "config/symbol_addrs.modules.txt"
 ASM = ROOT / "asm/modules"
 SRC = ROOT / "src/modules"
 BASE = BY_NAME["modules"].vram
@@ -293,13 +294,32 @@ def shape_of(image, at, size=None):
     return out
 
 
+@functools.lru_cache(maxsize=None)
+def names():
+    """{stem: name} of the module functions that have been given names."""
+    text = SYMBOLS.read_text() if SYMBOLS.exists() else ""
+    return {f"{int(a, 16):08X}": n for n, a in re.findall(r"^(\w+) = 0x([0-9A-Fa-f]+);", text, re.M)}
+
+
+def name_of(stem):
+    """What the function of src/modules/<stem>.c is called."""
+    return names().get(stem, f"func_{stem}")
+
+
+def stem_of(name):
+    """The stem of the file that defines `name`; None for no module function."""
+    if m := re.fullmatch(r"func_([0-9A-F]{8})", name):
+        return m[1]
+    return next((s for s, n in names().items() if n == name), None)
+
+
 def libgcc_names():
     """{function: {jal's operand: routine}} for the functions of the modules."""
     found = index()
     out = {}
     for name, group in found["functions"].items():
         table = found["libgcc"].get(str(group["module"]), {})
-        out[f"func_{name}"] = {f"func_{a:08X}": alias for alias, a in table.items()}
+        out[name_of(name)] = {name_of(f"{a:08X}"): alias for alias, a in table.items()}
     return out
 
 
@@ -329,7 +349,7 @@ def disassemble(m, groups, mine):
                 at += 4
             labels.update(entry)
             group.setdefault("entries", []).append(entry)
-        out.append(f"glabel func_{address:08X}")
+        out.append(f"glabel {name_of(f'{address:08X}')}")
         for k, word in enumerate(words):
             here = address + 4 * k
             if here in labels:
@@ -344,16 +364,16 @@ def disassemble(m, groups, mine):
                 kind, value = entry
                 value += m.base
                 symbol = f"jtbl_{value:08X}" if value in group["tables"] else \
-                    f"func_{value:08X}" if value - m.base < 4 * m.text else f"D_{value:08X}"
+                    name_of(f"{value:08X}") if value - m.base < 4 * m.text else f"D_{value:08X}"
                 if kind == R_26:
-                    immediate = f".L{value:08X}" if value in labels else f"func_{value:08X}"
+                    immediate = f".L{value:08X}" if value in labels else name_of(f"{value:08X}")
                 else:
                     immediate = f"%hi({symbol})" if kind == R_HI16 else f"%lo({symbol})"
             text = instruction.disassemble(immOverride=immediate) if immediate else instruction.disassemble()
             if text.startswith("cvt.w.s"):
                 text = "trunc.w.s" + text[7:]
             out.append(f"/* {4 * (offset // 4 + k):X} {here:08X} {word:08X} */  {text}")
-        out.append(f"endlabel func_{address:08X}\n")
+        out.append(f"endlabel {name_of(f'{address:08X}')}\n")
     return "\n".join(out) + "\n"
 
 
@@ -433,11 +453,12 @@ class Disc:
 
 def verify(disc, obj, name):
     """None if the object's function is the disc's in every copy, else why not."""
-    group = disc.index["functions"].get(name[5:])
+    stem = stem_of(name)
+    group = disc.index["functions"].get(stem)
     if group is None:
         return "not the name of a function of the modules"
     o = Object(obj)
-    address, size = int(name[5:], 16), group["size"]
+    address, size = int(stem, 16), group["size"]
     if o.own_data() or name not in o.functions:
         return "data of its own, or no such function"
     at, ours_size = o.functions[name]
@@ -517,7 +538,7 @@ def check():
     disc = Disc()
     with ThreadPoolExecutor(8) as pool:
         results = list(pool.map(
-            lambda s: (s, verify(disc, ROOT / f"build/src/modules/{s.stem}.o", f"func_{s.stem}")), sources))
+            lambda s: (s, verify(disc, ROOT / f"build/src/modules/{s.stem}.o", name_of(s.stem))), sources))
     failed = [(s, why) for s, why in results if why]
     for s, why in failed:
         print(f"FAILED   {s.relative_to(ROOT)}: {why}")

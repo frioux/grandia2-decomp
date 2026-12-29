@@ -6,7 +6,7 @@
 typedef struct { s32 w[3]; } Block12;
 
 
-void func_01A02710(s32 a0, s32 a1) {
+void BtlMod19FCameraShot13(s32 a0, s32 a1) {
     if (!(M(s32, a1, 0x8))) {
         M(f32, a0, 0x58) = 3.5e+02f;
         M(Block12, a0, 52) = *(Block12 *)(UnitPartPosition(*(s32 *)(M(s32, a1, 0xc)), 30));

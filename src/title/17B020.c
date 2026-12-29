@@ -4,7 +4,7 @@
 extern s32 gCardState;
 extern void CardFileName(u8, char *);
 extern void func_00204490(s32, char *);
-extern s32 D_00187B2C;
+extern s32 gCardSaveImage;
 extern s32 CardLoadFile(s32, char *, s32);
 
 s32 CardLoadSlot(s32 port, s32 file) {
@@ -17,7 +17,7 @@ s32 CardLoadSlot(s32 port, s32 file) {
     if (result <= 0) {
         return result;
     }
-    result = CardLoadFile(port, name, D_00187B2C);
+    result = CardLoadFile(port, name, gCardSaveImage);
     if (result != 0) {
         return result;
     }

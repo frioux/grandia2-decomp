@@ -2,7 +2,7 @@
 
 extern void MtxTransformInPlace(f32 *);
 
-s32 func_00214E88(f32 x, f32 y, f32 z, f32 base, f32 spreadX, f32 slopeX, f32 spreadY, f32 slopeY) {
+s32 ViewPointInFrustum(f32 x, f32 y, f32 z, f32 base, f32 spreadX, f32 slopeX, f32 spreadY, f32 slopeY) {
     f32 v[4];
     f32 side;
     f32 height;

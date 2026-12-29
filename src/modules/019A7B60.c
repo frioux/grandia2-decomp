@@ -5,9 +5,9 @@
 
 extern u8 btlUnitsPtr[];
 extern u8 gSpecialBattlePtr[];
-extern s32 func_019A3658(s32);
-extern s32 func_019A39E0(s32);
-extern s32 func_019A3AC0(s32);
+extern s32 BtlMod19AMovePay(s32);
+extern s32 BtlMod19AMoveRelease(s32);
+extern s32 BtlMod19AMoveFinish(s32);
 extern s32 func_019A7820(s32);
 extern s32 func_019A7AC0(s32);
 extern s32 func_019A8568();
@@ -15,7 +15,7 @@ extern s32 func_019A8988(s32);
 extern s32 func_019A8C90(s32);
 extern s32 func_019A92F0(s32);
 extern s32 func_019A9838(s32);
-extern s32 func_019A9960();
+extern s32 BtlMod19ACameraShot();
 
 void func_019A7B60(s32 a0) {
     s32 v4;
@@ -36,12 +36,12 @@ void func_019A7B60(s32 a0) {
             if (((M(s32, ((*(s32 *)btlUnitsPtr) + 0xba4), 0x48) < 64) || (M(s32, ((*(s32 *)btlUnitsPtr) + 0xdf8), 0x48) < 64))) {
                 M(s32, a0, 0xc0) = 1;
                 M(f32, a0, 0xc8) = (((f32)(((struct { u8 pad[0x104]; struct { s16 a; u8 p[58]; } e[1]; } *)v8)->e[M(s32, a0, 0x74)].a)) * 0.0001f);
-                func_019A39E0(a0);
+                BtlMod19AMoveRelease(a0);
                 return;
             }
-            if (!(func_019A3658(a0))) return;
-            CameraStart(0, 64, a0, func_019A9960);
-            M(s32, a0, 0x118) = func_0010F410(0x37bc);
+            if (!(BtlMod19AMovePay(a0))) return;
+            CameraStart(0, 64, a0, BtlMod19ACameraShot);
+            M(s32, a0, 0x118) = BattleAlloc(0x37bc);
             v4 = M(s32, a0, 0x118);
             v10 = 0;
             while (v10 < 128) {
@@ -66,7 +66,7 @@ void func_019A7B60(s32 a0) {
             M(s32, v4, 0x37b8) = 1;
             M(s32, a0, 0x54)++;
         case 1:
-            func_0010C460(a0, 32, 0x100);
+            BtlUnitTurnToTargetAt(a0, 32, 0x100);
             func_019A7820(a0);
             if (!(M(s32, v4, 0x37b8))) {
                 M(s32, a0, 0x50)++;
@@ -138,14 +138,14 @@ void func_019A7B60(s32 a0) {
     case 2:
         if (M(s32, a0, 0x4c) >= 4) {
             if (*(s32 *)(*(s32 *)gSpecialBattlePtr) < 101) {
-                func_0010C988(((u8 *)v20), 1);
+                BtlFindOpenSpots(((u8 *)v20), 1);
                 M(f32, a0, 0x8c) = v20[0];
                 M(f32, a0, 0x94) = v20[1];
             }
             M(s32, a0, 0xc0) = 1;
             M(f32, a0, 0xc8) = (((f32)(((struct { u8 pad[0x104]; struct { s16 a; u8 p[58]; } e[1]; } *)v8)->e[M(s32, a0, 0x74)].a)) * 0.0001f);
-            func_019A3AC0(a0);
-            func_019A39E0(a0);
+            BtlMod19AMoveFinish(a0);
+            BtlMod19AMoveRelease(a0);
             func_019A7AC0(a0);
         }
         return;

@@ -20,10 +20,10 @@ typedef struct {
     f32 unk30;
     f32 unk34;
 } Unk1C01D8;
-extern Unk1C01D8 D_00237938;
+extern Unk1C01D8 gMenuWheel;
 
 void MenuWheelClear(void) {
-    D_00237938.unk0 = 0;
+    gMenuWheel.unk0 = 0;
 }
 
 void MenuWheelInit(void) {
@@ -32,16 +32,16 @@ void MenuWheelInit(void) {
     unused.x = 0.0f;
     unused.y = 0.0f;
     unused.z = 0.0f;
-    D_00237938.unk0 = 0x10;
-    D_00237938.unk4 = 0;
-    D_00237938.unkC = 0;
-    D_00237938.unk8 = 0;
-    D_00237938.x = 320.0f;
-    D_00237938.y = -120.0f;
-    D_00237938.unk20 = 0;
-    D_00237938.unk24 = 0;
-    D_00237938.unk28 = 0;
-    D_00237938.unk2C = -0.025f;
-    D_00237938.unk30 = 320.0f;
-    D_00237938.unk34 = -120.0f;
+    gMenuWheel.unk0 = 0x10;
+    gMenuWheel.unk4 = 0;
+    gMenuWheel.unkC = 0;
+    gMenuWheel.unk8 = 0;
+    gMenuWheel.x = 320.0f;
+    gMenuWheel.y = -120.0f;
+    gMenuWheel.unk20 = 0;
+    gMenuWheel.unk24 = 0;
+    gMenuWheel.unk28 = 0;
+    gMenuWheel.unk2C = -0.025f;
+    gMenuWheel.unk30 = 320.0f;
+    gMenuWheel.unk34 = -120.0f;
 }

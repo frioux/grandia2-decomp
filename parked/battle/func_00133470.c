@@ -49,17 +49,17 @@ typedef struct {
 } Bar00133470;
 
 extern Unit00133470 D_00161B18_[] asm("btlUnits");
-extern Bar00133470 D_00165DD0;
+extern Bar00133470 btlIpGauge;
 extern s32 btlFrameCount;
-extern u8 D_00161AC0;
-extern u8 *D_00161AD4;
-extern f32 D_00164E98[];
+extern u8 btlFxTexList;
+extern u8 *btlMenuTextures;
+extern f32 btlUnitBlend[];
 extern Frame00133470 D_00167F30[];
 extern Frame00133470 D_00168070;
 extern Frame00133470 D_001695B8[];
 extern Frame00133470 D_001696B8[];
-extern void func_00118B08(Style00133470 *, Frame00133470 *, f32, f32, f32);
-extern void func_00118E78(Style00133470 *, Frame00133470 *, f32, f32, f32);
+extern void BtlSpriteDraw(Style00133470 *, Frame00133470 *, f32, f32, f32);
+extern void BtlSpriteDrawStrip(Style00133470 *, Frame00133470 *, f32, f32, f32);
 extern f32 fabsf(f32);
 
 #define SetTexture  (*(void (**)(void *))njSetTextureSlot)
@@ -94,16 +94,16 @@ void func_00133470(void) {
 
     njColorBlendingMode(0, 8);
     njColorBlendingMode(1, 0xA);
-    SetTexture(&D_00161AC0);
+    SetTexture(&btlFxTexList);
     njQuadTextureStart(1);
     njSetQuadTexture(6, 0xFFFFFFFF);
-    SetQuad(&quad, 312.0f, D_00165DD0.y + 408.0f - 14.0f, 612.0f, D_00165DD0.y + 408.0f - 14.0f + 7.0f, (f32) (-(btlFrameCount * 2) & 0xFF) * 0.00390625f, 0.75390625f, 4.0f, 0.9921875f);
+    SetQuad(&quad, 312.0f, btlIpGauge.y + 408.0f - 14.0f, 612.0f, btlIpGauge.y + 408.0f - 14.0f + 7.0f, (f32) (-(btlFrameCount * 2) & 0xFF) * 0.00390625f, 0.75390625f, 4.0f, 0.9921875f);
     DrawQuad(&quad, 0.3846154f);
-    y = D_00165DD0.y + 408.0f + 7.0f;
+    y = btlIpGauge.y + 408.0f + 7.0f;
     quad.y0 = y;
     quad.y1 = y + 7.0f;
     DrawQuad(&quad, 0.3846154f);
-    y = D_00165DD0.y + 408.0f - 6.0f;
+    y = btlIpGauge.y + 408.0f - 6.0f;
     quad.x0 = 512.0f;
     quad.x1 = 612.0f;
     quad.y0 = y;
@@ -122,29 +122,29 @@ void func_00133470(void) {
     style.angle = 0;
     style.flags = 0;
     style.colour = 0xFFFFFFFF;
-    func_00118B08(&style, &D_00167F30[3], 312.0f, D_00165DD0.y + 408.0f, 0.3861004f);
-    func_00118B08(&style, &D_00167F30[4], 312.0f, D_00165DD0.y + 408.0f, 0.3861004f);
-    func_00118B08(&style, &D_00167F30[5], 312.0f, D_00165DD0.y + 408.0f, 0.3861004f);
-    func_00118B08(&style, &D_00167F30[6], 312.0f, D_00165DD0.y + 408.0f, 0.3861004f);
-    func_00118B08(&style, &D_00167F30[7], 312.0f, D_00165DD0.y + 408.0f, 0.3861004f);
-    func_00118B08(&style, &D_00167F30[8], 312.0f, D_00165DD0.y + 408.0f, 0.3861004f);
-    func_00118B08(&style, &D_00167F30[9], 312.0f, D_00165DD0.y + 408.0f, 0.3861004f);
-    func_00118B08(&style, &D_00167F30[0], 496.0f, D_00165DD0.y + 408.0f, 0.3875969f);
-    func_00118B08(&style, &D_00167F30[1], 596.0f, D_00165DD0.y + 408.0f, 0.3875969f);
-    func_00118B08(&style, &D_00167F30[2], 312.0f, D_00165DD0.y + 408.0f, 0.3875969f);
-    if (D_00165DD0.flash > 0.0f) {
+    BtlSpriteDraw(&style, &D_00167F30[3], 312.0f, btlIpGauge.y + 408.0f, 0.3861004f);
+    BtlSpriteDraw(&style, &D_00167F30[4], 312.0f, btlIpGauge.y + 408.0f, 0.3861004f);
+    BtlSpriteDraw(&style, &D_00167F30[5], 312.0f, btlIpGauge.y + 408.0f, 0.3861004f);
+    BtlSpriteDraw(&style, &D_00167F30[6], 312.0f, btlIpGauge.y + 408.0f, 0.3861004f);
+    BtlSpriteDraw(&style, &D_00167F30[7], 312.0f, btlIpGauge.y + 408.0f, 0.3861004f);
+    BtlSpriteDraw(&style, &D_00167F30[8], 312.0f, btlIpGauge.y + 408.0f, 0.3861004f);
+    BtlSpriteDraw(&style, &D_00167F30[9], 312.0f, btlIpGauge.y + 408.0f, 0.3861004f);
+    BtlSpriteDraw(&style, &D_00167F30[0], 496.0f, btlIpGauge.y + 408.0f, 0.3875969f);
+    BtlSpriteDraw(&style, &D_00167F30[1], 596.0f, btlIpGauge.y + 408.0f, 0.3875969f);
+    BtlSpriteDraw(&style, &D_00167F30[2], 312.0f, btlIpGauge.y + 408.0f, 0.3875969f);
+    if (btlIpGauge.flash > 0.0f) {
         njQuadTextureEnd();
         SetBlend(1);
         njQuadTextureStart(1);
         njSetQuadTexture(5, 0xFFFFFFFF);
-        t = D_00165DD0.flash;
+        t = btlIpGauge.flash;
         style.scaleX = style.scaleY = t * t * 4.0f + 1.0f;
         SetBlendColour((u32) (t * 3221225472.0f) | 0xFFFFFF);
-        func_00118B08(&style, &D_00167F30[0], 496.0f, D_00165DD0.y + 408.0f, 0.4166667f);
-        t = D_00165DD0.flash;
+        BtlSpriteDraw(&style, &D_00167F30[0], 496.0f, btlIpGauge.y + 408.0f, 0.4166667f);
+        t = btlIpGauge.flash;
         style.scaleX = style.scaleY = t * t * 6.0f + 1.0f;
         SetBlendColour((u32) (t * 1610612736.0f) | 0xFFFFFF);
-        func_00118B08(&style, &D_00167F30[0], 496.0f, D_00165DD0.y + 408.0f, 0.4201681f);
+        BtlSpriteDraw(&style, &D_00167F30[0], 496.0f, btlIpGauge.y + 408.0f, 0.4201681f);
         SetBlendColour(0xFFFFFFFF);
         style.scaleX = style.scaleY = 1.0f;
         njQuadTextureEnd();
@@ -178,9 +178,9 @@ void func_00133470(void) {
             x += 312.0f;
             if (i < 4) {
                 depth = -2.56f;
-                if (i == D_00165DD0.current) {
+                if (i == btlIpGauge.current) {
                     depth = -2.3999999f;
-                } else if (i == D_00161B18_[D_00165DD0.current].target) {
+                } else if (i == D_00161B18_[btlIpGauge.current].target) {
                     depth = -2.3799999f;
                 } else {
                     for (j = 0, other = D_00161B18_; j < 4; j++, other++) {
@@ -189,33 +189,33 @@ void func_00133470(void) {
                         }
                     }
                 }
-                func_00118B08(&style, &D_00168070, x, D_00165DD0.y + 408.0f, -1.0f / (depth - 0.01f));
-                SetTexture(D_00161AD4);
+                BtlSpriteDraw(&style, &D_00168070, x, btlIpGauge.y + 408.0f, -1.0f / (depth - 0.01f));
+                SetTexture(btlMenuTextures);
                 njSetQuadTexture(3, (u32) (alpha * 4278190080.0f) | 0xFFFFFF);
-                if (i == D_00165DD0.current) {
+                if (i == btlIpGauge.current) {
                     style.scaleX = style.scaleY = 1.25f - njCos(btlFrameCount << 10) * 0.25f;
                 }
-                if (D_00164E98[i] > 0.0f) {
-                    v = D_00164E98[i] * 255.0f;
+                if (btlUnitBlend[i] > 0.0f) {
+                    v = btlUnitBlend[i] * 255.0f;
                     style.specular[0] = style.specular[1] = style.specular[2] = v;
                     goto lit;
-                } else if (D_00165DD0.current < 4 && (D_00165DD0.mask >> i & 1)) {
+                } else if (btlIpGauge.current < 4 && (btlIpGauge.mask >> i & 1)) {
                     v = fabsf(njSin(btlFrameCount << 10)) * 240.0f;
                     style.specular[0] = 0;
                     style.specular[1] = 0;
                     style.specular[2] = v;
                 lit:
                     njQuadTextureEnd();
-                    func_00118E78(&style, &D_001695B8[unit->info->id], x - 26.0f, D_00165DD0.y + 408.0f + 16.0f, -1.0f / depth);
+                    BtlSpriteDrawStrip(&style, &D_001695B8[unit->info->id], x - 26.0f, btlIpGauge.y + 408.0f + 16.0f, -1.0f / depth);
                     njQuadTextureStart(1);
                 } else {
-                    func_00118B08(&style, &D_001695B8[unit->info->id], x - 26.0f, D_00165DD0.y + 408.0f + 16.0f, -1.0f / depth);
+                    BtlSpriteDraw(&style, &D_001695B8[unit->info->id], x - 26.0f, btlIpGauge.y + 408.0f + 16.0f, -1.0f / depth);
                 }
                 style.scaleX = style.scaleY = 1.0f;
-                SetTexture(&D_00161AC0);
+                SetTexture(&btlFxTexList);
             } else {
                 depth = -2.56f;
-                if (i == D_00161B18_[D_00165DD0.current].target) {
+                if (i == D_00161B18_[btlIpGauge.current].target) {
                     depth = -2.3799999f;
                 }
                 for (j = 4, other = &D_00161B18_[4]; j < 12; j++, other++) {
@@ -224,21 +224,21 @@ void func_00133470(void) {
                     }
                 }
                 style.flags = 2;
-                func_00118B08(&style, &D_00168070, x, D_00165DD0.y + 408.0f - 40.0f, -1.0f / (depth - 0.01f));
+                BtlSpriteDraw(&style, &D_00168070, x, btlIpGauge.y + 408.0f - 40.0f, -1.0f / (depth - 0.01f));
                 style.flags = 0;
                 njSetQuadTexture(1, (u32) (alpha * 4278190080.0f) | 0xFFFFFF);
-                if (D_00164E98[i] > 0.0f) {
-                    v = D_00164E98[i] * 255.0f;
+                if (btlUnitBlend[i] > 0.0f) {
+                    v = btlUnitBlend[i] * 255.0f;
                     style.specular[0] = style.specular[1] = style.specular[2] = v;
                     njQuadTextureEnd();
-                    func_00118E78(&style, &D_001696B8[unit->info->kind], x - 26.0f, D_00165DD0.y + 408.0f - 40.0f, -1.0f / depth);
+                    BtlSpriteDrawStrip(&style, &D_001696B8[unit->info->kind], x - 26.0f, btlIpGauge.y + 408.0f - 40.0f, -1.0f / depth);
                     njQuadTextureStart(1);
                 } else {
-                    func_00118B08(&style, &D_001696B8[unit->info->kind], x - 26.0f, D_00165DD0.y + 408.0f - 40.0f, -1.0f / depth);
+                    BtlSpriteDraw(&style, &D_001696B8[unit->info->kind], x - 26.0f, btlIpGauge.y + 408.0f - 40.0f, -1.0f / depth);
                 }
             }
         }
     }
-    D_00165DD0.mask = 0;
+    btlIpGauge.mask = 0;
     njQuadTextureEnd();
 }

@@ -3,13 +3,13 @@
 
 /* the camera script interpreter */
 
-extern s32 D_0023AD50;          /* frames the script waits */
-extern s32 D_0023AD54[];
+extern s32 gCamScrWait;          /* frames the script waits */
+extern s32 gCamScrAbortScript[];
 extern s32 D_0023AD58[];
 extern s32 D_0023ADD0[];
 extern s32 *gCamScrPc;         /* the next script word */
-extern s32 D_0023AE68;          /* script flags */
-extern s8 D_002397FE;
+extern s32 gCamScrFlags;          /* script flags */
+extern s8 gCamTiltEnabled;
 extern s32 D_00248FF4;
 extern s32 D_00249064;
 extern CamScrInterp D_249078[3];
@@ -79,34 +79,34 @@ u32 CamScrExec(u32 state, FieldCamera *camera, s32 *script) {
         break;
     }
 
-    if (D_0023AE68 & 1) {
-        D_0023AD50 = 0;
-        gCamScrPc = D_0023AD54;
+    if (gCamScrFlags & 1) {
+        gCamScrWait = 0;
+        gCamScrPc = gCamScrAbortScript;
     }
 
-    while (D_0023AD50 == 0) {
+    while (gCamScrWait == 0) {
         if (*gCamScrPc == 0x1FFFF) {
             s16 kind = FieldCamGetZoomMode();
             s32 flags = *(s32 *) (FldCamConfigGet() + 4);
 
             if (flags & 1) {
                 if (flags & 8) {
-                    D_002397FE = 1;
+                    gCamTiltEnabled = 1;
                 }
             } else if (kind != 1) {
-                D_002397FE = 1;
+                gCamTiltEnabled = 1;
             }
             CamLockSet(0, 0);
             ret = 0;
             CamLockSet(1, 0);
-            D_0023AD50 = 0;
+            gCamScrWait = 0;
             camera->flags |= 8;
-            D_0023AE68 &= ~0xFF;
+            gCamScrFlags &= ~0xFF;
             break;
         } else if (*gCamScrPc == 0x1FFFE) {
-            D_0023AD50 = 0;
+            gCamScrWait = 0;
             ret = 0;
-            D_0023AE68 &= ~0xFF;
+            gCamScrFlags &= ~0xFF;
             break;
         } else if (*gCamScrPc == 0x10011) {
             CamScrSetMove(camera, 0, gCamScrPc[1]);
@@ -139,9 +139,9 @@ u32 CamScrExec(u32 state, FieldCamera *camera, s32 *script) {
             }
             gCamScrPc += 2;
         } else if (*gCamScrPc == 0x10021) {
-            D_0023AD50 = gCamScrPc[1];
-            if (D_0023AD50 < 0) {
-                D_0023AD50 = 0;
+            gCamScrWait = gCamScrPc[1];
+            if (gCamScrWait < 0) {
+                gCamScrWait = 0;
             }
             gCamScrPc += 2;
         } else if (*gCamScrPc == 0x10022) {
@@ -154,7 +154,7 @@ u32 CamScrExec(u32 state, FieldCamera *camera, s32 *script) {
             FldMoveCmdGlobalAdd32(gCamScrPc + 1, CamScrArgFloat(gCamScrPc[5]), CamScrArgFloat(gCamScrPc[4]));
             gCamScrPc += 6;
         } else if (*gCamScrPc == 0x10024) {
-            if (!(D_0023AE68 & 2)) {
+            if (!(gCamScrFlags & 2)) {
                 ret = 3;
                 v = 0;          /* matching quirk: keeps the branch a branch */
             }
@@ -209,9 +209,9 @@ u32 CamScrExec(u32 state, FieldCamera *camera, s32 *script) {
             gCamScrPc += 2;
         } else if (*gCamScrPc == 0x10047) {
             if (gCamScrPc[1] == 0) {
-                D_002397FE = 0;
+                gCamTiltEnabled = 0;
             } else {
-                D_002397FE = 1;
+                gCamTiltEnabled = 1;
             }
             gCamScrPc += 2;
         } else if (*gCamScrPc == 0x10048) {
@@ -226,13 +226,13 @@ u32 CamScrExec(u32 state, FieldCamera *camera, s32 *script) {
         } else {
             camera->flags = 0;
             ret = 4;
-            D_0023AD50 = 0;
+            gCamScrWait = 0;
             break;
         }
     }
 
-    if (D_0023AD50 > 0) {
-        D_0023AD50--;
+    if (gCamScrWait > 0) {
+        gCamScrWait--;
         if (D_249078[0].active) {
             camera->lookAt[0] = CamScrInterpStep(&D_249078[0]);
         }

@@ -1,29 +1,7 @@
 #include "common.h"
+#include "field_member.h"
 #include "field_debug.h"
 
-typedef struct {
-    /* 0x00 */ u8 unk0[0x12];
-    /* 0x12 */ s8 level;
-    /* 0x13 */ u8 unk13;
-    /* 0x14 */ s32 exp;
-    /* 0x18 */ s32 total;
-    /* 0x1C */ s16 stats[2];
-    /* 0x20 */ s16 values[10];
-    /* 0x34 */ s16 growth[4];
-    /* 0x3C */ u8 unk3C[4];
-    /* 0x40 */ s16 caps[6];
-    /* 0x4C */ s8 rank;
-    /* 0x4D */ u8 unk4D[6];
-    /* 0x53 */ s8 skills[6];
-    /* 0x59 */ s8 bonus[5];
-    /* 0x5E */ u8 flagsB;
-    /* 0x5F */ u8 unk5F[8];
-    /* 0x67 */ u8 flagsA;
-    /* 0x68 */ s8 extra;
-    /* 0x69 */ u8 unk69[3];
-} DebugMember; /* 0x6C */
-
-extern DebugMember *gMembers;
 extern s32 gDebugMemberCursor[];
 
 /* 10 to the power of n: the step for the digit under the cursor. */
@@ -36,19 +14,20 @@ static inline s32 Pow10(s32 n) {
     return p;
 }
 
+/* moves the status page's cursor, steps the chosen value and keeps every one in range */
 void DebugMemberStatsInput(void) {
     s8 widths[23] = STR_0023E4F0;
-    DebugMember *members = gMembers;
-    DebugMember *member;
+    SaveMember *members = gMembers;
+    SaveMember *member;
     s32 place;
     s32 digit;
     s32 i;
-    s32 temp_new;
+    s32 column;
     member = members;
-    if (gFieldPad->pressed & 4) {
+    if (gFieldPad->pressed & PAD_A) {
         gDebugMemberCursor[0]++;
     }
-    if (gFieldPad->pressed & 0x400) {
+    if (gFieldPad->pressed & PAD_X) {
         gDebugMemberCursor[0]--;
     }
     if (gDebugMemberCursor[0] < 0) {
@@ -57,10 +36,10 @@ void DebugMemberStatsInput(void) {
     if (((u32) gDebugMemberCursor[0]) >= 0x17) {
         gDebugMemberCursor[0] = 0x16;
     }
-    if (gFieldPad->pressed & 0x80) {
+    if (gFieldPad->pressed & PAD_RIGHT) {
         gDebugMemberCursor[1]++;
     }
-    if (gFieldPad->pressed & 0x40) {
+    if (gFieldPad->pressed & PAD_LEFT) {
         gDebugMemberCursor[1]--;
     }
     if (gDebugMemberCursor[1] < 0) {
@@ -69,10 +48,10 @@ void DebugMemberStatsInput(void) {
     if (gDebugMemberCursor[1] >= widths[gDebugMemberCursor[0]]) {
         gDebugMemberCursor[1] = widths[gDebugMemberCursor[0]] - 1;
     }
-    if (gFieldPad->pressed & 0x20000) {
+    if (gFieldPad->pressed & PAD_TRIGGER_L) {
         gDebugMemberCursor[2]--;
     }
-    if (gFieldPad->pressed & 0x10000) {
+    if (gFieldPad->pressed & PAD_TRIGGER_R) {
         gDebugMemberCursor[2]++;
     }
     if (gDebugMemberCursor[2] < 0) {
@@ -81,11 +60,11 @@ void DebugMemberStatsInput(void) {
     if (gDebugMemberCursor[2] >= 0xD) {
         gDebugMemberCursor[2] = 0;
     }
-    temp_new = gDebugMemberCursor[1] + 1;
-    digit = widths[gDebugMemberCursor[0]] - temp_new;
+    column = gDebugMemberCursor[1] + 1;
+    digit = widths[gDebugMemberCursor[0]] - column;
     place = Pow10(digit);
     member += gDebugMemberCursor[2];
-    if (gFieldPad->pressed & 0x20) {
+    if (gFieldPad->pressed & PAD_DOWN) {
         switch (gDebugMemberCursor[0]) {
             case 0:
                 member->level -= place;
@@ -94,71 +73,71 @@ void DebugMemberStatsInput(void) {
                 member->exp -= place;
                 break;
             case 2:
-                member->total -= place;
+                member->nextExp -= place;
                 break;
             case 3:
-                member->flagsA &= ~(1 << digit);
+                member->status &= ~(1 << digit);
                 break;
             case 4:
-                member->stats[0] -= place;
+                member->maxHp -= place;
                 break;
             case 5:
-                member->stats[1] -= place;
+                member->hp -= place;
                 break;
             case 6:
-                member->values[0] -= place;
+                member->maxMp -= place;
                 break;
             case 7:
-                member->values[1] -= place;
+                member->mp -= place;
                 break;
             case 8:
-                member->values[2] -= place;
+                member->maxSp -= place;
                 break;
             case 9:
-                member->values[3] -= place;
+                member->sp -= place;
                 break;
             case 10:
-                member->values[4] -= place;
+                member->str -= place;
                 break;
             case 11:
-                member->values[5] -= place;
+                member->sta -= place;
                 break;
             case 12:
-                member->values[6] -= place;
+                member->agi -= place;
                 break;
             case 13:
-                member->values[7] -= place;
+                member->run -= place;
                 break;
             case 14:
-                member->values[8] -= place;
+                member->mgp -= place;
                 break;
             case 15:
-                member->values[9] -= place;
+                member->mrg -= place;
                 break;
             case 16:
-                member->rank -= place;
+                member->skillMax -= place;
                 break;
             case 17:
-                member->bonus[0] -= place;
+                member->resistFire -= place;
                 break;
             case 18:
-                member->bonus[4] -= place;
+                member->resistIce -= place;
                 break;
             case 19:
-                member->bonus[1] -= place;
+                member->resistWind -= place;
                 break;
             case 20:
-                member->bonus[2] -= place;
+                member->resistEarth -= place;
                 break;
             case 21:
-                member->bonus[3] -= place;
+                member->resistThunder -= place;
                 break;
             case 22:
-                member->flagsB &= ~(1 << digit);
+                member->resistStatus &= ~(1 << digit);
                 break;
         }
     }
-    if (gFieldPad->pressed & 0x10) {
+    if (gFieldPad->pressed & PAD_UP) {
         switch (gDebugMemberCursor[0]) {
             case 0:
                 member->level += place;
@@ -167,67 +146,67 @@ void DebugMemberStatsInput(void) {
                 member->exp += place;
                 break;
             case 2:
-                member->total += place;
+                member->nextExp += place;
                 break;
             case 3:
-                member->flagsA |= 1 << digit;
+                member->status |= 1 << digit;
                 break;
             case 4:
-                member->stats[0] += place;
+                member->maxHp += place;
                 break;
             case 5:
-                member->stats[1] += place;
+                member->hp += place;
                 break;
             case 6:
-                member->values[0] += place;
+                member->maxMp += place;
                 break;
             case 7:
-                member->values[1] += place;
+                member->mp += place;
                 break;
             case 8:
-                member->values[2] += place;
+                member->maxSp += place;
                 break;
             case 9:
-                member->values[3] += place;
+                member->sp += place;
                 break;
             case 10:
-                member->values[4] += place;
+                member->str += place;
                 break;
             case 11:
-                member->values[5] += place;
+                member->sta += place;
                 break;
             case 12:
-                member->values[6] += place;
+                member->agi += place;
                 break;
             case 13:
-                member->values[7] += place;
+                member->run += place;
                 break;
             case 14:
-                member->values[8] += place;
+                member->mgp += place;
                 break;
             case 15:
-                member->values[9] += place;
+                member->mrg += place;
                 break;
             case 16:
-                member->rank += place;
+                member->skillMax += place;
                 break;
             case 17:
-                member->bonus[0] += place;
+                member->resistFire += place;
                 break;
             case 18:
-                member->bonus[4] += place;
+                member->resistIce += place;
                 break;
             case 19:
-                member->bonus[1] += place;
+                member->resistWind += place;
                 break;
             case 20:
-                member->bonus[2] += place;
+                member->resistEarth += place;
                 break;
             case 21:
-                member->bonus[3] += place;
+                member->resistThunder += place;
                 break;
             case 22:
-                member->flagsB |= 1 << digit;
+                member->resistStatus |= 1 << digit;
                 break;
         }
     }
@@ -243,192 +222,192 @@ void DebugMemberStatsInput(void) {
     if (member->exp > 9999999) {
         member->exp = 9999999;
     }
-    if (member->total < 0) {
-        member->total = 0;
+    if (member->nextExp < 0) {
+        member->nextExp = 0;
     }
-    if (member->total > 9999999) {
-        member->total = 9999999;
+    if (member->nextExp > 9999999) {
+        member->nextExp = 9999999;
     }
-    if (member->stats[0] < 0) {
-        member->stats[0] = 0;
+    if (member->maxHp < 0) {
+        member->maxHp = 0;
     }
-    if (member->stats[0] >= 10000) {
-        member->stats[0] = 9999;
+    if (member->maxHp >= 10000) {
+        member->maxHp = 9999;
     }
-    if (member->stats[1] < 0) {
-        member->stats[1] = 0;
+    if (member->hp < 0) {
+        member->hp = 0;
     }
-    if (member->stats[1] >= 10000) {
-        member->stats[1] = 9999;
+    if (member->hp >= 10000) {
+        member->hp = 9999;
     }
-    if (member->values[0] < 0) {
-        member->values[0] = 0;
+    if (member->maxMp < 0) {
+        member->maxMp = 0;
     }
-    if (member->values[0] >= 1000) {
-        member->values[0] = 999;
+    if (member->maxMp >= 1000) {
+        member->maxMp = 999;
     }
-    if (member->values[1] < 0) {
-        member->values[1] = 0;
+    if (member->mp < 0) {
+        member->mp = 0;
     }
-    if (member->values[1] >= 1000) {
-        member->values[1] = 999;
+    if (member->mp >= 1000) {
+        member->mp = 999;
     }
-    if (member->values[2] < 0) {
-        member->values[2] = 0;
+    if (member->maxSp < 0) {
+        member->maxSp = 0;
     }
-    if (member->values[2] >= 1000) {
-        member->values[2] = 999;
+    if (member->maxSp >= 1000) {
+        member->maxSp = 999;
     }
-    if (member->values[3] < 0) {
-        member->values[3] = 0;
+    if (member->sp < 0) {
+        member->sp = 0;
     }
-    if (member->values[3] >= 1000) {
-        member->values[3] = 999;
+    if (member->sp >= 1000) {
+        member->sp = 999;
     }
-    if (member->values[4] < 0) {
-        member->values[4] = 0;
+    if (member->str < 0) {
+        member->str = 0;
     }
-    if (member->values[4] >= 1000) {
-        member->values[4] = 999;
+    if (member->str >= 1000) {
+        member->str = 999;
     }
-    if (member->values[5] < 0) {
-        member->values[5] = 0;
+    if (member->sta < 0) {
+        member->sta = 0;
     }
-    if (member->values[5] >= 1000) {
-        member->values[5] = 999;
+    if (member->sta >= 1000) {
+        member->sta = 999;
     }
-    if (member->values[6] < 0) {
-        member->values[6] = 0;
+    if (member->agi < 0) {
+        member->agi = 0;
     }
-    if (member->values[6] >= 1000) {
-        member->values[6] = 999;
+    if (member->agi >= 1000) {
+        member->agi = 999;
     }
-    if (member->values[7] < 0) {
-        member->values[7] = 0;
+    if (member->run < 0) {
+        member->run = 0;
     }
-    if (member->values[7] >= 1000) {
-        member->values[7] = 999;
+    if (member->run >= 1000) {
+        member->run = 999;
     }
-    if (member->values[8] < 0) {
-        member->values[8] = 0;
+    if (member->mgp < 0) {
+        member->mgp = 0;
     }
-    if (member->values[8] >= 1000) {
-        member->values[8] = 999;
+    if (member->mgp >= 1000) {
+        member->mgp = 999;
     }
-    if (member->values[9] < 0) {
-        member->values[9] = 0;
+    if (member->mrg < 0) {
+        member->mrg = 0;
     }
-    if (member->values[9] >= 1000) {
-        member->values[9] = 999;
+    if (member->mrg >= 1000) {
+        member->mrg = 999;
     }
-    if (member->growth[0] < 0) {
-        member->growth[0] = 0;
+    if (member->ofe < 0) {
+        member->ofe = 0;
     }
-    if (member->growth[0] >= 1000) {
-        member->growth[0] = 999;
+    if (member->ofe >= 1000) {
+        member->ofe = 999;
     }
-    if (member->growth[1] < 0) {
-        member->growth[1] = 0;
+    if (member->def < 0) {
+        member->def = 0;
     }
-    if (member->growth[1] >= 1000) {
-        member->growth[1] = 999;
+    if (member->def >= 1000) {
+        member->def = 999;
     }
-    if (member->growth[2] < 0) {
-        member->growth[2] = 0;
+    if (member->act < 0) {
+        member->act = 0;
     }
-    if (member->growth[2] >= 1000) {
-        member->growth[2] = 999;
+    if (member->act >= 1000) {
+        member->act = 999;
     }
-    if (member->growth[3] < 0) {
-        member->growth[3] = 0;
+    if (member->mov < 0) {
+        member->mov = 0;
     }
-    if (member->growth[3] >= 1000) {
-        member->growth[3] = 999;
+    if (member->mov >= 1000) {
+        member->mov = 999;
     }
-    if (member->caps[0] < 0) {
-        member->caps[0] = 0;
+    if (member->equip[0] < 0) {
+        member->equip[0] = 0;
     }
-    if (member->caps[0] >= 800) {
-        member->caps[0] = 799;
+    if (member->equip[0] >= 800) {
+        member->equip[0] = 799;
     }
-    if (member->caps[1] < 0) {
-        member->caps[1] = 0;
+    if (member->equip[1] < 0) {
+        member->equip[1] = 0;
     }
-    if (member->caps[1] >= 800) {
-        member->caps[1] = 799;
+    if (member->equip[1] >= 800) {
+        member->equip[1] = 799;
     }
-    if (member->caps[2] < 0) {
-        member->caps[2] = 0;
+    if (member->equip[2] < 0) {
+        member->equip[2] = 0;
     }
-    if (member->caps[2] >= 800) {
-        member->caps[2] = 799;
+    if (member->equip[2] >= 800) {
+        member->equip[2] = 799;
     }
-    if (member->caps[3] < 0) {
-        member->caps[3] = 0;
+    if (member->equip[3] < 0) {
+        member->equip[3] = 0;
     }
-    if (member->caps[3] >= 800) {
-        member->caps[3] = 799;
+    if (member->equip[3] >= 800) {
+        member->equip[3] = 799;
     }
-    if (member->caps[4] < 0) {
-        member->caps[4] = 0;
+    if (member->equip[4] < 0) {
+        member->equip[4] = 0;
     }
-    if (member->caps[4] >= 800) {
-        member->caps[4] = 799;
+    if (member->equip[4] >= 800) {
+        member->equip[4] = 799;
     }
-    if (member->caps[5] < 0) {
-        member->caps[5] = 0;
+    if (member->equip[5] < 0) {
+        member->equip[5] = 0;
     }
-    if (member->caps[5] >= 800) {
-        member->caps[5] = 799;
+    if (member->equip[5] >= 800) {
+        member->equip[5] = 799;
     }
-    if (member->rank < 0) {
-        member->rank = 0;
+    if (member->skillMax < 0) {
+        member->skillMax = 0;
     }
-    if (member->rank >= 8) {
-        member->rank = 7;
+    if (member->skillMax >= 8) {
+        member->skillMax = 7;
     }
     for (i = 0; i < 6; i++) {
-        if (member->skills[i] < 0) {
-            member->skills[i] = 0;
+        if (member->skillNo[i] < 0) {
+            member->skillNo[i] = 0;
         }
-        if (member->skills[i] >= 8) {
-            member->skills[i] = 7;
+        if (member->skillNo[i] >= 8) {
+            member->skillNo[i] = 7;
         }
     }
-    if (member->bonus[0] < (-10)) {
-        member->bonus[0] = -10;
+    if (member->resistFire < (-10)) {
+        member->resistFire = -10;
     }
-    if (member->bonus[0] >= 11) {
-        member->bonus[0] = 10;
+    if (member->resistFire >= 11) {
+        member->resistFire = 10;
     }
-    if (member->bonus[4] < (-10)) {
-        member->bonus[4] = -10;
+    if (member->resistIce < (-10)) {
+        member->resistIce = -10;
     }
-    if (member->bonus[4] >= 11) {
-        member->bonus[4] = 10;
+    if (member->resistIce >= 11) {
+        member->resistIce = 10;
     }
-    if (member->bonus[1] < (-10)) {
-        member->bonus[1] = -10;
+    if (member->resistWind < (-10)) {
+        member->resistWind = -10;
     }
-    if (member->bonus[1] >= 11) {
-        member->bonus[1] = 10;
+    if (member->resistWind >= 11) {
+        member->resistWind = 10;
     }
-    if (member->bonus[2] < (-10)) {
-        member->bonus[2] = -10;
+    if (member->resistEarth < (-10)) {
+        member->resistEarth = -10;
     }
-    if (member->bonus[2] >= 11) {
-        member->bonus[2] = 10;
+    if (member->resistEarth >= 11) {
+        member->resistEarth = 10;
     }
-    if (member->bonus[3] < (-10)) {
-        member->bonus[3] = -10;
+    if (member->resistThunder < (-10)) {
+        member->resistThunder = -10;
     }
-    if (member->bonus[3] >= 11) {
-        member->bonus[3] = 10;
+    if (member->resistThunder >= 11) {
+        member->resistThunder = 10;
     }
-    if (member->extra < 0) {
-        member->extra = 0;
+    if (member->ai < 0) {
+        member->ai = 0;
     }
-    if (member->extra >= 8) {
-        member->extra = 7;
+    if (member->ai >= 8) {
+        member->ai = 7;
     }
 }

@@ -22,7 +22,7 @@ typedef struct {
 
 extern Context *gMdlPool;
 
-u32 func_00209E40(s32 count) {
+u32 MdlPoolAllocWords(s32 count) {
     Context *context = gMdlPool;
     u32 block = context->bumpTop;
     u32 next = block + count * 4;
@@ -34,7 +34,7 @@ u32 func_00209E40(s32 count) {
     return block;
 }
 
-u32 *func_00209E78(s32 count) {
+u32 *MdlPoolAllocQwords(s32 count) {
     Context *context;
     u32 *block;
     u32 next;

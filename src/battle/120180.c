@@ -1,14 +1,14 @@
 #include "common.h"
 #include "slots.h"
 
-extern s32 func_001217A0(s32);
-extern void func_00121848(s32);
-extern void func_00121A68(s32, f32, f32, f32);
-extern void func_00121AB0(s32, f32);
-extern void func_00121B18(s32, f32, f32, f32, f32);
-extern void func_00121B68(s32, f32, f32);
+extern s32 EnvLightAlloc(s32);
+extern void EnvLightFree(s32);
+extern void EnvLightSetPosition(s32, f32, f32, f32);
+extern void EnvLightSetIntensity(s32, f32);
+extern void EnvLightSetColor(s32, f32, f32, f32, f32);
+extern void EnvLightSetRange(s32, f32, f32);
 
-void func_00120180(void *arg0) {
+void FxHitFlashSlotUpdate(void *arg0) {
     f32 temp_f1;
     s32 temp_v0;
     s32 temp_v1;
@@ -17,11 +17,11 @@ void func_00120180(void *arg0) {
     switch (temp_v1) {
     case 0:
         (*(s32 *)((u8 *)(arg0) + 8)) = 0;
-        temp_v0 = func_001217A0(0x10000);
+        temp_v0 = EnvLightAlloc(0x10000);
         (*(s32 *)((u8 *)(arg0) + 0xC)) = temp_v0;
-        func_00121A68(temp_v0, (*(f32 *)((u8 *)(arg0) + 0x20)), (*(f32 *)((u8 *)(arg0) + 0x24)), (*(f32 *)((u8 *)(arg0) + 0x28)));
-        func_00121B18((*(s32 *)((u8 *)(arg0) + 0xC)), 1.0f, 0.2f, 1.5f, 2.0f);
-        func_00121B68((*(s32 *)((u8 *)(arg0) + 0xC)), 128.0f, 256.0f);
+        EnvLightSetPosition(temp_v0, (*(f32 *)((u8 *)(arg0) + 0x20)), (*(f32 *)((u8 *)(arg0) + 0x24)), (*(f32 *)((u8 *)(arg0) + 0x28)));
+        EnvLightSetColor((*(s32 *)((u8 *)(arg0) + 0xC)), 1.0f, 0.2f, 1.5f, 2.0f);
+        EnvLightSetRange((*(s32 *)((u8 *)(arg0) + 0xC)), 128.0f, 256.0f);
         (*(s32 *)((u8 *)(arg0) + 4)) = (s32) ((*(s32 *)((u8 *)(arg0) + 4)) + 1);
     case 1:
         temp_v1_2 = (*(s32 *)((u8 *)(arg0) + 8)) + 1;
@@ -29,10 +29,10 @@ void func_00120180(void *arg0) {
         if (temp_v1_2 < 0x34) {
             temp_f1 = 1.0f - ((f32) temp_v1_2 / 52.0f);
             (*(f32 *)((u8 *)(arg0) + 0x14)) = temp_f1;
-            func_00121AB0((*(s32 *)((u8 *)(arg0) + 0xC)), temp_f1);
+            EnvLightSetIntensity((*(s32 *)((u8 *)(arg0) + 0xC)), temp_f1);
             return;
         }
-        func_00121848((*(s32 *)((u8 *)(arg0) + 0xC)));
+        EnvLightFree((*(s32 *)((u8 *)(arg0) + 0xC)));
         (*(s32 *)((u8 *)(arg0) + 0)) = 0;
         return;
     }
@@ -62,10 +62,10 @@ typedef struct {
     f32 x, y, z;
 } Unk16D2C8;
 
-extern Unk10F748 *D_0016D4E0;
-extern Unk10F748 *D_0016D4E4;
+extern Unk10F748 *fxHitFlashModel;
+extern Unk10F748 *fxHitFlashTexList;
 
-void func_00120298(Unk16D2C8 *e) {
+void FxHitFlashSlotDraw(Unk16D2C8 *e) {
     f32 t = e->t;
     f32 inv;
     f32 half;
@@ -73,8 +73,8 @@ void func_00120298(Unk16D2C8 *e) {
     if (t > 0.0f) {
         inv = 2.0f - (t * t);
         half = (t / inv) * 0.5f;
-        ((s32 (*)(Unk10F748 *)) *(s32 *)njSetTextureSlot)(D_0016D4E4);
-        o = D_0016D4E0;
+        ((s32 (*)(Unk10F748 *)) *(s32 *)njSetTextureSlot)(fxHitFlashTexList);
+        o = fxHitFlashModel;
         o->x = e->x;
         o->unk18 = e->unk18;
         o->y = e->y;
@@ -85,7 +85,7 @@ void func_00120298(Unk16D2C8 *e) {
         ((s32 (*)(f32, f32, f32)) *(s32 *)njCnkSetGaMultiAmbientSlot)(half, half, half);
         ((void (*)(s32)) *(s32 *)njCnkSetGaMultiLightNumSlot)(0);
         ((void (*)(void)) *(s32 *)njCnkSetGaMultiLightMatricesSlot)();
-        ((void (*)(Unk10F748 *)) *(s32 *)njCnkGaMultiDrawObjectSlot)(D_0016D4E0);
+        ((void (*)(Unk10F748 *)) *(s32 *)njCnkGaMultiDrawObjectSlot)(fxHitFlashModel);
     }
 }
 
@@ -99,16 +99,16 @@ typedef struct {
     void *object;
 } Model001203A0;
 
-extern Slot D_0016D2C8[];
-extern Model001203A0 *D_0016D4D8;
-extern void func_00117C88(void *, s16, s16);
-extern void func_0011F7E0(Slot *);
-extern void func_0011FAC0(Slot *);
+extern Slot fxHitSlots[];
+extern Model001203A0 *fxHitRingModel;
+extern void ModelTreeScrollUv(void *, s16, s16);
+extern void FxHitRingSlotUpdate(Slot *);
+extern void FxHitSparksSlotUpdate(Slot *);
 
 /* Runs the effects in the twelve slots; the textures the two kinds share are
  * scrolled once a frame. */
-void func_001203A0(void) {
-    Slot *slot = D_0016D2C8;
+void FxHitUpdate(void) {
+    Slot *slot = fxHitSlots;
     s32 scrolledModel = 0;
     s32 scrolledOther = 0;
     s32 i;
@@ -117,9 +117,9 @@ void func_001203A0(void) {
         if (slot->state != 0) {
             switch (slot->state) {
             case 1:
-                func_0011F7E0(slot);
+                FxHitRingSlotUpdate(slot);
                 if (!scrolledModel) {
-                    func_00117C88(D_0016D4D8->object, 0, -4);
+                    ModelTreeScrollUv(fxHitRingModel->object, 0, -4);
                     scrolledModel = 1;
                 }
                 break;
@@ -129,12 +129,12 @@ void func_001203A0(void) {
             case 6:
             case 7:
             case 8:
-                func_0011FAC0(slot);
+                FxHitSparksSlotUpdate(slot);
                 break;
             case 3:
-                func_00120180(slot);
+                FxHitFlashSlotUpdate(slot);
                 if (!scrolledOther) {
-                    func_00117C88(D_0016D4E0, 0, 0x10);
+                    ModelTreeScrollUv(fxHitFlashModel, 0, 0x10);
                     scrolledOther = 1;
                 }
                 break;

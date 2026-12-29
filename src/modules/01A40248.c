@@ -6,7 +6,7 @@
 typedef struct { s32 w[3]; } Block12;
 
 extern u8 btlUnitsPtr[];
-extern u8 D_0010830C[];
+extern u8 btlPartyLeftPtr[];
 extern u8 btlAverageSpeedPtr[];
 extern u8 btlActingUnitPtr[];
 extern u8 btlPhasePtr[];
@@ -24,9 +24,9 @@ void func_01A40248(s32 a0) {
     case 0:
         switch (M(s32, a0, 0x54)) {
         case 0:
-            M(f32, a0, 0xcc) = ((((f32)(M(s32, a0, 0x158))) / *(f32 *)(*(s32 *)btlAverageSpeedPtr)) / ((((f32)(*(s32 *)(*(s32 *)D_0010830C))) * 6e+01f) + 2.4e+02f));
+            M(f32, a0, 0xcc) = ((((f32)(M(s32, a0, 0x158))) / *(f32 *)(*(s32 *)btlAverageSpeedPtr)) / ((((f32)(*(s32 *)(*(s32 *)btlPartyLeftPtr))) * 6e+01f) + 2.4e+02f));
             if (!(M(s32, a0, 0x58) < 4) || (M(s32, v8, 0x48) < 64)) {
-                M(s32, a0, 0x58) = func_00159610(a0, 0, 0x1004);
+                M(s32, a0, 0x58) = AiPickTarget(a0, 0, 0x1004);
                 v8 = (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)btlUnitsPtr))[M(s32, a0, 0x58)]);
             }
             if ((njSqrt((((M(f32, a0, 0x80) - M(f32, a0, 0x8c)) * (M(f32, a0, 0x80) - M(f32, a0, 0x8c))) + ((M(f32, a0, 0x88) - M(f32, a0, 0x94)) * (M(f32, a0, 0x88) - M(f32, a0, 0x94))))) < 1e+01f)) {
@@ -63,14 +63,14 @@ void func_01A40248(s32 a0) {
             M(s32, a0, 0x30) = M(s32, a0, 0x34) = M(s32, v4, 0x50);
             M(f32, a0, 0x38) = M(f32, a0, 0x40) = 0.0f;
             M(f32, a0, 0x44) = (((f32)((u32)(M(s32, M(s32, a0, 0x28), 0x4)))) - 1.0f);
-            func_0010C908(a0, floorf(((((f32)((u32)(M(s32, M(s32, a0, 0x28), 0x4)))) - 2.0f) * (((f32)(syRand())) / 32768.0f))));
-            M(f32, a0, 0xcc) = ((((f32)(M(s32, a0, 0x158))) / *(f32 *)(*(s32 *)btlAverageSpeedPtr)) / ((((f32)(*(s32 *)(*(s32 *)D_0010830C))) * 6e+01f) + 2.4e+02f));
+            BtlMotionSetTime(a0, floorf(((((f32)((u32)(M(s32, M(s32, a0, 0x28), 0x4)))) - 2.0f) * (((f32)(syRand())) / 32768.0f))));
+            M(f32, a0, 0xcc) = ((((f32)(M(s32, a0, 0x158))) / *(f32 *)(*(s32 *)btlAverageSpeedPtr)) / ((((f32)(*(s32 *)(*(s32 *)btlPartyLeftPtr))) * 6e+01f) + 2.4e+02f));
             M(s32, a0, 0x4c) = 0;
             vC = M(s32, a0, 0x11c);
             *(s32 *)vC = M(s32, a0, 0xa8);
             M(s32, a0, 0x6c) = M(s32, a0, 0x200);
             if (*(s32 *)(*(s32 *)gSpecialBattlePtr) < 101) {
-                func_0010C988(((u8 *)v10), 1);
+                BtlFindOpenSpots(((u8 *)v10), 1);
                 M(f32, a0, 0x8c) = v10[0];
                 M(f32, a0, 0x94) = v10[1];
             }
@@ -83,7 +83,7 @@ void func_01A40248(s32 a0) {
                 M(s32, a0, 0x6c)--;
                 if ((BtlUnitMoveToward(a0, (a0 + 140), ((((f32)(M(s32, a0, 0x15c))) * 9.6f) * (*(s32 *)(*(s32 *)btlActingUnitPtr) == 12 ? M(f32, a0, 0x24c) : 0.01f)), 1e+01f, 3) || (M(s32, a0, 0x6c) <= 0))) {
                     if (*(s32 *)(*(s32 *)gSpecialBattlePtr) < 101) {
-                        func_0010C988(((u8 *)v10), 1);
+                        BtlFindOpenSpots(((u8 *)v10), 1);
                         M(f32, a0, 0x8c) = v10[0];
                         M(f32, a0, 0x94) = v10[1];
                     }
@@ -92,10 +92,10 @@ void func_01A40248(s32 a0) {
                 *(s32 *)v20 = M(s32, a0, 0xa8);
                 M(s32, a0, 0xa8) = vC;
             }
-            func_0010C460(a0, 32, 0x200);
+            BtlUnitTurnToTargetAt(a0, 32, 0x200);
             if (M(f32, a0, 0xc8) <= 0.5f) {
                 if (M(s32, a0, 0x74) >= 5) {
-                    func_00156CA8(a0, 0);
+                    AiEnemyChooseCommand(a0, 0);
                 }
                 if (M(f32, a0, 0xc8) <= 0.0f) {
                     M(Block12, a0, 140) = M(Block12, a0, 128);
@@ -109,7 +109,7 @@ void func_01A40248(s32 a0) {
                         M(s32, a0, 0x74) = 0;
                         v20 = (s32)((u8 *)&((struct { u8 pad[220]; struct { u8 b[60]; } e[1]; } *)v4)->e[M(s32, a0, 0x74)]);
                         for (;;) {
-                            M(s32, a0, 0x58) = func_00159610(a0, 2, 1);
+                            M(s32, a0, 0x58) = AiPickTarget(a0, 2, 1);
                             if (M(s32, a0, 0x58) != *(s32 *)a0) break;
                         }
                     }
@@ -125,7 +125,7 @@ void func_01A40248(s32 a0) {
                         case 2:
                         case 10:
                             if (M(s32, a0, 0x58) < 4) {
-                                M(s32, a0, 0x58) = func_00159610(a0, 1, M(s8, v20, 0x16));
+                                M(s32, a0, 0x58) = AiPickTarget(a0, 1, M(s8, v20, 0x16));
                             }
                             break;
                         case 3:
@@ -135,12 +135,12 @@ void func_01A40248(s32 a0) {
                         case 8:
                         default:
                             if (M(s32, a0, 0x58) >= 4) {
-                                M(s32, a0, 0x58) = func_00159610(a0, 0, M(s8, v20, 0x16));
+                                M(s32, a0, 0x58) = AiPickTarget(a0, 0, M(s8, v20, 0x16));
                             }
                             break;
                         }
                     }
-                    func_0011A2C8(a0, 164);
+                    BtlUnitSetState(a0, 164);
                 }
             }
             break;

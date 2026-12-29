@@ -16,9 +16,9 @@ typedef struct  {
     s32 count;
 } S229428;
 extern S23B2C0 *gParticleEmitterList;
-extern void func_002290D8();
+extern void ParticleUpdateFromEmitter();
 
-void func_00229428(s32 id, S229428 *obj) {
+void ParticleUpdate(s32 id, S229428 *obj) {
     S229428Entry *e;
     s32 n;
     s32 i;
@@ -38,7 +38,7 @@ void func_00229428(s32 id, S229428 *obj) {
                 }
             }
             if (found) {
-                func_002290D8(obj, e);
+                ParticleUpdateFromEmitter(obj, e);
             }
         }
         obj->count++;

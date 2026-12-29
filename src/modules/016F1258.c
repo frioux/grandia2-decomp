@@ -94,7 +94,7 @@ void func_016F1258(s32 a0, s32 a1, s32 a2) {
             v30 = ((s32) ((u8 *) (&((struct {
                 u8 b[0x254];
             } *) (*((s32 *) btlUnitsPtr)))[M(s32, a1, 0x8)]))) + 128;
-            func_0011CE28(a0, (s32) ((u8 *) (&((struct {
+            BtlHitResolve(a0, (s32) ((u8 *) (&((struct {
                 u8 b[0x254];
             } *) (*((s32 *) btlUnitsPtr)))[M(s32, a1, 0x8)])), (s32) ((((double) atan2f((*((f32 *) v34)) - (*((f32 *) v30)), M(f32, v34, 0x8) - M(f32, v30, 0x8))) * 65536.0) / 6.283184));
             *((s32 *) a1) = 3;

@@ -181,7 +181,6 @@ address" or "keeps its tests apart":
 | a run of float stores of the same few constants in another order | chain the pairs across the two arrays: `to[0] = from[0] = 320.0f;` |
 | a loop counter and an index into the same array in two registers | two variables, `for (i = 0, k = 0; ...; i++, k++)` |
 
-
 ### By hand in 0x1B0000-0x1C5698
 
 | Difference | What closed it |
@@ -275,3 +274,85 @@ The same, from the battle overlay (0x108000-0x136000):
 A parked draft can also be wrong in what it does: an argument left out
 (`&at` in `SePlay`), a count or an index off by one, rows of a table paired
 with the wrong result. Compare what it does with the disc before how.
+
+The same from the field program (0x1D8F40-0x204A00), mostly a shape of source
+the drafts do not suggest:
+
+| Difference | What closed it |
+| --- | --- |
+| a tag or state in a register at the top of a loop, copied there on both ways in, and loaded again wherever the pointer moved | no variable: the source reads `c->tag` at every test, and the compiler keeps the value itself. A `tag` variable adds a copy |
+| stores and loads that keep the order of the source, a field loaded again after an unrelated store | the member is a union's (a vector that is also `x, y, z`, a box that is also corners): it may alias everything. Loads that move above such stores belong to a store through a plain `f32 *` |
+| pairs copied as load, load, store, store | source and destination fields have different pointer types (`u8 *` and `void *`), so the second load may pass the first store |
+| the whole loop's constants in other saved registers, a constant hoisted or not (score in the thousands) | how the loop is left: `break` against `return` in the middle of it. Then the number of uses: `kind == 3 \|\| kind == 2 \|\| kind == 4` folds into a range test, a chain of `if (kind == 3) break;` does not |
+| an epilogue's `ld ra` missing from the slots of the branches to it | the function is declared with a result it never returns. The caller's side of it: a value right after the call is in v1, not v0 |
+| `addu` of index and base in the other order (`index * size + base`) | no pointer to the element: `table->items[index].state` at each use |
+| stores that stay in front of a statement they could be mixed with | they are written at the end of both arms of the `if` before it; the arms' ends are merged only after scheduling. The same for `*name = digit + 'A' - 10; else *name = digit + '0';` |
+| nothing left but a dead `andi`, or a value allocated too late | a whole block written in both arms of an `if`: the copies are merged after allocation and leave the test, and they count twice for the allocator |
+| `daddu v0,s5` and then `0(v0)`, `addiu v0,4`, `0(v0)`, `4(v0)` | a vector copy through two scratch pointers shared by the whole function: `q = v; p = &at.x; *p++ = *q++; *p++ = *q++; *p = *q;`. An unused component is still stepped over |
+| float registers that agree in block after block | one `x, y, z` for the whole function, loaded first, then changed (`x = p->x; x -= cx;`) |
+| an argument register set that the callee does not seem to read, or a value left in a3 | look the callee up: a parameter is missing from the prototype, or a3 is only the next free register |
+| the address of a global loaded before the call whose result goes there | the call's type is not the global's: the conversion evaluates the left side first |
+| a clamp or an early result with the registers swapped | assign the parameter (`if (n > 0x20) { n = 0x20; }`), return early, and give counters their zero at the declaration even when a loop sets them again |
+| `addiu` and a store at 0 where ours folds the offset; everything in v0 | a running value: `work = base; work += SIZE; global = work;` and `return work;` |
+| `sw zero` where a load is scheduled too early | the field is an `f32` cleared with `0.0f`: another alias set |
+| a sum's loads in a strange tree | the flat sum: the compiler rebalances long ones itself |
+| the same expression computed twice, one float register for all | a macro with a shared variable, not an inline function |
+| scores that no rewrite moves | the pragmas (`#pragma cc 991111-01`, `oldas`, `nosched`), tried again after each real improvement: one that helped a bad draft can be what keeps a good one from matching |
+
+### The small overlays' last functions (title, movie, ending, copylogo)
+
+| Difference | What closed it |
+| --- | --- |
+| `mov.s fA,fB; add.s fA,fA,fC` for the corners of a quad | a corner just stored is read back: `p[0].x = p[2].x = x; p[0].y = p[1].y = y; p[1].x = p[3].x = p[0].x + w; p[2].y = p[3].y = p[0].y + h;`. Reload turns the load into the move |
+| a constant loaded once at the top of a function and used in some of its branches only | a variable (`s32 rows = 6;`): where an immediate will do the compiler puts the number back, and it keeps the register where one is needed |
+| a table address's `lui` kept in a saved register all through the function | the slot is a constant address, `**(s32 **)0x104010`, not an `extern` pointer |
+| a statement one instruction early, just before a call, with the argument after it | it comes after the call in the source: `Beep(1); no = 0;`. The delay slot is filled from below the call |
+| `(i - 3) - x` folded into `i + (3 - x)` | the inner part in a local of the block |
+| the parts of an integer sum added in another order | each part in a local, `a + b + 0xA0` |
+| a `case` whose value equals another's, and registers that are off by priority | give each its own assignment and `break`; they are merged after allocation but count until then |
+| a compare's result used again after the loop | a variable for it (`more = n < size; if (more == 0) break;`) inside a loop with its own condition |
+| a loop whose constants are hoisted too early, or not at all | the loop pass has a size limit and runs twice: more, smaller statements in the body (`p++; p++;`, a local for a field) put it over |
+| registers one off around a call | an argument too many or too few in the callee's prototype; look at what the callee uses |
+| `jal; nop` followed by `dsll32`/`dsra32` | `#pragma oldas` |
+| a flag in a register that never changes, tested all the same | keep the variable (`near = 0;` ... `if (near)`) |
+| `lui`/`ori` for a mask such as 0xFFFFFF03 where ours has `li -0xFD` | the field is `u32` |
+| `jal` and a return where ours has `j`, in a `void` function with a frame 16 bytes larger | an unused local struct. It stops the tail calls by itself: `NO_TAIL_CALL()` as well moves the instructions before the call |
+| loads of an argument struct moved over the stores of a colour | the struct is passed by value as `const` |
+| two float registers swapped inside one block, the same code right in its other copies | the variable is shared with another part of the function (`y = w.y + 4; sprite.p.y = y; ... y = w.y + 48; f(x, y + 12);`), so it is allocated after the block's own values |
+
+### Library near misses, by hand (0x250000-0x2AC000)
+
+Most parked drafts scored worse than a plain rewrite from the disc's code: drop
+the permuter's constructs first, write what a person would have written, and
+only then look at what is left.
+
+| Difference | What closed it |
+| --- | --- |
+| an address formed just before its two uses, with only its `lui` hoisted to the prologue | a local initialised with it at the top and assigned something else before it is read: `s8 *end = D_0040C250;` (`njPrintFlush`) |
+| two loads or stores one apart, in library code that talks to interrupts | one of them is volatile: `s = *(Sys *volatile *) &mp->sys;`, `*(volatile s32 *) cmd = 2;` (`_sceMpegCsc`) |
+| a load of a float kept behind a store of an integer, or the reverse | one side is a union (`{f32 f[4]; s32 i[4];}`), which may alias everything (`thDrawFade`, `thTexReadCodebook`) |
+| a store to a packet not kept in order with its neighbours | `u64 *p; p[0] = ..; p[1] = ..; p += 2;`, not a struct: only member and array accesses count as "in a struct" for the alias check |
+| `sw zero` where the order against other zero stores is wrong | the fields are floats: `= 0.0f` is `sw zero` too, but of another type (`thModifierVolumeGenerate`, `SndDriverInit`) |
+| two instructions swapped within a cycle (60) | the scheduler breaks ties by priority, then register weight, then number of dependents, then source order: change the type of a field, or whether the call's result has a type |
+| the next temporary after a call in `v1`, ours in `v0` | the callee returns a value nobody uses: declare it `s32` |
+| `move v0, a0` first, then the argument's register from `v0` | the parameter copied to a local after the first call, `image = font; image += f();`, not `font += f()` (`sysDrawFontChar`) |
+| a loop copying records, its pointers in the wrong registers | both pointers set just before the loop, the destination's before the source's, and stepped in it (`pvrSwizzle4Page`) |
+| a product or shift by a constant not folded (`li 64; mult`) | the constant is in a variable: `s32 stride = 0x40;` |
+| a shared `return x;` tail reached from the middle of a loop | the common case is the `if` arm and the exit the `else`: `if (spare == 0) { ... } else { ...; return spare; }` (`entry_strip_header`) |
+| a value computed at the top of an outer loop's body, ours in front of the loop | compute it in the body where it is used, the compiler hoists it one level (`movSetImageTag`) |
+| `lui v0,0x1001; lw v0,-4096(v0)` for a hardware register | `volatile u32 *status = (volatile u32 *) 0x1000F000;` used for every access |
+| `di; sync.p; mfc0` loop | `DIntr` was inline: a `static inline` with the three `asm`s; `EIntr` is `asm volatile("ei")` |
+| a GS register value whose terms are OR'd in another order | one macro expression in the store (`GS_SET_TEX0`, `include/gs.h`); for your own, the order of the terms is the order of the code |
+| `movz` and `movn` pair sharing a constant 1 | `bad = 0; if (..) bad = 1; if (..) bad = 1;` |
+| an address used in and after a loop hoisted by us | the loop is a `goto again`, which the loop pass does not see (`vifPacketBegin`) |
+| a register live as far as a `printf` | an extra argument its format does not use, or fewer than it does |
+| `mov.s f2, f0` or `f12, f0` with no use | the function returns that value, or a parameter is reused for it |
+| a temporary shared by both arms of an `if` | a local of the function, set in each arm, not one per arm |
+| `return` value set up in each branch | written out there; no `goto fail` and no `if` around the whole body |
+| one of two identical shifts done twice | bit-field stores beside a plain `s32` temporary (`sceGsSetDefDBuff`) |
+
+The word-at-a-time string routines (`strlen`, `strcpy`, `memchr`, `memcpy`,
+`memset`, `strcmp` and the rest) are probably not output of this compiler: they start on
+4-aligned addresses, keep an extra copy of the incoming argument and fill delay
+slots that ours leaves empty. newlib's own source with every pragma we have
+stays at 700 to 2700.

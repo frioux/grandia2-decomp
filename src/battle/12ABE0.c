@@ -53,12 +53,12 @@ typedef struct  {
     f32 z;
     f32 w;
 } Corner0012ABE0;
-extern Ground0012ABE0 D_16D8E8;
-extern void *func_0010F410();
-extern void func_0010D470();
-extern void func_0012A910(Node0012ABE0 *, Line0012ABE0 *);
+extern Ground0012ABE0 envStage;
+extern void *BattleAlloc();
+extern void ModelCalcBounds();
+extern void EnvStageZoneInit(Node0012ABE0 *, Line0012ABE0 *);
 
-void func_0012ABE0(void) {
+void EnvStageBoundsInit(void) {
     Node0012ABE0 *node;
     Box0012ABE0 *box;
     Line0012ABE0 *line;
@@ -73,41 +73,41 @@ void func_0012ABE0(void) {
     Corner0012ABE0 low2;
     Corner0012ABE0 high2;
     count = 0;
-    for (node = D_16D8E8.below->child; node != ((void *) 0); node = node->next) {
+    for (node = envStage.below->child; node != ((void *) 0); node = node->next) {
         count++;
     }
-    D_16D8E8.belowCount = count;
-    D_16D8E8.belowBoxes = func_0010F410(count * (sizeof(Box0012ABE0)));
+    envStage.belowCount = count;
+    envStage.belowBoxes = BattleAlloc(count * (sizeof(Box0012ABE0)));
     count = 0;
-    for (node = D_16D8E8.above->child->child; node != ((void *) 0); node = node->next) {
+    for (node = envStage.above->child->child; node != ((void *) 0); node = node->next) {
         count++;
     }
-    D_16D8E8.lineCount = count;
+    envStage.lineCount = count;
     if (count > 0) {
-        D_16D8E8.lines = func_0010F410(count * (sizeof(Line0012ABE0)));
+        envStage.lines = BattleAlloc(count * (sizeof(Line0012ABE0)));
     }
     count = 0;
-    for (node = D_16D8E8.above->child->next->child; node != ((void *) 0); node = node->next) {
+    for (node = envStage.above->child->next->child; node != ((void *) 0); node = node->next) {
         count++;
     }
-    D_16D8E8.boxCount = count;
+    envStage.boxCount = count;
     if (count > 0) {
-        D_16D8E8.boxes = func_0010F410(count * (sizeof(Box0012ABE0)));
+        envStage.boxes = BattleAlloc(count * (sizeof(Box0012ABE0)));
     }
-    node = D_16D8E8.below->child;
-    box = D_16D8E8.belowBoxes;
-    for (i = 0; i < D_16D8E8.belowCount; i++, node = node->next, box++) {
-        func_0010D470(node, &low0, &high0);
+    node = envStage.below->child;
+    box = envStage.belowBoxes;
+    for (i = 0; i < envStage.belowCount; i++, node = node->next, box++) {
+        ModelCalcBounds(node, &low0, &high0);
         box->x0 = low0.x + node->x;
         box->z0 = low0.z + node->z;
         box->x1 = high0.x + node->x;
         box->z1 = high0.z + node->z;
     }
-    if (D_16D8E8.lineCount > 0) {
-        line = D_16D8E8.lines;
-        for (j = 0, node = D_16D8E8.above->child->child; (node != ((void *) 0)) && (j < D_16D8E8.lineCount); node = node->next) {
+    if (envStage.lineCount > 0) {
+        line = envStage.lines;
+        for (j = 0, node = envStage.above->child->child; (node != ((void *) 0)) && (j < envStage.lineCount); node = node->next) {
             part = &line->part;
-            func_0010D470(node, &low1, &high1);
+            ModelCalcBounds(node, &low1, &high1);
             j++;
             part->colour = node->colour;
             part->x0 = low1.x * node->width;
@@ -116,15 +116,15 @@ void func_0012ABE0(void) {
             part->z1 = high1.z * node->depth;
             part->x = node->x;
             part->z = node->z;
-            func_0012A910(node, line);
+            EnvStageZoneInit(node, line);
             line++;
         }
     }
-    if (D_16D8E8.boxCount > 0) {
-        node = D_16D8E8.above->child->next->child;
-        box = D_16D8E8.boxes;
-        for (i = 0; i < D_16D8E8.boxCount; i++, node = node->next, box++) {
-            func_0010D470(node, &low2, &high2);
+    if (envStage.boxCount > 0) {
+        node = envStage.above->child->next->child;
+        box = envStage.boxes;
+        for (i = 0; i < envStage.boxCount; i++, node = node->next, box++) {
+            ModelCalcBounds(node, &low2, &high2);
             box->x0 = low2.x + node->x;
             box->z0 = low2.z + node->z;
             box->x1 = high2.x + node->x;

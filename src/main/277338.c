@@ -6,10 +6,10 @@ extern s32 movHalfHeight;
 extern f32 movPosX;
 extern f32 movPosY;
 extern s32 movDispDirty;
-extern f32 D_0040187C;
-extern f32 D_00401880;
+extern f32 movWidth;
+extern f32 movHeight;
 extern f32 movDepth;
-extern s32 D_00401888;
+extern s32 movVisible;
 extern s32 movPauseRequest;
 extern s32 movWithSound;
 extern s32 movTextureBase;
@@ -46,9 +46,9 @@ void movPlayerSetPosition(f32 fparg0, f32 fparg1) {
     movDispDirty = 1;
 }
 
-void func_00277378(f32 fparg0, f32 fparg1) {
-    D_0040187C = fparg0;
-    D_00401880 = fparg1;
+void movPlayerSetSize(f32 fparg0, f32 fparg1) {
+    movWidth = fparg0;
+    movHeight = fparg1;
     movDispDirty = 1;
 }
 
@@ -57,8 +57,8 @@ void movPlayerSetDepth(f32 fparg0) {
     movDispDirty = 1;
 }
 
-void func_002773A0(s32 arg0) {
-    D_00401888 = arg0;
+void movPlayerSetVisible(s32 arg0) {
+    movVisible = arg0;
 }
 
 void movSetPause(s32 arg0) {

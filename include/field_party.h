@@ -1,0 +1,42 @@
+/*
+ * A party member as the field walks it about. The field names are the labels
+ * of the debug menu's party page.
+ */
+#ifndef FIELD_PARTY_H
+#define FIELD_PARTY_H
+
+#include "common.h"
+
+/* the part of a party member's model that says where it is and how it moves */
+typedef struct FieldActorModel {
+    u8 pad0[8];
+    f32 pos[3];
+    u8 pad14[0x1E];
+    u16 attr;    /* +0x32 */
+    u8 pad34[4];
+    s16 motion;  /* +0x38 */
+    u8 pad3A[6];
+    f32 frame;   /* +0x40 */
+    u8 pad44[0x20];
+    s32 texList; /* +0x64 */
+} FieldActorModel;
+
+typedef struct FieldActor {
+    u8 pad0[2];
+    s16 chrNo;
+    s8 status;
+    s8 status2;
+    s16 mode;
+    s16 attr; /* 4: collides */
+    s8 df;
+    u8 padB[5];
+    f32 speed;
+    f32 vector[3];
+    s32 direction; /* 0x10000 is a turn */
+    FieldActorModel *model;
+    s32 onTarget;
+} FieldActor;
+
+FieldActor *PartyMemberGet(s32 index);
+
+#endif

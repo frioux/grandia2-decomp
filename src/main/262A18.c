@@ -28,9 +28,9 @@ extern void njSetBlendFromAttr(u16);
 extern void njCnkSetDiffuse(u32);
 extern void njCnkSetAmbient(u32);
 extern void njCnkSetSpecular(u32);
-extern void func_00261460(s16 *);
+extern void thModifierVolumeGenerate(s16 *);
 extern Node *entry_strip_header(Node *);
-extern void func_00261998(Node *, s32, f32, s16 *, s32);
+extern void thStripGenerate(Node *, s32, f32, s16 *, s32);
 extern void scePrintf(char *, ...);
 
 /* Carry out a polygon list: state changes and runs of polygons. */
@@ -102,7 +102,7 @@ void thCnkPlistDraw(s16 *list, s32 clip) {
                 thCurrentModelCache->flags |= 0x10;
                 if (thModifierVolumeSet == 0) {
                     thModifierVolumeSet = 1;
-                    func_00261460(list);
+                    thModifierVolumeGenerate(list);
                 }
             } else {
                 scePrintf(D_003FD730, code);
@@ -133,7 +133,7 @@ void thCnkPlistDraw(s16 *list, s32 clip) {
             } else {
                 scePrintf(D_003FD758, code);
             }
-            func_00261998(node, texture, scale, list, clip);
+            thStripGenerate(node, texture, scale, list, clip);
             list += length - 1;
         }
     }

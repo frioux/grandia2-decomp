@@ -1,4 +1,3 @@
-/* score 1124. The case dispatch and one saved address register differ. */
 #include "common.h"
 #include "slots.h"
 
@@ -8,25 +7,25 @@ typedef struct Screen {
     f32 scale;
 } Screen;
 
-extern Screen D_00239E28;
-extern s8 D_00239806;
+extern Screen gFieldDisplay;
+extern s8 gDebugDisplayFrameCount;
 extern s32 D_00239818;
-extern s32 D_00239374;
-extern s32 D_00239378;
-extern s32 D_0023941C;
+extern s32 gFieldHeapFreeAtStart;
+extern s32 gFieldHeapBlockAtStart;
+extern s32 gCamMatrixStack;
 extern s32 D_00239418;
 extern u8 *gFieldWorkBuffer;
-extern u8 *D_0023AF68;
+extern u8 *gFieldNodeShapeBuffer;
 extern s32 gLibVersion;
 
-void func_001F8B28(void);
+void FieldMemLayoutInit(void);
 
 /* Sets the screen up for the video mode in use. */
 void func_001F8DF8(void) {
     s32 mode;
     f32 scale;
 
-    switch ((*(s32 (**)(void))syCblCheckBroadcastSlot)()) {
+    switch (syCblCheckBroadcast()) {
     case 1:
         scale = 1.0f;
         mode = 1;
@@ -40,22 +39,22 @@ void func_001F8DF8(void) {
         mode = 0x3A;
         break;
     }
-    gLibVersion = (*(s32 (**)(void))func_0025DA60Slot)();
-    D_00239E28.scale = scale;
-    D_00239E28.mode = mode;
-    D_00239806 = 1;
+    gLibVersion = (*(u32 (**)(void))njVersionSlot)();
+    gFieldDisplay.mode = mode;
+    gFieldDisplay.scale = scale;
+    gDebugDisplayFrameCount = 1;
     (*(void (**)(s32))func_0025D260Slot)(0x120000);
-    njChangeSystem(mode, D_00239818, D_00239806);
+    njChangeSystem(mode, D_00239818, gDebugDisplayFrameCount);
     (*(void (**)(s32, s32))func_002510C0_4Slot)(0xF, 6);
     njSetAspect(1.0f, scale);
     njInitVertexBuffer(0xFFFA0000, 0x10000, 0x2C000, 0x10000, 0x4000);
-    func_0025F2C8(&D_00239374, &D_00239378);
-    func_001F8B28();
-    njInitMatrix(D_0023941C, 0x40, 1);
+    syMallocStat(&gFieldHeapFreeAtStart, &gFieldHeapBlockAtStart);
+    FieldMemLayoutInit();
+    njInitMatrix(gCamMatrixStack, 0x40, 1);
     D_00239418 = (s32)gFieldWorkBuffer;
     (*(void (**)(u8 *, s32))njInit3DSlot)(gFieldWorkBuffer, 0x800);
-    D_0023AF68 = gFieldWorkBuffer + 0x21000;
-    (*(void (**)(void))func_002595A0Slot)();
+    gFieldNodeShapeBuffer = gFieldWorkBuffer + 0x21000;
+    (*(void (**)(u8 *))func_002595A0Slot)(gFieldNodeShapeBuffer);
     (*(void (**)(s32))njPolygonCullingSlot)(1);
     njControl3D(0);
     CamFollowRequest(0xFF);

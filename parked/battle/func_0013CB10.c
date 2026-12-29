@@ -1,4 +1,4 @@
-/* Parked: score 7776, 56 bytes longer. Draws the gate's beams; real C, register and stack choices differ. */
+/* Parked: score 7074, 56 bytes longer. Draws the gate's beams; real C, register and stack choices differ. */
 #include "common.h"
 #include "slots.h"
 
@@ -45,7 +45,7 @@ extern double D_00168DF0;
 #define Begin (*(void (**)(void))njPushMatrixExSlot)
 #define SetYaw (*(void (**)(s32, s32))njRotateYSlot)
 #define SetDepth (*(void (**)(s32))njDrawPolygon3DExStartSlot)
-#define Draw (*(void (**)(Vertex *, s32))njDrawPolygon3DExSetDataSlot)
+#define Draw (*(s32 (**)(Vertex *, s32))njDrawPolygon3DExSetDataSlot)
 #define EndBlend (*(void (**)(void))njDrawPolygon3DExEndSlot)
 
 #define COLOR(k) ((__fixunssfsi((k) * ring->alpha * bright) & 0xFF000000) + 0x467F)
@@ -82,8 +82,8 @@ void func_0013CB10(void) {
     SetYaw(0, (s32)(atan2f(btlTargetMenu->ring.position->x - btlTargetMenu->unit->x, btlTargetMenu->ring.position->z - btlTargetMenu->unit->z) * 65536.0 / D_00168DF0));
     pulse = (njSin((btlFrameCount & 0x3F) << 10) + 1.0f) * 0.5f;
     ring = &btlTargetMenu->ring;
-    dx = ring->position->x - btlTargetMenu->unit->x;
     dz = ring->position->z - btlTargetMenu->unit->z;
+    dx = ring->position->x - btlTargetMenu->unit->x;
     if (__builtin_fabsf(dx) < 0.1f) {
         dx = 0.1f;
     }
@@ -113,9 +113,9 @@ void func_0013CB10(void) {
         ALL_COLORS(color);
         v[0].x = v[2].x = v[4].x = v[6].x = v[8].x = (f32)ring->radius * ring->scale;
         v[1].x = v[3].x = v[5].x = v[7].x = v[9].x = -((f32)ring->radius * ring->scale);
+        v[0].z = v[1].z = v[4].z = v[5].z = v[8].z = v[9].z = 0.0f;
         v[2].z = v[3].z = -4.0f;
         v[6].z = v[7].z = 4.0f;
-        v[0].z = v[1].z = v[4].z = v[5].z = v[8].z = v[9].z = 0.0f;
         Draw(v, 10);
         v[1].color = v[3].color = v[5].color = v[7].color = v[9].color = 0x467F;
         v[0].x = v[1].x = v[4].x = v[5].x = v[8].x = v[9].x = (f32)ring->radius * ring->scale;
@@ -188,8 +188,8 @@ void func_0013CB10(void) {
     quad[0].x = quad[2].x = (f32)ring->radius * ring->scale;
     quad[0].z = quad[1].z = 0.0f;
     quad[1].x = quad[3].x = (f32)-ring->radius * ring->scale;
-    quad[0].y = quad[1].y = quad[2].y = quad[3].y = 0.0f;
     quad[2].z = quad[3].z = length * ring->scale;
+    quad[0].y = quad[1].y = quad[2].y = quad[3].y = 0.0f;
     color = (((__fixunssfsi(ring->alpha * 2684354560.0f) & 0xFF000000) | (__fixunssfsi(pulse * 8388608.0f) & 0xFF0000)) | 0x80E0)
         + ((__fixunssfsi(pulse * 16.0f) & 0xFF) + (__fixunssfsi(pulse * 16384.0f) & 0xFF00));
     quad[0].color = quad[1].color = color;

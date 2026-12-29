@@ -1,0 +1,23 @@
+#include "common.h"
+#include "field_draw.h"
+#include "slots.h"
+
+typedef struct {
+    u8 unk0[8];
+    f32 x;
+    f32 top;
+    f32 bottom;
+} Mode;
+
+extern const Mode titleScreenScale[];
+extern s32 titleScreenScaleIndex;
+
+void DrawSpriteScaled(NJS_SPRITE *sprite, s32 n, f32 pri, u32 attr) {
+    NJS_SPRITE copy = *sprite;
+
+    copy.p.x *= titleScreenScale[titleScreenScaleIndex].x;
+    copy.sx *= titleScreenScale[titleScreenScaleIndex].x;
+    copy.p.y *= titleScreenScale[titleScreenScaleIndex].bottom;
+    copy.sy *= titleScreenScale[titleScreenScaleIndex].bottom;
+    njDrawSprite2D(&copy, n, pri, attr);
+}

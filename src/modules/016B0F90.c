@@ -12,7 +12,7 @@ extern s32 func_016B13D0(s32, s32);
 extern s32 func_016B2F98();
 extern s32 func_016B31C8();
 
-void func_016B0F90(s32 a0) {
+void FxMod16BUpdate(s32 a0) {
     s32 v4;
     s32 v8;
     s32 vC;
@@ -74,7 +74,7 @@ void func_016B0F90(s32 a0) {
             M(s32, v8, 0x50)++;
             M(s32, v8, 0x54) = 0;
             CameraStart(1, 128, 0, 0);
-            func_0011DEB0(v8, 0);
+            BtlUnitHitAreaTargets(v8, 0);
             M(s32, a0, 0xc) = 0;
             M(s32, a0, 0x8)++;
         }

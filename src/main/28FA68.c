@@ -1,5 +1,7 @@
 /* Sony PS2 SDK library code: see THIRD_PARTY.md. */
 #include "common.h"
+#include "gs.h"
+/* G: 8 */
 
 /* libvu0, from sceVu0DropShadowMatrix on. */
 
@@ -239,4 +241,33 @@ void sceVpu0Reset(void) {
         "sync.p\n");
     *(volatile s128 *)0x10004000 = sceVpu0ResetPacket[0];
     *(volatile s128 *)0x10004000 = sceVpu0ResetPacket[1];
+}
+
+
+extern s32 dbgFontTbp;
+extern s32 dbgFontCbp;
+
+/* The GS settings the debug font is drawn with: its two textures. */
+u64 *dbgFontSetup(u64 *p, s64 alpha) {
+    p[0] = 0x1000000000000009UL;
+    p[1] = 0xE;
+    p[2] = 0;
+    p[3] = 0x3F;
+    p[4] = GS_SET_TEX0(dbgFontTbp, 2, 0x13, 10, 10, 1, 0, dbgFontCbp, 2, 0, 0, 4);
+    p[5] = 6;
+    p[6] = GS_SET_TEX0(dbgFontTbp, 2, 0x14, 10, 10, 1, 0, dbgFontCbp, 2, 0, alpha, 0);
+    p[7] = 6;
+    p[8] = 0;
+    p[9] = 0x14;
+    p[10] = 0x8000000000UL;
+    p[11] = 0x3B;
+    p[12] = 0x6000200000UL;
+    p[13] = 8;
+    p[14] = 0x44;
+    p[15] = 0x42;
+    p[16] = 0;
+    p[17] = 0x7F;
+    p[18] = 1;
+    p[19] = 0x1A;
+    return p + 20;
 }

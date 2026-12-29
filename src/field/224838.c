@@ -7,7 +7,7 @@ typedef struct  {
     f32 z;
 } S224838Vec;
 
-s32 func_00224838(S224838Vec *tri, S224838Vec *at, f32 *height) {
+s32 FldRainTriHeight(S224838Vec *tri, S224838Vec *at, f32 *height) {
     f32 ax;
     f32 ay;
     f32 az;
@@ -51,7 +51,7 @@ typedef struct {
 extern S249738 D_249738[4];
 extern S212DB8 *CamGet(void);
 
-void func_002249A0(void) {
+void FldRainDropQuadBuild(void) {
     S212DB8 *cam;
     S249738 b;
     S249738 a;

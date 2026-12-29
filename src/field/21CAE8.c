@@ -10,7 +10,7 @@ typedef struct {
     S21CAE8Script *script;
 } S21CAE8;
 
-s16 *func_0021CAE8(S21CAE8 *arg0, s32 arg1) {
+s16 *ChunkFindStrip(S21CAE8 *arg0, s32 arg1) {
     s16 *p;
     s32 count;
     s32 op;

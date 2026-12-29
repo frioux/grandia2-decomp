@@ -12,7 +12,7 @@ extern Layout gFldTreasurePool;
 extern void MdlPoolSelect(Layout *);
 extern s32 MdlPoolLayout();
 
-s32 func_0020E680(s32 base) {
+s32 FldTreasurePoolInit(s32 base) {
     MdlPoolSelect(&gFldTreasurePool);
     gFldTreasurePool.unk0 = 0x46;
     gFldTreasurePool.unk4 = 0x80;

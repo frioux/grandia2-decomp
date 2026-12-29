@@ -17,7 +17,7 @@ typedef struct  {
     f32 x;
     f32 y;
 } S23B2D8;
-extern S23B2D8 D_0023B2D8[];
+extern S23B2D8 gWipeSlideTable[];
 extern S22A810Vert *gFieldWorkBuffer;
 
 void WipeDrawSlideFast(S22A810 *obj) {
@@ -25,8 +25,8 @@ void WipeDrawSlideFast(S22A810 *obj) {
     f32 amount = obj->amount;
     f32 width = amount * 40.0f;
     s32 row = ((obj->kind << 1) & 2) + (obj->frame & 1);
-    f32 scale = D_0023B2D8[row].x;
-    f32 base = D_0023B2D8[row].y;
+    f32 scale = gWipeSlideTable[row].x;
+    f32 base = gWipeSlideTable[row].y;
     f32 top = 0.0f;
     f32 left;
     f32 right;

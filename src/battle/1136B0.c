@@ -75,12 +75,12 @@ extern char D_00167188[];
 extern char D_00167190[];
 extern char D_001671A8[];
 extern char D_001671C0[];
-extern void func_0010E350(s32, s32);
+extern void DbgBtlPrintCursor(s32, s32);
 
 #define PRINT ((s32 (*)(s32, const char *, ...)) *(s32 *)njPrintSlot)
 
 /* The debug menu's page for a unit's attacks. */
-void func_001136B0(void) {
+void DbgBtlParTestPage(void) {
     Attack001136B0 *attack;
     f32 step;
     Unit001136B0 *unit;
@@ -191,14 +191,14 @@ void func_001136B0(void) {
         attack->flags ^= 1 << btlDebugColumn;
     }
     if (btlDebugCursor == 0) {
-        func_0010E350(1, 9);
+        DbgBtlPrintCursor(1, 9);
     } else if (btlDebugCursor < 10) {
-        func_0010E350(1, btlDebugCursor + 10);
+        DbgBtlPrintCursor(1, btlDebugCursor + 10);
     } else if (btlDebugCursor == 17) {
-        func_0010E350(0x15, 0x12);
+        DbgBtlPrintCursor(0x15, 0x12);
         PRINT(((0x25 - btlDebugColumn) << 16) | 0x13, D_00166D78);
     } else {
-        func_0010E350(0x15, btlDebugCursor + 1);
+        DbgBtlPrintCursor(0x15, btlDebugCursor + 1);
     }
     PRINT(0x3000B, D_00167088, attack->unk18);
     PRINT(0x3000C, D_00167098, attack->unk1A);

@@ -41,7 +41,7 @@ void func_01074D68(s32 a0) {
     }
     vC = M(s32, a0, 0x120);
     v8 = M(s32, vC, 0x28);
-    M(Block52, v4, 148) = *(Block52 *)(func_0010DB10(M(s32, a0, 0x20), ((u8 *)&v8)));
+    M(Block52, v4, 148) = *(Block52 *)(ModelNodeGet(M(s32, a0, 0x20), ((u8 *)&v8)));
     M(s32, v4, 0xc4) = 0;
     M(s32, v4, 0x94) = ((M(s32, v4, 0x94)) & 0xfffffff8);
     M(f32, v4, 0x9c) = M(f32, v4, 0x88);
@@ -51,10 +51,10 @@ void func_01074D68(s32 a0) {
     M(s32, v4, 0xac) = ((M(s32, a0, 0xa8)) + 0x4000);
     M(s32, v4, 0xb0) = 0;
     M(s32, v4, 0xc8) = 3;
-    M(s32, v4, 0x15c) = func_001217A0(0x50000);
-    func_00121A68(M(s32, v4, 0x15c), M(f32, v4, 0x88), 1e+02f, M(f32, v4, 0x8c));
-    func_00121B18(M(s32, v4, 0x15c), 1.0f, 3.0f, 1.0f, 0.6f);
-    func_00121B68(M(s32, v4, 0x15c), 8e+02f, 2e+03f);
-    func_00125098(M(s32, v4, 0x15c));
+    M(s32, v4, 0x15c) = EnvLightAlloc(0x50000);
+    EnvLightSetPosition(M(s32, v4, 0x15c), M(f32, v4, 0x88), 1e+02f, M(f32, v4, 0x8c));
+    EnvLightSetColor(M(s32, v4, 0x15c), 1.0f, 3.0f, 1.0f, 0.6f);
+    EnvLightSetRange(M(s32, v4, 0x15c), 8e+02f, 2e+03f);
+    EnvShadowSetLightSlot(M(s32, v4, 0x15c));
     M(s32, v4, 0x160) = 0;
 }

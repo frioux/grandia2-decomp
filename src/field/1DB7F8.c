@@ -1,8 +1,8 @@
 #include "common.h"
 #include "field_mapwall.h"
 
-extern s32 D_00246DDC;
-extern s32 D_00246DD8;
+extern s32 gMapWallPoolBase;
+extern s32 gMapWallPoolTop;
 
 /* Puts the empty list at `buffer` and returns the memory after it. */
 void *MapWallInit(void *buffer) {
@@ -12,8 +12,8 @@ void *MapWallInit(void *buffer) {
 }
 
 void MapWallClear(void) {
-    s32 start = D_00246DDC;
+    s32 start = gMapWallPoolBase;
 
     mapWallList->count = 0;
-    D_00246DD8 = start;
+    gMapWallPoolTop = start;
 }

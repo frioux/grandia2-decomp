@@ -7,14 +7,14 @@ u8 *ScreenDimGet(void) {
 }
 
 extern u8 gScreenFade[];
-extern u8 D_0023B280[];
+extern u8 gScreenFadeExtra[];
 
 u8 *ScreenFadeGetRecord(s32 arg0) {
     if (arg0 == 0) {
         return gScreenFade;
     }
     if (arg0 == 1) {
-        return D_0023B280;
+        return gScreenFadeExtra;
     }
     return 0;
 }

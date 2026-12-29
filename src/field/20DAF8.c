@@ -4,13 +4,13 @@ extern void MdlPoolSelect();
 extern s32 MdlPoolLayout();
 extern s32 *fldModelTable;
 extern s32 gFldModelPool;
-extern s32 D_248B58;
+extern s32 gFldObjList;
 
 s32 FldObjInit(s32 arg0) {
     s32 *new_var; /* matching quirk */
-    fldModelTable = &D_248B58;
-    new_var = ((u8 *) (&D_248B58)) + (-0x74A8);
-    new_var = &D_248B58;
+    fldModelTable = &gFldObjList;
+    new_var = ((u8 *) (&gFldObjList)) + (-0x74A8);
+    new_var = &gFldObjList;
     *((s32 *) new_var) = 0;
     MdlPoolSelect(&gFldModelPool);
     new_var = (s32 *) (((u8 *) (&gFldModelPool)) + 8);

@@ -14,6 +14,7 @@ s32 FieldAfsOpenRetry(s32, s32);
 void FieldAfsReadStart(s32, s32, u8 *);
 s32 FieldAfsGetState(s32);
 
+/* loads the two palettes, and a copy of the first at a quarter of its colour */
 void MenuLoadPalettes(void) {
     Palette palette;
     s32 i;
@@ -30,7 +31,7 @@ void MenuLoadPalettes(void) {
             palette.count = *((u16 *) buffer);
             buffer += 2;
             palette.colours = (u32 *) buffer;
-            (*((void (**)(s32, s16, u32 *)) func_0025CFF0Slot))(i << 8, palette.count, palette.colours);
+            (*((void (**)(s32, s16, u32 *)) njSetPaletteDataCurrentModeSlot))(i << 8, palette.count, palette.colours);
             if (i == 0) {
                 s32 j;
                 u16 count = palette.count;
@@ -38,7 +39,7 @@ void MenuLoadPalettes(void) {
                     u32 c = palette.colours[j];
                     palette.colours[j] = (((c & 0xFF000000) | (((c & 0xFF0000) >> 2) & 0xFF0000)) + ((c >> 2) & 0x3F00)) + ((c & 0xFF) >> 2);
                 }
-                (*((void (**)(s32, s16, u32 *)) func_0025CFF0Slot))(0x200, palette.count, palette.colours);
+                (*((void (**)(s32, s16, u32 *)) njSetPaletteDataCurrentModeSlot))(0x200, palette.count, palette.colours);
             }
         }
         njSetPaletteBankNumG(0x89000001, 0);

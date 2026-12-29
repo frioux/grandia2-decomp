@@ -1,22 +1,22 @@
 #include "common.h"
 #include "slots.h"
 
-extern void func_00219AF8();
-extern void func_00219D98(s32);
-extern void func_0021A170(s32);
+extern void FldPointLightApplyEasy();
+extern void FldPointLightApplySimple(s32);
+extern void FldPointLightApplyGa(s32);
 
-void func_00219A90(s32 arg0, s32 arg1) {
+void FldPointLightApplyToModel(s32 arg0, s32 arg1) {
     s32 temp_s0;
 
     temp_s0 = arg0 & 6;
     if (temp_s0 == 0) {
-        func_00219AF8(arg1);
+        FldPointLightApplyEasy(arg1);
     }
     if (temp_s0 == 2) {
-        func_00219D98(arg1);
+        FldPointLightApplySimple(arg1);
     }
     if (temp_s0 == 4) {
-        func_0021A170(arg1);
+        FldPointLightApplyGa(arg1);
     }
 }
 
@@ -47,25 +47,25 @@ typedef struct  {
     u8 pad0[8];
     S219AF8Part parts[1];
 } S219AF8Model;
-extern S219AF8Camera *D_00249458;
+extern S219AF8Camera *gFldLightViewList;
 extern u8 *gFldPointLights;
-extern s8 D_0023AF16;
-extern s16 D_0023AF1E;
-extern f32 D_0023AF34;
-extern f32 D_0023AF38;
-extern S219AF8Item *D_0023AF5C;
+extern s8 gModelLightDimStep;
+extern s16 gModelSpecularLevel;
+extern f32 gFldLightDiffuseIntensity;
+extern f32 gFldLightAmbientIntensity;
+extern S219AF8Item *gModelLightList;
 
-void func_00219AF8(void) {
+void FldPointLightApplyEasy(void) {
     f32 scale;
     s32 matrix;
     s32 count;
     S219AF8Item *item;
-    scale = D_0023AF34 * ((4 - D_0023AF16) * 0.25f);
-    if (D_0023AF5C == 0) {
+    scale = gFldLightDiffuseIntensity * ((4 - gModelLightDimStep) * 0.25f);
+    if (gModelLightList == 0) {
         f32 *v;
-        njCnkSetEasyLightIntensity(scale + (D_0023AF1E * 0.333f), D_0023AF38);
-        njCnkSetEasyLight(D_00249458->position[0], D_00249458->position[1], D_00249458->position[2]);
-        if (0.0f < D_0023AF34) {
+        njCnkSetEasyLightIntensity(scale + (gModelSpecularLevel * 0.333f), gFldLightAmbientIntensity);
+        njCnkSetEasyLight(gFldLightViewList->position[0], gFldLightViewList->position[1], gFldLightViewList->position[2]);
+        if (0.0f < gFldLightDiffuseIntensity) {
             v = (f32 *) (gFldPointLights + 0x78);
         } else {
             v = (f32 *) (gFldPointLights + 0x30);
@@ -82,13 +82,13 @@ void func_00219AF8(void) {
     njUnitMatrix(0);
     {
         S219AF8Camera *camera;
-        camera = D_00249458;
+        camera = gFldLightViewList;
         njCnkSetEasyMultiLightColor(1, scale * ((f32 *) gFldPointLights)[30], scale * ((f32 *) gFldPointLights)[31], scale * ((f32 *) gFldPointLights)[32]);
         njCnkSetEasyMultiLightVector(camera->position[0], camera->position[1], camera->position[2]);
     }
     njCnkSetEasyMultiLightSwitch(1, 1);
-    if (D_0023AF5C != 0) {
-        item = D_0023AF5C;
+    if (gModelLightList != 0) {
+        item = gModelLightList;
         matrix = 2;
         do {
             S219AF8Part *part = &((S219AF8Model *) gFldPointLights)->parts[item->part];

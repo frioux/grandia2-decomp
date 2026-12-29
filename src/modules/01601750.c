@@ -128,7 +128,7 @@ void func_01601750(s32 a0) {
         *(Block12 *)((u8 *)&v70) = M(Block12, vC, 128);
         *(Block12 *)((u8 *)&v60) = *(Block12 *)((u8 *)&v70);
         *(Block12 *)((u8 *)&v50) = *(Block12 *)((u8 *)&v60);
-        v84 = (func_00118688(v8) - func_00118738(v8));
+        v84 = (BtlUnitTop(v8) - BtlUnitBottom(v8));
         v54 = M(f32, UnitPartPosition(v8, 1), 0x4);
         v64 = (M(f32, UnitPartPosition(v8, 1), 0x4) + (v84 * 3.0f));
         v90 = (v4 + 32);
@@ -167,7 +167,7 @@ void func_01601750(s32 a0) {
         v68 = (v4 + 12);
         v6C = ((u8 *)&vC0);
         vE0 = M(f32, vC, 0x80);
-        vE4 = (func_00118688(v154) * 2.0f);
+        vE4 = (BtlUnitTop(v154) * 2.0f);
         if (7e+02f < vE4) {
             vE4 = 7e+02f;
         }

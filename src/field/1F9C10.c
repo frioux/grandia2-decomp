@@ -1,9 +1,9 @@
 #include "common.h"
 
 extern volatile s32 gFieldVSyncCount;
-extern volatile s32 D_00239814;
+extern volatile s32 gFieldVSyncTotal;
 
 void FieldVSyncHandler(void) {
     gFieldVSyncCount += 1;
-    D_00239814 += 1;
+    gFieldVSyncTotal += 1;
 }

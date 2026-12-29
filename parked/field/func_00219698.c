@@ -29,13 +29,13 @@ typedef struct  {
     u8 pad0[8];
     S219AF8Part parts[1];
 } S219AF8Model;
-extern S219AF8Camera *D_00249458;
+extern S219AF8Camera *gFldLightViewList;
 extern u8 *gFldPointLights;
-extern s8 D_0023AF16;
-extern s16 D_0023AF1E;
-extern f32 D_0023AF34;
-extern f32 D_0023AF38;
-extern S219AF8Item *D_0023AF5C;
+extern s8 gModelLightDimStep;
+extern s16 gModelSpecularLevel;
+extern f32 gFldLightDiffuseIntensity;
+extern f32 gFldLightAmbientIntensity;
+extern S219AF8Item *gModelLightList;
 
 typedef struct  {
     u8 pad0[3];
@@ -56,11 +56,11 @@ void func_00219698(void) {
     f32 angle;
     S219698Source *src;
     S219AF8Item *item;
-    scale = D_0023AF34 * ((4 - D_0023AF16) * 0.25f);
+    scale = gFldLightDiffuseIntensity * ((4 - gModelLightDimStep) * 0.25f);
     src = (S219698Source *) (gFldPointLights + 0x50);
     dir = (f32 *) gFldPointLights;
     visible = ((u8 *) dir)[0x53] & 1;
-    njCnkSetEasyLightIntensity(scale, D_0023AF38);
+    njCnkSetEasyLightIntensity(scale, gFldLightAmbientIntensity);
     njCnkSetEasyLightColor(dir[30], dir[31], dir[32]);
     x = src->scale[0] * scale;
     y = src->scale[1] * scale;
@@ -68,13 +68,13 @@ void func_00219698(void) {
     njCnkSetEasyMultiLightColor(1, x, y, z);
     njCnkSetGaMultiLightColor(1, x, y, z);
     count = 1;
-    if (D_0023AF5C != 0) {
+    if (gModelLightList != 0) {
         njPushMatrixEx();
         count = 0x6C;
         matrix = 2;
         njUnitMatrix(0);
         {
-            S219AF8Camera *camera = D_00249458;
+            S219AF8Camera *camera = gFldLightViewList;
             x = *((f32 *) (((u8 *) camera) + 0x68));
             y = *((f32 *) (((u8 *) camera) + count));
             z = *((f32 *) (((u8 *) camera) + 0x70));
@@ -82,7 +82,7 @@ void func_00219698(void) {
             njCnkSetEasyMultiLightVector(camera->position[0], camera->position[1], camera->position[2]);
         }
         njCnkSetEasyMultiLightSwitch(1, 1);
-        item = D_0023AF5C;
+        item = gModelLightList;
         if (item != 0) {
             do {
                 S219AF8Part *part = &((S219AF8Model *) gFldPointLights)->parts[item->part];
@@ -107,7 +107,7 @@ void func_00219698(void) {
         matrix = 2;
         njCnkSetEasyMultiLightMatrices();
         njPopMatrixEx();
-        item = D_0023AF5C;
+        item = gModelLightList;
         if (item != 0) {
             do {
                 S219AF8Part *part = &((S219AF8Model *) gFldPointLights)->parts[item->part];
@@ -128,7 +128,7 @@ void func_00219698(void) {
             while (item != 0);
         }
     } else {
-        njCnkSetEasyLight((*D_00249458).position[0], D_00249458->position[1], D_00249458->position[2]);
+        njCnkSetEasyLight((*gFldLightViewList).position[0], gFldLightViewList->position[1], gFldLightViewList->position[2]);
     }
     njPushMatrixEx();
     njUnitMatrix(0);

@@ -49,9 +49,9 @@ typedef struct {
     s8 bonus[5];
 } Member;
 
-extern u8 *mapModelTable;
-extern SkillTable *D_0023A378;
-extern Effect *D_0023A384[];
+extern u8 *gItemTable;
+extern SkillTable *gSetSkillBookTable;
+extern Effect *gSetSkillTable[];
 
 Member *MemberRecalcStats(Member *m, s16 slot, s16 item, s16 level, s16 mode) {
     s16 hp = m->maxHp;
@@ -62,10 +62,10 @@ Member *MemberRecalcStats(Member *m, s16 slot, s16 item, s16 level, s16 mode) {
     }
     while (0);
     if (mode == 0) {
-        Item *items = (Item *) mapModelTable;
+        Item *items = (Item *) gItemTable;
         Item *it = &items[item];
         Skill *skill = (Skill *) (((u8 *) items) + it->skill);
-        SkillTable *table = &D_0023A378[skill->table];
+        SkillTable *table = &gSetSkillBookTable[skill->table];
         if (table->level[level][1] == 0) {
             level = 0;
             item = 0;
@@ -77,11 +77,11 @@ Member *MemberRecalcStats(Member *m, s16 slot, s16 item, s16 level, s16 mode) {
     }
     for (i = 0; i < m->count; i++) {
         if (m->item[i] != 0) {
-            Item *items = (Item *) mapModelTable;
+            Item *items = (Item *) gItemTable;
             Item *it = &items[m->item[i]];
             Skill *skill = (Skill *) (((u8 *) items) + it->skill);
-            SkillTable *table = &D_0023A378[skill->table];
-            Effect *e = &D_0023A384[0][table->level[m->level[i]][0]];
+            SkillTable *table = &gSetSkillBookTable[skill->table];
+            Effect *e = &gSetSkillTable[0][table->level[m->level[i]][0]];
             f32 rate = 100.0f;
             f32 total = 100.0f;
             s32 j;

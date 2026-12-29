@@ -17,8 +17,8 @@ void func_015F1318(s32 a0, s32 a1, s32 a2, s32 a3) {
         if (a1 >= 15) {
             M(s32, v14, 0x1c)++;
             M(s32, v14, 0x24) = (a1 * 4);
-            func_00126978(160, 0.5f, 0.0f, 0.5f, 0.0f, 1);
-            func_001269F8(-1.3333435f, -1.0f);
+            BtlCamShakeStart(160, 0.5f, 0.0f, 0.5f, 0.0f, 1);
+            BtlCamShakeSetMoviePos(-1.3333435f, -1.0f);
         }
         break;
     case 2:
@@ -31,15 +31,15 @@ void func_015F1318(s32 a0, s32 a1, s32 a2, s32 a3) {
     case 3:
         if (a1 >= 121) {
             M(s32, v14, 0x1c)++;
-            func_00126978(172, 0.0f, 5.0f, 0.0f, 0.0f, 1);
-            func_001269F8(-6.666687f, -5.0f);
+            BtlCamShakeStart(172, 0.0f, 5.0f, 0.0f, 0.0f, 1);
+            BtlCamShakeSetMoviePos(-6.666687f, -5.0f);
         }
         break;
     case 4:
         if (a1 >= 140) {
             M(s32, v14, 0x1c)++;
-            func_00126978(68, 5.0f, 0.5f, 0.0f, 0.5f, 1);
-            func_001269F8(-6.666687f, -5.0f);
+            BtlCamShakeStart(68, 5.0f, 0.5f, 0.0f, 0.5f, 1);
+            BtlCamShakeSetMoviePos(-6.666687f, -5.0f);
         }
         break;
     case 5:
@@ -52,7 +52,7 @@ void func_015F1318(s32 a0, s32 a1, s32 a2, s32 a3) {
     case 6:
         if (a1 >= 179) {
             M(s32, v14, 0x1c)++;
-            (*(s32 (**)(s32, s32, s32, s32))func_00117848Slot)(1, 0x6080ffff, 0x80ffff, 64);
+            (*(s32 (**)(s32, s32, s32, s32))BtlFadeStartSlot)(1, 0x6080ffff, 0x80ffff, 64);
         }
         break;
     case 7:

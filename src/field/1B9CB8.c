@@ -7,7 +7,7 @@ typedef struct {
 } Fighter;
 extern NJS_TEXLIST gMenuTexList;
 extern NJS_TEXANIM gMenuDigitAnim[];
-extern NJS_TEXANIM D_00241E68[];
+extern NJS_TEXANIM gMenuElementIconAnim[];
 
 /* the status icons of one character */
 void MenuDrawMemberAilments(Fighter *fighter, f32 x, f32 y) {
@@ -29,7 +29,7 @@ void MenuDrawMemberAilments(Fighter *fighter, f32 x, f32 y) {
         DrawSprite2D(&sprite, 21, -16.0f, 0x22);
         return;
     }
-    sprite.tanim = D_00241E68;
+    sprite.tanim = gMenuElementIconAnim;
     if (fighter->status & 0x80) {
         DrawSprite2D(&sprite, 7, -16.0f, 0x22);
         return;

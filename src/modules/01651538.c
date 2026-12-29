@@ -17,9 +17,9 @@ void func_01651538(s32 a0, s32 a1) {
     f32 v2C;
     v8 = (a0 + 48);
     vC = M(s32, M(s32, a0, 0x4), 0x2c);
-    func_00117D18(M(s32, M(s32, vC, 0x4), 0x4), M(s16, a0, 0xdc), M(s16, a0, 0xe0));
+    ModelPlistScrollUv(M(s32, M(s32, vC, 0x4), 0x4), M(s16, a0, 0xdc), M(s16, a0, 0xe0));
     vC = M(s32, vC, 0x30);
-    func_00117D18(M(s32, M(s32, vC, 0x4), 0x4), M(s16, a0, 0xe4), M(s16, a0, 0xe8));
+    ModelPlistScrollUv(M(s32, M(s32, vC, 0x4), 0x4), M(s16, a0, 0xe4), M(s16, a0, 0xe8));
     M(s32, a0, 0xec) = ((M(s32, a0, 0xec)) + (M(s32, a0, 0xd4)));
     M(s32, a0, 0xf0) = ((M(s32, a0, 0xf0)) + (M(s32, a0, 0xd8)));
     switch (M(s32, a0, 0x198)) {

@@ -13,7 +13,7 @@ typedef struct {
 extern NJS_TEXANIM D_002410E0[];
 extern void func_001BE838(NJS_SPRITE *sprite, Number *number);
 
-s32 func_00180B08(s32 value, u8 *digits) {
+s32 SplitDigits(s32 value, u8 *digits) {
     s32 three;
     s32 small;
     s32 rest = value;

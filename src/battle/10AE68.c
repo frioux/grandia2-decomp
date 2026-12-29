@@ -15,7 +15,7 @@ typedef struct {
 } List10AE68;
 
 /* Makes room for `count` items and their drawing order. */
-void func_0010AE68(List10AE68 *list, s32 count) {
+void BtlSortListAlloc12(List10AE68 *list, s32 count) {
     s32 order;
 
     list->items = (Item10AE68 *)memAlloc(count * sizeof(Item10AE68));

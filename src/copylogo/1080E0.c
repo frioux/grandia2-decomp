@@ -1,14 +1,15 @@
 #include "common.h"
+#include "field_draw.h"
 #include "slots.h"
 
-extern u16 D_0010AC9C;
-extern void *D_00108970;
-extern u8 D_00108978[];
-extern u8 D_00108940[];
-extern u8 D_00108900[];
-extern void func_001085E8(s8 state, f32 step);
+extern u16 gLogoNumber;
+extern void *gLogoTexBuffer;
+extern u8 gLogoTexMemList[];
+extern u8 gLogoTexName[];
+extern u8 gLogoTexList[];
+extern void FadeStart(s8 state, f32 step);
 
-void func_001080E0(void) {
+void LogoLoad(void) {
     s32 height = 0x38;
     f32 scale;
 
@@ -32,27 +33,27 @@ void func_001080E0(void) {
     njInitVertexBuffer(0x27100, 0, 0x27100, 0, 0);
     (*(void (**)(char *))gdFsChangeDirSlot)(STR_0010AD00);
     gdFsChangeDir(STR_0010AD08);
-    (*(void (**)(void *, s32))njInitTextureSlot)(D_00108978, 0x80);
-    D_00108970 = (*(void *(**)(s32))memAllocSlot)(0x100020);
-    njInitTextureBuffer(D_00108970, 0x100020);
-    switch (D_0010AC9C) {
+    (*(void (**)(void *, s32))njInitTextureSlot)(gLogoTexMemList, 0x80);
+    gLogoTexBuffer = (*(void *(**)(s32))memAllocSlot)(0x100020);
+    njInitTextureBuffer(gLogoTexBuffer, 0x100020);
+    switch (gLogoNumber) {
     case 0:
-        (*(void (**)(void *, char *, s32, s32))njSetTextureNameSlot)(D_00108940, STR_0010AD10, 0, 0x800000);
+        (*(void (**)(void *, char *, s32, s32))njSetTextureNameSlot)(gLogoTexName, STR_0010AD10, 0, 0x800000);
         break;
     case 1:
-        (*(void (**)(void *, char *, s32, s32))njSetTextureNameSlot)(D_00108940, STR_0010AD20, 0, 0x800000);
+        (*(void (**)(void *, char *, s32, s32))njSetTextureNameSlot)(gLogoTexName, STR_0010AD20, 0, 0x800000);
         break;
     case 2:
-        (*(void (**)(void *, char *, s32, s32))njSetTextureNameSlot)(D_00108940, STR_0010AD30, 0, 0x800000);
+        (*(void (**)(void *, char *, s32, s32))njSetTextureNameSlot)(gLogoTexName, STR_0010AD30, 0, 0x800000);
         break;
     }
-    if ((*(s32 (**)(void *))njLoadTextureSlot)(D_00108900) == -1) {
-        memFree(D_00108970);
+    if ((*(s32 (**)(void *))njLoadTextureSlot)(gLogoTexList) == -1) {
+        memFree(gLogoTexBuffer);
         IpPanelUpdate();
         syBtExit();
     }
-    memFree(D_00108970);
-    njSetTexture(D_00108900);
+    memFree(gLogoTexBuffer);
+    njSetTexture(gLogoTexList);
     njFogDisable();
-    func_001085E8(-1, 0.0f);
+    FadeStart(-1, 0.0f);
 }

@@ -27,7 +27,7 @@ typedef struct ExitChr {
     ExitModel *model;
 } ExitChr;
 
-extern s32 D_00239424;
+extern s32 gFieldPlayFrames;
 
 void OccEnd(OccEntry *);
 ExitChr *PartyMemberGet(s32);
@@ -49,7 +49,7 @@ void OccMapJumpForwardStart(OccEntry *o) {
     s32 time;
     f32 pos[3];
 
-    if (D_00239424 < 10) {
+    if (gFieldPlayFrames < 10) {
         OccEnd(o);
         return;
     }

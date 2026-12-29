@@ -23,7 +23,7 @@ void func_01202018(s32 a0) {
         break;
     case 3:
         vC = PackEntry(*(s32 *)(*(s32 *)btlReadBufferPtr), 0);
-        *(s32 *)v4 = func_0010F748(((u8 *)&vC));
+        *(s32 *)v4 = BtlChunkUnpackAlloc(((u8 *)&vC));
         M(s32, v4, 0x4) = PackEntryCopy(*(s32 *)(*(s32 *)btlReadBufferPtr), 1);
         M(s32, v4, 0x20)++;
         break;
@@ -34,26 +34,26 @@ void func_01202018(s32 a0) {
         break;
     case 5:
         vC = PackEntry(*(s32 *)(*(s32 *)btlReadBufferPtr), 4);
-        M(s32, v4, 0xc) = func_0010F748(((u8 *)&vC));
-        M(s32, v4, 0x8) = func_0010F748(((u8 *)&vC));
+        M(s32, v4, 0xc) = BtlChunkUnpackAlloc(((u8 *)&vC));
+        M(s32, v4, 0x8) = BtlChunkUnpackAlloc(((u8 *)&vC));
         *(s32 *)(M(s32, v4, 0x8)) = ((*(s32 *)(M(s32, v4, 0x8))) & 0xfffffff8);
-        func_0010F878(*(s32 *)(*(s32 *)btlReadBufferPtr), M(s32, v4, 0xc));
+        BtlTexListLoadPack(*(s32 *)(*(s32 *)btlReadBufferPtr), M(s32, v4, 0xc));
         M(s32, v4, 0x20)++;
         break;
     case 6:
         vC = PackEntry(*(s32 *)(*(s32 *)btlReadBufferPtr), 5);
-        M(s32, v4, 0x14) = func_0010F748(((u8 *)&vC));
-        M(s32, v4, 0x10) = func_0010F748(((u8 *)&vC));
+        M(s32, v4, 0x14) = BtlChunkUnpackAlloc(((u8 *)&vC));
+        M(s32, v4, 0x10) = BtlChunkUnpackAlloc(((u8 *)&vC));
         *(s32 *)(M(s32, v4, 0x10)) = ((*(s32 *)(M(s32, v4, 0x10))) & 0xfffffff8);
-        func_0010F878(*(s32 *)(*(s32 *)btlReadBufferPtr), M(s32, v4, 0x14));
+        BtlTexListLoadPack(*(s32 *)(*(s32 *)btlReadBufferPtr), M(s32, v4, 0x14));
         M(s32, v4, 0x20)++;
         break;
     case 7:
         vC = PackEntry(*(s32 *)(*(s32 *)btlReadBufferPtr), 6);
-        M(s32, v4, 0x1c) = func_0010F748(((u8 *)&vC));
-        M(s32, v4, 0x18) = func_0010F748(((u8 *)&vC));
+        M(s32, v4, 0x1c) = BtlChunkUnpackAlloc(((u8 *)&vC));
+        M(s32, v4, 0x18) = BtlChunkUnpackAlloc(((u8 *)&vC));
         *(s32 *)(M(s32, v4, 0x18)) = ((*(s32 *)(M(s32, v4, 0x18))) & 0xfffffff8);
-        func_0010F878(*(s32 *)(*(s32 *)btlReadBufferPtr), M(s32, v4, 0x1c));
+        BtlTexListLoadPack(*(s32 *)(*(s32 *)btlReadBufferPtr), M(s32, v4, 0x1c));
         M(s32, v4, 0x20)++;
         break;
     case 8:

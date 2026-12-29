@@ -3,7 +3,7 @@
 
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
-extern s32 func_01782788(s32, s32);
+extern s32 FxMod178Spawn(s32, s32);
 
 void func_017824A0(s32 a0) {
     s32 v4;
@@ -28,7 +28,7 @@ void func_017824A0(s32 a0) {
             sdStop(M(s32, v8, 0x34));
             *(s32 *)v8 = 0;
         } else if (M(s32, v8, 0x8) == 224) {
-            (*(s32 (**)(s32, s32, u32, s32))func_00117848Slot)(1, 0xffc040, 0xffffffc0, 128);
+            (*(s32 (**)(s32, s32, u32, s32))BtlFadeStartSlot)(1, 0xffc040, 0xffffffc0, 128);
         }
         break;
     }
@@ -40,7 +40,7 @@ void func_017824A0(s32 a0) {
     M(s32, v8, 0x8)++;
     M(s32, v8, 0x2c)++;
     if (M(s32, v8, 0x2c) >= M(s32, v8, 0x30)) {
-        func_01782788(a0, (v8 + 12));
+        FxMod178Spawn(a0, (v8 + 12));
         M(s32, v8, 0x30) = ((s32)(((((f32)(syRand())) / 32768.0f) * 56.0f) + 8.0f));
         M(s32, v8, 0x2c) = 0;
     }

@@ -29,14 +29,14 @@ extern s32 btlDebugCursor;
 extern s32 btlDebugColumn;
 extern View00128328 btlCameraShot;
 extern s32 D_00165754;
-extern s32 D_001618A0[];
-extern f32 D_00161AA4;
-extern f32 D_00161AA8;
-extern s32 D_0016189C;
+extern s32 btlFogTable[];
+extern f32 btlFogNear;
+extern f32 btlFogFar;
+extern s32 btlFogPending;
 extern void *D_0016D770;
-extern f32 func_00125A78(void);
-extern void func_00125DE0(void);
-extern void func_0010E350(s32, s32);
+extern f32 BtlCamFovScale(void);
+extern void BtlCamProcMotion(void);
+extern void DbgBtlPrintCursor(s32, s32);
 
 #define PRINT ((s32 (*)(s32, const char *, ...)) *(s32 *)njPrintSlot)
 #define COLOUR ((s32 (*)(u32)) *(s32 *)njPrintColorSlot)
@@ -44,7 +44,7 @@ extern void func_0010E350(s32, s32);
 #define STICK_LENGTH njSqrt(btlPads[1].stickY * btlPads[1].stickY + btlPads[1].stickX * btlPads[1].stickX)
 
 /* The debug menu's camera page. */
-void func_00128328(void) {
+void DbgBtlCameraPage(void) {
     s32 speed;
     f32 step;
     f32 s;
@@ -94,9 +94,9 @@ void func_00128328(void) {
                 btlCameraShot.lens -= speed << 7;
             }
             D_00165754 = btlCameraShot.lens;
-            btlCameraShot.unk40 = func_00125A78();
-            func_002590D8(D_001618A0, D_00161AA4 * func_00125A78(), D_00161AA8 - btlCameraShot.distance + btlCameraShot.distance * func_00125A78());
-            D_0016189C = 1;
+            btlCameraShot.unk40 = BtlCamFovScale();
+            func_002590D8(btlFogTable, btlFogNear * BtlCamFovScale(), btlFogFar - btlCameraShot.distance + btlCameraShot.distance * BtlCamFovScale());
+            btlFogPending = 1;
         }
     } else {
         if (btlPads[1].held & 0x20000) {
@@ -174,17 +174,17 @@ void func_00128328(void) {
             case 11:
                 btlCameraShot.lens += step * 256.0f;
                 D_00165754 = btlCameraShot.lens;
-                btlCameraShot.unk40 = func_00125A78();
-                func_002590D8(D_001618A0, D_00161AA4 * func_00125A78(), D_00161AA8 - btlCameraShot.distance + btlCameraShot.distance * func_00125A78());
-                D_0016189C = 1;
+                btlCameraShot.unk40 = BtlCamFovScale();
+                func_002590D8(btlFogTable, btlFogNear * BtlCamFovScale(), btlFogFar - btlCameraShot.distance + btlCameraShot.distance * BtlCamFovScale());
+                btlFogPending = 1;
                 break;
             }
         }
         PRINT(0x10007, STR_00167A60);
         if (btlDebugCursor < 7) {
-            func_0010E350(2, btlDebugCursor + 9);
+            DbgBtlPrintCursor(2, btlDebugCursor + 9);
         } else {
-            func_0010E350(0x16, btlDebugCursor + 3);
+            DbgBtlPrintCursor(0x16, btlDebugCursor + 3);
         }
         if (btlDebugColumn == 1) {
             PRINT(0x30009, STR_00167A70);
@@ -216,7 +216,7 @@ void func_00128328(void) {
         COLOUR(0xFFC0C0C0);
         PRINT(0x17000C, STR_00167B10, btlCameraShot.rz & 0xFFFFF);
         ((void (*)(s32, const char *, ...)) *(s32 *)njPrintSlot)(0x17000E, STR_00167B20, btlCameraShot.lens);
-        if (D_0016D770 == func_00125DE0) {
+        if (D_0016D770 == BtlCamProcMotion) {
             PRINT(0x30010, STR_00167B30);
             PRINT(0x30011, STR_00167B40, (*(f32 **)0x1020A4)[0], (*(f32 **)0x1020A4)[1], (*(f32 **)0x1020A4)[2]);
         }

@@ -9,8 +9,8 @@ typedef struct {
     s8 byte[3];
 } Code3;
 
-extern Code3 D_0023FD08;
-extern Code3 D_0023FD10;
+extern Code3 gMsgBuiltinStartCode;
+extern Code3 gMsgBuiltinMiddleCode;
 
 void MsgBufferAlloc(void);
 void MsgReset(void);
@@ -18,8 +18,8 @@ void MsgReset(void);
 /* Runs a built-in message (id 0x1FFF) with D_0023982C (likely a sound) in it,
  * once no message sound is playing. */
 void MsgRunBuiltin(void) {
-    Code3 start = D_0023FD08;
-    Code3 middle = D_0023FD10;
+    Code3 start = gMsgBuiltinStartCode;
+    Code3 middle = gMsgBuiltinMiddleCode;
     u8 end;
     u8 last;
     s32 handle;
@@ -45,7 +45,7 @@ void MsgRunBuiltin(void) {
         MsgReset();
         gMsg.id = 0x1FFF;
         gMsg.script = gMsgBuiltBuffer;
-        gSaveData[0x22] |= 0x80;
+        gSaveData[0x22] |= 0x80; /* bit 7 of the page flags */
         D_0023982C = handle;
     }
 }

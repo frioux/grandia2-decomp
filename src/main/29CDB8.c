@@ -18,7 +18,7 @@ union double_union {
     double d;
     u32 i[2];
 };
-extern const double D_00400FB0[];
+extern const double __mprec_tens[];
 extern const double __mprec_bigtens[];
 extern const double __mprec_tinytens[];
 extern const double __infinity;
@@ -158,32 +158,32 @@ dig_done:
     k = nd < 15 + 1 ? nd : 15 + 1;
     rv.d = y;
     if (k > 9)
-        rv.d = D_00400FB0[k - 9] * rv.d + z;
+        rv.d = __mprec_tens[k - 9] * rv.d + z;
     bd0 = 0;
     if (nd <= 15) {
         if (!e)
             goto ret;
         if (e > 0) {
             if (e <= 22) {
-                rv.d *= D_00400FB0[e];
+                rv.d *= __mprec_tens[e];
                 goto ret;
             }
             i = 15 - nd;
             if (e <= 22 + i) {
                 e -= i;
-                rv.d *= D_00400FB0[i];
-                rv.d *= D_00400FB0[e];
+                rv.d *= __mprec_tens[i];
+                rv.d *= __mprec_tens[e];
                 goto ret;
             }
         } else if (e >= -22) {
-            rv.d = dpdiv(rv.d,  D_00400FB0[-e]);
+            rv.d = dpdiv(rv.d,  __mprec_tens[-e]);
             goto ret;
         }
     }
     e1 += nd - k;
     if (e1 > 0) {
         if ((i = e1 & 15))
-            rv.d *= D_00400FB0[i];
+            rv.d *= __mprec_tens[i];
         if (e1 &= ~15) {
             if (e1 > 308) {
             ovfl:
@@ -211,7 +211,7 @@ dig_done:
     } else if (e1 < 0) {
         e1 = -e1;
         if ((i = e1 & 15))
-            rv.d = dpdiv(rv.d,  D_00400FB0[i]);
+            rv.d = dpdiv(rv.d,  __mprec_tens[i]);
         if (e1 &= ~15) {
             e1 >>= 4;
             if (e1 >= 1 << 5)

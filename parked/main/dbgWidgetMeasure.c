@@ -1,7 +1,7 @@
-/* score 30: the zero compared with the width is taken from another register. */
+/* score 5: the disc compares the width with 0, not with 1. Comparing with a zero (v > 0 through an inline) does that, but
+   then columns gets a3 instead of a2: its priority is just above that of the flag bit, which prefers a2. */
 #include "common.h"
 
-#define max(a, b) ((a) > (b) ? (a) : (b))
 typedef struct  {
     s32 unk0[4];
     s32 x;
@@ -31,6 +31,10 @@ typedef struct Image {
 } Image;
 extern s32 strlen(const char *);
 
+static __inline__ u32 Max(u32 a, u32 b) {
+    return (a > b) ? a : b;
+}
+
 void dbgWidgetMeasure(u32 *w, u32 *h, Widget *item) {
     u32 rows = 0;
     u32 columns = 0;
@@ -54,16 +58,16 @@ void dbgWidgetMeasure(u32 *w, u32 *h, Widget *item) {
         }
     } else
         if (item->type == 5) {
-        rows = 1;
         if (item->flags & 0x10) {
-            *h = ((*h) != 0) ? (*h) : (rows);
-            columns = (*h) * 6;
-            *w = (columns < (*w)) ? (*w) : (columns);
+            rows = 1;
+            *h = (*h != 0) ? *h : rows;
+            columns = *h * 6;
+            *w = (columns < *w) ? *w : columns;
         } else {
             columns = 1;
-            *w = max(*w, columns);
-            rows = (*w) * 6;
-            *h = (rows < (*h)) ? (*h) : (rows);
+            *w = Max(*w, columns);
+            rows = *w * 6;
+            *h = (rows < *h) ? *h : rows;
         }
     }
     *w = (columns < (*w)) ? (*w) : (columns);

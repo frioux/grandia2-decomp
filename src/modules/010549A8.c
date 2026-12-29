@@ -26,7 +26,7 @@ void func_010549A8(s32 a0) {
             }
             M(f32, a0, 0x40) = M(f32, a0, 0x44);
             M(s32, a0, 0x34) = 0;
-            M(f32, a0, 0x38) = func_0010C130(a0, 2, 0);
+            M(f32, a0, 0x38) = BtlMotionKeyTime(a0, 2, 0);
             M(s32, a0, 0x30) = M(s32, a0, 0x34) = 0;
             M(s32, a0, 0x3c) = 0;
             M(f32, a0, 0xb8) = 0.1f;
@@ -38,7 +38,7 @@ void func_010549A8(s32 a0) {
                 M(f32, a0, 0xb8) = (0.55f - (njCos(((s32)((((f32)(M(s32, a0, 0x4c))) - 128.0f) * 1024.0f))) * 0.45f));
             } else {
                 M(f32, a0, 0xb8) = 1.0f;
-                func_0011A2C8(a0, 64);
+                BtlUnitSetState(a0, 64);
             }
             break;
         }

@@ -17,7 +17,7 @@ typedef struct {
     f32 unk38;
 } S217C58_arg0;
 
-void func_00217C58(S217C58_arg0 *arg0, f32 fparg0, f32 fparg1) {
+void LightSetAngleDraw(S217C58_arg0 *arg0, f32 fparg0, f32 fparg1) {
     arg0->unk34 = fparg0;
     arg0->unk38 = fparg1;
 }

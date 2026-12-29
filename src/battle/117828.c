@@ -8,10 +8,10 @@ typedef struct {
     s32 unk18;
 } Unk16CC10;
 
-extern Unk16CC10 D_16CC10;
+extern Unk16CC10 btlFade;
 
-void func_00117828(void) {
-    D_16CC10.unk0 = 0;
-    D_16CC10.unk14 = 8;
-    D_16CC10.unk18 = 6;
+void BtlFadeInit(void) {
+    btlFade.unk0 = 0;
+    btlFade.unk14 = 8;
+    btlFade.unk18 = 6;
 }

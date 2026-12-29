@@ -67,7 +67,7 @@ extern s32 MemberRecalcStats(Member *member, s16 slot, s32 item, s32 arg3, s32 m
 extern void MemberEquip(Member *member, s8 slot, s32 item, s32 mode);
 extern void MenuDrawNumber(s32 value, NJS_SPRITE *sprite, f32 pri, s32 arg2, u8 digits);
 extern void MenuDrawNumberEx(NJS_SPRITE *sprite, Number *number);
-extern void func_001B9E58(Member *member, f32 x, f32 y);
+extern void MenuDrawMemberElements(Member *member, f32 x, f32 y);
 extern void MenuMovingWindowDrawDivider(MovingWindow *window, s32 style);
 
 void MenuEquipDrawWindows(void) {
@@ -184,9 +184,9 @@ void MenuEquipDrawWindows(void) {
             }
         }
             if (gMenuPage == 0x2200) {
-            func_001B9E58(&buf[1], screen->items.window.x, (windows.window[2].y + 120.0f) - 4.0f);
+            MenuDrawMemberElements(&buf[1], screen->items.window.x, (windows.window[2].y + 120.0f) - 4.0f);
         } else {
-            func_001B9E58(&buf[0], screen->items.window.x, (windows.window[2].y + 120.0f) - 4.0f);
+            MenuDrawMemberElements(&buf[0], screen->items.window.x, (windows.window[2].y + 120.0f) - 4.0f);
         }
             if (gMenuPage == 0x2100) {
             memcpy(&w, &screen->info, sizeof(MovingWindow));

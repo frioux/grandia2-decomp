@@ -118,7 +118,7 @@ extern void *btlReadBuffer;
 extern s32 ArchiveReadAsync();
 extern void *PackEntry(void *, s32);
 extern void *PackEntryCopy(void *, s32);
-extern void *func_0010F748(void *);
+extern void *BtlChunkUnpackAlloc(void *);
 extern void BattleFree(void *);
 
 void func_00159540(Actor159540 *actor) {
@@ -139,10 +139,10 @@ void func_00159540(Actor159540 *actor) {
         return;
     }
     entry = PackEntry(btlReadBuffer, 0);
-    load->model = func_0010F748(&entry);
+    load->model = BtlChunkUnpackAlloc(&entry);
     entry = PackEntry(btlReadBuffer, 2);
     if (entry != btlReadBuffer) {
-        load->motion = func_0010F748(&entry);
+        load->motion = BtlChunkUnpackAlloc(&entry);
     } else {
         load->motion = (void *) 0;
     }

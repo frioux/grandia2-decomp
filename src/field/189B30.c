@@ -1,45 +1,32 @@
 #include "common.h"
+#include "field_obj.h"
 #include "slots.h"
 
 typedef struct {
-    f32 x;
-    f32 y;
-    f32 z;
-} Vec;
-
-typedef struct {
-    f32 x;
-    f32 y;
-    f32 z;
-    f32 w;
+    f32 x, y, z, w;
 } Vec4;
 
-typedef struct {
-    u8 pad0[8];
-    Vec position;
-    s32 angle[3];
-} Object;
+void MtxPushMatrix(s32 matrix);
+void MtxTransformFull(Vec4 *out, Vec4 *in);
 
-extern void MtxPushMatrix(s32);
-extern void MtxTransformFull(Vec4 *, Vec4 *);
 
-/* turns the object about a point, and gives it the same angles */
-void ObjOrbitC(Object *object, Vec *center, f32 *degrees) {
-    Vec4 offset;
+/* Turns the node's position about `center` and gives it the same angles. */
+void ObjOrbitC(FieldObj *obj, f32 *center, f32 *deg) {
+    Vec4 v;
 
-    offset.x = object->position.x - center->x;
-    offset.y = object->position.y - center->y;
-    offset.z = object->position.z - center->z;
-    offset.w = 1.0f;
+    v.x = obj->pos[0] - center[0];
+    v.y = obj->pos[1] - center[1];
+    v.z = obj->pos[2] - center[2];
+    v.w = 1.0f;
     MtxPushMatrix(0);
     njUnitMatrix(0);
-    njRotateXYZ(0, degrees[0] * 65536.0 / 360.0, degrees[1] * 65536.0 / 360.0,
-                                               degrees[2] * 65536.0 / 360.0);
-    MtxTransformFull(&offset, &offset);
-    object->position.x = offset.x + center->x;
-    object->position.y = offset.y + center->y;
-    object->position.z = offset.z + center->z;
-    object->angle[0] = degrees[0] * 65536.0 / 360.0;
-    object->angle[1] = degrees[1] * 65536.0 / 360.0;
-    object->angle[2] = degrees[2] * 65536.0 / 360.0;
+    njRotateXYZ(0, (s32)(deg[0] * 65536.0 / 360.0), (s32)(deg[1] * 65536.0 / 360.0),
+                 (s32)(deg[2] * 65536.0 / 360.0));
+    MtxTransformFull(&v, &v);
+    obj->pos[0] = v.x + center[0];
+    obj->pos[1] = v.y + center[1];
+    obj->pos[2] = v.z + center[2];
+    obj->ang[0] = (s32)(deg[0] * 65536.0 / 360.0);
+    obj->ang[1] = (s32)(deg[1] * 65536.0 / 360.0);
+    obj->ang[2] = (s32)(deg[2] * 65536.0 / 360.0);
 }

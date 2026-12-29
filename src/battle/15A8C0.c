@@ -21,48 +21,48 @@ typedef struct {
 } Flags;
 
 extern Flags btlOptions;
-extern s32 D_001656D8[];
-extern void func_0015D9B8(Actor *);
-extern s32 func_00159610(Actor *, s32, s32);
-extern void func_0011A2C8(Actor *, s32);
-extern void func_0011A370(Actor *);
-extern s32 func_0015A880(Actor *);
-extern void func_0015C7E8(Actor *);
-extern void func_0015D8A0(Actor *);
-extern void func_0015D040(Actor *);
-extern void func_0015CC80(Actor *);
-extern void func_0015D2F0(Actor *);
-extern void func_0015C728(Actor *);
+extern s32 btlRageTimer[];
+extern void AiTacticScripted(Actor *);
+extern s32 AiPickTarget(Actor *, s32, s32);
+extern void BtlUnitSetState(Actor *, s32);
+extern void BtlSchedActStart(Actor *);
+extern s32 AiAnyEnemyOutranks(Actor *);
+extern void AiTacticSupport(Actor *);
+extern void AiTacticSaving(Actor *);
+extern void AiTacticAllOut(Actor *);
+extern void AiTacticHealer(Actor *);
+extern void AiTacticOffense(Actor *);
+extern void AiTacticBasic(Actor *);
 
-void func_0015A8C0(Actor *actor) {
+void AiPartyChooseCommand(Actor *actor) {
     s32 mode;
     s32 low;
 
-    if (D_001656D8[0] > 0 && *actor->record == 3) {
-        func_0015D9B8(actor);
+    if (btlRageTimer[0] > 0 && *actor->record == 3) {
+        AiTacticScripted(actor);
         return;
     }
     if (actor->status & 8) {
         do {
-            actor->target = func_00159610(actor, 2, 1);
+            actor->target = AiPickTarget(actor, 2, 1);
         } while (actor->target == actor->index);
         if (Random() < 0.5f) {
-            func_0011A2C8(actor, 0x85);
+            BtlUnitSetState(actor, 0x85);
         } else {
-            func_0011A2C8(actor, 0x86);
+            BtlUnitSetState(actor, 0x86);
         }
         return;
     }
     if (!(btlOptions.options & 0x10)) {
-        func_0011A370(actor);
-        func_0011A2C8(actor, 0x81);
+        BtlSchedActStart(actor);
+        BtlUnitSetState(actor, 0x81);
         return;
     }
     low = btlOptions.options & 0xF;
     if (low == 0) {
         if (actor->behaviour == 0) {
-            func_0011A370(actor);
-            func_0011A2C8(actor, 0x81);
+            BtlSchedActStart(actor);
+            BtlUnitSetState(actor, 0x81);
             return;
         }
         mode = actor->behaviour;
@@ -72,7 +72,7 @@ void func_0015A8C0(Actor *actor) {
     if (mode == 7) {
         switch (*actor->record) {
         case 1:
-            mode = func_0015A880(actor) != 0 ? 4 : 1;
+            mode = AiAnyEnemyOutranks(actor) != 0 ? 4 : 1;
             break;
         case 2:
             mode = 5;
@@ -81,37 +81,37 @@ void func_0015A8C0(Actor *actor) {
             mode = 4;
             break;
         case 4:
-            mode = func_0015A880(actor) != 0 ? 5 : 6;
+            mode = AiAnyEnemyOutranks(actor) != 0 ? 5 : 6;
             break;
         case 5:
-            mode = func_0015A880(actor) != 0 ? 6 : 5;
+            mode = AiAnyEnemyOutranks(actor) != 0 ? 6 : 5;
             break;
         case 6:
-            mode = func_0015A880(actor) != 0 ? 2 : 1;
+            mode = AiAnyEnemyOutranks(actor) != 0 ? 2 : 1;
             break;
         case 7:
-            mode = func_0015A880(actor) != 0 ? 6 : 1;
+            mode = AiAnyEnemyOutranks(actor) != 0 ? 6 : 1;
             break;
         }
     }
     switch (mode) {
     case 2:
-        func_0015C7E8(actor);
+        AiTacticSupport(actor);
         break;
     case 3:
-        func_0015D8A0(actor);
+        AiTacticSaving(actor);
         break;
     case 4:
-        func_0015D040(actor);
+        AiTacticAllOut(actor);
         break;
     case 5:
-        func_0015CC80(actor);
+        AiTacticHealer(actor);
         break;
     case 6:
-        func_0015D2F0(actor);
+        AiTacticOffense(actor);
         break;
     default:
-        func_0015C728(actor);
+        AiTacticBasic(actor);
         break;
     }
 }

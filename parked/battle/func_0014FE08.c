@@ -1,4 +1,4 @@
-/* Parked: score 1580. Spell portraits' loader; register choice in the two upload loops differs. */
+/* Parked: score 1565. Spell portraits' loader; register choice in the two upload loops differs. */
 #include "common.h"
 
 typedef struct  {
@@ -44,7 +44,7 @@ extern void *PackEntryCopy(s32 *, s32);
 extern void BattleFree(void *);
 extern void VoicePlayStream(s32);
 
-void func_0014FE08(Actor *actor) {
+void SpellPortraitLoad(Actor *actor) {
     Cast *cast = actor->cast;
     s32 i;
     s32 temp_new;

@@ -19,7 +19,7 @@ typedef struct  {
     u8 unkAC[0x1A8];
 } Actor;
 extern Actor btlUnits[];
-extern Actor D_00162468[];
+extern Actor btlEnemyUnits[];
 
 void func_0014C908(void) {
     Actor *new_var;
@@ -28,7 +28,7 @@ void func_0014C908(void) {
     f32 best;
     s32 i;
     s32 j;
-    for (actor = D_00162468, i = 4; i < 12; actor++, i++) {
+    for (actor = btlEnemyUnits, i = 4; i < 12; actor++, i++) {
         if (actor->state >= 0x40) {
             best = 99999.9f;
             for (j = 0, other = btlUnits; j < 4; j++, other++) {
@@ -45,14 +45,14 @@ void func_0014C908(void) {
         do {
             if (actor->state >= 0x40) {
                 best = 99999.9f;
-                new_var = (other = D_00162468);
+                new_var = (other = btlEnemyUnits);
                 for (j = 4, new_var; j < 12; j++, other++) {
                     if ((other->state >= 0x40) && ((*((f32 (**)(Position *, Position *)) njDistanceP2PSlot))(&actor->position, &other->position) < best)) {
                         best = (*((f32 (**)(Position *, Position *)) njDistanceP2PSlot))(&actor->position, &other->position);
                         actor->target = j;
                     }
                 }
-                other = &D_00162468[actor->target - 4];
+                other = &btlEnemyUnits[actor->target - 4];
                 actor->angle = (s32) ((atan2f(other->position.x - actor->position.x, other->position.z - actor->position.z) * 65536.0) / 6.283184);
             }
         }

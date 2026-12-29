@@ -5,7 +5,7 @@
 
 extern u8 btlUnitsPtr[];
 
-void func_01500C68(s32 a0, s32 a1) {
+void FxMod150Spawn(s32 a0, s32 a1) {
     s32 v8;
     s32 vC;
     f32 v10;
@@ -26,5 +26,5 @@ void func_01500C68(s32 a0, s32 a1) {
     v14 = (((f32)(syRand())) / 32768.0f);
     M(f32, v8, 0x10) = (*(f32 *)vC + (njSin(((s32)(v14 * 65536.0f))) * v10));
     M(f32, v8, 0x18) = (M(f32, vC, 0x8) + (njCos(((s32)(v14 * 65536.0f))) * v10));
-    M(f32, v8, 0x14) = (func_00118688(a1) + 2e+02f);
+    M(f32, v8, 0x14) = (BtlUnitTop(a1) + 2e+02f);
 }

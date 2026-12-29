@@ -18,7 +18,7 @@ void sceSifRpcLoop(void *queue) {
 
 extern s32 _sceFsFdTable[];
 
-s32 *func_002A8168(void) {
+s32 *_sceFsAllocFd(void) {
     s32 *packet;
     u32 status;
 

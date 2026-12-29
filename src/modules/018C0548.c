@@ -30,7 +30,7 @@ void func_018C0548(s32 a0) {
             M(s32, v4, 0x4) = M(s32, a0, 0x48);
             M(s32, v4, 0x8) = M(s32, a0, 0x50);
             *(s32 *)v4 = vC;
-            func_0011A2C8(a0, 165);
+            BtlUnitSetState(a0, 165);
         }
         M(s32, ((*(s32 *)btlUnitsPtr) + 0x950), 0xd8) = 1;
         M(s32, ((*(s32 *)btlUnitsPtr) + 0xba4), 0xd8) = 1;

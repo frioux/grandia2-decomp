@@ -12,14 +12,14 @@ typedef struct {
     f32 startY;
 } Panel;
 
-extern Panel D_00237978[];
+extern Panel gMenuMemberPanels[];
 
 /* steps the panels' slides */
 void MenuMemberPanelsMove(void) {
     Panel *panel;
     s32 i;
 
-    for (i = 0, panel = D_00237978; i < 4; i++, panel++) {
+    for (i = 0, panel = gMenuMemberPanels; i < 4; i++, panel++) {
         switch (panel->state) {
         case 0:
             if (panel->timer == 0) {

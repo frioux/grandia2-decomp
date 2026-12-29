@@ -3,7 +3,7 @@
 
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
-extern s32 func_01072F80(s32);
+extern s32 FxMod107Spawn(s32);
 
 void func_010730F8(s32 a0) {
     s32 v4;
@@ -31,7 +31,7 @@ void func_010730F8(s32 a0) {
                     PtclBtlDustSpawn(2, (M(f32, v8, 0xc) + (njSin(((M(s32, a0, 0xa8)) - 0x800)) * (M(f32, v8, 0x18) + (M(f32, v8, 0x4) * 3e+02f)))), (M(f32, v8, 0x14) + (njCos(((M(s32, a0, 0xa8)) - 0x800)) * (M(f32, v8, 0x18) + (M(f32, v8, 0x4) * 3e+02f)))), 0);
                 }
                 if (((M(s32, v8, 0x8) == 3) || (M(s32, v8, 0x8) == 5))) {
-                    func_01072F80(a0);
+                    FxMod107Spawn(a0);
                 }
             } else if (!(!(M(s32, v8, 0x8) < 24) || (((M(s32, v8, 0x8)) & 7) != 1))) {
                 PtclBtlDustSpawn(2, (M(f32, v8, 0xc) + (njSin(((M(s32, a0, 0xa8)) - 0x800)) * (M(f32, v8, 0x18) + (M(f32, v8, 0x4) * 3e+02f)))), (M(f32, v8, 0x14) + (njCos(((M(s32, a0, 0xa8)) - 0x800)) * (M(f32, v8, 0x18) + (M(f32, v8, 0x4) * 3e+02f)))), 0);

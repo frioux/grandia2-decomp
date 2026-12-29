@@ -20,21 +20,21 @@ extern char D_00166B00[];
 extern char D_00166B10[];
 extern char D_00166B20[];
 extern char D_00166B30[];
-extern void func_00111DE8(void);
-extern void func_00112348(void);
-extern void func_001136B0(void);
-extern void func_0010E350(s32, s32);
+extern void DbgBtlCharWorkPage(void);
+extern void DbgBtlCharParamPage(void);
+extern void DbgBtlParTestPage(void);
+extern void DbgBtlPrintCursor(s32, s32);
 
-void func_00111BD8(void) {
+void DbgBtlCharMenu(void) {
     switch (((s32) btlFlags) & 0xFFF0) {
         case 0x1210:
-            func_00111DE8();
+            DbgBtlCharWorkPage();
             return;
         case 0x1220:
-            func_00112348();
+            DbgBtlCharParamPage();
             return;
         case 0x1230:
-            func_001136B0();
+            DbgBtlParTestPage();
             return;
     }
     if (btlPads[1].pressed & 0x10) {
@@ -70,7 +70,7 @@ void func_00111BD8(void) {
         }
     }
     (*((s32 (**)(s32, const char *, ...)) njPrintSlot))(0x10007, D_00166B00);
-    func_0010E350(1, btlDebugCursor + 9);
+    DbgBtlPrintCursor(1, btlDebugCursor + 9);
     (*((s32 (**)(s32, const char *, ...)) njPrintSlot))(0x30009, D_00166B10);
     (*((s32 (**)(s32, const char *, ...)) njPrintSlot))(0x3000A, D_00166B20);
     njPrint(0x3000B, D_00166B30);
@@ -128,7 +128,7 @@ extern char D_00166C20[];
 #define STICK_LENGTH njSqrt(btlPads[1].stickY * btlPads[1].stickY + btlPads[1].stickX * btlPads[1].stickX)
 
 /* The debug menu's page for moving the units about. */
-void func_00111DE8(void) {
+void DbgBtlCharWorkPage(void) {
     Unit00111DE8 *unit;
     f32 step;
     f32 sine;
@@ -185,7 +185,7 @@ void func_00111DE8(void) {
         }
     }
     PRINT(0x10007, D_00166B40);
-    func_0010E350(1, btlDebugCursor + 9);
+    DbgBtlPrintCursor(1, btlDebugCursor + 9);
     PRINT(0x30009, D_00166B50, btlDebugUnit);
     PRINT(0x3000A, D_00166B60, unit->x);
     PRINT(0x3000B, D_00166B70, unit->y);

@@ -1,29 +1,11 @@
 #include "common.h"
 #include "battle.h"
-#include "snd_manager.h"
+#include "sound_slots.h"
 
-typedef struct {
-    s8 state;
-    s8 kind;
-    s8 bank;
-    u8 unk3;
-    s32 unk4;
-} SoundStatus;
-typedef struct {
-    s32 key;
-    s16 handle;
-    u8 unk6[0x1E];
-    s32 volume;
-    u8 unk28[0x44];
-} Voice;
-typedef struct {
-    s32 voiceCount;
-    Voice *voices;
-} VoiceWork;
-extern VoiceWork endingSndManager;
+extern SoundWork endingSndManager;
 
-extern void func_0017C898(s32, s32, s32);
-extern void func_0017BD30(s32, s32);
+extern void SoundSetVolume(s32, s32, s32);
+extern void SoundLimitSet(s32, s32);
 
 void SoundSetBankVolume(s32 bank, s32 volume, s32 time) {
     s32 i;
@@ -32,12 +14,12 @@ void SoundSetBankVolume(s32 bank, s32 volume, s32 time) {
     s32 count = endingSndManager.voiceCount;
 
     for (i = 0; i < count; i++) {
-        voice = &endingSndManager.voices[i];
+        voice = &((Voice *)endingSndManager.voices)[i];
         mSdGetStatus(voice->handle, &status);
         if (status.bank == bank) {
             voice->volume = volume;
-            func_0017C898(voice->handle, volume, time);
+            SoundSetVolume(voice->handle, volume, time);
         }
     }
-    func_0017BD30(bank, volume);
+    SoundLimitSet(bank, volume);
 }

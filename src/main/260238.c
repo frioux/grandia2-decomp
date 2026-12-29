@@ -26,7 +26,7 @@ extern void vifAddCntTag(void);
 extern s32 printf(const char *, ...);
 extern char D_003FD5F8[];
 extern void D_0025FB68(void);
-extern void func_002A4740(s32, void (*)(void), s32);
+extern void AddIntcHandler(s32, void (*)(void), s32);
 extern void EnableIntc(s32);
 
 void gsSwapThreadInit(void) {
@@ -54,6 +54,6 @@ void gsSwapThreadInit(void) {
         }
     }
     vifAddCntTag();
-    func_002A4740(2, D_0025FB68, 0);
+    AddIntcHandler(2, D_0025FB68, 0);
     EnableIntc(2);
 }

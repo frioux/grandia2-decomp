@@ -15,7 +15,7 @@ s16 FldMoveCmdGlobalAdd32(f32 *v, f32 speed, f32 speed2) {
     cmd->type = 2;
     cmd->state = 0;
     cmd->flags = 0;
-    cmd->unk6 = 0;
+    cmd->frame = 0;
     p = &cmd->u.move;
     cmd->u.move.pos[0] = *v++;
     cmd->u.move.pos[1] = v[0];

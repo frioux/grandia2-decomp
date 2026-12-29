@@ -17,25 +17,25 @@ extern char D_00167358[];
 extern char D_00167368[];
 extern char D_00167378[];
 extern char D_00167388[];
-extern void func_00115C18(void);
-extern void func_001151D0(void);
+extern void DbgBtlScreenFxPage(void);
+extern void DbgBtlMoviePage(void);
 extern void SoundTest(void);
-extern void func_001145E8(void);
-extern void func_0010E350(s32, s32);
+extern void DbgBtlDrawGrid(void);
+extern void DbgBtlPrintCursor(s32, s32);
 
-void func_00114390(void) {
+void DbgBtlTestMenu(void) {
     switch (((s32) btlFlags) & 0xFFFF) {
         case 0x1431:
-            func_00115C18();
+            DbgBtlScreenFxPage();
             return;
         case 0x1432:
-            func_001151D0();
+            DbgBtlMoviePage();
             return;
         case 0x1433:
             SoundTest();
             return;
         case 0x1434:
-            func_001145E8();
+            DbgBtlDrawGrid();
             return;
     }
     if (btlPads[1].pressed & 0x10) {
@@ -74,7 +74,7 @@ void func_00114390(void) {
         }
     }
     ((s32 (*)(s32, const char *, ...)) (*((s32 *) 0x100810)))(0x10007, D_00167348);
-    func_0010E350(1, btlDebugCursor + 9);
+    DbgBtlPrintCursor(1, btlDebugCursor + 9);
     ((s32 (*)(s32, const char *, ...)) (*((s32 *) 0x100810)))(0x30009, D_00167358);
     ((s32 (*)(s32, const char *, ...)) (*((s32 *) 0x100810)))(0x3000A, D_00167368);
     ((s32 (*)(s32, const char *, ...)) (*((s32 *) 0x100810)))(0x3000B, D_00167378);

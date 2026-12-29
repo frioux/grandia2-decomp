@@ -35,10 +35,10 @@ void func_0100D998(s32 a0) {
         M(f32, v8, 0x10) = 9.5e+02f;
         M(s32, v8, 0x4) = 0;
         M(f32, v8, 0x18) = -1e+01f;
-        M(s32, v8, 0x68) = func_001217A0(0x30000);
-        func_00121B18(M(s32, v8, 0x68), 1.0f, 0.8f, 0.8f, 0.8f);
-        func_00121B68(M(s32, v8, 0x68), 3e+02f, 1.2e+03f);
-        func_00125098(M(s32, v8, 0x68));
+        M(s32, v8, 0x68) = EnvLightAlloc(0x30000);
+        EnvLightSetColor(M(s32, v8, 0x68), 1.0f, 0.8f, 0.8f, 0.8f);
+        EnvLightSetRange(M(s32, v8, 0x68), 3e+02f, 1.2e+03f);
+        EnvShadowSetLightSlot(M(s32, v8, 0x68));
         (*(s32 *)v8)++;
     case 3:
         M(f32, v8, 0x10) = (M(f32, v8, 0x10) + M(f32, v8, 0x18));
@@ -63,7 +63,7 @@ void func_0100D998(s32 a0) {
         if (0.0f < M(f32, v8, 0x58)) {
             M(f32, v8, 0x58) = (M(f32, v8, 0x58) - 0.020833334f);
             if (M(f32, v8, 0x58) <= 0.0f) {
-                func_00121848(M(s32, v8, 0x68));
+                EnvLightFree(M(s32, v8, 0x68));
                 M(s32, v8, 0x68) = -1;
                 EnvShadowSetLightBlend(0.0f);
                 v10 = 4;
@@ -80,8 +80,8 @@ void func_0100D998(s32 a0) {
     M(f32, v8, 0x5c) = (((((f32)(syRand())) / 32768.0f) * 0.3f) + 0.7f);
     M(s32, v8, 0x64) = ((M(s32, v8, 0x64)) - 0x200);
     if (M(s32, v8, 0x68) >= 0) {
-        func_00121A68(M(s32, v8, 0x68), M(f32, v8, 0xc), (M(f32, v8, 0x10) - 15.0f), M(f32, v8, 0x14));
-        func_00121AB0(M(s32, v8, 0x68), ((M(f32, v8, 0x58) * M(f32, v8, 0x5c)) * 0.8f));
+        EnvLightSetPosition(M(s32, v8, 0x68), M(f32, v8, 0xc), (M(f32, v8, 0x10) - 15.0f), M(f32, v8, 0x14));
+        EnvLightSetIntensity(M(s32, v8, 0x68), ((M(f32, v8, 0x58) * M(f32, v8, 0x5c)) * 0.8f));
         EnvShadowSetLightBlend(M(f32, v8, 0x58));
     }
     M(s32, v8, 0x8)++;

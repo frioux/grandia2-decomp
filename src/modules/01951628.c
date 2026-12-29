@@ -25,9 +25,9 @@ void func_01951628(s32 a0) {
     M(f32, v4, 0x8) = M(f32, v4, 0x34);
     M(f32, v4, 0xc) = M(f32, v4, 0x38);
     M(f32, v4, 0x10) = M(f32, v4, 0x3c);
-    func_0010D790(M(s32, ((*(s32 *)btlUnitsPtr) + 0x950), 0x20), 55);
+    ModelToggleNodeHidden(M(s32, ((*(s32 *)btlUnitsPtr) + 0x950), 0x20), 55);
     njCnkEasyDrawObject(v4);
-    func_0010D790(M(s32, ((*(s32 *)btlUnitsPtr) + 0x950), 0x20), 55);
+    ModelToggleNodeHidden(M(s32, ((*(s32 *)btlUnitsPtr) + 0x950), 0x20), 55);
     v10 = v14 = v18 = v1C = 1.0f;
     njSetConstantMaterial(((u8 *)&v10));
     njControl3D(0x100);

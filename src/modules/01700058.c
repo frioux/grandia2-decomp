@@ -18,7 +18,7 @@ void func_01700058(s32 a0, s32 a1) {
     s32 v10;
     s32 v14;
     f32 v18;
-    func_0010C048(a1, 0x3cdf, 0);
+    UtilFillWords(a1, 0x3cdf, 0);
     if (*(s32 *)(M(s32, a0, 0x18)) < 4) {
         if (M(s32, M(s32, a0, 0x18), 0x48) == 163) {
             v8 = M(s8, ((*(s32 *)(*(s32 *)gItemsPtr)) + (M(s32, (s32)((u8 *)&((struct { u8 b[80]; } *)(*(s32 *)(*(s32 *)gItemsPtr)))[M(s32, M(s32, a0, 0x18), 0x78)]), 0x48))), 0x1);
@@ -67,9 +67,9 @@ void func_01700058(s32 a0, s32 a1) {
         M(s32, v10, 0x8) = ((s32)(((f32)((M(s32, a1, 0x160)) * 15)) * (((f32)syRand()) / 32768.0f)));
         M(s32, v10, 0xc) = ((s32)((((f32)syRand()) / 32768.0f) * 65536.0f));
         M(Block12, v10, 16) = M(Block12, ((struct { u8 pad[0x130]; struct { s32 a; } e[1]; } *)a1)->e[v8].a, 128);
-        v18 = func_00118688(*(s32 *)v10);
+        v18 = BtlUnitTop(*(s32 *)v10);
         M(f32, v10, 0x14) = (v18 + 5e+01f);
-        M(f32, v10, 0x1c) = ((M(f32, ((struct { u8 pad[0x130]; struct { s32 a; } e[1]; } *)a1)->e[v8].a, 0x70) + (v18 - func_00118738(*(s32 *)v10))) * 0.5f);
+        M(f32, v10, 0x1c) = ((M(f32, ((struct { u8 pad[0x130]; struct { s32 a; } e[1]; } *)a1)->e[v8].a, 0x70) + (v18 - BtlUnitBottom(*(s32 *)v10))) * 0.5f);
         M(f32, v10, 0x20) = 1.0f;
         M(s32, v10, 0x24) = -1;
         M(s32, v10, 0x28) = -1;

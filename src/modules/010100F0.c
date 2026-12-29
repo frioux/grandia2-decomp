@@ -12,7 +12,7 @@ typedef union {
     } s;
     DItype ll;
 } DIunion;
-DItype func_010100F0(DItype u, DItype v) {
+DItype __muldi3_m100(DItype u, DItype v) {
     DIunion w;
     DIunion uu;
     DIunion vv;

@@ -20,11 +20,11 @@ typedef struct {
     f32 z;
 } Point;
 
-extern void func_0014B890(Point *points);
-extern void func_0014C290(Point *points);
+extern void BtlPartyCreate(Point *points);
+extern void BtlEnemiesCreate(Point *points);
 extern void func_0014C908(void);
 
-void func_0014CBC8(Owner *owner) {
+void BtlPlaceUnits(Owner *owner) {
     Point points[8];
     Point corners[4];
     Part *part;
@@ -55,7 +55,7 @@ void func_0014CBC8(Owner *owner) {
             corner++;
         }
     }
-    func_0014B890(points);
-    func_0014C290(points);
+    BtlPartyCreate(points);
+    BtlEnemiesCreate(points);
     func_0014C908();
 }

@@ -68,10 +68,10 @@ void func_01530E50(s32 a0, s32 a1) {
         while (!(v20 > (u32)*(s32 *)(*(s32 *)btlUnitMaskPtr))) {
             if ((*(s32 *)(*(s32 *)btlUnitMaskPtr)) & v20) {
                 v28 = (M(f32, (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)btlUnitsPtr))[((s32 *)v24 - (s32 *)(a1 + 76))]), 0x70) * 3.0f);
-                *(s32 *)v24 = func_001217A0(((v20 ^ 0xffff) | 0x10000));
-                func_00121B18(*(s32 *)v24, 1.0f, 1.0f, 0.0f, 0.0f);
-                func_00121AB0(*(s32 *)v24, 0.0f);
-                func_00121B68(*(s32 *)v24, v28, v28);
+                *(s32 *)v24 = EnvLightAlloc(((v20 ^ 0xffff) | 0x10000));
+                EnvLightSetColor(*(s32 *)v24, 1.0f, 1.0f, 0.0f, 0.0f);
+                EnvLightSetIntensity(*(s32 *)v24, 0.0f);
+                EnvLightSetRange(*(s32 *)v24, v28, v28);
             }
             v20 = (v20 << 1);
             v24 = (v24 + 4);
@@ -83,7 +83,7 @@ void func_01530E50(s32 a0, s32 a1) {
         v24 = (a1 + 76);
         while (v20) {
             if (v20 & 1) {
-                func_00121AB0(*(s32 *)v24, M(f32, a1, 0x48));
+                EnvLightSetIntensity(*(s32 *)v24, M(f32, a1, 0x48));
             }
             v20 = ((u32)v20 >> 1);
             v24 = (v24 + 4);
@@ -101,7 +101,7 @@ void func_01530E50(s32 a0, s32 a1) {
         v24 = (a1 + 76);
         while (v20) {
             if (v20 & 1) {
-                func_00121AB0(*(s32 *)v24, M(f32, a1, 0x48));
+                EnvLightSetIntensity(*(s32 *)v24, M(f32, a1, 0x48));
             }
             v20 = ((u32)v20 >> 1);
             v24 = (v24 + 4);
@@ -112,7 +112,7 @@ void func_01530E50(s32 a0, s32 a1) {
             v24 = (a1 + 76);
             while (v20) {
                 if (v20 & 1) {
-                    func_00121848(*(s32 *)v24);
+                    EnvLightFree(*(s32 *)v24);
                     *(s32 *)v24 = -1;
                 }
                 v20 = ((u32)v20 >> 1);
@@ -139,25 +139,25 @@ void func_01530E50(s32 a0, s32 a1) {
             v30[1] = 0;
             SePlayHeld(0x5da, ((u8 *)v30));
             if (((M(s32, a1, 0x80)) + 17) > (v24 * 17)) {
-                (*(s32 (**)(s32, s32, s32, s32))func_00117848Slot)(1, 0x40800000, 0x800000, 90);
-                func_00126978(136, 4.0f, 0.0f, 0.0f, 0.0f, 0);
+                (*(s32 (**)(s32, s32, s32, s32))BtlFadeStartSlot)(1, 0x40800000, 0x800000, 90);
+                BtlCamShakeStart(136, 4.0f, 0.0f, 0.0f, 0.0f, 0);
                 while (!(v40 > (u32)M(s32, a1, 0xa4))) {
                     if ((M(s32, a1, 0xa4)) & v40) {
-                        func_0011CE28(M(s32, a0, 0x18), v20, ((s32)((((double)atan2f((M(f32, v20, 0x88) - M(f32, a1, 0x98)), (M(f32, v20, 0x80) - M(f32, a1, 0x94)))) * 65536.0) / 6.283184)));
+                        BtlHitResolve(M(s32, a0, 0x18), v20, ((s32)((((double)atan2f((M(f32, v20, 0x88) - M(f32, a1, 0x98)), (M(f32, v20, 0x80) - M(f32, a1, 0x94)))) * 65536.0) / 6.283184)));
                         M(s32, a1, 0xa4) = ((M(s32, a1, 0xa4)) ^ v40);
                     }
                     v40 = (v40 + v40);
                     v20 = (v20 + 0x254);
                 }
             } else {
-                (*(s32 (**)(s32, s32, s32, s32))func_00117848Slot)(1, 0x40800000, 0x800000, 24);
-                func_00126978(34, 4.0f, 0.0f, 0.0f, 0.0f, 0);
+                (*(s32 (**)(s32, s32, s32, s32))BtlFadeStartSlot)(1, 0x40800000, 0x800000, 24);
+                BtlCamShakeStart(34, 4.0f, 0.0f, 0.0f, 0.0f, 0);
                 while (!(v40 > (u32)M(s32, a1, 0xa4))) {
                     if ((M(s32, a1, 0xa4)) & v40) {
                         v44 = (M(f32, v20, 0x80) - M(f32, a1, 0x94));
                         v48 = (M(f32, v20, 0x88) - M(f32, a1, 0x98));
                         if (((v44 * v44) + (v48 * v48)) <= v28) {
-                            func_0011CE28(M(s32, a0, 0x18), v20, ((s32)((((double)atan2f(v48, v44)) * 65536.0) / 6.283184)));
+                            BtlHitResolve(M(s32, a0, 0x18), v20, ((s32)((((double)atan2f(v48, v44)) * 65536.0) / 6.283184)));
                             M(s32, a1, 0xa4) = ((M(s32, a1, 0xa4)) ^ v40);
                         }
                     }
@@ -172,8 +172,8 @@ void func_01530E50(s32 a0, s32 a1) {
         }
         break;
     }
-    func_00117C88(M(s32, a1, 0x8), 0, -1);
-    func_00117C88(M(s32, a1, 0xc), 0, -1);
+    ModelTreeScrollUv(M(s32, a1, 0x8), 0, -1);
+    ModelTreeScrollUv(M(s32, a1, 0xc), 0, -1);
     switch (M(s32, a1, 0x84)) {
     case 0:
         break;

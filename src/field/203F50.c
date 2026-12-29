@@ -36,12 +36,12 @@ typedef struct Cam {
     s32 unk4C;
 } Cam;
 
-extern s32 D_00239584;
+extern s32 gFieldLightPresetData;
 
 Cam *FldCamConfigGet(void);
 void PartyFootstepSetSound(s32);
-void func_0019C270(f32);
-void func_0019C290(f32);
+void SndSetDistanceScale(f32);
+void SndSetDepthScale(f32);
 
 /* Sets up the camera from a map's description of it. */
 void FldCamConfigLoad(Src *s) {
@@ -53,8 +53,8 @@ void FldCamConfigLoad(Src *s) {
     c->flags = s->flags;
     c->depth = s->depth;
     PartyFootstepSetSound(s->track);
-    func_0019C270(s->near);
-    func_0019C290(s->far);
+    SndSetDistanceScale(s->near);
+    SndSetDepthScale(s->far);
     for (i = 0; i < 2; i++) {
         c->angle[i] = s->angle[i];
         while (c->angle[i] < -180.0f) {
@@ -65,7 +65,7 @@ void FldCamConfigLoad(Src *s) {
         }
     }
     c->dist[0] = s->dist[0];
-    c->unk4C = D_00239584;
+    c->unk4C = gFieldLightPresetData;
     c->dist[1] = s->dist[1];
     c->dist[2] = s->dist[2];
     c->dist[3] = s->dist[3];

@@ -1,12 +1,12 @@
 #include "common.h"
 
 extern void MdlPoolSelect(s32 *);
-extern s32 VuMtxMul(s32, s32);
+extern s32 MdlPoolAddModel(s32, s32);
 extern s32 gFldTreasurePool;
 
-s32 func_0020ECD0(s32 arg0, s32 arg1) {
+s32 FldTreasureModelAdd(s32 arg0, s32 arg1) {
     MdlPoolSelect(&gFldTreasurePool);
-    return VuMtxMul(arg0, arg1);
+    return MdlPoolAddModel(arg0, arg1);
 }
 
 extern s32 *MdlPoolGetModel(s32);

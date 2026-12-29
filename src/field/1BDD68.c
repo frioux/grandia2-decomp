@@ -3,20 +3,20 @@
 #include "slots.h"
 
 extern void MenuMemberPanelsMove();
-extern void func_001BD798();
-extern s32 D_00237970;
+extern void MenuDrawMemberPanels();
+extern s32 gMenuMemberPanelFlags;
 #define njDrawTriangle2DFn (((void (**)(NJS_POINT2COL *, s32, f32, u32))njDrawTriangle2DSlot)[0])
 
 void MenuMemberPanelsUpdate(void) {
     MenuMemberPanelsMove();
-    func_001BD798();
+    MenuDrawMemberPanels();
 }
 
 void MenuMemberPanelsRedraw(void) {
     s32 temp_new;
-    temp_new = D_00237970 & 0x1000;
-    if ((!temp_new) && (D_00237970 & 4)) {
-        func_001BD798();
+    temp_new = gMenuMemberPanelFlags & 0x1000;
+    if ((!temp_new) && (gMenuMemberPanelFlags & 4)) {
+        MenuDrawMemberPanels();
     }
 }
 

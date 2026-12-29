@@ -14,9 +14,9 @@ typedef struct {
     void *root;
 } Unit0011BA80;
 
-extern void func_0011BAC0(Args0011BAC0 *, void *);
+extern void ModelTreeApplyAtNode(Args0011BAC0 *, void *);
 
-void func_0011BA80(Unit0011BA80 *unit, s32 count, s32 value) {
+void BtlUnitPartDispSet(Unit0011BA80 *unit, s32 count, s32 value) {
     Args0011BAC0 args;
 
     if (count > 0) {
@@ -24,6 +24,6 @@ void func_0011BA80(Unit0011BA80 *unit, s32 count, s32 value) {
         args.unkC = value;
         args.unk10 = unit->unk0;
         args.unk0 = 0;
-        func_0011BAC0(&args, unit->root);
+        ModelTreeApplyAtNode(&args, unit->root);
     }
 }

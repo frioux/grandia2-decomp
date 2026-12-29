@@ -26,16 +26,16 @@ typedef struct {
     f32 x, y, z;            /* +0x80 */
 } Unit0012E010;
 
-extern f32 D_00165D70[];
-extern void *D_00161AD4;
+extern f32 fxStatusIconAlpha[];
+extern void *btlMenuTextures;
 extern s32 btlFrameCount;
-extern Puff0012E010 D_0016EAA8[][8];
+extern Puff0012E010 fxStatusIcons[][8];
 extern u8 D_00168110[];
-extern f32 func_00118688(s32);
-extern void func_001191E8(Sprite0012E010 *, void *, f32, f32, f32, f32);
+extern f32 BtlUnitTop(s32);
+extern void BtlSpriteDraw3d(Sprite0012E010 *, void *, f32, f32, f32, f32);
 
 /* Draws the seven bubbles rising over a unit. */
-void func_0012E010(Unit0012E010 *unit) {
+void FxStatusIconsDraw(Unit0012E010 *unit) {
     Sprite0012E010 sprite;
     Puff0012E010 *puff;
     s32 i;
@@ -44,21 +44,21 @@ void func_0012E010(Unit0012E010 *unit) {
     if (unit->fade <= 0.0f) {
         return;
     }
-    if (D_00165D70[unit->id] <= 0.0f) {
+    if (fxStatusIconAlpha[unit->id] <= 0.0f) {
         return;
     }
         njQuadTextureStart(1);
-        njSetTexture(D_00161AD4);
+        njSetTexture(btlMenuTextures);
         njSetQuadTexture(1, 0xFFFFFFFF);
         sprite.unk8 = 0;
         sprite.unkC = 0;
-        puff = D_0016EAA8[unit->id];
-        top = func_00118688(unit->id);
+        puff = fxStatusIcons[unit->id];
+        top = BtlUnitTop(unit->id);
         for (i = 1; i < 8; i++, puff++) {
             if (puff->used != 0) {
                 sprite.width = sprite.height = puff->size + puff->size;
-                njSetQuadTexture(1, (__fixunssfsi(puff->alpha * 4278190080.0f * unit->fade * D_00165D70[unit->id]) & 0xFF000000) | 0xFFFFFF);
-                func_001191E8(&sprite, D_00168110 + i * 0x20, unit->x,
+                njSetQuadTexture(1, (__fixunssfsi(puff->alpha * 4278190080.0f * unit->fade * fxStatusIconAlpha[unit->id]) & 0xFF000000) | 0xFFFFFF);
+                BtlSpriteDraw3d(&sprite, D_00168110 + i * 0x20, unit->x,
                               top + puff->rise + njSin((btlFrameCount << 10) - i * 0x3000) * 8.0f,
                               unit->z, 0.0f);
             }

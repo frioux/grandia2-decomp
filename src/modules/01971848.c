@@ -19,8 +19,8 @@ void func_01971848(s32 a0) {
     case 0:
         switch (M(s32, a0, 0x54)) {
         case 0:
-            if (!(func_00158A78(a0))) return;
-            M(s32, a0, 0x118) = func_0010F410(8);
+            if (!(BtlEnemyMoveBegin(a0))) return;
+            M(s32, a0, 0x118) = BattleAlloc(8);
             v4 = M(s32, a0, 0x118);
             M(s32, v4, 0x4) = 1;
             M(s32, a0, 0x54)++;
@@ -54,7 +54,7 @@ void func_01971848(s32 a0) {
             M(s32, a0, 0x54)++;
         case 1:
             if (M(s32, a0, 0x4c) >= 100) {
-                func_0015E058();
+                EffectAdvanceStep();
                 M(s32, a0, 0x54)++;
             }
             break;
@@ -71,8 +71,8 @@ void func_01971848(s32 a0) {
         M(s32, a0, 0xc0) = 1;
         M(f32, a0, 0xc8) = (((f32)(((struct { u8 pad[0x104]; struct { s16 a; u8 p[58]; } e[1]; } *)v8)->e[M(s32, a0, 0x74)].a)) * 0.0001f);
         M(Block12, a0, 140) = M(Block12, a0, 128);
-        func_0011A2C8(a0, 128);
-        func_0011A400(*(s32 *)a0);
+        BtlUnitSetState(a0, 128);
+        BtlSchedActFinish(*(s32 *)a0);
         SoundSetVolume(126, 255, 245);
         BattleFree(*(s32 *)v4);
         BattleFree(M(s32, a0, 0x118));

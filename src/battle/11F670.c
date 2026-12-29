@@ -1,13 +1,13 @@
 #include "common.h"
 
-extern s32 D_16D2C8;
+extern s32 fxHitSlots;
 
-void func_0011F670(void) {
+void FxHitInit(void) {
     s32 *var_v0;
     s32 var_v1;
 
     var_v1 = 0xB;
-    var_v0 = &D_16D2C8;
+    var_v0 = &fxHitSlots;
     do {
         *var_v0 = 0;
         var_v1 -= 1;

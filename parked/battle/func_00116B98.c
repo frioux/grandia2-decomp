@@ -1,11 +1,11 @@
 /* Parked: score 3095. The font's glyph decoder; register allocation and the widest path's loop differ. */
 #include "common.h"
 
-extern u8 *D_0016CC04;
+extern u8 *btlFontData;
 extern u8 *D_0016CC08;
 
-s32 func_00116B98(u16 code, u8 *out) {
-    u8 *glyph = D_0016CC04;
+s32 TextGlyphDecode(u16 code, u8 *out) {
+    u8 *glyph = btlFontData;
     s32 width = 0x18;
     s32 c = code - 0x20;
     s32 left;

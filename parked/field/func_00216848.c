@@ -18,11 +18,11 @@ typedef struct  {
     u8 pad0[0x2C];
     S216848Joint *joints;
 } S216848Obj;
-extern s8 D_0023AF1A;
+extern s8 gModelMotionInterp;
 extern f32 D_249418[];
 extern S216848Motion *ChrModelGetMotion(S216848Obj *, s32);
 
-s32 func_00216848(S216848Obj *obj, s32 joint, s32 id, s32 *out, f32 frame) {
+s32 ChrModelGetPartXform(S216848Obj *obj, s32 joint, s32 id, s32 *out, f32 frame) {
     S216848Motion *motion;
     s32 *data;
     u8 *entry;
@@ -47,7 +47,7 @@ s32 func_00216848(S216848Obj *obj, s32 joint, s32 id, s32 *out, f32 frame) {
         flags = motion->flags;
         count = motion->info & 0xF;
         data = motion->data;
-        D_0023AF1A = (motion->info >> 6) & 3;
+        gModelMotionInterp = (motion->info >> 6) & 3;
         for (i = 0; i != joint; i++) {
             entry += 0x44;
             data = (s32 *) (((u8 *) data) + (count * 8));
@@ -55,7 +55,7 @@ s32 func_00216848(S216848Obj *obj, s32 joint, s32 id, s32 *out, f32 frame) {
         }
         if (flags & 1) {
             if ((*(data++)) != 0) {
-                njGetCnkMotionPosition(out, D_0023AF1A);
+                njGetCnkMotionPosition(out, gModelMotionInterp);
             } else {
                 ((f32 *) out)[0] = ((S216848Joint *) entry)->position[0];
                 ((f32 *) out)[1] = ((S216848Joint *) entry)->position[1];
@@ -64,7 +64,7 @@ s32 func_00216848(S216848Obj *obj, s32 joint, s32 id, s32 *out, f32 frame) {
         }
         if (flags & 2) {
             if ((*(data++)) != 0) {
-                njGetCnkMotionRotate(angle, D_0023AF1A);
+                njGetCnkMotionRotate(angle, gModelMotionInterp);
             } else {
                 *(angle++) = ((S216848Joint *) entry)->angle[0];
                 *(angle++) = ((S216848Joint *) entry)->angle[1];

@@ -13,7 +13,7 @@ typedef struct sceSifCmdCtrl {
       s32 *sregs;
 } sceSifCmdCtrl;
 extern sceSifCmdCtrl _sceSifCmdData;
-s32 func_002A6E48(s32 arg0, s32 arg1) {
+s32 sceSifSetSysCmdBuffer(s32 arg0, s32 arg1) {
     s32 old;
     old = (s32)_sceSifCmdData.sys_cmd_handlers;
     _sceSifCmdData.sys_cmd_handlers = (sceSifCmdHandlerData *)arg0;

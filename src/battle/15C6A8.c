@@ -8,13 +8,13 @@ typedef struct {
     s32 unk134;
 } Object;
 
-extern s32 func_00159610(void *object, s32 a, s32 b);
-extern void func_0011A2C8(void *object, s32 command);
+extern s32 AiPickTarget(void *object, s32 a, s32 b);
+extern void BtlUnitSetState(void *object, s32 command);
 
-s32 func_0015C6A8(Object *object) {
+s32 AiTryDefend(Object *object) {
     if ((f32)object->unk134 / (f32)object->unk130 <= 0.1f) {
-        object->target = func_00159610(object, 0, 4);
-        func_0011A2C8(object, 0x84);
+        object->target = AiPickTarget(object, 0, 4);
+        BtlUnitSetState(object, 0x84);
         return 1;
     }
     return 0;

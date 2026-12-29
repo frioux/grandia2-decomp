@@ -44,12 +44,12 @@ typedef struct {
     s8 count[1];
 } Pack1C8998;
 
-extern Item1C8998 *mapModelTable;
+extern Item1C8998 *gItemTable;
 extern Pack1C8998 *gSaveData;
 
 /* puts an item in a slot (modes 0 to 2 of mode), then adds up what the six worn items give */
 Member1C8998 *MemberEquip(Member1C8998 *m, s8 slot, s16 item, s8 mode) {
-    Item1C8998 *it = mapModelTable;
+    Item1C8998 *it = gItemTable;
     Pack1C8998 *pack = gSaveData;
     Item1C8998 *items;
     Gear1C8998 *gear;
@@ -179,7 +179,7 @@ Member1C8998 *MemberEquip(Member1C8998 *m, s8 slot, s16 item, s8 mode) {
                 break;
         }
         if (id != 0) {
-            it = mapModelTable;
+            it = gItemTable;
             items = it;
             it += id;
             gear = (Gear1C8998 *) ((u8 *) items + it->data);

@@ -1,7 +1,7 @@
 #include "common.h"
 #pragma nosched
 
-s32 func_00148210(s32 *left, s32 rate) {
+s32 BtlResultCountStep(s32 *left, s32 rate) {
     s32 n = *left;
     s32 step;
 

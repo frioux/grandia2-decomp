@@ -8,13 +8,13 @@ typedef struct { s32 w[3]; } Block12;
 extern u8 btlUnitsPtr[];
 extern u8 btlUnitMaskPtr[];
 extern u8 btlActingUnitPtr[];
-extern s32 func_018737D0(s32);
-extern s32 func_01873B58(s32);
-extern s32 func_01873C38(s32);
+extern s32 BtlMod187MovePay(s32);
+extern s32 BtlMod187MoveRelease(s32);
+extern s32 BtlMod187MoveFinish(s32);
 extern s32 func_0187FC48(s32);
 extern s32 func_0187FF08(s32);
 extern s32 func_01880CE8();
-extern s32 func_01880F38(s32);
+extern s32 FxMod188Spawn(s32);
 extern s32 func_01881160(s32);
 
 void func_0187FFA8(s32 a0) {
@@ -35,11 +35,11 @@ void func_0187FFA8(s32 a0) {
     case 0:
         switch (M(s32, a0, 0x54)) {
         case 0:
-            if (!(func_018737D0(a0))) {
+            if (!(BtlMod187MovePay(a0))) {
                 M(Block12, v4, 128) = M(Block12, v4, 140);
                 return;
             }
-            M(s32, a0, 0x118) = func_0010F410(0x554);
+            M(s32, a0, 0x118) = BattleAlloc(0x554);
             vC = M(s32, a0, 0x118);
             v10 = 0;
             while (v10 < 32) {
@@ -74,12 +74,12 @@ void func_0187FFA8(s32 a0) {
                 v18 = (M(f32, v8, 0x80) - (M(f32, v8, 0x80) * (6e+02f / v20)));
                 v1C = (M(f32, v8, 0x88) - (M(f32, v8, 0x88) * (6e+02f / v20)));
             }
-            func_0012A5B0(a0, ((s32)((((double)atan2f((v18 - M(f32, a0, 0x80)), (v1C - M(f32, a0, 0x88)))) * 65536.0) / 6.283184)), ((((f32)(M(s32, a0, 0x15c))) * 9.6f) * (*(s32 *)(*(s32 *)btlActingUnitPtr) == 12 ? M(f32, a0, 0x24c) : 0.01f)), 0);
+            BtlUnitMoveDir(a0, ((s32)((((double)atan2f((v18 - M(f32, a0, 0x80)), (v1C - M(f32, a0, 0x88)))) * 65536.0) / 6.283184)), ((((f32)(M(s32, a0, 0x15c))) * 9.6f) * (*(s32 *)(*(s32 *)btlActingUnitPtr) == 12 ? M(f32, a0, 0x24c) : 0.01f)), 0);
             if (njSqrt((((v18 - M(f32, a0, 0x80)) * (v18 - M(f32, a0, 0x80))) + ((v1C - M(f32, a0, 0x88)) * (v1C - M(f32, a0, 0x88))))) <= 5e+01f) {
                 M(s32, a0, 0x54)++;
             }
         case 2:
-            if (!(!(__builtin_fabsf(((f32)func_0010C460(v4, 32, 0x100))) < 4096.0f) || (M(s32, a0, 0x54) != 2))) {
+            if (!(!(__builtin_fabsf(((f32)BtlUnitTurnToTargetAt(v4, 32, 0x100))) < 4096.0f) || (M(s32, a0, 0x54) != 2))) {
                 M(s32, a0, 0x50)++;
                 M(s32, a0, 0x54) = 0;
             }
@@ -95,7 +95,7 @@ void func_0187FFA8(s32 a0) {
             M(s32, a0, 0x54)++;
         case 1:
             func_0187FC48(a0);
-            func_0010C460(v4, 32, 0x100);
+            BtlUnitTurnToTargetAt(v4, 32, 0x100);
             M(s32, a0, 0xa8) = M(s32, v4, 0xa8);
             if (!(M(s32, vC, 0x550))) {
                 M(s32, a0, 0x50)++;
@@ -127,7 +127,7 @@ void func_0187FFA8(s32 a0) {
                 v14 = 1;
                 while ((u32)v14 < 0x1000) {
                     if ((*(s32 *)(*(s32 *)btlUnitMaskPtr)) & v14) {
-                        func_0011CE28(v4, v10, ((s32)((((double)atan2f((M(f32, a0, 0x80) - M(f32, v10, 0x80)), (M(f32, a0, 0x88) - M(f32, v10, 0x88)))) * 65536.0) / 6.283184)));
+                        BtlHitResolve(v4, v10, ((s32)((((double)atan2f((M(f32, a0, 0x80) - M(f32, v10, 0x80)), (M(f32, a0, 0x88) - M(f32, v10, 0x88)))) * 65536.0) / 6.283184)));
                     }
                     v14 = (v14 << 1);
                     v10 = (v10 + 0x254);
@@ -141,7 +141,7 @@ void func_0187FFA8(s32 a0) {
                 M(s32, a0, 0x4c) = 0;
             }
             if (M(s32, a0, 0x54) == 2) {
-                func_01880F38(a0);
+                FxMod188Spawn(a0);
             }
             break;
         }
@@ -157,8 +157,8 @@ void func_0187FFA8(s32 a0) {
             v14 = M(s32, v4, 0x120);
             M(s32, v4, 0xc0) = 1;
             M(f32, v4, 0xc8) = (((f32)(((struct { u8 pad[0x104]; struct { s16 a; u8 p[58]; } e[1]; } *)v14)->e[M(s32, v4, 0x74)].a)) * 0.0001f);
-            func_01873C38(a0);
-            func_01873B58(a0);
+            BtlMod187MoveFinish(a0);
+            BtlMod187MoveRelease(a0);
             func_0187FF08(a0);
         }
         M(Block12, v4, 128) = M(Block12, v4, 140);

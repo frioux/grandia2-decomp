@@ -1,14 +1,14 @@
 #include "common.h"
 
-extern s32 D_00162468;
+extern s32 btlEnemyUnits;
 
-f32 func_0015B598(s32 arg0) {
+f32 AiMeanParamChange(s32 arg0) {
     f32 var_f1;
     s32 *var_v1;
     s32 var_a1;
     s32 var_a2;
     var_f1 = 0.0f;
-    var_v1 = &D_00162468;
+    var_v1 = &btlEnemyUnits;
     var_a2 = 0;
     var_a1 = 0xB;
     do {

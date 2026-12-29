@@ -1,11 +1,11 @@
 #include "common.h"
 
 extern u8 endingSndManager[];
-extern void func_0017D1A8(s32);
+extern void EndingHeapFree(s32);
 
-void func_0017C048(void) {
+void SoundManagerFree(void) {
     u8 *p = endingSndManager;
 
-    func_0017D1A8(*(s32 *)(p + 4));
-    func_0017D1A8(*(s32 *)(p + 0xC));
+    EndingHeapFree(*(s32 *)(p + 4));
+    EndingHeapFree(*(s32 *)(p + 0xC));
 }

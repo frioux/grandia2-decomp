@@ -11,14 +11,14 @@ typedef struct {
 } Work121848;
 
 extern Work121848 btlLight;
-extern s32 D_0016D74C[];
+extern s32 btlLightSlotCount[];
 
-void func_00121848(s32 index) {
+void EnvLightFree(s32 index) {
     if (index >= 0) {
         if (btlLight.entries[index].flags & 0x10000) {
-            D_0016D74C[0]--;
-            if (D_0016D74C[0] < 0) {
-                D_0016D74C[0] = 0;
+            btlLightSlotCount[0]--;
+            if (btlLightSlotCount[0] < 0) {
+                btlLightSlotCount[0] = 0;
             }
         }
         btlLight.entries[index].flags = 0;

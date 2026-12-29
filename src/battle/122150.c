@@ -33,10 +33,10 @@ typedef struct {
         } \
     }
 
-extern Lamp00122150 D_00164B98[];
-extern Nearest00122150 D_16D730;
-extern s32 D_0016D74C;
-extern void func_00122550(void);
+extern Lamp00122150 btlLightSlots[];
+extern Nearest00122150 btlLightPicked;
+extern s32 btlLightSlotCount;
+extern void EnvLightApplyPicked(void);
 
 typedef struct {
     s32 type;               /* +0x0 */
@@ -46,9 +46,9 @@ typedef struct {
     f32 ambient[4];         /* +0x10 */
 } Object00122150;
 
-extern f32 D_00164E98[];
+extern f32 btlUnitBlend[];
 extern void DrawViewSetBlend(s32, f32);
-extern void func_00121D60(s32, f32);
+extern void EnvLightApplyForObject(s32, f32);
 
 static inline s32 Skip(Object00122150 *object) {
     s32 bit = 0;
@@ -60,7 +60,7 @@ static inline s32 Skip(Object00122150 *object) {
 }
 
 /* Picks the lamps nearest `at` for drawing `object`; returns whether to draw lit. */
-s32 func_00122150(f32 *at, Object00122150 *object) {
+s32 EnvLightPickNearest(f32 *at, Object00122150 *object) {
     s32 nearest[3];
     f32 distance[3];
     Lamp00122150 *lamp;
@@ -70,22 +70,22 @@ s32 func_00122150(f32 *at, Object00122150 *object) {
     s32 k;
 
     if (object != NULL && object->ambient[0] > 0.0f) {
-        D_16D730.ambient[0] = object->ambient[0];
-        D_16D730.ambient[1] = object->ambient[1];
-        D_16D730.ambient[2] = object->ambient[2];
-        D_16D730.ambient[3] = object->ambient[3];
-    } else if (D_0016D74C == 0) {
+        btlLightPicked.ambient[0] = object->ambient[0];
+        btlLightPicked.ambient[1] = object->ambient[1];
+        btlLightPicked.ambient[2] = object->ambient[2];
+        btlLightPicked.ambient[3] = object->ambient[3];
+    } else if (btlLightSlotCount == 0) {
         if (object == NULL) {
             return 0;
         }
         if (object->flags & 0x10) {
-            DrawViewSetBlend(1, D_00164E98[object->type]);
-        } else if (0.0f < D_00164E98[object->type]) {
-            DrawViewSetBlend(0, D_00164E98[object->type]);
+            DrawViewSetBlend(1, btlUnitBlend[object->type]);
+        } else if (0.0f < btlUnitBlend[object->type]) {
+            DrawViewSetBlend(0, btlUnitBlend[object->type]);
         }
         return 0;
     } else {
-        D_16D730.ambient[0] = D_16D730.ambient[1] = D_16D730.ambient[2] = D_16D730.ambient[3] = 0.0f;
+        btlLightPicked.ambient[0] = btlLightPicked.ambient[1] = btlLightPicked.ambient[2] = btlLightPicked.ambient[3] = 0.0f;
     }
     {
         s32 *n = nearest;
@@ -96,7 +96,7 @@ s32 func_00122150(f32 *at, Object00122150 *object) {
             *d++ = 99999.9f;
         }
     }
-    for (i = 0, lamp = D_00164B98; i < 16; i++, lamp++) {
+    for (i = 0, lamp = btlLightSlots; i < 16; i++, lamp++) {
         if ((lamp->flags & 0x10000) && !(lamp->flags & Skip(object))) {
             away = (*(f32 (**)(f32 *, f32 *))njDistanceP2PSlot)(at, lamp->place);
             if (away < lamp->reach[1] && lamp->level > 0.0f && lamp->fade > 0.0f) {
@@ -104,16 +104,16 @@ s32 func_00122150(f32 *at, Object00122150 *object) {
             }
         }
     }
-    D_16D730.index[0] = nearest[0];
-    D_16D730.index[1] = nearest[1];
-    D_16D730.index[2] = nearest[2];
+    btlLightPicked.index[0] = nearest[0];
+    btlLightPicked.index[1] = nearest[1];
+    btlLightPicked.index[2] = nearest[2];
     if (nearest[0] == 16) {
         if (object != NULL) {
             if (object->ambient[0] <= 0.0f) {
                 if (object->flags & 0x10) {
-                    DrawViewSetBlend(1, D_00164E98[object->type]);
-                } else if (0.0f < D_00164E98[object->type]) {
-                    DrawViewSetBlend(0, D_00164E98[object->type]);
+                    DrawViewSetBlend(1, btlUnitBlend[object->type]);
+                } else if (0.0f < btlUnitBlend[object->type]) {
+                    DrawViewSetBlend(0, btlUnitBlend[object->type]);
                 }
                 return 0;
             }
@@ -123,12 +123,12 @@ s32 func_00122150(f32 *at, Object00122150 *object) {
     }
     if (object != NULL) {
         if (object->flags & 0x10) {
-            func_00121D60(1, D_00164E98[object->type]);
+            EnvLightApplyForObject(1, btlUnitBlend[object->type]);
         } else {
-            func_00121D60(0, D_00164E98[object->type]);
+            EnvLightApplyForObject(0, btlUnitBlend[object->type]);
         }
     } else {
-        func_00121D60(0, 0.0f);
+        EnvLightApplyForObject(0, 0.0f);
     }
     return 1;
 none:

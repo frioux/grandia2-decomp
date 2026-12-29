@@ -6,20 +6,20 @@ typedef struct {
     f32 unk8;
 } S232050_arg0;
 
-void func_00232050(S232050_arg0 *arg0, f32 fparg0, f32 fparg1, f32 fparg2) {
+void VecSetDbgDraw(S232050_arg0 *arg0, f32 fparg0, f32 fparg1, f32 fparg2) {
     arg0->unk0 = fparg0;
     arg0->unk4 = fparg1;
     arg0->unk8 = fparg2;
 }
 
-void func_00232060(u8 *arg0, u8 arg1, u8 arg2, u8 arg3, u8 arg4) {
+void ColorSetBytesDbgDraw(u8 *arg0, u8 arg1, u8 arg2, u8 arg3, u8 arg4) {
     arg0[3] = arg1;
     arg0[2] = arg3;
     arg0[1] = arg2;
     arg0[0] = arg4;
 }
 
-void func_00232078(u8 *p, s32 size) {
+void MemZeroDbgDraw(u8 *p, s32 size) {
     s32 n = ((u32) p) & 3;
     u32 *w;
     u32 *end;

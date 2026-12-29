@@ -37,13 +37,13 @@ typedef struct S209740 {
     s32 unk3C;
     s32 unk40;
 } S209740;
-extern S209740 *func_00209408(void);
+extern S209740 *MdlPoolAllocPart(void);
 
 S209740 *func_00209740(S209740Src *src) {
     S209740 *head;
     S209740 *node;
     s32 kind;
-    head = func_00209408();
+    head = MdlPoolAllocPart();
     node = head;
     for (;;) {
         kind = 1;
@@ -117,7 +117,7 @@ S209740 *func_00209740(S209740Src *src) {
             break;
         }
         src = src->next;
-        node->next = func_00209408();
+        node->next = MdlPoolAllocPart();
         node = node->next;
     }
     return head;

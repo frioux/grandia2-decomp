@@ -17,7 +17,7 @@ typedef struct  {
 extern S222538Vert *gFieldWorkBuffer;
 extern s32 D_0023B174;
 
-void func_00222538(S222538 *fade) {
+void ScreenFadeDraw(S222538 *fade) {
     int new_var3;
     unsigned int new_var2;
     S222538Vert *v;

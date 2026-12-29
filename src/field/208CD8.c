@@ -3,9 +3,9 @@
 
 /* records a block allocated elsewhere */
 void FieldHeapRecord(void *block) {
-    D_0023A440.entries[D_0023A440.count].block = block;
-    D_0023A440.entries[D_0023A440.count].size = 0;
-    D_0023A440.count++;
+    gFieldHeapList.entries[gFieldHeapList.count].block = block;
+    gFieldHeapList.entries[gFieldHeapList.count].size = 0;
+    gFieldHeapList.count++;
 }
 
 void FieldHeapFreeAll(void) {
@@ -13,13 +13,13 @@ void FieldHeapFreeAll(void) {
     s32 free;
     s32 largest;
 
-    for (i = D_0023A440.count - 1; i >= 0; i--) {
-        if (D_0023A440.entries[i].block != NULL) {
-            memFree(D_0023A440.entries[i].block);
-            func_0025F2C8(&free, &largest);
+    for (i = gFieldHeapList.count - 1; i >= 0; i--) {
+        if (gFieldHeapList.entries[i].block != NULL) {
+            memFree(gFieldHeapList.entries[i].block);
+            syMallocStat(&free, &largest);
         }
-        D_0023A440.entries[i].block = NULL;
-        D_0023A440.entries[i].size = 0;
+        gFieldHeapList.entries[i].block = NULL;
+        gFieldHeapList.entries[i].size = 0;
     }
 }
 

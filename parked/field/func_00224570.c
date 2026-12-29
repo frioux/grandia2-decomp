@@ -19,7 +19,7 @@ inline static f32 length(double v) {
     return v;
 }
 
-s32 func_00224570(S224570Line *line, S224570Point *p, S224570Point *q) {
+s32 FldRainTriSideTest(S224570Line *line, S224570Point *p, S224570Point *q) {
     f32 x0 = line->x0;
     f32 x1 = line->x1;
     f32 x0b = x0;

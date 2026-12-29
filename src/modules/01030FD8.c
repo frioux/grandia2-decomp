@@ -43,11 +43,11 @@ void func_01030FD8(s32 a0, s32 a1) {
     M(s32, v8, 0x30) = M(s32, a0, 0x58);
     M(s32, v8, 0x34) = M(s32, a0, 0x48);
     if (M(s32, a0, 0x48) == 133) {
-        M(s32, v8, 0x38) = PointTrailCreate((v8 + 12), (v8 + 4), 5, 3, 3.0f, 0.0f);
-        (*(s32 (**)(s32, s32, s32))func_00130518Slot)(M(s32, v8, 0x38), -0x7f010000, 0xff0000);
+        M(s32, v8, 0x38) = FxTrailCreate((v8 + 12), (v8 + 4), 5, 3, 3.0f, 0.0f);
+        (*(s32 (**)(s32, s32, s32))PointTrailSetColorsSlot)(M(s32, v8, 0x38), -0x7f010000, 0xff0000);
     } else {
-        M(s32, v8, 0x38) = PointTrailCreate((v8 + 12), (v8 + 4), 20, 3, 4.5f, 1.0f);
-        func_00130518(M(s32, v8, 0x38), 0xc0c000ff, 0xff0000);
+        M(s32, v8, 0x38) = FxTrailCreate((v8 + 12), (v8 + 4), 20, 3, 4.5f, 1.0f);
+        PointTrailSetColors(M(s32, v8, 0x38), 0xc0c000ff, 0xff0000);
         vC = M(s32, a0, 0x11c);
         v10 = 0;
         while (v10 < 16) {

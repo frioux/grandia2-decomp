@@ -14,23 +14,23 @@ typedef struct  {
     s32 unk44;
 } S218468Light;
 extern s32 *gFldPointLights[];
-extern volatile s32 D_00249458;
+extern volatile s32 gFldLightViewList;
 extern s32 FieldStaticAlloc32(s32);
 extern S218468Light *FldPointLightGet();
 extern void LightSetColorDraw(S218468Light *, f32, f32, f32);
 extern void LightSetDirectionDraw();
 extern void LightSetDirectionXYZDraw(S218468Light *, f32, f32, f32);
-extern void func_00217C58(S218468Light *, f32, f32);
+extern void LightSetAngleDraw(S218468Light *, f32, f32);
 extern void LightSetRangeDraw(S218468Light *, f32, f32);
 extern void LightSetPositionXYZDraw(S218468Light *, f32, f32, f32);
 
-void func_00218468(void) {
+void FldPointLightInit(void) {
     f32 direction[4];
     S218468Light *light;
     s32 i;
     f32 y;
     gFldPointLights[0] = (s32 *) FieldStaticAlloc32(0x1200);
-    D_00249458 = FieldStaticAlloc32(0x784);
+    gFldLightViewList = FieldStaticAlloc32(0x784);
     gFldPointLights[0][0] = 7;
     gFldPointLights[0][1] = 0x40;
     light = FldPointLightGet(0);
@@ -45,7 +45,7 @@ void func_00218468(void) {
     light->unk24 = 0.0f;
     LightSetColorDraw(light, 1.0f, 1.0f, 1.0f);
     LightSetRangeDraw(light, 400.0f, 1000.0f);
-    func_00217C58(light, 10.0f, 30.0f);
+    LightSetAngleDraw(light, 10.0f, 30.0f);
     light = FldPointLightGet(1);
     light->unk44 = 0;
     light->enabled = 1;
@@ -55,7 +55,7 @@ void func_00218468(void) {
     light->unk24 = 0.0f;
     LightSetPositionXYZDraw(light, 0.0f, 300.0f, 0.0f);
     LightSetRangeDraw(light, 400.0f, 1000.0f);
-    func_00217C58(light, 10.0f, 30.0f);
+    LightSetAngleDraw(light, 10.0f, 30.0f);
     y = njSin(-0x6000);
     direction[0] = y * njCos(0x2000);
     y = njCos(-0x6000);
@@ -65,7 +65,7 @@ void func_00218468(void) {
     LightSetDirectionDraw(light);
     light->unk44 = 0;
     LightSetRangeDraw(light, 400.0f, 5000.0f);
-    func_00217C58(light, 10.0f, 30.0f);
+    LightSetAngleDraw(light, 10.0f, 30.0f);
     light = FldPointLightGet(2);
     light->enabled = 1;
     light->type = 1;
@@ -75,7 +75,7 @@ void func_00218468(void) {
     LightSetDirectionXYZDraw(light, 0.0f, -1.0f, 0.0f);
     LightSetPositionXYZDraw(light, 0.0f, 300.0f, 0.0f);
     LightSetRangeDraw(light, 400.0f, 5000.0f);
-    func_00217C58(light, 10.0f, 30.0f);
+    LightSetAngleDraw(light, 10.0f, 30.0f);
     LightSetColorDraw(light, 1.0f, 1.0f, 1.0f);
     light->unk24 = 0.0f;
     gFldPointLights[0][0] = 0x40;
@@ -94,7 +94,7 @@ void func_00218468(void) {
         }
         while (0);
         LightSetRangeDraw(light, 400.0f, 5000.0f);
-        func_00217C58(light, 10.0f, 30.0f);
+        LightSetAngleDraw(light, 10.0f, 30.0f);
         light->range = 0.7f;
     }
     while (i < gFldPointLights[0][0]);
@@ -109,8 +109,8 @@ void func_00218468(void) {
     njCnkSetGaMultiLightNum(4);
     njCnkSetGaMultiExtraColorSwitch(1);
     func_0025E0B8(0);
-    func_0025E018(1.0f, 1.0f, 1.0f);
-    func_0025DD60(0);
-    func_0025E030(1.0f, 1.0f, 1.0f);
-    func_0025DD80(100.0f);
+    SpecSetOffset(1.0f, 1.0f, 1.0f);
+    SpecSetExponent(0);
+    SpecSetThreshold(1.0f, 1.0f, 1.0f);
+    LightSetCalcThreshold(100.0f);
 }

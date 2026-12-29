@@ -3,7 +3,7 @@
 
 extern u8 *PackEntry(s32 *table, s32 i);
 
-void func_0010FCD0(s32 *pack) {
+void SoundLoadPackBank(s32 *pack) {
     SdBankRequest request;
 
     request.unk0 = 0;

@@ -1,20 +1,13 @@
 #include "common.h"
 #include "battle.h"
-#include "snd_manager.h"
+#include "sound_slots.h"
 
-typedef struct {
-    s8 state;
-    s8 kind;
-    s8 bank;
-    u8 unk3;
-    s32 unk4;
-} SoundStatus;
 extern SoundWork titleSndManager;
-extern s32 D_0018F0FC;
-extern s32 D_0018F100;
-extern s32 D_0018F104;
+extern s32 gSavedStream;
+extern s32 gSavedStreamSlot;
+extern s32 gSavedStreamPosition;
 
-void func_00184688(void) {
+void SoundSuspend(void) {
     s32 i;
     s32 found = 0;
     SoundStatus status;
@@ -28,11 +21,11 @@ void func_00184688(void) {
                 if (status.kind == 4) {
                     if (status.bank == 0xE && found == 0) {
                         found = 1;
-                        D_0018F100 = i;
-                        D_0018F0FC = slot->sound;
-                        D_0018F104 = (status.unk4 >> 8) - 1;
+                        gSavedStreamSlot = i;
+                        gSavedStream = slot->sound;
+                        gSavedStreamPosition = (status.position >> 8) - 1;
                     }
-                } else if (!(titleSndManager.slots[i].unk1 & 1)) {
+                } else if (!(titleSndManager.slots[i].flags & 1)) {
                     slot->used = 0;
                     slot->sound = 0;
                 }
@@ -41,6 +34,6 @@ void func_00184688(void) {
         }
     }
     if (found == 0) {
-        D_0018F0FC = 0;
+        gSavedStream = 0;
     }
 }

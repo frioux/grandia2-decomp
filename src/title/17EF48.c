@@ -12,21 +12,21 @@ typedef struct {
 } Text17EF48;
 
 extern u16 D_00187B76;
-extern u8 D_00187C68;
+extern u8 gTextHalfWidth;
 extern s32 titleTextWork;
 extern s32 D_0018BA94;
-extern u8 func_0017E5B8(u16);
-extern void func_0017E5C8(u16 *, s32 *, s32 *);
-extern void func_0017E8A0(Text17EF48 *);
-extern void func_0017F1C0(s32, s32, s32);
-extern void func_0017F220(s32, s32, s32, s32);
+extern u8 FontIsHalfWidth(u16);
+extern void FontGlyphMargins(u16 *, s32 *, s32 *);
+extern void TextUploadRect(Text17EF48 *);
+extern void TextFill(s32, s32, s32);
+extern void FontDrawGlyph(s32, s32, s32, s32);
 
 /* A glyph is followed by three pixels of space. */
 static inline s32 gap(s32 v) {
     return v + 3;
 }
 
-void func_0017EF48(Text17EF48 *r, s32 n) {
+void TextRenderSjisString(Text17EF48 *r, s32 n) {
     u16 code;
     s32 width;
     s32 line = 0;
@@ -36,12 +36,12 @@ void func_0017EF48(Text17EF48 *r, s32 n) {
     u8 *p = r->text;
 
     if (D_00187B76 & 2) {
-        func_0017F1C0(D_0018BA94, 0, r->row * 0x30);
+        TextFill(D_0018BA94, 0, r->row * 0x30);
     } else {
-        func_0017F1C0(titleTextWork, 0, r->row * 0x30);
+        TextFill(titleTextWork, 0, r->row * 0x30);
     }
     if (p == NULL) {
-        func_0017E8A0(r);
+        TextUploadRect(r);
         return;
     }
     while ((p[0] == 0x20) && (p[1] < 0xF0)) {
@@ -67,17 +67,17 @@ void func_0017EF48(Text17EF48 *r, s32 n) {
             } else {
                 break;
             }
-            func_0017E5C8(&code, &left, &width);
+            FontGlyphMargins(&code, &left, &width);
             if (x != 0) {
                 x -= left;
             }
             if (D_00187B76 & 2) {
-                func_0017F220(code, r->row, (x * 0xC) + r->x, 0);
+                FontDrawGlyph(code, r->row, (x * 0xC) + r->x, 0);
             } else {
-                func_0017F220(code, r->row, x + (line * 0xC), 0);
+                FontDrawGlyph(code, r->row, x + (line * 0xC), 0);
             }
-            D_00187C68 = func_0017E5B8(code);
-            if (!D_00187C68) {
+            gTextHalfWidth = FontIsHalfWidth(code);
+            if (!gTextHalfWidth) {
                 count += 2;
                 if ((u32)gap(left + width) >= 0x1A) {
                     x += 0x18;
@@ -101,5 +101,5 @@ void func_0017EF48(Text17EF48 *r, s32 n) {
     if (D_00187B76 & 2) {
         r->x = 0;
     }
-    func_0017E8A0(r);
+    TextUploadRect(r);
 }

@@ -13,8 +13,8 @@ void func_0193CA90(s32 a0) {
     M(s32, v8, 0x4) = 0;
     M(s32, v8, 0x8) = 0;
     M(s32, v8, 0x1c) = 1;
-    M(s32, v8, 0xc) = func_001217A0(0x30000);
-    func_00121B18(M(s32, v8, 0xc), 1.0f, 0.5f, 0.5f, 1.5f);
-    func_00121B68(M(s32, v8, 0xc), 2e+02f, 8e+02f);
-    func_00125098(M(s32, v8, 0xc));
+    M(s32, v8, 0xc) = EnvLightAlloc(0x30000);
+    EnvLightSetColor(M(s32, v8, 0xc), 1.0f, 0.5f, 0.5f, 1.5f);
+    EnvLightSetRange(M(s32, v8, 0xc), 2e+02f, 8e+02f);
+    EnvShadowSetLightSlot(M(s32, v8, 0xc));
 }

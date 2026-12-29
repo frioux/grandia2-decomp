@@ -1,12 +1,12 @@
 #include "common.h"
 #include "slots.h"
 
-extern s32 D_00164BBC;
+extern s32 btlPointLightRanges;
 
-void func_00121B68(s32 arg0, f32 fparg0, f32 fparg1) {
+void EnvLightSetRange(s32 arg0, f32 fparg0, f32 fparg1) {
     void *temp_v1;
     if (arg0 >= 0) {
-        temp_v1 = (s32 *) ((arg0 * 0x2C) + ((u8 *) (&D_00164BBC)));
+        temp_v1 = (s32 *) ((arg0 * 0x2C) + ((u8 *) (&btlPointLightRanges)));
         *((f32 *) (((u8 *) temp_v1) + 0)) = fparg0;
         *((f32 *) (((u8 *) temp_v1) + 4)) = fparg1;
     }
@@ -22,8 +22,8 @@ typedef struct {
 } View121B90;
 
 extern View121B90 btlLight;
-extern f32 D_0016D724;
-extern u8 D_00164B8C[];
+extern f32 envDimCur;
+extern u8 btlLightDirection[];
 
 /* Sets the view up for drawing, wider or not by mode. */
 void DrawViewSet(s32 mode) {
@@ -33,9 +33,9 @@ void DrawViewSet(s32 mode) {
     if (mode == 1) {
         njCnkSetEasyLightIntensity(btlLight.unk10 * btlLight.scale, btlLight.unk8);
     } else {
-        njCnkSetEasyLightIntensity(btlLight.unk10 * btlLight.scale * D_0016D724, btlLight.unk8);
+        njCnkSetEasyLightIntensity(btlLight.unk10 * btlLight.scale * envDimCur, btlLight.unk8);
     }
-    njCalcVector(0, D_00164B8C, out);
+    njCalcVector(0, btlLightDirection, out);
     njCnkSetEasyLight(out[0], out[1], out[2]);
 }
 
@@ -49,8 +49,8 @@ void DrawViewSetBlend(s32 mode, f32 t) {
     if (mode == 1) {
         njCnkSetEasyLightIntensity(btlLight.unk10 * btlLight.scale, second);
     } else {
-        njCnkSetEasyLightIntensity(btlLight.unk10 * btlLight.scale * D_0016D724, second);
+        njCnkSetEasyLightIntensity(btlLight.unk10 * btlLight.scale * envDimCur, second);
     }
-    njCalcVector(0, D_00164B8C, out);
+    njCalcVector(0, btlLightDirection, out);
     njCnkSetEasyLight(out[0], out[1], out[2]);
 }

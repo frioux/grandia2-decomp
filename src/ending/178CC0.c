@@ -1,12 +1,12 @@
 #include "common.h"
 
-extern s32 D_0017FC2C;
-extern s32 D_0017FC30;
+extern s32 gEndingVsyncCount;
+extern s32 gEndingVsyncTotal;
 
-void func_00178CC0(void) {
+void EndingSoftReset(void) {
 }
 
-void func_00178CC8(void) {
-    D_0017FC2C += 1;
-    D_0017FC30 += 1;
+void EndingVsyncCallback(void) {
+    gEndingVsyncCount += 1;
+    gEndingVsyncTotal += 1;
 }

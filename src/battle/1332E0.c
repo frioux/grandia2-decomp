@@ -15,10 +15,10 @@ typedef struct {
     s32 unk8;
 } Current;
 extern Actor btlUnits[];
-extern Current D_00165DD0;
-extern s32 func_0010CD10();
+extern Current btlIpGauge;
+extern s32 BtlAreaTargetMask();
 
-void func_001332E0(s32 arg0) {
+void IpGaugeSetShown(s32 arg0) {
     if (arg0 == 0) {
         D_00165DDC = 0;
         return;
@@ -26,15 +26,15 @@ void func_001332E0(s32 arg0) {
     D_00165DDC = 1;
 }
 
-void func_00133300(s32 arg0) {
-    *(f32 *)((u8 *)(&D_00165DD0) + 0) = 1.0f;
-    *(s32 *)((u8 *)(&D_00165DD0) + 4) = arg0;
+void IpGaugeSetActor(s32 arg0) {
+    *(f32 *)((u8 *)(&btlIpGauge) + 0) = 1.0f;
+    *(s32 *)((u8 *)(&btlIpGauge) + 4) = arg0;
 }
 
-void func_00133320(void) {
-    s32 n = btlUnits[D_00165DD0.index].next;
+void IpGaugeSetTargets(void) {
+    s32 n = btlUnits[btlIpGauge.index].next;
 
     if (n >= 4 && (&btlUnits[n])->unk74 <= 4) {
-        D_00165DD0.unk8 = func_0010CD10(&btlUnits[n]);
+        btlIpGauge.unk8 = BtlAreaTargetMask(&btlUnits[n]);
     }
 }

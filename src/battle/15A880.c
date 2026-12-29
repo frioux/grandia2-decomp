@@ -1,12 +1,12 @@
 #include "common.h"
 
-extern s32 D_00162468;
+extern s32 btlEnemyUnits;
 
-s32 func_0015A880(void *arg0) {
+s32 AiAnyEnemyOutranks(void *arg0) {
     s32 *var_a0;
     s32 var_v1;
 
-    var_a0 = &D_00162468;
+    var_a0 = &btlEnemyUnits;
     var_v1 = 0;
 loop_1:
     var_v1 += 1;

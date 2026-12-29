@@ -2,7 +2,7 @@
 #include "field_stream.h"
 #include "slots.h"
 
-s32 func_00204968(s32 slot, s32 arg1, s32 a, s32 b) {
+s32 McProgressCallback(s32 slot, s32 arg1, s32 a, s32 b) {
     FieldStream *stream = &gMcWork[slot];
 
     stream->unk8 = b >= a ? a : b;

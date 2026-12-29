@@ -35,7 +35,7 @@ void func_01880CE8(s32 a0) {
         if (*(s32 *)vC < 0) continue;
         v10 = v14 = M(f32, vC, 0x14);
         njSetQuadTexture(*(s32 *)vC, (((func_01882AD8((M(f32, vC, 0x20) * 4.27819e+09f))) & (-0x1000000)) + 0xffffff));
-        func_001191E8(((u8 *)&v10), D_01882F90, M(f32, vC, 0x8), M(f32, vC, 0xc), M(f32, vC, 0x10), 0.0f);
+        BtlSpriteDraw3d(((u8 *)&v10), D_01882F90, M(f32, vC, 0x8), M(f32, vC, 0xc), M(f32, vC, 0x10), 0.0f);
     }
     njQuadTextureEnd();
     if (*(s32 *)(M(s32, a0, 0x11c)) == 5) {

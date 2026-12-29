@@ -4,8 +4,8 @@
 extern void FieldVSyncInstall(void);
 extern s32 FieldGdFsRead(s32, s32, void *);
 extern s32 FieldGdFsOpen(char *, s32);
-extern char D_00244668[];
-extern s32 D_0023A348;
+extern char gFieldRunProgramFileName[];
+extern s32 gFieldProgramDir;
 extern u8 *gBattleParams;
 extern s8 gFieldExit;
 extern s8 gFieldNextProgram;
@@ -21,7 +21,7 @@ static inline void ClearTo(s32 *word, s32 *end) {
 s32 FieldRunProgram(s32 arg0) {
     u32 (*program)(s32, u8 *) = (u32 (*)(s32, u8 *)) 0x108000;
     s32 info[2];
-    s32 file = FieldGdFsOpen(D_00244668, D_0023A348);
+    s32 file = FieldGdFsOpen(gFieldRunProgramFileName, gFieldProgramDir);
     u32 result;
 
     if (file != 0) {

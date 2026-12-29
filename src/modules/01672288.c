@@ -10,7 +10,7 @@ typedef unsigned long u64;
 typedef float f32;
 typedef int s128;
 extern u8 btlUnitsPtr[];
-extern s32 func_01672C28(s32, f32, f32, f32, s32);
+extern s32 FxMod167Spawn2(s32, f32, f32, f32, s32);
 void func_01672288(s32 a0)
 {
   s32 v4;
@@ -71,7 +71,7 @@ void func_01672288(s32 a0)
         vC = 0;
         while (vC < 8)
         {
-          func_01672C28(a0, ((struct 
+          FxMod167Spawn2(a0, ((struct 
           {
             u8 pad[0x20];
             f32 v;
@@ -156,7 +156,7 @@ void func_01672288(s32 a0)
         vC = 0;
         while (vC < 8)
         {
-          func_01672C28(a0, ((struct 
+          FxMod167Spawn2(a0, ((struct 
           {
             u8 pad[0x20];
             f32 v;
@@ -206,7 +206,7 @@ void func_01672288(s32 a0)
       else
         if ((((f32) syRand()) / 32768.0f) < 0.15f)
       {
-        func_01672C28(a0, ((struct 
+        FxMod167Spawn2(a0, ((struct 
         {
           u8 pad[0x20];
           f32 v;

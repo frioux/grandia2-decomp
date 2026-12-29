@@ -2,16 +2,16 @@
 #include "slots.h"
 
 extern s32 D_001657B0;
-extern s32 D_001655D0;
+extern s32 btlStartAdvantage;
 extern s32 gSpecialBattle;
 extern s32 PackEntry(void *, s32);
-extern void *func_0010F748(s32 *);
-extern void func_0014CBC8(void *);
+extern void *BtlChunkUnpackAlloc(s32 *);
+extern void BtlPlaceUnits(void *);
 extern void BattleFree(void *);
 
 /* Loads the music of the battle from the pack: the one asked for, one of the
  * ordinary pairs for the place, or the special battle's own. */
-void func_00119F30(void *pack) {
+void BtlBgmLoad(void *pack) {
     s32 entry;
     s32 id;
     void *data;
@@ -19,7 +19,7 @@ void func_00119F30(void *pack) {
     if (D_001657B0 > 0) {
         id = D_001657B0;
     } else if (gSpecialBattle == 0) {
-        switch (D_001655D0) {
+        switch (btlStartAdvantage) {
         case 1:
             id = 0x2D;
             break;
@@ -68,8 +68,8 @@ void func_00119F30(void *pack) {
         }
     }
     entry = PackEntry(pack, id);
-    data = func_0010F748(&entry);
-    func_0014CBC8(data);
+    data = BtlChunkUnpackAlloc(&entry);
+    BtlPlaceUnits(data);
     BattleFree(data);
 }
 
@@ -95,15 +95,15 @@ struct Unit0011A088 {
 extern Unit0011A088 btlUnits[];
 extern f32 btlAverageSpeed;
 extern s32 btlActingUnit;
-extern s32 D_00161884;
-extern s32 D_00164AC8;
-extern s32 D_00165C48;
-extern s32 D_00165C50[];
-extern s32 D_001661B0[];
-extern void func_0011B8B0(void);
+extern s32 btlAbortStatus;
+extern s32 btlPartyLeft;
+extern s32 btlPendingFocusUnit;
+extern s32 btlHitStoredDamage[];
+extern s32 btlUnitCryDelay[];
+extern void UnitHiddenNodesInit(void);
 
 /* Sets how fast every unit's turn comes round. */
-void func_0011A088(void) {
+void BtlUnitsInit(void) {
     Unit0011A088 *unit;
     Unit0011A088 *other;
     s32 i;
@@ -121,34 +121,34 @@ void func_0011A088(void) {
     }
     btlAverageSpeed /= n;
     btlActingUnit = 12;
-    func_0011B8B0();
+    UnitHiddenNodesInit();
     for (i = 0, unit = btlUnits; i < 4; i++, unit++) {
         if (unit->alive != 0) {
             if (unit->type->think != NULL) {
                 unit->type->think(unit);
             }
-            if (D_00161884 < 0) {
+            if (btlAbortStatus < 0) {
                 return;
             }
             unit->pace = unit->speed / btlAverageSpeed;
-            unit->pace /= D_00164AC8 * 60.0f + 240.0f;
+            unit->pace /= btlPartyLeft * 60.0f + 240.0f;
         }
-        D_001661B0[i] = 0;
+        btlUnitCryDelay[i] = 0;
     }
     for (; i < 12; i++, unit++) {
         if (unit->alive != 0) {
             if (unit->type->think != NULL) {
                 unit->type->think(unit);
             }
-            if (D_00161884 < 0) {
+            if (btlAbortStatus < 0) {
                 return;
             }
             unit->pace = unit->speed / btlAverageSpeed;
-            unit->pace /= D_00164AC8 * 60.0f + 240.0f;
+            unit->pace /= btlPartyLeft * 60.0f + 240.0f;
         }
     }
-    D_00165C48 = -1;
+    btlPendingFocusUnit = -1;
     for (k = 11; k >= 0; k--) {
-        D_00165C50[k] = 0;
+        btlHitStoredDamage[k] = 0;
     }
 }

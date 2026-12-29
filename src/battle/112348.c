@@ -92,10 +92,10 @@ extern Unit00112348 btlUnits[];
 extern s32 btlDebugItem;
 extern s32 btlDebugCursor;
 extern s32 btlDebugUnit;
-extern void func_0010E350(s32, s32);
+extern void DbgBtlPrintCursor(s32, s32);
 extern s32 btlDebugColumn;
-extern s32 D_00165B2C;
-extern s32 D_00165B30;
+extern s32 dbgAiActionSet;
+extern s32 dbgAiSkill;
 extern char D_00166C58[];
 extern char D_00166C68[];
 extern char D_00166C78[];
@@ -175,7 +175,7 @@ extern char D_00166FA0[];
     }
 
 /* The debug menu's pages for a unit's numbers. */
-void func_00112348(void) {
+void DbgBtlCharParamPage(void) {
     Stats00112348 *stats;
 
     if (btlPads[1].pressed & 0x20000) {
@@ -266,11 +266,11 @@ void func_00112348(void) {
             }
         }
         if (btlDebugCursor == 0) {
-            func_0010E350(1, 9);
+            DbgBtlPrintCursor(1, 9);
         } else if (btlDebugCursor < 10) {
-            func_0010E350(1, btlDebugCursor + 10);
+            DbgBtlPrintCursor(1, btlDebugCursor + 10);
         } else {
-            func_0010E350(0x15, btlDebugCursor + 1);
+            DbgBtlPrintCursor(0x15, btlDebugCursor + 1);
         }
         PRINT(0x3000B, D_00166C58, stats->unk4);
         PRINT(0x3000C, D_00166C68, stats->unkC);
@@ -350,14 +350,14 @@ void func_00112348(void) {
             }
         }
         if (btlDebugCursor == 0) {
-            func_0010E350(1, 9);
+            DbgBtlPrintCursor(1, 9);
         } else if (btlDebugCursor < 10) {
-            func_0010E350(1, btlDebugCursor + 10);
+            DbgBtlPrintCursor(1, btlDebugCursor + 10);
         } else if (btlDebugCursor == 10) {
-            func_0010E350(0x15, 0xB);
+            DbgBtlPrintCursor(0x15, 0xB);
             PRINT(((0x25 - btlDebugColumn) << 16) | 0xC, D_00166D78);
         } else if (btlDebugCursor == 11) {
-            func_0010E350(0x15, 0xD);
+            DbgBtlPrintCursor(0x15, 0xD);
             PRINT(((0x25 - btlDebugColumn) << 16) | 0xE, D_00166D78);
         }
         PRINT(0x3000B, D_00166D80, stats->unkC8);
@@ -448,11 +448,11 @@ void func_00112348(void) {
                 }
             }
             if (btlDebugCursor == 0) {
-                func_0010E350(1, 9);
+                DbgBtlPrintCursor(1, 9);
             } else if (btlDebugCursor < 10) {
-                func_0010E350(1, btlDebugCursor + 10);
+                DbgBtlPrintCursor(1, btlDebugCursor + 10);
             } else {
-                func_0010E350(0x15, btlDebugCursor + 1);
+                DbgBtlPrintCursor(0x15, btlDebugCursor + 1);
             }
             PRINT(0x3000B, D_00166E20, stats->unkA0);
             PRINT(0x3000C, D_00166E30, stats->unkA4);
@@ -486,41 +486,41 @@ void func_00112348(void) {
                     break;
                 case 2:
                     if (step < 0.0f) {
-                        if (--D_00165B2C < 0) {
-                            D_00165B2C = 4;
+                        if (--dbgAiActionSet < 0) {
+                            dbgAiActionSet = 4;
                         }
                     } else {
-                        if (++D_00165B2C >= 5) {
-                            D_00165B2C = 0;
+                        if (++dbgAiActionSet >= 5) {
+                            dbgAiActionSet = 0;
                         }
                     }
                     break;
                 case 3:
                     if (step < 0.0f) {
-                        if (--D_00165B30 < 0) {
-                            D_00165B30 = 5;
+                        if (--dbgAiSkill < 0) {
+                            dbgAiSkill = 5;
                         }
                     } else {
-                        if (++D_00165B30 >= 6) {
-                            D_00165B30 = 0;
+                        if (++dbgAiSkill >= 6) {
+                            dbgAiSkill = 0;
                         }
                     }
                     break;
                 }
             }
             if (btlDebugCursor == 0) {
-                func_0010E350(1, 9);
+                DbgBtlPrintCursor(1, 9);
             } else {
-                func_0010E350(1, btlDebugCursor + 10);
+                DbgBtlPrintCursor(1, btlDebugCursor + 10);
             }
             PRINT(0x3000B, D_00166F20, stats->unk12C);
-            if (D_00165B2C < 4) {
-                ((void (*)(s32, const char *, ...)) *(s32 *)njPrintSlot)(0x3000C, D_00166F30, D_00165B2C, btlUnits[btlDebugUnit].unk7C);
+            if (dbgAiActionSet < 4) {
+                ((void (*)(s32, const char *, ...)) *(s32 *)njPrintSlot)(0x3000C, D_00166F30, dbgAiActionSet, btlUnits[btlDebugUnit].unk7C);
             } else {
                 ((void (*)(s32, const char *, ...)) *(s32 *)njPrintSlot)(0x3000C, D_00166F40, btlUnits[btlDebugUnit].unk7C);
             }
-            if (D_00165B30 < 5) {
-                ((void (*)(s32, const char *, ...)) *(s32 *)njPrintSlot)(0x3000D, D_00166F50, D_00165B30, btlUnits[btlDebugUnit].unk74);
+            if (dbgAiSkill < 5) {
+                ((void (*)(s32, const char *, ...)) *(s32 *)njPrintSlot)(0x3000D, D_00166F50, dbgAiSkill, btlUnits[btlDebugUnit].unk74);
             } else {
                 ((void (*)(s32, const char *, ...)) *(s32 *)njPrintSlot)(0x3000D, D_00166F60, btlUnits[btlDebugUnit].unk74);
             }

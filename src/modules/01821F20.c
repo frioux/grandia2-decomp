@@ -4,10 +4,10 @@
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
 extern u8 btlUnitsPtr[];
-extern u8 D_0010830C[];
+extern u8 btlPartyLeftPtr[];
 extern u8 btlActingUnitPtr[];
 extern u8 gSpecialBattlePtr[];
-extern s32 func_01820998(s32, s32);
+extern s32 FxMod182Spawn(s32, s32);
 
 void func_01821F20(s32 a0) {
     s32 v4;
@@ -22,7 +22,7 @@ void func_01821F20(s32 a0) {
     v8 = M(s32, a0, 0x120);
     switch (M(s32, a0, 0x50)) {
     case 0:
-        if (!(func_00158A78(a0))) break;
+        if (!(BtlEnemyMoveBegin(a0))) break;
         M(s32, a0, 0x248) = 2;
         M(s32, a0, 0xe4) = 0;
         M(s32, a0, 0x50)++;
@@ -33,7 +33,7 @@ void func_01821F20(s32 a0) {
             M(s32, a0, 0x4c) = 0x100;
             if (((M(s32, a0, 0x64)) & 0x200)) {
                 if ((njSqrt((((M(f32, v4, 0x80) - M(f32, a0, 0x80)) * (M(f32, v4, 0x80) - M(f32, a0, 0x80))) + ((M(f32, v4, 0x88) - M(f32, a0, 0x88)) * (M(f32, v4, 0x88) - M(f32, a0, 0x88))))) > (M(f32, v4, 0x70) + 5e+02f))) {
-                    func_001206A8(a0, 0, 1.0f, 1.0f, 1.0f);
+                    FxAfterimageSnapshot(a0, 0, 1.0f, 1.0f, 1.0f);
                     SePlay(27, (a0 + 128));
                     M(s32, a0, 0xc) = 0;
                     M(s32, a0, 0x4c) = 0;
@@ -44,7 +44,7 @@ void func_01821F20(s32 a0) {
             M(s32, a0, 0x30) = M(s32, a0, 0x34) = M(s32, v8, 0x54);
             M(f32, a0, 0x38) = M(f32, a0, 0x40) = 0.0f;
             M(f32, a0, 0x44) = (((f32)((u32)(M(s32, M(s32, a0, 0x28), 0x4)))) - 1.0f);
-            func_0012F5B8(*(s32 *)a0);
+            FxTraceStopAll(*(s32 *)a0);
             M(s32, a0, 0x54)++;
         case 1:
             if (M(s32, a0, 0x4c) < 16) {
@@ -59,7 +59,7 @@ void func_01821F20(s32 a0) {
                         v10 = (v10 + 1);
                     }
                     njPopMatrixEx();
-                    func_001206A8(a0, 0, 1.0f, 1.0f, 1.0f);
+                    FxAfterimageSnapshot(a0, 0, 1.0f, 1.0f, 1.0f);
                     M(s32, a0, 0x54)++;
                 }
             } else {
@@ -73,7 +73,7 @@ void func_01821F20(s32 a0) {
                 }
                 M(s32, a0, 0x6c)--;
                 if (M(s32, a0, 0x6c) <= 0) {
-                    func_0012E220(a0, (((f32)(((struct { u8 pad[0x104]; struct { s16 a; u8 p[58]; } e[1]; } *)v8)->e[M(s32, a0, 0x74)].a)) * 0.0001f));
+                    FxFailLabelShow(a0, (((f32)(((struct { u8 pad[0x104]; struct { s16 a; u8 p[58]; } e[1]; } *)v8)->e[M(s32, a0, 0x74)].a)) * 0.0001f));
                 }
             }
             break;
@@ -86,7 +86,7 @@ void func_01821F20(s32 a0) {
             M(f32, a0, 0x44) = (((f32)((u32)(M(s32, M(s32, a0, 0x28), 0x4)))) - 1.0f);
             M(f32, a0, 0x40) = M(f32, a0, 0x44);
             M(s32, a0, 0x34) = 0;
-            func_0010C908(a0, M(f32, a0, 0xe4));
+            BtlMotionSetTime(a0, M(f32, a0, 0xe4));
             M(s32, a0, 0x54)++;
         case 3:
             if (M(f32, a0, 0xc) < 1.0f) {
@@ -95,21 +95,21 @@ void func_01821F20(s32 a0) {
                     M(f32, a0, 0xc) = 1.0f;
                 }
             }
-            func_0010C1B0(a0);
-            func_0012A5B0(a0, M(s32, a0, 0xa8), M(f32, a0, 0x108), 3);
+            BtlUnitTurnToTarget(a0);
+            BtlUnitMoveDir(a0, M(s32, a0, 0xa8), M(f32, a0, 0x108), 3);
             M(f32, a0, 0x108) = (M(f32, a0, 0x108) - M(f32, a0, 0x10c));
             if (M(f32, a0, 0x108) < 0.0f) {
                 M(s32, a0, 0x108) = 0;
             }
             if (KeyListFind(a0, 3, 0)) {
-                func_01820998(a0, 0);
+                FxMod182Spawn(a0, 0);
                 M(s32, a0, 0x60) = ((M(s32, a0, 0x60)) & 0xfffffffe);
                 M(s32, a0, 0x248)--;
                 if (M(s32, a0, 0x248) <= 0) {
                     M(s32, a0, 0xc0) = 1;
                     M(f32, a0, 0xc8) = (((f32)(((struct { u8 pad[0x104]; struct { s16 a; u8 p[58]; } e[1]; } *)v8)->e[M(s32, a0, 0x74)].a)) * 0.0001f);
                 } else {
-                    M(f32, a0, 0xe4) = func_0010C130(a0, 4, 0);
+                    M(f32, a0, 0xe4) = BtlMotionKeyTime(a0, 4, 0);
                 }
                 M(s32, a0, 0x50)++;
                 M(s32, a0, 0x54) = 0;
@@ -122,22 +122,22 @@ void func_01821F20(s32 a0) {
         if (M(s32, a0, 0x248) <= 0) {
             if (!(M(s32, a0, 0x54)) || (M(f32, a0, 0x38) == M(f32, a0, 0x40))) {
                 if (*(s32 *)(*(s32 *)gSpecialBattlePtr) < 101) {
-                    func_0010C988(((u8 *)v20), 1);
+                    BtlFindOpenSpots(((u8 *)v20), 1);
                     M(f32, a0, 0x8c) = v20[0];
                     M(f32, a0, 0x94) = v20[1];
                 }
-                func_0011A2C8(a0, 128);
+                BtlUnitSetState(a0, 128);
             }
         } else {
-            func_0010C1B0(a0);
+            BtlUnitTurnToTarget(a0);
             if (!(M(s32, a0, 0x54)) || (M(f32, a0, 0x38) >= M(f32, a0, 0xe4))) {
-                if (*(s32 *)(*(s32 *)D_0010830C) <= 0) {
+                if (*(s32 *)(*(s32 *)btlPartyLeftPtr) <= 0) {
                     M(s32, a0, 0x28) = M(s32, v8, 0x28);
                     M(s32, a0, 0x2c) = M(s32, v8, 0x3c);
                     M(s32, a0, 0x30) = M(s32, a0, 0x34) = M(s32, v8, 0x50);
                     M(f32, a0, 0x38) = M(f32, a0, 0x40) = 0.0f;
                     M(f32, a0, 0x44) = (((f32)((u32)(M(s32, M(s32, a0, 0x28), 0x4)))) - 1.0f);
-                    func_0011A2C8(a0, 128);
+                    BtlUnitSetState(a0, 128);
                 } else {
                     M(s32, a0, 0x50) = 1;
                     M(s32, a0, 0x54) = 2;

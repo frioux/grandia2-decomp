@@ -13,9 +13,9 @@ typedef struct  {
     u8 pad0[0x2C];
     S21C850 *root;
 } S21C850Obj;
-extern S21C850 *D_002494B0[];
+extern S21C850 *gModelWalkStack[];
 
-S21C850 *func_0021C850(S21C850Obj *obj, s32 index) {
+S21C850 *ChrModelGetPartByIndex(S21C850Obj *obj, s32 index) {
     S21C850 *node = obj->root;
     s32 depth = 0;
     s32 i;
@@ -27,11 +27,11 @@ S21C850 *func_0021C850(S21C850Obj *obj, s32 index) {
             node = node->link;
         }
         if (node->child != 0) {
-            D_002494B0[depth++] = node;
+            gModelWalkStack[depth++] = node;
             node = node->child;
         } else {
             while ((node->next == 0) && (depth > 0)) {
-                node = D_002494B0[--depth];
+                node = gModelWalkStack[--depth];
                 node->child++;
                 node->child--;
             }
