@@ -52,6 +52,7 @@ in the source:
 | float divides and square roots, which also get two `nop`s in front | none of the 442 on the disc is in a slot |
 | `cvt.s.w`, `cvt.w.s`, `trunc.w.s`, after `mtc1` or not | none of the 2770 conversions on the disc is in a slot |
 | `ei` | game code needs it; the only 3 of 48 in a slot are in Sony's library code (`libkernl`), which this rule would not match |
+| the store of what a `cvt.w.s` just converted (`p->count = (s32)x;`) | none of the 31 on the disc that stand next to a branch is in its slot, and in two places the slot is empty |
 | volatile loads and stores | the files that match with it; a library file marked `/* volatile in delay slots */` lets the assembler move them, and `ei` |
 
 The same file adds the `nop` the original assembler put between an `mtc1` or

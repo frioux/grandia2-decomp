@@ -149,6 +149,17 @@ static int no_slot(const char *line) {
            !strncmp(line, "\ttrunc.w.s\t", 11);
 }
 
+/* Whether `line`, which follows `before`, stores the float register that `before`
+ * converted to an integer: the pair is one to the original assembler, which
+ * never puts the store into a slot. */
+static int stores_converted(const char *before, const char *line) {
+    if (strncmp(before, "\tcvt.w.s ", 9) && strncmp(before, "\tcvt.w.s\t", 9) && strncmp(before, "\ttrunc.w.s\t", 11)) return 0;
+    const char *reg = strchr(before, '$');
+    const char *comma = reg ? strchr(reg, ',') : NULL;
+    if (!comma || (strncmp(line, "\ts.s\t", 5) && strncmp(line, "\tswc1\t", 6))) return 0;
+    return !strncmp(strchr(line, '$') ? strchr(line, '$') : line, reg, comma + 1 - reg);
+}
+
 /* A jump or branch line; with `likely` false, not one that annuls its slot. */
 static int is_branch(const char *line, int likely) {
     static const char *const annuls[] = {"bc1fl", "bc1tl", "beql", "bnel", "blezl", "bgtzl", "bltzl", "bgezl"};
@@ -195,6 +206,7 @@ static char *slot_rules(char *text, size_t *len, int volatile_slots, int later) 
     if (!f) return text;
     const char *end = text + *len;
     int stays = 0, ei = 0; /* the line before must not move into a slot; was an ei */
+    const char *before = "";
     for (const char *line = text; line < end;) {
         const char *next = memchr(line, '\n', end - line);
         next = next ? next + 1 : end;
@@ -208,6 +220,7 @@ static char *slot_rules(char *text, size_t *len, int volatile_slots, int later) 
                 fwrite(line, 1, slot + 1 - line, f);
                 fputs("\tnop\n", f);
                 line = after + 1;
+                before = "";
                 stays = ei = 0;
                 continue;
             }
@@ -220,9 +233,10 @@ static char *slot_rules(char *text, size_t *len, int volatile_slots, int later) 
         } else {
             fwrite(line, 1, next - line, f);
         }
-        stays = no_slot(line) || (!volatile_slots && !strncmp(line, unmark, sizeof unmark - 1)) ||
+        stays = no_slot(line) || stores_converted(before, line) || (!volatile_slots && !strncmp(line, unmark, sizeof unmark - 1)) ||
                 (!volatile_slots && ei && !strncmp(line + strspn(line, " \t"), "#NO_APP\n", 8));
         ei = !strncmp(line, "\tei\n", 4);
+        before = line;
         line = next;
     }
     fclose(f);
