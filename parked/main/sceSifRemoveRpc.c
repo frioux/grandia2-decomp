@@ -1,4 +1,4 @@
-/* score 150: the first server is kept in another register while the list is searched. */
+/* score 90: only $3 and $6 are exchanged: next is in $3 on the disc and at in $6. */
 #include "common.h"
 
 typedef struct Server {
@@ -22,18 +22,23 @@ inline static void disable(void) {
 }
 
 Server *sceSifRemoveRpc(Server *server, Queue *queue) {
+    Server *next = queue->first;
     Server *at;
+
     disable();
-    at = queue->first;
-    if (at == server) {
+    at = next;
+    if (next == server) {
         queue->first = at->link;
     } else {
         while (at != 0) {
-            if (at->link == server) {
+            Server *link = at->link;
+
+            next = link;
+            if (link == server) {
                 at->link = server->link;
                 break;
             }
-            at = at->link;
+            at = next;
         }
     }
     asm volatile("ei");

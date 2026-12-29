@@ -1,3 +1,4 @@
+/* score 1195: the disc makes one more separate copy of the entry pointer on each side of the size call. */
 #include "common.h"
 
 typedef struct Menu {

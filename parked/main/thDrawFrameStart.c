@@ -1,4 +1,4 @@
-/* score 90: the order is right; the tag's constant and the quotient sit in other registers. */
+/* score 10: the quotient is in $f1 on the disc (where 1.0 was), in $f0 here. */
 #include "common.h"
 
 typedef union {
@@ -28,7 +28,6 @@ void thDrawFrameStart(void) {
     f32 zFar;
     f32 scale;
 
-    p->i = 0x2A;
     zFar = D_002E7170;
     zNear = D_002E7174;
     scale = zFar - zNear;
@@ -45,6 +44,7 @@ void thDrawFrameStart(void) {
     D_00845C6C = 2;
     D_00845C70 = 2;
     D_00845C74 = 2;
+    p->i = 0x2A;
     vifUnpackBegin();
     vifUnpackAddQwords(p, 2);
     vifUnpackEnd(0x6C);
