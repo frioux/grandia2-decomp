@@ -356,3 +356,31 @@ The word-at-a-time string routines (`strlen`, `strcpy`, `memchr`, `memcpy`,
 4-aligned addresses, keep an extra copy of the incoming argument and fill delay
 slots that ours leaves empty. newlib's own source with every pragma we have
 stays at 700 to 2700.
+
+### The menus, the shop and the figures, by hand (FIELD 0x1AE000-0x1D8F40)
+
+The largest gains came from throwing a searched draft away: no `do { } while
+(0)`, no borrowed parameters, no locals that only hold a field, and then the
+plainest C for what the function does. Several drafts of 2000 to 4000 points
+matched at the first try after that.
+
+| Difference | What closed it |
+| --- | --- |
+| totals worked out in other registers and copied back | no locals at all: `m->hp += gear->hp;` and `if (m->hp >= 1000)` on the field itself (`MemberEquip`, 4190 to 0) |
+| `lbu; sll; sra; move` of a field the draft reads once | read the field where it is used, every time, through an `s8`; separate `if`s that each `return -1` (`SkillBookLearnMagic`) |
+| `lui` of two or three table pointers at the top, though they are used only later | `Item *item = gItemTable;` at the declaration, then `item += id;`. The order of the declarations is the order of the `lui`s |
+| the table's base read again after the pointer was stepped | `(u8 *)gItemTable + item->data`: the global again, not a copy of it |
+| `&G[i]` with the wrong operand order or register | `p = G; p += i;` (also `ops; ops += pc * 3;`), or the reverse, `G[i].field` written out everywhere |
+| a sum in a saved register that ours keeps in another one, or saved float registers one off | no variable for it: write `y + halfHeight` at each use and leave the sharing to the compiler (`DrawSpotlightQuad`) |
+| `sx` and `sy` stored the other way round | `sprite.sy = sprite.sx = 1.0f;`, and try the other chain too |
+| a constant loaded again for each call | a local `f32 pri = -16.0f;`, or the reverse |
+| float and integer arguments loaded in another order | the callee's prototype has its floats first |
+| `move v0,1` hoisted or turned into `movn` in a chain of returns | `break` out of the `switch` to one `return 0` after it, and `return 1` last in the case (`ItemEffectCanApply`) |
+| the tails of a `switch`'s cases merged into another case than on the disc | the order of the cases: the shared tail is in the last one |
+| `li -1` where the disc has `lui; ori` | the field is `u32` and is compared with `0xFFFFFFFF` |
+| `bne; b; move` round a random pick | a `static inline` that returns from both arms |
+| an aligned label with nothing jumping to it from above | an outer `while (1)` that always returns or breaks (`ChrTenantAiUpdate`) |
+| a hoisted constant that lands after the others | the loop pass has a budget: two more small statements in the body, or two fewer |
+| a store kept in front of a loop that ours drops, or a pointer hoisted though the disc sets it in the loop | a pointer that walks over two things in turn, or is set twice in the loop, has no known base |
+| a delay slot filled in one build of the compiler and not in the other | `#pragma cc 991111-01` (`MemberRecalcStats`) |
+| two `lui` or two globals swapped, all else right | the order in which the symbols are hashed: a label, `extern T x[] __asm__("x");`, moves one. The name itself matters, so a rename can break or make such a match |
