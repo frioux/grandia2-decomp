@@ -24,16 +24,16 @@
 #define READ_VPU_STAT(x) __asm__ volatile("cfc2.ni %0, $vi29" : "=r"(x))
 #define DUMP \
     { \
-        printf(D_003FF840, D1_CHCR); \
-        printf(D_003FF850, D1_TADR); \
-        printf(D_003FF860, D1_MADR); \
-        printf(D_003FF870, D1_QWC); \
-        printf(D_003FF880, D2_CHCR); \
-        printf(D_003FF890, D2_TADR); \
-        printf(D_003FF8A0, D2_MADR); \
-        printf(D_003FF8B0, D2_QWC); \
-        printf(D_003FF8C0, VIF1_STAT); \
-        printf(D_003FF8D8, GIF_STAT); \
+        printf(_sceGsSyncD1ChcrFmt, D1_CHCR); \
+        printf(_sceGsSyncD1TadrFmt, D1_TADR); \
+        printf(_sceGsSyncD1MadrFmt, D1_MADR); \
+        printf(_sceGsSyncD1QwcFmt, D1_QWC); \
+        printf(_sceGsSyncD2ChcrFmt, D2_CHCR); \
+        printf(_sceGsSyncD2TadrFmt, D2_TADR); \
+        printf(_sceGsSyncD2MadrFmt, D2_MADR); \
+        printf(_sceGsSyncD2QwcFmt, D2_QWC); \
+        printf(_sceGsSyncVif1StatFmt, VIF1_STAT); \
+        printf(_sceGsSyncGifStatFmt, GIF_STAT); \
     }
 
 sceGsGParam *sceGsGetGParam(void);
@@ -52,23 +52,23 @@ s32 sceGsPutDrawEnv(sceGifTag *);
 void _sceWaitVSync(void);
 s64 _sceWaitVSyncCsr(void);
 s32 printf(const char *, ...);
-extern char D_003FF810[];
-extern char D_003FF840[];
-extern char D_003FF850[];
-extern char D_003FF860[];
-extern char D_003FF870[];
-extern char D_003FF880[];
-extern char D_003FF890[];
-extern char D_003FF8A0[];
-extern char D_003FF8B0[];
-extern char D_003FF8C0[];
-extern char D_003FF8D8[];
-extern char D_003FF8F0[];
-extern char D_003FF920[];
-extern char D_003FF950[];
-extern char D_003FF978[];
-extern char D_003FF9A0[];
-extern char D_003FFAC0[];
+extern char _sceGsSyncPathD1Str[];
+extern char _sceGsSyncD1ChcrFmt[];
+extern char _sceGsSyncD1TadrFmt[];
+extern char _sceGsSyncD1MadrFmt[];
+extern char _sceGsSyncD1QwcFmt[];
+extern char _sceGsSyncD2ChcrFmt[];
+extern char _sceGsSyncD2TadrFmt[];
+extern char _sceGsSyncD2MadrFmt[];
+extern char _sceGsSyncD2QwcFmt[];
+extern char _sceGsSyncVif1StatFmt[];
+extern char _sceGsSyncGifStatFmt[];
+extern char _sceGsSyncPathD2Str[];
+extern char _sceGsSyncPathVif1Str[];
+extern char _sceGsSyncPathVu1Str[];
+extern char _sceGsSyncPathGifStr[];
+extern char _sceGsLoadImageSizeStr[];
+extern char _sceGsExecLoadImageSizeStr[];
 
 void sceGsResetGraph(s16 mode, s16 inter, s16 omode, s16 ffmode) {
     sceGsGParam *gp;
@@ -189,21 +189,21 @@ s32 sceGsSyncPath(s32 mode, s32 timeout) {
     if (mode == 0) {
         while (D1_CHCR & 0x100) {
             if (cnt++ > 0x1000000) {
-                printf(D_003FF810);
+                printf(_sceGsSyncPathD1Str);
                 DUMP
                 return -1;
             }
         }
         while (D2_CHCR & 0x100) {
             if (cnt++ > 0x1000000) {
-                printf(D_003FF8F0);
+                printf(_sceGsSyncPathD2Str);
                 DUMP
                 return -1;
             }
         }
         while (VIF1_STAT & 0x1F000003) {
             if (cnt++ > 0x1000000) {
-                printf(D_003FF920);
+                printf(_sceGsSyncPathVif1Str);
                 DUMP
                 return -1;
             }
@@ -211,7 +211,7 @@ s32 sceGsSyncPath(s32 mode, s32 timeout) {
         READ_VPU_STAT(stat);
         while (stat & 0x100) {
             if (cnt++ > 0x1000000) {
-                printf(D_003FF950);
+                printf(_sceGsSyncPathVu1Str);
                 DUMP
                 return -1;
             }
@@ -219,7 +219,7 @@ s32 sceGsSyncPath(s32 mode, s32 timeout) {
         }
         while (GIF_STAT & 0xC00) {
             if (cnt++ > 0x1000000) {
-                printf(D_003FF978);
+                printf(_sceGsSyncPathGifStr);
                 DUMP
                 return -1;
             }
@@ -275,7 +275,7 @@ s32 sceGsSetDefLoadImage(sceGsLoadImage *lp, s16 dbp, s16 dbw, s16 dpsm, s16 x, 
         break;
     }
     if (nqw > 0x7FFF) {
-        printf(D_003FF9A0);
+        printf(_sceGsLoadImageSizeStr);
         return 0;
     }
     *(u128 *)&lp->giftag1 = 0;
@@ -328,7 +328,7 @@ s32 sceGsExecLoadImage(sceGsLoadImage *sp, u128 *src) {
     count = 0;
     while (D2_CHCR & 0x100) {
         if (count++ > 0x1000000) {
-            printf(D_003FFAC0);
+            printf(_sceGsExecLoadImageSizeStr);
             return -1;
         }
     }
@@ -341,7 +341,7 @@ s32 sceGsExecLoadImage(sceGsLoadImage *sp, u128 *src) {
     D2_CHCR = 0x101;
     while (D2_CHCR & 0x100) {
         if (count++ > 0x1000000) {
-            printf(D_003FFAC0);
+            printf(_sceGsExecLoadImageSizeStr);
             return -1;
         }
     }

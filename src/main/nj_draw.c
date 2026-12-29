@@ -447,7 +447,7 @@ void njDrawTexture3DHExStart(s32 arg0) {
     njDrawFlags = temp_a1 & 0xFFFFFF7F;
 }
 
-void func_00258EE8(s32 a, s32 b, s32 id, s32 c) {
+void thDrawPolygonByGbix(s32 a, s32 b, s32 id, s32 c) {
     s32 entry = thTexListFind(id);
 
     if (entry != 0) {

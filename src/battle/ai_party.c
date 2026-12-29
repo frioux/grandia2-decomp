@@ -37,7 +37,7 @@ typedef struct {
 } Usable;
 
 
-extern Flags btlOptions;
+extern Flags btlSaveStatus;
 extern s32 btlRageTimer[];
 extern void AiTacticScripted(Actor *);
 extern s32 AiPickTarget(Actor *, s32, s32);
@@ -78,12 +78,12 @@ void AiPartyChooseCommand(Actor *actor) {
         }
         return;
     }
-    if (!(btlOptions.options & 0x10)) {
+    if (!(btlSaveStatus.options & 0x10)) {
         BtlSchedActStart(actor);
         BtlUnitSetState(actor, 0x81);
         return;
     }
-    low = btlOptions.options & 0xF;
+    low = btlSaveStatus.options & 0xF;
     if (low == 0) {
         if (actor->sheet.tactics == 0) {
             BtlSchedActStart(actor);

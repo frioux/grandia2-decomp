@@ -308,7 +308,7 @@ void sceVu0UnitMatrix(sceVu0FMATRIX m0) {
  * quarter turn), a3 says which sign the sine has, the result is in vf4. */
 void _sceVu0ecossin(void) {
     asm volatile(
-        "la $8, D_003F9610\n"
+        "la $8, _sceVu0SinCosTable\n"
         "lqc2 $vf5, 0x0($8)\n"
         "vmr32.w $vf6, $vf6\n"
         "vaddx.x $vf4, $vf0, $vf6x\n"

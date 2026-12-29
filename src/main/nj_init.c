@@ -79,7 +79,7 @@ void njInitMatrix(f32 *m, s32 a, s32 b) {
 void njInitPrint(void) {
 }
 
-void func_002595A0(s32 value) {
+void njCnkSetMorphVertices(s32 value) {
     cnkMorphVertices = value;
 }
 

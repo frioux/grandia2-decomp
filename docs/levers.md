@@ -654,7 +654,7 @@ the first group before anything else.
 | `daddu a1,v1` after the load of the next chunk's header, or `andi` of the word the loop tested where ours loads it again | no variable for the header: read `*part` at every test, in `for (;;) { if ((*part & 0xFFFF) == 0xFF) { break; } ... part += (*part >> 16) + 1; }` (`ModelVlistJitter`, `EnvStageZoneInit`, `ModelCalcBounds`) |
 | a plain copy where ours has `andi 0xff` | the byte is in an `s16`, copied from an `s32` that holds it (`TextLineFit`) |
 | a constant offset folded into a load that the disc adds first | the whole index is a variable: `glyph = (*text - ' ') * 2 + 1;` (`TextWidth`) |
-| a product computed in both arms of a `?:` | the `?:` is a factor: `(speed * 9.6f) * (cond ? a : b)` (`BtlUnitApproachTarget`) |
+| a product computed in both arms of a `?:` | the `?:` is a factor: `(speed * 9.6f) * (cond ? a : b)` (`BtlUnitMoveToTarget`) |
 | the same `unit << 7` computed twice | a variable in the first part, `walk->unit` read again in the later one (`UnitHiddenNodeSet`) |
 | `sw zero` ahead of a group of float stores | the field is an `f32` cleared with `0.0f`; the struct copied from is `const` (`func_001215C0`) |
 | a scheduling barrier where there is no code, registers of the values used there exchanged | an `if` whose two arms are the same (`if (flags & X) { A } else { A }`, a slip in the source): they are merged, but the block's edge and the doubled use counts stay (`func_001198A0`) |

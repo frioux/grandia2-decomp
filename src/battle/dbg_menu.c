@@ -21,7 +21,7 @@ extern char dbgSwitchOffText[];
 extern char dbgSwitchOnText[];
 extern volatile u32 btlFlags;
 extern Pad0010E3F0 btlPads[];
-extern u8 btlOptions[];
+extern u8 btlSaveStatus[];
 extern s32 btlDebugItem;
 extern s32 btlDebugCursor;
 extern s32 btlDebugUnit;
@@ -62,10 +62,10 @@ void DbgBtlMenuUpdate(void) {
     s32 total, free;
     s32 mode;
     s32 shift;
-    if (((btlOptions[0x53D] & 0x40) && ((btlPads[1].held & 0x202) == 0x202)) && (btlPads[1].pressed & 8)) {
-        btlOptions[0x53D] ^= 0x80;
+    if (((btlSaveStatus[0x53D] & 0x40) && ((btlPads[1].held & 0x202) == 0x202)) && (btlPads[1].pressed & 8)) {
+        btlSaveStatus[0x53D] ^= 0x80;
     }
-    if (!(btlOptions[0x53D] & 0x80)) {
+    if (!(btlSaveStatus[0x53D] & 0x80)) {
         return;
     }
     if (!(btlFlags & 0xFFFF)) {

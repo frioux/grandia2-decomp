@@ -69,7 +69,7 @@ typedef struct {
 
 extern Item *gItems;
 extern ChrParam *btlChrParams;
-extern Save btlOptions;
+extern Save btlSaveStatus;
 extern s32 btlEnemiesLeft;
 extern s32 btlUnitHeldItem[];
 extern f32 btlUnitItemRecoveryCut[];
@@ -142,7 +142,7 @@ void BtlChrStateItem(Actor *actor) {
             {
                 LocalSkill *skill = (LocalSkill *)((u8 *)gItems + gItems[actor->command].skill);
                 if ((skill->flags & 0x80) && skill->type == 1 && !(target->sheet.status & 0x80)) {
-                    btlOptions.counts[actor->command]++;
+                    btlSaveStatus.counts[actor->command]++;
                     btlUnitHeldItem[actor->index] = 0;
                     SET_MOTION(actor, data->motions[0], data->events[0], 0.0f);
                     actor->turnPhase = 1;
@@ -219,7 +219,7 @@ void BtlChrStateItem(Actor *actor) {
             LocalSkill *skill = (LocalSkill *)((u8 *)gItems + gItems[actor->command].skill);
             if (skill->keep < 100) {
                 if (syRand() * (1.0f / 32768.0f) >= skill->keep * 0.01f) {
-                    btlOptions.counts[actor->command]++;
+                    btlSaveStatus.counts[actor->command]++;
                 }
             }
             btlUnitHeldItem[actor->index] = 0;

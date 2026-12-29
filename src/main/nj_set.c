@@ -54,8 +54,8 @@ extern s32 thDrawFrameCallback;
 extern s32 thFadeColor;
 extern s32 njFogColor;
 extern f32 njFogTable[];
-extern f32 D_002E7170;
-extern f32 D_002E7174;
+extern f32 thFogTableEnd;
+extern f32 thFogTableStart;
 extern void vifDirectSend(void *, s32);
 extern void thMtxCopy(s32);
 extern u32 *thTexListGetNum();
@@ -230,14 +230,14 @@ void njSetFogTable(f32 *table) {
         }
     }
     if (end == 0 && start == 0) {
-        D_002E7170 = 0.0f;
-        D_002E7174 = 0.0f;
+        thFogTableEnd = 0.0f;
+        thFogTableStart = 0.0f;
     } else {
         if (njFogTable[end] == 0.0f) {
             end--;
         }
-        D_002E7170 = end * 511.9921875f;
-        D_002E7174 = start * 511.9921875f;
+        thFogTableEnd = end * 511.9921875f;
+        thFogTableStart = start * 511.9921875f;
     }
     packet[0] = 0x1000000000008001UL;
     packet[1] = 0xE;

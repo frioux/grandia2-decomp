@@ -490,25 +490,25 @@ void BtlCmdMenuUpdate(void) {
             return;
         }
         if (btlPads.held & 0x200) {
-            if (btlOptions.tactics == 0x11) {
-                btlOptions.tactics &= 0xEF;
+            if (btlSaveStatus.tactics == 0x11) {
+                btlSaveStatus.tactics &= 0xEF;
                 BtlCamViewInput();
             } else {
-                btlOptions.tactics = 0x11;
+                btlSaveStatus.tactics = 0x11;
             }
         }
-        if (btlOptions.tactics & 0x10) {
+        if (btlSaveStatus.tactics & 0x10) {
             Actor *actor = btlUnits;
 
             if (btlPads.held & 2) {
-                btlOptions.tactics &= 0xEF;
+                btlSaveStatus.tactics &= 0xEF;
             }
             for (i = 0; i < 4; i++, actor++) {
                 if (actor->life >= 0x40 && actor->sheet.tactics == 0) {
                     break;
                 }
             }
-            if (i < 4 && !(btlOptions.tactics & 0xF)) {
+            if (i < 4 && !(btlSaveStatus.tactics & 0xF)) {
                 return;
             }
             BtlCamViewInput();

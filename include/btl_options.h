@@ -18,6 +18,6 @@ typedef struct {
     u8 points[2];           /* +0x42C */
 } BtlOptions;
 
-extern BtlOptions btlOptions;
+extern BtlOptions btlSaveStatus;
 
 #endif

@@ -83,7 +83,7 @@ extern void FldObjMoveToDirect(void *, Vec *, s32, f32);
 #define OBJ_SUFFIX Guest
 #include "field_obj_funcs.h"
 
-s32 GuestFlyOffStep(Vec *from, s32 unused, s32 step) {
+s32 GuestLandStep(Vec *from, s32 unused, s32 step) {
     Actor *leader;
     Actor *actor;
     s32 model;
@@ -144,7 +144,7 @@ s32 GuestFlyOffStep(Vec *from, s32 unused, s32 step) {
     return 0;
 }
 
-void GuestPerchStep(s32 step) {
+void GuestTakeOffStep(s32 step) {
     Actor2 *leader = PartyMemberGet(0);
     Actor2 *actor = PartyGetMemberById(9);
     Motion2 *motion = (Motion2 *)actor->model;
@@ -181,7 +181,7 @@ void GuestPerchStep(s32 step) {
     }
 }
 
-void GuestPerchEnd(void) {
+void GuestTakeOffEnd(void) {
     S227FE0_temp_v0 *temp_v0;
 
     temp_v0 = PartyGetMemberById(9);

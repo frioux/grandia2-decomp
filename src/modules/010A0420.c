@@ -26,7 +26,7 @@ void func_010A0420(s32 a0) {
             M(f32, a0, 0x44) = (((f32)((u32)(M(s32, M(s32, a0, 0x28), 0x4)))) - 1.0f);
             M(s32, a0, 0x54)++;
         case 1:
-            if (BtlUnitApproachTarget(a0)) {
+            if (BtlUnitMoveToTarget(a0)) {
                 M(s32, a0, 0x54)++;
             }
             M(s32, a0, 0x6c)--;

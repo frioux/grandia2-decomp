@@ -74,7 +74,7 @@ extern s32 btlPhase;
 extern u8 *btlChrParams;
 extern Actor btlUnits[];
 extern u32 btlUnitMask;
-extern void TimedPointPush(f32, f32, f32);
+extern void AreaMarkPush(f32, f32, f32);
 extern void BtlHudMissMarkerSet(Actor *, s32);
 extern Spot0010C988 btlOpenSpotCandidates[25];
 extern Item0010CD10 *gItems;
@@ -312,7 +312,7 @@ s32 BtlUnitAttackReaches(Actor *unit) {
     }
     x = (unit->radius + reach) * njSin(unit->angle) + unit->position.x;
     z = (unit->radius + reach) * njCos(unit->angle) + unit->position.z;
-    TimedPointPush(x, z, radius);
+    AreaMarkPush(x, z, radius);
     target = &btlUnits[unit->target];
     if (njSqrt((x - target->position.x) * (x - target->position.x) + (z - target->position.z) * (z - target->position.z)) <= target->radius + radius) {
         BtlHudMissMarkerSet(unit, 0);

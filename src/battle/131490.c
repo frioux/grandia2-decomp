@@ -17,7 +17,7 @@ extern u32 *BtlChunkUnpackAlloc();
 extern void BtlTexListLoadPack(void *, u32 *);
 
 /* Loads the effect textures (archive 2, file 14), or takes the copies already in memory. */
-void EffectTexturesLoad(void) {
+void BtlDropItemModelsLoad(void) {
     void *entry;
     u32 *list;
     u32 *shared;
