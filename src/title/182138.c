@@ -1,12 +1,6 @@
 #include "common.h"
+#include "title_menu.h"
 #include "field_draw.h"
-
-typedef struct {
-    u8 unk0[8];
-    s32 held;
-    u8 unkC[4];
-    u32 pressed;
-} Pad;
 
 extern NJS_TEXLIST D_00187C60;
 extern NJS_TEXANIM D_0018C180[];
@@ -28,14 +22,13 @@ extern void func_00182008(NJS_SPRITE *sprite);
 extern s32 func_00179B70(s16 arg0);
 extern s32 func_00179CD8(s32 mode);
 
-#define Draw (*(s32 (**)(NJS_SPRITE *, s32, f32, u32))0x100614)
 #define SetColor (*(void (**)(s32))0x10081C)
 #define Print (*(void (**)(s32, char *))0x100818)
 #define Format (*(void (**)(char *, char *, s32))0x101998)
 
 void func_00182138(void) {
     NJS_SPRITE sprite;
-    s32 unused[4];
+    s32 unused[4]; /* matching quirk: the frame is larger than the code needs */
 
     sprite.ang = 0;
     sprite.sx = 1.0f;
@@ -51,24 +44,24 @@ void func_00182138(void) {
         sprite.p.y = 324.0f;
     }
     if (D_00187C1C != 0) {
-        Draw(&sprite, 2, -16.0f, 0x21);
+        njDrawSprite2D(&sprite, 2, -16.0f, 0x21);
     } else {
-        Draw(&sprite, 6, -16.0f, 0x21);
+        njDrawSprite2D(&sprite, 6, -16.0f, 0x21);
         func_00182008(&sprite);
     }
     sprite.p.y += 24.0f;
     if (D_00187C1C != 1) {
-        Draw(&sprite, 3, -16.0f, 0x21);
+        njDrawSprite2D(&sprite, 3, -16.0f, 0x21);
     } else {
-        Draw(&sprite, 7, -16.0f, 0x21);
+        njDrawSprite2D(&sprite, 7, -16.0f, 0x21);
         func_00182008(&sprite);
     }
     if (D_00187C28 == 1) {
         sprite.p.y += 24.0f;
         if (D_00187C1C != 2) {
-            Draw(&sprite, 4, -16.0f, 0x21);
+            njDrawSprite2D(&sprite, 4, -16.0f, 0x21);
         } else {
-            Draw(&sprite, 8, -16.0f, 0x21);
+            njDrawSprite2D(&sprite, 8, -16.0f, 0x21);
             func_00182008(&sprite);
         }
     }

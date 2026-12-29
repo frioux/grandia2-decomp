@@ -38,5 +38,5 @@ void func_00181BB0(Box *box) {
     box->max.y = maxy;
     box->min.x = minx;
     box->min.y = miny;
-    (*(s32 (**)(Box *))0x100A04)(box);
+    (*(void (**)(Box *))0x100A04)(box);
 }

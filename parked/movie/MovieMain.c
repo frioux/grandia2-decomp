@@ -174,7 +174,7 @@ s32 MovieMain(s32 arg0) {
     ((volatile s32 *)D_0010BC84)[1] = 0xF0F;
     ((volatile s32 *)D_0010BC84)[2] = 0xF1F;
     ((volatile s32 *)D_0010BC84)[3] = 0xF0F;
-    (*(s32 (**)(void))0x101538)();
+    (*(void (**)(void))0x101538)();
     if (gMovieTable[gMovieIndex].id == gStaffRollMovie) {
         (*(void (**)(void *))0x101798)(gMovieTexBuffer);
         (*(s32 (**)(void *))0x1008AC)(gMovieTexList);

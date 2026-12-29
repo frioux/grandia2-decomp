@@ -1,11 +1,5 @@
 #include "common.h"
-
-typedef struct {
-    u8 unk0[8];
-    s32 unk8;
-    u8 unkC[4];
-    u32 pressed;
-} Pad;
+#include "title_menu.h"
 
 extern Pad *D_00187C6C;
 extern s8 D_00187C18;
@@ -28,7 +22,7 @@ void func_00181E58(void) {
             func_00179CD8(1);
             if (D_00187C28 != 0) {
                 D_00187C24 = 0;
-                if (D_00187C6C->unk8 & 0x200) {
+                if (D_00187C6C->held & 0x200) {
                     D_00187C24 = 0x100000;
                 }
             } else {

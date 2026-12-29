@@ -54,7 +54,7 @@ s32 func_00183A00(void) {
         dma.size = file->size;
         dma.addr = -1;
         (*((s32 (**)(File183A00 *, s32)) 0x100398))(file, data);
-        (*((void (**)(Dma183A00 *)) 0x102220))(&dma);
+        (*((s32 (**)(Dma183A00 *)) 0x102220))(&dma);
         (*((void (**)(File183A00 *)) 0x100308))(file);
         for (i = 0; i < 0x14; i++) {
             (*((void (**)(void)) 0x100AB0))();

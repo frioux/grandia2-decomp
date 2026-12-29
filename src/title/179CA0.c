@@ -1,47 +1,32 @@
 #include "common.h"
+#include "title_menu.h"
 
-typedef struct {
-    s32 unk0;
-    f32 unk4;
-    s32 unk8;
-    s32 unkC;
-    f32 fade;
-    f32 fadeStep;
-} Unk00187B08;
+extern ScreenFade D_00187B08;
 
-extern Unk00187B08 D_00187B08;
-
-void func_00179CA0(s32 a, f32 b) {
-    D_00187B08.unkC = a;
-    D_00187B08.unk4 = b;
+void func_00179CA0(s32 color, f32 alpha) {
+    D_00187B08.color = color;
+    D_00187B08.alpha = alpha;
 }
 
-void func_00179CB8(s32 *a, f32 *b) {
-    *a = D_00187B08.unkC;
-    *b = D_00187B08.unk4;
+void func_00179CB8(s32 *color, f32 *alpha) {
+    *color = D_00187B08.color;
+    *alpha = D_00187B08.alpha;
 }
 
 void func_00179CD8(s32 mode) {
     switch (mode) {
     case 0:
-        D_00187B08.unk0 = 1;
-        D_00187B08.fadeStep = -0.06f;
-        D_00187B08.fade = 0.0f;
+        D_00187B08.active = 1;
+        D_00187B08.step = -0.06f;
+        D_00187B08.target = 0.0f;
         break;
     case 1:
-        D_00187B08.unk0 = 1;
-        D_00187B08.fade = 1.0f;
-        D_00187B08.fadeStep = 0.06f;
+        D_00187B08.active = 1;
+        D_00187B08.target = 1.0f;
+        D_00187B08.step = 0.06f;
         break;
     }
 }
-
-typedef struct {
-    s32 active;
-    f32 alpha;
-    f32 w;
-    u32 color;
-} FadeParam;
 
 typedef struct {
     f32 x;
@@ -54,7 +39,7 @@ extern u8 *D_0018BA7C;
 
 #define SetState (*(void (**)(s32, s32))0x100588)
 
-void func_00179D40(FadeParam *p) {
+void func_00179D40(ScreenFade *p) {
     f32 f;
     s32 a;
     Vertex *v;
@@ -62,14 +47,14 @@ void func_00179D40(FadeParam *p) {
     f32 rhw;
 
     if (p->active != 0) {
-        if (D_00187B08.unk4 != D_00187B08.fade) {
-            D_00187B08.unk4 += D_00187B08.fadeStep;
+        if (D_00187B08.alpha != D_00187B08.target) {
+            D_00187B08.alpha += D_00187B08.step;
         }
-        if (D_00187B08.unk4 >= 1.0f) {
-            D_00187B08.unk4 = 1.0f;
+        if (D_00187B08.alpha >= 1.0f) {
+            D_00187B08.alpha = 1.0f;
         }
-        if (D_00187B08.unk4 <= 0.0f) {
-            D_00187B08.unk4 = 0.0f;
+        if (D_00187B08.alpha <= 0.0f) {
+            D_00187B08.alpha = 0.0f;
         }
         v = (Vertex *)(D_0018BA7C + 0xE000);
         a = p->alpha * 255.0f;
@@ -77,7 +62,7 @@ void func_00179D40(FadeParam *p) {
             if ((u32)a >= 0x100) {
                 a = 0xFF;
             }
-            rhw = 1.0f / p->w;
+            rhw = 1.0f / p->depth;
             color = p->color | (a << 24);
             v[0].x = 0.0f;
             v[0].y = 0.0f;
