@@ -21,57 +21,57 @@ typedef struct {
     s32 part;
 } MenuState;
 
-extern MenuState D_002372C0;
-extern s32 D_002373A0[]; /* the party's members */
-extern u16 D_002397EC;   /* the page shown */
+extern MenuState gMenuState;
+extern s32 gMenuMembers[]; /* the party's members */
+extern u16 gMenuPage;   /* the page shown */
 extern Row *D_0023A380;  /* by member, after a header of the same size */
 extern s32 D_002468C0[]; /* the items listed */
-extern s32 D_00246908[]; /* the skill sets listed */
+extern s32 gOwnedSetSkillIds[]; /* the skill sets listed */
 
 void MenuDrawItemName(s32 item, s32 page);
 void MenuDrawItemHelp(s32 item, s32 page);
-void func_001A4E50(s32 item, s32 index);
+void MenuDrawSlotSkillHelp(s32 item, s32 index);
 void MenuDrawSlotColumn(s32 item, s32 page, s32 count, s32 arg);
 void MenuDrawSkillName(s8 id, u16 arg1);
 void MenuDrawSkills(s32 member, s32 page);
 void MenuDrawSetSkillName(s32 set, s32 index);
-void func_001A5818(s32 set, s32 group, s32 first);
+void MenuDrawSetSkillColumn(s32 set, s32 group, s32 first);
 
 /* Draws the texts of whatever the cursor is on: a member's skill, a skill set
  * or an item. */
-void func_001A8070(void) {
-    s32 part = D_002372C0.part;
-    s32 set = D_002372C0.set;
-    s32 skill = D_002372C0.skill;
-    s32 member = D_002373A0[D_002372C0.member];
-    s32 item = D_002372C0.item;
+void MenuSetSkillSetupHelp(void) {
+    s32 part = gMenuState.part;
+    s32 set = gMenuState.set;
+    s32 skill = gMenuState.skill;
+    s32 member = gMenuMembers[gMenuState.member];
+    s32 item = gMenuState.item;
     Row *row = D_0023A380;
-    s32 slot = D_002372C0.slot;
+    s32 slot = gMenuState.slot;
     s32 page;
 
     row += member + 1;
-    switch (D_002397EC) {
+    switch (gMenuPage) {
     case 0x4010:
         MenuDrawSkills(member, 4);
         MenuDrawSkillName(row->slots[slot].id, row->slots[slot].unk2);
         break;
     case 0x4110:
-        MenuDrawItemName(D_00246908[set], 2);
-        func_001A5818(D_00246908[set], 0, 4);
+        MenuDrawItemName(gOwnedSetSkillIds[set], 2);
+        MenuDrawSetSkillColumn(gOwnedSetSkillIds[set], 0, 4);
         /* matching quirk: a test of set after the calls, both ways alike */
         if (set == 0) {
             page = 0xE;
         } else {
             page = 0xE;
         }
-        MenuDrawItemHelp(D_00246908[set], page);
-        MenuDrawSetSkillName(D_00246908[set], skill);
+        MenuDrawItemHelp(gOwnedSetSkillIds[set], page);
+        MenuDrawSetSkillName(gOwnedSetSkillIds[set], skill);
         break;
     case 0x4210:
         MenuDrawItemName(D_002468C0[item], 2);
         MenuDrawSlotColumn(D_002468C0[item], part / 6, 4, -1);
         MenuDrawItemHelp(D_002468C0[item], 0xE);
-        func_001A4E50(D_002468C0[item], part);
+        MenuDrawSlotSkillHelp(D_002468C0[item], part);
         break;
     }
 }

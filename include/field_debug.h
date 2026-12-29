@@ -1,3 +1,4 @@
+#include "slots.h"
 #ifndef FIELD_DEBUG_H
 #define FIELD_DEBUG_H
 
@@ -9,9 +10,9 @@
  * before the call. The calls return nothing: with a result the compiler picks
  * other registers.
  */
-#define DebugPrintf ((void (*)(s32, const char *, ...))*(s32 *)0x100810)
-#define DebugPuts ((void (*)(s32, const char *))*(s32 *)0x100818)
-#define DebugColor ((void (*)(u32))*(s32 *)0x10081C)
+#define DebugPrintf ((void (*)(s32, const char *, ...))*(s32 *)njPrintSlot)
+#define DebugPuts ((void (*)(s32, const char *))*(s32 *)njPrintCSlot)
+#define DebugColor ((void (*)(u32))*(s32 *)njPrintColorSlot)
 
 /* a controller as the main loop reads it */
 typedef struct {

@@ -1,10 +1,10 @@
 #include "common.h"
 #include "field_msg.h"
 
-extern SndManager D_00237238;
+extern SndManager gSndManager;
 
 s32 SndSlotAlloc(void);
-extern SndSlot *D_00237244; /* D_00237238.slots */
+extern SndSlot *D_00237244; /* gSndManager.slots */
 
 s32 SndSlotLoad(s32 handle, s32 sound);
 void func_00207828(s32 code, char *note);
@@ -16,8 +16,8 @@ s32 SndAlloc(s32 sound) {
     s32 i;
     s32 free;
 
-    for (i = 0; i < D_00237238.slotCount; i++) {
-        SndSlot *slot = (SndSlot *)((s32)D_00237238.slots + i * 8);
+    for (i = 0; i < gSndManager.slotCount; i++) {
+        SndSlot *slot = (SndSlot *)((s32)gSndManager.slots + i * 8);
         do { /* matching quirk */
         } while (0); /* emits nothing; the disc's registers need it */
         if (slot->used != 0 && slot->sound == sound) {

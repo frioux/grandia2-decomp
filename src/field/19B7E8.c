@@ -12,7 +12,7 @@ extern PartEvent D_00237050[];
 extern PartEvent D_00237098[];
 
 void ObjSetMotion(Model *model, s32 motion, f32 blend);
-s32 func_00216D88(Model *model);
+s32 ChrMotIsEnd(Model *model);
 void FadeGet(f32 *a, f32 *b);
 
 void PartyPickMotionD(s32 step, Model *model, s32 other) {
@@ -39,7 +39,7 @@ void PartyPickMotionD(s32 step, Model *model, s32 other) {
             ObjSetMotion(model, 2, 0.0f);
         }
         MotionPlayPartEvents(D_00237050, model->frame, model, other);
-        if (!func_00216D88(model)) {
+        if (!ChrMotIsEnd(model)) {
             D_00237158++;
             break;
         }
@@ -50,7 +50,7 @@ void PartyPickMotionD(s32 step, Model *model, s32 other) {
             ObjSetMotion(model, 3, 0.0f);
         }
         MotionPlayPartEvents(D_00237098, model->frame, model, other);
-        if (!func_00216D88(model)) {
+        if (!ChrMotIsEnd(model)) {
             D_00237158++;
         } else {
             D_00237158 = 0;

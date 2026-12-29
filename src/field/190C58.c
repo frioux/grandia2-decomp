@@ -1,8 +1,9 @@
 #include "common.h"
 #include "field_msg.h"
 #include "field_debug.h"
+#include "slots.h"
 
-f32 func_00214870(f32 x);
+f32 InvSqrt(f32 x);
 
 /* Snaps a direction to whichever of the four axis directions in the ground
  * plane it is nearest; y is kept. */
@@ -11,13 +12,13 @@ void VecSnapToAxisH(f32 *in, f32 *out) {
     f32 y = in[0];
     f32 z = in[1];
     f32 lengthSq = x * x + z * z;
-    f32 scale = func_00214870(lengthSq);
+    f32 scale = InvSqrt(lengthSq);
     f32 angle;
 
     z *= scale;
     x *= scale;
-    (*(f32 (**)(f32))0x101994)(lengthSq);
-    angle = (*(f32 (**)(f32))0x101904)(-z);
+    sqrtf(lengthSq);
+    angle = acosf(-z);
     if (angle < 0.7853981f) {
         *out++ = 0;
         out[0] = y;
@@ -38,8 +39,8 @@ void VecSnapToAxisH(f32 *in, f32 *out) {
 }
 
 extern u8 gFieldMenuOpen;
-extern u16 D_00236E0C; /* frames until the noted message is closed */
-extern u16 D_00236E0E; /* that message's id */
+extern u16 gMsgNotedTimer; /* frames until the noted message is closed */
+extern u16 gMsgNotedId; /* that message's id */
 
 s32 FogIsOn(void);
 void FadeGet(f32 *a, f32 *b);
@@ -113,13 +114,13 @@ s32 FileLoadByName(char *name, s32 mode, void *to) {
     s32 file;
     s32 result;
 
-    file = (*(s32 (**)(char *, s32))0x100384)(name, mode);
+    file = (*(s32 (**)(char *, s32))gdFsOpenSlot)(name, mode);
     result = -1;
     if (file != 0) {
-        (*(s32 (**)(s32, s32 *))0x100354)(file, info.words);
+        (*(s32 (**)(s32, s32 *))gdFsGetFileSizeSlot)(file, info.words);
         info.words[0] = (info.words[0] + 0x7FF) >> 11;
-        failed = (*(s32 (**)(s32, s32, void *))0x10038C)(file, info.words[0], to);
-        (*(s32 (**)(s32))0x100308)(file);
+        failed = (*(s32 (**)(s32, s32, void *))gdFsReadSlot)(file, info.words[0], to);
+        (*(s32 (**)(s32))gdFsCloseSlot)(file);
         result = failed ? -2 : 0;
     }
     return result;

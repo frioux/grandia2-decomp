@@ -8,7 +8,7 @@ typedef struct {
 
 #define PART_HIDDEN 8
 
-ModelPart *func_00216C98(void *model, s32 part);
+ModelPart *ChrModelFindPart(void *model, s32 part);
 
 /* Shows or hides a part of a model. */
 void ModelShowPart(void *model, s32 part, s32 show) {
@@ -16,12 +16,12 @@ void ModelShowPart(void *model, s32 part, s32 show) {
 
     if (model != NULL) {
         if (show != 0) {
-            found = func_00216C98(model, part);
+            found = ChrModelFindPart(model, part);
             if (found != NULL) {
                 found->flags &= ~PART_HIDDEN;
             }
         } else {
-            found = func_00216C98(model, part);
+            found = ChrModelFindPart(model, part);
             if (found != NULL) {
                 found->flags |= PART_HIDDEN;
             }
@@ -40,7 +40,7 @@ extern s32 D_00237138; /* times the phase has played */
 extern PartEvent D_00236EB0[];
 
 void ObjSetMotion(Pose *pose, s16 motion, f32 blend);
-s32 func_00216D88(Pose *pose);
+s32 ChrMotIsEnd(Pose *pose);
 void FadeGet(s32 *a, f32 *b);
 
 /* Plays motions 1, 2, 3 (three times), 4, 3 (four times), 4 on `pose` and then
@@ -70,7 +70,7 @@ void PartyPickMotionA(s32 state, Pose *pose, s32 arg) {
             ObjSetMotion(pose, 2, 0.0f);
         }
         MotionPlayPartEvents(D_00236EB0, pose->unk40, pose, arg);
-        if (func_00216D88(pose) == 0) {
+        if (ChrMotIsEnd(pose) == 0) {
             D_00237134++;
             break;
         }
@@ -80,7 +80,7 @@ void PartyPickMotionA(s32 state, Pose *pose, s32 arg) {
         if (D_00237134 == 0) {
             ObjSetMotion(pose, 3, 0.0f);
         }
-        if (func_00216D88(pose) == 0) {
+        if (ChrMotIsEnd(pose) == 0) {
             D_00237134++;
             break;
         }
@@ -95,7 +95,7 @@ void PartyPickMotionA(s32 state, Pose *pose, s32 arg) {
         if (D_00237134 == 0) {
             ObjSetMotion(pose, 4, 0.0f);
         }
-        if (func_00216D88(pose) == 0) {
+        if (ChrMotIsEnd(pose) == 0) {
             D_00237134++;
             break;
         }
@@ -105,7 +105,7 @@ void PartyPickMotionA(s32 state, Pose *pose, s32 arg) {
         if (D_00237134 == 0) {
             ObjSetMotion(pose, 3, 0.0f);
         }
-        if (func_00216D88(pose) == 0) {
+        if (ChrMotIsEnd(pose) == 0) {
             D_00237134++;
             break;
         }
@@ -120,7 +120,7 @@ void PartyPickMotionA(s32 state, Pose *pose, s32 arg) {
         if (D_00237134 == 0) {
             ObjSetMotion(pose, 4, 0.0f);
         }
-        if (func_00216D88(pose) == 0) {
+        if (ChrMotIsEnd(pose) == 0) {
             D_00237134++;
             break;
         }
@@ -162,7 +162,7 @@ void PartyPickMotionB(s32 state, Pose *pose, s32 arg) {
             ObjSetMotion(pose, 2, 0.0f);
         }
         MotionPlayPartEvents(D_00236ED0, pose->unk40, pose, arg);
-        if (func_00216D88(pose) == 0) {
+        if (ChrMotIsEnd(pose) == 0) {
             D_00237140++;
             break;
         }
@@ -173,7 +173,7 @@ void PartyPickMotionB(s32 state, Pose *pose, s32 arg) {
             ObjSetMotion(pose, 3, 0.0f);
         }
         MotionPlayPartEvents(D_00236F30, pose->unk40, pose, arg);
-        if (func_00216D88(pose) == 0) {
+        if (ChrMotIsEnd(pose) == 0) {
             D_00237140++;
             break;
         }
@@ -188,7 +188,7 @@ void PartyPickMotionB(s32 state, Pose *pose, s32 arg) {
         if (D_00237140 == 0) {
             ObjSetMotion(pose, 4, 0.0f);
         }
-        if (func_00216D88(pose) == 0) {
+        if (ChrMotIsEnd(pose) == 0) {
             D_00237140++;
             break;
         }
@@ -199,7 +199,7 @@ void PartyPickMotionB(s32 state, Pose *pose, s32 arg) {
             ObjSetMotion(pose, 3, 0.0f);
         }
         MotionPlayPartEvents(D_00236F30, pose->unk40, pose, arg);
-        if (func_00216D88(pose) == 0) {
+        if (ChrMotIsEnd(pose) == 0) {
             D_00237140++;
             break;
         }
@@ -214,7 +214,7 @@ void PartyPickMotionB(s32 state, Pose *pose, s32 arg) {
         if (D_00237140 == 0) {
             ObjSetMotion(pose, 4, 0.0f);
         }
-        if (func_00216D88(pose) == 0) {
+        if (ChrMotIsEnd(pose) == 0) {
             D_00237140++;
             break;
         }
@@ -256,7 +256,7 @@ void PartyPickMotionC(s32 state, Pose *pose, s32 arg) {
             ObjSetMotion(pose, 2, 0.0f);
         }
         MotionPlayPartEvents(D_00236F80, pose->unk40, pose, arg);
-        if (func_00216D88(pose) == 0) {
+        if (ChrMotIsEnd(pose) == 0) {
             D_0023714C++;
             break;
         }
@@ -268,7 +268,7 @@ void PartyPickMotionC(s32 state, Pose *pose, s32 arg) {
             ObjSetMotion(pose, 3, 0.0f);
         }
         MotionPlayPartEvents(D_00236FE8, pose->unk40, pose, arg);
-        if (func_00216D88(pose) == 0) {
+        if (ChrMotIsEnd(pose) == 0) {
             D_0023714C++;
             break;
         }
@@ -283,7 +283,7 @@ void PartyPickMotionC(s32 state, Pose *pose, s32 arg) {
         if (D_0023714C == 0) {
             ObjSetMotion(pose, 4, 0.0f);
         }
-        if (func_00216D88(pose) == 0) {
+        if (ChrMotIsEnd(pose) == 0) {
             D_0023714C++;
             break;
         }
@@ -294,7 +294,7 @@ void PartyPickMotionC(s32 state, Pose *pose, s32 arg) {
             ObjSetMotion(pose, 3, 0.0f);
         }
         MotionPlayPartEvents(D_00236FE8, pose->unk40, pose, arg);
-        if (func_00216D88(pose) == 0) {
+        if (ChrMotIsEnd(pose) == 0) {
             D_0023714C++;
             break;
         }
@@ -309,7 +309,7 @@ void PartyPickMotionC(s32 state, Pose *pose, s32 arg) {
         if (D_0023714C == 0) {
             ObjSetMotion(pose, 4, 0.0f);
         }
-        if (func_00216D88(pose) == 0) {
+        if (ChrMotIsEnd(pose) == 0) {
             D_0023714C++;
             break;
         }

@@ -6,15 +6,15 @@ typedef struct  {
 } Save;
 extern s8 D_002396D8;
 extern s8 D_002396F1;
-extern s8 D_002397FD;
+extern s8 gDebugEnabled;
 extern s8 D_00239800;
 extern s8 gPerfShow;
-extern Save *D_0023A358;
+extern Save *gSaveData;
 extern s32 D_0023A3A4;
 extern s8 D_002473F0[];
 extern void func_001F5AF0(s32);
 extern void func_00206CA8(void);
-extern void func_00207578(s32, s32, s32);
+extern void EvtSystemFlagSet(s32, s32, s32);
 extern void ProfileSetOn(volatile unsigned short);
 
 void func_002068E8(void) {
@@ -31,22 +31,22 @@ void func_002068E8(void) {
         D_00239800 = 0;
         gPerfShow = 0;
         D_002396F1 = 1;
-        D_002397FD = 0;
+        gDebugEnabled = 0;
         ProfileSetOn(0);
     }
     if (D_0023A3A4 & 0x10) {
-        D_002397FD = 0;
+        gDebugEnabled = 0;
     }
-    func_00207578(0x19, 6, D_002396D8);
-    func_00207578(0x19, 7, D_002397FD);
+    EvtSystemFlagSet(0x19, 6, D_002396D8);
+    EvtSystemFlagSet(0x19, 7, gDebugEnabled);
     if (!(D_0023A3A4 & 1)) {
         if (D_0023A3A4 & 0x10) {
-            D_0023A358->members = 0;
+            gSaveData->members = 0;
         } else {
             func_001F5AF0(D_002396F1);
             for (i = 0; i < 4; i++) {
                 s32 bit = 1 << (8 - D_002473F0[i]);
-                D_0023A358->members |= bit;
+                gSaveData->members |= bit;
             }
         }
     }

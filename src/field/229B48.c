@@ -1,16 +1,16 @@
 #include "common.h"
 
-extern u8 D_2497D8[];
+extern u8 gphWipe[];
 extern s8 D_00239ECC;
 extern void func_00207828(s32, s32);
-extern void func_00229C38(void *);
-extern void func_00229D58(void *);
-extern void func_00229EB0(void *);
-extern void func_0022A068(void *);
-extern void func_0022A810(void *);
+extern void WipeDrawSlide(void *);
+extern void WipeDrawDiagonal(void *);
+extern void WipeDrawBars(void *);
+extern void WipeDrawSides(void *);
+extern void WipeDrawSlideFast(void *);
 
 u8 *WipeGet(void) {
-    return D_2497D8;
+    return gphWipe;
 }
 
 typedef struct {
@@ -21,39 +21,39 @@ typedef struct {
     u8 step;
 } Sequence;
 
-extern Sequence D_002497D8;
+extern Sequence gphWipe;
 
-void func_00229B58(void) {
+void WipeUpdate(void) {
     s32 state;
 
-    if (D_002497D8.active == 0) {
+    if (gphWipe.active == 0) {
         return;
     }
-    state = D_002497D8.state;
+    state = gphWipe.state;
     if ((u32)state >= 7) {
         func_00207828(0x90000, 0);
-        D_002497D8.active = 0;
+        gphWipe.active = 0;
         return;
     }
     switch (state) {
     case 1:
-        func_00229D58(&D_002497D8);
+        WipeDrawDiagonal(&gphWipe);
         break;
     case 2:
-        func_00229EB0(&D_002497D8);
+        WipeDrawBars(&gphWipe);
         break;
     case 4:
-        func_0022A068(&D_002497D8);
+        WipeDrawSides(&gphWipe);
         break;
     case 0:
     case 5:
-        func_00229C38(&D_002497D8);
+        WipeDrawSlide(&gphWipe);
         break;
     case 6:
-        func_0022A810(&D_002497D8);
+        WipeDrawSlideFast(&gphWipe);
         break;
     }
-    if (D_00239ECC != 0 && D_002497D8.mode != 2) {
-        D_002497D8.step++;
+    if (D_00239ECC != 0 && gphWipe.mode != 2) {
+        gphWipe.step++;
     }
 }

@@ -1,20 +1,21 @@
 #include "common.h"
 #include "field_debug.h"
+#include "slots.h"
 
 extern s32 D_0023664C;
 extern s8 D_00239801;
-extern void *D_00239834;
+extern void *gFieldPad;
 
 void DebugNindowsPage(void) {
     s32 (*temp_a2)();
     s32 temp_a0;
     s32 var_v1;
-    (*((s32 (**)()) 0x100818))(0xA0002, STR_0023CE70, temp_a2);
-    if ((*((s32 *) (((u8 *) D_00239834) + 8))) & 0x200) {
-        if ((*((s32 *) (((u8 *) D_00239834) + 0x10))) & 0x10) {
+    (*((s32 (**)()) njPrintCSlot))(0xA0002, STR_0023CE70, temp_a2);
+    if ((*((s32 *) (((u8 *) gFieldPad) + 8))) & 0x200) {
+        if ((*((s32 *) (((u8 *) gFieldPad) + 0x10))) & 0x10) {
             D_0023664C -= 1;
         }
-        temp_a0 = *((s32 *) (((u8 *) D_00239834) + 0x10));
+        temp_a0 = *((s32 *) (((u8 *) gFieldPad) + 0x10));
         if (temp_a0 & 0x20) {
             D_0023664C += 1;
         }
@@ -35,14 +36,14 @@ void DebugNindowsPage(void) {
             }
         }
     }
-    (*((s32 (**)()) 0x100818))((D_0023664C + 5) | 0x10000, STR_0023CE78);
+    (*((s32 (**)()) njPrintCSlot))((D_0023664C + 5) | 0x10000, STR_0023CE78);
     temp_a2 = *((s32 *) 0x100818);
     temp_a2(0x20005, STR_0023CE80);
     if (D_00239801 == 1) {
-        (*((s32 (**)()) 0x100818))(0xA0005, STR_0023CE88);
+        (*((s32 (**)()) njPrintCSlot))(0xA0005, STR_0023CE88);
         return;
     }
-    (*((s32 (**)()) 0x100818))(0xA0005, STR_0023CE90);
+    (*((s32 (**)()) njPrintCSlot))(0xA0005, STR_0023CE90);
 }
 
 typedef struct {
@@ -60,7 +61,7 @@ extern DmaTimes gPerfStats;
 extern s32 DebugGetMode(void);
 
 /* prints the frame times in milliseconds, colored by how bad they are */
-void func_0017E898(void) {
+void DebugPerfPrint(void) {
     f32 frame;
     f32 cpu;
     f32 vu;
@@ -69,13 +70,13 @@ void func_0017E898(void) {
     s32 color;
     s32 x;
     s16 y;
-    frame = (((f32) (*((u32 (**)(u32)) 0x1017F8))(D_00239E90)) / 333.33f) + 4.0f;
-    cpu = ((f32) (*((u32 (**)(u32)) 0x1017F8))(D_00239E98)) / 333.33f;
-    vu = ((f32) (*((u32 (**)(u32)) 0x1017F8))(D_00239E94)) / 333.33f;
-    (*((void (**)(DmaTimes *)) 0x1006E8))(&gPerfStats);
-    gs = ((f32) (*((u32 (**)(u32)) 0x1017F8))(gPerfStats.unk38)) / 333.33f;
+    frame = (((f32) syTmrCountToMicro(D_00239E90)) / 333.33f) + 4.0f;
+    cpu = ((f32) syTmrCountToMicro(D_00239E98)) / 333.33f;
+    vu = ((f32) syTmrCountToMicro(D_00239E94)) / 333.33f;
+    func_00259408(&gPerfStats);
+    gs = ((f32) syTmrCountToMicro(gPerfStats.unk38)) / 333.33f;
     gs += ((f32)
-(*((u32 (**)(u32)) 0x1017F8))((&gPerfStats)->unk34)
+syTmrCountToMicro((&gPerfStats)->unk34)
 ) / 333.33f;
     if (DebugGetMode() == 1) {
         x = 0x1B;
@@ -84,7 +85,7 @@ void func_0017E898(void) {
         x = ((gPerfCorner % 3) * 13) + 1;
         y = ((gPerfCorner / 3) * 12) + 4;
     }
-    (*((void (**)(s32, const char *, ...)) 0x100810))((x << 16) | y, STR_0023CE98, frame);
+    njPrint((x << 16) | y, STR_0023CE98, frame);
     do { /* matching quirk */
         if (cpu > 40.0f) {
             color = 0;
@@ -100,8 +101,8 @@ void func_0017E898(void) {
         }
     }
     while (0);
-    (*((void (**)(u32)) 0x10081C))(D_00236650[color]);
-    (*((void (**)(s32, const char *, ...)) 0x100810))((x << 16) | (y + 1), STR_0023CEB0, cpu);
+    njPrintColor(D_00236650[color]);
+    njPrint((x << 16) | (y + 1), STR_0023CEB0, cpu);
     do { /* matching quirk */
         if (vu > 70.0f) {
             color = 0;
@@ -117,8 +118,8 @@ void func_0017E898(void) {
         }
     }
     while (0);
-    (*((void (**)(u32)) 0x10081C))(D_00236650[color]);
-    (*((void (**)(s32, const char *, ...)) 0x100810))((x << 16) | (y + 2), STR_0023CEC8, vu);
+    njPrintColor(D_00236650[color]);
+    njPrint((x << 16) | (y + 2), STR_0023CEC8, vu);
     do { /* matching quirk */
         if (gs > 90.0f) {
             color = 0;
@@ -135,8 +136,8 @@ void func_0017E898(void) {
     }
     while (0);
     last = &gs;
-    (*((void (**)(u32)) 0x10081C))(D_00236650[color]);
-    (*((void (**)(s32, const char *, ...)) 0x100810))((x << 16) | (y + 3), STR_0023CEE0,
+    njPrintColor(D_00236650[color]);
+    njPrint((x << 16) | (y + 3), STR_0023CEE0,
             gs);
-    (*((void (**)(u32)) 0x10081C))(0xFFB0B0B0);
+    njPrintColor(0xFFB0B0B0);
 }

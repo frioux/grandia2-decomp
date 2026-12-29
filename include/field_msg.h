@@ -8,6 +8,7 @@
 
 #include "common.h"
 #include "sd.h"
+#include "slots.h"
 
 /* MsgState.flags */
 #define MSG_RUN_ON_REQUEST 0x01
@@ -152,10 +153,10 @@ typedef struct {
 /* The sound driver, through the main executable's table at 0x102200. The tables
  * are words, not function pointers: read as such, an entry is loaded after the
  * words of the request before the call are stored. */
-#define sdPrepare ((s32 (*)(void *))*(s32 *)0x102220)
-#define sdGetStatus ((s32 (*)(s32, SdStatus *))*(s32 *)0x10222C)
-#define sdPlay ((s32 (*)(void *))*(s32 *)0x102238)
-#define sdStop ((void (*)(s32))*(s32 *)0x102240)
+#define sdPrepare ((s32 (*)(void *))*(s32 *)sdPrepare_3Slot)
+#define sdGetStatusFn ((s32 (*)(s32, SdStatus *))*(s32 *)sdGetStatusSlot)
+#define sdPlayFn ((s32 (*)(void *))*(s32 *)sdPlaySlot)
+#define sdStopFn ((void (*)(s32))*(s32 *)sdStopSlot)
 
 /* A bank of sound effects in memory, for the driver to copy. */
 typedef struct {
@@ -165,8 +166,8 @@ typedef struct {
     s32 unkC;
 } SndBankRequest;
 
-#define sdLoadBank ((void (*)(SndBankRequest *))*(s32 *)0x102248)
-#define sdLoadBankEnd ((void (*)(void))*(s32 *)0x102250)
+#define sdLoadBankFn ((void (*)(SndBankRequest *))*(s32 *)sdLoadBankSlot)
+#define sdLoadBankEnd ((void (*)(void))*(s32 *)sdFlushSlot)
 
 static inline void SndSendBank(s16 *bank) {
     SndBankRequest r;
@@ -175,14 +176,14 @@ static inline void SndSendBank(s16 *bank) {
     r.unk0 = 0;
     r.address = (s32)bank;
     r.unkC = 0;
-    sdLoadBank(&r);
+    sdLoadBankFn(&r);
     sdLoadBankEnd();
 }
 
 /* The C library, through the table at 0x101900. */
-#define sysSprintf ((s32 (*)(char *, char *, ...))*(s32 *)0x101998)
-#define sysMemset ((void *(*)(void *, s32, s32))*(s32 *)0x10199C)
-#define sysMemcpy ((void *(*)(void *, void *, s32))*(s32 *)0x1019A0)
+#define sysSprintf ((s32 (*)(char *, char *, ...))*(s32 *)sprintfSlot)
+#define sysMemset ((void *(*)(void *, s32, s32))*(s32 *)memsetSlot)
+#define sysMemcpy ((void *(*)(void *, void *, s32))*(s32 *)memcpySlot)
 
 /* The game's controller state: buttons newly pressed this frame at +0x10. */
 typedef struct {
@@ -197,20 +198,20 @@ typedef struct {
 #define PAD_UP 0x10
 #define PAD_DOWN 0x20
 
-extern MsgState D_00236CC0;
-extern MsgWindow D_00236CE8;
+extern MsgState gMsgState;
+extern MsgWindow gMsgWindow;
 extern MsgChannel D_00236D28[MSG_CHANNELS];
 
 extern MsgBox D_00236CD0[2];
-extern MsgPortrait D_00236D10[MSG_PORTRAITS];
+extern MsgPortrait gMsgPortraits[MSG_PORTRAITS];
 
-#define gMsg D_00236CC0
+#define gMsg gMsgState
 #define gBoxes D_00236CD0
-#define gPortraits D_00236D10
-#define gWin D_00236CE8
+#define gPortraits gMsgPortraits
+#define gWin gMsgWindow
 #define gChannels D_00236D28
 
-s32 ScriptFlagTest(s32 flag);
+s32 EvtScnrFlagGet(s32 flag);
 SndManager *SndGetManager(void);
 s32 SndAlloc(s32 sound);
 s32 SndPlay(s32 handle, s32 sound);

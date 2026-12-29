@@ -7,6 +7,7 @@
 
 #include "common.h"
 #include "ninja.h"
+#include "slots.h"
 
 typedef struct {
     s32 count;
@@ -26,11 +27,11 @@ void DebugDrawBorderCylinder(BorderCircle *circle, s32 color, f32 height);
 
 /* the first argument is what to draw, then the number of lines or triangles
  * and the drawing attributes */
-#define njDrawLine3D ((void (*)(NJS_POINT3COL *, s32, s32))*(s32 *)0x1005D8)
-#define njDrawTriangleStrip3D ((void (*)(NJS_POINT3COL *, s32, s32))*(s32 *)0x10064C)
+#define njDrawLine3DFn ((void (*)(NJS_POINT3COL *, s32, s32))*(s32 *)njDrawLine3DSlot)
+#define njDrawTriangleStrip3D ((void (*)(NJS_POINT3COL *, s32, s32))*(s32 *)njDrawTriangle3DSlot)
 
 /* drawing work memory */
-extern u8 *D_0023A3D4;
+extern u8 *gFieldWorkBuffer;
 
 /* the leader, as far as the drawing needs it */
 typedef struct {
@@ -43,7 +44,7 @@ typedef struct {
     BorderModel *model;
 } BorderActor;
 
-BorderActor *func_001CEE38(s32 index);
-void func_002147A0(s32 angle, f32 *s, f32 *c);
+BorderActor *PartyMemberGet(s32 index);
+void MtxSinCos(s32 angle, f32 *s, f32 *c);
 
 #endif

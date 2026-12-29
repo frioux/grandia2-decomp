@@ -37,7 +37,7 @@ typedef struct FogMap {
 } FogMap;
 extern u8 *D_00236E44;
 
-FogMap *func_001FCDD8(void);
+FogMap *FldCamConfigGet(void);
 void FogSetColor(s32);
 void FogSetRange(f32, f32, f32, f32);
 
@@ -65,7 +65,7 @@ void func_001F0920(OccEntry *o) {
     z[1] = s->zFrom[1] + (s->zStep[1] * r);
     color = ((cr << 16) + (cg << 8)) + cb;
     if (s->count == s->time) {
-        e = &func_001FCDD8()->entries[*D_00236E44];
+        e = &FldCamConfigGet()->entries[*D_00236E44];
         FogSetColor(((((s32) (e->color[0] * 255.0f)) << 16) + (((s32) (e->color[1] * 255.0f)) << 8)) + ((s32) (e->color[2] * 255.0f)));
         FogSetRange(e->z0, e->z2, e->z1, e->z3);
     } else {

@@ -35,7 +35,7 @@ typedef struct Haze {
 void FadeGet(s32 *, f32 *);
 void FogGetColor(s32 *);
 void FogGetRange(f32 *, f32 *, f32 *, f32 *);
-Haze *func_00221DC0(s32);
+Haze *FogGet(s32);
 
 void func_001EF830(OccEntry *o) {
     OccFog *s = (OccFog *) (((u8 *) o) + 0x20);
@@ -58,7 +58,7 @@ void func_001EF830(OccEntry *o) {
             FogGetRange(z, range, &z[1], &range[1]);
             break;
         case 2:
-            h = func_00221DC0(1);
+            h = FogGet(1);
             range[0] = h->unk4;
             h->unk0 = 1;
             c = h->color;

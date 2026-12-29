@@ -1,5 +1,6 @@
 #include "common.h"
 #include "field_msg.h"
+#include "slots.h"
 
 typedef struct {
     u8 pad0[8];
@@ -11,7 +12,7 @@ extern s32 D_00237230;
 extern s32 D_00246738;
 extern s32 D_00246748;
 
-Entry *func_001FCDD8(void);
+Entry *FldCamConfigGet(void);
 
 s32 func_0019CA20(void) {
     Entry *entry;
@@ -19,10 +20,10 @@ s32 func_0019CA20(void) {
     s32 value;
 
     D_00246748 = 1;
-    entry = func_001FCDD8();
+    entry = FldCamConfigGet();
     value = entry->unkA;
     D_00246738 = value;
-    (*(s32 (**)(s32, s32 *))0x102210)(1, &D_00246738);
+    sdControl(1, &D_00246738);
     D_00237230 = 0;
     handle = SndGetStreamHandle();
     if (handle >= 0) {

@@ -1,8 +1,9 @@
 #include "common.h"
 #include "field_msg.h"
 #include "field_debug.h"
+#include "slots.h"
 
-f32 func_00214870(f32 x);
+f32 InvSqrt(f32 x);
 
 /* Snaps a direction to whichever of the four axis directions in the ground
  * plane it is nearest; y is kept. */
@@ -11,13 +12,13 @@ void VecSnapToAxisE(f32 *in, f32 *out) {
     f32 y = in[0];
     f32 z = in[1];
     f32 lengthSq = x * x + z * z;
-    f32 scale = func_00214870(lengthSq);
+    f32 scale = InvSqrt(lengthSq);
     f32 angle;
 
     z *= scale;
     x *= scale;
-    (*(f32 (**)(f32))0x101994)(lengthSq);
-    angle = (*(f32 (**)(f32))0x101904)(-z);
+    sqrtf(lengthSq);
+    angle = acosf(-z);
     if (angle < 0.7853981f) {
         *out++ = 0;
         out[0] = y;
@@ -38,8 +39,8 @@ void VecSnapToAxisE(f32 *in, f32 *out) {
 }
 
 extern u8 gFieldMenuOpen;
-extern u16 D_00236E0C; /* frames until the noted message is closed */
-extern u16 D_00236E0E; /* that message's id */
+extern u16 gMsgNotedTimer; /* frames until the noted message is closed */
+extern u16 gMsgNotedId; /* that message's id */
 
 s32 FogIsOn(void);
 void FadeGet(f32 *a, f32 *b);
@@ -68,10 +69,10 @@ extern s32 D_00236B10;
 extern char *D_00236B00[];
 extern s8 D_00239809;
 extern Hta *D_00245A18;
-extern s32 func_001E0B20(void);
-extern void func_001E0B30(s32);
-extern Hta *func_001E1B18(s32);
-extern void func_001E1C48(Hta *);
+extern s32 EvtAreaGetUse(void);
+extern void EvtAreaSetUse(s32);
+extern Hta *EvtAreaGet(s32);
+extern void EvtAreaDebugDraw(Hta *);
 
 void DebugHtaPage(void) {
     s32 i;
@@ -103,10 +104,10 @@ void DebugHtaPage(void) {
         case 1:
             D_00236B0C = D_00236B08;
             if (gFieldPad->pressed & 0xC0) {
-                if (func_001E0B20() != 0) {
-                    func_001E0B30(0);
+                if (EvtAreaGetUse() != 0) {
+                    EvtAreaSetUse(0);
                 } else {
-                    func_001E0B30(1);
+                    EvtAreaSetUse(1);
                 }
             }
             break;
@@ -126,10 +127,10 @@ void DebugHtaPage(void) {
     }
     DebugPuts((D_00236B0C + 5) | 0x10000, STR_0023D958);
     DebugPrintf(0x20005, STR_0023D960, D_00236B00[D_00239809]);
-    DebugPrintf(0x20006, STR_0023D970, D_00236B00[func_001E0B20()]);
+    DebugPrintf(0x20006, STR_0023D970, D_00236B00[EvtAreaGetUse()]);
     DebugPrintf(0x20007, STR_0023D980, D_00236B10);
     for (i = 0; i < 3; i++) {
-        D_00245A18 = func_001E1B18(D_00236B10 + i);
+        D_00245A18 = EvtAreaGet(D_00236B10 + i);
         if (D_00245A18 != 0) {
             s32 column = (i * 13 + 2) << 16;
             f32 x, y, z;
@@ -151,7 +152,7 @@ void DebugHtaPage(void) {
             DebugPrintf(column | 0x14, STR_0023DA30, y);
             DebugPrintf(column | 0x15, STR_0023DA40, z);
             if (i == 0) {
-                func_001E1C48(D_00245A18);
+                EvtAreaDebugDraw(D_00245A18);
             }
         }
     }
@@ -160,7 +161,7 @@ void DebugHtaPage(void) {
 extern s32 gDebugMemoryAddress; /* address shown, within the low 16 MB */
 extern s32 gDebugMemoryDigit;   /* digit being changed */
 extern char *gDebugMemoryText;
-extern char *D_0023A3D4; /* drawing work memory */
+extern char *gFieldWorkBuffer; /* drawing work memory */
 
 const char gDebugMemoryHeads[] = STR_0023DA50;
 
@@ -176,7 +177,7 @@ void DebugMemoryPage(void) {
     char *s;
     s32 address;
 
-    gDebugMemoryText = D_0023A3D4;
+    gDebugMemoryText = gFieldWorkBuffer;
     DebugPuts(0xA0002, STR_0023DA70);
     if (gFieldPad->held & 0x200) {
         if (gFieldPad->pressed & 0x40) {

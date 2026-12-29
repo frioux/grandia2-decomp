@@ -1,7 +1,7 @@
 #include "common.h"
 #include "field_msg.h"
 
-extern SndManager D_00237238;
+extern SndManager gSndManager;
 extern char D_00246750[];   /* error message buffer */
 extern char D_0023FFD8[]; /* its format */
 void func_00207828(s32 code, char *note);
@@ -23,8 +23,8 @@ s32 SndSlotLoad(s32 handle, s32 sound) {
     error = sdPrepare(&request);
     if (error == 0) {
         SndSetVolume(handle, 0xFF, 0);
-        D_00237238.slots[handle].used = 1;
-        D_00237238.slots[handle].sound = sound;
+        gSndManager.slots[handle].used = 1;
+        gSndManager.slots[handle].sound = sound;
         return handle;
     }
     sysSprintf(D_00246750, D_0023FFD8, sound);

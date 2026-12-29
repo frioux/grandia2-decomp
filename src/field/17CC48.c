@@ -115,7 +115,6 @@ void FadeSet(s32 color, f32 rate);
 void FadeGet(s32 *color, f32 *rate);
 f32 fabsf(f32 x);
 
-#define gsSetBackColor (*(void (**)(s32, s32, s32))0x100954)
 
 #define EFFECT_LINES 19
 
@@ -460,7 +459,7 @@ void DebugEffectPage(void) {
         }
     }
     back = gBackColor = (backR << 16) | (backG << 8) | backB;
-    gsSetBackColor(back, back, back);
+    njSetBackColor(back, back, back);
     fadeColor = (fadeR << 16) | (fadeG << 8) | fadeB;
     fogColor = (fogR << 16) | (fogG << 8) | fogB;
     FadeSet(fadeColor, fadeRate);

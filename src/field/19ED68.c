@@ -1,6 +1,7 @@
 #include "common.h"
 #include "field_msg.h"
 #include "field_text.h"
+#include "slots.h"
 
 extern s32 D_002467EC;
 void TextMapSet(s32, s32, s32, s32);
@@ -40,15 +41,15 @@ typedef struct {
     s32 bufWidth;
 } Transfer;
 
-extern s32 D_00236E78;
+extern s32 gTextWork;
 extern s32 D_00236E7C;
 extern s32 D_00236E80;
 extern u16 D_00237292;
 
-s32 ScriptFlagTest(s32 flag);
+s32 EvtScnrFlagGet(s32 flag);
 
-#define njSetTexture ((s32 (*)(void *))*(s32 *)0x100A14)
-#define texLoadPart ((s32 (*)(s32, s32, s32, Transfer *))*(s32 *)0x1008C0)
+#define njSetTextureFn ((s32 (*)(void *))*(s32 *)njSetTextureSlot)
+#define texLoadPart ((s32 (*)(s32, s32, s32, Transfer *))*(s32 *)njReLoadRectangleTexturePartNumSlot)
 
 /* Copies a part of the text bitmap, its width rounded up to 32 where the bitmap
  * has room, to the
@@ -74,13 +75,13 @@ void TextUploadRect(TextRect *rect) {
     t.srcY = rect->y;
     t.dstY = rect->y;
     t.bufWidth = rect->stride;
-    njSetTexture(rect->texture);
+    njSetTextureFn(rect->texture);
     if (D_00237292 & 2) {
         texLoadPart(rect->page, D_00236E80, 0x40000000, &t);
     } else {
-        texLoadPart(rect->page, D_00236E78, 0x40000000, &t);
+        texLoadPart(rect->page, gTextWork, 0x40000000, &t);
     }
-    if (D_00236CE8.state != WIN_CLOSED && !(D_00237292 & 2)) {
+    if (gMsgWindow.state != WIN_CLOSED && !(D_00237292 & 2)) {
         t.width = 32;
         t.height = 72;
         t.srcX = 0;
@@ -88,7 +89,7 @@ void TextUploadRect(TextRect *rect) {
         t.dstX = 0;
         t.dstY = 0;
         t.bufWidth = 32;
-        if (ScriptFlagTest(0x8DF)) {
+        if (EvtScnrFlagGet(0x8DF)) {
             texLoadPart(rect->page + 2, D_00236E7C, 0x40000000, &t);
         } else {
             texLoadPart(rect->page + 6, D_00236E7C, 0x40000000, &t);

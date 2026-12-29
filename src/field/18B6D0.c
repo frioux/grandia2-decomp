@@ -40,7 +40,7 @@ void DebugBorderPage(void) {
 /* draws a line through the points */
 void DebugDrawBorderLine(BorderLine *line) {
     NJS_POINT3COL strip;
-    NJS_COLOR *colors = (NJS_COLOR *)D_0023A3D4;
+    NJS_COLOR *colors = (NJS_COLOR *)gFieldWorkBuffer;
     NJS_VECTOR *points = (NJS_VECTOR *)(colors + line->count);
     s32 i;
 

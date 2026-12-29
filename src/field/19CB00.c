@@ -1,5 +1,6 @@
 #include "common.h"
 #include "field_msg.h"
+#include "slots.h"
 
 typedef struct {
     u8 group;
@@ -17,10 +18,10 @@ extern s32 D_0023A350;
 extern char D_0023FFC0[];
 extern char D_00246760[];
 
-void func_00207950(s32 mode, char *format, char *out, s32 count);
-s32 func_00207A38(s32 mode, s32 file);
-void func_00207AB0(s32 file, s32 sectors, void *buffer);
-s32 func_00207AF8(s32 file);
+void FieldAfsLoadPartitionRetry(s32 mode, char *format, char *out, s32 count);
+s32 FieldAfsOpenRetry(s32 mode, s32 file);
+void FieldAfsReadStart(s32 file, s32 sectors, void *buffer);
+s32 FieldAfsGetState(s32 file);
 
 /* Loads the sound bank of the group `id` belongs to. */
 s32 SndLoadGroupBank(s32 id) {
@@ -43,16 +44,16 @@ s32 SndLoadGroupBank(s32 id) {
     if (!found) {
         return 1;
     }
-    (*(s32 (**)(s32))0x1003A4)(D_0023A350);
-    { char *name = D_00246760; func_00207950(0x80, D_0023FFC0, name, D_002371A0.count); }
-    handle = func_00207A38(0x80, file);
-    sectors = (*(s32 (**)(s32))0x100018)(handle);
-    buffer = (*(s16 *(**)(s32))0x1017A8)(sectors << 11);
-    func_00207AB0(handle, sectors, buffer);
-    while (func_00207AF8(handle) != 3) {
+    gdFsSetDir(D_0023A350);
+    { char *name = D_00246760; FieldAfsLoadPartitionRetry(0x80, D_0023FFC0, name, D_002371A0.count); }
+    handle = FieldAfsOpenRetry(0x80, file);
+    sectors = (*(s32 (**)(s32))afsGetSectorsSlot)(handle);
+    buffer = (*(s16 *(**)(s32))memAllocSlot)(sectors << 11);
+    FieldAfsReadStart(handle, sectors, buffer);
+    while (FieldAfsGetState(handle) != 3) {
     }
-    (*(void (**)(s32))0x100004)(handle);
+    (*(void (**)(s32))afsCloseSlot)(handle);
     SndSendBank(buffer);
-    (*(void (**)(void *))0x101798)(buffer);
+    memFree(buffer);
     return 0;
 }

@@ -2,7 +2,7 @@
 #include "field_msg.h"
 #include "field_text.h"
 
-extern u8 D_00236DF8;
+extern u8 gMsgWideFont;
 
 u8 FontIsHalfWidth(u16 code);
 void FontGlyphMargins(u16 *code, s32 *left, s32 *right);
@@ -46,8 +46,8 @@ u8 *TextDrawNextTwo(TextRender *render) {
         render->x = gWin.x;
         render->y = gWin.line * 12;
         FontDrawGlyph(code, TEXT_STRIDE, render->x, render->y);
-        D_00236DF8 = FontIsHalfWidth(code);
-        if (D_00236DF8 == 0) {
+        gMsgWideFont = FontIsHalfWidth(code);
+        if (gMsgWideFont == 0) {
             gWin.x = (u32)(left + right + 3) >= 26 ? gWin.x + 24 : gWin.x + 3 + (left + right);
         } else {
             gWin.x = (u32)(left + right + 3) >= 14 ? gWin.x + 14 : gWin.x + 3 + (left + right);

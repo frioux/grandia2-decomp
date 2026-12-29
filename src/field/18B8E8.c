@@ -7,9 +7,9 @@
 /* draws a fence along the points, from `height` above to `height` below the player */
 void DebugDrawBorderFence(BorderLine *line, s32 color, f32 height) {
     NJS_POINT3COL strip;
-    NJS_COLOR *colors = (NJS_COLOR *)D_0023A3D4;
+    NJS_COLOR *colors = (NJS_COLOR *)gFieldWorkBuffer;
     NJS_VECTOR *points = (NJS_VECTOR *)(colors + line->count * 2);
-    f32 y = func_001CEE38(0)->model->pos.y;
+    f32 y = PartyMemberGet(0)->model->pos.y;
     s32 i;
 
     strip.p = points;
@@ -38,8 +38,8 @@ void DebugDrawBorderCircle(BorderCircle *circle) {
     NJS_POINT3COL line;
     f32 s;
     f32 c;
-    NJS_COLOR *colors = (NJS_COLOR *)D_0023A3D4;
-    NJS_VECTOR *points = (NJS_VECTOR *)(D_0023A3D4 + 0x40);
+    NJS_COLOR *colors = (NJS_COLOR *)gFieldWorkBuffer;
+    NJS_VECTOR *points = (NJS_VECTOR *)(gFieldWorkBuffer + 0x40);
     f32 radius = circle->radius;
     f32 height;
     s32 step = 0x2000;
@@ -48,9 +48,9 @@ void DebugDrawBorderCircle(BorderCircle *circle) {
     line.p = points;
     line.col = colors;
     line.tex = NULL;
-    height = func_001CEE38(0)->model->pos.y;
+    height = PartyMemberGet(0)->model->pos.y;
     for (i = 0; i < 9; i++) {
-        func_002147A0(i * step, &s, &c);
+        MtxSinCos(i * step, &s, &c);
         points[i].x = circle->pos.x + c * radius;
         points[i].y = circle->pos.y + height;
         points[i].z = circle->pos.z + s * radius;
@@ -65,9 +65,9 @@ void DebugDrawBorderCylinder(BorderCircle *circle, s32 color, f32 height) {
     NJS_POINT3COL strip;
     f32 s;
     f32 c;
-    NJS_COLOR *colors = (NJS_COLOR *)D_0023A3D4;
-    NJS_VECTOR *points = (NJS_VECTOR *)(D_0023A3D4 + 0x80);
-    f32 y = func_001CEE38(0)->model->pos.y;
+    NJS_COLOR *colors = (NJS_COLOR *)gFieldWorkBuffer;
+    NJS_VECTOR *points = (NJS_VECTOR *)(gFieldWorkBuffer + 0x80);
+    f32 y = PartyMemberGet(0)->model->pos.y;
     f32 top = y + height;
     f32 bottom = y - height;
     f32 radius = circle->radius;
@@ -78,7 +78,7 @@ void DebugDrawBorderCylinder(BorderCircle *circle, s32 color, f32 height) {
     strip.col = colors;
     strip.tex = NULL;
     for (i = 0; i < 9; i++) {
-        func_002147A0(angle, &s, &c);
+        MtxSinCos(angle, &s, &c);
         angle += 0x2000;
         points->x = circle->pos.x + c * radius;
         points->y = top;

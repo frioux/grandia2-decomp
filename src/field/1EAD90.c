@@ -1,4 +1,5 @@
 #include "common.h"
+#include "slots.h"
 
 typedef struct OccEntry {
     s16 timer;
@@ -84,36 +85,36 @@ typedef struct SwCam {
 
 typedef f32 Vec4[4] __attribute__((aligned(16)));
 
-SwModel *func_0020DD80(s32);
-SwPart *func_00216C98(void *, s32);
-void func_001F22D8(void *, s32, s32);
-void *func_001E1B18(s32);
-void func_001E2128(void *);
-void func_001E2138(void *);
-s32 func_001E2148(void *);
+SwModel *FldObjGet(s32);
+SwPart *ChrModelFindPart(void *, s32);
+void OccPartTreeSetFlags(void *, s32, s32);
+void *EvtAreaGet(s32);
+void EvtAreaEnable(void *);
+void EvtAreaDisable(void *);
+s32 EvtAreaIsEnabled(void *);
 SwNear *SndGetEmitter(s32);
-SwLight *func_0021A488(s32);
-void func_001E7A40(SwLight *);
-void func_001E7A50(SwLight *);
-void func_001E4080(s16);
-void func_001E40D8(s16);
-void func_001E4128(s16);
-void func_001F3008(s16);
-void func_001F3070(s16);
-void func_001F30C0(s16);
-SwChr *func_001D51C8(s32);
-SwEnemy *func_0020D248(s32);
+SwLight *FldPointLightGet(s32);
+void LightOnOccOp(SwLight *);
+void LightOffOccOp(SwLight *);
+void OccWake(s16);
+void OccStopLoop(s16);
+void OccSleep(s16);
+void OccsWake(s16);
+void OccsStopLoop(s16);
+void OccsSleep(s16);
+SwChr *ChrTenantGet(s32);
+SwEnemy *PartyGetMemberById(s32);
 s32 FogOn();
 s32 FogOff();
-SwFlare *func_0021F738(s16);
-SwObj *func_00228828(s32);
-SwObj *func_002287B0(s32);
+SwFlare *FldBgFindById(s16);
+SwObj *ParticleGet(s32);
+SwObj *ParticleEmitterGet(s32);
 void func_00228980(s32, s32);
 SwItem *func_001F3BD0(s16);
-void func_00224B10(s16 *, s16 *, f32 *, f32 *);
-void func_00224BC8(s16);
+void FldLensFlareGet(s16 *, s16 *, f32 *, f32 *);
+void FldLensFlareSetMask(s16);
 
-void func_001EAD90(OccEntry *o) {
+void OccSwitchForward(OccEntry *o) {
     OccSwitch *s = (OccSwitch *)((u8 *)(o) + 0x20);
     s32 i;
     SwModel *c;
@@ -137,15 +138,15 @@ void func_001EAD90(OccEntry *o) {
         switch (((OccSwitch *)((u8 *)(o) + 0x20))->target) {
         case 0:
             if (o->flags & 0x100) {
-                c = func_0020DD80(s->id);
+                c = FldObjGet(s->id);
                 if (c != 0) {
                     for (i = s->part; i <= s->last; i++) {
-                        e = func_00216C98(c, i);
+                        e = ChrModelFindPart(c, i);
                         if (e != 0) {
                             e->flags |= 8;
                             if (o->flags & 0x200) {
                                 if (e->child != 0) {
-                                    func_001F22D8(e->child, 8, 0);
+                                    OccPartTreeSetFlags(e->child, 8, 0);
                                 }
                             }
                         }
@@ -153,7 +154,7 @@ void func_001EAD90(OccEntry *o) {
                 }
             } else {
                 for (i = 0; i <= s->last; i++) {
-                SwModel *c = func_0020DD80(s->id + i);
+                SwModel *c = FldObjGet(s->id + i);
                 if (c != 0) {
                     c->flags |= 8;
                 }
@@ -162,9 +163,9 @@ void func_001EAD90(OccEntry *o) {
             break;
         case 1:
             for (i = 0; i <= s->last; i++) {
-                void *h = func_001E1B18(s->id + i);
+                void *h = EvtAreaGet(s->id + i);
                 if (h != 0) {
-                    func_001E2138(h);
+                    EvtAreaDisable(h);
                 }
             }
             break;
@@ -173,42 +174,42 @@ void func_001EAD90(OccEntry *o) {
                 SwNear *h = SndGetEmitter(s->id + i);
                 if (h != 0) {
                     h->flags = (s16)h->flags & ~1;
-                    (*(s32 (**)(s32, s8 *))0x10222C)(h->id, (s8 *)v0);
+                    (*(s32 (**)(s32, s8 *))sdGetStatusSlot)(h->id, (s8 *)v0);
                     if (((s8 *)v0)[0] == 3) {
-                        (*(void (**)(s32))0x102240)(h->id);
+                        sdStop(h->id);
                     }
                 }
             }
             break;
         case 3:
             for (i = 0; i <= s->last; i++) {
-                SwLight *h = func_0021A488(s->id + i);
+                SwLight *h = FldPointLightGet(s->id + i);
                 if (h != 0) {
-                    func_001E7A50(h);
+                    LightOffOccOp(h);
                 }
             }
             break;
         case 4:
             for (i = 0; i <= s->last; i++) {
-                func_001E40D8(s->id + i);
+                OccStopLoop(s->id + i);
             }
             break;
         case 5:
             for (i = 0; i <= s->last; i++) {
-                func_001F3070(s->id + i);
+                OccsStopLoop(s->id + i);
             }
             break;
         case 6:
             if (o->flags & 0x100) {
-                m = func_001D51C8(s->id);
+                m = ChrTenantGet(s->id);
                 if (m != 0) {
                     for (i = s->part; i <= s->last; i++) {
-                        e = func_00216C98(m->model, i);
+                        e = ChrModelFindPart(m->model, i);
                         if (e != 0) {
                             e->flags |= 8;
                             if (o->flags & 0x200) {
                                 if (e->child != 0) {
-                                    func_001F22D8(e->child, 8, 0);
+                                    OccPartTreeSetFlags(e->child, 8, 0);
                                 }
                             }
                         }
@@ -216,7 +217,7 @@ void func_001EAD90(OccEntry *o) {
                 }
             } else {
                 for (i = 0; i < s->last + 1; i++) {
-                m = func_001D51C8(s->id + i);
+                m = ChrTenantGet(s->id + i);
                 if (m != 0) {
                     m->flags = (s16)m->flags & ~1;
                 }
@@ -225,22 +226,22 @@ void func_001EAD90(OccEntry *o) {
             break;
         case 7:
             if (o->flags & 0x100) {
-                n = func_0020D248(s->id);
+                n = PartyGetMemberById(s->id);
                 if (n != 0) {
                     for (i = s->part; i <= s->last; i++) {
-                        e = func_00216C98(n->model, i);
+                        e = ChrModelFindPart(n->model, i);
                         if (e != 0) {
                             e->flags |= 8;
                             if (o->flags & 0x200) {
                                 if (e->child != 0) {
-                                    func_001F22D8(e->child, 8, 0);
+                                    OccPartTreeSetFlags(e->child, 8, 0);
                                 }
                             }
                         }
                     }
                 }
             } else {
-                n = func_0020D248(s->id);
+                n = PartyGetMemberById(s->id);
                 if (n != 0) {
                     n->flags &= ~1;
                 }
@@ -248,19 +249,19 @@ void func_001EAD90(OccEntry *o) {
             break;
         case 8:
             for (i = 0; i <= s->last; i++) {
-                func_001E4128(s->id + i);
+                OccSleep(s->id + i);
             }
             break;
         case 9:
             for (i = 0; i <= s->last; i++) {
-                func_001F30C0(s->id + i);
+                OccsSleep(s->id + i);
             }
             break;
         case 10:
             FogOff();
         case 11:
             {
-                SwFlare *f = func_0021F738(s->id);
+                SwFlare *f = FldBgFindById(s->id);
                 if (f != 0) {
                     f->bits &= ~2;
                 }
@@ -268,7 +269,7 @@ void func_001EAD90(OccEntry *o) {
             break;
         case 12:
             for (i = 0; i <= s->last; i++) {
-                SwObj *h = func_00228828(s->id + i);
+                SwObj *h = ParticleGet(s->id + i);
                 if (h != 0) {
                     h->flags = (s16)h->flags & ~1;
                 }
@@ -276,7 +277,7 @@ void func_001EAD90(OccEntry *o) {
             break;
         case 13:
             for (i = 0; i <= s->last; i++) {
-                SwObj *h = func_002287B0(s->id + i);
+                SwObj *h = ParticleEmitterGet(s->id + i);
                 if (h != 0) {
                     h->flags = (s16)h->flags & ~1;
                 }
@@ -296,7 +297,7 @@ void func_001EAD90(OccEntry *o) {
             break;
         case 15:
             for (i = 0; i <= s->last; i++) {
-                SwObj *h = func_002287B0(s->id + i);
+                SwObj *h = ParticleEmitterGet(s->id + i);
                 if (h != 0) {
                     h->flags = (s16)h->flags & ~0x10;
                 }
@@ -304,16 +305,16 @@ void func_001EAD90(OccEntry *o) {
             break;
         case 16:
             {
-            func_00224B10(&c30.bits, &c30.other, v1, v2);
+            FldLensFlareGet(&c30.bits, &c30.other, v1, v2);
             c30.bits &= ~(1 << s->id);
-            func_00224BC8(c30.bits);
+            FldLensFlareSetMask(c30.bits);
         }
             break;
         case 17:
             {
-            func_00224B10(&c6[0].bits, &c6[0].other, v4, v5);
+            FldLensFlareGet(&c6[0].bits, &c6[0].other, v4, v5);
             c6[0].bits &= ~(u16)s->id;
-            func_00224BC8(c6[0].bits);
+            FldLensFlareSetMask(c6[0].bits);
         }
             break;
         }
@@ -322,15 +323,15 @@ void func_001EAD90(OccEntry *o) {
         switch (((OccSwitch *)((u8 *)(o) + 0x20))->target) {
         case 0:
             if (o->flags & 0x100) {
-                SwModel *c = func_0020DD80(s->id);
+                SwModel *c = FldObjGet(s->id);
                 if (c != 0) {
                     for (i = s->part; i <= s->last; i++) {
-                        e = func_00216C98(c, i);
+                        e = ChrModelFindPart(c, i);
                         if (e != 0) {
                             e->flags &= ~8;
                             if (o->flags & 0x200) {
                                 if (e->child != 0) {
-                                    func_001F22D8(e->child, 8, 1);
+                                    OccPartTreeSetFlags(e->child, 8, 1);
                                 }
                             }
                         }
@@ -338,7 +339,7 @@ void func_001EAD90(OccEntry *o) {
                 }
             } else {
                 for (i = 0; i <= s->last; i++) {
-                SwModel *c = func_0020DD80(s->id + i);
+                SwModel *c = FldObjGet(s->id + i);
                 if (c != 0) {
                     c->flags &= ~8;
                 }
@@ -347,9 +348,9 @@ void func_001EAD90(OccEntry *o) {
             break;
         case 1:
             for (i = 0; i <= s->last; i++) {
-                void *h = func_001E1B18(s->id + i);
+                void *h = EvtAreaGet(s->id + i);
                 if (h != 0) {
-                    func_001E2128(h);
+                    EvtAreaEnable(h);
                 }
             }
             break;
@@ -363,33 +364,33 @@ void func_001EAD90(OccEntry *o) {
             break;
         case 3:
             for (i = 0; i <= s->last; i++) {
-                SwLight *h = func_0021A488(s->id + i);
+                SwLight *h = FldPointLightGet(s->id + i);
                 if (h != 0) {
-                    func_001E7A40(h);
+                    LightOnOccOp(h);
                 }
             }
             break;
         case 4:
             for (i = 0; i <= s->last; i++) {
-                func_001E4080(s->id + i);
+                OccWake(s->id + i);
             }
             break;
         case 5:
             for (i = 0; i <= s->last; i++) {
-                func_001F3008(s->id + i);
+                OccsWake(s->id + i);
             }
             break;
         case 6:
             if (o->flags & 0x100) {
-                m = func_001D51C8(s->id);
+                m = ChrTenantGet(s->id);
                 if (m != 0) {
                     for (i = s->part; i <= s->last; i++) {
-                        e = func_00216C98(m->model, i);
+                        e = ChrModelFindPart(m->model, i);
                         if (e != 0) {
                             e->flags &= ~8;
                             if (o->flags & 0x200) {
                                 if (e->child != 0) {
-                                    func_001F22D8(e->child, 8, 1);
+                                    OccPartTreeSetFlags(e->child, 8, 1);
                                 }
                             }
                         }
@@ -397,7 +398,7 @@ void func_001EAD90(OccEntry *o) {
                 }
             } else {
                 for (i = 0; i < s->last + 1; i++) {
-                m = func_001D51C8(s->id + i);
+                m = ChrTenantGet(s->id + i);
                 if (m != 0) {
                     m->flags |= 1;
                 }
@@ -406,22 +407,22 @@ void func_001EAD90(OccEntry *o) {
             break;
         case 7:
             if (o->flags & 0x100) {
-                n = func_0020D248(s->id);
+                n = PartyGetMemberById(s->id);
                 if (n != 0) {
                     for (i = s->part; i <= s->last; i++) {
-                        e = func_00216C98(n->model, i);
+                        e = ChrModelFindPart(n->model, i);
                         if (e != 0) {
                             e->flags &= ~8;
                             if (o->flags & 0x200) {
                                 if (e->child != 0) {
-                                    func_001F22D8(e->child, 8, 1);
+                                    OccPartTreeSetFlags(e->child, 8, 1);
                                 }
                             }
                         }
                     }
                 }
             } else {
-                n = func_0020D248(s->id);
+                n = PartyGetMemberById(s->id);
                 if (n != 0) {
                     n->flags |= 1;
                 }
@@ -431,7 +432,7 @@ void func_001EAD90(OccEntry *o) {
             FogOn();
         case 11:
             {
-                SwFlare *f = func_0021F738(s->id);
+                SwFlare *f = FldBgFindById(s->id);
                 if (f != 0) {
                     f->bits |= 2;
                 }
@@ -439,7 +440,7 @@ void func_001EAD90(OccEntry *o) {
             break;
         case 12:
             for (i = 0; i <= s->last; i++) {
-                SwObj *h = func_00228828(s->id + i);
+                SwObj *h = ParticleGet(s->id + i);
                 if (h != 0) {
                     h->flags |= 1;
                 }
@@ -447,7 +448,7 @@ void func_001EAD90(OccEntry *o) {
             break;
         case 13:
             for (i = 0; i <= s->last; i++) {
-                SwObj *h = func_002287B0(s->id + i);
+                SwObj *h = ParticleEmitterGet(s->id + i);
                 if (h != 0) {
                     h->flags |= 1;
                     if (((OccSwitch *)s)->sound > 0) {
@@ -470,7 +471,7 @@ void func_001EAD90(OccEntry *o) {
             break;
         case 15:
             for (i = 0; i <= s->last; i++) {
-                SwObj *h = func_002287B0(s->id + i);
+                SwObj *h = ParticleEmitterGet(s->id + i);
                 if (h != 0) {
                     h->flags |= 0x10;
                 }
@@ -478,16 +479,16 @@ void func_001EAD90(OccEntry *o) {
             break;
         case 16:
             {
-            func_00224B10(&c6[1].bits, &c6[1].other, v4, v0);
+            FldLensFlareGet(&c6[1].bits, &c6[1].other, v4, v0);
             c6[1].bits |= 1 << s->id;
-            func_00224BC8(c6[1].bits);
+            FldLensFlareSetMask(c6[1].bits);
         }
             break;
         case 17:
             {
-            func_00224B10(&c8[0].bits, &c8[0].other, v1, v7);
+            FldLensFlareGet(&c8[0].bits, &c8[0].other, v1, v7);
             c8[0].bits |= (u16)s->id;
-            func_00224BC8(c8[0].bits);
+            FldLensFlareSetMask(c8[0].bits);
         }
             break;
         }
@@ -516,15 +517,15 @@ void func_001EAD90(OccEntry *o) {
         switch (s->target) {
         case 0:
             if (o->flags & 0x100) {
-                c = func_0020DD80(s->id);
+                c = FldObjGet(s->id);
                 if (c != 0) {
                     for (i = s->part; i <= s->last; i++) {
-                        e = func_00216C98(c, i);
+                        e = ChrModelFindPart(c, i);
                         if (e != 0) {
                             e->flags ^= 8;
                             if (o->flags & 0x200) {
                                 if (e->child != 0) {
-                                    func_001F22D8(e->child, 8, 2);
+                                    OccPartTreeSetFlags(e->child, 8, 2);
                                 }
                             }
                         }
@@ -532,7 +533,7 @@ void func_001EAD90(OccEntry *o) {
                 }
             } else {
                 for (i = 0; i <= s->last; i++) {
-                SwModel *c = func_0020DD80(s->id + i);
+                SwModel *c = FldObjGet(s->id + i);
                 if (c != 0) {
                     c->flags ^= 8;
                 }
@@ -541,12 +542,12 @@ void func_001EAD90(OccEntry *o) {
             break;
         case 1:
             for (i = 0; i <= s->last; i++) {
-                void *h = func_001E1B18(s->id + i);
+                void *h = EvtAreaGet(s->id + i);
                 if (h != 0) {
-                    if (func_001E2148(h) == 0) {
-                        func_001E2128(h);
+                    if (EvtAreaIsEnabled(h) == 0) {
+                        EvtAreaEnable(h);
                     } else {
-                        func_001E2138(h);
+                        EvtAreaDisable(h);
                     }
                 }
             }
@@ -557,9 +558,9 @@ void func_001EAD90(OccEntry *o) {
                 if (h != 0) {
                     if (h->flags & 1) {
                         h->flags = (s16)h->flags & ~1;
-                        (*(s32 (**)(s32, s8 *))0x10222C)(h->id, (s8 *)v4);
+                        (*(s32 (**)(s32, s8 *))sdGetStatusSlot)(h->id, (s8 *)v4);
                         if (((s8 *)v4)[0] == 3) {
-                            (*(void (**)(s32))0x102240)(h->id);
+                            sdStop(h->id);
                         }
                     } else {
                         h->flags |= 1;
@@ -569,27 +570,27 @@ void func_001EAD90(OccEntry *o) {
             break;
         case 3:
             for (i = 0; i <= s->last; i++) {
-                SwLight *h = func_0021A488(s->id + i);
+                SwLight *h = FldPointLightGet(s->id + i);
                 if (h != 0) {
                     if (h->bits & 1) {
-                        func_001E7A50(h);
+                        LightOffOccOp(h);
                     } else {
-                        func_001E7A40(h);
+                        LightOnOccOp(h);
                     }
                 }
             }
             break;
         case 6:
             if (o->flags & 0x100) {
-                m = func_001D51C8(s->id);
+                m = ChrTenantGet(s->id);
                 if (m != 0) {
                     for (i = s->part; i <= s->last; i++) {
-                        e = func_00216C98(m->model, i);
+                        e = ChrModelFindPart(m->model, i);
                         if (e != 0) {
                             e->flags ^= 8;
                             if (o->flags & 0x200) {
                                 if (e->child != 0) {
-                                    func_001F22D8(e->child, 8, 2);
+                                    OccPartTreeSetFlags(e->child, 8, 2);
                                 }
                             }
                         }
@@ -597,7 +598,7 @@ void func_001EAD90(OccEntry *o) {
                 }
             } else {
                 for (i = 0; i < s->last + 1; i++) {
-                m = func_001D51C8(s->id + i);
+                m = ChrTenantGet(s->id + i);
                 if (m != 0) {
                     m->flags ^= 1;
                 }
@@ -606,22 +607,22 @@ void func_001EAD90(OccEntry *o) {
             break;
         case 7:
             if (o->flags & 0x100) {
-                n = func_0020D248(s->id);
+                n = PartyGetMemberById(s->id);
                 if (n != 0) {
                     for (i = s->part; i <= s->last; i++) {
-                        e = func_00216C98(n->model, i);
+                        e = ChrModelFindPart(n->model, i);
                         if (e != 0) {
                             e->flags ^= 8;
                             if (o->flags & 0x200) {
                                 if (e->child != 0) {
-                                    func_001F22D8(e->child, 8, 2);
+                                    OccPartTreeSetFlags(e->child, 8, 2);
                                 }
                             }
                         }
                     }
                 }
             } else {
-                n = func_0020D248(s->id);
+                n = PartyGetMemberById(s->id);
                 if (n != 0) {
                     n->flags ^= 1;
                 }
@@ -629,7 +630,7 @@ void func_001EAD90(OccEntry *o) {
             break;
         case 12:
             for (i = 0; i <= s->last; i++) {
-                SwObj *h = func_00228828(s->id + i);
+                SwObj *h = ParticleGet(s->id + i);
                 if (h != 0) {
                     h->flags ^= 1;
                 }
@@ -637,7 +638,7 @@ void func_001EAD90(OccEntry *o) {
             break;
         case 13:
             for (i = 0; i <= s->last; i++) {
-                SwObj *h = func_002287B0(s->id + i);
+                SwObj *h = ParticleEmitterGet(s->id + i);
                 if (h != 0) {
                     h->flags ^= 1;
                 }
@@ -657,7 +658,7 @@ void func_001EAD90(OccEntry *o) {
             break;
         case 15:
             for (i = 0; i <= s->last; i++) {
-                SwObj *h = func_002287B0(s->id + i);
+                SwObj *h = ParticleEmitterGet(s->id + i);
                 if (h != 0) {
                     h->flags ^= 0x10;
                 }
@@ -665,16 +666,16 @@ void func_001EAD90(OccEntry *o) {
             break;
         case 16:
             {
-            func_00224B10(&c8[1].bits, &c8[1].other, v4, v7);
+            FldLensFlareGet(&c8[1].bits, &c8[1].other, v4, v7);
             c8[1].bits ^= 1 << s->id;
-            func_00224BC8(c8[1].bits);
+            FldLensFlareSetMask(c8[1].bits);
         }
             break;
         case 17:
             {
-            func_00224B10(&c8[2].bits, &c8[2].other, v0, v1);
+            FldLensFlareGet(&c8[2].bits, &c8[2].other, v0, v1);
             c8[2].bits ^= (u16)s->id;
-            func_00224BC8(c8[2].bits);
+            FldLensFlareSetMask(c8[2].bits);
         }
             break;
         }

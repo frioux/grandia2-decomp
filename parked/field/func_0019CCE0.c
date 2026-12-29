@@ -2,6 +2,7 @@
  * listener in a1 (allocated after its neighbours, as if it were used in more
  * than one block) and swaps the registers of ax, ay and bz. */
 #include "common.h"
+#include "slots.h"
 
 typedef struct {
     f32 x;
@@ -17,9 +18,8 @@ typedef struct {
 
 extern Vec D_00239DBC;
 
-#define sqrtf (*(f32 (**)(f32))0x101994)
 
-void func_0019CCE0(Track *track, Vec *origin) {
+void SndEmitterTrackPosition(Track *track, Vec *origin) {
     f32 *eye = &D_00239DBC.x;
     f32 ex, ey, ez;
     f32 ax, ay, az;

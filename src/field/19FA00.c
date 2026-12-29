@@ -2,10 +2,10 @@
 #include "field_msg.h"
 #include "field_text.h"
 
-extern s32 D_00236E78;
+extern s32 gTextWork;
 extern s32 D_00236E7C;
 extern s32 D_00236E80;
-extern u8 D_00236DF8;
+extern u8 gMsgWideFont;
 extern u16 D_00237292;
 
 void TextFill(s32 texture, s32 value, s32 size);
@@ -24,7 +24,7 @@ void TextDrawSjisProportional(u8 *text, void *texture, s32 page, s32 width) {
     s32 x = 0;
 
     if (text != NULL) {
-        TextFill(D_00236E78, 0, 0x20000);
+        TextFill(gTextWork, 0, 0x20000);
         TextFill(D_00236E7C, 0, 0x2000);
         while (*text != 0) {
             if ((u8)(*text + 0x7F) < 0x1F || (u8)(*text + 0x20) < 0x1D) {
@@ -40,8 +40,8 @@ void TextDrawSjisProportional(u8 *text, void *texture, s32 page, s32 width) {
                 x -= left;
             }
             FontDrawGlyph(glyph, width, x, 0);
-            D_00236DF8 = FontIsHalfWidth(glyph);
-            if (D_00236DF8 == 0) {
+            gMsgWideFont = FontIsHalfWidth(glyph);
+            if (gMsgWideFont == 0) {
                 if ((u32)(left + right + 3) >= 26) {
                     x += 24;
                 } else {
@@ -80,7 +80,7 @@ void TextDrawString(TextRender *render, s32 length) {
     if (D_00237292 & 2) {
         TextFill(D_00236E80, 0, render->stride * 0x30);
     } else {
-        TextFill(D_00236E78, 0, render->stride * 0x30);
+        TextFill(gTextWork, 0, render->stride * 0x30);
     }
     if (p == NULL) {
         TextUploadRect((TextRect *)render);
@@ -114,8 +114,8 @@ void TextDrawString(TextRender *render, s32 length) {
         } else {
             FontDrawGlyph(code, render->stride, (count + newlines) * 12, 0);
         }
-        D_00236DF8 = FontIsHalfWidth(code);
-        if (D_00236DF8 == 0) {
+        gMsgWideFont = FontIsHalfWidth(code);
+        if (gMsgWideFont == 0) {
             count += 2;
         } else {
             count++;
@@ -145,7 +145,7 @@ void TextDrawProportional(TextRender *render, s32 length) {
     if (D_00237292 & 2) {
         TextFill(D_00236E80, 0, render->stride * 0x30);
     } else {
-        TextFill(D_00236E78, 0, render->stride * 0x30);
+        TextFill(gTextWork, 0, render->stride * 0x30);
     }
     if (p == NULL) {
         TextUploadRect((TextRect *)render);
@@ -189,8 +189,8 @@ void TextDrawProportional(TextRender *render, s32 length) {
             } else {
                 FontDrawGlyph(code, render->stride, x + newlines * 12, 0);
             }
-            D_00236DF8 = FontIsHalfWidth(code);
-            if (D_00236DF8 == 0) {
+            gMsgWideFont = FontIsHalfWidth(code);
+            if (gMsgWideFont == 0) {
                 count += 2;
                 if ((u32)(left + right + 3) >= 26) {
                     x += 24;
@@ -235,7 +235,7 @@ void TextDrawTwoColumns(TextRender *render, s32 length) {
     if (D_00237292 & 2) {
         TextFill(D_00236E80, 0, render->stride * 0x30);
     } else {
-        TextFill(D_00236E78, 0, render->stride * 0x30);
+        TextFill(gTextWork, 0, render->stride * 0x30);
     }
     if (p == NULL) {
         TextUploadRect((TextRect *)render);
@@ -269,14 +269,14 @@ void TextDrawTwoColumns(TextRender *render, s32 length) {
                 }
             }
             FontGlyphMargins(&code, &left, &right);
-            D_00236DF8 = FontIsHalfWidth(code);
+            gMsgWideFont = FontIsHalfWidth(code);
             if (code == ' ' && x < 240) {
                 wrap = count;
             }
             if (x != 0) {
                 x -= left;
             }
-            if (D_00236DF8 == 0) {
+            if (gMsgWideFont == 0) {
                 count += 2;
                 if ((u32)(left + right + 3) >= 26) {
                     x += 24;
@@ -326,7 +326,7 @@ void TextDrawTwoColumns(TextRender *render, s32 length) {
                 }
             }
             FontGlyphMargins(&code, &left, &right);
-            D_00236DF8 = FontIsHalfWidth(code);
+            gMsgWideFont = FontIsHalfWidth(code);
             if (count >= wrap && x < 240) {
                 x = 240;
             }
@@ -350,7 +350,7 @@ void TextDrawTwoColumns(TextRender *render, s32 length) {
             } else {
                 FontDrawGlyph(code, render->stride, x + newlines * 12, 0);
             }
-            if (D_00236DF8 == 0) {
+            if (gMsgWideFont == 0) {
                 count += 2;
                 if ((u32)(left + right + 3) >= 26) {
                     x += 24;

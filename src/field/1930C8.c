@@ -71,7 +71,7 @@ u8 *MsgSkipLeadOps(u8 *script) {
     return script;
 }
 
-u8 *MsgFind(u16 id);
+u8 *EvtScnrFind(u16 id);
 
 /* Copies a message's text to `out` and returns the number of characters. The
  * page's end code takes a length byte or two more in a `boxed` message. */
@@ -82,10 +82,10 @@ s32 MsgTextCopy(u16 id, char *out, s32 boxed) {
     u8 *start;
     u8 c;
 
-    start = MsgFind(id);
+    start = EvtScnrFind(id);
     if (start != (u8 *)-1) {
         gWin.flags &= ~WIN_PAGE_DONE;
-        script = MsgSkipPrelude(start);
+        script = MsgSkipLeadOps(start);
         c = *script;
         if (c < 3) {
             out[0] = 0;

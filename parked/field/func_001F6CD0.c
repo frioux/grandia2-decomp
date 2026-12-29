@@ -1,5 +1,6 @@
 /* score 600. Two saved registers are exchanged and the shared tails differ. */
 #include "common.h"
+#include "slots.h"
 
 typedef struct Model {
     u8 pad0[8];
@@ -30,15 +31,15 @@ extern f32 D_002471B4;
 extern f32 D_002471B8;
 extern f32 D_002471BC;
 
-Chr *func_001CEE38(s32);
-Chr *func_0020D248(s32);
-void func_00207578(s32, s32, s32);
+Chr *PartyMemberGet(s32);
+Chr *PartyGetMemberById(s32);
+void EvtSystemFlagSet(s32, s32, s32);
 void func_00227B20(f32 *, Model *, s32);
-s32 func_001FCDE8(void);
-u8 *func_001CBB48(void);
+s32 FieldCamGetZoomMode(void);
+u8 *PartyGetState(void);
 void func_00212DC8(s32, s32);
 void FadeGet(f32 *, f32 *);
-void func_00207688(s32, s32);
+void FldInputLockSet(s32, s32);
 
 /* One frame of a script's effect on the party. */
 void func_001F6CD0(Task *o) {
@@ -51,23 +52,23 @@ void func_001F6CD0(Task *o) {
     case 1:
         if (o->time < 0) {
             o->state = 3;
-            func_00207578(0x19, 1, 1);
+            EvtSystemFlagSet(0x19, 1, 1);
         } else {
-            c = func_001CEE38(0);
-            h = func_0020D248(9);
+            c = PartyMemberGet(0);
+            h = PartyGetMemberById(9);
             func_00227B20(c->model->pos, h->model, o->time);
         }
         o->time--;
         break;
     case 2:
         if (o->time == -1) {
-            c = func_001CEE38(o->who);
+            c = PartyMemberGet(o->who);
             if (c != 0) {
                 c->flags |= 0x1000;
             }
             o->state = 3;
         } else {
-            c = func_001CEE38(o->who);
+            c = PartyMemberGet(o->who);
             if (o->time == 0) {
                 o->state = 3;
                 if (c != 0) {
@@ -80,7 +81,7 @@ void func_001F6CD0(Task *o) {
         }
         break;
     case 3:
-        n = func_001FCDE8();
+        n = FieldCamGetZoomMode();
         if (n >= 2) {
             goto late;
         }
@@ -88,16 +89,16 @@ void func_001F6CD0(Task *o) {
             goto late;
         }
         if (o->step == 0) {
-            p = func_001CBB48();
+            p = PartyGetState();
             p[1] |= 1;
             for (i = 1; i < 4; i++) {
-                c = func_001CEE38(i);
+                c = PartyMemberGet(i);
                 if (c != 0) {
                     c->flags |= 0x800;
                 }
             }
         } else {
-            c = func_001CEE38(0);
+            c = PartyMemberGet(0);
             if (!(o->flags & 0x10)) {
                 if (c->bits & 2) {
                     f32 x = c->model->pos[0];
@@ -109,19 +110,19 @@ void func_001F6CD0(Task *o) {
                     D_002471B8 = y;
                     D_002471BC = z;
                     func_00212DC8(0, 1);
-                    c = func_0020D248(9);
+                    c = PartyGetMemberById(9);
                     c->flags &= ~1;
                     o->flags |= 0x10;
                 }
             } else {
                 for (i = 1; i < 4; i++) {
-                    c = func_001CEE38(i);
+                    c = PartyMemberGet(i);
                     if (c != 0) {
                         f32 dx = c->model->pos[0] - D_002471B4;
                         f32 dy = c->model->pos[1] - D_002471B8;
                         f32 dz = c->model->pos[2] - D_002471BC;
 
-                        if ((*(f32 (**)(f32))0x101994)(dx * dx + dy * dy + dz * dz) < 0.9f
+                        if (sqrtf(dx * dx + dy * dy + dz * dz) < 0.9f
                             || (c->bits & 2)) {
                             c->flags &= ~1;
                         }
@@ -132,7 +133,7 @@ void func_001F6CD0(Task *o) {
         goto count;
     late:
         if (o->step == 0) {
-            p = func_001CBB48();
+            p = PartyGetState();
             p[1] |= 1;
         }
     count:
@@ -141,9 +142,9 @@ void func_001F6CD0(Task *o) {
     case 4:
         FadeGet(&v[0], &v[1]);
         if (o->state != 2 && 0.5f < v[1]) {
-            func_00207688(0, 1);
+            FldInputLockSet(0, 1);
         } else {
-            func_00207688(0, 0);
+            FldInputLockSet(0, 0);
             o->state = 3;
         }
         break;

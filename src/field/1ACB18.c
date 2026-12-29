@@ -12,7 +12,7 @@ typedef struct {
 } CardEntry;
 
 extern s32 D_002372A8;
-extern s32 D_002372C0[];
+extern s32 gMenuState[];
 extern s32 D_00238730[];
 extern s32 gMenuCardText[];
 extern u8 gMenuTextWindow[];
@@ -23,18 +23,18 @@ void TextDrawSjis(s32 text, u8 *window, s32 line, s32 flags);
 void TextDrawSjisProportional(s32 text, u8 *window, s32 line, s32 flags);
 void MenuDrawHelp(void);
 void MenuDrawEntryName(CardEntry *entry, CardSpace *card);
-u8 *func_00204360(s32 id);
+u8 *McGetWork(s32 id);
 
 /* Names the memory card slot the page is for. */
-void func_001ACB18(s32 slot) {
+void MenuDrawCardMessage(s32 slot) {
     TextDrawSjisProportional(D_00238730[slot], gMenuTextWindow, 10, 0x80);
 }
 
 /* The texts of the memory card pages, 0xE000 to 0xE810. */
 void MenuDrawCardPage(void) {
-    s32 slot = D_002372C0[0xC8 / 4];
-    s32 row = D_002372C0[0xC0 / 4];
-    CardSpace *card = (CardSpace *)(func_00204360(slot) + 0x14);
+    s32 slot = gMenuState[0xC8 / 4];
+    s32 row = gMenuState[0xC0 / 4];
+    CardSpace *card = (CardSpace *)(McGetWork(slot) + 0x14);
 
     switch (gMenuPage) {
     case 0xE000:
@@ -45,7 +45,7 @@ void MenuDrawCardPage(void) {
         TextDrawSjisProportional(gMenuCardText[0], gMenuTextWindow, 14, 0x100);
         TextDrawSjis(gMenuCardText[7], gMenuTextWindow, 15, 0x100);
         MenuDrawHelp();
-        func_001ACB18(slot);
+        MenuDrawCardMessage(slot);
     case 0xE001:
         TextDrawSjisProportional(gMenuCardText[4], gMenuTextWindow, 6, 0x200);
         if (gMenuPage == 0xE000) {
@@ -77,7 +77,7 @@ void MenuDrawCardPage(void) {
         TextDrawSjis(gMenuCardText[11], gMenuTextWindow, 15, 0x100);
         TextDrawSjisProportional(gMenuCardText[9], gMenuTextWindow, 6, 0x200);
         TextDrawSjisProportional(gMenuCardText[12], gMenuTextWindow, 11, 0x80);
-        func_001ACB18(slot);
+        MenuDrawCardMessage(slot);
         break;
     case 0xE810:
         TextDrawSjisProportional(gMenuCardText[10], gMenuTextWindow, 6, 0x200);

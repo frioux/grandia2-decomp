@@ -23,16 +23,16 @@ typedef struct {
     s32 column;
 } Cursor;
 
-extern SaveStatus *D_0023A358;
-extern Cursor D_00246608;
-extern s32 func_001BEDE0(void); /* seconds since the save was loaded */
+extern SaveStatus *gSaveData;
+extern Cursor gDebugCursor;
+extern s32 PlayTimeSessionSeconds(void); /* seconds since the save was loaded */
 
 /* prints the save data's counters and play time, with the edit cursor */
-void func_00186C88(void) {
-    SaveStatus *status = D_0023A358;
+void DebugSaveTotalsDraw(void) {
+    SaveStatus *status = gSaveData;
     u32 seconds;
 
-    seconds = status->playFrames + func_001BEDE0() * 30;
+    seconds = status->playFrames + PlayTimeSessionSeconds() * 30;
     if (seconds > 0x66FF2E2) {
         seconds = 0x66FF2E2;
     }
@@ -47,14 +47,14 @@ void func_00186C88(void) {
     DebugPrintf(0x2001A, STR_0023E0A0, status->continues);
     DebugPrintf(0x2001B, STR_0023E0B8, seconds / 3600, seconds / 60 % 60, seconds % 60);
     DebugColor(0xFFC0C000);
-    if (D_00246608.line != 8) {
-        DebugPuts((((D_00246608.column + 0x10) << 16) | (D_00246608.line + 0x13)) + 1, STR_0023E0D8);
-    } else if (D_00246608.column < 3) {
-        DebugPuts((((D_00246608.column + 0x10) << 16) | 0x1B) + 1, STR_0023E0D8);
-    } else if (D_00246608.column < 5) {
-        DebugPuts((((D_00246608.column + 0x11) << 16) | 0x1B) + 1, STR_0023E0D8);
-    } else if (D_00246608.column < 7) {
-        DebugPuts((((D_00246608.column + 0x12) << 16) | 0x1B) + 1, STR_0023E0D8);
+    if (gDebugCursor.line != 8) {
+        DebugPuts((((gDebugCursor.column + 0x10) << 16) | (gDebugCursor.line + 0x13)) + 1, STR_0023E0D8);
+    } else if (gDebugCursor.column < 3) {
+        DebugPuts((((gDebugCursor.column + 0x10) << 16) | 0x1B) + 1, STR_0023E0D8);
+    } else if (gDebugCursor.column < 5) {
+        DebugPuts((((gDebugCursor.column + 0x11) << 16) | 0x1B) + 1, STR_0023E0D8);
+    } else if (gDebugCursor.column < 7) {
+        DebugPuts((((gDebugCursor.column + 0x12) << 16) | 0x1B) + 1, STR_0023E0D8);
     }
     DebugColor(0xFFC0C0C0);
 }
@@ -130,15 +130,15 @@ typedef struct {
 extern s32 gDebugItem; /* the item shown */
 extern ItemView gDebugItemView;
 extern s8 D_00246600;
-extern u8 *D_0023A368; /* the item file */
+extern u8 *mapModelTable; /* the item file */
 extern NJS_TEXLIST gMenuTextWindow;
 
-void func_001BF0A0(MenuWindow *window, s32 style);
+void MenuDrawWindow(MenuWindow *window, s32 style);
 void MenuDrawItemName(s32 item, s32 row);
 
 /* Picks the item and changes how many of it the save has. */
 void DebugItemInput(void) {
-    SaveStatus *save = D_0023A358;
+    SaveStatus *save = gSaveData;
 
     if (gFieldPad->pressed & 0x40) {
         gDebugItem--;
@@ -190,8 +190,8 @@ void DebugItemPage(void) {
     NJS_TEXANIM anim[] = {{0x100, 0x18, 0, 0, 0, 0, 0xFF, 0xC0, 0, 0}};
     MenuWindow window = {1, 0x240, 0x18, 32.0f, 408.0f, 1.0f, -32.0f};
     s32 line = 12;
-    Item *item = (Item *)D_0023A368;
-    SaveStatus *save = D_0023A358;
+    Item *item = (Item *)mapModelTable;
+    SaveStatus *save = gSaveData;
 
     item += gDebugItem;
     sprite.ang = 0;
@@ -209,7 +209,7 @@ void DebugItemPage(void) {
     DebugPrintf(0x160009, STR_0023E188, item->equip);
     DebugPrintf(0x16000A, STR_0023E1A0, item->use);
     if (gDebugItemView.use == 0) {
-        EquipData *equip = (EquipData *)(D_0023A368 + item->equip);
+        EquipData *equip = (EquipData *)(mapModelTable + item->equip);
 
         DebugColor(0xFFC0C000);
         DebugPuts((line++) | 0x20000, STR_0023E1B8);
@@ -243,7 +243,7 @@ void DebugItemPage(void) {
         }
     }
     if (gDebugItemView.use != 0) {
-        UseData *use = (UseData *)(D_0023A368 + item->use);
+        UseData *use = (UseData *)(mapModelTable + item->use);
 
         DebugColor(0xFFC0C000);
         DebugPuts((line++) | 0x20000, STR_0023E380);
@@ -278,5 +278,5 @@ void DebugItemPage(void) {
     sprite.p.x = 128.0f;
     sprite.p.y = 408.0f;
     DrawSprite2D(&sprite, 0, -16.0f, 0x22);
-    func_001BF0A0(&window, 0);
+    MenuDrawWindow(&window, 0);
 }

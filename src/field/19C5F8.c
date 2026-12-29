@@ -1,5 +1,6 @@
 #include "common.h"
 #include "field_msg.h"
+#include "slots.h"
 
 typedef struct {
     s16 key;
@@ -22,45 +23,45 @@ s32 SndLimitClear(void) {
     return 0;
 }
 
-extern SndManager D_00237238;
+extern SndManager gSndManager;
 
 extern char D_0023FFA8[];
 extern s32 D_0023A34C;
 
 void SndLoadCommonBank(s16);
-void *func_001CEE38(s32);
-s32 func_00207BD8(s32 file, s32 sectors, void *buffer);
-s32 func_00207D00(char *name, s32 disc);
-void *func_00208AE0(s32 size);
+void *PartyMemberGet(s32);
+s32 FieldGdFsRead(s32 file, s32 sectors, void *buffer);
+s32 FieldGdFsOpen(char *name, s32 disc);
+void *FieldStaticAlloc32(s32 size);
 
 s32 SndInit(void) {
     SndBankRequest unused;
     s32 size;
     s32 sectors;
     s32 i;
-    s32 file = func_00207D00(D_0023FFA8, D_0023A34C);
+    s32 file = FieldGdFsOpen(D_0023FFA8, D_0023A34C);
     if (file != 0) {
         s16 *data;
-        (*((void (**)(s32, s32 *)) 0x100354))(file, &size);
-        (*((s32 (**)(s32, s32 *)) 0x100350))(file, &sectors);
-        data = (*((s16 *(**)(s32)) 0x1017A8))(sectors << 11);
-        func_00207BD8(file, sectors, data);
-        (*((void (**)(s32)) 0x100308))(file);
+        gdFsGetFileSize(file, &size);
+        gdFsGetFileSctSize(file, &sectors);
+        data = (*((s16 *(**)(s32)) memAllocSlot))(sectors << 11);
+        FieldGdFsRead(file, sectors, data);
+        gdFsClose(file);
         SndSendBank(data);
-        (*((void (**)(s16 *)) 0x101798))(data);
+        (*((void (**)(s16 *)) memFreeSlot))(data);
     }
     for (i = 0; i < 4; i++) {
-        u8 *member = func_001CEE38(i);
+        u8 *member = PartyMemberGet(i);
         if (member != 0) {
             SndLoadCommonBank(*((s16 *) (member + 2)));
         }
     }
-    D_00237238.emitterCount = 0;
-    D_00237238.emitters = func_00208AE0(0x1B00);
-    D_00237238.slots = func_00208AE0(0x800);
-    D_00237238.slotCount = 0x40;
+    gSndManager.emitterCount = 0;
+    gSndManager.emitters = FieldStaticAlloc32(0x1B00);
+    gSndManager.slots = FieldStaticAlloc32(0x800);
+    gSndManager.slotCount = 0x40;
     for (i = 0; i < 0x100; i++) {
-        SndSlot *slot = &D_00237238.slots[i];
+        SndSlot *slot = &gSndManager.slots[i];
         slot->used = 0;
         slot->flags = 0;
         slot->sound = 0;
@@ -69,7 +70,7 @@ s32 SndInit(void) {
         slot->unk6 = 0;
     }
     {
-        SndManager *m = &D_00237238;
+        SndManager *m = &gSndManager;
 
         m->voiceCount = 0x10;
         for (i = 0; i < 16; i++) {

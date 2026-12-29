@@ -1,7 +1,7 @@
 #include "common.h"
 #include "field_msg.h"
 
-extern u8 D_00236DF9;  /* text color */
+extern u8 gMsgTextColor;  /* text color */
 extern u16 D_00237292;
 extern u8 D_002397C8[];
 
@@ -60,9 +60,9 @@ void MsgPortraitShow(u16 index, u8 face, u8 side) {
             render.unk18 = 0x100;
             render.y = 0;
             render.text = name;
-            D_00236DF9 = 0xF;
+            gMsgTextColor = 0xF;
             TextDrawString(&render, length);
-            D_00236DF9 = 0xF;
+            gMsgTextColor = 0xF;
             D_00237292 &= ~2;
         }
     } else {
