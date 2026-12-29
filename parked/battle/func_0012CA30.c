@@ -1,4 +1,4 @@
-/* Parked: score 1390. Register numbers in the set up and the order of the corner stores. */
+/* Parked: score 1295. Register numbers in the set up and the order of the corner stores. */
 #include "common.h"
 
 typedef struct  {
@@ -44,13 +44,14 @@ void func_0012CA30(void) {
     Vertex0012CA30 quad[4];
     Splash0012CA30 *splash;
     s32 i;
+    s32 i_b;
     f32 x;
     f32 z;
     f32 w;
     ground.texture = D_00161AB8;
     ground.uv = D_00167C08;
     ground.unk14 = 0;
-    for (i = 0x7F, splash = ptclBtlDustPool; i >= 0; i--, splash++) {
+    for (i_b = 0x7F, splash = ptclBtlDustPool; i_b >= 0; i_b--, splash++) {
         if (splash->size <= 0.0f) {
             continue;
         }

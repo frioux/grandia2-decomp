@@ -1,4 +1,4 @@
-/* Parked: score 2785. Loads a battle's stage; D_001655C8 is kept in another register and the stack differs. */
+/* Parked: score 2725. Loads a battle's stage; D_001655C8 is kept in another register and the stack differs. */
 #include "common.h"
 #include "slots.h"
 
@@ -63,6 +63,7 @@ void func_0012AFA0(void) {
     u32 i;
     u32 j;
     s32 n;
+    s32 n_b;
     if (D_001655C8.set <= 0) {
         D_001655C8.set = 1;
     }
@@ -73,15 +74,15 @@ void func_0012AFA0(void) {
     }
     entry = PackEntry(D_00161878, 0);
     D_001655E8 = *((Camera0012AFA0 *) (entry + (D_001655C8.view * 0x58)));
-    for (n = 0; n < 2; n++) {
-        work.cursor = (s32 *) (PackEntry(D_00161878, n + 1, j) + 8);
-        D_0016D8E8.lists[n].count = *work.cursor;
-        D_0016D8E8.lists[n].items = func_0010F410((*work.cursor) * (sizeof(Item0012AFA0)), 0);
+    for (n_b = 0; n_b < 2; n_b++) {
+        work.cursor = (s32 *) (PackEntry(D_00161878, n_b + 1, j) + 8);
+        D_0016D8E8.lists[n_b].count = *work.cursor;
+        D_0016D8E8.lists[n_b].items = func_0010F410((*work.cursor) * (sizeof(Item0012AFA0)), 0);
         work.cursor++;
-        for (j = 0; j < D_0016D8E8.lists[n].count; j++) {
-            D_0016D8E8.lists[n].items[j].unk8 = *(work.cursor++);
+        for (j = 0; j < D_0016D8E8.lists[n_b].count; j++) {
+            D_0016D8E8.lists[n_b].items[j].unk8 = *(work.cursor++);
         }
-        D_0016D8E8.textures[n] = func_0010F748(&work.cursor);
+        D_0016D8E8.textures[n_b] = func_0010F748(&work.cursor);
     }
     if ((btlStartMode == 0) || (gSpecialBattle < 0x65)) {
         if (!ArchiveRead(8, D_001655C8.set, D_00161878)) {

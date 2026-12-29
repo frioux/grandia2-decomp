@@ -1,7 +1,7 @@
 #include "common.h"
 #include "slots.h"
 
-/* Parked: score 5075. The damage routine as real C: two saved registers are swapped and the motion setup is scheduled differently. */
+/* Parked: score 5055. The damage routine as real C: two saved registers are swapped and the motion setup is scheduled differently. */
 
 typedef struct {
     f32 x, y, z;
@@ -145,6 +145,7 @@ void func_0011BD68(Unit0011BD68 *unit, s32 damage, s32 push, s32 stun) {
     Unit0011BD68 *other;
     Model0011BD68 *models;
     s32 i;
+    s32 i_b;
     s32 leader;
     s32 action;
     s32 wait;
@@ -229,9 +230,9 @@ void func_0011BD68(Unit0011BD68 *unit, s32 damage, s32 push, s32 stun) {
                 }
                 return;
             } else {
-                for (i = 4; i < 12; i++) {
-                    if (D_00161B18_[i].state >= 0x40 && D_00161B18_[i].owner == unit->id) {
-                        func_0011BD68(&D_00161B18_[i], 9999999, 0, 0);
+                for (i_b = 4; i_b < 12; i_b++) {
+                    if (D_00161B18_[i_b].state >= 0x40 && D_00161B18_[i_b].owner == unit->id) {
+                        func_0011BD68(&D_00161B18_[i_b], 9999999, 0, 0);
                     }
                 }
                 models = unit->models;

@@ -1,4 +1,4 @@
-/* Parked: score 890. Ribbon trails of an effect; two saved registers swap between the counters. */
+/* Parked: score 630. Ribbon trails of an effect; two saved registers swap between the counters. */
 #include "common.h"
 
 typedef struct  {
@@ -42,6 +42,7 @@ void func_0012F938(Effect0012F938 *effect, s32 *unit, s32 mode) {
     s32 m;
     s32 n;
     s32 i;
+    s32 i_b;
     s32 j;
     s32 k;
     m = 0;
@@ -81,8 +82,8 @@ void func_0012F938(Effect0012F938 *effect, s32 *unit, s32 mode) {
     }
     do {
         if (n > 0) {
-            for (i = 0; i < n; i++) {
-                moved[i] = effect->points[order[i]];
+            for (i_b = 0; i_b < n; i_b++) {
+                moved[i_b] = effect->points[order[i_b]];
             }
             do {
                 func_0010D8F0(unit, moved, n);
