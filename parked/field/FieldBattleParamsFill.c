@@ -1,5 +1,5 @@
-/* score 185. Source and destination of the model pairs have different pointer types
- * (the loads come first). Open: the address copies of members[count]. */
+/* score 20: the loads of model and motion are in the other order. (The two
+ * members have pointers of different types; the scheduler sees no dependence.) */
 #include "common.h"
 
 typedef struct {
@@ -23,7 +23,7 @@ typedef struct {
 typedef struct {
     s32 id;
     void * model;
-    void * motion;
+    u8 * motion;
 } BattleMember;
 
 typedef struct {
