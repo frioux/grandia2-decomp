@@ -2,15 +2,15 @@
  "binaries": [
   {
    "name": "SLUS_201.94",
-   "functions": 2354,
-   "matched_functions": 2229,
-   "code": 370904,
-   "matched_code": 280904,
+   "functions": 2351,
+   "matched_functions": 2234,
+   "code": 370892,
+   "matched_code": 282368,
    "game": {
     "functions": 1530,
-    "matched_functions": 1441,
+    "matched_functions": 1445,
     "code": 196224,
-    "matched_code": 117592
+    "matched_code": 118572
    },
    "libraries": {
     "libkernl, SIF and fileio": {
@@ -20,9 +20,9 @@
      "matched_code": 17740
     },
     "newlib libc": {
-     "functions": 116,
+     "functions": 115,
      "matched_functions": 103,
-     "code": 42368,
+     "code": 42364,
      "matched_code": 38588
     },
     "libgcc soft double": {
@@ -38,9 +38,9 @@
      "matched_code": 29860
     },
     "libmpeg and libipu": {
-     "functions": 142,
+     "functions": 141,
      "matched_functions": 139,
-     "code": 32372,
+     "code": 32368,
      "matched_code": 30972
     },
     "libkernl": {
@@ -81,14 +81,14 @@
     },
     "libgraph": {
      "functions": 17,
-     "matched_functions": 14,
+     "matched_functions": 15,
      "code": 6928,
-     "matched_code": 5156
+     "matched_code": 5640
     },
     "crt0": {
-     "functions": 3,
+     "functions": 2,
      "matched_functions": 1,
-     "code": 184,
+     "code": 180,
      "matched_code": 8
     },
     "libgcc int64": {
