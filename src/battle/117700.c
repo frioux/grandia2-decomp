@@ -1,4 +1,3 @@
-/* Parked: score 120. All but one instruction: the character's copy is a plain move there, an "andi 0xff" here. */
 #include "common.h"
 
 extern u8 *D_0016CC08;      /* two bytes a glyph: its left edge and its width */
@@ -9,7 +8,8 @@ s32 TextLineFit(u8 *text, s32 length, s32 limit) {
     s32 width = 0;
     s32 fit;
     u8 *widths;
-    u8 c;
+    s32 raw;
+    s16 c;
     s32 glyph;
 
     while (length > 0 && (*text == 0 || (*text == ' ' && text[1] < 0xF0))) {
@@ -28,9 +28,9 @@ s32 TextLineFit(u8 *text, s32 length, s32 limit) {
                     length--;
                     count++;
                 } else {
-                    glyph = *text;
-                    c = glyph;
-                    glyph = (glyph - ' ') * 2 + 1;
+                    raw = *text;
+                    glyph = (raw - ' ') * 2 + 1;
+                    c = raw;
                     if (c == ' ') {
                         fit = count;
                     }
