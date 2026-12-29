@@ -1,4 +1,4 @@
-/* Score 325: registers of the hoisted loads before the loop. */
+/* Score 360: registers of the hoisted loads before the loop. */
 #include "common.h"
 #include "field_draw.h"
 
@@ -38,6 +38,7 @@ void func_001BE838(NJS_SPRITE *sprite, Number *number) {
     tanim = sprite->tanim;
     thin = D_00242300;
     wide = D_00242318;
+    suffix = number->suffix;
     sprite->tlist = &D_002397C0;
     for (i = 0; i < 2; i++) {
         if (i == 0) {
