@@ -3,9 +3,14 @@
 extern s16 func_001CBB58(void);
 extern s32 func_001CEE38(s32);
 
+typedef struct {
+    u8 pad0[0x2];
+    s16 unk2;
+} S20CDE0_temp_v0_2;
+
 s32 func_0020CDE0(s32 arg0) {
     s16 temp_v0;
-    s32 temp_v0_2;
+    S20CDE0_temp_v0_2 *temp_v0_2;
     s32 var_s0;
     s32 var_v0;
     var_s0 = 0;
@@ -16,7 +21,7 @@ s32 func_0020CDE0(s32 arg0) {
             temp_v0_2 = func_001CEE38(var_s0);
             var_s0 += 1;
             if (temp_v0_2 != 0) {
-                if ((*((s16 *) (((u8 *) temp_v0_2) + 2))) == arg0) {
+                if ((temp_v0_2->unk2) == arg0) {
                     return 1;
                 }
                 var_v0 = var_s0 < temp_v0;
