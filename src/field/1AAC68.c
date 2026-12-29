@@ -1,19 +1,7 @@
-/* PARKED at score 7125: which address halves and locals get saved registers differs. */
 #include "common.h"
 #include "slots.h"
+#include "field_pad.h"
 
-typedef struct  {
-    u8 pad0[8];
-    u32 held;
-    u32 unkC;
-    u32 pressed;
-} DebugPad;
-extern DebugPad *gFieldPad;
-extern s32 gDebugPage;
-
-inline static u64 DebugFlagBit(u64 v, s32 n) {
-    return (v >> n) & 1;
-}
 extern s8 gDebugWindowSwitch;
 extern u16 gMsgState;
 extern s32 gMsgTransition;
@@ -55,7 +43,7 @@ void MenuUpgradeDrawTitle(void);
 void MenuTacticsDrawPage(void);
 void MenuDrawPage(void);
 void MenuDrawPageWindows(void);
-void MenuBackgroundDraw();
+void MenuBackgroundDraw(void);
 void MenuDrawTutorialArrows(void);
 void DrawSpotlightQuad(s32 *value);
 void MenuMemberPanelSetState(s32 a, s32 b, s32 c);
@@ -69,14 +57,19 @@ void ScreenFadeDrawAll(void);
 s32 FogIsOn(void);
 void FadeGet(f32 *a, f32 *b);
 
+/* the field menu's frame: opening and closing, then the current page's input and drawing. The buttons
+ * the page used up are given back at the end. */
 void MenuUpdate(void) {
-    s32 state = gMenuPage;
-    s32 held = gFieldPad->held;
-    s32 pressed = gFieldPad->pressed;
+    s32 page;
+    u32 pressed;
+    u32 held;
     f32 time;
     f32 fade;
     u8 open;
-    (*((void (**)(s32)) njTextureFilterModeSlot))(0);
+    page = gMenuPage;
+    pressed = gFieldPad->pressed;
+    held = gFieldPad->held;
+    njTextureFilterMode(0);
     njColorBlendingMode(0, 8);
     njColorBlendingMode(1, 6);
     FldMoveCmdGlobalUpdate();
@@ -96,8 +89,7 @@ void MenuUpdate(void) {
         if (FogIsOn() != 0) {
             njFogEnable();
         }
-    } else
-        if (open == 3) {
+    } else if (open == 3) {
         if (fade == 1.0f) {
             if (MenuCloseStep() != 0) {
                 njGarbageTexture(gFieldTexList, 0x200);
@@ -139,20 +131,16 @@ void MenuUpdate(void) {
             MenuSetupPageText();
             MenuDrawPageWindows();
             MenuBackgroundDraw();
-            do {
-                if ((gMenuPage & 0xF000) == 0xE000) {
-                    MenuDrawPage();
-                }
+            if ((gMenuPage & 0xF000) == 0xE000) {
+                MenuDrawPage();
             }
-            while (0);
             if (gMenuPage == 0x4000) {
                 MenuUpgradeDrawTitle();
             }
             if (gMenuPage == 0x6000) {
                 MenuTacticsDrawPage();
             }
-        } else
-            if (gMenuRedrawFlags & 4) {
+        } else if (gMenuRedrawFlags & 4) {
             gMenuRedrawFlags &= ~4;
             MenuDrawPageWindows();
             MenuBackgroundDraw();
@@ -172,31 +160,30 @@ void MenuUpdate(void) {
                 MenuTutorialFilterInput();
                 if (fade == 0.0f) {
                     switch (gMenuPage) {
-                        case 0xFFFF:
-                            MenuWheelUpdate();
-                            if ((!(D_0023796C < 160.0f)) && (fade == 0.0f)) {
-                            if (gFieldPad->pressed & 4) {
+                    case 0xFFFF:
+                        MenuWheelUpdate();
+                        if ((!(D_0023796C < 160.0f)) && (fade == 0.0f)) {
+                            if (gFieldPad->pressed & PAD_A) {
                                 gFieldMenuOpen = 0x63;
                                 MenuWindowsSetup();
                                 switch (gMenuPage & 0xF000) {
-                                    case 0x1000:
-                                    case 0x2000:
-                                    case 0x3000:
-                                    case 0x5000:
-                                        MenuWindowSlide(0, 2, 1);
-                                        break;
-                                    case 0x6000:
-                                        MenuWindowSlide(0, 2, 1);
-                                        break;
+                                case 0x1000:
+                                case 0x2000:
+                                case 0x3000:
+                                case 0x5000:
+                                    MenuWindowSlide(0, 2, 1);
+                                    break;
+                                case 0x6000:
+                                    MenuWindowSlide(0, 2, 1);
+                                    break;
                                 }
                                 MenuDrawPageWindows();
                                 MenuBackgroundDraw();
-                                goto restore;
+                                gFieldPad->pressed = pressed;
+                                gFieldPad->held = held;
+                                return;
                             }
-                            if (gFieldPad->pressed & 2) {
-                                do {
-                                }
-                                while (0);
+                            if (gFieldPad->pressed & PAD_B) {
                                 MenuMemberPanelSetState(4, 0x12, 1);
                                 MenuScreenFade(1);
                                 MsgPlaySound(3);
@@ -204,78 +191,80 @@ void MenuUpdate(void) {
                                 gFieldPad->held = 0;
                                 gFieldPad->pressed = 0;
                             }
-                            if (((DebugGetMode() != 0) && (gDebugEnabled != 0)) && ((gFieldPad->held & 0x30000) == 0x30000)) {
+                            if (((DebugGetMode() != 0) && (gDebugEnabled != 0)) &&
+                                ((gFieldPad->held & (PAD_TRIGGER_R | PAD_TRIGGER_L)) ==
+                                 (PAD_TRIGGER_R | PAD_TRIGGER_L))) {
                                 MenuScreenFade(1);
-                                if (gFieldPad->held & 0x200) {
+                                if (gFieldPad->held & PAD_Y) {
                                     SaveScreenOpen(0);
                                 }
                             }
                         }
-                            break;
-                        case 0:
-                        case 0x100:
-                        case 0x110:
-                        case 0x120:
-                        case 0x130:
-                            MenuItemPageInput();
-                            break;
-                        case 0x1000:
-                        case 0x1100:
-                        case 0x1110:
-                        case 0x1120:
-                            MenuSkillPageInput();
-                            break;
-                        case 0x2000:
-                        case 0x2100:
-                        case 0x2200:
-                            MenuEquipPageInput();
-                            break;
-                        case 0x3000:
-                        case 0x3100:
-                        case 0x3110:
-                            MenuStatusPageInput();
-                            break;
-                        case 0x4000:
-                        case 0x4010:
-                        case 0x4100:
-                        case 0x4110:
-                        case 0x4200:
-                        case 0x4210:
-                            MenuUpgradePageInput();
-                            break;
-                        case 0x5000:
-                        case 0x5100:
-                        case 0x5200:
-                            MenuSetSkillPageInput();
-                            break;
-                        case 0x6000:
-                        case 0x6110:
-                        case 0x6200:
-                            MenuTacticsPageInput();
-                            break;
-                        case 0x7000:
-                            MenuOptionsPageInput();
-                            break;
-                        case 0xE000:
-                        case 0xE001:
-                        case 0xE002:
-                        case 0xE003:
-                        case 0xE010:
-                        case 0xE011:
-                        case 0xE020:
-                            if (fade == 0.0f) {
+                        break;
+                    case 0:
+                    case 0x100:
+                    case 0x110:
+                    case 0x120:
+                    case 0x130:
+                        MenuItemPageInput();
+                        break;
+                    case 0x1000:
+                    case 0x1100:
+                    case 0x1110:
+                    case 0x1120:
+                        MenuSkillPageInput();
+                        break;
+                    case 0x2000:
+                    case 0x2100:
+                    case 0x2200:
+                        MenuEquipPageInput();
+                        break;
+                    case 0x3000:
+                    case 0x3100:
+                    case 0x3110:
+                        MenuStatusPageInput();
+                        break;
+                    case 0x4000:
+                    case 0x4010:
+                    case 0x4100:
+                    case 0x4110:
+                    case 0x4200:
+                    case 0x4210:
+                        MenuUpgradePageInput();
+                        break;
+                    case 0x5000:
+                    case 0x5100:
+                    case 0x5200:
+                        MenuSetSkillPageInput();
+                        break;
+                    case 0x6000:
+                    case 0x6110:
+                    case 0x6200:
+                        MenuTacticsPageInput();
+                        break;
+                    case 0x7000:
+                        MenuOptionsPageInput();
+                        break;
+                    case 0xE000:
+                    case 0xE001:
+                    case 0xE002:
+                    case 0xE003:
+                    case 0xE010:
+                    case 0xE011:
+                    case 0xE020:
+                        if (fade == 0.0f) {
                             MenuCardPageUpdate();
                         }
-                            break;
-                        case 0xE800:
-                        case 0xE810:
-                            if (fade == 0.0f) {
+                        break;
+                    case 0xE800:
+                    case 0xE810:
+                        if (fade == 0.0f) {
                             MenuCardListInput();
                         }
-                            break;
+                        break;
                     }
                 }
-                if (gMenuPage != state) {
+                if (gMenuPage != page) {
                     MenuDrawPageWindows();
                     MenuBackgroundDraw();
                     D_00246810 = 1;
@@ -284,11 +273,16 @@ void MenuUpdate(void) {
                         MenuDrawPage();
                     }
                     MenuApplyPartyChanges(1);
-                } else
-                    if (gMenuRedrawFlags & 8) {
+                    gFieldPad->pressed = pressed;
+                    gFieldPad->held = held;
+                    return;
+                } else if (gMenuRedrawFlags & 8) {
                     gMenuRedrawFlags = (gMenuRedrawFlags & (~8)) | 4;
                     MenuDrawPageWindows();
-                    MenuBackgroundDraw(held);
+                    MenuBackgroundDraw();
+                    gFieldPad->pressed = pressed;
+                    gFieldPad->held = held;
+                    return;
                 } else {
                     MenuDrawPageWindows();
                     MenuDrawPage();
@@ -298,9 +292,8 @@ void MenuUpdate(void) {
                     }
                 }
             }
-            restore:
-            gFieldPad->held = held;
             gFieldPad->pressed = pressed;
+            gFieldPad->held = held;
         }
     }
 }
