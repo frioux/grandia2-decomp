@@ -30,6 +30,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import core  # noqa: E402
 import remote  # noqa: E402
 from decomp import asm_functions, rodata_blocks  # noqa: E402
+import modules  # noqa: E402
+
 
 LINE = re.compile(r"^/\* \w+ (\w+) (\w+) \*/\s+(\S+)\s*(.*?)\s*(?:#.*)?$")
 ARGS = ["$a0", "$a1", "$a2", "$a3", "$t0", "$t1", "$t2", "$t3"]
@@ -40,6 +42,10 @@ STORES = {"sw": "s32", "sh": "s16", "sb": "s8", "sd": "s64", "swc1": "f32", "sq"
 SIZE = {"s8": 1, "u8": 1, "s16": 2, "u16": 2, "s32": 4, "u32": 4, "f32": 4, "s64": 8, "s128": 16, "f64": 8}
 NEG = {"==": "!=", "!=": "==", "<": ">=", ">=": "<", ">": "<=", "<=": ">"}
 MIRROR = {"==": "==", "!=": "!=", "<": ">", ">": "<", "<=": ">=", ">=": "<="}
+
+
+def is_function(name):
+    return name.startswith("func_") or name in modules.names().values()
 
 
 class Give(Exception):
@@ -314,7 +320,7 @@ class Decompiler:
     # --- rendering -------------------------------------------------------------
 
     def symbol(self, name):
-        if name.startswith("func_"):
+        if is_function(name):
             self.externs.setdefault(name, None)
         elif name.startswith("jtbl_"):
             raise Give("jump table as a value")
@@ -548,7 +554,7 @@ class Decompiler:
         args = ", ".join(self.text(e, "f32" if r.startswith("$f") else None) for r, e in call.args)
         signature = ", ".join(kinds) or "void"
         target = call.target
-        if target.kind == "sym" and target.a[0].startswith("func_"):
+        if target.kind == "sym" and is_function(target.a[0]):
             name = target.a[0]
             declared = self.signatures.setdefault(name, (returns, signature))
             self.externs[name] = None
@@ -2488,7 +2494,6 @@ class Source:
                 self.tables[name] = re.findall(r"\.word \.L(\w{8})", block)
         self.libgcc = {}
         if binary == "modules":
-            import modules
             self.libgcc = modules.libgcc_names()
 
     def data(self, symbol, size):

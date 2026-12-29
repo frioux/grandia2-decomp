@@ -48,7 +48,10 @@ else `grandia2/work/repo` for the checkout named `grandia2-decomp` and
 `<bin>` is `main`, `field`, `battle`, `title`, `movie`, `ending`, `copylogo`
 or `modules`, the battle modules (`docs/battle-modules.md`): there a function
 is a file of its own, `src/modules/<address>.c`, so `decomp.py add`, `diff`,
-`rodata` and `remove` are not used; write the file and `check.py` it.
+`rodata` and `remove` are not used; write the file and `check.py` it. It
+defines `func_<address>`, or the name `config/symbol_addrs.modules.txt` gives
+that address (`rename.py modules func_<address> Name ...`; the file keeps its
+name).
 
 ## Decompiling a function
 
@@ -207,7 +210,7 @@ Rename with `tools/rename.py <scope> <old> <new> <evidence...>` (or `-f FILE`
 with such lines) rather than by hand: it rewrites `src/`, `parked/`, `include/`
 and `docs/`, adds the symbol file's line and keeps the record in
 `config/renames.txt`. `scope` is `all` for the main executable and the tables at
-0x100000, else the overlay. `-n` shows what a file of lines
+0x100000, `modules` for the battle modules' own functions, else the overlay. `-n` shows what a file of lines
 would do, and lines that cannot apply are reported and left out. Lanes working
 in parallel propose renames and leave applying them to whoever merges. **After merging or rebasing, run `tools/rename.py`
 with no arguments**, then `tools/slots.py`: files written under the old

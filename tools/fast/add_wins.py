@@ -61,17 +61,18 @@ def add_module_wins(directory):
     disc = modules.Disc()
     found = added = size = 0
     failed = []
-    for path in sorted((ROOT / directory).glob("func_*.c")):
+    for path in sorted((ROOT / directory).glob("*.c")):
         name = path.stem
-        target = ROOT / f"src/modules/{name[5:]}.c"
-        if target.exists():
+        stem = modules.stem_of(name)
+        target = ROOT / f"src/modules/{stem}.c"
+        if stem is None or target.exists():
             continue
         found += 1
         with tempfile.TemporaryDirectory() as work:
             source = Path(work) / target.name
             source.write_text(path.read_text())
             try:
-                compile_c(source, Path(work) / "a.o", skew=modules.skew(name[5:]), binary="modules")
+                compile_c(source, Path(work) / "a.o", skew=modules.skew(stem), binary="modules")
                 why = modules.verify(disc, Path(work) / "a.o", name)
             except (subprocess.CalledProcessError, SystemExit):
                 why = "does not compile"
@@ -81,7 +82,7 @@ def add_module_wins(directory):
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_text(path.read_text())
         added += 1
-        size += disc.index["functions"][name[5:]]["size"]
+        size += disc.index["functions"][stem]["size"]
     print(f"modules: added {added} of {found} wins ({size} different bytes)")
     for line in failed:
         print(f"  {line}")
