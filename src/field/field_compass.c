@@ -67,6 +67,7 @@ extern s32 MsgTextCopy(u16 id, u8 *out, s32 boxed);
 extern void MsgBuildFromString(u8 *text, s32 length);
 
 s32 FieldCompassDraw(void);
+extern void ScriptVarWrite(u8 width, u16 offset, u32 value);
 
 /* the digits of value, most significant first; divisor is the highest place */
 s32 FldUIntToDigits(u32 value, u8 *out, u32 divisor) {
@@ -354,4 +355,9 @@ s32 FieldCompassDraw(void) {
         njFogEnable();
     }
     return 0;
+}
+
+/* tells the scripts which compass area the party is in, counted from 1 */
+void FieldPlaceToScriptVar(void) {
+    ScriptVarWrite(2, 0x120, gSaveData->radarArea + 1);
 }
