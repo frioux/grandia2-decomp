@@ -1,7 +1,6 @@
 #include "common.h"
 #include "field_text.h"
 
-extern void TextUploadRect(void *);
 extern void FontDrawGlyph(u16, s32, s32, s32);
 
 void TextDrawChar(TextRender *r) {
@@ -12,5 +11,5 @@ void TextDrawChar(TextRender *r) {
     r->y = 0;
     r->width = 0x1F8;
     r->height = 0x4A;
-    TextUploadRect(r);
+    TextUploadRect((TextRect *)r);
 }
