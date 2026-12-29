@@ -1,7 +1,6 @@
-/* score 2505 - near miss, registers or instruction order differ */
+/* score 200 - the parameter is a register whose base alias analysis has lost */
 #include "common.h"
-
-typedef struct S219428Node {
+typedef struct Light {
     s16 active;
     s16 index;
     f32 pos[3];
@@ -10,124 +9,116 @@ typedef struct S219428Node {
     f32 distance;
     f32 reach;
     u8 pad28[0xC];
-    struct S219428Node *prev;
-    struct S219428Node *next;
-} S219428Node;
-typedef struct  {
+    struct Light *prev;
+    struct Light *next;
+} Light;
+typedef struct {
     u8 pad0[0x1C];
     f32 radius;
     f32 size;
     u8 pad24[0x24];
-} S219428Body;
-typedef struct  {
+} LightBody;
+typedef struct {
     s32 unk0;
-    S219428Node nodes[1];
-} S219428Nodes;
-typedef struct  {
+    Light nodes[1];
+} Lights;
+typedef struct {
     s32 count;
     s32 unk4;
-    S219428Body bodies[1];
-} S219428Bodies;
-extern S219428Nodes *D_00249458;
-extern S219428Bodies *D_0024945C;
-extern S219428Node *D_0023AF5C;
+    LightBody bodies[1];
+} LightBodies;
+typedef struct {
+    f32 x, y, z;
+} Vec3;
+typedef struct {
+    s32 x, y, z;
+} IVec;
+extern Lights *D_00249458;
+typedef union {
+    s32 count;
+    u8 b[4];
+} HeadCount;
+typedef union {
+    f32 f;
+    s32 i;
+    u32 u;
+} FloatBits;
+extern LightBodies *D_0024945C;
+extern Light *D_0023AF5C;
 extern void MtxTransformFull(f32 *, f32 *);
 extern f32 InvSqrt(f32);
 
 s32 func_00219428(f32 *at, f32 extra) {
-    f32 center[0x8];
-    S219428Node *node;
-    S219428Node *other;
-    S219428Body *body;
+    f32 center[8];
+    Light *node;
+    Light *other;
+    f32 *p;
+    LightBody *body;
+    f32 dx, dy, dz, len, d2, reach, radius;
     s32 count;
-    s32 found;
+    s32 found = 0;
     s32 i;
-    s16 temp_new;
-    center[0] = *(at++);
-    D_0023AF5C = 0;
-    found = 0;
-    temp_new = D_0024945C->count;
-    count = temp_new;
+
+    center[0] = *at++;
     center[1] = at[0];
-    center[3] = 1.0f;
     center[2] = at[1];
+    center[3] = 1.0f;
+    D_0023AF5C = NULL;
+    count = D_0024945C->count;
     MtxTransformFull(center, center);
     for (i = 3; i < count; i++) {
         node = &D_00249458->nodes[i];
         body = &D_0024945C->bodies[i];
-        do {
-            if (node->active != 0) {
-                f32 dx = center[0] - node->pos[0];
-                f32 dy = center[1] - node->pos[1];
-                f32 dz = center[2] - node->pos[2];
-                f32 reach = body->size + extra;
-                f32 d2 = (dz * dz) + ((dx * dx) + (dy * dy));
-                f32 len = InvSqrt(d2);
-                f32 x;
-                f32 y;
-                f32 z;
-                f32 radius;
-                if ((reach * reach) < d2) {
-                    continue;
-                }
-                x = dx * len;
-                do {
-                }
-                while (0);
-                y = dy * len;
-                z = dz * len;
-                radius = body->radius;
-                do {
-                    found++;
-                }
-                while (0);
-                if (D_0023AF5C == 0) {
-                    do {
+        if (node->active == 0)
+            continue;
+        at = center;
+        dx = *at++ - node->pos[0];
+        dy = at[0] - node->pos[1];
+        dz = at[1] - node->pos[2];
+        d2 = dx * dx + dy * dy + dz * dz;
+        reach = body->size + extra;
+        reach *= reach;
+        len = InvSqrt(d2);
+        if (d2 > reach)
+            continue;
+        if (D_0023AF5C == NULL) {
+            D_0023AF5C = node;
+            node->prev = NULL;
+            node->next = NULL;
+        } else {
+            other = D_0023AF5C;
+            do {
+                if (d2 < other->distance) {
+                    if (other->prev != NULL) {
+                        other->prev->next = node;
+                        node->prev = other->prev;
+                        other->prev = node;
+                        node->next = other;
+                    } else {
+                        node->next = other;
+                        node->prev = NULL;
                         D_0023AF5C = node;
+                        other->prev = node;
                     }
-                    while (0);
-                    node->prev = 0;
-                    node->next = 0;
-                } else {
-                    for (other = D_0023AF5C;;) {
-                        if (d2 < other->distance) {
-                            if (other->prev != 0) {
-                                other->prev->next = node;
-                                node->prev = other->prev;
-                                other->prev = node;
-                                node->next = other;
-                            } else {
-                                node->next = other;
-                                node->prev = 0;
-                                D_0023AF5C = node;
-                                do {
-                                }
-                                while (0);
-                                other->prev = node;
-                            }
-                            break;
-                        }
-                        if (other->next == 0) {
-                            other->next = node;
-                            node->prev = other;
-                            node->next = 0;
-                            break;
-                        }
-                        other = other->next;
-                    }
+                    break;
                 }
-                node->offset[2] = z;
-                node->index = i;
-                node->distance = d2;
-                do {
+                if (other->next == NULL) {
+                    other->next = node;
+                    node->prev = other;
+                    node->next = NULL;
+                    break;
                 }
-                while (0);
-                node->reach = radius * radius;
-                node->offset[0] = x;
-                node->offset[1] = y;
-            }
+                other = other->next;
+            } while (other != NULL);
         }
-        while (0);
+        found++;
+        radius = body->radius;
+        node->index = i;
+        node->distance = d2;
+        node->reach = radius * radius;
+        node->offset[0] = dx * len;
+        node->offset[1] = dy * len;
+        node->offset[2] = dz * len;
     }
     return found;
 }
