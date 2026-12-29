@@ -44,8 +44,8 @@ typedef struct {
     u32 flags;
 } ModelCache;
 extern Vertex *njVertexBuffer;
-extern s32 thVertexCount;
-extern s32 thVlistVertexCount;
+extern s32 D_002E6C14;
+extern s32 D_002E706C;
 extern s32 D_002E7070;
 extern u32 cnkMorphVertices;
 extern s32 njCnkMotion;
@@ -89,10 +89,10 @@ s32 thCnkVlistDraw(s16 *list, s32 shape, s32 transform) {
         data = (f32 *)list;
         if (!(head & 0x8000)) {
             D_002E7070 = 0;
-            thVlistVertexCount = 0;
+            D_002E706C = 0;
         }
         head &= ~0x8000;
-        thVertexCount += count;
+        D_002E6C14 += count;
         v = buffer + offset;
         type = head & 0xFF;
         switch (type) {
@@ -256,7 +256,7 @@ s32 thCnkVlistDraw(s16 *list, s32 shape, s32 transform) {
         }
         D_002E7070 += clipped;
         if ((head & 0xFF00) == 0x200 || type != 0x2C) {
-            thVlistVertexCount += count;
+            D_002E706C += count;
         }
         list += size * 2 - 2;
     }

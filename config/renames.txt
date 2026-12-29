@@ -8598,10 +8598,7 @@ all D_008458B8 thFrontPolygonList 50 entries, indexed by thFrontPolygonCount in 
 all D_003F9488 _sceMpegPredYFuncs table of luma prediction functions _formPrediction calls through
 all D_003F94A8 _sceMpegPredCFuncs table of chroma prediction functions _formPrediction calls through
 all D_008459D8 thPacketClutId type:u32; the clut bound beside thPacketTexId, reset with it by thDrawFrameStart
-all D_002E706C thVlistVertexCount vertices of the current vertex list, set by thCnkVlistDraw
-all D_002E6C14 thVertexCount vertices drawn in total, summed by thCnkVlistDraw
 all D_0040A760 movDrawPacket the packet buffer movDrawFrame fills and sends
-all D_002E6670 mcFormatProgress counter of the format steps in mcOnSyncResult
 field D_002467FC gMenuLearnFrames MenuUpgradePageInput's file: zeroed when a skill is learnt, counted each frame, the learnt mark goes at 16
 field D_002372AC gMenuCardMessageTimer MenuCardPageUpdate: set to 0x78 with a message, counted down, cleared by a button
 field D_002372B0 gMenuCardMessage MenuCardPageUpdate: passed to SaveMessageDraw, then cleared
