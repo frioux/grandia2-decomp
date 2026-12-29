@@ -4,6 +4,7 @@
 
 #include "common.h"
 #include "field_member.h"
+#include "btl_data.h"
 
 typedef struct {
     s32 id;
@@ -48,7 +49,8 @@ typedef struct {
     SaveMember *party;      /* +0x1E8: all seven characters */
     u8 unk1EC[0x1C];
     BtlSave *save;          /* +0x208 */
-    u8 unk20C[0x14];
+    BtlTexList *sky;        /* +0x20C: the picture of the field's sky */
+    u8 unk210[0x10];
     void *buffer;           /* +0x220: the program's work buffer */
 } BtlHandoff;
 

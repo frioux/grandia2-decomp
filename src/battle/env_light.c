@@ -563,7 +563,7 @@ void EnvLightApplyPickedGa(void) {
 }
 
 /* Picks the points that reach into a box on the ground. */
-s32 EnvLightPickForBox(StageBox *box) {
+s32 EnvLightPickForBox(StageBox *box, s32 flags) {
     s32 nearest[3];
     f32 distance[3];
     PointLight *point;
@@ -705,7 +705,7 @@ s32 UtilPointInTurnedRect(StageArea *area, NJS_VECTOR *point, f32 margin) {
 }
 
 /* Picks the three lights nearest to a thing, when any are lit. */
-s32 EnvLightSelectForZoneGa(StageZone *thing) {
+s32 EnvLightSelectForZoneGa(StageZone *thing, s32 unused) {
     s32 best[3];
     f32 distance[3];
     s32 i;

@@ -2,13 +2,8 @@
 #include "common.h"
 #include "slots.h"
 #include "btl_handoff.h"
-
-typedef struct {
-    u8 r;
-    u8 g;
-    u8 b;
-    u8 a;
-} __attribute__((aligned(4))) FogColor;
+#include "btl_env.h"
+#include "btl_camera.h"
 
 typedef struct {
     u8 data[0x30];
@@ -67,7 +62,6 @@ extern void *btlEggSpells;
 extern void *btlChrSkills;
 extern void *btlWorkBuffer;
 extern volatile s32 btlVblankCount;
-extern s32 btlFogPending;
 extern void *btlMatrixStack;
 extern void *btl3dWork;
 extern void *D_0016C318;
@@ -77,18 +71,10 @@ extern void ExportTableInit(void);
 extern void func_00144880(void);
 extern void BtlSetupLoad(void);
 extern volatile s32 btlElapsedVblanks;
-extern s32 btlFogTable[];
-extern FogColor btlFogRgb;
-extern f32 btlFogNear;
-extern f32 btlFogFar;
-extern f32 btlFogBrightness;
-extern f32 btlCameraShotDistance;
-extern f32 BtlCamFovScale(void);
 extern s32 btlScreenTexName;
 extern s32 btlScreenTexList;
 extern s32 gSpecialBattle;
 extern u8 btlOptions[];
-extern u8 btlStageSetup[];
 extern s32 btlMovieReady;
 extern s32 btlRageDisabled;
 extern s32 btlSlowSkip;
@@ -106,11 +92,8 @@ extern void BattlePoolInit(void);
 extern void BtlFileInit(void);
 extern void BtlPartyRecordsInit(void);
 extern void BtlEnemyRecordsInit(void);
-extern void EnvStageLoad(void);
 extern void SoundLoadBanks(void);
 extern void BattleLoad(void);
-extern void BtlCamInit(void);
-extern void EnvLightReset(void);
 extern void EnvFlareInit(void);
 extern void EnvShadowInit(void);
 extern void BtlUnitsInit(void);
@@ -135,7 +118,6 @@ extern void BtlScreenFxRelease();
 extern void FxHitRelease();
 extern void EnvFlareRelease();
 extern void EnvShadowRelease();
-extern void EnvStageRelease();
 extern void PtclBtlDustRelease();
 extern void BtlDropModelsRelease();
 extern void BtlTargetMenuRelease();
@@ -151,14 +133,11 @@ extern Pad btlPads[2];
 extern void *btlReadFile;
 extern Movie *btlMoviePlayer;
 extern void BtlMovieUpdate(void);
-extern void BtlCamUpdate(void);
-extern void EnvLightUpdate(void);
 extern void TutorialUpdate(void);
 extern void BtlUnitSpheresClear(void);
 extern void BtlUpdate(void);
 extern void FxTraceUpdate(void);
 extern void EffectUpdate(void);
-extern void EnvStageUpdate(void);
 extern void FxHitUpdate(void);
 extern void BtlSparksUpdate(void);
 extern void PtclBtlDustUpdate(void);
@@ -171,7 +150,6 @@ extern void SoundUpdate(void);
 extern void BtlDraw(void);
 extern void FxTraceDraw(void);
 extern void ScreenEffectDraw(void);
-extern void EnvStageDraw(void);
 extern void PtclBtlDustDraw(void);
 extern void BtlDropObjsDraw(void);
 extern void FxHitDraw(void);
@@ -282,9 +260,9 @@ void BtlFogApply(void) {
         if (btlFogPending == 2) {
             scale = btlFogBrightness;
             color.a = 0xFF;
-            color.b = btlFogRgb.b * scale;
-            color.g = btlFogRgb.g * scale;
             color.r = btlFogRgb.r * scale;
+            color.g = btlFogRgb.g * scale;
+            color.b = btlFogRgb.b * scale;
             (*(void (**)(FogColor))njSetFogColorSlot)(color);
         } else {
             (*(void (**)(FogColor))njSetFogColorSlot)(btlFogRgb);
@@ -292,7 +270,7 @@ void BtlFogApply(void) {
                 buffer = btlFogTable;
                 x = btlFogNear * BtlCamFovScale();
                 scale = BtlCamFovScale();
-                njGenerateFogTable3(buffer, x, btlFogFar - btlCameraShotDistance + btlCameraShotDistance * scale);
+                njGenerateFogTable3(buffer, x, btlFogFar - btlCameraShot.distance + btlCameraShot.distance * scale);
             }
         }
         njSetFogTable(btlFogTable);
@@ -377,15 +355,15 @@ void BtlLoad(void) {
                     gSpecialBattle = 105;
                     break;
             }
-            btlStageSetup[0x10] = 1;
-            btlStageSetup[0x11] = 0;
-            btlStageSetup[0x12] = 0;
-            btlStageSetup[0x13] = 0;
+            btlStageSetup.party[0] = 1;
+            btlStageSetup.party[1] = 0;
+            btlStageSetup.party[2] = 0;
+            btlStageSetup.party[3] = 0;
         }
     } else {
-        if ((btlStageSetup[0x14] >= 31) && (btlStageSetup[0x14] <= 35)) {
-            gSpecialBattle = btlStageSetup[0x14] + 70;
-            p = &btlStageSetup[0x14];
+        if ((btlStageSetup.enemies[0] >= 31) && (btlStageSetup.enemies[0] <= 35)) {
+            gSpecialBattle = btlStageSetup.enemies[0] + 70;
+            p = &btlStageSetup.enemies[0];
             for (i = 0; i < 8; i++, p++) {
                 if ((*p) != 0) {
                     *p = 0x1B;

@@ -339,7 +339,7 @@
 #define njCnkDrawShapeMotionSlot 0x100464
 #define njCnkDrawShapeMotionLinkSlot 0x100468
 #define njCnkEasyDrawModelSlot 0x10046C
-#define njCnkEasyDrawModel (*(void (**)(s32))njCnkEasyDrawModelSlot)
+#define njCnkEasyDrawModel (*(void (**)(void *))njCnkEasyDrawModelSlot)
 #define njCnkEasyDrawMotionSlot 0x100470
 #define njCnkEasyDrawMotion (*(void (**)(void *, s32, f32))njCnkEasyDrawMotionSlot)
 #define njCnkEasyDrawMotionLinkSlot 0x100474
@@ -348,6 +348,7 @@
 #define njCnkEasyDrawShapeMotionSlot 0x10047C
 #define njCnkEasyDrawShapeMotionLinkSlot 0x100480
 #define njCnkEasyMultiDrawModelSlot 0x100484
+#define njCnkEasyMultiDrawModel (*(void (**)(void *))njCnkEasyMultiDrawModelSlot)
 #define njCnkEasyMultiDrawMotionSlot 0x100488
 #define njCnkEasyMultiDrawMotion (*(void (**)(void *, s32, f32))njCnkEasyMultiDrawMotionSlot)
 #define njCnkEasyMultiDrawMotionLinkSlot 0x10048C
@@ -604,9 +605,9 @@
 #define njLoadCacheTextureNumGSlot 0x100770
 #define njLoadPaletteFileSlot 0x100774
 #define njLoadPvrHeaderSlot 0x100778
-#define njLoadPvrHeader (*(u32 * (**)(void *, s32 *, s32))njLoadPvrHeaderSlot)
+#define njLoadPvrHeader (*(u32 * (**)(void *, void *, void *))njLoadPvrHeaderSlot)
 #define njLoadTextureSlot 0x10077C
-#define njLoadTexture (*(s32 (**)(s32))njLoadTextureSlot)
+#define njLoadTexture (*(s32 (**)(void *))njLoadTextureSlot)
 #define thTexLoadIsDoneSlot 0x100780
 #define thTexLoadIsDone (*(s32 (**)(void))thTexLoadIsDoneSlot)
 #define njLoadTextureNumSlot 0x100784
@@ -703,7 +704,7 @@
 #define njReleaseCacheTextureNumSlot 0x1008A4
 #define njReleaseCacheTextureNumGSlot 0x1008A8
 #define njReleaseTextureSlot 0x1008AC
-#define njReleaseTexture (*(s32 (**)(s32))njReleaseTextureSlot)
+#define njReleaseTexture (*(s32 (**)(void *))njReleaseTextureSlot)
 #define njReleaseTextureAllSlot 0x1008B0
 #define njReleaseTextureAll (*(void (**)(void))njReleaseTextureAllSlot)
 #define njReleaseTextureNumSlot 0x1008B4
@@ -827,10 +828,10 @@
 #define njSetTextureSlot 0x100A14
 #define njSetTexture (*(s32 (**)(void *))njSetTextureSlot)
 #define njSetTextureInfoSlot 0x100A18
-#define njSetTextureInfo (*(void (**)(void *, s32, s32, s32, s32))njSetTextureInfoSlot)
+#define njSetTextureInfo (*(void (**)(void *, void *, s32, s32, s32))njSetTextureInfoSlot)
 #define func_0025D260Slot 0x100A1C
 #define njSetTextureNameSlot 0x100A20
-#define njSetTextureName (*(void (**)(Entry *, void *, s32, s32))njSetTextureNameSlot)
+#define njSetTextureName (*(void (**)(void *, void *, u32, u32))njSetTextureNameSlot)
 #define njSetTextureNumSlot 0x100A24
 #define njSetTextureNum (*(s32 (**)(s32))njSetTextureNumSlot)
 #define njSetTextureNumGSlot 0x100A28
@@ -1765,7 +1766,7 @@
 #define sceVu0RotMatrixZ_2Slot 0x1022E0
 #define FlushCache_3Slot 0x1022E4
 #define njCnkGaMultiDrawModelSlot 0x103300
-#define njCnkGaMultiDrawModel (*(void (**)(s32))njCnkGaMultiDrawModelSlot)
+#define njCnkGaMultiDrawModel (*(void (**)(void *))njCnkGaMultiDrawModelSlot)
 #define njCnkGaMultiDrawObjectSlot 0x103304
 #define func_0025DC70Slot 0x103308
 #define func_0025DC70 (*(void (**)(void))func_0025DC70Slot)

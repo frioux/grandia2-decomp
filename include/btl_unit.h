@@ -12,6 +12,7 @@
 #define PHASE_WON 0x81      /* the last enemy has fallen */
 
 extern volatile s32 btlFlags;
+#define BTL_SHOW_PATHS 0x80000    /* draws where the units may walk */
 #define BTL_FIXED_DAMAGE 0x100000 /* the debug menu's: no chance in damage */
 #define BTL_NO_DEATH 0x400000     /* who falls gets all health back */
 #define BTL_FREE_MOVES 0x800000   /* points come back after an action */

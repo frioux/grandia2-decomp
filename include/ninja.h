@@ -35,6 +35,14 @@ typedef struct {
     s32 num;
 } NJS_POINT3COL;
 
+/* a model made of chunks */
+typedef struct {
+    s32 *vlist;             /* chunks of points, each starting with its kind and length */
+    s16 *plist;             /* chunks of strips and materials */
+    NJS_VECTOR center;
+    f32 r;
+} NJS_CNK_MODEL;
+
 /* one node of a model tree; the drawing and motion code walk child and sibling */
 typedef struct NJS_OBJECT {
     u32 evalflags; /* 1: no position, 2: no angle, 4: no scale, 8: not drawn,
