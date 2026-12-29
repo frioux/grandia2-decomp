@@ -147,10 +147,9 @@ void func_00155660(Actor *actor) {
     Data *data = actor->data;
     Work *work = actor->work;
     Actor *target = &btlUnits[actor->target];
-    s32 old;
+    void *old;
     f32 key;
     f32 penalty;
-    s32 level;
     s32 kind;
 
     switch (actor->state) {
