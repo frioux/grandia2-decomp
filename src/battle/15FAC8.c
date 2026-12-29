@@ -1,4 +1,3 @@
-/* Parked: score 95. The first loop multiplies into v1 where the disc uses v0. */
 #include "common.h"
 #include "slots.h"
 
@@ -62,19 +61,25 @@ void *func_0015FAC8(u8 *file) {
     s32 i;
     u32 j;
     s32 k;
+    u32 offset;
 
     for (i = 0; i < elf->phnum; i++) {
-        ElfProgram *program = (ElfProgram *)(file + (elf->phentsize * i + elf->phoff));
+        ElfProgram *program;
+
+        offset = elf->phentsize * i + elf->phoff;
+        program = (ElfProgram *)(file + offset);
 
         if (program->type == 1 && program->filesz != 0) {
-            text = file + program->offset;
+            text = (u8 *)(program->offset + (u32)file);
         }
     }
-    section = (ElfSection *)(file + (elf->shentsize * elf->shstrndx + elf->shoff));
+    offset = elf->shentsize * elf->shstrndx + elf->shoff;
+    section = (ElfSection *)(file + offset);
     names = file + section->offset;
     for (k = 0; k < elf->shnum; k++) {
-        section = (ElfSection *)(file + (elf->shentsize * k + elf->shoff));
-        if ((*(s32 (**)(void *, void *, s32))strncmpSlot)(D_0016C248, names + section->name, 5) == 0) {
+        offset = elf->shentsize * k + elf->shoff;
+        section = (ElfSection *)(file + offset);
+        if ((*(s32(**)(void *, void *, s32))strncmpSlot)(D_0016C248, names + section->name, 5) == 0) {
             u8 *rels = file + section->offset;
 
             for (j = 0; j < section->size / section->entsize; j++) {
