@@ -86,7 +86,7 @@ extern s32 btlStartMode;
 extern Global *btlHandoff;
 extern s32 btlPadPressed;
 extern s32 *btlCameraShotActor;
-extern s32 D_0016B920[][2];
+extern s32 btlCharacterKoParts[][2];
 extern void BtlSchedActStart(Actor *);
 extern void BtlSchedActFinish(s32);
 extern void UnitStatusApply(Actor *, s32);
@@ -460,8 +460,8 @@ void BtlChrStateKo(Actor *actor) {
             actor->nextEvents = NULL;
             BtlMotionSetTime(actor, BtlMotionKeyTime(actor, 2, 0));
             actor->speed = 0.0f;
-            BtlUnitPartDispSet(actor, D_0016B920[data->character - 1][0], 0);
-            BtlUnitPartDispSet(actor, D_0016B920[data->character - 1][1], 1);
+            BtlUnitPartDispSet(actor, btlCharacterKoParts[data->character - 1][0], 0);
+            BtlUnitPartDispSet(actor, btlCharacterKoParts[data->character - 1][1], 1);
             actor->step++;
         }
         break;
