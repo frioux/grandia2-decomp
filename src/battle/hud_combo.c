@@ -113,7 +113,7 @@ void BtlHudComboPopupsDraw(HudCombo *popups) {
             continue;
         }
         if (popups->unit >= 4) {
-            (*(void (**)(s32, u32))njSetQuadTextureSlot)(1, 0xFFFFFFFF);
+            njSetQuadTexture(1, 0xFFFFFFFF);
             x = 20.0f;
             if (popups->time < 0x10) {
                 x = (1.0f - njSin(popups->time << 10)) * popups->slide + 20.0f;
@@ -122,14 +122,14 @@ void BtlHudComboPopupsDraw(HudCombo *popups) {
         } else {
             x = 620.0f;
             njSetTexture(btlMenuTextures);
-            (*(void (**)(s32, u32))njSetQuadTextureSlot)(3, 0xFFFFFFFF);
+            njSetQuadTexture(3, 0xFFFFFFFF);
             if (popups->time < 0x10) {
                 x = (1.0f - njSin(popups->time << 10)) * popups->slide + 620.0f;
             }
             BtlSpriteDraw(&sprite, &D_001695D8[popups->name], x - 24.0f, popups->y - 12.0f, 0.41666666f);
             njSetTexture(btlFxTexList);
         }
-        (*(void (**)(s32, u32))njSetQuadTextureSlot)(0, 0xFFFFFFFF);
+        njSetQuadTexture(0, 0xFFFFFFFF);
         x += popups->width;
         if (popups->hits >= 2) {
             for (k = UtilSplitDigits(popups->hits, digits); k < 8; k++) {

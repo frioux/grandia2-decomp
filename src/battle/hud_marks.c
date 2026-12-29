@@ -135,7 +135,7 @@ void BtlHudStatChangesDraw(void) {
             UtilWorldToScreen(0, UnitPartPosition(i, 1), &screen);
             screen.x += 32.0f;
             screen.y += 16.0f;
-            (*(void (**)(s32, u32))njSetQuadTextureSlot)(0, 0xFFFFFFFF);
+            njSetQuadTexture(0, 0xFFFFFFFF);
             BtlSpriteDraw(&style, &btlHudStatChangeSprites[popup->state], screen.x, screen.y, 0.41666666f);
             switch (popup->state) {
             case 0:
@@ -152,7 +152,7 @@ void BtlHudStatChangesDraw(void) {
                 break;
             }
             if (value < 0) {
-                (*(void (**)(s32, u32))njSetQuadTextureSlot)(0, 0xFFC00020);
+                njSetQuadTexture(0, 0xFFC00020);
                 value = -value;
                 BtlSpriteDraw(&style, &btlHudStatDownSprite, screen.x, screen.y + 8.0f, 0.4237288f);
             }
@@ -223,7 +223,7 @@ void BtlHudLabelMarksDraw(void) {
             case 0: {
                 f32 t = popup->time * 0.0625f;
 
-                (*(void (**)(s32, u32))njSetQuadTextureSlot)(5, ((s32)(t * 128.0f) << 24) | 0xFFFFFF);
+                njSetQuadTexture(5, ((s32)(t * 128.0f) << 24) | 0xFFFFFF);
                 t = 1.0f - t;
                 t = t * t * 200.0f;
                 BtlSpriteDraw(&style, &btlHudEvadeSprite, screen.x - t, screen.y, 0.43103445f);
@@ -232,9 +232,9 @@ void BtlHudLabelMarksDraw(void) {
             }
             case 1:
                 if (popup->time < 0x20) {
-                    (*(void (**)(s32, u32))njSetQuadTextureSlot)(5, 0xFFFFFFFF);
+                    njSetQuadTexture(5, 0xFFFFFFFF);
                 } else {
-                    (*(void (**)(s32, u32))njSetQuadTextureSlot)(5, ((s32)((0x40 - popup->time) * 0xFF * 0.03125f) << 24) | 0xFFFFFF);
+                    njSetQuadTexture(5, ((s32)((0x40 - popup->time) * 0xFF * 0.03125f) << 24) | 0xFFFFFF);
                 }
                 BtlSpriteDraw(&style, &btlHudEvadeSprite, screen.x, screen.y, 0.43103445f);
                 break;
@@ -317,7 +317,7 @@ void BtlHudMissMarkersDraw(void) {
             case 1: {
                 f32 t = popup->time * 0.05f;
 
-                (*(void (**)(s32, u32))njSetQuadTextureSlot)(5, ((s32)(t * 255.0f) << 24) | 0xFFFFFF);
+                njSetQuadTexture(5, ((s32)(t * 255.0f) << 24) | 0xFFFFFF);
                 t = 1.0f - t;
                 t = t * t * 70.0f;
                 BtlSpriteDraw(&style, &btlHudMissSprite, screen.x, screen.y - t, 0.43103445f);
@@ -325,9 +325,9 @@ void BtlHudMissMarkersDraw(void) {
             }
             case 2:
                 if (popup->time < 0x20) {
-                    (*(void (**)(s32, u32))njSetQuadTextureSlot)(5, 0xFFFFFFFF);
+                    njSetQuadTexture(5, 0xFFFFFFFF);
                 } else {
-                    (*(void (**)(s32, u32))njSetQuadTextureSlot)(5, ((s32)((0x40 - popup->time) * 0xFF * 0.03125f) << 24) | 0xFFFFFF);
+                    njSetQuadTexture(5, ((s32)((0x40 - popup->time) * 0xFF * 0.03125f) << 24) | 0xFFFFFF);
                 }
                 BtlSpriteDraw(&style, &btlHudMissSprite, screen.x, screen.y, 0.43103445f);
                 break;

@@ -284,7 +284,7 @@ void BtlSpecialIntroCamLookUp(BattleCamera *view, CameraShot *shot) {
         view->y = y;
         view->z = at->z;
         if (y < view->smooth_distance) {
-            view->smooth_pitch = (*(f32 (**)(f32))asinfSlot)(y / view->smooth_distance) * 65536.0 / 6.283184;
+            view->smooth_pitch = asinf(y / view->smooth_distance) * 65536.0 / 6.283184;
         } else {
             view->smooth_pitch = 0x3000;
         }
