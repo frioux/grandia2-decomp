@@ -6,6 +6,7 @@
 #include "btl_unit.h"
 #include "btl_hit.h"
 #include "btl_sound.h"
+#include "btl_fx.h"
 
 #undef ANGLE
 #define ANGLE(x, z) ((s32)((double)atan2f(x, z) * 65536.0 / 6.283184))
@@ -48,8 +49,6 @@ extern void CameraStart(s32, s32, Actor *, s32);
 extern void IpGaugeSetShown(s32);
 extern void BtlEnemyDrop(u16, f32 *);
 extern void BtlHudLabelMarkShow(Actor *);
-extern void FxAfterimageSnapshot(Actor *, s32, f32, f32, f32);
-extern void PtclBtlDustSpawn(s32, s32, f32, f32);
 extern void BtlFindOpenSpots(ActorVec *, s32);
 
 void BtlEnemyStateNone(void) {

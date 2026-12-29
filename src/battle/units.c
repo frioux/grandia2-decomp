@@ -4,35 +4,21 @@
 #include "btl_hit.h"
 #include "btl_tables.h"
 #include "btl_files.h"
+#include "btl_fx.h"
 #include "btl_env.h"
 
-/* a point of a weapon that leaves a trace: in which node, and where in it */
-typedef struct {
-    NJS_VECTOR offset;
-    s32 node;
-} TracePoint;
 
 extern s32 btlFormationOverride;
 extern s32 btlStartAdvantage;
 extern void BtlPlaceUnits(void *formation);
-extern void BattleFree(void *);
 extern s32 btlUnitCryDelay[];
-extern void FxTraceStopAll(s32);
 extern void BtlHudReleaseHeld(void);
 extern void MessageClose(void);
-extern void PtclBtlDustSpawn(s32, s32, f32, f32);
-extern void FxTraceStart(Actor *, s32, TracePoint *, s32, s32);
-extern void FxTraceSetColorKind(s32, s32, s32);
-extern void FxTraceSetPoint(s32, TracePoint *);
 extern f32 btlStunStageRates[];
 extern f32 btlSpeedStageRates[];
 extern void (*btlUnitCallbacks[])(Actor *);
 extern void BtlHudStatChangeShow(Actor *unit);
 extern void BtlHudDamageNumSpawn(s32, void *, s32);
-extern void FxAfterimageUpdate(Actor *);
-extern void FxUnitUpdate(Actor *);
-extern void FxUnitDraw(Actor *);
-extern void FxAfterimageDraw(Actor *);
 extern void BtlStartUpdate(void);
 extern void BtlStartDraw(void);
 extern void BtlResultDraw(void);

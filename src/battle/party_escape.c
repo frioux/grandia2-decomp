@@ -4,6 +4,7 @@
 #include "btl_motion.h"
 #include "btl_unit.h"
 #include "btl_sound.h"
+#include "btl_fx.h"
 
 typedef struct {
     f32 x;
@@ -38,7 +39,6 @@ extern void CameraStart(s32, s32, Actor *, void (*)());
 extern void MessageShow(u8 *, s32, s32);
 extern void MessageClose(void);
 extern s32 BtlUnitMoveToward(Actor *, ActorVec *, s32, f32, f32);
-extern void FxTraceStopAll(s32);
 extern void IpGaugeSetShown(s32);
 extern void BtlFadeStart(s32, s32, s32, s32);
 

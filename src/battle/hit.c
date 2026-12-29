@@ -5,6 +5,7 @@
 #include "btl_hit.h"
 #include "btl_camera.h"
 #include "btl_tables.h"
+#include "btl_fx.h"
 
 #define CEIL (*(f32 (**)(f32))ceilf_3Slot)
 
@@ -58,17 +59,12 @@ extern s32 AiPickTarget(Actor *, s32, s32);
 extern void AiEnemyChooseCommand(Actor *, s32);
 extern void BtlFadeStart(s32, u32, u32, s32);
 extern void BtlHudStatusIconShow(Actor *, s32);
-extern void FxTraceStopAll(s32);
 extern s32 btlUnitCryDelay[];
-extern void FxHitSpawn(s32, s32, NJS_VECTOR *, s32);
-extern void SparkSpawn(s32, NJS_VECTOR *, s32);
-extern void FxAfterimageSnapshot(Actor *, s32, f32, f32, f32);
 extern void DamageGaugeAdd(s32, Actor *);
 extern void BtlHudDamageNumSpawn(s32, NJS_VECTOR *, s32);
 extern f32 btlSpeedStageRates[];
 extern void BtlHudStatChangeShow(Actor *, s32);
 extern s32 btlAreaTargetKind;
-extern void FxStoredDamageMarkBurst(Actor *);
 extern f32 D_00167630[];
 
 /* Takes health, and when none is left ends the unit's part in the fight. Otherwise

@@ -7,6 +7,7 @@
 #include "btl_tables.h"
 #include "btl_unit.h"
 #include "btl_hit.h"
+#include "btl_fx.h"
 
 typedef struct {
     s32 kind;
@@ -43,15 +44,12 @@ typedef struct {
 
 extern f32 BtlMotionKeyTime(Actor *, s32, s32);
 extern void BtlMotionSetTime(Actor *, f32);
-extern void FxTraceStopAll(s32);
 extern void BtlUnitTurnToTarget(Actor *);
 extern s32 BtlUnitAttackReaches(Actor *);
 extern void BtlFindOpenSpots(Vec2 *, s32);
-extern void FxAfterimageSnapshot(Actor *, s32, f32, f32, f32);
 extern void BtlUnitMoveClamped(Actor *, f32, f32);
 extern s32 BtlUnitApproachTarget(Actor *);
 extern void BtlUnitMoveDir(Actor *, s32, s32, f32);
-extern void FxFailLabelShow(Actor *, f32);
 extern s32 BtlMotionEventFind(Actor *, s32, s32);
 
 #define ANGLE(x, z) ((s32)((double)atan2f(x, z) * 65536.0 / 6.283184))

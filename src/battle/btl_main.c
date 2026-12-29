@@ -8,6 +8,8 @@
 #include "btl_list.h"
 #include "btl_files.h"
 #include "btl_sound.h"
+#include "btl_fx.h"
+#include "btl_screen_fx.h"
 
 typedef struct {
     u8 data[0x30];
@@ -95,27 +97,18 @@ extern void BattleLoad(void);
 extern void EnvFlareInit(void);
 extern void EnvShadowInit(void);
 extern void BtlUnitsInit(void);
-extern void FxTraceColoursInit(void);
 extern void EffectInit(void);
 extern void BtlTargetMenuInit(void);
-extern void FxHitInit(void);
-extern void BtlSparksInit(void);
-extern void PtclBtlDustInit(void);
 extern void BtlMenuInit(void);
 extern void IpInit(void);
-extern void BtlScreenFxInit(void);
 extern void BtlFadeInit(void);
 extern void UnitPartsInit(void);
 extern void TutorialLoad(void);
 extern void BtlSpoilsRoll(void);
-extern void FxUnitInit(void);
 extern void BtlResultInit(void);
 extern void BtlResultsStore();
-extern void BtlScreenFxRelease();
-extern void FxHitRelease();
 extern void EnvFlareRelease();
 extern void EnvShadowRelease();
-extern void PtclBtlDustRelease();
 extern void BtlDropModelsRelease();
 extern void BtlTargetMenuRelease();
 extern void BtlMenuExit();
@@ -133,26 +126,17 @@ extern void BtlMovieUpdate(void);
 extern void TutorialUpdate(void);
 extern void BtlUnitSpheresClear(void);
 extern void BtlUpdate(void);
-extern void FxTraceUpdate(void);
 extern void EffectUpdate(void);
-extern void FxHitUpdate(void);
-extern void BtlSparksUpdate(void);
-extern void PtclBtlDustUpdate(void);
 extern void BtlDropObjsUpdate(void);
 extern void BtlCmdMenuUpdate(void);
 extern void BtlMenuUpdate(void);
 extern void BtlHudUpdate(void);
 extern void BtlFadeUpdate(void);
 extern void BtlDraw(void);
-extern void FxTraceDraw(void);
 extern void ScreenEffectDraw(void);
-extern void PtclBtlDustDraw(void);
 extern void BtlDropObjsDraw(void);
-extern void FxHitDraw(void);
-extern void BtlSparksDraw(void);
 extern void EnvSkyDraw(void);
 extern void EnvFlareDraw(void);
-extern void BtlScreenFxDraw(void);
 extern void CommandWheelDraw(void);
 extern void BtlMenuDraw(void);
 extern void BtlHudDraw(void);

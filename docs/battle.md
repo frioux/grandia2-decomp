@@ -47,6 +47,7 @@ modules (`BTL_*`), which is something else.
 | 12C1D8–12D040 | `fx_dust` | dust from the ground: single puffs, rings and sprays |
 | 12D040–12ECA0 | `fx_unit` | what is shown at each unit: rings and motes of its preparation, icons of ailments, the label of a failed move, the mark of damage to come |
 | 12ECA0–12F148 | `fx_afterimage` | the images that trail behind a unit |
+| 12F148–131490 | `fx_trace` | the traces of weapons and the trails of points, and the debug page for their colours |
 
 ### How they call each other
 

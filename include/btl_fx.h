@@ -80,6 +80,37 @@ extern void FxStoredDamageMarkBurst(Actor *unit);
 extern void FxUnitUpdate(Actor *unit);
 extern void FxUnitDraw(Actor *unit);
 
+/* a point of a weapon that leaves a trace: in which node, and where in it */
+typedef struct {
+    NJS_VECTOR offset;
+    s32 node;
+} TracePoint;
+
+typedef union {
+    u32 all;
+    struct {
+        u8 b, g, r, a;
+    } c;
+} FxColor;
+
+/* a trace is of the first colour where it is newest */
+typedef struct {
+    FxColor from;
+    FxColor to;
+} TraceColors;
+
+extern void FxTraceColoursInit(void);
+extern void FxTraceStart(Actor *unit, s32 weapon, TracePoint *points, s32 length, s32 steps);
+extern void FxTraceStopAll(s32 unit);
+extern void FxTraceSetColors(s32 unit, s32 weapon, u32 from, u32 to);
+extern void FxTraceSetColorKind(s32 unit, s32 weapon, s32 kind);
+extern void FxTraceSetPoint(s32 unit, TracePoint *point);
+extern s32 FxTrailCreate(NJS_VECTOR *source, f32 *alpha, s32 count, s32 sides, f32 radius, f32 endRadius);
+extern void PointTrailFree(s32 index);
+extern void PointTrailSetColors(s32 index, u32 from, u32 to);
+extern void FxTraceUpdate(void);
+extern void FxTraceDraw(void);
+
 /* what PtclBtlDustSpawn throws up */
 #define DUST_PUFF 1
 #define DUST_CLOUD 2        /* larger, and rises */
