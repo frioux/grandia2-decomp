@@ -16,6 +16,9 @@ title 00178008 0017803C crt0
 movie 00108008 0010803C crt0
 ending 00178008 0017803C crt0
 copylogo 00108008 0010803C crt0
+# the same in the field and the battle, the nop in front of it included
+field 00178000 0017803C crt0
+battle 00108000 0010803C crt0
 # __do_global_dtors, __do_global_ctors and __main of libgcc2.c
 field 00234920 00234A48 libgcc startup
 battle 0015FD18 0015FE60 libgcc startup

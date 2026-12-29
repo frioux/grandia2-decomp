@@ -1,5 +1,3 @@
-/* score 1545. The two tests of kind 3 load the constant each time on the disc (three: a stand-in);
- * k and i + 1 swap registers. */
 #include "common.h"
 #include "slots.h"
 
@@ -56,70 +54,88 @@ f32 VuVecDot(Vec4 *, Vec4 *);
 void *SndAlloc(s32);
 void SndPlayAt(void *, s32, u8 *);
 
+/* bits of Item.state */
+#define SWITCH_ON 1
+#define SWITCH_NEAR 2 /* the leader is on it */
+#define SWITCH_BLINK 4 /* turned over every frame while time counts */
+
+#define SWITCH_KIND 3
+
 /* One frame of the switches the leader can step near. */
 void FldTreasureSwitchTick(void) {
-    Model *leader = PartyMemberGet(0)->model;
-    f32 radius = leader->radius;
-    f32 *pos = leader->pos;
-    s32 off = gFieldInputLock & 1;
+    Model *leader;
+    f32 radius;
+    f32 *pos;
+    s32 lock;
     s32 i;
-    s32 three;
-    s32 flags;
     Item *item;
+    s16 state;
+    s32 was;
 
+    leader = PartyMemberGet(0)->model;
+    radius = leader->radius;
+    pos = leader->pos;
+    lock = gFieldInputLock;
     for (i = 0; (item = FldTreasureGet(i)) != 0; i++) {
         Vec4 d;
         f32 dist, range;
+        u8 *to;
 
-        if (item->kind != (three = 3)) {
+        if (item->kind != SWITCH_KIND) {
             continue;
         }
-        if (off) {
-            item->state &= 0xFFF9;
+        if (lock & 1) {
+            item->state &= 0xFFFF & ~(SWITCH_NEAR | SWITCH_BLINK);
             continue;
         }
-        if (!(item->state & 1)) {
+        if (!(item->state & SWITCH_ON)) {
             continue;
         }
+        to = item->model + 8;
         range = radius + item->radius;
-        VecSubDirMoveCmd(&d, pos, item->model + 8);
+        VecSubDirMoveCmd(&d, pos, to);
         d.w = 0.0f;
         dist = sqrtf(VuVecDot(&d, &d));
         if (dist < range) {
-            if (!(item->state & 2)) {
+            if (!(item->state & SWITCH_NEAR)) {
                 if (!(gFieldInputLock & 1)) {
                     SndPlayAt(SndAlloc(8), 8, item->model + 8);
                     item->time = 0;
                 }
-                item->state |= 2;
+                item->state |= SWITCH_NEAR;
             }
-            flags = (s16)item->state;
-            item->state = flags | 4;
+            state = item->state;
+            item->state |= SWITCH_BLINK;
+            do { /* matching quirk */
+                was = state;
+            } while (0);
             if (!(dist < range * 0.5f) && item->time < 30) {
-                if (flags & 4) {
-                    item->state = (u16)flags & 0xFFFB;
+                if (was & SWITCH_BLINK) {
+                    item->state = was & (0xFFFF & ~SWITCH_BLINK);
                 } else {
-                    item->state = flags | 4;
+                    item->state = was | SWITCH_BLINK;
                 }
                 item->time++;
             }
         } else {
-            flags = (s16)item->state;
+            state = item->state;
             if (item->time > 0) {
-                if (flags & 4) {
-                    item->state = (u16)flags & 0xFFFB;
+                if (state & SWITCH_BLINK) {
+                    item->state = state & (0xFFFF & ~SWITCH_BLINK);
                 } else {
-                    item->state = flags | 4;
+                    item->state = state | SWITCH_BLINK;
                 }
                 item->time--;
             } else {
-                item->state &= 0xFFF9;
+                item->state &= 0xFFFF & ~(SWITCH_NEAR | SWITCH_BLINK);
             }
         }
         if (range < dist) {
             continue;
         }
-        three = 3; if (item->kind == three && (item->state & 1)) {
+        /* matching quirk: the loop raises the weight of k */
+        do {
+        if (item->kind == SWITCH_KIND && (item->state & SWITCH_ON)) {
             s32 n = EvtAreaGetCount();
             s32 k;
 
@@ -138,9 +154,10 @@ void FldTreasureSwitchTick(void) {
                     continue;
                 }
                 if (PartyMemberGet(0)->model->motion > 10) {
-                    item->state &= 0xFFFE;
+                    item->state &= 0xFFFF & ~SWITCH_ON;
                 }
             }
         }
+        } while (0);
     }
 }

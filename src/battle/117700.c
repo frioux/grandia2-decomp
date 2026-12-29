@@ -1,6 +1,6 @@
 #include "common.h"
 
-extern u8 *D_0016CC08;      /* two bytes a glyph: its left edge and its width */
+extern u8 *btlFontSpans;      /* two bytes a glyph: its left edge and its width */
 
 /* Length of the first line of text that is at most `limit` wide. */
 s32 TextLineFit(u8 *text, s32 length, s32 limit) {
@@ -19,7 +19,7 @@ s32 TextLineFit(u8 *text, s32 length, s32 limit) {
     }
     fit = count;
     if (length > 0) {
-        widths = D_0016CC08;
+        widths = btlFontSpans;
         do {
             if (*text != 0) {
                 if (length >= 2 && text[1] >= 0xF0) {

@@ -1,4 +1,3 @@
-/* Parked: score 75. The battle frame loop; the first wait loop is not aligned as on the disc. */
 #include "common.h"
 #include "slots.h"
 
@@ -81,17 +80,18 @@ extern void BattlePoolFreeAll(void);
 extern void BtlLoad(void);
 extern void BtlForceVictory(void);
 
-/* One frame of the battle: runs the logic once for each display frame that has
- * passed, then draws, then handles leaving and pausing. Returns -1 once the
- * battle is over. */
-/* Spins until a display frame has gone by (matching quirk, the test is written twice). */
+/* Spins until a display frame has gone by. Nothing reads the count. */
 static inline void WaitVsync(void) {
-    if (btlElapsedVblanks <= 0) {
-        do {
-        } while (btlElapsedVblanks <= 0);
+    s32 spins = 0;
+
+    while (btlElapsedVblanks <= 0) {
+        spins++;
     }
 }
 
+/* One frame of the battle: runs the logic once for each display frame that has
+ * passed, then draws, then handles leaving and pausing. Returns -1 once the
+ * battle is over. */
 s32 BtlMainLoop(void) {
     ((void (*)(void)) *(s32 *)sdUpdateSlot)();
     if (btlMovieReady != 0) {
@@ -239,12 +239,7 @@ s32 BtlMainLoop(void) {
     }
     if (btlMovieReady == 0) {
         if (btlFlags & 0x200000) {
-            if (btlElapsedVblanks <= 0) {
-            wait:
-                if (btlElapsedVblanks <= 0) {
-                    goto wait;
-                }
-            }
+            WaitVsync();
         }
     } else {
         WaitVsync();
