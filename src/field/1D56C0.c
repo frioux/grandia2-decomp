@@ -3,7 +3,7 @@
 extern void *FieldMapGetData();
 extern void ChrTenantSetup(void *, s16 *, s32);
 
-void func_001D56C0(void *arg0) {
+void ChrTenantSlotsReload(void *arg0) {
     s16 *var_a1;
     s32 temp_a2;
     s32 var_a0;

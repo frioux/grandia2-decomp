@@ -11,7 +11,7 @@ typedef struct {
     MenuWindow windows[9];
 } MenuLayout;
 #define sysMemcpy (((void *(**)(void *, void *, s32))memcpySlot)[0])
-extern MenuLayout D_002404B8;
+extern MenuLayout gMenuStatusWindowPlaces;
 extern MenuState gMenuState;
 extern u16 gMenuPage;
 extern MovingWindow *gMovingWindows;
@@ -21,7 +21,7 @@ extern void MenuDrawWindowDivider(MenuWindow *window, s32 style);
 extern void MenuMovingWindowDrawDivider(MovingWindow *window, s32 style);
 
 void MenuStatusDrawWindows(void) {
-    MenuLayout layout = D_002404B8;
+    MenuLayout layout = gMenuStatusWindowPlaces;
     MovingWindow moving;
     s32 hidden = gMenuState.unk4C;
     MovingWindow *panels = gMovingWindows;

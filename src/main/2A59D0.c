@@ -13,7 +13,7 @@ typedef struct {
 } CommandQueue;
 
 s32 iSignalSema(s32);
-s32 func_002A49A0(s32);
+s32 _iWakeupThread(s32);
 extern s32 _sceKernelHelperThreadId;
 extern s32 _sceKernelHelperSema;
 extern CommandQueue _sceKernelHelperQueue;
@@ -25,7 +25,7 @@ s32 iWakeupThread(s32 id) {
     __asm__ volatile("addiu $3,$0,-47\n\tsyscall" : "=r"(result) : : "$3");
     current = result;
     if (current != id) {
-        return func_002A49A0(id);
+        return _iWakeupThread(id);
     }
     if ((u32)current >= 0x100 || _sceKernelHelperThreadId == 0) {
         return -1;

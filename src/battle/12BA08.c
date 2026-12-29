@@ -22,42 +22,42 @@ typedef struct {
     s32 indexB;                 /* +0x30 */
 } Stage12BA08;
 
-extern Stage12BA08 D_0016D8E8;
+extern Stage12BA08 envStage;
 extern u32 btlFlags;
-extern s32 D_00165D48;
+extern s32 effectTableMisses;
 extern u8 D_0016548D;
 extern char D_00167BF8[];
-extern void func_001224C8(void);
-extern void func_0012B4E8(Node12BA08 *, void *);
-extern void func_0012B570(Node12BA08 *, s32);
-extern void func_0012B768(Node12BA08 *, s32);
-extern void func_00129240(void);
+extern void EnvLightSetWhite(void);
+extern void EnvStageGroundDraw(Node12BA08 *, void *);
+extern void EnvStageDrawSiblings(Node12BA08 *, s32);
+extern void EnvStageDrawVisible(Node12BA08 *, s32);
+extern void BtlPathDebugDraw(void);
 extern void DrawViewSet(s32);
 
 /* Draws the battle's stage. */
-void func_0012BA08(void) {
-    Stage12BA08 *stage = &D_0016D8E8;
+void EnvStageDraw(void) {
+    Stage12BA08 *stage = &envStage;
 
     if (stage->flags & 1) {
         njPushMatrixEx();
         njTranslate(0, 0.0f, -5.0f, 0.0f);
-        func_001224C8();
+        EnvLightSetWhite();
         njSetTexture(stage->motionA);
-        func_0012B4E8(stage->model->child, stage->data);
+        EnvStageGroundDraw(stage->model->child, stage->data);
         njSetTexture(stage->motionB);
         if (stage->root->child->sibling->child != NULL) {
-            func_0012B570(stage->root->child->sibling->child, stage->indexB);
+            EnvStageDrawSiblings(stage->root->child->sibling->child, stage->indexB);
         }
         if (stage->root->child->child != NULL) {
-            func_0012B768(stage->root->child->child, stage->indexA);
+            EnvStageDrawVisible(stage->root->child->child, stage->indexA);
         }
         njPopMatrixEx();
         if (btlFlags & 0x80000) {
-            func_00129240();
+            BtlPathDebugDraw();
         }
         DrawViewSet(0);
-        if (D_00165D48 > 0 && (D_0016548D & 0x40)) {
-            (*(s32 (**)(s32, const char *, ...))njPrintSlot)(0x1E0007, D_00167BF8, D_00165D48);
+        if (effectTableMisses > 0 && (D_0016548D & 0x40)) {
+            (*(s32 (**)(s32, const char *, ...))njPrintSlot)(0x1E0007, D_00167BF8, effectTableMisses);
         }
     }
 }
@@ -172,30 +172,30 @@ typedef struct  {
 } Given12BB50;
 extern s32 btlStartMode;
 extern s32 gSpecialBattle;
-extern Given12BB50 *D_00161804;
+extern Given12BB50 *btlHandoff;
 extern s32 D_0016563C;
-extern void *D_00161878;
-extern Name12BB50 D_0016D938;
+extern void *btlWorkBuffer;
+extern Name12BB50 envSkyTexList;
 extern u8 D_0016D928[];
 extern s32 ArchiveRead(s32, s32, void *);
 
-void func_0012BB50(void) {
+void EnvSkyLoad(void) {
     s32 header[12];
     if ((btlStartMode != 0) && (gSpecialBattle < 101)) {
-        if (D_00161804->picture != ((void *) 0)) {
-            D_0016D938 = *D_00161804->picture;
+        if (btlHandoff->picture != ((void *) 0)) {
+            envSkyTexList = *btlHandoff->picture;
             return;
         }
-        *((s32 *) (&D_0016D938)) = 0;
+        *((s32 *) (&envSkyTexList)) = 0;
     } else
         if (D_0016563C < 0x80) {
-        *((s32 *) (&D_0016D938)) = 0;
+        *((s32 *) (&envSkyTexList)) = 0;
     } else
-        if (ArchiveRead(8, D_0016563C, D_00161878) != 0) {
-        ((void (*)(s32 *, void *, s32, s32, s32)) (*((s32 *) 0x100A18)))(header, D_00161878, 0, 0, 0);
+        if (ArchiveRead(8, D_0016563C, btlWorkBuffer) != 0) {
+        ((void (*)(s32 *, void *, s32, s32, s32)) (*((s32 *) 0x100A18)))(header, btlWorkBuffer, 0, 0, 0);
         ((s32 (*)(u8 *, s32 *, s32, s32)) (*((s32 *) 0x100A20)))(D_0016D928, header, 0, 0x40000000);
-        *((u8 **) (&D_0016D938)) = D_0016D928;
-        ((s32 *) (&D_0016D938))[1] = 1;
-        ((s32 (*)(Name12BB50 *)) (*((s32 *) 0x10077C)))(&D_0016D938);
+        *((u8 **) (&envSkyTexList)) = D_0016D928;
+        ((s32 *) (&envSkyTexList))[1] = 1;
+        ((s32 (*)(Name12BB50 *)) (*((s32 *) 0x10077C)))(&envSkyTexList);
     }
 }

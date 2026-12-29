@@ -2,17 +2,17 @@
 #include "battle.h"
 #include "slots.h"
 
-extern s32 *D_0016F278[16];
-extern void func_0012FF00(s32 *);
-extern void func_00130658(void);
+extern s32 *fxTraceStrips[16];
+extern void FxTraceStripDraw(s32 *);
+extern void FxTrailDraw(void);
 
 #define mSetBlend(a, b) njColorBlendingMode(a, b)
 #define mDrawBegin(a) (*(void (**)(s32))njDrawPolygon3DExStartSlot)(a)
 #define mDrawEnd() (*(void (**)(void))njDrawPolygon3DExEndSlot)()
 
 /* Draws the point trails. */
-void func_00130E40(void) {
-    s32 **trail = D_0016F278;
+void FxTraceDraw(void) {
+    s32 **trail = fxTraceStrips;
     s32 i;
 
     for (i = 0; i < 16; i++, trail++) {
@@ -25,14 +25,14 @@ void func_00130E40(void) {
                 mSetBlend(1, 6);
             }
             mDrawBegin(1);
-            func_0012FF00((*trail));
+            FxTraceStripDraw((*trail));
             mDrawEnd();
         }
     }
     mSetBlend(0, 8);
     mSetBlend(1, 0xA);
     mDrawBegin(1);
-    func_00130658();
+    FxTrailDraw();
     mDrawEnd();
     mSetBlend(0, 8);
     mSetBlend(1, 6);

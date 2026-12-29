@@ -3,9 +3,9 @@
 
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
-extern u8 D_00108390[];
-extern u8 D_00108394[];
-extern s32 func_0100FFB0(f32);
+extern u8 btlShadowTexListPtr[];
+extern u8 btlFlareTexListPtr[];
+extern s32 __fixunssfsi_m100(f32);
 
 void func_01008790(s32 a0) {
     s32 v4;
@@ -62,18 +62,18 @@ void func_01008790(s32 a0) {
             M(f32, M(s32, a0, 0x20), 0xc) = M(f32, v20, 0xc);
             M(f32, M(s32, a0, 0x20), 0x10) = M(f32, v20, 0x10);
             M(s32, M(s32, a0, 0x20), 0x18) = M(s32, v20, 0x14);
-            if (!(func_00122150((v20 + 8), a0))) {
+            if (!(EnvLightPickNearest((v20 + 8), a0))) {
                 njCnkEasyDrawMotion(M(s32, a0, 0x20), M(s32, v4, 0x68), M(f32, v20, 0x4));
             } else {
                 njCnkEasyMultiDrawMotion(M(s32, a0, 0x20), M(s32, v4, 0x68), M(f32, v20, 0x4));
             }
         }
-        njSetTexture(*(s32 *)D_00108394);
+        njSetTexture(*(s32 *)btlFlareTexListPtr);
         njSetTextureNum(0);
         njDrawTexture3DExStart(1);
         v3C = v40 = v54 = v70 = 0.0f;
         v58 = v6C = v84 = v88 = 1.0f;
-        v44 = ((func_0100FFB0((M(f32, v4, 0x58) * 3.2212255e+09f))) & (-0x1000000));
+        v44 = ((__fixunssfsi_m100((M(f32, v4, 0x58) * 3.2212255e+09f))) & (-0x1000000));
         v5C = v74 = v8C = v44;
         v34 = v4C = v64 = v7C = 0.02f;
         v20 = (v4 + 108);
@@ -96,7 +96,7 @@ void func_01008790(s32 a0) {
         v10 = -0.6f;
         v14 = v18 = v1C = 0.0f;
         njSetConstantMaterial(((u8 *)&v10));
-        njSetTexture(*(s32 *)D_00108390);
+        njSetTexture(*(s32 *)btlShadowTexListPtr);
         njCnkSetEasyLightColor(0.4f, 0.2f, 0.8f);
         njCnkSetEasyLightIntensity(0.0f, 1.0f);
         njCnkSetEasyLight(0.0f, 0.0f, 1.0f);

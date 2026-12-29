@@ -6,7 +6,7 @@ typedef s32 SItype;
 typedef u32 USItype;
 typedef s64 DItype;
 typedef double DFtype;
-DFtype func_017F4360(DItype u) {
+DFtype __floatdidf_m17F(DItype u) {
     DFtype d;
 
     d = (SItype)(u >> 32);

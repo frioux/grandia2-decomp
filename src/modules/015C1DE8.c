@@ -34,14 +34,14 @@ void func_015C1DE8(s32 a0, s32 a1, s32 a2, s32 a3) {
     case 3:
         if (a1 >= 165) {
             M(s32, v14, 0x14)++;
-            func_00126978(128, 0.0f, 1.0f, 0.0f, 0.0f, 1);
-            func_001269F8(-21.333313f, -16.0f);
+            BtlCamShakeStart(128, 0.0f, 1.0f, 0.0f, 0.0f, 1);
+            BtlCamShakeSetMoviePos(-21.333313f, -16.0f);
         }
         break;
     case 4:
         if (a1 >= 197) {
             M(s32, v14, 0x14)++;
-            func_00126978(92, 16.0f, 0.0f, 0.0f, 0.0f, 1);
+            BtlCamShakeStart(92, 16.0f, 0.0f, 0.0f, 0.0f, 1);
             v1C = 0x1000;
             v20 = *(s32 *)btlUnitsPtr;
             v18 = 1;
@@ -57,15 +57,15 @@ void func_015C1DE8(s32 a0, s32 a1, s32 a2, s32 a3) {
     case 5:
         if (a1 >= 210) {
             M(s32, v14, 0x14)++;
-            (*(s32 (**)(s32, s32, s32, s32))func_00117848Slot)(1, 0x7fffe0ff, 0xffe0ff, 96);
+            (*(s32 (**)(s32, s32, s32, s32))BtlFadeStartSlot)(1, 0x7fffe0ff, 0xffe0ff, 96);
         }
         break;
     case 6:
         if (a1 >= 218) {
             M(s32, v14, 0x14)++;
-            (*(s32 (**)(s32, s32, s32, s32))func_00117848Slot)(1, 0x55ffe0ff, 0xffe0ff, 64);
-            func_00121848(M(s32, v14, 0x24));
-            func_00121848(M(s32, v14, 0x28));
+            (*(s32 (**)(s32, s32, s32, s32))BtlFadeStartSlot)(1, 0x55ffe0ff, 0xffe0ff, 64);
+            EnvLightFree(M(s32, v14, 0x24));
+            EnvLightFree(M(s32, v14, 0x28));
             M(s32, v10, 0xc) = 0;
             M(s32, v10, 0x8)++;
         }
@@ -73,7 +73,7 @@ void func_015C1DE8(s32 a0, s32 a1, s32 a2, s32 a3) {
     case 7:
         if (a1 >= 220) {
             M(s32, v14, 0x14)++;
-            func_0011DEB0(M(s32, v10, 0x18), 0);
+            BtlUnitHitAreaTargets(M(s32, v10, 0x18), 0);
         }
         break;
     }

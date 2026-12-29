@@ -7,14 +7,14 @@ void func_002A8200(void) {
 void func_002A8208(void) {
 }
 
-s32 func_002A8210(void) {
+s32 _sceFsLock(void) {
     return 0;
 }
 
-void func_002A8218(void) {
+void _sceFsUnlock(void) {
 }
 
-void func_002A8220(void) {
+void _sceFsIntr(void) {
 }
 
 typedef struct {
@@ -30,7 +30,7 @@ typedef struct {
 
 extern s32 _sceFsInitDone;
 extern s32 _sceFsRecvBuf[];
-extern u8 D_0114C500[];
+extern u8 _sceFsReadEdges[];
 extern ClientData _sceFsClient;
 typedef struct {
     u8 bytes[4];
@@ -60,7 +60,7 @@ s32 sceFsInit(void) {
     for (slot = _sceFsFdTable; slot < _sceFsFdTable + 16; slot++) {
         slot->flags = 0;
     }
-    sceSifWriteBackDCache(D_0114C500, 0x40);
+    sceSifWriteBackDCache(_sceFsReadEdges, 0x40);
     if (sceSifCallRpc(&_sceFsClient, 0xFF, 0, 0, 0, _sceFsRecvBuf, 4, 0, 0) < 0) {
         return 0xFFFEFFFF;
     }

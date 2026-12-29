@@ -23,7 +23,7 @@ typedef struct {
 extern Mode titleScreenScale[];
 extern s32 titleScreenScaleIndex;
 
-void func_001818E8(Shape *shape, s32 arg1, s32 arg2) {
+void DrawPolygon2DScaled(Shape *shape, s32 arg1, s32 arg2) {
     Point *point = shape->points;
     u32 i;
 
@@ -40,7 +40,7 @@ void func_001818E8(Shape *shape, s32 arg1, s32 arg2) {
     (*(void (**)(Shape *, s32, s32))njDrawPolygon2DSlot)(shape, arg1, arg2);
 }
 
-void func_00181978(Shape *shape, s32 arg1, s32 arg2) {
+void DrawPolygon2DScaledSpriteY(Shape *shape, s32 arg1, s32 arg2) {
     Point *point = shape->points;
     u32 i;
 

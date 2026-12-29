@@ -8,7 +8,7 @@ typedef struct {
     u8 *end;
 } Arena;
 
-extern Arena D_0023A848;
+extern Arena gFieldStaticArena;
 extern u8 *FieldHeapAlloc(s32);
 
 void func_00208A78(void) {
@@ -16,12 +16,12 @@ void func_00208A78(void) {
     u8 *end;
     u32 i;
 
-    D_0023A848.base = block;
-    D_0023A848.next = block;
+    gFieldStaticArena.base = block;
+    gFieldStaticArena.next = block;
     end = block + 0x210000;
     i = 0;
     do {
         i++;
     } while (i < 0x21000);
-    D_0023A848.end = end;
+    gFieldStaticArena.end = end;
 }

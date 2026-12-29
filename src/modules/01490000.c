@@ -5,9 +5,9 @@
 
 extern u8 btlUnitsPtr[];
 extern u8 btlUnitMaskPtr[];
-extern s32 func_014909D8();
+extern s32 FxMod149Update();
 
-s32 func_01490000(s32 a0) {
+s32 FxMod149Entry(s32 a0) {
     s32 v4;
     s32 v8;
     s32 vC;
@@ -30,7 +30,7 @@ s32 func_01490000(s32 a0) {
     f32 v50;
     f32 v54;
     f32 v58;
-    M(s32, a0, 0x14) = func_0010F410(0x6f9c);
+    M(s32, a0, 0x14) = BattleAlloc(0x6f9c);
     v4 = M(s32, a0, 0x14);
     v8 = (v4 + 0x21c);
     vC = 0;
@@ -86,5 +86,5 @@ s32 func_01490000(s32 a0) {
         vC = (vC + 0x254);
         v8 = (v8 + 16);
     }
-    return func_014909D8;
+    return FxMod149Update;
 }

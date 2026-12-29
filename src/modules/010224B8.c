@@ -18,7 +18,7 @@ void func_010224B8(s32 a0) {
         break;
     case 2:
         if (M(s32, v8, 0x4) == 20) {
-            func_00126978(0, 5.0f, 5.0f, 1e+01f, 1e+01f, 0);
+            BtlCamShakeStart(0, 5.0f, 5.0f, 1e+01f, 1e+01f, 0);
         }
         M(f32, v8, 0x8) = (M(f32, v8, 0x8) - 0.05f);
         if (M(f32, v8, 0x8) <= 0.0f) {

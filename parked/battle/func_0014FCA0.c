@@ -17,9 +17,9 @@ typedef struct  {
 extern s32 ArchiveReadAsync(s32 archive, s32 entry, void *buffer);
 extern u8 *PackEntry(s32 *pack, s32 i);
 extern void *PackEntryCopy(s32 *pack, s32 i);
-extern void *func_0010F748(u8 **stream);
+extern void *BtlChunkUnpackAlloc(u8 **stream);
 extern void BattleFree(void *block);
-extern void func_0010F878(s32 *pack, void *textures);
+extern void BtlTexListLoadPack(s32 *pack, void *textures);
 extern s32 *btlReadBuffer[];
 extern void *D_001661A8;
 
@@ -37,7 +37,7 @@ void func_0014FCA0(BattleObject *object) {
             new_var = 0;
             if (ArchiveReadAsync(4, (((*record) - 1) * 16) | 2, 0) != 0) {
             stream = PackEntry(btlReadBuffer[0], 0);
-            work->unk0 = func_0010F748(&stream);
+            work->unk0 = BtlChunkUnpackAlloc(&stream);
             work->unk4 = PackEntryCopy(btlReadBuffer[0], 1);
             do {
             }
@@ -54,14 +54,14 @@ void func_0014FCA0(BattleObject *object) {
         case 2:
             textures = work->textures;
             next = PackEntry(btlReadBuffer[0], 2);
-            D_001661A8 = func_0010F748(&next);
-            p = func_0010F748(&next);
+            D_001661A8 = BtlChunkUnpackAlloc(&next);
+            p = BtlChunkUnpackAlloc(&next);
             textures[0] = p;
             pack = btlReadBuffer[0];
             *p &= ~7;
             next = PackEntry(pack, 3);
-            textures[1] = func_0010F748(&next);
-            func_0010F878(btlReadBuffer[0], D_001661A8);
+            textures[1] = BtlChunkUnpackAlloc(&next);
+            BtlTexListLoadPack(btlReadBuffer[0], D_001661A8);
             BattleFree(btlReadBuffer[0]);
             work->state = 0;
             break;

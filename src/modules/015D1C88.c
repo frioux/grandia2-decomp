@@ -5,7 +5,7 @@
 
 extern u8 btlUnitsPtr[];
 extern u8 btlUnitMaskPtr[];
-extern s32 func_015D23F0();
+extern s32 BtlMod15DCameraShot();
 
 void func_015D1C88(s32 a0, s32 a1, s32 a2, s32 a3) {
     s32 v10;
@@ -43,28 +43,28 @@ void func_015D1C88(s32 a0, s32 a1, s32 a2, s32 a3) {
                 v1C = (v1C + 0x254);
                 v18 = (v18 + v18);
             }
-            M(s32, v14, 0x2c) = func_001217A0(0x10000);
-            M(s32, v14, 0x30) = func_001217A0(0x10000);
-            func_00121B18(M(s32, v14, 0x2c), 1.0f, 0.5f, 1.0f, 1.0f);
-            func_00121B18(M(s32, v14, 0x30), 1.0f, 0.5f, 1.0f, 1.0f);
-            func_00121B68(M(s32, v14, 0x2c), 1e+04f, 1e+04f);
-            func_00121B68(M(s32, v14, 0x30), 1e+04f, 1e+04f);
-            func_00126978(248, 0.0f, 0.0f, 0.0f, 4.0f, 1);
-            func_001269F8(-21.333344f, -16.0f);
+            M(s32, v14, 0x2c) = EnvLightAlloc(0x10000);
+            M(s32, v14, 0x30) = EnvLightAlloc(0x10000);
+            EnvLightSetColor(M(s32, v14, 0x2c), 1.0f, 0.5f, 1.0f, 1.0f);
+            EnvLightSetColor(M(s32, v14, 0x30), 1.0f, 0.5f, 1.0f, 1.0f);
+            EnvLightSetRange(M(s32, v14, 0x2c), 1e+04f, 1e+04f);
+            EnvLightSetRange(M(s32, v14, 0x30), 1e+04f, 1e+04f);
+            BtlCamShakeStart(248, 0.0f, 0.0f, 0.0f, 4.0f, 1);
+            BtlCamShakeSetMoviePos(-21.333344f, -16.0f);
         }
         break;
     case 4:
         if (a1 >= 209) {
             M(s32, v14, 0x1c)++;
-            func_0011DEB0(M(s32, v10, 0x18), 0);
-            func_00117848(1, 0xc06f7f7f, 0x6f7f7f, 116);
-            func_00126978(0, 0.0f, 0.0f, 0.0f, 0.0f, 0);
+            BtlUnitHitAreaTargets(M(s32, v10, 0x18), 0);
+            BtlFadeStart(1, 0xc06f7f7f, 0x6f7f7f, 116);
+            BtlCamShakeStart(0, 0.0f, 0.0f, 0.0f, 0.0f, 0);
             v20 = ((M(s32, v10, 0x18)) + 0x108);
             *(s32 *)v20 = 116;
             M(f32, v20, 0x4) = 16.0f;
-            CameraStart(0, 0, M(s32, v10, 0x18), func_015D23F0);
-            func_00121848(M(s32, v14, 0x2c));
-            func_00121848(M(s32, v14, 0x30));
+            CameraStart(0, 0, M(s32, v10, 0x18), BtlMod15DCameraShot);
+            EnvLightFree(M(s32, v14, 0x2c));
+            EnvLightFree(M(s32, v14, 0x30));
             M(s32, v10, 0xc) = 0;
             M(s32, v10, 0x8)++;
         }

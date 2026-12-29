@@ -6,14 +6,14 @@
 extern u8 gItemsPtr[];
 extern u8 gPartyMovesPtr[];
 extern u8 btlUnitsPtr[];
-extern u8 D_01573530[];
+extern u8 gFxMod157Effect[];
 extern s32 func_01571490();
 
 void func_01571860(s32 a0, s32 a1, s32 a2, s32 a3) {
     s32 v10;
     s32 v14;
     s32 v18;
-    v10 = *(s32 *)D_01573530;
+    v10 = *(s32 *)gFxMod157Effect;
     v14 = M(s32, v10, 0x14);
     if (a1 == 31) {
         M(s32, v14, 0x68)++;

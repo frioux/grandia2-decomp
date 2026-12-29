@@ -9,9 +9,9 @@ typedef struct  {
 } Slot0010A3D8;
 extern Slot0010A3D8 btlParty[];
 extern u8 D_001655D8[];
-extern s32 D_001656DC;
+extern s32 btlRageDisabled;
 
-void func_0010A3D8(void) {
+void BtlPartyRecordsInit(void) {
     s32 i;
     s32 j;
     u8 *p;
@@ -20,7 +20,7 @@ void func_0010A3D8(void) {
         btlParty[i].index = i;
         btlParty[i].code = 0;
     }
-    D_001656DC = 0;
+    btlRageDisabled = 0;
     p = D_001655D8;
     for (i = 0; i < 4; i++, p++) {
         do {
@@ -31,7 +31,7 @@ void func_0010A3D8(void) {
                         slot->code = *p;
                         do {
                             if ((*p) == 2) {
-                                D_001656DC = 1;
+                                btlRageDisabled = 1;
                             }
                         }
                         while (0);

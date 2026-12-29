@@ -67,7 +67,7 @@ void func_01081750(s32 a0) {
             SePlayHeld(0x3a8, (v8 + 16));
             SePlayHeld(0x3a9, (v8 + 16));
             M(f32, v8, 0x2c) = M(f32, v8, 0x28) = 0.0f;
-            func_0011DEB0(a0, 0);
+            BtlUnitHitAreaTargets(a0, 0);
             func_01082018(a0);
             M(f32, v8, 0x1c) = (M(f32, v8, 0x1c) * -0.5f);
             M(f32, v8, 0x20) = 8.0f;

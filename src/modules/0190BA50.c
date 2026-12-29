@@ -7,15 +7,15 @@ typedef struct { s32 w[3]; } Block12;
 
 extern u8 btlUnitsPtr[];
 extern u8 btlActingUnitPtr[];
-extern s32 func_01902FE8(s32);
-extern s32 func_01903370(s32);
-extern s32 func_01903450(s32);
+extern s32 BtlMod190MovePay(s32);
+extern s32 BtlMod190MoveRelease(s32);
+extern s32 BtlMod190MoveFinish(s32);
 extern s32 func_0190B760(s32);
 extern s32 func_0190B988(s32);
 extern s32 func_0190C6B0();
 extern s32 func_0190CB50(s32);
 extern s32 func_0190CE10(s32);
-extern s32 func_0190D318();
+extern s32 BtlMod190CameraShot5();
 
 void func_0190BA50(s32 a0) {
     s32 v4;
@@ -32,14 +32,14 @@ void func_0190BA50(s32 a0) {
     case 0:
         switch (M(s32, a0, 0x54)) {
         case 0:
-            if (!(func_01902FE8(a0))) {
+            if (!(BtlMod190MovePay(a0))) {
                 M(Block12, v4, 128) = M(Block12, v4, 140);
                 return;
             }
-            CameraStart(0, 64, v4, func_0190D318);
-            M(s32, a0, 0x118) = func_0010F410(0x530);
+            CameraStart(0, 64, v4, BtlMod190CameraShot5);
+            M(s32, a0, 0x118) = BattleAlloc(0x530);
             vC = M(s32, a0, 0x118);
-            func_00123488(0, 1, 32, 0.25f);
+            BtlLightFadeStart(0, 1, 32, 0.25f);
             v10 = 0;
             while (v10 < 12) {
                 ((struct { u8 pad[20]; struct { s32 a; } e[1]; } *)vC)->e[v10].a = 0;
@@ -71,7 +71,7 @@ void func_0190BA50(s32 a0) {
             M(s32, vC, 0x52c) = 1;
             M(s32, a0, 0x54)++;
         case 1:
-            func_0010C460(v4, 32, 0x100);
+            BtlUnitTurnToTargetAt(v4, 32, 0x100);
             M(s32, a0, 0xa8) = M(s32, v4, 0xa8);
             func_0190B760(a0);
             if (!(M(s32, vC, 0x52c))) {
@@ -95,8 +95,8 @@ void func_0190BA50(s32 a0) {
             M(f32, a0, 0x44) = (((f32)((u32)(M(s32, M(s32, a0, 0x28), 0x4)))) - 1.0f);
             M(s32, a0, 0x54)++;
         case 1:
-            func_0010C460(a0, 32, 0x100);
-            func_0012A5B0(a0, ((s32)((((double)(atan2f((M(f32, a0, 0x80) - M(f32, v8, 0x80)), (M(f32, a0, 0x88) - M(f32, v8, 0x88))))) * 65536.0) / 6.283184)), ((((f32)(M(s32, a0, 0x15c))) * 9.6f) * (*(s32 *)(*(s32 *)btlActingUnitPtr) == 12 ? M(f32, a0, 0x24c) : 0.01f)), 0);
+            BtlUnitTurnToTargetAt(a0, 32, 0x100);
+            BtlUnitMoveDir(a0, ((s32)((((double)(atan2f((M(f32, a0, 0x80) - M(f32, v8, 0x80)), (M(f32, a0, 0x88) - M(f32, v8, 0x88))))) * 65536.0) / 6.283184)), ((((f32)(M(s32, a0, 0x15c))) * 9.6f) * (*(s32 *)(*(s32 *)btlActingUnitPtr) == 12 ? M(f32, a0, 0x24c) : 0.01f)), 0);
             if (5e+02f <= njSqrt((((M(f32, a0, 0x80) - M(f32, v8, 0x80)) * (M(f32, a0, 0x80) - M(f32, v8, 0x80))) + ((M(f32, a0, 0x88) - M(f32, v8, 0x88)) * (M(f32, a0, 0x88) - M(f32, v8, 0x88)))))) {
                 M(s32, a0, 0x50)++;
                 M(s32, a0, 0x54) = 0;
@@ -156,8 +156,8 @@ void func_0190BA50(s32 a0) {
             v14 = M(s32, v4, 0x120);
             M(s32, v4, 0xc0) = 1;
             M(f32, v4, 0xc8) = (((f32)(((struct { u8 pad[0x104]; struct { s16 a; u8 p[58]; } e[1]; } *)v14)->e[M(s32, v4, 0x74)].a)) * 0.0001f);
-            func_01903450(a0);
-            func_01903370(a0);
+            BtlMod190MoveFinish(a0);
+            BtlMod190MoveRelease(a0);
             func_0190B988(a0);
             M(Block12, v4, 128) = M(Block12, v4, 140);
             return;

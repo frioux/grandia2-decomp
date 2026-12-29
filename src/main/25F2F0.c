@@ -16,27 +16,27 @@ void syRtcDateToCount(T *t, s32 *out) {
 }
 
 extern volatile u8 *iopGetStatus58(void);
-extern u8 D_0040FAD1, D_0040FAD2, D_0040FAD3, D_0040FAD5, D_0040FAD6, D_0040FAD7;
+extern u8 syRtcClockSecond, syRtcClockMinute, syRtcClockHour, syRtcClockDay, syRtcClockMonth, syRtcClockYear;
 
 void syRtcReadClock(void) {
     volatile u8 *clock = iopGetStatus58();
 
     if (clock[7] >= 0 && clock[7] < 0x9A) {
-        D_0040FAD7 = clock[7];
+        syRtcClockYear = clock[7];
     }
     if ((u8)(clock[6] - 1) < 0x12) {
-        D_0040FAD6 = clock[6];
+        syRtcClockMonth = clock[6];
     }
     if ((u8)(clock[5] - 1) < 0x31) {
-        D_0040FAD5 = clock[5];
+        syRtcClockDay = clock[5];
     }
     if (clock[3] >= 0 && clock[3] < 0x24) {
-        D_0040FAD3 = clock[3];
+        syRtcClockHour = clock[3];
     }
     if (clock[2] >= 0 && clock[2] < 0x5A) {
-        D_0040FAD2 = clock[2];
+        syRtcClockMinute = clock[2];
     }
     if (clock[1] >= 0 && clock[1] < 0x5A) {
-        D_0040FAD1 = clock[1];
+        syRtcClockSecond = clock[1];
     }
 }

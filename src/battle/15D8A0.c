@@ -25,32 +25,32 @@ typedef struct {
     u8 pad24[0x2C];
 } Record15D8A0;
 
-extern Record15D8A0 *D_00161B00;
+extern Record15D8A0 *btlChrParams;
 extern s32 gSpecialBattle;
-extern s32 func_0015BD28(Actor15D8A0 *);
-extern s32 func_00159610(Actor15D8A0 *, s32, s32);
-extern void func_0011A2C8(Actor15D8A0 *, s32);
-extern void func_0010C988(f32 *, s32);
+extern s32 AiTryRevive(Actor15D8A0 *);
+extern s32 AiPickTarget(Actor15D8A0 *, s32, s32);
+extern void BtlUnitSetState(Actor15D8A0 *, s32);
+extern void BtlFindOpenSpots(f32 *, s32);
 
 /* A creature's choice when its turn comes: guard at random, or start a move. */
-void func_0015D8A0(Actor15D8A0 *actor) {
+void AiTacticSaving(Actor15D8A0 *actor) {
     f32 spot[4];
 
-    if (func_0015BD28(actor) != 0) {
+    if (AiTryRevive(actor) != 0) {
         return;
     }
     if ((f32)syRand() * 3.0517578125e-05f < 0.7f) {
-        actor->target = func_00159610(actor, 0, 4);
-        func_0011A2C8(actor, 0x84);
+        actor->target = AiPickTarget(actor, 0, 4);
+        BtlUnitSetState(actor, 0x84);
         return;
     }
     if (gSpecialBattle < 101) {
-        func_0010C988(spot, 1);
+        BtlFindOpenSpots(spot, 1);
         actor->goal_x = spot[0];
         actor->goal_z = spot[1];
     }
     actor->action_kind = 1;
-    actor->gauge = D_00161B00[*actor->move - 1].time * 0.0001f;
+    actor->gauge = btlChrParams[*actor->move - 1].time * 0.0001f;
     actor->flags |= 0x10;
-    func_0011A2C8(actor, 0x80);
+    BtlUnitSetState(actor, 0x80);
 }

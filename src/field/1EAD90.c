@@ -88,7 +88,7 @@ s32 FogOff();
 SwFlare *FldBgFindById(s16);
 SwObj *ParticleGet(s32);
 SwObj *ParticleEmitterGet(s32);
-void func_00228980(s32, s32);
+void ParticleEmitterPrewarm(s32, s32);
 SwItem *FldTreasureGet(s16);
 void FldLensFlareGet(s16 *, s16 *, f32 *, f32 *);
 void FldLensFlareSetMask(s16);
@@ -431,7 +431,7 @@ void OccSwitchForward(OccEntry *o) {
                 if (h != 0) {
                     h->flags |= 1;
                     if (((OccSwitch *)s)->sound > 0) {
-                        func_00228980(s->id, s->sound);
+                        ParticleEmitterPrewarm(s->id, s->sound);
                     }
                 }
             }

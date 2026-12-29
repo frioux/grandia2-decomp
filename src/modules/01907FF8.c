@@ -50,8 +50,8 @@ void func_01907FF8(s32 a0) {
         v40[1] = 162.0272f;
         v40[2] = -155.96f;
         *(s32 *)&v40[3] = 4;
-        func_0010D8F0(a0, ((u8 *)v40), 1);
-        func_001191E8(((u8 *)v10), D_0190EED0, v40[0], v40[1], v40[2], vC);
+        BtlUnitCalcModelPoints(a0, ((u8 *)v40), 1);
+        BtlSpriteDraw3d(((u8 *)v10), D_0190EED0, v40[0], v40[1], v40[2], vC);
         njQuadTextureEnd();
         njColorBlendingMode(0, 8);
         njColorBlendingMode(1, 6);

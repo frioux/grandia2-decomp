@@ -17,7 +17,7 @@ s32 SndAlloc(s32 sound) {
     s32 free;
 
     for (i = 0; i < gSndManager.slotCount; i++) {
-        SndSlot *slot = (SndSlot *)((s32)gSndManager.slots + i * 8);
+        SndSlot *slot = (SndSlot *)((s32)gSndManager.slots + i * sizeof(SndSlot));
         do { /* matching quirk */
         } while (0); /* emits nothing; the disc's registers need it */
         if (slot->used != 0 && slot->sound == sound) {
@@ -46,7 +46,7 @@ s32 SndAlloc(s32 sound) {
 s32 SndAssign(s32 handle, s32 sound) {
     SdStatus status;
     s32 i; /* never set: the copy of SndAlloc this is kept its loop variable */
-    SndSlot *slot = (SndSlot *)((s32)D_00237244 + handle * 8);
+    SndSlot *slot = (SndSlot *)((s32)D_00237244 + handle * sizeof(SndSlot));
 
     if (slot->used != 0 && slot->sound == sound) {
         if (slot->flags & 1) {

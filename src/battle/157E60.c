@@ -58,42 +58,42 @@ typedef struct {
 } Reward;
 extern s32 btlActingUnit;
 extern s32 btlCameraShot;
-extern s32 D_00164ACC;
+extern s32 btlEnemiesLeft;
 extern Reward btlReward;
 extern void SePlay(s32, f32 *);
-extern void func_0011A370(Actor *);
+extern void BtlSchedActStart(Actor *);
 extern void CameraStart(s32, s32, Actor *, s32);
 extern void SoundSetVolume(s32, s32, s32);
-extern void func_001332E0(s32);
-extern void func_0011A400(s32);
+extern void IpGaugeSetShown(s32);
+extern void BtlSchedActFinish(s32);
 extern void ShakeOffset(Actor *actor, f32 x, f32 y, f32 z);
-extern void func_0012A5B0(Actor *, s32, s32, f32);
-extern void func_0011A2C8(void *object, s32 command);
-extern void func_00131F40(u16, f32 *);
+extern void BtlUnitMoveDir(Actor *, s32, s32, f32);
+extern void BtlUnitSetState(void *object, s32 command);
+extern void BtlEnemyDrop(u16, f32 *);
 extern s32 KeyListFind(Actor *, s32, s32 *);
 
-void func_00157E60(Actor *actor) {
+void BtlEnemyStateDie(Actor *actor) {
     struct ActorData *data = actor->data;
 
     if (actor->delay == 0) {
         switch (actor->step) {
         case 0:
             SePlay(0x15, &actor->x);
-            func_0011A370(actor);
+            BtlSchedActStart(actor);
             if (btlActingUnit == actor->index) {
                 if ((btlCameraShot & 0xFFF) == 1) {
                     CameraStart(2, 0x40, actor, 0);
                 }
-                if (D_00164ACC <= 0) {
+                if (btlEnemiesLeft <= 0) {
                     SoundSetVolume(0x7E, 0x80, 0xF0);
-                    func_001332E0(0);
+                    IpGaugeSetShown(0);
                 }
             }
             actor->timer = 0;
             actor->step++;
         case 1:
             if (actor->timer >= 0x21) {
-                func_0011A400(actor->index);
+                BtlSchedActFinish(actor->index);
                 actor->timer = 0;
                 actor->step++;
             }
@@ -113,7 +113,7 @@ void func_00157E60(Actor *actor) {
         }
         case 3:
             if (actor->push > 0.0f) {
-                func_0012A5B0(actor, actor->angle + 0x8000, 3, actor->push);
+                BtlUnitMoveDir(actor, actor->angle + 0x8000, 3, actor->push);
                 actor->push -= 1.0f;
             }
             actor->angle += 0x1C00;
@@ -121,11 +121,11 @@ void func_00157E60(Actor *actor) {
             actor->spin[1] = Random() * SLOT(f32 (*)(s32), 0x100598)(actor->timer << 9);
             actor->spin[2] = Random() * SLOT(f32 (*)(s32), 0x100598)(actor->timer << 9);
             if (actor->timer >= 0x20) {
-                if (D_00164ACC > 0 && btlActingUnit == 0xC) {
+                if (btlEnemiesLeft > 0 && btlActingUnit == 0xC) {
                     CameraStart(1, 0x80, 0, 0);
                 }
-                func_0011A2C8(actor, 1);
-                func_00131F40(actor->voice, &actor->x);
+                BtlUnitSetState(actor, 1);
+                BtlEnemyDrop(actor->voice, &actor->x);
                 {
                     s32 voice = (u16)actor->voice;
 

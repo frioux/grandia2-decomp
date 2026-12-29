@@ -4,7 +4,7 @@
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
 
-void func_01087C70(s32 a0) {
+void FxMod108Spawn2(s32 a0) {
     s32 v4;
     s32 v8;
     s32 vC;
@@ -42,5 +42,5 @@ void func_01087C70(s32 a0) {
         break;
     }
     M(s32, v4, 0x1c)++;
-    (*(s32 (**)(s32, s32, s32, s32))func_00117848Slot)(1, 0x80ffffff, 0xffffff, 16);
+    (*(s32 (**)(s32, s32, s32, s32))BtlFadeStartSlot)(1, 0x80ffffff, 0xffffff, 16);
 }

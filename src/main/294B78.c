@@ -1,7 +1,7 @@
 /* Sony PS2 SDK library code: see THIRD_PARTY.md. */
 #include "common.h"
 
-s32 func_00294B78(void *arg0) {
+s32 sceCdPosToInt(void *arg0) {
     u8 temp_a1;
     u8 temp_a3;
     u8 temp_t0;
@@ -18,8 +18,8 @@ typedef struct  {
 } sceSifClientData;
 extern s32 _sceCdDebug;
 extern s32 _sceCdInitBusy;
-extern sceSifClientData D_011465A0;
-extern s32 D_011465C8;
+extern sceSifClientData _sceCdPOffClient;
+extern s32 _sceCdPOffCbArg;
 
 s32 _sceCdPOffInit(void);
 void _sceCdGenericCallback(s32 *);
@@ -36,7 +36,7 @@ s32 _sceCdPOffInit(void) {
     if (_sceCdInitBusy < 0) {
         n = 0;
         while (1) {
-            if (sceSifBindRpc(&D_011465A0, 0x80000596, 0) < 0) {
+            if (sceSifBindRpc(&_sceCdPOffClient, 0x80000596, 0) < 0) {
                 if (_sceCdDebug > 0) {
                     printf(D_00400238);
                 }
@@ -44,7 +44,7 @@ s32 _sceCdPOffInit(void) {
                 }
                 continue;
             }
-            if (D_011465A0.serve != 0) {
+            if (_sceCdPOffClient.serve != 0) {
                 break;
             }
             for (i = 0x100000; i != (-1); i--) {
@@ -57,8 +57,8 @@ s32 _sceCdPOffInit(void) {
             _sceCdInitBusy = 0;
         } while (0);
     }
-    D_011465C8 = 0xB;
-    if (sceSifCallRpc(&D_011465A0, 1, 1, NULL, 0, NULL, 0, _sceCdGenericCallback, &D_011465C8) < 0) {
+    _sceCdPOffCbArg = 0xB;
+    if (sceSifCallRpc(&_sceCdPOffClient, 1, 1, NULL, 0, NULL, 0, _sceCdGenericCallback, &_sceCdPOffCbArg) < 0) {
         return 0;
     }
     return 1;

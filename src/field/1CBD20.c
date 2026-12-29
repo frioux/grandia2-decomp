@@ -29,12 +29,12 @@ typedef struct {
 } Obj1CBD20;
 
 extern u8 *PartyGetState(void);
-extern u8 *D_00246D60;
+extern u8 *gPartyStatePtr;
 extern Obj1CBD20 *PartyGetMemberById(s32 id);
 extern Obj1CBD20 *PartyMemberGet(s32 index);
-extern s32 func_0021A4C0(s32 kind);
+extern s32 FldPointLightFindById(s32 kind);
 extern Node1CBD20 *FldPointLightAdd(s32 kind);
-extern void func_002183D0(Node1CBD20 *node, Model1CBD20 *model, s32 arg2);
+extern void FldPointLightAttachPart(Node1CBD20 *node, Model1CBD20 *model, s32 arg2);
 extern void LightSetRangeParty(Node1CBD20 *node, f32 x, f32 y);
 extern void LightSetPositionXYZParty(Node1CBD20 *node, f32 x, f32 y, f32 z);
 extern void LightSetIntensityParty(Node1CBD20 *node, f32 x, f32 y);
@@ -48,8 +48,8 @@ void PartyModelsSetup(void) {
     s32 found;
     Node1CBD20 *node;
 
-    D_00246D60 = PartyGetState();
-    D_00246D60[1] = 0;
+    gPartyStatePtr = PartyGetState();
+    gPartyStatePtr[1] = 0;
     for (i = 1; i < 10; i++) {
         o = PartyGetMemberById(i);
         if (o != 0) {
@@ -76,11 +76,11 @@ void PartyModelsSetup(void) {
         (*(void (**)(s32))njReleaseTextureSlot)(m->handle);
         m->handle = 0;
     }
-    found = func_0021A4C0(0xFF);
+    found = FldPointLightFindById(0xFF);
     node = (Node1CBD20 *)found;
     if (found == 0) {
         node = FldPointLightAdd(0xFF);
-        func_002183D0(node, m, 1);
+        FldPointLightAttachPart(node, m, 1);
         LightSetRangeParty(node, 100.0f, 500.0f);
         LightSetPositionXYZParty(node, 0.0f, 0.0f, 0.0f);
         LightSetIntensityParty(node, 1.0f, 0.0f);

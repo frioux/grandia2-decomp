@@ -25,11 +25,11 @@ typedef struct {
     f32 colour[3];          /* +0x2C */
 } Ghost001207F8;
 
-extern Ghost001207F8 D_0016D6E8;
-extern u8 D_00161AC8[];
+extern Ghost001207F8 fxAfterimageSnap;
+extern u8 btlShadowTexList[];
 extern void DrawViewSet(s32);
 
-void func_00120758(void) {
+void BtlSparksUpdate(void) {
     s32 *var_s0;
     f32 temp_f0;
     f32 temp_f1;
@@ -44,18 +44,18 @@ void func_00120758(void) {
         var_s0 += 8;
     }
     while (var_s1 < 0x10);
-    temp_f1 = D_0016D6E8.fade;
+    temp_f1 = fxAfterimageSnap.fade;
     if (temp_f1 > 0.0f) {
         temp_f0 = temp_f1 - 0.0625f;
-        D_0016D6E8.fade = temp_f0;
+        fxAfterimageSnap.fade = temp_f0;
         if (temp_f0 < 0.0f) {
-            D_0016D6E8.fade = 0.0f;
+            fxAfterimageSnap.fade = 0.0f;
         }
     }
 }
 
 /* Runs the effect slots, then draws the fading copy of an object. */
-void func_001207F8(void) {
+void BtlSparksDraw(void) {
     f32 colour[4];
     f32 white[4];
     Model001207F8 *model;
@@ -67,8 +67,8 @@ void func_001207F8(void) {
             btlSparks[i].update(i);
         }
     }
-    if (D_0016D6E8.fade > 0.0f) {
-        ghost = &D_0016D6E8;
+    if (fxAfterimageSnap.fade > 0.0f) {
+        ghost = &fxAfterimageSnap;
         njControl3D(0x920);
         njSetConstantAttr(0xFFFFFFFF, 0x800);
         colour[1] = colour[2] = colour[3] = 0.0f;
@@ -82,7 +82,7 @@ void func_001207F8(void) {
         model->place[2] = ghost->place[2];
         model->turn[2] = ghost->turn[2];
         if (ghost->flags & 2) {
-            njSetTexture(D_00161AC8);
+            njSetTexture(btlShadowTexList);
         } else {
             njSetTexture(ghost->object->texture);
         }
@@ -122,7 +122,7 @@ extern void BattleFree(void *);
 #define RANDOM ((f32)syRand() * (1.0f / 32768.0f))
 
 /* Throws out and ages the sparks of one burst, freeing it when all are dead. */
-void func_00120A80(s32 slot) {
+void BtlSparkBurstUpdate(s32 slot) {
     Burst00120A80 *burst = btlSparks[slot].data;
     Spark00120A80 *spark;
     s32 i;

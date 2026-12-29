@@ -1,17 +1,17 @@
 #include "common.h"
 
-extern s32 D_00238ED8;
-extern s32 D_00238EDC;
-extern s32 D_00238EE4;
-extern s32 D_00238EE0;
+extern s32 gMapPolyGrid;
+extern s32 gMapPolyGridPoolBase;
+extern s32 gMapPolyGridPoolTop;
+extern s32 gMapPolyGridPoolEnd;
 
 /* Divides the work memory of the map's grids and returns its end. */
 s32 func_001DBF30(s32 work) {
-    D_00238ED8 = work;
+    gMapPolyGrid = work;
     work += 0x5C00;
-    D_00238EDC = work;
-    D_00238EE4 = work;
+    gMapPolyGridPoolBase = work;
+    gMapPolyGridPoolTop = work;
     work += 0x40000;
-    D_00238EE0 = work;
+    gMapPolyGridPoolEnd = work;
     return work;
 }

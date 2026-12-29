@@ -26,12 +26,12 @@ extern char D_00166420[];
 extern char D_00166438[];
 extern char D_00166448[];
 extern char D_00166458[];
-extern void func_0010E350(s32, s32);
-extern void func_00110C30(void);
-extern void func_00111BD8(void);
-extern void func_00113DB8(void);
-extern void func_00113F58(void);
-extern void func_00128328(void);
+extern void DbgBtlPrintCursor(s32, s32);
+extern void DbgBtlEnvMenu(void);
+extern void DbgBtlCharMenu(void);
+extern void DebugEtcMenu(void);
+extern void DbgBtlSwitchMenu(void);
+extern void DbgBtlCameraPage(void);
 
 void func_0010E3F0(void) {
     s32 heap[2];
@@ -79,7 +79,7 @@ void func_0010E3F0(void) {
         btlFlags ^= 0x10000;
     }
     if (btlFlags & 0x10000) {
-        func_00128328();
+        DbgBtlCameraPage();
         return;
     }
     if ((btlFlags & 0xFFFF) == 0x1000) {
@@ -104,14 +104,14 @@ void func_0010E3F0(void) {
             btlDebugColumn[1] = 0;
         }
         ((s32 (*)(s32, const char *, ...)) (*((s32 *) 0x100810)))(0x10007, D_001663C0);
-        func_0010E350(1, btlDebugCursor + 9);
+        DbgBtlPrintCursor(1, btlDebugCursor + 9);
         ((s32 (*)(s32, const char *, ...)) (*((s32 *) 0x100810)))(0x30009, D_001663D0);
         ((s32 (*)(s32, const char *, ...)) (*((s32 *) 0x100810)))(0x3000A, D_001663D8);
         ((s32 (*)(s32, const char *, ...)) (*((s32 *) 0x100810)))(0x3000B, D_001663E8);
         ((s32 (*)(s32, const char *, ...)) (*((s32 *) 0x100810)))(0x3000C, D_001663F8);
         ((s32 (*)(s32, const char *, ...)) (*((s32 *) 0x100810)))(0x100007, D_00166408);
         ((void (*)(s32, const char *, ...)) (*((s32 *) 0x100810)))(0x100008, D_00166420);
-        func_0025F2C8(&heap[0], &heap[1]);
+        syMallocStat(&heap[0], &heap[1]);
         ((s32 (*)(s32, const char *, ...)) (*((s32 *) 0x100810)))(0x16000A, D_00166438, heap[0]);
         ((s32 (*)(s32, const char *, ...)) (*((s32 *) 0x100810)))(0x16000B, D_00166448, heap[1]);
         ((s32 (*)(s32, const char *, ...)) (*((s32 *) 0x100810)))(0x16000C, D_00166458, njCalcTexture(0));
@@ -121,16 +121,16 @@ void func_0010E3F0(void) {
     }
     switch (((s32) btlFlags) & 0xFF00) {
         case 0x1100:
-            func_00110C30();
+            DbgBtlEnvMenu();
             break;
         case 0x1200:
-            func_00111BD8();
+            DbgBtlCharMenu();
             break;
         case 0x1300:
-            func_00113DB8();
+            DebugEtcMenu();
             break;
         case 0x1400:
-            func_00113F58();
+            DbgBtlSwitchMenu();
             break;
     }
 }

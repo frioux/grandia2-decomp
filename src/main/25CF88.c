@@ -17,6 +17,6 @@ void njSetPaletteBankNumG(s32 number, s32 bank) {
     }
 }
 
-void func_0025CFF0(s32 a, s32 b, s32 c) {
+void njSetPaletteDataCurrentMode(s32 a, s32 b, s32 c) {
     njSetPaletteData(njPaletteMode, a, b, c);
 }

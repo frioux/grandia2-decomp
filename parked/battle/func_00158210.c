@@ -56,15 +56,15 @@ typedef struct  {
     u8 unk124[0x130];
 } Actor;
 extern Actor btlUnits[];
-extern f32 D_00164E98[];
+extern f32 btlUnitBlend[];
 extern s32 gSpecialBattle;
-extern void func_00138B18(Actor *actor);
-extern void func_001206A8(Actor *actor, s32 kind, f32 r, f32 g, f32 b);
+extern void BtlHudLabelMarkShow(Actor *actor);
+extern void FxAfterimageSnapshot(Actor *actor, s32 kind, f32 r, f32 g, f32 b);
 extern s32 SePlay(s32 sound, Vec3 *position);
 extern void PtclBtlDustSpawn(s32 a, s32 b, f32 x, f32 z);
-extern s32 func_0012A5B0(Actor *actor, s32 angle, s32 flags, f32 distance);
-extern void func_0011E418(Actor *actor);
-extern void func_0010C988(Point *out, s32 kind);
+extern s32 BtlUnitMoveDir(Actor *actor, s32 angle, s32 flags, f32 distance);
+extern void BtlUnitStateResume(Actor *actor);
+extern void BtlFindOpenSpots(Point *out, s32 kind);
 
 inline static void SetMotion(Actor *actor, Motion *motion, s32 sound, s32 flags, f32 start) {
     u32 frames = motion->frames;
@@ -80,7 +80,7 @@ inline static void SetMotion(Actor *actor, Motion *motion, s32 sound, s32 flags,
     actor->motion = motion;
 }
 
-void func_00158210(Actor *actor) {
+void BtlEnemyStateEvade(Actor *actor) {
     ActorData *data = actor->data;
     switch (actor->state) {
         case 0:
@@ -104,7 +104,7 @@ void func_00158210(Actor *actor) {
                 } else {
                     actor->side = -20.0f;
                 }
-                func_00138B18(actor);
+                BtlHudLabelMarkShow(actor);
                 {
                     Motion *motion = data->motion;
                     s32 flags = data->motionFlags;
@@ -125,7 +125,7 @@ void func_00158210(Actor *actor) {
                 actor->origin = actor->position;
                 actor->unk4C = 0;
                 if (actor->flags & 0x100) {
-                    func_001206A8(actor, 0, 1.0f, 1.0f, 1.0f);
+                    FxAfterimageSnapshot(actor, 0, 1.0f, 1.0f, 1.0f);
                     SePlay(0x1B, &actor->position);
                     actor->step = 0;
                     actor->alpha = 0.0f;
@@ -142,14 +142,14 @@ void func_00158210(Actor *actor) {
             {
                 s32 angle = (s32) ((((f32 (*)(f32, f32)) (*((s32 *) 0x10190C)))((&btlUnits[actor->target])->position.x - actor->position.x, (&btlUnits[actor->target])->position.z - actor->position.z) * 65536.0) / 6.283184);
                 actor->angle = angle;
-                func_0012A5B0(actor, angle + 0x4000, 3, (1.0f - ((f32 (*)(s32)) (*((s32 *) 0x100A44)))(actor->unk4C << 10)) * actor->side);
+                BtlUnitMoveDir(actor, angle + 0x4000, 3, (1.0f - ((f32 (*)(s32)) (*((s32 *) 0x100A44)))(actor->unk4C << 10)) * actor->side);
             }
                 if (actor->unk4C < 4) {
-                D_00164E98[actor->index] = (4 - actor->unk4C) * 0.25f;
+                btlUnitBlend[actor->index] = (4 - actor->unk4C) * 0.25f;
                 if (actor->unk4C == 1) {
                     Vec3 position = actor->position;
                     actor->position = actor->origin;
-                    func_001206A8(actor, 0, 0.0f, 0.2f, 0.5f);
+                    FxAfterimageSnapshot(actor, 0, 0.0f, 0.2f, 0.5f);
                     actor->position = position;
                 }
             } else
@@ -160,7 +160,7 @@ void func_00158210(Actor *actor) {
                 break;
             case 2:
                 if (actor->unk4C >= 16) {
-                func_0011E418(actor);
+                BtlUnitStateResume(actor);
             }
                 break;
         }
@@ -175,7 +175,7 @@ void func_00158210(Actor *actor) {
             case 1:
                 if (gSpecialBattle < 0x65) {
                 Point point;
-                func_0010C988(&point, 1);
+                BtlFindOpenSpots(&point, 1);
                 actor->goal.x = point.x;
                 actor->goal.z = point.z;
             }
@@ -186,18 +186,18 @@ void func_00158210(Actor *actor) {
                 actor->step++;
             case 2:
                 if (actor->unk4C >= 2) {
-                func_001206A8(actor, 0, 1.0f, 1.0f, 1.0f);
+                FxAfterimageSnapshot(actor, 0, 1.0f, 1.0f, 1.0f);
                 actor->unk4C = 0;
                 actor->step++;
             }
                 break;
             case 3:
-                func_0012A5B0(actor, 0, 3, 0.0f);
+                BtlUnitMoveDir(actor, 0, 3, 0.0f);
                 actor->angle = (s32) ((((f32 (*)(f32, f32)) (*((s32 *) 0x10190C)))((&btlUnits[actor->target])->position.x - actor->position.x, (&btlUnits[actor->target])->position.z - actor->position.z) * 65536.0) / 6.283184);
                 actor->alpha += 0.0625f;
                 if (actor->alpha > 1.0f) {
                 actor->alpha = 1.0f;
-                func_0011E418(actor);
+                BtlUnitStateResume(actor);
             }
                 break;
         }

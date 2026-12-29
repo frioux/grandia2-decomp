@@ -102,33 +102,33 @@ struct CameraShot {
 };
 extern CameraShot btlCameraShot;
 extern BattleCamera btlCamera;
-extern s32 D_0016CB3C;
-extern s32 D_0016CB44;
-extern s32 D_0016CB48[];
+extern s32 btlHeldSeHandle;
+extern s32 btlFrameSeCount;
+extern s32 btlFrameSeList[];
 
 s32 SePlayHeld(s32 sound, f32 *position) {
     SdPlayRequest request;
     SdPlayAtRequest at;
     SdVolumeRequest volume;
     s32 i;
-    if (D_0016CB44 >= 0x10) {
+    if (btlFrameSeCount >= 0x10) {
         return -1;
     }
-    for (i = 0; i < D_0016CB44; i++) {
-        if (D_0016CB48[i] == sound) {
+    for (i = 0; i < btlFrameSeCount; i++) {
+        if (btlFrameSeList[i] == sound) {
             return -1;
         }
     }
-    D_0016CB48[D_0016CB44] = sound;
-    D_0016CB44++;
-    D_0016CB3C++;
-    if (D_0016CB3C >= 0x60) {
-        D_0016CB3C = 0x40;
+    btlFrameSeList[btlFrameSeCount] = sound;
+    btlFrameSeCount++;
+    btlHeldSeHandle++;
+    if (btlHeldSeHandle >= 0x60) {
+        btlHeldSeHandle = 0x40;
     }
     do {
         if (position == ((void *) 0)) {
             request.sound = sound;
-            request.handle = D_0016CB3C;
+            request.handle = btlHeldSeHandle;
             request.unk10 = 0;
             request.unk8 = 0;
             do {
@@ -136,11 +136,11 @@ s32 SePlayHeld(s32 sound, f32 *position) {
             while (0);
             request.unkC = 0;
             if (sdPlay(&request) != 0) {
-                ((s32 (**)(s32)) sdStopSlot)[0](D_0016CB3C);
+                ((s32 (**)(s32)) sdStopSlot)[0](btlHeldSeHandle);
             }
         } else {
             at.sound = sound;
-            at.handle = D_0016CB3C;
+            at.handle = btlHeldSeHandle;
             do {
                 at.position[0] = position[0];
             }
@@ -151,14 +151,14 @@ s32 SePlayHeld(s32 sound, f32 *position) {
             while (0);
             at.position[2] = position[2];
             if (((s32 (**)()) sdPlayAt_3Slot)[0]() != 0) {
-                ((s32 (**)(s32)) sdStopSlot)[0](D_0016CB3C);
+                ((s32 (**)(s32)) sdStopSlot)[0](btlHeldSeHandle);
             }
         }
         volume.volume = 0xFF;
-        volume.handle = D_0016CB3C;
+        volume.handle = btlHeldSeHandle;
     }
     while (0);
     volume.time = 0;
     sdSetVolume(&volume);
-    return D_0016CB3C;
+    return btlHeldSeHandle;
 }

@@ -50,3 +50,35 @@ E *dbgWindowOpen(s32 x, s32 y, s32 w, s32 h, s32 z, s32 title) {
     dbgWindows[n].title = title;
     return &dbgWindows[n];
 }
+
+extern s32 dbgDrawNext;
+
+void dbgWindowClose(E *window) {
+    s32 index;
+    s32 i;
+    s32 n;
+    s32 prev;
+
+    for (i = 0; i < 0x40; i++) {
+        if (window == &dbgWindows[i]) {
+            break;
+        }
+    }
+    index = ((u32) window - (u32) dbgWindows) / sizeof(E);
+    i = index;
+    dbgWindows[index].flags = 0;
+    prev = dbgWindows[index].prev;
+    n = dbgWindows[index].next;
+    dbgWindows[prev].next = n;
+    dbgWindows[n].prev = prev;
+    n = dbgWindows[index].z;
+    dbgWindowLayers[n] = prev;
+    for (n++; index == dbgWindowLayers[n] && n < 0x40; n++) {
+        dbgWindowLayers[n] = prev;
+    }
+    dbgWindows[i].z = 0;
+    if (index == dbgDrawNext) {
+        dbgDrawNext = dbgWindows[i].next;
+    }
+    dbgWindowCount--;
+}

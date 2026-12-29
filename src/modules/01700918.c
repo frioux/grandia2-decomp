@@ -8,11 +8,11 @@ extern s32 func_01700618(s32, s32);
 extern s32 func_017008A8(s32);
 extern s32 func_01700D30(s32, s32);
 extern s32 func_01701CB0();
-extern s32 func_01701F40();
+extern s32 BtlMod170CameraShot();
 extern s32 func_01702018();
-extern s32 func_01702100();
+extern s32 BtlMod170CameraShot2();
 
-void func_01700918(s32 a0) {
+void FxMod170Update(s32 a0) {
     s32 v4;
     s32 v8;
     s32 vC;
@@ -26,13 +26,13 @@ void func_01700918(s32 a0) {
         M(s32, vC, 0x4) = v4;
         switch (M(s32, v4, 0x164)) {
         case 0:
-            CameraStart(0, 96, v8, func_01701F40);
+            CameraStart(0, 96, v8, BtlMod170CameraShot);
             break;
         case 1:
             CameraStart(0, 96, v8, func_01702018);
             break;
         case 2:
-            CameraStart(0, 96, v8, func_01702100);
+            CameraStart(0, 96, v8, BtlMod170CameraShot2);
             break;
         }
         M(s32, v8, 0x50)++;
@@ -45,8 +45,8 @@ void func_01700918(s32 a0) {
     case 2:
         func_01700618(a0, v4);
         if (((M(s32, a0, 0xc) < 33) && (M(s32, v4, 0x164) == 2))) {
-            func_0010D370(v8, 7, (1.0f - (((f32)(M(s32, a0, 0xc))) / 32.0f)));
-            func_0010D370(v8, 2, 1.0f);
+            BtlUnitsSetSpeed(v8, 7, (1.0f - (((f32)(M(s32, a0, 0xc))) / 32.0f)));
+            BtlUnitsSetSpeed(v8, 2, 1.0f);
         }
         if (!(M(s32, v4, 0x128)) && (M(s32, a0, 0xc) >= 65) && (M(s32, a0, 0x8) == 2)) {
             M(s32, a0, 0x24) = func_01701CB0;
@@ -64,8 +64,8 @@ void func_01700918(s32 a0) {
         break;
     case 4:
         if (((M(s32, v4, 0x164) == 2) && (M(s32, a0, 0xc) < 33))) {
-            func_0010D370(v8, 7, (((f32)(M(s32, a0, 0xc))) / 32.0f));
-            func_0010D370(v8, 2, 1.0f);
+            BtlUnitsSetSpeed(v8, 7, (((f32)(M(s32, a0, 0xc))) / 32.0f));
+            BtlUnitsSetSpeed(v8, 2, 1.0f);
         } else if (M(s32, a0, 0xc) == 64) {
             M(s32, a0, 0x24) = 0;
             func_017008A8(a0);

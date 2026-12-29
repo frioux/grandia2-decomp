@@ -5,18 +5,18 @@ extern void *PartyGetMemberById(s32);
 extern void MdlPoolSelect(void *);
 extern s32 MdlPoolResetData();
 extern s32 TexChunksLoad(s32, s32);
-extern s32 func_00234278(s32);
-extern s32 D_0023A160;
-extern s32 D_0023A1A8;
-extern s32 D_00248734;
-extern s32 D_0024873C;
+extern s32 TexListCreate(s32);
+extern s32 gFieldPartyExtraModelPool;
+extern s32 gFieldMapModelPool;
+extern s32 gFieldPartyExtraTexData;
+extern s32 gFieldPartyExtraTexSize;
 
 typedef struct {
     u8 pad0[0x24];
     void *unk24;
 } S20D2D8_temp_v0;
 
-void func_0020D2D8(void) {
+void FieldPartyExtraTexRelease(void) {
     S20D2D8_temp_v0 *temp_v0;
 
     temp_v0 = PartyGetMemberById(9);
@@ -31,14 +31,14 @@ typedef struct {
     s32 unk64;
 } S20D320_temp_s0;
 
-void func_0020D320(void) {
+void FieldPartyExtraTexReload(void) {
     s32 temp_v0;
     S20D320_temp_s0 *temp_s0;
-    TexChunksLoad(D_00248734, D_0024873C);
+    TexChunksLoad(gFieldPartyExtraTexData, gFieldPartyExtraTexSize);
     temp_s0 = *((void **) (((u8 *) PartyGetMemberById(9)) + 0x24));
-    MdlPoolSelect(&D_0023A160);
+    MdlPoolSelect(&gFieldPartyExtraModelPool);
     MdlPoolResetData();
-    temp_v0 = func_00234278(*((s32 *) (((u8 *) (temp_s0->unk3C)) + 0x18)));
+    temp_v0 = TexListCreate(*((s32 *) (((u8 *) (temp_s0->unk3C)) + 0x18)));
     *((s32 *) (((u8 *) (temp_s0->unk3C)) + 8)) = temp_v0;
     temp_s0->unk64 = temp_v0;
 }
@@ -50,11 +50,11 @@ typedef struct {
 
 extern Placed *MdlPoolGetModel(s32);
 
-void func_0020D390(void) {
+void MapModelLoadTextures(void) {
     s32 i;
     Placed *placed;
 
-    MdlPoolSelect(&D_0023A1A8);
+    MdlPoolSelect(&gFieldMapModelPool);
     for (i = 0; (placed = MdlPoolGetModel(i)) != NULL; i++) {
         if (placed->model != NULL) {
             (*(void (**)(void *)) njLoadTextureSlot)(placed->model);
@@ -67,11 +67,11 @@ typedef struct {
     void *data;
 } Item;
 
-void func_0020D3F8(void) {
+void MapModelReleaseTextures(void) {
     s32 i;
     Item *item;
 
-    MdlPoolSelect(&D_0023A1A8);
+    MdlPoolSelect(&gFieldMapModelPool);
     for (i = 0; (item = MdlPoolGetModel(i)) != 0; i++) {
         if (item->data != 0) {
             (*(void (**)(void *)) njReleaseTextureSlot)(item->data);
@@ -85,11 +85,11 @@ typedef struct {
     void *data;
 } Entry;
 
-void func_0020D460(void) {
+void MapModelFreeTextures(void) {
     s32 i;
     Entry *item;
 
-    MdlPoolSelect(&D_0023A1A8);
+    MdlPoolSelect(&gFieldMapModelPool);
     for (i = 0; (item = (Entry *) MdlPoolGetModel(i)) != 0; i++) {
         if (item->data != 0) {
             (*(void (**)(void *)) njReleaseTextureSlot)(item->data);

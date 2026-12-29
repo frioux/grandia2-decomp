@@ -2,10 +2,10 @@
 #include "battle.h"
 #include "slots.h"
 
-extern u8 D_00161AC0[];
+extern u8 btlFxTexList[];
 extern u8 D_00167750[];
 extern u32 __fixunssfsi(f32);
-extern void func_001191E8(f32 *, void *, f32, f32, f32, f32);
+extern void BtlSpriteDraw3d(f32 *, void *, f32, f32, f32, f32);
 
 /* Draws the eight pieces of one spark. */
 void SparkDraw(s32 group) {
@@ -15,7 +15,7 @@ void SparkDraw(s32 group) {
     f32 *piece;
     s32 i;
 
-    (*(void (**)(u8 *))njSetTextureSlot)(D_00161AC0);
+    (*(void (**)(u8 *))njSetTextureSlot)(btlFxTexList);
     njQuadTextureStart(1);
     njSetQuadTexture(0, 0);
     spark = &btlSparks[group];
@@ -29,7 +29,7 @@ void SparkDraw(s32 group) {
         s32 type = *kind + 7;
 
         njSetQuadTexture(type, (__fixunssfsi(piece[0] * 4278190080.0f) & 0xFF000000) | 0xFFFFFF);
-        func_001191E8(colour, D_00167750, piece[2], piece[3], piece[4], 0.0f);
+        BtlSpriteDraw3d(colour, D_00167750, piece[2], piece[3], piece[4], 0.0f);
         piece += 8;
     }
     njQuadTextureEnd();
@@ -53,7 +53,7 @@ extern void BattleFree(void *);
 #define RANDOM ((f32)((s32 (*)(void)) *(s32 *)syRandSlot)() * (1.0f / 32768.0f))
 
 /* Throws out and moves the shards of one burst, freeing it when all are gone. */
-void func_00120EC8(s32 slot) {
+void BtlShardBurstUpdate(s32 slot) {
     Burst00120EC8 *burst = btlSparks[slot].data;
     Shard00120EC8 *shard;
     Shard00120EC8 *other;

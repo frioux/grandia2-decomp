@@ -6,11 +6,11 @@
 
 typedef struct {
     s8 used;
-    u8 unk1;
+    u8 flags;   /* bit 0: asking the driver is not enough to reuse it */
     s16 sound;
-    u8 state;
-    u8 unk5;
-    s16 unk6;
+    u8 state;   /* copied from the driver's status by the update */
+    u8 bank;
+    s16 position;
 } SoundSlot;
 
 typedef struct {
@@ -23,11 +23,11 @@ typedef struct {
 typedef struct {
     s16 key;
     u16 value;
-} Entry17FBD0;
+} SndLimit; /* the most volume a sound type may have */
 
 typedef struct {
     s32 count;
-    Entry17FBD0 entries[0x100];
-} Table17FBD0;
+    SndLimit entries[0x100];
+} SndLimitTable;
 
 #endif

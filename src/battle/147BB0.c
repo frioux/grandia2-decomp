@@ -78,7 +78,7 @@ extern BattleCamera btlCamera;
 extern Vec3f *UnitPartPosition(s32, s32);
 extern void CameraStart(s32, s32, s32, s32);
 
-void func_00147BB0(BattleCamera *camera, CameraShot *shot) {
+void BtlSpecialIntroCamPullBack(BattleCamera *camera, CameraShot *shot) {
     u16 low;
 
     switch (shot->step) {

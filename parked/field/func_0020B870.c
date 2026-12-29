@@ -34,14 +34,14 @@ typedef struct  {
     s32 count;
     S20B870Slot slots[16];
 } S23A8EC;
-extern S248580 D_00248580[];
-extern S239F20 D_00239F20[];
+extern S248580 gFieldPartyModelSlots[];
+extern S239F20 gFieldPartyModelPools[];
 extern S239840 gParty;
 extern S23A8EC *gFieldPartyModels;
 extern u8 *D_00238AA0;
 extern u8 *D_00248570;
 extern u8 *D_00248578;
-extern u8 *D_00248724;
+extern u8 *gFieldPartyTexBuffer;
 extern void *FieldStaticAlloc32();
 extern s32 ChrTrailReset();
 extern s32 MdlPoolSelect(S239F20 *);
@@ -59,7 +59,7 @@ void func_0020B870(void) {
         table->slots[i].unk0 = -0x1;
     }
     buf = FieldStaticAlloc32(0xB3C00);
-    e = D_00248580;
+    e = gFieldPartyModelSlots;
     e->unk0 = 0;
     e->unk4 = buf;
     e->unk8 = buf;
@@ -87,31 +87,31 @@ void func_0020B870(void) {
     e->unk3 = 0;
     e->unk0 = 0;
     for (i = 2; i < 5; i++) {
-        D_00248580[i].unk4 = buf;
-        D_00248580[i].unk8 = buf;
+        gFieldPartyModelSlots[i].unk4 = buf;
+        gFieldPartyModelSlots[i].unk8 = buf;
         buf += 0x1D400;
-        D_00248580[i].unk0 = 0;
-        D_00248580[i].unkC = buf;
-        D_00248580[i].unk10 = buf;
-        D_00248580[i].unk14 = buf;
+        gFieldPartyModelSlots[i].unk0 = 0;
+        gFieldPartyModelSlots[i].unkC = buf;
+        gFieldPartyModelSlots[i].unk10 = buf;
+        gFieldPartyModelSlots[i].unk14 = buf;
         buf += 0x4000;
-        D_00248580[i].unk1 = 0;
-        D_00248580[i].unk3 = 0;
-        D_00248580[i].unk18 = buf;
+        gFieldPartyModelSlots[i].unk1 = 0;
+        gFieldPartyModelSlots[i].unk3 = 0;
+        gFieldPartyModelSlots[i].unk18 = buf;
     }
     D_00248578 = D_00248570 + 0xB3C00;
     D_00238AA0 = FieldStaticAlloc32(0x2600, buf);
     gParty.unk44 = ChrTrailReset(D_00238AA0);
     for (i = 0; i < 5; i++) {
-        D_00239F20[i].unk0 = 2;
-        D_00239F20[i].unk4 = 4;
-        D_00239F20[i].unk8 = 0x50;
-        D_00239F20[i].unkC = 0x50;
-        D_00239F20[i].unk10 = 0x64;
-        D_00239F20[i].unk14 = 0xA;
-        MdlPoolSelect(&D_00239F20[i]);
-        e = &D_00248580[i];
+        gFieldPartyModelPools[i].unk0 = 2;
+        gFieldPartyModelPools[i].unk4 = 4;
+        gFieldPartyModelPools[i].unk8 = 0x50;
+        gFieldPartyModelPools[i].unkC = 0x50;
+        gFieldPartyModelPools[i].unk10 = 0x64;
+        gFieldPartyModelPools[i].unk14 = 0xA;
+        MdlPoolSelect(&gFieldPartyModelPools[i]);
+        e = &gFieldPartyModelSlots[i];
         MdlPoolLayout(e->unk10, e->unk18);
     }
-    D_00248724 = FieldStaticAlloc32(0x22000);
+    gFieldPartyTexBuffer = FieldStaticAlloc32(0x22000);
 }

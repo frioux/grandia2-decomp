@@ -6,8 +6,8 @@
 extern u8 btlUnitsPtr[];
 extern u8 gSpecialBattlePtr[];
 extern s32 func_019332A8(s32);
-extern s32 func_019346C0(s32);
-extern s32 func_01934A48(s32);
+extern s32 BtlMod193MovePay(s32);
+extern s32 BtlMod193MoveRelease(s32);
 
 void func_01932B98(s32 a0) {
     s32 v4;
@@ -19,7 +19,7 @@ void func_01932B98(s32 a0) {
     case 0:
         switch (M(s32, a0, 0x54)) {
         case 0:
-            if (!(func_019346C0(a0))) return;
+            if (!(BtlMod193MovePay(a0))) return;
             M(s32, a0, 0x28) = M(s32, v4, 0x2c);
             M(s32, a0, 0x2c) = M(s32, v4, 0x40);
             M(s32, a0, 0x30) = M(s32, a0, 0x34) = M(s32, v4, 0x54);
@@ -27,13 +27,13 @@ void func_01932B98(s32 a0) {
             M(f32, a0, 0x44) = (((f32)((u32)(M(s32, M(s32, a0, 0x28), 0x4)))) - 1.0f);
             M(s32, a0, 0x54)++;
         case 1:
-            if (func_0012A490(a0)) {
+            if (BtlUnitApproachTarget(a0)) {
                 M(s32, a0, 0x54)++;
             }
             M(s32, a0, 0x6c)--;
             if (M(s32, a0, 0x6c) <= 0) {
-                func_0012E220(a0, (((f32)(((struct { u8 pad[0x104]; struct { s16 a; u8 p[58]; } e[1]; } *)v4)->e[M(s32, a0, 0x74)].a)) * 0.0001f));
-                func_01934A48(a0);
+                FxFailLabelShow(a0, (((f32)(((struct { u8 pad[0x104]; struct { s16 a; u8 p[58]; } e[1]; } *)v4)->e[M(s32, a0, 0x74)].a)) * 0.0001f));
+                BtlMod193MoveRelease(a0);
             }
             break;
         case 2:
@@ -58,11 +58,11 @@ void func_01932B98(s32 a0) {
             M(s32, a0, 0x34) = 0;
             M(s32, a0, 0x54)++;
         case 3:
-            func_0010C1B0(a0);
+            BtlUnitTurnToTarget(a0);
             if (KeyListFind(a0, 1, 0)) {
-                if (func_0010C748(a0)) {
+                if (BtlUnitAttackReaches(a0)) {
                     v8 = (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)btlUnitsPtr))[M(s32, a0, 0x58)]);
-                    func_0011CE28(a0, v8, ((s32)((((double)(atan2f((M(f32, a0, 0x80) - M(f32, v8, 0x80)), (M(f32, a0, 0x88) - M(f32, v8, 0x88))))) * 65536.0) / 6.283184)));
+                    BtlHitResolve(a0, v8, ((s32)((((double)(atan2f((M(f32, a0, 0x80) - M(f32, v8, 0x80)), (M(f32, a0, 0x88) - M(f32, v8, 0x88))))) * 65536.0) / 6.283184)));
                     if (M(s32, v8, 0x48) != 68) {
                         M(s32, M(s32, a0, 0x11c), 0xab0) = *(s32 *)v8;
                     }
@@ -84,11 +84,11 @@ void func_01932B98(s32 a0) {
     case 1:
         if (!(M(s32, a0, 0x54)) || (M(f32, a0, 0x38) == M(f32, a0, 0x40))) {
             if (*(s32 *)(*(s32 *)gSpecialBattlePtr) < 101) {
-                func_0010C988(((u8 *)v10), 1);
+                BtlFindOpenSpots(((u8 *)v10), 1);
                 M(f32, a0, 0x8c) = v10[0];
                 M(f32, a0, 0x94) = v10[1];
             }
-            func_01934A48(a0);
+            BtlMod193MoveRelease(a0);
         } else if (!(!(M(s32, ((*(s32 *)btlUnitsPtr) + 0xba4), 0x48) < 64) || !(M(s32, a0, 0x4c) < 64))) {
             func_019332A8(a0);
         }

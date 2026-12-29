@@ -21,10 +21,10 @@ typedef struct  {
     s32 floor;
     s32 extra;
 } Obj1CD498;
-extern s32 D_00239E84;
+extern s32 gMapSphereHitMask;
 extern u8 mapPolyHitFlags;
 extern void FldObjMoveCmdUpdate(Obj1CD498 *o, s32 extra);
-extern s32 func_001DE748(f32 *pos, f32 *vel, f32 radius);
+extern s32 MapSphereMove(f32 *pos, f32 *vel, f32 radius);
 extern void PartyMemberSelectMotion(Obj1CD498 *o, f32 speed);
 extern void PartyMemberFaceVelocity(Obj1CD498 *o);
 extern void ObjMotionHoldEndPartyModel(Model1CD498 *model);
@@ -65,8 +65,8 @@ void func_001CD498(Obj1CD498 *o) {
                 touch |= 4;
             }
             if (touch != 0) {
-                D_00239E84 = touch;
-                o->floor = func_001DE748(o->model->pos, &o->velX, 40.0f);
+                gMapSphereHitMask = touch;
+                o->floor = MapSphereMove(o->model->pos, &o->velX, 40.0f);
                 o->unk5 = mapPolyHitFlags;
             }
         }

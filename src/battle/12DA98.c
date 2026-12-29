@@ -28,23 +28,23 @@ typedef struct {
     f32 fade;               /* +0xC */
 } Unit0012DA98;
 
-extern Cloud0012DA98 D_0016E9D8[];
-extern u8 D_00161AC0[];
+extern Cloud0012DA98 fxCastAuras[];
+extern u8 btlFxTexList[];
 extern u8 D_00167E68[];
-extern void func_001191E8(Sprite0012DA98 *, void *, f32, f32, f32, f32);
+extern void BtlSpriteDraw3d(Sprite0012DA98 *, void *, f32, f32, f32, f32);
 
 /* Draws the thirty-two motes rising around a unit. */
-void func_0012DA98(Unit0012DA98 *unit) {
+void FxCastMotesDraw(Unit0012DA98 *unit) {
     Sprite0012DA98 sprite;
     Mote0012DA98 *mote;
     Cloud0012DA98 *cloud;
     s32 i;
 
-    cloud = &D_0016E9D8[unit->id];
+    cloud = &fxCastAuras[unit->id];
     njFogDisable();
     njColorBlendingMode(0, 8);
     njColorBlendingMode(1, 10);
-    njSetTexture(D_00161AC0);
+    njSetTexture(btlFxTexList);
     njQuadTextureStart(1);
     njSetQuadTexture(7, (__fixunssfsi(unit->fade * 4278190080.0f) & 0xFF000000) | 0xFFFFFF);
     mote = cloud->mote;
@@ -59,7 +59,7 @@ void func_0012DA98(Unit0012DA98 *unit) {
             } else {
                 sprite.width = sprite.height = mote->size;
             }
-            func_001191E8(&sprite, D_00167E68, mote->x, mote->y + mote->rise, mote->z, 0.0f);
+            BtlSpriteDraw3d(&sprite, D_00167E68, mote->x, mote->y + mote->rise, mote->z, 0.0f);
     }
     njQuadTextureEnd();
     njColorBlendingMode(0, 8);

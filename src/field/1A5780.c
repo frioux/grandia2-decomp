@@ -1,20 +1,14 @@
 #include "common.h"
+#include "field_member.h"
 
-typedef struct {
-    u8 pad0[0x4D];
-    s8 kind[6];
-    s8 value[6];
-    u8 pad59[0x13];
-} Member;
 
-extern Member *gMembers;
+void MenuDrawSetSkill(s32 item, s32 index, s32 row);
 
-void MenuDrawSetSkill(s32 kind, s32 value, s32 row);
-
+/* draws the set skills a member has put into their first `count` slots */
 void MenuDrawMemberSets(s32 member, s32 row, s32 count) {
     s32 i;
     s32 n;
-    Member *m = &gMembers[member];
+    SaveMember *m = &gMembers[member];
 
     /* the two arms are the same and emit nothing; the disc's registers need
      * them (found by the permuter) */
@@ -24,7 +18,7 @@ void MenuDrawMemberSets(s32 member, s32 row, s32 count) {
         n = count;
     }
     for (i = 0; i < n; i++) {
-        Member *p = m;
-        MenuDrawSetSkill(m->kind[i], p->value[i], row++);
+        SaveMember *p = m;
+        MenuDrawSetSkill(m->skillItem[i], p->skillNo[i], row++);
     }
 }

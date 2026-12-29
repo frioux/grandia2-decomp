@@ -5,17 +5,17 @@ typedef struct {
     u8 pad10[0x1C];
 } Unk164BAC;
 
-extern f32 D_00164B60[];
-extern Unk164BAC D_00164BAC[];
+extern f32 btlLightSun[];
+extern Unk164BAC btlPointLightColours[];
 
-void func_00121B18(s32 i, f32 x, f32 y, f32 z, f32 w) {
+void EnvLightSetColor(s32 i, f32 x, f32 y, f32 z, f32 w) {
     f32 *v;
 
     if (i >= 0) {
         if (i < 0x10) {
-            v = &D_00164BAC[i].x;
+            v = &btlPointLightColours[i].x;
         } else {
-            v = D_00164B60;
+            v = btlLightSun;
         }
         *v++ = x;
         *v++ = y;

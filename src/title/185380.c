@@ -4,7 +4,7 @@
 /* skips blanks, an '=' and the blanks after it */
 
 /* reads a decimal number */
-s8 *func_00185380(s8 *text, s32 *value) {
+s8 *IniReadDecimal(s8 *text, s32 *value) {
     s32 number = 0;
     s32 zero = '0';
 
@@ -18,7 +18,7 @@ s8 *func_00185380(s8 *text, s32 *value) {
 
 
 /* reads a hexadecimal number */
-s8 *func_00185400(s8 *s, s32 *value) {
+s8 *IniReadHex(s8 *s, s32 *value) {
     s32 n = 0;
 
     while (isxdigit(*s)) {

@@ -8,7 +8,7 @@ extern s32 func_017B0058(s32, s32);
 extern s32 func_017B0780();
 extern s32 func_017B0950();
 
-void func_017B0228(s32 a0) {
+void FxMod17BUpdate(s32 a0) {
     s32 pad4;
     s32 v8;
     s32 vC;
@@ -43,7 +43,7 @@ void func_017B0228(s32 a0) {
         M(s32, a0, 0x8)++;
     case 4:
         M(s32, M(s32, v8, 0x8), 0x18) = ((M(s32, M(s32, v8, 0x8), 0x18)) + 0x200);
-        func_00117C88(M(s32, v8, 0x8), 4, -2);
+        ModelTreeScrollUv(M(s32, v8, 0x8), 4, -2);
         if (M(s32, a0, 0xc) < 32) {
             if (M(f32, v8, 0x4) < 1.0f) {
                 M(f32, v8, 0x4) = (M(f32, v8, 0x4) + 0.05f);
@@ -59,7 +59,7 @@ void func_017B0228(s32 a0) {
                 M(s32, M(s32, a0, 0x18), 0x50)++;
                 M(s32, M(s32, a0, 0x18), 0x54) = 0;
             } else if (M(s32, a0, 0xc) == 95) {
-                func_0011CE28(M(s32, a0, 0x18), vC, 0);
+                BtlHitResolve(M(s32, a0, 0x18), vC, 0);
             }
         } else if (M(s32, a0, 0xc) < 127) {
             if (0.0f < M(f32, v8, 0x4)) {

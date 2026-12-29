@@ -40,14 +40,14 @@ typedef struct {
     s32 size;
 } Info;
 
-extern s32 D_0023A38C;
+extern s32 gSaveImageData;
 
 s32 SaveFileAnalyze(void) {
     Info info;
     s32 result = mcAnalyzeSaveImage(&info, gSaveFileBuffer);
 
     if (result == 0) {
-        D_0023A38C = info.size;
+        gSaveImageData = info.size;
         return 0;
     }
     return result;

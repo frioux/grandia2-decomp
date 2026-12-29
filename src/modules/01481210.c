@@ -8,9 +8,9 @@ extern u8 btlCameraShotPtr[];
 extern s32 func_014806B0(s32, s32);
 extern s32 func_01481930(s32, s32, s32);
 extern s32 func_014820E0(s32);
-extern s32 func_014827A8();
-extern s32 func_014829E0();
-extern s32 func_01482B28();
+extern s32 BtlMod148CameraShot3();
+extern s32 BtlMod148CameraShot2();
+extern s32 BtlMod148CameraShot4();
 
 void func_01481210(s32 a0, s32 a1) {
     s32 v8;
@@ -31,12 +31,12 @@ void func_01481210(s32 a0, s32 a1) {
     case 1:
         switch (M(s32, a1, 0x30)) {
         case 0:
-            CameraStart(0, 0, M(s32, a0, 0x18), func_014829E0);
+            CameraStart(0, 0, M(s32, a0, 0x18), BtlMod148CameraShot2);
             M(s32, a1, 0x30)++;
             break;
         case 1:
-            func_0010D370(M(s32, a0, 0x18), 7, 0.0f);
-            func_0010D370(M(s32, a0, 0x18), 1, 1.0f);
+            BtlUnitsSetSpeed(M(s32, a0, 0x18), 7, 0.0f);
+            BtlUnitsSetSpeed(M(s32, a0, 0x18), 1, 1.0f);
             M(s32, M(s32, a0, 0x18), 0x50)++;
             M(s32, M(s32, a0, 0x18), 0x54) = 0;
             M(s32, a1, 0x30)++;
@@ -59,12 +59,12 @@ void func_01481210(s32 a0, s32 a1) {
             v8 = ((*(s32 *)btlUnitsPtr) + ((M(s32, M(s32, a0, 0x18), 0x58)) * 0x254));
             vC = (v8 + 0x108);
             *(s32 *)vC = a0;
-            CameraStart(0, 0, (((M(s32, M(s32, a0, 0x18), 0x58)) * 0x254) + (*(s32 *)btlUnitsPtr)), func_014827A8);
+            CameraStart(0, 0, (((M(s32, M(s32, a0, 0x18), 0x58)) * 0x254) + (*(s32 *)btlUnitsPtr)), BtlMod148CameraShot3);
             M(s32, a1, 0x30)++;
             break;
         case 1:
-            func_0010D370(M(s32, a0, 0x18), 7, 0.0f);
-            func_0010D370(M(s32, a0, 0x18), 2, 1.0f);
+            BtlUnitsSetSpeed(M(s32, a0, 0x18), 7, 0.0f);
+            BtlUnitsSetSpeed(M(s32, a0, 0x18), 2, 1.0f);
             M(s32, M(s32, a0, 0x18), 0x50)++;
             M(s32, M(s32, a0, 0x18), 0x54) = 0;
             M(s32, a1, 0x2c) = 0;
@@ -93,7 +93,7 @@ void func_01481210(s32 a0, s32 a1) {
             }
             if (M(s32, a1, 0x2c) == 145) {
                 SePlayHeld(0x592, 0);
-                CameraStart(0, 195, (((M(s32, M(s32, a0, 0x18), 0x58)) * 0x254) + (*(s32 *)btlUnitsPtr)), func_01482B28);
+                CameraStart(0, 195, (((M(s32, M(s32, a0, 0x18), 0x58)) * 0x254) + (*(s32 *)btlUnitsPtr)), BtlMod148CameraShot4);
                 M(s32, a1, 0x2c) = 0;
                 M(s32, a1, 0x28)++;
             }
@@ -107,7 +107,7 @@ void func_01481210(s32 a0, s32 a1) {
         if (M(s32, a1, 0x34) > 0) {
             func_014820E0(a1);
         } else {
-            func_0011DEB0(M(s32, a0, 0x18), 0);
+            BtlUnitHitAreaTargets(M(s32, a0, 0x18), 0);
             CameraStart(1, 128, 0, 0);
             M(s32, a0, 0x8)++;
             M(s32, a1, 0x28)++;

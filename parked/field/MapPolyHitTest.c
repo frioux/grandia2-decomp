@@ -11,7 +11,7 @@ typedef struct Tri {
 extern s32 gMapCollFlags;
 
 f32 InvSqrt(f32);
-void func_00232F68(f32 *, f32 *, f32 *, u32);
+void DbgDrawTriangle(f32 *, f32 *, f32 *, u32);
 
 s32 MapPolyHitTest(f32 *pos, f32 *move, f32 r, Tri *t) {
     f32 a[4];
@@ -137,7 +137,7 @@ s32 MapPolyHitTest(f32 *pos, f32 *move, f32 r, Tri *t) {
         b[0] = e2x + t->v0[0];
         b[1] = e2y + t->v0[1];
         b[2] = e2z + t->v0[2];
-        func_00232F68(v0, a, b, 0xFF00C0C0);
+        DbgDrawTriangle(v0, a, b, 0xFF00C0C0);
     }
     return 1;
 }

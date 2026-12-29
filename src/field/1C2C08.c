@@ -20,8 +20,8 @@ typedef struct {
 #define sysMemset ((void *(*)(void *, s32, s32))*(s32 *)memsetSlot)
 
 extern s32 gMenuStrings[];
-extern s32 D_00238948[];
-extern s32 D_00238968[];
+extern s32 gShopSellTexts[];
+extern s32 gShopSellConfirmTexts[];
 extern NJS_TEXLIST gMenuTextTexList;
 extern s32 gShopListTop;
 extern u8 *gShopData;
@@ -157,12 +157,12 @@ void ShopSetupText(s32 screen) {
         ShopBuildSellLists();
         for (i = 0; i < 6; i++) {
             if (i == 0) {
-                TextDrawSjis(D_00238948[0], &gMenuTextTexList, 0xF, 0x80);
+                TextDrawSjis(gShopSellTexts[0], &gMenuTextTexList, 0xF, 0x80);
             } else {
-                TextDrawSjisProportional(D_00238948[i], &gMenuTextTexList, 0xF + i, 0x80);
+                TextDrawSjisProportional(gShopSellTexts[i], &gMenuTextTexList, 0xF + i, 0x80);
             }
         }
-        TextDrawSjisProportional(D_00238948[6], &gMenuTextTexList, 0, 0x200);
+        TextDrawSjisProportional(gShopSellTexts[6], &gMenuTextTexList, 0, 0x200);
         ShopDrawItemNames(gShopListTop, sellCategory);
         break;
     case 0xA210:
@@ -171,8 +171,8 @@ void ShopSetupText(s32 screen) {
         MenuDrawItemDescription(gMenuItemLists[(sellCategory << 8) + sellSelected], 0);
         break;
     case 0xA220:
-        TextDrawSjisProportional(D_00238968[0], &gMenuTextTexList, 0x19, 0x40);
-        TextDrawSjisProportional(D_00238968[1], &gMenuTextTexList, 0x1A, 0x40);
+        TextDrawSjisProportional(gShopSellConfirmTexts[0], &gMenuTextTexList, 0x19, 0x40);
+        TextDrawSjisProportional(gShopSellConfirmTexts[1], &gMenuTextTexList, 0x1A, 0x40);
         break;
     }
 }

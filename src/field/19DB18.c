@@ -2,19 +2,20 @@
 #include "field_msg.h"
 
 /* The sound the field keeps running (number 0: none), its handle and volume. */
-extern s32 D_002467DC;
-extern s32 D_002467E0;
-extern s32 D_002467E4;
+extern s32 gSndAmbientNumber;
+extern s32 gSndAmbientHandle;
+extern s32 gSndAmbientVolume;
 
-extern char D_0023FFE0[];
+extern char gSndPlayErrorText[];
 
 s32 SndAssign(s32 handle, s32 sound);
 void NoteLogAdd(s32 code, char *note);
 
+/* loads the ambient sound again after it was stopped */
 s32 SndResumeAmbient(void) {
-    if (D_002467DC != 0) {
-        SndAssign(D_002467E0, D_002467DC);
-        SndSetVolume(D_002467E0, D_002467E4, 0);
+    if (gSndAmbientNumber != 0) {
+        SndAssign(gSndAmbientHandle, gSndAmbientNumber);
+        SndSetVolume(gSndAmbientHandle, gSndAmbientVolume, 0);
     } else {
         return 0;
     }
@@ -25,15 +26,15 @@ s32 SndResumeAmbient(void) {
 s32 SndAmbientTick(void) {
     SdStatus status;
 
-    if (D_002467DC == 0) {
+    if (gSndAmbientNumber == 0) {
         return 1;
     }
-    if (sdGetStatus(D_002467E0, &status) < 0) {
+    if (sdGetStatus(gSndAmbientHandle, &status) < 0) {
         NoteLogAdd(0x70001, 0);
         return 1;
     }
     if (status.result == 10 || status.result == 11) {
-        sdStop(D_002467E0);
+        sdStop(gSndAmbientHandle);
         SndResumeAmbient();
         return 0;
     }
@@ -41,7 +42,7 @@ s32 SndAmbientTick(void) {
         return 0;
     }
     if (status.state == SD_READY) {
-        SndPlay(D_002467E0, D_002467DC);
+        SndPlay(gSndAmbientHandle, gSndAmbientNumber);
         return 1;
     }
 }
@@ -51,7 +52,7 @@ s32 SndPlay(s32 handle, s32 sound) {
     struct {
         s32 handle;
         s32 sound;
-        s32 unk8, unkC, unk10;
+        s32 volume, pan, unk10;
     } request;
     s32 error;
     s32 bad;
@@ -64,19 +65,19 @@ s32 SndPlay(s32 handle, s32 sound) {
         bad++;
     }
     if (bad) {
-        func_00207828(0x70002, D_0023FFE0);
+        NoteLogAdd(0x70002, gSndPlayErrorText);
         return -1;
     }
     request.sound = sound;
     request.handle = handle;
-    request.unk8 = 0;
-    request.unkC = 0;
+    request.volume = 0;
+    request.pan = 0;
     request.unk10 = 0;
     error = sdPlayFn(&request);
     if (error == 0) {
         return 0;
     }
     sdStopFn(handle);
-    func_00207828(0x70002, 0);
+    NoteLogAdd(0x70002, 0);
     return error;
 }

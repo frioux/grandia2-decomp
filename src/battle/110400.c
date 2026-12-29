@@ -1,7 +1,7 @@
 #include "common.h"
 #include "battle.h"
 
-extern s32 D_0016CB34;
+extern s32 btlVoiceStream;
 
 static inline void Play(s32 handle, s32 sound) {
     SdPlayRequest request = { handle, sound, 0, 0, 0 };
@@ -12,8 +12,8 @@ static inline void Play(s32 handle, s32 sound) {
 }
 
 void VoicePlayStored(void) {
-    if (D_0016CB34 != 0) {
-        Play(SOUND_HANDLE_STREAM_B, D_0016CB34);
-        D_0016CB34 = 0;
+    if (btlVoiceStream != 0) {
+        Play(SOUND_HANDLE_STREAM_B, btlVoiceStream);
+        btlVoiceStream = 0;
     }
 }

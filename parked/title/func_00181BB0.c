@@ -24,7 +24,7 @@ typedef struct {
     Point max;
 } Box;
 
-void func_00181BB0(Box *box) {
+void SetScreenScaled(Box *box) {
     f32 minx = box->min.x;
     f32 maxx = box->max.x;
     f32 miny = box->min.y;
@@ -39,5 +39,5 @@ void func_00181BB0(Box *box) {
     box->max.y = maxy;
     box->min.x = minx;
     box->min.y = miny;
-    (*(s32 (**)(Box *))njSetScreenSlot)(box);
+    (*(void (**)(Box *))njSetScreenSlot)(box);
 }

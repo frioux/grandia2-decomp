@@ -2,39 +2,39 @@
 #include "field_border.h"
 #include "field_debug.h"
 
-extern s32 D_00236BD8;
-extern s32 D_00236BDC;
-extern s32 D_00236BC8;
-extern char *D_00236BD0[];
+extern s32 gDebugBorderCursor;
+extern s32 gDebugBorderCursorLine;
+extern s32 gDebugShowMapWalls;
+extern char *gDebugBorderSwitchNames[];
 
 void DebugBorderPage(void) {
-    if (gFieldPad->held & 0x200) {
-        if (gFieldPad->pressed & 0x10) {
-            D_00236BD8 -= 1;
+    if (gFieldPad->held & PAD_Y) {
+        if (gFieldPad->pressed & PAD_UP) {
+            gDebugBorderCursor -= 1;
         }
-        if (gFieldPad->pressed & 0x20) {
-            D_00236BD8 += 1;
+        if (gFieldPad->pressed & PAD_DOWN) {
+            gDebugBorderCursor += 1;
         }
-        if (D_00236BD8 >= 2) {
-            D_00236BD8 = 0;
+        if (gDebugBorderCursor >= 2) {
+            gDebugBorderCursor = 0;
         }
-        if (D_00236BD8 < 0) {
-            D_00236BD8 = 1;
+        if (gDebugBorderCursor < 0) {
+            gDebugBorderCursor = 1;
         }
-        if (D_00236BD8 == 0) {
-            D_00236BDC = 0;
-            if (gFieldPad->pressed & 0xC0) {
-                if (D_00236BC8 != 0) {
-                    D_00236BC8 = 0;
+        if (gDebugBorderCursor == 0) {
+            gDebugBorderCursorLine = 0;
+            if (gFieldPad->pressed & (PAD_LEFT | PAD_RIGHT)) {
+                if (gDebugShowMapWalls != 0) {
+                    gDebugShowMapWalls = 0;
                 } else {
-                    D_00236BC8 = 1;
+                    gDebugShowMapWalls = 1;
                 }
             }
         }
     }
     njPrintC(0xA0002, STR_0023EEE8);
-    njPrintC((D_00236BDC + 5) | 0x10000, STR_0023EEF8);
-    njPrint(0x20005, STR_0023EF00, D_00236BD0[D_00236BC8]);
+    njPrintC((gDebugBorderCursorLine + 5) | 0x10000, STR_0023EEF8);
+    njPrint(0x20005, STR_0023EF00, gDebugBorderSwitchNames[gDebugShowMapWalls]);
 }
 
 /* draws a line through the points */

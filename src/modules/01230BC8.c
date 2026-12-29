@@ -10,8 +10,8 @@ extern s32 func_01230818(s32);
 extern s32 func_01230938(s32, s32);
 extern s32 func_012315D0(s32, s32);
 extern s32 func_01231CA0();
-extern s32 func_01232028();
-extern s32 func_01232218();
+extern s32 BtlMod123CameraShot();
+extern s32 BtlMod123CameraShot2();
 
 void func_01230BC8(s32 a0) {
     s32 v4;
@@ -28,15 +28,15 @@ void func_01230BC8(s32 a0) {
     case 0:
         switch (M(s32, a0, 0x54)) {
         case 0:
-            if (!(func_00158A78(a0))) return;
-            M(s32, a0, 0x118) = func_0010F410(0x133c);
+            if (!(BtlEnemyMoveBegin(a0))) return;
+            M(s32, a0, 0x118) = BattleAlloc(0x133c);
             v4 = M(s32, a0, 0x118);
             M(s32, v4, 0x310) = M(s32, a0, 0x58);
-            CameraStart(0, 64, a0, func_01232028);
+            CameraStart(0, 64, a0, BtlMod123CameraShot);
             M(s32, v4, 0x8) = 1;
             M(s32, a0, 0x54)++;
         case 1:
-            func_0010C1B0(a0);
+            BtlUnitTurnToTarget(a0);
             func_01230108(a0);
             if (!(M(s32, v4, 0x8))) {
                 M(s32, a0, 0x50)++;
@@ -61,7 +61,7 @@ void func_01230BC8(s32 a0) {
         case 1:
             if (KeyListFind(a0, 3, 0)) {
                 func_01230938(a0, v4);
-                CameraStart(0, 64, a0, func_01232218);
+                CameraStart(0, 64, a0, BtlMod123CameraShot2);
                 M(s32, a0, 0x104) = func_01231CA0;
                 M(s32, a0, 0x54)++;
                 SePlayHeld(0x579, 0);
@@ -76,14 +76,14 @@ void func_01230BC8(s32 a0) {
                 M(f32, v4, 0x320) = (M(f32, v4, 0x320) + (M(f32, v4, 0x32c) * 3e+01f));
                 M(f32, v4, 0x314) = (M(f32, v4, 0x314) - 3e+01f);
             } else {
-                func_0011DEB0(a0, 0);
+                BtlUnitHitAreaTargets(a0, 0);
                 M(s32, v4, 0x308) = 1;
                 njUnitVector((v4 + 0x324));
-                M(s32, v4, 0x338) = func_001217A0(0x50000);
+                M(s32, v4, 0x338) = EnvLightAlloc(0x50000);
                 v10 = UnitPartPosition(M(s32, v4, 0x310), 1);
-                func_00121A68(M(s32, v4, 0x338), *(f32 *)v10, M(f32, v10, 0x4), M(f32, v10, 0x8));
-                func_00121AB0(M(s32, v4, 0x338), 0.0f);
-                func_00125098(M(s32, v4, 0x338));
+                EnvLightSetPosition(M(s32, v4, 0x338), *(f32 *)v10, M(f32, v10, 0x4), M(f32, v10, 0x8));
+                EnvLightSetIntensity(M(s32, v4, 0x338), 0.0f);
+                EnvShadowSetLightSlot(M(s32, v4, 0x338));
                 SePlayHeld(0x57a, 0);
                 M(s32, a0, 0x4c) = 0;
                 M(s32, a0, 0x54)++;
@@ -104,14 +104,14 @@ void func_01230BC8(s32 a0) {
                 v14 = ((njCos(((M(s32, a0, 0x4c)) * 0x400)) * 0.5f) + 0.5f);
                 M(f32, v4, 0x334) = ((((((f32)(syRand())) / 32768.0f) * 0.25f) + 0.75f) * v14);
                 EnvShadowSetLightBlend((v14 * 0.9f));
-                func_00121920(0.0f, -1.0f, 0.0f, v14);
+                EnvLightBlendDirection(0.0f, -1.0f, 0.0f, v14);
             }
             if (!(func_012315D0(a0, v4) || !(M(f32, a0, 0x38) == M(f32, a0, 0x40)))) {
                 M(s32, a0, 0x104) = 0;
                 EnvShadowSetLightBlend(0.0f);
-                func_00121848(M(s32, v4, 0x330));
-                func_00121848(M(s32, v4, 0x338));
-                func_00121920(1.0f, 0.0f, 0.0f, 0.0f);
+                EnvLightFree(M(s32, v4, 0x330));
+                EnvLightFree(M(s32, v4, 0x338));
+                EnvLightBlendDirection(1.0f, 0.0f, 0.0f, 0.0f);
                 M(s32, a0, 0x4c) = 0;
                 M(s32, a0, 0x50)++;
                 M(s32, a0, 0x54) = 0;
@@ -127,11 +127,11 @@ void func_01230BC8(s32 a0) {
             M(f32, a0, 0x38) = M(f32, a0, 0x40) = 0.0f;
             M(f32, a0, 0x44) = (((f32)((u32)(M(s32, M(s32, a0, 0x28), 0x4)))) - 1.0f);
             if (*(s32 *)(*(s32 *)gSpecialBattlePtr) < 101) {
-                func_0010C988(((u8 *)v20), 1);
+                BtlFindOpenSpots(((u8 *)v20), 1);
                 M(f32, a0, 0x8c) = v20[0];
                 M(f32, a0, 0x94) = v20[1];
             }
-            func_00158C98(a0);
+            BtlEnemyStartRecovery(a0);
             func_01230818(a0);
             break;
         }

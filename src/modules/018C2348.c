@@ -8,8 +8,8 @@ typedef struct { s32 w[3]; } Block12;
 extern u8 btlUnitsPtr[];
 extern s32 func_018C28E8(s32);
 extern s32 func_018C2A40(s32);
-extern s32 func_018C2AC0(s32);
-extern s32 func_018C2E48(s32);
+extern s32 BtlMod18CMovePay(s32);
+extern s32 BtlMod18CMoveRelease(s32);
 
 void func_018C2348(s32 a0) {
     s32 v4;
@@ -24,13 +24,13 @@ void func_018C2348(s32 a0) {
     case 0:
         switch (M(s32, a0, 0x54)) {
         case 0:
-            if (!(func_018C2AC0(a0))) return;
-            M(s32, a0, 0x118) = func_0010F410(12);
+            if (!(BtlMod18CMovePay(a0))) return;
+            M(s32, a0, 0x118) = BattleAlloc(12);
             v4 = M(s32, a0, 0x118);
             M(s32, v4, 0x8) = 1;
             M(s32, a0, 0x54)++;
         case 1:
-            func_0010C460(a0, 32, 0x100);
+            BtlUnitTurnToTargetAt(a0, 32, 0x100);
             func_018C28E8(a0);
             if (!(M(s32, v4, 0x8))) {
                 M(s32, a0, 0x50)++;
@@ -44,7 +44,7 @@ void func_018C2348(s32 a0) {
         case 0:
             v10 = M(s32, a0, 0x30);
             M(s32, a0, 0x30) = M(s32, v4, 0x4);
-            v14 = func_0010C130(a0, 3, 0);
+            v14 = BtlMotionKeyTime(a0, 3, 0);
             M(s32, a0, 0x30) = v10;
             EffectLoad(M(s32, a0, 0x78), a0, v14);
             if (M(s32, a0, 0x58) != *(s32 *)a0) {
@@ -66,7 +66,7 @@ void func_018C2348(s32 a0) {
             M(s32, a0, 0x54)++;
         case 1:
             if (KeyListFind(a0, 3, 0)) {
-                func_0015E058();
+                EffectAdvanceStep();
                 M(s32, a0, 0x54)++;
             }
             break;
@@ -84,8 +84,8 @@ void func_018C2348(s32 a0) {
         M(s32, a0, 0xc0) = 1;
         M(f32, a0, 0xc8) = (((f32)(((struct { u8 pad[0x104]; struct { s16 a; u8 p[58]; } e[1]; } *)v8)->e[M(s32, a0, 0x74)].a)) * 0.0001f);
         SoundSetVolume(126, 255, 245);
-        func_0011A400(*(s32 *)a0);
-        func_018C2E48(a0);
+        BtlSchedActFinish(*(s32 *)a0);
+        BtlMod18CMoveRelease(a0);
         func_018C2A40(a0);
         break;
     }

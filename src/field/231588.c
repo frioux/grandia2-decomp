@@ -11,15 +11,15 @@ typedef struct {
     s32 unk4;
 } S249908;
 
-extern s16 D_002498AA;
-extern u16 D_0024989C;
+extern s16 gLaneGameLane;
+extern u16 gLaneGameScore;
 extern S2498B8 D_2498B8[];
 extern S249908 *D_249908[];
 extern s32 SndAlloc(s32);
 extern void SndPlay(s32, s32);
 
-s32 func_00231588(void) {
-    s32 i = D_002498AA;
+s32 LaneGameTryCatch(void) {
+    s32 i = gLaneGameLane;
     S2498B8 *e = &D_2498B8[i];
     s32 flags = e->flags;
     s32 result = 0;
@@ -28,7 +28,7 @@ s32 func_00231588(void) {
         e->flags = flags & -2;
         result = 1;
         D_249908[i]->unk4 |= 8;
-        D_0024989C++;
+        gLaneGameScore++;
         SndPlay(SndAlloc(9), 9);
     }
     return result;

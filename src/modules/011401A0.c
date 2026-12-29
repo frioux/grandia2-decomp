@@ -9,7 +9,7 @@ extern u8 btlUnitsPtr[];
 extern s32 func_01140BC0(s32);
 extern s32 func_01140E28();
 
-void func_011401A0(s32 a0) {
+void BtlMod114Move1Proc(s32 a0) {
     s32 v4;
     s32 v8;
     s32 vC;
@@ -21,15 +21,15 @@ void func_011401A0(s32 a0) {
     case 0:
         switch (M(s32, a0, 0x54)) {
         case 0:
-            if (!(func_00158A78(a0))) return;
+            if (!(BtlEnemyMoveBegin(a0))) return;
             M(s32, a0, 0x4c) = 0;
-            M(s32, a0, 0x118) = func_0010F410(40);
+            M(s32, a0, 0x118) = BattleAlloc(40);
             vC = M(s32, a0, 0x118);
             M(s32, vC, 0x10) = 1;
             M(s32, a0, 0x54)++;
         case 1:
             func_01140BC0(a0);
-            func_0010C1B0(a0);
+            BtlUnitTurnToTarget(a0);
             if (!((M(s32, a0, 0x4c) < 65) || M(s32, vC, 0x10))) {
                 M(s32, a0, 0x50)++;
                 M(s32, a0, 0x54) = 0;
@@ -50,7 +50,7 @@ void func_011401A0(s32 a0) {
             M(s32, a0, 0x34) = 0;
             M(s32, a0, 0x54)++;
         case 1:
-            if ((func_0010C130(a0, 3, 0) <= (M(f32, a0, 0x38) + 0.5f))) {
+            if ((BtlMotionKeyTime(a0, 3, 0) <= (M(f32, a0, 0x38) + 0.5f))) {
                 M(s32, a0, 0x50)++;
                 M(s32, a0, 0x54) = 0;
             }
@@ -62,22 +62,22 @@ void func_011401A0(s32 a0) {
         case 0:
             v10[0] = v10[1] = v10[2] = 0.0f;
             *(s32 *)&v10[3] = 18;
-            func_0010D8F0(a0, ((u8 *)v10), 1);
+            BtlUnitCalcModelPoints(a0, ((u8 *)v10), 1);
             M(f32, *(s32 *)vC, 0x8) = v10[0];
             M(f32, *(s32 *)vC, 0xc) = v10[1];
             M(f32, *(s32 *)vC, 0x10) = v10[2];
             M(s32, *(s32 *)vC, 0x14) = 0;
             v10[0] = v10[1] = v10[2] = 0.0f;
             *(s32 *)&v10[3] = 1;
-            func_0010D8F0(v4, ((u8 *)v10), 1);
+            BtlUnitCalcModelPoints(v4, ((u8 *)v10), 1);
             M(f32, vC, 0x20) = (njSqrt((((M(f32, v4, 0x80) - M(f32, *(s32 *)vC, 0x8)) * (M(f32, v4, 0x80) - M(f32, *(s32 *)vC, 0x8))) + ((M(f32, v4, 0x88) - M(f32, *(s32 *)vC, 0x10)) * (M(f32, v4, 0x88) - M(f32, *(s32 *)vC, 0x10))))) / 15.0f);
             M(f32, vC, 0x14) = ((v10[0] - M(f32, *(s32 *)vC, 0x8)) / M(f32, vC, 0x20));
             M(f32, vC, 0x18) = (((v10[1] - M(f32, *(s32 *)vC, 0xc)) / M(f32, vC, 0x20)) - ((M(f32, vC, 0x20) / 2.0f) * -2.0f));
             M(f32, vC, 0x1c) = ((v10[2] - M(f32, *(s32 *)vC, 0x10)) / M(f32, vC, 0x20));
             M(s32, a0, 0x104) = func_01140E28;
             M(f32, vC, 0x20) = (M(f32, vC, 0x20) - 2.0f);
-            M(s32, vC, 0x24) = PointTrailCreate(((*(s32 *)vC) + 8), 0, 16, 8, (M(f32, M(s32, *(s32 *)vC, 0x4), 0x14) * 0.5f), 0.0f);
-            func_00130518(M(s32, vC, 0x24), 0xff606080, 0x606080);
+            M(s32, vC, 0x24) = FxTrailCreate(((*(s32 *)vC) + 8), 0, 16, 8, (M(f32, M(s32, *(s32 *)vC, 0x4), 0x14) * 0.5f), 0.0f);
+            PointTrailSetColors(M(s32, vC, 0x24), 0xff606080, 0x606080);
             M(s32, a0, 0x4c) = 0;
             M(s32, a0, 0x54)++;
         case 1:
@@ -87,14 +87,14 @@ void func_011401A0(s32 a0) {
             M(f32, *(s32 *)vC, 0x10) = (M(f32, *(s32 *)vC, 0x10) + M(f32, vC, 0x1c));
             M(s32, *(s32 *)vC, 0x14) = (((M(s32, *(s32 *)vC, 0x14)) + 0x1000) & 0xffff);
             if ((((f32)((M(s32, a0, 0x4c)) + 1)) >= M(f32, vC, 0x20))) {
-                func_0011CE28(a0, v4, ((s32)((((double)(atan2f((M(f32, a0, 0x80) - M(f32, v4, 0x80)), (M(f32, a0, 0x88) - M(f32, v4, 0x88))))) * 65536.0) / 6.283184)));
+                BtlHitResolve(a0, v4, ((s32)((((double)(atan2f((M(f32, a0, 0x80) - M(f32, v4, 0x80)), (M(f32, a0, 0x88) - M(f32, v4, 0x88))))) * 65536.0) / 6.283184)));
                 M(s32, a0, 0x4c) = 0;
                 M(s32, a0, 0x54)++;
             }
             break;
         case 2:
             if (M(s32, a0, 0x4c) >= 16) {
-                func_001304C8(M(s32, vC, 0x24));
+                PointTrailFree(M(s32, vC, 0x24));
                 M(s32, a0, 0x50)++;
                 M(s32, a0, 0x54) = 0;
             }
@@ -108,7 +108,7 @@ void func_011401A0(s32 a0) {
         M(f32, a0, 0x38) = M(f32, a0, 0x40) = 0.0f;
         M(f32, a0, 0x44) = (((f32)((u32)(M(s32, M(s32, a0, 0x28), 0x4)))) - 1.0f);
         M(Block12, a0, 140) = M(Block12, a0, 128);
-        func_00158C98(a0);
+        BtlEnemyStartRecovery(a0);
         BattleFree(*(s32 *)vC);
         BattleFree(M(s32, vC, 0x4));
         BattleFree(M(s32, vC, 0x8));

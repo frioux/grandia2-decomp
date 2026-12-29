@@ -19,11 +19,11 @@ typedef struct {
     f32 pri;
 } Window180640;
 
-extern NJS_TEXLIST titleTexList;
-extern NJS_TEXANIM D_0018D628;
-extern void func_00181A08(NJS_SPRITE *, s32, f32, u32);
+extern NJS_TEXLIST titleCardTexList;
+extern NJS_TEXANIM gMenuWindowTexAnims;
+extern void DrawSprite2D(NJS_SPRITE *, s32, f32, u32);
 
-void func_00180640(Window180640 *w) {
+void MenuDrawWindowDivider(Window180640 *w) {
     NJS_SPRITE sprite;
     Argb180640 tint;
     Argb180640 white;
@@ -39,8 +39,8 @@ void func_00180640(Window180640 *w) {
     tint.r = 1.0f;
     (*(void (**)(Argb180640 *))njSetConstantMaterialSlot)(&tint);
     width = w->width;
-    sprite.tlist = &titleTexList;
-    sprite.tanim = &D_0018D628;
+    sprite.tlist = &titleCardTexList;
+    sprite.tanim = &gMenuWindowTexAnims;
     sprite.ang = 0;
     sprite.p.z = 0;
     right = width + 16.0f;
@@ -50,18 +50,18 @@ void func_00180640(Window180640 *w) {
         sprite.sx = 1.0f;
         sprite.sy = 1.0f;
         sprite.p.x = w->x - 16.0f;
-        func_00181A08(&sprite, 0x11, w->pri + 0.01f + 1.1, 0x22);
+        DrawSprite2D(&sprite, 0x11, w->pri + 0.01f + 1.1, 0x22);
         sprite.p.x = w->x + right - 16.0f;
-        func_00181A08(&sprite, 0x10, w->pri + 0.01f + 1.1, 0x22);
+        DrawSprite2D(&sprite, 0x10, w->pri + 0.01f + 1.1, 0x22);
         sprite.p.x = w->x;
         for (i = 0; i < columns; i++) {
-            func_00181A08(&sprite, 0x14, w->pri + 0.01f + 1.1, 0x22);
+            DrawSprite2D(&sprite, 0x14, w->pri + 0.01f + 1.1, 0x22);
             sprite.p.x += 16.0f;
         }
         if (w->width % 16) {
             sprite.sy = 1.0f;
             sprite.sx = (w->width % 16) * 0.0625f;
-            func_00181A08(&sprite, 0x14, w->pri + 0.01f + 1.1, 0x22);
+            DrawSprite2D(&sprite, 0x14, w->pri + 0.01f + 1.1, 0x22);
             sprite.p.x += 16.0f;
         }
     }
@@ -72,13 +72,13 @@ void func_00180640(Window180640 *w) {
         rows = (s32)(w->height * 0.0625f) - 2;
         sprite.sy = 1.0f;
         for (i = 0; i < rows; i++) {
-            func_00181A08(&sprite, 0x15, w->pri + 0.01f + 1.1, 0x22);
+            DrawSprite2D(&sprite, 0x15, w->pri + 0.01f + 1.1, 0x22);
             sprite.p.y += 16.0f;
         }
         if (w->height % 16) {
             sprite.sx = 1.0f;
             sprite.sy = (w->height % 16) * 0.0625f;
-            func_00181A08(&sprite, 0x15, w->pri + 0.01f + 1.1, 0x22);
+            DrawSprite2D(&sprite, 0x15, w->pri + 0.01f + 1.1, 0x22);
             sprite.p.y += 16.0f;
         }
     }

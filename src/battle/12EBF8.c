@@ -11,31 +11,31 @@ typedef struct {
     s32 id;
 } Unk12EB70;
 
-extern Unk16E9D8 D_0016E9D8[];
+extern Unk16E9D8 fxCastAuras[];
 extern s32 btlPhase;
-extern void func_0012D358(Unk12EB70 *);
-extern void func_0012DA98(Unk12EB70 *);
-extern void func_0012E010(Unk12EB70 *);
-extern void func_0012E358(Unk12EB70 *);
-extern void func_0012E6E8(Unk12EB70 *);
+extern void FxCastAuraDraw(Unk12EB70 *);
+extern void FxCastMotesDraw(Unk12EB70 *);
+extern void FxStatusIconsDraw(Unk12EB70 *);
+extern void FxFailLabelDraw(Unk12EB70 *);
+extern void FxStoredDamageMarkDraw(Unk12EB70 *);
 
-void func_0012EBF8(Unk12EB70 *p) {
+void FxUnitDraw(Unk12EB70 *p) {
     if (btlPhase != 0x80) {
         return;
     }
-    if (D_0016E9D8[p->id].state > 0) {
-        switch (D_0016E9D8[p->id].state) {
+    if (fxCastAuras[p->id].state > 0) {
+        switch (fxCastAuras[p->id].state) {
         case 1:
-            func_0012D358(p);
+            FxCastAuraDraw(p);
             break;
         case 3:
-            func_0012DA98(p);
+            FxCastMotesDraw(p);
             break;
         }
     }
-    func_0012E010(p);
-    func_0012E358(p);
-    func_0012E6E8(p);
+    FxStatusIconsDraw(p);
+    FxFailLabelDraw(p);
+    FxStoredDamageMarkDraw(p);
 }
 
 typedef struct {
@@ -60,19 +60,19 @@ typedef struct {
     u32 flags;
 } Unit12ECA0;
 
-extern Trail12ECA0 *D_00165DA0;
-extern void *func_0010F410(s32);
-extern void func_0012EDF0(Unit12ECA0 *);
+extern Trail12ECA0 *fxAfterimage;
+extern void *BattleAlloc(s32);
+extern void FxAfterimageUpdate(Unit12ECA0 *);
 
 /* Starts the one trail that follows a unit, if none is running. */
-void func_0012ECA0(Unit12ECA0 *unit, s32 count, s32 arg) {
-    if (D_00165DA0 == NULL) {
+void FxAfterimageStart(Unit12ECA0 *unit, s32 count, s32 arg) {
+    if (fxAfterimage == NULL) {
         Trail12ECA0 *trail;
 
         unit->flags |= 2;
-        trail = func_0010F410(0x38);
-        D_00165DA0 = trail;
-        trail->pieces = func_0010F410(count * 0x2C);
+        trail = BattleAlloc(0x38);
+        fxAfterimage = trail;
+        trail->pieces = BattleAlloc(count * 0x2C);
         trail->count = count;
         trail->arg = arg;
         trail->unk8 = 0;
@@ -82,6 +82,6 @@ void func_0012ECA0(Unit12ECA0 *unit, s32 count, s32 arg) {
         trail->unk28 = 0.2f;
         trail->unk30 = trail->unk34 = trail->unk1C = trail->unk20 = trail->unk24 = 0.5f;
         trail->unk2C = 0.5f;
-        func_0012EDF0(unit);
+        FxAfterimageUpdate(unit);
     }
 }

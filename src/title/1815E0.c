@@ -23,7 +23,7 @@ typedef struct {
 extern Mode titleScreenScale[];
 extern s32 titleScreenScaleIndex;
 
-void func_001815E0(Shape *shape, s32 arg1, s32 arg2) {
+void DrawTriangle2DScaled(Shape *shape, s32 arg1, s32 arg2) {
     Point *point = shape->points;
     u32 i;
 
@@ -40,7 +40,7 @@ void func_001815E0(Shape *shape, s32 arg1, s32 arg2) {
     njDrawTriangle2D(shape, arg1, arg2);
 }
 
-void func_00181670(Shape *shape, s32 arg1, s32 arg2) {
+void DrawTriangle2DScaledSpriteY(Shape *shape, s32 arg1, s32 arg2) {
     Point *point = shape->points;
     u32 i;
 

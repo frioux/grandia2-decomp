@@ -98,7 +98,7 @@ typedef struct  {
 typedef struct  {
     u8 pad0[0x6C];
 } Fighter;
-extern Windows D_00240198;
+extern Windows gMenuItemWindowPlaces;
 extern Vec2f D_00240228;
 extern Six D_00240230;
 extern s32 gMenuState[];
@@ -109,16 +109,16 @@ extern s32 gMenuMemberCount;
 extern s32 gMenuRedrawFlags;
 extern s32 gMenuFrame;
 extern NJS_TEXANIM D_00237AA0[];
-extern NJS_TEXANIM D_00237FC0[];
+extern NJS_TEXANIM gMenuMemberLabelAnim[];
 extern NJS_TEXANIM gMenuDigitAnim[];
-extern NJS_TEXANIM D_00241848[];
-extern NJS_TEXANIM D_00241D60[];
+extern NJS_TEXANIM gMenuItemIconAnim[];
+extern NJS_TEXANIM gMenuMemberMarkAnim[];
 extern NJS_TEXANIM gMenuArrowAnim[];
 extern NJS_TEXLIST gMenuTexList;
 extern Window *gMovingWindows;
 extern u16 gMenuPage;
 extern Fighter *gMembers;
-extern u8 *mapModelTable;
+extern u8 *gItemTable;
 extern s32 gMenuEntryListCounts[];
 
 f32 fabsf(f32 x);
@@ -128,7 +128,7 @@ void MenuDrawMemberLevel(s32 member, f32 x, f32 y);
 void MenuDrawMemberStat(s32 member, s32 n, f32 x, f32 y);
 void MenuDrawMemberAilments(Fighter *fighter, f32 x, f32 y);
 void MenuDrawItemRow(s32 item, s32 value, f32 x, f32 y);
-void func_001BBBC8(s32 n, f32 x, f32 y);
+void MenuDrawSkillKindIcon(s32 n, f32 x, f32 y);
 void MenuDrawTextCell(NJS_TEXANIM *tanim, s32 n, f32 x, f32 y);
 void MenuDrawCell(NJS_TEXANIM *tanim, s32 n, f32 x, f32 y);
 void MenuDrawScreenIcon(s32 n, f32 x, f32 y);
@@ -140,7 +140,7 @@ extern s32 gMenuListTop;
 
 void MenuItemDrawPage(void) {
     NJS_SPRITE sprite;
-    Windows wins = D_00240198;
+    Windows wins = gMenuItemWindowPlaces;
     Vec2f tabs = D_00240228;
     s32 bank;
     s32 cursor;
@@ -166,12 +166,12 @@ void MenuItemDrawPage(void) {
     if (index != (-1)) {
         s32 item = gMenuEntryLists[(bank << 8) + index];
         if (item != 0) {
-            ItemData *data = (ItemData *) (mapModelTable + (item * 0x50));
+            ItemData *data = (ItemData *) (gItemTable + (item * 0x50));
             if (data->offset != (-1)) {
-                extra = (ItemExtra *) (mapModelTable + data->offset);
-                func_001BBBC8(extra->unk1, 40.0f, 408.0f);
+                extra = (ItemExtra *) (gItemTable + data->offset);
+                MenuDrawSkillKindIcon(extra->unk1, 40.0f, 408.0f);
             } else {
-                func_001BBBC8(0, 40.0f, 408.0f);
+                MenuDrawSkillKindIcon(0, 40.0f, 408.0f);
             }
         }
     }
@@ -189,7 +189,7 @@ void MenuItemDrawPage(void) {
             Six icons = D_00240230;
             MenuDrawCell(D_00237AA0, i + 5, tabs.x + (i * 48.0f), tabs.y);
             if (bank == i) {
-                MenuDrawCell(D_00241848, icons.v[i], wins.w[0].x + 24.0f, wins.w[0].y);
+                MenuDrawCell(gMenuItemIconAnim, icons.v[i], wins.w[0].x + 24.0f, wins.w[0].y);
                 D_00237AA0[3].texid = 1;
                 MenuDrawTextCell(D_00237AA0, 3, wins.w[0].x + 48.0f, wins.w[0].y);
             }
@@ -260,8 +260,8 @@ void MenuItemDrawPage(void) {
             D_00237AA0[3].texid = 1;
             MenuDrawTextCell(D_00237AA0, 3, wins.w[1].x + 24.0f, wins.w[1].y);
         } else {
-            MenuDrawCell(D_00241D60, icon, win->x, win->y - 48.0f);
-            MenuDrawCell(D_00237FC0, icon, win->x + 32.0f, win->y - 48.0f);
+            MenuDrawCell(gMenuMemberMarkAnim, icon, win->x, win->y - 48.0f);
+            MenuDrawCell(gMenuMemberLabelAnim, icon, win->x + 32.0f, win->y - 48.0f);
             MenuDrawCell(gMenuArrowAnim, 2, (cursor * 148.0f) + 40.0f, 120.0f - fabsf((gMenuFrame % 24) - 12.0f));
             if (gMenuPage == 0x110) {
                 for (i = 0; i < gMenuMemberCount; i++) {

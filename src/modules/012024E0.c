@@ -21,11 +21,11 @@ void func_012024E0(s32 a0) {
     case 0:
         switch (M(s32, a0, 0x54)) {
         case 0:
-            if (!(func_00158A78(a0))) {
+            if (!(BtlEnemyMoveBegin(a0))) {
                 return;
             } else {
                 CameraStart(5, 64, a0, 0);
-                M(s32, a0, 0x118) = func_0010F410(80);
+                M(s32, a0, 0x118) = BattleAlloc(80);
                 v8 = M(s32, a0, 0x118);
                 M(s32, v8, 0x20) = 1;
                 M(s32, a0, 0x4c) = 0;
@@ -33,7 +33,7 @@ void func_012024E0(s32 a0) {
             }
         case 1:
             func_01202018(a0);
-            func_0010C1B0(a0);
+            BtlUnitTurnToTarget(a0);
             if (!((M(s32, a0, 0x4c) < 65) || M(s32, v8, 0x20))) {
                 M(s32, a0, 0x50)++;
                 M(s32, a0, 0x54) = 0;
@@ -67,9 +67,9 @@ void func_012024E0(s32 a0) {
             M(f32, M(s32, v8, 0x8), 0x10) = M(f32, M(s32, v8, 0x10), 0x10) = M(f32, a0, 0x88);
             M(s32, M(s32, v8, 0x8), 0x18) = M(s32, M(s32, v8, 0x10), 0x18) = M(s32, a0, 0xa8);
             M(f32, v8, 0x28) = M(f32, v8, 0x2c) = M(f32, v8, 0x30) = 0.0f;
-            M(s32, v8, 0x44) = func_001217A0(0x10000);
-            func_00121B18(M(s32, v8, 0x44), 1.0f, 1.0f, 0.0f, 0.3f);
-            func_00121B68(M(s32, v8, 0x44), 2e+02f, 3e+02f);
+            M(s32, v8, 0x44) = EnvLightAlloc(0x10000);
+            EnvLightSetColor(M(s32, v8, 0x44), 1.0f, 1.0f, 0.0f, 0.3f);
+            EnvLightSetRange(M(s32, v8, 0x44), 2e+02f, 3e+02f);
             M(s32, a0, 0x28) = *(s32 *)v8;
             M(s32, a0, 0x2c) = 0;
             M(s32, a0, 0x30) = M(s32, a0, 0x34) = M(s32, v8, 0x4);
@@ -84,8 +84,8 @@ void func_012024E0(s32 a0) {
             break;
         case 2:
             if (M(s32, a0, 0x4c) == 40) {
-                func_00121848(M(s32, v8, 0x44));
-                func_0011DEB0(a0, 0);
+                EnvLightFree(M(s32, v8, 0x44));
+                BtlUnitHitAreaTargets(a0, 0);
                 M(s32, a0, 0x50)++;
                 M(s32, a0, 0x54) = 0;
             }
@@ -101,11 +101,11 @@ void func_012024E0(s32 a0) {
             M(f32, a0, 0x38) = M(f32, a0, 0x40) = 0.0f;
             M(f32, a0, 0x44) = (((f32)((u32)(M(s32, M(s32, a0, 0x28), 0x4)))) - 1.0f);
             if (*(s32 *)(*(s32 *)gSpecialBattlePtr) < 101) {
-                func_0010C988(((u8 *)v10), 1);
+                BtlFindOpenSpots(((u8 *)v10), 1);
                 M(f32, a0, 0x8c) = v10[0];
                 M(f32, a0, 0x94) = v10[1];
             }
-            func_00158C98(a0);
+            BtlEnemyStartRecovery(a0);
             func_01201EC0(a0);
         }
         break;

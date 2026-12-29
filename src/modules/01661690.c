@@ -14,7 +14,7 @@ void func_01661690(s32 a0, s32 a1) {
     f32 v20;
     s32 v24;
     s32 v28;
-    func_00117C88(M(s32, a1, 0xc), 0, 2);
+    ModelTreeScrollUv(M(s32, a1, 0xc), 0, 2);
     switch (M(s32, a1, 0x38)) {
     case 0:
         M(f32, a1, 0x40) = 1.0f;
@@ -44,8 +44,8 @@ void func_01661690(s32 a0, s32 a1) {
         break;
     }
     M(s32, a1, 0x3c)++;
-    func_0010D370(M(s32, a0, 0x18), 7, M(f32, a1, 0x40));
-    func_0010D370(M(s32, a0, 0x18), 2, 1.0f);
+    BtlUnitsSetSpeed(M(s32, a0, 0x18), 7, M(f32, a1, 0x40));
+    BtlUnitsSetSpeed(M(s32, a0, 0x18), 2, 1.0f);
     v8 = (a1 + 68);
     switch (*(s32 *)v8) {
     case 0:

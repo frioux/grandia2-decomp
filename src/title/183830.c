@@ -1,11 +1,11 @@
 #include "common.h"
 #include "snd_manager.h"
 
-extern Table17FBD0 D_0018C9C0;
+extern SndLimitTable gSoundLimits;
 
-s32 func_00183830(s32 key) {
+s32 SoundLimitFind(s32 key) {
     s32 i;
-    Table17FBD0 *t = &D_0018C9C0;
+    SndLimitTable *t = &gSoundLimits;
 
     for (i = 0; i < t->count; i++) {
         if (t->entries[i].key == key) {

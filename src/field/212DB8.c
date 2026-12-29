@@ -1,7 +1,7 @@
 #include "common.h"
 #include "field_camera.h"
 
-extern s32 D_00249368;
+extern s32 gCamLockFlags;
 
 FieldCamera *CamGet(void) {
     return &camField;
@@ -9,8 +9,8 @@ FieldCamera *CamGet(void) {
 
 void CamLockSet(s32 arg0, s32 arg1) {
     if (arg1 != 0) {
-        D_00249368 |= 1 << arg0;
+        gCamLockFlags |= 1 << arg0;
         return;
     }
-    D_00249368 = (s32) (D_00249368 & (~(1 << arg0)));
+    gCamLockFlags = (s32) (gCamLockFlags & (~(1 << arg0)));
 }

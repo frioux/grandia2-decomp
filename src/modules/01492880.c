@@ -4,7 +4,7 @@
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
 
-void func_01492880(s32 a0, s32 a1, s32 a2, f32 a3) {
+void FxMod149Spawn2(s32 a0, s32 a1, s32 a2, f32 a3) {
     s32 v10;
     s32 v14;
     v10 = (a0 + 0x61c);

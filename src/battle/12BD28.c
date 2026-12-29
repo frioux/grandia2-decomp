@@ -1,14 +1,14 @@
 #include "common.h"
 #include "battle.h"
 
-extern f32 D_0016D940;
-extern s32 D_0016D950;
-extern s32 D_0016D954;
-void func_0012BD28(f32 value) {
-    D_0016D940 = value;
+extern f32 envSkyColor;
+extern s32 envBackdropOverlayTex;
+extern s32 envBackdropOverlayColor;
+void EnvSkySetBrightness(f32 value) {
+    envSkyColor = value;
 }
 
-void func_0012BD38(s32 a, s32 b) {
-    D_0016D950 = a;
-    D_0016D954 = b;
+void EnvSkySetOverlay(s32 a, s32 b) {
+    envBackdropOverlayTex = a;
+    envBackdropOverlayColor = b;
 }

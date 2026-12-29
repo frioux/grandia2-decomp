@@ -6,7 +6,7 @@ typedef struct {
 } Command;
 
 extern s8 gDebugCamScriptMarks[200]; /* the edited command's text */
-extern s16 D_00236C56; /* arguments of the command being edited */
+extern s16 gDebugCamScriptArgCount; /* arguments of the command being edited */
 extern s8 gScriptArgKinds[8]; /* and each one's kind */
 
 void DebugCamScriptMarksClear(void) {
@@ -41,18 +41,18 @@ void CamScriptArgKinds(Command *command) {
     case 0x10024:
     case 0x1FFFE:
     case 0x1FFFF:
-        D_00236C56 = 0;
+        gDebugCamScriptArgCount = 0;
         break;
     case 0x10015:
         gScriptArgKinds[0] = DebugCamScriptArgKind(command->arg[0], 0);
-        D_00236C56 = 1;
+        gDebugCamScriptArgCount = 1;
         break;
     case 0x10021:
     case 0x10022:
     case 0x10046:
     case 0x10047:
         gScriptArgKinds[0] = DebugCamScriptArgKind(command->arg[0], 1);
-        D_00236C56 = 1;
+        gDebugCamScriptArgCount = 1;
         break;
     case 0x10011:
     case 0x10012:
@@ -61,7 +61,7 @@ void CamScriptArgKinds(Command *command) {
         gScriptArgKinds[0] = DebugCamScriptArgKind(command->arg[0], 0);
         gScriptArgKinds[1] = DebugCamScriptArgKind(command->arg[1], 0);
         gScriptArgKinds[2] = DebugCamScriptArgKind(command->arg[2], 0);
-        D_00236C56 = 3;
+        gDebugCamScriptArgCount = 3;
         break;
     case 0x10061:
     case 0x10062:
@@ -69,7 +69,7 @@ void CamScriptArgKinds(Command *command) {
         gScriptArgKinds[1] = DebugCamScriptArgKind(command->arg[1], 0);
         gScriptArgKinds[2] = DebugCamScriptArgKind(command->arg[2], 0);
         gScriptArgKinds[3] = DebugCamScriptArgKind(command->arg[3], 0);
-        D_00236C56 = 4;
+        gDebugCamScriptArgCount = 4;
         break;
     case 0x10023:
         gScriptArgKinds[0] = DebugCamScriptArgKind(command->arg[0], 0);
@@ -77,7 +77,7 @@ void CamScriptArgKinds(Command *command) {
         gScriptArgKinds[2] = DebugCamScriptArgKind(command->arg[2], 0);
         gScriptArgKinds[3] = DebugCamScriptArgKind(command->arg[3], 1);
         gScriptArgKinds[4] = DebugCamScriptArgKind(command->arg[4], 1);
-        D_00236C56 = 5;
+        gDebugCamScriptArgCount = 5;
         break;
     case 0x10031:
     case 0x10032:
@@ -93,7 +93,7 @@ void CamScriptArgKinds(Command *command) {
         gScriptArgKinds[2] = DebugCamScriptArgKind(command->arg[2], 1);
         gScriptArgKinds[3] = DebugCamScriptArgKind(command->arg[3], 1);
         gScriptArgKinds[4] = DebugCamScriptArgKind(command->arg[4], 1);
-        D_00236C56 = 5;
+        gDebugCamScriptArgCount = 5;
         break;
     case 0x10034:
     case 0x10035:
@@ -104,7 +104,7 @@ void CamScriptArgKinds(Command *command) {
         gScriptArgKinds[3] = DebugCamScriptArgKind(command->arg[3], 1);
         gScriptArgKinds[4] = DebugCamScriptArgKind(command->arg[4], 1);
         gScriptArgKinds[5] = DebugCamScriptArgKind(command->arg[5], 1);
-        D_00236C56 = 6;
+        gDebugCamScriptArgCount = 6;
         break;
     }
 }

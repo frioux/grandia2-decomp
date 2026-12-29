@@ -197,7 +197,7 @@ class Engine:
             found = modules.index()
             for name, group in found["functions"].items():
                 for symbol, address in found["libgcc"].get(str(group["module"]), {}).items():
-                    symbols[f"func_{name}/{symbol}"] = address
+                    symbols[f"{modules.name_of(name)}/{symbol}"] = address
         self._write("".join(f"S {n} {a:x}\n" for n, a in symbols.items()).encode())
 
     def _write(self, data):

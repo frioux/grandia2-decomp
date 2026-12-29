@@ -19,7 +19,7 @@ typedef struct EntryList {
 
 extern EntryList *gMapPolyList;
 extern u8 *gFieldWorkBuffer;
-extern s32 D_00239E84;
+extern s32 gMapSphereHitMask;
 extern s32 mapPolyHitFlags;
 
 void VecCopyColl(VuVec4 *, VuVec4 *);
@@ -62,7 +62,7 @@ s32 func_001DDB48(VuVec4 *pos, VuVec4 *v) {
     gMapPolyList->count = 0;
     MapCollCellAt(&half, 100.0f);
     mapPolyHitFlags = 0;
-    if (D_00239E84 & 1) {
+    if (gMapSphereHitMask & 1) {
         n = gMapPolyList->count;
         for (i = 0; i < n; i++) {
             Entry *t = &gMapPolyList->items[i];

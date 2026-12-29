@@ -20,15 +20,15 @@ typedef struct {
     s32 points;
 } Pack1C9F40;
 
-extern Set1C9F40 *D_0023A380;
-extern Skill1C9F40 *D_0023A37C;
+extern Set1C9F40 *gMemberSkillTable;
+extern Skill1C9F40 *gSkillTable;
 extern Pack1C9F40 *gSaveData;
 extern s32 ScriptVarCompare(s32 a, s32 b, s32 value, s32 op);
 
 /* raise the level of a member's skill */
 s32 MemberSkillLevelUp(s16 member, s16 slot) {
-    Set1C9F40 *sets = D_0023A380;
-    Skill1C9F40 *skills = D_0023A37C;
+    Set1C9F40 *sets = gMemberSkillTable;
+    Skill1C9F40 *skills = gSkillTable;
     Pack1C9F40 *pack = gSaveData;
     s32 level;
 
@@ -47,7 +47,7 @@ s32 MemberSkillLevelUp(s16 member, s16 slot) {
     pack->points -= skills->cost[sets->slot[slot].level];
     sets->slot[slot].level++;
     if (member == 3) {
-        sets = D_0023A380;
+        sets = gMemberSkillTable;
         sets += 7;
         sets->slot[slot].level++;
     }

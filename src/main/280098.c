@@ -13,8 +13,8 @@ typedef union {
         u32 msw;
     } parts;
 } ieee_double_shape_type;
-extern const s32 D_003FED60[];
-extern const s32 D_003FEE68[];
+extern const s32 two_over_pi[];
+extern const s32 npio2_hw[];
 s32 __ieee754_rem_pio2(double x, double *y) {
     double z, w, t, r, fn;
     double tx[3];
@@ -60,7 +60,7 @@ s32 __ieee754_rem_pio2(double x, double *y) {
         fn = (double)n;
         r = t - fn * 1.57079632673412561417e+00;
         w = fn * (6.07710050650619224932e-11);
-        if (n < 32 && ix != D_003FEE68[n - 1]) {
+        if (n < 32 && ix != npio2_hw[n - 1]) {
             y[0] = r - w;
         } else {
             u32 high;
@@ -108,7 +108,7 @@ s32 __ieee754_rem_pio2(double x, double *y) {
     tx[2] = z;
     nx = 3;
     while (tx[nx - 1] == 0.00000000000000000000e+00) nx--;
-    n = __kernel_rem_pio2(tx, y, e0, nx, 2, D_003FED60);
+    n = __kernel_rem_pio2(tx, y, e0, nx, 2, two_over_pi);
     if (hx < 0) {
         y[0] = -y[0];
         y[1] = -y[1];

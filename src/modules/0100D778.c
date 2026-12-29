@@ -18,7 +18,7 @@ void func_0100D778(s32 a0) {
     M(s32, v8, 0x8) = 0;
     vC = M(s32, a0, 0x120);
     v10[0] = M(s32, vC, 0x28);
-    M(Block52, v8, 36) = *(Block52 *)(func_0010DB10(M(s32, a0, 0x20), ((u8 *)v10)));
+    M(Block52, v8, 36) = *(Block52 *)(ModelNodeGet(M(s32, a0, 0x20), ((u8 *)v10)));
     M(s32, v8, 0x54) = 0;
     M(s32, v8, 0x24) = ((M(s32, v8, 0x24)) & 0xfffffff8);
     M(f32, v8, 0x2c) = M(f32, v8, 0x30) = M(f32, v8, 0x34) = 0.0f;

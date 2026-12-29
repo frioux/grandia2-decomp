@@ -26,13 +26,13 @@ typedef struct {
     f32 level;              /* +0xC8 */
 } Unit0012D820;
 
-extern Cloud0012D820 D_0016E9D8[];
+extern Cloud0012D820 fxCastAuras[];
 extern s32 btlPhase;
 extern void BattleFree(void *);
 
 /* Ages the motes around a charged unit and starts new ones. */
-void func_0012D820(Unit0012D820 *unit) {
-    Cloud0012D820 *cloud = &D_0016E9D8[unit->id];
+void FxCastMotesUpdate(Unit0012D820 *unit) {
+    Cloud0012D820 *cloud = &fxCastAuras[unit->id];
     Mote0012D820 *mote;
     s32 i;
     s32 j;

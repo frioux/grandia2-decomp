@@ -20,7 +20,7 @@ void func_01250BA8(s32 a0) {
     case 2:
         if (ArchiveReadAsync(0, 0, 0)) {
             vC = PackEntry(*(s32 *)(*(s32 *)btlReadBufferPtr), 0);
-            *(s32 *)v4 = func_0010F748(((u8 *)&vC));
+            *(s32 *)v4 = BtlChunkUnpackAlloc(((u8 *)&vC));
             M(s32, v4, 0x4) = PackEntryCopy(*(s32 *)(*(s32 *)btlReadBufferPtr), 1);
             M(s32, v4, 0x10)++;
         }
@@ -32,10 +32,10 @@ void func_01250BA8(s32 a0) {
         break;
     case 4:
         v10[0] = PackEntry(*(s32 *)(*(s32 *)btlReadBufferPtr), 4);
-        M(s32, v4, 0xc) = func_0010F748(((u8 *)v10));
-        M(s32, v4, 0x8) = func_0010F748(((u8 *)v10));
+        M(s32, v4, 0xc) = BtlChunkUnpackAlloc(((u8 *)v10));
+        M(s32, v4, 0x8) = BtlChunkUnpackAlloc(((u8 *)v10));
         *(s32 *)(M(s32, v4, 0x8)) = ((*(s32 *)(M(s32, v4, 0x8))) & 0xfffffff8);
-        func_0010F878(*(s32 *)(*(s32 *)btlReadBufferPtr), M(s32, v4, 0xc));
+        BtlTexListLoadPack(*(s32 *)(*(s32 *)btlReadBufferPtr), M(s32, v4, 0xc));
         M(s32, v4, 0x10)++;
         break;
     case 5:

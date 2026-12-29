@@ -27,9 +27,9 @@ s32 sdGetStatus(s32 handle, SdStatus *status) {
         return -9;
     }
     status->state = 0;
-    status->unk2 = 0;
-    status->unk8 = 0;
-    status->unk4 = 0;
+    status->attr = 0;
+    status->userVolume = 0;
+    status->volume = 0;
     status->position = -1;
     status->type = -1;
     h = sdFindHandle(handle);
@@ -40,10 +40,10 @@ s32 sdGetStatus(s32 handle, SdStatus *status) {
     if (h->state == 3) {
         status->position = h->position;
     }
-    status->unk2 = h->attr;
+    status->attr = h->attr;
     status->type = h->type;
-    status->unk8 = h->userVolume;
-    status->unk4 = h->userVolume;
+    status->userVolume = h->userVolume;
+    status->volume = h->userVolume;
     switch (h->type) {
     case 5:
     case 10:

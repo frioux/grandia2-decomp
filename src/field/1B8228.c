@@ -2,7 +2,7 @@
 
 extern u16 gMsgState;
 extern u16 *evtMsgTileGrid;
-extern s8 D_00237408[];
+extern s8 gEvtMsgTileKindTable[];
 extern s8 evtMsgTilePieceTable[];
 extern s8 evtMsgTileMergeTable[];
 extern s8 evtMsgTileJunctionTable[];
@@ -49,7 +49,7 @@ void EvtMsgTilePut(s32 x, s32 y, u16 kind) {
     hi = ((gMsgState & 0xF000) == 0xE000) ? 0x40 : 0;
     c = evtMsgTileGrid[y * 40 + x];
     if (c >= 0x21) c = 0x21;
-    c = D_00237408[c];
+    c = gEvtMsgTileKindTable[c];
     if (c == 0) {
         s0 = kind;
     } else {
@@ -62,12 +62,12 @@ void EvtMsgTilePut(s32 x, s32 y, u16 kind) {
         if (down >= 0x21) down = 0x21;
         if (left >= 0x21) left = 0x21;
         if (right >= 0x21) right = 0x21;
-        up = D_00237408[up];
-        down = D_00237408[down];
-        left = D_00237408[left];
+        up = gEvtMsgTileKindTable[up];
+        down = gEvtMsgTileKindTable[down];
+        left = gEvtMsgTileKindTable[left];
         if (s0 == 0xFFFF) s0 = kind;
         if (c == 0x21) s0 = kind;
-        right = D_00237408[right];
+        right = gEvtMsgTileKindTable[right];
         if (s0 == 0x13) {
             m = up == 0x11;
             if (down == 0x11) m |= 2;

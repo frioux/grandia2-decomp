@@ -44,7 +44,7 @@ typedef struct Item {
     u8 *model;
 } Item;
 
-extern s32 D_002397F4;
+extern s32 gFieldInputLock;
 
 Chr *PartyMemberGet(s32);
 s32 EvtAreaGetCount(void);
@@ -61,7 +61,7 @@ void func_001F6340(void) {
     Model *leader = PartyMemberGet(0)->model;
     f32 radius = leader->radius;
     f32 *pos = leader->pos;
-    s32 off = D_002397F4 & 1;
+    s32 off = gFieldInputLock & 1;
     s32 i;
     s32 three;
     s32 flags;
@@ -87,7 +87,7 @@ void func_001F6340(void) {
         dist = sqrtf(VuVecDot(&d, &d));
         if (dist < range) {
             if (!(item->state & 2)) {
-                if (!(D_002397F4 & 1)) {
+                if (!(gFieldInputLock & 1)) {
                     SndPlayAt(SndAlloc(8), 8, item->model + 8);
                     item->time = 0;
                 }

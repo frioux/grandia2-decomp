@@ -56,7 +56,7 @@ void *FieldPartyShownAlloc(void) {
     return 0;
 }
 
-s32 func_0020B7A8(s32 id) {
+s32 FieldPartyShownFree(s32 id) {
     SlotList *list = gFieldPartyModels;
     s32 i;
     s32 count;

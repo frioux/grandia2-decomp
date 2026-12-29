@@ -36,7 +36,7 @@ void func_01A40D80(s32 a0) {
             M(s32, a0, 0x30) = M(s32, a0, 0x34) = M(s32, v4, 0x58);
             M(f32, a0, 0x38) = M(f32, a0, 0x40) = 0.0f;
             M(f32, a0, 0x44) = (((f32)((u32)(M(s32, M(s32, a0, 0x28), 0x4)))) - 1.0f);
-            func_0012D148(a0);
+            FxCastAuraStart(a0);
         }
         vC = M(s32, a0, 0x11c);
         *(s32 *)vC = M(s32, a0, 0xa8);
@@ -49,7 +49,7 @@ void func_01A40D80(s32 a0) {
             M(s32, a0, 0x6c)--;
             if ((BtlUnitMoveToward(a0, (a0 + 140), ((((f32)(M(s32, a0, 0x15c))) * 9.6f) * (*(s32 *)(*(s32 *)btlActingUnitPtr) == 12 ? M(f32, a0, 0x24c) : 0.01f)), 1e+01f, 3) || (M(s32, a0, 0x6c) <= 0))) {
                 if (*(s32 *)(*(s32 *)gSpecialBattlePtr) < 101) {
-                    func_0010C988(((u8 *)v20), 1);
+                    BtlFindOpenSpots(((u8 *)v20), 1);
                     M(f32, a0, 0x8c) = v20[0];
                     M(f32, a0, 0x94) = v20[1];
                 }
@@ -59,13 +59,13 @@ void func_01A40D80(s32 a0) {
             M(s32, a0, 0xa8) = vC;
         }
         v10 = M(s32, a0, 0x58);
-        M(s32, a0, 0x58) = func_00159610(a0, 0, 0x1004);
-        func_0010C460(a0, 32, 0x200);
+        M(s32, a0, 0x58) = AiPickTarget(a0, 0, 0x1004);
+        BtlUnitTurnToTargetAt(a0, 32, 0x200);
         M(s32, a0, 0x58) = v10;
         if (M(f32, a0, 0xc8) <= 0.0f) {
             v10 = (s32)((u8 *)&((struct { u8 pad[220]; struct { u8 b[60]; } e[1]; } *)v4)->e[M(s32, a0, 0x74)]);
             M(f32, a0, 0xc8) = M(f32, a0, 0xcc) = 0.0f;
-            func_0011A2C8(a0, 165);
+            BtlUnitSetState(a0, 165);
         }
         break;
     }

@@ -2,9 +2,9 @@
 #include "battle.h"
 
 extern f32 envShadowLightBlend;
-extern s32 D_0016D75C;
+extern s32 envShadowLightPosition;
 
-void func_00125068(void) {
+void EnvShadowInit(void) {
     envShadowLightBlend = 0;
-    D_0016D75C = 0;
+    envShadowLightPosition = 0;
 }

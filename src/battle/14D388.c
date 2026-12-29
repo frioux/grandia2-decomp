@@ -3,7 +3,7 @@
 
 extern u8 *gTutorial;
 
-void func_0014D388(void) {
+void TutorialRelease(void) {
     if (gTutorial != 0) {
         mReleaseTexture(gTutorial + 0x74);
     }

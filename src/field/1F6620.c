@@ -38,47 +38,47 @@ typedef struct Pad {
 } Pad;
 
 extern Pad *gFieldPad;
-extern s32 D_00239368;
-extern s32 D_002471AC;
-extern Item *D_002471B0;
+extern s32 gFldTreasureTaking;
+extern s32 gFldTreasureTakeFrame;
+extern Item *gFldTreasureTaken;
 
-s32 func_001F4120(Item *, s32);
+s32 FldTreasureTakeStep(Item *, s32);
 s32 MsgBlocksPlay(void);
 Chr *PartyMemberGet(s32);
 Item *FldTreasureGet(s16);
 void VecSubDirMoveCmd(Vec4 *, f32 *, u8 *);
 f32 VuVecDot(Vec4 *, Vec4 *);
-void SaveCountAdd(s32);
+void SaveItemAdd(s32);
 void MsgItemChoice(s16, s16, s16);
-void SaveWordAdd(s32);
+void SaveGoldAdd(s32);
 void MsgShowNumber(s32);
 void MsgRequest(s32, s32);
 void SaveFlagWrite(s32, s32);
 
 /* Takes what the leader reaches for, and finishes what was taken. */
-void func_001F6620(void) {
+void FldTreasureTakeUpdate(void) {
     f32 reach;
     Chr *leader;
     Item *item, *found;
     f32 best;
     s32 i;
 
-    if (D_00239368 != 0) {
-        s32 done = func_001F4120(D_002471B0, D_002471AC);
+    if (gFldTreasureTaking != 0) {
+        s32 done = FldTreasureTakeStep(gFldTreasureTaken, gFldTreasureTakeFrame);
 
-        D_002471AC++;
+        gFldTreasureTakeFrame++;
         if (done == 1) {
-            D_00239368 = 0;
-            D_002471AC = 0;
-            switch (D_002471B0->kind) {
+            gFldTreasureTaking = 0;
+            gFldTreasureTakeFrame = 0;
+            switch (gFldTreasureTaken->kind) {
             case 0:
-                if (D_002471B0->keep != 1) {
-                    D_002471B0->state &= 0xFFFE;
+                if (gFldTreasureTaken->keep != 1) {
+                    gFldTreasureTaken->state &= 0xFFFE;
                 }
                 break;
             case 1:
-                if (D_002471B0->keep != 1) {
-                    D_002471B0->state &= 0xFFFE;
+                if (gFldTreasureTaken->keep != 1) {
+                    gFldTreasureTaken->state &= 0xFFFE;
                 }
                 break;
             }
@@ -125,32 +125,32 @@ void func_001F6620(void) {
         }
     }
     if (found != 0) {
-        D_002471B0 = found;
-        D_00239368 = 1;
+        gFldTreasureTaken = found;
+        gFldTreasureTaking = 1;
         if (!(found->state & 8)) {
             switch (found->kind) {
             case 0:
                 if (found->what != 0) {
-                    SaveCountAdd(found->what);
+                    SaveItemAdd(found->what);
                 }
                 if (found->second != 0) {
-                    SaveCountAdd(found->second);
+                    SaveItemAdd(found->second);
                 }
                 if (found->third != 0) {
-                    SaveCountAdd(found->third);
+                    SaveItemAdd(found->third);
                 }
                 MsgItemChoice(found->what, found->second, found->third);
                 SaveFlagWrite(found->flag, 1);
                 found->state |= 8;
                 break;
             case 1:
-                SaveWordAdd(found->what);
+                SaveGoldAdd(found->what);
                 MsgShowNumber(found->what);
                 SaveFlagWrite(found->flag, 1);
                 found->state |= 8;
                 break;
             default:
-                D_00239368 = 0;
+                gFldTreasureTaking = 0;
                 if (found->kind == 2) {
                     MsgRequest(0x3F00, 0);
                 }

@@ -84,20 +84,20 @@ extern Model *FldTreasureModelFindById(s32);
 extern Model *ChrModelFindMotion(Body *, s32);
 extern s32 func_00225B00(void);
 extern BattleParams *gBattleParams;
-extern s32 D_00236E6C;
-extern s32 D_00236E74;
+extern s32 gFontGlyphData;
+extern s32 gFontGlyphMargins;
 extern u8 msgFaceTexList[];
 extern u8 gMenuTexList[];
 extern void *gSaveData;
 extern s32 D_0023A35C;
 extern s32 gMembers;
 extern s32 D_0023A364;
-extern s32 mapModelTable;
-extern s32 D_0023A374;
-extern s32 D_0023A378;
-extern s32 D_0023A37C;
-extern s32 D_0023A380;
-extern s32 D_0023A384;
+extern s32 gItemTable;
+extern s32 gSkillBookTable;
+extern s32 gSetSkillBookTable;
+extern s32 gSkillTable;
+extern s32 gMemberSkillTable;
+extern s32 gSetSkillTable;
 
 /* fills the block the battle overlay is given */
 void FieldBattleParamsFill(Encounter *encounter) {
@@ -165,15 +165,15 @@ void FieldBattleParamsFill(Encounter *encounter) {
     gBattleParams->data[0] = D_0023A35C;
     gBattleParams->data[1] = gMembers;
     gBattleParams->data[2] = D_0023A364;
-    gBattleParams->data[3] = mapModelTable;
-    gBattleParams->data[4] = D_0023A374;
-    gBattleParams->data[5] = D_0023A378;
-    gBattleParams->data[6] = D_0023A37C;
-    gBattleParams->data[7] = D_0023A380;
-    gBattleParams->data[8] = D_0023A384;
+    gBattleParams->data[3] = gItemTable;
+    gBattleParams->data[4] = gSkillBookTable;
+    gBattleParams->data[5] = gSetSkillBookTable;
+    gBattleParams->data[6] = gSkillTable;
+    gBattleParams->data[7] = gMemberSkillTable;
+    gBattleParams->data[8] = gSetSkillTable;
     gBattleParams->save = gSaveData;
     gBattleParams->unk20C = func_00225B00();
-    gBattleParams->unk210 = D_00236E6C;
+    gBattleParams->unk210 = gFontGlyphData;
     {
         s32 *from = (s32 *) (FldCamConfigGet() + 0x34);
 
@@ -181,5 +181,5 @@ void FieldBattleParamsFill(Encounter *encounter) {
             gBattleParams->unk214[i] = from[i];
         }
     }
-    gBattleParams->unk224 = D_00236E74;
+    gBattleParams->unk224 = gFontGlyphMargins;
 }

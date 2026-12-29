@@ -1,8 +1,8 @@
 #include "common.h"
 #include "field_msg.h"
 
-extern u16 *D_00236E30;  /* the map's message index */
-extern u8 *D_00236E34;   /* the map's message data */
+extern u16 *gMsgMapIndex;  /* the map's message index */
+extern u8 *gMsgMapData;   /* the map's message data */
 
 /* Runs a script that is not one of the map's messages, as message 0. */
 s32 MsgRunScript(u8 *script, u8 force) {
@@ -22,7 +22,7 @@ u8 *EvtScnrFind(u16 id) {
     u16 found;
     u16 offset;
 
-    entry = D_00236E30;
+    entry = gMsgMapIndex;
     if (entry == (u16 *)-1) {
     fail:
         return (u8 *)-1;
@@ -34,7 +34,7 @@ u8 *EvtScnrFind(u16 id) {
             goto fail;
         }
         if (found == id) {
-            return D_00236E34 + offset * 8;
+            return gMsgMapData + offset * 8;
         }
     }
 }

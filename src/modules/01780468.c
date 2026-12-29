@@ -4,7 +4,7 @@
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
 extern u8 btlUnitsPtr[];
-extern u8 D_00108354[];
+extern u8 btlFlareStrengthPtr[];
 extern u8 gSpecialBattlePtr[];
 extern s32 func_01780068(s32);
 extern s32 func_017803B0(s32);
@@ -14,10 +14,10 @@ extern s32 func_01782180(s32);
 extern s32 func_01782348(s32, s32);
 extern s32 func_017824A0(s32);
 extern s32 func_01782AB0(s32);
-extern s32 func_01782C68();
-extern s32 func_01782D88();
+extern s32 BtlMod178CameraShot();
+extern s32 BtlMod178CameraShot2();
 
-void func_01780468(s32 a0) {
+void FxMod178Update(s32 a0) {
     s32 v4;
     s32 v8;
     s32 vC;
@@ -41,7 +41,7 @@ void func_01780468(s32 a0) {
         } else {
             M(f32, v4, 0x28) = 1.0f;
         }
-        CameraStart(0, 64, M(s32, a0, 0x18), func_01782C68);
+        CameraStart(0, 64, M(s32, a0, 0x18), BtlMod178CameraShot);
         M(s32, v4, 0x20c) = 1;
         M(s32, a0, 0xc) = 0;
         M(s32, a0, 0x8)++;
@@ -56,9 +56,9 @@ void func_01780468(s32 a0) {
             SePlayHeld(0x78d, 0);
         }
         SePlayHeld(0x7cb, 0);
-        func_0012B4D0(0);
-        func_0012BD10(0.0f, 0.0f, 0.0f);
-        *(s32 *)(*(s32 *)D_00108354) = 0;
+        EnvStageSetFlags(0);
+        EnvSkySetColor(0.0f, 0.0f, 0.0f);
+        *(s32 *)(*(s32 *)btlFlareStrengthPtr) = 0;
         vC = 0;
         while (vC < 12) {
             M(s32, (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)btlUnitsPtr))[vC]), 0x8) = ((M(s32, (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)btlUnitsPtr))[vC]), 0x8)) & (-5));
@@ -72,7 +72,7 @@ void func_01780468(s32 a0) {
         if (M(s32, a0, 0xc) >= 201) {
             M(s32, M(s32, a0, 0x18), 0x50)++;
             M(s32, M(s32, a0, 0x18), 0x54) = 0;
-            CameraStart(0, 0x200, M(s32, a0, 0x18), func_01782D88);
+            CameraStart(0, 0x200, M(s32, a0, 0x18), BtlMod178CameraShot2);
             M(s32, a0, 0x8)++;
         }
         break;
@@ -91,19 +91,19 @@ void func_01780468(s32 a0) {
     case 6:
         if (!(M(s32, v4, 0x2c))) {
             M(s32, a0, 0x24) = 0;
-            func_0011DEB0(M(s32, a0, 0x18), 0);
+            BtlUnitHitAreaTargets(M(s32, a0, 0x18), 0);
             M(s32, M(s32, a0, 0x18), 0x50)++;
             M(s32, M(s32, a0, 0x18), 0x54) = 0;
             CameraStart(1, 64, 0, 0);
-            func_00117848(1, 0xffffffc0, 0xffc040, 64);
-            func_0012B4D0(1);
-            func_0012BD10(1.0f, 1.0f, 1.0f);
+            BtlFadeStart(1, 0xffffffc0, 0xffc040, 64);
+            EnvStageSetFlags(1);
+            EnvSkySetColor(1.0f, 1.0f, 1.0f);
             vC = 0;
             while (vC < 12) {
                 M(s32, (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)btlUnitsPtr))[vC]), 0x8) = ((M(s32, (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)btlUnitsPtr))[vC]), 0x8)) | 4);
                 vC = (vC + 1);
             }
-            *(f32 *)(*(s32 *)D_00108354) = 1.0f;
+            *(f32 *)(*(s32 *)btlFlareStrengthPtr) = 1.0f;
             M(s32, a0, 0x8)++;
             M(s32, a0, 0xc) = 0;
         }

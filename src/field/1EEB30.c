@@ -147,7 +147,7 @@ Chr *ChrTenantGet(s16);
 ChrEnemy *PartyGetMemberById(s16);
 void ChrTenantAiSetMode(Chr *, s32);
 void FieldBattleStart(Chr *);
-void func_001D56C0(Chr *);
+void ChrTenantSlotsReload(Chr *);
 void OccChrFlagForward(OccEntry *o) {
     OccChrFlag *s = (OccChrFlag *)((u8 *)(o) + 0x20);
 
@@ -240,7 +240,7 @@ void OccChrFlagForward(OccEntry *o) {
             }
             break;
         case 12:
-            func_001D56C0(e);
+            ChrTenantSlotsReload(e);
             NO_TAIL_CALL();
             break;
         case 13:

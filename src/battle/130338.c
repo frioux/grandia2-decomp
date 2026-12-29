@@ -23,24 +23,24 @@ typedef struct {
     s32 unk2C;
 } Trail130338;
 
-extern Trail130338 *D_16F2E8[];
-extern void *func_0010F410(s32);
+extern Trail130338 *pointTrails[];
+extern void *BattleAlloc(s32);
 
 /* Makes a trail of points at a place, giving its slot, or -1 when all are used. */
-s32 PointTrailCreate(Vec3f *source, f32 *scale, s32 count, s32 arg, f32 x, f32 y) {
+s32 FxTrailCreate(Vec3f *source, f32 *scale, s32 count, s32 arg, f32 x, f32 y) {
     s32 slot;
     Trail130338 *trail;
     Point130338 *point;
     s32 i;
 
-    for (slot = 0; slot < 16 && D_16F2E8[slot] != NULL; slot++) {
+    for (slot = 0; slot < 16 && pointTrails[slot] != NULL; slot++) {
     }
     if (slot >= 16) {
         return -1;
     }
-    trail = func_0010F410(0x30);
+    trail = BattleAlloc(0x30);
     trail->source = source;
-    D_16F2E8[slot] = trail;
+    pointTrails[slot] = trail;
     if (scale == NULL) {
         trail->scale = &trail->own_scale;
         trail->own_scale = 1.0f;
@@ -55,7 +55,7 @@ s32 PointTrailCreate(Vec3f *source, f32 *scale, s32 count, s32 arg, f32 x, f32 y
     trail->count = count;
     trail->colour = 0xFFC0C0FF;
     trail->unk2C = 0xC0;
-    point = func_0010F410(count * 0x18);
+    point = BattleAlloc(count * 0x18);
     trail->points = point;
     for (i = count; i > 0; i--, point++) {
         point->position = *source;

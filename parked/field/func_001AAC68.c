@@ -14,9 +14,9 @@ extern s32 gDebugPage;
 inline static u64 DebugFlagBit(u64 v, s32 n) {
     return (v >> n) & 1;
 }
-extern s8 D_00236B7C;
+extern s8 gDebugWindowSwitch;
 extern u16 gMsgState;
-extern s32 D_00236DC8;
+extern s32 gMsgTransition;
 extern u32 gMenuRedrawFlags;
 extern f32 D_0023796C;
 extern u16 gMenuPage;
@@ -64,8 +64,8 @@ void MenuWindowSlide(s32 a, s32 b, s32 c);
 s32 MenuWheelUpdate(void);
 void MenuApplyPartyChanges(s32 a);
 void FldMoveCmdGlobalUpdate(void);
-void func_00204B60(s32 a);
-void func_00221FF0(void);
+void SaveScreenOpen(s32 a);
+void ScreenFadeDrawAll(void);
 s32 FogIsOn(void);
 void FadeGet(f32 *a, f32 *b);
 
@@ -80,7 +80,7 @@ void MenuUpdate(void) {
     njColorBlendingMode(0, 8);
     njColorBlendingMode(1, 6);
     FldMoveCmdGlobalUpdate();
-    func_00221FF0();
+    ScreenFadeDrawAll();
     FadeGet(&time, &fade);
     if (FogIsOn() != 0) {
         njFogDisable();
@@ -131,8 +131,8 @@ void MenuUpdate(void) {
         if (ScriptVarRead(0, 0x11C) != 0) {
             MenuDrawTutorialArrows();
         }
-        if (D_00236DC8 != 0) {
-            DrawSpotlightQuad(&D_00236DC8);
+        if (gMsgTransition != 0) {
+            DrawSpotlightQuad(&gMsgTransition);
         }
         if (D_00246810 != 0) {
             D_00246810 = 0;
@@ -160,7 +160,7 @@ void MenuUpdate(void) {
                 MenuSetSkillSetupHelp();
             }
         } else {
-            if ((DebugGetMode() != 0) && (D_00236B7C != 0)) {
+            if ((DebugGetMode() != 0) && (gDebugWindowSwitch != 0)) {
                 DebugStatusEditInput();
                 DebugStatusEditDraw();
                 func_00188BF8();
@@ -207,7 +207,7 @@ void MenuUpdate(void) {
                             if (((DebugGetMode() != 0) && (gDebugEnabled != 0)) && ((gFieldPad->held & 0x30000) == 0x30000)) {
                                 func_001A3E50(1);
                                 if (gFieldPad->held & 0x200) {
-                                    func_00204B60(0);
+                                    SaveScreenOpen(0);
                                 }
                             }
                         }

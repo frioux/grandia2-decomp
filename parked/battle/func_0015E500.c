@@ -1,4 +1,4 @@
-/* Parked: score 3320, same size. A magic circle effect; float registers, a shared 1.0 constant. */
+/* Parked: score 2990, same size. A magic circle effect; float registers, a shared 1.0 constant. */
 #include "common.h"
 #include "slots.h"
 
@@ -52,15 +52,15 @@ typedef struct {
 
 extern s32 btlPhase;
 extern void *btlReadBuffer;
-extern void func_0015E388(s32, s32);
-extern s32 func_00142C70(void);
+extern void UnitEffectSetState(s32, s32);
+extern s32 BtlCaptionIsClosed(void);
 extern s32 ArchiveReadAsync(s32, s32, s32);
 extern void *PackEntry(void *, s32);
-extern void *func_0010F748(void **);
-extern void func_0010F878(void *, void *);
+extern void *BtlChunkUnpackAlloc(void **);
+extern void BtlTexListLoadPack(void *, void *);
 extern void BattleFree(void *);
 extern void SePlay(s32, void *);
-extern void func_00117C88(Model *, s32, s32);
+extern void ModelTreeScrollUv(Model *, s32, s32);
 
 
 static inline void Destroy(Circle *circle) {
@@ -73,7 +73,7 @@ static inline void Destroy(Circle *circle) {
     }
 }
 
-void func_0015E500(Circle *circle, Actor *actor) {
+void UnitEffectUpdate(Circle *circle, Actor *actor) {
     u8 image[0x30];
     void *cursor;
     u32 *buffer;
@@ -85,7 +85,7 @@ void func_0015E500(Circle *circle, Actor *actor) {
     switch (circle->state) {
         case 1:
             if (actor->unkC0 < 2 || btlPhase != 0x80) {
-                func_0015E388(actor->index, 5);
+                UnitEffectSetState(actor->index, 5);
             }
             if (circle->fade < 1.0f) {
                 circle->fade += 0.0625f;
@@ -104,7 +104,7 @@ void func_0015E500(Circle *circle, Actor *actor) {
                 if (circle->counter >= 0x60) {
                     circle->counter = 0;
                 }
-                if (!func_00142C70()) {
+                if (!BtlCaptionIsClosed()) {
                     return;
                 }
                 switch (circle->step) {
@@ -114,29 +114,29 @@ void func_0015E500(Circle *circle, Actor *actor) {
                         (*(void (**)(u8 *, u32 *, s32, s32, s32))njSetTextureInfoSlot)(image, buffer, 0x902, 0x200, 0x200);
                         circle->unk1C0 = 1;
                         circle->source = circle->image;
-                        (*(void (**)(void *, u8 *, s32, s32))njSetTextureNameSlot)(circle->image, image, 0x110, 0x40800000);
-                        (*(void (**)(void *))njLoadTextureSlot)(&circle->source);
+                        (*(s32 (**)(void *, u8 *, s32, s32))njSetTextureNameSlot)(circle->image, image, 0x110, 0x40800000);
+                        (*(s32 (**)(void *))njLoadTextureSlot)(&circle->source);
                         (*(void (**)(u32 *))memFreeSlot)(buffer);
                         circle->step++;
                     case 1:
                         if (ArchiveReadAsync(2, 2, 0)) {
                             cursor = PackEntry(btlReadBuffer, 0);
-                            circle->data = func_0010F748(&cursor);
-                            model = func_0010F748(&cursor);
+                            circle->data = BtlChunkUnpackAlloc(&cursor);
+                            model = BtlChunkUnpackAlloc(&cursor);
                             model->position.x = actor->position.x;
                             model->position.y = 0;
                             model->flags &= ~7;
                             model->position.z = actor->position.z;
                             circle->model = model;
                             model->scale = 0;
-                            func_0010F878(btlReadBuffer, circle->data);
+                            BtlTexListLoadPack(btlReadBuffer, circle->data);
                             circle->time = 0;
                             BattleFree(btlReadBuffer);
                             circle->step++;
                             SePlay(0x1C, 0);
                             actor->step = 0;
                             actor->state++;
-                            (*(void (**)(void *))njReleaseTextureSlot)(&circle->source);
+                            (*(s32 (**)(void *))njReleaseTextureSlot)(&circle->source);
                         }
                         break;
                 }
@@ -167,7 +167,7 @@ void func_0015E500(Circle *circle, Actor *actor) {
                     }
                 }
                 if (circle->counter == 0 && circle->time >= 0x38) {
-                    func_0015E388(actor->index, 3);
+                    UnitEffectSetState(actor->index, 3);
                 }
             }
             break;
@@ -213,7 +213,7 @@ void func_0015E500(Circle *circle, Actor *actor) {
     circle->angle -= 65536.0f / 384.0f;
     if (circle->scale > 0.0f) {
         circle->model->angle -= 65536.0f / 96.0f;
-        func_00117C88(circle->model, -5, 0);
+        ModelTreeScrollUv(circle->model, -5, 0);
     }
     if (circle->state != 4 && circle->state != 5) {
         if (12.0f * actor->unkC8 + 4.0f <= circle->timer) {

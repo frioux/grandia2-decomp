@@ -1,17 +1,17 @@
 #pragma oldas
 #include "common.h"
 #include "slots.h"
-extern s32 D_00236460;
+extern s32 gDebugShowAxes;
 extern s8 gPerfShow;
-extern s8 D_0023980E;
+extern s8 gDebugPrintSize;
 extern void DebugPerfPrint(void);
-extern void func_0021CEA0(double);
+extern void DbgDrawAxes(double);
 
-void func_00179CC0(void) {
-    if (D_00236460 != 0) {
-        func_0021CEA0(100.0);
+void DebugOverlayDraw(void) {
+    if (gDebugShowAxes != 0) {
+        DbgDrawAxes(100.0);
     }
-    njPrintSize(D_0023980E);
+    njPrintSize(gDebugPrintSize);
     if (gPerfShow == 1) {
         DebugPerfPrint();
     }

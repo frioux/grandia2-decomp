@@ -14,33 +14,33 @@ typedef struct {
     void *samples;
 } Trail;
 
-extern Trail *D_0016F278[16];
+extern Trail *fxTraceStrips[16];
 typedef struct {
     s32 x;
     s32 y;
 } Pair;
-extern Pair D_0016F328;
-extern void *func_0010F410(s32 size);
+extern Pair fxTraceColors;
+extern void *BattleAlloc(s32 size);
 
 /* Makes a trail of `size` samples in a free place of the table. */
-s32 func_0012F2C8(s32 size) {
+s32 FxTraceStripAlloc(s32 size) {
     s32 i;
     Trail *trail;
 
-    for (i = 0; i < 16 && D_0016F278[i] != 0; i++) {
+    for (i = 0; i < 16 && fxTraceStrips[i] != 0; i++) {
     }
     if (i >= 16) {
         return -1;
     }
-    trail = func_0010F410(0x20);
+    trail = BattleAlloc(0x20);
     trail->size = size;
-    D_0016F278[i] = trail;
+    fxTraceStrips[i] = trail;
     trail->unk10 = 0;
     trail->unk14 = 0;
     trail->unk0 = 0;
     trail->unk18 = 0;
-    trail->unk8 = D_0016F328.x;
-    trail->unkC = D_0016F328.y;
-    trail->samples = func_0010F410(size * 0x18);
+    trail->unk8 = fxTraceColors.x;
+    trail->unkC = fxTraceColors.y;
+    trail->samples = BattleAlloc(size * 0x18);
     return i;
 }

@@ -104,7 +104,7 @@ extern CameraShot btlCameraShot;
 extern BattleCamera btlCamera;
 
 #pragma nosched
-extern s32 D_0016CB3C;
+extern s32 btlHeldSeHandle;
 extern s32 D_0016CB40;
 
 s32 BankLoadAsync(s32 bank, void *data) {
@@ -114,7 +114,7 @@ s32 BankLoadAsync(s32 bank, void *data) {
             for (handle = 0x40; handle < 0x60; handle++) {
             ((s32 (**)(s32)) sdStopSlot)[0](handle);
         }
-            D_0016CB3C = 0x40;
+            btlHeldSeHandle = 0x40;
             D_0016CB40 = bank;
             break;
         case -1:

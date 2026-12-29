@@ -1,6 +1,6 @@
 #include "common.h"
 
-void func_00153840(void *arg0, void *arg1) {
+void BtlCamProcUseItem(void *arg0, void *arg1) {
     f32 new_var;
     void *temp_v1;
     if ((*((s32 *) (((u8 *) arg1) + 8))) == 0) {

@@ -4,30 +4,31 @@
 
 typedef struct {
     u8 pad0[8];
-    s16 unk8;
-    s16 unkA;
+    s16 quietStream; /* 1: the stream plays quieter */
+    s16 soundControl; /* what sdControl command 1 takes */
 } Entry;
 
 extern s32 D_00237230;
 extern s32 D_00246738;
-extern s32 D_00246748;
+extern s32 gSndEmittersEnabled;
 
 Entry *FldCamConfigGet(void);
 
-s32 func_0019CA20(void) {
+/* takes up the sound settings of the map's camera config */
+s32 SndApplyMapSettings(void) {
     Entry *entry;
     s32 handle;
     s32 value;
 
-    D_00246748 = 1;
+    gSndEmittersEnabled = 1;
     entry = FldCamConfigGet();
-    value = entry->unkA;
+    value = entry->soundControl;
     D_00246738 = value;
     sdControl(1, &D_00246738);
     D_00237230 = 0;
     handle = SndGetStreamHandle();
     if (handle >= 0) {
-        if (entry->unk8 == 1) {
+        if (entry->quietStream == 1) {
             SndSetVolume(handle, 0xEB, 0xF5);
         }
     }

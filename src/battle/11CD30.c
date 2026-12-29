@@ -30,23 +30,23 @@ typedef struct {
 } Unit11CD30;
 
 extern Move11CD30 *gPartyMoves;
-extern s32 D_00165C50[];
-extern void func_0011C9A8(Unit11CD30 *, s32, s32, f32);
+extern s32 btlHitStoredDamage[];
+extern void BtlUnitHitReact(Unit11CD30 *, s32, s32, f32);
 
 /* Notes the damage an attacker's action does to a target, then makes it react. */
-void func_0011CD30(Unit11CD30 *attacker, Unit11CD30 *target) {
+void BtlHitStoreActionDamage(Unit11CD30 *attacker, Unit11CD30 *target) {
     if (attacker->id < 4) {
         if (attacker->state < 0xA3) {
             if (attacker->state >= 0xA0) {
             Move11CD30 *move = &gPartyMoves[attacker->move];
             f32 power = move->power;
 
-            D_00165C50[target->id] = (s32)((f32)(move->bonus * attacker->level) * 0.01f * power + power);
+            btlHitStoredDamage[target->id] = (s32)((f32)(move->bonus * attacker->level) * 0.01f * power + power);
             }
         }
     } else {
-        D_00165C50[target->id] = ((Spell11CD30 *)(attacker->spell * 0x3C + attacker->spells))->damage;
+        btlHitStoredDamage[target->id] = ((Spell11CD30 *)(attacker->spell * 0x3C + attacker->spells))->damage;
     }
     target->flags &= ~4;
-    func_0011C9A8(target, target->facing, 0x41, 0.0f);
+    BtlUnitHitReact(target, target->facing, 0x41, 0.0f);
 }

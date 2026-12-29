@@ -22,9 +22,9 @@ typedef struct  {
 } S249860;
 extern f32 D_0023B7C8[];
 extern S23B6A8 D_0023B6A8[];
-extern S23B528 D_0023B528[];
-extern S249860 *D_00249860;
-extern S249860 *D_00249864;
+extern S23B528 gFieldBarSlideVerts[];
+extern S249860 *gMiniGamePlayer;
+extern S249860 *gMiniGameRival;
 
 void func_0022D658(void) {
     f32 *new_var;
@@ -46,17 +46,17 @@ void func_0022D658(void) {
         }
         while (q < (&base[12]));
     }
-    w = D_00249860->unk4;
-    w = w * D_00249860->unkC;
+    w = gMiniGamePlayer->unk4;
+    w = w * gMiniGamePlayer->unkC;
     ;
-    D_0023B528[6].x = (w * 2.2745099f) + 30.0f;
-    D_0023B528[7].x = (w * 2.2745099f) + 30.0f;
-    (*((void (**)(S23B528 *, s32, s32)) njDrawPolygonSlot))(&D_0023B528[4], 4, 1);
-    w = (D_0023B528[10].x = (D_00249860->unk0 * 0.0088502327f) + 30.0f);
-    D_0023B528[11].x = w;
-    (*((void (**)(S23B528 *, s32, s32)) njDrawPolygonSlot))(&D_0023B528[8], 4, 1);
-    w = ((D_00249864->unk4 * D_00249864->unkC) * 2.2745099f) + 30.0f;
-    D_0023B528[14].x = w;
-    D_0023B528[15].x = w;
-    (*((void (**)(S23B528 *, s32, s32)) njDrawPolygonSlot))(&D_0023B528[12], 4, 1);
+    gFieldBarSlideVerts[6].x = (w * 2.2745099f) + 30.0f;
+    gFieldBarSlideVerts[7].x = (w * 2.2745099f) + 30.0f;
+    (*((void (**)(S23B528 *, s32, s32)) njDrawPolygonSlot))(&gFieldBarSlideVerts[4], 4, 1);
+    w = (gFieldBarSlideVerts[10].x = (gMiniGamePlayer->unk0 * 0.0088502327f) + 30.0f);
+    gFieldBarSlideVerts[11].x = w;
+    (*((void (**)(S23B528 *, s32, s32)) njDrawPolygonSlot))(&gFieldBarSlideVerts[8], 4, 1);
+    w = ((gMiniGameRival->unk4 * gMiniGameRival->unkC) * 2.2745099f) + 30.0f;
+    gFieldBarSlideVerts[14].x = w;
+    gFieldBarSlideVerts[15].x = w;
+    (*((void (**)(S23B528 *, s32, s32)) njDrawPolygonSlot))(&gFieldBarSlideVerts[12], 4, 1);
 }

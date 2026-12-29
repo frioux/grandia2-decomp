@@ -7,11 +7,11 @@ void DebugCamScriptAppendArg(s32 buffer, s32 value, s32 kind) {
     char text[16];
 
     CamScriptFormatArg(text, value, kind);
-    (*(s32 (**)(s32, char *))func_0029C1D0Slot)(buffer, text);
+    (*(s32 (**)(s32, char *))strcatSlot)(buffer, text);
     if (kind & 2) {
-        (*(s32 (**)(s32, char *))func_0029C1D0Slot)(buffer, STR_0023F4A8);
+        (*(s32 (**)(s32, char *))strcatSlot)(buffer, STR_0023F4A8);
     } else if (kind & 4) {
-        (*(s32 (**)(s32, char *))func_0029C1D0Slot)(buffer, STR_0023F4B0);
+        (*(s32 (**)(s32, char *))strcatSlot)(buffer, STR_0023F4B0);
     }
 }
 

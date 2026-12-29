@@ -14,7 +14,7 @@ typedef struct {
 
 extern Unit btlUnits[];
 
-s32 func_0015B368(s32 which, s32 limit) {
+s32 AiBuffShortfall(s32 which, s32 limit) {
     s32 bonus[4][4];
     s32 short_of = 0;
     s32 i;

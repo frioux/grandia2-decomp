@@ -15,7 +15,7 @@ typedef struct  {
     s32 flags;
     f32 unk4;
 } S225C00Setting;
-extern u8 *D_00236E44;
+extern u8 *gSaveTimeOfDayPtr;
 extern s32 D_002395A4;
 extern s32 gFieldWorkBuffer;
 extern s32 D_0023B290;
@@ -28,7 +28,7 @@ extern s32 D_00249788;
 extern s32 D_0024978C;
 extern s32 D_00249790[4];
 extern void FileChunkParse(s32, s32, s32);
-extern void func_00233A88(s32);
+extern void TexMapIdAdd(s32);
 extern void TexEntryLoad(void *);
 extern u8 *TexEntryFindOrFree(s32);
 
@@ -50,7 +50,7 @@ void func_00225C00(s32 arg0) {
     D_00249784 = (S225C00File *) gFieldWorkBuffer;
     FileChunkParse(arg0, D_002395A4, gFieldWorkBuffer);
     chunk = D_00249784->chunks;
-    index = D_00236E44[0];
+    index = gSaveTimeOfDayPtr[0];
     end = chunk + D_00249784->count;
     found = 0;
     temp_new = (s32 *) (bank + 8);
@@ -73,7 +73,7 @@ void func_00225C00(s32 arg0) {
             if (found == index) {
                 data = chunk->data;
                 D_00249788 = *((s32 *) data);
-                func_00233A88(D_00249788);
+                TexMapIdAdd(D_00249788);
                 TexEntryLoad(data - 8);
                 loaded = 1;
                 break;
@@ -87,7 +87,7 @@ void func_00225C00(s32 arg0) {
                 bank = (*((u8 *(**)(s32)) memAllocSlot))(*((s32 *) data));
                 (*((void (**)(u8 *, u8 *)) sysLzExpandSlot))(bank, data + 4);
                 D_00249788 = *temp_new;
-                func_00233A88(D_00249788);
+                TexMapIdAdd(D_00249788);
                 TexEntryLoad(bank);
                 (*((void (**)(u8 *)) memFreeSlot))(bank);
                 loaded = 1;

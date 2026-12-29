@@ -3,7 +3,7 @@
 
 f32 InvSqrt(f32);
 
-void func_0017B9A0(f32 *in, f32 *out) {
+void VecSnapToAxisSnd(f32 *in, f32 *out) {
     f32 x = *in++;
     f32 z = in[1];
     f32 y = *in;

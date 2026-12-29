@@ -30,26 +30,26 @@ extern s32 gSpecialBattle; /* the battle's number */
 
 #include "mod_voice.h"
 
-extern u32 func_00108AF0(u32 a, u32 b, u32 c, u32 d); /* the program's set up */
-extern u32 func_00108FA8(u32 a, u32 b, u32 c, u32 d); /* and its end */
+extern u32 BtlLoad(u32 a, u32 b, u32 c, u32 d); /* the program's set up */
+extern u32 BtlExit(u32 a, u32 b, u32 c, u32 d); /* and its end */
 extern u32 TutorialLoad(u32 a, u32 b, u32 c, u32 d); /* config/symbol_addrs.battle.txt */
 extern void TutorialStep(void);
-extern u32 func_0014DEA8(u32 a, u32 b, u32 c, u32 d); /* called every frame */
+extern u32 TutorialDraw(u32 a, u32 b, u32 c, u32 d); /* called every frame */
 
 /* where each tutorial battle's part starts in SYS.AFS:15 */
 static const u32 TUTORIAL_PART[] = { 0xA0, 0x840, 0xCE0, 0x1400, 0x2080 };
 
-/* hook: func_00108AF0 = modBattleInit */
+/* hook: BtlLoad = modBattleInit */
 u32 modBattleInit(u32 a, u32 b, u32 c, u32 d) {
     /* a clip the field left playing: the driver outlives the programs */
     sdStop(VOICE_HANDLE);
-    return func_00108AF0(a, b, c, d);
+    return BtlLoad(a, b, c, d);
 }
 
-/* hook: func_00108FA8 = modBattleEnd */
+/* hook: BtlExit = modBattleEnd */
 u32 modBattleEnd(u32 a, u32 b, u32 c, u32 d) {
     stop();
-    return func_00108FA8(a, b, c, d);
+    return BtlExit(a, b, c, d);
 }
 
 /* hook: TutorialLoad = modTutorialLoad */
@@ -97,7 +97,7 @@ void modTutorialStep(void) {
 u32 voiceFrames; /* shows the test that the battle runs */
 #endif
 
-/* hook: func_0014DEA8 = modBattleFrame */
+/* hook: TutorialDraw = modBattleFrame */
 u32 modBattleFrame(u32 a, u32 b, u32 c, u32 d) {
     if (playing != 0 && (gTutorial == NULL || gTutorial->active == 0)) {
         stop();
@@ -106,5 +106,5 @@ u32 modBattleFrame(u32 a, u32 b, u32 c, u32 d) {
 #ifdef MOD_VOICE_TEST
     voiceFrames++;
 #endif
-    return func_0014DEA8(a, b, c, d);
+    return TutorialDraw(a, b, c, d);
 }

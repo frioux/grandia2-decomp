@@ -14,7 +14,7 @@ typedef struct {
 } W;
 extern char *strchr(const char *, int);
 extern char *strcpy(char *, const char *);
-extern char *func_0029C1D0(char *, const char *);
+extern char *strcat(char *, const char *);
 extern int strcmp(const char *, const char *);
 extern char D_003FAC70[];
 extern char D_003FBDA8[];
@@ -28,7 +28,7 @@ s32 gdFsLoadDir(const char *path, W *w) {
     } else {
         strcpy(w->path, path);
     }
-    func_0029C1D0(w->path, D_003FAC70);
+    strcat(w->path, D_003FAC70);
     w->count = 1;
     if (strcmp(w->path, D_003FBDA8) == 0) {
         for (i = 0; i < 0x100; i++) {

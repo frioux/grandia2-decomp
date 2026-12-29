@@ -1,4 +1,4 @@
-/* Parked: score 7997. Opens the battle command window; register allocation and the member loop differ widely. */
+/* Parked: score 7692. Opens the battle command window; register allocation and the member loop differ widely. */
 #include "common.h"
 
 typedef struct  {
@@ -14,7 +14,7 @@ typedef struct  {
     u32 *sheet;
     s32 sheetCount;
     u32 *icons;
-    s32 iconCount;
+    f32 iconCount;
     u32 *marks;
     s32 markCount;
     u32 sheetItems[2][3];
@@ -22,8 +22,8 @@ typedef struct  {
     u32 markItems[12][3];
 } MenuHead;
 typedef struct  {
-    f32 x;
     f32 y;
+    f32 x;
     u8 unk8[8];
     s32 unk10;
     f32 slope;
@@ -40,8 +40,8 @@ typedef struct  {
     Window right;
     u8 unk180[0x640];
     s32 unk7C0;
-    s32 widthA;
     s32 widthB;
+    s32 widthA;
 } Menu;
 typedef struct  {
     s32 index;
@@ -49,44 +49,45 @@ typedef struct  {
     s32 item;
     u8 unk7C[0x1D8];
 } Actor;
-extern Menu *D_001703C0;
+extern Menu *btlUnitInfo;
 extern s32 D_00170004;
-extern s32 D_001703C8;
+extern s32 btlSelectMenuMemory;
 extern s32 D_00170008[];
 extern s32 D_0017001C[];
-extern s32 D_00164AD8[];
-extern u8 D_00164F74[];
+extern s32 btlUnitHeldItem[];
+extern u8 btlItemCounts[];
 extern Actor btlUnits[];
 extern u8 D_001692B0[][0x14];
 extern u8 D_00169260[][0x14];
 extern u8 D_001692BB[];
-extern Menu *func_0010F410(s32);
+extern Menu *BattleAlloc(s32);
 extern void func_0013E598(void);
 extern void TextRender(u8 *, s32, s32);
 extern s32 TextWidth();
 
-void func_0013E100(s32 mode, void *actor) {
+void BtlUnitInfoOpen(s32 mode, void *actor) {
     Menu *menu;
     Window *window;
     u32 image[16];
     u32 *clear;
     s32 i;
+    s32 i_n2;
     s16 temp_new;
-    menu = func_0010F410(0x7CC);
-    D_001703C0 = menu;
+    menu = BattleAlloc(0x7CC);
+    btlUnitInfo = menu;
     menu->head.actor = actor;
     menu->head.state = 0;
     menu->head.unk1C = 0;
     menu->head.unk20 = 0;
     menu->unk7C0 = 0;
     for (i = 0; i < 4; i++) {
-        if (D_00164AD8[i] > 0) {
+        if (btlUnitHeldItem[i] > 0) {
             Actor *member = &btlUnits[i];
             if ((member->item != 0xA3) && ((member->item >= 0x80) || ((*((s32 *) (((u8 *) member) + 0x94))) != 0xA3))) {
-                if ((++D_00164F74[D_00164AD8[i]]) >= 100) {
-                    D_00164F74[D_00164AD8[i]] = 99;
+                if ((++btlItemCounts[btlUnitHeldItem[i]]) >= 100) {
+                    btlItemCounts[btlUnitHeldItem[i]] = 99;
                 }
-                D_00164AD8[i] = 0;
+                btlUnitHeldItem[i] = 0;
             }
         }
     }
@@ -94,13 +95,13 @@ void func_0013E100(s32 mode, void *actor) {
         D_00170004 = -1;
     }
     if ((mode & 0xF) == 1) {
-        if (D_001703C8 != 0) {
-            D_001703C8 = 0;
+        if (btlSelectMenuMemory != 0) {
+            btlSelectMenuMemory = 0;
             D_00170004 = -1;
         }
     } else {
-        if (D_001703C8 != 1) {
-            D_001703C8 = 1;
+        if (btlSelectMenuMemory != 1) {
+            btlSelectMenuMemory = 1;
             D_00170004 = -1;
         }
     }
@@ -124,14 +125,14 @@ void func_0013E100(s32 mode, void *actor) {
         window = &menu->left;
         window->x = 256.0f;
         window->slope = -2.0f;
-        window->colour3 = 0xA04020A0;
         window->colour2 = 0xE0000020;
+        window->colour3 = 0xA04020A0;
         window->colour1 = 0xE0000020;
         window->colour4 = 0xA04020A0;
         window->y = 80.0f;
         window->unk10 = 0;
-        window->unk18 = 5;
         window = &menu->right;
+        window->unk18 = 5;
         window->x = 272.0f;
         window->colour3 = 0xA04020A0;
         do {
@@ -140,9 +141,9 @@ void func_0013E100(s32 mode, void *actor) {
         window->y = 176.0f;
         window->slope = -1.8f;
         window->unk18 = 5;
-        window->colour1 = 0xE0000020;
         window->unk10 = 0;
         window->colour2 = 0xE0000020;
+        window->colour1 = 0xE0000020;
         window->colour4 = 0xA04020A0;
     }
     clear = ((u32 *(*)(s32)) (*((s32 *) 0x1017A8)))(0x4000);
@@ -150,8 +151,8 @@ void func_0013E100(s32 mode, void *actor) {
     ((void (*)(u32 *, u32 *, s32, s32)) (*((s32 *) 0x100A18)))(image, clear, 0x8902, 0x100);
     menu->head.sheet = menu->head.sheetItems[0];
     menu->head.sheetCount = 2;
-    for (i = 0; i < 2; i++) {
-        ((void (*)(u32 *, u32 *, s32, s32)) (*((s32 *) 0x100A20)))(menu->head.sheetItems[i], image, 0x102 - i, 0x40800000);
+    for (i_n2 = 0; i_n2 < 2; i_n2++) {
+        ((void (*)(u32 *, u32 *, s32, s32)) (*((s32 *) 0x100A20)))(menu->head.sheetItems[i_n2], image, 0x102 - i_n2, 0x40800000);
     }
     menu->head.iconCount = 4;
     menu->head.icons = menu->head.iconItems[0];
@@ -169,7 +170,7 @@ void func_0013E100(s32 mode, void *actor) {
     ((void (*)(u32 *)) (*((s32 *) 0x101798)))(clear);
     ((void (*)(u32 **)) (*((s32 *) 0x100A14)))(&menu->head.sheet);
     menu->head.unk14 = 0;
-    TextRender((D_001703C8 == 0) ? (D_001692B0[D_00170004]) : (D_00169260[D_00170004]), 0, 0x14);
-    menu->widthA = TextWidth((D_001703C8 == 0) ? (D_001692B0[D_00170004]) : (D_00169260[D_00170004]), 0xC);
+    TextRender((btlSelectMenuMemory == 0) ? (D_001692B0[D_00170004]) : (D_00169260[D_00170004]), 0, 0x14);
+    menu->widthA = TextWidth((btlSelectMenuMemory == 0) ? (D_001692B0[D_00170004]) : (D_00169260[D_00170004]), 0xC);
     menu->widthB = (TextWidth(D_001692BB, 9, i) - TextWidth(D_001692BB, 1)) - 3;
 }

@@ -1,4 +1,4 @@
-/* Parked: score 2770. The wall, circles and target rings; the two colour fills and register choice differ. */
+/* Parked: score 2720. The wall, circles and target rings; the two colour fills and register choice differ. */
 #include "common.h"
 #include "slots.h"
 
@@ -38,8 +38,8 @@ typedef struct  {
 } Unit00129240;
 extern Unit00129240 btlUnits[];
 extern Ring00129240 D_0016D828[];
-extern void func_0010AE68();
-extern void func_0010AED8();
+extern void BtlSortListAlloc12();
+extern void BtlSortListFree12();
 
 #define COS(a) ((f32 (*)(s32))*(s32 *)njSinSlot)(a)
 #define SIN(a) ((f32 (*)(s32))*(s32 *)njCosSlot)(a)
@@ -53,7 +53,7 @@ static inline void Fill(Strip00129240 *strip, u32 colour, s32 count) {
 }
 
 /* Draws the arena's wall, the units' circles and the target rings. */
-void func_00129240(void) {
+void BtlPathDebugDraw(void) {
     Strip00129240 wall;
     Strip00129240 circle;
     Vertex00129240 ring[34];
@@ -65,9 +65,10 @@ void func_00129240(void) {
     s32 n;
     s32 i;
     s32 j;
+    s32 j_b;
     s32 k;
 
-    func_0010AE68(&wall, 4);
+    BtlSortListAlloc12(&wall, 4);
     for (i = 0; i < 4; i++) {
         ((volatile Strip00129240 *)&wall)->colours[i] = 0x40F00000;
     }
@@ -82,27 +83,27 @@ void func_00129240(void) {
         wall.points[2].z = wall.points[3].z = SIN((i + 1) << 11) * 900.0f;
         ((void (*)(Strip00129240 *, s32, s32))*(s32 *)njDrawTriangle3DSlot)(&wall, 2, 0x62);
     }
-    func_0010AED8(&wall);
+    BtlSortListFree12(&wall);
     n = 16;
-    func_0010AE68(&circle, 0x22);
+    BtlSortListAlloc12(&circle, 0x22);
     for (i = 0; i < (n + 1) * 2; i++) {
         circle.colours[i] = 0x4000C000;
     }
     for (k = 0, unit = btlUnits; k < 12; k++, unit++) {
         if (unit->state >= 2) {
-            for (j = 0; j <= n; j++) {
-                angle = (s32)((f32)(j << 16) / (f32)n);
+            for (j_b = 0; j_b <= n; j_b++) {
+                angle = (s32)((f32)(j_b << 16) / (f32)n);
                 x = unit->x + unit->radius * COS(angle);
-                circle.points[j * 2].x = circle.points[j * 2 + 1].x = x;
+                circle.points[j_b * 2].x = circle.points[j_b * 2 + 1].x = x;
                 z = unit->z + unit->radius * SIN(angle);
-                circle.points[j * 2].z = circle.points[j * 2 + 1].z = z;
-                circle.points[j * 2].y = 0.0f;
-                circle.points[j * 2 + 1].y = 100.0f;
+                circle.points[j_b * 2].z = circle.points[j_b * 2 + 1].z = z;
+                circle.points[j_b * 2].y = 0.0f;
+                circle.points[j_b * 2 + 1].y = 100.0f;
             }
             ((void (*)(Strip00129240 *, s32, s32))*(s32 *)njDrawTriangle3DSlot)(&circle, n * 2, 0x62);
         }
     }
-    func_0010AED8(&circle);
+    BtlSortListFree12(&circle);
     for (i = 0; i < 17; i++) {
         ring[i * 2].y = 0.0f;
         ring[i * 2 + 1].y = 200.0f;

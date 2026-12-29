@@ -19,7 +19,7 @@ typedef struct Shape {
 extern f32 D_00246E28[3];
 
 f32 InvSqrt(f32);
-s32 func_001DF588(f32 *, f32, f32 *, f32 *, f32);
+s32 MapCollPushCircle(f32 *, f32, f32 *, f32 *, f32);
 
 s32 MapHtaHitCapsule(f32 *pos, f32 *v, Shape *o, f32 r) {
     Fence *w = &o->fence;
@@ -88,14 +88,14 @@ s32 MapHtaHitCapsule(f32 *pos, f32 *v, Shape *o, f32 r) {
         *p++ = o->pos[0] + w->b[0];
         *p++ = 0.0f;
         *p = o->pos[2] + w->b[2];
-        return func_001DF588(D_00246E28, 0.0f, v, pos, r);
+        return MapCollPushCircle(D_00246E28, 0.0f, v, pos, r);
     }
     if (t < 0.0f) {
         p = D_00246E28;
         *p++ = o->pos[0] + w->a[0];
         *p++ = 0.0f;
         *p = o->pos[2] + w->a[2];
-        return func_001DF588(D_00246E28, 0.0f, v, pos, r);
+        return MapCollPushCircle(D_00246E28, 0.0f, v, pos, r);
     }
     rx = x - ax;
     ry = y - ay;

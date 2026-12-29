@@ -39,7 +39,7 @@ typedef struct {
 } FlagAt;
 
 extern s32 EvtFlagGetByType(s32, s32);
-extern u8 *D_00236E44;
+extern u8 *gSaveTimeOfDayPtr;
 
 s32 OccCondCheck(OccCond *condition) {
     s32 results[4];
@@ -87,5 +87,5 @@ s32 OccCondCheck(OccCond *condition) {
         }
         return 0;
     }
-    return *D_00236E44 == (u8) (*(u8 *) &condition->op - 5);
+    return *gSaveTimeOfDayPtr == (u8) (*(u8 *) &condition->op - 5);
 }

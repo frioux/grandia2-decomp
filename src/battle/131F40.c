@@ -36,16 +36,16 @@ typedef struct {
     Found00131F40 items[8];     /* +0x10 */
 } Spoils00131F40;
 
-extern void *func_0010F410(s32);
+extern void *BattleAlloc(s32);
 extern Spoils00131F40 btlReward;
 extern s32 D_00165DA8[];
 extern s32 D_00165DC8;
-extern Effect00131F40 *D_16F528[];
+extern Effect00131F40 *btlDropObjs[];
 extern u8 *gItems;
 #define Rand() ((s32 (*)(void)) *(s32 *) syRandSlot)()
 #define RandF() ((f32) Rand() * 0.000030517578f)
 
-void func_00131F40(s32 type, Vec00131F40 *position) {
+void BtlEnemyDrop(s32 type, Vec00131F40 *position) {
     Effect00131F40 *effect;
     Particle00131F40 *particle;
     s32 i;
@@ -56,7 +56,7 @@ void func_00131F40(s32 type, Vec00131F40 *position) {
         return;
     }
     {
-        Effect00131F40 **slot = D_16F528;
+        Effect00131F40 **slot = btlDropObjs;
         for (i = 0; i < 8; i++, slot++) {
             if (*slot == NULL) {
                 break;
@@ -64,9 +64,9 @@ void func_00131F40(s32 type, Vec00131F40 *position) {
         }
     }
     if (i < 8) {
-        effect = func_0010F410(0x24);
+        effect = BattleAlloc(0x24);
         effect->unk4 = 0;
-        D_16F528[i] = effect;
+        btlDropObjs[i] = effect;
         effect->scale = 1.0f;
         effect->unk8 = 0;
         effect->position = *position;
@@ -78,7 +78,7 @@ void func_00131F40(s32 type, Vec00131F40 *position) {
             effect->kind = type;
             if (type == 0) {
                 Particle00131F40 *one;
-                one = func_0010F410(0x2C);
+                one = BattleAlloc(0x2C);
                 effect->particles = one;
                 one->position = *position;
                 one->velocity.x = 0.0f;
@@ -91,7 +91,7 @@ void func_00131F40(s32 type, Vec00131F40 *position) {
                 one->spin = 8192.0f - RandF() * 16384.0f;
                 one->unk28 = 0;
             } else {
-                particle = effect->particles = func_0010F410(0x210);
+                particle = effect->particles = BattleAlloc(0x210);
                 for (j = 0; j < 12; j++, particle++) {
                     particle->position = *position;
                     particle->position.y = 100.0f;

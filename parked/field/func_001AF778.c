@@ -36,15 +36,15 @@ extern s32 gMenuMemberStates[];
 extern u32 gMenuRedrawFlags;
 extern volatile s32 gMenuFrame;
 extern Member *gMembers;
-extern Item *mapModelTable;
+extern Item *gItemTable;
 extern Screen *gMovingWindows;
 extern u16 gMenuPage;
-extern s32 D_00246838;
+extern s32 gMenuItemListTop;
 extern s32 gMenuEntryListCounts[];
 extern NJS_TEXANIM D_00237BE8[];
-extern NJS_TEXANIM D_00237FC0[];
+extern NJS_TEXANIM gMenuMemberLabelAnim[];
 extern NJS_TEXANIM gMenuDigitAnim[];
-extern NJS_TEXANIM D_00241D60[];
+extern NJS_TEXANIM gMenuMemberMarkAnim[];
 extern NJS_TEXANIM gMenuArrowAnim[];
 extern NJS_TEXLIST gMenuTexList;
 extern NJS_TEXLIST gMenuTextTexList;
@@ -55,7 +55,7 @@ extern void MenuDrawDescriptionText(void);
 extern void MenuDrawItemLine(s32 item, s32 count, f32 x, f32 y);
 extern void MenuDrawItemRow(s32 item, s32 value, f32 x, f32 y);
 extern void MenuDrawEquipRow(s32 value, s32 name, f32 x, f32 y);
-extern void func_001BBBC8(s32 n, f32 x, f32 y);
+extern void MenuDrawSkillKindIcon(s32 n, f32 x, f32 y);
 extern void MenuDrawCell(NJS_TEXANIM *tanim, s32 n, f32 x, f32 y);
 extern void MenuDrawHighlightBar(s32 width, s32 height, f32 x, f32 y);
 extern void MenuDrawNumber(s32 value, NJS_SPRITE *sprite, f32 pri, s32 arg2, u8 digits);
@@ -101,8 +101,8 @@ void MenuEquipDrawPage(void) {
             sprite.p.x = windows.window[0].x + 24.0f;
             sprite.p.y = windows.window[0].y;
             DrawSprite2D(&sprite, 3, -16.0f, 0x22);
-            MenuDrawCell(D_00241D60, state, screen->members.window.x, screen->members.window.y - 48.0f);
-            MenuDrawCell(D_00237FC0, state, screen->members.window.x + 32.0f, screen->members.window.y - 48.0f);
+            MenuDrawCell(gMenuMemberMarkAnim, state, screen->members.window.x, screen->members.window.y - 48.0f);
+            MenuDrawCell(gMenuMemberLabelAnim, state, screen->members.window.x + 32.0f, screen->members.window.y - 48.0f);
             if (!(gMenuRedrawFlags & 0x30)) {
             if (screen->members.frames < 6) {
                 for (i = 0; i < 6; i++) {
@@ -216,8 +216,8 @@ void MenuEquipDrawPage(void) {
             DrawSprite2D(&sprite, 12, -16.0f, 0x22);
             sprite.p.x += 12.0f;
             MenuDrawNumber(gMenuEntryListCounts[slot], &sprite, -16.0f, 1, 3);
-            for (i = 0; (i < 8) && ((D_00246838 + i) < gMenuEntryListCounts[slot]); i++) {
-                MenuDrawItemRow(gMenuEntryLists[(slot << 8) + (D_00246838 + i)], i + 14, screen->items.window.x, (screen->items.window.y + 48.0f) + (i * 28.0f));
+            for (i = 0; (i < 8) && ((gMenuItemListTop + i) < gMenuEntryListCounts[slot]); i++) {
+                MenuDrawItemRow(gMenuEntryLists[(slot << 8) + (gMenuItemListTop + i)], i + 14, screen->items.window.x, (screen->items.window.y + 48.0f) + (i * 28.0f));
             }
             switch (slot) {
                 case 0:
@@ -240,14 +240,14 @@ void MenuEquipDrawPage(void) {
                     break;
             }
             MenuDrawItemLine(value, 7, screen->item.window.x, screen->item.window.y);
-            MenuDrawHighlightBar(screen->items.window.width, 0x18, screen->items.window.x, (screen->items.window.y + 48.0f) + ((entry - D_00246838) * 28));
+            MenuDrawHighlightBar(screen->items.window.width, 0x18, screen->items.window.x, (screen->items.window.y + 48.0f) + ((entry - gMenuItemListTop) * 28));
             sprite.p.x = screen->items.window.x + 240.0f;
             sprite.tanim = gMenuArrowAnim;
-            if (D_00246838 > 0) {
+            if (gMenuItemListTop > 0) {
                 sprite.p.y = (screen->items.window.y - 32.0f) - __builtin_fabsf((gMenuFrame % 24) - 12.0f);
                 DrawSprite2D(&sprite, 2, -15.0f, 0x22);
             }
-            if ((D_00246838 + 8) < gMenuEntryListCounts[slot]) {
+            if ((gMenuItemListTop + 8) < gMenuEntryListCounts[slot]) {
                 sprite.p.y = ((screen->items.window.y + screen->items.window.height) - 12.0f) + __builtin_fabsf((gMenuFrame % 24) - 12.0f);
                 DrawSprite2D(&sprite, 3, -15.0f, 0x22);
             }
@@ -289,7 +289,7 @@ void MenuEquipDrawPage(void) {
             gMenuRedrawFlags = (gMenuRedrawFlags & (~0x80)) | 0x40;
         }
         if (gMenuPage != 0x2000) {
-            item = mapModelTable;
+            item = gItemTable;
             if (gMenuPage == 0x2100) {
                 switch (slot) {
                     case 0:
@@ -320,9 +320,9 @@ void MenuEquipDrawPage(void) {
                 item += gMenuEntryLists[(slot << 8) + entry];
             }
             if (item->text != 0xFFFFFFFF) {
-                func_001BBBC8((((s8 *) mapModelTable) + item->text)[1], 40.0f, 408.0f);
+                MenuDrawSkillKindIcon((((s8 *) gItemTable) + item->text)[1], 40.0f, 408.0f);
             } else {
-                func_001BBBC8(0, 40.0f, 408.0f);
+                MenuDrawSkillKindIcon(0, 40.0f, 408.0f);
             }
         }
     }

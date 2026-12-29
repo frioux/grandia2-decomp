@@ -31,7 +31,7 @@ void func_01036CA0(s32 a0) {
         v10 = v18 = 0.0f;
         v14 = 4e+01f;
         v1C = 19;
-        func_0010D8F0(a0, ((u8 *)&v10), 1);
+        BtlUnitCalcModelPoints(a0, ((u8 *)&v10), 1);
         M(f32, v4, 0x4) = v10;
         M(f32, v4, 0x8) = v14;
         M(f32, v4, 0xc) = v18;

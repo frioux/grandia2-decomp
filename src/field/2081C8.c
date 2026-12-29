@@ -1,6 +1,6 @@
 #include "field_read.h"
 
-extern s32 D_0023A3F0; /* the next request's id */
+extern s32 gFieldReadNextId; /* the next request's id */
 
 void FieldReadFree(s32 id) {
     FieldReadSlotFind(id)->used = 0;
@@ -39,7 +39,7 @@ s32 FieldReadSectors(s32 id) {
 u8 FieldReadStart(s32 partition, s32 file, void *(*alloc)(s32)) {
     FieldReadSlot *slot = FieldReadSlotNew();
 
-    slot->id = D_0023A3F0++;
+    slot->id = gFieldReadNextId++;
     slot->alloc = alloc;
     slot->partition = partition;
     slot->file = file;

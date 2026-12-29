@@ -22,7 +22,7 @@ typedef union {
 #define njSetConstantMaterialFn (*(void (**)(Argb *))njSetConstantMaterialSlot)
 
 extern NJS_TEXLIST gMsgTexList;
-extern NJS_TEXANIM D_002415D8[];
+extern NJS_TEXANIM gMenuWindowFrameAnim[];
 
 /* draws a window's title bar, and the edge down its left side */
 void MenuDrawWindowDivider(MenuWindow *window) {
@@ -40,7 +40,7 @@ void MenuDrawWindowDivider(MenuWindow *window) {
     argb.r = 1.0f;
     njSetConstantMaterialFn(&argb);
     sprite.tlist = &gMsgTexList;
-    sprite.tanim = D_002415D8;
+    sprite.tanim = gMenuWindowFrameAnim;
     sprite.ang = 0;
     sprite.p.z = 0.0f;
     right = window->width + 16.0f;

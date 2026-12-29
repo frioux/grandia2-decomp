@@ -2,7 +2,7 @@
 #include "field_draw.h"
 
 extern MovingWindow *gMovingWindows;
-extern MenuWindow D_00242628[];
+extern MenuWindow gShopWindowPlaces[];
 
 static inline void SetWindow(MenuWindow *window, s32 width, s32 height, f32 x, f32 y) {
     window->width = width;
@@ -27,7 +27,7 @@ void ShopWindowsPreset(u32 preset) {
     switch (preset) {
     case 0:
         for (i = 0; i < 6; i++, panel++) {
-            SetWindow(&panel->window, D_00242628[i].width, D_00242628[i].height, D_00242628[i].x, D_00242628[i].y);
+            SetWindow(&panel->window, gShopWindowPlaces[i].width, gShopWindowPlaces[i].height, gShopWindowPlaces[i].x, gShopWindowPlaces[i].y);
             panel->window.unk0 = 3;
             panel->window.alpha = 1.0f;
             if (i == 5) {

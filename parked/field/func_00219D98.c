@@ -29,13 +29,13 @@ typedef struct  {
     u8 pad0[8];
     S219AF8Part parts[1];
 } S219AF8Model;
-extern S219AF8Camera *D_00249458;
+extern S219AF8Camera *gFldLightViewList;
 extern u8 *gFldPointLights;
-extern s8 D_0023AF16;
-extern s16 D_0023AF1E;
-extern f32 D_0023AF34;
-extern volatile f32 D_0023AF38;
-extern S219AF8Item *D_0023AF5C;
+extern s8 gModelLightDimStep;
+extern s16 gModelSpecularLevel;
+extern f32 gFldLightDiffuseIntensity;
+extern volatile f32 gFldLightAmbientIntensity;
+extern S219AF8Item *gModelLightList;
 
 typedef struct  {
     u8 pad0[2];
@@ -53,22 +53,22 @@ typedef struct  {
 } S219D98Item;
 extern f32 InvSqrt(f32);
 
-void func_00219D98(s32 mode) {
+void FldPointLightApplySimple(s32 mode) {
     f32 scale;
     s32 matrix;
     S219AF8Item *item;
     do {
     }
     while (0);
-    scale = D_0023AF34 * ((4 - D_0023AF16) * 0.25f);
+    scale = gFldLightDiffuseIntensity * ((4 - gModelLightDimStep) * 0.25f);
     if (mode != 2) {
-        njCnkSetSimpleLightIntensity(scale, D_0023AF38);
-        item = D_0023AF5C;
+        njCnkSetSimpleLightIntensity(scale, gFldLightAmbientIntensity);
+        item = gModelLightList;
         if (item == 0) {
             f32 *camera;
             f32 *dir;
-            njCnkSetSimpleLightIntensity(scale + (D_0023AF1E * 0.333f), D_0023AF38);
-            camera = (f32 *) (((u8 *) D_00249458) + 0x40);
+            njCnkSetSimpleLightIntensity(scale + (gModelSpecularLevel * 0.333f), gFldLightAmbientIntensity);
+            camera = (f32 *) (((u8 *) gFldLightViewList) + 0x40);
             njCnkSetSimpleLight(camera[1], camera[2], camera[3]);
             dir = (f32 *) gFldPointLights;
             njCnkSetSimpleLightColor(dir[30], dir[31], dir[32]);
@@ -83,12 +83,12 @@ void func_00219D98(s32 mode) {
                 value = InvSqrt(from);
                 value = ((f32 *) item)[7] * ((value * value) * to);
             }
-            if (D_0023AF1E != 0) {
-                value += D_0023AF1E * 0.333f;
+            if (gModelSpecularLevel != 0) {
+                value += gModelSpecularLevel * 0.333f;
             }
-            njCnkSetSimpleLightIntensity(value, D_0023AF38);
+            njCnkSetSimpleLightIntensity(value, gFldLightAmbientIntensity);
             njCnkSetSimpleLightColor(((f32 *) item)[10], ((f32 *) item)[11], ((f32 *) item)[12]);
-            if (D_0023AF5C != 0) {
+            if (gModelLightList != 0) {
                 matrix = 2;
                 do {
                     u8 *part;
@@ -110,11 +110,11 @@ void func_00219D98(s32 mode) {
         f32 *camera;
         f32 *dir;
         dir = (f32 *) gFldPointLights;
-        camera = (f32 *) (((u8 *) D_00249458) + 0x40);
+        camera = (f32 *) (((u8 *) gFldLightViewList) + 0x40);
         (*((void (**)(f32, f32, f32)) njCnkSetSimpleMultiLightColorSlot))(scale * dir[30], scale * dir[31], scale * dir[32]);
         (*((void (**)(f32, f32, f32)) njCnkSetSimpleMultiLightVectorSlot))(camera[1], camera[2], camera[3]);
         (*((void (**)(s32, s32)) njCnkSetSimpleMultiLightSwitchSlot))(1, 1);
-        item = D_0023AF5C;
+        item = gModelLightList;
         if (item != 0) {
             matrix = 2;
             do {

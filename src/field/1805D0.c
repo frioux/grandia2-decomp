@@ -1,20 +1,20 @@
 #include "common.h"
 
-extern f32 VuVecDot();
-extern f32 InvSqrt(f32);
+#include "field_vec.h"
 
-void VecRotateQuarterDirD(void *arg0) {
-    f32 temp_f0;
+/* turn a quarter turn about y */
+void VecRotateQuarterDirD(f32 *v) {
+    f32 x = -v[2];
 
-    temp_f0 = -*(f32 *)((u8 *)(arg0) + 8);
-    *(f32 *)((u8 *)(arg0) + 8) = (f32) *(f32 *)((u8 *)(arg0) + 0);
-    *(f32 *)((u8 *)(arg0) + 0) = temp_f0;
+    v[2] = v[0];
+    v[0] = x;
 }
 
-void VecNormalizeDirD(void *arg0) {
-    f32 temp_f0;
-    temp_f0 = InvSqrt(VuVecDot(arg0, arg0));
-    *((f32 *) (((u8 *) arg0) + 0)) = (f32) ((*((f32 *) (((u8 *) arg0) + 0))) * temp_f0);
-    *((f32 *) (((u8 *) arg0) + 4)) = (f32) ((*((f32 *) (((u8 *) arg0) + 4))) * temp_f0);
-    *((f32 *) (((u8 *) arg0) + 8)) = (f32) ((*((f32 *) (((u8 *) arg0) + 8))) * temp_f0);
+void VecNormalizeDirD(f32 *v) {
+    f32 s;
+
+    s = InvSqrt(VuVecDot(v, v));
+    v[0] *= s;
+    v[1] *= s;
+    v[2] *= s;
 }

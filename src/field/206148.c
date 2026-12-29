@@ -3,7 +3,7 @@
 
 extern void SaveRowTextDraw(s32, s32);
 
-void func_00206148(s32 which) {
+void SaveStatusDraw(s32 which) {
     switch (which) {
     case 1:
         SaveRowTextDraw(0x6000, 0);
@@ -26,7 +26,7 @@ void func_00206148(s32 which) {
 extern s32 gMcOperation;
 extern void McFormat(s32);
 
-s32 func_002061B8(s32 port) {
+s32 SaveCardFormat(s32 port) {
     u8 info[0x40];
 
     gMcOperation = 7;

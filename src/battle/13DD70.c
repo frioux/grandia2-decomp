@@ -1,24 +1,24 @@
 #include "common.h"
 
-extern void func_0013F9D0();
-extern void func_001416A0();
+extern void BtlUnitInfoUpdate();
+extern void BtlCaptionUpdate();
 extern void MessageUpdate();
-extern void func_00143928();
-extern void func_0013FC50();
-extern void func_001419A8();
+extern void MenuTacticsAnimUpdate();
+extern void BtlUnitInfoDraw();
+extern void BtlCaptionDraw();
 extern void MessageDraw();
-extern void func_00143D80();
+extern void MenuTacticsDraw();
 
-void func_0013DD70(void) {
-    func_0013F9D0();
-    func_001416A0();
+void BtlMenuUpdate(void) {
+    BtlUnitInfoUpdate();
+    BtlCaptionUpdate();
     MessageUpdate();
-    func_00143928();
+    MenuTacticsAnimUpdate();
 }
 
-void func_0013DDA0(void) {
-    func_0013FC50();
-    func_001419A8();
+void BtlMenuDraw(void) {
+    BtlUnitInfoDraw();
+    BtlCaptionDraw();
     MessageDraw();
-    func_00143D80();
+    MenuTacticsDraw();
 }

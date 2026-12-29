@@ -5,7 +5,7 @@
 
 extern u8 btlUnitsPtr[];
 
-void func_019F56C0(s32 a0, s32 a1) {
+void BtlMod19FCameraShot(s32 a0, s32 a1) {
     if (!M(s32, a1, 0x8)) {
         M(f32, a0, 0x58) = 512.0f;
         M(s32, a0, 0x4c) = 0x3800;

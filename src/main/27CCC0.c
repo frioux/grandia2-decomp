@@ -4,6 +4,6 @@
 extern char D_003FEA60[];
 extern void printf(char *);
 
-void func_0027CCC0(void) {
+void sceDmaLastSyncTime(void) {
     printf(D_003FEA60);
 }

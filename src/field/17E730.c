@@ -2,60 +2,52 @@
 #include "field_debug.h"
 #include "slots.h"
 
-extern s32 D_0023664C;
-extern s8 D_00239801;
+extern s32 gDebugNindowsCursor;
+extern s8 gDebugNindowsSwitch;
 
 void DebugNindowsPage(void) {
-    s32 (*temp_a2)();
-    s32 temp_a0;
-    s32 var_v1;
-    (*((s32 (**)()) njPrintCSlot))(0xA0002, STR_0023CE70, temp_a2);
-    if ((*((s32 *) (((u8 *) gFieldPad) + 8))) & 0x200) {
-        if ((*((s32 *) (((u8 *) gFieldPad) + 0x10))) & 0x10) {
-            D_0023664C -= 1;
+    DebugPuts(0xA0002, STR_0023CE70);
+    if (gFieldPad->held & PAD_Y) {
+        if (gFieldPad->pressed & PAD_UP) {
+            gDebugNindowsCursor -= 1;
         }
-        temp_a0 = *((s32 *) (((u8 *) gFieldPad) + 0x10));
-        if (temp_a0 & 0x20) {
-            D_0023664C += 1;
+        if (gFieldPad->pressed & PAD_DOWN) {
+            gDebugNindowsCursor += 1;
         }
-        var_v1 = D_0023664C;
-        if (var_v1 >= 2) {
-            D_0023664C = 0;
-            var_v1 = 0;
+        if (gDebugNindowsCursor >= 2) {
+            gDebugNindowsCursor = 0;
         }
-        if (var_v1 < 0) {
-            D_0023664C = 1;
-            var_v1 = 1;
+        if (gDebugNindowsCursor < 0) {
+            gDebugNindowsCursor = 1;
         }
-        if ((var_v1 == 0) && (temp_a0 & 0xC0)) {
-            if (D_00239801 == 1) {
-                D_00239801 = 0;
+        if (gDebugNindowsCursor == 0 && (gFieldPad->pressed & (PAD_LEFT | PAD_RIGHT))) {
+            if (gDebugNindowsSwitch == 1) {
+                gDebugNindowsSwitch = 0;
             } else {
-                D_00239801 = 1;
+                gDebugNindowsSwitch = 1;
             }
         }
     }
-    (*((s32 (**)()) njPrintCSlot))((D_0023664C + 5) | 0x10000, STR_0023CE78);
-    temp_a2 = *((s32 *) 0x100818);
-    temp_a2(0x20005, STR_0023CE80);
-    if (D_00239801 == 1) {
-        (*((s32 (**)()) njPrintCSlot))(0xA0005, STR_0023CE88);
-        return;
+    DebugPuts((gDebugNindowsCursor + 5) | 0x10000, STR_0023CE78);
+    DebugPuts(0x20005, STR_0023CE80);
+    if (gDebugNindowsSwitch == 1) {
+        DebugPuts(0xA0005, STR_0023CE88);
+    } else {
+        DebugPuts(0xA0005, STR_0023CE90);
     }
-    (*((s32 (**)()) njPrintCSlot))(0xA0005, STR_0023CE90);
 }
 
 typedef struct {
     u8 pad0[0x34];
-    u32 unk34;
-    u32 unk38;
+    u32 vuTicks;
+    u32 gsTicks;
 } DmaTimes;
 
 extern s32 gPerfCorner;   /* corner of the screen */
-extern u32 D_00236650[]; /* colors, good to bad */
-extern u32 D_00239E90;
-extern u32 D_00239E94;
-extern u32 D_00239E98;
+extern u32 gPerfColors[]; /* colors, good to bad */
+extern u32 gPerfFrameTicks;
+extern u32 gFieldDrawTime;
+extern u32 gFieldUpdateTime;
 extern DmaTimes gPerfStats;
 extern s32 DebugGetMode(void);
 
@@ -69,14 +61,12 @@ void DebugPerfPrint(void) {
     s32 color;
     s32 x;
     s16 y;
-    frame = (((f32) syTmrCountToMicro(D_00239E90)) / 333.33f) + 4.0f;
-    cpu = ((f32) syTmrCountToMicro(D_00239E98)) / 333.33f;
-    vu = ((f32) syTmrCountToMicro(D_00239E94)) / 333.33f;
-    func_00259408(&gPerfStats);
-    gs = ((f32) syTmrCountToMicro(gPerfStats.unk38)) / 333.33f;
-    gs += ((f32)
-syTmrCountToMicro((&gPerfStats)->unk34)
-) / 333.33f;
+    frame = (((f32) syTmrCountToMicro(gPerfFrameTicks)) / 333.33f) + 4.0f;
+    cpu = ((f32) syTmrCountToMicro(gFieldUpdateTime)) / 333.33f;
+    vu = ((f32) syTmrCountToMicro(gFieldDrawTime)) / 333.33f;
+    sysPerfStatsGet(&gPerfStats);
+    gs = ((f32) syTmrCountToMicro(gPerfStats.gsTicks)) / 333.33f;
+    gs += ((f32) syTmrCountToMicro((&gPerfStats)->vuTicks)) / 333.33f;
     if (DebugGetMode() == 1) {
         x = 0x1B;
         y = 0x1C;
@@ -100,7 +90,7 @@ syTmrCountToMicro((&gPerfStats)->unk34)
         }
     }
     while (0);
-    njPrintColor(D_00236650[color]);
+    njPrintColor(gPerfColors[color]);
     njPrint((x << 16) | (y + 1), STR_0023CEB0, cpu);
     do { /* matching quirk */
         if (vu > 70.0f) {
@@ -117,7 +107,7 @@ syTmrCountToMicro((&gPerfStats)->unk34)
         }
     }
     while (0);
-    njPrintColor(D_00236650[color]);
+    njPrintColor(gPerfColors[color]);
     njPrint((x << 16) | (y + 2), STR_0023CEC8, vu);
     do { /* matching quirk */
         if (gs > 90.0f) {
@@ -135,8 +125,7 @@ syTmrCountToMicro((&gPerfStats)->unk34)
     }
     while (0);
     last = &gs;
-    njPrintColor(D_00236650[color]);
-    njPrint((x << 16) | (y + 3), STR_0023CEE0,
-            gs);
+    njPrintColor(gPerfColors[color]);
+    njPrint((x << 16) | (y + 3), STR_0023CEE0, gs);
     njPrintColor(0xFFB0B0B0);
 }

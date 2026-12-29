@@ -27,11 +27,11 @@ typedef struct  {
     f32 fog[3];
     u8 pad58[0x1C];
 } S2189B8Setting;
-extern u8 *D_00236E44;
+extern u8 *gSaveTimeOfDayPtr;
 extern u8 *FldCamConfigGet(void);
 extern S2189B8Light *FldPointLightGet(s32);
-extern void func_00218330(f32, f32, f32);
-extern void func_00218380(f32, f32, f32);
+extern void LightSetSpecThreshold(f32, f32, f32);
+extern void LightSetSpecOffset(f32, f32, f32);
 
 void FldPointLightApplyTime(void) {
     S2189B8Setting *setting;
@@ -44,7 +44,7 @@ void FldPointLightApplyTime(void) {
     f32 y;
     f32 z;
     short new_var; /* matching quirk */
-    index = *D_00236E44;
+    index = *gSaveTimeOfDayPtr;
     base = *((S2189B8Setting **) (FldCamConfigGet() + 0x4C));
     if (base == 0) {
         return;
@@ -83,9 +83,9 @@ void FldPointLightApplyTime(void) {
     light->colour[0] = setting->colour2[1];
     light->colour[1] = setting->colour2[2];
     light->colour[2] = setting->colour2[3];
-    func_0025E018(setting->fog[0], setting->fog[1], setting->fog[2]);
-    func_00218380(setting->fog[0], setting->fog[1], setting->fog[2]);
-    func_0025DD60(0);
-    func_0025E030(setting->ambient[0], setting->ambient[1], setting->ambient[2]);
-    func_00218330(setting->ambient[0], setting->ambient[1], setting->ambient[2]);
+    SpecSetOffset(setting->fog[0], setting->fog[1], setting->fog[2]);
+    LightSetSpecOffset(setting->fog[0], setting->fog[1], setting->fog[2]);
+    SpecSetExponent(0);
+    SpecSetThreshold(setting->ambient[0], setting->ambient[1], setting->ambient[2]);
+    LightSetSpecThreshold(setting->ambient[0], setting->ambient[1], setting->ambient[2]);
 }

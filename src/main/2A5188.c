@@ -4,7 +4,7 @@
 extern void Exit(s32);
 extern s32 *__errno();
 
-s32 func_002A5188(void) {
+s32 sysGlueGetpid(void) {
     return 0x1;
 }
 
@@ -15,12 +15,12 @@ s32 kill(s32 arg0, s32 arg1) {
     return 0;
 }
 
-s32 func_002A51B8(void) {
+s32 _sceGlueStubEio2(void) {
     *__errno() = 5;
     return -1;
 }
 
-s32 func_002A51E0(void) {
+s32 _sceGlueStubEio3(void) {
     *__errno() = 5;
     return -1;
 }

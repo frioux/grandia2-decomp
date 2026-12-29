@@ -38,7 +38,7 @@ extern void ChrObjSetMotionNumberGuest(Motion *, s32);
 extern void ChrObjSetMotionFrameGuest(Motion *, f32);
 extern void ChrObjSetFlagsGuest(Motion *, s32, s32);
 
-void func_00227DD8(s32 step) {
+void GuestPerchStep(s32 step) {
     Actor *leader = PartyMemberGet(0);
     Actor *actor = PartyGetMemberById(9);
     Motion *motion = (Motion *)actor->model;

@@ -17,13 +17,13 @@ extern S0023B1B8 D_0023B1B8;
 extern s64 D_00245288;
 extern s32 D_249768;
 extern s32 D_0023B190;
-extern s32 D_0023B198;
-extern s32 D_0023B19C;
+extern s32 gFldRainVertexCount;
+extern s32 gFldRainTriCount;
 extern s32 gFldRainDropCount;
 extern f32 D_0023B1A8;
 extern f32 D_0023B1B0;
 extern f32 D_0023B1C4;
-extern s32 D_0023B1C8;
+extern s32 gFldRainSplashCount;
 extern f32 D_0023B1CC;
 extern s32 D_0023B1D0;
 extern s32 D_0023B1F0;
@@ -35,9 +35,9 @@ extern void FldRainDropKill();
 extern void FldRainSplashSpawn();
 extern void FldRainSplashKill();
 extern void func_00223D48();
-extern void func_00224140();
+extern void FldRainTrisInit();
 
-void func_00222998(void) {
+void FldRainUpdate(void) {
     f32 temp_f0;
     f32 temp_f0_2;
     f32 temp_f0_3;
@@ -174,11 +174,11 @@ loop_23:
         *(f32 *)0x249774 = ((f32) (((((((double)(s32) ((*(s32 *)((u8 *)(temp_v0) + 0x58))))) * ((s32) D_00245288))) * ((s32) (0xFBC0 << 0x2E)))));
         if (D_0023B1F0 != 0) {
             var_s1_3 = 0;
-            if (D_0023B1C8 > 0) {
+            if (gFldRainSplashCount > 0) {
                 temp_v0_5 = gFldRainSplashes;
                 do {
                     temp_a1 = temp_v0_5 + (var_s1_3 * 0x10);
-                    temp_v0_6 = D_0023B1C8;
+                    temp_v0_6 = gFldRainSplashCount;
                     if ((*(s8 *)((u8 *)(temp_a1) + 0)) != 0) {
                         temp_v0_7 = (*(u8 *)((u8 *)(temp_a1) + 2)) + 1;
                         (*(u8 *)((u8 *)(temp_a1) + 2)) = (u8) temp_v0_7;
@@ -208,9 +208,9 @@ loop_23:
             *(void **)0x24977C = temp_v0_8;
             if (*(void **)0x249778 != 0) {
                 if (temp_v0_8 != 0) {
-                    D_0023B198 = 0;
+                    gFldRainVertexCount = 0;
                     var_s0 = 0;
-                    D_0023B19C = 0;
+                    gFldRainTriCount = 0;
                     if (*fldModelTable > 0) {
                         temp_a0 = fldModelTable;
                         do {
@@ -222,11 +222,11 @@ loop_23:
                         } while (var_s0 < *temp_a0);
                     }
                     var_s1_4 = 0;
-                    func_00224140();
-                    if ((D_0023B1C8 > 0) && (var_s2_2 > 0)) {
+                    FldRainTrisInit();
+                    if ((gFldRainSplashCount > 0) && (var_s2_2 > 0)) {
                         temp_v0_10 = gFldRainSplashes;
 loop_51:
-                        temp_v0_11 = D_0023B1C8;
+                        temp_v0_11 = gFldRainSplashCount;
                         if (*(u8 *)((var_s1_4 * 0x10) + temp_v0_10) == 0) {
                             var_s2_2 -= 1;
                             FldRainSplashSpawn(var_s1_4);

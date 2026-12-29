@@ -3,7 +3,7 @@
 #include "slots.h"
 
 /* Watches the actor from 640 away for 0x40 frames. */
-void func_00127730(BattleCamera *camera, CameraShot *shot) {
+void BtlCamProcWatchActor(BattleCamera *camera, CameraShot *shot) {
     f32 *position = shot->actor->position;
 
     if (shot->step == 0) {
@@ -26,10 +26,10 @@ typedef struct {
     u8 padC[0x248];
 } UnitPosition; /* &btlUnits[i].position, at the unit's stride */
 
-extern UnitPosition D_00161B98[];
+extern UnitPosition btlUnitPositions[];
 extern f32 *UnitPartPosition(u32, s32);
 
-void func_00127798(BattleCamera *camera, CameraShot *shot) {
+void BtlCamProcActorAndTarget(BattleCamera *camera, CameraShot *shot) {
     BattleUnit *actor;
     UnitPosition *other;
     f32 *position;
@@ -42,7 +42,7 @@ void func_00127798(BattleCamera *camera, CameraShot *shot) {
     if (shot->step == 0) {
         actor = shot->actor;
         position = actor->position;
-        other = &D_00161B98[actor->target];
+        other = &btlUnitPositions[actor->target];
         distance = njDistanceP2P(position, other);
         ratio = distance / 320.0f;
         camera->distance = distance * 0.5f + 640.0f;
@@ -58,10 +58,10 @@ void func_00127798(BattleCamera *camera, CameraShot *shot) {
 }
 
 /* Side on to the actor, from the side away from its target. */
-void func_001278F0(BattleCamera *camera, CameraShot *shot) {
+void BtlCamProcSideOn(BattleCamera *camera, CameraShot *shot) {
     BattleUnit *actor = shot->actor;
     f32 *position = actor->position;
-    UnitPosition *other = &D_00161B98[actor->target];
+    UnitPosition *other = &btlUnitPositions[actor->target];
     f32 dz;
     f32 from;
     f32 to;

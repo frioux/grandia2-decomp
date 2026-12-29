@@ -3,7 +3,7 @@
 
 extern s32 _sceFsFdTable;
 
-void *func_002A81D8(u32 arg0) {
+void *_sceFsGetFd(u32 arg0) {
     if (arg0 >= 0x10U) {
         return 0;
     }

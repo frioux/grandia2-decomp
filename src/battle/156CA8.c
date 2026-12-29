@@ -38,12 +38,12 @@ typedef struct  {
     u32 ailments;
 } Actor;
 extern s32 btlPhase;
-extern s32 D_00165B2C;
-extern s32 D_00165B30;
-extern Pattern *func_00156910(Actor *);
-extern s32 func_00159610(Actor *, s32, s32);
+extern s32 dbgAiActionSet;
+extern s32 dbgAiSkill;
+extern Pattern *AiEnemySelectActionSet(Actor *);
+extern s32 AiPickTarget(Actor *, s32, s32);
 
-void func_00156CA8(Actor *actor, s32 opening) {
+void AiEnemyChooseCommand(Actor *actor, s32 opening) {
     Pattern *pattern;
     Skill *skill;
     f32 roll;
@@ -52,9 +52,9 @@ void func_00156CA8(Actor *actor, s32 opening) {
     if (btlPhase != 0x80) {
         return;
     }
-    if (D_00165B2C < 4) {
-        actor->pattern = D_00165B2C;
-        pattern = &actor->kind->patterns[D_00165B2C];
+    if (dbgAiActionSet < 4) {
+        actor->pattern = dbgAiActionSet;
+        pattern = &actor->kind->patterns[dbgAiActionSet];
     } else
         if (opening == 1) {
         actor->pattern = 3;
@@ -64,10 +64,10 @@ void func_00156CA8(Actor *actor, s32 opening) {
             pattern = &actor->kind->patterns[0];
         }
     } else {
-        pattern = func_00156910(actor);
+        pattern = AiEnemySelectActionSet(actor);
     }
-    if (D_00165B30 < 5) {
-        actor->skill = D_00165B30;
+    if (dbgAiSkill < 5) {
+        actor->skill = dbgAiSkill;
     } else {
         s8 *weight = pattern->weight;
         total = 0;
@@ -92,7 +92,7 @@ void func_00156CA8(Actor *actor, s32 opening) {
     actor->move = skill->move;
     if (actor->ailments & 8) {
         do {
-            actor->target = func_00159610(actor, 2, 1);
+            actor->target = AiPickTarget(actor, 2, 1);
         }
         while (actor->target == actor->index);
         return;
@@ -107,10 +107,10 @@ void func_00156CA8(Actor *actor, s32 opening) {
         case 2:
         case 3:
         case 11:
-            actor->target = func_00159610(actor, 1, skill->range);
+            actor->target = AiPickTarget(actor, 1, skill->range);
             break;
         default:
-            actor->target = func_00159610(actor, 0, skill->range);
+            actor->target = AiPickTarget(actor, 0, skill->range);
             break;
     }
 }

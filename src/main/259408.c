@@ -2,7 +2,7 @@
 
 extern void thTexSetFormat(s32, s32, u16, u16);
 
-void func_00259408(void) {
+void sysPerfStatsGet(void) {
 }
 
 s32 func_00259410(s32 arg0, void *arg1) {

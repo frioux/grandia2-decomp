@@ -14,22 +14,22 @@ typedef struct {
     Node0011BAC0 *found;
 } Range0011BAC0;
 
-extern void func_0011BB70(Range0011BAC0 *, Node0011BAC0 *);
-extern void func_0011BD10(Range0011BAC0 *, Node0011BAC0 *);
+extern void UnitHiddenNodeSet(Range0011BAC0 *, Node0011BAC0 *);
+extern void ModelTreeApplyAll(Range0011BAC0 *, Node0011BAC0 *);
 
-void func_0011BAC0(Range0011BAC0 *range, Node0011BAC0 *node) {
+void ModelTreeApplyAtNode(Range0011BAC0 *range, Node0011BAC0 *node) {
   next:
     if (range->index == range->last) {
-        func_0011BB70(range, node);
+        UnitHiddenNodeSet(range, node);
         if (node->child != 0) {
-            func_0011BD10(range, node->child);
+            ModelTreeApplyAll(range, node->child);
         }
     }
     if (++range->index > range->last) {
         return;
     }
     if (node->child != 0) {
-        func_0011BAC0(range, node->child);
+        ModelTreeApplyAtNode(range, node->child);
     }
     if (range->index > range->last) {
         return;

@@ -77,7 +77,7 @@ void func_01451520(s32 a0) {
     }
     func_01452208(v4);
     if (M(s32, v4, 0x478) >= 0) {
-        func_0010AFD0((u8 *) v60, 4);
+        BtlKeyListAlloc12((u8 *) v60, 4);
         njSetTexture(v4 + 224);
         njSetTextureNum(16);
         *((s32 *) v60[1]) = (*((s32 *) (v60[1] + 4)) = (*((u32 *) (v60[1] + 8)) = (*((u32 *) (v60[1] + 12)) = 0xffffffff)));
@@ -103,7 +103,7 @@ void func_01451520(s32 a0) {
         M(f32, (v60[0] + 36), 0x4) = 0.2f;
         M(f32, (v60[0] + 36), 0x8) = M(f32, M(s32, v4, 0x4), 0x10) + (M(f32, v4, 0x47c) * 1.2e+03f);
         njDrawTriangle3D((u8 *) v60, 2, 0x80000062);
-        func_0010B058((u8 *) v60);
+        BtlKeyListFree12((u8 *) v60);
     }
     if (0.0f < M(f32, v4, 0x484)) {
         func_01452460(v4);

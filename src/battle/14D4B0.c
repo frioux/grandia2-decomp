@@ -9,7 +9,7 @@ extern Tutorial *gTutorial;
 extern s32 D_00161B60;
 extern s32 D_001624B0;
 extern s32 btlPhase;
-extern s32 func_001481E0(s32 a, s32 b);
+extern s32 BtlResultIsAtStep(s32 a, s32 b);
 
 /* What a tutorial script waits for. */
 s32 TutorialCondition(u32 condition) {
@@ -30,12 +30,12 @@ s32 TutorialCondition(u32 condition) {
         }
         break;
     case 3:
-        if (btlPhase == 2 && func_001481E0(2, 0) != 0) {
+        if (btlPhase == 2 && BtlResultIsAtStep(2, 0) != 0) {
             return 1;
         }
         break;
     case 4:
-        if (btlPhase == 2 && func_001481E0(3, 0) != 0) {
+        if (btlPhase == 2 && BtlResultIsAtStep(3, 0) != 0) {
             return 1;
         }
         break;

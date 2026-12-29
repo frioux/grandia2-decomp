@@ -15,7 +15,7 @@ typedef struct Node001184A8 {
     struct Node001184A8 *next;
 } Node001184A8;
 
-f32 *func_001184A8(Node001184A8 *node, f32 *out) {
+f32 *ModelTreeCalcSpheres(Node001184A8 *node, f32 *out) {
     f32 origin[3];
 
     (*(void (**)(void))njPushMatrixExSlot)();
@@ -36,11 +36,11 @@ f32 *func_001184A8(Node001184A8 *node, f32 *out) {
     }
     out++;
     if (node->child != 0) {
-        out = func_001184A8(node->child, out);
+        out = ModelTreeCalcSpheres(node->child, out);
     }
     njPopMatrixEx();
     if (node->next != 0) {
-        out = func_001184A8(node->next, out);
+        out = ModelTreeCalcSpheres(node->next, out);
     }
     return out;
 }

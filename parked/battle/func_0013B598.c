@@ -1,4 +1,4 @@
-/* Parked: score 3866, 4 bytes longer. The gate: models, menu of eight panels, cursor; real C, register and stack choices differ. */
+/* Parked: score 3145, 4 bytes longer. The gate: models, menu of eight panels, cursor; real C, register and stack choices differ. */
 #include "common.h"
 #include "slots.h"
 
@@ -57,8 +57,8 @@ typedef struct {
     s32 angle;
     u8 unk1C[4];
     f32 sx;
-    f32 sy;
     f32 sz;
+    f32 sy;
 } Model;
 
 typedef struct {
@@ -74,8 +74,8 @@ typedef struct {
     f32 x;
     f32 y;
     f32 z;
-    f32 sx;
     f32 sy;
+    f32 sx;
     s32 unk14;
     void *texture;
     void *frames;
@@ -122,20 +122,19 @@ extern Model *D_001703B0;
 extern void *D_001703B4;
 extern Model *D_001703B8;
 extern Unit btlUnits[];
-extern u8 D_00161AC0[];
-extern void *D_00161AD4;
+extern u8 btlFxTexList[];
+extern void *btlMenuTextures;
 extern u8 D_001689A0[];
 extern Glyph D_00168A58[];
-extern u8 D_00165738[];
-extern f32 func_00118688(s32);
+extern u8 btlCameraView[];
+extern f32 BtlUnitTop(s32);
 extern void DrawViewSet(s32);
 extern void func_0013C110(void);
 extern void func_0013CB10(void);
-extern void func_0010E170(View *);
-extern void func_0010DFD8(Sprite *, s32, s32, f32);
-extern void func_00118B08(Scale *, Glyph *, f32, f32, f32);
+extern void BtlSetScreen(View *);
+extern void BtlDrawSprite2D(Sprite *, s32, s32, f32);
+extern void BtlSpriteDraw(Scale *, Glyph *, f32, f32, f32);
 
-#define Texture (*(void (**)(void *))njSetTextureSlot)
 #define DrawModel (*(void (**)(Model *))njCnkEasyDrawObjectSlot)
 #define SetBank (*(void (**)(s32))njTextureFilterModeSlot)
 
@@ -152,6 +151,7 @@ void func_0013B598(void) {
     Model *model;
     Unit *unit;
     s32 i;
+    s32 i_n1;
     f32 t;
     f32 wave;
     f32 v;
@@ -161,7 +161,7 @@ void func_0013B598(void) {
         return;
     }
     if (btlTargetMenu->kind == 0x45) {
-        Texture(D_001703AC);
+        njSetTexture(D_001703AC);
         njCnkSetEasyLightColor(1.0f, 1.0f, 1.0f);
         njCnkSetEasyLightIntensity(0.0f, 1.0f);
         njCnkSetEasyLight(1.0f, 0.0f, 0.0f);
@@ -169,8 +169,8 @@ void func_0013B598(void) {
         spot = &btlTargetMenu->spots[btlTargetMenu->spot];
         model->y = 0.0f;
         model->x = spot->x;
-        model->angle = btlTargetMenu->timer * 0x555;
         model->z = spot->z;
+        model->angle = btlTargetMenu->timer * 0x555;
         D_001703B8->sy = njSin(model->angle) * 0.1f + 1.0f;
         D_001703B8->sz = D_001703B8->sx = -njSin(D_001703B8->angle) * 0.05f + 1.0f;
         DrawModel(D_001703B8);
@@ -188,17 +188,17 @@ void func_0013B598(void) {
     } else if ((btlTargetMenu->kind & 0x40) && btlTargetMenu->closing < 13) {
         unit = &btlUnits[btlTargetMenu->command->target];
         if (unit->id < 4) {
-            Texture(D_001703AC);
+            njSetTexture(D_001703AC);
             model = D_001703A8;
         } else {
-            Texture(D_001703B4);
+            njSetTexture(D_001703B4);
             model = D_001703B0;
         }
         njCnkSetEasyLightColor(1.0f, 1.0f, 1.0f);
         njCnkSetEasyLightIntensity(0.0f, 1.0f);
         njCnkSetEasyLight(1.0f, 0.0f, 0.0f);
         model->x = unit->position.x + unit->offset.x;
-        model->y = func_00118688(unit->id);
+        model->y = BtlUnitTop(unit->id);
         model->z = unit->position.z + unit->offset.z;
         t = btlTargetMenu->timer & 0x1F;
         if (t < 8.0f) {
@@ -216,8 +216,9 @@ void func_0013B598(void) {
             v *= 0.125f;
             wave = v * v * -0.25f + 0.25f;
         }
+        model->sz = wave + 1.0f;
+        model->sx = wave + 1.0f;
         model->sy = 1.0f - wave;
-        model->sz = model->sx = wave + 1.0f;
         DrawModel(model);
         DrawViewSet(0);
     }
@@ -238,7 +239,7 @@ void func_0013B598(void) {
     view.height = 480.0f;
     view.x = btlTargetMenu->window.x;
     view.y = btlTargetMenu->window.y;
-    func_0010E170(&view);
+    BtlSetScreen(&view);
     (*(void (**)(Object *))njInitCameraSlot)(&object);
     (*(void (**)(Object *, s32))njSetCameraAngleSlot)(&object, 0x6000);
     (*(void (**)(Object *, f32, f32, f32))njTranslateCameraPositionSlot)(&object, 0.0f, 0.0f, 16.0f);
@@ -249,15 +250,15 @@ void func_0013B598(void) {
         (*(void (**)(Object *, s32))njRollCameraInterestSlot)(&object, 0x8000);
     }
     (*(void (**)(Object *))njSetCameraSlot)(&object);
-    sprite.texture = D_00161AD4;
+    sprite.texture = btlMenuTextures;
     sprite.frames = D_001689A0;
     sprite.sx = 1.0f;
     sprite.y = 3.0f;
     sprite.unk14 = 0;
     sprite.sy = 1.0f;
-    for (i = 0; i < 8; i++) {
-        if (i & 1) {
-            if (i & 2) {
+    for (i_n1 = 0; i_n1 < 8; i_n1++) {
+        if (i_n1 & 1) {
+            if (i_n1 & 2) {
                 sprite.x = -4.0f;
             } else {
                 sprite.x = 4.0f;
@@ -265,18 +266,18 @@ void func_0013B598(void) {
             sprite.z = 0.0f;
         } else {
             sprite.x = 0.0f;
-            if (i & 2) {
+            if (i_n1 & 2) {
                 sprite.z = -4.0f;
             } else {
                 sprite.z = 4.0f;
             }
         }
-        if (i == 4) {
+        if (i_n1 == 4) {
             sprite.y = -3.0f;
         }
-        if (i == btlTargetMenu->selected && btlTargetMenu->busy == 0 && btlTargetMenu->unk24 == 0 && btlTargetMenu->pulse >= 0.0f) {
+        if (i_n1 == btlTargetMenu->selected && btlTargetMenu->busy == 0 && btlTargetMenu->unk24 == 0 && btlTargetMenu->pulse >= 0.0f) {
             (*(void (**)(s32, Sprite *, Vec *))njProjectScreenSlot)(0, &sprite, &vector);
-            if (btlTargetMenu->marked == i) {
+            if (btlTargetMenu->marked == i_n1) {
                 btlTargetMenu->mark.x = vector.x;
                 btlTargetMenu->mark.y = vector.y;
             }
@@ -286,30 +287,32 @@ void func_0013B598(void) {
             if (!(t < 8.0f)) {
                 t = 16.0f - t;
             }
-            sprite.sx = sprite.sy = t + 16.0f;
-            if (i == 7 && btlTargetMenu->noEscape != 0) {
-                func_0010DFD8(&sprite, 8, 0x32, -1.6f);
+            sprite.sx = t + 16.0f;
+            sprite.sy = t + 16.0f;
+            if (i_n1 == 7 && btlTargetMenu->noEscape != 0) {
+                BtlDrawSprite2D(&sprite, 8, 0x32, -1.6f);
             } else {
-                func_0010DFD8(&sprite, i, 0x32, -1.6f);
-                if (i < 4) {
+                BtlDrawSprite2D(&sprite, i_n1, 0x32, -1.6f);
+                if (i_n1 < 4) {
                     sprite.y = 3.0f;
                 } else {
                     sprite.y = -3.0f;
                 }
-                sprite.sx = sprite.sy = 1.0f;
+                sprite.sx = 1.0f;
+                sprite.sy = 1.0f;
             }
         } else {
-            if (i == 7 && btlTargetMenu->noEscape != 0) {
+            if (i_n1 == 7 && btlTargetMenu->noEscape != 0) {
                 (*(void (**)(Sprite *, s32, s32))njDrawSprite3DSlot)(&sprite, 8, 0x12);
             } else {
-                (*(void (**)(Sprite *, s32, s32))njDrawSprite3DSlot)(&sprite, i, 0x12);
+                (*(void (**)(Sprite *, s32, s32))njDrawSprite3DSlot)(&sprite, i_n1, 0x12);
             }
-            if (btlTargetMenu->marked == i) {
+            if (btlTargetMenu->marked == i_n1) {
                 (*(void (**)(s32, Sprite *, Point *))njProjectScreenSlot)(0, &sprite, &second);
                 btlTargetMenu->mark.x = second.x;
                 btlTargetMenu->mark.y = second.y;
             }
-            if (i == btlTargetMenu->selected) {
+            if (i_n1 == btlTargetMenu->selected) {
                 (*(void (**)(s32, Sprite *, Point *))njProjectScreenSlot)(0, &sprite, &third);
                 btlTargetMenu->cursor.x = third.x;
                 btlTargetMenu->cursor.y = third.y;
@@ -337,18 +340,18 @@ void func_0013B598(void) {
     full.height = 480.0f;
     full.x = 320.0f;
     full.y = 240.0f;
-    func_0010E170(&full);
+    BtlSetScreen(&full);
     njPopMatrixEx();
-    (*(void (**)(u8 *))njSetCameraSlot)(D_00165738);
+    (*(void (**)(u8 *))njSetCameraSlot)(btlCameraView);
     if (btlTargetMenu->timer >= 16) {
         njQuadTextureStart(1);
-        Texture(D_00161AC0);
+        njSetTexture(btlFxTexList);
         njSetQuadTexture(3, 0xFFFFFFFF);
         scale.sy = 1.0f;
         scale.sx = 1.0f;
         scale.unk8 = 0;
         scale.unkC = 0;
-        func_00118B08(&scale, &D_00168A58[btlTargetMenu->selected], btlTargetMenu->window.x + 64.0f, btlTargetMenu->window.y + 56.0f, 0.625f);
+        BtlSpriteDraw(&scale, &D_00168A58[btlTargetMenu->selected], btlTargetMenu->window.x + 64.0f, btlTargetMenu->window.y + 56.0f, 0.625f);
         njQuadTextureEnd();
         njColorBlendingMode(0, 8);
         njColorBlendingMode(1, 10);
@@ -359,10 +362,10 @@ void func_0013B598(void) {
         quad[0].y = btlTargetMenu->cursor.y + 20.0f;
         quad[1].x = btlTargetMenu->window.x + 64.0f;
         quad[2].x = btlTargetMenu->window.x + 64.0f + D_00168A58[btlTargetMenu->selected].width;
+        quad[2].y = quad[1].y = btlTargetMenu->window.y + 56.0f + D_00168A58[btlTargetMenu->selected].height;
         quad[0].z = quad[1].z = quad[2].z = 0.617284f;
-        quad[1].y = quad[2].y = btlTargetMenu->window.y + 56.0f + D_00168A58[btlTargetMenu->selected].height;
-        njDrawPolygon(quad, 3, 1);
-        njColorBlendingMode(0, 8);
+        (*(s32 (**)(Vertex *, s32, s32))njDrawPolygonSlot)(quad, 3, 1);
+        (*(s32 (**)(s32, s32))njColorBlendingModeSlot)(0, 8);
         njColorBlendingMode(1, 6);
     }
 }

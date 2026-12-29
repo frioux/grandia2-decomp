@@ -1,17 +1,17 @@
 #include "common.h"
 
 extern s32 gFieldMapList;
-extern s32 D_00247278;
-extern s32 D_00247274;
-extern s32 D_00247270;
+extern s32 gFieldArenaBase;
+extern s32 gFieldArenaTop;
+extern s32 gFieldArenaEnd;
 
 s32 FieldArenaInit(s32 base) {
     s32 end;
 
-    D_00247278 = base;
-    D_00247274 = base;
+    gFieldArenaBase = base;
+    gFieldArenaTop = base;
     end = base + 0x238000;
-    D_00247270 = end;
+    gFieldArenaEnd = end;
     gFieldMapList = end;
     return end + 0x640;
 }

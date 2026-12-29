@@ -3,8 +3,8 @@
 #include "common.h"
 
 u32 dptoul(double);
-double func_017F4360(s64);
-u64 func_017F4268(f32 original_a) {
+double __floatdidf_m17F(s64);
+u64 __fixunssfdi_m17F(f32 original_a) {
     double a = original_a;
     double b;
     u64 v;
@@ -18,9 +18,9 @@ u64 func_017F4268(f32 original_a) {
     {
         double x;
         if ((s64) v >= 0) {
-            x = func_017F4360(v);
+            x = __floatdidf_m17F(v);
         } else {
-            x = func_017F4360((v & 1) | (v >> 1));
+            x = __floatdidf_m17F((v & 1) | (v >> 1));
             x += x;
         }
         a -= x;

@@ -1,19 +1,14 @@
 #include "common.h"
+#include "field_save.h"
 
-/* the start of the saved game state */
-typedef struct {
-    u8 pad0[4];
-    s32 word;
-} SavedState;
 
-extern SavedState *gSaveData;
-
-void SaveWordAdd(s32 amount) {
-    gSaveData->word += amount;
+/* adds to and takes from the party's gold */
+void SaveGoldAdd(s32 amount) {
+    gSaveData->gold += amount;
 }
 
-void SaveWordSub(s32 amount) {
-    gSaveData->word -= amount;
+void SaveGoldSub(s32 amount) {
+    gSaveData->gold -= amount;
 }
 
 /* Reads a little-endian operand of a script or text code. */

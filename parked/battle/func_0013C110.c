@@ -1,4 +1,4 @@
-/* Parked: score 13160, 36 bytes longer. Draws the gate (rings, beams, disc); real C, registers and store order differ. */
+/* Parked: score 12284, 36 bytes longer. Draws the gate (rings, beams, disc); real C, registers and store order differ. */
 #include "common.h"
 #include "slots.h"
 
@@ -57,14 +57,14 @@ void func_0013C110(void) {
     f32 radius;
     f32 glow;
     f32 bright;
-    f32 inner;
+    s32 inner;
     f32 outer;
     f32 x;
     f32 z;
     f32 c;
     s32 spin;
     s32 i;
-    s32 angle;
+    s16 angle;
 
     Begin();
     njTranslate(0, btlTargetMenu->position->x, 0.1f, btlTargetMenu->position->z);
@@ -74,9 +74,9 @@ void func_0013C110(void) {
     njColorBlendingMode(0, 8);
     njColorBlendingMode(1, 10);
     SetDepth(1);
-    v[9].x = v[1].x = 0.0f;
     v[1].z = radius - 4.0f;
     v[5].z = radius + 4.0f;
+    v[1].x = v[9].x = 0.0f;
     v[3].x = v[5].x = v[7].x = 0.0f;
     v[9].z = radius - 4.0f;
     v[3].z = v[7].z = radius;
@@ -85,8 +85,8 @@ void func_0013C110(void) {
         inner = radius - 4.0f;
         outer = radius + 4.0f;
         i++;
-        v[0].x = v[1].x;
         v[0].z = v[1].z;
+        v[0].x = v[1].x;
         v[2].x = v[3].x;
         v[2].z = v[3].z;
         v[4].x = v[5].x;
@@ -133,8 +133,8 @@ void func_0013C110(void) {
         }
         spin += 0x8000;
         v[0].x = v[1].x = v[8].x = v[9].x = x - 4.0f;
-        v[4].x = v[5].x = x + 4.0f;
         v[2].x = v[3].x = v[6].x = v[7].x = x;
+        v[4].x = v[5].x = x + 4.0f;
         v[0].z = v[1].z = v[4].z = v[5].z = v[8].z = v[9].z = z;
         v[2].z = v[3].z = z + 4.0f;
         v[6].z = v[7].z = z - 4.0f;

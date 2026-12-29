@@ -8,18 +8,23 @@ s32 SndLimitGet(s32 type);
 
 /* Sets a handle's volume, capped by the sound type's limit. */
 s32 SndSetVolume(s32 handle, s32 volume, s32 time) {
-    s32 request[4];
+    struct {
+        s32 handle;
+        s32 volume;
+        s32 fade;
+        s32 unused;
+    } request;
     SdStatus status;
     s32 limit;
 
-    request[0] = handle;
-    request[2] = time;
-    request[1] = volume;
+    request.handle = handle;
+    request.fade = time;
+    request.volume = volume;
     if (sdGetStatus(handle, &status) != -3) {
-        limit = SndLimitGet((s8)status.unk2);
+        limit = SndLimitGet((s8)status.attr);
         if (limit >= 0 && limit < volume) {
-            request[1] = limit;
+            request.volume = limit;
         }
-        return sdSetVolume(request);
+        return sdSetVolume(&request);
     }
 }

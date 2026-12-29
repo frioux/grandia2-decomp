@@ -25,7 +25,7 @@ typedef struct  {
 extern Actor btlUnits[];
 extern Move *gPartyMoves;
 
-s32 func_0015AC90(s32 mask) {
+s32 AiFindAilingAlly(s32 mask) {
     s32 covered[4];
     s32 count = 0;
     s32 pick = 0;

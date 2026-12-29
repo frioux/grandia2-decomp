@@ -3,20 +3,20 @@
 #include "common.h"
 #include "slots.h"
 
-extern u16 *D_00236E40;
+extern u16 *gSaveMapNumber;
 extern s32 camField;
 extern void *gSaveData;
 extern s8 gDebugEnabled;
 extern s16 D_0023982C;
 extern u8 * gMembers;
-extern u8 * D_0023A374;
-extern u8 * D_0023A378;
-extern u8 * D_0023A380;
-extern s32 D_0023A3A4;
+extern u8 * gSkillBookTable;
+extern u8 * gSetSkillBookTable;
+extern u8 * gMemberSkillTable;
+extern s32 gFieldProgramArg;
 extern s32 FieldMapRequest();
 extern s32 EvtScnrFlagGet();
 
-void func_00205468(u8 *arg0) {
+void SaveGameApply(u8 *arg0) {
     u8 *sp10;
     u8 *sp14;
     u8 *sp18;
@@ -146,7 +146,7 @@ void func_00205468(u8 *arg0) {
             (*(s64 *)((u8 *)(var_a2) + 0)) = (s64) (*(s64 *)((u8 *)(var_a0) + 0));
             (*(s32 *)((u8 *)(var_a2) + 8)) = (s32) (*(s32 *)((u8 *)(var_a0) + 8));
             var_t0 = var_v0_2;
-            temp_v0_2 = &D_0023A380[temp_v1_2];
+            temp_v0_2 = &gMemberSkillTable[temp_v1_2];
             temp_v1_3 = arg0 + temp_v1_2;
             (*(s64 *)((u8 *)(temp_v0_2) + 0)) = (s64) (*(s64 *)((u8 *)(temp_v1_3) + 0x37C));
             (*(s64 *)((u8 *)(temp_v0_2) + 8)) = (s64) (*(s64 *)((u8 *)(temp_v1_3) + 0x384));
@@ -206,7 +206,7 @@ void func_00205468(u8 *arg0) {
             (*(s64 *)((u8 *)(var_a2_2) + 0)) = (s64) (*(s64 *)((u8 *)(var_a0_2) + 0));
             (*(s32 *)((u8 *)(var_a2_2) + 8)) = (s32) (*(s32 *)((u8 *)(var_a0_2) + 8));
             var_t0_2 = var_v0_4;
-            temp_v0_3 = &D_0023A380[temp_v1_5];
+            temp_v0_3 = &gMemberSkillTable[temp_v1_5];
             temp_v1_6 = arg0 + temp_v1_5;
             (*(s64 *)((u8 *)(temp_v0_3) + 0x18)) = (s64) (*(s64 *)((u8 *)(temp_v1_6) + 0x37C));
             (*(s64 *)((u8 *)(temp_v0_3) + 0x20)) = (s64) (*(s64 *)((u8 *)(temp_v1_6) + 0x384));
@@ -218,7 +218,7 @@ void func_00205468(u8 *arg0) {
     var_v0_5 = 0 * 0x48;
     do {
         temp_a2 = arg0 + var_v0_5;
-        var_a0_3 = &D_0023A374[var_v0_5];
+        var_a0_3 = &gSkillBookTable[var_v0_5];
         var_v1 = temp_a2 + 0x424;
         if (((s32) var_v1 | (s32) var_a0_3) & 7) {
             do {
@@ -248,7 +248,7 @@ void func_00205468(u8 *arg0) {
     var_t0_4 = 9;
     do {
         var_t0_4 -= 1;
-        temp_v0_4 = &D_0023A378[var_a0_4];
+        temp_v0_4 = &gSetSkillBookTable[var_a0_4];
         (*(s64 *)((u8 *)(temp_v0_4) + 0)) = (s64) (*(s64 *)((u8 *)(var_v1_2) + 0));
         (*(s64 *)((u8 *)(temp_v0_4) + 8)) = (s64) (*(s64 *)((u8 *)(var_v1_2) + 8));
         var_a0_4 += 0x18;
@@ -267,8 +267,8 @@ void func_00205468(u8 *arg0) {
     (*(s32 (**)())memcpySlot)(sp30, sp20, 8);
     (*(s32 (**)())memcpySlot)(sp34, sp28, 0x10);
     (*(s32 (**)())memcpySlot)(sp10, sp2C, 0x10);
-    if (!(D_0023A3A4 & 1)) {
-        FieldMapRequest((s32) *D_00236E40, -1);
+    if (!(gFieldProgramArg & 1)) {
+        FieldMapRequest((s32) *gSaveMapNumber, -1);
     }
     gDebugEnabled = EvtScnrFlagGet(0x8C8);
 }

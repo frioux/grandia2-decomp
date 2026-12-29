@@ -7,22 +7,22 @@ typedef struct {
 } Unk10F748;
 
 extern void *PackEntry(void *, s32);
-extern Unk10F748 *func_0010F748(void **);
-extern void func_0010F878(void *, Unk10F748 *);
-extern Unk10F748 *D_0016D4D8[], *D_0016D4DC, *D_0016D4E0, *D_0016D4E4;
+extern Unk10F748 *BtlChunkUnpackAlloc(void **);
+extern void BtlTexListLoadPack(void *, Unk10F748 *);
+extern Unk10F748 *fxHitRingModel[], *fxHitRingTexList, *fxHitFlashModel, *fxHitFlashTexList;
 
-void func_0011F588(void *pack) {
+void FxHitLoad(void *pack) {
     void *data;
     Unk10F748 *p;
     data = PackEntry(pack, 3);
-    D_0016D4DC = func_0010F748(&data);
-    D_0016D4D8[0] = (p = func_0010F748(&data));
+    fxHitRingTexList = BtlChunkUnpackAlloc(&data);
+    fxHitRingModel[0] = (p = BtlChunkUnpackAlloc(&data));
     p->flags &= ~7;
     *p->unk2C &= ~7;
     data = PackEntry(pack, 4);
-    D_0016D4E4 = func_0010F748(&data);
-    D_0016D4E0 = (p = func_0010F748(&data));
+    fxHitFlashTexList = BtlChunkUnpackAlloc(&data);
+    fxHitFlashModel = (p = BtlChunkUnpackAlloc(&data));
     p->flags &= ~7;
-    func_0010F878(pack, D_0016D4DC);
-    func_0010F878(pack, D_0016D4E4);
+    BtlTexListLoadPack(pack, fxHitRingTexList);
+    BtlTexListLoadPack(pack, fxHitFlashTexList);
 }

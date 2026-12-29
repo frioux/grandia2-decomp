@@ -42,7 +42,7 @@ extern char D_001665A8[];
 extern char D_001665B8[];
 extern char D_001665C8[];
 extern char D_001665D8[];
-extern void func_0010E350(s32, s32);
+extern void DbgBtlPrintCursor(s32, s32);
 extern void MusicPlayStream(s32 sound);
 
 #define PRINT ((s32 (*)(s32, const char *, ...)) *(s32 *)njPrintSlot)
@@ -131,9 +131,9 @@ void SoundTest(void) {
     PRINT(0x10007, D_00166540);
     line = (u8)btlDebugCursor;
     if (line < 2) {
-        func_0010E350(1, line + 9);
+        DbgBtlPrintCursor(1, line + 9);
     } else {
-        func_0010E350(1, line + 0xE);
+        DbgBtlPrintCursor(1, line + 0xE);
     }
     if (btlDebugCursor == 0x100) {
         ((void (*)(s32, const char *, ...)) *(s32 *)njPrintSlot)(((0x10 - btlDebugColumn.digit) << 16) | 0xA, D_00166550);

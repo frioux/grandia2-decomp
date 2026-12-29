@@ -29,7 +29,7 @@ void func_01939EA0(s32 a0) {
         case 3:
             M(f32, v8, 0xc) = (M(f32, v8, 0xc) + 0.5f);
             if (!(M(s32, v4, 0xf0) || !(9e+01f <= M(f32, v8, 0xc)))) {
-                func_0011DEB0(a0, 0);
+                BtlUnitHitAreaTargets(a0, 0);
                 M(s32, v4, 0xf0) = 1;
             }
             if (M(f32, v8, 0xc) >= (((f32)((u32)(M(s32, M(s32, v4, 0x10), 0x4)))) - 1.0f)) {

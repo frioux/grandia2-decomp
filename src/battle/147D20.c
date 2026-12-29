@@ -1,8 +1,8 @@
 #include "common.h"
 #include "battle.h"
 
-extern s32 *D_001708FC;
+extern s32 *btlResult;
 
-void func_00147D20(void) {
-    D_001708FC = 0;
+void BtlResultInit(void) {
+    btlResult = 0;
 }

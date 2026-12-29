@@ -11,14 +11,14 @@ extern s32 _sceCdDebug;
 extern volatile s32 _sceCdNCmdSema;
 extern volatile s32 _sceCdSCmdSema;
 extern volatile s32 _sceCdCbSema;
-extern volatile s32 D_003F9F60;
+extern volatile s32 _sceCdInitRunning;
 extern s32 _sceCdInitBusy;
-extern s32 D_003F9F68;
+extern s32 _sceCdSearchFileBind;
 extern s32 _sceCdNCmdBind;
 extern s32 D_003F9F70;
 extern s32 _sceCdSCmdBind;
-extern s32 D_003F9F78;
-extern s32 D_003F9F7C;
+extern s32 _sceCdDiskReadyBind;
+extern s32 _sceCdSifCmdBind;
 extern s32 _sceCdInitBind;
 extern s32 _sceCdInitCount;
 extern s32 _sceCdThreadId;
@@ -51,13 +51,13 @@ s32 sceCdInit(s32 arg0) {
     }
     sceSifInitRpc(0);
     _sceCdThreadId = GetThreadId();
-    D_003F9F60 = 1;
-    D_003F9F68 = -1;
+    _sceCdInitRunning = 1;
+    _sceCdSearchFileBind = -1;
     _sceCdNCmdBind = -1;
     D_003F9F70 = -1;
     _sceCdSCmdBind = -1;
-    D_003F9F78 = -1;
-    D_003F9F7C = -1;
+    _sceCdDiskReadyBind = -1;
+    _sceCdSifCmdBind = -1;
     _sceCdInitBind = -1;
     _sceCdInitBusy = -1;
     _sceCdInitCount++;
@@ -85,7 +85,7 @@ s32 sceCdInit(s32 arg0) {
         }
     }
     if (ret < 0) {
-        D_003F9F60 = 0;
+        _sceCdInitRunning = 0;
         return 0;
     }
     r1 = *(s32 *)UNCACHED(&_sceCdSCmdRecvBuf[1]);
@@ -99,7 +99,7 @@ s32 sceCdInit(s32 arg0) {
             result = 2;
         }
     }
-    D_003F9F60 = 0;
+    _sceCdInitRunning = 0;
     switch (arg0) {
     case 0:
     case 1:

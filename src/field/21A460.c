@@ -29,7 +29,7 @@ typedef struct {
 
 #define TABLE ((S24945C *)gFldPointLights)
 
-s16 *func_0021A4C0(s32 arg0) {
+s16 *FldPointLightFindById(s32 arg0) {
     s32 i;
 
     for (i = 0; i < TABLE->count; i++) {

@@ -7,7 +7,7 @@ typedef struct { s32 w[3]; } Block12;
 
 extern u8 btlUnitsPtr[];
 extern u8 btlCameraShotPtr[];
-extern s32 func_01602B40();
+extern s32 BtlMod160CameraShot();
 
 void func_01600A18(s32 a0, s32 a1) {
     s32 pad8;
@@ -31,7 +31,7 @@ void func_01600A18(s32 a0, s32 a1) {
         M(s32, a1, 0x15c)++;
         v20 = M(s32, M(s32, a0, 0x18), 0x58);
         *(Block12 *)((u8 *)v10) = M(Block12, (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)btlUnitsPtr))[v20]), 128);
-        v10[1] = ((func_00118688(v20) - func_00118738(v20)) * 2.0f);
+        v10[1] = ((BtlUnitTop(v20) - BtlUnitBottom(v20)) * 2.0f);
         M(s32, a1, 0xa78) = SePlayHeld(0x638, ((u8 *)v10));
         M(s32, a1, 0x154) = 0;
         M(s32, a1, 0x150)++;
@@ -43,7 +43,7 @@ void func_01600A18(s32 a0, s32 a1) {
         }
         break;
     case 3:
-        (*(s32 (**)(s32, u32, u32, s32))func_00117848Slot)(1, 0xffc0c0c0, 0xffc0c0c0, 18);
+        (*(s32 (**)(s32, u32, u32, s32))BtlFadeStartSlot)(1, 0xffc0c0c0, 0xffc0c0c0, 18);
         SePlayHeld(0x637, 0);
         M(s32, a1, 0x15c)++;
         M(s32, a1, 0x154) = 0;
@@ -55,18 +55,18 @@ void func_01600A18(s32 a0, s32 a1) {
             v24 = UnitPartPosition(*(s32 *)v20, 1);
             v28 = 0;
             while (v28 < 2) {
-                ((struct { u8 pad[0x16c]; struct { s32 a; } e[1]; } *)a1)->e[v28].a = func_001217A0((((1 << (*(s32 *)v20)) ^ 0xffff) | 0x10000));
-                func_00121B18(((struct { u8 pad[0x16c]; struct { s32 a; } e[1]; } *)a1)->e[v28].a, 1.0f, 1.0f, 0.5f, 1.0f);
-                func_00121B68(((struct { u8 pad[0x16c]; struct { s32 a; } e[1]; } *)a1)->e[v28].a, 4e+02f, 6e+02f);
+                ((struct { u8 pad[0x16c]; struct { s32 a; } e[1]; } *)a1)->e[v28].a = EnvLightAlloc((((1 << (*(s32 *)v20)) ^ 0xffff) | 0x10000));
+                EnvLightSetColor(((struct { u8 pad[0x16c]; struct { s32 a; } e[1]; } *)a1)->e[v28].a, 1.0f, 1.0f, 0.5f, 1.0f);
+                EnvLightSetRange(((struct { u8 pad[0x16c]; struct { s32 a; } e[1]; } *)a1)->e[v28].a, 4e+02f, 6e+02f);
                 v28 = (v28 + 1);
             }
             if (M(s32, M(s32, a0, 0x18), 0x58) >= 4) {
                 UnitHitReaction((s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)btlUnitsPtr))[M(s32, M(s32, a0, 0x18), 0x58)]), ((s32)((((f32)syRand()) / 32768.0f) * 65536.0f)), 0.0f, 0x401);
             }
-            func_00117848(1, 0xffc0c0c0, 0xc0c0c0, 60);
+            BtlFadeStart(1, 0xffc0c0c0, 0xc0c0c0, 60);
         }
         if (M(s32, a1, 0x154) == 19) {
-            CameraStart(0, 60, (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)btlUnitsPtr))[M(s32, M(s32, a0, 0x18), 0x58)]), func_01602B40);
+            CameraStart(0, 60, (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)btlUnitsPtr))[M(s32, M(s32, a0, 0x18), 0x58)]), BtlMod160CameraShot);
             M(s32, a1, 0x15c)++;
             M(s32, a1, 0x154) = 0;
             M(s32, a1, 0x150)++;
@@ -129,8 +129,8 @@ void func_01600A18(s32 a0, s32 a1) {
             if (M(s32, a1, 0x154) >= 181) {
                 M(f32, a1, 0x168) = (1.0f - (((f32)((M(s32, a1, 0x154)) - 180)) / 1.2e+02f));
                 if (M(s32, a1, 0x154) == 240) {
-                    func_0011DEB0(M(s32, a0, 0x18), 0);
-                    func_00117848(1, 0xffc0c0c0, 0xc0c0c0, 60);
+                    BtlUnitHitAreaTargets(M(s32, a0, 0x18), 0);
+                    BtlFadeStart(1, 0xffc0c0c0, 0xc0c0c0, 60);
                     if (M(s32, a1, 0xa78) != -1) {
                         sdStop(M(s32, a1, 0xa78));
                     }
@@ -144,7 +144,7 @@ void func_01600A18(s32 a0, s32 a1) {
                 if (M(s32, a1, 0x154) == 0x12c) {
                     v54 = 0;
                     while (v54 < 2) {
-                        func_00121848(((struct { u8 pad[0x16c]; struct { s32 a; } e[1]; } *)a1)->e[v54].a);
+                        EnvLightFree(((struct { u8 pad[0x16c]; struct { s32 a; } e[1]; } *)a1)->e[v54].a);
                         ((struct { u8 pad[0x16c]; struct { s32 a; } e[1]; } *)a1)->e[v54].a = -1;
                         v54 = (v54 + 1);
                     }
@@ -161,8 +161,8 @@ void func_01600A18(s32 a0, s32 a1) {
     v58 = (M(f32, v54, 0x70) * 2.0f);
     v28 = 0;
     while (v28 < 2) {
-        func_00121A68(((struct { u8 pad[0x16c]; struct { s32 a; } e[1]; } *)a1)->e[v28].a, (*(f32 *)v50 + (njCos(((v28 * 0x8000) + M(s32, a1, 0x160))) * v58)), (func_00118688(*(s32 *)v54) + 5e+01f), (M(f32, v50, 0x8) + (njSin(((v28 * 0x8000) + M(s32, a1, 0x160))) * v58)));
-        func_00121AB0(((struct { u8 pad[0x16c]; struct { s32 a; } e[1]; } *)a1)->e[v28].a, ((((((f32)syRand()) / 32768.0f) * 0.8f) + 0.6f) * M(f32, a1, 0x168)));
+        EnvLightSetPosition(((struct { u8 pad[0x16c]; struct { s32 a; } e[1]; } *)a1)->e[v28].a, (*(f32 *)v50 + (njCos(((v28 * 0x8000) + M(s32, a1, 0x160))) * v58)), (BtlUnitTop(*(s32 *)v54) + 5e+01f), (M(f32, v50, 0x8) + (njSin(((v28 * 0x8000) + M(s32, a1, 0x160))) * v58)));
+        EnvLightSetIntensity(((struct { u8 pad[0x16c]; struct { s32 a; } e[1]; } *)a1)->e[v28].a, ((((((f32)syRand()) / 32768.0f) * 0.8f) + 0.6f) * M(f32, a1, 0x168)));
         v28 = (v28 + 1);
     }
 }

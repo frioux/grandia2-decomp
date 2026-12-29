@@ -8,7 +8,7 @@ extern f32 D_0017FBB0;
 extern f32 D_0017FBB4;
 extern s32 D_0018F078;
 
-s32 *func_00183618(void) {
+s32 *SoundGetManager(void) {
     return &titleSndManager;
 }
 

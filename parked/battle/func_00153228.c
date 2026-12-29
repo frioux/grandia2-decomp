@@ -1,4 +1,4 @@
-/* Parked: score 140. A skill that swaps the weapon model; three stores and a load are in another order. */
+/* Parked: score 120. A skill that swaps the weapon model; a load and a store after the motion reset are in another order. */
 #include "common.h"
 #include "slots.h"
 
@@ -78,25 +78,25 @@ typedef struct  {
     u8 unk20[0x30];
 } CharacterStats;
 extern Item *gItems;
-extern CharacterStats *D_00161B00;
+extern CharacterStats *btlChrParams;
 extern s32 *btlReadBuffer;
-extern void func_0011A370(Actor *actor);
+extern void BtlSchedActStart(Actor *actor);
 extern void MessageShow(u8 *text, s32 length, s32 frames);
 extern void CameraStart(s32 a, s32 b, Actor *actor, void (*f)(void));
-extern void func_00153840(void);
-extern Work *func_0010F410(s32 size);
-extern void func_00153748(Actor *actor);
+extern void BtlCamProcUseItem(void);
+extern Work *BattleAlloc(s32 size);
+extern void PartyItemMotionLoad(Actor *actor);
 extern void func_001537E0(Actor *actor);
 extern s32 KeyListFind(Actor *actor, s32 key, s32 *value);
 extern u8 *PackEntry();
-extern void *func_0010F748(u8 **stream);
+extern void *BtlChunkUnpackAlloc(u8 **stream);
 extern void BattleFree(void *block);
-extern void func_0011BA20(s32 index);
-extern void func_0010D5D8(void *a, void *b, void *c);
-extern void func_0010F7F0(u8 **stream, void *model);
-extern void func_0010DB98(void *model, u32 data);
-extern void func_0011A2C8(Actor *actor, s32 command);
-extern void func_0011A400(s32 index);
+extern void BtlUnitPartDispClear(s32 index);
+extern void ModelSwapNode(void *a, void *b, void *c);
+extern void BtlChunkUnpack(u8 **stream, void *model);
+extern void ModelTexIdAdd(void *model, u32 data);
+extern void BtlUnitSetState(Actor *actor, s32 command);
+extern void BtlSchedActFinish(s32 index);
 
 inline static void SetMotion(Actor *actor, Motion *motion, s32 flags, f32 start) {
     u32 frames = motion->frames;
@@ -111,28 +111,28 @@ inline static void SetMotion(Actor *actor, Motion *motion, s32 flags, f32 start)
     actor->end = ((f32) frames) - 1.0f;
 }
 
-void func_00153228(Actor *actor) {
+void ActionPartyUseItem(Actor *actor) {
     Work *work = actor->work;
     ActorData *data = actor->data;
     switch (actor->state) {
         case 0:
             actor->unkC8 = (actor->unkCC = 0.0f);
-            func_0011A370(actor);
+            BtlSchedActStart(actor);
             MessageShow((u8 *) (&gItems[actor->move]), 0x12, 0xB4);
-            CameraStart(0, 0, actor, func_00153840);
+            CameraStart(0, 0, actor, BtlCamProcUseItem);
             actor->step = 0;
             actor->state++;
             break;
         case 1:
             switch (actor->step) {
             case 0:
-                work = func_0010F410(0x10);
-                actor->work = work;
-                actor->unk4C = 0;
+                actor->work = BattleAlloc(0x10);
+                work = actor->work;
                 work->busy = 1;
+                actor->unk4C = 0;
                 actor->step++;
             case 1:
-                func_00153748(actor);
+                PartyItemMotionLoad(actor);
                 if ((work->busy == 0) && (actor->unk4C >= 0x10)) {
                 actor->step = 0;
                 actor->state++;
@@ -209,12 +209,12 @@ void func_00153228(Actor *actor) {
                 if (actor->unk4C == 1) {
                 if (work->sound >= 0) {
                     u8 *entry = PackEntry(btlReadBuffer, 0);
-                    BattleFree(func_0010F748(&entry));
-                    func_0011BA20(actor->index);
-                    func_0010D5D8(&data->unk8, &data->unk30, data->unk28);
-                    func_0010F7F0(&entry, data->unk30);
-                    func_0010DB98(data->unk30, data->model->unk4);
-                    func_0010D5D8(&data->unk8, &data->unk30, data->unk28);
+                    BattleFree(BtlChunkUnpackAlloc(&entry));
+                    BtlUnitPartDispClear(actor->index);
+                    ModelSwapNode(&data->unk8, &data->unk30, data->unk28);
+                    BtlChunkUnpack(&entry, data->unk30);
+                    ModelTexIdAdd(data->unk30, data->model->unk4);
+                    ModelSwapNode(&data->unk8, &data->unk30, data->unk28);
                 }
             } else
                 if (actor->unk4C == 2) {
@@ -253,10 +253,10 @@ void func_00153228(Actor *actor) {
                     actor->end = ((f32) frames) - 1.0f;
                 }
                 actor->charge = 1;
-                actor->unkC8 = D_00161B00[data->character - 1].weight * 0.0001f;
+                actor->unkC8 = btlChrParams[data->character - 1].weight * 0.0001f;
                 actor->goal = actor->position;
-                func_0011A2C8(actor, 0x80);
-                func_0011A400(actor->index);
+                BtlUnitSetState(actor, 0x80);
+                BtlSchedActFinish(actor->index);
                 CameraStart(1, 0x40, 0, 0);
                 BattleFree(work->motion);
                 BattleFree((void *) work->motionFlags);

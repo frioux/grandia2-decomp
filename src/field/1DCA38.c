@@ -39,7 +39,7 @@ extern NearList *mapBorderHitList;
 #define SQRT(x) sqrtf(x)
 
 /* Files the sides of a border that a circle reaches. */
-void func_001DCA38(Border *b, Point *pos, f32 r) {
+void MapWallSlideCylinder(Border *b, Point *pos, f32 r) {
     Point *p1 = b->points;
     Point *p;
     f32 t, z;

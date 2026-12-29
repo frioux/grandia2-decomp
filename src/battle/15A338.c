@@ -16,7 +16,7 @@ typedef struct {
 
 extern Unit btlUnits[];
 
-void func_0015A338(Choice *choice, s32 i, s32 end, s32 flags) {
+void AiPickByStat(Choice *choice, s32 i, s32 end, s32 flags) {
     Unit *unit = &btlUnits[i];
     s32 ascending = flags < 0x100;
     f32 best[2];

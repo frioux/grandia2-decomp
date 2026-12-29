@@ -17,7 +17,7 @@ typedef struct {
     f32 x;
 } Frame;
 extern Card *gShopCards;
-extern Frame D_00238270;
+extern Frame gShopCardFrame;
 
 /* the same for the four cards: finishes the last slide, then starts one */
 void ShopCardsPreset(u32 preset) {
@@ -39,7 +39,7 @@ void ShopCardsPreset(u32 preset) {
             card->index = i;
             card->state = 1;
             card->frames = 0;
-            left = D_00238270.x + 24.0f;
+            left = gShopCardFrame.x + 24.0f;
             card->y = 480.0f;
             card->x = left + i * 144;
         }

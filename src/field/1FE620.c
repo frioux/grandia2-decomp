@@ -1,12 +1,12 @@
 #include "common.h"
 #include "field_obj.h"
 
-void func_001FE620(u8 *p, s8 value) {
+void ChrObjSetAlphaMapLoad(u8 *p, s8 value) {
     *(s8 *)(p + 0x36) = value;
 }
 
-void func_001FE628(FieldObj2 *node, s32 *value) {
-    *value = node->unk36;
+void ChrObjGetAlphaMapLoad(FieldObj2 *node, s32 *value) {
+    *value = node->alpha;
 }
 
 void ChrObjSetPositionMapLoad(FieldObj2 *node, f32 *pos) {

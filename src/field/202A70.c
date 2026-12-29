@@ -65,7 +65,7 @@ s32 VuMtxPoolAlloc(void);
 void ChrTrailReset(s32, s32);
 
 /* Copies an object's motion layers from the map's description of them. */
-void func_00202A70(s32 kind, Obj *o, Src *src) {
+void ChrTenantSetupModels(s32 kind, Obj *o, Src *src) {
     Set *set = o->set;
     LayerSrc *h = &src->layers[0];
     s32 wait;

@@ -18,7 +18,7 @@ typedef struct Track {
 } Track;
 
 Track *MdlPoolGetModel(s32);
-void *func_00209E78(s32);
+void *MdlPoolAllocQwords(s32);
 
 /* Gives each track of a scene the longest of the names used for it. */
 void FieldMapChunksSetup(Data *d) {
@@ -75,7 +75,7 @@ void FieldMapChunksSetup(Data *d) {
 
                 if (t != 0) {
                     if (len[i] != 0) {
-                        t->name = func_00209E78(len[i]);
+                        t->name = MdlPoolAllocQwords(len[i]);
                     } else {
                         t->name = 0;
                     }

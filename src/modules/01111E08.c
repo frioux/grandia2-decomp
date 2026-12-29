@@ -29,13 +29,13 @@ void func_01111E08(s32 a0) {
         v34.w = 0xffffffff;
         v34.sb[3] = ((s32)((M(f32, v30, 0x4) * 255.0f) * M(f32, a0, 0xc)));
         njSetQuadTexture(0, v34.w);
-        func_001191E8(((u8 *)v10), D_011141B0, M(f32, v30, 0xc), M(f32, v30, 0x10), M(f32, v30, 0x14), 0.0f);
+        BtlSpriteDraw3d(((u8 *)v10), D_011141B0, M(f32, v30, 0xc), M(f32, v30, 0x10), M(f32, v30, 0x14), 0.0f);
         v38 = ((M(s32, a0, 0x11c)) + 56);
         v34.w = 0;
         for (; ((s32)v34.w < 16); v34.w = (v34.w + 1), v38 = (v38 + 32)) {
             if (*(s32 *)v38 <= 0) continue;
             v10[0] = v10[1] = M(f32, v38, 0x4);
-            func_001191E8(((u8 *)v10), D_011141B0, M(f32, v38, 0x8), M(f32, v38, 0xc), M(f32, v38, 0x10), 0.0f);
+            BtlSpriteDraw3d(((u8 *)v10), D_011141B0, M(f32, v38, 0x8), M(f32, v38, 0xc), M(f32, v38, 0x10), 0.0f);
         }
     }
     njQuadTextureEnd();

@@ -38,7 +38,7 @@ extern f32 VuVecDot(f32 *a, f32 *b);
 extern f32 InvSqrt(f32 x);
 extern void ObjSetMotionTenantModel(Model1D4088 *model, s32 motion);
 extern f32 VecDotTenant(f32 *a, f32 *b);
-extern void func_001D52E0(Act1D4088 *o, Step1D4088 *step);
+extern void ChrTenantMoveCmdRemove(Act1D4088 *o, Step1D4088 *step);
 
 /* walk a figure through the steps of a path */
 void ChrTenantStepMove(Act1D4088 *o, Step1D4088 *step) {
@@ -164,7 +164,7 @@ void ChrTenantStepMove(Act1D4088 *o, Step1D4088 *step) {
         if (step->state != 3) {
             break;
         }
-        func_001D52E0(o, step);
+        ChrTenantMoveCmdRemove(o, step);
         step = step->next;
         if (step == 0) {
             return;

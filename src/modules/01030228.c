@@ -4,10 +4,10 @@
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
 extern u8 btlUnitsPtr[];
-extern u8 D_00108328[];
+extern u8 btlChrParamsPtr[];
 extern u8 btlActingUnitPtr[];
-extern u8 D_00108344[];
-extern u8 D_00108348[];
+extern u8 btlUnitSpAttackBonusPtr[];
+extern u8 btlChar3GaugePtr[];
 extern u8 btlPhasePtr[];
 
 void func_01030228(s32 a0) {
@@ -25,11 +25,11 @@ void func_01030228(s32 a0) {
                 if (M(f32, v4, 0x4) < 1.0f) {
                     M(f32, v4, 0x4) = (M(f32, v4, 0x4) - 0.0625f);
                     if (M(f32, v4, 0x4) <= 0.0f) {
-                        func_001304C8(M(s32, v4, 0x38));
+                        PointTrailFree(M(s32, v4, 0x38));
                         if (*(s32 *)v4 < 3) {
-                            *(f32 *)(*(s32 *)D_00108348) = (*(f32 *)(*(s32 *)D_00108348) + (((((f32)syRand()) / 32768.0f) * 5.0f) + 5.0f));
-                            if (1e+02f <= *(f32 *)(*(s32 *)D_00108348)) {
-                                M(f32, *(s32 *)D_00108348, 0x4) = 0.2f;
+                            *(f32 *)(*(s32 *)btlChar3GaugePtr) = (*(f32 *)(*(s32 *)btlChar3GaugePtr) + (((((f32)syRand()) / 32768.0f) * 5.0f) + 5.0f));
+                            if (1e+02f <= *(f32 *)(*(s32 *)btlChar3GaugePtr)) {
+                                M(f32, *(s32 *)btlChar3GaugePtr, 0x4) = 0.2f;
                             }
                         }
                         *(s32 *)v4 = 0;
@@ -67,10 +67,10 @@ void func_01030228(s32 a0) {
                             if (M(s32, v4, 0x3c)) {
                                 M(s32, v10, 0x60) = ((M(s32, v10, 0x60)) | 1);
                             }
-                            func_0011CE28(a0, v10, (((M(s32, v4, 0x24)) + 0x8000) & 0xffff));
+                            BtlHitResolve(a0, v10, (((M(s32, v4, 0x24)) + 0x8000) & 0xffff));
                             if (M(s32, v10, 0x48) != 68) {
-                                v18 = ((*(s32 *)(*(s32 *)D_00108328)) + 0xffffffb0 + ((*(s32 *)(M(s32, a0, 0x120))) * 80));
-                                M(s32, a0, 0x144) = ((M(s32, a0, 0x144)) + (M(s32, a0, 0x48) == 133 ? (M(u8, v18, 0x2a)) : ((M(u8, v18, 0x2b)) + (*(s32 *)((u8 *)&((struct { u8 b[4]; } *)(*(s32 *)D_00108344))[*(s32 *)a0])))));
+                                v18 = ((*(s32 *)(*(s32 *)btlChrParamsPtr)) + 0xffffffb0 + ((*(s32 *)(M(s32, a0, 0x120))) * 80));
+                                M(s32, a0, 0x144) = ((M(s32, a0, 0x144)) + (M(s32, a0, 0x48) == 133 ? (M(u8, v18, 0x2a)) : ((M(u8, v18, 0x2b)) + (*(s32 *)((u8 *)&((struct { u8 b[4]; } *)(*(s32 *)btlUnitSpAttackBonusPtr))[*(s32 *)a0])))));
                                 if (M(s32, a0, 0x144) < 0) {
                                     M(s32, a0, 0x144) = 0;
                                 } else if (M(s32, a0, 0x144) > M(s32, a0, 0x140)) {

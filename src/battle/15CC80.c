@@ -30,66 +30,66 @@ typedef struct {
     s32 hp;
 } Actor;
 
-extern Record *D_00161B00;
+extern Record *btlChrParams;
 extern s32 gSpecialBattle;
-extern s32 func_0015BD28(Actor *);
-extern s32 func_0015BC90(Actor *, s32, f32);
-extern s32 func_0015AC90(s32);
-extern s32 func_0015AB38(f32);
-extern s32 func_0015BB80(Actor *, s32, s32);
-extern s32 func_0015AE60(void);
-extern s32 func_0015B810(Actor *, s32);
-extern s32 func_0015BD90(Actor *, s32);
-extern s32 func_00159610(Actor *, s32, s32);
-extern void func_0011A2C8(Actor *, s32);
-extern void func_0010C988(f32 *, s32);
+extern s32 AiTryRevive(Actor *);
+extern s32 AiTryHeal(Actor *, s32, f32);
+extern s32 AiFindAilingAlly(s32);
+extern s32 AiFindWoundedAlly(f32);
+extern s32 AiTrySkill(Actor *, s32, s32);
+extern s32 AiFindMostAiling(void);
+extern s32 AiSelectSpell(Actor *, s32);
+extern s32 AiTryOffenseSpell(Actor *, s32);
+extern s32 AiPickTarget(Actor *, s32, s32);
+extern void BtlUnitSetState(Actor *, s32);
+extern void BtlFindOpenSpots(f32 *, s32);
 
-void func_0015CC80(Actor *actor) {
+void AiTacticHealer(Actor *actor) {
     f32 spot[4];
     f32 roll;
     s32 mask;
 
-    if (func_0015BD28(actor) != 0) {
+    if (AiTryRevive(actor) != 0) {
         return;
     }
-    if (func_0015BC90(actor, 1, 0.6f) != 0) {
+    if (AiTryHeal(actor, 1, 0.6f) != 0) {
         return;
     }
     if (*actor->record == 2) {
-        if (func_0015AC90(0x80) + func_0015AB38(0.3f) >= 0x200) {
-            if (func_0015BB80(actor, 2, actor->index) != 0) {
+        if (AiFindAilingAlly(0x80) + AiFindWoundedAlly(0.3f) >= 0x200) {
+            if (AiTrySkill(actor, 2, actor->index) != 0) {
                 return;
             }
         }
     } else if (*actor->record == 4 || *actor->record == 7) {
-        if (func_0015AC90(0x7F) >= 0x200) {
-            if (func_0015BB80(actor, 3, actor->index) != 0) {
+        if (AiFindAilingAlly(0x7F) >= 0x200) {
+            if (AiTrySkill(actor, 3, actor->index) != 0) {
                 return;
             }
         }
     }
-    mask = func_0015AE60();
-    if (mask >= 0 && func_0015B810(actor, 0x23) != 0) {
+    mask = AiFindMostAiling();
+    if (mask >= 0 && AiSelectSpell(actor, 0x23) != 0) {
         actor->target = mask;
-        func_0011A2C8(actor, 0xA0);
+        BtlUnitSetState(actor, 0xA0);
         return;
     }
-    mask = func_0015AC90(0x1A);
-    if (mask != 0 && func_0015B810(actor, 0x23) != 0) {
+    mask = AiFindAilingAlly(0x1A);
+    if (mask != 0 && AiSelectSpell(actor, 0x23) != 0) {
         actor->target = mask & 0xF;
-        func_0011A2C8(actor, 0xA0);
+        BtlUnitSetState(actor, 0xA0);
         return;
     }
-    mask = func_0015AC90(5);
-    if (mask != 0 && func_0015B810(actor, 0x21) != 0) {
+    mask = AiFindAilingAlly(5);
+    if (mask != 0 && AiSelectSpell(actor, 0x21) != 0) {
         actor->target = mask & 0xF;
-        func_0011A2C8(actor, 0xA0);
+        BtlUnitSetState(actor, 0xA0);
         return;
     }
-    mask = func_0015AC90(0x60);
-    if (mask != 0 && func_0015B810(actor, 0x22) != 0) {
+    mask = AiFindAilingAlly(0x60);
+    if (mask != 0 && AiSelectSpell(actor, 0x22) != 0) {
         actor->target = mask & 0xF;
-        func_0011A2C8(actor, 0xA0);
+        BtlUnitSetState(actor, 0xA0);
         return;
     }
     if ((f32)actor->hp / actor->max_hp <= 0.3f) {
@@ -100,33 +100,33 @@ void func_0015CC80(Actor *actor) {
     }
     roll = Random();
     if (roll < 0.1f) {
-        if (func_0015BD90(actor, 0) != 0) {
+        if (AiTryOffenseSpell(actor, 0) != 0) {
             return;
         }
     } else if (roll < 0.2f) {
-        if (func_0015B810(actor, 0xA) != 0) {
-            actor->target = func_00159610(actor, 0, 7);
-            func_0011A2C8(actor, 0xA0);
+        if (AiSelectSpell(actor, 0xA) != 0) {
+            actor->target = AiPickTarget(actor, 0, 7);
+            BtlUnitSetState(actor, 0xA0);
             return;
         }
     } else if (roll < 0.4f) {
     defend:
-        actor->target = func_00159610(actor, 0, 4);
-        func_0011A2C8(actor, 0x84);
+        actor->target = AiPickTarget(actor, 0, 4);
+        BtlUnitSetState(actor, 0x84);
         return;
     } else if (roll < 0.5f) {
     wait:
         if (gSpecialBattle < 101) {
-            func_0010C988(spot, 1);
+            BtlFindOpenSpots(spot, 1);
             actor->goal_x = spot[0];
             actor->goal_z = spot[1];
         }
         actor->action_kind = 1;
-        actor->gauge = D_00161B00[*actor->record - 1].time * 0.0001f;
+        actor->gauge = btlChrParams[*actor->record - 1].time * 0.0001f;
         actor->flags |= 0x10;
-        func_0011A2C8(actor, 0x80);
+        BtlUnitSetState(actor, 0x80);
         return;
     }
-    actor->target = func_00159610(actor, 0, 4);
-    func_0011A2C8(actor, 0x85);
+    actor->target = AiPickTarget(actor, 0, 4);
+    BtlUnitSetState(actor, 0x85);
 }

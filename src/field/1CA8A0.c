@@ -6,7 +6,7 @@ f32 InvSqrt(f32 x);
 
 /* Snaps a direction to whichever of the four axis directions in the ground
  * plane it is nearest; y is kept. */
-void func_001CA8A0(f32 *in, f32 *out) {
+void VecSnapToAxisPartyModel(f32 *in, f32 *out) {
     f32 x = *in++;
     f32 y = in[0];
     f32 z = in[1];

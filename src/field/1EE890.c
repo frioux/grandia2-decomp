@@ -49,7 +49,7 @@ typedef f32 FMATRIX[4][4] __attribute__((aligned(16)));
 
 extern f32 occObjParamSlots[];
 
-void func_0021C900(GphModel *, s32);
+void ChrModelSetPartsHidden(GphModel *, s32);
 void OccObjParamForward(OccEntry *o) {
     OccObjParam *s = (( OccObjParam *)((u8 *)(o) + 0x20));
     GphModel *m;
@@ -92,7 +92,7 @@ void OccObjParamForward(OccEntry *o) {
             for (j = 0; j <= s->last; j++) {
                 m = FldObjGet(s->id + j);
                 if (m != ((void *)0)) {
-                    func_0021C900(m, s->unk14);
+                    ChrModelSetPartsHidden(m, s->unk14);
                 }
             }
         } else {

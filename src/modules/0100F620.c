@@ -34,7 +34,7 @@ typedef union {
 extern fp_number_type __thenan_sf;
 
 FLO_type __pack_f(fp_number_type *src);
-void func_0100F620(FLO_union_type *src, fp_number_type *dst);
+void __unpack_f_m100(FLO_union_type *src, fp_number_type *dst);
 int __fpcmp_parts_f(fp_number_type *a, fp_number_type *b);
 
 
@@ -42,7 +42,7 @@ int __fpcmp_parts_f(fp_number_type *a, fp_number_type *b);
 
 
 
-void func_0100F620(FLO_union_type *src, fp_number_type *dst) {
+void __unpack_f_m100(FLO_union_type *src, fp_number_type *dst) {
         fractype fraction = src->bits.fraction;
         int exp = src->bits.exp;
         dst->sign = src->bits.sign;

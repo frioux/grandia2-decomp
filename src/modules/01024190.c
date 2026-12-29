@@ -4,7 +4,7 @@
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
 extern u8 btlUnitsPtr[];
-extern s32 func_01024620(s32);
+extern s32 FxMod102Spawn(s32);
 
 void func_01024190(s32 a0) {
     s32 v4;
@@ -54,7 +54,7 @@ void func_01024190(s32 a0) {
         vC = (vC * vC);
         M(s32, v4, 0x20) = ((s32)(((f32)(M(s32, v4, 0x20))) + (vC * 1024.0f)));
         if (!((M(s32, v4, 0x4)) & 1)) {
-            func_01024620(a0);
+            FxMod102Spawn(a0);
         }
         if (M(s32, v4, 0x4) >= 168) {
             *(s32 *)v4 = 0;

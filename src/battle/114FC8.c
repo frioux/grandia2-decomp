@@ -2,11 +2,11 @@
 #include "battle.h"
 #include "slots.h"
 
-extern void func_00109770(void);
+extern void BtlFreeMemory(void);
 
 void func_00114FC8(s32 arg0, s32 arg1) {
     if (arg1 == -0x17 || arg1 == -0x21) {
-        func_00109770();
+        BtlFreeMemory();
     }
 }
 
@@ -26,7 +26,7 @@ struct Player00114E50 {
     PlayerFuncs00114E50 *funcs;
 };
 
-extern s32 D_00161894;
+extern s32 btlMovieReady;
 extern Player00114E50 *btlMoviePlayer;
 extern void BattleFree(void *);
 
@@ -42,13 +42,13 @@ typedef struct {
     s32 unk20;
 } Params00114FF0;
 
-extern s32 D_00161884;
+extern s32 btlAbortStatus;
 extern Params00114FF0 btlMovieParams;
-extern void *func_0010F410(s32);
-extern void func_00114F88(void);
+extern void *BattleAlloc(s32);
+extern void BtlMovieErrorCallback(void);
 
-void func_00114FF0(s32 file, s32 type) {
-    if ((D_00161894 != 0) && (D_00161884 == 0)) {
+void BtlMoviePlay(s32 file, s32 type) {
+    if ((btlMovieReady != 0) && (btlAbortStatus == 0)) {
         if (btlMoviePlayer != 0) {
             BattleFree(btlMovieParams.buffer);
             btlMoviePlayer->funcs->stop(btlMoviePlayer);
@@ -72,16 +72,16 @@ void func_00114FF0(s32 file, s32 type) {
         btlMovieParams.height = 0xF0;
         btlMovieParams.unk10 = 4;
         btlMovieParams.workSize = ((s32 (*)(Params00114FF0 *)) *(s32 *)func_002564F0_2Slot)(&btlMovieParams);
-        btlMovieParams.buffer = func_0010F410(btlMovieParams.workSize);
+        btlMovieParams.buffer = BattleAlloc(btlMovieParams.workSize);
         btlMoviePlayer = ((Player00114E50 *(*)(Params00114FF0 *)) *(s32 *)func_00256558_2Slot)(&btlMovieParams);
         if (btlMoviePlayer == 0) {
             while (1) {
             }
         }
         ((void (*)(Player00114E50 *, s32)) *(s32 *)func_00256A70_2Slot)(btlMoviePlayer, 0);
-        ((void (*)(void (*)(void), Player00114E50 **)) *(s32 *)func_00256750_2Slot)(func_00114F88, &btlMoviePlayer);
+        ((void (*)(void (*)(void), Player00114E50 **)) *(s32 *)func_00256750_2Slot)(BtlMovieErrorCallback, &btlMoviePlayer);
         btlMoviePlayer->funcs->setLoop(btlMoviePlayer, 1);
-        ((void (*)(Player00114E50 *, s32)) *(s32 *)func_00256BB0Slot)(btlMoviePlayer, 0);
+        ((void (*)(Player00114E50 *, s32)) *(s32 *)movSetVisibleSlot)(btlMoviePlayer, 0);
         btlMoviePlayer->funcs->start(btlMoviePlayer, file);
     }
 }
@@ -112,8 +112,8 @@ typedef struct {
 extern Pad001151D0 btlPads[];
 extern s32 btlDebugCursor;
 extern s32 btlDebugUnit;
-extern s32 D_00165C40;
-extern Movie001151D0 D_00167410[];
+extern s32 dbgBtlMovieLoopWait;
+extern Movie001151D0 dbgBtlMovieList[];
 extern Screen001151D0 btlMovieView;
 extern char D_00167420[];
 extern char D_00167430[];
@@ -126,16 +126,16 @@ extern char D_001674A8[];
 extern char D_001674B8[];
 extern char D_001674C8[];
 extern char D_001674D8[];
-extern void func_00114D80(void);
-extern void func_00114E50(void);
-extern void func_0010E350(s32, s32);
+extern void BtlMovieInit(void);
+extern void BtlMovieExit(void);
+extern void DbgBtlPrintCursor(s32, s32);
 
 #define PRINT ((s32 (*)(s32, const char *, ...)) *(s32 *)njPrintSlot)
 #define CORNER(n, px, py) \
     ((void (*)(Player00114E50 *, s32, f32, f32, f32)) *(s32 *)func_00256BA0_2Slot)(btlMoviePlayer, n, px, py, btlMovieView.scale)
 
 /* The debug menu's movie player. */
-void func_001151D0(void) {
+void DbgBtlMoviePage(void) {
     f32 step;
     s32 status;
 
@@ -157,10 +157,10 @@ void func_001151D0(void) {
         }
         switch (btlDebugCursor) {
         case 0:
-            if (D_00161894 == 0) {
-                func_00114D80();
+            if (btlMovieReady == 0) {
+                BtlMovieInit();
             } else {
-                func_00114E50();
+                BtlMovieExit();
             }
             break;
         case 1:
@@ -218,31 +218,31 @@ void func_001151D0(void) {
             CORNER(3, btlMovieView.x + btlMovieView.width, btlMovieView.y + btlMovieView.height);
         }
     }
-    if (D_00161894 == 0) {
+    if (btlMovieReady == 0) {
         btlDebugCursor = 0;
     }
     if (btlPads[1].pressed & 4) {
         switch (btlDebugCursor) {
         case 0:
-            if (D_00161894 == 0) {
-                func_00114D80();
+            if (btlMovieReady == 0) {
+                BtlMovieInit();
             } else {
-                func_00114E50();
+                BtlMovieExit();
             }
             break;
         case 1:
-            func_00114FF0(D_00167410[btlDebugUnit].file, D_00167410[btlDebugUnit].type);
-            D_00165C40 = 1;
+            BtlMoviePlay(dbgBtlMovieList[btlDebugUnit].file, dbgBtlMovieList[btlDebugUnit].type);
+            dbgBtlMovieLoopWait = 1;
             break;
         }
     }
     PRINT(0x10007, D_00167420);
-    func_0010E350(1, btlDebugCursor + 9);
-    if (D_00161894 == 0) {
+    DbgBtlPrintCursor(1, btlDebugCursor + 9);
+    if (btlMovieReady == 0) {
         PRINT(0x30009, D_00167430);
     } else {
         ((void (*)(s32, const char *, ...)) *(s32 *)njPrintSlot)(0x30009, D_00167450);
-        ((void (*)(s32, const char *, ...)) *(s32 *)njPrintSlot)(0x3000A, D_00167468, btlDebugUnit, D_00167410[btlDebugUnit].file);
+        ((void (*)(s32, const char *, ...)) *(s32 *)njPrintSlot)(0x3000A, D_00167468, btlDebugUnit, dbgBtlMovieList[btlDebugUnit].file);
         PRINT(0x3000B, D_00167478, btlMovieView.unk0);
         PRINT(0x3000C, D_00167488, btlMovieView.unk4);
         PRINT(0x3000D, D_00167498, btlMovieView.x);
@@ -253,16 +253,16 @@ void func_001151D0(void) {
     }
     if (btlMoviePlayer != 0) {
         status = btlMoviePlayer->funcs->getStatus(btlMoviePlayer);
-        if (D_00165C40 > 0 && status == 2) {
-            if (++D_00165C40 >= 16) {
+        if (dbgBtlMovieLoopWait > 0 && status == 2) {
+            if (++dbgBtlMovieLoopWait >= 16) {
                 btlMoviePlayer->funcs->setLoop(btlMoviePlayer, 0);
                 ((void (*)(Player00114E50 *, s32)) *(s32 *)movSetBrightnessSlot)(btlMoviePlayer, btlMovieView.unk0);
                 ((void (*)(Player00114E50 *, s32)) *(s32 *)movSetDarknessSlot)(btlMoviePlayer, btlMovieView.unk4);
                 ((void (*)(Player00114E50 *, f32, f32)) *(s32 *)movSetPositionSlot)(btlMoviePlayer, btlMovieView.x, btlMovieView.y);
                 ((void (*)(Player00114E50 *, f32, f32)) *(s32 *)movSetSizeSlot)(btlMoviePlayer, btlMovieView.width, btlMovieView.height);
                 ((void (*)(Player00114E50 *, f32)) *(s32 *)movSetDepthSlot)(btlMoviePlayer, btlMovieView.scale);
-                ((void (*)(Player00114E50 *, s32)) *(s32 *)func_00256BB0Slot)(btlMoviePlayer, 1);
-                D_00165C40 = 0;
+                ((void (*)(Player00114E50 *, s32)) *(s32 *)movSetVisibleSlot)(btlMoviePlayer, 1);
+                dbgBtlMovieLoopWait = 0;
             }
         }
     }

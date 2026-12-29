@@ -10,7 +10,7 @@ typedef struct {
     u8 c[3];
 } Tail;
 
-extern Tail D_0023FCE0; /* shared with MsgItemChoice */
+extern Tail gMsgBuiltTail; /* shared with MsgItemChoice */
 
 void MsgReset(void);
 s32 MsgPlaySound(s32 sound);
@@ -27,7 +27,7 @@ s32 MsgShowNumber(s32 value) {
     u16 head = 0x8017;
     u16 next = 0x17;
     u8 box = 2;
-    Tail tail = D_0023FCE0;
+    Tail tail = gMsgBuiltTail;
     u8 name[12] = STR_0023FCF8;
     u16 size;
     s32 width;
@@ -61,7 +61,7 @@ s32 MsgShowNumber(s32 value) {
     MsgReset();
     gMsg.id = 0xC000;
     gMsg.script = gMsgBuiltBuffer;
-    gSaveData[0x22] |= 0x80;
-    gFieldPad->pressed &= 0xFFFFFFF9;
+    gSaveData[0x22] |= 0x80; /* bit 7 of the page flags */
+    gFieldPad->pressed &= ~(PAD_A | PAD_B);
     return MsgPlaySound(9);
 }

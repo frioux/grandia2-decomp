@@ -27,7 +27,7 @@ void func_01244DB8(s32 a0, s32 a1) {
     switch (M(s32, a0, 0x4c)) {
     case 58:
         M(s32, a1, 0x158)++;
-        func_00126978(24, 0.0f, 0.0f, 4.0f, 0.0f, 1);
+        BtlCamShakeStart(24, 0.0f, 0.0f, 4.0f, 0.0f, 1);
         vC = *(s32 *)(*(s32 *)btlUnitMaskPtr);
         v8 = *(s32 *)btlUnitsPtr;
         while (vC) {
@@ -42,8 +42,8 @@ void func_01244DB8(s32 a0, s32 a1) {
         break;
     case 104:
         M(s32, a1, 0x190)++;
-        func_00126978(32, 0.0f, 0.0f, 4.0f, 0.0f, 1);
-        func_0011DEB0(a0, 0);
+        BtlCamShakeStart(32, 0.0f, 0.0f, 4.0f, 0.0f, 1);
+        BtlUnitHitAreaTargets(a0, 0);
         break;
     }
     v10 = 2;

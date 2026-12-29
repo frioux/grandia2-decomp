@@ -23,7 +23,7 @@ typedef struct {
 extern Unit00129750 btlUnits[];
 
 /* Marks which way round a unit, and everything touching it, must be passed. */
-void func_00129750(Sweep00129750 *sweep, s32 index, s32 side) {
+void BtlPathMarkBlockedSide(Sweep00129750 *sweep, s32 index, s32 side) {
     Unit00129750 *unit = &btlUnits[index];
     s32 i;
     s32 angle;
@@ -70,7 +70,7 @@ void func_00129750(Sweep00129750 *sweep, s32 index, s32 side) {
             if (njSqrt((other->x - unit->x) * (other->x - unit->x) +
                                            (other->z - unit->z) * (other->z - unit->z)) <
                 unit->radius + other->radius + (sweep->radius + sweep->radius)) {
-                func_00129750(sweep, i, side);
+                BtlPathMarkBlockedSide(sweep, i, side);
             }
         }
     }

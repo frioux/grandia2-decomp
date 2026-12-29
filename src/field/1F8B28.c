@@ -7,14 +7,14 @@ typedef struct {
     s32 unkC;
 } Blocks;
 
-extern Blocks D_00239400;
+extern Blocks gFieldDirWorkAreas;
 extern s32 D_00239410;
 extern s32 D_00239414;
 extern s32 D_00239418;
-extern s32 D_0023941C;
-extern s32 D_00239420;
+extern s32 gCamMatrixStack;
+extern s32 gFieldTextureBuffer;
 extern s32 gFieldWorkBuffer;
-extern s32 D_0023AF68;
+extern s32 gFieldNodeShapeBuffer;
 
 extern s32 FieldHeapAlloc(s32);
 extern s32 FrameListsInit(s32);
@@ -31,7 +31,7 @@ extern void func_00208A78(void);
 extern s32 FieldStaticAlloc32(s32);
 extern void func_0020B870(void);
 extern s32 FldObjInit(s32);
-extern void func_0020E700(void);
+extern void FldTreasureModelInit(void);
 extern s32 PartTexAlloc(s32);
 extern s32 func_0021F500(s32);
 
@@ -41,17 +41,17 @@ void func_001F8B28(void) {
 
     func_00208A78();
     next = FieldStaticAlloc32(0x5550);
-    D_00239400.unk0 = next;
-    D_00239400.unk4 = next + 0x2D0;
-    D_00239400.unk8 = next + 0x4790;
-    D_00239400.unkC = next + 0x5290;
+    gFieldDirWorkAreas.unk0 = next;
+    gFieldDirWorkAreas.unk4 = next + 0x2D0;
+    gFieldDirWorkAreas.unk8 = next + 0x4790;
+    gFieldDirWorkAreas.unkC = next + 0x5290;
     next = FieldHeapAlloc(0x3800);
     D_00239418 = next;
-    D_0023941C = next;
-    D_00239420 = next + 0x1000;
-    D_0023AF68 = next + 0x2000;
+    gCamMatrixStack = next;
+    gFieldTextureBuffer = next + 0x1000;
+    gFieldNodeShapeBuffer = next + 0x2000;
     func_0020B870();
-    func_0020E700();
+    FldTreasureModelInit();
     FldMoveCmdPoolInit();
     next = FieldHeapAlloc(0x380000);
     D_00239410 = next;

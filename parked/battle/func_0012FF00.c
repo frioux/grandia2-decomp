@@ -26,11 +26,11 @@ typedef struct {
     Edge0012FF00 *edges;    /* +0x1C */
 } Trail0012FF00;
 
-extern void *func_0010F410(s32);
+extern void *BattleAlloc(s32);
 extern void BattleFree(void *);
 
 /* Draws the ribbon of a weapon swing: the newest edges, fading and narrowing. */
-void func_0012FF00(Trail0012FF00 *trail) {
+void FxTraceStripDraw(Trail0012FF00 *trail) {
     Vertex0012FF00 *strip;
     Vertex0012FF00 *out;
     Edge0012FF00 *edge;
@@ -45,7 +45,7 @@ void func_0012FF00(Trail0012FF00 *trail) {
     if (trail->count < 2) {
         return;
     }
-    strip = func_0010F410(trail->count << 5);
+    strip = BattleAlloc(trail->count << 5);
     out = strip;
     for (i = trail->count - 1; i >= 0; i--) {
         t = (f32)i / (f32)(trail->count - 1);

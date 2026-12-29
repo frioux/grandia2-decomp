@@ -13,7 +13,7 @@ typedef struct {
 
 extern Unk164B50 btlLight;
 
-void func_00121AB0(s32 i, f32 value) {
+void EnvLightSetIntensity(s32 i, f32 value) {
     if (i >= 0) {
         if (value < 0.0f) {
             value = 0.0f;

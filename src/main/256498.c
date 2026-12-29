@@ -103,9 +103,9 @@ extern void func_002564B8(void);
 extern void func_002564C0(void);
 extern void movResetColors(void);
 extern void movPlayerSetPosition(f32, f32);
-extern void func_00277378(f32, f32);
+extern void movPlayerSetSize(f32, f32);
 extern void movPlayerSetDepth(f32);
-extern void func_002773A0(s32);
+extern void movPlayerSetVisible(s32);
 
 Table **movCreate(Config *config) {
     Table *table;
@@ -138,9 +138,9 @@ Table **movCreate(Config *config) {
     }
     movSizeCallback = (movPlayerStatus = 0);
     movPlayerSetPosition(0.0f, 0.0f);
-    func_00277378(config->x, config->y);
+    movPlayerSetSize(config->x, config->y);
     movPlayerSetDepth(0.0f);
-    func_002773A0(1);
+    movPlayerSetVisible(1);
     movResetColors();
     return movPlayerHandlePtr;
 }

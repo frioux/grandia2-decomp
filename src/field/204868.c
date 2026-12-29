@@ -4,7 +4,7 @@
 
 extern void McWorkReset();
 
-s32 func_00204868(s32 slot, s32 command, s32 value) {
+s32 McEventCallback(s32 slot, s32 command, s32 value) {
     FieldStream *stream = &gMcWork[slot];
 
     switch (command) {

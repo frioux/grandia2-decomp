@@ -161,7 +161,7 @@ extern char D_003FEB80[];
 s32 printf(const char *, ...);
 void *memset(void *, s32, u32);
 s32 sceSifCallRpc(void *, s32, s32, void *, s32, void *, s32, s32, s32);
-s32 func_0027D0C8(s32 port, s32 slot, u8 *addr) {
+s32 scePadPortOpen(s32 port, s32 slot, u8 *addr) {
     ScePadData *p;
     ScePadRpcBuf *r;
     s32 i;

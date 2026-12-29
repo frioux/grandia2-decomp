@@ -5,7 +5,7 @@
 
 extern u8 btlUnitsPtr[];
 
-void func_014400B8(s32 a0, s32 a1, s32 a2, s32 a3) {
+void FxMod144Spawn(s32 a0, s32 a1, s32 a2, s32 a3) {
     s32 v10;
     s32 v14;
     s32 v18;

@@ -1,11 +1,11 @@
 #include "common.h"
 
-extern f32 D_0023AEFC;
+extern f32 gCamTiltFrames;
 
-void func_00212F98(f32 value) {
-    D_0023AEFC = value;
+void CamTiltFramesSet(f32 value) {
+    gCamTiltFrames = value;
 }
 
-f32 func_00212FA8(void) {
-    return D_0023AEFC;
+f32 CamTiltFramesGet(void) {
+    return gCamTiltFrames;
 }

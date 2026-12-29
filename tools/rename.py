@@ -7,13 +7,14 @@ config/renames.txt holds one rename to a line, `scope old new evidence`. With
 no arguments every line is applied again, which is how to fix files that were
 written under the old names (run it after a merge). With arguments the line is
 appended first; `rename.py -f FILE` appends the lines of a file. A new line that
-cannot be applied (not of that form, a name already taken, an old name nothing
-has, an address that would get two names) is reported and left out, and the rest
+cannot be applied (not of that form, a name already taken or retired, an old name
+nothing has, an address that would get two names) is reported and left out, and the rest
 are applied. `-n` in front says what would happen and writes nothing. `old` may also
 be a name, to replace one with another.
 
 scope is where `old` means this address: `all` (the main executable and the
-slot tables, seen from everywhere) or an overlay, whose addresses other
+slot tables, seen from everywhere), `modules` (the battle modules' own
+functions, src/modules/) or an overlay, whose addresses other
 programs use for other things. Words are replaced whole in src/, parked/ and
 include/ of the scope and in docs/ (a parked file keeps its own name, which
 whoever is matching it may be editing), and the address gets its line in
@@ -27,7 +28,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 LOG = ROOT / "config/renames.txt"
-SCOPES = ("all", "main", "field", "battle", "title", "movie", "ending", "copylogo")
+SCOPES = ("all", "main", "field", "battle", "title", "movie", "ending", "copylogo", "modules")
 OVERLAYS = SCOPES[2:]
 ADDRESS = re.compile(r"(?:func|D)_([0-9A-F]{8})$")
 # `extern type name;` or `extern type name[];` on a line of its own
@@ -68,7 +69,8 @@ def addresses(scope):
 
 
 def record(scope, renames):
-    """Add or update the symbol file's lines."""
+    """Add or update the symbol file's lines. Returns (old, why) for each rename
+    that cannot have one; the others are written."""
     path = symbol_file(scope)
     lines = path.read_text().splitlines() if path.exists() else []
     at = {}
@@ -76,12 +78,13 @@ def record(scope, renames):
         if m := re.match(r"(\w+) = 0x([0-9A-Fa-f]+);", line):
             at[m.group(1)] = i
     known = addresses(scope)
-    added = []
+    added, failed = [], []
     for old, (new, evidence) in renames.items():
         m = ADDRESS.match(old)
         address = int(m.group(1), 16) if m else known.get(old, known.get(new))
         if address is None:
-            sys.exit(f"rename.py: no address for {old}")
+            failed.append((old, f"no address for {old}"))
+            continue
         # without a type splat takes a name in a code segment (the tables at
         # the start of an overlay) for a function
         kind = "type:u32 " if old.startswith("D_") else ""
@@ -89,7 +92,8 @@ def record(scope, renames):
             if kind and new in at and " type:" not in lines[at[new]]:
                 lines[at[new]] = lines[at[new]].replace("// ", f"// {kind}", 1)
             if known[new] != address:
-                sys.exit(f"rename.py: {new} is already 0x{known[new]:08X}, not 0x{address:08X}")
+                failed.append((old, f"{new} is already 0x{known[new]:08X}, not 0x{address:08X}"))
+                continue
             if old in at:       # a name that has been replaced
                 lines[at.pop(old)] = None
             continue
@@ -103,6 +107,7 @@ def record(scope, renames):
         lines += ["", "// Named by tools/rename.py (config/renames.txt)."]
     lines += [line for _, line in sorted(added)]
     path.write_text("".join(f"{x}\n" for x in lines if x is not None))
+    return failed
 
 
 def replace(paths, renames, write=True):
@@ -190,7 +195,9 @@ def admit(lines, new):
 
     def seen_from(scope):
         """The symbol files whose names a name of this scope must not repeat."""
-        return list(files) if scope == "all" else [symbol_file("all"), symbol_file(scope)]
+        # the battle modules run inside the battle and use its names
+        both = ["battle", "modules"] if scope in ("battle", "modules") else [scope]
+        return list(files) if scope == "all" else [symbol_file(s) for s in ["all", *both]]
 
     def code(scope):
         if scope not in used:
@@ -207,6 +214,10 @@ def admit(lines, new):
         if recorded.get((scope, old), name) != name:
             return f"{old} is already recorded as {recorded[scope, old]} (replace that name instead)"
         here = files[symbol_file(scope)]
+        # a retired name would carry this rename on to whatever replaced it
+        retired = recorded.get((scope, name)) or recorded.get(("all", name))
+        if retired:
+            return f"{name} is a retired name (replaced by {retired}): choose another"
         m = ADDRESS.match(old)
         address = int(m[1], 16) if m else next((files[f][old] for f in seen_from(scope) if old in files[f]), None)
         if address is None:
@@ -263,8 +274,11 @@ def main():
             changed = replace(sources(scope), {old: (name, "")}, write=False)
             print(f"rename.py: would rename {scope} {old} to {name} in {changed} files")
         return
+    fresh = {(s, o) for s, o, _, _ in map(parse, good)}
     lines += good
 
+    # every clash is reported; what does not clash is applied
+    problems = []
     scopes = {}
     targets = {}
     for line in lines:
@@ -273,11 +287,13 @@ def main():
         scope, old, name, evidence = parse(line)
         renames = scopes.setdefault(scope, {})
         if old in renames and renames[old][0] != name:
-            sys.exit(f"rename.py: {scope} {old} has two names, {renames[old][0]} and {name}")
+            problems.append((scope, old, f"{scope} {old} has two names, {renames[old][0]} and {name}"))
+            continue
         # `old` may be a name someone else gave: two names of one address can
         # both be replaced by a third, two addresses cannot take one name
         if ADDRESS.match(old) and targets.setdefault((scope, name), old) != old:
-            sys.exit(f"rename.py: {scope} {name} names both {targets[scope, name]} and {old}")
+            problems.append((scope, old, f"{scope} {name} names both {targets[scope, name]} and {old}"))
+            continue
         renames[old] = (name, evidence)
     for scope, renames in scopes.items():
         # a later line may rename a name: go straight to the last
@@ -293,8 +309,15 @@ def main():
                         name = where[name[:-4]][0] + "Slot"
                         break
             renames[old] = (name, evidence)
-        record(scope, renames)
+        for old, why in record(scope, renames):
+            problems.append((scope, old, why))
+            del renames[old]
+    # a new line that did not apply is not recorded
+    dropped = {(s, o) for s, o, _ in problems} & fresh
+    lines = [x for x in lines if not x or x.startswith("#") or parse(x)[:2] not in dropped]
     LOG.write_text("".join(f"{x}\n" for x in lines))
+    for scope, old, why in problems:
+        print(f"rename.py: not applied, {why}")
 
     # a doc's address name is unambiguous only if one program's sources use it
     changed = sum(replace(sources(scope), renames) for scope, renames in scopes.items())
@@ -323,6 +346,8 @@ def main():
                       "add `scope dropped-name kept-name evidence`")
     total = sum(map(len, scopes.values()))
     print(f"rename.py: {total} names, {changed} files changed")
+    if problems:
+        sys.exit(f"rename.py: {len(problems)} renames not applied (above)")
 
 
 if __name__ == "__main__":

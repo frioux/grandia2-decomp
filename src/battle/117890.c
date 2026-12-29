@@ -3,42 +3,35 @@
 
 typedef struct {
     s32 state;
-    s32 unk4;
-    s32 unk8;
-    u8 padC[7];
-    u8 unk13;
+    s32 time;
+    s32 duration;
+    u8 from[4];
+    u8 to[4];
     s32 unk14;
     s32 unk18;
-} Unk16CC10;
+} BtlFade;
 
-extern Unk16CC10 D_16CC10;
-extern void func_00117960(void);
+extern BtlFade btlFade;
+extern void BtlFadeDrawQuad(void);
 
 #define SET_STATE ((void (**)(s32, s32))njColorBlendingModeSlot)
 
-void func_00117890(void) {
-    if (D_16CC10.state != 0) {
-        if (D_16CC10.unk4 >= D_16CC10.unk8 && D_16CC10.unk13 == 0) {
-            D_16CC10.state = 0;
+void BtlFadeDraw(void) {
+    if (btlFade.state != 0) {
+        if (btlFade.time >= btlFade.duration && btlFade.to[3] == 0) {
+            btlFade.state = 0;
             return;
         }
-        SET_STATE[0](0, D_16CC10.unk14);
-        SET_STATE[0](1, D_16CC10.unk18);
-        if (D_16CC10.state == 1) {
-            func_00117960();
+        SET_STATE[0](0, btlFade.unk14);
+        SET_STATE[0](1, btlFade.unk18);
+        if (btlFade.state == 1) {
+            BtlFadeDrawQuad();
         }
         SET_STATE[0](0, 8);
         SET_STATE[0](1, 6);
     }
 }
 
-typedef struct  {
-    s32 unk0;
-    s32 time;
-    s32 duration;
-    u8 from[4];
-    u8 to[4];
-} Fade00117960;
 typedef union  {
     u32 all;
     struct  {
@@ -54,17 +47,16 @@ typedef struct  {
     f32 z;
     u32 color;
 } Corner00117960;
-extern Fade00117960 D_0016CC10;
 
-void func_00117960(void) {
+void BtlFadeDrawQuad(void) {
     Corner00117960 corner[4];
     Color00117960 color;
-    f32 t = ((f32) D_0016CC10.time) / ((f32) D_0016CC10.duration);
+    f32 t = ((f32) btlFade.time) / ((f32) btlFade.duration);
     f32 rest = 1.0f - t;
-    color.c.a = (s32) ((D_0016CC10.from[3] * rest) + (D_0016CC10.to[3] * t));
-    color.c.r = (s32) ((D_0016CC10.from[2] * rest) + (D_0016CC10.to[2] * t));
-    color.c.g = (s32) ((D_0016CC10.from[1] * rest) + (D_0016CC10.to[1] * t));
-    color.c.b = (s32) ((D_0016CC10.from[0] * rest) + (D_0016CC10.to[0] * t));
+    color.c.a = (s32) ((btlFade.from[3] * rest) + (btlFade.to[3] * t));
+    color.c.r = (s32) ((btlFade.from[2] * rest) + (btlFade.to[2] * t));
+    color.c.g = (s32) ((btlFade.from[1] * rest) + (btlFade.to[1] * t));
+    color.c.b = (s32) ((btlFade.from[0] * rest) + (btlFade.to[0] * t));
     corner[0].x = corner[1].x = 0.0f;
     corner[0].y = corner[2].y = 0.0f;
     corner[2].x = corner[3].x = 640.0f;

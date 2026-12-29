@@ -2,7 +2,7 @@
 
 extern f32 thViewScreenMatrix[];
 
-f32 func_00258588(f32 x, f32 y, f32 z) {
+f32 thProjectDepth(f32 x, f32 y, f32 z) {
     f32 *m = thViewScreenMatrix;
 
     return (m[2] * x + m[6] * y + m[10] * z + m[14]) / (m[3] * x + m[7] * y + m[11] * z + m[15]);
@@ -32,7 +32,7 @@ extern u32 njDrawFlags;
 extern u32 njQuadGbix;
 extern u32 njQuadColor;
 extern f32 thInvDepth2D(f32);
-extern f32 func_00258588(f32, f32, f32);
+extern f32 thProjectDepth(f32, f32, f32);
 extern s32 thTexMemListFind(s32);
 extern void __th_PolygonEntry(s32, s32, void *, s32, s32);
 
@@ -71,7 +71,7 @@ void func_002585F8(Rect *r, f32 depth) {
     v[0].color = njQuadColor;
     v[1].x = r->x1;
     v[1].y = r->y1;
-    v[1].z = func_00258588(r->x0, r->y0, 1.0f / depth);
+    v[1].z = thProjectDepth(r->x0, r->y0, 1.0f / depth);
     v[1].u = r->u1;
     v[1].v = r->v1;
     v[1].color = njQuadColor;

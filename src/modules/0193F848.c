@@ -3,8 +3,8 @@
 
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
-extern u8 D_00108394[];
-extern s32 func_01942160(f32);
+extern u8 btlFlareTexListPtr[];
+extern s32 __fixunssfsi_m193(f32);
 
 void func_0193F848(s32 a0) {
     s32 v4;
@@ -53,7 +53,7 @@ void func_0193F848(s32 a0) {
             M(f32, M(s32, a0, 0x20), 0xc) = M(f32, a0, 0x84);
             M(f32, M(s32, a0, 0x20), 0x10) = M(f32, a0, 0x88);
             M(s32, M(s32, a0, 0x20), 0x18) = ((M(s32, a0, 0xa8)) + ((0x10000 / ((M(s32, v4, 0x30)) + 1)) * (v8 + 1)));
-            if (!(func_00122150((a0 + 128), a0))) {
+            if (!(EnvLightPickNearest((a0 + 128), a0))) {
                 njCnkEasyDrawMotion(M(s32, a0, 0x20), M(s32, a0, 0x28), M(f32, a0, 0x38));
             } else {
                 njCnkEasyMultiDrawMotion(M(s32, a0, 0x20), M(s32, a0, 0x28), M(f32, a0, 0x38));
@@ -65,12 +65,12 @@ void func_0193F848(s32 a0) {
         njControl3D(0x100);
         DrawViewSet(0);
         M(f32, a0, 0x10) = (1.0f - M(f32, a0, 0xc));
-        njSetTexture(*(s32 *)D_00108394);
+        njSetTexture(*(s32 *)btlFlareTexListPtr);
         njSetTextureNum(0);
         njDrawTexture3DExStart(1);
         v30[3] = v40 = v54 = v70 = 0.0f;
         v58 = v6C = v84 = v88 = 1.0f;
-        v44 = ((func_01942160((M(f32, v4, 0x2c) * 3.2212255e+09f))) & (-0x1000000));
+        v44 = ((__fixunssfsi_m193((M(f32, v4, 0x2c) * 3.2212255e+09f))) & (-0x1000000));
         v5C = v74 = v8C = v44;
         v30[1] = v4C = v64 = v7C = 0.02f;
         v98 = UnitPartPosition(*(s32 *)a0, 1);

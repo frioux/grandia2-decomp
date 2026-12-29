@@ -1,14 +1,14 @@
 #include "common.h"
 
-extern u16 *D_00236E70;
-extern s32 D_00236E88;
+extern u16 *gFontCharCodes;
+extern s32 gFontCharCount;
 
 void FontCodeFromSjis(u16 *out, u16 *in) {
     s32 i;
 
     *out = 0xF030;
-    for (i = 0; i < D_00236E88 && D_00236E70[i] != 0; i++) {
-        if (*in == D_00236E70[i]) {
+    for (i = 0; i < gFontCharCount && gFontCharCodes[i] != 0; i++) {
+        if (*in == gFontCharCodes[i]) {
             if (i < 0xD0) {
                 *out = i + 0x20;
             } else {

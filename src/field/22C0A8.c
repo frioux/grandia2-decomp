@@ -1,12 +1,12 @@
 #include "common.h"
 
 extern s32 ScriptVarRead(s32, s32);
-extern s16 D_0023B380;
-extern s16 D_0023B382;
+extern s16 gMiniGameState;
+extern s16 gMiniGameLevel;
 
-void func_0022C0A8(void) {
-    if (D_0023B380 == 0) {
-        D_0023B380 = 1;
-        D_0023B382 = ScriptVarRead(0, 0x13) & 7;
+void MiniGameStart(void) {
+    if (gMiniGameState == 0) {
+        gMiniGameState = 1;
+        gMiniGameLevel = ScriptVarRead(0, 0x13) & 7;
     }
 }

@@ -82,7 +82,7 @@ void func_01878BA0(s32 a0) {
     for (; v10 < 32; v10 = (v10 + 1), v8 = (v8 + 32)) {
         if (*(s32 *)v8 < 0) continue;
         (*(s32 (**)(s32, u32))njSetQuadTextureSlot)(*(s32 *)v8, 0xffffffff);
-        func_001191E8(((u8 *)&v20), D_01882EC0, M(f32, v8, 0x8), M(f32, v8, 0xc), M(f32, v8, 0x10), 0.0f);
+        BtlSpriteDraw3d(((u8 *)&v20), D_01882EC0, M(f32, v8, 0x8), M(f32, v8, 0xc), M(f32, v8, 0x10), 0.0f);
     }
     njQuadTextureEnd();
 }

@@ -6,8 +6,8 @@ typedef struct  {
     f32 z;
     s32 color;
 } BarVert;
-extern BarVert D_0023B528[];
-extern s16 D_00249826;
+extern BarVert gFieldBarSlideVerts[];
+extern s16 gFieldBarSlideFrame;
 extern s32 fptoui(f32);
 
 void FieldBarSlideDraw(void) {
@@ -17,9 +17,9 @@ void FieldBarSlideDraw(void) {
     s32 alpha;
     s32 color;
     f32 offset;
-    if (D_00249826 < 31) {
-        t = D_00249826;
-        v = D_0023B528;
+    if (gFieldBarSlideFrame < 31) {
+        t = gFieldBarSlideFrame;
+        v = gFieldBarSlideVerts;
         offset = 319.0f - (t * 10.0f);
         x = offset;
         v[2].x = x;

@@ -1,21 +1,13 @@
 #include "common.h"
+#include "movie_player.h"
 #include "slots.h"
 
-typedef struct {
-    u8 pad0[4];
-    s32 unk4;
-    u8 id;
-    u8 pad9[0x14 - 9];
-} Movie;
-
-extern Movie D_0010B280[];
-extern s32 D_0010CB88;
-extern u8 D_0010CB9A;
-
-void func_00108998(void) {
+/* removes the callbacks and releases the textures */
+void MovieShutdownDisplay(void) {
     njSetVSyncFunction(0);
     func_00254E88(0, 0);
-    if (D_0010B280[D_0010CB88].id == D_0010CB9A) {
+    /* matching quirk: the disc tests which movie this is, then does the same either way */
+    if (gMovieTable[gMovieIndex].id == gStaffRollMovie) {
         IpPanelUpdate();
     } else {
         IpPanelUpdate();

@@ -1,4 +1,4 @@
-/* Parked: score 1425. Sets up a member's sheet from its level table; the special-battle index select and register allocation differ. */
+/* Parked: score 1415. Sets up a member's sheet from its level table; the special-battle index select and register allocation differ. */
 #include "common.h"
 
 typedef struct  {
@@ -59,23 +59,23 @@ typedef struct  {
     u8 unk3E[0x12];
 } Kind;
 extern Sheet *D_00161B04;
-extern Kind *D_00161B00;
-extern Level (*D_00161B08)[99];
+extern Kind *btlChrParams;
+extern Level (*gLevelTables)[99];
 extern s32 btlStartMode;
 extern s32 gSpecialBattle;
-extern Sheet *func_0010F410(s32);
+extern Sheet *BattleAlloc(s32);
 
 void func_0014B378(Actor *actor, Member *member) {
     Sheet *sheet;
     Level *row;
     int new_var;
     s32 exp;
-    actor->speed = D_00161B00[member->id - 1].speed;
+    actor->speed = btlChrParams[member->id - 1].speed;
     if ((((u32) (gSpecialBattle - 0x65)) < 5) || (btlStartMode == 0)) {
-        sheet = func_0010F410(0x6C);
+        sheet = BattleAlloc(0x6C);
         member->sheet = sheet;
         if (((u32) (gSpecialBattle - 0x65)) < 5) {
-            Kind *special = &D_00161B00[(gSpecialBattle >= 0x68) ? (gSpecialBattle - 0x5D) : (gSpecialBattle - 0x5E)];
+            Kind *special = &btlChrParams[(gSpecialBattle >= 0x68) ? (gSpecialBattle - 0x5D) : (gSpecialBattle - 0x5E)];
             actor->exp = special->exp;
             actor->bonus[0] = special->gains[0];
             actor->bonus[1] = special->gains[1];
@@ -98,13 +98,13 @@ void func_0014B378(Actor *actor, Member *member) {
         sheet->stats[3] = 0;
         sheet->stats[4] = 0;
         sheet->stats[5] = 0;
-        row = D_00161B08[member->id - new_var];
+        row = gLevelTables[member->id - new_var];
         while (exp >= row->exp) {
             row++;
             sheet->level++;
         }
         sheet->next = row->exp - exp;
-        row = D_00161B08[member->id - new_var];
+        row = gLevelTables[member->id - new_var];
         for (exp = sheet->level; exp > 0; exp--) {
             sheet->hp += row->hp;
             sheet->mp += row->mp;

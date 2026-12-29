@@ -38,17 +38,17 @@ typedef struct Items {
 
 extern s32 D_00239350;
 extern s32 D_00239354;
-extern u8 D_0023980C;
-extern s32 D_002397F4;
+extern u8 gDebugDispFlags;
+extern s32 gFieldInputLock;
 extern Items *gFldTreasureList;
 
 Part *ChrModelFindPart(void *, s32);
 void FldMoveCmdGlobalAdd41(void *, s32, f32, f32, s32);
-void func_00217190(void *);
-void func_0021BD60(void *, f32);
+void ChrModelDraw(void *);
+void ShadowDrawObj(void *, f32);
 
 /* One frame of the moving parts of what lies on the floor. */
-void func_001F3C10(void) {
+void FldTreasureUpdate(void) {
     s32 i, frame;
     f32 s;
 
@@ -57,10 +57,10 @@ void func_001F3C10(void) {
         D_00239350 = 0;
         D_00239354 ^= 1;
     }
-    if (!(D_0023980C & 8)) {
+    if (!(gDebugDispFlags & 8)) {
         return;
     }
-    frame = D_002397F4;
+    frame = gFieldInputLock;
     for (i = 0; i < gFldTreasureList->count; i++) {
         Item *item = &gFldTreasureList->items[i];
         s32 kind, keep, moving;
@@ -148,7 +148,7 @@ void func_001F3C10(void) {
                 FldMoveCmdGlobalAdd41(item->model, -1, 1.0f, 0.0f, 1);
             }
         }
-        func_00217190(item->model);
+        ChrModelDraw(item->model);
         if (moving) {
             f32 size;
 
@@ -161,7 +161,7 @@ void func_001F3C10(void) {
             if (size < 25.0f) {
                 size = 25.0f;
             }
-            func_0021BD60(fig, size);
+            ShadowDrawObj(fig, size);
             njControl3D(0);
         }
     }

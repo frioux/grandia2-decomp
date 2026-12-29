@@ -7,7 +7,7 @@
 void func_01140E28(s32 a0) {
     s32 v4;
     v4 = M(s32, a0, 0x118);
-    if (!func_00122150(((*(s32 *)v4) + 8), 0)) {
+    if (!EnvLightPickNearest(((*(s32 *)v4) + 8), 0)) {
         njCnkEasyDrawObject(*(s32 *)v4);
     } else {
         njCnkEasyMultiDrawObject(*(s32 *)v4);

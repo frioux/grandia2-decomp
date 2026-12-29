@@ -11,7 +11,7 @@ typedef struct {
     BoxPlace kind[7];
 } BoxPlaces;
 
-extern BoxPlaces D_0023FBE8;
+extern BoxPlaces gMsgBoxPlaces;
 
 /* Cells a line of `lines` half-height lines takes. */
 static inline s32 lineCells(u16 lines) {
@@ -20,7 +20,7 @@ static inline s32 lineCells(u16 lines) {
 
 /* Sets up the frame of a box of `type` and writes its cells through the pointers. */
 void MsgBoxSetup(u8 type, u8 *left, u8 *top, u8 *right, u8 *bottom, u16 lines, u16 width, u8 *kind) {
-    BoxPlaces places = D_0023FBE8;
+    BoxPlaces places = gMsgBoxPlaces;
     u32 cells;
     u8 box = places.kind[type].box;
     MsgBox *b = &gBoxes[box];

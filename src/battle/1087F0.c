@@ -1,9 +1,9 @@
 #include "common.h"
 
 extern volatile s32 btlVblankCount;
-extern volatile s32 D_0016C31C;
+extern volatile s32 btlElapsedVblanks;
 
-void func_001087F0(void) {
+void BtlVblankHandler(void) {
     btlVblankCount += 1;
-    D_0016C31C += 1;
+    btlElapsedVblanks += 1;
 }

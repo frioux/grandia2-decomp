@@ -11,9 +11,9 @@ typedef struct {
     f32 z;
 } S224458Point;
 
-extern s32 func_00224570(S224458Point *, S224458Point *, S224458Point *);
+extern s32 FldRainTriSideTest(S224458Point *, S224458Point *, S224458Point *);
 
-s32 func_00224458(S224458Vec *v, S224458Vec *at) {
+s32 FldRainTriContains(S224458Vec *v, S224458Vec *at) {
     S224458Point tri[3];
     S224458Point p;
     s32 i;
@@ -49,7 +49,7 @@ s32 func_00224458(S224458Vec *v, S224458Vec *at) {
         default:
             return 0;
         }
-        if (func_00224570(&tri[0], &tri[2], &p) == 0) {
+        if (FldRainTriSideTest(&tri[0], &tri[2], &p) == 0) {
             return 0;
         }
     }

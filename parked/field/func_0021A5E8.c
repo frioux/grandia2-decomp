@@ -13,92 +13,92 @@ extern u8 D_0023AF13;
 extern s8 D_0023AF14;
 extern s8 D_0023AF17;
 extern s8 D_0023AF18;
-extern s8 D_0023AF19;
-extern s16 D_0023AF1C;
-extern s16 D_0023AF1E;
-extern s16 D_0023AF20;
-extern f32 D_0023AF38;
-extern s32 D_0023AF5C;
+extern s8 gModelLightKind;
+extern s16 gFieldNodeDrawMode;
+extern s16 gModelSpecularLevel;
+extern s16 gModelSpecularMode;
+extern f32 gFldLightAmbientIntensity;
+extern s32 gModelLightList;
 extern f32 D_0023AF6C;
 extern f32 D_0023AF70;
 extern f32 D_0023AF74;
 extern f32 D_0023AF78;
 extern s32 D_0023AFE8;
-extern void (*D_00239E60)(S21A5E8 *);
-extern void (*D_00239E68[])(S21A5E8 *);
-extern void func_0021A940(S21A5E8 *, s32);
-extern void func_0021A890(S21A5E8 *, s32);
+extern void (*gFldDrawModelFuncPtr)(S21A5E8 *);
+extern void (*gFieldModelDrawFuncs[])(S21A5E8 *);
+extern void ModelDrawModeBegin(S21A5E8 *, s32);
+extern void ModelDrawModeEnd(S21A5E8 *, s32);
 extern s32 func_00219428(f32 *, f32);
-extern void func_00219A90(s32, s32);
+extern void FldPointLightApplyToModel(s32, s32);
 
-unsigned int func_0021A5E8(S21A5E8 *obj) {
+unsigned int ModelDrawChunks(S21A5E8 *obj) {
     f32 new_var;
     s32 type;
     int keep;
     type = (obj->type != 0) ? (*obj->type) : (0);
     D_0023AF18 = D_0023AF13;
-    D_0023AF1E = (D_0023AFE8 = (keep = (D_0023AF20 = 0)));
+    gModelSpecularLevel = (D_0023AFE8 = (keep = (gModelSpecularMode = 0)));
     if (D_0023AF11 == 0) {
         do {
             if (D_0023AF18 != 3) {
                 D_0023AFE8 = 1;
-                D_0023AF19 = 0;
-                if (D_0023AF5C != 0) {
-                    D_0023AF19 = 1;
+                gModelLightKind = 0;
+                if (gModelLightList != 0) {
+                    gModelLightKind = 1;
                 }
                 keep = 0x2A;
                 if (type == keep) {
-                    D_0023AF19 = 4;
+                    gModelLightKind = 4;
                     keep = 1;
                     D_0023AF18 = 2;
                     func_0025DD50(1);
                 }
             } else {
-                D_0023AF19 = 0;
+                gModelLightKind = 0;
             }
         }
         while (0);
     } else {
-        njCnkSetEasyLightIntensity(0.0f, D_0023AF6C + D_0023AF38);
+        njCnkSetEasyLightIntensity(0.0f, D_0023AF6C + gFldLightAmbientIntensity);
         new_var = D_0023AF70;
         njCnkSetEasyLightColor(new_var, D_0023AF74, D_0023AF78);
-        D_0023AF1C = 0;
-        D_0023AF19 = 0;
+        gFieldNodeDrawMode = 0;
+        gModelLightKind = 0;
     }
     do {
-        if (D_0023AF1C & 2) {
-            func_0021A940(obj, keep);
+        if (gFieldNodeDrawMode & 2) {
+            ModelDrawModeBegin(obj, keep);
         }
     }
     while (0);
     if (D_0023AFE8 != 0) {
         if (D_0023AF18 != 0) {
             D_0023AF14 = func_00219428(obj->at, obj->extra);
-            func_00219A90(D_0023AF19, D_0023AF18);
+            FldPointLightApplyToModel(gModelLightKind, D_0023AF18);
             D_0023AF17 = 1;
         } else
             if (D_0023AF17 != 0) {
-            func_00219A90(D_0023AF19, 0);
+            FldPointLightApplyToModel(gModelLightKind, 0);
             D_0023AF17 = 0;
         }
-        if (D_0023AF5C != 0) {
-            D_0023AF19 |= 1;
+        if (gModelLightList != 0) {
+            gModelLightKind |= 1;
         } else {
-            D_0023AF19 &= 0xFE;
+            gModelLightKind &= 0xFE;
         }
     }
-    D_00239E60 = D_00239E68[D_0023AF19];
-    D_00239E68[D_0023AF19](obj);
+    gFldDrawModelFuncPtr = gFieldModelDrawFuncs[gModelLightKind];
+    gFieldModelDrawFuncs[gModelLightKind](obj);
     if (D_0023AFE8 == 0) {
         D_0023AF17 = 1;
     }
     do {
-        if (D_0023AF1E != 0) {
+        if (gModelSpecularLevel != 0) {
             D_0023AF17 = 1;
         }
     }
     while (0);
-    if (D_0023AF1C & 2) {
-        func_0021A890(obj, keep);
+    if (gFieldNodeDrawMode & 2) {
+        ModelDrawModeEnd(obj, keep);
     }
 }

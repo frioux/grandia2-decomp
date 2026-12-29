@@ -55,7 +55,7 @@ void func_019A8C90(s32 a0) {
                         if (!(((struct { u8 pad[0x1a8]; struct { s32 a; } e[1]; } *)vC)->e[v10].a)) {
                             UnitHitReaction(v18, ((s32)((((double)atan2f((M(f32, a0, 0x80) - M(f32, v18, 0x80)), (M(f32, a0, 0x88) - M(f32, v18, 0x88)))) * 65536.0) / 6.283184)), 5e+01f, 3);
                         } else {
-                            func_0011CE28(a0, v18, ((s32)((((double)atan2f((M(f32, a0, 0x80) - M(f32, v18, 0x80)), (M(f32, a0, 0x88) - M(f32, v18, 0x88)))) * 65536.0) / 6.283184)));
+                            BtlHitResolve(a0, v18, ((s32)((((double)atan2f((M(f32, a0, 0x80) - M(f32, v18, 0x80)), (M(f32, a0, 0x88) - M(f32, v18, 0x88)))) * 65536.0) / 6.283184)));
                         }
                         ((struct { u8 pad[0x1a8]; struct { s32 a; } e[1]; } *)vC)->e[v10].a = 16;
                     }
