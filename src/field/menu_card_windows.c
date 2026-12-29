@@ -1,5 +1,6 @@
-#include "common.h"
+/* Menu: the windows of the memory card page; alone, built with another compiler (cc 991111). */
 #pragma cc 991111-01
+#include "common.h"
 #include "field_draw.h"
 
 typedef struct {
@@ -17,20 +18,23 @@ typedef union {
 } Color;
 
 typedef struct {
-    f32 x, y, width, height;
+    f32 x;
+    f32 y;
+    f32 width;
+    f32 height;
     u32 color[4];
 } Gradient;
 
 typedef struct {
-    u8 pad0[8];
+    u8 unk0[0x8];
     u32 exp;
     u32 next;
 } Info;
 
 typedef struct {
-    u8 pad0[0x22];
+    u8 unk0[0x22];
     u16 unk22;
-    u8 pad24[2];
+    u8 unk24[0x2];
     u16 unk26;
 } Record;
 
@@ -61,6 +65,7 @@ extern void MenuDrawWindowDivider(MenuWindow *window, s32 style);
 extern Info *McGetWork(s32 member);
 extern Record *McCardSpaceGet(s32 member);
 
+/* the windows of the memory card page */
 void MenuCardDrawWindows(void) {
     NJS_SPRITE sprite;
     Windows windows = gMenuCardWindowPlaces;
