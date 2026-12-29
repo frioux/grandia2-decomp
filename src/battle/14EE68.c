@@ -4,9 +4,9 @@
 extern s32 BtlUnitTurnToTarget(Actor *);
 extern void BtlCmdMenuOpen(Actor *);
 
-/* An enemy's entrance: its third motion once, then the fourth over and over. */
+/* A party member's entrance: its third motion once, then the fourth over and over. */
 void BtlChrStateCommand(Actor *actor) {
-    EnemyData *data = actor->data;
+    MemberData *data = actor->data;
 
     switch (actor->state) {
     case 0:

@@ -338,9 +338,9 @@ void FldObjDrawAll(void) {
         for (i = 0; i < fldModelTable->count; i++) {
             model = fldModelTable->items[i];
             if (model != NULL) {
-                (*(void (**)(s32)) njControl3DSlot)(0x40100000);
+                njControl3D(0x40100000);
                 ChrModelDraw(model);
-                (*(void (**)(s32)) njControl3DSlot)(0x40100000);
+                njControl3D(0x40100000);
             }
         }
     }

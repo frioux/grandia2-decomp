@@ -18,7 +18,8 @@ typedef struct {
 /* btlUnits: 4 members, 8 enemies. `data` depends on which it is. */
 typedef struct Actor {
     s32 index;              /* +0x0 */
-    u8 unk4[8];
+    u8 unk4[4];
+    s32 visible;            /* +0x8: bit 0 */
     f32 fade;               /* +0xC */
     u8 unk10[0x10];
     void *keys;             /* +0x20 */
@@ -50,14 +51,18 @@ typedef struct Actor {
     ActorVec shake;         /* +0x98 */
     s32 unkA4;
     s32 angle;              /* +0xA8 */
-    u8 unkAC[0x14];
+    u8 unkAC[4];
+    s32 turning;            /* +0xB0 */
+    u8 unkB4[0xC];
     s32 unkC0;
     s32 unkC4;
     f32 charge;             /* +0xC8: the wait for its turn */
     f32 rate;
     s32 unkD0;
     f32 unkD4;
-    u8 unkD8[0xC];
+    s32 halted;             /* +0xD8 */
+    s32 queued;             /* +0xDC: the state it goes to next */
+    s32 nextStep;           /* +0xE0 */
     f32 resume;             /* +0xE4 */
     u8 unkE8[0x1C];
     void (*draw)();         /* +0x104 */
@@ -69,8 +74,8 @@ typedef struct Actor {
     s32 *unk11C;
     void *data;             /* +0x120 */
     s32 name;               /* +0x124: the sheet of numbers begins here */
-    s32 unk128;
-    s32 unk12C;
+    s32 unk128;             /* a member's level */
+    s32 unk12C;             /* a member's experience */
     s32 maxHealth;          /* +0x130 */
     s32 health;
     s32 maxPoints;          /* +0x138 */
@@ -80,13 +85,18 @@ typedef struct Actor {
     u8 unk148[0x10];
     s32 agility;            /* +0x158 */
     s32 moveSpeed;
-    u8 unk160[0x10];
+    s32 held[4];            /* +0x160: items carried into the fight; the six
+                             * from here on are what is equipped */
     s32 item;               /* +0x170: worn, an index in gItems */
-    u8 unk174[0x4C];
+    s32 egg;                /* +0x174: from 700, the egg whose spells it casts */
+    u8 unk178[0x48];
     s32 status;             /* +0x1C0 */
-    u8 unk1C4[0x3C];
+    u8 unk1C4[0x24];
+    s32 tactics;            /* +0x1E8: how it fights on its own; 0: takes orders */
+    u8 unk1EC[0x14];
     s32 patience;           /* +0x200 */
-    u8 unk204[0x14];
+    u8 unk204[4];
+    s32 boosts[4];          /* +0x208: the stat changes shown over it */
     s32 turns;              /* +0x218: left of a bad status */
     u8 unk21C[0x28];
     s32 combo;              /* +0x244 */
@@ -95,16 +105,19 @@ typedef struct Actor {
     s32 unk250;
 } Actor;
 
-/* a party member's skill */
+/* an enemy's skill */
 typedef struct {
     u8 unk0[0x12];
     s16 cost;               /* +0x12: of Actor.points */
     s16 cost2;              /* of Actor.points2 */
     s8 targets;             /* +0x16 */
-    u8 unk17[7];
-    u8 kind;                /* +0x1E */
+    s8 area;                /* +0x17 */
+    u8 unk18[6];
+    s8 kind;                /* +0x1E: of the enemy skill, the shape of the area it covers */
     s8 keep;                /* +0x1F */
-    u8 unk20[6];
+    s16 reach;              /* +0x20 */
+    s16 radius;
+    s16 range;              /* +0x24 */
     s16 time;               /* +0x26 */
     s16 wait;               /* +0x28 */
     u8 unk2A[8];
@@ -113,25 +126,25 @@ typedef struct {
     u8 unk34[8];
 } Skill;
 
-/* `data` of a party member: its motions are stand, run, call, act, end */
+/* `data` of an enemy (unit 4 and up): its motions are stand, run, call, act, end */
 typedef struct {
-    s32 character;
+    s32 kind;
     u8 unk4[0x24];
     Motion *motions[5];     /* +0x28 */
     Motion *shapes[5];
     void *events[5];        /* +0x50 */
     u8 unk64[0x78];
     Skill skills[1];        /* +0xDC */
-} MemberData;
+} EnemyData;
 
-/* `data` of an enemy */
+/* `data` of a party member (units 0 to 3) */
 typedef struct {
-    s32 kind;
+    s32 character;          /* 1 and up */
     u8 unk4[0xC];
-    s32 level;              /* +0x10 */
+    s32 sheetKind;          /* +0x10: for ActorCalcPartySheet */
     u8 unk14[0x24];
     Motion *motions[14];    /* +0x38 */
     void *events[14];       /* +0x70 */
-} EnemyData;
+} MemberData;
 
 #endif

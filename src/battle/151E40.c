@@ -70,9 +70,9 @@ extern s32 SePlay(s32, ActorVec *);
     TURN(btlUnits[other].position.x - (actor)->position.x, btlUnits[other].position.z - (actor)->position.z)
 #define TARGET btlUnits[actor->unk5C]
 
-/* An enemy dodging: a side step, or with option 0x100 a warp; it may strike back. */
+/* A party member dodging: a side step, or with option 0x100 a warp; it may strike back. */
 void BtlChrStateEvade(Actor *actor) {
-    EnemyData *data = actor->data;
+    MemberData *data = actor->data;
     f32 z;
     f32 left;
     f32 right;
@@ -117,7 +117,7 @@ void BtlChrStateEvade(Actor *actor) {
                 SET_MOTION(actor, data->motions[10], data->events[10], 0.0f);
                 actor->last = actor->end;
                 actor->nextEvents = NULL;
-                if (data->kind == 5) {
+                if (data->character == 5) {
                     BtlMotionSetTime(actor, BtlMotionKeyTime(actor, 4, 0));
                 }
             }
@@ -179,7 +179,7 @@ void BtlChrStateEvade(Actor *actor) {
                 actor->angle = FACE(actor, actor->unk5C);
                 reach = SQRT((TARGET.position.x - actor->position.x) * (TARGET.position.x - actor->position.x) +
                              (TARGET.position.z - actor->position.z) * (TARGET.position.z - actor->position.z));
-                reach += btlChrParams[data->kind - 1].reach + actor->radius + TARGET.radius;
+                reach += btlChrParams[data->character - 1].reach + actor->radius + TARGET.radius;
                 njPushMatrixEx();
                 reach *= 0.05f;
                 for (i = 0; i < 20; i++) {

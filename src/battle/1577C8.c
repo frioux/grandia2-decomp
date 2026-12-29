@@ -6,9 +6,9 @@ extern s32 btlUnitPendingReflect[];
 extern void ShakeOffset(Actor *, f32, f32, f32);
 extern void BtlUnitSetState(Actor *, s32);
 
-/* A party member hit without falling: shake, then hold the last frame. */
+/* An enemy hit without falling: shake, then hold the last frame. */
 void BtlEnemyStateHitBlocked(Actor *actor) {
-    MemberData *data = actor->data;
+    EnemyData *data = actor->data;
 
     switch (actor->state) {
     case 0:

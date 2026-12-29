@@ -1,4 +1,5 @@
 #include "common.h"
+/* On its own: built without the first scheduling pass, unlike its neighbours. */
 #pragma nosched
 
 typedef struct Node1181D8 {
