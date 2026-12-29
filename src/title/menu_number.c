@@ -1,25 +1,104 @@
+/* Numbers drawn with the menu's digit sprites. */
 #include "common.h"
 #include "field_draw.h"
 
-typedef struct  {
+/* how DrawNumberEx draws */
+typedef struct {
     s32 value;
     s32 width;
-    s32 kind;
+    s32 kind;   /* 0: right aligned, 1: left aligned, 2: with leading zeros */
     f32 pri;
-    u32 row;
-    s32 second;
-    s32 sign;
-} Counter180D38;
+    u32 row;    /* the colour: a row of the digit texture */
+    s32 second; /* 1: the other digit sheet, 2: the menu's own digits */
+    s32 sign;   /* 1, 2: a mark after the number; 3: before it */
+} NumberStyle;
+
 extern s32 FldIntToDigits();
 extern s32 FldIntToDigitsN();
 extern void DrawSprite2D(NJS_SPRITE *sprite, s32 n, f32 pri, u32 attr);
 extern const NJS_TEXANIM D_0018CF60;
 extern const NJS_TEXANIM D_0018CF78;
-extern NJS_TEXLIST D_00187C38;
-extern NJS_TEXLIST titleCardTexList;
+extern struct NJS_TEXLIST D_00187C38;
+extern struct NJS_TEXLIST titleCardTexList;
 extern NJS_TEXANIM gMenuDigitAnim;
 
-void DrawNumberEx(NJS_SPRITE *sprite, Counter180D38 *item) {
+/* the four digits of a number below 10000; returns where the first is */
+s32 SplitDigits(s32 value, u8 *digits) {
+    s32 three;
+    s32 small;
+    s32 rest = value;
+
+    digits[3] = 0;
+    digits[2] = 0;
+    digits[1] = 0;
+    digits[0] = 0;
+    if (value >= 1000) {
+        do {
+            digits[0]++;
+            rest -= 1000;
+        } while (rest >= 1000);
+    }
+    while (rest >= 100) {
+        digits[1]++;
+        rest -= 100;
+    }
+    while (rest >= 10) {
+        digits[2]++;
+        rest -= 10;
+    }
+    digits[3] = rest;
+    if (value >= 1000) {
+        return 0;
+    }
+    if (value >= 100) {
+        return 1;
+    }
+    small = value < 10;
+    three = 3;
+    if (small) {
+        return three;
+    }
+    return 2;
+}
+
+/* draws a number at the sprite, which it moves past it */
+void DrawNumber(s32 value, NJS_SPRITE *pos, s32 kind, u8 width, f32 z) {
+    u8 digits[16];
+    s32 n;
+    s32 pad;
+    s32 i;
+    u8 *p = digits;
+
+    switch (kind) {
+    case 0:
+        n = FldIntToDigits(value, p, width);
+        break;
+    case 1:
+    case 2:
+        n = FldIntToDigitsN(value, p, width);
+        break;
+    }
+    pad = width - n;
+    if (kind == 2) {
+        for (i = 0; i < pad; i++) {
+            DrawSprite2D(pos, 0, z, 0x22);
+            pos->p.x += 12.0f;
+        }
+    } else {
+        pos->p.x += pad * 12.0f;
+    }
+    if (pad < width) {
+        pad = width - pad;
+        do {
+            DrawSprite2D(pos, *p, z, 0x22);
+            pad--;
+            p++;
+            pos->p.x += 12.0f;
+        } while (pad != 0);
+    }
+}
+
+void DrawNumberEx(NJS_SPRITE *sprite, NumberStyle *item) {
     u8 digits[16];
     NJS_SPRITE copy;
     NJS_TEXLIST *oldList;

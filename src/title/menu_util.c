@@ -1,3 +1,4 @@
+/* Small helpers of the menu: word fills and the rainbow's colours. */
 #include "common.h"
 
 typedef struct {
@@ -7,6 +8,20 @@ typedef struct {
     u8 a;
 } __attribute__((aligned(4))) Color;
 
+void MemFillWords(s32 *dest, s32 count, s32 value) {
+    s32 *p;
+    s32 n;
+
+    p = dest;
+    n = count;
+    if (n > 0) {
+        do {
+            *p = value;
+            n -= 1;
+            p += 1;
+        } while (n > 0);
+    }
+}
 
 /* hue in BAMS units to a light colour */
 Color ColorFromHue(s32 unused, Color color, f32 hue) {
