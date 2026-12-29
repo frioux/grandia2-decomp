@@ -147,11 +147,6 @@ typedef struct {
     u32 col;
 } ThTextureVtx;
 
-/* Ninja's NJS_ARGB */
-typedef struct {
-    f32 a, r, g, b;
-} NJS_ARGB;
-
 typedef struct {
     f32 x, y, z;
     f32 u, v;

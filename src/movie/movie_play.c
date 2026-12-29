@@ -19,7 +19,7 @@ extern void MovieFrameStub(void);
 extern void StaffRollDraw(void);
 
 /* creates the player for a picture of the given format and starts the file */
-void MovieStart(s32 name, s32 option, u8 stereo, u8 format) {
+void MovieStart(s32 name, s32 blend, u8 stereo, u8 format) {
     f32 x;
     f32 y;
     f32 width;
@@ -27,7 +27,7 @@ void MovieStart(s32 name, s32 option, u8 stereo, u8 format) {
 
     (*(void (**)(char *, s32))scePrintfSlot)(STR_0010C840, name);
     (*(void (**)(void *, s32, s32))memsetSlot)(&gMoviePlayerParams, 0, 0x24);
-    gMoviePlayerParams.unk20 = option;
+    gMoviePlayerParams.blend = blend;
     if (stereo == 0) {
         gMoviePlayerParams.type = 1;
     } else {
@@ -204,12 +204,12 @@ s32 MovieUpdate(void) {
     }
     if (gMoviePlayer == NULL) {
         s32 name = gMovieTable.movies[gMovieIndex].name;
-        s32 arg = gMovieTable.movies[gMovieIndex].unk7;
+        s32 blend = gMovieTable.movies[gMovieIndex].blend;
         s32 stereo = gMovieTable.movies[gMovieIndex].monoFormat;
         s32 format = gMovieTable.movies[gMovieIndex].format;
 
         gMovieVolume = gMovieTable.movies[gMovieIndex].volume;
-        MovieStart(name, arg, stereo, format);
+        MovieStart(name, blend, stereo, format);
     }
     if (sysDebugMode > 0 && (debugPad->pressed & PAD_A) && gMoviePlayer != NULL) {
         gMoviePaused = gMoviePaused != 1;

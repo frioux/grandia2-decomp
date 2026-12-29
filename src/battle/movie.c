@@ -129,7 +129,7 @@ void BtlMoviePlay(s32 file, s32 type) {
         btlMovieParams.type = 2;
         btlMovieParams.unk1C = 1;
         btlMovieParams.maxBitsPerSecond = 300 * 1024 * 8;
-        btlMovieParams.unk20 = type;
+        btlMovieParams.blend = type;
         switch (type) {
         case 0:
         case 1:

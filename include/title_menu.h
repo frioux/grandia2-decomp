@@ -3,6 +3,7 @@
 #define TITLE_MENU_H
 
 #include "common.h"
+#include "ninja.h"
 #include "field_draw.h"
 
 /* a controller, as the main executable reports it */
@@ -22,6 +23,46 @@ typedef struct {
     f32 target;
     f32 step;   /* added to alpha each frame until it reaches the target */
 } ScreenFade;
+
+/* njDrawScroll's argument, a tiled background (Ninja's NJS_SCROLL) */
+typedef struct {
+    u16 celps;          /* 0x40 as set up */
+    u16 mapHeight;      /* in cells */
+    u16 mapWidth;
+    s16 unk6;           /* 0; never read by the overlays */
+    s16 unk8;           /* likewise */
+    struct NJS_TEXLIST *tlist;
+    s32 *map;           /* a u16 u and a u16 texture for each cell */
+    f32 x, y;
+    s32 unk1C;          /* 0 */
+    s32 unk20;          /* 0 */
+    f32 z;
+    s16 angle;
+    f32 sx, sy;
+    f32 unk34[2];       /* scaled with the screen; never set */
+    s16 unk3C;          /* 0 */
+    f32 cx, cy;         /* the screen's centre */
+    u8 unk48[0x10];     /* never touched */
+    u32 attr;
+    u8 unk5C[0x14];     /* never touched */
+    u8 color[4];
+} Scroll;
+
+/* what njGetTextureLoadStatus returns: any of the errors gives up */
+typedef struct {
+    s32 unk0;           /* never read */
+    s32 unk4;           /* never read */
+    s32 error[3];
+} TexLoadStatus;
+
+/* the sound handles a program holds, -1 for none; only the music is used */
+typedef struct {
+    s32 music;
+    s32 other1;
+    s32 other2;         /* not even cleared */
+    s32 other3;
+    s32 other4;
+} SoundHandles;
 
 /* gTitleState; TITLE_LEAVING set while a state's picture fades out */
 enum {

@@ -39,8 +39,8 @@ typedef struct {
 typedef struct {
     s32 handle;
     s32 sound;
-    s32 unk8;
-    s32 unkC;
+    s32 lsn;        /* where on the disc it starts */
+    s32 sectors;
 } SdStreamRequest;
 
 typedef struct {

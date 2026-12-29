@@ -2,64 +2,47 @@
 #include "common.h"
 #include "field_draw.h"
 #include "slots.h"
+#include "ninja.h"
 
-typedef struct {
-    f32 a, r, g, b;
-} Argb;
-
-/* an entry of the table at gMenuWindowSlots */
-typedef struct {
-    s32 used;
-    s32 unk4;
-    s32 unk8;
-    f32 unkC;
-    f32 unk10;
-    s32 unk14;
-    f32 unk18;
-} TableEntry;
-
-extern s32 gMenuWindowSlots;
+extern MenuWindow gMenuWindowSlots[];   /* four */
 extern struct NJS_TEXLIST titleCardTexList;
 extern NJS_TEXANIM gMenuWindowTexAnims;
 extern void DrawTriangle2DScaled(NJS_POINT2COL *, s32, s32, f32);
 extern void DrawSprite2D(NJS_SPRITE *, s32, f32, u32);
 
-#define njSetConstantMaterialFn (*(void (**)(Argb *))njSetConstantMaterialSlot)
+#define njSetConstantMaterialFn (*(void (**)(NJS_ARGB *))njSetConstantMaterialSlot)
 
-/* takes a free entry of the four at gMenuWindowSlots and fills it; returns its number */
-s32 MenuTableAdd(s32 used, s32 value4, s32 value8, f32 value18) {
-    TableEntry *entry;
-    s32 i;
+/* takes a free window and returns its number; 0 also when none is free */
+s32 MenuTableAdd(s32 state, s32 width, s32 height, f32 pri) {
+    MenuWindow *window = gMenuWindowSlots;
+    s32 i = 0;
     s32 found;
 
-    i = 0;
-    entry = (TableEntry *)&gMenuWindowSlots;
-    if (gMenuWindowSlots != 0) {
-    next:
-        i += 1;
-        found = i < 4;
-        entry++;
-        if (found != 0) {
-            if (entry->used == 0) {
-                do { } while (0); /* matching quirk */
-                goto take;
+    if (window->state != 0) {
+        for (;;) {
+            i++;
+            found = i < 4;
+            window++;
+            if (!found) {
+                return 0;
             }
-            goto next;
+            if (window->state == 0) {
+                break;
+            }
         }
+    } else {
+        found = 1;
+    }
+    if (!found) {
         return 0;
     }
-    found = 1;
-take:
-    if (found == 0) {
-        return 0;
-    }
-    entry->used = used;
-    entry->unk4 = value4;
-    entry->unk8 = value8;
-    entry->unk10 = 1024.0f;
-    entry->unk14 = 0;
-    entry->unkC = 1024.0f;
-    entry->unk18 = value18;
+    window->state = state;
+    window->width = width;
+    window->height = height;
+    window->y = 1024.0f;
+    window->x = 1024.0f;
+    window->alpha = 0.0f;
+    window->pri = pri;
     return i;
 }
 
@@ -70,8 +53,8 @@ void MenuDrawWindow(MenuWindow *win, s32 kind) {
     NJS_COLOR col[4];
     NJS_POINT2 uv[2];
     NJS_SPRITE sprite;
-    Argb argb;
-    Argb white;
+    NJS_ARGB argb;
+    NJS_ARGB white;
     f32 w;
     f32 h;
 
@@ -225,8 +208,8 @@ void MenuMovingWindowDraw(MovingWindow *moving, s32 style) {
 /* the lines that divide a window */
 void MenuDrawWindowDivider(MenuWindow *w, s32 style) {
     NJS_SPRITE sprite;
-    Argb tint;
-    Argb white;
+    NJS_ARGB tint;
+    NJS_ARGB white;
     f32 width;
     f32 right;
     s32 columns;
@@ -237,7 +220,7 @@ void MenuDrawWindowDivider(MenuWindow *w, s32 style) {
     tint.b = 1.0f;
     tint.g = 1.0f;
     tint.r = 1.0f;
-    (*(void (**)(Argb *))njSetConstantMaterialSlot)(&tint);
+    (*(void (**)(NJS_ARGB *))njSetConstantMaterialSlot)(&tint);
     width = w->width;
     sprite.tlist = &titleCardTexList;
     sprite.tanim = &gMenuWindowTexAnims;
@@ -286,7 +269,7 @@ void MenuDrawWindowDivider(MenuWindow *w, s32 style) {
     white.b = 1.0f;
     white.g = 1.0f;
     white.r = 1.0f;
-    (*(void (**)(Argb *))njSetConstantMaterialSlot)(&white);
+    (*(void (**)(NJS_ARGB *))njSetConstantMaterialSlot)(&white);
 }
 
 /* moves a window a step nearer to its place and draws it */

@@ -3,35 +3,12 @@
 #include "field_draw.h"
 #include "slots.h"
 #include "programs.h"
-
-/* the streams and voices held for the program's life */
-typedef struct {
-    s32 unk0; /* the music */
-    s32 unk4;
-    s32 unk8;
-    s32 unkC;
-    s32 unk10;
-} Slots;
-
-typedef struct {
-    s32 active;
-    f32 alpha;
-    f32 depth;
-    u32 color;
-    f32 target;
-    f32 step;
-} ScreenFade;
-
-/* gEndingRollAnim: the background's cell, then the line textures in use */
-typedef struct {
-    u8 unk0[0x24];
-    s16 count;
-} Roll;
+#include "title_menu.h"
 
 extern s32 gEndingFrames; /* frames */
 extern u32 gEndingEmptyLines; /* empty lines since the text ran out */
 extern s32 gEndingPrintColor; /* debug print colour */
-extern Roll gEndingRollAnim;
+extern NJS_TEXANIM gEndingRollAnim[]; /* the background's cell, then the lines' */
 extern NJS_SPRITE gEndingBackgroundSprite; /* the background */
 extern s32 gEndingStartMemFree; /* memory and texture memory free at the start */
 extern s32 gEndingStartMemBiggest;
@@ -43,7 +20,7 @@ extern s32 gEndingEndMemBiggest;
 extern s32 gEndingEndTextureCalc0;
 extern s32 gEndingEndTextureCalc1;
 extern s32 gEndingEndTextureCalc2;
-extern Slots gEndingSoundHandles;
+extern SoundHandles gEndingSoundHandles;
 extern ScreenFade endingFade;
 extern void *gEndingTextureBuffer;
 extern s32 gEndingIsPal; /* 1: PAL timing */
@@ -119,14 +96,14 @@ void EndingInit(void) {
     gEndingBackgroundSprite.ang = 0;
     gEndingBackgroundSprite.tlist = &endingTexList;
     gEndingBackgroundSprite.sy = gEndingBackgroundSprite.sx = 1.0f;
-    gEndingBackgroundSprite.tanim = (NJS_TEXANIM *)&gEndingRollAnim;
+    gEndingBackgroundSprite.tanim = gEndingRollAnim;
     gEndingWorkBuffer = memAlloc(0x4000);
-    gEndingSoundHandles.unkC = -1;
-    gEndingSoundHandles.unk0 = -1;
-    gEndingSoundHandles.unk10 = -1;
-    gEndingSoundHandles.unk4 = -1;
+    gEndingSoundHandles.other3 = -1;
+    gEndingSoundHandles.music = -1;
+    gEndingSoundHandles.other4 = -1;
+    gEndingSoundHandles.other1 = -1;
     SoundInit();
-    gEndingSoundHandles.unk0 = SoundPlayOnce(0x6C1);
+    gEndingSoundHandles.music = SoundPlayOnce(0x6C1);
     EndingLoadResources();
     EndingInitTextTextures();
     endingFade.active = 1;
@@ -185,10 +162,10 @@ s32 EndingUpdate(void) {
     njTextureFilterMode(0);
     njColorBlendingMode(0, 8);
     njColorBlendingMode(1, 6);
-    (*((s32 (**)(s32, s8 *)) sdGetStatusSlot))(gEndingSoundHandles.unk0, status);
+    (*((s32 (**)(s32, s8 *)) sdGetStatusSlot))(gEndingSoundHandles.music, status);
     if (status[0] == 2) {
-        SoundPlay(gEndingSoundHandles.unk0, 0x6C1);
-        SoundSetVolume(gEndingSoundHandles.unk0, 0xFF, 0);
+        SoundPlay(gEndingSoundHandles.music, 0x6C1);
+        SoundSetVolume(gEndingSoundHandles.music, 0xFF, 0);
     }
     gEndingPad = (*((s32 (**)(s32)) padGetPeripheralSlot))(1);
     gEndingBackgroundSprite.tlist = &endingTexList;
@@ -201,25 +178,25 @@ s32 EndingUpdate(void) {
     gEndingFrames++;
     if (gEndingIsPal == 1) {
         if (((u32)gEndingFrames % 20) == 0) {
-            if (gEndingRollAnim.count >= 0x14) {
-                gEndingRollAnim.count = 0;
+            if (gEndingRollAnim[1].texid >= 0x14) {
+                gEndingRollAnim[1].texid = 0;
             }
             if (EndingNextLine() == 0) {
                 gEndingEmptyLines++;
             } else {
-                gEndingRollAnim.count++;
+                gEndingRollAnim[1].texid++;
                 gEndingLineNumber++;
             }
         }
     } else {
         if (((u32)gEndingFrames % 24) == 0) {
-            if (gEndingRollAnim.count >= 0x18) {
-                gEndingRollAnim.count = 0;
+            if (gEndingRollAnim[1].texid >= 0x18) {
+                gEndingRollAnim[1].texid = 0;
             }
             if (EndingNextLine() == 0) {
                 gEndingEmptyLines++;
             } else {
-                gEndingRollAnim.count++;
+                gEndingRollAnim[1].texid++;
                 gEndingLineNumber++;
             }
         }

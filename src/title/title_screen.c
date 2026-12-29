@@ -3,14 +3,11 @@
 #include "field_draw.h"
 #include "field_pad.h"
 #include "slots.h"
+#include "ninja.h"
 #include "sys_vars.h"
 #include "card.h"
 #include "title_menu.h"
 #include "programs.h"
-
-typedef struct {
-    f32 a, r, g, b;
-} Argb;
 
 extern struct NJS_TEXLIST titleScreenTexList;
 extern NJS_TEXANIM gTitleTexAnims[];
@@ -64,7 +61,7 @@ void TitlePressStartUpdate(void) {
 /* the pulsing prompt below the title, unless bit 0 of the word at 0x104018 hides it */
 void TitleDrawPrompt(void) {
     if (!(sysDemoMode & 1)) {
-        Argb color;
+        NJS_ARGB color;
         NJS_SPRITE sprite;
 
         sprite.ang = 0;
@@ -85,7 +82,7 @@ void TitleDrawPrompt(void) {
             color.a = sinf(gPromptAngle * 3.141592f / 180.0f) + 1.0f;
         }
         color.r = color.g = color.b = 1.0f;
-        (*(void (**)(Argb *))njSetConstantMaterialSlot)(&color);
+        (*(void (**)(NJS_ARGB *))njSetConstantMaterialSlot)(&color);
         njDrawSprite2D(&sprite, 10, -16.0f, 0x22);
         njControl3D(0);
     }

@@ -8,15 +8,6 @@
 #include "card.h"
 #include "title_menu.h"
 
-/* gTitleSoundHandles: the streams and voices held for the program's life */
-typedef struct {
-    s32 unk0; /* the music */
-    s32 unk4;
-    s32 unk8;
-    s32 unkC;
-    s32 unk10;
-} Slots;
-
 extern s32 gTitleIdleFrames;
 extern s32 gTitleResult;
 extern volatile s32 gTitleVsyncCount;
@@ -36,7 +27,7 @@ extern s32 gTitleEndMemBiggest;
 extern s32 gTitleEndTextureCalc0;
 extern s32 gTitleEndTextureCalc1;
 extern s32 gTitleEndTextureCalc2;
-extern Slots gTitleSoundHandles;
+extern SoundHandles gTitleSoundHandles;
 extern ScreenFade titleFade;
 extern void *gTitleTextureBuffer;
 extern struct NJS_TEXLIST titleScreenTexList;
@@ -148,14 +139,14 @@ void TitleInit(void) {
     gTitleWorkBuffer = (*((s32 *(**)(s32)) memAllocSlot))(0x10000);
     (*((void (**)(void *, s32, s32)) memsetSlot))(gTitleWorkBuffer, 0, 0x10000);
     CardAllocBuffers();
-    gTitleSoundHandles.unk4 = -1;
-    gTitleSoundHandles.unkC = -1;
-    gTitleSoundHandles.unk0 = -1;
+    gTitleSoundHandles.other1 = -1;
+    gTitleSoundHandles.other3 = -1;
+    gTitleSoundHandles.music = -1;
     do {
-        gTitleSoundHandles.unk10 = -1;
+        gTitleSoundHandles.other4 = -1;
     } while (0); /* matching quirk */
     SoundInit();
-    gTitleSoundHandles.unk0 = SoundPlayOnce(0x6BC);
+    gTitleSoundHandles.music = SoundPlayOnce(0x6BC);
     TitleLoadResources();
     gTitleDebugNumber = (*gTitleSaveData) & 0x7F;
     ((s32 (*)(void *, s32, s32)) (*((s32 *) 0x10199C)))(gTitleSaveData, 0, CARD_SAVE_DATA_SIZE);

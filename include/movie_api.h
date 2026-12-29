@@ -31,8 +31,8 @@ typedef struct {
     s32 frameBuffers;
     void *work;
     s32 workSize;
-    s32 unk1C;
-    s32 unk20;
+    s32 unk1C;          /* 1; never read by the player */
+    s32 blend;          /* not 0: the picture is drawn blended */
 } MoviePlayerParams;
 
 #endif

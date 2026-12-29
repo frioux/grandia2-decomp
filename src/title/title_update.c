@@ -12,7 +12,7 @@ extern u32 gTitleIdleFrames;
 extern s32 gTitleExitFrames;
 extern u32 gTitleCardFlags;
 extern NJS_SPRITE gTitleSprite;
-extern s32 gTitleSoundHandles;
+extern SoundHandles gTitleSoundHandles;
 extern ScreenFade titleFade;
 extern s8 gTitleFading;
 extern u8 gTitleState;
@@ -64,10 +64,10 @@ s32 TitleMenuUpdate(void) {
     if (TitleIsDebugMode() != 0) {
         TitlePrintDebugInfo();
     }
-    (*(void (**)(s32, SndStatus *))sdGetStatusSlot)(gTitleSoundHandles, &status);
+    (*(void (**)(s32, SndStatus *))sdGetStatusSlot)(gTitleSoundHandles.music, &status);
     if (status.state == 2) {
-        SoundPlay(gTitleSoundHandles, 0x6BC);
-        SoundSetVolume(gTitleSoundHandles, 0xFF, 0);
+        SoundPlay(gTitleSoundHandles.music, 0x6BC);
+        SoundSetVolume(gTitleSoundHandles.music, 0xFF, 0);
     }
     titlePad = padGetPeripheral(1);
     if (TitleIsDebugMode() != 0) {

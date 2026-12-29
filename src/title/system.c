@@ -23,9 +23,7 @@ extern s32 TitleRetryWait(void);
 #define AFS_STATE_STOPPED 1
 
 void TitleAfsLoadPartitionRetry(s32 partition, s32 name, s32 work, s32 area) {
-    /* matching quirk: the loop is a goto inside a do-while(0) */
-    do {
-    retry:
+    for (;;) {
         if (TitleSoftResetRequested() == 1) {
             TitleSoftReset();
         }
@@ -34,13 +32,14 @@ void TitleAfsLoadPartitionRetry(s32 partition, s32 name, s32 work, s32 area) {
                 TitleSoftReset();
             }
             TitleRetryWait();
-            goto retry;
+            continue;
         }
-    } while (0);
+        break;
+    }
 }
 
 void TitleAfsOpenRetry(s32 partition, s32 file) {
-    u32 one = 1; /* matching quirk, as is the goto */
+    u32 one = 1; /* matching quirk: in a variable, with the goto */
 
 retry:
     if (afsOpen(partition, file) == 0) {
@@ -61,10 +60,8 @@ void TitleAfsReadStart(s32 file, s32 sectors, s32 buffer) {
 
 /* the state of the read; starts it again after an error and returns 2 */
 s32 TitleAfsGetState(s32 file) {
-    s32 one = 1; /* matching quirk */
-
     gTitleAfsState = (*(s32 (**)())afsGetStateSlot)(file);
-    if (TitleSoftResetRequested() == one) {
+    if (TitleSoftResetRequested() == 1) {
         TitleSoftReset();
     }
     if (gTitleAfsState == AFS_STATE_STOPPED || gTitleAfsState == AFS_STATE_ERROR) {

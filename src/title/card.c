@@ -17,7 +17,7 @@ extern volatile s32 gTitleWorkBuffer;
 extern u8 *gCardBuffers; /* one allocation, divided into the three below */
 extern u8 *gCardFileList;
 extern u8 *gCardSaveImage;
-extern u8 *D_00187B30;
+extern u8 *D_00187B30;             /* the rest of gCardBuffers: set, never read */
 extern u8 *D_00187B34;
 
 extern void *TitleHeapAlloc(s32 size);

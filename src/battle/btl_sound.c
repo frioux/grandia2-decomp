@@ -302,8 +302,8 @@ void MusicPlayStream(s32 sound) {
     request.handle = SOUND_HANDLE_STREAM_A;
     btlMusicStream = sound;
     play = mSdPlayStream; /* matching quirk: read here, not in the call */
-    request.unk8 = 0;
-    request.unkC = 0;
+    request.lsn = 0;
+    request.sectors = 0;
     play(&request);
     volume.handle = SOUND_HANDLE_STREAM_A;
     volume.volume = 0xFF;
@@ -321,8 +321,8 @@ void VoicePlayStream(s32 sound) {
     request.handle = SOUND_HANDLE_STREAM_B;
     btlVoiceStream = sound;
     play = mSdPlayStream; /* matching quirk: read here, not in the call */
-    request.unk8 = 0;
-    request.unkC = 0;
+    request.lsn = 0;
+    request.sectors = 0;
     play(&request);
     volume.handle = SOUND_HANDLE_STREAM_B;
     volume.volume = 0xFF;
