@@ -1,3 +1,4 @@
+/* Loading a map file's models into their tables; built without the scheduler. */
 #pragma nosched
 #include "common.h"
 
@@ -103,7 +104,7 @@ void MdlFileLoadTables(s32 id, u8 *data, s32 size, s32 shared) {
                 e[1].extra = 0;
             }
             if (c->tag != TAG('P', 'O', 'F', '0') && c->tag != TAG('G', 'A', 'M', 'T')) {
-                goto next;
+                goto next; /* matching quirk: the step is the MIXL branch's */
             }
         }
         c = NEXT(c);

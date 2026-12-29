@@ -41,25 +41,34 @@ still assembly (`parked/field/` has the near misses).
 ## Occasion objects
 
 "OCC" objects are the map's working parts: doors, switches, moving floors,
-traps (`include/field_occ.h`). Each has a kind, which picks its handlers from
-tables indexed by kind.
+traps (`include/field_occ.h`). Each has a kind (`OCC_KIND_*`), which picks its
+handlers from six tables indexed by kind (begin, end, and a first frame and
+each later frame, forwards and backwards), and that kind's parameters, a
+member of `OccParams`.
+
+An object sleeps until the event area it names (or its condition) wakes it.
+`OccUpdate` then takes it through `OCC_STATE_*`: the condition is checked, it
+waits `startDelay`, then `delay`, runs forward for as long as its `timer` is
+set, and then either ends, starts over (`OCC_FLAG_LOOPS`) or waits `backDelay`
+and runs backwards (`OCC_FLAG_TWO_WAY`). `occ_convert` unpacks the map's
+records, which hold the same things kind by kind.
 
 | Module | Addresses | What it does |
 | --- | --- | --- |
 | `occ` | 1E2158-1E4898 | allocating and finding the objects, their update, calls between them |
-| `occ_op_object` | 1E60D8-1E7A70 | operations on a model, a character or an event area |
-| `occ_op_move` | 1E7A70-1E9178 | handlers: moving, changing map |
+| `occ_op_object` | 1E60D8-1E7A70 | the handlers' copies of the vector helpers, and setting and reading places, angles, sizes and motions of objects, characters, event areas and lights |
+| `occ_op_move` | 1E7A70-1E9178 | handlers: moving things, changing map, showing a message |
 | `occ_op_turn` | 1E9178-1EAD08 | handlers: rotating and scaling |
 | `occ_op_switch` | 1EAD08-1EC168 | handler: switches |
-| `occ_op_anim` | 1EC168-1ED008 | handlers: fading, motions, flipping parts |
+| `occ_op_anim` | 1EC168-1ED008 | handlers: fading a character or the lens flare, motions, flipping through parts |
 | `occ_op_path` | 1ED008-1ED508 | handlers: following a path |
 | `occ_op_part_pair`, `..._back_start`, `..._back` | 1ED508-1EDB40 | handlers: two parts moving together |
-| `occ_op_trap` | 1EDB40-1EF830 | handlers: traps, camera, shaking, sound, ladders, walking a character |
-| `occ_op_env` | 1EF830-1F0638 | handlers: fog, frame and texture animation, lights, scrolling textures |
-| `occ_op_state` | 1F0638-1F0B78 | handlers: changing the field's state, movies, background |
+| `occ_op_trap` | 1EDB40-1EF830 | handlers: traps, hiding by camera angle, camera scripts, shaking, sounds, draw radius and visibility, character flags, ladders, sending characters somewhere |
+| `occ_op_env` | 1EF830-1F0638 | handlers: fog and screen fades, texture animation, lights, scrolling textures, hanging a model on another |
+| `occ_op_state` | 1F0638-1F0B78 | handlers: flags, input lock, mini games and the fog's return, movies, background pictures |
 | `occ_op_effect` | 1F0B78-1F1600 | handlers: pulsing, collapsing parts, wipes, rain |
 | `occ_op_timed` | 1F1600-1F1F00 | handlers: timed motions, character flags, lens flares |
-| `occ_op_math` | 1F1F00-1F2408 | interpolation, easing, angle wrapping |
+| `occ_op_math` | 1F1F00-1F2408 | a tween's point, easing, angle wrapping, flags over a part tree, random spread |
 | `occs` | 1F2408-1F3510 | the second kind of object: conditions on event flags and areas that wake lists of commands |
 | `fld_math` | 1F3510-1F3AE8 | yaw between points |
 
@@ -80,6 +89,7 @@ reverse, `...BackwardStart`, `...Backward`.
 | Module | Addresses | What it does |
 | --- | --- | --- |
 | `map_load` | 1FD858-200348 | reading a map's files (kept and cached ones too), filling the model pools and tracks from their chunks |
+| `mdl_file_load` | 200348-200550 | taking a map file's models into the tables they belong to |
 | `map_setup` | 200550-200968 | setting up everything a loaded map holds |
 | `light_load` | 200968-200D30 | the point lights, from their records, attached to a character or object part |
 | `map_model_place` | 200D30-200F88 | the map's models, added to the objects and the polygon grid |
@@ -96,8 +106,7 @@ reverse, `...BackwardStart`, `...Backward`.
 | `cam_config_load` | 203F50-2041E0 | camera settings, sound distance and footstep sounds |
 | `map_entrance` | 2041E0-2042E0 | the list of entrances and finding one |
 
-`MdlFileLoadTables` (200348) and `ChrTenantSetupRecord` (202C58) are still
-assembly.
+`ChrTenantSetupRecord` (202C58) is still assembly.
 
 ## The memory card
 

@@ -5,34 +5,21 @@
 #include "slots.h"
 #include "field_evtarea.h"
 #include "field_occs.h"
+#include "field_party.h"
 #include "field_heap.h"
 
+/* A condition of op 1 is its first term alone, 2 both, 3 either, 4 one of
+ * the two; 5 and up compare the time of day; 0 always holds. */
 typedef struct {
-    u8 unk0[0x8];
-    f32 pos[3];
-} ModelPos;
-
-typedef struct {
-    u8 unk0[0x14];
-    s32 vel[3];
-    s32 heading;
-    ModelPos *model;
-} Chr;
-
-/* A condition of kind 1 is its first term alone, 2 both, 3 either, 4 one of
- * the two; 5 and up compare the current chapter byte; 0 always holds. */
-typedef struct {
-    u16 pad;
-    s16 group;
-    s16 number;
-    u16 expected;
+    u16 before;     /* the op, or the end of the term before */
+    s16 group;      /* OccCondTerm.type */
+    s16 number;     /* OccCondTerm.id */
+    u16 expected;   /* OccCondTerm.value */
 } FlagAt;
-
 extern s32 gOccsBufferBase;
 extern s32 gOccsBufferTop;
 extern s32 gOccsBufferEnd;
 s32 OccIsActive(s32);
-Chr *PartyMemberGet(s32);
 f32 FldCalcYaw(f32 *, f32 *);
 void NoteLogAdd(s32, s32);
 s32 EvtAreaGetResult(s16);
@@ -271,12 +258,12 @@ void EvtAreaClearMoveOccs(EvtArea *area) {
     area->move[2] = 0.0f;
 }
 
-s32 OccsInit(s32 arg0) {
-    gOccsBufferBase = arg0;
-    occsTable = arg0;
-    gOccsBufferTop = arg0;
-    gOccsBufferEnd = arg0 + 0x9800;
-    return arg0 + 0x9800;
+s32 OccsInit(s32 base) {
+    gOccsBufferBase = base;
+    occsTable = base;
+    gOccsBufferTop = base;
+    gOccsBufferEnd = base + 0x9800;
+    return base + 0x9800;
 }
 
 void OccsAlloc(s32 count) {
@@ -317,6 +304,7 @@ s32 OccsGetCount(void) {
     return occsTable->count;
 }
 
+/* runs the woken objects' commands until one has to wait, and wakes those whose condition or area says so */
 void OccsUpdate(void) {
     s32 i;
     s32 j;
@@ -324,39 +312,39 @@ void OccsUpdate(void) {
     s32 a;
     s32 found;
     OccsEntry *it;
-    Chr *e;
+    FieldActor *e;
     EvtArea *o;
 
     for (i = 0; i < occsTable->count; i++) {
         it = &occsTable->items[i];
-        if (it->flags & 0x10) {
+        if (it->flags & OCC_FLAG_RUNNING) {
             switch (it->state) {
-            case 0:
+            case OCCS_STATE_ASLEEP:
                 break;
-            case 1:
+            case OCCS_STATE_WOKEN:
                 if (OccCondCheck(&it->cond) == 0) {
-                    it->state = 0;
-                    it->flags &= ~0x10;
+                    it->state = OCCS_STATE_ASLEEP;
+                    it->flags &= ~OCC_FLAG_RUNNING;
                     break;
                 }
-                it->state = 2;
-                it->flags &= ~0x20;
-            case 2:
+                it->state = OCCS_STATE_RUNNING;
+                it->flags &= ~OCC_FLAG_STOPPING;
+            case OCCS_STATE_RUNNING:
                 for (idx = it->idx; idx < 32;) {
-                    if (it->cmds[idx].op == 1) {
+                    if (it->cmds[idx].op == OCCS_CMD_WAIT) {
                         if (it->cmds[idx].arg < (s16)++it->timer) {
                             idx++;
                             it->timer = 0;
                         }
                         break;
-                    } else if (it->cmds[idx].op == 2) {
+                    } else if (it->cmds[idx].op == OCCS_CMD_WAIT_OCC) {
                         if (OccIsActive(it->cmds[idx].arg) != 0) {
                             break;
                         }
                         idx++;
-                    } else if (it->cmds[idx].op == 3) {
+                    } else if (it->cmds[idx].op == OCCS_CMD_WAIT_WOKEN) {
                         a = it->cmds[idx].arg;
-                        if (it->cmds[a].op != 0x101) {
+                        if (it->cmds[a].op != OCCS_CMD_WAKE_OCC) {
                             idx++;
                         } else {
                             if (OccIsActive(it->cmds[a].arg) != 0) {
@@ -364,21 +352,21 @@ void OccsUpdate(void) {
                             }
                             idx++;
                         }
-                    } else if (it->cmds[idx].op == 4) {
+                    } else if (it->cmds[idx].op == OCCS_CMD_FACE_AREA) {
                         e = PartyMemberGet(0);
                         o = EvtAreaGet(it->areaId);
                         if (e != 0 && o != 0) {
-                            e->heading = (double)FldCalcYaw(o->pos, e->model->pos) * 65536.0 / 360.0;
-                            e->vel[0] = 0;
-                            e->vel[1] = 0;
-                            e->vel[2] = 0;
+                            e->direction = (double)FldCalcYaw(o->pos, e->model->pos) * 65536.0 / 360.0;
+                            e->vector[0] = 0;
+                            e->vector[1] = 0;
+                            e->vector[2] = 0;
                         }
                         idx++;
-                    } else if (it->cmds[idx].op == 0x101) {
+                    } else if (it->cmds[idx].op == OCCS_CMD_WAKE_OCC) {
                         OccWake(it->cmds[idx++].arg);
-                    } else if (it->cmds[idx].op == 0x102) {
+                    } else if (it->cmds[idx].op == OCCS_CMD_WAKE_OCCS) {
                         OccsWake(it->cmds[idx++].arg);
-                    } else if (it->cmds[idx].op == 0) {
+                    } else if (it->cmds[idx].op == OCCS_CMD_NONE) {
                         idx++;
                     } else {
                         idx++;
@@ -386,14 +374,14 @@ void OccsUpdate(void) {
                     }
                 }
                 if (idx >= 32) {
-                    if ((it->flags & 1) && !(it->flags & 0x20)) {
+                    if ((it->flags & OCC_FLAG_LOOPS) && !(it->flags & OCC_FLAG_STOPPING)) {
                         it->idx = 0;
                         it->timer = 0;
                     } else {
                         it->timer = 0;
-                        it->state = 0;
+                        it->state = OCCS_STATE_ASLEEP;
                         it->idx = 0;
-                        it->flags &= ~0x10;
+                        it->flags &= ~OCC_FLAG_RUNNING;
                     }
                 } else {
                     it->idx = idx;
@@ -404,17 +392,17 @@ void OccsUpdate(void) {
                 break;
             }
         } else {
-            if ((it->flags & 0x82) == 2 && OccCondCheck(&it->cond) == 1) {
-                it->flags |= 0x80;
+            if ((it->flags & (OCC_FLAG_CONDITION | OCC_FLAG_SEEN)) == OCC_FLAG_CONDITION && OccCondCheck(&it->cond) == 1) {
+                it->flags |= OCC_FLAG_SEEN;
                 OccsWake(i);
             }
             a = EvtAreaGetResult(it->areaId);
             found = 0;
             if (a & 1) {
-                if (it->flags & 4) {
+                if (it->flags & OCCS_FLAG_EXCLUSIVE) {
                     for (j = 0; j < occsTable->count; j++) {
                         OccsEntry *p = &occsTable->items[j];
-                        if ((p->flags & 0x14) == 0x14 && i != j) {
+                        if ((p->flags & (OCC_FLAG_RUNNING | OCCS_FLAG_EXCLUSIVE)) == (OCC_FLAG_RUNNING | OCCS_FLAG_EXCLUSIVE) && i != j) {
                             found = 1;
                             break;
                         }
@@ -430,30 +418,33 @@ void OccsUpdate(void) {
     }
 }
 
+/* starts an object's commands, unless it is already under way */
 void OccsWake(s16 index) {
     if (index < occsTable->count) {
-        if (occsTable->items[index].state == 0) {
-            occsTable->items[index].flags |= 0x10;
-            occsTable->items[index].state = 1;
+        if (occsTable->items[index].state == OCCS_STATE_ASLEEP) {
+            occsTable->items[index].flags |= OCC_FLAG_RUNNING;
+            occsTable->items[index].state = OCCS_STATE_WOKEN;
             occsTable->items[index].timer = 0;
             occsTable->items[index].idx = 0;
         }
     }
 }
 
+/* lets a looping object finish this run */
 void OccsStopLoop(s16 index) {
     if (index >= 0 && index < occsTable->count) {
-        if (occsTable->items[index].flags & 0x10) {
-            occsTable->items[index].flags |= 0x20;
+        if (occsTable->items[index].flags & OCC_FLAG_RUNNING) {
+            occsTable->items[index].flags |= OCC_FLAG_STOPPING;
         }
     }
 }
 
+/* stops a running object */
 void OccsSleep(s16 index) {
     if (index >= 0 && index < occsTable->count) {
-        if (occsTable->items[index].flags & 0x10) {
-            occsTable->items[index].flags &= ~0x10;
-            occsTable->items[index].state = 0;
+        if (occsTable->items[index].flags & OCC_FLAG_RUNNING) {
+            occsTable->items[index].flags &= ~OCC_FLAG_RUNNING;
+            occsTable->items[index].state = OCCS_STATE_ASLEEP;
         }
     }
 }
@@ -469,19 +460,23 @@ void OccsWakeById(s16 id) {
     }
 }
 
+/* whether a condition holds: event flags, combined as its op says, or the time of day */
 s32 OccCondCheck(OccCond *condition) {
     s32 results[4];
 
-    if (condition->op == 0) {
+    if (condition->op == OCCS_CMD_NONE) {
         return 1;
     }
     if (condition->op < 5) {
         s32 i;
 
         for (i = 0; i < 2; i++) {
-            /* matching quirk: the term seen two bytes early, so that its members
-               keep their offsets from the condition */
-            FlagAt *test = (FlagAt *)((u8 *)condition + i * 6);
+            /* matching quirk: indexing condition->terms[i] walks a pointer two
+               bytes further on than the game's, and no spelling tried avoids
+               that; so a term is read through a pointer two bytes short of it.
+               The increment and decrement emit nothing and give the two
+               walking pointers the game's registers. */
+            FlagAt *test = (FlagAt *)((u8 *)condition + i * sizeof(OccCondTerm));
             u16 expected = test->expected;
             s32 value = EvtFlagGetByType(test->group, test->number);
 
@@ -493,8 +488,6 @@ s32 OccCondCheck(OccCond *condition) {
                 }
             } else {
                 if (!(value != 0)) {
-                    /* the pair emits nothing; it gives the two walking
-                       pointers the disc's registers */
                     test->expected++;
                     test->expected--;
                     results[i] = 1;
@@ -515,9 +508,10 @@ s32 OccCondCheck(OccCond *condition) {
         }
         return 0;
     }
-    return *gSaveTimeOfDayPtr == (u8) (*(u8 *) &condition->op - 5);
+    return *gSaveTimeOfDayPtr == (u8)(condition->op - 5);
 }
 
+/* an event flag from one of the arrays of script variables */
 s32 EvtFlagGetByType(s16 type, s16 index) {
     u8 *flags;
     s32 byte;
@@ -579,6 +573,7 @@ s32 EvtFlagGetByType(s16 type, s16 index) {
     return (*flags >> bit) & 1;
 }
 
+/* sets or clears one */
 s32 EvtFlagSetByType(s16 type, s16 id, s32 on) {
     s32 idx = id >> 3;
     s32 bit = (u16)id & 7;
