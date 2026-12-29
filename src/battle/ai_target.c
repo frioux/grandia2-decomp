@@ -117,7 +117,7 @@ s32 AiPickTarget(Actor *self, s32 mode, s32 range) {
         break;
     case 6:
         if (Random() < 0.6f) {
-            i = self->unk5C;
+            i = self->attacker;
             if (i >= from && i < to && btlUnits[i].life >= 0x40) {
                 return i;
             }
@@ -226,14 +226,14 @@ s32 AiPickTarget(Actor *self, s32 mode, s32 range) {
         }
         return pick.chosen;
     case 38:
-        next = btlUnits[pick.chosen].unk4;
+        next = btlUnits[pick.chosen].owner;
         if (next > 0 && btlUnits[next].life >= 0x40) {
             return next;
         }
         return pick.chosen;
     case 39:
         if (Random() < 0.6f) {
-            next = btlUnits[pick.chosen].unk4;
+            next = btlUnits[pick.chosen].owner;
             if (next > 0 && btlUnits[next].life >= 0x40) {
                 return next;
             }
@@ -302,7 +302,7 @@ void TurnGaugeFindRearmost(Pick *pick, s32 from, s32 to) {
     for (i = from, actor = &btlUnits[i]; i < to; i++, actor++) {
         if (actor->life >= 0x40) {
             place = actor->charge;
-            if (actor->unkC0 != 2) {
+            if (actor->turnPhase != 2) {
                 place += 1.0f;
             }
             if (place < best[0]) {
@@ -415,14 +415,14 @@ void AiPickByAilment(Pick *pick, s32 from, s32 to, u32 mask, s32 value) {
     s32 i;
 
     for (i = from, actor = &btlUnits[i]; i < to; i++, actor++) {
-        if (actor->life >= 0x40 && (actor->status & mask) == value) {
+        if (actor->life >= 0x40 && (actor->sheet.status & mask) == value) {
             count++;
         }
     }
     if (count != 0) {
         step = 1.0f / count;
         for (i = from, actor = &btlUnits[i]; i < to - 1; i++, actor++) {
-            if (actor->life >= 0x40 && (actor->status & mask) == value) {
+            if (actor->life >= 0x40 && (actor->sheet.status & mask) == value) {
                 roll -= step;
                 if (roll <= 0.0f) {
                     break;
@@ -480,7 +480,7 @@ s32 AiAnyEnemyOutranks(Actor *actor) {
     s32 i;
 
     for (i = 0; i < 8; i++, enemy++) {
-        if (enemy->unk128 >= actor->unk128) {
+        if (enemy->sheet.level >= actor->sheet.level) {
             return 1;
         }
     }

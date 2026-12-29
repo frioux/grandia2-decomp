@@ -1,6 +1,7 @@
 #include "common.h"
 #include "slots.h"
 #include "battle.h"
+#include "btl_actor.h"
 
 typedef struct {
     s32 bank;

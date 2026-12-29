@@ -2,6 +2,7 @@
 #include "common.h"
 #include "battle.h"
 #include "slots.h"
+#include "btl_actor.h"
 
 typedef struct {
     u8 data[0x2C];

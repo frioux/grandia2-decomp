@@ -111,7 +111,7 @@ void ActionPartyEscape(Actor *actor) {
                 actor->goal.y = 0;
                 actor->goal.z = btlCameraShot.z;
             case 1:
-                BtlUnitMoveToward(actor, &actor->goal.x, 2, (actor->moveSpeed * 9.6f) * ((btlActingUnit == 0xC) ? (actor->paceScale) : (0.01f)), 10.0f);
+                BtlUnitMoveToward(actor, &actor->goal.x, 2, (actor->sheet.moveSpeed * 9.6f) * ((btlActingUnit == 0xC) ? (actor->sheet.paceScale) : (0.01f)), 10.0f);
                 if (actor->time == 0x1E) {
                 Actor *other = btlUnits;
                 for (i = 3; i >= 0; i--) {
@@ -159,7 +159,7 @@ void ActionPartyEscapeFollow(Actor *actor) {
             actor->step++;
         case 1:
             BtlUnitMoveToward(actor, &actor->goal, 2,
-                actor->moveSpeed * 9.6f * (btlActingUnit == 0xC ? actor->paceScale : 0.01f), 10.0f);
+                actor->sheet.moveSpeed * 9.6f * (btlActingUnit == 0xC ? actor->sheet.paceScale : 0.01f), 10.0f);
             break;
         }
         break;

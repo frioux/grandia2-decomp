@@ -272,7 +272,7 @@ void UnitEffectUpdate(MagicCircle *circle, Actor *actor) {
 
     switch (circle->state) {
     case 1:
-        if (actor->unkC0 < 2 || btlPhase != 0x80) {
+        if (actor->turnPhase < 2 || btlPhase != 0x80) {
             UnitEffectSetState(actor->index, 5);
         }
         if (circle->fade < 1.0f) {

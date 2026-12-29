@@ -32,57 +32,6 @@ typedef struct {
 } StageSetup;
 
 typedef struct {
-    u8 pad0[8];
-    s32 unk8;
-    u8 padC[0x30];
-    s32 unk3C;
-    s32 unk40;
-    s32 unk44;
-    s32 unk48;
-    s32 unk4C;
-    s32 unk50;
-    s32 unk54[6];
-    s32 unk6C[6];
-    u8 pad84[0x1D0];
-} Sheet;
-
-typedef struct {
-    s32 code;                   /* 0 when free */
-    s32 index;
-    u8 pad8[0xD8];
-} PartySlot;
-
-typedef struct {
-    s32 code;                   /* 0 when free */
-    s32 index;
-    u8 pad8[0x200];
-} EnemySlot;
-
-/* what a unit's `data` begins with: its id, and a party member's record */
-typedef struct {
-    s32 id;
-    u8 unk4[0xC];
-    PartyRecord *record;
-} UnitSource;
-
-/* the part of a unit that begins at its `name`: the numbers it fights with */
-typedef struct {
-    u8 unk0[0x10];
-    u16 health;             /* +0x10 */
-    u8 unk12[6];
-    u16 points;             /* +0x18 */
-    u8 unk1A[6];
-    u16 points2;            /* +0x20 */
-    u8 unk22[0x1A];
-    u16 stat3C[6][2];       /* +0x3C: agility first */
-    u8 unk54[0x48];
-    s8 status;              /* +0x9C */
-    u8 unk9D[0x27];
-    u8 unkC4;
-    u8 unkC5[0x6B];
-} UnitSheet;
-
-typedef struct {
     s32 count;
     s32 item;
 } RewardDrop;
@@ -134,14 +83,13 @@ extern StageSetup btlStageSetup;
 extern s32 btlEnemyAltSet;
 extern s32 btlEnemyRemapped;
 extern s32 btlFormationOverride;
-extern Sheet btlUnitSheets[];
 extern s32 btlCommonBank;
 extern char btlCommonBankFile[];
 extern s32 BtlFileLoad(char *name, void *buffer);
-extern PartySlot btlParty[4];
+extern MemberData btlParty[4];
 extern u8 btlSetupParty[4];
 extern s32 btlRageDisabled;
-extern EnemySlot btlEnemies[8];
+extern EnemyData btlEnemies[8];
 extern u8 btlSetupEnemies[8];
 extern Actor btlUnits[];
 extern s32 btlUnitHeldItem[4];
@@ -325,20 +273,20 @@ void BtlSetupLoad(void) {
         {
             s32 i;
             for (i = 0; i < 4; i++) {
-                Sheet *sheet = &btlUnitSheets[i];
+                UnitSheet *sheet = &btlUnits[i].sheet;
                 s32 j;
 
                 UtilReadInt(&cursor, 1);
-                sheet->unk8 = UtilReadInt(&cursor, 1);
-                sheet->unk3C = UtilReadInt(&cursor, 1);
-                sheet->unk40 = UtilReadInt(&cursor, 1);
-                sheet->unk44 = UtilReadInt(&cursor, 1);
-                sheet->unk48 = UtilReadInt(&cursor, 1);
-                sheet->unk4C = UtilReadInt(&cursor, 1);
-                sheet->unk50 = UtilReadInt(&cursor, 1);
+                sheet->experience = UtilReadInt(&cursor, 1);
+                sheet->equip[0] = UtilReadInt(&cursor, 1);
+                sheet->equip[1] = UtilReadInt(&cursor, 1);
+                sheet->equip[2] = UtilReadInt(&cursor, 1);
+                sheet->equip[3] = UtilReadInt(&cursor, 1);
+                sheet->equip[4] = UtilReadInt(&cursor, 1);
+                sheet->egg = UtilReadInt(&cursor, 1);
                 for (j = 0; j < 6; j++) {
-                    sheet->unk54[j] = UtilReadInt(&cursor, 0);
-                    sheet->unk6C[j] = UtilReadInt(&cursor, 0);
+                    sheet->skills[j] = UtilReadInt(&cursor, 0);
+                    sheet->skillLevels[j] = UtilReadInt(&cursor, 0);
                 }
                 UtilReadInt(&cursor, 1);
             }
@@ -400,7 +348,7 @@ void BtlSetupLoad(void) {
 
 /* Gives each character of the party a slot of its own. */
 void BtlPartyRecordsInit(void) {
-    PartySlot *slot;
+    MemberData *slot;
     u8 *code;
     s32 i;
     s32 j;
@@ -409,21 +357,21 @@ void BtlPartyRecordsInit(void) {
     code = btlSetupParty;
     for (i = 0; i < 4; i++, slot++) {
         slot->index = i;
-        slot->code = 0;
+        slot->character = 0;
     }
     btlRageDisabled = 0;
     for (i = 0; i < 4; i++, code++) {
         if (*code != 0) {
             slot = btlParty;
             for (j = 0; j < 4; j++) {
-                if (slot->code == 0) {
-                    slot->code = *code;
+                if (slot->character == 0) {
+                    slot->character = *code;
                     if (*code == 2) {
                         btlRageDisabled = 1;
                     }
                     break;
                 }
-                if (slot->code == *code) {
+                if (slot->character == *code) {
                     break;
                 }
                 slot++;
@@ -434,7 +382,7 @@ void BtlPartyRecordsInit(void) {
 
 /* Gives each kind of enemy in the encounter's list a slot of its own. */
 void BtlEnemyRecordsInit(void) {
-    EnemySlot *slot;
+    EnemyData *slot;
     u8 *code;
     s32 i;
     s32 j;
@@ -443,17 +391,17 @@ void BtlEnemyRecordsInit(void) {
     slot = btlEnemies;
     for (i = 0; i < 8; i++, slot++) {
         slot->index = i;
-        slot->code = 0;
+        slot->kind = 0;
     }
     for (i = 0; i < 8; i++, code++) {
         if (*code != 0) {
             slot = btlEnemies;
             for (j = 0; j < 8; j++) {
-                if (slot->code == 0) {
-                    slot->code = *code;
+                if (slot->kind == 0) {
+                    slot->kind = *code;
                     break;
                 }
-                if (slot->code == *code) {
+                if (slot->kind == *code) {
                     break;
                 }
                 slot++;
@@ -466,7 +414,7 @@ void BtlEnemyRecordsInit(void) {
    the experience gauge. */
 void BtlResultsStore(void) {
     Actor *unit;
-    PartyRecord *member;
+    SaveMember *member;
     UnitSheet *sheet;
     s32 id;
     s32 i;
@@ -474,24 +422,24 @@ void BtlResultsStore(void) {
     s32 k;
     for (i = 0, unit = btlUnits; i < 4; i++, unit++) {
         if (unit->life > 0) {
-            sheet = (UnitSheet *)&unit->name;
-            member = ((UnitSource *)unit->data)->record;
-            member->hp = sheet->health;
-            member->stat22 = sheet->points;
-            member->stat26 = sheet->points2;
-            member->stat40[0] = sheet->stat3C[0][0];
-            member->stat40[1] = sheet->stat3C[1][0];
-            member->stat40[2] = sheet->stat3C[2][0];
-            member->stat40[3] = sheet->stat3C[3][0];
-            member->stat40[4] = sheet->stat3C[4][0];
-            member->stat40[5] = sheet->stat3C[5][0];
-            member->state = sheet->status & ~0xE;
-            member->tactics = sheet->unkC4;
+            sheet = &unit->sheet;
+            member = ((MemberData *)unit->data)->record;
+            member->hp = sheet->hp;
+            member->mp = sheet->mp;
+            member->sp = sheet->sp;
+            member->equip[0] = sheet->equip[0];
+            member->equip[1] = sheet->equip[1];
+            member->equip[2] = sheet->equip[2];
+            member->equip[3] = sheet->equip[3];
+            member->equip[4] = sheet->equip[4];
+            member->equip[5] = sheet->egg;
+            member->status = sheet->status & ~0xE;
+            member->ai = sheet->tactics;
         }
     }
     for (i = 4, unit = &btlUnits[4]; i < 12; i++, unit++) {
         if (unit->life == 1) {
-            id = ((UnitSource *)unit->data)->id;
+            id = ((MemberData *)unit->data)->character;
             for (j = 0; j < btlHandoff->enemyCount; j++) {
                 if ((id == btlHandoff->enemies[j].id) && (btlHandoff->enemies[j].count > 0)) {
                     break;
@@ -539,33 +487,33 @@ void BtlResultsStore(void) {
 
 /* Gives the party its experience and raises the levels it reaches. */
 void BtlPartyLevelUp(void) {
-    PartyRecord *member = btlHandoff->party;
+    SaveMember *member = btlHandoff->party;
     LevelRow *next;
     s32 i;
 
     for (i = 0; i < 7; i++, member++) {
         if (member->hp > 0) {
-            ADD(member->experience, btlReward.experience, 9999999);
+            ADD(member->exp, btlReward.experience, 9999999);
             if (member->level < 99) {
                 next = gLevelTables[0] + member->level + i * 99;
-                while (member->level < 99 && member->experience >= next->experience) {
+                while (member->level < 99 && member->exp >= next->experience) {
                     member->level++;
                     ADD(member->maxHp, next->gain4, 9999);
-                    ADD(member->stat20, next->gain[0], 999);
-                    ADD(member->stat24, next->gain[1], 999);
-                    ADD(member->stat28, next->gain[2], 999);
-                    ADD(member->stat2A, next->gain[3], 999);
-                    ADD(member->stat2C, next->gain[4], 999);
-                    ADD(member->stat2E, next->gain[5], 999);
-                    ADD(member->stat30, next->gain[6], 999);
-                    ADD(member->stat32, next->gain[7], 999);
-                    ADD(member->unk4C, next->gainLevel, 6);
+                    ADD(member->maxMp, next->gain[0], 999);
+                    ADD(member->maxSp, next->gain[1], 999);
+                    ADD(member->str, next->gain[2], 999);
+                    ADD(member->sta, next->gain[3], 999);
+                    ADD(member->agi, next->gain[4], 999);
+                    ADD(member->run, next->gain[5], 999);
+                    ADD(member->mgp, next->gain[6], 999);
+                    ADD(member->mrg, next->gain[7], 999);
+                    ADD(member->skillMax, next->gainLevel, 6);
                     next++;
                 }
                 if (member->level < 99) {
-                    member->toNext = next->experience - member->experience;
+                    member->nextExp = next->experience - member->exp;
                 } else {
-                    member->toNext = 0;
+                    member->nextExp = 0;
                 }
             }
         }
@@ -582,7 +530,7 @@ void BtlForceVictory(void) {
         if (unit->life >= 2) {
             unit->speed = 0.5f;
             unit->push = 0;
-            unit->health = 0;
+            unit->sheet.hp = 0;
             unit->flags = 8;
             if (btlActingUnit == 12) {
                 BtlSchedActStart(unit);
@@ -595,7 +543,7 @@ void BtlForceVictory(void) {
                 unit->nextStep = 1;
                 BtlHudComboPopupAdd(id);
             }
-            unit->unkC0 = 0;
+            unit->turnPhase = 0;
             unit->charge = 1.0f;
             SePlay(0x15, 0);
             btlEnemiesLeft--;
@@ -610,12 +558,12 @@ void BtlForceVictory(void) {
     BtlUnitSetState(unit, 0x83);
     first = i;
     unit->rate = 0.0f;
-    unit->status &= ~6;
+    unit->sheet.status &= ~6;
     unit->speed = 0.5f;
     for (i++, unit++; i < 4; i++, unit++) {
         if (unit->life >= 0x40) {
             unit->rate = 0.0f;
-            unit->status &= ~6;
+            unit->sheet.status &= ~6;
             if (i != first) {
                 if (unit->life >= 0x80) {
                     BtlUnitSetState(unit, 0x82);

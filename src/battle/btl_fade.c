@@ -2,6 +2,7 @@
 #include "common.h"
 #include "battle.h"
 #include "slots.h"
+#include "btl_actor.h"
 
 #define SET_STATE ((void (**)(s32, s32))njColorBlendingModeSlot)
 
@@ -15,7 +16,7 @@ typedef struct {
     s32 unk18;
 } BtlFade;
 
-typedef union  {
+typedef union {
     u32 all;
     struct  {
         u8 b;
@@ -25,7 +26,7 @@ typedef union  {
     } c;
 } Color00117960;
 
-typedef struct  {
+typedef struct {
     f32 x;
     f32 y;
     f32 z;

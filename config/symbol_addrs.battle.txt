@@ -1214,3 +1214,5 @@ PtclBtlDustRelease = 0x0012C238; // empty, BtlExit's release list, between PtclB
 BtlTargetMenuSetCost = 0x001395F8; // writes its argument to the open target menu's cost
 MtxRotateXYZForward = 0x0015F6B8; // only passes its three angles to MtxRotateXYZ
 __do_global_dtors = 0x0015FD38; // libgcc2's destructor walk, as in the small programs
+btlCharacterKoParts = 0x0016B920; // type:u32 [behaviour] per character, the two model parts BtlChrStateKo hides or shows
+btlPowerStageRates = 0x00167630; // type:u32 eleven factors indexed by the attack or defence boost plus 5 in BtlHitCalc's and the move damage functions, the table btlSpeedStageRates for agility and movement follows it

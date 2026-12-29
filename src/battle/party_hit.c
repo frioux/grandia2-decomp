@@ -9,7 +9,7 @@
 #define TURN(x, z) ((s32)((double)((f32 (*)(f32, f32)) * (s32 *)atan2fSlot)(x, z) * 65536.0 / 6.283184))
 #define FACE(actor, other)                                                                                             \
     TURN(btlUnits[other].position.x - (actor)->position.x, btlUnits[other].position.z - (actor)->position.z)
-#define TARGET btlUnits[actor->unk5C]
+#define TARGET btlUnits[actor->attacker]
 #define SLOT(type, address) ((type) * (s32 *)(address))
 
 typedef struct {
@@ -86,7 +86,7 @@ extern s32 btlStartMode;
 extern Global *btlHandoff;
 extern s32 btlPadPressed;
 extern s32 *btlCameraShotActor;
-extern s32 D_0016B920[][2];
+extern s32 btlCharacterKoParts[][2];
 extern void BtlSchedActStart(Actor *);
 extern void BtlSchedActFinish(s32);
 extern void UnitStatusApply(Actor *, s32);
@@ -129,7 +129,7 @@ void BtlChrStateHitRecover(Actor *actor) {
         switch (actor->step) {
         case 0:
             actor->speed = 0.5f;
-            if (actor->status & 6) {
+            if (actor->sheet.status & 6) {
                 if (btlActingUnit < 0xC) {
                     actor->flags |= 8;
                 }
@@ -248,7 +248,7 @@ void BtlChrStateHitHeavy(Actor *actor) {
     case 0:
         switch (actor->step) {
         case 0:
-            if (!(actor->status & 6)) {
+            if (!(actor->sheet.status & 6)) {
                 SePlay(btlCharacterCries[((MemberData *)data)->character - 1] + 9, &actor->position);
             }
             if (btlUnitPendingReflect[actor->index] > 0) {
@@ -292,7 +292,7 @@ void BtlChrStateHitHeavy(Actor *actor) {
             }
             if (BtlMotionEventFind(actor, 2, 0)) {
                 actor->speed = 0;
-                if (actor->status & 6) {
+                if (actor->sheet.status & 6) {
                     actor->step = 0;
                     actor->state++;
                 } else {
@@ -307,25 +307,25 @@ void BtlChrStateHitHeavy(Actor *actor) {
         switch (actor->step) {
         case 0:
             actor->step = 1;
-            actor->keep.v.wait = 0.0f;
+            actor->vars[0] = 0.0f;
         case 1:
             if (actor->push > 0.0f) {
                 BtlUnitMoveDir(actor, actor->angle + 0x8000, 3, actor->push);
                 actor->push -= 1.0f;
             }
             if (btlActingUnit == 0xC) {
-                if (actor->keep.v.wait >= 0.0f) {
-                    if (actor->keep.v.wait >= 68.0f) {
+                if (actor->vars[0] >= 0.0f) {
+                    if (actor->vars[0] >= 68.0f) {
                         BtlHudComboPopupAdd(actor->index);
-                        actor->keep.v.wait = -1.0f;
+                        actor->vars[0] = -1.0f;
                     }
-                    actor->keep.v.wait += 1.0f;
+                    actor->vars[0] += 1.0f;
                 }
-                if (--actor->turns <= 0) {
-                    actor->status &= ~6;
+                if (--actor->sheet.ailmentTimer <= 0) {
+                    actor->sheet.status &= ~6;
                 }
             }
-            if (!(actor->status & 6)) {
+            if (!(actor->sheet.status & 6)) {
                 BtlUnitSetState(actor, 0x40);
             }
             break;
@@ -359,7 +359,7 @@ void BtlChrStateKo(Actor *actor) {
                 btlSlowTimer = 0;
                 CameraStart(2, 0x40, actor, 0);
                 for (i = 0, unit = btlUnits; i < 4; i++, unit++) {
-                    if (unit->health <= 0 && unit->life >= 2) {
+                    if (unit->sheet.hp <= 0 && unit->life >= 2) {
                         unit->flags |= 8;
                     }
                 }
@@ -404,12 +404,12 @@ void BtlChrStateKo(Actor *actor) {
                 btlSlowTimer = 0;
             }
             actor->time = 0;
-            effect = (Effect *)((u8 *)gItems + gItems[actor->item].effect);
+            effect = (Effect *)((u8 *)gItems + gItems[actor->sheet.equip[4]].effect);
             if (effect->type == 0x78) {
                 MemberData *own = actor->data;
 
-                actor->item = 0;
-                ActorCalcPartySheet(actor, &actor->name, own->sheetKind);
+                actor->sheet.equip[4] = 0;
+                ActorCalcPartySheet(actor, &actor->sheet.name, own->record);
                 FxHitSpawn(2, actor->index, UnitPartPosition(actor->index, 1), 0);
                 actor->step = 0;
                 actor->state++;
@@ -460,8 +460,8 @@ void BtlChrStateKo(Actor *actor) {
             actor->nextEvents = NULL;
             BtlMotionSetTime(actor, BtlMotionKeyTime(actor, 2, 0));
             actor->speed = 0.0f;
-            BtlUnitPartDispSet(actor, D_0016B920[data->character - 1][0], 0);
-            BtlUnitPartDispSet(actor, D_0016B920[data->character - 1][1], 1);
+            BtlUnitPartDispSet(actor, btlCharacterKoParts[data->character - 1][0], 0);
+            BtlUnitPartDispSet(actor, btlCharacterKoParts[data->character - 1][1], 1);
             actor->step++;
         }
         break;
@@ -551,7 +551,7 @@ void BtlChrStateEvade(Actor *actor) {
     case 0:
         switch (actor->step) {
         case 0:
-            actor->angle = FACE(actor, actor->unk5C);
+            actor->angle = FACE(actor, actor->attacker);
             left = SIN(actor->angle + 0x4000) * 100.0f + actor->position.x;
             left *= left;
             z = COS(actor->angle + 0x4000) * 100.0f + actor->position.z;
@@ -561,11 +561,11 @@ void BtlChrStateEvade(Actor *actor) {
             z = COS(actor->angle - 0x4000) * 100.0f + actor->position.z;
             right += z * z;
             if (left < right) {
-                actor->keep.v.side = 20.0f;
+                actor->vars[3] = 20.0f;
             } else {
-                actor->keep.v.side = -20.0f;
+                actor->vars[3] = -20.0f;
             }
-            actor->keep.origin = actor->position;
+            *(ActorVec *)actor->vars = actor->position;
             BtlHudLabelMarkShow(actor);
             actor->time = 0;
             SET_MOTION(actor, data->motions[3], data->events[3], 0.0f);
@@ -589,17 +589,17 @@ void BtlChrStateEvade(Actor *actor) {
             }
             actor->step++;
         case 1:
-            actor->angle = FACE(actor, actor->unk5C);
+            actor->angle = FACE(actor, actor->attacker);
             if (actor->time < 16) {
                 if (actor->time < 6 && !(actor->time & 1)) {
                     PtclBtlDustSpawn(2, 0, actor->position.x, actor->position.z);
                 }
-                BtlUnitMoveDir(actor, actor->angle + 0x4000, 3, actor->keep.v.side * (1.0f - SIN(actor->time * 0x400)));
+                BtlUnitMoveDir(actor, actor->angle + 0x4000, 3, actor->vars[3] * (1.0f - SIN(actor->time * 0x400)));
                 if (actor->time < 4) {
                     btlUnitBlend[actor->index] = (4 - actor->time) * 0.25f;
                     if (actor->time == 1) {
                         point = actor->position;
-                        actor->position = actor->keep.origin;
+                        actor->position = *(ActorVec *)actor->vars;
                         FxAfterimageSnapshot(actor, 0, 0.0f, 0.2f, 0.5f);
                         actor->position = point;
                     }
@@ -609,7 +609,7 @@ void BtlChrStateEvade(Actor *actor) {
                 if (BtlMotionEventFind(actor, 1, 0) || BtlMotionEventFind(actor, 3, 0)) {
                     old = actor->life;
                     actor->life = 0x85;
-                    actor->target = actor->unk5C;
+                    actor->target = actor->attacker;
                     if (BtlUnitAttackReaches(actor)) {
                         Actor *other = &btlUnits[actor->target];
 
@@ -642,10 +642,10 @@ void BtlChrStateEvade(Actor *actor) {
                 SET_MOTION(actor, data->motions[13], data->events[13], 0.0f);
                 actor->last = actor->end;
                 actor->nextEvents = NULL;
-                actor->angle = FACE(actor, actor->unk5C);
+                actor->angle = FACE(actor, actor->attacker);
                 reach = SQRT((TARGET.position.x - actor->position.x) * (TARGET.position.x - actor->position.x) +
                              (TARGET.position.z - actor->position.z) * (TARGET.position.z - actor->position.z));
-                reach += btlChrParams[data->character - 1].comboReach + actor->radius + TARGET.radius;
+                reach += btlChrParams[data->character - 1].reach + actor->radius + TARGET.radius;
                 njPushMatrixEx();
                 reach *= 0.05f;
                 for (i = 0; i < 20; i++) {
@@ -661,7 +661,7 @@ void BtlChrStateEvade(Actor *actor) {
                 actor->position.x = actor->goal.x;
                 actor->position.z = actor->goal.z;
             }
-            actor->angle = FACE(actor, actor->unk5C);
+            actor->angle = FACE(actor, actor->attacker);
             actor->time = 0;
             actor->step++;
         case 2:
@@ -676,7 +676,7 @@ void BtlChrStateEvade(Actor *actor) {
             break;
         case 3:
             BtlUnitMoveDir(actor, 0, 3, 0.0f);
-            actor->angle = FACE(actor, actor->unk5C);
+            actor->angle = FACE(actor, actor->attacker);
             actor->fade += 0.0625f;
             if (actor->fade > 1.0f) {
                 actor->fade = 1.0f;
@@ -689,11 +689,11 @@ void BtlChrStateEvade(Actor *actor) {
             }
             break;
         case 4:
-            actor->angle = FACE(actor, actor->unk5C);
+            actor->angle = FACE(actor, actor->attacker);
             if (BtlMotionEventFind(actor, 1, 0) || BtlMotionEventFind(actor, 3, 0)) {
                 old = actor->life;
                 actor->life = 0x86;
-                actor->target = actor->unk5C;
+                actor->target = actor->attacker;
                 if (BtlUnitAttackReaches(actor)) {
                     Actor *other = &btlUnits[actor->target];
 
@@ -768,9 +768,9 @@ void BtlChrStateDefend(Actor *actor) {
 
     switch (actor->state) {
     case 0:
-        actor->unkC0 = 1;
-        actor->charge = btlChrParams[data->character - 1].defendRecovery * 0.0001f;
-        actor->rate = actor->agility / btlAverageSpeed / (btlPartyLeft * 60.0f + 240.0f);
+        actor->turnPhase = 1;
+        actor->charge = btlChrParams[data->character - 1].defendWait * 0.0001f;
+        actor->rate = actor->sheet.agility / btlAverageSpeed / (btlPartyLeft * 60.0f + 240.0f);
         if (actor->target < 4 || btlUnits[actor->target].life < 0x40) {
             actor->target = AiPickTarget(actor, 0, 0x1004);
         }

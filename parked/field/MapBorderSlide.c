@@ -1,6 +1,8 @@
-/* score 80. Open: the first 0.0f is in $f1 on the disc (x's $f3 here) and goes to lastz first, then
- * lastx; and pos ($s4) must be allocated after the walls' offset ($s3): a last
- * `if (v || pos) return hit; else return hit;` does that (35). */
+/* Parked: score 25. The first 0.0f is in $f1 on the disc (x's $f3 here) and goes to lastz first,
+ * then lastx, and the loop's 0.0f comes from lastz. A variable that is also the second product
+ * (t = lastz * z) and is mentioned once more after it gets $f1, but cse then folds the first copy or
+ * lastx leads (3360 combinations of the copies, products and last statements tried).
+ * v++; v--; is a matching quirk: it allocates pos ($s4) after the walls' offset ($s3). */
 #include "common.h"
 
 typedef struct VuVec3 {
@@ -34,6 +36,8 @@ s32 MapBorderSlide(VuVec3 *v, VuVec3 *pos, f32 r) {
     f32 lastx;
     f32 lastz;
     n = mapBorderHitList->count;
+    v++; /* matching quirk */
+    v--;
     if (n == 0) {
         return 0;
     }

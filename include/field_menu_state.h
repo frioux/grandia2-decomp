@@ -19,7 +19,7 @@ typedef struct {
     struct {
         s32 member;
         s32 index;
-        s32 other; /* whom a skill book is passed to */
+        s32 other; /* who a skill is used on */
         s32 pad[3];
     } skill;
     struct {
@@ -47,7 +47,8 @@ typedef struct {
         s32 slot;
         s32 row;
         s32 index;
-        s32 pad[2];
+        s32 command; /* 0 put in, 1 take out */
+        s32 pad;
     } setSkill;
     struct {
         s32 who; /* 0: everyone */

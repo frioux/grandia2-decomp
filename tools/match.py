@@ -147,13 +147,18 @@ class Object:
                 unknown.add(offset)
         return words, unknown
 
-    def relocated_rodata(self, text_base):
-        """.rodata with its jump tables pointing where the code would be."""
+    def relocated_rodata(self, text_base, rodata_at=None, value_of=lambda symbol: None):
+        """.rodata with its jump tables pointing where the code would be, and
+        its other pointers where value_of (or .rodata's own place) says."""
         data = bytearray(self.rodata)
         for offset, kind, symbol in self.relocs[".rodata"]:
-            if kind == "R_MIPS_32" and symbol == ".text":
-                addend = int.from_bytes(data[offset:offset + 4], "little")
-                data[offset:offset + 4] = ((text_base(addend) + addend) & 0xFFFFFFFF).to_bytes(4, "little")
+            if kind != "R_MIPS_32":
+                continue
+            addend = int.from_bytes(data[offset:offset + 4], "little")
+            base = (text_base(addend) if symbol == ".text" else
+                    rodata_at if symbol == ".rodata" else value_of(symbol))
+            if base is not None:
+                data[offset:offset + 4] = ((base + addend) & 0xFFFFFFFF).to_bytes(4, "little")
         return bytes(data)
 
 

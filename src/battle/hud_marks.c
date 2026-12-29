@@ -139,16 +139,16 @@ void BtlHudStatChangesDraw(void) {
             BtlSpriteDraw(&style, &btlHudStatChangeSprites[popup->state], screen.x, screen.y, 0.41666666f);
             switch (popup->state) {
             case 0:
-                value = btlUnits[i].boosts[0];
+                value = btlUnits[i].sheet.boosts[0];
                 break;
             case 1:
-                value = btlUnits[i].boosts[1];
+                value = btlUnits[i].sheet.boosts[1];
                 break;
             case 2:
-                value = btlUnits[i].boosts[2];
+                value = btlUnits[i].sheet.boosts[2];
                 break;
             case 3:
-                value = btlUnits[i].boosts[3];
+                value = btlUnits[i].sheet.boosts[3];
                 break;
             }
             if (value < 0) {

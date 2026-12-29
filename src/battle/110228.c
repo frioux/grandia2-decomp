@@ -1,6 +1,7 @@
 #include "common.h"
 #include "slots.h"
 #include "battle.h"
+#include "btl_actor.h"
 
 extern s32 btlHeldSeHandle;
 extern s32 btlBankLoadState;

@@ -65,7 +65,6 @@ extern ChrParam *btlChrParams;
 extern s32 *btlReadBuffer;
 extern void BtlSchedActStart(Actor *actor);
 extern void MessageShow(u8 *text, s32 length, s32 frames);
-extern void CameraStart(s32 a, s32 b, Actor *actor, void (*f)(void));
 extern Work *BattleAlloc(s32 size);
 extern s32 BtlMotionEventFind(Actor *, s32, s32 *);
 extern u8 *PackEntry(s32 *pack, s32 i);
@@ -185,8 +184,8 @@ void ActionPartyUseItem(Actor *actor) {
         case 3:
             if (actor->frame == actor->last) {
                 SET_MOTION(actor, data->motion, data->events, 0.0f);
-                actor->unkC0 = 1;
-                actor->charge = btlChrParams[data->character - 1].itemRecovery * 0.0001f;
+                actor->turnPhase = 1;
+                actor->charge = btlChrParams[data->character - 1].itemWait * 0.0001f;
                 actor->goal = actor->position;
                 BtlUnitSetState(actor, 0x80);
                 BtlSchedActFinish(actor->index);
@@ -235,18 +234,18 @@ void PartyItemWeaponLoad(Actor *object) {
 }
 
 void BtlCamProcUseItem(BattleCamera *camera, CameraShot *shot) {
-    BattleUnit *unit;
+    Actor *unit;
     f32 z;
 
     if (shot->step == 0) {
         unit = shot->actor;
         camera->pitch = 0x3C00;
         camera->roll = 0;
-        camera->x = unit->position[0];
-        camera->y = 80.0f;
-        z = unit->position[2];
+        camera->target.x = unit->position.x;
+        camera->target.y = 80.0f;
+        z = unit->position.z;
         shot->step++;
         camera->distance = 180.0f;
-        camera->z = z;
+        camera->target.z = z;
     }
 }

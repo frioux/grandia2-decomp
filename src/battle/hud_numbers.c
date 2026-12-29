@@ -2,6 +2,7 @@
 #include "common.h"
 #include "btl_hud.h"
 #include "slots.h"
+#include "btl_actor.h"
 
 extern s32 btlActingUnit;
 extern void UtilWorldToScreen(s32, HudVec *, HudPoint *);

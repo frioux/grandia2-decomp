@@ -85,7 +85,7 @@ typedef struct {
     u8 unk16[0xC];
     s16 recovery;
     u8 unk24[0x48];
-} PartyMove;
+} NamedMove;
 
 typedef struct {
     u8 unk0[0x40];
@@ -260,7 +260,7 @@ void BtlChrStateSpecialCast(Caster *actor) {
 /* Starts a party move that the member's module performs: pays for it and calls
  * out its name. */
 s32 ActionPartyMoveBegin(PartyObject *object) {
-    PartyMove *move = &((PartyMove *)gPartyMoves)[object->move];
+    NamedMove *move = &((NamedMove *)gPartyMoves)[object->move];
 
     if (btlEnemiesLeft <= 0) {
         object->position = object->home;
@@ -292,7 +292,7 @@ s32 ActionPartyMoveBegin(PartyObject *object) {
 
 void BtlChrStartRecovery(Actor *object) {
     BtlUnitSetState(object, 0x80);
-    object->unkC0 = 1;
+    object->turnPhase = 1;
     object->charge = ((Unk161AF0 *)gPartyMoves)[object->command].distance * 0.0001f - btlUnitRecoveryBonus[object->index];
     BtlLightFadeStart((PartyObject *)0, 0x10, 0x20, 0.0f);
     SoundSetVolume(0x7E, 0xFF, 0xF5);

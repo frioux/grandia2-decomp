@@ -8589,3 +8589,61 @@ field D_002395C0 gSaveVisual the picture SaveFileWriteStart puts in a card file'
 field gCamTurnPressureR gCamTurnTriggerL how hard the left shoulder button was last pressed: Ninja's peripheral has r at 0x18 and l at 0x1A, and this is compared with 0x1A
 field gCamTurnPressureL gCamTurnTriggerR as gCamTurnTriggerL, compared with 0x18
 field D_00247390 gFieldPadState FieldPadRead's copy of the controller, with the repeats added
+battle D_0016B920 btlCharacterKoParts [behaviour] per character, the two model parts BtlChrStateKo hides or shows
+battle D_00167630 btlPowerStageRates eleven factors indexed by the attack or defence boost plus 5 in BtlHitCalc's and the move damage functions; the table btlSpeedStageRates for agility and movement follows it
+all D_00820E40 thEntryDrawPacket type:u32; the VIF packet thEntryDraw builds and sends, separate from thEntryPacket (0x820D00) of thEntryDrawPrimitive
+all D_00844E90 thOpaquePolygonList 50 entries, indexed by thOpaquePolygonCount in __th_PolygonEntry
+all D_00844F58 thTransPolygonList 600 entries, indexed by thTransPolygonCount in __th_PolygonEntry
+all D_008458B8 thFrontPolygonList 50 entries, indexed by thFrontPolygonCount in __th_PolygonEntry
+all D_003F9488 _sceMpegPredYFuncs table of luma prediction functions _formPrediction calls through
+all D_003F94A8 _sceMpegPredCFuncs table of chroma prediction functions _formPrediction calls through
+all D_008459D8 thPacketClutId type:u32; the clut bound beside thPacketTexId, reset with it by thDrawFrameStart
+all D_0040A760 movDrawPacket the packet buffer movDrawFrame fills and sends
+field D_002467FC gMenuLearnFrames MenuUpgradePageInput's file: zeroed when a skill is learnt, counted each frame, the learnt mark goes at 16
+field D_002372AC gMenuCardMessageTimer MenuCardPageUpdate: set to 0x78 with a message, counted down, cleared by a button
+field D_002372B0 gMenuCardMessage MenuCardPageUpdate: passed to SaveMessageDraw, then cleared
+field D_00246804 gMenuCardReadIndex MenuCardPageUpdate: index of the save file SaveFileRead reads next
+field D_00246808 gMenuCardOperation MenuCardPageUpdate: the operation the card's answer is awaited for (2, 6, 7)
+field D_0024680C gMenuCardWaitFrames MenuCardPageUpdate: frames counted while the card does not answer, given up at 0xA8C
+field D_00246810 gMenuRedrawPage MenuUpdate: set when the page changed; next frame the page's text, windows and background are drawn again and it is cleared
+field ObjMoveToVecParty ObjMoveToRoster the copy of the shared helper in the same file as the others called ...Roster; include/field_obj_funcs.h
+field ObjSetRotationVecParty ObjSetRotationRoster the copy of the shared helper in the same file as the others called ...Roster; include/field_obj_funcs.h
+field ObjSetRotationXYZVecParty ObjSetRotationXYZRoster the copy of the shared helper in the same file as the others called ...Roster; include/field_obj_funcs.h
+field ObjGetRotationVecParty ObjGetRotationRoster the copy of the shared helper in the same file as the others called ...Roster; include/field_obj_funcs.h
+field ObjGetRotationXYZVecParty ObjGetRotationXYZRoster the copy of the shared helper in the same file as the others called ...Roster; include/field_obj_funcs.h
+field ObjOrbitVecParty ObjOrbitRoster the copy of the shared helper in the same file as the others called ...Roster; include/field_obj_funcs.h
+field ChrObjSetAlphaParty ChrObjSetAlphaRoster the copy of the shared helper in the same file as the others called ...Roster; include/field_obj_funcs.h
+field ChrObjGetAlphaParty ChrObjGetAlphaRoster the copy of the shared helper in the same file as the others called ...Roster; include/field_obj_funcs.h
+field ChrObjSetRotationVecParty ChrObjSetRotationRoster the copy of the shared helper in the same file as the others called ...Roster; include/field_obj_funcs.h
+field ChrObjSetRotationXYZVecParty ChrObjSetRotationXYZRoster the copy of the shared helper in the same file as the others called ...Roster; include/field_obj_funcs.h
+field ChrObjGetPositionXYZParty ChrObjGetPositionXYZRoster the copy of the shared helper in the same file as the others called ...Roster; include/field_obj_funcs.h
+field ChrObjGetRotationVecParty ChrObjGetRotationRoster the copy of the shared helper in the same file as the others called ...Roster; include/field_obj_funcs.h
+field ChrObjGetRotationXYZVecParty ChrObjGetRotationXYZRoster the copy of the shared helper in the same file as the others called ...Roster; include/field_obj_funcs.h
+field ChrObjGetAngleParty ChrObjGetAngleRoster the copy of the shared helper in the same file as the others called ...Roster; include/field_obj_funcs.h
+field ChrObjGetScaleParty ChrObjGetScaleRoster the copy of the shared helper in the same file as the others called ...Roster; include/field_obj_funcs.h
+field ChrObjGetScaleXYZParty ChrObjGetScaleXYZRoster the copy of the shared helper in the same file as the others called ...Roster; include/field_obj_funcs.h
+field ChrObjTranslateParty ChrObjTranslateRoster the copy of the shared helper in the same file as the others called ...Roster; include/field_obj_funcs.h
+field ChrObjTranslateXYZParty ChrObjTranslateXYZRoster the copy of the shared helper in the same file as the others called ...Roster; include/field_obj_funcs.h
+field ChrObjOrbitVecParty ChrObjOrbitRoster the copy of the shared helper in the same file as the others called ...Roster; include/field_obj_funcs.h
+field ChrObjScaleByParty ChrObjScaleByRoster the copy of the shared helper in the same file as the others called ...Roster; include/field_obj_funcs.h
+field ChrObjScaleByXYZParty ChrObjScaleByXYZRoster the copy of the shared helper in the same file as the others called ...Roster; include/field_obj_funcs.h
+field ChrObjSetMotionParty ChrObjSetMotionRoster the copy of the shared helper in the same file as the others called ...Roster; include/field_obj_funcs.h
+field ChrObjSetMotionNumberParty ChrObjSetMotionNumberRoster the copy of the shared helper in the same file as the others called ...Roster; include/field_obj_funcs.h
+field ChrObjGetMotionFrameParty ChrObjGetMotionFrameRoster the copy of the shared helper in the same file as the others called ...Roster; include/field_obj_funcs.h
+field ChrObjSetMotionFrameParty ChrObjSetMotionFrameRoster the copy of the shared helper in the same file as the others called ...Roster; include/field_obj_funcs.h
+field ChrObjMotionHoldEndParty ChrObjMotionHoldEndRoster the copy of the shared helper in the same file as the others called ...Roster; include/field_obj_funcs.h
+field ChrObjMotionLastFrameVecParty ChrObjMotionLastFrameRoster the copy of the shared helper in the same file as the others called ...Roster; include/field_obj_funcs.h
+field ChrObjSetFlagsParty ChrObjSetFlagsRoster the copy of the shared helper in the same file as the others called ...Roster; include/field_obj_funcs.h
+field ChrObjSetFlags2Party ChrObjSetFlags2Roster the copy of the shared helper in the same file as the others called ...Roster; include/field_obj_funcs.h
+field ObjMoveToVecCam ObjMoveToCam the copy of the shared helper in the same file as the others called ...Cam; include/field_obj_funcs.h
+field ObjSetRotationVecCam ObjSetRotationCam the copy of the shared helper in the same file as the others called ...Cam; include/field_obj_funcs.h
+field ObjSetRotationXYZVecCam ObjSetRotationXYZCam the copy of the shared helper in the same file as the others called ...Cam; include/field_obj_funcs.h
+field ObjGetRotationVecCam ObjGetRotationCam the copy of the shared helper in the same file as the others called ...Cam; include/field_obj_funcs.h
+field ObjGetRotationXYZVecCam ObjGetRotationXYZCam the copy of the shared helper in the same file as the others called ...Cam; include/field_obj_funcs.h
+field ObjOrbitVecCam ObjOrbitCam the copy of the shared helper in the same file as the others called ...Cam; include/field_obj_funcs.h
+field ChrObjSetRotationVecCam ChrObjSetRotationCam the copy of the shared helper in the same file as the others called ...Cam; include/field_obj_funcs.h
+field ChrObjSetRotationXYZVecCam ChrObjSetRotationXYZCam the copy of the shared helper in the same file as the others called ...Cam; include/field_obj_funcs.h
+field ChrObjGetRotationVecCam ChrObjGetRotationCam the copy of the shared helper in the same file as the others called ...Cam; include/field_obj_funcs.h
+field ChrObjGetRotationXYZVecCam ChrObjGetRotationXYZCam the copy of the shared helper in the same file as the others called ...Cam; include/field_obj_funcs.h
+field ChrObjOrbitVecCam ChrObjOrbitCam the copy of the shared helper in the same file as the others called ...Cam; include/field_obj_funcs.h
+field ChrObjMotionLastFrameVecCam ChrObjMotionLastFrameCam the copy of the shared helper in the same file as the others called ...Cam; include/field_obj_funcs.h

@@ -20,12 +20,6 @@ typedef struct {
     void (*draw)();         /* +0x24 */
 } ScreenEffect;
 
-typedef struct {
-    void *file;
-    u32 attr;
-    u32 address;
-} BtlTexName;
-
 /* the model of a magic circle, as far as it is used */
 typedef struct {
     u32 flags;

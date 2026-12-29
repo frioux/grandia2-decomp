@@ -260,7 +260,7 @@ void ActionPartyVictoryFollow(Actor *actor) {
             actor->step++;
         }
         case 1:
-            if (BtlUnitMoveToward(actor, &actor->goal, 3, actor->moveSpeed * 9.6f * (btlActingUnit == 0xC ? actor->paceScale : 0.01f), 200.0f) != 0 || actor->time >= 0x81) {
+            if (BtlUnitMoveToward(actor, &actor->goal, 3, actor->sheet.moveSpeed * 9.6f * (btlActingUnit == 0xC ? actor->sheet.paceScale : 0.01f), 200.0f) != 0 || actor->time >= 0x81) {
                 actor->step = 0;
                 actor->state++;
             }
@@ -403,7 +403,7 @@ void ActionPartyVictory(Actor *actor) {
 
         if (thrown->state == 1 && BtlMotionEventFind(actor, 3, 0)) {
             key = data->key;
-            thrown->model = *ModelNodeGet(actor->keys, &key);
+            thrown->model = *ModelNodeGet(actor->model, &key);
             RESET_MODEL(thrown->model);
             point.x = point.y = point.z = 0.0f;
             point.key = data->key;
@@ -422,7 +422,7 @@ void ActionPartyVictory(Actor *actor) {
         case 1:
             if (BtlMotionEventFind(actor, 3, 0)) {
                 key2 = data->key;
-                tossed->model = *ModelNodeGet(actor->keys, &key2);
+                tossed->model = *ModelNodeGet(actor->model, &key2);
                 RESET_MODEL(tossed->model);
                 point.x = point.y = point.z = 0.0f;
                 point.key = data->key;
