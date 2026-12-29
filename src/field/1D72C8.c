@@ -1,6 +1,7 @@
-/* Score 735: 2 instructions shorter than the disc. */
 #include "common.h"
 #include "slots.h"
+
+/* Runs an actor's script: sounds, the changes of mode, then its commands until one takes more than a frame. */
 
 typedef struct {
     s16 op;
@@ -53,30 +54,30 @@ extern s32 ChrTenantCheckLeaveArea(Act1D72C8 *o, Script1D72C8 *script);
 extern void ChrTenantSlotsMoveCancel(Act1D72C8 *o);
 extern void ChrTenantSlotsMoveAdd42(Act1D72C8 *o, s32 arg1, s32 arg2, f32 arg3, f32 arg4);
 
-inline static void Rearm(Act1D72C8 *o) {
-    Sub1D72C8 *p = o->sub;
-    if (p != 0) {
-        s32 base = p->base;
-        p->timer = (p->range == 0) ? (base) : (base + (syRand() % o->sub->range));
+static inline s32 NextTime(Act1D72C8 *o) {
+    s32 base = o->sub->base;
+
+    if (o->sub->range == 0) {
+        return base;
     }
+    return base + syRand() % o->sub->range;
+}
+
+/* Restarts the time until the character makes its sound again. */
+static inline void Rearm(Act1D72C8 *o) {
+    Sub1D72C8 *sub = o->sub;
+
+    sub->timer = NextTime(o);
 }
 
 void ChrTenantAiUpdate(Act1D72C8 *o, Script1D72C8 *script) {
     f32 unused[4];
-    int new_var;
+
     if (o->sub != 0) {
-        if ((o->mode == 1) || (o->mode == 3)) {
-            if ((--o->sub->timer) <= 0) {
-                if (o) {
-                    ChrTenantSoundPlayAt(o->sub->sound, o->model->pos);
-                    Rearm(o);
-                } else {
-                    do {
-                    }
-                    while (0);
-                    ChrTenantSoundPlayAt(o->sub->sound, o->model->pos);
-                    Rearm(o);
-                }
+        if (o->mode == 1 || o->mode == 3) {
+            if (--o->sub->timer <= 0) {
+                ChrTenantSoundPlayAt(o->sub->sound, o->model->pos);
+                Rearm(o);
             }
         }
     }
@@ -94,10 +95,7 @@ void ChrTenantAiUpdate(Act1D72C8 *o, Script1D72C8 *script) {
             }
         }
     }
-    do {
-    }
-    while (0);
-    {
+    while (1) {
         s16 *ops = &script->commands[0].op;
         s16 *args2 = &script->commands[0].arg2;
         s16 *args3 = &script->commands[0].arg3;
@@ -105,20 +103,23 @@ void ChrTenantAiUpdate(Act1D72C8 *o, Script1D72C8 *script) {
         s16 arg2;
         s16 arg3;
         s32 running;
+
         goto body;
-        advance:
+advance:
         o->state = 0;
         o->pc++;
-        if (((s8) o->pc) < 32) {
+        if (o->pc < 32) {
             goto check;
         }
-        if ((o->mode == 0) || (o->mode == 3)) {
+        if (o->mode == 0 || o->mode == 3) {
             o->mode = 1;
             o->pc = 0;
-            Rearm(o);
+            if (o->sub != 0) {
+                Rearm(o);
+            }
             return;
         }
-        if (((u16) (o->mode - 1)) < 2) {
+        if (o->mode == 1 || o->mode == 2) {
             if (o->mode == 2) {
                 if (o->sub != 0) {
                     ChrTenantSlotsMoveCancel(o);
@@ -130,19 +131,33 @@ void ChrTenantAiUpdate(Act1D72C8 *o, Script1D72C8 *script) {
             return;
         }
         o->pc = 0;
-        Rearm(o);
+        if (o->sub != 0) {
+            Rearm(o);
+        }
         o->mode = 1;
         return;
-        check:
-        if (D_00238D18[ops[((s8) o->pc) * 3]] != 1) {
+check:
+        op = ops[o->pc * 3];
+        if (D_00238D18[op] != 1) {
             return;
         }
-        body:
-        op = ops[((s8) o->pc) * 3];
-        new_var = 0;
-        arg2 = args2[((s8) o->pc) * 3];
-        arg3 = args3[((s8) o->pc) * 3];
-        if ((op >= 30) || (op < new_var)) {
+body:
+        {
+            s16 *p = ops;
+            s16 *q = args2;
+            s16 *r = args3;
+
+            p += o->pc * 3;
+            q += o->pc * 3;
+            r += o->pc * 3;
+            op = *p;
+            arg2 = *q;
+            arg3 = *r;
+        }
+        if (op >= 30) {
+            return;
+        }
+        if (op < 0) {
             return;
         }
         if (D_00238CA0[op] == 0) {
@@ -178,5 +193,6 @@ void ChrTenantAiUpdate(Act1D72C8 *o, Script1D72C8 *script) {
         if (running == 0) {
             goto advance;
         }
+        return;
     }
 }

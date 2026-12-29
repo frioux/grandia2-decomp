@@ -1,4 +1,5 @@
-/* Score 815: close; one instruction longer. */
+/* Score 755: the disc takes the absolute value with one abs instruction (bgez, move, negu), as `v < 0 ? -v : v` gives,
+   but then the second loop also loses its scheduling across blocks, so it had more blocks than this one. */
 #include "common.h"
 #include "field_draw.h"
 

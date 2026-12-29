@@ -1,5 +1,3 @@
-/* Score 300: the disc copies the parameter for the list head (in a register of its own) before it
-   saves the parameter's register. */
 #include "common.h"
 
 typedef struct {
@@ -21,15 +19,13 @@ extern void MdlPoolSelect(void *p);
 extern u8 *MdlPoolLayout(u8 *start, u8 *end, s32 arg2, s32 arg3, s32 arg4, s32 arg5);
 
 u8 *FrameListsInit(u8 *mem) {
-    ListHeader *tenants;
     u8 *area;
 
-    tenants = (ListHeader *) mem;
-    chrTenants = tenants;
+    chrTenants = (ListHeader *) mem;
     mem += 0x800;
     D_00246D90 = (ListHeader *) mem;
-    tenants->count = 0;
-    tenants->items = 0;
+    chrTenants->count = 0;
+    chrTenants->items = 0;
     D_00246D90->count = 0;
     mem += 0x1000;
     MdlPoolSelect(&gFieldMapModelPool);
