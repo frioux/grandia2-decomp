@@ -1,6 +1,9 @@
-/* Score 1685: 2 instructions shorter than the disc. */
 #include "common.h"
 #include "field_draw.h"
+#include "slots.h"
+
+/* called as if it returned an s32, which is what the disc's code has */
+#define sysMemcpy ((s32 (*)(void *, void *, s32))*(s32 *)memcpySlot)
 
 typedef struct {
     MenuWindow windows[7];
@@ -15,6 +18,11 @@ typedef struct {
     s8 level;
     u16 flag;
 } Skill;
+
+/* a member's six skills, indexed by member + 1 */
+typedef struct {
+    Skill slot[6];
+} SkillRow;
 
 typedef struct {
     u8 unk0[0x17];
@@ -33,9 +41,6 @@ extern Icons D_002406C0;
 extern MenuState gMenuState;
 extern s32 gMenuMembers[];
 extern MovingWindow *gMovingWindows;
-typedef struct {
-    Skill slot[6];
-} SkillRow;
 extern SkillRow *gMemberSkillTable;
 extern SkillInfo *gSkillTable;
 extern NJS_TEXLIST gMenuTexList;
@@ -91,19 +96,18 @@ void MenuUpgradeDrawWindows(void) {
             if (ScriptVarCompare(1, 8, set->slot[line].flag, 3) != 0) {
                 MenuDrawSkillKindIcon(info->help, 40.0f, 408.0f);
             }
-            ((s32 (*)(void *, void *, s32)) (*((s32 *) 0x1019A0)))(&moving, &windows[1], sizeof(MovingWindow));
-
+            sysMemcpy(&moving, &windows[1], sizeof(MovingWindow));
             moving.window.y += 40.0f;
             moving.window.height = 0;
             MenuMovingWindowDrawDivider(&moving, 0);
             break;
         }
         case 0x4110:
-            ((s32 (*)(void *, void *, s32)) (*((s32 *) 0x1019A0)))(&moving, &windows[1], sizeof(MovingWindow));
+            sysMemcpy(&moving, &windows[1], sizeof(MovingWindow));
             moving.window.y += 40.0f;
             moving.window.height = 0;
             MenuMovingWindowDrawDivider(&moving, 0);
-            ((s32 (*)(void *, void *, s32)) (*((s32 *) 0x1019A0)))(&moving, &windows[2], sizeof(MovingWindow));
+            sysMemcpy(&moving, &windows[2], sizeof(MovingWindow));
             moving.window.y += 64.0f;
             moving.window.height = 0;
             MenuMovingWindowDrawDivider(&moving, 0);
@@ -115,11 +119,11 @@ void MenuUpgradeDrawWindows(void) {
             MenuDrawWindowDivider(&layout.windows[3], 0);
             break;
         case 0x4210:
-            ((s32 (*)(void *, void *, s32)) (*((s32 *) 0x1019A0)))(&moving, &windows[1], sizeof(MovingWindow));
+            sysMemcpy(&moving, &windows[1], sizeof(MovingWindow));
             moving.window.y += 40.0f;
             moving.window.height = 0;
             MenuMovingWindowDrawDivider(&moving, 0);
-            ((s32 (*)(void *, void *, s32)) (*((s32 *) 0x1019A0)))(&moving, &windows[2], sizeof(MovingWindow));
+            sysMemcpy(&moving, &windows[2], sizeof(MovingWindow));
             moving.window.y += 64.0f;
             moving.window.height = 0;
             MenuMovingWindowDrawDivider(&moving, 0);
