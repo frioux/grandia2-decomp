@@ -747,6 +747,7 @@ void LaneGameHazardUpdate(void) {
     }
 }
 
+/* empty */
 void func_00231188(void) {
 }
 

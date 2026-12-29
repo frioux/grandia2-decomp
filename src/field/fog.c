@@ -239,6 +239,7 @@ void FogApplyPreset(void) {
     FogOn();
 }
 
+/* sets a number that nothing reads; nothing calls it or the next */
 void func_002224D8(void) {
     D_0024971C = 1.0f;
 }

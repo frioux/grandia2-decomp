@@ -121,6 +121,7 @@ ParticleWind *ParticleFindById(s32 id) {
     return NULL;
 }
 
+/* empty, and nothing calls it */
 void func_002288A0(void) {
 }
 

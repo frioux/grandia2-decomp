@@ -1612,6 +1612,8 @@ f32 CamScrClampYaw(f32 angle) {
     return angle;
 }
 
+/* how freely the player still turns the camera the way they are turning it: from 1 to 0
+ * over the last 20 degrees before the map's limit */
 f32 CamEdgeFade(void) {
     s32 mode;
     MapConfig *map;

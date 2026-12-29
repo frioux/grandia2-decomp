@@ -149,8 +149,10 @@ void MtxTransformFull(void *in, void *out) {
     MtxTransform(in, out, 1);
 }
 
+/* empty, and nothing calls it */
 void func_002148B0(void) {
 }
 
+/* empty; the main loop calls it with 0xF */
 void func_002148B8(void) {
 }

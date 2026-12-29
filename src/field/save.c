@@ -104,6 +104,7 @@ void SaveCardSwitchOut(s32 port) {
     McUnmount(port);
 }
 
+/* empty; called as the card screen opens or closes */
 void func_00204B50(void) {
 }
 
