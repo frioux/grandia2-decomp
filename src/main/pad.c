@@ -3,33 +3,32 @@
  * buttons, key repeat, swapped triggers) and the memory cards' LCD screens.
  */
 #include "pd_pad.h"
+#include "system.h"
 
-extern s32 padSwapTriggers;
+extern s32 padSwapTriggers; /* bit 0 */
 extern u32 D_002E4F38;
-extern void *padRepeatLast;
+extern void *padRepeatLast; /* the last call's owner */
 extern s32 padRepeatDelay;
 extern s32 padRepeatInterval;
 extern s32 padRepeatTimer;
 extern u32 padRepeatHeld;
 extern s32 padStickPrevButtons;
-extern Peripheral padPeripheral;
+extern PDS_PERIPHERAL padPeripheral;
 extern u8 padPortIds[];
-extern s32 sysDemoMode;
-extern s32 sysVmsWarningEnabled;
-extern s32 vmsLcdFrame;
-extern s32 vmsLcdLastFrame;
-extern u8 vmsLcdShown[];
 extern u8 vmsLcdHandles[];
 
-extern void syBtExit(void);
 extern s32 D_002AF3A0;
-extern s32 pdVmsLcdIsReady(s32);
+extern s32 pdVmsLcdIsReady(s32 handle);
 extern s32 pdVmsLcdWrite(s32 handle, void *image);
-extern s32 sysWarningScreen(s32);
 
 void padRepeatSet(s32 delay, s32 interval);
 void padStickToButtons(s16 x, s16 y, u32 *press, u32 *on);
 void func_002515F8(s32 value);
+
+#define PAD_REPEAT_BUTTONS (PDD_DGT_KU | PDD_DGT_KD | PDD_DGT_KL | PDD_DGT_KR)
+
+/* a memory card screen's picture, in bytes */
+#define VMS_LCD_IMAGE_SIZE 0xC0
 
 void padRepeatInit(void) {
     s32 i;
@@ -53,15 +52,15 @@ void padRepeatSet(s32 delay, s32 interval) {
 
 /* The first controller, or a blank one while it is not a whole controller.
  * Each screen passes its own owner, so that a repeat does not carry over. */
-Peripheral *padGetPeripheral(void *owner) {
-    u32 extra[2];
-    Peripheral *pad;
+PDS_PERIPHERAL *padGetPeripheral(void *owner) {
+    u32 stick[2]; /* press, on */
+    PDS_PERIPHERAL *pad;
     s32 kind;
-    extra[0] = 0;
-    extra[1] = 0;
+    stick[0] = 0;
+    stick[1] = 0;
     if (sysDemoMode != 0) {
         pad = pdGetPeripheral(padPortIds[0]);
-        if ((pad->on & 0x60E) == 0x60E) {
+        if ((pad->on & PAD_SOFT_RESET) == PAD_SOFT_RESET) {
             syBtExit();
         }
     } else {
@@ -69,10 +68,10 @@ Peripheral *padGetPeripheral(void *owner) {
 
         pad = pdGetPeripheral(padPortIds[0]);
         bad = 0;
-        if ((pad->support & 0xF06FE) != 0xF06FE) {
+        if ((pad->support & PAD_SUPPORT_CONTROLLER) != PAD_SUPPORT_CONTROLLER) {
             bad = 1;
         }
-        if (pad->info->type != 1) {
+        if (pad->info->type != PDD_DEVTYPE_CONTROLLER) {
             bad = 1;
         }
         if (!bad) {
@@ -92,28 +91,29 @@ Peripheral *padGetPeripheral(void *owner) {
     return &padPeripheral;
     run:
     func_002515F8(0);
+    /* kind is never set: the disc tests a register nothing wrote */
     if (kind == 4) {
         func_002515F8(1);
         return pad;
     }
     padPeripheral = *pad;
-    padStickToButtons(pad->x1, pad->y1, &extra[0], &extra[1]);
-    padPeripheral.press |= extra[0];
-    padPeripheral.on |= extra[1];
+    padStickToButtons(pad->x1, pad->y1, &stick[0], &stick[1]);
+    padPeripheral.press |= stick[0];
+    padPeripheral.on |= stick[1];
     if (owner != 0) {
         if (padRepeatLast != owner) {
             padRepeatTimer = padRepeatDelay;
             padRepeatHeld = 0;
         }
-        if ((padPeripheral.on != 0) && ((padRepeatHeld & 0xF0) == (padPeripheral.on & 0xF0))) {
+        if ((padPeripheral.on != 0) && ((padRepeatHeld & PAD_REPEAT_BUTTONS) == (padPeripheral.on & PAD_REPEAT_BUTTONS))) {
             if ((--padRepeatTimer) == 0) {
-                padPeripheral.press = padRepeatHeld & 0xF0;
+                padPeripheral.press = padRepeatHeld & PAD_REPEAT_BUTTONS;
                 padRepeatTimer = padRepeatInterval;
             }
         } else {
             padRepeatTimer = padRepeatDelay;
         }
-        padRepeatHeld = padPeripheral.on & 0xF0;
+        padRepeatHeld = padPeripheral.on & PAD_REPEAT_BUTTONS;
     }
     padRepeatLast = owner;
     if (padSwapTriggers & 1) {
@@ -133,16 +133,16 @@ void padStickToButtons(s16 x, s16 y, u32 *press, u32 *on) {
         y = 0;
     }
     if (x > 0x40) {
-        *on |= 0x80;
+        *on |= PDD_DGT_KR;
     }
     if (x < -0x40) {
-        *on |= 0x40;
+        *on |= PDD_DGT_KL;
     }
     if (y > 0x40) {
-        *on |= 0x20;
+        *on |= PDD_DGT_KD;
     }
     if (y < -0x40) {
-        *on |= 0x10;
+        *on |= PDD_DGT_KU;
     }
     *press = *on & ~padStickPrevButtons;
     padStickPrevButtons = *on;
@@ -157,14 +157,14 @@ void vmsLcdUpdate(u8 *images) {
     u32 i;
 
     frame = vmsLcdFrame;
-    offset = frame * 0xC0;
+    offset = frame * VMS_LCD_IMAGE_SIZE;
     for (i = 0; i < 8; i++) {
         ready = pdVmsLcdIsReady(vmsLcdHandles[i]);
         if (ready == 1) {
-            Peripheral *port = pdGetPeripheral(padPortIds[i >> 1]);
+            PDS_PERIPHERAL *port = pdGetPeripheral(padPortIds[i >> 1]);
             s32 type = port->info->type;
 
-            if (type == ready && (port->support & 0xF06FE) == 0xF06FE) {
+            if (type == ready && (port->support & PAD_SUPPORT_CONTROLLER) == PAD_SUPPORT_CONTROLLER) {
                 if (vmsLcdShown[i] == 0) {
                     vmsLcdShown[i] = type;
                     pdVmsLcdWrite(vmsLcdHandles[i], images + offset);

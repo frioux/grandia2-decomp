@@ -26,7 +26,7 @@ s32 scePadSetActAlign(s32, s32, u8 *);
 s32 scePadEnterPressMode(s32, s32);
 s32 scePadGetReqState(s32, s32);
 extern P pdPadData[];
-extern Peripheral pdPeripherals[];
+extern PDS_PERIPHERAL pdPeripherals[];
 extern u8 pdPeripheralPort1[];
 extern u8 pdPeripheralPort2[];
 extern u8 pdPeripheralNone[];
@@ -303,16 +303,16 @@ void func_0025EAC0(void) {
 void func_0025EAC8(void) {
 }
 
-Peripheral *pdGetPeripheral(u32 i) {
+PDS_PERIPHERAL *pdGetPeripheral(u32 i) {
     switch (i) {
         case 0:
             return pdPeripherals;
         case 6:
-            return (Peripheral *)pdPeripheralPort1;
+            return (PDS_PERIPHERAL *)pdPeripheralPort1;
         case 12:
-            return (Peripheral *)pdPeripheralPort2;
+            return (PDS_PERIPHERAL *)pdPeripheralPort2;
         case 18:
-            return (Peripheral *)pdPeripheralNone;
+            return (PDS_PERIPHERAL *)pdPeripheralNone;
     }
 }
 

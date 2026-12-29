@@ -4,26 +4,7 @@
  */
 #include "mc.h"
 
-typedef struct {
-    s8 bytes[8];
-} Stamp;
-
-typedef struct {
-    char magic[6];
-    s16 titleBreak;
-    u8 pad8[4];
-    s32 translucency;
-    s32 background[4][4];
-    f32 lightDirection[3][4];
-    f32 lightColor[3][4];
-    f32 ambient[4];
-    char title[0x44];
-    char listIcon[0x40];
-    char copyIcon[0x40];
-    char deleteIcon[0x40];
-    u8 pad1C4[0x200];
-} IconSys;
-
+/* icon.sys's colour blocks, copied whole */
 typedef struct {
     s32 v[4][4];
 } Colors;
@@ -36,20 +17,16 @@ typedef struct {
     f32 v[4];
 } Ambient;
 
-/* sceMcGetDir's entry, the part used */
-typedef struct {
-    u8 unk0[0x10];
-    s32 size;
-} McFile;
+/* bytes of the icon file written with every save */
+#define MC_ICON_FILE_SIZE 0xDF5A
 
 extern Colors mcIconSysBackground;
 extern Lights mcIconSysLightDirection;
 extern Lights mcIconSysLightColor;
 extern Ambient mcIconSysAmbient;
 extern char mcIconFileName[];
-extern IconSys mcIconSys;
-extern McFile mcSaveDirEntry;
-extern u8 mcCardInfo[];
+extern sceMcIconSys mcIconSys;
+extern sceMcTblGetDir mcSaveDirEntry;
 extern s32 mcResult;
 extern s32 mcSaveError;
 extern s32 mcSavePrevState;
@@ -80,19 +57,19 @@ void func_00253538(void) {
 }
 
 /* Start saving: fill in the work area and the icon description. */
-s32 mcSaveStart(s32 port, const char *name, void *data, s32 sectors, Stamp *stamp, s32 unk) {
+s32 mcSaveStart(s32 port, const char *name, void *data, s32 sectors, CardDate *stamp, s32 unk) {
     s32 slot;
 
     mcSyncWait();
-    if (mcScreenState != 0) {
+    if (mcScreenState != MC_SAVE_IDLE) {
         return -1;
     }
-    mcScreenState = 1;
+    mcScreenState = MC_SAVE_MAKE_DIR;
     mcScreenStep = 0;
     mcWork.port = mcPortOfDrive(port);
     mcWork.data = data;
     mcWork.size = sectors << 9;
-    *(Stamp *)mcWork.stamp = *stamp;
+    mcWork.stamp = *stamp;
     mcWork.unk54 = unk;
     mcWork.result = 0;
     strcpy(mcWork.name, name);
@@ -104,21 +81,21 @@ s32 mcSaveStart(s32 port, const char *name, void *data, s32 sectors, Stamp *stam
         char second[4] = STR_003FABA0;
 
         slot = name[14] + (name[13] - '0') * 10 - 0x2F;
-        memset(&mcIconSys, 0, 0x3C4);
-        strcpy(mcIconSys.magic, STR_003FABA8);
+        memset(&mcIconSys, 0, sizeof(mcIconSys));
+        strcpy(mcIconSys.head, STR_003FABA8);
         first[1] += slot % 10;
         second[1] += slot / 10;
-        sprintf(mcIconSys.title, STR_003FABB0, second, first);
+        sprintf(mcIconSys.titleName, STR_003FABB0, second, first);
     }
-    mcIconSys.titleBreak = 0x20;
-    mcIconSys.translucency = 0x60;
-    *(Colors *)mcIconSys.background = mcIconSysBackground;
-    *(Lights *)mcIconSys.lightDirection = mcIconSysLightDirection;
+    mcIconSys.offsLF = 0x20;
+    mcIconSys.transRate = 0x60;
+    *(Colors *)mcIconSys.bgColor = mcIconSysBackground;
+    *(Lights *)mcIconSys.lightDir = mcIconSysLightDirection;
     *(Lights *)mcIconSys.lightColor = mcIconSysLightColor;
     *(Ambient *)mcIconSys.ambient = mcIconSysAmbient;
-    strcpy(mcIconSys.listIcon, mcIconFileName);
-    strcpy(mcIconSys.copyIcon, mcIconFileName);
-    strcpy(mcIconSys.deleteIcon, mcIconFileName);
+    strcpy(mcIconSys.fnameView, mcIconFileName);
+    strcpy(mcIconSys.fnameCopy, mcIconFileName);
+    strcpy(mcIconSys.fnameDel, mcIconFileName);
     return 0;
 }
 
@@ -140,16 +117,16 @@ s32 mcSaveMakeDir(void) {
         }
         mcScreenStep++;
     case 1:
-        if (sceMcSync(1, &state[0], &state[1]) == 0) {
+        if (sceMcSync(1, &state[0], &state[1]) == sceMcExecRun) {
             break;
         }
-        if (state[1] == -2) {
+        if (state[1] == sceMcResNoFormat) {
             return mcWork.result = MC_ERR_UNFORMATTED;
         }
         if (state[1] < -0xA) {
             return mcWork.result = MC_ERR_NO_CARD;
         }
-        if (state[1] == -4) {
+        if (state[1] == sceMcResNoEntry) {
             r = sceMcMkdir(port, 0, mcWork.path);
             if (r < 0) {
                 mcWork.result = MC_ERR_FAILED;
@@ -168,16 +145,16 @@ s32 mcSaveMakeDir(void) {
             return mcWork.result = MC_ERR_FAILED;
         }
     case 2:
-        if (sceMcSync(1, &state[0], &state[1]) == 0) {
+        if (sceMcSync(1, &state[0], &state[1]) == sceMcExecRun) {
             break;
         }
-        if (state[1] == -2) {
+        if (state[1] == sceMcResNoFormat) {
             return mcWork.result = MC_ERR_UNFORMATTED;
         }
-        if (state[1] == -4) {
+        if (state[1] == sceMcResNoEntry) {
             return mcWork.result = MC_ERR_FAILED;
         }
-        if (state[1] == -3) {
+        if (state[1] == sceMcResFullDevice) {
             return mcWork.result = MC_ERR_FAILED;
         }
         if (state[1] < -0xA) {
@@ -219,10 +196,10 @@ s32 mcSaveCheckFile(const char *name, s32 size) {
                 mcScreenStep = 0;
                 mcScreenState++;
                 if (state[1] > 0) {
-                    if (size > 0 && mcSaveDirEntry.size != size) {
+                    if (size > 0 && mcSaveDirEntry.fileSizeByte != size) {
                         return mcWork.result = MC_ERR_FAILED;
                     }
-                } else if (state[1] == -2) {
+                } else if (state[1] == sceMcResNoFormat) {
                     return mcWork.result = MC_ERR_UNFORMATTED;
                 } else if (state[1] < -0xA) {
                     return mcWork.result = MC_ERR_NO_CARD;
@@ -250,7 +227,7 @@ s32 mcSaveWriteFile(const char *name, const void *data, s32 size) {
     switch (mcScreenStep) {
     case 0:
         mcWork.result = 0;
-        r = sceMcOpen(port, 0, name, 0x203);
+        r = sceMcOpen(port, 0, name, SCE_CREAT | SCE_RDWR);
         if (r == 0) {
             mcScreenStep++;
         }
@@ -258,10 +235,10 @@ s32 mcSaveWriteFile(const char *name, const void *data, s32 size) {
             return mcWork.result = MC_ERR_SAVE;
         }
     case 1:
-        if (sceMcSync(1, &cmd, &result) == 0) {
+        if (sceMcSync(1, &cmd, &result) == sceMcExecRun) {
             break;
         }
-        if (result == -2) {
+        if (result == sceMcResNoFormat) {
             return mcWork.result = MC_ERR_UNFORMATTED;
         }
         if (result < -0xA) {
@@ -281,14 +258,14 @@ s32 mcSaveWriteFile(const char *name, const void *data, s32 size) {
             return mcWork.result = MC_ERR_SAVE;
         }
     case 3:
-        if (sceMcSync(1, 0, &result) == 0) {
+        if (sceMcSync(1, 0, &result) == sceMcExecRun) {
             break;
         }
-        if (result == -2) {
+        if (result == sceMcResNoFormat) {
             mcWork.result = MC_ERR_UNFORMATTED;
-        } else if (result == -3) {
+        } else if (result == sceMcResFullDevice) {
             mcWork.result = MC_ERR_CARD_FULL;
-        } else if (result == -8) {
+        } else if (result == sceMcResFailReplace) {
             mcWork.result = MC_ERR_SAVE;
         } else if (result < -0xA) {
             mcWork.result = MC_ERR_NO_CARD;
@@ -298,13 +275,13 @@ s32 mcSaveWriteFile(const char *name, const void *data, s32 size) {
         mcScreenStep++;
         sceMcClose(mcWork.fd);
     case 4:
-        if (sceMcSync(1, 0, &result) == 0) {
+        if (sceMcSync(1, 0, &result) == sceMcExecRun) {
             break;
         }
         if (mcWork.result != 0) {
             return mcWork.result;
         }
-        if (result == -2) {
+        if (result == sceMcResNoFormat) {
             return mcWork.result = MC_ERR_UNFORMATTED;
         }
         if (result < -0xA) {
@@ -359,10 +336,10 @@ s32 mcSaveLoadIcon(const char *name, void **buffer, s32 *size) {
         mcScreenStep++;
     case 2:
         r = gdFsGetStat(mcWork.file);
-        if (r == 2) {
+        if (r == GDFS_STAT_READING) {
             r = 0;
         } else {
-            if (r == 5) {
+            if (r == GDFS_STAT_ERROR) {
                 memFree(*buffer);
                 *buffer = 0;
                 mcWork.result = MC_ERR_SAVE;
@@ -387,8 +364,7 @@ s32 mcSaveGetCardInfo(s32 port) {
     switch (mcScreenStep) {
     case 0:
         mcWork.result = 0;
-        r = sceMcGetInfo(port, 0, (s32 *)(mcCardInfo + port * 0x20), (s32 *)(mcCardInfo + port * 0x20 + 4),
-                         (s32 *)(mcCardInfo + port * 0x20 + 8));
+        r = sceMcGetInfo(port, 0, &mcPortStatus[port].type, &mcPortStatus[port].free, &mcPortStatus[port].formatted);
         if (r == 0) {
             mcScreenStep++;
         }
@@ -408,7 +384,7 @@ s32 mcSaveGetCardInfo(s32 port) {
             }
             mcScreenStep = 0;
             mcScreenState++;
-            if (result == -2) {
+            if (result == sceMcResNoFormat) {
                 mcResult = MC_ERR_UNFORMATTED;
                 return MC_ERR_UNFORMATTED;
             }
@@ -423,59 +399,59 @@ s32 mcSaveGetCardInfo(s32 port) {
 s32 mcSaveStep(void) {
     mcSavePrevState = mcScreenState;
     switch (mcScreenState) {
-        case 1:
+        case MC_SAVE_MAKE_DIR:
             mcSaveIconData = 0;
             mcSaveError = mcSaveMakeDir();
             mcSaveProgress++;
             break;
-        case 2:
-            mcSaveError = mcSaveCheckFile(STR_003FABF0, 0x3C4);
+        case MC_SAVE_CHECK_ICONSYS:
+            mcSaveError = mcSaveCheckFile(STR_003FABF0, sizeof(mcIconSys));
             if (mcSavePrevState != mcScreenState) {
                 if (mcSaveError == 0) {
-                    mcScreenState = 4;
+                    mcScreenState = MC_SAVE_CHECK_ICON;
                 }
                 mcSaveError = 0;
             }
             mcSaveProgress++;
             break;
-        case 3:
-            mcSaveError = mcSaveWriteFile(STR_003FABF0, &mcIconSys, 0x3C4);
+        case MC_SAVE_WRITE_ICONSYS:
+            mcSaveError = mcSaveWriteFile(STR_003FABF0, &mcIconSys, sizeof(mcIconSys));
             break;
-        case 4:
-            mcSaveError = mcSaveCheckFile(mcIconFileName, 0xDF5A);
+        case MC_SAVE_CHECK_ICON:
+            mcSaveError = mcSaveCheckFile(mcIconFileName, MC_ICON_FILE_SIZE);
             if (mcSavePrevState != mcScreenState) {
                 if (mcSaveError == 0) {
-                    mcScreenState = 7;
+                    mcScreenState = MC_SAVE_SKIP;
                 }
                 mcSaveError = 0;
             }
             mcSaveProgress++;
             break;
-        case 5:
+        case MC_SAVE_LOAD_ICON:
             mcSaveError = mcSaveLoadIcon(mcIconFileName, &mcSaveIconData, &mcSaveIconSize);
             break;
-        case 6:
+        case MC_SAVE_WRITE_ICON:
             mcSaveError = mcSaveWriteFile(mcIconFileName, mcSaveIconData, mcSaveIconSize);
             if (mcSavePrevState != mcScreenState) {
                 memFree(mcSaveIconData);
                 mcSaveIconData = 0;
             }
             break;
-        case 7:
-            mcScreenState = 9;
+        case MC_SAVE_SKIP:
+            mcScreenState = MC_SAVE_WRITE_DATA;
             mcSaveProgress += 3;
             break;
-        case 9:
+        case MC_SAVE_WRITE_DATA:
             mcSaveError = mcSaveWriteFile(mcWork.name, mcWork.data, mcWork.size);
             mcSaveProgress++;
             break;
-        case 10:
+        case MC_SAVE_GET_INFO:
             mcSaveError = mcSaveGetCardInfo(mcWork.port);
             mcSaveProgress++;
             break;
-        case 11:
-            mcScreenState = 0;
-            mcNotifyComplete(mcWork.port, 1, 0, 0);
+        case MC_SAVE_FINISH:
+            mcScreenState = MC_SAVE_IDLE;
+            mcNotifyComplete(mcWork.port, MC_DONE_MOUNT, 0, 0);
             mcNotifyComplete(mcWork.port, MC_DONE_SAVE, 0, mcWork.size >> 9);
             break;
     }
@@ -485,7 +461,7 @@ s32 mcSaveStep(void) {
             memFree(mcSaveIconData);
         }
         mcNotifyComplete(mcWork.port, MC_DONE_SAVE, mcSaveError, 0);
-        mcScreenState = 0;
+        mcScreenState = MC_SAVE_IDLE;
     }
     return mcSaveError;
 }

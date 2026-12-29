@@ -1,5 +1,5 @@
 /* The renderer: sprites in 3D. */
-#include "nj_sprite.h"
+#include "ninja.h"
 
 typedef struct {
     NJS_SPRITE *sprite;

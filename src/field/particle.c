@@ -49,19 +49,6 @@ typedef struct  {
 } S229428;
 
 typedef struct {
-    f32 x1, y1;
-    f32 x2, y2;
-    f32 u1, v1;
-    f32 u2, v2;
-} NJS_QUAD_TEXTURE;
-
-typedef struct {
-    f32 x, y, z;
-    f32 u, v;
-    NJS_COLOR color;
-} NJS_TEXTURE_VTX;
-
-typedef struct {
     f32 x, y, z, w;
 } Vec4;
 
@@ -662,28 +649,28 @@ void ParticleDrawQuads(void) {
                     v->z = z1;
                     v->u = 0.0f;
                     v->v = 0.0f;
-                    v->color.color = color;
+                    v->col.color = color;
                     v++;
                     v->x = x1;
                     v->y = y;
                     v->z = z2;
                     v->u = 0.0f;
                     v->v = 1.0f;
-                    v->color.color = color;
+                    v->col.color = color;
                     v++;
                     v->x = x2;
                     v->y = y;
                     v->z = z1;
                     v->u = 1.0f;
                     v->v = 0.0f;
-                    v->color.color = color;
+                    v->col.color = color;
                     v++;
                     v->x = x2;
                     v->y = y;
                     v->z = z2;
                     v->u = 1.0f;
                     v->v = 1.0f;
-                    v->color.color = color;
+                    v->col.color = color;
                     (*(void (**)(NJS_TEXTURE_VTX *, s32)) njDrawTexture3DExSetDataSlot)(v - 3, 4);
                 }
             }

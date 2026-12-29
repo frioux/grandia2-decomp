@@ -1,7 +1,7 @@
 /* The icons over characters' heads, and the direction helpers they use. */
 #include "common.h"
 #include "slots.h"
-#include "nj_sprite.h"
+#include "ninja.h"
 #include "field_model.h"
 #include "field_party.h"
 #include "field_member.h"

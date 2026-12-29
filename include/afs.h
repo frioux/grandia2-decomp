@@ -34,10 +34,20 @@ typedef struct {
     AfsToc *toc;
 } AfsPartition; /* size 0x7C */
 
+/* a partition from here on holds one file opened by name */
+#define AFS_FILE_PARTITIONS 0x100
+
+/* AfsStream.state, and what afsGetState answers */
+#define AFS_STATE_CLOSED 0 /* in the stream: open and nothing under way */
+#define AFS_STATE_IDLE 1
+#define AFS_STATE_READING 2
+#define AFS_STATE_DONE 3 /* only answered */
+#define AFS_STATE_FAILED 4
+
 /* what afsOpen returns */
 typedef struct {
     s8 used;
-    s8 state; /* afsGetState's */
+    s8 state; /* AFS_STATE_* */
     u8 pad2[0xA];
     s32 partition;
     s32 sectors;
@@ -49,6 +59,7 @@ typedef struct {
 } AfsStream; /* size 0x30 */
 
 extern AfsPartition gAfsPartitions[AFS_PARTITIONS];
+extern void afsReset(void);
 extern AfsStream gAfsHandles[AFS_STREAMS];
 
 #endif

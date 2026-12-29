@@ -8,44 +8,9 @@
 
 #include "common.h"
 #include "slots.h"
+#include "ninja.h"
 
-typedef struct {
-    f32 x, y, z;
-} NJS_POINT3;
-
-typedef struct {
-    f32 x, y;
-} NJS_POINT2;
-
-typedef struct NJS_TEXLIST NJS_TEXLIST;
-
-typedef struct {
-    s16 sx, sy;
-    s16 cx, cy;
-    s16 u1, v1;
-    s16 u2, v2;
-    s16 texid;
-    u16 attr;
-} NJS_TEXANIM;
-
-typedef struct {
-    NJS_POINT3 p;
-    f32 sx, sy;
-    s32 ang;
-    NJS_TEXLIST *tlist;
-    NJS_TEXANIM *tanim;
-} NJS_SPRITE;
-
-typedef struct {
-    NJS_POINT2 *p;
-    void *col;
-    void *tex;
-    u32 num;
-} NJS_POINT2COL;
-
-/* njSetTextureName attributes, and the menu's global texture numbers */
-#define NJD_TEXATTR_GLOBALINDEX 0x00800000
-#define NJD_TEXATTR_TYPE_MEMORY 0x40000000
+/* njSetTextureName attributes of the menu's text textures */
 #define TEXATTR_MEMORY (NJD_TEXATTR_TYPE_MEMORY | NJD_TEXATTR_GLOBALINDEX)
 
 /* the texel format of the menu's text textures */

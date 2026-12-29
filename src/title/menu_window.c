@@ -7,13 +7,6 @@ typedef struct {
     f32 a, r, g, b;
 } Argb;
 
-typedef union {
-    u32 color;
-    struct {
-        u8 b, g, r, a;
-    } argb;
-} NJS_COLOR;
-
 /* an entry of the table at gMenuWindowSlots */
 typedef struct {
     s32 used;

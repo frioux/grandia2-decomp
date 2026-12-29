@@ -3,19 +3,8 @@
 #include "field_shop.h"
 #include "slots.h"
 
-typedef struct {
-    void *addr;
-    u32 attr;
-    u32 data;
-} TexName;
-
-struct NJS_TEXLIST {
-    TexName *textures;
-    u32 count;
-};
-
 #define njSetTexturePath (*(void (**)(void *, void *, s32, s32, s32))njSetTextureInfoSlot)
-#define njSetTextureNameFn (*(void (**)(TexName *, void *, u32, u32))njSetTextureNameSlot)
+#define njSetTextureNameFn (*(void (**)(NJS_TEXNAME *, void *, u32, u32))njSetTextureNameSlot)
 #define sysMemset (*(void *(**)(void *, s32, s32))memsetSlot)
 
 extern void *FieldHeapAlloc(s32 size);
@@ -32,7 +21,7 @@ extern u8 *gTextTexInfo;
 extern s32 gMenuFrame;
 extern s8 gShopOpenStep;
 extern NJS_TEXLIST gMenuTextTexList;
-extern TexName gMenuTextTexNames[];
+extern NJS_TEXNAME gMenuTextTexNames[];
 extern u8 *gMenuPartyChanges;
 extern u8 *gMovingWindows;
 extern u8 *gShopCards;
@@ -67,7 +56,7 @@ s32 ShopOpenStep(void) {
             njSetTextureNameFn(&gMenuTextTexNames[i + 21], gTextTexInfo + (i + 21) * 0x2C, 0x89100015 + i, 0x40800000);
         }
         gMenuTextTexList.textures = gMenuTextTexNames;
-        gMenuTextTexList.count = 0x1C;
+        gMenuTextTexList.nbTexture = 0x1C;
         MenuLoadTexture(&gMenuTextTexList);
         gShopOpenStep += 1;
         break;

@@ -17,6 +17,9 @@
 #define MC_ERR_FAILED (-0xFB)
 #define MC_ERR_NO_FILE (-0xF9)
 #define MC_ERR_SAVE (-0xF8)
+#define MC_ERR_DENIED (-0xF5)
+#define MC_ERR_REPLACE (-0xC0)
+#define MC_ERR_READ_SPACE (-0xBF) /* card.h's CARD_ERR_OTHER_GAME */
 
 /* what the completion and progress callbacks are told about */
 #define MC_DONE_MOUNT 1
@@ -24,6 +27,48 @@
 #define MC_DONE_FORMAT 3
 #define MC_DONE_READ 0xB
 #define MC_DONE_SAVE 0xC
+#define MC_DONE_DETECT 0x12 /* sent with MC_DETECT before every mount's */
+#define MC_DETECT 0x41
+
+/* McSaveWork's mcScreenState while a save runs */
+enum {
+    MC_SAVE_IDLE,
+    MC_SAVE_MAKE_DIR,
+    MC_SAVE_CHECK_ICONSYS,
+    MC_SAVE_WRITE_ICONSYS,
+    MC_SAVE_CHECK_ICON,
+    MC_SAVE_LOAD_ICON,
+    MC_SAVE_WRITE_ICON,
+    MC_SAVE_SKIP, /* the icon is already there */
+    MC_SAVE_UNUSED,
+    MC_SAVE_WRITE_DATA,
+    MC_SAVE_GET_INFO,
+    MC_SAVE_FINISH
+};
+
+/* a file's size and date, as the Dreamcast's backup library reports them */
+typedef struct {
+    u32 fileSize;
+    u16 blocks;
+    u8 type;
+    u8 copyFlag;
+    u16 headerOffset;
+    u16 year;
+    u8 month;
+    u8 day;
+    u8 hour;
+    u8 minute;
+    u8 second;
+    u8 dayOfWeek;
+} McFileInfo;
+
+/* the header of a save as the caller gives it: the Dreamcast's backup file
+ * header, of which this port only reads the data */
+typedef struct {
+    s32 words[22]; /* the comments, game name and icon fields */
+    void *data;
+    u32 size;
+} McSaveHeader;
 
 /* what is known of each of the two ports */
 typedef struct {
@@ -44,7 +89,7 @@ typedef struct {
     char name[0x20];
     void *data;
     u32 size; /* bytes */
-    s8 stamp[8];
+    CardDate stamp; /* when it was saved */
     s32 unk54;
     s32 fd;
     GdFsFile *file; /* the icon being read from disc */
@@ -54,6 +99,7 @@ typedef struct {
 typedef s32 (*McCallback)(s32 drive, s32 what, s32 value, s32 size);
 
 extern McPortStatus mcPortStatus[2];
+extern sceMcTblGetDir mcDirEntry;
 extern McSaveWork mcWork;
 extern s32 mcScreenState;
 extern s32 mcScreenStep;
@@ -72,6 +118,7 @@ extern s32 mcCheckSync(void);
 extern s32 mcGetDiskInfo(s32 drive, CardDiskInfo *info);
 extern s32 mcInit(s32 a, s32 b, s32 c, void (*idle)(void));
 extern s32 mcFindFile(s32 drive, const char *name);
+extern s32 mcGetFileInfo(s32 drive, const char *name, McFileInfo *info);
 
 /* mc_status.c */
 extern void mcSetCompleteCallback(McCallback callback);

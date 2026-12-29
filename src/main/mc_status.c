@@ -4,6 +4,10 @@
  */
 #include "mc.h"
 
+#define MC_POLL_FRAMES 8          /* between two looks at the ports */
+#define MC_FORMATTED_CLUSTERS 8000 /* free on a freshly formatted card */
+#define MC_FORMAT_FRAMES 390      /* what formatting is shown to take */
+
 extern s32 mcStatusInsertedPort; /* the port whose card has just gone in, or -1 */
 extern s32 mcStatusPollWait; /* frames to the next look at a port */
 extern s32 mcStatusBusyFrames; /* frames the running command has taken */
@@ -32,7 +36,7 @@ void func_002544E0(void) {
 s32 mcStat(s32 drive) {
     s32 sync[2]; /* command and result */
 
-    if (mcScreenState != 0) {
+    if (mcScreenState != MC_SAVE_IDLE) {
         mcSaveStep();
         return -1;
     }
@@ -52,7 +56,7 @@ s32 mcOnSyncResult(s32 drive, s32 status, s32 cmd, s32 result) {
     McPortStatus *card;
     s32 error;
 
-    if (status == -1) {
+    if (status == sceMcExecIdle) {
         if (mcStatusPollWait > 0) {
             mcStatusPollWait--;
         } else {
@@ -60,144 +64,144 @@ s32 mcOnSyncResult(s32 drive, s32 status, s32 cmd, s32 result) {
 
             card->lastType = card->type;
             if (sceMcGetInfo(mcPollPort, 0, &card->type, 0, 0) == 0) {
-                mcStatusPollWait = 8;
+                mcStatusPollWait = MC_POLL_FRAMES;
             }
         }
         mcStatusBusyFrames = 0;
-    } else if (status == 1) {
+    } else if (status == sceMcExecFinish) {
         mcStatusBusyFrames = 0;
-        mcStatusPollWait = 8;
+        mcStatusPollWait = MC_POLL_FRAMES;
         switch (cmd) {
-            case 5:
+            case sceMcFuncNoRead:
                 if (result >= 0) {
                     if (result == mcReadSize) {
                         sceMcClose(mcReadFd);
                         return -1;
                     }
                 } else {
-                    if (result == -2) {
+                    if (result == sceMcResNoFormat) {
                         error = MC_ERR_UNFORMATTED;
-                    } else if (result == -3) {
-                        error = -0xBF;
-                    } else if (result == -4) {
+                    } else if (result == sceMcResFullDevice) {
+                        error = MC_ERR_READ_SPACE;
+                    } else if (result == sceMcResNoEntry) {
                         error = MC_ERR_NO_FILE;
-                    } else if (result == -5) {
-                        error = -0xF5;
+                    } else if (result == sceMcResDeniedPermit) {
+                        error = MC_ERR_DENIED;
                     } else {
                         error = MC_ERR_NO_CARD;
                     }
-                    mcCompleteCallback(mcCurrentDrive, 0xB, error, 0);
+                    mcCompleteCallback(mcCurrentDrive, MC_DONE_READ, error, 0);
                 }
                 break;
-            case 6:
+            case sceMcFuncNoWrite:
                 if (result >= 0) {
                     if (result == mcReadSize) {
                         sceMcClose(mcReadFd);
-                        mcProgressCallback(mcCurrentDrive, 0xC, result, mcReadSize);
+                        mcProgressCallback(mcCurrentDrive, MC_DONE_SAVE, result, mcReadSize);
                         return -1;
                     } else {
-                        mcProgressCallback(mcCurrentDrive, 0xC, result, mcReadSize);
+                        mcProgressCallback(mcCurrentDrive, MC_DONE_SAVE, result, mcReadSize);
                     }
                     return -1;
                 } else {
-                    if (result == -2) {
+                    if (result == sceMcResNoFormat) {
                         error = MC_ERR_UNFORMATTED;
-                    } else if (result == -3) {
+                    } else if (result == sceMcResFullDevice) {
                         error = MC_ERR_CARD_FULL;
-                    } else if (result == -4) {
+                    } else if (result == sceMcResNoEntry) {
                         error = MC_ERR_NO_FILE;
-                    } else if (result == -5) {
-                        error = -0xF5;
-                    } else if (result == -8) {
-                        error = -0xC0;
+                    } else if (result == sceMcResDeniedPermit) {
+                        error = MC_ERR_DENIED;
+                    } else if (result == sceMcResFailReplace) {
+                        error = MC_ERR_REPLACE;
                     } else {
                         error = MC_ERR_NO_CARD;
                     }
-                    mcCompleteCallback(mcCurrentDrive, 0xC, error, 0);
+                    mcCompleteCallback(mcCurrentDrive, MC_DONE_SAVE, error, 0);
                 }
                 break;
-            case 1:
+            case sceMcFuncNoCardInfo:
                 card = &mcPortStatus[mcPollPort];
                 switch (result) {
-                    case 0:
+                    case sceMcResSucceed:
                         if (mcStatusInsertedPort >= 0) {
                             if (card->formatted != 0) {
-                                if (card->type == 2) {
-                                    mcNotifyComplete(mcStatusInsertedPort, 0x12, 0x41, 0);
-                                    mcNotifyComplete(mcStatusInsertedPort, 1, 0, 0);
+                                if (card->type == sceMcTypePS2) {
+                                    mcNotifyComplete(mcStatusInsertedPort, MC_DONE_DETECT, MC_DETECT, 0);
+                                    mcNotifyComplete(mcStatusInsertedPort, MC_DONE_MOUNT, 0, 0);
                                 }
                             } else {
-                                if (card->type == 2) {
-                                    mcNotifyComplete(mcStatusInsertedPort, 0x12, 0x41, 0);
-                                    mcNotifyComplete(mcStatusInsertedPort, 1, MC_ERR_UNFORMATTED, 0);
+                                if (card->type == sceMcTypePS2) {
+                                    mcNotifyComplete(mcStatusInsertedPort, MC_DONE_DETECT, MC_DETECT, 0);
+                                    mcNotifyComplete(mcStatusInsertedPort, MC_DONE_MOUNT, MC_ERR_UNFORMATTED, 0);
                                 }
                             }
                             mcStatusInsertedPort = -1;
-                        } else if (card->lastType == 0 && card->type == 2) {
+                        } else if (card->lastType == sceMcTypeNoCard && card->type == sceMcTypePS2) {
                             sceMcGetInfo(mcPollPort, 0, &card->type, &card->free, &card->formatted);
                             mcStatusInsertedPort = mcPollPort;
                             mcPollPort--;
                         }
                         break;
-                    case -1:
-                    case -2:
-                        if (card->type == 2) {
+                    case sceMcResChangedCard:
+                    case sceMcResNoFormat:
+                        if (card->type == sceMcTypePS2) {
                             sceMcGetInfo(mcPollPort, 0, &card->type, &card->free, &card->formatted);
                             mcStatusInsertedPort = mcPollPort;
                             mcPollPort--;
                         }
                         break;
                     default:
-                        if (card->lastType == 2 && card->type == 0) {
+                        if (card->lastType == sceMcTypePS2 && card->type == sceMcTypeNoCard) {
                             card->type = 0;
                             card->free = 0;
                             card->formatted = 0;
-                            mcNotifyComplete(mcPollPort, 2, 0, 0);
+                            mcNotifyComplete(mcPollPort, MC_DONE_REMOVED, 0, 0);
                         }
                         break;
                 }
                 mcPollPort++;
-                if (mcPollPort >= 2) {
+                if (mcPollPort >= CARD_PORTS) {
                     mcPollPort = 0;
                 }
                 break;
-            case 16:
+            case sceMcFuncNoFormat:
                 if (result < 0) {
-                    mcNotifyComplete(mcCurrentDrive, 3, MC_ERR_NO_CARD, 0);
+                    mcNotifyComplete(mcCurrentDrive, MC_DONE_FORMAT, MC_ERR_NO_CARD, 0);
                 } else {
                     mcPollPort = mcCurrentDrive;
                     mcPortStatus[mcPollPort].formatted = 1;
-                    mcPortStatus[mcPollPort].free = 8000;
+                    mcPortStatus[mcPollPort].free = MC_FORMATTED_CLUSTERS;
                     if (sceMcGetInfo(mcPollPort, 0, &mcPortStatus[mcPollPort].type, &mcPortStatus[mcPollPort].free, &mcPortStatus[mcPollPort].formatted) == 0) {
-                        mcStatusPollWait = 8;
+                        mcStatusPollWait = MC_POLL_FRAMES;
                     }
-                    mcNotifyProgress(mcPollPort, 3, 100, 100);
-                    mcNotifyComplete(mcPollPort, 3, 0, 0);
+                    mcNotifyProgress(mcPollPort, MC_DONE_FORMAT, 100, 100);
+                    mcNotifyComplete(mcPollPort, MC_DONE_FORMAT, 0, 0);
                 }
                 return 0;
-            case 3:
+            case sceMcFuncNoClose:
                 if (result < 0) {
-                    if (result == -2) {
+                    if (result == sceMcResNoFormat) {
                         error = MC_ERR_UNFORMATTED;
-                    } else if (result == -4) {
+                    } else if (result == sceMcResNoEntry) {
                         error = MC_ERR_NO_FILE;
                     } else {
                         error = MC_ERR_NO_CARD;
                     }
-                    mcCompleteCallback(mcCurrentDrive, 0xC, error, 0);
+                    mcCompleteCallback(mcCurrentDrive, MC_DONE_SAVE, error, 0);
                 }
                 break;
         }
-    } else if (status == 0) {
+    } else if (status == sceMcExecRun) {
         mcStatusBusyFrames++;
         switch (cmd) {
-            case 16:
-                if (mcStatusBusyFrames >= 390) {
-                    mcStatusBusyFrames = 390;
+            case sceMcFuncNoFormat:
+                if (mcStatusBusyFrames >= MC_FORMAT_FRAMES) {
+                    mcStatusBusyFrames = MC_FORMAT_FRAMES;
                 }
-                mcNotifyProgress(mcCurrentDrive, 3, mcStatusBusyFrames, 390);
+                mcNotifyProgress(mcCurrentDrive, MC_DONE_FORMAT, mcStatusBusyFrames, MC_FORMAT_FRAMES);
                 return -1;
-            case 5:
+            case sceMcFuncNoRead:
                 if (result >= 0) {
                     if (result == mcReadSize) {
                         sceMcClose(mcReadFd);
@@ -205,28 +209,28 @@ s32 mcOnSyncResult(s32 drive, s32 status, s32 cmd, s32 result) {
                     }
                     return -1;
                 } else {
-                    if (result == -2) {
+                    if (result == sceMcResNoFormat) {
                         error = MC_ERR_UNFORMATTED;
-                    } else if (result == -3) {
-                        error = -0xBF;
-                    } else if (result == -4) {
+                    } else if (result == sceMcResFullDevice) {
+                        error = MC_ERR_READ_SPACE;
+                    } else if (result == sceMcResNoEntry) {
                         error = MC_ERR_NO_FILE;
-                    } else if (result == -5) {
-                        error = -0xF5;
+                    } else if (result == sceMcResDeniedPermit) {
+                        error = MC_ERR_DENIED;
                     } else {
                         error = MC_ERR_NO_CARD;
                     }
-                    mcNotifyProgress(mcCurrentDrive, 0xB, error, 0);
+                    mcNotifyProgress(mcCurrentDrive, MC_DONE_READ, error, 0);
                 }
                 break;
-            case 6:
+            case sceMcFuncNoWrite:
                 if (result >= 0) {
                     if (result == mcReadSize) {
                         sceMcClose(mcReadFd);
-                        mcNotifyProgress(mcCurrentDrive, 0xC, result, mcReadSize);
+                        mcNotifyProgress(mcCurrentDrive, MC_DONE_SAVE, result, mcReadSize);
                         return -1;
                     } else {
-                        mcNotifyProgress(mcCurrentDrive, 0xC, mcSaveProgress, mcReadSize);
+                        mcNotifyProgress(mcCurrentDrive, MC_DONE_SAVE, mcSaveProgress, mcReadSize);
                         mcSaveProgress += mcReadSize / 14;
                         if (mcReadSize < mcSaveProgress) {
                             mcSaveProgress = mcReadSize;
@@ -234,32 +238,32 @@ s32 mcOnSyncResult(s32 drive, s32 status, s32 cmd, s32 result) {
                     }
                     return -1;
                 } else {
-                    if (result == -2) {
+                    if (result == sceMcResNoFormat) {
                         error = MC_ERR_UNFORMATTED;
-                    } else if (result == -3) {
+                    } else if (result == sceMcResFullDevice) {
                         error = MC_ERR_CARD_FULL;
-                    } else if (result == -4) {
+                    } else if (result == sceMcResNoEntry) {
                         error = MC_ERR_NO_FILE;
-                    } else if (result == -5) {
-                        error = -0xF5;
-                    } else if (result == -8) {
-                        error = -0xC0;
+                    } else if (result == sceMcResDeniedPermit) {
+                        error = MC_ERR_DENIED;
+                    } else if (result == sceMcResFailReplace) {
+                        error = MC_ERR_REPLACE;
                     } else {
                         error = MC_ERR_NO_CARD;
                     }
-                    mcCompleteCallback(mcCurrentDrive, 0xC, error, 0);
+                    mcCompleteCallback(mcCurrentDrive, MC_DONE_SAVE, error, 0);
                 }
                 break;
-            case 3:
+            case sceMcFuncNoClose:
                 if (result < 0) {
-                    if (result == -2) {
+                    if (result == sceMcResNoFormat) {
                         error = MC_ERR_UNFORMATTED;
-                    } else if (result == -4) {
+                    } else if (result == sceMcResNoEntry) {
                         error = MC_ERR_NO_FILE;
                     } else {
                         error = MC_ERR_NO_CARD;
                     }
-                    mcCompleteCallback(mcCurrentDrive, 0xC, error, 0);
+                    mcCompleteCallback(mcCurrentDrive, MC_DONE_SAVE, error, 0);
                 }
                 return -1;
         }
@@ -291,7 +295,7 @@ s32 mcNotifyProgress(s32 drive, s32 what, s32 done, s32 size) {
 }
 
 s32 mcNextPollPort(void) {
-    if (++mcPollPort >= 2) {
+    if (++mcPollPort >= CARD_PORTS) {
         mcPollPort = 0;
     }
     return mcPollPort;
