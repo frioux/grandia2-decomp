@@ -1,8 +1,6 @@
 #include "common.h"
 #include "slots.h"
 
-/* Parked: score 885. The unit panels update; only the merged tail of the two slide cases differs. */
-
 typedef struct {
     s32 state;
     f32 level;
@@ -51,18 +49,18 @@ typedef struct {
 
 extern Unit001342B8 D_00161B18_[] asm("btlUnits");
 extern Vital001342B8 D_00161C3C[];
-extern Panel001342B8 D_16F670[];
+extern Panel001342B8 D_0016F670[];
 extern s32 D_00165DE8[];
 extern s32 D_001656DC;
 extern f32 D_001656D0;
-extern Shared001342B8 D_16F940;
+extern Shared001342B8 D_0016F940;
 extern void func_00134150(Fade001342B8 *, s32);
 extern void func_00134198(Fade001342B8 *, f32);
 extern f32 fabsf(f32);
 
 #define BAR(bar, value, max)                        \
     if (max > 0) {                                  \
-        r = (f32) value / (f32) max;                \
+        r = (f32)value / (f32)max;                \
         d = bar - r;                                \
         if (fabsf(d) < 0.01f) {                     \
             bar = r;                                \
@@ -73,22 +71,19 @@ extern f32 fabsf(f32);
         }                                           \
     }
 
+/* Moves the party's panels: their places, bars and status icons. */
 void func_001342B8(void) {
     Panel001342B8 *panel;
     Vital001342B8 *vital;
     s32 i;
     s32 status;
     f32 t;
-    f32 dx;
+    f32 tb;
     f32 tx;
-    f32 ty;
-    f32 dy;
-    f32 r;
-    f32 d;
     f32 step;
     f32 at;
 
-    for (i = 0, panel = D_16F670; i < 4; i++, panel++) {
+    for (i = 0, panel = D_0016F670; i < 4; i++, panel++) {
         if (D_00161B18_[i].state >= 2) {
             switch (panel->state) {
             case 0:
@@ -123,13 +118,12 @@ void func_001342B8(void) {
             case 16:
                 if (panel->count < 16) {
                     tx = i * 160.0f + 8.0f;
-                    ty = 32.0f;
                     if (panel->count == 0) {
                         panel->shown = 1.0f;
                     }
                     t = ++panel->count * 0.0625f;
                     panel->x = panel->from_x + (tx - panel->from_x) * t;
-                    panel->y = panel->from_y + (ty - panel->from_y) * t;
+                    panel->y = panel->from_y + (32.0f - panel->from_y) * t;
                 } else if (panel->count == 16) {
                     panel->count = 17;
                     panel->y = 32.0f;
@@ -141,11 +135,10 @@ void func_001342B8(void) {
                     if (panel->count == 0) {
                         panel->shown = 1.0f;
                     }
-                    dx = 136.0f - panel->from_x;
-                    dy = 32.0f - panel->from_y;
-                    t = ++panel->count * 0.0625f;
-                    panel->x = panel->from_x + dx * t;
-                    panel->y = panel->from_y + dy * t;
+                    tx = 136.0f;
+                    tb = ++panel->count * 0.0625f;
+                    panel->x = panel->from_x + (tx - panel->from_x) * tb;
+                    panel->y = panel->from_y + (32.0f - panel->from_y) * tb;
                 } else if (panel->count == 16) {
                     panel->x = 136.0f;
                     panel->y = 32.0f;
@@ -179,9 +172,9 @@ void func_001342B8(void) {
             }
             vital = &D_00161C3C[i];
             BAR(panel->hp, vital->hp, vital->hp_max)
-            BAR(panel->mp, vital->mp, vital->mp_max)
-            BAR(panel->sp, vital->sp, vital->sp_max)
-            status = D_00161B18_[i].status;
+                BAR(panel->mp, vital->mp, vital->mp_max)
+                BAR(panel->sp, vital->sp, vital->sp_max)
+                status = D_00161B18_[i].status;
             func_00134150(&panel->icons[0], status & 0x80);
             func_00134150(&panel->icons[1], status & 1);
             func_00134150(&panel->icons[2], status & 0x10);
@@ -206,8 +199,7 @@ void func_001342B8(void) {
             if (panel->icons[7].state > 0) {
                 at += 1.0f;
             }
-            step = (1.0f - (5.0f - at) / 5.0f) * 10.0f;
-            step = 24.0f - step;
+            step = 10.0f; step *= 1.0f - (5.0f - at) / 5.0f; step = 24.0f - step;
             at = 0.0f;
             func_00134198(&panel->icons[0], at);
             func_00134198(&panel->icons[1], at);
@@ -231,11 +223,11 @@ void func_001342B8(void) {
             func_00134198(&panel->icons[7], at);
             if (D_00165DE8[i] > 0) {
                 if (!(D_00165DE8[i] & 1)) {
-                    panel->jitter_x = ((f32) syRand() * 0.000030517578125f - 0.5f) * (f32) D_00165DE8[i] * 0.625f;
+                    panel->jitter_x = ((f32)syRand() * 0.000030517578125f - 0.5f) * (f32)D_00165DE8[i] * 0.625f;
                     if (D_00165DE8[i] & 2) {
-                        panel->jitter_y = (f32) -D_00165DE8[i] * 0.25f;
+                        panel->jitter_y = (f32)-D_00165DE8[i] * 0.25f;
                     } else {
-                        panel->jitter_y = (f32) D_00165DE8[i] * 0.25f;
+                        panel->jitter_y = (f32)D_00165DE8[i] * 0.25f;
                     }
                 }
                 if (--D_00165DE8[i] <= 0) {
@@ -245,34 +237,34 @@ void func_001342B8(void) {
         }
     }
     if (D_001656DC == 0) {
-        switch (D_16F940.state) {
+        switch (D_0016F940.state) {
         case 0:
-            D_16F940.level = D_001656D0 * 0.01f;
-            if (0.9f < D_16F940.level) {
-                D_16F940.level = 1.0f;
+            D_0016F940.level = D_001656D0 * 0.01f;
+            if (0.9f < D_0016F940.level) {
+                D_0016F940.level = 1.0f;
             } else {
-                D_16F940.level *= 1.1111112f;
+                D_0016F940.level *= 1.1111112f;
             }
-            D_16F940.scroll += D_16F940.level * 0.125f + 0.03125f;
-            while (8.0f < D_16F940.scroll) {
-                D_16F940.scroll -= 8.0f;
+            D_0016F940.scroll += D_0016F940.level * 0.125f + 0.03125f;
+            while (8.0f < D_0016F940.scroll) {
+                D_0016F940.scroll -= 8.0f;
             }
             break;
         case 1:
-            if (D_16F940.level < 1.0f) {
-                D_16F940.level += 0.03125f;
-                if (1.0f < D_16F940.level) {
-                    D_16F940.level = 1.0f;
+            if (D_0016F940.level < 1.0f) {
+                D_0016F940.level += 0.03125f;
+                if (1.0f < D_0016F940.level) {
+                    D_0016F940.level = 1.0f;
                 }
             }
             break;
         case 2:
             break;
         case 3:
-            D_16F940.level -= 0.015625f;
-            if (D_16F940.level <= 0.0f) {
-                D_16F940.level = 0.0f;
-                D_16F940.state = 0;
+            D_0016F940.level -= 0.015625f;
+            if (D_0016F940.level <= 0.0f) {
+                D_0016F940.level = 0.0f;
+                D_0016F940.state = 0;
             }
             break;
         }

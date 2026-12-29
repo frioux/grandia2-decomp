@@ -53,14 +53,14 @@ void func_0010A8F0(void) {
     s32 i;
 
     for (i = 0; i < 7; i++, member++) {
-
         if (member->hp > 0) {
             ADD(member->experience, btlReward, 9999999);
             if (member->level < 99) {
                 next = D_00161B08[0] + member->level + i * 99;
                 while (member->level < 99 && member->experience >= next->experience) {
-                    member->level++;ADD(member->maxHp, next->gain4, 9999)
-                        ADD(member->stat20, next->gain[0], 999);
+                    member->level++;
+                    ADD(member->maxHp, next->gain4, 9999);
+                    ADD(member->stat20, next->gain[0], 999);
                     ADD(member->stat24, next->gain[1], 999);
                     ADD(member->stat28, next->gain[2], 999);
                     ADD(member->stat2A, next->gain[3], 999);
@@ -69,9 +69,8 @@ void func_0010A8F0(void) {
                     ADD(member->stat30, next->gain[6], 999);
                     ADD(member->stat32, next->gain[7], 999);
                     ADD(member->special, next->gainLevel, 6);
-
-                    next++; }
-
+                    next++;
+                }
                 if (member->level < 99) {
                     member->toNext = next->experience - member->experience;
                 } else {

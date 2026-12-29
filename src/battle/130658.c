@@ -1,4 +1,3 @@
-/* Parked: score 970. Register choice in the ring loops, the loop test of k, the vertex add. */
 #include "common.h"
 #include "slots.h"
 #pragma oldas
@@ -39,7 +38,7 @@ typedef struct {
     Colour00130658 end_colour;  /* +0x2C */
 } Trail00130658;
 
-extern Trail00130658 *D_16F2E8[];
+extern Trail00130658 *D_0016F2E8[];
 extern void *func_0010F410(s32);
 extern void BattleFree(void *);
 
@@ -48,13 +47,17 @@ extern void BattleFree(void *);
 #define TURN (*(void (**)(s32, Vec00130658 *, Vertex00130658 *)) njCalcPointSlot)
 #define DRAW (*(void (**)(Vertex00130658 *, s32)) njDrawPolygon3DExSetDataSlot)
 
-#define SAMPLE(s, n) s = (Sample00130658 *) ((n) * 24 + (s32) trail->samples)
-static inline void Add(Vertex00130658 *d, Vec00130658 *p) {
-    d->x += p->x;
-    d->y += p->y;
-    d->z += p->z;
-}
-#define ADD(v, sample) Add(v, &sample->position)
+/* Adds a point to another, axis by axis. */
+#define ADD_POINT(to, from) \
+    *to++ += *from++;       \
+    *to++ += *from++;       \
+    *to++ += *from++
+
+#define SAMPLE(s, n) s = (Sample00130658 *)((n) * 24 + (s32)trail->samples)
+#define POP (*(s32 (**)(void)) njPopMatrixExSlot)
+
+/* Draws the trails: a tube through each one's samples, thinning and fading
+   from the newest to the oldest. */
 void func_00130658(void) {
     Vec00130658 point;
     Vec00130658 ring;
@@ -68,6 +71,8 @@ void func_00130658(void) {
     Trail00130658 *trail;
     Vertex00130658 *vertices;
     Vertex00130658 *v;
+    Vertex00130658 *v_b;
+    s32 index_b;
     Sample00130658 *sample;
     Colour00130658 first;
     Colour00130658 colour;
@@ -75,9 +80,14 @@ void func_00130658(void) {
     f32 radius;
     s32 angle;
     s32 sides;
+    Sample00130658 *samples;
+    f32 *to;
+    f32 *to_b;
+    f32 *walk;
+    f32 *walk2;
 
     for (i = 0; i < 16; i++) {
-        trail = D_16F2E8[i];
+        trail = D_0016F2E8[i];
         if (trail == NULL) {
             continue;
         }
@@ -87,7 +97,8 @@ void func_00130658(void) {
         PUSH();
         njUnitMatrix(0);
         SAMPLE(sample, trail->head);
-        if (njSqrt(sample->direction.x * sample->direction.x + sample->direction.z * sample->direction.z) >= 1.0f) {
+        if (njSqrt(sample->direction.x * sample->direction.x + sample->direction.z * sample->direction.z)
+            >= 1.0f) {
             SAMPLE(sample, trail->head);
             yaw = atan2f(sample->direction.x, sample->direction.z) * 65536.0 / 6.283184;
         }
@@ -97,15 +108,16 @@ void func_00130658(void) {
         first.c.a = first.c.a * *trail->alpha;
         point.y = 0.0f;
         for (j_b = sides = trail->sides; j_b >= 0; j_b--) {
-            point.x = (f32) trail->radius * njSin((j_b << 16) / trail->sides);
-            point.z = (f32) trail->radius * njCos((j_b << 16) / trail->sides);
-            v = &vertices[j_b * 2];
-            TURN(0, &point, v);
-            SAMPLE(sample, trail->head);
-            v->colour = first.all;
-            ADD(v, sample);
+            point.x = (f32)trail->radius * njSin((j_b << 16) / trail->sides);
+            point.z = (f32)trail->radius * njCos((j_b << 16) / trail->sides);
+            v_b = &vertices[j_b * 2];
+            TURN(0, &point, v_b);
+            walk = (f32 *)&trail->samples[trail->head];
+            to = &v_b->x;
+            v_b->colour = first.all;
+            ADD_POINT(to, walk);
         }
-        njPopMatrixEx();
+        POP();
         for (k = 1; k < trail->count; k++) {
             PUSH();
             njUnitMatrix(0);
@@ -114,7 +126,8 @@ void func_00130658(void) {
                 index += trail->size;
             }
             SAMPLE(sample, index);
-            if (njSqrt(sample->direction.x * sample->direction.x + sample->direction.z * sample->direction.z) >= 1.0f) {
+            if (njSqrt(sample->direction.x * sample->direction.x + sample->direction.z * sample->direction.z)
+                >= 1.0f) {
                 s32 turn = atan2f(trail->samples[index].direction.x, trail->samples[index].direction.z) * 65536.0 / 6.283184;
 
                 if (((turn - yaw + 0x4000) & 0xFFFF) > 0x7FFF) {
@@ -124,7 +137,7 @@ void func_00130658(void) {
             }
             ROTY(0, yaw);
             njRotateX(0, acosf(trail->samples[index].direction.y) * 65536.0 / 6.283184);
-            t = (f32) k / (f32) (trail->count - 1);
+            t = (f32)k / (f32)(trail->count - 1);
             colour.c.a = ((trail->end_colour.c.a - trail->colour.c.a) * t + trail->colour.c.a) * *trail->alpha;
             colour.c.r = (trail->end_colour.c.r - trail->colour.c.r) * t + trail->colour.c.r;
             colour.c.g = (trail->end_colour.c.g - trail->colour.c.g) * t + trail->colour.c.g;
@@ -138,15 +151,14 @@ void func_00130658(void) {
                 ring.z = radius * njCos(angle + flip);
                 v = &vertices[j * 2] + (k & 1);
                 TURN(0, &ring, v);
-                index = trail->head - k;
-                sample = &trail->samples[index];
-                if (index < 0) {
-                    sample = &trail->samples[index + trail->size];
-                }
+                samples = trail->samples;
+                index_b = trail->head - k;
+                walk2 = (f32 *)(index_b >= 0 ? &samples[index_b] : &samples[index_b + trail->size]);
+                to_b = &v->x;
                 v->colour = colour.all;
-                ADD(v, sample);
+                ADD_POINT(to_b, walk2);
             }
-            njPopMatrixEx();
+            POP();
             DRAW(vertices, (trail->sides + 1) << 1);
         }
         BattleFree(vertices);
