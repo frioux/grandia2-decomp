@@ -1,5 +1,6 @@
 #include "common.h"
 #include "field_item.h"
+#include "slots.h"
 
 extern s32 gMenuLabelTexts[];
 extern void *gMenuTextTexList;
@@ -22,7 +23,7 @@ void MenuBuildItemLists(s32 flag) {
     s8 *held;
     s32 i;
     gMenuEntryListCounts[0] = (gMenuEntryListCounts[1] = (gMenuEntryListCounts[2] = (gMenuEntryListCounts[3] = (gMenuEntryListCounts[4] = (gMenuEntryListCounts[5] = 0)))));
-((s32 (*)(void *, s32, s32)) *((s32 *) 0x10199C))(gMenuEntryLists, 0, 0x1800);
+((s32 (*)(void *, s32, s32)) *(s32 *)memsetSlot)(gMenuEntryLists, 0, 0x1800);
     held = ((s8 *) save) + 0x24;
     for (i = 1; i < 0x320; i++) {
         item++;

@@ -45,7 +45,7 @@ void DebugSaveTotalsInput(void) {
     SaveStatus *save;
     s32 step;
     s32 n;
-    s32 temp;
+    s32 column;
     save = gSaveData;
     if (!(gFieldPad->held & PAD_Y)) {
         if (gFieldPad->pressed & PAD_X) {
@@ -69,8 +69,8 @@ void DebugSaveTotalsInput(void) {
         if (gDebugCursor.column >= counts.digits[gDebugCursor.line]) {
             gDebugCursor.column = counts.digits[gDebugCursor.line] - 1;
         }
-        temp = gDebugCursor.column + 1;
-        n = counts.digits[gDebugCursor.line] - temp;
+        column = gDebugCursor.column + 1;
+        n = counts.digits[gDebugCursor.line] - column;
         step = Pow10(n);
 
         if (gFieldPad->pressed & PAD_DOWN) {
