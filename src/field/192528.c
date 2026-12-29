@@ -4,7 +4,7 @@
 void ScriptVarWrite(u8 width, u16 offset, u32 value);
 
 /* Variable 0x120 = whether the party has item `index`. */
-void SaveCountTest(s16 index) {
+void SaveItemTest(s16 index) {
     if (gSaveData->itemCount[index]) {
         ScriptVarWrite(2, 0x120, 1);
     } else {
@@ -29,6 +29,6 @@ void SaveCountRemove(s16 index) {
 }
 
 /* Variable 0x120 = the party's gold. */
-void SaveWordToVar(void) {
+void SaveGoldToVar(void) {
     ScriptVarWrite(2, 0x120, gSaveData->gold);
 }

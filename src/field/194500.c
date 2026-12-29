@@ -65,7 +65,7 @@ u8 *EvtScnrReadU16(u8 *p, u16 *value);
 u8 *EvtScnrReadU32(u8 *p, s32 *value);
 u8 *EvtScnrOpFlag(u8 *p);
 s32 ScriptVarRead(s32 width, s32 var);
-void SaveWordToVar(void);
+void SaveGoldToVar(void);
 void MsgPlayChannelSound(u8 channel, s16 sound, u8 volume);
 void MsgPortraitSet(u8 face, u8 side);
 void MsgPageBreak(void);
@@ -73,8 +73,8 @@ void MsgNewLine(void);
 void MsgCodeWinNotice(void);
 void MsgNextSpeaker();
 void MsgArrowShow(u16 kind, u16 where);
-void SaveWordAdd(s32 value);
-void SaveWordSub(s32 value);
+void SaveGoldAdd(s32 value);
+void SaveGoldSub(s32 value);
 void MsgBoxTextClear(void);
 void MsgChoiceBegin(void);
 u8 *MsgEventBoxBegin(u8 *p);
@@ -196,13 +196,13 @@ void MsgPageCode(u8 code, u16 next) {
         }
         switch (arg[0]) {
         case 0:
-            SaveWordToVar();
+            SaveGoldToVar();
             break;
         case 1:
-            SaveWordAdd(number[0]);
+            SaveGoldAdd(number[0]);
             break;
         case 2:
-            SaveWordSub(number[0]);
+            SaveGoldSub(number[0]);
             break;
         case 3: {
             s32 i;

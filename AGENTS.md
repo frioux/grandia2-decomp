@@ -230,6 +230,9 @@ lost (again with `--lost`) and leaves the merge uncommitted.
 A struct that several files use goes in a header, not in each file:
 `include/battle.h` (units, cameras, sparks), `field_occ.h` (occasion actions),
 `field_chr.h`, `field_gph.h`, `field_mappath.h`, `field_pad.h`,
+`field_party.h` (party members on the field), `field_member.h` (saved member
+records), `field_save.h`, `field_item.h`, `field_skill.h`, `field_card.h`
+(memory card list), `field_partypick.h`, `field_menu_state.h` (menu cursors),
 `snd_manager.h` and `sce_*.h` (Sony's library structures). Look there before
 declaring one, and keep a local variant only when a file does not match with
 the shared one.
