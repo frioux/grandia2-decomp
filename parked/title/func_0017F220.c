@@ -1,4 +1,4 @@
-// Parked: score 5120. Register allocation differs throughout. func_0017F7A8 is the same code.
+// Parked: score 3085. Register allocation differs throughout. func_0017F7A8 is the same code.
 #include "common.h"
 
 extern u16 D_00187B70;
@@ -27,12 +27,19 @@ void func_0017F220(u16 code, s32 stride, s32 x, s32 y) {
     s32 n;
     s32 i;
     u8 bits;
+    s32 temp_new;
     D_0018EFA0 = 0;
     if (code == 0x20) {
-        cols = 0xC;
+        do {
+            cols = 0xC;
+        }
+        while (0);
         size = 0x120;
     } else {
-        cols = 0x18;
+        do {
+            cols = 0x18;
+        }
+        while (0);
         size = 0x240;
     }
     D_00187B70 = 0;
@@ -120,21 +127,25 @@ void func_0017F220(u16 code, s32 stride, s32 x, s32 y) {
     } else {
         glyph = D_0018BA98 + ((code - 0x20) * (size >> 3));
     }
-    col = 0;
     n = 0;
+    col = 0;
+    do {
+    }
+    while (0);
     keep[0] = stride;
+    temp_new = y * stride;
     if (D_00187B76 & 2) {
         base = D_0018BA94;
-        dst = (base + (y * stride)) + x;
+        dst = (base + temp_new) + x;
         limit = D_0018EFA4;
     } else
         if (D_0018EFA0 == 1) {
         base = D_0018BA90;
-        dst = (base + (y * stride)) + x;
+        dst = (base + temp_new) + x;
         limit = D_0018BA94;
     } else {
         base = D_0018BA8C;
-        dst = (base + (y * stride)) + x;
+        dst = (base + temp_new) + x;
         limit = D_0018BA90;
     }
     switch (D_00187B74) {
@@ -173,7 +184,10 @@ void func_0017F220(u16 code, s32 stride, s32 x, s32 y) {
                                 dst[-stride] = 0xF000;
                             }
                             if (dst[stride] != D_00187B70) {
-                                dst[stride] = 0xF000;
+                                do {
+                                    dst[stride] = 0xF000;
+                                }
+                                while (0);
                             }
                         }
                         case 0:
@@ -193,12 +207,15 @@ void func_0017F220(u16 code, s32 stride, s32 x, s32 y) {
                 col++;
                 dst++;
                 shade++;
-                under++;
+                do {
+                    under++;
+                }
+                while (0);
                 if (col >= cols) {
                     col = 0;
-                    shade = (shade - cols) + stride;
-                    under = (under - cols) + stride;
-                    dst = (dst - cols) + stride;
+                    shade = ((u16 *) (((u8 *) shade) - cols)) + stride;
+                    under = ((u16 *) (((u8 *) under) - cols)) + stride;
+                    dst = ((u16 *) (((u8 *) dst) - cols)) + stride;
                 }
             }
         }

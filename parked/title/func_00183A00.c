@@ -1,4 +1,4 @@
-// Parked: score 505. The fields of the transfer request and the pointers of the last loop are set up in another order.
+// Parked: score 461. The fields of the transfer request and the pointers of the last loop are set up in another order.
 #include "common.h"
 
 typedef struct  {
@@ -53,7 +53,7 @@ s32 func_00183A00(void) {
         dma.data = data;
         dma.size = file->size;
         dma.addr = -1;
-        (*((s32 (**)(File183A00 *, s32)) 0x100398))(file, data);
+        (*((s32 (**)()) 0x100398))(file);
         (*((s32 (**)(Dma183A00 *)) 0x102220))(&dma);
         (*((void (**)(File183A00 *)) 0x100308))(file);
         for (i = 0; i < 0x14; i++) {

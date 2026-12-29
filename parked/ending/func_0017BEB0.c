@@ -1,4 +1,4 @@
-// Parked: score 550.
+// Parked: score 535.
 #include "common.h"
 
 typedef struct  {
@@ -102,6 +102,9 @@ s32 func_0017BEB0(void) {
         slot->unk6 = 0;
     }
     D_0017FBC0.entryCount = 0x10;
+    do {
+    }
+    while (0);
     for (i = 0; i < 0x10; i++) {
         D_0017FBC0.entries[i].key = -1;
         D_0017FBC0.entries[i].unk2 = 0;

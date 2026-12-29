@@ -43,6 +43,9 @@ void func_0017D278(void) {
         uv[1][0] = 0xFF;
     }
     uv[1][1] = 0;
+    do {
+    }
+    while (0);
     uv[2][0] = 0xFF;
     uv[2][1] = 0xFF;
     uv[3][0] = 0;

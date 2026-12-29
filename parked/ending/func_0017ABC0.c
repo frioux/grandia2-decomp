@@ -1,4 +1,4 @@
-// Parked: score 1750.
+// Parked: score 1735.
 #include "common.h"
 
 typedef struct  {
@@ -121,7 +121,7 @@ void func_0017ABC0(u16 code, s32 stride, s32 x, s32 y) {
             break;
     }
     if (code >= 0x100) {
-        glyph = (D_0018287C + (((code & 0xFF) - 0x20) * (total >> 3))) + ((((code & 0xF00) >> 8) + 1) * ((total >> 3) * 0xD0));
+        glyph = (D_0018287C + (((code & 0xFF) - 0x20) * (total >> 3))) + (((total >> 3) * 0xD0) * (((code & 0xF00) >> 8) + 1));
     } else {
         glyph = D_0018287C + ((code - 0x20) * (total >> 3));
     }
@@ -135,6 +135,9 @@ void func_0017ABC0(u16 code, s32 stride, s32 x, s32 y) {
         dst = (base + y) + x;
     } else
         if (D_00183184 == 1) {
+        do {
+        }
+        while (0);
         base = D_00182874;
         limit = D_00182878;
         dst = (base + y) + x;
