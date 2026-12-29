@@ -1,11 +1,10 @@
-/* Parked: score 465. */
 #include "common.h"
 #include "slots.h"
 
 typedef struct {
     s16 state;
     s16 error;
-    s32 result;
+    u32 result;
     u8 unk8[8];
     s32 unk10;
     u8 unk14[0x38];
@@ -37,6 +36,7 @@ s32 CardOperationCallback(s32 port, s32 op, s32 arg) {
             }
             card->result = 0;
         } else {
+            card->error = 0;
             card->result = 0xFFFFFF03;
         }
         break;
