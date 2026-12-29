@@ -12,7 +12,7 @@
 typedef struct {
     u8 pad0[0x22];
     u16 totalClusters; /* inferred: the second figure of the screen's "a / b" */
-    u8 pad24[2];
+    u16 roomClusters;  /* what the boot's check compares (0x24) */
     u16 freeClusters;  /* inferred: compared with the room a save needs */
     u8 pad28[0x10];
 } CardDiskInfo; /* 0x38 bytes */
