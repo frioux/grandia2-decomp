@@ -1,14 +1,14 @@
 #include "common.h"
 
 extern void FldMoveCmdFree(void *);
-extern void func_001F6B40(void *);
-extern void func_001F6CD0(void *);
-extern void func_001F70A0(void *);
-extern void func_001F7310(void *);
+extern void FldMoveCmdUpdateGlobal1(void *);
+extern void FldMoveCmdUpdateGlobal2(void *);
+extern void FldMoveCmdUpdateGlobal3(void *);
+extern void FldMoveCmdUpdateGlobal4(void *);
 extern u8 gFieldMenuOpen;
 extern void *fldMoveCmdGlobalList;
 
-void func_001F7510(void) {
+void FldMoveCmdGlobalUpdate(void) {
     s8 temp_v1;
     void *temp_v0;
     void *var_s0;
@@ -20,21 +20,21 @@ void func_001F7510(void) {
             temp_v1 = *((s8 *) (((u8 *) var_s0) + 2));
             switch (temp_v1) {
                 case 1:
-                    func_001F6B40(var_s0);
+                    FldMoveCmdUpdateGlobal1(var_s0);
                     break;
                 case 2:
                     if (gFieldMenuOpen == 0) {
-                    func_001F6CD0(var_s0);
+                    FldMoveCmdUpdateGlobal2(var_s0);
                 }
                     break;
                 case 3:
                     if (gFieldMenuOpen == 0) {
-                    func_001F70A0(var_s0);
+                    FldMoveCmdUpdateGlobal3(var_s0);
                 }
                     break;
                 case 4:
                     if (gFieldMenuOpen == 0) {
-                    func_001F7310(var_s0);
+                    FldMoveCmdUpdateGlobal4(var_s0);
                 }
                     break;
             }
@@ -106,7 +106,7 @@ void FldObjMoveCmdAppend(Owner *owner, Node *node) {
     node->next = NULL;
 }
 
-void func_001F7710(Node *parent, Node *node) {
+void FldObjMoveCmdAppendDirect(Node *parent, Node *node) {
     Node *next;
 
     if (parent->child == NULL) {

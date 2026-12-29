@@ -47,9 +47,9 @@ void FldMoveCmdGlobalAdd12(s32, f32);
 s32 SndAlloc(s32);
 void SndPlay(s32, s32);
 void FldInputLockSet(s32, s32);
-void func_001F78D0(ExitChr *, f32 *, s32, f32);
+void FldObjMoveToDirect(ExitChr *, f32 *, s32, f32);
 
-void func_001E7B30(OccEntry *o) {
+void OccMapJumpForwardStart(OccEntry *o) {
     OccExit *s = (OccExit *)((u8 *)(o) + 0x20);
     ExitChr *e;
     s32 type;
@@ -149,6 +149,6 @@ void func_001E7B30(OccEntry *o) {
         break;
     }
     if (s->dir != 0) {
-        func_001F78D0(e, pos, 0, 10.0f);
+        FldObjMoveToDirect(e, pos, 0, 10.0f);
     }
 }

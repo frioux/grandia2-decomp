@@ -62,7 +62,7 @@ void FldLensFlareGet(s16 *, s16 *, f32 *, f32 *);
 s32 SndAlloc(s16);
 void SndPlay(s32, s16);
 
-void func_001E8058(OccEntry *o) {
+void OccMoveForwardStart(OccEntry *o) {
     OccMove *s = (OccMove *)((u8 *)(o) + 0x20);
     void *m;
     MovePos *p;

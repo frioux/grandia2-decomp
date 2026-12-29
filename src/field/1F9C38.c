@@ -15,7 +15,7 @@ extern void FieldMonsterContact();
 extern void FieldTalk();
 extern void func_001F6340();
 extern void func_001F6620();
-extern void func_001F7510();
+extern void FldMoveCmdGlobalUpdate();
 extern s32 MsgBlocksPlay();
 extern s32 FieldErrorGet();
 extern void FldObjClearAllMoves();
@@ -49,7 +49,7 @@ void FieldPlayFrame(void) {
         func_001F6620();
         func_001F6340();
         ChrTenantUpdate();
-        func_001F7510();
+        FldMoveCmdGlobalUpdate();
         ParticleDrawAll();
         if (D_00239424 != 0) {
             SndUpdateEmitters();

@@ -46,9 +46,9 @@ void MemberEquip(TrapStat *, s32, s32, s32);
 void FldMoveCmdGlobalAdd22(s32, s32);
 s32 SndAlloc(s32);
 void SndPlay(s32, s32);
-void func_001F7988(void *, f32 *, s32, f32);
+void FldObjMoveVelocityDirect(void *, f32 *, s32, f32);
 
-void func_001EDB90(OccEntry *o) {
+void OccTrapForward(OccEntry *o) {
     OccTrap *s = (OccTrap *)((u8 *)(o) + 0x20);
     s32 hit[4];
     s32 i;
@@ -186,7 +186,7 @@ void func_001EDB90(OccEntry *o) {
             cs = njCos(ang);
             v[0] = x;
             v[2] = cs * v[2];
-            ((void (*)(void *, f32 *, f32, s32))func_001F7988)(c, v, spd, k);
+            ((void (*)(void *, f32 *, f32, s32))FldObjMoveVelocityDirect)(c, v, spd, k);
         }
     }
 }

@@ -25,7 +25,7 @@ void *FldObjGet(s32);
 void OccEnd(OccEntry *);
 void ChrModelSwapTexture(void *, s32, s32, s32);
 
-void func_001EFBD8(OccEntry *o) {
+void OccFrameAnimForwardStart(OccEntry *o) {
     OccAnim *s = (OccAnim *)((u8 *)(o) + 0x20);
     void *m = FldObjGet(((OccAnim *)((u8 *)(o) + 0x20))->id);
     s32 first;

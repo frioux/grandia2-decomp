@@ -377,7 +377,7 @@ void *ChrTenantGet(s16);
 void *PartyGetMemberById(s16);
 void *PartyMemberGet(s16);
 void FldObjMoveTo(void *, f32 *, s32, f32);
-void func_001F78D0(void *, f32 *, s32, f32);
+void FldObjMoveToDirect(void *, f32 *, s32, f32);
 void OccWake(s16);
 void OccsWake(s16);
 
@@ -451,7 +451,7 @@ void OccPathForward(OccEntry *o) {
                 c->pos[1] = v[1];
                 c->pos[2] = v[2];
             } else {
-                func_001F78D0(t, v, 0, 8000.0f);
+                FldObjMoveToDirect(t, v, 0, 8000.0f);
             }
         }
         break;

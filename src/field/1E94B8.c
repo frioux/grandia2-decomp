@@ -79,7 +79,7 @@ static inline s32 DegToAng(f32 x) {
     return (s32)((double)x * 65536.0 / 360.0);
 }
 
-void func_001E94B8(OccEntry *o) {
+void OccRotateForward(OccEntry *o) {
     RotChr *c;
     OccRot *s = (OccRot *)((u8 *)(o) + 0x20);
     Vec4 v;

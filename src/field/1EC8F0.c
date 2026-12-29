@@ -47,7 +47,7 @@ MotChr *PartyMemberGet(s16);
 void ChrObjSetMotionFrameOccOp(MotModel *, f32);
 void ChrObjSetFlagsOccOp(MotModel *, s32, s32);
 
-void func_001EC8F0(OccEntry *o) {
+void OccMotionForward(OccEntry *o) {
     OccMot *s = (OccMot *)((u8 *)(o) + 0x20);
     MotModel *m;
     MotChr *e;

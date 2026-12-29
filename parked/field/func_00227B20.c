@@ -18,7 +18,7 @@ extern s32 D_0023B2BC;
 extern Actor *PartyMemberGet(s32);
 extern Actor *PartyGetMemberById(s32);
 extern void VecRotateY();
-extern void func_001F78D0(Actor *, Vec *, s32, f32);
+extern void FldObjMoveToDirect(Actor *, Vec *, s32, f32);
 extern void ChrObjSetMotionNumberGuest(s32, s32);
 extern void func_00227AD0();
 
@@ -70,7 +70,7 @@ s32 func_00227B20(Vec *from, s32 unused, s32 step) {
     pos.x += offset.x;
     pos.y += offset.y;
     pos.z += offset.z;
-    func_001F78D0(actor, &pos, 0, 80000.0f);
+    FldObjMoveToDirect(actor, &pos, 0, 80000.0f);
     D_0023B2BC = step;
     return 0;
 }

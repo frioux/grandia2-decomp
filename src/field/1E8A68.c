@@ -70,7 +70,7 @@ typedef union VecU {
     s16 h[6];
 } VecU;
 
-void func_001E8A68(OccEntry *o) {
+void OccMoveBackward(OccEntry *o) {
     OccMove *s = (OccMove *)((u8 *)(o) + 0x20);
     Vec4 v;
     Vec4 eye1;

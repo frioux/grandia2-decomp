@@ -31,7 +31,7 @@ void MsgRequest(u16, s32);
 MsgChr *PartyMemberGet(s32);
 f32 FldCalcYaw(f32 *, f32 *);
 
-void func_001E7A70(OccEntry *o) {
+void OccScriptForward(OccEntry *o) {
     OccMsg *s = (OccMsg *)((u8 *)(o) + 0x20);
     MsgChr *e;
     s32 unused[4];

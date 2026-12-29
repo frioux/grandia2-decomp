@@ -63,7 +63,7 @@ void func_0022C0A8(void);
 void func_0022FAE0(void);
 OnceFlags *PartyGetState(void);
 
-void func_001F0638(OccEntry *o) {
+void OccStateSetForwardStart(OccEntry *o) {
     OccOnce *s = (OccOnce *)((u8 *)(o) + 0x20);
     s32 i;
     OnceChr *e;

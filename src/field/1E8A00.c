@@ -3,7 +3,7 @@
 extern s32 SndAlloc(s16);
 extern void SndPlay(s32, s16);
 
-void func_001E8A00(u16 *arg0) {
+void OccMoveBackwardStart(u16 *arg0) {
     s16 temp_a0;
     void *temp_s0;
     temp_s0 = (u16 *) (((u8 *) arg0) + 0x20);

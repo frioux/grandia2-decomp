@@ -32,7 +32,7 @@ void FieldDebugToggle(void) {
 extern void SndUpdateSlots(void);
 extern void MenuApplyScreenOffset(void);
 extern void FieldDebugMenu(void);
-extern void func_001F7510(void);
+extern void FldMoveCmdGlobalUpdate(void);
 extern void FieldSoftReset(void);
 extern void FieldStateBoot(void);
 extern s32 FieldStateMapChange(void);
@@ -90,7 +90,7 @@ s32 FieldFrameTick(void) {
         break;
     case 3:
         FieldStateBattle();
-        func_001F7510();
+        FldMoveCmdGlobalUpdate();
         break;
     case 4:
         break;

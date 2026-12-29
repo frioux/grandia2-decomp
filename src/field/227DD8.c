@@ -32,7 +32,7 @@ typedef struct {
 extern Actor *PartyMemberGet(s32);
 extern Actor *PartyGetMemberById(s32);
 extern void VecRotateY(Vec *, s32);
-extern void func_001F78D0(Actor *, Vec *, s32, f32);
+extern void FldObjMoveToDirect(Actor *, Vec *, s32, f32);
 extern void ObjMoveToGuest(Motion *, Vec *);
 extern void ChrObjSetMotionNumberGuest(Motion *, s32);
 extern void ChrObjSetMotionFrameGuest(Motion *, f32);
@@ -70,7 +70,7 @@ void func_00227DD8(s32 step) {
         pos.x += leader->model->position.x;
         pos.y += leader->model->position.y;
         pos.z += leader->model->position.z;
-        func_001F78D0(actor, &pos, 0, 80000.0f);
+        FldObjMoveToDirect(actor, &pos, 0, 80000.0f);
         ChrObjSetMotionNumberGuest(motion, 3);
     }
 }

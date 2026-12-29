@@ -70,7 +70,7 @@ static inline s32 WrapAngle(s32 a, s32 b) {
     return a;
 }
 
-void func_001ECAF8(OccEntry *o) {
+void OccMotionCtrlForward(OccEntry *o) {
     OccMotCtrl *s = (OccMotCtrl *)((u8 *)(o) + 0x20);
     MotChr *e = 0;
     MotEnemy *f = 0;

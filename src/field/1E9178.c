@@ -76,7 +76,7 @@ void FldLensFlareGet(s16 *, s16 *, f32 *, f32 *);
 void OccWrapDegrees3(f32 *);
 void OccEnd(OccEntry *);
 
-void func_001E9178(OccEntry *o) {
+void OccRotateForwardStart(OccEntry *o) {
     OccRot *s = (OccRot *)((u8 *)(o) + 0x20);
     f32 *from;
 

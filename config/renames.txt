@@ -4019,3 +4019,54 @@ field D_00245A28 gDebugMemoryText the lines of the dump
 field D_0023DA50 gDebugMemoryHeads the column heads
 field D_002425C8 gMenuWheelPages the page each place of the wheel stands for
 field func_0019A9F8 PartyPickClose undoes PartyPickOpen and resets the choice
+field func_001DA4A8 FieldPolarOffset the offset at a distance and two angles
+field func_001E1420 EvtAreaHitBox the test for shape 0
+field func_001E16B8 EvtAreaHitCapsule the test for shape 1
+field func_001E1940 EvtAreaHitCylinder the test for shape 2
+field func_001E7A60 OccForwardStartDefault its slot in the OCC kind tables, which follow the donor tree's kind order
+field func_001E7A70 OccScriptForward its slot in the OCC kind tables, which follow the donor tree's kind order
+field func_001E7B30 OccMapJumpForwardStart its slot in the OCC kind tables, which follow the donor tree's kind order
+field func_001E7E50 OccMapJumpForward its slot in the OCC kind tables, which follow the donor tree's kind order
+field func_001E8058 OccMoveForwardStart its slot in the OCC kind tables, which follow the donor tree's kind order
+field func_001E82A8 OccMoveForward its slot in the OCC kind tables, which follow the donor tree's kind order
+field func_001E8A00 OccMoveBackwardStart its slot in the OCC kind tables, which follow the donor tree's kind order
+field func_001E8A68 OccMoveBackward its slot in the OCC kind tables, which follow the donor tree's kind order
+field func_001E9178 OccRotateForwardStart its slot in the OCC kind tables, which follow the donor tree's kind order
+field func_001E94B8 OccRotateForward its slot in the OCC kind tables, which follow the donor tree's kind order
+field func_001E9BF8 OccRotateBackwardStart its slot in the OCC kind tables, which follow the donor tree's kind order
+field func_001E9C20 OccRotateBackward its slot in the OCC kind tables, which follow the donor tree's kind order
+field func_001EA528 OccScaleForward its slot in the OCC kind tables, which follow the donor tree's kind order
+field func_001EA960 OccScaleBackward its slot in the OCC kind tables, which follow the donor tree's kind order
+field func_001EC2F0 OccAlphaUpdate its slot in the OCC kind tables, which follow the donor tree's kind order
+field func_001EC568 OccAlphaBackwardStart its slot in the OCC kind tables, which follow the donor tree's kind order
+field func_001EC8F0 OccMotionForward its slot in the OCC kind tables, which follow the donor tree's kind order
+field func_001ECAF8 OccMotionCtrlForward its slot in the OCC kind tables, which follow the donor tree's kind order
+field func_001ED7E8 OccPartPairBackwardStart its slot in the OCC kind tables, which follow the donor tree's kind order
+field func_001EDB90 OccTrapForward its slot in the OCC kind tables, which follow the donor tree's kind order
+field func_001EE790 OccSoundForward its slot in the OCC kind tables, which follow the donor tree's kind order
+field func_001EEE58 OccPlayerLadderForward its slot in the OCC kind tables, which follow the donor tree's kind order
+field func_001EF418 OccChrMoveForward its slot in the OCC kind tables, which follow the donor tree's kind order
+field func_001EF830 OccFogFadeForwardStart its slot in the OCC kind tables, which follow the donor tree's kind order
+field func_001EFBD8 OccFrameAnimForwardStart kind 22 of the OCC tables, steps a model's texture or shape frames
+field func_001EFD30 OccFrameAnimBackwardStart kind 22 of the OCC tables, steps a model's texture or shape frames
+field func_001EFD50 OccFrameAnimBackward kind 22 of the OCC tables, steps a model's texture or shape frames
+field func_001F0310 OccLightBackwardStart its slot in the OCC kind tables, which follow the donor tree's kind order
+field func_001F0320 OccUvScrollForwardStart its slot in the OCC kind tables, which follow the donor tree's kind order
+field func_001F0638 OccStateSetForwardStart its slot in the OCC kind tables, which follow the donor tree's kind order
+field func_001F0920 OccStateSetForward its slot in the OCC kind tables, which follow the donor tree's kind order
+field func_001F0AD8 OccMovieForward its slot in the OCC kind tables, which follow the donor tree's kind order
+field func_001F0FB0 OccAlphaPulseBackwardStart its slot in the OCC kind tables, which follow the donor tree's kind order
+field func_001F0FC0 OccAlphaPulseBackward its slot in the OCC kind tables, which follow the donor tree's kind order
+field func_001F1330 OccPartCollapseBackwardStart its slot in the OCC kind tables, which follow the donor tree's kind order
+field func_001F1820 OccMotionTimedForward its slot in the OCC kind tables, which follow the donor tree's kind order
+field func_001F1EA8 OccLensFlareForward its slot in the OCC kind tables, which follow the donor tree's kind order
+field func_001F4910 NodeSetPosDeltaXYZCond a node accessor, the same code is emitted again in several source files
+field func_001F6B40 FldMoveCmdUpdateGlobal1 runs a global command of kind 1
+field func_001F6CD0 FldMoveCmdUpdateGlobal2 runs a global command of kind 2
+field func_001F70A0 FldMoveCmdUpdateGlobal3 runs a global command of kind 3
+field func_001F7310 FldMoveCmdUpdateGlobal4 runs a global command of kind 4
+field func_001F7510 FldMoveCmdGlobalUpdate runs the global list and frees finished commands
+field func_001F7710 FldObjMoveCmdAppendDirect appends to the list at 0x2C without looking at the object type
+field func_001F78D0 FldObjMoveToDirect move command, by the kind and type it sets
+field func_001F7988 FldObjMoveVelocityDirect move command, by the kind and type it sets
+field OccFogForward OccFogFadeForward its slot in the OCC kind tables, which follow the donor tree's kind order

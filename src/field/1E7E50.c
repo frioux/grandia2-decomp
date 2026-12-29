@@ -40,7 +40,7 @@ void func_00228030(void);
 void FldRainFree(void);
 void FieldMapRequest(s32, s32);
 
-void func_001E7E50(OccEntry *o) {
+void OccMapJumpForward(OccEntry *o) {
     OccWarp *s = (OccWarp *)((u8 *)(o) + 0x20);
     if (--s->wait > 0) {
         switch ((o->flags & 0x100) ? s->battle : 1) {

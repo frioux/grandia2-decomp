@@ -53,7 +53,7 @@ void OccInterpVec(OccEntry *, f32 *);
 
 typedef f32 Vec4[4] __attribute__((aligned(16)));
 
-void func_001EA960(OccEntry *o) {
+void OccScaleBackward(OccEntry *o) {
     OccScale *s = (OccScale *)((u8 *)(o) + 0x20);
     Vec4 v;
     void *model;

@@ -43,7 +43,7 @@ void FldLensFlareSetLevel(s16);
 void OccEnd(OccEntry *);
 void OccInterpVec(OccEntry *, f32 *);
 
-void func_001EC2F0(OccEntry *obj) {
+void OccAlphaUpdate(OccEntry *obj) {
     OccAlpha *a = (OccAlpha *)((u8 *)(obj) + 0x20);
     f32 v[4];
     s32 i;

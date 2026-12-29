@@ -50,7 +50,7 @@ s32 EvtFlagSetByType(s16, s16, s32);
 void ChrObjSetFlagsOccOp(void *, s32, s32);
 void ChrObjSetMotionNumberOccOp(void *, s32);
 void FldObjMoveTo(void *, f32 *, s32, f32);
-void func_001F78D0(void *, f32 *, s32, f32);
+void FldObjMoveToDirect(void *, f32 *, s32, f32);
 
 void OccChrMoveForwardStart(OccEntry *o) {
     OccChrMove *a = (OccChrMove *)((u8 *)(o) + 0x20);
@@ -134,7 +134,7 @@ void OccChrMoveForwardStart(OccEntry *o) {
             if (a->mode != 0) {
                 return;
             }
-            func_001F78D0(c, a->pos, fl, a->speed);
+            FldObjMoveToDirect(c, a->pos, fl, a->speed);
             NO_TAIL_CALL();
             return;
         }
@@ -155,7 +155,7 @@ void OccChrMoveForwardStart(OccEntry *o) {
             OccFoe *q = PartyMemberGet(i);
             if (q != 0) {
                 if (a->speed > 0.0f) {
-                    func_001F78D0(q, lead->model->pos, fl, a->speed);
+                    FldObjMoveToDirect(q, lead->model->pos, fl, a->speed);
                 } else {
                     OccModel *from = lead->model;
                     OccModel *to = q->model;

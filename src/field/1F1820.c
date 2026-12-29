@@ -51,7 +51,7 @@ void ChrObjSetMotionNumberOccOp(MotModel *, s32);
 void ChrObjSetMotionFrameOccOp(MotModel *, f32);
 void ChrObjSetFlagsOccOp(MotModel *, s32, s32);
 
-void func_001F1820(OccEntry *o) {
+void OccMotionTimedForward(OccEntry *o) {
     OccWalk *s = (OccWalk *)((u8 *)(o) + 0x20);
     MotModel *m = s->model;
     MotChr *e = 0;

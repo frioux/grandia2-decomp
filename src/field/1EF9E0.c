@@ -39,7 +39,7 @@ void FogSetColor(s32);
 void FogSetRange(f32, f32, f32, f32);
 Haze *FogGet(s32);
 
-void OccFogForward(OccEntry *o) {
+void OccFogFadeForward(OccEntry *o) {
     OccFog *s = (OccFog *)((u8 *)(o) + 0x20);
     s32 color;
     f32 r;

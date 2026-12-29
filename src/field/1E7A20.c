@@ -14,6 +14,6 @@ void LightOffOccOp(void *arg0) {
     *(u8 *)((u8 *)(arg0) + 3) = (u8) (*(u8 *)((u8 *)(arg0) + 3) & 0xFE);
 }
 
-void func_001E7A60(s16 *arg0) {
+void OccForwardStartDefault(s16 *arg0) {
     *arg0 = 1;
 }

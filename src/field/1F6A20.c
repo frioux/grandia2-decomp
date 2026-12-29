@@ -1,6 +1,6 @@
 #include "common.h"
 
-/* the list func_001F7510 runs each frame */
+/* the list FldMoveCmdGlobalUpdate runs each frame */
 typedef struct Character {
     s16 id;
     s8 group;

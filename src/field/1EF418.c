@@ -50,11 +50,11 @@ OccFoe *PartyGetMemberById(s32);
 OccFoe *PartyMemberGet(s32);
 s32 EvtFlagSetByType(s16, s16, s32);
 void FldObjMoveVelocity(void *, f32 *, s32, f32);
-void func_001F7988(void *, f32 *, s32, f32);
+void FldObjMoveVelocityDirect(void *, f32 *, s32, f32);
 void VecRotateY(f32 *, s32);
 void func_00227DD8(s32);
 
-void func_001EF418(OccEntry *o) {
+void OccChrMoveForward(OccEntry *o) {
     OccChrMove *a = (OccChrMove *)((u8 *)(o) + 0x20);
     s32 i;
     s32 n;
@@ -107,7 +107,7 @@ void func_001EF418(OccEntry *o) {
             return;
         case 1:
             if (o->timer > 0) {
-                func_001F7988(c, a->vel, (o->flags & 0x200) ? 2 : 0, 1.0f);
+                FldObjMoveVelocityDirect(c, a->vel, (o->flags & 0x200) ? 2 : 0, 1.0f);
                 return;
             }
             c->model->pos[0] = a->pos[0];
@@ -163,7 +163,7 @@ void func_001EF418(OccEntry *o) {
         v[0] *= d;
         v[1] *= d;
         v[2] *= d;
-        func_001F7988(c, v, 0, 1.0f);
+        FldObjMoveVelocityDirect(c, v, 0, 1.0f);
         break;
     }
     case 4:

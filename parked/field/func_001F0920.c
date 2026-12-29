@@ -41,7 +41,7 @@ FogMap *FldCamConfigGet(void);
 void FogSetColor(s32);
 void FogSetRange(f32, f32, f32, f32);
 
-void func_001F0920(OccEntry *o) {
+void OccStateSetForward(OccEntry *o) {
     OccFogTween *s = (OccFogTween *) (((u8 *) o) + 0x20);
     f32 range[4];
     f32 z[4];

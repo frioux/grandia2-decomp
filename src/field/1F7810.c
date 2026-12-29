@@ -2,7 +2,7 @@
 
 extern void *FldMoveCmdAlloc();
 extern void FldObjMoveCmdAppend(s32, void *);
-extern void func_001F7710(s32, void *);
+extern void FldObjMoveCmdAppendDirect(s32, void *);
 
 s16 FldObjMoveVelocity(s32 arg0, void *arg1, s32 arg2, f32 fparg0) {
     void *temp_v0;
@@ -26,7 +26,7 @@ s16 FldObjMoveVelocity(s32 arg0, void *arg1, s32 arg2, f32 fparg0) {
     return *(s16 *)((u8 *)(temp_v0) + 0);
 }
 
-s16 func_001F78D0(s32 arg0, void *arg1, s32 arg2, f32 fparg0) {
+s16 FldObjMoveToDirect(s32 arg0, void *arg1, s32 arg2, f32 fparg0) {
     void *temp_v0;
     temp_v0 = FldMoveCmdAlloc();
     *((u8 *) (((u8 *) temp_v0) + 5)) = 0U;
@@ -43,6 +43,6 @@ s16 func_001F78D0(s32 arg0, void *arg1, s32 arg2, f32 fparg0) {
     if (arg2 & 2) {
         *((u8 *) (((u8 *) temp_v0) + 5)) = (u8) ((*((u8 *) (((u8 *) temp_v0) + 5))) | 0x20);
     }
-    func_001F7710(arg0, temp_v0);
+    FldObjMoveCmdAppendDirect(arg0, temp_v0);
     return *((s16 *) (((u8 *) temp_v0) + 0));
 }
