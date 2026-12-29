@@ -7,7 +7,7 @@ typedef struct {
 } Vec4;
 
 void MtxPushMatrix(s32 matrix);
-void MtxTransformFull(Vec4 *out, Vec4 *in);
+extern void MtxTransformFull(f32 *v, f32 *out);
 
 
 /* Turns the node's position about `center` and gives it the same angles. */
@@ -22,7 +22,7 @@ void ObjOrbitAreaModel(FieldObj2 *obj, f32 *center, f32 *deg) {
     njUnitMatrix(0);
     njRotateXYZ(0, (s32)(deg[0] * 65536.0 / 360.0), (s32)(deg[1] * 65536.0 / 360.0),
                  (s32)(deg[2] * 65536.0 / 360.0));
-    MtxTransformFull(&v, &v);
+    MtxTransformFull((f32 *)&v, (f32 *)&v);
     obj->pos[0] = v.x + center[0];
     obj->pos[1] = v.y + center[1];
     obj->pos[2] = v.z + center[2];

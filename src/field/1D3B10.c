@@ -1,22 +1,18 @@
 #include "common.h"
+#include "field_gph.h"
 
 typedef struct {
-    u8 pad0[0x38];
-    s16 key;
-} Item;
+    s32 unk0;
+    u32 frames;
+} Motion;
 
-typedef struct {
-    u32 a;
-    u32 size;
-} Found;
+extern Motion *ChrModelGetMotion(Animated *, s16);
 
-Found *ChrModelGetMotion(void *item, s16 key);
-
-f32 ObjMotionLastFrameTenantModel(Item *item) {
-    Found *f = ChrModelGetMotion(item, item->key);
+f32 ObjMotionLastFrameTenantModel(Animated *item) {
+    Motion *f = ChrModelGetMotion(item, item->motion);
 
     if (f == 0) {
         return -1.0f;
     }
-    return f->size - 2;
+    return f->frames - 2;
 }

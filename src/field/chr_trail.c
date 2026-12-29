@@ -5,11 +5,6 @@
 #include "field_party.h"
 #include "slots.h"
 
-typedef struct {
-    u8 unk0[0x44];
-    ChrTrail *trail;
-} PartyState;
-
 extern PartyState *PartyGetState(void);
 
 /* This file's copy of the type size and vector helpers. */
