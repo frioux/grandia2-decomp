@@ -7,98 +7,50 @@
 #include "field_parts.h"
 #include "field_msg.h"
 #include "slots.h"
+#include "field_chunk.h"
+#include "field_heap.h"
+#include "field_read.h"
+#include "field_tex.h"
 
 #define ALIGN4(x) (((x) & 3) ? ((x) & 0xFFFFFFFC) + 4 : (x))
 
+/* a picture behind the scene */
 typedef struct {
-    u8 pad0[2];
-    s16 id;
-    u8 state;
-    u8 flags;
-    u8 pad6[2];
-    s32 unk8;
-    f32 scale;
-    u8 pad10[4];
-    s32 unk14[2];
-    s32 buffers[4];
-    s32 unk2C[3];
-} S21F540;
-
-typedef struct  {
     s16 unk0;
-    s16 unk2;
-    u8 pad4[0x38];
-} S21F738;
-
-typedef struct  {
-    s32 count;
-    S21F738 entries[1];
-} S24950C;
-
-typedef struct  {
-    u32 magic;
-    s32 unk4;
-    s32 size;
-} S21F778File;
-
-typedef struct  {
-    u8 pad0[2];
     s16 id;
-    u8 pad4;
+    s8 kind;      /* BG_* */
     u8 flags;
-    u8 pad6[0x16];
-    s32 models[4];
-    S21F778File *files[4];
-} S21F778;
-
-typedef struct  {
-    u8 pad0[0x40];
-    u16 refs;
-} S21F778Model;
-
-typedef struct  {
-    u8 pad0[8];
-    s32 buffer;
-} S21F778Tex;
-
-typedef struct  {
-    u8 unk0[2];
-    s16 id;
-    u8 unk4;
-    u8 flags;
-    u8 pad6[0x16];
-    s32 handles[4];
-} S21F8C8;
-
-typedef struct {
-    u32 tag;
-    s32 *data;
-} FileChunk;
-
-typedef struct {
-    s32 count;
-    FileChunk chunks[1];
-} FileChunkList;
-
-typedef struct {
-    u8 pad0[2];
-    s16 id;
-    s8 kind;
-    u8 state;
     u8 pad6[2];
-    f32 scaleX;
-    f32 scaleY;
-    f32 unk10;
-    u8 pad14[8];
-    s32 durations[4];
-    u32 frames[4];
-} BgSprite;
+    f32 depth;
+    f32 scale;
+    f32 angle;    /* degrees */
+    f32 pos[2];   /* its corner on the screen, before it is scaled and turned */
+    u32 texIds[4];
+    u32 chunks[4]; /* the addresses of the textures (TexChunk) in the block read from the disc */
+} Bg; /* size 0x3C */
+
+#define BG_LOADED 1 /* in flags: the textures are in memory */
+#define BG_SHOWN  2
+
+/* the sizes a picture comes in, by how it is cut into textures */
+enum {
+    BG_640x512,       /* 512 and 128 wide */
+    BG_1536x512,      /* 1024 and 512 wide */
+    BG_640x1536,      /* the same as 640 by 512, 1024 and 512 high */
+    BG_1024x1024,     /* two of 1024 by 512 */
+    BG_1024x512,      /* two of 512 by 512 */
+    BG_640x1024,      /* 512 and 128 wide, twice 512 high */
+    BG_1024x512_ONE,
+    BG_1024x1024_ONE
+};
 
 typedef struct {
-    u8 pad0[0x4];
-    s8 unk4;
-    u8 unk5;
-} S21FCD0_temp_v0;
+    s32 count;
+    Bg entries[10];
+} BgList;
+
+/* a chunk of the file with the list of the pictures */
+#define BG_CHUNK_LIST 0x44444742
 
 typedef struct {
     f32 x;
@@ -109,268 +61,32 @@ typedef struct {
     s32 color;
 } BgVertex;
 
-typedef struct {
-    u8 pad0[8];
-    f32 depth;
-    f32 scale;
-    f32 angle;
-    f32 x;
-    f32 y;
-    s32 texture0;
-    s32 texture1;
-} BgPicture;
-
-typedef struct {
-    u8 pad0[8];
-    f32 depth;
-    f32 scale;
-    f32 angle;
-    f32 x;
-    f32 y;
-    s32 texture0;
-    s32 texture1;
-    s32 texture2;
-    s32 texture3;
-} BgPicture2;
-
-typedef struct {
-    u8 pad0[8];
-    f32 depth;
-    f32 scale;
-    u8 pad10[4];
-    f32 x;
-    f32 y;
-    s32 texture0;
-    s32 texture1;
-} BgPicture3;
-
-typedef struct {
-    f32 x;
-    f32 y;
-    f32 q;
-    f32 s;
-    f32 t;
-    s32 color;
-} WipeVertex;
-
-typedef struct {
-    u8 pad0[8];
-    f32 depth;
-    f32 scale;
-    f32 angle;
-    f32 x;
-    f32 y;
-    s32 texture;
-} Wipe;
-
-s32 FogIsOn(void);
 extern void *gFldBgHeapBlock;
-extern S24950C *gFldBgList;
-extern void FieldHeapFree(void *);
-extern void TexMapIdAdd(s32);
-extern s32 TexEntryLoad(void *);
-extern S21F778Model *TexEntryFindOrFree(s32);
+extern BgList *gFldBgList;
 extern s32 gFldBgFileSize;
-extern FileChunkList *gFldBgChunkList;
+extern FileChunkTable *gFldBgChunkList;
 extern void *gFieldWorkBuffer;
 extern s32 gFldBgDrawOn;
-extern u8 gFldBgKindFrameCounts[];
-extern void FileChunkParse(s32, s32, FileChunkList *);
+extern u8 gFldBgKindFrameCounts[]; /* the textures of each kind */
 extern s32 gFldBgReadStep;
 extern s32 gFldBgRead;
-extern void *FieldHeapAlloc(s32);
-extern u8 FieldReadStart(s32, s32, void *);
-extern s32 FieldReadState(s32);
-extern s32 FieldReadSectors(s32);
-extern void *FieldReadData(s32);
-extern void FieldReadFree(s32);
-extern void MtxSinCos(s32, f32 *, f32 *);
 
-void *FldBgGet(s32 arg0);
-void FldBgDraw640x512(BgPicture *bg, void *unused);
-void FldBgDraw1536x512(BgPicture *bg, void *unused);
-void FldBgDraw640x1536(BgPicture2 *bg, void *unused);
-void FldBgDraw1024x1024(BgPicture3 *bg, void *unused);
-void FldBgDraw1024x512(BgPicture *bg, void *unused);
-void FldBgDraw640x1024(BgPicture2 *bg, void *unused);
-void GphWipeDrawStripB(Wipe *wipe, void *unused);
-void GphWipeDrawStripA(Wipe *wipe, void *unused);
+extern s32 FogIsOn(void);
+extern void TexMapIdAdd(u32 id);
+extern void MtxSinCos(s32 angle, f32 *sine, f32 *cosine);
 
-s32 BgTypeSize(s16 *type) {
-    s16 t = *type;
+Bg *FldBgGet(s32 index);
+void FldBgDraw640x512(Bg *bg, void *unused);
+void FldBgDraw1536x512(Bg *bg, void *unused);
+void FldBgDraw640x1536(Bg *bg, void *unused);
+void FldBgDraw1024x1024(Bg *bg, void *unused);
+void FldBgDraw1024x512(Bg *bg, void *unused);
+void FldBgDraw640x1024(Bg *bg, void *unused);
+void GphWipeDrawStripB(Bg *bg, void *unused);
+void GphWipeDrawStripA(Bg *bg, void *unused);
 
-    if (t == 0x29) {
-        return 0x18;
-    }
-    if (t == 0x2A) {
-        return 0x1C;
-    }
-    return 0x18;
-}
-
-void VecAddDirBg(f32 *r, f32 *a, f32 *b) {
-    *r++ = *a++ + *b++;
-    *r++ = a[0] + b[0];
-    r[0] = a[1] + b[1];
-    r[1] = 0;
-}
-
-void VecSubDirBg(f32 *r, f32 *a, f32 *b) {
-    *r++ = *a++ - *b++;
-    *r++ = a[0] - b[0];
-    r[0] = a[1] - b[1];
-    r[1] = 0;
-}
-
-void VecScaleDirBg(f32 *v, f32 s) {
-    *v++ *= s;
-    *v++ *= s;
-    *v *= s;
-}
-
-void VecCopyDirBg(f32 *r, f32 *a) {
-    *r++ = *a++;
-    *r++ = a[0];
-    r[0] = a[1];
-    r[1] = 0;
-}
-
-void VecRotateQuarterDirBg(f32 *v) {
-    f32 z = -v[2];
-
-    v[2] = v[0];
-    v[0] = z;
-}
-
-void VecNormalizeDirBg(f32 *v) {
-    f32 scale = InvSqrt(VuVecDot(v, v));
-
-    v[0] *= scale;
-    v[1] *= scale;
-    v[2] *= scale;
-}
-
-void VecAddPointBg(f32 *r, f32 *a, f32 *b) {
-    *r++ = *a++ + *b++;
-    *r++ = a[0] + b[0];
-    r[0] = a[1] + b[1];
-    r[1] = 1.0f;
-}
-
-void VecSubPointBg(f32 *r, f32 *a, f32 *b) {
-    *r++ = *a++ - *b++;
-    *r++ = a[0] - b[0];
-    r[0] = a[1] - b[1];
-    r[1] = 1.0f;
-}
-
-void VecSwapXWBg(f32 *v) {
-    f32 x = v[0];
-
-    v[0] = -v[3];
-    v[3] = (s32)x;
-}
-
-void VecScaleBg(f32 *v, f32 s) {
-    *v++ *= s;
-    *v++ *= s;
-    *v *= s;
-}
-
-void VecMidBg(f32 *r, f32 *a, f32 *b) {
-    *r++ = (*a++ + *b++) * 0.5f;
-    r[0] = (a[0] + b[0]) * 0.5f;
-    r[1] = (a[1] + b[1]) * 0.5f;
-}
-
-void VecAddBg(f32 *r, f32 *a, f32 *b) {
-    *r++ = *a++ + *b++;
-    r[0] = a[0] + b[0];
-    r[1] = a[1] + b[1];
-}
-
-void VecSubBg(f32 *r, f32 *a, f32 *b) {
-    *r++ = *a++ - *b++;
-    r[0] = a[0] - b[0];
-    r[1] = a[1] - b[1];
-}
-
-void VecMulBg(f32 *r, f32 *a, f32 *b) {
-    *r++ = *a++ * *b++;
-    r[0] = a[0] * b[0];
-    r[1] = a[1] * b[1];
-}
-
-void VecScale3Bg(f32 *v, f32 s) {
-    *v++ *= s;
-    *v++ *= s;
-    *v *= s;
-}
-
-void VecCopyBg(f32 *r, f32 *a) {
-    *r++ = *a++;
-    r[0] = a[0];
-    r[1] = a[1];
-}
-
-void VecRotateQuarterBg(f32 *v) {
-    f32 z = -v[2];
-
-    v[2] = v[0];
-    v[0] = z;
-}
-
-void VecNormalizeBg(f32 *v) {
-    f32 scale = InvSqrt(VuVecDot(v, v));
-
-    v[0] *= scale;
-    v[1] *= scale;
-    v[2] *= scale;
-}
-
-void VecCrossBg(f32 *r, f32 *a, f32 *b) {
-    r += 2;
-    *r-- = a[0] * b[1] - a[1] * b[0];
-    *r-- = a[2] * b[0] - a[0] * b[2];
-    *r = a[1] * b[2] - a[2] * b[1];
-}
-
-f32 VecDotBg(f32 *a, f32 *b) {
-    return a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
-}
-
-/* Snaps a direction to whichever of the four axis directions in the ground
- * plane it is nearest; y is kept. */
-void VecSnapToAxisBg(f32 *in, f32 *out) {
-    f32 x = *in++;
-    f32 y = in[0];
-    f32 z = in[1];
-    f32 lengthSq = x * x + z * z;
-    f32 scale = InvSqrt(lengthSq);
-    f32 angle;
-
-    z *= scale;
-    x *= scale;
-    sqrtf(lengthSq);
-    angle = acosf(-z);
-    if (angle < 0.7853981f) {
-        *out++ = 0;
-        out[0] = y;
-        out[1] = -1.0f;
-    } else if (angle < 2.3561946f) {
-        if (x < 0) {
-            *out++ = -1.0f;
-        } else {
-            *out++ = 1.0f;
-        }
-        out[0] = y;
-        out[1] = 0;
-    } else {
-        *out++ = 0;
-        out[0] = y;
-        out[1] = 1.0f;
-    }
-}
+#define VEC_SUFFIX Bg
+#include "field_vec_funcs.h"
 
 /* starts the background list at `table`; returns the address after it, 32-byte aligned */
 u32 FldBgMemInit(s32 *table) {
@@ -378,17 +94,17 @@ u32 FldBgMemInit(s32 *table) {
     u32 end = (u32) table;
 
     do {
-    } while (0); /* matching quirk */
-    gFldBgList = (S24950C *) end;
-    end += 0x25C;
+    } while (0); /* matching quirk: keeps the copy of `table`; an inline, another type, one variable fail */
+    gFldBgList = (BgList *) end;
+    end += sizeof(BgList);
     *table = 0;
     next = (end & 0x1F) ? (end & ~0x1F) + 0x20 : end;
-    gFldBgHeapBlock = 0;
+    gFldBgHeapBlock = NULL;
     return next;
 }
 
 void FldBgReset(void) {
-    S21F540 *bg;
+    Bg *bg;
     s32 count;
     s32 i;
     s32 j;
@@ -396,35 +112,36 @@ void FldBgReset(void) {
     count = gFldBgList->count;
     for (i = 0; i < count; i++) {
         bg = FldBgGet(i);
-        if (bg->flags & 1) {
+        if (bg->flags & BG_LOADED) {
             for (j = 0; j < 4; j++) {
-                if (bg->buffers[j] != 0) {
-                    (*(void (**)(s32))njReleaseTextureNumGSlot)(bg->buffers[j]);
+                if (bg->texIds[j] != 0) {
+                    (*(void (**)(u32))njReleaseTextureNumGSlot)(bg->texIds[j]);
                 }
             }
         }
-        bg->flags = 2;
+        bg->flags = BG_SHOWN;
         bg->scale = 1.0f;
-        bg->state = 0;
-        bg->unk8 = 0;
+        bg->kind = 0;
+        bg->depth = 0;
         bg->id = 0;
         for (j = 1; j >= 0; j--) {
-            bg->unk14[j] = 0;
+            bg->pos[j] = 0;
+        }
+        /* the last of the four is left */
+        for (j = 2; j >= 0; j--) {
+            bg->texIds[j] = 0;
         }
         for (j = 2; j >= 0; j--) {
-            bg->buffers[j] = 0;
-        }
-        for (j = 2; j >= 0; j--) {
-            bg->unk2C[j] = 0;
+            bg->chunks[j] = 0;
         }
     }
     {
         void *block = gFldBgHeapBlock;
 
         gFldBgList->count = 0;
-        if (block != 0) {
+        if (block != NULL) {
             FieldHeapFree(block);
-            gFldBgHeapBlock = 0;
+            gFldBgHeapBlock = NULL;
         }
     }
 }
@@ -433,147 +150,144 @@ s32 FldBgGetCount(void) {
     return gFldBgList->count;
 }
 
-void *FldBgGet(s32 arg0) {
-    s32 *temp_v1;
-    s32 temp_new;
-    temp_v1 = (s32 *) gFldBgList;
-    temp_new = *temp_v1;
-    if ((arg0 < 0) || (arg0 >= temp_new)) {
-        return 0;
+Bg *FldBgGet(s32 index) {
+    BgList *list = gFldBgList;
+    s32 count = list->count;
+
+    if (index < 0 || index >= count) {
+        return NULL;
     }
-    return (s32 *) (((u8 *) temp_v1) + ((arg0 * 0x3C) + 4));
+    return &list->entries[index];
 }
 
-S21F738 *FldBgFindById(s32 arg0) {
-    S24950C *t = gFldBgList;
-    s32 n = t->count;
+Bg *FldBgFindById(s32 id) {
+    BgList *list = gFldBgList;
+    s32 count = list->count;
     s32 i;
 
-    for (i = 0; i < n; i++) {
-        S21F738 *e = &t->entries[i];
+    for (i = 0; i < count; i++) {
+        Bg *bg = &list->entries[i];
 
-        if (e->unk2 == arg0) {
-            return e;
+        if (bg->id == id) {
+            return bg;
         }
     }
-    return 0;
+    return NULL;
 }
 
 void FldBgLoadTextures(s32 id) {
-    S21F778 *bg;
-    S21F778File *file;
-    S21F778Tex *tex;
+    Bg *bg;
+    TexChunk *file;
+    TexChunk *unpacked;
     s32 count;
     s32 i;
     s32 j;
-    void (**draw)(S21F778Tex *, void *);
+
     count = gFldBgList->count;
     for (i = 0; i < count; i++) {
         bg = FldBgGet(i);
-        if ((!(bg->flags & 1)) && (bg->id == id)) {
+        if (!(bg->flags & BG_LOADED) && bg->id == id) {
             for (j = 0; j < 4; j++) {
-                if (bg->models[j] != 0) {
-                    file = bg->files[j];
-                    if (file->magic == 0x4332364C) {
-                        tex = (*((S21F778Tex *(**)(s32)) memAllocSlot))(file->size);
-                        draw = (void (**)(S21F778Tex *, void *)) sysLzExpandSlot;
-                        (*draw)(tex, file + 1);
-                        TexMapIdAdd(tex->buffer);
-                        TexEntryLoad(tex);
-                        (*((void (**)(S21F778Tex *)) memFreeSlot))(tex);
+                if (bg->texIds[j] != 0) {
+                    file = (TexChunk *) bg->chunks[j];
+                    if (file->tag == TEX_CHUNK_PACKED) {
+                        unpacked = memAlloc(file->id);
+                        sysLzExpand(unpacked, file + 1);
+                        TexMapIdAdd(unpacked->id);
+                        TexEntryLoad(unpacked);
+                        memFree(unpacked);
                     } else {
                         TexEntryLoad(file);
                     }
-                    TexEntryFindOrFree(bg->models[j])->refs++;
+                    TexEntryFindOrFree(bg->texIds[j])->refs++;
                 }
             }
-            bg->flags |= 1;
+            bg->flags |= BG_LOADED;
             break;
         }
     }
+}
+
+static inline void BgClearFlags(Bg *bg, s32 flags) {
+    bg->flags &= ~flags;
 }
 
 void FldBgReleaseTextures(s32 id) {
-    s32 n = gFldBgList->count;
-    s32 i = 0;
-    s32 mask = -2;
-    S21F8C8 *e;
-    s32 *p;
+    s32 count = gFldBgList->count;
+    s32 i;
     s32 j;
-    s32 new_var2; /* matching quirk */
-    while (i < n) {
-        new_var2 = i++;
-        e = (S21F8C8 *) FldBgGet(new_var2);
-        if ((e->flags & 1) && (e->id == id)) {
-            p = e->handles;
-            for (j = 3; j >= 0; j--) {
-                new_var2 = *p;
-                if (new_var2 != 0) {
-                    njReleaseTextureNumG();
+    Bg *bg;
+
+    for (i = 0; i < count; i++) {
+        bg = FldBgGet(i);
+        if ((bg->flags & BG_LOADED) && bg->id == id) {
+            for (j = 0; j < 4; j++) {
+                if (bg->texIds[j] != 0) {
+                    (*(void (**)(u32))njReleaseTextureNumGSlot)(bg->texIds[j]);
                 }
-                p++;
             }
-            e->flags &= *(&mask);
+            BgClearFlags(bg, BG_LOADED);
             break;
         }
     }
 }
 
-void FldBgLoadData(s32 base) {
-    FileChunk *chunk;
-    BgSprite *sprite;
+/* takes the list of the pictures from the file, and where the textures of each are */
+void FldBgLoadData(void *file) {
+    FileChunkEntry *chunk;
+    Bg *bg;
     s32 *data;
     s32 chunks;
     s32 count;
     s32 total;
     s32 i;
     s32 word;
-    s32 *p;
     s32 j;
     u32 at;
 
     gFldBgDrawOn = 1;
-    gFldBgHeapBlock = base;
+    gFldBgHeapBlock = file;
     gFldBgChunkList = gFieldWorkBuffer;
-    FileChunkParse(base, gFldBgFileSize, gFldBgChunkList);
-    chunk = gFldBgChunkList->chunks;
+    FileChunkParse(file, gFldBgFileSize, gFldBgChunkList);
+    chunk = gFldBgChunkList->entries;
     chunks = gFldBgChunkList->count;
     while (chunks > 0) {
-        if (chunk->tag == 0x44444742) {
+        if (chunk->id == BG_CHUNK_LIST) {
             data = chunk->data;
             count = *data++;
             gFldBgList->count = count;
             for (i = 0; i < count; i++) {
-                sprite = FldBgGet(i);
+                bg = FldBgGet(i);
                 word = *data++;
-                sprite->id = word;
-                sprite->kind = word >> 16;
-                at = *data + base;
+                bg->id = word;
+                bg->kind = word >> 16;
+                at = *data + (u32) file;
                 at = ALIGN4(at);
                 data++;
-                total = gFldBgKindFrameCounts[sprite->kind];
+                total = gFldBgKindFrameCounts[bg->kind];
                 for (j = 0; j < total;) {
-                    sprite->frames[j] = at;
-                    sprite->durations[j] = *data++;
-                    sprite->state = 2;
-                    sprite->scaleY = 1.0f;
-                    sprite->scaleX = 1.0f;
-                    sprite->unk10 = 0.0f;
+                    bg->chunks[j] = at;
+                    bg->texIds[j] = *data++;
+                    bg->flags = BG_SHOWN;
+                    bg->scale = 1.0f;
+                    bg->depth = 1.0f;
+                    bg->angle = 0.0f;
                     j++;
                     if (j >= total) {
                         break;
                     }
-                    if (*(u32 *) at == 0x4332364C) {
-                        at = at + ((s32 *) at)[1] + 8;
+                    if (((TexChunk *) at)->tag == TEX_CHUNK_PACKED) {
+                        at = at + ((TexChunk *) at)->size + 8;
                         at = ALIGN4(at);
-                    } else if (*(u32 *) at == 0x58494247) {
-                        at = at + ((s32 *) at)[1] + 8;
-                        at = at + ((s32 *) at)[1] + 8;
+                    } else if (((TexChunk *) at)->tag == TEX_CHUNK_GBIX) {
+                        /* two chunks: the number and the texture */
+                        at = at + ((TexChunk *) at)->size + 8;
+                        at = at + ((TexChunk *) at)->size + 8;
                     }
                 }
                 data += 4 - total;
                 for (j = total; j < 4; j++) {
-                    sprite->durations[j] = 0;
+                    bg->texIds[j] = 0;
                 }
             }
             break;
@@ -581,6 +295,7 @@ void FldBgLoadData(s32 base) {
     }
 }
 
+/* reads the map's pictures, a step a frame; 1 when done */
 s32 FldBgReadFile(void) {
     switch (gFldBgReadStep) {
     case 0:
@@ -588,7 +303,7 @@ s32 FldBgReadFile(void) {
         gFldBgReadStep++;
         break;
     case 1:
-        if (FieldReadState(gFldBgRead) == 2) {
+        if (FieldReadState(gFldBgRead) == FIELD_READ_DONE) {
             if (FieldReadSectors(gFldBgRead) != 0) {
                 FldBgLoadData(FieldReadData(gFldBgRead));
             }
@@ -602,55 +317,56 @@ s32 FldBgReadFile(void) {
 }
 
 void FldBgDraw(void) {
-    s32 temp_s1;
-    s32 var_s0;
-    s8 temp_v1_2;
-    u8 temp_v1;
-    S21FCD0_temp_v0 *temp_v0;
-    temp_s1 = gFldBgList->count;
+    s32 count = gFldBgList->count;
+    s32 i;
+    Bg *bg;
+
     if (gFldBgDrawOn != 0) {
-        var_s0 = 0;
-        if (temp_s1 > 0) {
-            do {
-                temp_v0 = FldBgGet(var_s0);
-                temp_v1 = temp_v0->unk5;
-                if ((temp_v1 & 1) && (temp_v1 & 2)) {
-                    temp_v1_2 = temp_v0->unk4;
-                    switch (temp_v1_2) {
-                        case 0:
-                            FldBgDraw640x512(temp_v0, temp_v0);
-                            break;
-                        case 1:
-                            FldBgDraw1536x512(temp_v0, temp_v0);
-                            break;
-                        case 2:
-                            FldBgDraw640x1536(temp_v0, temp_v0);
-                            break;
-                        case 3:
-                            FldBgDraw1024x1024(temp_v0, temp_v0);
-                            break;
-                        case 4:
-                            FldBgDraw1024x512(temp_v0, temp_v0);
-                            break;
-                        case 5:
-                            FldBgDraw640x1024(temp_v0, temp_v0);
-                            break;
-                        case 6:
-                            GphWipeDrawStripB(temp_v0, temp_v0);
-                            break;
-                        case 7:
-                            GphWipeDrawStripA(temp_v0, temp_v0);
-                            break;
-                    }
+        for (i = 0; i < count; i++) {
+            bg = FldBgGet(i);
+            if ((bg->flags & BG_LOADED) && (bg->flags & BG_SHOWN)) {
+                switch (bg->kind) {
+                case BG_640x512:
+                    FldBgDraw640x512(bg, bg);
+                    break;
+                case BG_1536x512:
+                    FldBgDraw1536x512(bg, bg);
+                    break;
+                case BG_640x1536:
+                    FldBgDraw640x1536(bg, bg);
+                    break;
+                case BG_1024x1024:
+                    FldBgDraw1024x1024(bg, bg);
+                    break;
+                case BG_1024x512:
+                    FldBgDraw1024x512(bg, bg);
+                    break;
+                case BG_640x1024:
+                    FldBgDraw640x1024(bg, bg);
+                    break;
+                case BG_1024x512_ONE:
+                    GphWipeDrawStripB(bg, bg);
+                    break;
+                case BG_1024x1024_ONE:
+                    GphWipeDrawStripA(bg, bg);
+                    break;
                 }
-                var_s0 += 1;
             }
-            while (var_s0 < temp_s1);
         }
     }
 }
 
-void FldBgDraw640x512(BgPicture *bg, void *unused) {
+/* writes one corner at p; a macro, since an inline function does not match */
+#define PUT_VERTEX(x, y, t)  \
+    *p++ = x;                \
+    *p++ = y;                \
+    *p++ = q;                \
+    *p++ = s;                \
+    *p++ = t;                \
+    *(s32 *) p = color;      \
+    p++
+
+void FldBgDraw640x512(Bg *bg, void *unused) {
     f32 cx = 320.0f;
     f32 cy = 240.0f;
     f32 x, y, px, py, nx, ny;
@@ -673,15 +389,15 @@ void FldBgDraw640x512(BgPicture *bg, void *unused) {
     s32 turn;
     s32 i;
 
-    px = bg->x;
+    px = bg->pos[0];
     x = px - cx;
-    py = bg->y;
+    py = bg->pos[1];
     angle = (s32) (bg->angle * 65536.0 / 360.0);
     y = py - cy;
     scale = bg->scale;
     wide = 512.0f;
     verts = gFieldWorkBuffer;
-    (*(void (**)(s32)) njTextureClampSlot)(1);
+    njTextureClamp(1);
     left = x;
     top = y;
     q = 1.0f / bg->depth;
@@ -690,20 +406,8 @@ void FldBgDraw640x512(BgPicture *bg, void *unused) {
     t1 = 1.0f;
     p = (f32 *) verts;
     for (i = 0; i < 2; i++) {
-        *p++ = x;
-        *p++ = y;
-        *p++ = q;
-        *p++ = s;
-        *p++ = t0;
-        *(s32 *) p = color;
-        p++;
-        *p++ = x;
-        *p++ = y + 512.0f;
-        *p++ = q;
-        *p++ = s;
-        *p++ = t0 + 1.0f;
-        *(s32 *) p = color;
-        p++;
+        PUT_VERTEX(x, y, t0);
+        PUT_VERTEX(x, y + 512.0f, t0 + 1.0f);
         x += wide;
         s += t1;
     }
@@ -714,20 +418,8 @@ void FldBgDraw640x512(BgPicture *bg, void *unused) {
     y = top;
     s = 0.0f;
     for (i = 0; i < 2; i++) {
-        *p++ = x;
-        *p++ = y;
-        *p++ = q;
-        *p++ = s;
-        *p++ = t0;
-        *(s32 *) p = color;
-        p++;
-        *p++ = x;
-        *p++ = bottom;
-        *p++ = q;
-        *p++ = s;
-        *p++ = t0 + t1;
-        *(s32 *) p = color;
-        p++;
+        PUT_VERTEX(x, y, t0);
+        PUT_VERTEX(x, bottom, t0 + t1);
         x += wide;
         s += t1;
     }
@@ -748,15 +440,15 @@ void FldBgDraw640x512(BgPicture *bg, void *unused) {
     if (FogIsOn() != 0) {
         njFogDisable();
     }
-    (*(void (**)(BgVertex *, s32, s32, s32)) njDrawTextureSlot)(verts, 4, bg->texture0, 0);
-    (*(void (**)(BgVertex *, s32, s32, s32)) njDrawTextureSlot)(second, 4, bg->texture1, 0);
+    njDrawTexture(verts, 4, bg->texIds[0], 0);
+    njDrawTexture(second, 4, bg->texIds[1], 0);
     if (FogIsOn() != 0) {
         njFogEnable();
     }
-    (*(void (**)(s32)) njTextureClampSlot)(0);
+    njTextureClamp(0);
 }
 
-void FldBgDraw1536x512(BgPicture *bg, void *unused) {
+void FldBgDraw1536x512(Bg *bg, void *unused) {
     f32 cx = 320.0f;
     f32 cy = 240.0f;
     f32 x, y, px, py, nx, ny;
@@ -779,14 +471,14 @@ void FldBgDraw1536x512(BgPicture *bg, void *unused) {
     s32 turn;
     s32 i;
 
-    px = bg->x;
+    px = bg->pos[0];
     x = px - cx;
-    py = bg->y;
+    py = bg->pos[1];
     angle = (s32) (bg->angle * 65536.0 / 360.0);
     y = py - cy;
     scale = bg->scale;
     verts = gFieldWorkBuffer;
-    (*(void (**)(s32)) njTextureClampSlot)(1);
+    njTextureClamp(1);
     left = x;
     top = y;
     wide = 1024.0f;
@@ -796,20 +488,8 @@ void FldBgDraw1536x512(BgPicture *bg, void *unused) {
     t1 = 1.0f;
     p = (f32 *) verts;
     for (i = 0; i < 2; i++) {
-        *p++ = x;
-        *p++ = y;
-        *p++ = q;
-        *p++ = s;
-        *p++ = t0;
-        *(s32 *) p = color;
-        p++;
-        *p++ = x;
-        *p++ = y + 512.0f;
-        *p++ = q;
-        *p++ = s;
-        *p++ = t0 + 1.0f;
-        *(s32 *) p = color;
-        p++;
+        PUT_VERTEX(x, y, t0);
+        PUT_VERTEX(x, y + 512.0f, t0 + 1.0f);
         x += wide;
         s += t1;
     }
@@ -819,20 +499,8 @@ void FldBgDraw1536x512(BgPicture *bg, void *unused) {
     bottom = y + 512.0f;
     y = top;
     for (i = 0; i < 2; i++) {
-        *p++ = x;
-        *p++ = y;
-        *p++ = q;
-        *p++ = s;
-        *p++ = t0;
-        *(s32 *) p = color;
-        p++;
-        *p++ = x;
-        *p++ = bottom;
-        *p++ = q;
-        *p++ = s;
-        *p++ = t0 + t1;
-        *(s32 *) p = color;
-        p++;
+        PUT_VERTEX(x, y, t0);
+        PUT_VERTEX(x, bottom, t0 + t1);
         x += wide;
         s += t1;
     }
@@ -853,15 +521,15 @@ void FldBgDraw1536x512(BgPicture *bg, void *unused) {
     if (FogIsOn() != 0) {
         njFogDisable();
     }
-    (*(void (**)(BgVertex *, s32, s32, s32)) njDrawTextureSlot)(verts, 4, bg->texture0, 0);
-    (*(void (**)(BgVertex *, s32, s32, s32)) njDrawTextureSlot)(second, 4, bg->texture1, 0);
+    njDrawTexture(verts, 4, bg->texIds[0], 0);
+    njDrawTexture(second, 4, bg->texIds[1], 0);
     if (FogIsOn() != 0) {
         njFogEnable();
     }
-    (*(void (**)(s32)) njTextureClampSlot)(0);
+    njTextureClamp(0);
 }
 
-void FldBgDraw640x1536(BgPicture2 *bg, void *unused) {
+void FldBgDraw640x1536(Bg *bg, void *unused) {
     f32 cx = 320.0f;
     f32 cy = 240.0f;
     f32 x, y, px, py, nx, ny;
@@ -886,15 +554,15 @@ void FldBgDraw640x1536(BgPicture2 *bg, void *unused) {
     s32 turn;
     s32 i;
 
-    px = bg->x;
+    px = bg->pos[0];
     x = px - cx;
-    py = bg->y;
+    py = bg->pos[1];
     angle = (s32) (bg->angle * 65536.0 / 360.0);
     y = py - cy;
     scale = bg->scale;
     wide = 512.0f;
     verts = gFieldWorkBuffer;
-    (*(void (**)(s32)) njTextureClampSlot)(1);
+    njTextureClamp(1);
     left = x;
     top = y;
     q = 1.0f / bg->depth;
@@ -903,20 +571,8 @@ void FldBgDraw640x1536(BgPicture2 *bg, void *unused) {
     t1 = 1.0f;
     p = (f32 *) verts;
     for (i = 0; i < 2; i++) {
-        *p++ = x;
-        *p++ = y;
-        *p++ = q;
-        *p++ = s;
-        *p++ = t0;
-        *(s32 *) p = color;
-        p++;
-        *p++ = x;
-        *p++ = y + 1024.0f;
-        *p++ = q;
-        *p++ = s;
-        *p++ = t0 + 1.0f;
-        *(s32 *) p = color;
-        p++;
+        PUT_VERTEX(x, y, t0);
+        PUT_VERTEX(x, y + 1024.0f, t0 + 1.0f);
         x += wide;
         s += t1;
     }
@@ -929,20 +585,8 @@ void FldBgDraw640x1536(BgPicture2 *bg, void *unused) {
     bottom = y + 1024.0f;
     y = top;
     for (i = 0; i < 2; i++) {
-        *p++ = x;
-        *p++ = y;
-        *p++ = q;
-        *p++ = s;
-        *p++ = t0;
-        *(s32 *) p = color;
-        p++;
-        *p++ = x;
-        *p++ = bottom;
-        *p++ = q;
-        *p++ = s;
-        *p++ = t0 + t1;
-        *(s32 *) p = color;
-        p++;
+        PUT_VERTEX(x, y, t0);
+        PUT_VERTEX(x, bottom, t0 + t1);
         x += wide;
         s += t1;
     }
@@ -954,20 +598,8 @@ void FldBgDraw640x1536(BgPicture2 *bg, void *unused) {
     t0 = 0.0f;
     t1 = 1.0f;
     for (i = 0; i < 2; i++) {
-        *p++ = x;
-        *p++ = y;
-        *p++ = q;
-        *p++ = s;
-        *p++ = t0;
-        *(s32 *) p = color;
-        p++;
-        *p++ = x;
-        *p++ = y + 512.0f;
-        *p++ = q;
-        *p++ = s;
-        *p++ = t0 + t1;
-        *(s32 *) p = color;
-        p++;
+        PUT_VERTEX(x, y, t0);
+        PUT_VERTEX(x, y + 512.0f, t0 + t1);
         x += wide;
         s += t1;
     }
@@ -979,20 +611,8 @@ void FldBgDraw640x1536(BgPicture2 *bg, void *unused) {
     t0 = 0.0f;
     t1 = 1.0f;
     for (i = 0; i < 2; i++) {
-        *p++ = x;
-        *p++ = y;
-        *p++ = q;
-        *p++ = s;
-        *p++ = t0;
-        *(s32 *) p = color;
-        p++;
-        *p++ = x;
-        *p++ = y + 512.0f;
-        *p++ = q;
-        *p++ = s;
-        *p++ = t0 + t1;
-        *(s32 *) p = color;
-        p++;
+        PUT_VERTEX(x, y, t0);
+        PUT_VERTEX(x, y + 512.0f, t0 + t1);
         x += wide;
         s += t1;
     }
@@ -1013,17 +633,17 @@ void FldBgDraw640x1536(BgPicture2 *bg, void *unused) {
     if (FogIsOn() != 0) {
         njFogDisable();
     }
-    (*(void (**)(BgVertex *, s32, s32, s32)) njDrawTextureSlot)(verts, 4, bg->texture0, 0);
-    (*(void (**)(BgVertex *, s32, s32, s32)) njDrawTextureSlot)(second, 4, bg->texture1, 0);
-    (*(void (**)(BgVertex *, s32, s32, s32)) njDrawTextureSlot)(third, 4, bg->texture2, 0);
-    (*(void (**)(BgVertex *, s32, s32, s32)) njDrawTextureSlot)(fourth, 4, bg->texture3, 0);
+    njDrawTexture(verts, 4, bg->texIds[0], 0);
+    njDrawTexture(second, 4, bg->texIds[1], 0);
+    njDrawTexture(third, 4, bg->texIds[2], 0);
+    njDrawTexture(fourth, 4, bg->texIds[3], 0);
     if (FogIsOn() != 0) {
         njFogEnable();
     }
-    (*(void (**)(s32)) njTextureClampSlot)(0);
+    njTextureClamp(0);
 }
 
-void FldBgDraw1024x1024(BgPicture3 *bg, void *unused) {
+void FldBgDraw1024x1024(Bg *bg, void *unused) {
     f32 cx = 320.0f;
     f32 cy = 240.0f;
     f32 x, y, px, py, nx, ny;
@@ -1044,13 +664,13 @@ void FldBgDraw1024x1024(BgPicture3 *bg, void *unused) {
     s32 turn;
     s32 i;
 
-    x = bg->x;
+    x = bg->pos[0];
     x -= cx;
-    py = bg->y;
+    py = bg->pos[1];
     y = py - cy;
     scale = bg->scale;
     verts = gFieldWorkBuffer;
-    (*(void (**)(s32)) njTextureClampSlot)(1);
+    njTextureClamp(1);
     wide = 1024.0f;
     left = x;
     q = 1.0f / bg->depth;
@@ -1059,20 +679,8 @@ void FldBgDraw1024x1024(BgPicture3 *bg, void *unused) {
     t1 = 1.0f;
     p = (f32 *) verts;
     for (i = 0; i < 2; i++) {
-        *p++ = x;
-        *p++ = y;
-        *p++ = q;
-        *p++ = s;
-        *p++ = t0;
-        *(s32 *) p = color;
-        p++;
-        *p++ = x;
-        *p++ = y + 512.0f;
-        *p++ = q;
-        *p++ = s;
-        *p++ = t0 + 1.0f;
-        *(s32 *) p = color;
-        p++;
+        PUT_VERTEX(x, y, t0);
+        PUT_VERTEX(x, y + 512.0f, t0 + 1.0f);
         x += wide;
         s += t1;
     }
@@ -1081,20 +689,8 @@ void FldBgDraw1024x1024(BgPicture3 *bg, void *unused) {
     x = left + 0.0f;
     y += 512.0f;
     for (i = 0; i < 2; i++) {
-        *p++ = x;
-        *p++ = y;
-        *p++ = q;
-        *p++ = s;
-        *p++ = t0;
-        *(s32 *) p = color;
-        p++;
-        *p++ = x;
-        *p++ = y + 512.0f;
-        *p++ = q;
-        *p++ = s;
-        *p++ = t0 + t1;
-        *(s32 *) p = color;
-        p++;
+        PUT_VERTEX(x, y, t0);
+        PUT_VERTEX(x, y + 512.0f, t0 + t1);
         x += wide;
         s += t1;
     }
@@ -1115,15 +711,15 @@ void FldBgDraw1024x1024(BgPicture3 *bg, void *unused) {
     if (FogIsOn() != 0) {
         njFogDisable();
     }
-    (*(void (**)(BgVertex *, s32, s32, s32)) njDrawTextureSlot)(verts, 4, bg->texture0, 0);
-    (*(void (**)(BgVertex *, s32, s32, s32)) njDrawTextureSlot)(second, 4, bg->texture1, 0);
+    njDrawTexture(verts, 4, bg->texIds[0], 0);
+    njDrawTexture(second, 4, bg->texIds[1], 0);
     if (FogIsOn() != 0) {
         njFogEnable();
     }
-    (*(void (**)(s32)) njTextureClampSlot)(0);
+    njTextureClamp(0);
 }
 
-void FldBgDraw1024x512(BgPicture *bg, void *unused) {
+void FldBgDraw1024x512(Bg *bg, void *unused) {
     f32 cx = 320.0f;
     f32 cy = 240.0f;
     f32 x, y, px, py, nx, ny;
@@ -1146,14 +742,14 @@ void FldBgDraw1024x512(BgPicture *bg, void *unused) {
     s32 turn;
     s32 i;
 
-    px = bg->x;
+    px = bg->pos[0];
     x = px - cx;
-    py = bg->y;
+    py = bg->pos[1];
     angle = (s32) (bg->angle * 65536.0 / 360.0);
     y = py - cy;
     scale = bg->scale;
     verts = gFieldWorkBuffer;
-    (*(void (**)(s32)) njTextureClampSlot)(1);
+    njTextureClamp(1);
     left = x;
     top = y;
     q = 1.0f / bg->depth;
@@ -1162,20 +758,8 @@ void FldBgDraw1024x512(BgPicture *bg, void *unused) {
     t1 = 1.0f;
     p = (f32 *) verts;
     for (i = 0; i < 2; i++) {
-        *p++ = x;
-        *p++ = y;
-        *p++ = q;
-        *p++ = s;
-        *p++ = t0;
-        *(s32 *) p = color;
-        p++;
-        *p++ = x;
-        *p++ = y + 512.0f;
-        *p++ = q;
-        *p++ = s;
-        *p++ = t0 + 1.0f;
-        *(s32 *) p = color;
-        p++;
+        PUT_VERTEX(x, y, t0);
+        PUT_VERTEX(x, y + 512.0f, t0 + 1.0f);
         x += 512.0f;
         s += t1;
     }
@@ -1185,20 +769,8 @@ void FldBgDraw1024x512(BgPicture *bg, void *unused) {
     bottom = y + 512.0f;
     y = top;
     for (i = 0; i < 2; i++) {
-        *p++ = x;
-        *p++ = y;
-        *p++ = q;
-        *p++ = s;
-        *p++ = t0;
-        *(s32 *) p = color;
-        p++;
-        *p++ = x;
-        *p++ = bottom;
-        *p++ = q;
-        *p++ = s;
-        *p++ = t0 + t1;
-        *(s32 *) p = color;
-        p++;
+        PUT_VERTEX(x, y, t0);
+        PUT_VERTEX(x, bottom, t0 + t1);
         x += wide;
         s += t1;
     }
@@ -1219,15 +791,15 @@ void FldBgDraw1024x512(BgPicture *bg, void *unused) {
     if (FogIsOn() != 0) {
         njFogDisable();
     }
-    (*(void (**)(BgVertex *, s32, s32, s32)) njDrawTextureSlot)(verts, 4, bg->texture0, 0);
-    (*(void (**)(BgVertex *, s32, s32, s32)) njDrawTextureSlot)(second, 4, bg->texture1, 0);
+    njDrawTexture(verts, 4, bg->texIds[0], 0);
+    njDrawTexture(second, 4, bg->texIds[1], 0);
     if (FogIsOn() != 0) {
         njFogEnable();
     }
-    (*(void (**)(s32)) njTextureClampSlot)(0);
+    njTextureClamp(0);
 }
 
-void FldBgDraw640x1024(BgPicture2 *bg, void *unused) {
+void FldBgDraw640x1024(Bg *bg, void *unused) {
     f32 cx = 320.0f;
     f32 cy = 240.0f;
     f32 x, y, px, py, nx, ny;
@@ -1252,14 +824,14 @@ void FldBgDraw640x1024(BgPicture2 *bg, void *unused) {
     s32 turn;
     s32 i;
 
-    px = bg->x;
+    px = bg->pos[0];
     x = px - cx;
-    py = bg->y;
+    py = bg->pos[1];
     angle = (s32) (bg->angle * 65536.0 / 360.0);
     y = py - cy;
     scale = bg->scale;
     verts = gFieldWorkBuffer;
-    (*(void (**)(s32)) njTextureClampSlot)(1);
+    njTextureClamp(1);
     left = x;
     top = y;
     wide = 512.0f;
@@ -1269,20 +841,8 @@ void FldBgDraw640x1024(BgPicture2 *bg, void *unused) {
     t1 = 1.0f;
     p = (f32 *) verts;
     for (i = 0; i < 2; i++) {
-        *p++ = x;
-        *p++ = y;
-        *p++ = q;
-        *p++ = s;
-        *p++ = t0;
-        *(s32 *) p = color;
-        p++;
-        *p++ = x;
-        *p++ = y + 512.0f;
-        *p++ = q;
-        *p++ = s;
-        *p++ = t0 + 1.0f;
-        *(s32 *) p = color;
-        p++;
+        PUT_VERTEX(x, y, t0);
+        PUT_VERTEX(x, y + 512.0f, t0 + 1.0f);
         x += wide;
         s += t1;
     }
@@ -1292,20 +852,8 @@ void FldBgDraw640x1024(BgPicture2 *bg, void *unused) {
     bottom = y + 512.0f;
     y = top;
     for (i = 0; i < 2; i++) {
-        *p++ = x;
-        *p++ = y;
-        *p++ = q;
-        *p++ = s;
-        *p++ = t0;
-        *(s32 *) p = color;
-        p++;
-        *p++ = x;
-        *p++ = bottom;
-        *p++ = q;
-        *p++ = s;
-        *p++ = t0 + t1;
-        *(s32 *) p = color;
-        p++;
+        PUT_VERTEX(x, y, t0);
+        PUT_VERTEX(x, bottom, t0 + t1);
         x += wide;
         s += t1;
     }
@@ -1314,20 +862,8 @@ void FldBgDraw640x1024(BgPicture2 *bg, void *unused) {
     y = top + 512.0f;
     wide = 512.0f;
     for (i = 0; i < 2; i++) {
-        *p++ = x;
-        *p++ = y;
-        *p++ = q;
-        *p++ = s;
-        *p++ = t0;
-        *(s32 *) p = color;
-        p++;
-        *p++ = x;
-        *p++ = y + 512.0f;
-        *p++ = q;
-        *p++ = s;
-        *p++ = t0 + t1;
-        *(s32 *) p = color;
-        p++;
+        PUT_VERTEX(x, y, t0);
+        PUT_VERTEX(x, y + 512.0f, t0 + t1);
         x += wide;
         s += t1;
     }
@@ -1336,20 +872,8 @@ void FldBgDraw640x1024(BgPicture2 *bg, void *unused) {
     y = top + 512.0f;
     x = left + 512.0f;
     for (i = 0; i < 2; i++) {
-        *p++ = x;
-        *p++ = y;
-        *p++ = q;
-        *p++ = s;
-        *p++ = t0;
-        *(s32 *) p = color;
-        p++;
-        *p++ = x;
-        *p++ = y + 512.0f;
-        *p++ = q;
-        *p++ = s;
-        *p++ = t0 + t1;
-        *(s32 *) p = color;
-        p++;
+        PUT_VERTEX(x, y, t0);
+        PUT_VERTEX(x, y + 512.0f, t0 + t1);
         x += wide;
         s += t1;
     }
@@ -1370,21 +894,21 @@ void FldBgDraw640x1024(BgPicture2 *bg, void *unused) {
     if (FogIsOn() != 0) {
         njFogDisable();
     }
-    (*(void (**)(BgVertex *, s32, s32, s32)) njDrawTextureSlot)(verts, 4, bg->texture0, 0);
-    (*(void (**)(BgVertex *, s32, s32, s32)) njDrawTextureSlot)(second, 4, bg->texture1, 0);
-    (*(void (**)(BgVertex *, s32, s32, s32)) njDrawTextureSlot)(third, 4, bg->texture2, 0);
-    (*(void (**)(BgVertex *, s32, s32, s32)) njDrawTextureSlot)(fourth, 4, bg->texture3, 0);
+    njDrawTexture(verts, 4, bg->texIds[0], 0);
+    njDrawTexture(second, 4, bg->texIds[1], 0);
+    njDrawTexture(third, 4, bg->texIds[2], 0);
+    njDrawTexture(fourth, 4, bg->texIds[3], 0);
     if (FogIsOn() != 0) {
         njFogEnable();
     }
-    (*(void (**)(s32)) njTextureClampSlot)(0);
+    njTextureClamp(0);
 }
 
-void GphWipeDrawStripB(Wipe *wipe, void *unused) {
+void GphWipeDrawStripB(Bg *bg, void *unused) {
     f32 cx = 320.0f;
     f32 cy = 240.0f;
     f32 x, y, px, py, nx, ny;
-    WipeVertex *verts;
+    BgVertex *verts;
     f32 *p;
     f32 angle;
     f32 scale;
@@ -1398,34 +922,22 @@ void GphWipeDrawStripB(Wipe *wipe, void *unused) {
     s32 turn;
     s32 i;
 
-    px = wipe->x;
+    px = bg->pos[0];
     x = px - cx;
-    py = wipe->y;
-    angle = (s32) (wipe->angle * 65536.0 / 360.0);
+    py = bg->pos[1];
+    angle = (s32) (bg->angle * 65536.0 / 360.0);
     y = py - cy;
-    scale = wipe->scale;
+    scale = bg->scale;
     verts = gFieldWorkBuffer;
-    (*(void (**)(s32)) njTextureClampSlot)(1);
-    q = 1.0f / wipe->depth;
+    njTextureClamp(1);
+    q = 1.0f / bg->depth;
     s = 0.0f;
     t0 = 0.0f;
     t1 = 1.0f;
     p = (f32 *) verts;
     for (i = 0; i < 2; i++) {
-        *p++ = x;
-        *p++ = y;
-        *p++ = q;
-        *p++ = s;
-        *p++ = t0;
-        *(s32 *) p = color;
-        p++;
-        *p++ = x;
-        *p++ = y + 512.0f;
-        *p++ = q;
-        *p++ = s;
-        *p++ = 1.0f;
-        *(s32 *) p = color;
-        p++;
+        PUT_VERTEX(x, y, t0);
+        PUT_VERTEX(x, y + 512.0f, 1.0f);
         x += 1024.0f;
         s += t1;
     }
@@ -1446,18 +958,18 @@ void GphWipeDrawStripB(Wipe *wipe, void *unused) {
     if (FogIsOn() != 0) {
         njFogDisable();
     }
-    (*(void (**)(WipeVertex *, s32, s32, s32)) njDrawTextureSlot)(verts, 4, wipe->texture, 0);
+    njDrawTexture(verts, 4, bg->texIds[0], 0);
     if (FogIsOn() != 0) {
         njFogEnable();
     }
-    (*(void (**)(s32)) njTextureClampSlot)(0);
+    njTextureClamp(0);
 }
 
-void GphWipeDrawStripA(Wipe *wipe, void *unused) {
+void GphWipeDrawStripA(Bg *bg, void *unused) {
     f32 cx = 320.0f;
     f32 cy = 240.0f;
     f32 x, y, px, py, nx, ny;
-    WipeVertex *verts;
+    BgVertex *verts;
     f32 *p;
     f32 angle;
     f32 scale;
@@ -1471,34 +983,22 @@ void GphWipeDrawStripA(Wipe *wipe, void *unused) {
     s32 turn;
     s32 i;
 
-    px = wipe->x;
+    px = bg->pos[0];
     x = px - cx;
-    y = wipe->y;
+    y = bg->pos[1];
     y -= cy;
-    angle = wipe->angle;
-    scale = wipe->scale;
+    angle = bg->angle;
+    scale = bg->scale;
     verts = gFieldWorkBuffer;
-    (*(void (**)(s32)) njTextureClampSlot)(1);
-    q = 1.0f / wipe->depth;
+    njTextureClamp(1);
+    q = 1.0f / bg->depth;
     s = 0.0f;
     t0 = 0.0f;
     t1 = 1.0f;
     p = (f32 *) verts;
     for (i = 0; i < 2; i++) {
-        *p++ = x;
-        *p++ = y;
-        *p++ = q;
-        *p++ = s;
-        *p++ = t0;
-        *(s32 *) p = color;
-        p++;
-        *p++ = x;
-        *p++ = y + 1024.0f;
-        *p++ = q;
-        *p++ = s;
-        *p++ = 1.0f;
-        *(s32 *) p = color;
-        p++;
+        PUT_VERTEX(x, y, t0);
+        PUT_VERTEX(x, y + 1024.0f, 1.0f);
         x += 1024.0f;
         s += t1;
     }
@@ -1519,9 +1019,9 @@ void GphWipeDrawStripA(Wipe *wipe, void *unused) {
     if (FogIsOn() != 0) {
         njFogDisable();
     }
-    (*(void (**)(WipeVertex *, s32, s32, s32)) njDrawTextureSlot)(verts, 4, wipe->texture, 0);
+    njDrawTexture(verts, 4, bg->texIds[0], 0);
     if (FogIsOn() != 0) {
         njFogEnable();
     }
-    (*(void (**)(s32)) njTextureClampSlot)(0);
+    njTextureClamp(0);
 }

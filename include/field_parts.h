@@ -6,15 +6,11 @@
 #define FIELD_PARTS_H
 
 #include "common.h"
+#include "field_model.h"
 #include "field_obj.h"
 #include "slots.h"
 
 #define FIELD_MOTION_LOOP 0x800 /* in FieldObj2.flags */
-
-typedef struct {
-    u32 id;
-    u32 frames;
-} ChrMotion;
 
 typedef struct {
     f32 x, y, z, w;

@@ -9,12 +9,10 @@
 typedef f32 Vec4[4] __attribute__((aligned(16)));
 
 FieldActorModel *FldObjGet(s32);
-FieldModelPart *ChrModelFindPart(FieldActorModel *, s32);
 void ChrObjGetRotationOccOp(void *, f32 *);
 void ObjGetRotationOccOp(void *, f32 *);
 EvtArea *EvtAreaGet(s32);
 TenantChr *ChrTenantGet(s32);
-FieldActor *PartyGetMemberById(s16);
 FldBg *FldBgFindById(s16);
 void FldLensFlareSetOn(s32);
 void FldLensFlareGet(s16 *, s16 *, f32 *, f32 *);
@@ -539,7 +537,7 @@ void OccRotateBackward(OccEntry *o) {
 void OccScaleForwardStart(OccEntry *obj) {
     OccTween *s = &obj->params.tween;
     FieldActorModel *e;
-    FieldModelPart *e2;
+    FieldNode *e2;
     EvtArea *e3;
     FldBg *e4;
 

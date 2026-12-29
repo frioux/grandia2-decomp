@@ -1,15 +1,9 @@
 #include "common.h"
 #include "field_party.h"
 
-typedef struct {
-    s16 unk0;
-    s16 count;
-} Party;
-
 extern s32 gMenuMemberCount; /* entries in the list */
 extern s32 gMenuMembers[];
 extern s32 gMenuMemberStates[];
-extern Party gParty;
 
 s32 EvtScnrFlagGet(s32 flag);
 s32 ScriptVarRead(s32 kind, s32 index);

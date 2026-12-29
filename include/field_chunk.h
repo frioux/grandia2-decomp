@@ -6,6 +6,17 @@
 
 #define FILE_CHUNK_POF0 0x30464F50
 
+/* the chunks of a file of models: for each model NJCM, with GIXL before it and
+ * _MCS after it; DMMY takes the place of a model that is not there */
+#define FILE_CHUNK_NJCM 0x4D434A4E /* a model's tree */
+#define FILE_CHUNK_GIXL 0x4C584947 /* the global indices of its textures */
+#define FILE_CHUNK_MCS  0x5F53434D /* its ModelPartOptions */
+#define FILE_CHUNK_DMMY 0x594D4D44
+/* after a model, its motions */
+#define FILE_CHUNK_NMDM 0x4D444D4E /* a motion */
+#define FILE_CHUNK_NSSM 0x4D53534E /* its shape motion */
+#define FILE_CHUNK_GAMT 0x544D4147
+
 typedef struct {
     s32 id;
     s32 *data;

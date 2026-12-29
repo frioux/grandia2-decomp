@@ -26,7 +26,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "tools"))
 import compile as compile_py  # noqa: E402
-from binaries import BY_NAME  # noqa: E402
+from binaries import BY_NAME, with_shared_functions  # noqa: E402
 from match import symbol_table  # noqa: E402
 
 CC1 = ROOT / "tools/compilers/ee-gcc2.9-991111/lib/gcc-lib/ee/2.9-ee-991111/cc1"
@@ -333,7 +333,7 @@ def batch(binary, jobs, workers=None):
 
 def definitions(text):
     """Names of the functions a C file defines."""
-    text = re.sub(r"/\*.*?\*/", "", text, flags=re.S)
+    text = re.sub(r"/\*.*?\*/", "", with_shared_functions(text), flags=re.S)
     # a static inline is not a function on the disc
     found = re.findall(r"^(?!extern|static inline|static __inline__|inline)[A-Za-z_][\w \t\*]*?\b(\w+)\([^;{)]*(?:\([^()]*\)[^;{)]*)*\)\s*\{", text, re.M)
     return [n for n in found if n not in ("if", "for", "while", "switch")]

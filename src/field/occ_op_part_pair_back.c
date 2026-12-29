@@ -5,19 +5,18 @@
 #include "field_party.h"
 #include "field_gph.h"
 
-FieldModelPart *ChrModelFindPart(FieldActorModel *, s32);
 FieldActorModel *FldObjGet(s32);
-void ChrObjGetAngleOccOp(FieldModelPart *, s32 *);
-void ChrObjSetAngleOccOp(FieldModelPart *, s32 *);
-void ChrObjGetPositionOccOp(FieldModelPart *, f32 *);
-void ChrObjSetPositionOccOp(FieldModelPart *, f32 *);
-void ChrObjGetScaleOccOp(FieldModelPart *, f32 *);
-void ChrObjSetScaleOccOp(FieldModelPart *, f32 *);
+void ChrObjGetAngleOccOp(FieldNode *, s32 *);
+void ChrObjSetAngleOccOp(FieldNode *, s32 *);
+void ChrObjGetPositionOccOp(FieldNode *, f32 *);
+void ChrObjSetPositionOccOp(FieldNode *, f32 *);
+void ChrObjGetScaleOccOp(FieldNode *, f32 *);
+void ChrObjSetScaleOccOp(FieldNode *, f32 *);
 
 /* moves the two parts a step each, in opposite directions, the second lagging behind */
 void OccPartPairBackward(OccEntry *o) {
     OccPartPair *s = (&o->params.partPair);
-    FieldModelPart *nodes[2];
+    FieldNode *nodes[2];
     FieldActorModel *e;
     s32 i;
     s32 j;

@@ -4,12 +4,8 @@
  */
 
 #include "common.h"
+#include "field_save.h"
 #include "slots.h"
-
-typedef struct  {
-    u8 pad0[0x524];
-    u8 members;
-} Save;
 
 extern s32 gFieldIniStartMap;
 extern s32 gFieldIniStartPoint;
@@ -23,9 +19,8 @@ extern s8 gFieldIniAllItems;
 extern s8 gFieldIniDevMode;
 extern s8 gFieldIniMonsterContact;
 extern s8 gDebugEnabled;
-extern s8 D_00239800;
+extern s8 D_00239800; /* a switch of the debug display menu */
 extern s8 gPerfShow;
-extern Save *gSaveData;
 extern s32 gFieldProgramArg;
 extern void FieldMonsterContactSet(s32);
 extern void EvtSystemFlagSet(s32, s32, s32);
@@ -46,8 +41,8 @@ s32 FieldIniStartPointGet(void) {
     return gFieldIniStartPoint;
 }
 
-s8 FieldIniPartyMemberGet(s32 arg0) {
-    return gFieldIniPartyMembers[arg0];
+s8 FieldIniPartyMemberGet(s32 slot) {
+    return gFieldIniPartyMembers[slot];
 }
 
 s32 FieldIniMainFlagGet(void) {
@@ -74,8 +69,10 @@ s8 FieldIniAllItemsGet(void) {
     return gFieldIniAllItems;
 }
 
+/* sets the defaults, reads the file and puts what it says in force */
 void FieldIniApply(void) {
     s32 i;
+
     gFieldIniPartyMembers[0] = 1;
     gFieldIniPartyMembers[1] = 2;
     gFieldIniPartyMembers[2] = 4;
@@ -97,13 +94,13 @@ void FieldIniApply(void) {
     EvtSystemFlagSet(0x19, 6, gFieldIniDevMode);
     EvtSystemFlagSet(0x19, 7, gDebugEnabled);
     if (!(gFieldProgramArg & 1)) {
-        if (gFieldProgramArg & 0x10) {
-            gSaveData->members = 0;
+        if (gFieldProgramArg & 0x10) { /* a new game */
+            gSaveData->systemFlags[0] = 0;
         } else {
             FieldMonsterContactSet(gFieldIniMonsterContact);
             for (i = 0; i < 4; i++) {
                 s32 bit = 1 << (8 - gFieldIniPartyMembers[i]);
-                gSaveData->members |= bit;
+                gSaveData->systemFlags[0] |= bit;
             }
         }
     }
@@ -130,7 +127,7 @@ s8 *IniReadDecimal(s8 *text, s32 *value) {
 
     while (isdigit(*text) != 0) {
         number = number * 10;
-        number = (number - zero) + (*(text++));
+        number = number - zero + *text++;
     }
     *value = number;
     return text;
@@ -146,7 +143,7 @@ char *IniReadHex(char *p, s32 *out) {
             value += *p++ - '0';
         } else {
             value <<= 4;
-            value += toupper(*p++) - 0x37;
+            value += toupper(*p++) - ('A' - 10);
         }
     }
     *out = value;
@@ -165,16 +162,11 @@ s8 *IniReadWord(s8 *text, s8 **start) {
     return text;
 }
 
-s8 *IniLineEnd(s8 *arg0) {
-    s8 *var_a0;
-
-    var_a0 = arg0;
-    if (*var_a0 != 0xA) {
-        do {
-            var_a0 += 1;
-        } while (*var_a0 != 0xA);
+s8 *IniLineEnd(s8 *text) {
+    while (*text != '\n') {
+        text++;
     }
-    return var_a0;
+    return text;
 }
 
 /* reads the field's settings file */

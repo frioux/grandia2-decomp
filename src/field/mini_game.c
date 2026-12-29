@@ -114,7 +114,6 @@ typedef struct {
     f32 lean;
 } MiniGameArm;
 
-extern Motion *ChrModelGetMotion(void *, s16);
 extern s32 ScriptVarRead(s32, s32);
 extern s16 gMiniGameState;
 extern s16 gMiniGameLevel;
@@ -181,525 +180,11 @@ void MiniGameQuadDraw(QuadDesc *q);
 void MiniGameSetScales(void);
 void MiniGameSoundUpdate(void);
 
-s32 MiniGameTypeSize(s16 *type) {
-    s16 t = *type;
-
-    if (t == 0x29) {
-        return 0x18;
-    }
-    if (t == 0x2A) {
-        return 0x1C;
-    }
-    return 0x18;
-}
-
-void VecAddDirMiniGame(f32 *r, f32 *a, f32 *b) {
-    *r++ = *a++ + *b++;
-    *r++ = a[0] + b[0];
-    r[0] = a[1] + b[1];
-    r[1] = 0;
-}
-
-void VecSubDirMiniGame(f32 *r, f32 *a, f32 *b) {
-    *r++ = *a++ - *b++;
-    *r++ = a[0] - b[0];
-    r[0] = a[1] - b[1];
-    r[1] = 0;
-}
-
-void VecScaleDirMiniGame(f32 *v, f32 s) {
-    *v++ *= s;
-    *v++ *= s;
-    *v *= s;
-}
-
-void VecCopyDirMiniGame(f32 *r, f32 *a) {
-    *r++ = *a++;
-    *r++ = a[0];
-    r[0] = a[1];
-    r[1] = 0;
-}
-
-void VecRotateQuarterDirMiniGame(f32 *v) {
-    f32 z = -v[2];
-
-    v[2] = v[0];
-    v[0] = z;
-}
-
-void VecNormalizeDirMiniGame(f32 *v) {
-    f32 scale = InvSqrt(VuVecDot(v, v));
-
-    v[0] *= scale;
-    v[1] *= scale;
-    v[2] *= scale;
-}
-
-void VecAddPointMiniGame(f32 *r, f32 *a, f32 *b) {
-    *r++ = *a++ + *b++;
-    *r++ = a[0] + b[0];
-    r[0] = a[1] + b[1];
-    r[1] = 1.0f;
-}
-
-void VecSubPointMiniGame(f32 *r, f32 *a, f32 *b) {
-    *r++ = *a++ - *b++;
-    *r++ = a[0] - b[0];
-    r[0] = a[1] - b[1];
-    r[1] = 1.0f;
-}
-
-void VecSwapXWMiniGame(f32 *v) {
-    f32 x = v[0];
-
-    v[0] = -v[3];
-    v[3] = (s32)x;
-}
-
-void VecScaleMiniGame(f32 *v, f32 s) {
-    *v++ *= s;
-    *v++ *= s;
-    *v *= s;
-}
-
-void VecMidMiniGame(f32 *r, f32 *a, f32 *b) {
-    *r++ = (*a++ + *b++) * 0.5f;
-    r[0] = (a[0] + b[0]) * 0.5f;
-    r[1] = (a[1] + b[1]) * 0.5f;
-}
-
-void VecAddMiniGame(f32 *r, f32 *a, f32 *b) {
-    *r++ = *a++ + *b++;
-    r[0] = a[0] + b[0];
-    r[1] = a[1] + b[1];
-}
-
-void VecSubMiniGame(f32 *r, f32 *a, f32 *b) {
-    *r++ = *a++ - *b++;
-    r[0] = a[0] - b[0];
-    r[1] = a[1] - b[1];
-}
-
-void VecMulMiniGame(f32 *r, f32 *a, f32 *b) {
-    *r++ = *a++ * *b++;
-    r[0] = a[0] * b[0];
-    r[1] = a[1] * b[1];
-}
-
-void VecScale3MiniGame(f32 *v, f32 s) {
-    *v++ *= s;
-    *v++ *= s;
-    *v *= s;
-}
-
-void VecCopyMiniGame(f32 *r, f32 *a) {
-    *r++ = *a++;
-    r[0] = a[0];
-    r[1] = a[1];
-}
-
-void VecRotateQuarterMiniGame(f32 *v) {
-    f32 z = -v[2];
-
-    v[2] = v[0];
-    v[0] = z;
-}
-
-void VecNormalizeMiniGame(f32 *v) {
-    f32 scale = InvSqrt(VuVecDot(v, v));
-
-    v[0] *= scale;
-    v[1] *= scale;
-    v[2] *= scale;
-}
-
-void VecCrossMiniGame(f32 *r, f32 *a, f32 *b) {
-    r += 2;
-    *r-- = a[0] * b[1] - a[1] * b[0];
-    *r-- = a[2] * b[0] - a[0] * b[2];
-    *r = a[1] * b[2] - a[2] * b[1];
-}
-
-f32 VecDotMiniGame(f32 *a, f32 *b) {
-    return a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
-}
-
-/* Snaps a direction to whichever of the four axis directions in the ground
- * plane it is nearest; y is kept. */
-void VecSnapToAxisMiniGame(f32 *in, f32 *out) {
-    f32 x = *in++;
-    f32 y = in[0];
-    f32 z = in[1];
-    f32 lengthSq = x * x + z * z;
-    f32 scale = InvSqrt(lengthSq);
-    f32 angle;
-
-    z *= scale;
-    x *= scale;
-    sqrtf(lengthSq);
-    angle = acosf(-z);
-    if (angle < 0.7853981f) {
-        *out++ = 0;
-        out[0] = y;
-        out[1] = -1.0f;
-    } else if (angle < 2.3561946f) {
-        if (x < 0) {
-            *out++ = -1.0f;
-        } else {
-            *out++ = 1.0f;
-        }
-        out[0] = y;
-        out[1] = 0;
-    } else {
-        *out++ = 0;
-        out[0] = y;
-        out[1] = 1.0f;
-    }
-}
-
-void ObjMoveToMiniGame(Mover *m, f32 *pos) {
-    f32 x = pos[0];
-    f32 y = pos[1];
-    f32 z = pos[2];
-    m->dx = x - m->x;
-    m->dy = y - m->y;
-    m->dz = z - m->z;
-    m->x = x;
-    m->y = y;
-    m->z = z;
-}
-
-void ObjMoveToXYZMiniGame(S22AF98_arg0 *arg0, f32 fparg0, f32 fparg1, f32 fparg2) {
-    f32 temp_f1;
-    f32 new_var; /* matching quirk */
-    f32 temp_f2;
-    temp_f1 = fparg0 - (arg0->unk8);
-    new_var = arg0->unkC;
-    temp_f2 = arg0->unk10;
-    arg0->unk50 = (f32) (fparg2 - temp_f2);
-    arg0->unk8 = fparg0;
-    arg0->unk48 = temp_f1;
-    arg0->unk4C = (f32) (fparg1 - new_var);
-    arg0->unkC = fparg1;
-    arg0->unk10 = fparg2;
-}
-
-/* Sets the node's angles from degrees. */
-void ObjSetRotationMiniGame(FieldObj *object, f32 *degrees) {
-    object->ang[0] = degrees[0] * 65536.0 / 360.0;
-    object->ang[1] = degrees[1] * 65536.0 / 360.0;
-    object->ang[2] = degrees[2] * 65536.0 / 360.0;
-}
-
-void ObjSetRotationXYZMiniGame(FieldObj *object, f32 x, f32 y, f32 z) {
-    object->ang[0] = x * 65536.0 / 360.0;
-    object->ang[1] = y * 65536.0 / 360.0;
-    object->ang[2] = z * 65536.0 / 360.0;
-}
-
-void ObjSetAngleMiniGame(FieldObj *object, s32 *angle) {
-    object->ang[0] = angle[0];
-    object->ang[1] = angle[1];
-    object->ang[2] = angle[2];
-}
-
-void ObjSetScaleMiniGame(FieldObj *object, f32 *scale) {
-    object->scl[0] = scale[0];
-    object->scl[1] = scale[1];
-    object->scl[2] = scale[2];
-}
-
-void ObjSetScaleXYZMiniGame(FieldObj *object, f32 x, f32 y, f32 z) {
-    object->scl[0] = x;
-    object->scl[1] = y;
-    object->scl[2] = z;
-}
-
-void ObjGetPositionMiniGame(FieldObj *object, f32 *pos) {
-    pos[0] = object->pos[0];
-    pos[1] = object->pos[1];
-    pos[2] = object->pos[2];
-}
-
-void ObjGetPositionXYZMiniGame(FieldObj *object, f32 *x, f32 *y, f32 *z) {
-    *x = object->pos[0];
-    *y = object->pos[1];
-    *z = object->pos[2];
-}
-
-/* The node's angles in degrees. */
-void ObjGetRotationMiniGame(FieldObj *object, f32 *degrees) {
-    degrees[0] = object->ang[0] * 360.0 / 65536.0;
-    degrees[1] = object->ang[1] * 360.0 / 65536.0;
-    degrees[2] = object->ang[2] * 360.0 / 65536.0;
-}
-
-void ObjGetRotationXYZMiniGame(FieldObj *object, f32 *x, f32 *y, f32 *z) {
-    *x = object->ang[0] * 360.0 / 65536.0;
-    *y = object->ang[1] * 360.0 / 65536.0;
-    *z = object->ang[2] * 360.0 / 65536.0;
-}
-
-void ObjGetAngleMiniGame(FieldObj *object, s32 *angle) {
-    angle[0] = object->ang[0];
-    angle[1] = object->ang[1];
-    angle[2] = object->ang[2];
-}
-
-void ObjGetScaleMiniGame(FieldObj *object, f32 *scale) {
-    scale[0] = object->scl[0];
-    scale[1] = object->scl[1];
-    scale[2] = object->scl[2];
-}
-
-void ObjGetScaleXYZMiniGame(FieldObj *object, f32 *x, f32 *y, f32 *z) {
-    *x = object->scl[0];
-    *y = object->scl[1];
-    *z = object->scl[2];
-}
-
-void ObjTranslateMiniGame(FieldObj *object, f32 *by) {
-    object->pos[0] += by[0];
-    object->pos[1] += by[1];
-    object->pos[2] += by[2];
-}
-
-void ObjTranslateXYZMiniGame(FieldObj *object, f32 x, f32 y, f32 z) {
-    object->pos[0] += x;
-    object->pos[1] += y;
-    object->pos[2] += z;
-}
-
-/* Turns the node's position about `center` and gives it the same angles. */
-void ObjOrbitMiniGame(FieldObj *object, f32 *center, f32 *degrees) {
-    FieldVec4 offset;
-
-    offset.x = object->pos[0] - center[0];
-    offset.y = object->pos[1] - center[1];
-    offset.z = object->pos[2] - center[2];
-    offset.w = 1.0f;
-    MtxPushMatrix(0);
-    njUnitMatrix(0);
-    njRotateXYZ(0, (s32)(degrees[0] * 65536.0 / 360.0), (s32)(degrees[1] * 65536.0 / 360.0),
-                (s32)(degrees[2] * 65536.0 / 360.0));
-    MtxTransformFull(&offset, &offset);
-    object->pos[0] = offset.x + center[0];
-    object->pos[1] = offset.y + center[1];
-    object->pos[2] = offset.z + center[2];
-    object->ang[0] = degrees[0] * 65536.0 / 360.0;
-    object->ang[1] = degrees[1] * 65536.0 / 360.0;
-    object->ang[2] = degrees[2] * 65536.0 / 360.0;
-}
-
-void ObjScaleByMiniGame(FieldObj *object, f32 *by) {
-    object->scl[0] *= by[0];
-    object->scl[1] *= by[1];
-    object->scl[2] *= by[2];
-}
-
-void ObjScaleByXYZMiniGame(FieldObj *object, f32 x, f32 y, f32 z) {
-    object->scl[0] *= x;
-    object->scl[1] *= y;
-    object->scl[2] *= z;
-}
-
-void ChrObjSetAlphaMiniGame(FieldObj2 *object, s8 alpha) {
-    object->alpha = alpha;
-}
-
-void ChrObjGetAlphaMiniGame(FieldObj2 *object, s32 *alpha) {
-    *alpha = object->alpha;
-}
-
-void ChrObjSetPositionMiniGame(FieldObj2 *object, f32 *pos) {
-    object->pos[0] = pos[0];
-    object->pos[1] = pos[1];
-    object->pos[2] = pos[2];
-}
-
-void ChrObjSetPositionXYZMiniGame(FieldObj2 *object, f32 x, f32 y, f32 z) {
-    object->pos[0] = x;
-    object->pos[1] = y;
-    object->pos[2] = z;
-}
-
-/* Sets the node's angles from degrees. */
-void ChrObjSetRotationMiniGame(FieldObj2 *object, f32 *degrees) {
-    object->ang[0] = degrees[0] * 65536.0 / 360.0;
-    object->ang[1] = degrees[1] * 65536.0 / 360.0;
-    object->ang[2] = degrees[2] * 65536.0 / 360.0;
-}
-
-void ChrObjSetRotationXYZMiniGame(FieldObj2 *object, f32 x, f32 y, f32 z) {
-    object->ang[0] = x * 65536.0 / 360.0;
-    object->ang[1] = y * 65536.0 / 360.0;
-    object->ang[2] = z * 65536.0 / 360.0;
-}
-
-void ChrObjSetAngleMiniGame(FieldObj2 *object, s32 *angle) {
-    object->ang[0] = angle[0];
-    object->ang[1] = angle[1];
-    object->ang[2] = angle[2];
-}
-
-void ChrObjSetScaleMiniGame(FieldObj2 *object, f32 *scale) {
-    object->scl[0] = scale[0];
-    object->scl[1] = scale[1];
-    object->scl[2] = scale[2];
-}
-
-void ChrObjSetScaleXYZMiniGame(FieldObj2 *object, f32 x, f32 y, f32 z) {
-    object->scl[0] = x;
-    object->scl[1] = y;
-    object->scl[2] = z;
-}
-
-void ChrObjGetPositionMiniGame(FieldObj2 *object, f32 *pos) {
-    pos[0] = object->pos[0];
-    pos[1] = object->pos[1];
-    pos[2] = object->pos[2];
-}
-
-void ChrObjGetPositionXYZMiniGame(FieldObj2 *object, f32 *x, f32 *y, f32 *z) {
-    *x = object->pos[0];
-    *y = object->pos[1];
-    *z = object->pos[2];
-}
-
-/* The node's angles in degrees. */
-void ChrObjGetRotationMiniGame(FieldObj2 *object, f32 *degrees) {
-    degrees[0] = object->ang[0] * 360.0 / 65536.0;
-    degrees[1] = object->ang[1] * 360.0 / 65536.0;
-    degrees[2] = object->ang[2] * 360.0 / 65536.0;
-}
-
-void ChrObjGetRotationXYZMiniGame(FieldObj2 *object, f32 *x, f32 *y, f32 *z) {
-    *x = object->ang[0] * 360.0 / 65536.0;
-    *y = object->ang[1] * 360.0 / 65536.0;
-    *z = object->ang[2] * 360.0 / 65536.0;
-}
-
-void ChrObjGetAngleMiniGame(FieldObj2 *object, s32 *angle) {
-    angle[0] = object->ang[0];
-    angle[1] = object->ang[1];
-    angle[2] = object->ang[2];
-}
-
-void ChrObjGetScaleMiniGame(FieldObj2 *object, f32 *scale) {
-    scale[0] = object->scl[0];
-    scale[1] = object->scl[1];
-    scale[2] = object->scl[2];
-}
-
-void ChrObjGetScaleXYZMiniGame(FieldObj2 *object, f32 *x, f32 *y, f32 *z) {
-    *x = object->scl[0];
-    *y = object->scl[1];
-    *z = object->scl[2];
-}
-
-void ChrObjTranslateMiniGame(FieldObj2 *object, f32 *by) {
-    object->pos[0] += by[0];
-    object->pos[1] += by[1];
-    object->pos[2] += by[2];
-}
-
-void ChrObjTranslateXYZMiniGame(FieldObj2 *object, f32 x, f32 y, f32 z) {
-    object->pos[0] += x;
-    object->pos[1] += y;
-    object->pos[2] += z;
-}
-
-/* Turns the node's position about `center` and gives it the same angles. */
-void ChrObjOrbitMiniGame(FieldObj2 *object, f32 *center, f32 *degrees) {
-    FieldVec4 offset;
-
-    offset.x = object->pos[0] - center[0];
-    offset.y = object->pos[1] - center[1];
-    offset.z = object->pos[2] - center[2];
-    offset.w = 1.0f;
-    MtxPushMatrix(0);
-    njUnitMatrix(0);
-    njRotateXYZ(0, (s32)(degrees[0] * 65536.0 / 360.0), (s32)(degrees[1] * 65536.0 / 360.0),
-                (s32)(degrees[2] * 65536.0 / 360.0));
-    MtxTransformFull(&offset, &offset);
-    object->pos[0] = offset.x + center[0];
-    object->pos[1] = offset.y + center[1];
-    object->pos[2] = offset.z + center[2];
-    object->ang[0] = degrees[0] * 65536.0 / 360.0;
-    object->ang[1] = degrees[1] * 65536.0 / 360.0;
-    object->ang[2] = degrees[2] * 65536.0 / 360.0;
-}
-
-void ChrObjScaleByMiniGame(FieldObj2 *object, f32 *by) {
-    object->scl[0] *= by[0];
-    object->scl[1] *= by[1];
-    object->scl[2] *= by[2];
-}
-
-void ChrObjScaleByXYZMiniGame(FieldObj2 *object, f32 x, f32 y, f32 z) {
-    object->scl[0] *= x;
-    object->scl[1] *= y;
-    object->scl[2] *= z;
-}
-
-void ChrObjSetMotionMiniGame(FieldObj2 *object, s16 motion, f32 frame) {
-    object->motion = motion;
-    object->frame = frame;
-}
-
-void ChrObjSetMotionNumberMiniGame(FieldObj2 *object, s16 motion) {
-    object->motion = motion;
-}
-
-f32 ChrObjGetMotionFrameMiniGame(FieldObj2 *object) {
-    return object->frame;
-}
-
-void ChrObjSetMotionFrameMiniGame(FieldObj2 *object, f32 frame) {
-    object->frame = frame;
-}
-
-/* holds the motion on its last frame */
-void ChrObjMotionHoldEndMiniGame(FieldObj2 *object) {
-    ChrMotion *motion = ChrModelGetMotion(object, object->motion);
-
-    if (motion != NULL) {
-        if (object->flags & FIELD_MOTION_LOOP) {
-            if (object->frame + 2.0f >= motion->frames) {
-                object->frame = motion->frames - 2.0f;
-            }
-        } else {
-            if (object->frame + 1.0f >= motion->frames) {
-                object->frame = motion->frames - 1.0f;
-            }
-        }
-    }
-}
-
-f32 ChrObjMotionLastFrameMiniGame(FieldObj2 *object) {
-    ChrMotion *motion = ChrModelGetMotion(object, object->motion);
-
-    if (motion == NULL) {
-        return -1.0f;
-    }
-    return motion->frames - 2;
-}
-
-void ChrObjSetFlagsMiniGame(FieldObj2 *object, s32 flags, s32 on) {
-    if (on != 0) {
-        object->flags |= flags;
-    } else {
-        object->flags &= ~flags;
-    }
-}
-
-void ChrObjSetFlags2MiniGame(FieldObj2 *object, s32 flags, s32 on) {
-    if (on != 0) {
-        object->motion |= flags;
-    } else {
-        object->motion &= ~flags;
-    }
-}
+#define VEC_SUFFIX MiniGame
+#include "field_vec_funcs.h"
+
+#define OBJ_SUFFIX MiniGame
+#include "field_obj_funcs.h"
 
 void MiniGameStart(void) {
     if (gMiniGameState == 0) {
@@ -872,11 +357,11 @@ s32 MiniGameUpdate(void) {
     case 32:
         mask = ~0x40;
         gMiniGamePlayerActor->flags &= mask;
-        ChrObjSetMotionNumberMiniGame(gMiniGamePlayerActor->model, 1);
-        ChrObjSetFlagsMiniGame(gMiniGamePlayerActor->model, 0x1000, 1);
+        ChrObjSetMotionNumber(gMiniGamePlayerActor->model, 1);
+        ChrObjSetFlags(gMiniGamePlayerActor->model, 0x1000, 1);
         gMiniGameRivalActor->flags &= mask;
-        ChrObjSetMotionNumberMiniGame(gMiniGameRivalActor->model, 1);
-        ChrObjSetFlagsMiniGame(gMiniGameRivalActor->model, 0x1000, 1);
+        ChrObjSetMotionNumber(gMiniGameRivalActor->model, 1);
+        ChrObjSetFlags(gMiniGameRivalActor->model, 0x1000, 1);
         for (i = 0; i < 3; i++) {
             gMiniGamePlayerActor->model->pos[i] = gMiniGameSavedPositions[0][i];
             gMiniGameRivalActor->model->pos[i] = gMiniGameSavedPositions[1][i];
@@ -1154,19 +639,19 @@ void MiniGamePullUpdate(void) {
         }
     }
     if (gMiniGameArm.lean >= 0.0f) {
-        ChrObjSetMotionNumberMiniGame(gMiniGamePlayerActor->model, 0x81);
-        ChrObjSetMotionNumberMiniGame(gMiniGameRivalActor->model, 0x82);
+        ChrObjSetMotionNumber(gMiniGamePlayerActor->model, 0x81);
+        ChrObjSetMotionNumber(gMiniGameRivalActor->model, 0x82);
         scale = gMiniGameArm.lean * 0.1;
     } else {
-        ChrObjSetMotionNumberMiniGame(gMiniGamePlayerActor->model, 0x82);
-        ChrObjSetMotionNumberMiniGame(gMiniGameRivalActor->model, 0x81);
+        ChrObjSetMotionNumber(gMiniGamePlayerActor->model, 0x82);
+        ChrObjSetMotionNumber(gMiniGameRivalActor->model, 0x81);
         scale = gMiniGameArm.lean * -0.1;
     }
     if (scale > 30.0f) {
         scale = 30.0f;
     }
-    ChrObjSetMotionFrameMiniGame(gMiniGamePlayerActor->model, scale);
-    ChrObjSetMotionFrameMiniGame(gMiniGameRivalActor->model, scale);
+    ChrObjSetMotionFrame(gMiniGamePlayerActor->model, scale);
+    ChrObjSetMotionFrame(gMiniGameRivalActor->model, scale);
 }
 
 void MiniGameDrawMarks(void) {
@@ -1292,12 +777,12 @@ void MiniGameRoundReset(void) {
     gMiniGameStartTiming = 0;
     gMiniGamePlayer->bonus = 0;
     frame = gMiniGameArm.lean;
-    ChrObjSetMotionFrameMiniGame(gMiniGamePlayerActor->model, frame);
+    ChrObjSetMotionFrame(gMiniGamePlayerActor->model, frame);
     gMiniGameRival->stamina = 65535.0f;
     gMiniGameRival->goal = frame;
     gMiniGameRival->power = frame;
     gMiniGameRival->bonus = 0;
-    ChrObjSetMotionFrameMiniGame(gMiniGameRivalActor->model, frame);
+    ChrObjSetMotionFrame(gMiniGameRivalActor->model, frame);
     gMiniGameSound = SndAlloc(0x6C2);
 }
 
@@ -1318,17 +803,17 @@ void MiniGameSetup(void) {
 
     gMiniGamePlayerActor = PartyGetMemberById(1);
     gMiniGamePlayerActor->flags |= 0x40;
-    ChrObjSetMotionNumberMiniGame(gMiniGamePlayerActor->model, 0x81);
-    ChrObjSetFlagsMiniGame(gMiniGamePlayerActor->model, 0x400, 1);
-    ChrObjSetFlagsMiniGame(gMiniGamePlayerActor->model, 0x1000, 0);
-    ChrObjSetMotionFrameMiniGame(gMiniGamePlayerActor->model, 0.0f);
+    ChrObjSetMotionNumber(gMiniGamePlayerActor->model, 0x81);
+    ChrObjSetFlags(gMiniGamePlayerActor->model, 0x400, 1);
+    ChrObjSetFlags(gMiniGamePlayerActor->model, 0x1000, 0);
+    ChrObjSetMotionFrame(gMiniGamePlayerActor->model, 0.0f);
     gMiniGameBystander = PartyGetMemberById(2);
     gMiniGameRivalActor = ChrTenantFindById(0x65);
     gMiniGameRivalActor->flags |= 0x40;
-    ChrObjSetMotionNumberMiniGame(gMiniGameRivalActor->model, 0x81);
-    ChrObjSetFlagsMiniGame(gMiniGameRivalActor->model, 0x400, 1);
-    ChrObjSetFlagsMiniGame(gMiniGameRivalActor->model, 0x1000, 0);
-    ChrObjSetMotionFrameMiniGame(gMiniGameRivalActor->model, 0.0f);
+    ChrObjSetMotionNumber(gMiniGameRivalActor->model, 0x81);
+    ChrObjSetFlags(gMiniGameRivalActor->model, 0x400, 1);
+    ChrObjSetFlags(gMiniGameRivalActor->model, 0x1000, 0);
+    ChrObjSetMotionFrame(gMiniGameRivalActor->model, 0.0f);
     for (i = 0; i < 3; i++) {
         gMiniGameSavedPositions[0][i] = gMiniGamePlayerActor->model->pos[i];
         gMiniGameSavedPositions[1][i] = gMiniGameRivalActor->model->pos[i];

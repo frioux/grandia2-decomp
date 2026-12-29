@@ -13,15 +13,13 @@ typedef struct {
 #include "field_gph.h"
 #include "field_chr.h"
 
-extern FieldActor *PartyGetMemberById(s32);
 extern TenantChr *ChrTenantGet(u32);
 extern FieldActorModel *FldObjGet(s32);
 void OccEnd(struct OccEntry *);
 f32 OccEase(s32, f32);
-FieldModelPart *ChrModelFindPart(FieldActorModel *, s32);
-void ChrObjGetPositionOccOp(FieldModelPart *, f32 *);
+void ChrObjGetPositionOccOp(FieldNode *, f32 *);
 f32 OccRandSpread(f32);
-void ChrObjSetPositionOccOp(FieldModelPart *, f32 *);
+void ChrObjSetPositionOccOp(FieldNode *, f32 *);
 extern void GphWipeStop(OccWipe *);
 extern void GphWipeStart(s16, s16, s16);
 void FldRainStart(void *);
@@ -155,7 +153,7 @@ void OccPartCollapseForwardStart(OccEntry *obj) {
     FieldActorModel *m;
     s32 i;
     s32 j;
-    FieldModelPart *o;
+    FieldNode *o;
 
     obj->timer = a->time;
     if (a->expand == 0) {
@@ -193,7 +191,7 @@ void OccPartCollapseForward(OccEntry *o) {
     s32 j;
     s32 k;
     f32 f;
-    FieldModelPart *o;
+    FieldNode *o;
 
     m = FldObjGet(a->id);
     if (a->expand == 0) {
@@ -244,7 +242,7 @@ void OccPartCollapseBackward(OccEntry *obj) {
     FieldActorModel *m;
     s32 i;
     s32 j;
-    FieldModelPart *o;
+    FieldNode *o;
 
     if (obj->timer <= 0) {
         m = FldObjGet(a->id);

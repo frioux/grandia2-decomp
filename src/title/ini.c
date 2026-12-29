@@ -109,7 +109,7 @@ void TitleLoadIni(void) {
         if (file == 0) {
             return;
         }
-        (*(s32 (**)(s32, s32 *))gdFsGetFileSizeSlot)(file, &size);
+        gdFsGetFileSize(file, &size);
         gdFsGetFileSctSize(file, &sectors);
         if (buf == NULL) {
             buf = TitleHeapAlloc(sectors << 11);

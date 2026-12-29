@@ -459,7 +459,7 @@ void VictoryThrownDraw(Object *object) {
     njRotateY(0, object->angle);
     njRotateX(0, 0x4000);
     njCnkEasyDrawObject((u8 *)shape + 0x10);
-    (*(s32 (**)(void))njPopMatrixExSlot)();
+    njPopMatrixEx();
 }
 
 void VictoryPropDraw(SpriteObject *object) {
@@ -486,7 +486,7 @@ void VictoryTossedDraw(Actor *object) {
     njRotateY(0, object->angle);
     njRotateX(0, shape->unk48);
     njCnkEasyDrawObject(shape->model);
-    (*(s32 (**)(void))njPopMatrixExSlot)();
+    njPopMatrixEx();
 }
 
 void VictoryMotionLoad(Actor *object) {

@@ -28,7 +28,6 @@ void OccEnd(OccEntry *);
 s32 EvtFlagSetByType(s16, s16, s32);
 void FldMoveCmdGlobalAdd23(void);
 s32 ScriptFlagTestBit(s32, s32, s32);
-FieldActor *PartyGetMemberById(s32);
 void FldMoveCmdGlobalAdd11(s32, s32);
 void FldMoveCmdGlobalAdd12(s32, f32);
 s32 SndAlloc(s32);
@@ -48,12 +47,10 @@ void GuestAttachEnd(void);
 void FldRainFree(void);
 void FieldMapRequest(s32, s32);
 FieldActorModel *FldObjGet(s32);
-FieldModelPart *ChrModelFindPart(FieldActorModel *, s32);
 void ChrObjGetPositionOccOp(void *, f32 *);
 void ObjGetPositionOccOp(void *, f32 *);
 EvtArea *EvtAreaGet(s32);
 void EvtAreaGetPosOccOp(void *, f32 *);
-FieldLight *FldPointLightGet(s32);
 void LightGetPositionOccOp(void *, f32 *);
 FldTreasure *FldTreasureGet(s16);
 void FldLensFlareSetOn(s32);
@@ -266,7 +263,7 @@ void OccMoveForwardStart(OccEntry *o) {
                 return;
             }
             if (o->flags & OCC_OPTION_1) {
-                FieldModelPart *part = ChrModelFindPart(m, s->part);
+                FieldNode *part = ChrModelFindPart(m, s->part);
                 if (part == 0) {
                     OccEnd(o);
                 return;
@@ -383,7 +380,7 @@ void OccMoveForward(OccEntry *o) {
                     return;
                 }
                 for (i = s->part; i <= s->last; i++) {
-                    FieldModelPart *p = ChrModelFindPart(model, i);
+                    FieldNode *p = ChrModelFindPart(model, i);
                     if (p != 0) {
                         ChrObjGetPositionOccOp(p, v);
                         for (k = 0; k < 3; k++) {
@@ -600,7 +597,7 @@ void OccMoveBackward(OccEntry *o) {
                     return;
                 }
                 for (i = s->part; i <= s->last; i++) {
-                    FieldModelPart *p = ChrModelFindPart(model, i);
+                    FieldNode *p = ChrModelFindPart(model, i);
                     if (p != 0) {
                         ChrObjGetPositionOccOp(p, v);
                         for (k = 0; k < 3; k++) {

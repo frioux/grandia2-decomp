@@ -35,6 +35,18 @@ typedef struct {
     s32 num;
 } NJS_POINT3COL;
 
+/* The chunks of a polygon list: a half word whose low byte says what follows.
+ * The bits to be set on a strip are in the high byte of its first. */
+#define NJD_BITSOFF  0x01 /* the half word alone */
+#define NJD_CB_BA    0x01 /* of these: how to blend, */
+#define NJD_CB_DA    0x02 /* the mipmap adjustment, */
+#define NJD_CB_EXP   0x03 /* and the specular exponent */
+#define NJD_TINYOFF  0x08 /* one more */
+#define NJD_CT_TID   0x08 /* of these: the texture */
+#define NJD_MATOFF   0x10 /* a count of half words and those, here and in strips */
+#define NJD_STRIPOFF 0x40
+#define NJD_ENDOFF   0xFF
+
 /* one node of a model tree; the drawing and motion code walk child and sibling */
 typedef struct NJS_OBJECT {
     u32 evalflags; /* 1: no position, 2: no angle, 4: no scale, 8: not drawn,

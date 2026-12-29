@@ -43,19 +43,13 @@ void FogSetColor(s32);
 void FogSetRange(f32, f32, f32, f32);
 void *FldObjGet(s32);
 s32 ChrModelSwapTexture(void *, s32, s32);
-extern FieldLight *FldPointLightGet(s16);
 void OccEnd(struct OccEntry *);
 extern void OccRotToVecStub(VuVec3 *, VuVec3 *);
 extern LightSave occLightSaveSlots[];
 extern void OccInterpVec(OccEntry *, VuVec3 *);
 extern void OccVecToRotStub(VuVec3 *, VuVec3 *);
-FieldModelPart *ChrModelGetPartByIndex(void *, s32);
-FieldModelPart *ChrModelFindPart(void *, s32);
-void ChrObjSetFlags2OccOp(FieldModelPart *, s32, s32);
+void ChrObjSetFlags2OccOp(FieldNode *, s32, s32);
 extern TenantChr *ChrTenantGet(s32);
-extern FieldActor *PartyGetMemberById(s32);
-extern void PartTexAttach(void *, s32, FieldActorModel *);
-extern void PartTexDetach(void *, s32, FieldActorModel *);
 
 /* fades the screen's colour (mode 0), the fog (1) or a screen fade's record (2): notes where it starts */
 void OccFogFadeForwardStart(OccEntry *o) {
@@ -409,7 +403,7 @@ void OccUvScrollForward(OccEntry *o) {
     OccUvScroll *a = &o->params.uvScroll;
     void *m;
     s32 i;
-    FieldModelPart *part;
+    FieldNode *part;
 
     m = FldObjGet(o->params.uvScroll.id);
     if (m == 0) {
@@ -420,13 +414,13 @@ void OccUvScrollForward(OccEntry *o) {
         for (i = 0; part != 0;) {
             if (a->u != 0.0f || a->v != 0.0f) {
                 ChrObjSetFlags2OccOp(part, 0x82, 1);
-                part->shade.scroll.u = a->u;
-                part->shade.scroll.v = a->v;
+                part->scrollU = a->u;
+                part->scrollV = a->v;
             } else {
                 ChrObjSetFlags2OccOp(part, 0x80, 0);
-                part->shade.scroll.u = 0;
-                part->shade.scroll.v = 0;
-                if (!(part->attr >> 2)) {
+                part->scrollU = 0;
+                part->scrollV = 0;
+                if (!(part->command >> 2)) {
                     ChrObjSetFlags2OccOp(part, 2, 0);
                 }
             }
@@ -439,13 +433,13 @@ void OccUvScrollForward(OccEntry *o) {
             if (part != 0) {
                 if (a->u != 0.0f || a->v != 0.0f) {
                     ChrObjSetFlags2OccOp(part, 0x82, 1);
-                    part->shade.scroll.u = a->u;
-                    part->shade.scroll.v = a->v;
+                    part->scrollU = a->u;
+                    part->scrollV = a->v;
                 } else {
                     ChrObjSetFlags2OccOp(part, 0x80, 0);
-                    part->shade.scroll.u = 0;
-                    part->shade.scroll.v = 0;
-                    if (!(part->attr >> 2)) {
+                    part->scrollU = 0;
+                    part->scrollV = 0;
+                    if (!(part->command >> 2)) {
                         ChrObjSetFlags2OccOp(part, 2, 0);
                     }
                 }

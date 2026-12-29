@@ -253,13 +253,13 @@ void CardReadSlotSummary(s32 unused, s32 slot) {
                 s->levels[i] = gCardSaveContents->party[i].level;
             }
         } else {
-            s->state = -0xBF;
+            s->state = CARD_ERR_OTHER_GAME;
         }
             break;
-        case -255:
+        case CARD_ERR_NO_CARD:
             CardDrawRow(slot + 0x1000, 0);
             break;
-        case -253:
+        case CARD_ERR_DISCONNECTED:
             CardDrawRow(slot + 0x2000, 0);
             break;
     }
@@ -307,12 +307,6 @@ s32 CardLoadSlot(s32 port, s32 file) {
     return 0;
 }
 
-/* the card library's answer to mcAnalyzeSaveImage */
-typedef struct {
-    u8 pad0[0x58];
-    s32 contents;
-} SaveImageInfo;
-
 s32 CardAnalyzeSaveSize(void) {
     SaveImageInfo info;
     s32 result = (*(s32 (**)(SaveImageInfo *, s32))mcAnalyzeSaveImageSlot)(&info, gCardSaveImage);
@@ -329,7 +323,7 @@ s32 CardFormat(s32 port, s32 x, s32 y) {
     CardDate to;
     CardDate from;
 
-    (*(void (**)(CardDate *))syRtcGetDateSlot)(&from);
+    syRtcGetDate(&from);
     to.year = from.year;
     to.month = from.month;
     to.day = from.day;
@@ -337,7 +331,7 @@ s32 CardFormat(s32 port, s32 x, s32 y) {
     to.minute = from.minute;
     to.second = from.second;
     to.pad7 = from.pad7;
-    if ((*(s32 (**)(s32, char *, s32, s32, CardDate *, u32))func_00253538Slot)(port, D_0018CDA8, x, y, &to,
+    if (func_00253538(port, D_0018CDA8, x, y, &to,
                                                                0x800000FF) != 0) {
         return -1;
     }

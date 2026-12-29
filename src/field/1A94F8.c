@@ -54,7 +54,7 @@ void MenuCardPageUpdate(void) {
     s32 port;
     s32 row;
     s32 lines;
-    CardEntry *entry;
+    CardSummary *entry;
     FieldStream *info;
 
     port = gMenuState.card.port;
@@ -172,7 +172,7 @@ void MenuCardPageUpdate(void) {
                         SaveMessageDraw(0);
                     }
                     (*((void (**)(void *, s32, s32)) memsetSlot))(gMenuSaveList, 0,
-                                                                  count * sizeof(CardEntry));
+                                                                  count * sizeof(CardSummary));
                 }
                 if (D_002372B4 != 0) {
                     D_002372B4--;
