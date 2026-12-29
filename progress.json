@@ -161,15 +161,15 @@
   },
   {
    "name": "GR2TITLE.BIN",
-   "functions": 290,
-   "matched_functions": 259,
-   "code": 63440,
-   "matched_code": 42064,
+   "functions": 288,
+   "matched_functions": 287,
+   "code": 63432,
+   "matched_code": 63380,
    "game": {
-    "functions": 253,
-    "matched_functions": 222,
-    "code": 56732,
-    "matched_code": 35356
+    "functions": 250,
+    "matched_functions": 250,
+    "code": 56672,
+    "matched_code": 56672
    },
    "libraries": {
     "libgcc startup": {
@@ -183,20 +183,26 @@
      "matched_functions": 31,
      "code": 6392,
      "matched_code": 6392
+    },
+    "crt0": {
+     "functions": 1,
+     "matched_functions": 0,
+     "code": 52,
+     "matched_code": 0
     }
    }
   },
   {
    "name": "GR2MOVIE.BIN",
-   "functions": 48,
-   "matched_functions": 44,
-   "code": 12764,
-   "matched_code": 11124,
+   "functions": 47,
+   "matched_functions": 46,
+   "code": 12760,
+   "matched_code": 12708,
    "game": {
-    "functions": 13,
-    "matched_functions": 9,
-    "code": 6072,
-    "matched_code": 4432
+    "functions": 11,
+    "matched_functions": 11,
+    "code": 6016,
+    "matched_code": 6016
    },
    "libraries": {
     "libgcc": {
@@ -210,20 +216,26 @@
      "matched_functions": 4,
      "code": 300,
      "matched_code": 300
+    },
+    "crt0": {
+     "functions": 1,
+     "matched_functions": 0,
+     "code": 52,
+     "matched_code": 0
     }
    }
   },
   {
    "name": "ENDING.BIN",
-   "functions": 183,
-   "matched_functions": 167,
-   "code": 30836,
-   "matched_code": 21268,
+   "functions": 182,
+   "matched_functions": 181,
+   "code": 30832,
+   "matched_code": 30780,
    "game": {
-    "functions": 146,
-    "matched_functions": 130,
-    "code": 24128,
-    "matched_code": 14560
+    "functions": 144,
+    "matched_functions": 144,
+    "code": 24072,
+    "matched_code": 24072
    },
    "libraries": {
     "libgcc": {
@@ -237,19 +249,25 @@
      "matched_functions": 6,
      "code": 316,
      "matched_code": 316
+    },
+    "crt0": {
+     "functions": 1,
+     "matched_functions": 0,
+     "code": 52,
+     "matched_code": 0
     }
    }
   },
   {
    "name": "COPYLOGO.BIN",
-   "functions": 14,
+   "functions": 12,
    "matched_functions": 11,
-   "code": 2144,
+   "code": 2136,
    "matched_code": 2084,
    "game": {
-    "functions": 11,
+    "functions": 8,
     "matched_functions": 8,
-    "code": 1852,
+    "code": 1792,
     "matched_code": 1792
    },
    "libraries": {
@@ -258,6 +276,12 @@
      "matched_functions": 3,
      "code": 292,
      "matched_code": 292
+    },
+    "crt0": {
+     "functions": 1,
+     "matched_functions": 0,
+     "code": 52,
+     "matched_code": 0
     }
    }
   }
@@ -281,6 +305,14 @@
   },
   {
    "name": "Decompile tooling: function check, m2c drafts, progress report",
+   "done": true
+  },
+  {
+   "name": "Battle modules: every function matched",
+   "done": true
+  },
+  {
+   "name": "Title, movie, ending and logo programs matched (all but their start-up code)",
    "done": true
   },
   {
