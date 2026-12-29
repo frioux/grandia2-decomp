@@ -1,15 +1,8 @@
 #include "common.h"
 #include "battle.h"
+#include "sound_slots.h"
 #include "slots.h"
-#include "snd_manager.h"
 
-typedef struct {
-    s8 state;
-    s8 kind;
-    s8 bank;
-    u8 unk3;
-    s32 unk4;
-} SoundStatus;
 extern SoundWork titleSndManager;
 
 extern s32 func_00184100(s32, s32);
@@ -28,8 +21,9 @@ s32 func_00184190(s32 sound) {
     for (i = 0; i < titleSndManager.slotCount; i++) {
         slot = &titleSndManager.slots[i];
         if (slot->used != 0 && slot->sound == sound) {
+            /* matching quirk */
             do {
-                if (slot->unk1 & 1) {
+                if (slot->flags & 1) {
                     if (mSdGetStatus(i, &status) != -3) {
                         return i;
                     }

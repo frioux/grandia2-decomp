@@ -1,4 +1,4 @@
-// Parked: score 550.
+// Parked: score 535.
 #include "common.h"
 #include "slots.h"
 
@@ -103,6 +103,9 @@ s32 func_0017BEB0(void) {
         slot->unk6 = 0;
     }
     endingSndManager.entryCount = 0x10;
+    do {
+    }
+    while (0);
     for (i = 0; i < 0x10; i++) {
         endingSndManager.entries[i].key = -1;
         endingSndManager.entries[i].unk2 = 0;

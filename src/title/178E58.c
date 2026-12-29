@@ -1,13 +1,12 @@
-// Parked: score 90.
 #include "common.h"
 #include "slots.h"
 
 typedef struct {
     u8 pad[0x50];
     s32 unk50;
-} Entry178E58;
+} DebugEntry;
 
-extern Entry178E58 *CardGetPort(s32);
+extern DebugEntry *CardGetPort(s32);
 extern s32 func_001852C8();
 
 void TitlePrintDebugInfo(void) {
@@ -30,7 +29,7 @@ void TitlePrintDebugInfo(void) {
             n = CardGetPort(i)->unk50;
             id = (i + 3) | 0x140000;
             i++;
-            (*(s32 (**)(s32, char *, s32))njPrintSlot)(id, STR_0018CB70, n);
+            (*(void (**)(s32, char *, s32))njPrintSlot)(id, STR_0018CB70, n);
         } while (i < 4);
     }
 }

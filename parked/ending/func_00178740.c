@@ -1,5 +1,4 @@
-// Parked: score 385.
-/* volatile in delay slots */
+// Parked: score 280.
 #include "common.h"
 #include "slots.h"
 
@@ -48,9 +47,9 @@ void func_00178CC8(void);
 void func_00178FA8(void);
 void func_001796F8(void);
 void func_001797E0(void);
-void func_0017BEB0(Sound17FA98 *);
+void func_0017BEB0();
 s32 SoundPlayOnce(s32);
-void func_0017D1D0(Fade17FAB0 *);
+s32 func_0017D1D0();
 
 void func_00178740(void) {
     s32 voice;
@@ -96,7 +95,7 @@ void func_00178740(void) {
     D_0017FA98.unk0 = -1;
     D_0017FA98.unk10 = -1;
     D_0017FA98.unk4 = -1;
-    func_0017BEB0(&D_0017FA98);
+    func_0017BEB0();
     D_0017FA98.unk0 = SoundPlayOnce(0x6C1);
     func_00178FA8();
     func_001796F8();
@@ -105,7 +104,10 @@ void func_00178740(void) {
     endingFade.depth = -1.0f;
     endingFade.step = -0.15f;
     endingFade.color = 0;
+    do {
+    }
+    while (0);
     endingFade.target = 0.0f;
-    func_0017D1D0(&endingFade);
+    func_0017D1D0();
     njFadeDisable();
 }

@@ -1,48 +1,33 @@
 #include "common.h"
+#include "title_menu.h"
 #include "slots.h"
 
-typedef struct {
-    s32 unk0;
-    f32 unk4;
-    s32 unk8;
-    s32 unkC;
-    f32 fade;
-    f32 fadeStep;
-} Unk00187B08;
+extern ScreenFade titleFade;
 
-extern Unk00187B08 titleFade;
-
-void FadeSet(s32 a, f32 b) {
-    titleFade.unkC = a;
-    titleFade.unk4 = b;
+void FadeSet(s32 color, f32 alpha) {
+    titleFade.color = color;
+    titleFade.alpha = alpha;
 }
 
-void FadeGet(s32 *a, f32 *b) {
-    *a = titleFade.unkC;
-    *b = titleFade.unk4;
+void FadeGet(s32 *color, f32 *alpha) {
+    *color = titleFade.color;
+    *alpha = titleFade.alpha;
 }
 
 void FadeBegin(s32 mode) {
     switch (mode) {
     case 0:
-        titleFade.unk0 = 1;
-        titleFade.fadeStep = -0.06f;
-        titleFade.fade = 0.0f;
+        titleFade.active = 1;
+        titleFade.step = -0.06f;
+        titleFade.target = 0.0f;
         break;
     case 1:
-        titleFade.unk0 = 1;
-        titleFade.fade = 1.0f;
-        titleFade.fadeStep = 0.06f;
+        titleFade.active = 1;
+        titleFade.target = 1.0f;
+        titleFade.step = 0.06f;
         break;
     }
 }
-
-typedef struct {
-    s32 active;
-    f32 alpha;
-    f32 w;
-    u32 color;
-} FadeParam;
 
 typedef struct {
     f32 x;
@@ -54,7 +39,7 @@ typedef struct {
 extern u8 *D_0018BA7C;
 
 
-void FadeDraw(FadeParam *p) {
+void FadeDraw(ScreenFade *p) {
     f32 f;
     s32 a;
     Vertex *v;
@@ -62,14 +47,14 @@ void FadeDraw(FadeParam *p) {
     f32 rhw;
 
     if (p->active != 0) {
-        if (titleFade.unk4 != titleFade.fade) {
-            titleFade.unk4 += titleFade.fadeStep;
+        if (titleFade.alpha != titleFade.target) {
+            titleFade.alpha += titleFade.step;
         }
-        if (titleFade.unk4 >= 1.0f) {
-            titleFade.unk4 = 1.0f;
+        if (titleFade.alpha >= 1.0f) {
+            titleFade.alpha = 1.0f;
         }
-        if (titleFade.unk4 <= 0.0f) {
-            titleFade.unk4 = 0.0f;
+        if (titleFade.alpha <= 0.0f) {
+            titleFade.alpha = 0.0f;
         }
         v = (Vertex *)(D_0018BA7C + 0xE000);
         a = p->alpha * 255.0f;
@@ -77,7 +62,7 @@ void FadeDraw(FadeParam *p) {
             if ((u32)a >= 0x100) {
                 a = 0xFF;
             }
-            rhw = 1.0f / p->w;
+            rhw = 1.0f / p->depth;
             color = p->color | (a << 24);
             v[0].x = 0.0f;
             v[0].y = 0.0f;

@@ -190,6 +190,9 @@ piece of that:
   last function's end (`decomp.py add` sees this and writes the line). A piece
   or file named by an address ending in 4 or C is 4-aligned (the Makefile and
   `g2cc`).
+- A jump table that is the last thing in its program is not padded on the
+  disc: the file has `/* unpadded rodata */` on a line of its own, which ends
+  its `.rodata` with the table.
 - A function needing small data gets `/* G: 8 */` on a line of its own in its
   file.
 

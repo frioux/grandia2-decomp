@@ -1,14 +1,7 @@
 #include "common.h"
 #include "battle.h"
-#include "snd_manager.h"
+#include "sound_slots.h"
 
-typedef struct {
-    s8 state;
-    s8 kind;
-    s8 bank;
-    u8 unk3;
-    s32 unk4;
-} SoundStatus;
 extern SoundWork titleSndManager;
 
 void func_00184890(void) {
@@ -31,8 +24,9 @@ void func_00184890(void) {
             }
         }
         titleSndManager.slots[i].used = 0;
+        /* matching quirk: the slot's address computed by hand */
         slot = (SoundSlot *)(i * 8 + (s32)titleSndManager.slots);
         slot->sound = 0;
-        slot->unk1 = 0;
+        slot->flags = 0;
     }
 }

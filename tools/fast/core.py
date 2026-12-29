@@ -185,7 +185,6 @@ class Engine:
         self.process = subprocess.Popen(
             [str(ENGINE), "-j", str(self.workers), "-I", str(ROOT / "include"), "-w", self.work,
              "-c", str(CC1), "-C", str(CC1_01), "-a", str(AS), "-A", str(OLD_AS), "-i", str(binary.path), "-v", f"{binary.info.vram:x}",
-             *(["-S", str(ROOT / "build/modules/skew.txt")] if binary.name == "modules" else []),
              *(["-k", str(keep)] if keep else [])], stdin=subprocess.PIPE, stdout=subprocess.PIPE)
         self.lock = threading.Lock()
         self.sent = set()

@@ -8,9 +8,9 @@ typedef struct {
     s32 unkC;
     f32 target;
     f32 step;
-} Fade17FAB0;
+} ScreenFade;
 
-extern Fade17FAB0 endingFade;
+extern ScreenFade endingFade;
 
 void func_00179438(s32 mode) {
     switch (mode) {
@@ -32,24 +32,22 @@ typedef struct {
     f32 alpha;
     f32 depth;
     u32 color;
-} Flash1794A0;
+} Flash;
 typedef struct {
     f32 x;
     f32 y;
     f32 q;
     u32 color;
-} Vertex1794A0;
-extern Fade17FAB0 endingFade;
-
+} FlashVertex;
 typedef struct {
     u8 unk0[0x2000];
-    Vertex1794A0 v[4];
-} Packet1794A0;
-extern Packet1794A0 *D_0018285C;
+    FlashVertex v[4];
+} FlashPacket;
+extern FlashPacket *D_0018285C;
 
-void func_001794A0(Flash1794A0 *f) {
-    Packet1794A0 *p;
-    Vertex1794A0 *v;
+void func_001794A0(Flash *f) {
+    FlashPacket *p;
+    FlashVertex *v;
     u32 alpha;
     u32 color;
     f32 q;
@@ -65,7 +63,7 @@ void func_001794A0(Flash1794A0 *f) {
         }
         p = D_0018285C;
         v = p->v;
-        alpha = (s32) (f->alpha * 255.0f);
+        alpha = (s32)(f->alpha * 255.0f);
         if ((s32)alpha != 0) {
             if (alpha > 0xFF) {
                 alpha = 0xFF;
@@ -89,11 +87,11 @@ void func_001794A0(Flash1794A0 *f) {
             p->v[3].q = q;
             p->v[3].color = color;
             if (alpha == 0xFF) {
-                (*((s32 (**)(Vertex1794A0 *, s32, s32)) njDrawPolygonSlot))(v, 4, 0);
+                (*(s32 (**)(FlashVertex *, s32, s32))njDrawPolygonSlot)(v, 4, 0);
             } else {
                 njColorBlendingMode(0, 8);
                 njColorBlendingMode(1, 6);
-                (*((s32 (**)(Vertex1794A0 *, s32, s32)) njDrawPolygonSlot))(v, 4, 1);
+                (*(s32 (**)(FlashVertex *, s32, s32))njDrawPolygonSlot)(v, 4, 1);
             }
         }
     }

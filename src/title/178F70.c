@@ -1,29 +1,15 @@
 #include "common.h"
+#include "title_menu.h"
 #include "field_draw.h"
+#include "sound_slots.h"
 #include "slots.h"
-
-typedef struct {
-    u8 unk0[8];
-    s32 held;
-    u8 unkC[4];
-    u32 pressed;
-} Pad;
-
-typedef struct {
-    s8 state;
-    u8 unk1[0xF];
-} Status178F70;
-
-typedef struct {
-    u8 unk0[4];
-} Fade178F70;
 
 extern u32 D_00187A80;
 extern s32 D_00187A8C;
 extern u32 D_00187A90;
 extern NJS_SPRITE D_00187A98;
 extern s32 D_00187AF0;
-extern Fade178F70 titleFade;
+extern ScreenFade titleFade;
 extern s8 gTitleFading;
 extern u8 gTitleState;
 extern s32 gTitleResult;
@@ -33,9 +19,9 @@ extern u8 titleTextTexList[];
 extern s32 D_0018EF80;
 
 extern void TitlePrintDebugInfo(void);
-extern void FadeGet(s32 *a, f32 *b);
+extern void FadeGet(s32 *color, f32 *alpha);
 extern void FadeBegin(s32 mode);
-extern void FadeDraw(Fade178F70 *p);
+extern void FadeDraw(ScreenFade *p);
 extern void func_0017B2A0(void);
 extern s32 func_0017B370(void);
 extern void func_0017BFE0(void);
@@ -60,9 +46,9 @@ extern s8 func_001852E8(void);
 #define DRAW_SPRITE(s, n, pri) njDrawSprite2D(s, n, pri, 0x21)
 
 s32 TitleMenuUpdate(void) {
-    Status178F70 status;
-    s32 kind;
-    f32 fade;
+    SoundStatus status;
+    s32 color;
+    f32 alpha;
     Pad *pad;
     u32 flags;
     u32 time;
@@ -73,7 +59,7 @@ s32 TitleMenuUpdate(void) {
     if (func_001852E8() != 0) {
         TitlePrintDebugInfo();
     }
-    (*(void (**)(s32, Status178F70 *))sdGetStatusSlot)(D_00187AF0, &status);
+    (*(void (**)(s32, SoundStatus *))sdGetStatusSlot)(D_00187AF0, &status);
     if (status.state == 2) {
         func_001843A0(D_00187AF0, 0x6BC);
         func_00184410(D_00187AF0, 0xFF, 0);
@@ -89,31 +75,31 @@ s32 TitleMenuUpdate(void) {
         D_00187A80 = 0;
     }
     FadeDraw(&titleFade);
-    FadeGet(&kind, &fade);
+    FadeGet(&color, &alpha);
     switch (gTitleState) {
     case 0x0:
-        if (fade == 0.0f) {
+        if (alpha == 0.0f) {
             TitlePressStartUpdate();
         }
     case 0xF0:
         TitleDrawPrompt();
         break;
     case 0x1:
-        if (fade == 0.0f) {
+        if (alpha == 0.0f) {
             TitleMenuSelectUpdate();
         }
     case 0xF1:
         TitleDrawMenuItems();
         break;
     case 0x2:
-        if (fade == 0.0f) {
+        if (alpha == 0.0f) {
             func_00182658();
             TitleDebugMenuUpdate();
         }
         TitleDrawDebugMenu();
         break;
     case 0x3:
-        if (fade == 0.0f) {
+        if (alpha == 0.0f) {
             func_0017BFE0();
         }
         if ((gTitleState & 0xF) != 3 && gTitleState != 6) {
@@ -124,7 +110,7 @@ s32 TitleMenuUpdate(void) {
         func_001828E0();
         break;
     case 0x5:
-        if (fade == 1.0f) {
+        if (alpha == 1.0f) {
             D_0018EF80++;
         } else {
             D_0018EF80 = 0;
@@ -137,7 +123,7 @@ s32 TitleMenuUpdate(void) {
         }
         break;
     case 0x6:
-        if (fade == 1.0f) {
+        if (alpha == 1.0f) {
             D_0018EF80++;
         } else {
             D_0018EF80 = 0;

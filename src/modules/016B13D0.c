@@ -1,4 +1,3 @@
-/* score 130: a jump and its nop at the end of the second case differ */
 #include "common.h"
 #include "btl_slots.h"
 
@@ -155,13 +154,15 @@ void func_016B13D0(s32 a0, s32 a1) {
                 vC = (a1 + 248);
                 v10 = (a1 + 0x8d8);
                 vE0 = ((u8 *)v20);
-                break;
+                goto loop;
             case 1:
                 vC = (a1 + 0x8d8);
                 v10 = (a1 + 0x10b8);
                 vE0 = ((u8 *)v60);
-            }
-            while ((u32)vC < v10) {
+                goto loop;
+            loop: /* matching quirk: the loop over the quads is inside the switch */
+            default:
+                if ((u32)vC >= v10) break;
                 M(s32, vC, 0x74)++;
                 M(s32, vC, 0x7c)++;
                 switch (M(s32, vC, 0x70)) {
@@ -217,6 +218,7 @@ void func_016B13D0(s32 a0, s32 a1) {
                 v8 = (v8 + 28);
                 njCalcPoint(((u8 *)vF0), (a1 + 184), v8);
                 vC = (vC + 168);
+                goto loop;
             }
             v14 = (v14 + 1);
         }

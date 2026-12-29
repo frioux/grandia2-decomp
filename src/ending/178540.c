@@ -4,6 +4,7 @@
 f32 InvSqrt(f32);
 
 void func_00178540(f32 *in, f32 *out) {
+    /* matching quirk: a post-increment and then offsets from it */
     f32 x = *in++;
     f32 z = in[1];
     f32 y = *in;

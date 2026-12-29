@@ -4507,3 +4507,73 @@ battle func_001564E8 ActionPartyMoveBegin pays for a party move and calls out it
 battle func_0015A028 TurnGaugeFindRearmost picks the two units furthest behind on the turn gauge
 battle func_0015E210 ScreenEffectDraw draws the running effect and the units' own effects over the scene
 battle func_0015F970 ModuleRelocate applies one ELF relocation of a loaded module (MIPS32, 26, HI16, LO16)
+copylogo func_00108040 CopylogoMain the program's entry, loads a logo, updates it each frame until done
+copylogo func_001080E0 LogoLoad loads one of the three logo textures named in the file's strings
+copylogo D_00108900 gLogoTexList the texture list handed to njSetTexture
+copylogo D_00108908 gLogoTexAnim the sprite's texture rectangle
+copylogo D_00108928 gLogoStep step of LogoUpdate
+copylogo D_00108939 gLogoFading what FadeUpdate last returned
+copylogo D_00108940 gLogoTexName filled with the logo's file name
+copylogo D_00108950 gLogoSprite drawn with njDrawSprite2D
+copylogo D_00108970 gLogoTexBuffer allocated for loading the texture, freed after it
+copylogo D_00108978 gLogoTexMemList 0x80 entries handed to njInitTexture
+copylogo func_001083A8 LogoRelease releases the textures
+copylogo func_001083E0 LogoUpdate fade in, hold, fade out, returns negative once done
+copylogo func_00108568 LogoDraw draws the logo sprite
+copylogo func_001085E8 FadeStart sets the fade's direction and step, -1 resets to full
+copylogo func_00108670 FadeUpdate one step of the fade, returns its direction while it runs
+copylogo func_00108750 __do_global_dtors libgcc, walks the destructor list
+copylogo D_0010AC90 gLogoHoldFrames frames the logo stays up
+copylogo D_0010AC9C gLogoNumber the program's argument, picks the logo file
+copylogo D_0010ACA0 gFadeMode 1 and 2 the two directions, 0 idle
+copylogo D_0010ACA4 gFadeStep named by the lane
+copylogo D_0010ACA8 gFadeLevel 0 to 1
+copylogo D_0010AE00 gLogoPad pad port 0
+copylogo D_0010AE04 gLogoTimer frames left of the hold
+copylogo D_00108938 gLogoDrawArg passed to LogoDraw, which ignores it
+copylogo D_0010AC94 gLogoArg the program's argument as given
+copylogo D_0010ACAC gDtorNext libgcc, next destructor to run
+copylogo D_0010AD80 gCtorList libgcc, constructor count and pointers
+copylogo D_0010AE1C gCtorsRun libgcc, set once the constructors have run
+movie func_00108040 MovieMain the program's entry, finds the movie in the table and plays it
+movie func_00108730 MovieErrorCallback counts and keeps the player's error message
+movie func_00108770 MovieDiscErrorCallback registered for disc errors, gives up on the movie
+movie func_00108798 MovieVsyncCallback counts vertical blanks
+movie func_001087B0 MovieInitDisplay video mode and the two callbacks above
+movie func_00108940 MovieInitLibrary hands the movie library its settings
+movie func_00108998 MovieShutdownDisplay removes the callbacks, releases textures
+movie func_00108A38 MovieStart prints the file name, creates the player for the movie's format
+movie func_00108DB8 MovieUpdate one frame, pad keys and the debug readout, returns -1 when done
+movie func_00109390 MovieSplitTime frames at a rate to hours, minutes, seconds, hundredths
+movie func_00109478 StaffRollDraw fades the staff roll lines in and out by the movie's time
+movie func_001097E0 __do_global_dtors libgcc, walks the destructor list
+movie D_0010B280 gMovieTable 128 movies, looked up by number
+movie D_0010BC88 gMovieTexList texture list of the staff roll picture
+movie D_0010BC90 gStaffRollTexAnims one texture rectangle per line
+movie D_0010BED8 gStaffRollLines times, place and fade of each line
+movie D_0010C3D8 gMovieErrorCount named by the lane
+movie D_0010C3E0 gMovieErrorMessage named by the lane
+movie D_0010C4E0 gMoviePaused named by the lane
+movie D_0010C4E4 gMoviePlayer named by the lane
+movie D_0010C4E8 gMovieVsyncCount named by the lane
+movie D_0010C4EC gDtorNext libgcc, next destructor to run
+movie D_0010CA00 gCtorList libgcc, constructor count and pointers
+movie D_0010CA80 gMovieHeapStats the heap numbers of the debug readout
+movie D_0010CA84 gMovieHeapFree named by the lane
+movie D_0010CA88 gMovieDebugText the line being formatted
+movie D_0010CB88 gMovieIndex the movie asked for, then its index in the table
+movie D_0010CB8C gMovieKeepDisplay bit 0x8000 of the argument, the caller keeps the screen
+movie D_0010CB90 gMovieResult the next program, returned by MovieMain
+movie D_0010CB94 gMovieShowInfo the debug readout is on
+movie D_0010CB98 gMovieVolume named by the lane
+movie D_0010CB9A gStaffRollMovie number of the movie the staff roll is drawn over
+movie D_0010CC10 gMovieTexInfo named by the lane
+movie D_0010CC40 gMovieTexMemList named by the lane
+movie D_0010D080 gMovieTexNames two entries, the second the staff roll picture
+movie D_0010D098 gStaffRollSprite named by the lane
+movie D_0010D0B8 gMovieTexBuffer named by the lane
+movie D_0010D0BC gMovieTexLoadResult named by the lane
+movie D_0010D0C0 gStaffRollColor named by the lane
+movie D_0010D0D0 gMoviePlayerParams named by the lane
+movie D_0010D0F8 gMovieBlankTexture 8 by 8 zeros
+movie D_0010D1F8 gCtorsRun libgcc, set once the constructors have run

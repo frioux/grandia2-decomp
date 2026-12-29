@@ -1,7 +1,7 @@
 #include "common.h"
 
-extern s32 D_0010C4E8;
+extern s32 gMovieVsyncCount;
 
-void func_00108798(void) {
-    D_0010C4E8 += 1;
+void MovieVsyncCallback(void) {
+    gMovieVsyncCount += 1;
 }

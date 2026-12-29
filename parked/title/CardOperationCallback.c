@@ -1,4 +1,4 @@
-/* Parked: score 835. */
+/* Parked: score 465. */
 #include "common.h"
 #include "slots.h"
 
@@ -49,7 +49,7 @@ s32 CardOperationCallback(s32 port, s32 op, s32 arg) {
         break;
     default:
         card->result = arg;
-        (*(s32 (**)(s32, void *))mcGetDiskInfoSlot)(port, card->unk14);
+        ((s32 (*)(s32, void *)) (*((s32 *) 0x10023C)))(port, card->unk14);
         break;
     }
     card->unk10 = 0;

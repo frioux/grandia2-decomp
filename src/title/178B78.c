@@ -1,8 +1,5 @@
-// Parked: score 110. Registers around the first three calls through the tables differ.
 #include "common.h"
 #include "slots.h"
-
-#define PRINT(line, str, a, b) (*(void (**)(s32, char *, s32, s32))njPrintSlot)(line, str, a, b)
 
 extern s32 D_00187AB8;
 extern s32 D_00187AC4;
@@ -28,7 +25,8 @@ extern s32 func_001852E8();
 
 void func_00178B78(void) {
     **(volatile s32 **)0x104010 = 0;
-    njSetVSyncFunction(0);
+    /* matching quirk: this slot read through an s32 */
+    ((void (*)(s32)) (*((s32 *) 0x100A3C)))(0);
     (*(void (**)(u8 *))njReleaseTextureSlot)(D_00187C60);
     CardFreeBuffers();
     (*(void (**)(s32))memFreeSlot)(D_0018BA7C);
@@ -45,14 +43,13 @@ void func_00178B78(void) {
     D_00187AE8 = njCalcTexture(2);
     D_00187AE4 = njCalcTexture(1);
     if (func_001852E8() != 0) {
-        if (D_00187AD8 != D_00187AC4 || D_00187ADC != D_00187AC8 || D_00187AE0 != D_00187ACC ||
-            D_00187AE8 != D_00187AD4 || D_00187AE4 != D_00187AD0) {
+        if (((((D_00187AD8 != D_00187AC4) || (D_00187ADC != D_00187AC8)) || (D_00187AE0 != D_00187ACC)) || (D_00187AE8 != D_00187AD4)) || (D_00187AE4 != D_00187AD0)) {
             for (;;) {
-                PRINT(0x20003, STR_0018CA90, D_00187AC4, D_00187AD8);
-                PRINT(0x20004, STR_0018CAB0, D_00187AC8, D_00187ADC);
-                PRINT(0x20005, STR_0018CAD0, D_00187ACC, D_00187AE0);
-                PRINT(0x20006, STR_0018CAF0, D_00187AD4, D_00187AE8);
-                PRINT(0x20007, STR_0018CB10, D_00187AD0, D_00187AE4);
+                (*(void (**)(s32, char *, s32, s32))njPrintSlot)(0x20003, STR_0018CA90, D_00187AC4, D_00187AD8);
+                (*(void (**)(s32, char *, s32, s32))njPrintSlot)(0x20004, STR_0018CAB0, D_00187AC8, D_00187ADC);
+                (*(void (**)(s32, char *, s32, s32))njPrintSlot)(0x20005, STR_0018CAD0, D_00187ACC, D_00187AE0);
+                (*(void (**)(s32, char *, s32, s32))njPrintSlot)(0x20006, STR_0018CAF0, D_00187AD4, D_00187AE8);
+                (*(void (**)(s32, char *, s32, s32))njPrintSlot)(0x20007, STR_0018CB10, D_00187AD0, D_00187AE4);
                 vmsLcdUpdateBoot();
                 njWaitVSync();
             }

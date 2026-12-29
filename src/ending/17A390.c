@@ -1,16 +1,6 @@
 #include "common.h"
+#include "ending_text.h"
 
-
-typedef struct {
-    void *image;
-    s32 line;
-    s32 width;
-    s32 height;
-    s32 x;
-    s32 y;
-    s32 pitch;
-    u8 *text;
-} TextDraw;
 
 extern u16 D_0017FAD2;
 extern u8 D_0017FC48;

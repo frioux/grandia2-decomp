@@ -1,4 +1,4 @@
-// Parked: score 505. The fields of the transfer request and the pointers of the last loop are set up in another order.
+// Parked: score 461. The fields of the transfer request and the pointers of the last loop are set up in another order.
 #include "common.h"
 #include "slots.h"
 
@@ -54,8 +54,8 @@ s32 func_00183A00(void) {
         dma.data = data;
         dma.size = file->size;
         dma.addr = -1;
-        (*((s32 (**)(File183A00 *, s32)) gdFsReqDrvReadSlot))(file, data);
-        (*((void (**)(Dma183A00 *)) sdPrepare_3Slot))(&dma);
+        (*((s32 (**)()) gdFsReqDrvReadSlot))(file);
+        (*((s32 (**)(Dma183A00 *)) sdPrepare_3Slot))(&dma);
         (*((void (**)(File183A00 *)) gdFsCloseSlot))(file);
         for (i = 0; i < 0x14; i++) {
             njWaitVSync();

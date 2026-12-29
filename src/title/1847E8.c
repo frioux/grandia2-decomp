@@ -1,14 +1,7 @@
 #include "common.h"
+#include "sound_slots.h"
 #include "slots.h"
-#include "snd_manager.h"
 
-typedef struct {
-    s8 state;
-    u8 unk1;
-    u8 unk2;
-    u8 unk3;
-    s32 unk4;
-} SoundStatus;
 extern SoundWork titleSndManager;
 
 void func_001847E8(void) {

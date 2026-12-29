@@ -1,33 +1,32 @@
-// Parked: score 826. The vertex floats are loaded in another order.
+// Parked: score 816. The vertex floats are loaded in another order.
 #include "common.h"
 
-typedef struct {
+typedef struct  {
     f32 x;
     f32 y;
 } Point;
-
-typedef union {
+typedef union  {
     u32 value;
-    struct {
-        u8 r, g, b, a;
+    struct  {
+        u8 r;
+        u8 g;
+        u8 b;
+        u8 a;
     } c;
 } Color;
-
-typedef struct {
+typedef struct  {
     Point *points;
     Color *colors;
     Point *uvs;
     u32 count;
 } Shape;
-
-typedef struct {
+typedef struct  {
     f32 x;
     f32 y;
     f32 w;
     f32 h;
     Color colors[4];
 } Box182E68;
-
 extern void func_001815E0(Shape *, s32, f32, u32);
 
 void func_00182E68(Box182E68 *src) {
@@ -36,8 +35,10 @@ void func_00182E68(Box182E68 *src) {
     Point points[4];
     Color colors[4];
     Point uvs[2];
-    f32 x, y, r, b;
-
+    f32 x;
+    f32 y;
+    f32 r;
+    f32 b;
     shape.colors = colors;
     shape.points = points;
     shape.uvs = uvs;
@@ -46,14 +47,13 @@ void func_00182E68(Box182E68 *src) {
     shape.colors[1] = box.colors[1];
     shape.colors[2] = box.colors[2];
     shape.colors[3] = box.colors[3];
-
-    shape.colors[0].c.a = (u8)(u32)(double)(s32)shape.colors[0].c.a;
-    shape.colors[1].c.a = (u8)(u32)(double)(s32)shape.colors[1].c.a;
-    shape.colors[2].c.a = (u8)(u32)(double)(s32)shape.colors[2].c.a;
-    shape.colors[3].c.a = (u8)(u32)(double)(s32)shape.colors[3].c.a;
+    shape.colors[0].c.a = (u8) ((u32) ((double) ((s32) shape.colors[0].c.a)));
+    shape.colors[1].c.a = (u8) ((u32) ((double) ((s32) shape.colors[1].c.a)));
+    shape.colors[2].c.a = (u8) ((u32) ((double) ((s32) shape.colors[2].c.a)));
+    shape.colors[3].c.a = (u8) ((u32) ((double) ((s32) shape.colors[3].c.a)));
     x = box.x;
     y = box.y;
-    r = box.x + box.w;
+    r = box.w + box.x;
     b = box.y + box.h;
     shape.points[0].x = x;
     shape.points[2].x = x;

@@ -1,6 +1,6 @@
 #include "common.h"
 #include "battle.h"
-#include "snd_manager.h"
+#include "sound_slots.h"
 
 extern SoundWork titleSndManager;
 extern void func_00184410(s32, s32, s32);

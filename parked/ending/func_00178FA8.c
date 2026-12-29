@@ -1,8 +1,8 @@
-// Parked: score 755. The wait loop of the first read keeps the handle in another register.
-#pragma oldas
+// Parked: score 335. The wait loop of the first read keeps the handle in another register.
 #include "common.h"
 #include "slots.h"
 
+#pragma oldas
 typedef struct  {
     u8 unk0[0xC];
 } Item178FA8;
@@ -13,7 +13,7 @@ typedef struct  {
     Item178FA8 *items;
     s32 count;
 } List178FA8;
-extern u8 *D_0017FA60;
+extern u8 *D_0017FA60[];
 extern s32 D_0017FA64;
 extern s32 D_0017FA68;
 extern List178FA8 D_0017FC38;
@@ -38,10 +38,10 @@ void func_00178FA8(void) {
     u8 *buf[2];
     Tex178FA8 tex[2];
     long i;
-    D_0017FA60 = func_0017D180(0xD4);
+    D_0017FA60[0] = func_0017D180(0xD4);
     D_0017FA68 = 0;
     D_0017FA64 = 0xA0;
-    gdFsChangeDir(D_00182F00);
+    ((s32 (*)(char *)) (*((s32 *) 0x100300)))(D_00182F00);
     gdFsChangeDir(STR_00182FA8);
     func_00178F28(STR_00182FB0, 5);
     for (i = 0; i < 1; i++) {
@@ -57,7 +57,7 @@ void func_00178FA8(void) {
         func_0017B278(file, sectors, buf[i]);
         while (func_0017B2C0(flags = file) != 3) {
         }
-        (*((void (**)(s32)) afsCloseSlot))(flags);
+        (*((void (**)()) afsCloseSlot))(0);
         p = buf[i];
         p += 0x18;
         flags = *((s32 *) p);
@@ -72,8 +72,8 @@ void func_00178FA8(void) {
     D_0017FC38.items = D_001826D8;
     D_0017FC38.count = i;
     func_00179638(&D_0017FC38);
-    (*((void (**)(List178FA8 *)) njSetTextureSlot))(&D_0017FC38);
-    (*((void (**)(s32)) njSetTextureNumSlot))(0);
+    (*((s32 (**)(List178FA8 *)) njSetTextureSlot))(&D_0017FC38);
+    njSetTextureNum(0);
     for (i = 0; i < 1; i++) {
         func_0017D1A8(buf[i]);
     }

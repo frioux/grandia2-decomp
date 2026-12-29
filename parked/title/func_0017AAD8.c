@@ -1,4 +1,4 @@
-// Parked: score 985. Prologue order and the registers of the file pointer differ.
+// Parked: score 500. Prologue order and the registers of the file pointer differ.
 #include "common.h"
 
 typedef struct  {
@@ -46,10 +46,10 @@ void func_0017AAD8(s32 which, s32 row) {
     line.maxWidth = 0x200;
     switch (kind) {
         case 0x1000:
-            CardDrawMessage(D_0018C858, 0x200);
+            CardDrawMessage(D_0018C858);
             break;
         case 0x2000:
-            CardDrawMessage(D_0018C85C, 0x200);
+            CardDrawMessage(D_0018C85C);
             break;
         case 0x3000:
             func_0017EB20(D_0018C860, D_00187C50, y, 0x200);
@@ -65,11 +65,11 @@ void func_0017AAD8(s32 which, s32 row) {
             func_0017EB20(D_0018C828, D_00187C50, 0xF, 0x80);
             break;
         case 0x7000:
-            CardDrawMessage(D_0018C870, 0x200);
+            CardDrawMessage(D_0018C870);
             func_0017EB20(D_0018C828, D_00187C50, 0xF, 0x80);
             break;
         case 0x8000:
-            CardDrawMessage(D_0018C874, 0x200);
+            CardDrawMessage(D_0018C874);
             break;
         case 0x9000:
             func_0017EB20(D_0018C878, D_00187C50, y, 0x200);

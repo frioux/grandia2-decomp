@@ -1,11 +1,5 @@
 #include "common.h"
-
-typedef struct {
-    u8 unk0[8];
-    s32 unk8;
-    u8 unkC[4];
-    u32 pressed;
-} Pad;
+#include "title_menu.h"
 
 extern Pad *titlePad;
 extern s8 gTitleFading;
@@ -28,7 +22,7 @@ void TitleMenuSelectUpdate(void) {
             FadeBegin(1);
             if (D_00187C28 != 0) {
                 gTitleResult = 0;
-                if (titlePad->unk8 & 0x200) {
+                if (titlePad->held & 0x200) {
                     gTitleResult = 0x100000;
                 }
             } else {

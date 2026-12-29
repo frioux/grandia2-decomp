@@ -1,4 +1,3 @@
-// Parked: score 10. One constant is in another register.
 #include "common.h"
 #include "slots.h"
 
@@ -21,6 +20,7 @@ extern void CardFileName(s32, u8 *);
 void CardUpdate(s32 port, s32 index) {
     u8 name[0x20];
     Card17A818 *card;
+    s32 value;
 
     D_0018EF8C++;
     card = CardGetPort(port);
@@ -29,7 +29,8 @@ void CardUpdate(s32 port, s32 index) {
     case 3:
     case 4:
     case 5:
-        **(s32 **)0x104010 = 3;
+        value = 3; /* matching quirk */
+        **(s32 **)0x104010 = value;
 __asm__ volatile("" : : : "$2");
         if (mcStat(port) == 0) {
             if (card->unk4 == 0) {
@@ -49,7 +50,8 @@ __asm__ volatile("" : : : "$2");
         }
         break;
     }
-    if ((u32)(**(s32 **)0x104010 - 1) < 2 && D_0018EF8C >= 0xF) {
+    value = **(s32 **)0x104010;
+    if ((u32)(value - 1) < 2 && D_0018EF8C >= 0xF) {
         **(s32 **)0x104010 = 0;
     }
     switch (gCardState) {

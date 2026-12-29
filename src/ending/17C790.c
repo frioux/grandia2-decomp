@@ -1,13 +1,6 @@
 #include "common.h"
 #include "battle.h"
-
-typedef struct {
-    s8 state;
-    u8 unk1;
-    s8 bank;
-    u8 unk3;
-    s32 unk4;
-} SoundStatus;
+#include "sound_slots.h"
 
 extern s32 gSavedStream;
 extern s32 gSavedStreamSlot;
