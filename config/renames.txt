@@ -8569,3 +8569,5 @@ field D_002471F0 gFieldHeapFreeAfterBattle syMallocStat after the battle
 field D_002471F4 gFieldHeapLargestAfterBattle its second value
 field D_002471F8 gFieldBattleFadeFrames counts down from 30 while the battle sound fades
 field D_002471FC gFieldBattleStartSound the SndAlloc handle of the battle's starting sound
+field D_00249A18 __thenan_df named by the lane
+field D_00249A30 __thenan_sf named by the lane

@@ -4655,3 +4655,5 @@ gFieldHeapFreeAfterBattle = 0x002471F0; // type:u32 syMallocStat after the battl
 gFieldHeapLargestAfterBattle = 0x002471F4; // type:u32 its second value
 gFieldBattleFadeFrames = 0x002471F8; // type:u32 counts down from 30 while the battle sound fades
 gFieldBattleStartSound = 0x002471FC; // type:u32 the SndAlloc handle of the battle's starting sound
+__thenan_df = 0x00249A18;
+__thenan_sf = 0x00249A30;
