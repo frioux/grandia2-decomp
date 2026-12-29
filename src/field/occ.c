@@ -5,6 +5,7 @@
 #include "field_vec.h"
 #include "slots.h"
 #include "field_gph.h"
+#include "field_party.h"
 #include "field_evtarea.h"
 #include "field_occ.h"
 #include "field_mappath.h"
@@ -21,28 +22,6 @@ typedef struct {
     u32 frames;
 } Motion;
 
-struct OccCond;
-
-struct OccEntry;
-
-typedef struct {
-    s32 unk0;
-    u32 flags;
-    s32 unk8;
-    f32 pos[3];
-    s32 rot[3];
-    f32 scale[3];
-} GphPart;
-
-typedef struct {
-    s32 unk0;
-    s32 flags;
-    f32 pos[3];
-    s32 rot[3];
-    f32 scale[3];
-    u16 partCount;
-} GphModel;
-
 void MtxPushMatrix(s32 matrix);
 void MtxTransformFull(Vec4 *out, Vec4 *in);
 extern Motion *ChrModelGetMotion(Animated *, s16);
@@ -54,11 +33,11 @@ extern u8 *mapSplineStepLengths;
 extern void *FldMemAlloc(s32 size);
 s32 EvtAreaGetResult(s32);
 s32 EvtFlagGetByType(s32, s32);
-s32 OccCondCheck(struct OccCond *);
+s32 OccCondCheck(OccCond *);
 extern s16 gOccKindPassTable[];
 void FieldMapRequest(s32, s32);
-GphPart *ChrModelFindPart(GphModel *, s32);
-GphModel *FldObjGet(s32);
+FieldModelPart *ChrModelFindPart(FieldActorModel *, s32);
+FieldActorModel *FldObjGet(s32);
 
 void OccCallBackward(OccEntry *o);
 void OccCallBackwardStart(OccEntry *o);
@@ -705,7 +684,7 @@ OccEntry *OccFindById(s32 id) {
         e = &occTable->items[i];
         if (e->id == id) return e;
     }
-    return ((void *)0);
+    return NULL;
 }
 
 s32 OccGetCount(void) {
@@ -728,40 +707,40 @@ void OccUpdate(void) {
             if (gOccKindPassTable[e->kind] != pass) {
                 continue;
             }
-            if (e->flags & 0x10) {
+            if (e->flags & OCC_FLAG_RUNNING) {
                 switch (e->state) {
-                case 0:
+                case OCC_STATE_ASLEEP:
                     break;
-                case 1:
+                case OCC_STATE_WOKEN:
                     if (OccCondCheck(&e->cond) == 0) {
-                        e->state = 0;
-                        e->flags &= ~(0x10 | 0x20);
+                        e->state = OCC_STATE_ASLEEP;
+                        e->flags &= ~(OCC_FLAG_RUNNING | OCC_FLAG_STOPPING);
                         break;
                     }
-                    e->state = 2;
-                    e->flags &= ~0x20;
-                    e->timer = e->unk1A;
-                case 2:
+                    e->state = OCC_STATE_STARTING;
+                    e->flags &= ~OCC_FLAG_STOPPING;
+                    e->timer = e->startDelay;
+                case OCC_STATE_STARTING:
                     if (e->timer > 0) {
                         e->timer--;
                         break;
                     }
-                    e->state = 3;
-                    e->timer = e->unk1C;
+                    e->state = OCC_STATE_DELAY;
+                    e->timer = e->delay;
                     OccCallBegin(e);
-                    if (!(e->flags & 0x10)) {
+                    if (!(e->flags & OCC_FLAG_RUNNING)) {
                         break;
                     }
-                case 3:
+                case OCC_STATE_DELAY:
 
                 state3:
                     if (e->timer > 0) {
                         e->timer--;
                         break;
                     }
-                    e->state = 4;
+                    e->state = OCC_STATE_FORWARD;
                     OccCallForwardStart(e);
-                    if (e->flags & 0x10) {
+                    if (e->flags & OCC_FLAG_RUNNING) {
                         if (e->timer > 0) {
                             e->timer--;
                             OccCallForward(e);
@@ -770,65 +749,65 @@ void OccUpdate(void) {
                         }
                     }
                     break;
-                case 4:
+                case OCC_STATE_FORWARD:
                     if (e->timer > 0) {
                         e->timer--;
                         OccCallForward(e);
                         break;
                     }
-                    if (e->flags & 0x40) {
-                        r2 = EvtAreaGetResult(e->unk6);
+                    if (e->flags & OCC_FLAG_TWO_WAY) {
+                        r2 = EvtAreaGetResult(e->areaId);
                         if (((r2 & 0xF) >> 1) == 3 && (r2 & 1)) {
                             break;
                         }
-                        e->state = 5;
-                        e->timer = e->unk1E;
+                        e->state = OCC_STATE_BACK_DELAY;
+                        e->timer = e->backDelay;
                         goto state5;
                     }
-                    if ((e->flags & 0x1) && !(e->flags & 0x20)) {
-                        e->state = 3;
-                        e->timer = e->unk1C;
+                    if ((e->flags & OCC_FLAG_LOOPS) && !(e->flags & OCC_FLAG_STOPPING)) {
+                        e->state = OCC_STATE_DELAY;
+                        e->timer = e->delay;
                         goto state3;
                     }
                     OccEnd(e);
                     break;
-                case 5:
+                case OCC_STATE_BACK_DELAY:
                 state5:
                     if (e->timer > 0) {
                         e->timer--;
                         break;
                     }
-                    e->state = 6;
+                    e->state = OCC_STATE_BACKWARD;
                     OccCallBackwardStart(e);
-                case 6:
+                case OCC_STATE_BACKWARD:
                     if (e->timer > 0) {
                         e->timer--;
                         OccCallBackward(e);
                         break;
                     }
-                    if ((e->flags & 0x1) && !(e->flags & 0x20)) {
-                        e->state = 3;
-                        e->timer = e->unk1C;
+                    if ((e->flags & OCC_FLAG_LOOPS) && !(e->flags & OCC_FLAG_STOPPING)) {
+                        e->state = OCC_STATE_DELAY;
+                        e->timer = e->delay;
                         goto state3;
                     }
                     OccEnd(e);
                     break;
                 default:
-                    e->state = 0;
-                    e->flags &= ~(0x10 | 0x20);
+                    e->state = OCC_STATE_ASLEEP;
+                    e->flags &= ~(OCC_FLAG_RUNNING | OCC_FLAG_STOPPING);
                     break;
                 }
             } else {
 
-                if ((*(u32 *)((u8 *)e + 0x14) & 0x820000) == 0x20000
+                if (((OccStartView *)e)->condition && !((OccStartView *)e)->seen
                     && OccCondCheck(&e->cond) == 1) {
-                    e->flags |= 0x80;
+                    e->flags |= OCC_FLAG_SEEN;
                     OccWake(i);
                 }
-                r = EvtAreaGetResult(e->unk6);
+                r = EvtAreaGetResult(e->areaId);
                 if (e->kind == 12) {
                     if (r & 0xF0) {
-                        *(u16 *)&e->params.raw[0xC] = r >> 4;
+                        e->params.trap.mask = r >> 4; /* who is in it */
                         OccWake(i);
                     }
                 } else {
@@ -868,7 +847,7 @@ void OccEnd(OccEntry *o) {
         func(o);
     }
     o->state = 0;
-    o->flags &= 0xFFCF;
+    o->flags &= ~(OCC_FLAG_RUNNING | OCC_FLAG_STOPPING);
 }
 
 void OccCallForwardStart(OccEntry *o) {
@@ -901,7 +880,7 @@ void OccCallBackward(OccEntry *o) {
 
     if (func == NULL) {
         o->state = 0;
-        o->flags &= 0xFFCF;
+        o->flags &= ~(OCC_FLAG_RUNNING | OCC_FLAG_STOPPING);
         return;
     }
     func(o);
@@ -909,9 +888,9 @@ void OccCallBackward(OccEntry *o) {
 
 void OccWake(s16 index) {
     if (index >= 0 && index < occTable->count) {
-        if (occTable->items[index].state == 0) {
-            occTable->items[index].state = 1;
-            occTable->items[index].flags |= 0x10;
+        if (occTable->items[index].state == OCC_STATE_ASLEEP) {
+            occTable->items[index].state = OCC_STATE_WOKEN;
+            occTable->items[index].flags |= OCC_FLAG_RUNNING;
         }
     }
 }
@@ -921,8 +900,8 @@ void OccStopLoop(s16 index) {
 
     if (index >= 0 && index < occTable->count) {
         flags = occTable->items[index].flags;
-        if (flags & 0x10) {
-            occTable->items[index].flags = flags | 0x20;
+        if (flags & OCC_FLAG_RUNNING) {
+            occTable->items[index].flags = flags | OCC_FLAG_STOPPING;
         }
     }
 }
@@ -932,23 +911,23 @@ void OccSleep(s16 index) {
 
     if (index >= 0 && index < occTable->count) {
         flags = occTable->items[index].flags;
-        if (flags & 0x10) {
-            occTable->items[index].state = 0;
-            occTable->items[index].flags = flags & 0xFFEF;
+        if (flags & OCC_FLAG_RUNNING) {
+            occTable->items[index].state = OCC_STATE_ASLEEP;
+            occTable->items[index].flags = flags & ~OCC_FLAG_RUNNING;
         }
     }
 }
 
 s32 OccIsSleeping(s16 index) {
     if (index < occTable->count) {
-        return occTable->items[index].state == 0;
+        return occTable->items[index].state == OCC_STATE_ASLEEP;
     }
     return -1;
 }
 
 s32 OccIsActive(s16 i) {
     if (i < occTable->count) {
-        if (occTable->items[i].flags & 0x10) {
+        if (occTable->items[i].flags & OCC_FLAG_RUNNING) {
             return 1;
         }
     }
@@ -998,18 +977,18 @@ s32 OccMapJumpRequest(s32 id, s32 mapNo, s32 entrance) {
 
 void OccMoveBegin(OccEntry *obj) {
     OccTween *s = &obj->params.tween;
-    GphModel *e;
-    GphPart *part;
-    GphModel *e2;
+    FieldActorModel *e;
+    FieldModelPart *part;
+    FieldActorModel *e2;
     s32 i;
 
     if (s->target == 0) {
-        if (obj->flags & 0x100) {
+        if (obj->flags & OCC_OPTION_1) {
             e = FldObjGet(s->id);
-            if (e != ((void *)0)) {
+            if (e != NULL) {
                 for (i = s->part; i <= s->last; i++) {
                     part = ChrModelFindPart(e, i);
-                    if (part != ((void *)0)) {
+                    if (part != NULL) {
                         part->flags &= ~1;
                     }
                 }
@@ -1017,7 +996,7 @@ void OccMoveBegin(OccEntry *obj) {
         } else {
             for (i = 0; i < s->last + 1; i++) {
                 e2 = FldObjGet(s->id + i);
-                if (e2 != ((void *)0)) {
+                if (e2 != NULL) {
                     e2->flags &= ~1;
                 }
             }
@@ -1042,18 +1021,18 @@ void OccMoveEnd(OccEntry *o) {
 
 void OccRotateBegin(OccEntry *obj) {
     OccTween *s = &obj->params.tween;
-    GphModel *e;
-    GphPart *part;
-    GphModel *e2;
+    FieldActorModel *e;
+    FieldModelPart *part;
+    FieldActorModel *e2;
     s32 i;
 
     if (s->target == 0) {
-        if (obj->flags & 0x100) {
+        if (obj->flags & OCC_OPTION_1) {
             e = FldObjGet(s->id);
-            if (e != ((void *)0)) {
+            if (e != NULL) {
                 for (i = s->part; i <= s->last; i++) {
                     part = ChrModelFindPart(e, i);
-                    if (part != ((void *)0)) {
+                    if (part != NULL) {
                         part->flags &= ~2;
                     }
                 }
@@ -1061,7 +1040,7 @@ void OccRotateBegin(OccEntry *obj) {
         } else {
             for (i = 0; i < s->last + 1; i++) {
                 e2 = FldObjGet(s->id + i);
-                if (e2 != ((void *)0)) {
+                if (e2 != NULL) {
                     e2->flags &= ~2;
                 }
             }
@@ -1071,18 +1050,18 @@ void OccRotateBegin(OccEntry *obj) {
 
 void OccScaleBegin(OccEntry *obj) {
     OccTween *s = &obj->params.tween;
-    GphModel *e;
-    GphPart *part;
-    GphModel *e2;
+    FieldActorModel *e;
+    FieldModelPart *part;
+    FieldActorModel *e2;
     s32 i;
 
     if (s->target == 0) {
-        if (obj->flags & 0x100) {
+        if (obj->flags & OCC_OPTION_1) {
             e = FldObjGet(s->id);
-            if (e != ((void *)0)) {
+            if (e != NULL) {
                 for (i = s->part; i <= s->last; i++) {
                     part = ChrModelFindPart(e, i);
-                    if (part != ((void *)0)) {
+                    if (part != NULL) {
                         part->flags &= ~4;
                     }
                 }
@@ -1090,7 +1069,7 @@ void OccScaleBegin(OccEntry *obj) {
         } else {
             for (i = 0; i < s->last + 1; i++) {
                 e2 = FldObjGet(s->id + i);
-                if (e2 != ((void *)0)) {
+                if (e2 != NULL) {
                     e2->flags &= ~4;
                 }
             }
@@ -1112,17 +1091,17 @@ void OccPathEnd(OccEntry *o) {
 
 void OccPartPairBegin(OccEntry *obj) {
     OccPartPair *s = &obj->params.partPair;
-    GphPart *list[2];
-    GphModel *e;
-    GphPart *e2;
+    FieldModelPart *list[2];
+    FieldActorModel *e;
+    FieldModelPart *e2;
     s32 i;
 
     e = FldObjGet(s->id);
-    if (e != ((void *)0)) {
+    if (e != NULL) {
         for (i = 0; i < 2; i++) {
             if (s->part[i] != 0) {
                 e2 = list[i] = ChrModelFindPart(e, s->part[i]);
-                if (e2 != ((void *)0)) {
+                if (e2 != NULL) {
                     switch (s->mode) {
                     case 0:
                         e2->flags &= ~2;
@@ -1142,11 +1121,11 @@ void OccPartPairBegin(OccEntry *obj) {
 
 void OccShakeBegin(OccEntry *o) {
     OccShake *p = &o->params.shake;
-    u8 *model = FldObjGet(p->id);
+    FieldActorModel *model = FldObjGet(p->id);
 
     if (model != NULL && p->part != 0) {
-        u8 *part = ChrModelFindPart(model, p->part);
+        FieldModelPart *part = ChrModelFindPart(model, p->part);
 
-        *(u32 *)(part + 4) &= 0xFFFFFFFD;
+        part->flags &= ~2;
     }
 }

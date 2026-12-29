@@ -10,10 +10,12 @@
 /* the part of a party member's model that says where it is and how it moves */
 typedef struct FieldActorModel {
     u8 pad0[4];
-    u32 flags;   /* 8: not there */
+    s32 flags;   /* 8: not there */
     f32 pos[3];
     s32 ang[3];  /* 0x10000 is a turn */
-    u8 pad20[0x12];
+    f32 scl[3];
+    u16 partCount;
+    u8 pad2E[4];
     u16 attr;    /* +0x32 */
     u16 blend;
     u8 alpha;

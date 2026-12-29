@@ -242,15 +242,25 @@ typedef struct OccMisc {
 } OccMisc;
 
 typedef struct OccUvScroll {
-    s16 unk0;
-    s16 ease;
-    s16 id;
-    s16 part;
+    s16 id;         /* the model */
+    s16 part;       /* 0 to 0: all of its parts */
     s16 last;
-    s16 time;
-    s32 u;
-    s32 v;
+    s16 unk6;
+    f32 u;          /* 0, 0 stops the scrolling */
+    f32 v;
 } OccUvScroll;
+
+/* hangs a model on a part of another, or takes it off */
+typedef struct OccPartTexAttach {
+    s16 attach;     /* OCC_ATTACH_* */
+    s16 kind;       /* OCC_WHO_* */
+    s16 owner;
+    s16 bone;
+    s16 prop;
+} OccPartTexAttach;
+
+#define OCC_ATTACH_ON 0
+#define OCC_ATTACH_OFF 1
 
 typedef struct OccStateSet {
     s16 op;
@@ -299,10 +309,9 @@ typedef struct OccPartCollapse {
 } OccPartCollapse;
 
 typedef struct OccWipe {
-    s16 param1;
-    s8 type;
-    u8 pad3;
-    s8 param0;
+    u16 type;       /* from 2 on stops the wipe */
+    s16 x;
+    s16 y;
 } OccWipe;
 
 typedef struct OccMotionTimed {
@@ -462,6 +471,24 @@ typedef struct OccFrameAnim {
     s16 wait;
 } OccFrameAnim;
 
+typedef struct OccRain {
+    s32 action;     /* OCC_RAIN_* */
+    u8 setup[4];    /* what FldRainStart reads */
+    f32 values[8];  /* of the rain's setup */
+    f32 fall;
+    s32 preroll;    /* frames run before it is first seen */
+    u8 flags[4];
+} OccRain;
+
+#define OCC_RAIN_START 0
+#define OCC_RAIN_STOP 1
+#define OCC_RAIN_CHANGE 2
+
+/* what an occasion works on: an object of the map, a tenant or a party member */
+#define OCC_WHO_OBJECT 0
+#define OCC_WHO_TENANT 1
+#define OCC_WHO_PARTY 2
+
 typedef union OccParams {
     u8 raw[0x58];
     OccMapJump mapJump;
@@ -485,11 +512,13 @@ typedef union OccParams {
     OccFogFade fogFade;
     OccMisc misc;
     OccUvScroll uvScroll;
+    OccPartTexAttach attach;
     OccStateSet stateSet;
     OccMovie movie;
     OccAlphaPulse alphaPulse;
     OccPartCollapse partCollapse;
     OccWipe wipe;
+    OccRain rain;
     OccMotionTimed motionTimed;
     OccChrFlags chrFlags;
     OccLensFlare lensFlare;
@@ -505,19 +534,53 @@ typedef union OccParams {
     OccQuake quake;
 } OccParams;
 
+/* four on/off options of an occasion's record; what each does depends on the kind */
+#define OCC_OPTION_1 0x100
+#define OCC_OPTION_2 0x200
+#define OCC_OPTION_3 0x400
+#define OCC_OPTION_4 0x800
+
+/* an occasion's states, in the order it goes through them */
+#define OCC_STATE_ASLEEP 0
+#define OCC_STATE_WOKEN 1       /* its condition is still to be checked */
+#define OCC_STATE_STARTING 2
+#define OCC_STATE_DELAY 3
+#define OCC_STATE_FORWARD 4
+#define OCC_STATE_BACK_DELAY 5
+#define OCC_STATE_BACKWARD 6
+
+#define OCC_FLAG_LOOPS 1
+#define OCC_FLAG_CONDITION 2    /* wakes itself once its condition holds */
+#define OCC_FLAG_RUNNING 0x10
+#define OCC_FLAG_STOPPING 0x20  /* finish this run, then stop looping */
+#define OCC_FLAG_TWO_WAY 0x40   /* runs back once its area is left */
+#define OCC_FLAG_SEEN 0x80      /* the condition has held */
+
 typedef struct OccEntry {
-    s16 timer;
-    s16 state;
+    s16 timer;          /* frames left in the state */
+    s16 state;          /* OCC_STATE_* */
     s16 id;
-    s16 unk6;
+    s16 areaId;         /* the event area that wakes it */
     OccCond cond;
-    u16 flags;
-    s16 kind;
-    u16 unk1A;
-    u16 unk1C;
-    u16 unk1E;
+    u16 flags;          /* OCC_FLAG_* and OCC_OPTION_* */
+    s16 kind;           /* picks the handlers */
+    u16 startDelay;     /* frames before it begins */
+    u16 delay;          /* and before each run forward */
+    u16 backDelay;      /* and before the run back */
     OccParams params;
 } OccEntry;
+
+/* OccEntry's flags as bit fields. OccUpdate tests two of them at once, reading
+ * the whole word around them, which only comes out of bit fields. */
+typedef struct OccStartView {
+    s32 before[5];      /* words, so that the view is word aligned */
+    u16 value;          /* the end of the condition */
+    u16 loops : 1;
+    u16 condition : 1;  /* OCC_FLAG_CONDITION */
+    u16 : 5;
+    u16 seen : 1;       /* OCC_FLAG_SEEN */
+    u16 : 8;
+} OccStartView;
 
 typedef struct OccTable {
     s32 count;
