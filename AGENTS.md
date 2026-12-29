@@ -214,6 +214,11 @@ that C uses and nothing defines. A parked file keeps its file name (someone may
 be matching it). A name of data carries `type:u32` in its symbol file line, or
 splat counts it as a function when it lies in a code segment.
 
+To merge a lane written under older names, run `tools/merge_lane.py <rev>` on a
+clean tree instead of `git merge`: it applies the recorded names to the base and
+the lane first, merges configs and symbol files by address, lists the functions
+lost (again with `--lost`) and leaves the merge uncommitted.
+
 ## Shared types
 
 A struct that several files use goes in a header, not in each file:
