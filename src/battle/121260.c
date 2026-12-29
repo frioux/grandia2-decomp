@@ -1,4 +1,3 @@
-/* Parked: score 252. The order of the last few stores and two registers. */
 #include "common.h"
 #include "slots.h"
 
@@ -53,7 +52,7 @@ void func_00121260(s32 slot) {
     s32 i;
 
     ((void (*)(s32)) *(s32 *)njDrawPolygon3DExStartSlot)(1);
-    for (i = 11; i >= 0; i--, shard++) {
+    for (i = 0; i < 12; i++, shard++) {
         if (shard->life > 0.0f) {
             ((void (*)(void)) *(s32 *)njPushMatrixExSlot)();
             ((void (*)(s32)) *(s32 *)njUnitMatrixSlot)(0);
@@ -90,7 +89,7 @@ void func_00121260(s32 slot) {
             point[2].y = y2 + shard->y;
             point[2].z += shard->z;
             FLUSH(point, 3);
-            point[0].y = point[2].y = point[1].y = 0.01f;
+            point[0].y = point[1].y = point[2].y = 0.01f;
             point[1].colour = point[2].colour = point[0].colour = point[0].colour & 0xFF000000;
             FLUSH(point, 3);
         }

@@ -1,6 +1,6 @@
-/* Parked: score 110. The disc has one more nop between the first screen compare and its branch. */
 #include "common.h"
 #include "slots.h"
+#pragma cc 991111-01
 
 typedef struct {
     f32 x, y, z;

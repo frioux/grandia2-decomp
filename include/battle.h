@@ -9,6 +9,7 @@
  * each name is the function the slot points to. */
 /* likely njReleaseTexture: main names are in alphabetical order */
 #define mReleaseTexture (((s32 (**)(void *))njReleaseTextureSlot)[0])
+#define mSdPlay (((s32 (**)(void *))sdPlaySlot)[0])
 #define mSdPlayAt (((s32 (**)(void *))sdPlayAt_3Slot)[0])
 #define mSdStop (((s32 (**)(s32))sdStopSlot)[0])
 #define mSdGetStatus (((s32 (**)(s32, void *))sdGetStatusSlot)[0])

@@ -1,8 +1,6 @@
-/* Parked: score 40. The two function addresses at the end are in each
- * other's registers. */
 #include "common.h"
 #include "slots.h"
-#pragma nosched
+#pragma cc 991111-01
 
 typedef struct {
     s32 width;
@@ -29,9 +27,11 @@ void func_001173A0(void *tex, s32 flags) {
         func_0010C048(image, 0x1000, 0);
     }
     if (wide) {
-        surface.width = surface.unk18 = 0x200;
+        surface.width = 0x200;
+        surface.unk18 = 0x200;
     } else {
-        surface.width = surface.unk18 = 0x100;
+        surface.width = 0x100;
+        surface.unk18 = 0x100;
     }
     surface.unk8 = 0;
     surface.height = 0x20;

@@ -1,217 +1,175 @@
-/* Parked: score 13394. m2c's draft made to compile; not worked over yet. */
+/* Parked: score 925. The layout of the loop test (8 bytes longer). */
 #include "common.h"
 
-extern void SePlay();
-extern void func_0011BA80();
-extern void PtclBtlDustSpawn();
-extern void func_0012F400();
-extern void func_0012F5B8();
-extern void func_0012FE20();
-extern void func_0012FEA8();
+typedef struct {
+    f32 x, y, z;
+} Vec0011A558;
+
+typedef struct {
+    f32 x, y, z;
+    s32 value;
+} Point0011A558;
+
+typedef struct {
+    s32 id;                     /* +0x0 */
+    u8 pad4[0x2C];
+    s16 *events;                /* +0x30 */
+    s16 *loop;                  /* +0x34 */
+    f32 frame;                  /* +0x38 */
+    u8 pad3C[4];
+    f32 loop_frame;             /* +0x40 */
+    f32 end_frame;              /* +0x44 */
+    s32 action;                 /* +0x48 */
+    u8 pad4C[0x14];
+    u32 flags;                  /* +0x60 */
+    u8 pad64[0x10];
+    s32 skill;                  /* +0x74 */
+    s32 move;                   /* +0x78 */
+    u8 pad7C[4];
+    Vec0011A558 position;       /* +0x80 */
+    u8 pad8C[0x94];
+    u8 *stats;                  /* +0x120 */
+    u8 pad124[0x3C];
+    s32 weapon;                 /* +0x160 */
+} Unit0011A558;
+
+typedef struct {
+    s32 keys[5];
+    s32 values[1];
+} Map0011A558;
+
+extern Map0011A558 D_00165650;
 extern s32 btlPhase;
 extern s32 btlActingUnit;
-extern s32 D_00165650;
-extern s32 gItems;
-extern s32 gPartyMoves;
+extern u8 *gItems;
+extern u8 *gPartyMoves;
 extern s32 gSpecialBattle;
 
-void func_0011A558(void *arg0, s32 arg1) {
-    u8 sp[32];
-    s16 *var_s0_2;
-    s16 temp_a0;
-    s16 temp_v0;
-    s16 temp_v1;
-    s16 temp_v1_2;
-    s32 temp_a0_2;
-    s32 temp_a3;
-    s32 temp_v1_3;
-    s32 temp_v1_4;
-    s32 var_s2;
-    s32 var_s3;
-    s32 var_s4;
-    s8 var_a2;
-    void *temp_a0_3;
-    void *temp_s0;
-    void *temp_s6;
-    void *temp_v0_2;
-    void *temp_v0_3;
-    void *var_s0;
-    void *var_v0;
+extern void SePlay(s32, Vec0011A558 *);
+extern void func_0011BA80(Unit0011A558 *, s32, s32);
+extern void PtclBtlDustSpawn(s32, s32, f32, f32);
+extern void func_0012F400(Unit0011A558 *, s32, Point0011A558 *, s32, s32);
+extern void func_0012F5B8(s32);
+extern void func_0012FE20(s32, s32, s32);
+extern void func_0012FEA8(s32, Point0011A558 *);
 
-    var_s2 = arg1;
-    var_s0 = (*(void **)((u8 *)(arg0) + 0x30));
-    temp_s6 = var_s0;
-    var_s3 = var_s2 * 4;
-    var_s4 = var_s2 < 4;
-loop_87:
-    if (var_s4 != 0) {
-        var_v0 = (*(void **)((u8 *)(arg0) + 0x30));
-        if (var_v0 != 0) {
-            temp_v1 = (*(s16 *)((u8 *)(var_s0) + 0));
-            if (temp_v1 < 0) {
-                (*(void **)((u8 *)(arg0) + 0x30)) = 0;
-                var_v0 = 0;
-            }
-            if (var_v0 != 0) {
-                temp_s0 = var_s0 + 2;
-                if ((f32) temp_v1 <= (*(f32 *)((u8 *)(arg0) + 0x38))) {
-                    temp_a0 = (*(s16 *)((u8 *)(var_s0) + 2));
-                    if (temp_a0 >= 0x400) {
-                        if (temp_a0 != 0x403) {
-                            if (temp_a0 < 0x404) {
-                                if (temp_a0 != 0x401) {
-                                    if (temp_a0 < 0x402) {
-                                        if (temp_a0 == 0x400) {
-                                            func_0011BA80(arg0, (*(s16 *)((u8 *)(temp_s0) + 6)), (*(s16 *)((u8 *)(temp_s0) + 4)));
-                                            var_s0_2 = temp_s0 + 2;
-                                        } else {
-                                            var_s0_2 = temp_s0 + 2;
-                                        }
-                                    } else {
-                                        PtclBtlDustSpawn(0x80, 0, (*(f32 *)((u8 *)(arg0) + 0x80)), (*(f32 *)((u8 *)(arg0) + 0x88)));
-                                        var_s0_2 = temp_s0 + 2;
-                                    }
-                                } else {
-                                    temp_v0 = (*(s16 *)((u8 *)(temp_s0) + -2));
-                                    if ((*(s16 *)((u8 *)(temp_s0) + 4)) == 0) {
-                                        (*(void **)((u8 *)(arg0) + 0x34)) = temp_s6;
-                                        (*(f32 *)((u8 *)(arg0) + 0x40)) = (f32) temp_v0;
-                                    } else {
-                                        (*(f32 *)((u8 *)(arg0) + 0x44)) = (f32) temp_v0;
-                                    }
-                                    goto block_84;
-                                }
-                            } else if (temp_a0 != 0x405) {
-                                if (temp_a0 < 0x405) {
-                                    temp_v1_2 = (*(s16 *)((u8 *)(temp_s0) + 4));
-                                    switch (temp_v1_2) { 
-                                    case 1:         
-                                        if ((btlActingUnit == 0xC) && (btlPhase == 0x80)) {
-                                            if (gSpecialBattle < 0x65) {
-                                                func_0012F400(arg0, (*(s16 *)((u8 *)(temp_s0) + 6)), sp, 8);
-                                            } else {
-                                                goto block_42;
-                                            }
-                                        } else {
-block_42:
-                                            func_0012F400(arg0, (*(s16 *)((u8 *)(temp_s0) + 6)), sp, 8, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f);
-                                        }
-                                        temp_a3 = (*(s32 *)((u8 *)(arg0) + 0));
-                                        temp_v1_3 = (*(s32 *)((u8 *)(arg0) + 0x48));
-                                        if (temp_a3 < 4) {
-                                            if ((u32) (temp_v1_3 - 0x85) < 2U) {
-                                                temp_a0_2 = (*(s32 *)((u8 *)(arg0) + 0x160));
-                                                if (temp_a0_2 > 0) {
-                                                    temp_a0_3 = gItems + (*(s32 *)((u8 *)(((temp_a0_2 * 0x50) + gItems)) + 0x44));
-                                                    if ((*(s8 *)((u8 *)(temp_a0_3) + 0xB)) == 0) {
-                                                        if ((*(s8 *)((u8 *)(temp_a0_3) + 0xC)) == 0) {
-                                                            if ((*(s8 *)((u8 *)(temp_a0_3) + 0xD)) == 0) {
-                                                                if ((*(s8 *)((u8 *)(temp_a0_3) + 0xE)) == 0) {
-                                                                    if ((*(s8 *)((u8 *)(temp_a0_3) + 0xF)) != 0) {
-                                                                        func_0012FE20(temp_a3, (*(s16 *)((u8 *)(temp_s0) + 6)), 5, temp_a3);
-                                                                        var_s0_2 = temp_s0 + 2;
-                                                                    } else {
-                                                                        goto block_84;
-                                                                    }
-                                                                } else {
-                                                                    func_0012FE20(temp_a3, (*(s16 *)((u8 *)(temp_s0) + 6)), 4, temp_a3);
-                                                                    var_s0_2 = temp_s0 + 2;
-                                                                }
-                                                            } else {
-                                                                func_0012FE20(temp_a3, (*(s16 *)((u8 *)(temp_s0) + 6)), 3, temp_a3);
-                                                                var_s0_2 = temp_s0 + 2;
-                                                            }
-                                                        } else {
-                                                            func_0012FE20(temp_a3, (*(s16 *)((u8 *)(temp_s0) + 6)), 2, temp_a3);
-                                                            var_s0_2 = temp_s0 + 2;
-                                                        }
-                                                    } else {
-                                                        func_0012FE20(temp_a3, (*(s16 *)((u8 *)(temp_s0) + 6)), 1, temp_a3);
-                                                        var_s0_2 = temp_s0 + 2;
-                                                    }
-                                                } else {
-                                                    goto block_84;
-                                                }
-                                            } else if (temp_v1_3 != 0xA2) {
-                                                var_s0_2 = temp_s0 + 2;
-                                            } else {
-                                                temp_v0_2 = gPartyMoves + ((*(s32 *)((u8 *)(arg0) + 0x78)) * 0x6C);
-                                                if ((*(s8 *)((u8 *)(temp_v0_2) + 0x2F)) <= 0) {
-                                                    var_s0_2 = temp_s0 + 2;
-                                                } else {
-                                                    var_a2 = (*(s8 *)((u8 *)(temp_v0_2) + 0x2E));
-                                                    goto block_80;
-                                                }
-                                            }
-                                        } else if (temp_v1_3 != 0xA5) {
-                                            var_s0_2 = temp_s0 + 2;
-                                        } else {
-                                            temp_v1_4 = (*(s32 *)((u8 *)(arg0) + 0x74));
-                                            if (temp_v1_4 < 5) {
-                                                temp_v0_3 = (*(s32 *)((u8 *)(arg0) + 0x120)) + ((temp_v1_4 * 0x3C) + 0xDC);
-                                                if ((*(s8 *)((u8 *)(temp_v0_3) + 0x33)) <= 0) {
-                                                    var_s0_2 = temp_s0 + 2;
-                                                } else {
-                                                    var_a2 = (*(s8 *)((u8 *)(temp_v0_3) + 0x32));
-block_80:
-                                                    func_0012FE20(temp_a3, (*(s16 *)((u8 *)(temp_s0) + 6)), var_a2 + 1, temp_a3);
-                                                    var_s0_2 = temp_s0 + 2;
-                                                }
-                                            } else {
-                                                goto block_84;
-                                            }
-                                        }
-                                        break;
-                                    default:        
-                                        var_s0_2 = temp_s0 + 2;
-                                        break;
-                                    case 0:         
-                                        func_0012F5B8((*(s32 *)((u8 *)(arg0) + 0)));
-                                        var_s0_2 = temp_s0 + 2;
-                                        break;
-                                    }
-                                } else {
-                                    switch (temp_a0) { 
-                                    case 0x7FFF:    
-                                        SePlay((*(s16 *)((u8 *)(temp_s0) + 4)), arg0 + 0x80);
-                                        goto block_84;
-                                    default:        
-                                        var_s0_2 = temp_s0 + 2;
-                                        break;
-                                    case 0x406:     
-                                        func_0012FE20((*(s32 *)((u8 *)(arg0) + 0)), (*(s16 *)((u8 *)(temp_s0) + 4)), (*(s16 *)((u8 *)(temp_s0) + 6)));
-                                        var_s0_2 = temp_s0 + 2;
-                                        break;
-                                    }
-                                }
-                            } else {
-                                func_0012FEA8((*(s32 *)((u8 *)(arg0) + 0)), sp, (f32) (*(s16 *)((u8 *)(temp_s0) + 6)) * 0.1f, (f32) (*(s16 *)((u8 *)(temp_s0) + 0xA)) * 0.1f, (f32) (*(s16 *)((u8 *)(temp_s0) + 8)) * -0.1f, (s32) (*(s16 *)((u8 *)(temp_s0) + 4)));
-                                var_s0_2 = temp_s0 + 2;
-                            }
-                        } else {
-                            if ((*(s16 *)((u8 *)(temp_s0) + 4)) != 1) {
-                                (*(s32 *)((u8 *)(arg0) + 0x60)) = (s32) ((*(s32 *)((u8 *)(arg0) + 0x60)) & 0xFFFFFFFD);
-                            } else {
-                                (*(s32 *)((u8 *)(arg0) + 0x60)) = (s32) ((*(s32 *)((u8 *)(arg0) + 0x60)) | 2);
-                            }
-block_84:
-                            var_s0_2 = temp_s0 + 2;
-                        }
-                    } else {
-                        var_s0_2 = temp_s0 + 2;
-                        var_s2 += 1;
-                        (*(s16 **)((u8 *)((&D_00165650 + var_s3)) + 0x14)) = var_s0_2;
-                        *(var_s3 + &D_00165650) = (s32) temp_a0;
-                        var_s3 = var_s2 * 4;
-                        var_s4 = var_s2 < 4;
-                    }
-                    var_s0 = var_s0_2 + ((*var_s0_2 * 2) + 2);
-                    (*(void **)((u8 *)(arg0) + 0x30)) = var_s0;
-                    goto loop_87;
-                }
-            }
+s32 func_0011A558(Unit0011A558 *unit, s32 n) {
+    Point0011A558 point[2];
+    s16 *cmd = unit->events;
+    s16 *start = cmd;
+    s32 code;
+    s16 *e;
+
+    while (n < 4) {
+        e = unit->events;
+        if (e != NULL && *cmd < 0) {
+            unit->events = e = NULL;
         }
+        if (e == NULL) {
+            break;
+        }
+        if (!((f32) *cmd <= unit->frame)) {
+            break;
+        }
+        cmd++;
+        code = *cmd;
+        if (code >= 0x400) {
+            switch (code) {
+            case 0x400:
+                func_0011BA80(unit, cmd[3], cmd[2]);
+                break;
+            case 0x401:
+                if (cmd[2] == 0) {
+                    unit->loop = start;
+                    unit->loop_frame = cmd[-1];
+                } else {
+                    unit->end_frame = cmd[-1];
+                }
+                break;
+            case 0x402:
+                PtclBtlDustSpawn(0x80, 0, unit->position.x, unit->position.z);
+                break;
+            case 0x403:
+                if (cmd[2] == 1) {
+                    unit->flags |= 2;
+                } else {
+                    unit->flags &= ~2u;
+                }
+                break;
+            case 0x404:
+                switch (cmd[2]) {
+                case 0:
+                    func_0012F5B8(unit->id);
+                    break;
+                case 1:
+                    point[0].value = cmd[4];
+                    point[1].value = cmd[5];
+                    if (btlActingUnit != 12 || btlPhase != 0x80 || gSpecialBattle >= 0x65) {
+                        point[0].x = point[0].y = point[0].z = point[1].x = point[1].y = point[1].z = 0.0f;
+                        func_0012F400(unit, cmd[3], point, 8, 8);
+                    } else {
+                        func_0012F400(unit, cmd[3], point, 8, 1);
+                    }
+                    if (unit->id < 4) {
+                        if ((u32) (unit->action - 0x85) < 2) {
+                            if (unit->weapon > 0) {
+                                s8 *item = (s8 *) gItems + *(s32 *) (gItems + unit->weapon * 0x50 + 0x44);
+
+                                if (item[0xB]) {
+                                    func_0012FE20(unit->id, cmd[3], 1);
+                                } else if (item[0xC]) {
+                                    func_0012FE20(unit->id, cmd[3], 2);
+                                } else if (item[0xD]) {
+                                    func_0012FE20(unit->id, cmd[3], 3);
+                                } else if (item[0xE]) {
+                                    func_0012FE20(unit->id, cmd[3], 4);
+                                } else if (item[0xF]) {
+                                    func_0012FE20(unit->id, cmd[3], 5);
+                                }
+                            }
+                        } else if (unit->action == 0xA2) {
+                            s8 *move = (s8 *) gPartyMoves + unit->move * 0x6C;
+
+                            if (move[0x2F] > 0) {
+                                func_0012FE20(unit->id, cmd[3], move[0x2E] + 1);
+                            }
+                        }
+                    } else if (unit->action == 0xA5) {
+                        if (unit->skill < 5) {
+                            s8 *skill = (s8 *) unit->stats + (unit->skill * 0x3C + 0xDC);
+
+                            if (skill[0x33] > 0) {
+                                func_0012FE20(unit->id, cmd[3], skill[0x32] + 1);
+                            }
+                        }
+                    }
+                    break;
+                }
+                break;
+            case 0x405:
+                point[0].value = cmd[2];
+                point[0].x = cmd[3] * 0.1f;
+                point[0].y = cmd[5] * 0.1f;
+                point[0].z = cmd[4] * -0.1f;
+                func_0012FEA8(unit->id, point);
+                break;
+            case 0x406:
+                func_0012FE20(unit->id, cmd[2], cmd[3]);
+                break;
+            case 0x7FFF:
+                SePlay(cmd[2], &unit->position);
+                break;
+            }
+            cmd++;
+        } else {
+            cmd++;
+            D_00165650.values[n] = (s32) cmd;
+            D_00165650.keys[n] = code;
+            n++;
+        }
+        cmd += *cmd + 1;
+        unit->events = cmd;
     }
-    *(var_s3 + &D_00165650) = 0;
-    return var_s2;
+    D_00165650.keys[n] = 0;
+    return n;
 }

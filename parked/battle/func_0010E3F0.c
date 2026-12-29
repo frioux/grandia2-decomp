@@ -1,4 +1,4 @@
-/* Parked: score 385. The order of the stores that reset the menu's state. */
+/* Parked: score 355. The order of the stores that reset the menu's state. */
 #include "common.h"
 #include "slots.h"
 
@@ -67,11 +67,11 @@ void func_0010E3F0(void) {
                 btlDebugColumn[3] = 0;
                 btlDebugColumn[2] = 0;
                 btlDebugColumn[1] = 0;
-                btlDebugItem = 0;
-                btlDebugUnit = 0;
-                btlDebugCursor = 0;
                 btlDebugColumn[0] = 0;
+                btlDebugUnit = 0;
                 btlFlags = mode << shift;
+                btlDebugCursor = 0;
+                btlDebugItem = 0;
             }
         }
     } else

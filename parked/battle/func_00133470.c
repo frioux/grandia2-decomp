@@ -1,246 +1,244 @@
-/* Parked: score 18785. m2c's draft made to compile; not worked over yet. */
 #include "common.h"
 #include "slots.h"
 
-extern s32 __fixunssfsi(f32);
+/* Parked: score 3605. The turn-order bar, as real C; size matches, constants and s-registers differ. */
+#pragma cc 991111-01
+
+typedef struct {
+    f32 scaleX, scaleY;
+    s32 angle;
+    u32 flags;
+    u32 colour;
+    u8 specular[4];
+} Style00133470;
+
+typedef struct {
+    f32 f[8];
+} Frame00133470;
+
+typedef struct {
+    f32 x0, y0, x1, y1;
+    f32 u0, v0, u1, v1;
+} Quad00133470;
+
+typedef struct {
+    s32 id;
+    u8 pad4[0x74];
+    s8 kind;                    /* +0x78 */
+} Info00133470;
+
+typedef struct {
+    u8 pad0[0x48];
+    s32 state;                  /* +0x48 */
+    u8 pad4C[0xC];
+    s32 target;                 /* +0x58 */
+    u8 pad5C[0x64];
+    s32 phase;                  /* +0xC0 */
+    f32 time;                   /* +0xC4 */
+    u8 padC8[0x58];
+    Info00133470 *info;         /* +0x120 */
+    u8 pad124[0x130];
+} Unit00133470;
+
+typedef struct {
+    f32 flash;                  /* +0x0 */
+    s32 current;                /* +0x4 */
+    s32 mask;                   /* +0x8 */
+    u8 padC[8];
+    f32 y;                      /* +0x14 */
+} Bar00133470;
+
+extern Unit00133470 D_00161B18_[] asm("btlUnits");
+extern Bar00133470 D_00165DD0;
 extern s32 btlFrameCount;
 extern u8 D_00161AC0;
-extern s32 btlUnits;
-extern s32 D_00164E98;
-extern s32 D_00165DD0;
-extern s32 D_00167F90;
-extern s32 D_00168070;
-extern s32 D_001695B8;
-extern s32 D_001696B8;
 extern u8 *D_00161AD4;
-extern void func_00118B08(void *, void *, f32, f32, f32);
-extern void func_00118E78(void *, void *, f32, f32, f32);
+extern f32 D_00164E98[];
+extern Frame00133470 D_00167F30[];
+extern Frame00133470 D_00168070;
+extern Frame00133470 D_001695B8[];
+extern Frame00133470 D_001696B8[];
+extern void func_00118B08(Style00133470 *, Frame00133470 *, f32, f32, f32);
+extern void func_00118E78(Style00133470 *, Frame00133470 *, f32, f32, f32);
+extern f32 fabsf(f32);
+
+#define SetTexture  (*(void (**)(void *))njSetTextureSlot)
+#define SetBlendColour (*(void (**)(u32))njSetQuadTextureColorSlot)
+#define SetBlend    (*(void (**)(s32))njTextureFilterModeSlot)
+#define DrawQuad    (*(void (**)(Quad00133470 *, f32))njDrawQuadTextureSlot)
+
+static inline void SetQuad(Quad00133470 *q, f32 x0, f32 y0, f32 x1, f32 y1, f32 u, f32 v0, f32 w, f32 v1) {
+    q->x0 = x0;
+    q->y0 = y0;
+    q->x1 = x1;
+    q->y1 = y1;
+    q->u0 = u;
+    q->v0 = v0;
+    q->u1 = q->u0 + w;
+    q->v1 = v1;
+}
 
 void func_00133470(void) {
-    u8 sp[64];
-    s32 (*temp_a2)();
-    s32 *var_a0;
-    s32 *var_a1;
-    s32 *var_s2;
-    s32 *var_s5;
-    f32 temp_f0;
-    f32 temp_f0_2;
-    f32 temp_f0_3;
-    f32 temp_f0_4;
-    f32 temp_f0_5;
-    f32 temp_f0_6;
-    f32 temp_f1;
-    f32 temp_f1_2;
-    f32 temp_f1_3;
-    f32 temp_f1_4;
-    f32 temp_f1_6;
-    f32 temp_f20;
-    f32 var_f20;
-    f32 var_f21;
-    f32 var_f21_2;
-    f32 var_f25;
-    s32 temp_f1_5;
-    s32 temp_f1_7;
-    s32 temp_v1;
-    s32 var_a0_2;
-    s32 var_s0;
-    s32 var_s1;
-    s32 var_s6;
-    s32 var_v1;
-    void *temp_s3;
-    void *var_v1_2;
-    (*((s32 (**)()) njColorBlendingModeSlot))(0, 8);
-    (*((s32 (**)()) njColorBlendingModeSlot))(1, 0xA);
-    (*((s32 (**)()) njSetTextureSlot))(&D_00161AC0);
-    (*((s32 (**)()) njQuadTextureStartSlot))(1, &D_00165DD0);
-    (*((s32 (**)()) njSetQuadTextureSlot))(6, 0xFFFFFFFF);
-    temp_f1 = ((*((f32 *) (((u8 *) (&D_00165DD0)) + 0x14))) + 408.0f) - 14.0f;
-    temp_f0 = ((f32) ((-(btlFrameCount * 2)) & 0xFF)) * 0.00390625f;
-    (*((s32 (**)()) njDrawQuadTextureSlot))(sp, (s32 *) 0x3EC4EC4F, 312.0f, temp_f1, 612.0f, temp_f1 + 7.0f, temp_f0, 0.75390625f, temp_f0 + 4.0f, 0.9921875f);
-    temp_f0_2 = ((*((f32 *) (((u8 *) (&D_00165DD0)) + 0x14))) + 408.0f) + 7.0f;
-    (*((s32 (**)()) njDrawQuadTextureSlot))(sp, (s32 *) 0x3EC4EC4F, temp_f0_2, temp_f0_2 + 7.0f);
-    temp_f1_2 = ((*((f32 *) (((u8 *) (&D_00165DD0)) + 0x14))) + 408.0f) - 6.0f;
-    temp_f0_3 = ((f32) ((btlFrameCount * (-5)) & 0xFF)) * 0.00390625f;
-    (*((s32 (**)()) njDrawQuadTextureSlot))(sp, &btlFrameCount, 0.3846154f, 512.0f, temp_f1_2, 612.0f, temp_f1_2 + 12.0f, temp_f0_3, 0.50390625f, temp_f0_3 + 2.0f, 0.7421875f);
-    (*((s32 (**)()) njQuadTextureEndSlot))();
-    (*((s32 (**)()) njColorBlendingModeSlot))(0, 8);
-    temp_a2 = *((s32 (**)()) njColorBlendingModeSlot);
-    temp_a2(1, 6, temp_a2);
-    (*((s32 (**)()) njQuadTextureStartSlot))(1);
-    (*((s32 (**)()) njSetQuadTextureSlot))(5, 0xFFFFFFFF);
-    *((f32 *) (sp + 0x24)) = 1.0f;
-    *((s32 *) (sp + 0x30)) = 0xFFFFFFFF;
-    *((f32 *) (sp + 0x20)) = 1.0f;
-    *((s32 *) (sp + 0x28)) = 0;
-    *((s32 *) (sp + 0x2C)) = 0;
-    func_00118B08(sp + 0x20, &D_00167F90, 312.0f, (*((f32 *) (((u8 *) (&D_00165DD0)) + 0x14))) + 408.0f, 0.3861004f);
-    temp_s3 = (&D_00167F90) - 0x60;
-    func_00118B08(sp + 0x20, (&D_00167F90) + 0x20, 312.0f, (*((f32 *) (((u8 *) (&D_00165DD0)) + 0x14))) + 408.0f, 0.3861004f);
-    func_00118B08(sp + 0x20, (&D_00167F90) + 0x40, 312.0f, (*((f32 *) (((u8 *) (&D_00165DD0)) + 0x14))) + 408.0f, 0.3861004f);
-    func_00118B08(sp + 0x20, (&D_00167F90) + 0x60, 312.0f, (*((f32 *) (((u8 *) (&D_00165DD0)) + 0x14))) + 408.0f, 0.3861004f);
-    func_00118B08(sp + 0x20, (&D_00167F90) + 0x80, 312.0f, (*((f32 *) (((u8 *) (&D_00165DD0)) + 0x14))) + 408.0f, 0.3861004f);
-    func_00118B08(sp + 0x20, (&D_00167F90) + 0xA0, 312.0f, (*((f32 *) (((u8 *) (&D_00165DD0)) + 0x14))) + 408.0f, 0.3861004f);
-    func_00118B08(sp + 0x20, (&D_00167F90) + 0xC0, 312.0f, (*((f32 *) (((u8 *) (&D_00165DD0)) + 0x14))) + 408.0f, 0.3861004f);
-    func_00118B08(sp + 0x20, temp_s3, 496.0f, (*((f32 *) (((u8 *) (&D_00165DD0)) + 0x14))) + 408.0f, 0.3875969f);
-    func_00118B08(sp + 0x20, (&D_00167F90) - 0x40, 596.0f, (*((f32 *) (((u8 *) (&D_00165DD0)) + 0x14))) + 408.0f, 0.3875969f);
-    func_00118B08(sp + 0x20, (&D_00167F90) - 0x20, 312.0f, (*((f32 *) (((u8 *) (&D_00165DD0)) + 0x14))) + 408.0f, 0.3875969f);
-    if ((*((f32 *) (((u8 *) (&D_00165DD0)) + 0))) > 0.0f) {
-        (*((s32 (**)()) njQuadTextureEndSlot))();
-        (*((s32 (**)()) njTextureFilterModeSlot))(1);
-        (*((s32 (**)()) njQuadTextureStartSlot))(1);
-        (*((s32 (**)()) njSetQuadTextureSlot))(5, 0xFFFFFFFF);
-        temp_f0_4 = (((*((f32 *) (((u8 *) (&D_00165DD0)) + 0))) * (*((f32 *) (((u8 *) (&D_00165DD0)) + 0)))) * 4.0f) + 1.0f;
-        *((f32 *) (sp + 0x20)) = temp_f0_4;
-        *((f32 *) (sp + 0x24)) = temp_f0_4;
-        (*((s32 (**)()) njSetQuadTextureColorSlot))(__fixunssfsi((*((f32 *) (((u8 *) (&D_00165DD0)) + 0))) * 3.2212255e9f) | 0xFFFFFF);
-        func_00118B08(sp + 0x20, temp_s3, 496.0f, (*((f32 *) (((u8 *) (&D_00165DD0)) + 0x14))) + 408.0f, 0.4166667f);
-        temp_f0_5 = (((*((f32 *) (((u8 *) (&D_00165DD0)) + 0))) * (*((f32 *) (((u8 *) (&D_00165DD0)) + 0)))) * 6.0f) + 1.0f;
-        *((f32 *) (sp + 0x20)) = temp_f0_5;
-        *((f32 *) (sp + 0x24)) = temp_f0_5;
-        (*((s32 (**)()) njSetQuadTextureColorSlot))(__fixunssfsi((*((f32 *) (((u8 *) (&D_00165DD0)) + 0))) * 1.6106127e9f) | 0xFFFFFF);
-        func_00118B08(sp + 0x20, temp_s3, 496.0f, (*((f32 *) (((u8 *) (&D_00165DD0)) + 0x14))) + 408.0f, 0.4201681f);
-        (*((s32 (**)()) njSetQuadTextureColorSlot))(0xFFFFFFFF);
-        *((f32 *) (sp + 0x20)) = 1.0f;
-        *((f32 *) (sp + 0x24)) = 1.0f;
-        (*((s32 (**)()) njQuadTextureEndSlot))();
-        (*((s32 (**)()) njTextureFilterModeSlot))(0);
-        (*((s32 (**)()) njQuadTextureStartSlot))(1);
+    Quad00133470 quad;
+    Style00133470 style;
+    Unit00133470 *unit;
+    Unit00133470 *other;
+    f32 alpha;
+    f32 x;
+    f32 depth;
+    f32 y;
+    f32 t;
+    s32 i;
+    s32 j;
+    s32 v;
+
+    njColorBlendingMode(0, 8);
+    njColorBlendingMode(1, 0xA);
+    SetTexture(&D_00161AC0);
+    njQuadTextureStart(1);
+    njSetQuadTexture(6, 0xFFFFFFFF);
+    SetQuad(&quad, 312.0f, D_00165DD0.y + 408.0f - 14.0f, 612.0f, D_00165DD0.y + 408.0f - 14.0f + 7.0f, (f32) (-(btlFrameCount * 2) & 0xFF) * 0.00390625f, 0.75390625f, 4.0f, 0.9921875f);
+    DrawQuad(&quad, 0.3846154f);
+    y = D_00165DD0.y + 408.0f + 7.0f;
+    quad.y0 = y;
+    quad.y1 = y + 7.0f;
+    DrawQuad(&quad, 0.3846154f);
+    y = D_00165DD0.y + 408.0f - 6.0f;
+    quad.x0 = 512.0f;
+    quad.x1 = 612.0f;
+    quad.y0 = y;
+    quad.y1 = y + 12.0f;
+    quad.u0 = (f32) (btlFrameCount * -5 & 0xFF) * 0.00390625f;
+    quad.v0 = 0.50390625f;
+    quad.u1 = quad.u0 + 2.0f;
+    quad.v1 = 0.7421875f;
+    DrawQuad(&quad, 0.3846154f);
+    njQuadTextureEnd();
+    njColorBlendingMode(0, 8);
+    njColorBlendingMode(1, 6);
+    njQuadTextureStart(1);
+    njSetQuadTexture(5, 0xFFFFFFFF);
+    style.scaleX = style.scaleY = 1.0f;
+    style.angle = 0;
+    style.flags = 0;
+    style.colour = 0xFFFFFFFF;
+    func_00118B08(&style, &D_00167F30[3], 312.0f, D_00165DD0.y + 408.0f, 0.3861004f);
+    func_00118B08(&style, &D_00167F30[4], 312.0f, D_00165DD0.y + 408.0f, 0.3861004f);
+    func_00118B08(&style, &D_00167F30[5], 312.0f, D_00165DD0.y + 408.0f, 0.3861004f);
+    func_00118B08(&style, &D_00167F30[6], 312.0f, D_00165DD0.y + 408.0f, 0.3861004f);
+    func_00118B08(&style, &D_00167F30[7], 312.0f, D_00165DD0.y + 408.0f, 0.3861004f);
+    func_00118B08(&style, &D_00167F30[8], 312.0f, D_00165DD0.y + 408.0f, 0.3861004f);
+    func_00118B08(&style, &D_00167F30[9], 312.0f, D_00165DD0.y + 408.0f, 0.3861004f);
+    func_00118B08(&style, &D_00167F30[0], 496.0f, D_00165DD0.y + 408.0f, 0.3875969f);
+    func_00118B08(&style, &D_00167F30[1], 596.0f, D_00165DD0.y + 408.0f, 0.3875969f);
+    func_00118B08(&style, &D_00167F30[2], 312.0f, D_00165DD0.y + 408.0f, 0.3875969f);
+    if (D_00165DD0.flash > 0.0f) {
+        njQuadTextureEnd();
+        SetBlend(1);
+        njQuadTextureStart(1);
+        njSetQuadTexture(5, 0xFFFFFFFF);
+        t = D_00165DD0.flash;
+        style.scaleX = style.scaleY = t * t * 4.0f + 1.0f;
+        SetBlendColour((u32) (t * 3221225472.0f) | 0xFFFFFF);
+        func_00118B08(&style, &D_00167F30[0], 496.0f, D_00165DD0.y + 408.0f, 0.41666672f);
+        t = D_00165DD0.flash;
+        style.scaleX = style.scaleY = t * t * 6.0f + 1.0f;
+        SetBlendColour((u32) (t * 1610612736.0f) | 0xFFFFFF);
+        func_00118B08(&style, &D_00167F30[0], 496.0f, D_00165DD0.y + 408.0f, 0.4201681f);
+        SetBlendColour(0xFFFFFFFF);
+        style.scaleX = style.scaleY = 1.0f;
+        njQuadTextureEnd();
+        SetBlend(0);
+        njQuadTextureStart(1);
     }
-    var_s2 = &btlUnits;
-    var_s0 = 0;
-    do {
-        var_s6 = var_s0 + 1;
-        if ((*((s32 *) (((u8 *) var_s2) + 0x48))) >= 0x40) {
-            temp_v1 = *((s32 *) (((u8 *) var_s2) + 0xC0));
-            var_f25 = 1.0f;
-            var_f20 = *((f32 *) (((u8 *) var_s2) + 0xC4));
-            switch (temp_v1) {
-                case 0:
-                    if (var_f20 < 0.0f) {
-                    var_f20 = 0.0f;
+    for (i = 0, unit = D_00161B18_; i < 12; i++, unit++) {
+        if (unit->state >= 0x40) {
+            alpha = 1.0f;
+            x = unit->time;
+            switch (unit->phase) {
+            case 0:
+                if (x < 0.0f) {
+                    x = 0.0f;
                 }
-                    break;
-                case 1:
-                    if (var_f20 < 0.0f) {
-                    var_f25 = (var_f20 * 0.015625f) + 1.0f;
-                } else
-                    if (var_f20 > 300.0f) {
-                    var_f25 = 1.0f - ((var_f20 - 300.0f) * 0.015625f);
+                break;
+            case 1:
+                if (x < 0.0f) {
+                    alpha += x * 0.015625f;
+                } else if (300.0f < x) {
+                    alpha -= (x - 300.0f) * 0.015625f;
                 }
-                    break;
-                case 2:
-                    if (var_f20 < 200.0f) {
-                    var_f20 = 200.0f;
+                break;
+            case 2:
+                if (x < 200.0f) {
+                    x = 200.0f;
                 }
-                    break;
+                break;
             }
-            (*((s32 (**)()) njSetQuadTextureSlot))(5, __fixunssfsi(var_f25 * 4.27819e9f) | 0xFFFFFF);
-            temp_f20 = var_f20 + 312.0f;
-            if (var_s0 < 4) {
-                var_f21 = -2.56f;
-                if (var_s0 == (*((s32 *) (((u8 *) (&D_00165DD0)) + 4)))) {
-                    var_f21 = -2.3999999f;
-                    var_a1 = (s32 *) 0x170000;
-                    goto block_23;
-                }
-                var_a0 = &btlUnits;
-                var_a1 = &D_00168070;
-                if (var_s0 == (*((s32 *) (((u8 *) ((&btlUnits) + ((*((s32 *) (((u8 *) (&D_00165DD0)) + 4))) * 0x254))) + 0x58)))) {
-                    var_f21 = -2.3799999f;
-                    block_23:
-                    var_s1 = var_s0 * 4;
-                    var_s6 = var_s0 + 1;
-                    var_s5 = var_s2 + 0x254;
+            njSetQuadTexture(5, (u32) (alpha * 4278190080.0f) | 0xFFFFFF);
+            x += 312.0f;
+            if (i < 4) {
+                depth = -2.56f;
+                if (i == D_00165DD0.current) {
+                    depth = -2.3999999f;
+                } else if (i == D_00161B18_[D_00165DD0.current].target) {
+                    depth = -2.3799999f;
                 } else {
-                    var_s1 = var_s0 * 4;
-                    var_s6 = var_s0 + 1;
-                    var_s5 = var_s2 + 0x254;
-                    var_v1 = 3;
-                    do {
-                        if (((*((s32 *) (((u8 *) var_a0) + 0x48))) >= 0x40) && ((*((f32 *) (((u8 *) var_a0) + 0xC4))) < (*((f32 *) (((u8 *) var_s2) + 0xC4))))) {
-                            var_f21 += 0.02f;
+                    for (j = 0, other = D_00161B18_; j < 4; j++, other++) {
+                        if (other->state >= 0x40 && other->time < unit->time) {
+                            depth += 0.02f;
                         }
-                        var_v1 -= 1;
-                        var_a0 += 0x254;
                     }
-                    while (var_v1 >= 0);
                 }
-                func_00118B08(sp + 0x20, var_a1, temp_f20, (*((f32 *) (((u8 *) (&D_00165DD0)) + 0x14))) + 408.0f, (-1.0f) / (var_f21 - 0.01f));
-                (*((s32 (**)()) njSetTextureSlot))(D_00161AD4);
-                (*((s32 (**)()) njSetQuadTextureSlot))(3, __fixunssfsi(var_f25 * 4.27819e9f) | 0xFFFFFF);
-                if (var_s0 == (*((s32 *) (((u8 *) (&D_00165DD0)) + 4)))) {
-                    temp_f1_3 = 1.25f - ((*((f32 (**)()) njCosSlot))(btlFrameCount << 0xA, &D_00164E98) * 0.25f);
-                    *((f32 *) (sp + 0x20)) = temp_f1_3;
-                    *((f32 *) (sp + 0x24)) = temp_f1_3;
+                func_00118B08(&style, &D_00168070, x, D_00165DD0.y + 408.0f, -1.0f / (depth - 0.01f));
+                SetTexture(D_00161AD4);
+                njSetQuadTexture(3, (u32) (alpha * 4278190080.0f) | 0xFFFFFF);
+                if (i == D_00165DD0.current) {
+                    style.scaleX = style.scaleY = 1.25f - njCos(btlFrameCount << 10) * 0.25f;
                 }
-                temp_f1_4 = *(var_s1 + (&D_00164E98));
-                if (!(temp_f1_4 > 0.0f)) {
-                    if ((*((s32 *) (((u8 *) (&D_00165DD0)) + 4))) < 4) {
-                        if ((((s32) (*((s32 *) (((u8 *) (&D_00165DD0)) + 8)))) >> var_s0) & 1) {
-                            temp_f0_6 = fabsf((*((f32 (**)()) njSinSlot))(btlFrameCount << 0xA, &D_00164E98));
-                            *((s8 *) (sp + 0x34)) = 0;
-                            *((s8 *) (sp + 0x35)) = 0;
-                            *((s8 *) (sp + 0x36)) = (s8) ((s32) (temp_f0_6 * 240.0f));
-                            goto block_38;
-                        }
-                        goto block_40;
-                    }
-                    block_40:
-                    func_00118B08(sp + 0x20, ((*((s32 *) (((u8 *) (*((void **) (((u8 *) var_s2) + 0x120)))) + 0))) << 5) + (&D_001695B8), temp_f20 - 26.0f, ((*((f32 *) (((u8 *) (&D_00165DD0)) + 0x14))) + 408.0f) + 16.0f, (-1.0f) / var_f21);
+                if (D_00164E98[i] > 0.0f) {
+                    v = D_00164E98[i] * 255.0f;
+                    style.specular[0] = style.specular[1] = style.specular[2] = v;
+                    goto lit;
+                } else if (D_00165DD0.current < 4 && (D_00165DD0.mask >> i & 1)) {
+                    v = fabsf(njSin(btlFrameCount << 10)) * 240.0f;
+                    style.specular[0] = 0;
+                    style.specular[1] = 0;
+                    style.specular[2] = v;
+                lit:
+                    njQuadTextureEnd();
+                    func_00118E78(&style, &D_001695B8[unit->info->id], x - 26.0f, D_00165DD0.y + 408.0f + 16.0f, -1.0f / depth);
+                    njQuadTextureStart(1);
                 } else {
-                    temp_f1_5 = (s32) (temp_f1_4 * 255.0f);
-                    *((s8 *) (sp + 0x36)) = (s8) temp_f1_5;
-                    *((s8 *) (sp + 0x34)) = (s8) temp_f1_5;
-                    *((s8 *) (sp + 0x35)) = (s8) temp_f1_5;
-                    block_38:
-                    (*((s32 (**)()) njQuadTextureEndSlot))();
-                    func_00118E78(sp + 0x20, ((*((s32 *) (((u8 *) (*((void **) (((u8 *) var_s2) + 0x120)))) + 0))) << 5) + (&D_001695B8), temp_f20 - 26.0f, ((*((f32 *) (((u8 *) (&D_00165DD0)) + 0x14))) + 408.0f) + 16.0f, (-1.0f) / var_f21);
-                    (*((s32 (**)()) njQuadTextureStartSlot))(1);
+                    func_00118B08(&style, &D_001695B8[unit->info->id], x - 26.0f, D_00165DD0.y + 408.0f + 16.0f, -1.0f / depth);
                 }
-                *((f32 *) (sp + 0x20)) = 1.0f;
-                *((f32 *) (sp + 0x24)) = 1.0f;
-                (*((s32 (**)()) njSetTextureSlot))(&D_00161AC0);
+                style.scaleX = style.scaleY = 1.0f;
+                SetTexture(&D_00161AC0);
             } else {
-                var_f21_2 = -2.56f;
-                var_v1_2 = (&btlUnits) + 0x950;
-                if (var_s0 == (*((s32 *) (((u8 *) ((&btlUnits) + ((*((s32 *) (((u8 *) (&D_00165DD0)) + 4))) * 0x254))) + 0x58)))) {
-                    var_f21_2 = -2.3799999f;
+                depth = -2.56f;
+                if (i == D_00161B18_[D_00165DD0.current].target) {
+                    depth = -2.3799999f;
                 }
-                var_s6 = var_s0 + 1;
-                var_s5 = var_s2 + 0x254;
-                var_a0_2 = 7;
-                do {
-                    if (((*((s32 *) (((u8 *) var_v1_2) + 0x48))) >= 0x40) && ((*((f32 *) (((u8 *) var_v1_2) + 0xC4))) < (*((f32 *) (((u8 *) var_s2) + 0xC4))))) {
-                        var_f21_2 += 0.02f;
+                for (j = 4, other = &D_00161B18_[4]; j < 12; j++, other++) {
+                    if (other->state >= 0x40 && other->time < unit->time) {
+                        depth += 0.02f;
                     }
-                    var_a0_2 -= 1;
-                    var_v1_2 += 0x254;
                 }
-                while (var_a0_2 >= 0);
-                *((s32 *) (sp + 0x2C)) = 2;
-                func_00118B08(sp + 0x20, &D_00168070, temp_f20, ((*((f32 *) (((u8 *) (&D_00165DD0)) + 0x14))) + 408.0f) - 40.0f, (-1.0f) / (var_f21_2 - 0.01f));
-                *((s32 *) (sp + 0x2C)) = 0;
-                (*((s32 (**)()) njSetQuadTextureSlot))(1, __fixunssfsi(var_f25 * 4.27819e9f) | 0xFFFFFF);
-                temp_f1_6 = *((var_s0 * 4) + (&D_00164E98));
-                if (temp_f1_6 > 0.0f) {
-                    temp_f1_7 = (s32) (temp_f1_6 * 255.0f);
-                    *((s8 *) (sp + 0x36)) = (s8) temp_f1_7;
-                    *((s8 *) (sp + 0x34)) = (s8) temp_f1_7;
-                    *((s8 *) (sp + 0x35)) = (s8) temp_f1_7;
-                    (*((s32 (**)()) njQuadTextureEndSlot))();
-                    func_00118E78(sp + 0x20, ((*((s8 *) (((u8 *) (*((void **) (((u8 *) var_s2) + 0x120)))) + 0x78))) << 5) + (&D_001696B8), temp_f20 - 26.0f, ((*((f32 *) (((u8 *) (&D_00165DD0)) + 0x14))) + 408.0f) - 40.0f, (-1.0f) / var_f21_2);
-                    (*((s32 (**)()) njQuadTextureStartSlot))(1);
+                style.flags = 2;
+                func_00118B08(&style, &D_00168070, x, D_00165DD0.y + 408.0f - 40.0f, -1.0f / (depth - 0.01f));
+                style.flags = 0;
+                njSetQuadTexture(1, (u32) (alpha * 4278190080.0f) | 0xFFFFFF);
+                if (D_00164E98[i] > 0.0f) {
+                    v = D_00164E98[i] * 255.0f;
+                    style.specular[0] = style.specular[1] = style.specular[2] = v;
+                    njQuadTextureEnd();
+                    func_00118E78(&style, &D_001696B8[unit->info->kind], x - 26.0f, D_00165DD0.y + 408.0f - 40.0f, -1.0f / depth);
+                    njQuadTextureStart(1);
                 } else {
-                    func_00118B08(sp + 0x20, ((*((s8 *) (((u8 *) (*((void **) (((u8 *) var_s2) + 0x120)))) + 0x78))) << 5) + (&D_001696B8), temp_f20 - 26.0f, ((*((f32 *) (((u8 *) (&D_00165DD0)) + 0x14))) + 408.0f) - 40.0f, (-1.0f) / var_f21_2);
+                    func_00118B08(&style, &D_001696B8[unit->info->kind], x - 26.0f, D_00165DD0.y + 408.0f - 40.0f, -1.0f / depth);
                 }
             }
-        } else {
-            var_s5 = var_s2 + 0x254;
         }
-        var_s0 = var_s6;
-        var_s2 = var_s5;
     }
-    while (var_s0 < 0xC);
-    *((s32 *) (((u8 *) (&D_00165DD0)) + 8)) = 0;
-    (*((s32 (**)()) njQuadTextureEndSlot))();
+    D_00165DD0.mask = 0;
+    njQuadTextureEnd();
 }

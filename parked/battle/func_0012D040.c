@@ -1,4 +1,4 @@
-/* Parked: score 450 (levers). */
+/* Parked: score 430 (levers). */
 #include "common.h"
 
 typedef struct {
@@ -41,11 +41,11 @@ void func_0012D040(void) {
     }
     for (i = 0; i < 12; i++) {
         D_0016EA98[i].e[0].unk0 = 0;
+        D_0016EA98[i].e[5].unk0 = 0;
         D_0016EA98[i].e[1].unk0 = 0;
         D_0016EA98[i].e[2].unk0 = 0;
         D_0016EA98[i].e[3].unk0 = 0;
         D_0016EA98[i].e[4].unk0 = 0;
-        D_0016EA98[i].e[5].unk0 = 0;
         D_0016EA98[i].e[6].unk0 = 0;
         do {
             D_0016EA98[i].e[7].unk0 = 0;
