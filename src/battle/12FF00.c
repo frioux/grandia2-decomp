@@ -1,4 +1,3 @@
-/* Parked: score 1385. The same loops, with other registers and another strength reduction in the last one. */
 #include "common.h"
 #include "slots.h"
 
@@ -40,26 +39,33 @@ void func_0012FF00(Trail0012FF00 *trail) {
     f32 rest;
     f32 narrow;
     s32 i;
+    s32 k;
+    u8 *c;
+    u8 *c2;
+    f32 narrow2;
     s32 index;
 
     if (trail->count < 2) {
         return;
     }
     strip = func_0010F410(trail->count << 5);
+
     out = strip;
-    for (i = trail->count - 1; i >= 0; i--) {
-        t = (f32)i / (f32)(trail->count - 1);
+    for (k = trail->count - 1; k >= 0; k--) {
+        t = (f32)k / (f32)(trail->count - 1);
         rest = 1.0f - t;
-        out[0].color[3] = (s32)(trail->from[3] * t + trail->to[3] * rest);
-        out[0].color[2] = (s32)(trail->from[2] * t + trail->to[2] * rest);
-        out[0].color[1] = (s32)(trail->from[1] * t + trail->to[1] * rest);
-        out[0].color[0] = (s32)(trail->from[0] * t + trail->to[0] * rest);
+        c = out[0].color;
+        c2 = out[1].color;
+        c[3] = (s32)(trail->from[3] * t + trail->to[3] * rest);
+        c[2] = (s32)(trail->from[2] * t + trail->to[2] * rest);
+        c[1] = (s32)(trail->from[1] * t + trail->to[1] * rest);
+        c[0] = (s32)(trail->from[0] * t + trail->to[0] * rest);
         t *= t;
         rest = 1.0f - t;
-        out[1].color[3] = (s32)(trail->from[3] * t + trail->to[3] * rest);
-        out[1].color[2] = (s32)(trail->from[2] * t + trail->to[2] * rest);
-        out[1].color[1] = (s32)(trail->from[1] * t + trail->to[1] * rest);
-        out[1].color[0] = (s32)(trail->from[0] * t + trail->to[0] * rest);
+        c2[3] = (s32)(trail->from[3] * t + trail->to[3] * rest);
+        c2[2] = (s32)(trail->from[2] * t + trail->to[2] * rest);
+        c2[1] = (s32)(trail->from[1] * t + trail->to[1] * rest);
+        c2[0] = (s32)(trail->from[0] * t + trail->to[0] * rest);
         out += 2;
     }
     index = trail->head;
@@ -84,17 +90,21 @@ void func_0012FF00(Trail0012FF00 *trail) {
         i--;
         index--;
     }
-    src = (f32 *)&trail->edges[trail->capacity - 1];
+    edge = &trail->edges[trail->capacity - 1];
+    src = (f32 *)edge;
     while (i >= 0) {
-        dst[0] = src[0];
-        dst[1] = src[1];
-        dst[2] = src[2];
-        narrow = (1.0f - (f32)i / (f32)(trail->count - 1)) * 0.5f;
-        dst[4] = src[3] + (src[0] - src[3]) * narrow;
-        dst[5] = src[4] + (src[1] - src[4]) * narrow;
-        dst[6] = src[5] + (src[2] - src[5]) * narrow;
-        dst += 8;
-        src -= 6;
+        *dst++ = *src++;
+        *dst++ = *src++;
+        *dst++ = *src++;
+        dst++;
+        narrow2 = (1.0f - (f32)i / (f32)(trail->count - 1)) * 0.5f;
+        *dst++ = src[0] + (src[-3] - src[0]) * narrow2;
+        src++;
+        *dst++ = src[0] + (src[-3] - src[0]) * narrow2;
+        src++;
+        *dst++ = src[0] + (src[-3] - src[0]) * narrow2;
+        src -= 11;
+        dst++;
         i--;
     }
     (*(void (**)(Vertex0012FF00 *, s32))njDrawPolygon3DExSetDataSlot)(strip, trail->count * 2);

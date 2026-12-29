@@ -73,6 +73,8 @@ extern f32 fabsf(f32);
 
 /* Moves the party's panels: their places, bars and status icons. */
 void func_001342B8(void) {
+    f32 r;
+    f32 d;
     Panel001342B8 *panel;
     Vital001342B8 *vital;
     s32 i;
