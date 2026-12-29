@@ -1,10 +1,13 @@
-#include "common.h"
-#include "slots.h"
+/* The lens flares. */
 #pragma cc 991111-01
+#include "common.h"
+#include "battle.h"
+#include "slots.h"
 
 typedef struct {
-    f32 x, y, z;
-} Vec3f;
+    u8 pad0[0x30];
+    Vec3f place;
+} Light00124B28;
 
 typedef struct {
     u8 pad0[0x2C];
@@ -17,12 +20,36 @@ typedef struct {
 } Quad00124C80;
 
 extern f32 btlFlareStrength;
+extern Light00124B28 btlLight;
+extern void UtilWorldToScreen(s32, Vec3f *, f32 *);
 extern View00124C80 envStageParam;
 extern Vec3f btlLightSunPosition;
 extern u8 btlFlareTexList[];
-extern void UtilWorldToScreen(s32, Vec3f *, f32 *);
-extern void EnvFlareDrawSprite(s32, f32 *, f32, f32, f32);
 
+void EnvFlareInit(void) {
+    btlFlareStrength = 1.0f;
+}
+
+void func_00124B20(void) {
+}
+
+/* Sets up one sprite of the flare of the light: a square of half side `size`
+ * on the screen, `step` of the way from the view's target to the light. */
+void EnvFlareDrawSprite(s32 index, f32 *quad, f32 alpha, f32 step, f32 size) {
+    Vec3f place;
+    f32 screen[4];
+
+    (*(void (**)(s32, s32))njSetQuadTextureSlot)(index + 1, ((s32)(alpha * 255.0f) << 24) | 0xFFFFFF);
+    place.x = btlCameraShot.target.x + (btlLight.place.x - btlCameraShot.target.x) * step;
+    place.y = btlCameraShot.target.y + (btlLight.place.y - btlCameraShot.target.y) * step;
+    place.z = btlCameraShot.target.z + (btlLight.place.z - btlCameraShot.target.z) * step;
+    UtilWorldToScreen(0, &place, screen);
+    quad[0] = screen[0] - size;
+    quad[2] = screen[0] + size;
+    quad[1] = screen[1] - size;
+    quad[3] = screen[1] + size;
+    (*(void (**)(f32 *, f32))njDrawQuadTextureSlot)(quad, -1.0f / (index * 0.01f + -3.2f));
+}
 
 /* Draws the lens flare toward the lamp, fading with its distance from the middle. */
 void EnvFlareDraw(void) {
