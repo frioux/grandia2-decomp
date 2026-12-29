@@ -1,29 +1,8 @@
 #include "common.h"
 #include "battle.h"
+#include "sound_slots.h"
 
-typedef struct {
-    s8 state;
-    u8 unk1;
-    u8 unk2;
-    u8 unk3;
-    s32 unk4;
-} SoundStatus;
-typedef struct {
-    s16 id;
-    s16 unk2;
-    s16 handle;
-    s16 state;
-    s16 unk8;
-    s16 unkA;
-    s16 flags;
-    u8 unkE[0x5E];
-} Voice;
-typedef struct {
-    s32 voiceCount;
-    Voice *voices;
-    s32 slotCount;
-} VoiceWork;
-extern VoiceWork D_0017FBC0;
+extern SoundWork D_0017FBC0;
 
 s32 func_0017CF98(s32 id, s32 keep) {
     s32 i;

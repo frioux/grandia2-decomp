@@ -1,27 +1,7 @@
 #include "common.h"
 #include "battle.h"
+#include "sound_slots.h"
 
-typedef struct {
-    s8 used;
-    u8 unk1;
-    s16 sound;
-    u8 state;
-    u8 unk5;
-    s16 unk6;
-} SoundSlot;
-typedef struct {
-    s8 state;
-    s8 kind;
-    s8 bank;
-    u8 unk3;
-    s32 unk4;
-} SoundStatus;
-typedef struct {
-    s32 voiceCount;
-    u8 *voices;
-    s32 slotCount;
-    SoundSlot *slots;
-} SoundWork;
 extern SoundWork D_0018C9B0;
 
 void func_001845C0(void) {
@@ -36,8 +16,9 @@ void func_001845C0(void) {
             }
         }
         D_0018C9B0.slots[i].used = 0;
+        /* matching quirk: the slot's address computed by hand */
         slot = (SoundSlot *)(i * 8 + (s32)D_0018C9B0.slots);
-        slot->unk1 = 0;
+        slot->flags = 0;
         slot->sound = 0;
     }
 }

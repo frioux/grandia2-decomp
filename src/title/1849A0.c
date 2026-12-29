@@ -1,26 +1,6 @@
 #include "common.h"
+#include "sound_slots.h"
 
-typedef struct {
-    s8 used;
-    u8 unk1;
-    s16 sound;
-    u8 state;
-    u8 unk5;
-    s16 unk6;
-} SoundSlot;
-typedef struct {
-    s8 state;
-    u8 unk1;
-    u8 unk2;
-    u8 unk3;
-    s32 unk4;
-} SoundStatus;
-typedef struct {
-    s32 voiceCount;
-    u8 *voices;
-    s32 slotCount;
-    SoundSlot *slots;
-} SoundWork;
 extern SoundWork D_0018C9B0;
 
 s32 func_001849A0(void) {
@@ -29,7 +9,7 @@ s32 func_001849A0(void) {
 
     for (i = 0; i < D_0018C9B0.slotCount; i++) {
         if (D_0018C9B0.slots[i].used != 0) {
-            if ((*(s32 (**)(s32, SoundStatus *))0x10222C)(i, &status) != -3 && (s8)status.unk1 == 4) {
+            if ((*(s32 (**)(s32, SoundStatus *))0x10222C)(i, &status) != -3 && status.kind == 4) {
                 return D_0018C9B0.slots[i].sound;
             }
         }
@@ -42,7 +22,7 @@ s32 func_00184A60(void) {
 
     for (i = 0; i < D_0018C9B0.slotCount; i++) {
         if (D_0018C9B0.slots[i].used != 0) {
-            if ((*(s32 (**)(s32, SoundStatus *))0x10222C)(i, &status) != -3 && (s8)status.unk1 == 4) {
+            if ((*(s32 (**)(s32, SoundStatus *))0x10222C)(i, &status) != -3 && status.kind == 4) {
                 return i;
             }
         }
