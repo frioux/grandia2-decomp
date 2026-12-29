@@ -7,6 +7,7 @@
 #include "common.h"
 #include "field_draw.h"
 #include "movie_api.h"
+#include "ninja.h"
 
 /* one of the 128 movies the program knows */
 typedef struct {
@@ -42,10 +43,6 @@ typedef struct {
     f32 fadeOut;
     f32 alpha;
 } StaffRollLine;
-
-typedef struct {
-    f32 a, r, g, b;
-} StaffRollArgb;
 
 extern MovieTable gMovieTable;
 extern MoviePlayer *gMoviePlayer;

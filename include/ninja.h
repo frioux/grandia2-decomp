@@ -27,6 +27,11 @@ typedef union {
     } tex;
 } NJS_COLOR;
 
+/* a material colour, each from 0 to 1 */
+typedef struct {
+    f32 a, r, g, b;
+} NJS_ARGB;
+
 /* a list of coloured points for the drawing functions */
 typedef struct {
     NJS_VECTOR *p;

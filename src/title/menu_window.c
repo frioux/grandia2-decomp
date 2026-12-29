@@ -2,17 +2,7 @@
 #include "common.h"
 #include "field_draw.h"
 #include "slots.h"
-
-typedef struct {
-    f32 a, r, g, b;
-} Argb;
-
-typedef union {
-    u32 color;
-    struct {
-        u8 b, g, r, a;
-    } argb;
-} NJS_COLOR;
+#include "ninja.h"
 
 extern MenuWindow gMenuWindowSlots[];   /* four */
 extern struct NJS_TEXLIST titleCardTexList;
@@ -20,7 +10,7 @@ extern NJS_TEXANIM gMenuWindowTexAnims;
 extern void DrawTriangle2DScaled(NJS_POINT2COL *, s32, s32, f32);
 extern void DrawSprite2D(NJS_SPRITE *, s32, f32, u32);
 
-#define njSetConstantMaterialFn (*(void (**)(Argb *))njSetConstantMaterialSlot)
+#define njSetConstantMaterialFn (*(void (**)(NJS_ARGB *))njSetConstantMaterialSlot)
 
 /* takes a free window and returns its number; 0 also when none is free */
 s32 MenuTableAdd(s32 state, s32 width, s32 height, f32 pri) {
@@ -63,8 +53,8 @@ void MenuDrawWindow(MenuWindow *win, s32 kind) {
     NJS_COLOR col[4];
     NJS_POINT2 uv[2];
     NJS_SPRITE sprite;
-    Argb argb;
-    Argb white;
+    NJS_ARGB argb;
+    NJS_ARGB white;
     f32 w;
     f32 h;
 
@@ -218,8 +208,8 @@ void MenuMovingWindowDraw(MovingWindow *moving, s32 style) {
 /* the lines that divide a window */
 void MenuDrawWindowDivider(MenuWindow *w, s32 style) {
     NJS_SPRITE sprite;
-    Argb tint;
-    Argb white;
+    NJS_ARGB tint;
+    NJS_ARGB white;
     f32 width;
     f32 right;
     s32 columns;
@@ -230,7 +220,7 @@ void MenuDrawWindowDivider(MenuWindow *w, s32 style) {
     tint.b = 1.0f;
     tint.g = 1.0f;
     tint.r = 1.0f;
-    (*(void (**)(Argb *))njSetConstantMaterialSlot)(&tint);
+    (*(void (**)(NJS_ARGB *))njSetConstantMaterialSlot)(&tint);
     width = w->width;
     sprite.tlist = &titleCardTexList;
     sprite.tanim = &gMenuWindowTexAnims;
@@ -279,7 +269,7 @@ void MenuDrawWindowDivider(MenuWindow *w, s32 style) {
     white.b = 1.0f;
     white.g = 1.0f;
     white.r = 1.0f;
-    (*(void (**)(Argb *))njSetConstantMaterialSlot)(&white);
+    (*(void (**)(NJS_ARGB *))njSetConstantMaterialSlot)(&white);
 }
 
 /* moves a window a step nearer to its place and draws it */

@@ -8,7 +8,7 @@
 extern StaffRollLine gStaffRollLines[];
 extern NJS_TEXANIM gStaffRollTexAnims[];
 extern NJS_SPRITE gStaffRollSprite;
-extern StaffRollArgb gStaffRollColor;
+extern NJS_ARGB gStaffRollColor;
 
 static inline void setLineSprite(f32 x, f32 y, f32 texture) {
     gStaffRollSprite.ang = 0;
@@ -77,7 +77,7 @@ void StaffRollDraw(void) {
                 ((void (*)(u32, s32))(*((s32 *)njSetConstantAttrSlot)))(0xFFFFFFFFu, 0x100000);
                 gStaffRollColor.a = gStaffRollLines[i].alpha;
                 gStaffRollColor.r = gStaffRollColor.g = gStaffRollColor.b = 1.0f;
-                ((void (*)(StaffRollArgb *))(*((s32 *)njSetConstantMaterialSlot)))(&gStaffRollColor);
+                ((void (*)(NJS_ARGB *))(*((s32 *)njSetConstantMaterialSlot)))(&gStaffRollColor);
                 ((void (*)(NJS_SPRITE *, f32, s32, s32))(*((s32 *)njDrawSprite2DSlot)))(&gStaffRollSprite, 0.0f, 0, 0x22);
                 ((void (*)(s32))(*((s32 *)njControl3DSlot)))(0);
             }
