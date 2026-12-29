@@ -32,7 +32,7 @@ extern s32 njDisplayOffsetY;
 extern Screen njScreen;
 extern Qword thPacketBuffer[];
 extern Tex *thPacketTexId;
-extern u32 D_008459D8;
+extern u32 thPacketClutId;
 extern s32 thTexBindFlags(s32, s32, s32);
 extern s32 thTexBind(Tex *, Qword *, s32 *, u32, s32);
 extern void th_alphablend(Qword *);
@@ -87,16 +87,16 @@ void __th_MakePolygonPacket(Tex *tex, void *vertices, s32 count, s32 flags, u32 
     if (tex != 0) {
         if (tex != thPacketTexId) {
             thPacketTexId = tex;
-            D_008459D8 = clut;
+            thPacketClutId = clut;
             reload = 0;
         } else if (tex->loaded == 0) {
             reload = 1;
             if (clut != 0xFFFFFFFF) {
-                if (D_008459D8 != clut) {
+                if (thPacketClutId != clut) {
                     reload = 0;
                 }
             }
-            D_008459D8 = clut;
+            thPacketClutId = clut;
         } else {
             reload = -1;
         }

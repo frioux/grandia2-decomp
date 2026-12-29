@@ -11,7 +11,7 @@ extern u16 gMenuPage;
 extern s8 gDebugEnabled;
 extern s32 gFieldTexList;
 extern u8 gFieldMenuOpen;
-extern s8 D_00246810;
+extern s8 gMenuRedrawPage;
 
 void MsgPlaySound(s32 sound);
 void MsgTick(void);
@@ -84,7 +84,7 @@ void MenuUpdate(void) {
         if ((fade == 1.0f) && (r == open)) {
             MenuScreenFade(0);
             gFieldMenuOpen = 2;
-            D_00246810 = 0;
+            gMenuRedrawPage = 0;
         }
         if (FogIsOn() != 0) {
             njFogEnable();
@@ -126,8 +126,8 @@ void MenuUpdate(void) {
         if (gMsgTransition != 0) {
             DrawSpotlightQuad(&gMsgTransition);
         }
-        if (D_00246810 != 0) {
-            D_00246810 = 0;
+        if (gMenuRedrawPage != 0) {
+            gMenuRedrawPage = 0;
             MenuSetupPageText();
             MenuDrawPageWindows();
             MenuBackgroundDraw();
@@ -267,7 +267,7 @@ void MenuUpdate(void) {
                 if (gMenuPage != page) {
                     MenuDrawPageWindows();
                     MenuBackgroundDraw();
-                    D_00246810 = 1;
+                    gMenuRedrawPage = 1;
                     gMenuRedrawFlags = 0;
                     if ((gMenuPage & 0xF000) == 0xE000) {
                         MenuDrawPage();

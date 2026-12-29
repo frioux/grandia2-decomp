@@ -38,7 +38,7 @@ extern Card mcPortStatus[];
 extern s32 mcPollPort;
 extern s32 D_002E652C;
 extern s32 D_002E666C;
-extern s32 D_002E6670;
+extern s32 mcFormatProgress;
 extern s32 mcReadSize;
 extern s32 mcReadFd;
 extern s32 mcCurrentDrive;
@@ -67,9 +67,9 @@ s32 mcOnSyncResult(s32 arg0, s32 status, s32 cmd, s32 result) {
                 D_002E666C = 8;
             }
         }
-        D_002E6670 = 0;
+        mcFormatProgress = 0;
     } else if (status == 1) {
-        D_002E6670 = 0;
+        mcFormatProgress = 0;
         D_002E666C = 8;
         switch (cmd) {
             case 5:
@@ -193,13 +193,13 @@ s32 mcOnSyncResult(s32 arg0, s32 status, s32 cmd, s32 result) {
                 break;
         }
     } else if (status == 0) {
-        D_002E6670++;
+        mcFormatProgress++;
         switch (cmd) {
             case 16:
-                if (D_002E6670 >= 390) {
-                    D_002E6670 = 390;
+                if (mcFormatProgress >= 390) {
+                    mcFormatProgress = 390;
                 }
-                mcNotifyProgress(mcCurrentDrive, 3, D_002E6670, 390);
+                mcNotifyProgress(mcCurrentDrive, 3, mcFormatProgress, 390);
                 return -1;
             case 5:
                 if (result >= 0) {

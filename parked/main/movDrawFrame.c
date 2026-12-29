@@ -8,7 +8,7 @@ typedef union {
     } reg;
     s32 w[4];
 } Qword;
-extern Qword D_0040A760[];
+extern Qword movDrawPacket[];
 extern s32 movBlendMode;
 extern s32 movVisible;
 extern f32 movDepth;
@@ -34,7 +34,7 @@ extern void vifAddCntTag(void);
 #define PUT(V, A) p->reg.value = (V); p->reg.address = (A); p++
 #define PUTR(V, A) p->reg.address = (A); p->reg.value = (V); p++
 #define VEC(A, B, C, D) p->w[0] = (A); p->w[1] = (B); p->w[2] = (C); p->w[3] = (D); p++
-#define SEND() n = p - D_0040A760; vifDirectBegin(); vifDirectAddQwords(D_0040A760, n); vifDirectEnd()
+#define SEND() n = p - movDrawPacket; vifDirectBegin(); vifDirectAddQwords(movDrawPacket, n); vifDirectEnd()
 #define ROUND(v) ((v) >= 0.0f ? (v) + 0.5f : (v) - 0.5f)
 #define ABS(v) ((v) < 0.0f ? -(v) : (v))
 #define EDGE (ABS(sx) - (f32)(s32)sx != 0.0f ? 15.5f : 16.0f)
@@ -58,7 +58,7 @@ void movDrawFrame(u8 *image, s32 width, s32 height) {
     if (movVisible == 0) {
         return;
     }
-    p = D_0040A760;
+    p = movDrawPacket;
     base = movTextureBase;
     bw = 1;
     w = 16;
@@ -106,10 +106,10 @@ void movDrawFrame(u8 *image, s32 width, s32 height) {
         break;
     }
     PUT(0x60, 0x14);
-    n = p - D_0040A760;
+    n = p - movDrawPacket;
     vifAddFlusha();
     vifDirectBegin();
-    vifDirectAddQwords(D_0040A760, n);
+    vifDirectAddQwords(movDrawPacket, n);
     vifDirectEnd();
     left = 2048.0f - movHalfWidth + movPosX;
     top = 2048.0f - movHalfHeight + movPosY;
@@ -118,7 +118,7 @@ void movDrawFrame(u8 *image, s32 width, s32 height) {
     for (i = 0; i < columns; i++) {
         for (j = 0; j < 1; j++) {
             for (k = 0; k < rows; k++) {
-                p = D_0040A760;
+                p = movDrawPacket;
                 PUT(2 | (1UL << 60), 0xE);
                 PUT((u64)(k * 16) << 48, 0x51);
                 PUT(0, 0x53);
@@ -132,7 +132,7 @@ void movDrawFrame(u8 *image, s32 width, s32 height) {
                 image += 0x400;
                 vifAddCntTag();
             }
-            p = D_0040A760;
+            p = movDrawPacket;
             PUT(2 | (1UL << 60), 0xE);
             PUT(0, 0x3F);
             PUT((u64)base | ((u64)bw << 14) | ((u64)psm << 20) | (10UL << 26) | (10UL << 30) | (1UL << 34), 6);
@@ -153,7 +153,7 @@ void movDrawFrame(u8 *image, s32 width, s32 height) {
             SEND();
         }
     }
-    p = D_0040A760;
+    p = movDrawPacket;
     PUT(1 | 0x8000 | (1UL << 60), 0xE);
     PUT(0, 0x7F);
     SEND();

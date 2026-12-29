@@ -73,7 +73,7 @@ typedef struct {
     s32 unk4[3];
 } HeapNode;
 
-extern Packet D_00820E40;
+extern Packet thEntryDrawPacket;
 extern HeapNode sysHeapNodes[];
 extern u8 thPacketBuffer[];
 extern LightPacket *thCurrentLightPacket;
@@ -108,7 +108,7 @@ extern void thEntryDrawPrimitive(Model *, s32);
     vifAddMscnt()
 #define SEND_STRIP(head, data, size) \
     vifUnpackBegin(); \
-    vifUnpackAddQwords(&D_00820E40, head); \
+    vifUnpackAddQwords(&thEntryDrawPacket, head); \
     vifUnpackAddQwords(data, size); \
     vifUnpackEnd(0x6C); \
     vifAddFlusha(); \
@@ -144,7 +144,7 @@ extern void thEntryDrawPrimitive(Model *, s32);
         prim |= 0x40; \
     } \
     mode = m->flags & 2; \
-    D_00820E40.d[slot] = (n | 0x8000) | (1UL << 46) \
+    thEntryDrawPacket.d[slot] = (n | 0x8000) | (1UL << 46) \
         | (mode ? (u64)(prim | 0x20) << 47 : (u64)prim << 47) | (3UL << 60); }
 
 /* Draw one queued entry: its lights, matrix and colours, then its strips. */
@@ -185,10 +185,10 @@ void thEntryDraw(Model *m, s32 clip) {
                     Vec *eye;
 
                     size = 0;
-                    D_00820E40.i[0] = 0x1C;
+                    thEntryDrawPacket.i[0] = 0x1C;
                     thCurrentLightPacket = light;
                     size++;
-                    p = (f32 *)&D_00820E40.q[size];
+                    p = (f32 *)&thEntryDrawPacket.q[size];
                     *p++ = (ambient = light->ambient)->x;
                     *p++ = ambient->y;
                     *p++ = ambient->z;
@@ -224,20 +224,20 @@ void thEntryDraw(Model *m, s32 clip) {
                         *p++ = 1.0f;
                         size++;
                     }
-                    SEND(&D_00820E40, size);
+                    SEND(&thEntryDrawPacket, size);
                 }
             } else {
                 if (thCurrentLightPacket != m->light) {
                     size = 0;
                     thCurrentLightPacket = m->light;
                     if (m->lightType == 0x20) {
-                        D_00820E40.i[0] = 0x24;
+                        thEntryDrawPacket.i[0] = 0x24;
                         size++;
                     } else {
-                        D_00820E40.i[0] = 0x24;
+                        thEntryDrawPacket.i[0] = 0x24;
                         size++;
                     }
-                    p = (f32 *)&D_00820E40.q[size];
+                    p = (f32 *)&thEntryDrawPacket.q[size];
                     *p++ = thCurrentLightPacket->ambient->x;
                     *p++ = thCurrentLightPacket->ambient->y;
                     *p++ = thCurrentLightPacket->ambient->z;
@@ -267,22 +267,22 @@ void thEntryDraw(Model *m, s32 clip) {
                         *p++ = 1.0f;
                         size += 3;
                     }
-                    SEND(&D_00820E40, size);
+                    SEND(&thEntryDrawPacket, size);
                 }
             }
         } else if (thCnkDrawType == 0x16) {
             if (thCurrentEasyLightPacket != m->light) {
                 thCurrentEasyLightPacket = m->light;
-                D_00820E40.i[0] = 0xE;
-                *(EasyLight *)&D_00820E40.q[1] = *thCurrentEasyLightPacket;
-                SEND(&D_00820E40, 3);
+                thEntryDrawPacket.i[0] = 0xE;
+                *(EasyLight *)&thEntryDrawPacket.q[1] = *thCurrentEasyLightPacket;
+                SEND(&thEntryDrawPacket, 3);
             }
         } else {
             if (thCurrentEasyLightPacket != m->light) {
                 thCurrentEasyLightPacket = m->light;
-                D_00820E40.i[0] = 0xE;
-                *(EasyLight *)&D_00820E40.q[1] = *thCurrentEasyLightPacket;
-                SEND(&D_00820E40, 3);
+                thEntryDrawPacket.i[0] = 0xE;
+                *(EasyLight *)&thEntryDrawPacket.q[1] = *thCurrentEasyLightPacket;
+                SEND(&thEntryDrawPacket, 3);
             }
         }
     }
@@ -290,20 +290,20 @@ void thEntryDraw(Model *m, s32 clip) {
         scePrintf(D_003FD8E8, size);
     }
     size = 0;
-    D_00820E40.i[0] = 4;
+    thEntryDrawPacket.i[0] = 4;
     size++;
-    *(Matrix *)&D_00820E40.q[size] = m->matrix;
+    *(Matrix *)&thEntryDrawPacket.q[size] = m->matrix;
     size += 4;
     if (thCurrentScreenPacket != m->view) {
         thCurrentScreenPacket = m->view;
         changed = 1;
-        D_00820E40.i[1] = 1;
+        thEntryDrawPacket.i[1] = 1;
     } else {
-        D_00820E40.i[1] = 0;
+        thEntryDrawPacket.i[1] = 0;
         changed = 0;
     }
     vifUnpackBegin();
-    vifUnpackAddQwords(&D_00820E40, size);
+    vifUnpackAddQwords(&thEntryDrawPacket, size);
     vifUnpackEnd(0x6C);
     if (changed) {
         thScreenPacketSend(thCurrentScreenPacket);
@@ -328,30 +328,30 @@ void thEntryDraw(Model *m, s32 clip) {
             mesh->flags &= 0xFFFFFFFB;
         }
     }
-    D_00820E40.i[0] = 0x14;
-    D_00820E40.i[1] = (m->flags >> 4) & 1;
-    D_00820E40.i[2] = (m->flags >> 5) & 1;
+    thEntryDrawPacket.i[0] = 0x14;
+    thEntryDrawPacket.i[1] = (m->flags >> 4) & 1;
+    thEntryDrawPacket.i[2] = (m->flags >> 5) & 1;
     c0 = mesh->color[0];
     c1 = mesh->color[1];
     c2 = mesh->color[2];
     c3 = m->ambient;
-    D_00820E40.f[4] = (s32)R(c0) * C;
-    D_00820E40.f[5] = (s32)G(c0) * C;
-    D_00820E40.f[6] = (s32)B(c0) * C;
-    D_00820E40.f[7] = (s32)(c0 >> 25) * (1.0f / 128.0f);
-    D_00820E40.f[8] = (s32)R(c1) * C;
-    D_00820E40.f[9] = (s32)G(c1) * C;
-    D_00820E40.f[10] = (s32)B(c1) * C;
-    D_00820E40.f[11] = (s32)(c1 >> 25) * (1.0f / 128.0f);
-    D_00820E40.f[12] = (s32)R(c2) * C;
-    D_00820E40.f[13] = (s32)G(c2) * C;
-    D_00820E40.f[14] = (s32)B(c2) * C;
-    D_00820E40.f[15] = (s32)(c2 >> 25) * (1.0f / 128.0f);
-    D_00820E40.f[16] = SR(c3) * 0.01f;
-    D_00820E40.f[17] = SG(c3) * 0.01f;
-    D_00820E40.f[18] = SB(c3) * 0.01f;
-    D_00820E40.f[19] = (c3 >> 24) * 0.01f;
-    SEND(&D_00820E40, 5);
+    thEntryDrawPacket.f[4] = (s32)R(c0) * C;
+    thEntryDrawPacket.f[5] = (s32)G(c0) * C;
+    thEntryDrawPacket.f[6] = (s32)B(c0) * C;
+    thEntryDrawPacket.f[7] = (s32)(c0 >> 25) * (1.0f / 128.0f);
+    thEntryDrawPacket.f[8] = (s32)R(c1) * C;
+    thEntryDrawPacket.f[9] = (s32)G(c1) * C;
+    thEntryDrawPacket.f[10] = (s32)B(c1) * C;
+    thEntryDrawPacket.f[11] = (s32)(c1 >> 25) * (1.0f / 128.0f);
+    thEntryDrawPacket.f[12] = (s32)R(c2) * C;
+    thEntryDrawPacket.f[13] = (s32)G(c2) * C;
+    thEntryDrawPacket.f[14] = (s32)B(c2) * C;
+    thEntryDrawPacket.f[15] = (s32)(c2 >> 25) * (1.0f / 128.0f);
+    thEntryDrawPacket.f[16] = SR(c3) * 0.01f;
+    thEntryDrawPacket.f[17] = SG(c3) * 0.01f;
+    thEntryDrawPacket.f[18] = SB(c3) * 0.01f;
+    thEntryDrawPacket.f[19] = (c3 >> 24) * 0.01f;
+    SEND(&thEntryDrawPacket, 5);
     if (mesh->flags & 2) {
         u32 *texture = mesh->texture;
 
@@ -389,18 +389,18 @@ void thEntryDraw(Model *m, s32 clip) {
             } else {
                 lit = 0;
             }
-            D_00820E40.i[0] = 0xC;
-            D_00820E40.i[1] = m->lightType;
+            thEntryDrawPacket.i[0] = 0xC;
+            thEntryDrawPacket.i[1] = m->lightType;
             sign = 1.0f;
             if (strip->flags & 2) {
                 sign = -1.0f;
             }
-            D_00820E40.i[3] = (mesh->flags >> 3) & 1;
-            D_00820E40.f[2] = sign;
-            D_00820E40.i[4] = (m->flags >> 4) & 1;
-            D_00820E40.i[5] = (m->flags >> 5) & 1;
-            D_00820E40.i[6] = lit;
-            D_00820E40.d[5] = 0x412;
+            thEntryDrawPacket.i[3] = (mesh->flags >> 3) & 1;
+            thEntryDrawPacket.f[2] = sign;
+            thEntryDrawPacket.i[4] = (m->flags >> 4) & 1;
+            thEntryDrawPacket.i[5] = (m->flags >> 5) & 1;
+            thEntryDrawPacket.i[6] = lit;
+            thEntryDrawPacket.d[5] = 0x412;
             while (left > 0) {
                 TAG(4);
                 SEND_STRIP(3, v, n * 3);
@@ -415,15 +415,15 @@ void thEntryDraw(Model *m, s32 clip) {
             u8 *v = data;
 
             left = strip->count;
-            D_00820E40.i[0] = mesh->kind;
-            D_00820E40.i[1] = m->lightType;
+            thEntryDrawPacket.i[0] = mesh->kind;
+            thEntryDrawPacket.i[1] = m->lightType;
             sign = 1.0f;
             if (strip->flags & 2) {
                 sign = -1.0f;
             }
-            D_00820E40.i[3] = (mesh->flags >> 3) & 1;
-            D_00820E40.f[2] = sign;
-            D_00820E40.d[3] = 0x412;
+            thEntryDrawPacket.i[3] = (mesh->flags >> 3) & 1;
+            thEntryDrawPacket.f[2] = sign;
+            thEntryDrawPacket.d[3] = 0x412;
             while (left > 0) {
                 TAG(2);
                 SEND_STRIP(2, v, n * 3);
@@ -438,15 +438,15 @@ void thEntryDraw(Model *m, s32 clip) {
             u8 *start = data;
 
             left = strip->count;
-            D_00820E40.i[0] = mesh->kind;
-            D_00820E40.i[1] = m->lightType;
+            thEntryDrawPacket.i[0] = mesh->kind;
+            thEntryDrawPacket.i[1] = m->lightType;
             sign = 1.0f;
             if (strip->flags & 2) {
                 sign = -1.0f;
             }
-            D_00820E40.i[3] = (mesh->flags >> 3) & 1;
-            D_00820E40.f[2] = sign;
-            D_00820E40.d[3] = 0x412;
+            thEntryDrawPacket.i[3] = (mesh->flags >> 3) & 1;
+            thEntryDrawPacket.f[2] = sign;
+            thEntryDrawPacket.d[3] = 0x412;
             while (left > 0) {
                 TAG(2);
                 SEND_STRIP(2, data, n * 2);
@@ -460,13 +460,13 @@ void thEntryDraw(Model *m, s32 clip) {
             u8 *v = data;
             s32 boxes = strip->count;
 
-            D_00820E40.i[0] = 8;
-            D_00820E40.i[1] = 0x12;
-            D_00820E40.f[2] = 1.0f;
-            D_00820E40.i[3] = 0;
-            D_00820E40.d[3] = 0x412;
+            thEntryDrawPacket.i[0] = 8;
+            thEntryDrawPacket.i[1] = 0x12;
+            thEntryDrawPacket.f[2] = 1.0f;
+            thEntryDrawPacket.i[3] = 0;
+            thEntryDrawPacket.d[3] = 0x412;
             for (j = 0; j < boxes; j++) {
-                D_00820E40.d[2] = 0x3025C00000008003;
+                thEntryDrawPacket.d[2] = 0x3025C00000008003;
                 SEND_STRIP(2, v, 9);
                 v += 0x90;
             }

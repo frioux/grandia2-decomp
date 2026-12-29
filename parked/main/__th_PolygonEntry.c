@@ -76,9 +76,9 @@ extern s32 njBlendDstMode;
 extern u32 thOpaquePolygonCount;
 extern u32 thTransPolygonCount;
 extern u32 thFrontPolygonCount;
-extern Entry *D_00844E90[];
-extern Entry *D_00844F58[];
-extern Entry *D_008458B8[];
+extern Entry *thOpaquePolygonList[];
+extern Entry *thTransPolygonList[];
+extern Entry *thFrontPolygonList[];
 extern void scePrintf(const char *, ...);
 extern void *__th_get_polyvtx_buff_pt(u32);
 extern f32 thDepthBias(f32);
@@ -362,14 +362,14 @@ void __th_PolygonEntry(Tex *tex, s32 type, void *data, s32 count, s32 flags) {
             scePrintf(STR_003FDF18);
             thFrontPolygonCount--;
         }
-        D_008458B8[thFrontPolygonCount++] = &ENTRY;
+        thFrontPolygonList[thFrontPolygonCount++] = &ENTRY;
     } else if (flags & 2) {
         ENTRY.list = 1;
         if (thTransPolygonCount >= 600) {
             scePrintf(STR_003FDF48, thTransPolygonCount);
             thTransPolygonCount++;
         } else {
-            D_00844F58[thTransPolygonCount++] = &ENTRY;
+            thTransPolygonList[thTransPolygonCount++] = &ENTRY;
         }
     } else {
         ENTRY.list = 0;
@@ -377,7 +377,7 @@ void __th_PolygonEntry(Tex *tex, s32 type, void *data, s32 count, s32 flags) {
             scePrintf(STR_003FDF78);
             thOpaquePolygonCount--;
         }
-        D_00844E90[thOpaquePolygonCount++] = &ENTRY;
+        thOpaquePolygonList[thOpaquePolygonCount++] = &ENTRY;
     }
     ENTRY.flags |= njBlendSrcMode << 28;
     ENTRY.flags |= (njBlendDstMode & 0xF) << 24;

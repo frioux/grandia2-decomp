@@ -15,8 +15,8 @@ typedef struct {
 typedef void (*PredFunc)(void *);
 extern u8 *_sceMpegSprPred;
 extern SceMpegMbSlots _sceMpegMbSlots;
-extern PredFunc D_003F9488[];
-extern PredFunc D_003F94A8[];
+extern PredFunc _sceMpegPredYFuncs[];
+extern PredFunc _sceMpegPredCFuncs[];
 
 /* Queue one prediction for the current macroblock: the blocks of src to fetch
  * and the arguments and routines that build the luma and chroma from them. */
@@ -121,8 +121,8 @@ void _formPrediction(SceMpegPicture *src, s32 sfield, s32 dfield, s32 yoff, s32 
     c->stride = 8 << fieldFlag;
     SPLITB(0);
     _sceMpegMbSlots.slot[_sceMpegMbSlots.cur].predSrcA[n] = (u8 *)src->addr + mb * 0x180;
-    _sceMpegMbSlots.slot[_sceMpegMbSlots.cur].predFuncA[n] = D_003F9488[lumaFunc];
+    _sceMpegMbSlots.slot[_sceMpegMbSlots.cur].predFuncA[n] = _sceMpegPredYFuncs[lumaFunc];
     _sceMpegMbSlots.slot[_sceMpegMbSlots.cur].predSrcB[n] = (u8 *)src->addr + (mb + src->mbHeight) * 0x180;
-    _sceMpegMbSlots.slot[_sceMpegMbSlots.cur].predFuncB[n] = D_003F94A8[(avg << 2) | (HX << 1) | HY];
+    _sceMpegMbSlots.slot[_sceMpegMbSlots.cur].predFuncB[n] = _sceMpegPredCFuncs[(avg << 2) | (HX << 1) | HY];
     _sceMpegMbSlots.slot[_sceMpegMbSlots.cur].predCount++;
 }
