@@ -2,19 +2,7 @@
 #pragma cc 991111-01
 #include "common.h"
 #include "slots.h"
-
-typedef struct {
-    u8 unk0[0x7];
-    u8 flags;
-    u8 unk8[0xC];
-    f32 pos[3];
-    u8 unk20[0x24];
-    f32 scale[3];
-    u8 unk50[0x4];
-    f32 ofs[3];
-    f32 radius;
-    f32 height;
-} Disc;
+#include "field_evtarea.h"
 
 typedef struct {
     f32 x;
@@ -23,34 +11,21 @@ typedef struct {
     f32 w;
 } __attribute__((aligned(16))) Vec4;
 
-typedef struct {
-    f32 a[3];
-    f32 b[3];
-    f32 height;
-} Fence;
-
-typedef struct {
-    u8 unk0[0x14];
-    f32 pos[3];
-    u8 unk20[0x34];
-    Fence fence;
-} Shape;
-
 f32 InvSqrt(f32);
 extern f32 gMapCollEndPoint[3];
 s32 MapCollPushCircle(f32 *, f32, f32 *, f32 *, f32);
 
 /* Keeps a circle moving by v from pos out of an upright cylinder. */
-s32 MapHtaHitCylinder(f32 *pos, f32 *v, Disc *o, f32 r) {
+s32 MapHtaHitCylinder(f32 *pos, f32 *v, EvtArea *o, f32 r) {
     Vec4 c;
     f32 *ofs;
     f32 radius, height;
     f32 tx, ox, oz, x, z, d, sum, gap, vx, vz, vy, t, k;
 
-    ofs = o->ofs;
-    c.x = o->ofs[0] + o->pos[0];
-    c.y = o->ofs[1] + o->pos[1];
-    c.z = o->ofs[2] + o->pos[2];
+    ofs = o->shapeData.cylinder.ofs;
+    c.x = o->shapeData.cylinder.ofs[0] + o->pos[0];
+    c.y = o->shapeData.cylinder.ofs[1] + o->pos[1];
+    c.z = o->shapeData.cylinder.ofs[2] + o->pos[2];
     radius = ofs[3];
     height = ofs[4];
     if (o->flags & 8) {
@@ -132,8 +107,8 @@ s32 MapHtaHitCylinder(f32 *pos, f32 *v, Disc *o, f32 r) {
 
 /* Keeps a circle of radius r moving by v from pos on its side of a wall (a fence
  * from a to b). Vectors are read and written through p and q. */
-s32 MapHtaHitCapsule(f32 *pos, f32 *v, Shape *o, f32 r) {
-    Fence *w = &o->fence;
+s32 MapHtaHitCapsule(f32 *pos, f32 *v, EvtArea *o, f32 r) {
+    EvtAreaCapsule *w = &o->shapeData.capsule;
     f32 *p, *q;
     f32 x, y, z;
     f32 dx, dy, dz, len, d, s;
@@ -216,7 +191,6 @@ s32 MapHtaHitCapsule(f32 *pos, f32 *v, Shape *o, f32 r) {
         ry = *p++;
         rz = *p;
         q = v;
-        ry = *q++; /* matching quirk: read again, never used */
         s = __builtin_fabsf(nx * rx + nz * rz);
         if (__builtin_fabsf(s) < 0.001f) {
             d = 0.0f;

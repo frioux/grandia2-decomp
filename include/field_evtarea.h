@@ -11,6 +11,13 @@ typedef struct EvtAreaLink {
     f32 pos[3];                 /* the area moves with it */
 } EvtAreaLink;
 
+/* a fence from a to b */
+typedef struct EvtAreaCapsule {
+    f32 a[3];
+    f32 b[3];
+    f32 height;
+} EvtAreaCapsule;
+
 typedef struct EvtArea {
     s16 unk0;
     s16 id;
@@ -33,10 +40,7 @@ typedef struct EvtArea {
     f32 radius;                 /* of the sphere around the shape */
     union {
         f32 box[7];
-        struct {
-            f32 a[3];
-            f32 b[3];
-        } capsule;
+        EvtAreaCapsule capsule;
         struct {
             f32 ofs[3];
             f32 radius;
@@ -44,6 +48,14 @@ typedef struct EvtArea {
         } cylinder;
     } shapeData;
 } EvtArea;
+
+/* the areas near a move, gathered for it */
+typedef struct EvtAreaList {
+    s32 count;
+    EvtArea *items[1];
+} EvtAreaList;
+
+extern EvtAreaList *gEvtAreaNearList;
 
 typedef struct EvtAreaTable {
     s32 count;
