@@ -6,16 +6,6 @@
 #include "field_gph.h"
 #include "field_chr.h"
 
-/* a tenant (model) or a party member (model2), as the handler treats both */
-typedef struct {
-    u8 unk0[0x8];
-    u16 flags;
-    u16 actFlags;
-    FieldActorModel *model;
-    u8 unk10[0x14];
-    FieldActorModel *model2;
-} OccWho;
-
 typedef struct {
     s16 kind;
     s16 id;
@@ -86,7 +76,7 @@ void OccMotionTimedForwardStart(OccEntry *obj) {
             OccEnd(obj);
             return;
         }
-        m = o->model2;
+        m = o->partyModel;
         o->flags |= 0x40;
         break;
     default:
