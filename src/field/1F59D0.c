@@ -35,7 +35,7 @@ typedef struct {
     CharacterSlot slots[1];
 } CharacterPool;
 
-extern CharacterPool *func_00208AE0(s32);
+extern CharacterPool *FieldStaticAlloc32(s32);
 extern CharacterPool *fldMoveCmdPool;
 extern Character *fldMoveCmdGlobalList;
 
@@ -44,7 +44,7 @@ void func_001F5A20(void) {
     CharacterPool *pool;
     s32 i;
 
-    fldMoveCmdPool = pool = func_00208AE0(0x2C04);
+    fldMoveCmdPool = pool = FieldStaticAlloc32(0x2C04);
     fldMoveCmdPool->capacity = 0x100;
     for (i = 0; i < fldMoveCmdPool->capacity; i++) {
         fldMoveCmdPool->slots[i].used = 0;

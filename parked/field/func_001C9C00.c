@@ -38,7 +38,7 @@ extern Set1C9C00 *D_0023A374;
 extern Skill1C9C00 *D_0023A37C;
 
 /* raise the level of a skill in a skill book */
-s32 func_001C9C00(s16 id, s16 slot) {
+s32 SkillBookLevelUp(s16 id, s16 slot) {
     Item1C9C00 *items = mapModelTable;
     Pack1C9C00 *pack = gSaveData;
     Set1C9C00 *sets = D_0023A374;

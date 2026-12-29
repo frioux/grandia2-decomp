@@ -23,7 +23,7 @@ s32 func_0022CAC8();
 s32 func_0022CC78();
 s32 func_0022D520();
 s32 func_0022D658();
-s32 func_0022D810();
+s32 FieldBarSlideDraw();
 s32 func_0022D960();
 s32 func_0022DA78();
 s32 func_0022DE00();
@@ -141,7 +141,7 @@ block_56:
             (*(s32 *)((u8 *)(&(D_0023B398)) + 0x15C)) = 0.5f;
             (*(s32 *)((u8 *)(&(D_0023B398)) + 0x154)) = 0;
             func_0022DE00(&D_0023B398 + 0x140);
-            func_0022D810();
+            FieldBarSlideDraw();
             temp_a2 = *(s32 *)0x249826;
             if (temp_a2 == 0) {
                 (*(s32 *)((u8 *)&D_0023B380 - 0x4C80)) = 0x11;

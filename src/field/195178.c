@@ -1,13 +1,13 @@
 #include "common.h"
 #include "field_msg.h"
 
-extern u8 D_00236E8E;  /* fast-forwarding */
+extern u8 gMsgFastForward;  /* fast-forwarding */
 extern u16 gMsgLineDelay; /* frames per line */
 extern u16 D_00237292;
 void MsgBoxTextClear(void);
 
 extern u8 gMsgBoxKind; /* kind of the open box */
-extern u8 D_00236E8E; /* fast-forwarding */
+extern u8 gMsgFastForward; /* fast-forwarding */
 void MsgArrowShow(u16 kind, u16 where);
 
 /* Page code 0x1F. */
@@ -17,7 +17,7 @@ void MsgNewLine(void) {
     if (D_00237292 & 1) {
         MsgBoxTextClear();
     }
-    if (D_00236E8E == 0 && !(gWin.flags & (WIN_CHOICE | WIN_EVENT | 0x1000))) {
+    if (gMsgFastForward == 0 && !(gWin.flags & (WIN_CHOICE | WIN_EVENT | 0x1000))) {
         gWin.flags |= WIN_TIMER | WIN_PAUSE;
         gWin.timer = gMsgLineDelay;
     }
@@ -39,7 +39,7 @@ void MsgPageBreak(void) {
             MsgArrowShow(1, 1);
         }
     }
-    D_00236E8E = 0;
+    gMsgFastForward = 0;
 }
 
 extern u8 D_00236E08[];

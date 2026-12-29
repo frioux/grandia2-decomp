@@ -19,7 +19,7 @@ typedef struct EntryList {
 } EntryList;
 
 extern EntryList *D_00238EE8;
-extern u8 *D_0023A3D4;
+extern u8 *gFieldWorkBuffer;
 extern s32 D_00239E84;
 extern s32 mapPolyHitFlags;
 
@@ -61,7 +61,7 @@ s32 func_001DDB48(VuVec4 *pos, VuVec4 *v) {
     to.w = 1.0f;
     func_001DBCC0(&step, v);
     step.w = 0.0f;
-    D_00238EE8 = (EntryList *)(D_0023A3D4 + 0x4000);
+    D_00238EE8 = (EntryList *)(gFieldWorkBuffer + 0x4000);
     *(volatile s32 *)D_00238EE8 = 0;
     func_001DC7C0(&half, 100.0f);
     mapPolyHitFlags = 0;

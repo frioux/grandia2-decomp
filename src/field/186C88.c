@@ -20,7 +20,7 @@ typedef struct {
 } Cursor;
 
 extern SaveStatus *gSaveData;
-extern Cursor D_00246608;
+extern Cursor gDebugCursor;
 extern char D_0023E0D8[]; /* cursor mark */
 extern s32 func_001BEDE0(void); /* seconds since the save was loaded */
 
@@ -44,14 +44,14 @@ void func_00186C88(void) {
     njPrint(0x2001A, STR_0023E0A0, status->unk1C);
     njPrint(0x2001B, STR_0023E0B8, seconds / 3600, seconds / 60 % 60, seconds % 60);
     njPrintColor(0xFFC0C000);
-    if (D_00246608.line != 8) {
-        njPrintC((((D_00246608.column + 0x10) << 16) | (D_00246608.line + 0x13)) + 1, D_0023E0D8);
-    } else if (D_00246608.column < 3) {
-        njPrintC((((D_00246608.column + 0x10) << 16) | 0x1B) + 1, D_0023E0D8);
-    } else if (D_00246608.column < 5) {
-        njPrintC((((D_00246608.column + 0x11) << 16) | 0x1B) + 1, D_0023E0D8);
-    } else if (D_00246608.column < 7) {
-        njPrintC((((D_00246608.column + 0x12) << 16) | 0x1B) + 1, D_0023E0D8);
+    if (gDebugCursor.line != 8) {
+        njPrintC((((gDebugCursor.column + 0x10) << 16) | (gDebugCursor.line + 0x13)) + 1, D_0023E0D8);
+    } else if (gDebugCursor.column < 3) {
+        njPrintC((((gDebugCursor.column + 0x10) << 16) | 0x1B) + 1, D_0023E0D8);
+    } else if (gDebugCursor.column < 5) {
+        njPrintC((((gDebugCursor.column + 0x11) << 16) | 0x1B) + 1, D_0023E0D8);
+    } else if (gDebugCursor.column < 7) {
+        njPrintC((((gDebugCursor.column + 0x12) << 16) | 0x1B) + 1, D_0023E0D8);
     }
     njPrintColor(0xFFC0C0C0);
 }

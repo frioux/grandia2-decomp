@@ -21,7 +21,7 @@ typedef struct {
     s32 texture;
 } S2212E0;
 
-extern S2212E0Vert *D_0023A3D4;
+extern S2212E0Vert *gFieldWorkBuffer;
 extern s32 func_002220D8(void);
 extern void MtxSinCos(s32, f32 *, f32 *);
 
@@ -49,7 +49,7 @@ void func_00221550(S2212E0 *wipe) {
     cx = 320.0f;
     x -= cx;
     y -= cy;
-    verts = D_0023A3D4;
+    verts = gFieldWorkBuffer;
     (*(void (**)(s32))njTextureClampSlot)(1);
     q = 1.0f / wipe->depth;
     s = 0.0f;

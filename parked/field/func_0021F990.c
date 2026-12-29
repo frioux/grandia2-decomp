@@ -27,7 +27,7 @@ extern S21F990File *D_00239A04;
 extern S21F990File *D_00249504;
 extern s32 D_00249508;
 extern s32 *D_0024950C;
-extern s32 D_0023A3D4;
+extern s32 gFieldWorkBuffer;
 extern s32 D_0023B148;
 extern u8 D_0023B150[];
 extern void FileChunkParse(s32, s32, s32);
@@ -46,7 +46,7 @@ void func_0021F990(s32 base) {
     s32 total;
     s32 more;
     s32 j;
-    file = (S21F990File *) D_0023A3D4;
+    file = (S21F990File *) gFieldWorkBuffer;
     D_0023B148 = 1;
     D_00249508 = base;
     D_00249504 = file;

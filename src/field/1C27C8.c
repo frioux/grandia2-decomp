@@ -19,7 +19,7 @@ extern void func_001C4DA8(void);
 extern void func_001C55C8(s32 arg0);
 extern void func_001C5630(void);
 extern void func_001B8AF0(void);
-extern volatile s32 D_002378C0;
+extern volatile s32 gMenuFrame;
 extern u8 gFieldShopOpen;
 extern s32 D_00239830;
 
@@ -31,7 +31,7 @@ s32 func_001C27C8(void) {
     ((void (**)(s32))njTextureFilterModeSlot)[0](0);
     njColorBlendingMode(0, 8);
     njColorBlendingMode(1, 6);
-    D_002378C0++;
+    gMenuFrame++;
     func_00222518(&a, &b);
     if (gFieldShopOpen != 1) {
         func_001F7510();

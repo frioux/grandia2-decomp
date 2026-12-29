@@ -5,7 +5,7 @@ extern u8 D_00236DFB;  /* window state the script waits on */
 extern u8 gMsgBoxKind;  /* kind of the open box */
 extern u8 D_00236E0A;  /* forced box */
 extern u8 *gMsgCursor; /* command or character being read */
-extern u8 D_00236E8E;  /* fast-forwarding */
+extern u8 gMsgFastForward;  /* fast-forwarding */
 extern u16 gMsgCharDelay; /* frames per character */
 extern u8 D_00236E9A;
 
@@ -20,7 +20,7 @@ s32 MsgSkipPage(void) {
     u8 *p;
     u8 c;
 
-    D_00236E8E = 0;
+    gMsgFastForward = 0;
     gMsgCharDelay = 1;
     D_00236E9A = 0;
     gWin.flags &= 0xF3FF;

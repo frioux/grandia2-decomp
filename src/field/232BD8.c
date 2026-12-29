@@ -14,7 +14,7 @@ typedef struct {
     s32 type;
 } S232BD8;
 
-extern s32 *D_0023A3D4;
+extern s32 *gFieldWorkBuffer;
 typedef union {
     s32 i;
     f32 f;
@@ -22,7 +22,7 @@ typedef union {
 
 void func_00232BD8(S232BD8Vec *a, S232BD8Vec *b, s32 color) {
     S232BD8 prim;
-    s32 *colors = D_0023A3D4;
+    s32 *colors = gFieldWorkBuffer;
     S232BD8Vec *verts = (S232BD8Vec *)(colors + 0x10);
 
     prim.colors = colors;

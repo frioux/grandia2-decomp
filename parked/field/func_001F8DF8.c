@@ -15,7 +15,7 @@ extern s32 D_00239374;
 extern s32 D_00239378;
 extern s32 D_0023941C;
 extern s32 D_00239418;
-extern u8 *D_0023A3D4;
+extern u8 *gFieldWorkBuffer;
 extern u8 *D_0023AF68;
 extern s32 D_00239E8C;
 
@@ -52,9 +52,9 @@ void func_001F8DF8(void) {
     func_0025F2C8(&D_00239374, &D_00239378);
     func_001F8B28();
     njInitMatrix(D_0023941C, 0x40, 1);
-    D_00239418 = (s32)D_0023A3D4;
-    (*(void (**)(u8 *, s32))func_002594C0Slot)(D_0023A3D4, 0x800);
-    D_0023AF68 = D_0023A3D4 + 0x21000;
+    D_00239418 = (s32)gFieldWorkBuffer;
+    (*(void (**)(u8 *, s32))func_002594C0Slot)(gFieldWorkBuffer, 0x800);
+    D_0023AF68 = gFieldWorkBuffer + 0x21000;
     (*(void (**)(void))func_002595A0Slot)();
     (*(void (**)(s32))func_0025ABD0Slot)(1);
     njControl3D(0);

@@ -1,8 +1,8 @@
 #include "common.h"
 #include "slots.h"
 
-extern s32 D_0023739C; /* number of choices; -1: none */
-extern s32 D_002373A0[];
+extern s32 gMenuMemberCount; /* number of choices; -1: none */
+extern s32 gMenuMembers[];
 extern s32 D_002467F8; /* the one drawn */
 
 s32 EvtScnrFlagGet(s32 flag);
@@ -11,13 +11,13 @@ s32 EvtScnrFlagGet(s32 flag);
 s32 func_001A17C0(void) {
     s32 n;
 
-    n = D_0023739C + 1;
+    n = gMenuMemberCount + 1;
     D_002467F8 += 0; /* emits nothing; the disc's registers need it */
     if (n != 0) {
-        n = syRand() % D_0023739C + 1;
+        n = syRand() % gMenuMemberCount + 1;
     }
     D_002467F8 = n;
-    if (n >= D_0023739C) {
+    if (n >= gMenuMemberCount) {
         if (EvtScnrFlagGet(0x8CD) != 0) {
             D_002467F8 = 8;
         } else if (EvtScnrFlagGet(0x8CE) != 0) {
@@ -26,7 +26,7 @@ s32 func_001A17C0(void) {
             D_002467F8 = 0;
         }
     } else {
-        D_002467F8 = D_002373A0[n];
+        D_002467F8 = gMenuMembers[n];
     }
     return D_002467F8;
 }
@@ -44,7 +44,7 @@ extern s8 D_002372B9;
 extern s8 D_002372BA;
 extern PageData gMenuState;
 extern void *D_00236E38;
-extern void *D_00237398;
+extern void *gMenuEntryLists;
 extern void *gMovingWindows;
 extern void *D_002395B8;
 extern void *D_002395BC;
@@ -55,7 +55,7 @@ extern void *D_0023A390;
 extern void *D_0023A3A8;
 extern void *D_0023A3AC;
 extern void *D_0023A3B0;
-extern u8 *D_0023A3D4;
+extern u8 *gFieldWorkBuffer;
 extern s32 D_00246834;
 extern s32 D_00246838;
 extern s32 D_00246870;
@@ -108,7 +108,7 @@ s32 func_001A1880(void) {
                 p += 0xE0;
                 gMovingWindows = p;
                 p += 0x140;
-                D_00237398 = p;
+                gMenuEntryLists = p;
                 p += 0x1800;
                 D_00236E38 = p;
             }
@@ -182,8 +182,8 @@ s32 func_001A1880(void) {
             func_00205E10(0);
         }
         func_001ACFB8();
-        (*(s32 (**)(u8 *, s32, s32))memsetSlot)(D_0023A3D4, 0, 0x4000);
-        done = (*(s32 (**)(u8 *))func_0025EF90Slot)(D_0023A3D4);
+        (*(s32 (**)(u8 *, s32, s32))memsetSlot)(gFieldWorkBuffer, 0, 0x4000);
+        done = (*(s32 (**)(u8 *))func_0025EF90Slot)(gFieldWorkBuffer);
         if (D_002372BA < 0xA && done) {
             D_002372BA++;
         } else {

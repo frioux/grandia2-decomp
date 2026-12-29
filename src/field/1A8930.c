@@ -13,8 +13,8 @@ typedef struct {
 } Save;
 
 extern s32 gMenuState[];
-extern s32 D_002373A0[];
-extern s32 D_0023739C;
+extern s32 gMenuMembers[];
+extern s32 gMenuMemberCount;
 extern u16 gMenuPage;
 extern Member *gMembers;
 extern Save *gSaveData;
@@ -33,7 +33,7 @@ void func_001A8930(void) {
     s32 row = gMenuState[0x98 / 4];
     Member *m = gMembers;
     Save *save = gSaveData;
-    m += D_002373A0[who - 1];
+    m += gMenuMembers[who - 1];
     switch (gMenuPage) {
     case 0x6000:
         if (gFieldPad->pressed & 0x20) {
@@ -43,9 +43,9 @@ void func_001A8930(void) {
             who--;
         }
         if (who < 0) {
-            who = D_0023739C;
+            who = gMenuMemberCount;
         }
-        if (who >= D_0023739C + 1) {
+        if (who >= gMenuMemberCount + 1) {
             who = 0;
         }
         if (gFieldPad->pressed & 0x30) {
@@ -92,11 +92,11 @@ gMenuPage += 0x10;
             }
             if (gFieldPad->pressed & 0xF0) {
                 MsgPlaySound(1);
-                if (slot > D_0023739C - 1) {
+                if (slot > gMenuMemberCount - 1) {
                     if (slot > 4) {
                         slot &= 3;
                     } else {
-                        slot = D_0023739C - 1;
+                        slot = gMenuMemberCount - 1;
                     }
                 }
                 m = gMembers;

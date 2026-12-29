@@ -102,12 +102,12 @@ extern Windows D_00240198;
 extern Vec2f D_00240228;
 extern Six D_00240230;
 extern s32 gMenuState[];
-extern s32 D_002373A0[];
-extern s32 D_002373C0[];
-extern s32 *D_00237398;
-extern s32 D_0023739C;
+extern s32 gMenuMembers[];
+extern s32 gMenuMemberStates[];
+extern s32 *gMenuEntryLists;
+extern s32 gMenuMemberCount;
 extern s32 D_002373E4;
-extern s32 D_002378C0;
+extern s32 gMenuFrame;
 extern NJS_TEXANIM D_00237AA0[];
 extern NJS_TEXANIM D_00237FC0[];
 extern NJS_TEXANIM D_002410E0[];
@@ -119,7 +119,7 @@ extern Window *gMovingWindows;
 extern u16 gMenuPage;
 extern Fighter *gMembers;
 extern u8 *mapModelTable;
-extern s32 D_002468A8[];
+extern s32 gMenuEntryListCounts[];
 
 f32 fabsf(f32 x);
 void MenuDrawListedItemDescription(s32 bank, s32 index);
@@ -154,8 +154,8 @@ void func_001AD598(void) {
     cursor = gMenuState[2];
     bank = (((union { __typeof__(gMenuState[0]) v; char b; } *) &(gMenuState[0]))->v);
     win = gMovingWindows;
-    icon = D_002373C0[cursor];
-    member = D_002373A0[cursor];
+    icon = gMenuMemberStates[cursor];
+    member = gMenuMembers[cursor];
     fighter = &gMembers[member];
     sprite.tanim = D_00237AA0;
     sprite.tlist = &gMenuTexList;
@@ -164,7 +164,7 @@ void func_001AD598(void) {
     sprite.ang = 0;
     sprite.p.z = 0.0f;
     if (index != (-1)) {
-        s32 item = D_00237398[(bank << 8) + index];
+        s32 item = gMenuEntryLists[(bank << 8) + index];
         if (item != 0) {
             ItemData *data = (ItemData *) (mapModelTable + (item * 0x50));
             if (data->offset != (-1)) {
@@ -199,27 +199,27 @@ void func_001AD598(void) {
         while (0);
             D_00237AA0[3].texid = 1;
             func_001BBC70(D_00237AA0, 3, wins.w[0].x + 48.0f, wins.w[0].y);
-            func_001BBCC8(D_00241DF0, 0, ((tabs.x - 24.0f) + ((bank * 24.0f) * 2.0f)) - fabsf((D_002378C0 % 24) - 12.0f), tabs.y);
-            func_001BBCC8(D_00241DF0, 1, ((tabs.x + 24.0f) + ((bank * 24.0f) * 2.0f)) + fabsf((D_002378C0 % 24) - 12.0f), tabs.y);
+            func_001BBCC8(D_00241DF0, 0, ((tabs.x - 24.0f) + ((bank * 24.0f) * 2.0f)) - fabsf((gMenuFrame % 24) - 12.0f), tabs.y);
+            func_001BBCC8(D_00241DF0, 1, ((tabs.x + 24.0f) + ((bank * 24.0f) * 2.0f)) + fabsf((gMenuFrame % 24) - 12.0f), tabs.y);
             sprite.p.x = wins.w[0].x + 216.0f;
             sprite.p.y = wins.w[0].y;
             sprite.tlist = &gMenuTexList;
             sprite.tanim = D_002410E0;
-            if (D_002468A8[bank] != 0) {
+            if (gMenuEntryListCounts[bank] != 0) {
             func_001BE7E0(index + 1, &sprite, 1, 3, -16.0f);
         } else {
             func_001BE7E0(0, &sprite, 1, 3, -16.0f);
         }
             DrawSprite2D(&sprite, 0xC, -16.0f, 0x22);
             sprite.p.x += 12.0f;
-            func_001BE7E0(D_002468A8[bank], &sprite, 1, 3, -16.0f);
-            if (D_002468A8[bank] != 0) {
+            func_001BE7E0(gMenuEntryListCounts[bank], &sprite, 1, 3, -16.0f);
+            if (gMenuEntryListCounts[bank] != 0) {
             s32 row;
             D_00237AA0[4].texid = 3;
             for (row = 0; row < 8; row++) {
                 s32 col;
-                for (col = 0; (col < 2) && (((D_00246834 + col) + (row * 2)) < D_002468A8[bank]); col++) {
-                    func_001BA210(D_00237398[(bank << 8) + ((D_00246834 + col) + (row * 2))], D_00237AA0[4].texid, wins.w[0].x + (col * 288.0f), (wins.w[0].y + 48.0f) + (row * 26.0f));
+                for (col = 0; (col < 2) && (((D_00246834 + col) + (row * 2)) < gMenuEntryListCounts[bank]); col++) {
+                    func_001BA210(gMenuEntryLists[(bank << 8) + ((D_00246834 + col) + (row * 2))], D_00237AA0[4].texid, wins.w[0].x + (col * 288.0f), (wins.w[0].y + 48.0f) + (row * 26.0f));
                     D_00237AA0[4].texid++;
                 }
             }
@@ -227,10 +227,10 @@ void func_001AD598(void) {
             }
             while (0);
             if (D_00246834 > 0) {
-                func_001BBCC8(D_00241DF0, 2, (wins.w[0].x + 8.0f) + 504.0f, (wins.w[0].y - 32.0f) - fabsf((D_002378C0 % 24) - 12.0f));
+                func_001BBCC8(D_00241DF0, 2, (wins.w[0].x + 8.0f) + 504.0f, (wins.w[0].y - 32.0f) - fabsf((gMenuFrame % 24) - 12.0f));
             }
-            if ((D_00246834 + 0x10) < D_002468A8[bank]) {
-                func_001BBCC8(D_00241DF0, 3, (wins.w[0].x + 8.0f) + 504.0f, (wins.w[0].y + (wins.w[0].height - 12.0f)) + fabsf((D_002378C0 % 24) - 12.0f));
+            if ((D_00246834 + 0x10) < gMenuEntryListCounts[bank]) {
+                func_001BBCC8(D_00241DF0, 3, (wins.w[0].x + 8.0f) + 504.0f, (wins.w[0].y + (wins.w[0].height - 12.0f)) + fabsf((gMenuFrame % 24) - 12.0f));
             }
             func_001BBEA8(0x108, 0x18, wins.w[0].x + ((index % 2) * 288.0f), (wins.w[0].y + 48.0f) + (((index - D_00246834) / 2) * 26.0f));
             func_001B8C08(i);
@@ -249,7 +249,7 @@ void func_001AD598(void) {
         case 0x130:
             func_001BBD20(0, wins.w[2].x, wins.w[2].y - 56.0f);
             func_001BBC70(D_00237AA0, 1, wins.w[2].x + 48.0f, (wins.w[2].y - 48.0f) - 4.0f);
-            func_001BA210(D_00237398[(bank << 8) + index], 2, wins.w[2].x, wins.w[2].y);
+            func_001BA210(gMenuEntryLists[(bank << 8) + index], 2, wins.w[2].x, wins.w[2].y);
             if (gMenuPage == 0x130) {
             if ((extra->unk1D == 0x3D) || (extra->unk1D == 0x4A)) {
                 func_001BBD98(4, 272.0f, 288.0f, 0.75f);
@@ -262,9 +262,9 @@ void func_001AD598(void) {
         } else {
             func_001BBCC8(D_00241D60, icon, win->x, win->y - 48.0f);
             func_001BBCC8(D_00237FC0, icon, win->x + 32.0f, win->y - 48.0f);
-            func_001BBCC8(D_00241DF0, 2, (cursor * 148.0f) + 40.0f, 120.0f - fabsf((D_002378C0 % 24) - 12.0f));
+            func_001BBCC8(D_00241DF0, 2, (cursor * 148.0f) + 40.0f, 120.0f - fabsf((gMenuFrame % 24) - 12.0f));
             if (gMenuPage == 0x110) {
-                for (i = 0; i < D_0023739C; i++) {
+                for (i = 0; i < gMenuMemberCount; i++) {
                     if (i != cursor) {
                         func_001BBCC8(D_00241DF0, 2, (i * 148.0f) + 40.0f, 120.0f);
                     }

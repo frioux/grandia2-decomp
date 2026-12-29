@@ -25,7 +25,7 @@ extern s32 D_00238968[];
 extern NJS_TEXLIST gMenuTextTexList;
 extern s32 D_00238268;
 extern u8 *D_0023A388;
-extern s32 *D_00246C0C;
+extern s32 *gMenuItemLists;
 extern void TextDrawSjis(s32 file, void *list, s32 page, s32 size);
 extern void TextDrawSjisProportional(s32 file, void *list, s32 page, s32 size);
 extern void func_0019FE38(TextRender *render, s32 length);
@@ -59,30 +59,30 @@ void func_001C2C08(s32 screen) {
     case 0xA100:
         TextDrawSjisProportional(D_002388F8[5], &gMenuTextTexList, 0xC, 0x80);
         D_00246BC8.multiple = 0;
-        D_00246BF8[0] = 0;
-        D_00246BF8[4] = 0;
-        D_00246BF8[3] = 0;
-        D_00246BF8[2] = 0;
-        D_00246BF8[1] = 0;
-        sysMemset(D_00246C0C, 0, 0x1400);
+        gMenuItemListCounts[0] = 0;
+        gMenuItemListCounts[4] = 0;
+        gMenuItemListCounts[3] = 0;
+        gMenuItemListCounts[2] = 0;
+        gMenuItemListCounts[1] = 0;
+        sysMemset(gMenuItemLists, 0, 0x1400);
         for (i = 0; i < ((ShopNames *)shop)->lists; i++) {
             for (j = 0; j < 12; j++) {
                 if (((ShopData *)shop)->stock[i][j] != 0) {
                     switch (i) {
                     case 0:
-                        D_00246C0C[D_00246BF8[0]++] = ((ShopData *)shop)->stock[i][j] & 0x7FF;
+                        gMenuItemLists[gMenuItemListCounts[0]++] = ((ShopData *)shop)->stock[i][j] & 0x7FF;
                         break;
                     case 1:
-                        D_00246C0C[0x100 + D_00246BF8[1]++] = ((ShopData *)shop)->stock[i][j] & 0x7FF;
+                        gMenuItemLists[0x100 + gMenuItemListCounts[1]++] = ((ShopData *)shop)->stock[i][j] & 0x7FF;
                         break;
                     case 2:
-                        D_00246C0C[0x200 + D_00246BF8[2]++] = ((ShopData *)shop)->stock[i][j] & 0x7FF;
+                        gMenuItemLists[0x200 + gMenuItemListCounts[2]++] = ((ShopData *)shop)->stock[i][j] & 0x7FF;
                         break;
                     case 3:
-                        D_00246C0C[0x300 + D_00246BF8[3]++] = ((ShopData *)shop)->stock[i][j] & 0x7FF;
+                        gMenuItemLists[0x300 + gMenuItemListCounts[3]++] = ((ShopData *)shop)->stock[i][j] & 0x7FF;
                         break;
                     case 4:
-                        D_00246C0C[0x400 + D_00246BF8[4]++] = ((ShopData *)shop)->stock[i][j] & 0x7FF;
+                        gMenuItemLists[0x400 + gMenuItemListCounts[4]++] = ((ShopData *)shop)->stock[i][j] & 0x7FF;
                         break;
                     }
                 }
@@ -116,8 +116,8 @@ void func_001C2C08(s32 screen) {
             func_0019FE38(&render, 8);
         }
         func_001C3DC0(D_00238268, category);
-        MenuDrawItemName(D_00246C0C[(category << 8) + selected], 9);
-        MenuDrawItemDescription(D_00246C0C[(category << 8) + selected], 0);
+        MenuDrawItemName(gMenuItemLists[(category << 8) + selected], 9);
+        MenuDrawItemDescription(gMenuItemLists[(category << 8) + selected], 0);
         break;
     case 0xA115:
     case 0xA120: {
@@ -168,8 +168,8 @@ void func_001C2C08(s32 screen) {
         break;
     case 0xA210:
         func_001C3DC0(D_00238268, sellCategory);
-        MenuDrawItemName(D_00246C0C[(sellCategory << 8) + sellSelected], 9);
-        MenuDrawItemDescription(D_00246C0C[(sellCategory << 8) + sellSelected], 0);
+        MenuDrawItemName(gMenuItemLists[(sellCategory << 8) + sellSelected], 9);
+        MenuDrawItemDescription(gMenuItemLists[(sellCategory << 8) + sellSelected], 0);
         break;
     case 0xA220:
         TextDrawSjisProportional(D_00238968[0], &gMenuTextTexList, 0x19, 0x40);

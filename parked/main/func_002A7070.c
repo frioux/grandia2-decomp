@@ -32,7 +32,7 @@ typedef struct {
 extern CmdData D_01149E98;
 extern void iSifSetDChain(void);
 
-s32 func_002A7070(void) {
+s32 _sceSifCmdIntrHandler(void) {
     s128 packet[7];
     s128 *source;
     s128 *copy;

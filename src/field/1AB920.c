@@ -17,7 +17,7 @@ typedef struct {
 } Row;
 
 extern s32 gMenuState[];
-extern s32 D_002373A0[];
+extern s32 gMenuMembers[];
 extern s32 D_0023877C;
 extern s32 D_002387CC;
 extern s32 D_002387D0;
@@ -50,7 +50,7 @@ void MenuDrawSkills(s32 member, s32 row);
 
 void func_001AB920(void) {
     s32 index = gMenuState[0x1C / 4];
-    s32 member = D_002373A0[gMenuState[0x18 / 4]];
+    s32 member = gMenuMembers[gMenuState[0x18 / 4]];
     Member *m = gMembers;
     Row *row = D_0023A380;
 
@@ -94,7 +94,7 @@ void func_001ABB90(void) {
     s32 slot = gMenuState[0x34 / 4];
     s32 row = gMenuState[0x38 / 4];
     s32 top = gMenuState[0x3C / 4];
-    s32 member = D_002373A0[who];
+    s32 member = gMenuMembers[who];
     Member *m = gMembers;
     s32 i;
     s32 item;

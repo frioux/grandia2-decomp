@@ -4,7 +4,7 @@
 #include "slots.h"
 
 extern s32 camField;
-extern f32 *D_0023A3D4;
+extern f32 *gFieldWorkBuffer;
 extern f32 D_0023B298;
 extern f32 D_0023B29C;
 extern f32 D_0023B2A0;
@@ -87,7 +87,7 @@ void func_00225E80(void) {
         temp_f1 = 360.0f / temp_f20;
         temp_f25_2 = temp_f0 / temp_f1;
         temp_f21 = D_0023B2A0;
-        temp_s5 = D_0023A3D4;
+        temp_s5 = gFieldWorkBuffer;
         temp_f30 = (*(f32 (**)(void *, f32 *, f32))modff_2Slot)(sp, &D_0023B2A0, temp_f25 / temp_f1) + 0.5f;
         temp_f28 = temp_f25_2 * 0.5f;
         temp_f22_2 = (temp_f22 / (360.0f / (temp_f20 * temp_f26))) + (temp_f21 + 0.5f);

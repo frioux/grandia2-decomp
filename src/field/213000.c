@@ -21,8 +21,8 @@ typedef struct  {
 } S213020Cam;
 extern f32 D_0024930C;
 extern f32 D_00249310;
-extern f32 func_00214108(void);
-extern s32 func_002361E0(f32);
+extern f32 CamEdgeFade(void);
+extern s32 fptoui(f32);
 extern f32 func_00212FB8(s32);
 
 void func_00213020(S213020Pad *pad, S213020Cam *cam) {
@@ -32,10 +32,10 @@ void func_00213020(S213020Pad *pad, S213020Cam *cam) {
     f32 t;
     f32 decay = 0.8f;
     angle = (cam->heading * 360.0) / 65536.0;
-    limit = func_00214108();
+    limit = CamEdgeFade();
     speed = D_0023AEF8 * limit;
     if ((D_00249310 * decay) > ((f32) pad->right)) {
-        t = func_00212FB8(func_002361E0(D_00249310));
+        t = func_00212FB8(fptoui(D_00249310));
         angle += (t * t) * speed;
         D_00249310 *= decay;
         if (D_00249310 < 10.0f) {
@@ -48,7 +48,7 @@ void func_00213020(S213020Pad *pad, S213020Cam *cam) {
         D_00249310 = pad->right;
     }
     if (((f32) pad->left) < (D_0024930C * decay)) {
-        t = func_00212FB8(func_002361E0(D_0024930C));
+        t = func_00212FB8(fptoui(D_0024930C));
         angle -= (t * t) * speed;
         D_0024930C *= decay;
         if (D_0024930C < 10.0f) {

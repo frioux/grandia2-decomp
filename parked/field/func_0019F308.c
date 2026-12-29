@@ -20,7 +20,7 @@ typedef struct {
     u16 row;
 } Pen;
 
-extern Pen D_00236CE8;
+extern Pen gMsgWindow;
 extern u8 gMsgWideFont;
 
 s32 FontIsHalfWidth(u16 code);
@@ -34,7 +34,7 @@ u8 *func_0019F308(Box *box) {
     s32 right;
     s32 glyphs = 0;
     u8 *p;
-    Pen *pen = &D_00236CE8;
+    Pen *pen = &gMsgWindow;
 
     p = box->text;
     box->width = 0x18;
@@ -50,30 +50,30 @@ u8 *func_0019F308(Box *box) {
             p++;
         }
         FontGlyphMargins(&code, &left, &right);
-        if (D_00236CE8.x != 0) {
-            D_00236CE8.x -= left;
+        if (gMsgWindow.x != 0) {
+            gMsgWindow.x -= left;
         }
-        box->u = D_00236CE8.x;
-        box->v = D_00236CE8.row * 0xC;
+        box->u = gMsgWindow.x;
+        box->v = gMsgWindow.row * 0xC;
         FontDrawGlyph(code, 0x200, box->u, box->v);
         gMsgWideFont = FontIsHalfWidth(code);
-        D_00236CE8.x = 0;
+        gMsgWindow.x = 0;
         if (gMsgWideFont == 0) {
             if (left + right + 3 >= 0x1AU) {
-                D_00236CE8.x += 0x18;
+                gMsgWindow.x += 0x18;
             } else {
-                D_00236CE8.x += (s16)(left + right + 3);
+                gMsgWindow.x += (s16)(left + right + 3);
             }
         } else {
             if (left + right + 3 >= 0xEU) {
-                D_00236CE8.x += 0xE;
+                gMsgWindow.x += 0xE;
             } else {
-                D_00236CE8.x += (s16)(left + right + 3);
+                gMsgWindow.x += (s16)(left + right + 3);
             }
         }
         if (*p == 0x1F) {
             p++;
-            D_00236CE8.row += 2;
+            gMsgWindow.row += 2;
         }
         if (*p < 0x20) {
             break;

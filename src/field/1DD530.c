@@ -28,7 +28,7 @@ typedef struct Line {
 extern EntryList *D_00238EE8;
 extern NearList *mapBorderHitList;
 extern Line *D_00238EF0;
-extern u8 *D_0023A3D4;
+extern u8 *gFieldWorkBuffer;
 
 void func_001DBCC0(VuVec4 *, VuVec4 *);
 void func_001DBC90(VuVec4 *, f32);
@@ -72,9 +72,9 @@ f32 func_001DD530(VuVec4 *pos) {
     func_001DBCC0(&step, &down);
     step.w = zero;
     r = sqrtf(down.x * down.x + down.y * down.y + down.z * down.z) * 0.5f + one;
-    D_00238EE8 = (EntryList *)(D_0023A3D4 + 0x4000);
-    mapBorderHitList = (NearList *)(D_0023A3D4 + 0x14000);
-    D_00238EF0 = (Line *)(D_0023A3D4 + 0x24000);
+    D_00238EE8 = (EntryList *)(gFieldWorkBuffer + 0x4000);
+    mapBorderHitList = (NearList *)(gFieldWorkBuffer + 0x14000);
+    D_00238EF0 = (Line *)(gFieldWorkBuffer + 0x24000);
     mapBorderHitList->count = 0;
     func_001DCD40(&half, r);
     D_00238EE8->count = 0;

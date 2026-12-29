@@ -16,7 +16,7 @@ typedef struct  {
     u8 data[0x10];
 } Block;
 
-void func_0017A028(s32 a, s32 b, s32 c, s32 d) {
+void CardSaveFile(s32 a, s32 b, s32 c, s32 d) {
     Stamp stamp;
     Stamp copy;
     (*((void (**)(Stamp *)) func_0025F480Slot))(&stamp);

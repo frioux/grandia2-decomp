@@ -62,7 +62,7 @@ extern View camField;
 extern Pad *gFieldPad;
 extern u8 gFieldMenuOpen;
 extern u8 gFieldShopOpen;
-extern u16 D_00236CC0;
+extern u16 gMsgState;
 extern s16 gMsgAutoCloseTimer;
 extern u8 *D_00236E1C;
 extern s32 D_00239424;
@@ -104,7 +104,7 @@ s32 func_001B74C0(void) {
     if ((((gFieldShopOpen || (func_001FCDE8() == 1)) || EvtScnrFlagGet(0x8F3)) || EvtScnrFlagGet(0x8F0)) || EvtScnrFlagGet(0x8F7)) {
         return -1;
     }
-    if ((D_00236CC0 != 0xFFFF) && ((D_00236CC0 & 0xF000) != 0xE000)) {
+    if ((gMsgState != 0xFFFF) && ((gMsgState & 0xF000) != 0xE000)) {
         gMsgAutoCloseTimer = 0;
         return -1;
     }
@@ -134,10 +134,10 @@ s32 func_001B74C0(void) {
     D_00239DB4[0].ang = camField.heading;
     func_00222518(&stickX, &stickY);
     if (((gFieldPad->held & 0x208) == 0x200) && (stickY == 0.0f)) {
-        if ((D_00236CC0 & 0xF000) == 0xE000) {
+        if ((gMsgState & 0xF000) == 0xE000) {
             MsgClose();
         }
-        if (D_00236CC0 == 0xEF00) {
+        if (gMsgState == 0xEF00) {
             i = 0;
             do {
                 do {

@@ -36,9 +36,9 @@ extern Windows D_00240B50;
 extern Table D_00240BC0;
 extern s32 gMenuState[];
 extern s32 D_00237298;
-extern s32 D_0023739C;
-extern s32 D_002373A0[];
-extern s32 D_002378C0;
+extern s32 gMenuMemberCount;
+extern s32 gMenuMembers[];
+extern s32 gMenuFrame;
 extern Party *gSaveData;
 extern Member *gMembers;
 extern Save *D_0023A390;
@@ -87,10 +87,10 @@ void func_001B5D18(void) {
     if ((gMenuPage == 0xE800) || (gMenuPage == 0xE810)) {
         save = &D_0023A390[member];
         time = save->time / 30;
-        D_0023739C = 0;
+        gMenuMemberCount = 0;
         for (i = 0; i < 8; i++) {
             if (((save->members >> (7 - i)) & 1) && (!((save->hidden >> (7 - i)) & 1))) {
-                D_002373A0[D_0023739C++] = i;
+                gMenuMembers[gMenuMemberCount++] = i;
             }
         }
     } else {
@@ -101,15 +101,15 @@ void func_001B5D18(void) {
     sprite.p.x = (windows.window[0].x + 24.0f) + 12.0f;
     sprite.p.y = windows.window[0].y + 216.0f;
     DrawSprite2D(&sprite, 7, -16.0f, 0x22);
-    if (D_0023739C != 0) {
+    if (gMenuMemberCount != 0) {
         func_001B4E10(time, (windows.window[0].x + 456.0f) + 12.0f, windows.window[0].y + 216.0f);
     }
-    for (i = 0; i < D_0023739C; i++) {
+    for (i = 0; i < gMenuMemberCount; i++) {
         if ((gMenuPage == 0xE800) || (gMenuPage == 0xE810)) {
-            who = D_002373A0[i];
+            who = gMenuMembers[i];
             level = D_0023A390[member].level[who];
         } else {
-            who = D_002373A0[i];
+            who = gMenuMembers[i];
             level = gMembers[who].level;
         }
         do {
@@ -198,7 +198,7 @@ void func_001B5D18(void) {
                 func_001BBEA8(0x240, 0x18, windows.window[0].x, (windows.window[0].y + 48.0f) + ((member - D_0024683C) * 24));
             }
         }
-        func_001BBCC8(D_00241DF0, 0, (windows.window[0].x - 24.0f) - __builtin_fabsf((D_002378C0 % 24) - 12.0f), windows.window[0].y);
-        func_001BBCC8(D_00241DF0, 1, ((windows.window[0].x + windows.window[0].width) - 12.0f) + __builtin_fabsf((D_002378C0 % 24) - 12.0f), windows.window[0].y);
+        func_001BBCC8(D_00241DF0, 0, (windows.window[0].x - 24.0f) - __builtin_fabsf((gMenuFrame % 24) - 12.0f), windows.window[0].y);
+        func_001BBCC8(D_00241DF0, 1, ((windows.window[0].x + windows.window[0].width) - 12.0f) + __builtin_fabsf((gMenuFrame % 24) - 12.0f), windows.window[0].y);
     }
 }

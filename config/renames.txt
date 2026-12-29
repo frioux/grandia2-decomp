@@ -1106,3 +1106,89 @@ field func_00216C98 ChrModelFindPart paired with the donor tree's function of th
 battle func_001250C8 EnvShadowSetLightBlend paired with the donor tree's function of this name (1 pairing), checked against what it does
 battle func_0012C2A0 PtclBtlDustGroupFindFree paired with the donor tree's function of this name (1 pairing), checked against what it does
 battle func_0012CC70 PtclBtlDustPuffUpdate paired with the donor tree's function of this name (1 pairing), checked against what it does
+field func_001C9C00 SkillBookLevelUp pays skill points to raise a slot's level in the skill book of an item (checks level below 5, points and prerequisite total)
+field func_001C9F40 MemberSkillLevelUp same for a party member's own six skill slots, then a script variable condition; member 3 also bumps a second set
+field func_001C9D80 SkillBookLearnMagic pays one of two currencies to raise a level in a six-slot set of an item
+field func_001D3D40 FrameListsReset resets the event area list, the matrix pool and the second list each frame
+field func_001CA070 WornItemCostRate returns the rate the six worn items leave of a cost
+main func_00222518 GetSinCos writes the sine and cosine globals, used as such in field 1A3E50
+title func_00179F00 CardInit allocates the two 0x5C port records and passes a callback-setting function to the card library's init
+title func_00179F70 CardExit frees the port records and waits for the card library to finish
+title func_00179FA8 CardGetPort returns the port record by index
+title func_00179FC0 CardLoadFile asks the card library for a size then reads the named file into a buffer
+title func_0017A028 CardSaveFile stamps the clock's time and calls the library's save slot (0x100284)
+title func_0017A0D8 CardDeleteFile library call 0x100210 with a port and file name
+title func_0017A100 CardMount gives the library a cleared work area for the port (0x100270)
+title func_0017A218 CardClearPort zeroes one port record
+title func_0017A270 CardErrorName returns the backup library's error text for a code (names are in the file's strings)
+title func_0017A3F0 CardOperationName returns the text for an operation number (CONNECTED, FORMATDISK, SAVEFILE ...)
+title func_0017A470 CardSetCallbacks registers the completion and progress callbacks
+title func_0017A4B0 CardOperationCallback completion callback, updates the port record by operation
+title func_0017A5B8 CardProgressCallback stores operation, count and maximum in the port record
+title func_0017A5E0 CardDrawMessage draws a multi-line message, replacing %d with the port number
+title func_0017A6F8 CardStartMount mounts the port unless its size is too large, sets state 5
+title func_0017A760 CardClosePort calls CardUnmount
+title func_0017A768 CardAllocBuffers allocates 0xC000 and carves the screen's buffers from it
+title func_0017A7E0 CardFreeBuffers frees that block
+title func_0017A7F0 CardFreeAndUnmount frees the buffers then unmounts a port
+title func_0017A818 CardUpdate the screen's per-frame state machine over gCardState
+title func_0017AA10 CardFileName builds the save file name from the product code and a number (the file's format string)
+title func_0017AA48 CardSetSaveData copies 0xE84 bytes of save data into the save buffer
+title func_0017AA78 CardWrongGameName whether either of two names in the data differs from the game's
+title func_0017ACC0 CardShowMessage draws one of four messages by number
+title func_0017AD90 CardClearFileList clears the file list records
+title func_0017AFD0 CardDeleteSlot builds the file name for a slot and deletes it
+title func_0017B020 CardLoadSlot reads a slot's file if it exists, sets state 3
+title func_0017B0A0 CardAnalyzeSaveSize asks the library (0x100200) for the size of the save image
+title func_0017B0E0 CardFormat formats the card with a volume name and the clock's time, sets state 2
+title func_0017B1A0 CardPortInfo returns the card information inside a port record
+title func_0017B1C0 CardGetState returns gCardState
+title func_0017BEB8 CardFreeTextures releases the three texture lists of the screen
+title func_0017CB00 CardDrawPlayTime draws a frame count as h m s digits
+title D_00187B28 gCardPorts the two port records
+title D_00187B38 gCardState step of the card operation, set by CardFormat, CardLoadSlot and CardUpdate
+title D_0018EF90 gCardBuffers the 0xC000 block of CardAllocBuffers
+title D_00187B54 gCardPortShown digit written into messages
+title D_00187B50 gCardMessageRows rows of the last message drawn
+field MsgReadU16 EvtScnrReadU16 the donor tree's name, at the same places of 3 paired functions
+field MsgReadU32 EvtScnrReadU32 the donor tree's name, at the same place of 1 paired function
+field ScriptFlagOp EvtScnrOpFlag the donor tree's name, at the same places of 2 paired functions
+all func_002A6AE0 _sceSifCmdSetSreg paired with the donor tree's function of this name (2 pairings)
+all func_002A7070 _sceSifCmdIntrHandler paired with the donor tree's function of this name (1 pairing)
+field D_0023739C gMenuMemberCount MenuBuildPartyOrder counts the members it lists
+field D_002373A0 gMenuMembers the member numbers MenuBuildPartyOrder lists
+field D_002373C0 gMenuMemberStates filled beside gMenuMembers, one value for each listed member
+field D_00237398 gMenuEntryLists the menu's lists of entry numbers, 0x100 to a page, drawn with MenuDrawItemName
+field D_002468A8 gMenuEntryListCounts how many entries each of those lists has
+field D_00246C0C gMenuItemLists the item lists by category, 0x100 to each
+field D_00246BF8 gMenuItemListCounts how many items each of those lists holds
+field D_002378C0 gMenuFrame counts frames for the bobbing of the menu's arrows
+field D_00246C38 gMenuScroll the scroll position of a menu view and where it is heading
+field D_00236E8E gMsgFastForward set while the message is fast forwarding
+field D_00236CC0 gMsgState the message system's state struct (MsgState, include/field_msg.h)
+field D_00236CE8 gMsgWindow the message window (MsgWindow, gWin in include/field_msg.h)
+field D_00246608 gDebugCursor row and column of a debug menu page's cursor
+field D_00236B38 gDebugCursorRow the cursor row the debug pages print and move
+field D_0023A3D4 gFieldWorkBuffer a scratch buffer that menus and effects borrow
+field func_00235680 __negdf2 same shape as the donor tree's libgcc function of this name
+field func_00234920 __do_global_dtors same shape as the donor tree's libgcc function of this name
+field func_00234C18 _fpadd_parts_d same shape as the donor tree's libgcc function of this name
+field func_002358E0 _fpadd_parts_f same shape as the donor tree's libgcc function of this name
+field func_00235B18 fpadd same shape as the donor tree's libgcc function of this name
+field func_00235B70 fpsub same shape as the donor tree's libgcc function of this name
+field func_00235BD8 fpmul same shape as the donor tree's libgcc function of this name
+field func_00235DD0 fpdiv same shape as the donor tree's libgcc function of this name
+field func_00236048 fpcmp same shape as the donor tree's libgcc function of this name
+field func_00236098 sitofp same shape as the donor tree's libgcc function of this name
+field func_00236150 fptosi same shape as the donor tree's libgcc function of this name
+field func_002361E0 fptoui same shape as the donor tree's libgcc function of this name
+field func_00236278 __negsf2 same shape as the donor tree's libgcc function of this name
+field func_00236320 __muldi3 same shape as the donor tree's libgcc function of this name
+field func_00208AE0 FieldStaticAlloc32 takes bytes from the arena at D_0023A848 on a 32 byte boundary
+field func_00208B28 FieldStaticAlloc takes bytes from the same arena without aligning
+field func_002087B8 FieldVecDot3 a second copy of the dot product
+field func_00214108 CamEdgeFade fades from 1 toward 0 as the camera heading nears the turn limit the pad is pushing against
+field func_0022D810 FieldBarSlideDraw draws two bars sliding apart for 31 frames
+field func_0020CDE0 PartyHasMember walks the party list comparing each member's id
+field func_0020CE58 PartySwapMember replaces one party member's model with another at the same position
+field func_0020CF50 PartyAddMember adds a character to the party list in its fixed order

@@ -30,7 +30,7 @@ typedef struct {
     s8 kind;
 } Thing1D1B78;
 typedef f32 Vec1D1B78[4];
-extern Vec1D1B78 *D_0023A3D4;
+extern Vec1D1B78 *gFieldWorkBuffer;
 extern Vec1D1B78 D_00238B10[8];
 extern void MtxTranslate(f32 x, f32 y, f32 z);
 extern void MtxRotateVec(u8 *rot);
@@ -43,7 +43,7 @@ extern void func_001DF7C8(f32 *point, void *arg1, Thing1D1B78 *thing, f32 radius
 
 s32 func_001D1B78(void *arg0, Box1D1B78 *box) {
     f32 v[4];
-    Vec1D1B78 *points = D_0023A3D4;
+    Vec1D1B78 *points = gFieldWorkBuffer;
     s32 flag = box->flags;
     f32 *out = points[0];
     s32 turned;

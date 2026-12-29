@@ -14,7 +14,7 @@ typedef struct {
 
 extern s32 D_0018BA84;
 
-s32 func_0017B0A0(void) {
+s32 CardAnalyzeSaveSize(void) {
     Info info;
     s32 result = func_00252918(&info, D_00187B2C);
 

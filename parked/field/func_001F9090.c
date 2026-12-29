@@ -10,7 +10,7 @@ typedef struct {
 
 extern Entry D_00239380[];
 extern char D_00244578[];
-extern char *func_00208AE0(s32);
+extern char *FieldStaticAlloc32(s32);
 extern void func_00207D28(char *);
 extern void func_00207950(s32, s32, char *, u16);
 
@@ -20,7 +20,7 @@ void func_001F9090(void) {
     Entry *entry;
 
 //P
-    buffer = func_00208AE0(0xC18);
+    buffer = FieldStaticAlloc32(0xC18);
     offset = 0;
 //E
     func_00207D28(D_00244578);

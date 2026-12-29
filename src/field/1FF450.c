@@ -31,7 +31,7 @@ extern u32 D_0023959C;
 extern s32 D_002395A0;
 extern s32 D_002395A4;
 extern s32 D_002395A8;
-extern s32 D_0023A3D4;
+extern s32 gFieldWorkBuffer;
 extern void *D_0023A350;
 extern s32 D_00239ED8;
 extern s32 D_0023A1A8;
@@ -154,7 +154,7 @@ s32 FieldMapLoad(s32 map) {
                 (*(void (**)(void *, void *, s32)) func_0025A348Slot)(gFieldCache, D_00247300, (sectors << 11) >> 5);
                 D_0023959C = D_00247304;
                 FieldHeapFree(D_00247300);
-                D_00247308 = D_0023A3D4;
+                D_00247308 = gFieldWorkBuffer;
                 FileChunk8List(D_00239504, D_00239590, D_00247308);
                 func_001FFDA0(&D_00239ED8, D_00247308);
                 gFieldCacheMap = gFieldMap;
@@ -181,7 +181,7 @@ s32 FieldMapLoad(s32 map) {
                 }
                 FieldHeapFree(file);
                 D_00239504 = buffer;
-                D_00247308 = D_0023A3D4;
+                D_00247308 = gFieldWorkBuffer;
                 FileChunkParse(buffer, D_00239590, D_00247308);
                 func_001FFDA0(&D_00239ED8, D_00247308);
             }
@@ -209,7 +209,7 @@ s32 FieldMapLoad(s32 map) {
                 }
                 FieldHeapFree(file);
                 D_002394FC = buffer;
-                D_00247308 = D_0023A3D4;
+                D_00247308 = gFieldWorkBuffer;
                 FileChunkParse(buffer, D_00239588, D_00247308);
                 func_001FFDA0(&D_0023A1A8, D_00247308);
             }
@@ -232,7 +232,7 @@ s32 FieldMapLoad(s32 map) {
                     FieldHeapFree(packed);
                 }
                 D_00239508 = buffer;
-                D_00247308 = D_0023A3D4;
+                D_00247308 = gFieldWorkBuffer;
                 FileChunkParse(buffer, D_00239594, D_00247308);
                 func_002093F8(&D_00239ED8);
                 func_002000E0(D_00247308);
@@ -256,7 +256,7 @@ s32 FieldMapLoad(s32 map) {
                     FieldHeapFree(packed);
                 }
                 D_00239500 = buffer;
-                D_00247308 = D_0023A3D4;
+                D_00247308 = gFieldWorkBuffer;
                 FileChunkParse(buffer, D_0023958C, D_00247308);
                 func_002093F8(&D_0023A1A8);
                 func_002000E0(D_00247308);

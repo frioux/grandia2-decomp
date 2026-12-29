@@ -21,7 +21,7 @@ typedef struct  {
     s32 texture0;
     s32 texture1;
 } S2208B0;
-extern S2208B0Vertex *D_0023A3D4;
+extern S2208B0Vertex *gFieldWorkBuffer;
 extern void MtxSinCos(s32, f32 *, f32 *);
 extern s32 func_002220D8(void);
 
@@ -45,7 +45,7 @@ void func_002208B0(S2208B0 *obj) {
     S2208B0Vertex *out;
     s32 i;
     bottom = 1.0f;
-    verts = D_0023A3D4;
+    verts = gFieldWorkBuffer;
     scale = obj->scale;
     x = obj->x;
     y = obj->y;

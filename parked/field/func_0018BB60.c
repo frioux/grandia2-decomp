@@ -41,7 +41,7 @@ typedef struct {
     Model *model;
 } Member;
 
-extern u8 *D_0023A3D4;
+extern u8 *gFieldWorkBuffer;
 
 Member *func_001CEE38(s32 index);
 void MtxSinCos(s32 angle, f32 *s, f32 *c);
@@ -61,8 +61,8 @@ void func_0018BB60(f32 *circle, s32 color, f32 height)
   f32 y;
   s32 angle;
   s32 i;
-  edges = (Edge *) (D_0023A3D4 + 0x80);
-  colors = (EdgeColor *) D_0023A3D4;
+  edges = (Edge *) (gFieldWorkBuffer + 0x80);
+  colors = (EdgeColor *) gFieldWorkBuffer;
   y = func_001CEE38(0)->model->pos.y;
   top = y + height;
   bottom = y - height;

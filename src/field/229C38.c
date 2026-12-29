@@ -19,7 +19,7 @@ typedef struct  {
     s32 color;
 } S229Vert;
 extern S23B2D8 D_0023B2D8[];
-extern S229Vert *D_0023A3D4;
+extern S229Vert *gFieldWorkBuffer;
 
 void func_00229C38(S229C38 *obj) {
     S229Vert *p;
@@ -31,7 +31,7 @@ void func_00229C38(S229C38 *obj) {
     f32 top = 0.0f;
     f32 left;
 
-    p = D_0023A3D4;
+    p = gFieldWorkBuffer;
     if (640.0f <= width) {
         width = 640.0f;
         obj->state = 2;

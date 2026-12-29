@@ -12,7 +12,7 @@ extern void func_001B3528(void);
 extern void func_001B4948(void);
 extern void func_001B4A48(void);
 extern void func_001B5D18(void);
-extern volatile s32 D_002378C0;
+extern volatile s32 gMenuFrame;
 extern u16 gMenuPage;
 extern void func_001AD2E0(void);
 extern void func_001AD3F0(void);
@@ -33,7 +33,7 @@ extern MovingWindow *gMovingWindows;
 
 /* draws one frame of the menu screen numbered in gMenuPage */
 void func_001B6778(void) {
-    D_002378C0++;
+    gMenuFrame++;
     switch (gMenuPage) {
     case 0xFFFF:
         func_001AD340();

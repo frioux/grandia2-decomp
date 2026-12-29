@@ -18,9 +18,9 @@ typedef struct {
 } CardInfo;
 extern s32 D_00237298;
 extern PageData gMenuState;
-extern void *D_00237398;
-extern s32 D_0023739C;
-extern s32 D_002373A0[];
+extern void *gMenuEntryLists;
+extern s32 gMenuMemberCount;
+extern s32 gMenuMembers[];
 extern u16 gMenuPage;
 extern s8 D_002397FD;
 extern s32 D_0023A38C;
@@ -45,7 +45,7 @@ void func_00205468(s32 value);
 void func_00205FC0(s32 page, s32 row);
 void func_00206568(s32 page, s32 row);
 void func_002065E8(void);
-s32 func_0020CF50(s32 id);
+s32 PartyAddMember(s32 id);
 s32 func_0020D130(s32 id);
 
 void func_001AA3C8(void) {
@@ -159,8 +159,8 @@ void func_001AA3C8(void) {
                     MsgPlaySound(2);
                     if (answer == 0) {
                         MenuBuildPartyOrder();
-                        for (i = 0; i < D_0023739C; i++) {
-                            func_0020D130(D_002373A0[i]);
+                        for (i = 0; i < gMenuMemberCount; i++) {
+                            func_0020D130(gMenuMembers[i]);
                         }
                         func_00206568(page, row);
                         while (func_002544E8(page) != 0) {
@@ -171,12 +171,12 @@ void func_001AA3C8(void) {
                         func_00204C08(page);
                         func_00188CE8();
                         func_001A1E50(1);
-                        heap = D_00237398;
+                        heap = gMenuEntryLists;
                         gFieldMenuOpen = 0;
                         FieldHeapFree(heap);
                         MenuBuildPartyOrder();
-                        for (i = 0; i < D_0023739C; i++) {
-                            func_0020CF50(D_002373A0[i]);
+                        for (i = 0; i < gMenuMemberCount; i++) {
+                            PartyAddMember(gMenuMembers[i]);
                         }
                     }
                     gMenuPage = 0xE800;

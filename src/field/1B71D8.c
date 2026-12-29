@@ -3,7 +3,7 @@
 
 extern s32 func_001B74C0();
 extern s32 func_001FCDE8();
-extern u16 D_00236CC0;
+extern u16 gMsgState;
 extern s16 gMsgAutoCloseTimer;
 
 /* the entries found on this map, at most eight */
@@ -30,7 +30,7 @@ void func_001B71D8(void) {
         if (temp_v0 == 1) {
             if (gFieldMenuOpen == 0) {
                 if (gFieldShopOpen == 0) {
-                    if ((func_001FCDE8() != temp_v0) && (D_002373F8.count != 0) && (D_00236CC0 != 0xFFFF) && ((D_00236CC0 & 0xF000) != 0xE000)) {
+                    if ((func_001FCDE8() != temp_v0) && (D_002373F8.count != 0) && (gMsgState != 0xFFFF) && ((gMsgState & 0xF000) != 0xE000)) {
                         goto block_8;
                     }
                 }

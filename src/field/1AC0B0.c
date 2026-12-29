@@ -11,7 +11,7 @@ typedef struct {
 } Row;
 
 extern s32 gMenuState[]; /* the menu's cursors */
-extern s32 D_002373A0[];
+extern s32 gMenuMembers[];
 extern s32 D_00238788;
 extern s32 D_00238800[];
 extern s32 D_00238808;
@@ -42,7 +42,7 @@ void func_001AC0B0(void) {
     s32 first = gMenuState[0x68 / 4];
     s32 index = gMenuState[0x6C / 4];
     s32 second = gMenuState[0x70 / 4];
-    s32 member = D_002373A0[gMenuState[0x60 / 4]];
+    s32 member = gMenuMembers[gMenuState[0x60 / 4]];
     Row *row = D_0023A380;
     s32 i;
 

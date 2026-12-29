@@ -8,7 +8,7 @@ typedef struct Vec4 {
     f32 z;
     f32 w;
 } __attribute__((aligned(16))) Vec4;
-extern u8 *D_0023A3D4;
+extern u8 *gFieldWorkBuffer;
 extern s32 *D_00238EE8;
 extern s32 *mapBorderHitList;
 extern s32 *D_00238EF0;
@@ -65,9 +65,9 @@ void *func_001DD7A8(f32 *pos, f32 *move, f32 r) {
     sy = p[0];
     sz = p[1];
     reach = (sqrtf(((sx * sx) + (sy * sy)) + (sz * sz)) * 0.5f) + r;
-    D_00238EE8 = (s32 *) (D_0023A3D4 + 0x4000);
-    mapBorderHitList = (s32 *) (D_0023A3D4 + 0x14000);
-    D_00238EF0 = (s32 *) (D_0023A3D4 + 0x24000);
+    D_00238EE8 = (s32 *) (gFieldWorkBuffer + 0x4000);
+    mapBorderHitList = (s32 *) (gFieldWorkBuffer + 0x14000);
+    D_00238EF0 = (s32 *) (gFieldWorkBuffer + 0x24000);
     *mapBorderHitList = 0;
     func_001DCD40(&mid, reach);
     *D_00238EE8 = 0;

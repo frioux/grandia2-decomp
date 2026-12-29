@@ -69,7 +69,7 @@ extern NJS_TEXANIM D_002410B8[];
 extern Marker D_002381D0[8];
 extern s8 D_002425C8[];
 extern Offsets D_002425D0;
-extern s32 D_002378C0;
+extern s32 gMenuFrame;
 extern void *D_00238264;
 extern s32 EvtScnrFlagGet(s32 flag);
 extern s32 DrawQuadTexture(Quad *quad);
@@ -167,10 +167,10 @@ void func_001C0A18(void) {
             }
             kind = D_002381D0[n].kind;
             if (kind == 1) {
-                sprite.p.x += __builtin_fabsf((D_002378C0 % 24) - 12) / 6.0f;
+                sprite.p.x += __builtin_fabsf((gMenuFrame % 24) - 12) / 6.0f;
             }
             if (kind == 0) {
-                sprite.p.y += __builtin_fabsf((D_002378C0 % 24) - 12) / 6.0f;
+                sprite.p.y += __builtin_fabsf((gMenuFrame % 24) - 12) / 6.0f;
             }
             if (((u32) (((u16) D_00237938.turn) - 0x4000)) > 0x8000) {
                 sprite.ang = -0x4000;

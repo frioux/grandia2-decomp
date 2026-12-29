@@ -65,7 +65,7 @@ extern s32 D_00246C24;
 extern s32 D_00246C28;
 extern u32 D_00246C2C;
 extern volatile s32 D_00246C30;
-extern Scroll D_00246C38;
+extern Scroll gMenuScroll;
 extern s32 D_00246C48;
 extern s32 D_00246C50[];
 extern s32 D_00246C60[];
@@ -95,7 +95,7 @@ s32 func_001C58C0(void) {
             func_00255838(D_0023A354);
             D_00246C48 = 0;
             D_00246C30 = 1;
-            D_00238618 = (D_00246C38.x = (D_0023861C = (D_00246C38.y = 0.0f)));
+            D_00238618 = (gMenuScroll.x = (D_0023861C = (gMenuScroll.y = 0.0f)));
             D_00238614 = 0.5f;
             D_00238620 = 1.0f;
             D_00246C18 = FieldHeapAlloc(0x40);
@@ -206,13 +206,13 @@ s32 func_001C58C0(void) {
         }
             gMsgTextColor = 0xF;
             zero = 0.0f;
-            D_00246C38.y = zero;
-            D_00246C38.x = zero;
-            D_00246C38.toY = zero;
-            D_00246C38.toX = zero;
+            gMenuScroll.y = zero;
+            gMenuScroll.x = zero;
+            gMenuScroll.toY = zero;
+            gMenuScroll.toX = zero;
             D_00238610 = 0;
-            D_00238630.base.x = D_00238630.target.x = D_00238630.trail[0].x = (D_00238490[ScriptVarRead(1, 0x102) & 0xF][D_00246C2C][0] - D_00246C38.x) - zero;
-            D_00238630.base.y = D_00238630.target.y = D_00238630.trail[0].y = (D_00238490[ScriptVarRead(1, 0x102) & 0xF][D_00246C2C][1] - D_00246C38.y) - 80.0f;
+            D_00238630.base.x = D_00238630.target.x = D_00238630.trail[0].x = (D_00238490[ScriptVarRead(1, 0x102) & 0xF][D_00246C2C][0] - gMenuScroll.x) - zero;
+            D_00238630.base.y = D_00238630.target.y = D_00238630.trail[0].y = (D_00238490[ScriptVarRead(1, 0x102) & 0xF][D_00246C2C][1] - gMenuScroll.y) - 80.0f;
             list = D_00246C18;
             open = D_00246C1C;
             do {

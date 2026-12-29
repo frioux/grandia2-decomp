@@ -15,7 +15,7 @@ typedef struct  {
 } S218468Light;
 extern s32 *D_0024945C[];
 extern volatile s32 D_00249458;
-extern s32 func_00208AE0(s32);
+extern s32 FieldStaticAlloc32(s32);
 extern S218468Light *FldPointLightGet();
 extern void func_00217BA8(S218468Light *, f32, f32, f32);
 extern void func_00217BC0();
@@ -29,8 +29,8 @@ void func_00218468(void) {
     S218468Light *light;
     s32 i;
     f32 y;
-    D_0024945C[0] = (s32 *) func_00208AE0(0x1200);
-    D_00249458 = func_00208AE0(0x784);
+    D_0024945C[0] = (s32 *) FieldStaticAlloc32(0x1200);
+    D_00249458 = FieldStaticAlloc32(0x784);
     D_0024945C[0][0] = 7;
     D_0024945C[0][1] = 0x40;
     light = FldPointLightGet(0);

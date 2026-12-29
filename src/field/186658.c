@@ -49,7 +49,7 @@ typedef struct {
 } Cursor;
 
 extern SaveTotals *gSaveData;
-extern Cursor D_00246608;
+extern Cursor gDebugCursor;
 
 /* 10 to the power of n: the step for the digit under the cursor. */
 static inline s32 Pow10(s32 n) {
@@ -69,32 +69,32 @@ void func_00186738(void) {
     save = gSaveData;
     if (!(gFieldPad->held & 0x200)) {
         if (gFieldPad->pressed & 0x400) {
-            D_00246608.row--;
+            gDebugCursor.row--;
         }
-        if (D_00246608.row < 0) {
-            D_00246608.row = 8;
+        if (gDebugCursor.row < 0) {
+            gDebugCursor.row = 8;
         }
-        if (D_00246608.row > 8) {
-            D_00246608.row = 0;
+        if (gDebugCursor.row > 8) {
+            gDebugCursor.row = 0;
         }
         if (gFieldPad->pressed & 0x80) {
-            D_00246608.column++;
+            gDebugCursor.column++;
         }
         if (gFieldPad->pressed & 0x40) {
-            D_00246608.column--;
+            gDebugCursor.column--;
         }
-        if (D_00246608.column < 0) {
-            D_00246608.column = 0;
+        if (gDebugCursor.column < 0) {
+            gDebugCursor.column = 0;
         }
-        if (D_00246608.column >= counts.digits[D_00246608.row]) {
-            D_00246608.column = counts.digits[D_00246608.row] - 1;
+        if (gDebugCursor.column >= counts.digits[gDebugCursor.row]) {
+            gDebugCursor.column = counts.digits[gDebugCursor.row] - 1;
         }
-        temp = D_00246608.column + 1;
-        n = counts.digits[D_00246608.row] - temp;
+        temp = gDebugCursor.column + 1;
+        n = counts.digits[gDebugCursor.row] - temp;
         step = Pow10(n);
 
         if (gFieldPad->pressed & 0x20) {
-            switch (D_00246608.row) {
+            switch (gDebugCursor.row) {
                 case 0:
                     save->unk4 -= step;
                     break;
@@ -150,7 +150,7 @@ void func_00186738(void) {
             }
         }
         if (gFieldPad->pressed & 0x10) {
-            switch (D_00246608.row) {
+            switch (gDebugCursor.row) {
                 case 0:
                     save->unk4 += step;
                     break;

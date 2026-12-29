@@ -63,13 +63,13 @@ typedef struct {
     } count; /* a union, or the call's arguments are set up in another order */
 } Strip;
 
-extern u8 *D_0023A3D4; /* scratch memory */
+extern u8 *gFieldWorkBuffer; /* scratch memory */
 
 /* draws a line through the points */
 void func_0018B820(Line *line) {
     Strip strip;
     s32 i;
-    Colour *color = (Colour *) D_0023A3D4;
+    Colour *color = (Colour *) gFieldWorkBuffer;
     Point *out;
 
     strip.color = (u32 *) color;

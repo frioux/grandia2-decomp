@@ -2,7 +2,7 @@
 #include "common.h"
 #include "slots.h"
 
-extern s32 D_0023A3D4;
+extern s32 gFieldWorkBuffer;
 extern s32 D_0023A8E8;
 extern s32 D_0023A34C;
 extern s32 D_00248130;
@@ -25,7 +25,7 @@ s32 func_0020C5F0(void) {
     s32 size;
     s32 data;
 
-    D_00248130 = D_0023A3D4;
+    D_00248130 = gFieldWorkBuffer;
     switch (D_0023A8E8) {
     case 0:
         if (func_0020C518() == 0) {

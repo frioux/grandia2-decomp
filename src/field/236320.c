@@ -11,7 +11,7 @@ typedef union {
     } s;
     DItype ll;
 } DIunion;
-DItype func_00236320(DItype u, DItype v) {
+DItype __muldi3(DItype u, DItype v) {
     DIunion w;
     DIunion uu;
     DIunion vv;

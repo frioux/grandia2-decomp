@@ -25,7 +25,7 @@ extern u8 *D_002387C8;
 extern u8 *D_002387E0;
 extern u8 *D_002388E8;
 extern s32 gMenuState[]; /* the list's page and row */
-extern s32 *D_00237398;  /* the items listed, 256 to a page */
+extern s32 *gMenuEntryLists;  /* the items listed, 256 to a page */
 extern u8 *D_002387A0[];
 extern u16 gMenuPage; /* which screen is open */
 extern s32 D_00246834[];
@@ -50,14 +50,14 @@ void func_001AB630(void) {
         TextDrawSjisProportional(D_002388E8, &gMenuTextTexList, 0, 0x100);
         MenuDrawLabel(page, 1);
         MenuDrawItemList(D_00246834[0], 0x10, page, 3);
-        MenuDrawItemDescription(D_00237398[(page << 8) + row], 0);
+        MenuDrawItemDescription(gMenuEntryLists[(page << 8) + row], 0);
         break;
     case 0x100:
     case 0x110:
         func_001C0000(0, 2, 1);
         TextDrawSjisProportional(D_002387C8, &gMenuTextTexList, 1, 0x100);
-        MenuDrawItemName(D_00237398[(page << 8) + row], 2);
-        MenuDrawItemDescription(D_00237398[(page << 8) + row], 0);
+        MenuDrawItemName(gMenuEntryLists[(page << 8) + row], 2);
+        MenuDrawItemDescription(gMenuEntryLists[(page << 8) + row], 0);
         break;
     case 0x120: {
         s32 i;
@@ -67,14 +67,14 @@ void func_001AB630(void) {
             TextDrawSjisProportional(D_002387A0[i], &gMenuTextTexList, i + 0x14, 0x40);
         }
         TextDrawSjisProportional(D_002387C8, &gMenuTextTexList, 1, 0x100);
-        MenuDrawItemName(D_00237398[(page << 8) + row], 2);
-        MenuDrawItemDescription(D_00237398[(page << 8) + row], 0);
+        MenuDrawItemName(gMenuEntryLists[(page << 8) + row], 2);
+        MenuDrawItemDescription(gMenuEntryLists[(page << 8) + row], 0);
         break;
     }
     case 0x130:
         TextDrawSjisProportional(D_002387E0, &gMenuTextTexList, 1, 0x100);
-        MenuDrawItemName(D_00237398[(page << 8) + row], 2);
-        MenuDrawItemDescription(D_00237398[(page << 8) + row], 0);
+        MenuDrawItemName(gMenuEntryLists[(page << 8) + row], 2);
+        MenuDrawItemDescription(gMenuEntryLists[(page << 8) + row], 0);
         break;
     }
 }

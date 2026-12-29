@@ -79,7 +79,7 @@ typedef struct {
 extern DebugOptions gMenuState;
 extern u16 gMenuPage;
 extern SaveOptions *gSaveData;
-extern u8 *D_0023A3D4;
+extern u8 *gFieldWorkBuffer;
 extern s32 D_00246800;
 extern s32 D_00246868[8];
 extern s32 D_00246890;
@@ -165,8 +165,8 @@ void func_001A8FD8(void) {
         MsgPlaySound(3);
         gMenuPage = 0xFFFF;
         if (D_00246890 != D_00246868[2]) {
-            (*(void (**)(u8 *, s32, s32))memsetSlot)(D_0023A3D4, 0, 0x4000);
-            func_0025EF90(D_0023A3D4);
+            (*(void (**)(u8 *, s32, s32))memsetSlot)(gFieldWorkBuffer, 0, 0x4000);
+            func_0025EF90(gFieldWorkBuffer);
             if (D_00246868[2] == 0) {
                 func_0025EFA0(0);
                 func_0025F630(0x4F525453);

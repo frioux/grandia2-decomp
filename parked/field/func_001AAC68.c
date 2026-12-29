@@ -15,7 +15,7 @@ inline static u64 DebugFlagBit(u64 v, s32 n) {
     return (v >> n) & 1;
 }
 extern s8 D_00236B7C;
-extern u16 D_00236CC0;
+extern u16 gMsgState;
 extern s32 D_00236DC8;
 extern u32 D_002373E4;
 extern f32 D_0023796C;
@@ -117,7 +117,7 @@ void func_001AAC68(void) {
             njFogEnable();
         }
     } else {
-        if (((open != 1) && (D_00236CC0 != 0xFFFF)) && (ScriptVarRead(0, 0x11C) != 0)) {
+        if (((open != 1) && (gMsgState != 0xFFFF)) && (ScriptVarRead(0, 0x11C) != 0)) {
             MsgTick();
         }
         if (gFieldMenuOpen == 0x63) {

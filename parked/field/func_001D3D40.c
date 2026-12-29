@@ -9,7 +9,7 @@ extern void func_002093F8(void *p);
 extern void func_0020D460(void);
 extern void func_00209678(void);
 
-void func_001D3D40(void) {
+void FrameListsReset(void) {
     s32 *x;
     s32 *y;
     u8 *z;

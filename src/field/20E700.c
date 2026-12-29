@@ -1,7 +1,7 @@
 #include "common.h"
 #include "slots.h"
 
-extern s32 func_00208AE0(s32);
+extern s32 FieldStaticAlloc32(s32);
 extern s32 func_0020E648();
 extern s32 func_0020E680(s32);
 extern s32 D_0023AD4C;
@@ -11,7 +11,7 @@ void func_0020E700(void) {
     s32 temp_v0;
 
     func_0020E648();
-    temp_v0 = func_00208AE0(0x10000);
+    temp_v0 = FieldStaticAlloc32(0x10000);
     func_0020E680(temp_v0);
     D_0023AD4C = temp_v0 + 0xFF00;
 }
@@ -74,7 +74,7 @@ typedef struct  {
     s32 second;
 } S248F60;
 extern u32 D_0023A910;
-extern s32 D_0023A3D4;
+extern s32 gFieldWorkBuffer;
 extern s32 D_00248F68;
 extern S248F60 D_00248F60;
 extern s32 FieldReadStart(s32, s32, void *);
@@ -93,7 +93,7 @@ s32 func_0020E8B8(void) {
     u8 *data;
     switch (D_0023A910) {
         case 0:
-            D_00248F68 = D_0023A3D4;
+            D_00248F68 = gFieldWorkBuffer;
             D_00248F60.first = FieldReadStart(0x82, 2, FieldHeapAlloc);
             D_00248F60.second = FieldReadStart(0x82, 3, func_0020E748);
             D_0023A910++;

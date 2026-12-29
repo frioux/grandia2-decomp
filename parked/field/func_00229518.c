@@ -4,7 +4,7 @@
 #include "slots.h"
 
 extern s32 D_00239E28;
-extern void *D_0023A3D4;
+extern void *gFieldWorkBuffer;
 extern void *D_0023B2C0;
 extern f32 D_00239E14;
 extern void MtxTransformFull();
@@ -210,17 +210,17 @@ void func_00229518(void) {
                                     temp_f3_4 = temp_f6_3 - temp_f20_3;
                                     temp_f7_3 = (*((f32 *) (((u8 *) temp_s2) + 0x3C))) + (*((f32 *) (((u8 *) temp_s2) + 0x68)));
                                     temp_f1_4 = temp_f8_2 + temp_f20_3;
-                                    *((f32 *) (((u8 *) D_0023A3D4) + 0)) = temp_f3_4;
+                                    *((f32 *) (((u8 *) gFieldWorkBuffer) + 0)) = temp_f3_4;
                                     temp_a0_2 = (((s32) (var_f2_2 * 128.0f)) << 0x18) + 0xFFFFFF;
-                                    *((f32 *) (((u8 *) D_0023A3D4) + 4)) = temp_f7_3;
-                                    *((s32 *) (((u8 *) D_0023A3D4) + 0x14)) = temp_a0_2;
+                                    *((f32 *) (((u8 *) gFieldWorkBuffer) + 4)) = temp_f7_3;
+                                    *((s32 *) (((u8 *) gFieldWorkBuffer) + 0x14)) = temp_a0_2;
                                     temp_f0_2 = temp_f6_3 + temp_f20_3;
-                                    *((f32 *) (((u8 *) D_0023A3D4) + 8)) = temp_f4_3;
-                                    *((s32 *) (((u8 *) D_0023A3D4) + 0xC)) = 0;
-                                    *((s32 *) (((u8 *) D_0023A3D4) + 0x10)) = 0;
-                                    temp_v0 = D_0023A3D4 + 0x18;
+                                    *((f32 *) (((u8 *) gFieldWorkBuffer) + 8)) = temp_f4_3;
+                                    *((s32 *) (((u8 *) gFieldWorkBuffer) + 0xC)) = 0;
+                                    *((s32 *) (((u8 *) gFieldWorkBuffer) + 0x10)) = 0;
+                                    temp_v0 = gFieldWorkBuffer + 0x18;
                                     *((s32 *) (((u8 *) temp_v0) + 0x14)) = temp_a0_2;
-                                    *((f32 *) (((u8 *) D_0023A3D4) + 0x18)) = temp_f3_4;
+                                    *((f32 *) (((u8 *) gFieldWorkBuffer) + 0x18)) = temp_f3_4;
                                     *((f32 *) (((u8 *) temp_v0) + 4)) = temp_f7_3;
                                     *((f32 *) (((u8 *) temp_v0) + 8)) = temp_f1_4;
                                     *((s32 *) (((u8 *) temp_v0) + 0xC)) = 0;

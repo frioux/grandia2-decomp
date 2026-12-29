@@ -61,7 +61,7 @@ extern NJS_TEXLIST D_002397C0;
 extern NJS_TEXLIST gMenuTexList;
 extern NJS_TEXLIST gMenuTextTexList;
 extern u16 gMenuPage;
-extern f32 func_001CA070();
+extern f32 WornItemCostRate();
 extern void func_001BE7E0(s32 value, NJS_SPRITE *sprite, f32 pri, s32 arg2, u8 digits);
 extern void func_001BE838(NJS_SPRITE *sprite, Number *number);
 
@@ -148,7 +148,7 @@ void func_001BAE50(SpellPlace *place, s32 id, s32 level, s32 member) {
             sprite.p.x = place->x + 240.0f;
             sprite.p.y = place->y;
             if ((gMenuPage & 0xF000) != 0x4000) {
-                func_001BE7E0(floorf((spell->points * func_001CA070(member, 0, spell)) + 0.001f), &sprite, -16.0f, 1, 2);
+                func_001BE7E0(floorf((spell->points * WornItemCostRate(member, 0, spell)) + 0.001f), &sprite, -16.0f, 1, 2);
             } else {
                 func_001BE7E0(spell->points, &sprite, -16.0f, 1, 2);
             }

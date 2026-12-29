@@ -1,7 +1,7 @@
 #include "common.h"
 #include "field_text.h"
 
-extern s32 *D_00237398;
+extern s32 *gMenuEntryLists;
 extern s32 gMenuTextTexList;
 extern s32 gMenuHeadingTexList;
 extern u8 gFieldMenuOpen;
@@ -11,7 +11,7 @@ void MenuDrawItemDescription(s32 arg0, s32 arg1);
 void func_001A00D8(TextRender *render, s32 length);
 
 void MenuDrawListedItemDescription(s32 bank, s32 index) {
-    MenuDrawItemDescription(D_00237398[bank * 256 + index], 0);
+    MenuDrawItemDescription(gMenuEntryLists[bank * 256 + index], 0);
 }
 
 void MenuDrawItemHelp(s32 row, s32 page) {

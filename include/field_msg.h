@@ -164,17 +164,17 @@ typedef struct {
 #define PAD_UP 0x10
 #define PAD_DOWN 0x20
 
-extern MsgState D_00236CC0;
-extern MsgWindow D_00236CE8;
+extern MsgState gMsgState;
+extern MsgWindow gMsgWindow;
 extern MsgChannel D_00236D28[MSG_CHANNELS];
 
 extern MsgBox D_00236CD0[2];
 extern MsgPortrait D_00236D10[MSG_PORTRAITS];
 
-#define gMsg D_00236CC0
+#define gMsg gMsgState
 #define gBoxes D_00236CD0
 #define gPortraits D_00236D10
-#define gWin D_00236CE8
+#define gWin gMsgWindow
 #define gChannels D_00236D28
 
 s32 EvtScnrFlagGet(s32 flag);

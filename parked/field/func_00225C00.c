@@ -17,7 +17,7 @@ typedef struct  {
 } S225C00Setting;
 extern u8 *D_00236E44;
 extern s32 D_002395A4;
-extern s32 D_0023A3D4;
+extern s32 gFieldWorkBuffer;
 extern s32 D_0023B290;
 extern f32 D_0023B298;
 extern f32 D_0023B29C;
@@ -47,8 +47,8 @@ void func_00225C00(s32 arg0) {
     D_0023B2B4 = 16;
     D_0023B2A0 = 0.25f;
     D_0023B290 = 1;
-    D_00249784 = (S225C00File *) D_0023A3D4;
-    FileChunkParse(arg0, D_002395A4, D_0023A3D4);
+    D_00249784 = (S225C00File *) gFieldWorkBuffer;
+    FileChunkParse(arg0, D_002395A4, gFieldWorkBuffer);
     chunk = D_00249784->chunks;
     index = D_00236E44[0];
     end = chunk + D_00249784->count;

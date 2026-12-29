@@ -57,7 +57,7 @@ PartyMember *func_001CEE38(s32 index);
 void func_001DBF20(s32 on);
 void func_001F5AF0(s32 on);
 s32 func_001F5B00(void);
-void func_0020CF50(s32 arg0);
+void PartyAddMember(s32 arg0);
 void func_0020D130(s32 arg0);
 
 void DebugPartyPage(void) {
@@ -194,7 +194,7 @@ void DebugPartyPage(void) {
             }
             if (gFieldPad->pressed & 2) {
                 if (D_00236648) {
-                    func_0020CF50(D_00236644);
+                    PartyAddMember(D_00236644);
                     EvtScnrFlagSet((u16)(D_00236644 + 0x7FF), 1);
                 } else {
                     func_0020D130(D_00236644);

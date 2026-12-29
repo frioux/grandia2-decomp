@@ -7,7 +7,7 @@ extern s32 D_00236B14; /* address shown, within the low 16 MB */
 extern s32 D_00245A24; /* digit being changed */
 extern char *D_00245A28;
 extern char D_0023DA50[];
-extern char *D_0023A3D4;
+extern char *gFieldWorkBuffer;
 
 /* "MEMORY": a hex and character dump, 24 lines of 8 bytes. The address is the
  * Dreamcast's main RAM. */
@@ -15,7 +15,7 @@ void DebugMemoryPage(void) {
     s32 p;
     s32 i;
 
-    D_00245A28 = D_0023A3D4;
+    D_00245A28 = gFieldWorkBuffer;
     njPrintC(0xA0002, STR_0023DA70);
     if (gFieldPad->held & 0x200) {
         if (gFieldPad->pressed & 0x40) {

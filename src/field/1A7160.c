@@ -8,8 +8,8 @@ typedef struct {
 } Member;
 
 extern s32 gMenuState[];
-extern s32 D_002373A0[];
-extern s32 D_0023739C;
+extern s32 gMenuMembers[];
+extern s32 gMenuMemberCount;
 extern u16 gMenuPage;
 extern Member *gMembers;
 
@@ -23,7 +23,7 @@ void func_001C00E0(s32 a, s32 b, s32 c);
 void func_001A7160(void) {
     s32 cursor = gMenuState[0x48 / 4];
     s32 tab = gMenuState[0x4C / 4];
-    s32 id = D_002373A0[cursor];
+    s32 id = gMenuMembers[cursor];
     Member *m = gMembers;
 
     m += id;
@@ -45,13 +45,13 @@ void func_001A7160(void) {
                 cursor--;
             }
             if (cursor < 0) {
-                cursor = D_0023739C - 1;
+                cursor = gMenuMemberCount - 1;
             }
-            if (cursor >= D_0023739C) {
+            if (cursor >= gMenuMemberCount) {
                 cursor = 0;
             }
             if (gFieldPad->pressed & 0xC0) {
-                if (D_0023739C >= 2) {
+                if (gMenuMemberCount >= 2) {
                     MsgPlaySound(1);
                     func_001C00E0(0, 3, 2);
                     func_001C0000(0, 2, 1);
@@ -74,15 +74,15 @@ void func_001A7160(void) {
                 cursor++;
             }
             if (cursor < 0) {
-                cursor = D_0023739C - 1;
+                cursor = gMenuMemberCount - 1;
             }
-            if (cursor >= D_0023739C) {
+            if (cursor >= gMenuMemberCount) {
                 cursor = 0;
             }
             if (gFieldPad->pressed & 0x30000) {
-                if (D_0023739C >= 2) {
+                if (gMenuMemberCount >= 2) {
                     MsgPlaySound(1);
-                    id = D_002373A0[cursor];
+                    id = gMenuMembers[cursor];
                     m = gMembers;
                     m += id;
                     if (tab == 0) {

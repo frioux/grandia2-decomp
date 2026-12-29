@@ -38,11 +38,11 @@ typedef struct {
 
 extern Windows D_00240238;
 extern s32 gMenuState[];
-extern s32 D_0023739C;
-extern s32 D_002373A0[];
-extern s32 D_002373C0[];
+extern s32 gMenuMemberCount;
+extern s32 gMenuMembers[];
+extern s32 gMenuMemberStates[];
 extern u32 D_002373E4;
-extern s32 D_002378C0;
+extern s32 gMenuFrame;
 extern Member *gMembers;
 extern Row *D_0023A380;
 extern Screen *gMovingWindows;
@@ -87,14 +87,14 @@ void func_001AE5A0(void) {
     row = gMenuState[0x1C / 4];
     m = gMembers;
     who = gMenuState[0x18 / 4];
-    id = D_002373A0[who];
+    id = gMenuMembers[who];
     other = gMenuState[0x20 / 4];
-    id2 = D_002373A0[other];
+    id2 = gMenuMembers[other];
     m2 = m;
     m += id;
-    state = D_002373C0[who];
+    state = gMenuMemberStates[who];
     m2 += id2;
-    state2 = D_002373C0[other];
+    state2 = gMenuMemberStates[other];
     sprite.tlist = &gMenuTexList;
     sprite.tanim = D_00237B80;
     sprite.ang = 0;
@@ -106,7 +106,7 @@ void func_001AE5A0(void) {
             func_001BBD20(1, windows.window[0].x, windows.window[0].y - 56.0f);
             func_001BBC70(D_00237B80, 1, windows.window[0].x + 48.0f, (windows.window[0].y - 48.0f) - 4.0f);
             func_001BBC70(D_00237B80, 2, windows.window[0].x + 24.0f, windows.window[0].y);
-            func_001BBCC8(D_00241DF0, 2, (who * 148.0f) + 40.0f, 120.0f - __builtin_fabsf((D_002378C0 % 24) - 12.0f));
+            func_001BBCC8(D_00241DF0, 2, (who * 148.0f) + 40.0f, 120.0f - __builtin_fabsf((gMenuFrame % 24) - 12.0f));
             func_001BBCC8(D_00241D60, state, screen->members.window.x, screen->members.window.y - 48.0f);
             func_001BBCC8(D_00237FC0, state, screen->members.window.x + 32.0f, screen->members.window.y - 48.0f);
             func_001B97F0(id, screen->members.window.x + 24.0f, screen->members.window.y);
@@ -115,9 +115,9 @@ void func_001AE5A0(void) {
         case 0x1100:
             func_001BBD20(1, 32.0f, 40.0f);
             func_001BBC70(D_00237B80, 1, 70.0f, 44.0f);
-            if (D_0023739C > 1) {
-            func_001BBCC8(D_00241DF0, 0, (screen->skills.window.x - 24.0f) - __builtin_fabsf((D_002378C0 % 24) - 12.0f), screen->skills.window.y - 56.0f);
-            func_001BBCC8(D_00241DF0, 1, (screen->skills.window.x + 96.0f) + __builtin_fabsf((D_002378C0 % 24) - 12.0f), screen->skills.window.y - 56.0f);
+            if (gMenuMemberCount > 1) {
+            func_001BBCC8(D_00241DF0, 0, (screen->skills.window.x - 24.0f) - __builtin_fabsf((gMenuFrame % 24) - 12.0f), screen->skills.window.y - 56.0f);
+            func_001BBCC8(D_00241DF0, 1, (screen->skills.window.x + 96.0f) + __builtin_fabsf((gMenuFrame % 24) - 12.0f), screen->skills.window.y - 56.0f);
         }
             place.mode = 0;
             place.x = screen->skills.window.x;
@@ -161,10 +161,10 @@ void func_001AE5A0(void) {
         }
         while (0);
             if (row >= 6) {
-            func_001BBCC8(D_00241DF0, 4, (screen->list.window.x - 24.0f) - __builtin_fabsf((D_002378C0 % 24) - 12.0f), screen->list.window.y + (screen->list.window.width / 2));
+            func_001BBCC8(D_00241DF0, 4, (screen->list.window.x - 24.0f) - __builtin_fabsf((gMenuFrame % 24) - 12.0f), screen->list.window.y + (screen->list.window.width / 2));
         }
             if ((m->egg != 0) && ((row / 6) < 3)) {
-            func_001BBCC8(D_00241DF0, 5, (screen->list.window.x + screen->list.window.width) + __builtin_fabsf((D_002378C0 % 24) - 12.0f), screen->list.window.y + (screen->list.window.width / 2));
+            func_001BBCC8(D_00241DF0, 5, (screen->list.window.x + screen->list.window.width) + __builtin_fabsf((gMenuFrame % 24) - 12.0f), screen->list.window.y + (screen->list.window.width / 2));
         }
             func_001B8C08();
             if (D_002373E4 & 0x40) {
@@ -192,9 +192,9 @@ void func_001AE5A0(void) {
             func_001BBCC8(D_00237FC0, state2, screen->members.window.x + 32.0f, screen->members.window.y - 48.0f);
             func_001B97F0(id2, screen->members.window.x + 24.0f, screen->members.window.y);
             func_001B9CB8(m2, screen->members.window.x + 24.0f, screen->members.window.y + 72.0f);
-            func_001BBCC8(D_00241DF0, 2, (other * 148.0f) + 40.0f, 120.0f - __builtin_fabsf((D_002378C0 % 24) - 12.0f));
+            func_001BBCC8(D_00241DF0, 2, (other * 148.0f) + 40.0f, 120.0f - __builtin_fabsf((gMenuFrame % 24) - 12.0f));
             if (gMenuPage == 0x1120) {
-            for (i = 0; i < D_0023739C; i++) {
+            for (i = 0; i < gMenuMemberCount; i++) {
                 if (i != other) {
                     func_001BBCC8(D_00241DF0, 2, (i * 148.0f) + 40.0f, 120.0f);
                 }

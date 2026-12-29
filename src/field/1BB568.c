@@ -21,13 +21,13 @@ typedef struct {
     s32 step;
 } FieldState;
 
-extern u16 D_00236CC0;
+extern u16 gMsgState;
 extern MapArrow D_002381D0[8];
 extern NJS_TEXANIM D_002410B8[];
 extern NJS_TEXLIST gMenuTexList;
 extern FieldState gMenuState;
 extern u16 gMenuPage;
-extern s32 D_002378C0;
+extern s32 gMenuFrame;
 
 /* draws the map's arrows, each pointing its way and bobbing */
 void func_001BB568(void) {
@@ -35,7 +35,7 @@ void func_001BB568(void) {
     NJS_TEXANIM *anim;
     s32 i;
 
-    if (D_00236CC0 == 0xFFFF) {
+    if (gMsgState == 0xFFFF) {
         return;
     }
     sprite.tlist = &gMenuTexList;
@@ -71,11 +71,11 @@ void func_001BB568(void) {
         anim = &D_002410B8[D_002381D0[i].kind];
         sprite.p.x = D_002381D0[i].x;
         if (D_002381D0[i].bob == 1) {
-            sprite.p.x += __builtin_fabsf(D_002378C0 % anim->sx - (anim->sx >> 1));
+            sprite.p.x += __builtin_fabsf(gMenuFrame % anim->sx - (anim->sx >> 1));
         }
         sprite.p.y = D_002381D0[i].y;
         if (D_002381D0[i].bob == 0) {
-            sprite.p.y += __builtin_fabsf(D_002378C0 % anim->sy - (anim->sy >> 1));
+            sprite.p.y += __builtin_fabsf(gMenuFrame % anim->sy - (anim->sy >> 1));
         }
         switch (D_002381D0[i].kind) {
         case 0:

@@ -10,7 +10,7 @@ typedef struct {
 } Scroll1C60A0;
 
 extern s32 D_00246C30;
-extern Scroll1C60A0 D_00246C38;
+extern Scroll1C60A0 gMenuScroll;
 extern void func_00222518(f32 *a, f32 *b);
 extern s32 func_001C6968(void);
 extern void func_001C6300(void);
@@ -67,14 +67,14 @@ void func_001C60A0(void) {
     f32 pad[4];
 
     if (D_00246C30 != 0) {
-        if (D_00246C38.x == D_00246C38.toX && D_00246C38.y == D_00246C38.toY) {
+        if (gMenuScroll.x == gMenuScroll.toX && gMenuScroll.y == gMenuScroll.toY) {
             func_00222518(&pad[0], &pad[1]);
             if (pad[1] == 0.0f) {
                 draw = func_001C6968();
             }
         } else {
-            if (D_00246C38.x < D_00246C38.toX || D_00246C38.toX < D_00246C38.x) {
-                delta[0] = D_00246C38.toX - D_00246C38.x;
+            if (gMenuScroll.x < gMenuScroll.toX || gMenuScroll.toX < gMenuScroll.x) {
+                delta[0] = gMenuScroll.toX - gMenuScroll.x;
                 if (delta[0] > 0.0f) {
                     step[0] = -6.0f;
                     if (delta[0] < -step[0]) {
@@ -89,8 +89,8 @@ void func_001C60A0(void) {
             } else {
                 step[0] = 0;
             }
-            if (D_00246C38.y < D_00246C38.toY || D_00246C38.toY < D_00246C38.y) {
-                delta[1] = D_00246C38.toY - D_00246C38.y;
+            if (gMenuScroll.y < gMenuScroll.toY || gMenuScroll.toY < gMenuScroll.y) {
+                delta[1] = gMenuScroll.toY - gMenuScroll.y;
                 if (delta[1] > 0.0f) {
                     step[1] = -6.0f;
                     if (delta[1] < -step[1]) {
@@ -112,8 +112,8 @@ void func_001C60A0(void) {
                     step[0] *= 0.5f;
                 }
             }
-            D_00246C38.x -= step[0];
-            D_00246C38.y -= step[1];
+            gMenuScroll.x -= step[0];
+            gMenuScroll.y -= step[1];
         }
         if (draw == 1) {
             func_001C6300();
@@ -177,8 +177,8 @@ void func_001C6300(void) {
         } else {
             anims.anim[1].texid = i;
         }
-        sprite.p.x = D_00238490[ScriptVarRead(1, 0x102) & 0xF][*list][0] - D_00246C38.x;
-        sprite.p.y = D_00238490[ScriptVarRead(1, 0x102) & 0xF][*list][1] - D_00246C38.y;
+        sprite.p.x = D_00238490[ScriptVarRead(1, 0x102) & 0xF][*list][0] - gMenuScroll.x;
+        sprite.p.y = D_00238490[ScriptVarRead(1, 0x102) & 0xF][*list][1] - gMenuScroll.y;
         ((void (*)(NJS_SPRITE *, s32, f32, u32))*(s32 *)njDrawSprite2DSlot)(&sprite, 1, -16.0f, 0x20);
     }
 

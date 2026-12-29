@@ -16,7 +16,7 @@ typedef struct {
     s64 d;
 } Args160AD0;
 
-void func_00235680(s64 value) {
+void __negdf2(s64 value) {
     s64 in = value;
     Num160A98 n;
 

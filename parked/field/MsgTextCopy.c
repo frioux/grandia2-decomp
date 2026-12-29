@@ -18,7 +18,7 @@ s32 MsgTextCopy(u16 id, char *out, s32 boxed)
   start = (u8 *) (-1);
   if (message != start)
   {
-    D_00236CE8.flags &= ~0x0008;
+    gMsgWindow.flags &= ~0x0008;
     script = func_001932F0(message);
     if ((*script) < 3)
     {

@@ -21,7 +21,7 @@ typedef struct  {
     f32 dy;
 } S23B2F8;
 extern S23B2F8 D_0023B2F8[];
-extern S22A810Vert *D_0023A3D4;
+extern S22A810Vert *gFieldWorkBuffer;
 
 void func_00229D58(S22A810 *gauge) {
     S22A810Vert *v;
@@ -34,7 +34,7 @@ void func_00229D58(S22A810 *gauge) {
     f32 by = D_0023B2F8[row].dy;
     f32 left = 0.0f;
     f32 top;
-    v = D_0023A3D4;
+    v = gFieldWorkBuffer;
     if (640.0f <= width) {
         width = 640.0f;
         gauge->state = 2;

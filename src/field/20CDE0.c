@@ -3,7 +3,7 @@
 extern s16 func_001CBB58(void);
 extern s32 func_001CEE38(s32);
 
-s32 func_0020CDE0(s32 arg0) {
+s32 PartyHasMember(s32 arg0) {
     s16 temp_v0;
     s32 temp_v0_2;
     s32 var_s0;
@@ -67,14 +67,14 @@ extern s32 D_00248728;
 extern void func_002093F8(Area *);
 extern s32 func_0020BB40(s32);
 extern void func_0020CBE0(void);
-extern s32 func_0020CF50(s32);
+extern s32 PartyAddMember(s32);
 extern void func_0020D130(s32);
 extern Slot *func_0020D248(s32);
 extern void func_00234088(s32, s32);
 extern s32 func_00234278(s32);
 
 /* swaps the party member shown in place of another, keeping its position */
-s32 func_0020CE58(s32 from, s32 to) {
+s32 PartySwapMember(s32 from, s32 to) {
     Slot *slot = func_0020D248(from);
 
     if (slot == 0) {
@@ -93,7 +93,7 @@ s32 func_0020CE58(s32 from, s32 to) {
         z = model->z;
         func_0020D130(from);
         func_0020CBE0();
-        func_0020CF50(to);
+        PartyAddMember(to);
         func_00234088(D_00248724, D_00248728);
         slot = func_0020D248(to);
         func_002093F8(&D_00239F20[func_0020BB40(to)]);
@@ -148,8 +148,8 @@ extern s32 D_0023A88C;
 extern s32 func_0020CCB0(s32);
 extern Vec *func_001CF4E8(s32, s32);
 
-s32 func_0020CF50(s32 id) {
-    s32 result = func_0020CDE0(id);
+s32 PartyAddMember(s32 id) {
+    s32 result = PartyHasMember(id);
     s32 index;
     Member *member;
     s32 count;

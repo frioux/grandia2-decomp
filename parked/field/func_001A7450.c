@@ -9,8 +9,8 @@ typedef struct {
 } ItemSlot;
 
 extern s32 gMenuState[];
-extern s32 D_002373A0[];
-extern s32 D_0023739C;
+extern s32 gMenuMembers[];
+extern s32 gMenuMemberCount;
 extern u32 D_002373E4;
 extern u16 gMenuPage;
 extern u8 *D_0023A380;
@@ -28,9 +28,9 @@ void MenuDrawSkills(s32 id, s32 a);
 void func_001A5818(s32 id, s32 a, s32 b);
 void func_001C0000(s32 a, s32 b, s32 c);
 void func_001C00E0(s32 a, s32 b, s32 c);
-s32 func_001C9C00(s16 id, s16 line);
-s32 func_001C9D80(s16 id, s16 line);
-s32 func_001C9F40(s16 id, s16 line);
+s32 SkillBookLevelUp(s16 id, s16 line);
+s32 SkillBookLearnMagic(s16 id, s16 line);
+s32 MemberSkillLevelUp(s16 id, s16 line);
 
 void func_001A7450(void) {
     s32 member;
@@ -54,7 +54,7 @@ void func_001A7450(void) {
     oldOther = other;
     oldThird = third;
     member = gMenuState[0x18];
-    id = D_002373A0[member];
+    id = gMenuMembers[member];
     slots = (ItemSlot *)(D_0023A380 + (id * 0x18 + 0x18));
 
     switch (gMenuPage) {
@@ -89,16 +89,16 @@ void func_001A7450(void) {
                 MsgPlaySound(1);
             }
             if (member < 0) {
-                member = D_0023739C - 1;
+                member = gMenuMemberCount - 1;
             }
-            if (member >= D_0023739C) {
+            if (member >= gMenuMemberCount) {
                 member = 0;
             }
         }
         break;
     case 0x4010:
         if (gFieldPad->pressed & 4) {
-            if (func_001C9F40(id, line) == 1) {
+            if (MemberSkillLevelUp(id, line) == 1) {
                 MsgPlaySound(0xD);
                 MenuDrawSkills(id, 4);
                 D_002467FC = 0;
@@ -126,15 +126,15 @@ void func_001A7450(void) {
                 member--;
             }
             if (member < 0) {
-                member = D_0023739C - 1;
+                member = gMenuMemberCount - 1;
             }
-            if (member >= D_0023739C) {
+            if (member >= gMenuMemberCount) {
                 member = 0;
             }
             if (gFieldPad->pressed & 0x30000) {
-                if (D_0023739C >= 2) {
+                if (gMenuMemberCount >= 2) {
                     MsgPlaySound(1);
-                    id = D_002373A0[member];
+                    id = gMenuMembers[member];
                     slots = (ItemSlot *)(D_0023A380 + (id * 0x18 + 0x18));
                     do {
                     } while (0);
@@ -171,7 +171,7 @@ void func_001A7450(void) {
                 MsgPlaySound(1);
                 D_002373E4 |= 0x80;
             } else if (gFieldPad->pressed & 0x30000) {
-                if (D_0023739C >= 2) {
+                if (gMenuMemberCount >= 2) {
                     D_002373E4 |= 8;
                 }
             }
@@ -223,7 +223,7 @@ void func_001A7450(void) {
         break;
     case 0x4110:
         if (gFieldPad->pressed & 4) {
-            if (func_001C9D80(D_00246908[other], line2) == 1) {
+            if (SkillBookLearnMagic(D_00246908[other], line2) == 1) {
                 MsgPlaySound(0xD);
                 func_001A5818(D_00246908[other], 0, 4);
             } else {
@@ -319,7 +319,7 @@ void func_001A7450(void) {
         break;
     case 0x4210:
         if (gFieldPad->pressed & 4) {
-            if (func_001C9C00(D_002468C0[third], line3) == 1) {
+            if (SkillBookLevelUp(D_002468C0[third], line3) == 1) {
                 MsgPlaySound(0xD);
                 MenuDrawSlotColumn(D_002468C0[third], line3 / 6, 4, -1);
             } else {

@@ -40,7 +40,7 @@ extern void SndLoadGroupBank(s32);
 extern void func_001C6040(void);
 extern void func_001CBC70(void);
 extern void func_001D3CF8(void);
-extern void func_001D3D40(void);
+extern void FrameListsReset(void);
 extern void func_001D3DE0(s32);
 extern void func_001D5458(void);
 extern void func_001DB810(void);
@@ -127,7 +127,7 @@ s32 FieldMapUnload(void) {
     func_001FCF30();
     func_0020B7F8();
     func_0020DBD0();
-    func_001D3D40();
+    FrameListsReset();
     func_00233AB0();
     func_00233A28();
     func_001FF168();

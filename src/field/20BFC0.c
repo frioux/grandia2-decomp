@@ -8,7 +8,7 @@ extern s32 func_00207950();
 extern void *func_00209950();
 extern s32 func_0020BBF0();
 extern s32 func_0020BCE8();
-extern s32 func_0020CDE0();
+extern s32 PartyHasMember();
 extern s32 D_0023A34C;
 extern s32 D_0023A8C0;
 extern s32 D_248580;
@@ -29,7 +29,7 @@ void func_0020BFC0(s32 arg0, s32 arg1, s32 arg2) {
     (*((s32 (**)(void *, s32 *)) func_0029C1D0Slot))(sp, STR_00244E88);
     func_00255838(D_0023A34C);
     func_00207950(0x82, sp, &D_248700, 3);
-    if (((arg1 == 3) && (func_0020CDE0(2) != 0)) && (func_002075C0(0x19, 3, 1) != 0)) {
+    if (((arg1 == 3) && (PartyHasMember(2) != 0)) && (func_002075C0(0x19, 3, 1) != 0)) {
         SndLoadFieldBank();
     } else {
         SndLoadCommonBank(arg1);

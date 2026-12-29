@@ -33,8 +33,8 @@ typedef struct  {
 extern s8 *D_0023A380;
 extern Purse1C6DE8 *D_0023A3A8;
 extern Skill1C6DE8 *D_0023A37C;
-extern s32 D_0023739C;
-extern s32 D_002373A0[];
+extern s32 gMenuMemberCount;
+extern s32 gMenuMembers[];
 extern void func_001C7DE8(s32 who, Gain1C6DE8 *gain);
 
 void func_001C6DE8(Effect1C6DE8 *e, s32 who) {
@@ -138,9 +138,9 @@ void func_001C6DE8(Effect1C6DE8 *e, s32 who) {
         }
             break;
         case 3:
-            for (i = 0; i < D_0023739C; i++) {
-            func_001C7DE8(D_002373A0[i], &gain);
-            if (D_002373A0[i] == 3) {
+            for (i = 0; i < gMenuMemberCount; i++) {
+            func_001C7DE8(gMenuMembers[i], &gain);
+            if (gMenuMembers[i] == 3) {
                 func_001C7DE8(6, &gain);
             }
         }

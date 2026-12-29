@@ -17,7 +17,7 @@ extern s32 D_00246C24;
 extern s32 *D_00246C18;
 extern s32 *D_00246C1C;
 extern s32 D_00246C60[];
-extern f32 D_00246C38[];
+extern f32 gMenuScroll[];
 extern void MsgPlaySound(s32 id);
 extern void MsgRequest(u16 id, s32 arg1);
 extern s32 ScriptVarRead(s32 arg0, s32 var);
@@ -108,8 +108,8 @@ s32 func_001C6968(void) {
                 MsgPlaySound(4);
                 return 1;
             }
-            D_00238630[0x20] = D_00238490[ScriptVarRead(1, 0x102) & 0xF][D_00246C2C][0] - D_00246C38[0] - 0.0f + off;
-            D_00238630[0x21] = D_00238490[ScriptVarRead(1, 0x102) & 0xF][D_00246C2C][1] - D_00246C38[1] - 80.0f;
+            D_00238630[0x20] = D_00238490[ScriptVarRead(1, 0x102) & 0xF][D_00246C2C][0] - gMenuScroll[0] - 0.0f + off;
+            D_00238630[0x21] = D_00238490[ScriptVarRead(1, 0x102) & 0xF][D_00246C2C][1] - gMenuScroll[1] - 80.0f;
             MsgPlaySound(1);
             D_00238624 = 0;
             D_00238610 = 0;

@@ -48,12 +48,12 @@ typedef struct {
 
 extern Windows D_00240300;
 extern s32 gMenuState[];
-extern s32 D_002373A0[];
-extern s32 D_002373C0[];
+extern s32 gMenuMembers[];
+extern s32 gMenuMemberStates[];
 extern Member *gMembers;
 extern Screen *gMovingWindows;
 extern u16 gMenuPage;
-extern Item *D_00237398;
+extern Item *gMenuEntryLists;
 extern NJS_TEXANIM D_00237BE8[];
 extern NJS_TEXANIM D_002410E0[];
 extern NJS_TEXLIST gMenuTexList;
@@ -90,8 +90,8 @@ void func_001AF0A8(void) {
     slot = gMenuState[0x34 / 4];
     row = gMenuState[0x38 / 4];
     screen = gMovingWindows;
-    m += D_002373A0[who];
-    state = D_002373C0[who];
+    m += gMenuMembers[who];
+    state = gMenuMemberStates[who];
     switch (gMenuPage) {
         case 0x2000:
             func_001B9070();
@@ -117,7 +117,7 @@ void func_001AF0A8(void) {
             if (gMenuPage == 0x2200) {
             (*(s32 (**)(void *, void *, s32))memcpySlot)(&buf[1], m, sizeof(Member));
             func_001C9288(&buf[1], 0, 0, 0, 3);
-            func_001C8998(&buf[1], slot, D_00237398[(slot << 8) + row].id, 0);
+            func_001C8998(&buf[1], slot, gMenuEntryLists[(slot << 8) + row].id, 0);
         }
             D_00237BE8[2].texid = 1;
             for (i = 0; i < 4; i++) {

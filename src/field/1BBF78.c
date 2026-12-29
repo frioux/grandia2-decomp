@@ -11,11 +11,11 @@ typedef union {
     } c;
 } Argb8;
 
-extern volatile s32 D_002378C0; /* the frame count */
+extern volatile s32 gMenuFrame; /* the frame count */
 extern s32 func_001BEC90(f32 hue);
 extern void func_001BE3C0();
 
-#define Hue(i) (((D_002378C0 + (i) * 0x20) % 128) * (1.0f / 128.0f) * 65536.0f)
+#define Hue(i) (((gMenuFrame + (i) * 0x20) % 128) * (1.0f / 128.0f) * 65536.0f)
 
 /* a swaying, colour-cycling frame around a chosen thing */
 void func_001BBF78(s32 width, s32 height, f32 x, f32 y) {
@@ -42,10 +42,10 @@ void func_001BBF78(s32 width, s32 height, f32 x, f32 y) {
     colored[2].c.a = 0xFF;
     colored[1].c.a = 0xFF;
     colored[0].c.a = 0xFF;
-    left = x - __builtin_fabsf(D_002378C0 % 16 - 16.0f);
-    right = x + width + __builtin_fabsf(D_002378C0 % 16 - 16.0f);
-    top = y - __builtin_fabsf(D_002378C0 % 16 - 16.0f) * 0.25f;
-    bottom = y + height + __builtin_fabsf(D_002378C0 % 16 - 16.0f) * 0.25f;
+    left = x - __builtin_fabsf(gMenuFrame % 16 - 16.0f);
+    right = x + width + __builtin_fabsf(gMenuFrame % 16 - 16.0f);
+    top = y - __builtin_fabsf(gMenuFrame % 16 - 16.0f) * 0.25f;
+    bottom = y + height + __builtin_fabsf(gMenuFrame % 16 - 16.0f) * 0.25f;
     poly.p[0].y = poly.p[1].y = top;
     poly.p[1].x = poly.p[2].x = right;
     poly.p[0].x = poly.p[3].x = left;

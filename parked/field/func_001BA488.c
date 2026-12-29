@@ -54,7 +54,7 @@ extern NJS_TEXANIM D_002414A8[];
 extern NJS_TEXANIM D_002410E0[];
 extern u16 gMenuPage;
 extern s32 ScriptVarCompare(u8 width, u16 offset, u32 value, u8 op);
-extern f32 func_001CA070(s32 member, s32 arg);
+extern f32 WornItemCostRate(s32 member, s32 arg);
 extern s32 func_001BE7E0(s32 value, f32 pri, NJS_SPRITE *sprite, s32 arg2, u8 digits);
 extern void func_001BE838(NJS_SPRITE *sprite, Number *number);
 
@@ -137,7 +137,7 @@ void func_001BA488(RowPos *pos, s32 member, s32 slot) {
     sprite.p.x = pos->x + 240.0f;
     sprite.p.y = pos->y;
     if ((gMenuPage & 0xF000) == 0x4000) {
-        func_001BE7E0((s32) floorf((info->cost * func_001CA070(member, 1)) + 0.001f), -16.0f, &sprite, 1, 2);
+        func_001BE7E0((s32) floorf((info->cost * WornItemCostRate(member, 1)) + 0.001f), -16.0f, &sprite, 1, 2);
     } else {
         func_001BE7E0(info->cost, -16.0f, &sprite, 1, 2);
     }

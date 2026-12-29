@@ -48,7 +48,7 @@ extern s32 func_002076D0(s32);
 extern void func_00213B68(void);
 extern void func_00222518(f32 *, f32 *);
 extern Pad *gFieldPad;
-extern u16 D_00236CC0;
+extern u16 gMsgState;
 extern u8 D_00237168[];
 extern u8 gFieldMenuOpen;
 extern u16 gMenuPage;
@@ -100,8 +100,8 @@ s32 FieldStatePlay(void) {
             if (gFieldMenuOpen != 0) {
                 goto menu;
             }
-            if (D_00236CC0 != 0xFFFF) {
-                if ((D_00236CC0 & 0xF000) != 0xE000) {
+            if (gMsgState != 0xFFFF) {
+                if ((gMsgState & 0xF000) != 0xE000) {
                     goto open;
                 }
                 MsgBoxesClose();

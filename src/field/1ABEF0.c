@@ -7,7 +7,7 @@ typedef struct {
 } Skill;
 
 extern s32 gMenuState[];
-extern s32 D_002373A0[];
+extern s32 gMenuMembers[];
 extern Skill *gMembers;
 extern s32 D_00238784;
 extern s32 D_002387A0[];
@@ -25,7 +25,7 @@ void MenuDrawEquipment(s32 id, s32 line);
 void MenuDrawMemberSets(s32 id, s32 line, s32 kind);
 
 void func_001ABEF0(void) {
-    s32 id = D_002373A0[gMenuState[0x12]];
+    s32 id = gMenuMembers[gMenuState[0x12]];
     s32 other = gMenuState[0x13];
     Skill *skill = gMembers;
     s32 i;

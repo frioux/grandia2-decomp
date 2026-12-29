@@ -21,7 +21,7 @@ typedef struct  {
     s32 dstY;
     s32 bufWidth;
 } Transfer;
-extern u8 D_00236CE8;
+extern u8 gMsgWindow;
 extern s32 gTextWork;
 extern s32 D_00236E7C;
 extern s32 D_00236E80;
@@ -60,7 +60,7 @@ void TextUploadRect(Line *line) {
     } else {
         (*((s32 (**)(s32, s32, s32, Transfer *)) njReLoadRectangleTexturePartNumSlot))(line->dest, gTextWork, 0x40000000, &t);
     }
-    if ((D_00236CE8 != 0xFF) && (!(D_00237292 & 2))) {
+    if ((gMsgWindow != 0xFF) && (!(D_00237292 & 2))) {
         t.width = 0x20;
         t.height = 0x48;
         t.srcX = 0;

@@ -7,7 +7,7 @@ typedef struct {
     s32 unk50;
 } Entry178E58;
 
-extern Entry178E58 *func_00179FA8(s32);
+extern Entry178E58 *CardGetPort(s32);
 extern s32 func_001852C8();
 
 void func_00178E58(void) {
@@ -27,7 +27,7 @@ void func_00178E58(void) {
         (*(s32 (**)(s32, char *))njPrintCSlot)(0x140002, STR_0018CB60);
         i = 0;
         do {
-            n = func_00179FA8(i)->unk50;
+            n = CardGetPort(i)->unk50;
             id = (i + 3) | 0x140000;
             i++;
             (*(s32 (**)(s32, char *, s32))njPrintSlot)(id, STR_0018CB70, n);

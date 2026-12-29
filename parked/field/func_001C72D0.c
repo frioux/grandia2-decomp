@@ -50,8 +50,8 @@ extern Purse *D_0023A3A8;
 extern Party *gSaveData;
 extern Member *gMembers;
 extern u16 gMenuPage;
-extern s32 D_0023739C;
-extern s32 D_002373A0[];
+extern s32 gMenuMemberCount;
+extern s32 gMenuMembers[];
 extern s32 func_001C7298(s32 left);
 extern void func_001C9288(Member *member, s16 slot, s32 item, s16 level, s32 mode);
 
@@ -69,8 +69,8 @@ void func_001C72D0(s32 all) {
         return;
     }
     if (all) {
-        for (i = 0; i < D_0023739C; i++) {
-            D_0023A3A8->gain[D_002373A0[i]].shown = 0;
+        for (i = 0; i < gMenuMemberCount; i++) {
+            D_0023A3A8->gain[gMenuMembers[i]].shown = 0;
         }
     }
     if (D_0023A3A8->flags == 0) {
@@ -132,11 +132,11 @@ void func_001C72D0(s32 all) {
     if (!(D_0023A3A8->flags & 0x7F)) {
         return;
     }
-    count = D_0023739C;
-    for (i = 0; i < D_0023739C; i++) {
-        list[i] = D_002373A0[i];
-        if (D_002373A0[i] == 3) {
-            list[D_0023739C] = 6;
+    count = gMenuMemberCount;
+    for (i = 0; i < gMenuMemberCount; i++) {
+        list[i] = gMenuMembers[i];
+        if (gMenuMembers[i] == 3) {
+            list[gMenuMemberCount] = 6;
             count++;
         }
     }

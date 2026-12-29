@@ -29,14 +29,14 @@ extern void func_001C3388(u32 preset);
 extern void func_001C3698(u32 preset);
 extern u8 *gTextWork;
 extern u8 *gTextTexInfo;
-extern s32 D_002378C0;
+extern s32 gMenuFrame;
 extern s8 D_00238488;
 extern NJS_TEXLIST gMenuTextTexList;
 extern TexName gMenuTextTexNames[];
 extern u8 *D_0023A3A8;
 extern u8 *gMovingWindows;
 extern u8 *D_00246BC0;
-extern u8 *D_00246C0C;
+extern u8 *gMenuItemLists;
 extern u8 *D_00246C10;
 
 /* the steps of opening the shop, one a frame; true when it is open */
@@ -47,7 +47,7 @@ s32 func_001C13A8(void) {
     switch (D_00238488) {
     case 2:
         func_001A1E50(0x10);
-        D_002378C0 = 0;
+        gMenuFrame = 0;
         MenuBuildPartyOrder();
         TextFill(gTextWork, 0, 0x20000);
         for (i = 0; i < 2; i++) {
@@ -81,7 +81,7 @@ s32 func_001C13A8(void) {
         sysMemset(D_00246C10, 0, 0x1680);
         sysMemset(&D_00246BC8, 0, 0x30);
         p = D_00246C10;
-        D_00246C0C = p;
+        gMenuItemLists = p;
         p += 0x1400;
         D_0023A3A8 = p;
         p += 0xE0;

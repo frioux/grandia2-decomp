@@ -4,7 +4,7 @@
 
 extern s32 gDebugScenarioCursor;
 extern s32 gDebugScenarioPage;
-extern s32 D_00236B38;
+extern s32 gDebugCursorRow;
 extern char D_0023DB30[]; /* the cursor mark */
 
 void DebugScenarioSelect(void) {
@@ -22,7 +22,7 @@ void DebugScenarioSelect(void) {
             gDebugScenarioCursor = 4;
         }
         if (gFieldPad->pressed & 0x10000) {
-            D_00236B38 = 0;
+            gDebugCursorRow = 0;
             gDebugScenarioPage = gDebugScenarioCursor + 1;
         }
     }
@@ -44,9 +44,9 @@ typedef struct {
 
 extern u16 D_00236B24;
 extern s8 D_00236B26;
-extern s32 D_00236B38;
+extern s32 gDebugCursorRow;
 extern s8 D_00236B3C;
-extern u16 D_00236CC0;
+extern u16 gMsgState;
 extern u16 D_0023728C;
 extern u16 D_0023728E;
 extern s32 gDebugScenarioPage;
@@ -71,7 +71,7 @@ void func_00184320(void) {
         if (gFieldPad->pressed & 0x40) {
             D_00236B26++;
         }
-        if (D_00236B38 == 1) {
+        if (gDebugCursorRow == 1) {
             if (D_00236B26 < 0) {
                 D_00236B26 = 0;
             }
@@ -88,36 +88,36 @@ void func_00184320(void) {
         }
         if (gFieldPad->pressed & 2) {
             gFieldPad->pressed &= ~2;
-            D_00236B38++;
+            gDebugCursorRow++;
         }
-        if (D_00236B38 < 0) {
-            D_00236B38 = 3;
+        if (gDebugCursorRow < 0) {
+            gDebugCursorRow = 3;
         }
-        if (D_00236B38 >= 4) {
-            D_00236B38 = 0;
+        if (gDebugCursorRow >= 4) {
+            gDebugCursorRow = 0;
         }
-        if (D_00236B38 == 0) {
+        if (gDebugCursorRow == 0) {
             if (gFieldPad->pressed & 0x20) {
                 D_00236B24 -= 1 << (D_00236B26 * 4);
             }
             if (gFieldPad->pressed & 0x10) {
                 D_00236B24 += 1 << (D_00236B26 * 4);
             }
-        } else if (D_00236B38 == 3) {
+        } else if (gDebugCursorRow == 3) {
             if (gFieldPad->pressed & 0x20) {
                 D_0023728C -= 1 << (D_00236B26 * 4);
             }
             if (gFieldPad->pressed & 0x10) {
                 D_0023728C += 1 << (D_00236B26 * 4);
             }
-        } else if (D_00236B38 == 2) {
+        } else if (gDebugCursorRow == 2) {
             if (gFieldPad->pressed & 0x20) {
                 D_0023728E -= 1 << (D_00236B26 * 4);
             }
             if (gFieldPad->pressed & 0x10) {
                 D_0023728E += 1 << (D_00236B26 * 4);
             }
-        } else if (D_00236B38 == 1) {
+        } else if (gDebugCursorRow == 1) {
             switch (D_00236B26) {
             case 0:
                 step = 1;
@@ -166,7 +166,7 @@ void func_00184320(void) {
     njPrint(0x1000B, STR_0023DC18, value);
     njPrint(0x1000C, STR_0023DC28, D_00236B24);
     njPrintColor(0xFFC0C000);
-    njPrint(((0xF - D_00236B26) << 16) | (0xD - D_00236B38), STR_0023DC38);
+    njPrint(((0xF - D_00236B26) << 16) | (0xD - gDebugCursorRow), STR_0023DC38);
     njPrintColor(0xFFC0C000);
     switch (D_00236B3C) {
     case 0:
@@ -177,7 +177,7 @@ void func_00184320(void) {
         break;
     case 2:
         njPrintC(0x1000D, STR_0023DC58);
-        if (D_00236CC0 == 0xFFFF) {
+        if (gMsgState == 0xFFFF) {
             D_00236B3C = 3;
         }
         break;
@@ -185,7 +185,7 @@ void func_00184320(void) {
         njPrintC(0x1000D, STR_0023DC60);
         break;
     default:
-        if (D_00236CC0 == 0xFFFF) {
+        if (gMsgState == 0xFFFF) {
             D_00236B3C = 3;
         }
         break;

@@ -1,14 +1,14 @@
 #include "common.h"
-extern s32 D_0018EF90;
+extern s32 gCardBuffers;
 extern void func_001852A0(s32);
 extern void EvtScnrInputUpdate(s32);
-extern void func_0017A7E0();
+extern void CardFreeBuffers();
 
-void func_0017A7E0(void) {
-    func_001852A0(D_0018EF90);
+void CardFreeBuffers(void) {
+    func_001852A0(gCardBuffers);
 }
 
-void func_0017A7F0(s32 arg0) {
-    func_0017A7E0();
+void CardFreeAndUnmount(s32 arg0) {
+    CardFreeBuffers();
     EvtScnrInputUpdate(arg0);
 }

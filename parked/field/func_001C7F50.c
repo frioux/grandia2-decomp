@@ -44,8 +44,8 @@ typedef struct {
 extern Pack1C7F50 *gSaveData;
 extern Member1C7F50 *gMembers;
 extern Purse1C7F50 *D_0023A3A8;
-extern s32 D_0023739C;
-extern s32 D_002373A0[];
+extern s32 gMenuMemberCount;
+extern s32 gMenuMembers[];
 extern s32 func_001C9288(Member1C7F50 *member, s32 slot, s32 item, s32 column, s32 mode);
 
 s32 func_001C7F50(Effect1C7F50 *e, s32 who) {
@@ -64,9 +64,9 @@ s32 func_001C7F50(Effect1C7F50 *e, s32 who) {
         count = 1;
     } else
         if (e->scope == 3) {
-        count = D_0023739C;
+        count = gMenuMemberCount;
         for (i = 0; i < count; i++) {
-            targets[i] = D_002373A0[i];
+            targets[i] = gMenuMembers[i];
         }
     } else
         if (e->kind == 0xF) {

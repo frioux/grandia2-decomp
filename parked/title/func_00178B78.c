@@ -19,8 +19,8 @@ extern s32 D_00187B20;
 extern u8 D_00187C60[];
 extern s32 D_00187CA0;
 extern s32 D_0018BA7C;
-extern s32 func_00179F70();
-extern s32 func_0017A7E0();
+extern s32 CardExit();
+extern s32 CardFreeBuffers();
 extern s32 func_0017E408();
 extern s32 func_00183B98();
 extern void func_001852A0();
@@ -30,7 +30,7 @@ void func_00178B78(void) {
     **(volatile s32 **)0x104010 = 0;
     njSetVSyncFunction(0);
     (*(void (**)(u8 *))njReleaseTextureSlot)(D_00187C60);
-    func_0017A7E0();
+    CardFreeBuffers();
     (*(void (**)(s32))memFreeSlot)(D_0018BA7C);
     func_001852A0(D_00187B20);
     func_001852A0(D_00187AB8);
@@ -38,7 +38,7 @@ void func_00178B78(void) {
     func_00258FB8();
     IpPanelUpdate();
     func_0017E408(1);
-    func_00179F70();
+    CardExit();
     func_00183B98();
     func_0025F2C8(&D_00187AD8, &D_00187ADC);
     D_00187AE0 = func_00256D48(0);

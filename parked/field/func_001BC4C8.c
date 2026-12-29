@@ -43,7 +43,7 @@ extern s32 FieldReadState(s32 read);
 extern s32 FieldReadSectors(s32 read);
 extern void *FieldReadData();
 extern s32 FieldReadFree(s32 read);
-extern void *func_00208AE0(s32 size);
+extern void *FieldStaticAlloc32(s32 size);
 extern s32 func_001BC430(void);
 extern s32 func_001BC3B0(char *name, s32 arg1);
 
@@ -54,13 +54,13 @@ s32 func_001BC4C8(void) {
     s32 unused[8];
     switch (D_002378BC) {
         case 0:
-            D_00246A88 = (s32) func_00208AE0(0x118);
+            D_00246A88 = (s32) FieldStaticAlloc32(0x118);
             D_00246A8C = 0xA0;
             D_00246A90 = 0;
             func_001BC430();
-            D_0023A398 = (s32) func_00208AE0(0x49000);
-            gSaveData = func_00208AE0(0x678);
-            gMembers[0] = func_00208AE0(0x57C);
+            D_0023A398 = (s32) FieldStaticAlloc32(0x49000);
+            gSaveData = FieldStaticAlloc32(0x678);
+            gMembers[0] = FieldStaticAlloc32(0x57C);
             (*(void (**)(s32 *, s32, s32))memsetSlot)(gSaveData, 0, 0x678);
             (*(void (**)(s32 *, s32, s32))memsetSlot)(gMembers[0], 0, 0x57C);
             func_00255838(D_0023A354);
@@ -90,7 +90,7 @@ s32 func_001BC4C8(void) {
             if (FieldReadState(read) == 2) {
             s32 size;
             size = FieldReadSectors(read) << 11;
-            buffer = func_00208AE0(size);
+            buffer = FieldStaticAlloc32(size);
             data = FieldReadData(read);
             (*(void (**)(s32 *, void *, s32))njMemCopy32Slot)(buffer, data, size >> 5);
             FieldHeapFree(data);
@@ -104,7 +104,7 @@ s32 func_001BC4C8(void) {
             if (FieldReadState(read) == 2) {
             s32 size;
             size = FieldReadSectors(read) << 11;
-            buffer = func_00208AE0(size);
+            buffer = FieldStaticAlloc32(size);
             data = FieldReadData(read);
             (*(void (**)(s32 *, void *, s32))njMemCopy32Slot)(buffer, data, size >> 5);
             FieldHeapFree(data);
@@ -118,7 +118,7 @@ s32 func_001BC4C8(void) {
             if (FieldReadState(read) == 2) {
             s32 size;
             size = FieldReadSectors(read) << 11;
-            buffer = func_00208AE0(size);
+            buffer = FieldStaticAlloc32(size);
             data = FieldReadData(read);
             (*(void (**)(s32 *, void *, s32))njMemCopy32Slot)(buffer, data, size >> 5);
             FieldHeapFree(data);
@@ -132,7 +132,7 @@ s32 func_001BC4C8(void) {
             if (FieldReadState(read) == 2) {
             s32 size;
             size = FieldReadSectors(read) << 11;
-            buffer = func_00208AE0(size);
+            buffer = FieldStaticAlloc32(size);
             data = FieldReadData(read);
             (*(void (**)(s32 *, void *, s32))njMemCopy32Slot)(buffer, data, size >> 5);
             FieldHeapFree(data);
@@ -146,7 +146,7 @@ s32 func_001BC4C8(void) {
             if (FieldReadState(read) == 2) {
             s32 size;
             size = FieldReadSectors(read) << 11;
-            buffer = func_00208AE0(size);
+            buffer = FieldStaticAlloc32(size);
             data = FieldReadData(read);
             (*(void (**)(s32 *, void *, s32))njMemCopy32Slot)(buffer, data, size >> 5);
             FieldHeapFree(data);
@@ -160,7 +160,7 @@ s32 func_001BC4C8(void) {
             if (FieldReadState(read) == 2) {
             s32 size;
             size = FieldReadSectors(read) << 11;
-            buffer = func_00208AE0(size);
+            buffer = FieldStaticAlloc32(size);
             data = FieldReadData(read);
             (*(void (**)(s32 *, void *, s32))njMemCopy32Slot)(buffer, data, size >> 5);
             FieldHeapFree(data);
@@ -174,7 +174,7 @@ s32 func_001BC4C8(void) {
             if (FieldReadState(read) == 2) {
             s32 size;
             size = FieldReadSectors(read) << 11;
-            buffer = func_00208AE0(size);
+            buffer = FieldStaticAlloc32(size);
             data = FieldReadData();
             (*(void (**)(s32 *, void *, s32))njMemCopy32Slot)(buffer, data, size >> 5);
             FieldHeapFree(data);
@@ -191,7 +191,7 @@ s32 func_001BC4C8(void) {
             if (FieldReadState(read) == 2) {
             s32 size;
             size = FieldReadSectors(read) << 11;
-            buffer = func_00208AE0(size);
+            buffer = FieldStaticAlloc32(size);
             data = FieldReadData(read);
             (*(void (**)(s32 *, void *, s32))njMemCopy32Slot)(buffer, data, size >> 5);
             FieldHeapFree(data);
@@ -205,7 +205,7 @@ s32 func_001BC4C8(void) {
             if (FieldReadState(read) == 2) {
             s32 size;
             size = FieldReadSectors(read) << 11;
-            buffer = func_00208AE0(size);
+            buffer = FieldStaticAlloc32(size);
             (*(void (**)(s32 *, s32, s32))memsetSlot)(buffer, 0, size);
             data = FieldReadData(read);
             (*(void (**)(s32 *, void *, s32))njMemCopy32Slot)(buffer, data, size >> 5);
@@ -220,7 +220,7 @@ s32 func_001BC4C8(void) {
             if (FieldReadState(read) == 2) {
             s32 size;
             size = FieldReadSectors(read) << 11;
-            buffer = func_00208AE0(size);
+            buffer = FieldStaticAlloc32(size);
             (*(void (**)(s32 *, s32, s32))memsetSlot)(buffer, 0, size);
             data = FieldReadData(read);
             (*(void (**)(s32 *, void *, s32))njMemCopy32Slot)(buffer, data, size >> 5);
@@ -236,7 +236,7 @@ s32 func_001BC4C8(void) {
             if (FieldReadState(read) == 2) {
             s32 size;
             size = FieldReadSectors(read) << 11;
-            buffer = func_00208AE0(size);
+            buffer = FieldStaticAlloc32(size);
             (*(void (**)(s32 *, s32, s32))memsetSlot)(buffer, 0, size);
             data = FieldReadData(read);
             (*(void (**)(s32 *, void *, s32))njMemCopy32Slot)(buffer, data, size >> 5);

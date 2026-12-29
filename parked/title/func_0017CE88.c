@@ -3,10 +3,10 @@
 
 extern u8 __fixunsdfsi(s32);
 extern s32 __floatsidf(u8);
-extern void *func_0017B1A0(s32);
+extern void *CardPortInfo(s32);
 extern void func_0017B1D0(s32, s32);
 extern void func_0017BF10(s32, s32 *);
-extern void func_0017CB00(u32, f32, f32);
+extern void CardDrawPlayTime(u32, f32, f32);
 extern void func_0017CCC0(s64, s32, s32, s32);
 extern void func_0017FDE8(s32 *, s32, s32 *, s32 *);
 extern void func_00180640(s32 *, s32);
@@ -192,7 +192,7 @@ void func_0017CE88(void) {
     sp4 = (*(s32 *)(sp + 0x30)) + 4.0f;
     temp_f0_2 = ((*(s32 *)(sp + 0x2C)) + 336.0f + 132.0f) - 72.0f;
     sp0 = temp_f0_2;
-    temp_s0 = func_0017B1A0(temp_fp);
+    temp_s0 = CardPortInfo(temp_fp);
     temp_a0_2 = (*(u16 *)((u8 *)(temp_s0) + 0x26));
     sp18 = &titleTexList;
     sp1C = &D_0018D130;
@@ -258,7 +258,7 @@ loop_25:
                     var_f1_2 = (f32) var_s3;
                 }
                 sp4 = (*(s32 *)(sp + 0x30)) + 48.0f + var_f1_2;
-                func_0017CB00(temp_lo, (*(s32 *)(sp + 0x2C)) + 456.0f + 12.0f, sp4);
+                CardDrawPlayTime(temp_lo, (*(s32 *)(sp + 0x2C)) + 456.0f + 12.0f, sp4);
             }
             if ((temp_s0_2 != 1) || (var_s2_3 <= 0)) {
                 var_s2_3 += 1;
@@ -320,7 +320,7 @@ loop_49:
                 func_00181A08(sp, 5, 0x22, 0xC1800000);
             }
             if (sp110 != 0) {
-                func_0017CB00(sp108, (*(s32 *)(sp + 0x2C)) + 456.0f + 12.0f, (*(s32 *)(sp + 0x30)) + 216.0f);
+                CardDrawPlayTime(sp108, (*(s32 *)(sp + 0x2C)) + 456.0f + 12.0f, (*(s32 *)(sp + 0x30)) + 216.0f);
             }
             var_s2_5 = 0;
             func_0017BF10(sp110, sp120);

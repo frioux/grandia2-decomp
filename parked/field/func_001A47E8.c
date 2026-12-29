@@ -26,8 +26,8 @@ extern s32 D_00246A70;
 extern Save *gSaveData;
 extern Item *mapModelTable;
 extern Member *gMembers;
-extern s32 D_0023739C[];
-extern s32 D_002373A0[];
+extern s32 gMenuMemberCount[];
+extern s32 gMenuMembers[];
 extern s32 D_2468C0[];
 extern s32 D_2468E0[];
 extern s32 D_246908[];
@@ -65,8 +65,8 @@ void func_001A47E8(void) {
             }
         }
     }
-    for (i = 0, k = 0; i < D_0023739C[0]; i++, k++) {
-        s16 id = gMembers[D_002373A0[k]].weapon;
+    for (i = 0, k = 0; i < gMenuMemberCount[0]; i++, k++) {
+        s16 id = gMembers[gMenuMembers[k]].weapon;
         if ((id != 0) && (D_00246900 < 8)) {
             *(weapon++) = id;
             D_00246900++;
@@ -86,13 +86,13 @@ void func_001A47E8(void) {
     }
     func_001A46B0(D_00246900, D_2468C0, j);
     func_001A46B0(D_00246A70, D_246908);
-    for (i = 0, k = 0; i < D_0023739C[0]; i++, k++) {
-        if (gMembers[D_002373A0[k]].weapon != 0) {
-            long id = gMembers[D_002373A0[k]].weapon;
+    for (i = 0, k = 0; i < gMenuMemberCount[0]; i++, k++) {
+        if (gMembers[gMenuMembers[k]].weapon != 0) {
+            long id = gMembers[gMenuMembers[k]].weapon;
             for (j = 0; j < D_00246900; j++) {
                 if (id == D_2468C0[j]) {
                     do {
-                        D_2468E0[j] = D_002373A0[k];
+                        D_2468E0[j] = gMenuMembers[k];
                     }
                     while (0);
                 }

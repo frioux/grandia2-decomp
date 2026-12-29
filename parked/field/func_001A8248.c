@@ -134,8 +134,8 @@ typedef struct  {
     s32 unkC;
     s32 pressed;
 } FieldPad;
-extern MsgState D_00236CC0;
-extern MsgWindow D_00236CE8;
+extern MsgState gMsgState;
+extern MsgWindow gMsgWindow;
 extern MsgChannel D_00236D28[11];
 extern MsgBox D_00236CD0[2];
 extern MsgPortrait D_00236D10[3];
@@ -172,9 +172,9 @@ typedef struct  {
     Skill skill[6];
 } Set;
 extern s32 gMenuState[];
-extern s32 D_002373A0[];
+extern s32 gMenuMembers[];
 extern s32 D_002373E4;
-extern s32 D_0023739C;
+extern s32 gMenuMemberCount;
 extern u16 gMenuPage;
 extern s32 gMenuHeadingTexList;
 extern s32 D_002388E4;
@@ -204,7 +204,7 @@ void func_001A8248(void) {
     s32 *new_var;
     s32 column = gMenuState[0x84 / 4];
     s32 mode = gMenuState[0x88 / 4];
-    s32 id = D_002373A0[who];
+    s32 id = gMenuMembers[who];
     Member *member = gMembers;
     Item *items = mapModelTable;
     Set *sets = D_0023A378;
@@ -237,13 +237,13 @@ void func_001A8248(void) {
                     who--;
                 }
                 if (who < 0) {
-                    who = D_0023739C - 1;
+                    who = gMenuMemberCount - 1;
                 }
-                if (who >= D_0023739C) {
+                if (who >= gMenuMemberCount) {
                     who = 0;
                 }
                 if (pressed & 0xC0) {
-                    if (D_0023739C < 2) {
+                    if (gMenuMemberCount < 2) {
                         MsgPlaySound(4);
                     } else {
                         MsgPlaySound(1);
@@ -319,13 +319,13 @@ void func_001A8248(void) {
                     who--;
                 }
                 if (who < 0) {
-                    who = D_0023739C - 1;
+                    who = gMenuMemberCount - 1;
                 }
-                if (who >= D_0023739C) {
+                if (who >= gMenuMemberCount) {
                     who = 0;
                 }
                 if (pressed & 0x30000) {
-                    if (D_0023739C < 2) {
+                    if (gMenuMemberCount < 2) {
                         MsgPlaySound(4);
                     } else {
                         MsgPlaySound(1);
@@ -334,7 +334,7 @@ void func_001A8248(void) {
                         func_001C0000(1, 2, 1);
                         func_001C0000(2, 3, 1);
                         member = gMembers;
-                        id = D_002373A0[who];
+                        id = gMenuMembers[who];
                         do {
                         }
                         while (0);

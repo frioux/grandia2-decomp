@@ -13,12 +13,12 @@ typedef struct {
     u32 file;
 } Card17DE50;
 
-extern Card17DE50 *func_00179FA8(s32);
-extern s32 func_0017A6F8();
-extern s32 func_0017A760();
-extern s32 func_0017A818();
-extern s32 func_0017AA10();
-extern s32 func_0017B1C0();
+extern Card17DE50 *CardGetPort(s32);
+extern s32 CardStartMount();
+extern s32 CardClosePort();
+extern s32 CardUpdate();
+extern s32 CardFileName();
+extern s32 CardGetState();
 extern s32 D_00187C28;
 
 void func_0017DE50(s32 slot, s32 *flags) {
@@ -43,30 +43,30 @@ void func_0017DE50(s32 slot, s32 *flags) {
     }
     func_002530E0(0, 0, 0, 0);
     for (; i < end; i++) {
-        card = func_00179FA8(i);
+        card = CardGetPort(i);
         *flags &= ~(0x10101 << i);
         if (card->state == 1) {
             if (card->file <= 0xFFFEFFFFU) {
                 *flags |= 1 << i;
-                func_0017A6F8(i);
+                CardStartMount(i);
                 do {
-                    func_0017A818(i, 0);
-                } while (func_0017B1C0() != 6);
-                card = func_00179FA8(i);
+                    CardUpdate(i, 0);
+                } while (CardGetState() != 6);
+                card = CardGetPort(i);
                 if (card->unk3A >= 0x82 || card->unk2 == 0) {
                     *flags |= 1 << (i + 8);
                 }
                 for (n = 0; n < count; n++) {
-                    func_0017AA10(n & 0xFF, name);
+                    CardFileName(n & 0xFF, name);
                     if (func_00252EE0(i, name, stat) == 0) {
                         *flags |= 1 << (i + 0x10);
                         n = count;
                     }
                 }
-                func_0017A760(i);
+                CardClosePort(i);
                 do {
-                    func_0017A818(i, 0);
-                } while (func_0017B1C0() != 6);
+                    CardUpdate(i, 0);
+                } while (CardGetState() != 6);
             } else {
                 goto clear;
             }

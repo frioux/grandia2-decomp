@@ -21,7 +21,7 @@ typedef struct  {
     s32 texture0;
     s32 texture1;
 } S2208B0;
-extern S2208B0Vertex *D_0023A3D4;
+extern S2208B0Vertex *gFieldWorkBuffer;
 extern void MtxSinCos();
 extern s32 func_002220D8(void);
 
@@ -49,7 +49,7 @@ void func_0021FDE8(S2208B0 *obj) {
     y = obj->y - cy;
     angle = (s32) ((obj->rotation * 65536.0) / 360.0);
     scale = obj->scale;
-    verts = D_0023A3D4;
+    verts = gFieldWorkBuffer;
     (*((void (**)(s32)) njTextureClampSlot))(1);
     step = 1.0f / obj->width;
     u = 0.0f;

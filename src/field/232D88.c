@@ -14,7 +14,7 @@ typedef struct {
     s32 type;
 } S232BD8;
 
-extern u8 *D_0023A3D4;
+extern u8 *gFieldWorkBuffer;
 extern void MtxSinCos(s32, f32 *, f32 *);
 typedef union { s32 i; f32 f; } S32Alias;
 
@@ -30,7 +30,7 @@ void func_00232D88(S232BD8Vec *center, s32 color, f32 radius, f32 height) {
     s32 i;
     s32 angle;
 
-    colors = (s32 *)D_0023A3D4;
+    colors = (s32 *)gFieldWorkBuffer;
     ring = (S232BD8Vec *)((u8 *)colors + 0x80);
     top = (S232BD8Vec *)((u8 *)colors + 0xF8);
     side = (S232BD8Vec *)((u8 *)colors + 0x170);

@@ -41,10 +41,10 @@ typedef struct {
 
 extern Windows D_002404B8;
 extern s32 gMenuState[];
-extern s32 D_0023739C;
-extern s32 D_002373A0[];
-extern s32 D_002373C0[];
-extern s32 D_002378C0;
+extern s32 gMenuMemberCount;
+extern s32 gMenuMembers[];
+extern s32 gMenuMemberStates[];
+extern s32 gMenuFrame;
 extern Member *gMembers;
 extern Screen *gMovingWindows;
 extern u16 gMenuPage;
@@ -87,8 +87,8 @@ void func_001B0750(void) {
     m = gMembers;
     page = gMenuState[0x4C / 4];
     screen = gMovingWindows;
-    id = D_002373A0[who];
-    state = D_002373C0[who];
+    id = gMenuMembers[who];
+    state = gMenuMemberStates[who];
     m += id;
     sprite.tlist = &gMenuTexList;
     sprite.tanim = D_00237C88;
@@ -102,7 +102,7 @@ void func_001B0750(void) {
         func_001BBC70(D_00237C88, 3, windows.window[7].x + 24.0f, windows.window[7].y);
         func_001BBCC8(D_00241D60, state, screen->members.window.x, screen->members.window.y - 48.0f);
         func_001BBCC8(D_00237FC0, state, screen->members.window.x + 32.0f, screen->members.window.y - 48.0f);
-        func_001BBCC8(D_00241DF0, 2, (who * 148.0f) + 40.0f, 120.0f - __builtin_fabsf((D_002378C0 % 24) - 12.0f));
+        func_001BBCC8(D_00241DF0, 2, (who * 148.0f) + 40.0f, 120.0f - __builtin_fabsf((gMenuFrame % 24) - 12.0f));
         func_001B97F0(id, screen->members.window.x + 24.0f, windows.window[8].y);
         func_001B9CB8(m, screen->members.window.x + 24.0f, windows.window[8].y + 72.0f);
     } else {
@@ -114,9 +114,9 @@ void func_001B0750(void) {
         place.x = screen->skills.window.x;
         place.y = screen->skills.window.y;
         func_001B9518(&place, state, who, m->level);
-        if (D_0023739C > 1) {
-            func_001BBCC8(D_00241DF0, 0, (screen->skills.window.x - 24.0f) - __builtin_fabsf((D_002378C0 % 24) - 12.0f), screen->skills.window.y - 56.0f);
-            func_001BBCC8(D_00241DF0, 1, (screen->skills.window.x + 96.0f) + __builtin_fabsf((D_002378C0 % 24) - 12.0f), screen->skills.window.y - 56.0f);
+        if (gMenuMemberCount > 1) {
+            func_001BBCC8(D_00241DF0, 0, (screen->skills.window.x - 24.0f) - __builtin_fabsf((gMenuFrame % 24) - 12.0f), screen->skills.window.y - 56.0f);
+            func_001BBCC8(D_00241DF0, 1, (screen->skills.window.x + 96.0f) + __builtin_fabsf((gMenuFrame % 24) - 12.0f), screen->skills.window.y - 56.0f);
         }
         memcpy(&copy, m, sizeof(Member));
         func_001C9288(&copy, 0, 0, 0, 3);

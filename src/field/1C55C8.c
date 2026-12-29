@@ -57,7 +57,7 @@ typedef struct {
 
 extern Pack1C5698 *gSaveData;
 extern Item1C5698 *mapModelTable;
-extern s32 *D_00246C0C;
+extern s32 *gMenuItemLists;
 extern Pack1C5698 *D_0023A3A8;
 
 /* buy a number of a shop's item, or only ask how many the party has */
@@ -70,15 +70,15 @@ s32 func_001C5698(s32 shop, s32 slot, s32 ask, s32 number) {
 
     (*(s32 (**)(Pack1C5698 *, Pack1C5698 *, s32))memcpySlot)(&copy, pack, sizeof(Pack1C5698));
     index = (shop << 8) + slot;
-    items += D_00246C0C[index];
+    items += gMenuItemLists[index];
     cost = items->price * number;
-    if (pack->money < cost || copy.count[D_00246C0C[index]] + number >= 100) {
+    if (pack->money < cost || copy.count[gMenuItemLists[index]] + number >= 100) {
         return -1;
     }
     if (ask == 0) {
         D_0023A3A8->money -= cost;
-        pack->count[D_00246C0C[index]] += number;
+        pack->count[gMenuItemLists[index]] += number;
         D_0023A3A8->flags |= 0x80;
     }
-    return pack->count[D_00246C0C[index]];
+    return pack->count[gMenuItemLists[index]];
 }

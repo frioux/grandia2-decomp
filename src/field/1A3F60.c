@@ -66,8 +66,8 @@ void MenuDrawItemName(s32 item, s32 page) {
     gMsgTextColor = 0xF;
 }
 
-extern s32 D_002468A8[];
-extern s32 *D_00237398;
+extern s32 gMenuEntryListCounts[];
+extern s32 *gMenuEntryLists;
 
 void MenuDrawItemList(s32 start, s32 count, s32 page, s32 row) {
     s32 max;
@@ -77,9 +77,9 @@ void MenuDrawItemList(s32 start, s32 count, s32 page, s32 row) {
 
     end = start + count;
     first = start;
-    max = D_002468A8[page];
+    max = gMenuEntryListCounts[page];
     max = max < end ? max : end;
     for (i = 0; first < max; first++, i++) {
-        MenuDrawItemName(D_00237398[page * 0x100 + first], row + i);
+        MenuDrawItemName(gMenuEntryLists[page * 0x100 + first], row + i);
     }
 }

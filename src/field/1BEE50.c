@@ -31,7 +31,7 @@ extern u8 *D_00238264;
 extern s32 D_00246B98;
 extern ChunkList *D_00246AC8;
 extern void *D_00236E38;
-extern s32 D_0023A3D4;
+extern s32 gFieldWorkBuffer;
 extern MenuWindow D_002378C8[];
 
 static inline void ClearWindows(void) {
@@ -63,8 +63,8 @@ s32 func_001BEE50(void) {
         mMemCopy32(D_00236E38, data, (sectors << 11) >> 5);
         FieldHeapFree(data);
         FieldReadFree(read);
-        D_00246AC8 = (ChunkList *)D_0023A3D4;
-        FileChunkParse(D_00236E38, sectors, D_0023A3D4);
+        D_00246AC8 = (ChunkList *)gFieldWorkBuffer;
+        FileChunkParse(D_00236E38, sectors, gFieldWorkBuffer);
         {
             ChunkList *list = D_00246AC8;
 

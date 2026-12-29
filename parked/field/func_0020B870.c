@@ -42,7 +42,7 @@ extern u8 *D_00238AA0;
 extern u8 *D_00248570;
 extern u8 *D_00248578;
 extern u8 *D_00248724;
-extern void *func_00208AE0();
+extern void *FieldStaticAlloc32();
 extern s32 func_001CF490();
 extern s32 func_002093F8(S239F20 *);
 extern s32 func_002094E0(u8 *, u8 *);
@@ -52,13 +52,13 @@ void func_0020B870(void) {
     S248580 *e;
     u8 *buf;
     s32 i;
-    table = func_00208AE0(0x800);
+    table = FieldStaticAlloc32(0x800);
     D_0023A8EC = table;
     table->count = 16;
     for (i = 0; i < 16; i++) {
         table->slots[i].unk0 = -0x1;
     }
-    buf = func_00208AE0(0xB3C00);
+    buf = FieldStaticAlloc32(0xB3C00);
     e = D_00248580;
     e->unk0 = 0;
     e->unk4 = buf;
@@ -100,7 +100,7 @@ void func_0020B870(void) {
         D_00248580[i].unk18 = buf;
     }
     D_00248578 = D_00248570 + 0xB3C00;
-    D_00238AA0 = func_00208AE0(0x2600, buf);
+    D_00238AA0 = FieldStaticAlloc32(0x2600, buf);
     gParty.unk44 = func_001CF490(D_00238AA0);
     for (i = 0; i < 5; i++) {
         D_00239F20[i].unk0 = 2;
@@ -113,5 +113,5 @@ void func_0020B870(void) {
         e = &D_00248580[i];
         func_002094E0(e->unk10, e->unk18);
     }
-    D_00248724 = func_00208AE0(0x22000);
+    D_00248724 = FieldStaticAlloc32(0x22000);
 }

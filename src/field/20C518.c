@@ -15,7 +15,7 @@ extern Save *gSaveData;
 extern s32 D_0023A8E0;
 extern s32 D_0023A8E4;
 extern void func_0020CCB0(s32);
-extern void func_0020CF50(s32);
+extern void PartyAddMember(s32);
 
 /* loads the party's models one a call; 1 when done */
 s32 func_0020C518(void) {
@@ -27,7 +27,7 @@ s32 func_0020C518(void) {
         s32 id = D_0023A8E4 + 1;
 
         func_0020CCB0(id);
-        func_0020CF50(id);
+        PartyAddMember(id);
     }
     D_0023A8E4++;
     if (gParty.count >= 4 || D_0023A8E4 == 8) {

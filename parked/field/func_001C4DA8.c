@@ -79,7 +79,7 @@ typedef struct  {
     s32 stack;
 } ShopState;
 extern ShopState D_00246BC8;
-extern s32 D_00246BF8[5];
+extern s32 gMenuItemListCounts[5];
 
 typedef struct  {
     u8 unk0[0x34];
@@ -100,10 +100,10 @@ extern NJS_TEXANIM D_002410E0[];
 extern NJS_TEXLIST gMenuTexList;
 extern NJS_TEXLIST gMenuTextTexList;
 extern MovingWindow *gMovingWindows;
-extern s32 D_0023739C;
-extern s32 D_002373A0[];
+extern s32 gMenuMemberCount;
+extern s32 gMenuMembers[];
 extern Chara *gMembers;
-extern s32 *D_00246C0C;
+extern s32 *gMenuItemLists;
 extern void func_001BBC70(NJS_TEXANIM *tanim, s32 n, f32 x, f32 y);
 extern void func_001BBCC8(NJS_TEXANIM *tanim, s32 n, f32 x, f32 y);
 extern void func_001BBF78(s32 width, s32 height, f32 x, f32 y);
@@ -149,17 +149,17 @@ void func_001C4DA8(void) {
         DrawSprite2D(&sprite, 6, -16.0f, 0x22);
         D_00238370[6].texid++;
     }
-    for (i = 0; i < D_0023739C; i++) {
-        member = D_002373A0[i];
+    for (i = 0; i < gMenuMemberCount; i++) {
+        member = gMenuMembers[i];
         k = 0;
-        if (func_001C8838(member, D_00246C0C[(category << 8) + selected]) != 0) {
+        if (func_001C8838(member, gMenuItemLists[(category << 8) + selected]) != 0) {
             Chara *source = &gMembers[member];
             ((s32 (*)(void *, void *, s32)) (*((s32 *) 0x1019A0)))(&chara[0], source, 0x6C);
             ((s32 (*)(void *, void *, s32)) (*((s32 *) 0x1019A0)))(&chara[1], source, 0x6C);
             func_001C9288(&chara[0], 0, 0, 0, 3);
             func_001C9288(&chara[1], 0, 0, 0, 3);
             func_001C8998(&chara[0], -1, 0, 3);
-            func_001C8998(&chara[1], -1, *((s16 *) (&D_00246C0C[(category << 8) + selected])), 0);
+            func_001C8998(&chara[1], -1, *((s16 *) (&gMenuItemLists[(category << 8) + selected])), 0);
             number.padding = 1;
             number.pri = -16.0f;
             number.digits = 3;

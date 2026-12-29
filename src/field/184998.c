@@ -4,8 +4,8 @@
 extern s32 ScriptVarRead(s32, s32);
 extern void ScriptVarWrite(s32, s32, s32);
 extern s32 gDebugScenarioPage;
-extern s32 D_00236B38;
-extern u16 D_00236CC0;
+extern s32 gDebugCursorRow;
+extern u16 gMsgState;
 extern u16 D_00236E12;
 extern u8 *gMsgCursor;
 extern u8 *D_00236E48;
@@ -22,18 +22,18 @@ void func_00184998(void) {
     njPrint(0x10003, STR_0023DC88);
     if (gFieldPad->held & 0x200) {
         if (gFieldPad->pressed & 0x10) {
-            D_00236B38 -= 1;
+            gDebugCursorRow -= 1;
         }
         if (gFieldPad->pressed & 0x20) {
-            D_00236B38 += 1;
+            gDebugCursorRow += 1;
         }
-        if (D_00236B38 >= 5) {
-            D_00236B38 = 0;
+        if (gDebugCursorRow >= 5) {
+            gDebugCursorRow = 0;
         }
-        if (D_00236B38 < 0) {
-            D_00236B38 = 3;
+        if (gDebugCursorRow < 0) {
+            gDebugCursorRow = 3;
         }
-        if (D_00236B38 == 3) {
+        if (gDebugCursorRow == 3) {
             u16 value = ScriptVarRead(1, 0x102) & 0xF;
 
             if (gFieldPad->pressed & 0x40) {
@@ -48,7 +48,7 @@ void func_00184998(void) {
             gDebugScenarioPage = 0;
         }
     }
-    njPrint(0x20005, STR_0023DC98, D_00236CC0);
+    njPrint(0x20005, STR_0023DC98, gMsgState);
     njPrint(0x20006, STR_0023DCB8, (u16)*gMsgCursor);
     njPrint(0x20007, STR_0023DCD8, (u16)*D_00236E48);
     njPrint(0x20008, STR_0023DCF0, (u16)D_0023729C);
@@ -57,6 +57,6 @@ void func_00184998(void) {
     njPrint(0x2000B, STR_0023DD38, (u16)(D_00236E12 >> 13));
     njPrint(0x2000C, STR_0023DD50, (u16)((D_00236E12 & 0x1F00) >> 8));
     njPrintColor(0xFFC0C000);
-    njPrint((D_00236B38 + 5) | 0x10000, D_0023DB30);
+    njPrint((gDebugCursorRow + 5) | 0x10000, D_0023DB30);
     njPrintColor(0xFFC0C0C0);
 }

@@ -18,7 +18,7 @@ extern s32 func_001FCDE8(void);
 extern S214050 *func_001FCDD8(void);
 extern S212DB8 *func_00212DB8(void);
 
-f32 func_00214108(void) {
+f32 CamEdgeFade(void) {
     s32 mode;
     S214050 *limits;
     f32 angle;

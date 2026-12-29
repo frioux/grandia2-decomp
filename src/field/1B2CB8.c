@@ -51,8 +51,8 @@ typedef struct {
 
 extern Windows D_00240798;
 extern s32 gMenuState[];
-extern s32 D_002373A0[];
-extern s32 D_002373C0[];
+extern s32 gMenuMembers[];
+extern s32 gMenuMemberStates[];
 extern Member *gMembers;
 extern Screen *gMovingWindows;
 extern u16 gMenuPage;
@@ -106,8 +106,8 @@ void func_001B2CB8(void) {
     level = gMenuState[0x84 / 4];
     screen = gMovingWindows;
     diff0 = (diff1 = (diff2 = (diff3 = (diff4 = (diff5 = (diff6 = (diff7 = (diff8 = 0))))))));
-    m += D_002373A0[who];
-    state = D_002373C0[who];
+    m += gMenuMembers[who];
+    state = gMenuMemberStates[who];
     switch (gMenuPage) {
         case 0x5000:
             func_001B9070();

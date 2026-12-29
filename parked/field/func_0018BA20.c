@@ -19,7 +19,7 @@ typedef struct {
     f32 radius;
 } Circle;
 
-extern u8 *D_0023A3D4; /* drawing work memory */
+extern u8 *gFieldWorkBuffer; /* drawing work memory */
 extern Character *func_001CEE38(s32);
 extern void MtxSinCos(s32, f32 *, f32 *);
 
@@ -39,8 +39,8 @@ void func_0018BA20(Circle *circle) {
     s32 angle = 0;
     s16 i;
 
-    color = (u32 *)D_0023A3D4;
-    point = (f32 *)(D_0023A3D4 + 0x40);
+    color = (u32 *)gFieldWorkBuffer;
+    point = (f32 *)(gFieldWorkBuffer + 0x40);
     radius = circle->radius;
     lines.colors = color;
     lines.points = point;

@@ -3,7 +3,7 @@
 #include "slots.h"
 
 extern s8 D_00239ECC;
-extern void *D_0023A3D4;
+extern void *gFieldWorkBuffer;
 extern void *D_0023B378;
 extern void * FieldHeapAlloc();
 extern void FieldHeapFree();
@@ -56,10 +56,10 @@ void func_0022A298(u8 *arg0) {
     switch (temp_v1) {                              
     case 0:
         var_s2 = 1;
-        *(void **)0x2497D0 = D_0023A3D4;
-        (*(f32 *)((u8 *)(D_0023A3D4) + 0)) = 0.0f;
-        (*(f32 *)((u8 *)(D_0023A3D4) + 4)) = 0.0f;
-        var_s1 = D_0023A3D4 + 4 + 4;
+        *(void **)0x2497D0 = gFieldWorkBuffer;
+        (*(f32 *)((u8 *)(gFieldWorkBuffer) + 0)) = 0.0f;
+        (*(f32 *)((u8 *)(gFieldWorkBuffer) + 4)) = 0.0f;
+        var_s1 = gFieldWorkBuffer + 4 + 4;
         do {
             temp_f0 = (f32) (*(s32 (**)())syRandSlot)();
             (*(s32 *)((u8 *)(var_s1) + 4)) = 0;
@@ -179,7 +179,7 @@ loop_25:
         }
     default:
         var_s0_4 = D_0023B378;
-        temp_s1 = D_0023A3D4;
+        temp_s1 = gFieldWorkBuffer;
         var_s2_6 = 0x257;
         do {
             if ((*(s32 *)((u8 *)(var_s0_4) + 0)) != 0) {

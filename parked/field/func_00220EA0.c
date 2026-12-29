@@ -22,7 +22,7 @@ typedef struct  {
     s32 texture2;
     s32 texture3;
 } S220418;
-extern S220418Vertex *D_0023A3D4;
+extern S220418Vertex *gFieldWorkBuffer;
 extern void MtxSinCos();
 extern s32 func_002220D8(void);
 
@@ -55,13 +55,13 @@ void func_00220EA0(S220418 *obj) {
     y0 = obj->y - cy;
     angle = (s32) ((obj->rotation * 65536.0) / 360.0);
     scale = obj->scale;
-    p = D_0023A3D4;
+    p = gFieldWorkBuffer;
     (*((void (**)(s32)) njTextureClampSlot))(1);
     z = 1.0f / obj->width;
     x = x0;
     y = obj->y - cy;
     u = 0.0f;
-    p = D_0023A3D4;
+    p = gFieldWorkBuffer;
     turn = angle;
     first = p;
     for (i = 1; i >= 0; i--) {
@@ -152,13 +152,13 @@ void func_00220EA0(S220418 *obj) {
     }
     while (0);
     for (i = 0; i < 16; i++) {
-        px = D_0023A3D4[i].x;
-        py = D_0023A3D4[i].y;
+        px = gFieldWorkBuffer[i].x;
+        py = gFieldWorkBuffer[i].y;
         MtxSinCos(turn, sine);
         px *= scale;
         py *= scale;
-        D_0023A3D4[i].x = ((px * cosine[0]) + (py * (-sine[0]))) + cx;
-        D_0023A3D4[i].y = (temp_new + (py * cosine[0])) + cy;
+        gFieldWorkBuffer[i].x = ((px * cosine[0]) + (py * (-sine[0]))) + cx;
+        gFieldWorkBuffer[i].y = (temp_new + (py * cosine[0])) + cy;
     }
     if (func_002220D8() != 0) {
         njFogDisable();

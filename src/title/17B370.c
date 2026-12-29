@@ -1,6 +1,6 @@
 #include "common.h"
 #include "slots.h"
-extern void func_0017BEB8(void);
+extern void CardFreeTextures(void);
 extern void func_001827B8(void);
 typedef struct {
     s32 unk0;
@@ -12,7 +12,7 @@ typedef struct {
 extern u8 D_00187CC0[];
 
 void func_0017B370(void) {
-    func_0017BEB8();
+    CardFreeTextures();
     func_001827B8();
 }
 

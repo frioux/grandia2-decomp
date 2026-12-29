@@ -29,18 +29,18 @@ typedef struct {
 
 extern Windows D_00240300;
 extern s32 gMenuState[];
-extern s32 *D_00237398;
-extern s32 D_0023739C;
-extern s32 D_002373A0[];
-extern s32 D_002373C0[];
+extern s32 *gMenuEntryLists;
+extern s32 gMenuMemberCount;
+extern s32 gMenuMembers[];
+extern s32 gMenuMemberStates[];
 extern u32 D_002373E4;
-extern volatile s32 D_002378C0;
+extern volatile s32 gMenuFrame;
 extern Member *gMembers;
 extern Item *mapModelTable;
 extern Screen *gMovingWindows;
 extern u16 gMenuPage;
 extern s32 D_00246838;
-extern s32 D_002468A8[];
+extern s32 gMenuEntryListCounts[];
 extern NJS_TEXANIM D_00237BE8[];
 extern NJS_TEXANIM D_00237FC0[];
 extern NJS_TEXANIM D_002410E0[];
@@ -79,8 +79,8 @@ void func_001AF778(void) {
     entry = gMenuState[0x38 / 4];
     page = gMenuState[0x3C / 4];
     screen = gMovingWindows;
-    id = D_002373A0[who];
-    state = D_002373C0[who];
+    id = gMenuMembers[who];
+    state = gMenuMemberStates[who];
     m += id;
     sprite.tlist = &gMenuTexList;
     sprite.tanim = D_00237BE8;
@@ -139,17 +139,17 @@ void func_001AF778(void) {
             func_001A5040(id, 14);
             D_002373E4 &= ~0x10;
         }
-            func_001BBCC8(D_00241DF0, 2, (who * 148.0f) + 40.0f, 120.0f - __builtin_fabsf((D_002378C0 % 24) - 12.0f));
+            func_001BBCC8(D_00241DF0, 2, (who * 148.0f) + 40.0f, 120.0f - __builtin_fabsf((gMenuFrame % 24) - 12.0f));
             break;
         case 0x2100:
         case 0x2200:
             if (gMenuPage == 0x2100) {
             sprite.tanim = D_00241DF0;
-            if (D_0023739C > 1) {
-                sprite.p.x = (screen->skills.window.x - 24.0f) - __builtin_fabsf((D_002378C0 % 24) - 12.0f);
+            if (gMenuMemberCount > 1) {
+                sprite.p.x = (screen->skills.window.x - 24.0f) - __builtin_fabsf((gMenuFrame % 24) - 12.0f);
                 sprite.p.y = screen->skills.window.y - 56.0f;
                 DrawSprite2D(&sprite, 0, -15.0f, 0x22);
-                sprite.p.x = (screen->skills.window.x + 96.0f) + __builtin_fabsf((D_002378C0 % 24) - 12.0f);
+                sprite.p.x = (screen->skills.window.x + 96.0f) + __builtin_fabsf((gMenuFrame % 24) - 12.0f);
                 sprite.p.y = screen->skills.window.y - 56.0f;
                 DrawSprite2D(&sprite, 1, -15.0f, 0x22);
             }
@@ -215,9 +215,9 @@ void func_001AF778(void) {
             func_001BE7E0(entry + 1, &sprite, -16.0f, 1, 3);
             DrawSprite2D(&sprite, 12, -16.0f, 0x22);
             sprite.p.x += 12.0f;
-            func_001BE7E0(D_002468A8[slot], &sprite, -16.0f, 1, 3);
-            for (i = 0; (i < 8) && ((D_00246838 + i) < D_002468A8[slot]); i++) {
-                func_001BA210(D_00237398[(slot << 8) + (D_00246838 + i)], i + 14, screen->items.window.x, (screen->items.window.y + 48.0f) + (i * 28.0f));
+            func_001BE7E0(gMenuEntryListCounts[slot], &sprite, -16.0f, 1, 3);
+            for (i = 0; (i < 8) && ((D_00246838 + i) < gMenuEntryListCounts[slot]); i++) {
+                func_001BA210(gMenuEntryLists[(slot << 8) + (D_00246838 + i)], i + 14, screen->items.window.x, (screen->items.window.y + 48.0f) + (i * 28.0f));
             }
             switch (slot) {
                 case 0:
@@ -244,11 +244,11 @@ void func_001AF778(void) {
             sprite.p.x = screen->items.window.x + 240.0f;
             sprite.tanim = D_00241DF0;
             if (D_00246838 > 0) {
-                sprite.p.y = (screen->items.window.y - 32.0f) - __builtin_fabsf((D_002378C0 % 24) - 12.0f);
+                sprite.p.y = (screen->items.window.y - 32.0f) - __builtin_fabsf((gMenuFrame % 24) - 12.0f);
                 DrawSprite2D(&sprite, 2, -15.0f, 0x22);
             }
-            if ((D_00246838 + 8) < D_002468A8[slot]) {
-                sprite.p.y = ((screen->items.window.y + screen->items.window.height) - 12.0f) + __builtin_fabsf((D_002378C0 % 24) - 12.0f);
+            if ((D_00246838 + 8) < gMenuEntryListCounts[slot]) {
+                sprite.p.y = ((screen->items.window.y + screen->items.window.height) - 12.0f) + __builtin_fabsf((gMenuFrame % 24) - 12.0f);
                 DrawSprite2D(&sprite, 3, -15.0f, 0x22);
             }
         }
@@ -317,7 +317,7 @@ void func_001AF778(void) {
                 item += value;
             } else
                 if (gMenuPage == 0x2200) {
-                item += D_00237398[(slot << 8) + entry];
+                item += gMenuEntryLists[(slot << 8) + entry];
             }
             if (item->text != 0xFFFFFFFF) {
                 func_001BBBC8((((s8 *) mapModelTable) + item->text)[1], 40.0f, 408.0f);

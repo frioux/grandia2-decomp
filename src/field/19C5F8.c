@@ -43,7 +43,7 @@ void SndLoadCommonBank(s16);
 void *func_001CEE38(s32);
 s32 func_00207BD8(s32 file, s32 sectors, void *buffer);
 s32 func_00207D00(char *name, s32 disc);
-void *func_00208AE0(s32 size);
+void *FieldStaticAlloc32(s32 size);
 
 s32 SndInit(void) {
     Request unused;
@@ -74,8 +74,8 @@ s32 SndInit(void) {
         }
     }
     gSndManager.emitterCount = 0;
-    gSndManager.emitters = func_00208AE0(0x1B00);
-    gSndManager.slots = func_00208AE0(0x800);
+    gSndManager.emitters = FieldStaticAlloc32(0x1B00);
+    gSndManager.slots = FieldStaticAlloc32(0x800);
     gSndManager.slotCount = 0x40;
     for (i = 0; i < 0x100; i++) {
         SndSlot *slot = &gSndManager.slots[i];

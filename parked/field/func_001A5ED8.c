@@ -46,8 +46,8 @@ typedef struct {
 } EntryList;
 
 extern ItemPage gMenuState;
-extern s32 D_002373A0[];
-extern s32 D_0023739C;
+extern s32 gMenuMembers[];
+extern s32 gMenuMemberCount;
 extern s32 D_002373E4;
 extern u16 gMenuPage;
 extern Member *gMembers;
@@ -72,8 +72,8 @@ void func_001A5ED8(void) {
     s32 who = gMenuState.who;
     s32 row = gMenuState.row;
     s32 other = gMenuState.other;
-    s32 index = D_002373A0[who];
-    s32 target = D_002373A0[other];
+    s32 index = gMenuMembers[who];
+    s32 target = gMenuMembers[other];
     Member *member = &gMembers[index];
     EntryList *list = &D_0023A380[index + 1];
     Skill *skill = (*(volatile __typeof__(D_0023A37C) *) &(D_0023A37C));
@@ -126,7 +126,7 @@ void func_001A5ED8(void) {
                 who--;
             }
             if (gFieldPad->pressed & 0xC0) {
-                if (D_0023739C >= 2) {
+                if (gMenuMemberCount >= 2) {
                     MsgPlaySound(1);
                     func_001C00E0(0, 3, 2);
                     func_001C0000(0, 2, 1);
@@ -136,9 +136,9 @@ void func_001A5ED8(void) {
             }
         }
             if (who < 0) {
-            who = D_0023739C - 1;
+            who = gMenuMemberCount - 1;
         }
-            if (who >= D_0023739C) {
+            if (who >= gMenuMemberCount) {
             who = 0;
         }
             break;
@@ -225,14 +225,14 @@ void func_001A5ED8(void) {
             who--;
         }
             if (who < 0) {
-            who = D_0023739C - 1;
+            who = gMenuMemberCount - 1;
         }
-            if (who >= D_0023739C) {
+            if (who >= gMenuMemberCount) {
             who = 0;
         }
             if (gFieldPad->pressed & 0x30000) {
             for (;;) {
-                index = D_002373A0[who];
+                index = gMenuMembers[who];
                 do {
                 }
                 while (0);
@@ -247,9 +247,9 @@ void func_001A5ED8(void) {
                     who--;
                 }
                 if (who < 0) {
-                    who = D_0023739C - 1;
+                    who = gMenuMemberCount - 1;
                 }
-                if (who >= D_0023739C) {
+                if (who >= gMenuMemberCount) {
                     who = 0;
                 }
             }
@@ -276,7 +276,7 @@ void func_001A5ED8(void) {
                 }
                 MenuDrawItemName(member->item, 2);
                 if (row >= 6) {
-                    MenuDrawSlotColumn(member->item, (row / 6) - 1, 3, D_002373A0[who]);
+                    MenuDrawSlotColumn(member->item, (row / 6) - 1, 3, gMenuMembers[who]);
                     func_001A4E50(member->item, row - 6);
                 } else {
                     MenuDrawSkills(index, 3);
@@ -338,9 +338,9 @@ void func_001A5ED8(void) {
             }
         }
             if (other < 0) {
-            other = D_0023739C - 1;
+            other = gMenuMemberCount - 1;
         }
-            if (other >= D_0023739C) {
+            if (other >= gMenuMemberCount) {
             other = 0;
         }
             break;
@@ -366,9 +366,9 @@ void func_001A5ED8(void) {
                 other++;
             }
             if (other < 0) {
-                other = D_0023739C - 1;
+                other = gMenuMemberCount - 1;
             }
-            if (other >= D_0023739C) {
+            if (other >= gMenuMemberCount) {
                 other = 0;
             }
             if (gFieldPad->pressed & 0xC0) {

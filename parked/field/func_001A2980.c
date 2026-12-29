@@ -14,9 +14,9 @@ typedef struct  {
     Texlist *lists;
     s32 count;
 } Sheet;
-extern s32 D_0023739C;
-extern s32 D_002373A0[];
-extern s32 D_002373C0[];
+extern s32 gMenuMemberCount;
+extern s32 gMenuMembers[];
+extern s32 gMenuMemberStates[];
 extern u8 *D_0023A398;
 extern Sheet D_002397B8;
 extern Texlist D_002398A0[];
@@ -44,9 +44,9 @@ void func_001A2980(s32 kind) {
             count = 7;
             break;
     }
-    for (i = D_0023739C; i < count; i++) {
-        D_002373A0[i] = (((union { __typeof__(D_002373A0[i - 1]) v; char b; } *) &(D_002373A0[i - 1]))->v) + 1;
-        D_002373C0[i] = (*(volatile __typeof__(D_002373C0[i - 1]) *) &(D_002373C0[i - 1])) + 1;
+    for (i = gMenuMemberCount; i < count; i++) {
+        gMenuMembers[i] = (((union { __typeof__(gMenuMembers[i - 1]) v; char b; } *) &(gMenuMembers[i - 1]))->v) + 1;
+        gMenuMemberStates[i] = (*(volatile __typeof__(gMenuMemberStates[i - 1]) *) &(gMenuMemberStates[i - 1])) + 1;
     }
     used = 0;
     func_001A1E50(4);
@@ -57,7 +57,7 @@ void func_001A2980(s32 kind) {
     p = D_0023A398;
     p += (*((s32 *) p)) + 4;
     if (kind != 2) {
-        s32 *row = D_002373C0;
+        s32 *row = gMenuMemberStates;
         s32 n = 0;
         do {
             p += 4;
@@ -82,7 +82,7 @@ void func_001A2980(s32 kind) {
                     p += 4;
                     width = *((s16 *) p);
                     p += 2;
-                    D_0023739C = D_0023739C;
+                    gMenuMemberCount = gMenuMemberCount;
                     height = *((s16 *) p);
                     n++;
                     p += 2;

@@ -17,7 +17,7 @@ typedef struct {
 } ShopState;
 
 extern ShopState D_00246BC8;
-extern s32 D_00246BF8[5];
+extern s32 gMenuItemListCounts[5];
 
 typedef struct {
     u8 unk0[0x34];
@@ -39,12 +39,12 @@ extern NJS_TEXANIM D_002410E0[];
 extern NJS_TEXLIST D_002397B8;
 extern NJS_TEXLIST gMenuTexList;
 extern MemberSlot *D_00246BC0;
-extern s32 D_0023739C;
-extern s32 D_002373A0[];
-extern volatile s32 D_002378C0;
+extern s32 gMenuMemberCount;
+extern s32 gMenuMembers[];
+extern volatile s32 gMenuFrame;
 extern s32 D_00239830;
 extern Chara *gMembers;
-extern s32 *D_00246C0C;
+extern s32 *gMenuItemLists;
 extern void func_001C3980(void);
 extern s32 func_001C8838(s32 member, s32 item);
 extern s32 func_001C8998(Chara *chara, s32 slot, s32 item, s32 arg3);
@@ -75,9 +75,9 @@ void func_001C39D8(void) {
     sprite.sy = 1.0f;
     sprite.p.z = 0.0f;
     func_001C3980();
-    for (i = 0; i < D_0023739C; i++, slot++) {
+    for (i = 0; i < gMenuMemberCount; i++, slot++) {
         sprite.p.x = slot->x;
-        member = D_002373A0[i];
+        member = gMenuMembers[i];
         sprite.tlist = &D_002397B8;
         sprite.p.y = slot->y;
         sprite.tanim = &anim;
@@ -93,14 +93,14 @@ void func_001C39D8(void) {
                 index = D_00246BC8.sellSelected;
                 index += D_00246BC8.sellCategory << 8;
             }
-            if (func_001C8838(member, D_00246C0C[index]) != 0) {
+            if (func_001C8838(member, gMenuItemLists[index]) != 0) {
                 Chara *source = &gMembers[member];
                 ((s32 (*)(void *, void *, s32)) D_001019A0)(&chara[0], source, 0x6C);
                 ((s32 (*)(void *, void *, s32)) D_001019A0)(&chara[1], source, 0x6C);
                 func_001C9288(&chara[0], 0, 0, 0, 3);
                 func_001C9288(&chara[1], 0, 0, 0, 3);
                 func_001C8998(&chara[0], -1, 0, 3);
-                func_001C8998(&chara[1], -1, *((s16 *) (&D_00246C0C[index])), 0);
+                func_001C8998(&chara[1], -1, *((s16 *) (&gMenuItemLists[index])), 0);
                 for (k = 0; k < 4; k++) {
                     switch (k) {
                         case 0:
@@ -122,10 +122,10 @@ void func_001C39D8(void) {
                     }
                     if (after != before) {
                         if (after < before) {
-                            sprite.p.y = slot->y - __builtin_fabsf(((D_002378C0 + (k * 4)) % 24) - 12.0f);
+                            sprite.p.y = slot->y - __builtin_fabsf(((gMenuFrame + (k * 4)) % 24) - 12.0f);
                             DrawSprite2D(&sprite, 25, -15.0f, 0x22);
                         } else {
-                            sprite.p.y = slot->y - __builtin_fabsf(((D_002378C0 + (k * 4)) % 24) - 12.0f);
+                            sprite.p.y = slot->y - __builtin_fabsf(((gMenuFrame + (k * 4)) % 24) - 12.0f);
                             DrawSprite2D(&sprite, 26, -15.0f, 0x22);
                         }
                     }

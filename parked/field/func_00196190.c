@@ -139,8 +139,8 @@ typedef struct  {
     s32 unkC;
     s32 pressed;
 } FieldPad;
-extern MsgState D_00236CC0;
-extern MsgWindow D_00236CE8;
+extern MsgState gMsgState;
+extern MsgWindow gMsgWindow;
 extern MsgChannel D_00236D28[11];
 extern MsgBox D_00236CD0[2];
 extern MsgPortrait D_00236D10[3];
@@ -259,10 +259,10 @@ void func_00196190(u8 *text, s32 length) {
     (*((void *(**)(void *, void *, s32)) memcpySlot))(gMsgBuiltBuffer + 4, text, length);
     (*((void *(**)(void *, void *, s32)) memcpySlot))(gMsgBuiltBuffer + (length + 4), &next, 2);
     (*((void *(**)(void *, void *, s32)) memcpySlot))(gMsgBuiltBuffer + (length + 6), &box, 1);
-    if ((D_00236CC0.id == 0xFFFF) || ((D_00236CC0.id & 0xF000) == 0xE000)) {
+    if ((gMsgState.id == 0xFFFF) || ((gMsgState.id & 0xF000) == 0xE000)) {
         MsgReset();
-        D_00236CC0.script = gMsgBuiltBuffer;
-        D_00236CC0.id = 0xEF00;
+        gMsgState.script = gMsgBuiltBuffer;
+        gMsgState.id = 0xEF00;
         gSaveData[0x22] |= 0x80;
         gMsgAutoCloseTimer = 0x3C;
     }

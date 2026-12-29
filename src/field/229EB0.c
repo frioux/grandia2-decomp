@@ -13,7 +13,7 @@ typedef struct  {
     u8 state;
     s8 amount;
 } S22A810;
-extern S22A810Vert *D_0023A3D4;
+extern S22A810Vert *gFieldWorkBuffer;
 
 inline static void StripY(S22A810Vert *v, f32 y, Draw *draw) {
     v[0].color = 0;
@@ -46,7 +46,7 @@ void func_00229EB0(S22A810 *gauge) {
     f32 top;
     f32 bottom;
 
-    v = D_0023A3D4;
+    v = gFieldWorkBuffer;
     if (240.0f <= width) {
         width = 240.0f;
         gauge->state = 2;
@@ -109,7 +109,7 @@ void func_0022A068(S22A810 *gauge) {
     amount = gauge->amount;
     kind = gauge->kind;
     width = amount * 20.0f;
-    v = D_0023A3D4;
+    v = gFieldWorkBuffer;
     if (320.0f <= width) {
         width = 320.0f;
         gauge->state = 2;

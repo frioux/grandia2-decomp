@@ -13,7 +13,7 @@ typedef struct {
 } Row;
 
 extern s32 gMenuState[];
-extern s32 D_002373A0[];
+extern s32 gMenuMembers[];
 extern u16 gMenuPage;
 extern Row *D_0023A380;
 extern s32 D_002468C0[];
@@ -32,7 +32,7 @@ void func_001A8070(void) {
     s32 offset = gMenuState[0x74 / 4];
     s32 row2 = gMenuState[0x68 / 4];
     s32 index = gMenuState[0x6C / 4];
-    s32 member = D_002373A0[gMenuState[0x60 / 4]];
+    s32 member = gMenuMembers[gMenuState[0x60 / 4]];
     s32 row3 = gMenuState[0x70 / 4];
     Row *row = D_0023A380;
     s32 slot = gMenuState[0x64 / 4];

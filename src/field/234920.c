@@ -5,7 +5,7 @@
 extern s32 func_0015FAC8();
 extern void (**D_0023BCD4)(void);
 
-void func_00234920(void) {
+void __do_global_dtors(void) {
     while (*D_0023BCD4 != 0) {
         ++D_0023BCD4;
         (*(D_0023BCD4 - 1))();

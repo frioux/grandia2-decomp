@@ -67,11 +67,11 @@ typedef struct {
 extern Windows D_002406D0;
 extern Columns D_002406C0;
 extern s32 gMenuState[];
-extern s32 D_0023739C;
-extern s32 D_002373A0[];
-extern s32 D_002373C0[];
+extern s32 gMenuMemberCount;
+extern s32 gMenuMembers[];
+extern s32 gMenuMemberStates[];
 extern u32 D_002373E4;
-extern s32 D_002378C0;
+extern s32 gMenuFrame;
 extern Member *gMembers;
 extern Item *mapModelTable;
 extern Teach (*D_0023A374)[18];
@@ -140,7 +140,7 @@ void func_001B17A8(void) {
     entry = gMenuState[0x68 / 4];
     slot = gMenuState[0x6C / 4];
     egg = gMenuState[0x70 / 4];
-    state = D_002373C0[caster];
+    state = gMenuMemberStates[caster];
     spells = D_0023A37C;
     teach = D_0023A374;
     items = mapModelTable;
@@ -153,24 +153,24 @@ void func_001B17A8(void) {
     sprite.sy = 1.0f;
     sprite.p.z = 0.0f;
     page = spell / 6;
-    id = D_002373A0[caster];
+    id = gMenuMembers[caster];
     if (!(gMenuPage & 0xF0)) {
-        func_001BBCC8(D_00241DF0, 0, (((columns.column[(gMenuPage & 0xF00) >> 8] * 48) + 328.0f) - 24.0f) - __builtin_fabsf((D_002378C0 % 24) - 12.0f), 48.0f);
-        func_001BBCC8(D_00241DF0, 1, (((columns.column[(gMenuPage & 0xF00) >> 8] * 48) + 328.0f) + 24.0f) + __builtin_fabsf((D_002378C0 % 24) - 12.0f), 48.0f);
+        func_001BBCC8(D_00241DF0, 0, (((columns.column[(gMenuPage & 0xF00) >> 8] * 48) + 328.0f) - 24.0f) - __builtin_fabsf((gMenuFrame % 24) - 12.0f), 48.0f);
+        func_001BBCC8(D_00241DF0, 1, (((columns.column[(gMenuPage & 0xF00) >> 8] * 48) + 328.0f) + 24.0f) + __builtin_fabsf((gMenuFrame % 24) - 12.0f), 48.0f);
     }
     switch (gMenuPage) {
         case 0x4000:
             func_001BBC70(D_00237D18, 5, windows.window[0].x + 24.0f, windows.window[0].y + 1.0f);
             if (EvtScnrFlagGet(0x8DF) != 0) {
             member = gMembers;
-            member += D_002373A0[0];
+            member += gMenuMembers[0];
             place.p.x = (windows.window[0].x + 24.0f) + 0.0f;
             place.p.y = windows.window[0].y + 48.0f;
             place.p.mode = -1;
             func_001B9518(&place, 0, caster, member->level);
         } else {
-            for (i = 0; i < D_0023739C; i++) {
-                id = D_002373A0[i];
+            for (i = 0; i < gMenuMemberCount; i++) {
+                id = gMenuMembers[i];
                 member = &gMembers[id];
                 place.p.x = (windows.window[0].x + 24.0f) + (i * 120);
                 place.p.y = windows.window[0].y + 48.0f;
@@ -191,7 +191,7 @@ void func_001B17A8(void) {
             place.p.x = screen->members.window.x;
             place.p.y = screen->members.window.y;
             if (EvtScnrFlagGet(0x8DF) != 0) {
-            func_001B9518(&place, D_002373A0[0], caster, member->level);
+            func_001B9518(&place, gMenuMembers[0], caster, member->level);
         } else
             if (D_002373E4 & 2) {
             func_001B9518(&place, state, caster + 4, member->level);
@@ -209,9 +209,9 @@ void func_001B17A8(void) {
             place.p.name++;
         }
             func_001BBEA8(screen->skills.window.width, 0x28, screen->skills.window.x, (screen->skills.window.y + 48.0f) + (row * 40.0f));
-            if (D_0023739C > 1) {
-            func_001BBCC8(D_00241DF0, 0, (screen->members.window.x - 24.0f) - __builtin_fabsf((D_002378C0 % 24) - 12.0f), screen->members.window.y - 56.0f);
-            func_001BBCC8(D_00241DF0, 1, (screen->members.window.x + 96.0f) + __builtin_fabsf((D_002378C0 % 24) - 12.0f), screen->members.window.y - 56.0f);
+            if (gMenuMemberCount > 1) {
+            func_001BBCC8(D_00241DF0, 0, (screen->members.window.x - 24.0f) - __builtin_fabsf((gMenuFrame % 24) - 12.0f), screen->members.window.y - 56.0f);
+            func_001BBCC8(D_00241DF0, 1, (screen->members.window.x + 96.0f) + __builtin_fabsf((gMenuFrame % 24) - 12.0f), screen->members.window.y - 56.0f);
         }
             func_001B8C08();
             if (D_002373E4 & 0x40) {
@@ -264,8 +264,8 @@ void func_001B17A8(void) {
         }
             func_001BBEA8(screen->skills.window.width, 0x28, screen->skills.window.x, ((screen->skills.window.y + 48.0f) + ((slot % 6) * 40.0f)) - 4.0f);
             if (D_00246A70 > 1) {
-            func_001BBCC8(D_00241DF0, 0, (screen->list.window.x - 24.0f) - __builtin_fabsf((D_002378C0 % 24) - 12.0f), screen->list.window.y);
-            func_001BBCC8(D_00241DF0, 1, ((screen->list.window.x + 264.0f) - 12.0f) + __builtin_fabsf((D_002378C0 % 24) - 12.0f), screen->list.window.y);
+            func_001BBCC8(D_00241DF0, 0, (screen->list.window.x - 24.0f) - __builtin_fabsf((gMenuFrame % 24) - 12.0f), screen->list.window.y);
+            func_001BBCC8(D_00241DF0, 1, ((screen->list.window.x + 264.0f) - 12.0f) + __builtin_fabsf((gMenuFrame % 24) - 12.0f), screen->list.window.y);
         }
             func_001BBBC8(0x10, 40.0f, 408.0f);
             func_001B8C08();
@@ -346,8 +346,8 @@ void func_001B17A8(void) {
             func_001BBC70(D_00237D18, 7, screen->list.window.x + 12.0f, (screen->list.window.y + 72.0f) - 2.0f);
             func_001BBC70(D_00237D18, 8, screen->list.window.x + 12.0f, (screen->list.window.y + 96.0f) - 2.0f);
             if (D_00246900 > 1) {
-            func_001BBCC8(D_00241DF0, 0, (screen->list.window.x - 24.0f) - __builtin_fabsf((D_002378C0 % 24) - 12.0f), screen->list.window.y);
-            func_001BBCC8(D_00241DF0, 1, ((screen->list.window.x + 264.0f) - 12.0f) + __builtin_fabsf((D_002378C0 % 24) - 12.0f), screen->list.window.y);
+            func_001BBCC8(D_00241DF0, 0, (screen->list.window.x - 24.0f) - __builtin_fabsf((gMenuFrame % 24) - 12.0f), screen->list.window.y);
+            func_001BBCC8(D_00241DF0, 1, ((screen->list.window.x + 264.0f) - 12.0f) + __builtin_fabsf((gMenuFrame % 24) - 12.0f), screen->list.window.y);
         }
             place.p.x = screen->skills.window.x;
             place.p.y = (screen->skills.window.y + 48.0f) - 4.0f;
@@ -362,12 +362,12 @@ void func_001B17A8(void) {
             func_001BBEA8(screen->skills.window.width, 0x28, screen->skills.window.x, ((screen->skills.window.y + 48.0f) + ((spell % 6) * 40.0f)) - 4.0f);
             sprite.tanim = D_00241DF0;
             if (spell >= 6) {
-            sprite.p.x = (screen->skills.window.x - 24.0f) - __builtin_fabsf((D_002378C0 % 24) - 12.0f);
+            sprite.p.x = (screen->skills.window.x - 24.0f) - __builtin_fabsf((gMenuFrame % 24) - 12.0f);
             sprite.p.y = screen->skills.window.y + 144.0f;
             DrawSprite2D(&sprite, 4, -14.9f, 0x22);
         }
             if ((((spell / 6) * 6) + 6) < 18) {
-            sprite.p.x = (screen->skills.window.x + 264.0f) + __builtin_fabsf((D_002378C0 % 24) - 12.0f);
+            sprite.p.x = (screen->skills.window.x + 264.0f) + __builtin_fabsf((gMenuFrame % 24) - 12.0f);
             sprite.p.y = screen->skills.window.y + 144.0f;
             DrawSprite2D(&sprite, 5, -14.9f, 0x22);
         }

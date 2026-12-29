@@ -59,7 +59,7 @@ extern u16 D_00236E12;   /* animation bank */
 extern u8 *gMsgCursor;   /* the byte being read */
 extern s32 gTextWork;
 extern s32 D_00236E7C;
-extern u8 D_00236E8E;    /* fast-forwarding */
+extern u8 gMsgFastForward;    /* fast-forwarding */
 extern u8 gMsgSoundWait;    /* waiting for a sound to load */
 extern u16 D_00236E90;   /* channel waited on */
 extern u16 gMsgCharDelay;   /* text speed, frames a step */
@@ -68,9 +68,9 @@ extern u8 D_002397C8[];
 extern MsgFade D_00236DC8;
 extern PortraitRecord D_002381D0[];
 
-u8 *MsgReadU16(u8 *p, u16 *value);
-u8 *MsgReadU32(u8 *p, s32 *value);
-u8 *ScriptFlagOp(u8 *p);
+u8 *EvtScnrReadU16(u8 *p, u16 *value);
+u8 *EvtScnrReadU32(u8 *p, s32 *value);
+u8 *EvtScnrOpFlag(u8 *p);
 s32 ScriptVarRead(s32 width, s32 var);
 void SaveWordToVar(void);
 void MsgPlayChannelSound(u8 channel, s16 sound, u8 volume);
@@ -163,7 +163,7 @@ void MsgPageCode(u8 code, u16 next) {
 
     /* game flag */
     case 0x0B:
-        p = ScriptFlagOp(p);
+        p = EvtScnrOpFlag(p);
         break;
 
     case 0x0D: {
@@ -177,7 +177,7 @@ void MsgPageCode(u8 code, u16 next) {
         fade->value[2] = (fade->to[2] - fade->value[2]) * t + fade->value[2];
         fade->value[3] = (fade->to[3] - fade->value[3]) * t + fade->value[3];
         if (arg[0] == 0) {
-            p = MsgReadU16(MsgReadU16(MsgReadU16(MsgReadU16(p, &value[0]), &value[1]), &value[2]), &value[3]);
+            p = EvtScnrReadU16(EvtScnrReadU16(EvtScnrReadU16(EvtScnrReadU16(p, &value[0]), &value[1]), &value[2]), &value[3]);
             fade->mode = 2;
             fade->frames = 0x10;
             fade->start = 1.0f;
@@ -199,7 +199,7 @@ void MsgPageCode(u8 code, u16 next) {
     case 0x13:
         arg[0] = *gMsgCursor++;
         if (arg[0] != 3) {
-            gMsgCursor = MsgReadU32(gMsgCursor, number);
+            gMsgCursor = EvtScnrReadU32(gMsgCursor, number);
         }
         switch (arg[0]) {
         case 0:
@@ -240,7 +240,7 @@ void MsgPageCode(u8 code, u16 next) {
     case 0x14:
         arg[0] = *p++;
         arg[1] = *p++;
-        p = MsgReadU16(p, &value[0]);
+        p = EvtScnrReadU16(p, &value[0]);
         arg[2] = *p++;
         switch (arg[1]) {
         case 0:
@@ -377,13 +377,13 @@ void MsgPageCode(u8 code, u16 next) {
         arg[0] = *p++;
         if (arg[0] == 0) {
             gMsgCharDelay = 0;
-            D_00236E8E |= 3;
+            gMsgFastForward |= 3;
             gWin.flags = (gWin.flags & ~WIN_TIMER) | WIN_LAYOUT;
         } else {
-            if (D_00236E8E == 3) {
-                D_00236E8E = 0;
+            if (gMsgFastForward == 3) {
+                gMsgFastForward = 0;
             }
-            if (D_00236E8E != 0) {
+            if (gMsgFastForward != 0) {
                 break;
             }
             if (arg[0] == 0xFF) {
@@ -399,17 +399,17 @@ void MsgPageCode(u8 code, u16 next) {
         arg[0] = *p++;
         if (arg[0] == 0xFF) {
             arg[1] = *p++;
-            if (D_00236E8E == 3) {
-                D_00236E8E = 0;
+            if (gMsgFastForward == 3) {
+                gMsgFastForward = 0;
             }
-            if (D_00236E8E == 0) {
+            if (gMsgFastForward == 0) {
                 gWin.flags |= WIN_TIMER | WIN_PAUSE;
                 gWin.timer = arg[1];
             }
         } else if (gChannels[arg[0]].handle != -1) {
             SdStatus stream;
 
-            p = MsgReadU16(p, &value[0]);
+            p = EvtScnrReadU16(p, &value[0]);
             sdGetStatus(gChannels[arg[0]].handle, &stream);
             if (EvtScnrFlagGet(0x8CA)) {
                 if (!((f32)(stream.position * 1.2) < value[0])) {

@@ -20,7 +20,7 @@ typedef struct  {
 } List1D4E18;
 extern List1D4E18 *chrTenants;
 extern u8 D_0023980C;
-extern u16 D_00236CC0;
+extern u16 gMsgState;
 extern s32 EvtScnrFlagGet(s32 flag);
 extern void func_001DAAB8(Obj1D4E18 *o, void *script);
 extern void ChrTenantAiUpdate(Obj1D4E18 *o, void *script);
@@ -43,7 +43,7 @@ void func_001D4E18(void) {
             if (EvtScnrFlagGet(0x8C2) != 0) {
                 continue;
             }
-            if (D_00236CC0 == 0xC000) {
+            if (gMsgState == 0xC000) {
                 continue;
             }
         } else {

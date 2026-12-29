@@ -10,7 +10,7 @@ typedef struct {
 } Member;
 
 extern s32 gMenuState[];
-extern s32 D_002373A0[];
+extern s32 gMenuMembers[];
 extern s32 D_0023878C;
 extern s32 D_002387A0[];
 extern s32 D_002387D8;
@@ -39,7 +39,7 @@ void func_001AC5C0(void) {
     s32 row = gMenuState[0x80 / 4];
     s32 index = gMenuState[0x84 / 4];
     s32 slot = gMenuState[0x7C / 4];
-    s32 member = D_002373A0[gMenuState[0x78 / 4]];
+    s32 member = gMenuMembers[gMenuState[0x78 / 4]];
     Member *m = gMembers;
     s32 i;
 
@@ -82,7 +82,7 @@ void func_001AC880(void) {
     u8 *save = gSaveData;
     s32 element = gMenuState[38];
 
-    m += D_002373A0[who - 1];
+    m += gMenuMembers[who - 1];
     switch (mode) {
     case 0x6000:
         TextDrawSjisProportional(D_00238790, &gMenuTextTexList, 0, 0x80);

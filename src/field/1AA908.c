@@ -15,7 +15,7 @@ typedef struct {
 
 extern Pad *gFieldPad;
 extern u8 D_00236CD1;
-extern u8 D_00236CE8;
+extern u8 gMsgWindow;
 extern Allowed D_00236DB8;
 extern s32 gMenuState[][6]; /* the cursor rows of each screen */
 extern s32 D_00237944;
@@ -55,7 +55,7 @@ void func_001AA908(void) {
         gFieldPad->pressed &= ~2;
         EvtScnrFlagSet(0x8DB, 0);
         EvtScnrFlagSet(0x8DA, 0);
-        if (D_00236CE8 == 1 || (D_00236CD1 & 4)) {
+        if (gMsgWindow == 1 || (D_00236CD1 & 4)) {
             gFieldPad->pressed = 0;
             return;
         }

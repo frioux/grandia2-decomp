@@ -48,7 +48,7 @@ typedef struct  {
     s32 unk0;
     s32 unk4;
 } S20C108Pair;
-extern S20C108File *D_0023A3D4;
+extern S20C108File *gFieldWorkBuffer;
 extern S20C108File *D_00248130;
 extern S20C108Anim D_0023A118[2];
 extern S20C108Pair D_0023A8B0[];
@@ -57,7 +57,7 @@ extern S20C108Object D_00248698[];
 extern s32 D_00248730[];
 extern s32 D_00248738[];
 extern s32 func_002093F8(S20C108Anim *);
-extern void *func_00208AE0();
+extern void *FieldStaticAlloc32();
 extern s32 func_002094E0(void *, void *);
 extern s32 func_00207D00(s32, s32);
 extern s32 func_00207BD8(s32, s32, void *);
@@ -86,7 +86,7 @@ void func_0020C108(void) {
     void *lights;
     S20C108Model *finished;
     S20C108Object *object;
-    D_00248130 = D_0023A3D4;
+    D_00248130 = gFieldWorkBuffer;
     for (i = 0; i < 2; i++) {
         anim = &D_0023A118[i];
         func_002093F8(anim);
@@ -96,13 +96,13 @@ void func_0020C108(void) {
         anim->unkC = 0x32;
         anim->unk10 = 0x44;
         anim->unk8 = 0x32;
-        heap = func_00208AE0(0x2000, anim);
+        heap = FieldStaticAlloc32(0x2000, anim);
         func_002094E0(heap, ((u8 *) heap) + 0x2000);
         if (i == 1) {
             reader = func_00207D00(D_0023A8B0[1].unk0, D_0023A34C);
             func_00254F60(reader, &sectors);
             (*((s32 (**)(s32, s32 *)) func_00254F70Slot))(reader, &size);
-            extra = func_00208AE0(sectors << 11);
+            extra = FieldStaticAlloc32(sectors << 11);
             D_00248730[1] = (s32) extra;
             D_00248738[1] = size;
             while (func_00207BD8(reader, sectors, extra) != 0) {

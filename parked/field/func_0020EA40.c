@@ -32,7 +32,7 @@ typedef struct {
 } S23A918;
 
 extern S20EA40File *D_00248F68;
-extern s32 *D_0023A3D4;
+extern s32 *gFieldWorkBuffer;
 extern s32 D_0023A1F0;
 extern S20EA40Ids *D_0023AD1C;
 extern s32 D_0023AD20;
@@ -51,7 +51,7 @@ void func_0020EA40(void) {
     u32 j;
     u32 k;
 
-    D_00248F68 = (S20EA40File *)D_0023A3D4;
+    D_00248F68 = (S20EA40File *)gFieldWorkBuffer;
     pos = 0;
     n = 0;
     FileChunkParse();

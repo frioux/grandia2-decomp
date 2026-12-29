@@ -1,6 +1,6 @@
 #include "common.h"
 
-extern s32 func_00208AE0(s32);
+extern s32 FieldStaticAlloc32(s32);
 extern u32 gBattleParams;
 extern s32 D_0023A238;
 
@@ -20,5 +20,5 @@ void func_001FAD60(void *arg0) {
 
 void func_001FAD70(void) {
     D_0023A238 = 0;
-    gBattleParams = func_00208AE0(0x228);
+    gBattleParams = FieldStaticAlloc32(0x228);
 }

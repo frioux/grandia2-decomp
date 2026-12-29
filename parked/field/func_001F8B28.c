@@ -13,7 +13,7 @@ extern s32 D_00239414;
 extern s32 D_00239418;
 extern s32 D_0023941C;
 extern s32 D_00239420;
-extern s32 D_0023A3D4;
+extern s32 gFieldWorkBuffer;
 extern s32 D_0023AF68;
 
 extern s32 FieldHeapAlloc(s32);
@@ -28,7 +28,7 @@ extern s32 func_001FCEF8(s32);
 extern s32 func_00207450(s32);
 extern void func_00207D98(void);
 extern void func_00208A78(void);
-extern s32 func_00208AE0(s32);
+extern s32 FieldStaticAlloc32(s32);
 extern void func_0020B870(s32, s32, s32 *, s32 *);
 extern s32 func_0020DAF8(s32);
 extern void func_0020E700(void);
@@ -42,7 +42,7 @@ void func_001F8B28(void) {
     s32 next;
 
     func_00208A78();
-    block = func_00208AE0(0x5550);
+    block = FieldStaticAlloc32(0x5550);
     D_00239400.unk0 = block;
     D_00239400.unk4 = block + 0x2D0;
     D_00239400.unk8 = block + 0x4790;
@@ -72,6 +72,6 @@ void func_001F8B28(void) {
     if (next & 0x1F) {
         next = (next & ~0x1F) + 0x20;
     }
-    D_0023A3D4 = next;
+    gFieldWorkBuffer = next;
     D_00239414 = 0x380000 - (next + 0x40000 - D_00239410);
 }

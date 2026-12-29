@@ -25,7 +25,7 @@ typedef struct {
 
 extern Unk23A358 *gSaveData;
 extern u8 gMsgBoxKind; /* kind of the open box */
-extern u8 D_00236E8E; /* fast-forwarding */
+extern u8 gMsgFastForward; /* fast-forwarding */
 void MsgTextClear(u8 arg);
 void MsgArrowShow(u16 kind, u16 where);
 
@@ -48,5 +48,5 @@ void MsgPageEnd(void) {
     if (EvtScnrFlagGet(0x8F2) != 0) {
         MsgTextClear(0xFF);
     }
-    D_00236E8E = 0;
+    gMsgFastForward = 0;
 }

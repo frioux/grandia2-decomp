@@ -24,14 +24,14 @@ s32 func_00207D28(s32 arg0) {
     return 0;
 }
 
-extern FieldReadTable *func_00208AE0(s32);
+extern FieldReadTable *FieldStaticAlloc32(s32);
 
 /* allocates the table of archive reads */
 void func_00207D98(void) {
     FieldReadTable *table;
     s32 i;
 
-    D_0023A3F4 = table = func_00208AE0(0x224);
+    D_0023A3F4 = table = FieldStaticAlloc32(0x224);
     table->unk0 = 0x10;
     for (i = 0; i < 0x10; i++) {
         D_0023A3F4->slots[i].used = 0;

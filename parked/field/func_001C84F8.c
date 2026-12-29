@@ -58,7 +58,7 @@ extern Set1C84F8 *D_0023A374;
 extern Member1C84F8 *gMembers;
 extern Skill1C84F8 *D_0023A37C;
 extern u16 gMenuPage;
-extern f32 func_001CA070(s32 member, s32 magic);
+extern f32 WornItemCostRate(s32 member, s32 magic);
 extern void func_001C8E60(Member1C84F8 *member, Stats1C84F8 *stats);
 extern s32 func_001C7F50(Use1C84F8 *use, s32 target);
 extern void func_001C6DE8(Use1C84F8 *use, s32 target);
@@ -78,7 +78,7 @@ s32 func_001C84F8(s16 who, s16 book, s16 slot, s32 target) {
     }
     if (slot < 0x3D) {
         if ((gMenuPage & 0xF000) != 0x4000) {
-            cost = (s32) floorf((skill->cost * func_001CA070(who, 0)) + 0.001f);
+            cost = (s32) floorf((skill->cost * WornItemCostRate(who, 0)) + 0.001f);
         } else {
             cost = skill->cost;
         }
@@ -135,7 +135,7 @@ s32 func_001C84F8(s16 who, s16 book, s16 slot, s32 target) {
         while (0);
     } else {
         if ((gMenuPage & 0xF000) != 0x4000) {
-            cost = (s32) floorf((skill->cost * func_001CA070(who, 1)) + 0.001f);
+            cost = (s32) floorf((skill->cost * WornItemCostRate(who, 1)) + 0.001f);
         } else {
             cost = skill->cost;
         }

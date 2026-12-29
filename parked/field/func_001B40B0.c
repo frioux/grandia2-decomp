@@ -34,8 +34,8 @@ extern MovingWindow *gMovingWindows;
 extern MenuState gMenuState;
 extern Party *gSaveData;
 extern Chara *gMembers;
-extern s32 D_0023739C;
-extern s32 D_002373A0[];
+extern s32 gMenuMemberCount;
+extern s32 gMenuMembers[];
 extern u16 gMenuPage;
 extern void func_001BBEA8(s32 width, s32 height, f32 x, f32 y);
 extern void func_001B45F0(s32 chosen);
@@ -84,10 +84,10 @@ void func_001B40B0(void) {
         sprite.p.x = window->window.x + 96.0f;
         sprite.p.y = window->window.y + 0.0f;
         DrawSprite2D(&sprite, (party->style & 0xF) + 2, pri[0], 0x22);
-        for (i = 0; i < D_0023739C; i++) {
+        for (i = 0; i < gMenuMemberCount; i++) {
             sprite.p.x = window->window.x;
             sprite.p.y = window->window.y + ((i + 1) * 40);
-            member = D_002373A0[i];
+            member = gMenuMembers[i];
             chara = &gMembers[member];
             sprite.tlist = &D_002397B8;
             sprite.tanim = faces.anim;

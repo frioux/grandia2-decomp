@@ -51,7 +51,7 @@ typedef struct {
 
 extern const Layout D_00240238;
 extern s32 gMenuState[];
-extern s32 D_002373A0[];
+extern s32 gMenuMembers[];
 extern MovingWindow *gMovingWindows;
 extern u16 gMenuPage;
 extern Member *gMembers;
@@ -74,7 +74,7 @@ void func_001AE230(void) {
     MovingWindow *panels = gMovingWindows;
     s32 index = gMenuState[0x1C / 4];
     Member *member = gMembers;
-    s32 id = D_002373A0[gMenuState[0x18 / 4]];
+    s32 id = gMenuMembers[gMenuState[0x18 / 4]];
 
     member += id;
     if (gMenuPage != 0x1100) {

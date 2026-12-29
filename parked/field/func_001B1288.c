@@ -31,7 +31,7 @@ typedef struct {
 extern Layout D_002405F8;
 extern Icons D_002406C0;
 extern MenuState gMenuState;
-extern s32 D_002373A0[];
+extern s32 gMenuMembers[];
 extern MovingWindow *gMovingWindows;
 extern s8 *D_0023A380;
 extern SkillInfo *D_0023A37C;
@@ -67,7 +67,7 @@ void func_001B1288(void) {
     sprite.tlist = &gMenuTexList;
     line = gMenuState.line;
     windows = gMovingWindows;
-    member = D_002373A0[gMenuState.page];
+    member = gMenuMembers[gMenuState.page];
     info = D_0023A37C;
     icons = D_002406C0;
     if ((gMenuPage != 0x4000) || (D_00246814 != gMenuPage)) {

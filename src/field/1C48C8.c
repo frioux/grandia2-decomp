@@ -10,9 +10,9 @@ extern NJS_TEXANIM D_00241DF0;
 extern void func_001C3E78(void);
 extern void func_001C39D8(void);
 
-extern s32 (*D_00246C0C)[0x100];
+extern s32 (*gMenuItemLists)[0x100];
 extern s32 D_00238268;
-extern s32 D_002378C0;
+extern s32 gMenuFrame;
 extern f32 fabsf(f32 x);
 extern void func_001BBEA8(s32 w, s32 h, f32 x, f32 y);
 extern void func_001C43D8(void);
@@ -72,7 +72,7 @@ void func_001C4A28(s32 unused, s16 focus) {
         pos.x = panel[1].window.x;
         limit = D_00238268 + 6;
         pos.y = panel[1].window.y;
-        end = D_00246BF8[category];
+        end = gMenuItemListCounts[category];
         if (!(end < D_00238268 + 6)) {
             end = limit;
         }
@@ -87,11 +87,11 @@ void func_001C4A28(s32 unused, s16 focus) {
         sprite.tlist = &gMenuTexList;
         sprite.tanim = &D_00241DF0;
         if (D_00238268 > 0) {
-            sprite.p.y = panel[1].window.y - 32.0f - fabsf(D_002378C0 % 24 - 12.0f);
+            sprite.p.y = panel[1].window.y - 32.0f - fabsf(gMenuFrame % 24 - 12.0f);
             DrawSprite2D(&sprite, 2, -16.0f, 0x22);
         }
-        if (D_00238268 + 6 < D_00246BF8[D_00246BC8.category]) {
-            sprite.p.y = panel[1].window.y + panel[1].window.height + fabsf(D_002378C0 % 24 - 12.0f);
+        if (D_00238268 + 6 < gMenuItemListCounts[D_00246BC8.category]) {
+            sprite.p.y = panel[1].window.y + panel[1].window.height + fabsf(gMenuFrame % 24 - 12.0f);
             DrawSprite2D(&sprite, 3, -16.0f, 0x22);
         }
         func_001C43D8();

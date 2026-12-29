@@ -2,10 +2,10 @@
 #include "field_draw.h"
 #include "field_shop.h"
 
-extern s32 *D_00246C0C;
+extern s32 *gMenuItemLists;
 extern MovingWindow *gMovingWindows;
 extern s32 D_00238268;
-extern s32 D_002378C0;
+extern s32 gMenuFrame;
 extern NJS_TEXLIST gMenuTexList;
 extern NJS_TEXLIST gMenuTextTexList;
 extern NJS_TEXANIM D_00238370[];
@@ -40,12 +40,12 @@ void func_001C5308(s32 unused, s16 focus) {
         pos.x = panel[1].window.x;
         limit = D_00238268 + 6;
         pos.y = panel[1].window.y;
-        end = D_00246BF8[category];
+        end = gMenuItemListCounts[category];
         if (!(end < D_00238268 + 6)) {
             end = limit;
         }
         for (i = D_00238268, row = 0; i < end; i++, row++) {
-            func_001C4630(pos, 0x80, D_00246C0C[(category << 8) + i], row + 3);
+            func_001C4630(pos, 0x80, gMenuItemLists[(category << 8) + i], row + 3);
             pos.y += 24.0f;
         }
     }
@@ -55,11 +55,11 @@ void func_001C5308(s32 unused, s16 focus) {
         sprite.tlist = &gMenuTexList;
         sprite.tanim = &D_00241DF0;
         if (D_00238268 > 0) {
-            sprite.p.y = panel[1].window.y - 32.0f - fabsf(D_002378C0 % 24 - 12.0f);
+            sprite.p.y = panel[1].window.y - 32.0f - fabsf(gMenuFrame % 24 - 12.0f);
             DrawSprite2D(&sprite, 2, -16.0f, 0x22);
         }
-        if (D_00238268 + 6 < D_00246BF8[category]) {
-            sprite.p.y = panel[1].window.y + panel[1].window.height + fabsf(D_002378C0 % 24 - 12.0f);
+        if (D_00238268 + 6 < gMenuItemListCounts[category]) {
+            sprite.p.y = panel[1].window.y + panel[1].window.height + fabsf(gMenuFrame % 24 - 12.0f);
             DrawSprite2D(&sprite, 3, -16.0f, 0x22);
         }
         func_001C43D8();

@@ -15,7 +15,7 @@ typedef struct {
     s8 count[0x400];
 } SaveItems;
 
-extern s32 *D_00246C0C;
+extern s32 *gMenuItemLists;
 extern s32 D_00239830;
 extern SaveItems *gSaveData;
 extern Item *mapModelTable;
@@ -50,9 +50,9 @@ void func_001C43D8(void) {
         return;
     }
     if ((D_00239830 & 0xF00) == 0x100) {
-        id = D_00246C0C[(category << 8) + selected];
+        id = gMenuItemLists[(category << 8) + selected];
     } else {
-        id = D_00246C0C[(sellCategory << 8) + sellSelected];
+        id = gMenuItemLists[(sellCategory << 8) + sellSelected];
     }
     item = &item[id];
     if ((D_00239830 & 0xF00) == 0x100) {
