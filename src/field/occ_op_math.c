@@ -14,26 +14,28 @@ typedef struct {
     f32 z;
 } VuVec3;
 
+/* a node of a model's tree; one of kind 0x1001 has a single child */
 typedef struct Node {
     s16 kind;
-    u8 unk2[0x2];
+    u8 pad2[0x2];
     u32 flags;
     struct Node *only;
-    u8 unkC[0x24];
+    u8 padC[0x24];
     struct Node *child;
     struct Node *sibling;
 } Node;
 
 f32 OccEase(s32 mode, f32 t);
 
+/* the point of a tween's vector for this frame, counting up forwards and down backwards */
 void OccInterpVec(OccEntry *a, VuVec3 *out) {
-    OccTween *m = (( OccTween *)((u8 *)(a) + 0x20));
+    OccTween *m = &a->params.tween;
     f32 t;
 
-    if (a->state == 4) {
+    if (a->state == OCC_STATE_FORWARD) {
         m->count++;
         if (m->count >= m->time) {
-            if (a->flags & 0x400) {
+            if (a->flags & OCC_OPTION_3) {
                 out->x = m->from[0];
                 out->y = m->from[1];
                 out->z = m->from[2];
@@ -44,7 +46,7 @@ void OccInterpVec(OccEntry *a, VuVec3 *out) {
             }
             return;
         }
-    } else if (a->state == 6) {
+    } else if (a->state == OCC_STATE_BACKWARD) {
         m->count--;
         if (m->count <= 0) {
             out->x = m->from[0];
@@ -146,6 +148,7 @@ void OccPartTreeSetFlags(Node *node, u32 flags, s32 operation) {
     }
 }
 
-f32 OccRandSpread(f32 fparg0) {
-    return (((f32) (*(s32 (**)())syRandSlot)() * 0.000030517578f) - 0.5f) * (2.0f * fparg0);
+/* a random number from -range to range */
+f32 OccRandSpread(f32 range) {
+    return (((f32) (*(s32 (**)())syRandSlot)() * 0.000030517578f) - 0.5f) * (2.0f * range);
 }

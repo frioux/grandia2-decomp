@@ -375,18 +375,18 @@ typedef struct OccWipe {
 } OccWipe;
 
 typedef struct OccMotionTimed {
-    s16 target;
+    s16 target;         /* OCC_WHO_*, 3 a party member by place */
     s16 id;
-    s16 unk4;
+    s16 secondSet;      /* the number gets 0x80 */
     s16 mot;
-    s16 nextMot;
-    s16 turn;
-    s16 turnEnd;
+    s16 nextMot;        /* the motion after it; 0: back to the standing one */
+    s16 turn;           /* degrees turned over the motion */
+    s16 turnEnd;        /* and at its end */
     s8 blend;
     s8 rootMove;
-    f32 speed;
-    f32 unk14;
-    s32 model;
+    f32 speed;          /* of the motion, with OCC_OPTION_2 */
+    f32 nextSpeed;
+    FieldActorModel *model;
     f32 turnStep;
     f32 length;
     union {
@@ -395,17 +395,19 @@ typedef struct OccMotionTimed {
     } frame;
 } OccMotionTimed;
 
+/* a tenant's and a party member's flags to set or clear */
 typedef struct OccChrFlags {
-    s16 target;
+    s16 target;         /* 0 a tenant, 1 a party member, 2 one by place */
     s16 id;
-    s8 op[11];
+    s8 op[11];          /* OCC_FLAG_OP_* for each flag */
 } OccChrFlags;
 
+#define OCC_FLAG_OP_SET 1
+#define OCC_FLAG_OP_CLEAR 2
+
 typedef struct OccLensFlare {
-    s16 enable;
-    s16 x;
-    s16 y;
-    s16 z;
+    u16 kind;
+    s16 values[4];      /* a colour */
 } OccLensFlare;
 
 typedef struct OccScreenFx {
