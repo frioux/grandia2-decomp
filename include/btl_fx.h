@@ -68,6 +68,18 @@ extern void BtlSparksUpdate(void);
 extern void BtlSparksDraw(void);
 extern void FxAfterimageSnapshot(Actor *unit, s32 textured, f32 r, f32 g, f32 b);
 
+/* what PtclBtlDustSpawn throws up */
+#define DUST_PUFF 1
+#define DUST_CLOUD 2        /* larger, and rises */
+#define DUST_RING 0x80      /* all around */
+#define DUST_SPRAY 0x81     /* back from where a unit is facing */
+
+extern void PtclBtlDustInit(void);
+extern void PtclBtlDustRelease(void);
+extern void PtclBtlDustSpawn(s32 kind, Actor *unit, f32 x, f32 z);
+extern void PtclBtlDustUpdate(void);
+extern void PtclBtlDustDraw(void);
+
 extern BtlTexList btlFxTexList;
 
 #endif

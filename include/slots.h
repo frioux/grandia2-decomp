@@ -492,8 +492,11 @@
 #define njDrawTexture3DSlot 0x100620
 #define njDrawTexture3D ((void (*)(void *, s32, s32))*(s32 *)njDrawTexture3DSlot)
 #define njDrawTexture3DExEndSlot 0x100624
+#define njDrawTexture3DExEnd ((void (*)(void))*(s32 *)njDrawTexture3DExEndSlot)
 #define njDrawTexture3DExSetDataSlot 0x100628
+#define njDrawTexture3DExSetData ((void (*)(void *, s32))*(s32 *)njDrawTexture3DExSetDataSlot)
 #define njDrawTexture3DExStartSlot 0x10062C
+#define njDrawTexture3DExStart ((void (*)(s32))*(s32 *)njDrawTexture3DExStartSlot)
 #define njDrawTexture3DHSlot 0x100630
 #define njDrawTexture3DHExEndSlot 0x100634
 #define njDrawTexture3DHExSetDataSlot 0x100638

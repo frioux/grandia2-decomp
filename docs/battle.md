@@ -44,6 +44,7 @@ modules (`BTL_*`), which is something else.
 | 128328–128FB0 | `dbg_camera` | debug menu: the camera's page |
 | 12A910–12BB50 | `env_stage` | the stage: loading, its textures, what of it the camera sees, drawing it |
 | 12BB50–12C1D8 | `env_sky` | the sky |
+| 12C1D8–12D040 | `fx_dust` | dust from the ground: single puffs, rings and sprays |
 
 ### How they call each other
 
