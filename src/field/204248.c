@@ -1,17 +1,6 @@
 #include "common.h"
+#include "field_entrance.h"
 
-/* the map's entry points (docs/map-loading.md) */
-typedef struct {
-    u16 id;
-    u8 pad2[0x2A];
-} EntryPoint;
-
-typedef struct {
-    u32 count;
-    EntryPoint *entries;
-} EntryTable;
-
-extern EntryTable *D_002395B0;
 extern u8 *D_002395B4;
 extern s32 D_00247388;
 extern void func_00204828(void);

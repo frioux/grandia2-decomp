@@ -1,7 +1,6 @@
 #include "common.h"
-
-extern s32 *D_002395B0;
+#include "field_entrance.h"
 
 void MapEntranceClearCount(void) {
-    *D_002395B0 = 0;
+    D_002395B0->count = 0;
 }

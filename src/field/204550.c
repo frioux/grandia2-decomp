@@ -1,14 +1,14 @@
 #include "common.h"
+#include "field_stream.h"
 
-extern s32 func_002045D0(s32);
-extern s32 D_002395B4;
+s32 func_002045D0(s32 slot);
 
-s32 func_00204550(s32 arg0) {
-    void *temp_s1;
-    temp_s1 = D_002395B4 + (arg0 * 0x5C);
-    if (((*((s32 *) (((u8 *) temp_s1) + 0x50))) != 0) && ((*((s32 (**)(s32)) 0x1002A0))(arg0) == 0)) {
-        (*((s32 (**)(s32)) 0x1002A4))(arg0);
-        *((s32 *) (((u8 *) temp_s1) + 0x50)) = 0;
-        return func_002045D0(arg0);
+s32 func_00204550(s32 slot) {
+    FieldStream *stream = &D_002395B4[slot];
+
+    if (stream->buffer != NULL && (*(s32 (**)(s32))0x1002A0)(slot) == 0) {
+        (*(s32 (**)(s32))0x1002A4)(slot);
+        stream->buffer = NULL;
+        return func_002045D0(slot);
     }
 }
