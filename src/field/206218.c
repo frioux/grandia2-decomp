@@ -17,8 +17,8 @@ typedef struct {
 } BackupHeader;
 
 #define SAVE_SIZE 0xE84
-#define BackupFileSize ((s32 (*)(s32, s32, s32)) * (s32 *) func_002529D8_2Slot)
-#define BackupFileMake (*(s32(**)(s32, BackupHeader *)) OccLoad_2Slot)
+#define BackupFileSize ((s32 (*)(s32, s32, s32)) * (s32 *) buCalcBackupFileSizeSlot)
+#define BackupFileMake (*(s32(**)(s32, BackupHeader *)) buMakeBackupFileImageSlot)
 
 extern u8 *gSaveImageData;
 extern u8 *gMenuCardIcons;

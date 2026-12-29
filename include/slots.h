@@ -145,7 +145,7 @@
 #define func_00254E80Slot 0x1001FC
 #define mcAnalyzeSaveImageSlot 0x100200
 #define mcAnalyzeSaveImage (*(s32 (**)(Info *, s32))mcAnalyzeSaveImageSlot)
-#define func_002529D8_2Slot 0x100204
+#define buCalcBackupFileSizeSlot 0x100204
 #define func_002529E8_2Slot 0x100208
 #define func_002529F0_2Slot 0x10020C
 #define mcDeleteFileSlot 0x100210
@@ -178,7 +178,7 @@
 #define mcReadStartSlot 0x100260
 #define mcReadStart (*(s32 (**)(s32, s32, s32, s32))mcReadStartSlot)
 #define func_00253378_2Slot 0x100264
-#define OccLoad_2Slot 0x100268
+#define buMakeBackupFileImageSlot 0x100268
 #define func_00253470_2Slot 0x10026C
 #define mcMountSlot 0x100270
 #define mcMount (*(s32 (**)(s32, s32, s32))mcMountSlot)
