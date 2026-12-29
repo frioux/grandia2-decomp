@@ -55,7 +55,7 @@ typedef struct {
 extern Node *MapWallAllocChain(s32);
 extern void MapWallAdd(Node *);
 extern void NoteLogAdd(u32, s32);
-extern UprightNode *MapWallAllocCylinder(void);
+extern UprightNode *MapWallAllocCircle(void);
 
 /* Makes a node for each area of the map from its range of points, with their
  * middle and the square root of the farthest distance. */
@@ -126,7 +126,7 @@ void MapWallBuildCylinders(PointRecord *record, s32 count) {
         s32 n = count;
 
         do {
-            UprightNode *node = MapWallAllocCylinder();
+            UprightNode *node = MapWallAllocCircle();
             Upright *at = &node->at;
 
             n--;

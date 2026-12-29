@@ -58,11 +58,11 @@ void TextFontLoad(void) {
     btlFontSpans = (GlyphSpan *)ArchiveRead(2, 4, 0);
 }
 
-void func_00116768(void) {
+void BtlFontStub(void) {
 }
 
 /* Copies a glyph of 24 rows into a 16-bit image: its set pixels in white. */
-void TextGlyphBlitShadowed(u8 *glyph, u16 *image, s32 offset, s32 width, f32 stride) {
+void TextGlyphBlitPlain(u8 *glyph, u16 *image, s32 offset, s32 width, f32 stride) {
     s32 row;
     s32 n;
 
@@ -78,8 +78,8 @@ void TextGlyphBlitShadowed(u8 *glyph, u16 *image, s32 offset, s32 width, f32 str
     }
 }
 
-/* As TextGlyphBlitShadowed, with a shadow two pixels to the right and two rows down. */
-void TextGlyphBlit(u8 *glyph, u16 *image, s32 offset, s32 width, f32 stride) {
+/* As TextGlyphBlitPlain, with a shadow two pixels to the right and two rows down. */
+void TextGlyphBlitWithShadow(u8 *glyph, u16 *image, s32 offset, s32 width, f32 stride) {
     u16 *shadow;
     s32 row;
     s32 n;
@@ -139,17 +139,17 @@ void TextRender(u8 *text, void *texture, s32 flags) {
                 text++;
                 TextGlyphDecode(width, glyph);
                 if (flags & 0x400) {
-                    TextGlyphBlitShadowed(glyph, image, x, 0x18, wide ? 512.0f : 256.0f);
+                    TextGlyphBlitPlain(glyph, image, x, 0x18, wide ? 512.0f : 256.0f);
                 } else {
-                    TextGlyphBlit(glyph, image, x, 0x18, wide ? 512.0f : 256.0f);
+                    TextGlyphBlitWithShadow(glyph, image, x, 0x18, wide ? 512.0f : 256.0f);
                 }
                 x += 0x18;
             } else {
                 width = TextGlyphDecode(*text, glyph);
                 if (flags & 0x400) {
-                    TextGlyphBlitShadowed(glyph, image, x, width, wide ? 512.0f : 256.0f);
+                    TextGlyphBlitPlain(glyph, image, x, width, wide ? 512.0f : 256.0f);
                 } else {
-                    TextGlyphBlit(glyph, image, x, width, wide ? 512.0f : 256.0f);
+                    TextGlyphBlitWithShadow(glyph, image, x, width, wide ? 512.0f : 256.0f);
                 }
                 x += width;
             }
@@ -319,7 +319,7 @@ s32 TextGlyphTextureLoad(u16 text, void *tex, s32 width) {
     UtilFillWords(image, 0x200, 0);
     buffer = (*(void *(**)(s32))memAllocSlot)(0x240);
     len = TextGlyphDecode(text, buffer);
-    TextGlyphBlitShadowed(buffer, image, 0, len, 32.0f);
+    TextGlyphBlitPlain(buffer, image, 0, len, 32.0f);
     size = len + 1;
     (*(s32 (**)(void *))memFreeSlot)(buffer);
     surface.height = 0x20;

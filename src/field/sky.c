@@ -37,7 +37,7 @@ typedef struct {
 
 extern s32 gFldSkyOn;
 extern u32 gFldSkyTexId;
-extern s32 D_0023B2A8;
+extern s32 gFldSkyParams;
 extern s32 gFldSkyLoadPhase;
 extern u32 gFldSkyRead;
 extern u8 *gSaveTimeOfDayPtr;
@@ -69,7 +69,7 @@ void FldSkyFree(void) {
 
 s32 *FldSkyParamsGet(void) {
     if (gFldSkyOn == 1) {
-        return &D_0023B2A8;
+        return &gFldSkyParams;
     }
     return NULL;
 }

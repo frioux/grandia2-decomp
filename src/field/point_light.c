@@ -50,14 +50,14 @@ extern void *FieldStaticAlloc32(s32);
 extern void LightSetColorDraw(FieldLight *, f32, f32, f32);
 extern void LightSetDirectionDraw(FieldLight *, f32 *);
 extern void LightSetDirectionXYZDraw(FieldLight *, f32, f32, f32);
-extern void LightSetAngleDraw(FieldLight *, f32, f32);
+extern void LightSetSpotAnglesDraw(FieldLight *, f32, f32);
 extern void LightSetRangeDraw(FieldLight *, f32, f32);
 extern void LightSetPositionXYZDraw(FieldLight *, f32, f32, f32);
 extern u8 *gSaveTimeOfDayPtr;
 extern f32 gFldLightColorB;
 extern f32 gFldLightColorR;
 extern f32 gFldLightColorG;
-extern f32 D_0023AF3C;
+extern f32 gFldLightAmbientIntensityCopy;
 extern f32 gFldLightAmbientIntensity;
 extern f32 gFldLightDiffuseIntensity;
 extern u8 gModelPointLightsApplied;
@@ -157,7 +157,7 @@ void FldPointLightInit(void) {
     light->ambient = 0.0f;
     LightSetColorDraw(light, 1.0f, 1.0f, 1.0f);
     LightSetRangeDraw(light, 400.0f, 1000.0f);
-    LightSetAngleDraw(light, 10.0f, 30.0f);
+    LightSetSpotAnglesDraw(light, 10.0f, 30.0f);
     light = FldPointLightGet(1);
     light->target = NULL;
     light->flags = 1;
@@ -168,7 +168,7 @@ void FldPointLightInit(void) {
     light->ambient = 0.0f;
     LightSetPositionXYZDraw(light, 0.0f, 300.0f, 0.0f);
     LightSetRangeDraw(light, 400.0f, 1000.0f);
-    LightSetAngleDraw(light, 10.0f, 30.0f);
+    LightSetSpotAnglesDraw(light, 10.0f, 30.0f);
     x = njSin(-0x6000);
     x *= njCos(0x2000);
     direction[0] = x;
@@ -180,7 +180,7 @@ void FldPointLightInit(void) {
     LightSetDirectionDraw(light, direction);
     light->target = NULL;
     LightSetRangeDraw(light, 400.0f, 5000.0f);
-    LightSetAngleDraw(light, 10.0f, 30.0f);
+    LightSetSpotAnglesDraw(light, 10.0f, 30.0f);
     light = FldPointLightGet(2);
     light->number = 3;
     light->kind = 1;
@@ -190,7 +190,7 @@ void FldPointLightInit(void) {
     LightSetDirectionXYZDraw(light, 0.0f, -1.0f, 0.0f);
     LightSetPositionXYZDraw(light, 0.0f, 300.0f, 0.0f);
     LightSetRangeDraw(light, 400.0f, 5000.0f);
-    LightSetAngleDraw(light, 10.0f, 30.0f);
+    LightSetSpotAnglesDraw(light, 10.0f, 30.0f);
     LightSetColorDraw(light, 1.0f, 1.0f, 1.0f);
     light->ambient = 0.0f;
     gFldPointLights->count = 0x40;
@@ -204,7 +204,7 @@ void FldPointLightInit(void) {
         LightSetPositionXYZDraw(light, 0.0f, 300.0f, 0.0f);
         LightSetColorDraw(light, 1.0f, 1.0f, 1.0f);
         LightSetRangeDraw(light, 400.0f, 5000.0f);
-        LightSetAngleDraw(light, 10.0f, 30.0f);
+        LightSetSpotAnglesDraw(light, 10.0f, 30.0f);
         light->intensity[0] = 0.7f;
     }
     gFldPointLights->count = 7;
@@ -301,7 +301,7 @@ void FldPointLightSetupRender(void) {
     q++;
     SpecSetThreshold(gLightSpecThreshold[0], *(q++), *q);
     light = &gFldPointLights->lights[0];
-    D_0023AF3C = 0.0f;
+    gFldLightAmbientIntensityCopy = 0.0f;
     {
         f32 g = light->color[0];
         gFldLightColorR = g;
@@ -311,8 +311,8 @@ void FldPointLightSetupRender(void) {
     gFldLightAmbientIntensity = 0.0f;
     gFldLightDiffuseIntensity = 0.0f;
     if (light->flags & 1) {
-        gFldLightAmbientIntensity = (D_0023AF3C = light->intensity[0]);
-        D_0023AF3C = light->intensity[0];
+        gFldLightAmbientIntensity = (gFldLightAmbientIntensityCopy = light->intensity[0]);
+        gFldLightAmbientIntensityCopy = light->intensity[0];
     }
     light = &gFldPointLights->lights[1];
     if (light->flags & 1) {

@@ -86,10 +86,10 @@ void EvtSystemFlagSet(s32, s32, s32);
 void GuestFlyOffStep(f32 *, Model *, s32);
 s32 FieldCamGetZoomMode(void);
 u8 *PartyGetState(void);
-void func_00212DC8(s32, s32);
+void CamLockSet(s32, s32);
 void FldInputLockSet(s32, s32);
 f32 InvSqrt(f32);
-Light *func_00212DB8(void);
+Light *CamGet(void);
 extern u8 gFieldMenuOpen;
 
 /* Takes a free slot of the pool and gives the command the next id. */
@@ -302,7 +302,7 @@ void FldMoveCmdUpdateGlobal2(FldMoveCmd *o) {
                     gFldMoveCmdGatherX = x;
                     gFldMoveCmdGatherY = y;
                     gFldMoveCmdGatherZ = z;
-                    func_00212DC8(0, 1);
+                    CamLockSet(0, 1);
                     c = PartyGetMemberById(9);
                     c->flags &= ~1;
                     o->flags |= 0x10;
@@ -357,7 +357,7 @@ void FldMoveCmdUpdateGlobal3(FldMoveCmd *cmd) {
         FldMoveCmdMove *m;
         f32 len2, inv, speed;
 
-        l = func_00212DB8();
+        l = CamGet();
         m = &cmd->u.move;
         if (cmd->state == 0) {
             cmd->state++;
@@ -386,7 +386,7 @@ void FldMoveCmdUpdateGlobal3(FldMoveCmd *cmd) {
         FldMoveCmdMove *m = &cmd->u.move;
         f32 a;
 
-        l = func_00212DB8();
+        l = CamGet();
         if (cmd->state == 0) {
             cmd->state++;
         }

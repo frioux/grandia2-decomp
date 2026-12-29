@@ -91,7 +91,7 @@ void UtilVecNormalize(f32 *v) {
     *v *= scale;
 }
 
-void BtlUnitsSetSpeed(Unit0010D370 *unit, s32 mode, f32 speed) {
+void BtlUnitsSetFade(Unit0010D370 *unit, s32 mode, f32 speed) {
     s32 i;
     Unit0010D370 *other;
     u32 bit;

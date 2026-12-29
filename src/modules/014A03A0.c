@@ -31,8 +31,8 @@ void FxMod14AUpdate(s32 a0) {
     case 1:
         func_014A0070(a0, v4);
         if (M(s32, a0, 0xc) < 33) {
-            BtlUnitsSetSpeed(0, 7, (1.0f - (((f32)(M(s32, a0, 0xc))) / 32.0f)));
-            BtlUnitsSetSpeed(v8, 1, 1.0f);
+            BtlUnitsSetFade(0, 7, (1.0f - (((f32)(M(s32, a0, 0xc))) / 32.0f)));
+            BtlUnitsSetFade(v8, 1, 1.0f);
         } else if (!(M(s32, v4, 0x40))) {
             M(s32, a0, 0x8)++;
             M(s32, a0, 0xc) = 0;
@@ -107,8 +107,8 @@ void FxMod14AUpdate(s32 a0) {
                 BtlCamShakeStart(0, 5.0f, 5.0f, 5.0f, 5.0f, 1);
                 BtlCamShakeSetMoviePos(-13.333313f, -1e+01f);
             } else if (M(s32, a0, 0xc) >= 2) {
-                BtlUnitsSetSpeed(0, 7, 1.0f);
-                BtlUnitsSetSpeed(v8, 1, 0.0f);
+                BtlUnitsSetFade(0, 7, 1.0f);
+                BtlUnitsSetFade(v8, 1, 0.0f);
                 vC = 0;
                 while (vC < 12) {
                     if (!((((M(s32, (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)btlUnitsPtr))[vC]), 0x48) < 64) || (vC == *(s32 *)v8)) || M(s32, (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)btlUnitsPtr))[vC]), 0x4)) || !(!(M(s32, v8, 0x4)) || (vC != M(s32, v8, 0x4))))) {
@@ -130,7 +130,7 @@ void FxMod14AUpdate(s32 a0) {
         case 5:
             if (M(s32, a0, 0xc) > 0) {
                 BtlCamShakeStart(0, 0.0f, 0.0f, 0.0f, 0.0f, 0);
-                BtlUnitsSetSpeed(0, 7, 0.0f);
+                BtlUnitsSetFade(0, 7, 0.0f);
                 movSetBlendMode(*(s32 *)(*(s32 *)btlMoviePlayerPtr), 1);
                 M(s32, a0, 0x8)++;
             }
@@ -145,7 +145,7 @@ void FxMod14AUpdate(s32 a0) {
             M(s32, v8, 0x50)++;
             M(s32, v8, 0x54) = 0;
             CameraStart(6, 0, 0, 0);
-            BtlUnitsSetSpeed(0, 7, 1.0f);
+            BtlUnitsSetFade(0, 7, 1.0f);
             v10 = *(s32 *)btlUnitsPtr;
             vC = 0;
             while (vC < 12) {

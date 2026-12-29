@@ -177,7 +177,7 @@ void LaneGamePlayerUpdate(void);
 void LaneGameRunnerAct(void);
 void LaneGameTargetsUpdate(void);
 void LaneGameHazardUpdate(void);
-void func_00231188(void);
+void LaneGameStub(void);
 void LaneGameDrawScore(void);
 void LaneGameSetup(void);
 f32 RandSpreadMiniGameDraw(f32 range);
@@ -194,7 +194,6 @@ void DbgDrawDigit(s32 x, s32 y, s32 digit, s32 mode);
 #include "field_obj_funcs.h"
 
 #define LIGHT_SUFFIX MiniGameDraw
-#define LightGetColor func_0022F990
 #include "field_light_funcs.h"
 
 void LaneGameStart(void) {
@@ -257,7 +256,7 @@ s32 LaneGameUpdate(void) {
         LaneGameHazardUpdate();
         LaneGamePlayerUpdate();
         LaneGameRunnerAct();
-        func_00231188();
+        LaneGameStub();
         if (gLaneGameSecondFrames > 0) {
             gLaneGameSecondFrames--;
             if (gLaneGameSecondFrames == 0) {
@@ -783,7 +782,7 @@ void LaneGameHazardUpdate(void) {
     }
 }
 
-void func_00231188(void) {
+void LaneGameStub(void) {
 }
 
 void LaneGameDrawScore(void) {

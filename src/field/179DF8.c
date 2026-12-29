@@ -32,13 +32,13 @@ typedef struct {
     f32 unk10;
     f32 unk14;
 } DebugView;
-extern s32 D_002364A0;
-extern s32 D_002364A4;
-extern s32 D_002364A8;
-extern s32 D_002364AC;
+extern s32 gDebugCameraCursor;
+extern s32 gDebugCameraCursorLine;
+extern s32 gDebugCameraZoomMode;
+extern s32 gDebugCameraMode;
 extern char *gDebugOffOn[];
-extern char *D_002364B0[];
-extern char *D_002364C8[];
+extern char *gDebugCameraZoomNames[];
+extern char *gDebugCameraFlagNames[];
 extern s8 gCamTiltEnabled;
 extern s8 gCamLimitsEnabled; /* bit 0; the rest is not used */
 extern DebugView gFieldDisplay;
@@ -54,59 +54,59 @@ void DebugCameraPage(void) {
     DebugCamera *camera = CamGet();
     if (gFieldPad->held & 0x200) {
         if (gFieldPad->pressed & 0x10) {
-            D_002364A0--;
+            gDebugCameraCursor--;
         }
         if (gFieldPad->pressed & 0x20) {
-            D_002364A0++;
+            gDebugCameraCursor++;
         }
-        if (D_002364A0 >= 0x12) {
-            D_002364A0 = 0;
+        if (gDebugCameraCursor >= 0x12) {
+            gDebugCameraCursor = 0;
         }
-        if (D_002364A0 < 0) {
-            D_002364A0 = 0x11;
+        if (gDebugCameraCursor < 0) {
+            gDebugCameraCursor = 0x11;
         }
-        switch (D_002364A0) {
+        switch (gDebugCameraCursor) {
         case 0:
-            D_002364A4 = 0x8;
+            gDebugCameraCursorLine = 0x8;
             if (gFieldPad->pressed & 0x40) {
-                D_002364AC--;
+                gDebugCameraMode--;
                 changed = 1;
             }
             if (gFieldPad->pressed & 0x80) {
-                D_002364AC++;
+                gDebugCameraMode++;
                 changed = 1;
             }
-            if (D_002364AC < 0) {
-                D_002364AC = 0;
+            if (gDebugCameraMode < 0) {
+                gDebugCameraMode = 0;
                 changed = 1;
             }
-            if (D_002364AC >= 4) {
-                D_002364AC = 3;
+            if (gDebugCameraMode >= 4) {
+                gDebugCameraMode = 3;
                 changed = 1;
             }
             if (changed) {
-                if (D_002364AC == 0) {
+                if (gDebugCameraMode == 0) {
                     CamLockSet(0, 0);
                     camera->flags &= ~7;
                 } else {
                     CamLockSet(0, 1);
                 }
-                if (D_002364AC == 1) {
+                if (gDebugCameraMode == 1) {
                     camera->flags &= ~6;
                 }
-                if (D_002364AC == 2) {
+                if (gDebugCameraMode == 2) {
                     camera->flags |= 2;
                     camera->flags &= ~4;
                 }
-                if (D_002364AC == 3) {
+                if (gDebugCameraMode == 3) {
                     camera->flags |= 2;
                     camera->flags &= ~4;
                 }
             }
             break;
         case 1:
-            D_002364A4 = 0x9;
-            switch (D_002364AC) {
+            gDebugCameraCursorLine = 0x9;
+            switch (gDebugCameraMode) {
             case 1:
                 if (gFieldPad->held & 0x40) {
                     camera->angx -= 0x30;
@@ -134,8 +134,8 @@ void DebugCameraPage(void) {
             }
             break;
         case 2:
-            D_002364A4 = 0xA;
-            switch (D_002364AC) {
+            gDebugCameraCursorLine = 0xA;
+            switch (gDebugCameraMode) {
             case 1:
                 if (gFieldPad->held & 0x40) {
                     camera->angy -= 0x30;
@@ -163,8 +163,8 @@ void DebugCameraPage(void) {
             }
             break;
         case 3:
-            D_002364A4 = 0xB;
-            switch (D_002364AC) {
+            gDebugCameraCursorLine = 0xB;
+            switch (gDebugCameraMode) {
             case 1:
                 if (gFieldPad->held & 0x40) {
                     camera->angz -= 0x30;
@@ -190,24 +190,24 @@ void DebugCameraPage(void) {
                 }
                 break;
             }
-            if (D_002364AC == 0) {
+            if (gDebugCameraMode == 0) {
                 camera->flags &= ~7;
             }
-            if (D_002364AC == 1) {
+            if (gDebugCameraMode == 1) {
                 camera->flags |= 1;
                 camera->flags &= ~6;
             }
-            if (D_002364AC == 2) {
+            if (gDebugCameraMode == 2) {
                 camera->flags |= 3;
                 camera->flags &= ~4;
             }
-            if (D_002364AC == 3) {
+            if (gDebugCameraMode == 3) {
                 camera->flags |= 3;
                 camera->flags &= ~4;
             }
             break;
         case 4:
-            D_002364A4 = 0xC;
+            gDebugCameraCursorLine = 0xC;
             if (gFieldPad->pressed & 0xC0) {
                 if (camera->flags & 2) {
                     camera->flags &= ~2;
@@ -217,7 +217,7 @@ void DebugCameraPage(void) {
             }
             break;
         case 5:
-            D_002364A4 = 0xD;
+            gDebugCameraCursorLine = 0xD;
             if (gFieldPad->held & 0x40) {
                 camera->rate -= 0.01f;
             }
@@ -226,7 +226,7 @@ void DebugCameraPage(void) {
             }
             break;
         case 6:
-            D_002364A4 = 0xE;
+            gDebugCameraCursorLine = 0xE;
             if (gFieldPad->pressed & 0xC0) {
                 if (gCamTiltEnabled) {
                     gCamTiltEnabled = 0;
@@ -239,7 +239,7 @@ void DebugCameraPage(void) {
             s32 fov;
             f32 scale;
             s32 moved;
-            D_002364A4 = 0xF;
+            gDebugCameraCursorLine = 0xF;
             moved = 0;
             fov = camera->fov;
             scale = camera->scale;
@@ -273,7 +273,7 @@ void DebugCameraPage(void) {
             break;
         }
         case 8:
-            D_002364A4 = 0x10;
+            gDebugCameraCursorLine = 0x10;
             if (gFieldPad->held & 0x200) {
                 f32 dist = gFieldDisplay.dist;
                 s32 fov;
@@ -293,7 +293,7 @@ void DebugCameraPage(void) {
             }
             break;
         case 9:
-            D_002364A4 = 0x11;
+            gDebugCameraCursorLine = 0x11;
             if (gFieldPad->held & 0x40) {
                 camera->scale -= camera->scale * 0.02f;
             }
@@ -302,26 +302,26 @@ void DebugCameraPage(void) {
             }
             break;
         case 10:
-            D_002364A4 = 0x12;
+            gDebugCameraCursorLine = 0x12;
             if (gFieldPad->pressed & 0x40) {
-                D_002364A8--;
+                gDebugCameraZoomMode--;
             }
             if (gFieldPad->pressed & 0x80) {
-                D_002364A8++;
+                gDebugCameraZoomMode++;
             }
-            if (D_002364A8 < 0) {
-                D_002364A8 = 0;
+            if (gDebugCameraZoomMode < 0) {
+                gDebugCameraZoomMode = 0;
             }
-            if (D_002364A8 >= 5) {
-                D_002364A8 = 4;
+            if (gDebugCameraZoomMode >= 5) {
+                gDebugCameraZoomMode = 4;
             }
             if (gFieldPad->held & 2) {
-                FieldCamSetZoomMode(D_002364A8);
+                FieldCamSetZoomMode(gDebugCameraZoomMode);
                 CamRoomInit();
             }
             break;
         case 11:
-            D_002364A4 = 0x14;
+            gDebugCameraCursorLine = 0x14;
             if (gFieldPad->held & 0x40) {
                 camera->nearZ -= camera->nearZ * 0.02f;
             }
@@ -330,7 +330,7 @@ void DebugCameraPage(void) {
             }
             break;
         case 12:
-            D_002364A4 = 0x15;
+            gDebugCameraCursorLine = 0x15;
             if (gFieldPad->held & 0x40) {
                 camera->farZ -= camera->farZ * 0.02f;
             }
@@ -339,7 +339,7 @@ void DebugCameraPage(void) {
             }
             break;
         case 13:
-            D_002364A4 = 0x17;
+            gDebugCameraCursorLine = 0x17;
             if (gFieldPad->held & 0x40) {
                 gFieldDisplay.width -= 10.0f;
             }
@@ -348,7 +348,7 @@ void DebugCameraPage(void) {
             }
             break;
         case 14:
-            D_002364A4 = 0x18;
+            gDebugCameraCursorLine = 0x18;
             if (gFieldPad->held & 0x40) {
                 gFieldDisplay.height -= 10.0f;
             }
@@ -357,7 +357,7 @@ void DebugCameraPage(void) {
             }
             break;
         case 15:
-            D_002364A4 = 0x19;
+            gDebugCameraCursorLine = 0x19;
             if (gFieldPad->held & 0x40) {
                 gFieldDisplay.unk10 -= 10.0f;
             }
@@ -366,7 +366,7 @@ void DebugCameraPage(void) {
             }
             break;
         case 16:
-            D_002364A4 = 0x1A;
+            gDebugCameraCursorLine = 0x1A;
             if (gFieldPad->held & 0x40) {
                 gFieldDisplay.unk14 -= 10.0f;
             }
@@ -375,24 +375,24 @@ void DebugCameraPage(void) {
             }
             break;
         case 17:
-            D_002364A4 = 0x1B;
+            gDebugCameraCursorLine = 0x1B;
             if (gFieldPad->pressed & 0xC0) {
                 gCamLimitsEnabled = (gCamLimitsEnabled & 0xFE) | (~gCamLimitsEnabled & 1);
             }
             break;
         default:
-            D_002364A4 = 0;
+            gDebugCameraCursorLine = 0;
             break;
         }
     }
     njPrintC(0xA0002, STR_0023C160);
-    njPrintC(D_002364A4 | 0x10000, STR_0023C168);
+    njPrintC(gDebugCameraCursorLine | 0x10000, STR_0023C168);
     njPrint(0x20005, STR_0023C170, camera->ax, camera->ay, camera->az);
     njPrint(0x20006, STR_0023C198, camera->bx, camera->by, camera->bz);
     njPrint(0x20007, STR_0023C1C0, (camera->angx * 360.0) / 65536.0, (camera->angy * 360.0) / 65536.0,
             (camera->angz * 360.0) / 65536.0);
-    njPrint(0x20008, STR_0023C1E0, D_002364AC);
-    switch (D_002364AC) {
+    njPrint(0x20008, STR_0023C1E0, gDebugCameraMode);
+    switch (gDebugCameraMode) {
     case 0:
     case 1:
         njPrint(0x20009, STR_0023C1F0, (camera->angx * 360.0) / 65536.0);
@@ -410,13 +410,13 @@ void DebugCameraPage(void) {
         njPrint(0x2000B, STR_0023C220, camera->az);
         break;
     }
-    njPrint(0x2000C, STR_0023C268, D_002364C8[(camera->flags >> 1) & 1]);
+    njPrint(0x2000C, STR_0023C268, gDebugCameraFlagNames[(camera->flags >> 1) & 1]);
     njPrint(0x2000D, STR_0023C278, camera->rate);
     njPrint(0x2000E, STR_0023C288, gDebugOffOn[gCamTiltEnabled]);
     njPrint(0x2000F, STR_0023C298, (camera->fov * 360.0) / 65536.0);
     njPrint(0x20010, STR_0023C2A8, gFieldDisplay.dist);
     njPrint(0x20011, STR_0023C2C0, camera->scale);
-    njPrint(0x20012, STR_0023C2D8, D_002364B0[D_002364A8]);
+    njPrint(0x20012, STR_0023C2D8, gDebugCameraZoomNames[gDebugCameraZoomMode]);
     njPrint(0x20014, STR_0023C2E8, fabsf(camera->nearZ));
     njPrint(0x20015, STR_0023C300, fabsf(camera->farZ));
     njPrintC(0x20016, STR_0023C318);

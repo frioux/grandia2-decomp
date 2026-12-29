@@ -2,12 +2,12 @@
 #include "common.h"
 
 extern s32 gCtorsRun;
-extern void func_0017DFC8(void);
+extern void EndingDoGlobalCtors(void);
 
 /* runs the static constructors the first time only */
-void func_0017E078(void) {
+void EndingGccMain(void) {
     if (gCtorsRun == 0) {
         gCtorsRun = 1;
-        func_0017DFC8();
+        EndingDoGlobalCtors();
     }
 }

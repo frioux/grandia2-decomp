@@ -85,7 +85,7 @@ extern u8 *gSaveMapNumber;
 extern u8 *gSaveTimeOfDayPtr;
 extern u8 *gSaveMenuSetPtr;
 extern u8 *gSaveMembersPtr;
-extern u8 *D_00236E50;
+extern u8 *gSaveAreaPtr;
 extern u8 *D_00236E54;
 extern u8 *D_00236E58;
 extern u8 *gScriptVarBlock32;
@@ -109,7 +109,7 @@ void ScriptVarsBind(void) {
     gScriptVarBlock16 = gSaveData + 0x564;
     gSaveMembersPtr = gSaveData + 0x524;
     gSaveMapNumber = gSaveData + 0x428;
-    D_00236E50 = gSaveData + 0x526;
+    gSaveAreaPtr = gSaveData + 0x526;
     D_00236E54 = gSaveData + 0x528;
     D_00236E58 = gSaveData + 0x52A;
     gSaveMenuSetPtr = gSaveData + 0x42B;

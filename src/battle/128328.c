@@ -33,7 +33,7 @@ extern s32 btlFogTable[];
 extern f32 btlFogNear;
 extern f32 btlFogFar;
 extern s32 btlFogPending;
-extern void *D_0016D770;
+extern void *btlCameraProc;
 extern f32 BtlCamFovScale(void);
 extern void BtlCamProcMotion(void);
 extern void DbgBtlPrintCursor(s32, s32);
@@ -216,7 +216,7 @@ void DbgBtlCameraPage(void) {
         COLOUR(0xFFC0C0C0);
         PRINT(0x17000C, STR_00167B10, btlCameraShot.rz & 0xFFFFF);
         ((void (*)(s32, const char *, ...)) *(s32 *)njPrintSlot)(0x17000E, STR_00167B20, btlCameraShot.lens);
-        if (D_0016D770 == BtlCamProcMotion) {
+        if (btlCameraProc == BtlCamProcMotion) {
             PRINT(0x30010, STR_00167B30);
             PRINT(0x30011, STR_00167B40, (*(f32 **)0x1020A4)[0], (*(f32 **)0x1020A4)[1], (*(f32 **)0x1020A4)[2]);
         }

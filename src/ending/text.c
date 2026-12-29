@@ -8,15 +8,15 @@
 
 extern u16 *gTextWork; /* the bitmap, the start of the working memory */
 extern u16 *gTextTileMap;  /* its side bitmap */
-extern u16 *D_00182878;    /* the second page */
-extern u16 *D_00183188;    /* end of the working memory */
+extern u16 *gTextSecondPage;    /* the second page */
+extern u16 *gTextWorkEnd;    /* end of the working memory */
 extern s32 gTextMapSelect; /* 1: TextMapSet and FontDrawGlyph use the side bitmap */
 extern u8 gTextColor;      /* low nibble: ink, high nibble: paper */
 extern u8 gTextHalfWidth;  /* the last character drawn was half width */
-extern u16 D_0017FACC;     /* ink pixel */
-extern u16 D_0017FACE;     /* paper pixel */
-extern u8 D_0017FAD0;      /* shadow: 0 drop shadow, 1 outline */
-extern u16 D_0017FAD2;     /* TEXT_SECOND_PAGE */
+extern u16 gFontGlyphColor;     /* ink pixel */
+extern u16 gTextBlitColor;     /* paper pixel */
+extern u8 gTextEdgeStyle;      /* shadow: 0 drop shadow, 1 outline */
+extern u16 gTextFlags;     /* TEXT_SECOND_PAGE */
 extern u8 *gFontGlyphs;    /* one bit per pixel */
 extern u16 *gFontCodeTable; /* character codes by glyph number */
 extern u8 (*gFontMargins)[2]; /* blank columns left and right of each glyph */
@@ -36,11 +36,11 @@ void TextMapSet(s32 x, s32 y, s32 stride, u16 color);
 /* divides the working memory into its bitmaps and clears them */
 static inline void TextLayOut(void) {
     gTextTileMap = gTextWork + 0x10000;
-    D_00182878 = gTextTileMap + 0x1000;
-    D_00183188 = D_00182878 + 0x4000;
+    gTextSecondPage = gTextTileMap + 0x1000;
+    gTextWorkEnd = gTextSecondPage + 0x4000;
     TextFill(gTextWork, 0, 0x20000);
     TextFill(gTextTileMap, 0, 0x2000);
-    TextFill(D_00182878, 0, 0x8000);
+    TextFill(gTextSecondPage, 0, 0x8000);
     gTextColor = 0xF;
 }
 
@@ -206,8 +206,8 @@ void TextUploadRect(TextRect *rect) {
     upload.sourceY = upload.y = rect->y;
     upload.stride = rect->stride;
     ((s32 (*)(void *))*(s32 *)njSetTextureSlot)(rect->texture);
-    if (D_0017FAD2 & TEXT_SECOND_PAGE) {
-        (*(s32 (**)(s32, u16 *, s32, TextUpload *))njReLoadRectangleTexturePartNumSlot)(rect->page, D_00182878, 0x40000000, &upload);
+    if (gTextFlags & TEXT_SECOND_PAGE) {
+        (*(s32 (**)(s32, u16 *, s32, TextUpload *))njReLoadRectangleTexturePartNumSlot)(rect->page, gTextSecondPage, 0x40000000, &upload);
     } else {
         (*(s32 (**)(s32, u16 *, s32, TextUpload *))njReLoadRectangleTexturePartNumSlot)(rect->page, gTextWork, 0x40000000, &upload);
     }
@@ -312,8 +312,8 @@ void TextRenderString(TextRender *render, s32 n) {
     u16 code;
     u8 hi;
 
-    if (D_0017FAD2 & TEXT_SECOND_PAGE) {
-        TextFill(D_00182878, 0, render->stride * 0x30);
+    if (gTextFlags & TEXT_SECOND_PAGE) {
+        TextFill(gTextSecondPage, 0, render->stride * 0x30);
     } else {
         TextFill(gTextWork, 0, render->stride * 0x30);
     }
@@ -337,7 +337,7 @@ void TextRenderString(TextRender *render, s32 n) {
             } else {
                 break;
             }
-            if (D_0017FAD2 & TEXT_SECOND_PAGE) {
+            if (gTextFlags & TEXT_SECOND_PAGE) {
                 s32 stride = render->stride;
 
                 FontDrawGlyph(code, stride, column * 12 + render->x, 0);
@@ -358,7 +358,7 @@ void TextRenderString(TextRender *render, s32 n) {
             }
         } while (column < n);
     }
-    if (D_0017FAD2 & TEXT_SECOND_PAGE) {
+    if (gTextFlags & TEXT_SECOND_PAGE) {
         render->x = 0;
     }
     TextUploadRect((TextRect *)render);
@@ -379,8 +379,8 @@ void TextRenderSjisString(TextRender *render, s32 n) {
     s32 column = 0;
     u8 *p = render->text;
 
-    if (D_0017FAD2 & TEXT_SECOND_PAGE) {
-        TextFill(D_00182878, 0, render->stride * 0x30);
+    if (gTextFlags & TEXT_SECOND_PAGE) {
+        TextFill(gTextSecondPage, 0, render->stride * 0x30);
     } else {
         TextFill(gTextWork, 0, render->stride * 0x30);
     }
@@ -409,7 +409,7 @@ void TextRenderSjisString(TextRender *render, s32 n) {
             if (x != 0) {
                 x -= left;
             }
-            if (D_0017FAD2 & TEXT_SECOND_PAGE) {
+            if (gTextFlags & TEXT_SECOND_PAGE) {
                 FontDrawGlyph(code, render->stride, (x * 12) + render->x, 0);
             } else {
                 FontDrawGlyph(code, render->stride, x + (line * 12), 0);
@@ -436,7 +436,7 @@ void TextRenderSjisString(TextRender *render, s32 n) {
             }
         } while (column < n);
     }
-    if (D_0017FAD2 & TEXT_SECOND_PAGE) {
+    if (gTextFlags & TEXT_SECOND_PAGE) {
         render->x = 0;
     }
     TextUploadRect((TextRect *)render);
@@ -482,106 +482,106 @@ void FontDrawGlyph(u16 code, s32 stride, s32 x, s32 y) {
         cols = 0x18;
         size = 0x240;
     }
-    D_0017FACC = 0;
+    gFontGlyphColor = 0;
     switch (gTextColor & 0xF) {
     case 0:
-        D_0017FACC = 6;
+        gFontGlyphColor = 6;
         break;
     case 1:
-        D_0017FACC = 0xF00A;
+        gFontGlyphColor = 0xF00A;
         break;
     case 2:
-        D_0017FACC = 0xF000;
+        gFontGlyphColor = 0xF000;
         break;
     case 3:
-        D_0017FACC = 0x800A;
+        gFontGlyphColor = 0x800A;
         break;
     case 10:
-        D_0017FACC = 0xFCC0;
+        gFontGlyphColor = 0xFCC0;
         break;
     case 11:
-        D_0017FACC = 0xFB55;
+        gFontGlyphColor = 0xFB55;
         break;
     case 12:
-        D_0017FACC = 0xF4AC;
+        gFontGlyphColor = 0xF4AC;
         break;
     case 13:
-        D_0017FACC = 0xF8CA;
+        gFontGlyphColor = 0xF8CA;
         break;
     case 14:
-        D_0017FACC = 0xF666;
+        gFontGlyphColor = 0xF666;
         break;
     case 4:
-        D_0017FACC = 0xFCCC;
+        gFontGlyphColor = 0xFCCC;
         break;
     case 5:
-        D_0017FACC = 0xFCCC;
+        gFontGlyphColor = 0xFCCC;
         break;
     case 6:
-        D_0017FACC = 0xFCCC;
+        gFontGlyphColor = 0xFCCC;
         break;
     case 7:
-        D_0017FACC = 0xFCCC;
+        gFontGlyphColor = 0xFCCC;
         break;
     case 8:
-        D_0017FACC = 0xFCCC;
+        gFontGlyphColor = 0xFCCC;
         break;
     case 9:
-        D_0017FACC = 0xFCCC;
+        gFontGlyphColor = 0xFCCC;
         break;
     case 15:
-        D_0017FACC = 0xFCCC;
+        gFontGlyphColor = 0xFCCC;
         break;
     }
-    D_0017FACE = 0;
+    gTextBlitColor = 0;
     switch (gTextColor & 0xF0) {
     case 0:
-        D_0017FACE = 6;
+        gTextBlitColor = 6;
         break;
     case 0x10:
-        D_0017FACE = 0xF00A;
+        gTextBlitColor = 0xF00A;
         break;
     case 0x20:
-        D_0017FACE = 0xF000;
+        gTextBlitColor = 0xF000;
         break;
     case 0x30:
-        D_0017FACE = 0x800A;
+        gTextBlitColor = 0x800A;
         break;
     case 0xA0:
-        D_0017FACE = 0xFCC0;
+        gTextBlitColor = 0xFCC0;
         break;
     case 0xB0:
-        D_0017FACE = 0xFB55;
+        gTextBlitColor = 0xFB55;
         break;
     case 0xC0:
-        D_0017FACE = 0xF4AC;
+        gTextBlitColor = 0xF4AC;
         break;
     case 0xD0:
-        D_0017FACE = 0xF8CA;
+        gTextBlitColor = 0xF8CA;
         break;
     case 0xE0:
-        D_0017FACE = 0xF666;
+        gTextBlitColor = 0xF666;
         break;
     case 0x40:
-        D_0017FACE = 0xFCCC;
+        gTextBlitColor = 0xFCCC;
         break;
     case 0x50:
-        D_0017FACE = 0xFCCC;
+        gTextBlitColor = 0xFCCC;
         break;
     case 0x60:
-        D_0017FACE = 0xFCCC;
+        gTextBlitColor = 0xFCCC;
         break;
     case 0x70:
-        D_0017FACE = 0xFCCC;
+        gTextBlitColor = 0xFCCC;
         break;
     case 0x80:
-        D_0017FACE = 0xFCCC;
+        gTextBlitColor = 0xFCCC;
         break;
     case 0x90:
-        D_0017FACE = 0xFCCC;
+        gTextBlitColor = 0xFCCC;
         break;
     case 0xF0:
-        D_0017FACE = 0xFCCC;
+        gTextBlitColor = 0xFCCC;
         break;
     }
     if (code >= 0x100) {
@@ -596,20 +596,20 @@ void FontDrawGlyph(u16 code, s32 stride, s32 x, s32 y) {
     target.stride = stride;
     y *= stride;
 
-    if (D_0017FAD2 & TEXT_SECOND_PAGE) {
-        dst = D_00182878 + y + x;
-        base = D_00182878;
-        limit = D_00183188;
+    if (gTextFlags & TEXT_SECOND_PAGE) {
+        dst = gTextSecondPage + y + x;
+        base = gTextSecondPage;
+        limit = gTextWorkEnd;
     } else if (gTextMapSelect == 1) {
         dst = gTextTileMap + y + x;
         base = gTextTileMap;
-        limit = D_00182878;
+        limit = gTextSecondPage;
     } else {
         dst = gTextWork + y + x;
         base = gTextWork;
         limit = gTextTileMap;
     }
-    switch (D_0017FAD0) {
+    switch (gTextEdgeStyle) {
     case 0:
         shade = dst + stride + 1;
         under = dst;
@@ -628,28 +628,28 @@ void FontDrawGlyph(u16 code, s32 stride, s32 x, s32 y) {
         for (i = 0; i < 8; i++) {
             if (bits & 0x80) {
                 if (dst >= base && dst < limit) {
-                    *dst = D_0017FACC;
+                    *dst = gFontGlyphColor;
                 }
-                switch (D_0017FAD0) {
+                switch (gTextEdgeStyle) {
                 case 1:
-                    if (under >= gTextWork && under < D_00183188) {
+                    if (under >= gTextWork && under < gTextWorkEnd) {
                         *under = 0xF000;
-                        if (*(dst - 1) != D_0017FACC) {
+                        if (*(dst - 1) != gFontGlyphColor) {
                             *(dst - 1) = 0xF000;
                         }
-                        if (*(dst + 1) != D_0017FACC) {
+                        if (*(dst + 1) != gFontGlyphColor) {
                             *(dst + 1) = 0xF000;
                         }
-                        if (*(dst - stride) != D_0017FACC) {
+                        if (*(dst - stride) != gFontGlyphColor) {
                             *(dst - stride) = 0xF000;
                         }
-                        if (*(dst + stride) != D_0017FACC) {
+                        if (*(dst + stride) != gFontGlyphColor) {
                             *(dst + stride) = 0xF000;
                         }
                     }
                     /* fall through */
                 case 0:
-                    if (shade >= gTextWork && shade < D_00183188) {
+                    if (shade >= gTextWork && shade < gTextWorkEnd) {
                         *shade = 0xF000;
                     }
                     break;
@@ -657,9 +657,9 @@ void FontDrawGlyph(u16 code, s32 stride, s32 x, s32 y) {
             } else {
                 if (dst >= base && dst < limit) {
                     if (code == 0x20) {
-                        *dst = D_0017FACE;
+                        *dst = gTextBlitColor;
                     } else if (*dst == 0) {
-                        *dst = D_0017FACE;
+                        *dst = gTextBlitColor;
                     }
                 }
             }
@@ -711,106 +711,106 @@ void FontDrawGlyphSecond(u16 code, s32 stride, s32 x, s32 y) {
         cols = 0x18;
         size = 0x240;
     }
-    D_0017FACC = 0;
+    gFontGlyphColor = 0;
     switch (gTextColor & 0xF) {
     case 0:
-        D_0017FACC = 6;
+        gFontGlyphColor = 6;
         break;
     case 1:
-        D_0017FACC = 0xF00A;
+        gFontGlyphColor = 0xF00A;
         break;
     case 2:
-        D_0017FACC = 0xF000;
+        gFontGlyphColor = 0xF000;
         break;
     case 3:
-        D_0017FACC = 0x800A;
+        gFontGlyphColor = 0x800A;
         break;
     case 10:
-        D_0017FACC = 0xFCC0;
+        gFontGlyphColor = 0xFCC0;
         break;
     case 11:
-        D_0017FACC = 0xFB55;
+        gFontGlyphColor = 0xFB55;
         break;
     case 12:
-        D_0017FACC = 0xF4AC;
+        gFontGlyphColor = 0xF4AC;
         break;
     case 13:
-        D_0017FACC = 0xF8CA;
+        gFontGlyphColor = 0xF8CA;
         break;
     case 14:
-        D_0017FACC = 0xF666;
+        gFontGlyphColor = 0xF666;
         break;
     case 4:
-        D_0017FACC = 0xFCCC;
+        gFontGlyphColor = 0xFCCC;
         break;
     case 5:
-        D_0017FACC = 0xFCCC;
+        gFontGlyphColor = 0xFCCC;
         break;
     case 6:
-        D_0017FACC = 0xFCCC;
+        gFontGlyphColor = 0xFCCC;
         break;
     case 7:
-        D_0017FACC = 0xFCCC;
+        gFontGlyphColor = 0xFCCC;
         break;
     case 8:
-        D_0017FACC = 0xFCCC;
+        gFontGlyphColor = 0xFCCC;
         break;
     case 9:
-        D_0017FACC = 0xFCCC;
+        gFontGlyphColor = 0xFCCC;
         break;
     case 15:
-        D_0017FACC = 0xFCCC;
+        gFontGlyphColor = 0xFCCC;
         break;
     }
-    D_0017FACE = 0;
+    gTextBlitColor = 0;
     switch (gTextColor & 0xF0) {
     case 0:
-        D_0017FACE = 6;
+        gTextBlitColor = 6;
         break;
     case 0x10:
-        D_0017FACE = 0xF00A;
+        gTextBlitColor = 0xF00A;
         break;
     case 0x20:
-        D_0017FACE = 0xF000;
+        gTextBlitColor = 0xF000;
         break;
     case 0x30:
-        D_0017FACE = 0x800A;
+        gTextBlitColor = 0x800A;
         break;
     case 0xA0:
-        D_0017FACE = 0xFCC0;
+        gTextBlitColor = 0xFCC0;
         break;
     case 0xB0:
-        D_0017FACE = 0xFB55;
+        gTextBlitColor = 0xFB55;
         break;
     case 0xC0:
-        D_0017FACE = 0xF4AC;
+        gTextBlitColor = 0xF4AC;
         break;
     case 0xD0:
-        D_0017FACE = 0xF8CA;
+        gTextBlitColor = 0xF8CA;
         break;
     case 0xE0:
-        D_0017FACE = 0xF666;
+        gTextBlitColor = 0xF666;
         break;
     case 0x40:
-        D_0017FACE = 0xFCCC;
+        gTextBlitColor = 0xFCCC;
         break;
     case 0x50:
-        D_0017FACE = 0xFCCC;
+        gTextBlitColor = 0xFCCC;
         break;
     case 0x60:
-        D_0017FACE = 0xFCCC;
+        gTextBlitColor = 0xFCCC;
         break;
     case 0x70:
-        D_0017FACE = 0xFCCC;
+        gTextBlitColor = 0xFCCC;
         break;
     case 0x80:
-        D_0017FACE = 0xFCCC;
+        gTextBlitColor = 0xFCCC;
         break;
     case 0x90:
-        D_0017FACE = 0xFCCC;
+        gTextBlitColor = 0xFCCC;
         break;
     case 0xF0:
-        D_0017FACE = 0xFCCC;
+        gTextBlitColor = 0xFCCC;
         break;
     }
     if (code >= 0x100) {
@@ -825,20 +825,20 @@ void FontDrawGlyphSecond(u16 code, s32 stride, s32 x, s32 y) {
     target.stride = stride;
     y *= stride;
 
-    if (D_0017FAD2 & TEXT_SECOND_PAGE) {
-        dst = D_00182878 + y + x;
-        base = D_00182878;
-        limit = D_00183188;
+    if (gTextFlags & TEXT_SECOND_PAGE) {
+        dst = gTextSecondPage + y + x;
+        base = gTextSecondPage;
+        limit = gTextWorkEnd;
     } else if (gTextMapSelect == 1) {
         dst = gTextTileMap + y + x;
         base = gTextTileMap;
-        limit = D_00182878;
+        limit = gTextSecondPage;
     } else {
         dst = gTextWork + y + x;
         base = gTextWork;
         limit = gTextTileMap;
     }
-    switch (D_0017FAD0) {
+    switch (gTextEdgeStyle) {
     case 0:
         shade = dst + stride + 1;
         under = dst;
@@ -857,28 +857,28 @@ void FontDrawGlyphSecond(u16 code, s32 stride, s32 x, s32 y) {
         for (i = 0; i < 8; i++) {
             if (bits & 0x80) {
                 if (dst >= base && dst < limit) {
-                    *dst = D_0017FACC;
+                    *dst = gFontGlyphColor;
                 }
-                switch (D_0017FAD0) {
+                switch (gTextEdgeStyle) {
                 case 1:
-                    if (under >= gTextWork && under < D_00183188) {
+                    if (under >= gTextWork && under < gTextWorkEnd) {
                         *under = 0xF000;
-                        if (*(dst - 1) != D_0017FACC) {
+                        if (*(dst - 1) != gFontGlyphColor) {
                             *(dst - 1) = 0xF000;
                         }
-                        if (*(dst + 1) != D_0017FACC) {
+                        if (*(dst + 1) != gFontGlyphColor) {
                             *(dst + 1) = 0xF000;
                         }
-                        if (*(dst - stride) != D_0017FACC) {
+                        if (*(dst - stride) != gFontGlyphColor) {
                             *(dst - stride) = 0xF000;
                         }
-                        if (*(dst + stride) != D_0017FACC) {
+                        if (*(dst + stride) != gFontGlyphColor) {
                             *(dst + stride) = 0xF000;
                         }
                     }
                     /* fall through */
                 case 0:
-                    if (shade >= gTextWork && shade < D_00183188) {
+                    if (shade >= gTextWork && shade < gTextWorkEnd) {
                         *shade = 0xF000;
                     }
                     break;
@@ -886,9 +886,9 @@ void FontDrawGlyphSecond(u16 code, s32 stride, s32 x, s32 y) {
             } else {
                 if (dst >= base && dst < limit) {
                     if (code == 0x20) {
-                        *dst = D_0017FACE;
+                        *dst = gTextBlitColor;
                     } else if (*dst == 0) {
-                        *dst = D_0017FACE;
+                        *dst = gTextBlitColor;
                     }
                 }
             }

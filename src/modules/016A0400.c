@@ -25,8 +25,8 @@ void FxMod16AUpdate(s32 a0) {
     case 1:
         func_016A00D0(a0, v4);
         if (M(s32, a0, 0xc) < 33) {
-            BtlUnitsSetSpeed(v8, 7, (1.0f - (((f32)(M(s32, a0, 0xc))) / 32.0f)));
-            BtlUnitsSetSpeed(v8, 1, 1.0f);
+            BtlUnitsSetFade(v8, 7, (1.0f - (((f32)(M(s32, a0, 0xc))) / 32.0f)));
+            BtlUnitsSetFade(v8, 1, 1.0f);
         } else if (!(M(s32, v4, 0x10))) {
             M(s32, a0, 0x8)++;
             M(s32, a0, 0xc) = 0;
@@ -82,8 +82,8 @@ void FxMod16AUpdate(s32 a0) {
                 M(f32, *(s32 *)btlCamMotionPtr, 0x1c) = -1e+03f;
                 M(s32, *(s32 *)btlCamMotionPtr, 0x28) = M(s32, v4, 0x20);
             } else if (M(s32, a0, 0xc) >= 2) {
-                BtlUnitsSetSpeed(v8, 7, 0.0f);
-                BtlUnitsSetSpeed(v8, 2, 1.0f);
+                BtlUnitsSetFade(v8, 7, 0.0f);
+                BtlUnitsSetFade(v8, 2, 1.0f);
                 if (M(s32, a0, 0x8) == 6) {
                     M(s32, a0, 0x8)++;
                 }
@@ -104,8 +104,8 @@ void FxMod16AUpdate(s32 a0) {
             CameraStart(1, 96, 0, 0);
         }
         if (((M(s32, a0, 0xc) >= 65) && (M(s32, a0, 0xc) < 97))) {
-            BtlUnitsSetSpeed(v8, 7, (((f32)((M(s32, a0, 0xc)) - 64)) / 32.0f));
-            BtlUnitsSetSpeed(v8, 2, 1.0f);
+            BtlUnitsSetFade(v8, 7, (((f32)((M(s32, a0, 0xc)) - 64)) / 32.0f));
+            BtlUnitsSetFade(v8, 2, 1.0f);
         }
         if (M(s32, a0, 0xc) >= 97) {
             BtlUnitHitAreaTargets(v8, 0);

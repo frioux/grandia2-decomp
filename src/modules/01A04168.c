@@ -47,8 +47,8 @@ void func_01A04168(s32 a0) {
             M(s32, a0, 0xa8) = M(s32, v4, 0xa8);
             func_01A03DA8(a0);
             if (M(s32, a0, 0x4c) < 33) {
-                BtlUnitsSetSpeed(0, 7, (1.0f - (((f32)(M(s32, a0, 0x4c))) / 32.0f)));
-                BtlUnitsSetSpeed(v4, 1, 1.0f);
+                BtlUnitsSetFade(0, 7, (1.0f - (((f32)(M(s32, a0, 0x4c))) / 32.0f)));
+                BtlUnitsSetFade(v4, 1, 1.0f);
             } else if (!(M(s32, vC, 0x18))) {
                 BtlCamMotionStart(M(s32, vC, 0x8), M(s32, vC, 0xc), 64);
                 M(f32, *(s32 *)btlCamMotionPtr, 0x8) = 0.25f;
@@ -132,8 +132,8 @@ void func_01A04168(s32 a0) {
                 M(f32, *(s32 *)btlCamMotionPtr, 0x1c) = 2e+02f;
             } else if (M(s32, a0, 0x4c) == 3) {
                 movSetDepth(*(s32 *)(*(s32 *)btlMoviePlayerPtr), 3.0f);
-                BtlUnitsSetSpeed(0, 7, 0.0f);
-                BtlUnitsSetSpeed(v4, 2, 1.0f);
+                BtlUnitsSetFade(0, 7, 0.0f);
+                BtlUnitsSetFade(v4, 2, 1.0f);
                 *(s32 *)(*(s32 *)btlFlareStrengthPtr) = 0;
                 EnvStageSetFlags(0);
                 EnvSkySetColor(0.0f, 0.0f, 0.0f);
@@ -153,7 +153,7 @@ void func_01A04168(s32 a0) {
             }
             break;
         case 4:
-            BtlUnitsSetSpeed(0, 7, 1.0f);
+            BtlUnitsSetFade(0, 7, 1.0f);
             *(f32 *)(*(s32 *)btlFlareStrengthPtr) = 1.0f;
             EnvStageSetFlags(1);
             EnvSkySetColor(1.0f, 1.0f, 1.0f);

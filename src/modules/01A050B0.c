@@ -21,7 +21,7 @@ void BtlMod19FMovieCallback4(s32 a0, s32 a1, s32 a2, s32 a3) {
     } else if (a1 == 70) {
         v18 = ((*(s32 *)btlUnitsPtr) + ((*(s32 *)(M(s32, v10, 0x11c))) * 0x254));
         movSetBlendMode(a0, 1);
-        BtlUnitsSetSpeed(0, 7, 0.0f);
+        BtlUnitsSetFade(0, 7, 0.0f);
         CameraStart(0, 0, (((M(s32, v18, 0x58)) * 0x254) + (*(s32 *)btlUnitsPtr)), BtlMod19FCameraShot15);
     } else if (a1 == 220) {
         IpPanelSetMode(4, 16, 1);

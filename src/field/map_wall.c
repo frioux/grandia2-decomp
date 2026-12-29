@@ -47,6 +47,6 @@ s32 MapWallAllocChain(s32 arg0) {
     return FldMemAlloc(((arg0 * 3) + 5) * 4);
 }
 
-s32 MapWallAllocCylinder(void) {
+s32 MapWallAllocCircle(void) {
     return FldMemAlloc(0x14);
 }

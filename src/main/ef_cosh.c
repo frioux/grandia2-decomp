@@ -6,7 +6,7 @@
 f32 func_0027E748(f32) __attribute__((const));
 f32 expm1f(f32);
 f32 __ieee754_expf(f32);
-extern const f32 D_003FF05C;
+extern const f32 _coshfHuge;
 
 f32 __ieee754_coshf(f32 x) {
     f32 t, w;
@@ -30,5 +30,5 @@ f32 __ieee754_coshf(f32 x) {
         t = 0.5f * w;
         return t * w;
     }
-    return D_003FF05C;
+    return _coshfHuge;
 }

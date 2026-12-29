@@ -40,7 +40,7 @@ typedef struct {
 extern s8 gLadderDownStartFrames[];
 extern s8 gLadderUpStartFrames[];
 extern s32 gLadderDirection;
-extern void *D_00239884;
+extern void *gPartyTrail;
 extern f32 gMemberPartPosition[];
 extern Vec chrLadderWork[];
 extern s32 gChrLadderAngle;
@@ -282,7 +282,7 @@ void PartyMemberUpdateModel(Member *m, s32 order) {
                 FldObjMoveVelocityDirect(m, &at, 0, 20.0f);
             } else {
                 m->flags |= 0x484;
-                to = ChrTrailGet(D_00239884, order * 5);
+                to = ChrTrailGet(gPartyTrail, order * 5);
                 ObjSetMotionPartyModel(m->model, 2, 0.0f);
                 FldObjMoveToDirect(m, to, 0, 10.0f);
             }

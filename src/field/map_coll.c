@@ -684,7 +684,7 @@ s32 MapCollCellAt(f32 *pos, f32 r) {
 }
 
 /* Files the sides of a border that a circle reaches. */
-void MapWallSlideCylinder(Border *b, Vec3 *pos, f32 r) {
+void MapWallGatherChain(Border *b, Vec3 *pos, f32 r) {
     Vec3 *p1 = b->points;
     Vec3 *p;
     f32 t, z;
@@ -765,7 +765,7 @@ void MapWallSlideCylinder(Border *b, Vec3 *pos, f32 r) {
     }
 }
 
-void MapWallSlideSegment(Circle *c, f32 *pos, f32 r) {
+void MapWallGatherCircle(Circle *c, f32 *pos, f32 r) {
     f32 y = c->y;
     f32 z = c->z;
     f32 x = c->x;
@@ -795,9 +795,9 @@ s32 MapWallSlide(s32 arg0, f32 r) {
         MapWall *wall = MapWallGet(i);
 
         if (wall->count == 1) {
-            MapWallSlideCylinder(&wall->radius, arg0, r);
+            MapWallGatherChain(&wall->radius, arg0, r);
         } else if (wall->count == 2) {
-            MapWallSlideSegment(&wall->radius, arg0, r);
+            MapWallGatherCircle(&wall->radius, arg0, r);
         }
     }
 }

@@ -6,13 +6,13 @@
 
 extern s32 btlDebugCursor;
 extern f32 btlCameraShotDistance;
-extern char D_001669A8[];
-extern char D_001669B0[];
-extern char D_001669C0[];
-extern char D_001669D0[];
-extern char D_001669E0[];
-extern char D_001669F0[];
-extern char D_00166A00[];
+extern char dbgEnvPageTitleText[];
+extern char dbgEnvPageLine1Text[];
+extern char dbgEnvPageLine2Text[];
+extern char dbgEnvPageLine3Text[];
+extern char dbgEnvPageFogNearText[];
+extern char dbgEnvPageFogFarText[];
+extern char dbgEnvPageFlareText[];
 /*
  * The strings from STR_00166A10 on are this file's literals: gcse orders the
  * addresses it moves by the names of the literals, which are numbered through
@@ -87,21 +87,21 @@ void DebugEnvPage(void) {
             btlFogPending = 1;
         }
     }
-    ((s32 (*)(s32, const char *, ...)) *(s32 *)njPrintSlot)(0x10007, D_001669A8);
+    ((s32 (*)(s32, const char *, ...)) *(s32 *)njPrintSlot)(0x10007, dbgEnvPageTitleText);
     if (btlDebugCursor < 6) {
         DbgBtlPrintCursor(1, btlDebugCursor + 9);
     } else {
         DbgBtlPrintCursor(0x15, btlDebugCursor + 4);
     }
-    ((s32 (*)(s32, const char *, ...)) *(s32 *)njPrintSlot)(0x30009, D_001669B0);
-    ((s32 (*)(s32, const char *, ...)) *(s32 *)njPrintSlot)(0x3000A, D_001669C0);
-    ((s32 (*)(s32, const char *, ...)) *(s32 *)njPrintSlot)(0x3000B, D_001669D0);
+    ((s32 (*)(s32, const char *, ...)) *(s32 *)njPrintSlot)(0x30009, dbgEnvPageLine1Text);
+    ((s32 (*)(s32, const char *, ...)) *(s32 *)njPrintSlot)(0x3000A, dbgEnvPageLine2Text);
+    ((s32 (*)(s32, const char *, ...)) *(s32 *)njPrintSlot)(0x3000B, dbgEnvPageLine3Text);
     ((void (*)(s32, s32, s32)) *(s32 *)njPrintHSlot)(0xC0009, btlFogRgb.r, 2);
     ((s32 (*)(s32, s32, s32)) *(s32 *)njPrintHSlot)(0xC000A, btlFogRgb.g, 2);
     ((s32 (*)(s32, s32, s32)) *(s32 *)njPrintHSlot)(0xC000B, btlFogRgb.b, 2);
-    ((s32 (*)(s32, const char *, ...)) *(s32 *)njPrintSlot)(0x3000C, D_001669E0, btlFogNear);
-    ((s32 (*)(s32, const char *, ...)) *(s32 *)njPrintSlot)(0x3000D, D_001669F0, btlFogFar);
-    ((s32 (*)(s32, const char *, ...)) *(s32 *)njPrintSlot)(0x3000E, D_00166A00, envStageParam.flare);
+    ((s32 (*)(s32, const char *, ...)) *(s32 *)njPrintSlot)(0x3000C, dbgEnvPageFogNearText, btlFogNear);
+    ((s32 (*)(s32, const char *, ...)) *(s32 *)njPrintSlot)(0x3000D, dbgEnvPageFogFarText, btlFogFar);
+    ((s32 (*)(s32, const char *, ...)) *(s32 *)njPrintSlot)(0x3000E, dbgEnvPageFlareText, envStageParam.flare);
     ((s32 (*)(s32, const char *, ...)) *(s32 *)njPrintSlot)(0x170009, STR_00166A10);
     ((s32 (*)(s32, const char *, ...)) *(s32 *)njPrintSlot)(0x17000A, STR_00166A18);
     ((s32 (*)(s32, const char *, ...)) *(s32 *)njPrintSlot)(0x17000B, STR_00166A20);
@@ -113,8 +113,8 @@ void DebugEnvPage(void) {
     ((void (*)(s32, s32, s32)) *(s32 *)njPrintHSlot)(0x20000D, envStageParam.shadowBlue, 2);
 }
 
-extern char *D_001657F8[];
-extern char *D_00165820[];
+extern char *dbgPartyNames[];
+extern char *dbgEnemyNames[];
 extern void DbgBtlPrintCursor(s32, s32);
 
 #define PRINT ((s32 (*)(s32, const char *, ...))*(s32 *)njPrintSlot)
@@ -144,7 +144,7 @@ s32 DebugEncountPage(void) {
                 } else {
                     *value -= 1;
                 }
-            } while (D_00165820[*value] == 0);
+            } while (dbgEnemyNames[*value] == 0);
         } else if (btlDebugCursor < 12) {
             do {
                 if (*value == 0) {
@@ -152,7 +152,7 @@ s32 DebugEncountPage(void) {
                 } else {
                     *value -= 1;
                 }
-            } while (D_001657F8[*value] == 0);
+            } while (dbgPartyNames[*value] == 0);
         } else if (btlDebugCursor == 12) {
             if (btlStageSetup.advantage <= 0) {
                 btlStageSetup.advantage = 2;
@@ -182,7 +182,7 @@ s32 DebugEncountPage(void) {
                 } else {
                     *value += 1;
                 }
-            } while (D_00165820[*value] == 0);
+            } while (dbgEnemyNames[*value] == 0);
         } else if (btlDebugCursor < 12) {
             do {
                 if (*value == 9) {
@@ -190,7 +190,7 @@ s32 DebugEncountPage(void) {
                 } else {
                     *value += 1;
                 }
-            } while (D_001657F8[*value] == 0);
+            } while (dbgPartyNames[*value] == 0);
         } else if (btlDebugCursor == 12) {
             if (btlStageSetup.advantage >= 2) {
                 btlStageSetup.advantage = 0;
@@ -226,11 +226,11 @@ s32 DebugEncountPage(void) {
     }
     value = btlStageSetup.enemies;
     for (i = 0; i < 8; i++) {
-        VPRINT((i + 10) | 0x30000, STR_00166A90, i, D_00165820[*value++]);
+        VPRINT((i + 10) | 0x30000, STR_00166A90, i, dbgEnemyNames[*value++]);
     }
     value = btlStageSetup.party;
     for (i = 0; i < 4; i++) {
-        VPRINT((i + 10) | 0xF0000, STR_00166A90, i, D_001657F8[*value++]);
+        VPRINT((i + 10) | 0xF0000, STR_00166A90, i, dbgPartyNames[*value++]);
     }
     PRINT(0xF000F, STR_00166A98);
     switch (btlStageSetup.advantage) {

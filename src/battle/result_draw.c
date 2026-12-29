@@ -60,9 +60,9 @@ extern s32 SePlay(s32, s32);
 extern s32 btlPadPressed;
 extern s32 btlFrameCount;
 extern s32 btlAbortStatus;
-extern char D_0016ABA0[];
-extern char D_0016ABC8[];
-extern char D_0016ABF0[];
+extern char btlResultMoveDropText[];
+extern char btlResultBookDropText[];
+extern char btlResultEndText[];
 extern void BtlHudSetVisible(s32);
 extern void BtlFadeStart(s32, s32, u32, s32);
 extern void SoundSetVolume(s32, s32, s32);
@@ -76,12 +76,12 @@ extern s32 btlDropPurseCount;
 extern s32 btlDropPurses[];
 extern const Uv btlResultDigitUv[];
 extern const Glyph btlHudDamageDigitSprites[];
-extern const Glyph D_0016AE18[];
-extern const Glyph D_0016AE78[];
-extern const Glyph D_0016AEB8[];
-extern const Glyph D_0016AED8[];
-extern const Glyph D_0016AEF8[];
-extern const Glyph D_0016AF18[];
+extern const Glyph btlResultRewardGlyphs[];
+extern const Glyph btlResultHeadingGlyphs[];
+extern const Glyph btlResultTotalGlyph[];
+extern const Glyph btlResultTitleGlyph[];
+extern const Glyph btlResultLevelGlyphs[];
+extern const Glyph btlResultIconGlyphs[];
 extern const Glyph btlCaptionPortraitSprites[];
 extern const Glyph btlItemIconGlyph[];
 extern void WindowDraw(Panel *);
@@ -246,7 +246,7 @@ void BtlResultUpdate(void) {
                 win->state += 2;
                 return;
             }
-            MessageShow(D_0016ABA0, 0x28, 0);
+            MessageShow(btlResultMoveDropText, 0x28, 0);
             win->timer = 8;
             win->state++;
         case 0x11:
@@ -269,7 +269,7 @@ void BtlResultUpdate(void) {
                 win->state += 2;
                 return;
             }
-            MessageShow(D_0016ABC8, 0x28, 0);
+            MessageShow(btlResultBookDropText, 0x28, 0);
             win->timer = 8;
             win->state++;
         case 0x13:
@@ -283,7 +283,7 @@ void BtlResultUpdate(void) {
             }
             break;
         case 0x14:
-            MessageShow(D_0016ABF0, 0x28, 0);
+            MessageShow(btlResultEndText, 0x28, 0);
             win->timer = 8;
             win->state++;
         case 0x15:
@@ -542,7 +542,7 @@ void BtlResultDraw(void) {
 
         x = w->boxes[2].x;
         y = w->boxes[2].y;
-        BtlSpriteDraw(&scale, D_0016AED8, w->titleX, 192.0f, SCALE);
+        BtlSpriteDraw(&scale, btlResultTitleGlyph, w->titleX, 192.0f, SCALE);
         for (i = 0; i < 4; i++) {
             s32 digits[8];
             s32 count;
@@ -554,7 +554,7 @@ void BtlResultDraw(void) {
             njSetTexture(btlMenuTextures);
             SetQuad(2, 0xFFFFFFFF);
             BtlSpriteDraw(
-                &scale, &D_0016AF18[*(s32 *)btlUnits[i].data + 4], x + 104.0f + i * 112.0f, y + 24.0f - 24.0f, SCALE);
+                &scale, &btlResultIconGlyphs[*(s32 *)btlUnits[i].data + 4], x + 104.0f + i * 112.0f, y + 24.0f - 24.0f, SCALE);
             if (btlUnits[i].sheet.hp <= 0) {
                 njSetTexture(btlMenuTexList);
                 SetQuad(i, 0xFF808080);
@@ -569,13 +569,13 @@ void BtlResultDraw(void) {
             BtlSpriteDraw(&scale, btlCaptionPortraitSprites, x + 104.0f + i * 112.0f, y + 24.0f, SCALE);
             njSetTexture(btlResultPortraitTexList);
             SetQuad(4, 0xFFFFFFFF);
-            BtlSpriteDraw(&scale, D_0016AEF8, x + 104.0f + 4.0f + i * 112.0f, y + 24.0f + 80.0f, 0.64935064f);
+            BtlSpriteDraw(&scale, btlResultLevelGlyphs, x + 104.0f + 4.0f + i * 112.0f, y + 24.0f + 80.0f, 0.64935064f);
             if (w->flash[i] > 0) {
                 if (w->flash[i] < 32) {
                     Alpha(((s32)(w->flash[i] * 0.03125f * 255.0f) << 24) | 0xFFFFFF);
                 }
                 if (w->flash[i] < 48) {
-                    BtlSpriteDraw(&scale, &D_0016AEF8[1], x + 104.0f + 48.0f + i * 112.0f,
+                    BtlSpriteDraw(&scale, &btlResultLevelGlyphs[1], x + 104.0f + 48.0f + i * 112.0f,
                         y + 152.0f + 24.0f - 48.0f + w->flash[i], 0.66666663f);
                 } else {
                     scale.sx = njSin((64 - w->flash[i]) << 10);
@@ -584,7 +584,7 @@ void BtlResultDraw(void) {
                     } else {
                         scale.sy = (1.0f - njSin((w->flash[i] - 48) << 11)) * 0.7f + 0.3f;
                     }
-                    BtlSpriteDraw(&scale, D_0016AF18, x + 104.0f + 48.0f + i * 112.0f, y + 152.0f + 24.0f, 0.66666663f);
+                    BtlSpriteDraw(&scale, btlResultIconGlyphs, x + 104.0f + 48.0f + i * 112.0f, y + 152.0f + 24.0f, 0.66666663f);
                 }
             }
             njSetTexture(btlFxTexList);
@@ -615,28 +615,28 @@ void BtlResultDraw(void) {
         y = w->boxes[0].y;
         njSetTexture(btlResultPortraitTexList);
         SetQuad(4, 0xFFFFFFFF);
-        BtlSpriteDraw(&scale, D_0016AE78, x + 136.0f + 212.0f + 4.0f, y + 0.0f, SCALE);
-        BtlSpriteDraw(&scale, &D_0016AE78[1], w->nameX, 52.0f, SCALE);
+        BtlSpriteDraw(&scale, btlResultHeadingGlyphs, x + 136.0f + 212.0f + 4.0f, y + 0.0f, SCALE);
+        BtlSpriteDraw(&scale, &btlResultHeadingGlyphs[1], w->nameX, 52.0f, SCALE);
         njSetTexture(btlFxTexList);
         SetQuad(1, 0xFFFFFFFF);
         for (i = 0; i < btlDropPurseCount; i++) {
             if (i < 6) {
-                BtlSpriteDraw(&scale, &D_0016AF18[btlDropPurses[i]], x + 136.0f + 212.0f + 4.0f + 36.0f + i * 24.0f,
+                BtlSpriteDraw(&scale, &btlResultIconGlyphs[btlDropPurses[i]], x + 136.0f + 212.0f + 4.0f + 36.0f + i * 24.0f,
                     y + 80.0f, SCALE);
             } else {
-                BtlSpriteDraw(&scale, &D_0016AF18[btlDropPurses[i]], x + 136.0f + 212.0f + 4.0f + 36.0f + (i - 6) * 24.0f,
+                BtlSpriteDraw(&scale, &btlResultIconGlyphs[btlDropPurses[i]], x + 136.0f + 212.0f + 4.0f + 36.0f + (i - 6) * 24.0f,
                     y + 80.0f - 24.0f, SCALE);
             }
         }
         njSetTexture(btlMenuTextures);
         SetQuad(3, 0xFFFFFFFF);
-        BtlSpriteDraw(&scale, D_0016AE18, x + 112.0f + 236.0f + 4.0f, y + 32.0f, SCALE);
-        BtlSpriteDraw(&scale, &D_0016AE18[1], x + 112.0f + 236.0f + 4.0f, y + 32.0f + 24.0f, SCALE);
-        BtlSpriteDraw(&scale, &D_0016AE18[2], x + 136.0f + 212.0f + 4.0f, y + 80.0f, SCALE);
+        BtlSpriteDraw(&scale, btlResultRewardGlyphs, x + 112.0f + 236.0f + 4.0f, y + 32.0f, SCALE);
+        BtlSpriteDraw(&scale, &btlResultRewardGlyphs[1], x + 112.0f + 236.0f + 4.0f, y + 32.0f + 24.0f, SCALE);
+        BtlSpriteDraw(&scale, &btlResultRewardGlyphs[2], x + 136.0f + 212.0f + 4.0f, y + 80.0f, SCALE);
     }
-    BtlSpriteDraw(&scale, D_0016AE18, 280.0f, w->rowY, SCALE);
-    BtlSpriteDraw(&scale, &D_0016AE18[1], 280.0f, w->rowY + 28.0f, SCALE);
-    BtlSpriteDraw(&scale, &D_0016AE18[2], 552.0f, w->rowY, SCALE);
+    BtlSpriteDraw(&scale, btlResultRewardGlyphs, 280.0f, w->rowY, SCALE);
+    BtlSpriteDraw(&scale, &btlResultRewardGlyphs[1], 280.0f, w->rowY + 28.0f, SCALE);
+    BtlSpriteDraw(&scale, &btlResultRewardGlyphs[2], 552.0f, w->rowY, SCALE);
     {
         f32 x;
         f32 y;
@@ -657,6 +657,6 @@ void BtlResultDraw(void) {
     }
     njSetTexture(btlResultPortraitTexList);
     SetQuad(4, 0xFFFFFFFF);
-    BtlSpriteDraw(&scale, D_0016AEB8, w->totalX, 192.0f, SCALE);
+    BtlSpriteDraw(&scale, btlResultTotalGlyph, w->totalX, 192.0f, SCALE);
     Flush();
 }

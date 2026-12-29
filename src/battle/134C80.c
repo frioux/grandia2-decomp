@@ -74,13 +74,13 @@ extern s32 btlFrameCount;
 extern u8 btlFxTexList;
 extern void *btlMenuTexList;
 extern void *btlMenuTextures;
-extern s32 D_00164F70;
+extern s32 btlOptionWord;
 extern s32 btlRageDisabled;
 extern Frame00134C80 btlCaptionGaugeLabels;
-extern Frame00134C80 D_001680F0;
+extern Frame00134C80 ipPanelRowGlyph;
 extern Frame00134C80 btlStatusIconSprites[];
 extern Frame00134C80 menuTacticsSprites[];
-extern u8 D_0016A2D8;
+extern u8 ipPanelHpDigits;
 extern u32 UtilHsvToRgb(s32, f32, f32);
 extern void BtlDrawNumber(s32, s32, f32 *, void *, f32);
 extern void BtlSpriteDraw(Style00134C80 *, Frame00134C80 *, f32, f32, f32);
@@ -135,7 +135,7 @@ void IpStatusPanelsDraw(void) {
             }
             quad.x0 = panel->x + panel->jitter_x + 140.0f;
             quad.y0 = (f32) (panel->y + panel->jitter_y) + 0.0;
-            BtlDrawNumber(unit->hp, -4, &quad.x0, &D_0016A2D8, 0.4f);
+            BtlDrawNumber(unit->hp, -4, &quad.x0, &ipPanelHpDigits, 0.4f);
             njSetQuadTexture(6, 0xC0FFFFFF);
             u = (f32) ((btlFrameCount << 2) & 0x1FF) * 0.00390625f;
 
@@ -197,7 +197,7 @@ void IpStatusPanelsDraw(void) {
             style.scaleX = style.scaleY = 1.0f;
             style.angle = 0;
             style.flags = 0;
-            if ((D_00164F70 & 0x1F000000) == 0x10000000 && unit->mark != 0) {
+            if ((btlOptionWord & 0x1F000000) == 0x10000000 && unit->mark != 0) {
                 njSetQuadTexture(2, 0xFFFFFFFF);
                 style.scaleX = style.scaleY = 0.5f;
                 BtlSpriteDraw(&style, &menuTacticsSprites[unit->mark], panel->x + panel->jitter_x + 80.0f,
@@ -220,11 +220,11 @@ void IpStatusPanelsDraw(void) {
             style.scaleX = style.scaleY = 1.0f;
             SetTexture(&btlFxTexList);
             njSetQuadTexture(4, 0xFFFFFFFF);
-            BtlSpriteDraw(&style, &D_001680F0, panel->x + panel->jitter_x + 52.0f,
+            BtlSpriteDraw(&style, &ipPanelRowGlyph, panel->x + panel->jitter_x + 52.0f,
                           panel->y + panel->jitter_y + 27.5f, 0.393700778f);
-            BtlSpriteDraw(&style, &D_001680F0, panel->x + panel->jitter_x + 52.0f,
+            BtlSpriteDraw(&style, &ipPanelRowGlyph, panel->x + panel->jitter_x + 52.0f,
                           panel->y + panel->jitter_y + 39.5f, 0.393700778f);
-            BtlSpriteDraw(&style, &D_001680F0, panel->x + panel->jitter_x + 52.0f,
+            BtlSpriteDraw(&style, &ipPanelRowGlyph, panel->x + panel->jitter_x + 52.0f,
                           panel->y + panel->jitter_y + 51.5f, 0.393700778f);
         }
     }
