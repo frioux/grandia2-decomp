@@ -14,12 +14,14 @@ typedef struct FieldActorModel {
     s32 ang[3];  /* 0x10000 is a turn */
     u8 pad20[0x12];
     u16 attr;    /* +0x32 */
-    u8 pad34[3];
+    u16 blend;
+    u8 alpha;
     u8 pressed;  /* counts up while an area of kind 4 is over it */
     s16 motion;  /* +0x38 */
     u8 pad3A[6];
     f32 frame;   /* +0x40 */
-    u8 pad44[0x20];
+    f32 motSpeed;
+    u8 pad48[0x1C];
     s32 texList; /* +0x64 */
 } FieldActorModel;
 

@@ -1,7 +1,8 @@
+/* Occasion handlers: state sets, movies and backgrounds. */
 #include "common.h"
 #include "field_occ.h"
 
-typedef struct OccFogState {
+typedef struct {
     s16 kind;
     s16 on;
     s16 time;
@@ -17,15 +18,15 @@ typedef struct OccFogState {
     s16 count;
 } OccFogState;
 
-typedef struct StateSetChr {
-    u8 pad0[6];
+typedef struct {
+    u8 unk0[0x6];
     s16 stop;
-    u8 pad8[0xC];
+    u8 unk8[0xC];
     f32 vel[3];
 } StateSetChr;
 
-typedef struct FogEntry {
-    u8 pad0[0x58];
+typedef struct {
+    u8 unk0[0x58];
     f32 color[3];
     f32 z0;
     f32 z1;
@@ -33,12 +34,12 @@ typedef struct FogEntry {
     f32 z3;
 } FogEntry;
 
-typedef struct FogMap {
-    u8 pad0[0x4C];
+typedef struct {
+    u8 unk0[0x4C];
     FogEntry *entries;
 } FogMap;
 
-typedef struct StateSetFlags {
+typedef struct {
     u8 pad0;
     u8 flags;
 } StateSetFlags;
@@ -57,6 +58,10 @@ FogMap *FldCamConfigGet(void);
 void MiniGameStart(void);
 void LaneGameStart(void);
 StateSetFlags *PartyGetState(void);
+extern void FieldCallProgram(s32);
+extern void *FldBgFindById(s16);
+extern void FldBgLoadTextures(s16);
+extern s32 FldBgReleaseTextures(s16);
 
 void OccStateSetForwardStart(OccEntry *o) {
     OccFogState *s = (OccFogState *)o->params.raw;
@@ -191,5 +196,28 @@ void OccStateSetForward(OccEntry *o) {
     } else {
         FogSetColor(color);
         FogSetRange(z[0], range[0], z[1], range[1]);
+    }
+}
+
+void OccMovieForward(u8 *object) {
+    FieldCallProgram(*(s16 *) (object + 0x20));
+}
+
+s32 OccBgForward(void *arg0) {
+    void *temp_s1;
+    void *temp_v0;
+    temp_s1 = arg0 + 0x20;
+    if ((*((s16 *) (((u8 *) temp_s1) + 2))) == 0) {
+        FldBgLoadTextures(*((s16 *) (((u8 *) arg0) + 0x20)));
+        temp_v0 = FldBgFindById(*((s16 *) (((u8 *) arg0) + 0x20)));
+        if (temp_v0 != 0) {
+            *((f32 *) (((u8 *) temp_v0) + 0x14)) = (f32) (*((s16 *) (((u8 *) temp_s1) + 4)));
+            *((f32 *) (((u8 *) temp_v0) + 0x18)) = (f32) (*((s16 *) (((u8 *) temp_s1) + 6)));
+            *((f32 *) (((u8 *) temp_v0) + 8)) = (f32) (*((f32 *) (((u8 *) temp_s1) + 0xC)));
+            *((f32 *) (((u8 *) temp_v0) + 0xC)) = (f32) (*((f32 *) (((u8 *) temp_s1) + 8)));
+            *((f32 *) (((u8 *) temp_v0) + 0x10)) = (f32) (*((f32 *) (((u8 *) temp_s1) + 0x10)));
+        }
+    } else {
+        return FldBgReleaseTextures(*((s16 *) (((u8 *) arg0) + 0x20)));
     }
 }
