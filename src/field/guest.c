@@ -29,7 +29,7 @@ extern s16 FldObjMoveToDirect(FieldActor *, NJS_VECTOR *, s32, f32);
 #include "field_obj_funcs.h"
 
 /* The bird comes down to the leader: step is the frames left, and at 0 it has landed. */
-s32 GuestFlyOffStep(NJS_VECTOR *from, ChrModel *unused, s32 step) {
+s32 GuestLandStep(NJS_VECTOR *from, ChrModel *unused, s32 step) {
     FieldActor *leader;
     FieldActor *bird;
     ChrModel *model;
@@ -91,7 +91,7 @@ s32 GuestFlyOffStep(NJS_VECTOR *from, ChrModel *unused, s32 step) {
 }
 
 /* It sits on the leader for 13 frames, then flies ahead and up. */
-void GuestPerchStep(s32 step) {
+void GuestTakeOffStep(s32 step) {
     FieldActor *leader = PartyMemberGet(0);
     FieldActor *bird = PartyGetMemberById(PARTY_ID_BIRD);
     ChrModel *model = bird->model;
@@ -129,7 +129,7 @@ void GuestPerchStep(s32 step) {
 }
 
 /* the bird follows the leader by itself again */
-void GuestPerchEnd(void) {
+void GuestTakeOffEnd(void) {
     FieldActor *bird = PartyGetMemberById(PARTY_ID_BIRD);
 
     bird->attr &= ~ACTOR_SCRIPTED;

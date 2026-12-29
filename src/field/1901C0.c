@@ -66,7 +66,7 @@ void DebugParticlePage(void) {
                 gDebugParticleIndex = 0;
             }
             if (gFieldPad->pressed & (PAD_LEFT | PAD_RIGHT)) {
-                wind = ParticleGet(gDebugParticleIndex);
+                wind = ParticleWindGet(gDebugParticleIndex);
                 if (wind != 0) {
                     wind->flags ^= WIND_ON;
                 }
@@ -87,7 +87,7 @@ void DebugParticlePage(void) {
         njPrint(0x20008, STR_0023FAA8, emitter->pos.x, emitter->pos.y, emitter->pos.z);
         njPrint(0x20009, STR_0023FAC8, emitter->pitch, emitter->yaw);
     }
-    wind = ParticleGet(gDebugParticleIndex);
+    wind = ParticleWindGet(gDebugParticleIndex);
     if (wind != NULL) {
         njPrint(0x2000B, STR_0023FA40, gDebugParticleIndex);
         njPrint(0xC000B, STR_0023FA48, wind->id);

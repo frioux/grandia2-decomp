@@ -87,7 +87,7 @@ extern f32 BtlCamFovScale(void);
 extern s32 btlScreenTexName;
 extern s32 btlScreenTexList;
 extern s32 gSpecialBattle;
-extern u8 btlOptions[];
+extern u8 btlSaveStatus[];
 extern u8 btlStageSetup[];
 extern s32 btlMovieReady;
 extern s32 btlRageDisabled;
@@ -240,7 +240,7 @@ void BtlSystemInit(void) {
     btlMatrixStack = (s32 *)memAlloc(0x2000);
     njInitMatrix(btlMatrixStack, 0x80, 0);
     btlNodeShapeBuffer = (s32 *)memAlloc(0x1800);
-    ((void (*)(void *))*(s32 *)func_002595A0Slot)(btlNodeShapeBuffer);
+    ((void (*)(void *))*(s32 *)njCnkSetMorphVerticesSlot)(btlNodeShapeBuffer);
     if (btlStartMode == 0) {
         btlChrSkills = (s32 *)memAlloc(0x150);
         btlEggSpells = (s32 *)memAlloc(0x318);
@@ -359,8 +359,8 @@ void BtlLoad(void) {
     njSetBackColor(0, 0, 0);
     gSpecialBattle = 0;
     if (btlStartMode != 0) {
-        if (btlOptions[0x53F] & 1) {
-            switch (btlOptions[0x544]) {
+        if (btlSaveStatus[0x53F] & 1) {
+            switch (btlSaveStatus[0x544]) {
                 case 1:
                     gSpecialBattle = 101;
                     break;
@@ -464,7 +464,7 @@ void BtlLoad(void) {
     btlChar3Gauge.unk4 = 0;
     btlChar3Gauge.unk8 = 0;
     if (gSpecialBattle >= 101) {
-        btlOptions[0x23] &= 0xF;
+        btlSaveStatus[0x23] &= 0xF;
     }
     btlFogPending = 3;
 }
@@ -596,7 +596,7 @@ s32 BtlMainLoop(void) {
     if (btlAbortStatus < 0) {
         return -1;
     }
-    if (btlAbortStatus != 0 || ((btlOptions[0x53D] & 0x80) && (btlPads[1].held & 0x30000) == 0x30000 && (btlPads[1].pressed & 8))) {
+    if (btlAbortStatus != 0 || ((btlSaveStatus[0x53D] & 0x80) && (btlPads[1].held & 0x30000) == 0x30000 && (btlPads[1].pressed & 8))) {
         if (btlStartMode == 1) {
             ((void (*)(void *)) *(s32 *)afsCloseSlot)(btlReadFile);
             BtlExit();
@@ -621,7 +621,7 @@ s32 BtlMainLoop(void) {
             return result;
         }
     }
-    if ((btlPads[1].pressed & 8) && (btlOptions[0x53D] & 0x80)) {
+    if ((btlPads[1].pressed & 8) && (btlSaveStatus[0x53D] & 0x80)) {
         if (btlPauseState == 0) {
             btlPauseState = 1;
         } else {

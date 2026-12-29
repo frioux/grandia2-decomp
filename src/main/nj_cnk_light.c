@@ -34,7 +34,7 @@ extern f32 njCnkEasyMultiAmbientG;
 extern f32 njCnkEasyMultiAmbientB;
 extern s32 njCnkEasyMultiLightNum;
 extern NjMultiLight njCnkMultiLights[];
-extern u32 D_002E73D8;
+extern u32 njCnkEasyMultiLightMask;
 extern f32 njCnkEasyMultiLightVecX, njCnkEasyMultiLightVecY, njCnkEasyMultiLightVecZ;
 extern f32 njCnkEasyMultiLightVecZ;
 extern f32 njCnkEasyMultiLightViewVecX, njCnkEasyMultiLightViewVecY, njCnkEasyMultiLightViewVecZ;
@@ -54,7 +54,7 @@ extern f32 njCnkSimpleLightAmbientIntensity;
 extern f32 njCnkSimpleMultiAmbientR, njCnkSimpleMultiAmbientG, njCnkSimpleMultiAmbientB;
 extern s32 njCnkSimpleMultiLightNum;
 extern NjMultiLight njCnkSimpleMultiLights[];
-extern s32 D_002E7260;
+extern s32 njCnkSimpleMultiLightMask;
 extern f32 njCnkSimpleMultiLightVecX, njCnkSimpleMultiLightVecY, njCnkSimpleMultiLightVecZ;
 extern f32 njCnkSimpleMultiLightVecZ;
 extern f32 njCnkSimpleMultiLightViewVecX, njCnkSimpleMultiLightViewVecY, njCnkSimpleMultiLightViewVecZ;
@@ -173,7 +173,7 @@ void njCnkSetEasyMultiLightMatrices(void) {
     NjMultiLight *e;
     s32 i;
 
-    if (D_002E73D8 & 1) {
+    if (njCnkEasyMultiLightMask & 1) {
         v.x = njCnkEasyMultiLightVecX;
         v.y = njCnkEasyMultiLightVecY;
         v.z = njCnkEasyMultiLightVecZ;
@@ -307,7 +307,7 @@ void njCnkSetSimpleMultiLightMatrices(void) {
     NjMultiLight *e;
     s32 i;
 
-    if (D_002E7260 != 0) {
+    if (njCnkSimpleMultiLightMask != 0) {
         v.x = njCnkSimpleMultiLightVecX;
         v.y = njCnkSimpleMultiLightVecY;
         v.z = njCnkSimpleMultiLightVecZ;

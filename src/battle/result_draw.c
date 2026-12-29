@@ -193,19 +193,19 @@ void BtlResultUpdate(void) {
                     win->boxes[2].x = win->titleX = t * 2048.0f + 48.0f;
                 }
             } else {
-                ADD_CLAMP(btlOptions.money, BtlResultCountStep(&win->money, btlReward.money), 9999999);
-                ADD_CLAMP(btlOptions.skill, BtlResultCountStep(&win->skill, btlReward.skill), 99999);
-                ADD_CLAMP(btlOptions.magic, BtlResultCountStep(&win->magic, btlReward.magic), 99999);
+                ADD_CLAMP(btlSaveStatus.money, BtlResultCountStep(&win->money, btlReward.money), 9999999);
+                ADD_CLAMP(btlSaveStatus.skill, BtlResultCountStep(&win->skill, btlReward.skill), 99999);
+                ADD_CLAMP(btlSaveStatus.magic, BtlResultCountStep(&win->magic, btlReward.magic), 99999);
                 BtlResultExpStep(BtlResultCountStep(&win->experience, btlReward.experience));
                 if (!(btlFrameCount & 3) && (win->money > 0 || win->skill > 0 || win->magic > 0 || win->experience > 0)) {
                     SePlay(0xC, 0);
                 }
                 if (btlPadPressed & 4) {
-                    ADD_CLAMP(btlOptions.money, win->money, 9999999);
+                    ADD_CLAMP(btlSaveStatus.money, win->money, 9999999);
                     win->money = 0;
-                    ADD_CLAMP(btlOptions.skill, win->skill, 99999);
+                    ADD_CLAMP(btlSaveStatus.skill, win->skill, 99999);
                     win->skill = 0;
-                    ADD_CLAMP(btlOptions.magic, win->magic, 99999);
+                    ADD_CLAMP(btlSaveStatus.magic, win->magic, 99999);
                     win->magic = 0;
                     BtlResultExpStep(win->experience);
                     win->experience = 0;
@@ -522,13 +522,13 @@ void BtlResultDraw(void) {
     }
     small.x0 = 276.0f;
     small.y0 = w->rowY;
-    BtlDrawNumber(btlOptions.skill, -5, &small, btlResultDigitUv, SCALE);
+    BtlDrawNumber(btlSaveStatus.skill, -5, &small, btlResultDigitUv, SCALE);
     small.x0 = 276.0f;
     small.y0 = w->rowY + 28.0f;
-    BtlDrawNumber(btlOptions.magic, -5, &small, btlResultDigitUv, SCALE);
+    BtlDrawNumber(btlSaveStatus.magic, -5, &small, btlResultDigitUv, SCALE);
     small.x0 = 548.0f;
     small.y0 = w->rowY;
-    BtlDrawNumber(btlOptions.money, -7, &small, btlResultDigitUv, SCALE);
+    BtlDrawNumber(btlSaveStatus.money, -7, &small, btlResultDigitUv, SCALE);
 
     njSetTexture(btlResultPortraitTexList);
     scale.unkC = 0;

@@ -69,7 +69,7 @@ typedef struct {
 
 extern Panel00134C80 btlIpPanels[];
 extern Unit00134C80 btlUnits[];
-extern Shared00134C80 btlRageGaugeView;
+extern Shared00134C80 btlRageLight;
 extern s32 btlFrameCount;
 extern u8 btlFxTexList;
 extern void *btlMenuTexList;
@@ -84,7 +84,7 @@ extern u8 ipPanelHpDigits;
 extern u32 UtilHsvToRgb(s32, f32, f32);
 extern void BtlDrawNumber(s32, s32, f32 *, void *, f32);
 extern void BtlSpriteDraw(Style00134C80 *, Frame00134C80 *, f32, f32, f32);
-extern void IpAuraEdge(Vertex00134C80 *, f32, Panel00134C80 *, f32);
+extern void IpRagePanelRim(Vertex00134C80 *, f32, Panel00134C80 *, f32);
 
 #define SetTexture  (*(void (**)(void *))njSetTextureSlot)
 #define DrawQuad    (*(s32 (**)(Quad00134C80 *, f32))njDrawQuadTextureSlot)
@@ -237,17 +237,17 @@ void IpStatusPanelsDraw(void) {
     for (i = 0, panel = btlIpPanels, unit = btlUnits; i < 4; i++, panel++, unit++) {
         if (unit->state >= 2 && panel->state >= 0x10 && unit->models->id == 3) {
             v[0].z = v[1].z = v[2].z = v[3].z = 0.3846154f;
-            switch (btlRageGaugeView.state) {
+            switch (btlRageLight.state) {
             case 0:
                 for (j = 0; j < 2; j++) {
-                    at = btlRageGaugeView.scroll + (f32) j * 4.0f;
+                    at = btlRageLight.scroll + (f32) j * 4.0f;
                     if (8.0f < at) {
                         at -= 8.0f;
                     }
-                    colour = UtilHsvToRgb((s32) ((0.9f - btlRageGaugeView.level * 0.8f + njSin(btlFrameCount << 8) * 0.1f) * 45056.0f + 1024.0f),
+                    colour = UtilHsvToRgb((s32) ((0.9f - btlRageLight.level * 0.8f + njSin(btlFrameCount << 8) * 0.1f) * 45056.0f + 1024.0f),
                                            1.0f, 0.75f);
                     v[2].colour = v[3].colour = colour;
-                    IpAuraEdge(&v[2], at, panel, btlRageGaugeView.level * 0.6f);
+                    IpRagePanelRim(&v[2], at, panel, btlRageLight.level * 0.6f);
                     left = 3.0f;
                     do {
                         v[0] = v[2];
@@ -268,64 +268,64 @@ void IpStatusPanelsDraw(void) {
                         v[2].colour = (v[2].colour & 0xFFFFFF) | ((u32) (alpha * 4278190080.0f) & 0xFF000000);
                         v[3].colour = (v[3].colour & 0xFFFFFF)
                                       | ((u32) (alpha * 4278190080.0f * alpha * alpha * alpha) & 0xFF000000);
-                        IpAuraEdge(&v[2], at, panel, btlRageGaugeView.level * 0.6f);
+                        IpRagePanelRim(&v[2], at, panel, btlRageLight.level * 0.6f);
                         DrawStrip(v, 4, 1);
                     } while (0.0f < left);
                 }
                 break;
             case 1:
-                stretch = btlRageGaugeView.level * btlRageGaugeView.level * 12.0f;
+                stretch = btlRageLight.level * btlRageLight.level * 12.0f;
                 v[1].colour = v[3].colour = 0xFFFFFF;
                 v[0].colour = v[2].colour = 0xC0FFFF00;
-                IpAuraEdge(&v[2], 7.0f, panel, stretch);
+                IpRagePanelRim(&v[2], 7.0f, panel, stretch);
                 for (j = 0; j < 8; j++) {
                     v[0] = v[2];
                     v[1] = v[3];
-                    IpAuraEdge(&v[2], (f32) j, panel, stretch);
+                    IpRagePanelRim(&v[2], (f32) j, panel, stretch);
                     DrawStrip(v, 4, 1);
                 }
-                stretch = btlRageGaugeView.level * btlRageGaugeView.level * btlRageGaugeView.level * btlRageGaugeView.level * 12.0f;
-                IpAuraEdge(&v[2], 7.0f, panel, stretch);
+                stretch = btlRageLight.level * btlRageLight.level * btlRageLight.level * btlRageLight.level * 12.0f;
+                IpRagePanelRim(&v[2], 7.0f, panel, stretch);
                 for (j = 0; j < 8; j++) {
                     v[0] = v[2];
                     v[1] = v[3];
-                    IpAuraEdge(&v[2], (f32) j, panel, stretch);
+                    IpRagePanelRim(&v[2], (f32) j, panel, stretch);
                     DrawStrip(v, 4, 1);
                 }
                 break;
             case 2:
             case 3:
                 v[1].colour = v[3].colour = 0xFF0000;
-                if (btlRageGaugeView.state == 2) {
+                if (btlRageLight.state == 2) {
                     stretch = njSin((btlFrameCount & 0x7F) * 160);
-                    stretch = (stretch + stretch) * btlRageGaugeView.level;
+                    stretch = (stretch + stretch) * btlRageLight.level;
                     v[0].colour = v[2].colour = (((0x80 - (btlFrameCount & 0x7F)) * 0x1FE0000) & 0xFF000000) + 0xFF0000;
                 } else {
-                    stretch = 1.0f - btlRageGaugeView.level;
+                    stretch = 1.0f - btlRageLight.level;
                     stretch = stretch * stretch * 10.0f + 2.0f;
-                    v[0].colour = v[2].colour = ((u32) (btlRageGaugeView.level * 4278190080.0f) & 0xFF000000) + 0xFF0000;
+                    v[0].colour = v[2].colour = ((u32) (btlRageLight.level * 4278190080.0f) & 0xFF000000) + 0xFF0000;
                 }
-                IpAuraEdge(&v[2], 7.0f, panel, stretch);
+                IpRagePanelRim(&v[2], 7.0f, panel, stretch);
                 for (j = 0; j < 8; j++) {
                     v[0] = v[2];
                     v[1] = v[3];
-                    IpAuraEdge(&v[2], (f32) j, panel, stretch);
+                    IpRagePanelRim(&v[2], (f32) j, panel, stretch);
                     DrawStrip(v, 4, 1);
                 }
-                if (btlRageGaugeView.state == 2) {
+                if (btlRageLight.state == 2) {
                     stretch = njSin(((btlFrameCount + 0x30) & 0x7F) * 160);
-                    stretch = (stretch + stretch) * btlRageGaugeView.level;
+                    stretch = (stretch + stretch) * btlRageLight.level;
                     v[0].colour = v[2].colour = (((0x80 - ((btlFrameCount + 0x30) & 0x7F)) * 0x1FE0000) & 0xFF000000) + 0xFF0000;
                 } else {
-                    stretch = 1.0f - btlRageGaugeView.level;
+                    stretch = 1.0f - btlRageLight.level;
                     stretch = stretch * stretch * stretch * stretch * 8.0f + 1.0f;
-                    v[0].colour = v[2].colour = ((u32) (btlRageGaugeView.level * 4278190080.0f) & 0xFF000000) + 0xFF0000;
+                    v[0].colour = v[2].colour = ((u32) (btlRageLight.level * 4278190080.0f) & 0xFF000000) + 0xFF0000;
                 }
-                IpAuraEdge(&v[2], 7.0f, panel, stretch);
+                IpRagePanelRim(&v[2], 7.0f, panel, stretch);
                 for (j = 0; j < 8; j++) {
                     v[0] = v[2];
                     v[1] = v[3];
-                    IpAuraEdge(&v[2], (f32) j, panel, stretch);
+                    IpRagePanelRim(&v[2], (f32) j, panel, stretch);
                     DrawStrip(v, 4, 1);
                 }
                 break;

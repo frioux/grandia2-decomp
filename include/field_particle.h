@@ -161,14 +161,14 @@ extern ParticleEmitter *ParticleEmitterFindById(s32 id);
 extern void ParticleEmitterPrewarm(s32 index, s32 frames);
 extern void ParticleEmitterLoad(EmitterDesc *descs, s32 count);
 
-extern void ParticleAlloc(s32 count);
-extern void ParticleSetCount(s32 count);
-extern ParticleWind *ParticleGet(s32 index);
-extern ParticleWind *ParticleFindById(s32 id);
-extern void ParticleLoad(WindDesc *descs, s32 count);
+extern void ParticleWindAlloc(s32 count);
+extern void ParticleWindSetCount(s32 count);
+extern ParticleWind *ParticleWindGet(s32 index);
+extern ParticleWind *ParticleWindFindById(s32 id);
+extern void ParticleWindLoad(WindDesc *descs, s32 count);
 
 extern void ParticleReset(void);
-extern void ParticleDrawAll(void);
+extern void ParticleUpdateAll(void);
 extern void ParticleDrawQuads(void);
 
 #endif

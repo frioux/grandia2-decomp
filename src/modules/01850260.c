@@ -62,7 +62,7 @@ void func_01850260(s32 a0) {
                     M(s32, a0, 0x54)++;
                 }
             } else {
-                if (BtlUnitApproachTarget(a0)) {
+                if (BtlUnitMoveToTarget(a0)) {
                     M(s32, a0, 0x54)++;
                 }
                 M(s32, a0, 0x6c)--;

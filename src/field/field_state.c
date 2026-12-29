@@ -381,7 +381,7 @@ void FieldPlayFrame(void) {
         FldTreasureSwitchTick();
         ChrTenantUpdate();
         FldMoveCmdGlobalUpdate();
-        ParticleDrawAll();
+        ParticleUpdateAll();
         if (gFieldPlayFrames != 0) {
             SndUpdateEmitters();
         }

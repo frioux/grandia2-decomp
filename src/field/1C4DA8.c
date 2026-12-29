@@ -1,8 +1,5 @@
-/* Parked: score 125. The disc sets k in the block of the first memcpy, just before the call; here it is
- * set before the test. Set in that block it takes the slot of i + 1 (hoisted from the loop over k),
- * which then moves behind the call (335): one more instruction is wanted before the call in the first
- * scheduling pass. */
 #include "common.h"
+#include "slots.h"
 
 typedef struct  {
     f32 x;
@@ -133,6 +130,7 @@ void ShopDrawBuyEquipPage(void) {
     s32 k;
     s32 member;
     s32 change;
+    s32 next;
     sprite.tlist = &gMenuTextTexList;
     sprite.tanim = gShopTextAnim;
     sprite.ang = 0;
@@ -154,11 +152,13 @@ void ShopDrawBuyEquipPage(void) {
     }
     for (i = 0; i < gMenuMemberCount; i++) {
         member = gMenuMembers[i];
-        k = 0;
         if (ItemCanMemberUse(member, gMenuItemLists[(category << 8) + selected]) != 0) {
-            Chara *source = &gMembers[member];
-            ((s32 (*)(void *, void *, s32)) (*((s32 *) 0x1019A0)))(&chara[0], source, 0x6C);
-            ((s32 (*)(void *, void *, s32)) (*((s32 *) 0x1019A0)))(&chara[1], source, 0x6C);
+            Chara *source;
+            next = i + 1; /* matching quirk: used as next - 1 */
+            source = &gMembers[member];
+            k = 0;
+            (*(s32 (**)(void *, void *, s32))memcpySlot)(&chara[0], source, 0x6C);
+            (*(s32 (**)(void *, void *, s32))memcpySlot)(&chara[1], source, 0x6C);
             MemberRecalcStats(&chara[0], 0, 0, 0, 3);
             MemberRecalcStats(&chara[1], 0, 0, 0, 3);
             MemberEquip(&chara[0], -1, 0, 3);
@@ -168,9 +168,11 @@ void ShopDrawBuyEquipPage(void) {
             number.digits = 3;
             number.wide = 0;
             for (; k < 4; k++) {
+                s64 lower = 2; /* matching quirk: 64 bits wide */
+
                 sprite.tlist = &gMenuTexList;
                 sprite.tanim = gMenuDigitAnim;
-                sprite.p.x = (window[4].window.x + 120.0f) + (i * 120);
+                sprite.p.x = (window[4].window.x + 120.0f) + ((next - 1) * 120);
                 sprite.p.y = (window[4].window.y + (k * 24)) + 4.0f;
                 switch (k) {
                     case 0:
@@ -186,7 +188,7 @@ void ShopDrawBuyEquipPage(void) {
                         MenuDrawNumber(chara[0].stats[3], -16.0f, &sprite, 1, 3);
                         break;
                 }
-                sprite.p.x = ((window[4].window.x + 120.0f) + (i * 120)) + 36.0f;
+                sprite.p.x = ((window[4].window.x + 120.0f) + ((next - 1) * 120)) + 36.0f;
                 switch (k) {
                     case 0:
                         number.value = chara[1].stats[0];
@@ -216,7 +218,7 @@ void ShopDrawBuyEquipPage(void) {
                         number.color = 3;
                     } else
                         if (change < 0) {
-                        number.color = 2;
+                        number.color = lower;
                     }
                     MenuDrawNumberEx(&sprite, &number);
                 }

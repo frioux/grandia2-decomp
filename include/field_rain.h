@@ -40,7 +40,7 @@ enum {
     RAIN_SETUP_SIZE = 16
 };
 
-/* and its colours, s32s in the same way for FldRainGetFlags and FldRainSetFlags */
+/* and its colours, s32s in the same way for FldRainGetLook and FldRainSetLook */
 enum {
     RAIN_CAMERA_MODE,  /* 1: the drops move with the camera, 0: they lean with it */
     RAIN_ADDITIVE,

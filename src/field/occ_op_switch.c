@@ -224,7 +224,7 @@ void OccSwitchForward(OccEntry *o) {
             break;
         case OCC_SWITCH_PARTICLE:
             for (i = 0; i <= s->last; i++) {
-                ParticleWind *wind = ParticleGet(s->id + i);
+                ParticleWind *wind = ParticleWindGet(s->id + i);
                 if (wind != NULL) {
                     wind->flags = (s16)wind->flags & ~WIND_ON;
                 }
@@ -395,7 +395,7 @@ void OccSwitchForward(OccEntry *o) {
             break;
         case OCC_SWITCH_PARTICLE:
             for (i = 0; i <= s->last; i++) {
-                ParticleWind *wind = ParticleGet(s->id + i);
+                ParticleWind *wind = ParticleWindGet(s->id + i);
                 if (wind != NULL) {
                     wind->flags |= WIND_ON;
                 }
@@ -586,7 +586,7 @@ void OccSwitchForward(OccEntry *o) {
             break;
         case OCC_SWITCH_PARTICLE:
             for (i = 0; i <= s->last; i++) {
-                ParticleWind *wind = ParticleGet(s->id + i);
+                ParticleWind *wind = ParticleWindGet(s->id + i);
                 if (wind != NULL) {
                     wind->flags ^= WIND_ON;
                 }

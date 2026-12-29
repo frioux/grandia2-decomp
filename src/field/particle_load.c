@@ -102,12 +102,12 @@ void ParticleEmitterLoad(EmitterDesc *descs, s32 count) {
 }
 
 /* and its winds */
-void ParticleLoad(WindDesc *descs, s32 count) {
+void ParticleWindLoad(WindDesc *descs, s32 count) {
     s32 i;
 
-    ParticleSetCount(count);
+    ParticleWindSetCount(count);
     for (i = 0; i < count; i++) {
-        ParticleWind *wind = ParticleGet(i);
+        ParticleWind *wind = ParticleWindGet(i);
         WindDesc *desc = &descs[i];
 
         wind->power = desc->power;

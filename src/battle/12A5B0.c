@@ -12,7 +12,7 @@ typedef struct {
 
 extern f32 btlUnitDustDistance[];
 extern void PtclBtlDustSpawn(s32, Actor0012A5B0 *, f32, f32);
-extern void ActorPushApart(Actor0012A5B0 *, f32 *, f32 *);
+extern void BtlUnitPushApart(Actor0012A5B0 *, f32 *, f32 *);
 extern void BtlUnitMoveClamped(Actor0012A5B0 *, f32, f32);
 
 /* Walks an actor one step towards `angle`, raising dust on the ground. */
@@ -35,7 +35,7 @@ void BtlUnitMoveDir(Actor0012A5B0 *actor, s32 angle, s32 flags, f32 speed) {
     }
     push[0] = push[1] = 0.0f;
     if (flags & 2) {
-        ActorPushApart(actor, &push[0], &push[1]);
+        BtlUnitPushApart(actor, &push[0], &push[1]);
     }
     if (flags & 1) {
         BtlUnitMoveClamped(actor, speed * njSin(angle) + push[0],

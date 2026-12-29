@@ -94,7 +94,7 @@ extern CamScrPath D_249258;       /* the path the point follows */
 extern CamScrPath D_249278;       /* and the eye */
 extern s16 FieldCamGetZoomMode(void);
 extern s32 EvtFlagSetByType(s16, s16, s32);
-extern s32 FldMoveCmdLightPulse(s32 *, f32, f32);
+extern s32 FldMoveCmdCameraShake(s32 *, f32, f32);
 extern FldPath *fldPathTable;
 extern s32 fldPathCount;
 s32 MapPathBuild(FldPath *);
@@ -283,10 +283,10 @@ u32 CamScrExec(u32 state, FieldCamera *camera, s32 *script) {
             EvtFlagSetByType(1, 0xF0, gCamScrPc[1]);
             gCamScrPc += 2;
         } else if (*gCamScrPc == CAM_OP_SHAKE) {
-            FldMoveCmdLightPulse(gCamScrPc + 1, gCamScrPc[5], gCamScrPc[4]);
+            FldMoveCmdCameraShake(gCamScrPc + 1, gCamScrPc[5], gCamScrPc[4]);
             gCamScrPc += 6;
         } else if (*gCamScrPc == CAM_OP_SHAKE_FLOAT) {
-            FldMoveCmdLightPulse(gCamScrPc + 1, CamScrArgFloat(gCamScrPc[5]), CamScrArgFloat(gCamScrPc[4]));
+            FldMoveCmdCameraShake(gCamScrPc + 1, CamScrArgFloat(gCamScrPc[5]), CamScrArgFloat(gCamScrPc[4]));
             gCamScrPc += 6;
         } else if (*gCamScrPc == CAM_OP_PAUSE) {
             if (!(gCamScrFlags & 2)) {
