@@ -1,4 +1,3 @@
-/* score 1420. Float register choice in the capsule case. */
 #include "common.h"
 #include "slots.h"
 
@@ -38,7 +37,10 @@ typedef struct Area {
     s32 rot[3];
     f32 scale[3];
     f32 radius;
-    f32 box[9];
+    union {
+        f32 v[9];
+        f32 corner[2][3];
+    } box;
 } Area;
 
 typedef struct AreaSrc {
@@ -74,11 +76,14 @@ AreaModel *FldObjGet(s32);
 /* Sets the areas up from the map's list of them. */
 void EvtAreaLoad(AreaSrc *src, s32 n) {
     f32 cx, cy, cz;
+    f32 h, r;
+    f32 x, y, z;
     s32 i;
 
     EvtAreaSetCount(n);
     for (i = 0; i < n; i++) {
         AreaSrc *s = &src[i];
+        f32 (**root)(f32) = (f32 (**)(f32))sqrtfSlot; /* matching quirk */
         Area *o = EvtAreaGet(i);
         o->id = i;
         o->kind = 0x10;
@@ -116,55 +121,57 @@ void EvtAreaLoad(AreaSrc *src, s32 n) {
         o->result = 0;
         switch (s->type) {
         case 0: {
-            f32 dx, dy, dz;
-            f32 *b = o->box;
+            f32 *b = o->box.v;
             cx = (s->p1.x + s->p0.x) * 0.5f;
             cy = (s->p1.y + s->p0.y) * 0.5f;
             cz = (s->p1.z + s->p0.z) * 0.5f;
-            dx = s->p0.x - cx;
-            dy = s->p0.y - cy;
-            dz = s->p0.z - cz;
-            o->radius = sqrtf(dx * dx + dy * dy + dz * dz);
+            x = s->p0.x - cx;
+            y = s->p0.y - cy;
+            z = s->p0.z - cz;
+            o->radius = (*root)(x * x + y * y + z * z);
             o->pos[0] = cx;
             o->pos[1] = cy;
             o->pos[2] = cz;
-            o->box[0] = __builtin_fabsf(s->p0.x - s->p1.x);
+            o->box.v[0] = __builtin_fabsf(s->p0.x - s->p1.x);
             b[1] = __builtin_fabsf(s->p0.y - s->p1.y);
             b[2] = __builtin_fabsf(s->p0.z - s->p1.z);
             break;
         }
         case 1: {
-            f32 h = s->h;
             f32 *b;
+            h = s->h;
             cx = (s->p0.x + s->p1.x) * 0.5f;
             cy = (s->p0.y + s->p1.y) * 0.5f + h * 0.5f;
             cz = (s->p0.z + s->p1.z) * 0.5f;
             o->pos[0] = cx;
             o->pos[1] = cy;
             o->pos[2] = cz;
-            b = o->box;
-            o->box[0] = s->p0.x - cx;
+            b = o->box.v;
+            b[0] = s->p0.x - cx;
             b[1] = s->p0.y - cy;
             b[2] = s->p0.z - cz;
             b[3] = s->p1.x - cx;
             b[4] = s->p1.y - cy;
             b[5] = s->p1.z - cz;
             b[6] = s->h;
-            o->radius = sqrtf(o->box[0] * o->box[0] + b[1] * b[1] + b[2] * b[2]);
+            x = o->box.v[0];
+            y = o->box.v[1];
+            z = o->box.v[2];
+            o->radius = (*root)(x * x + y * y + z * z);
             break;
         }
         case 2: {
-            f32 h = s->h;
-            f32 r = s->r;
-            f32 *b = o->box;
+            f32 *b = o->box.v;
+            r = s->r;
+            h = s->h;
             cx = s->p0.x;
             cy = s->p0.y + h * 0.5f;
             cz = s->p0.z;
             o->pos[0] = cx;
             o->pos[2] = cz;
             o->pos[1] = cy;
-            o->radius = sqrtf(r * r + h * 0.25f * h);
-            o->box[0] = 0.0f;
+            o->radius = (*root)(r * r + h * 0.25f * h);
+            o->box.v[0] = 0.0f;
             b[3] = r;
             b[4] = h;
             b[2] = 0.0f;
