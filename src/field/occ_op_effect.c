@@ -1,5 +1,4 @@
 /* Occasion handlers: pulsing alpha, collapsing parts, wipes and rain. */
-#pragma cc 991111-01
 #include "common.h"
 #include "field_occ.h"
 #include "field_gph.h"

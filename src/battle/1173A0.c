@@ -1,7 +1,6 @@
 #include "common.h"
 #include "slots.h"
 /* On its own: built with the other compiler version. */
-#pragma cc 991111-01
 
 typedef struct {
     s32 width;

@@ -1,5 +1,4 @@
-/* Menu: the windows of the memory card page; alone, built with another compiler (cc 991111). */
-#pragma cc 991111-01
+/* Menu: the windows of the memory card page. */
 #include "common.h"
 #include "field_draw.h"
 

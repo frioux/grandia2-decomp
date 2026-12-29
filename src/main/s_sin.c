@@ -1,7 +1,6 @@
 /* Third-party library code (newlib, fdlibm-derived): see THIRD_PARTY.md. */
 #include "common.h"
 #include "fdlibm.h"
-#pragma cc 991111-01
 
 double __kernel_sin(double, double, s32);
 double __kernel_cos(double, double);

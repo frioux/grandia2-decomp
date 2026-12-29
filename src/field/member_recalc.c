@@ -1,5 +1,4 @@
-/* Working out a member's figures; alone, built with another compiler (cc 991111). */
-#pragma cc 991111-01
+/* Working out a member's figures. */
 #include "common.h"
 #include "field_item.h"
 #include "field_member.h"

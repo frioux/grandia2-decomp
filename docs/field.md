@@ -29,7 +29,7 @@ The pieces not listed are still grouped by address or still assembly.
 | `menu_set_skill_page` | 1B2CB8-1B40B0 | menu: the page for setting special skills |
 | `menu_tactics_page` | 1B40B0-1B49E8 | menu: the tactics page |
 | `menu_options_page` | 1B49E8-1B52A0 | menu: the options page, the play time and faces shared by pages |
-| `menu_card_windows` | 1B52A0-1B5D18 | menu: the windows of the memory card page; alone, built with another compiler (cc 991111) |
+| `menu_card_windows` | 1B52A0-1B5D18 | menu: the windows of the memory card page |
 | `menu_card_page` | 1B5D18-1B6FB0 | menu: the memory card page, and drawing whichever page is shown |
 | `field_compass` | 1B6FB0-1B7E90 | the compass, which points at the chosen one of the map's places, and number digits |
 | `evt_msg_tiles` | 1B7E90-1B89F8 | the grid of tiles the frames of event messages are drawn from |
@@ -43,7 +43,7 @@ The pieces not listed are still grouped by address or still assembly.
 | `menu_window` | 1BF028-1BFE08 | the menu's windows: adding, drawing and sliding them |
 | `menu_window_2` | 1C0000-1C01C8 | sliding the menu's windows in and out |
 | `menu_wheel` | 1C01C8-1C1398 | the menu's wheel of pages and the tutorial that drives it |
-| `member_recalc` | 1C9288-1C9B80 | working out a member's figures; alone, built with another compiler (cc 991111) |
+| `member_recalc` | 1C9288-1C9B80 | working out a member's figures |
 | `party_move` | 1CA240-1CEE68 | the party on the map: its own light, vector and node helpers, then moving, ladders and member models |
 | `chr_trail` | 1CEE68-1CF8A8 | the trail of places the leader has been, which the others follow |
 | `area_trigger` | 1CF8A8-1D22F0 | area triggers: the boxes that start events, with this file's helpers |

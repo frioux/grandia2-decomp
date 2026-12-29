@@ -24,8 +24,6 @@ void thDrawSystemInit(void) {
     thTexInit();
 }
 
-#pragma cc 991111-01
-
 typedef struct {
     f32 x, y, z;
     f32 u, v;

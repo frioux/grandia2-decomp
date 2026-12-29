@@ -12,8 +12,6 @@ void njPitchCameraInterest(void) {
     scePrintf(D_003FC9B8);
 }
 
-#pragma cc 991111-01
-
 typedef struct  {
     f32 x;
     f32 y;

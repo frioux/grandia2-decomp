@@ -1,6 +1,5 @@
 /* The opening of a battle: the phase that waits for the loading, and its camera shots. */
 #pragma oldas
-#pragma cc 991111-01
 #include "common.h"
 #include "battle.h"
 #include "btl_unit.h"

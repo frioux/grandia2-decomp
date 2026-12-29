@@ -8,7 +8,6 @@
 #include "slots.h"
 #include "field_pad.h"
 
-#pragma cc 991111-01
 #define fabsf __builtin_fabsf
 
 typedef struct {

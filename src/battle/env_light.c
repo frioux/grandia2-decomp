@@ -1,5 +1,4 @@
 /* The lights of the battle: the sun, the ground light and sixteen point lights, which of them what is drawn next gets, and the darkening of the field; with the debug menu's page for them. */
-#pragma cc 991111-01
 #include "common.h"
 #include "slots.h"
 #include "btl_env.h"

@@ -20,8 +20,7 @@ extern Table gMenuCardUnused;
 extern s32 gMenuCardStep;
 extern s32 gMenuMemberCount;
 extern s32 gMenuMembers[];
-extern s32 gMenuFrame;
-extern volatile s32 gMenuFrame;
+extern volatile s32 gMenuFrame; /* MenuDrawPage matches only with it volatile */
 extern u16 gMenuPage;
 extern NJS_TEXANIM gMenuColumnCell[];
 extern NJS_TEXANIM gMenuDigitAnim[];
