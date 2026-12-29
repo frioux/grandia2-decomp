@@ -294,7 +294,7 @@ static int module_skew(const char *func) {
 }
 
 static int rodata_base(const struct object *ob, char **funcs, int nfunc, uint32_t *base) {
-    uint32_t found[32];
+    uint32_t found[32], first[32], last[32];
     int votes[32], n = 0;
     for (int fi = 0; fi < nfunc; fi++) {
         struct target *t = find_target(funcs[fi]);
@@ -320,8 +320,11 @@ static int rodata_base(const struct object *ob, char **funcs, int nfunc, uint32_
             uint32_t disc = ((t->words[h] & 0xFFFF) << 16) + (int16_t)(t->words[l] & 0xFFFF);
             int k = 0;
             while (k < n && found[k] != disc - ours) k++;
-            if (k == n && n < 32) found[n] = disc - ours, votes[n++] = 0;
-            if (k < n) votes[k]++;
+            if (k == n && n < 32) found[n] = disc - ours, first[n] = last[n] = ours, votes[n++] = 0;
+            if (k == n) continue;
+            votes[k]++;
+            if (ours < first[k]) first[k] = ours;
+            if (ours > last[k]) last[k] = ours;
         }
         free(map);
     }
@@ -331,7 +334,7 @@ static int rodata_base(const struct object *ob, char **funcs, int nfunc, uint32_
     /* constants before a jump table: 8 lower than what is after it means the
      * piece starts 8 past a 16-byte boundary and the table needs its padding */
     for (int k = 0; best >= 0 && k < n; k++)
-        if (found[k] % 16 == 8 && found[best] == found[k] + 8) best = k;
+        if (found[k] % 16 == 8 && found[best] == found[k] + 8 && last[k] < first[best]) best = k;
     if (best >= 0) *base = found[best];
     return best >= 0;
 }

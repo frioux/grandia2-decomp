@@ -108,8 +108,6 @@ void func_0013E8F8(void) {
             s32 first;
             s32 last;
             s8 *held;
-            s32 *list;
-            s32 *count;
 
             switch (D_001703C8.page) {
             case 0:
@@ -133,8 +131,6 @@ void func_0013E8F8(void) {
             s32 first;
             s32 last;
             s8 *held;
-            s32 *list;
-            s32 *count;
 
             switch (D_001703C8.page) {
             case 2:

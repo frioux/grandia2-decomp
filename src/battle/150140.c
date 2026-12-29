@@ -48,14 +48,12 @@ extern s32 D_001661AC;
 
 void func_00150140(View *view, Track *track) {
     Vec spot;
-    Actor *actor;
     f32 t;
     f32 ease;
     f32 rest;
     f32 wave;
     f32 length;
     f32 blend;
-    f32 weight;
     if (track->done == 0) {
         spot = track->actor->position;
         spot.x += Sin(track->actor->angle) * 10.0f;

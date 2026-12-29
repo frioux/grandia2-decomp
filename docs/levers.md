@@ -50,6 +50,7 @@ in the source:
 | Kept out | Evidence |
 | --- | --- |
 | float divides and square roots, which also get two `nop`s in front | none of the 442 on the disc is in a slot |
+| ... and where the instruction before the divide could go into a call's slot, it does | `func_0013D898`: `add.s`, divide, `jal`, `mul.s` in the slot |
 | `cvt.s.w`, `cvt.w.s`, `trunc.w.s`, after `mtc1` or not | none of the 2770 conversions on the disc is in a slot |
 | `ei` | game code needs it; the only 3 of 48 in a slot are in Sony's library code (`libkernl`), which this rule would not match |
 | the store of what a `cvt.w.s` just converted (`p->count = (s32)x;`) | none of the 31 on the disc that stand next to a branch is in its slot, and in two places the slot is empty |

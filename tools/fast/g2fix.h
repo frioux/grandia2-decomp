@@ -175,6 +175,25 @@ static int is_branch(const char *line, int likely) {
     return 1;
 }
 
+/* Whether two instructions, plain ones on registers, can change places: neither
+ * writes a register that the other names. A store or a comparison is not plain. */
+static int independent(const char *a, const char *b) {
+    static const char *const plain[] = {"add.s", "sub.s", "mul.s", "mov.s", "neg.s", "abs.s", "addu", "subu", "and", "or", "xor", "move", "sll", "srl", "sra"};
+    size_t n = a[0] == '\t' ? strcspn(a + 1, "\t\n") : 0;
+    int found = 0;
+    for (size_t i = 0; i < sizeof plain / sizeof *plain; i++) found |= strlen(plain[i]) == n && !strncmp(a + 1, plain[i], n);
+    if (!found) return 0;
+    const char *lines[] = {a, b};
+    for (int i = 0; i < 2; i++) {
+        const char *reg = strchr(lines[i], '$'), *other = lines[!i], *stop = strchr(other, '\n');
+        size_t len = reg ? strcspn(reg, ",\n") : 0;
+        if (!len || !stop) return 0;
+        for (const char *at = other; (at = memchr(at, '$', stop - at)); at++)
+            if (!strncmp(at, reg, len) && strcspn(at, ",)\n") == len) return 0;
+    }
+    return 1;
+}
+
 /* whether a line of `code` is exactly `mark` */
 static int marked(const char *code, const char *mark) {
     size_t n = strlen(mark);
@@ -195,7 +214,8 @@ static int volatile_slots_marked(const char *code) {
  * and square root: every one on the disc (all seven files) has them, even two
  * divides in a row, a workaround for the R5900's divide unit. A float
  * instruction gcc itself put in a slot goes back in front of its branch (a
- * branch-likely annuls its slot, so those are left alone). The later compiler
+ * branch-likely annuls its slot, so those are left alone), and the instruction
+ * before it takes the slot of a call if it can. The later compiler
  * (`later`) writes the two nops itself. Returns the new text. */
 static char *slot_rules(char *text, size_t *len, int volatile_slots, int later) {
     static const char open[] = "\t.set\tnoreorder\n\t.set\tnomacro\n";
@@ -215,10 +235,13 @@ static char *slot_rules(char *text, size_t *len, int volatile_slots, int later) 
             const char *slot = branch < end ? memchr(branch, '\n', end - branch) : NULL;
             const char *after = slot ? memchr(slot + 1, '\n', end - slot - 1) : NULL;
             if (after && is_branch(branch, 0) && no_slot(slot + 1)) {
+                int call = !strncmp(branch, "\tjal\t", 5) && branch[5] != '$';
+                size_t moved = call && independent(before, slot + 1) ? line - before : 0;
+                if (moved) fseek(f, -(long)moved, SEEK_CUR);
                 if (!later && is_divide(slot + 1)) fputs("\tnop\n\tnop\n", f);
                 fwrite(slot + 1, 1, after - slot, f);
                 fwrite(line, 1, slot + 1 - line, f);
-                fputs("\tnop\n", f);
+                moved ? fwrite(before, 1, moved, f) : fputs("\tnop\n", f);
                 line = after + 1;
                 before = "";
                 stays = ei = 0;

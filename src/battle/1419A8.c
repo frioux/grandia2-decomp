@@ -181,8 +181,6 @@ void func_001419A8(void) {
     Vertex v[6];
     Rgba rgba;
     f32 off;
-    f32 x;
-    f32 y;
     s32 color;
     Uv *uv;
 

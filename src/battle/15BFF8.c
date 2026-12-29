@@ -35,8 +35,6 @@ extern void func_0011A2C8(Actor *, s32);
 s32 func_0015BFF8(Actor *actor, s32 category) {
     f32 roll;
     s32 count;
-    Actor *target;
-    Move *move;
     s32 i;
     if (((actor->status & 0x20) || (actor->kind < 700)) || (actor->flags & 0x800)) {
         return 0;

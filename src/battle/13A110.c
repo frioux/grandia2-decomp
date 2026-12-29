@@ -111,7 +111,6 @@ extern void func_0015A8C0(Actor *);
 
 void func_0013A110(void) {
     Move *move;
-    u8 *data;
     s32 range;
     s32 result;
 

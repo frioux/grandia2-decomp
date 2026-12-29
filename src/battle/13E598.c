@@ -58,8 +58,6 @@ extern s32 D_001703C8;
 
 void func_0013E598(void) {
     Menu *menu = D_001703C0;
-    s32 c;
-    s32 d;
     s32 i;
     s32 k;
     s32 r;

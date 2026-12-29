@@ -71,7 +71,6 @@ static inline s32 ReadWord(Tutorial *t) {
 /* Runs the tutorial's script up to the next point it has to wait. */
 void TutorialStep(void) {
     Tutorial *t = gTutorial;
-    u8 *script;
 
     for (;;) {
         switch (*t->script) {

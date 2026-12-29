@@ -40,7 +40,6 @@ extern Menu *D_001703C0;
 void func_0013EE38(void) {
     Menu *menu = D_001703C0;
     s32 *list;
-    s32 count;
     s32 end;
     s32 i;
 
