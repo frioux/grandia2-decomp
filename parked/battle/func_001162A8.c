@@ -1,4 +1,5 @@
-/* Parked: score 25. 480 and 380 are in each other's float register in the first quad of state 2. */
+/* Parked: score 25. 480 and 380 are in each other's float register in the first quad of state 2; no order of its ten
+ * stores tried (66,000 at random) and no chain of equal ones changes that. */
 #include "common.h"
 #include "slots.h"
 

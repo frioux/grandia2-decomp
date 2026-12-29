@@ -552,3 +552,15 @@ the first group before anything else.
 | a product computed in both arms of a `?:` | the `?:` is a factor: `(speed * 9.6f) * (cond ? a : b)` (`BtlUnitApproachTarget`) |
 | the same `unit << 7` computed twice | a variable in the first part, `walk->unit` read again in the later one (`UnitHiddenNodeSet`) |
 | `sw zero` ahead of a group of float stores | the field is an `f32` cleared with `0.0f`; the struct copied from is `const` (`func_001215C0`) |
+| a scheduling barrier where there is no code, registers of the values used there exchanged | an `if` whose two arms are the same (`if (flags & X) { A } else { A }`, a slip in the source): they are merged, but the block's edge and the doubled use counts stay (`func_001198A0`) |
+| one extra register copy of a pointer just returned | a chain: `spark = group->sparks[i] = Alloc();` (`PtclBtlDustSpawn`) |
+| all of a function's stores of `s32` before the loads of the slots called next | every slot read as an `s32`, also `njSin`, `njSqrt`, `acosf` and `atan2f`; each `case` and loop its own locals (`PtclBtlDustSpawn`, `BtlCamProcMotion`) |
+| only one slot's pointer in `v1` instead of `v0`, and its own return type does not matter | the call *after* it: one of the plain ones around it reads its slot as `s32` or returns one (`BtlCamProcMotion`) |
+| a pointer set before the call that comes ahead of the loop using it | set by a statement of its own there (`unit = btlUnits; n = 16; Free(&wall);`), not in the `for` (`BtlPathDebugDraw`) |
+| a list's pointer loaded again in every turn | its items are written through a union, such as `NJS_COLOR` (`BtlPathDebugDraw`) |
+| a cursor stored before the item it gave | `value = *cursor; cursor++; list[i].x = value;` (`EnvStageLoad`) |
+| the constants, loads and stores of a drawn rectangle in another order | the natural orders first: `u0, u1, v0, v1` for the texture and `x0, y0, x1, y1` for the place, in every rectangle (`IpStatusPanelsDraw`, 3226 to 1279 with little else) |
+| the arguments of a call set up in another order | the parameter order may mix floats and integers: `(out, time, frame, stretch)` compiles to the same callee as `(out, frame, time, stretch)` but not to the same caller (`IpStatusPanelsDraw`) |
+| a store that waits behind the next call's arguments, after an `if`/`else` that computes the value | store in both arms rather than through a variable: the merged tail stays in its own block (`IpStatusPanelsDraw`) |
+| two spilled counters in each other's stack slot | the order of their declarations (`IpStatusPanelsDraw`) |
+| a copy of a base register ahead of one of two equal wait loops | open (`BtlMainLoop`): `-da` shows gcse put an instruction between the other loop's start note and its label, so the loop pass calls it "phony" and hoists nothing. On the disc both are like that |
