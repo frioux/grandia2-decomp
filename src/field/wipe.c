@@ -91,6 +91,7 @@ void WipeUpdate(void) {
         gphWipe.active = 0;
         return;
     }
+    /* WIPE_SHATTER has no case, so its wipe is never drawn (looks unintended) */
     switch (type) {
     case WIPE_DIAGONAL:
         WipeDrawDiagonal(&gphWipe);
@@ -384,7 +385,8 @@ void GphWipeShatterDraw(GphWipe *wipe) {
         if (gGphWipeShards == NULL) {
             gGphWipeShards = FieldHeapAlloc(672 * sizeof(Shard));
         }
-        /* the points' cursor serves for the shards too */
+        /* matching quirk: the points' cursor serves for the shards too; a Shard cursor of its own did not
+         * match, stepped by ++, by two or after each call */
         p = (f32 *) gGphWipeShards;
         for (j = 0; j < SHARD_ROWS; j++) {
             for (i = 0; i < SHARD_COLUMNS; i++) {

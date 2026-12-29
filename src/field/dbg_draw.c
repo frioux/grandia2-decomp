@@ -11,7 +11,8 @@
 #include "field_model.h"
 #include "ninja.h"
 
-/* NJS_POINT3COL, with a count the compiler does not move past other stores */
+/* matching quirk: NJS_POINT3COL, with a count the compiler does not move past other stores; with the
+ * plain type none of 64 places for the stores of the count matched DbgDrawBox */
 typedef struct {
     NJS_VECTOR *p;
     NJS_COLOR *col;

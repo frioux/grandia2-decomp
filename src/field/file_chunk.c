@@ -107,7 +107,8 @@ void FilePof0Apply(s32 *base, u8 *p, s32 size) {
         return;
     }
     end = p + size;
-    /* a goto, for the compiler takes the switch's constants out of a loop */
+    /* matching quirk: a goto, for the compiler takes the switch's constants out of a loop; while, do and for
+     * did not match, 18 forms */
 loop:
     if (p < end) {
         switch (code & 0xC0) {

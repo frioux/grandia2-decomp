@@ -8,6 +8,7 @@
 #include "field_parts.h"
 #include "field_msg.h"
 #include "slots.h"
+#include "sys_vars.h"
 #include "field_obj.h"
 #include "field_gph.h"
 #include "ninja.h"
@@ -22,9 +23,6 @@
 #define CTRL_CONSTANT_BLACK 0x810
 #define CTRL_CONSTANT_LIGHT 0x820
 #define CTRL_CONSTANT_ALL   0x830
-#define njControl3DFlags (**(s32 **)0x102034)
-
-/* bits of a node's command */
 
 /* turned on around the chunks of nodes with these draw modes, and off again */
 #define CTRL_NODE_SPECIAL 0x40200000

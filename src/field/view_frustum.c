@@ -7,6 +7,7 @@
 #include "field_camera.h"
 #include "field_node.h"
 #include "slots.h"
+#include "sys_vars.h"
 
 #define fabsf __builtin_fabsf
 
@@ -35,8 +36,8 @@ void ViewFrustumUpdate(void) {
     width = gFieldDisplay.screen.w * 0.5f - 15.0f;
     height = gFieldDisplay.screen.h * 0.5f - 18.0f;
     zoom = gFieldDisplay.zoomed.dist;
-    gViewScreenScaleX = **(f32 **) 0x102020;
-    gViewScreenScaleY = **(f32 **) 0x102024;
+    gViewScreenScaleX = njAspectX;
+    gViewScreenScaleY = njAspectY;
     width /= gViewScreenScaleX;
     height /= gViewScreenScaleY;
     width /= zoom;
