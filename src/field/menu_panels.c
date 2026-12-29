@@ -1,17 +1,64 @@
+/* The member panels beside the menu pages: showing and moving them. */
 #include "common.h"
 #include "field_draw.h"
 
 /* one of the four member panels that slide on and off the screen */
 typedef struct {
-    u32 state; /* MENU_PANEL_* */
+    u32 state;
     s32 unk4;
     s32 timer;
     f32 alpha;
     NJS_POINT2 pos;
-    NJS_POINT2 from; /* where the running slide began */
+    NJS_POINT2 from;
 } MenuPanel;
 
+extern s32 gMenuMemberPanelFlags;
 extern MenuPanel gMenuMemberPanels[4];
+
+void MenuMemberPanelsMove(void);
+
+/* all four off the screen */
+void MenuMemberPanelsInit(void) {
+    s32 i;
+
+    gMenuMemberPanelFlags = 0x101E;
+    for (i = 0; i < 4; i++) {
+        gMenuMemberPanels[i].state = 0;
+        gMenuMemberPanels[i].unk4 = 1;
+    }
+    MenuMemberPanelsMove();
+}
+
+/* shows the panels with a nonzero argument; 0x1000 of the flags hides them */
+void MenuMemberPanelsShow(s32 arg0) {
+    if (arg0 == 0) {
+        gMenuMemberPanelFlags |= 0x1000;
+        return;
+    }
+    gMenuMemberPanelFlags &= 0xFFF;
+}
+
+/* sets one panel's state, or all four's with slot 4; a new state restarts the slide */
+void MenuMemberPanelSetState(s32 slot, s32 state, s32 value) {
+    MenuPanel *entry;
+    s32 i;
+
+    if (slot < 4) {
+        entry = &gMenuMemberPanels[slot];
+        i = 3;
+    } else {
+        i = 0;
+        entry = gMenuMemberPanels;
+    }
+    for (; i < 4; i++, entry++) {
+        if (entry->state != state) {
+            entry->state = state;
+            entry->timer = 0;
+            entry->from = entry->pos;
+        }
+        entry->unk4 = value;
+    }
+}
 
 /* steps the panels' slides */
 void MenuMemberPanelsMove(void) {
