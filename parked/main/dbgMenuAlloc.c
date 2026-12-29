@@ -1,4 +1,4 @@
-/* score 910: the disc keeps a separate copy of the entry pointer for each field. */
+/* score 950: the disc keeps a separate copy of the entry pointer for each field. */
 #include "common.h"
 
 typedef struct Menu {

@@ -1,4 +1,4 @@
-/* score 977: the disc keeps fewer saved registers in the walk over the heap. */
+/* score 120: the registers of the first loop (block address, index, last). */
 #include "common.h"
 
 typedef struct {

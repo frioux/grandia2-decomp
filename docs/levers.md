@@ -268,6 +268,22 @@ only then look at what is left.
 | a temporary shared by both arms of an `if` | a local of the function, set in each arm, not one per arm |
 | `return` value set up in each branch | written out there; no `goto fail` and no `if` around the whole body |
 | one of two identical shifts done twice | bit-field stores beside a plain `s32` temporary (`sceGsSetDefDBuff`) |
+| all of a GS/VIF packet's stores before a later reload of a flag, its constants loaded early | the packet's entry is a union, `union { u64 d[2]; u32 w[4]; }`, stored through member access (`thEntrySendGsState`, `thSprite3DEntry`) |
+| a value from outside loaded in the delay slot of a loop's first test | a local set just before the `while` (`thTexLoadImage`) |
+| a loop tested at the top with a jump back, ours rotated | `if (more) { ... } else { break; }`, not `if (!more) break;` (`thTransDraw`, `thHeapFree`) |
+| the reverse, a call and a two-armed test at a loop's bottom | the comma form in the condition: `while (n = f(), big ? n < 8 : n < 2)` (`sdPrepare`) |
+| `sll 6; addiu 64` beside a separate `sll 6` | `(col * 4 + 4) << 4` (`dbgFontPutChar`) |
+| the address of a table's record copied to a register per field | `table[i].field` in every statement, and the block written out in both arms of an `if` (`__th_get_multilight1_pt`, `mcGetDiskInfo`) |
+| a loop that starts again from a pointer kept, although the code before it stepped a copy | the loop indexes: `buf[n + k].z = z;` (`thScrollMapVertices`) |
+| `mov.s` copies at a loop's top | read and write memory, not a local: `(v - 1)->y -= 5.12f; d = (v - 1)->y - v->y;` (`njCnkWrapTexCoord`) |
+| spill slots from 16 where the disc has 8 | two scalars passed by address, `f32 x, y;`, not a struct: a struct's slot is rounded up to 16. Slots are handed out in the order of the declarations (`thScrollMapVertices`) |
+| locals passed by address, loaded again after a store or kept over it | separate scalars or a struct on the stack: only the struct's fields may be changed by a store through a pointer (`mcGetDiskInfo`) |
+| two address constants hoisted, one computed from the other (`addiu a0,v0,-16`) | both are offsets of one symbol, not two externs: `sndBankHdr + 0x10`, `sndBankHdr + 0x800` (`sdPrepare`, `sdPumpBankLoad`) |
+| a value in the wrong saved register although all else matches | one variable used for two things: a sector number and later a loop's counter (`sdPrepare`), the title's row and later the indent (`dbgMenuDraw`) |
+| `move s0, v0` after a call and then only `s0` used | the result goes into a variable the function already used for something else (`fsReadTree`, parked) |
+| a block that leaves a loop placed after the last `case` | `goto label;`, and `label: f(); return 0;` there; written inside the loop it goes after an earlier barrier (`sdPrepare`) |
+| an initial value set in the delay slot of the test that skips the block | not set beforehand but in each `else` (`mcGetDiskInfo`) |
+| one of two loop counters zeroed after the loop's entry test | `i = 0; if (i < n) { for (row = 0; i < n; i++, row++) ...` (`dbgMenuDraw`) |
 
 The word-at-a-time string routines (`strlen`, `strcpy`, `memchr`, `memcpy`,
 `memset`, `strcmp` and the rest) are probably not output of this compiler: they start on

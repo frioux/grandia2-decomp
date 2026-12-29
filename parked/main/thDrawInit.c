@@ -1,4 +1,4 @@
-/* score 2135: the order of the stores, and 12 bytes of addresses. */
+/* score 1105: the order of the first 26 stores, and where njCnkDiffuseColor is stored. */
 #include "common.h"
 
 extern s32 njControl3DFlags[];
