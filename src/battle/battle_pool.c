@@ -3,7 +3,6 @@
 #include "slots.h"
 #include "btl_options.h"
 
-#define PRINT (*(void (**)(s32, const char *))njPrintSlot)
 
 typedef struct {
     s32 index;
@@ -33,7 +32,7 @@ void BattlePoolFreeAll(void) {
         void *block = *slot++;
 
         if (block != 0) {
-            (*(s32 (**)(void *))memFreeSlot)(block);
+            memFree(block);
         }
     }
 }
@@ -47,11 +46,11 @@ void *BattleAlloc(s32 size) {
     s32 entry;
     s32 i;
 
-    btlPoolBlocks[btlPoolFirstFree] = ((void *(*)(s32))*(s32 *)memAllocSlot)(size + 0x20);
+    btlPoolBlocks[btlPoolFirstFree] = (void *)memAlloc(size + 0x20);
     if (btlPoolBlocks[btlPoolFirstFree] == NULL) {
         for (;;) {
             if (btlSaveStatus.SAVE_DEBUG & SAVE_DEBUG_ALLOWED) {
-                ((void (*)(s32, char *))*(s32 *)njPrintSlot)(0x10007, STR_00166468);
+                njPrint(0x10007, STR_00166468);
             }
             njWaitVSync();
         }
@@ -67,7 +66,7 @@ void *BattleAlloc(s32 size) {
     if (i >= 0x200) {
         for (;;) {
             if (btlSaveStatus.SAVE_DEBUG & SAVE_DEBUG_ALLOWED) {
-                ((void (*)(s32, char *))*(s32 *)njPrintSlot)(0x10007, STR_00166480);
+                njPrint(0x10007, STR_00166480);
             }
             njWaitVSync();
         }
@@ -87,7 +86,7 @@ void BattleFree(void *data) {
         if (block != btlPoolBlocks[index]) {
             while (1) {
                 if (btlSaveStatus.SAVE_DEBUG & SAVE_DEBUG_ALLOWED) {
-                    PRINT(0x10007, dbgBattleFreeTitleText);
+                    njPrint(0x10007, dbgBattleFreeTitleText);
                 }
                 njWaitVSync();
             }

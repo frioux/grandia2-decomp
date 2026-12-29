@@ -18,7 +18,7 @@ s32 FieldAfsGetState(s32);
 void MenuLoadPalettes(void) {
     Palette palette;
     s32 i;
-    (*((void (**)(s32)) njSetPaletteModeSlot))(6);
+    njSetPaletteMode(6);
     if ((gSaveData[0x53E] & 0xF) != 2) {
         for (i = 0; i < 2; i++) {
             u8 *buffer = gFieldWorkBuffer;

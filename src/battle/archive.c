@@ -151,7 +151,7 @@ void *ArchiveReadAsync(s32 archive, s32 entry, void *buffer) {
 
     if (btlAbortStatus >= 0) {
         if (btlReadFile == 0) {
-            btlReadFile = (*(void *(**)(s32, s32))afsOpenSlot)(archive, entry);
+            btlReadFile = (void *)afsOpen(archive, entry);
             btlReadSectors = 0;
         } else if (btlReadSectors <= 0) {
             btlReadSectors = afsGetSectors(btlReadFile);

@@ -339,7 +339,7 @@ void BattleLoad(void) {
             font.unk6 = 0;
             font.unk8 = 0;
             font.unkA = 0x100;
-            (*(void (**)(s32))njSetPaletteModeSlot)(6);
+            njSetPaletteMode(6);
             ((s32 (*)(s32, s16, void *)) * (s32 *)njSetPaletteDataSlot)(0, font.unkA, font.data);
             {
                 Image *image = images;
@@ -347,14 +347,14 @@ void BattleLoad(void) {
                 s32 i;
 
                 for (i = 0; i < 5; i++, texture++, image++) {
-                    ((s32 (*)(void *, void *, s32, s32, s32)) * (s32 *)njSetTextureInfoSlot)(
+                    njSetTextureInfo(
                         image, PackEntry(btlWorkBuffer, i + 1), 0, 0, 0);
                     flags = njLoadPvrHeader(&header, &magic, image->name);
                     if (flags != 0) {
                         flags -= 2;
                         *flags |= 0x8000;
                     }
-                    ((s32 (*)(void *, void *, s32, s32)) * (s32 *)njSetTextureNameSlot)(texture, image, 0, 0x40000000);
+                    njSetTextureName(texture, image, 0, 0x40000000);
                 }
             }
             D_1708F0.names = D_1708B0;
@@ -513,14 +513,14 @@ void BattleLoad(void) {
         s32 i;
 
         for (i = 0; i < 0x2B; i++, texture++, image++) {
-            ((s32 (*)(void *, void *, s32, s32, s32)) * (s32 *)njSetTextureInfoSlot)(
+            njSetTextureInfo(
                 image, PackEntry(btlWorkBuffer, i), 0, 0, 0);
             flags = njLoadPvrHeader(&header, &magic, image->name);
             if (flags != 0) {
                 flags -= 2;
                 *flags |= 0x8000;
             }
-            ((s32 (*)(void *, void *, s32, s32)) * (s32 *)njSetTextureNameSlot)(texture, image, 0, 0x40000000);
+            njSetTextureName(texture, image, 0, 0x40000000);
         }
         btlFlareTexList.names = D_170450;
         btlFlareTexList.count = 0x2B;
@@ -560,14 +560,14 @@ void BtlLoadCommonPictures(void) {
             s32 i;
 
             for (i = 0; i < 25; i++, name++, info++) {
-                ((s32 (*)(TexInfo *, u8 *, s32, s32, s32)) * (s32 *)njSetTextureInfoSlot)(
+                njSetTextureInfo(
                     info, PackEntry(btlWorkBuffer, i + 40), 0, 0, 0);
                 flags = njLoadPvrHeader(&firstPvr, &data, info->header);
                 if (flags != 0) {
                     flags -= 2;
                     *flags |= 0x8000;
                 }
-                ((s32 (*)(TexName *, TexInfo *, s32, s32)) * (s32 *)njSetTextureNameSlot)(name, info, 0, 0x40000000);
+                njSetTextureName(name, info, 0, 0x40000000);
             }
         }
             btlFxTexList.names = D_170658;
@@ -579,7 +579,7 @@ void BtlLoadCommonPictures(void) {
             if (btlPictureIndex < 25) {
                 firstList.count = 1;
                 firstList.names = &D_170658[btlPictureIndex];
-                ((s32 (*)(BtlTexList *)) * (s32 *)njLoadTextureSlot)(&firstList);
+                njLoadTexture(&firstList);
                 btlPictureIndex++;
             } else {
                 btlPictureStep = 1;
@@ -598,14 +598,14 @@ void BtlLoadCommonPictures(void) {
             s32 i;
 
             for (i = 0; i < 16; i++, name++, info++) {
-                ((s32 (*)(TexInfo *, u8 *, s32, s32, s32)) * (s32 *)njSetTextureInfoSlot)(
+                njSetTextureInfo(
                     info, PackEntry(btlWorkBuffer, 39), 0, 0, 0);
                 flags = njLoadPvrHeader(&firstList, &data, info->header);
                 if (flags != 0) {
                     flags -= 2;
                     *flags |= 0x8000;
                 }
-                ((s32 (*)(TexName *, TexInfo *, s32, s32)) * (s32 *)njSetTextureNameSlot)(name, info, 0, 0x40000000);
+                njSetTextureName(name, info, 0, 0x40000000);
             }
         }
             btlShadowTexList.names = D_170788;
@@ -617,7 +617,7 @@ void BtlLoadCommonPictures(void) {
             if (btlPictureIndex < 16) {
                 secondList.count = 1;
                 secondList.names = &D_170788[btlPictureIndex];
-                ((s32 (*)(BtlTexList *)) * (s32 *)njLoadTextureSlot)(&secondList);
+                njLoadTexture(&secondList);
                 btlPictureIndex++;
             } else {
                 btlPictureStep = 3;
@@ -636,14 +636,14 @@ void BtlLoadCommonPictures(void) {
                 for (i = 0, unit = btlUnits; i < 4; name++, info++, i++, unit++) {
                     s32 n = unit->state != 0 ? unit->member->character - 1 : 0;
 
-                    ((s32 (*)(TexInfo *, u8 *, s32, s32, s32)) * (s32 *)njSetTextureInfoSlot)(
+                    njSetTextureInfo(
                         info, PackEntry(btlWorkBuffer, n + 32), 0, 0, 0);
                     flags = njLoadPvrHeader(&thirdPvr, &data, info->header);
                     if (flags != 0) {
                         flags -= 2;
                         *flags |= 0x8000;
                     }
-                    ((s32 (*)(TexName *, TexInfo *, s32, s32)) * (s32 *)njSetTextureNameSlot)(
+                    njSetTextureName(
                         name, info, 0, 0x40000000);
                 }
             }
@@ -654,14 +654,14 @@ void BtlLoadCommonPictures(void) {
                 for (i = 0, unit = btlUnits; i < 4; name++, info++, i++, unit++) {
                     s32 n = unit->state != 0 ? unit->member->character - 1 : 0;
 
-                    ((s32 (*)(TexInfo *, u8 *, s32, s32, s32)) * (s32 *)njSetTextureInfoSlot)(
+                    njSetTextureInfo(
                         info, PackEntry(btlWorkBuffer, n + 25), 0, 0, 0);
                     flags = njLoadPvrHeader(&fourthPvr, &data, info->header);
                     if (flags != 0) {
                         flags -= 2;
                         *flags |= 0x8000;
                     }
-                    ((s32 (*)(TexName *, TexInfo *, s32, s32)) * (s32 *)njSetTextureNameSlot)(
+                    njSetTextureName(
                         name, info, 0, 0x40000000);
                 }
             }
@@ -675,7 +675,7 @@ void BtlLoadCommonPictures(void) {
             if (btlPictureIndex < 8) {
                 thirdList.count = 1;
                 thirdList.names = &D_170848[btlPictureIndex];
-                ((s32 (*)(BtlTexList *)) * (s32 *)njLoadTextureSlot)(&thirdList);
+                njLoadTexture(&thirdList);
                 btlPictureIndex++;
             } else {
                 btlMenuTexList = &D_1708A8;

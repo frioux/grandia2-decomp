@@ -8,7 +8,6 @@
 #include "btl_handoff.h"
 #include "btl_unit.h"
 
-#define TEXLIST (*(void (**)()) njSetTextureSlot)
 
 typedef union {
     u32 all;
@@ -99,7 +98,7 @@ void EnvSkyDraw(void) {
     world.z = btlCameraShot.target.z + njCos(btlCameraShot.yaw) * 8192.0f;
     UtilWorldToScreen(0, &world, &screen.x);
     if (envSkyTexList.names != NULL) {
-        TEXLIST(&envSkyTexList);
+        njSetTexture(&envSkyTexList);
         njQuadTextureStart(0);
         colour.c.a = 0xFF;
         colour.c.r = envSkyColor.r * 255.0f * envSkyColor.intensity;
@@ -124,7 +123,7 @@ void EnvSkyDraw(void) {
         njQuadTextureEnd();
     }
     if (envBackdropOverlayTex != 0) {
-        (*(s32 (**)(s32)) njSetTextureSlot)(envBackdropOverlayTex);
+        njSetTexture(envBackdropOverlayTex);
         if (envBackdropOverlayColor != NULL) {
             tint.c.a = envBackdropOverlayColor->intensity * 255.0f;
             tint.c.r = envBackdropOverlayColor->r * 255.0f;

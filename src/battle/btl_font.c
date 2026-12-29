@@ -128,7 +128,7 @@ void TextRender(u8 *text, void *texture, s32 flags) {
     rect.unkC = 0;
     rect.unk10 = 0;
     rect.unk14 = 0;
-    ((void (*)(void *, void *, s32, TextureRect *)) *(s32 *)njReLoadRectangleTexturePartNumSlot)(texture, image, 0x40000000, &rect);
+    njReLoadRectangleTexturePartNum(texture, image, 0x40000000, &rect);
     memFree(image);
 }
 
@@ -277,13 +277,13 @@ s32 TextGlyphTextureLoad(u16 text, void *tex, s32 width) {
     s32 len;
     s32 size;
     TextureRect surface;
-    image = (*(void *(**)(s32))memAllocSlot)(0x800);
+    image = (void *)memAlloc(0x800);
     UtilFillWords(image, 0x200, 0);
-    buffer = (*(void *(**)(s32))memAllocSlot)(0x240);
+    buffer = (void *)memAlloc(0x240);
     len = TextGlyphDecode(text, buffer);
     TextGlyphBlitPlain(buffer, image, 0, len, 32.0f);
     size = len + 1;
-    (*(s32 (**)(void *))memFreeSlot)(buffer);
+    memFree(buffer);
     surface.height = 0x20;
     surface.width = size;
     if (width & 1) {
@@ -296,7 +296,7 @@ s32 TextGlyphTextureLoad(u16 text, void *tex, s32 width) {
     surface.unkC = 0;
     surface.stride = 0x20;
     surface.unk14 = 0;
-    ((s32 (*)(void *, void *, s32, TextureRect *)) *(s32 *)njReLoadRectangleTexturePartNumSlot)(tex, image, 0x40000000, &surface);
+    njReLoadRectangleTexturePartNum(tex, image, 0x40000000, &surface);
     memFree(image);
     return size;
 }

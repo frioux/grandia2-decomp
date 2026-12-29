@@ -439,7 +439,7 @@ void VictoryThrownDraw(Object *object) {
     Shape *shape = object->work->shape;
 
     njPushMatrixEx();
-    (*(s32 (**)(s32, f32, f32, f32))njTranslateSlot)(0, shape->x, shape->y, shape->z);
+    njTranslate(0, shape->x, shape->y, shape->z);
     njRotateY(0, object->angle);
     njRotateX(0, 0x4000);
     njCnkEasyDrawObject((u8 *)shape + 0x10);
@@ -459,14 +459,14 @@ void VictoryPropDraw(SpriteObject *object) {
     sprite->unk18 = object->colour[1];
     sprite->z = object->z + object->offsetZ;
     sprite->unk1C = object->colour[2];
-    ((void (*)(Sprite *, s32, f32)) *(s32 *)njCnkEasyDrawMotionSlot)(sprite, arg, object->unk38);
+    njCnkEasyDrawMotion(sprite, arg, object->unk38);
 }
 
 void VictoryTossedDraw(Actor *object) {
     Shape *shape = ((PropWork *)object->work)->shape;
 
     njPushMatrixEx();
-    (*(s32 (**)(s32, f32, f32, f32))njTranslateSlot)(0, shape->x, shape->y, shape->z);
+    njTranslate(0, shape->x, shape->y, shape->z);
     njRotateY(0, object->angle);
     njRotateX(0, shape->unk48);
     njCnkEasyDrawObject(shape->model);
@@ -529,14 +529,14 @@ void ResultPortraitLoad(Actor *actor) {
                     s32 base;
                     u32 *header;
 
-                    ((void (*)(TexInfo *, void *, s32, s32, s32)) * (s32 *)njSetTextureInfoSlot)(
+                    njSetTextureInfo(
                         info, PackEntry(btlReadBuffer[0], party->character == 0 ? 0 : party->character - 1), 0, 0, 0);
-                    header = ((u32 * (*)(s32 *, s32 *, u32 *)) * (s32 *)njLoadPvrHeaderSlot)(size, &base, info->pixels);
+                    header = (u32 *)njLoadPvrHeader(size, &base, info->pixels);
                     if (header != 0) {
                         header -= 2;
                         *header |= 0x8000;
                     }
-                    ((void (*)(TexName *, TexInfo *, s32, s32)) * (s32 *)njSetTextureNameSlot)(
+                    njSetTextureName(
                         name, info, 0, 0x40000000);
                 }
                 for (i = 0; i < 1; i++, name++, info++) {
@@ -544,14 +544,14 @@ void ResultPortraitLoad(Actor *actor) {
                     s32 base;
                     u32 *header;
 
-                    ((void (*)(TexInfo *, void *, s32, s32, s32)) * (s32 *)njSetTextureInfoSlot)(
+                    njSetTextureInfo(
                         info, PackEntry(btlReadBuffer[0], i + 7), 0, 0, 0);
-                    header = ((u32 * (*)(s32 *, s32 *, u32 *)) * (s32 *)njLoadPvrHeaderSlot)(size, &base, info->pixels);
+                    header = (u32 *)njLoadPvrHeader(size, &base, info->pixels);
                     if (header != 0) {
                         header -= 2;
                         *header |= 0x8000;
                     }
-                    ((void (*)(TexName *, TexInfo *, s32, s32)) * (s32 *)njSetTextureNameSlot)(
+                    njSetTextureName(
                         name, info, 0, 0x40000000);
                 }
                 btlResultPortraitTexList.names = btlResultPortraitTexNames;
@@ -566,7 +566,7 @@ void ResultPortraitLoad(Actor *actor) {
 
                 list.names = &btlResultPortraitTexNames[btlSpellPortraitIndex];
                 list.count = 1;
-                ((s32 (*)(BtlTexList *)) * (s32 *)njLoadTextureSlot)(&list);
+                njLoadTexture(&list);
                 btlSpellPortraitIndex++;
             } else {
                 btlSpellPortraitStep = 1;
@@ -584,7 +584,7 @@ void ResultPortraitLoad(Actor *actor) {
     case 3: {
         u8 status[4];
 
-        ((s32 (*)(s32, u8 *)) * (s32 *)sdGetStatusSlot)(0x7D, status);
+        sdGetStatus(0x7D, status);
         if (status[0] == 1 || status[0] == 2) {
             cast->state = 0;
         }

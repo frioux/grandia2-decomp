@@ -21,8 +21,6 @@
     } else if (total > max) { \
         total = max; \
     }
-#define DrawRect (*(void (**)(Rect *, f32))njDrawQuadTextureSlot)
-#define Flush (*(s32(**)(void))njQuadTextureEndSlot)
 #define SCALE 0.641025603f
 #define SetQuad(n, color) njSetQuadTexture(n, color)
 
@@ -372,25 +370,25 @@ void BtlResultDraw(void) {
         rect.y0 = y + 0.0f;
         rect.x1 = rect.x0 + 216.0f;
         rect.y1 = rect.y0 + 24.0f;
-        DrawRect(&rect, SCALE);
+        njDrawQuadTexture(&rect, SCALE);
         SetQuad(9, 0xFFFFFFFF);
         rect.x0 = x + 112.0f;
         rect.y0 = y + 32.0f;
         rect.x1 = rect.x0 + 216.0f;
         rect.y1 = rect.y0 + 24.0f;
-        DrawRect(&rect, SCALE);
+        njDrawQuadTexture(&rect, SCALE);
         SetQuad(10, 0xFFFFFFFF);
         rect.x0 = x + 112.0f;
         rect.y0 = y + 32.0f + 24.0f;
         rect.x1 = rect.x0 + 216.0f;
         rect.y1 = rect.y0 + 24.0f;
-        DrawRect(&rect, SCALE);
+        njDrawQuadTexture(&rect, SCALE);
         SetQuad(11, 0xFFFFFFFF);
         rect.x0 = x + 136.0f;
         rect.y0 = y + 80.0f;
         rect.x1 = rect.x0 + 216.0f;
         rect.y1 = rect.y0 + 24.0f;
-        DrawRect(&rect, SCALE);
+        njDrawQuadTexture(&rect, SCALE);
     }
     {
         f32 x;
@@ -403,14 +401,14 @@ void BtlResultDraw(void) {
             rect.x0 = x + 32.0f;
             rect.x1 = rect.x0 + 216.0f;
             SetQuad(i * 2, 0xFFFFFFFF);
-            DrawRect(&rect, SCALE);
+            njDrawQuadTexture(&rect, SCALE);
             if (btlReward.drops[i * 2 + 1].count == 0) {
                 break;
             }
             rect.x0 = x + 32.0f + 272.0f;
             rect.x1 = rect.x0 + 216.0f;
             SetQuad(i * 2 + 1, 0xFFFFFFFF);
-            DrawRect(&rect, SCALE);
+            njDrawQuadTexture(&rect, SCALE);
             rect.y0 += 32.0f;
             rect.y1 += 32.0f;
         }
@@ -426,32 +424,32 @@ void BtlResultDraw(void) {
         rect.y0 = y + 152.0f;
         rect.x1 = rect.x0 + 216.0f;
         rect.y1 = rect.y0 + 24.0f;
-        DrawRect(&rect, SCALE);
+        njDrawQuadTexture(&rect, SCALE);
         SetQuad(8, 0xFFFFFFFF);
         rect.x0 = x + 4.0f;
         rect.y0 = y + 124.0f;
         rect.x1 = rect.x0 + 216.0f;
         rect.y1 = rect.y0 + 24.0f;
-        DrawRect(&rect, SCALE);
+        njDrawQuadTexture(&rect, SCALE);
     }
     SetQuad(9, 0xFFFFFFFF);
     rect.x0 = 56.0f;
     rect.y0 = w->rowY;
     rect.x1 = rect.x0 + 216.0f;
     rect.y1 = rect.y0 + 24.0f;
-    DrawRect(&rect, SCALE);
+    njDrawQuadTexture(&rect, SCALE);
     SetQuad(10, 0xFFFFFFFF);
     rect.x0 = 56.0f;
     rect.y0 = w->rowY + 28.0f;
     rect.x1 = rect.x0 + 216.0f;
     rect.y1 = rect.y0 + 24.0f;
-    DrawRect(&rect, SCALE);
+    njDrawQuadTexture(&rect, SCALE);
     SetQuad(11, 0xFFFFFFFF);
     rect.x0 = 352.0f;
     rect.y0 = w->rowY;
     rect.x1 = rect.x0 + 216.0f;
     rect.y1 = rect.y0 + 24.0f;
-    DrawRect(&rect, SCALE);
+    njDrawQuadTexture(&rect, SCALE);
 
     njSetTexture(btlFxTexList);
     SetQuad(4, 0xFFFFFFFF);
@@ -493,7 +491,7 @@ void BtlResultDraw(void) {
                 small.x0 = at;
                 small.x1 = at + btlResultDigitUv[24].u0;
                 small.y1 = small.y0 + btlResultDigitUv[24].v0;
-                DrawRect(&small, SCALE);
+                njDrawQuadTexture(&small, SCALE);
                 at += btlResultDigitUv[24].v1;
                 small.x0 = at;
                 BtlDrawNumber(btlReward.drops[i * 2].count, 2, &small, btlResultDigitUv, SCALE);
@@ -510,7 +508,7 @@ void BtlResultDraw(void) {
                 small.x0 = at;
                 small.x1 = at + btlResultDigitUv[24].u0;
                 small.y1 = small.y0 + btlResultDigitUv[24].v0;
-                DrawRect(&small, SCALE);
+                njDrawQuadTexture(&small, SCALE);
                 at += 12.0f;
                 small.x0 = at;
                 BtlDrawNumber(btlReward.drops[i * 2 + 1].count, 2, &small, btlResultDigitUv, SCALE);
@@ -674,5 +672,5 @@ void BtlResultDraw(void) {
     njSetTexture(btlResultPortraitTexList);
     SetQuad(4, 0xFFFFFFFF);
     BtlSpriteDraw(&scale, btlResultTotalGlyph, w->totalX, 192.0f, SCALE);
-    Flush();
+    njQuadTextureEnd();
 }

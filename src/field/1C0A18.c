@@ -168,7 +168,7 @@ void MenuTutorialDraw(void) {
     light.y = -0.3f;
     light.z = 0.8f;
     ((void (*)(NJS_POINT3 *)) (*(s32 *)njUnitVectorSlot))(&light);
-    ((void (*)(f32, f32, f32)) (*(s32 *)njCnkSetGaMultiLightVectorSlot))(light.x, light.y, light.z);
+    njCnkSetGaMultiLightVector(light.x, light.y, light.z);
     njCnkSetGaMultiLightColor(1, 1.0f, 1.0f, 1.0f);
     njCnkSetGaMultiLightSpecular(1, 0);
     njCnkSetGaMultiLightSpecularIntensity(1, 1.0f);

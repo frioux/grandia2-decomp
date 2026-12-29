@@ -6,7 +6,6 @@
 #include "btl_unit.h"
 #include "btl_draw.h"
 
-#define DrawQuad (*(void (**)(Quad *, f32))njDrawQuadTextureSlot)
 
 typedef struct {
     f32 x0;
@@ -92,13 +91,13 @@ void DamageGaugesDraw(void) {
                 quad.v1 = 0.80859375f;
                 quad.y1 = screen.y + 24.0f;
                 quad.u1 = width * 0.00390625f;
-                DrawQuad(&quad, depth);
+                njDrawQuadTexture(&quad, depth);
                 if ((quad.x1 - screen.x) < gauge->width) {
                     quad.v0 = 0.8125f;
                     quad.v1 = 0.90234375f;
                     quad.u0 = gauge->width * 0.00390625f;
                     quad.x0 = screen.x + gauge->width;
-                    DrawQuad(&quad, depth);
+                    njDrawQuadTexture(&quad, depth);
                 }
                 quad.v0 = 0.90625f;
                 quad.v1 = 0.99609375f;
@@ -106,7 +105,7 @@ void DamageGaugesDraw(void) {
                 quad.u1 = 0.328125f;
                 quad.x0 = screen.x + gauge->width;
                 quad.x1 = screen.x + 84.0f;
-                DrawQuad(&quad, depth);
+                njDrawQuadTexture(&quad, depth);
             }
             if (gauge->hits >= 2) {
                 f32 rest = 1.0f - gauge->pop;

@@ -156,32 +156,32 @@ void BtlUnitInfoOpen(s32 kind, Actor *actor) {
         panel->top[0].color = panel->top[1].color = 0xE0000020;
         panel->bottom[0].color = panel->bottom[1].color = 0xA04020A0;
     }
-    pixels = ((u32 * (*)(s32)) * (s32 *)memAllocSlot)(0x4000);
+    pixels = (u32 *)memAlloc(0x4000);
     *pixels = 0;
-    ((void (*)(TexInfo *, u32 *, s32, s32, s32)) * (s32 *)njSetTextureInfoSlot)(&info, pixels, 0x8902, 0x100, 0x20);
+    njSetTextureInfo(&info, pixels, 0x8902, 0x100, 0x20);
     name = menu->names;
     menu->nameList.names = name;
     menu->nameList.count = 2;
     for (n = 2; n > 0; n--, name++) {
-        ((void (*)(TexName *, TexInfo *, s32, s32)) * (s32 *)njSetTextureNameSlot)(name, &info, n + 0x100, 0x40800000);
+        njSetTextureName(name, &info, n + 0x100, 0x40800000);
     }
     name = menu->icons;
     menu->iconList.names = name;
     menu->iconList.count = 4;
     for (n = 4; n > 0; n--, name++) {
-        ((void (*)(TexName *, TexInfo *, s32, s32)) * (s32 *)njSetTextureNameSlot)(name, &info, n + 0x102, 0x40800000);
+        njSetTextureName(name, &info, n + 0x102, 0x40800000);
     }
     name = menu->marks;
     menu->markList.names = name;
     menu->markList.count = 12;
     for (n = 12; n > 0; n--, name++) {
-        ((void (*)(TexName *, TexInfo *, s32, s32)) * (s32 *)njSetTextureNameSlot)(name, &info, n + 0x110, 0x40800000);
+        njSetTextureName(name, &info, n + 0x110, 0x40800000);
     }
-    ((s32 (*)(TexList *)) * (s32 *)njLoadTextureSlot)(&menu->nameList);
-    ((s32 (*)(TexList *)) * (s32 *)njLoadTextureSlot)(&menu->iconList);
-    ((s32 (*)(TexList *)) * (s32 *)njLoadTextureSlot)(&menu->markList);
+    njLoadTexture(&menu->nameList);
+    njLoadTexture(&menu->iconList);
+    njLoadTexture(&menu->markList);
     memFree(pixels);
-    ((s32 (*)(TexList *)) * (s32 *)njSetTextureSlot)(&menu->nameList);
+    njSetTexture(&menu->nameList);
     menu->unk14 = 0;
     if (btlSelectMenuMemory.kind == 0) {
         TextRender(btlListItemTitles[btlSelectMenuMemory.page], 0, 20);

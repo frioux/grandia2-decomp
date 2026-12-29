@@ -27,19 +27,19 @@ void MessageInit(void) {
     s32 *image;
     CaptionTexList *list;
     gMessage = 0;
-    image = ((s32 *(*)(s32)) *(s32 *)memAllocSlot)(0x4000);
+    image = (s32 *)memAlloc(0x4000);
     *image = 0;
-    ((void (*)(void *, s32 *, s32, s32, s32)) *(s32 *)njSetTextureInfoSlot)(param, image, 0x8902, 0x100, 0x20);
+    njSetTextureInfo(param, image, 0x8902, 0x100, 0x20);
     list = &gMessageTextures;
     list->count = 1;
     list->names = (CaptionTexName *)gMessageTexName;
-    ((void (*)(void *, void *, s32, s32)) *(s32 *)njSetTextureNameSlot)(list->names, param, 0xFD, 0x40800000);
-    ((void (*)(void *)) *(s32 *)njLoadTextureSlot)(list);
-    ((void (*)(s32 *)) *(s32 *)memFreeSlot)(image);
+    njSetTextureName(list->names, param, 0xFD, 0x40800000);
+    njLoadTexture(list);
+    memFree(image);
 }
 
 void MessageExit(void) {
-    (*(s32 (**)(CaptionTexList *))njReleaseTextureSlot)(&gMessageTextures);
+    njReleaseTexture(&gMessageTextures);
 }
 
 void MessageShow(u8 *text, s32 length, s32 frames) {
@@ -100,20 +100,20 @@ void MessageUpdate(void) {
         case 1:
             if ((++message->wait) >= 4) {
             if (message->length < 0x15) {
-                ((void (*)(void *)) (*(s32 *)njSetTextureSlot))(&gMessageTextures);
+                njSetTexture(&gMessageTextures);
                 TextRender(message->text, 0, message->length | 0x100);
             } else {
                 if (message->list.count == 0) {
-                    clear = ((u32 *(*)(s32)) (*(s32 *)memAllocSlot))(0x8000);
+                    clear = (u32 *)memAlloc(0x8000);
                     *clear = 0;
-                    ((void (*)(u32 *, u32 *, s32, s32, s32)) (*(s32 *)njSetTextureInfoSlot))(image, clear, 0x8902, 0x200, 0x20);
+                    njSetTextureInfo(image, clear, 0x8902, 0x200, 0x20);
                     message->list.count = 1;
                     message->list.names = &message->texture;
-                    ((void (*)(u8 *, u32 *, s32, s32)) (*(s32 *)njSetTextureNameSlot))(&message->texture, image, 0xFE, 0x40800000);
-                    ((s32 (*)(CaptionTexList *)) (*(s32 *)njLoadTextureSlot))(&message->list);
-                    ((void (*)(u32 *)) (*(s32 *)memFreeSlot))(clear);
+                    njSetTextureName(&message->texture, image, 0xFE, 0x40800000);
+                    njLoadTexture(&message->list);
+                    memFree(clear);
                 }
-                ((void (*)(CaptionTexList *)) (*(s32 *)njSetTextureSlot))(&message->list);
+                njSetTexture(&message->list);
                 TextRender(message->text, 0, message->length | 0x300);
             }
             message->state = 0x10;
@@ -142,7 +142,7 @@ void MessageUpdate(void) {
         case 0x21:
             if ((++message->wait) >= 4) {
             if (message->list.count != 0) {
-                ((void (*)(CaptionTexList *)) (*(s32 *)njReleaseTextureSlot))(&message->list);
+                njReleaseTexture(&message->list);
             }
             BattleFree(gMessage);
             gMessage = 0;
@@ -165,9 +165,9 @@ void MessageDraw(void) {
         return;
     }
     if (message->length < 0x15) {
-        ((void (*)(void *)) (*(s32 *)njSetTextureSlot))(&gMessageTextures);
+        njSetTexture(&gMessageTextures);
     } else {
-        ((void (*)(void *)) (*(s32 *)njSetTextureSlot))(&message->list);
+        njSetTexture(&message->list);
     }
     njQuadTextureStart(1);
     njSetQuadTexture(0, (((s32) (box->alpha * 255.0f)) << 24) | 0xFFFFFF);
@@ -184,6 +184,6 @@ void MessageDraw(void) {
     quad.x1 = quad.x0 + message->width;
     quad.y0 = box->y + 4.0f;
     quad.y1 = quad.y0 + 24.0f;
-    ((void (*)(Quad *, f32)) (*(s32 *)njDrawQuadTextureSlot))(&quad, 0.952381f);
+    njDrawQuadTexture(&quad, 0.952381f);
     njQuadTextureEnd();
 }

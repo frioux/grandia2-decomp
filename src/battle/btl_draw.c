@@ -33,7 +33,7 @@ void BtlDrawScrollAspect(Unk0010DD88 *src) {
     copy.m[14] *= 0.91f;
     copy.m[6] *= 0.91f;
     copy.m[17] *= 0.91f;
-    (*(void (**)(Unk0010DD88 *))njDrawScrollSlot)(&copy);
+    njDrawScroll(&copy);
     NO_TAIL_CALL();
 }
 
@@ -90,15 +90,15 @@ void UtilWorldToScreen(s32 matrix, NJS_VECTOR *point, f32 *out) {
     to.x = point->x - btlCameraShot.eye.x;
     to.y = point->y - btlCameraShot.eye.y;
     to.z = point->z - btlCameraShot.eye.z;
-    if (0.0f < (*(f32 (**)(NJS_VECTOR *, NJS_VECTOR *))njInnerProductSlot)(&from, &to)) {
+    if (0.0f < njInnerProduct(&from, &to)) {
         njProjectScreen(matrix, point, out);
     } else {
         out[1] = out[0] = 32767.0f;
     }
 }
 
-void BtlSetScreen(void) {
-    (*(void (**)(void))njSetScreenSlot)();
+void BtlSetScreen(NJS_SCREEN *screen) {
+    njSetScreen(screen);
 }
 
 void BtlDrawQuadOutlined(NJS_POINT2COL *quad, s32 outline, f32 z, f32 dx) {

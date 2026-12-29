@@ -246,7 +246,7 @@ void UnitEffectSetState(s32 slot, s32 command) {
 static inline void Destroy(MagicCircle *circle) {
     circle->state = 0;
     if (circle->model != 0) {
-        ((void (*)(void *)) * (s32 *)njReleaseTextureSlot)(circle->textures);
+        njReleaseTexture(circle->textures);
         BattleFree(circle->model);
         BattleFree(circle->textures);
         circle->model = 0;
@@ -289,16 +289,16 @@ void UnitEffectUpdate(MagicCircle *circle, Actor *actor) {
             }
             switch (circle->step) {
             case 0:
-                buffer = ((u32 * (*)(s32)) * (s32 *)memAllocSlot)(0x80000);
+                buffer = (u32 *)memAlloc(0x80000);
                 *buffer = 0;
-                ((void (*)(u8 *, u32 *, s32, s32, s32)) * (s32 *)njSetTextureInfoSlot)(
+                njSetTextureInfo(
                     image, buffer, 0x902, 0x200, 0x200);
                 circle->list.count = 1;
                 circle->list.names = &circle->name;
-                ((s32 (*)(void *, u8 *, s32, s32)) * (s32 *)njSetTextureNameSlot)(
+                njSetTextureName(
                     &circle->name, image, 0x110, 0x40800000);
                 njLoadTexture(&circle->list);
-                ((void (*)(u32 *)) * (s32 *)memFreeSlot)(buffer);
+                memFree(buffer);
                 circle->step++;
             case 1:
                 if (ArchiveReadAsync(2, 2, 0)) {
@@ -499,6 +499,6 @@ void MagicCircleDraw(MagicCircle *effect, Actor *target) {
         njCnkSetEasyMultiLightRange(3, 8192.0f, 8192.0f);
         njCnkSetEasyMultiLightSwitch(3, 1);
         njCnkSetEasyMultiLightMatrices();
-        ((s32 (*)(void *)) * (s32 *)njCnkEasyMultiDrawObjectSlot)(effect->model);
+        njCnkEasyMultiDrawObject(effect->model);
     }
 }

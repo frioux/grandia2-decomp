@@ -10,10 +10,8 @@
 #define njLoadPvrHeaderFn ((u32 * (*)(void *, s32 *, s32)) * (s32 *)njLoadPvrHeaderSlot)
 #define Word(script) ((script)[0] + ((script)[1] << 8))
 #define ASPECT (100.0f / 65.0f)
-#define DrawQuad(quad) ((void (*)(Quad *, f32)) * (s32 *)njDrawQuadTextureSlot)(quad, ASPECT)
+#define DrawQuad(quad) njDrawQuadTexture(quad, ASPECT)
 #define SetTexture(i, color) njSetQuadTexture(i, color)
-#define SetPane(pane) njSetTexture(pane)
-#define SLOT(type, address) ((type)*(s32 *)(address))
 
 typedef struct {
     s32 name;
@@ -122,17 +120,17 @@ void TutorialLoad(void) {
         gTutorial = tutorial;
         if (ArchiveRead(2, 0xF, btlWorkBuffer) != 0) {
             tutorial->start = PackEntryCopy(btlWorkBuffer, gSpecialBattle - 0x65);
-            pixels = ((s32 * (*)(s32)) * (s32 *)memAllocSlot)(0x8000);
+            pixels = (s32 *)memAlloc(0x8000);
             *pixels = 0;
             njSetTextureInfo(
                 &images[0], pixels, 0x8902, 0x200, 0x20);
             tutorial->textures.count = 5;
             tutorial->textures.names = tutorial->names;
-            ((s32 (*)(void *, void *, s32, s32)) * (s32 *)njSetTextureNameSlot)(
+            njSetTextureName(
                 tutorial->textures.names, &images[0], 0xF6, 0x40800000);
-            ((void (*)(void *, void *, s32, s32)) * (s32 *)njSetTextureNameSlot)(
+            njSetTextureName(
                 &tutorial->names[1], &images[0], 0xF7, 0x40800000);
-            ((void (*)(void *, void *, s32, s32)) * (s32 *)njSetTextureNameSlot)(
+            njSetTextureName(
                 &tutorial->names[2], &images[0], 0xF8, 0x40800000);
             njSetTextureInfo(
                 &images[1], PackEntry(btlWorkBuffer, 5), 0, 0, 0);
@@ -141,7 +139,7 @@ void TutorialLoad(void) {
                 flags -= 2;
                 *flags |= 0x8000;
             }
-            ((void (*)(void *, void *, s32, s32)) * (s32 *)njSetTextureNameSlot)(
+            njSetTextureName(
                 &tutorial->names[3], &images[1], 0, 0x40000000);
             njSetTextureInfo(
                 &images[2], PackEntry(btlWorkBuffer, 6), 0, 0, 0);
@@ -150,7 +148,7 @@ void TutorialLoad(void) {
                 flags -= 2;
                 *flags |= 0x8000;
             }
-            ((void (*)(void *, void *, s32, s32)) * (s32 *)njSetTextureNameSlot)(
+            njSetTextureName(
                 &tutorial->names[4], &images[2], 0, 0x40000000);
             njLoadTexture(&tutorial->textures);
             memFree(pixels);
@@ -465,7 +463,7 @@ void TutorialUpdate(void) {
     if (tutorial->step <= 0) {
         return;
     }
-    (*(void (**)(void *))njSetTextureSlot)(&tutorial->textures);
+    njSetTexture(&tutorial->textures);
     if (tutorial->window == 2) {
         tutorial->panel.alpha += 0.125f;
         if (tutorial->panel.alpha >= 1.0f) {
@@ -548,7 +546,7 @@ void TutorialDraw(void) {
     if (tutorial == NULL) {
         return;
     }
-    SetPane(&tutorial->textures);
+    njSetTexture(&tutorial->textures);
     if (tutorial->spotlight.kind != 0) {
         TutorialSpotlightDraw(&tutorial->spotlight);
     }
@@ -565,7 +563,7 @@ void TutorialDraw(void) {
     if (tutorial->window == 2) {
         return;
     }
-    SetPane(&tutorial->textures);
+    njSetTexture(&tutorial->textures);
     njQuadTextureStart(1);
     color = ((s32)(box->alpha * 255.0f) << 24) | 0xFFFFFF;
     SetTexture(0, color);
@@ -587,7 +585,7 @@ void TutorialDraw(void) {
     quad.y1 = quad.y0 + 24.0f;
     DrawQuad(&quad);
     if (tutorial->prompt != 0) {
-        SetPane(btlMenuTextures);
+        njSetTexture(btlMenuTextures);
         SetTexture(1, color);
         if (tutorial->prompt == 1) {
             quad.u0 = 0.2109375f;
@@ -617,21 +615,21 @@ void TutorialSpotlightDraw(TutorialSpotlight *focus) {
     f32 y;
     f32 halfWidth;
     f32 halfHeight;
-    SLOT(void (*)(s32), 0x100A68)(1);
-    SLOT(void (*)(s32), 0x100884)(1);
+    njTextureFilterMode(1);
+    njQuadTextureStart(1);
     color = 0xA0FFFFFF;
     if (focus->timer > 0) {
         color = 0xFFFFFF;
         color = ((s32)(((focus->toAlpha - focus->fromAlpha) * (focus->timer * 0.0625f) + focus->fromAlpha) * 160.0f) << 24) | color;
     }
-    SLOT(void (*)(s32, u32), 0x1009F4)(3, color);
+    njSetQuadTexture(3, color);
     if (focus->timer <= 0) {
         x = focus->to.x;
         y = focus->to.y;
         halfWidth = focus->to.halfWidth;
         halfHeight = focus->to.halfHeight;
     } else {
-        f32 t = (SLOT(f32 (*)(s32), 0x100598)(focus->timer << 11) + 1.0f) * 0.5f;
+        f32 t = (njCos(focus->timer << 11) + 1.0f) * 0.5f;
         x = ((focus->to.x - focus->from.x) * t) + focus->from.x;
         y = ((focus->to.y - focus->from.y) * t) + focus->from.y;
         halfWidth = ((focus->to.halfWidth - focus->from.halfWidth) * t) + focus->from.halfWidth;
@@ -642,33 +640,33 @@ void TutorialSpotlightDraw(TutorialSpotlight *focus) {
     quad.u1 = quad.v1 = 0.1875f;
     quad.x1 = 640.0f;
     quad.y1 = y - halfHeight;
-    SLOT(void (*)(Quad *, f32), 0x100600)(&quad, 100.0f / 127.0f);
+    njDrawQuadTexture(&quad, 100.0f / 127.0f);
     quad.y0 = y + halfHeight;
     quad.y1 = 480.0f;
-    SLOT(void (*)(Quad *, f32), 0x100600)(&quad, 100.0f / 127.0f);
+    njDrawQuadTexture(&quad, 100.0f / 127.0f);
     quad.x0 = 0.0f;
     quad.x1 = x - halfWidth;
     quad.y0 = y - halfHeight;
     quad.y1 = y + halfHeight;
-    SLOT(void (*)(Quad *, f32), 0x100600)(&quad, 100.0f / 127.0f);
+    njDrawQuadTexture(&quad, 100.0f / 127.0f);
     quad.x1 = 640.0f;
     quad.x0 = x + halfWidth;
-    SLOT(void (*)(Quad *, f32), 0x100600)(&quad, 100.0f / 127.0f);
+    njDrawQuadTexture(&quad, 100.0f / 127.0f);
     quad.x0 = x - halfWidth;
     quad.x1 = x;
     quad.y1 = y;
     quad.y0 = y - halfHeight;
     quad.u0 = quad.v0 = 0.25f;
     quad.u1 = quad.v1 = 0.984375f;
-    SLOT(void (*)(Quad *, f32), 0x100600)(&quad, 100.0f / 127.0f);
+    njDrawQuadTexture(&quad, 100.0f / 127.0f);
     quad.y0 = y + halfHeight;
-    SLOT(void (*)(Quad *, f32), 0x100600)(&quad, 100.0f / 127.0f);
+    njDrawQuadTexture(&quad, 100.0f / 127.0f);
     quad.x0 = x + halfWidth;
-    SLOT(void (*)(Quad *, f32), 0x100600)(&quad, 100.0f / 127.0f);
+    njDrawQuadTexture(&quad, 100.0f / 127.0f);
     quad.y0 = y - halfHeight;
-    SLOT(void (*)(Quad *, f32), 0x100600)(&quad, 100.0f / 127.0f);
-    SLOT(void (*)(void), 0x100880)();
-    SLOT(void (*)(s32), 0x100A68)(0);
+    njDrawQuadTexture(&quad, 100.0f / 127.0f);
+    njQuadTextureEnd();
+    njTextureFilterMode(0);
 }
 
 /* Draws a bobbing 64-pixel marker at a point of the screen. */
@@ -702,6 +700,6 @@ void TutorialArrowDraw(TutorialArrow *arrow) {
         }
         box.y1 = box.y0 - 64.0f;
     }
-    (*(void (**)(Box14E528 *, f32))njDrawQuadTextureSlot)(&box, 1.5384615659713745f);
+    njDrawQuadTexture(&box, 1.5384615659713745f);
     njQuadTextureEnd();
 }

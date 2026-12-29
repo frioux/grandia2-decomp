@@ -185,7 +185,7 @@ void BtlSystemInit(void) {
     if (btlStartMode == 0) {
         njStopDisplay();
         btl3dWork = (s32 *)memAlloc(0x100000);
-        ((void (*)(void *, s32))*(s32 *)njInit3DSlot)(btl3dWork, 0x4000);
+        njInit3D(btl3dWork, 0x4000);
         btlTextureMemory = (s32 *)memAlloc(0x4400);
         njInitTexture(btlTextureMemory, 0x100);
         ((void (*)(s32, s32))*(s32 *)func_0025E278_2Slot)(0x100, 6);
@@ -194,7 +194,7 @@ void BtlSystemInit(void) {
     btlMatrixStack = (s32 *)memAlloc(0x2000);
     njInitMatrix(btlMatrixStack, 0x80, 0);
     btlNodeShapeBuffer = (s32 *)memAlloc(0x1800);
-    ((void (*)(void *))*(s32 *)njCnkSetMorphVerticesSlot)(btlNodeShapeBuffer);
+    njCnkSetMorphVertices(btlNodeShapeBuffer);
     if (btlStartMode == 0) {
         btlChrSkills = (s32 *)memAlloc(0x150);
         btlEggSpells = (s32 *)memAlloc(0x318);
@@ -259,10 +259,10 @@ void BtlTexCreateBlank(s32 data, BlankTexture *texture, s32 width, s32 height, s
     s32 *buffer;
     buffer = (s32 *)memAlloc((width * height) * 2);
     *buffer = 0;
-    ((void (*)(void *, s32 *, s32, s32, s32)) *(s32 *)njSetTextureInfoSlot)(&image, buffer, 0x902, width, height);
+    njSetTextureInfo(&image, buffer, 0x902, width, height);
     texture->image = data;
     texture->unk4 = 1;
-    ((void (*)(s32, void *, s32, s32)) *(s32 *)njSetTextureNameSlot)(data, &image, id + 0x110, 0x40800000);
+    njSetTextureName(data, &image, id + 0x110, 0x40800000);
     njLoadTexture(texture);
     memFree(buffer);
     NO_TAIL_CALL();
@@ -468,8 +468,8 @@ s32 BtlMainLoop(void) {
     } else {
         btlStepsToRun = 1.0f;
     }
-    btlPads[0] = *((Pad * (*)(s32)) *(s32 *)padGetPeripheralSlot)(1);
-    btlPads[1] = *((Pad * (*)(s32)) *(s32 *)pdGetPeripheralSlot)(6);
+    btlPads[0] = *(Pad *)padGetPeripheral(1);
+    btlPads[1] = *(Pad *)pdGetPeripheral(6);
     while (btlStepsToRun > 0.0f) {
         BtlCamUpdate();
         EnvLightUpdate();
@@ -514,11 +514,11 @@ s32 BtlMainLoop(void) {
     }
     btlElapsedVblanks = 0;
     {
-        Pad *pad = ((Pad * (*)(s32)) *(s32 *)padGetPeripheralSlot)(1);
+        Pad *pad = (Pad *)padGetPeripheral(1);
 
         btlPads[0].pressed = pad->pressed;
         btlPads[0].released = pad->released;
-        pad = ((Pad * (*)(s32)) *(s32 *)pdGetPeripheralSlot)(6);
+        pad = (Pad *)pdGetPeripheral(6);
         btlPads[1].pressed = pad->pressed;
         btlPads[1].released = pad->released;
     }
@@ -556,7 +556,7 @@ s32 BtlMainLoop(void) {
             BtlExit();
             return -1;
         }
-        ((void (*)(s32)) *(s32 *)sdStopSlot)(0x7E);
+        sdStop(0x7E);
         afsClose(btlReadFile);
         BtlMovieExit();
         njReleaseTextureAll();
@@ -564,7 +564,7 @@ s32 BtlMainLoop(void) {
         func_0025E270();
         func_0025E2A0(3);
         njInitPrint(0, 0, 0);
-        ((void (*)(s32)) *(s32 *)njPrintSizeSlot)(0xE);
+        njPrintSize(0xE);
         BtlLoad();
         {
             s32 result = -1;

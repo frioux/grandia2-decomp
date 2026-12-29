@@ -2,6 +2,7 @@
 #include "common.h"
 #include "slots.h"
 #include "btl_camera.h"
+#include "btl_draw.h"
 #include "btl_unit.h"
 #include "btl_tables.h"
 #include "btl_pad.h"
@@ -16,7 +17,6 @@ extern u8 btlOptionFlags;
 extern s32 btlSlowCounter;
 extern s32 btlMoviePlayer;
 extern s32 btlPauseState;
-extern void BtlSetScreen(f32 *);
 extern f32 BtlUnitTop(u32);
 /* the camera that follows a unit: its speeds, and how far it looks ahead */
 extern f32 btlCamChaseVelX;
@@ -207,7 +207,7 @@ void BtlCamProcMotion(BattleCamera *camera, CameraShot *shot) {
             njPushMatrixEx();
             njUnitMatrix(0);
             njRotateY(0, camera->yaw);
-            ((void (*)(s32, NJS_VECTOR *, NJS_VECTOR *))*(s32 *)njCalcPointSlot)(0, &at, &camera->target);
+            njCalcPoint(0, &at, &camera->target);
             njPopMatrixEx();
         }
         camera->target.x += btlCamMotion.offset.x;
@@ -436,14 +436,14 @@ void BtlCamUpdate(void) {
             njSetCamera(&btlCameraView);
             btlCameraView.p.y = y;
         } else {
-            f32 view[5];
+            NJS_SCREEN screen;
 
-            view[0] = 500.0f;
-            view[1] = 640.0f;
-            view[2] = 480.0f;
-            view[3] = 320.0f;
-            view[4] = btlCameraShake.previous + 240.0f;
-            BtlSetScreen(view);
+            screen.dist = 500.0f;
+            screen.w = 640.0f;
+            screen.h = 480.0f;
+            screen.cx = 320.0f;
+            screen.cy = btlCameraShake.previous + 240.0f;
+            BtlSetScreen(&screen);
             njSetCamera(&btlCameraView);
             if (btlMoviePlayer != 0 && btlCameraShake.movieY < 0.0f) {
                 movSetPosition(btlMoviePlayer, btlCameraShake.movieX, btlCameraShake.movieY + btlCameraShake.offset);

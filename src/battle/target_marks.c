@@ -5,8 +5,6 @@
 #include "btl_actor.h"
 #include "btl_unit.h"
 
-#define Begin (*(void (**)(void))njPushMatrixExSlot)
-#define Draw ((void (*)(Vertex *, s32)) * (s32 *)njDrawPolygon3DExSetDataSlot)
 #define COLOR(k) (((u32)(ring->alpha * (k) * (glow * 0.5f + 0.5f)) & 0xFF000000) + 0x7F0900)
 #define ALL_COLORS(c)                                                                                                  \
     v[0].color = v[1].color = v[2].color = v[3].color = v[4].color = v[5].color = v[6].color = v[7].color =            \
@@ -19,7 +17,7 @@
     v[0].y = v[1].y = v[4].y = v[5].y = v[8].y = v[9].y;                                                               \
     v[2].y = v[3].y;                                                                                                   \
     v[6].y = v[7].y;                                                                                                   \
-    Draw(v, 10)
+    njDrawPolygon3DExSetData(v, 10)
 #define Sin(a) (njSin(a))
 #define Cos(a) (njCos(a))
 typedef struct {
@@ -69,7 +67,7 @@ void TargetCircleDraw(void) {
     s32 spin;
     s32 i;
 
-    Begin();
+    njPushMatrixEx();
     njTranslate(0, btlTargetMenu->ring.focus[0], 0.1f, btlTargetMenu->ring.focus[2]);
     ring = &btlTargetMenu->ring;
     radius = (f32)ring->radius * ring->zoom;
@@ -109,7 +107,7 @@ void TargetCircleDraw(void) {
         v[0].y = v[1].y = v[4].y = v[5].y = v[8].y = v[9].y = 4.0f;
         v[2].y = v[3].y = 8.0f;
         v[6].y = v[7].y = 0.0f;
-        Draw(v, 10);
+        njDrawPolygon3DExSetData(v, 10);
         RING(3472883712.0f, 40.0f);
         RING(2667577344.0f, 50.0f);
         RING(1862270976.0f, 70.0f);
@@ -135,7 +133,7 @@ void TargetCircleDraw(void) {
         v[0].z = v[1].z = v[4].z = v[5].z = v[8].z = v[9].z = z;
         v[2].z = v[3].z = z + 4.0f;
         v[6].z = v[7].z = z - 4.0f;
-        Draw(v, 10);
+        njDrawPolygon3DExSetData(v, 10);
     }
     njDrawPolygon3DExEnd();
     njColorBlendingMode(0, 8);
@@ -155,7 +153,7 @@ void TargetCircleDraw(void) {
         disc[i * 2 + 1].z = Cos(angle) * radius * 0.3f;
         disc[i * 2].y = disc[i * 2 + 1].y = 0.0f;
     }
-    Draw(disc, 66);
+    njDrawPolygon3DExSetData(disc, 66);
     njDrawPolygon3DExEnd();
     njPopMatrixEx();
 }
@@ -183,7 +181,7 @@ void TargetLaneDraw(void) {
     u32 greenBlue;
     s32 i;
 
-    Begin();
+    njPushMatrixEx();
     njTranslate(0, btlTargetMenu->actor->position.x, 0.1f, btlTargetMenu->actor->position.z);
     njRotateY(0, (s32)(atan2f(btlTargetMenu->ring.focus[0] - btlTargetMenu->actor->position.x,
                         btlTargetMenu->ring.focus[2] - btlTargetMenu->actor->position.z) *
@@ -230,18 +228,18 @@ void TargetLaneDraw(void) {
         v[0].z = v[1].z = v[4].z = v[5].z = v[8].z = v[9].z = 0.0f;
         v[2].z = v[3].z = -4.0f;
         v[6].z = v[7].z = 4.0f;
-        Draw(v, 10);
+        njDrawPolygon3DExSetData(v, 10);
         v[1].color = v[3].color = v[5].color = v[7].color = v[9].color = 0x467F;
         v[0].x = v[1].x = v[4].x = v[5].x = v[8].x = v[9].x = (f32)ring->radius * ring->zoom;
         v[2].x = v[3].x = (f32)ring->radius * ring->zoom - 4.0f;
         v[6].x = v[7].x = (f32)ring->radius * ring->zoom + 4.0f;
         v[0].z = v[2].z = v[4].z = v[6].z = v[8].z = 0.0f;
         v[1].z = v[3].z = v[5].z = v[7].z = v[9].z = length * ring->zoom;
-        Draw(v, 10);
+        njDrawPolygon3DExSetData(v, 10);
         v[0].x = v[1].x = v[4].x = v[5].x = v[8].x = v[9].x = -((f32)ring->radius * ring->zoom);
         v[2].x = v[3].x = -((f32)ring->radius * ring->zoom) - 4.0f;
         v[6].x = v[7].x = -((f32)ring->radius * ring->zoom) + 4.0f;
-        Draw(v, 10);
+        njDrawPolygon3DExSetData(v, 10);
         switch (i) {
         case 0:
             RAISE(40.0f);
@@ -295,11 +293,11 @@ void TargetLaneDraw(void) {
             v[2].z = v[3].z = rise + 4.0f;
             v[6].z = v[7].z = rise - 4.0f;
         }
-        Draw(v, 10);
+        njDrawPolygon3DExSetData(v, 10);
         v[0].x = v[1].x = v[8].x = v[9].x = -v[9].x;
         v[2].x = v[3].x = v[6].x = v[7].x = -v[7].x;
         v[4].x = v[5].x = -v[5].x;
-        Draw(v, 10);
+        njDrawPolygon3DExSetData(v, 10);
     }
     njDrawPolygon3DExEnd();
     njColorBlendingMode(0, 8);
@@ -318,7 +316,7 @@ void TargetLaneDraw(void) {
     color += greenBlue;
     quad[0].color = quad[1].color = color;
     quad[2].color = quad[3].color = 0x40E0;
-    Draw(quad, 4);
+    njDrawPolygon3DExSetData(quad, 4);
     njDrawPolygon3DExEnd();
     njPopMatrixEx();
 }

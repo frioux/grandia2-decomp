@@ -84,7 +84,7 @@ void ActionPartyEscape(Actor *actor) {
                 actor->step++;
             case 1:
                 BtlUnitTurnToTarget(actor);
-                ((s32 (*)(s32, s32 *)) (*((s32 *) 0x10222C)))(0x7D, status);
+                sdGetStatus(0x7D, status);
                 if (((u32) (status[0] - 1)) < 2) {
                 actor->step = 0;
                 actor->state++;

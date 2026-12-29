@@ -564,7 +564,7 @@ void UnitDraw(Actor *unit) {
         model->scl.y = unit->scale.y;
         model->scl.z = unit->scale.z;
         if (modelNodeHook.top >= 0) {
-            ((void (*)(s32, f32))*(s32 *)njSetCnkMotionSlot)(unit->motion, unit->frame);
+            njSetCnkMotion(unit->motion, unit->frame);
             if (!EnvLightPickNearest(&unit->position, unit)) {
                 ModelDrawHooked(unit->model);
                 if ((btlUnitBlend[unit->index] > 0.0f) || (unit->visible & UNIT_STAYS_LIT)) {
@@ -579,7 +579,7 @@ void UnitDraw(Actor *unit) {
                 if (unit->shape == NULL) {
                     njCnkEasyDrawMotion(unit->model, unit->motion, unit->frame);
                 } else {
-                    ((void (*)(NJS_OBJECT *, s32, s32, f32))*(s32 *)njCnkEasyDrawShapeMotionSlot)(unit->model, unit->motion, unit->shape, unit->frame);
+                    njCnkEasyDrawShapeMotion(unit->model, unit->motion, unit->shape, unit->frame);
                 }
                 if ((btlUnitBlend[unit->index] > 0.0f) || (unit->visible & UNIT_STAYS_LIT)) {
                     DrawViewSet(0);
@@ -588,7 +588,7 @@ void UnitDraw(Actor *unit) {
                 if (unit->shape == NULL) {
                     njCnkEasyMultiDrawMotion(unit->model, unit->motion, unit->frame);
                 } else {
-                    ((void (*)(NJS_OBJECT *, s32, s32, f32))*(s32 *)njCnkEasyMultiDrawShapeMotionSlot)(unit->model, unit->motion, unit->shape, unit->frame);
+                    njCnkEasyMultiDrawShapeMotion(unit->model, unit->motion, unit->shape, unit->frame);
                 }
             }
         }

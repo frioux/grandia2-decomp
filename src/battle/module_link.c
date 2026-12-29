@@ -141,7 +141,7 @@ void *ModuleLink(u8 *file) {
     for (k = 0; k < elf->shnum; k++) {
         offset = elf->shentsize * k + elf->shoff;
         section = (ElfSection *)(file + offset);
-        if ((*(s32(**)(void *, void *, s32))strncmpSlot)(moduleRelSectionPrefix, names + section->name, 5) == 0) {
+        if (strncmp(moduleRelSectionPrefix, names + section->name, 5) == 0) {
             u8 *rels = file + section->offset;
 
             for (j = 0; j < section->size / section->entsize; j++) {

@@ -50,6 +50,13 @@ typedef struct {
     f32 u0, v0, u1, v1;     /* +0x10 */
 } ScreenQuad;
 
+/* Ninja's screen: how far it is from the eye, its size and middle */
+typedef struct {
+    f32 dist;
+    f32 w, h;
+    f32 cx, cy;
+} NJS_SCREEN;
+
 /* Ninja's sprite */
 typedef struct {
     NJS_VECTOR p;
@@ -126,6 +133,9 @@ extern void Point3ColFree(NJS_POINT3COL *list);
 extern void Point3ColTexAlloc(NJS_POINT3COL *list, s32 num);
 extern void Point3ColTexFree(NJS_POINT3COL *list);
 extern void BtlDrawTriangle2D(NJS_POINT2COL *list, s32 num, f32 z, u32 mode);
+
+extern void BtlSetScreen(NJS_SCREEN *screen);
+extern void BtlDrawSprite2D(BtlSprite *sprite, s32 n, f32 z, u32 mode);
 
 extern void BtlSpriteDraw(SpriteStyle *style, const SpriteFrame *frame, f32 x, f32 y, f32 z);
 extern void BtlSpriteDrawStrip(SpriteStyle *style, const SpriteFrame *frame, f32 x, f32 y, f32 z);

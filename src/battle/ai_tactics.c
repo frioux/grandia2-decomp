@@ -3,8 +3,7 @@
 #include "btl_actor.h"
 #include "slots.h"
 
-#define SLOT(type, address) ((type)*(s32 *)(address))
-#define Random() (SLOT(s32 (*)(void), 0x101970)() * 0.000030517578f)
+#define Random() (syRand() * 0.000030517578f)
 
 typedef struct {
     u8 unk0[0x17];
@@ -367,7 +366,7 @@ void AiTacticOffense(Actor *actor) {
                 f32 dx = at[0] - other->position.x;
                 f32 dz = at[2] - other->position.z;
 
-                if (SLOT(f32 (*)(f32), 0x100A4C)(dx * dx + dz * dz) < 400.0f) {
+                if (njSqrt(dx * dx + dz * dz) < 400.0f) {
                     count++;
                 }
             }

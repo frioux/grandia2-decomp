@@ -6,9 +6,6 @@
 #include "btl_unit.h"
 #include "btl_move.h"
 
-#define NORMALIZE (*(void (**)(ActorVec *)) njUnitVectorSlot)
-#define LINE_DISTANCE ((f32 (*)(ActorVec *, Line0010CD10 *, s32))*(s32 *)njDistanceP2LSlot)
-#define DOT (*(f32 (**)(ActorVec *, ActorVec *)) njInnerProductSlot)
 
 typedef struct {
     s32 keys[5];
@@ -510,7 +507,7 @@ s32 BtlAreaTargetMask(Actor *unit) {
         dir.x = target->position.x - unit->position.x;
         dir.y = 0.0f;
         dir.z = target->position.z - unit->position.z;
-        NORMALIZE(&dir);
+        njUnitVector(&dir);
         line.dir.x = dir.x;
         line.dir.y = dir.y;
         line.dir.z = dir.z;
@@ -524,14 +521,14 @@ s32 BtlAreaTargetMask(Actor *unit) {
                 pos.x = other->position.x;
                 pos.z = other->position.z;
                 pos.y = 0.0f;
-                if (LINE_DISTANCE(&pos, &line, 0) <= range) {
+                if (njDistanceP2L(&pos, &line, 0) <= range) {
                     rel.x = other->position.x - unit->position.x;
                     rel.y = 0.0f;
                     rel.z = other->position.z - unit->position.z;
                     ahead.x = line.dir.x;
                     ahead.y = line.dir.y;
                     ahead.z = line.dir.z;
-                    if (DOT(&rel, &ahead) > 0.0f) {
+                    if (njInnerProduct(&rel, &ahead) > 0.0f) {
                         mask |= 1 << other->index;
                     }
                 }

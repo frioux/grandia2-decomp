@@ -4,8 +4,7 @@
 #include "slots.h"
 #include "btl_options.h"
 
-#define SLOT(type, address) ((type)*(s32 *)(address))
-#define Random() (SLOT(s32 (*)(void), 0x101970)() * 0.000030517578f)
+#define Random() (syRand() * 0.000030517578f)
 
 /* a skill or spell of gPartyMoves, as the AI reads it (btl_list.h has the
  * window's view) */
@@ -573,7 +572,7 @@ s32 AiTryOffenseSpell(Actor *actor, s32 category) {
         }
         for (; i >= 0; i--) {
             s32 ok = AiSelectSpell(actor, ids[i]);
-            f32 score = ok + SLOT(s32 (*)(void), 0x101970)() * 0.000030517578f * 0.5f;
+            f32 score = ok + syRand() * 0.000030517578f * 0.5f;
 
             if (best <= score) {
                 move = actor->command;
@@ -659,7 +658,7 @@ s32 AiUseSupportSpell(Actor *actor, s32 category) {
         if (total <= 0.0f) {
             return 0;
         }
-        total *= ((s32 (*)(void))(*((s32 *)0x101970)))() * 0.000030517578f;
+        total *= syRand() * 0.000030517578f;
         for (i = count; i > 0; i--) {
             total -= weight[i];
             if (total <= 0.0f) {
@@ -742,7 +741,7 @@ s32 AiUseSupportSpell(Actor *actor, s32 category) {
                     chance[*((s32 *)btlUnits[j].data)] = 0.0f;
                 }
             }
-            roll *= ((s32 (*)(void))(*((s32 *)0x101970)))() * 0.000030517578f;
+            roll *= syRand() * 0.000030517578f;
             for (j = 3; j > 0; j--) {
                 roll -= chance[*((s32 *)btlUnits[j].data)];
                 if (roll <= 0.0f) {

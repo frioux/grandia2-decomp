@@ -110,7 +110,7 @@ void BtlCmdMenuOpen(Actor *actor) {
         }
         for (i = 0; i < 8; i++, unit++, counter++) {
             *counter = 0;
-            if (((unit->life >= 0x40) && (rank < unit->sheet.level)) && (((unit->sheet.level - rank) * 0.02f) >= (((s32 (*)(void)) (*((s32 *) 0x101970)))() * 0.000030517578f))) {
+            if (((unit->life >= 0x40) && (rank < unit->sheet.level)) && (((unit->sheet.level - rank) * 0.02f) >= (syRand() * 0.000030517578f))) {
                 *counter = 1;
             }
         }

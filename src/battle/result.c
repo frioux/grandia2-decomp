@@ -106,18 +106,18 @@ void ResultListsDraw(void) {
     s32 i;
     s32 j;
     line = screen->lines[0];
-    image = ((void *(*)(s32)) (*((s32 *) 0x1017A8)))(0x4000);
+    image = (void *)memAlloc(0x4000);
     *((s32 *) image) = 0;
-    ((void (*)(s32 *, void *, s32, s32, s32)) (*((s32 *) 0x100A18)))(header, image, 0x8902, 0x100, 0x20);
+    njSetTextureInfo(header, image, 0x8902, 0x100, 0x20);
     screen->texture.names = line;
     screen->texture.count = 13;
     i = 13;
     for (; i > 0; i--, line += 0xC) {
-        ((void (*)()) (*((s32 *) 0x100A20)))(line, header, i + 0x120, 0x40800000);
+        njSetTextureName(line, header, i + 0x120, 0x40800000);
     }
-    ((s32 (*)()) (*((s32 *) 0x10077C)))(&screen->texture);
+    njLoadTexture(&screen->texture);
     memFree(image);
-    ((s32 (*)(BtlTexList *)) (*((s32 *) 0x100A14)))(&screen->texture);
+    njSetTexture(&screen->texture);
     for (j = 0; (j < 8) && (btlReward.drops[j].count != 0); j++) {
         /* matching quirk */
         do {

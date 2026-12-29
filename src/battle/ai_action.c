@@ -1,5 +1,6 @@
 /* Which of its actions an enemy takes: the pattern sets in its data. */
 #include "common.h"
+#include "slots.h"
 #include "btl_actor.h"
 #include "btl_unit.h"
 
@@ -160,7 +161,7 @@ void AiEnemyChooseCommand(Actor *actor, s32 opening) {
     } else {
         s8 *weight = pattern->weight;
         total = 0;
-        roll = ((s32 (*)(void)) (*((s32 *) 0x101970)))() * 0.000030517578f;
+        roll = syRand() * 0.000030517578f;
         for (i = 4; i >= 0; i--) {
             total += *(weight++);
         }

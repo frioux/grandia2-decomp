@@ -24,8 +24,6 @@
             break; \
         } \
     }
-#define PRINT ((s32 (*)(s32, const char *, ...)) *(s32 *)njPrintSlot)
-#define RENDER_STATE ((s32 (*)(s32, s32)) *(s32 *)njColorBlendingModeSlot)
 
 typedef struct {
     s64 a, b;
@@ -437,7 +435,7 @@ void EnvLightSetWhite(void) {
 
     njCnkSetEasyLightColor(1.0f, 1.0f, 1.0f);
     njCnkSetEasyLightIntensity(0.0f, c->dim);
-    (*(s32 (**)(s32, NJS_VECTOR *, NJS_VECTOR *))njCalcVectorSlot)(0, &c->direction, &v);
+    njCalcVector(0, &c->direction, &v);
     njCnkSetEasyLight(v.x, v.y, v.z);
 }
 
@@ -943,27 +941,27 @@ void DbgBtlEnvLightPage(void) {
         } else {
             DbgBtlPrintCursor(0x14, btlDebugCursor + 1);
         }
-        PRINT(0x30009, dbgEnvLightPageDebugUnitText, btlDebugUnit);
-        PRINT(0x3000A, dbgEnvLightPageLine1Text);
+        njPrint(0x30009, dbgEnvLightPageDebugUnitText, btlDebugUnit);
+        njPrint(0x3000A, dbgEnvLightPageLine1Text);
         DbgBtlPrintOnOff(9, 0xA, light->flags & LIGHT_USED);
-        PRINT(0x3000B, dbgEnvLightPageLine2Text);
+        njPrint(0x3000B, dbgEnvLightPageLine2Text);
         DbgBtlPrintOnOff(0xA, 0xB, light->flags & LIGHT_STAGE);
-        PRINT(0x3000C, dbgEnvLightPageLine3Text);
+        njPrint(0x3000C, dbgEnvLightPageLine3Text);
         DbgBtlPrintOnOff(0xA, 0xC, light->flags & 0x40000);
-        PRINT(0x3000D, dbgEnvLightPageLevelText, light->level);
-        PRINT(0x3000E, dbgEnvLightPageColorIntensityText, light->color.intensity);
-        PRINT(0x3000F, dbgEnvLightPageColorRText, light->color.r);
-        PRINT(0x30010, dbgEnvLightPageColorGText, light->color.g);
-        PRINT(0x30011, dbgEnvLightPageColorBText, light->color.b);
-        PRINT(0x16000A, dbgEnvLightPagePositionXText, light->position.x);
-        PRINT(0x16000B, dbgEnvLightPagePositionYText, light->position.y);
-        PRINT(0x16000C, dbgEnvLightPagePositionZText, light->position.z);
-        PRINT(0x16000D, dbgEnvLightPageNearRangeText, light->nearRange);
-        PRINT(0x16000E, dbgEnvLightPageFarRangeText, light->farRange);
-        PRINT(0x16000F, dbgEnvLightPageLine4Text);
-        ((s32 (*)(s32, s32, s32)) *(s32 *)njPrintBSlot)(0x1A000F, (u16)light->flags, 0xC);
+        njPrint(0x3000D, dbgEnvLightPageLevelText, light->level);
+        njPrint(0x3000E, dbgEnvLightPageColorIntensityText, light->color.intensity);
+        njPrint(0x3000F, dbgEnvLightPageColorRText, light->color.r);
+        njPrint(0x30010, dbgEnvLightPageColorGText, light->color.g);
+        njPrint(0x30011, dbgEnvLightPageColorBText, light->color.b);
+        njPrint(0x16000A, dbgEnvLightPagePositionXText, light->position.x);
+        njPrint(0x16000B, dbgEnvLightPagePositionYText, light->position.y);
+        njPrint(0x16000C, dbgEnvLightPagePositionZText, light->position.z);
+        njPrint(0x16000D, dbgEnvLightPageNearRangeText, light->nearRange);
+        njPrint(0x16000E, dbgEnvLightPageFarRangeText, light->farRange);
+        njPrint(0x16000F, dbgEnvLightPageLine4Text);
+        njPrintB(0x1A000F, (u16)light->flags, 0xC);
         if (btlDebugCursor == 14) {
-            PRINT(((0x25 - btlDebugColumn) << 16) | 0x10, dbgEnvLightPageCursorMarkText);
+            njPrint(((0x25 - btlDebugColumn) << 16) | 0x10, dbgEnvLightPageCursorMarkText);
         }
     } else {
         if (btlPads[1].pressed & PAD_UP) {
@@ -1060,7 +1058,7 @@ void DbgBtlEnvLightPage(void) {
                 break;
             }
             btlLight.direction = envShadowLightDir;
-            (*(void (**)(NJS_VECTOR *))njUnitVectorSlot)(&btlLight.direction);
+            njUnitVector(&btlLight.direction);
             envShadowMatrix[4] = -btlLight.direction.x / btlLight.direction.y;
             envShadowMatrix[6] = -btlLight.direction.z / btlLight.direction.y;
         }
@@ -1069,28 +1067,28 @@ void DbgBtlEnvLightPage(void) {
         } else {
             DbgBtlPrintCursor(0x14, btlDebugCursor + 3);
         }
-        PRINT(0x30009, dbgEnvLightPageLine5Text);
-        PRINT(0x3000A, dbgEnvLightPageLevelText, btlLight.groundLevel);
-        PRINT(0x3000B, dbgEnvLightPageColorIntensityText, btlLight.ground.intensity);
-        PRINT(0x3000C, dbgEnvLightPageColorRText, btlLight.ground.r);
-        PRINT(0x3000D, dbgEnvLightPageColorGText, btlLight.ground.g);
-        PRINT(0x3000E, dbgEnvLightPageColorBText, btlLight.ground.b);
-        PRINT(0x3000F, dbgEnvLightPageDimText, btlLight.dim);
-        PRINT(0x160009, dbgEnvLightPageLine6Text);
-        PRINT(0x16000A, dbgEnvLightPageLevelText, btlLight.level);
-        PRINT(0x16000B, dbgEnvLightPageColorIntensityText, btlLight.sun.intensity);
-        PRINT(0x16000C, dbgEnvLightPageColorRText, btlLight.sun.r);
-        PRINT(0x16000D, dbgEnvLightPageColorGText, btlLight.sun.g);
-        PRINT(0x16000E, dbgEnvLightPageColorBText, btlLight.sun.b);
-        PRINT(0x16000F, dbgEnvLightPageDimText, btlLight.ambient);
-        PRINT(0x160010, dbgEnvLightPagePositionXText, btlLight.sunPosition.x);
-        PRINT(0x160011, dbgEnvLightPagePositionYText, btlLight.sunPosition.y);
-        PRINT(0x160012, dbgEnvLightPagePositionZText, btlLight.sunPosition.z);
-        PRINT(0x160013, dbgEnvLightPageXText, envShadowLightDir.x);
-        PRINT(0x160014, dbgEnvLightPageYText, envShadowLightDir.y);
-        PRINT(0x160015, dbgEnvLightPageZText, envShadowLightDir.z);
+        njPrint(0x30009, dbgEnvLightPageLine5Text);
+        njPrint(0x3000A, dbgEnvLightPageLevelText, btlLight.groundLevel);
+        njPrint(0x3000B, dbgEnvLightPageColorIntensityText, btlLight.ground.intensity);
+        njPrint(0x3000C, dbgEnvLightPageColorRText, btlLight.ground.r);
+        njPrint(0x3000D, dbgEnvLightPageColorGText, btlLight.ground.g);
+        njPrint(0x3000E, dbgEnvLightPageColorBText, btlLight.ground.b);
+        njPrint(0x3000F, dbgEnvLightPageDimText, btlLight.dim);
+        njPrint(0x160009, dbgEnvLightPageLine6Text);
+        njPrint(0x16000A, dbgEnvLightPageLevelText, btlLight.level);
+        njPrint(0x16000B, dbgEnvLightPageColorIntensityText, btlLight.sun.intensity);
+        njPrint(0x16000C, dbgEnvLightPageColorRText, btlLight.sun.r);
+        njPrint(0x16000D, dbgEnvLightPageColorGText, btlLight.sun.g);
+        njPrint(0x16000E, dbgEnvLightPageColorBText, btlLight.sun.b);
+        njPrint(0x16000F, dbgEnvLightPageDimText, btlLight.ambient);
+        njPrint(0x160010, dbgEnvLightPagePositionXText, btlLight.sunPosition.x);
+        njPrint(0x160011, dbgEnvLightPagePositionYText, btlLight.sunPosition.y);
+        njPrint(0x160012, dbgEnvLightPagePositionZText, btlLight.sunPosition.z);
+        njPrint(0x160013, dbgEnvLightPageXText, envShadowLightDir.x);
+        njPrint(0x160014, dbgEnvLightPageYText, envShadowLightDir.y);
+        njPrint(0x160015, dbgEnvLightPageZText, envShadowLightDir.z);
     }
-    PRINT(0x10007, dbgEnvLightPageTitleText);
+    njPrint(0x10007, dbgEnvLightPageTitleText);
     sprite.sx = 1.0f;
     sprite.ang = 0;
     sprite.tlist = btlFxTexList;
@@ -1098,7 +1096,7 @@ void DbgBtlEnvLightPage(void) {
     sprite.sy = 1.0f;
     each = btlLightSlots;
     njColorBlendingMode(0, 8);
-    RENDER_STATE(1, 0xA);
+    njColorBlendingMode(1, 0xA);
     for (i = 0; i < POINT_LIGHTS; i++, each++) {
         if ((each->flags & LIGHT_USED) && each->level > 0.0f) {
             *(Colour00123770 *)colour = *(Colour00123770 *)&each->color.intensity;

@@ -10,7 +10,6 @@
 #include "btl_draw.h"
 #include "btl_ip.h"
 
-#define Alpha (*(void (**)(s32))njSetQuadTextureColorSlot)
 
 typedef struct {
     u8 unk0[0x10];
@@ -375,7 +374,7 @@ void MenuTacticsDraw(void) {
             if (menu->listState < 0x20 && menu->row != 1) {
                 color &= 0xFFFFFF;
                 color |= (s32)(box->alpha * 128.0f) << 24;
-                Alpha(color);
+                njSetQuadTextureColor(color);
             }
             BtlSpriteDraw(&scale, &menuTacticsSprites[9], box->x + 16.0f + 0.0f, box->y + 8.0f + 42.0f, 25.0f / 49.0f);
             BtlSpriteDraw(

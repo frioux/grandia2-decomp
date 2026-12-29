@@ -13,8 +13,7 @@
 
 #undef ANGLE
 #define ANGLE(x, z) ((s32)((double)atan2f(x, z) * 65536.0 / 6.283184))
-#define SLOT(type, address) ((type)*(s32 *)(address))
-#define Random() ((f32)SLOT(s32 (*)(void), 0x101970)() * 0.000030517578125f * 0.5f + 0.5f)
+#define Random() ((f32)syRand() * 0.000030517578125f * 0.5f + 0.5f)
 #define SIN(a) (njSin(a))
 #define COS(a) (njCos(a))
 #define TURN(x, z) ((s32)((double)atan2f(x, z) * 65536.0 / 6.283184))
@@ -341,9 +340,9 @@ void BtlEnemyStateDie(Actor *actor) {
             }
             break;
         case 2: {
-            f32 x = SLOT(f32 (*)(s32), 0x100A44)(actor->angle) * 5.0f;
+            f32 x = njSin(actor->angle) * 5.0f;
 
-            ShakeOffset(actor, x, 0.0f, SLOT(f32 (*)(s32), 0x100598)(actor->angle) * 5.0f);
+            ShakeOffset(actor, x, 0.0f, njCos(actor->angle) * 5.0f);
             if (actor->time >= 8) {
                 actor->shake.z = 0.0f;
                 actor->shake.y = 0.0f;
@@ -359,9 +358,9 @@ void BtlEnemyStateDie(Actor *actor) {
                 actor->push -= 1.0f;
             }
             actor->angle += 0x1C00;
-            actor->scale.x = Random() * SLOT(f32 (*)(s32), 0x100598)(actor->time << 9);
-            actor->scale.y = Random() * SLOT(f32 (*)(s32), 0x100598)(actor->time << 9);
-            actor->scale.z = Random() * SLOT(f32 (*)(s32), 0x100598)(actor->time << 9);
+            actor->scale.x = Random() * njCos(actor->time << 9);
+            actor->scale.y = Random() * njCos(actor->time << 9);
+            actor->scale.z = Random() * njCos(actor->time << 9);
             if (actor->time >= 0x20) {
                 if (btlEnemiesLeft > 0 && btlActingUnit == 0xC) {
                     CameraStart(1, 0x80, 0, 0);

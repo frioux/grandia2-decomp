@@ -17,7 +17,6 @@
 #define FACE(actor, other)                                                                                             \
     TURN(btlUnits[other].position.x - (actor)->position.x, btlUnits[other].position.z - (actor)->position.z)
 #define TARGET btlUnits[actor->attacker]
-#define SLOT(type, address) ((type) * (s32 *)(address))
 
 typedef struct {
     f32 x;
@@ -454,7 +453,7 @@ void BtlChrStateKo(Actor *actor) {
                 actor->time = 0;
                 actor->step++;
             case 1:
-                (*(s32(**)(s32, u8 *))sdGetStatusSlot)(0x7D, status);
+                sdGetStatus(0x7D, status);
                 if ((u8)(status[0] - 1) < 2) {
                     actor->step++;
                 }
@@ -711,7 +710,7 @@ void BtlChrStateHitGuard(Actor *actor) {
         switch (actor->step) {
             case 0:
                 if (btlUnitPendingReflect[actor->index] > 0) {
-                if (((btlUnitCounterChance[actor->index] > 0.0f) && (btlUnitCounterChance[actor->index] >= (((s32 (*)(void)) (*((s32 *) 0x101970)))() * 0.000030517578f))) && (btlActingUnit == 0xC)) {
+                if (((btlUnitCounterChance[actor->index] > 0.0f) && (btlUnitCounterChance[actor->index] >= (syRand() * 0.000030517578f))) && (btlActingUnit == 0xC)) {
                     s32 mark = btlUnitPendingReflect[actor->index];
                     BtlUnitChangeHp(&btlUnits[mark >> 16], (s32) ((mark & 0xFFFF) * 0.1f), 1);
                 }
@@ -728,7 +727,7 @@ void BtlChrStateHitGuard(Actor *actor) {
                 actor->shake.x = actor->shake.y = actor->shake.z = 0.0f;
                 actor->step++;
             } else {
-                ShakeOffset(actor, (5.0f - (actor->time * 0.5f)) * ((f32 (*)(s32)) (*((s32 *) 0x100A44)))(actor->angle), 0.0f, (5.0f - (actor->time * 0.5f)) * ((f32 (*)(s32)) (*((s32 *) 0x100598)))(actor->angle));
+                ShakeOffset(actor, (5.0f - (actor->time * 0.5f)) * njSin(actor->angle), 0.0f, (5.0f - (actor->time * 0.5f)) * njCos(actor->angle));
             }
                 break;
             case 2:

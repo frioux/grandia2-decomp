@@ -63,7 +63,7 @@ void BtlHudDmgDraw(void) {
     njTextureFilterMode(1);
     njSetTexture(btlFxTexList);
     njQuadTextureStart(1);
-    (*(s32 (**)(s32, u32))njSetQuadTextureSlot)(0, ~0u);
+    njSetQuadTexture(0, ~0u);
     BtlHudLabelMarksDraw();
     BtlHudMissMarkersDraw();
     BtlHudDamageNumsDraw();
@@ -76,6 +76,6 @@ void BtlHudDmgDraw(void) {
     BtlHudStatChangesDraw();
     njSetTexture(btlMenuTextures);
     BtlHudStatusIconsDraw();
-    (*(s32 (**)(void))njQuadTextureEndSlot)();
+    njQuadTextureEnd();
     njTextureFilterMode(0);
 }

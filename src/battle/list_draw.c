@@ -9,9 +9,6 @@
 #include "btl_draw.h"
 
 #define STATE (*(u32 *)&panel->state)
-#define DrawRect ((void (*)(Rect *, f32)) * (s32 *)njDrawQuadTextureSlot)
-#define DrawBanner ((void (*)(Banner *)) * (s32 *)njDrawQuadTextureExSlot)
-#define SetTint ((void (*)(Tint *)) * (s32 *)njSetConstantMaterialSlot)
 #define SEL btlSelectMenuMemory
 #define LEFT (w->counts[SEL.page] - SEL.top[SEL.page])
 #define PICKED items[SEL.cursor[SEL.page]]
@@ -202,11 +199,11 @@ void BtlUnitInfoDraw(void) {
             rect.y0 += 50.0f;
             rect.y1 += 50.0f;
         }
-        DrawRect(&rect, NAME_SCALE);
+        njDrawQuadTexture(&rect, NAME_SCALE);
         njSetQuadTexture(w->bank * 2 + 1, color);
         rect.y0 += 24.0f;
         rect.y1 += 24.0f;
-        DrawRect(&rect, NAME_SCALE);
+        njDrawQuadTexture(&rect, NAME_SCALE);
     }
     njSetTexture(&w->nameList);
     if (SEL.kind == 0 && SEL.page != 4) {
@@ -217,7 +214,7 @@ void BtlUnitInfoDraw(void) {
         rect.x1 = rect.x0 + 72.0f;
         rect.y0 = name->y + 4.0f;
         rect.y1 = rect.y0 + 24.0f;
-        DrawRect(&rect, NAME_SCALE);
+        njDrawQuadTexture(&rect, NAME_SCALE);
     }
     rect.x0 = w->titleWidth * (2.0f / 3.0f) + 484.0f - (256 - w->markWidth) * (4.0f / 3.0f);
     njSetQuadTexture(w->unk14, color);
@@ -227,7 +224,7 @@ void BtlUnitInfoDraw(void) {
     rect.uv.u0 = 0.0f;
     rect.uv.u1 = (256 - w->markWidth) * (1.0f / 256.0f);
     rect.uv.v1 = 0.84375f;
-    DrawRect(&rect, NAME_SCALE);
+    njDrawQuadTexture(&rect, NAME_SCALE);
 
     njSetTexture(&w->markList);
     banner.cx = banner.cy = banner.unk30 = banner.v = banner.ay = 0.0f;
@@ -241,7 +238,7 @@ void BtlUnitInfoDraw(void) {
         banner.x = name->x + 24.0f - w->slide + 8.0f;
         banner.y = 108.0f;
         banner.z = (1.0f / 1.88f);
-        DrawBanner(&banner);
+        njDrawQuadTextureEx(&banner);
     }
     {
         s32 i;
@@ -261,7 +258,7 @@ void BtlUnitInfoDraw(void) {
             } else {
                 njSetQuadTexture(i, color);
             }
-            DrawBanner(&banner);
+            njDrawQuadTextureEx(&banner);
             banner.y += 28.0f;
         }
     }
@@ -317,7 +314,7 @@ void BtlUnitInfoDraw(void) {
                         number.x1 = list->x + 4.0f + 24.0f + 212.0f;
                         number.y0 -= off;
                         number.y1 = number.y0 + btlListDigitUv[24].v0;
-                        DrawRect(&number, LIST_SCALE);
+                        njDrawQuadTexture(&number, LIST_SCALE);
                         number.y0 += off;
                         number.x0 = list->x + 4.0f + 24.0f + 212.0f;
                         BtlDrawNumber(btlSaveStatus.itemCount[*item], 2, &number, btlListDigitUv, LIST_SCALE);
@@ -458,11 +455,11 @@ void BtlUnitInfoDraw(void) {
         panel = &btlUnitInfo->list;
         tint.a = btlUnitInfo->name.alpha;
         tint.r = tint.g = tint.b = 1.0f;
-        SetTint(&tint);
+        njSetConstantMaterial(&tint);
         BtlMenuDrawCursorFrame(panel->x + 136.0f,
             panel->y + 8.0f - 4.0f + (SEL.cursor[SEL.page] - SEL.top[SEL.page]) * 28.0f + 14.0f, 136.0f, 14.0f,
             panel->alpha, -1.7099999f);
         white.a = white.r = white.g = white.b = 1.0f;
-        SetTint(&white);
+        njSetConstantMaterial(&white);
     }
 }

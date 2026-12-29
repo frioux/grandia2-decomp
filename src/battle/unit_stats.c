@@ -8,7 +8,6 @@
 #include "btl_unit.h"
 #include "btl_files.h"
 
-#define SLOT(type, address) ((type)*(s32 *)(address))
 
 /* one level's gain, gLevelTables[(id - 1) * 99 + level] */
 typedef struct {
@@ -527,11 +526,11 @@ void ActorLoadStats(Actor *unit, MemberData *source) {
     stats->boosts[3] = 0;
     stats->ailmentTimer = 0;
     stats->confusionTimer = 0;
-    stats->poisonTimer = SLOT(s32 (*)(void), 0x101970)() * 0.000030517578f * 100.0f;
+    stats->poisonTimer = syRand() * 0.000030517578f * 100.0f;
     stats->unk100 = 0;
     stats->unk104 = 0;
-    stats->hpRegenTimer = SLOT(s32 (*)(void), 0x101970)() * 0.000030517578f * 100.0f;
-    stats->mpRegenTimer = SLOT(s32 (*)(void), 0x101970)() * 0.000030517578f * 100.0f;
+    stats->hpRegenTimer = syRand() * 0.000030517578f * 100.0f;
+    stats->mpRegenTimer = syRand() * 0.000030517578f * 100.0f;
     stats->paceScale = 0.01f;
 }
 

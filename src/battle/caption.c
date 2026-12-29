@@ -9,8 +9,6 @@
 
 #undef njSetTextureFn
 #define njSetTextureFn njSetTexture
-#define DrawBanner ((void (*)(Banner *)) * (s32 *)njDrawQuadTextureExSlot)
-#define DrawRect ((void (*)(Rect *, f32)) * (s32 *)njDrawQuadTextureSlot)
 #define SCALE 0.625f
 
 typedef struct {
@@ -180,17 +178,17 @@ void BtlCaptionShow(Actor *actor, s32 hidden) {
         panel->alpha = 0.0f;
         popup->hidden = hidden;
         popup->actor = actor;
-        pixels = ((u32 * (*)(s32)) * (s32 *)memAllocSlot)(0x4000);
+        pixels = (u32 *)memAlloc(0x4000);
         *pixels = 0;
-        ((void (*)(TexInfo *, u32 *, s32, s32, s32)) * (s32 *)njSetTextureInfoSlot)(&info, pixels, 0x8902, 0x100, 0x20);
+        njSetTextureInfo(&info, pixels, 0x8902, 0x100, 0x20);
         name = popup->names;
         popup->list.names = name;
         popup->list.count = 2;
         for (i = 2; i > 0; i--, name++) {
-            ((void (*)(CaptionTexName *, TexInfo *, s32, s32)) * (s32 *)njSetTextureNameSlot)(
+            njSetTextureName(
                 name, &info, i + 0x120, 0x40800000);
         }
-        ((s32 (*)(CaptionTexList *)) * (s32 *)njLoadTextureSlot)(&popup->list);
+        njLoadTexture(&popup->list);
         memFree(pixels);
     } else if (popup->actor != actor) {
         popup->hidden = hidden;
@@ -319,7 +317,7 @@ void BtlCaptionDraw(void) {
         banner.x = box->x + w->slide + 8.0f;
         banner.y = 268.0f;
         banner.z = SCALE;
-        DrawBanner(&banner);
+        njDrawQuadTextureEx(&banner);
     }
     njSetQuadTexture(1, color);
     rect.uv.u1 = 0.84375f;
@@ -330,7 +328,7 @@ void BtlCaptionDraw(void) {
     rect.x0 = rect.x1 - 216.0f;
     rect.y0 = box->y + 104.0f;
     rect.y1 = rect.y0 + 24.0f;
-    DrawRect(&rect, SCALE);
+    njDrawQuadTexture(&rect, SCALE);
     njSetTextureFn(btlFxTexList);
     njSetQuadTexture(4, color);
     uv = btlCaptionSlashUv;
@@ -339,14 +337,14 @@ void BtlCaptionDraw(void) {
     rect.y0 = box->y + 0.0f;
     rect.x1 = rect.x0 + 12.0f;
     rect.y1 = rect.y0 + 24.0f;
-    DrawRect(&rect, 5.0f / 7.0f);
+    njDrawQuadTexture(&rect, 5.0f / 7.0f);
     if (actor->index < 4) {
         rect.y0 = box->y + 0.0f + 24.0f;
         rect.y1 = rect.y0 + 24.0f;
-        DrawRect(&rect, 5.0f / 7.0f);
+        njDrawQuadTexture(&rect, 5.0f / 7.0f);
         rect.y0 = box->y + 0.0f + 48.0f;
         rect.y1 = rect.y0 + 24.0f;
-        DrawRect(&rect, 5.0f / 7.0f);
+        njDrawQuadTexture(&rect, 5.0f / 7.0f);
         rect.x0 = box->x + 84.0f;
         rect.y0 = box->y + 0.0f + 24.0f;
         BtlDrawNumber(sheet->mp, -4, &rect, uv - 23, 5.0f / 7.0f);
@@ -502,7 +500,7 @@ void BtlCaptionDraw(void) {
         rgba.c.a = box->alpha * 192.0f;
         v[2].color = v[3].color = v[4].color = v[5].color = rgba.word;
         njSetTextureNum(actor->index);
-        ((void (*)(Vertex *, s32, s32, s32)) * (s32 *)njDrawTextureSlot)(v, 6, njGetTextureNum(), 1);
+        njDrawTexture(v, 6, njGetTextureNum(), 1);
     }
 }
 

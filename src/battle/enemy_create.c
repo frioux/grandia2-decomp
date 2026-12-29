@@ -4,7 +4,7 @@
 #include "btl_actor.h"
 #include "btl_unit.h"
 
-#define DISTANCE(a, b) ((*(f32(**)(ActorVec *, ActorVec *))njDistanceP2PSlot)(&(a)->position, &(b)->position))
+#define DISTANCE(a, b) (njDistanceP2P(&(a)->position, &(b)->position))
 
 typedef struct {
     f32 x;

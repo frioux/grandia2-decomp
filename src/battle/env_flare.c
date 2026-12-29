@@ -29,7 +29,7 @@ void EnvFlareDrawSprite(s32 index, f32 *quad, f32 alpha, f32 step, f32 size) {
     Vec3f place;
     f32 screen[4];
 
-    (*(void (**)(s32, s32))njSetQuadTextureSlot)(index + 1, ((s32)(alpha * 255.0f) << 24) | 0xFFFFFF);
+    njSetQuadTexture(index + 1, ((s32)(alpha * 255.0f) << 24) | 0xFFFFFF);
     place.x = btlCameraShot.target.x + (btlLight.sunPosition.x - btlCameraShot.target.x) * step;
     place.y = btlCameraShot.target.y + (btlLight.sunPosition.y - btlCameraShot.target.y) * step;
     place.z = btlCameraShot.target.z + (btlLight.sunPosition.z - btlCameraShot.target.z) * step;
@@ -38,7 +38,7 @@ void EnvFlareDrawSprite(s32 index, f32 *quad, f32 alpha, f32 step, f32 size) {
     quad[2] = screen[0] + size;
     quad[1] = screen[1] - size;
     quad[3] = screen[1] + size;
-    (*(void (**)(f32 *, f32))njDrawQuadTextureSlot)(quad, -1.0f / (index * 0.01f + -3.2f));
+    njDrawQuadTexture(quad, -1.0f / (index * 0.01f + -3.2f));
 }
 
 /* Draws the lens flare toward the lamp, fading with its distance from the middle. */
@@ -78,7 +78,7 @@ void EnvFlareDraw(void) {
     if (0.0f < alpha) {
         njColorBlendingMode(0, 8);
         njColorBlendingMode(1, 10);
-        (*(void (**)(u8 *))njSetTextureSlot)(btlFlareTexList);
+        njSetTexture(btlFlareTexList);
         njQuadTextureStart(1);
         quad.uv[0] = quad.uv[1] = 0.0f;
         quad.uv[2] = quad.uv[3] = 0.99609375f;

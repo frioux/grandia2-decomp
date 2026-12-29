@@ -7,7 +7,6 @@
 #include "btl_dbg.h"
 #include "btl_ip.h"
 
-#define mPrint (*(void (**)(s32, u8 *))njPrintSlot)
 
 extern void BtlHudDmgUpdate();
 extern s32 BtlHudDmgDraw();
@@ -53,12 +52,12 @@ void DebugDisplayPage(void) {
     } else if (btlDebugPadPressed & 0xC0) {
         btlHudHideFlags ^= 1 << btlDebugCursor;
     }
-    mPrint(0x10007, dbgDisplayPageTitleText);
+    njPrint(0x10007, dbgDisplayPageTitleText);
     DbgBtlPrintCursor(2, btlDebugCursor + 9);
-    mPrint(0x40009, dbgDisplayPageLine1Text);
-    mPrint(0x4000A, dbgDisplayPageLine2Text);
-    mPrint(0x4000B, dbgDisplayPageLine3Text);
-    mPrint(0x4000C, dbgDisplayPageLine4Text);
+    njPrint(0x40009, dbgDisplayPageLine1Text);
+    njPrint(0x4000A, dbgDisplayPageLine2Text);
+    njPrint(0x4000B, dbgDisplayPageLine3Text);
+    njPrint(0x4000C, dbgDisplayPageLine4Text);
     DbgBtlPrintOnOff(0xB, 9, btlHudHideFlags & 1);
     DbgBtlPrintOnOff(0xB, 0xA, btlHudHideFlags & 2);
     DbgBtlPrintOnOff(0xB, 0xB, btlHudHideFlags & 4);

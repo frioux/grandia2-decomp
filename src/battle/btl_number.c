@@ -2,7 +2,7 @@
 #include "common.h"
 #include "slots.h"
 
-#define DRAW(s, a) ((void (*)(GlyphSprite *, f32))*(s32 *)njDrawQuadTextureSlot)(s, a)
+#define DRAW(s, a) njDrawQuadTexture(s, a)
 
 typedef struct {
     f32 u0, v0, u1, v1;

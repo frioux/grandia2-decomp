@@ -125,22 +125,22 @@ void WindowDraw(Window *window) {
     quad.y = window->y - 8.0f;
     quad.right = quad.x + 16.0f;
     quad.bottom = quad.y + 16.0f;
-    ((void (*)(Quad *, f32)) * (s32 *)njDrawQuadTextureSlot)(&quad, z);
+    njDrawQuadTexture(&quad, z);
     quad.x += window->width;
     quad.right = quad.x + 16.0f;
     quad.u = 0.5f;
     quad.u2 = 1.0f;
-    ((void (*)(Quad *, f32)) * (s32 *)njDrawQuadTextureSlot)(&quad, z);
+    njDrawQuadTexture(&quad, z);
     quad.y += window->height;
     quad.bottom = quad.y + 16.0f;
     quad.v = 0.5f;
     quad.v2 = 1.0f;
-    ((void (*)(Quad *, f32)) * (s32 *)njDrawQuadTextureSlot)(&quad, z);
+    njDrawQuadTexture(&quad, z);
     quad.x = window->x - 8.0f;
     quad.right = quad.x + 16.0f;
     quad.u = 0.0f;
     quad.u2 = 0.5f;
-    ((void (*)(Quad *, f32)) * (s32 *)njDrawQuadTextureSlot)(&quad, z);
+    njDrawQuadTexture(&quad, z);
     quad.u = quad.v = 0.01f;
     quad.u2 = quad.v2 = 0.99f;
     njSetQuadTexture(window->style + 0x22, color);
@@ -149,11 +149,11 @@ void WindowDraw(Window *window) {
     quad.right = quad.x + window->width - 16.0f;
     quad.bottom = quad.y + 16.0f;
     quad.u2 = (window->width - 16.0f) / 16.0f;
-    ((void (*)(Quad *, f32)) * (s32 *)njDrawQuadTextureSlot)(&quad, z);
+    njDrawQuadTexture(&quad, z);
     njSetQuadTexture(window->style + 0x23, color);
     quad.y += window->height + 16.0f;
     quad.bottom = quad.y + 16.0f;
-    ((void (*)(Quad *, f32)) * (s32 *)njDrawQuadTextureSlot)(&quad, z);
+    njDrawQuadTexture(&quad, z);
     njSetQuadTexture(window->style + 0x24, color);
     quad.x = window->x - 16.0f;
     quad.y = window->y + 8.0f;
@@ -161,11 +161,11 @@ void WindowDraw(Window *window) {
     quad.bottom = quad.y + window->height - 16.0f;
     quad.u2 = 0.99f;
     quad.v2 = (window->height - 16.0f) / 16.0f;
-    ((void (*)(Quad *, f32)) * (s32 *)njDrawQuadTextureSlot)(&quad, z);
+    njDrawQuadTexture(&quad, z);
     njSetQuadTexture(window->style + 0x25, color);
     quad.x += window->width + 16.0f;
     quad.right = quad.x + 16.0f;
-    ((void (*)(Quad *, f32)) * (s32 *)njDrawQuadTextureSlot)(&quad, z);
+    njDrawQuadTexture(&quad, z);
     njQuadTextureEnd();
 }
 
