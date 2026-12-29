@@ -1,7 +1,7 @@
 #include "common.h"
 
 /* the size of a particle record, by its type */
-s32 DebugParticleTypeSize(s16 *type) {
+s32 DebugIconTypeSize(s16 *type) {
     s16 t = *type;
 
     if (t == 0x29) {

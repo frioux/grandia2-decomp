@@ -23,7 +23,7 @@ typedef struct {
 } SavedPlace;
 
 
-extern MapConfig D_247280;
+extern MapConfig gMapConfig;
 extern s16 gFieldCamZoomMode;
 extern f32 gCamScreen;
 extern f32 CamFovDistance(s32);
@@ -263,8 +263,8 @@ void VecSnapToAxisMap(f32 *in, f32 *out) {
     }
 }
 
-MapConfig *FldCamConfigGet(void) {
-    return &D_247280;
+MapConfig *MapConfigGet(void) {
+    return &gMapConfig;
 }
 
 s16 FieldCamGetZoomMode(void) {

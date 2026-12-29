@@ -137,6 +137,6 @@ typedef struct {
 #define MAP_CAM_YAW_LIMIT 0x10
 
 /* the settings of the map the party is on */
-extern MapConfig *FldCamConfigGet(void);
+extern MapConfig *MapConfigGet(void);
 
 #endif

@@ -23,7 +23,7 @@ s32 MdlPoolSelect(MdlPool *pool) {
 }
 
 /* takes the next free node */
-FieldNode *MdlPoolAllocPart(void) {
+FieldNode *MdlPoolAllocNode(void) {
     PoolNodeList *list = gMdlPool->nodes;
     s32 index = list->count;
     s32 count = index + 1;

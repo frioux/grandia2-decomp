@@ -1,7 +1,7 @@
 #include "common.h"
 
 /* the size of a record, by its type */
-s32 PartyPickTypeSize(s16 *type) {
+s32 SndManagerTypeSize(s16 *type) {
     s16 t = *type;
 
     if (t == 0x29) {
