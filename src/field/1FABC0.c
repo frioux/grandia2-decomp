@@ -5,12 +5,11 @@ extern void func_00233CB0(s32);
 extern s32 func_002343D8(s32);
 
 void func_001FABC0(void) {
-    s32 temp_v0;
+    s32 handle = func_002343D8(0x1002);
 
-    temp_v0 = func_002343D8(0x1002);
-    if (temp_v0 != 0) {
-        (*(s32 (**)(s32))0x1008B4)(temp_v0);
-        func_00233CB0(temp_v0);
+    if (handle != 0) {
+        (*(s32 (**)(s32))0x1008B4)(handle);
+        func_00233CB0(handle);
     }
 }
 
