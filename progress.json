@@ -112,9 +112,9 @@
    "code": 772696,
    "matched_code": 710072,
    "game": {
-    "functions": 3425,
+    "functions": 3423,
     "matched_functions": 3388,
-    "code": 766012,
+    "code": 765956,
     "matched_code": 703388
    },
    "libraries": {
@@ -129,20 +129,26 @@
      "matched_functions": 3,
      "code": 292,
      "matched_code": 292
+    },
+    "crt0": {
+     "functions": 2,
+     "matched_functions": 0,
+     "code": 56,
+     "matched_code": 0
     }
    }
   },
   {
    "name": "BATTLE.BIN",
    "functions": 672,
-   "matched_functions": 656,
+   "matched_functions": 662,
    "code": 364152,
-   "matched_code": 332836,
+   "matched_code": 345204,
    "game": {
-    "functions": 637,
-    "matched_functions": 621,
-    "code": 357440,
-    "matched_code": 326124
+    "functions": 635,
+    "matched_functions": 627,
+    "code": 357384,
+    "matched_code": 338492
    },
    "libraries": {
     "libgcc": {
@@ -156,6 +162,12 @@
      "matched_functions": 4,
      "code": 320,
      "matched_code": 320
+    },
+    "crt0": {
+     "functions": 2,
+     "matched_functions": 0,
+     "code": 56,
+     "matched_code": 0
     }
    }
   },
