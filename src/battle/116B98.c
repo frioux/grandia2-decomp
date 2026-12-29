@@ -88,7 +88,7 @@ s32 TextGlyphDecode(u16 code, u8 *out) {
         s32 y;
 
         if (code >= 0xF000) {
-            glyph += (((code & 0xFF00) - 0xF000 >> 8) * 0xD0 + (code & 0xFF) + 0xB0) * 72;
+            glyph += ((((code & 0xFF00) - 0xF000) >> 8) * 0xD0 + (code & 0xFF) + 0xB0) * 72;
         } else {
             glyph += 0x288;
         }

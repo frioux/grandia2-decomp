@@ -147,8 +147,6 @@ void BtlSetupLoad(void) {
     } else {
         char *cursor;
         char *file;
-        s32 i;
-        u8 *level;
         s32 item;
 
         file = (*((char *(**)(s32))memAllocSlot))(0x2000);
@@ -225,8 +223,8 @@ void BtlSetupLoad(void) {
         UtilReadInt(&cursor, 1);
         {
             s32 i;
-            u8 *level;
-            level = btlEggSpells + 0x48;
+            u8 *level = btlEggSpells + 0x48;
+
             for (i = 1; i < 5; i++) {
                 UtilReadInt(&cursor, 1);
                 READ_LEVELS(level)
