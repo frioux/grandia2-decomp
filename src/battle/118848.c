@@ -1,4 +1,3 @@
-/* Parked: score 335 (levers). */
 #include "common.h"
 #include "slots.h"
 
@@ -19,24 +18,23 @@ typedef struct {
 extern MarkStack00118848 D_00164ED0;
 extern s32 D_0016CC90;
 
+/* Draws a model tree, calling back before nodes the mark stack names. */
 void func_00118848(Node00118848 *node) {
-    Node00118848 *other;
-    while (other != 0) {
-        if ((D_00164ED0.top >= 0) && (D_00164ED0.marks[D_00164ED0.top] == (++D_0016CC90))) {
+        if (D_00164ED0.top >= 0 && D_00164ED0.marks[D_00164ED0.top] == ++D_0016CC90) {
             D_00164ED0.callback(node, D_0016CC90);
             while (D_00164ED0.marks[--D_00164ED0.top] == D_0016CC90) {
             }
         }
-        (*((void (**)(void)) njPushMatrixExSlot))();
-        (*((void (**)(s32, Node00118848 *, s32)) func_00257450Slot))(0, node, 0);
-        if ((node->model != 0) && (!(node->flags & 8))) {
-            (*((void (**)(void *)) njCnkEasyDrawModelSlot))(node->model);
+        (*(void (**)(void))njPushMatrixExSlot)();
+        (*(void (**)(s32, Node00118848 *, s32))func_00257450Slot)(0, node, 0);
+        if (node->model != NULL && !(node->flags & 8)) {
+            (*(void (**)(void *))njCnkEasyDrawModelSlot)(node->model);
         }
-        if (node->child != 0) {
+        if (node->child != NULL) {
             func_00118848(node->child);
         }
         njPopMatrixEx();
-        other = node->next;
-        node = other;
-    }
+        if (node->next != NULL) {
+            func_00118848(node->next);
+        }
 }
