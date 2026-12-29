@@ -1,8 +1,9 @@
 #include "common.h"
+#include "slots.h"
 
 extern void func_00217190(s32);
 extern u8 D_0023980C;
-extern s32 *D_00239ED4;
+extern s32 *evtAreaTable;
 
 typedef struct {
     u8 pad0[0x4];
@@ -16,13 +17,13 @@ void func_0020DE08(void) {
         if (D_0023980C & 4) {
                 var_s1 = 0;
                 {
-                        while (var_s1 < (*D_00239ED4)) {
-                                new_var = &D_00239ED4[var_s1];
+                        while (var_s1 < (*evtAreaTable)) {
+                                new_var = &evtAreaTable[var_s1];
                                 temp_s0 = new_var->unk4;
                                 if (temp_s0 != 0) {
-                                        (*((s32 (**)(s32)) 0x100594))(0x40100000);
+                                        (*((s32 (**)(s32)) njControl3DSlot))(0x40100000);
                                         func_00217190(temp_s0);
-                                        (*((s32 (**)(s32)) 0x100594))(0x40100000);
+                                        (*((s32 (**)(s32)) njControl3DSlot))(0x40100000);
                                 }
                                 var_s1 += 1;
                         }

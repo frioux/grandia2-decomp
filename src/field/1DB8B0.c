@@ -6,6 +6,6 @@ s32 func_001DB8B0(s32 arg0) {
     return FieldScratchAlloc(((arg0 * 3) + 5) * 4);
 }
 
-s32 func_001DB8D8(void) {
+s32 MapWallAllocCylinder(void) {
     return FieldScratchAlloc(0x14);
 }

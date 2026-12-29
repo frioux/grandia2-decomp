@@ -1,5 +1,6 @@
 /* score 2010 - near miss, registers or instruction order differ */
 #include "common.h"
+#include "slots.h"
 
 typedef struct  {
     s32 unk0;
@@ -52,7 +53,7 @@ extern s32 D_00239EC4;
 extern s32 (*D_0023AF28[2])(f32 *, f32);
 extern void func_002170A0(void);
 extern void func_002148B0();
-extern void func_00214410();
+extern void MtxLoad();
 extern void FieldNodeTranslate();
 extern void FieldNodeRotate();
 extern void FieldNodeScale();
@@ -74,7 +75,7 @@ void func_00217190(S217190 *obj) {
     if ((!(mask & 8)) && (obj->active != 0)) {
         func_002170A0();
         func_002148B0(obj->matrix);
-        (*((void (**)(void)) 0x10087C))();
+        (*((void (**)(void)) njPushMatrixExSlot))();
         flags = obj->flags;
         D_0023AF16 = obj->alpha;
         D_0023AF11 = 0;
@@ -87,10 +88,10 @@ void func_00217190(S217190 *obj) {
             D_0023AF78 = obj->colour[3];
         }
         if (obj->extra != 0) {
-            (*((void (**)(void *)) 0x100A14))(obj->extra);
+            (*((void (**)(void *)) njSetTextureSlot))(obj->extra);
         }
         if (flags & 0x80) {
-            func_00214410(obj->child);
+            MtxLoad(obj->child);
         }
         if (!(mask & 1)) {
             FieldNodeTranslate(obj->unk8);
@@ -138,11 +139,11 @@ void func_00217190(S217190 *obj) {
                         D_0023AF58 = ((S216FB0 *) frames)->unk8;
                         D_0023AF4C = ((S216FB0 *) frames)->unkA.byte & 0xF;
                         D_0023AF1A = (((S216FB0 *) frames)->unkA.half >> 6) & 3;
-                        (*((void (**)(void *, f32)) 0x100970))(frames, obj->frame);
+                        (*((void (**)(void *, f32)) func_0025CB18Slot))(frames, obj->frame);
                         D_0023AFE0 = 0;
                         if (table != 0) {
                             D_0023AFE0 = 1;
-                            (*((void (**)(s32, f32, s32)) 0x1004D4))(table, obj->frame, 0x29);
+                            (*((void (**)(s32, f32, s32)) func_002574E8Slot))(table, obj->frame, 0x29);
                         }
                         do {
                         }
@@ -153,7 +154,7 @@ void func_00217190(S217190 *obj) {
             }
         }
         while (0);
-        (*((void (**)(void)) 0x10080C))();
+        njPopMatrixEx();
         D_0023AF10 = 0;
     }
 }

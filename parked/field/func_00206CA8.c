@@ -1,5 +1,6 @@
 /* score 11985 - compiling draft, structure and types not yet matched */
 #include "common.h"
+#include "slots.h"
 
 extern u32 FieldHeapAlloc();
 extern void FieldHeapFree();
@@ -64,13 +65,13 @@ void func_00206CA8(void) {
 loop_1:
     temp_v0 = func_00207D00(STR_00244B08, temp_a1);
     if (temp_v0 != 0) {
-        (*(s32 (**)())0x100354)(temp_v0, sp);
-        (*(s32 (**)())0x100350)(temp_v0, &sp4);
+        (*(s32 (**)())func_00254F70Slot)(temp_v0, sp);
+        (*(s32 (**)())func_00254F60Slot)(temp_v0, &sp4);
         if (var_s5 == 0) {
             var_s5 = FieldHeapAlloc(sp4 << 0xB, sp4);
         }
         temp_s0 = func_00207BD8(temp_v0, sp4, var_s5);
-        (*(s32 (**)())0x100308)(temp_v0);
+        (*(s32 (**)())gdFsCloseSlot)(temp_v0);
         if (temp_s0 == 0) {
             temp_s6 = var_s5 + (*(s32 *)(sp + 0x0));
             var_s1 = var_s5;
@@ -87,7 +88,7 @@ loop_7:
                     var_s1 = (((*(s8 *)((u8 *)(var_s1) + 1)) ^ 0xA) == 0) ? (var_s1 + 2) : var_s1;
                     break;
                 case 0x5B:
-                    if ((*(s32 (**)())0x1019B0)(var_s1, STR_00244B18, 0xE) == 0) {
+                    if ((*(s32 (**)())strncmpSlot)(var_s1, STR_00244B18, 0xE) == 0) {
                         var_s1 += 0xF;
                     } else {
                         do {
@@ -105,9 +106,9 @@ loop_24:
                     }
                     break;
                 default:
-                    if ((*(s32 (**)())0x1019B0)(var_s1, STR_00244B28, 6) == 0) {
+                    if ((*(s32 (**)())strncmpSlot)(var_s1, STR_00244B28, 6) == 0) {
                         var_s1_2 = var_s1 + 6;
-                        if ((*(s32 (**)())0x1019BC)((*(s8 *)((u8 *)(var_s1) + 6)), STR_00244B30) != 0) {
+                        if ((*(s32 (**)())isdigitSlot)((*(s8 *)((u8 *)(var_s1) + 6)), STR_00244B30) != 0) {
                             var_s1_2 += 1;
                             var_s7 = (*(s8 *)((u8 *)(var_s1) + 6)) - 0x30;
                         }
@@ -115,88 +116,88 @@ loop_24:
                         *(var_s7 + &D_2473F0) = sp8;
                         goto block_84;
                     }
-                    if ((*(s32 (**)())0x1019B0)(var_s1, STR_00244B30, 9) == 0) {
+                    if ((*(s32 (**)())strncmpSlot)(var_s1, STR_00244B30, 9) == 0) {
                         D_002396D0 = 0;
                         var_v0 = IniReadHex(IniSkipAssign(var_s1 + 9, STR_00244B40), &D_002396D0);
                         goto block_83;
                     }
-                    if ((*(s32 (**)())0x1019B0)(var_s1, STR_00244B40, 0xB) == 0) {
+                    if ((*(s32 (**)())strncmpSlot)(var_s1, STR_00244B40, 0xB) == 0) {
                         D_002396D4 = 0;
                         var_v0 = IniReadHex(IniSkipAssign(var_s1 + 0xB, STR_00244B50), &D_002396D4);
                         goto block_83;
                     }
-                    if ((*(s32 (**)())0x1019B0)(var_s1, STR_00244B50, 0xF) == 0) {
+                    if ((*(s32 (**)())strncmpSlot)(var_s1, STR_00244B50, 0xF) == 0) {
                         temp_s1 = IniReadWord(IniSkipAssign(var_s1 + 0xF, STR_00244B70), &spC);
-                        if ((*(s32 (**)())0x1019B0)((u32) spC, &D_00244B60, 2) == 0) {
+                        if ((*(s32 (**)())strncmpSlot)((u32) spC, &D_00244B60, 2) == 0) {
                             D_002396D8 = 1;
                         }
                         var_a0_2 = temp_s1;
-                        if ((*(s32 (**)())0x1019B0)((u32) spC, &D_00244B68, 3) == 0) {
+                        if ((*(s32 (**)())strncmpSlot)((u32) spC, &D_00244B68, 3) == 0) {
                             D_002396D8 = 0;
                         }
                         goto block_84;
                     }
-                    if ((*(s32 (**)())0x1019B0)(var_s1, STR_00244B70, 0xA) == 0) {
+                    if ((*(s32 (**)())strncmpSlot)(var_s1, STR_00244B70, 0xA) == 0) {
                         temp_s1_2 = IniReadWord(IniSkipAssign(var_s1 + 0xA, STR_00244B80), &spC);
-                        if ((*(s32 (**)())0x1019B0)((u32) spC, &D_00244B60, 2) == 0) {
+                        if ((*(s32 (**)())strncmpSlot)((u32) spC, &D_00244B60, 2) == 0) {
                             D_00239800 = 1;
                         }
                         var_a0_2 = temp_s1_2;
-                        if ((*(s32 (**)())0x1019B0)((u32) spC, &D_00244B68, 3) == 0) {
+                        if ((*(s32 (**)())strncmpSlot)((u32) spC, &D_00244B68, 3) == 0) {
                             D_00239800 = 0;
                         }
                         goto block_84;
                     }
-                    if ((*(s32 (**)())0x1019B0)(var_s1, STR_00244B80, 5) == 0) {
+                    if ((*(s32 (**)())strncmpSlot)(var_s1, STR_00244B80, 5) == 0) {
                         temp_s1_3 = IniReadWord(IniSkipAssign(var_s1 + 5, STR_00244B88), &spC);
-                        if ((*(s32 (**)())0x1019B0)((u32) spC, &D_00244B60, 2) == 0) {
+                        if ((*(s32 (**)())strncmpSlot)((u32) spC, &D_00244B60, 2) == 0) {
                             D_002397FD = 1;
                         }
                         var_a0_2 = temp_s1_3;
-                        if ((*(s32 (**)())0x1019B0)((u32) spC, &D_00244B68, 3) == 0) {
+                        if ((*(s32 (**)())strncmpSlot)((u32) spC, &D_00244B68, 3) == 0) {
                             D_002397FD = 0;
                         }
                         goto block_84;
                     }
-                    if ((*(s32 (**)())0x1019B0)(var_s1, STR_00244B88, 9) == 0) {
+                    if ((*(s32 (**)())strncmpSlot)(var_s1, STR_00244B88, 9) == 0) {
                         temp_s1_4 = IniReadWord(IniSkipAssign(var_s1 + 9, STR_00244B98), &spC);
-                        if ((*(s32 (**)())0x1019B0)((u32) spC, &D_00244B60, 2) == 0) {
+                        if ((*(s32 (**)())strncmpSlot)((u32) spC, &D_00244B60, 2) == 0) {
                             D_00239808 = 1;
                         }
                         var_a0_2 = temp_s1_4;
-                        if ((*(s32 (**)())0x1019B0)((u32) spC, &D_00244B68, 3) == 0) {
+                        if ((*(s32 (**)())strncmpSlot)((u32) spC, &D_00244B68, 3) == 0) {
                             D_00239808 = 0;
                         }
                         goto block_84;
                     }
-                    if ((*(s32 (**)())0x1019B0)(var_s1, STR_00244B98, 7) == 0) {
+                    if ((*(s32 (**)())strncmpSlot)(var_s1, STR_00244B98, 7) == 0) {
                         temp_s1_5 = IniReadWord(IniSkipAssign(var_s1 + 7, STR_00244BA0), &spC);
                         func_001F5AF0(1);
-                        if ((*(s32 (**)())0x1019B0)((u32) spC, &D_00244B60, 2) == 0) {
+                        if ((*(s32 (**)())strncmpSlot)((u32) spC, &D_00244B60, 2) == 0) {
                             D_002396F1 = 1;
                         }
                         var_a0_2 = temp_s1_5;
-                        if ((*(s32 (**)())0x1019B0)((u32) spC, &D_00244B68, 3) == 0) {
+                        if ((*(s32 (**)())strncmpSlot)((u32) spC, &D_00244B68, 3) == 0) {
                             D_002396F1 = 0;
                         }
                         goto block_84;
                     }
-                    if ((*(s32 (**)())0x1019B0)(var_s1, STR_00244BA0, 4) == 0) {
+                    if ((*(s32 (**)())strncmpSlot)(var_s1, STR_00244BA0, 4) == 0) {
                         temp_s1_6 = IniReadWord(IniSkipAssign(var_s1 + 4, STR_00244BA8), &spC);
-                        if ((*(s32 (**)())0x1019B0)((u32) spC, &D_00244B60, 2) == 0) {
+                        if ((*(s32 (**)())strncmpSlot)((u32) spC, &D_00244B60, 2) == 0) {
                             D_002396F0 = 1;
                         }
                         var_a0_2 = temp_s1_6;
-                        if ((*(s32 (**)())0x1019B0)((u32) spC, &D_00244B68, 3) == 0) {
+                        if ((*(s32 (**)())strncmpSlot)((u32) spC, &D_00244B68, 3) == 0) {
                             D_002396F0 = 0;
                         }
                         goto block_84;
                     }
-                    if ((*(s32 (**)())0x1019B0)(var_s1, STR_00244BA8, 9) != 0) {
-                        if ((*(s32 (**)())0x1019B0)(var_s1, STR_00244BB8, 3) != 0) {
-                            if ((*(s32 (**)())0x1019B0)(var_s1, STR_00244BC0, 4) != 0) {
-                                if ((*(s32 (**)())0x1019B0)(var_s1, STR_00244BC8, 2) != 0) {
-                                    if ((*(s32 (**)())0x1019B0)(var_s1, STR_00244BD0, 2) == 0) {
+                    if ((*(s32 (**)())strncmpSlot)(var_s1, STR_00244BA8, 9) != 0) {
+                        if ((*(s32 (**)())strncmpSlot)(var_s1, STR_00244BB8, 3) != 0) {
+                            if ((*(s32 (**)())strncmpSlot)(var_s1, STR_00244BC0, 4) != 0) {
+                                if ((*(s32 (**)())strncmpSlot)(var_s1, STR_00244BC8, 2) != 0) {
+                                    if ((*(s32 (**)())strncmpSlot)(var_s1, STR_00244BD0, 2) == 0) {
                                         var_a0_3 = IniSkipAssign(var_s1 + 2);
                                         var_a1 = &D_002396EC;
                                         goto block_82;

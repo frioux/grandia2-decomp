@@ -8,9 +8,9 @@ typedef struct  {
 } BarVert;
 extern BarVert D_0023B528[];
 extern s16 D_00249826;
-extern s32 func_002361E0(f32);
+extern s32 fptoui(f32);
 
-void func_0022D810(void) {
+void FieldBarSlideDraw(void) {
     BarVert *v;
     f32 t;
     f32 x;
@@ -24,7 +24,7 @@ void func_0022D810(void) {
         x = offset;
         v[2].x = x;
         v[3].x = x;
-        alpha = func_002361E0(__builtin_fabsf(t * 10.0f) * 0.8f);
+        alpha = fptoui(__builtin_fabsf(t * 10.0f) * 0.8f);
         if (((u32) alpha) >= 0x100) {
             alpha = 0xFF;
         }
@@ -37,7 +37,7 @@ void func_0022D810(void) {
         x = 319.0f - offset;
         v[22].x = x;
         v[23].x = x;
-        alpha = func_002361E0(__builtin_fabsf(offset) * 0.8f);
+        alpha = fptoui(__builtin_fabsf(offset) * 0.8f);
         if (((u32) alpha) >= 0x100) {
             alpha = 0xFF;
         }

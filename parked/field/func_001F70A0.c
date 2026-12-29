@@ -1,5 +1,6 @@
 /* score 1400. One fewer saved register is used. */
 #include "common.h"
+#include "slots.h"
 
 typedef struct Light {
     u8 pad0[0x44];
@@ -52,7 +53,7 @@ void func_001F70A0(Task *o) {
         len2 = x * x + y * y + z * z;
         speed = p->speed;
         inv = FieldInvSqrt(len2);
-        if (speed < (*(f32 (**)(f32))0x101994)(len2)) {
+        if (speed < sqrtf(len2)) {
             k = inv * speed;
             l->pos[0] += x * k;
             l->pos[1] += y * k;
@@ -67,7 +68,7 @@ void func_001F70A0(Task *o) {
     }
     case 2: {
         Light *l;
-        f32 (**sine)(f32) = (f32 (**)(f32))0x101978;
+        f32 (**sine)(f32) = (f32 (**)(f32))sinfSlot;
         f32 a;
 
         p = &o->pulse;

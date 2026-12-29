@@ -34,7 +34,7 @@ extern s32 D_0023B058;
 extern void FieldNodeTranslate(f32 *);
 extern void FieldNodeRotate(f32 *);
 extern void func_00216848(S21B808 *, s32, s32, f32, S23B040 *);
-extern void func_002148A8(f32 *, f32 *);
+extern void MtxTransformFull(f32 *, f32 *);
 extern S21B808Part *func_0021C850(S21B808 *, s32);
 extern s32 func_00214B68(f32 *, f32);
 
@@ -70,7 +70,7 @@ void func_0021B808(S21B808 *obj) {
     v[1] = 0.0f;
     v[2] = 0.0f;
     v[3] = 1.0f;
-    func_002148A8(v, v);
+    MtxTransformFull(v, v);
     part = func_0021C850(obj, 1);
     model->position[0] = v[0];
     model->unk18 = D_0023B058 + 0x8000;

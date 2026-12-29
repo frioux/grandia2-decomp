@@ -29,7 +29,7 @@ extern CamScrPath D_249278;
 extern u8 *func_001FCDD8(void);
 extern s16 func_001FCDE8(void);
 extern s32 func_001F33D8(s16, s16, s32);
-extern s32 func_001F7CB0(s32 *, f32, f32);
+extern s32 FldMoveCmdGlobalAdd32(s32 *, f32, f32);
 
 static inline s32 TurnAngle(CamScrInterp *interp) {
     double full = 360.0;
@@ -148,10 +148,10 @@ u32 CamScrExec(u32 state, FieldCamera *camera, s32 *script) {
             func_001F33D8(1, 0xF0, D_0023AE64[1]);
             D_0023AE64 += 2;
         } else if (*D_0023AE64 == 0x10023) {
-            func_001F7CB0(D_0023AE64 + 1, D_0023AE64[5], D_0023AE64[4]);
+            FldMoveCmdGlobalAdd32(D_0023AE64 + 1, D_0023AE64[5], D_0023AE64[4]);
             D_0023AE64 += 6;
         } else if (*D_0023AE64 == 0x10025) {
-            func_001F7CB0(D_0023AE64 + 1, CamScrArgFloat(D_0023AE64[5]), CamScrArgFloat(D_0023AE64[4]));
+            FldMoveCmdGlobalAdd32(D_0023AE64 + 1, CamScrArgFloat(D_0023AE64[5]), CamScrArgFloat(D_0023AE64[4]));
             D_0023AE64 += 6;
         } else if (*D_0023AE64 == 0x10024) {
             if (!(D_0023AE68 & 2)) {
@@ -271,40 +271,40 @@ u32 CamScrExec(u32 state, FieldCamera *camera, s32 *script) {
         }
         if (D_249258.active) {
             if (D_249258.type == 0) {
-                camera->lookAt[0] = D_002390EC->small[D_249258.idx].x[D_249258.frame] + D_249258.x;
-                camera->lookAt[1] = D_002390EC->small[D_249258.idx].y[D_249258.frame] + D_249258.y;
-                camera->lookAt[2] = D_002390EC->small[D_249258.idx].z[D_249258.frame] + D_249258.z;
+                camera->lookAt[0] = mapPathWork->small[D_249258.idx].x[D_249258.frame] + D_249258.x;
+                camera->lookAt[1] = mapPathWork->small[D_249258.idx].y[D_249258.frame] + D_249258.y;
+                camera->lookAt[2] = mapPathWork->small[D_249258.idx].z[D_249258.frame] + D_249258.z;
             } else {
-                camera->lookAt[0] = D_002390EC->big[D_249258.idx].x[D_249258.frame] + D_249258.x;
-                camera->lookAt[1] = D_002390EC->big[D_249258.idx].y[D_249258.frame] + D_249258.y;
-                camera->lookAt[2] = D_002390EC->big[D_249258.idx].z[D_249258.frame] + D_249258.z;
+                camera->lookAt[0] = mapPathWork->big[D_249258.idx].x[D_249258.frame] + D_249258.x;
+                camera->lookAt[1] = mapPathWork->big[D_249258.idx].y[D_249258.frame] + D_249258.y;
+                camera->lookAt[2] = mapPathWork->big[D_249258.idx].z[D_249258.frame] + D_249258.z;
             }
             if (++D_249258.frame >= D_249258.count) {
                 D_249258.active = 0;
                 if (D_249258.type == 0) {
-                    D_002390EC->smallUsed[D_249258.idx] = 0;
+                    mapPathWork->smallUsed[D_249258.idx] = 0;
                 } else {
-                    D_002390EC->bigUsed[D_249258.idx] = 0;
+                    mapPathWork->bigUsed[D_249258.idx] = 0;
                 }
             }
         }
         if (D_249278.active) {
             /* the original tests the other path's type here */
             if (D_249258.type == 0) {
-                camera->eye[0] = D_002390EC->small[D_249278.idx].x[D_249278.frame] + D_249278.x;
-                camera->eye[1] = D_002390EC->small[D_249278.idx].y[D_249278.frame] + D_249278.y;
-                camera->eye[2] = D_002390EC->small[D_249278.idx].z[D_249278.frame] + D_249278.z;
+                camera->eye[0] = mapPathWork->small[D_249278.idx].x[D_249278.frame] + D_249278.x;
+                camera->eye[1] = mapPathWork->small[D_249278.idx].y[D_249278.frame] + D_249278.y;
+                camera->eye[2] = mapPathWork->small[D_249278.idx].z[D_249278.frame] + D_249278.z;
             } else {
-                camera->eye[0] = D_002390EC->big[D_249278.idx].x[D_249278.frame] + D_249278.x;
-                camera->eye[1] = D_002390EC->big[D_249278.idx].y[D_249278.frame] + D_249278.y;
-                camera->eye[2] = D_002390EC->big[D_249278.idx].z[D_249278.frame] + D_249278.z;
+                camera->eye[0] = mapPathWork->big[D_249278.idx].x[D_249278.frame] + D_249278.x;
+                camera->eye[1] = mapPathWork->big[D_249278.idx].y[D_249278.frame] + D_249278.y;
+                camera->eye[2] = mapPathWork->big[D_249278.idx].z[D_249278.frame] + D_249278.z;
             }
             if (++D_249278.frame >= D_249278.count) {
                 D_249278.active = 0;
                 if (D_249278.type == 0) {
-                    D_002390EC->smallUsed[D_249278.idx] = 0;
+                    mapPathWork->smallUsed[D_249278.idx] = 0;
                 } else {
-                    D_002390EC->bigUsed[D_249278.idx] = 0;
+                    mapPathWork->bigUsed[D_249278.idx] = 0;
                 }
             }
         }

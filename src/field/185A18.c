@@ -1,6 +1,7 @@
 #include "common.h"
 #include "field_msg.h"
 #include "field_debug.h"
+#include "slots.h"
 
 f32 FieldInvSqrt(f32 x);
 
@@ -16,8 +17,8 @@ void func_00185A18(f32 *in, f32 *out) {
 
     z *= scale;
     x *= scale;
-    (*(f32 (**)(f32))0x101994)(lengthSq);
-    angle = (*(f32 (**)(f32))0x101904)(-z);
+    sqrtf(lengthSq);
+    angle = acosf(-z);
     if (angle < 0.7853981f) {
         *out++ = 0;
         out[0] = y;
@@ -38,8 +39,8 @@ void func_00185A18(f32 *in, f32 *out) {
 }
 
 extern u8 gFieldMenuOpen;
-extern u16 D_00236E0C; /* frames until the noted message is closed */
-extern u16 D_00236E0E; /* that message's id */
+extern u16 gMsgNotedTimer; /* frames until the noted message is closed */
+extern u16 gMsgNotedId; /* that message's id */
 
 s32 func_002220D8(void);
 void func_00222518(f32 *a, f32 *b);
@@ -131,7 +132,7 @@ void DebugMotionPage(void) {
 
         motion = func_0019C2C0(D_00236B50 + i);
         if (motion != NULL) {
-            (*(void (**)(s16, s32 *))0x10222C)(motion->id, D_2465F0);
+            (*(void (**)(s16, s32 *))sdGetStatusSlot)(motion->id, D_2465F0);
             DebugPrintf(line | 0x20000, STR_0023DE40, D_00236B50 + i);
             DebugPrintf(line | 0xA0000, STR_0023DE50, motion->frame);
             DebugPrintf(line | 0x140000, STR_0023DE60, motion->unk2);

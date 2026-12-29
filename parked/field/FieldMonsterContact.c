@@ -46,10 +46,10 @@ typedef struct {
     Body *body;
 } Member;
 
-extern s32 func_00192360(s32);
+extern s32 EvtScnrFlagGet(s32);
 extern Member *func_001CEE38(s32);
 extern s32 func_001D3E08(void);
-extern Monster *func_001D51C8(s32);
+extern Monster *ChrTenantGet(s32);
 extern s32 FieldModelTouchesParty(Model *);
 extern void func_001FB0E8(Monster *);
 extern s32 func_002074E8(void);
@@ -67,13 +67,13 @@ void FieldMonsterContact(void) {
     s32 i;
     s32 j;
 
-    if (D_00239358 == 0 || ScriptFlagTestBit(0x19, 0, 1) != 0 || func_00192360(0x8F0) == 1 || func_002074E8() == 1) {
+    if (D_00239358 == 0 || ScriptFlagTestBit(0x19, 0, 1) != 0 || EvtScnrFlagGet(0x8F0) == 1 || func_002074E8() == 1) {
         return;
     }
     count = func_001D3E08();
     ScriptFlagsSet(0x1A, 0x30, 0);
     for (i = 0; i < count; i++) {
-        Monster *monster = func_001D51C8(i);
+        Monster *monster = ChrTenantGet(i);
 
         u32 shown = 0x1000;
 

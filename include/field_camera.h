@@ -73,7 +73,7 @@ typedef struct {
 #define CAM_PAD_STICK 0x200             /* in held, the stick has moved */
 
 /* the camera, and the two saved copies CamScrSaveCamera makes */
-extern FieldCamera D_00239DB8;
+extern FieldCamera camField;
 extern FieldCamera D_248F98;
 extern FieldCamera D_249008;
 
@@ -134,7 +134,7 @@ typedef struct {
     s16 bigUsed[8];
 } MapPathWork;
 
-extern MapPathWork *D_002390EC;
+extern MapPathWork *mapPathWork;
 
 /* a camera point following one of them, x/y/z added */
 typedef struct {

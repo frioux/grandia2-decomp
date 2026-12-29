@@ -1,5 +1,6 @@
 #include "common.h"
 #include "field_camera.h"
+#include "slots.h"
 #pragma cc 991111-01
 
 
@@ -20,14 +21,14 @@ f32 CamScrInterpStep(CamScrInterp *tween) {
             tween->cur = tween->delta * t;
             break;
         case 1:
-            tween->cur = tween->delta * (f32)((-(*(f32 (**)(f32))0x10192C)(t * 3.141592) + 1.0f) * 0.5);
+            tween->cur = tween->delta * (f32)((-cosf(t * 3.141592) + 1.0f) * 0.5);
             break;
         case 2:
-            t = -(*(f32 (**)(f32))0x10192C)(t * 1.570796) + 1.0f;
+            t = -cosf(t * 1.570796) + 1.0f;
             tween->cur = tween->delta * t;
             break;
         case 3:
-            tween->cur = tween->delta * (*(f32 (**)(f32))0x101978)(t * 1.570796);
+            tween->cur = tween->delta * sinf(t * 1.570796);
             break;
         }
     }

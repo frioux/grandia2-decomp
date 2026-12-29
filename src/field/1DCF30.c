@@ -1,4 +1,5 @@
 #include "common.h"
+#include "slots.h"
 
 typedef struct Vec4 {
     f32 x;
@@ -36,12 +37,12 @@ extern Vec4 D_00246E78[];
 
 void FieldMatrixTranslate(f32 *);
 void FieldMatrixRotate(s32, s32, s32);
-void func_00214630(f32, f32, f32);
-void func_002148A8(Vec4 *, Vec4 *);
+void MtxTransScale(f32, f32, f32);
+void MtxTransformFull(Vec4 *, Vec4 *);
 void func_001DCDF8(Box *, s32, s32, s32);
 
 static inline void Scale(f32 *size, f32 x, f32 y, f32 z) {
-    func_00214630(size[0] * x, size[1] * y, size[2] * z);
+    MtxTransScale(size[0] * x, size[1] * y, size[2] * z);
 }
 
 /* Adds the twelve triangles of a box's sides. */
@@ -53,7 +54,7 @@ void func_001DCF30(Box *o) {
     Vec4 *src, *dst;
 
     flags = o->flags;
-    (*(void (**)(void))0x10087C)();
+    (*(void (**)(void))njPushMatrixExSlot)();
     m = o->parent;
     x = o->x;
     y = o->y;
@@ -66,7 +67,7 @@ void func_001DCF30(Box *o) {
     pos.x = x;
     pos.y = y;
     pos.z = z;
-    (*(void (**)(s32))0x100A98)(0);
+    njUnitMatrix(0);
     FieldMatrixTranslate(&pos.x);
     if (flags & 4) {
         FieldMatrixRotate(o->rx, o->ry, o->rz);
@@ -77,18 +78,18 @@ void func_001DCF30(Box *o) {
         f32 sy = o->scale[1];
         f32 sz = o->scale[2];
 
-        func_00214630(o->size[0] * sx, o->size[1] * sy, o->size[2] * sz);
+        MtxTransScale(o->size[0] * sx, o->size[1] * sy, o->size[2] * sz);
     }
     src = D_00238DF8;
     dst = D_00246E78;
-    func_002148A8(src, dst);
-    func_002148A8(++src, ++dst);
-    func_002148A8(++src, ++dst);
-    func_002148A8(++src, ++dst);
-    func_002148A8(++src, ++dst);
-    func_002148A8(++src, ++dst);
-    func_002148A8(++src, ++dst);
-    func_002148A8(src + 1, dst + 1);
+    MtxTransformFull(src, dst);
+    MtxTransformFull(++src, ++dst);
+    MtxTransformFull(++src, ++dst);
+    MtxTransformFull(++src, ++dst);
+    MtxTransformFull(++src, ++dst);
+    MtxTransformFull(++src, ++dst);
+    MtxTransformFull(++src, ++dst);
+    MtxTransformFull(src + 1, dst + 1);
     func_001DCDF8(o, 0, 1, 2);
     func_001DCDF8(o, 3, 2, 1);
     func_001DCDF8(o, 4, 5, 0);
@@ -101,5 +102,5 @@ void func_001DCF30(Box *o) {
     func_001DCDF8(o, 7, 6, 3);
     func_001DCDF8(o, 6, 7, 4);
     func_001DCDF8(o, 5, 4, 7);
-    (*(void (**)(void))0x10080C)();
+    njPopMatrixEx();
 }

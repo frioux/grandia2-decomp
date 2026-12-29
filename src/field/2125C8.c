@@ -14,14 +14,14 @@ void CamScrSaveCamera(s32 arg0) {
     default:
         return;
     }
-    dst->lookAt[0] = D_00239DB8.lookAt[0];
-    dst->pitch = D_00239DB8.pitch;
-    dst->lookAt[1] = D_00239DB8.lookAt[1];
-    dst->yaw = D_00239DB8.yaw;
-    dst->lookAt[2] = D_00239DB8.lookAt[2];
-    dst->roll = D_00239DB8.roll;
-    dst->dist = D_00239DB8.dist;
-    dst->zoom = D_00239DB8.zoom;
-    dst->clipNear = D_00239DB8.clipNear;
-    dst->clipFar = D_00239DB8.clipFar;
+    dst->lookAt[0] = camField.lookAt[0];
+    dst->pitch = camField.pitch;
+    dst->lookAt[1] = camField.lookAt[1];
+    dst->yaw = camField.yaw;
+    dst->lookAt[2] = camField.lookAt[2];
+    dst->roll = camField.roll;
+    dst->dist = camField.dist;
+    dst->zoom = camField.zoom;
+    dst->clipNear = camField.clipNear;
+    dst->clipFar = camField.clipFar;
 }

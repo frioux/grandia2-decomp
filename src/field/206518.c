@@ -1,4 +1,5 @@
 #include "common.h"
+#include "slots.h"
 
 extern s32 D_002395C4;
 extern void SaveFileName(u8, char *);
@@ -22,7 +23,7 @@ s32 func_00206568(s32 port, s32 file) {
     s32 result;
 
     SaveFileName(file, name);
-    result = (*(s32 (**)(s32, char *)) 0x100244)(port, name);
+    result = func_00253088(port, name);
     if (result <= 0) {
         return result;
     }
@@ -43,7 +44,7 @@ extern s32 D_0023A38C;
 
 s32 func_002065E8(void) {
     Info info;
-    s32 result = (*(s32 (**)(Info *, s32)) 0x100200)(&info, D_002395B8);
+    s32 result = func_00252918(&info, D_002395B8);
 
     if (result == 0) {
         D_0023A38C = info.size;

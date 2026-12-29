@@ -1,6 +1,7 @@
 /* PARKED at score 610: structure and size match; FPU register allocation, the
  * prologue save order and the load order of D_00239DBC differ. */
 #include "common.h"
+#include "slots.h"
 
 typedef struct  {
     f32 x;
@@ -61,15 +62,15 @@ void func_0019CE88(Cylinder *c, Vector *pos) {
     dot = ((nx * dx) + (ny * dy)) + (nz * dz);
     radius = c->radius;
     if (dot < 0.0f) {
-        dot = -(*((f32 (**)(f32)) 0x101994))(fabsf(dot));
+        dot = -sqrtf(fabsf(dot));
     } else {
-        dot = (*((f32 (**)(f32)) 0x101994))(dot);
+        dot = sqrtf(dot);
     }
     dx -= nx * dot;
     dy -= ny * dot;
     dz -= nz * dot;
     lengthSq = ((dx * dx) + (dy * dy)) + (dz * dz);
-    length = (*((f32 (**)(f32)) 0x101994))(lengthSq);
+    length = sqrtf(lengthSq);
     inverse = FieldInvSqrt(lengthSq);
     if (length <= radius) {
         x = x + dx;

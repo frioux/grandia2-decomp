@@ -1,6 +1,7 @@
 #include "common.h"
 #include "field_msg.h"
 #include "field_debug.h"
+#include "slots.h"
 
 f32 FieldInvSqrt(f32 x);
 
@@ -16,8 +17,8 @@ void func_001809B8(f32 *in, f32 *out) {
 
     z *= scale;
     x *= scale;
-    (*(f32 (**)(f32))0x101994)(lengthSq);
-    angle = (*(f32 (**)(f32))0x101904)(-z);
+    sqrtf(lengthSq);
+    angle = acosf(-z);
     if (angle < 0.7853981f) {
         *out++ = 0;
         out[0] = y;
@@ -38,8 +39,8 @@ void func_001809B8(f32 *in, f32 *out) {
 }
 
 extern u8 gFieldMenuOpen;
-extern u16 D_00236E0C; /* frames until the noted message is closed */
-extern u16 D_00236E0E; /* that message's id */
+extern u16 gMsgNotedTimer; /* frames until the noted message is closed */
+extern u16 gMsgNotedId; /* that message's id */
 
 s32 func_002220D8(void);
 void func_00222518(f32 *a, f32 *b);
@@ -103,7 +104,7 @@ f32 func_0019C280(void);
 void func_0019C290(f32 value);
 f32 func_0019C2A0(void);
 
-#define DebugSprintf (*(void (**)(char *, const char *, ...))0x101998)
+#define DebugSprintf (*(void (**)(char *, const char *, ...))sprintfSlot)
 
 static __inline__ s8 DebugSoundBank(void) {
     return D_00245990.unk2;
@@ -250,7 +251,7 @@ void DebugSoundPage(void) {
                     load.handle = D_00236710[D_00236720];
                     D_00245980.load = 
 
-((s32 (*)(DebugSoundLoad *))*(s32 *)0x102220)(&load)
+((s32 (*)(DebugSoundLoad *))*(s32 *)sdPrepare_3Slot)(&load)
 ;
                     break;
                 case 1:
@@ -261,12 +262,12 @@ void DebugSoundPage(void) {
                     request.unk10 = 0;
                     D_00245980.play = 
 
-((s32 (*)(DebugSoundRequest *))*(s32 *)0x102238)(&request)
+((s32 (*)(DebugSoundRequest *))*(s32 *)sdPlaySlot)(&request)
 ;
                     break;
                 case 2:
                     D_00245980.stop = 
-(*(s32 (**)(s32))0x102240)
+(*(s32 (**)(s32))sdStopSlot)
 (D_00236710[D_00236720]);
                     break;
                 }
@@ -304,7 +305,7 @@ void DebugSoundPage(void) {
     DebugPrintf(0x2000C, STR_0023D440);
     DebugPuts((D_00236720 * 3 + 0xE) | 0x10000, STR_0023D450);
     for (i = 0; i < 4; i++) {
-        s32 ret = (*(s32 (**)(s32, DebugSoundState *))0x10222C)(D_00236710[i], &D_00245990);
+        s32 ret = (*(s32 (**)(s32, DebugSoundState *))sdGetStatusSlot)(D_00236710[i], &D_00245990);
 
         DebugSprintf(D_00236728, STR_0023D458, D_00236710[i], D_00236710[i], ret);
         DebugPuts((i * 3 + 0xF) | 0x20000, D_00236728);

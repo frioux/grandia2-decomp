@@ -1,4 +1,5 @@
 #include "common.h"
+#include "slots.h"
 
 extern s32 D_00244D58;
 extern s32 D_247420;
@@ -12,7 +13,7 @@ void NoteLogClear(void) {
     do {
         temp_a0 = var_s1;
         var_s1 += 8;
-        (*((s32 (**)(s32 *, s32 *)) 0x1019AC))(temp_a0, &D_00244D58);
+        (*((s32 (**)(s32 *, s32 *)) strcpySlot))(temp_a0, &D_00244D58);
   do { var_s0 -= 1; } while (0); /* matching quirk */
     }
     while (var_s0 >= 0);

@@ -1,6 +1,6 @@
 #include "common.h"
 
-extern void func_002147A0(s32, f32 *, f32 *);
+extern void MtxSinCos(s32, f32 *, f32 *);
 extern f32 FieldInvSqrt(f32);
 
 void func_002327A8(f32 *out, s32 angle, s32 heading) {
@@ -19,8 +19,8 @@ void func_002327A8(f32 *out, s32 angle, s32 heading) {
         out[0] = 0.0f;
         out[2] = 0.0f;
     } else {
-        func_002147A0(angle, &sinA, &cosA);
-        func_002147A0(heading, &sinB, &cosB);
+        MtxSinCos(angle, &sinA, &cosA);
+        MtxSinCos(heading, &sinB, &cosB);
         out[0] = sinB * cosA;
         out[2] = cosB * cosA;
         len = FieldInvSqrt(out[0] * out[0] + out[2] * out[2]);

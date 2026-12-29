@@ -1,4 +1,5 @@
 #include "common.h"
+#include "slots.h"
 
 extern f32 FieldVecDot(f32 *a, f32 *b);
 extern f32 FieldInvSqrt(f32 x);
@@ -13,7 +14,7 @@ s32 func_001C6CE8(f32 *pos, f32 *to, s32 step) {
     v[3] = 0;
     v[2] = to[1] - pos[1];
     n = FieldInvSqrt(FieldVecDot(v, v));
-    if ((*(f32 (**)(f32))0x101994)(FieldVecDot(v, v)) > step) {
+    if (sqrtf(FieldVecDot(v, v)) > step) {
         pos[0] += v[0] * n * step;
         pos[1] += v[2] * n * step;
         return 0;

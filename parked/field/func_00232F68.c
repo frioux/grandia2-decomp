@@ -12,11 +12,11 @@ typedef struct  {
     s32 unk8;
     s32 type;
 } S232BD8;
-extern s32 *D_0023A3D4;
+extern s32 *gFieldWorkBuffer;
 
 void func_00232F68(S232BD8Vec *a, S232BD8Vec *b, S232BD8Vec *c, s32 color) {
     S232BD8 prim;
-    s32 *colors = D_0023A3D4;
+    s32 *colors = gFieldWorkBuffer;
     f32 new_var;
     S232BD8Vec *verts = (S232BD8Vec *) (colors + 4);
     prim.verts = (S232BD8Vec *) (colors + 4);

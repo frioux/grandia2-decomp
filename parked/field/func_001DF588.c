@@ -1,5 +1,6 @@
 /* score 1035. The float registers are numbered differently. */
 #include "common.h"
+#include "slots.h"
 
 extern s32 D_00246E34;
 
@@ -18,7 +19,7 @@ s32 func_001DF588(f32 *c, f32 *v, f32 *pos, f32 radius, f32 r) {
     x -= c[0];
     z -= c[2];
     oz -= c[2];
-    d = (*(f32 (**)(f32))0x101994)(x * x + z * z);
+    d = sqrtf(x * x + z * z);
     if (d < 0.001f) {
         v[0] = 0.0f;
         v[2] = 0.0f;

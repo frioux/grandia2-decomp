@@ -1,5 +1,6 @@
 /* PARKED at score 1965: constant registers and loop pointers differ. */
 #include "common.h"
+#include "slots.h"
 
 typedef struct  {
     f32 x;
@@ -49,7 +50,7 @@ typedef struct  {
     f32 unk0;
     Point target;
 } Camera;
-extern Camera D_00239DB8;
+extern Camera camField;
 extern Screen D_00239E28;
 extern Vertex D_00246560[];
 
@@ -59,8 +60,8 @@ void func_00232880(Vector *position, Vector *size, u32 colour);
 void func_00232BD8(Vector *from, Vector *to, u32 colour);
 void FieldNodeTranslate(Vector *position);
 void func_002146B0(s32 pitch, s32 yaw, s32 roll);
-void func_002147A0(s32 angle, f32 *sine, f32 *cosine);
-void func_002148A8(Vertex *out, Vertex *in);
+void MtxSinCos(s32 angle, f32 *sine, f32 *cosine);
+void MtxTransformFull(Vertex *out, Vertex *in);
 
 void func_00185F28(void) {
     f32 dirZ;
@@ -141,30 +142,30 @@ void func_00185F28(void) {
                 end.y = position.y + (dirY * length);
                 end.z = position.z + (dirZ * length);
                 func_00232BD8(&position, &end, 0xFF00C000);
-                end.x = D_00239DB8.target.x;
-                end.y = D_00239DB8.target.y;
-                end.z = D_00239DB8.target.z;
+                end.x = camField.target.x;
+                end.y = camField.target.y;
+                end.z = camField.target.z;
                 func_00232BD8(&position, &end, 0xFFC0C0C0);
                 if (fabsf(dirY) > 0.999999f) {
                     pitch = 0x4000;
                     yaw = 0;
                 } else {
                     if (dirZ < 0.0f) {
-                        yaw = (s32) (((*((f32 (**)(f32)) 0x101908))(-dirX) * 65536.0) / 6.283184);
+                        yaw = (s32) ((asinf(-dirX) * 65536.0) / 6.283184);
                     } else
                         if (dirX < 0.0f) {
-                        yaw = 0x8000 - ((s32) (((*((f32 (**)(f32)) 0x101908))(-dirX) * 65536.0) / 6.283184));
+                        yaw = 0x8000 - ((s32) ((asinf(-dirX) * 65536.0) / 6.283184));
                     } else {
-                        yaw = (-0x8000) - ((s32) (((*((f32 (**)(f32)) 0x101908))(-dirX) * 65536.0) / 6.283184));
+                        yaw = (-0x8000) - ((s32) ((asinf(-dirX) * 65536.0) / 6.283184));
                     }
-                    pitch = (s32) (((*((f32 (**)(f32)) 0x101908))(dirY) * 65536.0) / 6.283184);
+                    pitch = (s32) ((asinf(dirY) * 65536.0) / 6.283184);
                 }
-                (*((void (**)()) 0x10087C))(i);
+                (*((void (**)()) njPushMatrixExSlot))(i);
                 angle = 0;
                 FieldNodeTranslate(&position);
                 func_002146B0(pitch, yaw, 0);
                 for (i = 0; i < 17; i++) {
-                    func_002147A0(angle, &sine, &cosine);
+                    MtxSinCos(angle, &sine, &cosine);
                     angle += 0x1000;
                     D_00246560[i].x = sine * length;
                     D_00246560[i].y = cosine * length;
@@ -172,7 +173,7 @@ void func_00185F28(void) {
                     *((f32 *) (&D_00246560[i].colour)) = 1.0f;
                 }
                 for (i = 0; i < 17; i++) {
-                    func_002148A8(&D_00246560[i], &D_00246560[i]);
+                    MtxTransformFull(&D_00246560[i], &D_00246560[i]);
                 }
                 for (i = 0; i < 17; i++) {
                     f32 x = D_00246560[i].x;
@@ -196,8 +197,8 @@ void func_00185F28(void) {
                     }
                     while (0);
                 }
-                (*((void (**)()) 0x1005E4))(D_00246560, i, 0, pitch);
-                (*((void (**)(void)) 0x10080C))();
+                (*((void (**)()) njDrawPolygonSlot))(D_00246560, i, 0, pitch);
+                njPopMatrixEx();
                 break;
             }
         }

@@ -1,5 +1,6 @@
 #include "common.h"
 #include "field_msg.h"
+#include "slots.h"
 
 f32 FieldInvSqrt(f32 x);
 
@@ -15,8 +16,8 @@ void func_00225998(f32 *in, f32 *out) {
 
     z *= scale;
     x *= scale;
-    (*(f32 (**)(f32))0x101994)(lengthSq);
-    angle = (*(f32 (**)(f32))0x101904)(-z);
+    sqrtf(lengthSq);
+    angle = acosf(-z);
     if (angle < 0.7853981f) {
         *out++ = 0;
         out[0] = y;
@@ -37,8 +38,8 @@ void func_00225998(f32 *in, f32 *out) {
 }
 
 extern u8 gFieldMenuOpen;
-extern u16 D_00236E0C; /* frames until the noted message is closed */
-extern u16 D_00236E0E; /* that message's id */
+extern u16 gMsgNotedTimer; /* frames until the noted message is closed */
+extern u16 gMsgNotedId; /* that message's id */
 
 s32 func_002220D8(void);
 void func_00222518(f32 *a, f32 *b);
@@ -51,7 +52,7 @@ extern s32 D_00249788;
 
 void func_00225AC0(void) {
     if (D_0023B290 != 0) {
-        (*(s32 (**)(s32))0x1008BC)(D_00249788);
+        (*(s32 (**)(s32))njReleaseTextureNumGSlot)(D_00249788);
         D_0023B290 = 0;
     }
 }

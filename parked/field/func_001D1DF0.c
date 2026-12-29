@@ -1,5 +1,6 @@
 /* Score 1370: the collision loops; register use differs. */
 #include "common.h"
+#include "slots.h"
 
 typedef struct  {
     u8 pad0[8];
@@ -28,20 +29,20 @@ typedef struct  {
     s8 kind;
 } Thing1D1B78;
 typedef f32 Vec1D1B78[4];
-extern Vec1D1B78 *D_0023A3D4;
+extern Vec1D1B78 *gFieldWorkBuffer;
 extern Vec1D1B78 D_00238B90[8];
-extern void func_00214660(f32 x, f32 y, f32 z);
+extern void MtxTranslate(f32 x, f32 y, f32 z);
 extern void FieldNodeRotate(u8 *rot);
 extern void FieldNodeScale(u8 *angle);
-extern void func_002148A8(f32 *v, f32 *out);
+extern void MtxTransformFull(f32 *v, f32 *out);
 extern Thing1D1B78 *D_00246D84;
-extern s32 func_001E0B60(void);
-extern Thing1D1B78 *func_001E1B18(s32 index);
+extern s32 EvtAreaGetCount(void);
+extern Thing1D1B78 *EvtAreaGet(s32 index);
 extern s32 func_001E1200(f32 *point, Thing1D1B78 *thing, f32 radius);
 
 s32 func_001D1DF0(f32 *at, Box1D1B78 *box) {
     f32 v[4];
-    Vec1D1B78 *points = D_0023A3D4;
+    Vec1D1B78 *points = gFieldWorkBuffer;
     s32 flag;
     f32 *out = points[0];
     s32 turned;
@@ -58,8 +59,8 @@ s32 func_001D1DF0(f32 *at, Box1D1B78 *box) {
     s32 hit;
 
     flag = box->flags;
-    (*(void (**)(void))0x10087C)();
-    (*(void (**)(s32))0x100A98)(0);
+    (*(void (**)(void))njPushMatrixExSlot)();
+    njUnitMatrix(0);
     turned = 0;
     if (flag & 4) {
         turned = 1;
@@ -74,7 +75,7 @@ s32 func_001D1DF0(f32 *at, Box1D1B78 *box) {
     }
     p = at;
     x += *p++;
-    func_00214660(x, y + p[0], z + p[1]);
+    MtxTranslate(x, y + p[0], z + p[1]);
     if (turned) {
         FieldNodeRotate(box->rot);
     }
@@ -98,15 +99,15 @@ s32 func_001D1DF0(f32 *at, Box1D1B78 *box) {
             } while (0);
             v[2] += box->offset[2];
         }
-        func_002148A8(v, out);
+        MtxTransformFull(v, out);
         out += 4;
     }
-    n = func_001E0B60();
+    n = EvtAreaGetCount();
     hit = 0;
     out = points[0];
     for (i = 0; i < 8; i++) {
         for (j = 0; j < n; j++) {
-            Thing1D1B78 *t = func_001E1B18(j);
+            Thing1D1B78 *t = EvtAreaGet(j);
                 if (t->kind == 2 && t != D_00246D84) {
                     if (func_001E1200(out, t, 18.0f) != 0) {
                         hit = 1;
@@ -116,6 +117,6 @@ s32 func_001D1DF0(f32 *at, Box1D1B78 *box) {
         }
         out += 4;
     }
-    (*(void (**)(void))0x10080C)();
+    njPopMatrixEx();
     return hit;
 }

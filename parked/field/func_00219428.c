@@ -31,7 +31,7 @@ typedef struct  {
 extern S219428Nodes *D_00249458;
 extern S219428Bodies *D_0024945C;
 extern S219428Node *D_0023AF5C;
-extern void func_002148A8(f32 *, f32 *);
+extern void MtxTransformFull(f32 *, f32 *);
 extern f32 FieldInvSqrt(f32);
 
 s32 func_00219428(f32 *at, f32 extra) {
@@ -51,7 +51,7 @@ s32 func_00219428(f32 *at, f32 extra) {
     center[1] = at[0];
     center[3] = 1.0f;
     center[2] = at[1];
-    func_002148A8(center, center);
+    MtxTransformFull(center, center);
     for (i = 3; i < count; i++) {
         node = &D_00249458->nodes[i];
         body = &D_0024945C->bodies[i];

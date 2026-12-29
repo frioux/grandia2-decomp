@@ -1,5 +1,6 @@
 /* Score 3117: 3 instructions shorter than the disc. */
 #include "common.h"
+#include "slots.h"
 
 typedef struct {
     u8 pad0[8];
@@ -68,7 +69,7 @@ void func_001D4088(Act1D4088 *o, Step1D4088 *step) {
                 v[3] = 0.0f;
                 v[2] = to[2] - m->z;
                 len = FieldVecDot(v, v);
-                frames = (*(f32 (**)(f32))0x101994)(len) / speed;
+                frames = sqrtf(len) / speed;
                 rise = frames * 8.166667f + (to[1] - o->model->y) / frames;
                 k = FieldInvSqrt(len) * speed;
                 o->speed = speed;
@@ -78,11 +79,11 @@ void func_001D4088(Act1D4088 *o, Step1D4088 *step) {
                 func_001D3988(o->model, 4);
                 if (!(step->flags & 0x20)) {
                     v[1] = 0.0f;
-                    (*(void (**)(f32 *, f32 *))0x100AA4)(v, v);
+                    (*(void (**)(f32 *, f32 *))njUnitVectorSlot)(v, v);
                     if (v[0] > 0.0f) {
-                        o->heading = (s32)((*(f32 (**)(f32))0x101904)(v[2]) * 65536.0 / 6.283184) + 0x8000;
+                        o->heading = (s32)(acosf(v[2]) * 65536.0 / 6.283184) + 0x8000;
                     } else {
-                        o->heading = (s32)((*(f32 (**)(f32))0x101904)(-v[2]) * 65536.0 / 6.283184);
+                        o->heading = (s32)(acosf(-v[2]) * 65536.0 / 6.283184);
                     }
                 }
                 step->state = 3;
@@ -106,7 +107,7 @@ void func_001D4088(Act1D4088 *o, Step1D4088 *step) {
                 v[2] = to[2] - m->z;
                 len = FieldVecDot(v, v);
                 inv = FieldInvSqrt(len);
-                dist = (*(f32 (**)(f32))0x101994)(len);
+                dist = sqrtf(len);
                 if (speed < dist) {
                     f32 k = inv * speed;
 
@@ -152,7 +153,7 @@ void func_001D4088(Act1D4088 *o, Step1D4088 *step) {
                 o->velZ = 0;
                 step->state = 3;
             } else {
-                o->speed = (*(f32 (**)(f32))0x101994)(func_001D2920(v, v));
+                o->speed = sqrtf(func_001D2920(v, v));
                 o->velX = step->to[0];
                 o->velY = step->to[1];
                 o->velZ = step->to[2];

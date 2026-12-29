@@ -1,4 +1,5 @@
 #include "common.h"
+#include "slots.h"
 
 typedef struct  {
     u8 pad0[8];
@@ -33,19 +34,19 @@ typedef struct  {
     u8 pad0;
     u8 flags;
 } Pad1CE748;
-extern f32 D_00246CC8;
-extern f32 D_00246CCC;
-extern f32 D_00246CD0;
+extern f32 fldMoveJumpVelX;
+extern f32 fldMoveJumpVelY;
+extern f32 fldMoveJumpVelZ;
 extern Pad1CE748 *D_00246D60;
 extern void func_001CA6B8(f32 *r, f32 *a, f32 *b);
 extern f32 func_001CA870(f32 *a, f32 *b);
-extern s32 func_001CEC80(f32 x, f32 z);
+extern s32 FldDirXZToAngle(f32 x, f32 z);
 extern void func_001CED90(Obj1CE748 *o, Cmd1CE748 *c);
 extern f32 FieldVecDot(f32 *a, f32 *b);
 extern f32 FieldInvSqrt(f32 x);
 
 /* one frame of a figure's move command: hop or walk to a point, then settle there */
-void func_001CE748(Obj1CE748 *o, Cmd1CE748 *c) {
+void FldObjMoveCmdUpdate(Obj1CE748 *o, Cmd1CE748 *c) {
     f32 d[4];
     f32 speed;
     f32 len;
@@ -70,28 +71,28 @@ void func_001CE748(Obj1CE748 *o, Cmd1CE748 *c) {
                         d[1] = 0.0f;
                         d[3] = 0.0f;
                         len = FieldVecDot(d, d);
-                        near = (*(f32(**)(f32))0x101994)(len);
+                        near = sqrtf(len);
                         if (near < 1.0f) {
                             c->state = 3;
                         }
                         inv = near / speed;
                         s = FieldInvSqrt(len) * speed;
                         if (1.0f <= inv) {
-                            D_00246CC8 = d[0] * s;
-                            D_00246CCC = (inv * 8.166667f) + ((to[1] - o->model->pos[1]) / inv);
-                            D_00246CD0 = d[2] * s;
+                            fldMoveJumpVelX = d[0] * s;
+                            fldMoveJumpVelY = (inv * 8.166667f) + ((to[1] - o->model->pos[1]) / inv);
+                            fldMoveJumpVelZ = d[2] * s;
                         } else {
-                            D_00246CC8 = d[0];
-                            D_00246CCC = 0.0f;
-                            D_00246CD0 = d[2];
+                            fldMoveJumpVelX = d[0];
+                            fldMoveJumpVelY = 0.0f;
+                            fldMoveJumpVelZ = d[2];
                         }
                         o->speed = speed;
-                        o->vel[0] = D_00246CC8;
-                        o->vel[1] = D_00246CCC;
-                        o->vel[2] = D_00246CD0;
+                        o->vel[0] = fldMoveJumpVelX;
+                        o->vel[1] = fldMoveJumpVelY;
+                        o->vel[2] = fldMoveJumpVelZ;
                         o->pose = 4;
                         if (!(c->flags & 0x20)) {
-                            o->heading = func_001CEC80(D_00246CC8, D_00246CD0);
+                            o->heading = FldDirXZToAngle(fldMoveJumpVelX, fldMoveJumpVelZ);
                         }
                         D_00246D60->flags |= 3;
                     } else if (c->state == 2) {
@@ -109,7 +110,7 @@ void func_001CE748(Obj1CE748 *o, Cmd1CE748 *c) {
                         o->vel[2] = 0.0f;
                         o->timer = 0;
                         if (!(c->flags & 0x20)) {
-                            o->heading = func_001CEC80(D_00246CC8, D_00246CD0);
+                            o->heading = FldDirXZToAngle(fldMoveJumpVelX, fldMoveJumpVelZ);
                         }
                         c->state = 2;
                     }
@@ -129,7 +130,7 @@ void func_001CE748(Obj1CE748 *o, Cmd1CE748 *c) {
                     d[3] = 0.0f;
                     far = FieldVecDot(d, d);
                     inv = FieldInvSqrt(far);
-                    dist = (*((f32(**)(f32))0x101994))(far);
+                    dist = sqrtf(far);
                     if (speed < dist) {
                         s = inv * speed;
                         o->speed = speed;
@@ -172,7 +173,7 @@ void func_001CE748(Obj1CE748 *o, Cmd1CE748 *c) {
                         o->flags |= 0x80;
                         c->state = 3;
                     } else {
-                        o->speed = (*((f32(**)(f32))0x101994))(func_001CA870(d, d));
+                        o->speed = sqrtf(func_001CA870(d, d));
                         o->vel[0] = c->pos[0];
                         o->vel[1] = to[1];
                         o->vel[2] = to[2];

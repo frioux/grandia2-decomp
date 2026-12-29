@@ -1,6 +1,7 @@
 #include "common.h"
+#include "slots.h"
 
-extern s32 D_0023A3D4;
+extern s32 gFieldWorkBuffer;
 extern s32 D_0023A8E8;
 extern s32 D_0023A34C;
 extern s32 D_00248130;
@@ -23,7 +24,7 @@ s32 func_0020C5F0(void) {
     s32 size;
     s32 data;
 
-    D_00248130 = D_0023A3D4;
+    D_00248130 = gFieldWorkBuffer;
     switch (D_0023A8E8) {
     case 0:
         if (func_0020C518() == 0) {
@@ -35,27 +36,27 @@ s32 func_0020C5F0(void) {
         D_0023A8E8++;
         break;
     case 2:
-        (*(s32 (**)(s32))0x1003A4)(D_0023A34C);
+        func_00255838(D_0023A34C);
         func_00207950(0x82, D_00244E90, D_248700, 4);
         file = func_00207A38(0x82, 0);
-        size = (*(s32 (**)(s32))0x100018)(file);
-        data = (*(s32 (**)(s32))0x1017A8)(size << 11);
+        size = (*(s32 (**)(s32))afsGetSectorsSlot)(file);
+        data = memAlloc(size << 11);
         func_00207AB0(file, size, data);
         while (func_00207AF8(file) != 3) {
         }
-        (*(void (**)(s32))0x100004)(file);
+        (*(void (**)(s32))afsCloseSlot)(file);
         func_00234188(data, size << 11);
-        (*(void (**)(s32))0x101798)(data);
+        (*(void (**)(s32))memFreeSlot)(data);
         D_0023A8E8++;
         break;
     case 3:
         file = func_00207A38(0x82, 1);
-        size = (*(s32 (**)(s32))0x100018)(file);
+        size = (*(s32 (**)(s32))afsGetSectorsSlot)(file);
         data = FieldHeapAlloc(size << 11);
         func_00207AB0(file, size, data);
         while (func_00207AF8(file) != 3) {
         }
-        (*(void (**)(s32))0x100004)(file);
+        (*(void (**)(s32))afsCloseSlot)(file);
         FileChunkParse(data, size << 11, D_00248130);
         D_0023A8E8 = 0;
         D_00239E5C = 2;

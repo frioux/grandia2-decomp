@@ -1,4 +1,5 @@
 #include "common.h"
+#include "slots.h"
 
 typedef struct Vec4 {
     f32 x;
@@ -68,7 +69,7 @@ s32 func_001E1C48(Area *o) {
     switch (o->kind) {
     case 0:
         if (o->flags & 4) {
-            (*(void (**)(void))0x10087C)();
+            (*(void (**)(void))njPushMatrixExSlot)();
             func_001E0850(&offset, o->offset);
             FieldNodeTranslate(&pos);
             FieldNodeRotate(o->turn);
@@ -76,7 +77,7 @@ s32 func_001E1C48(Area *o) {
                 FieldNodeScale(o->scale);
             }
             func_00232880(o->offset, o->size, color);
-            (*(void (**)(void))0x10080C)();
+            njPopMatrixEx();
         } else if (o->flags & 8) {
             size.x = o->size[0] * o->scale[0];
             size.y = o->size[1] * o->scale[0];
@@ -118,7 +119,7 @@ s32 func_001E1C48(Area *o) {
         break;
     case 3:
         if (o->flags & 4) {
-            (*(void (**)(void))0x10087C)();
+            (*(void (**)(void))njPushMatrixExSlot)();
             func_001E0850(&offset, o->offset);
             FieldNodeTranslate(&pos);
             FieldNodeRotate(o->turn);
@@ -126,7 +127,7 @@ s32 func_001E1C48(Area *o) {
                 FieldNodeScale(o->scale);
             }
             func_00232C68(o->offset, color, o->radius);
-            (*(void (**)(void))0x10080C)();
+            njPopMatrixEx();
         } else if (o->flags & 8) {
             s = o->scale[0];
             size.x = o->size[0] * s;

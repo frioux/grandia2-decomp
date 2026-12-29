@@ -1,5 +1,6 @@
 #include "common.h"
 #include "field_node.h"
+#include "slots.h"
 #pragma oldas
 
 extern s32 D_0023AF58;
@@ -16,7 +17,7 @@ retry:
             node = node->u.link;
             goto retry;
         }
-        (*((void (**)(void)) 0x10087C))();
+        (*((void (**)(void)) njPushMatrixExSlot))();
         state = node->state;
         if (state & 0x40) {
             if (!(state & 1)) {
@@ -30,21 +31,21 @@ retry:
             }
         } else {
             func_002177A0(node, D_0023AF58, D_0023AF54);
-            (*((void (**)(void)) 0x100974))();
+            func_0025CB38();
             D_0023AF54 += D_0023AF4C * 8;
         }
         if (node == target) {
-            ((void (*)(void *)) *(s32 *) 0x1006C0)(arg);
-            pop = *(void (**)(void)) 0x10080C;
+            ((void (*)(void *)) *(s32 *) njGetMatrixSlot)(arg);
+            pop = *(void (**)(void)) njPopMatrixExSlot;
             pop();
             return 1;
         }
         if ((node->child != 0) && (FieldNodeGetMotionMatrix(node->child, target, arg) == 1)) {
-            pop = *(void (**)(void)) 0x10080C;
+            pop = *(void (**)(void)) njPopMatrixExSlot;
             pop();
             return 1;
         }
-        (*((void (**)(void)) 0x10080C))();
+        njPopMatrixEx();
         node = node->next;
     } while (node != 0);
     return 0;

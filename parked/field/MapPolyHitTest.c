@@ -13,7 +13,7 @@ extern s32 D_00246E34;
 f32 FieldInvSqrt(f32);
 void func_00232F68(f32 *, f32 *, f32 *, u32);
 
-s32 func_001DE7B8(f32 *pos, f32 *move, f32 r, Tri *t) {
+s32 MapPolyHitTest(f32 *pos, f32 *move, f32 r, Tri *t) {
     f32 a[4];
     f32 b[4];
     f32 px;

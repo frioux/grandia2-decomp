@@ -1,5 +1,6 @@
 #include "common.h"
 #include "field_node.h"
+#include "slots.h"
 
 extern s32 (*D_0023AF28[2])(f32 *, f32);
 extern u8 D_0023AF10;
@@ -25,7 +26,7 @@ void FieldNodeDraw(FieldNode *node) {
         func_002148B0((u8 *) node->pos + 4);
         pushed = 0;
         D_0023AF50 = node;
-        (*((s32 (**)(void)) 0x10087C))();
+        njPushMatrixEx();
         skip = node->state;
         D_0023AF1C = node->command;
         if (!(skip & 1)) {
@@ -56,9 +57,9 @@ void FieldNodeDraw(FieldNode *node) {
                 if (((model->radius == 0.0f) || (D_0023AF12 == 0)) || (D_0023AF28[D_0023AF10 & 1](model->centre, model->radius) != 0)) {
                     s32 command = (s16) D_0023AF1C;
                     if (((command == 0x2A) || (command == 0x3A)) || (command == 0x22)) {
-                        (*((void (**)(s32)) 0x100594))(0x40200000);
+                        njControl3D(0x40200000);
                         func_0021A5E8(model);
-                        (*((void (**)(s32)) 0x100594))(0x40200000);
+                        njControl3D(0x40200000);
                     } else {
                         func_0021A5E8(model);
                     }
@@ -73,7 +74,7 @@ void FieldNodeDraw(FieldNode *node) {
             FieldNodeDraw(node->child);
         }
         D_0023AF10 -= pushed;
-        (*((s32 (**)(void)) 0x10080C))();
+        (*((s32 (**)(void)) njPopMatrixExSlot))();
         node = node->next;
     }
     while (node != 0);

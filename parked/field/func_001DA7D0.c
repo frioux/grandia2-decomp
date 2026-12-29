@@ -29,12 +29,12 @@ typedef struct Party {
 } Party;
 extern u8 D_00238D56;
 extern f32 D_00238DD8[];
-extern Party D_00239840;
+extern Party gParty;
 extern u8 D_002397C0[];
 extern u8 D_00242258[];
 extern u8 D_00246DC0[];
 extern u8 D_00246DB0[];
-extern Member *D_0023A360;
+extern Member *gMembers;
 
 s32 ScriptFlagTestBit(s32, s32, s32);
 Chr *func_001CEE38(s32);
@@ -57,10 +57,10 @@ void func_001DA7D0(void) {
         }
     }
     while (0);
-    for (i = 0; i < D_00239840.count; i++) {
+    for (i = 0; i < gParty.count; i++) {
         if (ScriptFlagTestBit(0x19, 0, 1) != 0) {
             Chr *c = func_001CEE38(i);
-            Member *m = &D_0023A360[c->member - 1];
+            Member *m = &gMembers[c->member - 1];
             u8 *seen = &D_00246DB0[i];
             if (m->status != (*seen)) {
                 D_00246DC0[i] = m->status & (~(*seen));

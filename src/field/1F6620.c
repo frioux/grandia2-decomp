@@ -1,4 +1,5 @@
 #include "common.h"
+#include "slots.h"
 
 typedef struct Vec4 {
     f32 x;
@@ -112,7 +113,7 @@ void func_001F6620(void) {
             continue;
         }
         d.y = 0.0f;
-        dist = (*(f32 (**)(f32))0x101994)(FieldVecDot(&d, &d));
+        dist = sqrtf(FieldVecDot(&d, &d));
         if (dist < radius + reach) {
             if (best < 0.0f) {
                 best = dist;

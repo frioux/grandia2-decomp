@@ -1,4 +1,5 @@
 #include "common.h"
+#include "slots.h"
 
 typedef struct {
     u8 pad0[4];
@@ -10,7 +11,7 @@ typedef struct {
 } Camera;
 
 extern s16 D_00247288;
-extern Camera D_00239DB8;
+extern Camera camField;
 extern f32 D_00239E2C;
 extern f32 CamFovDistance(s32);
 
@@ -19,20 +20,20 @@ void func_001FCDF8(s32 zoom) {
     D_00247288 = zoom;
     switch (zoom) {
     case 0:
-        D_00239DB8.distance = 2400.0f;
-        D_00239DB8.angle = 0x1555;
-        (*(void (**)(void *, s32)) 0x100960)(D_00239DB8.view, 0xE38);
+        camField.distance = 2400.0f;
+        camField.angle = 0x1555;
+        njSetCameraAngle(camField.view, 0xE38);
         break;
     case 1:
-        D_00239DB8.distance = 1400.0f;
-        D_00239DB8.angle = 0xE38;
-        (*(void (**)(void *, s32)) 0x100960)(D_00239DB8.view, 0x1555);
+        camField.distance = 1400.0f;
+        camField.angle = 0xE38;
+        njSetCameraAngle(camField.view, 0x1555);
         break;
     case 2:
-        D_00239DB8.distance = 4500.0f;
-        D_00239DB8.angle = 0x16C1;
-        (*(void (**)(void *, s32)) 0x100960)(D_00239DB8.view, 0x888);
+        camField.distance = 4500.0f;
+        camField.angle = 0x16C1;
+        njSetCameraAngle(camField.view, 0x888);
         break;
     }
-    D_00239E2C = CamFovDistance(D_00239DB8.unk20);
+    D_00239E2C = CamFovDistance(camField.unk20);
 }

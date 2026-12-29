@@ -1,5 +1,6 @@
 /* score 890 - near miss, registers or instruction order differ */
 #include "common.h"
+#include "slots.h"
 
 typedef struct  {
     u8 pad0[8];
@@ -21,7 +22,7 @@ typedef struct S21CCF8 {
 extern void FieldNodeTranslate(u8 *);
 extern void FieldNodeRotate(u8 *);
 extern void FieldNodeScale(u8 *);
-extern void func_002148A8(f32 *, f32 *);
+extern void MtxTransformFull(f32 *, f32 *);
 extern void func_0021CBD8(f32 *, f32 *, f32 *, f32);
 
 void func_0021CCF8(S21CCF8 *node, f32 *center, f32 *radius) {
@@ -35,13 +36,13 @@ void func_0021CCF8(S21CCF8 *node, f32 *center, f32 *radius) {
     zero = *radius;
     r = zero;
     one = 1.0f;
-    (*((void (**)(void)) 0x10087C))();
+    (*((void (**)(void)) njPushMatrixExSlot))();
     center[0] = zero;
     center[1] = zero;
     center[2] = zero;
     *radius = zero;
     do {
-        (*((void (**)(s32)) 0x100A98))(0);
+        njUnitMatrix(0);
         state = node->state;
         if (!(state & 1)) {
             FieldNodeTranslate(node->unkC);
@@ -55,7 +56,7 @@ void func_0021CCF8(S21CCF8 *node, f32 *center, f32 *radius) {
         if (node->child != 0) {
             func_0021CCF8(node->child, c, &r);
             c[3] = one;
-            func_002148A8(c, c);
+            MtxTransformFull(c, c);
             func_0021CBD8(center, radius, c, r);
         }
         if (node->bound != 0) {
@@ -63,7 +64,7 @@ void func_0021CCF8(S21CCF8 *node, f32 *center, f32 *radius) {
             p[1] = node->bound->y;
             p[2] = node->bound->z;
             p[3] = one;
-            func_002148A8(p, p);
+            MtxTransformFull(p, p);
             func_0021CBD8(center, radius, p, node->bound->radius);
         } else {
             p[0] = 0.0f;
@@ -78,5 +79,5 @@ void func_0021CCF8(S21CCF8 *node, f32 *center, f32 *radius) {
         node = node->next;
     }
     while (node != 0);
-    (*((void (**)(void)) 0x10080C))();
+    njPopMatrixEx();
 }

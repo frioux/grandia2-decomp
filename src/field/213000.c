@@ -13,8 +13,8 @@ f32 func_00213010(void) {
 
 extern f32 D_0024930C;
 extern f32 D_00249310;
-extern f32 func_00214108(void);
-extern s32 func_002361E0(f32);
+extern f32 CamEdgeFade(void);
+extern s32 fptoui(f32);
 extern f32 PadPressureRatio(s32);
 
 void CamPadTurn(CamPad *pad, FieldCamera *cam) {
@@ -24,10 +24,10 @@ void CamPadTurn(CamPad *pad, FieldCamera *cam) {
     f32 t;
     f32 decay = 0.8f;
     angle = (cam->yaw * 360.0) / 65536.0;
-    limit = func_00214108();
+    limit = CamEdgeFade();
     speed = D_0023AEF8 * limit;
     if ((D_00249310 * decay) > ((f32) pad->pressureR)) {
-        t = PadPressureRatio(func_002361E0(D_00249310));
+        t = PadPressureRatio(fptoui(D_00249310));
         angle += (t * t) * speed;
         D_00249310 *= decay;
         if (D_00249310 < 10.0f) {
@@ -40,7 +40,7 @@ void CamPadTurn(CamPad *pad, FieldCamera *cam) {
         D_00249310 = pad->pressureR;
     }
     if (((f32) pad->pressureL) < (D_0024930C * decay)) {
-        t = PadPressureRatio(func_002361E0(D_0024930C));
+        t = PadPressureRatio(fptoui(D_0024930C));
         angle -= (t * t) * speed;
         D_0024930C *= decay;
         if (D_0024930C < 10.0f) {

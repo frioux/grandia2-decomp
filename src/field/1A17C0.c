@@ -1,32 +1,32 @@
 #include "common.h"
+#include "slots.h"
 
-extern s32 D_0023739C; /* number of choices; -1: none */
-extern s32 D_002373A0[];
+extern s32 gMenuMemberCount; /* number of choices; -1: none */
+extern s32 gMenuMembers[];
 extern s32 D_002467F8; /* the one drawn */
 
-s32 func_00192360(s32 flag);
+s32 EvtScnrFlagGet(s32 flag);
 
-#define rand (*(s32 (**)(void))0x101970)
 
 s32 func_001A17C0(void) {
     s32 n;
 
-    n = D_0023739C + 1;
+    n = gMenuMemberCount + 1;
     D_002467F8 += 0; /* emits nothing; the disc's registers need it */
     if (n != 0) {
-        n = rand() % D_0023739C + 1;
+        n = syRand() % gMenuMemberCount + 1;
     }
     D_002467F8 = n;
-    if (n >= D_0023739C) {
-        if (func_00192360(0x8CD) != 0) {
+    if (n >= gMenuMemberCount) {
+        if (EvtScnrFlagGet(0x8CD) != 0) {
             D_002467F8 = 8;
-        } else if (func_00192360(0x8CE) != 0) {
+        } else if (EvtScnrFlagGet(0x8CE) != 0) {
             D_002467F8 = 7;
         } else {
             D_002467F8 = 0;
         }
     } else {
-        D_002467F8 = D_002373A0[n];
+        D_002467F8 = gMenuMembers[n];
     }
     return D_002467F8;
 }
@@ -42,20 +42,20 @@ typedef struct {
 
 extern s8 D_002372B9;
 extern s8 D_002372BA;
-extern PageData D_002372C0;
+extern PageData gMenuState;
 extern void *D_00236E38;
-extern void *D_00237398;
-extern void *D_0023848C;
+extern void *gMenuEntryLists;
+extern void *gMovingWindows;
 extern void *D_002395B8;
 extern void *D_002395BC;
 extern void *D_002395C0;
-extern u16 D_002397EC;
+extern u16 gMenuPage;
 extern s32 D_0023A354;
 extern void *D_0023A390;
 extern void *D_0023A3A8;
 extern void *D_0023A3AC;
 extern void *D_0023A3B0;
-extern u8 *D_0023A3D4;
+extern u8 *gFieldWorkBuffer;
 extern s32 D_00246834;
 extern s32 D_00246838;
 extern s32 D_00246870;
@@ -63,7 +63,7 @@ extern u8 *D_00246A74;
 extern u8 *D_00246A78;
 
 void *FieldHeapAlloc(s32 size);
-s32 func_00192360(s32 flag);
+s32 EvtScnrFlagGet(s32 flag);
 void func_0019D020(void);
 s32 func_001A1658(void);
 void func_001A1E50(s32 value);
@@ -91,30 +91,30 @@ s32 func_001A1880(void) {
     func_00222518(&sin, &cos);
     switch (D_002372B9) {
     case 0:
-        if (!func_00192360(0x8DF)) {
+        if (!EvtScnrFlagGet(0x8DF)) {
             func_0019D020();
         }
-        (*(s32 (**)(s32))0x1003A4)(D_0023A354);
+        func_00255838(D_0023A354);
         func_001BD3F0(4, 0, 1);
         func_001A4540();
-        if ((D_002397EC & 0xF000) != 0xE000) {
+        if ((gMenuPage & 0xF000) != 0xE000) {
             func_001A47E8();
             D_00246A74 = FieldHeapAlloc(0x8000);
-            (*(s32 (**)(void *, s32, s32))0x10199C)(D_00246A74, 0, 0x8000);
+            (*(s32 (**)(void *, s32, s32))memsetSlot)(D_00246A74, 0, 0x8000);
             {
                 u8 *p = D_00246A74;
 
                 D_0023A3A8 = p;
                 p += 0xE0;
-                D_0023848C = p;
+                gMovingWindows = p;
                 p += 0x140;
-                D_00237398 = p;
+                gMenuEntryLists = p;
                 p += 0x1800;
                 D_00236E38 = p;
             }
         } else {
             D_00246A78 = FieldHeapAlloc(0x19000);
-            (*(s32 (**)(void *, s32, s32))0x10199C)(D_00246A78, 0, 0x19000);
+            (*(s32 (**)(void *, s32, s32))memsetSlot)(D_00246A78, 0, 0x19000);
             {
                 u8 *p = D_00246A78;
 
@@ -130,16 +130,16 @@ s32 func_001A1880(void) {
                 p += 0x5004;
                 D_0023A3B0 = p;
             }
-            func_00204AE0(D_002372C0.unkC8);
+            func_00204AE0(gMenuState.unkC8);
             D_0023A3A8 = 0;
         }
-        (*(s32 (**)(void *, s32, s32))0x10199C)(&D_002372C0, 0, 0xC0);
+        (*(s32 (**)(void *, s32, s32))memsetSlot)(&gMenuState, 0, 0xC0);
         D_00246834 = 0;
         D_00246838 = 0;
         D_002372B9++;
         break;
     case 1:
-        if ((D_002397EC & 0xF000) != 0xE000) {
+        if ((gMenuPage & 0xF000) != 0xE000) {
             done = func_001BEE50();
         } else {
             done = func_001A1658();
@@ -149,7 +149,7 @@ s32 func_001A1880(void) {
         }
         break;
     case 2:
-        if ((D_002397EC & 0xF000) != 0xE000) {
+        if ((gMenuPage & 0xF000) != 0xE000) {
             func_001C01D8();
         }
         D_002372B9++;
@@ -160,7 +160,7 @@ s32 func_001A1880(void) {
         }
         break;
     case 4:
-        if ((D_002397EC & 0xF000) != 0xE000) {
+        if ((gMenuPage & 0xF000) != 0xE000) {
             func_001A2980(1);
             done = 1;
         } else {
@@ -173,17 +173,17 @@ s32 func_001A1880(void) {
         break;
     case 5:
         func_001A1E50(0x10);
-        if (func_00192360(0x8DF)) {
+        if (EvtScnrFlagGet(0x8DF)) {
             func_001A2810();
         }
         func_001A2F70();
-        if ((D_002397EC & 0xF000) == 0xE000) {
+        if ((gMenuPage & 0xF000) == 0xE000) {
             func_001A3138();
             SaveMessageDraw(0);
         }
         func_001ACFB8();
-        (*(s32 (**)(u8 *, s32, s32))0x10199C)(D_0023A3D4, 0, 0x4000);
-        done = (*(s32 (**)(u8 *))0x101784)(D_0023A3D4);
+        (*(s32 (**)(u8 *, s32, s32))memsetSlot)(gFieldWorkBuffer, 0, 0x4000);
+        done = (*(s32 (**)(u8 *))func_0025EF90Slot)(gFieldWorkBuffer);
         if (D_002372BA < 0xA && done) {
             D_002372BA++;
         } else {
@@ -192,7 +192,7 @@ s32 func_001A1880(void) {
         }
         break;
     case 6:
-        done = (*(s32 (**)(s32 *))0x101780)(&answer);
+        done = func_0025EF78(&answer);
         if (D_002372BA < 0xA && done) {
             D_002372BA++;
         } else {
@@ -206,7 +206,7 @@ s32 func_001A1880(void) {
         }
         break;
     case 7:
-        done = (*(s32 (**)(void))0x101768)();
+        done = (*(s32 (**)(void))func_0025EF48Slot)();
         if (D_002372BA < 0xA && done) {
             D_002372BA++;
         } else {

@@ -4,7 +4,7 @@
 extern s32 D_00249368;
 
 FieldCamera *CamGet(void) {
-    return &D_00239DB8;
+    return &camField;
 }
 
 void CamLockSet(s32 arg0, s32 arg1) {
