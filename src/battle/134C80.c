@@ -68,7 +68,7 @@ typedef struct {
 } Frame00134C80;
 
 extern Panel00134C80 btlIpPanels[];
-extern Unit00134C80 D_00161B18_[] asm("btlUnits");
+extern Unit00134C80 btlUnits[];
 extern Shared00134C80 btlRageGaugeView;
 extern s32 btlFrameCount;
 extern u8 btlFxTexList;
@@ -109,7 +109,7 @@ void IpStatusPanelsDraw(void) {
     s32 icon;
 
     njQuadTextureStart(1);
-    for (panel = btlIpPanels, unit = D_00161B18_, i = 0; i < 4; i++, panel++, unit++) {
+    for (panel = btlIpPanels, unit = btlUnits, i = 0; i < 4; i++, panel++, unit++) {
         if (unit->state >= 2 && panel->state >= 0x10 && panel->value == 1) {
             SetTexture(&btlFxTexList);
             if (unit->hp >= unit->hp_max) {
@@ -234,7 +234,7 @@ void IpStatusPanelsDraw(void) {
     }
     njColorBlendingMode(0, 8);
     njColorBlendingMode(1, 0xA);
-    for (i = 0, panel = btlIpPanels, unit = D_00161B18_; i < 4; i++, panel++, unit++) {
+    for (i = 0, panel = btlIpPanels, unit = btlUnits; i < 4; i++, panel++, unit++) {
         if (unit->state >= 2 && panel->state >= 0x10 && unit->models->id == 3) {
             v[0].z = v[1].z = v[2].z = v[3].z = 0.3846154f;
             switch (btlRageGaugeView.state) {
