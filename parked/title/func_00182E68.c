@@ -1,4 +1,5 @@
-// Parked: score 816. The vertex floats are loaded in another order.
+/* Parked: score 290. The box is const (its loads pass the stores of the colours). What is left:
+ * the disc loads the left edge, then copies it for the right one; here the copy is the left. */
 #include "common.h"
 
 typedef struct  {
@@ -29,8 +30,7 @@ typedef struct  {
 } Box182E68;
 extern void func_001815E0(Shape *, s32, f32, u32);
 
-void func_00182E68(Box182E68 *src) {
-    Box182E68 box = *src;
+void func_00182E68(const Box182E68 box) {
     Shape shape;
     Point points[4];
     Color colors[4];
@@ -51,17 +51,17 @@ void func_00182E68(Box182E68 *src) {
     shape.colors[1].c.a = (u8) ((u32) ((double) ((s32) shape.colors[1].c.a)));
     shape.colors[2].c.a = (u8) ((u32) ((double) ((s32) shape.colors[2].c.a)));
     shape.colors[3].c.a = (u8) ((u32) ((double) ((s32) shape.colors[3].c.a)));
-    x = box.x;
-    y = box.y;
-    r = box.w + box.x;
-    b = box.y + box.h;
+    x = r = box.x;
     shape.points[0].x = x;
-    shape.points[2].x = x;
+    y = box.y;
+    r += box.w;
+    b = y + box.h;
     shape.points[0].y = y;
+    shape.points[3].x = r;
+    shape.points[3].y = b;
+    shape.points[2].x = x;
     shape.points[1].y = y;
     shape.points[1].x = r;
     shape.points[2].y = b;
-    shape.points[3].x = r;
-    shape.points[3].y = b;
     func_001815E0(&shape, 2, -15.9f, 0x62);
 }
