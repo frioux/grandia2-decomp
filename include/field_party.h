@@ -10,10 +10,12 @@
 /* the part of a party member's model that says where it is and how it moves */
 typedef struct FieldActorModel {
     u8 pad0[4];
-    u32 flags;   /* 8: not there */
+    s32 flags;   /* 8: not there */
     f32 pos[3];
     s32 ang[3];  /* 0x10000 is a turn */
-    u8 pad20[0x12];
+    f32 scl[3];
+    u16 partCount;
+    u8 pad2E[4];
     u16 attr;    /* +0x32 */
     u16 blend;
     u8 alpha;
@@ -28,6 +30,10 @@ typedef struct FieldActorModel {
     f32 radius;
     s32 texList; /* +0x64 */
 } FieldActorModel;
+
+/* bits of FieldActorModel.attr that the motion code tests */
+#define MODEL_ATTR_PAUSED 0x100         /* the motion does not advance */
+#define MODEL_ATTR_HOLD_END 0x200
 
 typedef struct FieldActor {
     u8 pad0[2];
@@ -45,17 +51,6 @@ typedef struct FieldActor {
     s32 onTarget;
     s32 moves;    /* the move commands it is under */
 } FieldActor;
-
-/* A tenant (model at 0xC) or a party member (partyModel at 0x24), for the
- * occasion handlers that treat both alike. */
-typedef struct OccWho {
-    u8 unk0[0x8];
-    u16 flags;
-    u16 actFlags;
-    FieldActorModel *model;
-    u8 unk10[0x14];
-    FieldActorModel *partyModel;
-} OccWho;
 
 FieldActor *PartyMemberGet(s32 index);
 

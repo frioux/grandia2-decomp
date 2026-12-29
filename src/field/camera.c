@@ -495,7 +495,7 @@ static inline void MoveTo(Mover *mover, f32 x, f32 y, f32 z) {
     mover->position.z = z;
 }
 
-void ObjMoveToVecCam(Mover *mover, Vec *to) {
+void ObjMoveToCam(Mover *mover, Vec *to) {
     MoveTo(mover, to->x, to->y, to->z);
 }
 
@@ -515,13 +515,13 @@ void ObjMoveToXYZCam(S20F3F0_arg0 *arg0, f32 fparg0, f32 fparg1, f32 fparg2) {
 }
 
 /* Sets the node's angles from degrees. */
-void ObjSetRotationVecCam(FieldObj *object, f32 *degrees) {
+void ObjSetRotationCam(FieldObj *object, f32 *degrees) {
     object->ang[0] = degrees[0] * 65536.0 / 360.0;
     object->ang[1] = degrees[1] * 65536.0 / 360.0;
     object->ang[2] = degrees[2] * 65536.0 / 360.0;
 }
 
-void ObjSetRotationXYZVecCam(FieldObj *object, f32 x, f32 y, f32 z) {
+void ObjSetRotationXYZCam(FieldObj *object, f32 x, f32 y, f32 z) {
     object->ang[0] = x * 65536.0 / 360.0;
     object->ang[1] = y * 65536.0 / 360.0;
     object->ang[2] = z * 65536.0 / 360.0;
@@ -558,13 +558,13 @@ void ObjGetPositionXYZCam(FieldObj *object, f32 *x, f32 *y, f32 *z) {
 }
 
 /* The node's angles in degrees. */
-void ObjGetRotationVecCam(FieldObj *object, f32 *degrees) {
+void ObjGetRotationCam(FieldObj *object, f32 *degrees) {
     degrees[0] = object->ang[0] * 360.0 / 65536.0;
     degrees[1] = object->ang[1] * 360.0 / 65536.0;
     degrees[2] = object->ang[2] * 360.0 / 65536.0;
 }
 
-void ObjGetRotationXYZVecCam(FieldObj *object, f32 *x, f32 *y, f32 *z) {
+void ObjGetRotationXYZCam(FieldObj *object, f32 *x, f32 *y, f32 *z) {
     *x = object->ang[0] * 360.0 / 65536.0;
     *y = object->ang[1] * 360.0 / 65536.0;
     *z = object->ang[2] * 360.0 / 65536.0;
@@ -601,7 +601,7 @@ void ObjTranslateXYZCam(FieldObj *object, f32 x, f32 y, f32 z) {
 }
 
 /* Turns the node's position about `center` and gives it the same angles. */
-void ObjOrbitVecCam(FieldObj *object, f32 *center, f32 *degrees) {
+void ObjOrbitCam(FieldObj *object, f32 *center, f32 *degrees) {
     FieldVec4 offset;
 
     offset.x = object->pos[0] - center[0];
@@ -654,13 +654,13 @@ void ChrObjSetPositionXYZCam(FieldObj2 *object, f32 x, f32 y, f32 z) {
 }
 
 /* Sets the node's angles from degrees. */
-void ChrObjSetRotationVecCam(FieldObj2 *object, f32 *degrees) {
+void ChrObjSetRotationCam(FieldObj2 *object, f32 *degrees) {
     object->ang[0] = degrees[0] * 65536.0 / 360.0;
     object->ang[1] = degrees[1] * 65536.0 / 360.0;
     object->ang[2] = degrees[2] * 65536.0 / 360.0;
 }
 
-void ChrObjSetRotationXYZVecCam(FieldObj2 *object, f32 x, f32 y, f32 z) {
+void ChrObjSetRotationXYZCam(FieldObj2 *object, f32 x, f32 y, f32 z) {
     object->ang[0] = x * 65536.0 / 360.0;
     object->ang[1] = y * 65536.0 / 360.0;
     object->ang[2] = z * 65536.0 / 360.0;
@@ -697,13 +697,13 @@ void ChrObjGetPositionXYZCam(FieldObj2 *object, f32 *x, f32 *y, f32 *z) {
 }
 
 /* The node's angles in degrees. */
-void ChrObjGetRotationVecCam(FieldObj2 *object, f32 *degrees) {
+void ChrObjGetRotationCam(FieldObj2 *object, f32 *degrees) {
     degrees[0] = object->ang[0] * 360.0 / 65536.0;
     degrees[1] = object->ang[1] * 360.0 / 65536.0;
     degrees[2] = object->ang[2] * 360.0 / 65536.0;
 }
 
-void ChrObjGetRotationXYZVecCam(FieldObj2 *object, f32 *x, f32 *y, f32 *z) {
+void ChrObjGetRotationXYZCam(FieldObj2 *object, f32 *x, f32 *y, f32 *z) {
     *x = object->ang[0] * 360.0 / 65536.0;
     *y = object->ang[1] * 360.0 / 65536.0;
     *z = object->ang[2] * 360.0 / 65536.0;
@@ -740,7 +740,7 @@ void ChrObjTranslateXYZCam(FieldObj2 *object, f32 x, f32 y, f32 z) {
 }
 
 /* Turns the node's position about `center` and gives it the same angles. */
-void ChrObjOrbitVecCam(FieldObj2 *object, f32 *center, f32 *degrees) {
+void ChrObjOrbitCam(FieldObj2 *object, f32 *center, f32 *degrees) {
     FieldVec4 offset;
 
     offset.x = object->pos[0] - center[0];
@@ -806,7 +806,7 @@ void ChrObjMotionHoldEndCam(FieldObj2 *object) {
     }
 }
 
-f32 ChrObjMotionLastFrameVecCam(FieldObj2 *object) {
+f32 ChrObjMotionLastFrameCam(FieldObj2 *object) {
     ChrMotion *motion = ChrModelGetMotion(object, object->motion);
 
     if (motion == NULL) {

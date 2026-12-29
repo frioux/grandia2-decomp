@@ -1,4 +1,7 @@
-/* Score 125: right length; registers, operands or order differ. */
+/* Parked: score 125. The disc sets k in the block of the first memcpy, just before the call; here it is
+ * set before the test. Set in that block it takes the slot of i + 1 (hoisted from the loop over k),
+ * which then moves behind the call (335): one more instruction is wanted before the call in the first
+ * scheduling pass. */
 #include "common.h"
 
 typedef struct  {

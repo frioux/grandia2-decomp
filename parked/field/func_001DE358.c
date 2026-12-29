@@ -1,7 +1,9 @@
-/* score 815: one difference of layout. On the disc the test of flag 2 (while) is
- * once, below its body, and reached by a jump; here the compiler copies it to
- * the front and the jump goes. Not found: what makes jump.c leave it (a label or
- * a call in the test would, but nothing of either is on the disc). */
+/* Parked: score 815. One difference of layout: on the disc the test of flag 2 (while) is once,
+ * below its body, and reached by a jump; here the compiler copies it to the front and the jump goes.
+ * duplicate_loop_exit_test (jump.c) leaves a test with a nested loop note, a label or a call in it,
+ * but a later jump pass then moves the test up, as it does for plain gotos. A second jump to the
+ * test's label keeps it below (seen with a live one); every second jump that leaves no code
+ * was gone before that pass. */
 #include "common.h"
 
 typedef struct VuVec3 {

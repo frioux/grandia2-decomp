@@ -1,545 +1,545 @@
 /* Converting the map's occasion records into objects. */
 #include "common.h"
+#include "field_occ.h"
 
-typedef union {
-    f32 f;
-    s32 i;
-} Word;
+/* An occasion as the map has it. What the words, bytes, arguments and values
+ * mean depends on the kind. */
+typedef struct {
+    u16 word[14];
+    u8 byte[4];
+    u16 arg[4];
+    f32 value[4];
+    u8 option[4];       /* OCC_OPTION_* */
+    s32 ref;            /* a message, map or texture */
+    u16 id;
+    u16 areaId;
+    s16 kind;
+    u16 flags;          /* loops, has a condition, two-way */
+    u16 cond[7];        /* an OccCond */
+    u16 startDelay;
+    u16 delay;
+    u16 pad5A;
+} MapOccRecord;
 
-#define SB(o) (*(u8 *)(s + (o)))
-#define SH(o) (*(u16 *)(s + (o)))
-#define SS(o) (*(s16 *)(s + (o)))
-#define SF(o) (*(f32 *)(s + (o)))
-#define SW(o) (*(s32 *)(s + (o)))
-#define PB(o) (*(u8 *)(p + (o)))
-#define PH(o) (*(s16 *)(p + (o)))
-#define PF(o) (((Word *)(p + (o)))->f)
-#define PW(o) (*(s32 *)(p + (o)))
-#define PG(o) (*(f32 *)(p + (o)))
-#define PI(o) (((Word *)(p + (o)))->i)
-#define KH(o) (*(u16 *)(pkt + (o)))
-#define FLAGS KH(0x16)
-
-u8 *OccGet(s32);
 void OccSetCount(s32);
 
-/* Turns a map's records into the packets the field works with. */
-void OccConvertRecords(u8 *base, s32 count) {
+/* turns the map's records into occasions, unpacking each kind's parameters (angles come in degrees) */
+void OccConvertRecords(MapOccRecord *records, s32 count) {
     s32 i;
     s32 j;
     u16 v;
-    u8 *s;
-    u8 *pkt;
+    MapOccRecord *r;
+    OccEntry *o;
 
     for (i = 0; i < count; i++) {
-        s = base + i * 0x5C;
-        pkt = OccGet(i);
-        KH(0x2) = 0;
-        KH(0x4) = SH(0x40);
-        KH(0x18) = SH(0x44);
-        KH(0x1A) = SH(0x56);
-        KH(0x1C) = SH(0x58);
-        KH(0x1E) = 0;
-        KH(0x6) = SH(0x42);
+        r = &records[i];
+        o = OccGet(i);
+        o->state = OCC_STATE_ASLEEP;
+        o->id = r->id;
+        o->kind = r->kind;
+        o->startDelay = r->startDelay;
+        o->delay = r->delay;
+        o->backDelay = 0;
+        o->areaId = r->areaId;
         for (j = 0; j < 7; j++) {
-            ((u16 *)(pkt + 8))[j] = ((u16 *)(s + 0x48))[j];
+            ((u16 *)&o->cond)[j] = r->cond[j];
         }
-        FLAGS = SH(0x46) & 7;
-        if (SB(0x38)) FLAGS |= 0x100;
-        if (SB(0x39)) FLAGS |= 0x200;
-        if (SB(0x3A)) FLAGS |= 0x400;
-        if (SB(0x3B)) FLAGS |= 0x800;
-        switch (SS(0x44)) {
-        case 0:
-            {
-            u8 *p = pkt + 0x20;
-            PG(4) = SF(0x28);
-            PH(0) = SH(0x3C);
-            PH(2) = 1;
-            PG(8) = SF(0x2C);
-            PG(0xC) = SF(0x30);
-            }
+        o->flags = r->flags & (OCC_FLAG_LOOPS | OCC_FLAG_CONDITION | 4);
+        if (r->option[0]) o->flags |= OCC_OPTION_1;
+        if (r->option[1]) o->flags |= OCC_OPTION_2;
+        if (r->option[2]) o->flags |= OCC_OPTION_3;
+        if (r->option[3]) o->flags |= OCC_OPTION_4;
+        switch ((s16)r->kind) {
+        case OCC_KIND_SCRIPT: {
+            OccScript *p = &o->params.script;
+
+            p->msg = (u16)r->ref;
+            p->unk2 = 1;
+            p->pos[0] = r->value[0];
+            p->pos[1] = r->value[1];
+            p->pos[2] = r->value[2];
             break;
-        case 1:
-            {
-            u8 *p = pkt + 0x20;
-            PH(0) = SH(0x3C);
-            PH(2) = SH(0x20);
-            PH(4) = SB(0x1C);
-            PH(6) = SH(0);
-            PH(8) = SB(0x1D);
-            PH(0xA) = SH(0xA);
-            PF(0xC) = SS(0x14);
-            PF(0x10) = SS(0x16);
-            }
+        }
+        case OCC_KIND_MAP_JUMP: {
+            OccMapJump *p = &o->params.mapJump;
+
+            p->map = (u16)r->ref;
+            p->entrance = r->arg[0];
+            p->fade = r->byte[0];
+            p->fadeTime = r->word[0];
+            p->walkDir = r->byte[1];
+            p->unkA = r->word[5];
+            p->x = (s16)r->word[10];
+            p->z = (s16)r->word[11];
             break;
-        case 2:
-        case 4:
-            {
-            u8 *p = pkt + 0x20;
-            if (FLAGS & 0x200) FLAGS |= 0x40;
-            PH(0) = SB(0x1C);
-            PH(2) = SB(0x1D);
-            PH(4) = SH(0x20);
-            PH(6) = SH(0x22);
-            PH(8) = SH(0x24);
-            PF(0xC) = SF(0x28);
-            PF(0x10) = SF(0x2C);
-            PF(0x14) = SF(0x30);
-            PH(0xA) = SH(0);
-            PF(0x1C) = SF(0x34);
-            PH(0x18) = SH(2);
-            KH(0x1E) = SH(4);
-            PH(0x20) = SH(6);
-            PH(0x22) = SH(8);
-            }
+        }
+        case OCC_KIND_MOVE:
+        case OCC_KIND_SCALE: {
+            OccTween *p = &o->params.tween;
+
+            if (o->flags & OCC_OPTION_2) o->flags |= OCC_FLAG_TWO_WAY;
+            p->target = r->byte[0];
+            p->ease = r->byte[1];
+            p->id = r->arg[0];
+            p->part = r->arg[1];
+            p->last = r->arg[2];
+            p->to.f[0] = r->value[0];
+            p->to.f[1] = r->value[1];
+            p->to.f[2] = r->value[2];
+            p->time = r->word[0];
+            p->accel = r->value[3];
+            p->interval = r->word[1];
+            o->backDelay = r->word[2];
+            p->seForward = r->word[3];
+            p->seBackward = r->word[4];
             break;
-        case 3:
-            {
-            u8 *p = pkt + 0x20;
-            if (FLAGS & 0x200) FLAGS |= 0x40;
-            PH(0) = SB(0x1C);
-            PH(2) = SB(0x1D);
-            PH(4) = SH(0x20);
-            PH(6) = SH(0x22);
-            PH(8) = SH(0x24);
-            if (PH(2) == 0) {
-                PI(0xC) = (double)SF(0x28) * 65536.0 / 360.0;
-                PI(0x10) = (double)SF(0x2C) * 65536.0 / 360.0;
-                PI(0x14) = (double)SF(0x30) * 65536.0 / 360.0;
+        }
+        case OCC_KIND_ROTATE: {
+            OccTween *p = &o->params.tween;
+
+            if (o->flags & OCC_OPTION_2) o->flags |= OCC_FLAG_TWO_WAY;
+            p->target = r->byte[0];
+            p->ease = r->byte[1];
+            p->id = r->arg[0];
+            p->part = r->arg[1];
+            p->last = r->arg[2];
+            if (p->ease == 0) {
+                p->to.i[0] = (double)r->value[0] * 65536.0 / 360.0;
+                p->to.i[1] = (double)r->value[1] * 65536.0 / 360.0;
+                p->to.i[2] = (double)r->value[2] * 65536.0 / 360.0;
             } else {
-                PG(0xC) = SF(0x28);
-                PG(0x10) = SF(0x2C);
-                PG(0x14) = SF(0x30);
+                p->to.f[0] = r->value[0];
+                p->to.f[1] = r->value[1];
+                p->to.f[2] = r->value[2];
             }
-            PH(0xA) = SH(0);
-            PG(0x1C) = SF(0x34);
-            PH(0x18) = SH(2);
-            KH(0x1E) = SH(4);
-            }
+            p->time = r->word[0];
+            p->accel = r->value[3];
+            p->interval = r->word[1];
+            o->backDelay = r->word[2];
             break;
-        case 5:
-            {
-            u8 *p = pkt + 0x20;
-            PH(0) = SB(0x1C);
-            PH(2) = SB(0x1D);
-            PH(4) = SH(0x20);
-            PH(6) = SH(0x22);
-            PH(8) = SH(0x24);
-            PH(0xA) = SH(0);
-            PH(0xC) = SH(2);
-            PH(0xE) = SB(0x1E);
-            PH(0x10) = SH(4);
-            }
+        }
+        case OCC_KIND_SWITCH: {
+            OccSwitch *p = &o->params.sw;
+
+            p->target = r->byte[0];
+            p->mode = r->byte[1];
+            p->id = r->arg[0];
+            p->part = r->arg[1];
+            p->last = r->arg[2];
+            p->time = r->word[0];
+            p->interval = r->word[1];
+            p->ramp = r->byte[2];
+            p->prewarm = r->word[2];
             break;
-        case 6:
-            {
-            u8 *p = pkt + 0x20;
-            if (FLAGS & 0x100) FLAGS |= 0x40;
-            PH(0) = SB(0x1C);
-            PH(2) = SB(0x1D);
-            PH(4) = SH(0x20);
-            PH(8) = SH(0);
-            PF(0xC) = SF(0x28);
-            PH(0xA) = SH(2);
-            KH(0x1E) = SH(6);
-            }
+        }
+        case OCC_KIND_ALPHA: {
+            OccTween *p = &o->params.tween;
+
+            if (o->flags & OCC_OPTION_1) o->flags |= OCC_FLAG_TWO_WAY;
+            p->target = r->byte[0];
+            p->ease = r->byte[1];
+            p->id = r->arg[0];
+            p->last = r->word[0];
+            p->to.f[0] = r->value[0];
+            p->time = r->word[1];
+            o->backDelay = r->word[3];
             break;
-        case 7:
-            {
-            u8 *p = pkt + 0x20;
-            PH(0) = SB(0x1C);
-            PH(2) = SH(0x20);
-            v = SH(4);
-            if (v == 0) v = SH(0x22);
-            PH(6) = v;
-            PH(4) = SH(0);
-            PH(8) = SH(2);
-            }
+        }
+        case OCC_KIND_MOTION: {
+            OccMotion *p = &o->params.motion;
+
+            p->target = r->byte[0];
+            p->id = r->arg[0];
+            v = r->word[2];
+            if (v == 0) v = r->arg[1];
+            p->mot = v;
+            p->secondSet = r->word[0];
+            p->loops = r->word[1];
             break;
-        case 8:
-            {
-            u8 *p = pkt + 0x20;
-            PH(0) = SB(0x1E);
-            PH(2) = SB(0x1C);
-            PH(4) = SH(0x20);
-            PH(6) = SB(0x1D);
-            PF(8) = SF(0x28);
-            PH(0xC) = SH(0);
-            }
+        }
+        case OCC_KIND_MOTION_CTRL: {
+            OccMotionCtrl *p = &o->params.motionCtrl;
+
+            p->action = r->byte[2];
+            p->target = r->byte[0];
+            p->id = r->arg[0];
+            p->op = r->byte[1];
+            p->speed = r->value[0];
+            p->table = r->word[0];
             break;
-        case 9:
-            {
-            u8 *p = pkt + 0x20;
-            if (FLAGS & 0x100) FLAGS |= 0x40;
-            PH(0) = SH(0x20);
-            PH(2) = SH(0);
-            PH(4) = SH(2);
-            PH(6) = SH(4);
-            }
+        }
+        case OCC_KIND_PART_FLIP: {
+            OccPartFlip *p = &o->params.partFlip;
+
+            if (o->flags & OCC_OPTION_1) o->flags |= OCC_FLAG_TWO_WAY;
+            p->id = r->arg[0];
+            p->first = r->word[0];
+            p->last = r->word[1];
+            p->period = r->word[2];
             break;
-        case 10:
-            {
-            u8 *p = pkt + 0x20;
-            PH(0) = SH(0x20);
-            PH(2) = SB(0x1C);
-            PH(4) = SH(0x22);
-            }
+        }
+        case OCC_KIND_PATH: {
+            OccPath *p = &o->params.path;
+
+            p->path = r->arg[0];
+            p->target = r->byte[0];
+            p->id = r->arg[1];
             break;
-        case 11:
-            {
-            u8 *p = pkt + 0x20;
-            FLAGS |= 0x40;
-            PH(0) = SH(0x20);
-            PH(2) = SH(0x22);
-            PH(4) = SH(0x24);
-            PH(6) = SB(0x1C);
-            switch (SB(0x1C)) {
+        }
+        case OCC_KIND_PART_PAIR: {
+            OccPartPair *p = &o->params.partPair;
+
+            o->flags |= OCC_FLAG_TWO_WAY;
+            p->id = r->arg[0];
+            p->part[0] = r->arg[1];
+            p->part[1] = r->arg[2];
+            p->mode = r->byte[0];
+            switch (r->byte[0]) {
             case 0:
-                PI(8) = (double)SF(0x28) * 65536.0 / 360.0;
-                PI(0xC) = (double)SF(0x2C) * 65536.0 / 360.0;
-                PI(0x10) = (double)SF(0x30) * 65536.0 / 360.0;
+                p->step.i[0] = (double)r->value[0] * 65536.0 / 360.0;
+                p->step.i[1] = (double)r->value[1] * 65536.0 / 360.0;
+                p->step.i[2] = (double)r->value[2] * 65536.0 / 360.0;
                 break;
             case 1:
-                PF(8) = SF(0x28);
-                PF(0xC) = SF(0x2C);
-                PF(0x10) = SF(0x30);
+                p->step.f[0] = r->value[0];
+                p->step.f[1] = r->value[1];
+                p->step.f[2] = r->value[2];
                 break;
             case 2:
-                PF(8) = SF(0x28);
-                PF(0xC) = SF(0x2C);
-                PF(0x10) = SF(0x30);
+                p->step.f[0] = r->value[0];
+                p->step.f[1] = r->value[1];
+                p->step.f[2] = r->value[2];
                 break;
             }
-            PH(0x14) = SH(0);
-            switch (SB(0x1D)) {
+            p->lag = r->word[0];
+            switch (r->byte[1]) {
             case 0:
             default:
-                PH(0x16) = 6;
+                p->count = 6;
                 break;
             case 1:
-                PH(0x16) = 10;
+                p->count = 10;
                 break;
             }
-            PH(0x18) = SH(4);
-            KH(0x1E) = SH(6);
-            PH(0x1A) = SB(0x1E);
-            }
+            p->delay = r->word[2];
+            o->backDelay = r->word[3];
+            p->se = r->byte[2];
             break;
-        case 12:
-            {
-            u8 *p = pkt + 0x20;
-            PH(0) = SB(0x1C);
-            PH(2) = SB(0x1D);
-            PH(4) = SB(0x1E);
-            PH(6) = SB(0x1F);
-            PF(8) = SF(0x28);
-            }
+        }
+        case OCC_KIND_TRAP: {
+            OccTrap *p = &o->params.trap;
+
+            p->damage = r->byte[0];
+            p->knock = r->byte[1];
+            p->dir = r->byte[2];
+            p->size = r->byte[3];
+            p->depth = r->value[0];
             break;
-        case 13:
-            {
-            u8 *p = pkt + 0x20;
-            PH(0) = SH(0x20);
-            PG(8) = SF(0x28);
-            PH(2) = SH(0x22);
-            PG(0xC) = SF(0x2C);
-            PH(4) = SH(0x24);
-            PG(0x10) = SF(0x30);
-            PH(6) = SH(0x26);
-            PG(0x14) = SF(0x34);
-            PH(0x1C) = -1;
-            }
+        }
+        case OCC_KIND_CAM_HIDE: {
+            OccCamHide *p = &o->params.camHide;
+
+            p->id = r->arg[0];
+            p->pitch[0] = r->value[0];
+            p->part = r->arg[1];
+            p->pitch[1] = r->value[1];
+            p->last = r->arg[2];
+            p->yaw[0] = r->value[2];
+            p->area = r->arg[3];
+            p->yaw[1] = r->value[3];
+            p->shown = -1;
             break;
-        case 14:
-            {
-            u8 *p = pkt + 0x20;
-            PH(0) = SB(0x1C);
-            PH(2) = SH(0x20);
-            PG(4) = SS(0x14);
-            PG(8) = SS(0x16);
-            PG(0xC) = SS(0x18);
-            PH(0x1C) = SH(0);
-            PH(0x1E) = SH(2);
-            PG(0x10) = SF(0x28);
-            KH(0x1E) = SH(4);
-            PG(0x14) = SF(0x2C);
-            PH(0x20) = SH(6);
-            PG(0x18) = SF(0x30);
-            PH(0x22) = SH(8);
-            }
+        }
+        case OCC_KIND_CAM_SCRIPT: {
+            OccCamScript *p = &o->params.camScript;
+
+            p->mode = r->byte[0];
+            p->script = r->arg[0];
+            p->pos[0] = (s16)r->word[10];
+            p->pos[1] = (s16)r->word[11];
+            p->pos[2] = (s16)r->word[12];
+            p->extra[0] = r->word[0];
+            p->extra[1] = r->word[1];
+            p->at[0] = r->value[0];
+            o->backDelay = r->word[2];
+            p->at[1] = r->value[1];
+            p->extra[2] = r->word[3];
+            p->at[2] = r->value[2];
+            p->extra[3] = r->word[4];
             break;
-        case 15:
-            {
-            u8 *p = pkt + 0x20;
-            PB(0) = SB(0x20);
-            PB(1) = SB(0);
-            PB(2) = SB(2);
-            PB(3) = SB(4);
-            PB(4) = SB(6);
-            PW(8) = (double)SF(0x28) * 65536.0 / 360.0;
-            PW(0xC) = (double)SF(0x2C) * 65536.0 / 360.0;
-            PW(0x10) = (double)SF(0x30) * 65536.0 / 360.0;
-            PW(0x14) = (double)SF(0x34) * 65536.0 / 360.0;
-            PB(5) = SB(0x1C);
-            }
+        }
+        case OCC_KIND_SHAKE: {
+            OccShake *p = &o->params.shake;
+
+            p->id = (u8)r->arg[0];
+            p->part = (u8)r->word[0];
+            p->delay[0] = (u8)r->word[1];
+            p->delay[1] = (u8)r->word[2];
+            p->delay[2] = (u8)r->word[3];
+            p->amp[0] = (double)r->value[0] * 65536.0 / 360.0;
+            p->amp[1] = (double)r->value[1] * 65536.0 / 360.0;
+            p->amp[2] = (double)r->value[2] * 65536.0 / 360.0;
+            p->accel = (double)r->value[3] * 65536.0 / 360.0;
+            p->decayMode = r->byte[0];
             break;
-        case 16:
-            {
-            u8 *p = pkt + 0x20;
-            PH(0) = SH(0);
-            PH(2) = SH(2);
-            FLAGS &= ~1;
-            }
+        }
+        case OCC_KIND_SOUND: {
+            OccPlaySe *p = &o->params.playSe;
+
+            p->se = r->word[0];
+            p->unk2 = r->word[1];
+            o->flags &= ~OCC_FLAG_LOOPS;
             break;
-        case 17:
-            {
-            u8 *p = pkt + 0x20;
-            PH(0) = SH(0x20);
-            PH(2) = SH(6);
-            PH(4) = SH(0);
-            PH(6) = SB(0x1D);
-            PH(8) = SB(0x1C);
-            PF(0xC) = SF(0x28);
-            PH(0x10) = SH(2);
-            PH(0x12) = SH(4);
-            PH(0x14) = SB(0x1E);
-            }
+        }
+        case OCC_KIND_OBJ_PARAM: {
+            OccObjParam *p = &o->params.objParam;
+
+            p->id = r->arg[0];
+            p->part = r->word[3];
+            p->last = r->word[0];
+            p->type = r->byte[1];
+            p->op = r->byte[0];
+            p->value = r->value[0];
+            p->time = r->word[1];
+            p->slot = r->word[2];
+            p->on = r->byte[2];
             break;
-        case 18:
-            {
-            u8 *p = pkt + 0x20;
-            PH(2) = SH(0x20);
-            PH(4) = SB(0x1C);
-            PH(8) = SB(0x1D);
-            PH(6) = SB(0x1E);
-            PH(0) = SB(0x1F);
-            }
+        }
+        case OCC_KIND_CHR_FLAG: {
+            OccChrFlag *p = &o->params.chrFlag;
+
+            p->id = r->arg[0];
+            p->op = r->byte[0];
+            p->aiMode = r->byte[1];
+            p->clear = r->byte[2];
+            p->target = r->byte[3];
             break;
-        case 19:
-            {
-            u8 *p = pkt + 0x20;
-            PF(0) = SS(0x14);
-            PF(4) = SF(0x2C);
-            PF(8) = SS(0x16);
-            PF(0xC) = PF(0);
-            PF(0x10) = SF(0x28);
-            PF(0x14) = PF(8);
-            PF(0x18) = SF(0x30);
-            }
+        }
+        case OCC_KIND_LADDER: {
+            OccLadder *p = &o->params.ladder;
+
+            p->end0[0] = (s16)r->word[10];
+            p->end0[1] = r->value[1];
+            p->end0[2] = (s16)r->word[11];
+            p->end1[0] = p->end0[0];
+            p->end1[1] = r->value[0];
+            p->end1[2] = p->end0[2];
+            p->angle = r->value[2];
             break;
-        case 20:
-            {
-            u8 *p = pkt + 0x20;
-            PH(0) = SB(0x1C);
-            PF(4) = SF(0x28);
-            PH(2) = SH(0x20);
-            PF(8) = SF(0x2C);
-            PH(0x1A) = SH(0x22);
-            PF(0xC) = SF(0x30);
-            PH(0x14) = SH(0x14);
-            PF(0x10) = SF(0x34);
-            PH(0x16) = SB(0x1E);
-            PH(0x18) = SH(0);
-            }
+        }
+        case OCC_KIND_CHR_MOVE: {
+            OccChrMove *p = &o->params.chrMove;
+
+            p->target = r->byte[0];
+            p->pos[0] = r->value[0];
+            p->id = r->arg[0];
+            p->pos[1] = r->value[1];
+            p->area = r->arg[1];
+            p->pos[2] = r->value[2];
+            p->yaw = r->word[10];
+            p->speed = r->value[3];
+            p->mode = r->byte[2];
+            p->time = r->word[0];
             break;
-        case 21:
-            {
-            u8 *p = pkt + 0x20;
-            PH(0x54) = SB(0x1C);
-            PG(0x10) = SF(0x28);
-            PH(4) = SH(0);
-            PG(0x18) = SF(0x2C);
-            PH(6) = SH(2);
-            PG(0x1C) = SF(0x30);
-            PH(8) = SH(4);
-            PG(0x14) = SF(0x34);
-            PH(0xA) = SH(6);
-            PW(0) = (PH(4) << 16) + (PH(6) << 8) + PH(8);
-            PH(0xC) = SH(8);
-            }
+        }
+        case OCC_KIND_FOG_FADE: {
+            OccFogFade *p = &o->params.fogFade;
+
+            p->mode = r->byte[0];
+            p->range[0] = r->value[0];
+            p->to[0] = r->word[0];
+            p->z[0] = r->value[1];
+            p->to[1] = r->word[1];
+            p->z[1] = r->value[2];
+            p->to[2] = r->word[2];
+            p->range[1] = r->value[3];
+            p->time = r->word[3];
+            p->color = (p->to[0] << 16) + (p->to[1] << 8) + p->to[2];
+            p->haze = r->word[4];
             break;
-        case 22:
-            {
-            u8 *p = pkt + 0x20;
-            if (FLAGS & 0x100) FLAGS |= 0x40;
-            PH(0) = SH(0x20);
-            PI(4) = SW(0x3C);
-            v = SH(4);
-            PI(8) = SH(2);
-            PH(2) = v;
-            KH(0x1E) = SH(6);
-            PI(0xC) = SH(8);
-            }
+        }
+        case OCC_KIND_FRAME_ANIM: {
+            OccFrameAnim *p = &o->params.frameAnim;
+
+            if (o->flags & OCC_OPTION_1) o->flags |= OCC_FLAG_TWO_WAY;
+            p->id = r->arg[0];
+            p->texture = r->ref;
+            v = r->word[2];
+            p->count = r->word[1];
+            p->delay = v;
+            o->backDelay = r->word[3];
+            p->start = r->word[4];
             break;
-        case 23:
-            {
-            u8 *p = pkt + 0x20;
-            if (FLAGS & 0x200) FLAGS |= 0x40;
-            PH(0) = SB(0x1C);
-            PH(2) = SB(0x1D);
-            PH(4) = SH(0x20);
-            PF(0xC) = SF(0x28);
-            PF(0x10) = SF(0x2C);
-            PF(0x14) = SF(0x30);
-            PH(0xA) = SH(0);
-            KH(0x1E) = SH(4);
-            PH(0x1A) = SB(0x1E);
-            }
+        }
+        case OCC_KIND_LIGHT: {
+            OccTween *p = &o->params.tween;
+
+            if (o->flags & OCC_OPTION_2) o->flags |= OCC_FLAG_TWO_WAY;
+            p->target = r->byte[0];
+            p->ease = r->byte[1];
+            p->id = r->arg[0];
+            p->to.f[0] = r->value[0];
+            p->to.f[1] = r->value[1];
+            p->to.f[2] = r->value[2];
+            p->time = r->word[0];
+            o->backDelay = r->word[2];
+            p->save = r->byte[2];
             break;
-        case 24:
-            {
-            u8 *p = pkt + 0x20;
-            PH(0) = SH(0x20);
-            PF(8) = SF(0x28);
-            PH(2) = SH(0);
-            PF(0xC) = SF(0x2C);
-            PH(4) = SH(2);
-            }
+        }
+        case OCC_KIND_UV_SCROLL: {
+            OccUvScroll *p = &o->params.uvScroll;
+
+            p->id = r->arg[0];
+            p->u = r->value[0];
+            p->part = r->word[0];
+            p->v = r->value[1];
+            p->last = r->word[1];
             break;
-        case 25:
-            {
-            u8 *p = pkt + 0x20;
-            PH(0) = SB(0x1C);
-            PH(2) = SB(0x1D);
-            PH(4) = SH(0x20);
-            PH(6) = SH(0);
-            PH(8) = SH(0x22);
-            PH(0xA) = SH(2);
-            }
+        }
+        case OCC_KIND_ATTACH: {
+            OccPartTexAttach *p = &o->params.attach;
+
+            p->attach = r->byte[0];
+            p->kind = r->byte[1];
+            p->owner = r->arg[0];
+            p->bone = r->word[0];
+            p->prop = r->arg[1];
+            p->unkA = r->word[1];
             break;
-        case 26:
-            {
-            u8 *p = pkt + 0x20;
-            PH(0) = SB(0x1C);
-            PH(2) = SB(0x1D);
-            PH(4) = SH(2);
-            PH(6) = SB(0x1E);
-            PH(8) = SH(0);
-            }
+        }
+        case OCC_KIND_STATE_SET: {
+            OccStateSet *p = &o->params.stateSet;
+
+            p->action = r->byte[0];
+            p->on = r->byte[1];
+            p->time = r->word[1];
+            p->flagType = r->byte[2];
+            p->flagId = r->word[0];
             break;
-        case 27:
-            {
-            u8 *p = pkt + 0x20;
-            PH(0) = SH(0);
-            }
+        }
+        case OCC_KIND_MOVIE: {
+            OccMovie *p = &o->params.movie;
+
+            p->movie = r->word[0];
             break;
-        case 28:
-            {
-            u8 *p = pkt + 0x20;
-            PH(0) = SH(0);
-            PH(2) = SB(0x1C);
-            PF(8) = SF(0x28);
-            PH(4) = SH(0x14);
-            PF(0xC) = SF(0x2C);
-            PH(6) = SH(0x16);
-            PF(0x10) = SF(0x30);
-            }
+        }
+        case OCC_KIND_BG: {
+            OccBg *p = &o->params.bg;
+
+            p->id = r->word[0];
+            p->release = r->byte[0];
+            p->scaleY = r->value[0];
+            p->x = r->word[10];
+            p->scaleX = r->value[1];
+            p->y = r->word[11];
+            p->angle = r->value[2];
             break;
-        case 29:
-            {
-            u8 *p = pkt + 0x20;
-            FLAGS |= 0x40;
-            PH(2) = SB(0x1C);
-            PH(0) = SB(0x1D);
-            PH(4) = SH(0x20);
-            PH(6) = SH(0);
-            PH(8) = SH(2);
-            PH(0xA) = SH(4);
-            PH(0xC) = SH(6);
-            PH(0xE) = SH(8);
-            PH(0x10) = SH(0xA);
-            PH(0x12) = SH(0xC);
-            }
+        }
+        case OCC_KIND_ALPHA_PULSE: {
+            OccAlphaPulse *p = &o->params.alphaPulse;
+
+            o->flags |= OCC_FLAG_TWO_WAY;
+            p->target = r->byte[0];
+            p->ease = r->byte[1];
+            p->id = r->arg[0];
+            p->last = r->word[0];
+            p->alpha = r->word[1];
+            p->timeIn = r->word[2];
+            p->alphaEnd = r->word[3];
+            p->timeOut = r->word[4];
+            p->hold = r->word[5];
+            p->backTime = r->word[6];
             break;
-        case 30:
-            {
-            u8 *p = pkt + 0x20;
-            FLAGS |= 0x40;
-            PB(0) = SB(0x20);
-            PB(1) = SB(0);
-            PB(2) = SB(2);
-            PB(3) = SB(0x1C);
-            PB(4) = SB(0x1D);
-            PB(5) = SB(4);
-            PB(6) = SB(6);
-            PB(7) = SB(8);
-            PB(8) = SB(0xA);
-            PB(9) = SB(0xC);
-            }
+        }
+        case OCC_KIND_PART_COLLAPSE: {
+            OccPartCollapse *p = &o->params.partCollapse;
+
+            o->flags |= OCC_FLAG_TWO_WAY;
+            p->id = (u8)r->arg[0];
+            p->first = (u8)r->word[0];
+            p->last = (u8)r->word[1];
+            p->ease = r->byte[0];
+            p->expand = r->byte[1];
+            p->time = (u8)r->word[2];
+            p->backTime = (u8)r->word[3];
+            p->jitter[0] = (u8)r->word[4];
+            p->jitter[1] = (u8)r->word[5];
+            p->jitter[2] = (u8)r->word[6];
             break;
-        case 31:
-            {
-            u8 *p = pkt + 0x20;
-            PH(0) = SB(0x1C);
-            PH(2) = SB(0x1D);
-            PH(4) = SB(0x1E);
-            }
+        }
+        case OCC_KIND_WIPE: {
+            OccWipe *p = &o->params.wipe;
+
+            p->type = r->byte[0];
+            p->x = r->byte[1];
+            p->y = r->byte[2];
             break;
-        case 32:
-            {
-            u8 *p = pkt + 0x20;
-            PW(0) = SB(0x1C);
-            PG(4) = SH(0);
-            PG(8) = SS(0x14);
-            PG(0xC) = SS(0x16);
-            PG(0x10) = SH(2);
-            PG(0x14) = SF(0x28);
-            PG(0x18) = SF(0x2C);
-            PG(0x1C) = SF(0x30);
-            PG(0x20) = SF(0x34);
-            PG(0x24) = SH(4);
-            PG(0x28) = SB(0x1D);
-            PW(0x2C) = SH(6);
-            if (!SB(0x39)) PW(0x30) = 0; else PW(0x30) = 1;
-            if (!SB(0x3A)) PW(0x34) = 0; else PW(0x34) = 1;
-            PW(0x38) = SH(8);
-            PW(0x3C) = SH(0xA);
-            PW(0x40) = SH(0xC);
-            PW(0x44) = SH(0xE);
-            }
+        }
+        case OCC_KIND_RAIN: {
+            OccRain *p = &o->params.rain;
+
+            p->action = r->byte[0];
+            p->setup = r->word[0];
+            p->values[0] = (s16)r->word[10];
+            p->values[1] = (s16)r->word[11];
+            p->values[2] = r->word[1];
+            p->values[3] = r->value[0];
+            p->values[4] = r->value[1];
+            p->values[5] = r->value[2];
+            p->values[6] = r->value[3];
+            p->values[7] = r->word[2];
+            p->fall = r->byte[1];
+            p->preroll = r->word[3];
+            if (!r->option[1]) p->flags[0] = 0; else p->flags[0] = 1;
+            if (!r->option[2]) p->flags[1] = 0; else p->flags[1] = 1;
+            p->flags[2] = r->word[4];
+            p->flags[3] = r->word[5];
+            p->flags[4] = r->word[6];
+            p->flags[5] = r->word[7];
             break;
-        case 33:
-            {
-            u8 *p = pkt + 0x20;
-            PH(0) = SB(0x1C);
-            PF(0x10) = SF(0x28);
-            PH(2) = SH(0x20);
-            PF(0x14) = SF(0x2C);
-            PH(4) = SH(0);
-            PH(6) = SH(2);
-            PH(8) = SH(4);
-            PH(0xA) = SH(0x14);
-            PH(0xC) = SH(0x16);
-            }
+        }
+        case OCC_KIND_MOTION_TIMED: {
+            OccMotionTimed *p = &o->params.motionTimed;
+
+            p->target = r->byte[0];
+            p->speed = r->value[0];
+            p->id = r->arg[0];
+            p->nextSpeed = r->value[1];
+            p->secondSet = r->word[0];
+            p->mot = r->word[1];
+            p->nextMot = r->word[2];
+            p->turn = r->word[10];
+            p->turnEnd = r->word[11];
             break;
-        case 35:
-            {
-            u8 *p = pkt + 0x20;
-            PH(0) = SB(0x1C);
-            PH(2) = SH(0x20);
-            PB(4) = SB(2);
-            PB(5) = SB(4);
-            PB(6) = SB(6);
-            PB(7) = SB(8);
-            PB(8) = SB(0xA);
-            PB(9) = SB(0xC);
-            PB(0xA) = SB(0);
-            PB(0xB) = SB(0x14);
-            PB(0xC) = SB(0x16);
-            PB(0xD) = SB(0x18);
-            PB(0xE) = SB(0x1A);
-            }
+        }
+        case OCC_KIND_CHR_FLAGS: {
+            OccChrFlags *p = &o->params.chrFlags;
+
+            p->target = r->byte[0];
+            p->id = r->arg[0];
+            p->op[0] = (u8)r->word[1];
+            p->op[1] = (u8)r->word[2];
+            p->op[2] = (u8)r->word[3];
+            p->op[3] = (u8)r->word[4];
+            p->op[4] = (u8)r->word[5];
+            p->op[5] = (u8)r->word[6];
+            p->op[6] = (u8)r->word[0];
+            p->op[7] = (u8)r->word[10];
+            p->op[8] = (u8)r->word[11];
+            p->op[9] = (u8)r->word[12];
+            p->op[10] = (u8)r->word[13];
             break;
-        case 36:
-            {
-            u8 *p = pkt + 0x20;
-            PH(0) = SH(0);
-            PH(2) = SH(2);
-            PH(4) = SH(0x14);
-            PH(6) = SH(4);
-            PH(8) = SH(6);
-            }
+        }
+        case OCC_KIND_LENS_FLARE: {
+            OccLensFlare *p = &o->params.lensFlare;
+
+            p->kind = r->word[0];
+            p->values[0] = r->word[1];
+            p->values[1] = r->word[10];
+            p->values[2] = r->word[2];
+            p->values[3] = r->word[3];
             break;
+        }
         }
     }
     OccSetCount(count);

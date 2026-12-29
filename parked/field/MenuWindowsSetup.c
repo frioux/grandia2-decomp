@@ -1,4 +1,5 @@
-/* Score 230: the disc stores dx after the window (as the calls before it do), and v1 and a0 are swapped. */
+/* Parked: score 60. Order and code are the disc's; in the loop v1 and a0 are swapped (the entry's index
+ * should get its register before the table's address) and -32.0f is in $f2 for $f0. */
 #include "common.h"
 
 typedef struct  {
@@ -130,10 +131,11 @@ void MenuWindowsSetup(void) {
     for (i = 0; i < count; i++, panel++) {
         panel->window.unk0 = 2;
         panel->window.pri = -32.0f;
-        panel->window.alpha = 0.0f;
-        panel->dx = 0.0f;
+        *(s32 *)&panel->window.alpha = 0; /* matching quirk: the zeros are stored as integers */
         SetWindow(&panel->window, D_002423B0[first + i].width, D_002423B0[first + i].height, D_002423B0[first + i].x, D_002423B0[first + i].y);
-        panel->dy = 0.0f;
+        panel->window.pri = -32.0f; /* matching quirk: dropped by the compiler */
+        *(s32 *)&panel->dx = 0;
+        *(s32 *)&panel->dy = 0;
         panel->frames = 0;
     }
 }

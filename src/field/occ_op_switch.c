@@ -2,107 +2,65 @@
 #pragma oldas
 #include "common.h"
 #include "field_occ.h"
+#include "field_evtarea.h"
+#include "field_gph.h"
+#include "field_party.h"
+#include "field_tenant.h"
+#include "field_light.h"
+#include "field_msg.h"
+#include "field_treasure.h"
 #include "slots.h"
 
 typedef struct {
-    u8 unk0[0x4];
-    u32 flags;
-    u8 unk8[0x28];
-    void *child;
-} SwPart;
-
-typedef struct {
-    u8 unk0[0x4];
-    s32 flags;
-} SwModel;
-
-typedef struct {
-    u8 unk0[0x8];
+    u8 pad0[0x4];
     u16 flags;
-    u8 unkA[0x2];
-    void *model;
-} SwChr;
+} ParticleObj;
 
 typedef struct {
-    u8 unk0[0x8];
-    u16 flags;
-    u8 unkA[0x1A];
-    void *model;
-} SwEnemy;
-
-typedef struct {
-    u8 unk0[0x4];
-    s16 id;
-    u8 unk6[0x6];
-    u16 flags;
-} SwNear;
-
-typedef struct {
-    u8 unk0[0x3];
-    u8 bits;
-} SwLight;
-
-typedef struct {
-    u8 unk0[0x5];
-    u8 bits;
-} SwFlare;
-
-typedef struct {
-    u8 unk0[0x4];
-    u16 flags;
-} SwObj;
-
-typedef struct {
-    u8 unk0[0x4];
-    s8 type;
-    u8 unk5[0x3];
-    u16 flags;
-} SwItem;
-
-typedef struct {
-    s16 bits;
+    s16 mask;
     s16 other;
-} SwCam;
+} LensFlares;
 
 typedef f32 Vec4[4] __attribute__((aligned(16)));
 
-SwModel *FldObjGet(s32);
-SwPart *ChrModelFindPart(void *, s32);
+FieldActorModel *FldObjGet(s32);
+ModelTreeNode *ChrModelFindPart(void *, s32);
 void OccPartTreeSetFlags(void *, s32, s32);
-void *EvtAreaGet(s32);
-void EvtAreaEnable(void *);
-void EvtAreaDisable(void *);
-s32 EvtAreaIsEnabled(void *);
-SwNear *SndGetEmitter(s32);
-SwLight *FldPointLightGet(s32);
-void LightOnOccOp(SwLight *);
-void LightOffOccOp(SwLight *);
+EvtArea *EvtAreaGet(s32);
+void EvtAreaEnable(EvtArea *);
+void EvtAreaDisable(EvtArea *);
+s32 EvtAreaIsEnabled(EvtArea *);
+SndEmitter *SndGetEmitter(s32);
+FieldLight *FldPointLightGet(s32);
+void LightOnOccOp(FieldLight *);
+void LightOffOccOp(FieldLight *);
 void OccStopLoop(s16);
 void OccSleep(s16);
 void OccsWake(s16);
 void OccsStopLoop(s16);
 void OccsSleep(s16);
-SwChr *ChrTenantGet(s32);
-SwEnemy *PartyGetMemberById(s32);
+TenantChr *ChrTenantGet(s32);
+FieldActor *PartyGetMemberById(s32);
 s32 FogOn();
 s32 FogOff();
-SwFlare *FldBgFindById(s16);
-SwObj *ParticleGet(s32);
-SwObj *ParticleEmitterGet(s32);
+FldBg *FldBgFindById(s16);
+ParticleObj *ParticleGet(s32);
+ParticleObj *ParticleEmitterGet(s32);
 void ParticleEmitterPrewarm(s32, s32);
-SwItem *FldTreasureGet(s16);
+FldTreasure *FldTreasureGet(s16);
 void FldLensFlareGet(s16 *, s16 *, f32 *, f32 *);
 void FldLensFlareSetMask(s16);
 
+/* turns things off or on at once; blinking takes its time */
 void OccSwitchForwardStart(OccEntry *obj) {
-    OccSwitch *s = (( OccSwitch *)((u8 *)(obj) + 0x20));
+    OccSwitch *s = &obj->params.sw;
 
     switch (s->mode) {
-    case 0:
-    case 1:
+    case OCC_SWITCH_OFF:
+    case OCC_SWITCH_ON:
         obj->timer = 1;
         break;
-    case 2:
+    case OCC_SWITCH_BLINK:
         switch (s->ramp) {
         case 0:
             s->cur = s->interval;
@@ -120,39 +78,40 @@ void OccSwitchForwardStart(OccEntry *obj) {
     }
 }
 
+/* switches what the occasion names (OCC_SWITCH_*) off, on, or back and forth */
 void OccSwitchForward(OccEntry *o) {
-    OccSwitch *s = (OccSwitch *)o->params.raw;
+    OccSwitch *s = &o->params.sw;
     s32 i;
-    SwModel *c;
-    SwChr *m;
-    SwEnemy *n;
-    SwPart *e;
+    FieldActorModel *c;
+    TenantChr *m;
+    FieldActor *n;
+    ModelTreeNode *e;
     /* The camera cases share their buffers; declaring them here gives the
      * original's stack layout. */
     Vec4 v0;
     Vec4 v1;
     Vec4 v2;
-    SwCam c30;
+    LensFlares c30;
     Vec4 v4;
     Vec4 v5;
-    SwCam c6[2];
+    LensFlares c6[2];
     Vec4 v7;
-    SwCam c8[3];
+    LensFlares c8[3];
 
     switch (s->mode) {
-    case 0:
-        switch (((OccSwitch *)o->params.raw)->target) {
-        case 0:
-            if (o->flags & 0x100) {
+    case OCC_SWITCH_OFF:
+        switch (o->params.sw.target) {
+        case OCC_SWITCH_OBJECT:
+            if (o->flags & OCC_OPTION_1) {
                 c = FldObjGet(s->id);
                 if (c != 0) {
                     for (i = s->part; i <= s->last; i++) {
                         e = ChrModelFindPart(c, i);
                         if (e != 0) {
-                            e->flags |= 8;
-                            if (o->flags & 0x200) {
+                            e->flags |= MODEL_HIDDEN;
+                            if (o->flags & OCC_OPTION_2) {
                                 if (e->child != 0) {
-                                    OccPartTreeSetFlags(e->child, 8, 0);
+                                    OccPartTreeSetFlags(e->child, MODEL_HIDDEN, 0);
                                 }
                             }
                         }
@@ -160,62 +119,62 @@ void OccSwitchForward(OccEntry *o) {
                 }
             } else {
                 for (i = 0; i <= s->last; i++) {
-                SwModel *c = FldObjGet(s->id + i);
+                FieldActorModel *c = FldObjGet(s->id + i);
                 if (c != 0) {
-                    c->flags |= 8;
+                    c->flags |= MODEL_HIDDEN;
                 }
             }
             }
             break;
-        case 1:
+        case OCC_SWITCH_AREA:
             for (i = 0; i <= s->last; i++) {
-                void *h = EvtAreaGet(s->id + i);
+                EvtArea *h = EvtAreaGet(s->id + i);
                 if (h != 0) {
                     EvtAreaDisable(h);
                 }
             }
             break;
-        case 2:
+        case OCC_SWITCH_SOUND:
             for (i = 0; i <= s->last; i++) {
-                SwNear *h = SndGetEmitter(s->id + i);
+                SndEmitter *h = SndGetEmitter(s->id + i);
                 if (h != 0) {
                     h->flags = (s16)h->flags & ~1;
-                    (*(s32 (**)(s32, s8 *))sdGetStatusSlot)(h->id, (s8 *)v0);
+                    (*(s32 (**)(s32, s8 *))sdGetStatusSlot)(h->handle, (s8 *)v0);
                     if (((s8 *)v0)[0] == 3) {
-                        sdStop(h->id);
+                        sdStop(h->handle);
                     }
                 }
             }
             break;
-        case 3:
+        case OCC_SWITCH_LIGHT:
             for (i = 0; i <= s->last; i++) {
-                SwLight *h = FldPointLightGet(s->id + i);
+                FieldLight *h = FldPointLightGet(s->id + i);
                 if (h != 0) {
                     LightOffOccOp(h);
                 }
             }
             break;
-        case 4:
+        case OCC_SWITCH_OCC:
             for (i = 0; i <= s->last; i++) {
                 OccStopLoop(s->id + i);
             }
             break;
-        case 5:
+        case OCC_SWITCH_OCCS:
             for (i = 0; i <= s->last; i++) {
                 OccsStopLoop(s->id + i);
             }
             break;
-        case 6:
-            if (o->flags & 0x100) {
+        case OCC_SWITCH_TENANT:
+            if (o->flags & OCC_OPTION_1) {
                 m = ChrTenantGet(s->id);
                 if (m != 0) {
                     for (i = s->part; i <= s->last; i++) {
                         e = ChrModelFindPart(m->model, i);
                         if (e != 0) {
-                            e->flags |= 8;
-                            if (o->flags & 0x200) {
+                            e->flags |= MODEL_HIDDEN;
+                            if (o->flags & OCC_OPTION_2) {
                                 if (e->child != 0) {
-                                    OccPartTreeSetFlags(e->child, 8, 0);
+                                    OccPartTreeSetFlags(e->child, MODEL_HIDDEN, 0);
                                 }
                             }
                         }
@@ -230,17 +189,17 @@ void OccSwitchForward(OccEntry *o) {
             }
             }
             break;
-        case 7:
-            if (o->flags & 0x100) {
+        case OCC_SWITCH_PARTY:
+            if (o->flags & OCC_OPTION_1) {
                 n = PartyGetMemberById(s->id);
                 if (n != 0) {
                     for (i = s->part; i <= s->last; i++) {
                         e = ChrModelFindPart(n->model, i);
                         if (e != 0) {
-                            e->flags |= 8;
-                            if (o->flags & 0x200) {
+                            e->flags |= MODEL_HIDDEN;
+                            if (o->flags & OCC_OPTION_2) {
                                 if (e->child != 0) {
-                                    OccPartTreeSetFlags(e->child, 8, 0);
+                                    OccPartTreeSetFlags(e->child, MODEL_HIDDEN, 0);
                                 }
                             }
                         }
@@ -249,95 +208,95 @@ void OccSwitchForward(OccEntry *o) {
             } else {
                 n = PartyGetMemberById(s->id);
                 if (n != 0) {
-                    n->flags &= ~1;
+                    n->attr &= ~1;
                 }
             }
             break;
-        case 8:
+        case OCC_SWITCH_OCC_SLEEP:
             for (i = 0; i <= s->last; i++) {
                 OccSleep(s->id + i);
             }
             break;
-        case 9:
+        case OCC_SWITCH_OCCS_SLEEP:
             for (i = 0; i <= s->last; i++) {
                 OccsSleep(s->id + i);
             }
             break;
-        case 10:
+        case OCC_SWITCH_FOG:
             FogOff();
-        case 11:
+        case OCC_SWITCH_BG:
             {
-                SwFlare *f = FldBgFindById(s->id);
+                FldBg *f = FldBgFindById(s->id);
                 if (f != 0) {
-                    f->bits &= ~2;
+                    f->flags &= ~2;
                 }
             }
             break;
-        case 12:
+        case OCC_SWITCH_PARTICLE:
             for (i = 0; i <= s->last; i++) {
-                SwObj *h = ParticleGet(s->id + i);
+                ParticleObj *h = ParticleGet(s->id + i);
                 if (h != 0) {
                     h->flags = (s16)h->flags & ~1;
                 }
             }
             break;
-        case 13:
+        case OCC_SWITCH_EMITTER:
             for (i = 0; i <= s->last; i++) {
-                SwObj *h = ParticleEmitterGet(s->id + i);
+                ParticleObj *h = ParticleEmitterGet(s->id + i);
                 if (h != 0) {
                     h->flags = (s16)h->flags & ~1;
                 }
             }
             break;
-        case 14:
+        case OCC_SWITCH_TREASURE:
             for (i = 0; i <= s->last; i++) {
-                SwItem *t = FldTreasureGet(s->id + i);
+                FldTreasure *t = FldTreasureGet(s->id + i);
                 if (t != 0) {
-                    if (t->type == 3) {
-                        t->flags = (s16)t->flags & ~3;
+                    if (t->kind == 3) {
+                        t->state = (s16)t->state & ~3;
                     } else {
-                        t->flags = (s16)t->flags & ~2;
+                        t->state = (s16)t->state & ~2;
                     }
                 }
             }
             break;
-        case 15:
+        case OCC_SWITCH_EMITTER_10:
             for (i = 0; i <= s->last; i++) {
-                SwObj *h = ParticleEmitterGet(s->id + i);
+                ParticleObj *h = ParticleEmitterGet(s->id + i);
                 if (h != 0) {
                     h->flags = (s16)h->flags & ~0x10;
                 }
             }
             break;
-        case 16:
+        case OCC_SWITCH_FLARE:
             {
-            FldLensFlareGet(&c30.bits, &c30.other, v1, v2);
-            c30.bits &= ~(1 << s->id);
-            FldLensFlareSetMask(c30.bits);
+            FldLensFlareGet(&c30.mask, &c30.other, v1, v2);
+            c30.mask &= ~(1 << s->id);
+            FldLensFlareSetMask(c30.mask);
         }
             break;
-        case 17:
+        case OCC_SWITCH_FLARES:
             {
-            FldLensFlareGet(&c6[0].bits, &c6[0].other, v4, v5);
-            c6[0].bits &= ~(u16)s->id;
-            FldLensFlareSetMask(c6[0].bits);
+            FldLensFlareGet(&c6[0].mask, &c6[0].other, v4, v5);
+            c6[0].mask &= ~(u16)s->id;
+            FldLensFlareSetMask(c6[0].mask);
         }
             break;
         }
         break;
-    case 1:
-        switch (((OccSwitch *)o->params.raw)->target) {
-        case 0:
-            if (o->flags & 0x100) {
-                SwModel *c = FldObjGet(s->id);
+    case OCC_SWITCH_ON:
+        switch (o->params.sw.target) {
+        case OCC_SWITCH_OBJECT:
+            if (o->flags & OCC_OPTION_1) {
+                FieldActorModel *c = FldObjGet(s->id);
                 if (c != 0) {
                     for (i = s->part; i <= s->last; i++) {
                         e = ChrModelFindPart(c, i);
                         if (e != 0) {
-                            e->flags &= ~8;
-                            if (o->flags & 0x200) {
+                            e->flags &= ~MODEL_HIDDEN;
+                            if (o->flags & OCC_OPTION_2) {
                                 if (e->child != 0) {
-                                    OccPartTreeSetFlags(e->child, 8, 1);
+                                    OccPartTreeSetFlags(e->child, MODEL_HIDDEN, 1);
                                 }
                             }
                         }
@@ -345,58 +304,58 @@ void OccSwitchForward(OccEntry *o) {
                 }
             } else {
                 for (i = 0; i <= s->last; i++) {
-                SwModel *c = FldObjGet(s->id + i);
+                FieldActorModel *c = FldObjGet(s->id + i);
                 if (c != 0) {
-                    c->flags &= ~8;
+                    c->flags &= ~MODEL_HIDDEN;
                 }
             }
             }
             break;
-        case 1:
+        case OCC_SWITCH_AREA:
             for (i = 0; i <= s->last; i++) {
-                void *h = EvtAreaGet(s->id + i);
+                EvtArea *h = EvtAreaGet(s->id + i);
                 if (h != 0) {
                     EvtAreaEnable(h);
                 }
             }
             break;
-        case 2:
+        case OCC_SWITCH_SOUND:
             for (i = 0; i <= s->last; i++) {
-                SwNear *h = SndGetEmitter(s->id + i);
+                SndEmitter *h = SndGetEmitter(s->id + i);
                 if (h != 0) {
                     h->flags |= 1;
                 }
             }
             break;
-        case 3:
+        case OCC_SWITCH_LIGHT:
             for (i = 0; i <= s->last; i++) {
-                SwLight *h = FldPointLightGet(s->id + i);
+                FieldLight *h = FldPointLightGet(s->id + i);
                 if (h != 0) {
                     LightOnOccOp(h);
                 }
             }
             break;
-        case 4:
+        case OCC_SWITCH_OCC:
             for (i = 0; i <= s->last; i++) {
                 OccWake(s->id + i);
             }
             break;
-        case 5:
+        case OCC_SWITCH_OCCS:
             for (i = 0; i <= s->last; i++) {
                 OccsWake(s->id + i);
             }
             break;
-        case 6:
-            if (o->flags & 0x100) {
+        case OCC_SWITCH_TENANT:
+            if (o->flags & OCC_OPTION_1) {
                 m = ChrTenantGet(s->id);
                 if (m != 0) {
                     for (i = s->part; i <= s->last; i++) {
                         e = ChrModelFindPart(m->model, i);
                         if (e != 0) {
-                            e->flags &= ~8;
-                            if (o->flags & 0x200) {
+                            e->flags &= ~MODEL_HIDDEN;
+                            if (o->flags & OCC_OPTION_2) {
                                 if (e->child != 0) {
-                                    OccPartTreeSetFlags(e->child, 8, 1);
+                                    OccPartTreeSetFlags(e->child, MODEL_HIDDEN, 1);
                                 }
                             }
                         }
@@ -411,17 +370,17 @@ void OccSwitchForward(OccEntry *o) {
             }
             }
             break;
-        case 7:
-            if (o->flags & 0x100) {
+        case OCC_SWITCH_PARTY:
+            if (o->flags & OCC_OPTION_1) {
                 n = PartyGetMemberById(s->id);
                 if (n != 0) {
                     for (i = s->part; i <= s->last; i++) {
                         e = ChrModelFindPart(n->model, i);
                         if (e != 0) {
-                            e->flags &= ~8;
-                            if (o->flags & 0x200) {
+                            e->flags &= ~MODEL_HIDDEN;
+                            if (o->flags & OCC_OPTION_2) {
                                 if (e->child != 0) {
-                                    OccPartTreeSetFlags(e->child, 8, 1);
+                                    OccPartTreeSetFlags(e->child, MODEL_HIDDEN, 1);
                                 }
                             }
                         }
@@ -430,90 +389,90 @@ void OccSwitchForward(OccEntry *o) {
             } else {
                 n = PartyGetMemberById(s->id);
                 if (n != 0) {
-                    n->flags |= 1;
+                    n->attr |= 1;
                 }
             }
             break;
-        case 10:
+        case OCC_SWITCH_FOG:
             FogOn();
-        case 11:
+        case OCC_SWITCH_BG:
             {
-                SwFlare *f = FldBgFindById(s->id);
+                FldBg *f = FldBgFindById(s->id);
                 if (f != 0) {
-                    f->bits |= 2;
+                    f->flags |= 2;
                 }
             }
             break;
-        case 12:
+        case OCC_SWITCH_PARTICLE:
             for (i = 0; i <= s->last; i++) {
-                SwObj *h = ParticleGet(s->id + i);
+                ParticleObj *h = ParticleGet(s->id + i);
                 if (h != 0) {
                     h->flags |= 1;
                 }
             }
             break;
-        case 13:
+        case OCC_SWITCH_EMITTER:
             for (i = 0; i <= s->last; i++) {
-                SwObj *h = ParticleEmitterGet(s->id + i);
+                ParticleObj *h = ParticleEmitterGet(s->id + i);
                 if (h != 0) {
                     h->flags |= 1;
-                    if (((OccSwitch *)s)->sound > 0) {
-                        ParticleEmitterPrewarm(s->id, s->sound);
+                    if (s->prewarm > 0) {
+                        ParticleEmitterPrewarm(s->id, s->prewarm);
                     }
                 }
             }
             break;
-        case 14:
+        case OCC_SWITCH_TREASURE:
             for (i = 0; i <= s->last; i++) {
-                SwItem *t = FldTreasureGet(s->id + i);
+                FldTreasure *t = FldTreasureGet(s->id + i);
                 if (t != 0) {
-                    if (t->type == 3) {
-                        t->flags |= 1;
+                    if (t->kind == 3) {
+                        t->state |= 1;
                     } else {
-                        t->flags |= 2;
+                        t->state |= 2;
                     }
                 }
             }
             break;
-        case 15:
+        case OCC_SWITCH_EMITTER_10:
             for (i = 0; i <= s->last; i++) {
-                SwObj *h = ParticleEmitterGet(s->id + i);
+                ParticleObj *h = ParticleEmitterGet(s->id + i);
                 if (h != 0) {
                     h->flags |= 0x10;
                 }
             }
             break;
-        case 16:
+        case OCC_SWITCH_FLARE:
             {
-            FldLensFlareGet(&c6[1].bits, &c6[1].other, v4, v0);
-            c6[1].bits |= 1 << s->id;
-            FldLensFlareSetMask(c6[1].bits);
+            FldLensFlareGet(&c6[1].mask, &c6[1].other, v4, v0);
+            c6[1].mask |= 1 << s->id;
+            FldLensFlareSetMask(c6[1].mask);
         }
             break;
-        case 17:
+        case OCC_SWITCH_FLARES:
             {
-            FldLensFlareGet(&c8[0].bits, &c8[0].other, v1, v7);
-            c8[0].bits |= (u16)s->id;
-            FldLensFlareSetMask(c8[0].bits);
+            FldLensFlareGet(&c8[0].mask, &c8[0].other, v1, v7);
+            c8[0].mask |= (u16)s->id;
+            FldLensFlareSetMask(c8[0].mask);
         }
             break;
         }
         break;
-    case 2:
+    case OCC_SWITCH_BLINK:
         if (s->wait > 0) {
             s->wait--;
             o->timer++;
             break;
         }
         switch (s->ramp) {
-        case 0:
+        case OCC_SWITCH_OBJECT:
             break;
-        case 1:
+        case OCC_SWITCH_AREA:
             if (s->cur > 0) {
                 s->cur--;
             }
             break;
-        case 2:
+        case OCC_SWITCH_SOUND:
             if (s->cur < s->interval) {
                 s->cur++;
             }
@@ -521,17 +480,17 @@ void OccSwitchForward(OccEntry *o) {
         }
         s->wait = s->cur;
         switch (s->target) {
-        case 0:
-            if (o->flags & 0x100) {
+        case OCC_SWITCH_OBJECT:
+            if (o->flags & OCC_OPTION_1) {
                 c = FldObjGet(s->id);
                 if (c != 0) {
                     for (i = s->part; i <= s->last; i++) {
                         e = ChrModelFindPart(c, i);
                         if (e != 0) {
-                            e->flags ^= 8;
-                            if (o->flags & 0x200) {
+                            e->flags ^= MODEL_HIDDEN;
+                            if (o->flags & OCC_OPTION_2) {
                                 if (e->child != 0) {
-                                    OccPartTreeSetFlags(e->child, 8, 2);
+                                    OccPartTreeSetFlags(e->child, MODEL_HIDDEN, 2);
                                 }
                             }
                         }
@@ -539,16 +498,16 @@ void OccSwitchForward(OccEntry *o) {
                 }
             } else {
                 for (i = 0; i <= s->last; i++) {
-                SwModel *c = FldObjGet(s->id + i);
+                FieldActorModel *c = FldObjGet(s->id + i);
                 if (c != 0) {
-                    c->flags ^= 8;
+                    c->flags ^= MODEL_HIDDEN;
                 }
             }
             }
             break;
-        case 1:
+        case OCC_SWITCH_AREA:
             for (i = 0; i <= s->last; i++) {
-                void *h = EvtAreaGet(s->id + i);
+                EvtArea *h = EvtAreaGet(s->id + i);
                 if (h != 0) {
                     if (EvtAreaIsEnabled(h) == 0) {
                         EvtAreaEnable(h);
@@ -558,15 +517,15 @@ void OccSwitchForward(OccEntry *o) {
                 }
             }
             break;
-        case 2:
+        case OCC_SWITCH_SOUND:
             for (i = 0; i <= s->last; i++) {
-                SwNear *h = SndGetEmitter(s->id + i);
+                SndEmitter *h = SndGetEmitter(s->id + i);
                 if (h != 0) {
                     if (h->flags & 1) {
                         h->flags = (s16)h->flags & ~1;
-                        (*(s32 (**)(s32, s8 *))sdGetStatusSlot)(h->id, (s8 *)v4);
+                        (*(s32 (**)(s32, s8 *))sdGetStatusSlot)(h->handle, (s8 *)v4);
                         if (((s8 *)v4)[0] == 3) {
-                            sdStop(h->id);
+                            sdStop(h->handle);
                         }
                     } else {
                         h->flags |= 1;
@@ -574,11 +533,11 @@ void OccSwitchForward(OccEntry *o) {
                 }
             }
             break;
-        case 3:
+        case OCC_SWITCH_LIGHT:
             for (i = 0; i <= s->last; i++) {
-                SwLight *h = FldPointLightGet(s->id + i);
+                FieldLight *h = FldPointLightGet(s->id + i);
                 if (h != 0) {
-                    if (h->bits & 1) {
+                    if (h->flags & 1) {
                         LightOffOccOp(h);
                     } else {
                         LightOnOccOp(h);
@@ -586,17 +545,17 @@ void OccSwitchForward(OccEntry *o) {
                 }
             }
             break;
-        case 6:
-            if (o->flags & 0x100) {
+        case OCC_SWITCH_TENANT:
+            if (o->flags & OCC_OPTION_1) {
                 m = ChrTenantGet(s->id);
                 if (m != 0) {
                     for (i = s->part; i <= s->last; i++) {
                         e = ChrModelFindPart(m->model, i);
                         if (e != 0) {
-                            e->flags ^= 8;
-                            if (o->flags & 0x200) {
+                            e->flags ^= MODEL_HIDDEN;
+                            if (o->flags & OCC_OPTION_2) {
                                 if (e->child != 0) {
-                                    OccPartTreeSetFlags(e->child, 8, 2);
+                                    OccPartTreeSetFlags(e->child, MODEL_HIDDEN, 2);
                                 }
                             }
                         }
@@ -611,17 +570,17 @@ void OccSwitchForward(OccEntry *o) {
             }
             }
             break;
-        case 7:
-            if (o->flags & 0x100) {
+        case OCC_SWITCH_PARTY:
+            if (o->flags & OCC_OPTION_1) {
                 n = PartyGetMemberById(s->id);
                 if (n != 0) {
                     for (i = s->part; i <= s->last; i++) {
                         e = ChrModelFindPart(n->model, i);
                         if (e != 0) {
-                            e->flags ^= 8;
-                            if (o->flags & 0x200) {
+                            e->flags ^= MODEL_HIDDEN;
+                            if (o->flags & OCC_OPTION_2) {
                                 if (e->child != 0) {
-                                    OccPartTreeSetFlags(e->child, 8, 2);
+                                    OccPartTreeSetFlags(e->child, MODEL_HIDDEN, 2);
                                 }
                             }
                         }
@@ -630,58 +589,58 @@ void OccSwitchForward(OccEntry *o) {
             } else {
                 n = PartyGetMemberById(s->id);
                 if (n != 0) {
-                    n->flags ^= 1;
+                    n->attr ^= 1;
                 }
             }
             break;
-        case 12:
+        case OCC_SWITCH_PARTICLE:
             for (i = 0; i <= s->last; i++) {
-                SwObj *h = ParticleGet(s->id + i);
+                ParticleObj *h = ParticleGet(s->id + i);
                 if (h != 0) {
                     h->flags ^= 1;
                 }
             }
             break;
-        case 13:
+        case OCC_SWITCH_EMITTER:
             for (i = 0; i <= s->last; i++) {
-                SwObj *h = ParticleEmitterGet(s->id + i);
+                ParticleObj *h = ParticleEmitterGet(s->id + i);
                 if (h != 0) {
                     h->flags ^= 1;
                 }
             }
             break;
-        case 14:
+        case OCC_SWITCH_TREASURE:
             for (i = 0; i <= s->last; i++) {
-                SwItem *t = FldTreasureGet(s->id + i);
+                FldTreasure *t = FldTreasureGet(s->id + i);
                 if (t != 0) {
-                    if (t->type == 3) {
-                        t->flags ^= 1;
+                    if (t->kind == 3) {
+                        t->state ^= 1;
                     } else {
-                        t->flags ^= 2;
+                        t->state ^= 2;
                     }
                 }
             }
             break;
-        case 15:
+        case OCC_SWITCH_EMITTER_10:
             for (i = 0; i <= s->last; i++) {
-                SwObj *h = ParticleEmitterGet(s->id + i);
+                ParticleObj *h = ParticleEmitterGet(s->id + i);
                 if (h != 0) {
                     h->flags ^= 0x10;
                 }
             }
             break;
-        case 16:
+        case OCC_SWITCH_FLARE:
             {
-            FldLensFlareGet(&c8[1].bits, &c8[1].other, v4, v7);
-            c8[1].bits ^= 1 << s->id;
-            FldLensFlareSetMask(c8[1].bits);
+            FldLensFlareGet(&c8[1].mask, &c8[1].other, v4, v7);
+            c8[1].mask ^= 1 << s->id;
+            FldLensFlareSetMask(c8[1].mask);
         }
             break;
-        case 17:
+        case OCC_SWITCH_FLARES:
             {
-            FldLensFlareGet(&c8[2].bits, &c8[2].other, v0, v1);
-            c8[2].bits ^= (u16)s->id;
-            FldLensFlareSetMask(c8[2].bits);
+            FldLensFlareGet(&c8[2].mask, &c8[2].other, v0, v1);
+            c8[2].mask ^= (u16)s->id;
+            FldLensFlareSetMask(c8[2].mask);
         }
             break;
         }

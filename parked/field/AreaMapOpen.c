@@ -1,6 +1,8 @@
-/* Score 125: opens the picture of places, a step a frame. In the last loop the disc loads
- * the count of places a second time, before the loop, although nothing changed it (volatile
- * here), and in front of the list; a few registers of that block follow from it. */
+/* Parked: score 125. Opens the picture of places, a step a frame. In the last loop the disc loads
+ * the count of places a second time, before the loop, although nothing changed it (volatile here),
+ * and in front of the list; a few registers of that block follow from it. A plain for loop has both
+ * loads up to the second cse pass, which makes the second a copy (625). Setting j to 0x200 in the
+ * second loop and storing it as render.stride gives 105 (the permuter's; j is then too low). */
 #include "common.h"
 #include "field_draw.h"
 #include "slots.h"
