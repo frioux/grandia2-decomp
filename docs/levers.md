@@ -239,3 +239,65 @@ write the C that has the property; most of them are ordinary source.
 | two `lui` in the other order | neighbouring "scalars" that are elements of one array |
 | an argument's sum added in another order | the grouping: `width + (32 - rest)` against `width + 32 - rest` |
 | a string or small table among the file's strings that ours lacks | a `const char name[] = STR_XXXXXXXX;` at file scope, or a local array with an initialiser; then `decomp.py rodata` |
+
+### Large functions of the battle (0x136000 to the end)
+
+Most of these had drafts with the right operations and thousands of points of
+moved registers and stores. What closed them was hardly ever a trick: it was
+giving each variable its real scope and each field its real type. Go through
+the first group before anything else.
+
+| Difference | What closed it |
+| --- | --- |
+| **Scopes** | |
+| registers differ everywhere, the operations are right | give each block its own locals. One `next`, `unit` or `value` at the top of the function that several `case`s or loops use is one register for all of them; declared in the block it is a new one each time. Worth thousands of points (`func_0013A110`, `func_00139648`, `func_00145708`) |
+| the opposite: a loop without calls keeps its counter in a saved register | it shares the variable with loops that do call. Write down which register each loop's counter and pointer has on the disc: loops with the same one share the variable (`func_0014B890`: three counters and one pointer over ten loops) |
+| a pointer to a member copied to a second saved register (`addiu s3,s5,76`, later `daddu s2,s3,zero`) | each block takes the address itself (`Box *box = &menu->box;` in both), no variable of the whole function: the compiler finds the repeated sum (`func_00143D80`) |
+| buffers at other places in the frame | locals of sibling blocks may reuse each other's space, those of the function do not: `func_00145708` has them all at the top |
+| two locals share one stack slot | one variable used for both |
+| saved registers of counter and pointer exchanged between similar loops | variables of their own for each loop |
+| chains of load, shift, convert, store done strictly one after the other | one variable takes every step: `c = colors[i]; c = Fade(c, alpha); vertex[i].color = c;` |
+| **Types** | |
+| loads of a run of copies in another order, in groups | the scheduler groups them by type. The field and the global it is copied to have the same type, or a load moves away from the others (`BattleLoad`); numbers that are copied between structs are often pointers (`func_0014C290`) |
+| stores of colours among floats in another order | the colour is `NJS_COLOR` (`include/ninja.h`), a union: stores to it stay where they are written. `include/btl_panel.h` has the windows' struct |
+| a zero stored among floats in another place | the field is an `f32` or a pointer, not an `s32` (or the reverse) |
+| a state's store stays before the stores of zeros after it | the state is a union member (`StateWord` in `func_0013F218`) |
+| the next call's pointer, or a value kept over a call, in `v1` instead of `v0` | the callee returns something: declare it `s32` even if nothing uses it |
+| `lui` of a global kept in a saved register over the call whose result it gets | the callee's return type is not the global's (`void *` to `Item *`): the address is formed first. With equal types it is formed after the call |
+| a constant argument in the wrong register, and stored to a struct as well | it is not an argument: count the arguments in functions that are matched (`njSetPaletteMode` takes one) |
+| two registers of a motion and its event list exchanged | the list is a pointer; `include/btl_motion.h` has the macros |
+| `&= ~1` gives `li -2`, the disc `lui`/`ori` | `&= 0xFFFFFFFE` |
+| a global record's load a slot late | the global is a pointer to its own struct type |
+| `addu v0,base,index` against `index,base` for a small array through a pointer | an array that is a struct's member gives base first, a plain pointer index first |
+| a table at a negative offset from its neighbour, one `lui` for both | one table: `sprites[9]` and `sprites[0]`, not two symbols |
+| **Loops** | |
+| counting down where ours counts up, or `blez` before and `bnez` after | the source counts up and only the count matters: `for (i = 0; i < n; unit++) { if (...) { list[i] = ...; i++; } }`. The compiler turns it round only if `i` is in nothing but the test and what it can step |
+| the decrement above the test at the loop's top | the source counts down, with `*list++` |
+| pointers compared at the end where the disc counts | `for (i = 0, unit = units; i < 4; i++, unit++)`, not `&units[i]` |
+| the index not stepped (`addu` in the loop from `i`) | the loop has a `continue`, which keeps `i + 1` in a register of its own |
+| increments in another order at the end | the order in the `for` header |
+| jump into the test after an inlined search loop | write the loop in place and test `i >= 8` after it |
+| a `while` test not copied in front of the loop | `do { while (...) { } } while (0);`, or a macro with it (`func_0013E100`) |
+| a loop not optimised at all, its set-up apart from its body | the loop is in a `case` whose set-up is shared (`func_0013E8F8`) |
+| consecutive loops 0..5, 6..11, 12..18 with no reset | one counter carried on: `for (; i < 12; i++)` |
+| a list pointer set up after the loop's first test | `list[n]` with `n++` under the condition |
+| the address of an array taken out of the outer loop too far | a pointer set by its own statement before the inner loop |
+| a pointer into an array spilled at the function's start | a pointer that walks: `chance = weight` in the `for` header (`func_0014C290`) |
+| **Statements** | |
+| a constant loaded early, an `and` with it that has no effect | the steps are written out: `color = 0xFFFFFF; color &= 0xFFFFFF; color \|= alpha << 24;` |
+| a constant's store after later loads of its type | it is written last in the source |
+| a constant loaded after a multiplication, or tails that are merged on the disc only | the whole expression in each branch, with its own local |
+| width and height, or a scale, set in both arms | the full assignment in each arm |
+| a product made in `$f12` in place | repeat the expression as the argument instead of a local |
+| `sub` where the disc adds a negative constant | `+= -65536.0f / 384.0f` |
+| `mul` before the constant of the following `add` in a comparison | the arithmetic is on the other side: `timer >= 12.0f * x + 4.0f` |
+| the result of an allocation stored and the pointer used from another register | `actor->work = Alloc(); work = actor->work;` |
+| the item's record indexed again for every field | the expression repeated, no local |
+| `movz` with the comparison the other way round | exchange the arms of the `?:` |
+| both `x - 0x5D` and `x - 0x5E` computed, then `movz` | `n = x - 0x5E; if (x >= 0x68) n++;` |
+| `addiu -1` apart from the row's multiplication | a flat table: `D + (id - 1) * 99` |
+| byte reads just behind a moved script pointer | `*(p - 2) + (*(p - 1) << 8)` |
+| the branch to the end leaves the test's value in `v0` | a bare `return;` in a function that is not `void` |
+| a single zero store doubled into delay slots | one `if (a && b) { } else { x = 0; }` |
+| the statements' order in a state machine is a guess | many have an unoptimised copy in `src/modules/`: read it there |
+| `.rodata` differs, the code matches | `case` order, a listed case that is missing, or a double constant with other digits (6.283184) |

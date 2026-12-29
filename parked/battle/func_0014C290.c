@@ -1,4 +1,4 @@
-/* Parked: score 8441. Creates and places the enemies; loop registers and the order of the loads differ. */
+/* Parked: score 25. Creates and places the enemies; the shape's and the event list's registers are exchanged where the first motion is set. */
 #include "common.h"
 #include "slots.h"
 
@@ -9,9 +9,14 @@ typedef struct {
 } Vec3;
 
 typedef struct {
-    f32 z;
     f32 x;
+    f32 z;
 } Point;
+
+typedef struct {
+    Point enemies[8];
+    Point party[4];
+} Formation;
 
 typedef struct {
     s32 unk0;
@@ -23,16 +28,16 @@ typedef struct Actor Actor;
 typedef struct {
     s32 id;
     u8 unk4[4];
-    s32 unk8;
-    s32 unkC;
+    void *unk8;
+    void *unkC;
     u8 unk10[4];
     void (*setup)(Actor *actor, s32 command);
     u8 unk18[0x10];
     Motion *motion;
     u8 unk2C[0x10];
-    s32 sound;
+    void *sound;
     u8 unk40[0x10];
-    s32 motionFlags;
+    void *motionFlags;
     u8 unk54[0x32];
     s16 weight;
     u8 unk88[0x1C];
@@ -47,19 +52,19 @@ struct Actor {
     f32 alpha;
     Vec3 unk10;
     f32 unk1C;
-    s32 unk20;
+    void *unk20;
+    void *unk24;
     Motion *motion;
-    s32 unk24;
-    s32 sound;
-    s32 unk34;
-    s32 unk30;
+    void *sound;
+    void *unk34;
+    void *unk30;
     f32 frame;
     f32 unk3C;
     f32 last;
     f32 end;
     s32 kind;
     u8 unk4C[4];
-    s32 state;
+    void *state;
     s32 step;
     u8 unk58[8];
     s32 flags;
@@ -117,46 +122,30 @@ extern s32 D_00164AF8[];
 extern s32 gSpecialBattle;
 extern void func_0014BF38(Actor *actor, Record *record);
 
-
-static inline void SetMotion(Actor *actor, Motion *motion, s32 flags, f32 start) {
-    u32 frames = motion->frames;
-
-    if (start < 0.0f) {
-        start = 0.0f;
-    }
-    actor->unk34 = flags;
-    actor->last = start;
-    actor->frame = start;
-    actor->unk30 = flags;
-    actor->motion = motion;
-    actor->end = (f32)frames - 1.0f;
-}
-
 /* Creates the enemies of an encounter, places them and orders their turns. */
-void func_0014C290(Point *places) {
+void func_0014C290(Formation *formation) {
     s32 order[8];
     f32 weight[8];
+    f32 *chance;
+    s32 *next;
     f32 base;
-    s32 i;
-    s32 i_n9;
-    s32 i_n8;
-    s32 i_n6;
-    s32 i_n2;
+    Actor *unit;
+    s32 turn;
+    s32 place;
+    s32 slot;
     s32 j;
-    s32 j_n10;
-    s32 j_n5;
     s32 count;
     s32 total;
 
     count = 0;
-    for (i = 0; i < 8; i++) {
-        if (D_001655C8.ids[i]) {
+    for (slot = 0; slot < 8; slot++) {
+        if (D_001655C8.ids[slot]) {
             Actor *actor = &D_00162468[count];
             Record *record;
 
             record = btlEnemies;
             for (j = 0; j < 8; j++, record++) {
-                if (record->id == D_001655C8.ids[i]) {
+                if (record->id == D_001655C8.ids[slot]) {
                     break;
                 }
             }
@@ -167,21 +156,20 @@ void func_0014C290(Point *places) {
             actor->data = &btlEnemies[j];
             {
                 Motion *motion = record->motion;
-                s32 flags = record->motionFlags;
-                s32 sound = record->sound;
-                s32 a = record->unk8;
-                s32 b = record->unkC;
+                void *flags = record->motionFlags;
+                void *sound = record->sound;
+                void *a = record->unk8;
+                void *b = record->unkC;
                 u32 frames = motion->frames;
 
                 actor->unk20 = a;
-                actor->unk30 = flags;
-                actor->motion = motion;
-                actor->sound = sound;
                 actor->unk24 = b;
+                actor->sound = sound;
+                actor->unk30 = flags;
                 actor->unk34 = flags;
+                actor->motion = motion;
+                actor->frame = actor->last = 0.0f;
                 actor->end = (f32)frames - 1.0f;
-                actor->last = 0.0f;
-                actor->frame = 0.0f;
             }
             actor->unk3C = 0.5f;
             actor->frame = 0.0f;
@@ -195,7 +183,7 @@ void func_0014C290(Point *places) {
             record->setup(actor, 0x80);
             actor->speed = record->speed;
             actor->unkEC = 0;
-            actor->state = 1;
+            actor->state = (void *)1;
             D_00164AF8[actor->index] = 0;
             actor->unkF0 = 0;
             actor->unkF4 = 0;
@@ -225,51 +213,56 @@ void func_0014C290(Point *places) {
     D_00164AD4 = count;
     D_00164ACC = count;
     if (gSpecialBattle) {
-        for (i_n2 = 0; i_n2 < count; i_n2++) {
-            Actor *actor = &D_00162468[i_n2];
+        Actor *actor;
 
+        for (place = 0, actor = D_00162468; place < D_00164ACC; place++, actor++) {
+            actor->position.x = actor->goal.x = formation->enemies[place].x;
             actor->position.y = actor->goal.y = 0.0f;
-            actor->goal.x = actor->position.x = places[i_n2].x;
-            actor->position.z = actor->goal.z = places[i_n2].z;
+            actor->position.z = actor->goal.z = formation->enemies[place].z;
         }
     } else {
-        for (i = 0; i < count; i++) {
-            order[i] = i;
-        }
-        for (i = 0; i < D_00164ACC; i++) {
-            for (j_n5 = i + 1; j_n5 < D_00164ACC; j_n5++) {
-                if (syRand() * (1.0f / 32768.0f) < 0.5f) {
-                    s32 swap = order[j_n5];
+        Actor *actor;
+        s32 j;
 
-                    order[j_n5] = order[i];
-                    order[i] = swap;
+        for (place = 0; place < D_00164ACC; place++) {
+            order[place] = place;
+        }
+        for (place = 0; place < D_00164ACC; place++) {
+            for (j = place + 1; j < D_00164ACC; j++) {
+                if (syRand() * (1.0f / 32768.0f) < 0.5f) {
+                    s32 swap = order[place];
+
+                    order[place] = order[j];
+                    order[j] = swap;
                 }
             }
         }
-        for (i_n6 = 0; i_n6 < D_00164ACC; i_n6++) {
-            Actor *actor = &D_00162468[i_n6];
-
-            actor->position.x = actor->goal.x = places[order[i_n6]].x;
+        for (place = 0, actor = D_00162468; place < D_00164ACC; place++, actor++) {
+            actor->position.x = actor->goal.x = formation->enemies[order[place]].x;
             actor->position.y = actor->goal.y = 0.0f;
-            actor->position.z = actor->goal.z = places[order[i_n6]].z;
+            actor->position.z = actor->goal.z = formation->enemies[order[place]].z;
         }
     }
     total = 0;
-    for (i = 0; i < D_00164ACC; i++) {
-        total += D_00162468[i].data->weight;
-        order[i] = i;
+    next = order;
+    for (turn = 0, unit = D_00162468; turn < D_00164ACC; turn++, unit++) {
+        total += unit->data->weight;
+        *next++ = turn;
     }
-    for (i_n8 = 0; i_n8 < D_00164ACC; i_n8++) {
-        weight[i_n8] = (f32)D_00162468[i_n8].data->weight / (f32)total * (syRand() * (1.0f / 32768.0f));
+    for (turn = 0, unit = D_00162468, chance = weight; turn < D_00164ACC; turn++, unit++, chance++) {
+        *chance = (f32)unit->data->weight / (f32)total * (syRand() * (1.0f / 32768.0f));
     }
-    for (i_n9 = 0; i_n9 < D_00164ACC - 1; i_n9++) {
-        for (j_n10 = i_n9 + 1; j_n10 < D_00164ACC; j_n10++) {
-            if (weight[order[i_n9]] < weight[order[j_n10]]) {
-                s32 first = order[i_n9];
-                s32 second = order[j_n10];
+    {
+        s32 j;
 
-                order[i_n9] = second;
-                order[j_n10] = first;
+        for (turn = 0; turn < D_00164ACC - 1; turn++) {
+            for (j = turn + 1; j < D_00164ACC; j++) {
+                if (weight[order[turn]] < weight[order[j]]) {
+                    s32 first = order[turn];
+
+                    order[turn] = order[j];
+                    order[j] = first;
+                }
             }
         }
     }
@@ -284,10 +277,9 @@ void func_0014C290(Point *places) {
         base = 0.1f;
         break;
     }
-    for (i = 0; i < D_00164ACC; i++) {
-        Actor *actor = &D_00162468[order[i]];
-
-        actor->unkC8 = 0.5f / D_00164ACC * i + base;
-        actor->unkC4 = 200.0f - actor->unkC8 * 200.0f;
+    for (turn = 0; turn < D_00164ACC; turn++) {
+        unit = &D_00162468[order[turn]];
+        unit->unkC8 = 0.5f / D_00164ACC * turn + base;
+        unit->unkC4 = 200.0f - unit->unkC8 * 200.0f;
     }
 }
