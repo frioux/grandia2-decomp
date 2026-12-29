@@ -22,7 +22,7 @@
 
 #define SECTOR_SIZE_SHIFT 11
 
-#define PARTY_ID_EXTRA    8 /* the first of the two who are not the player's */
+#define PARTY_ID_EXTRA    PARTY_ID_LAMP /* the first of the two who are not the player's */
 #define PARTY_ID_END      10
 
 #define PARTY_MODEL_MOTIONS 16 /* what a model has room for, and one to end the list */

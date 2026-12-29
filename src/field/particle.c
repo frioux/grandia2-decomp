@@ -3,168 +3,71 @@
  */
 
 #include "common.h"
-#include "field_parts.h"
+#include "field_matrix.h"
+#include "field_camera.h"
+#include "field_heap.h"
 #include "field_msg.h"
-#include "slots.h"
-#include "ninja.h"
 #include "field_particle.h"
+#include "field_parts.h"
+#include "field_screen.h"
+#include "ninja.h"
+#include "slots.h"
 
 #define RAND (syRand() * (1.0f / 32768.0f))
 #define DEG_ANG(d) ((s32) ((d) * 65536.0 / 360.0))
 
-typedef struct {
-    f32 x;
-    f32 y;
-    f32 z;
-} Vec;
-
-typedef struct {
-    u8 flags;
-    u8 pad1[3];
-    Vec pos;
-    Vec speed;
-    u8 pad1C[8];
-} Particle2;
-
-typedef struct {
-    u8 pad0[4];
-    u16 flags;
-    u8 pad6[6];
-    s16 count;
-    u8 padE[0xAE];
-    Particle2 *particles;
-} Emitter2;
-
-typedef struct  {
-    u8 pad0[0x12];
-    s16 ids[3];
-    u8 pad18[0xA8];
-} S229428Entry;
-
-typedef struct  {
-    u8 pad0[4];
-    u16 flags;
-    u8 pad6[2];
-    s32 count;
-} S229428;
-
-typedef struct {
-    f32 x, y, z, w;
-} Vec4;
-
-typedef struct {
-    u8 flags;
-    u8 pad1;
-    s8 frame;
-    u8 pad3;
-    NJS_VECTOR pos;
-    NJS_VECTOR speed;
-    f32 size;
-    f32 life;
-} Particle3;
-
-typedef struct {
-    u8 pad0[4];
-    u16 flags;
-    u8 pad6[6];
-    s16 count;
-    s16 growTime;
-    s16 fadeTime;
-    u8 pad12[0x2A];
-    f32 y;
-    u8 pad40[0x1C];
-    f32 alpha;
-    f32 startSize;
-    f32 endAlpha;
-    f32 shadowY;
-    u8 pad6C[4];
-    s32 texture;
-    u8 pad74[0x48];
-    Particle3 *particles;
-} Emitter3;
-
-typedef struct {
-    s32 unk0;
-    f32 distance;
-    f32 width;
-    f32 height;
-    f32 cx;
-    f32 cy;
-    f32 zoom;
-    u8 pad1C[0x10];
-    f32 aspect;
-} View;
-
-typedef struct {
-    s32 count;
-    Emitter *entries;
-} ParticleEmitterList;
-
-typedef struct {
-    u16 pad0;
-    s16 id;
-    u8 pad4[0x2C];
-} WindSlot;
-
-/* what pushes the particles about */
-typedef struct {
-    s32 count;
-    WindSlot *entries;
-} WindList;
-
-s32 FogIsOn(void);
-extern s32 FldMemAlloc(s32);
 extern ParticleEmitterList *gParticleEmitterList;
-extern WindList *gParticleWindList;
+extern ParticleWindList *gParticleWindList;
 extern u8 *gParticleHeap[2];
 extern NJS_MATRIX gFieldInvViewMatrix;
 extern f32 gParticlePoint[4];
 extern f32 gParticleDirection[4];
-extern s32 MtxLoad(NJS_MATRIX *);
 extern void AnglesToVec(void *, s32, s32);
-extern View gFieldDisplay;
-extern f32 gCamZoom;
 extern NJS_TEXTURE_VTX *gFieldWorkBuffer;
 
-void ParticleEmitterUpdate(Emitter *emitter);
-void ParticleWindBlow(Wind *wind, Emitter2 *emitter);
-void ParticleWindUpdate(s32 id, S229428 *obj);
+void ParticleEmitterUpdate(ParticleEmitter *emitter);
+void ParticleWindBlow(ParticleWind *wind, ParticleEmitter *emitter);
+void ParticleWindUpdate(s32 index, ParticleWind *wind);
 
 #define VEC_SUFFIX Particle
 #include "field_vec_funcs.h"
 
+/* makes room for a map's emitters */
 void ParticleEmitterAlloc(s32 count) {
-    Emitter *entries;
+    ParticleEmitter *items;
 
     gParticleEmitterList->count = count;
     if (count != 0) {
-        entries = (Emitter *) FldMemAlloc(count * 0xC0);
-        if (entries != NULL) {
-            gParticleEmitterList->entries = entries;
+        items = FldMemAlloc(count * sizeof(ParticleEmitter));
+        if (items != NULL) {
+            gParticleEmitterList->items = items;
             return;
         }
+        /* and not 0 (looks unintended) */
         gParticleEmitterList->count = count;
-        gParticleEmitterList->entries = NULL;
+        gParticleEmitterList->items = NULL;
     }
 }
 
+/* and for its winds */
 void ParticleWindAlloc(s32 count) {
-    WindSlot *entries;
+    ParticleWind *items;
 
     gParticleWindList->count = count;
     if (count != 0) {
-        entries = (WindSlot *) FldMemAlloc(count * 0x30);
-        if (entries != NULL) {
-            gParticleWindList->entries = entries;
+        items = FldMemAlloc(count * sizeof(ParticleWind));
+        if (items != NULL) {
+            gParticleWindList->items = items;
             return;
         }
         gParticleWindList->count = count;
-        gParticleWindList->entries = NULL;
+        gParticleWindList->items = NULL;
     }
 }
 
-s32 ParticleEmitterPiecesAlloc(s32 arg0) {
-    return FldMemAlloc(arg0 * 0x24);
+/* the memory for an emitter's particles */
+Particle *ParticleEmitterPiecesAlloc(s32 count) {
+    return FldMemAlloc(count * sizeof(Particle));
 }
 
 /* empties both tables and gives back their memory */
@@ -174,137 +77,104 @@ void ParticleReset(void) {
     gParticleWindList->count = 0;
 }
 
-void ParticleEmitterSetCount(s32 arg0) {
-    gParticleEmitterList->count = arg0;
+void ParticleEmitterSetCount(s32 count) {
+    gParticleEmitterList->count = count;
 }
 
-void ParticleWindSetCount(s32 arg0) {
-    gParticleWindList->count = arg0;
+void ParticleWindSetCount(s32 count) {
+    gParticleWindList->count = count;
 }
 
-s32 ParticleEmitterGet(s32 arg0) {
-    if ((arg0 < 0) || (arg0 >= *(s32 *)((u8 *)(gParticleEmitterList) + 0))) {
-        return 0;
+ParticleEmitter *ParticleEmitterGet(s32 index) {
+    if (index < 0 || index >= gParticleEmitterList->count) {
+        return NULL;
     }
-    return *(s32 *)((u8 *)(gParticleEmitterList) + 4) + (arg0 * 0xC0);
+    return &gParticleEmitterList->items[index];
 }
 
-/* the entry at an index, and the one with an id */
-Emitter *ParticleEmitterFindById(s32 id) {
+ParticleEmitter *ParticleEmitterFindById(s32 id) {
     s32 i;
 
     for (i = 0; i < gParticleEmitterList->count; i++) {
-        if (gParticleEmitterList->entries[i].id == id) {
-            return &gParticleEmitterList->entries[i];
+        if (gParticleEmitterList->items[i].id == id) {
+            return &gParticleEmitterList->items[i];
         }
     }
     return NULL;
 }
 
-s32 ParticleWindGet(s32 arg0) {
-    if ((arg0 < 0) || (arg0 >= *(s32 *)((u8 *)(gParticleWindList) + 0))) {
-        return 0;
+ParticleWind *ParticleWindGet(s32 index) {
+    if (index < 0 || index >= gParticleWindList->count) {
+        return NULL;
     }
-    return *(s32 *)((u8 *)(gParticleWindList) + 4) + (arg0 * 0x30);
+    return &gParticleWindList->items[index];
 }
 
-/* the entry at an index, and the one with an id */
-WindSlot *ParticleWindFindById(s32 id) {
+ParticleWind *ParticleWindFindById(s32 id) {
     s32 i;
 
     for (i = 0; i < gParticleWindList->count; i++) {
-        if (gParticleWindList->entries[i].id == id) {
-            return &gParticleWindList->entries[i];
+        if (gParticleWindList->items[i].id == id) {
+            return &gParticleWindList->items[i];
         }
     }
     return NULL;
 }
 
+/* empty, and nothing calls it */
 void ParticleStub(void) {
 }
 
+/* moves the particles on by a frame: the emitters, then the winds */
 void ParticleUpdateAll(void) {
-    s32 temp_a0;
-    s32 temp_a0_2;
-    s32 temp_s1_2;
-    s32 var_s0;
-    s32 var_s0_2;
-    s32 var_s2;
-    temp_s1_2 = *((s32 *) (((u8 *) gParticleEmitterList) + 0));
-    var_s0 = 0;
-    if (temp_s1_2 > 0) {
-        do {
-            (*((s32 (**)()) njPushMatrixExSlot))();
-            temp_a0 = var_s0 * 0xC0;
-            var_s0 += 1;
-            ParticleEmitterUpdate((*((s32 *) (((u8 *) gParticleEmitterList) + 4))) + temp_a0);
-            (*((s32 (**)()) njPopMatrixExSlot))();
-        }
-        while (var_s0 < temp_s1_2);
+    s32 count;
+    s32 i;
+
+    count = gParticleEmitterList->count;
+    for (i = 0; i < count; i++) {
+        njPushMatrixEx();
+        ParticleEmitterUpdate(&gParticleEmitterList->items[i]);
+        njPopMatrixEx();
     }
-    temp_s1_2 = *((s32 *) (((u8 *) gParticleWindList) + 0));
-    var_s0_2 = 0;
-    if (temp_s1_2 > 0) {
-        var_s2 = 0;
-        do {
-            temp_a0_2 = var_s0_2;
-            var_s0_2 += 1;
-            ParticleWindUpdate(temp_a0_2, (*((s32 *) (((u8 *) gParticleWindList) + 4))) + var_s2);
-            var_s2 += 0x30;
-        }
-        while (var_s0_2 < temp_s1_2);
+    count = gParticleWindList->count;
+    for (i = 0; i < count; i++) {
+        ParticleWindUpdate(i, &gParticleWindList->items[i]);
     }
 }
 
-void ParticleEmitterPrewarm(s32 arg0, s32 arg1) {
-    s16 *var_s2;
-    s16 temp_a0;
-    int new_var2; /* matching quirk */
-    s32 temp_s4;
-    s32 temp_v0;
-    s32 temp_v0_2;
-    s32 var_s0;
-    int new_var3; /* matching quirk */
-    s32 var_s1;
-    temp_v0 = ParticleEmitterGet(arg0);
-    if ((temp_v0 != 0)) {
-        var_s0 = 0;
-        new_var2 = 0;
-        if (arg1 > new_var2) {
-            do {
-                ParticleEmitterUpdate(temp_v0);
-                temp_s4 = gParticleWindList->count;
-                var_s2 = temp_v0 + 0x12;
-                var_s1 = new_var2;
-                new_var3 = 0;
-                if (temp_s4 > new_var3) {
-                    do {
-                        temp_a0 = *var_s2;
-                        var_s2 += 1;
-                        if (temp_a0 != (-1)) {
-                            temp_v0_2 = ParticleWindGet(temp_a0);
-                            if (temp_v0_2 != 0) {
-                                ParticleWindBlow(temp_v0_2, temp_v0);
-                            }
-                        }
-                        var_s1 += 1;
+/* runs an emitter for some frames, for one that is to have been on already */
+void ParticleEmitterPrewarm(s32 index, s32 frames) {
+    ParticleEmitter *emitter = ParticleEmitterGet(index);
+    ParticleWind *wind;
+    s32 count;
+    s16 *id;
+    s16 number;
+    s32 i;
+    s32 j;
+
+    if (emitter != NULL) {
+        for (i = 0; i < frames; i++) {
+            ParticleEmitterUpdate(emitter);
+            count = gParticleWindList->count;
+            id = emitter->winds;
+            for (j = 0; j < count; j++) {
+                number = *id++;
+                if (number != -1) {
+                    wind = ParticleWindGet(number);
+                    if (wind != NULL) {
+                        ParticleWindBlow(wind, emitter);
                     }
-                    while (var_s1 < temp_s4);
-                    var_s0 += 1;
-                } else {
-                    var_s0 += 1;
                 }
             }
-            while (var_s0 < arg1);
         }
     }
 }
 
 /* moves an emitter's particles on by a frame and starts new ones */
-void ParticleEmitterUpdate(Emitter *emitter) {
+void ParticleEmitterUpdate(ParticleEmitter *emitter) {
     Particle *particles;
     Particle *p;
-    EmitterParent *parent;
+    PartTex *parent;
     NJS_VECTOR *dir;
     f32 *v;
     f32 count, value, spread, x, z, speed, size, range, turn;
@@ -312,14 +182,14 @@ void ParticleEmitterUpdate(Emitter *emitter) {
     s32 pitch, yaw;
     s32 i;
 
-    if (emitter->flags & 0x20) {
+    if (emitter->flags & EMITTER_PAUSED) {
         return;
     }
     particles = emitter->particles;
     parent = emitter->parent;
     if (parent != NULL) {
-        MtxLoad(&gFieldInvViewMatrix);
-        (*(void (**)(NJS_MATRIX *, NJS_MATRIX *)) njMultiMatrixSlot)(NULL, &parent->matrix);
+        MtxLoad(gFieldInvViewMatrix);
+        njMultiMatrix(0, parent->matrix);
         v = gParticlePoint;
         *v++ = emitter->pos.x;
         *v++ = emitter->pos.y;
@@ -340,7 +210,7 @@ void ParticleEmitterUpdate(Emitter *emitter) {
     for (i = 0; i < emitter->count; i++) {
         p = &particles[i];
         flags = p->flags;
-        if (flags & 1) {
+        if (flags & PARTICLE_ALIVE) {
             p->pos.x += p->speed.x;
             p->pos.y += p->speed.y;
             p->pos.z += p->speed.z;
@@ -353,17 +223,17 @@ void ParticleEmitterUpdate(Emitter *emitter) {
                 p->frame = 0;
             }
             if (p->life <= 0.0f) {
-                p->flags = flags & ~1;
+                p->flags = flags & ~PARTICLE_ALIVE;
             }
         }
     }
-    if (!(emitter->flags & 1)) {
+    if (!(emitter->flags & EMITTER_ON)) {
         return;
     }
     if (emitter->time >= emitter->emitTime + emitter->restTime) {
         emitter->time = 0;
-        if (!(emitter->flags & 2)) {
-            emitter->flags &= ~1;
+        if (!(emitter->flags & EMITTER_LOOP)) {
+            emitter->flags &= ~EMITTER_ON;
             return;
         }
     }
@@ -380,9 +250,9 @@ void ParticleEmitterUpdate(Emitter *emitter) {
     emitter->pending -= count;
     for (i = 0; i < emitter->count; i++) {
         p = &particles[i];
-        if (!(p->flags & 1)) {
+        if (!(p->flags & PARTICLE_ALIVE)) {
             p->frame = 0;
-            p->flags |= 1;
+            p->flags |= PARTICLE_ALIVE;
             p->frameTimer = 0;
             spread = RAND;
             spread *= emitter->radius;
@@ -454,19 +324,19 @@ static inline f32 AngularSpeed(f32 period) {
 }
 
 /* blows an emitter's particles with a wind that swings in strength and direction */
-void ParticleWindBlow(Wind *wind, Emitter2 *emitter) {
-    Vec dir;
+void ParticleWindBlow(ParticleWind *wind, ParticleEmitter *emitter) {
+    NJS_VECTOR dir;
     f32 base, swing;
     s32 count;
-    Particle2 *particles;
+    Particle *particles;
     f32 power;
     s32 pitch;
     s32 yaw;
     s32 time;
     s32 i;
-    Particle2 *p;
+    Particle *p;
 
-    if (emitter->flags & 0x20) {
+    if (emitter->flags & EMITTER_PAUSED) {
         return;
     }
     time = wind->time;
@@ -487,7 +357,7 @@ void ParticleWindBlow(Wind *wind, Emitter2 *emitter) {
     particles = emitter->particles;
     for (i = 0; i < count; i++) {
         p = &particles[i];
-        if (p->flags & 1) {
+        if (p->flags & PARTICLE_ALIVE) {
             if (wind->kind == 0) {
                 p->pos.x += power * dir.x;
                 p->pos.y += power * dir.y;
@@ -501,39 +371,41 @@ void ParticleWindBlow(Wind *wind, Emitter2 *emitter) {
     }
 }
 
-void ParticleWindUpdate(s32 id, S229428 *obj) {
-    S229428Entry *e;
-    s32 n;
+/* lets a wind blow on the emitters that name it */
+void ParticleWindUpdate(s32 index, ParticleWind *wind) {
+    ParticleEmitter *emitter;
+    s32 count;
     s32 i;
     s32 j;
     s32 found;
-    s16 *ids;
-    if (obj->flags & 1) {
-        n = gParticleEmitterList->count;
-        for (i = 0; i < n; i++) {
+    s16 *id;
+
+    if (wind->flags & WIND_ON) {
+        count = gParticleEmitterList->count;
+        for (i = 0; i < count; i++) {
             found = 0;
-            e = &gParticleEmitterList->entries[i];
-            ids = e->ids;
-            for (j = 0; j < 3; j++) {
-                if ((*(ids++)) == id) {
+            emitter = &gParticleEmitterList->items[i];
+            id = emitter->winds;
+            for (j = 0; j < EMITTER_WINDS; j++) {
+                if (*id++ == index) {
                     found = 1;
                     break;
                 }
             }
             if (found) {
-                ParticleWindBlow(obj, e);
+                ParticleWindBlow(wind, emitter);
             }
         }
-        obj->count++;
+        wind->time++;
     }
 }
 
 /* draws every emitter's particles as sprites, and shadows on the ground below them */
 void ParticleDrawQuads(void) {
-    Vec4 pos;
+    FieldVec4 pos;
     NJS_QUAD_TEXTURE quad;
-    Emitter3 *emitter;
-    Particle3 *p;
+    ParticleEmitter *emitter;
+    Particle *p;
     NJS_TEXTURE_VTX *v;
     f32 distance, cx, cy, aspect, zoom;
     f32 size, alpha, scale, x, y, z;
@@ -546,10 +418,10 @@ void ParticleDrawQuads(void) {
 
     count = gParticleEmitterList->count;
     aspect = gFieldDisplay.aspect;
-    distance = gFieldDisplay.distance;
-    cx = gFieldDisplay.cx;
-    zoom = gCamZoom;
-    cy = gFieldDisplay.cy;
+    distance = gFieldDisplay.screen.dist;
+    cx = gFieldDisplay.screen.cx;
+    zoom = camField.zoom;
+    cy = gFieldDisplay.screen.cy;
     quad.u1 = 0.0f;
     quad.v1 = 0.0f;
     quad.u2 = 1.0f;
@@ -560,11 +432,11 @@ void ParticleDrawQuads(void) {
     njTextureClamp(1);
     njTextureClamp(2);
     for (i = 0; i < count; i++) {
-        emitter = &gParticleEmitterList->entries[i];
-        if (!(emitter->flags & 0x10)) {
+        emitter = &gParticleEmitterList->items[i];
+        if (!(emitter->flags & EMITTER_SHOWN)) {
             continue;
         }
-        if (emitter->flags & 4) {
+        if (emitter->flags & EMITTER_ADDITIVE) {
             njColorBlendingMode(1, 10);
         } else {
             njColorBlendingMode(1, 6);
@@ -572,7 +444,7 @@ void ParticleDrawQuads(void) {
         alive = 0;
         for (j = 0; j < emitter->count; j++) {
             p = &emitter->particles[j];
-            if (p->flags & 1) {
+            if (p->flags & PARTICLE_ALIVE) {
                 alive = 1;
                 break;
             }
@@ -583,7 +455,7 @@ void ParticleDrawQuads(void) {
         njQuadTextureStart(1);
         for (j = 0; j < emitter->count; j++) {
             p = &emitter->particles[j];
-            if (p->flags & 1) {
+            if (p->flags & PARTICLE_ALIVE) {
                 size = p->size;
                 alpha = emitter->alpha;
                 if (p->life <= emitter->fadeTime) {
@@ -621,13 +493,13 @@ void ParticleDrawQuads(void) {
             }
         }
         njQuadTextureEnd();
-        if (emitter->flags & 8) {
+        if (emitter->flags & EMITTER_SHADOWS) {
             njColorBlendingMode(1, 6);
             (*(s32(**)(s32)) njSetTextureNumGSlot)(0x31020);
             (*(void (**)(s32)) njDrawTexture3DExStartSlot)(1);
             for (j = 0; j < emitter->count; j++) {
                 p = &emitter->particles[j];
-                if (p->flags & 1) {
+                if (p->flags & PARTICLE_ALIVE) {
                     size = p->size;
                     alpha = emitter->alpha;
                     if (p->life <= emitter->fadeTime) {
@@ -638,7 +510,7 @@ void ParticleDrawQuads(void) {
                     near = size;
                     x = p->pos.x;
                     z = p->pos.z;
-                    y = emitter->y + emitter->shadowY;
+                    y = emitter->worldPos.y + emitter->shadowY;
                     x1 = x - near;
                     z1 = z - near;
                     x2 = x + near;

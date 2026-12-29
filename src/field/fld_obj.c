@@ -8,15 +8,8 @@
 #include "field_msg.h"
 #include "slots.h"
 
-/* the map's object models; MAP_ID.INI's numbers are places in this list */
-typedef struct {
-    s32 count;
-    ChrModel *items[0x40];
-} FldObjList;
-
 #define DISP_OBJECTS 4 /* in gDebugDispFlags */
 
-extern FldObjList *fldModelTable;
 extern MdlPool gFldModelPool;
 extern FldObjList gFldObjList;
 extern u8 gDebugDispFlags;

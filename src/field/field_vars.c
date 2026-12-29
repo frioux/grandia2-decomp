@@ -76,6 +76,7 @@ s32 MsgNonSystemRunning(void) {
     return 0;
 }
 
+/* sets a word that nothing reads; nothing calls it */
 void func_00207548(s32 value) {
     D_002473FC = value;
 }

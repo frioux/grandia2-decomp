@@ -2,6 +2,7 @@
  * stored in gPartyPickCount, or it is hoisted out of the loop. */
 #include "common.h"
 #include "field_partypick.h"
+#include "field_map.h"
 
 typedef struct {
     u8 pad0[8];
@@ -22,7 +23,6 @@ extern s8 gPartyPickOpen;
 extern u8 gPartyPickCount;
 
 Actor *ChrTenantFindById(u8 index);
-PartyPickConfig *MapConfigGet();
 Effect *FldObjFindById(u8 index);
 FieldActor *PartyGetMemberById(s32);
 s32 ScriptFlagTestBit(s32, s32, s32);
@@ -33,7 +33,7 @@ void FldInputLockSet(s32, s32);
 void PartyPickOpen(PartyPickScreen *screen) {
     u32 i;
     s32 value;
-    PartyPickConfig *party;
+    MapConfig *party;
 
     gPartyPickOpen = 1;
     gPartyPickMotionsStarted = 0;
@@ -84,7 +84,7 @@ static inline void ActorClearFlags(Actor *actor, s32 flags) {
 /* Shows the members again, without the flags PartyPickOpen gave them. */
 void PartyPickClose(PartyPickScreen *screen) {
     u32 i;
-    PartyPickConfig *party = MapConfigGet();
+    MapConfig *party = MapConfigGet();
 
     for (i = 0; i < 4; i++) {
         s32 who = screen->member[i];

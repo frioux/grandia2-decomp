@@ -470,32 +470,32 @@ void OccConvertRecords(MapOccRecord *records, s32 count) {
         case OCC_KIND_WIPE: {
             OccWipe *p = &o->params.wipe;
 
-            p->type = r->byte[0];
-            p->x = r->byte[1];
-            p->y = r->byte[2];
+            p->in = r->byte[0];
+            p->type = r->byte[1];
+            p->dir = r->byte[2];
             break;
         }
         case OCC_KIND_RAIN: {
             OccRain *p = &o->params.rain;
 
             p->action = r->byte[0];
-            p->setup = r->word[0];
-            p->values[0] = (s16)r->word[10];
-            p->values[1] = (s16)r->word[11];
-            p->values[2] = r->word[1];
-            p->values[3] = r->value[0];
-            p->values[4] = r->value[1];
-            p->values[5] = r->value[2];
-            p->values[6] = r->value[3];
-            p->values[7] = r->word[2];
-            p->fall = r->byte[1];
+            p->start.dropCount = r->word[0];
+            p->start.top = (s16)r->word[10];
+            p->start.bottom = (s16)r->word[11];
+            p->start.spread = r->word[1];
+            p->start.dropRate = r->value[0];
+            p->start.velocity[0] = r->value[1];
+            p->start.velocity[1] = r->value[2];
+            p->start.velocity[2] = r->value[3];
+            p->start.streak = r->word[2];
+            p->start.splashMode = r->byte[1];
             p->preroll = r->word[3];
-            if (!r->option[1]) p->flags[0] = 0; else p->flags[0] = 1;
-            if (!r->option[2]) p->flags[1] = 0; else p->flags[1] = 1;
-            p->flags[2] = r->word[4];
-            p->flags[3] = r->word[5];
-            p->flags[4] = r->word[6];
-            p->flags[5] = r->word[7];
+            if (!r->option[1]) p->look[RAIN_CAMERA_MODE] = 0; else p->look[RAIN_CAMERA_MODE] = 1;
+            if (!r->option[2]) p->look[RAIN_ADDITIVE] = 0; else p->look[RAIN_ADDITIVE] = 1;
+            p->look[RAIN_HEAD_ALPHA] = r->word[4];
+            p->look[RAIN_TAIL_ALPHA] = r->word[5];
+            p->look[RAIN_HEAD_SHADE] = r->word[6];
+            p->look[RAIN_TAIL_SHADE] = r->word[7];
             break;
         }
         case OCC_KIND_MOTION_TIMED: {

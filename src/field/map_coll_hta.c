@@ -1,5 +1,6 @@
 /* Map collision: the hit areas (Hta) a character can bump into. */
 #include "common.h"
+#include "field_matrix.h"
 #include "slots.h"
 #include "field_evtarea.h"
 
@@ -10,7 +11,6 @@ typedef struct {
     f32 w;
 } __attribute__((aligned(16))) Vec4;
 
-f32 InvSqrt(f32);
 extern f32 gMapCollEndPoint[3];
 s32 MapCollPushCircle(f32 *, f32, f32 *, f32 *, f32);
 

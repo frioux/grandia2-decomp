@@ -3,6 +3,7 @@
 #include "field_msg.h"
 #include "field_vec.h"
 #include "slots.h"
+#include "field_camera.h"
 
 /* what the four directory handles keep their entries in */
 typedef struct {
@@ -11,12 +12,6 @@ typedef struct {
     s32 data;
     s32 menu;
 } DirWorkAreas;
-
-typedef struct {
-    s32 mode;           /* of njChangeSystem */
-    u8 pad4[0x28];
-    f32 aspect;         /* njSetAspect's vertical one */
-} DisplayState;
 
 /* an archive to open as an AFS partition; partition 0 ends the list */
 typedef struct {
@@ -76,7 +71,6 @@ extern s32 gFieldProgramDirName;
 extern s32 gFieldMapDirName;
 extern s32 gFieldDataDirName;
 extern s32 gFieldMenuDirName;
-extern DisplayState gFieldDisplay;
 extern s8 gDebugDisplayFrameCount;
 extern s32 gFieldNjFrameMode;
 extern s32 gFieldHeapFreeAtStart;

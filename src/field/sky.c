@@ -3,8 +3,10 @@
  */
 
 #include "common.h"
+#include "field_matrix.h"
 #include "field_parts.h"
 #include "field_msg.h"
+#include "field_screen.h"
 #include "slots.h"
 #include "field_camera.h"
 #include "field_chunk.h"
@@ -51,8 +53,6 @@ extern s32 gFldSkyTexNum;
 extern TexSlot gFldSkyTexName;
 
 extern void TexMapIdAdd(u32 id);
-extern void MtxSinCos(s32 angle, f32 *sine, f32 *cosine);
-extern s32 FogIsOn(void);
 
 void FldSkyFileLoad(void *file);
 

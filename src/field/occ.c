@@ -1,5 +1,6 @@
 /* Occasions (Occ): the map's scripted things. Their list, calls, waking and the helpers they move objects with. */
 #include "common.h"
+#include "field_matrix.h"
 #include "field_obj.h"
 #include "field_msg.h"
 #include "field_vec.h"
@@ -25,8 +26,6 @@ typedef struct {
 /* bank 1: the occasions stand still while it is set */
 #define FLAG_OCC_PAUSED 0xC4
 
-void MtxPushMatrix(s32 matrix);
-void MtxTransformFull(Vec4 *out, Vec4 *in);
 extern MapPathWork *mapPathWork;
 extern f32 *mapSplineSecondDeriv[3];
 extern f32 *mapSplineTriUpper;

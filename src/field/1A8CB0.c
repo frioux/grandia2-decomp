@@ -1,13 +1,8 @@
 #include "common.h"
 #include "slots.h"
 #include "field_save.h"
+#include "save_file.h"
 
-typedef struct {
-    u8 pad0[0x78];
-    s32 screenX, screenY;
-} ArgData;
-
-extern ArgData *gFieldArgData;
 extern s32 gFieldProgramArg;
 
 s32 FieldGetState(void);

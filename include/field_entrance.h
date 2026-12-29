@@ -11,9 +11,9 @@
 
 typedef struct {
     u16 id;
-    s16 flag;           /* bit 0 of the record's flags */
+    u16 flags;          /* 1: camYaw is not used */
     f32 pos[3];
-    f32 unk10;          /* from the record; never read */
+    f32 camYaw;         /* the camera's, in degrees */
     s16 arrival;        /* ENTRY_ARRIVE_*, or 0 and up: see FieldPlaceAtEntry */
     s16 fadeFrames;     /* of the fade in, with arrival 1 */
     s16 walkFrames;     /* how long the leader walks on, with arrival 0 and up */
@@ -28,6 +28,8 @@ typedef struct {
 } EntryTable;
 
 extern EntryTable *mapEntrances;
+
+extern EntryPoint *MapEntranceGetCurrent(void);
 
 void MapEntranceSetCount(s32 count);
 

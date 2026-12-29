@@ -11,146 +11,22 @@
 #include "field_camera.h"
 #include "ninja.h"
 #include "field_pad.h"
+#include "field_chr.h"
+#include "field_party.h"
+#include "field_map.h"
+#include "field_entrance.h"
+#include "save_file.h"
 
 #define RAD_TO_ANG(n) ((n) * 65536.0 / (2.0 * 3.141592))
 
-typedef struct {
-    f32 x;
-    f32 y;
-    f32 z;
-} Vec;
-
-typedef struct {
-    u8 pad0[8];
-    Vec position;
-    u8 pad14[0x34];
-    Vec delta;
-} Mover;
-
-typedef struct {
-    u8 pad0[0x8];
-    f32 unk8;
-    f32 unkC;
-    f32 unk10;
-    u8 pad14[0x34];
-    f32 unk48;
-    f32 unk4C;
-    f32 unk50;
-} S20F3F0_arg0;
-
-typedef struct {
-    s32 unk0;
-    u32 frames;
-} Motion;
-
-typedef struct {
-    u8 pad0[0x24];
-    void *model;
-} S2112C0Obj;
-
-typedef struct {
-    u8 pad0[0x24];
-    void *object;
-} Actor;
-
-typedef struct  {
-    s32 unk0;
-    f32 distance;
-    f32 width;
-} S239E28;
-
-typedef struct FldPath {
-    s16 id;
-    s16 nodeStart;
-    s16 nodeCount;
-    s16 eventStart;
-    s16 eventCount;
-    u8 padA[2];
-} FldPath;
-
-typedef struct {
-    s32 unk0;
-    u8 pad4[0x24];
-} S2126F0Entry;
-
-typedef struct {
-    u8 pad0[0x18];
-    S2126F0Entry entries[3];
-} S2126F0List;
-
-typedef struct {
-    u8 pad0[0x14];
-    s32 unk14;
-} S2126F0A;
-
-typedef struct {
-    u8 pad0[0x18];
-    s32 unk18;
-} S2126F0B;
-
-typedef struct {
-    f32 distance;
-    s32 unk4;
-    s32 unk8;
-    s32 unkC;
-    s32 unk10;
-} S23AEE0;
-
-typedef struct {
-    s32 unk0;
-    S23AEE0 state;
-} S239E282;
-
-typedef struct  {
-    f32 unk0;
-    f32 pitch;
-    f32 yaw;
-    f32 roll;
-    u8 flags;
-} S212908Preset;
-
-typedef struct  {
-    u8 pad0[4];
-    s32 flags;
-    u8 pad8[4];
-    f32 turn;
-    u8 pad10[0x14];
-    f32 pitch;
-    f32 yaw;
-    f32 roll;
-    f32 distance;
-} S212908Room;
-
-typedef struct  {
-    s32 unk4;
-    s32 unk8;
-    s32 unkC;
-    s32 unk10;
-    s32 unk14;
-} S212908Copy;
-
-typedef struct {
-    s32 unk0;
-    union {
-        S212908Copy copy;
-        f32 scale;
-    } u;
-} S212908Block;
-
+/* what a distance mode sets */
 typedef struct {
     f32 dist;
-    f32 width;
-    f32 height;
-    f32 centreX;
-    f32 centreY;
-} Screen;
-
-typedef struct {
-    f32 unk0;
-    Screen base;
-    Screen zoomed;
-    f32 aspect;
-} FieldScreen;
+    f32 pitchLow;   /* degrees */
+    f32 pitchHigh;
+    f32 fov;
+    u8 tilt;        /* 1: the player tilts it */
+} CamPreset;
 
 /* what njSetCamera takes: FieldCamera's fields from eye on */
 typedef struct {
@@ -159,39 +35,46 @@ typedef struct {
     s32 rest[10];
 } CameraView;
 
+/* a map's camera scripts */
 typedef struct {
-    s32 unk0;
-    f32 unk4;
-    s32 unk8;
-    s32 unkC;
-    s32 unk10;
-} S249298;
-
-typedef struct CamScrTable {
     s32 count;
-    s32 offs[1];
+    s32 offs[1];    /* from the table's start */
 } CamScrTable;
 
-typedef struct {
-    s32 unk0;
-    s32 flags;
-    u8 pad8[8];
-    f32 angle;
-} S214050;
-
-typedef struct {
-    u8 pad0[0x10];
-    f32 min;
-    f32 max;
-} S2140502;
-
-typedef struct {
-    s32 unk0;
-    s32 flags;
-    u8 pad8[8];
-    f32 min;
-    f32 max;
-} S2140503;
+/* the words of a camera script; the arguments follow */
+enum {
+    CAM_OP_NOP = 0x10001,
+    CAM_OP_LOOK_AT = 0x10011,     /* x, y, z */
+    CAM_OP_EYE = 0x10012,         /* x, y, z */
+    CAM_OP_TURN = 0x10013,        /* pitch, yaw, roll */
+    CAM_OP_LENS = 0x10014,        /* field of view, near, far */
+    CAM_OP_ZOOM = 0x10015,
+    CAM_OP_WAIT = 0x10021,        /* frames */
+    CAM_OP_FLAG = 0x10022,        /* sets the event flag 0xF0 */
+    CAM_OP_SHAKE = 0x10023,       /* x, y, z, speeds */
+    CAM_OP_PAUSE = 0x10024,       /* until the event script goes on */
+    CAM_OP_SHAKE_FLOAT = 0x10025, /* the same, the speeds not whole */
+    /* the next ones move a value: from, to, frames, frames a step, curve */
+    CAM_OP_MOVE_X = 0x10031,
+    CAM_OP_MOVE_Y,
+    CAM_OP_MOVE_Z,
+    CAM_OP_MOVE_PITCH,
+    CAM_OP_MOVE_YAW,
+    CAM_OP_MOVE_ROLL,
+    CAM_OP_MOVE_ZOOM,
+    CAM_OP_MOVE_FOV = 0x10043,
+    CAM_OP_EYE_SET = 0x10046,     /* the eye stays where the script puts it */
+    CAM_OP_TILT = 0x10047,        /* lets the player tilt the camera */
+    CAM_OP_YAW_ONLY = 0x10048,    /* the one yaw the camera is held at */
+    CAM_OP_MOVE_EYE_X = 0x10051,
+    CAM_OP_MOVE_EYE_Y,
+    CAM_OP_MOVE_EYE_Z,
+    CAM_OP_MOVE_DIST,
+    CAM_OP_PATH = 0x10061,        /* path, x, y, z: the point follows it */
+    CAM_OP_EYE_PATH,
+    CAM_OP_STOP = 0x1FFFE,        /* leaves the camera as it is */
+    CAM_OP_END = 0x1FFFF          /* gives it back to the player */
+};
 
 /* the camera script interpreter */
 extern s32 gCamScrWait;          /* frames the script waits */
@@ -199,66 +82,36 @@ extern s32 gCamScrAbortScript[];
 extern s32 gCamScrState16Script[];
 extern s32 gCamScrState17Script[];
 extern s32 *gCamScrPc;         /* the next script word */
-extern s32 gCamScrFlags;          /* script flags */
+extern s32 gCamScrFlags;          /* 1: skip to the end, 2: do not pause */
 extern s8 gCamTiltEnabled;
-extern s32 gCamScrStartZoom;
-extern s32 gCamScrMapZoom;
-extern CamScrInterp D_249078[3];
-extern CamScrInterp D_2490A0;
-extern CamScrInterp D_2490C8;
-extern CamScrInterp D_2490F0[3];
-extern CamScrInterp D_249118;
-extern CamScrInterp D_249140;
-extern CamScrInterp D_249168;
-extern CamScrInterp D_249190[3];
-extern CamScrInterp D_2491B8;
-extern CamScrInterp D_2491E0;
-extern CamScrInterp D_249208;
-extern CamScrInterp D_249230;
-extern CamScrPath D_249258;
-extern CamScrPath D_249278;
-extern u8 *MapConfigGet(void);
+extern CamScrInterp D_249078[3];  /* the point it looks at */
+extern CamScrInterp D_2490F0[3];  /* its pitch, yaw and roll */
+extern CamScrInterp D_249168;     /* the zoom */
+extern CamScrInterp D_249190[3];  /* the eye */
+extern CamScrInterp D_249208;     /* the field of view */
+extern CamScrInterp D_249230;     /* the distance */
+extern CamScrPath D_249258;       /* the path the point follows */
+extern CamScrPath D_249278;       /* and the eye */
 extern s16 FieldCamGetZoomMode(void);
 extern s32 EvtFlagSetByType(s16, s16, s32);
 extern s32 FldMoveCmdCameraShake(s32 *, f32, f32);
-extern S2112C0Obj *PartyMemberGet(s32);
-extern s32 gCamScrStartPitch;
-extern s32 gCamScrStartYaw;
-extern s32 gCamScrStartRoll;
-extern s32 gCamScrMapPitch;
-extern s32 gCamScrMapYaw;
-extern s32 gCamScrMapRoll;
-extern f32 gCamScrStartClipNear;
-extern f32 gCamScrStartClipFar;
-extern f32 gCamScrMapClipNear;
-extern f32 gCamScrMapClipFar;
-extern f32 gCamScrStartDist;
-extern f32 gCamScrMapDist;
-extern S239E28 gFieldDisplay;
 extern FldPath *fldPathTable;
 extern s32 fldPathCount;
 s32 MapPathBuild(FldPath *);
 extern s32 gCamLockFlags;
-extern S23AEE0 gCamDefaultScreen;
+extern NJS_SCREEN gCamDefaultScreen;
 extern s32 gCamPitchLow;
-extern s32 gCamEntryYawOffset;
-extern u8 *gFieldArgData;
+extern f32 gCamEntryYawOffset;
 extern s32 gFieldProgramArg;
-extern s32 gCamZoomPresets[];
+extern CamPreset gCamZoomPresets[5];
 extern s32 gCamPitchHigh;
 extern s32 camScrState;
-extern f32 gCamScreen;
-extern void *MapEntranceGetCurrent(void);
 extern void EvtSystemFlagSet(s32, s32, s32);
-extern void *PartyLeaderGetPosition();
-extern u8 gCamFieldEye[];
-extern u8 D_00239DC8[];
-extern f32 gCamScreenWidth;
+extern f32 *PartyLeaderGetPosition(void);
 extern f32 gCamTiltFrames;
 extern f32 gCamTurnSpeed;
 extern f32 gCamTurnTriggerR;
 extern f32 gCamTurnTriggerL;
-extern s32 __fixunssfsi(f32);
 extern s32 gCamTiltMode;
 extern s32 gCamMatrixStack;
 extern f32 gCamLastLookAtX;
@@ -268,17 +121,16 @@ extern NJS_MATRIX gCamYawMatrix;
 extern NJS_VECTOR gCamForwardAxis;
 extern NJS_VECTOR gCamForward;
 extern CameraView gCamShakenView;
-extern S249298 gCamScaledScreen;
-extern f32 gCamZoom;
+extern NJS_SCREEN gCamScaledScreen;
 extern s32 DebugGetMode();
 extern void DebugMoveLeaderHeight();
 extern s32 gFieldInputLock;
 extern s8 gCamLimitsEnabled;
 extern s32 gCamScrStartId;
-extern s32 camScrTable;
+extern CamScrTable *camScrTable;
 extern s32 ScriptFlagTestBit(s32, s32, s32);
 
-f32 CamScrArgFloat(s32 arg0);
+f32 CamScrArgFloat(s32 word);
 void CamScrSetMove(FieldCamera *camera, s32 axis, s32 value);
 void CamScrSetPos(FieldCamera *camera, s32 axis, s32 value);
 void CamScrSetTurn(FieldCamera *camera, s32 axis, s32 value);
@@ -291,12 +143,12 @@ void CamScrPersInterpStart(CamScrInterp *out, CamScrInterpCmd *in, FieldCamera *
 void CamScrLengthInterpStart(CamScrInterp *tween, CamScrInterpCmd *cmd, FieldCamera *camera);
 f32 CamScrInterpStep(CamScrInterp *tween);
 void CamSetFov(FieldCamera *cam, f32 degrees);
-void CamScrPathStart(CamScrPath *arg0, s16 arg1);
+void CamScrPathStart(CamScrPath *path, s16 id);
 f32 CamAngleWrap180(f32 a);
-void CamScrReset(void *arg0);
+void CamScrReset(FieldCamera *camera);
 FieldCamera *CamGet(void);
-void CamLockSet(s32 arg0, s32 arg1);
-f32 CamFovDistance(s32 arg0);
+void CamLockSet(s32 bit, s32 on);
+f32 CamFovDistance(s32 fov);
 void CamPadTurn(FieldPad *pad, FieldCamera *cam);
 void CamPadTurnReset(void);
 void CamApply(FieldCamera *camera);
@@ -368,12 +220,12 @@ u32 CamScrExec(u32 state, FieldCamera *camera, s32 *script) {
     }
 
     while (gCamScrWait == 0) {
-        if (*gCamScrPc == 0x1FFFF) {
+        if (*gCamScrPc == CAM_OP_END) {
             s16 kind = FieldCamGetZoomMode();
-            s32 flags = *(s32 *) (MapConfigGet() + 4);
+            s32 flags = MapConfigGet()->flags;
 
-            if (flags & 1) {
-                if (flags & 8) {
+            if (flags & MAP_CAM_OWN) {
+                if (flags & MAP_CAM_TILT) {
                     gCamTiltEnabled = 1;
                 }
             } else if (kind != 1) {
@@ -383,128 +235,127 @@ u32 CamScrExec(u32 state, FieldCamera *camera, s32 *script) {
             ret = 0;
             CamLockSet(1, 0);
             gCamScrWait = 0;
-            camera->flags |= 8;
+            camera->flags |= CAM_SMOOTH;
             gCamScrFlags &= ~0xFF;
             break;
-        } else if (*gCamScrPc == 0x1FFFE) {
+        } else if (*gCamScrPc == CAM_OP_STOP) {
             gCamScrWait = 0;
             ret = 0;
             gCamScrFlags &= ~0xFF;
             break;
-        } else if (*gCamScrPc == 0x10011) {
+        } else if (*gCamScrPc == CAM_OP_LOOK_AT) {
             CamScrSetMove(camera, 0, gCamScrPc[1]);
             CamScrSetMove(camera, 1, gCamScrPc[2]);
             CamScrSetMove(camera, 2, gCamScrPc[3]);
             gCamScrPc += 4;
-        } else if (*gCamScrPc == 0x10012) {
+        } else if (*gCamScrPc == CAM_OP_EYE) {
             CamScrSetPos(camera, 0, gCamScrPc[1]);
             CamScrSetPos(camera, 1, gCamScrPc[2]);
             CamScrSetPos(camera, 2, gCamScrPc[3]);
             gCamScrPc += 4;
-        } else if (*gCamScrPc == 0x10013) {
+        } else if (*gCamScrPc == CAM_OP_TURN) {
             CamScrSetTurn(camera, 0, gCamScrPc[1]);
             CamScrSetTurn(camera, 1, gCamScrPc[2]);
             CamScrSetTurn(camera, 2, gCamScrPc[3]);
             gCamScrPc += 4;
-        } else if (*gCamScrPc == 0x10014) {
+        } else if (*gCamScrPc == CAM_OP_LENS) {
             CamScrSetClip(camera, 0, gCamScrPc[1]);
             CamScrSetClip(camera, 1, gCamScrPc[2]);
             CamScrSetClip(camera, 2, gCamScrPc[3]);
             gCamScrPc += 4;
-        } else if (*gCamScrPc == 0x10015) {
+        } else if (*gCamScrPc == CAM_OP_ZOOM) {
             v = gCamScrPc[1];
             if (v == CAM_SCR_SAVESTART) {
-                camera->zoom = *(f32 *) &gCamScrStartZoom;
+                camera->zoom = D_248F98.zoom;
             } else if (v == CAM_SCR_SAVEMAP) {
-                camera->zoom = *(f32 *) &gCamScrMapZoom;
+                camera->zoom = D_249008.zoom;
             } else {
                 camera->zoom = CamScrArgFloat(v);
             }
             gCamScrPc += 2;
-        } else if (*gCamScrPc == 0x10021) {
+        } else if (*gCamScrPc == CAM_OP_WAIT) {
             gCamScrWait = gCamScrPc[1];
             if (gCamScrWait < 0) {
                 gCamScrWait = 0;
             }
             gCamScrPc += 2;
-        } else if (*gCamScrPc == 0x10022) {
+        } else if (*gCamScrPc == CAM_OP_FLAG) {
             EvtFlagSetByType(1, 0xF0, gCamScrPc[1]);
             gCamScrPc += 2;
-        } else if (*gCamScrPc == 0x10023) {
+        } else if (*gCamScrPc == CAM_OP_SHAKE) {
             FldMoveCmdCameraShake(gCamScrPc + 1, gCamScrPc[5], gCamScrPc[4]);
             gCamScrPc += 6;
-        } else if (*gCamScrPc == 0x10025) {
+        } else if (*gCamScrPc == CAM_OP_SHAKE_FLOAT) {
             FldMoveCmdCameraShake(gCamScrPc + 1, CamScrArgFloat(gCamScrPc[5]), CamScrArgFloat(gCamScrPc[4]));
             gCamScrPc += 6;
-        } else if (*gCamScrPc == 0x10024) {
+        } else if (*gCamScrPc == CAM_OP_PAUSE) {
             if (!(gCamScrFlags & 2)) {
-                ret = 3;
-                v = 0;          /* matching quirk: keeps the branch a branch */
+                ret = state = 3;
             }
             gCamScrPc += 1;
             break;
-        } else if (*gCamScrPc == 0x10043) {
+        } else if (*gCamScrPc == CAM_OP_MOVE_FOV) {
             CamScrPersInterpStart(&D_249208, (CamScrInterpCmd *) gCamScrPc, camera);
             gCamScrPc += 6;
-        } else if (*gCamScrPc == 0x10031) {
+        } else if (*gCamScrPc == CAM_OP_MOVE_X) {
             CamScrMoveInterpStart(&D_249078[0], 0, (CamScrInterpCmd *) gCamScrPc, camera);
             gCamScrPc += 6;
-        } else if (*gCamScrPc == 0x10032) {
-            CamScrMoveInterpStart(&D_2490A0, 1, (CamScrInterpCmd *) gCamScrPc, camera);
+        } else if (*gCamScrPc == CAM_OP_MOVE_Y) {
+            CamScrMoveInterpStart(&D_249078[1], 1, (CamScrInterpCmd *) gCamScrPc, camera);
             gCamScrPc += 6;
-        } else if (*gCamScrPc == 0x10033) {
-            CamScrMoveInterpStart(&D_2490C8, 2, (CamScrInterpCmd *) gCamScrPc, camera);
+        } else if (*gCamScrPc == CAM_OP_MOVE_Z) {
+            CamScrMoveInterpStart(&D_249078[2], 2, (CamScrInterpCmd *) gCamScrPc, camera);
             gCamScrPc += 6;
-        } else if (*gCamScrPc == 0x10034) {
+        } else if (*gCamScrPc == CAM_OP_MOVE_PITCH) {
             CamScrTurnInterpStart(&D_2490F0[0], 0, (CamScrInterpCmd *) gCamScrPc, camera);
             gCamScrPc += 7;
-        } else if (*gCamScrPc == 0x10035) {
-            CamScrTurnInterpStart(&D_249118, 1, (CamScrInterpCmd *) gCamScrPc, camera);
+        } else if (*gCamScrPc == CAM_OP_MOVE_YAW) {
+            CamScrTurnInterpStart(&D_2490F0[1], 1, (CamScrInterpCmd *) gCamScrPc, camera);
             gCamScrPc += 7;
-        } else if (*gCamScrPc == 0x10036) {
-            CamScrTurnInterpStart(&D_249140, 2, (CamScrInterpCmd *) gCamScrPc, camera);
+        } else if (*gCamScrPc == CAM_OP_MOVE_ROLL) {
+            CamScrTurnInterpStart(&D_2490F0[2], 2, (CamScrInterpCmd *) gCamScrPc, camera);
             gCamScrPc += 7;
-        } else if (*gCamScrPc == 0x10037) {
+        } else if (*gCamScrPc == CAM_OP_MOVE_ZOOM) {
             CamScrZoomInterpStart(&D_249168, (CamScrInterpCmd *) gCamScrPc, camera);
             gCamScrPc += 6;
-        } else if (*gCamScrPc == 0x10051) {
+        } else if (*gCamScrPc == CAM_OP_MOVE_EYE_X) {
             CamScrPosInterpStart(&D_249190[0], 0, (CamScrInterpCmd *) gCamScrPc, camera);
             gCamScrPc += 6;
-        } else if (*gCamScrPc == 0x10052) {
-            CamScrPosInterpStart(&D_2491B8, 1, (CamScrInterpCmd *) gCamScrPc, camera);
+        } else if (*gCamScrPc == CAM_OP_MOVE_EYE_Y) {
+            CamScrPosInterpStart(&D_249190[1], 1, (CamScrInterpCmd *) gCamScrPc, camera);
             gCamScrPc += 6;
-        } else if (*gCamScrPc == 0x10053) {
-            CamScrPosInterpStart(&D_2491E0, 2, (CamScrInterpCmd *) gCamScrPc, camera);
+        } else if (*gCamScrPc == CAM_OP_MOVE_EYE_Z) {
+            CamScrPosInterpStart(&D_249190[2], 2, (CamScrInterpCmd *) gCamScrPc, camera);
             gCamScrPc += 6;
-        } else if (*gCamScrPc == 0x10054) {
+        } else if (*gCamScrPc == CAM_OP_MOVE_DIST) {
             CamScrLengthInterpStart(&D_249230, (CamScrInterpCmd *) gCamScrPc, camera);
             gCamScrPc += 6;
-        } else if (*gCamScrPc == 0x10061) {
+        } else if (*gCamScrPc == CAM_OP_PATH) {
             SetPath(&D_249258);
-        } else if (*gCamScrPc == 0x10062) {
+        } else if (*gCamScrPc == CAM_OP_EYE_PATH) {
             SetPath(&D_249278);
-        } else if (*gCamScrPc == 0x10046) {
+        } else if (*gCamScrPc == CAM_OP_EYE_SET) {
             if (gCamScrPc[1] == 0) {
-                camera->flags &= ~2;
+                camera->flags &= ~CAM_EYE_SET;
             } else {
-                camera->flags |= 2;
+                camera->flags |= CAM_EYE_SET;
             }
             gCamScrPc += 2;
-        } else if (*gCamScrPc == 0x10047) {
+        } else if (*gCamScrPc == CAM_OP_TILT) {
             if (gCamScrPc[1] == 0) {
                 gCamTiltEnabled = 0;
             } else {
                 gCamTiltEnabled = 1;
             }
             gCamScrPc += 2;
-        } else if (*gCamScrPc == 0x10048) {
-            f32 height = CamScrArgFloat(gCamScrPc[1]);
-            u8 *room = MapConfigGet();
+        } else if (*gCamScrPc == CAM_OP_YAW_ONLY) {
+            f32 yaw = CamScrArgFloat(gCamScrPc[1]);
+            MapConfig *map = MapConfigGet();
 
-            *(f32 *) (room + 0x10) = height;
-            *(f32 *) (room + 0x14) = height;
+            map->yawLimit[0] = yaw;
+            map->yawLimit[1] = yaw;
             gCamScrPc += 2;
-        } else if (*gCamScrPc == 0x10001) {
+        } else if (*gCamScrPc == CAM_OP_NOP) {
             gCamScrPc += 1;
         } else {
             camera->flags = 0;
@@ -572,7 +423,7 @@ u32 CamScrExec(u32 state, FieldCamera *camera, s32 *script) {
             }
         }
         if (D_249278.active) {
-            /* the original tests the other path's type here */
+            /* the type is the other path's, which looks unintended */
             if (D_249258.type == 0) {
                 camera->eye[0] = mapPathWork->small[D_249278.idx].x[D_249278.frame] + D_249278.x;
                 camera->eye[1] = mapPathWork->small[D_249278.idx].y[D_249278.frame] + D_249278.y;
@@ -595,8 +446,8 @@ u32 CamScrExec(u32 state, FieldCamera *camera, s32 *script) {
     return ret;
 }
 
-f32 CamScrArgFloat(s32 arg0) {
-    return (*(f32 *)&arg0);
+f32 CamScrArgFloat(s32 word) {
+    return (*(f32 *) &word);
 }
 
 void CamScrSetMove(FieldCamera *camera, s32 axis, s32 value) {
@@ -662,25 +513,25 @@ void CamScrSetTurn(FieldCamera *camera, s32 axis, s32 value) {
     if (value == CAM_SCR_SAVESTART) {
         switch (axis) {
         case 0:
-            camera->pitch = gCamScrStartPitch;
+            camera->pitch = D_248F98.pitch;
             break;
         case 1:
-            camera->yaw = gCamScrStartYaw;
+            camera->yaw = D_248F98.yaw;
             break;
         case 2:
-            camera->roll = gCamScrStartRoll;
+            camera->roll = D_248F98.roll;
             break;
         }
     } else if (value == CAM_SCR_SAVEMAP) {
         switch (axis) {
         case 0:
-            camera->pitch = gCamScrMapPitch;
+            camera->pitch = D_249008.pitch;
             break;
         case 1:
-            camera->yaw = gCamScrMapYaw;
+            camera->yaw = D_249008.yaw;
             break;
         case 2:
-            camera->roll = gCamScrMapRoll;
+            camera->roll = D_249008.roll;
             break;
         }
     } else {
@@ -707,19 +558,19 @@ void CamScrSetClip(FieldCamera *camera, s32 axis, s32 value) {
     if (value == CAM_SCR_SAVESTART) {
         switch (axis) {
         case 1:
-            camera->clipNear = gCamScrStartClipNear;
+            camera->clipNear = D_248F98.clipNear;
             break;
         case 2:
-            camera->clipFar = gCamScrStartClipFar;
+            camera->clipFar = D_248F98.clipFar;
             break;
         }
     } else if (value == CAM_SCR_SAVEMAP) {
         switch (axis) {
         case 1:
-            camera->clipNear = gCamScrMapClipNear;
+            camera->clipNear = D_249008.clipNear;
             break;
         case 2:
-            camera->clipFar = gCamScrMapClipFar;
+            camera->clipFar = D_249008.clipFar;
             break;
         }
     } else {
@@ -739,7 +590,7 @@ void CamScrSetClip(FieldCamera *camera, s32 axis, s32 value) {
 
 /* Sets up one axis of a scripted move of the look-at point. */
 void CamScrMoveInterpStart(CamScrInterp *tween, s32 axis, CamScrInterpCmd *cmd, FieldCamera *camera) {
-    Vec other;
+    f32 other[3];
 
     if (cmd->from == CAM_SCR_KEEP) {
         switch (axis) {
@@ -757,16 +608,16 @@ void CamScrMoveInterpStart(CamScrInterp *tween, s32 axis, CamScrInterpCmd *cmd, 
         tween->start = CamScrArgFloat(cmd->from);
     }
     if (cmd->to == CAM_SCR_PLAYER) {
-        ObjGetPositionCam(((Actor * (*)(s32)) PartyMemberGet)(0)->object, &other);
+        ObjGetPositionCam(PartyMemberGet(0)->model, other);
         switch (axis) {
         case 0:
-            tween->end = other.x;
+            tween->end = other[0];
             break;
         case 1:
-            tween->end = other.y + 180.0;
+            tween->end = other[1] + 180.0;
             break;
         case 2:
-            tween->end = other.z;
+            tween->end = other[2];
             break;
         }
     } else {
@@ -808,25 +659,25 @@ void CamScrTurnInterpStart(CamScrInterp *tween, s32 axis, CamScrInterpCmd *cmd, 
     if (cmd->to == CAM_SCR_SAVESTART) {
         switch (axis) {
         case 0:
-            tween->end = gCamScrStartPitch * 360.0 / 65536.0;
+            tween->end = D_248F98.pitch * 360.0 / 65536.0;
             break;
         case 1:
-            tween->end = gCamScrStartYaw * 360.0 / 65536.0;
+            tween->end = D_248F98.yaw * 360.0 / 65536.0;
             break;
         case 2:
-            tween->end = gCamScrStartRoll * 360.0 / 65536.0;
+            tween->end = D_248F98.roll * 360.0 / 65536.0;
             break;
         }
     } else if (cmd->to == CAM_SCR_SAVEMAP) {
         switch (axis) {
         case 0:
-            tween->end = gCamScrMapPitch * 360.0 / 65536.0;
+            tween->end = D_249008.pitch * 360.0 / 65536.0;
             break;
         case 1:
-            tween->end = gCamScrMapYaw * 360.0 / 65536.0;
+            tween->end = D_249008.yaw * 360.0 / 65536.0;
             break;
         case 2:
-            tween->end = gCamScrMapRoll * 360.0 / 65536.0;
+            tween->end = D_249008.roll * 360.0 / 65536.0;
             break;
         }
     } else {
@@ -876,9 +727,9 @@ void CamScrZoomInterpStart(CamScrInterp *tween, CamScrInterpCmd *cmd, FieldCamer
         tween->start = CamScrArgFloat(cmd->from);
     }
     if (cmd->to == CAM_SCR_SAVESTART) {
-        tween->end = (*(f32 *) &gCamScrStartZoom);
+        tween->end = D_248F98.zoom;
     } else if (cmd->to == CAM_SCR_SAVEMAP) {
-        tween->end = (*(f32 *) &gCamScrMapZoom);
+        tween->end = D_249008.zoom;
     } else {
         tween->end = CamScrArgFloat(cmd->to);
     }
@@ -894,7 +745,7 @@ void CamScrZoomInterpStart(CamScrInterp *tween, CamScrInterpCmd *cmd, FieldCamer
 
 /* Sets up one axis of a scripted move of the eye. */
 void CamScrPosInterpStart(CamScrInterp *tween, s32 axis, CamScrInterpCmd *cmd, FieldCamera *camera) {
-    Vec other;
+    f32 other[3];
 
     if (cmd->from == CAM_SCR_KEEP) {
         switch (axis) {
@@ -912,16 +763,16 @@ void CamScrPosInterpStart(CamScrInterp *tween, s32 axis, CamScrInterpCmd *cmd, F
         tween->start = CamScrArgFloat(cmd->from);
     }
     if (cmd->to == CAM_SCR_PLAYER) {
-        ObjGetPositionCam(((Actor * (*)(s32)) PartyMemberGet)(0)->object, &other);
+        ObjGetPositionCam(PartyMemberGet(0)->model, other);
         switch (axis) {
         case 0:
-            tween->end = other.x;
+            tween->end = other[0];
             break;
         case 1:
-            tween->end = other.y + 180.0;
+            tween->end = other[1] + 180.0;
             break;
         case 2:
-            tween->end = other.z;
+            tween->end = other[2];
             break;
         }
     } else {
@@ -962,9 +813,9 @@ void CamScrLengthInterpStart(CamScrInterp *tween, CamScrInterpCmd *cmd, FieldCam
         tween->start = CamScrArgFloat(cmd->from);
     }
     if (cmd->to == CAM_SCR_SAVESTART) {
-        tween->end = gCamScrStartDist;
+        tween->end = D_248F98.dist;
     } else if (cmd->to == CAM_SCR_SAVEMAP) {
-        tween->end = gCamScrMapDist;
+        tween->end = D_249008.dist;
     } else {
         tween->end = CamScrArgFloat(cmd->to);
     }
@@ -1021,53 +872,53 @@ void CamSetFov(FieldCamera *cam, f32 degrees) {
         degrees = 140.0f;
     }
     angle = (degrees * 65536.0) / 360.0;
-    width = gFieldDisplay.width * 0.5f;
-    distance = gFieldDisplay.distance;
+    width = gFieldDisplay.screen.w * 0.5f;
+    distance = gFieldDisplay.screen.dist;
     value = cam->dist;
-    width *= ((f32 (*)(s32)) (*((s32 *) 0x100A60)))(0x4000 - (angle >> 1));
+    width *= SLOT_AS_INT(njTan)(0x4000 - (angle >> 1));
     cam->fov = angle;
     value = (value / distance) * width;
-    gFieldDisplay.distance = width;
+    gFieldDisplay.screen.dist = width;
     cam->dist = value;
-    ((void (*)(s32)) (*((s32 *) 0x1009EC)))(angle);
-    ((void (*)(s32 *, s32)) (*((s32 *) 0x100960)))((s32 *) cam->eye, angle);
+    SLOT_AS_INT(func_0025D020)(angle);
+    SLOT_AS_INT(njSetCameraAngle)(cam->eye, angle);
 }
 
-void CamScrPathStart(CamScrPath *arg0, s16 arg1) {
+void CamScrPathStart(CamScrPath *path, s16 id) {
     s32 i;
     s32 found;
     s32 r;
 
     found = -1;
     for (i = 0; i < fldPathCount; i++) {
-        if (fldPathTable[i].id == arg1) {
+        if (fldPathTable[i].id == id) {
             found = i;
             break;
         }
     }
     if (found < 0 || (r = MapPathBuild(&fldPathTable[found])) < 0) {
-        arg0->active = 0;
+        path->active = 0;
         return;
     }
     if (r & 0x10000) {
-        arg0->type = 1;
+        path->type = 1;
         r &= 0xFF;
-        arg0->idx = r;
-        arg0->count = mapPathWork->bigUsed[r];
+        path->idx = r;
+        path->count = mapPathWork->bigUsed[r];
     } else {
-        arg0->type = 0;
+        path->type = 0;
         r &= 0xFF;
-        arg0->idx = r;
-        arg0->count = mapPathWork->smallUsed[r];
+        path->idx = r;
+        path->count = mapPathWork->smallUsed[r];
     }
-    arg0->frame = 0;
-    arg0->active = 1;
+    path->frame = 0;
+    path->active = 1;
 }
 
-void CamScrSaveCamera(s32 arg0) {
+void CamScrSaveCamera(s32 which) {
     FieldCamera *dst;
 
-    switch (arg0) {
+    switch (which) {
     case 0:
         dst = &D_248F98;
         break;
@@ -1102,23 +953,23 @@ f32 CamAngleWrap180(f32 a) {
     return a;
 }
 
-void CamScrReset(void *arg0) {
+void CamScrReset(FieldCamera *camera) {
     s32 i;
 
     CamScrSaveCamera(0);
     for (i = 0; i < 3; i++) {
-        (*(S2126F0List *) &D_249078).entries[i].unk0 = 0;
-        (*(S2126F0List *) &D_2490F0).entries[i].unk0 = 0;
-        (*(S2126F0List *) &D_249190).entries[i].unk0 = 0;
-        (*(S2126F0B *) &D_249168).unk18 = 0;
-        (*(S2126F0B *) &D_249208).unk18 = 0;
-        (*(S2126F0B *) &D_249230).unk18 = 0;
-        (*(S2126F0A *) &D_249258).unk14 = 0;
-        (*(S2126F0A *) &D_249278).unk14 = 0;
+        D_249078[i].active = 0;
+        D_2490F0[i].active = 0;
+        D_249190[i].active = 0;
+        D_249168.active = 0;
+        D_249208.active = 0;
+        D_249230.active = 0;
+        D_249258.active = 0;
+        D_249278.active = 0;
     }
     CamLockSet(0, 1);
     CamLockSet(1, 1);
-    *(u16 *) arg0 &= ~8;
+    camera->flags &= ~CAM_SMOOTH;
     gCamTiltEnabled = 0;
 }
 
@@ -1127,8 +978,8 @@ s32 CamLockGet(void) {
 }
 
 void CamFieldInit(void) {
-    (*(void (**)(f32 *))njInitCameraSlot)(camField.eye);
-    camField.flags = 8;
+    njInitCamera(camField.eye);
+    camField.flags = CAM_SMOOTH;
     camField.eye[2] = 2400.0f;
     camField.pitch = gCamPitchLow;
     camField.zoom = 1.0f;
@@ -1141,42 +992,45 @@ void CamFieldInit(void) {
     camField.shake[0] = 0;
     camField.shake[1] = 0;
     camField.shake[2] = 0;
-    (*(S239E282 *) &gFieldDisplay).state = gCamDefaultScreen;
-    (*(S239E282 *) &gFieldDisplay).state.distance = CamFovDistance(camField.fov);
-    (*(void (**)(S23AEE0 *))njSetScreenSlot)(&(*(S239E282 *) &gFieldDisplay).state);
+    gFieldDisplay.screen = gCamDefaultScreen;
+    gFieldDisplay.screen.dist = CamFovDistance(camField.fov);
+    njSetScreen(&gFieldDisplay.screen);
     njSetCameraDepth(camField.eye, -350.0f, -60000.0f);
     CamApply(&camField);
     gCamEntryYawOffset = 0;
 }
 
+/* sets the camera up for a map that has loaded, from its settings and its entrance */
 void CamRoomInit(void) {
-    S212908Room *room;
+    MapConfig *map;
     FieldCamera *camera;
-    s32 *target;
-    u8 *save;
+    void *view;
+    SaveFile *args;
     s32 saved[3];
-    u32 kind;
-    u8 *extra;
-    save = gFieldArgData;
-    room = ((S212908Room * (*)(void)) MapConfigGet)();
+    u32 mode;
+    EntryPoint *entrance;
+
+    args = gFieldArgData;
+    map = MapConfigGet();
     if (gFieldProgramArg & 1) {
-        saved[0] = *((s32 *) (save + 0x6C));
-        saved[1] = *((s32 *) (save + 0x70));
-        saved[2] = *((s32 *) (save + 0x74));
+        saved[0] = args->pitch;
+        saved[1] = args->yaw;
+        saved[2] = args->roll;
     }
     camera = CamGet();
-    target = (s32 *) camera->eye;
-    njInitCamera(target);
-    kind = FieldCamGetZoomMode();
-    if (kind < 5) {
-        S212908Preset *preset = (S212908Preset *) (&gCamZoomPresets[kind * 5]);
-        camera->dist = preset->unk0;
-        gCamPitchLow = (preset->pitch * 65536.0) / 360.0;
-        gCamPitchHigh = (preset->yaw * 65536.0) / 360.0;
-        (*((void (**)(s32 *, s32)) njSetCameraAngleSlot))(target, (s32) ((preset->roll * 65536.0) / 360.0));
-        (*(u8 *) &gCamTiltEnabled) = preset->flags & 1;
+    view = camera->eye;
+    njInitCamera(view);
+    mode = FieldCamGetZoomMode();
+    if (mode < 5) {
+        CamPreset *preset = &gCamZoomPresets[mode];
+
+        camera->dist = preset->dist;
+        gCamPitchLow = (preset->pitchLow * 65536.0) / 360.0;
+        gCamPitchHigh = (preset->pitchHigh * 65536.0) / 360.0;
+        njSetCameraAngle(view, (s32) ((preset->fov * 65536.0) / 360.0));
+        gCamTiltEnabled = preset->tilt & 1;
     }
-    camera->flags = 8;
+    camera->flags = CAM_SMOOTH;
     camera->eye[2] = 2400.0f;
     camera->pitch = gCamPitchLow;
     camera->zoom = 1.0f;
@@ -1186,33 +1040,33 @@ void CamRoomInit(void) {
     camera->lookAt[1] = 0;
     camera->lookAt[2] = 0;
     camera->yaw = 0;
-    ((S212908Block *) ((u8 *) &gFieldDisplay))->u.copy = *((S212908Copy *) ((u8 *) &gCamDefaultScreen));
-    *(f32 *) (((u8 *) &gFieldDisplay) + 4) = CamFovDistance(camera->fov);
-    if (room->flags & 1) {
-        gCamPitchLow = (room->pitch * 65536.0) / 360.0;
-        gCamPitchHigh = ((room->pitch + 6.0f) * 65536.0) / 360.0;
-        (*((void (**)(s32 *, s32)) njSetCameraAngleSlot))(target, 0xE38);
-        CamSetFov(camera, room->distance);
+    gFieldDisplay.screen = gCamDefaultScreen;
+    gFieldDisplay.screen.dist = CamFovDistance(camera->fov);
+    if (map->flags & MAP_CAM_OWN) {
+        gCamPitchLow = (map->camPitch * 65536.0) / 360.0;
+        gCamPitchHigh = ((map->camPitch + 6.0f) * 65536.0) / 360.0;
+        njSetCameraAngle(view, 0xE38);
+        CamSetFov(camera, map->camFov);
         camera->pitch = gCamPitchLow;
-        camera->yaw = (room->yaw * 65536.0) / 360.0;
-        camera->zoom = room->roll;
-        if (room->flags & 8) {
-            (*(u8 *) &gCamTiltEnabled) = 1;
+        camera->yaw = (map->camYaw * 65536.0) / 360.0;
+        camera->zoom = map->camZoom;
+        if (map->flags & MAP_CAM_TILT) {
+            gCamTiltEnabled = 1;
         } else {
-            (*(u8 *) &gCamTiltEnabled) = 0;
+            gCamTiltEnabled = 0;
         }
     } else {
-        camera->yaw = (((*(f32 *) &gCamEntryYawOffset) + room->turn) * 65536.0) / 360.0;
+        camera->yaw = ((gCamEntryYawOffset + map->yaw) * 65536.0) / 360.0;
     }
-    (*((void (**)(f32 *)) njSetScreenSlot))(&gCamScreen);
-    (*((void (**)(s32 *, f32, f32)) njSetCameraDepthSlot))(target, -350.0f, -60000.0f);
+    njSetScreen(&gFieldDisplay.screen);
+    njSetCameraDepth(view, -350.0f, -60000.0f);
     camera->shake[0] = 0;
     camera->shake[1] = 0;
     camera->shake[2] = 0;
     CamApply(camera);
-    extra = MapEntranceGetCurrent();
-    if ((extra != 0) && (!((*((u16 *) (extra + 2))) & 1))) {
-        camera->yaw = ((*((f32 *) (extra + 0x10))) * 65536.0) / 360.0;
+    entrance = MapEntranceGetCurrent();
+    if (entrance != NULL && !(entrance->flags & 1)) {
+        camera->yaw = (entrance->camYaw * 65536.0) / 360.0;
     }
     if (gFieldProgramArg & 1) {
         camera->pitch = saved[0];
@@ -1229,7 +1083,7 @@ void CamRoomInit(void) {
 }
 
 void CamPadTurnUpdate(void) {
-    if (!(camField.flags & 1)) {
+    if (!(camField.flags & CAM_NO_PAD)) {
         CamPadTurn(gFieldPad, &camField);
     }
 }
@@ -1238,33 +1092,33 @@ FieldCamera *CamGet(void) {
     return &camField;
 }
 
-void CamLockSet(s32 arg0, s32 arg1) {
-    if (arg1 != 0) {
-        gCamLockFlags |= 1 << arg0;
-        return;
+void CamLockSet(s32 bit, s32 on) {
+    if (on != 0) {
+        gCamLockFlags |= 1 << bit;
+    } else {
+        gCamLockFlags &= ~(1 << bit);
     }
-    gCamLockFlags = (s32) (gCamLockFlags & (~(1 << arg0)));
 }
 
 void CamFollowLeader(void) {
     FieldCamera *camera;
-    f32 *angles;
+    f32 *pos;
 
     camera = CamGet();
     if (!(gCamLockFlags & 1)) {
-        angles = PartyLeaderGetPosition();
-        camera->lookAt[0] = angles[0];
-        camera->lookAt[1] = angles[1] + 180.0f;
-        camera->lookAt[2] = angles[2];
+        pos = PartyLeaderGetPosition();
+        camera->lookAt[0] = pos[0];
+        camera->lookAt[1] = pos[1] + 180.0f;
+        camera->lookAt[2] = pos[2];
     }
 }
 
-u8 *CamGetEye(void) {
-    return gCamFieldEye;
+f32 *CamGetEye(void) {
+    return camField.eye;
 }
 
-u8 *CamGetDir(void) {
-    return D_00239DC8;
+f32 *CamGetDir(void) {
+    return camField.dir;
 }
 
 void CamPadZoom(FieldPad *pad, FieldCamera *camera) {
@@ -1285,11 +1139,11 @@ void CamPadZoom(FieldPad *pad, FieldCamera *camera) {
     }
 }
 
-f32 CamFovDistance(s32 arg0) {
-    f32 temp_f20;
+/* how far the screen is for a field of view */
+f32 CamFovDistance(s32 fov) {
+    f32 half = gFieldDisplay.screen.w * 0.5f;
 
-    temp_f20 = gCamScreenWidth * 0.5f;
-    return temp_f20 * njTan(0x4000 - (arg0 >> 1));
+    return half * njTan(0x4000 - (fov >> 1));
 }
 
 void CamPadTiltStart(FieldPad *pad, FieldCamera *camera) {
@@ -1331,7 +1185,7 @@ void CamPadTurn(FieldPad *pad, FieldCamera *cam) {
     limit = CamEdgeFade();
     speed = gCamTurnSpeed * limit;
     if ((gCamTurnTriggerL * decay) > ((f32) pad->triggerL)) {
-        t = PadPressureRatio(__fixunssfsi(gCamTurnTriggerL));
+        t = PadPressureRatio((u32) gCamTurnTriggerL);
         angle += (t * t) * speed;
         gCamTurnTriggerL *= decay;
         if (gCamTurnTriggerL < 10.0f) {
@@ -1344,7 +1198,7 @@ void CamPadTurn(FieldPad *pad, FieldCamera *cam) {
         gCamTurnTriggerL = pad->triggerL;
     }
     if (((f32) pad->triggerR) < (gCamTurnTriggerR * decay)) {
-        t = PadPressureRatio(__fixunssfsi(gCamTurnTriggerR));
+        t = PadPressureRatio((u32) gCamTurnTriggerR);
         angle -= (t * t) * speed;
         gCamTurnTriggerR *= decay;
         if (gCamTurnTriggerR < 10.0f) {
@@ -1360,8 +1214,8 @@ void CamPadTurn(FieldPad *pad, FieldCamera *cam) {
 }
 
 void CamPadTurnReset(void) {
-    (*(s32 *) &gCamTurnTriggerL) = 0;
-    (*(s32 *) &gCamTurnTriggerR) = 0;
+    gCamTurnTriggerL = 0;
+    gCamTurnTriggerR = 0;
 }
 
 void CamPadTilt(FieldPad *pad, FieldCamera *camera) {
@@ -1422,7 +1276,7 @@ void CamMatrixStackInit(void) {
  */
 void CamApply(FieldCamera *camera) {
     CameraView *view = (CameraView *) camera->eye;
-    Screen *screen;
+    NJS_SCREEN *screen;
     f32 x, y, z, dist;
     f32 dx, dy, dz, length, flat, inv, c, c2;
     NJS_MATRIX unused[2];
@@ -1441,7 +1295,7 @@ void CamApply(FieldCamera *camera) {
     z = camera->lookAt[2];
     dist = camera->dist;
     pitch = camera->pitch;
-    if (camera->flags & 8) {
+    if (camera->flags & CAM_SMOOTH) {
         double change;
         f32 lastX = gCamLastLookAtX; /* not used, but the disc's code has taken its address */
         f32 lastY = gCamLastLookAtY;
@@ -1459,12 +1313,12 @@ void CamApply(FieldCamera *camera) {
             gCamLastLookAtZ = z;
         }
     }
-    if (!(camera->flags & 2)) {
+    if (!(camera->flags & CAM_EYE_SET)) {
         view->eye.x = gCamForward.x * njCos(pitch & 0xFFFF) * dist + x;
         view->eye.y = njSin(pitch) * dist + y;
         view->eye.z = gCamForward.z * njCos(pitch) * dist + z;
     }
-    if (!(camera->flags & 4)) {
+    if (!(camera->flags & CAM_DIR_SET)) {
         dx = x - view->eye.x;
         dy = y - view->eye.y;
         dz = z - view->eye.z;
@@ -1516,21 +1370,21 @@ void CamApply(FieldCamera *camera) {
     gCamShakenView.eye.y += camera->shake[1];
     gCamShakenView.eye.z += camera->shake[2];
     (*(void (**)(CameraView *)) njSetCameraSlot)(&gCamShakenView);
-    (*(Screen *) &gCamDefaultScreen) = (*(FieldScreen *) &gFieldDisplay).base;
-    (*(void (**)(Screen *)) njSetScreenSlot)((Screen *) &gCamDefaultScreen);
-    screen = &(*(FieldScreen *) &gFieldDisplay).zoomed;
-    if (camera->flags & 0x10) {
-        njSetAspect(camera->zoom, camera->zoom * (*(FieldScreen *) &gFieldDisplay).aspect);
-        (*(FieldScreen *) &gFieldDisplay).zoomed.dist = (*(FieldScreen *) &gFieldDisplay).base.dist;
+    gCamDefaultScreen = gFieldDisplay.screen;
+    njSetScreen(&gCamDefaultScreen);
+    screen = &gFieldDisplay.zoomed;
+    if (camera->flags & CAM_ASPECT) {
+        njSetAspect(camera->zoom, camera->zoom * gFieldDisplay.aspect);
+        gFieldDisplay.zoomed.dist = gFieldDisplay.screen.dist;
     } else {
-        njSetAspect(1.0f, (*(FieldScreen *) &gFieldDisplay).aspect);
-        (*(FieldScreen *) &gFieldDisplay).zoomed.dist = camera->zoom * (*(FieldScreen *) &gFieldDisplay).base.dist;
+        njSetAspect(1.0f, gFieldDisplay.aspect);
+        gFieldDisplay.zoomed.dist = camera->zoom * gFieldDisplay.screen.dist;
     }
-    screen->width = (*(Screen *) &gCamDefaultScreen).width;
-    screen->height = (*(Screen *) &gCamDefaultScreen).height;
-    screen->centreX = (*(Screen *) &gCamDefaultScreen).centreX;
-    screen->centreY = (*(Screen *) &gCamDefaultScreen).centreY;
-    (*(void (**)(f32)) njSetScreenDistSlot)(screen->dist);
+    screen->w = gCamDefaultScreen.w;
+    screen->h = gCamDefaultScreen.h;
+    screen->cx = gCamDefaultScreen.cx;
+    screen->cy = gCamDefaultScreen.cy;
+    njSetScreenDist(screen->dist);
     gCamLastLookAtX = x;
     gCamLastLookAtY = y;
     gCamLastLookAtZ = z;
@@ -1538,11 +1392,11 @@ void CamApply(FieldCamera *camera) {
     NO_TAIL_CALL();
 }
 
-void CamSetScreenScaled(S249298 *src, f32 scale) {
+void CamSetScreenScaled(NJS_SCREEN *src, f32 scale) {
     gCamScaledScreen = *src;
-    gCamZoom = scale;
-    gCamScaledScreen.unk4 *= scale;
-    (*(void (**)(S249298 *))njSetScreenSlot)(&gCamScaledScreen);
+    camField.zoom = scale;
+    gCamScaledScreen.w *= scale;
+    njSetScreen(&gCamScaledScreen);
 }
 
 void CamZoomStep(FieldCamera *camera) {
@@ -1611,47 +1465,48 @@ void CamUpdate(void) {
     }
 }
 
-void CamScrStart(s32 arg0) {
+void CamScrStart(s32 script) {
     camScrState = 1;
-    gCamScrStartId = arg0;
+    gCamScrStartId = script;
 }
 
-void CamScrSetTable(s32 arg0) {
-    camScrTable = arg0;
+void CamScrSetTable(CamScrTable *table) {
+    camScrTable = table;
 }
 
+/* the same from a second table, whose place the first word gives, in words */
 u8 *CamScrTableEntry(s32 index) {
-    s32 *base = (*(s32 * *) &camScrTable);
-    s32 *table = base + base[0];
-    s32 *p = table + 1;
+    s32 *base = (s32 *) camScrTable;
+    s32 *table = base + base[0] + 1; /* a count, then offsets as in CamScrTable */
+    s32 *entry;
 
-    if (p[0] < index) {
-        return 0;
+    if (table[0] < index) {
+        return NULL;
     }
     if (index < 0) {
-        return 0;
+        return NULL;
     }
-    {
-        s32 *e = &p[index];
-        return (u8 *) base + e[1];
-    }
+    entry = &table[index];
+    return (u8 *) base + entry[1];
 }
 
-void *CamScrGet(s32 arg0) {
-    CamScrTable *t = (*(CamScrTable * *) &camScrTable);
+/* the camera script of a number; NULL when there is none */
+void *CamScrGet(s32 index) {
+    CamScrTable *table = camScrTable;
+    /* matching quirk: a copy of the pointer that the compiler does not see through;
+     * a plain copy, an s32 or u8 pointer and an inline function lose it */
+    CamScrTable *copy = (CamScrTable *) ((u8 *) table + index - index);
 
-    CamScrTable *q = (CamScrTable *)((u8 *)t + arg0 - arg0);
-
-    if (t == ((void *)0)) {
-        return ((void *)0);
+    if (table == NULL) {
+        return NULL;
     }
-    if (arg0 >= t->count) {
-        return ((void *)0);
+    if (index >= table->count) {
+        return NULL;
     }
-    if (arg0 < 0) {
-        return ((void *)0);
+    if (index < 0) {
+        return NULL;
     }
-    return (u8 *)t + q->offs[arg0];
+    return (u8 *) table + copy->offs[index];
 }
 
 void CamScrUpdate(void) {
@@ -1662,7 +1517,7 @@ void CamScrUpdate(void) {
         return;
     case 2:
         EvtSystemFlagSet(0x18, 1, 0);
-        camScrState = CamScrExec(camScrState, (u8 *)&camField, 0);
+        camScrState = CamScrExec(camScrState, &camField, 0);
         break;
     case 1:
         EvtSystemFlagSet(0x18, 0, 1);
@@ -1670,13 +1525,13 @@ void CamScrUpdate(void) {
         {
             void *script = CamScrGet(gCamScrStartId);
 
-            camScrState = CamScrExec(camScrState, (u8 *)&camField, script);
+            camScrState = CamScrExec(camScrState, &camField, script);
         }
         break;
     case 3:
         if (ScriptFlagTestBit(0x18, 1, 0) != 0) {
             camScrState = 2;
-            camScrState = CamScrExec(2, (u8 *)&camField, 0);
+            camScrState = CamScrExec(2, &camField, 0);
         }
         break;
     case 4:
@@ -1705,26 +1560,26 @@ s32 CamScrStateGet(void) {
 
 void CamScrApplyLimits(void) {
     f32 angle;
-    S214050 *limits;
+    MapConfig *map;
 
-    if (camField.flags & 1) {
+    if (camField.flags & CAM_NO_PAD) {
         return;
     }
     angle = camField.yaw * 360.0 / 65536.0;
-    limits = ((S214050 * (*)(void)) MapConfigGet)();
-    switch (((s32 (*)(void)) FieldCamGetZoomMode)()) {
+    map = MapConfigGet();
+    switch (FieldCamGetZoomMode()) {
     case 0:
     case 2:
     case 3:
         break;
     case 1:
-        angle = limits->angle;
+        angle = map->yawLimit[0]; /* the one yaw there is */
         break;
     case 4:
         angle = CamScrClampYaw(angle);
         break;
     }
-    if (limits->flags & 0x10) {
+    if (map->flags & MAP_CAM_YAW_LIMIT) {
         angle = CamScrClampYaw(angle);
     }
     if (camScrState == 0) {
@@ -1733,21 +1588,21 @@ void CamScrApplyLimits(void) {
 }
 
 f32 CamScrClampYaw(f32 angle) {
-    S2140502 *lim = ((S2140502 * (*)(void)) MapConfigGet)();
+    MapConfig *map = MapConfigGet();
 
-    if (lim->min > lim->max) {
+    if (map->yawLimit[0] > map->yawLimit[1]) {
         if (0.0f <= angle) {
-            if (angle < lim->min) {
-                angle = lim->min;
+            if (angle < map->yawLimit[0]) {
+                angle = map->yawLimit[0];
             }
-        } else if (lim->max < angle) {
-            angle = lim->max;
+        } else if (map->yawLimit[1] < angle) {
+            angle = map->yawLimit[1];
         }
     } else {
-        if (angle < lim->min) {
-            angle = lim->min;
-        } else if (lim->max < angle) {
-            angle = lim->max;
+        if (angle < map->yawLimit[0]) {
+            angle = map->yawLimit[0];
+        } else if (map->yawLimit[1] < angle) {
+            angle = map->yawLimit[1];
         }
     }
     if (angle < 0.0f) {
@@ -1756,36 +1611,38 @@ f32 CamScrClampYaw(f32 angle) {
     return angle;
 }
 
+/* how freely the player still turns the camera the way they are turning it: from 1 to 0
+ * over the last 20 degrees before the map's limit */
 f32 CamEdgeFade(void) {
     s32 mode;
-    S2140503 *limits;
+    MapConfig *map;
     f32 angle;
     f32 edge;
     f32 over;
 
-    mode = ((s32 (*)(void)) FieldCamGetZoomMode)();
-    limits = ((S2140503 * (*)(void)) MapConfigGet)();
+    mode = FieldCamGetZoomMode();
+    map = MapConfigGet();
     angle = CamGet()->yaw * 360.0 / 65536.0;
     edge = 1.0f;
-    if (mode != 4 && !(limits->flags & 0x10)) {
+    if (mode != 4 && !(map->flags & MAP_CAM_YAW_LIMIT)) {
         return edge;
     }
     if (gFieldPad->triggerL > gFieldPad->triggerR) {
-        if (limits->max < limits->min && angle >= 0.0f) {
+        if (map->yawLimit[1] < map->yawLimit[0] && angle >= 0.0f) {
             angle -= 360.0f;
         }
-        if (angle < limits->max) {
-            over = limits->max - angle;
+        if (angle < map->yawLimit[1]) {
+            over = map->yawLimit[1] - angle;
             if (over < 20.0f) {
                 edge = over / 20.0f;
             }
         }
     } else {
-        if (limits->max < limits->min && angle < 0.0f) {
+        if (map->yawLimit[1] < map->yawLimit[0] && angle < 0.0f) {
             angle += 360.0f;
         }
-        if (angle > limits->min) {
-            over = angle - limits->min;
+        if (angle > map->yawLimit[0]) {
+            over = angle - map->yawLimit[0];
             if (over < 20.0f) {
                 edge = over / 20.0f;
             }

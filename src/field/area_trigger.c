@@ -1,6 +1,7 @@
 /* Area triggers: the boxes that start events, with this file's helpers. */
 #include "common.h"
 #include "field_parts.h"
+#include "field_matrix.h"
 #include "field_vec.h"
 #include "field_msg.h"
 #include "slots.h"
@@ -15,7 +16,6 @@ typedef struct {
     u32 frames;
 } Motion;
 
-void MtxPushMatrix(s32 matrix);
 extern s32 gBoxPushState;
 extern s32 gBoxPushFrame;
 extern FieldActorModel *gBoxPushModel;
@@ -31,9 +31,6 @@ extern Corner *gFieldWorkBuffer;
 extern Corner gAreaTriggerBoxCornersSphere[8]; /* the unit box's corners, once for each test */
 extern Corner gAreaTriggerBoxCorners[8];
 extern Corner gEvtAreaBoxCorners[8];
-extern void MtxTranslate(f32 x, f32 y, f32 z);
-extern void MtxRotateVec(s32 *rot);
-extern void MtxScaleV(f32 *scale);
 extern void MapHtaHitArea(f32 *point, void *arg1, EvtArea *thing, f32 radius);
 
 extern s32 AreaBoxCornersHit(f32 *at, EvtArea *box);
@@ -43,8 +40,6 @@ extern s32 FldObjMoveVelocity(FieldActor *o, f32 *v, s32 arg2, f32 arg3);
 extern s32 ChrMotIsEnd(FieldActorModel *model);
 extern s32 SndPlayAt(s32 voice, s32 id, f32 *pos);
 extern f32 gEvtAreaBoxNormals[6][4];
-extern void MtxTranslateVec(f32 *v);
-extern void MtxRotateVec(s32 *rot);
 
 f32 AreaTriggerBoxDistance(f32 *at, EvtArea *area, f32 reach);
 s32 AreaTriggerBoxFacing(f32 *at, EvtArea *area, f32 reach);

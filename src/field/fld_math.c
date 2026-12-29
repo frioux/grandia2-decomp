@@ -1,6 +1,7 @@
 /* Small angle and vector maths: turning about Y, yaw towards a point, rotation and direction. */
 #pragma oldas
 #include "common.h"
+#include "field_matrix.h"
 #include "slots.h"
 
 #define ASIN(x) asinf(x)
@@ -18,8 +19,6 @@ typedef struct {
     f32 z;
 } Vector;
 
-f32 VuVecDot(Vec4 *, Vec4 *);
-f32 InvSqrt(f32);
 
 /* Turns v about Y (and mirrors z). */
 void VecRotateY(f32 *v, s32 angle) {

@@ -205,7 +205,7 @@ void DebugSoundEmittersDraw(void) {
                 q++;
                 v++;
             }
-            (*((void (**)(void *, s32, s32)) njDrawPolygonSlot))(D_00246560, i, 0);
+            njDrawPolygon(D_00246560, i, 0);
             njPopMatrixEx();
             break;
         }

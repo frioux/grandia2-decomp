@@ -61,7 +61,6 @@ typedef struct {
 extern void *gBattleBuffer;
 extern s32 EvtScnrFlagGet(s32);
 extern FieldActor *PartyMemberGet(s32);
-extern MapConfig *MapConfigGet(void);
 extern PoolModel *FldTreasureModelFindById(s32);
 extern ChrMotionEntry *ChrModelFindMotion(ChrModel *, s32);
 extern s32 FldSkyParamsGet(void);
@@ -141,7 +140,6 @@ extern void OccRotToVecStub(Vec *, Vec *);
 extern void OccVecToRotStub(Vec *, Vec *);
 extern void FldMoveCmdFadeColor(s32, s32);
 extern void FieldDraw(void);
-extern s32 CamScrExec(s32, FieldCamera *, s32);
 extern void FadeSet(u32, f32);
 extern s32 gFieldBattleTransitionKind;
 extern s32 gFieldDrawSuppressed;

@@ -4,131 +4,87 @@
  */
 
 #include "common.h"
+#include "field_matrix.h"
 #include "field_parts.h"
 #include "field_msg.h"
 #include "slots.h"
 #include "field_model.h"
 #include "ninja.h"
 
-typedef struct {
-    f32 unk0;
-    f32 unk4;
-    f32 unk8;
-} S232050_arg0;
-
-typedef struct {
-    f32 x;
-    f32 y;
-    f32 z;
-} S2321D8;
-
-/* NJS_POINT3COL, with a count that no other store passes */
-typedef union {
-    s32 count;
-    f32 f;
-} PointCount;
-
+/* matching quirk: NJS_POINT3COL, with a count the compiler does not move past other stores; with the
+ * plain type none of 64 places for the stores of the count matched DbgDrawBox */
 typedef struct {
     NJS_VECTOR *p;
     NJS_COLOR *col;
     void *tex;
-    PointCount num;
+    union {
+        s32 count;
+        f32 alias;
+    } num;
 } PointList;
 
 typedef struct {
-    f32 x;
-    f32 y;
-    f32 z;
-} S232BD8Vec;
-
-typedef struct {
-    S232BD8Vec *verts;
-    s32 *colors;
-    s32 unk8;
-    s32 type;
-} S232BD8;
-
-typedef union {
-    s32 i;
-    f32 f;
-} S232BD8Color;
-
-typedef union { s32 i; f32 f; } S32Alias;
-
-typedef struct {
-    f32 x;
-    f32 y;
-    f32 z;
-} DbgVec3;
-
-typedef struct {
-    DbgVec3 *verts;
-    s32 *colors;
-    void *tex;
+    s32 unk0;
     s32 count;
-} DbgPoints;
+    s32 data[1];
+} WordList;
 
-typedef struct {
-    s32 colors[4];
-    DbgVec3 verts[4];
-} DbgTriangleWork;
-
-typedef struct {
-    u8 pad0[0x4];
-    s32 unk4;
-} S233030_arg0;
+/* the lines go through the slot table read as a word */
+#define DrawLines(list, count, mode)                                                                         \
+    ((void (*)(NJS_POINT3COL *, s32, s32)) *(s32 *) njDrawLine3DSlot)(list, count, mode)
 
 extern f32 gPartOffsetMatrix[16];
-extern void MtxSinCos(s32, f32 *, f32 *);
 extern NJS_COLOR gDbgBoxColors[8];
 extern NJS_VECTOR gDbgBoxCorners[8];
 extern NJS_VECTOR gDbgBoxPoints[8];
 extern PointList gDbgBoxLines;
-extern s32 *gFieldWorkBuffer;
+extern void *gFieldWorkBuffer;
 
 #define VEC_SUFFIX DbgDraw
 #include "field_vec_funcs.h"
 
-void VecSetDbgDraw(S232050_arg0 *arg0, f32 fparg0, f32 fparg1, f32 fparg2) {
-    arg0->unk0 = fparg0;
-    arg0->unk4 = fparg1;
-    arg0->unk8 = fparg2;
+void VecSetDbgDraw(NJS_VECTOR *v, f32 x, f32 y, f32 z) {
+    v->x = x;
+    v->y = y;
+    v->z = z;
 }
 
-void ColorSetBytesDbgDraw(u8 *arg0, u8 arg1, u8 arg2, u8 arg3, u8 arg4) {
-    arg0[3] = arg1;
-    arg0[2] = arg3;
-    arg0[1] = arg2;
-    arg0[0] = arg4;
+void ColorSetBytesDbgDraw(NJS_COLOR *color, u8 a, u8 g, u8 r, u8 b) {
+    color->argb.a = a;
+    color->argb.r = r;
+    color->argb.g = g;
+    color->argb.b = b;
 }
 
 void MemZeroDbgDraw(u8 *p, s32 size) {
-    s32 n = ((u32) p) & 3;
-    u32 *w;
+    u32 *word;
     u32 *end;
-    s32 new_var; /* matching quirk */
-    s32 words;
+    s32 n = (u32) p & 3;
+    s32 i;
+
     if (n > 0) {
-        for (new_var = 0; new_var < n; new_var++) {
-            p[new_var] = 0;
+        for (i = 0; i < n; i++) {
+            p[i] = 0;
         }
     }
     size -= n;
-    w = (u32 *) (p + n);
-    words = (new_var = size >> 2);
-    end = w + words;
-    while (w < end) {
-        *(w++) = 0;
+    word = (u32 *) (p + n);
+    i = size >> 2;
+    end = word + i;
+    while (word < end) {
+        *word++ = 0;
     }
     n = size;
     n = n & 3;
+    /* the bytes left at the end, but it clears the first ones again (looks unintended) */
     if (n > 0) {
-        for (new_var = 0; new_var < n; new_var++) {
-            p[new_var] = 0;
+        for (i = 0; i < n; i++) {
+            p[i] = 0;
         }
     }
 }
 
+/* an address of the Dreamcast's memory; nothing calls it */
 void DbgDrawMemClear(void) {
     MemZeroDbgDraw(0x8CFFF000, 0x10);
 }
@@ -141,13 +97,14 @@ void ChrModelGetPartOffset(ChrModel *model, s32 number, f32 frame, NodePose *pos
     (*(void (**)(f32 *, f32 *, f32 *)) njCalcPointSlot)(gPartOffsetMatrix, pose->pos, pose->pos);
 }
 
-void VecToAngles(S2321D8 *dir, s32 *pitch, s32 *yaw) {
+void VecToAngles(NJS_VECTOR *dir, s32 *pitch, s32 *yaw) {
     f32 v[4];
     f32 x = dir->x;
     f32 y = dir->y;
     f32 z = dir->z;
     f32 length;
 
+    /* the whole part of y, so only 1 and -1 pass (looks unintended; VecToAnglesXYZ takes y itself) */
     if ((f32)abs((s32)y) > 0.999999f) {
         *pitch = 0x4000;
         *yaw = 0;
@@ -168,13 +125,14 @@ void VecToAngles(S2321D8 *dir, s32 *pitch, s32 *yaw) {
     *pitch = (asinf(y) * 65536.0) / 6.283184;
 }
 
-void VecToAnglesDbgDraw(S2321D8 *dir, s32 *pitch, s32 *yaw) {
+void VecToAnglesDbgDraw(NJS_VECTOR *dir, s32 *pitch, s32 *yaw) {
     f32 v[4];
     f32 x = dir->x;
     f32 y = dir->y;
     f32 z = dir->z;
     f32 length;
 
+    /* the whole part of y, so only 1 and -1 pass (looks unintended; VecToAnglesXYZ takes y itself) */
     if ((f32)abs((s32)y) > 0.999999f) {
         *pitch = 0x4000;
         *yaw = 0;
@@ -316,33 +274,33 @@ void DbgDrawBox(NJS_VECTOR *center, NJS_VECTOR *size, s32 color) {
     (*(void (**)(NJS_POINT3COL *, s32, s32)) njDrawLine3DSlot)((NJS_POINT3COL *) &gDbgBoxLines, 4, 0);
 }
 
-void DbgDrawLine(S232BD8Vec *a, S232BD8Vec *b, s32 color) {
-    S232BD8 prim;
-    s32 *colors = gFieldWorkBuffer;
-    S232BD8Vec *verts = (S232BD8Vec *)(colors + 0x10);
+void DbgDrawLine(NJS_VECTOR *a, NJS_VECTOR *b, s32 color) {
+    NJS_POINT3COL line;
+    NJS_COLOR *colors = gFieldWorkBuffer;
+    NJS_VECTOR *points = (NJS_VECTOR *) (colors + 16);
 
-    prim.colors = colors;
-    prim.verts = verts;
-    verts[0].x = a->x;
-    prim.unk8 = 0;
-    verts[0].y = a->y;
-    verts[0].z = a->z;
-    ((S232BD8Color *) colors)[0].i = color;
-    verts[1].x = b->x;
-    verts[1].y = b->y;
-    verts[1].z = b->z;
-    ((S232BD8Color *) colors)[1].i = color;
-    prim.type = 2;
-    (*(void (**)(S232BD8 *, s32, s32))njDrawLine3DSlot)(&prim, 1, 0);
+    line.col = colors;
+    line.p = points;
+    points[0].x = a->x;
+    line.tex = NULL;
+    points[0].y = a->y;
+    points[0].z = a->z;
+    colors[0].color = color;
+    points[1].x = b->x;
+    points[1].y = b->y;
+    points[1].z = b->z;
+    colors[1].color = color;
+    line.num = 2;
+    (*(void (**)(NJS_POINT3COL *, s32, s32)) njDrawLine3DSlot)(&line, 1, 0);
 }
 
 /* a circle of eight lines in the ground plane */
 void DbgDrawSphere(NJS_VECTOR *center, u32 color, f32 radius) {
     NJS_POINT3COL line;
-    f32 s;
-    f32 c;
-    s32 *work = gFieldWorkBuffer;
-    NJS_COLOR *colors = (NJS_COLOR *) work;
+    f32 sine;
+    f32 cosine;
+    NJS_COLOR *work = gFieldWorkBuffer;
+    NJS_COLOR *colors = work;
     NJS_VECTOR *points = (NJS_VECTOR *) (work + 16);
     s32 i;
     s32 step = 0x10000 / 8;
@@ -351,44 +309,45 @@ void DbgDrawSphere(NJS_VECTOR *center, u32 color, f32 radius) {
     line.col = colors;
     line.tex = NULL;
     for (i = 0; i < 9; i++) {
-        MtxSinCos(i * step, &s, &c);
-        points[i].x = center->x + c * radius;
+        MtxSinCos(i * step, &sine, &cosine);
+        points[i].x = center->x + cosine * radius;
         points[i].y = center->y;
-        points[i].z = center->z + s * radius;
+        points[i].z = center->z + sine * radius;
         colors[i].color = color;
     }
     line.num = 9;
-    ((void (*)(NJS_POINT3COL *, s32, u32)) *(s32 *) njDrawLine3DSlot)(&line, 8, 2);
+    DrawLines(&line, 8, 2);
 }
 
-void DbgDrawCylinder(S232BD8Vec *center, s32 color, f32 radius, f32 height) {
-    S232BD8 prim;
-    S232BD8 spare;
-    S232BD8Vec *top;
-    S232BD8Vec *side;
-    f32 s;
-    f32 c;
-    S232BD8Vec *ring;
-    s32 *colors;
+/* two such circles and the eight lines between them */
+void DbgDrawCylinder(NJS_VECTOR *center, s32 color, f32 radius, f32 height) {
+    NJS_POINT3COL line;
+    NJS_POINT3COL spare;
+    NJS_VECTOR *top;
+    NJS_VECTOR *side;
+    f32 sine;
+    f32 cosine;
+    NJS_VECTOR *ring;
+    NJS_COLOR *colors;
     s32 i;
     s32 angle;
 
-    colors = (s32 *)gFieldWorkBuffer;
-    ring = (S232BD8Vec *)((u8 *)colors + 0x80);
-    top = (S232BD8Vec *)((u8 *)colors + 0xF8);
-    side = (S232BD8Vec *)((u8 *)colors + 0x170);
-    prim.verts = ring;
-    prim.colors = colors;
-    prim.unk8 = 0;
+    colors = gFieldWorkBuffer;
+    ring = (NJS_VECTOR *) (colors + 32);
+    top = (NJS_VECTOR *) ((u8 *) colors + 0xF8);
+    side = (NJS_VECTOR *) ((u8 *) colors + 0x170);
+    line.p = ring;
+    line.col = colors;
+    line.tex = NULL;
     angle = 0;
     for (i = 0; i < 9; i++) {
-        MtxSinCos(angle, &s, &c);
-        angle += 0x2000;
-        ring[i].x = center->x + c * radius;
+        MtxSinCos(angle, &sine, &cosine);
+        angle += 0x10000 / 8;
+        ring[i].x = center->x + cosine * radius;
         ring[i].y = center->y;
-        ring[i].z = center->z + s * radius;
-        ((S32Alias *) colors)[i * 2].i = color;
-        ((S32Alias *) colors)[i * 2 + 1].i = color;
+        ring[i].z = center->z + sine * radius;
+        colors[i * 2].color = color;
+        colors[i * 2 + 1].color = color;
         top[i].x = ring[i].x;
         top[i].y = ring[i].y + height;
         top[i].z = ring[i].z;
@@ -399,45 +358,52 @@ void DbgDrawCylinder(S232BD8Vec *center, s32 color, f32 radius, f32 height) {
         side[i * 2].z = ring[i].z;
         side[i * 2 + 1].z = top[i].z;
     }
-    prim.type = 9;
-    ((void (*)(S232BD8 *, s32, s32)) *(s32 *) njDrawLine3DSlot)(&prim, 8, 2);
-    prim.verts = top;
-    spare.type = 9;
-    ((void (*)(S232BD8 *, s32, s32)) *(s32 *) njDrawLine3DSlot)(&prim, 8, 2);
-    prim.verts = side;
-    spare.type = 0x10;
-    ((void (*)(S232BD8 *, s32, s32)) *(s32 *) njDrawLine3DSlot)(&prim, 8, 0);
+    line.num = 9;
+    DrawLines(&line, 8, 2);
+    line.p = top;
+    /* the counts of the next two go to a list that is never drawn (looks unintended) */
+    spare.num = 9;
+    DrawLines(&line, 8, 2);
+    line.p = side;
+    spare.num = 16;
+    DrawLines(&line, 8, 0);
 }
 
-void DbgDrawTriangle(DbgVec3 *a, DbgVec3 *b, DbgVec3 *c, s32 color) {
-    DbgPoints prim;
-    DbgTriangleWork *work = gFieldWorkBuffer;
+typedef struct {
+    s32 colors[4];
+    NJS_VECTOR points[4];
+} TriangleLines;
+
+void DbgDrawTriangle(NJS_VECTOR *a, NJS_VECTOR *b, NJS_VECTOR *c, s32 color) {
+    NJS_POINT3COL line;
+    TriangleLines *work = gFieldWorkBuffer;
 
     work->colors[0] = color;
     work->colors[1] = color;
     work->colors[2] = color;
     work->colors[3] = color;
-    prim.count = 4;
-    prim.verts = work->verts;
-    prim.colors = work->colors;
-    prim.tex = NULL;
-    work->verts[0].x = a->x;
-    work->verts[0].y = a->y;
-    work->verts[0].z = a->z;
-    work->verts[1].x = b->x;
-    work->verts[1].y = b->y;
-    work->verts[1].z = b->z;
-    work->verts[2].x = c->x;
-    work->verts[2].y = c->y;
-    work->verts[2].z = c->z;
-    work->verts[3].x = a->x;
-    work->verts[3].y = a->y;
-    work->verts[3].z = a->z;
-    ((void (*)(DbgPoints *, s32, s32)) *(s32 *) njDrawLine3DSlot)(&prim, 3, 2);
+    line.num = 4;
+    line.p = work->points;
+    line.col = (NJS_COLOR *) work->colors;
+    line.tex = NULL;
+    work->points[0].x = a->x;
+    work->points[0].y = a->y;
+    work->points[0].z = a->z;
+    work->points[1].x = b->x;
+    work->points[1].y = b->y;
+    work->points[1].z = b->z;
+    work->points[2].x = c->x;
+    work->points[2].y = c->y;
+    work->points[2].z = c->z;
+    work->points[3].x = a->x;
+    work->points[3].y = a->y;
+    work->points[3].z = a->z;
+    DrawLines(&line, 3, 2);
 }
 
-void *FileChunkGetPayload(S233030_arg0 *arg0) {
-    s32 temp_new;
-    temp_new = (u8 *) arg0 + 8;
-    return temp_new + ((arg0->unk4) * 4);
+/* the end of a list; nothing calls it */
+s32 *FileChunkGetPayload(WordList *list) {
+    s32 *data = list->data;
+
+    return data + list->count;
 }

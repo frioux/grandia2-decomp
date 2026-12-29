@@ -4,13 +4,17 @@
 #define FIELD_CAMERA_H
 
 #include "common.h"
+#include "field_mappath.h"
 #include "field_pad.h"
+#include "ninja.h"
 
+/* From eye to lookAt it is the Ninja library's NJS_CAMERA, which the
+ * njSetCamera calls take. */
 typedef struct {
-    u16 flags;          /* bit 0: the pad does not turn it */
+    u16 flags;          /* CAM_* */
     u16 pad2;
     f32 eye[3];
-    u8 pad10[0xC];
+    f32 dir[3];
     s32 roll;
     s32 fov;
     f32 clipNear;
@@ -21,9 +25,25 @@ typedef struct {
     s32 pitch;
     s32 yaw;
     f32 zoom;
-    f32 shake[3];       /* added to eye for the frame's view */
+    f32 shake[3];       /* added to the eye as it is set */
     u8 pad6C[4];
 } FieldCamera;
+
+#define CAM_NO_PAD    1    /* the pad does not turn it */
+#define CAM_EYE_SET   2    /* the eye is given, not placed from the angles */
+#define CAM_DIR_SET   4    /* so is its direction */
+#define CAM_SMOOTH    8    /* goes half way to small changes of height */
+#define CAM_ASPECT    0x10 /* zooms by the aspect, not the screen's distance */
+
+/* how the picture is shown */
+typedef struct {
+    u32 mode;           /* the bits of the debug menu's display page */
+    NJS_SCREEN screen;
+    NJS_SCREEN zoomed;  /* the same, its distance times the camera's zoom */
+    f32 aspect;
+} FieldDisplay;
+
+extern FieldDisplay gFieldDisplay;
 
 /* a value moving from start to end over a number of frames */
 typedef struct {
@@ -71,7 +91,7 @@ extern FieldCamera *CamGet(void);
 extern f32 CamFovDistance(s32 fov);
 extern void CamScrSaveCamera(s32 which);
 extern void CamScrUpdate(void);
-extern void CamScrReset(void *camera);
+extern void CamScrReset(FieldCamera *camera);
 extern void CamScrSetMove(FieldCamera *camera, s32 axis, s32 value);
 extern void CamScrSetPos(FieldCamera *camera, s32 axis, s32 value);
 extern void CamScrSetTurn(FieldCamera *camera, s32 axis, s32 value);
@@ -92,34 +112,6 @@ extern void CamTiltStep(FieldPad *pad, FieldCamera *camera);
 extern void CamZoomStep(FieldCamera *camera);
 extern s32 CamTiltModeGet(void);
 extern void CamTiltModeSet(void);
-
-/* the paths a map's scripts move things along: eight short and eight long */
-typedef struct {
-    f32 x[64];
-    f32 y[64];
-    f32 z[64];
-} MapPathSmall;
-
-typedef struct {
-    f32 x[0x220];
-    f32 y[0x220];
-    f32 z[0x220];
-} MapPathBig;
-
-typedef struct {
-    f32 x[20];
-    f32 y[20];
-    f32 z[20];
-    f32 e[20];
-    f32 c[20];
-    f32 px[0x220];
-    f32 py[0x220];
-    f32 pz[0x220];
-    MapPathSmall small[8];
-    MapPathBig big[8];
-    s16 smallUsed[8];
-    s16 bigUsed[8];
-} MapPathWork;
 
 extern MapPathWork *mapPathWork;
 

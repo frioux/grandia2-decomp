@@ -37,6 +37,12 @@ typedef struct FieldActor {
     NJS_OBJECT *shadow;
 } FieldActor; /* size 0x34 */
 
+#define ACTOR_SCRIPTED 0x40 /* in attr: an occasion moves it, it does not follow the leader */
+
+/* two that are never in the line of members (PartyGetMemberById) */
+#define PARTY_ID_LAMP 8 /* a point light goes with it; drawn at a part of the leader */
+#define PARTY_ID_BIRD 9 /* flies along, or sits on the leader */
+
 /* where the leader has been (field_trail.h) */
 typedef ChrTrail PartyTrail;
 

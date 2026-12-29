@@ -1,6 +1,7 @@
 /* Tenants as a set: their pools, lights, updates, drawing and frame lists. */
 #include "common.h"
 #include "field_parts.h"
+#include "field_matrix.h"
 #include "field_vec.h"
 #include "field_msg.h"
 #include "slots.h"
@@ -33,12 +34,10 @@ typedef struct {
     f32 move[3];
 } MapFloor;
 
-void MtxPushMatrix(s32 matrix);
 extern s32 gFieldMapModelPool;
 extern void MdlPoolSelect(void *pool);
 extern u8 *MdlPoolLayout(u8 *start, u8 *end, s32 arg2, s32 arg3, s32 arg4, s32 arg5);
 extern s32 FldMemAlloc(s32 size);
-extern ChrTenantModelSetList *fldModelTable;
 extern s32 MdlPoolReset(void);
 extern void MapModelFreeTextures(void);
 extern void MdlPoolClear(void);

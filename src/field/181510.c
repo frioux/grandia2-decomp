@@ -2,6 +2,7 @@
 #include "field_debug.h"
 #include "field_party.h"
 #include "slots.h"
+#include "field_camera.h"
 
 extern char gDebugLoadDirectory[];
 extern char gDebugLoadReturnDirectory[];
@@ -49,15 +50,6 @@ s32 DebugLoadFileB(char *name) {
     return data;
 }
 
-/* the Ninja library's screen */
-typedef struct {
-    f32 dist;
-    f32 w;
-    f32 h;
-    f32 cx;
-    f32 cy;
-} DebugScreen;
-
 /* bits of the display mode */
 #define DISPLAY_VGA 0x3
 #define DISPLAY_SCAN 0xC
@@ -69,14 +61,7 @@ typedef struct {
 
 typedef struct {
     u32 flags;
-    DebugScreen screen;
-    s32 pad18[5];
-    f32 aspect;
-} DebugDisplay;
-
-typedef struct {
-    u32 flags;
-    DebugScreen screen;
+    NJS_SCREEN screen;
     f32 aspect;
 } DebugDisplayMode;
 
@@ -88,8 +73,6 @@ extern s32 gFieldTextureBuffer;
 extern s8 gDebugDisplayFrameCount;
 extern s8 gDebugPrintSize;
 extern s32 gFieldTexList;
-extern u8 camField[];
-extern DebugDisplay gFieldDisplay;
 extern s32 gDebugDisplayBits01;
 extern s32 gDebugDisplayBits23;
 extern s32 gDebugDisplayBit4;
@@ -103,7 +86,7 @@ void CamApply(u8 *state);
 
 /* the DISPLAY MODE page: picks a video mode and restarts the display with it */
 void DebugDisplayModePage(void) {
-    DebugScreen screen = gFieldDisplay.screen;
+    NJS_SCREEN screen = gFieldDisplay.screen;
     f32 aspect = gFieldDisplay.aspect;
     s32 i;
 
@@ -276,9 +259,9 @@ void DebugDisplayModePage(void) {
                 MenuTextReset();
                 gFieldDisplay.aspect = aspect;
                 gFieldDisplay.screen = screen;
-                gFieldDisplay.flags = gDebugDisplayFlags;
+                gFieldDisplay.mode = gDebugDisplayFlags;
                 gDebugDisplayFlagsApplied = gDebugDisplayFlags;
-                CamApply(camField);
+                CamApply(&camField);
                 gDebugPrintSize = 0xC;
                 if (gFieldDisplay.screen.w == 640.0f) {
                     gDebugPrintSize = 0xE;

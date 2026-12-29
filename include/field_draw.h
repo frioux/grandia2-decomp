@@ -7,6 +7,7 @@
 #define FIELD_DRAW_H
 
 #include "common.h"
+#include "ninja.h"
 #include "slots.h"
 #include "ninja.h"
 
@@ -51,13 +52,6 @@ typedef struct {
     s32 frames;
 } MovingWindow;
 
-
-/* Ninja's NJS_SCREEN */
-typedef struct {
-    f32 dist;
-    f32 w, h;
-    f32 cx, cy;
-} NJS_SCREEN;
 
 void DrawSprite2D(NJS_SPRITE *sprite, s32 n, f32 pri, u32 attr);
 void ScreenUnscalePoint(void *a, void *b, NJS_POINT2 *out);

@@ -21,6 +21,13 @@ typedef struct {
 
 typedef s32 NJS_ANGLE3[3];
 
+/* where the picture is projected to */
+typedef struct {
+    f32 dist;
+    f32 w, h;
+    f32 cx, cy;
+} NJS_SCREEN;
+
 /* Stores through the union are in no alias set of their own, so the compiler
  * keeps them in order with the stores around them. */
 typedef union {
@@ -92,6 +99,12 @@ typedef struct {
     f32 u1, v1, u2, v2;
 } NJS_QUAD_TEXTURE;
 
+/* a corner for njDrawPolygon */
+typedef struct {
+    f32 x, y, z;
+    u32 col;
+} NJS_POLYGON_VTX;
+
 /* a list of coloured points for the drawing functions */
 typedef struct {
     NJS_VECTOR *p;
@@ -108,8 +121,13 @@ typedef struct {
 #define NJD_CB_EXP   0x03 /* and the specular exponent */
 #define NJD_TINYOFF  0x08 /* one more */
 #define NJD_CT_TID   0x08 /* of these: the texture */
+#define NJD_CV_VN    0x29 /* vertices with a normal: 6 words each */
+#define NJD_CV_VN_D8 0x2A /* and a colour: 7 */
 #define NJD_MATOFF   0x10 /* a count of half words and those, here and in strips */
 #define NJD_STRIPOFF 0x40
+#define NJD_CS       0x40 /* strips of points alone, */
+#define NJD_CS_UVN   0x41 /* with texture coordinates of 0x100 to the texture, */
+#define NJD_CS_UVH   0x42 /* or of 0x400 */
 #define NJD_ENDOFF   0xFF
 
 /* one node of a model tree; the drawing and motion code walk child and sibling */

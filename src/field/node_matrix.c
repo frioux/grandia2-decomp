@@ -15,10 +15,11 @@ extern s32 *gModelMotionData;
 extern s8 gModelMotionElements;
 extern s32 ModelNodeApplyTransform(FieldNode *, s32, s32 *);
 
-s32 FieldNodeGetMatrix(FieldNode *node, FieldNode *target, void *arg) {
+/* the matrix that target is drawn with, under the current one; 0 if it is not in the tree */
+s32 FieldNodeGetMatrix(FieldNode *node, FieldNode *target, f32 *matrix) {
     s32 state;
     void (*pop)(void);
-    retry:
+retry:
     do {
         state = node->state;
         if (node->flags & FIELD_NODE_BOUNDS) {
@@ -26,23 +27,23 @@ s32 FieldNodeGetMatrix(FieldNode *node, FieldNode *target, void *arg) {
             goto retry;
         }
 
-        (*((void (**)(void)) njPushMatrixExSlot))();
-        if (!(state & 1)) {
+        njPushMatrixEx();
+        if (!(state & FIELD_NODE_NO_TRANSLATE)) {
             MtxTranslateVec(node->pos);
         }
-        if (!(state & 2)) {
+        if (!(state & FIELD_NODE_NO_ROTATE)) {
             MtxRotateVec(node->angle);
         }
-        if (!(state & 4)) {
+        if (!(state & FIELD_NODE_NO_SCALE)) {
             MtxScaleV(node->scale);
         }
         if (node == target) {
-            ((void (*)(void *)) *(s32 *) njGetMatrixSlot)(arg);
+            ((void (*)(f32 *)) *(s32 *) njGetMatrixSlot)(matrix);
             pop = *(void (**)(void)) njPopMatrixExSlot;
             pop();
             return 1;
         }
-        if (node->child != 0 && FieldNodeGetMatrix(node->child, target, arg) == 1) {
+        if (node->child != 0 && FieldNodeGetMatrix(node->child, target, matrix) == 1) {
             pop = *(void (**)(void)) njPopMatrixExSlot;
             pop();
             return 1;
@@ -53,7 +54,8 @@ s32 FieldNodeGetMatrix(FieldNode *node, FieldNode *target, void *arg) {
     return 0;
 }
 
-s32 FieldNodeGetMotionMatrix(FieldNode *node, FieldNode *target, void *arg) {
+/* the same with the motion being played */
+s32 FieldNodeGetMotionMatrix(FieldNode *node, FieldNode *target, f32 *matrix) {
     s32 state;
     void (*pop)(void);
 retry:
@@ -62,16 +64,16 @@ retry:
             node = (FieldNode *) node->model;
             goto retry;
         }
-        (*((void (**)(void)) njPushMatrixExSlot))();
+        njPushMatrixEx();
         state = node->state;
-        if (state & 0x40) {
-            if (!(state & 1)) {
+        if (state & FIELD_NODE_STATIC) {
+            if (!(state & FIELD_NODE_NO_TRANSLATE)) {
                 MtxTranslateVec(node->pos);
             }
-            if (!(state & 2)) {
+            if (!(state & FIELD_NODE_NO_ROTATE)) {
                 MtxRotateVec(node->angle);
             }
-            if (!(state & 4)) {
+            if (!(state & FIELD_NODE_NO_SCALE)) {
                 MtxScaleV(node->scale);
             }
         } else {
@@ -80,12 +82,12 @@ retry:
             gModelMotionData += gModelMotionElements * 2;
         }
         if (node == target) {
-            ((void (*)(void *)) *(s32 *) njGetMatrixSlot)(arg);
+            ((void (*)(f32 *)) *(s32 *) njGetMatrixSlot)(matrix);
             pop = *(void (**)(void)) njPopMatrixExSlot;
             pop();
             return 1;
         }
-        if ((node->child != 0) && (FieldNodeGetMotionMatrix(node->child, target, arg) == 1)) {
+        if ((node->child != 0) && (FieldNodeGetMotionMatrix(node->child, target, matrix) == 1)) {
             pop = *(void (**)(void)) njPopMatrixExSlot;
             pop();
             return 1;

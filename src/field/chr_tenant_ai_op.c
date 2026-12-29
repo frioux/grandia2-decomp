@@ -1,6 +1,7 @@
 /* Tenants' AI and the walking commands of their scripts. */
 #include "common.h"
 #include "field_parts.h"
+#include "field_matrix.h"
 #include "field_vec.h"
 #include "field_msg.h"
 #include "slots.h"
@@ -24,7 +25,6 @@ typedef struct {
 
 typedef s32 (*ChrTenantOpFunc)(ChrTenantTrack *script, TenantChr *o, s32 arg2, s32 arg3);
 
-void MtxPushMatrix(s32 matrix);
 extern s32 SndPlayAt(s32 voice, s32 sound, f32 *pos);
 extern void ChrTenantSlotsMoveAdd42(TenantChr *o, s32 a, s32 b, f32 x, f32 y);
 extern void ChrTenantSlotsMoveCancel(TenantChr *o);

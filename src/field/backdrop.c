@@ -4,8 +4,10 @@
  */
 
 #include "common.h"
+#include "field_matrix.h"
 #include "field_parts.h"
 #include "field_msg.h"
+#include "field_screen.h"
 #include "slots.h"
 #include "field_chunk.h"
 #include "field_heap.h"
@@ -71,9 +73,7 @@ extern u8 gFldBgKindFrameCounts[]; /* the textures of each kind */
 extern s32 gFldBgReadStep;
 extern s32 gFldBgRead;
 
-extern s32 FogIsOn(void);
 extern void TexMapIdAdd(u32 id);
-extern void MtxSinCos(s32 angle, f32 *sine, f32 *cosine);
 
 Bg *FldBgGet(s32 index);
 void FldBgDraw640x512(Bg *bg, void *unused);
@@ -127,7 +127,7 @@ void FldBgReset(void) {
         for (j = 1; j >= 0; j--) {
             bg->pos[j] = 0;
         }
-        /* the last of the four is left */
+        /* clears three of the four textures; leaving the last looks unintended */
         for (j = 2; j >= 0; j--) {
             bg->texIds[j] = 0;
         }

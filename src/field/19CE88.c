@@ -1,10 +1,10 @@
 #include "common.h"
+#include "field_matrix.h"
 #include "slots.h"
 #include "snd_manager.h"
 
 extern f32 gCamFieldEye[3]; /* where the sounds are heard from */
 
-f32 InvSqrt(f32);
 
 /* The point of a cylinder nearest the listener, relative to `position`. */
 void SndEmitterCylinderPosition(SndEmitter *emitter, f32 *position) {

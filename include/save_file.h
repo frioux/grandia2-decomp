@@ -56,8 +56,10 @@ typedef struct {
     u16 checkCopy;
 } SaveFile;
 
+/* the save the field starts from, when gFieldProgramArg has bit 0 */
+extern SaveFile *gFieldArgData;
+
 extern u16 *gSaveMapNumber;
-extern u8 gDebugEnabled;
 
 #define SAVE_FRAMES_MAX 0x66FF2E2 /* 999 hours, 59 minutes and 59 seconds */
 

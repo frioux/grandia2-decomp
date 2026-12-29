@@ -1,25 +1,18 @@
 #include "common.h"
 #include "field_debug.h"
 #include "slots.h"
+#include "field_camera.h"
 
 /* parked (score 945): every instruction is there; the three callee-saved
  * registers holding the saved pad, the page address and the mode address are
  * assigned in another order (and one temporary differs after the switch). */
 
-typedef struct {
-    u8 pad0[0x44];
-    f32 target[3];
-    u8 pad50[4];
-    s32 unk54;
-} Camera;
-
 extern s32 gDebugMode; /* the menu is showing */
 extern s32 gDebugResult; /* the row a list page returns */
-extern s32 gDebugCameraSavedPitch; /* the camera's unk54 while the target is shown */
+extern s32 gDebugCameraSavedPitch; /* the camera's pitch while the target is shown */
 extern u8 gFieldAreaMapOpen;
 extern s8 gDebugFrameStepOn;
 extern s8 gDebugInfoShow;
-extern Camera camField;
 extern u16 gFieldMap;
 extern s32 FieldGetState(void);
 extern FieldPad *FieldPadRead(s32);
@@ -89,14 +82,14 @@ void FieldDebugMenu(void) {
     }
     if ((gDebugMode == 0) && ((gFieldPad->held & 0x404) == 0x404)) {
         if (gDebugCameraSavedPitch == 0) {
-            gDebugCameraSavedPitch = camField.unk54;
+            gDebugCameraSavedPitch = camField.pitch;
         }
-        camField.unk54 = 0x3FED;
-        njPrint(0x30004, STR_0023C080, camField.target[0]);
-        njPrint(0x30005, STR_0023C090, camField.target[1]);
-        njPrint(0x30006, STR_0023C0A0, camField.target[2]);
+        camField.pitch = 0x3FED;
+        njPrint(0x30004, STR_0023C080, camField.lookAt[0]);
+        njPrint(0x30005, STR_0023C090, camField.lookAt[1]);
+        njPrint(0x30006, STR_0023C0A0, camField.lookAt[2]);
     } else if (gDebugCameraSavedPitch != 0) {
-        camField.unk54 = gDebugCameraSavedPitch;
+        camField.pitch = gDebugCameraSavedPitch;
         gDebugCameraSavedPitch = 0;
     }
     if ((gDebugInfoShow != 0) && (gDebugMode == 0)) {
