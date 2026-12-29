@@ -4635,3 +4635,5 @@ gDbgBoxCorners = 0x00249930; // type:u32 the eight corners DbgDrawBox computes
 gDbgBoxPoints = 0x00249990; // type:u32 the points of the lines DbgDrawBox draws, copied from the corners
 gDbgBoxColors = 0x002499F0; // type:u32 their colours, all one
 gMenuListedItemMembers = 0x002468E0; // type:u32 [body] MenuBuildOwnedSetSkills, for each entry of gMenuListedItemIds the member that wears it, -1 for nobody
+ChrTenantOpFidget = 0x001D9200; // a tenant command that shakes (mode 3), hops aside (4) or spins (5) the character in place
+gChrTenantFidgetSign = 0x00246DA8; // type:u32 flips between 1 and -1 and gives the direction of ChrTenantOpFidget's shake
