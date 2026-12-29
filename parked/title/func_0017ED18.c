@@ -1,4 +1,7 @@
-// Parked: score 120.
+/* Parked: score 120. The character's high byte is copied without a mask. Written like
+ * func_0017EF48 (code = p[1]; hi = p[0]; code = hi | (code << 8)) the top of the loop is right,
+ * but the loop is then a few instructions too short for the loop pass, which moves the address
+ * of D_00187C68 out of it (score 335); p[zero] is only a way of making it longer. */
 #include "common.h"
 
 typedef struct  {

@@ -1,7 +1,8 @@
-/* score 47: registers for the alpha scaling and the order of the last four stores */
 #include "common.h"
 #include "field_draw.h"
 #include "slots.h"
+
+/* score 47: registers for the alpha scaling and the order of the last four stores */
 
 typedef union {
     u32 color;
@@ -23,7 +24,7 @@ typedef struct {
 
 extern NJS_TEXLIST titleTexList;
 extern NJS_TEXANIM D_0018D628;
-extern void func_001815E0(Quad *, s32, s32, Color *, f32);
+extern void func_001815E0(Quad *, s32, s32, f32);
 extern void func_00181A08(NJS_SPRITE *, s32, f32, u32);
 
 #define njSetConstantMaterialFn (*(void (**)(Argb *))njSetConstantMaterialSlot)
@@ -72,7 +73,7 @@ void func_0017FDE8(Window *win, s32 kind) {
     p2c.p[0].y = p2c.p[1].y = win->y;
     p2c.p[1].x = p2c.p[3].x = win->x + win->w;
     p2c.p[2].y = p2c.p[3].y = win->y + win->h;
-    func_001815E0(&p2c, 2, 0x62, col, win->pri + 0.01f - 2.0f);
+    func_001815E0(&p2c, 2, 0x62, win->pri + 0.01f - 2.0f);
     argb.a = win->alpha;
     argb.r = argb.g = argb.b = 1.0f;
     njSetConstantMaterialFn(&argb);
@@ -148,7 +149,7 @@ void func_0017FDE8(Window *win, s32 kind) {
         func_00181A08(&sprite, 7, win->pri + 0.01f, 0x22);
         sprite.p.y += 16.0f;
     }
-    white.r = white.a = 1.0f;
-    white.b = white.g = 1.0f;
+    white.a = 1.0f;
+    white.r = white.g = white.b = 1.0f;
     njSetConstantMaterialFn(&white);
 }
