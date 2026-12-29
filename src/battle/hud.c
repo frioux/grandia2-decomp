@@ -2,6 +2,7 @@
 #include "common.h"
 #include "btl_hud.h"
 #include "slots.h"
+#include "btl_actor.h"
 
 #define mPrint (*(void (**)(s32, u8 *))njPrintSlot)
 

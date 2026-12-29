@@ -531,7 +531,7 @@ void FieldNodeDraw(FieldNode *node) {
             FieldNodeDraw(node->child);
         }
         gFieldNodeScaleDepth -= scaled;
-        (*((s32 (**)(void)) njPopMatrixExSlot))();
+        njPopMatrixEx();
         node = node->next;
     } while (node != NULL);
 }

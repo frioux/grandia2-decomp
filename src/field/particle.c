@@ -637,8 +637,8 @@ void ParticleDrawQuads(void) {
     if (FogIsOn() != 0) {
         njFogDisable();
     }
-    (*(void (**)(s32)) njTextureClampSlot)(1);
-    (*(void (**)(s32)) njTextureClampSlot)(2);
+    njTextureClamp(1);
+    njTextureClamp(2);
     for (i = 0; i < count; i++) {
         emitter = &gParticleEmitterList->entries[i];
         if (!(emitter->flags & 0x10)) {
@@ -762,5 +762,5 @@ void ParticleDrawQuads(void) {
     if (FogIsOn() != 0) {
         njFogEnable();
     }
-    (*(void (**)(s32)) njTextureClampSlot)(0);
+    njTextureClamp(0);
 }

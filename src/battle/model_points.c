@@ -2,6 +2,7 @@
 #include "battle.h"
 #include "common.h"
 #include "slots.h"
+#include "btl_actor.h"
 
 #undef ModelCalcNodePoints
 

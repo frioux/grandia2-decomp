@@ -1,6 +1,7 @@
 #include "common.h"
 #include "battle.h"
 #include "slots.h"
+#include "btl_actor.h"
 
 extern void BattleFree(void *);
 extern void BtlDropCoinsUpdate();

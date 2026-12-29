@@ -210,7 +210,7 @@ void ListWindowCount(void) {
     }
     if (btlSelectMenuMemory.kind == 0) {
         {
-            s32 *list = menu->actor->held;
+            s32 *list = menu->actor->sheet.equip;
 
             for (i = 5; i >= 0; i--) {
                 if (*list++ > 0) {
@@ -241,7 +241,7 @@ void ListWindowCount(void) {
             s8 *list = D_001650A1;
 
             for (n = 0; n < 200; n++) {
-                if (*list++ > 0 && ((((u8 *)gItems)[gItems[n + 301].users] >> (((MemberData *)menu->actor->data)->character - 1)) & 1)) {
+                if (*list++ > 0 && ((((u8 *)gItems)[gItems[n + 301].equip] >> (((MemberData *)menu->actor->data)->character - 1)) & 1)) {
                     menu->counts[2]++;
                 }
             }
@@ -252,7 +252,7 @@ void ListWindowCount(void) {
             s8 *list = D_00165231;
 
             for (n = 0; n < 100; n++) {
-                if (*list++ > 0 && ((((u8 *)gItems)[gItems[n + 701].users] >> (((MemberData *)menu->actor->data)->character - 1)) & 1)) {
+                if (*list++ > 0 && ((((u8 *)gItems)[gItems[n + 701].equip] >> (((MemberData *)menu->actor->data)->character - 1)) & 1)) {
                     menu->counts[3]++;
                 }
             }
@@ -261,8 +261,8 @@ void ListWindowCount(void) {
         ListSpell *move;
         s32 points;
 
-        if (menu->actor->egg >= 700) {
-            move = btlEggSpells[menu->actor->egg - 700].spells;
+        if (menu->actor->sheet.egg >= 700) {
+            move = btlEggSpells[menu->actor->sheet.egg - 700].spells;
             for (i = 0; i < 6; i++) {
                 if ((move++)->id > 0) {
                     menu->counts[1]++;
@@ -323,13 +323,13 @@ void BtlCmdListBuild(void) {
         if (btlSelectMenuMemory.page == 4) {
             s32 j;
             s32 *list = menu->items;
-            s32 *items = menu->actor->held;
+            s32 *items = menu->actor->sheet.equip;
 
             for (j = 0; j < 6; j++) {
                 if (items[j] > 0) {
                     *list++ = items[j];
                     menu->flags[n] = 1;
-                    if (gItems[items[j]].effect == 0xFFFFFFFF) {
+                    if (gItems[items[j]].use == 0xFFFFFFFF) {
                         menu->flags[n] = 0x101;
                     }
                     n++;
@@ -375,7 +375,7 @@ void BtlCmdListBuild(void) {
             }
             held = &btlItemCounts[first];
             for (; first <= last; first++, held++) {
-                if (*held > 0 && (((u8 *)gItems)[gItems[first].users] >> (((MemberData *)menu->actor->data)->character - 1)) & 1) {
+                if (*held > 0 && (((u8 *)gItems)[gItems[first].equip] >> (((MemberData *)menu->actor->data)->character - 1)) & 1) {
                     menu->items[n] = first;
                     counts[n] = 1;
                     n++;
@@ -404,8 +404,8 @@ void BtlCmdListBuild(void) {
                         counts[n] = move->count;
                         if ((s32)((f32 (*)(f32)) * (s32 *)floorfSlot)(
                                 gPartyMoves[move->id].cost * btlUnitSpCostRate[menu->actor->index] + 0.001f) >
-                                menu->actor->points2 ||
-                            (menu->actor->status & 0x40)) {
+                                menu->actor->sheet.sp ||
+                            (menu->actor->sheet.status & 0x40)) {
                             counts[n] += 0x100;
                         }
                     } else {
@@ -420,8 +420,8 @@ void BtlCmdListBuild(void) {
         case 1:
         case 2:
         case 3:
-            if (menu->actor->egg >= 700) {
-                ListSpell *move = btlEggSpells[menu->actor->egg - 700].spells;
+            if (menu->actor->sheet.egg >= 700) {
+                ListSpell *move = btlEggSpells[menu->actor->sheet.egg - 700].spells;
                 s32 *list = menu->items;
 
                 if (btlSelectMenuMemory.page == 2) {
@@ -437,8 +437,8 @@ void BtlCmdListBuild(void) {
                             menu->flags[n] = move->count;
                             if ((s32)((f32 (*)(f32)) * (s32 *)floorfSlot)(
                                     gPartyMoves[move->id].cost * btlUnitMpCostRate[menu->actor->index] + 0.001f) >
-                                    menu->actor->points ||
-                                (menu->actor->status & 0x20) || (menu->actor->options & 0x800)) {
+                                    menu->actor->sheet.mp ||
+                                (menu->actor->sheet.status & 0x20) || (menu->actor->options & 0x800)) {
                                 menu->flags[n] += 0x100;
                             }
                         } else {
@@ -484,18 +484,18 @@ void BtlCmdListTextRender(void) {
     }
     ((s32 (*)(void *)) * (s32 *)njSetTextureSlot)(&menu->iconList);
     if (btlSelectMenuMemory.kind == 0) {
-        ListItem *item = &gItems[menu->items[btlSelectMenuMemory.cursor[btlSelectMenuMemory.page]]];
-        s32 split = TextLineFit(item->text, 40, 240);
+        ItemRecord *item = &gItems[menu->items[btlSelectMenuMemory.cursor[btlSelectMenuMemory.page]]];
+        s32 split = TextLineFit(item->help, 40, 240);
         s32 length;
         s32 trim;
 
-        TextRender(item->text, menu->bank * 2, (item->text[split - 1] != '|' ? split : split - 1) | 0x100);
-        TextRender(&item->text[split], (menu->bank * 2) | 1, (40 - split) | 0x100);
-        for (trim = 0; item->text[39 - trim] <= ' '; trim++) {
+        TextRender(item->help, menu->bank * 2, (item->help[split - 1] != '|' ? split : split - 1) | 0x100);
+        TextRender(&item->help[split], (menu->bank * 2) | 1, (40 - split) | 0x100);
+        for (trim = 0; item->help[39 - trim] <= ' '; trim++) {
         }
         length = 40 - trim;
         length -= split;
-        if (TextLineFit(&item->text[split], length, 240) < length) {
+        if (TextLineFit(&item->help[split], length, 240) < length) {
             btlCmdListTextLong = 1;
         } else {
             btlCmdListTextLong = 0;
@@ -545,12 +545,12 @@ s32 ListWindowUpdate(void) {
             actor = menu->actor;
             actor->command = menu->items[btlSelectMenuMemory.cursor[btlSelectMenuMemory.page]];
             if ((u32)(btlSelectMenuMemory.page - 2) < 2) {
-                type = ((MemberData *)actor->data)->sheetKind;
-                sheet = (Sheet *)&actor->name;
+                type = ((MemberData *)actor->data)->record;
+                sheet = (Sheet *)&actor->sheet.name;
                 item = menu->items[btlSelectMenuMemory.cursor[btlSelectMenuMemory.page]];
                 btlOptions.counts[item]--;
                 result = 3;
-                switch ((s8)(gItems[item].kind - 4)) {
+                switch ((s8)(gItems[item].type - 4)) {
                 case 0:
                     GIVE_BACK(equip[0]);
                     break;

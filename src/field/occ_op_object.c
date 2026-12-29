@@ -16,6 +16,11 @@ typedef struct {
     f32 w;
 } Vec4;
 
+typedef struct {
+    s32 pad0;
+    u32 frames;
+} Motion;
+
 void MtxPushMatrix(s32 matrix);
 void MtxTransformFull(Vec4 *out, Vec4 *in);
 
@@ -349,8 +354,8 @@ void ObjScaleByXYZOccOp(FieldObj *node, f32 x, f32 y, f32 z) {
     node->scl[2] *= z;
 }
 
-void ChrObjSetAlphaOccOp(u8 *p, s8 value) {
-    *(s8 *)(p + 0x36) = value;
+void ChrObjSetAlphaOccOp(FieldObj2 *node, s8 value) {
+    node->alpha = value;
 }
 
 void ChrObjGetAlphaOccOp(FieldObj2 *node, s32 *value) {
@@ -495,24 +500,24 @@ void ChrObjSetMotionOccOp(FieldObj2 *node, s16 motion, f32 frame) {
     node->frame = frame;
 }
 
-void ChrObjSetMotionNumberOccOp(u8 *p, s16 value) {
-    *(s16 *)(p + 0x38) = value;
+void ChrObjSetMotionNumberOccOp(FieldObj2 *node, s16 value) {
+    node->motion = value;
 }
 
-f32 ChrObjGetMotionFrameOccOp(u8 *p) {
-    return *(f32 *)(p + 0x40);
+f32 ChrObjGetMotionFrameOccOp(FieldObj2 *node) {
+    return node->frame;
 }
 
-void ChrObjSetMotionFrameOccOp(u8 *p, f32 value) {
-    *(f32 *)(p + 0x40) = value;
+void ChrObjSetMotionFrameOccOp(FieldObj2 *node, f32 value) {
+    node->frame = value;
 }
 
 /* holds the motion on its last frame */
-void ChrObjMotionHoldEndOccOp(ChrModel *object) {
-    ChrMotion *motion = ChrModelGetMotion(object, object->motion);
+void ChrObjMotionHoldEndOccOp(Animated *object) {
+    Motion *motion = ChrModelGetMotion(object, object->motion);
 
     if (motion != NULL) {
-        if (object->attr & CHR_MODEL_LOOP) {
+        if (object->flags & 0x800) {
             if (object->frame + 2.0f >= motion->frames) {
                 object->frame = motion->frames - 2.0f;
             }
@@ -524,8 +529,8 @@ void ChrObjMotionHoldEndOccOp(ChrModel *object) {
     }
 }
 
-f32 ChrMotGetLastFrame(ChrModel *item) {
-    ChrMotion *f = ChrModelGetMotion(item, item->motion);
+f32 ChrMotGetLastFrame(Animated *item) {
+    Motion *f = ChrModelGetMotion(item, item->motion);
 
     if (f == 0) {
         return -1.0f;
@@ -598,7 +603,7 @@ void LightSetColorOccOp(FieldLight *light, f32 x, f32 y, f32 z) {
     light->color[2] = z;
 }
 
-void func_001E7910(void) {
+void OccOpStub(void) {
 }
 
 void LightSetDirectionOccOp(FieldLight *light, f32 *v) {

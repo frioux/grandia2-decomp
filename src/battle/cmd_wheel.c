@@ -3,6 +3,7 @@
 #include "btl_cmd_menu.h"
 #include "ninja.h"
 #include "slots.h"
+#include "btl_actor.h"
 
 #undef func_0025E0B8Fn
 #define func_0025E0B8Fn ((void (*)(s32)) * (s32 *)func_0025E0B8Slot)

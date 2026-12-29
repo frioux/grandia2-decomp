@@ -62,36 +62,36 @@ void EnvStageDraw(void) {
     }
 }
 
-typedef struct  {
+typedef struct {
     s32 handle;
     s32 sound;
     s32 unk8;
     s32 unkC;
     s32 unk10;
 } SdPlayRequest;
-typedef struct  {
+typedef struct {
     s32 handle;
     s32 sound;
     f32 position[3];
 } SdPlayAtRequest;
-typedef struct  {
+typedef struct {
     s32 handle;
     s32 volume;
     s32 time;
 } SdVolumeRequest;
-typedef struct  {
+typedef struct {
     s32 handle;
     s32 sound;
     s32 unk8;
     s32 unkC;
 } SdStreamRequest;
-typedef struct  {
+typedef struct {
     s32 unk0;
     s32 bank;
     void *data;
     s32 unkC;
 } SdBankRequest;
-typedef struct  {
+typedef struct {
     u32 id;
     s32 gone;
     u8 pad8[0x40];
@@ -111,7 +111,7 @@ typedef struct  {
 extern BattleUnit btlUnits[];
 extern u32 btlUnitMask;
 
-typedef struct  {
+typedef struct {
     f32 x;
     f32 y;
     f32 z;
@@ -123,11 +123,11 @@ struct BattleCamera {
     s32 duration;
     void (*shot)(BattleCamera *, CameraShot *);
     Vec3f from;
-    Vec3f from_offset;
-    s32 from_pitch;
-    s32 from_yaw;
-    s32 from_roll;
-    f32 from_distance;
+    Vec3f fromEye;
+    s32 fromPitch;
+    s32 fromYaw;
+    s32 fromRoll;
+    f32 fromDistance;
     f32 x;
     f32 y;
     f32 z;
@@ -136,12 +136,12 @@ struct BattleCamera {
     s32 yaw;
     s32 roll;
     f32 distance;
-    Vec3f smooth_offset;
+    Vec3f targetStep;
     u8 pad68[0xC];
-    s32 smooth_pitch;
-    s32 smooth_yaw;
+    s32 pitchStep;
+    s32 yawStep;
     s32 unk7C;
-    f32 smooth_distance;
+    f32 distanceStep;
 };
 struct CameraShot {
     s32 kind;
@@ -158,15 +158,15 @@ struct CameraShot {
     s32 fov;
     f32 unk40;
     s32 view;
-    s32 view_unit;
+    s32 viewUnit;
 };
 extern CameraShot btlCameraShot;
 extern BattleCamera btlCamera;
 
-typedef struct  {
+typedef struct {
     u8 bytes[8];
 } Name12BB50;
-typedef struct  {
+typedef struct {
     u8 pad0[0x20C];
     Name12BB50 *picture;
 } Given12BB50;

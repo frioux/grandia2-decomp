@@ -273,6 +273,31 @@ The same, from the battle overlay (0x108000-0x136000):
 | two products stored in the wrong order, the registers of their factors exchanged | `sum_z` before `sum_x`: the order of the sums, not only of the loads (`BtlCamCalcUnitsCentre`) |
 | registers of string addresses exchanged | the numbers of the string literals, which gcse hashes: write the strings `STR_XXXXXXXX`, and if the file is the middle of an original one, count the strings before it with `NUMBER_STRINGS(STRINGS_10("a") STRINGS_2("b"))` (`include/common.h`, `SoundTest`). Nothing of it reaches the object |
 
+The menu's and the debug menu's large functions (0x178000-0x1AE000). When a
+function is all but right and hundreds of registers differ, the cause is one
+of these more often than anything near the first difference:
+
+| Difference | What closed it |
+| --- | --- |
+| saved registers and spilled addresses all through a function with many early exits | the ending written out at every exit (`gFieldPad->pressed = pressed; gFieldPad->held = held; return;`), not a `goto` to one. The copies are merged after allocation, but each counts as a use (`MenuUpdate`, 7125 to 0; `FieldDebugMenu`) |
+| from some point on, every register that holds an address is a few steps off | reload takes its registers in turn (v0, v1, a0, a2 ...), so a reload is missing before that point: an arm written twice, `if (!a) { X } else if (b) { Y } else { X }` for `if (a && b) { Y } else { X }` (`MenuCardPageUpdate`, 965 to 165). Count the `lui`s in the order of the source to see how many |
+| the same, in a function of blocks that each have a counter | one `i` and `j` for the whole function (`MenuItemDrawPage`, 1075 to 120); one set of scratch variables for all blocks (`DebugFlagsTestPage`, 785 to 0) |
+| a copy and `movn` on the copy where ours changes the first register, `x = a; if (x < b) x = b;` | an initialiser at the declaration, `s32 x = 0;`, even if dead: the variable's first use is then before the block, and cse prefers it to `a` (`MsgBuildFromString`, 830 to 0) |
+| two pointers or saved globals exchanged | the order of the statements that load globals at the head of the function: declare first, assign after, and try every order (`MenuSkillPageInput`, `MenuSetSkillPageInput`, `MenuUpgradePageInput`) |
+| v0 and v1 exchanged after a call, and much that follows | the callee's return type again: `s32` for `MenuWindowSlide`, `SaveStatusDraw`, `SaveMessageDraw`, whose results nobody reads |
+| a page's tail of small differences | one wrong slot: `njPrintC(pos, text)` and `njPrint(pos, text, 0)` set up the same registers (`DebugCameraPage`, 2565 to 145) |
+| `addu` operands exchanged in an index of two dimensions | the grouping: `(bank << 8) + (top + j + 2 * i)` against the other sums and `t[bank][...]`. For a table of structs, `m = gMembers; m += id;` puts the base first and `&gMembers[id]` the index |
+| `lui`s that ours moves in front of a loop, or keeps in it | the loop's guard: `for (i = n; i < count; i++)` lets gcse put code between the loop's start and its label, and loop.c then leaves the loop alone. `if (n < count) { for (...) }` gives it a real head (`MenuLoadFaceTextures`) |
+| a constant used twice in a loop is hoisted | `one = 1;` as a variable stops it |
+| a block of the disc is behind the code that follows it | macro style, `do { ... break; ... } while (0)`: a block that ends in `break` is moved out behind the next barrier (`DebugMapJumpPage`) |
+| extra `nop`s before a label, in a draft of m2c or the permuter | a leftover `do { } while (0)`. Take them all out before anything else |
+| ours joins a test with the one that set the flag | a statement between: `more = ++i < total; bits <<= 1; if (!more) { break; }` |
+| `nor; andi 1; andi 0xFE; or` | a toggle of one bit of an `s8`: `x = (x & ~1) \| (~x & 1);` |
+| `lui; ori` of a mask where ours has `addiu -3` | the global is `u32`, not `s32` |
+
+`%hi` hoisted by gcse to every way into a test, where the disc has it at the
+test: gcse does this when any path to the test has a loop in it.
+
 A parked draft can also be wrong in what it does: an argument left out
 (`&at` in `SePlay`), a count or an index off by one, rows of a table paired
 with the wrong result. Compare what it does with the disc before how.
@@ -368,6 +393,22 @@ only then look at what is left.
 | a block that leaves a loop placed after the last `case` | `goto label;`, and `label: f(); return 0;` there; written inside the loop it goes after an earlier barrier (`sdPrepare`) |
 | an initial value set in the delay slot of the test that skips the block | not set beforehand but in each `else` (`mcGetDiskInfo`) |
 | one of two loop counters zeroed after the loop's entry test | `i = 0; if (i < n) { for (row = 0; i < n; i++, row++) ...` (`dbgMenuDraw`) |
+| the block for the last item of a list stands behind the loop | the usual case first: `if (i != count - 1) { ... } else { last }` (`__th_getkeypt_main`) |
+| `movz` with a value on a copy of the default | `line = stride; if (rect->width) line = rect->width;`, not `?:` (`njReLoadRectangleTexturePartNum`) |
+| values and additions of a set of corners in another order | two passes: every value into its local, then `x0 += pos->x` for each (`thSpriteCalcCorners`) |
+| the constant of a GIF tag loaded once and shared, the disc makes it again | each half of the tag in a `u64` local of its own (`thPolygon3DAdd`) |
+| pointers walked and registers shared over the parts of a long function | one scratch pointer for all, `*p++` (`thStripEmitCulled`); or the reverse, a block with its own `i` and `out` for every loop (`thMotionGetValue`): the disc shows which by using the same or another register |
+| the registers of a macro's temporaries differ from one expansion to the next | declare them at the function's scope: a variable of one block is given its register by the local allocator, one that lives in several by the global one, after it (`njRotate`, `dbgWidgetDraw`) |
+| `sll` of the index before the `lui` of the table, or the operands of the `addu` exchanged | the index first: `index * sizeof(T) + (u32)table` (`thCnkVlistDraw`) |
+| a counter in a saved register that the disc has in `v1` | clear it after the call, not before (`thCnkVlistDraw`) |
+| the same stores at the end of two arms, merged on the disc | write them out in both arms; the compiler merges them and gives the pointers one register (`thStripGenerate`) |
+| a call in a state machine with its result unused, kept as `jal` and `return` | callbacks that return `s32`; the paths' `return -1` written out in each (`mcOnSyncResult`) |
+| code for a format that tests a masked field again and again | no local for the masked value, the expression each time (`pvrConvTexture`) |
+| a rounding done three times | a macro whose argument is evaluated each time (`dbgWidgetDraw`) |
+| only the slots of spilled variables differ | declaration order; `f32 fr1; ... u32 r7; f32 fr12;` gives them in that order (`func_002714B0`, parked) |
+| tables near each other all addressed from one register | offsets from one symbol, negative ones too: `(s32)D_002E8320 - 0x8C` (`func_002714B0`, parked) |
+| `sltu` against a 1 kept in a register | `full = 1; if (format == A \|\| format == A + 1) full = 0;` (`thEntryDraw`, parked) |
+| hand-translated assembly (`fr0`..`fr15`, `r0`..`r7` with `goto`) will not settle | no blocks with locals of their own: temporaries at the function's scope, labels and `goto` in place of `do`/`while` in the disc's order (`func_002714B0`, 6680 to 710) |
 
 ### The map's collision code, by hand (0x1DBFD8-0x1E0400)
 
@@ -625,3 +666,20 @@ the first group before anything else.
 | a copy of a base register ahead of one of two equal wait loops, hoisted by the loop pass | the loop counts its turns in a variable nothing reads: `s32 spins = 0; while (btlElapsedVblanks <= 0) { spins++; }`, in an inline function used in both arms. The dead count leaves no code (`BtlMainLoop`, 125 to 0). An empty wait loop has the same instructions otherwise |
 | two constants stored side by side have each other's registers, and swapping the stores does not help | one of them is a variable set at the top of the block, ahead of a call: `s32 step = 1; SePlay(...); ... unit->next_step = step;`. The constant is loaded again after the call, but its place in the allocation order is the variable's (`BtlUnitApplyDamage`) |
 | the same with three float constants in a block, in `$f0` to `$f2` | count the values that live only in that block. For exactly three, local-alloc sorts them with a hand-written exchange that gets some orders wrong; for four or more it calls `qsort`. A pointer variable of the block's own, where ours reuses the function's `p`, is the fourth (`FrameEffectSlideDraw`; "Register N used ... in block B" in the `-da` dump `.lreg` lists them) |
+
+### FIELD's parked near misses
+
+| Sign | Lever |
+| --- | --- |
+| a constant hoisted out of a loop ranks below the loop's other registers, only registers differ | the store of it is written twice in the loop (`v[3] = 1.0f;` before and after filling `v[0]` to `v[2]`): the first is dead and dropped, but its use counted (`AreaBoxCornersHit`, `AreaTriggerBoxTestSphere`) |
+| float products in the wrong registers in a function that ends in a call through a slot | the call does not pass the function's own float parameter on: it is still in its register, and passing it adds an instruction that lengthens the lives (`DrawQuadTexture`) |
+| a loaded byte and the pointer it is stored through swap registers, under `#pragma nosched` | the order of the statements decides whose life is longer: compute the entry's address in parts (base, offset, sum), and store the byte a statement later (`MdlFileLoadTables`) |
+| a loop's registers for the high half of a global's address differ, and a plain `for` has them right but for a test ahead of the loop | the loop is a `do`-`while`, and a statement in it stands in two equal arms (`if (gSaveData != 0) { place++; } else { place++; }`); a counter cleared in the delay slot of the test around the loop is cleared before that test (`FieldCompassDraw`, 275 to 0; the permuter found the arms) |
+| zeros stored to float fields leave in another order than the disc's | store them as integers (`MenuWindowsSetup`, 230 to 60 with a dropped double store) |
+
+`tools/fast/check.py` takes many files at once (thousands a run, about 600 a second without `--diff`):
+write every combination to a file of its own in `build/` and sort the scores when `variants.py`, which
+prints only the best, hides the ones that get one thing right.
+
+`tools/permute.py` loses the body of a `static inline` in some files (`MenuWindowsSetup`): score its best
+with `check.py` before believing it.

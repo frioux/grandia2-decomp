@@ -459,7 +459,8 @@ class Comparison:
 
     def rodata_problem(self):
         """Why the file's .rodata is not the disc's, or None."""
-        data = self.object.relocated_rodata(self.text_base)
+        data = self.object.relocated_rodata(self.text_base, self.rodata_at,
+                                            resolver(self.addresses, self.names))
         if not data:
             return None
         if self.rodata_at is None:

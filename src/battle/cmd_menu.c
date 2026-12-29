@@ -1,5 +1,6 @@
 /* The command menu's input and per-frame update, and the camera that shows a move's goal. */
 #include "common.h"
+#include "btl_actor.h"
 #include "btl_options.h"
 #include "ninja.h"
 #include "btl_cmd_menu.h"
@@ -23,12 +24,6 @@ typedef struct {
 } Item;
 
 typedef struct {
-    u8 unk0[0x22];
-    s16 speed;
-    u8 unk24[0x2C];
-} Stat;
-
-typedef struct {
     u8 unk0[0x8];
     s32 pressed;
     u8 unkC[0x4];
@@ -38,7 +33,7 @@ typedef struct {
 
 extern Pad btlPads;
 extern u32 btlPadPressed;
-extern Stat *btlChrParams;
+extern ChrParam *btlChrParams;
 /* the position of the first unit, in the array of units */
 extern u8 btlUnitPositions[][0x254];
 extern u8 btlOptionFlags;
@@ -286,7 +281,7 @@ void BtlCmdMenuInput(void) {
             Actor *actor;
 
             actor = btlTargetMenu->actor;
-            actor->unkC0 = 1;
+            actor->turnPhase = 1;
             actor->charge = 1.0f;
             BtlUnitSetState(actor, 0x80);
             BtlTargetMenuSetState(0);
@@ -354,7 +349,7 @@ void BtlCmdMenuInput(void) {
             BtlTargetMenuSetState(0x10);
             break;
         case 1:
-            if ((btlOptionFlags & 0xF) || btlTargetMenu->actor->tactics != 0) {
+            if ((btlOptionFlags & 0xF) || btlTargetMenu->actor->sheet.tactics != 0) {
                 AiPartyChooseCommand(btlTargetMenu->actor);
                 BtlTargetMenuSetState(0);
             } else {
@@ -437,8 +432,8 @@ void BtlCmdMenuInput(void) {
             actor = btlTargetMenu->actor;
             actor->goal.x = btlTargetMenu->spots[btlTargetMenu->spot].x;
             actor->goal.z = btlTargetMenu->spots[btlTargetMenu->spot].z;
-            actor->unkC0 = 1;
-            actor->charge = btlChrParams[((MemberData *)actor->data)->character - 1].speed * 0.0001f;
+            actor->turnPhase = 1;
+            actor->charge = btlChrParams[((MemberData *)actor->data)->character - 1].evadeWait * 0.0001f;
             actor->flags |= 0x10;
             BtlUnitSetState(actor, 0x80);
             BtlTargetMenuSetState(0);
@@ -509,7 +504,7 @@ void BtlCmdMenuUpdate(void) {
                 btlOptions.tactics &= 0xEF;
             }
             for (i = 0; i < 4; i++, actor++) {
-                if (actor->life >= 0x40 && actor->tactics == 0) {
+                if (actor->life >= 0x40 && actor->sheet.tactics == 0) {
                     break;
                 }
             }

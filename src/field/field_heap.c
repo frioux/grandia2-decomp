@@ -231,7 +231,7 @@ void *FieldArenaAlloc4(FieldArena *arena, s32 size) {
     return (void *) result;
 }
 
-u32 func_002089A0(FieldArena *arena, s32 size) {
+u32 FieldArenaAlloc32Copy1(FieldArena *arena, s32 size) {
     u32 next = arena->next;
     u32 at = (next & 0x1F) ? (next & ~0x1F) + 0x20 : next;
     u32 result;
@@ -245,7 +245,7 @@ u32 func_002089A0(FieldArena *arena, s32 size) {
     return (void *) result;
 }
 
-u32 func_002089E8(FieldArena *arena, s32 size) {
+u32 FieldArenaAlloc32Copy2(FieldArena *arena, s32 size) {
     u32 next = arena->next;
     u32 at = (next & 0x1F) ? (next & ~0x1F) + 0x20 : next;
     u32 result;
@@ -259,7 +259,7 @@ u32 func_002089E8(FieldArena *arena, s32 size) {
     return (void *) result;
 }
 
-u32 func_00208A30(FieldArena *arena, s32 size) {
+u32 FieldArenaAlloc32Copy3(FieldArena *arena, s32 size) {
     u32 next = arena->next;
     u32 at = (next & 0x1F) ? (next & ~0x1F) + 0x20 : next;
     u32 result;

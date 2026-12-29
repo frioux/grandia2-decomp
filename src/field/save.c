@@ -73,13 +73,13 @@ extern char gSaveFileNamePrefix[];
 extern char gSaveGameName[];
 extern u8 gMenuTextTexList[];
 extern char *gMenuCardText[];
-extern char *D_00238738[];         /* what the list says in place of a save */
+extern char *gMenuCardRowText[];         /* what the list says in place of a save */
 extern s32 gMenuCardSaveEmpty;
 extern SaveFile *gSaveImageData;  /* the save in memory */
 extern void *gSaveFileBuffer;     /* the card file it is in */
 extern u8 *gMenuCardIcons;        /* one per character, palette first */
-extern SaveFile *D_002395BC;      /* where a new save is built */
-extern u8 *D_002395C0;            /* the picture that goes with it */
+extern SaveFile *gSaveNewImage;      /* where a new save is built */
+extern u8 *gSaveVisual;            /* the picture that goes with it */
 
 void SaveFileName(u8 number, char *out);
 void SaveSlotsClear(void);
@@ -408,37 +408,37 @@ void SaveRowTextDraw(s32 id, s32 row) {
     line.stride = TEXT_STRIDE;
     switch (id & SAVE_ROW_KIND) {
     case 0x1000:
-        SaveTextLinesDraw(D_00238738[0]);
+        SaveTextLinesDraw(gMenuCardRowText[0]);
         break;
     case 0x2000:
-        SaveTextLinesDraw(D_00238738[1]);
+        SaveTextLinesDraw(gMenuCardRowText[1]);
         break;
     case 0x3000:
-        TextDrawSjisProportional(D_00238738[2], gMenuTextTexList, page, 0x200);
+        TextDrawSjisProportional(gMenuCardRowText[2], gMenuTextTexList, page, 0x200);
         break;
     case 0x4000:
-        TextDrawSjisProportional(D_00238738[3], gMenuTextTexList, page, 0x200);
+        TextDrawSjisProportional(gMenuCardRowText[3], gMenuTextTexList, page, 0x200);
         break;
     case 0x5000:
-        TextDrawSjisProportional(D_00238738[4], gMenuTextTexList, page, 0x200);
+        TextDrawSjisProportional(gMenuCardRowText[4], gMenuTextTexList, page, 0x200);
         break;
     case 0x6000:
-        SaveTextLinesDraw(D_00238738[5]);
+        SaveTextLinesDraw(gMenuCardRowText[5]);
         TextDrawSjisProportional(gMenuCardText[18], gMenuTextTexList, 11, 0x80);
         break;
     case 0x7000:
-        SaveTextLinesDraw(D_00238738[6]);
+        SaveTextLinesDraw(gMenuCardRowText[6]);
         TextDrawSjisProportional(gMenuCardText[18], gMenuTextTexList, 11, 0x80);
         break;
     case 0x8000:
-        SaveTextLinesDraw(D_00238738[7]);
+        SaveTextLinesDraw(gMenuCardRowText[7]);
         break;
     case 0x9000:
-        TextDrawSjisProportional(D_00238738[8], gMenuTextTexList, page, 0x200);
+        TextDrawSjisProportional(gMenuCardRowText[8], gMenuTextTexList, page, 0x200);
         TextDrawSjisProportional(gMenuCardText[18], gMenuTextTexList, 11, 0x80);
         break;
     case 0xA000:
-        SaveTextLinesDraw(D_00238738[10]);
+        SaveTextLinesDraw(gMenuCardRowText[10]);
         TextDrawSjisProportional(gMenuCardText[18], gMenuTextTexList, 11, 0x80);
         break;
     case 0xB000:
@@ -601,8 +601,8 @@ u32 SaveFileWriteStart(s32 port, s32 file) {
     member = picked;
     palette = gMenuCardIcons + (member << 11);
     icon = palette + 0x20;
-    visual = D_002395C0;
-    gSaveImageData = D_002395BC;
+    visual = gSaveVisual;
+    gSaveImageData = gSaveNewImage;
     SaveGameBuild(gSaveImageData);
     gSaveImageData->icon = member;
     text = gSaveImageData->place;

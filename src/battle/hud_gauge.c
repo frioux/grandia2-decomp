@@ -35,7 +35,7 @@ void BtlHudGaugeUpdate(void) {
         if (p->hits < 0) {
             continue;
         }
-        target = (f32)(btlUnits[i].maxHealth - btlUnits[i].health) / (f32)btlUnits[i].maxHealth * 76.0f + 4.0f;
+        target = (f32)(btlUnits[i].sheet.maxHp - btlUnits[i].sheet.hp) / (f32)btlUnits[i].sheet.maxHp * 76.0f + 4.0f;
         if (target < p->width) {
             p->width -= 2.0f;
             if (p->width < target) {
@@ -83,7 +83,7 @@ void DamageGaugesDraw(void) {
             screen.x -= 41.0f;
             screen.y += 48.0f;
             if ((gauge->damage > 0) || (gauge->hold > 0)) {
-                s32 max = actors[i].maxHealth;
+                s32 max = actors[i].sheet.maxHp;
                 f32 width = ((((f32) (max - gauge->startHealth)) / max) * 76.0f) + 4.0f;
                 f32 depth = (-1.0f) / ((i * 0.01f) + (-2.4f));
                 quad.y0 = screen.y;
@@ -139,8 +139,8 @@ void DamageGaugeAdd(s32 amount, Actor *unit) {
     if (hits <= 0) {
         gauge->damage = 0;
         hits = 0;
-        gauge->startHealth = unit->health;
-        gauge->width = (f32)(unit->maxHealth - gauge->startHealth) / (f32)unit->maxHealth * 76.0f + 4.0f;
+        gauge->startHealth = unit->sheet.hp;
+        gauge->width = (f32)(unit->sheet.maxHp - gauge->startHealth) / (f32)unit->sheet.maxHp * 76.0f + 4.0f;
         gauge->hits = 0;
         gauge->pop = 0;
         gauge->hold = 0;

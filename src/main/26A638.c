@@ -16,9 +16,9 @@ extern s32 njFadeEnabled;
 extern s32 thPolygonSortEnabled;
 extern s32 (*thDrawFrameCallback)();
 extern s32 thPolygonEntrySeq;
-extern s32 D_844E90;
-extern s32 D_844F58;
-extern s32 D_8458B8;
+extern s32 thOpaquePolygonList;
+extern s32 thTransPolygonList;
+extern s32 thFrontPolygonList;
 extern s32 thTransEntries;
 extern s32 thOpaquePolygonCount;
 extern s32 thTransPolygonCount;
@@ -31,13 +31,13 @@ void thDrawFrame(void) {
     thOpaqueEntriesDraw();
     temp_a1 = thOpaquePolygonCount;
     if (temp_a1 != 0) {
-        thPolygonEntriesDraw(&D_844E90, temp_a1);
+        thPolygonEntriesDraw(&thOpaquePolygonList, temp_a1);
     }
     thModifierEntriesDraw();
     thTransEntriesSort();
-    thPolygonEntriesSort(&D_844F58, thTransPolygonCount);
-    thTransDraw(&thTransEntries, thTransEntryCount, &D_844F58, thTransPolygonCount);
-    thPolygonEntriesDraw(&D_8458B8, thFrontPolygonCount);
+    thPolygonEntriesSort(&thTransPolygonList, thTransPolygonCount);
+    thTransDraw(&thTransEntries, thTransEntryCount, &thTransPolygonList, thTransPolygonCount);
+    thPolygonEntriesDraw(&thFrontPolygonList, thFrontPolygonCount);
     if (njFadeEnabled != 0) {
         thDrawFade();
     }

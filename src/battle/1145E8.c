@@ -1,6 +1,6 @@
 #include "common.h"
 
-typedef struct  {
+typedef struct {
     f32 x;
     f32 y;
     f32 z;

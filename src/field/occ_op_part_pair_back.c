@@ -2,10 +2,10 @@
 #pragma nosched
 #include "common.h"
 #include "field_occ.h"
-#include "field_model.h"
+#include "field_party.h"
 #include "field_gph.h"
 
-ChrModel *FldObjGet(s32);
+FieldActorModel *FldObjGet(s32);
 void ChrObjGetAngleOccOp(FieldNode *, s32 *);
 void ChrObjSetAngleOccOp(FieldNode *, s32 *);
 void ChrObjGetPositionOccOp(FieldNode *, f32 *);
@@ -13,23 +13,25 @@ void ChrObjSetPositionOccOp(FieldNode *, f32 *);
 void ChrObjGetScaleOccOp(FieldNode *, f32 *);
 void ChrObjSetScaleOccOp(FieldNode *, f32 *);
 
+/* moves the two parts a step each, in opposite directions, the second lagging behind */
 void OccPartPairBackward(OccEntry *o) {
     OccPartPair *s = (&o->params.partPair);
     FieldNode *nodes[2];
-    ChrModel *e;
+    FieldActorModel *e;
     s32 i;
     s32 j;
-    s16 *part;
+    s16 *part = s->part;
 
-    part = s->part;
     e = FldObjGet(o->params.partPair.id);
     for (i = 0; i < 2; i++) {
-        if (*(s16 *)((i << 1) + (u8 *)part) == 0) {
-            nodes[i] = ((void *)0);
+        /* matching quirk: the test names the field, the call goes through the
+           pointer */
+        if (o->params.partPair.part[i] == 0) {
+            nodes[i] = NULL;
         } else {
             nodes[i] = ChrModelFindPart(e, part[i]);
         }
-        if (nodes[i] == ((void *)0)) {
+        if (nodes[i] == NULL) {
             continue;
         }
         if (s->wait[i] > 0) {
@@ -44,7 +46,7 @@ void OccPartPairBackward(OccEntry *o) {
         }
         if (s->done[i] >= 0) {
             switch (s->mode) {
-            case 0: {
+            case OCC_PAIR_ANGLE: {
                 s32 v[4];
                 ChrObjGetAngleOccOp(nodes[i], v);
                 for (j = 0; j < 3; j++) {
@@ -59,7 +61,7 @@ void OccPartPairBackward(OccEntry *o) {
                 ChrObjSetAngleOccOp(nodes[i], v);
                 break;
             }
-            case 1: {
+            case OCC_PAIR_POSITION: {
                 f32 v[4];
                 ChrObjGetPositionOccOp(nodes[i], v);
                 for (j = 0; j < 3; j++) {
@@ -74,7 +76,7 @@ void OccPartPairBackward(OccEntry *o) {
                 ChrObjSetPositionOccOp(nodes[i], v);
                 break;
             }
-            case 2: {
+            case OCC_PAIR_SCALE: {
                 f32 v[4];
                 ChrObjGetScaleOccOp(nodes[i], v);
                 for (j = 0; j < 3; j++) {
@@ -89,7 +91,7 @@ void OccPartPairBackward(OccEntry *o) {
         }
         s->done[i]++;
     }
-    if (s->done[0] == s->count && (nodes[1] == ((void *)0) || s->done[1] == s->done[0])) {
+    if (s->done[0] == s->count && (nodes[1] == NULL || s->done[1] == s->done[0])) {
         o->timer = 0;
     } else {
         o->timer = s->count;

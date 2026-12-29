@@ -1,7 +1,7 @@
 #include "common.h"
 #include "slots.h"
 
-typedef struct  {
+typedef struct {
     u8 pad0[0x44];
     u32 pressed;
 } Pad00161808;

@@ -61,6 +61,7 @@ typedef struct {
 #define CHR_MODEL_COLOR      0x0040 /* lit by its own colour */
 #define CHR_MODEL_ATTACHED   0x0080 /* drawn from the matrix it is attached to */
 #define CHR_MODEL_PAUSED     0x0100
+#define CHR_MODEL_HOLD_END   0x0200 /* stays at the last frame when the motion ends */
 #define CHR_MODEL_MOTION     0x0400 /* has a motion */
 #define CHR_MODEL_LOOP       0x0800
 #define CHR_MODEL_PLAYING    0x1000

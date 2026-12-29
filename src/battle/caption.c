@@ -2,6 +2,7 @@
 #include "common.h"
 #include "btl_caption.h"
 #include "slots.h"
+#include "btl_tables.h"
 
 #undef njGetTextureNumFn
 #define njGetTextureNumFn ((s32 (*)(void)) * (s32 *)njGetTextureNumSlot)
@@ -26,15 +27,6 @@ typedef struct {
 typedef struct {
     u8 unk0[0x12];
 } Name;
-
-typedef struct {
-    u8 unk0[0x2];
-    u8 name[0x6A];
-} Move;
-
-typedef struct {
-    u8 name[0x50];
-} Item;
 
 typedef struct {
     u8 unk0[0x20];
@@ -99,32 +91,9 @@ typedef struct {
     u32 color;
 } Vertex;
 
-/* the sheet of an enemy, as far as its name */
-typedef struct {
-    u8 unk0[0x78];
-    s8 nameSprite;
-} EnemyNameData;
-
-/* a unit's sheet of numbers, which begins at its name */
-typedef struct {
-    u8 unk0[0xC];
-    s32 maxHealth;
-    s32 health;
-    s32 maxPoints;
-    s32 points;
-    s32 maxPoints2;
-    s32 points2;
-    u8 unk24[0x78];
-    s32 status;
-    u8 unkA0[0x44];
-    s32 boosts[4];
-    u8 unkF4[0x38];
-    s32 stars;
-} UnitSheet;
-
 extern void *BattleAlloc(s32);
-extern Move *gPartyMoves;
-extern Item *gItems;
+extern PartyMove *gPartyMoves;
+extern ItemRecord *gItems;
 extern u8 D_001694C2[];
 extern u8 D_001694D4[];
 extern u8 D_00169420[];
@@ -269,7 +238,7 @@ void BtlCaptionUpdate(void) {
         if (++popup->time >= 4) {
             njSetTexture(&popup->list);
             if (popup->actor->index >= 4) {
-                TextRender((u8 *)popup->actor->name, 0, 0x112);
+                TextRender((u8 *)popup->actor->sheet.name, 0, 0x112);
             }
             actor = popup->actor;
             action = actor->life < 0x80 ? actor->queued : actor->life;
@@ -278,7 +247,7 @@ void BtlCaptionUpdate(void) {
                     TextRender(gPartyMoves[actor->command].name, 1, 0x12);
                 } else if (action == 0xA3) {
                     TextRender(gItems[actor->command].name, 1, 0x12);
-                } else if (actor->health <= 0) {
+                } else if (actor->sheet.hp <= 0) {
                     TextRender(D_001694C2, 1, 0x12);
                 } else {
                     TextRender(D_00168B20[action], 1, 0x12);
@@ -349,7 +318,7 @@ void BtlCaptionDraw(void) {
     actor = w->actor;
     color |= (s32)(box->alpha * 255.0f) << 24;
     njSetTextureFn(&w->list);
-    sheet = (UnitSheet *)&actor->name;
+    sheet = &actor->sheet;
     njQuadTextureStartFn(1);
     njSetQuadTextureFn(0, color);
     if (actor->index >= 4) {
@@ -392,20 +361,20 @@ void BtlCaptionDraw(void) {
         DrawRect(&rect, 5.0f / 7.0f);
         rect.x0 = box->x + 84.0f;
         rect.y0 = box->y + 0.0f + 24.0f;
-        BtlDrawNumber(sheet->points, -4, &rect, uv - 23, 5.0f / 7.0f);
+        BtlDrawNumber(sheet->mp, -4, &rect, uv - 23, 5.0f / 7.0f);
         rect.x0 += 12.0f;
-        BtlDrawNumber(sheet->maxPoints, 4, &rect, uv - 23, 5.0f / 7.0f);
+        BtlDrawNumber(sheet->maxMp, 4, &rect, uv - 23, 5.0f / 7.0f);
         rect.x0 = box->x + 84.0f;
         rect.y0 = box->y + 0.0f + 48.0f;
-        BtlDrawNumber(sheet->points2, -4, &rect, uv - 23, 5.0f / 7.0f);
+        BtlDrawNumber(sheet->sp, -4, &rect, uv - 23, 5.0f / 7.0f);
         rect.x0 += 12.0f;
-        BtlDrawNumber(sheet->maxPoints2, 4, &rect, uv - 23, 5.0f / 7.0f);
+        BtlDrawNumber(sheet->maxSp, 4, &rect, uv - 23, 5.0f / 7.0f);
     }
     rect.x0 = box->x + 84.0f;
     rect.y0 = box->y + 0.0f;
-    BtlDrawNumber(sheet->health, -4, &rect, uv - 23, 5.0f / 7.0f);
+    BtlDrawNumber(sheet->hp, -4, &rect, uv - 23, 5.0f / 7.0f);
     rect.x0 += 12.0f;
-    BtlDrawNumber(sheet->maxHealth, 4, &rect, uv - 23, 5.0f / 7.0f);
+    BtlDrawNumber(sheet->maxHp, 4, &rect, uv - 23, 5.0f / 7.0f);
     scale.unk8 = 0;
     scale.unkC = 0;
     scale.sx = 1.0f;
@@ -418,7 +387,7 @@ void BtlCaptionDraw(void) {
         BtlSpriteDraw(&scale, &btlCharNameSprites[((MemberData *)btlUnits[actor->target].data)->character], box->x + 224.0f, box->y + 104.0f, SCALE);
     } else {
         njSetQuadTextureFn(1, color);
-        BtlSpriteDraw(&scale, &btlEnemyNameSprites[((EnemyNameData *)btlUnits[actor->target].data)->nameSprite], box->x + 224.0f, box->y + 104.0f, SCALE);
+        BtlSpriteDraw(&scale, &btlEnemyNameSprites[((EnemyData *)btlUnits[actor->target].data)->template.nameSprite], box->x + 224.0f, box->y + 104.0f, SCALE);
     }
     njSetTextureFn(btlMenuTextures);
     njSetQuadTextureFn(3, color);
@@ -513,13 +482,13 @@ void BtlCaptionDraw(void) {
     if (actor->index < 4) {
         njSetQuadTextureFn(2, color);
         BtlSpriteDraw(&scale, &btlCaptionPortraitSprites[((MemberData *)actor->data)->character], box->x + w->slide, 268.0f, SCALE);
-    } else if (sheet->stars > 0xFFFF) {
+    } else if (sheet->unk12C > 0xFFFF) {
         njSetTextureFn(btlFxTexList);
         njSetQuadTextureFn(1, color);
         BtlSpriteDraw(&scale, btlCaptionDropStarSprite, box->x + 164.0f, box->y + 60.0f, SCALE);
-        if (sheet->stars > 0x1FFFF) {
+        if (sheet->unk12C > 0x1FFFF) {
             BtlSpriteDraw(&scale, btlCaptionDropStarSprite, box->x + 164.0f + 28.0f, box->y + 60.0f, SCALE);
-            if (sheet->stars > 0x2FFFF) {
+            if (sheet->unk12C > 0x2FFFF) {
                 BtlSpriteDraw(&scale, btlCaptionDropStarSprite, box->x + 164.0f + 56.0f, box->y + 60.0f, SCALE);
             }
         }

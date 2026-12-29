@@ -361,8 +361,8 @@ void BtlUnitInfoDraw(void) {
                 1.0f / 1.73f);
         }
         if (SEL.kind == 0) {
-            if (gItems[w->PICKED].effect != 0xFFFFFFFF) {
-                BtlSpriteDraw(&scale, &D_00168EA0[D_00169220[((s8 *)gItems + gItems[w->PICKED].effect)[1]]],
+            if (gItems[w->PICKED].use != 0xFFFFFFFF) {
+                BtlSpriteDraw(&scale, &D_00168EA0[D_00169220[((s8 *)gItems + gItems[w->PICKED].use)[1]]],
                     name->x + 176.0f, name->y + 4.0f, NAME_SCALE);
             }
             if (w->PICKED >= 0x2BD && w->PICKED < 0x2C7) {
@@ -376,7 +376,7 @@ void BtlUnitInfoDraw(void) {
             f32 z;
             s32 i;
 
-            BtlSpriteDraw(&scale, &D_00168EA0[D_00169220[gPartyMoves[w->PICKED].icon]], name->x + 176.0f,
+            BtlSpriteDraw(&scale, &D_00168EA0[D_00169220[gPartyMoves[w->PICKED].area]], name->x + 176.0f,
                 name->y + 4.0f, NAME_SCALE);
             if (SEL.page == 0) {
                 BtlSpriteDraw(&scale, D_001680D0, name->x + 96.0f, name->y + 12.0f, NAME_SCALE);
@@ -415,12 +415,12 @@ void BtlUnitInfoDraw(void) {
                 y = list->y + 8.0f;
                 njSetQuadTexture(4, color);
                 for (; i < end; i++, item++) {
-                    BtlSpriteDraw(&scale, &btlItemIconGlyph[gItems[*item].icon], list->x + 4.0f, y, LIST_SCALE);
+                    BtlSpriteDraw(&scale, &btlItemIconGlyph[gItems[*item].kind], list->x + 4.0f, y, LIST_SCALE);
                     y += 28.0f;
                 }
                 scale.sx = scale.sy = (njCos(btlFrameCount << 9) - 1.0f) * -0.15f + 1.5f;
                 big = scale.sx - 1.0f;
-                BtlSpriteDraw(&scale, &btlItemIconGlyph[gItems[w->PICKED].icon],
+                BtlSpriteDraw(&scale, &btlItemIconGlyph[gItems[w->PICKED].kind],
                     name->x + 24.0f - w->slide - big * 12.0f - 18.0f, 108.0f - big * 24.0f, NAME_SCALE);
             } else {
                 y = list->y + 8.0f;

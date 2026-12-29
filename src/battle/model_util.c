@@ -1,7 +1,7 @@
 /* Ninja model trees: vector length, unit speeds, bounds, swapping nodes, hiding one. */
 #include "common.h"
 
-typedef struct  {
+typedef struct {
     s32 id;
     s32 other;
     u8 pad8[4];
@@ -26,7 +26,7 @@ typedef struct {
     s32 unk8;
 } Arg10D640;
 
-typedef struct  {
+typedef struct {
     f32 x;
     f32 y;
     f32 z;
@@ -49,7 +49,7 @@ struct Node0010D640 {
     Node0010D640 *sibling;
 };
 
-typedef struct  {
+typedef struct {
     Node0010D640 **held;
     s32 index;
     s32 target;

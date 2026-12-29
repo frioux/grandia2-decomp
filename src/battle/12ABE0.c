@@ -15,13 +15,13 @@ struct Node0012ABE0 {
     Node0012ABE0 *child;
     Node0012ABE0 *next;
 };
-typedef struct  {
+typedef struct {
     f32 x0;
     f32 z0;
     f32 x1;
     f32 z1;
 } Box0012ABE0;
-typedef struct  {
+typedef struct {
     s32 unk0;
     s32 colour;
     f32 x0;
@@ -31,11 +31,11 @@ typedef struct  {
     f32 x;
     f32 z;
 } Part0012ABE0;
-typedef struct  {
+typedef struct {
     u8 pad0[0xC];
     Part0012ABE0 part;
 } Line0012ABE0;
-typedef struct  {
+typedef struct {
     s32 unk0;
     Node0012ABE0 *below;
     Node0012ABE0 *above;
@@ -47,7 +47,7 @@ typedef struct  {
     s32 boxCount;
     Box0012ABE0 *boxes;
 } Ground0012ABE0;
-typedef struct  {
+typedef struct {
     f32 x;
     f32 y;
     f32 z;

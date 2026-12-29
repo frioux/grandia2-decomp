@@ -174,17 +174,17 @@ extern void TexEntriesPin(void);
 extern void TexEntriesUnpin(void);
 extern s32 gSndGroupBankId;
 extern s8 gChrTenantIconShown;
-extern u32 D_00239450;
-extern s32 D_00239454;
+extern u32 gFieldBattleStep;
+extern s32 gFieldBattleCounter;
 extern s8 gFieldExit;
 extern s8 gFieldNextProgram;
 extern s32 gFieldMapDir;
-extern s32 D_002471E8;
-extern s32 D_002471EC;
-extern s32 D_002471F0;
-extern s32 D_002471F4;
-extern s32 D_002471F8;
-extern s32 D_002471FC;
+extern s32 gFieldHeapFreeBeforeBattle;
+extern s32 gFieldHeapLargestBeforeBattle;
+extern s32 gFieldHeapFreeAfterBattle;
+extern s32 gFieldHeapLargestAfterBattle;
+extern s32 gFieldBattleFadeFrames;
+extern s32 gFieldBattleStartSound;
 extern s32 FieldGdFsRead(s32, s32, void *);
 extern char gFieldRunProgramFileName[];
 extern void MenuSetupStatusLabels();
@@ -213,7 +213,7 @@ void FieldBattleParamsFree(void) {
     }
 }
 
-void func_001FADD8(void) {
+void FieldBattleStub(void) {
 }
 
 /* fills the block the battle overlay is given */
@@ -367,14 +367,14 @@ void FieldBattleLoadTick(void) {
 void FieldStateBattle(void) {
     s32 i;
 
-    switch (D_00239450) {
+    switch (gFieldBattleStep) {
     case 0:
         SndSaveAmbientAndStop();
         SndSetVolume(SndGetStreamHandle(), 0, 10);
         gBattleLoadStep = 0;
         ScriptFlagsSet(0x1A, 7, 1);
         FieldBattleProgramLoad();
-        syMallocStat(&D_002471E8, &D_002471EC);
+        syMallocStat(&gFieldHeapFreeBeforeBattle, &gFieldHeapLargestBeforeBattle);
         FldBgReset();
         if (++gSaveData->battles > 9999998) {
             gSaveData->battles = 9999999;
@@ -383,63 +383,63 @@ void FieldStateBattle(void) {
         FieldMapFreeKeptFiles();
         FieldMapCacheFree();
         FieldPartyExtraTexRelease();
-        syMallocStat(&D_002471E8, &D_002471EC);
+        syMallocStat(&gFieldHeapFreeBeforeBattle, &gFieldHeapLargestBeforeBattle);
         gBattleBuffer = (void *)memAlloc(0x200000);
-        syMallocStat(&D_002471E8, &D_002471EC);
-        if (D_002471E8 != D_002471EC) {
-            func_001FADD8();
+        syMallocStat(&gFieldHeapFreeBeforeBattle, &gFieldHeapLargestBeforeBattle);
+        if (gFieldHeapFreeBeforeBattle != gFieldHeapLargestBeforeBattle) {
+            FieldBattleStub();
         }
-        D_00239450 = 1;
-        D_00239454 = 0;
+        gFieldBattleStep = 1;
+        gFieldBattleCounter = 0;
     case 1:
-        if (D_00239454 == 1 && ScriptFlagTestBit(0x1F, 5, 0) != 0) {
-            D_002471FC = SndAlloc(0xF);
-            SndPlay(D_002471FC, 0xF);
+        if (gFieldBattleCounter == 1 && ScriptFlagTestBit(0x1F, 5, 0) != 0) {
+            gFieldBattleStartSound = SndAlloc(0xF);
+            SndPlay(gFieldBattleStartSound, 0xF);
         }
         if (FieldBattleTransitionTick() != 0) {
             /* matching quirk: the do/while */
             do {
-                D_00239454 = 0;
-                D_00239450++;
+                gFieldBattleCounter = 0;
+                gFieldBattleStep++;
             } while (0);
         }
         FieldBattleLoadTick();
-        D_002471F8 = 30;
-        D_00239454++;
+        gFieldBattleFadeFrames = 30;
+        gFieldBattleCounter++;
         break;
     case 2:
         FieldBattleLoadTick();
-        if (D_002471F8 == 30) {
-            D_002471F8 = 29;
-            SndSetVolume(D_002471FC, 0, 0xB4);
+        if (gFieldBattleFadeFrames == 30) {
+            gFieldBattleFadeFrames = 29;
+            SndSetVolume(gFieldBattleStartSound, 0, 0xB4);
         }
         if (gBattleLoadStep != 3) {
             break;
         }
-        if (--D_002471F8 > 0) {
+        if (--gFieldBattleFadeFrames > 0) {
             break;
         }
         SndFree(SndGetStreamHandle());
         gChrTenantIconShown = 0;
         gBattleParams->files = gBattleBuffer;
         gBattleLoadStep = 0;
-        D_00239454 = 0;
-        D_00239450++;
+        gFieldBattleCounter = 0;
+        gFieldBattleStep++;
     case 3:
         TexEntriesPin();
         FieldTexListInit();
-        syMallocStat(&D_002471F0, &D_002471F4);
+        syMallocStat(&gFieldHeapFreeAfterBattle, &gFieldHeapLargestAfterBattle);
         {
             s32 changed = 0;
 
-            if (D_002471F0 != D_002471E8) {
+            if (gFieldHeapFreeAfterBattle != gFieldHeapFreeBeforeBattle) {
                 changed++;
             }
-            if (D_002471F4 != D_002471EC) {
+            if (gFieldHeapLargestAfterBattle != gFieldHeapLargestBeforeBattle) {
                 changed++;
             }
             if (changed != 0) {
-                func_001FADD8();
+                FieldBattleStub();
             }
         }
         njSetVSyncFunction(0);
@@ -474,7 +474,7 @@ void FieldStateBattle(void) {
         }
         FogApply();
         ScriptFlagsSet(0x1A, 7, 2);
-        D_00239450++;
+        gFieldBattleStep++;
         break;
         case 4: {
             s32 enemy;
@@ -490,7 +490,7 @@ void FieldStateBattle(void) {
             gdFsSetDir(gFieldMapDir);
             enemy = 0;
             group = gBattleEncounter->group;
-            D_00239454 = 0;
+            gFieldBattleCounter = 0;
             for (; i < gBattleParams->groupCount; i++) {
                 if (group->entries[i].body != 0 && (count = gBattleParams->groups[i].count) > 0) {
                     enemy = (s32)group->entries[i].body;
@@ -507,11 +507,11 @@ void FieldStateBattle(void) {
                     count = gBattleParams->groups[i].count;
 
                     group->entries[i].count = count;
-                    D_00239454 += count;
+                    gFieldBattleCounter += count;
 
                 }
             }
-            if (D_00239454 == 0) {
+            if (gFieldBattleCounter == 0) {
                 gBattleEncounter->flags &= ~3;
                 /* matching quirk: the do/while */
                 do {
@@ -530,24 +530,24 @@ void FieldStateBattle(void) {
                     gSaveData->wins = 9999999;
                 }
             }
-            D_00239450++;
+            gFieldBattleStep++;
         }
     case 5:
         if (FieldMapKeptFilesLoad() == 0) {
             break;
         }
-        D_00239450++;
+        gFieldBattleStep++;
     case 6:
         if (FldBgReadFile() == 0) {
             break;
         }
-        D_00239450++;
+        gFieldBattleStep++;
     case 7:
         FieldPartyExtraTexReload();
-        D_00239450++;
+        gFieldBattleStep++;
     case 8:
         if (SndAmbientTick() != 0) {
-            D_00239450 = 0;
+            gFieldBattleStep = 0;
             ScriptFlagsSet(0x1A, 7, 0);
             FieldSetState(2);
         }

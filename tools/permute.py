@@ -161,11 +161,21 @@ def save_best(d, g, base):
     return found[0]
 
 
+def rescore(d, job):
+    """best.c's score as check.py sees it. The permuter scores its own copy of
+    the source, which can differ from what it saves (it has dropped the body of
+    a `static inline`)."""
+    with core.Engine(core.Binary(job["binary"]), 1) as engine:
+        return engine.evaluate((d / "best.c").read_text(), [job["func"]])[job["func"]].score
+
+
 def run(d, minutes, jobs, seed_args=()):
     """Run the permuter on a set-up directory for up to `minutes`.
 
-    Returns {base, best, iterations, seconds, output}; output is the best
-    candidate's directory, or None if nothing beat the base."""
+    Returns {base, best, claimed, iterations, seconds, output}; output is the
+    best candidate's directory, or None if nothing beat the base. best is the
+    score of best.c; claimed is what the permuter said, where that differs, else
+    None."""
     job = json.loads((d / "job.json").read_text())
     log = d / "log.txt"
     tmp = tempfile.mkdtemp(prefix="g2perm-", dir=core.tmp_root())
@@ -209,10 +219,12 @@ def run(d, minutes, jobs, seed_args=()):
     best = save_best(d, job["g"], base)
     for _, path in outputs(d)[3:]:
         shutil.rmtree(path)
-    result = {"base": base, "best": best[0] if best else base, "output": None,
+    result = {"base": base, "best": best[0] if best else base, "output": None, "claimed": None,
               "iterations": int(iterations[-1]) if iterations else 0, "seconds": time.time() - (began or start)}
     if best:
         result["output"] = best[1]
+        if (d / "best.c").exists() and (score := rescore(d, job)) != best[0]:
+            result["best"], result["claimed"] = score, best[0]
     return result
 
 
@@ -243,6 +255,10 @@ def main():
     seconds = max(result["seconds"], 0.001)
     print(f"RESULT {tag} {args.binary} {args.func} base={result['base']} best={result['best']} "
           f"iterations={result['iterations']} seconds={seconds:.0f} rate={result['iterations'] / seconds:.0f}/s -j{jobs}")
+    if result["claimed"] is not None:
+        score = "does not compile" if result["best"] >= core.FAILED else f"scores {result['best']}"
+        print(f"DISAGREEMENT: the permuter scored its best {result['claimed']}, but check.py says best.c {score}. "
+              "Do not use best.c as it is: compare it with the source it started from.")
     if result["base"] == 0:
         print(f"{path.relative_to(ROOT) if path.is_relative_to(ROOT) else path} already matches.")
     if result["output"]:

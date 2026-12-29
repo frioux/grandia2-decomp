@@ -257,9 +257,9 @@ extern u8 D_00239DC8[];
 extern f32 gCamScreenWidth;
 extern f32 gCamTiltFrames;
 extern f32 gCamTurnSpeed;
-extern f32 gCamTurnPressureL;
-extern f32 gCamTurnPressureR;
-extern s32 fptoui(f32);
+extern f32 gCamTurnTriggerR;
+extern f32 gCamTurnTriggerL;
+extern s32 __fixunssfsi(f32);
 extern s32 gCamTiltMode;
 extern s32 gCamMatrixStack;
 extern f32 gCamLastLookAtX;
@@ -308,20 +308,6 @@ void CamScrUpdate(void);
 void CamScrApplyLimits(void);
 f32 CamScrClampYaw(f32 angle);
 f32 CamEdgeFade(void);
-
-/* these copies of the shared helpers have other names so far */
-#define ObjMoveToCam ObjMoveToVecCam
-#define ObjSetRotationCam ObjSetRotationVecCam
-#define ObjSetRotationXYZCam ObjSetRotationXYZVecCam
-#define ObjGetRotationCam ObjGetRotationVecCam
-#define ObjGetRotationXYZCam ObjGetRotationXYZVecCam
-#define ObjOrbitCam ObjOrbitVecCam
-#define ChrObjSetRotationCam ChrObjSetRotationVecCam
-#define ChrObjSetRotationXYZCam ChrObjSetRotationXYZVecCam
-#define ChrObjGetRotationCam ChrObjGetRotationVecCam
-#define ChrObjGetRotationXYZCam ChrObjGetRotationXYZVecCam
-#define ChrObjOrbitCam ChrObjOrbitVecCam
-#define ChrObjMotionLastFrameCam ChrObjMotionLastFrameVecCam
 
 #define VEC_SUFFIX Cam
 #include "field_vec_funcs.h"
@@ -1345,38 +1331,38 @@ void CamPadTurn(FieldPad *pad, FieldCamera *cam) {
     angle = (cam->yaw * 360.0) / 65536.0;
     limit = CamEdgeFade();
     speed = gCamTurnSpeed * limit;
-    if ((gCamTurnPressureR * decay) > ((f32) pad->triggerL)) {
-        t = PadPressureRatio(fptoui(gCamTurnPressureR));
+    if ((gCamTurnTriggerL * decay) > ((f32) pad->triggerL)) {
+        t = PadPressureRatio(__fixunssfsi(gCamTurnTriggerL));
         angle += (t * t) * speed;
-        gCamTurnPressureR *= decay;
-        if (gCamTurnPressureR < 10.0f) {
-            gCamTurnPressureR = 0.0f;
+        gCamTurnTriggerL *= decay;
+        if (gCamTurnTriggerL < 10.0f) {
+            gCamTurnTriggerL = 0.0f;
         }
     } else
         if (pad->triggerL > 20) {
         t = PadPressureRatio(pad->triggerL - 20);
         angle += (t * t) * speed;
-        gCamTurnPressureR = pad->triggerL;
+        gCamTurnTriggerL = pad->triggerL;
     }
-    if (((f32) pad->triggerR) < (gCamTurnPressureL * decay)) {
-        t = PadPressureRatio(fptoui(gCamTurnPressureL));
+    if (((f32) pad->triggerR) < (gCamTurnTriggerR * decay)) {
+        t = PadPressureRatio(__fixunssfsi(gCamTurnTriggerR));
         angle -= (t * t) * speed;
-        gCamTurnPressureL *= decay;
-        if (gCamTurnPressureL < 10.0f) {
-            gCamTurnPressureL = 0.0f;
+        gCamTurnTriggerR *= decay;
+        if (gCamTurnTriggerR < 10.0f) {
+            gCamTurnTriggerR = 0.0f;
         }
     } else
         if (pad->triggerR > 20) {
         t = PadPressureRatio(pad->triggerR - 20);
         angle -= (t * t) * speed;
-        gCamTurnPressureL = pad->triggerR;
+        gCamTurnTriggerR = pad->triggerR;
     }
     cam->yaw = (angle * 65536.0) / 360.0;
 }
 
 void CamPadTurnReset(void) {
-    (*(s32 *) &gCamTurnPressureR) = 0;
-    (*(s32 *) &gCamTurnPressureL) = 0;
+    (*(s32 *) &gCamTurnTriggerL) = 0;
+    (*(s32 *) &gCamTurnTriggerR) = 0;
 }
 
 void CamPadTilt(FieldPad *pad, FieldCamera *camera) {
@@ -1635,7 +1621,7 @@ void CamScrSetTable(s32 arg0) {
     camScrTable = arg0;
 }
 
-u8 *func_00213CD0(s32 index) {
+u8 *CamScrTableEntry(s32 index) {
     s32 *base = (*(s32 * *) &camScrTable);
     s32 *table = base + base[0];
     s32 *p = table + 1;

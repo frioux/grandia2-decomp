@@ -63,7 +63,7 @@ void MenuTacticsOpen(void) {
     menu->listState = 0xFF;
     menu->row = 1;
     for (count = 0; count < 4; count++) {
-        menu->values[count] = btlUnits[count].tactics;
+        menu->values[count] = btlUnits[count].sheet.tactics;
     }
     for (count = 0; count < 4 && btlUnits[count].life != 0; count++) {
     }
@@ -108,7 +108,7 @@ s32 MenuTacticsUpdate(void) {
     if (menu->state == 0xFF) {
         if (menu->result == 1) {
             for (i = 0; i < 4; i++) {
-                btlUnits[i].tactics = menu->values[i];
+                btlUnits[i].sheet.tactics = menu->values[i];
             }
             btlOptions.tactics = menu->values[4];
             for (i = 0; i < 5; i++) {
@@ -339,7 +339,7 @@ void MenuTacticsDraw(void) {
             s32 i;
 
             for (i = 0; i < 4; i++, unit++) {
-                if (unit->life >= 0x40 && unit->tactics == 0) {
+                if (unit->life >= 0x40 && unit->sheet.tactics == 0) {
                     break;
                 }
             }

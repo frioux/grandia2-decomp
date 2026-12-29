@@ -1,4 +1,4 @@
-/* levers best, score 348; note the disc uses index [i + 1] for every array in the loop, this draft does not. */
+/* score 320: the disc indexes every array in the loop with i + 1 and starts from the plain symbols; here that merges i + 1 with the increment, so these are other elements. */
 #include "common.h"
 
 typedef struct  {
@@ -19,6 +19,7 @@ extern void njCalcPoint(M *, Vec *, Vec *);
 
 void njCnkSetGaMultiLightMatrices(void) {
     s32 i;
+    Vec unused;
     if (njCnkGaMultiLightSwitch[0] != 0) {
         njCalcVector(0, &njCnkGaMultiLightVector, &njCnkGaMultiLightViewVector);
     } else {

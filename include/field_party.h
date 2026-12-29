@@ -56,17 +56,6 @@ typedef struct {
 
 extern Party gParty;
 
-/* A tenant (model at 0xC) or a party member (partyModel at 0x24), for the
- * occasion handlers that treat both alike. */
-typedef struct OccWho {
-    u8 unk0[0x8];
-    u16 flags;
-    u16 actFlags;
-    FieldActorModel *model;
-    u8 unk10[0x14];
-    FieldActorModel *partyModel;
-} OccWho;
-
 FieldActor *PartyMemberGet(s32 index);
 FieldActor *PartyGetMemberById(s32 id);
 

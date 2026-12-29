@@ -222,7 +222,7 @@ void FldSkyDraw(void) {
     v += base + 0.5f;
     half = dt * 0.5f;
     verts = gFieldWorkBuffer;
-    (*(void (**)(s32)) njTextureClampSlot)(1);
+    njTextureClamp(1);
     q = 1.0f / 65535.0f;
     p = (f32 *) verts;
     x = -cx * 3.0f;
@@ -316,5 +316,5 @@ void FldSkyDraw(void) {
     if (FogIsOn() != 0) {
         njFogEnable();
     }
-    (*(void (**)(s32)) njTextureClampSlot)(0);
+    njTextureClamp(0);
 }

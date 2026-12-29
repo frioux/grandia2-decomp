@@ -106,37 +106,6 @@ s32 PartyHasMember(s32 id);
 s32 PartyAddMember(s32 id);
 s32 FieldPartyRemove(s32 id);
 
-/* these copies of the shared helpers have other names so far */
-#define ObjMoveToRoster ObjMoveToVecParty
-#define ObjSetRotationRoster ObjSetRotationVecParty
-#define ObjSetRotationXYZRoster ObjSetRotationXYZVecParty
-#define ObjGetRotationRoster ObjGetRotationVecParty
-#define ObjGetRotationXYZRoster ObjGetRotationXYZVecParty
-#define ObjOrbitRoster ObjOrbitVecParty
-#define ChrObjSetAlphaRoster ChrObjSetAlphaParty
-#define ChrObjGetAlphaRoster ChrObjGetAlphaParty
-#define ChrObjSetRotationRoster ChrObjSetRotationVecParty
-#define ChrObjSetRotationXYZRoster ChrObjSetRotationXYZVecParty
-#define ChrObjGetPositionXYZRoster ChrObjGetPositionXYZParty
-#define ChrObjGetRotationRoster ChrObjGetRotationVecParty
-#define ChrObjGetRotationXYZRoster ChrObjGetRotationXYZVecParty
-#define ChrObjGetAngleRoster ChrObjGetAngleParty
-#define ChrObjGetScaleRoster ChrObjGetScaleParty
-#define ChrObjGetScaleXYZRoster ChrObjGetScaleXYZParty
-#define ChrObjTranslateRoster ChrObjTranslateParty
-#define ChrObjTranslateXYZRoster ChrObjTranslateXYZParty
-#define ChrObjOrbitRoster ChrObjOrbitVecParty
-#define ChrObjScaleByRoster ChrObjScaleByParty
-#define ChrObjScaleByXYZRoster ChrObjScaleByXYZParty
-#define ChrObjSetMotionRoster ChrObjSetMotionParty
-#define ChrObjSetMotionNumberRoster ChrObjSetMotionNumberParty
-#define ChrObjGetMotionFrameRoster ChrObjGetMotionFrameParty
-#define ChrObjSetMotionFrameRoster ChrObjSetMotionFrameParty
-#define ChrObjMotionHoldEndRoster ChrObjMotionHoldEndParty
-#define ChrObjMotionLastFrameRoster ChrObjMotionLastFrameVecParty
-#define ChrObjSetFlagsRoster ChrObjSetFlagsParty
-#define ChrObjSetFlags2Roster ChrObjSetFlags2Party
-
 #define VEC_SUFFIX Party
 #include "field_vec_funcs.h"
 

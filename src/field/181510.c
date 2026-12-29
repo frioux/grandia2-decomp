@@ -18,7 +18,7 @@ s32 DebugLoadFile(char *name) {
         return 0;
     }
     {
-        (*(s32 (**)(s32, s32 *))gdFsGetFileSizeSlot)(file, info);
+        gdFsGetFileSize(file, info);
         gdFsGetFileSctSize(file, &info[1]);
         data = memAlloc(info[1] << 11);
         gdFsRead(file, info[1], data);
@@ -39,7 +39,7 @@ s32 DebugLoadFileB(char *name) {
         return 0;
     }
     {
-        (*(s32 (**)(s32, s32 *))gdFsGetFileSizeSlot)(file, info);
+        gdFsGetFileSize(file, info);
         gdFsGetFileSctSize(file, &info[1]);
         data = memAlloc(info[1] << 11);
         gdFsRead(file, info[1], data);

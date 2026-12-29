@@ -3,111 +3,73 @@
 #include "field_occ.h"
 
 typedef struct {
-    s16 kind;
-    s16 on;
-    s16 time;
-    s16 type;
-    s16 id;
-    s16 unkA;
-    f32 colorStep[3];
-    f32 rangeStep[2];
-    f32 zStep[2];
-    f32 rangeFrom[2];
-    f32 zFrom[2];
-    s16 colorFrom[3];
-    s16 count;
-} OccFogState;
-
-typedef struct {
-    u8 unk0[0x6];
-    s16 stop;
-    u8 unk8[0xC];
-    f32 vel[3];
-} StateSetChr;
-
-typedef struct {
-    u8 unk0[0x58];
-    f32 color[3];
-    f32 z0;
-    f32 z1;
-    f32 z2;
-    f32 z3;
-} FogEntry;
-
-typedef struct {
-    u8 unk0[0x4C];
-    FogEntry *entries;
-} FogMap;
-
-typedef struct {
     u8 pad0;
     u8 flags;
-} StateSetFlags;
+} PartyState;
 
 extern u8 *gSaveTimeOfDayPtr;
 extern s32 gFieldInputLock;
 s32 EvtFlagSetByType(s16, s16, s32);
-StateSetChr *PartyMemberGet(s32);
-StateSetChr *PartyGetMemberById(s32);
 void PartyTrailRefill(void);
 void FogSetColor(s32);
 void FogSetRange(f32, f32, f32, f32);
 void FogGetColor(s32 *);
 void FogGetRange(f32 *, f32 *, f32 *, f32 *);
-FogMap *FldCamConfigGet(void);
+FldCamConfig *FldCamConfigGet(void);
 void MiniGameStart(void);
 void LaneGameStart(void);
-StateSetFlags *PartyGetState(void);
+PartyState *PartyGetState(void);
 extern void FieldCallProgram(s32);
-extern void *FldBgFindById(s16);
+extern FldBg *FldBgFindById(s16);
 extern void FldBgLoadTextures(s16);
 extern s32 FldBgReleaseTextures(s16);
 
+/* one change of the field's state (OCC_SET_*): a flag, the input lock, the followers, fog, a mini game */
 void OccStateSetForwardStart(OccEntry *o) {
-    OccFogState *s = (OccFogState *)o->params.raw;
+    OccStateSet *s = &o->params.stateSet;
     s32 i;
-    StateSetChr *e;
-    StateSetFlags *p;
+    FieldActor *e;
+    PartyState *p;
     s32 c;
     f32 range[4];
     f32 z[4];
-    FogEntry *fog;
+    TimeFog *fog;
     s32 r, g, b;
     s32 cr, cg, cb;
 
     o->timer = 0;
-    switch (((OccFogState *)o->params.raw)->kind) {
-    case 0:
-        if ((u16)(s->type - 4) < 3) {
-            EvtFlagSetByType(s->type, s->id, s->on);
+    switch (o->params.stateSet.action) {
+    case OCC_SET_FLAG:
+        if ((u16)(s->flagType - 4) < 3) {
+            EvtFlagSetByType(s->flagType, s->flagId, s->on);
         }
         break;
-    case 1:
+    case OCC_SET_INPUT_LOCK:
         EvtFlagSetByType(1, 0xF0, s->on);
         if (s->on != 0) {
             gFieldInputLock |= 1;
         }
-        if (o->flags & 0x100) {
+        if (o->flags & OCC_OPTION_1) {
             EvtFlagSetByType(1, 0xC2, s->on);
         }
         {
-            StateSetChr *p = PartyMemberGet(0);
-            p->vel[0] = 0;
-            p->vel[1] = 0;
-            p->vel[2] = 0;
+            FieldActor *p = PartyMemberGet(0);
+            p->vector[0] = 0;
+            p->vector[1] = 0;
+            p->vector[2] = 0;
         }
         break;
-    case 2:
+    case OCC_SET_FOLLOWERS_STOP:
         for (i = 1; i < 8; i++) {
             e = PartyGetMemberById(i);
             if (e != 0) {
                 if (s->on == 0) {
-                    e->stop = 0;
+                    e->mode = 0;
                 } else {
-                    e->stop = 1;
-                    e->vel[0] = 0;
-                    e->vel[1] = 0;
-                    e->vel[2] = 0;
+                    e->mode = 1;
+                    e->vector[0] = 0;
+                    e->vector[1] = 0;
+                    e->vector[2] = 0;
                 }
             }
         }
@@ -115,7 +77,7 @@ void OccStateSetForwardStart(OccEntry *o) {
             PartyTrailRefill();
         }
         break;
-    case 3:
+    case OCC_SET_MAP_FOG:
         FogGetColor(&c);
         FogGetRange(z, range, &z[1], &range[1]);
         s->colorFrom[0] = (c >> 16) & 0xFF;
@@ -125,7 +87,7 @@ void OccStateSetForwardStart(OccEntry *o) {
         s->rangeFrom[1] = range[1];
         s->zFrom[0] = z[0];
         s->zFrom[1] = z[1];
-        fog = (FogEntry *)(*gSaveTimeOfDayPtr * 0x74 + (s32)FldCamConfigGet()->entries);
+        fog = (TimeFog *)(*gSaveTimeOfDayPtr * sizeof(TimeFog) + (s32)FldCamConfigGet()->fogs);
         cr = fog->color[0] * 255.0f;
         cg = fog->color[1] * 255.0f;
         cb = fog->color[2] * 255.0f;
@@ -143,13 +105,13 @@ void OccStateSetForwardStart(OccEntry *o) {
         o->timer = s->time;
         s->count = 0;
         break;
-    case 4:
+    case OCC_SET_MINI_GAME:
         MiniGameStart();
         break;
-    case 5:
+    case OCC_SET_LANE_GAME:
         LaneGameStart();
         break;
-    case 6:
+    case OCC_SET_PARTY_STATE:
         p = PartyGetState();
         if (s->on == 0) {
             p->flags &= ~1;
@@ -160,9 +122,9 @@ void OccStateSetForwardStart(OccEntry *o) {
     }
 }
 
-/* A frame of state 3, the fog fading to the map's next setting. */
+/* a frame of the fog fading back to the map's fog for the time of day */
 void OccStateSetForward(OccEntry *o) {
-    OccFogState *s = (OccFogState *)o->params.raw;
+    OccStateSet *s = &o->params.stateSet;
     f32 range[4];
     f32 z[4];
     s32 cr;
@@ -170,9 +132,9 @@ void OccStateSetForward(OccEntry *o) {
     s32 cb;
     s32 color;
     f32 r;
-    FogEntry *e;
+    TimeFog *e;
 
-    if (((OccFogState *)o->params.raw)->kind != 3) {
+    if (o->params.stateSet.action != OCC_SET_MAP_FOG) {
         return;
     }
     s->count++;
@@ -186,10 +148,11 @@ void OccStateSetForward(OccEntry *o) {
     z[1] = s->zFrom[1] + s->zStep[1] * r;
     color = (cr << 16) + (cg << 8) + cb;
     if (s->count == s->time) {
-        FogMap *m = FldCamConfigGet();
+        FldCamConfig *m = FldCamConfigGet();
 
-        /* matching quirk */
-        e = (FogEntry *)(*gSaveTimeOfDayPtr * sizeof(FogEntry) + (u32)m->entries);
+        /* matching quirk: an integer sum, not &m->fogs[n], to get the operand
+           order */
+        e = (TimeFog *)(*gSaveTimeOfDayPtr * sizeof(TimeFog) + (u32)m->fogs);
         FogSetColor(((s32)(e->color[0] * 255.0f) << 16) + ((s32)(e->color[1] * 255.0f) << 8) +
                       (s32)(e->color[2] * 255.0f));
         FogSetRange(e->z0, e->z2, e->z1, e->z3);
@@ -199,25 +162,27 @@ void OccStateSetForward(OccEntry *o) {
     }
 }
 
-void OccMovieForward(u8 *object) {
-    FieldCallProgram(*(s16 *) (object + 0x20));
+/* plays a movie */
+void OccMovieForward(OccEntry *o) {
+    FieldCallProgram(o->params.movie.movie);
 }
 
-s32 OccBgForward(void *arg0) {
-    void *temp_s1;
-    void *temp_v0;
-    temp_s1 = arg0 + 0x20;
-    if ((*((s16 *) (((u8 *) temp_s1) + 2))) == 0) {
-        FldBgLoadTextures(*((s16 *) (((u8 *) arg0) + 0x20)));
-        temp_v0 = FldBgFindById(*((s16 *) (((u8 *) arg0) + 0x20)));
-        if (temp_v0 != 0) {
-            *((f32 *) (((u8 *) temp_v0) + 0x14)) = (f32) (*((s16 *) (((u8 *) temp_s1) + 4)));
-            *((f32 *) (((u8 *) temp_v0) + 0x18)) = (f32) (*((s16 *) (((u8 *) temp_s1) + 6)));
-            *((f32 *) (((u8 *) temp_v0) + 8)) = (f32) (*((f32 *) (((u8 *) temp_s1) + 0xC)));
-            *((f32 *) (((u8 *) temp_v0) + 0xC)) = (f32) (*((f32 *) (((u8 *) temp_s1) + 8)));
-            *((f32 *) (((u8 *) temp_v0) + 0x10)) = (f32) (*((f32 *) (((u8 *) temp_s1) + 0x10)));
+/* shows a background picture, or releases it */
+s32 OccBgForward(OccEntry *o) {
+    OccBg *args = &o->params.bg;
+    FldBg *bg;
+
+    if (args->release == 0) {
+        FldBgLoadTextures(o->params.bg.id);
+        bg = FldBgFindById(o->params.bg.id);
+        if (bg != 0) {
+            bg->pos[0] = args->x;
+            bg->pos[1] = args->y;
+            bg->scale[0] = args->scaleX;
+            bg->scale[1] = args->scaleY;
+            bg->angle = args->angle;
         }
     } else {
-        return FldBgReleaseTextures(*((s16 *) (((u8 *) arg0) + 0x20)));
+        return FldBgReleaseTextures(o->params.bg.id);
     }
 }
