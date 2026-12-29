@@ -1,7 +1,7 @@
 # The field program: `BIN/FIELD.BIN`
 
 The field is exploring: maps, the party and monsters on them, events and
-dialogue. This describes the modules from `0x1D8F60` to `0x1FD858`, a file
+dialogue. This describes the modules from `0x1D8F60` to `0x204A00`, a file
 each in `src/field/`; `config/field.yaml` has the exact pieces and
 `docs/overlays.md` how the programs hand over to one another. A module's name
 says what it does, not what its original source file was called.
@@ -74,6 +74,36 @@ reverse, `...BackwardStart`, `...Backward`.
 | `fld_move_cmd` | 1F42A8-1F5AF0 | move commands: queued versions of the operations in `occ_op_object` |
 | `fld_contact` | 1F5AF0-1F6940 | touching a monster (which starts a battle and decides who is surprised), talking, using a treasure switch |
 | `fld_move_cmd_update` | 1F6940-1F7F28 | the command pool and running the commands each frame |
+
+## Loading a map
+
+| Module | Addresses | What it does |
+| --- | --- | --- |
+| `map_load` | 1FD858-200348 | reading a map's files (kept and cached ones too), filling the model pools and tracks from their chunks |
+| `map_setup` | 200550-200968 | setting up everything a loaded map holds |
+| `light_load` | 200968-200D30 | the point lights, from their records, attached to a character or object part |
+| `map_model_place` | 200D30-200F88 | the map's models, added to the objects and the polygon grid |
+| `map_entrance_load` | 200F88-201170 | the entrances |
+| `occ_convert` | 201170-201FE8 | converting the map's occasion records into the form `occ` works with |
+| `occs_load` | 201FE8-2020F8 | the condition-and-command objects |
+| `evt_area_load` | 2020F8-2026D0 | the event areas |
+| `chr_tenant_load` | 2026D0-202C58 | the tenants' areas, tracks, flags and models |
+| `chr_tenant_setup` | 202F70-203138 | the tenants themselves |
+| `map_wall_build` | 203138-2033F8 | the extra walls |
+| `fld_treasure_place` | 2033F8-203778 | the treasure boxes and their models |
+| `snd_emitter_load` | 203778-203AD8 | the sound emitters |
+| `particle_load` | 203AD8-203F50 | particle emitters and particles |
+| `cam_config_load` | 203F50-2041E0 | camera settings, sound distance and footstep sounds |
+| `map_entrance` | 2041E0-2042E0 | the list of entrances and finding one |
+
+`MdlFileLoadTables` (200348) and `ChrTenantSetupRecord` (202C58) are still
+assembly.
+
+## The memory card
+
+| Module | Addresses | What it does |
+| --- | --- | --- |
+| `mc` | 2042E0-204A00 | the card library: operations, their callbacks and result texts, drawing the save screen's text |
 
 ## The program itself
 
