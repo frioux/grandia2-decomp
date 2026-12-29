@@ -1,7 +1,7 @@
 #include "common.h"
 
 extern u8 *ChrTenantGetChecked(s32);
-extern u8 *func_001F3BD0(s16);
+extern u8 *FldTreasureGet(s16);
 extern u8 *PartyGetMemberById(s32);
 extern u8 *FldObjGet(s32);
 
@@ -29,7 +29,7 @@ u8 *DebugFindModel(s32 kind, s32 id) {
         model = FldObjGet(id);
         break;
     case 3:
-        owner = func_001F3BD0(id);
+        owner = FldTreasureGet(id);
         model = NULL;
         if (owner != NULL) {
             model = *(u8 **)(owner + 0x10);

@@ -44,7 +44,7 @@ extern s32 ArchiveRead();
 extern u8 *PackEntry();
 extern void *func_0010F410();
 extern void *func_0010F748(s32 **stream);
-extern s32 func_0012AF08();
+extern s32 EffectTableFind();
 extern void func_0012ABE0(void);
 extern void func_00128FB0(void);
 extern void func_0012BB50(void);
@@ -115,7 +115,7 @@ void func_0012AFA0(void) {
                 do {
                 }
                 while (0);
-                D_0016D8E8.lists[n].items[j].unk8 = func_0012AF08(D_0016D8E8.lists[n].items[j].unk8, n);
+                D_0016D8E8.lists[n].items[j].unk8 = EffectTableFind(D_0016D8E8.lists[n].items[j].unk8, n);
             }
         }
         func_0012ABE0();

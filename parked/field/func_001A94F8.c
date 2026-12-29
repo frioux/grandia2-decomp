@@ -58,8 +58,8 @@ void SaveSlotRead(s32 port, s32 row);
 void func_00206148(s32 which);
 s32 func_002061B8(s32 port);
 s32 func_00206218(s32 port, s32 row);
-s32 func_00206568(s32 port, s32 row);
-s32 func_002065E8(void);
+s32 SaveFileRead(s32 port, s32 row);
+s32 SaveFileAnalyze(void);
 s32 McGetOperation(void);
 
 void MenuCardPageUpdate(void) {
@@ -169,12 +169,12 @@ void MenuCardPageUpdate(void) {
                             slots += row;
                             if (D_00246804 != 0) {
                                 if (slots->result == 0) {
-                                    slots->result = func_002065E8();
+                                    slots->result = SaveFileAnalyze();
                                 }
                                 SaveSlotRead(port, row);
                             }
                             if (D_00246804 == 0) {
-                                slots->result = func_00206568(port, row);
+                                slots->result = SaveFileRead(port, row);
                             }
                             D_00246804++;
                         }
@@ -208,13 +208,13 @@ void MenuCardPageUpdate(void) {
                         if (D_00246804 != 0) {
                             slots += D_00246804 - 1;
                             if (slots->result == 0) {
-                                slots->result = func_002065E8();
+                                slots->result = SaveFileAnalyze();
                             }
                             SaveSlotRead(port, D_00246804 - 1);
                             slots++;
                         }
                         if (D_00246804 < count) {
-                            slots->result = func_00206568(port, D_00246804);
+                            slots->result = SaveFileRead(port, D_00246804);
                         }
                         D_00246804++;
                     }

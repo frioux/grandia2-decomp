@@ -3,7 +3,7 @@
 
 extern void *PartyGetMemberById(s32);
 extern void MdlPoolSelect(void *);
-extern s32 func_00209700();
+extern s32 MdlPoolResetData();
 extern s32 TexChunksLoad(s32, s32);
 extern s32 func_00234278(s32);
 extern s32 D_0023A160;
@@ -37,7 +37,7 @@ void func_0020D320(void) {
     TexChunksLoad(D_00248734, D_0024873C);
     temp_s0 = *((void **) (((u8 *) PartyGetMemberById(9)) + 0x24));
     MdlPoolSelect(&D_0023A160);
-    func_00209700();
+    MdlPoolResetData();
     temp_v0 = func_00234278(*((s32 *) (((u8 *) (temp_s0->unk3C)) + 0x18)));
     *((s32 *) (((u8 *) (temp_s0->unk3C)) + 8)) = temp_v0;
     temp_s0->unk64 = temp_v0;

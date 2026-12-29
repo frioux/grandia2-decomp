@@ -36,7 +36,7 @@ extern void FldObjMoveToDirect(Actor *, Vec *, s32, f32);
 extern void ObjMoveToGuest(Motion *, Vec *);
 extern void ChrObjSetMotionNumberGuest(Motion *, s32);
 extern void ChrObjSetMotionFrameGuest(Motion *, f32);
-extern void func_00227AD0(Motion *, s32, s32);
+extern void ChrObjSetFlagsGuest(Motion *, s32, s32);
 
 void func_00227DD8(s32 step) {
     Actor *leader = PartyMemberGet(0);
@@ -47,8 +47,8 @@ void func_00227DD8(s32 step) {
     if (step == 0) {
         motion->unk18 = 0;
         actor->flags |= 0x40;
-        func_00227AD0(motion, 0x1C00, 1);
-        func_00227AD0(motion, 0x300, 0);
+        ChrObjSetFlagsGuest(motion, 0x1C00, 1);
+        ChrObjSetFlagsGuest(motion, 0x300, 0);
         ChrObjSetMotionFrameGuest(motion, 0.0f);
     }
     if (step < 13) {

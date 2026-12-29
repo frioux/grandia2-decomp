@@ -32,7 +32,7 @@ void *FldPointLightGet(s32);
 void LightGetPositionOccOp(void *, f32 *);
 void LightSetPositionOccOp(void *, f32 *);
 MoveFlare *FldBgFindById(s16);
-MoveArea *func_001F3BD0(s16);
+MoveArea *FldTreasureGet(s16);
 void FldLensFlareSetOn(s32);
 void FldLensFlareGet(s16 *, s16 *, f32 *, f32 *);
 void FldLensFlareSet(f32 *);
@@ -147,7 +147,7 @@ void OccMoveBackward(OccEntry *o) {
             break;
         case 5:
             for (i = 0; i <= s->last; i++) {
-                MoveArea *area = func_001F3BD0(s->id + i);
+                MoveArea *area = FldTreasureGet(s->id + i);
                 if (area != 0) {
                     a = area->model;
                     a->pos[0] -= s->delta[0];
@@ -211,7 +211,7 @@ void OccMoveBackward(OccEntry *o) {
             break;
         case 5:
         {
-            MoveArea *ar = func_001F3BD0(s->id);
+            MoveArea *ar = FldTreasureGet(s->id);
             ar->model->pos[0] = v[0];
             ar->model->pos[1] = v[1];
             ar->model->pos[2] = v[2];

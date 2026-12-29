@@ -6,7 +6,7 @@ typedef struct {
     f32 unk14;
 } S217BC0_arg0;
 
-void func_00217BC0(S217BC0_arg0 *arg0, void *arg1) {
+void LightSetDirectionDraw(S217BC0_arg0 *arg0, void *arg1) {
     u8 *new_var2; /* matching quirk */
     int temp_new;
     new_var2 = (u8 *) arg1;

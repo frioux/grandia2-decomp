@@ -6,7 +6,7 @@ typedef struct {
     f32 unk40;
 } S217C40_arg0;
 
-void func_00217C40(S217C40_arg0 *arg0, f32 *arg1, f32 *arg2) {
+void LightGetIntensityDraw(S217C40_arg0 *arg0, f32 *arg1, f32 *arg2) {
     *arg1 = arg0->unk3C;
     *arg2 = arg0->unk40;
 }
@@ -28,7 +28,7 @@ typedef struct {
     f32 unk20;
 } S217C68_arg0;
 
-void func_00217C68(S217C68_arg0 *arg0, f32 fparg0, f32 fparg1) {
+void LightSetRangeDraw(S217C68_arg0 *arg0, f32 fparg0, f32 fparg1) {
     arg0->unk1C = fparg0;
     arg0->unk20 = fparg1;
 }

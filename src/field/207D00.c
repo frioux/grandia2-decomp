@@ -4,7 +4,7 @@
 
 extern short FieldSoftReset();
 extern void FieldWaitSecond();
-extern s32 func_001FA328();
+extern s32 FieldSoftResetRequested();
 
 void FieldGdFsOpen(void) {
     gdFsOpen();
@@ -15,7 +15,7 @@ s32 FieldGdFsCloseRetry(s32 file) {
 
 retry:                      /* matching quirk: a loop statement is compiled differently */
     if ((*(s32 (**)(s32)) gdFsChangeDirSlot)(file) != 0) {
-        if (func_001FA328() == one) {
+        if (FieldSoftResetRequested() == one) {
             FieldSoftReset();
         }
         FieldWaitSecond();

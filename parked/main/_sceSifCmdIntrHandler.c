@@ -29,7 +29,7 @@ typedef struct {
     u32 opt;
 } Header;
 
-extern CmdData D_01149E98;
+extern CmdData _sceSifCmdData;
 extern void iSifSetDChain(void);
 
 s32 _sceSifCmdIntrHandler(void) {
@@ -39,7 +39,7 @@ s32 _sceSifCmdIntrHandler(void) {
     s32 size;
     s32 i;
     Handler *handler;
-    CmdData *data = &D_01149E98;
+    CmdData *data = &_sceSifCmdData;
 
     __asm__ volatile("ei");
     {

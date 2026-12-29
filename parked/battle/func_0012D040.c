@@ -33,7 +33,7 @@ extern f32 D_00165D70[];
 extern Unk16F098 D_0016F098[];
 extern Unk16F0F8 D_0016F0F8[];
 
-void func_0012D040(void) {
+void UnitEffectsReset(void) {
     s32 i;
     for (i = 0; i < 12; i++) {
         D_0016E9D8[i].state = 0;

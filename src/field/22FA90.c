@@ -7,7 +7,7 @@ typedef struct {
     f32 unkC;
 } S22FA90_arg0;
 
-void func_0022FA90(S22FA90_arg0 *arg0, f32 fparg0, f32 fparg1, f32 fparg2) {
+void LightSetPositionXYZMiniGameDraw(S22FA90_arg0 *arg0, f32 fparg0, f32 fparg1, f32 fparg2) {
     arg0->unk4 = fparg0;
     arg0->unk8 = fparg1;
     arg0->unkC = fparg2;

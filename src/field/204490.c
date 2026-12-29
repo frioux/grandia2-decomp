@@ -4,7 +4,7 @@
 
 extern volatile s32 D_0023A3B0;
 
-void func_00204490(void) {
+void McDelete(void) {
     mcDeleteFile();
 }
 

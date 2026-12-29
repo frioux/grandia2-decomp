@@ -94,7 +94,7 @@ void FieldStateBoot(void) {
 
 extern void SndStopAll(void);
 extern void FieldFatalError(s32);
-extern void func_001FADA8(void);
+extern void FieldBattleParamsFree(void);
 extern void McSyncWait(void);
 extern void FieldHeapFreeAll(void);
 extern s32 D_00239374;
@@ -106,7 +106,7 @@ void FieldShutdown(void) {
     s32 info[2];
 
     McSyncWait();
-    func_001FADA8();
+    FieldBattleParamsFree();
     SndStopAll();
     func_0025F2C8(&info[0], &info[1]);
     FieldHeapFreeAll();

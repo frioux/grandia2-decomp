@@ -21,7 +21,7 @@ extern u32 gMenuRedrawFlags;
 extern f32 D_0023796C;
 extern u16 gMenuPage;
 extern s8 gDebugEnabled;
-extern s32 D_00239890;
+extern s32 gFieldTexList;
 extern u8 gFieldMenuOpen;
 extern s8 D_00246810;
 
@@ -100,7 +100,7 @@ void MenuUpdate(void) {
         if (open == 3) {
         if (fade == 1.0f) {
             if (MenuCloseStep() != 0) {
-                func_002590A8(D_00239890, 0x200);
+                func_002590A8(gFieldTexList, 0x200);
                 func_001A3E50(0);
                 gFieldMenuOpen = 0;
                 gMenuPage = 0xFFFF;

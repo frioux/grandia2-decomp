@@ -13,13 +13,13 @@ typedef struct {
     f32 unk8;
 } S20FD90_arg1;
 
-void func_0020FD90(S20FD90_arg0 *arg0, S20FD90_arg1 *arg1) {
+void ChrObjGetPositionCam(S20FD90_arg0 *arg0, S20FD90_arg1 *arg1) {
     arg1->unk0 = arg0->unkC;
     arg1->unk4 = arg0->unk10;
     arg1->unk8 = arg0->unk14;
 }
 
-void func_0020FDB0(S20FD90_arg0 *arg0, f32 *arg1, f32 *arg2, f32 *arg3) {
+void ChrObjGetPositionXYZCam(S20FD90_arg0 *arg0, f32 *arg1, f32 *arg2, f32 *arg3) {
     *arg1 = arg0->unkC;
     *arg2 = arg0->unk10;
     *arg3 = arg0->unk14;

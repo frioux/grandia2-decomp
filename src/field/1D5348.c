@@ -20,7 +20,7 @@ extern struct {
 } *chrTenants;
 extern Obj001D5348 *ChrTenantGetChecked(s32 index);
 extern s32 func_0021A4C0(s32 kind);
-extern Node001D5348 *func_0021A508(s32 kind);
+extern Node001D5348 *FldPointLightAdd(s32 kind);
 extern void func_002183D0(Node001D5348 *node, s32 arg1, s32 arg2);
 extern void LightSetRangeTenant(Node001D5348 *node, f32 near, f32 far);
 extern void LightSetPositionXYZTenant(Node001D5348 *node, f32 x, f32 y, f32 z);
@@ -43,7 +43,7 @@ void func_001D5348(void) {
         if (func_0021A4C0(o->kind) != 0) {
             continue;
         }
-        node = func_0021A508(o->kind);
+        node = FldPointLightAdd(o->kind);
         node->flags |= 1;
         func_002183D0(node, o->unkC, 1);
         node->unk4 = 0;

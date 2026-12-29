@@ -23,7 +23,7 @@ void njSetEORCallBackFunction(void) {
     scePrintf(D_003FCEC0);
 }
 
-void func_0025CC48(s32 value) {
+void thSetDrawFrameCallback(s32 value) {
     thDrawFrameCallback = value;
 }
 

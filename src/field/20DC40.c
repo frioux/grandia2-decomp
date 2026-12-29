@@ -3,11 +3,11 @@
 
 extern void *PartyGetMemberById(s32);
 extern void MdlPoolSelect(void *);
-extern s32 func_00209700();
+extern s32 MdlPoolResetData();
 extern s32 TexChunksLoad(s32, s32);
 extern s32 func_00234278(s32);
 extern s32 D_0023A160;
-extern s32 D_00239ED8;
+extern s32 gFldModelPool;
 extern s32 D_00248734;
 extern s32 D_0024873C;
 
@@ -22,7 +22,7 @@ void FldObjLoadTextures(void) {
     s32 i;
     Placed *placed;
 
-    MdlPoolSelect(&D_00239ED8);
+    MdlPoolSelect(&gFldModelPool);
     for (i = 0; (placed = MdlPoolGetModel(i)) != NULL; i++) {
         if (placed->model != NULL) {
             (*(void (**)(void *)) njLoadTextureSlot)(placed->model);
@@ -39,7 +39,7 @@ void FldObjReleaseTextures(void) {
     s32 i;
     Item *item;
 
-    MdlPoolSelect(&D_00239ED8);
+    MdlPoolSelect(&gFldModelPool);
     for (i = 0; (item = MdlPoolGetModel(i)) != 0; i++) {
         if (item->data != 0) {
             (*(void (**)(void *)) njReleaseTextureSlot)(item->data);
@@ -57,7 +57,7 @@ void FldObjFreeTextures(void) {
     s32 i;
     Entry *item;
 
-    MdlPoolSelect(&D_00239ED8);
+    MdlPoolSelect(&gFldModelPool);
     for (i = 0; (item = (Entry *) MdlPoolGetModel(i)) != 0; i++) {
         if (item->data != 0) {
             (*(void (**)(void *)) njReleaseTextureSlot)(item->data);

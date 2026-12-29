@@ -130,7 +130,7 @@ extern s32 FieldCamGetZoomMode(void);
 extern void FieldSetState(s32);
 extern s32 ScriptFlagTestBit(s32, s32, s32);
 extern void ScriptFlagsSet(s32, s32, s32);
-extern s32 func_0020CBE0(void);
+extern s32 FieldPartyModelsRelease(void);
 extern Actor *PartyGetMemberById(s32);
 extern void CamRoomInit(void);
 extern void FldPointLightApplyTime(void);
@@ -167,7 +167,7 @@ s32 FieldStateMapChange(void) {
             SndReleaseAll();
             FieldMapUnload();
             FldBgReset();
-            func_0020CBE0();
+            FieldPartyModelsRelease();
             D_0023942C++;
         }
         if (FieldMapLoadTick() != 0) {

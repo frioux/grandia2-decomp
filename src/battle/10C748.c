@@ -37,7 +37,7 @@ typedef struct {
 extern s32 btlPhase;
 extern u8 *D_00161B00;
 extern Unit0010C748 D_00161B18_[] asm("btlUnits");
-extern void func_001296B8(f32, f32, f32);
+extern void TimedPointPush(f32, f32, f32);
 extern void func_00138EC0(Unit0010C748 *, s32);
 
 /* While attacking, tests whether the blow reaches the target. */
@@ -69,7 +69,7 @@ s32 func_0010C748(Unit0010C748 *unit) {
     }
     x = (unit->size + reach) * njSin(unit->facing) + unit->x;
     z = (unit->size + reach) * njCos(unit->facing) + unit->z;
-    func_001296B8(x, z, radius);
+    TimedPointPush(x, z, radius);
     target = &D_00161B18_[unit->target];
     if (njSqrt((x - target->x) * (x - target->x) + (z - target->z) * (z - target->z)) <= target->size + radius) {
         func_00138EC0(unit, 0);

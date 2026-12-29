@@ -1,7 +1,7 @@
 #include "common.h"
 #include "slots.h"
 
-s32 func_001FA328(void) {
+s32 FieldSoftResetRequested(void) {
     return 0;
 }
 
@@ -60,7 +60,7 @@ s32 FieldFrameTick(void) {
     state = FieldGetState();
     gFieldPad2 = pad = (*(Pad *(**)(s32)) pdGetPeripheralSlot)(6);
     FieldDebugToggle();
-    if (func_001FA328() == 1) {
+    if (FieldSoftResetRequested() == 1) {
         FieldSoftReset();
     }
     if (FieldErrorGet() != 0) {

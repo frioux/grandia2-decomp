@@ -29,7 +29,7 @@ typedef struct  {
     u8 data[0x10];
 } Block;
 
-void func_002043E0(s32 a, s32 b, s32 c, s32 d) {
+void McSaveStartDated(s32 a, s32 b, s32 c, s32 d) {
     Stamp stamp;
     Stamp copy;
     (*((void (**)(Stamp *)) syRtcGetDateSlot))(&stamp);

@@ -32,7 +32,7 @@ void EvtAreaGetPosOccOp(void *, f32 *);
 void *FldPointLightGet(s16);
 void LightGetPositionOccOp(void *, f32 *);
 MoveFlare *FldBgFindById(s16);
-MoveArea *func_001F3BD0(s16);
+MoveArea *FldTreasureGet(s16);
 void OccEnd(OccEntry *);
 void FldLensFlareSetOn(s32);
 void FldLensFlareGet(s16 *, s16 *, f32 *, f32 *);
@@ -100,7 +100,7 @@ void OccMoveForwardStart(OccEntry *o) {
             s->from[2] = 0;
             break;
         case 5:
-            a = func_001F3BD0(s->id);
+            a = FldTreasureGet(s->id);
             if (a == 0) {
         fail:
                 OccEnd(o);

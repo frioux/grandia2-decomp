@@ -66,10 +66,10 @@ typedef struct {
 
 extern s32 _sceFsInitDone;
 extern s32 D_003FA748;
-extern ReadArgs D_0114B880;
-extern s32 D_0114C4C0[];
+extern ReadArgs _sceFsSendBuf;
+extern s32 _sceFsRecvBuf[];
 extern u8 D_0114C500[];
-extern u8 D_0114C690[];
+extern u8 _sceFsClient[];
 extern ReadDone D_0114C6C0;
 extern void func_002A8220(void);
 extern s32 sceFsInit(void);
@@ -81,7 +81,7 @@ extern s32 sceSifCheckStatRpc(void *);
 extern s32 sceSifCallRpc(void *, s32, s32, void *, s32, void *, s32, void *, void *);
 
 s32 func_002A88B0(s32 handle, void *buf, s32 size) {
-    ReadArgs *args = &D_0114B880;
+    ReadArgs *args = &_sceFsSendBuf;
     s32 nowait = 0;
     FileSlot *slot = func_002A81D8(handle);
     s32 result;
@@ -97,7 +97,7 @@ s32 func_002A88B0(s32 handle, void *buf, s32 size) {
     }
     D_0114C6C0.sema = -1;
     D_0114C6C0.edges = D_0114C500;
-    D_0114B880.fd = slot->fd;
+    _sceFsSendBuf.fd = slot->fd;
     args->buf = buf;
     args->size = size;
     do {
@@ -112,20 +112,20 @@ s32 func_002A88B0(s32 handle, void *buf, s32 size) {
     }
     sceSifWriteBackDCache(D_0114C500, 0x90);
     sceSifWriteBackDCache(args, 0x10);
-    if (sceSifCallRpc(D_0114C690, 2, nowait, args, 0x10, D_0114C4C0, 4, func_002A8818, &D_0114C6C0) < 0) {
+    if (sceSifCallRpc(_sceFsClient, 2, nowait, args, 0x10, _sceFsRecvBuf, 4, func_002A8818, &D_0114C6C0) < 0) {
         func_002A8218();
         return -1;
     }
     if (slot->flags & 0x8000) {
         return 0;
     }
-    result = *((s32 *) (((u32) D_0114C4C0) | 0x20000000));
+    result = *((s32 *) (((u32) _sceFsRecvBuf) | 0x20000000));
     func_002A8218();
     return result;
 }
 
 s32 func_002A8A58(s32 handle, u32 buf, s32 size) {
-    WriteArgs *args = (WriteArgs *) &D_0114B880;
+    WriteArgs *args = (WriteArgs *) &_sceFsSendBuf;
     s32 nowait = 0;
     s32 sema = -1;
     FileSlot *slot = func_002A81D8(handle);
@@ -143,7 +143,7 @@ s32 func_002A8A58(s32 handle, u32 buf, s32 size) {
         func_002A8218();
         return -9;
     }
-    D_0114B880.fd = slot->fd;
+    _sceFsSendBuf.fd = slot->fd;
     args->size = size;
     args->buf = (void *) buf;
     if ((buf & 0xF) == 0) {
@@ -167,20 +167,20 @@ s32 func_002A8A58(s32 handle, u32 buf, s32 size) {
     for (i = 0; i < head; i++) {
         args->data[i] = *(u8 *) (buf + i);
     }
-    if (sceSifCallRpc(D_0114C690, 3, nowait, &D_0114B880, 0x20, D_0114C4C0, 4, func_002A8220, (void *) sema) < 0) {
+    if (sceSifCallRpc(_sceFsClient, 3, nowait, &_sceFsSendBuf, 0x20, _sceFsRecvBuf, 4, func_002A8220, (void *) sema) < 0) {
         func_002A8218();
         return -1;
     }
     if (slot->flags & 0x8000) {
         return 0;
     }
-    result = *(s32 *) ((u32) D_0114C4C0 | 0x20000000);
+    result = *(s32 *) ((u32) _sceFsRecvBuf | 0x20000000);
     func_002A8218();
     return result;
 }
 
 s32 func_002A8C40(s32 handle, s32 cmd, void *arg) {
-    IoctlArgs *args = (IoctlArgs *) &D_0114B880;
+    IoctlArgs *args = (IoctlArgs *) &_sceFsSendBuf;
     s32 nowait = 0;
     s32 sema = -1;
     FileSlot *slot = func_002A81D8(handle);
@@ -199,7 +199,7 @@ s32 func_002A8C40(s32 handle, s32 cmd, void *arg) {
         return -9;
     }
     if (cmd == 1) {
-        if (sceSifCheckStatRpc(D_0114C690) == 0) {
+        if (sceSifCheckStatRpc(_sceFsClient) == 0) {
             *(s32 *) arg = 0;
         } else {
             *(s32 *) arg = cmd;
@@ -213,14 +213,14 @@ s32 func_002A8C40(s32 handle, s32 cmd, void *arg) {
         nowait = 1;
         sema = D_003FA748;
     }
-    if (sceSifCallRpc(D_0114C690, 5, nowait, &D_0114B880, 0x408, D_0114C4C0, 4, func_002A8220, (void *) sema) < 0) {
+    if (sceSifCallRpc(_sceFsClient, 5, nowait, &_sceFsSendBuf, 0x408, _sceFsRecvBuf, 4, func_002A8220, (void *) sema) < 0) {
         func_002A8218();
         return -1;
     }
     if (slot->flags & 0x8000) {
         return 0;
     }
-    result = *(s32 *) ((u32) D_0114C4C0 | 0x20000000);
+    result = *(s32 *) ((u32) _sceFsRecvBuf | 0x20000000);
     func_002A8218();
     return result;
 }

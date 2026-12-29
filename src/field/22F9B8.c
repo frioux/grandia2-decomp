@@ -11,7 +11,7 @@ typedef struct {
     f32 unk0;
 } S22F9B8_arg1;
 
-unsigned long long func_0022F9B8(S22F9B8_arg0 *arg0, S22F9B8_arg1 *arg1) {
+unsigned long long LightGetDirectionMiniGameDraw(S22F9B8_arg0 *arg0, S22F9B8_arg1 *arg1) {
     arg1->unk0 = (f32) (arg0->unk10);
     arg1 = ((u8 *) arg1) + 0x4;
     *((f32 *) arg1) = (f32) (arg0->unk14);

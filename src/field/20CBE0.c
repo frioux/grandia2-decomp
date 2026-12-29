@@ -2,13 +2,13 @@
 #include "slots.h"
 
 extern void MdlPoolSelect(s32 *);
-extern void func_002094E0(s32, s32);
+extern void MdlPoolLayout(s32, s32);
 extern void func_0020B7A8(s8);
 extern void *PartyGetMemberById(s8);
 extern s32 D_00239F20;
 extern s8 D_248580;
 
-void func_0020CBE0(void) {
+void FieldPartyModelsRelease(void) {
     s32 *var_s1;
     s32 *var_s2;
     s8 temp_s0;
@@ -25,7 +25,7 @@ void func_0020CBE0(void) {
             *((s8 *) (((u8 *) var_s1) + 3)) = 0;
             MdlPoolSelect(var_s2);
             func_0020B7A8(temp_s0);
-            func_002094E0(*((s32 *) (((u8 *) var_s1) + 0x10)), *((s32 *) (((u8 *) var_s1) + 0x18)));
+            MdlPoolLayout(*((s32 *) (((u8 *) var_s1) + 0x10)), *((s32 *) (((u8 *) var_s1) + 0x18)));
         }
         var_s1 += 7;
         var_s2 += 18;
@@ -40,7 +40,7 @@ typedef struct {
 
 extern s32 func_0020BB40(s32);
 extern s32 func_0020BB88(s32);
-extern Shown *func_0020B758(void);
+extern Shown *FieldPartyShownAlloc(void);
 extern s32 func_0020BFC0(s32, s32, s32);
 extern void PartyMemberInit(Shown *, s32);
 
@@ -52,7 +52,7 @@ s32 FieldPartyModelAdd(s32 id) {
         if (index == -1) {
             return 0;
         }
-        shown = func_0020B758();
+        shown = FieldPartyShownAlloc();
         PartyMemberInit(shown, func_0020BFC0(0, id, index));
         if (index == 0) {
             shown->flags |= 0x800;
@@ -70,7 +70,7 @@ s32 func_0020CD48(s32 id) {
         if (index == -1) {
             return 0;
         }
-        shown = func_0020B758();
+        shown = FieldPartyShownAlloc();
         PartyMemberInit(shown, func_0020BFC0(1, id, index));
         if (index == 0) {
             shown->flags |= 0x800;

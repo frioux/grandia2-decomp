@@ -5,7 +5,7 @@ typedef struct {
     u64 reg;
 } A;
 
-void func_0025FA10(A **p) {
+void gsPacketAddAdTag(A **p) {
     A *q = *p;
 
     q->data = ((u64)0x10000000 << 32) | 0x8000;
@@ -17,8 +17,8 @@ void func_0025FA10(A **p) {
 extern volatile s32 gsVblankCount;
 extern volatile s32 gsVblankSinceSwap;
 extern volatile s32 gsDisplayField;
-extern volatile s32 D_002E70C8;
-extern s32 D_002E70CC;
+extern volatile s32 gsSwapBothFields;
+extern s32 gsSwapFrame;
 extern s32 gsFrameCount;
 extern u8 gsDoubleBuffer[];
 extern u8 gsDoubleBuffer2[];
@@ -43,14 +43,14 @@ void gsSwapThread(void) {
                 }
             }
         }
-        if (D_002E70C8) {
+        if (gsSwapBothFields) {
             func_00285A20(gsDoubleBuffer, 0);
             func_00285A20(gsDoubleBuffer2, 0);
         } else {
             func_00285A20(gsDoubleBuffer, gsDisplayField);
         }
         vifPacketSend();
-        D_002E70CC = gsFrameCount;
+        gsSwapFrame = gsFrameCount;
     }
 }
 

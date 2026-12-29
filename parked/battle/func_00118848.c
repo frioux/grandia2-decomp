@@ -19,7 +19,7 @@ typedef struct {
 extern MarkStack00118848 D_00164ED0;
 extern s32 D_0016CC90;
 
-void func_00118848(Node00118848 *node) {
+void DrawModelTree(Node00118848 *node) {
     Node00118848 *other;
     while (other != 0) {
         if ((D_00164ED0.top >= 0) && (D_00164ED0.marks[D_00164ED0.top] == (++D_0016CC90))) {
@@ -33,7 +33,7 @@ void func_00118848(Node00118848 *node) {
             (*((void (**)(void *)) njCnkEasyDrawModelSlot))(node->model);
         }
         if (node->child != 0) {
-            func_00118848(node->child);
+            DrawModelTree(node->child);
         }
         njPopMatrixEx();
         other = node->next;

@@ -496,7 +496,7 @@ void SetSyscall(void) {
     __asm__ volatile("addiu $3,$0,0x74\n\tsyscall");
 }
 
-void func_002A4DF0(void) {
+void _print(void) {
     __asm__ volatile("addiu $3,$0,0x75\n\tsyscall");
 }
 

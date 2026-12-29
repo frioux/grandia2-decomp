@@ -26,7 +26,7 @@ extern s32 D_00246648;     /* cursor line */
 extern s32 D_0024664C;     /* and column */
 extern void OccStopLoop(s16);
 extern Occlusion *OccsGet(s32);
-extern s32 func_001F2BD8(void);
+extern s32 OccsGetCount(void);
 extern void OccsWake(s16);
 extern void OccsSleep(s16);
 
@@ -35,7 +35,7 @@ void DebugOccsPage(void) {
     Occlusion *entry;
     s32 count;
 
-    count = func_001F2BD8();
+    count = OccsGetCount();
     if (count > 0) {
         if (D_00236BC4 >= count) {
             D_00236BC4 = count - 1;

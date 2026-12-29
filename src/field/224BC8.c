@@ -1,15 +1,15 @@
 #include "common.h"
 #include "slots.h"
 
-extern s16 D_0023B1F8;
-extern u16 D_0023B1FA;
+extern s16 gFldLensFlareMask;
+extern u16 gFldLensFlareOn;
 
 void FldLensFlareSetMask(s16 value) {
-    D_0023B1F8 = value;
+    gFldLensFlareMask = value;
 }
 
 void FldLensFlareSetOn(s32 arg0) {
-    D_0023B1FA = arg0 & 1;
+    gFldLensFlareOn = arg0 & 1;
 }
 
 typedef struct {
@@ -36,7 +36,7 @@ void FldLensFlareSet(S224BE8 *in) {
     if (0.0f < in->z) {
         D_0023B204 = in->z;
     }
-    if (!(D_0023B1FA & 1)) {
+    if (!(gFldLensFlareOn & 1)) {
         if (0.0f < in->length) {
             D_0023B208 = in->length;
         } else {

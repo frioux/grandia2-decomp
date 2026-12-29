@@ -18,7 +18,7 @@ typedef struct  {
     f32 size;
     u8 pad24[0x24];
 } S21A170Body;
-extern u8 *D_0024945C;
+extern u8 *gFldPointLights;
 extern s16 D_0023AF1E;
 extern s16 D_0023AF20;
 extern s8 D_0023AF16;
@@ -33,7 +33,7 @@ void func_0021A170(void) {
     s32 lit;
     s32 i;
     njCnkSetGaMultiLightSwitch(0, 0);
-    scene = D_0024945C;
+    scene = gFldPointLights;
     lit = scene[0x53] & 1;
     scale = D_0023AF34 * ((4 - D_0023AF16) * 0.25f);
     njCnkSetGaMultiLightColor(1, scale * (*((f32 *) (scene + 0x78))), scale * (*((f32 *) (scene + 0x7C))), scale * (*((f32 *) (scene + 0x7C))));
@@ -48,7 +48,7 @@ void func_0021A170(void) {
     if (D_0023AF5C != 0) {
         node = D_0023AF5C;
                 for (i = 2; i < 5 && node != 0; i++) {
-            body = ((S21A170Body *) (D_0024945C + 8)) + node->index;
+            body = ((S21A170Body *) (gFldPointLights + 8)) + node->index;
             njCnkSetGaMultiLightSwitch(i, 1);
             njCnkSetGaMultiLightPoint(i, node->pos[0], node->pos[1], node->pos[2]);
             njCnkSetGaMultiLightRange(i, body->radius, body->size);

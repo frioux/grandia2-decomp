@@ -4,10 +4,10 @@ extern s32 movPicture;
 extern s32 *movPlayerHandlePtr;
 extern s32 *movPlayerHandle;
 extern s32 movSizeCallback;
-extern s32 D_0040A6D0;
+extern s32 movPlayerWork;
 
 void movPlayerInit(void) {
-    movPlayerHandle = &D_0040A6D0;
+    movPlayerHandle = &movPlayerWork;
     movPlayerHandlePtr = (s32 *)&movPlayerHandle;
     movSizeCallback = 0;
     movPicture = 0;

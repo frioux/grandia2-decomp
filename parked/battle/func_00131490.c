@@ -117,7 +117,7 @@ extern void *PackEntry(void *, s32);
 extern u32 *func_0010F748();
 extern void func_0010F878(void *, u32 *);
 
-void func_00131490(void) {
+void EffectTexturesLoad(void) {
     void *entry;
     u32 *list;
     u32 *shared;

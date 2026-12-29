@@ -25,7 +25,7 @@ typedef struct  {
     S20C830Data *order[4];
     S20C830Data *display[6];
 } S20C830Party;
-extern S20C830List *D_0023A8EC;
+extern S20C830List *gFieldPartyModels;
 extern u32 *D_00239E58;
 extern S20C830Party gParty;
 extern S20C830Data D_248438[6];
@@ -51,27 +51,27 @@ void func_0020C830(void) {
     }
     if (temp_new > 0) {
         for (i = 0; i < 6; i++) {
-            D_248138[i] = *((S20C830Image *) D_0023A8EC->slots[which].data.image);
-            D_248438[i] = D_0023A8EC->slots[which].data;
+            D_248138[i] = *((S20C830Image *) gFieldPartyModels->slots[which].data.image);
+            D_248438[i] = gFieldPartyModels->slots[which].data;
             D_248438[i].image = (u8 *) (&D_248138[i]);
         }
     }
     temp_new = gParty.count;
     for (i = 0; i < temp_new; i++) {
-        D_0023A8EC->slots[i].data.flags = D_00239E58;
-        key = D_0023A890[D_0023A8EC->slots[i].data.id];
+        gFieldPartyModels->slots[i].data.flags = D_00239E58;
+        key = D_0023A890[gFieldPartyModels->slots[i].data.id];
         inserted = 0;
         for (j = 0; j < i; j++) {
-            if (key < D_0023A890[D_0023A8EC->slots[j].data.id]) {
+            if (key < D_0023A890[gFieldPartyModels->slots[j].data.id]) {
                 for (k = j; k < i; k++) {
                     gParty.order[k + 1] = gParty.order[k];
                 }
-                gParty.order[j] = &D_0023A8EC->slots[i].data;
+                gParty.order[j] = &gFieldPartyModels->slots[i].data;
                 inserted = 1;
             }
         }
         if (!inserted) {
-            gParty.order[j] = &D_0023A8EC->slots[i].data;
+            gParty.order[j] = &gFieldPartyModels->slots[i].data;
         }
     }
     if (temp_new != 0) {

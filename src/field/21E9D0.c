@@ -6,7 +6,7 @@ extern s32 *PartTexFind(s32);
 extern void PartTexRelease(s32 *);
 struct S21EAC8;
 extern void func_0021EAC8(struct S21EAC8 *);
-extern s32 *D_0023B140;
+extern s32 *gPartTexTable;
 
 typedef struct {
     u8 pad0[0x32];
@@ -40,12 +40,12 @@ void func_0021EA40(void) {
     s32 var_s0;
     s32 var_s1;
     (*((s32 (**)()) njPushMatrixExSlot))();
-    temp_v1 = *D_0023B140;
+    temp_v1 = *gPartTexTable;
     if (temp_v1 > 0) {
         var_s1 = 4;
         var_s0 = temp_v1;
         do {
-            temp_a0 = (s32 *) (((u8 *) D_0023B140) + var_s1);
+            temp_a0 = (s32 *) (((u8 *) gPartTexTable) + var_s1);
             if ((*temp_a0) != 0) {
                 func_0021EAC8((struct S21EAC8 *)temp_a0);
             }

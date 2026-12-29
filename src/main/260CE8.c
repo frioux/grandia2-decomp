@@ -17,7 +17,7 @@ extern s32 vifLastSentIndex;
 extern volatile s32 vifBufferState[];
 extern u8 vifPacketData[][0x200000];
 extern s32 vifSendingIndex;
-extern u8 D_00820B7C[];
+extern u8 vifPacketBufferEnd[];
 
 s32 vifPacketSend(void) {
     s32 n;
@@ -41,7 +41,7 @@ s32 vifPacketSend(void) {
         vifLastSentIndex = vifReadyIndex;
     }
     *(volatile s32 *)0x10000800 = 0;
-    InvalidDCache(vifPacketData[vifSendingIndex], D_00820B7C);
+    InvalidDCache(vifPacketData[vifSendingIndex], vifPacketBufferEnd);
     dmaSend(1, vifPacketData[vifSendingIndex]);
     EnableIntc(2);
     return vifSendingIndex;

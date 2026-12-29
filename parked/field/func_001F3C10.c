@@ -41,7 +41,7 @@ extern s32 D_00239350;
 extern s32 D_00239354;
 extern u8 D_0023980C;
 extern s32 D_002397F4;
-extern Items *D_002471A8;
+extern Items *gFldTreasureList;
 
 Part *ChrModelFindPart(void *, s32);
 void FldMoveCmdGlobalAdd41(void *, s32, f32, f32, s32);
@@ -61,8 +61,8 @@ void func_001F3C10(void) {
         return;
     }
     frame = D_002397F4;
-    for (i = 0; i < D_002471A8->count; i++) {
-        Item *item = &D_002471A8->items[i];
+    for (i = 0; i < gFldTreasureList->count; i++) {
+        Item *item = &gFldTreasureList->items[i];
         s32 kind, keep, moving;
         Part *part;
         void *model;

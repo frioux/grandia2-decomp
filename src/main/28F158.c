@@ -8,7 +8,7 @@ typedef f32 sceVu0FVECTOR[4];
 typedef f32 sceVu0FMATRIX[4][4];
 typedef s32 sceVu0IVECTOR[4];
 
-extern s128 D_003F9620[];
+extern s128 sceVpu0ResetPacket[];
 
 void sceVu0ApplyMatrix(sceVu0FVECTOR v0, sceVu0FMATRIX m0, sceVu0FVECTOR v1) {
     asm volatile(

@@ -31,7 +31,7 @@ void EvtAreaClearMoveOccs(EvtArea *area) {
     area->move[2] = 0.0f;
 }
 
-s32 func_001F2AE0(s32 arg0) {
+s32 OccsInit(s32 arg0) {
     D_00247190 = arg0;
     occsTable = arg0;
     D_00247194 = arg0;

@@ -71,7 +71,7 @@ extern void func_0013B598(void);
 extern void func_0013DDA0(void);
 extern void BtlHudDraw(void);
 extern void func_00117890(void);
-extern void func_001104F8(void);
+extern void SoundListenerFromCamera(void);
 extern void func_0010E3F0(void);
 extern void func_0014DEA8(void);
 extern void func_00144880(void);
@@ -171,7 +171,7 @@ s32 func_00109038(void) {
     func_0013DDA0();
     BtlHudDraw();
     func_00117890();
-    func_001104F8();
+    SoundListenerFromCamera();
     func_0010E3F0();
     func_0014DEA8();
     if (D_00161884 == 0) {

@@ -5,7 +5,7 @@
 
 extern s32 D_00239E28;
 extern void *gFieldWorkBuffer;
-extern void *D_0023B2C0;
+extern void *gParticleEmitterList;
 extern f32 D_00239E14;
 extern void MtxTransformFull();
 extern s32 FogIsOn();
@@ -81,7 +81,7 @@ void func_00229518(void) {
     u8 *temp_v0;
     u8 *temp_v0_2;
     u8 *temp_v0_3;
-    temp_s6 = *((s32 *) (((u8 *) D_0023B2C0) + 0));
+    temp_s6 = *((s32 *) (((u8 *) gParticleEmitterList) + 0));
     temp_f25 = *((f32 *) (((u8 *) (&D_00239E28)) + 0x14));
     temp_f24 = *((f32 *) (((u8 *) (&D_00239E28)) + 0x2C));
     temp_f23 = *((f32 *) (((u8 *) (&D_00239E28)) + 4));
@@ -99,7 +99,7 @@ void func_00229518(void) {
     (*((s32 (**)()) njTextureClampSlot))(2);
     if (temp_s6 > 0) {
         do {
-            temp_s2 = (*((s32 *) (((u8 *) D_0023B2C0) + 4))) + (var_s1 * 0xC0);
+            temp_s2 = (*((s32 *) (((u8 *) gParticleEmitterList) + 4))) + (var_s1 * 0xC0);
             temp_v1 = *((u16 *) (((u8 *) temp_s2) + 4));
             if (temp_v1 & 0x10) {
                 if (temp_v1 & 4) {

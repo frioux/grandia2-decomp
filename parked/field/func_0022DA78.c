@@ -58,7 +58,7 @@ extern S22DA78Actor *PartyGetMemberById(s32);
 extern S22DA78Object *ChrTenantFindById(s32);
 extern S22DA78Actor *PartyMemberGet(s32);
 extern void ChrObjSetMotionNumberMiniGame(S22DA78Model *, s32);
-extern void func_0022C058(S22DA78Model *, s32, s32);
+extern void ChrObjSetFlagsMiniGame(S22DA78Model *, s32, s32);
 extern void ChrObjSetMotionFrameMiniGame(S22DA78Model *, f32);
 
 void func_0022DA78(void) {
@@ -90,16 +90,16 @@ void func_0022DA78(void) {
     D_00249868 = actor;
     actor->flags |= 0x40;
     ChrObjSetMotionNumberMiniGame(actor->model, 0x81);
-    func_0022C058(D_00249868->model, 0x400, 1);
-    func_0022C058(D_00249868->model, 0x1000, 0);
+    ChrObjSetFlagsMiniGame(D_00249868->model, 0x400, 1);
+    ChrObjSetFlagsMiniGame(D_00249868->model, 0x1000, 0);
     ChrObjSetMotionFrameMiniGame(D_00249868->model, zero);
     D_00249870 = PartyGetMemberById(2);
     object = ChrTenantFindById(0x65);
     D_0024986C = object;
     object->flags |= 0x40;
     ChrObjSetMotionNumberMiniGame(object->model, 0x81);
-    func_0022C058(D_0024986C->model, 0x400, 1);
-    func_0022C058(D_0024986C->model, 0x1000, 0);
+    ChrObjSetFlagsMiniGame(D_0024986C->model, 0x400, 1);
+    ChrObjSetFlagsMiniGame(D_0024986C->model, 0x1000, 0);
     ChrObjSetMotionFrameMiniGame(D_0024986C->model, zero);
     from = &D_00249868->model->x;
     to = &D_0024986C->model->x;

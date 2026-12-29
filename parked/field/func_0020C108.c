@@ -58,7 +58,7 @@ extern s32 D_00248730[];
 extern s32 D_00248738[];
 extern s32 MdlPoolSelect(S20C108Anim *);
 extern void *FieldStaticAlloc32();
-extern s32 func_002094E0(void *, void *);
+extern s32 MdlPoolLayout(void *, void *);
 extern s32 FieldGdFsOpen(s32, s32);
 extern s32 FieldGdFsRead(s32, s32, void *);
 extern s32 TexChunksLoadFree(void *, s32);
@@ -97,7 +97,7 @@ void func_0020C108(void) {
         anim->unk10 = 0x44;
         anim->unk8 = 0x32;
         heap = FieldStaticAlloc32(0x2000, anim);
-        func_002094E0(heap, ((u8 *) heap) + 0x2000);
+        MdlPoolLayout(heap, ((u8 *) heap) + 0x2000);
         if (i == 1) {
             reader = FieldGdFsOpen(D_0023A8B0[1].unk0, D_0023A34C);
             gdFsGetFileSctSize(reader, &sectors);

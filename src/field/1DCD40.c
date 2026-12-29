@@ -6,7 +6,7 @@ MapWall *MapWallGet(s32 index);
 void func_001DCA38(f32 *shape, s32 arg1, f32 r);
 void func_001DCCB8(f32 *shape, s32 arg1, f32 r);
 
-void func_001DCD40(s32 arg0, f32 r) {
+void MapWallSlide(s32 arg0, f32 r) {
     s32 count = MapWallGetCount();
     s32 i;
 

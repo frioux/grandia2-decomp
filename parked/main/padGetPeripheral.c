@@ -20,9 +20,9 @@ extern Pad padPeripheral;
 extern u8 D_002E4ED8;
 extern s32 D_002AF388;
 extern s32 D_002AF4BC;
-extern Pad *D_002E4F24;
-extern s32 D_002E4F28;
-extern s32 D_002E4F2C;
+extern Pad *padRepeatLast;
+extern s32 padRepeatDelay;
+extern s32 padRepeatInterval;
 extern s32 D_002E4F30;
 extern u32 D_002E4F34;
 extern Pad *pdGetPeripheral(u8);
@@ -87,21 +87,21 @@ Pad *padGetPeripheral(Pad *owner) {
     padPeripheral.repeat |= extra[0];
     padPeripheral.pressed |= extra[1];
     if (owner != 0) {
-        if (D_002E4F24 != owner) {
-            D_002E4F30 = D_002E4F28;
+        if (padRepeatLast != owner) {
+            D_002E4F30 = padRepeatDelay;
             D_002E4F34 = 0;
         }
         if ((padPeripheral.pressed != 0) && ((D_002E4F34 & 0xF0) == (padPeripheral.pressed & 0xF0))) {
             if ((--D_002E4F30) == 0) {
                 padPeripheral.repeat = D_002E4F34 & 0xF0;
-                D_002E4F30 = D_002E4F2C;
+                D_002E4F30 = padRepeatInterval;
             }
         } else {
-            D_002E4F30 = D_002E4F28;
+            D_002E4F30 = padRepeatDelay;
         }
         D_002E4F34 = padPeripheral.pressed & 0xF0;
     }
-    D_002E4F24 = owner;
+    padRepeatLast = owner;
     if (D_002AF4BC & 1) {
         u16 t = padPeripheral.unk18;
         padPeripheral.unk18 = padPeripheral.unk1A;
