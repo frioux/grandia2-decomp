@@ -1,4 +1,4 @@
-/* Score 340: registers in the window set-up (the argument order of the helper is a guess). */
+/* Score 230: the disc stores dx after the window (as the calls before it do), and v1 and a0 are swapped. */
 #include "common.h"
 
 typedef struct  {
@@ -69,7 +69,7 @@ extern MovingWindow *gMovingWindows;
 extern u16 gMenuPage;
 extern MenuWindow D_002423B0[];
 
-inline static void SetWindow(MenuWindow *window, s32 width, f32 x, s32 height, f32 y) {
+static inline void SetWindow(MenuWindow *window, s32 width, s32 height, f32 x, f32 y) {
     window->width = width;
     window->height = height;
     window->x = x;
@@ -108,15 +108,21 @@ void MenuWindowsSetup(void) {
         case 0:
             count = 1;
             break;
+        case 0x1000:
+            count = 3;
+            break;
         case 0x2000:
             count = 5;
             break;
-        case 0x1000:
+        case 0x3000:
+            count = 2;
+            break;
         case 0x4000:
+            count = 3;
+            break;
         case 0x5000:
             count = 3;
             break;
-        case 0x3000:
         case 0x6000:
             count = 2;
             break;
@@ -126,8 +132,8 @@ void MenuWindowsSetup(void) {
         panel->window.pri = -32.0f;
         panel->window.alpha = 0.0f;
         panel->dx = 0.0f;
+        SetWindow(&panel->window, D_002423B0[first + i].width, D_002423B0[first + i].height, D_002423B0[first + i].x, D_002423B0[first + i].y);
         panel->dy = 0.0f;
-        SetWindow(&panel->window, D_002423B0[first + i].width, D_002423B0[first + i].x, D_002423B0[first + i].height, D_002423B0[first + i].y);
         panel->frames = 0;
     }
 }

@@ -1,4 +1,4 @@
-/* Score 730: right length; registers, operands or order differ. */
+/* Score 395: the disc computes box->size once per turn of the loop (s2) and does not hoist it; ours hoists it, and the distance uses f2 for f0. */
 #include "common.h"
 #include "slots.h"
 
@@ -46,6 +46,10 @@ s32 AreaTriggerBoxFacing(f32 *at, Box1D15A8 *box, f32 reach) {
     f32 py;
     f32 px;
     f32 pz;
+    f32 ex;
+    f32 ey;
+    f32 ez;
+    f32 t;
     f32 nx;
     f32 ny;
     f32 nz;
@@ -54,15 +58,17 @@ s32 AreaTriggerBoxFacing(f32 *at, Box1D15A8 *box, f32 reach) {
     f32 unused[4];
     s32 flags = box->flags;
     s32 i;
+
     s32 hits;
     s32 turned;
     s32 r = 1;
 
-    turned = 1;
-    if (!(flags & 4)) {
+    if (flags & 4) {
+        turned = 1;
+    } else {
         turned = 0;
     }
-    ((s32 (*)())*(s32 *)njPushMatrixExSlot)(at);
+    ((s32 (*)(void))*(s32 *)njPushMatrixExSlot)();
     x = box->x;
     y = box->y;
     z = box->z;
@@ -79,33 +85,37 @@ s32 AreaTriggerBoxFacing(f32 *at, Box1D15A8 *box, f32 reach) {
     }
     hits = 0;
     for (i = 0; i < 6; i++) {
-        px = (box->size[0] * 0.5f) * sx;
-        py = (box->size[1] * 0.5f) * sy;
-        pz = (box->size[2] * 0.5f) * sz;
+        p = box->size;
+        ex = (*p++ * 0.5f) * sx;
+        ey = (*p++ * 0.5f) * sy;
+        ez = (*p++ * 0.5f) * sz;
         p = D_00238AA8[i];
         nx = *(p++);
         ny = p[0];
         nz = p[1];
-        px *= nx;
-        py *= ny;
-        pz *= nz;
+        ex *= nx;
+        ey *= ny;
+        ez *= nz;
         if (turned) {
-            px += box->offset[0];
-            py += box->offset[1];
-            pz += box->offset[2];
+            px = box->offset[0];
+            py = box->offset[1];
+            pz = box->offset[2];
+            ex += px;
+            ey += py;
+            ez += pz;
             v[0] = nx;
             v[1] = ny;
             v[2] = nz;
-            w[0] = px;
-            w[1] = py;
-            w[2] = pz;
+            w[0] = ex;
+            w[1] = ey;
+            w[2] = ez;
             w[3] = 1.0f;
             c[0] = x;
             c[1] = y;
             c[2] = z;
             c[3] = 1.0f;
             v[3] = 0;
-            (*((void (**)()) njUnitMatrixSlot))(0, flags);
+            (*((void (**)()) njUnitMatrixSlot))(0);
             MtxTranslateVec(c);
             MtxRotateVec(box->rot);
             MtxTransformFull(v, v);
@@ -117,14 +127,15 @@ s32 AreaTriggerBoxFacing(f32 *at, Box1D15A8 *box, f32 reach) {
             ny = v[1];
             nz = v[2];
         } else {
-            px += x;
-            py += y;
-            pz += z;
+            px = ex + x;
+            py = ey + y;
+            pz = ez + z;
         }
         p = at;
-        d = ((*(p++)) - px) * nx;
-        d += (p[0] - py) * ny;
-        d += (p[1] - pz) * nz;
+        t = (*p++ - px) * nx;
+        t += (p[0] - py) * ny;
+        t += (p[1] - pz) * nz;
+        d = t;
         if (d < 0.0f) {
             continue;
         }

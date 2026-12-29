@@ -1,4 +1,4 @@
-/* Score 260: right length; registers, operands or order differ. */
+/* Score 95: the hoisted &w outranks hits (s2, s3 swapped), and the y and z terms of the distance swap f1 and f2. */
 #include "common.h"
 #include "slots.h"
 
@@ -42,6 +42,9 @@ f32 AreaTriggerBoxDistance(f32 *at, Box1D15A8 *box, f32 reach) {
     f32 sy;
     f32 sz;
     f32 px;
+    f32 ex;
+    f32 ey;
+    f32 ez;
     f32 pz;
     f32 nx;
     f32 ny;
@@ -77,26 +80,29 @@ f32 AreaTriggerBoxDistance(f32 *at, Box1D15A8 *box, f32 reach) {
     }
     hits = 0;
     for (i = 0; i < 6; i++) {
-        px = (box->size[0] * 0.5f) * sx;
-        py = (box->size[1] * 0.5f) * sy;
-        pz = (box->size[2] * 0.5f) * sz;
+        ex = box->size[0] * 0.5f * sx;
+        ey = box->size[1] * 0.5f * sy;
+        ez = box->size[2] * 0.5f * sz;
         p = D_00238AA8[i];
         nx = *(p++);
         ny = p[0];
         nz = p[1];
-        px *= nx;
-        py *= ny;
-        pz *= nz;
+        ex *= nx;
+        ey *= ny;
+        ez *= nz;
         if (turned) {
-            px += box->offset[0];
-            py += box->offset[1];
-            pz += box->offset[2];
+            px = box->offset[0];
+            py = box->offset[1];
+            pz = box->offset[2];
+            ex += px;
+            ey += py;
+            ez += pz;
             v[0] = nx;
             v[1] = ny;
             v[2] = nz;
-            w[0] = px;
-            w[1] = py;
-            w[2] = pz;
+            w[0] = ex;
+            w[1] = ey;
+            w[2] = ez;
             w[3] = 1.0f;
             c[0] = x;
             c[1] = y;
@@ -115,9 +121,9 @@ f32 AreaTriggerBoxDistance(f32 *at, Box1D15A8 *box, f32 reach) {
             ny = v[1];
             nz = v[2];
         } else {
-            px += x;
-            py += y;
-            pz += z;
+            px = ex + x;
+            py = ey + y;
+            pz = ez + z;
         }
         p = at;
         d = ((*(p++)) - px) * nx;

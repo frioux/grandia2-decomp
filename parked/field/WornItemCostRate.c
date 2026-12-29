@@ -1,4 +1,4 @@
-/* Score 375: the item table address is not hoisted out of the loop. */
+/* Score 40: v0, v1 and a0 are dealt out differently where the item is looked up. */
 #include "common.h"
 
 typedef struct {
@@ -26,6 +26,7 @@ extern f32 D_00246C80;
 f32 WornItemCostRate(s32 index, s32 magic) {
     Member1CA070 *member = gMembers;
     Item1CA070 *items;
+    Item1CA070 *item = mapModelTable;
     Book1CA070 *book;
     s32 worn;
     s32 i;
@@ -55,11 +56,12 @@ f32 WornItemCostRate(s32 index, s32 magic) {
         }
         if (worn != -1) {
             {
-                Item1CA070 *item = mapModelTable;
-
-                items = item;
-                item += worn;
-                book = (Book1CA070 *) ((u8 *) items + item->book);
+                do {
+                    item = mapModelTable;
+                    items = item;
+                    item += worn;
+                    book = (Book1CA070 *) ((u8 *) items + item->book);
+                } while (0);
             }
             if (magic == 0) {
                 switch (book->kind) {

@@ -9,12 +9,13 @@ typedef struct {
     f32 pri;
     s32 color;
     s32 wide; /* 1: the second set of digits; 2: the icon set */
+    s32 suffix;
 } Number;
 
 extern NJS_TEXLIST gMsgTexList;
 extern NJS_TEXLIST gMenuTexList;
 extern NJS_TEXANIM gMenuDigitAnim[];
-extern NJS_TEXANIM D_00242300;
+extern const NJS_TEXANIM D_00242300;
 extern const NJS_TEXANIM D_00242318;
 extern s32 FldIntToDigits(s32 value, u8 *out, s32 length);
 extern s32 FldIntToDigitsN(s32 value, u8 *out, s32 length);
@@ -35,7 +36,6 @@ void MenuDrawNumberEx(NJS_SPRITE *sprite, Number *number) {
     tanim = sprite->tanim;
     thin = D_00242300;
     wide = D_00242318;
-
     sprite->tlist = &gMsgTexList;
     for (i = 0; i < 2; i++) {
         if (i == 0) {
