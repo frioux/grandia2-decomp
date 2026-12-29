@@ -1,8 +1,6 @@
 #include "common.h"
 #include "slots.h"
 
-/* Parked: score 230. The unit per-frame update; two registers differ and the mp regen converts its maximum once too few. */
-
 typedef struct {
     f32 x, y, z;
 } Vec0011AA18;
@@ -91,7 +89,7 @@ extern void UnitHitReaction(Unit0011AA18 *, s32, f32, s32);
 extern void func_001387B0(Unit0011AA18 *);
 extern void func_0011E278(Unit0011AA18 *, s32, s32);
 extern void func_0011C588(Unit0011AA18 *, s32);
-extern void *UnitPartPosition(Unit0011AA18 *, s32);
+extern void *UnitPartPosition(s32, s32);
 extern void BtlHudDamageNumSpawn(s32, void *, s32);
 extern void SePlay(s32, Vec0011AA18 *);
 extern s32 func_0011A558(Unit0011AA18 *, s32);
@@ -235,7 +233,7 @@ void func_0011AA18(Unit0011AA18 *unit) {
                 } else if (vital->mp_max < vital->mp) {
                     vital->mp = vital->mp_max;
                 }
-                BtlHudDamageNumSpawn((s32) ((f32) vital->mp_max * D_001660E8[unit->id]), UnitPartPosition(unit, 1), 2);
+                BtlHudDamageNumSpawn((s32) ((f32) vital->mp_max * D_001660E8[unit->id]), UnitPartPosition(unit->id, 1), 2);
                 SePlay(10, &unit->pos);
             }
         }
