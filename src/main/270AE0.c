@@ -82,3 +82,63 @@ void gsMemUpdate(void) {
     } while ((b = next) != 0);
     gsMemFreeUnits = available;
 }
+
+/* Frees the block at this address now, and joins it with its free neighbours. */
+void gsMemFreeNow(s32 addr) {
+    Block *b = gsMemList->next;
+    Block *next;
+    Block *prev;
+    Block *near;
+    Block *head;
+    s32 size;
+    s32 units;
+    s32 free;
+    volatile s32 unused; /* matching quirk: room in the frame */
+
+    while (b->addr != addr) {
+        if (b->next == 0) {
+            return;
+        }
+        b = b->next;
+    }
+    size = b->size;
+    if (size & 0x20000000) {
+        return;
+    }
+    b->frames = 0;
+    units = gsMemFreeUnits;
+    free = size & 0x1FFFFFFF;
+    units += free;
+    b->size = free;
+    gsMemFreeUnits = units;
+    near = b->prev;
+    head = 0; /* matching quirk, as is setting prev twice */
+    prev = near;
+    if (near != 0 && prev->size > 0) {
+        prev = near;
+    join:
+        prev->next = b->next;
+        prev->size += b->size;
+        near = b->next;
+        if (near != 0) {
+            near->prev = b->prev;
+        }
+        head = gsMemSpareList;
+        b->prev = head;
+        b->next = head->next;
+        head->next = b;
+        if (b->next != 0) {
+            b->next->prev = b;
+        }
+        b = prev;
+    }
+    next = b->next;
+    if (next == 0) {
+        return;
+    }
+    if (next->size > 0) {
+        b = next;
+        prev = b->prev;
+        goto join;
+    }
+}
