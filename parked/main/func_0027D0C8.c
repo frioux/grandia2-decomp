@@ -1,5 +1,5 @@
 /* Sony PS2 SDK library code: see THIRD_PARTY.md. */
-/* score 705: registers of port and slot and the address arithmetic of the last stores. */
+/* score 265: the table offset and the address of the buffers sit in each other's register (a2 and a3); order of the last stores. */
 #include "common.h"
 
 typedef struct _sif_rpc_data {
@@ -163,6 +163,8 @@ void *memset(void *, s32, u32);
 s32 sceSifCallRpc(void *, s32, s32, void *, s32, void *, s32, s32, s32);
 s32 scePadPortOpen(s32 port, s32 slot, u8 *addr) {
     ScePadData *p;
+    ScePadActBuf *act;
+    u8 *iop;
     ScePadRpcBuf *r;
     s32 i;
 
@@ -180,12 +182,13 @@ s32 scePadPortOpen(s32 port, s32 slot, u8 *addr) {
     }
     p = (ScePadData *)addr;
     for (i = 0; i < 2; i++) {
-        p[i].frame = 0;
-        p[i].state = 5;
-        p[i].reqState = 2;
-        p[i].buttonDataReady = 0;
-        memset(p[i].data, 0xFF, 0x20);
-        p[i].length = 0;
+        p->frame = 0;
+        p->state = 5;
+        p->reqState = 2;
+        p->buttonDataReady = 0;
+        memset(p->data, 0xFF, 0x20);
+        p->length = 0;
+        p++;
     }
     r = &_scePadRpcBuf;
     r->port.command = 1;
@@ -195,11 +198,18 @@ s32 scePadPortOpen(s32 port, s32 slot, u8 *addr) {
     if (sceSifCallRpc(&_scePadClient, 1, 0, r, 0x80, r, 0x80, 0, 0) < 0) {
         return 0;
     }
-    D_01140880[port][slot].count = 0;
-    _scePadPortTable[port][slot].iopAddr = (u8 *)r->port.iopAddr;
-    _scePadPortTable[port][slot].open = 1;
-    _scePadPortTable[port][slot].dmaId = 0;
-    _scePadPortTable[port][slot].actBuf = &D_01140880[port][slot];
-    _scePadPortTable[port][slot].padArea = (ScePadData *)addr;
+#define T _scePadPortTable[port][slot]
+#define IOP (u8 *)r->port.iopAddr
+#define A0 
+#define A1 
+    A0
+    act = &D_01140880[port][slot];
+    A1
+    act->count = 0;
+    T.open = 1;
+    T.dmaId = 0;
+    T.padArea = (ScePadData *)addr;
+    T.actBuf = act;
+    T.iopAddr = IOP;
     return r->port.result;
 }

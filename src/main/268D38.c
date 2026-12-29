@@ -21,8 +21,12 @@ typedef struct  {
     f32 z;
     f32 w;
 } V4;
-extern s32 njCnkMotion;
-extern s32 thMotionGetValue(s32, void *, s32);
+typedef struct {
+    void *data;
+    u32 frames;
+} Motion;
+extern Motion *njCnkMotion;
+extern s32 thMotionGetValue(s32 type, void *out, s32 frame);
 extern void njTranslate(M *, f32, f32, f32);
 extern void thMtxFromQuat(M *, void *);
 extern void njMultiMatrix(M *, M *);
@@ -69,4 +73,101 @@ s32 thMotionNodeMatrix(M *m, O *o, s32 frame) {
         }
         return 1;
     }
+}
+
+typedef struct {
+    u32 time;
+    f32 v[4];
+} KeyF;
+typedef struct {
+    u32 time;
+    s32 v[3];
+} KeyI;
+extern s32 thMotionGetKeys(s32, void *, void *);
+extern void scePrintf(const char *, ...);
+extern char D_003FDCF8[];
+extern f32 njCnkMotionFrame;
+
+/* The value of a motion's track at the current frame, between its two keys. */
+s32 thMotionGetValue(s32 type, void *out, s32 frame) {
+    if (njCnkMotion == 0) {
+        return 0;
+    }
+    if (njCnkMotionFrame >= njCnkMotion->frames) {
+        return 0;
+    }
+    if (type & 0x4D) {
+        KeyF *a, *b;
+        f32 t;
+
+        if (thMotionGetKeys(type, &a, &b) != 0) {
+            t = (njCnkMotionFrame - a->time) / ((f32)b->time - a->time);
+            {
+                s32 i;
+                f32 *value = out;
+
+                for (i = 0; i < 3; i++) {
+                    value[i] = (1.0f - t) * a->v[i] + t * b->v[i];
+                }
+            }
+        } else {
+            return 0;
+        }
+    } else if (type & 0x2000) {
+        KeyF *a, *b;
+        f32 t;
+
+        if (thMotionGetKeys(type, &a, &b) != 0) {
+            t = (njCnkMotionFrame - a->time) / ((f32)b->time - a->time);
+            if (a->v[0] * b->v[0] + a->v[1] * b->v[1] + a->v[2] * b->v[2] + a->v[3] * b->v[3] >= 0.0f) {
+                s32 i;
+                f32 *value = out;
+
+                for (i = 0; i < 4; i++) {
+                    value[i] = (1.0f - t) * a->v[i] + t * b->v[i];
+                }
+            } else {
+                {
+                    s32 i;
+                    f32 *value = out;
+
+                    for (i = 0; i < 4; i++) {
+                        value[i] = (1.0f - t) * a->v[i] - t * b->v[i];
+                    }
+                }
+            }
+        } else {
+            return 0;
+        }
+    } else if (type & 2) {
+        KeyI *a, *b;
+        f32 t;
+
+        if (thMotionGetKeys(type, &a, &b) != 0) {
+            t = (njCnkMotionFrame - a->time) / ((f32)b->time - a->time);
+            {
+                s32 i;
+                s32 *value = out;
+
+                for (i = 0; i < 3; i++) {
+                    value[i] = (1.0f - t) * a->v[i] + t * b->v[i];
+                }
+            }
+        } else {
+            return 0;
+        }
+    } else if (type & 0x180) {
+        KeyI *a, *b;
+        f32 t;
+
+        if (thMotionGetKeys(type, &a, &b) != 0) {
+            t = (njCnkMotionFrame - a->time) / ((f32)b->time - a->time);
+        *(s32 *)out = (1.0f - t) * a->v[0] + t * b->v[0];
+        } else {
+            return 0;
+        }
+    } else {
+        scePrintf(D_003FDCF8, type);
+    }
+    return 1;
 }
