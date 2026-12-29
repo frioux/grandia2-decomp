@@ -2,11 +2,18 @@
  * with a signed compare; a signed j is reversed here, an unsigned one is not. */
 #include "common.h"
 
+typedef union Point {
+    struct {
+        f32 x, y, z;
+    } p;
+    f32 v[3];
+} Point;
+
 typedef struct Model {
-    union { s16 v; u8 b[2]; } kind;
+    s16 kind;
     s16 id;
     u8 pad4[4];
-    union { f32 v[3]; u8 b[12]; } pos;
+    Point pos;
     u8 pad14[4];
     s32 heading;
     u8 pad1C[0x44];
@@ -131,19 +138,21 @@ void ChrTenantSetupRecord(Obj *o, Desc *d) {
 
         m->heading = o->heading + 0x8000;
         o->model = m;
-        m->kind.v = 0;
-        m->id = d->id + 1000;
-        m->heading = o->heading + 0x8000;
-        if (o->unkA & 2) {
-            ChrObjSetMotionMapLoad(m, 0.0f, 4);
-        } else {
-            ChrObjSetMotionMapLoad(m, 0.0f, 1);
-        }
-        set = o->set;
-        q = o->places[0]->pos;
-        m->pos.v[0] = q[0];
-        m->pos.v[1] = q[1];
-        m->pos.v[2] = q[2];
+        do {
+            m->kind = 0;
+            m->id = d->id + 1000;
+            m->heading = o->heading + 0x8000;
+            if (o->unkA & 2) {
+                ChrObjSetMotionMapLoad(m, 0.0f, 4);
+            } else {
+                ChrObjSetMotionMapLoad(m, 0.0f, 1);
+            }
+            set = o->set;
+            q = o->places[0]->pos;
+            m->pos.v[0] = q[0];
+            m->pos.v[1] = q[1];
+            m->pos.v[2] = q[2];
+        } while (0);
         if (set != 0) {
             for (i = 0; i < 3; i++) {
                 Model *part = set->parts[i].model;

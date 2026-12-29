@@ -1,11 +1,9 @@
-/* score 20: the loads of model and motion are in the other order. (The two
- * members have pointers of different types; the scheduler sees no dependence.) */
 #include "common.h"
 
 typedef struct {
     s32 pad0;
-    u8 * model;
-    u8 * motion;
+    u8 *model;
+    u8 *motion;
 } Model;
 
 typedef struct {
@@ -22,19 +20,19 @@ typedef struct {
 
 typedef struct {
     s32 id;
-    void * model;
-    u8 * motion;
+    void *model;
+    const u8 *motion;
 } BattleMember;
 
 typedef struct {
     s32 id;
     s32 count;
-    void * model;
-    void * motion;
-    void * extra1Model;
-    void * extra1Motion;
-    void * extra2Model;
-    void * extra2Motion;
+    void *model;
+    void *motion;
+    void *extra1Model;
+    void *extra1Motion;
+    void *extra2Model;
+    void *extra2Motion;
 } BattleGroup;
 
 typedef struct {

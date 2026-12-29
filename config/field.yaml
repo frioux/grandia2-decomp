@@ -1390,7 +1390,7 @@ segments:
       - [0x082D30, c, 1FAD30]
       - [0x082DA8, c, 1FADA8]
       - [0x082DD8, c, 1FADD8]
-      - [0x082DE0, asm, 1FADE0]
+      - [0x082DE0, c, 1FADE0]
       - [0x0830E8, c, 1FB0E8]
       - [0x083380, c, 1FB380]
       - [0x083A00, c, 1FBA00]
