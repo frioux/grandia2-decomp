@@ -22,7 +22,7 @@ extern u8 *sndStrmFetchDst2;
 extern s32 sndStrmFetchCount;
 extern s32 sndStrmFetchRemain;
 
-s32 func_00275630(void) {
+s32 fsUnused0(void) {
     return 0;
 }
 

@@ -56,14 +56,14 @@ extern Vertex D_00246560[];
 
 s32 SndGetEmitterCount(void);
 SoundSource *SndGetEmitter(s32 index);
-void func_00232880(Vector *position, Vector *size, u32 colour);
-void func_00232BD8(Vector *from, Vector *to, u32 colour);
+void DbgDrawBox(Vector *position, Vector *size, u32 colour);
+void DbgDrawLine(Vector *from, Vector *to, u32 colour);
 void MtxTranslateVec(Vector *position);
 void func_002146B0(s32 pitch, s32 yaw, s32 roll);
 void MtxSinCos(s32 angle, f32 *sine, f32 *cosine);
 void MtxTransformFull(Vertex *out, Vertex *in);
 
-void func_00185F28(void) {
+void DebugSoundEmittersDraw(void) {
     f32 dirZ;
     Vector position;
     Vector unused0;
@@ -104,7 +104,7 @@ void func_00185F28(void) {
                 position.x = source->position.x;
                 position.y = source->position.y;
                 position.z = source->position.z;
-                func_00232880(&position, &ball, 0xFFC00000);
+                DbgDrawBox(&position, &ball, 0xFFC00000);
                 break;
             case 1:
                 from.x = (position.x + source->from.x) + source->position.x;
@@ -113,7 +113,7 @@ void func_00185F28(void) {
                 to.x = (position.x + source->length) + source->position.x;
                 to.y = (position.y + source->toY) + source->position.y;
                 to.z = (position.z + source->toZ) + source->position.z;
-                func_00232BD8(&from, &to, 0xFFC00000);
+                DbgDrawLine(&from, &to, 0xFFC00000);
                 break;
             case 2: {
                 f32 aspect = D_00239E28.aspect;
@@ -133,7 +133,7 @@ void func_00185F28(void) {
                 position.x = source->position.x;
                 position.y = source->position.y;
                 position.z = source->position.z;
-                func_00232880(&position, &size, 0xFFC00000);
+                DbgDrawBox(&position, &size, 0xFFC00000);
                 length = source->length;
                 dirY = source->from.y;
                 dirX = source->from.x;
@@ -141,11 +141,11 @@ void func_00185F28(void) {
                 end.x = position.x + (dirX * length);
                 end.y = position.y + (dirY * length);
                 end.z = position.z + (dirZ * length);
-                func_00232BD8(&position, &end, 0xFF00C000);
+                DbgDrawLine(&position, &end, 0xFF00C000);
                 end.x = camField.target.x;
                 end.y = camField.target.y;
                 end.z = camField.target.z;
-                func_00232BD8(&position, &end, 0xFFC0C0C0);
+                DbgDrawLine(&position, &end, 0xFFC0C0C0);
                 if (fabsf(dirY) > 0.999999f) {
                     pitch = 0x4000;
                     yaw = 0;

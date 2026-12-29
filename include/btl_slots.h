@@ -28,8 +28,8 @@ extern unsigned char njCnkSetEasyLightIntensitySlot[];
 #define njCnkSetEasyLightIntensity (*(s32 (**)(f32, f32))njCnkSetEasyLightIntensitySlot)
 extern unsigned char njCnkSetEasyMultiAmbientSlot[];
 #define njCnkSetEasyMultiAmbient (*(s32 (**)(f32, f32, f32))njCnkSetEasyMultiAmbientSlot)
-extern unsigned char func_00257580Slot[];
-#define func_00257580 (*(s32 (**)(s32))func_00257580Slot)
+extern unsigned char njCnkSetEasyMultiLightSlot[];
+#define njCnkSetEasyMultiLight (*(s32 (**)(s32))njCnkSetEasyMultiLightSlot)
 extern unsigned char njCnkSetEasyMultiLightColorSlot[];
 #define njCnkSetEasyMultiLightColor (*(s32 (**)(s32, f32, f32, f32))njCnkSetEasyMultiLightColorSlot)
 extern unsigned char njCnkSetEasyMultiLightMatricesSlot[];
@@ -40,20 +40,20 @@ extern unsigned char njCnkSetEasyMultiLightRangeSlot[];
 #define njCnkSetEasyMultiLightRange (*(s32 (**)(s32, f32, f32))njCnkSetEasyMultiLightRangeSlot)
 extern unsigned char njCnkSetEasyMultiLightSwitchSlot[];
 #define njCnkSetEasyMultiLightSwitch (*(s32 (**)(s32, s32))njCnkSetEasyMultiLightSwitchSlot)
-extern unsigned char func_002578B0Slot[];
-#define func_002578B0 (*(s32 (**)(f32, f32, f32))func_002578B0Slot)
+extern unsigned char njCnkSetEasyMultiLightVectorSlot[];
+#define njCnkSetEasyMultiLightVector (*(s32 (**)(f32, f32, f32))njCnkSetEasyMultiLightVectorSlot)
 extern unsigned char func_002578D0Slot[];
 #define func_002578D0 (*(s32 (**)(s32, f32, f32, f32))func_002578D0Slot)
-extern unsigned char func_00257948Slot[];
-#define func_00257948 (*(s32 (**)(f32, f32, f32))func_00257948Slot)
-extern unsigned char func_00257968Slot[];
-#define func_00257968 (*(s32 (**)(s32))func_00257968Slot)
-extern unsigned char func_00257978Slot[];
-#define func_00257978 (*(s32 (**)(s32, f32, f32, f32))func_00257978Slot)
-extern unsigned char func_002579A8Slot[];
-#define func_002579A8 (*(s32 (**)(void))func_002579A8Slot)
-extern unsigned char func_00257B48Slot[];
-#define func_00257B48 (*(s32 (**)(s32, s32))func_00257B48Slot)
+extern unsigned char njCnkSetSimpleMultiAmbientSlot[];
+#define njCnkSetSimpleMultiAmbient (*(s32 (**)(f32, f32, f32))njCnkSetSimpleMultiAmbientSlot)
+extern unsigned char njCnkSetSimpleMultiLightSlot[];
+#define njCnkSetSimpleMultiLight (*(s32 (**)(s32))njCnkSetSimpleMultiLightSlot)
+extern unsigned char njCnkSetSimpleMultiLightColorSlot[];
+#define njCnkSetSimpleMultiLightColor (*(s32 (**)(s32, f32, f32, f32))njCnkSetSimpleMultiLightColorSlot)
+extern unsigned char njCnkSetSimpleMultiLightMatricesSlot[];
+#define njCnkSetSimpleMultiLightMatrices (*(s32 (**)(void))njCnkSetSimpleMultiLightMatricesSlot)
+extern unsigned char njCnkSetSimpleMultiLightSwitchSlot[];
+#define njCnkSetSimpleMultiLightSwitch (*(s32 (**)(s32, s32))njCnkSetSimpleMultiLightSwitchSlot)
 extern unsigned char func_00257B88Slot[];
 #define func_00257B88 (*(s32 (**)(s32, f32, f32, f32))func_00257B88Slot)
 extern unsigned char njCnkSimpleMultiDrawObjectSlot[];
@@ -86,16 +86,16 @@ extern unsigned char njDrawTexture3DExSetDataSlot[];
 #define njDrawTexture3DExSetData (*(s32 (**)(s32, s32))njDrawTexture3DExSetDataSlot)
 extern unsigned char njDrawTexture3DExStartSlot[];
 #define njDrawTexture3DExStart (*(s32 (**)(s32))njDrawTexture3DExStartSlot)
-extern unsigned char func_00258DE8Slot[];
-#define func_00258DE8 (*(s32 (**)(s32, s32, s32))func_00258DE8Slot)
-extern unsigned char func_00258E40Slot[];
-#define func_00258E40 (*(s32 (**)(void))func_00258E40Slot)
-extern unsigned char func_00258E60Slot[];
-#define func_00258E60 (*(s32 (**)(s32, s32))func_00258E60Slot)
-extern unsigned char func_00258EB0Slot[];
-#define func_00258EB0 (*(s32 (**)(s32))func_00258EB0Slot)
-extern unsigned char func_00258FA0Slot[];
-#define func_00258FA0 (*(s32 (**)(s32, s32, u32))func_00258FA0Slot)
+extern unsigned char njDrawTexture3DHSlot[];
+#define njDrawTexture3DH (*(s32 (**)(s32, s32, s32))njDrawTexture3DHSlot)
+extern unsigned char njDrawTexture3DHExEndSlot[];
+#define njDrawTexture3DHExEnd (*(s32 (**)(void))njDrawTexture3DHExEndSlot)
+extern unsigned char njDrawTexture3DHExSetDataSlot[];
+#define njDrawTexture3DHExSetData (*(s32 (**)(s32, s32))njDrawTexture3DHExSetDataSlot)
+extern unsigned char njDrawTexture3DHExStartSlot[];
+#define njDrawTexture3DHExStart (*(s32 (**)(s32))njDrawTexture3DHExStartSlot)
+extern unsigned char njDrawTriangle3DSlot[];
+#define njDrawTriangle3D (*(s32 (**)(s32, s32, u32))njDrawTriangle3DSlot)
 extern unsigned char njFogDisableSlot[];
 #define njFogDisable (*(s32 (**)(void))njFogDisableSlot)
 extern unsigned char njFogEnableSlot[];
@@ -124,8 +124,8 @@ extern unsigned char njQuadTextureStartSlot[];
 #define njQuadTextureStart (*(s32 (**)(s32))njQuadTextureStartSlot)
 extern unsigned char njReleaseTextureSlot[];
 #define njReleaseTexture (*(s32 (**)(s32))njReleaseTextureSlot)
-extern unsigned char func_0025B510Slot[];
-#define func_0025B510 (*(s32 (**)(s32, s32, s32, s32))func_0025B510Slot)
+extern unsigned char njReLoadTextureNumSlot[];
+#define njReLoadTextureNum (*(s32 (**)(s32, s32, s32, s32))njReLoadTextureNumSlot)
 extern unsigned char njRotateSlot[];
 #define njRotate (*(s32 (**)(s32, s32, s32))njRotateSlot)
 extern unsigned char njRotateXSlot[];
@@ -140,8 +140,8 @@ extern unsigned char njScaleSlot[];
 #define njScale (*(s32 (**)(s32, f32, f32, f32))njScaleSlot)
 extern unsigned char njScalorSlot[];
 #define njScalor (*(f32 (**)(s32))njScalorSlot)
-extern unsigned char func_0025CAE8Slot[];
-#define func_0025CAE8 (*(s32 (**)(s32))func_0025CAE8Slot)
+extern unsigned char njSetCnkBlendModeSlot[];
+#define njSetCnkBlendMode (*(s32 (**)(s32))njSetCnkBlendModeSlot)
 extern unsigned char njSetConstantAttrSlot[];
 #define njSetConstantAttr (*(s32 (**)(u32, s32))njSetConstantAttrSlot)
 extern unsigned char njSetConstantMaterialSlot[];
@@ -168,24 +168,24 @@ extern unsigned char njUnitMatrixSlot[];
 #define njUnitMatrix (*(s32 (**)(s32))njUnitMatrixSlot)
 extern unsigned char njUnitVectorSlot[];
 #define njUnitVector (*(s32 (**)(s32))njUnitVectorSlot)
-extern unsigned char func_00256758Slot[];
-#define func_00256758 (*(s32 (**)(s32, s32, s32))func_00256758Slot)
+extern unsigned char movSetSizeCallbackSlot[];
+#define movSetSizeCallback (*(s32 (**)(s32, s32, s32))movSetSizeCallbackSlot)
 extern unsigned char func_00256A78Slot[];
 #define func_00256A78 (*(s32 (**)(s32, s32, s32))func_00256A78Slot)
-extern unsigned char func_00256A90Slot[];
-#define func_00256A90 (*(s32 (**)(s32, s32))func_00256A90Slot)
-extern unsigned char func_00256AB8Slot[];
-#define func_00256AB8 (*(s32 (**)(s32, s32))func_00256AB8Slot)
-extern unsigned char func_00256AE8Slot[];
-#define func_00256AE8 (*(s32 (**)(s32, s32))func_00256AE8Slot)
-extern unsigned char func_00256B00Slot[];
-#define func_00256B00 (*(s32 (**)(s32, f32, f32))func_00256B00Slot)
-extern unsigned char func_00256B08Slot[];
-#define func_00256B08 (*(s32 (**)(s32, f32, f32))func_00256B08Slot)
-extern unsigned char func_00256B10Slot[];
-#define func_00256B10 (*(s32 (**)(s32, f32))func_00256B10Slot)
-extern unsigned char func_00256B38Slot[];
-#define func_00256B38 (*(s32 (**)(s32, s32, f32, f32, f32, f32))func_00256B38Slot)
+extern unsigned char movSetBrightnessSlot[];
+#define movSetBrightness (*(s32 (**)(s32, s32))movSetBrightnessSlot)
+extern unsigned char movSetDarknessSlot[];
+#define movSetDarkness (*(s32 (**)(s32, s32))movSetDarknessSlot)
+extern unsigned char movSetBlendModeSlot[];
+#define movSetBlendMode (*(s32 (**)(s32, s32))movSetBlendModeSlot)
+extern unsigned char movSetPositionSlot[];
+#define movSetPosition (*(s32 (**)(s32, f32, f32))movSetPositionSlot)
+extern unsigned char movSetSizeSlot[];
+#define movSetSize (*(s32 (**)(s32, f32, f32))movSetSizeSlot)
+extern unsigned char movSetDepthSlot[];
+#define movSetDepth (*(s32 (**)(s32, f32))movSetDepthSlot)
+extern unsigned char movSetVertexColorSlot[];
+#define movSetVertexColor (*(s32 (**)(s32, s32, f32, f32, f32, f32))movSetVertexColorSlot)
 extern unsigned char func_00256BB0Slot[];
 #define func_00256BB0 (*(s32 (**)(s32, s32))func_00256BB0Slot)
 extern unsigned char memFreeSlot[];
@@ -216,22 +216,22 @@ extern unsigned char njCnkGaMultiDrawObjectSlot[];
 #define njCnkGaMultiDrawObject (*(s32 (**)(s32))njCnkGaMultiDrawObjectSlot)
 extern unsigned char njCnkSetGaMultiAmbientSlot[];
 #define njCnkSetGaMultiAmbient (*(s32 (**)(f32, f32, f32))njCnkSetGaMultiAmbientSlot)
-extern unsigned char func_0025DD20Slot[];
-#define func_0025DD20 (*(s32 (**)(s32))func_0025DD20Slot)
-extern unsigned char func_0025DD90Slot[];
-#define func_0025DD90 (*(s32 (**)(s32))func_0025DD90Slot)
-extern unsigned char func_0025DDA0Slot[];
-#define func_0025DDA0 (*(s32 (**)(s32, f32))func_0025DDA0Slot)
-extern unsigned char func_0025DDC0Slot[];
-#define func_0025DDC0 (*(s32 (**)(s32, f32, f32, f32))func_0025DDC0Slot)
-extern unsigned char func_0025DE00Slot[];
-#define func_0025DE00 (*(s32 (**)(void))func_0025DE00Slot)
-extern unsigned char func_0025DFA0Slot[];
-#define func_0025DFA0 (*(s32 (**)(s32, s32))func_0025DFA0Slot)
-extern unsigned char func_0025DFF8Slot[];
-#define func_0025DFF8 (*(s32 (**)(s32, f32))func_0025DFF8Slot)
-extern unsigned char func_0025E0A0Slot[];
-#define func_0025E0A0 (*(s32 (**)(f32, f32, f32))func_0025E0A0Slot)
+extern unsigned char njCnkSetGaMultiExtraColorSwitchSlot[];
+#define njCnkSetGaMultiExtraColorSwitch (*(s32 (**)(s32))njCnkSetGaMultiExtraColorSwitchSlot)
+extern unsigned char njCnkSetGaMultiLightNumSlot[];
+#define njCnkSetGaMultiLightNum (*(s32 (**)(s32))njCnkSetGaMultiLightNumSlot)
+extern unsigned char njCnkSetGaMultiLightAlphaSlot[];
+#define njCnkSetGaMultiLightAlpha (*(s32 (**)(s32, f32))njCnkSetGaMultiLightAlphaSlot)
+extern unsigned char njCnkSetGaMultiLightColorSlot[];
+#define njCnkSetGaMultiLightColor (*(s32 (**)(s32, f32, f32, f32))njCnkSetGaMultiLightColorSlot)
+extern unsigned char njCnkSetGaMultiLightMatricesSlot[];
+#define njCnkSetGaMultiLightMatrices (*(s32 (**)(void))njCnkSetGaMultiLightMatricesSlot)
+extern unsigned char njCnkSetGaMultiLightSpecularSlot[];
+#define njCnkSetGaMultiLightSpecular (*(s32 (**)(s32, s32))njCnkSetGaMultiLightSpecularSlot)
+extern unsigned char njCnkSetGaMultiLightSpecularIntensitySlot[];
+#define njCnkSetGaMultiLightSpecularIntensity (*(s32 (**)(s32, f32))njCnkSetGaMultiLightSpecularIntensitySlot)
+extern unsigned char njCnkSetGaMultiLightVectorSlot[];
+#define njCnkSetGaMultiLightVector (*(s32 (**)(f32, f32, f32))njCnkSetGaMultiLightVectorSlot)
 extern unsigned char func_0025E0B8Slot[];
 #define func_0025E0B8 (*(s32 (**)(s32))func_0025E0B8Slot)
 extern unsigned char func_0011A2C8Slot[];
@@ -348,8 +348,8 @@ extern unsigned char func_0012D148Slot[];
 #define func_0012D148 (*(s32 (**)(s32))func_0012D148Slot)
 extern unsigned char func_00125098Slot[];
 #define func_00125098 (*(s32 (**)(s32))func_00125098Slot)
-extern unsigned char func_001250C8Slot[];
-#define func_001250C8 (*(s32 (**)(f32))func_001250C8Slot)
+extern unsigned char EnvShadowSetLightBlendSlot[];
+#define EnvShadowSetLightBlend (*(s32 (**)(f32))EnvShadowSetLightBlendSlot)
 extern unsigned char SePlayHeldSlot[];
 #define SePlayHeld (*(s32 (**)(s32, s32))SePlayHeldSlot)
 extern unsigned char func_001191E8Slot[];

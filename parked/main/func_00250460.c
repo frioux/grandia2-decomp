@@ -1,31 +1,31 @@
 /* levers best, score 285. */
 #include "common.h"
 
-extern u8 D_002B35B0[8];
-extern s32 D_002B35A8;
+extern u8 vmsLcdShown[8];
+extern s32 vmsLcdLastFrame;
 extern s32 D_002AF388;
-extern volatile s32 D_002AF38C;
-extern u32 func_0025EF40(void);
-extern void func_00250C98(s32, s32, s32);
-extern void func_00256A58(void);
+extern volatile s32 sysBootVsyncCount;
+extern u32 syCblCheckCable(void);
+extern void sysSystemInit(s32, s32, s32);
+extern void movReset(void);
 extern void njSetAspect(f32, f32);
 extern void njSetVSyncFunction(void (*)(void));
-extern void func_00250738(void);
-extern void func_00250320(void);
+extern void sysBootVsyncHandler(void);
+extern void sysSoundInit(void);
 
-void func_00250460(void) {
+void sysUserInit(void) {
     f32 aspect;
     s32 mode;
     s32 i;
     {
-        u8 *p = D_002B35B0 + 7;
+        u8 *p = vmsLcdShown + 7;
         for (i = 7; i >= 0; i--) {
             *(p--) = 0;
         }
     }
     D_002AF388 = 0;
-    D_002B35A8 = -1;
-    switch (func_0025EF40()) {
+    vmsLcdLastFrame = -1;
+    switch (syCblCheckCable()) {
         case 3:
         case 0:
             aspect = 0.5f;
@@ -43,13 +43,13 @@ void func_00250460(void) {
             mode = 0x10030;
             break;
     }
-    func_00250C98(mode, 0, 1);
-    func_00256A58();
+    sysSystemInit(mode, 0, 1);
+    movReset();
     njSetAspect(1.0f, aspect);
-    njSetVSyncFunction(func_00250738);
-    func_00250320();
-    D_002AF38C = 0;
-    while (D_002AF38C < 6) {
+    njSetVSyncFunction(sysBootVsyncHandler);
+    sysSoundInit();
+    sysBootVsyncCount = 0;
+    while (sysBootVsyncCount < 6) {
     }
     njSetVSyncFunction(0);
 }

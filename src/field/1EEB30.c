@@ -241,7 +241,7 @@ typedef struct ChrEnemy {
 } ChrEnemy;
 
 Chr *ChrTenantGet(s16);
-ChrEnemy *func_0020D248(s16);
+ChrEnemy *PartyGetMemberById(s16);
 void ChrTenantAiSetMode(Chr *, s32);
 void func_001FB0E8(Chr *);
 void func_001D56C0(Chr *);
@@ -351,7 +351,7 @@ void OccChrFlagForward(OccEntry *o) {
         break;
     }
     case 1: {
-        ChrEnemy *f = func_0020D248(s->id);
+        ChrEnemy *f = PartyGetMemberById(s->id);
         if (f == 0) {
             break;
         }

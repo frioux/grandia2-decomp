@@ -36,14 +36,14 @@ typedef struct {
 } Pad;
 
 extern Menu dbgMenus[];
-extern void func_002934A8(Menu *);
+extern void dbgMenuDraw(Menu *);
 
-void func_00293868(s32 owner) {
+void dbgMenusDraw(s32 owner) {
     s32 i;
 
     for (i = 0; i < 0x80; i++) {
         if ((s32)dbgMenus[i].parent == owner) {
-            func_002934A8(&dbgMenus[i]);
+            dbgMenuDraw(&dbgMenus[i]);
         }
     }
 }
@@ -53,20 +53,20 @@ void func_00293868(s32 owner) {
 extern Pad dbgPointer;
 extern s32 dbgCellWidth;
 extern s32 dbgCellHeight;
-extern s32 D_00401960;
-extern s32 func_002902E8(s32, s32, u32, u32, s32, s32);
-extern void func_00290D50(Parent *);
-extern void func_00293DE8(Menu *);
+extern s32 dbgMenuTracking;
+extern s32 dbgPointInRect(s32, s32, u32, u32, s32, s32);
+extern void dbgWindowHide(Parent *);
+extern void dbgMenuOpen(Menu *);
 
 /* Run the open menus: close one the pointer left, or finish a chosen entry. */
-void func_002938D8(void) {
+void dbgMenusUpdate(void) {
     s32 i;
     s32 j;
 
-    if (D_00401960 != 0) {
+    if (dbgMenuTracking != 0) {
         for (i = 0x7F; i >= 0; i--) {
             if (dbgMenus[i].parent != 0 && (*dbgMenus[i].items & 0x20)) {
-                if (func_002902E8(0, 0, dbgMenus[i].parent->w, dbgMenus[i].parent->h,
+                if (dbgPointInRect(0, 0, dbgMenus[i].parent->w, dbgMenus[i].parent->h,
                                   dbgPointer.x / dbgCellWidth - dbgMenus[i].parent->x,
                                   dbgPointer.y / dbgCellHeight - dbgMenus[i].parent->y) == 0) {
                     for (j = 0; j < dbgMenus[i].count; j++) {
@@ -76,7 +76,7 @@ void func_002938D8(void) {
                     }
                     if (!(dbgPointer.held & dbgMenus[i].buttons)) {
                         *dbgMenus[i].items &= ~0x20;
-                        func_00290D50(dbgMenus[i].parent);
+                        dbgWindowHide(dbgMenus[i].parent);
                     }
                 }
             }
@@ -103,8 +103,8 @@ void func_002938D8(void) {
                             dbgMenus[i].items[dbgMenus[i].selected] |= 0x40;
                         }
                     }
-                    D_00401960 = 1;
-                    func_00290D50(dbgMenus[i].parent);
+                    dbgMenuTracking = 1;
+                    dbgWindowHide(dbgMenus[i].parent);
                     if (dbgMenus[i].chosen != 0) {
                         dbgMenus[i].chosen(&dbgMenus[i]);
                     }
@@ -115,25 +115,25 @@ void func_002938D8(void) {
     }
 }
 
-void func_00293C10(Menu *m) {
+void dbgMenuTrack(Menu *m) {
     s32 row;
     s32 i;
     s32 n;
 
-    if (D_00401960 == 0) {
+    if (dbgMenuTracking == 0) {
         return;
     }
     if ((dbgPointer.held & m->buttons) == 0) {
         n = m->selected;
         if (n >= 0 && !(m->items[n] & 0x12)) {
-            D_00401960 = 0;
+            dbgMenuTracking = 0;
             *m->items |= 0x100;
             m->timer = 0x10;
             return;
         }
-        if (D_00401960 != 0) {
+        if (dbgMenuTracking != 0) {
             *m->items &= ~0x20;
-            func_00290D50(m->parent);
+            dbgWindowHide(m->parent);
         }
         return;
     }
@@ -150,7 +150,7 @@ void func_00293C10(Menu *m) {
 
         if (*sub->items & 0x20) {
             *sub->items &= ~0x20;
-            func_00290D50(m->submenus[m->selected]->parent);
+            dbgWindowHide(m->submenus[m->selected]->parent);
         }
     }
     m->selected = row;
@@ -158,7 +158,7 @@ void func_00293C10(Menu *m) {
         m->items[row] |= 1;
         if (m->items[row] & 0x10) {
             m->submenus[row]->buttons = m->buttons;
-            func_00293DE8(m->submenus[row]);
+            dbgMenuOpen(m->submenus[row]);
         }
     }
 }

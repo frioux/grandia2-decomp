@@ -1,4 +1,4 @@
-/* score 775: the disc keeps a divide-by-zero check of sizeof(Layer) at the top. */
+/* score 615: the address of the priority field is formed differently in the loop. */
 #include "common.h"
 
 typedef struct {
@@ -10,29 +10,19 @@ typedef struct {
 
 extern u8 dbgWindows[];
 
-#define LAYER(i) ((Layer *) (dbgWindows + (i) * size))
+#define LAYER(i) (&((Layer *) dbgWindows)[i])
 
-void func_00290C30(Layer *w, s32 priority) {
-//{
+void dbgWindowSetLayer(Layer *w, s32 priority) {
     u32 size = sizeof(Layer);
-//|
-    s32 size = sizeof(Layer);
-//}
     u32 id;
     s32 i;
-
-//{
-    Layer *n = LAYER(w->next);
-    Layer *p = LAYER(w->prev);
-//|
     Layer *n;
     Layer *p;
 
+    id = ((u8 *) w - dbgWindows) / size;
     n = LAYER(w->next);
     p = LAYER(w->prev);
-//}
     n->prev = w->prev;
-    id = ((u8 *) w - dbgWindows) / size;
     p->next = w->next;
     i = 0;
     if (w->priority < priority) {

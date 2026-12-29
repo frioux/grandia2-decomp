@@ -1,14 +1,14 @@
 #include "common.h"
 #include "field_debug.h"
 
-extern s32 D_00236468;
+extern s32 gDebugMode;
 extern s32 gDebugTopCursor;
 extern char D_0023BE60[]; /* the cursor mark */
 extern s32 gDebugMenu1Cursor;
 extern s32 gDebugMenu2Cursor;
 
 s32 DebugGetMode(void) {
-    return D_00236468;
+    return gDebugMode;
 }
 
 /* the top menu: the debug sub menus and tools */

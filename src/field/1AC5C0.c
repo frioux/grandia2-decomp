@@ -10,7 +10,7 @@ typedef struct {
 } Member;
 
 extern s32 gMenuState[];
-extern s32 D_002373A0[];
+extern s32 gMenuMembers[];
 extern s32 D_0023878C;
 extern s32 D_002387A0[];
 extern s32 D_002387D8;
@@ -23,7 +23,7 @@ extern u16 gMenuPage;
 extern Member *gMembers;
 extern u8 *gSaveData;
 extern s32 D_00238790;
-extern s32 D_00246908[];
+extern s32 gOwnedSetSkillIds[];
 
 void TextDrawSjisProportional(s32 text, u8 *window, s32 line, s32 flags);
 void TextDrawSjis(s32 text, u8 *window, s32 line, s32 flags);
@@ -32,14 +32,14 @@ void MenuDrawItemName(s32 member, s32 row);
 void MenuDrawSetSkill(s8 arg0, s8 arg1, s32 arg2);
 void MenuDrawSetSkillName(s32 member, s32 index);
 void MenuDrawMemberSets(s32 id, s32 line, s32 kind);
-void func_001A5818(s32 member, s32 arg1, s32 arg2);
-void func_001A5888(s32 kind);
+void MenuDrawSetSkillColumn(s32 member, s32 arg1, s32 arg2);
+void MenuDrawTacticHelp(s32 kind);
 
-void func_001AC5C0(void) {
+void MenuSetSkillSetupText(void) {
     s32 row = gMenuState[0x80 / 4];
     s32 index = gMenuState[0x84 / 4];
     s32 slot = gMenuState[0x7C / 4];
-    s32 member = D_002373A0[gMenuState[0x78 / 4]];
+    s32 member = gMenuMembers[gMenuState[0x78 / 4]];
     Member *m = gMembers;
     s32 i;
 
@@ -68,40 +68,40 @@ void func_001AC5C0(void) {
         break;
     case 0x5200:
         MenuDrawSetSkill(m->unk4D[slot], m->unk53[slot], 2);
-        MenuDrawItemName(D_00246908[row], 3);
-        func_001A5818(D_00246908[row], 0, 4);
-        MenuDrawSetSkillName(D_00246908[row], index);
+        MenuDrawItemName(gOwnedSetSkillIds[row], 3);
+        MenuDrawSetSkillColumn(gOwnedSetSkillIds[row], 0, 4);
+        MenuDrawSetSkillName(gOwnedSetSkillIds[row], index);
         break;
     }
 }
 
-void func_001AC880(void) {
+void MenuTacticsSetupText(void) {
     s32 who = gMenuState[36];
     Member *m = gMembers;
     u16 mode = gMenuPage;
     u8 *save = gSaveData;
     s32 element = gMenuState[38];
 
-    m += D_002373A0[who - 1];
+    m += gMenuMembers[who - 1];
     switch (mode) {
     case 0x6000:
         TextDrawSjisProportional(D_00238790, &gMenuTextTexList, 0, 0x80);
         if (who == 0) {
-            func_001A5888(9);
+            MenuDrawTacticHelp(9);
         } else {
-            func_001A5888(8);
+            MenuDrawTacticHelp(8);
         }
         break;
     case 0x6100:
-        func_001A5888(m->element);
+        MenuDrawTacticHelp(m->element);
         break;
     case 0x6110:
         element = m->element & 0xF;
-        func_001A5888(element);
+        MenuDrawTacticHelp(element);
         break;
     case 0x6200:
         element = save[0x23] & 0xF;
-        func_001A5888(element);
+        MenuDrawTacticHelp(element);
         break;
     }
     gMenuState[38] = element;

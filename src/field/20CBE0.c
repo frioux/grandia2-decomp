@@ -1,10 +1,10 @@
 #include "common.h"
 #include "slots.h"
 
-extern void func_002093F8(s32 *);
+extern void MdlPoolSelect(s32 *);
 extern void func_002094E0(s32, s32);
 extern void func_0020B7A8(s8);
-extern void *func_0020D248(s8);
+extern void *PartyGetMemberById(s8);
 extern s32 D_00239F20;
 extern s8 D_248580;
 
@@ -17,13 +17,13 @@ void func_0020CBE0(void) {
     do {
         if (((*((s8 *) (((u8 *) var_s1) + 1))) != 0) && ((*((s8 *) (((u8 *) var_s1) + 3))) == 0)) {
             temp_s0 = *((s8 *) (((u8 *) var_s1) + 0));
-            njReleaseTexture(*((s32 *) (((u8 *) (*((void **) (((u8 *) func_0020D248(temp_s0)) + 0x24)))) + 0x64)));
+            njReleaseTexture(*((s32 *) (((u8 *) (*((void **) (((u8 *) PartyGetMemberById(temp_s0)) + 0x24)))) + 0x64)));
             *((s32 *) (((u8 *) var_s1) + 8)) = (s32) (*((s32 *) (((u8 *) var_s1) + 4)));
             *((s32 *) (((u8 *) var_s1) + 0x14)) = (s32) (*((s32 *) (((u8 *) var_s1) + 0x10)));
             *((s8 *) (((u8 *) var_s1) + 1)) = 0;
             *((s8 *) (((u8 *) var_s1) + 0)) = 0;
             *((s8 *) (((u8 *) var_s1) + 3)) = 0;
-            func_002093F8(var_s2);
+            MdlPoolSelect(var_s2);
             func_0020B7A8(temp_s0);
             func_002094E0(*((s32 *) (((u8 *) var_s1) + 0x10)), *((s32 *) (((u8 *) var_s1) + 0x18)));
         }
@@ -42,9 +42,9 @@ extern s32 func_0020BB40(s32);
 extern s32 func_0020BB88(s32);
 extern Shown *func_0020B758(void);
 extern s32 func_0020BFC0(s32, s32, s32);
-extern void func_001CBBA0(Shown *, s32);
+extern void PartyMemberInit(Shown *, s32);
 
-s32 func_0020CCB0(s32 id) {
+s32 FieldPartyModelAdd(s32 id) {
     if (func_0020BB40(id) == -1) {
         Shown *shown;
         s32 index = func_0020BB88(id);
@@ -53,7 +53,7 @@ s32 func_0020CCB0(s32 id) {
             return 0;
         }
         shown = func_0020B758();
-        func_001CBBA0(shown, func_0020BFC0(0, id, index));
+        PartyMemberInit(shown, func_0020BFC0(0, id, index));
         if (index == 0) {
             shown->flags |= 0x800;
         }
@@ -71,7 +71,7 @@ s32 func_0020CD48(s32 id) {
             return 0;
         }
         shown = func_0020B758();
-        func_001CBBA0(shown, func_0020BFC0(1, id, index));
+        PartyMemberInit(shown, func_0020BFC0(1, id, index));
         if (index == 0) {
             shown->flags |= 0x800;
         }

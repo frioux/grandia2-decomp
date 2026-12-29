@@ -1,6 +1,6 @@
 #include "common.h"
 
-extern void func_001F69B0(void *);
+extern void FldMoveCmdFree(void *);
 extern void func_001F6B40(void *);
 extern void func_001F6CD0(void *);
 extern void func_001F70A0(void *);
@@ -45,7 +45,7 @@ void func_001F7510(void) {
                 } else {
                     *((void **) (((u8 *) var_s2) + 0x24)) = temp_v0;
                 }
-                func_001F69B0(var_s0);
+                FldMoveCmdFree(var_s0);
             } else {
                 var_s2 = var_s0;
             }
@@ -61,11 +61,11 @@ void FldMoveCmdGlobalFreeAll(void) {
     temp_v0 = fldMoveCmdGlobalList;
     if (temp_v0 != 0) {
         var_s0 = *((void **) (((u8 *) temp_v0) + 0x24));
-        func_001F69B0(temp_v0);
+        FldMoveCmdFree(temp_v0);
         fldMoveCmdGlobalList = 0;
         if (var_s0 != 0) {
             do {
-                func_001F69B0(var_s0);
+                FldMoveCmdFree(var_s0);
                 var_s0 = *((void **) (((u8 *) var_s0) + 0x24));
             }
             while (var_s0 != 0);
@@ -88,7 +88,7 @@ typedef struct {
     Node *other;
 } Owner;
 
-void func_001F76B0(Owner *owner, Node *node) {
+void FldObjMoveCmdAppend(Owner *owner, Node *node) {
     Node **head = owner->kind == 0x14 ? &owner->first : &owner->other;
     Node *last;
     Node *next;

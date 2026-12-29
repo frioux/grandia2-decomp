@@ -75,7 +75,7 @@ extern SaveData001C9C00 *gSaveData;
 extern Skill001C9C00 *D_0023A37C;
 
 /* raise the level of a skill in a skill book, paid for with skill points */
-s32 func_001C9C00(s16 id, s16 slot) {
+s32 SkillBookLevelUp(s16 id, s16 slot) {
     Member001C9B80 *items = mapModelTable;
     SaveData001C9C00 *save = gSaveData;
     SkillBook001C9C00 *books = (SkillBook001C9C00 *) D_0023A374;

@@ -18,7 +18,7 @@ void func_01908470(s32 a0) {
             M(f32, v8, 0x4) = 1.0f;
             (*(s32 *)v8)++;
         }
-        func_001250C8(M(f32, v8, 0x4));
+        EnvShadowSetLightBlend(M(f32, v8, 0x4));
         break;
     case 2:
         break;
@@ -31,7 +31,7 @@ void func_01908470(s32 a0) {
             func_00121848(M(s32, v8, 0x8));
             M(s32, v8, 0x8) = -1;
         }
-        func_001250C8(M(f32, v8, 0x4));
+        EnvShadowSetLightBlend(M(f32, v8, 0x4));
         M(f32, M(s32, v4, 0xc), 0x20) = M(f32, M(s32, v4, 0xc), 0x28) = (((1.0f - M(f32, v8, 0x4)) * 0.5f) + 1.0f);
         break;
     }

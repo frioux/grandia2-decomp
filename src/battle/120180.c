@@ -83,8 +83,8 @@ void func_00120298(Unk16D2C8 *e) {
         o->sy = inv;
         o->sx = inv;
         ((s32 (*)(f32, f32, f32)) *(s32 *)njCnkSetGaMultiAmbientSlot)(half, half, half);
-        ((void (*)(s32)) *(s32 *)func_0025DD90Slot)(0);
-        ((void (*)(void)) *(s32 *)func_0025DE00Slot)();
+        ((void (*)(s32)) *(s32 *)njCnkSetGaMultiLightNumSlot)(0);
+        ((void (*)(void)) *(s32 *)njCnkSetGaMultiLightMatricesSlot)();
         ((void (*)(Unk10F748 *)) *(s32 *)njCnkGaMultiDrawObjectSlot)(D_0016D4E0);
     }
 }

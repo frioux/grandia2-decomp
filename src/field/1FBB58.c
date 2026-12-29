@@ -1,13 +1,13 @@
 #include "common.h"
 #include "slots.h"
 
-extern void func_001A1E50(s32);
+extern void MenuFreeTextures(s32);
 extern void MenuSetupStatusLabels();
-extern void func_001FBA00(s32);
+extern void FieldRunProgram(s32);
 
 void func_001FBB58(s32 arg0) {
-    func_001A1E50(0x10);
-    func_001FBA00(arg0);
+    MenuFreeTextures(0x10);
+    FieldRunProgram(arg0);
     MenuSetupStatusLabels();
 }
 
@@ -26,10 +26,10 @@ extern void OccRotToVecStub(Vec *, Vec *);
 extern void OccVecToRotStub(Vec *, Vec *);
 extern void FldMoveCmdGlobalAdd11(s32, s32);
 extern void FldMoveCmdGlobalAdd12(s32, f32);
-extern void func_001FA970(void);
+extern void FieldDraw(void);
 extern s32 CamScrExec(s32, u8 *, s32);
 extern Camera *func_0021A4C0(s32);
-extern void func_00222500(u32, f32);
+extern void FadeSet(u32, f32);
 extern s32 D_00239458;
 extern s32 D_0023947C;
 extern s32 D_00239480;
@@ -48,12 +48,12 @@ s32 FieldBattleTransitionTick(void) {
     Camera *camera;
 
     if (D_00239458 < 4) {
-        func_001FA970();
+        FieldDraw();
         switch (D_00239458) {
         case 0:
             D_00239484 = CamScrExec(D_00239484, camField, 0);
             if (D_00239480 == 15) {
-                func_00222500(0, 0.0f);
+                FadeSet(0, 0.0f);
                 FldMoveCmdGlobalAdd12(30, 1.0f);
             }
             D_00239480++;
@@ -66,7 +66,7 @@ s32 FieldBattleTransitionTick(void) {
         case 1:
             D_00239488 = CamScrExec(D_00239488, camField, 0);
             if (D_00239480 == 15) {
-                func_00222500(0, 0.0f);
+                FadeSet(0, 0.0f);
                 FldMoveCmdGlobalAdd12(30, 1.0f);
             }
             D_00239480++;
@@ -94,7 +94,7 @@ s32 FieldBattleTransitionTick(void) {
             camera->position.y = offset.y;
             camera->position.z = offset.z;
             if (D_00239480 == 15) {
-                func_00222500(0xFFFFFF, 0.0f);
+                FadeSet(0xFFFFFF, 0.0f);
                 FldMoveCmdGlobalAdd12(30, 1.0f);
             }
             if (D_00239480 == 45) {
@@ -118,7 +118,7 @@ s32 FieldBattleTransitionTick(void) {
             }
             camera->zoom += 0.08f;
             if (D_00239480 == 15) {
-                func_00222500(0xFFFFFF, 0.0f);
+                FadeSet(0xFFFFFF, 0.0f);
                 FldMoveCmdGlobalAdd12(30, 1.0f);
             }
             if (D_00239480 == 45) {
@@ -147,7 +147,7 @@ s32 FieldBattleTransitionTick(void) {
                 return 1;
             }
         } else {
-            func_00222500(0, 0.0f);
+            FadeSet(0, 0.0f);
             FldMoveCmdGlobalAdd12(15, 1.0f);
         }
     }

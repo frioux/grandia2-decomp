@@ -20,7 +20,7 @@ typedef struct {
 
 extern void FldMoveCmdGlobalCancel(s16 handle);
 
-void func_001D5650(Obj001D5650 *o) {
+void ChrTenantSlotsMoveCancel(Obj001D5650 *o) {
     s32 i;
 
     if (o->flags & 0x10) {

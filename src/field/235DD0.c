@@ -181,7 +181,7 @@ static inline fp_number_type *fpdiv_parts(fp_number_type *a, fp_number_type *b) 
         return a;
 }
 
-FLO_type func_00235DD0(FLO_type arg_a, FLO_type arg_b) {
+FLO_type fpdiv(FLO_type arg_a, FLO_type arg_b) {
         fp_number_type a;
         fp_number_type b;
         D_00235850((FLO_union_type *)&arg_a, &a);

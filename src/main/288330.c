@@ -26,7 +26,7 @@ typedef struct {
 } Stream;
 
 extern void _sceMpegResetMpeg2Flag();
-extern void func_00288BB8();
+extern void _sceMpegResetIpu();
 extern s32 _sceMpegBitstreamFramenum;
 extern Stream *_sceMpegFwdRefFrame;
 extern Stream *_sceMpegBwdRefFrame;
@@ -60,7 +60,7 @@ void sceMpegReset(Decoder *d) {
     d->unk8 = 0;
     state->unk80 = -1;
     state->unkAC = 0;
-    func_00288BB8();
+    _sceMpegResetIpu();
     _sceMpegBitstreamFramenum = 0;
     _sceMpegResetMpeg2Flag();
 }

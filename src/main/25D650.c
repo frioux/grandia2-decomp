@@ -1,25 +1,25 @@
 #include "common.h"
 
-extern s32 D_002E8468;
-extern s32 D_002E8464;
-extern s32 D_002E846C;
-extern s32 D_002E8474;
+extern s32 njTexClamp;
+extern s32 njTexFilterMode;
+extern s32 njTexFlip;
+extern s32 njTexShadingMode;
 extern void *njCurrentMatrix;
 
 void njTextureClamp(s32 value) {
-    D_002E8468 = value;
+    njTexClamp = value;
 }
 
 void njTextureFilterMode(s32 value) {
-    D_002E8464 = value;
+    njTexFilterMode = value;
 }
 
 void njTextureFlip(s32 value) {
-    D_002E846C = value;
+    njTexFlip = value;
 }
 
 void njTextureShadingMode(s32 value) {
-    D_002E8474 = value;
+    njTexShadingMode = value;
 }
 
 void njTranslate(void *arg0, f32 fparg0, f32 fparg1, f32 fparg2) {
@@ -35,7 +35,7 @@ void njTranslate(void *arg0, f32 fparg0, f32 fparg1, f32 fparg2) {
     *(f32 *)((u8 *)(var_a0) + 0x3C) = (f32) (*(f32 *)((u8 *)(var_a0) + 0x3C) + ((fparg0 * *(f32 *)((u8 *)(var_a0) + 0xC)) + (fparg1 * *(f32 *)((u8 *)(var_a0) + 0x1C)) + (fparg2 * *(f32 *)((u8 *)(var_a0) + 0x2C))));
 }
 
-void func_0025D758(void *arg0, f32 fparg0, f32 fparg1, f32 fparg2) {
+void njTranslateCameraPosition(void *arg0, f32 fparg0, f32 fparg1, f32 fparg2) {
     *(f32 *)((u8 *)(arg0) + 0) = (f32) (*(f32 *)((u8 *)(arg0) + 0) + fparg0);
     *(f32 *)((u8 *)(arg0) + 4) = (f32) (*(f32 *)((u8 *)(arg0) + 4) + fparg1);
     *(f32 *)((u8 *)(arg0) + 8) = (f32) (*(f32 *)((u8 *)(arg0) + 8) + fparg2);

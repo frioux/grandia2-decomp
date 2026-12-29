@@ -1,6 +1,6 @@
 #include "common.h"
 
-void func_002694E8(s32 *self) {
+void thModelCacheClear(s32 *self) {
     self[0] = 0;
     self[2] = 0;
     self[1] = 0;

@@ -98,8 +98,8 @@ s32 func_00109038(void) {
     } else {
         D_0016C320 = 1.0f;
     }
-    btlPads[0] = *((Pad * (*)(s32)) *(s32 *)func_002510F8Slot)(1);
-    btlPads[1] = *((Pad * (*)(s32)) *(s32 *)func_0025EAD0Slot)(6);
+    btlPads[0] = *((Pad * (*)(s32)) *(s32 *)padGetPeripheralSlot)(1);
+    btlPads[1] = *((Pad * (*)(s32)) *(s32 *)pdGetPeripheralSlot)(6);
     while (D_0016C320 > 0.0f) {
         func_00126A10();
         func_00123750();
@@ -144,11 +144,11 @@ s32 func_00109038(void) {
     }
     D_0016C31C = 0;
     {
-        Pad *pad = ((Pad * (*)(s32)) *(s32 *)func_002510F8Slot)(1);
+        Pad *pad = ((Pad * (*)(s32)) *(s32 *)padGetPeripheralSlot)(1);
 
         btlPads[0].pressed = pad->pressed;
         btlPads[0].released = pad->released;
-        pad = ((Pad * (*)(s32)) *(s32 *)func_0025EAD0Slot)(6);
+        pad = ((Pad * (*)(s32)) *(s32 *)pdGetPeripheralSlot)(6);
         btlPads[1].pressed = pad->pressed;
         btlPads[1].released = pad->released;
     }
@@ -193,7 +193,7 @@ s32 func_00109038(void) {
         func_0010F3B0();
         ((void (*)(void)) *(s32 *)func_0025E270Slot)();
         ((void (*)(s32)) *(s32 *)func_0025E2A0Slot)(3);
-        ((void (*)(s32, s32, s32)) *(s32 *)func_00259598Slot)(0, 0, 0);
+        ((void (*)(s32, s32, s32)) *(s32 *)njInitPrintSlot)(0, 0, 0);
         ((void (*)(s32)) *(s32 *)njPrintSizeSlot)(0xE);
         func_00108AF0();
         {

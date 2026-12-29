@@ -92,15 +92,15 @@ extern s32 D_00246748;
 extern s32 D_002467E8;
 extern double D_0023FFD0;
 
-Listener *func_001CEE38(s32 index);
+Listener *PartyMemberGet(s32 index);
 s16 SndSlotAlloc(s16 handle);
 void SndSetVolume(s32 handle, s32 volume, s32 time);
 s32 SndGetStreamHandle(void);
-void func_0019CCE0(Emitter *emitter, Vector *position);
-void func_0019CE88(Emitter *emitter, Vector *position);
+void SndEmitterTrackPosition(Emitter *emitter, Vector *position);
+void SndEmitterCylinderPosition(Emitter *emitter, Vector *position);
 void MtxTransformFull();
 
-void func_0019D180(void) {
+void SndUpdateEmitters(void) {
     OpenRequest open;
     PlayRequest request;
     Status status;
@@ -115,7 +115,7 @@ void func_0019D180(void) {
     s32 i;
     s32 j;
     f32 base;
-    listener = func_001CEE38(0);
+    listener = PartyMemberGet(0);
     count = gSndManager.count;
     facing.z = 1.0f;
     ((union { __typeof__(origin.x) v; char b; } *) &(origin.x))->v = 0.0f;
@@ -193,10 +193,10 @@ void func_0019D180(void) {
             }
             switch (emitter->shape) {
                 case 1:
-                    func_0019CCE0(emitter, &position);
+                    SndEmitterTrackPosition(emitter, &position);
                     break;
                 case 2:
-                    func_0019CE88(emitter, &position);
+                    SndEmitterCylinderPosition(emitter, &position);
                     break;
             }
             if (emitter->flags & 2) {

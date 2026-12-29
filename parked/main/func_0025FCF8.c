@@ -1,5 +1,5 @@
+/* score 20 */
 #include "common.h"
-/* score 110: the fade counter is decremented one instruction later, and one register pair is stored in the other order. */
 
 typedef struct  {
     u64 data;
@@ -9,13 +9,14 @@ extern volatile s32 D_002E70C8;
 extern Tag D_00420180[];
 
 u64 func_0025FF88();
-void func_002604D8(void);
-void func_00260530(void *, s32);
-void func_00260808(void);
+void vifDirectBegin(void);
+void vifDirectAddQwords(void *, s32);
+void vifDirectEnd(void);
 
 void func_0025FCF8(void) {
     Tag *p;
     s32 count;
+    s32 temp_new;
     if (D_002E70C8 == 0) {
         return;
     }
@@ -25,9 +26,12 @@ void func_0025FCF8(void) {
     p++;
     D_002E70C8--;
     p->reg = 0x3F;
+    do {
+    }
+    while (0);
     p->data = 0;
     p++;
-    p->data = func_0025FF88() | (((u64) 0x9D00) << 17);
+    p->data = func_0025FF88(count) | (((u64) 0x9D00) << 17);
     p->reg = 0x4E;
     p++;
     p->data = 0x30000;
@@ -81,9 +85,10 @@ void func_0025FCF8(void) {
     p++;
     p->reg = 0x3F;
     p->data = 0;
-    func_002604D8();
+    vifDirectBegin();
     p++;
-    count = (((s32) p) - ((s32) D_00420180)) >> 4;
-    func_00260530(D_00420180, count);
-    func_00260808();
+    temp_new = (((s32) p) - ((s32) D_00420180)) >> 4;
+    count = temp_new;
+    vifDirectAddQwords(D_00420180, count);
+    vifDirectEnd();
 }

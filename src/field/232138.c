@@ -26,7 +26,7 @@ typedef struct {
 extern f32 VuVecDot(f32 *, f32 *);
 extern f32 InvSqrt(f32);
 
-void func_002321D8(S2321D8 *dir, s32 *pitch, s32 *yaw) {
+void VecToAngles(S2321D8 *dir, s32 *pitch, s32 *yaw) {
     f32 v[4];
     f32 x = dir->x;
     f32 y = dir->y;

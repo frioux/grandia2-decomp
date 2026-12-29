@@ -1,6 +1,7 @@
-/* score 190: the order of the two branches for a slider's height and width. */
+/* score 30: the zero compared with the width is taken from another register. */
 #include "common.h"
 
+#define max(a, b) ((a) > (b) ? (a) : (b))
 typedef struct  {
     s32 unk0[4];
     s32 x;
@@ -30,7 +31,7 @@ typedef struct Image {
 } Image;
 extern s32 strlen(const char *);
 
-void func_00292A78(u32 *w, u32 *h, Widget *item) {
+void dbgWidgetMeasure(u32 *w, u32 *h, Widget *item) {
     u32 rows = 0;
     u32 columns = 0;
     if (item->text != 0) {
@@ -60,10 +61,7 @@ void func_00292A78(u32 *w, u32 *h, Widget *item) {
             *w = (columns < (*w)) ? (*w) : (columns);
         } else {
             columns = 1;
-            *w = ((*w) != 0) ? (*w) : (columns);
-            do {
-            }
-            while (0);
+            *w = max(*w, columns);
             rows = (*w) * 6;
             *h = (rows < (*h)) ? (*h) : (rows);
         }

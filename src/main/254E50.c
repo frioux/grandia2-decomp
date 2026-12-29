@@ -2,7 +2,7 @@
 
 extern void iopUpdate(void);
 extern s32 fsDiscStatus(u8 *);
-extern void func_00279E00(void);
+extern void iopBusyWait(void);
 
 void func_00254E50(void) {
 }
@@ -34,22 +34,22 @@ void func_00254E90(void) {
 void func_00254E98(void) {
 }
 
-void func_00254EA0(void) {
+void gdFsExecServer(void) {
     iopUpdate();
 }
 
-void func_00254EA8(void) {
+void gdFsFinish(void) {
 }
 
 void func_00254EB0(void) {
 }
 
-s32 func_00254EB8(void) {
+s32 gdFsGetDrvStat(void) {
     u8 buf[32];
     s32 state;
 
     while ((state = fsDiscStatus(buf)) == 1) {
-        func_00279E00();
+        iopBusyWait();
         iopUpdate();
     }
     switch (state) {

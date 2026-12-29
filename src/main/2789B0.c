@@ -1,9 +1,9 @@
 #include "common.h"
 
-extern void func_00278020();
+extern void proceedAudio();
 
 s32 videoDecProceedAudio(void) {
-    func_00278020();
+    proceedAudio();
     return 0;
 }
 

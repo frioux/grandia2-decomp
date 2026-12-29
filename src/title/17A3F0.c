@@ -1,6 +1,6 @@
 #include "common.h"
 
-s32 *func_0017A3F0(s32 arg0) {
+s32 *CardOperationName(s32 arg0) {
     switch (arg0) {
     case 1:
         return STR_0018CCB0;

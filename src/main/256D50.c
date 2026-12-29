@@ -14,7 +14,7 @@ typedef struct {
     f32 x, y, z;
 } Vec;
 extern M *njCurrentMatrix;
-extern s32 D_002E6BD4;
+extern s32 njVectorNormalize;
 extern f32 sqrtf(f32);
 
 static inline f32 root(f32 x) {
@@ -40,7 +40,7 @@ void njCalcVector(M *m, Vec *in, Vec *out) {
     out->y = y;
     v.z = z;
     out->z = z;
-    if (D_002E6BD4 != 0) {
+    if (njVectorNormalize != 0) {
         f32 length = sqrtf(out->x * out->x + out->y * out->y + out->z * out->z);
 
         if (length > 0.0f) {

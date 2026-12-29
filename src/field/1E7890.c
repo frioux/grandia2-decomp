@@ -1,12 +1,12 @@
 #include "common.h"
 
-void func_001E7890(void *arg0, void *arg1) {
+void EvtAreaGetPosOccOp(void *arg0, void *arg1) {
     *(f32 *)((u8 *)(arg1) + 0) = (f32) *(f32 *)((u8 *)(arg0) + 0x14);
     *(f32 *)((u8 *)(arg1) + 4) = (f32) *(f32 *)((u8 *)(arg0) + 0x18);
     *(f32 *)((u8 *)(arg1) + 8) = (f32) *(f32 *)((u8 *)(arg0) + 0x1C);
 }
 
-void func_001E78B0(void *arg0, void *arg1) {
+void EvtAreaMoveOccOp(void *arg0, void *arg1) {
     f32 temp_f3;
     f32 temp_f4;
     f32 temp_f5;
@@ -21,13 +21,13 @@ void func_001E78B0(void *arg0, void *arg1) {
     *((f32 *) (((u8 *) arg0) + 0x1C)) = (f32) ((*((f32 *) (((u8 *) arg0) + 0x1C))) + temp_f5);
 }
 
-void func_001E78F0(void *arg0) {
+void EvtAreaClearMoveOccOp(void *arg0) {
     *((s32 *) (((u8 *) arg0) + 0x20)) = 0;
     *((s32 *) (((u8 *) arg0) + 0x24)) = 0;
     *((s32 *) (((u8 *) arg0) + 0x28)) = 0;
 }
 
-void func_001E7900(void *arg0, f32 fparg0, f32 fparg1, f32 fparg2) {
+void LightSetColorOccOp(void *arg0, f32 fparg0, f32 fparg1, f32 fparg2) {
     *((f32 *) (((u8 *) arg0) + 0x28)) = fparg0;
     *((f32 *) (((u8 *) arg0) + 0x2C)) = fparg1;
     *((f32 *) (((u8 *) arg0) + 0x30)) = fparg2;

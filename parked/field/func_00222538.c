@@ -1,4 +1,4 @@
-/* score 215 - near miss, registers or instruction order differ */
+/* score 140 - near miss, registers or instruction order differ */
 #include "common.h"
 #include "slots.h"
 
@@ -14,7 +14,7 @@ typedef struct  {
     f32 z;
     s32 rgb;
 } S222538;
-extern S222538Vert *D_0023A3D4;
+extern S222538Vert *gFieldWorkBuffer;
 extern s32 D_0023B174;
 
 void func_00222538(S222538 *fade) {
@@ -27,7 +27,7 @@ void func_00222538(S222538 *fade) {
     if (fade->active == 0) {
         return;
     }
-    v = D_0023A3D4;
+    v = gFieldWorkBuffer;
     new_var2 = 3;
     D_0023B174 = fade->level * 255.0f;
     if (D_0023B174 == 0) {
@@ -39,7 +39,7 @@ void func_00222538(S222538 *fade) {
     }
     z = 1.0f / fade->z;
     new_var3 = 0xFF;
-    color = (D_0023B174 << 24) | fade->rgb;
+    color = fade->rgb | (D_0023B174 << 24);
     v[new_var2].y = 480.0f;
     v[3].x = 640.0f;
     v[3].color = color;
@@ -60,8 +60,8 @@ void func_00222538(S222538 *fade) {
     v[1].color = color;
     v[2].x = 640.0f;
     v[2].y = 0.0f;
-    v[2].z = z;
     v[2].color = color;
+    v[2].z = z;
     if (((unsigned char) D_0023B174) == new_var3) {
         (*((void (**)(S222538Vert *, s32, s32)) njDrawPolygonSlot))(v, 4, 0);
     } else {

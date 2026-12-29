@@ -12,7 +12,7 @@ typedef struct  {
 } S23B140;
 extern S23B140 *D_0023B140;
 
-S21E8B0 *func_0021E8B0(s32 key) {
+S21E8B0 *PartTexFind(s32 key) {
     S23B140 *t = D_0023B140;
     s32 n = t->count;
     s32 i;

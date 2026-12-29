@@ -50,7 +50,7 @@ typedef struct {
 extern void func_001DA4A8(f32 *out, f32 dist, f32 pitch, f32 yaw);
 extern s32 ChrTenantMoveToward(Act001D8990 *o, f32 *pos, s32 arg2, s32 arg3);
 
-s32 func_001D8990(void *arg0, Act001D8990 *o, s32 range, s32 frames) {
+s32 ChrTenantOpWalkRandomDir(void *arg0, Act001D8990 *o, s32 range, s32 frames) {
     f32 v[4];
     f32 unused[4];
     f32 dist;

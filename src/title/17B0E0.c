@@ -11,14 +11,14 @@ typedef struct {
     u8 b7;
 } Color;
 
-extern s32 D_00187B38;
+extern s32 gCardState;
 extern char D_0018CDA8[];
 
-s32 func_0017B0E0(s32 arg0, s32 x, s32 y) {
+s32 CardFormat(s32 arg0, s32 x, s32 y) {
     Color to;
     Color from;
 
-    func_0025F480(&from);
+    syRtcGetDate(&from);
     to.w = from.w;
     to.b2 = from.b2;
     to.b3 = from.b3;
@@ -30,5 +30,5 @@ s32 func_0017B0E0(s32 arg0, s32 x, s32 y) {
                                                                0x800000FF) != 0) {
         return -1;
     }
-    return D_00187B38 = 2;
+    return gCardState = 2;
 }

@@ -1,27 +1,27 @@
 #include "common.h"
 
-extern void func_00269700(void);
-extern void func_00272130(void);
-extern f32 D_002E7180;
+extern void thDrawInit(void);
+extern void thTexInit(void);
+extern f32 thFadeAlpha;
 extern s32 D_002E7158;
-extern s32 D_002E715C;
-extern s32 D_002E7160;
+extern s32 njPolygonCullingMode;
+extern s32 njCheapShadowSet;
 extern s32 njFogEnabled;
 extern s32 njFadeEnabled;
-extern s32 D_002E7184;
-extern s32 D_002E7188;
+extern s32 njDisplayOffsetX;
+extern s32 njDisplayOffsetY;
 
-void func_0026A730(void) {
-    func_00269700();
+void thDrawSystemInit(void) {
+    thDrawInit();
     D_002E7158 = 0;
-    D_002E715C = 0;
-    D_002E7160 = 0;
+    njPolygonCullingMode = 0;
+    njCheapShadowSet = 0;
     njFogEnabled = 0;
     njFadeEnabled = 0;
-    D_002E7180 = 1.0f;
-    D_002E7184 = 0;
-    D_002E7188 = 0;
-    func_00272130();
+    thFadeAlpha = 1.0f;
+    njDisplayOffsetX = 0;
+    njDisplayOffsetY = 0;
+    thTexInit();
 }
 
 #pragma cc 991111-01
@@ -37,11 +37,11 @@ typedef struct {
     u32 image[1];
 } Sheet;
 
-extern u32 func_00273CF8(u32 *);
-extern u32 func_00273D48(u32 *);
+extern u32 thTexWidth(u32 *);
+extern u32 thTexHeight(u32 *);
 
 /* Pull a polygon's outermost texture coordinates half a texel inwards. */
-void func_0026A798(Sheet *sheet, Corner *corners, s32 count) {
+void thPolygonInsetUV(Sheet *sheet, Corner *corners, s32 count) {
     f32 umin, umax, vmin, vmax;
     f32 du, dv;
     f32 width;
@@ -65,8 +65,8 @@ void func_0026A798(Sheet *sheet, Corner *corners, s32 count) {
                 vmax = corners[i].v;
             }
         }
-        width = func_00273CF8(sheet->image);
-        height = func_00273D48(sheet->image);
+        width = thTexWidth(sheet->image);
+        height = thTexHeight(sheet->image);
         du = 0.5f / width;
         dv = 0.5f / height;
         for (i = 0; i < count; i++) {

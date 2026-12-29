@@ -16,12 +16,12 @@ typedef struct {
     u8 unk0[0x44];
     f32 x;
 } Frame;
-extern Card *D_00246BC0;
+extern Card *gShopCards;
 extern Frame D_00238270;
 
 /* the same for the four cards: finishes the last slide, then starts one */
-void func_001C3698(u32 preset) {
-    Card *card = D_00246BC0;
+void ShopCardsPreset(u32 preset) {
+    Card *card = gShopCards;
     f32 left;
     s32 i;
 
@@ -32,7 +32,7 @@ void func_001C3698(u32 preset) {
             card->frames--;
         }
     }
-    card = D_00246BC0;
+    card = gShopCards;
     switch (preset) {
     case 0:
         for (i = 0; i < 4; i++, card++) {

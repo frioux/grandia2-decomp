@@ -47,3 +47,6 @@ __clz_tab_udivdi3 = 0x00401500;
 __clz_tab_umoddi3 = 0x00401600;
 __thenan_df = 0x01149148;
 __thenan_sf = 0x01149160;
+
+// Named by tools/rename.py (config/renames.txt).
+GetSinCos = 0x00222518; // writes the sine and cosine globals, used as such in field 1A3E50

@@ -210,8 +210,8 @@ void func_001151D0(void) {
             break;
         }
         if (btlMoviePlayer != 0) {
-            ((void (*)(Player00114E50 *, s32)) *(s32 *)func_00256A90Slot)(btlMoviePlayer, btlMovieView.unk0);
-            ((void (*)(Player00114E50 *, s32)) *(s32 *)func_00256AB8Slot)(btlMoviePlayer, btlMovieView.unk4);
+            ((void (*)(Player00114E50 *, s32)) *(s32 *)movSetBrightnessSlot)(btlMoviePlayer, btlMovieView.unk0);
+            ((void (*)(Player00114E50 *, s32)) *(s32 *)movSetDarknessSlot)(btlMoviePlayer, btlMovieView.unk4);
             CORNER(0, btlMovieView.x, btlMovieView.y);
             CORNER(1, btlMovieView.x + btlMovieView.width, btlMovieView.y);
             CORNER(2, btlMovieView.x, btlMovieView.y + btlMovieView.height);
@@ -256,11 +256,11 @@ void func_001151D0(void) {
         if (D_00165C40 > 0 && status == 2) {
             if (++D_00165C40 >= 16) {
                 btlMoviePlayer->funcs->setLoop(btlMoviePlayer, 0);
-                ((void (*)(Player00114E50 *, s32)) *(s32 *)func_00256A90Slot)(btlMoviePlayer, btlMovieView.unk0);
-                ((void (*)(Player00114E50 *, s32)) *(s32 *)func_00256AB8Slot)(btlMoviePlayer, btlMovieView.unk4);
-                ((void (*)(Player00114E50 *, f32, f32)) *(s32 *)func_00256B00Slot)(btlMoviePlayer, btlMovieView.x, btlMovieView.y);
-                ((void (*)(Player00114E50 *, f32, f32)) *(s32 *)func_00256B08Slot)(btlMoviePlayer, btlMovieView.width, btlMovieView.height);
-                ((void (*)(Player00114E50 *, f32)) *(s32 *)func_00256B10Slot)(btlMoviePlayer, btlMovieView.scale);
+                ((void (*)(Player00114E50 *, s32)) *(s32 *)movSetBrightnessSlot)(btlMoviePlayer, btlMovieView.unk0);
+                ((void (*)(Player00114E50 *, s32)) *(s32 *)movSetDarknessSlot)(btlMoviePlayer, btlMovieView.unk4);
+                ((void (*)(Player00114E50 *, f32, f32)) *(s32 *)movSetPositionSlot)(btlMoviePlayer, btlMovieView.x, btlMovieView.y);
+                ((void (*)(Player00114E50 *, f32, f32)) *(s32 *)movSetSizeSlot)(btlMoviePlayer, btlMovieView.width, btlMovieView.height);
+                ((void (*)(Player00114E50 *, f32)) *(s32 *)movSetDepthSlot)(btlMoviePlayer, btlMovieView.scale);
                 ((void (*)(Player00114E50 *, s32)) *(s32 *)func_00256BB0Slot)(btlMoviePlayer, 1);
                 D_00165C40 = 0;
             }

@@ -41,8 +41,8 @@ extern NJS_TEXANIM D_0018C180;
 extern void func_00178E30(void);
 extern void func_00179748(void);
 extern void func_00179BB0();
-extern void func_00179F00();
-extern void func_0017A768();
+extern void CardInit();
+extern void CardAllocBuffers();
 extern void func_0017DE50();
 extern void func_0017E368();
 extern void func_00183A00();
@@ -56,7 +56,7 @@ void func_00178780(void) {
     s32 i;
     s32 j;
 
-    switch ((*(s32 (**)(void))func_0025EF30Slot)()) {
+    switch ((*(s32 (**)(void))syCblCheckBroadcastSlot)()) {
     case 1:
         scale = 1.0f;
         mode = 1;
@@ -70,16 +70,16 @@ void func_00178780(void) {
         scale = 1.09f;
         break;
     }
-    func_00257068(mode, 0, scale);
+    njChangeSystem(mode, 0, scale);
     (*(void (**)(s32, s32))func_002510C0_4Slot)(0xF, 6);
-    func_00256C38(0, 0);
+    njAdjustDisplay(0, 0);
     njSetBackColor(0, 0, 0);
     njInitVertexBuffer(0x27100, 0, 0x27100, 0, 0);
     func_0025F2C8(&D_00187AC4, &D_00187AC8);
-    D_00187ACC = func_00256D48(0);
-    D_00187AD4 = func_00256D48(2);
-    D_00187AD0 = func_00256D48(1);
-    func_00259598(0, 0, 0);
+    D_00187ACC = njCalcTexture(0);
+    D_00187AD4 = njCalcTexture(2);
+    D_00187AD0 = njCalcTexture(1);
+    njInitPrint(0, 0, 0);
     (*(void (**)(s32))njPrintSizeSlot)(0x10);
     (*(void (**)(s32))njPrintColorSlot)(D_00187A84);
     D_00187B20 = (*(void *(**)(s32))memAllocSlot)(0x5000);
@@ -97,10 +97,10 @@ void func_00178780(void) {
     D_00187A98.sx = 1.0f;
     D_00187A98.ang = 0;
     D_00187A98.sy = 1.0f;
-    func_00179F00(D_00187C60);
+    CardInit(D_00187C60);
     D_0018BA7C = (*(void *(**)(s32))memAllocSlot)(0x10000);
     (*(void (**)(void *, s32, s32))memsetSlot)(D_0018BA7C, 0, 0x10000);
-    func_0017A768();
+    CardAllocBuffers();
     D_00187AF0.unk4 = -1;
     D_00187AF0.unkC = -1;
     D_00187AF0.unk0 = -1;

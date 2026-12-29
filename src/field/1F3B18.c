@@ -1,6 +1,6 @@
 #include "common.h"
 
-extern s32 func_002093F8(s32 *);
+extern s32 MdlPoolSelect(s32 *);
 extern s32 func_00209718();
 extern s32 D_0023A1F0;
 typedef struct {
@@ -17,7 +17,7 @@ typedef struct {
 extern Table *D_002471A8;
 
 void func_001F3B18(void) {
-    func_002093F8(&D_0023A1F0);
+    MdlPoolSelect(&D_0023A1F0);
     func_00209718();
     D_002471A8->count = 0;
 }

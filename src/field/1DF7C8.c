@@ -5,18 +5,18 @@ typedef struct Op {
     s8 type;
 } Op;
 
-s32 func_001DF850(void *, void *, Op *);
-s32 func_001E0100(void *, void *, Op *);
-s32 func_001DFE78(void *, void *, Op *);
+s32 MapHtaHitBox(void *, void *, Op *);
+s32 MapHtaHitCapsule(void *, void *, Op *);
+s32 MapHtaHitCylinder(void *, void *, Op *);
 
-s32 func_001DF7C8(void *a, void *b, Op *c) {
+s32 MapHtaHitArea(void *a, void *b, Op *c) {
     switch (c->type) {
     case 0:
-        return func_001DF850(a, b, c);
+        return MapHtaHitBox(a, b, c);
     case 1:
-        return func_001E0100(a, b, c);
+        return MapHtaHitCapsule(a, b, c);
     case 2:
-        return func_001DFE78(a, b, c);
+        return MapHtaHitCylinder(a, b, c);
     case 3:
         return 1;
     }

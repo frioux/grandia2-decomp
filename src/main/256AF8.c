@@ -1,20 +1,20 @@
 #include "common.h"
 
-extern void func_00277360(void);
+extern void movPlayerSetPosition(void);
 extern void func_00277378(void);
-extern void func_00277390(f32);
+extern void movPlayerSetDepth(f32);
 
 void func_00256AF8(void) {
 }
 
-void func_00256B00(void) {
-    func_00277360();
+void movSetPosition(void) {
+    movPlayerSetPosition();
 }
 
-void func_00256B08(void) {
+void movSetSize(void) {
     func_00277378();
 }
 
-void func_00256B10(f32 x) {
-    func_00277390(x + 100.0f);
+void movSetDepth(f32 x) {
+    movPlayerSetDepth(x + 100.0f);
 }

@@ -1,9 +1,9 @@
 #include "common.h"
 
-extern void func_0025FF40(s32, s32, s32, s32);
+extern void gsSetClearColor(s32, s32, s32, s32);
 
 void njSetBorderColor(u32 color) {
-    func_0025FF40((color >> 16) & 0xFF, (color >> 8) & 0xFF, color & 0xFF, color >> 24);
+    gsSetClearColor((color >> 16) & 0xFF, (color >> 8) & 0xFF, color & 0xFF, color >> 24);
 }
 
 #pragma cc 991111-01
@@ -22,19 +22,19 @@ typedef struct {
 } Camera;
 
 extern f32 sqrtf(f32);
-extern f32 D_002E6B08[];
+extern f32 njScreen[];
 extern Matrix D_002E6B20;
-extern Matrix D_002E6B60;
-extern Matrix *D_002E6BA4;
-extern f32 D_002E6BB8;
-extern f32 D_002E6BBC;
-extern f32 D_002E6BC0;
+extern Matrix njCameraMatrix;
+extern Matrix *njMatrixStack;
+extern f32 njCameraScreenX;
+extern f32 njCameraScreenY;
+extern f32 njAspectX;
 extern s32 njMatrixStackDepth;
-extern Matrix D_002E6CD8;
+extern Matrix njIdentityMatrix;
 extern void njMultiMatrix(Matrix *, Matrix *);
 extern void njScale(Matrix *, f32, f32, f32);
 extern f32 njTan(s32);
-extern void func_0026D240(void);
+extern void thScreenPacketUpdate(void);
 
 /* what Ninja calls njSetCamera: the view matrix from the eye, the direction and the roll */
 void njSetCamera(Camera *c) {
@@ -42,7 +42,7 @@ void njSetCamera(Camera *c) {
     f32 d, h, len;
     f32 sx, cx;
     f32 sy, cy;
-    f32 *m = D_002E6B60.m;
+    f32 *m = njCameraMatrix.m;
 
     s = njSin(-c->roll);
     co = njCos(-c->roll);
@@ -60,7 +60,7 @@ void njSetCamera(Camera *c) {
         sy = 0.0f;
         cy = 1.0f;
     }
-    njCurrentMatrix = D_002E6BA4->m;
+    njCurrentMatrix = njMatrixStack->m;
     njMatrixStackDepth = 1;
     m[6] = sx;
     m[3] = 0.0f;
@@ -78,12 +78,12 @@ void njSetCamera(Camera *c) {
     m[13] = -c->pos.x * m[1] + -c->pos.y * m[5] + -c->pos.z * m[9];
     m[14] = -c->pos.x * m[2] + -c->pos.y * m[6] + -c->pos.z * m[10];
     m[15] = 1.0f;
-    *D_002E6BA4 = D_002E6CD8;
-    njScale(D_002E6BA4, -1.0f, -1.0f, 1.0f);
-    njMultiMatrix(D_002E6BA4, &D_002E6B60);
-    D_002E6B20 = *D_002E6BA4;
-    D_002E6B08[0] = D_002E6B08[1] / D_002E6BC0 / (njTan(c->ang / 2) * 2.0f);
-    D_002E6BB8 = -c->cx;
-    D_002E6BBC = -c->cy;
-    func_0026D240();
+    *njMatrixStack = njIdentityMatrix;
+    njScale(njMatrixStack, -1.0f, -1.0f, 1.0f);
+    njMultiMatrix(njMatrixStack, &njCameraMatrix);
+    D_002E6B20 = *njMatrixStack;
+    njScreen[0] = njScreen[1] / njAspectX / (njTan(c->ang / 2) * 2.0f);
+    njCameraScreenX = -c->cx;
+    njCameraScreenY = -c->cy;
+    thScreenPacketUpdate();
 }

@@ -10,11 +10,11 @@ void func_01220930(s32 a0) {
     if (((0.0f < M(f32, a0, 0x108)) && (0.0f < M(f32, a0, 0xc)))) {
         njFogDisable();
         njSetTexture(M(s32, v4, 0x4));
-        func_00257580(1);
+        njCnkSetEasyMultiLight(1);
         njCnkSetEasyMultiLightSwitch(1, 1);
         njCnkSetEasyMultiAmbient(0.0f, 0.0f, 0.0f);
         njCnkSetEasyMultiLightColor(1, (M(f32, a0, 0x108) * M(f32, a0, 0xc)), (M(f32, a0, 0x108) * M(f32, a0, 0xc)), (M(f32, a0, 0x108) * M(f32, a0, 0xc)));
-        func_002578B0((-(njSin(((M(s32, a0, 0xa8)) + 0x4000)))), 0.0f, (-(njCos(((M(s32, a0, 0xa8)) + 0x4000)))));
+        njCnkSetEasyMultiLightVector((-(njSin(((M(s32, a0, 0xa8)) + 0x4000)))), 0.0f, (-(njCos(((M(s32, a0, 0xa8)) + 0x4000)))));
         njCnkSetEasyMultiLightMatrices();
         M(f32, *(s32 *)v4, 0x8) = M(f32, a0, 0x80);
         M(f32, *(s32 *)v4, 0xc) = M(f32, a0, 0x84);

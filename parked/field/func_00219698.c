@@ -66,7 +66,7 @@ void func_00219698(void) {
     y = src->scale[1] * scale;
     z = src->scale[2] * scale;
     njCnkSetEasyMultiLightColor(1, x, y, z);
-    func_0025DDC0(1, x, y, z);
+    njCnkSetGaMultiLightColor(1, x, y, z);
     count = 1;
     if (D_0023AF5C != 0) {
         njPushMatrixEx();
@@ -79,7 +79,7 @@ void func_00219698(void) {
             y = *((f32 *) (((u8 *) camera) + count));
             z = *((f32 *) (((u8 *) camera) + 0x70));
             njCnkSetEasyMultiLightColor(1, x * scale, y * scale, z * scale);
-            func_002578B0(camera->position[0], camera->position[1], camera->position[2]);
+            njCnkSetEasyMultiLightVector(camera->position[0], camera->position[1], camera->position[2]);
         }
         njCnkSetEasyMultiLightSwitch(1, 1);
         item = D_0023AF5C;
@@ -103,7 +103,7 @@ void func_00219698(void) {
             }
             while (item != 0);
         }
-        func_00257580(count);
+        njCnkSetEasyMultiLight(count);
         matrix = 2;
         njCnkSetEasyMultiLightMatrices();
         njPopMatrixEx();
@@ -111,14 +111,14 @@ void func_00219698(void) {
         if (item != 0) {
             do {
                 S219AF8Part *part = &((S219AF8Model *) D_0024945C)->parts[item->part];
-                func_0025DF40(matrix, item->x, item->y, item->z);
-                func_0025DF70(matrix, part->ry, part->rx);
+                njCnkSetGaMultiLightPoint(matrix, item->x, item->y, item->z);
+                njCnkSetGaMultiLightRange(matrix, part->ry, part->rx);
                 angle = item->angle;
                 x = item->scale[0];
                 y = item->scale[1];
                 z = item->scale[2];
-                func_0025DDC0(matrix, x * angle, y * angle, z * angle);
-                func_0025E048(matrix, 1);
+                njCnkSetGaMultiLightColor(matrix, x * angle, y * angle, z * angle);
+                njCnkSetGaMultiLightSwitch(matrix, 1);
                 matrix++;
                 if (matrix >= 5) {
                     break;
@@ -132,10 +132,10 @@ void func_00219698(void) {
     }
     njPushMatrixEx();
     njUnitMatrix(0);
-    func_0025E048(1, 0);
-    func_0025DE00();
+    njCnkSetGaMultiLightSwitch(1, 0);
+    njCnkSetGaMultiLightMatrices();
     njPopMatrixEx();
     if (visible) {
-        func_0025E048(1, 1);
+        njCnkSetGaMultiLightSwitch(1, 1);
     }
 }

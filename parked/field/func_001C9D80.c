@@ -42,7 +42,7 @@ extern Set1C9D80 *D_0023A378;
 extern Skill1C9D80 *D_0023A384;
 
 /* learn a skill's next level, paid in the skill's currency */
-s32 func_001C9D80(s16 id, s16 slot) {
+s32 SkillBookLearnMagic(s16 id, s16 slot) {
     Item1C9D80 *items = mapModelTable;
     Pack1C9D80 *pack = gSaveData;
     Set1C9D80 *sets;

@@ -1,6 +1,6 @@
 #include "common.h"
 
-void func_00228080(f32 *r, f32 *a, f32 *b) {
+void VecAddDirParticle(f32 *r, f32 *a, f32 *b) {
     *r++ = *a++ + *b++;
     *r++ = a[0] + b[0];
     r[0] = a[1] + b[1];

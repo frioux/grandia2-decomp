@@ -9,7 +9,7 @@ struct GphModel;
 struct GphPart;
 struct OccCond;
 struct OccEntry;
-struct GphModel *func_0020DD80(s32);
+struct GphModel *FldObjGet(s32);
 void OccEnd(struct OccEntry *);
 void OccObjParamForwardStart(struct OccEntry *);
 
@@ -238,7 +238,7 @@ void OccObjParamForwardStart(OccEntry *o) {
     case 0:
         switch (s->op) {
         case 1:
-            e = func_0020DD80((( OccObjParam *)((u8 *)(o) + 0x20))->id);
+            e = FldObjGet((( OccObjParam *)((u8 *)(o) + 0x20))->id);
             if (e == ((void *)0)) {
                 OccEnd(o);
                 return;

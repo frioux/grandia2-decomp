@@ -39,7 +39,7 @@ typedef struct Chr {
     Model *model;
 } Chr;
 
-Chr *func_001CEE38(s32);
+Chr *PartyMemberGet(s32);
 
 /* Says whether an enemy can see the leader: in range and inside its field of
  * view. */
@@ -60,7 +60,7 @@ s32 ChrTenantCanSeeLeader(Obj *o) {
     if (o->flags & 0x8000) {
         return 0;
     }
-    p = func_001CEE38(0)->model;
+    p = PartyMemberGet(0)->model;
     d.x = p->pos[0] - o->model->pos[0];
     ax = __builtin_fabsf(d.x);
     d.y = p->pos[1] - o->model->pos[1];

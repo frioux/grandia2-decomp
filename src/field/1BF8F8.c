@@ -21,11 +21,11 @@ typedef union {
 
 #define njSetConstantMaterialFn (*(void (**)(Argb *))njSetConstantMaterialSlot)
 
-extern NJS_TEXLIST D_002397C0;
+extern NJS_TEXLIST gMsgTexList;
 extern NJS_TEXANIM D_002415D8[];
 
 /* draws a window's title bar, and the edge down its left side */
-void func_001BF8F8(MenuWindow *window) {
+void MenuDrawWindowDivider(MenuWindow *window) {
     NJS_SPRITE sprite;
     Argb argb;
     Argb white;
@@ -39,7 +39,7 @@ void func_001BF8F8(MenuWindow *window) {
     argb.g = 1.0f;
     argb.r = 1.0f;
     njSetConstantMaterialFn(&argb);
-    sprite.tlist = &D_002397C0;
+    sprite.tlist = &gMsgTexList;
     sprite.tanim = D_002415D8;
     sprite.ang = 0;
     sprite.p.z = 0.0f;

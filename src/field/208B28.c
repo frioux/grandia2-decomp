@@ -9,7 +9,7 @@ typedef struct {
 extern S23A848 D_0023A848;
 
 /* Takes size bytes from the arena and returns where they start. */
-u32 func_00208B28(u32 size) {
+u32 FieldStaticAlloc(u32 size) {
     u32 old = D_0023A848.unk10;
 
     D_0023A848.unk10 = old + size;

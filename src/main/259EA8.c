@@ -86,7 +86,7 @@ typedef struct {
     u32 a, b;
 } Header;
 
-u8 *func_00259FA8(Header *header, u32 *gbix, u8 *p) {
+u8 *njLoadPvrHeader(Header *header, u32 *gbix, u8 *p) {
     u32 id;
     u32 len;
 

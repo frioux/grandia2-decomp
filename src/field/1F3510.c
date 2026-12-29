@@ -1,7 +1,7 @@
 #include "common.h"
 #include "slots.h"
 
-void func_001F3510(void *arg0, s32 arg1) {
+void VecRotateY(void *arg0, s32 arg1) {
     f32 temp_f0;
     f32 temp_f20;
     f32 temp_f20_2;

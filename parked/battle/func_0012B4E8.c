@@ -1,6 +1,7 @@
-/* Parked: score 535. */
+/* Parked: score 520. */
 #include "common.h"
 #include "slots.h"
+#pragma nosched
 
 typedef struct {
     s32 unk0;

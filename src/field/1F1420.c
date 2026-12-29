@@ -6,15 +6,15 @@ typedef struct {
     s16 y;
 } Sound;
 
-extern void func_00229B20(Sound *);
-extern void func_00229AF8(s16, s16, s16);
+extern void GphWipeStop(Sound *);
+extern void GphWipeStart(s16, s16, s16);
 
-void func_001F1420(u8 *object) {
+void OccWipeForward(u8 *object) {
     Sound *sound = (Sound *) (object + 0x20);
 
     if (sound->kind >= 2) {
-        func_00229B20(sound);
+        GphWipeStop(sound);
     } else {
-        func_00229AF8(sound->x, sound->y, sound->kind);
+        GphWipeStart(sound->x, sound->y, sound->kind);
     }
 }

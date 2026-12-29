@@ -23,22 +23,22 @@ void ScriptVarAdd(u8 width, u16 offset, u32 value) {
 
 extern u8 D_00236DFD; /* result of the script's condition */
 
-u8 *MsgReadU16(u8 *p, u16 *value);
-u8 *MsgReadU32(u8 *p, u32 *value);
+u8 *EvtScnrReadU16(u8 *p, u16 *value);
+u8 *EvtScnrReadU32(u8 *p, u32 *value);
 void ScriptVarWrite(u8 width, u16 offset, u32 value);
 s32 ScriptVarCompare(u8 width, u16 offset, u32 value, u8 op);
 
 /* A script's variable command: a u16 of operation (top 3 bits) and offset,
  * then an operand of `width`'s size. 0 writes, 1 is ScriptVarAdd, the rest
  * compare and are skipped once the condition is false. */
-u8 *MsgVarCommand(u8 *p, s8 width) {
+u8 *EvtScnrOpVar(u8 *p, s8 width) {
     u16 word;
     u16 half;
     u32 value;
     u16 offset;
     u16 op;
 
-    p = MsgReadU16(p, &word);
+    p = EvtScnrReadU16(p, &word);
     op = word >> 13;
     offset = word & 0x1FFF;
     switch (width) {
@@ -46,11 +46,11 @@ u8 *MsgVarCommand(u8 *p, s8 width) {
         value = *p++;
         break;
     case 1:
-        p = MsgReadU16(p, &half);
+        p = EvtScnrReadU16(p, &half);
         value = half;
         break;
     case 2:
-        p = MsgReadU32(p, &value);
+        p = EvtScnrReadU32(p, &value);
         break;
     }
     switch (op) {

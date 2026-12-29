@@ -41,34 +41,34 @@ typedef struct {
 
 extern Windows D_002404B8;
 extern s32 gMenuState[];
-extern s32 D_0023739C;
-extern s32 D_002373A0[];
-extern s32 D_002373C0[];
-extern s32 D_002378C0;
+extern s32 gMenuMemberCount;
+extern s32 gMenuMembers[];
+extern s32 gMenuMemberStates[];
+extern s32 gMenuFrame;
 extern Member *gMembers;
 extern Screen *gMovingWindows;
 extern u16 gMenuPage;
 extern NJS_TEXANIM D_00237C88[];
 extern NJS_TEXANIM D_00237FC0[];
-extern NJS_TEXANIM D_002410E0[];
+extern NJS_TEXANIM gMenuDigitAnim[];
 extern NJS_TEXANIM D_00241D60[];
-extern NJS_TEXANIM D_00241DF0[];
+extern NJS_TEXANIM gMenuArrowAnim[];
 extern NJS_TEXLIST gMenuTexList;
-extern void func_001B9518(SkillPlace *place, s32 state, s32 member, s32 level);
-extern void func_001B97F0(s32 member, f32 x, f32 y);
-extern void func_001B9CB8(Member *member, f32 x, f32 y);
+extern void MenuDrawMemberFace(SkillPlace *place, s32 state, s32 member, s32 level);
+extern void MenuDrawMemberLevel(s32 member, f32 x, f32 y);
+extern void MenuDrawMemberAilments(Member *member, f32 x, f32 y);
 extern void func_001B9E58(Member *member, f32 x, f32 y);
 extern void func_001BA9B8(SkillPlace *place, s32 id, s32 level);
-extern void func_001BB378(s32 value, s32 name, f32 x, f32 y);
-extern void func_001BBC70(NJS_TEXANIM *tanim, s32 n, f32 x, f32 y);
-extern void func_001BBCC8(NJS_TEXANIM *tanim, s32 n, f32 x, f32 y);
-extern void func_001BBD20(s32 n, f32 x, f32 y);
-extern void func_001BBEA8(s32 width, s32 height, f32 x, f32 y);
-extern void func_001BE7E0(s32 value, NJS_SPRITE *sprite, f32 pri, s32 arg2, u8 digits);
-extern void func_001C8998(Member *member, s8 slot, s32 item, s32 mode);
-extern void func_001C9288(Member *member, s16 slot, s32 item, s16 arg3, s32 mode);
+extern void MenuDrawEquipRow(s32 value, s32 name, f32 x, f32 y);
+extern void MenuDrawTextCell(NJS_TEXANIM *tanim, s32 n, f32 x, f32 y);
+extern void MenuDrawCell(NJS_TEXANIM *tanim, s32 n, f32 x, f32 y);
+extern void MenuDrawScreenIcon(s32 n, f32 x, f32 y);
+extern void MenuDrawHighlightBar(s32 width, s32 height, f32 x, f32 y);
+extern void MenuDrawNumber(s32 value, NJS_SPRITE *sprite, f32 pri, s32 arg2, u8 digits);
+extern void MemberEquip(Member *member, s8 slot, s32 item, s32 mode);
+extern void MemberRecalcStats(Member *member, s16 slot, s32 item, s16 arg3, s32 mode);
 
-void func_001B0750(void) {
+void MenuStatusDrawPage(void) {
     NJS_SPRITE sprite;
     Windows windows = D_002404B8;
     Member copy;
@@ -87,8 +87,8 @@ void func_001B0750(void) {
     m = gMembers;
     page = gMenuState[0x4C / 4];
     screen = gMovingWindows;
-    id = D_002373A0[who];
-    state = D_002373C0[who];
+    id = gMenuMembers[who];
+    state = gMenuMemberStates[who];
     m += id;
     sprite.tlist = &gMenuTexList;
     sprite.tanim = D_00237C88;
@@ -97,60 +97,60 @@ void func_001B0750(void) {
     sprite.sy = 1.0f;
     sprite.p.z = 0.0f;
     if (gMenuPage == 0x3000) {
-        func_001BBD20(3, windows.window[7].x, windows.window[7].y - 56.0f);
-        func_001BBC70(D_00237C88, 1, windows.window[7].x + 48.0f, (windows.window[7].y - 48.0f) - 4.0f);
-        func_001BBC70(D_00237C88, 3, windows.window[7].x + 24.0f, windows.window[7].y);
-        func_001BBCC8(D_00241D60, state, screen->members.window.x, screen->members.window.y - 48.0f);
-        func_001BBCC8(D_00237FC0, state, screen->members.window.x + 32.0f, screen->members.window.y - 48.0f);
-        func_001BBCC8(D_00241DF0, 2, (who * 148.0f) + 40.0f, 120.0f - __builtin_fabsf((D_002378C0 % 24) - 12.0f));
-        func_001B97F0(id, screen->members.window.x + 24.0f, windows.window[8].y);
-        func_001B9CB8(m, screen->members.window.x + 24.0f, windows.window[8].y + 72.0f);
+        MenuDrawScreenIcon(3, windows.window[7].x, windows.window[7].y - 56.0f);
+        MenuDrawTextCell(D_00237C88, 1, windows.window[7].x + 48.0f, (windows.window[7].y - 48.0f) - 4.0f);
+        MenuDrawTextCell(D_00237C88, 3, windows.window[7].x + 24.0f, windows.window[7].y);
+        MenuDrawCell(D_00241D60, state, screen->members.window.x, screen->members.window.y - 48.0f);
+        MenuDrawCell(D_00237FC0, state, screen->members.window.x + 32.0f, screen->members.window.y - 48.0f);
+        MenuDrawCell(gMenuArrowAnim, 2, (who * 148.0f) + 40.0f, 120.0f - __builtin_fabsf((gMenuFrame % 24) - 12.0f));
+        MenuDrawMemberLevel(id, screen->members.window.x + 24.0f, windows.window[8].y);
+        MenuDrawMemberAilments(m, screen->members.window.x + 24.0f, windows.window[8].y + 72.0f);
     } else {
-        func_001BBD20(3, 32.0f, 40.0f);
-        func_001BBC70(D_00237C88, 1, 70.0f, 44.0f);
-        func_001BBC70(D_00237C88, 5, windows.window[1].x + 24.0f, windows.window[1].y + 1.0f);
-        func_001BBEA8((page) ? (0x48) : (0x6C), 0x18, (windows.window[1].x + 24.0f) + ((page * 12.0f) * 10.0f), windows.window[1].y + 1.0f);
+        MenuDrawScreenIcon(3, 32.0f, 40.0f);
+        MenuDrawTextCell(D_00237C88, 1, 70.0f, 44.0f);
+        MenuDrawTextCell(D_00237C88, 5, windows.window[1].x + 24.0f, windows.window[1].y + 1.0f);
+        MenuDrawHighlightBar((page) ? (0x48) : (0x6C), 0x18, (windows.window[1].x + 24.0f) + ((page * 12.0f) * 10.0f), windows.window[1].y + 1.0f);
         place.mode = 0;
         place.x = screen->skills.window.x;
         place.y = screen->skills.window.y;
-        func_001B9518(&place, state, who, m->level);
-        if (D_0023739C > 1) {
-            func_001BBCC8(D_00241DF0, 0, (screen->skills.window.x - 24.0f) - __builtin_fabsf((D_002378C0 % 24) - 12.0f), screen->skills.window.y - 56.0f);
-            func_001BBCC8(D_00241DF0, 1, (screen->skills.window.x + 96.0f) + __builtin_fabsf((D_002378C0 % 24) - 12.0f), screen->skills.window.y - 56.0f);
+        MenuDrawMemberFace(&place, state, who, m->level);
+        if (gMenuMemberCount > 1) {
+            MenuDrawCell(gMenuArrowAnim, 0, (screen->skills.window.x - 24.0f) - __builtin_fabsf((gMenuFrame % 24) - 12.0f), screen->skills.window.y - 56.0f);
+            MenuDrawCell(gMenuArrowAnim, 1, (screen->skills.window.x + 96.0f) + __builtin_fabsf((gMenuFrame % 24) - 12.0f), screen->skills.window.y - 56.0f);
         }
         memcpy(&copy, m, sizeof(Member));
-        func_001C9288(&copy, 0, 0, 0, 3);
-        func_001C8998(&copy, -1, 0, 3);
-        func_001B97F0(id, screen->skills.window.x + 120.0f, windows.window[0].y);
-        func_001B9CB8(&copy, screen->skills.window.x + 120.0f, windows.window[0].y + 72.0f);
+        MemberRecalcStats(&copy, 0, 0, 0, 3);
+        MemberEquip(&copy, -1, 0, 3);
+        MenuDrawMemberLevel(id, screen->skills.window.x + 120.0f, windows.window[0].y);
+        MenuDrawMemberAilments(&copy, screen->skills.window.x + 120.0f, windows.window[0].y + 72.0f);
         D_00237C88[2].texid = 1;
         for (i = 0; i < 2; i++) {
             for (j = 0; j < 3; j++) {
-                func_001BBC70(D_00237C88, 2, (screen->skills.window.x + (i * 144.0f)) + 12.0f, ((screen->skills.window.y + 144.0f) + (j * 24.0f)) - 4.0f);
+                MenuDrawTextCell(D_00237C88, 2, (screen->skills.window.x + (i * 144.0f)) + 12.0f, ((screen->skills.window.y + 144.0f) + (j * 24.0f)) - 4.0f);
                 sprite.tlist = &gMenuTexList;
                 D_00237C88[2].texid++;
-                sprite.tanim = D_002410E0;
+                sprite.tanim = gMenuDigitAnim;
 sprite.p.x = (screen->skills.window.x + (i * 144.0f)) + 12.0f;
 sprite.p.y = ((screen->skills.window.y + 144.0f) + (j * 24.0f)) - 4.0f;
 sprite.p.x += 60.0f;
                 switch (j + (i * 3)) {
                     case 0:
-                        func_001BE7E0(copy.stat[0], &sprite, -16.0f, 1, 3);
+                        MenuDrawNumber(copy.stat[0], &sprite, -16.0f, 1, 3);
                         break;
                     case 1:
-                        func_001BE7E0(copy.stat[2], &sprite, -16.0f, 1, 3);
+                        MenuDrawNumber(copy.stat[2], &sprite, -16.0f, 1, 3);
                         break;
                     case 2:
-                        func_001BE7E0(copy.stat[4], &sprite, -16.0f, 1, 3);
+                        MenuDrawNumber(copy.stat[4], &sprite, -16.0f, 1, 3);
                         break;
                     case 3:
-                        func_001BE7E0(copy.stat[1], &sprite, -16.0f, 1, 3);
+                        MenuDrawNumber(copy.stat[1], &sprite, -16.0f, 1, 3);
                         break;
                     case 4:
-                        func_001BE7E0(copy.stat[3], &sprite, -16.0f, 1, 3);
+                        MenuDrawNumber(copy.stat[3], &sprite, -16.0f, 1, 3);
                         break;
                     case 5:
-                        func_001BE7E0(copy.stat[5], &sprite, -16.0f, 1, 3);
+                        MenuDrawNumber(copy.stat[5], &sprite, -16.0f, 1, 3);
                         break;
                 }
             }
@@ -177,28 +177,28 @@ sprite.p.x += 60.0f;
                         value = m->element[5];
                         break;
                 }
-                func_001BB378(value, i + 14, windows.window[1].x, (windows.window[1].y + 48.0f) + (i * 24));
+                MenuDrawEquipRow(value, i + 14, windows.window[1].x, (windows.window[1].y + 48.0f) + (i * 24));
             }
             for (i = 0; i < 2; i++) {
                 for (j = 0; j < 2; j++) {
-                    func_001BBC70(D_00237C88, 2, (windows.window[1].x + (j * 144.0f)) + 12.0f, ((windows.window[1].y + 216.0f) + (i * 24.0f)) - 4.0f);
+                    MenuDrawTextCell(D_00237C88, 2, (windows.window[1].x + (j * 144.0f)) + 12.0f, ((windows.window[1].y + 216.0f) + (i * 24.0f)) - 4.0f);
                     sprite.tlist = &gMenuTexList;
                     D_00237C88[2].texid++;
-                    sprite.tanim = D_002410E0;
+                    sprite.tanim = gMenuDigitAnim;
                     sprite.p.x = ((windows.window[1].x + (j * 144.0f)) + 12.0f) + 60.0f;
                     sprite.p.y = ((windows.window[1].y + 216.0f) + (i * 24.0f)) - 4.0f;
                     switch (j + (i * 2)) {
                         case 0:
-                            func_001BE7E0(copy.resist[0], &sprite, -16.0f, 1, 3);
+                            MenuDrawNumber(copy.resist[0], &sprite, -16.0f, 1, 3);
                             break;
                         case 1:
-                            func_001BE7E0(copy.resist[1], &sprite, -16.0f, 1, 3);
+                            MenuDrawNumber(copy.resist[1], &sprite, -16.0f, 1, 3);
                             break;
                         case 2:
-                            func_001BE7E0(copy.resist[2], &sprite, -16.0f, 1, 3);
+                            MenuDrawNumber(copy.resist[2], &sprite, -16.0f, 1, 3);
                             break;
                         case 3:
-                            func_001BE7E0(copy.resist[3], &sprite, -16.0f, 1, 3);
+                            MenuDrawNumber(copy.resist[3], &sprite, -16.0f, 1, 3);
                             break;
                     }
                 }
@@ -215,19 +215,19 @@ sprite.p.x += 60.0f;
                 place.name++;
             }
         }
-        func_001BBC70(D_00237C88, 3, windows.window[2].x + 36.0f, windows.window[2].y);
+        MenuDrawTextCell(D_00237C88, 3, windows.window[2].x + 36.0f, windows.window[2].y);
         sprite.p.x = (windows.window[2].x + 120.0f) + 12.0f;
         sprite.p.y = windows.window[2].y;
         sprite.tlist = &gMenuTexList;
-        sprite.tanim = D_002410E0;
-        func_001BE7E0(m->exp, &sprite, -16.0f, 1, 7);
-        func_001BBCC8(D_002410E0, 17, (windows.window[2].x + 216.0f) + 12.0f, windows.window[2].y);
-        func_001BBC70(D_00237C88, 4, windows.window[2].x + 24.0f, windows.window[2].y + 24.0f);
+        sprite.tanim = gMenuDigitAnim;
+        MenuDrawNumber(m->exp, &sprite, -16.0f, 1, 7);
+        MenuDrawCell(gMenuDigitAnim, 17, (windows.window[2].x + 216.0f) + 12.0f, windows.window[2].y);
+        MenuDrawTextCell(D_00237C88, 4, windows.window[2].x + 24.0f, windows.window[2].y + 24.0f);
         sprite.p.x = (windows.window[2].x + 120.0f) + 12.0f;
         sprite.p.y = windows.window[2].y + 24.0f;
         sprite.tlist = &gMenuTexList;
-        sprite.tanim = D_002410E0;
-        func_001BE7E0(m->next, &sprite, -16.0f, 1, 7);
-        func_001BBCC8(D_002410E0, 17, (windows.window[2].x + 216.0f) + 12.0f, windows.window[2].y + 24.0f);
+        sprite.tanim = gMenuDigitAnim;
+        MenuDrawNumber(m->next, &sprite, -16.0f, 1, 7);
+        MenuDrawCell(gMenuDigitAnim, 17, (windows.window[2].x + 216.0f) + 12.0f, windows.window[2].y + 24.0f);
     }
 }

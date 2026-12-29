@@ -29,9 +29,9 @@ typedef struct {
     f32 v2;
 } Quad;
 
-extern NJS_TEXLIST D_002397C0;
+extern NJS_TEXLIST gMsgTexList;
 
-void func_001BB850(Spotlight *light) {
+void DrawSpotlightQuad(Spotlight *light) {
     Quad quad;
     u32 color;
     f32 rate;
@@ -67,7 +67,7 @@ void func_001BB850(Spotlight *light) {
     if (light->frames > 0) {
         color = (((s32) ((((light->toShade - light->fromShade) * (light->frames * 0.0625f)) + light->fromShade) * 160.0f)) << 24) | 0xFFFFFF;
     }
-    (*(void (**)(NJS_TEXLIST *))njSetTextureSlot)(&D_002397C0);
+    (*(void (**)(NJS_TEXLIST *))njSetTextureSlot)(&gMsgTexList);
     njSetQuadTexture(3, color);
     if (light->frames <= 0) {
         halfHeight = light->halfHeight;

@@ -1,26 +1,17 @@
 #include "common.h"
-#include "field_chr.h"
-#include "field_mappath.h"
+#include "field_camera.h"
 
-struct CamScrPath;
-void CamScrPathStart(struct CamScrPath *, s16);
-
+typedef struct FldPath {
+    s16 id;
+    s16 nodeStart;
+    s16 nodeCount;
+    s16 eventStart;
+    s16 eventCount;
+    u8 padA[2];
+} FldPath;
 extern FldPath *fldPathTable;
 extern s32 fldPathCount;
 
-extern MapPathWork *mapPathWork;
-
-typedef struct CamScrPath {
-    s16 type;
-    s16 idx;
-    s32 count;
-    f32 x;
-    f32 y;
-    f32 z;
-    s32 active;
-
-    s16 frame;
-} CamScrPath;
 s32 MapPathBuild(FldPath *);
 void CamScrPathStart(CamScrPath *arg0, s16 arg1) {
     s32 i;

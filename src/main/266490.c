@@ -1,36 +1,36 @@
 #include "common.h"
 
-extern s32 D_008459C8;
-extern s32 D_00BB8B00;
-extern s32 D_00855780;
-extern s32 D_008554F8;
+extern s32 thCnkDrawType;
+extern s32 thShapeNodeIndex;
+extern s32 thCurrentEasyLightPacket;
+extern s32 thCurrentLightPacket;
 extern s32 __th_get_pkt_light_e_idx(s32);
 extern s32 __th_get_pkt_light_em_pt(s32);
 extern s32 __th_get_pkt_light_ga_pt(void);
 extern void njMultiMatrix(void *, void *);
-extern void func_002694B8(void *, void *);
+extern void thMtxCopy(void *, void *);
 
-void _cleanup(s32 type) {
-    D_008459C8 = type;
-    D_00BB8B00 = 0;
+void thCnkLightSet(s32 type) {
+    thCnkDrawType = type;
+    thShapeNodeIndex = 0;
     switch (type) {
     case 22:
     case 30:
-        D_00855780 = __th_get_pkt_light_e_idx(type);
+        thCurrentEasyLightPacket = __th_get_pkt_light_e_idx(type);
         break;
     case 24:
-        D_008554F8 = __th_get_pkt_light_ga_pt();
+        thCurrentLightPacket = __th_get_pkt_light_ga_pt();
         break;
     case 32:
     case 34:
-        D_008554F8 = __th_get_pkt_light_em_pt(type);
+        thCurrentLightPacket = __th_get_pkt_light_em_pt(type);
         break;
     }
 }
 
-void func_00266518(void *arg0, void *arg1) {
+void thMtxMultiplyRev(void *arg0, void *arg1) {
     u8 sp[64];
-    func_002694B8(sp, arg0);
+    thMtxCopy(sp, arg0);
     njMultiMatrix(arg1, sp);
-    func_002694B8(arg0, arg1);
+    thMtxCopy(arg0, arg1);
 }

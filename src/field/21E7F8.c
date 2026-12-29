@@ -3,7 +3,7 @@
 
 extern s32 *D_0023B140;
 
-void func_0021E7F8(void) {
+void PartTexInit(void) {
     s32 *temp_a0;
     s32 *var_s0;
     s32 var_s1;

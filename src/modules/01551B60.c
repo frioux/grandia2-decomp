@@ -91,5 +91,5 @@ void func_01551B60(s32 a0, s32 a1, f32 a2, f32 a3) {
         v64.sb[2] = v64.sb[1] = v64.sb[0] = ((((1.0f - v10) * (a3 - 1.0f)) + v10) * 1.6e+02f);
     }
     M(s32, a0, 0x18) = M(s32, (a0 + 28), 0x18) = M(s32, (a0 + 56), 0x18) = v64.w;
-    func_00258E60(a0, 3);
+    njDrawTexture3DHExSetData(a0, 3);
 }

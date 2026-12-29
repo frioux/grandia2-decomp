@@ -36,7 +36,7 @@ s32 fsFetch(u8 *source, u8 *destination, s32 size) {
     return result;
 }
 
-u32 func_00276540(f32 v) {
+u32 gsFloatToFixed4(f32 v) {
     s32 whole;
     u16 low;
     s32 hi;

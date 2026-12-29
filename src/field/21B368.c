@@ -6,7 +6,7 @@ f32 InvSqrt(f32 x);  /* 1 / sqrt */
 
 
 
-void func_0021B368(f32 *r, f32 *a, f32 *b) {
+void VecSubPointShadow(f32 *r, f32 *a, f32 *b) {
     *r++ = *a++ - *b++;
     *r++ = a[0] - b[0];
     r[0] = a[1] - b[1];

@@ -26,8 +26,8 @@ void func_01907FF8(s32 a0) {
         njSetTexture(M(s32, v4, 0x8));
         vC = (M(f32, v8, 0x4) * 0.5f);
         njCnkSetGaMultiAmbient(vC, vC, vC);
-        func_0025DD90(0);
-        func_0025DE00();
+        njCnkSetGaMultiLightNum(0);
+        njCnkSetGaMultiLightMatrices();
         njCnkGaMultiDrawObject(M(s32, v4, 0xc));
         njColorBlendingMode(0, 8);
         njColorBlendingMode(1, 6);

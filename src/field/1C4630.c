@@ -34,24 +34,24 @@ typedef struct {
 
 extern SaveItems *gSaveData;
 extern Item *mapModelTable;
-extern ShopData *D_0023A388;
-extern u8 D_00239830;
+extern ShopData *gShopData;
+extern u8 gShopScreen;
 extern NJS_TEXLIST gMenuTexList;
 extern NJS_TEXLIST gMenuTextTexList;
 extern NJS_TEXANIM D_00238370[];
-extern NJS_TEXANIM D_002410E0[];
+extern NJS_TEXANIM gMenuDigitAnim[];
 extern NJS_TEXANIM D_00241848;
 extern void *FieldHeapAlloc(s32 size);
 extern void FieldHeapFree(void *block);
-extern void func_001BE838(NJS_SPRITE *sprite, Number *number);
+extern void MenuDrawNumberEx(NJS_SPRITE *sprite, Number *number);
 
 /* one line of the shop's list: icon, name, price and how many are held */
-void func_001C4630(NJS_POINT2 pos, u16 category, s16 index, s16 row) {
+void ShopDrawItemRow(NJS_POINT2 pos, u16 category, s16 index, s16 row) {
     NJS_SPRITE sprite;
     Number number;
     SaveItems *save = gSaveData;
     Item *items = mapModelTable;
-    ShopData *shop = D_0023A388;
+    ShopData *shop = gShopData;
     s8 *held = FieldHeapAlloc(0x400);
     s8 *count;
 
@@ -80,7 +80,7 @@ void func_001C4630(NJS_POINT2 pos, u16 category, s16 index, s16 row) {
     sprite.p.y = pos.y;
     DrawSprite2D(&sprite, 7, -16.0f, 0x22);
     sprite.p.x = pos.x + 216.0f + 12.0f;
-    if (D_00239830 == 0) {
+    if (gShopScreen == 0) {
         number.unk10 = 4;
     } else {
         number.unk10 = 0;
@@ -95,14 +95,14 @@ void func_001C4630(NJS_POINT2 pos, u16 category, s16 index, s16 row) {
         number.value = items->price;
     }
     number.unk4 = 7;
-    func_001BE838(&sprite, &number);
+    MenuDrawNumberEx(&sprite, &number);
     sprite.tlist = &gMenuTexList;
-    sprite.tanim = D_002410E0;
+    sprite.tanim = gMenuDigitAnim;
     DrawSprite2D(&sprite, 24, -16.0f, 0x22);
     sprite.p.x += 48.0f;
     number.value = *count;
     number.unk4 = 2;
     number.unk18 = 3;
-    func_001BE838(&sprite, &number);
+    MenuDrawNumberEx(&sprite, &number);
     FieldHeapFree(held);
 }

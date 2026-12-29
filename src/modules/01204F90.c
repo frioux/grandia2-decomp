@@ -58,14 +58,14 @@ void func_01204F90(s32 a0) {
         njColorBlendingMode(0, 8);
         njColorBlendingMode(1, 6);
         njCnkSetGaMultiAmbient(0.5f, 0.5f, 0.5f);
-        func_0025DD90(1);
+        njCnkSetGaMultiLightNum(1);
         *(Block12 *)((u8 *)v50) = M(Block12, *(s32 *)btlLightPtr, 60);
         njUnitVector(((u8 *)v50));
-        func_0025E0A0(v50[0], v50[1], v50[2]);
-        func_0025DFA0(1, 1);
-        func_0025DFF8(1, 1.1f);
-        func_0025DDA0(1, 1.0f);
-        func_0025DD20(0);
+        njCnkSetGaMultiLightVector(v50[0], v50[1], v50[2]);
+        njCnkSetGaMultiLightSpecular(1, 1);
+        njCnkSetGaMultiLightSpecularIntensity(1, 1.1f);
+        njCnkSetGaMultiLightAlpha(1, 1.0f);
+        njCnkSetGaMultiExtraColorSwitch(0);
         func_0025E0B8(0);
         njSetTexture((v4 + 32));
         njSetTextureNum(0);
@@ -81,8 +81,8 @@ void func_01204F90(s32 a0) {
                 M(s32, M(s32, v4, 0x10), 0x18) = ((s32)((((double)atan2f(M(f32, v14, 0xc), M(f32, v14, 0x14))) * 65536.0) / 6.283184));
                 M(s32, M(s32, v4, 0x10), 0x1c) = 0;
                 v40 = (1.1f / M(f32, v14, 0x20));
-                func_0025DDC0(1, v40, v40, v40);
-                func_0025DE00();
+                njCnkSetGaMultiLightColor(1, v40, v40, v40);
+                njCnkSetGaMultiLightMatrices();
                 njCnkGaMultiDrawObject(M(s32, v4, 0x10));
             }
             v14 = (v14 + 36);

@@ -8,12 +8,12 @@ extern s32 D_0023A3A4;
 s32 FieldGetState(void);
 
 
-void func_001A8CB0(void) {
+void MenuApplyScreenOffset(void) {
     if (FieldGetState() != 0) {
-        func_00256C38(*(s32 *)(gSaveData + 0x660), *(s32 *)(gSaveData + 0x664));
+        njAdjustDisplay(*(s32 *)(gSaveData + 0x660), *(s32 *)(gSaveData + 0x664));
     } else if (D_0023A3A4 & 1) {
-        func_00256C38(*(s32 *)(D_0023A3A0 + 0x78), *(s32 *)(D_0023A3A0 + 0x7C));
+        njAdjustDisplay(*(s32 *)(D_0023A3A0 + 0x78), *(s32 *)(D_0023A3A0 + 0x7C));
     } else {
-        func_00256C38(0, 0);
+        njAdjustDisplay(0, 0);
     }
 }

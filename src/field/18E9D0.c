@@ -6,7 +6,7 @@ extern s16 D_00236C5A; /* result of the last step */
 extern u16 D_00236C5C; /* frames */
 extern s32 D_00239458; /* effect */
 extern char D_0023F330[];
-extern void func_0018ED60(void);
+extern void DrawScreenBlack(void);
 extern void FldMoveCmdGlobalAdd12(s32, f32);
 extern s32 FieldBattleTransitionTick(void);
 extern s32 FieldGetState(void);
@@ -24,7 +24,7 @@ void DebugEncountEffectPage(void) {
             D_00236C5C = frames;
             njPrint(0x30005, STR_0023F550, (s16)frames);
             if (D_00239458 >= 4) {
-                func_0018ED60();
+                DrawScreenBlack();
             }
             if (D_00236C5A == 1) {
                 FldMoveCmdGlobalAdd12(0, 0.0f);
@@ -90,7 +90,7 @@ typedef struct {
 } Vertex;
 
 /* a white-out style quad over the whole 640x480 screen */
-void func_0018ED60(void) {
+void DrawScreenBlack(void) {
     Vertex v[4];
 
     v[0].x = 0.0f;

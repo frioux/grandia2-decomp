@@ -1,6 +1,6 @@
 #include "common.h"
 
-s32 func_0026D618(s32 arg0, s32 arg1) {
+s32 pvrTwiddleToLinear(s32 arg0, s32 arg1) {
     s32 temp_v1;
     s32 temp_v1_2;
     s32 var_a1;
@@ -31,7 +31,7 @@ s32 func_0026D618(s32 arg0, s32 arg1) {
     return (var_t0 * arg1) + var_a1;
 }
 
-s32 func_0026D688(s32 n) {
+s32 pvrLog2(s32 n) {
     s32 i;
     s32 bit;
 

@@ -7,7 +7,7 @@ typedef struct MapList {
 
 extern MapList *gFieldMapList;
 
-u32 func_001FD6B8(u32 map) {
+u32 FieldMapListNearest(u32 map) {
     s32 n = gFieldMapList->count;
     s32 i;
 

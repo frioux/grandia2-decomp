@@ -51,7 +51,7 @@ typedef struct {
 
 extern const Layout D_00240238;
 extern s32 gMenuState[];
-extern s32 D_002373A0[];
+extern s32 gMenuMembers[];
 extern MovingWindow *gMovingWindows;
 extern u16 gMenuPage;
 extern Member *gMembers;
@@ -62,38 +62,38 @@ extern Row *D_0023A380;
 
 #define sysMemcpy (*(void *(**)(void *, void *, s32))memcpySlot)
 
-void func_001B9070(void);
-void func_001BF0A0(MenuWindow *window, s32 style);
-void func_001BFD38(MovingWindow *window, s32 style);
+void MenuDrawHelpWindow(void);
+void MenuDrawWindow(MenuWindow *window, s32 style);
+void MenuMovingWindowDrawDivider(MovingWindow *window, s32 style);
 void func_001BBBC8(s32 n, f32 x, f32 y);
 s32 ScriptVarCompare(u8 width, u16 offset, u32 value, u8 op);
 
-void func_001AE230(void) {
+void MenuSkillDrawWindows(void) {
     Layout layout = D_00240238;
     MovingWindow moving;
     MovingWindow *panels = gMovingWindows;
     s32 index = gMenuState[0x1C / 4];
     Member *member = gMembers;
-    s32 id = D_002373A0[gMenuState[0x18 / 4]];
+    s32 id = gMenuMembers[gMenuState[0x18 / 4]];
 
     member += id;
     if (gMenuPage != 0x1100) {
-        func_001B9070();
+        MenuDrawHelpWindow();
     }
     switch (gMenuPage) {
     case 0x1000:
-        func_001BF0A0(&layout.windows[0], 0);
+        MenuDrawWindow(&layout.windows[0], 0);
         break;
     case 0x1100:
         sysMemcpy(&moving, &panels[2], sizeof(MovingWindow));
         moving.window.height = 0;
         moving.window.y += 40.0f;
-        func_001BFD38(&moving, 0);
+        MenuMovingWindowDrawDivider(&moving, 0);
         break;
     case 0x1110:
-        func_001BF0A0(&layout.windows[6], 0);
+        MenuDrawWindow(&layout.windows[6], 0);
     case 0x1120:
-        func_001BF0A0(&layout.windows[4], 0);
+        MenuDrawWindow(&layout.windows[4], 0);
         break;
     }
     if (gMenuPage != 0x1000) {

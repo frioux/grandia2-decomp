@@ -17,11 +17,11 @@ typedef struct Track {
     void *name;
 } Track;
 
-Track *func_00209F30(s32);
+Track *MdlPoolGetModel(s32);
 void *func_00209E78(s32);
 
 /* Gives each track of a scene the longest of the names used for it. */
-void func_002000E0(Data *d) {
+void FieldMapChunksSetup(Data *d) {
     s32 max;
     Chunk *c;
     Chunk *end;
@@ -71,7 +71,7 @@ void func_002000E0(Data *d) {
     if (max >= 0) {
         for (i = 0; i <= max; i++) {
             if (!(i & 0x80)) {
-                Track *t = func_00209F30(i);
+                Track *t = MdlPoolGetModel(i);
 
                 if (t != 0) {
                     if (len[i] != 0) {

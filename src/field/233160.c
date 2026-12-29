@@ -1,7 +1,6 @@
 #include "common.h"
+#include "field_chunk.h"
 
-s32 FileChunk8Relocate(s32 *, s32);
-void FilePof0Apply(s32 *, u8 *, s32);
 s32 FileChunk8Relocate(s32 *p, s32 len) {
     s32 *end;
     s32 tag;
@@ -20,7 +19,7 @@ s32 FileChunk8Relocate(s32 *p, s32 len) {
         q = (s32 *)((u8 *)p + size);
         qd = q + 2;
         qsize = q[1];
-        if (q[0] == 0x30464F50) {
+        if (q[0] == FILE_CHUNK_POF0) {
             FilePof0Apply(p, qd, qsize);
             p = (s32 *)((u8 *)q + (qsize + 8));
         } else {

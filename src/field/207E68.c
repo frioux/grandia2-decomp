@@ -1,36 +1,20 @@
-#include "common.h"
+#include "field_read.h"
 #include "slots.h"
 
-extern u8 D_0023A3F8;
-
-void func_00207E68(s32 arg0) {
-    *(s32 *)((u8 *)((&D_0023A3F8 + (D_0023A3F8 * 4))) + 4) = arg0;
-    D_0023A3F8 += 1;
+void FieldReadQueuePush(FieldReadSlot *slot) {
+    D_0023A3F8.items[D_0023A3F8.count] = slot;
+    D_0023A3F8.count += 1;
 }
-
-typedef struct {
-    u8 pad0[3];
-    u8 state;
-    s32 handle;
-    u8 group;
-    u8 id;
-    u8 padA[2];
-    s32 buffer;
-    s32 unk10;
-    s32 sectors;
-    s32 (*alloc)(s32);
-} S207E90;
 
 extern s32 D_0023A3E0;
 extern s32 D_0023A3E4;
 extern s32 D_0023A3E8;
 extern s32 D_0023A3EC;
-extern S207E90 *D_002480CC;
-extern S207E90 **func_00207E00(void);
-extern void func_001F8380(s32);
+extern FieldReadSlot *D_002480CC;
+extern void FieldFatalError(s32);
 
-void func_00207E90(void) {
-    S207E90 **next;
+void FieldReadUpdate(void) {
+    FieldReadSlot **next;
     s32 group;
     s32 id;
     s32 file;
@@ -40,20 +24,20 @@ void func_00207E90(void) {
 
     switch (D_0023A3E0) {
     case 0:
-        next = func_00207E00();
+        next = FieldReadQueuePop();
         if (next == 0) {
             break;
         }
         D_002480CC = *next;
         D_0023A3E0++;
     case 1:
-        group = D_002480CC->group;
-        id = D_002480CC->id;
+        group = D_002480CC->partition;
+        id = D_002480CC->file;
         file = afsOpen(group, id);
         if (file == 0) {
             break;
         }
-        D_002480CC->handle = file;
+        *(s32 *) D_002480CC->pad4 = file;
         size = (*(s32 (**)(s32))afsGetSectorsSlot)(file);
         D_002480CC->sectors = size;
         if (size == 0) {
@@ -67,7 +51,7 @@ void func_00207E90(void) {
             (*(void (**)(s32))afsCloseSlot)(file);
             D_002480CC->state = 2;
             D_0023A3E0 = 0;
-            func_001F8380(0x15);
+            FieldFatalError(0x15);
             break;
         }
         D_002480CC->buffer = data;
@@ -76,7 +60,7 @@ void func_00207E90(void) {
         D_0023A3E0++;
         break;
     case 2:
-        file = D_002480CC->handle;
+        file = *(s32 *) D_002480CC->pad4;
         state = (*(s32 (**)(s32))afsGetStateSlot)(file);
         if (state == 4) {
             if (D_0023A3E4 == 0) {

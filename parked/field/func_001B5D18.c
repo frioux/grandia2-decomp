@@ -36,31 +36,31 @@ extern Windows D_00240B50;
 extern Table D_00240BC0;
 extern s32 gMenuState[];
 extern s32 D_00237298;
-extern s32 D_0023739C;
-extern s32 D_002373A0[];
-extern s32 D_002378C0;
+extern s32 gMenuMemberCount;
+extern s32 gMenuMembers[];
+extern s32 gMenuFrame;
 extern Party *gSaveData;
 extern Member *gMembers;
 extern Save *D_0023A390;
 extern s32 D_0024683C;
 extern u16 gMenuPage;
 extern NJS_TEXANIM D_00237EA8[];
-extern NJS_TEXANIM D_002410E0[];
-extern NJS_TEXANIM D_00241DF0[];
+extern NJS_TEXANIM gMenuDigitAnim[];
+extern NJS_TEXANIM gMenuArrowAnim[];
 extern NJS_TEXLIST gMenuTexList;
 extern NJS_TEXLIST gMenuTextTexList;
 extern NJS_TEXLIST gMenuHeadingTexList;
-extern s32 func_001BEDE0(void);
-extern void func_001A14E8(s32 x, s32 y);
-extern void func_001A4718(s32 count, s32 *list);
-extern void func_001B4E10(s32 time, f32 x, f32 y);
-extern void func_001B4FD0(NJS_POINT2 pos, s32 unused, s32 icon, s32 value);
-extern void func_001BBC70(NJS_TEXANIM *tanim, s32 n, f32 x, f32 y);
-extern void func_001BBCC8(NJS_TEXANIM *tanim, s32 n, f32 x, f32 y);
-extern void func_001BBEA8(s32 width, s32 height, f32 x, f32 y);
-extern void func_001BE7E0(s32 value, NJS_SPRITE *sprite, f32 pri, s32 arg2, u8 digits);
+extern s32 PlayTimeSessionSeconds(void);
+extern void MenuDrawCellColumn(s32 x, s32 y);
+extern void MenuSortByRank(s32 count, s32 *list);
+extern void MenuDrawPlayTime(s32 time, f32 x, f32 y);
+extern void MenuDrawFaceLevel(NJS_POINT2 pos, s32 unused, s32 icon, s32 value);
+extern void MenuDrawTextCell(NJS_TEXANIM *tanim, s32 n, f32 x, f32 y);
+extern void MenuDrawCell(NJS_TEXANIM *tanim, s32 n, f32 x, f32 y);
+extern void MenuDrawHighlightBar(s32 width, s32 height, f32 x, f32 y);
+extern void MenuDrawNumber(s32 value, NJS_SPRITE *sprite, f32 pri, s32 arg2, u8 digits);
 
-void func_001B5D18(void) {
+void MenuCardDrawPage(void) {
     NJS_SPRITE sprite;
     Windows windows = D_00240B50;
     s32 list[8];
@@ -87,29 +87,29 @@ void func_001B5D18(void) {
     if ((gMenuPage == 0xE800) || (gMenuPage == 0xE810)) {
         save = &D_0023A390[member];
         time = save->time / 30;
-        D_0023739C = 0;
+        gMenuMemberCount = 0;
         for (i = 0; i < 8; i++) {
             if (((save->members >> (7 - i)) & 1) && (!((save->hidden >> (7 - i)) & 1))) {
-                D_002373A0[D_0023739C++] = i;
+                gMenuMembers[gMenuMemberCount++] = i;
             }
         }
     } else {
-        time = (party->time / 30) + func_001BEDE0();
+        time = (party->time / 30) + PlayTimeSessionSeconds();
     }
     sprite.tlist = &gMenuHeadingTexList;
     sprite.tanim = D_00237EA8;
     sprite.p.x = (windows.window[0].x + 24.0f) + 12.0f;
     sprite.p.y = windows.window[0].y + 216.0f;
     DrawSprite2D(&sprite, 7, -16.0f, 0x22);
-    if (D_0023739C != 0) {
-        func_001B4E10(time, (windows.window[0].x + 456.0f) + 12.0f, windows.window[0].y + 216.0f);
+    if (gMenuMemberCount != 0) {
+        MenuDrawPlayTime(time, (windows.window[0].x + 456.0f) + 12.0f, windows.window[0].y + 216.0f);
     }
-    for (i = 0; i < D_0023739C; i++) {
+    for (i = 0; i < gMenuMemberCount; i++) {
         if ((gMenuPage == 0xE800) || (gMenuPage == 0xE810)) {
-            who = D_002373A0[i];
+            who = gMenuMembers[i];
             level = D_0023A390[member].level[who];
         } else {
-            who = D_002373A0[i];
+            who = gMenuMembers[i];
             level = gMembers[who].level;
         }
         do {
@@ -117,29 +117,29 @@ void func_001B5D18(void) {
         while (0);
         pos.x = (windows.window[0].x + 48.0f) + (i * 132.0f);
         pos.y = windows.window[0].y + 240.0f;
-        func_001B4FD0(pos, i, who, level);
+        MenuDrawFaceLevel(pos, i, who, level);
     }
     sprite.tlist = &gMenuTextTexList;
     sprite.tanim = D_00237EA8;
     D_00237EA8[8].texid = 0;
     if (D_00237298 != 0) {
         if (D_00237298 < 3) {
-            func_001A14E8(windows.window[0].x + 72.0f, (windows.window[0].y + 48.0f) + 12.0f);
+            MenuDrawCellColumn(windows.window[0].x + 72.0f, (windows.window[0].y + 48.0f) + 12.0f);
         }
     } else
         if ((((D_0023A390->state == 1) || (D_0023A390->state == 2)) || (D_0023A390->state == 4)) || (D_0023A390->state == 3)) {
         if (D_00237298 < 3) {
-            func_001A14E8(windows.window[0].x + 72.0f, (windows.window[0].y + 48.0f) + 12.0f);
+            MenuDrawCellColumn(windows.window[0].x + 72.0f, (windows.window[0].y + 48.0f) + 12.0f);
         }
-        func_001BBCC8(D_002410E0, 32, windows.window[0].x + 480.0f, (windows.window[0].y + 312.0f) - 4.0f);
-        func_001BBC70(D_00237EA8, 12, windows.window[0].x + 432.0f, (windows.window[0].y + 312.0f) - 4.0f);
+        MenuDrawCell(gMenuDigitAnim, 32, windows.window[0].x + 480.0f, (windows.window[0].y + 312.0f) - 4.0f);
+        MenuDrawTextCell(D_00237EA8, 12, windows.window[0].x + 432.0f, (windows.window[0].y + 312.0f) - 4.0f);
     } else {
         if ((D_0023A390->state == 0xFFFFFF01) || (D_0023A390->state == 0xFFFFFF03)) {
-            func_001A14E8(windows.window[0].x + 72.0f, (windows.window[0].y + 48.0f) + 12.0f);
+            MenuDrawCellColumn(windows.window[0].x + 72.0f, (windows.window[0].y + 48.0f) + 12.0f);
         } else {
             for (i = 0; i < 6; i++) {
                 sprite.tlist = &gMenuTexList;
-                sprite.tanim = D_002410E0;
+                sprite.tanim = gMenuDigitAnim;
                 sprite.p.x = windows.window[0].x;
                 if (gMenuPage & 1) {
                     sprite.p.y = (windows.window[0].y + 48.0f) + (i * 72);
@@ -149,9 +149,9 @@ void func_001B5D18(void) {
                     }
                     while (0);
                 }
-                func_001BE7E0((D_0024683C + i) + 1, &sprite, -16.0f, 1, 2);
-                func_001BBCC8(D_002410E0, 19, sprite.p.x, sprite.p.y);
-                func_001BBC70(D_00237EA8, 8, sprite.p.x + 12.0f, sprite.p.y);
+                MenuDrawNumber((D_0024683C + i) + 1, &sprite, -16.0f, 1, 2);
+                MenuDrawCell(gMenuDigitAnim, 19, sprite.p.x, sprite.p.y);
+                MenuDrawTextCell(D_00237EA8, 8, sprite.p.x + 12.0f, sprite.p.y);
                 save = &D_0023A390[D_0024683C + i];
                 do {
                     if (save->state == 0) {
@@ -164,7 +164,7 @@ void func_001B5D18(void) {
                         } else {
                             sprite.p.y = (windows.window[0].y + 48.0f) + (i * 24);
                         }
-                        func_001B4E10(time, (windows.window[0].x + 456.0f) + 12.0f, sprite.p.y);
+                        MenuDrawPlayTime(time, (windows.window[0].x + 456.0f) + 12.0f, sprite.p.y);
                     }
                 }
                 while (0);
@@ -179,12 +179,12 @@ void func_001B5D18(void) {
                             list[count++] = j;
                         }
                     }
-                    func_001A4718(count, list);
+                    MenuSortByRank(count, list);
                     for (j = 0; j < count; j++) {
                         who = list[j];
                         pos.x = (windows.window[0].x + 48.0f) + (j * 132.0f);
                         pos.y = sprite.p.y + 24.0f;
-                        func_001B4FD0(pos, j, who, D_0023A390[D_0024683C + i].level[who]);
+                        MenuDrawFaceLevel(pos, j, who, D_0023A390[D_0024683C + i].level[who]);
                     }
                     if (i > 0) {
                         break;
@@ -193,12 +193,12 @@ void func_001B5D18(void) {
                 D_00237EA8[8].texid++;
             }
             if (gMenuPage & 1) {
-                func_001BBEA8(0x240, 0x48, windows.window[0].x, (windows.window[0].y + 48.0f) + ((member - D_0024683C) * 72));
+                MenuDrawHighlightBar(0x240, 0x48, windows.window[0].x, (windows.window[0].y + 48.0f) + ((member - D_0024683C) * 72));
             } else {
-                func_001BBEA8(0x240, 0x18, windows.window[0].x, (windows.window[0].y + 48.0f) + ((member - D_0024683C) * 24));
+                MenuDrawHighlightBar(0x240, 0x18, windows.window[0].x, (windows.window[0].y + 48.0f) + ((member - D_0024683C) * 24));
             }
         }
-        func_001BBCC8(D_00241DF0, 0, (windows.window[0].x - 24.0f) - __builtin_fabsf((D_002378C0 % 24) - 12.0f), windows.window[0].y);
-        func_001BBCC8(D_00241DF0, 1, ((windows.window[0].x + windows.window[0].width) - 12.0f) + __builtin_fabsf((D_002378C0 % 24) - 12.0f), windows.window[0].y);
+        MenuDrawCell(gMenuArrowAnim, 0, (windows.window[0].x - 24.0f) - __builtin_fabsf((gMenuFrame % 24) - 12.0f), windows.window[0].y);
+        MenuDrawCell(gMenuArrowAnim, 1, ((windows.window[0].x + windows.window[0].width) - 12.0f) + __builtin_fabsf((gMenuFrame % 24) - 12.0f), windows.window[0].y);
     }
 }

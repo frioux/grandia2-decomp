@@ -8,7 +8,7 @@ extern void viBufStopDMA(s32 *);
 extern void viBufRestartDMA(s32 *);
 extern void iopUpdate();
 
-s32 func_00278758(void) {
+s32 mpegError(void) {
     return 0x1;
 }
 

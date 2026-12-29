@@ -35,7 +35,7 @@ typedef struct  {
     u8 unkAC[0x2C];
     s32 flags;
 } Tutorial;
-extern Tutorial *D_00170900;
+extern Tutorial *gTutorial;
 extern u8 *D_00161AD4;
 extern s32 btlFrameCount;
 extern void func_0014E238(s32 *);
@@ -51,7 +51,7 @@ inline float inline_fn2() {
 }
 
 void func_0014DEA8(void) {
-    Tutorial *tutorial = D_00170900;
+    Tutorial *tutorial = gTutorial;
     Quad quad;
     Box *box;
     u32 color;

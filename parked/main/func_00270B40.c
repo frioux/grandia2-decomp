@@ -1,4 +1,4 @@
-/* permuter best, score 380: the allocator tick (merges free neighbours onto the spare list).
+/* permuter best, score 350: the allocator tick (merges free neighbours onto the spare list).
    It may carry permuter constructs; check them against the disc before trusting one. */
 #include "common.h"
 
@@ -9,17 +9,19 @@ typedef struct Block {
     s32 size;
     s32 frames;
 } Block;
-extern Block **D_00BBB30C;
-extern Block *D_00BBB308;
-extern s32 D_00BBB318;
+extern Block **gsMemList;
+extern Block *gsMemSpareList;
+extern s32 gsMemFreeUnits;
 
-void func_00270B40(void) {
-    s32 available = D_00BBB318;
-    Block *b = *D_00BBB30C;
+void gsMemUpdate(void) {
+    s32 available = gsMemFreeUnits;
+    Block *b = *gsMemList;
     Block *new_var;
-    Block *spare = D_00BBB308;
+    Block *spare = gsMemSpareList;
     Block *next;
     Block *prev;
+    s16 temp_new;
+    temp_new = prev->size;
     do {
         s32 size = b->size;
         do {
@@ -30,7 +32,7 @@ void func_00270B40(void) {
                 } else {
                     prev = b->prev;
                     available += (b->size = size & 0x1FFFFFFF);
-                    if ((prev == 0) || (prev->size <= 0)) {
+                    if ((prev == 0) || (temp_new <= 0)) {
                         goto check;
                     }
                     merge:
@@ -65,9 +67,9 @@ void func_00270B40(void) {
     while (b != 0);
     do {
         if (b || prev) {
-            D_00BBB318 = available;
+            gsMemFreeUnits = available;
         } else {
-            D_00BBB318 = available;
+            gsMemFreeUnits = available;
         }
     }
     while (0);

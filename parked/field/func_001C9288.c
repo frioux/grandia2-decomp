@@ -53,7 +53,7 @@ extern u8 *mapModelTable;
 extern SkillTable *D_0023A378;
 extern Effect *D_0023A384[];
 
-Member *func_001C9288(Member *m, s16 slot, s16 item, s16 level, s16 mode) {
+Member *MemberRecalcStats(Member *m, s16 slot, s16 item, s16 level, s16 mode) {
     s16 hp = m->maxHp;
     s16 sp = m->maxSp;
     s16 mp = m->maxMp;

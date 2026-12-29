@@ -32,11 +32,11 @@ typedef struct {
 } Number;
 extern SaveItems *gSaveData;
 extern u16 gMenuPage;
-extern void func_001BBCC8(NJS_TEXANIM *tanim, s32 n, f32 x, f32 y);
-extern void func_001BBC70(NJS_TEXANIM *tanim, s32 n, f32 x, f32 y);
-extern void func_001BE838(NJS_SPRITE *sprite, Number *number);
+extern void MenuDrawCell(NJS_TEXANIM *tanim, s32 n, f32 x, f32 y);
+extern void MenuDrawTextCell(NJS_TEXANIM *tanim, s32 n, f32 x, f32 y);
+extern void MenuDrawNumberEx(NJS_SPRITE *sprite, Number *number);
 
-void func_001BA118(s32 item, s32 count, f32 x, f32 y) {
+void MenuDrawItemLine(s32 item, s32 count, f32 x, f32 y) {
     NJS_SPRITE sprite;
     Item *items = mapModelTable;
     s32 index = item;
@@ -62,7 +62,7 @@ void func_001BA118(s32 item, s32 count, f32 x, f32 y) {
 }
 
 /* one line of the item list: icon, how many are held, the count of a stack */
-void func_001BA210(s32 item, s32 value, f32 x, f32 y) {
+void MenuDrawItemRow(s32 item, s32 value, f32 x, f32 y) {
     NJS_SPRITE sprite;
     Number number;
     SaveItems *save = gSaveData;
@@ -99,13 +99,13 @@ void func_001BA210(s32 item, s32 value, f32 x, f32 y) {
         sprite.sx = 1.0f;
         sprite.sy = 1.0f;
         sprite.p.z = 0.0f;
-        func_001BBCC8(&D_00241848, entry->icon, x, y);
+        MenuDrawCell(&D_00241848, entry->icon, x, y);
         if (save->count[item] >= 2) {
             sprite.p.y = y;
             sprite.p.x = x + 216.0f + 12.0f;
-            func_001BE838(&sprite, &number);
+            MenuDrawNumberEx(&sprite, &number);
         }
         D_00237A60[1].texid = value;
-        func_001BBC70(D_00237A60, 1, x + 24.0f, y);
+        MenuDrawTextCell(D_00237A60, 1, x + 24.0f, y);
     }
 }

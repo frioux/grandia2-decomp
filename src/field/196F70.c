@@ -69,7 +69,7 @@ void MsgTextClear(s32 arg0);
 void MsgBoxesClose(void);
 void MsgClose(void);
 void MsgReset(void);
-u8 *MsgFind(u16 id);
+u8 *EvtScnrFind(u16 id);
 
 s32 MsgRequest(u16 id, u8 box) {
     s32 busy = 0;
@@ -106,7 +106,7 @@ s32 MsgRequest(u16 id, u8 box) {
         gWin.state = WIN_CLOSED;
     }
     gSaveData[0x22] &= 0x7F;
-    script = MsgFind(id);
+    script = EvtScnrFind(id);
     if ((u32)script == 0xFFFFFFFF) {
         result = 3;
     } else {

@@ -35,15 +35,15 @@ typedef struct OccAlpha {
     s16 count;
 } OccAlpha;
 
-AlphaModel *func_0020DD80(s16);
+AlphaModel *FldObjGet(s16);
 AlphaChr *ChrTenantGet(s16);
-AlphaChr *func_0020D248(s16);
-s32 func_00224B78(void);
-void func_00224B88(s16);
+AlphaChr *PartyGetMemberById(s16);
+s32 FldLensFlareGetLevel(void);
+void FldLensFlareSetLevel(s16);
 void OccEnd(OccEntry *);
 void OccInterpVec(OccEntry *, f32 *);
 
-void func_001EC168(OccEntry *obj) {
+void OccAlphaForwardStart(OccEntry *obj) {
     OccAlpha *s = (OccAlpha *)((u8 *)(obj) + 0x20);
     s32 val = -1;
     AlphaModel *h = 0;
@@ -51,7 +51,7 @@ void func_001EC168(OccEntry *obj) {
 
     switch (((OccAlpha *)((u8 *)(obj) + 0x20))->target) {
     case 0:
-        h = func_0020DD80(s->id);
+        h = FldObjGet(s->id);
         if (h != 0) {
             val = h->alpha;
         }
@@ -66,7 +66,7 @@ void func_001EC168(OccEntry *obj) {
         }
         break;
     case 2:
-        e = func_0020D248(s->id);
+        e = PartyGetMemberById(s->id);
         if (e != 0) {
             h = e->model2;
             if (h != 0) {
@@ -75,7 +75,7 @@ void func_001EC168(OccEntry *obj) {
         }
         break;
     case 3:
-        val = func_00224B78();
+        val = FldLensFlareGetLevel();
         break;
     }
     if (val == -1) {

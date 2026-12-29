@@ -45,7 +45,7 @@ static __inline__ int fp_iszero(fp_number_type *x) {
 extern fp_number_type D_00249A18;
 void func_00234B78(FLO_union_type *, fp_number_type *);
 FLO_type func_00234A48(fp_number_type *);
-UDItype func_00236320(UDItype, UDItype) __attribute__((const));
+UDItype __muldi3(UDItype, UDItype) __attribute__((const));
 static __inline__ fp_number_type *_fpmul_parts(fp_number_type *a, fp_number_type *b, fp_number_type *tmp) {
     fractype low = 0;
     fractype high = 0;
@@ -85,10 +85,10 @@ static __inline__ fp_number_type *_fpmul_parts(fp_number_type *a, fp_number_type
         UDItype nh = a->fraction.ll >> 32;
         UDItype ml = b->fraction.ll & 0xffffffff;
         UDItype mh = b->fraction.ll >> 32;
-        UDItype pp_ll = func_00236320(ml, nl);
-        UDItype pp_hl = func_00236320(mh, nl);
-        UDItype pp_lh = func_00236320(ml, nh);
-        UDItype pp_hh = func_00236320(mh, nh);
+        UDItype pp_ll = __muldi3(ml, nl);
+        UDItype pp_hl = __muldi3(mh, nl);
+        UDItype pp_lh = __muldi3(ml, nh);
+        UDItype pp_hh = __muldi3(mh, nh);
         UDItype res2 = 0;
         UDItype res0 = 0;
         UDItype ps_hh__ = pp_hl + pp_lh;

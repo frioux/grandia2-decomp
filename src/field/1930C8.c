@@ -3,9 +3,9 @@
 
 #define BOX_CLOSE_STATE 0xA
 
-u8 *MsgCommandJump(u8 *script);
-u8 *MsgVarCommand(u8 *script, s32 size);
-u8 *ScriptFlagOp(u8 *script);
+u8 *EvtScnrOpJump(u8 *script);
+u8 *EvtScnrOpVar(u8 *script, s32 size);
+u8 *EvtScnrOpFlag(u8 *script);
 
 /* Closes both boxes' frames. */
 void MsgBoxesClose(void) {
@@ -54,19 +54,89 @@ void MsgPlaySound(s16 sound) {
 }
 
 /* Runs the variable, flag and jump codes before a message's text. */
-u8 *MsgSkipPrelude(u8 *script) {
+u8 *MsgSkipLeadOps(u8 *script) {
     while ((*script >= 8 && *script <= 11) || *script == 3) {
         if (*script == 3) {
-            script = MsgCommandJump(script + 1);
+            script = EvtScnrOpJump(script + 1);
         } else if (*script == 8) {
-            script = MsgVarCommand(script + 1, 0);
+            script = EvtScnrOpVar(script + 1, 0);
         } else if (*script == 9) {
-            script = MsgVarCommand(script + 1, 1);
+            script = EvtScnrOpVar(script + 1, 1);
         } else if (*script == 10) {
-            script = MsgVarCommand(script + 1, 2);
+            script = EvtScnrOpVar(script + 1, 2);
         } else if (*script == 11) {
-            script = ScriptFlagOp(script + 1);
+            script = EvtScnrOpFlag(script + 1);
         }
     }
     return script;
+}
+
+u8 *EvtScnrFind(u16 id);
+
+/* Copies a message's text to `out` and returns the number of characters. The
+ * page's end code takes a length byte or two more in a `boxed` message. */
+s32 MsgTextCopy(u16 id, char *out, s32 boxed) {
+    s32 count = 0;
+    s32 length;
+    u8 *script;
+    u8 *start;
+    u8 c;
+
+    start = EvtScnrFind(id);
+    if (start != (u8 *)-1) {
+        gWin.flags &= ~WIN_PAGE_DONE;
+        script = MsgSkipLeadOps(start);
+        c = *script;
+        if (c < 3) {
+            out[0] = 0;
+            return 0;
+        }
+        start = script;
+        length = 0;
+        while (1) {
+            /* the two arms are the same here; the donor tree's differ */
+            if (boxed == 0) {
+                if (c >= 0x20) {
+                    count++;
+                }
+            } else {
+                if (c >= 0x20) {
+                    count++;
+                }
+            }
+            script++;
+            if (c == 0x17) {
+                if (boxed == 0) {
+                    if (*script++ == 0) {
+                        break;
+                    }
+                } else {
+                    if (*script == 0) {
+                        break;
+                    }
+                    if (*script == 0x80) {
+                        script += 2;
+                    } else {
+                        script++;
+                    }
+                }
+            }
+            c = *script;
+            length++;
+        }
+        if (count > 0) {
+            s32 n = length - 1;
+
+            if (boxed == 0) {
+                n = length - 2;
+            }
+            sysMemcpy(out, start + 4, n - 1);
+            out[n - 1] = 0;
+        } else {
+            out[0] = 0;
+        }
+    } else {
+        out[0] = 0;
+    }
+    return count;
 }

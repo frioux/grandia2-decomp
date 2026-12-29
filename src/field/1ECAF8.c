@@ -53,12 +53,12 @@ typedef struct RootStep {
     s32 rot[3];
 } RootStep;
 
-MotModel *func_0020DD80(s16);
+MotModel *FldObjGet(s16);
 MotChr *ChrTenantGet(s16);
-MotEnemy *func_0020D248(s16);
-MotEnemy *func_001CEE38(s16);
+MotEnemy *PartyGetMemberById(s16);
+MotEnemy *PartyMemberGet(s16);
 void OccEnd(OccEntry *);
-void func_001E7800(MotModel *, s32, s32);
+void ChrObjSetFlagsOccOp(MotModel *, s32, s32);
 void func_00232148(MotModel *, s16, f32, RootStep *);
 void func_002002A0(s16);
 
@@ -82,7 +82,7 @@ void func_001ECAF8(OccEntry *o) {
     case 0:
         switch (s->target) {
         case 0:
-            m = func_0020DD80(s->id);
+            m = FldObjGet(s->id);
             if (m != 0) {
                 break;
             }
@@ -100,9 +100,9 @@ void func_001ECAF8(OccEntry *o) {
         case 2:
         case 3:
             if (s->target == 2) {
-                f = func_0020D248(s->id);
+                f = PartyGetMemberById(s->id);
             } else {
-                f = func_001CEE38(s->id);
+                f = PartyMemberGet(s->id);
             }
             if (f != 0) {
                 m = f->model;
@@ -115,10 +115,10 @@ void func_001ECAF8(OccEntry *o) {
         }
         switch (s->op) {
         case 1:
-            func_001E7800(m, 0x100, 1);
+            ChrObjSetFlagsOccOp(m, 0x100, 1);
             break;
         case 2:
-            func_001E7800(m, 0x100, 0);
+            ChrObjSetFlagsOccOp(m, 0x100, 0);
             break;
         case 5:
             func_00232148(m, m->motion, m->frame, &step);
@@ -136,7 +136,7 @@ void func_001ECAF8(OccEntry *o) {
                 m->rot[2] += r[2];
             }
         case 0:
-            func_001E7800(m, 0x200, 0);
+            ChrObjSetFlagsOccOp(m, 0x200, 0);
         case 3:
             if (e != 0) {
                 e->flags &= ~0x40;
@@ -145,10 +145,10 @@ void func_001ECAF8(OccEntry *o) {
                 f->flags &= ~0x40;
             }
             m->motion = 0;
-            func_001E7800(m, 0x1000, 1);
-            func_001E7800(m, 0x800, 1);
-            func_001E7800(m, 0x100, 0);
-            func_001E7800(m, 0x200, 0);
+            ChrObjSetFlagsOccOp(m, 0x1000, 1);
+            ChrObjSetFlagsOccOp(m, 0x800, 1);
+            ChrObjSetFlagsOccOp(m, 0x100, 0);
+            ChrObjSetFlagsOccOp(m, 0x200, 0);
             break;
         case 4:
             m->speed = s->value;

@@ -21,9 +21,9 @@ typedef struct  {
     s32 texture0;
     s32 texture1;
 } S2208B0;
-extern S2208B0Vertex *D_0023A3D4;
+extern S2208B0Vertex *gFieldWorkBuffer;
 extern void MtxSinCos(s32, f32 *, f32 *);
-extern s32 func_002220D8(void);
+extern s32 FogIsOn(void);
 
 void func_002208B0(S2208B0 *obj) {
     S2208B0Vertex *verts;
@@ -45,7 +45,7 @@ void func_002208B0(S2208B0 *obj) {
     S2208B0Vertex *out;
     s32 i;
     bottom = 1.0f;
-    verts = D_0023A3D4;
+    verts = gFieldWorkBuffer;
     scale = obj->scale;
     x = obj->x;
     y = obj->y;
@@ -109,12 +109,12 @@ void func_002208B0(S2208B0 *obj) {
         while (0);
         p++;
     }
-    if (func_002220D8() != 0) {
+    if (FogIsOn() != 0) {
         njFogDisable();
     }
     (*((void (**)(S2208B0Vertex *, s32, s32, s32)) njDrawTextureSlot))(verts, 4, obj->texture0, 0);
     (*((void (**)(S2208B0Vertex *, s32, s32, s32)) njDrawTextureSlot))(second, 4, obj->texture1, 0);
-    if (func_002220D8() != 0) {
+    if (FogIsOn() != 0) {
         njFogEnable();
     }
     (*((void (**)(s32)) njTextureClampSlot))(0);

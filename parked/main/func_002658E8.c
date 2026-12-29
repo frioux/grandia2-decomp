@@ -9,10 +9,10 @@ typedef struct  {
     u8 pad0[0x1C];
     f32 z;
 } Sprite;
-extern void func_00264568(Model *, s32);
-extern void func_00263FA0();
+extern void thEntryDraw(Model *, s32);
+extern void thPolygonEntryDraw();
 
-void func_002658E8(Model **models, s32 modelCount, Sprite **sprites, s32 spriteCount) {
+void thTransDraw(Model **models, s32 modelCount, Sprite **sprites, s32 spriteCount) {
     s32 n;
     s32 m;
     s32 moreSprites;
@@ -37,7 +37,7 @@ void func_002658E8(Model **models, s32 modelCount, Sprite **sprites, s32 spriteC
             do {
                 if (spriteDepth <= modelDepth) {
                     while (spriteDepth <= modelDepth) {
-                        func_00264568(models[m], 1);
+                        thEntryDraw(models[m], 1);
                         m++;
                         moreModels = m < modelCount;
                         if (!moreModels) {
@@ -47,7 +47,7 @@ void func_002658E8(Model **models, s32 modelCount, Sprite **sprites, s32 spriteC
                     }
                 } else {
                     while (modelDepth < spriteDepth) {
-                        func_00263FA0(sprites[n]);
+                        thPolygonEntryDraw(sprites[n]);
                         n++;
                         moreSprites = n < spriteCount;
                         if (!moreSprites) {
@@ -65,7 +65,7 @@ void func_002658E8(Model **models, s32 modelCount, Sprite **sprites, s32 spriteC
                     s32 left = modelCount - m;
                     Model **at = &models[m];
                     do {
-                        func_00264568(*(at++), 1);
+                        thEntryDraw(*(at++), 1);
                     }
                     while ((--left) != 0);
                 }
@@ -78,7 +78,7 @@ void func_002658E8(Model **models, s32 modelCount, Sprite **sprites, s32 spriteC
                 s32 left = spriteCount - n;
                 Sprite **at = &sprites[n];
                 do {
-                    func_00263FA0(*(at++), moreModels);
+                    thPolygonEntryDraw(*(at++), moreModels);
                 }
                 while ((--left) != 0);
             }

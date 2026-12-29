@@ -5,7 +5,7 @@ f32 InvSqrt(f32 x);  /* 1 / sqrt */
 
 
 
-void func_001CEFF0(f32 *r, f32 *a, f32 *b) {
+void VecAddPointTrail(f32 *r, f32 *a, f32 *b) {
     *r++ = *a++ + *b++;
     *r++ = a[0] + b[0];
     r[0] = a[1] + b[1];

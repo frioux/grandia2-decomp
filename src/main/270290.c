@@ -7,13 +7,13 @@ struct _reent {
 extern struct _reent *_impure_ptr;
 extern char D_003FE1C8[];
 
-void func_0029A2A8(void *, const char *, ...);
+void fprintf(void *, const char *, ...);
 void *memset(void *, int, u32);
 void *memcpy(void *, const void *, u32);
-s32 func_0026FE68(s32, s32, u8 *, u8 *);
+s32 pvrSwizzle4Page(s32, s32, u8 *, u8 *);
 
-/* the inverse of func_00270580: put the blocks of a texture back in order */
-s32 func_00270290(s32 width, s32 height, u8 *src, u8 *dst) {
+/* the inverse of pvrUnswizzle4: put the blocks of a texture back in order */
+s32 pvrSwizzle4(s32 width, s32 height, u8 *src, u8 *dst) {
     u8 page[0x2000];
     u8 work[0x2000];
     s32 ny;
@@ -45,7 +45,7 @@ s32 func_00270290(s32 width, s32 height, u8 *src, u8 *dst) {
     }
     if (y == 11) {
         bad:
-        func_0029A2A8(_impure_ptr->errors, D_003FE1C8);
+        fprintf(_impure_ptr->errors, D_003FE1C8);
         return -1;
     }
     nx = ((width - 1) / 128) + 1;
@@ -74,7 +74,7 @@ s32 func_00270290(s32 width, s32 height, u8 *src, u8 *dst) {
                 q += 0x40;
                 p += pitchOut * nx;
             }
-            func_0026FE68(0x80, 0x80, page, work);
+            pvrSwizzle4Page(0x80, 0x80, page, work);
             p = (dst + ((pitchIn * y) * (nx << 5))) + (pitchIn * x);
             q = work;
             for (i = 0; i < rows; i++) {

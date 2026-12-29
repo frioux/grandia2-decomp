@@ -44,7 +44,7 @@ static inline void vset(f32 *d, f32 x, f32 y, f32 z) {
     d[1] = y;
     d[2] = z;
 }
-void func_001E1BC8(s32 arg0, EvtArea *arg1) {
+void EvtAreaSetDefault(s32 arg0, EvtArea *arg1) {
     EvtArea *o = &evtAreas->areas[arg0];
 
     o->state = 1;

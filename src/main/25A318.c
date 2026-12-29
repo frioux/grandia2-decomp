@@ -26,6 +26,6 @@ void njMemCopy8(void *d, void *s, s32 n) {
     memcpy(d, s, n << 3);
 }
 
-void func_0025A348(void *d, void *s, s32 n) {
+void njMemCopySQ(void *d, void *s, s32 n) {
     memcpy(d, s, n << 5);
 }

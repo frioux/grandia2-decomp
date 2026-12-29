@@ -36,10 +36,10 @@ typedef struct GphModel {
     f32 blend;
 } GphModel;
 
-struct GphPart *func_00216C98(struct GphModel *, s32);
+struct GphPart *ChrModelFindPart(struct GphModel *, s32);
 struct OccCond;
 struct OccEntry;
-struct GphModel *func_0020DD80(s32);
+struct GphModel *FldObjGet(s32);
 void SndPlay(s32, s32);
 void OccEnd(struct OccEntry *);
 void OccPartPairForwardStart(struct OccEntry *);
@@ -152,7 +152,7 @@ static inline GphPart *OccFindPart(GphModel *m, s32 id) {
     if (id == 0) {
         return 0;
     }
-    return func_00216C98(m, id);
+    return ChrModelFindPart(m, id);
 }
 
 void OccPartPairForwardStart(OccEntry *o) {
@@ -162,7 +162,7 @@ void OccPartPairForwardStart(OccEntry *o) {
     u16 a;
     s32 n;
 
-    r = func_0020DD80(((OccPartPair *)((u8 *)(o) + 0x20))->id);
+    r = FldObjGet(((OccPartPair *)((u8 *)(o) + 0x20))->id);
     if (r == 0 || OccFindPart(r, s->part[0]) == 0) {
         OccEnd(o);
     } else {

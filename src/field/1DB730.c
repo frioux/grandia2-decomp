@@ -2,7 +2,7 @@
 
 extern u32 *chrTenantAreas;
 
-s32 func_001DB730(u32 arg0) {
+s32 ChrTenantAreaSetUsed(u32 arg0) {
     if (arg0 >= 0x9EU) {
         *chrTenantAreas = 0x9D;
         return 0;

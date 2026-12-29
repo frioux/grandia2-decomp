@@ -1,6 +1,6 @@
 #include "common.h"
 
-void func_001F2A30(void *arg0, void *arg1) {
+void EvtAreaSetPosOccs(void *arg0, void *arg1) {
     f32 temp_f0;
     f32 temp_f1;
     f32 temp_f2;

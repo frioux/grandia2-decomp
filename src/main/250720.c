@@ -1,17 +1,17 @@
 #include "common.h"
 
 extern char D_002E6218[];
-extern void func_00251428(char *);
+extern void vmsLcdUpdate(char *);
 
-void func_00250720(void) {
-    func_00251428(D_002E6218);
+void vmsLcdUpdateBoot(void) {
+    vmsLcdUpdate(D_002E6218);
 }
 
 void func_00250730(void) {
 }
 
-extern volatile s32 D_002AF38C;
+extern volatile s32 sysBootVsyncCount;
 
-void func_00250738(void) {
-    D_002AF38C++;
+void sysBootVsyncHandler(void) {
+    sysBootVsyncCount++;
 }

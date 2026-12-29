@@ -28,7 +28,7 @@ void func_001189D8(Node001189D8 *node) {
             }
         }
         (*((void (**)(void)) njPushMatrixExSlot))();
-        (*((void (**)(s32, Node001189D8 *, s32)) func_00257450Slot))(0, node, 0);
+        (*((void (**)(s32, Node001189D8 *, s32)) njCnkMotionTransformXYZSlot))(0, node, 0);
         if ((node->model != 0) && (!(node->flags & 8))) {
             (*((void (**)(void *)) njCnkEasyMultiDrawModelSlot))(node->model);
         }

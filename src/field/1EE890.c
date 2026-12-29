@@ -36,10 +36,10 @@ typedef struct GphModel {
     f32 blend;
 } GphModel;
 
-struct GphPart *func_00216C98(struct GphModel *, s32);
+struct GphPart *ChrModelFindPart(struct GphModel *, s32);
 struct OccCond;
 struct OccEntry;
-struct GphModel *func_0020DD80(s32);
+struct GphModel *FldObjGet(s32);
 void OccObjParamForward(struct OccEntry *);
 
 typedef f32 FVECTOR[3];
@@ -159,27 +159,27 @@ void OccObjParamForward(OccEntry *o) {
         switch (s->op) {
         case 0:
             for (i = 0; i <= s->last; i++) {
-                GphModel *e = func_0020DD80(s->id + i);
+                GphModel *e = FldObjGet(s->id + i);
                 if (e != ((void *)0)) {
                     e->cullSphere[3] = s->value;
                 }
             }
             break;
         case 1: {
-            GphModel *e = func_0020DD80((( OccObjParam *)((u8 *)(o) + 0x20))->id);
+            GphModel *e = FldObjGet((( OccObjParam *)((u8 *)(o) + 0x20))->id);
             if (o->timer == 0) {
                 e->cullSphere[3] = s->saved;
             }
             break;
         }
         case 2: {
-            GphModel *e = func_0020DD80((( OccObjParam *)((u8 *)(o) + 0x20))->id);
+            GphModel *e = FldObjGet((( OccObjParam *)((u8 *)(o) + 0x20))->id);
             occObjParamSlots[s->slot] = e->cullSphere[3];
             e->cullSphere[3] = s->value;
             break;
         }
         case 3: {
-            GphModel *e = func_0020DD80((( OccObjParam *)((u8 *)(o) + 0x20))->id);
+            GphModel *e = FldObjGet((( OccObjParam *)((u8 *)(o) + 0x20))->id);
             e->cullSphere[3] = occObjParamSlots[s->slot];
             break;
         }
@@ -188,16 +188,16 @@ void OccObjParamForward(OccEntry *o) {
     case 1:
         if (s->part == 0) {
             for (j = 0; j <= s->last; j++) {
-                m = func_0020DD80(s->id + j);
+                m = FldObjGet(s->id + j);
                 if (m != ((void *)0)) {
                     func_0021C900(m, s->unk14);
                 }
             }
         } else {
-            m = func_0020DD80((( OccObjParam *)((u8 *)(o) + 0x20))->id);
+            m = FldObjGet((( OccObjParam *)((u8 *)(o) + 0x20))->id);
             if (m != ((void *)0)) {
                 for (j = 0; j <= s->last; j++) {
-                    GphPart *n = func_00216C98(m, s->part + j);
+                    GphPart *n = ChrModelFindPart(m, s->part + j);
                     if (n != ((void *)0)) {
                         if (s->unk14 == 0) {
                             n->gsFlags = (s16)n->gsFlags & ~1;
@@ -211,7 +211,7 @@ void OccObjParamForward(OccEntry *o) {
         break;
     case 2:
         for (j = 0; j <= s->last; j++) {
-            GphModel *e = func_0020DD80(s->id + j);
+            GphModel *e = FldObjGet(s->id + j);
             if (e != ((void *)0)) {
                 if (s->unk14 == 0) {
                     e->drawFlags &= ~2;

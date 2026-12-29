@@ -14,7 +14,7 @@ f32 InvSqrt(f32 x);  /* 1 / sqrt */
 
 
 
-void func_0021C5F0(f32 *r, f32 *a) {
+void VecCopyClip(f32 *r, f32 *a) {
     *r++ = *a++;
     r[0] = a[0];
     r[1] = a[1];

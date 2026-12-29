@@ -38,8 +38,8 @@ void func_013511D0(s32 a0) {
     v30 = (v4 + 72);
     njSetTexture(M(s32, v4, 0xc));
     njCnkSetGaMultiAmbient(0.5f, 0.5f, 0.5f);
-    func_0025DD90(0);
-    func_0025DE00();
+    njCnkSetGaMultiLightNum(0);
+    njCnkSetGaMultiLightMatrices();
     v34 = 0;
     for (; v34 < 5; v34 = (v34 + 1), v30 = (v30 + 8)) {
         if (*(s32 *)v30 <= 0) continue;
@@ -52,8 +52,8 @@ void func_013511D0(s32 a0) {
         if (*(s32 *)v30 <= 0) continue;
         v38 = (M(f32, v30, 0x4) * 0.5f);
         njCnkSetGaMultiAmbient(v38, v38, v38);
-        func_0025DD90(0);
-        func_0025DE00();
+        njCnkSetGaMultiLightNum(0);
+        njCnkSetGaMultiLightMatrices();
         njCnkGaMultiDrawObject(((struct { u8 pad[40]; struct { s32 a; } e[1]; } *)v4)->e[v34].a);
     }
     njFogEnable();

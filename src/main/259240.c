@@ -18,7 +18,7 @@ void njGetLightMotion(void) {
 }
 
 extern void *njCurrentMatrix;
-extern void func_002694B8(void *, void *);
+extern void thMtxCopy(void *, void *);
 void njGetMatrix(void *a) {
-    func_002694B8(a, njCurrentMatrix);
+    thMtxCopy(a, njCurrentMatrix);
 }

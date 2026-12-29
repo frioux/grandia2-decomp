@@ -6,7 +6,7 @@ struct OccEntry;
 void FieldMapRequest(s32, s32);
 struct OccEntry *OccFindById(s32);
 s32 OccMapJumpRequest(s32, s32, s32);
-void func_001E4248(s16);
+void OccWakeById(s16);
 
 typedef struct OccSound {
     f32 pos[3];
@@ -122,6 +122,6 @@ s32 OccMapJumpRequest(s32 id, s32 mapNo, s32 entrance) {
     args = &o->params.mapJump;
     args->entrance = entrance;
     args->map = mapNo;
-    ((void (*)(s16, OccEntry *))func_001E4248)(id, o);
+    ((void (*)(s16, OccEntry *))OccWakeById)(id, o);
     return 0;
 }

@@ -42,8 +42,8 @@ extern u8 gFieldMenuOpen;
 extern u16 gMsgNotedTimer; /* frames until the noted message is closed */
 extern u16 gMsgNotedId; /* that message's id */
 
-s32 func_002220D8(void);
-void func_00222518(f32 *a, f32 *b);
+s32 FogIsOn(void);
+void FadeGet(f32 *a, f32 *b);
 void MsgClose(void);
 void MsgFrameUpdate(void);
 void MsgFrameDraw(void);
@@ -69,10 +69,10 @@ extern s32 D_00236B10;
 extern char *D_00236B00[];
 extern s8 D_00239809;
 extern Hta *D_00245A18;
-extern s32 func_001E0B20(void);
-extern void func_001E0B30(s32);
-extern Hta *func_001E1B18(s32);
-extern void func_001E1C48(Hta *);
+extern s32 EvtAreaGetUse(void);
+extern void EvtAreaSetUse(s32);
+extern Hta *EvtAreaGet(s32);
+extern void EvtAreaDebugDraw(Hta *);
 
 void DebugHtaPage(void) {
     s32 i;
@@ -104,10 +104,10 @@ void DebugHtaPage(void) {
         case 1:
             D_00236B0C = D_00236B08;
             if (gFieldPad->pressed & 0xC0) {
-                if (func_001E0B20() != 0) {
-                    func_001E0B30(0);
+                if (EvtAreaGetUse() != 0) {
+                    EvtAreaSetUse(0);
                 } else {
-                    func_001E0B30(1);
+                    EvtAreaSetUse(1);
                 }
             }
             break;
@@ -125,35 +125,119 @@ void DebugHtaPage(void) {
             break;
         }
     }
-    njPrintC((D_00236B0C + 5) | 0x10000, STR_0023D958);
-    njPrint(0x20005, STR_0023D960, D_00236B00[D_00239809]);
-    njPrint(0x20006, STR_0023D970, D_00236B00[func_001E0B20()]);
-    njPrint(0x20007, STR_0023D980, D_00236B10);
+    DebugPuts((D_00236B0C + 5) | 0x10000, STR_0023D958);
+    DebugPrintf(0x20005, STR_0023D960, D_00236B00[D_00239809]);
+    DebugPrintf(0x20006, STR_0023D970, D_00236B00[EvtAreaGetUse()]);
+    DebugPrintf(0x20007, STR_0023D980, D_00236B10);
     for (i = 0; i < 3; i++) {
-        D_00245A18 = func_001E1B18(D_00236B10 + i);
+        D_00245A18 = EvtAreaGet(D_00236B10 + i);
         if (D_00245A18 != 0) {
             s32 column = (i * 13 + 2) << 16;
             f32 x, y, z;
 
-            njPrint(column | 9, STR_0023D988, D_00245A18->unk2);
-            njPrint(column | 0xA, STR_0023D998, D_00245A18->unk4);
-            njPrint(column | 0xB, STR_0023D9A8, D_00245A18->unk5);
-            njPrint(column | 0xC, STR_0023D9B8, D_00245A18->unk6);
-            njPrint(column | 0xD, STR_0023D9C8, D_00245A18->unk7);
-            njPrint(column | 0xE, STR_0023D9D8, D_00245A18->unk8);
-            njPrint(column | 0xF, STR_0023D9E8, D_00245A18->unk9);
-            njPrint(column | 0x10, STR_0023D9F8, D_00245A18->unkA);
-            njPrint(column | 0x11, STR_0023DA08, D_00245A18->unkB);
-            njPrintC(column | 0x12, STR_0023DA18);
+            DebugPrintf(column | 9, STR_0023D988, D_00245A18->unk2);
+            DebugPrintf(column | 0xA, STR_0023D998, D_00245A18->unk4);
+            DebugPrintf(column | 0xB, STR_0023D9A8, D_00245A18->unk5);
+            DebugPrintf(column | 0xC, STR_0023D9B8, D_00245A18->unk6);
+            DebugPrintf(column | 0xD, STR_0023D9C8, D_00245A18->unk7);
+            DebugPrintf(column | 0xE, STR_0023D9D8, D_00245A18->unk8);
+            DebugPrintf(column | 0xF, STR_0023D9E8, D_00245A18->unk9);
+            DebugPrintf(column | 0x10, STR_0023D9F8, D_00245A18->unkA);
+            DebugPrintf(column | 0x11, STR_0023DA08, D_00245A18->unkB);
+            DebugPuts(column | 0x12, STR_0023DA18);
             x = D_00245A18->x;
             y = D_00245A18->y;
             z = D_00245A18->z;
-            njPrint(column | 0x13, STR_0023DA20, x);
-            njPrint(column | 0x14, STR_0023DA30, y);
-            njPrint(column | 0x15, STR_0023DA40, z);
+            DebugPrintf(column | 0x13, STR_0023DA20, x);
+            DebugPrintf(column | 0x14, STR_0023DA30, y);
+            DebugPrintf(column | 0x15, STR_0023DA40, z);
             if (i == 0) {
-                func_001E1C48(D_00245A18);
+                EvtAreaDebugDraw(D_00245A18);
             }
         }
+    }
+}
+
+extern s32 gDebugMemoryAddress; /* address shown, within the low 16 MB */
+extern s32 gDebugMemoryDigit;   /* digit being changed */
+extern char *gDebugMemoryText;
+extern char *gFieldWorkBuffer; /* drawing work memory */
+
+const char gDebugMemoryHeads[] = STR_0023DA50;
+
+#define LINES 24
+#define LINE_SIZE 0x680
+
+/* "MEMORY": a hex and character dump, 24 lines of 8 bytes. The address is the
+ * Dreamcast's main RAM. */
+void DebugMemoryPage(void) {
+    u8 *p;
+    s32 i;
+    s32 step;
+    char *s;
+    s32 address;
+
+    gDebugMemoryText = gFieldWorkBuffer;
+    DebugPuts(0xA0002, STR_0023DA70);
+    if (gFieldPad->held & 0x200) {
+        if (gFieldPad->pressed & 0x40) {
+            gDebugMemoryDigit -= 1;
+        }
+        if (gFieldPad->pressed & 0x80) {
+            gDebugMemoryDigit += 1;
+        }
+        if (gDebugMemoryDigit >= 5) {
+            gDebugMemoryDigit = 0;
+        }
+        if (gDebugMemoryDigit < 0) {
+            gDebugMemoryDigit = 4;
+        }
+        step = 0;
+        if (gFieldPad->pressed & 0x10) {
+            step = 1;
+        }
+        if (gFieldPad->pressed & 0x20) {
+            step = -1;
+        }
+        gDebugMemoryAddress += (0x10 << ((4 - gDebugMemoryDigit) * 4)) * step;
+    }
+    gDebugMemoryAddress &= 0xFFFFFF;
+    p = (u8 *)(gDebugMemoryAddress | 0x8C000000);
+    for (i = 0; i < LINES; i++) {
+        s32 j;
+
+        s = gDebugMemoryText + i * LINE_SIZE;
+        for (j = 0; j < 8; j++) {
+            s8 byte = p[j];
+            s32 digit = byte >> 4 & 0xF;
+
+            *s++ = ' ';
+            if (digit >= 10) {
+                *s = digit + 'A' - 10;
+            } else {
+                *s = digit + '0';
+            }
+            s++;
+            digit = byte & 0xF;
+            if (digit >= 10) {
+                *s = digit + 'A' - 10;
+            } else {
+                *s = digit + '0';
+            }
+            s++;
+        }
+        *s++ = ' ';
+        for (j = 0; j < 8; j++) {
+            *s++ = *p++;
+        }
+        *s = 0;
+    }
+    DebugPuts(((gDebugMemoryDigit + 0xB) << 16) | 3, STR_0023DA78);
+    DebugPrintf(0x20004, STR_0023DA80, gDebugMemoryAddress);
+    DebugPuts(0x10006, gDebugMemoryHeads);
+    for (i = 0; i < LINES; i++) {
+        address = gDebugMemoryAddress;
+        s = gDebugMemoryText;
+        DebugPrintf((i + 7) | 0x10000, STR_0023DA90, address + i * 8, s + i * LINE_SIZE);
     }
 }

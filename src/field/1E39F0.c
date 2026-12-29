@@ -3,7 +3,7 @@
 extern s32 FldMemAlloc(s32);
 extern void *occTable[];
 
-void func_001E39F0(s32 arg0) {
+void OccAlloc(s32 arg0) {
     s32 temp_v0;
     *((s32 *) (((u8 *) occTable[0]) + 0)) = arg0;
     if (arg0 != 0) {

@@ -1,6 +1,6 @@
 #include "common.h"
 
-s32 func_00250FC0(const char *src, char *dst, s32 *pos) {
+s32 sysIniReadLine(const char *src, char *dst, s32 *pos) {
     s32 result = 0;
     s32 i = 0;
 

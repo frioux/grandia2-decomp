@@ -6,9 +6,9 @@ typedef struct {
 } S23B140;
 
 extern S23B140 *D_0023B140;
-extern void func_0021E7F8(S23B140 *);
+extern void PartTexInit(S23B140 *);
 
-void *func_0021E798(u32 memory) {
+void *PartTexAlloc(u32 memory) {
     u32 p = memory;
     S23B140 *t;
 
@@ -17,6 +17,6 @@ void *func_0021E798(u32 memory) {
     D_0023B140 = t;
     p += sizeof(S23B140);
     t->count = 20;
-    func_0021E7F8(t);
+    PartTexInit(t);
     return (void *) p;
 }

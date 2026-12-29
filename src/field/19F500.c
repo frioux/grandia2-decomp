@@ -22,7 +22,6 @@ void TextUploadRect(Box *box);
 void FontDrawGlyph(u16 code, s32 stride, s32 x, s32 y);
 
 u8 *TextDrawPage(Box *box, s32 small) {
-    int three;
     u16 code;
     s32 left;
     s32 right;
@@ -57,13 +56,12 @@ u8 *TextDrawPage(Box *box, s32 small) {
         if (gWin.x != 0) {
             gWin.x -= left;
         }
-        three = 3; /* a variable: the codegen depends on it */
         FontDrawGlyph(code, 0x200, gWin.x + box->x, gWin.line * 0xC);
         gMsgWideFont = FontIsHalfWidth(code);
         if (gMsgWideFont == 0) {
-            gWin.x = (u32)(left + right + 3) >= 0x1A ? gWin.x + 0x18 : gWin.x + ((u16)left + (u16)right) + three;
+            gWin.x = (u32)(left + right + 3) >= 0x1A ? gWin.x + 0x18 : gWin.x + 3 + (left + right);
         } else {
-            gWin.x = (u32)(left + right + three) >= 0xE ? gWin.x + 0xE : gWin.x + ((u16)left + (u16)right) + three;
+            gWin.x = (u32)(left + right + 3) >= 0xE ? gWin.x + 0xE : gWin.x + 3 + (left + right);
         }
         if (*p == 0x1F) {
             p++;

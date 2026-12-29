@@ -1,6 +1,6 @@
 #include "common.h"
 
-extern void func_0026D498(u16, u8 *, u8 *, u8 *, u8 *, u16);
+extern void pvrUnpackColor16(u16, u8 *, u8 *, u8 *, u8 *, u16);
 extern void scePrintf(char *, ...);
 extern char D_003FE190[];
 
@@ -39,7 +39,7 @@ s32 pvpConv(void *src, u16 format, u16 count, u32 *out) {
             case 0:
             case 1:
             case 2:
-                func_0026D498(src16[i], &c[0], &c[1], &c[2], &c[3], format);
+                pvrUnpackColor16(src16[i], &c[0], &c[1], &c[2], &c[3], format);
                 out[j] = ((c[3] << 24) | (c[1] << 8)) | (c[0] | (c[2] << 16));
                 break;
             case 6: {

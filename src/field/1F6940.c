@@ -23,7 +23,7 @@ extern CharacterPool *fldMoveCmdPool;
 extern u16 fldMoveCmdNextId;
 
 /* takes a free slot of the pool and gives the character the next id */
-Character *func_001F6940(void) {
+Character *FldMoveCmdAlloc(void) {
     s32 i;
 
     for (i = 0; i < fldMoveCmdPool->capacity; i++) {

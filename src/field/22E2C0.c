@@ -1,6 +1,6 @@
 #include "common.h"
 
-void func_0022E2C0(f32 *v, f32 s) {
+void VecScaleDirMiniGameDraw(f32 *v, f32 s) {
     *v++ *= s;
     *v++ *= s;
     *v *= s;

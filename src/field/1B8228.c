@@ -1,6 +1,6 @@
 #include "common.h"
 
-extern u16 D_00236CC0;
+extern u16 gMsgState;
 extern u16 *evtMsgTileGrid;
 extern s8 D_00237408[];
 extern s8 evtMsgTilePieceTable[];
@@ -46,7 +46,7 @@ void EvtMsgTilePut(s32 x, s32 y, u16 kind) {
     u16 w;
     s32 hi;
 
-    hi = ((D_00236CC0 & 0xF000) == 0xE000) ? 0x40 : 0;
+    hi = ((gMsgState & 0xF000) == 0xE000) ? 0x40 : 0;
     c = evtMsgTileGrid[y * 40 + x];
     if (c >= 0x21) c = 0x21;
     c = D_00237408[c];
@@ -137,11 +137,11 @@ void EvtMsgTilePut(s32 x, s32 y, u16 kind) {
     } else {
         s0 = evtMsgTilePieceTable[s0];
     }
-    w = D_00236CC0 & 0xF000;
+    w = gMsgState & 0xF000;
     if (w == 0xE000) {
         up = evtMsgTileGrid[y * 40 + x - 40];
         left = evtMsgTileGrid[y * 40 + x - 1];
-        if ((D_00236CC0 & 0xF000) == w && s0 != 0 && s0 != 0x60) {
+        if ((gMsgState & 0xF000) == w && s0 != 0 && s0 != 0x60) {
             up -= 0x40;
             left -= 0x40;
         }

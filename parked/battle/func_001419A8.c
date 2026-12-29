@@ -155,7 +155,7 @@ extern void func_0010BD78(s32, s32, Rect *, Uv *, f32);
 extern void func_00118B08(Scale *, Glyph *, f32, f32, f32);
 
 #define Texture (*(void (**)(void *))njSetTextureSlot)
-#define DrawBanner (*(void (**)(Banner *))func_00258810Slot)
+#define DrawBanner (*(void (**)(Banner *))njDrawQuadTextureExSlot)
 #define DrawRect (*(void (**)(Rect *, f32))njDrawQuadTextureSlot)
 #define SCALE 0.625f
 

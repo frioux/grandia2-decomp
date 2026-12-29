@@ -67,9 +67,9 @@ extern s32 D_002394D8[];
 extern s32 D_002394E8[];
 
 AreaChr *ChrTenantGet(s32);
-Area *func_001E1B18(s32);
+Area *EvtAreaGet(s32);
 void EvtAreaSetCount(s32);
-AreaModel *func_0020DD80(s32);
+AreaModel *FldObjGet(s32);
 
 /* Sets the areas up from the map's list of them. */
 void EvtAreaLoad(AreaSrc *src, s32 n) {
@@ -79,7 +79,7 @@ void EvtAreaLoad(AreaSrc *src, s32 n) {
     EvtAreaSetCount(n);
     for (i = 0; i < n; i++) {
         AreaSrc *s = &src[i];
-        Area *o = func_001E1B18(i);
+        Area *o = EvtAreaGet(i);
         o->id = i;
         o->kind = 0x10;
         o->state = 0;
@@ -93,7 +93,7 @@ void EvtAreaLoad(AreaSrc *src, s32 n) {
                 o->link = 0;
                 break;
             case 1:
-                o->link = func_0020DD80(s->linkId);
+                o->link = FldObjGet(s->linkId);
                 break;
             case 2:
                 o->link = ChrTenantGet(s->linkId)->model;

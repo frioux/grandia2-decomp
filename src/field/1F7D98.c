@@ -1,12 +1,12 @@
 #include "common.h"
 
-extern void *func_001F6940();
-extern void func_001F6AF8(void *);
+extern void *FldMoveCmdAlloc();
+extern void FldMoveCmdGlobalAppend(void *);
 
-s16 func_001F7D98(s32 arg0, s32 arg1, s32 arg2, f32 fparg0, f32 fparg1) {
+s16 FldMoveCmdGlobalAdd41(s32 arg0, s32 arg1, s32 arg2, f32 fparg0, f32 fparg1) {
     void *temp_v0;
     void *temp_v0_2;
-    temp_v0 = func_001F6940();
+    temp_v0 = FldMoveCmdAlloc();
     *((s8 *) (((u8 *) temp_v0) + 2)) = 4;
     temp_v0_2 = temp_v0 + 0xC;
     *((s8 *) (((u8 *) temp_v0) + 3)) = 1;
@@ -17,14 +17,14 @@ s16 func_001F7D98(s32 arg0, s32 arg1, s32 arg2, f32 fparg0, f32 fparg1) {
     *((f32 *) (((u8 *) temp_v0_2) + 0xC)) = fparg1;
     *((s32 *) (((u8 *) temp_v0_2) + 4)) = arg1;
     *((s16 *) (((u8 *) temp_v0_2) + 0x10)) = arg2;
-    func_001F6AF8(temp_v0);
+    FldMoveCmdGlobalAppend(temp_v0);
     return *((s16 *) (((u8 *) temp_v0) + 0));
 }
 
-s16 func_001F7E38(s32 arg0, s32 arg1, s32 arg2, f32 fparg0, f32 fparg1) {
+s16 FldMoveCmdGlobalAdd42(s32 arg0, s32 arg1, s32 arg2, f32 fparg0, f32 fparg1) {
     void *temp_v0;
     void *temp_v0_2;
-    temp_v0 = func_001F6940();
+    temp_v0 = FldMoveCmdAlloc();
     *((s8 *) (((u8 *) temp_v0) + 2)) = 4;
     temp_v0_2 = temp_v0 + 0xC;
     *((s8 *) (((u8 *) temp_v0) + 3)) = 2;
@@ -35,6 +35,6 @@ s16 func_001F7E38(s32 arg0, s32 arg1, s32 arg2, f32 fparg0, f32 fparg1) {
     *((f32 *) (((u8 *) temp_v0_2) + 0xC)) = fparg1;
     *((s32 *) (((u8 *) temp_v0_2) + 4)) = arg1;
     *((s16 *) (((u8 *) temp_v0_2) + 0x10)) = arg2;
-    func_001F6AF8(temp_v0);
+    FldMoveCmdGlobalAppend(temp_v0);
     return *((s16 *) (((u8 *) temp_v0) + 0));
 }

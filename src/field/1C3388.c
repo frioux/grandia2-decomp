@@ -12,7 +12,7 @@ static inline void SetWindow(MenuWindow *window, s32 width, s32 height, f32 x, f
 }
 
 /* finishes the windows' last slide, then starts one of the screen's slides */
-void func_001C3388(u32 preset) {
+void ShopWindowsPreset(u32 preset) {
     MovingWindow *panel = gMovingWindows;
     s32 i;
 

@@ -47,6 +47,6 @@ void func_01611D00(s32 a0) {
         M(s32, vC, 0x18) = v28;
         njSetTexture((v8 + 12));
         njSetTextureNum(0);
-        func_00258DE8((v8 + 20), 4, 1);
+        njDrawTexture3DH((v8 + 20), 4, 1);
     }
 }

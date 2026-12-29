@@ -143,8 +143,8 @@ typedef struct ChrEnemy {
 } ChrEnemy;
 
 Chr *ChrTenantGet(s16);
-ChrEnemy *func_0020D248(s16);
-ChrEnemy *func_001CEE38(s16);
+ChrEnemy *PartyGetMemberById(s16);
+ChrEnemy *PartyMemberGet(s16);
 
 void OccChrFlagsForward(u8 *arg0) {
     OccChrFlags *a = (OccChrFlags *)((u8 *)(arg0) + 0x20);
@@ -218,9 +218,9 @@ void OccChrFlagsForward(u8 *arg0) {
     case 1:
     case 2:
         if (a->target == 1) {
-            p = func_0020D248(a->id);
+            p = PartyGetMemberById(a->id);
         } else if (a->target == 2) {
-            p = func_001CEE38(a->id);
+            p = PartyMemberGet(a->id);
         } else {
             break;
         }

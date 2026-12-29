@@ -2,7 +2,7 @@
 #include "sd.h"
 /* G: 8 */
 
-extern s32 D_00401A44;
+extern s32 sndLastVblank;
 extern s32 vblankCount(void); /* vertical blanks since boot */
 extern void sdTick(void);
 
@@ -13,7 +13,7 @@ void sdUpdate(void) {
     s32 n;
 
     now = vblankCount();
-    n = now - D_00401A44;
+    n = now - sndLastVblank;
     if (n > 0) {
         i = n;
         do {
@@ -21,5 +21,5 @@ void sdUpdate(void) {
             sdTick();
         } while (i != 0);
     }
-    D_00401A44 = now;
+    sndLastVblank = now;
 }

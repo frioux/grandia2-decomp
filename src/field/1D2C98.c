@@ -1,18 +1,18 @@
 #include "common.h"
 
-void func_001D2C98(void *arg0, void *arg1) {
+void ObjSetAngleTenant(void *arg0, void *arg1) {
     *(s32 *)((u8 *)(arg0) + 0x14) = (s32) *(s32 *)((u8 *)(arg1) + 0);
     *(s32 *)((u8 *)(arg0) + 0x18) = (s32) *(s32 *)((u8 *)(arg1) + 4);
     *(s32 *)((u8 *)(arg0) + 0x1C) = (s32) *(s32 *)((u8 *)(arg1) + 8);
 }
 
-void func_001D2CB8(void *arg0, void *arg1) {
+void ObjSetScaleTenant(void *arg0, void *arg1) {
     *(f32 *)((u8 *)(arg0) + 0x20) = (f32) *(f32 *)((u8 *)(arg1) + 0);
     *(f32 *)((u8 *)(arg0) + 0x24) = (f32) *(f32 *)((u8 *)(arg1) + 4);
     *(f32 *)((u8 *)(arg0) + 0x28) = (f32) *(f32 *)((u8 *)(arg1) + 8);
 }
 
-void func_001D2CD8(void *arg0, f32 fparg0, f32 fparg1, f32 fparg2) {
+void ObjSetScaleXYZTenant(void *arg0, f32 fparg0, f32 fparg1, f32 fparg2) {
     *((f32 *) (((u8 *) arg0) + 0x20)) = fparg0;
     *((f32 *) (((u8 *) arg0) + 0x24)) = fparg1;
     *((f32 *) (((u8 *) arg0) + 0x28)) = fparg2;

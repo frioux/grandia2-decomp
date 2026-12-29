@@ -1,4 +1,4 @@
-/* Parked: score 385. The order of the stores that reset the menu's state. */
+/* Parked: score 355. The order of the stores that reset the menu's state. */
 #include "common.h"
 #include "slots.h"
 
@@ -67,11 +67,11 @@ void func_0010E3F0(void) {
                 btlDebugColumn[3] = 0;
                 btlDebugColumn[2] = 0;
                 btlDebugColumn[1] = 0;
-                btlDebugItem = 0;
-                btlDebugUnit = 0;
-                btlDebugCursor = 0;
                 btlDebugColumn[0] = 0;
+                btlDebugUnit = 0;
                 btlFlags = mode << shift;
+                btlDebugCursor = 0;
+                btlDebugItem = 0;
             }
         }
     } else
@@ -114,9 +114,9 @@ void func_0010E3F0(void) {
         func_0025F2C8(&heap[0], &heap[1]);
         ((s32 (*)(s32, const char *, ...)) (*((s32 *) 0x100810)))(0x16000A, D_00166438, heap[0]);
         ((s32 (*)(s32, const char *, ...)) (*((s32 *) 0x100810)))(0x16000B, D_00166448, heap[1]);
-        ((s32 (*)(s32, const char *, ...)) (*((s32 *) 0x100810)))(0x16000C, D_00166458, func_00256D48(0));
+        ((s32 (*)(s32, const char *, ...)) (*((s32 *) 0x100810)))(0x16000C, D_00166458, njCalcTexture(0));
         asm("");
-        ((s32 (*)(s32, const char *, ...)) (*((s32 *) 0x100810)))(0x16000D, D_00166448, func_00256D48(1));
+        ((s32 (*)(s32, const char *, ...)) (*((s32 *) 0x100810)))(0x16000D, D_00166448, njCalcTexture(1));
         return;
     }
     switch (((s32) btlFlags) & 0xFF00) {

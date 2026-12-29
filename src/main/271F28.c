@@ -5,18 +5,18 @@ typedef struct {
     s32 unk4;
     s32 unk8;
 } E;
-extern s32 D_003E98F0[];
-extern E D_DBBEA0[];
+extern s32 thPaletteBankLoaded[];
+extern E thTexBuffers[];
 
-void func_00271F28(void) {
+void thTexBufferInit(void) {
     s32 i;
 
     for (i = 0; i < 64; i++) {
-        D_003E98F0[i] = 0;
+        thPaletteBankLoaded[i] = 0;
     }
     for (i = 0; i < 0x14F; i++) {
-        D_DBBEA0[i].id = -1;
-        D_DBBEA0[i].unk4 = 0;
-        D_DBBEA0[i].unk8 = 0;
+        thTexBuffers[i].id = -1;
+        thTexBuffers[i].unk4 = 0;
+        thTexBuffers[i].unk8 = 0;
     }
 }

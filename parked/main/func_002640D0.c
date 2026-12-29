@@ -1,17 +1,17 @@
-/* score 1485: register choice for the packet and the order of the constant stores. */
+/* score 1435: register choice for the packet and the order of the constant stores. */
 #include "common.h"
 
 typedef struct  {
     u8 unk0[0x18];
     s32 flags;
 } Sprite;
-extern u64 D_00820F80[];
+extern u64 thPacketBuffer[];
 extern void th_alphablend(void *);
-extern u64 func_0025FF88(s32);
-extern void func_002610E8();
+extern u64 func_0025FF88();
+extern void vifDirectSend();
 
-void func_002640D0(s32 *mode, Sprite *sprite, s32 half) {
-    u64 *packet = D_00820F80;
+void thEntrySendGsState(s32 *mode, Sprite *sprite, s32 half) {
+    u64 *packet = thPacketBuffer;
     u32 *color = (u32 *) (packet + 4);
     s32 count;
     u64 blend;
@@ -41,14 +41,14 @@ void func_002640D0(s32 *mode, Sprite *sprite, s32 half) {
     } else {
         blend = 0;
     }
-    if ((*mode) & 0x80) {
+    temp_new = (*mode) & 0x100;
+    if ((*mode) & 0x100) {
         blend = 0;
     }
-    temp_new = (*mode) & 0x100;
     if (temp_new) {
         blend = 1;
     }
     packet[(count * 2) + 1] = 0x4E;
-    packet[count * 2] = (func_0025FF88(1) | (blend << 32)) | 0x3A000000;
-    func_002610E8(packet, count + 1, count);
+    packet[count * 2] = (func_0025FF88() | (blend << 32)) | 0x3A000000;
+    vifDirectSend(packet, count + 1, count);
 }

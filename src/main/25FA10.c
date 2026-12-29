@@ -14,31 +14,31 @@ void func_0025FA10(A **p) {
     *p = q;
 }
 
-extern volatile s32 D_0040FF60;
-extern volatile s32 D_0040FF64;
-extern volatile s32 D_0040FF68;
+extern volatile s32 gsVblankCount;
+extern volatile s32 gsVblankSinceSwap;
+extern volatile s32 gsDisplayField;
 extern volatile s32 D_002E70C8;
 extern s32 D_002E70CC;
-extern s32 D_002E70D4;
+extern s32 gsFrameCount;
 extern u8 gsDoubleBuffer[];
 extern u8 gsDoubleBuffer2[];
 
 s32 SleepThread(void);
-s32 func_00260F98(s32, s32);
+s32 dmaSync(s32, s32);
 void func_00285A20(void *, s32);
-s32 func_00260D00(void);
+s32 vifPacketSend(void);
 
 /* the thread that swaps the display buffers */
-void func_0025FA38(void) {
+void gsSwapThread(void) {
     for (;;) {
         s32 i;
         SleepThread();
-        D_0040FF68 = D_002E70D4 & 1;
-        if (func_00260F98(1, 0)) {
-            D_0040FF64 = 0;
-            while (func_00260F98(1, 0)) {
-                while (D_0040FF64 == 0) {
-                    for (i = 0; (i < 10) && (D_0040FF64 == 0); i++) {
+        gsDisplayField = gsFrameCount & 1;
+        if (dmaSync(1, 0)) {
+            gsVblankSinceSwap = 0;
+            while (dmaSync(1, 0)) {
+                while (gsVblankSinceSwap == 0) {
+                    for (i = 0; (i < 10) && (gsVblankSinceSwap == 0); i++) {
                     }
                 }
             }
@@ -47,17 +47,17 @@ void func_0025FA38(void) {
             func_00285A20(gsDoubleBuffer, 0);
             func_00285A20(gsDoubleBuffer2, 0);
         } else {
-            func_00285A20(gsDoubleBuffer, D_0040FF68);
+            func_00285A20(gsDoubleBuffer, gsDisplayField);
         }
-        func_00260D00();
-        D_002E70CC = D_002E70D4;
+        vifPacketSend();
+        D_002E70CC = gsFrameCount;
     }
 }
 
 /* the vblank handler that wakes it */
-s32 func_0025FB68(void) {
-    D_0040FF60++;
-    D_0040FF64++;
+s32 gsVblankHandler(void) {
+    gsVblankCount++;
+    gsVblankSinceSwap++;
     asm volatile("sync; ei");
     return 0;
 }

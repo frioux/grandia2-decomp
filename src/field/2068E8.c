@@ -6,16 +6,16 @@ typedef struct  {
 } Save;
 extern s8 D_002396D8;
 extern s8 D_002396F1;
-extern s8 D_002397FD;
+extern s8 gDebugEnabled;
 extern s8 D_00239800;
-extern s8 D_00239808;
+extern s8 gPerfShow;
 extern Save *gSaveData;
 extern s32 D_0023A3A4;
 extern s8 D_002473F0[];
 extern void func_001F5AF0(s32);
 extern void func_00206CA8(void);
 extern void EvtSystemFlagSet(s32, s32, s32);
-extern void func_0021A548(volatile unsigned short);
+extern void ProfileSetOn(volatile unsigned short);
 
 void func_002068E8(void) {
     s32 i;
@@ -29,16 +29,16 @@ void func_002068E8(void) {
     func_00206CA8();
     if (D_002396D8 == 0) {
         D_00239800 = 0;
-        D_00239808 = 0;
+        gPerfShow = 0;
         D_002396F1 = 1;
-        D_002397FD = 0;
-        func_0021A548(0);
+        gDebugEnabled = 0;
+        ProfileSetOn(0);
     }
     if (D_0023A3A4 & 0x10) {
-        D_002397FD = 0;
+        gDebugEnabled = 0;
     }
     EvtSystemFlagSet(0x19, 6, D_002396D8);
-    EvtSystemFlagSet(0x19, 7, D_002397FD);
+    EvtSystemFlagSet(0x19, 7, gDebugEnabled);
     if (!(D_0023A3A4 & 1)) {
         if (D_0023A3A4 & 0x10) {
             gSaveData->members = 0;

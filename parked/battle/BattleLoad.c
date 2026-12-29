@@ -175,7 +175,7 @@ void BattleLoad(void) {
 
                 for (i = 0; i < 5; i++, image++, texture++) {
                     (*(void (**)(void *, void *, s32, s32, s32))njSetTextureInfoSlot)(image, PackEntry(D_00161878, i + 1), 0, 0, 0);
-                    flags = func_00259FA8(&header, &magic, image->name);
+                    flags = njLoadPvrHeader(&header, &magic, image->name);
                     if (flags != 0) {
                         flags -= 2;
                         *flags |= 0x8000;
@@ -332,7 +332,7 @@ void BattleLoad(void) {
 
         for (i = 0; i < 0x2B; i++, image++, texture++) {
             (*(void (**)(void *, void *, s32, s32, s32))njSetTextureInfoSlot)(image, PackEntry(D_00161878, i), 0, 0, 0);
-            flags = func_00259FA8(&header, &magic, image->name);
+            flags = njLoadPvrHeader(&header, &magic, image->name);
             if (flags != 0) {
                 flags -= 2;
                 *flags |= 0x8000;

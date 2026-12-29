@@ -1,10 +1,10 @@
 #include "common.h"
 
 extern s32 njCurrentTextureNum;
-extern s32 func_002745D8(s32);
-extern void func_00267A20(s32, s32, s32, u64);
+extern s32 thTexListGetNum(s32);
+extern void thPolygon3DTextureHEntry(s32, s32, s32, u64);
 extern struct { u64 low : 7; u64 flag : 1; } njDrawFlags;
 
-void func_00258E60(s32 a, s32 b) {
-    func_00267A20(func_002745D8(njCurrentTextureNum), b, a, njDrawFlags.flag);
+void njDrawTexture3DHExSetData(s32 a, s32 b) {
+    thPolygon3DTextureHEntry(thTexListGetNum(njCurrentTextureNum), b, a, njDrawFlags.flag);
 }

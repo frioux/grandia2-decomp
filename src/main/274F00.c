@@ -53,7 +53,7 @@ extern s32 sndFsRootDirSize; /* and size */
 s32 fsReadPart(char *path, u8 *destination, s32 first, s32 sectors);
 s32 fsFind(char *path, FsInfo *info);
 
-s32 func_00274F00(void) {
+s32 iopGetStatus58(void) {
     return (s32)sndIopStatus + 0x58;
 }
 

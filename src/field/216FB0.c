@@ -18,7 +18,7 @@ typedef struct {
     S216FB0Set *set;
 } S216FB0Obj;
 
-s32 func_00216FB0(S216FB0Obj *arg0, s32 arg1) {
+s32 ChrModelGetMotion(S216FB0Obj *arg0, s32 arg1) {
     S216FB0 *t;
     s32 i;
 
@@ -33,7 +33,7 @@ s32 func_00216FB0(S216FB0Obj *arg0, s32 arg1) {
     return 0;
 }
 
-S216FB0 *func_00217028(S216FB0Obj *arg0, s32 arg1) {
+S216FB0 *ChrModelFindMotion(S216FB0Obj *arg0, s32 arg1) {
     S216FB0 *t;
     s32 i;
 

@@ -46,16 +46,16 @@ typedef struct {
     u8 pad68[4];
 } Member;
 
-extern Purse *D_0023A3A8;
+extern Purse *gMenuPartyChanges;
 extern Party *gSaveData;
 extern Member *gMembers;
 extern u16 gMenuPage;
-extern s32 D_0023739C;
-extern s32 D_002373A0[];
-extern s32 func_001C7298(s32 left);
-extern void func_001C9288(Member *member, s16 slot, s32 item, s16 level, s32 mode);
+extern s32 gMenuMemberCount;
+extern s32 gMenuMembers[];
+extern s32 Pow10Floor(s32 left);
+extern void MemberRecalcStats(Member *member, s16 slot, s32 item, s16 level, s32 mode);
 
-void func_001C72D0(s32 all) {
+void MenuApplyPartyChanges(s32 all) {
     Member copy;
     s32 list[8];
     Party *party = gSaveData;
@@ -65,78 +65,78 @@ void func_001C72D0(s32 all) {
     s32 n;
     Member *m;
     Gain *g;
-    if ((D_0023A3A8 == 0) || ((gMenuPage & 0xF000) == 0xE000)) {
+    if ((gMenuPartyChanges == 0) || ((gMenuPage & 0xF000) == 0xE000)) {
         return;
     }
     if (all) {
-        for (i = 0; i < D_0023739C; i++) {
-            D_0023A3A8->gain[D_002373A0[i]].shown = 0;
+        for (i = 0; i < gMenuMemberCount; i++) {
+            gMenuPartyChanges->gain[gMenuMembers[i]].shown = 0;
         }
     }
-    if (D_0023A3A8->flags == 0) {
+    if (gMenuPartyChanges->flags == 0) {
         return;
     }
     if (all) {
-        if (D_0023A3A8->gold != 0) {
-            party->gold += D_0023A3A8->gold;
-            D_0023A3A8->gold = 0;
+        if (gMenuPartyChanges->gold != 0) {
+            party->gold += gMenuPartyChanges->gold;
+            gMenuPartyChanges->gold = 0;
         }
-        if (D_0023A3A8->exp != 0) {
-            party->exp += D_0023A3A8->exp;
-            D_0023A3A8->exp = 0;
+        if (gMenuPartyChanges->exp != 0) {
+            party->exp += gMenuPartyChanges->exp;
+            gMenuPartyChanges->exp = 0;
         }
-        if (D_0023A3A8->points != 0) {
-            party->points += D_0023A3A8->points;
-            D_0023A3A8->points = 0;
+        if (gMenuPartyChanges->points != 0) {
+            party->points += gMenuPartyChanges->points;
+            gMenuPartyChanges->points = 0;
         }
     } else {
-        if (D_0023A3A8->gold != 0) {
-            n = func_001C7298((s32) __builtin_fabsf(D_0023A3A8->gold));
-            if (D_0023A3A8->gold > 0) {
+        if (gMenuPartyChanges->gold != 0) {
+            n = Pow10Floor((s32) __builtin_fabsf(gMenuPartyChanges->gold));
+            if (gMenuPartyChanges->gold > 0) {
                 party->gold += n;
-                D_0023A3A8->gold -= n;
+                gMenuPartyChanges->gold -= n;
             } else
-                if (D_0023A3A8->gold < 0) {
+                if (gMenuPartyChanges->gold < 0) {
                 party->gold -= n;
-                D_0023A3A8->gold += n;
+                gMenuPartyChanges->gold += n;
             }
         }
-        if (D_0023A3A8->exp != 0) {
-            n = func_001C7298((s32) __builtin_fabsf(D_0023A3A8->exp));
+        if (gMenuPartyChanges->exp != 0) {
+            n = Pow10Floor((s32) __builtin_fabsf(gMenuPartyChanges->exp));
             party->exp += n;
-            D_0023A3A8->exp -= n;
+            gMenuPartyChanges->exp -= n;
         }
-        if (D_0023A3A8->points != 0) {
-            n = func_001C7298((s32) __builtin_fabsf(D_0023A3A8->points));
+        if (gMenuPartyChanges->points != 0) {
+            n = Pow10Floor((s32) __builtin_fabsf(gMenuPartyChanges->points));
             party->points += n;
-            D_0023A3A8->points -= n;
+            gMenuPartyChanges->points -= n;
         }
     }
     if (party->gold > 9999999) {
         party->gold = 9999999;
-        D_0023A3A8->gold = 0;
+        gMenuPartyChanges->gold = 0;
     }
     if (party->exp > 99999) {
         party->exp = 99999;
-        D_0023A3A8->exp = 0;
+        gMenuPartyChanges->exp = 0;
     }
     if (party->points > 99999) {
         party->points = 99999;
-        D_0023A3A8->points = 0;
+        gMenuPartyChanges->points = 0;
     }
-    if (((D_0023A3A8->gold != 0) || (D_0023A3A8->exp != 0)) || (D_0023A3A8->points != 0)) {
-        D_0023A3A8->flags |= 0x80;
+    if (((gMenuPartyChanges->gold != 0) || (gMenuPartyChanges->exp != 0)) || (gMenuPartyChanges->points != 0)) {
+        gMenuPartyChanges->flags |= 0x80;
     } else {
-        D_0023A3A8->flags &= ~0x80;
+        gMenuPartyChanges->flags &= ~0x80;
     }
-    if (!(D_0023A3A8->flags & 0x7F)) {
+    if (!(gMenuPartyChanges->flags & 0x7F)) {
         return;
     }
-    count = D_0023739C;
-    for (i = 0; i < D_0023739C; i++) {
-        list[i] = D_002373A0[i];
-        if (D_002373A0[i] == 3) {
-            list[D_0023739C] = 6;
+    count = gMenuMemberCount;
+    for (i = 0; i < gMenuMemberCount; i++) {
+        list[i] = gMenuMembers[i];
+        if (gMenuMembers[i] == 3) {
+            list[gMenuMemberCount] = 6;
             count++;
         }
     }
@@ -144,7 +144,7 @@ void func_001C72D0(s32 all) {
         who = list[i];
         m = gMembers;
         m += who;
-        g = &D_0023A3A8->gain[who];
+        g = &gMenuPartyChanges->gain[who];
         if (all) {
             if (g->stat[0] != 0) {
                 m->stat[0] += g->stat[0];
@@ -196,66 +196,66 @@ void func_001C72D0(s32 all) {
                     g->mp = 0;
                 }
             }
-            D_0023A3A8->flags &= ~(1 << who);
+            gMenuPartyChanges->flags &= ~(1 << who);
         } else {
             if (g->stat[0] != 0) {
-                n = func_001C7298((s32) __builtin_fabsf(g->stat[0]));
+                n = Pow10Floor((s32) __builtin_fabsf(g->stat[0]));
                 m->stat[0] += n;
                 g->stat[0] -= n;
             }
             if (g->stat[1] != 0) {
-                n = func_001C7298((s32) __builtin_fabsf(g->stat[1]));
+                n = Pow10Floor((s32) __builtin_fabsf(g->stat[1]));
                 m->stat[1] += n;
                 g->stat[1] -= n;
             }
             if (g->stat[2] != 0) {
-                n = func_001C7298((s32) __builtin_fabsf(g->stat[2]));
+                n = Pow10Floor((s32) __builtin_fabsf(g->stat[2]));
                 m->stat[2] += n;
                 g->stat[2] -= n;
             }
             if (g->stat[3] != 0) {
-                n = func_001C7298((s32) __builtin_fabsf(g->stat[3]));
+                n = Pow10Floor((s32) __builtin_fabsf(g->stat[3]));
                 m->stat[3] += n;
                 g->stat[3] -= n;
             }
             if (g->stat[4] != 0) {
-                n = func_001C7298((s32) __builtin_fabsf(g->stat[4]));
+                n = Pow10Floor((s32) __builtin_fabsf(g->stat[4]));
                 m->stat[4] += n;
                 g->stat[4] -= n;
             }
             if (g->stat[5] != 0) {
-                n = func_001C7298((s32) __builtin_fabsf(g->stat[5]));
+                n = Pow10Floor((s32) __builtin_fabsf(g->stat[5]));
                 m->stat[5] += n;
                 g->stat[5] -= n;
             }
             if (g->maxHp != 0) {
-                n = func_001C7298((s32) __builtin_fabsf(g->maxHp));
+                n = Pow10Floor((s32) __builtin_fabsf(g->maxHp));
                 m->maxHp += n;
                 g->maxHp -= n;
             }
             if (g->maxSp != 0) {
-                n = func_001C7298((s32) __builtin_fabsf(g->maxSp));
+                n = Pow10Floor((s32) __builtin_fabsf(g->maxSp));
                 m->maxSp += n;
                 g->maxSp -= n;
             }
             if (g->maxMp != 0) {
-                n = func_001C7298((s32) __builtin_fabsf(g->maxMp));
+                n = Pow10Floor((s32) __builtin_fabsf(g->maxMp));
                 m->maxMp += n;
                 g->maxMp -= n;
             }
             if (!(m->flags & 0x80)) {
                 if (g->hp != 0) {
-                    n = func_001C7298((s32) __builtin_fabsf(g->hp));
+                    n = Pow10Floor((s32) __builtin_fabsf(g->hp));
                     m->hp += n;
                     g->hp -= n;
                 }
                 if (g->sp != 0) {
-                    n = func_001C7298((s32) __builtin_fabsf(g->sp));
+                    n = Pow10Floor((s32) __builtin_fabsf(g->sp));
                     m->sp += n;
                     g->sp -= n;
                 }
                 if (g->mp != 0) {
-                    n = func_001C7298((s32) __builtin_fabsf(g->mp));
+                    n = Pow10Floor((s32) __builtin_fabsf(g->mp));
                     m->mp += n;
                     g->mp -= n;
                 }
@@ -310,7 +310,7 @@ void func_001C72D0(s32 all) {
             g->mp = 0;
         }
         memcpy(&copy, m, sizeof(Member));
-        func_001C9288(&copy, 0, 0, 0, 3);
+        MemberRecalcStats(&copy, 0, 0, 0, 3);
         if (m->hp > copy.maxHp) {
             m->hp = copy.maxHp;
             g->hp = 0;
@@ -324,9 +324,9 @@ void func_001C72D0(s32 all) {
             g->mp = 0;
         }
         if ((((((((((((g->stat[0] != 0) || (g->stat[1] != 0)) || (g->stat[2] != 0)) || (g->stat[3] != 0)) || (g->stat[4] != 0)) || (g->stat[5] != 0)) || (g->maxHp != 0)) || (g->maxSp != 0)) || (g->maxMp != 0)) || (g->hp != 0)) || (g->sp != 0)) || (g->mp != 0)) {
-            D_0023A3A8->flags |= 1 << who;
+            gMenuPartyChanges->flags |= 1 << who;
         } else {
-            D_0023A3A8->flags &= ~(1 << who);
+            gMenuPartyChanges->flags &= ~(1 << who);
         }
     }
 }

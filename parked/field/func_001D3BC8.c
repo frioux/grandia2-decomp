@@ -17,10 +17,10 @@ extern struct {
     u8 *next;
     u8 *end;
 } vuMtxPool;
-extern void func_002093F8(void *p);
+extern void MdlPoolSelect(void *p);
 extern u8 *func_002094E0(u8 *start, u8 *end, s32 arg2, s32 arg3, s32 arg4, s32 arg5);
 
-u8 *func_001D3BC8(u8 *mem) {
+u8 *FrameListsInit(u8 *mem) {
     ListHeader *tenants;
     u8 *area;
 
@@ -32,7 +32,7 @@ u8 *func_001D3BC8(u8 *mem) {
     tenants->items = 0;
     D_00246D90->count = 0;
     mem += 0x1000;
-    func_002093F8(&D_0023A1A8);
+    MdlPoolSelect(&D_0023A1A8);
     D_0023A1A8.unk0 = 0x10;
     D_0023A1A8.unk4 = 0x20;
     D_0023A1A8.unk8 = 0x500;

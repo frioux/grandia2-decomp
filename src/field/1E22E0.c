@@ -5,7 +5,7 @@ f32 InvSqrt(f32 x);  /* 1 / sqrt */
 
 
 
-void func_001E22E0(f32 *r, f32 *a, f32 *b) {
+void VecAddPointOcc(f32 *r, f32 *a, f32 *b) {
     *r++ = *a++ + *b++;
     *r++ = a[0] + b[0];
     r[0] = a[1] + b[1];

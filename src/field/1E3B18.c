@@ -4,7 +4,7 @@
 struct OccCond;
 struct OccEntry;
 s32 EvtAreaGetResult(s32);
-s32 func_001F32C8(s32, s32);
+s32 EvtFlagGetByType(s32, s32);
 void OccCallBackward(struct OccEntry *);
 void OccCallBackwardStart(struct OccEntry *);
 void OccCallBegin(struct OccEntry *);
@@ -127,7 +127,7 @@ void OccUpdate(void) {
     s32 r;
     s32 r2;
 
-    if (func_001F32C8(1, 0xC4)) {
+    if (EvtFlagGetByType(1, 0xC4)) {
         return;
     }
     for (pass = 0; pass < 2; pass++) {

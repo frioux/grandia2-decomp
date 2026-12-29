@@ -32,7 +32,7 @@ f32 InvSqrt(f32);
 #define SQRT(x) sqrtf(x)
 
 /* Keeps a circle moving by v from pos out of an upright cylinder. */
-s32 func_001DFE78(f32 *pos, f32 *v, Disc *o, f32 r) {
+s32 MapHtaHitCylinder(f32 *pos, f32 *v, Disc *o, f32 r) {
     Vec4 center;
     f32 radius, height;
     f32 *b;

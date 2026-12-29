@@ -9,7 +9,7 @@ extern char D_003FCF80[];
 extern char D_003FCF98[];
 extern char D_003FCFB0[];
 extern char D_003FCFC8[];
-extern void func_002694B8(s32);
+extern void thMtxCopy(s32);
 extern s32 njCurrentMatrix;
 
 void njSetLight(void) {
@@ -51,5 +51,5 @@ void njSetMatrix(s32 arg0) {
     if (var_a0 == 0) {
         var_a0 = njCurrentMatrix;
     }
-    func_002694B8(var_a0);
+    thMtxCopy(var_a0);
 }

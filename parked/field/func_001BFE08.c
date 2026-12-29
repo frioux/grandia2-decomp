@@ -76,7 +76,7 @@ inline static void SetWindow(MenuWindow *window, s32 width, f32 x, s32 height, f
     window->y = y;
 }
 
-void func_001BFE08(void) {
+void MenuWindowsSetup(void) {
     MovingWindow *panel = gMovingWindows;
     s32 first = 0;
     s32 count = 0;

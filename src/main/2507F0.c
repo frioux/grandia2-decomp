@@ -1,21 +1,47 @@
 #include "common.h"
 
-extern s32 func_00250750(s32);
-extern s32 D_002AF450;
-extern s32 D_002AF458;
+extern s32 sysCheckCardSpace(s32);
+typedef struct  {
+    s32 a;
+    s32 b;
+} S;
+extern S sysCardSlotState;
+extern s32 sysCardSlotStateChanged;
 
-s32 func_002507F0(s32 arg0, s32 arg1, s32 arg2) {
+s32 sysCardEventCallback(s32 arg0, s32 arg1, s32 arg2) {
     if (arg1 == 1) {
         if (arg2 == 0xFFFFFF03) {
-            *((s32 *) ((arg0 * 4) + ((u8 *) (&D_002AF450)))) = 8;
+            *((s32 *) ((arg0 * 4) + ((u8 *) (&sysCardSlotState)))) = 8;
         } else {
-            *((s32 *) ((arg0 * 4) + ((u8 *) (&D_002AF450)))) = func_00250750(arg0);
+            *((s32 *) ((arg0 * 4) + ((u8 *) (&sysCardSlotState)))) = sysCheckCardSpace(arg0);
         }
-        D_002AF458 = 1;
+        sysCardSlotStateChanged = 1;
     }
     if (arg1 == 2) {
-        D_002AF458 = 1;
-        *((s32 *) ((arg0 * 4) + ((u8 *) (&D_002AF450)))) = 0;
+        sysCardSlotStateChanged = 1;
+        *((s32 *) ((arg0 * 4) + ((u8 *) (&sysCardSlotState)))) = 0;
     }
     return 0;
+}
+
+s32 sysCardCheckResult(void) {
+    if ((sysCardSlotState.a != 8) && (sysCardSlotState.b != 8)) {
+        if ((sysCardSlotState.a == 0) && (sysCardSlotState.b == 0)) {
+            return 0;
+        }
+        if (sysCardSlotState.a == 1) {
+            if (sysCardSlotState.b == 2) {
+                return 3;
+            }
+            goto one;
+        }
+        if (sysCardSlotState.b == 2) {
+            return 2;
+        }
+        goto eight;
+    one:
+        return 1;
+    }
+eight:
+    return 8;
 }

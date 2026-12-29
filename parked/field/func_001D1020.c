@@ -50,19 +50,19 @@ extern f32 D_00246D78[];
 extern f32 D_00246D7C;
 extern f32 D_00246D80;
 extern Thing1D1020 *D_00246D84;
-extern Thing1D1020 *func_001E1B18(s32 index);
-extern f32 func_001D15A8(f32 *at, Thing1D1020 *box, f32 reach);
-extern s32 func_001D1870(f32 *at, Thing1D1020 *box, f32 reach);
+extern Thing1D1020 *EvtAreaGet(s32 index);
+extern f32 AreaTriggerBoxDistance(f32 *at, Thing1D1020 *box, f32 reach);
+extern s32 AreaTriggerBoxFacing(f32 *at, Thing1D1020 *box, f32 reach);
 extern s32 func_001D1DF0(f32 *at, Thing1D1020 *box);
 extern s32 func_001D2078(f32 *at, Thing1D1020 *box);
-extern s32 func_001D1B78(f32 *at, Thing1D1020 *box);
+extern s32 AreaTriggerBoxTestSphere(f32 *at, Thing1D1020 *box);
 extern s32 FldDirXZToAngle(f32 x, f32 z);
-extern s32 func_001F7810(Obj1D1020 *o, f32 *v, s32 arg2, f32 arg3);
-extern s32 func_00216D88(Model1D1020 *model);
+extern s32 FldObjMoveVelocity(Obj1D1020 *o, f32 *v, s32 arg2, f32 arg3);
+extern s32 ChrMotIsEnd(Model1D1020 *model);
 extern s32 SndAlloc(s32 id);
 extern s32 SndPlayAt(s32 voice, s32 id, f32 *pos);
 
-void func_001D1020(Obj1D1020 *o) {
+void AreaTriggerUpdate(Obj1D1020 *o) {
     f32 v[4];
     f32 p[4];
     f32 best;
@@ -80,7 +80,7 @@ void func_001D1020(Obj1D1020 *o) {
             break;
         }
             found = 0;
-            for (i = 0; (t = func_001E1B18(i)) != 0; i++) {
+            for (i = 0; (t = EvtAreaGet(i)) != 0; i++) {
             if ((t->kind == 2) && (t->model != 0)) {
                 D_00246D68 = t->model;
                 if (t->model->bits & 0x20) {
@@ -88,7 +88,7 @@ void func_001D1020(Obj1D1020 *o) {
                     p[0] = o->model->pos[0];
                     p[1] = o->model->pos[1] + 90.0f;
                     p[2] = o->model->pos[2];
-                    r = func_001D15A8(p, t, 50.0f);
+                    r = AreaTriggerBoxDistance(p, t, 50.0f);
                     if ((r != 0.0f) && (r < best)) {
                         best = r;
                         found = t;
@@ -107,7 +107,7 @@ void func_001D1020(Obj1D1020 *o) {
             p[0] = o->model->pos[0];
             p[1] = o->model->pos[1] + 90.0f;
             p[2] = o->model->pos[2];
-            if (func_001D1870(p, found, 50.0f) == 0) {
+            if (AreaTriggerBoxFacing(p, found, 50.0f) == 0) {
             break;
         }
             D_00246D70 = FldDirXZToAngle(D_00246D74[0], D_00246D7C);
@@ -134,14 +134,14 @@ void func_001D1020(Obj1D1020 *o) {
             v[1] = D_00246D78[0] + D_00246D78[0];
             v[2] = (-D_00246D7C) + (-D_00246D7C);
             m->anim = 0xB;
-            func_001F7810(o, v, 0, 10.0f);
+            FldObjMoveVelocity(o, v, 0, 10.0f);
             o->heading = D_00246D70;
             o->vel[0] = 0.0f;
             o->vel[1] = 0.0f;
             o->vel[2] = 0.0f;
         }
             o->heading = D_00246D70;
-            if (func_00216D88(o->model) != 0) {
+            if (ChrMotIsEnd(o->model) != 0) {
             D_00246D64 = 0;
             D_00238B08++;
             break;
@@ -170,7 +170,7 @@ void func_001D1020(Obj1D1020 *o) {
             p[1] = 0.0f;
             p[2] = D_00246D7C * d;
             if (func_001D2078(p, D_00246D84) != 0) {
-                func_001D1B78(p, D_00246D84);
+                AreaTriggerBoxTestSphere(p, D_00246D84);
                 if (0.001f < (__builtin_fabsf(p[0]) + __builtin_fabsf(p[2]))) {
                     len = sqrtf((p[0] * p[0]) + (p[2] * p[2]));
                     o->vel[0] = D_00246D74[0] * len;
@@ -211,7 +211,7 @@ void func_001D1020(Obj1D1020 *o) {
             o->vel[1] = 0.0f;
             o->vel[2] = 0.0f;
             o->heading = D_00246D70;
-            if (func_00216D88(o->model) != 0) {
+            if (ChrMotIsEnd(o->model) != 0) {
             o->flags |= 0x80;
             D_00238B08 = 0;
             D_00246D64 = 0;

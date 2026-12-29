@@ -1,19 +1,45 @@
 #include "common.h"
 
-void func_00227360(void *arg0, void *arg1) {
-    *(s32 *)((u8 *)(arg0) + 0x18) = (s32) *(s32 *)((u8 *)(arg1) + 0);
-    *(s32 *)((u8 *)(arg0) + 0x1C) = (s32) *(s32 *)((u8 *)(arg1) + 4);
-    *(s32 *)((u8 *)(arg0) + 0x20) = (s32) *(s32 *)((u8 *)(arg1) + 8);
+typedef struct {
+    u8 pad0[0x18];
+    s32 unk18;
+    s32 unk1C;
+    s32 unk20;
+} S227360_arg0;
+
+typedef struct {
+    s32 unk0;
+    s32 unk4;
+    s32 unk8;
+} S227360_arg1;
+
+void func_00227360(S227360_arg0 *arg0, S227360_arg1 *arg1) {
+    arg0->unk18 = (s32) arg1->unk0;
+    arg0->unk1C = (s32) arg1->unk4;
+    arg0->unk20 = (s32) arg1->unk8;
 }
 
-void func_00227380(void *arg0, void *arg1) {
-    *(f32 *)((u8 *)(arg0) + 0x24) = (f32) *(f32 *)((u8 *)(arg1) + 0);
-    *(f32 *)((u8 *)(arg0) + 0x28) = (f32) *(f32 *)((u8 *)(arg1) + 4);
-    *(f32 *)((u8 *)(arg0) + 0x2C) = (f32) *(f32 *)((u8 *)(arg1) + 8);
+typedef struct {
+    u8 pad0[0x24];
+    f32 unk24;
+    f32 unk28;
+    f32 unk2C;
+} S227380_arg0;
+
+typedef struct {
+    f32 unk0;
+    f32 unk4;
+    f32 unk8;
+} S227380_arg1;
+
+void func_00227380(S227380_arg0 *arg0, S227380_arg1 *arg1) {
+    arg0->unk24 = (f32) arg1->unk0;
+    arg0->unk28 = (f32) arg1->unk4;
+    arg0->unk2C = (f32) arg1->unk8;
 }
 
-void func_002273A0(void *arg0, f32 fparg0, f32 fparg1, f32 fparg2) {
-    *((f32 *) (((u8 *) arg0) + 0x24)) = fparg0;
-    *((f32 *) (((u8 *) arg0) + 0x28)) = fparg1;
-    *((f32 *) (((u8 *) arg0) + 0x2C)) = fparg2;
+void func_002273A0(S227380_arg0 *arg0, f32 fparg0, f32 fparg1, f32 fparg2) {
+    arg0->unk24 = fparg0;
+    arg0->unk28 = fparg1;
+    arg0->unk2C = fparg2;
 }

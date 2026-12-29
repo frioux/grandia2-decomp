@@ -1,11 +1,11 @@
 #include "common.h"
 
-extern f32 D_002E7390;
-extern f32 D_002E7394;
-extern f32 D_002E7398;
+extern f32 njCnkEasyMultiLightVecX;
+extern f32 njCnkEasyMultiLightVecY;
+extern f32 njCnkEasyMultiLightVecZ;
 
-void func_002578B0(f32 fparg0, f32 fparg1, f32 fparg2) {
-    D_002E7390 = fparg0;
-    D_002E7394 = fparg1;
-    D_002E7398 = fparg2;
+void njCnkSetEasyMultiLightVector(f32 fparg0, f32 fparg1, f32 fparg2) {
+    njCnkEasyMultiLightVecX = fparg0;
+    njCnkEasyMultiLightVecY = fparg1;
+    njCnkEasyMultiLightVecZ = fparg2;
 }

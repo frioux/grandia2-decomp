@@ -222,7 +222,7 @@ void func_00153228(Actor *actor) {
                     Model *model;
                     (*((void (**)(void *)) njSetTextureSlot))(actor->texture);
                     model = data->model;
-                    (*((void (**)(u32, u8 *, s32, s32)) func_0025B510Slot))(model->unk4, PackEntry(btlReadBuffer, 1) + 0x20, 0x40000000, 0);
+                    (*((void (**)(u32, u8 *, s32, s32)) njReLoadTextureNumSlot))(model->unk4, PackEntry(btlReadBuffer, 1) + 0x20, 0x40000000, 0);
                     do {
                     }
                     while (0);

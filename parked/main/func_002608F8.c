@@ -1,30 +1,33 @@
-/* levers best, score 532. */
+/* score 532: the disc saves one register fewer (it does not hoist the store's address). */
 #include "common.h"
 
-extern u32 *D_00820B80;
+extern u32 *vifDmaTagPtr;
 extern u32 *gsPacketPtr;
-extern volatile s32 D_00420B00;
-extern volatile s32 D_00420B10[];
-extern volatile u8 D_00420B80[][0x200000];
-extern volatile s32 D_002E70D8;
-extern void func_002A54E8(s32);
-extern void func_002A5550(void);
+extern volatile s32 vifBuildIndex;
+extern volatile s32 vifBufferState[];
+extern volatile u8 vifPacketData[][0x200000];
+extern volatile s32 vifUnpackTotalBytes;
+extern void DisableIntc(s32);
+extern void EnableIntc(void);
 
-void func_002608F8(void) {
-    {
-        while (1) {
-            if ((D_00420B10[D_00420B00] == 0) || (D_00420B10[D_00420B00] == 4)) {
-                func_002A54E8(2);
-                D_00420B10[D_00420B00] = 1;
-                gsPacketPtr = (D_00820B80 = (u32 *) D_00420B80[D_00420B00]);
-                func_002A5550();
-                break;
-            }
-            if (D_00420B10[D_00420B00] == 1) {
-                gsPacketPtr = D_00820B80;
-                break;
-            }
+s32 vifPacketBegin(void) {
+    while (1) {
+        if ((vifBufferState[vifBuildIndex] == 0) || (vifBufferState[vifBuildIndex] == 4)) {
+            DisableIntc(2);
+            vifBufferState[vifBuildIndex] = 1;
+            vifDmaTagPtr = (u32 *) vifPacketData[vifBuildIndex];
+            gsPacketPtr = vifDmaTagPtr;
+            EnableIntc();
+            break;
+        }
+        if (vifBufferState[vifBuildIndex] == 1) {
+            gsPacketPtr = vifDmaTagPtr;
+            break;
         }
     }
-    D_002E70D8 = 0;
+    {
+        s32 n = vifBuildIndex;
+        vifUnpackTotalBytes = 0;
+        return n;
+    }
 }

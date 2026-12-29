@@ -1,14 +1,14 @@
 #include "common.h"
 
-extern s32 D_002E715C;
+extern s32 njPolygonCullingMode;
 extern char D_003FC9D0[];
 extern void scePrintf(const char *);
 extern s32 njCurrentMatrix;
 extern s32 njMatrixStackDepth;
 extern s32 njPopMatrix(s32);
 
-void func_0025ABD0(s32 value) {
-    D_002E715C = value;
+void njPolygonCulling(s32 value) {
+    njPolygonCullingMode = value;
 }
 
 void njPolygonCullingSize(void) {
@@ -28,22 +28,22 @@ s32 njPopMatrixEx(void) {
     return njPopMatrix(1);
 }
 
-extern s32 D_002E6AF4;
-extern char D_0040B850[];
+extern s32 njPrintQueueLength;
+extern char njPrintQueue[];
 extern char D_003FC9E8[];
 extern s32 strlen(const char *);
 extern s32 toupper(s32);
 
-void func_0025AC50(s32 pos, const char *str) {
+void njPrintAdd(s32 pos, const char *str) {
     s32 i;
     s32 len = strlen(str);
 
-    D_0040B850[D_002E6AF4++] = pos >> 16;
-    D_0040B850[D_002E6AF4++] = pos - 1;
+    njPrintQueue[njPrintQueueLength++] = pos >> 16;
+    njPrintQueue[njPrintQueueLength++] = pos - 1;
     for (i = 0; i < len + 1; i++) {
-        D_0040B850[D_002E6AF4++] = toupper(*str++);
+        njPrintQueue[njPrintQueueLength++] = toupper(*str++);
     }
-    if (D_002E6AF4 >= 0x800) {
+    if (njPrintQueueLength >= 0x800) {
         scePrintf(D_003FC9E8);
     }
 }

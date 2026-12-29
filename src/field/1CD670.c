@@ -39,14 +39,14 @@ extern Pack1CD670 *gSaveData;
 extern s32 D_002397F8;
 extern s8 gParty;
 extern s32 D_002397F4;
-extern s8 D_002397FD;
+extern s8 gDebugEnabled;
 extern s32 D_00238A68;
 extern s8 D_00239804;
-extern Obj1CD670 *func_001CEE38(s32 index);
+extern Obj1CD670 *PartyMemberGet(s32 index);
 extern void MtxSinCos(s32 angle, f32 *a, f32 *b);
 
 /* turns the pad into the leader's velocity and heading */
-void func_001CD670(Pad1CD670 *pad, Cam1CD670 *cam) {
+void PartyPadMove(Pad1CD670 *pad, Cam1CD670 *cam) {
     f32 v[2];
     s32 still = 1;
     s32 run = 0;
@@ -124,21 +124,21 @@ void func_001CD670(Pad1CD670 *pad, Cam1CD670 *cam) {
             }
         }
     }
-    o = func_001CEE38(0);
+    o = PartyMemberGet(0);
     if (gParty == 1) {
         still = 1;
     }
     if (o->pose == 4) {
         still = 1;
     }
-    if (func_001CEE38(0)->floor == 0) {
+    if (PartyMemberGet(0)->floor == 0) {
         still = 1;
     }
     if (D_002397F4 & 1) {
         still = 1;
     }
     if (still == 0) {
-        if (D_002397FD == 1 && (pad->held & 6) == 6) {
+        if (gDebugEnabled == 1 && (pad->held & 6) == 6) {
             speed = 100.0f;
         }
         if (!(D_00238A68 & 2) && 10.0f < speed) {

@@ -1,13 +1,13 @@
 #include "common.h"
 
 extern void njMultiMatrix(void *, s32);
-extern void func_002694B8(void *, void *);
+extern void thMtxCopy(void *, void *);
 
-void func_002636C8(void *arg0, s32 arg1, void *arg2) {
+void thMtxMultiplyTo(void *arg0, s32 arg1, void *arg2) {
     u8 sp[64];
-    func_002694B8(sp, arg2);
+    thMtxCopy(sp, arg2);
     njMultiMatrix(sp, arg1);
-    func_002694B8(arg0, sp);
+    thMtxCopy(arg0, sp);
 }
 
 typedef struct {
@@ -17,9 +17,9 @@ typedef struct {
     f32 x, y, z;
 } P;
 extern M *njCurrentMatrix;
-extern void func_00269498(s32, P *);
+extern void thVecCopy(s32, P *);
 
-void func_00263718(M *m, P *in, s32 a) {
+void thCalcPoint(M *m, P *in, s32 a) {
     P p;
 
     if (m == 0) {
@@ -28,7 +28,7 @@ void func_00263718(M *m, P *in, s32 a) {
     p.x = in->x * m->m[0][0] + in->y * m->m[1][0] + in->z * m->m[2][0] + m->m[3][0];
     p.y = in->x * m->m[0][1] + in->y * m->m[1][1] + in->z * m->m[2][1] + m->m[3][1];
     p.z = in->x * m->m[0][2] + in->y * m->m[1][2] + in->z * m->m[2][2] + m->m[3][2];
-    func_00269498(a, &p);
+    thVecCopy(a, &p);
 }
 
 typedef struct {
@@ -37,7 +37,7 @@ typedef struct {
     u16 count;
 } S;
 
-s32 func_002637E0(S *s, s32 want) {
+s32 thMotionKeyIndex(S *s, s32 want) {
     s32 i;
     s32 n;
     u32 mask;

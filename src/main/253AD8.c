@@ -16,12 +16,12 @@ extern s32 sceMcSync(s32, s32 *, s32 *);
 extern s32 mcScreenState;
 extern s32 mcScreenStep;
 extern McWork mcWork;
-extern McFile D_0040A2C0;
+extern McFile mcSaveDirEntry;
 extern s32 sceMcOpen(s32, s32, const char *, s32);
 extern s32 sceMcWrite(s32, const void *, s32);
 extern s32 sceMcClose(s32);
 
-s32 func_00253AD8(const char *name, s32 size) {
+s32 mcSaveCheckFile(const char *name, s32 size) {
     s32 state[4];
     s32 r;
     McWork *work = &mcWork;
@@ -30,7 +30,7 @@ s32 func_00253AD8(const char *name, s32 size) {
     switch (mcScreenStep) {
     case 0:
         work->result = 0;
-        r = sceMcGetDir(port, 0, name, 0, 1, &D_0040A2C0);
+        r = sceMcGetDir(port, 0, name, 0, 1, &mcSaveDirEntry);
         if (r == 0) {
             mcScreenStep++;
         }
@@ -47,7 +47,7 @@ s32 func_00253AD8(const char *name, s32 size) {
                 mcScreenStep = 0;
                 mcScreenState++;
                 if (state[1] > 0) {
-                    if (size > 0 && D_0040A2C0.size != size) {
+                    if (size > 0 && mcSaveDirEntry.size != size) {
                         return mcWork.result = -0xFB;
                     }
                 } else if (state[1] == -2) {
@@ -69,7 +69,7 @@ s32 func_00253AD8(const char *name, s32 size) {
 }
 
 /* Write a file of the save, a step per call. */
-s32 func_00253C40(const char *name, const void *data, s32 size) {
+s32 mcSaveWriteFile(const char *name, const void *data, s32 size) {
     s32 cmd;
     s32 result;
     s32 r;

@@ -12,7 +12,7 @@ extern NJS_TEXLIST gMenuTextTexList;
 extern NJS_TEXANIM D_00237A60[];
 extern NJS_TEXANIM D_00241848;
 
-void func_001BA398(s32 item, s32 count, f32 x, f32 y) {
+void MenuDrawItemIconName(s32 item, s32 count, f32 x, f32 y) {
     NJS_SPRITE sprite;
     Item *items = mapModelTable;
 

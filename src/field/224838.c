@@ -49,7 +49,7 @@ typedef struct {
 } S212DB8;
 
 extern S249738 D_249738[4];
-extern S212DB8 *func_00212DB8(void);
+extern S212DB8 *CamGet(void);
 
 void func_002249A0(void) {
     S212DB8 *cam;
@@ -61,7 +61,7 @@ void func_002249A0(void) {
     f32 sb;
     f32 cb;
 
-    cam = func_00212DB8();
+    cam = CamGet();
     D_249738[0].x = -32.0f;
     D_249738[0].y = 64.0f;
     D_249738[0].z = 0.0f;

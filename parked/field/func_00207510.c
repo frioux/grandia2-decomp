@@ -1,10 +1,10 @@
 /* score 135 - the kind lands in a0 on the disc */
 #include "common.h"
 
-extern u16 D_00236CC0;
+extern u16 gMsgState;
 
 s32 func_00207510(void) {
-    u16 value = D_00236CC0;
+    u16 value = gMsgState;
     s32 kind;
     if (value == 0xFFFF) {
         return 0;

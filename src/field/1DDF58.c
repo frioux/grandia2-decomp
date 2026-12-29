@@ -18,7 +18,7 @@ typedef struct Tris {
     Tri tris[1];
 } Tris;
 
-extern Tris *D_00238EE8;
+extern Tris *gMapPolyList;
 extern s32 mapPolyHitFlags;
 
 s32 MapPolyHitTest(f32 *, f32 *, f32, Tri *);
@@ -49,7 +49,7 @@ s32 MapPolyResolve(f32 *vel, f32 *pos, f32 dy) {
     f32 top;
     f32 vy;
 
-    n = D_00238EE8->count;
+    n = gMapPolyList->count;
     t[0] = pos[0];
     t[1] = pos[1];
     t[2] = pos[2];
@@ -61,7 +61,7 @@ s32 MapPolyResolve(f32 *vel, f32 *pos, f32 dy) {
     t[0] = pos[0] + vel[0];
     t[1] = y0 + vel[1];
     t[2] = pos[2] + vel[2];
-    items = D_00238EE8->tris;
+    items = gMapPolyList->tris;
     for (i = 0; i < n; i++) {
         it = &items[i];
         if (__builtin_fabsf(it->ny) >= 0.6427876f) {

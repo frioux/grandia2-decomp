@@ -42,8 +42,8 @@ extern u8 gFieldMenuOpen;
 extern u16 gMsgNotedTimer; /* frames until the noted message is closed */
 extern u16 gMsgNotedId; /* that message's id */
 
-s32 func_002220D8(void);
-void func_00222518(f32 *a, f32 *b);
+s32 FogIsOn(void);
+void FadeGet(f32 *a, f32 *b);
 void MsgClose(void);
 void MsgFrameUpdate(void);
 void MsgFrameDraw(void);
@@ -278,11 +278,11 @@ void DebugSoundPage(void) {
             break;
         }
     }
-    njPrintC(0x20003, STR_0023D370);
-    njPrintC((D_00236724 + 5) | 0x10000, STR_0023D388);
-    njPrint(0x20005, STR_0023D390, func_0019C280());
-    njPrint(0x20006, STR_0023D3A8, func_0019C2A0());
-    njPrint(0x1C0006, STR_0023D3C0, **(s32 **)0x104004);
+    DebugPuts(0x20003, STR_0023D370);
+    DebugPuts((D_00236724 + 5) | 0x10000, STR_0023D388);
+    DebugPrintf(0x20005, STR_0023D390, func_0019C280());
+    DebugPrintf(0x20006, STR_0023D3A8, func_0019C2A0());
+    DebugPrintf(0x1C0006, STR_0023D3C0, **(s32 **)0x104004);
     if (showStep) {
         s32 digits = 0;
         s32 value = D_00245988;
@@ -293,38 +293,38 @@ void DebugSoundPage(void) {
                 digits++;
             }
         }
-        njPrintC(((9 - digits) << 0x10) | 8, STR_0023D3D8);
+        DebugPuts(((9 - digits) << 0x10) | 8, STR_0023D3D8);
     }
-    njPrint(0x20007, STR_0023D3E0, D_00236720);
-    njPrint(0x20008, STR_0023D3F0, D_00236710[D_00236720]);
+    DebugPrintf(0x20007, STR_0023D3E0, D_00236720);
+    DebugPrintf(0x20008, STR_0023D3F0, D_00236710[D_00236720]);
     DebugSprintf(D_00236728, STR_0023D400, D_0023670C, D_0023670C, D_002366F8[sound->flags >> 7]);
-    njPrintC(0x20009, D_00236728);
+    DebugPuts(0x20009, D_00236728);
     DebugSprintf(D_00236728, STR_0023D418, D_002366C8[sound->flags & 0x3F], sound->attr, sound->bank, sound->sample, sound->key);
-    njPrintC(0x4000A, D_00236728);
-    njPrint(0x2000B, D_00236700[D_00245984]);
-    njPrint(0x2000C, STR_0023D440);
-    njPrintC((D_00236720 * 3 + 0xE) | 0x10000, STR_0023D450);
+    DebugPuts(0x4000A, D_00236728);
+    DebugPrintf(0x2000B, D_00236700[D_00245984]);
+    DebugPrintf(0x2000C, STR_0023D440);
+    DebugPuts((D_00236720 * 3 + 0xE) | 0x10000, STR_0023D450);
     for (i = 0; i < 4; i++) {
         s32 ret = (*(s32 (**)(s32, DebugSoundState *))sdGetStatusSlot)(D_00236710[i], &D_00245990);
 
         DebugSprintf(D_00236728, STR_0023D458, D_00236710[i], D_00236710[i], ret);
-        njPrintC((i * 3 + 0xF) | 0x20000, D_00236728);
+        DebugPuts((i * 3 + 0xF) | 0x20000, D_00236728);
         DebugSprintf(D_00236728, STR_0023D470, D_00245990.state, D_002366C8[D_00245990.type], DebugSoundBank(),
                      D_00245990.unk3);
-        njPrintC((i * 3 + 0x10) | 0x40000, D_00236728);
+        DebugPuts((i * 3 + 0x10) | 0x40000, D_00236728);
         DebugSprintf(D_00236728, STR_0023D490, D_00245990.unk4, D_00245990.position);
-        njPrintC((i * 3 + 0x11) | 0x40000, D_00236728);
+        DebugPuts((i * 3 + 0x11) | 0x40000, D_00236728);
     }
     if (D_00245980.play != 0) {
         DebugSprintf(D_00236728, STR_0023D4A8, D_00245980.play);
-        njPrintC(0x6000B, D_00236728);
+        DebugPuts(0x6000B, D_00236728);
     }
     if (D_00245980.stop != 0) {
         DebugSprintf(D_00236728, STR_0023D4B0, D_00245980.stop);
-        njPrintC(0x10000B, D_00236728);
+        DebugPuts(0x10000B, D_00236728);
     }
     if (D_00245980.load != 0) {
         DebugSprintf(D_00236728, STR_0023D4B8, D_00245980.load);
-        njPrintC(0x1A000B, D_00236728);
+        DebugPuts(0x1A000B, D_00236728);
     }
 }

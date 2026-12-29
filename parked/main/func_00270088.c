@@ -8,13 +8,13 @@ extern s32 D_002E80B0[];
 extern s32 D_002E81B0[];
 extern s32 D_002E8130[];
 extern void *memset(void *, s32, u32);
-extern s32 func_0026FD48();
+extern s32 pvrUnswizzle4Block();
 
 typedef struct  {
     u8 bytes[0x10];
 } Half;
 
-s32 func_00270088(s32 width, s32 height, u8 *out, u8 *in) {
+s32 pvrUnswizzle4Page(s32 width, s32 height, u8 *out, u8 *in) {
     u8 done[0x100];
     u8 block[0x100];
     s32 columns = width / 32;
@@ -34,7 +34,7 @@ s32 func_00270088(s32 width, s32 height, u8 *out, u8 *in) {
             for (i = 0; i < 8; i++) {
                 *((Row *) (block + (i * 0x20))) = *((Row *) (src + (i * 0x100)));
             }
-            func_0026FD48(done, columns, columns);
+            pvrUnswizzle4Block(done, columns, columns);
             {
                 u8 *dst = out + ((temp_new + x) * 0x10);
                 for (i = 0; i < 0x10; i++) {

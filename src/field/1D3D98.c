@@ -6,7 +6,7 @@ extern struct {
     u32 end;
 } vuMtxPool;
 
-u32 func_001D3D98(void) {
+u32 VuMtxPoolAlloc(void) {
     u32 p = vuMtxPool.next;
     u32 next = p + 0x1778;
 

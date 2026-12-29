@@ -1,23 +1,33 @@
 #pragma oldas
-#pragma nosched
 #include "common.h"
+#include "field_draw.h"
+#include "field_menu.h"
 
-typedef struct {
-    s32 unk0;
-    s32 unk4;
-    s32 unk8;
-    f32 x;
-    f32 y;
-    s32 unk14;
-    s32 unk18;
-} Place;
+extern const MenuWindow D_00240178; /* place of the title */
+extern NJS_TEXANIM D_00237A88;      /* the title: its texture is the page */
 
-extern Place D_00240178;
+void MenuDrawHelpWindow(void);
+s32 MenuDrawTextCell(NJS_TEXANIM *tanim, s32 n, f32 x, f32 y);
+s32 MenuTutorialDraw(void);
 
-void func_001B9070(void);
+void MenuTopDrawWindows(void) {
+    MenuWindow window = D_00240178;
 
-void func_001AD2E0(void) {
-    Place place = D_00240178;
+    MenuDrawHelpWindow();
+}
 
-    func_001B9070();
+/* Draws the wheel and the title of the page chosen on it. */
+void MenuTopDrawPage(void) {
+    MenuWindow window = D_00240178;
+    s32 page = gMenuWheelPages[D_00237938.choice];
+
+    MenuTutorialDraw();
+    if (page < 0) {
+        page = 0;
+    }
+    if (page >= 8) {
+        page = 0;
+    }
+    D_00237A88.texid = page;
+    MenuDrawTextCell(&D_00237A88, 0, window.x, window.y);
 }

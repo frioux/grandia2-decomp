@@ -36,8 +36,8 @@ typedef struct {
     f32 unk4, unk8;
     f32 cx, cy;
 } S;
-extern S D_002E6B08;
-extern f32 D_002E6BC0, D_002E6BC4;
+extern S njScreen;
+extern f32 njAspectX, njAspectY;
 
 void njProjectScreen(M *m, Vec *in, Pt *out) {
     Vec t;
@@ -50,6 +50,6 @@ void njProjectScreen(M *m, Vec *in, Pt *out) {
     t.y = m->m[0][1] * in->x + m->m[1][1] * in->y + m->m[2][1] * in->z + m->m[3][1];
     t.z = m->m[0][2] * in->x + m->m[1][2] * in->y + m->m[2][2] * in->z + m->m[3][2];
     w = 1.0f / t.z;
-    out->x = D_002E6B08.scale * t.x * w * D_002E6BC0 + D_002E6B08.cx;
-    out->y = D_002E6B08.scale * t.y * w * D_002E6BC4 + D_002E6B08.cy;
+    out->x = njScreen.scale * t.x * w * njAspectX + njScreen.cx;
+    out->y = njScreen.scale * t.y * w * njAspectY + njScreen.cy;
 }

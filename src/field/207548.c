@@ -31,7 +31,7 @@ void EvtSystemFlagSet(s32 index, s32 bit, s32 value) {
 }
 
 /* whether a script flag has a value */
-s32 func_002075C0(s32 index, s32 bit, s32 value) {
+s32 ScriptFlagTestBit(s32 index, s32 bit, s32 value) {
     if (index >= 0) {
         if (index < 0x21) {
             u8 flags = gSaveData->flags[index];

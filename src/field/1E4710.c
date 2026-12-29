@@ -20,10 +20,10 @@ typedef struct GphModel {
     u16 partCount;
 } GphModel;
 
-struct GphPart *func_00216C98(struct GphModel *, s32);
+struct GphPart *ChrModelFindPart(struct GphModel *, s32);
 struct OccCond;
 struct OccEntry;
-struct GphModel *func_0020DD80(s32);
+struct GphModel *FldObjGet(s32);
 void OccPartPairBegin(struct OccEntry *);
 
 typedef f32 FVECTOR[3];
@@ -135,11 +135,11 @@ void OccPartPairBegin(OccEntry *obj) {
     GphPart *e2;
     s32 i;
 
-    e = func_0020DD80(s->id);
+    e = FldObjGet(s->id);
     if (e != ((void *)0)) {
         for (i = 0; i < 2; i++) {
             if (s->part[i] != 0) {
-                e2 = list[i] = func_00216C98(e, s->part[i]);
+                e2 = list[i] = ChrModelFindPart(e, s->part[i]);
                 if (e2 != ((void *)0)) {
                     switch (s->mode) {
                     case 0:

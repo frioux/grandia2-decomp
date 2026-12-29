@@ -36,9 +36,9 @@ void func_00178A30(void) {
     func_0017C048();
     func_0017B438(D_00182F00);
     func_0025F2C8(&D_0017FA80, &D_0017FA84);
-    D_0017FA88 = func_00256D48(0);
-    D_0017FA90 = func_00256D48(2);
-    D_0017FA8C = func_00256D48(1);
+    D_0017FA88 = njCalcTexture(0);
+    D_0017FA90 = njCalcTexture(2);
+    D_0017FA8C = njCalcTexture(1);
     if (((((D_0017FA80 != D_0017FA6C) || (D_0017FA84 != D_0017FA70)) || (D_0017FA88 != D_0017FA74)) || (D_0017FA90 != D_0017FA7C)) || (D_0017FA8C != D_0017FA78)) {
         for (;;) {
             (*((void (**)(s32, char *, s32, s32)) njPrintSlot))(0x20003, STR_00182F08, D_0017FA6C, D_0017FA80);
@@ -46,7 +46,7 @@ void func_00178A30(void) {
             (*((void (**)(s32, char *, s32, s32)) njPrintSlot))(0x20005, STR_00182F48, D_0017FA74, D_0017FA88);
             (*((void (**)(s32, char *, s32, s32)) njPrintSlot))(0x20006, STR_00182F68, D_0017FA7C, D_0017FA90);
             (*((void (**)(s32, char *, s32, s32)) njPrintSlot))(0x20007, STR_00182F88, D_0017FA78, D_0017FA8C);
-            func_00250720();
+            vmsLcdUpdateBoot();
             njWaitVSync();
         }
     }

@@ -33,8 +33,8 @@ typedef struct OccVis {
 
 extern s32 D_00239E0C;
 extern s32 D_00239E10;
-VisModel *func_0020DD80(s32);
-VisPart *func_00216C98(VisModel *, s32);
+VisModel *FldObjGet(s32);
+VisPart *ChrModelFindPart(VisModel *, s32);
 s32 EvtAreaGetResult(s32);
 
 void func_001EE010(OccEntry *o) {
@@ -92,10 +92,10 @@ void func_001EE010(OccEntry *o) {
     if (s->state != show) {
         s->state = show;
         if (o->flags & 0x100) {
-            VisModel *m = func_0020DD80(s->id);
+            VisModel *m = FldObjGet(s->id);
             if (m != 0) {
                 for (i = s->part; i <= s->last; i++) {
-                    VisPart *p = func_00216C98(m, i);
+                    VisPart *p = ChrModelFindPart(m, i);
                     if (p != 0) {
                         if (show == 0) {
                             p->flags |= 8;
@@ -107,7 +107,7 @@ void func_001EE010(OccEntry *o) {
             }
         } else {
             for (i = 0; i <= s->last; i++) {
-                VisModel *m = func_0020DD80(s->id + i);
+                VisModel *m = FldObjGet(s->id + i);
                 if (m != 0) {
                     if (show == 0) {
                         m->flags |= 8;

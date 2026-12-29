@@ -93,7 +93,7 @@ void func_001207F8(void) {
             njCnkEasyDrawMotion(ghost->object->model, ghost->motion, ghost->frame);
             DrawViewSet(0);
         } else {
-            func_00257580(1);
+            njCnkSetEasyMultiLight(1);
             njCnkSetEasyMultiLightSwitch(1, 0);
             njCnkSetEasyMultiAmbient(ghost->colour[0], ghost->colour[1], ghost->colour[2]);
             njCnkSetEasyMultiLightMatrices();

@@ -2,7 +2,7 @@
 
 extern s16 *evtMsgTileGrid;
 
-void func_001B7F60(void) {
+void EvtMsgTileGridClear(void) {
     s16 *var_v0;
     s32 var_v1;
 

@@ -30,7 +30,7 @@ s32 func_00178668(s32 a, s32 b) {
             do {
             } while (D_00187C2C == 0);
         }
-        func_00250720();
+        vmsLcdUpdateBoot();
         njWaitVSync();
     } while (done == 0);
     func_00178B78();

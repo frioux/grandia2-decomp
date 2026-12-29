@@ -55,15 +55,15 @@ extern Spell *D_0023A37C;
 extern NJS_TEXANIM D_00237A60[];
 extern Bars D_00240E58;
 extern NJS_TEXANIM D_00241FA8[];
-extern NJS_TEXANIM D_002410E0[];
+extern NJS_TEXANIM gMenuDigitAnim[];
 extern NJS_TEXANIM D_002414A8[];
-extern NJS_TEXLIST D_002397C0;
+extern NJS_TEXLIST gMsgTexList;
 extern NJS_TEXLIST gMenuTexList;
 extern NJS_TEXLIST gMenuTextTexList;
 extern u16 gMenuPage;
-extern f32 func_001CA070();
-extern void func_001BE7E0(s32 value, NJS_SPRITE *sprite, f32 pri, s32 arg2, u8 digits);
-extern void func_001BE838(NJS_SPRITE *sprite, Number *number);
+extern f32 WornItemCostRate();
+extern void MenuDrawNumber(s32 value, NJS_SPRITE *sprite, f32 pri, s32 arg2, u8 digits);
+extern void MenuDrawNumberEx(NJS_SPRITE *sprite, Number *number);
 
 void func_001BAE50(SpellPlace *place, s32 id, s32 level, s32 member) {
     NJS_SPRITE sprite;
@@ -110,7 +110,7 @@ void func_001BAE50(SpellPlace *place, s32 id, s32 level, s32 member) {
         if (total < tree->step[level].need) {
             bars = D_00240E58;
             sprite.p.x = place->x + 240.0f;
-            sprite.tlist = &D_002397C0;
+            sprite.tlist = &gMsgTexList;
             sprite.tanim = bars.anim;
             sprite.p.y = place->y;
             for (i = 0; i < 2; i++) {
@@ -144,13 +144,13 @@ void func_001BAE50(SpellPlace *place, s32 id, s32 level, s32 member) {
                     DrawSprite2D(&sprite, 2, -16.0f, 0x22);
                 }
             }
-            sprite.tanim = D_002410E0;
+            sprite.tanim = gMenuDigitAnim;
             sprite.p.x = place->x + 240.0f;
             sprite.p.y = place->y;
             if ((gMenuPage & 0xF000) != 0x4000) {
-                func_001BE7E0(floorf((spell->points * func_001CA070(member, 0, spell)) + 0.001f), &sprite, -16.0f, 1, 2);
+                MenuDrawNumber(floorf((spell->points * WornItemCostRate(member, 0, spell)) + 0.001f), &sprite, -16.0f, 1, 2);
             } else {
-                func_001BE7E0(spell->points, &sprite, -16.0f, 1, 2);
+                MenuDrawNumber(spell->points, &sprite, -16.0f, 1, 2);
             }
             if (tree->step[level].rank != 5) {
                 sprite.p.x = place->x + 216.0f;
@@ -158,7 +158,7 @@ void func_001BAE50(SpellPlace *place, s32 id, s32 level, s32 member) {
                 number.value = spell->cost[tree->step[level].rank];
                 number.digits = 4;
                 number.color = 2;
-                func_001BE838(&sprite, &number);
+                MenuDrawNumberEx(&sprite, &number);
             }
         }
     }

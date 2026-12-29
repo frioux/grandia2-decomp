@@ -152,7 +152,7 @@ extern f32 fabsf(f32);
 
 #define Texture (*(void (**)(void *))njSetTextureSlot)
 #define DrawRect (*(void (**)(Rect *, f32))njDrawQuadTextureSlot)
-#define DrawLine (*(void (**)(Line *))func_00258810Slot)
+#define DrawLine (*(void (**)(Line *))njDrawQuadTextureExSlot)
 #define SetTint (*(void (**)(Tint *))njSetConstantMaterialSlot)
 
 void func_0013FC50(void) {

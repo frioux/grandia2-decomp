@@ -16,11 +16,11 @@ typedef struct {
     u8 pad[0xA];
     s32 index;
 } O;
-extern E sndBgmChannels[];
+extern E gAfsPartitions[];
 
 void afsClose(O *o) {
     if (o != 0) {
-        gdFsClose(sndBgmChannels[o->index].unk38);
+        gdFsClose(gAfsPartitions[o->index].unk38);
         o->unk0 = 0;
     }
 }

@@ -3,7 +3,7 @@
 extern s32 FldMemAlloc(s32);
 extern void *chrTenantAreas[];
 
-void ChrTenantAreaSetCount(s32 arg0) {
+void ChrTenantAreaAlloc(s32 arg0) {
     s32 temp_v0;
     *((s32 *) (((u8 *) chrTenantAreas[0]) + 0)) = arg0;
     if (arg0 != 0) {

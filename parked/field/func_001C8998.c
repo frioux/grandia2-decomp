@@ -48,7 +48,7 @@ extern Item1C8998 *mapModelTable;
 extern Pack1C8998 *gSaveData;
 
 /* puts an item in a slot (modes 0 to 2 of mode), then adds up what the six worn items give */
-Member1C8998 *func_001C8998(Member1C8998 *m, s8 slot, s16 item, s8 mode) {
+Member1C8998 *MemberEquip(Member1C8998 *m, s8 slot, s16 item, s8 mode) {
     Item1C8998 *it = mapModelTable;
     Pack1C8998 *pack = gSaveData;
     Item1C8998 *items;

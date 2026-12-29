@@ -4,9 +4,9 @@ typedef struct  {
     s32 unk0;
     u8 pad4[0x40];
 } S1020BC;
-extern void func_00207828(s32, s32);
+extern void NoteLogAdd(s32, s32);
 
-S1020BC *func_00234328(s32 arg0) {
+S1020BC *TexEntryFindOrFree(s32 arg0) {
     s32 n = *(*((s32 **) 0x1020C0));
     s32 i;
     S1020BC *table = *(*((S1020BC ***) 0x1020BC));
@@ -17,7 +17,7 @@ S1020BC *func_00234328(s32 arg0) {
         }
     }
     e = table;
-    func_00207828(0xA0002, 0);
+    NoteLogAdd(0xA0002, 0);
     for (i = 0; i < n; i++, e++) {
         if (e->unk0 == 0x1000) {
             return e;

@@ -15,7 +15,7 @@ extern SaveWork mcWork;
 extern s32 sceMcGetInfo(s32, s32, u8 *, u8 *, u8 *);
 extern s32 sceMcSync(s32, s32 *, s32 *);
 
-s32 func_002540B0(s32 port) {
+s32 mcSaveGetCardInfo(s32 port) {
     s32 r;
     s32 cmd, result;
 
@@ -52,88 +52,88 @@ s32 func_002540B0(s32 port) {
     }
 }
 
-extern s32 D_002E6658;
-extern s32 D_002E665C;
-extern char D_002E6650[];
-extern void *D_0040A280;
-extern s32 D_0040A284;
-extern s32 D_0040A294;
-extern char D_0040A308[];
-extern s32 func_002538F0(void);
-extern s32 func_00253AD8(const char *, s32);
-extern s32 func_00253C40(const char *, const void *, s32);
-extern s32 func_00253ED0(const char *, void **, s32 *);
-extern s32 func_00254C20(s32, s32, s32, s32);
-extern s32 func_00254C58(s32, s32, s32, s32);
+extern s32 mcSaveError;
+extern s32 mcSavePrevState;
+extern char mcIconFileName[];
+extern void *mcSaveIconData;
+extern s32 mcSaveIconSize;
+extern s32 mcSaveProgress;
+extern char mcIconSys[];
+extern s32 mcSaveMakeDir(void);
+extern s32 mcSaveCheckFile(const char *, s32);
+extern s32 mcSaveWriteFile(const char *, const void *, s32);
+extern s32 mcSaveLoadIcon(const char *, void **, s32 *);
+extern s32 mcNotifyComplete(s32, s32, s32, s32);
+extern s32 mcNotifyProgress(s32, s32, s32, s32);
 extern s32 memFree(void *);
 
 /* Run the steps of saving the game, one call of one of them at a time. */
-s32 func_002541C0(void) {
-    D_002E665C = mcScreenState;
+s32 mcSaveStep(void) {
+    mcSavePrevState = mcScreenState;
     switch (mcScreenState) {
         case 1:
-            D_0040A280 = 0;
-            D_002E6658 = func_002538F0();
-            D_0040A294++;
+            mcSaveIconData = 0;
+            mcSaveError = mcSaveMakeDir();
+            mcSaveProgress++;
             break;
         case 2:
-            D_002E6658 = func_00253AD8(STR_003FABF0, 0x3C4);
-            if (D_002E665C != mcScreenState) {
-            if (D_002E6658 == 0) {
+            mcSaveError = mcSaveCheckFile(STR_003FABF0, 0x3C4);
+            if (mcSavePrevState != mcScreenState) {
+            if (mcSaveError == 0) {
                 mcScreenState = 4;
             }
-            D_002E6658 = 0;
+            mcSaveError = 0;
         }
-            D_0040A294++;
+            mcSaveProgress++;
             break;
         case 3:
-            D_002E6658 = func_00253C40(STR_003FABF0, D_0040A308, 0x3C4);
+            mcSaveError = mcSaveWriteFile(STR_003FABF0, mcIconSys, 0x3C4);
             break;
         case 4:
-            D_002E6658 = func_00253AD8(D_002E6650, 0xDF5A);
-            if (D_002E665C != mcScreenState) {
-            if (D_002E6658 == 0) {
+            mcSaveError = mcSaveCheckFile(mcIconFileName, 0xDF5A);
+            if (mcSavePrevState != mcScreenState) {
+            if (mcSaveError == 0) {
                 mcScreenState = 7;
             }
-            D_002E6658 = 0;
+            mcSaveError = 0;
         }
-            D_0040A294++;
+            mcSaveProgress++;
             break;
         case 5:
-            D_002E6658 = func_00253ED0(D_002E6650, &D_0040A280, &D_0040A284);
+            mcSaveError = mcSaveLoadIcon(mcIconFileName, &mcSaveIconData, &mcSaveIconSize);
             break;
         case 6:
-            D_002E6658 = func_00253C40(D_002E6650, D_0040A280, D_0040A284);
-            if (D_002E665C != mcScreenState) {
-            memFree(D_0040A280);
-            D_0040A280 = 0;
+            mcSaveError = mcSaveWriteFile(mcIconFileName, mcSaveIconData, mcSaveIconSize);
+            if (mcSavePrevState != mcScreenState) {
+            memFree(mcSaveIconData);
+            mcSaveIconData = 0;
         }
             break;
         case 7:
             mcScreenState = 9;
-            D_0040A294 += 3;
+            mcSaveProgress += 3;
             break;
         case 9:
-            D_002E6658 = func_00253C40(mcWork.name, mcWork.data, mcWork.size);
-            D_0040A294++;
+            mcSaveError = mcSaveWriteFile(mcWork.name, mcWork.data, mcWork.size);
+            mcSaveProgress++;
             break;
         case 10:
-            D_002E6658 = func_002540B0(mcWork.port);
-            D_0040A294++;
+            mcSaveError = mcSaveGetCardInfo(mcWork.port);
+            mcSaveProgress++;
             break;
         case 11:
             mcScreenState = 0;
-            func_00254C20(mcWork.port, 1, 0, 0);
-            func_00254C20(mcWork.port, 0xC, 0, mcWork.size >> 9);
+            mcNotifyComplete(mcWork.port, 1, 0, 0);
+            mcNotifyComplete(mcWork.port, 0xC, 0, mcWork.size >> 9);
             break;
     }
-    func_00254C58(mcWork.port, 0xC, D_0040A294, (mcWork.size / 300) + 0x35);
-    if (D_002E6658 != 0) {
-        if (D_0040A280 != 0) {
-            memFree(D_0040A280);
+    mcNotifyProgress(mcWork.port, 0xC, mcSaveProgress, (mcWork.size / 300) + 0x35);
+    if (mcSaveError != 0) {
+        if (mcSaveIconData != 0) {
+            memFree(mcSaveIconData);
         }
-        func_00254C20(mcWork.port, 0xC, D_002E6658, 0);
+        mcNotifyComplete(mcWork.port, 0xC, mcSaveError, 0);
         mcScreenState = 0;
     }
-    return D_002E6658;
+    return mcSaveError;
 }

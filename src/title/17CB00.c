@@ -6,7 +6,7 @@ extern NJS_TEXANIM D_0018D130;
 extern void func_00181A08(NJS_SPRITE *, s32, f32, u32);
 extern void func_00180BE0(s32, NJS_SPRITE *, f32, s32, u8);
 
-void func_0017CB00(s32 time, f32 x, f32 y) {
+void CardDrawPlayTime(s32 time, f32 x, f32 y) {
     NJS_SPRITE sprite;
 
     sprite.tlist = &titleTexList;

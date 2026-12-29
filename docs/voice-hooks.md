@@ -157,13 +157,13 @@ Window flags (0x236CEA), from `MsgUpdate` and the layout code (matched):
 
 The map's message block starts with the offset to the message data, followed by
 the index: pairs of u16 (id, offset), ending with offset 0xFFFF. A message
-starts at `data + 8 * offset` (`MsgFind` and `MsgSetMapData`, matched). A
+starts at `data + 8 * offset` (`EvtScnrFind` and `MsgSetMapData`, matched). A
 message is a script, run by `MsgRunCommands` (0x197378), in which
 code 0x17 opens a text box; the bytes that follow are page text, read by the
 layout code (0x194558), until the next 0x17. Bytes below 0x20 are control codes
 and the rest are characters; a character takes two bytes when the second is
 0xF0 or more (`MsgReadChar`, matched). Code operands are little-endian
-(`MsgReadU16`, `MsgReadU32`, matched); script variables are stored big-endian.
+(`EvtScnrReadU16`, `EvtScnrReadU32`, matched); script variables are stored big-endian.
 
 ## Script codes (`MsgRunCommands`, parked)
 
@@ -177,13 +177,13 @@ Variable 0x120 is where the codes that ask something put the answer.
 | Code | Operands | What |
 | --- | --- | --- |
 | 0x00, 0x01, 0x02 | | end the message (`MsgClose`) |
-| 0x03 | u8 op, u16 | high nibble of op below 4: 0 return, 1 jump if the last condition was false, 2 jump, 3 call; target data + ((op & 0xF) << 16) + offset (matched: `MsgCommandJump`); a jump backwards stops for this frame. 4: the u16 is a game flag (top 3 bits: the value wanted, 0 or not) and the script rewinds until the flag has it. 5: variable 0x120 = a random number below the u16 |
+| 0x03 | u8 op, u16 | high nibble of op below 4: 0 return, 1 jump if the last condition was false, 2 jump, 3 call; target data + ((op & 0xF) << 16) + offset (matched: `EvtScnrOpJump`); a jump backwards stops for this frame. 4: the u16 is a game flag (top 3 bits: the value wanted, 0 or not) and the script rewinds until the flag has it. 5: variable 0x120 = a random number below the u16 |
 | 0x04 | u8 | animation bank (the high byte of the numbers in codes 0x05 and 0x10) |
 | 0x05 | u8 type, u8 index | animation or effect `bank * 256 + index`: types 0 and 1 start it and stop for this frame; 2 and 3 rewind until it has finished |
 | 0x06 | u16, u8 | looks up the pair (`func_001D5278`) and, if found, calls `func_001D5100` with it and the u8 |
 | 0x07 | u8 sub, operands | 0, 1: screens `func_00204B60` / `func_00204BB8`, then end; 2: opens a menu screen; 3 (four u8), 4: screens of the record at 0x237168; 5 (two u8): variable 0x120 = the first, starts a battle (`func_001FB0E8`) for the second; 6, 7: ask for a screen through 0x239805 and 0x239ECD |
-| 0x08, 0x09, 0x0A | u16 (offset, op in the top 3 bits), u8 / u16 / u32 | variable: op 0 set, 1 add, 2 and up compare (sets the condition) (matched: `MsgVarCommand`) |
-| 0x0B | u16 (flag, op in the top 3 bits) | game flag: 0 clear, 1 set, 2 condition and not flag, 3 condition and flag, 4 nothing (matched: `ScriptFlagOp`) |
+| 0x08, 0x09, 0x0A | u16 (offset, op in the top 3 bits), u8 / u16 / u32 | variable: op 0 set, 1 add, 2 and up compare (sets the condition) (matched: `EvtScnrOpVar`) |
+| 0x0B | u16 (flag, op in the top 3 bits) | game flag: 0 clear, 1 set, 2 condition and not flag, 3 condition and flag, 4 nothing (matched: `EvtScnrOpFlag`) |
 | 0x0C | u8 | clears a block of script variables (matched: `ScriptVarClear`): 0 both blocks, 1 the 32-byte one, 2 the 16-byte one, 3 `func_002076E8` |
 | 0x0D | u8 sub, operands | camera and screen: 0 (four u16) move to four values over 16 frames; 1 move back to the default distance; 2 (u8), 3 (u8), 4, 5, 6: fades and other effects |
 | 0x0E | u8 sub, u8 slot if sub is 6, u16 value if sub is 5 or 6 (else two bytes skipped) | the seven party members: 0 restore everything, 1 to 4 restore one value each (HP, two more counters, status), 5 take `value` HP from each (0 halves it), 6 set one member's HP |
@@ -323,7 +323,7 @@ disc's audio formats.
 | 0x196F70 | `MsgScriptTick` | waits for timers, sounds and the window, then steps the script (matched) |
 | 0x197100 | `MsgRequest(id, box)` | (matched) |
 | 0x1972A8 | `MsgRunScript(script, box)` | runs a script that is not one of the map's, as id 0 (matched) |
-| 0x197318 | `MsgFind(id)` | (matched) |
+| 0x197318 | `EvtScnrFind(id)` | (matched) |
 | 0x197378 | `MsgRunCommands` | the script interpreter (parked) |
 | 0x19D910 | `SndAlloc(sound)` | prepares a sound, returning a handle or -1 (matched) |
 | 0x19DC40 | `SndPlay(handle, sound)` | (read) |

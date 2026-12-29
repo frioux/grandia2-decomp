@@ -142,7 +142,7 @@ void func_01840BD0(s32 a0) {
                 }
             }
             func_00121AB0(M(s32, v4, 0x100), M(f32, v4, 0x104));
-            func_001250C8(M(f32, v4, 0x104));
+            EnvShadowSetLightBlend(M(f32, v4, 0x104));
             break;
         case 4:
             v18 = 0;

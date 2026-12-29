@@ -3,7 +3,7 @@
 #pragma O2
 #include "battle.h"
 
-extern void func_0015FF90(s64 *, void *);
+extern void __unpack_d(s64 *, void *);
 
 typedef struct {
     s32 a;

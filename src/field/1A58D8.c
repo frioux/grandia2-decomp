@@ -3,7 +3,7 @@
 
 extern s32 D_246868;
 
-void func_001A58D8(s32 arg0, s32 arg1) {
+void MenuOptionSet(s32 arg0, s32 arg1) {
     *((s32 *) ((arg0 * 4) + ((u8 *) (&D_246868)))) = arg1;
 }
 
@@ -31,31 +31,31 @@ typedef struct  {
     u8 unk1D;
 } ItemData;
 extern ItemPage gMenuState;
-extern s32 *D_00237398;
-extern s32 D_0023739C;
-extern s32 D_002373A0[];
-extern s32 D_002373E4;
+extern s32 *gMenuEntryLists;
+extern s32 gMenuMemberCount;
+extern s32 gMenuMembers[];
+extern s32 gMenuRedrawFlags;
 extern u16 gMenuPage;
 extern u8 *mapModelTable;
-extern s32 D_00246834;
-extern s32 D_002468A8[];
+extern s32 gMenuListTop;
+extern s32 gMenuEntryListCounts[];
 
 void MsgPlaySound(s32 sound);
 void MenuDrawItemList(s32 top, s32 count, s32 page, s32 flag);
 void MenuDrawListedItemDescription(s32 page, s32 row);
 void MenuDrawLabel(s32 page, s32 row);
-void func_001C0000(s32 a, s32 b, s32 c);
-void func_001C00E0(s32 a, s32 b, s32 c);
-s32 func_001C8360();
+void MenuWindowSlide(s32 a, s32 b, s32 c);
+void MenuWindowPlaceOffside(s32 a, s32 b, s32 c);
+s32 ItemUse();
 
-void func_001A58F0(void) {
+void MenuItemPageInput(void) {
     s32 page = gMenuState.page;
     s32 row = gMenuState.row;
     s32 who = gMenuState.who;
     ItemEntry *entry = (ItemEntry *) mapModelTable;
     s32 result;
     u16 mode;
-    entry += D_00237398[(page << 8) + row];
+    entry += gMenuEntryLists[(page << 8) + row];
     mode = gMenuPage;
     switch (gMenuPage) {
         case 0:
@@ -74,49 +74,49 @@ void func_001A58F0(void) {
             if (gFieldPad->pressed & 0x30000) {
             MsgPlaySound(1);
             row = 0;
-            D_00246834 = 0;
+            gMenuListTop = 0;
             MenuDrawItemList(0, 0x10, page, 3);
             MenuDrawListedItemDescription(page, 0);
             MenuDrawLabel(page, 1);
             break;
         }
-            if (D_002468A8[page] != 0) {
+            if (gMenuEntryListCounts[page] != 0) {
             if (gFieldPad->pressed & 0x400) {
-                D_00246834 += 0x10;
-                if (D_002468A8[page] >= 0x10) {
-                    if (D_00246834 >= (D_002468A8[page] - 0x10)) {
-                        if (D_002468A8[page] & 1) {
-                            D_00246834 = (D_002468A8[page] - 0xF) & 0xFFFE;
+                gMenuListTop += 0x10;
+                if (gMenuEntryListCounts[page] >= 0x10) {
+                    if (gMenuListTop >= (gMenuEntryListCounts[page] - 0x10)) {
+                        if (gMenuEntryListCounts[page] & 1) {
+                            gMenuListTop = (gMenuEntryListCounts[page] - 0xF) & 0xFFFE;
                         } else {
-                            D_00246834 = (D_002468A8[page] - 0x10) & 0xFFFE;
+                            gMenuListTop = (gMenuEntryListCounts[page] - 0x10) & 0xFFFE;
                         }
                     } else
-                        if (D_00246834 < 0) {
-                        D_00246834 = 0;
+                        if (gMenuListTop < 0) {
+                        gMenuListTop = 0;
                     }
                 } else {
-                    D_00246834 = 0;
+                    gMenuListTop = 0;
                 }
-                row = D_00246834;
+                row = gMenuListTop;
                 MenuDrawItemList(row, 0x10, page, 3);
             }
             if (gFieldPad->pressed & 0x200) {
-                if (D_00246834 >= 0x10) {
-                    D_00246834 = (D_00246834 - 0x10) & 0xFFFE;
-                    if (D_00246834 < 0) {
-                        D_00246834 = 0;
+                if (gMenuListTop >= 0x10) {
+                    gMenuListTop = (gMenuListTop - 0x10) & 0xFFFE;
+                    if (gMenuListTop < 0) {
+                        gMenuListTop = 0;
                     }
                 } else {
-                    D_00246834 = 0;
+                    gMenuListTop = 0;
                 }
-                row = D_00246834;
+                row = gMenuListTop;
                 MenuDrawItemList(row, 0x10, page, 3);
             }
             if (row < 0) {
                 row = 0;
             }
-            if (row >= D_002468A8[page]) {
-                row = (D_002468A8[page] - 1) + (row & 1);
+            if (row >= gMenuEntryListCounts[page]) {
+                row = (gMenuEntryListCounts[page] - 1) + (row & 1);
             }
             if (gFieldPad->pressed & 0x20) {
                 row += 2;
@@ -127,28 +127,28 @@ void func_001A58F0(void) {
             if (row < 0) {
                 row += 2;
             }
-            if (row >= D_002468A8[page]) {
-                row = D_002468A8[page] - 1;
+            if (row >= gMenuEntryListCounts[page]) {
+                row = gMenuEntryListCounts[page] - 1;
             }
             if (gFieldPad->pressed & 0xC0) {
                 row ^= 1;
-                if (row >= D_002468A8[page]) {
-                    row = D_002468A8[page] - 1;
+                if (row >= gMenuEntryListCounts[page]) {
+                    row = gMenuEntryListCounts[page] - 1;
                 }
             }
         }
-            if (row >= (D_00246834 + 0x10)) {
-            D_00246834 = (row - 0xE) & 0xFFFE;
-            MenuDrawItemList(D_00246834, 0x10, page, 3);
+            if (row >= (gMenuListTop + 0x10)) {
+            gMenuListTop = (row - 0xE) & 0xFFFE;
+            MenuDrawItemList(gMenuListTop, 0x10, page, 3);
         }
-            if (row < D_00246834) {
-            D_00246834 = row & 0xFFFE;
-            MenuDrawItemList(D_00246834, 0x10, page, 3);
+            if (row < gMenuListTop) {
+            gMenuListTop = row & 0xFFFE;
+            MenuDrawItemList(gMenuListTop, 0x10, page, 3);
         }
             if (gFieldPad->pressed & 0x6F0) {
             if (row != gMenuState.row) {
                 MsgPlaySound(1);
-                D_002373E4 |= 0x80;
+                gMenuRedrawFlags |= 0x80;
                 break;
             }
             MsgPlaySound(4);
@@ -179,7 +179,7 @@ void func_001A58F0(void) {
         } else
             if (gFieldPad->pressed & 2) {
             MsgPlaySound(3);
-            D_00246834 = 0;
+            gMenuListTop = 0;
             gMenuPage = 0xFFFF;
         }
             break;
@@ -188,14 +188,14 @@ void func_001A58F0(void) {
         case 0x120:
         case 0x130:
             if (gFieldPad->pressed & 4) {
-            result = func_001C8360((s16) D_00237398[(page << 8) + row], D_002373A0[who]);
+            result = ItemUse((s16) gMenuEntryLists[(page << 8) + row], gMenuMembers[who]);
             if (result == (-1)) {
                 MsgPlaySound(4);
             } else {
                 MsgPlaySound(0xA);
                 if (result == 0) {
                     if (gMenuPage != 0x130) {
-                        func_001C00E0(0, 3, 2);
+                        MenuWindowPlaceOffside(0, 3, 2);
                     }
                     gMenuPage = 0;
                     row--;
@@ -205,7 +205,7 @@ void func_001A58F0(void) {
             if (gFieldPad->pressed & 2) {
             MsgPlaySound(3);
             if (gMenuPage != 0x130) {
-                func_001C00E0(0, 3, 2);
+                MenuWindowPlaceOffside(0, 3, 2);
             }
             gMenuPage = 0;
         } else {
@@ -216,16 +216,16 @@ void func_001A58F0(void) {
                 who--;
             }
             if (who < 0) {
-                who = D_0023739C - 1;
+                who = gMenuMemberCount - 1;
             }
-            if (who >= D_0023739C) {
+            if (who >= gMenuMemberCount) {
                 who = 0;
             }
             if ((gFieldPad->pressed & 0xC0) && (gMenuPage != 0x130)) {
-                if (D_0023739C >= 2) {
+                if (gMenuMemberCount >= 2) {
                     MsgPlaySound(1);
-                    func_001C00E0(0, 3, 2);
-                    func_001C0000(0, 2, 1);
+                    MenuWindowPlaceOffside(0, 3, 2);
+                    MenuWindowSlide(0, 2, 1);
                 } else {
                     MsgPlaySound(4);
                 }

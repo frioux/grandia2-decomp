@@ -53,21 +53,21 @@ typedef struct {
 
 extern DBuff gsDoubleBuffer;
 extern DBuff gsDoubleBuffer2;
-extern volatile s32 D_0040FF68;
+extern volatile s32 gsDisplayField;
 void sceGsResetGraph(s16, s16, s16, s16);
-void func_00285788(DBuff *, s16, s16, s16, s16, s16, s16);
-void func_00277348(s32, s32);
-void func_0025FF40(s32, s32, s32, s32);
+void sceGsSetDefDBuff(DBuff *, s16, s16, s16, s16, s16, s16);
+void movSetScreenSize(s32, s32);
+void gsSetClearColor(s32, s32, s32, s32);
 void FlushCache(s32);
 s32 sceGsSyncV(s32);
 void sceGsSyncPath(s32, s16);
 void func_00285A20(DBuff *, s32);
 
 /* set up the two 640x448 display buffer pairs */
-void func_0025FF98(void) {
+void gsInitDisplay(void) {
     sceGsResetGraph(0, 1, 2, 0);
-    func_00285788(&gsDoubleBuffer, 0, 0x280, 0x1C0, 2, 0x3A, 1);
-    func_00285788(&gsDoubleBuffer2, 0, 0x280, 0x1C0, 2, 0x3A, 0);
+    sceGsSetDefDBuff(&gsDoubleBuffer, 0, 0x280, 0x1C0, 2, 0x3A, 1);
+    sceGsSetDefDBuff(&gsDoubleBuffer2, 0, 0x280, 0x1C0, 2, 0x3A, 0);
     gsDoubleBuffer.disp[0].dispfb.FBP = 0;
     gsDoubleBuffer.disp[1].dispfb.FBP = 0x8C;
     gsDoubleBuffer.draw0.frame.FBP = 0x8C;
@@ -96,10 +96,10 @@ void func_0025FF98(void) {
     gsDoubleBuffer2.draw1.scissor.SCAY0 = 0;
     gsDoubleBuffer2.draw1.scissor.SCAX1 = 0x27F;
     gsDoubleBuffer2.draw1.scissor.SCAY1 = 0x1BF;
-    func_00277348(0x280, 0x1C0);
-    func_0025FF40(0, 0, 0, 0x80);
+    movSetScreenSize(0x280, 0x1C0);
+    gsSetClearColor(0, 0, 0, 0x80);
     FlushCache(0);
-    D_0040FF68 = sceGsSyncV(0) == 0;
+    gsDisplayField = sceGsSyncV(0) == 0;
     sceGsSyncPath(0, 0);
     func_00285A20(&gsDoubleBuffer, 0);
     sceGsSyncPath(0, 0);

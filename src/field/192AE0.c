@@ -11,11 +11,11 @@ void MsgBoxesInit(void) {
 }
 
 extern u8 gMsgBoxKind; /* kind of the open box */
-extern u8 D_00236E8E; /* fast-forwarding */
+extern u8 gMsgFastForward; /* fast-forwarding */
 void MsgPortraitsInit(void);
-void MsgBoxesApply(void);
+void MsgWinTilesUpdate(void);
 
-void MsgPageDismiss(void) {
+void MsgWinUpdate(void) {
     s32 unused[2];
     s32 i;
 
@@ -30,7 +30,7 @@ void MsgPageDismiss(void) {
                 if (gWin.flags & WIN_WIDE_PAGE) {
                     gWin.flags &= ~WIN_WIDE_PAGE;
                 }
-                D_00236E8E = 0;
+                gMsgFastForward = 0;
                 gWin.flags = (gWin.flags | WIN_LAYOUT) & 0x77F7;
             }
         }
@@ -46,7 +46,7 @@ void MsgPageDismiss(void) {
                 }
             }
         }
-        MsgBoxesApply();
+        MsgWinTilesUpdate();
     }
 }
 
@@ -55,7 +55,7 @@ void EvtMsgTileRectClear(u8 left, u8 top, u8 right, u8 bottom);
 void EvtMsgTileFrame(u8 left, u8 top, u8 right, u8 bottom);
 
 /* Removes the boxes marked for it, then creates the new ones. */
-void MsgBoxesApply(void) {
+void MsgWinTilesUpdate(void) {
     s32 i;
     u8 left, top, right, bottom, kind;
 

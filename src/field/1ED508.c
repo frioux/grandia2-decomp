@@ -37,10 +37,10 @@ typedef struct GphModel {
     f32 blend;
 } GphModel;
 
-struct GphPart *func_00216C98(struct GphModel *, s32);
+struct GphPart *ChrModelFindPart(struct GphModel *, s32);
 struct OccCond;
 struct OccEntry;
-struct GphModel *func_0020DD80(s32);
+struct GphModel *FldObjGet(s32);
 void OccPartPairForward(struct OccEntry *);
 
 typedef f32 FVECTOR[3];
@@ -146,12 +146,12 @@ typedef struct OccEntry {
     OccParams params;
 } OccEntry;
 
-void func_001E72D8(GphPart *, s32 *);
-void func_001E7090(GphPart *, s32 *);
-void func_001E70E0(GphPart *, f32 *);
-void func_001E6EB8(GphPart *, f32 *);
-void func_001E72F8(GphPart *, f32 *);
-void func_001E70B0(GphPart *, f32 *);
+void ChrObjGetAngleOccOp(GphPart *, s32 *);
+void ChrObjSetAngleOccOp(GphPart *, s32 *);
+void ChrObjGetPositionOccOp(GphPart *, f32 *);
+void ChrObjSetPositionOccOp(GphPart *, f32 *);
+void ChrObjGetScaleOccOp(GphPart *, f32 *);
+void ChrObjSetScaleOccOp(GphPart *, f32 *);
 void OccPartPairForward(OccEntry *o) {
     OccPartPair *s = (( OccPartPair *)((u8 *)(o) + 0x20));
     GphPart *nodes[2];
@@ -161,12 +161,12 @@ void OccPartPairForward(OccEntry *o) {
     s16 *part;
 
     part = s->part;
-    e = func_0020DD80((( OccPartPair *)((u8 *)(o) + 0x20))->id);
+    e = FldObjGet((( OccPartPair *)((u8 *)(o) + 0x20))->id);
     for (i = 0; i < 2; i++) {
         if (*(s16 *)((i << 1) + (u8 *)part) == 0) {
             nodes[i] = ((void *)0);
         } else {
-            nodes[i] = func_00216C98(e, part[i]);
+            nodes[i] = ChrModelFindPart(e, part[i]);
         }
         if (nodes[i] == ((void *)0)) {
             continue;
@@ -185,7 +185,7 @@ void OccPartPairForward(OccEntry *o) {
             switch (s->mode) {
             case 0: {
                 s32 v[4];
-                func_001E72D8(nodes[i], v);
+                ChrObjGetAngleOccOp(nodes[i], v);
                 for (j = 0; j < 3; j++) {
                     if (s->step.i[j] != 0) {
                         if (i == 0) {
@@ -195,12 +195,12 @@ void OccPartPairForward(OccEntry *o) {
                         }
                     }
                 }
-                func_001E7090(nodes[i], v);
+                ChrObjSetAngleOccOp(nodes[i], v);
                 break;
             }
             case 1: {
                 f32 v[4];
-                func_001E70E0(nodes[i], v);
+                ChrObjGetPositionOccOp(nodes[i], v);
                 for (j = 0; j < 3; j++) {
                     if (s->step.f[j] != 0.0f) {
                         if (i == 0) {
@@ -210,18 +210,18 @@ void OccPartPairForward(OccEntry *o) {
                         }
                     }
                 }
-                func_001E6EB8(nodes[i], v);
+                ChrObjSetPositionOccOp(nodes[i], v);
                 break;
             }
             case 2: {
                 f32 v[4];
-                func_001E72F8(nodes[i], v);
+                ChrObjGetScaleOccOp(nodes[i], v);
                 for (j = 0; j < 3; j++) {
                     if (s->step.f[j] != 0.0f) {
                         v[j] += s->step.f[j];
                     }
                 }
-                func_001E70B0(nodes[i], v);
+                ChrObjSetScaleOccOp(nodes[i], v);
                 break;
             }
             }

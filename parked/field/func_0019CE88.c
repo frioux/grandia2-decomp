@@ -17,7 +17,7 @@ extern Vector D_00239DBC;
 
 f32 InvSqrt(f32 x);
 
-void func_0019CE88(Cylinder *c, Vector *pos) {
+void SndEmitterCylinderPosition(Cylinder *c, Vector *pos) {
     f32 *p;
     f32 *q;
     f32 x;

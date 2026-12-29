@@ -1,13 +1,13 @@
 #include "common.h"
 
-extern s32 D_00BB5758;
-extern u8 D_00BB47B8[];
-extern void func_00265748(u8 *, s32, s32);
+extern s32 thTransEntryCount;
+extern u8 thTransEntries[];
+extern void thTransEntriesQuickSort(u8 *, s32, s32);
 
-void func_00265870(void) {
-    s32 n = D_00BB5758;
+void thTransEntriesSort(void) {
+    s32 n = thTransEntryCount;
 
     if (n >= 2) {
-        func_00265748(D_00BB47B8, 0, n - 1);
+        thTransEntriesQuickSort(thTransEntries, 0, n - 1);
     }
 }

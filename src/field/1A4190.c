@@ -6,7 +6,6 @@ extern s32 gMenuHeadingTexList;
 extern u8 gFieldMenuOpen;
 extern u8 *mapModelTable;
 
-void func_0019FE38(TextRender *render, s32 length);
 
 void MenuDrawItemDescription(s32 row, s32 page) {
     TextRender r;
@@ -25,5 +24,5 @@ void MenuDrawItemDescription(s32 row, s32 page) {
     r.y = 0;
     r.stride = 0x200;
     r.text = entry + 0x12;
-    func_0019FE38(&r, 0x28);
+    TextRenderSjisString(&r, 0x28);
 }

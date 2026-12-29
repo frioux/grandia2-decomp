@@ -1,47 +1,47 @@
 /* levers best, score 45. */
 #include "common.h"
 
-extern s32 D_00845C68;
-extern s32 D_00844E88;
-extern s32 D_00845980;
-extern s32 D_00845984;
-extern s32 D_00845988;
-extern s32 D_00855780;
-extern s32 D_008554F8;
-extern s32 D_00845B48;
-extern s32 D_008554FC;
-extern s32 D_00845C78;
-extern s32 D_0084DFC0;
-extern s32 D_008459DC;
-extern s32 D_00840380;
+extern s32 thCurrentScreenPacket;
+extern s32 thPolygonEntryCount;
+extern s32 thOpaquePolygonCount;
+extern s32 thTransPolygonCount;
+extern s32 thFrontPolygonCount;
+extern s32 thCurrentEasyLightPacket;
+extern s32 thCurrentLightPacket;
+extern s32 thScreenPacketCount;
+extern s32 thEasyLightPacketCount;
+extern s32 thLightPacketCount;
+extern s32 thLightSetPacketCount;
+extern s32 thColorPacketCount;
+extern s32 thPolyVtxBufferUsed;
 extern s32 D_00B8FFEC;
-extern s32 D_00BB47B0;
-extern s32 D_00BB5758;
-extern s32 D_00BB5C10;
-extern u8 D_00B37A80[];
-extern u8 *D_00B72400;
+extern s32 thOpaqueEntryCount;
+extern s32 thTransEntryCount;
+extern s32 thModifierEntryCount;
+extern u8 thPolyPool[];
+extern u8 *thPolyPoolPtr;
 
-void func_00269B50(void) {
+void thDrawListsReset(void) {
     int new_var;
     int new_var2;
-    D_00845C68 = 0;
-    D_00844E88 = 0;
-    D_00845980 = 0;
-    D_00845984 = 0;
-    D_00845988 = 0;
-    D_00B72400 = D_00B37A80;
-    D_008554F8 = 0;
+    thCurrentScreenPacket = 0;
+    thPolygonEntryCount = 0;
+    thOpaquePolygonCount = 0;
+    thTransPolygonCount = 0;
+    thFrontPolygonCount = 0;
+    thPolyPoolPtr = thPolyPool;
+    thCurrentLightPacket = 0;
     new_var = new_var2;
-    D_00845B48 = 0;
-    D_008554FC = 0;
-    D_00845C78 = 0;
-    D_0084DFC0 = 0;
-    D_008459DC = 0;
-    D_00840380 = 0;
+    thScreenPacketCount = 0;
+    thEasyLightPacketCount = 0;
+    thLightPacketCount = 0;
+    thLightSetPacketCount = 0;
+    thColorPacketCount = 0;
+    thPolyVtxBufferUsed = 0;
     new_var2 = 0;
     D_00B8FFEC = new_var2;
-    D_00BB47B0 = new_var2;
-    D_00BB5758 = new_var2;
-    D_00855780 = 0;
-    D_00BB5C10 = new_var;
+    thOpaqueEntryCount = new_var2;
+    thTransEntryCount = new_var2;
+    thCurrentEasyLightPacket = 0;
+    thModifierEntryCount = new_var;
 }

@@ -8,7 +8,7 @@ typedef struct MapWallList {
 } MapWallList;
 extern MapWallList *gFieldMapList;
 
-s32 func_001FD688(s32 arg0) {
+s32 FieldMapListGet(s32 arg0) {
     if (arg0 < 0) {
     fail:
         return -1;

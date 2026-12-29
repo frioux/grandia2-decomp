@@ -90,7 +90,7 @@ void func_014014E0(s32 a0) {
         v80[0] = (M(f32, v64, 0x18) - 1.0f);
         njSetConstantMaterial(((u8 *)v80));
         njCnkSetEasyMultiAmbient(0.5f, 0.5f, 0.5f);
-        func_00257580(0);
+        njCnkSetEasyMultiLight(0);
         njCnkSetEasyMultiLightMatrices();
         njCnkEasyMultiDrawObject(M(s32, v4, 0xd4));
     }

@@ -54,8 +54,8 @@ void func_019F9010(s32 a0) {
         }
         if (0.0f < M(f32, v8, 0x1c)) {
             njCnkSetGaMultiAmbient(1.0f, 1.0f, 1.0f);
-            func_0025DD90(0);
-            func_0025DE00();
+            njCnkSetGaMultiLightNum(0);
+            njCnkSetGaMultiLightMatrices();
             v20 = (M(f32, v8, 0x1c) - 1.0f);
             v24 = v28 = v2C = 0.0f;
             njSetConstantMaterial(((u8 *)&v20));

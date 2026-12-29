@@ -3,7 +3,7 @@
 extern char D_0018CD70[];
 
 /* whether either of the two names differs from the game's */
-s32 func_0017AA78(u8 *data) {
+s32 CardWrongGameName(u8 *data) {
     u8 *second = data + 0xE74;
     char *name = D_0018CD70;
     s32 differs = 0;

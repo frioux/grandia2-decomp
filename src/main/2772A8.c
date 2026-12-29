@@ -2,26 +2,26 @@
 
 extern void voBufDecCount(s32 *);
 extern s32 movVoBuf[];
-extern volatile s32 D_0040180C;
-extern volatile s32 D_00401804;
-extern volatile s32 D_00401808;
-extern volatile s32 D_00401818;
+extern volatile s32 movFrameSent;
+extern volatile s32 movDispActive;
+extern volatile s32 movVblankCount;
+extern volatile s32 movFrameStarve;
 /* G: 8 */
 
-s32 func_002772A8(void) {
-    if (D_0040180C != 0) {
+s32 movReleaseFrame(void) {
+    if (movFrameSent != 0) {
         voBufDecCount(&movVoBuf[0]);
-        D_0040180C = 0;
+        movFrameSent = 0;
     }
     return 0;
 }
 
-s32 func_002772D8(void) {
-    return D_0040180C;
+s32 movIsFrameSent(void) {
+    return movFrameSent;
 }
 
-void func_002772E8(void) {
-    D_00401804 = 1;
-    D_00401808 = 0;
-    D_00401818 = 0;
+void movDispStart(void) {
+    movDispActive = 1;
+    movVblankCount = 0;
+    movFrameStarve = 0;
 }

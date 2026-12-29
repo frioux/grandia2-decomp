@@ -1,7 +1,7 @@
 #include "common.h"
 
-extern s32 func_00255680(s32);
-extern s32 func_002556F0(s32);
+extern s32 gdFsReqDrvRead(s32);
+extern s32 gdFsReqRd32(s32);
 
 typedef struct {
     u8 pad0[0x38];
@@ -14,15 +14,15 @@ typedef struct {
     u8 pad[0xA];
     s32 index;
 } O;
-extern E sndBgmChannels[];
+extern E gAfsPartitions[];
 
 void afsRead(O *o, s32 arg1, s32 arg2) {
     o->state = 2;
     if (arg2 != 0) {
-        func_002556F0(sndBgmChannels[o->index].stream);
+        gdFsReqRd32(gAfsPartitions[o->index].stream);
         NO_TAIL_CALL();
         return;
     }
-    func_00255680(sndBgmChannels[o->index].stream);
+    gdFsReqDrvRead(gAfsPartitions[o->index].stream);
     NO_TAIL_CALL();
 }

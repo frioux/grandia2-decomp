@@ -23,7 +23,7 @@ extern Item1CA070 *mapModelTable;
 extern f32 D_00246C80;
 
 /* the rate the worn things leave of a cost */
-f32 func_001CA070(s32 index, s32 magic) {
+f32 WornItemCostRate(s32 index, s32 magic) {
     Member1CA070 *member = gMembers;
     Item1CA070 *items;
     Book1CA070 *book;

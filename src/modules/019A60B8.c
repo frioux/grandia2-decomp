@@ -30,7 +30,7 @@ void func_019A60B8(s32 a0) {
     njSetTextureNum(0);
     njColorBlendingMode(0, 8);
     njColorBlendingMode(1, 10);
-    func_00258EB0(1);
+    njDrawTexture3DHExStart(1);
     v8 = 0;
     while (v8 < 33) {
         verts.p[v8].a[1].w = 0;
@@ -56,7 +56,7 @@ void func_019A60B8(s32 a0) {
         v8 = (v8 + 1);
     }
     v730 = v30;
-    func_00258E60(((u8 *)v10), 66);
+    njDrawTexture3DHExSetData(((u8 *)v10), 66);
     v8 = 0;
     while (v8 < 33) {
         verts.p[v8].a[3].f = verts.v[((v8 * 2) + 1)].a[3].f = (((f32)v8) / 2.0f);
@@ -78,8 +78,8 @@ void func_019A60B8(s32 a0) {
         v8 = (v8 + 1);
     }
     v730 = v30;
-    func_00258E60(((u8 *)v10), 66);
-    func_00258E40();
+    njDrawTexture3DHExSetData(((u8 *)v10), 66);
+    njDrawTexture3DHExEnd();
     njColorBlendingMode(0, 8);
     njColorBlendingMode(1, 6);
     njFogEnable();

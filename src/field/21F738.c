@@ -9,10 +9,10 @@ typedef struct  {
     s32 count;
     S21F738 entries[1];
 } S24950C;
-extern S24950C *D_0024950C;
+extern S24950C *gFldBgList;
 
-S21F738 *func_0021F738(s32 arg0) {
-    S24950C *t = D_0024950C;
+S21F738 *FldBgFindById(s32 arg0) {
+    S24950C *t = gFldBgList;
     s32 n = t->count;
     s32 i;
 

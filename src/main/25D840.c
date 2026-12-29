@@ -17,12 +17,12 @@ void njUnitLightMatrix(void) {
 typedef struct {
     s64 m[8];
 } __attribute__((packed)) M;
-extern M D_002E6CD8;
+extern M njIdentityMatrix;
 extern M *njCurrentMatrix;
 
 void njUnitMatrix(M *m) {
     if (m == 0) {
         m = njCurrentMatrix;
     }
-    *m = D_002E6CD8;
+    *m = njIdentityMatrix;
 }

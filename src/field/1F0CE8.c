@@ -49,9 +49,9 @@ struct FldCharDef;
 struct FldEncGroup;
 struct FldHpGauge;
 struct FldMoveCmd;
-struct ChrObj *func_0020D248(s32);
+struct ChrObj *PartyGetMemberById(s32);
 struct ChrObj *ChrTenantGet(u32);
-struct GphModel *func_0020DD80(s32);
+struct GphModel *FldObjGet(s32);
 void OccAlphaPulseForward(u8 *);
 f32 OccEase(s32, f32);
 
@@ -184,13 +184,13 @@ void OccAlphaPulseForward(u8 *arg0) {
     for (i = 0; i <= a->last; i++) {
         switch (a->target) {
         case 0:
-            m = func_0020DD80(a->id + i);
+            m = FldObjGet(a->id + i);
             break;
         case 1:
             m = *(GphModel **)((u8 *)ChrTenantGet(a->id + i) + 0xC);
             break;
         case 2:
-            m = *(GphModel **)((u8 *)func_0020D248(a->id + i) + 0x24);
+            m = *(GphModel **)((u8 *)PartyGetMemberById(a->id + i) + 0x24);
             break;
         }
             switch (a->phase) {

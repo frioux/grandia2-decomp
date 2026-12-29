@@ -15,11 +15,11 @@ typedef struct {
     s32 unk58;
 } Card;
 
-extern Card *D_00187B28;
-extern void func_0017A218(s32 port);
+extern Card *gCardPorts;
+extern void CardClearPort(s32 port);
 
-s32 func_0017A4B0(s32 port, s32 op, s32 arg) {
-    Card *card = &D_00187B28[port];
+s32 CardOperationCallback(s32 port, s32 op, s32 arg) {
+    Card *card = &gCardPorts[port];
 
     switch (op) {
     case 0x12:
@@ -30,7 +30,7 @@ s32 func_0017A4B0(s32 port, s32 op, s32 arg) {
     case 1:
         if (arg == 0) {
             card->state = op;
-            if ((*(s32 (**)(s32, void *))func_00252AD8Slot)(port, card->unk14) == 0) {
+            if ((*(s32 (**)(s32, void *))mcGetDiskInfoSlot)(port, card->unk14) == 0) {
                 card->error = op;
             } else {
                 card->error = 0;
@@ -44,12 +44,12 @@ s32 func_0017A4B0(s32 port, s32 op, s32 arg) {
         if (card->unk50 != 0) {
             card->unk50 = 0;
         }
-        func_0017A218(port);
+        CardClearPort(port);
         card->unk4C = 0;
         break;
     default:
         card->result = arg;
-        (*(s32 (**)(s32, void *))func_00252AD8Slot)(port, card->unk14);
+        (*(s32 (**)(s32, void *))mcGetDiskInfoSlot)(port, card->unk14);
         break;
     }
     card->unk10 = 0;

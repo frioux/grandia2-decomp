@@ -28,7 +28,7 @@ extern S249908 *D_00249908[3];
 extern s16 D_0023B8DA;
 extern f32 D_0023B8F0[][4];
 extern S23B970 D_0023B970[];
-extern f32 func_002314E8(f32);
+extern f32 RandSpreadMiniGameDraw(f32);
 extern f32 func_00231540();
 extern void *func_0021A4C0(s32);
 extern void func_0022FA50(void *, f32 *);
@@ -78,12 +78,12 @@ void func_00230A30(void) {
             if (slot->x == (-700.0f)) {
                 slot->flags |= 1;
                 D_00249908[i]->flags &= ~8;
-                slot->target = 0.0f - func_002314E8(120.0f);
+                slot->target = 0.0f - RandSpreadMiniGameDraw(120.0f);
                 slot->speed = D_0023B8F0[D_0023B8DA][2] + func_00231540(D_0023B8F0[D_0023B8DA][3]);
                 slot->wait = temp_new + func_00231540(range->waitRange);
             } else
                 if (slot->flags & 1) {
-                slot->target = 0.0f - func_002314E8(120.0f);
+                slot->target = 0.0f - RandSpreadMiniGameDraw(120.0f);
                 slot->speed = D_0023B8F0[D_0023B8DA][0] + func_00231540(D_0023B8F0[D_0023B8DA][1], 0);
                 slot->wait = range->speed + func_00231540(range->range);
             } else {

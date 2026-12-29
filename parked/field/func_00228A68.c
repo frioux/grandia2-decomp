@@ -7,7 +7,7 @@ extern s32 D_2497A0;
 extern f32 D_2497B0;
 extern void MtxLoad();
 extern void MtxTransformFull();
-extern void func_002327A8();
+extern void AnglesToVec();
 
 void func_00228A68(u8 *arg0) {
     u8 *sp0;
@@ -162,7 +162,7 @@ loop_28:
                             temp_s1 = (*(s32 *)((u8 *)(arg0) + 0x4C));
                             temp_s1_2 = (s32) (((f32) temp_s1 + (2.0f * ((f32) (*(s32 (**)())syRandSlot)() * 0.000030517578f) * temp_f20_4)) - temp_f20_4);
                             if ((*(s32 *)((u8 *)(arg0) + 0x6C)) != 0) {
-                                func_002327A8(&D_2497B0, temp_s3_2, temp_s1_2);
+                                AnglesToVec(&D_2497B0, temp_s3_2, temp_s1_2);
                                 (*(s32 *)((u8 *)(&D_2497B0) + 0xC)) = 0;
                                 MtxTransformFull((s32) &D_2497B0, (s32) &D_2497B0);
                                 temp_f2 = -temp_f21_3;
@@ -170,7 +170,7 @@ loop_28:
                                 (*(f32 *)((u8 *)(temp_s0_2) + 0x14)) = (f32) ((*(f32 *)((u8 *)(&D_2497B0) + 4)) * temp_f2);
                                 (*(f32 *)((u8 *)(temp_s0_2) + 0x18)) = (f32) ((*(f32 *)((u8 *)(&D_2497B0) + 8)) * temp_f2);
                             } else {
-                                func_002327A8(temp_s0_2 + 0x10, temp_s3_2, temp_s1_2);
+                                AnglesToVec(temp_s0_2 + 0x10, temp_s3_2, temp_s1_2);
                                 temp_f1 = -temp_f21_3;
                                 (*(f32 *)((u8 *)(temp_s0_2) + 0x10)) = (f32) ((*(f32 *)((u8 *)(temp_s0_2) + 0x10)) * temp_f1);
                                 (*(f32 *)((u8 *)(temp_s0_2) + 0x18)) = (f32) ((*(f32 *)((u8 *)(temp_s0_2) + 0x18)) * temp_f1);

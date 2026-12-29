@@ -40,13 +40,13 @@ extern AreaList *D_00238EF0;
 #define SQRT(x) sqrtf(x)
 
 s32 EvtAreaGetCount(void);
-Area *func_001E1B18(s32);
+Area *EvtAreaGet(s32);
 void MtxSetTranslationVec(Vec4 *);
 void MtxRotateXYZ(s32, s32, s32);
 void MtxTransformFull(Vec4 *, Vec4 *);
 
 /* Lists the solid areas near a sphere. */
-void func_001DD1B0(f32 *pos, f32 r) {
+void EvtAreaGatherNear(f32 *pos, f32 r) {
     Vec4 at, ofs;
     f32 x, y, z, dx, dy, dz, d, radius;
     f32 scale;
@@ -57,7 +57,7 @@ void func_001DD1B0(f32 *pos, f32 r) {
     n = EvtAreaGetCount();
     (*(void (**)(void))njPushMatrixExSlot)();
     for (i = 0; i < n; i++) {
-        Area *a = func_001E1B18(i);
+        Area *a = EvtAreaGet(i);
 
         if (a->target == 2 && (a->flags & 1)) {
             x = a->pos[0];

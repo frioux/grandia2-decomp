@@ -12,8 +12,6 @@ typedef struct {
 } Table17FBD0;
 extern Table17FBD0 D_00237248;
 
-
-
 s32 SndLimitClear(void) {
     s32 i;
     Table17FBD0 *t = &D_00237248;
@@ -27,55 +25,40 @@ s32 SndLimitClear(void) {
 
 extern SndManager gSndManager;
 
-typedef struct  {
-    s32 unk0;
-    s32 sound;
-    union {
-        s16 *data;
-        u8 bytes[4];
-    } source;
-    s32 unkC;
-} Request;
 extern char D_0023FFA8[];
 extern s32 D_0023A34C;
 
 void SndLoadCommonBank(s16);
-void *func_001CEE38(s32);
-s32 func_00207BD8(s32 file, s32 sectors, void *buffer);
-s32 func_00207D00(char *name, s32 disc);
-void *func_00208AE0(s32 size);
+void *PartyMemberGet(s32);
+s32 FieldGdFsRead(s32 file, s32 sectors, void *buffer);
+s32 FieldGdFsOpen(char *name, s32 disc);
+void *FieldStaticAlloc32(s32 size);
 
 s32 SndInit(void) {
-    Request unused;
+    SndBankRequest unused;
     s32 size;
     s32 sectors;
     s32 i;
-    s32 file = func_00207D00(D_0023FFA8, D_0023A34C);
+    s32 file = FieldGdFsOpen(D_0023FFA8, D_0023A34C);
     if (file != 0) {
         s16 *data;
-        Request r;
-        func_00254F70(file, &size);
-        func_00254F60(file, &sectors);
+        gdFsGetFileSize(file, &size);
+        gdFsGetFileSctSize(file, &sectors);
         data = (*((s16 *(**)(s32)) memAllocSlot))(sectors << 11);
-        func_00207BD8(file, sectors, data);
+        FieldGdFsRead(file, sectors, data);
         gdFsClose(file);
-        r.sound = *data;
-        r.unk0 = 0;
-        r.source.data = data; /* through a union, or the stores come out in another order */
-        r.unkC = 0;
-        ((void (*)(Request *)) (*((s32 *) 0x102248)))(&r);
-        sdFlush();
+        SndSendBank(data);
         (*((void (**)(s16 *)) memFreeSlot))(data);
     }
     for (i = 0; i < 4; i++) {
-        u8 *member = func_001CEE38(i);
+        u8 *member = PartyMemberGet(i);
         if (member != 0) {
             SndLoadCommonBank(*((s16 *) (member + 2)));
         }
     }
     gSndManager.emitterCount = 0;
-    gSndManager.emitters = func_00208AE0(0x1B00);
-    gSndManager.slots = func_00208AE0(0x800);
+    gSndManager.emitters = FieldStaticAlloc32(0x1B00);
+    gSndManager.slots = FieldStaticAlloc32(0x800);
     gSndManager.slotCount = 0x40;
     for (i = 0; i < 0x100; i++) {
         SndSlot *slot = &gSndManager.slots[i];

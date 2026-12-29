@@ -21,7 +21,7 @@ void func_015C1DE8(s32 a0, s32 a1, s32 a2, s32 a3) {
     case 1:
         if (a1 >= 94) {
             M(s32, v14, 0x14)++;
-            func_00256B10(*(s32 *)(*(s32 *)btlMoviePlayerPtr), 3.0f);
+            movSetDepth(*(s32 *)(*(s32 *)btlMoviePlayerPtr), 3.0f);
         }
         break;
     case 2:

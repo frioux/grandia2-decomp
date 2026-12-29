@@ -17,9 +17,9 @@ typedef struct {
     s32 unk30[4];
 } E;
 extern E dbgWidgets[];
-extern void func_00292A78(s32 *, s32 *, E *);
+extern void dbgWidgetMeasure(s32 *, s32 *, E *);
 
-E *func_00292BC8(s32 a, s32 x, s32 y, s32 w, s32 h, s32 f, s32 g, s32 k) {
+E *dbgWidgetCreate(s32 a, s32 x, s32 y, s32 w, s32 h, s32 f, s32 g, s32 k) {
     s32 i;
 
     for (i = 0x7F; i >= 0 && dbgWidgets[i].used != 0; i--) {
@@ -37,6 +37,6 @@ E *func_00292BC8(s32 a, s32 x, s32 y, s32 w, s32 h, s32 f, s32 g, s32 k) {
     dbgWidgets[i].used = a;
     dbgWidgets[i].unk1C = g;
     dbgWidgets[i].unk2C = k;
-    func_00292A78(&dbgWidgets[i].w, &dbgWidgets[i].h, &dbgWidgets[i]);
+    dbgWidgetMeasure(&dbgWidgets[i].w, &dbgWidgets[i].h, &dbgWidgets[i]);
     return &dbgWidgets[i];
 }

@@ -14,7 +14,7 @@ f32 InvSqrt(f32 x);  /* 1 / sqrt */
 
 
 
-void func_001CF230(f32 *r, f32 *a) {
+void VecCopyTrail(f32 *r, f32 *a) {
     *r++ = *a++;
     r[0] = a[0];
     r[1] = a[1];

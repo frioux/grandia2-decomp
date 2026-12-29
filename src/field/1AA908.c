@@ -1,4 +1,5 @@
 #include "common.h"
+#include "field_menu.h"
 
 typedef struct {
     u8 pad0[0x10];
@@ -15,19 +16,17 @@ typedef struct {
 
 extern Pad *gFieldPad;
 extern u8 D_00236CD1;
-extern u8 D_00236CE8;
+extern u8 gMsgWindow;
 extern Allowed D_00236DB8;
 extern s32 gMenuState[][6]; /* the cursor rows of each screen */
-extern s32 D_00237944;
 extern u16 gMenuPage;
-extern s8 D_002425C8[];
 
 s32 EvtScnrFlagGet(s32 flag);
 void EvtScnrFlagSet(s32 flag, s32 value);
 
 /* Removes from this frame's buttons those that the running script does not
  * allow, and forgets the script's marks once the allowed one is used. */
-void func_001AA908(void) {
+void MenuTutorialFilterInput(void) {
     u32 buttons = gFieldPad->pressed;
     s32 i;
 
@@ -55,7 +54,7 @@ void func_001AA908(void) {
         gFieldPad->pressed &= ~2;
         EvtScnrFlagSet(0x8DB, 0);
         EvtScnrFlagSet(0x8DA, 0);
-        if (D_00236CE8 == 1 || (D_00236CD1 & 4)) {
+        if (gMsgWindow == 1 || (D_00236CD1 & 4)) {
             gFieldPad->pressed = 0;
             return;
         }
@@ -72,7 +71,7 @@ void func_001AA908(void) {
         if (EvtScnrFlagGet(0x8DD) != 0 && (gFieldPad->pressed & 4)) {
             if (D_00236DB8.screen == gMenuPage) {
                 if (D_00236DB8.screen == 0xFFFF) {
-                    if (D_00236DB8.row[0] == D_002425C8[D_00237944]) {
+                    if (D_00236DB8.row[0] == gMenuWheelPages[D_00237938.choice]) {
                         EvtScnrFlagSet(0x8DA, 1);
                         gFieldPad->pressed &= 4;
                     } else {

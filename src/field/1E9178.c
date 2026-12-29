@@ -62,17 +62,17 @@ typedef struct RotFlare {
     f32 angle;
 } RotFlare;
 
-void *func_0020DD80(s32);
-void *func_00216C98(void *, s32);
-void func_001E7120(void *, f32 *);
-void func_001E69B0(void *, f32 *);
-RotArea *func_001E1B18(s32);
+void *FldObjGet(s32);
+void *ChrModelFindPart(void *, s32);
+void ChrObjGetRotationOccOp(void *, f32 *);
+void ObjGetRotationOccOp(void *, f32 *);
+RotArea *EvtAreaGet(s32);
 RotChr *ChrTenantGet(s16);
-RotEnemy *func_0020D248(s16);
-RotEnemy *func_001CEE38(s16);
-RotFlare *func_0021F738(s16);
-void func_00224BD8(s32);
-void func_00224B10(s16 *, s16 *, f32 *, f32 *);
+RotEnemy *PartyGetMemberById(s16);
+RotEnemy *PartyMemberGet(s16);
+RotFlare *FldBgFindById(s16);
+void FldLensFlareSetOn(s32);
+void FldLensFlareGet(s16 *, s16 *, f32 *, f32 *);
 void OccWrapDegrees3(f32 *);
 void OccEnd(OccEntry *);
 
@@ -99,25 +99,25 @@ void func_001E9178(OccEntry *o) {
     case 4:
         switch (((OccRot *)((u8 *)(o) + 0x20))->target) {
         case 0: {
-            void *m = func_0020DD80(s->id);
+            void *m = FldObjGet(s->id);
             if (m == 0) {
                 goto fail;
             }
             if (o->flags & 0x100) {
-                void *p = func_00216C98(m, s->part);
+                void *p = ChrModelFindPart(m, s->part);
                 if (p == 0) {
                     goto fail;
                 }
                 from = s->from;
-                func_001E7120(p, from);
+                ChrObjGetRotationOccOp(p, from);
             } else {
                 from = s->from;
-                func_001E69B0(m, from);
+                ObjGetRotationOccOp(m, from);
             }
             break;
         }
         case 1: {
-            RotArea *a = func_001E1B18(s->id);
+            RotArea *a = EvtAreaGet(s->id);
             if (a == 0) {
                 goto fail;
             }
@@ -142,9 +142,9 @@ void func_001E9178(OccEntry *o) {
         case 4: {
             RotEnemy *e;
             if (s->target == 3) {
-                e = func_0020D248(s->id);
+                e = PartyGetMemberById(s->id);
             } else {
-                e = func_001CEE38(s->id);
+                e = PartyMemberGet(s->id);
             }
             if (e == 0) {
                 goto fail;
@@ -156,7 +156,7 @@ void func_001E9178(OccEntry *o) {
             break;
         }
         case 5: {
-            RotFlare *f = func_0021F738(s->id);
+            RotFlare *f = FldBgFindById(s->id);
             if (f == 0) {
         fail:
                 OccEnd(o);
@@ -173,8 +173,8 @@ void func_001E9178(OccEntry *o) {
             f32 w[4];
             s16 cam[2];
             from = s->from;
-            func_00224BD8(0);
-            func_00224B10(&cam[0], &cam[1], v, w);
+            FldLensFlareSetOn(0);
+            FldLensFlareGet(&cam[0], &cam[1], v, w);
             s->from[0] = 0;
             s->from[2] = v[3];
             s->from[1] = 0;

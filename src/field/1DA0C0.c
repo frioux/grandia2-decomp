@@ -20,12 +20,12 @@ typedef struct Obj {
 
 typedef f32 Vec4[4] __attribute__((aligned(16)));
 
-Chr *func_001CEE38(s32);
+Chr *PartyMemberGet(s32);
 
 /* Turns an object to face away from the leader. */
-void func_001DA0C0(Obj *o) {
+void ChrTurnToPlayer(Obj *o) {
     Vec4 d;
-    Model *p = func_001CEE38(0)->model;
+    Model *p = PartyMemberGet(0)->model;
     f32 len;
     s32 a;
 

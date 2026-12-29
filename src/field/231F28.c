@@ -6,7 +6,7 @@ f32 InvSqrt(f32 x);
 
 /* Snaps a direction to whichever of the four axis directions in the ground
  * plane it is nearest; y is kept. */
-void func_00231F28(f32 *in, f32 *out) {
+void VecSnapToAxisDbgDraw(f32 *in, f32 *out) {
     f32 x = *in++;
     f32 y = in[0];
     f32 z = in[1];
@@ -41,8 +41,8 @@ extern u8 gFieldMenuOpen;
 extern u16 gMsgNotedTimer; /* frames until the noted message is closed */
 extern u16 gMsgNotedId; /* that message's id */
 
-s32 func_002220D8(void);
-void func_00222518(f32 *a, f32 *b);
+s32 FogIsOn(void);
+void FadeGet(f32 *a, f32 *b);
 void MsgClose(void);
 void MsgFrameUpdate(void);
 void MsgFrameDraw(void);

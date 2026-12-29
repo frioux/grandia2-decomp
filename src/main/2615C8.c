@@ -7,16 +7,16 @@ typedef struct {
     u32 time;
     Vec *v;
 } Key;
-extern f32 D_002E71A0;
-extern s32 D_002E71A8;
+extern f32 njCnkMotionFrame;
+extern s32 njCnkShapeMotion;
 extern s32 __th_getkeypt_main(s32, s32, f32, Key **, Key **);
 
-s32 func_002615C8(s32 type, Vec *out, s32 i) {
-    f32 t = D_002E71A0;
+s32 njCnkShapeInterpolate(s32 type, Vec *out, s32 i) {
+    f32 t = njCnkMotionFrame;
     Key *a, *b;
 
     if (type == 0x10 || type == 0x20) {
-        if (__th_getkeypt_main(D_002E71A8, type, t, &a, &b) != 0) {
+        if (__th_getkeypt_main(njCnkShapeMotion, type, t, &a, &b) != 0) {
             Vec *va = a->v;
             Vec *vb = b->v;
             f32 k = (t - (f32)a->time) / ((f32)b->time - (f32)a->time);

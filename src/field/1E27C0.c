@@ -1,6 +1,6 @@
 #include "common.h"
 
-void func_001E27C0(void *arg0, f32 fparg0, f32 fparg1, f32 fparg2) {
+void ObjMoveToXYZOcc(void *arg0, f32 fparg0, f32 fparg1, f32 fparg2) {
     f32 temp_f1;
     f32 new_var;
     f32 temp_f2;

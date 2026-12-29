@@ -37,10 +37,10 @@ typedef struct GphModel {
     f32 blend;
 } GphModel;
 
-struct GphPart *func_00216C98(struct GphModel *, s32);
+struct GphPart *ChrModelFindPart(struct GphModel *, s32);
 struct OccCond;
 struct OccEntry;
-struct GphModel *func_0020DD80(s32);
+struct GphModel *FldObjGet(s32);
 void OccEnd(struct OccEntry *);
 void OccShakeForwardStart(struct OccEntry *);
 
@@ -162,13 +162,13 @@ void OccShakeForwardStart(OccEntry *o) {
     s32 m;
     s32 t;
 
-    e = func_0020DD80((( OccShake *)((u8 *)(o) + 0x20))->id);
+    e = FldObjGet((( OccShake *)((u8 *)(o) + 0x20))->id);
     if (e == ((void *)0)) {
         OccEnd(o);
         return;
     }
     if (s->part != 0) {
-        GphPart *n = func_00216C98(e, s->part);
+        GphPart *n = ChrModelFindPart(e, s->part);
         s->base[0] = n->rot[0];
         s->base[1] = n->rot[1];
         s->base[2] = n->rot[2];

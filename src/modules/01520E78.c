@@ -22,7 +22,7 @@ void func_01520E78(s32 a0, s32 a1, s32 a2, s32 a3) {
         }
         func_0011DEB0(M(s32, v10, 0x18), 0);
     } else if (a1 == 138) {
-        func_00256AE8(*(s32 *)(*(s32 *)btlMoviePlayerPtr), 1);
+        movSetBlendMode(*(s32 *)(*(s32 *)btlMoviePlayerPtr), 1);
         ((s32 (*)(s32, s32))(M(s32, *(s32 *)(*(s32 *)(*(s32 *)btlMoviePlayerPtr)), 0x28)))(*(s32 *)(*(s32 *)btlMoviePlayerPtr), 1);
         func_0012BD10(1.0f, 1.0f, 1.0f);
         func_0012B4D0(1);

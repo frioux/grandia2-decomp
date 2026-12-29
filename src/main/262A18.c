@@ -14,27 +14,27 @@ typedef struct {
     u32 flags;
 } Ctx;
 
-extern Ctx *D_00BB8AFC;
-extern u32 D_008459D4;
-extern s32 D_002E6E74;
-extern s16 *D_002E6E78[];
-extern s32 D_002E7114;
+extern Ctx *thCurrentModelCache;
+extern u32 thPacketTexId;
+extern s32 thPlistCacheDepth;
+extern s16 *thCachedPlists[];
+extern s32 thModifierVolumeSet;
 extern char D_003FD708[];
 extern char D_003FD730[];
 extern char D_003FD758[];
-extern s32 func_00272240(u16, s32);
-extern u32 func_002745D8(u32);
-extern void func_00261130(u16);
-extern void func_00261308(u32);
-extern void func_00261390(u32);
-extern void func_002613F8(u32);
+extern s32 thCnkSetTextureAttr(u16, s32);
+extern u32 thTexListGetNum(u32);
+extern void njSetBlendFromAttr(u16);
+extern void njCnkSetDiffuse(u32);
+extern void njCnkSetAmbient(u32);
+extern void njCnkSetSpecular(u32);
 extern void func_00261460(s16 *);
 extern Node *entry_strip_header(Node *);
 extern void func_00261998(Node *, s32, f32, s16 *, s32);
 extern void scePrintf(char *, ...);
 
 /* Carry out a polygon list: state changes and runs of polygons. */
-void func_00262A18(s16 *list, s32 clip) {
+void thCnkPlistDraw(s16 *list, s32 clip) {
     s32 op;
     s32 code;
     s32 length;
@@ -49,14 +49,14 @@ void func_00262A18(s16 *list, s32 clip) {
         if (code < 8) {
             if (code == 4) {
                 op = (op >> 8) & 0xFF;
-                D_002E6E74++;
-                D_002E6E78[op] = list;
-                D_00BB8AFC->flags |= 0x20;
+                thPlistCacheDepth++;
+                thCachedPlists[op] = list;
+                thCurrentModelCache->flags |= 0x20;
                 break;
             } else if (code == 5) {
                 op = (op >> 8) & 0xFF;
-                func_00262A18(D_002E6E78[op], clip);
-                if (--D_002E6E74 < 0) {
+                thCnkPlistDraw(thCachedPlists[op], clip);
+                if (--thPlistCacheDepth < 0) {
                     for (;;) {
                     }
                 }
@@ -65,33 +65,33 @@ void func_00262A18(s16 *list, s32 clip) {
             if (code == 8) {
                 s32 n = *list++;
 
-                func_00272240(op, n);
-                D_008459D4 = func_002745D8(n & 0xFFFF1FFF);
+                thCnkSetTextureAttr(op, n);
+                thPacketTexId = thTexListGetNum(n & 0xFFFF1FFF);
             }
         } else if (code < 32) {
             length = *list++;
             if (code == 0x17) {
-                func_00261130(op);
-                func_00261308(*(u32 *)list);
-                func_00261390(*(u32 *)(list + 2));
-                func_002613F8(*(u32 *)(list + 4));
+                njSetBlendFromAttr(op);
+                njCnkSetDiffuse(*(u32 *)list);
+                njCnkSetAmbient(*(u32 *)(list + 2));
+                njCnkSetSpecular(*(u32 *)(list + 4));
             } else if (code == 0x11) {
-                func_00261130(op);
-                func_00261308(*(u32 *)list);
+                njSetBlendFromAttr(op);
+                njCnkSetDiffuse(*(u32 *)list);
             } else if (code == 0x12) {
-                func_00261130(op);
-                func_00261390(*(u32 *)list);
+                njSetBlendFromAttr(op);
+                njCnkSetAmbient(*(u32 *)list);
             } else if (code == 0x13) {
-                func_00261130(op);
-                func_00261308(*(u32 *)list);
-                func_00261390(*(u32 *)(list + 2));
+                njSetBlendFromAttr(op);
+                njCnkSetDiffuse(*(u32 *)list);
+                njCnkSetAmbient(*(u32 *)(list + 2));
             } else if (code == 0x14) {
-                func_00261130(op);
-                func_002613F8(*(u32 *)list);
+                njSetBlendFromAttr(op);
+                njCnkSetSpecular(*(u32 *)list);
             } else if (code == 0x15) {
-                func_00261130(op);
-                func_00261308(*(u32 *)list);
-                func_002613F8(*(u32 *)(list + 2));
+                njSetBlendFromAttr(op);
+                njCnkSetDiffuse(*(u32 *)list);
+                njCnkSetSpecular(*(u32 *)(list + 2));
             } else {
                 scePrintf(D_003FD708, code);
             }
@@ -99,9 +99,9 @@ void func_00262A18(s16 *list, s32 clip) {
         } else if (code < 64) {
             length = *list++;
             if (code == 0x38) {
-                D_00BB8AFC->flags |= 0x10;
-                if (D_002E7114 == 0) {
-                    D_002E7114 = 1;
+                thCurrentModelCache->flags |= 0x10;
+                if (thModifierVolumeSet == 0) {
+                    thModifierVolumeSet = 1;
                     func_00261460(list);
                 }
             } else {
@@ -114,12 +114,12 @@ void func_00262A18(s16 *list, s32 clip) {
             texture = *list++;
             if (op & 0x8000) {
                 type = op & 0x7FFF;
-                D_00BB8AFC->flags |= 0x320;
+                thCurrentModelCache->flags |= 0x320;
             }
-            node = entry_strip_header(D_00BB8AFC->nodes);
-            D_00BB8AFC->count++;
-            if (D_00BB8AFC->nodes == 0) {
-                D_00BB8AFC->nodes = node;
+            node = entry_strip_header(thCurrentModelCache->nodes);
+            thCurrentModelCache->count++;
+            if (thCurrentModelCache->nodes == 0) {
+                thCurrentModelCache->nodes = node;
             }
             node->glyph = type;
             if (code == 0x40) {

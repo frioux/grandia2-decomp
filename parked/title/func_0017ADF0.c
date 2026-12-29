@@ -5,7 +5,7 @@
 extern s32 D_00187C28;
 extern s32 D_0018BA80;
 
-void func_0017AD90(void) {
+void CardClearFileList(void) {
     s32 new_var;
     new_var = D_0018BA80;
     if (D_00187C28 != 0) {
@@ -36,7 +36,7 @@ typedef struct {
     u8 unk36[6];
 } Slot17ADF0;
 
-extern s32 func_0017AA78(Save17ADF0 *);
+extern s32 CardWrongGameName(Save17ADF0 *);
 extern void func_0017AAD8(s32, s32);
 extern s32 D_00187B2C;
 extern Save17ADF0 *D_0018BA84;
@@ -47,7 +47,7 @@ void func_0017ADF0(s32 unused, s32 slot) {
 
     switch (s->state) {
     case 0:
-        if (func_0017AA78(D_0018BA84) == 0) {
+        if (CardWrongGameName(D_0018BA84) == 0) {
             {
                 char *p = &s->name[0x1F];
 

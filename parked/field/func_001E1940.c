@@ -29,8 +29,8 @@ typedef struct Area {
     f32 height;
 } Area;
 
-void func_001E07A0(Vec4 *, Vec4 *, Vec4 *);
-void func_001E0820(Vec4 *, f32);
+void VecSubEvtArea(Vec4 *, Vec4 *, Vec4 *);
+void VecScale3EvtArea(Vec4 *, f32);
 f32 VuVecDot(Vec4 *, Vec4 *);
 f32 InvSqrt(f32);
 
@@ -61,8 +61,8 @@ s32 func_001E1940(Vec4 *pos, Area *a, f32 r) {
     top.x = low.x;
     top.z = low.z;
     top.y = low.y + height;
-    func_001E07A0(&axis, pos, &low);
-    func_001E07A0(&d, &top, &low);
+    VecSubEvtArea(&axis, pos, &low);
+    VecSubEvtArea(&d, &top, &low);
     d.w = 0.0f;
     len2 = VuVecDot(&d, &d);
     height = sqrtf(len2);
@@ -76,8 +76,8 @@ s32 func_001E1940(Vec4 *pos, Area *a, f32 r) {
         return 0;
     }
     r += radius;
-    func_001E0820(&d, t * len2);
-    func_001E07A0(&closest, &axis, &d);
+    VecScale3EvtArea(&d, t * len2);
+    VecSubEvtArea(&closest, &axis, &d);
     closest.w = 0.0f;
     if (r * r < VuVecDot(&closest, &closest)) {
         return 0;

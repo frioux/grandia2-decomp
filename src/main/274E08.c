@@ -12,7 +12,7 @@ extern s32 iopStatusReady(void);
 extern s32 iopFetchStatus(void);
 extern s32 iopCommand(s16 command, s32 a, void *b, s32 c);
 
-void func_00274E08(void) {
+void iopEmptyStub(void) {
 }
 
 /* sends what is queued and asks for the IOP's status; called every frame and

@@ -8,18 +8,18 @@ typedef struct Block {
     s32 size;
     s32 frames;
 } Block;
-extern Block *D_00BBB308;
-extern Block *D_00BBB30C;
-extern s32 D_00BBB318;
+extern Block *gsMemSpareList;
+extern Block *gsMemList;
+extern s32 gsMemFreeUnits;
 
-void func_00270C28(s32 addr) {
+void gsMemFreeNow(s32 addr) {
     Block *b;
     Block *p;
     Block *n;
     volatile unsigned int pad;
     struct Block *new_var2;
     struct Block *new_var;
-    b = D_00BBB30C->next;
+    b = gsMemList->next;
     while (b->addr != addr) {
         new_var = b->next;
         if (new_var == 0) {
@@ -51,7 +51,7 @@ void func_00270C28(s32 addr) {
         b->size = size & 0x1FFFFFFF;
     }
 //}
-    D_00BBB318 += b->size;
+    gsMemFreeUnits += b->size;
     p = (new_var2 = b->prev);
     if ((p == 0) || (p->size <= 0)) {
         goto next;
@@ -62,9 +62,9 @@ void func_00270C28(s32 addr) {
     if (b->next != 0) {
         b->next->prev = b->prev;
     }
-    b->prev = D_00BBB308;
-    b->next = D_00BBB308->next;
-    D_00BBB308->next = b;
+    b->prev = gsMemSpareList;
+    b->next = gsMemSpareList->next;
+    gsMemSpareList->next = b;
     new_var = b->next;
     if (new_var != 0) {
         new_var->prev = b;

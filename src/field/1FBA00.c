@@ -1,9 +1,9 @@
 #include "common.h"
 #include "slots.h"
 
-extern void func_001F8B00(void);
-extern s32 func_00207BD8(s32, s32, void *);
-extern s32 func_00207D00(char *, s32);
+extern void FieldVSyncInstall(void);
+extern s32 FieldGdFsRead(s32, s32, void *);
+extern s32 FieldGdFsOpen(char *, s32);
 extern char D_00244668[];
 extern s32 D_0023A348;
 extern u8 *gBattleParams;
@@ -18,22 +18,22 @@ static inline void ClearTo(s32 *word, s32 *end) {
 
 /* loads a program to 0x108000, runs it with the battle's parameters and goes
    to the title program when its answer says so */
-s32 func_001FBA00(s32 arg0) {
+s32 FieldRunProgram(s32 arg0) {
     u32 (*program)(s32, u8 *) = (u32 (*)(s32, u8 *)) 0x108000;
     s32 info[2];
-    s32 file = func_00207D00(D_00244668, D_0023A348);
+    s32 file = FieldGdFsOpen(D_00244668, D_0023A348);
     u32 result;
 
     if (file != 0) {
-        func_00254F70(file, &info[0]);
-        func_00254F60(file, &info[1]);
-        func_00207BD8(file, info[1], (void *) 0x108000);
+        gdFsGetFileSize(file, &info[0]);
+        gdFsGetFileSctSize(file, &info[1]);
+        FieldGdFsRead(file, info[1], (void *) 0x108000);
         gdFsClose(file);
         ClearTo((s32 *) ((info[1] << 11) + (s32) program), (s32 *) 0x178000);
         FlushCache(0);
         FlushCache(2);
         result = program(arg0 | 0x8000, gBattleParams);
-        func_001F8B00();
+        FieldVSyncInstall();
         switch ((result >> 16) & 0xFFF) {
         case 0:
             break;

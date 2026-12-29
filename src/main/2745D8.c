@@ -10,7 +10,7 @@ typedef struct {
 } L;
 extern L *njCurrentTexList;
 
-s32 func_002745D8(u32 n) {
+s32 thTexListGetNum(u32 n) {
     L *list = njCurrentTexList;
 
     /* one shared "return 0" in front of the body, as on the disc */

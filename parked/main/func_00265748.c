@@ -6,7 +6,7 @@ typedef struct  {
     f32 z;
 } E;
 
-void func_00265748(E **a, s32 low, s32 high) {
+void thTransEntriesQuickSort(E **a, s32 low, s32 high) {
     s32 i;
     do {
         f32 pivot = a[(low + high) >> 1]->z;
@@ -28,7 +28,7 @@ void func_00265748(E **a, s32 low, s32 high) {
             }
         }
         if (low < j) {
-            func_00265748(a, low, j);
+            thTransEntriesQuickSort(a, low, j);
         }
         do {
             low = i;

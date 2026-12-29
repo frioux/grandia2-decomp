@@ -1,7 +1,7 @@
 #include "common.h"
 #include "slots.h"
 
-extern s32 func_00208AE0(s32);
+extern s32 FieldStaticAlloc32(s32);
 extern s32 func_0020E648();
 extern s32 func_0020E680(s32);
 extern s32 D_0023AD4C;
@@ -11,7 +11,7 @@ void func_0020E700(void) {
     s32 temp_v0;
 
     func_0020E648();
-    temp_v0 = func_00208AE0(0x10000);
+    temp_v0 = FieldStaticAlloc32(0x10000);
     func_0020E680(temp_v0);
     D_0023AD4C = temp_v0 + 0xFF00;
 }
@@ -36,8 +36,8 @@ typedef struct  {
 extern S23A918 D_0023A918;
 extern s32 D_0023A1F0[];
 extern s32 D_0023AD20;
-extern s32 func_00233D00(void *);
-extern void func_002093F8(void *);
+extern s32 TexEntryLoad(void *);
+extern void MdlPoolSelect(void *);
 extern s32 func_00234278(void *);
 
 void func_0020E758(u8 *data, s32 size) {
@@ -52,20 +52,20 @@ void func_0020E758(u8 *data, s32 size) {
             n = D_0023A918.count;
             D_0023A918.count = n + 1;
             D_0023A918.ids[n] = chunk->value;
-            func_00233D00(chunk);
+            TexEntryLoad(chunk);
         }
         if (chunk->magic == 0x4332364C) {
             tex = (*((S20E758Tex *(**)(s32)) memAllocSlot))(chunk->value);
-            (*((void (**)(S20E758Tex *, void *)) func_00251D88Slot))(tex, chunk + 1);
+            (*((void (**)(S20E758Tex *, void *)) sysLzExpandSlot))(tex, chunk + 1);
             n = D_0023A918.count;
             D_0023A918.count = n + 1;
             D_0023A918.ids[n] = tex->buffer;
-            func_00233D00(tex);
+            TexEntryLoad(tex);
             (*((void (**)(S20E758Tex *)) memFreeSlot))(tex);
         }
         data = (data + chunk->size) + 8;
     }
-    func_002093F8(D_0023A1F0);
+    MdlPoolSelect(D_0023A1F0);
     D_0023AD20 = func_00234278(&D_0023A918);
 }
 
@@ -74,7 +74,7 @@ typedef struct  {
     s32 second;
 } S248F60;
 extern u32 D_0023A910;
-extern s32 D_0023A3D4;
+extern s32 gFieldWorkBuffer;
 extern s32 D_00248F68;
 extern S248F60 D_00248F60;
 extern s32 FieldReadStart(s32, s32, void *);
@@ -93,7 +93,7 @@ s32 func_0020E8B8(void) {
     u8 *data;
     switch (D_0023A910) {
         case 0:
-            D_00248F68 = D_0023A3D4;
+            D_00248F68 = gFieldWorkBuffer;
             D_00248F60.first = FieldReadStart(0x82, 2, FieldHeapAlloc);
             D_00248F60.second = FieldReadStart(0x82, 3, func_0020E748);
             D_0023A910++;

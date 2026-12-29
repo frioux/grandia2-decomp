@@ -1,7 +1,7 @@
 /* levers best, score 130. */
 #include "common.h"
 
-void func_00251D88(u8 *dst, const u8 *src) {
+void sysLzExpand(u8 *dst, const u8 *src) {
     u8 *end = dst;
     const u8 *in = src + 4;
     s32 bits = 0;

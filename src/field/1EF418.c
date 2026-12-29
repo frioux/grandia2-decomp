@@ -46,12 +46,12 @@ typedef struct OccFoe {
 } OccFoe;
 
 OccChr *ChrTenantGet(s32);
-OccFoe *func_0020D248(s32);
-OccFoe *func_001CEE38(s32);
-s32 func_001F33D8(s16, s16, s32);
-void func_001F7810(void *, f32 *, s32, f32);
+OccFoe *PartyGetMemberById(s32);
+OccFoe *PartyMemberGet(s32);
+s32 EvtFlagSetByType(s16, s16, s32);
+void FldObjMoveVelocity(void *, f32 *, s32, f32);
 void func_001F7988(void *, f32 *, s32, f32);
-void func_001F3510(f32 *, s32);
+void VecRotateY(f32 *, s32);
 void func_00227DD8(s32);
 
 void func_001EF418(OccEntry *o) {
@@ -73,7 +73,7 @@ void func_001EF418(OccEntry *o) {
             return;
         case 1:
             if (o->timer > 0) {
-                func_001F7810(c, a->vel, (o->flags & 0x200) ? 2 : 0, 1.0f);
+                FldObjMoveVelocity(c, a->vel, (o->flags & 0x200) ? 2 : 0, 1.0f);
                 return;
             }
             c->model->pos[0] = a->pos[0];
@@ -90,9 +90,9 @@ void func_001EF418(OccEntry *o) {
     case 5: {
         OccFoe *c;
         if (a->target == 1) {
-            c = func_0020D248(a->id);
+            c = PartyGetMemberById(a->id);
         } else if (a->target == 5) {
-            c = func_001CEE38(a->id);
+            c = PartyMemberGet(a->id);
         } else {
             return;
         }
@@ -121,10 +121,10 @@ void func_001EF418(OccEntry *o) {
         break;
     }
     case 2: {
-        OccFoe *lead = func_001CEE38(0);
+        OccFoe *lead = PartyMemberGet(0);
         n = 0;
         for (i = 0; i < 4; i++) {
-            OccFoe *q = func_001CEE38(i);
+            OccFoe *q = PartyMemberGet(i);
             if (q != 0) {
                 if (q->moves == 0) {
                     if (o->flags & 0x400) {
@@ -141,21 +141,21 @@ void func_001EF418(OccEntry *o) {
         return;
     }
     case 3: {
-        OccFoe *lead = func_001CEE38(0);
-        OccFoe *c = func_0020D248(9);
+        OccFoe *lead = PartyMemberGet(0);
+        OccFoe *c = PartyGetMemberById(9);
         f32 v[3];
         f32 d;
         v[0] = 36.601;
         v[1] = 133.99;
         v[2] = -9.122;
-        func_001F3510(v, lead->angle);
+        VecRotateY(v, lead->angle);
         v[0] += lead->model->pos[0] - c->model->pos[0];
         v[1] += lead->model->pos[1] - c->model->pos[1];
         v[2] += lead->model->pos[2] - c->model->pos[2];
         d = sqrtf(v[0] * v[0] + v[1] * v[1] + v[2] * v[2]);
         if (d < a->speed) {
             c->flags &= ~0x40;
-            func_001F33D8(1, 0xCE, 1);
+            EvtFlagSetByType(1, 0xCE, 1);
             NO_TAIL_CALL();
             return;
         }

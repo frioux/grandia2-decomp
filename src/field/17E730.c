@@ -51,16 +51,16 @@ typedef struct {
     u32 unk38;
 } DmaTimes;
 
-extern s32 D_00236470;   /* corner of the screen */
+extern s32 gPerfCorner;   /* corner of the screen */
 extern u32 D_00236650[]; /* colors, good to bad */
 extern u32 D_00239E90;
 extern u32 D_00239E94;
 extern u32 D_00239E98;
-extern DmaTimes D_0023A240;
+extern DmaTimes gPerfStats;
 extern s32 DebugGetMode(void);
 
 /* prints the frame times in milliseconds, colored by how bad they are */
-void func_0017E898(void) {
+void DebugPerfPrint(void) {
     f32 frame;
     f32 cpu;
     f32 vu;
@@ -69,20 +69,20 @@ void func_0017E898(void) {
     s32 color;
     s32 x;
     s16 y;
-    frame = (((f32) func_0025F548(D_00239E90)) / 333.33f) + 4.0f;
-    cpu = ((f32) func_0025F548(D_00239E98)) / 333.33f;
-    vu = ((f32) func_0025F548(D_00239E94)) / 333.33f;
-    func_00259408(&D_0023A240);
-    gs = ((f32) func_0025F548(D_0023A240.unk38)) / 333.33f;
+    frame = (((f32) syTmrCountToMicro(D_00239E90)) / 333.33f) + 4.0f;
+    cpu = ((f32) syTmrCountToMicro(D_00239E98)) / 333.33f;
+    vu = ((f32) syTmrCountToMicro(D_00239E94)) / 333.33f;
+    func_00259408(&gPerfStats);
+    gs = ((f32) syTmrCountToMicro(gPerfStats.unk38)) / 333.33f;
     gs += ((f32)
-func_0025F548((&D_0023A240)->unk34)
+syTmrCountToMicro((&gPerfStats)->unk34)
 ) / 333.33f;
     if (DebugGetMode() == 1) {
         x = 0x1B;
         y = 0x1C;
     } else {
-        x = ((D_00236470 % 3) * 13) + 1;
-        y = ((D_00236470 / 3) * 12) + 4;
+        x = ((gPerfCorner % 3) * 13) + 1;
+        y = ((gPerfCorner / 3) * 12) + 4;
     }
     njPrint((x << 16) | y, STR_0023CE98, frame);
     do { /* matching quirk */

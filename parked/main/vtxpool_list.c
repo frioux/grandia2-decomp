@@ -1,4 +1,4 @@
-/* levers best, score 450. */
+/* levers best, score 340. */
 #include "common.h"
 
 typedef struct  {
@@ -8,8 +8,8 @@ typedef struct  {
     s32 used;
 } B;
 extern B sysHeapNodes[];
-extern s32 D_00B37A28;
-extern s32 func_00269CB8(s32, s32 *, B **, B **);
+extern s32 thHeapUsedCount;
+extern s32 thHeapFindFit();
 extern void scePrintf();
 extern char D_003FDD18[];
 extern char D_003FDD58[];
@@ -23,7 +23,7 @@ s32 vtxpool_list(s32 size) {
     s32 index;
     s32 old;
     s32 rest;
-    index = func_00269CB8(size, &total, &found, &unused);
+    index = thHeapFindFit(size, &total, &found, &unused, rest);
     if (found == 0) {
         scePrintf(D_003FDD18, total, size);
         return 0;
@@ -54,7 +54,7 @@ s32 vtxpool_list(s32 size) {
                     found->flags |= 4;
                 }
                 if (rest < 0) {
-                    scePrintf(D_003FDD58, rest);
+                    scePrintf(D_003FDD58, rest, unused, found);
                     scePrintf(D_003FDD78, old, size, found->pos, found->size, found->used, found->flags, unused->size, unused->used, unused->flags);
                 }
             }
@@ -67,7 +67,7 @@ s32 vtxpool_list(s32 size) {
         found->flags &= ~4;
     }
     found->flags |= 1;
-    D_00B37A28++;
+    thHeapUsedCount++;
     if (found->pos >= ((s32) sysHeapNodes)) {
         scePrintf(D_003FDDA0, index);
     }

@@ -17,13 +17,13 @@ void SaveWordSub(s32 amount) {
 }
 
 /* Reads a little-endian operand of a script or text code. */
-u8 *MsgReadU16(u8 *p, u16 *value) {
+u8 *EvtScnrReadU16(u8 *p, u16 *value) {
     *value = *p++;
     *value += *p++ << 8;
     return p;
 }
 
-u8 *MsgReadU32(u8 *p, u32 *value) {
+u8 *EvtScnrReadU32(u8 *p, u32 *value) {
     *value = *p++;
     *value |= *p++ << 8;
     *value |= *p++ << 16;

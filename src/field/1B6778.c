@@ -1,86 +1,86 @@
 #include "common.h"
 #include "field_draw.h"
 
-extern void func_001AD340(void);
-extern void func_001AD598(void);
-extern void func_001AE5A0(void);
-extern void func_001AF778(void);
-extern void func_001B0750(void);
-extern void func_001B1760(void);
-extern void func_001B17A8(void);
-extern void func_001B3528(void);
-extern void func_001B4948(void);
-extern void func_001B4A48(void);
-extern void func_001B5D18(void);
-extern volatile s32 D_002378C0;
+extern void MenuTopDrawPage(void);
+extern void MenuItemDrawPage(void);
+extern void MenuSkillDrawPage(void);
+extern void MenuEquipDrawPage(void);
+extern void MenuStatusDrawPage(void);
+extern void MenuUpgradeDrawTitle(void);
+extern void MenuUpgradeDrawPage(void);
+extern void MenuSetSkillDrawPage(void);
+extern void MenuTacticsDrawPage(void);
+extern void MenuOptionsDrawPage(void);
+extern void MenuCardDrawPage(void);
+extern volatile s32 gMenuFrame;
 extern u16 gMenuPage;
-extern void func_001AD2E0(void);
-extern void func_001AD3F0(void);
-extern void func_001AE230(void);
-extern void func_001AF0A8(void);
-extern void func_001B0548(void);
-extern void func_001B1288(void);
-extern void func_001B2CB8(void);
-extern void func_001B40B0(void);
-extern void func_001B49E8(void);
-extern void func_001B52A0(void);
-extern void func_001BDD68(void);
-extern void func_001B8BA0(void);
-extern void func_001B8B40(void);
-extern void func_001B8D10(s32 arg);
-extern void func_001BF728(MovingWindow *window, s32 arg);
+extern void MenuTopDrawWindows(void);
+extern void MenuItemDrawWindows(void);
+extern void MenuSkillDrawWindows(void);
+extern void MenuEquipDrawWindows(void);
+extern void MenuStatusDrawWindows(void);
+extern void MenuUpgradeDrawWindows(void);
+extern void MenuSetSkillDrawWindows(void);
+extern void MenuTacticsDrawWindows(void);
+extern void MenuOptionsDrawWindows(void);
+extern void MenuCardDrawWindows(void);
+extern void MenuMemberPanelsUpdate(void);
+extern void MenuDrawDescriptionWindow(void);
+extern void MenuDrawDescriptionFrame(void);
+extern void MenuDrawTotalsWindow(s32 arg);
+extern void MenuMovingWindowDraw(MovingWindow *window, s32 arg);
 extern MovingWindow *gMovingWindows;
 
 /* draws one frame of the menu screen numbered in gMenuPage */
-void func_001B6778(void) {
-    D_002378C0++;
+void MenuDrawPage(void) {
+    gMenuFrame++;
     switch (gMenuPage) {
     case 0xFFFF:
-        func_001AD340();
+        MenuTopDrawPage();
         break;
     case 0:
     case 0x100:
     case 0x110:
     case 0x120:
     case 0x130:
-        func_001AD598();
+        MenuItemDrawPage();
         break;
     case 0x1000:
     case 0x1100:
     case 0x1110:
     case 0x1120:
-        func_001AE5A0();
+        MenuSkillDrawPage();
         break;
     case 0x2000:
     case 0x2100:
     case 0x2200:
-        func_001AF778();
+        MenuEquipDrawPage();
         break;
     case 0x3000:
     case 0x3100:
     case 0x3110:
-        func_001B0750();
+        MenuStatusDrawPage();
         break;
     case 0x4000:
-        func_001B1760();
+        MenuUpgradeDrawTitle();
         /* fall through */
     case 0x4010:
     case 0x4100:
     case 0x4110:
     case 0x4200:
     case 0x4210:
-        func_001B17A8();
+        MenuUpgradeDrawPage();
         break;
     case 0x5000:
     case 0x5100:
     case 0x5200:
-        func_001B3528();
+        MenuSetSkillDrawPage();
         break;
     case 0x6000:
-        func_001B4948();
+        MenuTacticsDrawPage();
         break;
     case 0x7000:
-        func_001B4A48();
+        MenuOptionsDrawPage();
         break;
     case 0xE000:
     case 0xE001:
@@ -89,52 +89,52 @@ void func_001B6778(void) {
     case 0xE010:
     case 0xE011:
     case 0xE020:
-        func_001B5D18();
+        MenuCardDrawPage();
         break;
     case 0xE800:
     case 0xE810:
-        func_001B5D18();
+        MenuCardDrawPage();
         break;
     }
 }
 
 /* runs one frame of the menu screen numbered in gMenuPage: the windows, the screen, then what it shares with others */
-void func_001B6A58(void) {
+void MenuDrawPageWindows(void) {
     MovingWindow *window;
     s32 i;
 
     if ((gMenuPage & 0xF000) != 0xE000) {
         window = gMovingWindows;
         for (i = 0; i < 8; i++, window++) {
-            func_001BF728(window, 0);
+            MenuMovingWindowDraw(window, 0);
         }
     }
     switch (gMenuPage) {
     case 0xFFFF:
-        func_001AD2E0();
+        MenuTopDrawWindows();
         break;
     case 0:
     case 0x100:
     case 0x110:
     case 0x120:
     case 0x130:
-        func_001AD3F0();
+        MenuItemDrawWindows();
         break;
     case 0x1000:
     case 0x1100:
     case 0x1110:
     case 0x1120:
-        func_001AE230();
+        MenuSkillDrawWindows();
         break;
     case 0x2000:
     case 0x2100:
     case 0x2200:
-        func_001AF0A8();
+        MenuEquipDrawWindows();
         break;
     case 0x3000:
     case 0x3100:
     case 0x3110:
-        func_001B0548();
+        MenuStatusDrawWindows();
         break;
     case 0x4000:
     case 0x4010:
@@ -142,21 +142,21 @@ void func_001B6A58(void) {
     case 0x4110:
     case 0x4200:
     case 0x4210:
-        func_001B1288();
+        MenuUpgradeDrawWindows();
         break;
     case 0x5000:
     case 0x5100:
     case 0x5200:
-        func_001B2CB8();
+        MenuSetSkillDrawWindows();
         break;
     case 0x6000:
     case 0x6100:
     case 0x6110:
     case 0x6200:
-        func_001B40B0();
+        MenuTacticsDrawWindows();
         break;
     case 0x7000:
-        func_001B49E8();
+        MenuOptionsDrawWindows();
         break;
     case 0xE000:
     case 0xE001:
@@ -165,24 +165,24 @@ void func_001B6A58(void) {
     case 0xE010:
     case 0xE011:
     case 0xE020:
-        func_001B52A0();
+        MenuCardDrawWindows();
         break;
     case 0xE800:
     case 0xE810:
         break;
     }
     if (gMenuPage == 0xFFFF || gMenuPage == 0x100 || gMenuPage == 0x110 || gMenuPage == 0x120 || gMenuPage == 0x130 || gMenuPage == 0x1000 || gMenuPage == 0x1110 || gMenuPage == 0x1120 || gMenuPage == 0x2000 || gMenuPage == 0x3000 || gMenuPage == 0x5000) {
-        func_001BDD68();
+        MenuMemberPanelsUpdate();
     }
     if (gMenuPage == 0x130 || gMenuPage == 0x1100 || gMenuPage == 0x4010 || gMenuPage == 0x4110 || gMenuPage == 0x4210) {
-        func_001B8D10(1);
+        MenuDrawTotalsWindow(1);
     } else if (gMenuPage == 0xFFFF || gMenuPage == 0x1000 || gMenuPage == 0x2000 || gMenuPage == 0x4000 || gMenuPage == 0x4100 || gMenuPage == 0x4200 || gMenuPage == 0x5000) {
-        func_001B8D10(0);
+        MenuDrawTotalsWindow(0);
     }
     if (!(gMenuPage == 0x3000 || gMenuPage == 0x3100 || gMenuPage == 0 || gMenuPage == 0x1100 || gMenuPage == 0x2100 || gMenuPage == 0x2200 || gMenuPage == 0x4010 || gMenuPage == 0x4110 || gMenuPage == 0x4210 || gMenuPage == 0x5100 || gMenuPage == 0x5200 || gMenuPage == 0xE000 || gMenuPage == 0xE001 || gMenuPage == 0xE002 || gMenuPage == 0xE003 || gMenuPage == 0xE010 || gMenuPage == 0xE011 || gMenuPage == 0xE020 || gMenuPage == 0xE800 || gMenuPage == 0xE810)) {
-        func_001B8BA0();
+        MenuDrawDescriptionWindow();
     }
     if (gMenuPage == 0 || gMenuPage == 0x1100 || gMenuPage == 0x4010 || gMenuPage == 0x4110 || gMenuPage == 0x4210 || gMenuPage == 0x5100 || gMenuPage == 0x5200 || gMenuPage == 0x2100 || gMenuPage == 0x2200) {
-        func_001B8B40();
+        MenuDrawDescriptionFrame();
     }
 }
