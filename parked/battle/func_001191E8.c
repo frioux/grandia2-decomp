@@ -1,4 +1,4 @@
-/* Parked: score 80. Sprite draw; the angle and a function pointer's address swap saved registers. */
+/* Parked: score 290, an 8 byte longer frame. The disc keeps depth in the register z leaves and the scale in another. */
 #include "common.h"
 #include "slots.h"
 
@@ -41,7 +41,6 @@ void func_001191E8(Sprite001191E8 *sprite, Frame001191E8 *frame, f32 x, f32 y, f
     f32 distance;
     f32 facing;
     f32 scale;
-    s32 temp_new;
     camera = D_00165738;
     rect[0] = x - (*(camera++));
     rect[1] = y - (*(camera++));
@@ -76,10 +75,7 @@ void func_001191E8(Sprite001191E8 *sprite, Frame001191E8 *frame, f32 x, f32 y, f
     } else {
         scale = (D_00165728 * 554.2563f) / distance;
     }
-    temp_new = sprite->angle & 0xFFFF;
-    do {
-        do {
-            if (temp_new == 0) {
+            if ((sprite->angle & 0xFFFF) == 0) {
                 if (sprite->flags & 3) {
                     if (sprite->flags & 1) {
                         uv[2] = frame->u0;
@@ -145,8 +141,4 @@ void func_001191E8(Sprite001191E8 *sprite, Frame001191E8 *frame, f32 x, f32 y, f
                 quad.axes[2] = ((frame->height * sprite->height) * scale) * njSin(sprite->angle);
                 (*((void (**)(Quad001191E8 *)) func_00258810Slot))(&quad);
             }
-        }
-        while (0);
-    }
-    while (0);
 }
