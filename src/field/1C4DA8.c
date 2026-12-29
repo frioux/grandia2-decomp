@@ -1,8 +1,5 @@
-/* Parked: score 35. Only two registers: i * 120 ($s0 on the disc) and the constant 3 ($s1) are swapped;
- * their priorities in the global allocation are 0.1148 and 0.1154. One instruction less in the life of
- * i * 120, or two more in the rest of the loop over k, would do it. next is what keeps the i + 1 of the
- * outer loop before the first memcpy with k = 0 behind it. */
 #include "common.h"
+#include "slots.h"
 
 typedef struct  {
     f32 x;
@@ -157,11 +154,11 @@ void ShopDrawBuyEquipPage(void) {
         member = gMenuMembers[i];
         if (ItemCanMemberUse(member, gMenuItemLists[(category << 8) + selected]) != 0) {
             Chara *source;
-            next = i + 1;
+            next = i + 1; /* matching quirk: used as next - 1 */
             source = &gMembers[member];
             k = 0;
-            ((s32 (*)(void *, void *, s32)) (*((s32 *) 0x1019A0)))(&chara[0], source, 0x6C);
-            ((s32 (*)(void *, void *, s32)) (*((s32 *) 0x1019A0)))(&chara[1], source, 0x6C);
+            (*(s32 (**)(void *, void *, s32))memcpySlot)(&chara[0], source, 0x6C);
+            (*(s32 (**)(void *, void *, s32))memcpySlot)(&chara[1], source, 0x6C);
             MemberRecalcStats(&chara[0], 0, 0, 0, 3);
             MemberRecalcStats(&chara[1], 0, 0, 0, 3);
             MemberEquip(&chara[0], -1, 0, 3);
@@ -171,6 +168,8 @@ void ShopDrawBuyEquipPage(void) {
             number.digits = 3;
             number.wide = 0;
             for (; k < 4; k++) {
+                s64 lower = 2; /* matching quirk: 64 bits wide */
+
                 sprite.tlist = &gMenuTexList;
                 sprite.tanim = gMenuDigitAnim;
                 sprite.p.x = (window[4].window.x + 120.0f) + ((next - 1) * 120);
@@ -219,7 +218,7 @@ void ShopDrawBuyEquipPage(void) {
                         number.color = 3;
                     } else
                         if (change < 0) {
-                        number.color = 2;
+                        number.color = lower;
                     }
                     MenuDrawNumberEx(&sprite, &number);
                 }
