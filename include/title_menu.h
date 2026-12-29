@@ -23,20 +23,6 @@ typedef struct {
     f32 step;   /* added to alpha each frame until it reaches the target */
 } ScreenFade;
 
-/* a texture made from memory, its name entry, and the list njSetTexture takes */
-typedef struct {
-    u8 data[0x2C];
-} NJS_TEXINFO;
-
-typedef struct {
-    u8 data[0xC];
-} NJS_TEXNAME;
-
-struct NJS_TEXLIST {
-    NJS_TEXNAME *textures;
-    s32 nbTexture;
-};
-
 /* gTitleState; TITLE_LEAVING set while a state's picture fades out */
 enum {
     TITLE_PRESS_START,

@@ -13,6 +13,12 @@ typedef struct {
     f32 x, y, z;
 } NJS_VECTOR;
 
+typedef NJS_VECTOR NJS_POINT3;
+
+typedef struct {
+    f32 x, y;
+} NJS_POINT2;
+
 typedef s32 NJS_ANGLE3[3];
 
 /* Stores through the union are in no alias set of their own, so the compiler
@@ -26,6 +32,52 @@ typedef union {
         s16 u, v;
     } tex;
 } NJS_COLOR;
+
+/* A list of textures, as njSetTexture takes it. */
+typedef struct {
+    void *filename; /* or the NJS_TEXINFO, with NJD_TEXATTR_TYPE_MEMORY */
+    u32 attr;
+    u32 texaddr;    /* 0 until loaded */
+} NJS_TEXNAME;
+
+typedef struct NJS_TEXLIST {
+    NJS_TEXNAME *textures;
+    u32 nbTexture;
+} NJS_TEXLIST;
+
+/* a texture made from memory, as njSetTextureInfo fills it in */
+typedef struct {
+    u8 data[0x2C];
+} NJS_TEXINFO;
+
+/* njSetTextureName attributes */
+#define NJD_TEXATTR_GLOBALINDEX 0x00800000
+#define NJD_TEXATTR_TYPE_MEMORY 0x40000000
+
+/* one rectangle of a sprite's sheet */
+typedef struct {
+    s16 sx, sy;
+    s16 cx, cy;
+    s16 u1, v1;
+    s16 u2, v2;
+    s16 texid;
+    u16 attr;
+} NJS_TEXANIM;
+
+typedef struct {
+    NJS_POINT3 p;
+    f32 sx, sy;
+    s32 ang;
+    NJS_TEXLIST *tlist;
+    NJS_TEXANIM *tanim;
+} NJS_SPRITE;
+
+typedef struct {
+    NJS_POINT2 *p;
+    void *col;
+    void *tex;
+    u32 num;
+} NJS_POINT2COL;
 
 /* a list of coloured points for the drawing functions */
 typedef struct {

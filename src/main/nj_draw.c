@@ -1,6 +1,5 @@
 /* Ninja's 2D and 3D drawing: lines, polygons, textured quads and sprites. */
-#include "common.h"
-#include "nj_sprite.h"
+#include "ninja.h"
 
 /* the two corners njDrawQuadTexture takes, with their part of the texture */
 typedef struct {

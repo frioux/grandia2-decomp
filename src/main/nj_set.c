@@ -1,5 +1,5 @@
 /* Ninja's njSet...: lights, fog, textures, callbacks and other state. */
-#include "nj_sprite.h"
+#include "ninja.h"
 
 typedef struct {
     u8 unk0[0x20];
