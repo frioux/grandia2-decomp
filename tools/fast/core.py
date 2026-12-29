@@ -108,14 +108,18 @@ class Binary:
     def scan(self):
         """Function sizes from the split's assembly and the built C objects."""
         found = {}
+        # where each C file of the config starts, by its name
+        config = ROOT / f"config/{self.name}.yaml"
+        starts = {name: BY_NAME[self.name].vram + int(offset, 16) for offset, name in
+                  re.findall(r"\[0x([0-9A-F]+), c, (\w+)\]", config.read_text() if config.exists() else "")}
         for obj in (ROOT / "build/src" / self.name).rglob("*.o"):
             try:
                 for name, size, offset in object_functions(obj.read_bytes()):
                     # a function renamed in its C file has no symbol entry: the
-                    # file is named after the address it starts at
+                    # config says where the file starts
                     address = self.address_of(name)
-                    if address is None and re.fullmatch(r"[0-9A-F]{6}", obj.stem):
-                        address = int(obj.stem, 16) + offset
+                    if address is None and obj.stem in starts:
+                        address = starts[obj.stem] + offset
                     if address is not None:
                         found[name] = (address, size)
             except (struct.error, ValueError, IndexError):
