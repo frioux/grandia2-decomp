@@ -1,5 +1,6 @@
-/* Score 755: the disc takes the absolute value with one abs instruction (bgez, move, negu), as `v < 0 ? -v : v` gives,
-   but then the second loop also loses its scheduling across blocks, so it had more blocks than this one. */
+/* Score 355: right but for the second loop, where the disc keeps the store of
+ * p.x in the delay slot of the test. The do-while blocks only keep the
+ * scheduler from moving code between the arms; the real reason is not known. */
 #include "common.h"
 #include "field_draw.h"
 
@@ -44,34 +45,4 @@ void MenuDrawMemberElements(Fighter *fighter, f32 x, f32 y) {
             DrawSprite2D(&sprite, i + 8, -16.0f, 0x22);
         }
     }
-    for (i = 0; i < 5; i++) {
-        sprite.tanim = D_00241FA8;
-        sprite.p.y = y + 24.0f;
-        sprite.p.x = x + i * 48 + 8.0f + 12.0f;
-        if (fighter->resist[i] == 0) {
-            DrawSprite2D(&sprite, order.icon[i] + 17, -16.0f, 0x22);
-        } else {
-            s32 value;
-
-            DrawSprite2D(&sprite, order.icon[i], -16.0f, 0x22);
-            do {
-                sprite.p.x += 24.0f;
-            } while (0);
-            value = fighter->resist[i];
-            do {
-                if (value < 0) {
-                    value = -value;
-                }
-            } while (0);
-            if (value >= 10) {
-                sprite.tanim = gMenuSmallLabelAnim;
-                sprite.p.y += 6.0f;
-                DrawSprite2D(&sprite, 1, -16.0f, 0x22);
-            } else {
-                sprite.tanim = gMenuSmallDigitAnim;
-                sprite.p.y += 6.0f;
-                MenuDrawNumber(-16.0f, value, &sprite, 1, 1);
-            }
-        }
-    }
-}
+    for (i = 0; i < 5; i++) { sprite.tanim = D_00241FA8; sprite.p.y = y + 24.0f; sprite.p.x = x + i * 48 + 8.0f + 12.0f; if (fighter->resist[i] == 0) { DrawSprite2D(&sprite, order.icon[i] + 17, -16.0f, 0x22); } else {  DrawSprite2D(&sprite, order.icon[i], -16.0f, 0x22); do { sprite.p.x += 24.0f; } while (0); do { ; } while (0); if ((fighter->resist[i] < 0 ? -fighter->resist[i] : fighter->resist[i]) >= 10) { do { sprite.tanim = gMenuSmallLabelAnim; sprite.p.y += 6.0f; DrawSprite2D(&sprite, 1, -16.0f, 0x22); } while (0); } else { do { sprite.tanim = gMenuSmallDigitAnim; sprite.p.y += 6.0f; MenuDrawNumber(-16.0f, (fighter->resist[i] < 0 ? -fighter->resist[i] : fighter->resist[i]), &sprite, 1, 1); } while (0); } } } }

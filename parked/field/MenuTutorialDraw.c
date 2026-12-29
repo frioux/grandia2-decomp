@@ -1,6 +1,6 @@
-/* Score 1802: draws the wheel of places: the ring of markers, the party's
- * figures on it and the pointer to the chosen one. Data and control flow are
- * worked out; the order of a few loads and of the pointer's stores differ. */
+/* Score 240: draws the wheel of places, the ring of markers, the party's figures
+ * on it and the pointer to the chosen one. In the pointer's block the disc loads
+ * the wheel's x before the page number and stores it in another order. */
 #include "common.h"
 #include "field_draw.h"
 
@@ -69,7 +69,7 @@ extern NJS_TEXANIM gMenuPointerAnim[];
 extern Marker gMenuTutorialArrows[8];
 extern s8 gMenuWheelPages[];
 extern Offsets D_002425D0;
-extern s32 gMenuFrame;
+extern volatile s32 gMenuFrame;
 extern void *gMenuPackModelChunk;
 extern s32 EvtScnrFlagGet(s32 flag);
 extern s32 DrawQuadTexture(Quad *quad);
@@ -84,9 +84,6 @@ void MenuTutorialDraw(void) {
     Quad window;
     s32 i;
     s32 n;
-    do {
-    }
-    while (0);
     quad.unk0 = gFieldDisplay.unk4;
     quad.x1 = gFieldDisplay.x1;
     quad.y1 = gFieldDisplay.y1;
@@ -112,20 +109,8 @@ void MenuTutorialDraw(void) {
         sprite.p.y = (gMenuWheel.chosen < 4) ? (3.0f) : (-3.0f);
         sprite.p.z = ((f32 (*)(s32)) (*((s32 *) 0x100598)))(gMenuWheel.chosen << 14) * 4.0f;
         ScreenUnscalePoint(0, &sprite, &pos);
-        gMenuWheel.at.x = pos.x;
-        gMenuWheel.at.y = pos.y;
-        sprite.p.x = pos.x;
-        sprite.p.y = pos.y;
-        if (gMenuWheel.pulse < 0.4f) {
-            size = gMenuWheel.pulse + 1.5f;
-        } else {
-            size = (0.8f - gMenuWheel.pulse) + 1.5f;
-        }
-        sprite.sx = size;
-        do {
-        }
-        while (0);
-        sprite.sy = size;
+sprite.p.x = pos.x; sprite.p.y = pos.y; gMenuWheel.at.x = pos.x; gMenuWheel.at.y = pos.y;
+if (gMenuWheel.pulse < 0.4f) { sprite.sx = sprite.sy = gMenuWheel.pulse + 1.5f; } else { sprite.sx = sprite.sy = (0.8f - gMenuWheel.pulse) + 1.5f; }
         DrawSpriteScaled(&sprite, gMenuWheelPages[gMenuWheel.chosen], -2.2f, 0x32);
     }
     sprite.sy = (sprite.sx = 0.12f);
@@ -148,7 +133,7 @@ void MenuTutorialDraw(void) {
         }
     }
     if (EvtScnrFlagGet(0x8DF)) {
-        sprite.sx = (sprite.sy = 1.0f);
+        sprite.sy = sprite.sx = 1.0f;
         for (n = 0; n < 8; n++) {
             s32 angle;
             s8 kind;
@@ -211,32 +196,21 @@ void MenuTutorialDraw(void) {
     DrawQuadTexture(&window);
     if (gMenuWheel.unk4 >= 8) {
         Corner corner[3];
-        Offsets offsets;
-        s32 n;
         ((void (*)(s32, s32)) (*((s32 *) 0x100588)))(0, 8);
         ((void (*)(s32, s32)) (*((s32 *) 0x100588)))(1, 10);
-        do {
+        {
+ Offsets offsets = D_002425D0;
+ corner[0].x = gMenuWheel.at.x;
+ corner[0].y = gMenuWheel.at.y - 16.0f;
+ corner[1].x = 416.0f + offsets.offset[gMenuWheelPages[gMenuWheel.chosen]];
+ corner[1].y = 276.0f;
+ corner[2].x = corner[1].x + 120.0f - 2.0f * offsets.offset[gMenuWheelPages[gMenuWheel.chosen]];
+ corner[2].y = 276.0f;
+ corner[0].z = corner[1].z = corner[2].z = 0.03125f;
+ corner[0].color = 0xFFA0A0C0;
+ corner[1].color = corner[2].color = 0xFF000070;
+ ((void (*)(Corner *, s32, s32)) (*((s32 *) 0x1005E4)))(corner, 3, 1);
         }
-        while (0);
-        corner[0].x = gMenuWheel.at.x;
-        corner[0].y = gMenuWheel.at.y - 16.0f;
-        offsets = D_002425D0;
-        n = gMenuWheelPages[gMenuWheel.chosen];
-        do {
-        }
-        while (0);
-        corner[1].x = offsets.offset[n] + 416.0f;
-        corner[0].color = 0xFFA0A0C0;
-        corner[1].y = 276.0f;
-        do {
-            corner[1].color = 0xFF000070;
-        }
-        while (0);
-        corner[2].y = 276.0f;
-        corner[2].color = 0xFF000070;
-        corner[2].x = (corner[1].x + 120.0f) - (2.0f * offsets.offset[n]);
-        corner[0].z = (corner[1].z = (corner[2].z = 0.03125f));
-        ((void (*)(Corner *, s32, s32)) (*((s32 *) 0x1005E4)))(corner, 3, 1);
         ((void (*)(s32, s32)) (*((s32 *) 0x100588)))(0, 8);
         ((void (*)(s32, s32)) (*((s32 *) 0x100588)))(1, 6);
     }
