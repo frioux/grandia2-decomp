@@ -1,4 +1,4 @@
-/* score 38051: a compiling draft from the disc's code, not yet worked on. */
+/* score 31261: a compiling draft from the disc's code, not yet worked on. */
 #include "common.h"
 
 extern s32 func_00266E48();
@@ -80,7 +80,7 @@ void func_00266F18(s32 arg0, void *arg1, s32 arg2, s32 arg3) {
     void *var_v0_2;
     sp4 = 0;
     sp0 = arg3;
-    sp8 = 0;
+    sp8 = -0x3000;
     sp10 = arg2;
     sp18 = 0;
     sp14 = func_0026A138(0);

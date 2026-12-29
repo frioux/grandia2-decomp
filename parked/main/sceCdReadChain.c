@@ -1,5 +1,5 @@
 /* Sony PS2 SDK library code: see THIRD_PARTY.md. */
-/* score 1590 */
+/* score 1350 */
 #include "common.h"
 
 typedef struct  {
@@ -24,7 +24,7 @@ extern u32 D_01146940[];
 extern s32 D_01146C80;
 
 s32 func_00295010(s32);
-s32 sceCdNCmdDiskReady(void);
+s32 sceCdNCmdDiskReady();
 void _sceCdGenericCallback(s32 *);
 void printf(const char *, ...);
 s32 sceSifCallRpc(sceSifClientData *, s32, s32, void *, s32, void *, s32, void *, void *);
@@ -42,7 +42,7 @@ s32 sceCdReadChain(sceCdRChain *tag, sceCdRMode *mode) {
     s32 n;
     s32 ss;
     s32 temp_new;
-    if (sceCdNCmdDiskReady() == 6) {
+    if (sceCdNCmdDiskReady(j) == 6) {
         return 0;
     }
     if (func_00295010(3) == 0) {
@@ -76,7 +76,9 @@ s32 sceCdReadChain(sceCdRChain *tag, sceCdRMode *mode) {
         }
         while (0);
         case 0:
+            while (0) {
             ss = 0x800;
+        }
             break;
         case 1:
             ss = 0x918;
@@ -109,6 +111,9 @@ s32 sceCdReadChain(sceCdRChain *tag, sceCdRMode *mode) {
     D_003F9F5C = 1;
     if (sceSifCallRpc(&D_011467C0, 0xF, 1, D_01146940, 0x314, (void *) 0, 0, _sceCdGenericCallback, &_sceCdCbCmd) < 0) {
         _sceCdCbCmd = 0;
+        do {
+        }
+        while (0);
         D_003F9F5C = 0;
         SignalSema(D_003F9F50);
         return 0;

@@ -1,4 +1,4 @@
-/* score 74030: a compiling draft from the disc's code, not yet worked on. */
+/* score 73968: a compiling draft from the disc's code, not yet worked on. */
 #include "common.h"
 
 s32 func_0026D498(u16, void *, u8 *, u8 *);
@@ -536,6 +536,7 @@ s32 func_0026E6C8(void *arg0, s32 arg1, u8 *arg2, s32 arg3) {
                                                         case 1:
                                                             ;
                                                             ;
+                                                            ;
                                                             *((u8 *) (((s8 *) (var_s1 + ((*((u32 *) (((s8 *) arg0) + 0x10))) * 4))) + 1)) = sp1;
                                                             *((u8 *) (((s8 *) (var_s1 + ((*((u32 *) (((s8 *) arg0) + 0x10))) * 4))) + 2)) = sp2;
                                                             var_v1 = *((u32 *) (((s8 *) arg0) + 0x10));
@@ -660,7 +661,8 @@ s32 func_0026E6C8(void *arg0, s32 arg1, u8 *arg2, s32 arg3) {
                             sp90 = (var_s3 + 1) * 4;
                             sp8C = var_s0_4 * var_s3;
                             var_s6_3 = 0;
-                            spA8 = var_t5 + 1;
+                            spA8 = var_t5;
+                            spA8 += 1;
                             spB0 = var_t5 < sp74;
                             temp_fp = var_s3 * 2;
                             sp9C = var_s2 + 1;

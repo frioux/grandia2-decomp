@@ -1,4 +1,4 @@
-/* score 20696: a compiling draft from the disc's code, not yet worked on. */
+/* score 20641: a compiling draft from the disc's code, not yet worked on. */
 #include "common.h"
 /* G: 8 */
 
@@ -102,17 +102,17 @@ s32 func_00268EE8(s32 arg0, f32 *arg1) {
                     }
                     var_v0_2 = sp0 + 4;
                     var_a1 = arg1;
-                    var_v1 = sp4 + 4;
+                    var_v1 = (s32 *) (((u8 *) sp4) + 4);
                     var_a0 = 2;
                     temp_f2 = (D_002E71A0 - var_f1_2) / (var_f1_3 - var_f0);
                     do {
                         temp_f1 = *var_v0_2;
                         var_a0 -= 1;
                         temp_f0 = *var_v1;
-                        var_v0_2 += 4;
-                        var_v1 += 4;
+                        var_v0_2 += 0x1;
+                        var_v1 += 0x1;
                         *var_a1 = ((1.0f - temp_f2) * ((f32) temp_f1)) + (temp_f2 * ((f32) temp_f0));
-                        var_a1 += 4;
+                        var_a1 += 0x1;
                     }
                     while (var_a0 >= 0);
                     goto block_65;
@@ -140,33 +140,33 @@ s32 func_00268EE8(s32 arg0, f32 *arg1) {
                         var_f2 = 2.0f * ((f32) ((temp_v0_7 & 1) | (((u32) temp_v0_7) >> 1)));
                     }
                     temp_f6 = (D_002E71A0 - var_f1_4) / (var_f1_5 - var_f2);
-                    var_v1_2 = spC + 4;
+                    var_v1_2 = (s32 *) (((u8 *) spC) + 4);
                     if ((((((*((f32 *) (((s8 *) sp8) + 4))) * (*((f32 *) (((s8 *) spC) + 4)))) + ((*((f32 *) (((s8 *) sp8) + 8))) * (*((f32 *) (((s8 *) spC) + 8))))) + ((*((f32 *) (((s8 *) sp8) + 0xC))) * (*((f32 *) (((s8 *) spC) + 0xC))))) + ((*((f32 *) (((s8 *) sp8) + 0x10))) * (*((f32 *) (((s8 *) spC) + 0x10))))) >= 0.0f) {
                         var_a1_2 = arg1;
-                        var_v0_3 = sp8 + 4;
+                        var_v0_3 = (s32 *) (((u8 *) sp8) + 4);
                         var_a0_2 = 3;
                         do {
                             temp_f1_2 = *var_v0_3;
                             var_a0_2 -= 1;
                             temp_f0_2 = *var_v1_2;
-                            var_v0_3 += 4;
-                            var_v1_2 += 4;
+                            var_v0_3 += 0x1;
+                            var_v1_2 += 0x1;
                             *var_a1_2 = ((1.0f - temp_f6) * ((f32) temp_f1_2)) + (temp_f6 * ((f32) temp_f0_2));
-                            var_a1_2 += 4;
+                            var_a1_2 += 0x1;
                         }
                         while (var_a0_2 >= 0);
                     } else {
                         var_a1_3 = arg1;
-                        var_v0_4 = sp8 + 4;
+                        var_v0_4 = (s32 *) (((u8 *) sp8) + 4);
                         var_a0_3 = 3;
                         do {
                             temp_f1_3 = *var_v0_4;
                             var_a0_3 -= 1;
                             temp_f0_3 = *var_v1_2;
-                            var_v0_4 += 4;
-                            var_v1_2 += 4;
+                            var_v0_4 += 0x1;
+                            var_v1_2 += 0x1;
                             *var_a1_3 = ((1.0f - temp_f6) * ((f32) temp_f1_3)) - (temp_f6 * ((f32) temp_f0_3));
-                            var_a1_3 += 4;
+                            var_a1_3 += 0x1;
                         }
                         while (var_a0_3 >= 0);
                     }
@@ -194,19 +194,19 @@ s32 func_00268EE8(s32 arg0, f32 *arg1) {
                     } else {
                         var_f0_2 = 2.0f * ((f32) ((temp_v0_10 & 1) | (((u32) temp_v0_10) >> 1)));
                     }
-                    var_v0_5 = sp10 + 4;
+                    var_v0_5 = (s32 *) (((u8 *) sp10) + 4);
                     var_a1_4 = arg1;
-                    var_v1_3 = sp14 + 4;
+                    var_v1_3 = (s32 *) (((u8 *) sp14) + 4);
                     var_a0_4 = 2;
                     temp_f2_2 = (D_002E71A0 - var_f1_6) / (var_f1_7 - var_f0_2);
                     do {
                         temp_f1_4 = (f32) (*var_v0_5);
                         var_a0_4 -= 1;
                         temp_f0_4 = (f32) (*var_v1_3);
-                        var_v0_5 += 4;
-                        var_v1_3 += 4;
+                        var_v0_5 += 0x1;
+                        var_v1_3 += 0x1;
                         *var_a1_4 = (s32) (((1.0f - temp_f2_2) * temp_f1_4) + (temp_f2_2 * temp_f0_4));
-                        var_a1_4 += 4;
+                        var_a1_4 += 0x1;
                     }
                     while (var_a0_4 >= 0);
                     goto block_65;

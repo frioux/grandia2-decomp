@@ -1,4 +1,4 @@
-/* score 34505 */
+/* score 34465 */
 #include "common.h"
 
 extern s32 fptoui();
@@ -518,7 +518,7 @@ void __th_PolygonEntry(void *arg0, s32 arg1, void *arg2, s32 arg3) {
             var_a1_4 = (u32) ((D_00844E88 << 5) + (var_v1 + 0x10));
             ;
         }
-            temp_s0_7 = (&D_840388) + 0x388;
+            temp_s0_7 = (s32 *) (((u8 *) (&D_840388)) + 0x388);
             sp0 = *((s32 *) (((s8 *) temp_a2_4) + 0));
             *((void **) (((s8 *) (temp_s0_7 + (D_00844E88 << 5))) + 4)) = temp_s1_4;
             sp4 = *((s32 *) (((s8 *) temp_a2_4) + 4));

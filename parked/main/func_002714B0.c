@@ -1,4 +1,4 @@
-/* score 34235: a compiling draft from the disc's code, not yet worked on. */
+/* score 33945: a compiling draft from the disc's code, not yet worked on. */
 #include "common.h"
 /* G: 8 */
 
@@ -313,7 +313,7 @@ void func_002714B0(void *arg0) {
     block_23:
     var_s0 = var_s0 >> 1;
     block_24:
-    var_s2 += 0x20;
+    var_s2 += 0x8;
     goto block_14;
     block_25:
     temp_s2_2 = var_s2 + 4;

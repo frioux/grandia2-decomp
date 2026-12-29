@@ -1,4 +1,4 @@
-/* score 62128: a compiling draft from the disc's code, not yet worked on. */
+/* score 61401: a compiling draft from the disc's code, not yet worked on. */
 #include "common.h"
 
 extern s32 func_002605A0();
@@ -182,7 +182,7 @@ void func_00264568(void *arg0, s32 arg1, s64 arg2, void *arg3) {
         scePrintf(STR_003FD8C0);
     } else {
         temp_v1 = *((s32 *) (((s8 *) arg0) + 0));
-        if (temp_v1 & 0x0) {
+        if (temp_v1 & 0x1) {
             func_00264228(arg0, arg1);
         } else {
             temp_a0 = *((s32 *) (((s8 *) arg0) + 0x50));

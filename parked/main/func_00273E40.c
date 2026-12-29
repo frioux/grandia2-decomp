@@ -1,4 +1,4 @@
-/* score 6732: a real version, the structure is right; spill order and the first packet's register choices differ. */
+/* score 6407: a real version, the structure is right; spill order and the first packet's register choices differ. */
 #include "common.h"
 
 typedef struct  {
@@ -23,7 +23,7 @@ typedef struct  {
 } Qword;
 extern u32 D_00DBCE54;
 extern s32 D_00DBCE58;
-extern u32 D_002E8460;
+extern volatile u32 D_002E8460;
 extern s32 D_002E8468;
 extern s32 D_002E8474;
 extern s32 func_00273DF0();
@@ -160,6 +160,9 @@ s32 func_00273E40(Tex *t, Qword *pkt, s32 *pos, u32 clut, s32 flags) {
         pkt[n].lo.d = tmp_;
     }
     pkt[n].reg = 0xE;
+    do {
+    }
+    while (0);
     n++;
     if (paletted) {
         pkt[n].reg = 0x3F;

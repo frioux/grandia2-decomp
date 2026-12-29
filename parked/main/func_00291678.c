@@ -1,7 +1,7 @@
-/* score 11837: a compiling draft from the disc's code, not yet worked on. */
+/* score 11097: a compiling draft from the disc's code, not yet worked on. */
 #include "common.h"
 
-s32 func_00290318(s32, s32, s32, u8 *);
+s32 func_00290318();
 extern u8 *D_0040194C;
 extern u8 D_00401950;
 extern u8 D_00401958;
@@ -148,7 +148,7 @@ void func_00291678(void *arg0) {
                     if ((*((s32 *) (((s8 *) arg0) + 0x20))) & 2) {
                         var_a2 = temp_s4;
                         block_20:
-                        func_00290318(*((s32 *) (((s8 *) arg0) + 4)), var_a1, var_a2, &D_00401950);
+                        func_00290318(*((s32 *) (((s8 *) arg0) + 4)), var_a1, var_a2, &D_00401950, var_s2);
                     } else {
                         var_a2 = temp_s4;
                         block_22:

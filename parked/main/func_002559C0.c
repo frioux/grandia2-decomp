@@ -1,4 +1,4 @@
-/* score 22739: a compiling draft from the disc's code, not yet worked on. */
+/* score 22734: a compiling draft from the disc's code, not yet worked on. */
 #include "common.h"
 
 extern s32 func_00255940();
@@ -275,7 +275,7 @@ void func_002559C0(s32 arg0, s32 arg1, s32 arg2) {
                 temp_s1_18 = temp_s1_17 + 0x10;
                 *((s32 *) (((s8 *) temp_s1_17) + 0x10)) = (s32) (*((s32 *) (((s8 *) (&D_40B7E0)) + 0x10)));
                 *((s32 *) (((s8 *) temp_s1_18) + 4)) = (s32) (*((s32 *) (((s8 *) (&D_40B7E0)) + 0x14)));
-                *((s32 *) (((s8 *) temp_s1_18) + 8)) = (s32) (*((s32 *) (((s8 *) (&D_40B7E0)) + 0x18)));
+                *((s32 *) (((s8 *) temp_s1_18) + 8)) = (s32) (*((s32 *) (((s8 *) (&D_40B7E0)) + 0x28)));
                 *((s32 *) (((s8 *) temp_s1_18) + 0xC)) = (s32) (*((s32 *) (((s8 *) (&D_40B7E0)) + 0x1C)));
                 temp_s1_19 = temp_s1_18 + 0x10;
                 *((s32 *) (((s8 *) temp_s1_18) + 0x10)) = func_00255940((s64) (temp_f21 + (temp_f22 * 16.0f)));

@@ -1,4 +1,4 @@
-/* score 2755, 190 rows differ: 1620 bytes against the disc's 1624. */
+/* score 2360, 190 rows differ: 1620 bytes against the disc's 1624. */
 #include "common.h"
 
 typedef struct  {
@@ -94,93 +94,102 @@ s32 func_00263908(Motion *m, s32 type, f32 t, void **prev, void **next) {
                         break;
                     }
                 }
-                if (keys != 0) {
-                    if ((((type == 1) || (type == 4)) || (type == 8)) || (type == 0x40)) {
-                        for (i = 0; i < count; i++) {
-                            if (i == (count - 1)) {
-                                *prev = &((K16 *) keys)[i];
-                                *next = (K16 *) keys;
-                                return 1;
-                            }
-                            if ((((K16 *) keys)[i].time <= t) && (t < ((K16 *) keys)[i + 1].time)) {
-                                *prev = &((K16 *) keys)[i];
-                                *next = &((K16 *) keys)[i + 1];
-                                return 1;
-                            }
-                        }
-                        return 0;
-                    } else
-                        if (type == 0x2000) {
-                        for (i = 0; i < count; i++) {
-                            do {
-                                if (i == (count - 1)) {
-                                    *prev = &((K20 *) keys)[i];
-                                    *next = (K20 *) keys;
+                do {
+                    if (keys != 0) {
+                        if ((((type == 1) || (type == 4)) || (type == 8)) || (type == 0x40)) {
+                            for (i = 0; i < count; i++) {
+                                do {
+                                    if (i == (count - 1)) {
+                                        *prev = &((K16 *) keys)[i];
+                                        *next = (K16 *) keys;
+                                        return 1;
+                                    }
+                                }
+                                while (0);
+                                if ((((K16 *) keys)[i].time <= t) && (t < ((K16 *) keys)[i + 1].time)) {
+                                    *prev = &((K16 *) keys)[i];
+                                    *next = &((K16 *) keys)[i + 1];
                                     return 1;
                                 }
                             }
-                            while (0);
-                            if ((((K20 *) keys)[i].time <= t) && (t < ((K20 *) keys)[i + 1].time)) {
-                                *prev = &((K20 *) keys)[i];
-                                *next = &((K20 *) keys)[i + 1];
-                                return 1;
-                            }
-                        }
-                        return 0;
-                    } else
-                        if (type == 2) {
-                        for (i = 0; i < count; i++) {
-                            if (i == (count - 1)) {
-                                *prev = &((K16 *) keys)[i];
-                                *next = (K16 *) keys;
-                                return 1;
-                            }
-                            if ((((K16 *) keys)[i].time <= t) && (t < ((K16 *) keys)[i + 1].time)) {
-                                *prev = &((K16 *) keys)[i];
-                                *next = &((K16 *) keys)[i + 1];
-                                return 1;
-                            }
-                        }
-                        return 0;
-                    } else
-                        if ((type == 0x80) || (type == 0x100)) {
-                        for (i = 0; i < count; i++) {
-                            if (i == (count - 1)) {
-                                *prev = &((K8 *) keys)[i];
-                                *next = (K8 *) keys;
-                                return 1;
-                            }
-                            if ((((K8 *) keys)[i].time <= t) && (t < ((K8 *) keys)[i + 1].time)) {
-                                *prev = &((K8 *) keys)[i];
-                                *next = &((K8 *) keys)[i + 1];
-                                return 1;
-                            }
-                        }
-                        return 0;
-                    } else
-                        if ((type == 0x10) || (type == 0x20)) {
-                        if (count > 0x2710) {
-                            scePrintf(D_003FD7B8, count);
-                            scePrintf(D_003FD7F8, m, m->data, node, idx, ((s32 *) m->data)[1], m->unk8, m->flags, n);
                             return 0;
-                        }
-                        for (i = 0; i < count; i++) {
-                            if (i == (count - 1)) {
-                                *prev = &((K8 *) keys)[i];
-                                *next = (K8 *) keys;
-                                return 1;
+                        } else
+                            if (type == 0x2000) {
+                            for (i = 0; i < count; i++) {
+                                do {
+                                    if (i == (count - 1)) {
+                                        *prev = &((K20 *) keys)[i];
+                                        *next = (K20 *) keys;
+                                        return 1;
+                                    }
+                                }
+                                while (0);
+                                if ((((K20 *) keys)[i].time <= t) && (t < ((K20 *) keys)[i + 1].time)) {
+                                    *prev = &((K20 *) keys)[i];
+                                    *next = &((K20 *) keys)[i + 1];
+                                    return 1;
+                                }
                             }
-                            if ((((K8 *) keys)[i].time <= t) && (t < ((K8 *) keys)[i + 1].time)) {
-                                *prev = &((K8 *) keys)[i];
-                                *next = &((K8 *) keys)[i + 1];
-                                return 1;
+                            return 0;
+                        } else
+                            if (type == 2) {
+                            for (i = 0; i < count; i++) {
+                                do {
+                                    if (i == (count - 1)) {
+                                        *prev = &((K16 *) keys)[i];
+                                        *next = (K16 *) keys;
+                                        return 1;
+                                    }
+                                }
+                                while (0);
+                                if ((((K16 *) keys)[i].time <= t) && (t < ((K16 *) keys)[i + 1].time)) {
+                                    *prev = &((K16 *) keys)[i];
+                                    *next = &((K16 *) keys)[i + 1];
+                                    return 1;
+                                }
                             }
+                            return 0;
+                        } else
+                            if ((type == 0x80) || (type == 0x100)) {
+                            for (i = 0; i < count; i++) {
+                                if (i == (count - 1)) {
+                                    *prev = &((K8 *) keys)[i];
+                                    *next = (K8 *) keys;
+                                    return 1;
+                                }
+                                if ((((K8 *) keys)[i].time <= t) && (t < ((K8 *) keys)[i + 1].time)) {
+                                    *prev = &((K8 *) keys)[i];
+                                    *next = &((K8 *) keys)[i + 1];
+                                    return 1;
+                                }
+                            }
+                            return 0;
+                        } else
+                            if ((type == 0x10) || (type == 0x20)) {
+                            if (count > 0x2710) {
+                                scePrintf(D_003FD7B8, count);
+                                scePrintf(D_003FD7F8, m, m->data, node, idx, ((s32 *) m->data)[1], m->unk8, m->flags, n);
+                                return 0;
+                            }
+                            for (i = 0; i < count; i++) {
+                                if (i == (count - 1)) {
+                                    *prev = &((K8 *) keys)[i];
+                                    *next = (K8 *) keys;
+                                    return 1;
+                                }
+                                if ((((K8 *) keys)[i].time <= t) && (t < ((K8 *) keys)[i + 1].time)) {
+                                    *prev = &((K8 *) keys)[i];
+                                    *next = &((K8 *) keys)[i + 1];
+                                    return 1;
+                                }
+                            }
+                            return 0;
+                        } else {
+                            scePrintf(D_003FD828, type);
                         }
-                        return 0;
-                    } else {
-                        scePrintf(D_003FD828, type);
                     }
                 }
+                while (0);
             }
         }
         while (0);

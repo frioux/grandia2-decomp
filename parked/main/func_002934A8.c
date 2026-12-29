@@ -1,4 +1,4 @@
-/* score 2030: the disc keeps the address of one mark string in a saved register and picks the other marks with movz. */
+/* score 2005: the disc keeps the address of one mark string in a saved register and picks the other marks with movz. */
 #include "common.h"
 /* G: 8 */
 
@@ -94,9 +94,12 @@ void func_002934A8(Menu *m) {
             }
             if (m->items[i] & 0xC0) {
                 char *mark = D_00401978;
-                if (!(m->items[i] & 0x40)) {
-                    mark = D_00401980;
+                do {
+                    if (!(m->items[i] & 0x40)) {
+                        mark = D_00401980;
+                    }
                 }
+                while (0);
                 func_00290318(m->box, m->width - 4, (m->top + indent) + i, mark, 7);
             }
         }

@@ -1,4 +1,4 @@
-/* score 1395: a real version. */
+/* score 1270: a real version. */
 #include "common.h"
 
 #pragma cc 991111-01
@@ -57,6 +57,7 @@ void func_0026B128(Poly *poly, s32 *count, Map *map) {
     s32 base;
     f32 tile;
     f32 off;
+    u16 temp_new;
     z = map->z;
     tex = *count;
     *count = 0;
@@ -74,7 +75,8 @@ void func_0026B128(Poly *poly, s32 *count, Map *map) {
     n = total * (nx * ny);
     *count = n;
     base = 0;
-    buf = __th_get_polyvtx_buff_pt(n * (sizeof(Vertex)));
+    temp_new = n * (sizeof(Vertex));
+    buf = __th_get_polyvtx_buff_pt(temp_new);
     poly->buffer = buf;
     tile = map->tile;
     xoff = ((f32) (((s32) map->x) % (map->cols * map->tile))) - D_002E7184;
@@ -109,6 +111,9 @@ void func_0026B128(Poly *poly, s32 *count, Map *map) {
                         }
                         out = &buf[n];
                         p.x = x;
+                        do {
+                        }
+                        while (0);
                         p.y = y;
                         func_0026B088(map, &p.x, &p.y);
                         x += tile;

@@ -1,4 +1,4 @@
-/* score 3235: a real version; the emitted vertex is copied through offsets, the disc steps the pointer. */
+/* score 3215: a real version; the emitted vertex is copied through offsets, the disc steps the pointer. */
 #include "common.h"
 
 typedef struct  {
@@ -88,7 +88,7 @@ f32 *func_00270EA0(s16 *list, Vertex *verts, s32 count, f32 *out, f32 du, f32 re
                     open = 0;
                     {
                         f32 *p_ = &b->x;
-                        *((u32 *) out) = 0xF0000000;
+                        *((s32 *) out) = 0xF0000000;
                         out++;
                         *(out++) = *(p_++);
                         *(out++) = *(p_++);

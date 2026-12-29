@@ -1,4 +1,4 @@
-/* score 48657: a compiling draft from the disc's code, not yet worked on. */
+/* score 48237: a compiling draft from the disc's code, not yet worked on. */
 #include "common.h"
 
 s32 func_00261760(f32 *, s32, s16, s32);
@@ -263,7 +263,7 @@ void func_00261998(void *arg0, u32 arg1, s16 *arg2, s32 arg3, f32 fparg0) {
                     temp_s5_4 = (temp_s5_3 <= (-1)) ? (-temp_s5_3) : (temp_s5_3);
                     var_s2_2 += 1;
                     temp_lo = sp84 + (temp_s5_4 * var_a1);
-                    var_s4 = (var_s4 + 2) + (((s32) ((temp_s5_4 * 3) + var_a2)) * 2);
+                    var_s4 = (var_s4 + 2) + (((s32) ((void **) ((temp_s5_4 * 3) + ((u8 *) var_a2)))) * 2);
                     sp84 = temp_lo;
                 }
                 while (var_s2_2 < sp80);

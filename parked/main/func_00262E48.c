@@ -1,4 +1,4 @@
-/* score 36886: a compiling draft from the disc's code, not yet worked on. */
+/* score 36705: a compiling draft from the disc's code, not yet worked on. */
 #include "common.h"
 
 s32 func_00261760(void *, s64, s32, s64);
@@ -285,7 +285,8 @@ s32 func_00262E48(s16 *arg0, s32 arg1, s32 arg2) {
                             do {
                                 temp_s0_15 = (s16 *) (((u8 *) var_s0) + 4);
                                 *((f32 *) (((s8 *) var_s1) + 0)) = *((f32 *) (((s8 *) var_s0) + 0));
-                                temp_s2_2 = var_t1 + var_s4_4;
+                                temp_s2_2 = var_t1;
+                                temp_s2_2 += var_s4_4;
                                 *((s32 *) (((s8 *) var_s1) + 0x38)) = 2;
                                 temp_s0_16 = (s16 *) (((u8 *) temp_s0_15) + 4);
                                 *((s32 *) (((s8 *) var_s1) + 0x3C)) = 0x26;

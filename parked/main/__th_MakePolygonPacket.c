@@ -1,4 +1,4 @@
-/* score 11881: a compiling draft from the disc's code, not yet worked on. */
+/* score 11616: a compiling draft from the disc's code, not yet worked on. */
 #include "common.h"
 
 #pragma oldas
@@ -94,7 +94,7 @@ void __th_MakePolygonPacket(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
         } else {
             var_a2 = 1;
             if (temp_s1 != 0xFFFFFFFF) {
-                var_a2 = ((D_008459D8 ^ temp_s1) != 0) ? (0) : (1);
+                var_a2 = ((D_008459D8 ^ temp_s1) != 0) ? (0x4) : (1);
             }
             D_008459D8 = temp_s1;
         }

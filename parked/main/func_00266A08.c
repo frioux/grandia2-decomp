@@ -1,4 +1,4 @@
-/* score 640: load order when the node is set up, and register choice around the matrix copy. */
+/* score 525: load order when the node is set up, and register choice around the matrix copy. */
 #include "common.h"
 
 typedef struct  {
@@ -93,12 +93,12 @@ void func_00266A08(s32 texture, s32 cell, Draw *draw) {
     packet[0] = 0x10;
     packet[1] = 0x1A;
     packet += 4;
+    v = (f32 *) (packet + 4);
     *((u64 *) packet) = (((u64) prim) << 47) | 0x3000400000008004UL;
-    *((u64 *) (packet + 2)) = 0x412;
+    *((u64 *) ((u32 *) (((u8 *) packet) + 2))) = 0x412;
     do {
     }
     while (0);
-    v = (f32 *) (packet + 4);
     if (draw->flags & 2) {
         func_00265BC8(&color[0], &color[1], &color[2], &color[3]);
         color[1] >>= 1;

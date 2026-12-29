@@ -1,4 +1,4 @@
-/* PARKED: score 1500, 1456 bytes against the disc's 1424; most differences are
+/* PARKED: score 1440, 1456 bytes against the disc's 1424; most differences are
  * register choice. Seen earlier and worth checking: store order after command
  * 0x208, the order of the marked/sample cases tail, the busy test of the disc
  * read (bnez form), and the uncached pointers built from D_003F4F90. */
@@ -189,6 +189,9 @@ s32 sdPrepare(SdPrepareRequest *request) {
         }
             fsStartTransfer(request->sector, D_003F4F80);
             do {
+        }
+        while (0);
+            do {
             for (i = 0xFFF; i >= 0; i--) {
             }
         }
@@ -199,6 +202,9 @@ s32 sdPrepare(SdPrepareRequest *request) {
         }
             header = (SdBankHeader *) (((u32) D_003F4F80) | 0x20000000);
             sound = &sdSoundTable[header->sound];
+            do {
+        }
+        while (0);
             request->sound = header->sound;
             for (i = 0x10; i < 0x1000; i += 0x10) {
             if (func_0029C9D0(&D_003F4F80[i], D_004018D8, 4) == 0) {

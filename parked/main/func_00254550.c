@@ -1,4 +1,4 @@
-/* score 13585 */
+/* score 13245 */
 #include "common.h"
 
 s32 func_00254C20();
@@ -15,7 +15,7 @@ extern s32 D_0040A288;
 extern s32 D_0040A290;
 extern s32 D_0040A294;
 
-s32 func_00254550(s32 *arg1, u32 arg2, s32 arg3) {
+s32 func_00254550(s32 arg0, s32 *arg1, u32 arg2, s32 arg3) {
     s32 var_a1_2;
     s64 var_a2_2;
     u16 var_a2_3;
@@ -182,123 +182,128 @@ s32 func_00254550(s32 *arg1, u32 arg2, s32 arg3) {
         }
     } else {
         var_v0 = 0;
-        if (var_a1 == ((void *) 0)) {
-            var_a1 = &D_002E6670;
-            temp_a0 = D_002E6670 + 1;
-            D_002E6670 = temp_a0;
-            if (var_a2 != 5) {
-                if (((s32) var_a2) < 6) {
-                    if (var_a2 != 3) {
-                        return 0;
-                    }
-                    var_v0 = -1;
-                    if (arg3 < 0) {
-                        if (arg3 == (-2)) {
-                            var_a2_4 = -0xFD;
-                        } else {
-                            var_a2_4 = ((arg3 ^ (-4)) == 0) ? (-0xF9) : (-0xFF);
+        do {
+            if (var_a1 == ((void *) 0)) {
+                var_a1 = &D_002E6670;
+                temp_a0 = D_002E6670 + 1;
+                D_002E6670 = temp_a0;
+                if (var_a2 != 5) {
+                    if (((s32) var_a2) < 6) {
+                        if (var_a2 != 3) {
+                            return 0;
                         }
+                        var_v0 = -1;
+                        if (arg3 < 0) {
+                            if (arg3 == (-2)) {
+                                var_a2_4 = -0xFD;
+                            } else {
+                                var_a2_4 = ((arg3 ^ (-4)) == 0) ? (-0xF9) : (-0xFF);
+                            }
+                            ;
+                            return -1;
+                        }
+                        return var_v0;
+                    }
+                    if (var_a2 != 6) {
+                        var_v0 = 0;
+                        if (var_a2 == 0x10) {
+                            if (temp_a0 >= 0x186) {
+                                D_002E6670 = 0x186;
+                            }
+                            var_a2_5 = D_002E6670;
+                            var_a0 = D_0040A290;
+                            var_a1_2 = 3;
+                            var_a3 = 0x186;
+                            goto block_93;
+                        }
+                        return var_v0;
+                    }
+                    switch (arg3) {
+                        default:
+                            temp_a3_3 = D_0040A28C;
+                            if (arg3 != temp_a3_3) {
+                            D_0040A294 = temp_v0_4;
+                            func_00254C58(D_0040A290, 0xC, D_0040A294, temp_a3_3);
+                            temp_a1_2 = D_0040A28C;
+                            {
+                                s32 tmp_ = D_0040A294 + (temp_a1_2 / 14);
+                                temp_v0_4 = tmp_;
+                            }
+                            if (temp_a1_2 < temp_v0_4) {
+                                D_0040A294 = temp_a1_2;
+                            }
+                            block_25:
+                            return -1;
+                        }
+                            sceMcClose(D_0040A288, (u32) (&D_002E6670), temp_a3_3);
+                            var_a3 = D_0040A28C;
+                            var_a0 = D_0040A290;
+                            var_a2_5 = arg3;
+                            var_a1_2 = 0xC;
+                            block_93:
+                        func_00254C58(var_a0, var_a1_2, var_a2_5, var_a3);
+                            return -1;
+                        case -2:
+                            return 0;
+                            block_97:
+                        var_a2_3 = -0xFD;
+                            block_106:
                         ;
-                        return -1;
+                            ;
+                            ;
+                            ;
+                            ;
+                            ;
+                            ;
+                            goto block_112;
+                            return 0;
+                            return 0;
+                            var_a2_3 = -0xFC;
+                            goto block_106;
+                        case -4:
+                            return 0;
+                            var_a2_3 = -0xF9;
+                            goto block_106;
+                            return 0;
+                            return 0;
+                            var_a2_3 = -0xF5;
+                            goto block_106;
                     }
-                    return var_v0;
-                }
-                if (var_a2 != 6) {
-                    var_v0 = 0;
-                    if (var_a2 == 0x10) {
-                        if (temp_a0 >= 0x186) {
-                            D_002E6670 = 0x186;
+                } else {
+                    if (arg3 >= 0) {
+                        var_v0 = -1;
+                        if (arg3 == D_0040A28C) {
+                            block_79:
+                            sceMcClose(D_0040A288, (u32) var_a1, (s32) var_a2);
+                            return -1;
                         }
-                        var_a2_5 = D_002E6670;
-                        var_a0 = D_0040A290;
-                        var_a1_2 = 3;
-                        var_a3 = 0x186;
-                        goto block_93;
+                        return var_v0;
                     }
-                    return var_v0;
-                }
-                switch (arg3) {
-                    default:
-                        temp_a3_3 = D_0040A28C;
-                        if (arg3 != temp_a3_3) {
-                        D_0040A294 = temp_v0_4;
-                        func_00254C58(D_0040A290, 0xC, D_0040A294, temp_a3_3);
-                        temp_a1_2 = D_0040A28C;
-                        {
-                            s32 tmp_ = D_0040A294 + (temp_a1_2 / 14);
-                            temp_v0_4 = tmp_;
-                        }
-                        if (temp_a1_2 < temp_v0_4) {
-                            D_0040A294 = temp_a1_2;
-                        }
-                        block_25:
-                        return -1;
+                    switch (arg3) {
+                        case -2:
+                            var_a2_6 = -0xFD;
+                            break;
+                        case -3:
+                            var_a2_6 = -0xBF;
+                            break;
+                        case -4:
+                            var_a2_6 = -0xF9;
+                            break;
+                        default:
+                            var_a2_6 = ((arg3 ^ (-5)) == 0) ? (-0xF5) : (-0xFF);
+                            break;
                     }
-                        sceMcClose(D_0040A288, (u32) (&D_002E6670), temp_a3_3);
-                        var_a3 = D_0040A28C;
-                        var_a0 = D_0040A290;
-                        var_a2_5 = arg3;
-                        var_a1_2 = 0xC;
-                        block_93:
-                    func_00254C58(var_a0, var_a1_2, var_a2_5, var_a3);
-                        return -1;
-                    case -2:
-                        return 0;
-                        block_97:
-                    var_a2_3 = -0xFD;
-                        block_106:
+                    func_00254C58(D_0040A290, 0xB, var_a2_6, 0);
                     ;
-                        ;
-                        ;
-                        ;
-                        ;
-                        goto block_112;
-                        return 0;
-                        return 0;
-                        var_a2_3 = -0xFC;
-                        goto block_106;
-                    case -4:
-                        return 0;
-                        var_a2_3 = -0xF9;
-                        goto block_106;
-                        return 0;
-                        return 0;
-                        var_a2_3 = -0xF5;
-                        goto block_106;
+                    block_112:
+                    var_v0 = 0;
+                    return var_v0;
                 }
             } else {
-                if (arg3 >= 0) {
-                    var_v0 = -1;
-                    if (arg3 == D_0040A28C) {
-                        block_79:
-                        sceMcClose(D_0040A288, (u32) var_a1, (s32) var_a2);
-                        return -1;
-                    }
-                    return var_v0;
-                }
-                switch (arg3) {
-                    case -2:
-                        var_a2_6 = -0xFD;
-                        break;
-                    case -3:
-                        var_a2_6 = -0xBF;
-                        break;
-                    case -4:
-                        var_a2_6 = -0xF9;
-                        break;
-                    default:
-                        var_a2_6 = ((arg3 ^ (-5)) == 0) ? (-0xF5) : (-0xFF);
-                        break;
-                }
-                func_00254C58(D_0040A290, 0xB, var_a2_6, 0);
-                ;
-                block_112:
-                var_v0 = 0;
                 return var_v0;
             }
-        } else {
-            return var_v0;
         }
+        while (0);
     }
     var_v0_3 = arg3 ^ (-8);
     var_v1 = -0xC0;

@@ -1,5 +1,5 @@
 /* Sony PS2 SDK library code: see THIRD_PARTY.md. */
-/* score 3160 */
+/* score 3000 */
 #include "common.h"
 
 typedef struct  {
@@ -23,7 +23,7 @@ extern char D_003FFCD0[];
 
 void sceGsDefDispEnv(DispEnv *disp, s16 psm, s16 w, s16 h, s16 dx, s16 dy) {
     Info *gp;
-    u32 magh;
+    s16 magh;
     s16 temp_new;
     gp = sceGsGetGParam();
     disp->pmode = 0x66;
@@ -36,16 +36,16 @@ void sceGsDefDispEnv(DispEnv *disp, s16 psm, s16 w, s16 h, s16 dx, s16 dy) {
             disp->display = ((temp_new | (((u64) ((magh * w) - 1)) << 32)) | ((((dx * magh) + 636) & 0xFFF) | (((u64) ((gp->unk4) ? ((h * 2) - 1) : (h - 1))) << 44))) | (((u64) ((dy + 50) & 0xFFF)) << 12);
         } else {
             magh = (w + 2559) / w;
-            disp->display = ((temp_new | (((u64) ((w * magh) - 1)) << 32)) | ((((dx * magh) + 636) & 0xFFF) | (((u32) (h - 1)) << 44))) | (((u64) ((dy + 25) & 0xFFF)) << 12);
+            disp->display = ((temp_new | (((u64) ((magh * w) - 1)) << 32)) | ((((dx * magh) + 636) & 0xFFF) | (((u32) (h - 1)) << 44))) | (((u64) ((dy + 25) & 0xFFF)) << 12);
         }
     } else
         if (gp->unk2 == 3) {
         if (gp->unk0 == 1) {
             magh = (w + 2559) / w;
-            disp->display = ((temp_new | (((u64) ((magh * w) - 1)) << 32)) | ((((dx * magh) + 656) & 0xFFF) | (((u64) ((gp->unk4) ? ((h * 2) - 1) : (h - 1))) << 44))) | (((u64) ((dy + 72) & 0xFFF)) << 12);
+            disp->display = ((temp_new | (((u64) ((magh * w) - 1)) << 32)) | ((((dx * magh) + -0x1) & 0xFFF) | (((u64) ((gp->unk4) ? ((h * 2) - 1) : (h - 1))) << 44))) | (((u64) ((dy + 72) & 0xFFF)) << 12);
         } else {
             magh = (w + 2559) / w;
-            disp->display = ((temp_new | (((u64) ((w * magh) - 1)) << 32)) | ((((dx * magh) + 656) & 0xFFF) | (((u32) (h - 1)) << 44))) | (((u64) ((dy + 36) & 0xFFF)) << 12);
+            disp->display = ((temp_new | (((u64) ((magh * w) - 1)) << 32)) | ((((dx * magh) + -0x1) & 0xFFF) | (((u32) (h - 1)) << 44))) | (((u64) ((dy + 36) & 0xFFF)) << 12);
         }
     } else {
         printf(D_003FFCD0);

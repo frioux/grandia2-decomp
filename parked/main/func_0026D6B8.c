@@ -1,5 +1,6 @@
-/* score 61724: a compiling draft from the disc's code, not yet worked on. */
+/* score 61369: a compiling draft from the disc's code, not yet worked on. */
 #include "common.h"
+/* G: 8 */
 
 s32 func_0026D498(u16, u8 *, u8 *, u8 *);
 s32 func_0026D618();
@@ -689,6 +690,7 @@ s32 func_0026D6B8(void *arg0, s32 arg1, u8 *arg2, s32 arg3) {
         while (var_s5 != 0);
     } else {
         block_232:
+        ;
         ;
     }
     return 1;

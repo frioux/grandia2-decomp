@@ -1,4 +1,4 @@
-/* score 10036: a compiling draft from the disc's code, not yet worked on. */
+/* score 9611: a compiling draft from the disc's code, not yet worked on. */
 #include "common.h"
 
 extern s32 D_003F9488;
@@ -89,14 +89,14 @@ void _formPrediction(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg_sp0, s32 
         *((s32 *) (((s8 *) temp_t5_2) + 8)) = temp_v0_2;
         *((s32 *) (((s8 *) temp_t5_2) + 0xC)) = (s32) (temp_t8 - temp_v0_2);
     } else
-        if ((temp_a2 + (temp_t8 << arg_sp8)) < 0x11) {
-        *((s32 *) (((s8 *) temp_t5_2) + 8)) = temp_t8;
-        block_12:
-        *((s32 *) (((s8 *) temp_t5_2) + 0xC)) = 0;
-    } else {
+        if ((temp_a2 + (temp_t8 << arg_sp8)) >= 0x11) {
         temp_v0_3 = (0x10 >> arg_sp8) - (temp_a2 >> arg_sp8);
         *((s32 *) (((s8 *) temp_t5_2) + 8)) = temp_v0_3;
         *((s32 *) (((s8 *) temp_t5_2) + 0xC)) = (s32) (temp_t8 - temp_v0_3);
+    } else {
+        *((s32 *) (((s8 *) temp_t5_2) + 8)) = temp_t8;
+        block_12:
+        *((s32 *) (((s8 *) temp_t5_2) + 0xC)) = 0;
     }
     temp_t1_2 = temp_a2 * 0x10;
     temp_a0 = temp_s1 + (((u32) temp_s1) >> 0x1F);
@@ -148,7 +148,7 @@ void _formPrediction(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg_sp0, s32 
     *((s32 *) (((s8 *) temp_a2_4) + 8)) = (s32) (temp_t5_3 + (sp10 * 0x180));
     temp_a2_3 = temp_a2_2 * 8;
     *((s32 *) (((s8 *) temp_s0) + 0x18)) = (s32) (temp_a0_3 + (temp_a2_3 + 0x400));
-    *((s32 *) (((s8 *) temp_a2_4) + 0x28)) = (s32) (*((spC * 4) + (&D_003F9488)));
+    *((s32 *) (((s8 *) temp_a2_4) + 0x28)) = (s32) (*((s32 *) ((spC * 4) + ((u8 *) (&D_003F9488)))));
     *temp_t4_3 += 1;
     *((s32 *) (((s8 *) temp_a2_4) + 0x18)) = (s32) (((sp10 + (*((s32 *) (((s8 *) arg0) + 0x10)))) * 0x180) + temp_t5_3);
     *((s32 *) (((s8 *) temp_a2_4) + 0x38)) = (s32) (*((((temp_fp | (((temp_a0 >> 1) & 1) * 2)) | temp_t9_2) * 4) + (&D_003F94A8)));
