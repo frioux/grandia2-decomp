@@ -532,3 +532,23 @@ the first group before anything else.
 | only the stack slots of spilled variables differ | the slots go by the order of declaration: a counter declared in a block round its loop comes after the compiler's own (`func_0014A520`) |
 | many per-unit tables cleared with the stores in another order | write them in address order, each with its real type (`func_0014A520`) |
 | twenty vertices' stores in another order | chains in ascending order, `v[0].x = v[2].x = v[4].x = ...`; heights stepped in a `switch` first and copied to the others after it (`func_0013CB10`) |
+
+### The battle's first half, second pass (0x108000-0x136000)
+
+| Difference | What closed it |
+| --- | --- |
+| a parked file only comes near with `#pragma nosched` | doubt the pragma first. Three of three that had it were ordinary files with a wrong type: a colour written as `u32` where it is a union, a slot's pointer read as the wrong type (`FxHitSpawn`, `FxTraceStripAlloc`, `func_00117270`) |
+| stores of `s32` fields that will not move past a call through a slot | the slot is read as an `s32`, `((s32 (*)(void))*(s32 *)syRandSlot)()`: its load then depends on the stores before it (`FxHitSpawn`) |
+| one call through a slot has its pointer in `v1`, those around it in `v0` | that call alone is `void`, the ones around it return `s32` (`func_0010E3F0`) |
+| the same, for a function's last call, and no tail call | the function is declared `s32` and has no `return`: its last statement is the `void` call (`DebugEncountPage`) |
+| the high halves of two globals exchanged at the end of a function | the order of the two stores in the source, not only the names. gcse hashes names, but `asm("name")` on a declaration also changes the order, which avoids a new name (`BtlAreaTargetMask`) |
+| registers of string addresses exchanged, in a file whose neighbour has strings too | join the two functions and write the neighbour's last strings as `STR_`: the literals are numbered through the file (`DebugEncountPage` needs two to five before its own; the piece of `.rodata` stays in one part) |
+| a group of zero stores in an odd order, the same one in several places | one chain, `a = b = c = d[0] = d[1] = ... = 0;`, in an inline function that resets the state (`func_0010E3F0`) |
+| `lw -8(base)` for a global that seems to be separate | both are members of one struct: the compiler reaches the first from the address of the second (`btlStageSetup`) |
+| `out` and `frame`, or two other pointer parameters, exchanged | one of them has more uses in the source: write the values to `out[]` at once and work on them there (`out[1].x = (out[1].x - out[0].x) * stretch + out[0].x`). The dead stores go, their uses still count (`func_00135F80`) |
+| `daddu a1,v1` after the load of the next chunk's header, or `andi` of the word the loop tested where ours loads it again | no variable for the header: read `*part` at every test, in `for (;;) { if ((*part & 0xFFFF) == 0xFF) { break; } ... part += (*part >> 16) + 1; }` (`ModelVlistJitter`, `EnvStageZoneInit`, `ModelCalcBounds`) |
+| a plain copy where ours has `andi 0xff` | the byte is in an `s16`, copied from an `s32` that holds it (`TextLineFit`) |
+| a constant offset folded into a load that the disc adds first | the whole index is a variable: `glyph = (*text - ' ') * 2 + 1;` (`TextWidth`) |
+| a product computed in both arms of a `?:` | the `?:` is a factor: `(speed * 9.6f) * (cond ? a : b)` (`BtlUnitApproachTarget`) |
+| the same `unit << 7` computed twice | a variable in the first part, `walk->unit` read again in the later one (`UnitHiddenNodeSet`) |
+| `sw zero` ahead of a group of float stores | the field is an `f32` cleared with `0.0f`; the struct copied from is `const` (`func_001215C0`) |
