@@ -1,4 +1,3 @@
-/* Score 1947: 1 instructions shorter than the disc. */
 #include "common.h"
 #include "field_draw.h"
 #include "slots.h"
@@ -41,7 +40,7 @@ typedef struct {
 
 typedef struct {
     u8 unk0[0x44];
-    s32 tree;
+    u32 tree;
     u8 unk48[8];
 } Item;
 
@@ -55,7 +54,7 @@ extern Spell *gSkillTable;
 extern NJS_TEXANIM gMenuItemNameAnim[];
 extern Bars D_00240E58;
 extern NJS_TEXANIM D_00241FA8[];
-extern NJS_TEXANIM gMenuDigitAnim[];
+extern NJS_TEXANIM gMenuDigitAnim[] __asm__("gMenuDigitAnim"); /* matching quirk: the label */
 extern NJS_TEXANIM gMenuSmallLabelAnim[];
 extern NJS_TEXLIST gMsgTexList;
 extern NJS_TEXLIST gMenuTexList;
@@ -65,50 +64,42 @@ extern f32 WornItemCostRate();
 extern void MenuDrawNumber(s32 value, NJS_SPRITE *sprite, f32 pri, s32 arg2, u8 digits);
 extern void MenuDrawNumberEx(NJS_SPRITE *sprite, Number *number);
 
+/* one skill of a skill book: name, icon, rank, cost and what the next rank costs */
 void func_001BAE50(SpellPlace *place, s32 id, s32 level, s32 member) {
     NJS_SPRITE sprite;
     Number number;
-    Item *items;
-    Item *item = &items[id];
+    Item *item = gItemTable;
     SpellTree *tree = gSkillBookTable;
     Spell *spell = gSkillTable;
-    Bars bars;
     s32 total;
     s32 i;
-    items = gItemTable;
-    number.color = 0;
+
+    number.pri = -16.0f;
     number.padding = 1;
     number.wide = 1;
-    tree = gSkillBookTable;
+    number.color = 0;
     number.suffix = 0;
-    spell = gSkillTable;
-    number.pri = -16.0f;
-    if (item->tree != (-1)) {
-        tree = &gSkillBookTable[(((u8 *) items) + item->tree)[0x1A]];
+    item += id;
+    if (item->tree != 0xFFFFFFFF) {
+        tree += ((u8 *) gItemTable + item->tree)[0x1A];
         total = 0;
         for (i = 0; i < 18; i++) {
             total += tree->step[i].rank;
         }
-        gMenuItemNameAnim[1].texid = place->name;
-        do {
-        }
-        while (0);
-        sprite.tlist = &gMenuTextTexList;
-        do {
-        }
-        while (0);
         spell += tree->step[level].spell;
-        sprite.p.y = place->y;
-        sprite.tanim = gMenuItemNameAnim;
-        sprite.sx = 1.0f;
-        sprite.sy = 1.0f;
-        sprite.p.z = 0.0f;
-        sprite.p.x = place->x + 24.0f;
         sprite.ang = 0;
+        sprite.sy = sprite.sx = 1.0f;
+        sprite.p.z = 0.0f;
+        sprite.tlist = &gMenuTextTexList;
+        sprite.p.x = place->x + 24.0f;
+        sprite.tanim = gMenuItemNameAnim;
+        sprite.p.y = place->y;
+        gMenuItemNameAnim[1].texid = place->name;
         DrawSprite2D(&sprite, 1, -16.0f, 0x22);
         sprite.tlist = &gMenuTexList;
         if (total < tree->step[level].need) {
-            bars = D_00240E58;
+            Bars bars = D_00240E58;
+
             sprite.p.x = place->x + 240.0f;
             sprite.tlist = &gMsgTexList;
             sprite.tanim = bars.anim;
@@ -148,7 +139,7 @@ void func_001BAE50(SpellPlace *place, s32 id, s32 level, s32 member) {
             sprite.p.x = place->x + 240.0f;
             sprite.p.y = place->y;
             if ((gMenuPage & 0xF000) != 0x4000) {
-                MenuDrawNumber(floorf((spell->points * WornItemCostRate(member, 0, spell)) + 0.001f), &sprite, -16.0f, 1, 2);
+                MenuDrawNumber(floorf((spell->points * WornItemCostRate(member, 0)) + 0.001f), &sprite, -16.0f, 1, 2);
             } else {
                 MenuDrawNumber(spell->points, &sprite, -16.0f, 1, 2);
             }
