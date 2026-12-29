@@ -1,11 +1,11 @@
 #include "common.h"
 
-typedef struct  {
+typedef struct {
     f32 x;
     f32 y;
     f32 z;
 } Vec3;
-typedef struct  {
+typedef struct {
     void *work;
     s32 type;
     Vec3 pos;

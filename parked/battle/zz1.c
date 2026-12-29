@@ -72,7 +72,7 @@ void func_00114880(void) {
             btlDebugUnit = 0;
         }
     }
-    texture = (*(*((Texture00114880 ***) 0x1020BC))) + btlDebugUnit;
+    texture = *(*((Texture00114880 ***) 0x1020BC)); texture += btlDebugUnit;
     ((void (*)(s32, const char *, ...)) (*((s32 *) 0x100810)))(0x10007, D_00167398);
     image = &texture->image;
     ((void (*)(s32, const char *, ...)) (*((s32 *) 0x100810)))(0x30009, D_001673A0, btlDebugUnit, *(*((u32 **) 0x1020C0)));
@@ -85,18 +85,28 @@ void func_00114880(void) {
     if (texture->loaded == 0) {
         return;
     }
-    corner[0].color = (corner[1].color = (corner[2].color = (corner[3].color = 0xFFFFFFFF)));
-    corner[0].z = (corner[1].z = (corner[2].z = (corner[3].z = 1.1f)));
-    corner[0].u = (corner[1].u = 0.0f);
-    corner[2].u = (corner[3].u = 1.0f);
-    corner[0].v = (corner[2].v = 0.0f);
-    corner[1].v = (corner[3].v = 1.0f);
+    corner[0].color = corner[1].color = corner[2].color = corner[3].color = 0xFFFFFFFF;
+    corner[0].z = corner[1].z = corner[2].z = corner[3].z = 1.1f;
+    corner[0].u = 0.0f; corner[0].v = 0.0f; corner[1].u = 0.0f; corner[1].v = 1.0f; corner[2].u = 1.0f; corner[2].v = 0.0f; corner[3].u = 1.0f; corner[3].v = 1.0f;
     if (btlDebugCursor == 0) {
-        corner[0].x = (corner[1].x = 352.0f);
-        corner[0].y = (corner[2].y = 192.0f);
-        corner[1].y = (((f32) image->height) * (256.0f / ((f32) image->width))) + 192.0f;
-        corner[2].x = (corner[3].x = 608.0f);
-        corner[3].y = (((f32) image->height) * (256.0f / ((f32) image->width))) + 192.0f;
+//{
+//P
+corner[0].x = 352.0f;
+corner[1].x = 352.0f;
+corner[0].y = 192.0f;
+//E
+corner[1].y = (((f32) image->height) * (256.0f / ((f32) image->width))) + 192.0f;
+//|
+corner[1].x = corner[0].x = 352.0f; corner[0].y = 192.0f; corner[1].y = (((f32) image->height) * (256.0f / ((f32) image->width))) + 192.0f;
+//|
+corner[0].y = 192.0f; corner[1].x = corner[0].x = 352.0f; corner[1].y = (((f32) image->height) * (256.0f / ((f32) image->width))) + 192.0f;
+//}
+//P
+corner[2].x = 608.0f; 
+corner[2].y = 192.0f;
+corner[3].x = 608.0f;
+//E
+corner[3].y = (((f32) image->height) * (256.0f / ((f32) image->width))) + 192.0f;
     } else {
         corner[0].x = 608.0f - ((f32) image->width);
         corner[0].y = 448.0f - ((f32) image->height);
@@ -107,8 +117,5 @@ void func_00114880(void) {
         corner[3].x = 608.0f;
         corner[3].y = 448.0f;
     }
-    do {
-        (*((void (**)(Corner00114880 *, s32, s32, s32)) njDrawTextureSlot))(corner, 4, texture->unk0, 1);
-    }
-    while (0);
+    ((void (*)(Corner00114880 *, s32, s32, s32)) *(s32 *)njDrawTextureSlot)(corner, 4, texture->unk0, 1);
 }

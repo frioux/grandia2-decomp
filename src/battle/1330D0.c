@@ -1,15 +1,16 @@
 #include "common.h"
+#include "slots.h"
 
-typedef struct  {
+typedef struct {
     f32 x;
     f32 y;
     f32 z;
 } Vec3;
-typedef struct  {
+typedef struct {
     s32 unk0;
     u8 pad4[0xC];
 } Unk16F670Slot;
-typedef struct  {
+typedef struct {
     s32 id;
     s32 value;
     s32 unk8;
@@ -21,7 +22,7 @@ typedef struct  {
     f32 unk20[5];
     Unk16F670Slot slots[8];
 } Unk16F670;
-typedef struct  {
+typedef struct {
     f32 fade;
     s32 index;
     s32 unk8;
