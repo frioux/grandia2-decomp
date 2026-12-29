@@ -1,12 +1,6 @@
 /* Ninja's njSet...: lights, fog, textures, callbacks and other state. */
 #include "ninja.h"
 
-typedef struct {
-    u32 format;
-    u16 width;
-    u16 height;
-} PvrHeader;
-
 /* a whole matrix, for copying one */
 typedef struct {
     NJS_MATRIX m;
@@ -59,7 +53,7 @@ extern s32 njMipmapAdjustValue;
 extern s32 njSuperSample;
 extern NJS_TEXLIST *njCurrentTexList;
 extern void thTexSetFormat();
-extern u8 *njLoadPvrHeader(PvrHeader *, u32 *, u8 *);
+extern u8 *njLoadPvrHeader(NjPvrtHeader *, u32 *, u8 *);
 extern void thTexInfoCopy(NJS_TEXINFO *from, NJS_TEXINFO *to);
 extern NJS_TEXLIST njSingleTexList;
 extern NJS_TEXNAME njSingleTexName;
@@ -461,7 +455,7 @@ void func_0025D260(void) {
 /* A name's file is a texture in memory: an NJS_TEXINFO (attr says so) or a
  * file's image.  It is loaded at once. */
 void njSetTextureName(NJS_TEXNAME *texname, void *filename, u32 globalIndex, u32 attr) {
-    PvrHeader header;
+    NjPvrtHeader header;
     u32 number[4];
     u8 *pixels = filename;
     s32 loaded = 0;

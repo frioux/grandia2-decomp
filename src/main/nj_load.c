@@ -1,12 +1,6 @@
 /* Ninja's loading of textures and texture lists. */
 #include "ninja.h"
 
-/* the PVRT chunk's two words after its length */
-typedef struct {
-    u32 format;
-    u32 size;
-} PvrtHeader;
-
 /* a PVR file's chunk names */
 #define PVR_CHUNK_GBIX 0x58494247
 #define PVR_CHUNK_PVRT 0x54525650
@@ -89,7 +83,7 @@ void njLoadPaletteFile(void) {
 
 /* reads a PVR file's chunks: the format and size, the global index; returns
  * the pixels, or 0 if it is not one */
-u8 *njLoadPvrHeader(PvrtHeader *header, u32 *globalIndex, u8 *p) {
+u8 *njLoadPvrHeader(NjPvrtHeader *header, u32 *globalIndex, u8 *p) {
     u32 id;
     u32 len;
 
@@ -99,7 +93,7 @@ u8 *njLoadPvrHeader(PvrtHeader *header, u32 *globalIndex, u8 *p) {
         p += 4;
         if (id == PVR_CHUNK_PVRT) {
             p += 4;
-            *header = *(PvrtHeader *)p;
+            *header = *(NjPvrtHeader *)p;
             p += 8;
         } else if (id == PVR_CHUNK_GBIX) {
             len = *(u32 *)p;

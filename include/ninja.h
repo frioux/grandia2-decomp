@@ -104,6 +104,12 @@ typedef struct {
     s32 pPhysical;
 } NJS_TEXSURFACE;
 
+/* the start of a PVR file's PVRT chunk, after its length */
+typedef struct {
+    u32 format;
+    u16 width, height;
+} NjPvrtHeader;
+
 /* a texture made from memory, as njSetTextureInfo fills it in */
 typedef struct {
     void *texaddr;
