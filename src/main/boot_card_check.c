@@ -2,7 +2,7 @@
  * The memory card check at boot: whether either port has a card with room for
  * a save, and the alert picture shown until the player goes on or puts one in.
  */
-#include "card.h"
+#include "mc.h"
 #include "system.h"
 
 /* what sysCheckCardSpace says of a port; the pictures of the alert are in the
@@ -50,12 +50,6 @@ extern char D_003FA950[], D_003FA958[], D_003FA968[], D_003FA978[], D_003FA988[]
 
 extern void *memset(void *memory, s32 value, u32 size);
 extern s32 printf(const char *format, ...);
-extern s32 mcGetDiskInfo(s32 port, CardDiskInfo *info);
-extern s32 mcFindFile(s32 port, const char *name);
-extern void mcInit(s32, s32, s32, s32);
-extern void mcStat(s32);
-extern void mcCheckSync(void);
-extern void mcSetCompleteCallback(void *function);
 extern s32 syCblCheckBroadcast(void);
 extern PadButtons *padGetPeripheral(void *owner);
 extern void njInitVertexBuffer(s32, s32, s32, s32, s32);

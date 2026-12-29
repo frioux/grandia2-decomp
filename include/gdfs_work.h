@@ -32,8 +32,8 @@ typedef struct {
     s32 count; /* entries it has room for */
     u8 pad8[8];
     u8 entries[0xA];
-    char path[1];
-} GdFsDir;
+    char path[0x22];
+} GdFsDir; /* size 0x3C */
 
 typedef struct GdFsWork {
     s32 count; /* files[] */
