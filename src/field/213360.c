@@ -1,4 +1,3 @@
-/* score 1615 - only registers and which address halves are kept */
 #include "common.h"
 #include "ninja.h"
 #include "slots.h"
@@ -39,14 +38,16 @@ extern void CamMatrixStackInit(void);
 extern void CamTiltModeClear(void);
 
 #define RAD_TO_ANG(n) ((n) * 65536.0 / (2.0 * 3.141592))
-#define ABS(n) ((n) < 0 ? -(n) : (n))
 
-/* places the camera from where it looks, or turns it to where it looks, and sets it */
+/*
+ * Places the camera from where it looks, or turns it to where it looks, and
+ * sets it. D_0023AF00 to 08 is the point it looked at last.
+ */
 void CamApply(FieldCamera *camera) {
     CameraView *view = (CameraView *) camera->eye;
     Screen *screen;
     f32 x, y, z, dist;
-    f32 dx, dy, dz, length, flat, inv, c, c2, move;
+    f32 dx, dy, dz, length, flat, inv, c, c2;
     NJS_MATRIX unused[2];
     s32 pitch, yaw;
 
@@ -64,11 +65,15 @@ void CamApply(FieldCamera *camera) {
     dist = camera->dist;
     pitch = camera->pitch;
     if (camera->flags & 8) {
-        double d = D_0023AF04 - y;
-        if (d < 0)
-            d = -d;
-        move = d;
-        if (move < 50.0f && move > 10.0f) {
+        double change;
+        f32 lastX = D_0023AF00; /* not used, but the disc's code has taken its address */
+        f32 lastY = D_0023AF04;
+        f32 lastZ = D_0023AF08;
+        change = lastY - y;
+        if (change < 0)
+            change = -change;
+        length = change;
+        if (length < 50.0f && length > 10.0f) {
             y = (D_0023AF04 + y) * 0.5f;
             x = (D_0023AF00 + x) * 0.5f;
             z = (D_0023AF08 + z) * 0.5f;
@@ -88,6 +93,7 @@ void CamApply(FieldCamera *camera) {
         dz = z - view->eye.z;
         length = sqrtf(dx * dx + dy * dy + dz * dz);
         if (!(fabsf(length - camera->dist) < 0.01f)) {
+
             camera->dist = length;
         }
         inv = 1.0f / length;
