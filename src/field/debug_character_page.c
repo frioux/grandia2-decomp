@@ -1,29 +1,9 @@
+/*
+ * Drawing the map's walls, and the debug character page.
+ */
 #include "common.h"
 #include "field_border.h"
 #include "field_debug.h"
-
-extern s32 gDebugShowMapWalls;
-extern s32 MapWallGetCount(void);
-extern s32 MapWallGet(s32);
-
-/* draws the map walls, when the debug menu has them switched on */
-void DebugDrawMapWalls(void) {
-    s32 count;
-    s32 i;
-
-    if (gDebugShowMapWalls != 0) {
-        count = MapWallGetCount();
-        for (i = 0; i < count; i++) {
-            s32 *entry = (s32 *)MapWallGet(i);
-
-            if (entry[0] == 1) {
-                DebugDrawWallStrip((BorderLine *)(entry + 1), 0x88404040, 200.0f);
-            } else if (entry[0] == 2) {
-                DebugDrawWallCylinder((BorderCircle *)(entry + 1), 0x88404040, 200.0f);
-            }
-        }
-    }
-}
 
 typedef struct {
     u8 pad0[4];
@@ -64,12 +44,35 @@ typedef struct {
     u8 *parts; /* 0x2C: the model pointers, then every 0x10 */
 } Character;
 
+extern s32 gDebugShowMapWalls;
 extern s32 gDebugChrCursor; /* row */
 extern f32 gDebugChrScale[]; /* scale */
 extern s32 gDebugChrCursorLine; /* cursor line */
 extern s32 gDebugChrIndex; /* character shown */
+
+extern s32 MapWallGetCount(void);
+extern s32 MapWallGet(s32);
 extern s32 ChrTenantGetCount(void);
 extern Character *ChrTenantGetChecked(s32);
+
+/* draws the map walls, when the debug menu has them switched on */
+void DebugDrawMapWalls(void) {
+    s32 count;
+    s32 i;
+
+    if (gDebugShowMapWalls != 0) {
+        count = MapWallGetCount();
+        for (i = 0; i < count; i++) {
+            s32 *entry = (s32 *)MapWallGet(i);
+
+            if (entry[0] == 1) {
+                DebugDrawWallStrip((BorderLine *)(entry + 1), 0x88404040, 200.0f);
+            } else if (entry[0] == 2) {
+                DebugDrawWallCylinder((BorderCircle *)(entry + 1), 0x88404040, 200.0f);
+            }
+        }
+    }
+}
 
 /* "CHARACTER": shows one character and scales all of them */
 void DebugCharacterPage(void) {

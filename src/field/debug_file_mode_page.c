@@ -1,3 +1,6 @@
+/*
+ * The second debug memory page and the file mode page.
+ */
 #include "common.h"
 #include "field_debug.h"
 #include "slots.h"
@@ -12,7 +15,22 @@ typedef struct {
     Entry entry[1];
 } List;
 
+typedef struct {
+    u8 pad0[8];
+    u8 kind; /* 2 for a directory */
+    u8 pad9;
+    char name[0x22];
+} ListEntry;
+
 extern List gFieldHeapList;
+extern s32 gDebugFileCursor; /* line */
+extern s32 D_00236B1C;
+extern s32 gDebugFileListLoaded; /* listing loaded */
+extern void *gDebugFileDirRecords;
+extern s32 *gDebugFileEntryCount; /* entry count */
+extern ListEntry *gDebugFileEntries;
+extern s32 gDebugFileCount;
+extern s32 D_245A40[];
 
 void DebugMem2Page(void) {
     s32 i;
@@ -27,22 +45,6 @@ void DebugMem2Page(void) {
         DebugPrintf((i + 5) | 0x110000, STR_0023DAB0, e->value);
     }
 }
-
-typedef struct {
-    u8 pad0[8];
-    u8 kind; /* 2 for a directory */
-    u8 pad9;
-    char name[0x22];
-} ListEntry;
-
-extern s32 gDebugFileCursor; /* line */
-extern s32 D_00236B1C;
-extern s32 gDebugFileListLoaded; /* listing loaded */
-extern void *gDebugFileDirRecords;
-extern s32 *gDebugFileEntryCount; /* entry count */
-extern ListEntry *gDebugFileEntries;
-extern s32 gDebugFileCount;
-extern s32 D_245A40[];
 
 static __inline__ s32 EntryCount(void) {
     return *gDebugFileEntryCount;

@@ -1,9 +1,13 @@
+/*
+ * The speakers' portraits.
+ */
 #include "common.h"
 #include "field_msg.h"
+#include "slots.h"
 
-extern u8 gMsgTextColor;  /* text color */
-extern u16 gTextFlags;
-extern u8 gTextTexList[];
+typedef struct {
+    s32 word[7];
+} Words28; /* copied to the stack and not used */
 
 /* A request to render a line of text into video memory. */
 typedef struct {
@@ -18,9 +22,69 @@ typedef struct {
     s32 pad20[4];
 } TextRender;
 
-void MsgPortraitUpload(s32 slot, u8 face);
+extern u8 *gMsgFaceData;
+extern u8 msgFaceTexList[];
+extern Words28 gMsgPortraitUnused;
+extern u8 gMsgTextColor;  /* text color */
+extern u16 gTextFlags;
+extern u8 gTextTexList[];
+
 s32 MsgNameCopy(s32 face, char *name);
 void TextRenderString(TextRender *render, s32 length);
+
+void MsgPortraitShow(u16 index, u8 face, u8 side);
+
+/* empties the three speaker portraits */
+void MsgPortraitsInit(void) {
+    s32 i;
+
+    for (i = 0; i < MSG_PORTRAITS; i++) {
+        gPortraits[i].face = 0xFF;
+        gPortraits[i].state = 0xFF;
+        gPortraits[i].loaded = 0xFF;
+        gPortraits[i].named = 0xFF;
+        gPortraits[i].nameLength = 0;
+    }
+}
+
+/* Loads picture `index` of the chunked block at gMsgFaceData (chunk: tag, size,
+ * data) after its first chunk. */
+void MsgPortraitUpload(s32 slot, s32 index) {
+    Words28 unused = gMsgPortraitUnused;
+    u8 *chunk = gMsgFaceData;
+    s32 i;
+
+    chunk += 4;
+    chunk += *(s32 *)chunk + 4;
+    for (i = 0; i < index; i++) {
+        chunk += 4;
+        chunk += *(s32 *)chunk + 4;
+    }
+    chunk += 0x10;
+    (*(s32 (**)(u8 *))njSetTextureSlot)(msgFaceTexList);
+    (*(s32 (**)(s32, u8 *, s32, s32))njReLoadTextureNumSlot)(slot, chunk, 0x40800000, 0);
+}
+
+/* Script code 0x18: shows `face` on `side`, or with face 0xFF removes it. */
+void MsgPortraitSet(u8 face, u8 side) {
+    s32 i;
+
+    for (i = side != 0; i < MSG_PORTRAITS; i++) {
+        if (face == 0xFF) {
+            if (gPortraits[i].side == side) {
+                gPortraits[i].state = 2;
+                gPortraits[i].face = face;
+                gPortraits[i].loaded = face;
+                gPortraits[i].named = face;
+                gPortraits[i].nameLength = 0;
+                return;
+            }
+        } else if (gPortraits[i].state == 0xFF || gPortraits[i].side == side) {
+            MsgPortraitShow(i, face, side);
+            return;
+        }
+    }
+}
 
 /* Puts `face` in portrait slot `index`; renders its name plate on the left. */
 void MsgPortraitShow(u16 index, u8 face, u8 side) {

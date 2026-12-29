@@ -1,62 +1,57 @@
+/*
+ * Debug pages for hit areas and memory, after this file's copies of the
+ * vector helpers.
+ */
 #include "common.h"
 #include "field_msg.h"
+#include "field_vec.h"
 #include "field_debug.h"
 #include "slots.h"
 #include "field_evtarea.h"
 
-f32 InvSqrt(f32 x);
+#define LINES 24
+#define LINE_SIZE 0x680
 
-/* Snaps a direction to whichever of the four axis directions in the ground
- * plane it is nearest; y is kept. */
-void VecSnapToAxisE(f32 *in, f32 *out) {
-    f32 x = *in++;
-    f32 y = in[0];
-    f32 z = in[1];
-    f32 lengthSq = x * x + z * z;
-    f32 scale = InvSqrt(lengthSq);
-    f32 angle;
-
-    z *= scale;
-    x *= scale;
-    sqrtf(lengthSq);
-    angle = acosf(-z);
-    if (angle < 0.7853981f) {
-        *out++ = 0;
-        out[0] = y;
-        out[1] = -1.0f;
-    } else if (angle < 2.3561946f) {
-        if (x < 0) {
-            *out++ = -1.0f;
-        } else {
-            *out++ = 1.0f;
-        }
-        out[0] = y;
-        out[1] = 0;
-    } else {
-        *out++ = 0;
-        out[0] = y;
-        out[1] = 1.0f;
-    }
-}
-
+extern u8 gMsgWideFont;  /* wide font */
+extern u8 gMsgTextColor;  /* text color */
+extern u8 gMsgBoxKind;  /* kind of the open box */
+extern u8 *gMsgCursor; /* command or character being read */
+extern u8 gMsgSoundWait;  /* waiting for a sound to load */
+extern u16 gMsgCharDelay; /* frames per character */
+extern u16 gMsgLineDelay; /* frames per line */
+extern f32 gMsgScriptWait; /* script wait, in frames */
+extern u16 gMsgAutoCloseTimer; /* frames until the message closes itself */
+extern u16 D_00236EA8;
+extern u8 gTextEdgeStyle;
 extern u8 gFieldMenuOpen;
 extern u16 gMsgNotedTimer; /* frames until the noted message is closed */
 extern u16 gMsgNotedId; /* that message's id */
-
-s32 FogIsOn(void);
-void FadeGet(f32 *a, f32 *b);
-void MsgClose(void);
-void MsgFrameUpdate(void);
-void MsgFrameDraw(void);
-
 extern s32 gDebugHtaCursor;
 extern s32 gDebugHtaCursorLine;
 extern s32 gDebugHtaIndex;
 extern char *gDebugHtaSwitchNames[];
 extern s8 gDebugShowEvtAreas;
 extern EvtArea *gDebugHtaArea;
+extern s32 gDebugMemoryAddress; /* address shown, within the low 16 MB */
+extern s32 gDebugMemoryDigit;   /* digit being changed */
+extern char *gDebugMemoryText;
+extern char *gFieldWorkBuffer; 
+void MsgStateInit(void);
+void MsgReset(void);
+void MsgWindowInit(void);
+void MsgPortraitsInit(void);
+void MsgBoxesInit(void);
+s32 FogIsOn(void);
+void FadeGet(s32 *color, f32 *alpha);
+void MsgClose(void);
+void MsgFrameUpdate(void);
+void MsgFrameDraw(void);
 extern s32 EvtAreaGetUse(void);
 extern void EvtAreaSetUse(s32);
+
+#define ETypeSize DebugDisplayTypeSize
+#define VEC_SUFFIX E
+#include "field_vec_funcs.h"
 
 /* the HTA page: draws and lists the event areas */
 void DebugHtaPage(void) {
@@ -143,15 +138,8 @@ void DebugHtaPage(void) {
     }
 }
 
-extern s32 gDebugMemoryAddress; /* address shown, within the low 16 MB */
-extern s32 gDebugMemoryDigit;   /* digit being changed */
-extern char *gDebugMemoryText;
-extern char *gFieldWorkBuffer; /* drawing work memory */
-
+/* drawing work memory */
 const char gDebugMemoryHeads[] = STR_0023DA50;
-
-#define LINES 24
-#define LINE_SIZE 0x680
 
 /* "MEMORY": a hex and character dump, 24 lines of 8 bytes. The address is the
  * Dreamcast's main RAM. */
