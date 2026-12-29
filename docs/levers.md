@@ -237,3 +237,40 @@ write the C that has the property; most of them are ordinary source.
 | two `lui` in the other order | neighbouring "scalars" that are elements of one array |
 | an argument's sum added in another order | the grouping: `width + (32 - rest)` against `width + 32 - rest` |
 | a string or small table among the file's strings that ours lacks | a `const char name[] = STR_XXXXXXXX;` at file scope, or a local array with an initialiser; then `decomp.py rodata` |
+
+### Library near misses, by hand (0x250000-0x2AC000)
+
+Most parked drafts scored worse than a plain rewrite from the disc's code: drop
+the permuter's constructs first, write what a person would have written, and
+only then look at what is left.
+
+| Difference | What closed it |
+| --- | --- |
+| an address formed just before its two uses, with only its `lui` hoisted to the prologue | a local initialised with it at the top and assigned something else before it is read: `s8 *end = D_0040C250;` (`njPrintFlush`) |
+| two loads or stores one apart, in library code that talks to interrupts | one of them is volatile: `s = *(Sys *volatile *) &mp->sys;`, `*(volatile s32 *) cmd = 2;` (`_sceMpegCsc`) |
+| a load of a float kept behind a store of an integer, or the reverse | one side is a union (`{f32 f[4]; s32 i[4];}`), which may alias everything (`thDrawFade`, `thTexReadCodebook`) |
+| a store to a packet not kept in order with its neighbours | `u64 *p; p[0] = ..; p[1] = ..; p += 2;`, not a struct: only member and array accesses count as "in a struct" for the alias check |
+| `sw zero` where the order against other zero stores is wrong | the fields are floats: `= 0.0f` is `sw zero` too, but of another type (`func_00261460`, `SndDriverInit`) |
+| two instructions swapped within a cycle (60) | the scheduler breaks ties by priority, then register weight, then number of dependents, then source order: change the type of a field, or whether the call's result has a type |
+| the next temporary after a call in `v1`, ours in `v0` | the callee returns a value nobody uses: declare it `s32` |
+| `move v0, a0` first, then the argument's register from `v0` | the parameter copied to a local after the first call, `image = font; image += f();`, not `font += f()` (`sysDrawFontChar`) |
+| a loop copying records, its pointers in the wrong registers | both pointers set just before the loop, the destination's before the source's, and stepped in it (`pvrSwizzle4Page`) |
+| a product or shift by a constant not folded (`li 64; mult`) | the constant is in a variable: `s32 stride = 0x40;` |
+| a shared `return x;` tail reached from the middle of a loop | the common case is the `if` arm and the exit the `else`: `if (spare == 0) { ... } else { ...; return spare; }` (`entry_strip_header`) |
+| a value computed at the top of an outer loop's body, ours in front of the loop | compute it in the body where it is used, the compiler hoists it one level (`movSetImageTag`) |
+| `lui v0,0x1001; lw v0,-4096(v0)` for a hardware register | `volatile u32 *status = (volatile u32 *) 0x1000F000;` used for every access |
+| `di; sync.p; mfc0` loop | `DIntr` was inline: a `static inline` with the three `asm`s; `EIntr` is `asm volatile("ei")` |
+| a GS register value whose terms are OR'd in another order | one macro expression in the store (`GS_SET_TEX0`, `include/gs.h`); for your own, the order of the terms is the order of the code |
+| `movz` and `movn` pair sharing a constant 1 | `bad = 0; if (..) bad = 1; if (..) bad = 1;` |
+| an address used in and after a loop hoisted by us | the loop is a `goto again`, which the loop pass does not see (`vifPacketBegin`) |
+| a register live as far as a `printf` | an extra argument its format does not use, or fewer than it does |
+| `mov.s f2, f0` or `f12, f0` with no use | the function returns that value, or a parameter is reused for it |
+| a temporary shared by both arms of an `if` | a local of the function, set in each arm, not one per arm |
+| `return` value set up in each branch | written out there; no `goto fail` and no `if` around the whole body |
+| one of two identical shifts done twice | bit-field stores beside a plain `s32` temporary (`sceGsSetDefDBuff`) |
+
+The word-at-a-time string routines (`strlen`, `strcpy`, `memchr`, `memcpy`,
+`memset`, `strcmp` and the rest) are not output of this compiler: they start on
+4-aligned addresses, keep an extra copy of the incoming argument and fill delay
+slots that ours leaves empty. newlib's own source with every pragma we have
+stays at 700 to 2700.
