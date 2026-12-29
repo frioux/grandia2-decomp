@@ -3,14 +3,14 @@
   {
    "name": "SLUS_201.94",
    "functions": 2351,
-   "matched_functions": 2279,
+   "matched_functions": 2293,
    "code": 370892,
-   "matched_code": 300196,
+   "matched_code": 311144,
    "game": {
     "functions": 1530,
-    "matched_functions": 1477,
+    "matched_functions": 1491,
     "code": 196224,
-    "matched_code": 131552
+    "matched_code": 142500
    },
    "libraries": {
     "libkernl, SIF and fileio": {
@@ -25,23 +25,11 @@
      "code": 42364,
      "matched_code": 38588
     },
-    "libgcc soft double": {
-     "functions": 31,
-     "matched_functions": 31,
-     "code": 6392,
-     "matched_code": 6392
-    },
     "libkernl": {
      "functions": 138,
      "matched_functions": 138,
      "code": 2204,
      "matched_code": 2204
-    },
-    "libm": {
-     "functions": 58,
-     "matched_functions": 58,
-     "code": 29860,
-     "matched_code": 29860
     },
     "libmpeg and libipu": {
      "functions": 141,
@@ -49,17 +37,11 @@
      "code": 32368,
      "matched_code": 31312
     },
-    "libmc": {
-     "functions": 24,
-     "matched_functions": 24,
-     "code": 4540,
-     "matched_code": 4540
-    },
-    "libpad": {
-     "functions": 30,
-     "matched_functions": 29,
-     "code": 4972,
-     "matched_code": 4488
+    "libgraph": {
+     "functions": 17,
+     "matched_functions": 17,
+     "code": 6928,
+     "matched_code": 6928
     },
     "libcdvd": {
      "functions": 50,
@@ -67,11 +49,41 @@
      "code": 11572,
      "matched_code": 11572
     },
+    "libgcc int64": {
+     "functions": 8,
+     "matched_functions": 7,
+     "code": 6872,
+     "matched_code": 6724
+    },
+    "libgcc soft double": {
+     "functions": 31,
+     "matched_functions": 31,
+     "code": 6392,
+     "matched_code": 6392
+    },
+    "libm": {
+     "functions": 58,
+     "matched_functions": 58,
+     "code": 29860,
+     "matched_code": 29860
+    },
     "libvu0": {
      "functions": 42,
      "matched_functions": 41,
      "code": 3304,
      "matched_code": 3044
+    },
+    "libpad": {
+     "functions": 30,
+     "matched_functions": 29,
+     "code": 4972,
+     "matched_code": 4488
+    },
+    "libmc": {
+     "functions": 24,
+     "matched_functions": 24,
+     "code": 4540,
+     "matched_code": 4540
     },
     "libdma": {
      "functions": 21,
@@ -79,29 +91,17 @@
      "code": 2796,
      "matched_code": 2796
     },
-    "libgraph": {
-     "functions": 17,
-     "matched_functions": 17,
-     "code": 6928,
-     "matched_code": 6928
+    "libgcc startup": {
+     "functions": 3,
+     "matched_functions": 3,
+     "code": 292,
+     "matched_code": 292
     },
     "crt0": {
      "functions": 2,
      "matched_functions": 1,
      "code": 180,
      "matched_code": 8
-    },
-    "libgcc int64": {
-     "functions": 8,
-     "matched_functions": 7,
-     "code": 6872,
-     "matched_code": 6724
-    },
-    "libgcc startup": {
-     "functions": 3,
-     "matched_functions": 3,
-     "code": 292,
-     "matched_code": 292
     }
    }
   },
