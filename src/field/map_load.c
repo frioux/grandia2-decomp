@@ -1076,7 +1076,7 @@ s32 MdlFileLoadTracks(FieldChunk *c, FieldChunk *end) {
                 l->number = t;
                 l->motion = data;
                 l->shape = 0;
-                l->unkC = 0;
+                l->cues = 0;
             }
             c++;
             if (c->tag == TAG_NSSM) {

@@ -31,8 +31,8 @@ typedef struct ChrTenantCommand {
 
 typedef struct ChrTenantTrack {
     u16 pad0;
-    s16 unk2;
-    s16 unk4;
+    s16 unk2;           /* cleared on loading; never read */
+    s16 unk4;           /* likewise */
     ChrTenantCommand commands[32];
 } ChrTenantTrack;
 
@@ -45,7 +45,7 @@ typedef struct TenantPart {
     u8 unk5;
     u8 pad6[2];
     FieldActorModel *model;
-    s16 unkC;           /* -1 without a model */
+    s16 unkC;           /* -1 without a model; never read */
 } TenantPart;
 
 /* The rest of a tenant with TENANT_HAS_PARTS. */
@@ -53,13 +53,13 @@ typedef struct TenantRecord {
     s16 formation;      /* the battle's, when one starts */
     s16 range;          /* how far it sees */
     s16 fov;            /* and how wide, in degrees */
-    u8 unk6;
+    u8 unk6;            /* from TenantDef; never read */
     u8 senses;          /* TENANT_SENSE_* */
     s16 flagId;         /* the scenario flag that keeps it hidden */
     u16 soundWait;      /* frames between its sounds, */
     u16 soundWaitRange; /* plus up to this many */
     u16 sound;
-    u16 unk10;
+    u16 unk10;          /* from the first TenantDefPart; never read */
     s16 soundTimer;
     TenantPart parts[4];
     s32 trail;          /* the parts follow it along this, when there are two or more */

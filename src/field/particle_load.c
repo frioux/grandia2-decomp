@@ -20,19 +20,21 @@ typedef struct {
     u16 frameTime;
     f32 radius;
     f32 rate;           /* particles a frame */
-    f32 unk1C[3];
+    f32 alpha;
+    f32 startScale;
+    f32 endAlpha;
     s16 parentId;       /* of what it moves with */
     s16 parentPart;
     s16 life;
     s16 lifeRange;
-    u16 unk30[3];
+    u16 winds[3];
     s16 parentKind;     /* 1: an object, 2: a tenant, 3: a party member */
     f32 size;
     f32 sizeRange;
     f32 speed;
     f32 speedRange;
     f32 angle[4];       /* pitch and its range, yaw and its range, in degrees */
-    f32 unk58;
+    f32 shadowY;
     u8 pad5C[0x8];
     f32 pos[3];
 } EmitterRecord;
@@ -83,13 +85,13 @@ void ParticleEmitterLoad(EmitterRecord *records, s32 n) {
         e->emitTime = d->emitTime;
         e->restTime = d->restTime;
         e->count = e->rate * (d->life + (d->lifeRange >> 1));
-        e->unk5C[0] = d->unk1C[0];
-        e->unk5C[1] = d->unk1C[1];
-        e->unk5C[2] = d->unk1C[2];
+        e->alpha = d->alpha;
+        e->startScale = d->startScale;
+        e->endAlpha = d->endAlpha;
         e->flags = d->flags | 0x10;
-        e->unk12[0] = d->unk30[0];
-        e->unk12[1] = d->unk30[1];
-        e->unk12[2] = d->unk30[2];
+        e->winds[0] = d->winds[0];
+        e->winds[1] = d->winds[1];
+        e->winds[2] = d->winds[2];
         e->growTime = d->growTime;
         e->pos.x = d->pos[0];
         e->fadeTime = d->fadeTime;
@@ -111,7 +113,7 @@ void ParticleEmitterLoad(EmitterRecord *records, s32 n) {
         if (e->particles == 0) {
             e->count = 0;
         }
-        e->unk5C[3] = d->unk58;
+        e->shadowY = d->shadowY;
         for (j = 0; j < e->count; j++) {
             Particle *p = &e->particles[j];
 

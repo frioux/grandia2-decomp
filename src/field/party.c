@@ -157,12 +157,12 @@ void FieldPartyMotionsReset(void) {
             entry->number = 0;
             entry->motion = NULL;
             entry->shape = NULL;
-            entry->unkC = NULL;
+            entry->cues = NULL;
             entry = source->motions2;
             entry->number = 0;
             entry->motion = NULL;
             entry->shape = NULL;
-            entry->unkC = NULL;
+            entry->cues = NULL;
         }
     }
 }
@@ -383,7 +383,7 @@ PoolModel *FieldPartyModelDataLoad(s32 defer, s32 id, s32 index) {
                 chunk = next++;
             }
             if (chunk->id == FILE_CHUNK_GAMT) {
-                entry->unkC = chunk->data;
+                entry->cues = chunk->data;
                 chunk = next++;
             }
             entry++;
@@ -398,13 +398,13 @@ PoolModel *FieldPartyModelDataLoad(s32 defer, s32 id, s32 index) {
         entry->number = 0xFF;
         entry->motion = NULL;
         entry->shape = NULL;
-        entry->unkC = NULL;
+        entry->cues = NULL;
     }
     entry = &model->motions[PARTY_MODEL_MOTIONS];
     entry->number = 0;
     entry->motion = NULL;
     entry->shape = NULL;
-    entry->unkC = NULL;
+    entry->cues = NULL;
     return model;
 }
 
@@ -528,13 +528,13 @@ void FieldPartyExtraModelsLoad(void) {
             entry->number = 0xFF;
             entry->motion = NULL;
             entry->shape = NULL;
-            entry->unkC = NULL;
+            entry->cues = NULL;
         }
         entry = &source->motions[PARTY_MODEL_MOTIONS];
         entry->number = 0;
         entry->motion = NULL;
         entry->shape = NULL;
-        entry->unkC = NULL;
+        entry->cues = NULL;
         model = ChrModelCreate(source);
         member = &gFieldPartyExtraActors[i];
         PartyMemberInit(member, model);
