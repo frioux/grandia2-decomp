@@ -1,6 +1,5 @@
-/* score 445: the disc computes sector + 0x800 and size - 1 into their own
- * registers in both arms, and copies the first; ours adds in place in the
- * second arm, which also swaps the saved registers of three locals. */
+/* score 5: the branch on length <= 0 goes to the jump behind the loop in the disc,
+ * ours to where that jumps. */
 #include "common.h"
 /* G: 8 */
 typedef struct  {
@@ -168,14 +167,12 @@ s32 fsReadTree(s32 lba, s32 size, FsEntry *out) {
                 record += length;
                 entry->name[0] = 0;
                 count++;
+                free = entry + 1;
                 D_004017F8++;
             } while (*record > 0);
-            size--;
-            sector += 0x800;
-        } else {
-            size--;
-            sector += 0x800;
         }
+        size--;
+        sector += 0x800;
     }
     free = entry + 1;
     entry->lba = -1;
