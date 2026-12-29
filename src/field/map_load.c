@@ -1164,7 +1164,7 @@ void FieldMapChunksSetup(FieldChunkList *d) {
     memFree(len);
 }
 
-/* Takes the motions of map `id` from the kept files. */
+/* Takes the motions filed under scene chunk `id` from the kept files. */
 void FieldMapKeptTablesLoad(s32 id) {
     s32 data;
 

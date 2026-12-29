@@ -16,7 +16,7 @@ PoolModel *MdlPoolGetModel(s32);
 
 #define NEXT(c) ((Chunk *)((u8 *)(c) + (c)->size + 8))
 
-/* Takes the motions of one map's chunks into the second motion lists of the
+/* Takes the motions of one scene chunk into the second motion lists of the
  * models they are for. */
 void MdlFileLoadTables(s32 id, u8 *data, s32 size, s32 shared) {
     Chunk *c = (Chunk *)data;
