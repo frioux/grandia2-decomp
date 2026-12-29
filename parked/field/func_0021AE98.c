@@ -1,85 +1,86 @@
-/* score 3260 - 9 instructions more than the disc, so the shape of the code differs */
+/* score 260 - which of the constants of the code tests are kept in registers */
 #include "common.h"
 
+/* moves the points of a chunk list by (dx, dy) */
 void ModelUvScroll(s16 *p, f32 dx, f32 dy) {
     s32 code;
-    s32 op;
     s32 scale;
     s32 x;
     s32 y;
-    s32 limit;
-    s32 low;
-    s32 mode;
     s32 n;
-    s32 head;
+    s32 mode;
     s32 i;
     s32 j;
     s32 count;
+    u16 head;
 
-    if (p == 0) {
+    if (p == NULL) {
         return;
     }
-    for (code = *p++; code != 0xFF; code = *p++) {
-        op = code & 0xFF;
-        if (op < 8) {
+    while ((code = *p++) != 0xFF) {
+        code &= 0xFF;
+        if (code < 8) {
             continue;
         }
-        if (op < 0x10) {
+        if (code < 0x10) {
             p++;
-        } else if (op < 0x40) {
-            p = p + *p + 1;
-        } else {
-            if (op == 0x40) {
+            continue;
+        }
+        if (code < 0x40) {
+            p += *p + 1;
+            continue;
+        }
+        do {
+            if (code == 0x40) {
                 return;
             }
-            if (op == 0x41) {
+            if (code == 0x41) {
                 scale = 0x100;
-            } else if (op == 0x42) {
+                break;
+            }
+            if (code == 0x42) {
                 scale = 0x400;
             }
-            *(u16 *)(p - 1) |= 0x8000;
-            x = dx * scale;
-            y = dy * scale;
+        } while (0);
+        *(u16 *) (p - 1) |= 0x8000;
+        x = dx * scale;
+        y = dy * scale;
+        p++;
+        head = *(u16 *) p++;
+        n = head & 0x3FFF;
+        mode = head >> 14;
+        if (p[2] > (10 * scale)) {
+            x -= 10 * scale;
+        }
+        if (p[2] < (-10 * scale)) {
+            x += 10 * scale;
+        }
+        if (p[3] > (10 * scale)) {
+            y -= 10 * scale;
+        }
+        if (p[3] < (-10 * scale)) {
+            y += 10 * scale;
+        }
+        for (i = 0; i < n; i++) {
+            count = -*p;
+            if (*p >= 0)
+                count = *p;
+            p += 2;
+            *(u16 *) p += x;
             p++;
-            head = *(u16 *)p++;
-            mode = head >> 14;
-            n = head & 0x3FFF;
-            limit = 10 * scale;
-            low = -10 * scale;
-            if (limit < p[3]) {
-                y -= limit;
-            }
-            if (p[3] < low) {
-                y += limit;
-            }
-            if (limit < p[2]) {
-                x -= limit;
-            }
-            if (p[2] < low) {
-                x += limit;
-            }
-            for (i = 0; i < n; i++) {
-                count = p[0];
-                if (count < 0) {
-                    count = -count;
-                }
-                p += 2;
-                *(u16 *)p += x;
+            *(u16 *) p += y;
+            p += 2;
+            *(u16 *) p += x;
+            p++;
+            *(u16 *) p += y;
+            p++;
+            for (j = 2; j < count; j++) {
                 p++;
-                *(u16 *)p += y;
-                p += 2;
-                *(u16 *)p += x;
+                *(u16 *) p += x;
                 p++;
-                *(u16 *)p += y;
+                *(u16 *) p += y;
                 p++;
-                for (j = 2; j < count; j++) {
-                    p++;
-                    *(u16 *)p += x;
-                    p++;
-                    *(u16 *)p += y;
-                    p++;
-                    p += mode;
-                }
+                p += mode;
             }
         }
     }
