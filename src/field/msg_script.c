@@ -38,7 +38,7 @@ void MsgReset(void);
 void MsgStepScript(s32 fromRequest);
 u8 *EvtScnrFind(u16 id);
 
-#define BTypeSize MsgBuiltinTypeSize
+#define BTypeSize MsgCommandTypeSize
 #define VEC_SUFFIX B
 #include "field_vec_funcs.h"
 

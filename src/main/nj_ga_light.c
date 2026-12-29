@@ -10,7 +10,7 @@ extern s32 njCnkGaMultiExtraColorSwitch;
 extern f32 njCnkGaMultiExtraColorR;
 extern f32 njCnkGaMultiExtraColorG;
 extern f32 njCnkGaMultiExtraColorB;
-extern s32 D_002E7650;
+extern s32 thCnkForceDoubleSide;
 extern u32 SpecExponent;
 extern f32 LightCalcThreshold;
 extern s32 njCnkGaMultiLightNum;
@@ -103,7 +103,7 @@ void njCnkSetGaMultiExtraColor(f32 fparg0, f32 fparg1, f32 fparg2) {
 }
 
 void func_0025DD50(s32 value) {
-    D_002E7650 = value;
+    thCnkForceDoubleSide = value;
 }
 
 void SpecSetExponent(u32 arg0) {

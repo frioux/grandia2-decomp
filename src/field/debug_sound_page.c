@@ -92,7 +92,7 @@ f32 SndGetDistanceScale(void);
 void SndSetDepthScale(f32 value);
 f32 SndGetDepthScale(void);
 
-#define DTypeSize DebugLightTypeSize
+#define DTypeSize DebugSoundTypeSize
 #define VEC_SUFFIX D
 #include "field_vec_funcs.h"
 

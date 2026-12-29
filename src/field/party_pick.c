@@ -62,7 +62,7 @@ void MsgFrameDraw(void);
 void MtxPushMatrix(s32 matrix);
 void MtxTransformFull(Vec4 *out, Vec4 *in);
 TenantChr *ChrTenantFindById(u8 index);
-PartyPickConfig *FldCamConfigGet();
+PartyPickConfig *MapConfigGet();
 ChrModel *FldObjFindById(s32 id);
 s32 ScriptFlagTestBit(s32, s32, s32);
 void FldInputLockSet(s32, s32);
@@ -82,7 +82,7 @@ void PartyPickMotionD(s32 step, FieldActorModel *model, s32 other);
 void PartyPickMotionE(s32 step, FieldActorModel *model, s32 other);
 void ObjSetMotion(FieldModel *model, s16 motion, f32 frame);
 
-#define CTypeSize MsgScriptTypeSize
+#define CTypeSize PartyChooseTypeSize
 #define VEC_SUFFIX C
 #include "field_vec_funcs.h"
 
@@ -454,7 +454,7 @@ void PartyPickOpen(PartyPickScreen *screen) {
     gPartyPickMotionsStarted = 0;
     value = 0;
     gPartyPickCount = value;
-    party = FldCamConfigGet();
+    party = MapConfigGet();
     screen->mode = ScriptFlagTestBit(0x1E, 1, 1);
     for (i = 0; i < 4; i++) {
         s32 who = screen->member[i];
@@ -499,7 +499,7 @@ static inline void TenantClearFlags(TenantChr *tenant, s32 flags) {
 /* Shows the members again, without the flags PartyPickOpen gave them. */
 void PartyPickClose(PartyPickScreen *screen) {
     u32 i;
-    PartyPickConfig *party = FldCamConfigGet();
+    PartyPickConfig *party = MapConfigGet();
 
     for (i = 0; i < 4; i++) {
         s32 who = screen->member[i];
@@ -614,7 +614,7 @@ void PartyPickAnimate(PartyPickScreen *screen) {
     } else {
         state = 1;
     }
-    party = FldCamConfigGet();
+    party = MapConfigGet();
     for (i = 0; i < 4; i++) {
         s32 who = screen->member[i];
         u8 *slot = gPartyPickSlots + who;

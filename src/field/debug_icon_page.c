@@ -38,7 +38,7 @@ void MsgFrameUpdate(void);
 void MsgFrameDraw(void);
 extern Icon *FldTreasureGet(s16);
 
-#define HTypeSize DebugParticleTypeSize
+#define HTypeSize DebugIconTypeSize
 #define VEC_SUFFIX H
 #include "field_vec_funcs.h"
 

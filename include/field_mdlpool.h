@@ -70,7 +70,7 @@ s32 MdlPoolReset(void);
 s32 MdlPoolClear(void);
 PoolModel *MdlPoolAddModel(NJS_OBJECT *tree, TexList *textures);
 PoolModel *MdlPoolGetModel(s32 index);
-FieldNode *MdlPoolAllocPart(void);
+FieldNode *MdlPoolAllocNode(void);
 ChrModel *MdlPoolAllocModel(void);
 void *MdlPoolAllocWords(s32 count);
 void *MdlPoolAllocQwords(s32 count);

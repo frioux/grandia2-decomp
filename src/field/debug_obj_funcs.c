@@ -59,7 +59,7 @@ void MtxPushMatrix(s32 matrix);
 void MtxTransformFull(f32 *in, f32 *out);
 extern Motion *ChrModelGetMotion(Animated *, s16);
 
-#define GTypeSize DebugPadTypeSize
+#define GTypeSize DebugObjTypeSize
 #define VEC_SUFFIX G
 #include "field_vec_funcs.h"
 

@@ -74,7 +74,7 @@ TexList *TexListCreate(TexIds *ids);
 void TexListRelease(TexList *list);
 s32 TexEntryLoad(void *data);
 TexEntry *TexEntryFind(u32 id);
-TexEntry *TexEntryFindOrFree(u32 id);
+TexEntry *TexEntryFindOrDefault(u32 id);
 void TexEntryClear(TexEntry *entry);
 
 #endif

@@ -58,7 +58,7 @@ s32 FieldGdFsRead(s32 file, s32 sectors, void *buffer);
 void *FieldStaticAlloc32(s32 size);
 void *FieldHeapAlloc(s32 size);
 void FieldHeapFree(void *buffer);
-Entry *FldCamConfigGet(void);
+Entry *MapConfigGet(void);
 void FieldAfsLoadPartitionRetry(s32 mode, char *format, char *out, s32 count);
 s32 FieldAfsOpenRetry(s32 mode, s32 file);
 void FieldAfsReadStart(s32 file, s32 sectors, void *buffer);
@@ -67,7 +67,7 @@ s32 FieldAfsGetState(s32 file);
 void SndLoadCommonBank(); /* SndInit passes a bank number, which it ignores */
 s32 SndLimitClear(void);
 
-#define ITypeSize PartyPickTypeSize
+#define ITypeSize SndManagerTypeSize
 #define VEC_SUFFIX I
 #include "field_vec_funcs.h"
 
@@ -318,7 +318,7 @@ s32 SndApplyMapSettings(void) {
     s32 value;
 
     gSndEmittersEnabled = 1;
-    entry = FldCamConfigGet();
+    entry = MapConfigGet();
     value = entry->soundControl;
     gSndSoundControl = value;
     sdControl(1, &gSndSoundControl);

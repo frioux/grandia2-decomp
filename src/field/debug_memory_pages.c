@@ -49,7 +49,7 @@ void MsgFrameDraw(void);
 extern s32 EvtAreaGetUse(void);
 extern void EvtAreaSetUse(s32);
 
-#define ETypeSize DebugDisplayTypeSize
+#define ETypeSize DebugMemoryTypeSize
 #define VEC_SUFFIX E
 #include "field_vec_funcs.h"
 

@@ -53,7 +53,7 @@ void MsgFrameDraw(void);
 extern Motion *SndGetEmitter(s32);
 extern s32 SndGetEmitterCount(void);
 
-#define FTypeSize DebugMessageTypeSize
+#define FTypeSize DebugMotionTypeSize
 #define VEC_SUFFIX F
 #include "field_vec_funcs.h"
 
