@@ -10,24 +10,30 @@ typedef struct {
 } ModelPart;
 
 typedef struct {
+    ModelPart entries[1];
+} ModelPartList;
+
+typedef struct {
     u8 pad0[0x2C];
     ModelNode *nodes;
     u8 pad30[0x38];
-    ModelPart *parts;
+    ModelPartList *parts;
 } ChrModel;
 
 /* the node of the part with this id; the list ends with id 0 */
 ModelNode *ChrModelFindPart(ChrModel *model, s32 id) {
-    ModelPart *parts = model->parts;
+    ModelPartList *parts = model->parts;
     s32 i;
 
-    if (parts == NULL)
+    if (parts == NULL) {
         return NULL;
+    }
     for (i = 0;; i++) {
-        s32 o = i * 4;
-        if (*(u16 *) ((u8 *) parts + o) == id)
-            return &model->nodes[*(u16 *) ((u8 *) parts - -o + 2)]; /* matching quirk */
-        if (*(u16 *) ((u8 *) parts + o) == 0)
+        if (parts->entries[i].id == id) {
+            return &model->nodes[parts->entries[i].node];
+        }
+        if (parts->entries[i].id == 0) {
             return NULL;
+        }
     }
 }
