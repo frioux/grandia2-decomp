@@ -992,6 +992,9 @@ void BtlHitCalc(Hit *hit) {
                     damage = gear->resistIce * defence->resist[ELEMENT_ICE];
                     hit->element = ELEMENT_ICE;
                 }
+                /* A member can be the target here too (of one who is confused): then
+                 * this reads another field of its MemberData as a kind. It looks
+                 * unintended, as for items and skills below. */
                 if (gear->antiKind == ENEMY(hit->target)->template.kind) {
                     guard = 0.0f;
                     hit->flags |= HIT_WEAK;
@@ -1042,6 +1045,9 @@ void BtlHitCalc(Hit *hit) {
             } else {
                 hit->flags |= HIT_WEAK;
             }
+            /* This drops the HIT_WEAK just set. It looks unintended: against the
+             * kind it is made for, the item skips the defence but is not shown as
+             * a hit on a weakness. Skills do the same below. */
             hit->flags = use->type;
             switch (use->type) {
             case HIT_WEAPON:

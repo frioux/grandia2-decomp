@@ -15,7 +15,7 @@ extern char *D_001657F8[];
 extern char *D_00165820[];
 
 /* The literals are numbered from the start of the original file, which held
- * more than this module (docs/translation-units.md), and their names decide
+ * more than this module (docs/battle.md), and their names decide
  * registers in DebugEncountPage. */
 NUMBER_STRINGS(STRINGS_50("a") STRINGS_10("b") STRINGS_10("c") STRINGS_10("d") STRINGS_5("e"))
 

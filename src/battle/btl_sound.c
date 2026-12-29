@@ -35,7 +35,7 @@ extern s32 btlVoiceStream;
 extern void func_00144880(void);
 
 /* The debug menu, the memory pool, unpacking, this file and the first pages of
- * the debug menu seem to have been one file (docs/translation-units.md). */
+ * the debug menu seem to have been one file (docs/battle.md). */
 NUMBER_STRINGS(STRINGS_10("a") STRINGS_5("b") STRINGS_2("c") STRINGS_1("d"))
 
 void SoundLoadBanks(void) {

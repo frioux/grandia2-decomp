@@ -369,8 +369,8 @@ void BtlEnemyStateDie(Actor *actor) {
                 BtlUnitSetState(actor, 1);
                 BtlEnemyDrop(actor->sheet.drop & 0xFFFF, &actor->position);
                 if ((actor->sheet.drop & 0xFFFF) < DROP_NOTHING) {
-                        btlReward.money += data->template.money;
- }
+                    btlReward.money += data->template.money;
+                }
                 actor->sheet.drop = DROP_NOTHING;
                 btlReward.experience += data->template.experience;
                 btlReward.skill += data->template.skill;

@@ -140,3 +140,16 @@ the enemies' skills (`EnemySkill`). A party member is saved in a `SaveMember`
 and links loaded code and `module_entry.c` is the entry of a loaded module.
 The rest is libgcc: `gcc_dtors.c`, `gcc_ctors.c`, `gcc_main.c`, `fp_double.c`,
 `fp_float.c`, `muldi3.c`.
+
+## Where the original files began
+
+Two signs of where an original file began, from `.rodata`:
+
+- The linker aligned each file's `.rodata` to 16 bytes, and within a file the
+  strings are aligned to 8. A string at an address that is not a multiple of 16
+  is therefore not the first of its file.
+- The compiler numbers a file's string literals from its start, and the
+  numbers decide some register choices. A function that matches only with
+  `STRINGS_n` or `NUMBER_STRINGS` (`include/common.h`) was preceded by about
+  that many literals. By this the battle's debug pages from `dbg_menu` to
+  `dbg_env` were probably one file.
