@@ -1,18 +1,19 @@
+/* The screen transition into a battle: a grid cut from the picture. */
 #include "common.h"
 #include "slots.h"
 
-typedef struct Point {
+typedef struct {
     f32 x;
     f32 y;
 } Point;
 
-typedef struct Grid {
+typedef struct {
     Point at[15][20];
     Point from[15][20];
     Point speed[15][20];
 } Grid;
 
-typedef struct Vertex {
+typedef struct {
     f32 x;
     f32 y;
     f32 z;
@@ -22,10 +23,69 @@ typedef struct Vertex {
 } Vertex;
 
 extern Grid *gFieldTransitionGrid;
+f32 OccRandSpread(f32);
 extern Vertex *gFieldWorkBuffer;
 extern u8 gFieldTransitionTexList[];
-extern s32 gFieldImagePixels;
+/* a 256 wide image of 16-bit pixels, and the channels of the last read */
+extern u16 *gFieldImagePixels;
 extern u8 D_00239460[];
+extern s32 gFieldImageRed;
+extern s32 gFieldImageGreen;
+extern s32 gFieldImageBlue;
+
+/* Starts the grid of points that the screen is broken into, one of four ways. */
+void FieldTransitionGridInit(s32 mode) {
+    s32 i, j;
+
+    for (i = 0; i < 15; i++) {
+        for (j = 0; j < 20; j++) {
+            gFieldTransitionGrid->at[i][j].x = 0;
+            gFieldTransitionGrid->at[i][j].y = 0;
+        }
+    }
+    switch (mode) {
+    case 0:
+        for (i = 0; i < 15; i++) {
+            for (j = 0; j < 20; j++) {
+                gFieldTransitionGrid->from[i][j].x = 0;
+                gFieldTransitionGrid->from[i][j].y = 0;
+                gFieldTransitionGrid->speed[i][j].x = 0;
+                gFieldTransitionGrid->speed[i][j].y = 0;
+            }
+        }
+        break;
+    case 1:
+        for (i = 0; i < 15; i++) {
+            for (j = 0; j < 20; j++) {
+                gFieldTransitionGrid->speed[i][j].x = OccRandSpread(5.0f) * 2.0f;
+                gFieldTransitionGrid->speed[i][j].y = OccRandSpread(5.0f) * 2.0f;
+                gFieldTransitionGrid->from[i][j].x = gFieldTransitionGrid->speed[i][j].x;
+                gFieldTransitionGrid->from[i][j].y = gFieldTransitionGrid->speed[i][j].y;
+            }
+        }
+        break;
+    case 2:
+        for (i = 0; i < 15; i++) {
+            for (j = 0; j < 20; j++) {
+                gFieldTransitionGrid->speed[i][j].x = OccRandSpread(5.0f);
+                gFieldTransitionGrid->speed[i][j].y = OccRandSpread(5.0f) - 3.0f;
+                gFieldTransitionGrid->from[i][j].x = gFieldTransitionGrid->speed[i][j].x;
+                gFieldTransitionGrid->from[i][j].y = gFieldTransitionGrid->speed[i][j].y;
+            }
+        }
+        break;
+    case 3:
+        for (i = 0; i < 15; i++) {
+            for (j = 0; j < 20; j++) {
+                gFieldTransitionGrid->from[i][j].x = OccRandSpread(6.0f);
+                gFieldTransitionGrid->from[i][j].y = OccRandSpread(6.0f);
+                gFieldTransitionGrid->speed[i][j].x = OccRandSpread(4.0f);
+                gFieldTransitionGrid->speed[i][j].y = OccRandSpread(4.0f);
+            }
+        }
+        break;
+    }
+}
 
 /* Moves and draws the grid of points that the screen is broken into. */
 void FieldTransitionGridDraw(s32 mode) {
@@ -67,7 +127,7 @@ void FieldTransitionGridDraw(s32 mode) {
         break;
     }
     (*(void (**)(u8 *))njSetTextureSlot)(gFieldTransitionTexList);
-    (*(void (**)(s32, s32, s32, u8 *))func_0025B508Slot)(0x2010, gFieldImagePixels, 0x40000000, D_00239460);
+    (*(void (**)(s32, u16 *, s32, u8 *))func_0025B508Slot)(0x2010, gFieldImagePixels, 0x40000000, D_00239460);
     if (mode == 0) {
         full = gFieldWorkBuffer;
         full[0].x = 0;
@@ -128,4 +188,26 @@ void FieldTransitionGridDraw(s32 mode) {
             }
         }
     }
+}
+
+void FieldImageReadPixel(u8 x, u8 y) {
+    u16 pixel = gFieldImagePixels[x + (y << 8)];
+
+    gFieldImageRed = pixel & 0xF800;
+    gFieldImageGreen = pixel & 0x7C0;
+    gFieldImageBlue = pixel & 0x1F;
+}
+
+void FieldImageAddPixel(u8 x, u8 y) {
+    u16 pixel = gFieldImagePixels[x + (y << 8)];
+
+    gFieldImageRed += pixel & 0xF800;
+    gFieldImageGreen += pixel & 0x7C0;
+    gFieldImageBlue += pixel & 0x1F;
+}
+
+u16 FieldImagePixel(s32 arg0, s32 arg1) {
+    s16 *temp_new;
+    temp_new = (u8 *) ((((arg0 & 0xFF) + ((arg1 & 0xFF) << 8)) * 2) + (s32)gFieldImagePixels);
+    return *temp_new;
 }
