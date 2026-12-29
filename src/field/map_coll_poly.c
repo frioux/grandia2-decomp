@@ -706,6 +706,9 @@ s32 MapCollPushCircle(f32 *c, f32 radius, f32 *v, f32 *pos, f32 r) {
     return 1;
 }
 
+/* The test of a move against an area of any shape.
+ * matching quirk: r is never used; MapCollSlideHtas passes it (its radius and
+ * 5.0f more), and without the argument the call there does not match. */
 s32 MapHtaHitArea(void *a, void *b, EvtArea *c, f32 r) {
     switch (c->shape) {
     case 0:
