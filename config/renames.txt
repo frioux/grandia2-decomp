@@ -4582,3 +4582,7 @@ title func_0017B300 CardScreenClose named by the second library lane from its be
 ending D_0018322C gSavedStreamPosition named by the second library lane from its behaviour
 title D_0018F074 gMarkerTimer named by the second library lane from its behaviour
 all func_00295218 sceCdGetReadPos returns the uncached read position while the command in flight is a read
+all D_00400FB0 __mprec_tens newlib's table of powers of ten
+field func_00204868 McEventCallback first of the two callbacks, keeps the port's operation and result
+field func_00204968 McProgressCallback second of the two callbacks, keeps the bytes done and in all
+field func_00207828 NoteLogAdd appends a name and a note to the log

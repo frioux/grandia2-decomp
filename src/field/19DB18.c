@@ -64,7 +64,7 @@ s32 SndPlay(s32 handle, s32 sound) {
         bad++;
     }
     if (bad) {
-        func_00207828(0x70002, D_0023FFE0);
+        NoteLogAdd(0x70002, D_0023FFE0);
         return -1;
     }
     request.sound = sound;
@@ -77,6 +77,6 @@ s32 SndPlay(s32 handle, s32 sound) {
         return 0;
     }
     sdStopFn(handle);
-    func_00207828(0x70002, 0);
+    NoteLogAdd(0x70002, 0);
     return error;
 }

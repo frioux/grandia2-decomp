@@ -4,7 +4,7 @@
 extern SndManager gSndManager;
 extern char D_00246750[];   /* error message buffer */
 extern char D_0023FFD8[]; /* its format */
-void func_00207828(s32 code, char *note);
+void NoteLogAdd(s32 code, char *note);
 
 /* Prepares `sound` on slot `handle`. */
 s32 SndEmitterSetVolume(s32 handle, s32 sound) {
@@ -28,6 +28,6 @@ s32 SndEmitterSetVolume(s32 handle, s32 sound) {
         return handle;
     }
     sysSprintf(D_00246750, D_0023FFD8, sound);
-    func_00207828(0x70000, D_00246750);
+    NoteLogAdd(0x70000, D_00246750);
     return error;
 }
