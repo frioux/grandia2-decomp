@@ -92,7 +92,7 @@ void OccPathForwardStart(OccEntry *o) {
 }
 
 void OccPathForward(OccEntry *o) {
-    OccPath *s = (OccPath *)((u8 *)(o) + 0x20);
+    OccPath *s = &o->params.path;
     f32 v[3];
     void *t;
     GphModel *c;
@@ -217,7 +217,7 @@ void OccPartPairForwardStart(OccEntry *o) {
     u16 a;
     s32 n;
 
-    r = FldObjGet((&o->params.partPair)->id);
+    r = FldObjGet(o->params.partPair.id);
     if (r == 0 || OccFindPart(r, s->part[0]) == 0) {
         OccEnd(o);
     } else {

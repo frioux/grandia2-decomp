@@ -48,7 +48,7 @@ void ChrObjGetScaleOccOp(GphPart *, f32 *);
 void ChrObjSetScaleOccOp(GphPart *, f32 *);
 
 void OccPartPairBackward(OccEntry *o) {
-    OccPartPair *s = (( OccPartPair *)((u8 *)(o) + 0x20));
+    OccPartPair *s = (&o->params.partPair);
     GphPart *nodes[2];
     GphModel *e;
     s32 i;
@@ -56,7 +56,7 @@ void OccPartPairBackward(OccEntry *o) {
     s16 *part;
 
     part = s->part;
-    e = FldObjGet((( OccPartPair *)((u8 *)(o) + 0x20))->id);
+    e = FldObjGet(o->params.partPair.id);
     for (i = 0; i < 2; i++) {
         if (*(s16 *)((i << 1) + (u8 *)part) == 0) {
             nodes[i] = ((void *)0);
