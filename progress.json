@@ -108,14 +108,14 @@
   {
    "name": "FIELD.BIN",
    "functions": 3459,
-   "matched_functions": 3443,
+   "matched_functions": 3444,
    "code": 772696,
-   "matched_code": 750016,
+   "matched_code": 751392,
    "game": {
     "functions": 3423,
-    "matched_functions": 3409,
+    "matched_functions": 3410,
     "code": 765956,
-    "matched_code": 743332
+    "matched_code": 744708
    },
    "libraries": {
     "libgcc": {
@@ -151,17 +151,17 @@
     "matched_code": 357384
    },
    "libraries": {
-    "libgcc": {
-     "functions": 31,
-     "matched_functions": 31,
-     "code": 6392,
-     "matched_code": 6392
-    },
     "libgcc startup": {
      "functions": 4,
      "matched_functions": 4,
      "code": 320,
      "matched_code": 320
+    },
+    "libgcc": {
+     "functions": 31,
+     "matched_functions": 31,
+     "code": 6392,
+     "matched_code": 6392
     },
     "crt0": {
      "functions": 2,
@@ -184,17 +184,17 @@
     "matched_code": 56672
    },
    "libraries": {
-    "libgcc startup": {
-     "functions": 6,
-     "matched_functions": 6,
-     "code": 316,
-     "matched_code": 316
-    },
     "libgcc": {
      "functions": 31,
      "matched_functions": 31,
      "code": 6392,
      "matched_code": 6392
+    },
+    "libgcc startup": {
+     "functions": 6,
+     "matched_functions": 6,
+     "code": 316,
+     "matched_code": 316
     },
     "crt0": {
      "functions": 1,
@@ -250,17 +250,17 @@
     "matched_code": 24072
    },
    "libraries": {
-    "libgcc": {
-     "functions": 31,
-     "matched_functions": 31,
-     "code": 6392,
-     "matched_code": 6392
-    },
     "libgcc startup": {
      "functions": 6,
      "matched_functions": 6,
      "code": 316,
      "matched_code": 316
+    },
+    "libgcc": {
+     "functions": 31,
+     "matched_functions": 31,
+     "code": 6392,
+     "matched_code": 6392
     },
     "crt0": {
      "functions": 1,
