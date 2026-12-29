@@ -1,5 +1,3 @@
-/* score 135: the order the address high halves are loaded in (the buffer pointer's
-   comes last on the disc). */
 #include "common.h"
 
 extern s32 thCurrentScreenPacket;
@@ -24,11 +22,6 @@ extern u8 *thPolyPoolPtr;
 
 void thDrawListsReset(void) {
     thCurrentScreenPacket = 0;
-    thPolygonEntryCount = 0;
-    thOpaquePolygonCount = 0;
-    thTransPolygonCount = 0;
-    thFrontPolygonCount = 0;
-    thPolyPoolPtr = thPolyPool;
     thCurrentEasyLightPacket = 0;
     thCurrentLightPacket = 0;
     thScreenPacketCount = 0;
@@ -41,4 +34,9 @@ void thDrawListsReset(void) {
     thOpaqueEntryCount = 0;
     thTransEntryCount = 0;
     thModifierEntryCount = 0;
+    thPolygonEntryCount = 0;
+    thOpaquePolygonCount = 0;
+    thTransPolygonCount = 0;
+    thFrontPolygonCount = 0;
+    thPolyPoolPtr = thPolyPool;
 }
