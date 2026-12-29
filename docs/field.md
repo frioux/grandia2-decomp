@@ -14,11 +14,47 @@ with a module suffix (`VecAddOcc`, `VecAddMoveCmd`, `VecAddState`). A new run
 of them marks a new file. Where a function only matches under a file-level
 pragma, it has a module of its own.
 
+## The menus and what goes with them
+
+From `0x1AE230` to `0x1D8F60`: the field menu's pages and drawing, shops, the
+area map, items and members' figures, then the party and tenants as they move.
+The pieces not listed are still grouped by address or still assembly.
+
+| Module | Addresses | What it does |
+| --- | --- | --- |
+| `menu_skill_page` | 1AE230-1AF0A8 | menu: the skill page |
+| `menu_equip_page` | 1AF0A8-1B0548 | menu: the equipment page |
+| `menu_status_page` | 1B0548-1B1288 | menu: the status page |
+| `menu_upgrade_page` | 1B1288-1B2CB8 | menu: the page that raises skill and magic levels |
+| `menu_set_skill_page` | 1B2CB8-1B40B0 | menu: the page for setting special skills |
+| `menu_tactics_page` | 1B40B0-1B49E8 | menu: the tactics page |
+| `menu_options_page` | 1B49E8-1B52A0 | menu: the options page, the play time and faces shared by pages |
+| `menu_card_windows` | 1B52A0-1B5D18 | menu: the windows of the memory card page |
+| `menu_card_page` | 1B5D18-1B6FB0 | menu: the memory card page, and drawing whichever page is shown |
+| `field_compass` | 1B6FB0-1B7E90 | the compass, which points at the chosen one of the map's places, and number digits |
+| `evt_msg_tiles` | 1B7E90-1B89F8 | the grid of tiles the frames of event messages are drawn from |
+| `menu_common` | 1B89F8-1B97F0 | what the menu pages share: background, description, totals, help, portraits and faces |
+| `menu_figures` | 1B97F0-1B9E58 | a member's figures and ailments, as the menu pages show them |
+| `menu_rows` | 1BA118-1BB458 | the rows of the menu's lists: items, skills, slots and equipment |
+| `menu_marks` | 1BB458-1BC3B0 | cursors, arrows, icons, highlight bars and boxes of the menus |
+| `menu_load` | 1BC3B0-1BD380 | loading the menu's resources, applying what it changed, and the party set up for testing |
+| `menu_panels` | 1BD380-1BD798 | the member panels beside the menu pages: showing and moving them |
+| `menu_scaled` | 1BDD68-1BF028 | drawing in the menu's own scale: shapes, sprites, numbers and colours |
+| `menu_window` | 1BF028-1BFE08 | the menu's windows: adding, drawing and sliding them |
+| `menu_window_2` | 1C0000-1C01C8 | sliding the menu's windows in and out |
+| `menu_wheel` | 1C01C8-1C1398 | the menu's wheel of pages and the tutorial that drives it |
+| `member_recalc` | 1C9288-1C9B80 | working out a member's figures |
+| `party_move` | 1CA240-1CEE68 | the party on the map: its own light, vector and node helpers, then moving, ladders and member models |
+| `chr_trail` | 1CEE68-1CF8A8 | the trail of places the leader has been, which the others follow |
+| `area_trigger` | 1CF8A8-1D22F0 | area triggers: the boxes that start events, with this file's helpers |
+| `chr_tenant_pool` | 1D22F0-1D57E8 | tenants as a set: their pools, lights, updates, drawing and frame lists |
+| `chr_tenant_ai_op` | 1D57E8-1D8F60 | tenants' AI and the walking commands of their scripts |
+
 ## Characters on the map
 
 | Module | Addresses | What it does |
 | --- | --- | --- |
-| `chr_tenant_op` | 1D8F60-1D9AA8 | the script operations on a tenant (a monster or person living on the map): appear, hide, turn, senses, flags |
+| `chr_tenant_op` | 1D8F60-1D9AA8 | the script operations on a tenant (a monster or person living on the map): senses, appearing and disappearing, turning, an icon, a fidget, flags, sounds, starting objects |
 | `chr_tenant_move` | 1D9AA8-1DA3B0 | moving a tenant towards a point, turning to the player, walking up to talk |
 | `chr_head_icons` | 1DA3B0-1DAA18 | the icons drawn over characters' heads |
 | `chr_tenant_ai` | 1DAA18-1DB7F8 | tenants' senses, the areas they keep to, and their sounds |
@@ -70,7 +106,7 @@ records, which hold the same things kind by kind.
 | `occ_op_timed` | 1F1600-1F1F00 | handlers: timed motions, character flags, lens flares |
 | `occ_op_math` | 1F1F00-1F2408 | a tween's point, easing, angle wrapping, flags over a part tree, random spread |
 | `occs` | 1F2408-1F3510 | the second kind of object: conditions on event flags and areas that wake lists of commands |
-| `fld_math` | 1F3510-1F3AE8 | yaw between points |
+| `fld_math` | 1F3510-1F3AE8 | turning a vector about Y, the heading from one place to another, and between a direction and its pitch and heading |
 
 A handler comes as `...ForwardStart`, `...Forward` and, where it can run in
 reverse, `...BackwardStart`, `...Backward`.
@@ -79,17 +115,17 @@ reverse, `...BackwardStart`, `...Backward`.
 
 | Module | Addresses | What it does |
 | --- | --- | --- |
-| `fld_treasure` | 1F3AE8-1F42A8 | treasure boxes: the list, opening, restoring the opened ones |
-| `fld_move_cmd` | 1F42A8-1F5AF0 | move commands: queued versions of the operations in `occ_op_object` |
+| `fld_treasure` | 1F3AE8-1F42A8 | treasure: the list, the boxes' idle movement, taking them, restoring the opened ones |
+| `fld_move_cmd` | 1F42A8-1F5AF0 | the move commands' copies of the vector and object helpers, and setting up the command pool |
 | `fld_contact` | 1F5AF0-1F6940 | touching a monster (which starts a battle and decides who is surprised), talking, using a treasure switch |
-| `fld_move_cmd_update` | 1F6940-1F7F28 | the command pool and running the commands each frame |
+| `fld_move_cmd_update` | 1F6940-1F7F28 | allocating, queueing and running commands: moving a character, the screen fade, the party, the camera, a model's colour (`include/field_movecmd.h`) |
 
 ## Loading a map
 
 | Module | Addresses | What it does |
 | --- | --- | --- |
-| `map_load` | 1FD858-200348 | reading a map's files (kept and cached ones too), filling the model pools and tracks from their chunks |
-| `mdl_file_load` | 200348-200550 | taking a map file's models into the tables they belong to |
+| `map_load` | 1FD858-200348 | reading a map's files (kept and cached ones too), filling the model pools and the models' motion lists from their chunks |
+| `mdl_file_load` | 200348-200550 | taking a map file's motions into the models they belong to |
 | `map_setup` | 200550-200968 | setting up everything a loaded map holds |
 | `light_load` | 200968-200D30 | the point lights, from their records, attached to a character or object part |
 | `map_model_place` | 200D30-200F88 | the map's models, added to the objects and the polygon grid |
@@ -103,7 +139,7 @@ reverse, `...BackwardStart`, `...Backward`.
 | `fld_treasure_place` | 2033F8-203778 | the treasure boxes and their models |
 | `snd_emitter_load` | 203778-203AD8 | the sound emitters |
 | `particle_load` | 203AD8-203F50 | particle emitters and particles |
-| `cam_config_load` | 203F50-2041E0 | camera settings, sound distance and footstep sounds |
+| `cam_config_load` | 203F50-2041E0 | the map's `MapConfig` (camera, battle settings), sound distance and footstep sounds |
 | `map_entrance` | 2041E0-2042E0 | the list of entrances and finding one |
 
 `ChrTenantSetupRecord` (202C58) is still assembly.
@@ -118,10 +154,10 @@ reverse, `...BackwardStart`, `...Backward`.
 
 | Module | Addresses | What it does |
 | --- | --- | --- |
-| `snd_cue` | 1F7F28-1F80E0 | sounds played at points of a motion |
+| `snd_cue` | 1F7F28-1F80E0 | the cue lists of a model's motion: finding one and playing it (sounds, waking objects) |
 | `field_main` | 1F80E0-1F84D8 | `FieldMain`'s frame loop, soft reset, shutdown, fatal error |
-| `field_boot` | 1F84D8-1F95E8 | memory layout, directories, the Ninja library, common files |
-| `field_state` | 1F95E8-1FADA8 | the field's states: playing a frame, changing map, drawing |
+| `field_boot` | 1F84D8-1F95E8 | memory layout, directories, the Ninja library, common files, the boot state's steps and shutting the field down |
+| `field_state` | 1F95E8-1FADA8 | the field's states: playing a frame, changing map, drawing; its copies of the light setters |
 | `field_battle` | 1FADA8-1FBF90 | filling in the battle's parameters, loading `BATTLE.BIN`, running it and applying the result; running the other programs |
 | `field_transition` | 1FBF90-1FC7B0 | the screen transition into a battle |
 | `field_map` | 1FC7B0-1FD858 | the map list, camera settings, a memory arena, requesting and loading maps |
@@ -210,6 +246,9 @@ that way. This is what places the file boundaries above.
 | `field_party.h` | `FieldActor`, a member as the field walks it about; `Party`; `PartyTrail`, where the leader has been |
 | `field_light.h` | `FieldLight`, a light of the map |
 | `field_map.h` | `MapConfig`, what a map sets for the camera, the battle and the times of day (`MapTimeSetting`: ambient light, sun, fog) |
+| `field_particle.h` | the map's particle emitters and the winds on them |
+| `field_movecmd.h` | the move commands |
+| `field_tenant.h`, `field_treasure.h` | tenants; treasure |
 | `field_tex.h`, `field_chunk.h` | the loaded textures; files made of chunks |
 | `field_heap.h`, `field_read.h` | the arenas and the heap; reading files |
 

@@ -2,6 +2,7 @@
 #include "common.h"
 #include "slots.h"
 #include "field_pad.h"
+#include "sys_vars.h"
 
 extern s32 MenuCardBeepSet(s32);
 extern void FieldShutdownStub(s32);
@@ -26,13 +27,13 @@ extern char gFieldMainExitFormat[];
 
 /* The field's main function, which its entry jumps to: a frame until the tick
    or a flag says to leave, then the number of the program to run next. */
-s32 FieldMain(s32 arg0, s32 arg1) {
+s32 FieldMain(s32 programArg, s32 argData) {
     s32 start;
 
     FieldGccMain();
     (*(void (**)(char *)) scePrintfSlot)(gFieldMainEnterFormat);
-    gFieldProgramArg = arg0;
-    gFieldArgData = arg1;
+    gFieldProgramArg = programArg;
+    gFieldArgData = argData;
     gFieldSystemInitDone = 0;
     FieldSystemInit();
     gFieldSystemInitDone = 1;
@@ -49,7 +50,7 @@ s32 FieldMain(s32 arg0, s32 arg1) {
         }
         if (gFixed30Fps == 1) {
             while (gFieldVSyncCount == 0) {
-                /* emits nothing; keeps the address in the register the disc has */
+                /* matching quirk: emits nothing; keeps the address in the register the disc has */
                 if (gFieldExit) {
                 }
             }
@@ -59,14 +60,14 @@ s32 FieldMain(s32 arg0, s32 arg1) {
     }
     njSetVSyncFunction(0);
     FieldShutdown();
-    **(s32 **) 0x104010 = 0;
+    vmsLcdFrame = 0;
     MenuCardBeepSet(0);
     (*(void (**)(char *, s32)) scePrintfSlot)(gFieldMainExitFormat, gFieldNextProgram | 0x10000);
     return gFieldNextProgram | 0x10000;
 }
 
 void FieldSoftReset(void) {
-    **(s32 **) 0x104010 = 0;
+    vmsLcdFrame = 0;
     MenuCardBeepSet(0);
     njStopDisplay();
     func_00258FB8();
@@ -93,7 +94,7 @@ void FieldFatalError(s32 code) {
         s32 second;
         FieldPad *pad = gFieldPad = (*(FieldPad * (**)(s32)) pdGetPeripheralSlot)(0);
 
-        if (!(pad->off & 0x606) && (pad->pressed & PAD_START)) {
+        if (!(pad->off & (PAD_X | PAD_Y | PAD_A | PAD_B)) && (pad->pressed & PAD_START)) {
             FieldSoftReset();
         }
         syMallocStat(&first, &second);

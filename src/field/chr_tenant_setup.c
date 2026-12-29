@@ -5,7 +5,7 @@
 void ChrTenantSlotsMoveCancel(TenantChr *);
 void ChrTenantSetFlagsFromDef(TenantChr *, TenantDef *);
 void ChrTenantSetupModels(s32, TenantChr *, TenantDef *);
-void ChrTrailFill(s32, f32 *, s32);
+#include "field_trail.h"
 extern void ChrTenantSetCount(s32);
 TenantChr *ChrTenantGet(s32);
 extern void ChrTenantSetupRecord(TenantChr *, TenantDef *);
@@ -54,7 +54,7 @@ void ChrTenantSetup(TenantChr *o, TenantDef *d) {
             }
         }
         if (shadow != 0) {
-            ChrTrailFill(shadow, m->pos, 0);
+            ChrTrailFill((ChrTrail *) shadow, (TrailPos *) m->pos, 0);
             NO_TAIL_CALL();
         }
     }

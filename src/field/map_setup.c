@@ -54,61 +54,62 @@ extern void ParticleWindLoad(void *, s32);
 extern void FieldCamSetZoomMode(s32);
 extern void FldCamConfigLoad(void *);
 
+/* Hands each section of the loaded map's data to the subsystem it is for. */
 void FieldMapSetup(void) {
     s32 n;
 
-    n = gFieldMapData->count18;
-    gMapModelRecords = PTR(gFieldMapData->ofs1C);
+    n = gFieldMapData->modelCount;
+    gMapModelRecords = PTR(gFieldMapData->models);
     MapModelPlace(gMapModelRecords, n);
 
-    n = gFieldMapData->count08;
+    n = gFieldMapData->entranceCount;
     MapEntranceSetCount(n);
-    gMapEntranceRecords = PTR(gFieldMapData->ofs0C);
+    gMapEntranceRecords = PTR(gFieldMapData->entrances);
     MapEntranceLoad(gMapEntranceRecords, n);
 
-    n = gFieldMapData->count38;
+    n = gFieldMapData->tenantAreaCount;
     ChrTenantAreaAlloc(n);
-    gChrTenantAreaRecords = PTR(gFieldMapData->ofs3C);
+    gChrTenantAreaRecords = PTR(gFieldMapData->tenantAreas);
     ChrTenantAreaLoad(gChrTenantAreaRecords, n);
 
-    n = gFieldMapData->count40;
+    n = gFieldMapData->tenantTrackCount;
     ChrTenantTrackAlloc(n);
-    gChrTenantTrackRecords = PTR(gFieldMapData->ofs44);
+    gChrTenantTrackRecords = PTR(gFieldMapData->tenantTracks);
     ChrTenantTrackLoad(gChrTenantTrackRecords, n);
 
-    n = gFieldMapData->count48;
+    n = gFieldMapData->tenantCount;
     ChrTenantAlloc(n);
     if (n > 0) {
-        gChrTenantRecords = PTR(gFieldMapData->ofs4C);
+        gChrTenantRecords = PTR(gFieldMapData->tenants);
         ChrTenantSetupAll(gChrTenantRecords, n);
     }
 
-    if (gFieldMapData->ofs74 != 0) {
-        FldPointLightLoad(PTR(gFieldMapData->ofs74), gFieldMapData->count70);
+    if (gFieldMapData->lights != 0) {
+        FldPointLightLoad(PTR(gFieldMapData->lights), gFieldMapData->lightCount);
     } else {
         FldPointLightLoad(NULL, 0);
     }
 
-    n = gFieldMapData->count28;
+    n = gFieldMapData->occCount;
     OccAlloc(n);
-    gOccRecords = PTR(gFieldMapData->ofs2C);
+    gOccRecords = PTR(gFieldMapData->occs);
     OccConvertRecords(gOccRecords, n);
 
-    n = gFieldMapData->count30;
+    n = gFieldMapData->occsCount;
     OccsAlloc(n);
-    gOccsRecords = PTR(gFieldMapData->ofs34);
+    gOccsRecords = PTR(gFieldMapData->occsRecords);
     OccsLoad(gOccsRecords, n);
 
-    n = gFieldMapData->count20;
+    n = gFieldMapData->areaCount;
     EvtAreaAlloc(n);
-    gEvtAreaRecords = PTR(gFieldMapData->ofs24);
+    gEvtAreaRecords = PTR(gFieldMapData->areas);
     EvtAreaLoad(gEvtAreaRecords, n);
 
-    n = gFieldMapData->count60;
-    gMapWallChainRecords = PTR(gFieldMapData->ofs64);
-    MapWallBuildChains(gMapWallChainRecords, PTR(gFieldMapData->ofs5C), n);
-    n = gFieldMapData->count68;
-    gMapWallCylinderRecords = PTR(gFieldMapData->ofs6C);
+    n = gFieldMapData->wallChainCount;
+    gMapWallChainRecords = PTR(gFieldMapData->wallChains);
+    MapWallBuildChains(gMapWallChainRecords, PTR(gFieldMapData->wallPoints), n);
+    n = gFieldMapData->wallCircleCount;
+    gMapWallCylinderRecords = PTR(gFieldMapData->wallCircles);
     MapWallBuildCylinders(gMapWallCylinderRecords, n);
 
     if (gFieldMapData->messages != 0) {
@@ -116,50 +117,50 @@ void FieldMapSetup(void) {
     } else {
         MsgSetMapData(NULL);
     }
-    if (gFieldMapData->ofsA4 != 0) {
-        CamScrSetTable(PTR(gFieldMapData->ofsA4));
+    if (gFieldMapData->camScripts != 0) {
+        CamScrSetTable(PTR(gFieldMapData->camScripts));
     } else {
         CamScrSetTable(NULL);
     }
-    if (gFieldMapData->ofsBC != 0) {
-        gFieldMapCompassPlaceCount = gFieldMapData->countB8;
-        gFieldMapCompassPlaces = PTR(gFieldMapData->ofsBC);
+    if (gFieldMapData->compassPlaces != 0) {
+        gFieldMapCompassPlaceCount = gFieldMapData->compassCount;
+        gFieldMapCompassPlaces = PTR(gFieldMapData->compassPlaces);
     } else {
         gFieldMapCompassPlaceCount = 0;
         gFieldMapCompassPlaces = NULL;
     }
-    if (gFieldMapData->ofsAC != 0) {
-        gShopData = PTR(gFieldMapData->ofsAC);
+    if (gFieldMapData->shop != 0) {
+        gShopData = PTR(gFieldMapData->shop);
     } else {
         gShopData = NULL;
     }
-    if (gFieldMapData->ofs9C != 0) {
-        FldTreasurePlace(PTR(gFieldMapData->ofs9C), gFieldMapData->count98);
+    if (gFieldMapData->treasures != 0) {
+        FldTreasurePlace(PTR(gFieldMapData->treasures), gFieldMapData->treasureCount);
     }
-    if (gFieldMapData->count50 != 0 && gFieldMapVersion >= 0x38F) {
-        FldSndEmitterLoad(PTR(gFieldMapData->ofs54), gFieldMapData->count50);
+    if (gFieldMapData->emitterCount != 0 && gFieldMapVersion >= 0x38F) {
+        FldSndEmitterLoad(PTR(gFieldMapData->emitters), gFieldMapData->emitterCount);
     }
-    n = gFieldMapData->countE0;
+    n = gFieldMapData->particleCount;
     ParticleEmitterAlloc(n);
     if (n != 0 && gFieldMapVersion >= 0x38F) {
-        ParticleEmitterLoad(PTR(gFieldMapData->ofsE4), n);
+        ParticleEmitterLoad(PTR(gFieldMapData->particles), n);
     }
-    n = gFieldMapData->countD8;
+    n = gFieldMapData->windCount;
     ParticleWindAlloc(n);
     if (n != 0 && gFieldMapVersion >= 0x38F) {
-        ParticleWindLoad(PTR(gFieldMapData->ofsDC), n);
+        ParticleWindLoad(PTR(gFieldMapData->winds), n);
     }
-    if (gFieldMapData->ofsC4 != 0) {
-        D_00239528 = *(s16 *) ((u8 *) PTR(gFieldMapData->ofsC4) + 2);
+    if (gFieldMapData->camConfig != 0) {
+        D_00239528 = ((s16 *)PTR(gFieldMapData->camConfig))[1];
     }
-    if (gFieldMapData->flagC8 != 0) {
-        gFieldLightPresetData = PTR(gFieldMapData->ofsCC);
+    if (gFieldMapData->hasTimes != 0) {
+        gFieldLightPresetData = PTR(gFieldMapData->times);
     } else {
         gFieldLightPresetData = NULL;
     }
-    if (gFieldMapData->ofsC4 != 0) {
+    if (gFieldMapData->camConfig != 0) {
         {
-            s16 *p = PTR(gFieldMapData->ofsC4);
+            s16 *p = PTR(gFieldMapData->camConfig);
             s16 kind = *p;
 
             gFieldCamConfigData = p;
@@ -167,8 +168,8 @@ void FieldMapSetup(void) {
         }
         FldCamConfigLoad(gFieldCamConfigData);
     }
-    fldPathCount = gFieldMapData->unk80;
-    fldPathTable = PTR(gFieldMapData->ofs84);
-    fldPathNodeData = PTR(gFieldMapData->ofs8C);
-    fldPathEventData = PTR(gFieldMapData->ofs94);
+    fldPathCount = gFieldMapData->pathCount;
+    fldPathTable = PTR(gFieldMapData->paths);
+    fldPathNodeData = PTR(gFieldMapData->pathNodes);
+    fldPathEventData = PTR(gFieldMapData->pathEvents);
 }

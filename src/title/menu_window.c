@@ -185,7 +185,7 @@ void MenuMovingWindowDraw(MovingWindow *moving, s32 style) {
     f32 x;
     f32 y;
 
-    if (moving->window.unk0 == 0) {
+    if (moving->window.state == 0) {
         return;
     }
     if (moving->frames != 0) {
@@ -193,26 +193,26 @@ void MenuMovingWindowDraw(MovingWindow *moving, s32 style) {
         moving->window.y += moving->dy;
         moving->frames--;
     }
-    window.unk0 = moving->window.unk0;
+    window.state = moving->window.state;
     window.width = moving->window.width;
     window.height = moving->window.height;
     x = moving->window.x;
     y = moving->window.y;
     window.x = x;
     window.y = y;
-    if (moving->window.unk0 == 1) {
+    if (moving->window.state == 1) {
         if (moving->frames != 0) {
             window.alpha = moving->window.alpha = (8 - moving->frames) * 0.075 + 0.4;
         } else {
             window.alpha = moving->window.alpha = 1.0f;
         }
-    } else if (moving->window.unk0 == 2) {
+    } else if (moving->window.state == 2) {
         if (moving->frames != 0) {
             window.alpha = moving->window.alpha = moving->frames * 0.075 + 0.4;
         } else {
             window.alpha = moving->window.alpha = 0.0f;
         }
-    } else if (moving->window.unk0 == 3) {
+    } else if (moving->window.state == 3) {
         window.alpha = moving->window.alpha;
     }
     window.pri = moving->window.pri;
@@ -298,7 +298,7 @@ void MenuMovingWindowDrawDivider(MovingWindow *m, s32 kind) {
         m->window.x += m->dx;
         m->window.y += m->dy;
     }
-    w.unk0 = m->window.unk0;
+    w.state = m->window.state;
     w.width = m->window.width;
     w.height = m->window.height;
     w.x = m->window.x;

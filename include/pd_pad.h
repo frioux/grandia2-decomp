@@ -44,7 +44,7 @@ typedef struct {
     PDS_PERIPHERALINFO *info;
 } PDS_PERIPHERAL; /* size 0x34 */
 
-extern PDS_PERIPHERAL *pdGetPeripheral(u8 port);
+extern PDS_PERIPHERAL *pdGetPeripheral(u32 port);
 extern PDS_PERIPHERAL *padGetPeripheral(void *owner);
 
 #endif
