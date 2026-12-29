@@ -45,7 +45,7 @@ void MsgRunBuiltin(void) {
         MsgReset();
         gMsg.id = 0x1FFF;
         gMsg.script = gMsgBuiltBuffer;
-        gSaveData[0x22] |= 0x80;
+        gSaveData[0x22] |= 0x80; /* bit 7 of the page flags */
         D_0023982C = handle;
     }
 }

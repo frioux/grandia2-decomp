@@ -67,11 +67,11 @@ void DebugFileModePage(void) {
         gDebugFileListLoaded = 1;
         D_00236B1C = 1;
     }
-    if (gFieldPad->held & 0x200) {
-        if (gFieldPad->pressed & 0x10) {
+    if (gFieldPad->held & PAD_Y) {
+        if (gFieldPad->pressed & PAD_UP) {
             gDebugFileCursor -= 1;
         }
-        if (gFieldPad->pressed & 0x20) {
+        if (gFieldPad->pressed & PAD_DOWN) {
             gDebugFileCursor += 1;
         }
         count = EntryCount();
@@ -81,7 +81,7 @@ void DebugFileModePage(void) {
         if (gDebugFileCursor < 0) {
             gDebugFileCursor = count;
         }
-        if (gFieldPad->pressed & 0x80) {
+        if (gFieldPad->pressed & PAD_RIGHT) {
             gDebugFileCount = gDebugFileCursor;
             if ((count >= gDebugFileCursor) && (gDebugFileEntries[gDebugFileCursor].kind != 0)) {
                 gdFsLoadDir(gDebugFileEntries[gDebugFileCursor].name, gDebugFileDirRecords);
@@ -89,7 +89,7 @@ void DebugFileModePage(void) {
                 UseListing();
             }
         }
-        if ((gFieldPad->held & 0x200) && (gFieldPad->pressed & 0x40)) {
+        if ((gFieldPad->held & PAD_Y) && (gFieldPad->pressed & PAD_LEFT)) {
             gdFsLoadDir(STR_0023DAC8, gDebugFileDirRecords);
             (*((s32 (**)(void *)) gdFsSetDirSlot))(gDebugFileDirRecords);
             UseListing();

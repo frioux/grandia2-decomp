@@ -1,29 +1,17 @@
 #include "common.h"
+#include "field_text.h"
+#include "field_msg.h"
 
-typedef struct {
-    u8 pad0[8];
-    s32 width; /* in half-width characters */
-    u8 padC[0x10];
-    u8 *text;
-} Line;
-
-typedef struct {
-    u16 unk0;
-    u16 flags;
-} TextState;
-
-extern TextState gMsgWindow;
 extern u8 gMsgWideFont; /* wide font */
 extern s32 gTextWork;
 extern s32 gTextSideBitmap;
 
 s32 FontIsHalfWidth(s32 code);
-void TextUploadRect(Line *line);
 void TextFill(s32, s32, s32);
 void FontDrawGlyph(u16 glyph, s32 width, s32 x, s32 y);
 
 /* Draws one line of `line->text` and returns the number of characters in it. */
-s32 TextDrawLine(Line *line) {
+s32 TextDrawLine(TextRender *line) { /* width in half-width characters */
     u8 count = 0;
     s32 row = 0;
     s32 column = 0;
@@ -57,19 +45,19 @@ s32 TextDrawLine(Line *line) {
         switch (*text) {
         case 0x1A:
             text++;
-            gMsgWindow.flags |= 8;
+            gMsgWindow.flags |= WIN_PAGE_DONE;
             break;
         case 0x17:
-            gMsgWindow.flags |= 8;
+            gMsgWindow.flags |= WIN_PAGE_DONE;
             if (text[1] == 0) {
-                gMsgWindow.flags |= 4;
+                gMsgWindow.flags |= WIN_CLOSING;
             }
             break;
         case 0:
-            gMsgWindow.flags |= 0xC;
+            gMsgWindow.flags |= WIN_PAGE_DONE | WIN_CLOSING;
             break;
         }
-    } while (*text >= 0x20 && !(gMsgWindow.flags & 8));
-    TextUploadRect(line);
+    } while (*text >= 0x20 && !(gMsgWindow.flags & WIN_PAGE_DONE));
+    TextUploadRect((TextRect *)line);
     return count;
 }

@@ -56,10 +56,10 @@ typedef struct {
 typedef struct {
     s8 state;    /* SD_* */
     s8 type;     /* sound type from the sound table; 4: stream */
-    u8 unk2;
+    u8 attr;     /* byte 1 of the sound table record */
     u8 result;   /* 10 or 11 when ended */
-    s32 unk4;
-    s32 unk8;
+    s32 volume;  /* 8.8 */
+    s32 userVolume;
     s32 position; /* playback position of a playing sound, else -1 */
 } SdStatus;
 

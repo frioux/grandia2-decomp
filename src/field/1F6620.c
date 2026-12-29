@@ -48,9 +48,9 @@ Chr *PartyMemberGet(s32);
 Item *FldTreasureGet(s16);
 void VecSubDirMoveCmd(Vec4 *, f32 *, u8 *);
 f32 VuVecDot(Vec4 *, Vec4 *);
-void SaveCountAdd(s32);
+void SaveItemAdd(s32);
 void MsgItemChoice(s16, s16, s16);
-void SaveWordAdd(s32);
+void SaveGoldAdd(s32);
 void MsgShowNumber(s32);
 void MsgRequest(s32, s32);
 void SaveFlagWrite(s32, s32);
@@ -131,20 +131,20 @@ void FldTreasureTakeUpdate(void) {
             switch (found->kind) {
             case 0:
                 if (found->what != 0) {
-                    SaveCountAdd(found->what);
+                    SaveItemAdd(found->what);
                 }
                 if (found->second != 0) {
-                    SaveCountAdd(found->second);
+                    SaveItemAdd(found->second);
                 }
                 if (found->third != 0) {
-                    SaveCountAdd(found->third);
+                    SaveItemAdd(found->third);
                 }
                 MsgItemChoice(found->what, found->second, found->third);
                 SaveFlagWrite(found->flag, 1);
                 found->state |= 8;
                 break;
             case 1:
-                SaveWordAdd(found->what);
+                SaveGoldAdd(found->what);
                 MsgShowNumber(found->what);
                 SaveFlagWrite(found->flag, 1);
                 found->state |= 8;

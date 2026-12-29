@@ -488,7 +488,7 @@ void SetPgifHandler(void) {
     __asm__ volatile("addiu $3,$0,0x72\n\tsyscall");
 }
 
-void SetVSyncFlag(void) {
+void SetVSyncFlag(volatile s32 *flag, volatile s64 *csr) {
     __asm__ volatile("addiu $3,$0,0x73\n\tsyscall");
 }
 
@@ -558,4 +558,30 @@ void sceTtyInit(void);
 void func_002A4ED0(void) {
     _sceTtyInitDone = 0;
     sceTtyInit();
+}
+
+/* volatile in delay slots */
+
+void _sceWaitVSync(void) {
+    volatile u32 *status = (volatile u32 *) 0x1000F000;
+
+    *status = 4;
+    while (!(*status & 4)) {
+    }
+    *status = 4;
+}
+
+/* Wait for the next vertical blank; the GS status it starts with. */
+s64 _sceWaitVSyncCsr(void) {
+    volatile s32 flag;
+    volatile s64 csr;
+    volatile u32 *status = (volatile u32 *) 0x1000F000;
+
+    SetVSyncFlag(&flag, &csr);
+    flag = 0;
+    *status = 4;
+    while (!(*status & 4) && flag == 0) {
+    }
+    *status = 4;
+    return csr;
 }

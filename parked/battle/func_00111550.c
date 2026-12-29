@@ -1,4 +1,4 @@
-/* Parked: score 607. The high half of btlStartAdvantage is kept in two registers, which makes the frame 16 bytes bigger. */
+/* Parked: score 677. The high half of btlStartAdvantage is kept in two registers, which makes the frame 16 bytes bigger. */
 #include "common.h"
 
 typedef struct  {

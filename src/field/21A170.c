@@ -41,7 +41,7 @@ void FldPointLightApplyGa(void) {
         njCnkSetGaMultiLightSpecular(1, 1);
         njCnkSetGaMultiLightSpecularIntensity(1, gModelSpecularLevel * 0.333f);
         njCnkSetGaMultiLightAlpha(1, 1.0f);
-        func_0025DD60(gModelSpecularMode);
+        SpecSetExponent(gModelSpecularMode);
     } else {
         njCnkSetGaMultiLightSpecular(1, 0);
     }
@@ -56,7 +56,7 @@ void FldPointLightApplyGa(void) {
             if (gModelSpecularLevel != 0) {
                 njCnkSetGaMultiLightSpecular(i, 1);
                 njCnkSetGaMultiLightSpecularIntensity(i, gModelSpecularLevel * 0.333f);
-                func_0025DD60(gModelSpecularMode);
+                SpecSetExponent(gModelSpecularMode);
             } else {
                 njCnkSetGaMultiLightSpecular(i, 0);
             }

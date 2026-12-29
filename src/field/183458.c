@@ -2,6 +2,7 @@
 #include "field_msg.h"
 #include "field_debug.h"
 #include "slots.h"
+#include "field_evtarea.h"
 
 f32 InvSqrt(f32 x);
 
@@ -48,43 +49,27 @@ void MsgClose(void);
 void MsgFrameUpdate(void);
 void MsgFrameDraw(void);
 
-typedef struct {
-    u8 pad0[2];
-    s16 unk2;
-    s8 unk4;
-    s8 unk5;
-    s8 unk6;
-    s8 unk7;
-    s8 unk8;
-    s8 unk9;
-    s8 unkA;
-    u8 unkB;
-    u8 padC[8];
-    f32 x, y, z;
-} Hta;
-
 extern s32 gDebugHtaCursor;
 extern s32 gDebugHtaCursorLine;
 extern s32 gDebugHtaIndex;
 extern char *gDebugHtaSwitchNames[];
 extern s8 gDebugShowEvtAreas;
-extern Hta *gDebugHtaArea;
+extern EvtArea *gDebugHtaArea;
 extern s32 EvtAreaGetUse(void);
 extern void EvtAreaSetUse(s32);
-extern Hta *EvtAreaGet(s32);
-extern void EvtAreaDebugDraw(Hta *);
 
+/* the HTA page: draws and lists the event areas */
 void DebugHtaPage(void) {
     s32 i;
 
-    if (gFieldPad->held & 0x200) {
-        if (gFieldPad->pressed & 0x10) {
+    if (gFieldPad->held & PAD_Y) {
+        if (gFieldPad->pressed & PAD_UP) {
             gDebugHtaCursor -= 1;
             if (gDebugHtaCursor < 0) {
                 gDebugHtaCursor = 2;
             }
         }
-        if (gFieldPad->pressed & 0x20) {
+        if (gFieldPad->pressed & PAD_DOWN) {
             gDebugHtaCursor += 1;
             if (gDebugHtaCursor >= 3) {
                 gDebugHtaCursor = 0;
@@ -93,7 +78,7 @@ void DebugHtaPage(void) {
         switch (gDebugHtaCursor) {
         case 0:
             gDebugHtaCursorLine = 0;
-            if (gFieldPad->pressed & 0xC0) {
+            if (gFieldPad->pressed & (PAD_LEFT | PAD_RIGHT)) {
                 if (gDebugShowEvtAreas == 1) {
                     gDebugShowEvtAreas = 0;
                 } else {
@@ -103,7 +88,7 @@ void DebugHtaPage(void) {
             break;
         case 1:
             gDebugHtaCursorLine = gDebugHtaCursor;
-            if (gFieldPad->pressed & 0xC0) {
+            if (gFieldPad->pressed & (PAD_LEFT | PAD_RIGHT)) {
                 if (EvtAreaGetUse() != 0) {
                     EvtAreaSetUse(0);
                 } else {
@@ -113,10 +98,10 @@ void DebugHtaPage(void) {
             break;
         case 2:
             gDebugHtaCursorLine = gDebugHtaCursor;
-            if (gFieldPad->pressed & 0x40) {
+            if (gFieldPad->pressed & PAD_LEFT) {
                 gDebugHtaIndex -= 1;
             }
-            if (gFieldPad->pressed & 0x80) {
+            if (gFieldPad->pressed & PAD_RIGHT) {
                 gDebugHtaIndex += 1;
             }
             if (gDebugHtaIndex < 0) {
@@ -135,19 +120,19 @@ void DebugHtaPage(void) {
             s32 column = (i * 13 + 2) << 16;
             f32 x, y, z;
 
-            DebugPrintf(column | 9, STR_0023D988, gDebugHtaArea->unk2);
-            DebugPrintf(column | 0xA, STR_0023D998, gDebugHtaArea->unk4);
-            DebugPrintf(column | 0xB, STR_0023D9A8, gDebugHtaArea->unk5);
-            DebugPrintf(column | 0xC, STR_0023D9B8, gDebugHtaArea->unk6);
-            DebugPrintf(column | 0xD, STR_0023D9C8, gDebugHtaArea->unk7);
-            DebugPrintf(column | 0xE, STR_0023D9D8, gDebugHtaArea->unk8);
-            DebugPrintf(column | 0xF, STR_0023D9E8, gDebugHtaArea->unk9);
+            DebugPrintf(column | 9, STR_0023D988, gDebugHtaArea->id);
+            DebugPrintf(column | 0xA, STR_0023D998, gDebugHtaArea->state);
+            DebugPrintf(column | 0xB, STR_0023D9A8, gDebugHtaArea->target);
+            DebugPrintf(column | 0xC, STR_0023D9B8, gDebugHtaArea->shape);
+            DebugPrintf(column | 0xD, STR_0023D9C8, (s8)gDebugHtaArea->flags);
+            DebugPrintf(column | 0xE, STR_0023D9D8, gDebugHtaArea->mode);
+            DebugPrintf(column | 0xF, STR_0023D9E8, (s8)gDebugHtaArea->chk);
             DebugPrintf(column | 0x10, STR_0023D9F8, gDebugHtaArea->unkA);
-            DebugPrintf(column | 0x11, STR_0023DA08, gDebugHtaArea->unkB);
+            DebugPrintf(column | 0x11, STR_0023DA08, (u8)gDebugHtaArea->result);
             DebugPuts(column | 0x12, STR_0023DA18);
-            x = gDebugHtaArea->x;
-            y = gDebugHtaArea->y;
-            z = gDebugHtaArea->z;
+            x = gDebugHtaArea->pos[0];
+            y = gDebugHtaArea->pos[1];
+            z = gDebugHtaArea->pos[2];
             DebugPrintf(column | 0x13, STR_0023DA20, x);
             DebugPrintf(column | 0x14, STR_0023DA30, y);
             DebugPrintf(column | 0x15, STR_0023DA40, z);
@@ -179,11 +164,11 @@ void DebugMemoryPage(void) {
 
     gDebugMemoryText = gFieldWorkBuffer;
     DebugPuts(0xA0002, STR_0023DA70);
-    if (gFieldPad->held & 0x200) {
-        if (gFieldPad->pressed & 0x40) {
+    if (gFieldPad->held & PAD_Y) {
+        if (gFieldPad->pressed & PAD_LEFT) {
             gDebugMemoryDigit -= 1;
         }
-        if (gFieldPad->pressed & 0x80) {
+        if (gFieldPad->pressed & PAD_RIGHT) {
             gDebugMemoryDigit += 1;
         }
         if (gDebugMemoryDigit >= 5) {
@@ -193,10 +178,10 @@ void DebugMemoryPage(void) {
             gDebugMemoryDigit = 4;
         }
         step = 0;
-        if (gFieldPad->pressed & 0x10) {
+        if (gFieldPad->pressed & PAD_UP) {
             step = 1;
         }
-        if (gFieldPad->pressed & 0x20) {
+        if (gFieldPad->pressed & PAD_DOWN) {
             step = -1;
         }
         gDebugMemoryAddress += (0x10 << ((4 - gDebugMemoryDigit) * 4)) * step;

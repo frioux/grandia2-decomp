@@ -22,11 +22,11 @@ void SndSaveAmbientAndStop(void) {
             sdGetStatus(i, &status);
             if (status.state > 0) {
                 if ((s8)status.type == 4) {
-                    if ((s8)status.unk2 == 0xE && found == 0) {
+                    if ((s8)status.attr == 0xE && found == 0) {
                         gSndAmbientHandle = i;
                         found = 1;
                         gSndAmbientNumber = slot->sound;
-                        gSndAmbientVolume = (status.unk4 >> 8) - 1;
+                        gSndAmbientVolume = (status.volume >> 8) - 1;
                     }
                 } else {
                     if (!(gSndManager.slots[i].flags & 1)) {

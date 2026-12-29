@@ -9,6 +9,7 @@ typedef struct {
     u8 flags[1];
 } SaveData;
 
+/* a flag of the script variables, the first bit of a byte the highest */
 s32 EvtScnrFlagGet(u16 flag) {
     return (gScriptVars[flag >> 3] >> (~flag & 7)) & 1;
 }

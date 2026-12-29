@@ -7467,3 +7467,45 @@ modules func_01A02710 BtlMod19FCameraShot13 passed to CameraStart as the shot fu
 modules func_01A027E8 BtlMod19FCameraShot14 passed to CameraStart as the shot function
 modules func_01A43640 FxMod1A4Spawn takes the first free slot of a pool of 64 and fills it in
 modules func_01A443E0 BtlMod1A4CameraShot passed to CameraStart as the shot function
+field D_00236698 gDebugSpecOffsetR debug LIGHT page shows and edits it as specular offset red
+field D_0023669C gDebugSpecOffsetG debug LIGHT page, specular offset green
+field D_002366A0 gDebugSpecOffsetB debug LIGHT page, specular offset blue
+field D_002366A4 gDebugSpecThresholdR debug LIGHT page, specular threshold red
+field D_002366A8 gDebugSpecThresholdG debug LIGHT page, specular threshold green
+field D_002366AC gDebugSpecThresholdB debug LIGHT page, specular threshold blue
+field D_002366B0 gDebugSpecExponent debug LIGHT page, specular exponent
+field D_002366B4 gDebugLightCalcThreshold debug LIGHT page label of the calculation threshold
+field func_00218330 LightSetSpecThreshold takes the three thresholds of the debug LIGHT page
+field func_00218348 LightGetSpecThreshold returns the three thresholds of the debug LIGHT page
+field func_00218380 LightSetSpecOffset takes the three offsets of the debug LIGHT page
+field func_00218398 LightGetSpecOffset returns the three offsets of the debug LIGHT page
+all func_0025E018 SpecSetOffset the debug LIGHT page passes it the specular offsets each frame
+all func_0025DD60 SpecSetExponent the debug LIGHT page passes it the specular exponent
+all func_0025E030 SpecSetThreshold the debug LIGHT page passes it the specular thresholds
+all func_0025DD80 LightSetCalcThreshold the debug LIGHT page passes it the calculation threshold
+field D_00237248 gSndLimits table of sound type and most volume, set by SndLimitSet and read by SndLimitGet
+all D_01149DC0 _sceSifCmdPktBuf the packet buffer sceSifInitCmd puts first in _sceSifCmdData (matching library function)
+all D_01149E40 _sceSifCmdRecvBuf the second buffer sceSifInitCmd puts in _sceSifCmdData (matching library function)
+all D_01149E80 _sceSifCmdInitPkt the packet sceSifInitCmd sends with commands 0x80000000 and 0x80000002
+all D_01149EC0 _sceSifSysCmdHandlers table of 32 handlers sceSifInitCmd clears and enters in _sceSifCmdData
+all D_01149FC0 _sceSifSregs the 32 words sceSifInitCmd clears and enters in _sceSifCmdData; what _sceSifCmdSetSreg writes
+field SaveWordAdd SaveGoldAdd adds to save +4, the gold of the debug status page
+field SaveWordSub SaveGoldSub takes from save +4, the gold
+field SaveWordToVar SaveGoldToVar copies save +4, the gold, to script variable 0x120
+field SaveCountTest SaveItemTest tests save +0x24, the item counts of the debug item page
+field SaveCountAdd SaveItemAdd adds one of an item, to 99
+field SaveCountRemove SaveItemRemove removes one of an item
+field func_001DE358 MapCollSlideChrs slides a move along the 40-unit circles of the checked tenants and the first party member, by MapCollPushCircle
+field func_001DE580 MapCollSlideHtas slides a move along the areas of the collision list by MapHtaHitArea, returns the last one that is floor
+field func_001DD7A8 MapCollMove runs the walls, borders, areas and polygons over a move and returns the ground's height
+field func_001F8B28 FieldMemLayoutInit gives each field work area its place, one after the other rounded up to 32 bytes
+field func_001FFF00 MdlFileLoadTracks reads the motion tracks and their lines from the chunks of a model file
+field func_00200348 MdlFileLoadTables reads one map's models from chunks into the tables they belong to
+field func_001F6340 FldTreasureSwitchTick blinks the switches the leader is near and turns off those an area owns
+battle func_0012CA30 PtclBtlDustDraw draws what PtclBtlDustSpawn makes: puffs, then marks on the ground
+battle func_00131708 BtlSpoilsRoll decides what each beaten enemy drops: item, or purse
+battle func_0010A8F0 BtlPartyLevelUp adds the experience and raises levels, stats from the level table, to 99
+battle btlFogColor btlFogRgb DebugEnvPage (parked, 180) closes with this name beside btlFogNear and btlFogFar: gcse hashes the names, and this one gives the disc's register order
+field func_001BA488 MenuDrawMemberSkillRow [body] a member's skill at a row, name, icon, level, cost and next level's cost, from gMemberSkillTable; the same shape as MenuDrawSetSkillRow
+field func_001BAE50 MenuDrawBookSkillRow [body] a skill of a skill book (gSkillBookTable) at a row, the same shape as MenuDrawSetSkillRow
+field func_001BC248 MenuDrawGradientBox [copy] title's DrawGradientBox, a rectangle with a colour in each corner

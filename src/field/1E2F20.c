@@ -6,7 +6,7 @@ void ChrObjSetAlphaOcc(u8 *p, s8 value) {
 }
 
 void ChrObjGetAlphaOcc(FieldObj2 *node, s32 *value) {
-    *value = node->unk36;
+    *value = node->alpha;
 }
 
 void ChrObjSetPositionOcc(FieldObj2 *node, f32 *pos) {

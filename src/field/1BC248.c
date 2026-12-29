@@ -17,7 +17,7 @@ typedef struct {
 extern void DrawTriangle2DScaled(NJS_POINT2COL *poly, s32 n, f32 pri, u32 attr);
 
 /* a rectangle with a colour in each corner */
-void func_001BC248(const Gradient box) {
+void MenuDrawGradientBox(const Gradient box) {
     NJS_POINT2COL poly;
     NJS_POINT2 points[4];
     Argb8 colors[4];

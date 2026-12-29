@@ -29,20 +29,20 @@ void DebugEncountEffectPage(void) {
             if (gDebugEncountDone == 1) {
                 FldMoveCmdGlobalAdd12(0, 0.0f);
             }
-        } else if (gFieldPad->held & 0x200) {
-            if (gFieldPad->pressed & 0x40) {
+        } else if (gFieldPad->held & PAD_Y) {
+            if (gFieldPad->pressed & PAD_LEFT) {
                 gFieldBattleTransitionKind -= 1;
                 if (gFieldBattleTransitionKind < 0) {
                     gFieldBattleTransitionKind = 0;
                 }
             }
-            if (gFieldPad->pressed & 0x80) {
+            if (gFieldPad->pressed & PAD_RIGHT) {
                 gFieldBattleTransitionKind += 1;
                 if (gFieldBattleTransitionKind >= 12) {
                     gFieldBattleTransitionKind = 11;
                 }
             }
-            if (gFieldPad->pressed & 2) {
+            if (gFieldPad->pressed & PAD_B) {
                 gDebugEncountDone = 0;
                 gDebugEncountFrames = 0;
             }
@@ -89,7 +89,7 @@ typedef struct {
     } w;
 } Vertex;
 
-/* a white-out style quad over the whole 640x480 screen */
+/* a black quad over the whole 640x480 screen */
 void DrawScreenBlack(void) {
     Vertex v[4];
 

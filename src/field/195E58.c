@@ -61,7 +61,7 @@ s32 MsgShowNumber(s32 value) {
     MsgReset();
     gMsg.id = 0xC000;
     gMsg.script = gMsgBuiltBuffer;
-    gSaveData[0x22] |= 0x80;
-    gFieldPad->pressed &= 0xFFFFFFF9;
+    gSaveData[0x22] |= 0x80; /* bit 7 of the page flags */
+    gFieldPad->pressed &= ~(PAD_A | PAD_B);
     return MsgPlaySound(9);
 }

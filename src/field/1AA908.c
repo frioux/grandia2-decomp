@@ -1,10 +1,9 @@
 #include "common.h"
 #include "field_menu.h"
+#include "field_pad.h"
 
-typedef struct {
-    u8 pad0[0x10];
-    u32 pressed;
-} Pad;
+#define PAD_BUTTONS (PAD_A | PAD_B | PAD_X | PAD_Y)
+#define PAD_DIRECTIONS (PAD_UP | PAD_DOWN | PAD_LEFT | PAD_RIGHT)
 
 typedef struct {
     u16 buttons;     /* buttons a script has turned off */
@@ -14,7 +13,6 @@ typedef struct {
     s8 row[4];
 } Allowed;
 
-extern Pad *gFieldPad;
 extern u8 D_00236CD1;
 extern u8 gMsgWindow;
 extern Allowed gMenuTutorialAllowed;
@@ -30,28 +28,28 @@ void MenuTutorialFilterInput(void) {
     u32 buttons = gFieldPad->pressed;
     s32 i;
 
-    if (buttons & 0x606) {
-        gFieldPad->pressed = buttons & 0x606;
-        if (buttons & 4) {
-            gFieldPad->pressed = buttons & 4;
-        } else if (buttons & 2) {
-            gFieldPad->pressed = buttons & 2;
-        } else if (buttons & 0x200) {
-            gFieldPad->pressed = buttons & 0x200;
-        } else if (buttons & 0x400) {
-            gFieldPad->pressed = buttons & 0x400;
+    if (buttons & PAD_BUTTONS) {
+        gFieldPad->pressed = buttons & PAD_BUTTONS;
+        if (buttons & PAD_A) {
+            gFieldPad->pressed = buttons & PAD_A;
+        } else if (buttons & PAD_B) {
+            gFieldPad->pressed = buttons & PAD_B;
+        } else if (buttons & PAD_Y) {
+            gFieldPad->pressed = buttons & PAD_Y;
+        } else if (buttons & PAD_X) {
+            gFieldPad->pressed = buttons & PAD_X;
         }
-    } else if (buttons & 0x30000) {
-        if (buttons & 0x20000) {
-            gFieldPad->pressed = buttons & 0x20000;
-        } else if (buttons & 0x400) {
-            gFieldPad->pressed = buttons & 0x400;
+    } else if (buttons & (PAD_TRIGGER_R | PAD_TRIGGER_L)) {
+        if (buttons & PAD_TRIGGER_L) {
+            gFieldPad->pressed = buttons & PAD_TRIGGER_L;
+        } else if (buttons & PAD_X) {
+            gFieldPad->pressed = buttons & PAD_X;
         }
     } else {
-        gFieldPad->pressed = buttons & 0xF0;
+        gFieldPad->pressed = buttons & PAD_DIRECTIONS;
     }
     if (EvtScnrFlagGet(0x8DF) != 0 && gFieldPad->pressed != 0) {
-        gFieldPad->pressed &= ~2;
+        gFieldPad->pressed &= ~PAD_B;
         EvtScnrFlagSet(0x8DB, 0);
         EvtScnrFlagSet(0x8DA, 0);
         if (gMsgWindow == 1 || (D_00236CD1 & 4)) {
@@ -68,12 +66,12 @@ void MenuTutorialFilterInput(void) {
                 EvtScnrFlagSet(0x8DB, 1);
             }
         }
-        if (EvtScnrFlagGet(0x8DD) != 0 && (gFieldPad->pressed & 4)) {
+        if (EvtScnrFlagGet(0x8DD) != 0 && (gFieldPad->pressed & PAD_A)) {
             if (gMenuTutorialAllowed.screen == gMenuPage) {
                 if (gMenuTutorialAllowed.screen == 0xFFFF) {
                     if (gMenuTutorialAllowed.row[0] == gMenuWheelPages[gMenuWheel.choice]) {
                         EvtScnrFlagSet(0x8DA, 1);
-                        gFieldPad->pressed &= 4;
+                        gFieldPad->pressed &= PAD_A;
                     } else {
                         EvtScnrFlagSet(0x8DB, 1);
                         EvtScnrFlagSet(0x8DA, 0);
@@ -97,7 +95,7 @@ void MenuTutorialFilterInput(void) {
             }
         }
         if (EvtScnrFlagGet(0x8DB) != 0) {
-            gFieldPad->pressed &= ~4;
+            gFieldPad->pressed &= ~PAD_A;
         }
         if (EvtScnrFlagGet(0x8DA) != 0) {
             for (i = 0; i < 4; i++) {

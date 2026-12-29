@@ -1,22 +1,13 @@
 /* The mask has to share a variable with the zero
  * stored in gPartyPickCount, or it is hoisted out of the loop. */
 #include "common.h"
-
-typedef struct {
-    u8 index;
-    u8 other;
-} Pair;
-
-typedef struct {
-    u8 pad0[0x40];
-    Pair member[4];
-} Party;
+#include "field_partypick.h"
 
 typedef struct {
     u8 pad0[8];
     u16 flags;
     u16 attr;
-    void *pose;
+    FieldActorModel *model;
 } Actor;
 
 typedef struct {
@@ -24,16 +15,6 @@ typedef struct {
     s32 flags;
 } Effect;
 
-typedef struct {
-    u8 pad0[0x24];
-    void *pose;
-} Object;
-
-typedef struct {
-    s32 mode;
-    s32 member[4];
-    void *pose[4];
-} Screen;
 
 extern u8 gPartyPickSlots[];
 extern s8 gPartyPickMotionsStarted;
@@ -41,17 +22,18 @@ extern s8 gPartyPickOpen;
 extern u8 gPartyPickCount;
 
 Actor *ChrTenantFindById(u8 index);
-Party *FldCamConfigGet();
+PartyPickConfig *FldCamConfigGet();
 Effect *FldObjFindById(u8 index);
-Object *PartyGetMemberById(s32);
+FieldActor *PartyGetMemberById(s32);
 s32 ScriptFlagTestBit(s32, s32, s32);
 void PartyPickReset(void);
 void FldInputLockSet(s32, s32);
 
-void PartyPickOpen(Screen *screen) {
+/* marks the members of the screen out, to be picked from */
+void PartyPickOpen(PartyPickScreen *screen) {
     u32 i;
     s32 value;
-    Party *party;
+    PartyPickConfig *party;
 
     gPartyPickOpen = 1;
     gPartyPickMotionsStarted = 0;
@@ -62,12 +44,12 @@ void PartyPickOpen(Screen *screen) {
     for (i = 0; i < 4; i++) {
         s32 who = screen->member[i];
 
-        screen->pose[i] = 0;
+        screen->model[i] = 0;
         if (who != 0xFF) {
             u8 *slot = gPartyPickSlots + who;
 
             if (screen->mode == 0) {
-                Actor *actor = ChrTenantFindById(party->member[*slot].index);
+                Actor *actor = ChrTenantFindById(party->member[*slot].chr);
 
                 if (actor != 0) {
                     Effect *effect;
@@ -75,7 +57,7 @@ void PartyPickOpen(Screen *screen) {
 
                     actor->attr &= 0xFFFE;
                     actor->flags |= 0x1043;
-                    screen->pose[i] = actor->pose;
+                    screen->model[i] = actor->model;
                     effect = FldObjFindById(((u8 *) party + (offset = *slot * 2))[0x41]);
                     if (effect != 0) {
                         value = ~8;
@@ -83,10 +65,10 @@ void PartyPickOpen(Screen *screen) {
                     }
                 }
             } else {
-                Object *object = PartyGetMemberById(who);
+                FieldActor *object = PartyGetMemberById(who);
 
                 if (object != 0) {
-                    screen->pose[i] = object->pose;
+                    screen->model[i] = object->model;
                 }
             }
             gPartyPickCount++;
@@ -100,17 +82,17 @@ static inline void ActorClearFlags(Actor *actor, s32 flags) {
 }
 
 /* Shows the members again, without the flags PartyPickOpen gave them. */
-void PartyPickClose(Screen *screen) {
+void PartyPickClose(PartyPickScreen *screen) {
     u32 i;
-    Party *party = FldCamConfigGet();
+    PartyPickConfig *party = FldCamConfigGet();
 
     for (i = 0; i < 4; i++) {
         s32 who = screen->member[i];
 
-        screen->pose[i] = NULL;
+        screen->model[i] = NULL;
         if (who != 0xFF && screen->mode == 0) {
             u8 *slot = gPartyPickSlots + who;
-            Actor *actor = ChrTenantFindById(party->member[*slot].index);
+            Actor *actor = ChrTenantFindById(party->member[*slot].chr);
 
             if (actor != NULL) {
                 Effect *effect;
@@ -119,7 +101,7 @@ void PartyPickClose(Screen *screen) {
                 ActorClearFlags(actor, 2);
                 ActorClearFlags(actor, 0x40);
                 actor->attr |= 1;
-                effect = FldObjFindById(party->member[*slot].index);
+                effect = FldObjFindById(party->member[*slot].chr);
                 if (effect != NULL) {
                     effect->flags |= 8;
                 }

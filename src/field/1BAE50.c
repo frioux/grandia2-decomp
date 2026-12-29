@@ -65,7 +65,7 @@ extern void MenuDrawNumber(s32 value, NJS_SPRITE *sprite, f32 pri, s32 arg2, u8 
 extern void MenuDrawNumberEx(NJS_SPRITE *sprite, Number *number);
 
 /* one skill of a skill book: name, icon, rank, cost and what the next rank costs */
-void func_001BAE50(SpellPlace *place, s32 id, s32 level, s32 member) {
+void MenuDrawBookSkillRow(SpellPlace *place, s32 id, s32 level, s32 member) {
     NJS_SPRITE sprite;
     Number number;
     Item *item = gItemTable;

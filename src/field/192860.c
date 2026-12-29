@@ -13,9 +13,9 @@ typedef struct {
     s32 height;
     s32 x;
     s32 y;
-    s32 unk18;
+    s32 stride;
     char *text;
-    s32 unk20[4];
+    s32 pad20[4];
 } TextRender;
 
 void MsgPortraitUpload(s32 slot, u8 face);
@@ -57,7 +57,7 @@ void MsgPortraitShow(u16 index, u8 face, u8 side) {
                 render.width = width;
             }
             gTextFlags |= 2;
-            render.unk18 = 0x100;
+            render.stride = 0x100;
             render.y = 0;
             render.text = name;
             gMsgTextColor = 0xF;

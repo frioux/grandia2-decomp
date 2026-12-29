@@ -14,6 +14,7 @@ s32 FieldAfsOpenRetry(s32, s32);
 void FieldAfsReadStart(s32, s32, u8 *);
 s32 FieldAfsGetState(s32);
 
+/* loads the two palettes, and a copy of the first at a quarter of its colour */
 void MenuLoadPalettes(void) {
     Palette palette;
     s32 i;

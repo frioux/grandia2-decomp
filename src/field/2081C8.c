@@ -36,7 +36,7 @@ s32 FieldReadSectors(s32 id) {
     }
 }
 
-s32 FieldReadStart(s32 partition, s32 file, void *(*alloc)(s32)) {
+u8 FieldReadStart(s32 partition, s32 file, void *(*alloc)(s32)) {
     FieldReadSlot *slot = FieldReadSlotNew();
 
     slot->id = gFieldReadNextId++;

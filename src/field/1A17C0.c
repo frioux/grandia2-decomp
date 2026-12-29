@@ -1,5 +1,6 @@
 #include "common.h"
 #include "slots.h"
+#include "field_menu_state.h"
 
 extern s32 gMenuMemberCount; /* number of choices; -1: none */
 extern s32 gMenuMembers[];
@@ -8,6 +9,7 @@ extern s32 gMenuRandomMember; /* the one drawn */
 s32 EvtScnrFlagGet(s32 flag);
 
 
+/* draws one of the members, or the extra ones the script flags add */
 s32 MenuPickRandomMember(void) {
     s32 n;
 
@@ -35,14 +37,8 @@ typedef struct {
     u8 pad0[0xC0];
 } PageWork;
 
-typedef struct {
-    u8 pad0[0xC8];
-    s32 unkC8;
-} PageData;
-
 extern s8 gMenuOpenStep;
 extern s8 gMenuOpenWait;
-extern PageData gMenuState;
 extern void *gMenuPackData;
 extern void *gMenuEntryLists;
 extern void *gMovingWindows;
@@ -82,6 +78,7 @@ void SaveCardOpen(s32 value);
 void SaveMessageDraw(s32 value);
 void FadeGet(f32 *sin, f32 *cos);
 
+/* one frame of opening the menu (or the save card screen); 1 when it is open */
 s32 MenuOpenStep(void) {
     f32 sin;
     f32 cos;
@@ -130,7 +127,7 @@ s32 MenuOpenStep(void) {
                 p += 0x5004;
                 gMcMountArea = p;
             }
-            SaveCardOpen(gMenuState.unkC8);
+            SaveCardOpen(gMenuState.card.port);
             gMenuPartyChanges = 0;
         }
         (*(s32 (**)(void *, s32, s32))memsetSlot)(&gMenuState, 0, 0xC0);

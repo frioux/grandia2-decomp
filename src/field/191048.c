@@ -66,6 +66,7 @@ extern s32 gFieldProgramArg;
 
 void ScriptVarClear(s8 which);
 
+/* forgets the last map's script variables and message position */
 void MsgMapReset(void) {
     s32 i;
 
@@ -101,6 +102,7 @@ void MsgSystemReset(void);
 void ScriptVarsBind(void) {
     s32 i;
 
+    /* offsets into the save data */
     gScriptVars = gSaveData + 0x424;
     gSaveTimeOfDayPtr = gSaveData + 0x42A;
     gScriptVarBlock32 = gSaveData + 0x544;

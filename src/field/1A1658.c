@@ -6,7 +6,7 @@ extern s32 gMenuReadRequests[9];
 extern u8 *gMenuCardIcons;
 
 void *FieldHeapAlloc(s32 size);
-s32 FieldReadStart(s32 file, s32 part, void *(*alloc)(s32));
+u8 FieldReadStart(s32 file, s32 part, void *(*alloc)(s32));
 s32 FieldReadState(s32 request);
 s32 FieldReadSectors(s32 request);
 void *FieldReadData(s32 request);

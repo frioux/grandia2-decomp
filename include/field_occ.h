@@ -212,16 +212,18 @@ typedef struct OccChrMove {
 } OccChrMove;
 
 typedef struct OccFogFade {
-    u8 rgb[3];
-    u8 pad3;
-    s16 color[3];
+    s32 color;
+    s16 to[3];
     s16 time;
-    s16 unkC;
-    u8 padE[2];
-    f32 to[4];
-    f32 colorDelta[3];
-    f32 delta[4];
-    f32 from[4];
+    u16 haze;
+    s16 unkE;
+    f32 range[2];
+    f32 z[2];
+    f32 colorStep[3];
+    f32 rangeStep[2];
+    f32 zStep[2];
+    f32 rangeFrom[2];
+    f32 zFrom[2];
     s16 colorFrom[3];
     s16 count;
     s16 mode;
@@ -451,7 +453,9 @@ typedef struct OccMove {
 typedef struct OccFrameAnim {
     s16 id;
     u16 delay;
-    u8 pad4[0xC];
+    s32 texture;            /* the texture swapped; its frames follow it */
+    s32 count;
+    s32 start;
     s32 loop;               /* the frame it goes back to */
     s32 end;
     s32 frame;

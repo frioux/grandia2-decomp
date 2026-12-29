@@ -52,7 +52,7 @@ extern s32 MenuDrawNumber(s32 value, f32 pri, NJS_SPRITE *sprite, s32 arg2, u8 d
 extern void MenuDrawNumberEx(NJS_SPRITE *sprite, Number *number);
 
 /* one of a member's skills: name, icon, level, cost and what the next level costs */
-void func_001BA488(RowPos *pos, s32 member, s32 slot) {
+void MenuDrawMemberSkillRow(RowPos *pos, s32 member, s32 slot) {
     NJS_SPRITE sprite;
     Number number;
     Row *row = gMemberSkillTable;

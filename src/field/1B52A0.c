@@ -53,7 +53,7 @@ extern void MenuDrawCell(NJS_TEXANIM *tanim, s32 n, f32 x, f32 y);
 extern void MenuDrawScreenIcon(s32 n, f32 x, f32 y);
 extern void func_001BBDF8(s32 n, f32 x, f32 y);
 extern void MenuDrawHighlightBar(f32 x, f32 y, s32 width, s32 height);
-extern void func_001BC248(Gradient *gradient);
+extern void MenuDrawGradientBox(Gradient *gradient);
 extern void DrawTriangle2DScaled(NJS_POINT2COL *poly, s32 n, f32 pri, u32 attr);
 extern void MenuDrawNumber(s32 value, NJS_SPRITE *sprite, f32 pri, s32 arg2, u8 digits);
 extern void MenuDrawWindow(MenuWindow *window, s32 style);
@@ -178,7 +178,7 @@ void MenuCardDrawWindows(void) {
             gauge.color[1] = 0x80800000;
             gauge.color[2] = 0x80804000;
             gauge.color[3] = 0x80804000;
-            func_001BC248(&gauge);
+            MenuDrawGradientBox(&gauge);
             sprite.p.x = windows.window[0].x + 336.0f + 144.0f;
             sprite.p.y = windows.window[0].y + 312.0f - 4.0f;
             sprite.tlist = &gMenuTexList;

@@ -260,18 +260,18 @@ void MsgNextSpeaker(u8 kind);
 void MsgPlayChannelSound(s32 channel, s16 sound, s32 volume);
 void MsgPortraitSet(u8 face, u8 side);
 void MsgCodeWinNotice(void);
-void SaveCountAdd(s16 index);
-void SaveCountRemove(s16 index);
-void SaveCountTest(s16 index);
-void SaveWordToVar(void);
+void SaveItemAdd(s16 index);
+void SaveItemRemove(s16 index);
+void SaveItemTest(s16 index);
+void SaveGoldToVar(void);
 u8 *EvtScnrOpFlag(u8 *p);
 u32 ScriptVarRead(u8 width, u16 offset);
 void ScriptVarWrite(u8 width, u16 offset, u32 value);
 void ScriptVarClear(s8 arg);
 u8 *EvtScnrOpVar(u8 *p, s32 width);
 void EvtScnrFlagSet(s32 flag, s32 value);
-void SaveWordAdd(s32 arg);
-void SaveWordSub(s32 arg);
+void SaveGoldAdd(s32 arg);
+void SaveGoldSub(s32 arg);
 void MsgChoiceBegin(void);
 void MsgPageEnd(void);
 void MsgTextClear(s32 arg);
@@ -641,15 +641,15 @@ void MsgRunCommands(void) {
                 gMsgCursor = EvtScnrReadU16(gMsgCursor, &w[0]);
                 switch (b[0]) {
                 case 0:
-                    SaveCountTest(w[0]);
+                    SaveItemTest(w[0]);
                     break;
                 case 1:
-                    SaveCountAdd(w[0]);
+                    SaveItemAdd(w[0]);
                     break;
                 case 2:
                     break;
                 case 3:
-                    SaveCountRemove(w[0]);
+                    SaveItemRemove(w[0]);
                     break;
             }
                 break;
@@ -661,13 +661,13 @@ void MsgRunCommands(void) {
                 gMsgCursor = EvtScnrReadU32(gMsgCursor, value);
                 switch (b[0]) {
                 case 0:
-                    SaveWordToVar();
+                    SaveGoldToVar();
                     break;
                 case 1:
-                    SaveWordAdd(value[0]);
+                    SaveGoldAdd(value[0]);
                     break;
                 case 2:
-                    SaveWordSub(value[0]);
+                    SaveGoldSub(value[0]);
                     break;
             }
                 break;

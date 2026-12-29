@@ -156,11 +156,11 @@ void DebugEffectPage(void) {
     fadeG = (fadeColor >> 8) & 0xFF;
     fadeB = fadeColor & 0xFF;
     fog = FogIsOn();
-    if (gFieldPad->held & 0x200) {
-        if (gFieldPad->pressed & 0x10) {
+    if (gFieldPad->held & PAD_Y) {
+        if (gFieldPad->pressed & PAD_UP) {
             sEffectCursor--;
         }
-        if (gFieldPad->pressed & 0x20) {
+        if (gFieldPad->pressed & PAD_DOWN) {
             sEffectCursor++;
         }
         if (sEffectCursor >= EFFECT_LINES) {
@@ -174,10 +174,10 @@ void DebugEffectPage(void) {
             u32 held = gFieldPad->held;
 
             sEffectCursorLine = 1;
-            if (held & 0x40) {
+            if (held & PAD_LEFT) {
                 fadeR--;
             }
-            if (held & 0x80) {
+            if (held & PAD_RIGHT) {
                 fadeR++;
             }
             if (fadeR < 0) {
@@ -192,10 +192,10 @@ void DebugEffectPage(void) {
             u32 held = gFieldPad->held;
 
             sEffectCursorLine = 2;
-            if (held & 0x40) {
+            if (held & PAD_LEFT) {
                 fadeG--;
             }
-            if (held & 0x80) {
+            if (held & PAD_RIGHT) {
                 fadeG++;
             }
             if (fadeG < 0) {
@@ -210,10 +210,10 @@ void DebugEffectPage(void) {
             u32 held = gFieldPad->held;
 
             sEffectCursorLine = 3;
-            if (held & 0x40) {
+            if (held & PAD_LEFT) {
                 fadeB--;
             }
-            if (held & 0x80) {
+            if (held & PAD_RIGHT) {
                 fadeB++;
             }
             if (fadeB < 0) {
@@ -228,10 +228,10 @@ void DebugEffectPage(void) {
             u32 held = gFieldPad->held;
 
             sEffectCursorLine = 4;
-            if (held & 0x40) {
+            if (held & PAD_LEFT) {
                 fadeRate -= 0.01f;
             }
-            if (held & 0x80) {
+            if (held & PAD_RIGHT) {
                 fadeRate += 0.01f;
             }
             if (fadeRate < 0.0f) {
@@ -246,10 +246,10 @@ void DebugEffectPage(void) {
             u32 held = gFieldPad->held;
 
             sEffectCursorLine = 6;
-            if (held & 0x40) {
+            if (held & PAD_LEFT) {
                 backR--;
             }
-            if (held & 0x80) {
+            if (held & PAD_RIGHT) {
                 backR++;
             }
             if (backR < 0) {
@@ -264,10 +264,10 @@ void DebugEffectPage(void) {
             u32 held = gFieldPad->held;
 
             sEffectCursorLine = 7;
-            if (held & 0x40) {
+            if (held & PAD_LEFT) {
                 backG--;
             }
-            if (held & 0x80) {
+            if (held & PAD_RIGHT) {
                 backG++;
             }
             if (backG < 0) {
@@ -282,10 +282,10 @@ void DebugEffectPage(void) {
             u32 held = gFieldPad->held;
 
             sEffectCursorLine = 8;
-            if (held & 0x40) {
+            if (held & PAD_LEFT) {
                 backB--;
             }
-            if (held & 0x80) {
+            if (held & PAD_RIGHT) {
                 backB++;
             }
             if (backB < 0) {
@@ -298,7 +298,7 @@ void DebugEffectPage(void) {
         }
         case 7:
             sEffectCursorLine = 9;
-            if (gFieldPad->pressed & 0xC0) {
+            if (gFieldPad->pressed & (PAD_LEFT | PAD_RIGHT)) {
                 if (FogIsOn()) {
                     FogOff();
                     fog = 0;
@@ -312,10 +312,10 @@ void DebugEffectPage(void) {
             u32 held = gFieldPad->held;
 
             sEffectCursorLine = 10;
-            if (held & 0x40) {
+            if (held & PAD_LEFT) {
                 fogNear -= fabsf(fogNear * 0.02f);
             }
-            if (held & 0x80) {
+            if (held & PAD_RIGHT) {
                 fogNear += fabsf(fogNear * 0.02f);
             }
             break;
@@ -324,10 +324,10 @@ void DebugEffectPage(void) {
             u32 held = gFieldPad->held;
 
             sEffectCursorLine = 11;
-            if (held & 0x40) {
+            if (held & PAD_LEFT) {
                 fogNearStep -= 0.01;
             }
-            if (held & 0x80) {
+            if (held & PAD_RIGHT) {
                 fogNearStep += 0.01;
             }
             if (fogNearStep < 0.0f) {
@@ -339,10 +339,10 @@ void DebugEffectPage(void) {
             u32 held = gFieldPad->held;
 
             sEffectCursorLine = 12;
-            if (held & 0x40) {
+            if (held & PAD_LEFT) {
                 fogFar -= fabsf(fogFar * 0.02f);
             }
-            if (held & 0x80) {
+            if (held & PAD_RIGHT) {
                 fogFar += fabsf(fogFar * 0.02f);
             }
             break;
@@ -351,10 +351,10 @@ void DebugEffectPage(void) {
             u32 held = gFieldPad->held;
 
             sEffectCursorLine = 13;
-            if (held & 0x40) {
+            if (held & PAD_LEFT) {
                 fogFarStep -= 0.01;
             }
-            if (held & 0x80) {
+            if (held & PAD_RIGHT) {
                 fogFarStep += 0.01;
             }
             if (fogFarStep < 0.0f) {
@@ -366,10 +366,10 @@ void DebugEffectPage(void) {
             u32 held = gFieldPad->held;
 
             sEffectCursorLine = 14;
-            if (held & 0x40) {
+            if (held & PAD_LEFT) {
                 fogR--;
             }
-            if (held & 0x80) {
+            if (held & PAD_RIGHT) {
                 fogR++;
             }
             if (fogR < 0) {
@@ -384,10 +384,10 @@ void DebugEffectPage(void) {
             u32 held = gFieldPad->held;
 
             sEffectCursorLine = 15;
-            if (held & 0x40) {
+            if (held & PAD_LEFT) {
                 fogG--;
             }
-            if (held & 0x80) {
+            if (held & PAD_RIGHT) {
                 fogG++;
             }
             if (fogG < 0) {
@@ -402,10 +402,10 @@ void DebugEffectPage(void) {
             u32 held = gFieldPad->held;
 
             sEffectCursorLine = 16;
-            if (held & 0x40) {
+            if (held & PAD_LEFT) {
                 fogB--;
             }
-            if (held & 0x80) {
+            if (held & PAD_RIGHT) {
                 fogB++;
             }
             if (fogB < 0) {
@@ -418,7 +418,7 @@ void DebugEffectPage(void) {
         }
         case 15:
             sEffectCursorLine = 17;
-            if (gFieldPad->pressed & 0xC0) {
+            if (gFieldPad->pressed & (PAD_LEFT | PAD_RIGHT)) {
                 wipe->step = 0;
                 wipe->unk4 = 0;
                 wipe->on = ~wipe->on & 1;
@@ -426,10 +426,10 @@ void DebugEffectPage(void) {
             break;
         case 16:
             sEffectCursorLine = 18;
-            if (gFieldPad->pressed & 0x40) {
+            if (gFieldPad->pressed & PAD_LEFT) {
                 wipe->type--;
             }
-            if (gFieldPad->pressed & 0x80) {
+            if (gFieldPad->pressed & PAD_RIGHT) {
                 wipe->type++;
             }
             if (wipe->type < 0) {
@@ -438,10 +438,10 @@ void DebugEffectPage(void) {
             break;
         case 17:
             sEffectCursorLine = 19;
-            if (gFieldPad->pressed & 0x40) {
+            if (gFieldPad->pressed & PAD_LEFT) {
                 wipe->subType--;
             }
-            if (gFieldPad->pressed & 0x80) {
+            if (gFieldPad->pressed & PAD_RIGHT) {
                 wipe->subType++;
             }
             if (wipe->subType < 0) {
@@ -450,7 +450,7 @@ void DebugEffectPage(void) {
             break;
         case 18:
             sEffectCursorLine = 20;
-            if (gFieldPad->pressed & 0xC0) {
+            if (gFieldPad->pressed & (PAD_LEFT | PAD_RIGHT)) {
                 wipe->step = 0;
                 wipe->unk4 = 0;
                 wipe->in = ~wipe->in & 1;

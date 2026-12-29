@@ -20,13 +20,21 @@ typedef struct FldMoveCmdK4 {
     s16 e;
 } FldMoveCmdK4;
 
+typedef struct FldMoveCmdFade {
+    struct Part *part;
+    s32 color;
+    f32 from;
+    f32 to;
+    s16 time;
+} FldMoveCmdFade;
+
 typedef struct FldMoveCmd {
     s16 id;                     /* handed out in turn by FldMoveCmdAlloc */
     s8 kind;                    /* 0 moves an object, 1-4 are global */
     s8 type;                    /* for objects 2 moves to, 3 moves at a velocity */
     s8 state;                   /* 0 new, 2 cancelled, 3 finished */
     u8 flags;                   /* 0x10 and 0x20 for the caller's 1 and 2 */
-    s16 unk6;
+    s16 frame;                  /* counted by the updates that need it */
     u8 pad8[4];
     union {
         FldMoveCmdMove move;
@@ -43,6 +51,7 @@ typedef struct FldMoveCmd {
             s16 d;
         } f;
         FldMoveCmdK4 k4;
+        FldMoveCmdFade fade;
     } u;
     u8 pad20[4];
     struct FldMoveCmd *next;

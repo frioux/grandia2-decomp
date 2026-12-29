@@ -26,11 +26,11 @@ extern f32 CamTurnSpeedGet(void);
 void DebugPeripheralPage(void) {
     f32 value;
 
-    if (gFieldPad->held & 0x200) {
-        if (gFieldPad->pressed & 0x10) {
+    if (gFieldPad->held & PAD_Y) {
+        if (gFieldPad->pressed & PAD_UP) {
             gDebugPeripheralCursor -= 1;
         }
-        if (gFieldPad->pressed & 0x20) {
+        if (gFieldPad->pressed & PAD_DOWN) {
             gDebugPeripheralCursor += 1;
         }
         if (gDebugPeripheralCursor >= 3) {
@@ -43,10 +43,10 @@ void DebugPeripheralPage(void) {
         case 0:
             gDebugPeripheralCursorLine = 0;
             gDebugPeripheralRunMode = gFieldRunMode;
-            if (gFieldPad->pressed & 0x40) {
+            if (gFieldPad->pressed & PAD_LEFT) {
                 gDebugPeripheralRunMode -= 1;
             }
-            if (gFieldPad->pressed & 0x80) {
+            if (gFieldPad->pressed & PAD_RIGHT) {
                 gDebugPeripheralRunMode += 1;
             }
             if (gDebugPeripheralRunMode < 0) {
@@ -60,10 +60,10 @@ void DebugPeripheralPage(void) {
         case 1:
             gDebugPeripheralCursorLine = gDebugPeripheralCursor;
             value = CamTurnSpeedGet();
-            if (gFieldPad->pressed & 0x40) {
+            if (gFieldPad->pressed & PAD_LEFT) {
                 value -= 0.1f;
             }
-            if (gFieldPad->pressed & 0x80) {
+            if (gFieldPad->pressed & PAD_RIGHT) {
                 value += 0.1f;
             }
             CamTurnSpeedSet(value);
@@ -71,10 +71,10 @@ void DebugPeripheralPage(void) {
         case 2:
             gDebugPeripheralCursorLine = gDebugPeripheralCursor;
             value = CamTiltFramesGet();
-            if (gFieldPad->pressed & 0x40) {
+            if (gFieldPad->pressed & PAD_LEFT) {
                 value -= 1.0f;
             }
-            if (gFieldPad->pressed & 0x80) {
+            if (gFieldPad->pressed & PAD_RIGHT) {
                 value += 1.0f;
             }
             CamTiltFramesSet(value);

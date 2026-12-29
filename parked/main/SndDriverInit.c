@@ -1,5 +1,5 @@
+/* score 60: the load of the scale comes before the read of the header on the disc. */
 #include "common.h"
-/* score 315: the sound driver start; a table address order and the final stores are scheduled differently. */
 /* G: 8 */
 
 typedef struct  {
@@ -15,9 +15,9 @@ typedef struct  {
     s32 index;
     s32 text;
 } Header;
-typedef struct  {
-    s32 a;
-    s32 b;
+typedef struct {
+    f32 a;
+    f32 b;
     f32 c;
 } Fade;
 extern f32 D_00401700;
@@ -38,7 +38,7 @@ extern s32 sndFadeInStep[];
 extern s32 sndFadeOutRate[];
 extern char D_003F4EB8[];
 extern char D_003F4EE8[];
-extern s32 sndListenerPos[];
+extern f32 sndListenerPos[];
 extern Fade sndListenerDir;
 extern u32 sdStzIndex[];
 
@@ -109,12 +109,12 @@ s32 SndDriverInit(Header *header) {
     if ((fsReadFile(D_003F4EE8, sdStzIndex) < 0) || (fsFind(D_003F4EB8, &info) < 0)) {
         return -1;
     }
-    sndListenerPos[2] = 0;
-    sndListenerPos[1] = 0;
+    sndListenerPos[1] = 0.0f;
+    sndListenerPos[0] = 0.0f;
     D_004018EC = info.lsn;
-    sndListenerDir.a = 0;
-    sndListenerPos[0] = 0;
-    sndListenerDir.b = 0;
+    sndListenerPos[2] = 0.0f;
+    sndListenerDir.b = 0.0f;
+    sndListenerDir.a = 0.0f;
     sndListenerDir.c = 1.0f;
     SndPcmMonitorOff();
     sndInitDone = 1;

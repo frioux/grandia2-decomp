@@ -59,3 +59,36 @@ s32 pvpConv(void *src, u16 format, u16 count, u32 *out) {
     }
     return 1;
 }
+
+extern u32 pvrSwizzle4BlockTable[];
+
+s32 pvrSwizzle4Block(u8 *src, u8 *dst) {
+    u32 i, j, k;
+    u32 pos, o = 0;
+    u32 e;
+    s32 v, out;
+
+    for (i = 0; i < 4; i++) {
+        pos = (i & 1) << 7;
+        for (j = 0; j < 0x10; j++) {
+            for (k = 0; k < 4; k++) {
+                e = pvrSwizzle4BlockTable[pos++];
+                if (e & 1) {
+                    v = src[e >> 1] >> 4;
+                } else {
+                    v = src[e >> 1] & 0xF;
+                }
+                out = v;
+                e = pvrSwizzle4BlockTable[pos++];
+                if (e & 1) {
+                    v = src[e >> 1] & 0xF0;
+                } else {
+                    v = (src[e >> 1] & 0xF) << 4;
+                }
+                dst[o++] = out | v;
+            }
+        }
+        src += 0x40;
+    }
+    return 0;
+}

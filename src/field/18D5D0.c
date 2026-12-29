@@ -12,22 +12,22 @@ extern char gDebugEditCursorMark[];
 void CamScriptEditArg(void) {
     s32 step = 0;
 
-    if (gFieldPad->held & 0x200) {
-        if (gFieldPad->pressed & 0x10) {
+    if (gFieldPad->held & PAD_Y) {
+        if (gFieldPad->pressed & PAD_UP) {
             gDebugCamScriptArg -= 1;
             if (gDebugCamScriptArg < 0) {
                 gDebugCamScriptArg = gDebugCamScriptArgCount - 1;
             }
-        } else if (gFieldPad->pressed & 0x20) {
+        } else if (gFieldPad->pressed & PAD_DOWN) {
             gDebugCamScriptArg += 1;
             if (gDebugCamScriptArgCount - 1 < gDebugCamScriptArg) {
                 gDebugCamScriptArg = 0;
             }
-        } else if (gFieldPad->pressed & 0x80) {
+        } else if (gFieldPad->pressed & PAD_RIGHT) {
             step = 1;
-        } else if (gFieldPad->pressed & 0x40) {
+        } else if (gFieldPad->pressed & PAD_LEFT) {
             step = -1;
-        } else if (gFieldPad->pressed & 2) {
+        } else if (gFieldPad->pressed & PAD_B) {
             gDebugCamScriptMode = 1;
         }
         if (step != 0) {

@@ -1,6 +1,8 @@
 #include "common.h"
+#include "ninja.h"
 #include "field_light.h"
 #include "field_debug.h"
+#include "field_party.h"
 #include "slots.h"
 
 void LightGetPositionXYZ(FieldLight *light, f32 *x, f32 *y, f32 *z) {
@@ -17,34 +19,10 @@ void LightOff(FieldLight *light) {
     light->flags &= ~1;
 }
 
-typedef struct {
-    f32 x;
-    f32 y;
-    f32 z;
-} Vec3;
-
-typedef struct {
-    u8 pad0[8];
-    Vec3 pos;
-} Model;
-
-typedef struct {
-    u8 pad0[0x24];
-    Model *model;
-} Member;
-
-typedef struct {
-    u8 pad0[3];
-    u8 flags;
-    Vec3 pos;
-    u8 pad10[0x2C];
-    f32 scale;
-} Light;
-
 extern s32 gDebugLightTextureLoaded;
 extern s32 gDebugLightCursor;
 extern char gDebugLightTexList[];
-extern Vec3 gDebugLightSprite[];
+extern NJS_VECTOR gDebugLightSprite[];
 extern char gDebugLightTexNames[];
 extern f32 gDebugLightOffsetX;
 extern f32 gDebugLightOffsetY;
@@ -60,24 +38,23 @@ extern f32 gDebugLightScaleSpeed;
 extern f32 gDebugLightColorSpeed;
 extern f32 gDebugLightPhase;
 
-Member *PartyMemberGet(s32 index);
-Light *FldPointLightGet(s32 type);
-void LightSetColor(Light *light, f32 x, f32 y, f32 z);
+FieldLight *FldPointLightGet(s32 type);
+void LightSetColor(FieldLight *light, f32 r, f32 g, f32 b);
 
-
+/* circle a test light about the leader, its values tuned with the pad */
 void DebugLightTestPage(void) {
-    Vec3 pos;
-    Model *model;
-    Light *light;
-    f32 x;
-    f32 y;
+    NJS_VECTOR pos;
+    FieldActorModel *model;
+    FieldLight *light;
+    f32 r;
+    f32 g;
     f32 z;
 
-    if (gFieldPad->held & 0x200) {
-        if (gFieldPad->pressed & 0x10) {
+    if (gFieldPad->held & PAD_Y) {
+        if (gFieldPad->pressed & PAD_UP) {
             gDebugLightCursor--;
         }
-        if (gFieldPad->pressed & 0x20) {
+        if (gFieldPad->pressed & PAD_DOWN) {
             gDebugLightCursor++;
         }
         if (gDebugLightCursor >= 16) {
@@ -105,101 +82,101 @@ void DebugLightTestPage(void) {
         gDebugLightScaleSpeed = 0.0f;
         gDebugLightColorSpeed = 0.0f;
     }
-    if (gFieldPad->held & 0x200) {
+    if (gFieldPad->held & PAD_Y) {
         switch (gDebugLightCursor) {
         case 0:
-            if (gFieldPad->held & 0x40) {
+            if (gFieldPad->held & PAD_LEFT) {
                 gDebugLightOffsetX -= 10.0f;
             }
-            if (gFieldPad->held & 0x80) {
+            if (gFieldPad->held & PAD_RIGHT) {
                 gDebugLightOffsetX += 10.0f;
             }
             break;
         case 1:
-            if (gFieldPad->held & 0x40) {
+            if (gFieldPad->held & PAD_LEFT) {
                 gDebugLightOffsetY -= 10.0f;
             }
-            if (gFieldPad->held & 0x80) {
+            if (gFieldPad->held & PAD_RIGHT) {
                 gDebugLightOffsetY += 10.0f;
             }
             break;
         case 2:
-            if (gFieldPad->held & 0x40) {
+            if (gFieldPad->held & PAD_LEFT) {
                 gDebugLightOffsetZ -= 10.0f;
             }
-            if (gFieldPad->held & 0x80) {
+            if (gFieldPad->held & PAD_RIGHT) {
                 gDebugLightOffsetZ += 10.0f;
             }
             break;
         case 3:
-            if (gFieldPad->held & 0x40) {
+            if (gFieldPad->held & PAD_LEFT) {
                 gDebugLightRadiusX -= 10.0f;
             }
-            if (gFieldPad->held & 0x80) {
+            if (gFieldPad->held & PAD_RIGHT) {
                 gDebugLightRadiusX += 10.0f;
             }
             break;
         case 4:
-            if (gFieldPad->held & 0x40) {
+            if (gFieldPad->held & PAD_LEFT) {
                 gDebugLightRadiusZ -= 10.0f;
             }
-            if (gFieldPad->held & 0x80) {
+            if (gFieldPad->held & PAD_RIGHT) {
                 gDebugLightRadiusZ += 10.0f;
             }
             break;
         case 5:
-            if (gFieldPad->held & 0x40) {
+            if (gFieldPad->held & PAD_LEFT) {
                 gDebugLightRadiusY -= 1.0f;
             }
-            if (gFieldPad->held & 0x80) {
+            if (gFieldPad->held & PAD_RIGHT) {
                 gDebugLightRadiusY += 1.0f;
             }
             break;
         case 6:
-            if (gFieldPad->pressed & 0x40) {
+            if (gFieldPad->pressed & PAD_LEFT) {
                 gDebugLightOrbitSpeed -= 1.0f;
             }
-            if (gFieldPad->pressed & 0x80) {
+            if (gFieldPad->pressed & PAD_RIGHT) {
                 gDebugLightOrbitSpeed += 1.0f;
             }
             break;
         case 7:
-            if (gFieldPad->held & 0x40) {
+            if (gFieldPad->held & PAD_LEFT) {
                 gDebugLightBobSpeed -= 1.0f;
             }
-            if (gFieldPad->held & 0x80) {
+            if (gFieldPad->held & PAD_RIGHT) {
                 gDebugLightBobSpeed += 1.0f;
             }
             break;
         case 8:
-            if (gFieldPad->pressed & 0x40) {
+            if (gFieldPad->pressed & PAD_LEFT) {
                 gDebugLightScaleAmount -= 0.1f;
             }
-            if (gFieldPad->pressed & 0x80) {
+            if (gFieldPad->pressed & PAD_RIGHT) {
                 gDebugLightScaleAmount += 0.1f;
             }
             break;
         case 9:
-            if (gFieldPad->pressed & 0x40) {
+            if (gFieldPad->pressed & PAD_LEFT) {
                 gDebugLightScaleSpeed -= 0.1f;
             }
-            if (gFieldPad->pressed & 0x80) {
+            if (gFieldPad->pressed & PAD_RIGHT) {
                 gDebugLightScaleSpeed += 0.1f;
             }
             break;
         case 10:
-            if (gFieldPad->pressed & 0x40) {
+            if (gFieldPad->pressed & PAD_LEFT) {
                 gDebugLightColorAmount -= 0.1f;
             }
-            if (gFieldPad->pressed & 0x80) {
+            if (gFieldPad->pressed & PAD_RIGHT) {
                 gDebugLightColorAmount += 0.1f;
             }
             break;
         case 11:
-            if (gFieldPad->pressed & 0x40) {
+            if (gFieldPad->pressed & PAD_LEFT) {
                 gDebugLightColorSpeed -= 0.1f;
             }
-            if (gFieldPad->pressed & 0x80) {
+            if (gFieldPad->pressed & PAD_RIGHT) {
                 gDebugLightColorSpeed += 0.1f;
             }
             break;
@@ -210,19 +187,19 @@ void DebugLightTestPage(void) {
         gDebugLightPhase = 0.0f;
     }
     model = PartyMemberGet(0)->model;
-    pos.x = model->pos.x + gDebugLightOffsetX + gDebugLightRadiusX * cosf(gDebugLightPhase * gDebugLightOrbitSpeed);
-    pos.z = model->pos.z + gDebugLightOffsetZ + gDebugLightRadiusZ * sinf(gDebugLightPhase * gDebugLightOrbitSpeed);
-    pos.y = model->pos.y + gDebugLightOffsetY + gDebugLightRadiusY * sinf(gDebugLightPhase * gDebugLightBobSpeed);
+    pos.x = model->pos[0] + gDebugLightOffsetX + gDebugLightRadiusX * cosf(gDebugLightPhase * gDebugLightOrbitSpeed);
+    pos.z = model->pos[2] + gDebugLightOffsetZ + gDebugLightRadiusZ * sinf(gDebugLightPhase * gDebugLightOrbitSpeed);
+    pos.y = model->pos[1] + gDebugLightOffsetY + gDebugLightRadiusY * sinf(gDebugLightPhase * gDebugLightBobSpeed);
     light = FldPointLightGet(3);
     light->flags |= 1;
-    light->scale = sinf(gDebugLightScaleAmount * gDebugLightScaleSpeed) + 1.0f;
-    light->pos.x = pos.x;
-    light->pos.y = pos.y;
-    light->pos.z = pos.z;
-    x = gDebugLightColorAmount * sinf(gDebugLightPhase * gDebugLightColorSpeed) + 1.0f;
-    y = gDebugLightColorAmount * cosf(gDebugLightPhase * gDebugLightColorSpeed) + 1.0f;
+    light->intensity[0] = sinf(gDebugLightScaleAmount * gDebugLightScaleSpeed) + 1.0f;
+    light->pos[0] = pos.x;
+    light->pos[1] = pos.y;
+    light->pos[2] = pos.z;
+    r = gDebugLightColorAmount * sinf(gDebugLightPhase * gDebugLightColorSpeed) + 1.0f;
+    g = gDebugLightColorAmount * cosf(gDebugLightPhase * gDebugLightColorSpeed) + 1.0f;
     z = sinf(gDebugLightPhase * gDebugLightColorSpeed);
-    LightSetColor(light, x, y, gDebugLightColorAmount * (z - cosf(gDebugLightPhase * gDebugLightColorSpeed)) + 1.0f);
+    LightSetColor(light, r, g, gDebugLightColorAmount * (z - cosf(gDebugLightPhase * gDebugLightColorSpeed)) + 1.0f);
     (*(void (**)(char *))njSetTextureSlot)(gDebugLightTexList);
     njSetTextureNum(0);
     gDebugLightSprite[0].x = pos.x;
@@ -230,10 +207,10 @@ void DebugLightTestPage(void) {
     gDebugLightSprite[0].z = pos.z;
     njColorBlendingMode(0, 8);
     njColorBlendingMode(1, 10);
-    (*(void (**)(Vec3 *, s32, s32))njDrawSprite3DSlot)(gDebugLightSprite, 0, 0x30);
+    (*(void (**)(NJS_VECTOR *, s32, s32))njDrawSprite3DSlot)(gDebugLightSprite, 0, 0x30);
     njColorBlendingMode(0, 8);
     njColorBlendingMode(1, 1);
-    if (!(gFieldPad->held & 0x400)) {
+    if (!(gFieldPad->held & PAD_X)) {
         DebugPuts((gDebugLightCursor + 5) | 0x10000, STR_0023BD78);
         DebugPrintf(0x20005, STR_0023BD80, gDebugLightOffsetX);
         DebugPrintf(0x20006, STR_0023BD90, gDebugLightOffsetY);

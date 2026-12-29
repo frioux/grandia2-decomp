@@ -1,10 +1,12 @@
 #include "common.h"
 #include "field_debug.h"
+#include "field_party.h"
 #include "slots.h"
 
 extern char gDebugLoadDirectory[];
 extern char gDebugLoadReturnDirectory[];
 
+/* reads a whole file of the debug directory into new memory */
 s32 DebugLoadFile(char *name) {
     s32 info[4];
     s32 file;
@@ -47,14 +49,28 @@ s32 DebugLoadFileB(char *name) {
     return data;
 }
 
+/* the Ninja library's screen */
 typedef struct {
-    f32 f[5];
+    f32 dist;
+    f32 w;
+    f32 h;
+    f32 cx;
+    f32 cy;
 } DebugScreen;
+
+/* bits of the display mode */
+#define DISPLAY_VGA 0x3
+#define DISPLAY_SCAN 0xC
+#define DISPLAY_INTERLACE 0x4
+#define DISPLAY_NI_TYPE_A 0x8
+#define DISPLAY_WIDTH_640 0x10
+#define DISPLAY_HEIGHT_480 0x20
+#define DISPLAY_ANTIALIAS 0x10000
 
 typedef struct {
     u32 flags;
     DebugScreen screen;
-    s32 unk18[5];
+    s32 pad18[5];
     f32 aspect;
 } DebugDisplay;
 
@@ -63,16 +79,6 @@ typedef struct {
     DebugScreen screen;
     f32 aspect;
 } DebugDisplayMode;
-
-typedef struct {
-    u8 pad0[0x64];
-    s32 unk64;
-} Model;
-
-typedef struct {
-    u8 pad0[0x24];
-    Model *model;
-} Member;
 
 extern DebugDisplayMode gDebugDisplayModes[22];
 extern s32 gDebugDisplayCursor;
@@ -90,23 +96,23 @@ extern s32 gDebugDisplayBit4;
 extern s32 gDebugDisplayBit5;
 extern s32 gDebugDisplayBit16;
 
-Member *PartyMemberGet(s32 index);
 s32 MenuTextReset(void);
 void MapModelLoadTextures(void);
 void FldObjLoadTextures(void);
 void CamApply(u8 *state);
 
+/* the DISPLAY MODE page: picks a video mode and restarts the display with it */
 void DebugDisplayModePage(void) {
     DebugScreen screen = gFieldDisplay.screen;
     f32 aspect = gFieldDisplay.aspect;
     s32 i;
 
-    if (!(gFieldPad->held & 0x20008)) {
-      if (gFieldPad->held & 0x200) {
-        if (gFieldPad->pressed & 0x20) {
+    if (!(gFieldPad->held & (PAD_START | PAD_TRIGGER_L))) {
+      if (gFieldPad->held & PAD_Y) {
+        if (gFieldPad->pressed & PAD_DOWN) {
             gDebugDisplayCursor++;
         }
-        if (gFieldPad->pressed & 0x10) {
+        if (gFieldPad->pressed & PAD_UP) {
             gDebugDisplayCursor--;
         }
         if (gDebugDisplayCursor >= 8) {
@@ -117,57 +123,57 @@ void DebugDisplayModePage(void) {
         }
         switch (gDebugDisplayCursor) {
         case 0:
-            gDebugDisplayBits01 = gDebugDisplayFlags & 3;
-            if (gFieldPad->pressed & 0x40) {
+            gDebugDisplayBits01 = gDebugDisplayFlags & DISPLAY_VGA;
+            if (gFieldPad->pressed & PAD_LEFT) {
                 if (--gDebugDisplayBits01 < 0) {
                     gDebugDisplayBits01 = 1;
                 }
             }
-            if (gFieldPad->pressed & 0x80) {
+            if (gFieldPad->pressed & PAD_RIGHT) {
                 if (++gDebugDisplayBits01 >= 2) {
                     gDebugDisplayBits01 = 0;
                 }
             }
             switch (gDebugDisplayBits01) {
             case 0:
-                gDebugDisplayFlags &= ~3;
+                gDebugDisplayFlags &= ~DISPLAY_VGA;
                 break;
             case 1:
-                gDebugDisplayFlags = (gDebugDisplayFlags & ~3) | 1;
+                gDebugDisplayFlags = (gDebugDisplayFlags & ~DISPLAY_VGA) | 1;
                 break;
             }
             break;
         case 1:
-            gDebugDisplayBits23 = (gDebugDisplayFlags & 0xC) >> 2;
-            if (gFieldPad->pressed & 0x40) {
+            gDebugDisplayBits23 = (gDebugDisplayFlags & DISPLAY_SCAN) >> 2;
+            if (gFieldPad->pressed & PAD_LEFT) {
                 if (--gDebugDisplayBits23 < 0) {
                     gDebugDisplayBits23 = 2;
                 }
             }
-            if (gFieldPad->pressed & 0x80) {
+            if (gFieldPad->pressed & PAD_RIGHT) {
                 if (++gDebugDisplayBits23 >= 3) {
                     gDebugDisplayBits23 = 0;
                 }
             }
             switch (gDebugDisplayBits23) {
             case 0:
-                gDebugDisplayFlags &= ~0xC;
+                gDebugDisplayFlags &= ~DISPLAY_SCAN;
                 break;
             case 1:
-                gDebugDisplayFlags = (gDebugDisplayFlags & ~0xC) | 4;
+                gDebugDisplayFlags = (gDebugDisplayFlags & ~DISPLAY_SCAN) | DISPLAY_INTERLACE;
                 break;
             case 2:
-                if (gDebugDisplayFlags & 0x20) {
-                    gDebugDisplayFlags = (gDebugDisplayFlags & ~0xC) | 8;
+                if (gDebugDisplayFlags & DISPLAY_HEIGHT_480) {
+                    gDebugDisplayFlags = (gDebugDisplayFlags & ~DISPLAY_SCAN) | DISPLAY_NI_TYPE_A;
                 } else {
-                    gDebugDisplayFlags &= ~0xC;
+                    gDebugDisplayFlags &= ~DISPLAY_SCAN;
                 }
                 break;
             }
             break;
         case 2:
-            gDebugDisplayBit4 = (gDebugDisplayFlags & 0x10) >> 4;
-            if (gFieldPad->pressed & 0xC0) {
+            gDebugDisplayBit4 = (gDebugDisplayFlags & DISPLAY_WIDTH_640) >> 4;
+            if (gFieldPad->pressed & (PAD_LEFT | PAD_RIGHT)) {
                 if (gDebugDisplayBit4 == 0) {
                     gDebugDisplayBit4 = 1;
                 } else {
@@ -176,16 +182,16 @@ void DebugDisplayModePage(void) {
             }
             switch (gDebugDisplayBit4) {
             case 0:
-                gDebugDisplayFlags &= ~0x10;
+                gDebugDisplayFlags &= ~DISPLAY_WIDTH_640;
                 break;
             case 1:
-                gDebugDisplayFlags |= 0x10;
+                gDebugDisplayFlags |= DISPLAY_WIDTH_640;
                 break;
             }
             break;
         case 3:
-            gDebugDisplayBit5 = (gDebugDisplayFlags & 0x20) >> 5;
-            if (gFieldPad->pressed & 0xC0) {
+            gDebugDisplayBit5 = (gDebugDisplayFlags & DISPLAY_HEIGHT_480) >> 5;
+            if (gFieldPad->pressed & (PAD_LEFT | PAD_RIGHT)) {
                 if (gDebugDisplayBit5 == 0) {
                     gDebugDisplayBit5 = 1;
                 } else {
@@ -194,19 +200,19 @@ void DebugDisplayModePage(void) {
             }
             switch (gDebugDisplayBit5) {
             case 0:
-                gDebugDisplayFlags &= ~0x20;
-                if (gDebugDisplayFlags & 8) {
-                    gDebugDisplayFlags &= ~8;
+                gDebugDisplayFlags &= ~DISPLAY_HEIGHT_480;
+                if (gDebugDisplayFlags & DISPLAY_NI_TYPE_A) {
+                    gDebugDisplayFlags &= ~DISPLAY_NI_TYPE_A;
                 }
                 break;
             case 1:
-                gDebugDisplayFlags |= 0x20;
+                gDebugDisplayFlags |= DISPLAY_HEIGHT_480;
                 break;
             }
             break;
         case 4:
             gDebugDisplayBit16 = (gDebugDisplayFlags >> 16) & 1;
-            if (gFieldPad->pressed & 0xC0) {
+            if (gFieldPad->pressed & (PAD_LEFT | PAD_RIGHT)) {
                 if (gDebugDisplayBit16 == 0) {
                     gDebugDisplayBit16 = 1;
                 } else {
@@ -215,27 +221,27 @@ void DebugDisplayModePage(void) {
             }
             switch (gDebugDisplayBit16) {
             case 0:
-                gDebugDisplayFlags &= ~0x10000;
+                gDebugDisplayFlags &= ~DISPLAY_ANTIALIAS;
                 break;
             case 1:
-                gDebugDisplayFlags |= 0x10000;
+                gDebugDisplayFlags |= DISPLAY_ANTIALIAS;
                 break;
             }
             break;
         case 5:
-            if (gFieldPad->pressed & 0x40) {
+            if (gFieldPad->pressed & PAD_LEFT) {
                 if (--gDebugDisplayFrameCount < 0) {
                     gDebugDisplayFrameCount = 4;
                 }
             }
-            if (gFieldPad->pressed & 0x80) {
+            if (gFieldPad->pressed & PAD_RIGHT) {
                 if (++gDebugDisplayFrameCount >= 5) {
                     gDebugDisplayFrameCount = 0;
                 }
             }
             break;
         case 6:
-            if (gFieldPad->pressed & 0xC0) {
+            if (gFieldPad->pressed & (PAD_LEFT | PAD_RIGHT)) {
                 njStopDisplay();
                 func_00258FB8();
                 njReleaseTextureAll();
@@ -248,17 +254,17 @@ void DebugDisplayModePage(void) {
                 }
                 aspect = gDebugDisplayModes[i].aspect;
                 njSetAspect(1.0f, aspect);
-                screen.f[2] = gDebugDisplayModes[i].screen.f[2];
-                screen.f[1] = gDebugDisplayModes[i].screen.f[1];
-                screen.f[3] = gDebugDisplayModes[i].screen.f[3];
-                screen.f[4] = gDebugDisplayModes[i].screen.f[4];
+                screen.h = gDebugDisplayModes[i].screen.h;
+                screen.w = gDebugDisplayModes[i].screen.w;
+                screen.cx = gDebugDisplayModes[i].screen.cx;
+                screen.cy = gDebugDisplayModes[i].screen.cy;
                 njSetScreen(&screen);
                 (*(void (**)(s32, s32))njInitTextureBufferSlot)(gFieldTextureBuffer, 0x30000);
                 njInitTexture(gFieldTexList, 0x200);
                 njInitPrint(0, 0, 0);
                 (*(void (**)(char *))gdFsChangeDirSlot)(STR_0023D500);
                 for (i = 0; i < 10; i++) {
-                    s32 handle = PartyMemberGet(i)->model->unk64;
+                    s32 handle = PartyMemberGet(i)->model->texList;
 
                     if (handle != 0) {
                         (*(void (**)(s32))njLoadTextureSlot)(handle);
@@ -274,19 +280,19 @@ void DebugDisplayModePage(void) {
                 gDebugDisplayFlagsApplied = gDebugDisplayFlags;
                 CamApply(camField);
                 gDebugPrintSize = 0xC;
-                if (gFieldDisplay.screen.f[1] == 640.0f) {
+                if (gFieldDisplay.screen.w == 640.0f) {
                     gDebugPrintSize = 0xE;
                 }
-                if (gFieldDisplay.screen.f[2] == 480.0f) {
+                if (gFieldDisplay.screen.h == 480.0f) {
                     gDebugPrintSize = 0xE;
                 }
-                if (gFieldDisplay.screen.f[2] == 240.0f) {
+                if (gFieldDisplay.screen.h == 240.0f) {
                     gDebugPrintSize = 8;
                 }
-                if (gFieldDisplay.screen.f[1] == 320.0f) {
+                if (gFieldDisplay.screen.w == 320.0f) {
                     gDebugPrintSize = 8;
                 }
-                if (gFieldDisplay.screen.f[1] == 1280.0f) {
+                if (gFieldDisplay.screen.w == 1280.0f) {
                     gDebugPrintSize = 0xE;
                 }
                 return;
@@ -302,40 +308,40 @@ void DebugDisplayModePage(void) {
     njPrintC(0xA0002, STR_0023D510);
     njPrintC((gDebugDisplayCursor + 5) | 0x10000, STR_0023D520);
     njPrint(0x20005, STR_0023D528);
-    if (!(gDebugDisplayFlags & 3)) {
+    if (!(gDebugDisplayFlags & DISPLAY_VGA)) {
         njPrintC(0x80005, STR_0023D530);
     } else {
         njPrintC(0x80005, STR_0023D538);
     }
     njPrint(0x20006, STR_0023D540);
-    if (!(gDebugDisplayFlags & 0xC)) {
-        if (gDebugDisplayFlags & 0x20) {
+    if (!(gDebugDisplayFlags & DISPLAY_SCAN)) {
+        if (gDebugDisplayFlags & DISPLAY_HEIGHT_480) {
             njPrintC(0xD0006, STR_0023D550);
         } else {
             njPrintC(0xD0006, STR_0023D560);
         }
     } else {
-        if (gDebugDisplayFlags & 8) {
+        if (gDebugDisplayFlags & DISPLAY_NI_TYPE_A) {
             njPrintC(0xD0006, STR_0023D560);
         }
-        if (gDebugDisplayFlags & 4) {
+        if (gDebugDisplayFlags & DISPLAY_INTERLACE) {
             njPrintC(0xD0006, STR_0023D570);
         }
     }
     njPrint(0x20007, STR_0023D578);
-    if (gDebugDisplayFlags & 0x10) {
+    if (gDebugDisplayFlags & DISPLAY_WIDTH_640) {
         njPrintC(0xA0007, STR_0023D588);
     } else {
         njPrintC(0xA0007, STR_0023D590);
     }
     njPrint(0x20008, STR_0023D598);
-    if (gDebugDisplayFlags & 0x20) {
+    if (gDebugDisplayFlags & DISPLAY_HEIGHT_480) {
         njPrintC(0xA0008, STR_0023D5A8);
     } else {
         njPrintC(0xA0008, STR_0023D5B0);
     }
     njPrint(0x20009, STR_0023D5B8);
-    if (gDebugDisplayFlags & 0x10000) {
+    if (gDebugDisplayFlags & DISPLAY_ANTIALIAS) {
         njPrintC(0xF0009, STR_0023D5C8);
     } else {
         njPrintC(0xF0009, STR_0023D5D0);
@@ -344,10 +350,10 @@ void DebugDisplayModePage(void) {
     njPrintC(0x2000B, STR_0023D5E8);
     njPrint(0x1000E, STR_0023D5F8, gDebugDisplayFlags);
     njPrint(0x1000F, STR_0023D608, gDebugPrintSize);
-    njPrint(0x10010, STR_0023D620, screen.f[1]);
-    njPrint(0x10011, STR_0023D638, screen.f[2]);
-    njPrint(0x10012, STR_0023D650, screen.f[3]);
-    njPrint(0x10013, STR_0023D668, screen.f[4]);
+    njPrint(0x10010, STR_0023D620, screen.w);
+    njPrint(0x10011, STR_0023D638, screen.h);
+    njPrint(0x10012, STR_0023D650, screen.cx);
+    njPrint(0x10013, STR_0023D668, screen.cy);
     njPrint(0x10014, STR_0023D680, aspect);
     gFieldDisplay.aspect = aspect;
     gFieldDisplay.screen = screen;

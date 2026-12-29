@@ -1,16 +1,7 @@
 #include "common.h"
+#include "field_menu_state.h"
+#include "field_skill.h"
 
-typedef struct {
-    s8 unk0;
-    u8 pad1;
-    u16 unk2;
-} Slot;
-
-typedef struct {
-    Slot slots[6];
-} Row;
-
-extern s32 gMenuState[]; /* the menu's cursors */
 extern s32 gMenuMembers[];
 extern s32 gMenuUpgradeScreenNameText;
 extern s32 gMenuSkillBookTexts[];
@@ -19,7 +10,6 @@ extern s32 gMenuUpgradeTexts[];
 extern u8 gMenuTextTexList[];
 extern u8 gMenuHeadingTexList[];
 extern u16 gMenuPage;
-extern Row *gMemberSkillTable;
 extern s32 gMenuListedItemIds[];
 extern s32 gOwnedSetSkillIds[];
 extern s32 gMenuListedItemCount; /* entries in gMenuListedItemIds */
@@ -31,19 +21,20 @@ void MenuDrawItemName(s32 member, s32 row);
 void MenuDrawItemHelp(s32 member, s32 row);
 void MenuDrawSlotSkillHelp(s32 member, s32 index);
 void MenuDrawSlotColumn(s32 member, s32 page, s32 count, s32 arg);
-void MenuDrawSkillName(s8 arg0, u16 arg1);
+void MenuDrawSkillName(s8 skill, u16 unlock);
 void MenuDrawSkills(s32 member, s32 row);
 void MenuDrawSetSkillName(s32 member, s32 index);
-void MenuDrawSetSkillColumn(s32 member, s32 arg1, s32 arg2);
+void MenuDrawSetSkillColumn(s32 item, s32 group, s32 first);
 
+/* draws the texts of the upgrade screen that is open (0x4000 to 0x4210) */
 void MenuUpgradeSetupText(void) {
-    s32 offset = gMenuState[0x74 / 4];
-    s32 slot = gMenuState[0x64 / 4];
-    s32 first = gMenuState[0x68 / 4];
-    s32 index = gMenuState[0x6C / 4];
-    s32 second = gMenuState[0x70 / 4];
-    s32 member = gMenuMembers[gMenuState[0x60 / 4]];
-    Row *row = gMemberSkillTable;
+    s32 part = gMenuState.upgrade.part;
+    s32 slot = gMenuState.upgrade.slot;
+    s32 set = gMenuState.upgrade.set;
+    s32 skill = gMenuState.upgrade.skill;
+    s32 item = gMenuState.upgrade.item;
+    s32 member = gMenuMembers[gMenuState.upgrade.member];
+    MemberSkillSet *row = gMemberSkillTable;
     s32 i;
 
     row += member + 1;
@@ -57,7 +48,7 @@ void MenuUpgradeSetupText(void) {
         TextDrawSjisProportional(gMenuUpgradeTexts[0], gMenuTextTexList, 1, 0x100);
         TextDrawSjisProportional(gMenuSkillBookTexts[0], gMenuTextTexList, 0xF, 0x80);
         MenuDrawSkills(member, 4);
-        MenuDrawSkillName(row->slots[slot].unk0, row->slots[slot].unk2);
+        MenuDrawSkillName(row->skill[slot].skill, row->skill[slot].unlock);
         break;
     case 0x4100:
         TextDrawSjisProportional(gMenuUpgradeScreenNameText, gMenuTextTexList, 0, 0x100);
@@ -73,10 +64,10 @@ void MenuUpgradeSetupText(void) {
         TextDrawSjisProportional(gMenuUpgradeTexts[1], gMenuTextTexList, 1, 0x100);
         TextDrawSjisProportional(gMenuUpgradeTexts[6], gMenuTextTexList, 3, 0x100);
         TextDrawSjisProportional(gMenuUpgradeCaptionText, gMenuTextTexList, 0xF, 0x80);
-        MenuDrawItemName(gOwnedSetSkillIds[first], 2);
-        MenuDrawItemHelp(gOwnedSetSkillIds[first], 0xE);
-        MenuDrawSetSkillColumn(gOwnedSetSkillIds[first], 0, 4);
-        MenuDrawSetSkillName(gOwnedSetSkillIds[first], index);
+        MenuDrawItemName(gOwnedSetSkillIds[set], 2);
+        MenuDrawItemHelp(gOwnedSetSkillIds[set], 0xE);
+        MenuDrawSetSkillColumn(gOwnedSetSkillIds[set], 0, 4);
+        MenuDrawSetSkillName(gOwnedSetSkillIds[set], skill);
         break;
     case 0x4200:
         TextDrawSjisProportional(gMenuUpgradeScreenNameText, gMenuTextTexList, 0, 0x100);
@@ -94,10 +85,10 @@ void MenuUpgradeSetupText(void) {
         TextDrawSjis(gMenuSkillBookTexts[3], gMenuTextTexList, 0xF, 0x80);
         TextDrawSjis(gMenuSkillBookTexts[4], gMenuTextTexList, 0x10, 0x80);
         TextDrawSjis(gMenuSkillBookTexts[5], gMenuTextTexList, 0x11, 0x80);
-        MenuDrawItemName(gMenuListedItemIds[second], 2);
-        MenuDrawItemHelp(gMenuListedItemIds[second], 0xE);
-        MenuDrawSlotColumn(gMenuListedItemIds[second], offset / 6, 4, -1);
-        MenuDrawSlotSkillHelp(gMenuListedItemIds[second], offset);
+        MenuDrawItemName(gMenuListedItemIds[item], 2);
+        MenuDrawItemHelp(gMenuListedItemIds[item], 0xE);
+        MenuDrawSlotColumn(gMenuListedItemIds[item], part / 6, 4, -1);
+        MenuDrawSlotSkillHelp(gMenuListedItemIds[item], part);
         break;
     }
 }

@@ -1791,10 +1791,10 @@
 #define njCnkSetGaMultiExtraColor (*(void (**)(f32, f32, f32))njCnkSetGaMultiExtraColorSlot)
 #define func_0025DD50Slot 0x103358
 #define func_0025DD50 (*(void (**)(s32))func_0025DD50Slot)
-#define func_0025DD60Slot 0x10335C
-#define func_0025DD60 (*(void (**)(s32))func_0025DD60Slot)
-#define func_0025DD80Slot 0x103360
-#define func_0025DD80 (*(void (**)(f32))func_0025DD80Slot)
+#define SpecSetExponentSlot 0x10335C
+#define SpecSetExponent (*(void (**)(s32))SpecSetExponentSlot)
+#define LightSetCalcThresholdSlot 0x103360
+#define LightSetCalcThreshold (*(void (**)(f32))LightSetCalcThresholdSlot)
 #define njCnkSetGaMultiLightNumSlot 0x103364
 #define njCnkSetGaMultiLightNum (*(void (**)(s32))njCnkSetGaMultiLightNumSlot)
 #define njCnkSetGaMultiLightAlphaSlot 0x103368
@@ -1811,10 +1811,10 @@
 #define njCnkSetGaMultiLightSpecular (*(void (**)(s32, s32))njCnkSetGaMultiLightSpecularSlot)
 #define njCnkSetGaMultiLightSpecularIntensitySlot 0x103380
 #define njCnkSetGaMultiLightSpecularIntensity (*(void (**)(s32, f32))njCnkSetGaMultiLightSpecularIntensitySlot)
-#define func_0025E018Slot 0x103384
-#define func_0025E018 (*(void (**)(f32, f32, f32))func_0025E018Slot)
-#define func_0025E030Slot 0x103388
-#define func_0025E030 (*(void (**)(f32, f32, f32))func_0025E030Slot)
+#define SpecSetOffsetSlot 0x103384
+#define SpecSetOffset (*(void (**)(f32, f32, f32))SpecSetOffsetSlot)
+#define SpecSetThresholdSlot 0x103388
+#define SpecSetThreshold (*(void (**)(f32, f32, f32))SpecSetThresholdSlot)
 #define njCnkSetGaMultiLightSwitchSlot 0x10338C
 #define njCnkSetGaMultiLightSwitch (*(void (**)(s32, s32))njCnkSetGaMultiLightSwitchSlot)
 #define njCnkSetGaMultiLightVectorSlot 0x103390

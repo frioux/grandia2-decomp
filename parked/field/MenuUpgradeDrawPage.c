@@ -101,9 +101,9 @@ extern void MenuDrawMemberLevel(s32 member, f32 x, f32 y);
 extern void MenuDrawMemberAilments(Member *member, f32 x, f32 y);
 extern void MenuDrawItemLine(s32 item, s32 count, f32 x, f32 y);
 extern void MenuDrawItemIconName(s32 item, s32 count, f32 x, f32 y);
-extern void func_001BA488(Place *place, s32 member, s32 slot);
+extern void MenuDrawMemberSkillRow(Place *place, s32 member, s32 slot);
 extern void MenuDrawSetSkillRow(Place *place, s32 id, s32 level);
-extern void func_001BAE50(Place *place, s32 egg, s32 index, s32 member);
+extern void MenuDrawBookSkillRow(Place *place, s32 egg, s32 index, s32 member);
 extern void MenuDrawSkillKindIcon(s32 n, f32 x, f32 y);
 extern void MenuDrawTextCell(NJS_TEXANIM *tanim, s32 n, f32 x, f32 y);
 extern void MenuDrawCell(f32 x, f32 y, NJS_TEXANIM *tanim, s32 n);
@@ -204,7 +204,7 @@ void MenuUpgradeDrawPage(void) {
             place.p.name = 4;
             place.p.y = screen->skills.window.y + 48.0f;
             for (i = 0; i < 6; i++) {
-            func_001BA488(&place, id, i);
+            MenuDrawMemberSkillRow(&place, id, i);
             place.p.y += 40.0f;
             place.p.name++;
         }
@@ -354,7 +354,7 @@ void MenuUpgradeDrawPage(void) {
             place.p.name = 4;
             for (i = 0; i < 6; i++) {
             if ((i + (page * 6)) < 18) {
-                func_001BAE50(&place, gMenuListedItemIds[egg], i + (page * 6), id);
+                MenuDrawBookSkillRow(&place, gMenuListedItemIds[egg], i + (page * 6), id);
                 place.p.y += 40.0f;
                 place.p.name++;
             }

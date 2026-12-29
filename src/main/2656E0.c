@@ -20,3 +20,37 @@ void thModifierEntriesDraw(void) {
         } while (var_s0 < thModifierEntryCount);
     }
 }
+
+typedef struct {
+    u8 pad[0x60];
+    f32 z;
+} E;
+
+void thTransEntriesQuickSort(E **a, s32 low, s32 high) {
+    f32 pivot = a[(low + high) >> 1]->z;
+    s32 i = low;
+    s32 j = high;
+
+    while (i <= j) {
+        while (a[i]->z > pivot) {
+            i++;
+        }
+        while (a[j]->z < pivot) {
+            j--;
+        }
+        if (i <= j) {
+            E *t = a[i];
+
+            a[i] = a[j];
+            a[j] = t;
+            i++;
+            j--;
+        }
+    }
+    if (low < j) {
+        thTransEntriesQuickSort(a, low, j);
+    }
+    if (i < high) {
+        thTransEntriesQuickSort(a, i, high);
+    }
+}

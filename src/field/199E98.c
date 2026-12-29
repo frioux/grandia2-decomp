@@ -2,12 +2,12 @@
 #include "field_obj.h"
 #include "ninja.h"
 
-void ObjSetAlphaB(u8 *p, s8 value) {
-    *(s8 *)(p + 0x36) = value;
+void ObjSetAlphaB(FieldObj2 *o, s8 value) {
+    o->alpha = value;
 }
 
-void ObjGetAlphaB(void *arg0, s32 *arg1) {
-    *arg1 = (s32) *(u8 *)((u8 *)(arg0) + 0x36);
+void ObjGetAlphaB(FieldObj2 *o, s32 *alpha) {
+    *alpha = o->alpha;
 }
 
 void ObjSetPositionB(FieldObj2 *o, NJS_VECTOR *pos) {

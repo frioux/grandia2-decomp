@@ -1,12 +1,13 @@
 #include "common.h"
 #pragma nosched
 
-void MenuDrawSetSkill(s32 arg0, s32 arg1, s32 arg2);
+void MenuDrawSetSkill(s32 item, s32 index, s32 line);
 
-void MenuDrawSetSkillColumn(s32 arg0, s32 group, s32 first) {
+/* draws six of the skills of an item's book, the `group`th six, from line `first` on */
+void MenuDrawSetSkillColumn(s32 item, s32 group, s32 first) {
     s32 i;
 
     for (i = 0; i < 6; i++) {
-        MenuDrawSetSkill(arg0, i + group * 6, first++);
+        MenuDrawSetSkill(item, i + group * 6, first++);
     }
 }

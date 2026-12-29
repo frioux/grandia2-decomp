@@ -1,21 +1,18 @@
 #include "common.h"
 #include "field_motion.h"
-
-typedef struct {
-    u8 pad0[0x40];
-    f32 frame;
-} Model;
+#include "field_party.h"
 
 extern s32 gPartyPickMotionDStep; /* step of the gesture */
 extern s32 gPartyPickMotionDFrames; /* frames into the step */
 extern PartEvent gPartyPickMotionDEvents2[];
 extern PartEvent gPartyPickMotionDEvents3[];
 
-void ObjSetMotion(Model *model, s32 motion, f32 blend);
-s32 ChrMotIsEnd(Model *model);
+void ObjSetMotion(FieldActorModel *model, s32 motion, f32 blend);
+s32 ChrMotIsEnd(FieldActorModel *model);
 void FadeGet(f32 *a, f32 *b);
 
-void PartyPickMotionD(s32 step, Model *model, s32 other) {
+/* As PartyPickMotionA, for the member five: motions 1, 2 and then 3 again and again. */
+void PartyPickMotionD(s32 step, FieldActorModel *model, s32 other) {
     f32 a;
     f32 b;
 

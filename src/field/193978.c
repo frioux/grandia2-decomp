@@ -1,20 +1,11 @@
 #include "common.h"
 #include "field_msg.h"
+#include "field_text.h"
 
 extern u8 gMsgTextPage;
 extern u16 gTextFlags;
 extern u8 gTextTexList[];
 
-typedef struct {
-    u8 *font;
-    s32 page;
-    s32 width;
-    s32 height;
-    s32 x;
-    s32 y;
-    s32 unk18;
-    void *text;
-} TextRender;
 
 void TextDrawChar(TextRender *render);
 
@@ -36,11 +27,11 @@ void MsgBoxTextClear(void) {
                 render.page = base + gMsgTextPage;
             }
             render.width = 0x200;
-            render.font = gTextTexList;
+            render.texture = gTextTexList;
             render.height = 0x80;
             render.x = 0x1E8;
             render.y = 0x68;
-            render.unk18 = 0x200;
+            render.stride = 0x200;
             render.text = &blank;
             TextDrawChar(&render);
             break;

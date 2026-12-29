@@ -43,6 +43,14 @@ typedef struct {
     u32 num;
 } NJS_POINT2COL;
 
+/* njSetTextureName attributes, and the menu's global texture numbers */
+#define NJD_TEXATTR_GLOBALINDEX 0x00800000
+#define NJD_TEXATTR_TYPE_MEMORY 0x40000000
+#define TEXATTR_MEMORY (NJD_TEXATTR_TYPE_MEMORY | NJD_TEXATTR_GLOBALINDEX)
+
+/* the texel format of the menu's text textures */
+#define MENU_TEXFMT 0x8902
+
 /* njDrawSprite2D attributes used by the menu */
 #define MENU_SPRITE_ATTR 0x22
 #define MENU_SPRITE_PRI (-16.0f)

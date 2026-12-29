@@ -67,7 +67,7 @@ extern Party *gMenuPartyChanges;
 extern volatile s32 gMenuFrame;
 extern s32 EvtScnrFlagGet(s32 flag);
 extern u32 ColorFromHue(f32 hue);
-extern void func_001BC248(Gradient *gradient);
+extern void MenuDrawGradientBox(Gradient *gradient);
 extern void MenuDrawNumber(s32 value, NJS_SPRITE *sprite, f32 pri, s32 arg2, u8 digits);
 extern void MemberRecalcStats(Chara *chara, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 
@@ -130,7 +130,7 @@ void MenuDrawMemberPanels(void) {
             gradient.color[1] = ColorFromHue((((gMenuFrame + (1 * 0x20)) % 2) * 0.5f) * 65536.0f) & 0x80FFFFFF;
             gradient.color[2] = ColorFromHue((((gMenuFrame + (2 * 0x20)) % 2) * 0.5f) * 65536.0f) & 0x80FFFFFF;
             gradient.color[3] = ColorFromHue((((gMenuFrame + (3 * 0x20)) % 2) * 0.5f) * 65536.0f) & 0x80FFFFFF;
-            func_001BC248(&gradient);
+            MenuDrawGradientBox(&gradient);
             record->flash--;
         }
         sprite.p.x = panel->x + 64.0f;

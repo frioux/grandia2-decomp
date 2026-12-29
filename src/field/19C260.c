@@ -25,6 +25,6 @@ f32 SndGetDepthScale(void) {
     return gSndDepthScale;
 }
 
-void SndSetEmittersEnabled(s32 arg0, s32 arg1) {
-    gSndEmittersEnabled = arg1;
+void SndSetEmittersEnabled(s32 unused, s32 enabled) {
+    gSndEmittersEnabled = enabled;
 }

@@ -1,4 +1,4 @@
-/* Parked: score 415. The table rows are addressed in another order. */
+/* Parked: score 380. out and frame are in each other's register: as if out were used once more. */
 #include "common.h"
 
 typedef struct  {
@@ -50,16 +50,16 @@ void func_00135F80(Point00135F80 *out, Frame00135F80 *frame, f32 time, f32 stret
     } else {
         time = ((f32 (*)(f32)) (*((s32 *) 0x100678)))(time);
     }
-    y0 = ((D_00168210[1][i] - D_00168210[1][i - 1]) * time) + D_00168210[1][i - 1];
-    x0 = D_00168210[0][i - 1] + ((D_00168210[0][i] - D_00168210[0][i - 1]) * time);
-    x1 = D_00168210[2][i - 1] + ((D_00168210[2][i] - D_00168210[2][i - 1]) * time);
-    y1 = ((D_00168210[3][i] - D_00168210[3][i - 1]) * time) + D_00168210[3][i - 1];
+x0 = (D_00168210[0][i] - D_00168210[0][i - 1]) * time + D_00168210[0][i - 1];
+y0 = (D_00168210[1][i] - D_00168210[1][i - 1]) * time + D_00168210[1][i - 1];
+y1 = (D_00168210[3][i] - D_00168210[3][i - 1]) * time + D_00168210[3][i - 1];
+x1 = (D_00168210[2][i] - D_00168210[2][i - 1]) * time + D_00168210[2][i - 1];
     out[0].x = x0;
     out[0].y = y0;
-    out[1].x = x0 + ((x1 - x0) * stretch);
-    out[1].y = ((y1 - y0) * stretch) + y0;
-    out[1].x += ((frame->x + frame->dx) + 0.0f) + 24.0f;
-    out[0].y += ((frame->y + frame->dy) + 4.0f) + 24.0f;
-    out[0].x += ((frame->x + frame->dx) + 0.0f) + 24.0f;
-    out[1].y += ((frame->y + frame->dy) + 4.0f) + 24.0f;
+    out[1].x = (x1 - x0) * stretch + x0;
+    out[1].y = (y1 - y0) * stretch + y0;
+    out[0].x += frame->x + frame->dx + 0.0f + 24.0f;
+    out[0].y += frame->y + frame->dy + 4.0f + 24.0f;
+    out[1].x += frame->x + frame->dx + 0.0f + 24.0f;
+    out[1].y += frame->y + frame->dy + 4.0f + 24.0f;
 }

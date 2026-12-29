@@ -5,13 +5,13 @@ typedef struct {
     u8 pad0[2];
     s16 id;
     u8 pad4;
-    u8 flags;
+    u8 flags; /* 1: loaded, 2: shown */
     u8 pad6[2];
-    f32 unk8;
-    f32 unkC;
-    f32 unk10;
-    f32 unk14;
-    f32 unk18;
+    f32 priority;
+    f32 zoom;
+    f32 rotation;
+    f32 x;
+    f32 y;
 } Background;
 
 extern char *gDebugBgLoadedNames[];
@@ -32,12 +32,12 @@ void DebugBgPage(void) {
 
     count = FldBgGetCount();
     bg = FldBgGet(gDebugBgIndex);
-    if (gFieldPad->held & 0x200) {
-        if (!(gFieldPad->held & 2)) {
-            if (gFieldPad->pressed & 0x10) {
+    if (gFieldPad->held & PAD_Y) {
+        if (!(gFieldPad->held & PAD_B)) {
+            if (gFieldPad->pressed & PAD_UP) {
                 gDebugBgCursor -= 1;
             }
-            if (gFieldPad->pressed & 0x20) {
+            if (gFieldPad->pressed & PAD_DOWN) {
                 gDebugBgCursor += 1;
             }
         }
@@ -53,10 +53,10 @@ void DebugBgPage(void) {
         switch (gDebugBgCursor) {
         case 0:
             gDebugBgCursorLine = 0;
-            if (gFieldPad->pressed & 0x40) {
+            if (gFieldPad->pressed & PAD_LEFT) {
                 gDebugBgIndex -= 1;
             }
-            if (gFieldPad->pressed & 0x80) {
+            if (gFieldPad->pressed & PAD_RIGHT) {
                 gDebugBgIndex += 1;
             }
             if (gDebugBgIndex >= count) {
@@ -68,7 +68,7 @@ void DebugBgPage(void) {
             break;
         case 1:
             gDebugBgCursorLine = 1;
-            if (gFieldPad->pressed & 2) {
+            if (gFieldPad->pressed & PAD_B) {
                 if (bg->flags & 1) {
                     FldBgReleaseTextures(bg->id);
                 } else {
@@ -78,65 +78,65 @@ void DebugBgPage(void) {
             break;
         case 2:
             gDebugBgCursorLine = 2;
-            if (gFieldPad->pressed & 0xC0) {
+            if (gFieldPad->pressed & (PAD_LEFT | PAD_RIGHT)) {
                 bg->flags ^= 2;
             }
             break;
         case 3: {
-            f32 value = bg->unk8;
+            f32 value = bg->priority;
 
             gDebugBgCursorLine = 4;
-            if (gFieldPad->pressed & 0x40) {
+            if (gFieldPad->pressed & PAD_LEFT) {
                 value -= value * 0.125f;
             }
-            if (gFieldPad->pressed & 0x80) {
+            if (gFieldPad->pressed & PAD_RIGHT) {
                 value += value * 0.125f;
             }
-            bg->unk8 = value;
+            bg->priority = value;
             break;
         }
         case 4: {
-            f32 value = bg->unkC;
+            f32 value = bg->zoom;
 
             gDebugBgCursorLine = 5;
-            if (gFieldPad->pressed & 0x40) {
+            if (gFieldPad->pressed & PAD_LEFT) {
                 value -= 0.1f;
             }
-            if (gFieldPad->pressed & 0x80) {
+            if (gFieldPad->pressed & PAD_RIGHT) {
                 value += 0.1f;
             }
-            bg->unkC = value;
+            bg->zoom = value;
             break;
         }
         case 5:
             gDebugBgCursorLine = 6;
-            if (gFieldPad->held & 0x10000) {
-                f32 x = bg->unk14;
-                f32 y = bg->unk18;
+            if (gFieldPad->held & PAD_TRIGGER_R) {
+                f32 x = bg->x;
+                f32 y = bg->y;
 
-                if (gFieldPad->pressed & 0x40) {
+                if (gFieldPad->pressed & PAD_LEFT) {
                     x -= 10.0f;
                 }
-                if (gFieldPad->pressed & 0x80) {
+                if (gFieldPad->pressed & PAD_RIGHT) {
                     x += 10.0f;
                 }
-                if (gFieldPad->pressed & 0x20) {
+                if (gFieldPad->pressed & PAD_DOWN) {
                     y -= 10.0f;
                 }
-                if (gFieldPad->pressed & 0x10) {
+                if (gFieldPad->pressed & PAD_UP) {
                     y += 10.0f;
                 }
-                bg->unk14 = x;
-                bg->unk18 = y;
+                bg->x = x;
+                bg->y = y;
             }
             break;
         case 6:
             gDebugBgCursorLine = 7;
-            if (gFieldPad->held & 0x80) {
-                bg->unk10 += 1.0f;
+            if (gFieldPad->held & PAD_RIGHT) {
+                bg->rotation += 1.0f;
             }
-            if (gFieldPad->held & 0x40) {
-                bg->unk10 -= 1.0f;
+            if (gFieldPad->held & PAD_LEFT) {
+                bg->rotation -= 1.0f;
             }
             break;
         }
@@ -151,9 +151,9 @@ void DebugBgPage(void) {
         njPrint(0x20006, STR_0023F250, gDebugBgLoadedNames[bg->flags & 1], gDebugBgLoadActionNames[bg->flags & 1]);
         njPrint(0x20007, STR_0023F260, gDebugBgBit1Names[DebugFlagBit(bg->flags, 1)]);
         njPrint(0x20008, STR_0023F270, (s8)bg->flags);
-        njPrint(0x20009, STR_0023F280, bg->unk8);
-        njPrint(0x2000A, STR_0023F290, bg->unkC);
-        njPrint(0x2000B, STR_0023F2A0, bg->unk14, bg->unk18);
-        njPrint(0x2000C, STR_0023F2B8, bg->unk10);
+        njPrint(0x20009, STR_0023F280, bg->priority);
+        njPrint(0x2000A, STR_0023F290, bg->zoom);
+        njPrint(0x2000B, STR_0023F2A0, bg->x, bg->y);
+        njPrint(0x2000C, STR_0023F2B8, bg->rotation);
     }
 }

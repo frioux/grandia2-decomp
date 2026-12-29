@@ -58,8 +58,8 @@ extern void MenuDrawMemberFace(SpellPlace *place, s32 state, s32 member, s32 lev
 extern void MenuDrawMemberLevel(f32 x, f32 y, s32 member);
 extern void MenuDrawMemberAilments(f32 x, f32 y, Member *member);
 extern void MenuDrawItemIconName(f32 x, f32 y, s32 item, s32 count);
-extern void func_001BA488(SpellPlace *place, s32 member, s32 slot);
-extern void func_001BAE50(SpellPlace *place, s32 egg, s32 index, s32 member);
+extern void MenuDrawMemberSkillRow(SpellPlace *place, s32 member, s32 slot);
+extern void MenuDrawBookSkillRow(SpellPlace *place, s32 egg, s32 index, s32 member);
 extern void MenuDrawTextCell(f32 x, f32 y, NJS_TEXANIM *tanim, s32 n);
 extern void MenuDrawCell(f32 x, f32 y, NJS_TEXANIM *tanim, s32 n);
 extern void MenuDrawScreenIcon(f32 x, f32 y, s32 n);
@@ -139,13 +139,13 @@ void MenuSkillDrawPage(void) {
             for (i = 0; i < 6; i++) {
                 place.name = i + 3;
                 place.y = ((screen->list.window.y + 48.0f) + (i * 40.0f)) - 4.0f;
-                func_001BAE50(&place, m->egg, (((row - 6) / 6) * 6) + i, id);
+                MenuDrawBookSkillRow(&place, m->egg, (((row - 6) / 6) * 6) + i, id);
             }
         } else {
             for (i = 0; i < 6; i++) {
                 place.name = i + 3;
                 place.y = ((screen->list.window.y + 48.0f) + (i * 40.0f)) - 4.0f;
-                func_001BA488(&place, id, i);
+                MenuDrawMemberSkillRow(&place, id, i);
             }
         }
             MenuDrawHighlightBar(screen->list.window.x, ((screen->list.window.y + 48.0f) + ((row % 6) * 40.0f)) - 4.0f, screen->list.window.width, 0x28);
@@ -176,7 +176,7 @@ void MenuSkillDrawPage(void) {
             place.x = windows.window[4].x;
             place.y = windows.window[4].y;
             place.name = 2;
-            func_001BAE50(&place, m->egg, row - 6, id);
+            MenuDrawBookSkillRow(&place, m->egg, row - 6, id);
             MenuDrawCell(screen->members.window.x, screen->members.window.y - 48.0f, gMenuMemberMarkAnim, state2);
             MenuDrawCell(screen->members.window.x + 32.0f, screen->members.window.y - 48.0f, gMenuMemberLabelAnim, state2);
             MenuDrawMemberLevel(screen->members.window.x + 24.0f, screen->members.window.y, id2);

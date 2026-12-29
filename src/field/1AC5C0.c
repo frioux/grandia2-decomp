@@ -1,15 +1,8 @@
 #include "common.h"
+#include "field_member.h"
+#include "field_menu_state.h"
+#include "field_save.h"
 
-typedef struct {
-    u8 pad0[0x4C];
-    s8 unk4C;
-    s8 unk4D[6];
-    s8 unk53[0x15];
-    s8 element;
-    u8 pad69[3];
-} Member;
-
-extern s32 gMenuState[];
 extern s32 gMenuMembers[];
 extern s32 gMenuSetSkillScreenNameText;
 extern s32 gMenuStatTexts[];
@@ -20,8 +13,6 @@ extern s32 gMenuNoHelpText;
 extern u8 gMenuTextTexList[];
 extern u8 gMenuHeadingTexList[];
 extern u16 gMenuPage;
-extern Member *gMembers;
-extern u8 *gSaveData;
 extern s32 gMenuTacticsScreenNameText;
 extern s32 gOwnedSetSkillIds[];
 
@@ -29,18 +20,19 @@ void TextDrawSjisProportional(s32 text, u8 *window, s32 line, s32 flags);
 void TextDrawSjis(s32 text, u8 *window, s32 line, s32 flags);
 void MenuDrawHelp(void);
 void MenuDrawItemName(s32 member, s32 row);
-void MenuDrawSetSkill(s8 arg0, s8 arg1, s32 arg2);
+void MenuDrawSetSkill(s8 item, s8 index, s32 line);
 void MenuDrawSetSkillName(s32 member, s32 index);
 void MenuDrawMemberSets(s32 id, s32 line, s32 kind);
-void MenuDrawSetSkillColumn(s32 member, s32 arg1, s32 arg2);
+void MenuDrawSetSkillColumn(s32 item, s32 group, s32 first);
 void MenuDrawTacticHelp(s32 kind);
 
+/* draws the texts of the set skill screen that is open */
 void MenuSetSkillSetupText(void) {
-    s32 row = gMenuState[0x80 / 4];
-    s32 index = gMenuState[0x84 / 4];
-    s32 slot = gMenuState[0x7C / 4];
-    s32 member = gMenuMembers[gMenuState[0x78 / 4]];
-    Member *m = gMembers;
+    s32 row = gMenuState.setSkill.row;
+    s32 index = gMenuState.setSkill.index;
+    s32 slot = gMenuState.setSkill.slot;
+    s32 member = gMenuMembers[gMenuState.setSkill.member];
+    SaveMember *m = gMembers;
     s32 i;
 
     m += member;
@@ -48,7 +40,7 @@ void MenuSetSkillSetupText(void) {
     case 0x5000:
         TextDrawSjisProportional(gMenuSetSkillScreenNameText, gMenuTextTexList, 0, 0x100);
         TextDrawSjisProportional(gMenuSetSkillTitleText, gMenuTextTexList, 1, 0x100);
-        MenuDrawMemberSets(member, 4, m->unk4C);
+        MenuDrawMemberSets(member, 4, m->skillMax);
         MenuDrawHelp();
         break;
     case 0x5100:
@@ -59,15 +51,15 @@ void MenuSetSkillSetupText(void) {
         for (i = 0; i < 3; i++) {
             TextDrawSjisProportional(gMenuStatusTexts[i + 2], gMenuTextTexList, i + 0x12, 0x80);
         }
-        MenuDrawMemberSets(member, 4, m->unk4C);
-        if (m->unk4D[slot] != 0) {
-            MenuDrawSetSkillName(m->unk4D[slot], m->unk53[slot]);
+        MenuDrawMemberSets(member, 4, m->skillMax);
+        if (m->skillItem[slot] != 0) {
+            MenuDrawSetSkillName(m->skillItem[slot], m->skillNo[slot]);
         } else {
             TextDrawSjisProportional(gMenuNoHelpText, gMenuHeadingTexList, 0, 0x200);
         }
         break;
     case 0x5200:
-        MenuDrawSetSkill(m->unk4D[slot], m->unk53[slot], 2);
+        MenuDrawSetSkill(m->skillItem[slot], m->skillNo[slot], 2);
         MenuDrawItemName(gOwnedSetSkillIds[row], 3);
         MenuDrawSetSkillColumn(gOwnedSetSkillIds[row], 0, 4);
         MenuDrawSetSkillName(gOwnedSetSkillIds[row], index);
@@ -75,12 +67,13 @@ void MenuSetSkillSetupText(void) {
     }
 }
 
+/* draws the texts of the tactics screen that is open */
 void MenuTacticsSetupText(void) {
-    s32 who = gMenuState[36];
-    Member *m = gMembers;
+    s32 who = gMenuState.tactics.who;
+    SaveMember *m = gMembers;
     u16 mode = gMenuPage;
-    u8 *save = gSaveData;
-    s32 element = gMenuState[38];
+    SaveStatus *save = gSaveData;
+    s32 element = gMenuState.tactics.row;
 
     m += gMenuMembers[who - 1];
     switch (mode) {
@@ -93,16 +86,16 @@ void MenuTacticsSetupText(void) {
         }
         break;
     case 0x6100:
-        MenuDrawTacticHelp(m->element);
+        MenuDrawTacticHelp(m->ai);
         break;
     case 0x6110:
-        element = m->element & 0xF;
+        element = m->ai & 0xF;
         MenuDrawTacticHelp(element);
         break;
     case 0x6200:
-        element = save[0x23] & 0xF;
+        element = save->ai & 0xF;
         MenuDrawTacticHelp(element);
         break;
     }
-    gMenuState[38] = element;
+    gMenuState.tactics.row = element;
 }

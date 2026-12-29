@@ -1,11 +1,11 @@
 #include "common.h"
+#include "field_menu_state.h"
+#include "field_save.h"
 
 extern s32 gMenuOptionsScreenNameText;
 extern s32 gMenuOptionTexts[];
 extern s32 gMenuTextTexList;
 extern s32 gMenuOptionsCursor;
-extern s32 gMenuState[];
-extern u8 *gSaveData;
 extern s32 gMenuOptionValues[];
 extern s32 gMenuOptionOldValues[];
 
@@ -13,6 +13,7 @@ void TextDrawSjisProportional(s32 file, void *slot, s32 offset, s32 size);
 void TextDrawSjis(s32 file, void *slot, s32 offset, s32 size);
 void MenuDrawOptionHelp(s32 who);
 
+/* draws the options page's texts and takes up the saved choices */
 void MenuOptionsSetupText(void) {
     s32 who = gMenuOptionsCursor;
     s32 i;
@@ -26,14 +27,14 @@ void MenuOptionsSetupText(void) {
     }
     MenuDrawOptionHelp(who);
     for (i = 0; i < 4; i++) {
-        if (i != 2) {
-            gMenuOptionValues[i] = (*(u16 *)(gSaveData + 0x20) & (1 << i)) >> i;
+        if (i != 2 /* the sound mode, read from the console */) {
+            gMenuOptionValues[i] = (gSaveData->options & (1 << i)) >> i;
         }
     }
     for (i = 0; i < 4; i++) {
         gMenuOptionOldValues[i] = gMenuOptionValues[i];
         if (i == who) {
-            gMenuState[43] = gMenuOptionValues[i];
+            gMenuState.options.value = gMenuOptionValues[i];
         }
     }
 }

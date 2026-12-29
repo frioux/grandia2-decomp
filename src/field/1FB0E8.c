@@ -52,7 +52,6 @@ extern s32 gBattleLoadStep; /* the load's step */
 extern s32 gBattleDataBuffer;
 extern s32 gBattleDataRead;
 
-/* returns the slot's id, a u8 */
 extern u8 FieldReadStart(s32 partition, s32 file, void *(*alloc)(s32));
 extern s32 FieldReadState(s32 id);
 extern s32 FieldReadSectors(s32 id);
@@ -63,7 +62,6 @@ extern void FieldHeapFree(void *block);
 
 void FieldBattleLoadTick(void) {
     s32 step = gBattleLoadStep;
-    s32 to; /* matching quirk: the address as a variable, below */
 
     if (step == 0) {
         s32 state = gdFsGetStat(gBattleProgramFile);
@@ -71,11 +69,8 @@ void FieldBattleLoadTick(void) {
         if (state == 1) {
             gBattleLoadStep = state;
             gdFsClose(gBattleProgramFile);
-        } else {
-            to = 0x108000;
-            if (state != 2) {
-                gdFsReqRd32(gBattleProgramFile, gBattleProgramSectors, to);
-            }
+        } else if (state != 2) {
+            gdFsReqRd32(gBattleProgramFile, gBattleProgramSectors, 0x108000);
         }
     } else if (step == 1) {
         s32 file = *(s32 *)(gBattleParams + 0x1DC);

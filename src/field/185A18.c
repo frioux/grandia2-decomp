@@ -50,7 +50,7 @@ void MsgFrameDraw(void);
 
 typedef struct {
     u8 pad0[2];
-    s16 unk2;
+    s16 index;
     s16 id;
     u8 pad6[2];
     s16 frame;
@@ -79,11 +79,11 @@ void DebugMotionPage(void) {
     s32 count;
     s32 i;
 
-    if (gFieldPad->held & 0x200) {
-        if (gFieldPad->pressed & 0x10) {
+    if (gFieldPad->held & PAD_Y) {
+        if (gFieldPad->pressed & PAD_UP) {
             gDebugMotionCursor -= 1;
         }
-        if (gFieldPad->pressed & 0x20) {
+        if (gFieldPad->pressed & PAD_DOWN) {
             gDebugMotionCursor -= 1;
         }
         if (gDebugMotionCursor >= 3) {
@@ -95,7 +95,7 @@ void DebugMotionPage(void) {
         switch (gDebugMotionCursor) {
         case 0:
             gDebugMotionCursorLine = 0;
-            if (gFieldPad->pressed & 0xC0) {
+            if (gFieldPad->pressed & (PAD_LEFT | PAD_RIGHT)) {
                 if (gDebugMotionShow != 0) {
                     gDebugMotionShow = 0;
                 } else {
@@ -105,10 +105,10 @@ void DebugMotionPage(void) {
             break;
         case 1:
             gDebugMotionCursorLine = gDebugMotionCursor;
-            if (gFieldPad->pressed & 0x80) {
+            if (gFieldPad->pressed & PAD_RIGHT) {
                 gDebugMotionFirst += 1;
             }
-            if (gFieldPad->pressed & 0x40) {
+            if (gFieldPad->pressed & PAD_LEFT) {
                 gDebugMotionFirst -= 1;
                 if (gDebugMotionFirst < 0) {
                     gDebugMotionFirst = 0;
@@ -135,7 +135,7 @@ void DebugMotionPage(void) {
             (*(void (**)(s16, s32 *))sdGetStatusSlot)(motion->id, D_2465F0);
             DebugPrintf(line | 0x20000, STR_0023DE40, gDebugMotionFirst + i);
             DebugPrintf(line | 0xA0000, STR_0023DE50, motion->frame);
-            DebugPrintf(line | 0x140000, STR_0023DE60, motion->unk2);
+            DebugPrintf(line | 0x140000, STR_0023DE60, motion->index);
             DebugPrintf(line | 0x220000, STR_0023DE70, motion->id);
             DebugPrintf((line + 1) | 0x20000, STR_0023DE80, motion->position[0], motion->position[1],
                         motion->position[2]);

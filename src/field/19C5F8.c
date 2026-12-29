@@ -1,20 +1,13 @@
 #include "common.h"
 #include "field_msg.h"
 #include "slots.h"
+#include "snd_manager.h"
 
-typedef struct {
-    s16 key;
-    u16 value;
-} Entry17FBD0;
-typedef struct {
-    s32 count;
-    Entry17FBD0 entries[0x100];
-} Table17FBD0;
-extern Table17FBD0 D_00237248;
+extern SndLimitTable gSndLimits;
 
 s32 SndLimitClear(void) {
     s32 i;
-    Table17FBD0 *t = &D_00237248;
+    SndLimitTable *t = &gSndLimits;
 
     for (i = 0; i < t->count; i++) {
         t->entries[i].key = -1;
@@ -66,16 +59,16 @@ s32 SndInit(void) {
         slot->flags = 0;
         slot->sound = 0;
         slot->state = 0;
-        slot->unk5 = 0;
-        slot->unk6 = 0;
+        slot->bank = 0;
+        slot->position = 0;
     }
     {
         SndManager *m = &gSndManager;
 
-        m->voiceCount = 0x10;
+        m->limits.count = 0x10;
         for (i = 0; i < 16; i++) {
-            m->voices[i].sound = -1;
-            m->voices[i].unk2 = 0;
+            m->limits.entries[i].key = -1;
+            m->limits.entries[i].value = 0;
         }
     }
     return 0;
