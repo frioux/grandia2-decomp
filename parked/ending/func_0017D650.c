@@ -1,5 +1,6 @@
 // Parked: score 857.
 #include "common.h"
+#include "slots.h"
 
 typedef struct  {
     f32 x0;
@@ -37,7 +38,7 @@ extern Quad D_001828A0[24];
 extern s32 D_00182890;
 extern u8 D_0018288C;
 extern u8 D_0017FC40[];
-extern s32 func_0017D7C0(s32, char *);
+extern s32 EvtMsgGetLine(s32, char *);
 extern void func_0017A190();
 
 inline static void setY(Quad *q, f32 top, f32 bottom) {
@@ -59,8 +60,8 @@ s32 func_0017D650(void) {
     TextDraw draw;
     Quad *q;
     s32 lines;
-    (*((void (**)(void *, s32, s32)) 0x10199C))(text, 0, 0x30);
-    lines = func_0017D7C0(D_00182890, text);
+    (*((void (**)(void *, s32, s32)) memsetSlot))(text, 0, 0x30);
+    lines = EvtMsgGetLine(D_00182890, text);
     if (lines != 0) {
         draw.image = D_0017FC40;
         draw.line = D_00182890 % 24;

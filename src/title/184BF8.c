@@ -2,7 +2,7 @@
 #include "battle.h"
 #include "sound_slots.h"
 
-extern SoundWork D_0018C9B0;
+extern SoundWork titleSndManager;
 extern void func_00184410(s32, s32, s32);
 
 void func_00184BF8(void) {
@@ -11,7 +11,7 @@ void func_00184BF8(void) {
     SoundSlot *slot;
 
     for (i = 0; i < 0x40; i++) {
-        slot = &D_0018C9B0.slots[i];
+        slot = &titleSndManager.slots[i];
         if (slot->used != 0) {
             if (mSdGetStatus(i, &status) != -3) {
                 switch (status.kind) {

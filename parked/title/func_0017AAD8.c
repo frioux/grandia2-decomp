@@ -26,7 +26,7 @@ extern char *D_0018C86C;
 extern char *D_0018C870;
 extern char *D_0018C874;
 extern char *D_0018C878;
-extern volatile unsigned long long func_0017A5E0();
+extern volatile unsigned long long CardDrawMessage();
 extern void func_0017EB20();
 extern void func_0017EF48();
 
@@ -46,10 +46,10 @@ void func_0017AAD8(s32 which, s32 row) {
     line.maxWidth = 0x200;
     switch (kind) {
         case 0x1000:
-            func_0017A5E0(D_0018C858);
+            CardDrawMessage(D_0018C858);
             break;
         case 0x2000:
-            func_0017A5E0(D_0018C85C);
+            CardDrawMessage(D_0018C85C);
             break;
         case 0x3000:
             func_0017EB20(D_0018C860, D_00187C50, y, 0x200);
@@ -65,11 +65,11 @@ void func_0017AAD8(s32 which, s32 row) {
             func_0017EB20(D_0018C828, D_00187C50, 0xF, 0x80);
             break;
         case 0x7000:
-            func_0017A5E0(D_0018C870);
+            CardDrawMessage(D_0018C870);
             func_0017EB20(D_0018C828, D_00187C50, 0xF, 0x80);
             break;
         case 0x8000:
-            func_0017A5E0(D_0018C874);
+            CardDrawMessage(D_0018C874);
             break;
         case 0x9000:
             func_0017EB20(D_0018C878, D_00187C50, y, 0x200);

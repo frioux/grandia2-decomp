@@ -2,7 +2,7 @@
 #include "common.h"
 
 #pragma nosched
-extern u8 *D_0018BA8C;
+extern u8 *titleTextWork;
 extern s32 *D_0018BA90;
 extern u8 *D_0018BA94;
 extern u8 *D_0018EFA4;
@@ -17,7 +17,7 @@ void func_0017E368(void) {
     D_0018BA94 = D_0018BA90 + 0x2000;
     temp_new = D_0018BA94 + 0x8000;
     D_0018EFA4 = temp_new;
-    D_0018BA8C = block;
+    titleTextWork = block;
     do {
     }
     while (0);

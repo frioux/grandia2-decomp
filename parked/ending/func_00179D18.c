@@ -1,5 +1,6 @@
 /* Parked: score 51. Store order of the rectangle's fields and the register of w + 32. */
 #include "common.h"
+#include "slots.h"
 
 typedef struct  {
     s32 unk0;
@@ -47,12 +48,12 @@ void func_00179D18(Rect179D18 *r) {
     while (0);
     rect.x2 = r->x;
     do {
-        (*((s32 (**)()) 0x100A14))(r->unk0);
+        (*((s32 (**)()) njSetTextureSlot))(r->unk0);
     }
     while (0);
     if (D_0017FAD2 & 2) {
-        (*((s32 (**)(s32, s32, s32, Box179D18 *)) 0x1008C0))(r->unk4, D_00182878, 0x40000000, &rect);
+        (*((s32 (**)(s32, s32, s32, Box179D18 *)) njReLoadRectangleTexturePartNumSlot))(r->unk4, D_00182878, 0x40000000, &rect);
     } else {
-        (*((s32 (**)(s32, s32, s32, Box179D18 *)) 0x1008C0))(r->unk4, D_00182870, 0x40000000, &rect);
+        (*((s32 (**)(s32, s32, s32, Box179D18 *)) njReLoadRectangleTexturePartNumSlot))(r->unk4, D_00182870, 0x40000000, &rect);
     }
 }

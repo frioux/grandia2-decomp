@@ -1,4 +1,5 @@
 #include "common.h"
+#include "slots.h"
 
 extern u16 gLogoNumber;
 extern s32 gLogoHoldFrames;
@@ -18,9 +19,9 @@ s32 CopylogoMain(s32 arg0) {
     LogoLoad();
     do {
         result = LogoUpdate();
-        (*(void (**)(void))0x100AB0)();
+        njWaitVSync();
         if (result == -2) {
-            (*(void (**)(void))0x101708)();
+            syBtExit();
         }
     } while (result == 0);
     LogoRelease();

@@ -2,30 +2,30 @@
 #include "battle.h"
 #include "sound_slots.h"
 
-extern SoundWork D_0017FBC0;
-extern s32 D_00183224;
-extern s32 D_00183228;
+extern SoundWork endingSndManager;
+extern s32 gSavedStream;
+extern s32 gSavedStreamSlot;
 extern s32 D_0018322C;
 
-void func_0017CB08(void) {
+void SoundSuspend(void) {
     s32 i;
     s32 found = 0;
     SoundStatus status;
     SoundSlot *slot;
 
-    for (i = 0; i < D_0017FBC0.slotCount; i++) {
-        slot = &D_0017FBC0.slots[i];
+    for (i = 0; i < endingSndManager.slotCount; i++) {
+        slot = &endingSndManager.slots[i];
         if (slot->used != 0) {
             mSdGetStatus(i, &status);
             if (status.state > 0) {
                 if (status.kind == 4) {
                     if (status.bank == 0xE && found == 0) {
                         found = 1;
-                        D_00183228 = i;
-                        D_00183224 = slot->sound;
+                        gSavedStreamSlot = i;
+                        gSavedStream = slot->sound;
                         D_0018322C = (status.position >> 8) - 1;
                     }
-                } else if (!(D_0017FBC0.slots[i].flags & 1)) {
+                } else if (!(endingSndManager.slots[i].flags & 1)) {
                     slot->used = 0;
                     slot->sound = 0;
                 }
@@ -34,6 +34,6 @@ void func_0017CB08(void) {
         }
     }
     if (found == 0) {
-        D_00183224 = 0;
+        gSavedStream = 0;
     }
 }

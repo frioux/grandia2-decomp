@@ -1,4 +1,5 @@
 #include "common.h"
+#include "slots.h"
 
 extern s8 gFadeMode;
 extern f32 gFadeStep;
@@ -14,10 +15,10 @@ void FadeStart(s8 mode, f32 step) {
     gFadeMode = mode;
     gFadeStep = step;
     if (mode == reset) {
-        (*(void (**)(s8))0x100664)(mode);
+        (*(void (**)(s8))njFadeEnableSlot)(mode);
         gFadeMode = 0;
         gFadeLevel = 1.0f;
-        (*(void (**)(u32))0x1009A0)(0xFF000000);
-        (*(void (**)(f32))0x100650)(gFadeLevel);
+        (*(void (**)(u32))func_0025CC88Slot)(0xFF000000);
+        thSetFadeAlpha(gFadeLevel);
     }
 }

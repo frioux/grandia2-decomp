@@ -1,8 +1,9 @@
 #include "common.h"
 #include "battle.h"
 #include "sound_slots.h"
+#include "slots.h"
 
-extern SoundWork D_0018C9B0;
+extern SoundWork titleSndManager;
 
 extern s32 func_00184100(s32, s32);
 extern s32 func_001836D0(void);
@@ -17,8 +18,8 @@ s32 func_00184190(s32 sound) {
     SoundSlot *slot;
     SoundStatus status;
 
-    for (i = 0; i < D_0018C9B0.slotCount; i++) {
-        slot = &D_0018C9B0.slots[i];
+    for (i = 0; i < titleSndManager.slotCount; i++) {
+        slot = &titleSndManager.slots[i];
         if (slot->used != 0 && slot->sound == sound) {
             /* matching quirk */
             do {
@@ -61,9 +62,9 @@ s32 func_001842F8(void) {
     if (D_0018F0FC == 0) {
         return 1;
     }
-    (*(s32 (**)(s32, StreamStatus *))0x10222C)(D_0018F100, &status);
+    (*(s32 (**)(s32, StreamStatus *))sdGetStatusSlot)(D_0018F100, &status);
     if (status.busy != 0) {
-        (*(void (**)(s32))0x102240)(D_0018F100);
+        sdStop(D_0018F100);
         func_001842A8();
         return 0;
     }

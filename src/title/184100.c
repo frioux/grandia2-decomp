@@ -2,7 +2,7 @@
 #include "battle.h"
 #include "sound_slots.h"
 
-extern SoundWork D_0018C9B0;
+extern SoundWork titleSndManager;
 extern void func_00184410(s32, s32, s32);
 
 s32 func_00184100(s32 handle, s32 sound) {
@@ -14,7 +14,7 @@ s32 func_00184100(s32 handle, s32 sound) {
         return error;
     }
     func_00184410(handle, 0xFF, 0);
-    D_0018C9B0.slots[handle].used = 1;
-    D_0018C9B0.slots[handle].sound = sound;
+    titleSndManager.slots[handle].used = 1;
+    titleSndManager.slots[handle].sound = sound;
     return handle;
 }

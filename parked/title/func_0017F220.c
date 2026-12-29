@@ -5,7 +5,7 @@ extern u16 D_00187B70;
 extern u16 D_00187B72;
 extern u8 D_00187B74;
 extern u16 D_00187B76;
-extern u16 *D_0018BA8C;
+extern u16 *titleTextWork;
 extern u16 *D_0018BA90;
 extern u16 *D_0018BA94;
 extern u8 *D_0018BA98;
@@ -144,7 +144,7 @@ void func_0017F220(u16 code, s32 stride, s32 x, s32 y) {
         dst = (base + temp_new) + x;
         limit = D_0018BA94;
     } else {
-        base = D_0018BA8C;
+        base = titleTextWork;
         dst = (base + temp_new) + x;
         limit = D_0018BA90;
     }
@@ -172,7 +172,7 @@ void func_0017F220(u16 code, s32 stride, s32 x, s32 y) {
                     }
                     switch (D_00187B74) {
                         case 1:
-                            if ((under >= D_0018BA8C) && (under < D_0018EFA4)) {
+                            if ((under >= titleTextWork) && (under < D_0018EFA4)) {
                             *under = 0xF000;
                             if (dst[-1] != D_00187B70) {
                                 dst[-1] = 0xF000;
@@ -191,7 +191,7 @@ void func_0017F220(u16 code, s32 stride, s32 x, s32 y) {
                             }
                         }
                         case 0:
-                            if ((shade >= D_0018BA8C) && (shade < D_0018EFA4)) {
+                            if ((shade >= titleTextWork) && (shade < D_0018EFA4)) {
                             *shade = 0xF000;
                         }
                             break;

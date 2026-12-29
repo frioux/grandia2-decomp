@@ -1,5 +1,6 @@
 #include "common.h"
 #include "movie_player.h"
+#include "slots.h"
 
 extern s32 gMoviePaused;
 
@@ -10,8 +11,8 @@ void MovieStart(s32 name, s32 arg1, u8 stereo, u8 format) {
     f32 width;
     f32 height;
 
-    (*(void (**)(char *, s32))0x103E40)(STR_0010C840, name);
-    (*(void (**)(void *, s32, s32))0x10199C)(&gMoviePlayerParams, 0, 0x24);
+    (*(void (**)(char *, s32))scePrintfSlot)(STR_0010C840, name);
+    (*(void (**)(void *, s32, s32))memsetSlot)(&gMoviePlayerParams, 0, 0x24);
     gMoviePlayerParams.unk20 = arg1;
     if (stereo == 0) {
         gMoviePlayerParams.type = 1;
@@ -121,21 +122,21 @@ void MovieStart(s32 name, s32 arg1, u8 stereo, u8 format) {
         height = 448.0f;
         break;
     }
-    gMoviePlayerParams.workSize = (*(s32 (**)(MoviePlayerParams *))0x101514)(&gMoviePlayerParams);
-    gMoviePlayerParams.work = (*(void *(**)(s32))0x1017A8)(gMoviePlayerParams.workSize);
+    gMoviePlayerParams.workSize = (*(s32 (**)(MoviePlayerParams *))func_002564F0_2Slot)(&gMoviePlayerParams);
+    gMoviePlayerParams.work = (*(void *(**)(s32))memAllocSlot)(gMoviePlayerParams.workSize);
     if (gMoviePlayerParams.work == NULL) {
-        (*(void (**)(void))0x101708)();
+        syBtExit();
     }
-    gMoviePlayer = (*(MoviePlayer *(**)(MoviePlayerParams *))0x10151C)(&gMoviePlayerParams);
+    gMoviePlayer = (*(MoviePlayer *(**)(MoviePlayerParams *))func_00256558_2Slot)(&gMoviePlayerParams);
     if (gMoviePlayer == NULL) {
-        (*(void (**)(void))0x101708)();
+        syBtExit();
     }
-    (*(void (**)(MoviePlayer *, s32))0x1015A8)(gMoviePlayer, 0);
-    (*(void (**)(MoviePlayer *, s32))0x1015B8)(gMoviePlayer, 0xFF);
-    (*(void (**)(MoviePlayer *, s32))0x1015BC)(gMoviePlayer, 0);
-    (*(void (**)(MoviePlayer *, f32, f32))0x1015C8)(gMoviePlayer, x, y);
-    (*(void (**)(MoviePlayer *, f32, f32))0x1015CC)(gMoviePlayer, width, height);
-    (*(void (**)(MoviePlayer *, f32))0x1015D0)(gMoviePlayer, 1.0f);
+    (*(void (**)(MoviePlayer *, s32))func_00256A70_2Slot)(gMoviePlayer, 0);
+    (*(void (**)(MoviePlayer *, s32))movSetBrightnessSlot)(gMoviePlayer, 0xFF);
+    (*(void (**)(MoviePlayer *, s32))movSetDarknessSlot)(gMoviePlayer, 0);
+    (*(void (**)(MoviePlayer *, f32, f32))movSetPositionSlot)(gMoviePlayer, x, y);
+    (*(void (**)(MoviePlayer *, f32, f32))movSetSizeSlot)(gMoviePlayer, width, height);
+    (*(void (**)(MoviePlayer *, f32))movSetDepthSlot)(gMoviePlayer, 1.0f);
     gMoviePlayer->vtbl->pause(gMoviePlayer, gMoviePaused);
     gMoviePlayer->vtbl->start(gMoviePlayer, name);
 }

@@ -1,5 +1,6 @@
 // Parked: score 535.
 #include "common.h"
+#include "slots.h"
 
 typedef struct  {
     s32 handle;
@@ -54,7 +55,7 @@ typedef struct  {
     s32 unk0;
     s32 unk4;
 } FileInfo;
-extern SoundWork D_0017FBC0;
+extern SoundWork endingSndManager;
 extern char D_00183080[];
 extern char D_00183088[];
 extern void func_0017B438(char *);
@@ -73,27 +74,27 @@ s32 func_0017BEB0(void) {
     func_0017B438(D_00183080);
     file = func_0017B410(D_00183088, 0);
     if (file != 0) {
-        (*((void (**)(FileInfo *, s32 *)) 0x100354))(file, &sector);
-        (*((void (**)(FileInfo *, s32 *)) 0x100350))(file, &size);
-        (*((s32 (**)(FileInfo *, s32)) 0x100398))(file, size);
+        (*((void (**)(FileInfo *, s32 *)) gdFsGetFileSizeSlot))(file, &sector);
+        (*((void (**)(FileInfo *, s32 *)) gdFsGetFileSctSizeSlot))(file, &size);
+        (*((s32 (**)(FileInfo *, s32)) gdFsReqDrvReadSlot))(file, size);
         request.unk0 = 0;
         request.bank = -1;
         request.data = (void *) file->unk4;
         request.unkC = size;
-        ((s32 (**)(void *)) 0x102220)[0](&request);
-        (*((void (**)(FileInfo *)) 0x100308))(file);
+        ((s32 (**)(void *)) sdPrepare_3Slot)[0](&request);
+        (*((void (**)(FileInfo *)) gdFsCloseSlot))(file);
         for (j = 0; j < 20; j++) {
-            (*((void (**)(void)) 0x100AB0))();
+            njWaitVSync();
         }
-        D_0017FBC0.voiceCount = 0;
+        endingSndManager.voiceCount = 0;
     } else {
-        D_0017FBC0.voiceCount = 0;
+        endingSndManager.voiceCount = 0;
     }
-    D_0017FBC0.voices = func_0017D180(0x1B00);
-    D_0017FBC0.slots = func_0017D180(0x800);
-    D_0017FBC0.slotCount = 0x40;
+    endingSndManager.voices = func_0017D180(0x1B00);
+    endingSndManager.slots = func_0017D180(0x800);
+    endingSndManager.slotCount = 0x40;
     for (i = 0; i < 0x100; i++) {
-        slot = &D_0017FBC0.slots[i];
+        slot = &endingSndManager.slots[i];
         slot->used = 0;
         slot->unk1 = 0;
         slot->sound = 0;
@@ -101,13 +102,13 @@ s32 func_0017BEB0(void) {
         slot->unk5 = 0;
         slot->unk6 = 0;
     }
-    D_0017FBC0.entryCount = 0x10;
+    endingSndManager.entryCount = 0x10;
     do {
     }
     while (0);
     for (i = 0; i < 0x10; i++) {
-        D_0017FBC0.entries[i].key = -1;
-        D_0017FBC0.entries[i].unk2 = 0;
+        endingSndManager.entries[i].key = -1;
+        endingSndManager.entries[i].unk2 = 0;
     }
     return 0;
 }

@@ -1,4 +1,5 @@
 #include "common.h"
+#include "slots.h"
 
 extern u16 gMovieKeepDisplay;
 extern void MovieDiscErrorCallback(s32 arg0, s32 arg1);
@@ -8,8 +9,8 @@ void MovieInitDisplay(void) {
     s32 height = 0x38;
     f32 scale;
 
-    (*(void (**)(s32))0x100958)(0);
-    switch ((*(u32 (**)(void))0x10175C)()) {
+    njSetBorderColor(0);
+    switch (syCblCheckBroadcast()) {
     case 1:
         scale = 1.0f;
         height = 1;
@@ -22,15 +23,15 @@ void MovieInitDisplay(void) {
         height = 0x3A;
         break;
     }
-    (*(void (**)(f32, f32))0x100950)(1.0f, scale);
-    (*(void (**)(s32, s32, s32))0x10043C)(height, 5, 2);
+    njSetAspect(1.0f, scale);
+    njChangeSystem(height, 5, 2);
     if (gMovieKeepDisplay == 0) {
-        (*(void (**)(s32, s32, s32, s32, s32))0x10072C)(0xFFF3CB00, 0, 0x30D40, 0, 0);
-        (*(void (**)(s32, s32, s32))0x100714)(0, 0, 0);
-        (*(void (**)(s32))0x100830)(0xC);
+        njInitVertexBuffer(0xFFF3CB00, 0, 0x30D40, 0, 0);
+        njInitPrint(0, 0, 0);
+        (*(void (**)(s32))njPrintSizeSlot)(0xC);
     }
-    (*(void (**)(u32, s32))0x10097C)(0xFFFFFFFFu, 0x602000);
-    (*(void (**)(void *, s32))0x10032C)(MovieDiscErrorCallback, 0);
-    (*(void (**)(void *))0x100A3C)(MovieVsyncCallback);
-    (*(void (**)(s32, s32, s32))0x100954)(0, 0, 0);
+    njSetConstantAttr(0xFFFFFFFFu, 0x602000);
+    (*(void (**)(void *, s32))func_00254E88Slot)(MovieDiscErrorCallback, 0);
+    (*(void (**)(void *))njSetVSyncFunctionSlot)(MovieVsyncCallback);
+    njSetBackColor(0, 0, 0);
 }

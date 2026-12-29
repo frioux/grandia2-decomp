@@ -1,5 +1,6 @@
 /* unpadded rodata */
 #include "common.h"
+#include "slots.h"
 
 typedef struct {
     u8 pad0[0x10];
@@ -21,7 +22,7 @@ s32 LogoUpdate(void) {
     s32 fade;
     s32 result;
 
-    gLogoPad = (*(Pad * (**)(s32))0x103E24)(0);
+    gLogoPad = (*(Pad * (**)(s32))padGetPeripheralSlot)(0);
     gLogoFading = fade = FadeUpdate();
     if ((gLogoPad->pressed & 8) && D_0010AC98 >= 0xF0) {
         gLogoTimer = 0;

@@ -2,15 +2,15 @@
 #include "battle.h"
 #include "sound_slots.h"
 
-extern SoundWork D_0017FBC0;
+extern SoundWork endingSndManager;
 
-s32 func_0017CF98(s32 id, s32 keep) {
+s32 SoundSetVoiceKeep(s32 id, s32 keep) {
     s32 i;
     SoundStatus status;
     Voice *voice;
 
-    for (i = 0; i < D_0017FBC0.slotCount; i++) {
-        voice = &D_0017FBC0.voices[i];
+    for (i = 0; i < endingSndManager.slotCount; i++) {
+        voice = &endingSndManager.voices[i];
         if (voice->id == id) {
             if (keep != 0) {
                 if (voice->flags & 1) {

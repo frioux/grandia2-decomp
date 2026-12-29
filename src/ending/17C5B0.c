@@ -2,10 +2,10 @@
 #include "battle.h"
 #include "sound_slots.h"
 
-extern SoundWork D_0017FBC0;
+extern SoundWork endingSndManager;
 extern void func_0017C898(s32, s32, s32);
 
-s32 func_0017C5B0(s32 handle, s32 sound) {
+s32 SoundStartInSlot(s32 handle, s32 sound) {
     SdStreamRequest request = { handle, sound, 0, 0 };
     s32 error;
 
@@ -14,7 +14,7 @@ s32 func_0017C5B0(s32 handle, s32 sound) {
         return error;
     }
     func_0017C898(handle, 0xFF, 0);
-    D_0017FBC0.slots[handle].used = 1;
-    D_0017FBC0.slots[handle].sound = sound;
+    endingSndManager.slots[handle].used = 1;
+    endingSndManager.slots[handle].sound = sound;
     return handle;
 }

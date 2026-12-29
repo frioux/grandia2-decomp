@@ -1,7 +1,8 @@
 #include "common.h"
+#include "slots.h"
 
 /* loads the current matrix */
-void func_0017DAC0(f32 *in) {
+void MtxLoad(f32 *in) {
     f32 *current = **(f32 ***)0x10200C;
     s32 i;
 
@@ -11,7 +12,7 @@ void func_0017DAC0(f32 *in) {
 }
 
 /* Transforms a point by the current matrix into its translation row (VU0). */
-void func_0017DAF8(f32 *in) {
+void MtxSetTranslationVec(f32 *in) {
     f32 v[4];
     f32 *m = **(f32 ***)0x10200C;
 
@@ -31,18 +32,16 @@ void func_0017DAF8(f32 *in) {
                  "sqc2 $vf2, 0x30(%1)" : : "r"(v), "r"(m) : "memory");
 }
 
-#define mA (*(f32 (**)(s32))0x100A44)
-#define mB (*(f32 (**)(s32))0x100598)
 
-void func_0017DB58(s32 x, s32 y, s32 z) {
+void MtxRotateXYZ(s32 x, s32 y, s32 z) {
     f32 m[16];
     f32 unused[16];
-    f32 c1 = mA(x);
-    f32 s1 = mB(x);
-    f32 c2 = mA(y);
-    f32 s2 = mB(y);
-    f32 c3 = mA(z);
-    f32 s3 = mB(z);
+    f32 c1 = njSin(x);
+    f32 s1 = njCos(x);
+    f32 c2 = njSin(y);
+    f32 s2 = njCos(y);
+    f32 c3 = njSin(z);
+    f32 s3 = njCos(z);
 
     m[0] = s2 * s3;
     m[1] = s2 * c3;
@@ -60,5 +59,5 @@ void func_0017DB58(s32 x, s32 y, s32 z) {
     m[13] = 0.0f;
     m[14] = 0.0f;
     m[15] = 1.0f;
-    (*(void (**)(s32, f32 *))0x1007E8)(0, m);
+    njMultiMatrix(0, m);
 }

@@ -2,18 +2,18 @@
 #include "battle.h"
 #include "sound_slots.h"
 
-extern SoundWork D_0017FBC0;
+extern SoundWork endingSndManager;
 
-extern s32 func_0017C5B0(s32, s32);
-extern s32 func_0017BB80(void);
+extern s32 SoundStartInSlot(s32, s32);
+extern s32 SoundAllocSlot(void);
 
-s32 func_0017C640(s32 sound) {
+s32 SoundPlayOnce(s32 sound) {
     s32 i;
     SoundSlot *slot;
     SoundStatus status;
 
-    for (i = 0; i < D_0017FBC0.slotCount; i++) {
-        slot = &D_0017FBC0.slots[i];
+    for (i = 0; i < endingSndManager.slotCount; i++) {
+        slot = &endingSndManager.slots[i];
         if (slot->used != 0 && slot->sound == sound) {
             /* matching quirk */
             do {
@@ -21,7 +21,7 @@ s32 func_0017C640(s32 sound) {
                     if (mSdGetStatus(i, &status) != -3) {
                         return i;
                     }
-                    func_0017C5B0(i, sound);
+                    SoundStartInSlot(i, sound);
                     return i;
                 }
                 mSdGetStatus(i, &status);
@@ -31,5 +31,5 @@ s32 func_0017C640(s32 sound) {
             } while (0);
         }
     }
-    func_0017C5B0(func_0017BB80(), sound);
+    SoundStartInSlot(SoundAllocSlot(), sound);
 }

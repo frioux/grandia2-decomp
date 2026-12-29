@@ -1,14 +1,15 @@
 #include "common.h"
+#include "slots.h"
 
 typedef struct {
     u8 pad[0x50];
     s32 unk50;
 } DebugEntry;
 
-extern DebugEntry *func_00179FA8(s32);
+extern DebugEntry *CardGetPort(s32);
 extern s32 func_001852C8();
 
-void func_00178E58(void) {
+void TitlePrintDebugInfo(void) {
     s32 x;
     s32 y;
     s32 i;
@@ -16,19 +17,19 @@ void func_00178E58(void) {
     s32 id;
 
     if (func_001852C8() & 1) {
-        (*(s32 (**)(s32 *, s32 *))0x1017B8)(&x, &y);
-        (*(s32 (**)(s32, char *))0x100818)(0x140002, STR_0018CB30);
-        (*(s32 (**)(s32, char *, s32))0x100810)(0x140003, STR_0018CB40, x);
-        (*(s32 (**)(s32, char *, s32))0x100810)(0x140004, STR_0018CB50, y);
+        (*(s32 (**)(s32 *, s32 *))func_0025F2C8Slot)(&x, &y);
+        (*(s32 (**)(s32, char *))njPrintCSlot)(0x140002, STR_0018CB30);
+        (*(s32 (**)(s32, char *, s32))njPrintSlot)(0x140003, STR_0018CB40, x);
+        (*(s32 (**)(s32, char *, s32))njPrintSlot)(0x140004, STR_0018CB50, y);
     }
     if (func_001852C8() & 2) {
-        (*(s32 (**)(s32, char *))0x100818)(0x140002, STR_0018CB60);
+        (*(s32 (**)(s32, char *))njPrintCSlot)(0x140002, STR_0018CB60);
         i = 0;
         do {
-            n = func_00179FA8(i)->unk50;
+            n = CardGetPort(i)->unk50;
             id = (i + 3) | 0x140000;
             i++;
-            (*(void (**)(s32, char *, s32))0x100810)(id, STR_0018CB70, n);
+            (*(void (**)(s32, char *, s32))njPrintSlot)(id, STR_0018CB70, n);
         } while (i < 4);
     }
 }

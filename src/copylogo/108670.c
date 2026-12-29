@@ -1,4 +1,5 @@
 #include "common.h"
+#include "slots.h"
 
 extern s8 gFadeMode;
 extern f32 gFadeStep;
@@ -15,7 +16,7 @@ s32 FadeUpdate(void) {
             gFadeLevel = 0.0f;
             gFadeMode = 0;
         }
-        (*(void (**)(f32))0x100650)(gFadeLevel);
+        thSetFadeAlpha(gFadeLevel);
         break;
     case 2:
         state = 2;
@@ -24,7 +25,7 @@ s32 FadeUpdate(void) {
             gFadeLevel = 1.0f;
             gFadeMode = 0;
         }
-        (*(void (**)(f32))0x100650)(gFadeLevel);
+        thSetFadeAlpha(gFadeLevel);
         break;
     }
     return state;

@@ -1,29 +1,30 @@
 #include "common.h"
 #include "title_menu.h"
+#include "slots.h"
 
-extern ScreenFade D_00187B08;
+extern ScreenFade titleFade;
 
-void func_00179CA0(s32 color, f32 alpha) {
-    D_00187B08.color = color;
-    D_00187B08.alpha = alpha;
+void FadeSet(s32 color, f32 alpha) {
+    titleFade.color = color;
+    titleFade.alpha = alpha;
 }
 
-void func_00179CB8(s32 *color, f32 *alpha) {
-    *color = D_00187B08.color;
-    *alpha = D_00187B08.alpha;
+void FadeGet(s32 *color, f32 *alpha) {
+    *color = titleFade.color;
+    *alpha = titleFade.alpha;
 }
 
-void func_00179CD8(s32 mode) {
+void FadeBegin(s32 mode) {
     switch (mode) {
     case 0:
-        D_00187B08.active = 1;
-        D_00187B08.step = -0.06f;
-        D_00187B08.target = 0.0f;
+        titleFade.active = 1;
+        titleFade.step = -0.06f;
+        titleFade.target = 0.0f;
         break;
     case 1:
-        D_00187B08.active = 1;
-        D_00187B08.target = 1.0f;
-        D_00187B08.step = 0.06f;
+        titleFade.active = 1;
+        titleFade.target = 1.0f;
+        titleFade.step = 0.06f;
         break;
     }
 }
@@ -37,9 +38,8 @@ typedef struct {
 
 extern u8 *D_0018BA7C;
 
-#define SetState (*(void (**)(s32, s32))0x100588)
 
-void func_00179D40(ScreenFade *p) {
+void FadeDraw(ScreenFade *p) {
     f32 f;
     s32 a;
     Vertex *v;
@@ -47,14 +47,14 @@ void func_00179D40(ScreenFade *p) {
     f32 rhw;
 
     if (p->active != 0) {
-        if (D_00187B08.alpha != D_00187B08.target) {
-            D_00187B08.alpha += D_00187B08.step;
+        if (titleFade.alpha != titleFade.target) {
+            titleFade.alpha += titleFade.step;
         }
-        if (D_00187B08.alpha >= 1.0f) {
-            D_00187B08.alpha = 1.0f;
+        if (titleFade.alpha >= 1.0f) {
+            titleFade.alpha = 1.0f;
         }
-        if (D_00187B08.alpha <= 0.0f) {
-            D_00187B08.alpha = 0.0f;
+        if (titleFade.alpha <= 0.0f) {
+            titleFade.alpha = 0.0f;
         }
         v = (Vertex *)(D_0018BA7C + 0xE000);
         a = p->alpha * 255.0f;
@@ -81,11 +81,11 @@ void func_00179D40(ScreenFade *p) {
             v[3].z = rhw;
             v[3].color = color;
             if (a == 0xFF) {
-                (*(void (**)(Vertex *, s32, s32))0x1005E4)(v, 4, 0);
+                njDrawPolygon(v, 4, 0);
             } else {
-                SetState(0, 8);
-                SetState(1, 6);
-                (*(void (**)(Vertex *, s32, s32))0x1005E4)(v, 4, 1);
+                njColorBlendingMode(0, 8);
+                njColorBlendingMode(1, 6);
+                njDrawPolygon(v, 4, 1);
             }
         }
     }

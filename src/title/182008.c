@@ -5,7 +5,7 @@ extern u16 D_0018F074;       /* animation timer */
 extern NJS_TEXANIM D_0018C180[];
 
 /* draws the two animated markers, four frames of six ticks each */
-void func_00182008(NJS_SPRITE *sprite) {
+void TitleDrawMarkers(NJS_SPRITE *sprite) {
     s32 u = (D_0018F074 >> 2) * 0x18;
     s32 last;
 
