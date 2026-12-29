@@ -1,7 +1,5 @@
-/* PARKED at score 445: four nops are missing, nothing else. The disc pads the
- * branch back to the end of the `do { } while (0)` block from the arm that was
- * moved behind it (the assembler's rule for short loops); ours is judged too far. */
 #include "common.h"
+#pragma oldas
 #include "slots.h"
 
 typedef struct {
@@ -99,26 +97,26 @@ void DebugObjectPage(void) {
             }
         }
     }
-do {
-if (object == NULL) {
-part = NULL;
-break;
-}
-if (object->flags & 8) {
-D_00236AD4 = 0;
-} else {
-D_00236AD4 = 1;
-}
-part = ChrModelGetPartByIndex(object, D_00236ACC);
-if (part == NULL) {
-break;
-}
-if (part->flags & 8) {
-D_00236AD8 = 0;
-} else {
-D_00236AD8 = 1;
-}
-} while (0);
+    do {
+        if (object == NULL) {
+            part = NULL;
+            break;
+        }
+        if (object->flags & 8) {
+            D_00236AD4 = 0;
+        } else {
+            D_00236AD4 = 1;
+        }
+        part = ChrModelGetPartByIndex(object, D_00236ACC);
+        if (part == NULL) {
+            break;
+        }
+        if (part->flags & 8) {
+            D_00236AD8 = 0;
+        } else {
+            D_00236AD8 = 1;
+        }
+    } while (0);
     if (gFieldPad->held & 0x200) {
         if (gFieldPad->pressed & 0x10) {
             D_00236AC0--;
@@ -215,22 +213,22 @@ D_00236AD8 = 1;
     } else {
         part = (void *) 0;
     }
-do {
-    if (reset && object != NULL) {
-        D_00236AD4 = 1;
-        if (object->flags & 8) {
-            D_00236AD4 = 0;
+    do {
+        if (reset && object != NULL) {
+            D_00236AD4 = 1;
+            if (object->flags & 8) {
+                D_00236AD4 = 0;
+            }
         }
-    }
-} while (0);
-do {
-    if (resetPart && part != NULL) {
-        D_00236AD8 = 1;
-        if (part->flags & 8) {
-            D_00236AD8 = 0;
+    } while (0);
+    do {
+        if (resetPart && part != NULL) {
+            D_00236AD8 = 1;
+            if (part->flags & 8) {
+                D_00236AD8 = 0;
+            }
         }
-    }
-} while (0);
+    } while (0);
     njPrintC((D_00236AD0 + 4) | 0x10000, STR_0023D720);
     njPrint(0x20004, STR_0023D728, D_00236AE8[D_00236AC4]);
     njPrint(0x20005, STR_0023D738, D_00236AC8);
@@ -291,12 +289,12 @@ do {
                 size.z = f;
             }
             offset.z = (offset.y = (offset.x = 0));
-            
-njPushMatrixEx();
+
+            njPushMatrixEx();
             (*((void (**)(Vec3 *)) njTranslateVSlot))(&object->pos);
             (*((void (**)(Angle3 *, s32)) njRotateExSlot))(&object->rot, 0);
-            
-DbgDrawBox(&object->unk54, &size, 0xFFC0C0C0);
+
+            DbgDrawBox(&object->unk54, &size, 0xFFC0C0C0);
             njPopMatrixEx();
         }
     }
