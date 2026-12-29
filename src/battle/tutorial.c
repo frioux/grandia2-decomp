@@ -95,7 +95,7 @@ extern s32 btlPadPressed;
 extern s32 dbgAiSkill;
 extern void BtlFadeStart(s32 a, s32 b, s32 c, s32 d);
 extern void BtlTextClear(s32 line, s32 length);
-extern void func_001395F8(s32 arg0);
+extern void BtlTargetMenuSetCost(s32 arg0);
 extern s32 TextGlyphTextureLoad(s32 character, s32 line, s32 x);
 extern s32 btlAbortStatus;
 extern s32 btlSlowCounter;
@@ -417,7 +417,7 @@ void TutorialStep(void) {
 
                 arrow->flags = kind;
                 if ((kind & 0xFF00) == 0x100) {
-                    func_001395F8((kind & 0xF0) >> 4);
+                    BtlTargetMenuSetCost((kind & 0xF0) >> 4);
                     t->script += 4;
                 } else {
                     t->script += 2;

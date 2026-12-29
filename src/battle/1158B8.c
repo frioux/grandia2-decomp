@@ -1,7 +1,7 @@
 #include "common.h"
 #include "slots.h"
 
-void func_001158B8(void) {
+void BtlScreenFxRelease(void) {
 }
 
 typedef struct  {
