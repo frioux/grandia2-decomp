@@ -286,6 +286,23 @@ newlib is a collection of files under several notices, listed in its
  */
 ```
 
+- Cygnus's assembly for the R5900 (13 files): `machine/r5900/memchr.S`,
+  `memcmp.S`, `memcpy.S`, `memmove.S`, `memset.S`, `strcat.S`, `strchr.S`,
+  `strcmp.S`, `strcpy.S`, `strlen.S`, `strncat.S`, `strncmp.S`, `strncpy.S`,
+  written by Jeff Johnston. They are in no newlib release; the text comes from
+  `patches/newlib-1.10.0-PS2.patch` in the history of
+  https://github.com/ps2dev/ps2toolchain, and each file here keeps its header:
+
+```
+   ============================================================
+   Copyright (C) 1999 by Cygnus Solutions. All rights reserved.
+ 
+   Permission to use, copy, modify, and distribute this
+   software is freely granted, provided that this notice
+   is preserved.
+   ============================================================  */
+```
+
 - David M. Gay's notice (22 files): `stdlib/mprec.c`, `dtoa.c`, `strtod.c`
   (and `strtof`, see above):
 
