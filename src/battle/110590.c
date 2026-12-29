@@ -1,6 +1,7 @@
 #include "common.h"
 #include "battle.h"
 #include "slots.h"
+#include "btl_actor.h"
 
 typedef struct {
     u32 unk0[2];

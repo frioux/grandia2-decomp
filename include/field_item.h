@@ -15,7 +15,9 @@ typedef struct {
     s8 type;
     s8 rare;
     u8 icon;
-    u8 pad3D[3];
+    u8 pad3D;
+    s8 kind; /* what the battle draws for it: the icon by its name */
+    u8 pad3F;
     s32 gold;
     u32 equip; /* offset of its ItemEquipData from the file's start */
     u32 use;   /* offset of its ItemUseData */

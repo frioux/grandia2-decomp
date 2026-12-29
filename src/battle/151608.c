@@ -80,7 +80,7 @@ void BtlChrStateKo(Actor *actor) {
                 btlSlowTimer = 0;
                 CameraStart(2, 0x40, actor, 0);
                 for (i = 0, unit = btlUnits; i < 4; i++, unit++) {
-                    if (unit->health <= 0 && unit->life >= 2) {
+                    if (unit->sheet.hp <= 0 && unit->life >= 2) {
                         unit->flags |= 8;
                     }
                 }
@@ -125,12 +125,12 @@ void BtlChrStateKo(Actor *actor) {
                 btlSlowTimer = 0;
             }
             actor->time = 0;
-            effect = (Effect *)((u8 *)gItems + gItems[actor->item].effect);
+            effect = (Effect *)((u8 *)gItems + gItems[actor->sheet.equip[4]].effect);
             if (effect->type == 0x78) {
                 MemberData *own = actor->data;
 
-                actor->item = 0;
-                ActorCalcPartySheet(actor, &actor->name, own->sheetKind);
+                actor->sheet.equip[4] = 0;
+                ActorCalcPartySheet(actor, &actor->sheet.name, own->record);
                 FxHitSpawn(2, actor->index, UnitPartPosition(actor->index, 1), 0);
                 actor->step = 0;
                 actor->state++;

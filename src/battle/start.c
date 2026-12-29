@@ -4,6 +4,7 @@
 #include "common.h"
 #include "battle.h"
 #include "slots.h"
+#include "btl_actor.h"
 
 typedef struct {
     f32 *points;
@@ -12,7 +13,7 @@ typedef struct {
     s32 count;
 } Shape;
 
-extern BattleUnit btlEnemyUnits[];
+extern Actor btlEnemyUnits[];
 extern s32 btlStartAdvantage;
 extern s32 btlPhase;
 extern s32 btlPhaseStep;
@@ -45,7 +46,7 @@ void BtlStartCamDefaultZoom(BattleCamera *camera, CameraShot *script);
 void BtlStartUpdate(void) {
     s32 *timer = &btlStartTimer;
     s32 i;
-    BattleUnit *actor;
+    Actor *actor;
 
     switch (btlPhaseStep) {
     case 0:
@@ -105,11 +106,11 @@ void BtlStartUpdate(void) {
         IpPanelSetMode(4, 0x10, 1);
         IpGaugeSetShown(1);
         if (btlStartAdvantage == 2) {
-            BattleUnit *member;
+            Actor *member;
             s32 j;
 
             for (j = 0, member = btlUnits; j < 4; j++, member++) {
-                member->gauge += 0.5f;
+                member->charge += 0.5f;
             }
         }
         if (gSpecialBattle >= 0x65) {
@@ -277,7 +278,7 @@ void BtlSpecialIntroCamLookUp(BattleCamera *view, CameraShot *shot) {
         f32 y;
         u16 low;
 
-        view->smooth_distance = btlUnits[4].height * 1.5f + 100.0f;
+        view->smooth_distance = btlUnits[4].radius * 1.5f + 100.0f;
         at = UnitPartPosition(4, 1);
         view->x = at->x;
         y = at->y;
@@ -288,8 +289,8 @@ void BtlSpecialIntroCamLookUp(BattleCamera *view, CameraShot *shot) {
         } else {
             view->smooth_pitch = 0x3000;
         }
-        view->y += btlUnits[4].height * 0.3f;
-        facing = btlUnits[4].facing;
+        view->y += btlUnits[4].radius * 0.3f;
+        facing = btlUnits[4].angle;
         if (((facing + 0x8000) & 0xFFFF) > 0x8000) {
             low = facing;
             view->yaw = (low + 0x7800) & 0xFFFF;
@@ -326,9 +327,9 @@ void BtlSpecialIntroCamPullBack(BattleCamera *camera, CameraShot *shot) {
         at = UnitPartPosition(4, 1);
         camera->x = at->x;
         camera->pitch = 0x3E00;
-        camera->y = at->y + btlUnits[4].height * 0.2f;
+        camera->y = at->y + btlUnits[4].radius * 0.2f;
         camera->z = at->z;
-        facing = btlUnits[4].facing;
+        facing = btlUnits[4].angle;
         if (((facing + 0x8000) & 0xFFFF) > 0x8000) {
             low = facing;
             camera->yaw = (low + 0x7800) & 0xFFFF;

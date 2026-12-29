@@ -54,11 +54,11 @@ void ActionEnemyMeleeMove(Actor *actor) {
         case 3:
             BtlUnitTurnToTarget(actor);
             if (BtlMotionEventFind(actor, 3, 0) && BtlUnitAttackReaches(actor)) {
-                Skill *skill = &data->skills[actor->skill];
+                EnemySkill *skill = &data->skills[actor->skill];
                 s32 angle = ANGLE(actor->position.x - target->position.x, actor->position.z - target->position.z);
 
-                if (skill->strength > 0) {
-                    UnitHitReaction(target, angle, ((skill->element + 1) << 8) | 3, 0.0f);
+                if (skill->attackPower > 0) {
+                    UnitHitReaction(target, angle, ((skill->attackType + 1) << 8) | 3, 0.0f);
                 } else {
                     UnitHitReaction(target, angle, 3, 0.0f);
                 }
@@ -71,7 +71,7 @@ void ActionEnemyMeleeMove(Actor *actor) {
                 actor->flags &= 0xFFFFFFFE;
                 actor->state++;
                 actor->step = 0;
-                actor->unkC0 = 1;
+                actor->turnPhase = 1;
                 actor->charge = data->skills[actor->skill].wait * 0.0001f;
                 actor->step = 1;
             }

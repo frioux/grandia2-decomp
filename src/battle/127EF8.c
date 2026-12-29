@@ -1,5 +1,6 @@
 #include "common.h"
 #include "battle.h"
+#include "btl_actor.h"
 #pragma oldas
 
 extern s32 btlCameraShotViewUnit;
@@ -23,7 +24,7 @@ void BtlCamProcChaseUnit(BattleCamera *camera, CameraShot *shot) {
             btlCamChaseOfsX = 0.0f;
             shot->step = 1;
         }
-        start = (Vec3f *)btlUnits[btlCameraShotViewUnit].position;
+        start = (Vec3f *)&btlUnits[btlCameraShotViewUnit].position.x;
         camera->x = start->x;
         camera->y = start->y + 100.0f;
         camera->z = start->z;
@@ -33,8 +34,8 @@ void BtlCamProcChaseUnit(BattleCamera *camera, CameraShot *shot) {
             shot->step++;
         }
     } else {
-        ox = (btlUnits[btlCameraShot.view_unit].position[0] * 0.7f) - camera->offset.x;
-        oz = (btlUnits[btlCameraShot.view_unit].position[2] + 800.0f) - camera->offset.z;
+        ox = (btlUnits[btlCameraShot.view_unit].position.x * 0.7f) - camera->offset.x;
+        oz = (btlUnits[btlCameraShot.view_unit].position.z + 800.0f) - camera->offset.z;
         if (__builtin_fabsf(ox) < 100.0f) {
             if (btlCamChaseVelX > 0.0f) {
                 btlCamChaseVelX -= 0.05f;
@@ -83,7 +84,7 @@ void BtlCamProcChaseUnit(BattleCamera *camera, CameraShot *shot) {
         }
         camera->offset.x += btlCamChaseVelX;
         camera->offset.z += btlCamChaseVelZ;
-        position = (Vec3f *)btlUnits[btlCameraShot.view_unit].position;
+        position = (Vec3f *)&btlUnits[btlCameraShot.view_unit].position.x;
         dx = position->x - camera->x;
         if (__builtin_fabsf(dx) < 50.0f) {
             if (btlCamChaseOfsX > 0.0f) {

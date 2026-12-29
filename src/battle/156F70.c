@@ -27,7 +27,7 @@ void BtlEnemyStateWait(Actor *actor) {
     case 0:
         switch (actor->step) {
         case 0:
-            actor->rate = actor->agility / btlAverageSpeed / (btlPartyLeft * 60.0f + 240.0f);
+            actor->rate = actor->sheet.agility / btlAverageSpeed / (btlPartyLeft * 60.0f + 240.0f);
             if (actor->target >= 4 || target->life < 0x40) {
                 actor->target = AiPickTarget(actor, 0, 0x1004);
                 target = &btlUnits[actor->target];
@@ -45,7 +45,7 @@ void BtlEnemyStateWait(Actor *actor) {
             actor->timer--;
             if (!(actor->charge <= 0.0f || actor->timer <= 0)) {
                 if (!BtlUnitMoveToward(actor, &actor->goal, 3,
-                        actor->moveSpeed * 9.6f * (btlActingUnit == 0xC ? actor->paceScale : 0.01f), 10.0f)) {
+                        actor->sheet.moveSpeed * 9.6f * (btlActingUnit == 0xC ? actor->sheet.paceScale : 0.01f), 10.0f)) {
                     return;
                 }
             }
@@ -60,7 +60,7 @@ void BtlEnemyStateWait(Actor *actor) {
         case 0:
             SET_MOTION_SHAPE(actor, data->motions[0], data->shapes[0], data->events[0], 0.0f);
             BtlMotionSetTime(actor, floorf(((f32)actor->motion->frames - 2.0f) * (syRand() / 32768.0f)));
-            actor->rate = actor->agility / btlAverageSpeed / (btlPartyLeft * 60.0f + 240.0f);
+            actor->rate = actor->sheet.agility / btlAverageSpeed / (btlPartyLeft * 60.0f + 240.0f);
             actor->time = 0;
             actor->step++;
         case 1:
@@ -86,25 +86,25 @@ void BtlEnemyStateWait(Actor *actor) {
                     AiEnemyChooseCommand(actor, 0);
                 }
                 if (actor->charge <= 0.0f) {
-                    Skill *skill;
+                    EnemySkill *skill;
 
                     actor->goal = actor->position;
-                    actor->timer = actor->patience;
+                    actor->timer = actor->sheet.patience;
                     actor->flags &= 0xFFFFFFEF;
-                    actor->unkC0 = 2;
+                    actor->turnPhase = 2;
                     actor->charge = 1.0f;
                     actor->rate = 0.0f;
                     skill = &data->skills[actor->skill];
-                    if ((skill->cost > 0 && (skill->cost > actor->points || (actor->status & 0x20))) ||
-                        (skill->cost2 > 0 && (skill->cost2 > actor->points2 || (actor->status & 0x40)))) {
+                    if ((skill->cost > 0 && (skill->cost > actor->sheet.mp || (actor->sheet.status & 0x20))) ||
+                        (skill->cost2 > 0 && (skill->cost2 > actor->sheet.sp || (actor->sheet.status & 0x40)))) {
                         actor->skill = 0;
                         skill = &data->skills[actor->skill];
                         do {
                             actor->target = AiPickTarget(actor, 2, 1);
                         } while (actor->target == actor->index);
                     }
-                    if (!(actor->status & 8)) {
-                        switch ((s8)(skill->kind - 1)) {
+                    if (!(actor->sheet.status & 8)) {
+                        switch ((s8)(skill->area - 1)) {
                         case 7:
                         case 9:
                         case 11:

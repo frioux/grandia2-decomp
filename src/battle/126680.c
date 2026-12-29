@@ -1,6 +1,7 @@
 #include "common.h"
 #include "battle.h"
 #include "slots.h"
+#include "btl_actor.h"
 
 /* Moves the view a step along the camera move in progress. */
 void BtlCamBlend(void) {

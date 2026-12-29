@@ -95,7 +95,7 @@ void ActionEnemyCastMove(Actor *actor) {
         BattleFree(work->events);
         BattleFree(actor->work);
         SET_MOTION_SHAPE(actor, data->motions[0], data->shapes[0], data->events[0], 0.0f);
-        actor->unkC0 = 1;
+        actor->turnPhase = 1;
         actor->charge = data->skills[actor->skill].wait * 0.0001f;
         actor->goal = actor->position;
         BtlUnitSetState(actor, 0x80);

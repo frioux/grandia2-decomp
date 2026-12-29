@@ -7,7 +7,7 @@ extern void BtlUnitSetState(void *object, s32 command);
 
 void ActionEnemyChargeMove(Actor *actor) {
     EnemyData *data = actor->data;
-    Skill *skill;
+    EnemySkill *skill;
 
     switch (actor->step) {
     case 0:

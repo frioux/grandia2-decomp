@@ -183,24 +183,6 @@ void BtlChrStateSpecialCast(Caster *actor) {
     }
 }
 
-/* A record of the party's moves (SYS.AFS:7). */
-typedef struct {
-    u8 unk0[2];
-    u8 name[0x12];
-    s16 cost;
-    u8 unk16[0xC];
-    s16 recovery;
-    u8 unk24[0x48];
-} PartyMove;
-
-typedef struct {
-    u8 unk0[0x40];
-    Motion *ready;
-    Motion *act;
-    u8 unk48[0x30];
-    void *readyEvents;
-} MemberData;
-
 typedef struct {
     s32 actor;
     u8 unk4[0x24];
@@ -264,8 +246,8 @@ s32 ActionPartyMoveBegin(PartyObject *object) {
     MessageShow(move->name, 0x12, 0xB4);
     BtlLightFadeStart(object, 1, 0x20, 0.25f);
     SoundSetVolume(0x7E, 0xE0, 0xF5);
-    if (object->motion != object->data->ready && object->motion != object->data->act) {
-        SET_MOTION(object, object->data->ready, object->data->readyEvents, 0.0f);
+    if (object->motion != object->data->motions[2] && object->motion != object->data->motions[3]) {
+        SET_MOTION(object, object->data->motions[2], object->data->events[2], 0.0f);
     }
     return 1;
 }

@@ -1,6 +1,7 @@
 #include "common.h"
 #include "battle.h"
 #include "slots.h"
+#include "btl_actor.h"
 
 extern void EnvSkyRelease();
 extern s32 btlStartMode;

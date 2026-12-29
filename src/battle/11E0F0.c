@@ -1,5 +1,6 @@
 #include "common.h"
 #include "battle.h"
+#include "btl_actor.h"
 
 extern void BtlUnitSetState(u8 *, s32);
 
@@ -13,7 +14,7 @@ void BtlUnitSetReactionHandler(u8 *p, s32 value) {
 
 typedef struct {
     s32 unk0;
-    BattleUnit *unit;
+    Actor *unit;
     s32 facing;
     s32 unkC;
     s32 action;
@@ -40,11 +41,11 @@ typedef struct {
 
 extern s32 btlActingUnit;
 extern void BtlHitShowEffect(Reaction11E120 *);
-extern void BtlUnitHitReact(BattleUnit *, s32, s32, f32);
-extern void DamageGaugeAdd(s32, BattleUnit *);
+extern void BtlUnitHitReact(Actor *, s32, s32, f32);
+extern void DamageGaugeAdd(s32, Actor *);
 
 /* Makes a living unit react to a hit of some strength from a direction. */
-void UnitHitReaction(BattleUnit *unit, s32 facing, s32 flags, f32 power) {
+void UnitHitReaction(Actor *unit, s32 facing, s32 flags, f32 power) {
     Stats11E120 *stats = &((Unit11E120 *)unit)->stats;
     Reaction11E120 first;
     Reaction11E120 second;
@@ -52,7 +53,7 @@ void UnitHitReaction(BattleUnit *unit, s32 facing, s32 flags, f32 power) {
     if (stats->hp <= 0) {
         return;
     }
-    if (unit->id == btlActingUnit) {
+    if (unit->index == btlActingUnit) {
         return;
     }
     if (!(flags & 4)) {
@@ -113,14 +114,14 @@ typedef struct {
 extern s32 btlPhase;
 extern Vec3f *UnitPartPosition(s32, s32);
 extern void SparkSpawn(s32, Vec3f *, s32);
-extern void FxAfterimageSnapshot(BattleUnit *, s32, f32, f32, f32);
-extern void FxStoredDamageMarkBurst(BattleUnit *);
+extern void FxAfterimageSnapshot(Actor *, s32, f32, f32, f32);
+extern void FxStoredDamageMarkBurst(Actor *);
 extern void BtlHudDamageNumSpawn(s32, Vec3f *, s32);
 extern u32 SePlay(s32, f32 *);
-extern void BtlUnitApplyDamage(BattleUnit *, s32, s32, s32);
+extern void BtlUnitApplyDamage(Actor *, s32, s32, s32);
 
 /* Takes a unit's hit points away, or gives them back for a negative amount. */
-void BtlUnitChangeHp(BattleUnit *unit, s32 damage, s32 flags) {
+void BtlUnitChangeHp(Actor *unit, s32 damage, s32 flags) {
     Stats11E278 *stats = &((Unit11E278 *) unit)->stats;
     Vec3f pos;
     if ((btlPhase != 0x80) && (damage >= 0)) {
@@ -129,11 +130,11 @@ void BtlUnitChangeHp(BattleUnit *unit, s32 damage, s32 flags) {
     if (stats->hp <= 0) {
         return;
     }
-    pos = *UnitPartPosition(unit->id, 1);
+    pos = *UnitPartPosition(unit->index, 1);
     if (damage >= 0) {
         if (!(flags & 2)) {
-            SparkSpawn(1, &pos, unit->facing);
-            if (!(unit->flags & 0x20)) {
+            SparkSpawn(1, &pos, unit->angle);
+            if (!(unit->visible & 0x20)) {
                 FxAfterimageSnapshot(unit, 0, 1.0f, 0.0f, 0.0f);
             }
         }
@@ -143,9 +144,9 @@ void BtlUnitChangeHp(BattleUnit *unit, s32 damage, s32 flags) {
         if (flags & 1) {
             BtlHudDamageNumSpawn(damage, &pos, 5);
         }
-        SePlay(0x17, unit->position);
+        SePlay(0x17, &unit->position.x);
         if (!(stats->status & 6)) {
-            BtlUnitHitReact(unit, unit->facing, 0x41, 0.0f);
+            BtlUnitHitReact(unit, unit->angle, 0x41, 0.0f);
         }
     } else {
         stats->hp -= damage;
@@ -158,7 +159,7 @@ void BtlUnitChangeHp(BattleUnit *unit, s32 damage, s32 flags) {
         if (flags & 1) {
             BtlHudDamageNumSpawn(-damage, &pos, 1);
         }
-        SePlay(0xA, unit->position);
+        SePlay(0xA, &unit->position.x);
         return;
     }
     BtlUnitApplyDamage(unit, damage, 0, 0);

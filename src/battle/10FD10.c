@@ -1,6 +1,7 @@
 #include "common.h"
 #include "battle.h"
 #include "slots.h"
+#include "btl_actor.h"
 
 extern void func_00144880();
 extern s32 BtlFileLoad(s32 *, s32);

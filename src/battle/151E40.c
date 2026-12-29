@@ -68,7 +68,7 @@ extern s32 SePlay(s32, ActorVec *);
 #define TURN(x, z) ((s32)((double)((f32 (*)(f32, f32)) * (s32 *)atan2fSlot)(x, z) * 65536.0 / 6.283184))
 #define FACE(actor, other)                                                                                             \
     TURN(btlUnits[other].position.x - (actor)->position.x, btlUnits[other].position.z - (actor)->position.z)
-#define TARGET btlUnits[actor->unk5C]
+#define TARGET btlUnits[actor->attacker]
 
 /* A party member dodging: a side step, or with option 0x100 a warp; it may strike back. */
 void BtlChrStateEvade(Actor *actor) {
@@ -85,7 +85,7 @@ void BtlChrStateEvade(Actor *actor) {
     case 0:
         switch (actor->step) {
         case 0:
-            actor->angle = FACE(actor, actor->unk5C);
+            actor->angle = FACE(actor, actor->attacker);
             left = SIN(actor->angle + 0x4000) * 100.0f + actor->position.x;
             left *= left;
             z = COS(actor->angle + 0x4000) * 100.0f + actor->position.z;
@@ -123,7 +123,7 @@ void BtlChrStateEvade(Actor *actor) {
             }
             actor->step++;
         case 1:
-            actor->angle = FACE(actor, actor->unk5C);
+            actor->angle = FACE(actor, actor->attacker);
             if (actor->time < 16) {
                 if (actor->time < 6 && !(actor->time & 1)) {
                     PtclBtlDustSpawn(2, 0, actor->position.x, actor->position.z);
@@ -143,7 +143,7 @@ void BtlChrStateEvade(Actor *actor) {
                 if (BtlMotionEventFind(actor, 1, 0) || BtlMotionEventFind(actor, 3, 0)) {
                     old = actor->life;
                     actor->life = 0x85;
-                    actor->target = actor->unk5C;
+                    actor->target = actor->attacker;
                     if (BtlUnitAttackReaches(actor)) {
                         Actor *other = &btlUnits[actor->target];
 
@@ -176,7 +176,7 @@ void BtlChrStateEvade(Actor *actor) {
                 SET_MOTION(actor, data->motions[13], data->events[13], 0.0f);
                 actor->last = actor->end;
                 actor->nextEvents = NULL;
-                actor->angle = FACE(actor, actor->unk5C);
+                actor->angle = FACE(actor, actor->attacker);
                 reach = SQRT((TARGET.position.x - actor->position.x) * (TARGET.position.x - actor->position.x) +
                              (TARGET.position.z - actor->position.z) * (TARGET.position.z - actor->position.z));
                 reach += btlChrParams[data->character - 1].reach + actor->radius + TARGET.radius;
@@ -195,7 +195,7 @@ void BtlChrStateEvade(Actor *actor) {
                 actor->position.x = actor->goal.x;
                 actor->position.z = actor->goal.z;
             }
-            actor->angle = FACE(actor, actor->unk5C);
+            actor->angle = FACE(actor, actor->attacker);
             actor->time = 0;
             actor->step++;
         case 2:
@@ -210,7 +210,7 @@ void BtlChrStateEvade(Actor *actor) {
             break;
         case 3:
             BtlUnitMoveDir(actor, 0, 3, 0.0f);
-            actor->angle = FACE(actor, actor->unk5C);
+            actor->angle = FACE(actor, actor->attacker);
             actor->fade += 0.0625f;
             if (actor->fade > 1.0f) {
                 actor->fade = 1.0f;
@@ -223,11 +223,11 @@ void BtlChrStateEvade(Actor *actor) {
             }
             break;
         case 4:
-            actor->angle = FACE(actor, actor->unk5C);
+            actor->angle = FACE(actor, actor->attacker);
             if (BtlMotionEventFind(actor, 1, 0) || BtlMotionEventFind(actor, 3, 0)) {
                 old = actor->life;
                 actor->life = 0x86;
-                actor->target = actor->unk5C;
+                actor->target = actor->attacker;
                 if (BtlUnitAttackReaches(actor)) {
                     Actor *other = &btlUnits[actor->target];
 

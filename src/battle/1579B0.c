@@ -56,7 +56,7 @@ void BtlEnemyStateHit(Actor *actor) {
                     actor->step++;
                 }
             } else if (actor->time + actor->end * 2.0f >= 68.0f) {
-                if (actor->status & 6) {
+                if (actor->sheet.status & 6) {
                     actor->state++;
                     actor->step = 0;
                 } else {
@@ -84,12 +84,12 @@ void BtlEnemyStateHit(Actor *actor) {
                     }
                     actor->keep.v.wait += 1.0f;
                 }
-                actor->turns--;
-                if (actor->turns <= 0) {
-                    actor->status &= ~6;
+                actor->sheet.ailmentTimer--;
+                if (actor->sheet.ailmentTimer <= 0) {
+                    actor->sheet.status &= ~6;
                 }
             }
-            if (!(actor->status & 6)) {
+            if (!(actor->sheet.status & 6)) {
                 BtlUnitSetState(actor, 0x40);
             }
             break;

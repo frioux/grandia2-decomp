@@ -1,7 +1,8 @@
 #include "common.h"
 #include "battle.h"
+#include "btl_actor.h"
 
-extern void CameraStart(s32, s32, BattleUnit *, void (*)(BattleCamera *, CameraShot *));
+extern void CameraStart(s32, s32, Actor *, void (*)(BattleCamera *, CameraShot *));
 
 extern u8 btlOptionFlags;
 extern u32 btlPadPressed; /* pad buttons pressed */
@@ -33,7 +34,7 @@ void BtlCamViewInput(void) {
                         } else {
                             btlCameraShot.view_unit = 3;
                         }
-                    } while (btlUnits[btlCameraShot.view_unit].state == 0);
+                    } while (btlUnits[btlCameraShot.view_unit].life == 0);
                 } else {
                     do {
                         if (btlCameraShot.view_unit < 3) {
@@ -41,7 +42,7 @@ void BtlCamViewInput(void) {
                         } else {
                             btlCameraShot.view_unit = 0;
                         }
-                    } while (btlUnits[btlCameraShot.view_unit].state == 0);
+                    } while (btlUnits[btlCameraShot.view_unit].life == 0);
                 }
             }
         }

@@ -2,6 +2,7 @@
 #include "common.h"
 #include "battle.h"
 #include "slots.h"
+#include "btl_actor.h"
 
 /* what the routines that do nothing print */
 extern s32 D_0016C1D8;

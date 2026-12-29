@@ -1,6 +1,7 @@
 #include "common.h"
 #include "battle.h"
 #include "slots.h"
+#include "btl_actor.h"
 
 extern void BtlUnitSetState(void *, s32);
 extern void FxTraceStopAll(s32, f32);
@@ -54,7 +55,7 @@ void BtlUnitHitReact(void *arg0, s32 arg1, s32 arg2, f32 fparg0) {
 
 typedef struct {
     s32 unk0;
-    BattleUnit *unit;
+    Actor *unit;
     s32 facing;             /* +0x8 */
     s32 unkC;
     s32 action;             /* +0x10 */

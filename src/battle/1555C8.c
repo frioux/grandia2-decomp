@@ -1,5 +1,6 @@
 #include "common.h"
 #include "battle.h"
+#include "btl_actor.h"
 
 /* A battle object as far as its loading routines use it. */
 typedef struct {

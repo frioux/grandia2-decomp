@@ -1,6 +1,7 @@
 /* The ground shadows. */
 #include "common.h"
 #include "battle.h"
+#include "btl_actor.h"
 
 #define njDrawTexture3DExStart (*(void (**)(s32))njDrawTexture3DExStartSlot)
 #define njDrawTexture3DExSetData ((void (*)(ShadowVertex *, s32)) * (s32 *)njDrawTexture3DExSetDataSlot)
@@ -42,7 +43,7 @@
             }                                                                                                          \
         } else {                                                                                                       \
             f32 height;                                                                                                \
-            verts[0].colour += (u32)((f32)envStageParam.shadowAlpha * unit->unkC *                                     \
+            verts[0].colour += (u32)((f32)envStageParam.shadowAlpha * unit->fade *                                     \
                                      (height = SHADOW_HEIGHT - part->y) * 0.0033333334f) &                             \
                                0xFF000000;                                                                             \
             verts[3].colour = verts[0].colour;                                                                         \
@@ -138,7 +139,7 @@ void EnvShadowDraw(void) {
         {
             Vec3f dir;
             ShadowVertex verts[4];
-            BattleUnit *unit;
+            Actor *unit;
             s32 i;
             f32 acrossX, acrossZ, alongX, alongY, alongZ, t;
 
@@ -149,7 +150,7 @@ void EnvShadowDraw(void) {
             SHADOW_AXES(dir)
             SHADOW_CORNERS(verts)
             for (i = 0, unit = btlUnits; i < BATTLE_UNITS; i++, unit++) {
-                if (unit->state >= 2 && (unit->flags & 4) && 0.0f < unit->unkC && (unit->flags & 1)) {
+                if (unit->life >= 2 && (unit->visible & 4) && 0.0f < unit->fade && (unit->visible & 1)) {
                     PartSphere *part = UnitPartPosition(i, 0);
 
                     SHADOW_PARTS(verts)
@@ -161,19 +162,19 @@ void EnvShadowDraw(void) {
         {
             ShadowVertex verts[4];
             Vec3f dir;
-            BattleUnit *unit;
+            Actor *unit;
             s32 i;
 
             SHADOW_CORNERS(verts)
             for (i = 0, unit = btlUnits; i < BATTLE_UNITS; i++, unit++) {
-                if (unit->state >= 2 && (unit->flags & 4) && 0.0f < unit->unkC && (unit->flags & 1)) {
+                if (unit->life >= 2 && (unit->visible & 4) && 0.0f < unit->fade && (unit->visible & 1)) {
                     PartSphere *part = UnitPartPosition(i, 0);
                     f32 *light = envShadowLightPosition;
                     f32 acrossX, acrossZ, alongX, alongY, alongZ, t;
 
-                    dir.x = unit->position[0] - *light++;
-                    dir.y = unit->position[1] - *light++;
-                    dir.z = unit->position[2] - *light;
+                    dir.x = unit->position.x - *light++;
+                    dir.y = unit->position.y - *light++;
+                    dir.z = unit->position.z - *light;
                     njUnitVector(&dir);
                     dir.x = (dir.x - btlLight.direction.x) * envShadowLightBlend + btlLight.direction.x;
                     dir.z = (dir.z - btlLight.direction.z) * envShadowLightBlend + btlLight.direction.z;

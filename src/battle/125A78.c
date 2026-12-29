@@ -1,6 +1,7 @@
 #include "common.h"
 #include "battle.h"
 #include "slots.h"
+#include "btl_actor.h"
 
 /* The view's horizontal half-angle as a ratio to the 4:3 screen's. */
 f32 BtlCamFovScale(void) {
@@ -23,7 +24,7 @@ extern void BtlCamProcTargets(BattleCamera *, CameraShot *);
 
 /* Starts camera shot `kind`, moving there from the current view over `time`
  * frames; with `shot` given, `kind` 0 keeps it. */
-void CameraStart(s32 kind, s32 time, BattleUnit *actor, void (*shot)(BattleCamera *, CameraShot *)) {
+void CameraStart(s32 kind, s32 time, Actor *actor, void (*shot)(BattleCamera *, CameraShot *)) {
     BattleCamera *camera = &btlCamera;
     s32 pitch, yaw, roll;
     f32 distance;

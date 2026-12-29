@@ -1,6 +1,7 @@
 #include "common.h"
 #include "battle.h"
 #include "slots.h"
+#include "btl_actor.h"
 
 typedef struct {
     s32 state;
@@ -30,16 +31,16 @@ extern s32 ArchiveReadAsync(s32, s32, void *);
 extern void BtlLightFadeStart(s32, s32, s32, f32);
 extern s32 (*ModuleEntry(void *))(void *);
 extern void BattleFree(void *);
-extern void UnitEffectUpdate(EffectObject *, BattleUnit *);
+extern void UnitEffectUpdate(EffectObject *, Actor *);
 extern void EnvLightFree(s32);
-extern void MagicCircleDraw(EffectObject *, BattleUnit *);
+extern void MagicCircleDraw(EffectObject *, Actor *);
 extern void DrawViewSet(s32);
 
 
 /* Runs the screen-wide effect once it has loaded, then the units' own effects. */
 void EffectUpdate(void) {
     Effect170910 *effect = &btlEffects;
-    BattleUnit *unit;
+    Actor *unit;
     s32 i;
     EffectObject **slot;
 
@@ -99,7 +100,7 @@ void ScreenEffectDraw(void) {
             do {
             } while (0);
             object = unitEffects[i];
-            if ((btlUnits[i].flags & 1) && (btlUnits[i].unkC > 0.0f) && (btlUnits[i].position[1] <= 0.0f)) {
+            if ((btlUnits[i].visible & 1) && (btlUnits[i].fade > 0.0f) && (btlUnits[i].position.y <= 0.0f)) {
                 MagicCircleDraw(object, &btlUnits[i]);
             }
         }

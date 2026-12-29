@@ -1,5 +1,6 @@
 #include "common.h"
 #include "battle.h"
+#include "btl_actor.h"
 
 extern u8 *PackEntry(s32 *pack, s32 i);
 extern void *BtlChunkUnpackAlloc(u8 **stream);

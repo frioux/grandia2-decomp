@@ -31,7 +31,7 @@ void BtlEnemyStateEvade(Actor *actor) {
     case 0:
         switch (actor->step) {
         case 0:
-            actor->angle = FACE(actor, actor->unk5C);
+            actor->angle = FACE(actor, actor->attacker);
             left = SIN(actor->angle + 0x4000) * 100.0f + actor->position.x;
             left *= left;
             z = COS(actor->angle + 0x4000) * 100.0f + actor->position.z;
@@ -63,7 +63,7 @@ void BtlEnemyStateEvade(Actor *actor) {
             if (actor->time < 6 && !(actor->time & 1)) {
                 PtclBtlDustSpawn(2, 0, actor->position.x, actor->position.z);
             }
-            actor->angle = FACE(actor, actor->unk5C);
+            actor->angle = FACE(actor, actor->attacker);
             BtlUnitMoveDir(actor, actor->angle + 0x4000, 3, actor->keep.v.side * (1.0f - SIN(actor->time * 0x400)));
             if (actor->time < 4) {
                 btlUnitBlend[actor->index] = (4 - actor->time) * 0.25f;
@@ -100,7 +100,7 @@ void BtlEnemyStateEvade(Actor *actor) {
             }
             actor->position.x = actor->goal.x;
             actor->position.z = actor->goal.z;
-            actor->angle = FACE(actor, actor->unk5C);
+            actor->angle = FACE(actor, actor->attacker);
             actor->time = 0;
             actor->step++;
         case 2:
@@ -112,7 +112,7 @@ void BtlEnemyStateEvade(Actor *actor) {
             break;
         case 3:
             BtlUnitMoveDir(actor, 0, 3, 0.0f);
-            actor->angle = FACE(actor, actor->unk5C);
+            actor->angle = FACE(actor, actor->attacker);
             actor->fade += 0.0625f;
             if (actor->fade > 1.0f) {
                 actor->fade = 1.0f;

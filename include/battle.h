@@ -3,6 +3,7 @@
 #define BATTLE_H
 
 #include "common.h"
+#include "btl_actor.h"
 #include "slots.h"
 #include "sd_client.h"
 
@@ -20,38 +21,7 @@
 #define SOUND_HANDLE_STREAM_A 0x7E
 #define SOUND_HANDLE_STREAM_B 0x7D
 
-/* One of the twelve fighters on the field: the party first (0 to 3). */
-#define BATTLE_UNITS 12
-
-typedef struct {
-    u32 id;             /* +0x0 its index, 0 to 11 */
-    s32 gone;           /* +0x4 */
-    s32 flags;          /* +0x8 */
-    f32 unkC;
-    u8 pad10[0x38];
-    s32 state;          /* +0x48 0x40 and up while on the field */
-    u8 pad4C[0xC];
-    u32 target;         /* +0x58 index of the unit aimed at */
-    u8 pad5C[0x14];
-    f32 height;         /* +0x70 */
-    s32 skill;          /* +0x74 an enemy's */
-    u8 pad78[8];
-    f32 position[3];    /* +0x80 */
-    u8 pad8C[0x1C];
-    s32 facing;         /* +0xA8 an angle, 0x10000 to the turn */
-    u8 padAC[0x14];
-    s32 action;         /* +0xC0 */
-    u8 padC4[4];
-    f32 gauge;          /* +0xC8 */
-    u8 padCC[0x254 - 0xCC];
-} BattleUnit;
-
-extern BattleUnit btlUnits[];
-extern u32 btlUnitMask; /* bit i: unit i is in the fight (likely) */
-
-typedef struct {
-    f32 x, y, z;
-} Vec3f;
+typedef NJS_VECTOR Vec3f;
 
 typedef struct BattleCamera BattleCamera;
 typedef struct CameraShot CameraShot;
@@ -91,7 +61,7 @@ struct CameraShot {
     s32 kind;           /* +0x0 */
     s32 timer;          /* +0x4 */
     s32 step;           /* +0x8 0 on the first frame of the shot */
-    BattleUnit *actor;  /* +0xC */
+    Actor *actor;       /* +0xC */
     s32 unk10;
     Vec3f target;       /* +0x14 */
     Vec3f offset;       /* +0x20 */

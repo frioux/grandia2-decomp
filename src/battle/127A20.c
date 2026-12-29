@@ -1,6 +1,7 @@
 #include "common.h"
 #include "battle.h"
 #include "slots.h"
+#include "btl_actor.h"
 
 typedef struct {
     f32 position[3];
@@ -38,7 +39,7 @@ void BtlCamProcUnitPair(void *arg0, void *arg1) {
     *((f32 *) (((u8 *) arg0) + 0x3C)) = (f32) (((*((f32 *) (((u8 *) temp_s0) + 8))) + (*((f32 *) (((u8 *) temp_s1) + 8)))) * 0.5f);
 }
 
-extern BattleUnit btlUnitsLast[]; /* btlUnits[11] */
+extern Actor btlUnitsLast[]; /* btlUnits[11] */
 extern f32 BtlUnitTop(u32);
 
 /* Frames every unit in the fight. */
@@ -51,10 +52,10 @@ void BtlCamProcTargets(BattleCamera *camera, CameraShot *shot) {
     f32 far;
     f32 h;
     f32 d;
-    BattleUnit *unit;
+    Actor *unit;
     u32 bit;
     u32 mask;
-    BattleUnit *other;
+    Actor *other;
 
     if (shot->step == 0) {
         min_x = 99999.9f;
@@ -64,26 +65,26 @@ void BtlCamProcTargets(BattleCamera *camera, CameraShot *shot) {
         height = 0.0f;
         for (unit = btlUnitsLast, bit = 0x800; bit != 0; unit--, bit >>= 1) {
             if (btlUnitMask & bit) {
-                if (unit->position[0] < min_x) {
-                    min_x = unit->position[0];
+                if (unit->position.x < min_x) {
+                    min_x = unit->position.x;
                 }
-                if (max_x < unit->position[0]) {
-                    max_x = unit->position[0];
+                if (max_x < unit->position.x) {
+                    max_x = unit->position.x;
                 }
-                if (unit->position[2] < min_z) {
-                    min_z = unit->position[2];
+                if (unit->position.z < min_z) {
+                    min_z = unit->position.z;
                 }
-                if (max_z < unit->position[2]) {
-                    max_z = unit->position[2];
+                if (max_z < unit->position.z) {
+                    max_z = unit->position.z;
                 }
-                h = BtlUnitTop(unit->id);
+                h = BtlUnitTop(unit->index);
                 if (height < h) {
                     height = h;
                 }
             }
         }
-        if (shot->actor->state == 0x81) {
-            f32 *position = shot->actor->position;
+        if (shot->actor->life == 0x81) {
+            f32 *position = &shot->actor->position.x;
 
             if (position[0] < min_x) {
                 min_x = position[0];
@@ -105,8 +106,8 @@ void BtlCamProcTargets(BattleCamera *camera, CameraShot *shot) {
         
         for (other = btlUnitsLast, mask = 0x800; mask != 0; other--, mask >>= 1) {
             if (btlUnitMask & mask) {
-                f32 dx = other->position[0] - camera->x;
-                f32 dz = other->position[2] - camera->z;
+                f32 dx = other->position.x - camera->x;
+                f32 dz = other->position.z - camera->z;
 
                 d = njSqrt(dx * dx + dz * dz);
                 if (far < d) {
@@ -114,9 +115,9 @@ void BtlCamProcTargets(BattleCamera *camera, CameraShot *shot) {
                 }
             }
         }
-        if (shot->actor->state == 0x81) {
-            f32 dx = shot->actor->position[0] - camera->x;
-            f32 dz = shot->actor->position[2] - camera->z;
+        if (shot->actor->life == 0x81) {
+            f32 dx = shot->actor->position.x - camera->x;
+            f32 dz = shot->actor->position.z - camera->z;
 
             d = njSqrt(dx * dx + dz * dz);
             if (far < d) {
@@ -124,7 +125,7 @@ void BtlCamProcTargets(BattleCamera *camera, CameraShot *shot) {
             }
         }
         camera->distance = far + 512.0f;
-        if (shot->actor->state != 0x81) {
+        if (shot->actor->life != 0x81) {
             camera->pitch = 0x3400;
             camera->yaw = 0x8000;
             camera->roll = 0;

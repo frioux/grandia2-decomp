@@ -1,6 +1,7 @@
 #include "common.h"
 #include "battle.h"
 #include "slots.h"
+#include "btl_actor.h"
 
 typedef struct {
     s32 unk0;
@@ -28,7 +29,7 @@ extern void BtlStartUpdate(void);
 extern void BtlStartDraw(void);
 extern void BtlResultDraw(void);
 extern void EnvShadowDraw(void);
-extern void UnitDraw(BattleUnit *);
+extern void UnitDraw(Actor *);
 extern void BtlResultUpdate(void);
 extern void UnitTurnTick(Unit0011B6A0 *);
 
@@ -70,7 +71,7 @@ void BtlUpdate(void) {
 /* Draws what lies over the battle in its closing states, and the actors. */
 void BtlDraw(void) {
     s32 i;
-    BattleUnit *unit;
+    Actor *unit;
 
     switch (btlPhase) {
     case 0:
@@ -85,7 +86,7 @@ void BtlDraw(void) {
     njControl3D(0x2500);
     EnvShadowDraw();
     for (i = 11, unit = btlUnits; i >= 0; i--, unit++) {
-        if (unit->state >= 2) {
+        if (unit->life >= 2) {
             UnitDraw(unit);
         }
     }
