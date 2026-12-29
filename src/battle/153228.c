@@ -61,7 +61,7 @@ extern void BtlUnitPartDispClear(s32 index);
 extern void ModelSwapNode(void *a, void *b, void *c);
 extern void BtlChunkUnpack(u8 **stream, void *model);
 extern void ModelTexIdAdd(void *model, u32 data);
-extern void BtlUnitSetState(Actor *actor, s32 command);
+extern void BtlUnitSetState(Actor *, s32);
 extern void BtlSchedActFinish(s32 index);
 
 void ActionPartyUseItem(Actor *actor) {

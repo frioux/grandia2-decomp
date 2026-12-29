@@ -7,10 +7,10 @@ extern s32 btlCharacterCries[];
 extern s32 btlUnitPendingReflect[];
 extern f32 btlUnitCounterChance[];
 extern s32 btlActingUnit;
-extern void SePlay(s32, ActorVec *);
+extern s32 SePlay(s32, ActorVec *);
 extern void BtlUnitChangeHp(Actor *, s32, s32);
 extern void ShakeOffset(Actor *, f32, f32, f32);
-extern void BtlUnitMoveDir(Actor *, s32, s32, f32);
+extern s32 BtlUnitMoveDir(Actor *, s32, s32, f32);
 extern void BtlUnitSetState(Actor *, s32);
 extern s32 BtlMotionEventFind(Actor *, s32, s32);
 

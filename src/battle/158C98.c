@@ -5,7 +5,7 @@ typedef struct {
     u8 unk0[0x3C];
 } Unk120;
 
-extern void BtlUnitSetState(void *object, s32 command);
+extern void BtlUnitSetState(Actor *, s32);
 extern void BtlLightFadeStart(s32 a, s32 b, s32 c, f32 d);
 extern void SoundSetVolume(s32 handle, s32 volume, s32 time);
 extern void BtlSchedActFinish(s32 actor);

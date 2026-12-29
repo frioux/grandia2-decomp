@@ -7,7 +7,7 @@ typedef struct {
 } Object;
 
 extern Actor btlEnemyUnits[];
-extern void BtlUnitSetState(void *object, s32 command);
+extern void BtlUnitSetState(Actor *, s32);
 
 void AiCriticalNearestToAct(Object *object) {
     Actor *actors = btlEnemyUnits;

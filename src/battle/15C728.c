@@ -2,9 +2,9 @@
 #include "btl_actor.h"
 #include "slots.h"
 
-extern s32 AiPickTarget(void *object, s32 a, s32 b);
-extern void BtlUnitSetState(void *object, s32 command);
-extern s32 AiTryHeal(void *object, s32 a, f32 b);
+extern s32 AiPickTarget(Actor *, s32, s32);
+extern void BtlUnitSetState(Actor *, s32);
+extern s32 AiTryHeal(Actor *, s32, f32);
 extern s32 AiTryDefend(void *object);
 extern void AiCriticalNearestToAct(void *object);
 

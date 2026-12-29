@@ -129,7 +129,7 @@ typedef struct  {
     u8 unk22[0x4A];
 } CastMove;
 extern s32 btlEnemiesLeft;
-extern void BtlUnitSetState(Caster *, s32);
+extern void BtlUnitSetState(Actor *, s32);
 extern void FxCastAuraStart(Caster *);
 extern void BtlUnitTurnToTarget(Caster *);
 

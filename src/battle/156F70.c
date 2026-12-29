@@ -13,7 +13,7 @@ extern s32 AiPickTarget(Actor *, s32, s32);
 extern void BtlMotionSetTime(Actor *, f32);
 extern f32 BtlMotionKeyTime(Actor *, s32, s32);
 extern s32 BtlUnitMoveToward(Actor *, ActorVec *, s32, f32, f32);
-extern void BtlUnitMoveDir(Actor *, s32, s32, f32);
+extern s32 BtlUnitMoveDir(Actor *, s32, s32, f32);
 extern s32 BtlUnitTurnToTarget(Actor *);
 extern void AiEnemyChooseCommand(Actor *, s32);
 extern void BtlUnitSetState(Actor *, s32);

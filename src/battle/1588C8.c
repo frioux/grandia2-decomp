@@ -3,7 +3,7 @@
 
 extern void FxCastAuraStart(Actor *);
 extern void BtlUnitTurnToTarget(Actor *);
-extern void BtlUnitSetState(void *object, s32 command);
+extern void BtlUnitSetState(Actor *, s32);
 
 void ActionEnemyChargeMove(Actor *actor) {
     EnemyData *data = actor->data;

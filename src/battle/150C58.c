@@ -11,7 +11,7 @@ struct ActorData {
 };
 extern s32 btlUnitPendingReflect[];
 extern void ShakeOffset(Actor *actor, f32 x, f32 y, f32 z);
-extern void BtlUnitSetState(void *object, s32 command);
+extern void BtlUnitSetState(Actor *, s32);
 
 void BtlChrStateHitBlocked(Actor *actor) {
     struct ActorData *data = ((struct ActorData *)actor->data);

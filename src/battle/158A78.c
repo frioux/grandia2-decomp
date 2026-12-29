@@ -23,7 +23,7 @@ typedef struct {
     EnemyMove moves[1];
 } LocalEnemyData;
 
-extern void BtlUnitSetState(Actor *object, s32 command);
+extern void BtlUnitSetState(Actor *, s32);
 extern void BtlLightFadeStart(Actor *object, s32 b, s32 c, f32 d);
 extern void BtlSchedActStart(Actor *object);
 extern void MessageShow(u8 *text, s32 length, s32 frames);

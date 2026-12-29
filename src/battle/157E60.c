@@ -27,15 +27,15 @@ extern s32 btlActingUnit;
 extern s32 btlCameraShot;
 extern s32 btlEnemiesLeft;
 extern Reward btlReward;
-extern void SePlay(s32, f32 *);
+extern s32 SePlay(s32, f32 *);
 extern void BtlSchedActStart(Actor *);
 extern void CameraStart(s32, s32, Actor *, s32);
 extern void SoundSetVolume(s32, s32, s32);
 extern void IpGaugeSetShown(s32);
 extern void BtlSchedActFinish(s32);
 extern void ShakeOffset(Actor *actor, f32 x, f32 y, f32 z);
-extern void BtlUnitMoveDir(Actor *, s32, s32, f32);
-extern void BtlUnitSetState(void *object, s32 command);
+extern s32 BtlUnitMoveDir(Actor *, s32, s32, f32);
+extern void BtlUnitSetState(Actor *, s32);
 extern void BtlEnemyDrop(u16, f32 *);
 extern s32 BtlMotionEventFind(Actor *, s32, s32 *);
 

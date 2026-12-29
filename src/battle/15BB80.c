@@ -23,7 +23,7 @@ typedef struct {
 extern Move *gPartyMoves;
 extern Choice (*btlChrSkills)[6];
 extern f32 btlUnitSpCostRate[];
-extern void BtlUnitSetState(void *object, s32 command);
+extern void BtlUnitSetState(Actor *, s32);
 
 s32 AiTrySkill(Actor *actor, s32 slot, s32 target) {
     Choice *choice = &btlChrSkills[*((s32 *)actor->data)][slot];

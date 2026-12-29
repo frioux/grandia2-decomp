@@ -36,11 +36,11 @@ extern s32 btlActingUnit;
 extern Surprise btlChar3Gauge;
 extern f32 btlAverageSpeed;
 
-extern void BtlUnitSetState(Actor *actor, s32 command);
+extern void BtlUnitSetState(Actor *, s32);
 extern void BtlSchedActStart(Actor *actor);
-extern s32 AiPickTarget(Actor *actor, s32 kind, s32 flags);
+extern s32 AiPickTarget(Actor *, s32, s32);
 extern s32 BtlUnitMoveToward(Actor *actor, Vec3 *goal, s32 flags, f32 step, f32 near);
-extern void BtlUnitMoveDir(Actor *actor, s32 model, s32 flags, f32 timer);
+extern s32 BtlUnitMoveDir(Actor *, s32, s32, f32);
 extern void BtlUnitTurnToTarget(Actor *actor);
 extern void AiPartyChooseCommand(Actor *actor);
 

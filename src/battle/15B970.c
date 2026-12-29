@@ -28,8 +28,8 @@ extern Move *gPartyMoves;
 extern Choice (*btlChrSkills)[6];
 extern Usable aiSkillUse[];
 extern f32 btlUnitSpCostRate[];
-extern void BtlUnitSetState(void *object, s32 command);
-extern s32 AiPickTarget(void *, s32, s32);
+extern void BtlUnitSetState(Actor *, s32);
+extern s32 AiPickTarget(Actor *, s32, s32);
 
 s32 AiTryRandomSkill(Actor *actor) {
     s32 i;
