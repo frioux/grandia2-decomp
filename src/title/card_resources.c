@@ -18,7 +18,7 @@ extern struct NJS_TEXLIST titleCardTexList;
 extern NJS_TEXINFO titleTextTexInfos[];
 extern u8 *gCardFaceTextureData;
 extern s32 titleTextWork;
-extern u8 D_0018CDB8[];  /* the line shown for a file without a name */
+extern u8 gCardNoNameText[];  /* the line shown for a file without a name */
 extern char *gCardPortLabels[];
 extern char *gCardMessages[];
 extern s32 gCardPort;
@@ -118,7 +118,7 @@ s32 CardLoadResources(void) {
 
 /* draws a file's name, or a placeholder line */
 void CardDrawSaveName(CardSummary *entry) {
-    u8 *work = D_0018CDB8;
+    u8 *work = gCardNoNameText;
     TextRender info = {&titleCardTextTexList, 0, 0x200, 0x18, 0, 0, 0x200, entry->name};
     if (*(u8 *)info.text != 0) {
         TextRenderSjisString(&info, 0x20);

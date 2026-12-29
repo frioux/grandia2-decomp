@@ -29,7 +29,7 @@ typedef struct {
 extern f32 fxStatusIconAlpha[];
 extern void *btlMenuTextures;
 extern s32 btlFrameCount;
-extern Puff0012E010 fxStatusIcons[][8];
+extern Puff0012E010 fxStatusIconsFrom1[][8];
 extern u8 btlStatusIconSprites[];
 extern f32 BtlUnitTop(s32);
 extern void BtlSpriteDraw3d(Sprite0012E010 *, void *, f32, f32, f32, f32);
@@ -52,7 +52,7 @@ void FxStatusIconsDraw(Unit0012E010 *unit) {
         njSetQuadTexture(1, 0xFFFFFFFF);
         sprite.unk8 = 0;
         sprite.unkC = 0;
-        puff = fxStatusIcons[unit->id];
+        puff = fxStatusIconsFrom1[unit->id];
         top = BtlUnitTop(unit->id);
         for (i = 1; i < 8; i++, puff++) {
             if (puff->used != 0) {

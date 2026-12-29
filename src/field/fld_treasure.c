@@ -37,7 +37,7 @@ extern s32 gFldTreasurePulseShrink;
 extern u8 gDebugDispFlags;
 extern s32 gFieldInputLock;
 Part *ChrModelFindPart(void *, s32);
-void FldMoveCmdGlobalAdd41(void *, s32, f32, f32, s32);
+void FldMoveCmdModelFade(void *, s32, f32, f32, s32);
 void ChrModelDraw(void *);
 void ShadowDrawObj(void *, f32);
 s32 SaveFlagTest(s32);
@@ -183,7 +183,7 @@ void FldTreasureUpdate(void) {
                 item->time = 0;
             }
             if (item->time == 0 || item->time == 2) {
-                FldMoveCmdGlobalAdd41(item->model, -1, 1.0f, 0.0f, 1);
+                FldMoveCmdModelFade(item->model, -1, 1.0f, 0.0f, 1);
             }
         }
         ChrModelDraw(item->model);

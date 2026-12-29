@@ -1,5 +1,6 @@
 /* Sony PS2 SDK library code: see THIRD_PARTY.md. */
 #include "common.h"
+#include "sce_sif.h"
 
 extern s32 _sceCdCbCmd;
 extern s32 _sceCdReadPos;
@@ -20,10 +21,6 @@ typedef struct {
     u32 sectors;
     u32 buf;
 } sceCdRChain;
-typedef struct {
-    u32 header[9];
-    void *serve;
-} sceSifClientData;
 typedef struct {
     u8 trycount;
     u8 spindlctrl;

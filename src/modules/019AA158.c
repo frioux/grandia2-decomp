@@ -301,8 +301,8 @@ void func_019AA158(s32 a0) {
             func_019A9A08(a0);
             BtlUnitTurnToTargetAt(a0, 32, 0x100);
             if (M(s32, a0, 0x4c) < 33) {
-                BtlUnitsSetSpeed(a0, 7, (1.0f - (((f32)(M(s32, a0, 0x4c))) / 32.0f)));
-                BtlUnitsSetSpeed(a0, 1, 1.0f);
+                BtlUnitsSetFade(a0, 7, (1.0f - (((f32)(M(s32, a0, 0x4c))) / 32.0f)));
+                BtlUnitsSetFade(a0, 1, 1.0f);
             } else if (!(M(s32, v4, 0x5c))) {
                 M(s32, a0, 0x28) = *(s32 *)v4;
                 M(s32, a0, 0x2c) = 0;
@@ -425,8 +425,8 @@ void func_019AA158(s32 a0) {
                 movSetPosition(*(s32 *)(*(s32 *)btlMoviePlayerPtr), -12.0f, -9.0f);
                 movSetSize(*(s32 *)(*(s32 *)btlMoviePlayerPtr), 664.0f, 498.0f);
             } else if (M(s32, a0, 0x4c) == 2) {
-                BtlUnitsSetSpeed(a0, 2, 1.0f);
-                BtlUnitsSetSpeed(a0, 5, 0.0f);
+                BtlUnitsSetFade(a0, 2, 1.0f);
+                BtlUnitsSetFade(a0, 5, 0.0f);
             }
             break;
         case 5:
@@ -504,10 +504,10 @@ void func_019AA158(s32 a0) {
             break;
         case 1:
             if (M(s32, a0, 0x4c) < 32) {
-                BtlUnitsSetSpeed(a0, 7, (((f32)(M(s32, a0, 0x4c))) / 32.0f));
-                BtlUnitsSetSpeed(a0, 2, 1.0f);
+                BtlUnitsSetFade(a0, 7, (((f32)(M(s32, a0, 0x4c))) / 32.0f));
+                BtlUnitsSetFade(a0, 2, 1.0f);
             } else {
-                BtlUnitsSetSpeed(a0, 7, 1.0f);
+                BtlUnitsSetFade(a0, 7, 1.0f);
                 M(s32, a0, 0x50)++;
                 M(s32, a0, 0x54) = 0;
                 M(s32, a0, 0x4c) = 0;

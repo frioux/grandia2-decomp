@@ -90,8 +90,8 @@ extern void ChrTenantLightsSetup(void);
 extern void MapPathClearSlots(void);
 extern s32 FldTreasureRestoreOpened(void);
 extern void FldMoveCmdPoolClear(void);
-extern void FldMoveCmdGlobalAdd21(s32);
-extern void FldMoveCmdGlobalAdd24(void);
+extern void FldMoveCmdGuestFlyOff(s32);
+extern void FldMoveCmdHoldInputDark(void);
 extern s32 FieldCamGetZoomMode(void);
 extern void FieldSetState(s32);
 extern s32 ScriptFlagTestBit(s32, s32, s32);
@@ -170,8 +170,6 @@ extern void FldLensFlareDraw(void);
 extern void FldSkyDraw(void);
 extern void ParticleDrawQuads(void);
 extern TexVertex *gFieldWorkBuffer;
-extern void TexEntryClear(s32);
-extern s32 TexEntryFind(s32);
 extern s32 FieldStaticAlloc32(s32);
 extern u32 gBattleParams;
 extern s32 gBattleBuffer;
@@ -429,7 +427,7 @@ void FieldDebugStepFrame(void) {
         }
     }
     if (gDebugFrameStepOn == 0) {
-        if (gFieldPad->down & 0x200) {
+        if (gFieldPad->off & 0x200) {
             FieldPlayFrame();
             return;
         }
@@ -526,7 +524,7 @@ s32 FieldStateMapChange(void) {
                 leader = PartyGetMemberById(9);
                 leader->flags |= 1;
                 if (ScriptFlagTestBit(0x19, 1, 0) != 0) {
-                    FldMoveCmdGlobalAdd21(0x1E);
+                    FldMoveCmdGuestFlyOff(0x1E);
                 }
                 break;
             case 1:
@@ -546,7 +544,7 @@ s32 FieldStateMapChange(void) {
         FieldSetState(2);
         ScriptFlagsSet(0x1A, 7, 0);
         gFieldProgramArg = 0;
-        FldMoveCmdGlobalAdd24();
+        FldMoveCmdHoldInputDark();
         break;
     }
     return 0;
@@ -847,11 +845,11 @@ void FieldDrawLoadingSign(void) {
 }
 
 void FieldFreeLoadingSign(void) {
-    s32 handle = TexEntryFind(0x1002);
+    TexEntry *entry = TexEntryFind(0x1002);
 
-    if (handle != 0) {
-        (*(s32 (**)(s32))njReleaseTextureNumSlot)(handle);
-        TexEntryClear(handle);
+    if (entry != NULL) {
+        (*(s32 (**)(TexEntry *))njReleaseTextureNumSlot)(entry);
+        TexEntryClear(entry);
     }
 }
 

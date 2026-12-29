@@ -26,7 +26,7 @@ extern Stage12BA08 envStage;
 extern u32 btlFlags;
 extern s32 effectTableMisses;
 extern u8 btlDebugFlags;
-extern char D_00167BF8[];
+extern char dbgEnvStageDrawEffectTableMissesText[];
 extern void EnvLightSetWhite(void);
 extern void EnvStageGroundDraw(Node12BA08 *, void *);
 extern void EnvStageDrawSiblings(Node12BA08 *, s32);
@@ -57,7 +57,7 @@ void EnvStageDraw(void) {
         }
         DrawViewSet(0);
         if (effectTableMisses > 0 && (btlDebugFlags & 0x40)) {
-            (*(s32 (**)(s32, const char *, ...))njPrintSlot)(0x1E0007, D_00167BF8, effectTableMisses);
+            (*(s32 (**)(s32, const char *, ...))njPrintSlot)(0x1E0007, dbgEnvStageDrawEffectTableMissesText, effectTableMisses);
         }
     }
 }

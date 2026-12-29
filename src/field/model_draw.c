@@ -6,8 +6,6 @@
 #include "common.h"
 #include "slots.h"
 
-#pragma cc 991111-01
-
 typedef struct {
     u16 *type;
     s32 unk4;
@@ -28,8 +26,8 @@ typedef struct {
 extern s32 gProfileOn;
 extern u8 *gFieldWorkBuffer;
 extern s32 gFieldModelDrawFuncs[8];
-extern u8 *D_00249490;
-extern u8 *D_00249494;
+extern u8 *gFieldModelDrawBuffer;
+extern u8 *gFieldModelDrawBuffer2;
 extern s8 gModelColorOverride;
 extern u8 gModelLightMode;
 extern s8 gModelPointLightResult;
@@ -75,8 +73,8 @@ s32 ProfileIsOn(void) {
 
 void FieldModelDrawFuncsInit(void) {
     gFieldModelDrawFuncs[0] = *(s32 *)njCnkEasyDrawModelSlot;
-    D_00249490 = gFieldWorkBuffer;
-    D_00249494 = gFieldWorkBuffer + 0x8000;
+    gFieldModelDrawBuffer = gFieldWorkBuffer;
+    gFieldModelDrawBuffer2 = gFieldWorkBuffer + 0x8000;
     gFieldModelDrawFuncs[1] = *(s32 *)njCnkEasyMultiDrawModelSlot;
     gFieldModelDrawFuncs[2] = *(s32 *)njCnkSimpleDrawModelSlot;
     gFieldModelDrawFuncs[3] = *(s32 *)njCnkSimpleMultiDrawModelSlot;

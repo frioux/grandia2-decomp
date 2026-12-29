@@ -28,8 +28,8 @@ void FxMod14DUpdate(s32 a0) {
     case 1:
         func_014D00D0(a0, v4);
         if (M(s32, a0, 0xc) < 33) {
-            BtlUnitsSetSpeed(v8, 7, (1.0f - (((f32)(M(s32, a0, 0xc))) / 32.0f)));
-            BtlUnitsSetSpeed(v8, 1, 1.0f);
+            BtlUnitsSetFade(v8, 7, (1.0f - (((f32)(M(s32, a0, 0xc))) / 32.0f)));
+            BtlUnitsSetFade(v8, 1, 1.0f);
         } else if (!(M(s32, v4, 0x10))) {
             M(s32, a0, 0x8)++;
             M(s32, a0, 0xc) = 0;
@@ -121,8 +121,8 @@ void FxMod14DUpdate(s32 a0) {
             M(s32, *(s32 *)btlCamMotionPtr, 0x30) = 1;
         }
         if (M(s32, a0, 0xc) == 3) {
-            BtlUnitsSetSpeed(v8, 7, 0.0f);
-            BtlUnitsSetSpeed(v8, 2, 1.0f);
+            BtlUnitsSetFade(v8, 7, 0.0f);
+            BtlUnitsSetFade(v8, 2, 1.0f);
         }
         if (!(*(s32 *)(*(s32 *)btlMoviePlayerPtr))) {
             BtlMovieExit();
@@ -135,15 +135,15 @@ void FxMod14DUpdate(s32 a0) {
         break;
     case 8:
         if (((M(s32, a0, 0xc) >= 33) && (M(s32, a0, 0xc) < 65))) {
-            BtlUnitsSetSpeed(v8, 7, (((f32)((M(s32, a0, 0xc)) - 32)) / 32.0f));
-            BtlUnitsSetSpeed(v8, 2, 1.0f);
+            BtlUnitsSetFade(v8, 7, (((f32)((M(s32, a0, 0xc)) - 32)) / 32.0f));
+            BtlUnitsSetFade(v8, 2, 1.0f);
         }
         if (M(s32, a0, 0xc) >= 65) {
             *(s32 *)a0 = 0;
             M(s32, v8, 0x50)++;
             M(s32, v8, 0x54) = 0;
             CameraStart(1, 64, 0, 0);
-            BtlUnitsSetSpeed(v8, 7, 1.0f);
+            BtlUnitsSetFade(v8, 7, 1.0f);
             func_014D0370(v4);
             BattleFree(M(s32, a0, 0x14));
             break;

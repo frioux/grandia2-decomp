@@ -54,11 +54,10 @@ extern void BattleFree(void *);
     *to++ += *from++
 
 #define SAMPLE(s, n) s = (Sample00130658 *)((n) * 24 + (s32)trail->samples)
-#define POP (*(s32 (**)(void)) njPopMatrixExSlot)
 
 /* Draws the trails: a tube through each one's samples, thinning and fading
    from the newest to the oldest. */
-void FxTrailDraw(void) {
+void PointTrailsDraw(void) {
     Vec00130658 point;
     Vec00130658 ring;
     s32 yaw;
@@ -117,7 +116,7 @@ void FxTrailDraw(void) {
             v_b->colour = first.all;
             ADD_POINT(to, walk);
         }
-        POP();
+        njPopMatrixEx();
         for (k = 1; k < trail->count; k++) {
             PUSH();
             njUnitMatrix(0);
@@ -158,7 +157,7 @@ void FxTrailDraw(void) {
                 v->colour = colour.all;
                 ADD_POINT(to_b, walk2);
             }
-            POP();
+            njPopMatrixEx();
             DRAW(vertices, (trail->sides + 1) << 1);
         }
         BattleFree(vertices);

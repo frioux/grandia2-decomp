@@ -1,37 +1,38 @@
 /*
- * Reads the controllers once a frame.
+ * Reads the first controller for the field, making held buttons repeat.
  */
 
 #include "common.h"
+#include "field_pad.h"
 #include "slots.h"
 
-typedef struct  {
-    u32 data[13];
-} S247390;
+#define PAD_BUTTONS 32
 
-extern S247390 gFieldPadState;
+extern FieldPad gFieldPadState;
 extern s32 gFieldPadRepeatDelay;
-extern s32 gFieldPadRepeatTimers[32];
-extern s32 gFieldPadRepeatCounts[32];
+extern s32 gFieldPadRepeatTimers[PAD_BUTTONS];
+extern s32 gFieldPadRepeatCounts[PAD_BUTTONS];
 
-S247390 *FieldPadRead(void) {
-    s32 now;
+/* A button held repeats after gFieldPadRepeatDelay frames, then faster each time. */
+FieldPad *FieldPadRead(void) {
+    s32 delay;
     s32 i;
-    s32 held;
-    S247390 *src = (*((S247390 *(**)(void)) pdGetPeripheralSlot))();
-    gFieldPadState = *src;
-    now = gFieldPadRepeatDelay;
-    for (i = 0; i < 32; i++) {
-        if ((gFieldPadState.data[2] >> i) & 1) {
+    s32 wait;
+    FieldPad *pad = (*(FieldPad *(**)(void))pdGetPeripheralSlot)();
+
+    gFieldPadState = *pad;
+    delay = gFieldPadRepeatDelay;
+    for (i = 0; i < PAD_BUTTONS; i++) {
+        if ((gFieldPadState.held >> i) & 1) {
             gFieldPadRepeatTimers[i]++;
-            held = now - gFieldPadRepeatCounts[i];
-            if (held < 0) {
-                held = 0;
+            wait = delay - gFieldPadRepeatCounts[i];
+            if (wait < 0) {
+                wait = 0;
             }
-            if (gFieldPadRepeatTimers[i] >= held) {
+            if (gFieldPadRepeatTimers[i] >= wait) {
                 gFieldPadRepeatTimers[i] = 0;
                 gFieldPadRepeatCounts[i]++;
-                gFieldPadState.data[4] |= 1 << i;
+                gFieldPadState.pressed |= 1 << i;
             }
         } else {
             gFieldPadRepeatTimers[i] = 0;

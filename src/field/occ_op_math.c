@@ -1,9 +1,9 @@
 /* The handlers' shared maths: interpolating vectors, easing, wrapping angles, part trees and random spread. */
-#pragma cc 991111-01
 #pragma oldas
 #include "common.h"
 #include "field_occ.h"
 #include "field_gph.h"
+#include "field_model.h"
 #include "slots.h"
 
 #define COS(x) cosf(x)
@@ -106,26 +106,26 @@ void OccWrapAngles3(s32 *angles) {
 }
 
 /* sets (0), clears (1) or toggles (2) flags of a node and all under it */
-void OccPartTreeSetFlags(ModelTreeNode *node, u32 flags, s32 operation) {
-    ModelTreeNode *child;
-    ModelTreeNode *sibling;
+void OccPartTreeSetFlags(FieldNode *node, u32 flags, s32 operation) {
+    FieldNode *child;
+    FieldNode *sibling;
 
-    if (node->kind == 0x1001) {
-        child = node->only;
+    if ((s16) node->flags == (FIELD_NODE_BOUNDS | 1)) {
+        child = (FieldNode *) node->model;
         sibling = NULL;
     } else {
         child = node->child;
-        sibling = node->sibling;
+        sibling = node->next;
     }
     switch (operation) {
     case 0:
-        node->flags |= flags;
+        node->state |= flags;
         break;
     case 1:
-        node->flags &= ~flags;
+        node->state &= ~flags;
         break;
     case 2:
-        node->flags ^= flags;
+        node->state ^= flags;
         break;
     default:
         return;

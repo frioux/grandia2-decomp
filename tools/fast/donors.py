@@ -163,14 +163,13 @@ def compile_donor(job):
     with tempfile.TemporaryDirectory(dir=core.tmp_root()) as work:
         head = path.read_text(errors="replace")[:2000]
         flags = [f for group in re.findall(r"/\*\s*cflags:\s*([^*]*?)\s*\*/", head) for f in group.split()]
-        run = subprocess.run([core.ROOT / "tools/compilers/ee-gcc2.9-991111/bin/ee-gcc", "-E", "-P", "-DPERMUTER", "-I", tree / "include", "-I", tree / "src",
+        run = subprocess.run([core.ROOT / "tools/compilers/ee-gcc2.9-991111-01/bin/ee-gcc", "-E", "-P", "-DPERMUTER", "-I", tree / "include", "-I", tree / "src",
                               "-iquote", path.parent, path], capture_output=True, text=True, errors="replace")
         if run.returncode:
             return path, None, {}
         text = run.stdout
         # the donor's own choice of toolchain, in this repository's words
-        own = "".join(pragma for comment, pragma in (("cc: ee-gcc2.9-991111-01", "#pragma cc 991111-01\n"),
-                                                     ("as: ee-gcc2.9-991111", "#pragma oldas\n"),
+        own = "".join(pragma for comment, pragma in (("as: ee-gcc2.9-991111", "#pragma oldas\n"),
                                                      ("-fno-builtin", "#pragma nobuiltin\n"))
                       if re.search(rf"/\*[^*]*{re.escape(comment)}", head))
         found = {}

@@ -17,17 +17,25 @@
 #define PAD_TRIGGER_R 0x10000
 #define PAD_TRIGGER_L 0x20000
 
+/* the Ninja library's PDS_PERIPHERAL */
 typedef struct {
-    u8 pad0[8];
-    u32 held;           /* +0x8 */
-    u32 down;           /* +0xC */
-    u32 pressed;        /* +0x10 went down this frame */
-    u8 pad14[4];
-    u16 buttons;        /* +0x18 */
-    u16 buttonsPressed;
-    s16 unk1C;
-    s16 turn;
-} FieldPad;
+    u32 id;
+    u32 support;
+    u32 held;
+    u32 off;         /* the buttons that are not held */
+    u32 pressed;     /* went down this frame, or repeated */
+    u32 released;
+    u16 triggerR;    /* how hard the two shoulder buttons are pressed */
+    u16 triggerL;
+    s16 stickX;      /* the first stick */
+    s16 stickY;
+    s16 stick2X;
+    s16 stick2Y;
+    char *name;
+    void *extend;
+    u32 last;        /* held, a frame ago */
+    void *info;
+} FieldPad; /* 0x34 bytes */
 
 extern FieldPad *gFieldPad;  /* port 1, read every frame by the main loop */
 extern FieldPad *gFieldPad2; /* port 2, which works the debug menu */

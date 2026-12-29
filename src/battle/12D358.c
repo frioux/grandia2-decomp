@@ -30,7 +30,7 @@ typedef struct {
 } Frame0012D358;
 
 extern Mark0012D358 fxCastAuras[];
-extern Frame0012D358 D_00165D50;
+extern Frame0012D358 fxCastAuraFrame;
 extern s32 btlFxTexList;
 extern f32 *UnitPartPosition(s32, s32);
 extern void BtlSpriteDraw3d(Sprite0012D358 *, Frame0012D358 *, f32, f32, f32, f32);
@@ -71,11 +71,11 @@ void FxCastAuraDraw(Unit0012D358 *unit) {
     sprite.height = 1.0f;
     sprite.width = 1.0f;
     if (unit->id < 4) {
-        D_00165D50.u0 = 0.0f;
-        D_00165D50.u1 = 0.49609375f;
+        fxCastAuraFrame.u0 = 0.0f;
+        fxCastAuraFrame.u1 = 0.49609375f;
     } else {
-        D_00165D50.u0 = 0.5f;
-        D_00165D50.u1 = 0.99609375f;
+        fxCastAuraFrame.u0 = 0.5f;
+        fxCastAuraFrame.u1 = 0.99609375f;
     }
     t = mark->time;
     if (t < 0.9f) {
@@ -85,21 +85,21 @@ void FxCastAuraDraw(Unit0012D358 *unit) {
         rise = (1.0f - njSin((s32) ((t - 0.9f) * 10.0f * 16384.0f))) * 20.0f;
     }
     if (mark->time < 0.85f) {
-        D_00165D50.height = unit->size * 0.5f + 150.0f + 20.0f - rise;
+        fxCastAuraFrame.height = unit->size * 0.5f + 150.0f + 20.0f - rise;
     } else {
-        D_00165D50.height = (unit->size * 0.5f + 150.0f + 20.0f - rise) * njCos((s32) ((mark->time - 0.85f) * 2.0f * 16384.0f));
+        fxCastAuraFrame.height = (unit->size * 0.5f + 150.0f + 20.0f - rise) * njCos((s32) ((mark->time - 0.85f) * 2.0f * 16384.0f));
     }
     sprite.angle = 0;
-    D_00165D50.originY = D_00165D50.height + rise + unit->size * 0.2f;
+    fxCastAuraFrame.originY = fxCastAuraFrame.height + rise + unit->size * 0.2f;
     for (i = 0; i < 7; i++) {
-        BtlSpriteDraw3d(&sprite, &D_00165D50, pos[0], pos[1], pos[2], 0.0f);
+        BtlSpriteDraw3d(&sprite, &fxCastAuraFrame, pos[0], pos[1], pos[2], 0.0f);
         sprite.angle += 0x2492;
     }
     sprite.angle = 0x1249;
-    D_00165D50.height *= 0.7f;
-    D_00165D50.originY = D_00165D50.height + rise + unit->size * 0.2f;
+    fxCastAuraFrame.height *= 0.7f;
+    fxCastAuraFrame.originY = fxCastAuraFrame.height + rise + unit->size * 0.2f;
     for (i = 0; i < 7; i++) {
-        BtlSpriteDraw3d(&sprite, &D_00165D50, pos[0], pos[1], pos[2], 0.0f);
+        BtlSpriteDraw3d(&sprite, &fxCastAuraFrame, pos[0], pos[1], pos[2], 0.0f);
         sprite.angle += 0x2492;
     }
     njQuadTextureEnd();

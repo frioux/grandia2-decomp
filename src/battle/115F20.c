@@ -18,8 +18,8 @@ typedef struct {
 } Unk16CBF0;
 extern Unk16CBF0 btlScreenFxKind;
 extern u8 btlScreenFxTexList[];
-extern void BtlKeyListAlloc8(Sprite00115F20 *, s32);
-extern void BtlKeyListFree8(Sprite00115F20 *);
+extern void Point2ColTexAlloc(Sprite00115F20 *, s32);
+extern void Point2ColTexFree(Sprite00115F20 *);
 extern void BtlDrawTriangle2D(Sprite00115F20 *, s32, s32, f32);
 
 void FrameEffectTestBlurDraw(void) {
@@ -28,7 +28,7 @@ void FrameEffectTestBlurDraw(void) {
     s32 i;
     Unk16CBF0 *state;
     state = &btlScreenFxKind;
-    BtlKeyListAlloc8(&sprite, 4);
+    Point2ColTexAlloc(&sprite, 4);
     pos = (Vec00115F20 *)sprite.pos;
     pos[0].x = 0.0f;
     pos[0].y = 0.0f;
@@ -70,5 +70,5 @@ void FrameEffectTestBlurDraw(void) {
     pos[3].x = 640.0f;
     pos[3].y = 480.0f;
     BtlDrawTriangle2D(&sprite, 2, 0x80000022, -3.0f);
-    BtlKeyListFree8(&sprite);
+    Point2ColTexFree(&sprite);
 }

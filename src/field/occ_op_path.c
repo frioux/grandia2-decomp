@@ -29,14 +29,11 @@ FieldActorModel *FldObjGet(s32);
 extern PathEvent *fldPathEventData;
 void ObjMoveToOccOp(FieldActorModel *, f32 *);
 void EvtAreaSetPosOccOp(void *, f32 *);
-void *FldPointLightGet(s16);
 void LightSetPositionOccOp(void *, f32 *);
 TenantChr *ChrTenantGet(s16);
-FieldActor *PartyGetMemberById(s16);
 void FldObjMoveTo(void *, f32 *, s32, f32);
 void FldObjMoveToDirect(void *, f32 *, s32, f32);
 void OccsWake(s16);
-FieldModelPart *ChrModelFindPart(FieldActorModel *, s32);
 void SndPlay(s32, s32);
 s32 SndAlloc(s32);
 
@@ -178,7 +175,7 @@ void OccPathForward(OccEntry *o) {
     }
 }
 
-static inline FieldModelPart *OccFindPart(FieldActorModel *m, s32 id) {
+static inline FieldNode *OccFindPart(FieldActorModel *m, s32 id) {
     if (id == 0) {
         return 0;
     }

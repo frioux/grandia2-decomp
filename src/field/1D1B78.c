@@ -6,7 +6,7 @@
 
 typedef f32 Vec4[4];
 extern Vec4 *gFieldWorkBuffer;
-extern Vec4 D_00238B10[8];
+extern Vec4 gAreaTriggerBoxCornersSphere[8];
 extern void MtxTranslate(f32 x, f32 y, f32 z);
 extern void MtxRotateVec(s32 *rot);
 extern void MtxScaleV(f32 *scale);
@@ -56,7 +56,7 @@ s32 AreaTriggerBoxTestSphere(void *arg0, EvtArea *area) {
     sy = area->shapeData.box[1] * 0.5f - 20.0f;
     sz = area->shapeData.box[2] * 0.5f - 20.0f;
     for (i = 0; i < 8; i++, out += 4) {
-        p = D_00238B10[i];
+        p = gAreaTriggerBoxCornersSphere[i];
         /* w is set twice, here and below; the compiler drops this one. */
         v[3] = 1.0f;
         v[0] = *p++;

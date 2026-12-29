@@ -17,7 +17,7 @@ extern u16 gMenuPage;
 void TextDrawSjis(s32 text, u8 *window, s32 line, s32 flags);
 void TextDrawSjisProportional(s32 text, u8 *window, s32 line, s32 flags);
 void MenuDrawHelp(void);
-void MenuDrawEntryName(CardEntry *entry, CardSpace *card);
+void MenuDrawEntryName(CardSummary *entry, CardSpace *card);
 u8 *McGetWork(s32 id);
 
 /* Names the memory card slot the page is for. */

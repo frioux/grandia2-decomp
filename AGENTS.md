@@ -162,6 +162,8 @@ piece of that:
 
 ## Things that matter for matching
 
+- Every file is compiled with ee-gcc 2.9-ee-991111-01; no file needs a pragma
+  for it (`docs/levers.md`).
 - Data is referred to by name (`D_XXXXXXXX`); declare it `extern`. Names with
   an address in them are resolved even if no object defines them
   (`tools/c_syms.py`).
@@ -235,7 +237,10 @@ lost (again with `--lost`) and leaves the merge uncommitted.
 A struct that several files use goes in a header, not in each file:
 `include/battle.h` (units, cameras, sparks), `field_occ.h` (occasion actions),
 `field_chr.h`, `field_gph.h`, `field_mappath.h`, `field_pad.h`,
-`field_party.h` (party members on the field), `field_member.h` (saved member
+`field_party.h` (party members on the field), `field_node.h` and `field_model.h` (model trees
+and placed models), `field_light.h`, `field_map.h`, `field_heap.h`,
+`field_read.h`, `field_tex.h`, `field_*_funcs.h` (helpers that several files
+hold a copy of, with a suffix), `field_member.h` (saved member
 records), `field_save.h`, `field_item.h`, `field_skill.h`, `field_card.h`
 (memory card list), `field_partypick.h`, `field_menu_state.h` (menu cursors),
 `snd_manager.h`, `sd_client.h`, `gdfs.h`, `text.h`, `sys_vars.h`, `card.h`,

@@ -16,9 +16,9 @@ extern void *btlWorkBuffer;
 extern s32 btlCommonBank;
 extern char btlCommonBankFile[];
 extern Voice0010FA80 btlParty[];
-extern char D_00166518[];
-extern char D_00166520[];
-extern char D_00166530[];
+extern char btlExitBankDirName[];
+extern char btlCommonBankDirName[];
+extern char btlBankReturnDirName[];
 extern s32 btlVoiceStream;
 extern s32 btlSeHandle;
 extern s32 btlHeldSeHandle;
@@ -34,7 +34,7 @@ void SoundLoadBanks(void) {
     s32 bank;
     btlExitBank = 0;
     if (btlStartMode == 0) {
-        ((void (*)(char *))*(s32 *)gdFsChangeDirSlot)(D_00166518);
+        ((void (*)(char *))*(s32 *)gdFsChangeDirSlot)(btlExitBankDirName);
         for (i = 0; i < 4; i++) {
             if (btlParty[i].bank != 0) {
                 if ((btlRageDisabled != 0) && (btlParty[i].bank == 3)) {
@@ -56,7 +56,7 @@ void SoundLoadBanks(void) {
                 ((void (*)(void))*(s32 *)sdFlushSlot)();
             }
         }
-        ((void (*)(char *))*(s32 *)gdFsChangeDirSlot)(D_00166520);
+        ((void (*)(char *))*(s32 *)gdFsChangeDirSlot)(btlCommonBankDirName);
         if (BtlFileLoad(btlCommonBankFile, btlWorkBuffer) == 0) {
             return;
         }
@@ -66,7 +66,7 @@ void SoundLoadBanks(void) {
         request.unkC = 0;
         ((s32 (*)(SdBankRequest *))*(s32 *)sdLoadBankSlot)(&request);
         ((void (*)(void))*(s32 *)sdFlushSlot)();
-        ((void (*)(char *))*(s32 *)gdFsChangeDirSlot)(D_00166530);
+        ((void (*)(char *))*(s32 *)gdFsChangeDirSlot)(btlBankReturnDirName);
     }
     btlSeHandle = 0;
     btlHeldSeHandle = 0x40;

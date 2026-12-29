@@ -1,12 +1,8 @@
 /* Sony PS2 SDK library code: see THIRD_PARTY.md. */
 #include "common.h"
+#include "sce_sif.h"
 
 /* volatile in delay slots */
-typedef struct {
-    u32 header[9];
-    void *serve;
-} sceSifClientData;
-
 #define UNCACHED(p) ((u32)(p) | 0x20000000)
 extern volatile s32 _sceCdNCmdSema;
 extern volatile s32 _sceCdSCmdSema;

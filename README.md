@@ -65,7 +65,7 @@ image unattended in PCSX2, and `make mod` builds modified code
 
 | | |
 | --- | --- |
-| Compiler | Sony ee-gcc 2.9-ee-991111 |
+| Compiler | Sony ee-gcc 2.9-ee-991111-01 |
 | Flags | `-O2 -G0` |
 | Assembler | `ee-as` from ee-gcc 2.96 (`-EL -mcpu=r5900 -mabi=eabi -G0`) |
 

@@ -125,7 +125,7 @@ void DebugSoundPage(void) {
     showStep = 0;
     sound = &gDebugSdTable[gDebugSoundNumber];
     if (gFieldPad->held & PAD_Y) {
-        if (gFieldPad->down & PAD_TRIGGER_R) {
+        if (gFieldPad->off & PAD_TRIGGER_R) {
             if (gFieldPad->pressed & PAD_UP) {
                 gDebugSoundCursor--;
             }

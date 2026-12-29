@@ -16,7 +16,7 @@ extern s32 gMenuMembers[];
 extern s32 gMenuMemberStates[];
 extern u8 *gMsgFaceData;
 extern TextureList msgFaceTexList;
-extern TextureName D_002398A0[];
+extern TextureName gMsgFaceTexNames[];
 extern void MenuBuildPartyOrder(void);
 extern void MenuFreeTextures(s32 kind);
 extern void MenuLoadTexture(TextureList *list);
@@ -79,7 +79,7 @@ void MenuLoadFaceTextures(s32 kind) {
                 height = *((s16 *) p);
                 p += 2;
                 TextureLoad(&textures[used], p, attr | 0x8000, width, height);
-                name = &D_002398A0[used];
+                name = &gMsgFaceTexNames[used];
                 p += size - 8;
                 TextureSetName(name, &textures[used], 0x8B000000 + used, 0x40800000);
 
@@ -96,7 +96,7 @@ void MenuLoadFaceTextures(s32 kind) {
                     TextureLoad(&textures[used + 4], p, attr | 0x8000, width, height);
                     p += size - 8;
 
-                    TextureSetName(&D_002398A0[used + 4], &textures[used + 4], 0x8B000004 + used, 0x40800000);
+                    TextureSetName(&gMsgFaceTexNames[used + 4], &textures[used + 4], 0x8B000004 + used, 0x40800000);
                 }
                 used++;
                 if (gMenuMemberStates[used - 1] >= 5) {
@@ -132,12 +132,12 @@ void MenuLoadFaceTextures(s32 kind) {
             height = *((s16 *) p);
             p += 2;
             TextureLoad(&textures[used], p, attr | 0x8000, width, height);
-            TextureSetName(&D_002398A0[used], &textures[used], 0x8B000000 + used, 0x40800000);
+            TextureSetName(&gMsgFaceTexNames[used], &textures[used], 0x8B000000 + used, 0x40800000);
             used++;
             p += size - 8;
         }
     }
-    msgFaceTexList.names = D_002398A0;
+    msgFaceTexList.names = gMsgFaceTexNames;
 
     msgFaceTexList.count = count;
     MenuLoadTexture(&msgFaceTexList);

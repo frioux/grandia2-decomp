@@ -43,7 +43,6 @@ void thScrollTransformPoint(View *view, f32 *px, f32 *py) {
     *py = y;
 }
 
-#pragma cc 991111-01
 typedef struct  {
     f32 x;
     f32 y;

@@ -2,9 +2,9 @@
 #include "battle.h"
 #include "btl_actor.h"
 
-extern void BtlSortListAlloc(u32 **, s32);
+extern void Point2ColAlloc(u32 **, s32);
 extern void BtlDrawTriangle2D(u32 **, f32, s32, s32);
-extern void BtlSortListFree(u32 **);
+extern void Point2ColFree(u32 **);
 
 /* Draws a square for every unit on a map, the party in one colour. */
 void DbgBtlDrawUnitMap(f32 x, f32 z, f32 scale) {
@@ -17,7 +17,7 @@ void DbgBtlDrawUnitMap(f32 x, f32 z, f32 scale) {
     Actor *unit;
     s32 i;
 
-    BtlSortListAlloc((u32 **)&shape, 4);
+    Point2ColAlloc((u32 **)&shape, 4);
     for (i = 0, unit = btlUnits; i < 12; i++, unit++) {
         if (unit->life >= 2) {
             if (i < 4) {
@@ -35,5 +35,5 @@ void DbgBtlDrawUnitMap(f32 x, f32 z, f32 scale) {
             BtlDrawTriangle2D((u32 **)&shape, -2.8f, 2, 0x62);
         }
     }
-    BtlSortListFree((u32 **)&shape);
+    Point2ColFree((u32 **)&shape);
 }

@@ -1,5 +1,4 @@
 /* The battle's camera: the shots, the move from one view to the next, the shake, and the view made of them each frame. */
-#pragma cc 991111-01
 #include "common.h"
 #include "slots.h"
 #include "btl_camera.h"

@@ -119,7 +119,7 @@ s32 FileLoadByName(char *name, s32 mode, void *to) {
     file = (*(s32 (**)(char *, s32))gdFsOpenSlot)(name, mode);
     result = -1;
     if (file != 0) {
-        (*(s32 (**)(s32, s32 *))gdFsGetFileSizeSlot)(file, info.words);
+        gdFsGetFileSize(file, info.words);
         info.words[0] = (info.words[0] + 0x7FF) >> 11;
         failed = (*(s32 (**)(s32, s32, void *))gdFsReadSlot)(file, info.words[0], to);
         (*(s32 (**)(s32))gdFsCloseSlot)(file);

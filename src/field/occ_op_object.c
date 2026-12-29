@@ -23,7 +23,6 @@ typedef struct {
 
 void MtxPushMatrix(s32 matrix);
 void MtxTransformFull(Vec4 *out, Vec4 *in);
-extern Motion *ChrModelGetMotion(Animated *, s16);
 
 s32 OccOpTypeSize(s16 *type) {
     s16 t = *type;
