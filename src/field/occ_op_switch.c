@@ -1,63 +1,65 @@
+/* Occasion handlers: switches. */
+#pragma oldas
 #include "common.h"
 #include "field_occ.h"
 #include "slots.h"
 
-typedef struct SwPart {
-    u8 pad0[4];
+typedef struct {
+    u8 unk0[0x4];
     u32 flags;
-    u8 pad8[0x28];
+    u8 unk8[0x28];
     void *child;
 } SwPart;
 
-typedef struct SwModel {
-    u8 pad0[4];
+typedef struct {
+    u8 unk0[0x4];
     s32 flags;
 } SwModel;
 
-typedef struct SwChr {
-    u8 pad0[8];
+typedef struct {
+    u8 unk0[0x8];
     u16 flags;
-    u8 padA[2];
+    u8 unkA[0x2];
     void *model;
 } SwChr;
 
-typedef struct SwEnemy {
-    u8 pad0[8];
+typedef struct {
+    u8 unk0[0x8];
     u16 flags;
-    u8 padA[0x1A];
+    u8 unkA[0x1A];
     void *model;
 } SwEnemy;
 
-typedef struct SwNear {
-    u8 pad0[4];
+typedef struct {
+    u8 unk0[0x4];
     s16 id;
-    u8 pad6[6];
+    u8 unk6[0x6];
     u16 flags;
 } SwNear;
 
-typedef struct SwLight {
-    u8 pad0[3];
+typedef struct {
+    u8 unk0[0x3];
     u8 bits;
 } SwLight;
 
-typedef struct SwFlare {
-    u8 pad0[5];
+typedef struct {
+    u8 unk0[0x5];
     u8 bits;
 } SwFlare;
 
-typedef struct SwObj {
-    u8 pad0[4];
+typedef struct {
+    u8 unk0[0x4];
     u16 flags;
 } SwObj;
 
-typedef struct SwItem {
-    u8 pad0[4];
+typedef struct {
+    u8 unk0[0x4];
     s8 type;
-    u8 pad5[3];
+    u8 unk5[0x3];
     u16 flags;
 } SwItem;
 
-typedef struct SwCam {
+typedef struct {
     s16 bits;
     s16 other;
 } SwCam;
@@ -75,7 +77,6 @@ SwNear *SndGetEmitter(s32);
 SwLight *FldPointLightGet(s32);
 void LightOnOccOp(SwLight *);
 void LightOffOccOp(SwLight *);
-void OccWake(s16);
 void OccStopLoop(s16);
 void OccSleep(s16);
 void OccsWake(s16);
@@ -92,6 +93,32 @@ void ParticleEmitterPrewarm(s32, s32);
 SwItem *FldTreasureGet(s16);
 void FldLensFlareGet(s16 *, s16 *, f32 *, f32 *);
 void FldLensFlareSetMask(s16);
+
+void OccSwitchForwardStart(OccEntry *obj) {
+    OccSwitch *s = (( OccSwitch *)((u8 *)(obj) + 0x20));
+
+    switch (s->mode) {
+    case 0:
+    case 1:
+        obj->timer = 1;
+        break;
+    case 2:
+        switch (s->ramp) {
+        case 0:
+            s->cur = s->interval;
+            break;
+        case 1:
+            s->cur = s->interval;
+            break;
+        case 2:
+            s->cur = 0;
+            break;
+        }
+        obj->timer = s->time;
+        s->wait = 0;
+        break;
+    }
+}
 
 void OccSwitchForward(OccEntry *o) {
     OccSwitch *s = (OccSwitch *)o->params.raw;
