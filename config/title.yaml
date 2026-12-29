@@ -92,7 +92,7 @@ segments:
       - [0x003DA0, c, 17BDA0]
       - [0x003EB8, c, 17BEB8]
       - [0x003F10, c, 17BF10]
-      - [0x003FE0, asm, 17BFE0]
+      - [0x003FE0, c, 17BFE0]
       - [0x0049F0, c, 17C9F0]
       - [0x004B00, c, 17CB00]
       - [0x004CC0, c, 17CCC0]

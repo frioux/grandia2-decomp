@@ -237,3 +237,23 @@ write the C that has the property; most of them are ordinary source.
 | two `lui` in the other order | neighbouring "scalars" that are elements of one array |
 | an argument's sum added in another order | the grouping: `width + (32 - rest)` against `width + 32 - rest` |
 | a string or small table among the file's strings that ours lacks | a `const char name[] = STR_XXXXXXXX;` at file scope, or a local array with an initialiser; then `decomp.py rodata` |
+
+### The small overlays' last functions (title, movie, ending, copylogo)
+
+| Difference | What closed it |
+| --- | --- |
+| `mov.s fA,fB; add.s fA,fA,fC` for the corners of a quad | a corner just stored is read back: `p[0].x = p[2].x = x; p[0].y = p[1].y = y; p[1].x = p[3].x = p[0].x + w; p[2].y = p[3].y = p[0].y + h;`. Reload turns the load into the move |
+| a constant loaded once at the top of a function and used in some of its branches only | a variable (`s32 rows = 6;`): where an immediate will do the compiler puts the number back, and it keeps the register where one is needed |
+| a table address's `lui` kept in a saved register all through the function | the slot is a constant address, `**(s32 **)0x104010`, not an `extern` pointer |
+| a statement one instruction early, just before a call, with the argument after it | it comes after the call in the source: `Beep(1); no = 0;`. The delay slot is filled from below the call |
+| `(i - 3) - x` folded into `i + (3 - x)` | the inner part in a local of the block |
+| the parts of an integer sum added in another order | each part in a local, `a + b + 0xA0` |
+| a `case` whose value equals another's, and registers that are off by priority | give each its own assignment and `break`; they are merged after allocation but count until then |
+| a compare's result used again after the loop | a variable for it (`more = n < size; if (more == 0) break;`) inside a loop with its own condition |
+| a loop whose constants are hoisted too early, or not at all | the loop pass has a size limit and runs twice: more, smaller statements in the body (`p++; p++;`, a local for a field) put it over |
+| registers one off around a call | an argument too many or too few in the callee's prototype; look at what the callee uses |
+| `jal; nop` followed by `dsll32`/`dsra32` | `#pragma oldas` |
+| a flag in a register that never changes, tested all the same | keep the variable (`near = 0;` ... `if (near)`) |
+| `lui`/`ori` for a mask such as 0xFFFFFF03 where ours has `li -0xFD` | the field is `u32` |
+| `jal` and a return where ours has `j`, in a `void` function with a frame 16 bytes larger | an unused local struct. It stops the tail calls by itself: `NO_TAIL_CALL()` as well moves the instructions before the call |
+| loads of an argument struct moved over the stores of a colour | the struct is passed by value as `const` |
