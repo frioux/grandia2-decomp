@@ -58,7 +58,7 @@ extern f32 gFieldCompassIdleSwing;
 extern f32 gFieldCompassPlaceDistance;
 extern s32 EvtScnrFlagGet(s32 flag);
 extern s32 FieldGetState(void);
-extern Camera *FldCamConfigGet(void);
+extern Camera *MapConfigGet(void);
 extern s32 FogIsOn(void);
 extern f32 *PartyLeaderGetPosition(void);
 extern void FadeGet(f32 *color, f32 *rate);
@@ -248,7 +248,7 @@ s32 FieldCompassDraw(void) {
     for (i = 0; i < 16; i++) {
         gFieldCompassSprites[i].tanim = anims.anim;
     }
-    gFieldCompassSprites[12].ang = camField.yaw - ((s32) ((FldCamConfigGet()->angle * 65536.0) / 360.0));
+    gFieldCompassSprites[12].ang = camField.yaw - ((s32) ((MapConfigGet()->angle * 65536.0) / 360.0));
     /* read as an int so that the angle is stored before it */
     ((void (*)(NJS_SPRITE *, s32, f32, u32))*(s32 *)njDrawSprite2DSlot)(&gFieldCompassSprites[12], 7, -16.1f, 0x21);
     njDrawSprite2D(&gFieldCompassSprites[13], 8, -16.2f, 0x21);

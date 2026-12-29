@@ -37,7 +37,7 @@ void FldObjMoveToDirect(FieldActor *, f32 *, s32, f32);
 extern u8 *gSaveData;
 extern s32 gCamAngleYaw;
 extern f32 gCamEntryYawOffset;
-FldCamConfig *FldCamConfigGet(void);
+FldCamConfig *MapConfigGet(void);
 FldBg *FldBgFindById(s16);
 s32 FieldBattleTransitionTick(void);
 void GuestTakeOffStep(s32);
@@ -213,7 +213,7 @@ void OccMapJumpForward(OccEntry *o) {
         }
         s->frame++;
     } else {
-        FldCamConfig *cam = FldCamConfigGet();
+        FldCamConfig *cam = MapConfigGet();
         PartyMemberGet(0);
         gCamEntryYawOffset = (double)gCamAngleYaw * 360.0 * (1.0 / 65536.0) - cam->yaw;
         if (gCamEntryYawOffset > 180.0f) {

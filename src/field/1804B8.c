@@ -23,7 +23,7 @@ void MsgBoxesInit(void);
 
 
 
-s32 DebugLightTypeSize(s16 *type) {
+s32 DebugSoundTypeSize(s16 *type) {
     s16 t = *type;
 
     if (t == 0x29) {

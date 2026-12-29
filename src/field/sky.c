@@ -169,7 +169,7 @@ void FldSkyFileLoad(void *file) {
     gFldSkyOn = 0;
     if (loaded) {
         gFldSkyOn = 1;
-        tex = TexEntryFindOrFree(gFldSkyTexId);
+        tex = TexEntryFindOrDefault(gFldSkyTexId);
         gFldSkyTexNum = (u32) ((u8 *) tex - (u8 *) gTexEntries) / sizeof(TexEntry);
     }
     gFldSkyTexName.name = NULL;

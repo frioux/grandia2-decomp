@@ -9260,3 +9260,32 @@ all D_003F9610 _sceVu0SinCosTable the constants sceVu0ecossin loads
 field FldMoveCmdUpdateLight FldMoveCmdUpdateCamera correction: they work on CamGet()'s camera, not a light
 field FldMoveCmdLightMove FldMoveCmdCameraMove moves the camera's lookAt
 field FldMoveCmdLightPulse FldMoveCmdCameraShake sine offset added to the eye (camera.c's shaken view)
+all D_002E6C14 thVlistVertexTotal thCnkVlistDraw adds each vertex chunk's count to it; never reset there
+all D_002E706C thVlistVertexCount thCnkVlistDraw: vertices of the current vertex buffer contents, reset at a chunk without the 0x8000 continuation bit; weighted chunks count only when the head's high byte is 2
+all D_002E7070 thVlistClippedCount thCnkVlistDraw: adds thTransformVertexNormal's results, reset with D_002E706C
+all D_002E7650 thCnkForceDoubleSide set by func_0025DD50 (nj_ga_light.c); when non-zero thCnkStripEntries sets the double-sided node flag (8, from NJD_FST_DB) on every strip of draw type 0x18
+field FldCamConfigGet MapConfigGet returns gMapConfig, whose camera part is one of several
+field func_00212E88 CamGetDir returns the camera's direction
+field gTexMapIdCount gTexMapIdList the list of the map's texture ids, not only the count
+field MdlPoolAllocPart MdlPoolAllocNode allocates a FieldNode
+field TexEntryFindOrFree TexEntryFindOrDefault falls back to the entry whose id is TEX_ID_DEFAULT
+field func_0021AE70 ModelVertexCount the count in the head of a model's vertex chunk
+field MiniGameSetScales MiniGameSetGrips sets both grips from how near the press was to the signal
+field FieldBarSlideDraw MiniGameBarsDraw draws the arm wrestling's bars sliding in
+field gFieldBarSlideFrame gMiniGameBarsFrame the frame of MiniGameBarsDraw
+field gFieldBarSlideVerts gMiniGameBarsVerts the vertices of MiniGameBarsDraw
+all D_00102020 njAspectXSlot the table entry that points at njAspectX
+all D_00102024 njAspectYSlot the table entry that points at njAspectY
+field gViewScreenScaleX gViewAspectX copied from njAspectX
+field gViewScreenScaleY gViewAspectY copied from njAspectY
+field DebugLightTypeSize DebugSoundTypeSize vector helper instance that sits in debug_sound_page and is used only there
+field DebugDisplayTypeSize DebugMemoryTypeSize vector helper instance that sits in debug_memory_pages
+field DebugMessageTypeSize DebugMotionTypeSize vector helper instance that sits in debug_motion_page
+field DebugPadTypeSize DebugObjTypeSize vector helper instance that sits in debug_obj_funcs
+field DebugParticleTypeSize DebugIconTypeSize vector helper instance that sits in debug_icon_page
+field PartyPickTypeSize SndManagerTypeSize vector helper instance that sits in snd_manager
+field MsgScriptTypeSize PartyChooseTypeSize vector helper instance that sits in party_pick
+field MsgBuiltinTypeSize MsgCommandTypeSize vector helper instance that sits in msg_script
+field gBattleTransitionSavedColor gBattleTransitionSavedIntensity it saves a FieldLight's intensity[0]
+field gBattleTransitionSavedColorAlt gBattleTransitionSavedIntensityAlt it saves a FieldLight's intensity[0]
+field D_00247280 gMapConfig FldCamConfigGet returns it; a MapConfig

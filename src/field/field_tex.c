@@ -38,7 +38,7 @@ typedef struct {
 } TexRemap;
 
 extern TexEntry *gFieldTexList; /* the library's table */
-extern TexIds gTexMapIdCount;   /* the textures that go with the map */
+extern TexIds gTexMapIdList;   /* the textures that go with the map */
 extern void NoteLogAdd(s32 code, s32 arg);
 
 void TexEntryClear(TexEntry *tex);
@@ -68,20 +68,20 @@ void TexDefaultSetMark(s32 refs) {
 
 /* notes a texture as the map's: TexMapIdsRelease will release it */
 void TexMapIdAdd(u32 id) {
-    gTexMapIdCount.ids[gTexMapIdCount.count] = id;
-    gTexMapIdCount.count++;
+    gTexMapIdList.ids[gTexMapIdList.count] = id;
+    gTexMapIdList.count++;
 }
 
 /* releases the map's textures that no model's list names */
 void TexMapIdsRelease(void) {
     s32 entries = gTexEntryCount;
     TexEntry *table = gTexEntries;
-    s32 count = gTexMapIdCount.count;
+    s32 count = gTexMapIdList.count;
     s32 i;
     s32 j;
 
     for (i = 0; i < count; i++) {
-        u32 id = gTexMapIdCount.ids[i];
+        u32 id = gTexMapIdList.ids[i];
 
         for (j = 0; j < entries; j++) {
             TexEntry *tex = &table[j];
@@ -92,18 +92,18 @@ void TexMapIdsRelease(void) {
             }
         }
     }
-    gTexMapIdCount.count = 0;
+    gTexMapIdList.count = 0;
     FieldTexListInit();
 }
 
 /* takes a texture out of the map's list */
 s32 TexMapIdRemove(u32 id) {
-    s32 count = gTexMapIdCount.count;
+    s32 count = gTexMapIdList.count;
     s32 i;
 
     for (i = 0; i < count; i++) {
-        if (gTexMapIdCount.ids[i] == id) {
-            gTexMapIdCount.ids[i] = 0;
+        if (gTexMapIdList.ids[i] == id) {
+            gTexMapIdList.ids[i] = 0;
             return 0;
         }
     }
@@ -287,7 +287,7 @@ TexList *TexListCreate(TexIds *ids) {
     list->count = count;
     list->slots = slots;
     for (i = 0; i < count; i++) {
-        tex = TexEntryFindOrFree(ids->ids[i]);
+        tex = TexEntryFindOrDefault(ids->ids[i]);
         slots[i].tex = tex;
         tex->refs++;
     }
@@ -295,7 +295,7 @@ TexList *TexListCreate(TexIds *ids) {
 }
 
 /* the texture, or the one shown for a missing one */
-TexEntry *TexEntryFindOrFree(u32 id) {
+TexEntry *TexEntryFindOrDefault(u32 id) {
     s32 count = gTexEntryCount;
     TexEntry *table = gTexEntries;
     TexEntry *tex = table;
@@ -442,14 +442,14 @@ s32 ChrModelSwapTexture(ChrModel *model, u32 oldId, u32 newId) {
 
     if (model != NULL) {
         list = model->texList;
-        oldTex = TexEntryFindOrFree(oldId);
+        oldTex = TexEntryFindOrDefault(oldId);
         if (oldTex == NULL) {
             return 0;
         }
         for (i = 0; i < list->count; i++) {
             slot = &list->slots[i];
             if (slot->tex == oldTex) {
-                newTex = TexEntryFindOrFree(newId);
+                newTex = TexEntryFindOrDefault(newId);
                 if (newTex == NULL) {
                     return 0;
                 }

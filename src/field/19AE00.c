@@ -20,7 +20,7 @@ extern u8 gPartyPickSlots[];
 extern s8 gPartyPickMotionsStarted;
 
 Actor *ChrTenantFindById(u8 index);
-PartyPickConfig *FldCamConfigGet();
+PartyPickConfig *MapConfigGet();
 void *FldObjFindById(u8 index);
 void PartyPickMotionA(s32 state, void *pose, void *effect);
 void PartyPickMotionB(s32 state, void *pose, void *effect);
@@ -41,7 +41,7 @@ void PartyPickAnimate(PartyPickScreen *screen) {
     } else {
         state = 1;
     }
-    party = FldCamConfigGet();
+    party = MapConfigGet();
     for (i = 0; i < 4; i++) {
         s32 who = screen->member[i];
         u8 *slot = gPartyPickSlots + who;

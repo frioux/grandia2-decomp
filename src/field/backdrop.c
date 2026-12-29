@@ -199,7 +199,7 @@ void FldBgLoadTextures(s32 id) {
                     } else {
                         TexEntryLoad(file);
                     }
-                    TexEntryFindOrFree(bg->texIds[j])->refs++;
+                    TexEntryFindOrDefault(bg->texIds[j])->refs++;
                 }
             }
             bg->flags |= BG_LOADED;

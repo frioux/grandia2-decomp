@@ -131,7 +131,7 @@ extern s16 gMiniGameClockSeconds;
 extern s16 gMiniGameClockFrames;
 extern s16 gMiniGameStartTiming;
 extern s16 gMiniGameTimer;
-extern s16 gFieldBarSlideFrame;
+extern s16 gMiniGameBarsFrame;
 extern s16 gMiniGameGoTimer;
 extern s16 gMiniGameScriptedDelay;
 extern MiniActor *gMiniGamePlayerActor;
@@ -155,7 +155,7 @@ extern f32 gMiniGameArmBoost;
 extern Puller gMiniGamePullers[2];
 extern f32 gMiniGameGaugeFrameTops[];
 extern TexVertex gMiniGameGaugeFrameVerts[];
-extern GaugeVertex gFieldBarSlideVerts[];
+extern GaugeVertex gMiniGameBarsVerts[];
 extern s32 __fixunssfsi(f32);
 extern s16 gMiniGameSoundDelay;
 extern s16 gMiniGameFallSoundDone;
@@ -172,12 +172,12 @@ void MiniGameRivalUpdate(void);
 void MiniGamePullUpdate(void);
 void MiniGameDrawMarks(void);
 void MiniGameGaugesDraw(void);
-void FieldBarSlideDraw(void);
+void MiniGameBarsDraw(void);
 void MiniGameRoundReset(void);
 void MiniGameSetup(void);
 f32 RandSpreadMiniGame(f32 fparg0);
 void MiniGameQuadDraw(QuadDesc *q);
-void MiniGameSetScales(void);
+void MiniGameSetGrips(void);
 void MiniGameSoundUpdate(void);
 
 #define VEC_SUFFIX MiniGame
@@ -258,25 +258,25 @@ s32 MiniGameUpdate(void) {
         }
         break;
     case 15:
-        gFieldBarSlideFrame = 30;
+        gMiniGameBarsFrame = 30;
         gMiniGameState = 16;
     case 16:
         gMiniGameQuads[8].u0 = 0.0f;
         gMiniGameQuads[8].u1 = 0.5f;
         MiniGameQuadDraw(&gMiniGameQuads[8]);
-        FieldBarSlideDraw();
-        if (gFieldBarSlideFrame == 0) {
+        MiniGameBarsDraw();
+        if (gMiniGameBarsFrame == 0) {
             gMiniGameTimer = 15;
             gMiniGameState = 17;
         }
-        if (gFieldPad->held & 0x10000 && gFieldBarSlideFrame < 15) {
-            gMiniGameStartTiming = -gFieldBarSlideFrame;
+        if (gFieldPad->held & 0x10000 && gMiniGameBarsFrame < 15) {
+            gMiniGameStartTiming = -gMiniGameBarsFrame;
             gMiniGameState = 18;
         }
         break;
     case 17:
         gMiniGameStartTiming = 15 - gMiniGameTimer;
-        MiniGameSetScales();
+        MiniGameSetGrips();
         if (gMiniGameTimer == 0 || gFieldPad->held & 0x10000) {
             gMiniGameState = 18;
         }
@@ -284,7 +284,7 @@ s32 MiniGameUpdate(void) {
         MiniGamePullUpdate();
         break;
     case 18:
-        MiniGameSetScales();
+        MiniGameSetGrips();
         if (gMiniGameStartTiming == 0) {
             SndPlay(SndAlloc(0xDC0), 0xDC0);
         }
@@ -416,9 +416,9 @@ s32 MiniGameUpdate(void) {
         gMiniGameQuads[8].u1 = 1.0f;
         MiniGameQuadDraw(&gMiniGameQuads[8]);
     }
-    if (gFieldBarSlideFrame > 0) {
-        gFieldBarSlideFrame--;
-        if (gFieldBarSlideFrame == 0) {
+    if (gMiniGameBarsFrame > 0) {
+        gMiniGameBarsFrame--;
+        if (gMiniGameBarsFrame == 0) {
             gMiniGameGoTimer = 30;
             gMiniGameSoundCount = 1;
             SndPlay(gMiniGameSound, 0x6C2);
@@ -701,29 +701,29 @@ void MiniGameGaugesDraw(void) {
         } while (quad < &quads[12]);
     }
     width = gMiniGamePlayer->power * gMiniGamePlayer->grip * 2.2745099f;
-    gFieldBarSlideVerts[6].x = width + 30.0f;
-    gFieldBarSlideVerts[7].x = width + 30.0f;
-    (*(void (**)(GaugeVertex *, s32, s32)) njDrawPolygonSlot)(&gFieldBarSlideVerts[4], 4, 1);
+    gMiniGameBarsVerts[6].x = width + 30.0f;
+    gMiniGameBarsVerts[7].x = width + 30.0f;
+    (*(void (**)(GaugeVertex *, s32, s32)) njDrawPolygonSlot)(&gMiniGameBarsVerts[4], 4, 1);
     width = gMiniGamePlayer->stamina * 0.0088502327f;
-    gFieldBarSlideVerts[10].x = width + 30.0f;
-    gFieldBarSlideVerts[11].x = width + 30.0f;
-    (*(void (**)(GaugeVertex *, s32, s32)) njDrawPolygonSlot)(&gFieldBarSlideVerts[8], 4, 1);
+    gMiniGameBarsVerts[10].x = width + 30.0f;
+    gMiniGameBarsVerts[11].x = width + 30.0f;
+    (*(void (**)(GaugeVertex *, s32, s32)) njDrawPolygonSlot)(&gMiniGameBarsVerts[8], 4, 1);
     width = gMiniGameRival->power * gMiniGameRival->grip * 2.2745099f;
-    gFieldBarSlideVerts[14].x = width + 30.0f;
-    gFieldBarSlideVerts[15].x = width + 30.0f;
-    (*(void (**)(GaugeVertex *, s32, s32)) njDrawPolygonSlot)(&gFieldBarSlideVerts[12], 4, 1);
+    gMiniGameBarsVerts[14].x = width + 30.0f;
+    gMiniGameBarsVerts[15].x = width + 30.0f;
+    (*(void (**)(GaugeVertex *, s32, s32)) njDrawPolygonSlot)(&gMiniGameBarsVerts[12], 4, 1);
 }
 
-void FieldBarSlideDraw(void) {
+void MiniGameBarsDraw(void) {
     GaugeVertex *v;
     f32 t;
     f32 x;
     s32 alpha;
     s32 color;
     f32 offset;
-    if (gFieldBarSlideFrame < 31) {
-        t = gFieldBarSlideFrame;
-        v = gFieldBarSlideVerts;
+    if (gMiniGameBarsFrame < 31) {
+        t = gMiniGameBarsFrame;
+        v = gMiniGameBarsVerts;
         offset = 319.0f - (t * 10.0f);
         x = offset;
         v[2].x = x;
@@ -768,7 +768,7 @@ void MiniGameRoundReset(void) {
     gMiniGameFallSoundDone = 0;
     gMiniGameEmptySoundDone = 0;
     gMiniGameSoundTimer = 0;
-    gFieldBarSlideFrame = 0;
+    gMiniGameBarsFrame = 0;
     gMiniGameGoTimer = 0;
     gMiniGameBoostTimer = 0;
     gMiniGameClockMinutes = 0;
@@ -895,7 +895,7 @@ void MiniGameQuadDraw(QuadDesc *q) {
     njDrawTexture(v, 4, 0x64, 1);
 }
 
-void MiniGameSetScales(void) {
+void MiniGameSetGrips(void) {
     s32 step = abs(gMiniGameStartTiming - 2);
 
     if (step >= 7) {

@@ -23,7 +23,7 @@ void MsgBoxesInit(void);
 
 
 
-s32 DebugDisplayTypeSize(s16 *type) {
+s32 DebugMemoryTypeSize(s16 *type) {
     s16 t = *type;
 
     if (t == 0x29) {

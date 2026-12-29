@@ -27,7 +27,7 @@ void SndSetDepthScale(f32);
 
 /* Takes the map's settings from its record of them. */
 void FldCamConfigLoad(CamConfigRecord *s) {
-    MapConfig *c = FldCamConfigGet();
+    MapConfig *c = MapConfigGet();
     s32 i;
 
     c->quietStream = s->quietStream;

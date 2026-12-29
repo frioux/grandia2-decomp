@@ -178,7 +178,7 @@ void FldObjSetupNodes(ChrModel *model) {
     if (model != NULL && (root = model->root) != NULL && (node = root->child) != NULL) {
         do {
             if (node->model == NULL && node->child != NULL) {
-                bounds = MdlPoolAllocPart();
+                bounds = MdlPoolAllocNode();
                 ModelCalcBounds(node->child, bounds->pos, (f32 *) &bounds->angle[0]);
                 group = node->child;
                 node->child = bounds;

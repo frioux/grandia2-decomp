@@ -61,7 +61,7 @@ typedef struct {
 extern void *gBattleBuffer;
 extern s32 EvtScnrFlagGet(s32);
 extern FieldActor *PartyMemberGet(s32);
-extern MapConfig *FldCamConfigGet(void);
+extern MapConfig *MapConfigGet(void);
 extern PoolModel *FldTreasureModelFindById(s32);
 extern ChrMotionEntry *ChrModelFindMotion(ChrModel *, s32);
 extern s32 FldSkyParamsGet(void);
@@ -149,8 +149,8 @@ extern s32 gFieldBattleTransitionFrame;
 extern s32 gBattleTransitionCamScript;
 extern s32 gBattleTransitionCamScriptAlt;
 extern f32 gBattleTransitionSavedAngle[2];
-extern f32 gBattleTransitionSavedColor;
-extern f32 gBattleTransitionSavedColorAlt;
+extern f32 gBattleTransitionSavedIntensity;
+extern f32 gBattleTransitionSavedIntensityAlt;
 
 s32 FieldBattleTransitionTick(void);
 
@@ -239,7 +239,7 @@ void FieldBattleParamsFill(TenantChr *enemy) {
     gBattleParams->sky = FldSkyParamsGet();
     gBattleParams->font = gFontGlyphData;
     {
-        s32 *from = FldCamConfigGet()->battle;
+        s32 *from = MapConfigGet()->battle;
 
         for (i = 0; i < 3; i++) {
             gBattleParams->mapBattle[i] = from[i];
@@ -588,7 +588,7 @@ s32 FieldBattleTransitionTick(void) {
             if (gFieldBattleTransitionFrame == 0) {
                 gBattleTransitionSavedAngle[0] = angle.x;
                 gBattleTransitionSavedAngle[1] = angle.y;
-                gBattleTransitionSavedColor = light->intensity[0];
+                gBattleTransitionSavedIntensity = light->intensity[0];
             }
             light->intensity[0] += 0.07f;
             angle.y += gFieldBattleTransitionFrame * 3;
@@ -610,14 +610,14 @@ s32 FieldBattleTransitionTick(void) {
                 gFieldBattleTransitionFrame = 0;
                 light->direction[1] = offset.y;
                 light->direction[2] = offset.z;
-                light->intensity[0] = gBattleTransitionSavedColor;
+                light->intensity[0] = gBattleTransitionSavedIntensity;
                 return 1;
             }
             break;
         case 3:
             light = FldPointLightFindById(1);
             if (gFieldBattleTransitionFrame == 0) {
-                gBattleTransitionSavedColorAlt = light->intensity[0];
+                gBattleTransitionSavedIntensityAlt = light->intensity[0];
             }
             light->intensity[0] += 0.08f;
             if (gFieldBattleTransitionFrame == 15) {
@@ -630,7 +630,7 @@ s32 FieldBattleTransitionTick(void) {
             gFieldBattleTransitionFrame++;
             if (gFieldBattleTransitionFrame > 60) {
                 gFieldBattleTransitionFrame = 0;
-                light->intensity[0] = gBattleTransitionSavedColorAlt;
+                light->intensity[0] = gBattleTransitionSavedIntensityAlt;
                 return 1;
             }
             break;
