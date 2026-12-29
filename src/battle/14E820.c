@@ -1,4 +1,5 @@
 #include "common.h"
+#include "btl_motion.h"
 #include "slots.h"
 
 void func_0014E820(void) {
@@ -11,18 +12,13 @@ typedef struct {
 } Vec3;
 
 typedef struct {
-    s32 unk0;
-    u32 frames;
-} Motion;
-
-typedef struct {
     s32 character;
     u8 unk4[0x34];
     Motion *motion;
     Motion *approach;
     u8 unk40[0x30];
-    s32 motionFlags;
-    s32 approachFlags;
+    void *motionEvents;
+    void *approachEvents;
 } ActorData;
 
 typedef struct {
@@ -30,8 +26,8 @@ typedef struct {
     u8 unk4[0x24];
     Motion *motion;
     u8 unk2C[4];
-    s32 unk30;
-    s32 unk34;
+    void *events;
+    void *nextEvents;
     f32 frame;
     f32 unk3C;
     f32 last;
@@ -96,20 +92,6 @@ extern void func_0010C1B0(Actor *actor);
 extern void func_0015A8C0(Actor *actor);
 
 
-static inline void SetMotion(Actor *actor, Motion *motion, s32 flags, f32 start) {
-    u32 frames = motion->frames;
-
-    if (start < 0.0f) {
-        start = 0.0f;
-    }
-    actor->unk34 = flags;
-    actor->last = start;
-    actor->frame = start;
-    actor->unk30 = flags;
-    actor->motion = motion;
-    actor->end = (f32)frames - 1.0f;
-}
-
 /* Closes on the target, then readies the blow. */
 void func_0014E828(Actor *actor) {
     Actor *target = &btlUnits[actor->target];
@@ -151,12 +133,7 @@ void func_0014E828(Actor *actor) {
                 actor->state++;
                 return;
             }
-            {
-                Motion *m = data->approach;
-                s32 flags = data->approachFlags;
-
-                SetMotion(actor, m, flags, 0.0f);
-            }
+            SET_MOTION(actor, data->approach, data->approachEvents, 0.0f);
             actor->step++;
         case 1:
             actor->timer--;
@@ -175,12 +152,7 @@ void func_0014E828(Actor *actor) {
     case 1:
         switch (actor->step) {
         case 0:
-            {
-                Motion *m = data->motion;
-                s32 flags = data->motionFlags;
-
-                SetMotion(actor, m, flags, 0.0f);
-            }
+            SET_MOTION(actor, data->motion, data->motionEvents, 0.0f);
             actor->speed = ((f32)actor->quickness / btlAverageSpeed) / ((f32)D_00164AC8 * 60.0f + 240.0f);
             actor->step++;
             actor->unk4C = 0;

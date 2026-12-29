@@ -1,10 +1,6 @@
 #include "common.h"
+#include "btl_motion.h"
 #include "slots.h"
-
-typedef struct {
-    u32 unk0;
-    u32 frames;
-} Motion;
 
 typedef struct {
     s32 kind;
@@ -30,7 +26,7 @@ typedef struct {
     s32 index;
     u8 unk4[0x24];
     Motion *motion;
-    s32 sound;
+    Motion *shape;
     void *events;
     void *nextEvents;
     f32 frame;
@@ -126,35 +122,6 @@ extern void BattleFree(void *);
 
 #define ANGLE(x, z) ((s32)((double)atan2f(x, z) * 65536.0 / 6.283184))
 
-static inline void SetMotion(Actor *actor, Motion *motion, void *events, f32 start) {
-    u32 frames = motion->frames;
-
-    if (start < 0.0f) {
-        start = 0.0f;
-    }
-    actor->nextEvents = events;
-    actor->events = events;
-    actor->last = start;
-    actor->frame = start;
-    actor->motion = motion;
-    actor->end = (f32)frames - 1.0f;
-}
-
-static inline void SetMotionSound(Actor *actor, Motion *motion, s32 sound, void *events, f32 start) {
-    u32 frames = motion->frames;
-
-    if (start < 0.0f) {
-        start = 0.0f;
-    }
-    actor->sound = sound;
-    actor->nextEvents = events;
-    actor->events = events;
-    actor->last = start;
-    actor->frame = start;
-    actor->motion = motion;
-    actor->end = (f32)frames - 1.0f;
-}
-
 static inline void Return(Actor *actor, Data *data) {
     actor->unkC0 = 1;
     actor->wait = D_00161B00[data->kind - 1].speed * 0.0001f - D_00166168[actor->index];
@@ -186,20 +153,10 @@ void func_00154CE8(Actor *actor) {
             } else {
                 actor->rate = 1.0f / ((skill->slow - skill->fast) * ((5 - actor->level) * 0.2f) + skill->fast);
             }
-            {
-                Motion *motion = data->cast;
-                void *events = data->castEvents;
-
-                SetMotion(actor, motion, events, 0.0f);
-            }
+            SET_MOTION(actor, data->cast, data->castEvents, 0.0f);
             actor->step++;
         } else if (actor->frame == actor->last && actor->motion == data->cast) {
-            {
-                Motion *motion = data->hold;
-                void *events = data->holdEvents;
-
-                SetMotion(actor, motion, events, 0.0f);
-            }
+            SET_MOTION(actor, data->hold, data->holdEvents, 0.0f);
         }
         func_0010C1B0(actor);
         if (actor->wait <= 0.0f) {
@@ -210,12 +167,7 @@ void func_00154CE8(Actor *actor) {
                 if ((skill->flags & 0x80) && skill->type == 1 && !(target->status & 0x80)) {
                     btlOptions.counts[actor->item]++;
                     D_00164AD8[actor->index] = 0;
-                    {
-                        Motion *motion = data->idle;
-                        void *events = data->idleEvents;
-
-                        SetMotion(actor, motion, events, 0.0f);
-                    }
+                    SET_MOTION(actor, data->idle, data->idleEvents, 0.0f);
                     actor->unkC0 = 1;
                     actor->wait = D_00161B00[data->kind - 1].speed * 0.0001f - D_00166168[actor->index];
                     actor->previous = actor->position;
@@ -242,12 +194,7 @@ void func_00154CE8(Actor *actor) {
             func_0010C1B0(actor);
             func_001555C8(actor);
             if (actor->frame == actor->last && actor->motion == data->cast) {
-                {
-                    Motion *motion = data->hold;
-                    void *events = data->holdEvents;
-
-                    SetMotion(actor, motion, events, 0.0f);
-                }
+                SET_MOTION(actor, data->hold, data->holdEvents, 0.0f);
             }
             if (work->running == 0 && actor->motion == data->hold) {
                 actor->step = 0;
@@ -273,12 +220,7 @@ void func_00154CE8(Actor *actor) {
             if (actor->target != actor->index) {
                 actor->angle = ANGLE(target->position.x - actor->position.x, target->position.z - actor->position.z);
             }
-            {
-                Motion *motion = work->motion;
-                void *events = work->events;
-
-                SetMotionSound(actor, motion, 0, events, 0.0f);
-            }
+            SET_MOTION_SHAPE(actor, work->motion, NULL, work->events, 0.0f);
             actor->nextEvents = 0;
             actor->last = actor->end;
             actor->step++;
@@ -305,12 +247,7 @@ void func_00154CE8(Actor *actor) {
             }
             D_00164AD8[actor->index] = 0;
         }
-        {
-            Motion *motion = data->idle;
-            void *events = data->idleEvents;
-
-            SetMotion(actor, motion, events, 0.0f);
-        }
+        SET_MOTION(actor, data->idle, data->idleEvents, 0.0f);
         actor->unkC0 = 1;
         actor->wait = D_00161B00[data->kind - 1].speed * 0.0001f - D_00166168[actor->index];
         actor->previous = actor->position;

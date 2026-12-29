@@ -1,4 +1,5 @@
 #include "common.h"
+#include "btl_motion.h"
 
 typedef struct  {
     f32 x;
@@ -6,19 +7,15 @@ typedef struct  {
     f32 z;
 } Vec;
 typedef struct  {
-    s32 unk0;
-    u32 frames;
-} Motion;
-typedef struct  {
     s32 record;
     u8 unk4[0x38];
     Motion *charge;
     Motion *start;
     Motion *wait;
     u8 unk48[0x2C];
-    s32 chargeArg;
-    s32 startArg;
-    s32 waitArg;
+    void *chargeArg;
+    void *startArg;
+    void *waitArg;
 } ActorData;
 typedef struct  {
     s32 index;
@@ -26,9 +23,9 @@ typedef struct  {
     f32 alpha;
     u8 unk10[0x18];
     Motion *motion;
-    s32 unk2C;
-    s32 unk30;
-    s32 unk34;
+    Motion *shape;
+    void *events;
+    void *nextEvents;
     f32 frame;
     f32 speed;
     f32 last;
@@ -82,19 +79,6 @@ extern void func_0012F5B8(s32);
 extern void func_001332E0(s32);
 extern void func_00117848(s32, s32, s32, s32);
 
-static inline void SetMotion(Actor *actor, Motion *motion, s32 flags, f32 start) {
-    u32 frames = motion->frames;
-    if (start < 0.0f) {
-        start = 0.0f;
-    }
-    actor->unk34 = flags;
-    actor->last = start;
-    actor->unk30 = flags;
-    actor->frame = start;
-    actor->motion = motion;
-    actor->end = ((f32) frames) - 1.0f;
-}
-
 void func_001504E0(Actor *actor) {
     ActorData *data = actor->data;
     u8 status[4];
@@ -107,21 +91,11 @@ void func_001504E0(Actor *actor) {
         } else {
             if (actor->sub == 0) {
                 actor->rate = 0.0055555557f;
-                {
-                    Motion *m = data->start;
-                    s32 flags = data->startArg;
-
-                    SetMotion(actor, m, flags, 0.0f);
-                }
+                SET_MOTION(actor, data->start, data->startArg, 0.0f);
                 actor->sub++;
             } else
                 if ((actor->frame == actor->last) && (actor->motion == data->start)) {
-                {
-                    Motion *m = data->wait;
-                    s32 flags = data->waitArg;
-
-                    SetMotion(actor, m, flags, 0.0f);
-                }
+                SET_MOTION(actor, data->wait, data->waitArg, 0.0f);
             }
             func_0010C1B0(actor);
             if (actor->charge <= 0.0f) {
@@ -157,7 +131,7 @@ void func_001504E0(Actor *actor) {
             switch (actor->sub) {
             case 0:
                 VoicePlayStored();
-                SetMotion(actor, data->charge, data->chargeArg, 0.0f);
+                SET_MOTION(actor, data->charge, data->chargeArg, 0.0f);
                 actor->timer = 0;
                 actor->goal.x = btlCameraShot.x;
                 actor->sub++;
@@ -173,8 +147,8 @@ void func_001504E0(Actor *actor) {
                         other->speed = 0.5f;
                         other->flags |= 8;
                         other->alpha = 1.0f;
-                        other->unk34 = 0;
-                        other->unk30 = 0;
+                        other->nextEvents = 0;
+                        other->events = 0;
                         func_0012F5B8(other->index);
                     }
                     other++;

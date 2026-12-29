@@ -1,11 +1,8 @@
 #include "common.h"
+#include "btl_motion.h"
 
 #define SLOT(type, address) ((type) * (s32 *)(address))
 
-typedef struct {
-    s32 unk0;
-    u32 frames;
-} Motion;
 typedef struct {
     s32 record;
     u8 unk4[0x4C];
@@ -18,7 +15,7 @@ typedef struct {
     s32 index;
     u8 unk4[0x24];
     Motion *motion;
-    s32 unk2C;
+    Motion *shape;
     void *events;
     void *nextEvents;
     f32 frame;
@@ -60,20 +57,6 @@ extern void func_0010C908(Actor *, f32);
 extern void func_0010C1B0(Actor *);
 extern void func_0011A2C8(Actor *, s32);
 
-static inline void SetMotion(Actor *actor, Motion *motion, void *events, f32 start) {
-    u32 frames = motion->frames;
-
-    if (start < 0.0f) {
-        start = 0.0f;
-    }
-    actor->nextEvents = events;
-    actor->events = events;
-    actor->last = start;
-    actor->frame = start;
-    actor->motion = motion;
-    actor->end = (f32)frames - 1.0f;
-}
-
 void func_00152E28(Actor *actor) {
     ActorData *data = actor->data;
 
@@ -92,10 +75,10 @@ void func_00152E28(Actor *actor) {
         case 0:
             actor->flags |= 4;
             if (actor->motion == data->unk54) {
-                SetMotion(actor, data->motion, data->events, 0.0f);
+                SET_MOTION(actor, data->motion, data->events, 0.0f);
                 func_0010C908(actor, func_0010C130(actor, 0x401, 0) - 0.5f);
             } else {
-                SetMotion(actor, data->motion, data->events, 0.0f);
+                SET_MOTION(actor, data->motion, data->events, 0.0f);
                 actor->nextEvents = 0;
                 actor->last = actor->end;
             }
@@ -113,7 +96,7 @@ void func_00152E28(Actor *actor) {
         switch (actor->sub) {
         case 0:
             actor->flags |= 4;
-            SetMotion(actor, data->motion, data->events, 0.0f);
+            SET_MOTION(actor, data->motion, data->events, 0.0f);
             func_0010C908(actor, func_0010C130(actor, 0x401, 0));
             actor->last = actor->end = (f32)actor->motion->frames - 1.0f;
             actor->events = actor->nextEvents = 0;

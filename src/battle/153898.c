@@ -1,10 +1,6 @@
 #include "common.h"
+#include "btl_motion.h"
 #include "slots.h"
-
-typedef struct {
-    u32 unk0;
-    u32 frames;
-} Motion;
 
 typedef struct {
     s32 kind;
@@ -127,12 +123,6 @@ extern s32 KeyListFind(Actor *, s32, s32);
 extern void SePlay(s32, Vec3 *);
 
 #define ANGLE(x, z) ((s32)((double)atan2f(x, z) * 65536.0 / 6.283184))
-
-#define SET_MOTION(actor, model, list, start)                                                                          \
-    actor->motion = model;                                                                                             \
-    actor->events = actor->nextEvents = list;                                                                          \
-    actor->frame = actor->last = start;                                                                                \
-    actor->end = (f32)actor->motion->frames - 1.0f
 
 #define SQRT(x) ((f32 (*)(f32)) * (s32 *)njSqrtSlot)(x)
 

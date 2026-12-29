@@ -1,10 +1,6 @@
 #include "common.h"
+#include "btl_motion.h"
 #include "slots.h"
-
-typedef struct {
-    u32 unk0;
-    u32 frames;
-} Motion;
 
 typedef struct {
     s32 kind;
@@ -30,7 +26,7 @@ typedef struct {
     s32 index;
     u8 unk4[0x24];
     Motion *motion;
-    s32 sound;
+    Motion *shape;
     void *events;
     void *nextEvents;
     f32 frame;
@@ -114,35 +110,6 @@ extern void BattleFree(void *);
 
 #define ANGLE(x, z) ((s32)((double)atan2f(x, z) * 65536.0 / 6.283184))
 
-static inline void SetMotion(Actor *actor, Motion *motion, void *events, f32 start) {
-    u32 frames = motion->frames;
-
-    if (start < 0.0f) {
-        start = 0.0f;
-    }
-    actor->nextEvents = events;
-    actor->events = events;
-    actor->last = start;
-    actor->frame = start;
-    actor->motion = motion;
-    actor->end = (f32)frames - 1.0f;
-}
-
-static inline void SetMotionSound(Actor *actor, Motion *motion, s32 sound, void *events, f32 start) {
-    u32 frames = motion->frames;
-
-    if (start < 0.0f) {
-        start = 0.0f;
-    }
-    actor->sound = sound;
-    actor->nextEvents = events;
-    actor->events = events;
-    actor->last = start;
-    actor->frame = start;
-    actor->motion = motion;
-    actor->end = (f32)frames - 1.0f;
-}
-
 void func_00155660(Actor *actor) {
     Data *data = actor->data;
     Work *work = actor->work;
@@ -191,21 +158,11 @@ void func_00155660(Actor *actor) {
                 penalty += (5 - actor->rank) * 0.15f;
                 actor->rate = 1.0f / ((move->slow - move->fast) * penalty + move->fast);
             }
-            {
-                Motion *motion = data->cast;
-                void *events = data->castEvents;
-
-                SetMotion(actor, motion, events, 0.0f);
-            }
+            SET_MOTION(actor, data->cast, data->castEvents, 0.0f);
             func_0015E388(actor->index, 1);
             actor->step++;
         } else if (actor->frame == actor->last && actor->motion == data->cast) {
-            {
-                Motion *motion = data->hold;
-                void *events = data->holdEvents;
-
-                SetMotion(actor, motion, events, 0.0f);
-            }
+            SET_MOTION(actor, data->hold, data->holdEvents, 0.0f);
         }
         if (actor->wait <= 0.0f) {
             Move *move;
@@ -238,12 +195,7 @@ void func_00155660(Actor *actor) {
     case 1:
         func_0010C1B0(actor);
         if (actor->frame == actor->last && actor->motion == data->cast) {
-            {
-                Motion *motion = data->hold;
-                void *events = data->holdEvents;
-
-                SetMotion(actor, motion, events, 0.0f);
-            }
+            SET_MOTION(actor, data->hold, data->holdEvents, 0.0f);
         }
         break;
     case 2:
@@ -257,12 +209,7 @@ void func_00155660(Actor *actor) {
             func_0010C1B0(actor);
             func_00156010(actor);
             if (actor->frame == actor->last && actor->motion == data->cast) {
-                {
-                    Motion *motion = data->hold;
-                    void *events = data->holdEvents;
-
-                    SetMotion(actor, motion, events, 0.0f);
-                }
+                SET_MOTION(actor, data->hold, data->holdEvents, 0.0f);
             }
             if (work->running == 0 && actor->motion == data->hold) {
                 actor->step = 0;
@@ -289,12 +236,7 @@ void func_00155660(Actor *actor) {
                 actor->angle = ANGLE(target->position.x - actor->position.x, target->position.z - actor->position.z);
             }
             VoicePlayStored();
-            {
-                Motion *motion = work->motion;
-                void *events = work->events;
-
-                SetMotionSound(actor, motion, 0, events, 0.0f);
-            }
+            SET_MOTION_SHAPE(actor, work->motion, NULL, work->events, 0.0f);
             actor->nextEvents = 0;
             actor->last = actor->end;
             actor->step++;
@@ -316,12 +258,7 @@ void func_00155660(Actor *actor) {
         BattleFree(work->motion);
         BattleFree(work->events);
         BattleFree(actor->work);
-        {
-            Motion *motion = data->idle;
-            void *events = data->idleEvents;
-
-            SetMotion(actor, motion, events, 0.0f);
-        }
+        SET_MOTION(actor, data->idle, data->idleEvents, 0.0f);
         actor->unkC0 = 1;
         actor->wait = gPartyMoves[actor->item].speed * 0.0001f - D_00166148[actor->index];
         actor->previous = actor->position;

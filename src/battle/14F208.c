@@ -1,4 +1,5 @@
 #include "common.h"
+#include "btl_motion.h"
 #include "slots.h"
 
 typedef struct {
@@ -43,11 +44,6 @@ typedef struct {
 } Tossed;
 
 typedef struct {
-    u32 unk0;
-    u32 frames;
-} Motion;
-
-typedef struct {
     Motion *motion;
     void *events;
     s32 frames;
@@ -73,7 +69,7 @@ typedef struct {
     void *keys;
     u8 unk24[4];
     Motion *motion;
-    s32 sound;
+    Motion *shape;
     void *events;
     void *nextEvents;
     f32 frame;
@@ -139,27 +135,6 @@ extern void func_0010D8F0(Actor *, Point *, s32);
 extern void func_0011BA80(Actor *, s32, s32);
 
 #define ANGLE(x, z) ((s32)((double)atan2f(x, z) * 65536.0 / 6.283184))
-
-#define SET_MOTION(actor, model, list, start)                                                                          \
-    actor->motion = model;                                                                                             \
-    actor->events = actor->nextEvents = list;                                                                          \
-    actor->frame = actor->last = start;                                                                                \
-    actor->end = (f32)actor->motion->frames - 1.0f
-
-static inline void SetMotionSound(Actor *actor, Motion *motion, s32 sound, void *events, f32 start) {
-    u32 frames = motion->frames;
-
-    if (start < 0.0f) {
-        start = 0.0f;
-    }
-    actor->sound = sound;
-    actor->nextEvents = events;
-    actor->events = events;
-    actor->last = start;
-    actor->frame = start;
-    actor->motion = motion;
-    actor->end = (f32)frames - 1.0f;
-}
 
 #define RESET_MODEL(model)                                                                                             \
     model.events = 0;                                                                                                  \
@@ -228,12 +203,7 @@ void func_0014F208(Actor *actor) {
         switch (actor->step) {
         case 0:
 
-        {
-            Motion *motion = work->motion;
-            void *events = work->events;
-
-            SetMotionSound(actor, motion, 0, events, 0.0f);
-        }
+        SET_MOTION_SHAPE(actor, work->motion, NULL, work->events, 0.0f);
             actor->nextEvents = 0;
             actor->last = actor->end;
             work->frames = (s32)func_0010C130(actor, 1, 0);

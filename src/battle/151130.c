@@ -1,4 +1,5 @@
 #include "common.h"
+#include "btl_motion.h"
 #include "slots.h"
 
 typedef struct {
@@ -8,15 +9,10 @@ typedef struct {
 } Vec3;
 
 typedef struct {
-    s32 unk0;
-    u32 frames;
-} Motion;
-
-typedef struct {
     u8 unk0[0x5C];
     Motion *motion;
     u8 unk60[0x34];
-    s32 motionFlags;
+    void *motionEvents;
 } ActorData;
 
 typedef struct {
@@ -24,8 +20,8 @@ typedef struct {
     u8 unk4[0x24];
     Motion *motion;
     u8 unk2C[4];
-    s32 unk30;
-    s32 unk34;
+    void *events;
+    void *nextEvents;
     f32 frame;
     s32 unk3C;
     f32 last;
@@ -77,20 +73,6 @@ extern void func_00136A68(s32 index);
 extern void ShakeOffset(Actor *actor, f32 x, f32 y, f32 z);
 
 
-static inline void SetMotion(Actor *actor, Motion *motion, s32 flags, f32 start) {
-    u32 frames = motion->frames;
-
-    if (start < 0.0f) {
-        start = 0.0f;
-    }
-    actor->unk34 = flags;
-    actor->unk30 = flags;
-    actor->last = start;
-    actor->frame = start;
-    actor->motion = motion;
-    actor->end = (f32)frames - 1.0f;
-}
-
 /* Runs a combatant's damage reaction and its recovery. */
 void func_00151130(Actor *actor) {
     ActorData *data = actor->data;
@@ -112,8 +94,8 @@ void func_00151130(Actor *actor) {
                 }
                 D_001660B8[actor->index] = 0;
             }
-            SetMotion(actor, data->motion, data->motionFlags, 0.0f);
-            actor->unk34 = 0;
+            SET_MOTION(actor, data->motion, data->motionEvents, 0.0f);
+            actor->nextEvents = 0;
             actor->position.y = 0.0f;
             actor->step++;
             actor->last = actor->end;

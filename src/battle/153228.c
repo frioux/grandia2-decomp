@@ -1,4 +1,5 @@
 #include "common.h"
+#include "btl_motion.h"
 #include "slots.h"
 
 typedef struct {
@@ -6,10 +7,6 @@ typedef struct {
     f32 y;
     f32 z;
 } Vec3;
-typedef struct {
-    s32 unk0;
-    u32 frames;
-} Motion;
 typedef struct {
     Motion *motion;
     void *events;
@@ -40,7 +37,7 @@ typedef struct {
     u8 unk4[0x20];
     void *texture;
     Motion *motion;
-    s32 sound;
+    Motion *shape;
     void *events;
     void *nextEvents;
     f32 frame;
@@ -97,35 +94,6 @@ extern void func_0010DB98(void *model, u32 data);
 extern void func_0011A2C8(Actor *actor, s32 command);
 extern void func_0011A400(s32 index);
 
-static inline void SetMotion(Actor *actor, Motion *motion, s32 sound, void *events, f32 start) {
-    u32 frames = motion->frames;
-
-    if (start < 0.0f) {
-        start = 0.0f;
-    }
-    actor->sound = sound;
-    actor->nextEvents = events;
-    actor->events = events;
-    actor->last = start;
-    actor->frame = start;
-    actor->motion = motion;
-    actor->end = (f32)frames - 1.0f;
-}
-
-static inline void SetReady(Actor *actor, Motion *motion, void *events, f32 start) {
-    u32 frames = motion->frames;
-
-    if (start < 0.0f) {
-        start = 0.0f;
-    }
-    actor->nextEvents = events;
-    actor->events = events;
-    actor->last = start;
-    actor->frame = start;
-    actor->motion = motion;
-    actor->end = (f32)frames - 1.0f;
-}
-
 void func_00153228(Actor *actor) {
     Work *work = actor->work;
     ActorData *data = actor->data;
@@ -157,12 +125,8 @@ void func_00153228(Actor *actor) {
         break;
     case 2:
         switch (actor->step) {
-        case 0: {
-            Motion *motion = work->motion;
-            void *events = work->events;
-
-            SetMotion(actor, motion, 0, events, 0.0f);
-        }
+        case 0:
+            SET_MOTION_SHAPE(actor, work->motion, NULL, work->events, 0.0f);
             actor->nextEvents = 0;
             actor->last = actor->end;
             if (data->character == 1) {
@@ -230,12 +194,7 @@ void func_00153228(Actor *actor) {
             break;
         case 3:
             if (actor->frame == actor->last) {
-                {
-                    Motion *motion = data->motion;
-                    void *events = data->events;
-
-                    SetReady(actor, motion, events, 0.0f);
-                }
+                SET_MOTION(actor, data->motion, data->events, 0.0f);
                 actor->charge = 1;
                 actor->unkC8 = D_00161B00[data->character - 1].weight * 0.0001f;
                 actor->goal = actor->position;
