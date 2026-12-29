@@ -23,13 +23,13 @@ extern s32 func_001DBF30(s32);
 extern s32 MapPathInit(s32);
 extern void FldTreasureAlloc(void);
 extern void FldMoveCmdPoolInit(void);
-extern void FieldBattleParamsAlloc(void);
+extern s32 FieldBattleParamsAlloc(void);
 extern s32 FieldArenaInit(s32);
 extern s32 FieldScratchInit(s32);
 extern void FieldReadInit(void);
 extern void func_00208A78(void);
 extern s32 FieldStaticAlloc32(s32);
-extern void func_0020B870(s32, s32, s32 *, s32 *);
+extern void func_0020B870(void);
 extern s32 FldObjInit(s32);
 extern void func_0020E700(void);
 extern s32 PartTexAlloc(s32);
@@ -37,27 +37,25 @@ extern s32 func_0021F500(s32);
 
 /* lays out the field's memory: each subsystem takes its share of one arena */
 void func_001F8B28(void) {
-    s32 block;
-    s32 buffer;
     s32 next;
 
     func_00208A78();
-    block = FieldStaticAlloc32(0x5550);
-    D_00239400.unk0 = block;
-    D_00239400.unk4 = block + 0x2D0;
-    D_00239400.unk8 = block + 0x4790;
-    D_00239400.unkC = block + 0x5290;
-    block = FieldHeapAlloc(0x3800);
-    D_00239418 = block;
-    D_0023941C = block;
-    D_00239420 = block + 0x1000;
-    D_0023AF68 = block + 0x2000;
-    func_0020B870(block + 0x1000, block + 0x2000, &D_0023941C, &D_00239418);
+    next = FieldStaticAlloc32(0x5550);
+    D_00239400.unk0 = next;
+    D_00239400.unk4 = next + 0x2D0;
+    D_00239400.unk8 = next + 0x4790;
+    D_00239400.unkC = next + 0x5290;
+    next = FieldHeapAlloc(0x3800);
+    D_00239418 = next;
+    D_0023941C = next;
+    D_00239420 = next + 0x1000;
+    D_0023AF68 = next + 0x2000;
+    func_0020B870();
     func_0020E700();
     FldMoveCmdPoolInit();
-    buffer = FieldHeapAlloc(0x380000);
-    D_00239410 = buffer;
-    next = FieldScratchInit(buffer);
+    next = FieldHeapAlloc(0x380000);
+    D_00239410 = next;
+    next = FieldScratchInit(next);
     FieldReadInit();
     next = MapPathInit(next);
     next = func_0021F500(next);
@@ -69,9 +67,8 @@ void func_001F8B28(void) {
     next = PartTexAlloc(next);
     FldTreasureAlloc();
     FieldBattleParamsAlloc();
-    if (next & 0x1F) {
-        next = (next & ~0x1F) + 0x20;
-    }
+    next = (next & 0x1F) ? (next & 0xFFFFFFE0) + 0x20 : next;
     gFieldWorkBuffer = next;
-    D_00239414 = 0x380000 - (next + 0x40000 - D_00239410);
+    next += 0x40000;
+    D_00239414 = 0x380000 - (next - D_00239410);
 }
