@@ -2,7 +2,6 @@
 #include "common.h"
 #include "dbg.h"
 
-#pragma cc 991111-01
 /* G: 8 */
 
 #define ROUND(v) ((v) >= 0.0f ? (v) + 0.5f : (v) - 0.5f)

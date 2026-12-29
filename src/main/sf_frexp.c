@@ -1,7 +1,6 @@
 /* Third-party library code (newlib, fdlibm-derived): see THIRD_PARTY.md. */
 #include "common.h"
 #include "fdlibm.h"
-#pragma cc 991111-01
 
 f32 frexpf(f32 x, s32 *eptr) {
     s32 hx, ix;

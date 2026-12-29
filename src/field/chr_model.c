@@ -14,7 +14,6 @@
 #include "field_model.h"
 #include "field_light.h"
 
-#pragma cc 991111-01
 #define fabsf __builtin_fabsf
 #define NJM_RAD_TO_ANG(n) ((n) * 65536.0 / (2.0 * 3.141592))
 
