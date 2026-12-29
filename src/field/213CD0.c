@@ -2,7 +2,7 @@
 
 extern s32 *camScrTable;
 
-u8 *func_00213CD0(s32 index) {
+u8 *CamScrTableEntry(s32 index) {
     s32 *base = camScrTable;
     s32 *table = base + base[0];
     s32 *p = table + 1;

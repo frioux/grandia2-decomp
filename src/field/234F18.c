@@ -133,7 +133,7 @@ static __inline__ fp_number_type *_fpmul_parts(fp_number_type *a, fp_number_type
     tmp->class = CLASS_NUMBER;
     return tmp;
 }
-FLO_type dpmul(FLO_type arg_a, FLO_type arg_b) {
+FLO_type __muldf3(FLO_type arg_a, FLO_type arg_b) {
     fp_number_type a;
     fp_number_type b;
     fp_number_type tmp;

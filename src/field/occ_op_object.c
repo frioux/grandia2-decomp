@@ -604,7 +604,7 @@ void LightSetColorOccOp(FieldLight *light, f32 x, f32 y, f32 z) {
     light->color[2] = z;
 }
 
-void func_001E7910(void) {
+void OccOpStub(void) {
 }
 
 void LightSetDirectionOccOp(FieldLight *light, f32 *v) {

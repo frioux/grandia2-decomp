@@ -8,7 +8,7 @@ typedef struct  {
 } BarVert;
 extern BarVert gFieldBarSlideVerts[];
 extern s16 gFieldBarSlideFrame;
-extern s32 fptoui(f32);
+extern s32 __fixunssfsi(f32);
 
 void FieldBarSlideDraw(void) {
     BarVert *v;
@@ -24,7 +24,7 @@ void FieldBarSlideDraw(void) {
         x = offset;
         v[2].x = x;
         v[3].x = x;
-        alpha = fptoui(__builtin_fabsf(t * 10.0f) * 0.8f);
+        alpha = __fixunssfsi(__builtin_fabsf(t * 10.0f) * 0.8f);
         if (((u32) alpha) >= 0x100) {
             alpha = 0xFF;
         }
@@ -37,7 +37,7 @@ void FieldBarSlideDraw(void) {
         x = 319.0f - offset;
         v[22].x = x;
         v[23].x = x;
-        alpha = fptoui(__builtin_fabsf(offset) * 0.8f);
+        alpha = __fixunssfsi(__builtin_fabsf(offset) * 0.8f);
         if (((u32) alpha) >= 0x100) {
             alpha = 0xFF;
         }

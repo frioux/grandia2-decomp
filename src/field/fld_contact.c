@@ -70,7 +70,7 @@ extern void FieldBattleStart(Monster *);
 extern s32 MsgBlocksPlay(void);
 extern s32 ScriptFlagTestBit(s32, s32, s32);
 extern void ScriptFlagsSet(s32, s32, s32);
-extern s32 D_00239360;
+extern s32 gFieldBattleStartedByContact;
 extern s32 D_00239364;
 extern u8 *gSaveData;
 extern u8 gMsgStateFlags;
@@ -194,7 +194,7 @@ void FieldMonsterContact(void) {
                     }
                 }
             } while (0);
-            D_00239360 = 1;
+            gFieldBattleStartedByContact = 1;
             D_00239364 = 0;
             FieldBattleStart(monster);
             return;
@@ -210,7 +210,7 @@ void FieldMonsterContact(void) {
             if (!(touch & 1)) continue;
             if (monster->state == 0) {
                 ScriptFlagsSet(0x1A, 0x30, 0x10);
-                D_00239360 = 1;
+                gFieldBattleStartedByContact = 1;
                 D_00239364 = 0;
                 FieldBattleStart(monster);
                 break;
@@ -218,7 +218,7 @@ void FieldMonsterContact(void) {
             if (touch & 0x10) {
                 ScriptFlagsSet(0x1A, 0x30, 0x10);
             }
-            D_00239360 = 1;
+            gFieldBattleStartedByContact = 1;
             D_00239364 = 0;
             FieldBattleStart(monster);
             break;

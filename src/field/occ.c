@@ -962,7 +962,7 @@ s16 OccGetState(s16 index) {
     return -1;
 }
 
-s32 func_001E4240(void) {
+s32 OccStubReturn0(void) {
     return 0;
 }
 

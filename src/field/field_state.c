@@ -861,7 +861,7 @@ void LightSetColorState(FieldLight *light, f32 x, f32 y, f32 z) {
     light->color[2] = z;
 }
 
-void func_001FAC20(void) {
+void FieldStateStub(void) {
 }
 
 void LightSetDirectionState(Target *target, f32 *source) {

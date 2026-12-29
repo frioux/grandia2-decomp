@@ -237,11 +237,11 @@ static inline void MoveTo(Mover *mover, f32 x, f32 y, f32 z) {
     mover->position.z = z;
 }
 
-void ObjMoveToVecMoveCmd(Mover *mover, Vec *to) {
+void ObjMoveToMoveCmd(Mover *mover, Vec *to) {
     MoveTo(mover, to->x, to->y, to->z);
 }
 
-void NodeSetPosDeltaXYZCond(FieldObjMoved *node, f32 x, f32 y, f32 z) {
+void ObjMoveToXYZMoveCmd(FieldObjMoved *node, f32 x, f32 y, f32 z) {
     node->delta[0] = x - node->pos[0];
     node->delta[1] = y - node->pos[1];
     node->delta[2] = z - node->pos[2];
@@ -339,7 +339,7 @@ void ObjTranslateXYZMoveCmd(FieldObj *node, f32 x, f32 y, f32 z) {
 }
 
 /* Turns the node's position about `center` and gives it the same angles. */
-void ObjOrbitVecMoveCmd(FieldObj *node, f32 *center, f32 *deg) {
+void ObjOrbitMoveCmd(FieldObj *node, f32 *center, f32 *deg) {
     Vec4 v;
 
     v.x = node->pos[0] - center[0];
@@ -392,14 +392,14 @@ void ChrObjSetPositionXYZMoveCmd(FieldObj2 *node, f32 x, f32 y, f32 z) {
 }
 
 /* Sets the node's angles from degrees. */
-void ChrObjSetRotationVecMoveCmd(FieldObj2 *node, f32 *deg) {
+void ChrObjSetRotationMoveCmd(FieldObj2 *node, f32 *deg) {
     node->ang[0] = (s32)(deg[0] * 65536.0 / 360.0);
     node->ang[1] = (s32)(deg[1] * 65536.0 / 360.0);
     node->ang[2] = (s32)(deg[2] * 65536.0 / 360.0);
 }
 
 /* The same from three values. */
-void ChrObjSetRotationXYZVecMoveCmd(FieldObj2 *node, f32 x, f32 y, f32 z) {
+void ChrObjSetRotationXYZMoveCmd(FieldObj2 *node, f32 x, f32 y, f32 z) {
     node->ang[0] = (s32)(x * 65536.0 / 360.0);
     node->ang[1] = (s32)(y * 65536.0 / 360.0);
     node->ang[2] = (s32)(z * 65536.0 / 360.0);
@@ -436,14 +436,14 @@ void ChrObjGetPositionXYZMoveCmd(FieldObj2 *node, f32 *x, f32 *y, f32 *z) {
 }
 
 /* The node's angles in degrees. */
-void ChrObjGetRotationVecMoveCmd(FieldObj2 *node, f32 *deg) {
+void ChrObjGetRotationMoveCmd(FieldObj2 *node, f32 *deg) {
     deg[0] = node->ang[0] * 360.0 / 65536.0;
     deg[1] = node->ang[1] * 360.0 / 65536.0;
     deg[2] = node->ang[2] * 360.0 / 65536.0;
 }
 
 /* The same into three values. */
-void ChrObjGetRotationXYZVecMoveCmd(FieldObj2 *node, f32 *x, f32 *y, f32 *z) {
+void ChrObjGetRotationXYZMoveCmd(FieldObj2 *node, f32 *x, f32 *y, f32 *z) {
     *x = node->ang[0] * 360.0 / 65536.0;
     *y = node->ang[1] * 360.0 / 65536.0;
     *z = node->ang[2] * 360.0 / 65536.0;
@@ -480,7 +480,7 @@ void ChrObjTranslateXYZMoveCmd(FieldObj2 *node, f32 x, f32 y, f32 z) {
 }
 
 /* Turns the node's position about `center` and gives it the same angles. */
-void ChrObjOrbitVecMoveCmd(FieldObj2 *node, f32 *center, f32 *deg) {
+void ChrObjOrbitMoveCmd(FieldObj2 *node, f32 *center, f32 *deg) {
     Vec4 v;
 
     v.x = node->pos[0] - center[0];
@@ -546,7 +546,7 @@ void ChrObjMotionHoldEndMoveCmd(Animated *object) {
     }
 }
 
-f32 ChrObjMotionLastFrameVecMoveCmd(Animated *object) {
+f32 ChrObjMotionLastFrameMoveCmd(Animated *object) {
     Motion *motion = ChrModelGetMotion(object, object->motion);
 
     if (motion == NULL) {
