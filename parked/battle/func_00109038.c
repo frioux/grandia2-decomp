@@ -1,4 +1,6 @@
-/* Parked: score 75. The battle frame loop; the first wait loop is not aligned as on the disc. */
+/* Parked: score 75. The battle frame loop; the first wait loop is not aligned as on the disc. With WaitVsync()
+ * in both arms it is aligned (125), but the loop pass hoists a copy of the address there: on the disc something
+ * stands between that loop's start note and its label, as gcse puts it in the other arm (docs/levers.md). */
 #include "common.h"
 #include "slots.h"
 

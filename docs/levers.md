@@ -441,6 +441,18 @@ matched at the first try after that.
 | a store kept in front of a loop that ours drops, or a pointer hoisted though the disc sets it in the loop | a pointer that walks over two things in turn, or is set twice in the loop, has no known base |
 | a delay slot filled in one build of the compiler and not in the other | `#pragma cc 991111-01` (`MemberRecalcStats`) |
 | two `lui` or two globals swapped, all else right | the order in which the symbols are hashed: a label, `extern T x[] __asm__("x");`, moves one. The name itself matters, so a rename can break or make such a match |
+| a body moved out of line, just past an earlier jump, with its test at the bottom | an `if (...) break;` out of a `while (cond) { ...; break; }` or a `do { } while (0)`; or one `for (;;)` round a `switch` where the draft has two nested loops (`ChrTenantStepMove`) |
+| a `nop` before a label in the middle of the code | the start of a loop, a `do { } while (0)` included, 8-aligns the next label after it, whichever that is. So the `nop` says where a loop starts, and a label at 4 mod 8 rules a wrapper out just before it |
+| a saved register given to another variable, all else right | one variable used for unrelated things: a counter also as a length, the same pointer set again in several cases (`AreaTriggerUpdate`, `ChrTenantMoveUpdate`) |
+| the registers of two long-lived values swapped in a big `switch` | pointers set at their declaration and set again or stepped in the cases: `Member *member = gMembers;` at the top, `member = gMembers; member += id;` in a case. The first load is dead and disappears, but the variable counts as longer lived. All the globals as initialisers, in the order of the loads, took `MenuUpgradeDrawPage` from 3486 to 5 |
+| two spill slots swapped | the slots follow the order in which the variables are declared: declare one earlier and leave its assignment where it is |
+| `counter++` in every arm of a `switch` | written once after it (the `for`'s step); the compiler copies it into the arms (`PartyUpdate`) |
+| a global's address in a saved register though it is used once or twice | the tail that uses it is written out in every branch and merged after allocation, so its uses count several times (`AreaTriggerUpdate`) |
+| a constant that will not stay below a point where the disc has no label | both arms end in the same sum, written twice: the last jump pass merges them, but the scheduler still saw the block boundary (`PartyMemberUpdateModel`) |
+| a default loaded after the compare and not before it | both arms set the variable, and through a copy: `if (v >= 20.0f) { a = b = 150.0f; } else { a = b = 100.0f; }` (`PartyUpdate`) |
+| `row + field offset + index` where ours adds the index first | the row is a struct with the array in it (`book->magic[i].need`), not a pointer to an array |
+| `i * 2 + 4 + j` with the operands or registers off | every order of the sum: `j + 4 + i * 2` is not `j + (i * 2 + 4)` |
+| `lh; li -65; and; sh` on a flag | through an `s32`: `s32 flags = m->flags; flags &= ~0x40; m->flags = flags;` |
 
 ### By reading the disc's code, FIELD from 0x204A00 up
 
@@ -487,7 +499,7 @@ three orders you doubt.
 
 Nothing of the field program from 0x204A00 up is still in assembly.
 
-### Large functions of the battle (0x136000 to the end)
+### Large functions of the battle
 
 Most of these had drafts with the right operations and thousands of points of
 moved registers and stores. What closed them was hardly ever a trick: it was
@@ -503,6 +515,10 @@ the first group before anything else.
 | buffers at other places in the frame | locals of sibling blocks may reuse each other's space, those of the function do not: `func_00145708` has them all at the top |
 | two locals share one stack slot | one variable used for both |
 | saved registers of counter and pointer exchanged between similar loops | variables of their own for each loop |
+| two arms of an `if` share the same stack on the disc, ours gives each its own | the locals sit in a second block inside the arm, `if (c) { { Vec d; ... } } else { { ... } }`: one level is not enough (`EnvShadowDraw`) |
+| `$f0` and `$f1` exchanged in block after block, no order moves them | one scratch variable of the function takes both values in turn (`t = dir.y; ... t = dir.x;`): it gets its register after the blocks' own (`EnvShadowDraw`) |
+| the `end` of a loop copied once more (`addu a1,i,n`, then `daddu t1,a1,zero`) | there is no `end`: the header has `i < left + width` (`TextGlyphDecode`) |
+| the object that the function works for is in `s1`, everything else one register off | something else is kept over a call: often a global's `lui`. Compute the call's part into a local first, then `global += gain;` (`BtlHitCalc`) |
 | chains of load, shift, convert, store done strictly one after the other | one variable takes every step: `c = colors[i]; c = Fade(c, alpha); vertex[i].color = c;` |
 | **Types** | |
 | a load from a table comes before float stores (or a structure copy) that ours keeps it behind; a store or a constant next to it is early or late too | **the table is `const`**: `extern const Glyph D_X[];`. A load from it depends on no store. Try it on every glyph, `Uv` and rate table of a drawing function before looking at orders (`func_0013B598` 360 to 0, `BtlResultDraw` 375 to 0, `BtlUnitInfoDraw` 5535 to 4890) |
@@ -517,6 +533,8 @@ the first group before anything else.
 | `lui` of a global kept in a saved register over the call whose result it gets | the callee's return type is not the global's (`void *` to `Item *`): the address is formed first. With equal types it is formed after the call |
 | a constant argument in the wrong register, and stored to a struct as well | it is not an argument: count the arguments in functions that are matched (`njSetPaletteMode` takes one) |
 | two registers of a motion and its event list exchanged | the list is a pointer; `include/btl_motion.h` has the macros |
+| a load waits for a store, or passes it, that ours does not | the types tell: an `s32` slot read as `*(s32 *)Slot` waits for `s32` stores, `*(void (**)())Slot` does not; two pointers of one type wait for each other, of different types do not (`EnvShadowDraw`, `BtlUnitApplyDamage` 205 to 85) |
+| `v0` and `v1` exchanged where a structure in a table is read (`table[index]`) | a pointer to the entry, `span = &table[index];`, then its fields (`TextGlyphDecode`) |
 | `&= ~1` gives `li -2`, the disc `lui`/`ori` | `&= 0xFFFFFFFE` |
 | a global record's load a slot late | the global is a pointer to its own struct type |
 | `addu v0,base,index` against `index,base` for a small array through a pointer | an array that is a struct's member gives base first, a plain pointer index first |
@@ -534,6 +552,8 @@ the first group before anything else.
 | a list pointer set up after the loop's first test | `list[n]` with `n++` under the condition |
 | the address of an array taken out of the outer loop too far | a pointer set by its own statement before the inner loop |
 | a pointer into an array spilled at the function's start | a pointer that walks: `chance = weight` in the `for` header (`func_0014C290`) |
+| a short loop three times in a row on the disc, ours has a loop round it | it is written three times, as a macro for instance (`BtlSetupLoad`) |
+| a search loop starts from a register that already has the array's address | the pointer is set before the test that precedes the loop: `other = units; if (units[x].on) ... else for (i = 0; i < 4; i++, other++)` (`BtlUnitApplyDamage`) |
 | **Statements** | |
 | a constant loaded early, an `and` with it that has no effect | the steps are written out: `color = 0xFFFFFF; color &= 0xFFFFFF; color \|= alpha << 24;` |
 | a constant's store after later loads of its type | it is written last in the source |
@@ -549,6 +569,12 @@ the first group before anything else.
 | `addiu -1` apart from the row's multiplication | a flat table: `D + (id - 1) * 99` |
 | byte reads just behind a moved script pointer | `*(p - 2) + (*(p - 1) << 8)` |
 | the branch to the end leaves the test's value in `v0` | a bare `return;` in a function that is not `void` |
+| a pointer read again and again (`unit->owner`), copied to two registers at the top and loaded again after calls | no local: the source says `hit->attacker->id` each time (`BtlHitCalc`, 5851 to 4855) |
+| loads for a formula come before stores that are above it in ours | the formula is written first, the stores after it (`BtlHitCalc`, 3415 to 270) |
+| the tests of a `switch` in another order, one of them behind a body | the order of the bodies in the source is that of the disc: `case 1: case 2: case 3:` first, then 5, 6 (`BtlHitCalc`) |
+| constants shared along one path but loaded again in the last arm | the code is written out in both arms and the compiler merged the tails, no `goto` (`IpTurnBarDraw`, 3605 to 767) |
+| a scale taken out of `a * k * b` too early, and both arms alike | the whole statement in each arm: `if (n < 2) push += p * 0.0001f * s; else push += p * 0.0002f * s;` (`BtlUnitApplyDamage`) |
+| a float constant is not moved out of the loop | the local is set inside the expression, `Draw(x, (height = 300.0f - y))` (`EnvShadowDraw`) |
 | a single zero store doubled into delay slots | one `if (a && b) { } else { x = 0; }` |
 | the statements' order in a state machine is a guess | many have an unoptimised copy in `src/modules/`: read it there |
 | `.rodata` differs, the code matches | `case` order, a listed case that is missing, or a double constant with other digits (6.283184) |
@@ -585,3 +611,15 @@ the first group before anything else.
 | a product computed in both arms of a `?:` | the `?:` is a factor: `(speed * 9.6f) * (cond ? a : b)` (`BtlUnitApproachTarget`) |
 | the same `unit << 7` computed twice | a variable in the first part, `walk->unit` read again in the later one (`UnitHiddenNodeSet`) |
 | `sw zero` ahead of a group of float stores | the field is an `f32` cleared with `0.0f`; the struct copied from is `const` (`func_001215C0`) |
+| a scheduling barrier where there is no code, registers of the values used there exchanged | an `if` whose two arms are the same (`if (flags & X) { A } else { A }`, a slip in the source): they are merged, but the block's edge and the doubled use counts stay (`func_001198A0`) |
+| one extra register copy of a pointer just returned | a chain: `spark = group->sparks[i] = Alloc();` (`PtclBtlDustSpawn`) |
+| all of a function's stores of `s32` before the loads of the slots called next | every slot read as an `s32`, also `njSin`, `njSqrt`, `acosf` and `atan2f`; each `case` and loop its own locals (`PtclBtlDustSpawn`, `BtlCamProcMotion`) |
+| only one slot's pointer in `v1` instead of `v0`, and its own return type does not matter | the call *after* it: one of the plain ones around it reads its slot as `s32` or returns one (`BtlCamProcMotion`) |
+| a pointer set before the call that comes ahead of the loop using it | set by a statement of its own there (`unit = btlUnits; n = 16; Free(&wall);`), not in the `for` (`BtlPathDebugDraw`) |
+| a list's pointer loaded again in every turn | its items are written through a union, such as `NJS_COLOR` (`BtlPathDebugDraw`) |
+| a cursor stored before the item it gave | `value = *cursor; cursor++; list[i].x = value;` (`EnvStageLoad`) |
+| the constants, loads and stores of a drawn rectangle in another order | the natural orders first: `u0, u1, v0, v1` for the texture and `x0, y0, x1, y1` for the place, in every rectangle (`IpStatusPanelsDraw`, 3226 to 1279 with little else) |
+| the arguments of a call set up in another order | the parameter order may mix floats and integers: `(out, time, frame, stretch)` compiles to the same callee as `(out, frame, time, stretch)` but not to the same caller (`IpStatusPanelsDraw`) |
+| a store that waits behind the next call's arguments, after an `if`/`else` that computes the value | store in both arms rather than through a variable: the merged tail stays in its own block (`IpStatusPanelsDraw`) |
+| two spilled counters in each other's stack slot | the order of their declarations (`IpStatusPanelsDraw`) |
+| a copy of a base register ahead of one of two equal wait loops | open (`BtlMainLoop`): `-da` shows gcse put an instruction between the other loop's start note and its label, so the loop pass calls it "phony" and hoists nothing. On the disc both are like that |

@@ -1,6 +1,6 @@
 #include "common.h"
 
-extern u8 *D_0016CC08;      /* two bytes a glyph: its left edge and its width */
+extern u8 *btlFontSpans;      /* two bytes a glyph: its left edge and its width */
 
 /* Width of a line of text, without the spaces it starts with. */
 s32 TextWidth(u8 *text, s32 length) {
@@ -19,7 +19,7 @@ s32 TextWidth(u8 *text, s32 length) {
                 width += 24;
             } else {
                 glyph = (*text - ' ') * 2 + 1;
-                width += D_0016CC08[glyph] + 3;
+                width += btlFontSpans[glyph] + 3;
             }
         }
     }

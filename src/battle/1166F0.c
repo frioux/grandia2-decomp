@@ -8,7 +8,7 @@ extern s32 btlStartMode;
 extern Unk00161804 *btlHandoff;
 extern s32 ArchiveRead(s32, s32, s32);
 extern u32 btlFontData;
-extern u32 D_0016CC08;
+extern u32 btlFontSpans;
 
 void TextFontLoad(void) {
     if (btlStartMode == 0) {
@@ -19,5 +19,5 @@ void TextFontLoad(void) {
     } else {
         btlFontData = btlHandoff->unk210;
     }
-    D_0016CC08 = ArchiveRead(2, 4, 0);
+    btlFontSpans = ArchiveRead(2, 4, 0);
 }
