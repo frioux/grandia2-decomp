@@ -10,7 +10,7 @@ extern s32 VuVecDot();
 extern s32 InvSqrt();
 
 /* the size in bytes that goes with a type number */
-s32 func_00182FD0(s16 *id) {
+s32 TitleSndTypeSize(s16 *id) {
     if (*id == 0x29) {
         return 0x18;
     }

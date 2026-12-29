@@ -75,7 +75,7 @@ extern s32 D_248700[];                         /* the archive's directory, as it
 extern MdlPool gFieldPartyExtraModelPools[2];
 extern PartyExtraFiles gFieldPartyExtraFileIds[2];
 extern FieldActor gFieldPartyExtraMembers[];   /* by id: only 8 and 9 are there */
-extern FieldActor D_00248698[2];               /* the same two */
+extern FieldActor gFieldPartyExtraActors[2];               /* the same two */
 extern void *gFieldPartyExtraTexDataList[2];
 extern s32 gFieldPartyExtraTexSizes[2];
 extern PartySave *gSaveData;
@@ -84,7 +84,7 @@ extern s32 gFieldPartyLoadIndex;
 extern s32 gFieldPartyLoadPhase;
 extern NJS_OBJECT *gShadowModel;
 extern s32 gShadowMode;
-extern char D_00244E90[];
+extern char gFieldPartyExtraArchiveName[];
 extern FieldActor D_248438[6];                 /* gParty.ghosts */
 extern ChrModel D_248138[6];
 extern s32 gPartyOrderKeys[];                  /* by id: who walks in front */
@@ -290,7 +290,7 @@ s32 FieldPartyModelSlotChoose(s32 id) {
 }
 
 /* not this file's string: it lies past others that stay with the disc */
-extern char D_00244E88[];
+extern char gFieldPartyFileSuffix[];
 
 /* reads a member's textures, and keeps the file for later when `defer` */
 void FieldPartyTexLoad(s32 defer, s32 id, s32 slot) {
@@ -418,7 +418,7 @@ ChrModel *FieldPartyModelLoad(s32 defer, s32 id, s32 index) {
     gFieldPartyModelSlots[index].id = id;
     gFieldPartyModelSlots[index].inParty = 1;
     strcpy(name, gFieldPartyFileNames[id]);
-    strcat(name, D_00244E88);
+    strcat(name, gFieldPartyFileSuffix);
     gdFsSetDir(gFieldDataDir);
     FieldAfsLoadPartitionRetry(PARTY_PARTITION, name, D_248700, 3);
     if (id == 3 && PartyHasMember(2) != 0 && ScriptFlagTestBit(0x19, 3, 1) != 0) {
@@ -536,7 +536,7 @@ void FieldPartyExtraModelsLoad(void) {
         entry->shape = NULL;
         entry->unkC = NULL;
         model = ChrModelCreate(source);
-        member = &D_00248698[i];
+        member = &gFieldPartyExtraActors[i];
         PartyMemberInit(member, model);
         model->centre[0] = 0.0f;
         model->centre[1] = 0.0f;
@@ -590,7 +590,7 @@ s32 FieldPartyLoad(void) {
         break;
     case 2:
         gdFsSetDir(gFieldDataDir);
-        FieldAfsLoadPartitionRetry(PARTY_PARTITION, D_00244E90, D_248700, 4);
+        FieldAfsLoadPartitionRetry(PARTY_PARTITION, gFieldPartyExtraArchiveName, D_248700, 4);
         file = FieldAfsOpenRetry(PARTY_PARTITION, 0);
         size = afsGetSectors(file);
         data = memAlloc(size << SECTOR_SIZE_SHIFT);

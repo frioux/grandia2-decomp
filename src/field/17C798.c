@@ -5,7 +5,7 @@ extern char *gDebugOffOn[]; /* off, on */
 extern s32 gDebugDispCursor; /* cursor */
 extern s32 D_00236554;
 extern s32 D_00236558;
-extern u8 D_00239800;
+extern u8 gDebugInfoShow;
 extern s8 D_00239802;
 extern s8 D_00239803;
 extern s8 D_0023980A;
@@ -58,7 +58,7 @@ void DebugDispPage(void) {
             break;
         case 1:
             if (gFieldPad->pressed & (PAD_LEFT | PAD_RIGHT)) {
-                D_00239800 ^= 1;
+                gDebugInfoShow ^= 1;
             }
             break;
         case 2:
@@ -108,7 +108,7 @@ void DebugDispPage(void) {
         }
     }
     DebugPuts((gDebugDispCursor + 5) | 0x10000, gDebugLineCursorMark);
-    DebugPrintf(0x20006, STR_0023C8A8, gDebugOffOn[D_00239800 & 1]);
+    DebugPrintf(0x20006, STR_0023C8A8, gDebugOffOn[gDebugInfoShow & 1]);
     gDebugDispFlags = flags;
     DebugPrintf(0x20007, STR_0023C8B8, gDebugOffOn[flags & 1]);
     DebugPrintf(0x20008, STR_0023C8C8, gDebugOffOn[(flags >> 1) & 1]);

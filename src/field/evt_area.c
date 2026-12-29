@@ -34,7 +34,7 @@ Prop *FldObjGet(s32);
 FieldActor *PartyGetMemberById(s32);
 f32 *PartyLeaderGetPosition(void);
 void MtxTransformFull(Vec4 *, Vec4 *);
-extern Vec4 D_00238F08[];
+extern Vec4 gEvtAreaBoxFaceNormals[];
 void DbgDrawBox(void *, void *, u32);
 void DbgDrawLine(Vec4 *, Vec4 *, u32);
 void DbgDrawSphere(void *, u32, f32);
@@ -568,7 +568,7 @@ s32 EvtAreaHitBox(f32 *pos, f32 r, EvtArea *a) {
         sz = a->scale[2];
     }
     for (i = 0; i < 6; i++) {
-        p = &D_00238F08[i].x;
+        p = &gEvtAreaBoxFaceNormals[i].x;
         nx = *p++;
         ny = *p++;
         nz = *p;

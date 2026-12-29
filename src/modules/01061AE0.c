@@ -97,8 +97,8 @@ void func_01061AE0(s32 a0) {
             M(f32, v4, 0x14) = (M(f32, a0, 0x88) + (njCos(((M(s32, a0, 0xa8)) + 0x800)) * 525.0f));
             M(f32, v4, 0x10) = M(f32, vC, 0x4);
             M(s32, v4, 0x8) = 24;
-            BtlUnitsSetSpeed(0, 7, 0.0f);
-            BtlUnitsSetSpeed(a0, 1, 1.0f);
+            BtlUnitsSetFade(0, 7, 0.0f);
+            BtlUnitsSetFade(a0, 1, 1.0f);
         }
         M(s32, v4, 0x1c) = ((s32)((((double)(atan2f((*(f32 *)vC - M(f32, v4, 0xc)), (M(f32, vC, 0x8) - M(f32, v4, 0x14))))) * 65536.0) / 6.283184));
         M(f32, v4, 0xc) = (M(f32, v4, 0xc) + (njSin(M(s32, v4, 0x1c)) * 15.0f));

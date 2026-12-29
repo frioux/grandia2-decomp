@@ -15,10 +15,10 @@ typedef struct {
 } Pad0010E3F0;
 
 extern s32 btlVblankCount;
-extern char D_001663A0[];
-extern char D_001663A8[];
-extern char D_001663B0[];
-extern char D_001663B8[];
+extern char dbgCursorMarkText[];
+extern char dbgCursorBlankText[];
+extern char dbgSwitchOffText[];
+extern char dbgSwitchOnText[];
 extern volatile u32 btlFlags;
 extern Pad0010E3F0 btlPads[];
 extern u8 btlOptions[];
@@ -26,16 +26,16 @@ extern s32 btlDebugItem;
 extern s32 btlDebugCursor;
 extern s32 btlDebugUnit;
 extern s32 btlDebugColumn[];
-extern char D_001663C0[];
-extern char D_001663D0[];
-extern char D_001663D8[];
-extern char D_001663E8[];
-extern char D_001663F8[];
-extern char D_00166408[];
-extern char D_00166420[];
-extern char D_00166438[];
-extern char D_00166448[];
-extern char D_00166458[];
+extern char dbgBtlMenuTitleText[];
+extern char dbgBtlMenuLine1Text[];
+extern char dbgBtlMenuLine2Text[];
+extern char dbgBtlMenuLine3Text[];
+extern char dbgBtlMenuLine4Text[];
+extern char dbgBtlMenuTitle2Text[];
+extern char dbgBtlMenuTitle3Text[];
+extern char dbgBtlMenuTotalText[];
+extern char dbgBtlMenuFreeText[];
+extern char dbgBtlMenuTextureText[];
 extern void DbgBtlEnvMenu(void);
 extern void DbgBtlCharMenu(void);
 extern void DebugEtcMenu(void);
@@ -43,12 +43,12 @@ extern void DbgBtlSwitchMenu(void);
 extern void DbgBtlCameraPage(void);
 
 void DbgBtlPrintCursor(s16 x, s32 y) {
-    mDebugPrint((x << 16) | y, (btlVblankCount & 0x1F) < 16 ? D_001663A0 : D_001663A8);
+    mDebugPrint((x << 16) | y, (btlVblankCount & 0x1F) < 16 ? dbgCursorMarkText : dbgCursorBlankText);
     NO_TAIL_CALL();
 }
 
 void DbgBtlPrintOnOff(s16 x, s32 y, s32 on) {
-    mDebugPrint((x << 16) | y, !on ? D_001663B0 : D_001663B8, on);
+    mDebugPrint((x << 16) | y, !on ? dbgSwitchOffText : dbgSwitchOnText, on);
     NO_TAIL_CALL();
 }
 
@@ -108,19 +108,19 @@ void DbgBtlMenuUpdate(void) {
             btlFlags += (btlDebugCursor + 1) << 8;
             DbgBtlMenuReset();
         }
-        PRINT(0x10007, D_001663C0);
+        PRINT(0x10007, dbgBtlMenuTitleText);
         DbgBtlPrintCursor(1, btlDebugCursor + 9);
-        PRINT(0x30009, D_001663D0);
-        PRINT(0x3000A, D_001663D8);
-        PRINT(0x3000B, D_001663E8);
-        PRINT(0x3000C, D_001663F8);
-        PRINT(0x100007, D_00166408);
-        ((void (*)(s32, const char *, ...))*(s32 *)njPrintSlot)(0x100008, D_00166420);
+        PRINT(0x30009, dbgBtlMenuLine1Text);
+        PRINT(0x3000A, dbgBtlMenuLine2Text);
+        PRINT(0x3000B, dbgBtlMenuLine3Text);
+        PRINT(0x3000C, dbgBtlMenuLine4Text);
+        PRINT(0x100007, dbgBtlMenuTitle2Text);
+        ((void (*)(s32, const char *, ...))*(s32 *)njPrintSlot)(0x100008, dbgBtlMenuTitle3Text);
         syMallocStat(&total, &free);
-        PRINT(0x16000A, D_00166438, total);
-        PRINT(0x16000B, D_00166448, free);
-        PRINT(0x16000C, D_00166458, njCalcTexture(0));
-        PRINT(0x16000D, D_00166448, njCalcTexture(1));
+        PRINT(0x16000A, dbgBtlMenuTotalText, total);
+        PRINT(0x16000B, dbgBtlMenuFreeText, free);
+        PRINT(0x16000C, dbgBtlMenuTextureText, njCalcTexture(0));
+        PRINT(0x16000D, dbgBtlMenuFreeText, njCalcTexture(1));
         return;
     }
     switch ((s32) btlFlags & 0xFF00) {

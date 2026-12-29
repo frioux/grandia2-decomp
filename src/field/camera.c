@@ -221,7 +221,7 @@ extern CamScrPath D_249278;
 extern u8 *FldCamConfigGet(void);
 extern s16 FieldCamGetZoomMode(void);
 extern s32 EvtFlagSetByType(s16, s16, s32);
-extern s32 FldMoveCmdGlobalAdd32(s32 *, f32, f32);
+extern s32 FldMoveCmdLightPulse(s32 *, f32, f32);
 extern S2112C0Obj *PartyMemberGet(s32);
 extern s32 gCamScrStartPitch;
 extern s32 gCamScrStartYaw;
@@ -265,10 +265,10 @@ extern s32 gCamMatrixStack;
 extern f32 gCamLastLookAtX;
 extern f32 gCamLastLookAtY;
 extern f32 gCamLastLookAtZ;
-extern NJS_MATRIX D_002492B0;
-extern NJS_VECTOR D_002492F0;
-extern NJS_VECTOR D_00249300;
-extern CameraView D_00249328;
+extern NJS_MATRIX gCamYawMatrix;
+extern NJS_VECTOR gCamForwardAxis;
+extern NJS_VECTOR gCamForward;
+extern CameraView gCamShakenView;
 extern S249298 gCamScaledScreen;
 extern f32 gCamZoom;
 extern s32 DebugGetMode();
@@ -432,10 +432,10 @@ u32 CamScrExec(u32 state, FieldCamera *camera, s32 *script) {
             EvtFlagSetByType(1, 0xF0, gCamScrPc[1]);
             gCamScrPc += 2;
         } else if (*gCamScrPc == 0x10023) {
-            FldMoveCmdGlobalAdd32(gCamScrPc + 1, gCamScrPc[5], gCamScrPc[4]);
+            FldMoveCmdLightPulse(gCamScrPc + 1, gCamScrPc[5], gCamScrPc[4]);
             gCamScrPc += 6;
         } else if (*gCamScrPc == 0x10025) {
-            FldMoveCmdGlobalAdd32(gCamScrPc + 1, CamScrArgFloat(gCamScrPc[5]), CamScrArgFloat(gCamScrPc[4]));
+            FldMoveCmdLightPulse(gCamScrPc + 1, CamScrArgFloat(gCamScrPc[5]), CamScrArgFloat(gCamScrPc[4]));
             gCamScrPc += 6;
         } else if (*gCamScrPc == 0x10024) {
             if (!(gCamScrFlags & 2)) {
@@ -1430,13 +1430,13 @@ void CamApply(FieldCamera *camera) {
     s32 pitch, yaw;
 
     CamMatrixStackInit();
-    D_002492F0.x = 0.0f;
-    D_002492F0.y = 0.0f;
-    D_002492F0.z = 1.0f;
-    (*(void (**)(NJS_MATRIX *)) njUnitMatrixSlot)(&D_002492B0);
-    (*(void (**)(NJS_MATRIX *, s32)) njRotateYSlot)(&D_002492B0, camera->yaw);
-    (*(void (**)(NJS_MATRIX *, NJS_VECTOR *, NJS_VECTOR *)) njCalcVectorSlot)(&D_002492B0, &D_002492F0,
-                                                                              &D_00249300);
+    gCamForwardAxis.x = 0.0f;
+    gCamForwardAxis.y = 0.0f;
+    gCamForwardAxis.z = 1.0f;
+    (*(void (**)(NJS_MATRIX *)) njUnitMatrixSlot)(&gCamYawMatrix);
+    (*(void (**)(NJS_MATRIX *, s32)) njRotateYSlot)(&gCamYawMatrix, camera->yaw);
+    (*(void (**)(NJS_MATRIX *, NJS_VECTOR *, NJS_VECTOR *)) njCalcVectorSlot)(&gCamYawMatrix, &gCamForwardAxis,
+                                                                              &gCamForward);
     x = camera->lookAt[0];
     y = camera->lookAt[1];
     z = camera->lookAt[2];
@@ -1461,9 +1461,9 @@ void CamApply(FieldCamera *camera) {
         }
     }
     if (!(camera->flags & 2)) {
-        view->eye.x = D_00249300.x * njCos(pitch & 0xFFFF) * dist + x;
+        view->eye.x = gCamForward.x * njCos(pitch & 0xFFFF) * dist + x;
         view->eye.y = njSin(pitch) * dist + y;
-        view->eye.z = D_00249300.z * njCos(pitch) * dist + z;
+        view->eye.z = gCamForward.z * njCos(pitch) * dist + z;
     }
     if (!(camera->flags & 4)) {
         dx = x - view->eye.x;
@@ -1512,11 +1512,11 @@ void CamApply(FieldCamera *camera) {
             }
         }
     }
-    D_00249328 = *view;
-    D_00249328.eye.x += *(f32 *) &camera->unk60;
-    D_00249328.eye.y += *(f32 *) &camera->unk64;
-    D_00249328.eye.z += *(f32 *) &camera->unk68;
-    (*(void (**)(CameraView *)) njSetCameraSlot)(&D_00249328);
+    gCamShakenView = *view;
+    gCamShakenView.eye.x += *(f32 *) &camera->unk60;
+    gCamShakenView.eye.y += *(f32 *) &camera->unk64;
+    gCamShakenView.eye.z += *(f32 *) &camera->unk68;
+    (*(void (**)(CameraView *)) njSetCameraSlot)(&gCamShakenView);
     (*(Screen *) &gCamDefaultScreen) = (*(FieldScreen *) &gFieldDisplay).base;
     (*(void (**)(Screen *)) njSetScreenSlot)((Screen *) &gCamDefaultScreen);
     screen = &(*(FieldScreen *) &gFieldDisplay).zoomed;

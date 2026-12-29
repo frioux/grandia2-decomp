@@ -149,8 +149,8 @@ extern s16 gLaneGameTimer;
 extern FieldActor *gLaneGameRunner;
 extern LaneTarget gLaneGameTargets[3];
 extern FieldNode *gLaneGameTargetModels[3];
-extern void FldMoveCmdGlobalAdd11(s32, s32);
-extern s32 FldMoveCmdGlobalAdd12(s32, f32);
+extern void FldMoveCmdFadeColor(s32, s32);
+extern s32 FldMoveCmdFadeLevel(s32, f32);
 extern void ScriptVarWrite(s32, s32, s32);
 extern s32 SndAlloc(s32);
 extern s32 SndPlay(s32, s32);
@@ -177,7 +177,7 @@ void LaneGamePlayerUpdate(void);
 void LaneGameRunnerAct(void);
 void LaneGameTargetsUpdate(void);
 void LaneGameHazardUpdate(void);
-void func_00231188(void);
+void LaneGameStub(void);
 void LaneGameDrawScore(void);
 void LaneGameSetup(void);
 f32 RandSpreadMiniGameDraw(f32 range);
@@ -194,7 +194,6 @@ void DbgDrawDigit(s32 x, s32 y, s32 digit, s32 mode);
 #include "field_obj_funcs.h"
 
 #define LIGHT_SUFFIX MiniGameDraw
-#define LightGetColor func_0022F990
 #include "field_light_funcs.h"
 
 void LaneGameStart(void) {
@@ -215,7 +214,7 @@ s32 LaneGameUpdate(void) {
         gLaneGameState = LANE_FADE_START;
         break;
     case LANE_FADE_START:
-        FldMoveCmdGlobalAdd11(0, 0);
+        FldMoveCmdFadeColor(0, 0);
         gLaneGameTimer = 0;
         gLaneGameState = LANE_FADE_WAIT;
         break;
@@ -242,7 +241,7 @@ s32 LaneGameUpdate(void) {
         }
         break;
     case LANE_FADE_IN:
-        FldMoveCmdGlobalAdd12(30, 0.0f);
+        FldMoveCmdFadeLevel(30, 0.0f);
         gLaneGameTimer = 45;
         gLaneGameState = LANE_FADE_IN_WAIT;
         break;
@@ -257,7 +256,7 @@ s32 LaneGameUpdate(void) {
         LaneGameHazardUpdate();
         LaneGamePlayerUpdate();
         LaneGameRunnerAct();
-        func_00231188();
+        LaneGameStub();
         if (gLaneGameSecondFrames > 0) {
             gLaneGameSecondFrames--;
             if (gLaneGameSecondFrames == 0) {
@@ -278,7 +277,7 @@ s32 LaneGameUpdate(void) {
         LaneGameQuadDraw(gLaneGameFinishQuad);
         ChrObjSetFlags(gLaneGameRunner->model, CHR_MODEL_PLAYING, 0);
         if (gLaneGameTimer == 0 || gFieldPad->pressed & PAD_B) {
-            FldMoveCmdGlobalAdd12(30, 1.0f);
+            FldMoveCmdFadeLevel(30, 1.0f);
             gLaneGameTimer = 30;
             gLaneGameState = LANE_END_WAIT;
         }
@@ -323,7 +322,7 @@ s32 LaneGameUpdate(void) {
         gLaneGameTargetModels[0]->pos[1] = gLaneGameTargets[0].height + -1050.0f;
         gLaneGameTargetModels[1]->pos[1] = gLaneGameTargets[1].height + -1050.0f;
         gLaneGameTargetModels[2]->pos[1] = gLaneGameTargets[2].height + -1050.0f;
-        FldMoveCmdGlobalAdd12(30, 0.0f);
+        FldMoveCmdFadeLevel(30, 0.0f);
         gLaneGameTimer = 75;
         gLaneGameState = LANE_DEMO_WAIT;
         break;
@@ -783,7 +782,7 @@ void LaneGameHazardUpdate(void) {
     }
 }
 
-void func_00231188(void) {
+void LaneGameStub(void) {
 }
 
 void LaneGameDrawScore(void) {

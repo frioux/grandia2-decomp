@@ -24,10 +24,10 @@ extern u8 _sceDmaStdTable[];
 extern u8 _sceDmaMfdTable[];
 extern sceDmaEnv _sceDmaEnv;
 extern char _sceDmaSyncTimeoutStr[];
-extern char D_003FEA10[];
-extern char D_003FEA38[];
-extern char D_003FEA60[];
-extern char D_003FEA90[];
+extern char _sceDmaSendMStr[];
+extern char _sceDmaSyncNStr[];
+extern char _sceDmaLastSyncTimeStr[];
+extern char _sceDmaCallbackStr[];
 
 s32 printf(const char *, ...);
 void _sceDmaBzero(void *, s32);
@@ -329,7 +329,7 @@ void sceDmaRecvI(sceDmaChan *d, void *addr, u32 size) {
 }
 
 void sceDmaSendM(void) {
-    printf(D_003FEA10);
+    printf(_sceDmaSendMStr);
 }
 
 s32 sceDmaSync(volatile u32 *chcr, s32 mode, s32 timeout) {
@@ -386,12 +386,12 @@ s32 sceDmaWatch(volatile sceDmaChan *d, void *addr, s32 mode, s32 timeout) {
 }
 
 s32 sceDmaSyncN(void) {
-    printf(D_003FEA38);
+    printf(_sceDmaSyncNStr);
     return 0;
 }
 
 void sceDmaLastSyncTime(void) {
-    printf(D_003FEA60);
+    printf(_sceDmaLastSyncTimeStr);
 }
 
 /* Takes bit 8 of a flag word, clearing it. */
@@ -415,6 +415,6 @@ s32 func_0027CCF0(u32 *flags) {
 }
 
 s32 sceDmaCallback(void) {
-    printf(D_003FEA90);
+    printf(_sceDmaCallbackStr);
     return 0;
 }

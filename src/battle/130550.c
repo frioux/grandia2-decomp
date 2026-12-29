@@ -22,7 +22,7 @@ extern Trail00130550 *pointTrails[];
 
 /* Slides each weapon trail one step: the next point is where its base is now,
    with the direction it moved in. */
-void FxTrailUpdate(void) {
+void PointTrailsUpdate(void) {
     Trail00130550 *e;
     f32 x, y, z;
     f32 *from;

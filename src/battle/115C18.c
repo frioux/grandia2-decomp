@@ -25,15 +25,15 @@ extern s32 btlDebugCursor;
 extern Help00115C18 btlScreenFxKind;
 extern u8 D_16CBD8[];
 extern Texture001158C0 btlScreenFxTexList;
-extern char D_00167518[];
-extern char D_00167530[];
-extern char D_00167540[];
-extern char D_00167550[];
-extern char D_00167558[];
-extern char D_00167560[];
-extern char D_00167570[];
-extern char D_00167580[];
-extern char D_00167588[];
+extern char dbgScreenFxPageTitleText[];
+extern char dbgScreenFxPageTitle2Text[];
+extern char dbgScreenFxPageTitle3Text[];
+extern char dbgScreenFxPageTitle4Text[];
+extern char dbgScreenFxPageTitle5Text[];
+extern char dbgScreenFxPageLine1Text[];
+extern char dbgScreenFxPageLine2Text[];
+extern char dbgScreenFxPageLine3Text[];
+extern char dbgScreenFxPageLine4Text[];
 extern void DbgBtlPrintCursor(s32, s32);
 
 #define MESSAGE(where, text) (*(void (**)(s32, char *))njPrintSlot)(where, text)
@@ -71,34 +71,34 @@ void DbgBtlScreenFxPage(void) {
         help->unk4 = 0;
         help->shown = btlDebugCursor;
     }
-    MESSAGE(0x10007, D_00167518);
+    MESSAGE(0x10007, dbgScreenFxPageTitleText);
     DbgBtlPrintCursor(2, 10);
     switch (help->shown) {
     case 0:
-        MESSAGE(0x10008, D_00167530);
+        MESSAGE(0x10008, dbgScreenFxPageTitle2Text);
         break;
     case 1:
-        MESSAGE(0x10008, D_00167540);
+        MESSAGE(0x10008, dbgScreenFxPageTitle3Text);
         break;
     case 2:
-        MESSAGE(0x10008, D_00167550);
+        MESSAGE(0x10008, dbgScreenFxPageTitle4Text);
         break;
     case 3:
-        MESSAGE(0x10008, D_00167558);
+        MESSAGE(0x10008, dbgScreenFxPageTitle5Text);
         break;
     }
     switch (btlDebugCursor) {
     case 0:
-        MESSAGE(0x4000A, D_00167560);
+        MESSAGE(0x4000A, dbgScreenFxPageLine1Text);
         break;
     case 1:
-        MESSAGE(0x4000A, D_00167570);
+        MESSAGE(0x4000A, dbgScreenFxPageLine2Text);
         break;
     case 2:
-        MESSAGE(0x4000A, D_00167580);
+        MESSAGE(0x4000A, dbgScreenFxPageLine3Text);
         break;
     case 3:
-        MESSAGE(0x4000A, D_00167588);
+        MESSAGE(0x4000A, dbgScreenFxPageLine4Text);
         break;
     }
 }

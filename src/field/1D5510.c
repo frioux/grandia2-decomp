@@ -18,7 +18,7 @@ typedef struct {
     Slots001D5510 *slots;
 } Obj001D5510;
 
-extern void FldMoveCmdGlobalAdd41(s32 handle, f32 x, f32 y, s32 arg1, s32 arg2);
+extern void FldMoveCmdModelFade(s32 handle, f32 x, f32 y, s32 arg1, s32 arg2);
 
 void ChrTenantSlotsMoveAdd41(Obj001D5510 *o, s32 a, s32 b, f32 x, f32 y) {
     s32 i;
@@ -27,7 +27,7 @@ void ChrTenantSlotsMoveAdd41(Obj001D5510 *o, s32 a, s32 b, f32 x, f32 y) {
         Slot001D5510 *s = o->slots->e;
         for (i = 0; i < 4; i++) {
             if (s[i].active != 0) {
-                FldMoveCmdGlobalAdd41(s[i].active, x, y, a, b);
+                FldMoveCmdModelFade(s[i].active, x, y, a, b);
             }
         }
     }

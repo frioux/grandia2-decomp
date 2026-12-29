@@ -1,5 +1,5 @@
 #include "common.h"
 
-s32 func_00129050(void) {
+s32 BtlReturnZeroStub(void) {
     return 0;
 }

@@ -67,8 +67,8 @@ extern u8 * FldCamConfigGet(void);
 extern f32 D_0024971C;
 extern FadeVertex *gFieldWorkBuffer;
 extern FadeAlpha gScreenFadeAlpha;
-extern s32 D_0023B180;
-extern s32 D_0023B25C;
+extern s32 gFldRainWorkCount;
+extern s32 gFldRainWork;
 
 void ScreenFadeDraw(ScreenFade *fade);
 
@@ -330,8 +330,8 @@ void ScreenFadeDraw(ScreenFade *fade) {
     }
 }
 
-s32 func_00222690(s32 arg0) {
-    D_0023B180 = 0x64;
-    D_0023B25C = arg0;
+s32 FldRainWorkInit(s32 arg0) {
+    gFldRainWorkCount = 0x64;
+    gFldRainWork = arg0;
     return arg0 + 0xFA0;
 }

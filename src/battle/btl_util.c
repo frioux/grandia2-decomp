@@ -96,7 +96,7 @@ typedef struct {
 extern f32 func_0010AF00(f32);
 
 /* Makes room for `count` items and their drawing order. */
-void BtlSortListAlloc12(List10AE68 *list, s32 count) {
+void Point3ColAlloc(List10AE68 *list, s32 count) {
     s32 order;
 
     list->items = (Item10AE68 *)memAlloc(count * sizeof(Item10AE68));
@@ -106,13 +106,13 @@ void BtlSortListAlloc12(List10AE68 *list, s32 count) {
     list->used = 0;
 }
 
-void BtlSortListFree12(List0010AED8 *list) {
+void Point3ColFree(List0010AED8 *list) {
     memFree(list->items);
     memFree(list->order);
     NO_TAIL_CALL();
 }
 
-void BtlSortListAlloc(void *arg0, s32 arg1) {
+void Point2ColAlloc(void *arg0, s32 arg1) {
     s32 temp_v0;
 
     (*(s32 *)((u8 *)(arg0) + 0)) = memAlloc(arg1 * 8);
@@ -122,34 +122,34 @@ void BtlSortListAlloc(void *arg0, s32 arg1) {
     (*(s32 *)((u8 *)(arg0) + 8)) = 0;
 }
 
-void BtlSortListFree(List0010AF88 *list) {
+void Point2ColFree(List0010AF88 *list) {
     memFree(list->items);
     memFree(list->order);
     NO_TAIL_CALL();
 }
 
-void BtlKeyListAlloc12(List10AFD0 *list, s32 count) {
+void Point3ColTexAlloc(List10AFD0 *list, s32 count) {
     list->items = mAlloc(count * sizeof(Item10AFD0));
     list->keys = mAlloc(count * 4);
     list->order = mAlloc(count * 4);
     list->count = count;
 }
 
-void BtlKeyListFree12(List0010B058 *list) {
+void Point3ColTexFree(List0010B058 *list) {
     memFree(list->items);
     memFree(list->keys);
     memFree(list->order);
     NO_TAIL_CALL();
 }
 
-void BtlKeyListAlloc8(List10B0B0 *list, s32 count) {
+void Point2ColTexAlloc(List10B0B0 *list, s32 count) {
     list->items = mAlloc(count * sizeof(Item10B0B0));
     list->keys = mAlloc(count * 4);
     list->order = mAlloc(count * 4);
     list->count = count;
 }
 
-void BtlKeyListFree8(List0010B130 *list) {
+void Point2ColTexFree(List0010B130 *list) {
     memFree(list->items);
     memFree(list->keys);
     memFree(list->order);

@@ -18,7 +18,7 @@ void MsgTick(void);
 s32 ScriptVarRead(s32 width, s32 var);
 s32 DebugGetMode(void);
 void DebugStatusEditInput(void);
-void func_00188BF8(void);
+void DebugStatusEditPageCheck(void);
 void DebugStatusEditDraw(void);
 s32 EvtScnrFlagGet(s32 flag);
 void SndRestoreEmitters(void);
@@ -151,7 +151,7 @@ void MenuUpdate(void) {
             if ((DebugGetMode() != 0) && (gDebugWindowSwitch != 0)) {
                 DebugStatusEditInput();
                 DebugStatusEditDraw();
-                func_00188BF8();
+                DebugStatusEditPageCheck();
                 MenuBackgroundDraw();
             } else {
                 if ((gMenuPage & 0xF000) != 0xE000) {

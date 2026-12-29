@@ -4,7 +4,7 @@
 extern void (*gCtorList[])(void);
 
 /* calls the static constructors */
-void func_00234978(void) {
+void FieldDoGlobalCtors(void) {
     unsigned long count = (unsigned long)gCtorList[0];
     u32 i;
 

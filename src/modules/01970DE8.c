@@ -16,7 +16,7 @@ void func_01970DE8(s32 a0) {
     M(s32, a0, 0xa8) = 0;
     switch (M(s32, a0, 0x50)) {
     case 0:
-        FxTraceStopAll(*(s32 *)a0);
+        FxTraceStop(*(s32 *)a0);
         if (M(s32, a0, 0x58) >= 4) {
             M(s32, a0, 0x58) = AiPickTarget(a0, 0, 0x1004);
         }

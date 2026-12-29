@@ -96,60 +96,60 @@ extern void DbgBtlPrintCursor(s32, s32);
 extern s32 btlDebugColumn;
 extern s32 dbgAiActionSet;
 extern s32 dbgAiSkill;
-extern char D_00166C58[];
-extern char D_00166C68[];
-extern char D_00166C78[];
-extern char D_00166C88[];
-extern char D_00166C98[];
-extern char D_00166CA8[];
-extern char D_00166CB8[];
-extern char D_00166CC8[];
-extern char D_00166CD8[];
-extern char D_00166CE8[];
-extern char D_00166CF8[];
-extern char D_00166D08[];
-extern char D_00166D18[];
-extern char D_00166D28[];
-extern char D_00166D38[];
-extern char D_00166D48[];
-extern char D_00166D58[];
-extern char D_00166D68[];
-extern char D_00166D78[];
-extern char D_00166D80[];
-extern char D_00166D90[];
-extern char D_00166DA0[];
-extern char D_00166DB0[];
-extern char D_00166DC0[];
-extern char D_00166DD0[];
-extern char D_00166DE0[];
-extern char D_00166DF0[];
-extern char D_00166E00[];
-extern char D_00166E10[];
-extern char D_00166E18[];
-extern char D_00166E20[];
-extern char D_00166E30[];
-extern char D_00166E40[];
-extern char D_00166E50[];
-extern char D_00166E60[];
-extern char D_00166E70[];
-extern char D_00166E80[];
-extern char D_00166E90[];
-extern char D_00166EA0[];
-extern char D_00166EB0[];
-extern char D_00166EC0[];
-extern char D_00166ED0[];
-extern char D_00166EE0[];
-extern char D_00166EF0[];
-extern char D_00166F00[];
-extern char D_00166F10[];
-extern char D_00166F20[];
-extern char D_00166F30[];
-extern char D_00166F40[];
-extern char D_00166F50[];
-extern char D_00166F60[];
-extern char D_00166F70[];
-extern char D_00166F88[];
-extern char D_00166FA0[];
+extern char dbgCharParamPageUnk4Text[];
+extern char dbgCharParamPageUnkCText[];
+extern char dbgCharParamPageUnk10Text[];
+extern char dbgCharParamPageUnk14Text[];
+extern char dbgCharParamPageUnk18Text[];
+extern char dbgCharParamPageUnk1CText[];
+extern char dbgCharParamPageUnk20Text[];
+extern char dbgCharParamPageUnk24Text[];
+extern char dbgCharParamPageUnk28Text[];
+extern char dbgCharParamPageUnk2CText[];
+extern char dbgCharParamPageUnk30Text[];
+extern char dbgCharParamPageUnk34Text[];
+extern char dbgCharParamPageUnk38Text[];
+extern char dbgCharParamPageUnk84Text[];
+extern char dbgCharParamPageUnk88Text[];
+extern char dbgCharParamPageUnk8CText[];
+extern char dbgCharParamPageUnk90Text[];
+extern char dbgCharParamPageUnk94Text[];
+extern char dbgCharParamPageCursorMarkText[];
+extern char dbgCharParamPageUnkC8Text[];
+extern char dbgCharParamPageUnkCCText[];
+extern char dbgCharParamPageUnkD0Text[];
+extern char dbgCharParamPageUnk110Text[];
+extern char dbgCharParamPageUnk114Text[];
+extern char dbgCharParamPageUnk11CText[];
+extern char dbgCharParamPageUnkD4Text[];
+extern char dbgCharParamPageUnkD8Text[];
+extern char dbgCharParamPageUnkDCText[];
+extern char dbgCharParamPageLine1Text[];
+extern char dbgCharParamPageLine2Text[];
+extern char dbgCharParamPageUnkA0Text[];
+extern char dbgCharParamPageUnkA4Text[];
+extern char dbgCharParamPageUnkA8Text[];
+extern char dbgCharParamPageUnkACText[];
+extern char dbgCharParamPageUnkB0Text[];
+extern char dbgCharParamPageUnkB4Text[];
+extern char dbgCharParamPageUnkB8Text[];
+extern char dbgCharParamPageUnkBCText[];
+extern char dbgCharParamPageUnkC0Text[];
+extern char dbgCharParamPageUnk54Text[];
+extern char dbgCharParamPageUnk6CText[];
+extern char dbgCharParamPageUnk58Text[];
+extern char dbgCharParamPageUnk5CText[];
+extern char dbgCharParamPageUnk60Text[];
+extern char dbgCharParamPageUnk64Text[];
+extern char dbgCharParamPageUnk68Text[];
+extern char dbgCharParamPageUnk12CText[];
+extern char dbgCharParamPageAiActionSetText[];
+extern char dbgCharParamPageUnk7CText[];
+extern char dbgCharParamPageAiSkillText[];
+extern char dbgCharParamPageUnk74Text[];
+extern char dbgCharParamPageDebugUnitText[];
+extern char dbgCharParamPageDebugUnit2Text[];
+extern char dbgCharParamPageDebugItemText[];
 
 #define PRINT ((s32 (*)(s32, const char *, ...)) *(s32 *)njPrintSlot)
 #define BITS ((s32 (*)(s32, s32, s32)) *(s32 *)njPrintBSlot)
@@ -272,24 +272,24 @@ void DbgBtlCharParamPage(void) {
         } else {
             DbgBtlPrintCursor(0x15, btlDebugCursor + 1);
         }
-        PRINT(0x3000B, D_00166C58, stats->unk4);
-        PRINT(0x3000C, D_00166C68, stats->unkC);
-        PRINT(0x3000D, D_00166C78, stats->unk10);
-        PRINT(0x3000E, D_00166C88, stats->unk14);
-        PRINT(0x3000F, D_00166C98, stats->unk18);
-        PRINT(0x30010, D_00166CA8, stats->unk1C);
-        PRINT(0x30011, D_00166CB8, stats->unk20);
-        PRINT(0x30012, D_00166CC8, stats->unk24);
-        PRINT(0x30013, D_00166CD8, stats->unk28);
-        PRINT(0x17000B, D_00166CE8, stats->unk2C);
-        PRINT(0x17000C, D_00166CF8, stats->unk30);
-        PRINT(0x17000D, D_00166D08, stats->unk34);
-        PRINT(0x17000E, D_00166D18, stats->unk38);
-        PRINT(0x17000F, D_00166D28, stats->unk84);
-        PRINT(0x170010, D_00166D38, stats->unk88);
-        PRINT(0x170011, D_00166D48, stats->unk8C);
-        PRINT(0x170012, D_00166D58, stats->unk90);
-        ((void (*)(s32, const char *, ...)) *(s32 *)njPrintSlot)(0x170013, D_00166D68, stats->unk94);
+        PRINT(0x3000B, dbgCharParamPageUnk4Text, stats->unk4);
+        PRINT(0x3000C, dbgCharParamPageUnkCText, stats->unkC);
+        PRINT(0x3000D, dbgCharParamPageUnk10Text, stats->unk10);
+        PRINT(0x3000E, dbgCharParamPageUnk14Text, stats->unk14);
+        PRINT(0x3000F, dbgCharParamPageUnk18Text, stats->unk18);
+        PRINT(0x30010, dbgCharParamPageUnk1CText, stats->unk1C);
+        PRINT(0x30011, dbgCharParamPageUnk20Text, stats->unk20);
+        PRINT(0x30012, dbgCharParamPageUnk24Text, stats->unk24);
+        PRINT(0x30013, dbgCharParamPageUnk28Text, stats->unk28);
+        PRINT(0x17000B, dbgCharParamPageUnk2CText, stats->unk2C);
+        PRINT(0x17000C, dbgCharParamPageUnk30Text, stats->unk30);
+        PRINT(0x17000D, dbgCharParamPageUnk34Text, stats->unk34);
+        PRINT(0x17000E, dbgCharParamPageUnk38Text, stats->unk38);
+        PRINT(0x17000F, dbgCharParamPageUnk84Text, stats->unk84);
+        PRINT(0x170010, dbgCharParamPageUnk88Text, stats->unk88);
+        PRINT(0x170011, dbgCharParamPageUnk8CText, stats->unk8C);
+        PRINT(0x170012, dbgCharParamPageUnk90Text, stats->unk90);
+        ((void (*)(s32, const char *, ...)) *(s32 *)njPrintSlot)(0x170013, dbgCharParamPageUnk94Text, stats->unk94);
         break;
     }
     case 1: {
@@ -355,23 +355,23 @@ void DbgBtlCharParamPage(void) {
             DbgBtlPrintCursor(1, btlDebugCursor + 10);
         } else if (btlDebugCursor == 10) {
             DbgBtlPrintCursor(0x15, 0xB);
-            PRINT(((0x25 - btlDebugColumn) << 16) | 0xC, D_00166D78);
+            PRINT(((0x25 - btlDebugColumn) << 16) | 0xC, dbgCharParamPageCursorMarkText);
         } else if (btlDebugCursor == 11) {
             DbgBtlPrintCursor(0x15, 0xD);
-            PRINT(((0x25 - btlDebugColumn) << 16) | 0xE, D_00166D78);
+            PRINT(((0x25 - btlDebugColumn) << 16) | 0xE, dbgCharParamPageCursorMarkText);
         }
-        PRINT(0x3000B, D_00166D80, stats->unkC8);
-        PRINT(0x3000C, D_00166D90, stats->unkCC);
-        PRINT(0x3000D, D_00166DA0, stats->unkD0);
-        PRINT(0x3000E, D_00166DB0, stats->unk110);
-        PRINT(0x3000F, D_00166DC0, stats->unk114);
-        PRINT(0x30010, D_00166DD0, stats->unk11C);
-        PRINT(0x30011, D_00166DE0, stats->unkD4);
-        PRINT(0x30012, D_00166DF0, stats->unkD8);
-        PRINT(0x30013, D_00166E00, stats->unkDC);
-        PRINT(0x17000B, D_00166E10);
+        PRINT(0x3000B, dbgCharParamPageUnkC8Text, stats->unkC8);
+        PRINT(0x3000C, dbgCharParamPageUnkCCText, stats->unkCC);
+        PRINT(0x3000D, dbgCharParamPageUnkD0Text, stats->unkD0);
+        PRINT(0x3000E, dbgCharParamPageUnk110Text, stats->unk110);
+        PRINT(0x3000F, dbgCharParamPageUnk114Text, stats->unk114);
+        PRINT(0x30010, dbgCharParamPageUnk11CText, stats->unk11C);
+        PRINT(0x30011, dbgCharParamPageUnkD4Text, stats->unkD4);
+        PRINT(0x30012, dbgCharParamPageUnkD8Text, stats->unkD8);
+        PRINT(0x30013, dbgCharParamPageUnkDCText, stats->unkDC);
+        PRINT(0x17000B, dbgCharParamPageLine1Text);
         ((void (*)(s32, s32, s32)) *(s32 *)njPrintBSlot)(0x1E000B, stats->unk98, 8);
-        PRINT(0x17000D, D_00166E18);
+        PRINT(0x17000D, dbgCharParamPageLine2Text);
         ((void (*)(s32, s32, s32)) *(s32 *)njPrintBSlot)(0x1E000D, stats->unkE0, 8);
         break;
     }
@@ -454,27 +454,27 @@ void DbgBtlCharParamPage(void) {
             } else {
                 DbgBtlPrintCursor(0x15, btlDebugCursor + 1);
             }
-            PRINT(0x3000B, D_00166E20, stats->unkA0);
-            PRINT(0x3000C, D_00166E30, stats->unkA4);
-            PRINT(0x3000D, D_00166E40, stats->unkA8);
-            PRINT(0x3000E, D_00166E50, stats->unkAC);
-            PRINT(0x3000F, D_00166E60, stats->unkB0);
-            PRINT(0x30010, D_00166E70, stats->unkB4);
-            PRINT(0x30011, D_00166E80, stats->unkB8);
-            PRINT(0x30012, D_00166E90, stats->unkBC);
-            PRINT(0x30013, D_00166EA0, stats->unkC0);
-            PRINT(0x17000B, D_00166EB0, stats->unk54);
-            PRINT(0x17000C, D_00166EC0, stats->unk6C);
-            PRINT(0x17000D, D_00166ED0, stats->unk58);
-            ((void (*)(s32, const char *, ...)) *(s32 *)njPrintSlot)(0x17000E, D_00166EC0, stats->unk70);
-            PRINT(0x17000F, D_00166EE0, stats->unk5C);
-            ((void (*)(s32, const char *, ...)) *(s32 *)njPrintSlot)(0x170010, D_00166EC0, stats->unk74);
-            PRINT(0x170011, D_00166EF0, stats->unk60);
-            ((void (*)(s32, const char *, ...)) *(s32 *)njPrintSlot)(0x170012, D_00166EC0, stats->unk78);
-            PRINT(0x170013, D_00166F00, stats->unk64);
-            ((void (*)(s32, const char *, ...)) *(s32 *)njPrintSlot)(0x170014, D_00166EC0, stats->unk7C);
-            PRINT(0x170015, D_00166F10, stats->unk68);
-            ((void (*)(s32, const char *, ...)) *(s32 *)njPrintSlot)(0x170016, D_00166EC0, stats->unk80);
+            PRINT(0x3000B, dbgCharParamPageUnkA0Text, stats->unkA0);
+            PRINT(0x3000C, dbgCharParamPageUnkA4Text, stats->unkA4);
+            PRINT(0x3000D, dbgCharParamPageUnkA8Text, stats->unkA8);
+            PRINT(0x3000E, dbgCharParamPageUnkACText, stats->unkAC);
+            PRINT(0x3000F, dbgCharParamPageUnkB0Text, stats->unkB0);
+            PRINT(0x30010, dbgCharParamPageUnkB4Text, stats->unkB4);
+            PRINT(0x30011, dbgCharParamPageUnkB8Text, stats->unkB8);
+            PRINT(0x30012, dbgCharParamPageUnkBCText, stats->unkBC);
+            PRINT(0x30013, dbgCharParamPageUnkC0Text, stats->unkC0);
+            PRINT(0x17000B, dbgCharParamPageUnk54Text, stats->unk54);
+            PRINT(0x17000C, dbgCharParamPageUnk6CText, stats->unk6C);
+            PRINT(0x17000D, dbgCharParamPageUnk58Text, stats->unk58);
+            ((void (*)(s32, const char *, ...)) *(s32 *)njPrintSlot)(0x17000E, dbgCharParamPageUnk6CText, stats->unk70);
+            PRINT(0x17000F, dbgCharParamPageUnk5CText, stats->unk5C);
+            ((void (*)(s32, const char *, ...)) *(s32 *)njPrintSlot)(0x170010, dbgCharParamPageUnk6CText, stats->unk74);
+            PRINT(0x170011, dbgCharParamPageUnk60Text, stats->unk60);
+            ((void (*)(s32, const char *, ...)) *(s32 *)njPrintSlot)(0x170012, dbgCharParamPageUnk6CText, stats->unk78);
+            PRINT(0x170013, dbgCharParamPageUnk64Text, stats->unk64);
+            ((void (*)(s32, const char *, ...)) *(s32 *)njPrintSlot)(0x170014, dbgCharParamPageUnk6CText, stats->unk7C);
+            PRINT(0x170015, dbgCharParamPageUnk68Text, stats->unk68);
+            ((void (*)(s32, const char *, ...)) *(s32 *)njPrintSlot)(0x170016, dbgCharParamPageUnk6CText, stats->unk80);
         } else {
             f32 step;
 
@@ -513,28 +513,28 @@ void DbgBtlCharParamPage(void) {
             } else {
                 DbgBtlPrintCursor(1, btlDebugCursor + 10);
             }
-            PRINT(0x3000B, D_00166F20, stats->unk12C);
+            PRINT(0x3000B, dbgCharParamPageUnk12CText, stats->unk12C);
             if (dbgAiActionSet < 4) {
-                ((void (*)(s32, const char *, ...)) *(s32 *)njPrintSlot)(0x3000C, D_00166F30, dbgAiActionSet, btlUnits[btlDebugUnit].unk7C);
+                ((void (*)(s32, const char *, ...)) *(s32 *)njPrintSlot)(0x3000C, dbgCharParamPageAiActionSetText, dbgAiActionSet, btlUnits[btlDebugUnit].unk7C);
             } else {
-                ((void (*)(s32, const char *, ...)) *(s32 *)njPrintSlot)(0x3000C, D_00166F40, btlUnits[btlDebugUnit].unk7C);
+                ((void (*)(s32, const char *, ...)) *(s32 *)njPrintSlot)(0x3000C, dbgCharParamPageUnk7CText, btlUnits[btlDebugUnit].unk7C);
             }
             if (dbgAiSkill < 5) {
-                ((void (*)(s32, const char *, ...)) *(s32 *)njPrintSlot)(0x3000D, D_00166F50, dbgAiSkill, btlUnits[btlDebugUnit].unk74);
+                ((void (*)(s32, const char *, ...)) *(s32 *)njPrintSlot)(0x3000D, dbgCharParamPageAiSkillText, dbgAiSkill, btlUnits[btlDebugUnit].unk74);
             } else {
-                ((void (*)(s32, const char *, ...)) *(s32 *)njPrintSlot)(0x3000D, D_00166F60, btlUnits[btlDebugUnit].unk74);
+                ((void (*)(s32, const char *, ...)) *(s32 *)njPrintSlot)(0x3000D, dbgCharParamPageUnk74Text, btlUnits[btlDebugUnit].unk74);
             }
         }
         break;
     }
     if (btlUnits[btlDebugUnit].count > 0) {
         if (btlDebugUnit < 4) {
-            PRINT(0x10008, D_00166F70, btlDebugUnit, btlUnits[btlDebugUnit].sheet->name);
+            PRINT(0x10008, dbgCharParamPageDebugUnitText, btlDebugUnit, btlUnits[btlDebugUnit].sheet->name);
         } else {
-            PRINT(0x10008, D_00166F70, btlDebugUnit, btlUnits[btlDebugUnit].sheet->name);
+            PRINT(0x10008, dbgCharParamPageDebugUnitText, btlDebugUnit, btlUnits[btlDebugUnit].sheet->name);
         }
     } else {
-        PRINT(0x10008, D_00166F88, btlDebugUnit);
+        PRINT(0x10008, dbgCharParamPageDebugUnit2Text, btlDebugUnit);
     }
-    PRINT(0x30009, D_00166FA0, btlDebugItem + 1);
+    PRINT(0x30009, dbgCharParamPageDebugItemText, btlDebugItem + 1);
 }

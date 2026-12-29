@@ -63,8 +63,8 @@ void func_0193DD28(s32 a0) {
             BtlUnitTurnToTargetAt(a0, 32, 0x100);
             func_0193D8E0(a0);
             if (M(s32, a0, 0x4c) < 33) {
-                BtlUnitsSetSpeed(0, 7, (1.0f - (((f32)(M(s32, a0, 0x4c))) / 32.0f)));
-                BtlUnitsSetSpeed(a0, 1, 1.0f);
+                BtlUnitsSetFade(0, 7, (1.0f - (((f32)(M(s32, a0, 0x4c))) / 32.0f)));
+                BtlUnitsSetFade(a0, 1, 1.0f);
                 *(f32 *)((u8 *)&((struct { u8 b[4]; } *)(*(s32 *)fxStatusIconAlphaPtr))[*(s32 *)a0]) = (1.0f - (((f32)(M(s32, a0, 0x4c))) / 32.0f));
             } else if (!(M(s32, v4, 0x38) || (M(s32, a0, 0x4c) < 113))) {
                 M(s32, a0, 0x50)++;
@@ -106,7 +106,7 @@ void func_0193DD28(s32 a0) {
     case 2:
         switch (M(s32, a0, 0x54)) {
         case 0:
-            BtlUnitsSetSpeed(a0, 2, 1.0f);
+            BtlUnitsSetFade(a0, 2, 1.0f);
             M(s32, a0, 0xa8) = ((s32)((((double)(atan2f(M(f32, vC, 0x80), M(f32, vC, 0x88)))) * 65536.0) / 6.283184));
             M(f32, a0, 0x80) = (M(f32, vC, 0x80) - ((njSin(M(s32, a0, 0xa8)) * 2e+01f) * 9.0f));
             M(f32, a0, 0x88) = (M(f32, vC, 0x88) - ((njCos(M(s32, a0, 0xa8)) * 2e+01f) * 9.0f));
@@ -351,12 +351,12 @@ void func_0193DD28(s32 a0) {
         break;
     case 6:
         if (M(s32, a0, 0x4c) < 32) {
-            BtlUnitsSetSpeed(0, 7, (((f32)(M(s32, a0, 0x4c))) / 32.0f));
-            BtlUnitsSetSpeed(a0, 3, 1.0f);
+            BtlUnitsSetFade(0, 7, (((f32)(M(s32, a0, 0x4c))) / 32.0f));
+            BtlUnitsSetFade(a0, 3, 1.0f);
             *(f32 *)((u8 *)&((struct { u8 b[4]; } *)(*(s32 *)fxStatusIconAlphaPtr))[*(s32 *)a0]) = (((f32)(M(s32, a0, 0x4c))) / 32.0f);
         } else {
             M(s32, a0, 0x104) = 0;
-            BtlUnitsSetSpeed(0, 7, 1.0f);
+            BtlUnitsSetFade(0, 7, 1.0f);
             *(f32 *)((u8 *)&((struct { u8 b[4]; } *)(*(s32 *)fxStatusIconAlphaPtr))[*(s32 *)a0]) = 1.0f;
             M(s32, a0, 0x50)++;
             M(s32, a0, 0x54) = 0;

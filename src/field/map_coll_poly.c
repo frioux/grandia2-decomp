@@ -3,6 +3,8 @@
 #include "common.h"
 #include "slots.h"
 #include "field_mappoly.h"
+#include "field_mapwall.h"
+#include "field_evtarea.h"
 
 typedef struct {
     f32 x;
@@ -11,47 +13,11 @@ typedef struct {
 } Vec3;
 
 typedef struct {
-    s32 count;
-    void *items[1];
-} PolyList;
-
-typedef struct {
     f32 x;
     f32 y;
     f32 z;
 } VuVec3;
 
-typedef f32 FVECTOR[4];
-
-/* a triangle stored as vectors */
-typedef struct MapPolyTriVu {
-    FVECTOR v0;
-    f32 e1[3];
-    FVECTOR e2;
-    FVECTOR normal;
-    s32 kind;
-    u8 pad44[0xC];
-} MapPolyTriVu;
-
-typedef struct {
-    VuVec3 *p0;
-    VuVec3 *p1;
-    f32 dx;
-    f32 dz;
-    f32 len;
-} BorderWall;
-
-typedef struct {
-    f32 center[3];
-    f32 radius;
-} Circle;
-
-typedef struct {
-    u8 unk0[0x6];
-    s8 type;
-} Op;
-
-extern PolyList *gEvtAreaNearList;
 extern s32 mapPolyHitFlags;
 extern s8 gFieldCollisionMode;
 void *MapSphereMoveByHeight(f32 *pos, f32 *move, f32 r);
@@ -61,17 +27,17 @@ f32 InvSqrt(f32);
 void DbgDrawTriangle(f32 *, f32 *, f32 *, u32);
 extern f32 gMapWallEndPoint[];
 void DbgDrawSphere(f32 *, u32, f32);
-s32 MapHtaHitBox(void *, void *, Op *);
-s32 MapHtaHitCapsule(void *, void *, Op *);
-s32 MapHtaHitCylinder(void *, void *, Op *);
+s32 MapHtaHitBox(void *, void *, EvtArea *);
+s32 MapHtaHitCapsule(void *, void *, EvtArea *);
+s32 MapHtaHitCylinder(void *, void *, EvtArea *);
 
-s32 MapHtaHitArea(void *a, void *b, Op *c, f32 r);
+s32 MapHtaHitArea(void *a, void *b, EvtArea *c, f32 r);
 s32 MapCollPushCircle(f32 *c, f32 radius, f32 *v, f32 *pos, f32 r);
 
 void *MapCollSlideHtas(f32 *v, Vec3 *pos, f32 r) {
     Vec3 cur;
     s32 hits, i, n, hit;
-    void *floor, *poly;
+    EvtArea *floor, *poly;
     f32 px, py, pz, x, y, z;
     f32 *p, *q;
 
@@ -280,7 +246,7 @@ s32 MapPolyWallSlide(f32 *pos, f32 *v, MapPoly *face, f32 r) {
     f32 x, y, z;
     f32 t;
     s32 hit;
-    s32 unused[4]; /* the frame has room for it */
+    s32 unused[4]; /* matching quirk: the frame has room for it */
 
     hit = 0;
     do { /* left by break, with nothing hit */
@@ -364,7 +330,7 @@ s32 MapPolyWallSlide(f32 *pos, f32 *v, MapPoly *face, f32 r) {
         *p++ = hx + rx;
         *p++ = hy + ry;
         *p = hz + rz;
-        hit = face->attr;
+        hit = face->owner;
     } while (0);
     return hit;
 }
@@ -390,7 +356,7 @@ f32 MapPolyHeightAt(VuVec3 *a, MapPoly *p) {
     f32 h;
     f32 mx;
     f32 mn;
-    s32 unused[4];
+    s32 unused[4]; /* matching quirk: the frame has room for it */
     ny = p->n.y;
     dx = a->x - p->p0.x;
     lo = p->e1.y;
@@ -439,7 +405,7 @@ f32 MapPolyHeightAt(VuVec3 *a, MapPoly *p) {
     return h + y;
 }
 
-f32 MapPolyNearestVertexHeight(VuVec3 *a, MapPolyTriVu *p) {
+f32 MapPolyNearestVertexHeight(VuVec3 *a, MapPoly *p) {
     f32 dx;
     f32 dz;
     f32 y;
@@ -450,13 +416,13 @@ f32 MapPolyNearestVertexHeight(VuVec3 *a, MapPolyTriVu *p) {
     f32 x;
     f32 z;
     f32 h;
-    dx = a->x - p->v0[0x1];
-    dz = a->z - p->v0[0x3];
-    h = (y = p->v0[0x2]);
-    vy = p->e1[1];
+    dx = a->x - p->p0.x;
+    dz = a->z - p->p0.z;
+    h = (y = p->p0.y);
+    vy = p->e1.y;
     best = (dx * dx) + (dz * dz);
-    x = p->e1[0];
-    z = p->e1[2];
+    x = p->e1.x;
+    z = p->e1.z;
     t = x - dx;
     d = t * t;
     t = z - dz;
@@ -465,13 +431,13 @@ f32 MapPolyNearestVertexHeight(VuVec3 *a, MapPolyTriVu *p) {
         h = vy + y;
         best = d;
     }
-    x = p->e2[0];
-    z = p->e2[2];
+    x = p->e2.x;
+    z = p->e2.z;
     t = x - dx;
     d = t * t;
     t = z - dz;
     d += t * t;
-    vy = p->e2[1];
+    vy = p->e2.y;
     if (d < best) {
         h = vy + y;
     }
@@ -570,7 +536,7 @@ s32 MapPolyPlaneTouchSphere(f32 *v, MapPoly *t, f32 d) {
 }
 
 /* Keeps a circle of radius r moving by v from pos on its side of a wall. */
-s32 MapBorderSlideWall(BorderWall *w, VuVec3 *v, VuVec3 *pos, f32 r) {
+s32 MapBorderSlideWall(MapBorderSide *w, VuVec3 *v, VuVec3 *pos, f32 r) {
     f32 dx;
     f32 dz;
     f32 px;
@@ -662,8 +628,8 @@ s32 MapBorderSlideWall(BorderWall *w, VuVec3 *v, VuVec3 *pos, f32 r) {
 }
 
 /* Keeps a circle of radius r moving by v from pos out of a round wall. */
-s32 MapBorderSlideCircle(Circle *wall, f32 *v, f32 *pos, f32 r) {
-    return MapCollPushCircle(wall->center, wall->radius, v, pos, r);
+s32 MapBorderSlideCircle(MapWallCircle *wall, f32 *v, f32 *pos, f32 r) {
+    return MapCollPushCircle(&wall->x, wall->radius, v, pos, r);
 }
 
 /* Keeps a circle of radius r moving by v from pos out of another circle. */
@@ -740,8 +706,11 @@ s32 MapCollPushCircle(f32 *c, f32 radius, f32 *v, f32 *pos, f32 r) {
     return 1;
 }
 
-s32 MapHtaHitArea(void *a, void *b, Op *c, f32 r) {
-    switch (c->type) {
+/* The test of a move against an area of any shape.
+ * matching quirk: r is never used; MapCollSlideHtas passes it (its radius and
+ * 5.0f more), and without the argument the call there does not match. */
+s32 MapHtaHitArea(void *a, void *b, EvtArea *c, f32 r) {
+    switch (c->shape) {
     case 0:
         return MapHtaHitBox(a, b, c);
     case 1:

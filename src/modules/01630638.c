@@ -34,8 +34,8 @@ void FxMod163Update(s32 a0) {
     case 1:
         func_016302F8(a0, v8);
         if (M(s32, a0, 0xc) < 33) {
-            BtlUnitsSetSpeed(v4, 7, (1.0f - (((f32)(M(s32, a0, 0xc))) / 32.0f)));
-            BtlUnitsSetSpeed(v4, 1, 1.0f);
+            BtlUnitsSetFade(v4, 7, (1.0f - (((f32)(M(s32, a0, 0xc))) / 32.0f)));
+            BtlUnitsSetFade(v4, 1, 1.0f);
         } else if (!(M(s32, v8, 0x10))) {
             M(s32, a0, 0x8)++;
             M(s32, a0, 0xc) = 0;
@@ -120,8 +120,8 @@ void FxMod163Update(s32 a0) {
             M(f32, *(s32 *)btlCamMotionPtr, 0x14) = 65.0f;
             M(f32, *(s32 *)btlCamMotionPtr, 0x18) = M(f32, v8, 0x20);
             M(s32, *(s32 *)btlCamMotionPtr, 0x28) = M(s32, v8, 0x24);
-            BtlUnitsSetSpeed(v4, 2, 1.0f);
-            BtlUnitsSetSpeed(v4, 1, 0.0f);
+            BtlUnitsSetFade(v4, 2, 1.0f);
+            BtlUnitsSetFade(v4, 1, 0.0f);
             M(s32, v8, 0x14)++;
         }
         if (((M(s32, a0, 0xc) >= 0x191) && (M(s32, a0, 0xc) < 0x1e1))) {
@@ -147,8 +147,8 @@ void FxMod163Update(s32 a0) {
         break;
     case 7:
         if (((M(s32, a0, 0xc) >= 33) && (M(s32, a0, 0xc) < 65))) {
-            BtlUnitsSetSpeed(v4, 7, (((f32)((M(s32, a0, 0xc)) - 32)) / 32.0f));
-            BtlUnitsSetSpeed(v4, 2, 1.0f);
+            BtlUnitsSetFade(v4, 7, (((f32)((M(s32, a0, 0xc)) - 32)) / 32.0f));
+            BtlUnitsSetFade(v4, 2, 1.0f);
         }
         if (M(s32, a0, 0xc) >= 64) {
             *(s32 *)a0 = 0;

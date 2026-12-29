@@ -4,7 +4,7 @@
 #include "card.h"
 #include "title_menu.h"
 
-extern NJS_TEXANIM D_0018BF60[]; /* the menu's text cells */
+extern NJS_TEXANIM gCardTextAnims[]; /* the menu's text cells */
 extern s32 gCardMessageRows;
 extern s32 gCardPort;
 extern s32 gCardScreenPhase;
@@ -26,7 +26,7 @@ void MenuDrawTextCell(f32 x, f32 y, NJS_TEXANIM *cell, s32 n);
 
 /* draws a column of the cells that hold the message's rows */
 void CardDrawCellColumn(s32 x, s32 y) {
-    NJS_TEXANIM cell = D_0018BF60[8];
+    NJS_TEXANIM cell = gCardTextAnims[8];
     s32 i;
 
     for (i = 0; i < gCardMessageRows; i++) {
