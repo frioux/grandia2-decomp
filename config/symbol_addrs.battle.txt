@@ -1202,3 +1202,4 @@ btlListDigitUv = 0x0016A0D8; // type:u32 digits' texture coordinates (24 the sig
 btlResultDigitUv = 0x0016AC18; // type:u32 digits' texture coordinates (24 the sign's size, 25 the sign) passed with every number BtlResultDraw draws
 btlItemIconGlyph = 0x0016B098; // type:u32 indexed by an item's icon in BtlUnitInfoDraw and BtlResultDraw
 btlAreaTargetKind = 0x00164ECC; // type:u32 the kind of area the move being aimed covers, stored by BtlAreaTargetMask and switched on by BtlUnitHitAreaTargets
+IpAuraEdge = 0x00135F80; // gives the two edge points of the aura strip round a status panel at a time 0-8, called only by IpStatusPanelsDraw

@@ -84,7 +84,7 @@ extern u8 D_0016A2D8;
 extern u32 UtilHsvToRgb(s32, f32, f32);
 extern void BtlDrawNumber(s32, s32, f32 *, void *, f32);
 extern void BtlSpriteDraw(Style00134C80 *, Frame00134C80 *, f32, f32, f32);
-extern void func_00135F80(Vertex00134C80 *, Panel00134C80 *, f32, f32);
+extern void IpAuraEdge(Vertex00134C80 *, Panel00134C80 *, f32, f32);
 
 #define SetTexture  (*(void (**)(void *))njSetTextureSlot)
 #define DrawQuad    (*(void (**)(Quad00134C80 *, f32))njDrawQuadTextureSlot)
@@ -247,7 +247,7 @@ void IpStatusPanelsDraw(void) {
                     colour = UtilHsvToRgb((s32) ((0.9f - btlRageGaugeView.level * 0.8f + njSin(btlFrameCount << 8) * 0.1f) * 45056.0f + 1024.0f),
                                            1.0f, 0.75f);
                     v[3].colour = v[2].colour = colour;
-                    func_00135F80(&v[2], panel, at, btlRageGaugeView.level * 0.6f);
+                    IpAuraEdge(&v[2], panel, at, btlRageGaugeView.level * 0.6f);
                     left = 3.0f;
                     do {
                         v[0] = v[2];
@@ -268,7 +268,7 @@ void IpStatusPanelsDraw(void) {
                         v[2].colour = (v[2].colour & 0xFFFFFF) | ((u32) (alpha * 4278190080.0f) & 0xFF000000);
                         v[3].colour = (v[3].colour & 0xFFFFFF)
                                       | ((u32) (alpha * 4278190080.0f * alpha * alpha * alpha) & 0xFF000000);
-                        func_00135F80(&v[2], panel, at, btlRageGaugeView.level * 0.6f);
+                        IpAuraEdge(&v[2], panel, at, btlRageGaugeView.level * 0.6f);
                         DrawStrip(v, 4, 1);
                     } while (0.0f < left);
                 }
@@ -277,19 +277,19 @@ void IpStatusPanelsDraw(void) {
                 stretch = btlRageGaugeView.level * btlRageGaugeView.level * 12.0f;
                 v[2].colour = v[0].colour = 0xC0FFFF00;
                 v[3].colour = v[1].colour = 0xFFFFFF;
-                func_00135F80(&v[2], panel, 7.0f, stretch);
+                IpAuraEdge(&v[2], panel, 7.0f, stretch);
                 for (j = 0; j < 8; j++) {
                     v[0] = v[2];
                     v[1] = v[3];
-                    func_00135F80(&v[2], panel, (f32) j, stretch);
+                    IpAuraEdge(&v[2], panel, (f32) j, stretch);
                     DrawStrip(v, 4, 1);
                 }
                 stretch = btlRageGaugeView.level * btlRageGaugeView.level * btlRageGaugeView.level * btlRageGaugeView.level * 12.0f;
-                func_00135F80(&v[2], panel, 7.0f, stretch);
+                IpAuraEdge(&v[2], panel, 7.0f, stretch);
                 for (j = 0; j < 8; j++) {
                     v[0] = v[2];
                     v[1] = v[3];
-                    func_00135F80(&v[2], panel, (f32) j, stretch);
+                    IpAuraEdge(&v[2], panel, (f32) j, stretch);
                     DrawStrip(v, 4, 1);
                 }
                 break;
@@ -306,11 +306,11 @@ void IpStatusPanelsDraw(void) {
                     colour = ((u32) (btlRageGaugeView.level * 4278190080.0f) & 0xFF000000) + 0xFF0000;
                 }
                 v[2].colour = v[0].colour = colour;
-                func_00135F80(&v[2], panel, 7.0f, stretch);
+                IpAuraEdge(&v[2], panel, 7.0f, stretch);
                 for (j = 0; j < 8; j++) {
                     v[0] = v[2];
                     v[1] = v[3];
-                    func_00135F80(&v[2], panel, (f32) j, stretch);
+                    IpAuraEdge(&v[2], panel, (f32) j, stretch);
                     DrawStrip(v, 4, 1);
                 }
                 if (btlRageGaugeView.state == 2) {
@@ -323,11 +323,11 @@ void IpStatusPanelsDraw(void) {
                     colour = ((u32) (btlRageGaugeView.level * 4278190080.0f) & 0xFF000000) + 0xFF0000;
                 }
                 v[2].colour = v[0].colour = colour;
-                func_00135F80(&v[2], panel, 7.0f, stretch);
+                IpAuraEdge(&v[2], panel, 7.0f, stretch);
                 for (j = 0; j < 8; j++) {
                     v[0] = v[2];
                     v[1] = v[3];
-                    func_00135F80(&v[2], panel, (f32) j, stretch);
+                    IpAuraEdge(&v[2], panel, (f32) j, stretch);
                     DrawStrip(v, 4, 1);
                 }
                 break;

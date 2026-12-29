@@ -8506,3 +8506,4 @@ field D_00249930 gDbgBoxCorners the eight corners DbgDrawBox computes
 field D_00249990 gDbgBoxPoints the points of the lines DbgDrawBox draws, copied from the corners
 field D_002499F0 gDbgBoxColors their colours, all one
 field D_002468E0 gMenuListedItemMembers [body] MenuBuildOwnedSetSkills: for each entry of gMenuListedItemIds the member that wears it, -1 for nobody
+battle func_00135F80 IpAuraEdge gives the two edge points of the aura strip round a status panel at a time 0-8, called only by IpStatusPanelsDraw
