@@ -165,6 +165,18 @@ typedef struct {
     f32 u1, v1, u2, v2;
 } NJS_QUAD_TEXTURE;
 
+/* the form njDrawQuadTextureEx takes: a corner and two edges, on the screen
+ * and in the texture */
+typedef struct {
+    f32 x, y, z;
+    f32 vx1, vy1;
+    f32 vx2, vy2;
+    f32 unk1C;
+    f32 tu, tv;
+    f32 tvx1, tvy1;
+    f32 tvx2, tvy2;
+} NJS_QUAD_TEXTURE_EX;
+
 /* a list of coloured points for the drawing functions */
 typedef struct {
     NJS_VECTOR *p;
