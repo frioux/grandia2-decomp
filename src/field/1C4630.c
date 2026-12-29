@@ -1,4 +1,5 @@
 #include "common.h"
+#include "field_menu.h"
 #include "field_draw.h"
 #include "slots.h"
 
@@ -20,16 +21,6 @@ typedef struct {
     u16 stock[16][16];
 } ShopData;
 
-typedef struct {
-    s32 value;
-    s32 unk4;
-    s32 unk8;
-    f32 pri;
-    s32 unk10;
-    s32 wide;
-    s32 unk18;
-} Number;
-
 #define sysMemcpy (((void *(**)(void *, void *, s32))memcpySlot)[0])
 
 extern SaveItems *gSaveData;
@@ -43,12 +34,12 @@ extern NJS_TEXANIM gMenuDigitAnim[];
 extern NJS_TEXANIM gMenuItemIconAnim;
 extern void *FieldHeapAlloc(s32 size);
 extern void FieldHeapFree(void *block);
-extern void MenuDrawNumberEx(NJS_SPRITE *sprite, Number *number);
+extern void MenuDrawNumberEx(NJS_SPRITE *sprite, MenuNumber *number);
 
 /* one line of the shop's list: icon, name, price and how many are held */
 void ShopDrawItemRow(NJS_POINT2 pos, u16 category, s16 index, s16 row) {
     NJS_SPRITE sprite;
-    Number number;
+    MenuNumber number;
     SaveItems *save = gSaveData;
     Item *items = gItemTable;
     ShopData *shop = gShopData;
@@ -81,28 +72,28 @@ void ShopDrawItemRow(NJS_POINT2 pos, u16 category, s16 index, s16 row) {
     DrawSprite2D(&sprite, 7, -16.0f, 0x22);
     sprite.p.x = pos.x + 216.0f + 12.0f;
     if (gShopScreen == 0) {
-        number.unk10 = 4;
+        number.color = 4;
     } else {
-        number.unk10 = 0;
+        number.color = 0;
     }
-    number.unk8 = 1;
+    number.padding = 1;
     number.pri = -16.0f;
     number.wide = 0;
-    number.unk18 = 0;
+    number.suffix = 0;
     if (category & 0x80) {
         number.value = (u32)items->price >> 1;
     } else {
         number.value = items->price;
     }
-    number.unk4 = 7;
+    number.digits = 7;
     MenuDrawNumberEx(&sprite, &number);
     sprite.tlist = &gMenuTexList;
     sprite.tanim = gMenuDigitAnim;
     DrawSprite2D(&sprite, 24, -16.0f, 0x22);
     sprite.p.x += 48.0f;
     number.value = *count;
-    number.unk4 = 2;
-    number.unk18 = 3;
+    number.digits = 2;
+    number.suffix = 3;
     MenuDrawNumberEx(&sprite, &number);
     FieldHeapFree(held);
 }
