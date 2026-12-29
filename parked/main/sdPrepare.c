@@ -111,7 +111,6 @@ extern void scePrintf(char *, ...);
 
 s32 sdPrepare(SdPrepareRequest *request) {
     SdSound *sound;
-    SdSound *s;
     SdHandle *h;
     SdBankHeader *header;
     SdBankSample *sample;
@@ -119,7 +118,6 @@ s32 sdPrepare(SdPrepareRequest *request) {
     s8 type;
     s32 other;
     s32 value;
-    s32 entry;
     s32 count;
     s32 bank;
     s32 i;
@@ -147,8 +145,8 @@ s32 sdPrepare(SdPrepareRequest *request) {
             if (h->state > 0) {
             return -2;
         }
-            entry = sdFindStz((s8) sound->bank, sound->u.key, &value);
-            if (entry == (-4)) {
+            i = sdFindStz((s8) sound->bank, sound->u.key, &value);
+            if (i == (-4)) {
             unknown:
             default:
                 return -1;
@@ -156,13 +154,13 @@ s32 sdPrepare(SdPrepareRequest *request) {
             if (((s8) sound->bank) >= 2) {
             return -2;
         }
-            if (iopCommand(0x208, (s8) sound->bank, (entry & 0xFFFFF) + D_004018EC, value) != 0) {
+            if (iopCommand(0x208, (s8) sound->bank, (i & 0xFFFFF) + D_004018EC, value) != 0) {
             h->state = 1;
             h->type = type;
             h->sample = 0;
             h->attr = sound->attr;
             h->bank = (s8) sound->bank;
-            h->voice = entry < 0;
+            h->voice = i < 0;
             h->core = ((s8) sound->bank) + 2;
             h->handle = request->handle;
             h->fadeIndex = 0;
@@ -179,18 +177,11 @@ s32 sdPrepare(SdPrepareRequest *request) {
             for (;;) {
             }
         }
-            for (;;) {
-            count = fsAvailable(request->sector, 0);
-            if (!((request->sectors >= 8) ? (count < 8) : (count < 2))) {
-                break;
+            while (count = fsAvailable(request->sector, 0), (request->sectors >= 8) ? (count < 8) : (count < 2)) {
+                iopBusyWait();
+                iopUpdate();
             }
-            iopBusyWait();
-            iopUpdate();
-        }
-            fsStartTransfer(request->sector, sndBankHdr);
-            do {
-        }
-        while (0);
+            fsStartTransfer(request->sector, sndBankHdr, 2);
             do {
             for (i = 0xFFF; i >= 0; i--) {
             }
@@ -202,9 +193,6 @@ s32 sdPrepare(SdPrepareRequest *request) {
         }
             header = (SdBankHeader *) (((u32) sndBankHdr) | 0x20000000);
             sound = &sdSoundTable[header->sound];
-            do {
-        }
-        while (0);
             request->sound = header->sound;
             for (i = 0x10; i < 0x1000; i += 0x10) {
             if (strncmp(&sndBankHdr[i], D_004018D8, 4) == 0) {
@@ -213,15 +201,15 @@ s32 sdPrepare(SdPrepareRequest *request) {
         }
             bank = sound->bank & 0xF;
             sndBankLoaded[bank] = 0;
-            s = sdSoundTable;
+            sound = sdSoundTable;
             while (1) {
-            if (((s->type & 0x7F) == 5) && ((s->bank & 0xF) == bank)) {
-                s->type &= 0x7F;
+            if (((sound->type & 0x7F) == 5) && ((sound->bank & 0xF) == bank)) {
+                sound->type &= 0x7F;
             }
-            if (((s8) s->type) == (-1)) {
+            if (sound->type == -1) {
                 break;
             }
-            s++;
+            sound++;
         }
             if (request->handle < 0) {
             iopCommand(0x20B, 0, bank, 0);
@@ -229,11 +217,11 @@ s32 sdPrepare(SdPrepareRequest *request) {
         }
             i = 0;
             iopCommand(0x20A, request->sector, bank, request->sectors);
-            list = (u32 *) (((u32) sndBankHdrIds) | 0x20000000);
-            sample = (SdBankSample *) (((u32) (&sndBankHdrIds[0x7F0 / 4])) | 0x20000000);
+            list = (u32 *) (((u32) (sndBankHdr + 0x10)) | 0x20000000);
+            sample = (SdBankSample *) (((u32) (sndBankHdr + 0x800)) | 0x20000000);
             do {
             if ((*list) >= 7001) {
-                scePrintf(D_003FE9A0, *list, ((SdBankHeader *) (((u32) (&sndBankHdrIds[-4])) | 0x20000000))->sound);
+                scePrintf(D_003FE9A0, *list, ((SdBankHeader *) (((u32) sndBankHdr) | 0x20000000))->sound);
             } else {
                 sdSoundTable[*list].type |= ~0x7F;
                 value = sample->duration;
