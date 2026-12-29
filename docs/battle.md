@@ -112,10 +112,10 @@ equipment, special skills, level; an enemy's figures) and creates the party.
 | `ai_target.c`, `ai_party.c`, `ai_tactics.c` | picking targets; party members acting on their own |
 | `effect.c` | the screen-wide effect and the magic circle under a unit (`btl_effect.h`) |
 
-`include/btl_actor.h` has the unit (`Actor`, whose tail is also handled alone as
-`ActorSheet`), the two kinds of unit data (`MemberData`, `EnemyData`) and a
-character's fixed figures (`ChrParam`). The record a party member is saved in is
-`PartyRecord` (`btl_handoff.h`).
+The figures all of this works from are in `include/btl_data.h`: a character's
+(`ChrParam`), an enemy's (`EnemyTemplate`), the party's moves (`PartyMove`) and
+the enemies' skills (`EnemySkill`). A party member is saved in a `SaveMember`
+(`field_member.h`).
 
 ## Engine copies and libraries (0x15F278–end)
 

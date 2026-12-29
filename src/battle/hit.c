@@ -3,6 +3,7 @@
 #include "slots.h"
 #include "btl_motion.h"
 #include "btl_hit.h"
+#include "btl_camera.h"
 #include "btl_tables.h"
 
 #define CEIL (*(f32 (**)(f32))ceilf_3Slot)
@@ -48,19 +49,10 @@
         }                                                                                                              \
     }
 
-typedef struct {
-    u8 pad0[0xC];
-    f32 x;
-    u8 pad10[4];
-    f32 z;
-} View;
-
 extern s32 btlIpPanelShake[];
 extern s32 btlVictoryVariant;
-extern s32 btlCameraFacingYaw;
 extern s32 btlSlowSkip;
 extern s32 btlSlowTimer;
-extern View btlCameraView;
 extern void BtlHudComboPopupAdd(s32);
 extern s32 AiPickTarget(Actor *, s32, s32);
 extern void AiEnemyChooseCommand(Actor *, s32);
@@ -79,7 +71,10 @@ extern s32 btlAreaTargetKind;
 extern void FxStoredDamageMarkBurst(Actor *);
 extern f32 D_00167630[];
 
-void BtlUnitApplyDamage(Actor *unit, s32 damage, s32 push, s32 stun) {
+/* Takes health, and when none is left ends the unit's part in the fight. Otherwise
+ * the blow pushes it back on the turn gauge: `ipCancel` where it stops an action
+ * being prepared, `ipDamage` elsewhere. */
+void BtlUnitApplyDamage(Actor *unit, s32 damage, s32 ipDamage, s32 ipCancel) {
     UnitSheet *sheet = &unit->sheet;
     s32 action;
     s32 wait;
@@ -200,7 +195,7 @@ void BtlUnitApplyDamage(Actor *unit, s32 damage, s32 push, s32 stun) {
                     s32 leader;
 
                     btlCameraFacingYaw =
-                        ((s32)(atan2f(btlCameraView.x, btlCameraView.z) * 65536.0 / 6.283184) - 0x8000) & 0xFFFF;
+                        ((s32)(atan2f(btlCameraView.v.x, btlCameraView.v.z) * 65536.0 / 6.283184) - 0x8000) & 0xFFFF;
                     other = btlUnits;
                     if (btlUnits[unit->attacker].life >= UNIT_IN_FIGHT) {
                         leader = unit->attacker;
@@ -235,11 +230,11 @@ void BtlUnitApplyDamage(Actor *unit, s32 damage, s32 push, s32 stun) {
             }
         }
     }
-    if (stun > 0) {
+    if (ipCancel > 0) {
         s32 step = 1;
 
         SePlay(0x14, &unit->position);
-        unit->charge = (f32)stun * 0.0001f;
+        unit->charge = (f32)ipCancel * 0.0001f;
         unit->rate = TURN_RATE(unit);
         unit->queued = UNIT_WAIT;
         unit->nextStep = step;
@@ -252,13 +247,13 @@ void BtlUnitApplyDamage(Actor *unit, s32 damage, s32 push, s32 stun) {
             btlSlowSkip = 2;
             btlSlowTimer = 0x30;
         }
-    } else if (push > 0) {
+    } else if (ipDamage > 0) {
         if (unit->charge > 0.0f) {
             SePlay(0x13, &unit->position);
             if (unit->turnPhase < TURN_PREPARING) {
-                unit->delay += (f32)push * 0.0001f * unit->delayScale * btlUnitKnockbackScale[unit->index];
+                unit->delay += (f32)ipDamage * 0.0001f * unit->delayScale * btlUnitKnockbackScale[unit->index];
             } else {
-                unit->delay += (f32)push * 0.0002f * unit->delayScale * btlUnitKnockbackScale[unit->index];
+                unit->delay += (f32)ipDamage * 0.0002f * unit->delayScale * btlUnitKnockbackScale[unit->index];
             }
             unit->delayScale -= 0.25f;
             if (unit->delayScale < 0.25f) {
@@ -285,6 +280,8 @@ void BtlUnitApplyDamage(Actor *unit, s32 damage, s32 push, s32 stun) {
  * after the stores before it */
 #define RANDOM_AFTER() (((s32 (*)(void))*(s32 *)syRandSlot)() * (1.0f / 32768.0f))
 
+/* Gives the ailments, each by its own rules, or with AIL_CURES ends them; the
+ * ones that took. */
 s32 UnitStatusApply(Actor *unit, s32 ailments) {
     UnitSheet *sheet = &unit->sheet;
     if (ailments < AIL_CURES) {
