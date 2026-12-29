@@ -2,13 +2,14 @@
 #include "field_menu_state.h"
 
 extern void TextDrawSjisProportional();
-extern s32 MenuSetupScreenLabels();
-extern s32 MenuDrawHelp();
-extern s32 MenuMemberPanelsInit();
-extern s32 MenuMemberPanelSetState(s32, s32, s32);
-extern s32 gMenuScreenNameTexts;
+void MenuSetupScreenLabels(void);
+void MenuDrawHelp(void);
+void MenuMemberPanelsInit(void);
+s32 MenuMemberPanelSetState(s32 a, s32 b, s32 c);
+extern s32 gMenuScreenNameTexts[];
 extern s32 gMenuTextTexList;
 
+/* draws the names of the eight screens on the menu's first page */
 void MenuTopSetupText(void) {
     s32 i;
 
@@ -16,7 +17,7 @@ void MenuTopSetupText(void) {
     MenuMemberPanelsInit();
     MenuMemberPanelSetState(4, 0x10, 1);
     for (i = 0; i < 8; i++) {
-        TextDrawSjisProportional((&gMenuScreenNameTexts)[i], &gMenuTextTexList, i, 0x100);
+        TextDrawSjisProportional(gMenuScreenNameTexts[i], &gMenuTextTexList, i, 0x100);
     }
     MenuDrawHelp();
 }

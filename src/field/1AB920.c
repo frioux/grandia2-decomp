@@ -1,12 +1,7 @@
 #include "common.h"
 #include "field_menu_state.h"
 #include "field_skill.h"
-
-typedef struct {
-    u8 pad0[0x40];
-    s16 item[6]; /* equipment */
-    u8 pad4C[0x20];
-} Member;
+#include "field_member.h"
 
 extern s32 gMenuMembers[];
 extern s32 gMenuSkillScreenNameText;
@@ -21,7 +16,6 @@ extern s32 gMenuEquipChangeText;
 extern u8 gMsgTextColor; /* text colour */
 extern u8 gMenuTextTexList[];
 extern u16 gMenuPage;
-extern Member *gMembers;
 
 void TextDrawSjisProportional(s32 text, u8 *window, s32 line, s32 flags);
 void TextDrawSjis(s32 text, u8 *window, s32 line, s32 flags);
@@ -38,10 +32,11 @@ void MenuDrawSlotColumn(s16 id, s32 page, s32 count, s32 member);
 void MenuDrawSkillName(s8 skill, u16 unlock);
 void MenuDrawSkills(s32 member, s32 row);
 
+/* draws the texts of the skill screen that is open (0x1000 to 0x1120) */
 void MenuSkillSetupText(void) {
     s32 index = gMenuState.skill.index;
     s32 member = gMenuMembers[gMenuState.skill.member];
-    Member *m = gMembers;
+    SaveMember *m = gMembers;
     MemberSkillSet *row = gMemberSkillTable;
 
     m += member;
@@ -54,24 +49,24 @@ void MenuSkillSetupText(void) {
         break;
     case 0x1100:
         if (index >= 6) {
-            MenuDrawSlotColumn(m->item[5], index / 6 - 1, 3, member);
-            MenuDrawSlotSkillHelp(m->item[5], index - 6);
+            MenuDrawSlotColumn(m->equip[5], index / 6 - 1, 3, member);
+            MenuDrawSlotSkillHelp(m->equip[5], index - 6);
         } else {
             MenuDrawSkills(member, 3);
             MenuDrawSkillName(row->skill[index].skill, row->skill[index].unlock);
         }
         TextDrawSjisProportional(gMenuSkillBookTexts, gMenuTextTexList, 1, 0x100);
-        MenuDrawItemName(m->item[5], 2);
+        MenuDrawItemName(m->equip[5], 2);
         break;
     case 0x1110:
         TextDrawSjisProportional(gMenuSkillBookTitleText, gMenuTextTexList, 1, 0x100);
-        MenuDrawSlotEntry(m->item[5], index - 6, 2, member);
-        MenuDrawSlotSkillHelp(m->item[5], index - 6);
+        MenuDrawSlotEntry(m->equip[5], index - 6, 2, member);
+        MenuDrawSlotSkillHelp(m->equip[5], index - 6);
         break;
     case 0x1120:
         TextDrawSjisProportional(gMenuSkillBookTitleText, gMenuTextTexList, 1, 0x100);
-        MenuDrawSlotEntry(m->item[5], index - 6, 2, member);
-        MenuDrawSlotSkillHelp(m->item[5], index - 6);
+        MenuDrawSlotEntry(m->equip[5], index - 6, 2, member);
+        MenuDrawSlotSkillHelp(m->equip[5], index - 6);
         break;
     }
 }
@@ -83,9 +78,9 @@ void MenuEquipSetupText(void) {
     s32 who = gMenuState.equip.who;
     s32 slot = gMenuState.equip.slot;
     s32 row = gMenuState.equip.row;
-    s32 top = gMenuState.equip.command;
+    s32 command = gMenuState.equip.command;
     s32 member = gMenuMembers[who];
-    Member *m = gMembers;
+    SaveMember *m = gMembers;
     s32 i;
     s32 item;
 
@@ -111,22 +106,22 @@ void MenuEquipSetupText(void) {
         MenuBuildItemLists(member + 1);
         switch (slot) {
         case 0:
-            MenuDrawItemDescription(m->item[0], 0);
+            MenuDrawItemDescription(m->equip[0], 0);
             break;
         case 1:
-            MenuDrawItemDescription(m->item[1], 0);
+            MenuDrawItemDescription(m->equip[1], 0);
             break;
         case 2:
-            MenuDrawItemDescription(m->item[2], 0);
+            MenuDrawItemDescription(m->equip[2], 0);
             break;
         case 3:
-            MenuDrawItemDescription(m->item[3], 0);
+            MenuDrawItemDescription(m->equip[3], 0);
             break;
         case 4:
-            MenuDrawItemDescription(m->item[4], 0);
+            MenuDrawItemDescription(m->equip[4], 0);
             break;
         case 5:
-            MenuDrawItemDescription(m->item[5], 0);
+            MenuDrawItemDescription(m->equip[5], 0);
             break;
         }
         break;
@@ -137,22 +132,22 @@ void MenuEquipSetupText(void) {
         }
         switch (slot) {
         case 0:
-            item = m->item[0];
+            item = m->equip[0];
             break;
         case 1:
-            item = m->item[1];
+            item = m->equip[1];
             break;
         case 2:
-            item = m->item[2];
+            item = m->equip[2];
             break;
         case 3:
-            item = m->item[3];
+            item = m->equip[3];
             break;
         case 4:
-            item = m->item[4];
+            item = m->equip[4];
             break;
         case 5:
-            item = m->item[5];
+            item = m->equip[5];
             break;
         }
         MenuDrawItemName(item, 7);
@@ -163,5 +158,5 @@ void MenuEquipSetupText(void) {
     gMenuState.equip.who = who;
     gMenuState.equip.slot = slot;
     gMenuState.equip.row = row;
-    gMenuState.equip.command = top;
+    gMenuState.equip.command = command;
 }

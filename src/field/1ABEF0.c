@@ -18,9 +18,10 @@ void TextDrawSjis(s32 text, u8 *window, s32 line, s32 flags);
 void MenuDrawEquipment(s32 id, s32 line);
 void MenuDrawMemberSets(s32 id, s32 line, s32 kind);
 
+/* draws the texts of the status screen that is open */
 void MenuStatusSetupText(void) {
     s32 id = gMenuMembers[gMenuState.status.member];
-    s32 other = gMenuState.status.tab;
+    s32 tab = gMenuState.status.tab;
     SaveMember *member = gMembers;
     s32 i;
 
@@ -35,7 +36,7 @@ void MenuStatusSetupText(void) {
     for (i = 0; i < 10; i++) {
         TextDrawSjisProportional(gMenuStatTexts[i], gMenuTextTexList, i + 1, 0x40);
     }
-    if (other == 0) {
+    if (tab == 0) {
         MenuDrawEquipment(id, 0xE);
     } else {
         MenuDrawMemberSets(id, 0xE, member->skillMax);

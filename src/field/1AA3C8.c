@@ -42,6 +42,7 @@ void SaveFileAnalyze(void);
 s32 PartyAddMember(s32 id);
 s32 FieldPartyRemove(s32 id);
 
+/* cursor handling of the load screen: the save list, then the confirmation */
 void MenuCardListInput(void) {
     s32 unused[4];
     s32 page = gMenuState.card.port;
