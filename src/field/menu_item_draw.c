@@ -1,16 +1,23 @@
+/*
+ * Drawing the menu's item page.
+ */
 #include "common.h"
 #include "field_draw.h"
 #include "field_item.h"
 #include "field_member.h"
 #include "field_menu_state.h"
 
+/* where the five windows of the item screens go */
 typedef struct {
     MenuWindow window[5];
-} Windows;
+} ItemWindows;
+
 typedef struct {
     u8 v[6];
 } Six;
-extern Windows gMenuItemWindowPlaces;
+
+extern ItemWindows gMenuItemWindowPlaces;
+extern u16 gMenuPage;
 extern NJS_POINT2 gMenuItemTabPosInit;
 extern Six gMenuItemIconsInit;
 extern s32 gMenuMembers[];
@@ -27,10 +34,13 @@ extern NJS_TEXANIM gMenuMemberMarkAnim[];
 extern NJS_TEXANIM gMenuArrowAnim[];
 extern NJS_TEXLIST gMenuTexList;
 extern MovingWindow *gMovingWindows;
-extern u16 gMenuPage;
 extern ItemRecord *gItemTable;
 extern s32 gMenuEntryListCounts[];
+extern s32 gMenuListTop;
 
+void MenuDrawWindow(MenuWindow *window, s32 arg);
+void MenuDrawWindowDivider(MenuWindow *window, s32 arg);
+void MenuDrawHelpWindow(void);
 f32 fabsf(f32 x);
 void MenuDrawListedItemDescription(s32 bank, s32 index);
 void MenuDrawDescriptionText();
@@ -45,12 +55,37 @@ void MenuDrawScreenIcon(s32 n, f32 x, f32 y);
 void MenuDrawArrowScaled(s32 n, f32 x, f32 y, f32 scale);
 void MenuDrawHighlightBar(s32 width, s32 height, f32 x, f32 y);
 void MenuDrawNumber(s32 value, NJS_SPRITE *sprite, s32 arg2, u8 digits, f32 pri);
-extern s32 gMenuListTop;
+
+/* draws the windows of the item screen that is open */
+void MenuItemDrawWindows(void) {
+    ItemWindows places = gMenuItemWindowPlaces;
+
+    switch (gMenuPage) {
+    case 0:
+        MenuDrawWindow(&places.window[0], 0);
+        MenuDrawWindowDivider(&places.window[4], 0);
+        break;
+    case 0x100:
+    case 0x110:
+    case 0x120:
+        MenuDrawWindow(&places.window[2], 0);
+        MenuDrawHelpWindow();
+        if (gMenuPage != 0x110) {
+            MenuDrawWindow(&places.window[1], 0);
+        }
+        break;
+    case 0x130:
+        MenuDrawWindow(&places.window[2], 0);
+        MenuDrawWindow(&places.window[1], 0);
+        MenuDrawHelpWindow();
+        break;
+    }
+}
 
 /* draws the item page: the list of one kind of item, then the panel of who it is used on */
 void MenuItemDrawPage(void) {
     NJS_SPRITE sprite;
-    Windows wins = gMenuItemWindowPlaces;
+    ItemWindows wins = gMenuItemWindowPlaces;
     NJS_POINT2 tabs = gMenuItemTabPosInit;
     s32 i;
     s32 j;

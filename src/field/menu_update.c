@@ -1,3 +1,6 @@
+/*
+ * The menu's update each frame.
+ */
 #include "common.h"
 #include "slots.h"
 #include "field_pad.h"
