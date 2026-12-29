@@ -7,83 +7,16 @@
 #include "field_msg.h"
 #include "slots.h"
 #include "ninja.h"
+#include "field_particle.h"
 
 #define RAND (syRand() * (1.0f / 32768.0f))
 #define DEG_ANG(d) ((s32) ((d) * 65536.0 / 360.0))
-
-typedef struct {
-    u8 flags;
-    s8 frameTimer;
-    s8 frame;
-    u8 pad3;
-    NJS_VECTOR pos;
-    NJS_VECTOR speed;
-    f32 size;
-    f32 life;
-} Particle;
-
-typedef struct {
-    u8 pad0[0xC];
-    NJS_MATRIX matrix;
-} EmitterParent;
-
-typedef struct {
-    u16 pad0;
-    s16 id;
-    u16 flags;
-    s16 time;
-    s16 emitTime;
-    s16 restTime;
-    s16 count;
-    s16 growTime;
-    s16 fadeTime;
-    u8 pad12[6];
-    s16 life;
-    s16 lifeRange;
-    s16 size;
-    s16 sizeRange;
-    f32 pending;
-    f32 speed;
-    f32 speedRange;
-    NJS_VECTOR pos;
-    NJS_VECTOR worldPos;
-    s32 pitch;
-    s32 pitchRange;
-    s32 yaw;
-    s32 yawRange;
-    f32 radius;
-    f32 rate;
-    u8 pad5C[0x10];
-    EmitterParent *parent;
-    s32 texture;
-    s16 frames;
-    s16 frameTime;
-    u8 pad78[0x44];
-    Particle *particles;
-} Emitter;
 
 typedef struct {
     f32 x;
     f32 y;
     f32 z;
 } Vec;
-
-typedef struct {
-    s16 id;
-    s16 pad2;
-    s16 unk4;
-    s16 kind;
-    s32 time;
-    f32 power;
-    f32 powerSwing;
-    f32 powerPeriod;
-    f32 pitch;
-    f32 pitchSwing;
-    f32 pitchPeriod;
-    f32 yaw;
-    f32 yawSwing;
-    f32 yawPeriod;
-} Wind;
 
 typedef struct {
     u8 flags;
