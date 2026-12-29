@@ -11,7 +11,7 @@ typedef struct {
     f32 unk50;
 } S2156E8_arg0;
 
-void func_002156E8(S2156E8_arg0 *arg0, f32 fparg0, f32 fparg1, f32 fparg2) {
+void ObjMoveToXYZDraw(S2156E8_arg0 *arg0, f32 fparg0, f32 fparg1, f32 fparg2) {
     f32 temp_f1;
     f32 temp_f2;
     temp_f1 = fparg0 - (arg0->unk8);

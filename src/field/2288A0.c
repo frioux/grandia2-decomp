@@ -1,13 +1,13 @@
 #include "common.h"
 #include "slots.h"
 
-extern void func_00228A68(s32);
-extern void func_00229428(s32, s32);
+extern void ParticleEmitterUpdate(s32);
+extern void ParticleUpdate(s32, s32);
 extern void *gParticleEmitterList;
 extern s32 *gParticleList;
 extern s32 ParticleEmitterGet();
 extern s32 ParticleGet(s16);
-extern void func_002290D8(s32, s32);
+extern void ParticleUpdateFromEmitter(s32, s32);
 
 void func_002288A0(void) {
 }
@@ -26,7 +26,7 @@ void ParticleDrawAll(void) {
             (*((s32 (**)()) njPushMatrixExSlot))();
             temp_a0 = var_s0 * 0xC0;
             var_s0 += 1;
-            func_00228A68((*((s32 *) (((u8 *) gParticleEmitterList) + 4))) + temp_a0);
+            ParticleEmitterUpdate((*((s32 *) (((u8 *) gParticleEmitterList) + 4))) + temp_a0);
             (*((s32 (**)()) njPopMatrixExSlot))();
         }
         while (var_s0 < temp_s1_2);
@@ -38,14 +38,14 @@ void ParticleDrawAll(void) {
         do {
             temp_a0_2 = var_s0_2;
             var_s0_2 += 1;
-            func_00229428(temp_a0_2, (*((s32 *) (((u8 *) gParticleList) + 4))) + var_s2);
+            ParticleUpdate(temp_a0_2, (*((s32 *) (((u8 *) gParticleList) + 4))) + var_s2);
             var_s2 += 0x30;
         }
         while (var_s0_2 < temp_s1_2);
     }
 }
 
-void func_00228980(s32 arg0, s32 arg1) {
+void ParticleEmitterPrewarm(s32 arg0, s32 arg1) {
     s16 *var_s2;
     s16 temp_a0;
     int new_var2; /* matching quirk */
@@ -61,7 +61,7 @@ void func_00228980(s32 arg0, s32 arg1) {
         new_var2 = 0;
         if (arg1 > new_var2) {
             do {
-                func_00228A68(temp_v0);
+                ParticleEmitterUpdate(temp_v0);
                 temp_s4 = *gParticleList;
                 var_s2 = temp_v0 + 0x12;
                 var_s1 = new_var2;
@@ -73,7 +73,7 @@ void func_00228980(s32 arg0, s32 arg1) {
                         if (temp_a0 != (-1)) {
                             temp_v0_2 = ParticleGet(temp_a0);
                             if (temp_v0_2 != 0) {
-                                func_002290D8(temp_v0_2, temp_v0);
+                                ParticleUpdateFromEmitter(temp_v0_2, temp_v0);
                             }
                         }
                         var_s1 += 1;

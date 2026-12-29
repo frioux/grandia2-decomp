@@ -5,7 +5,7 @@ extern void MenuFreeTextures(s32);
 extern void MenuSetupStatusLabels();
 extern void FieldRunProgram(s32);
 
-void func_001FBB58(s32 arg0) {
+void FieldCallProgram(s32 arg0) {
     MenuFreeTextures(0x10);
     FieldRunProgram(arg0);
     MenuSetupStatusLabels();
@@ -28,122 +28,122 @@ extern void FldMoveCmdGlobalAdd11(s32, s32);
 extern void FldMoveCmdGlobalAdd12(s32, f32);
 extern void FieldDraw(void);
 extern s32 CamScrExec(s32, u8 *, s32);
-extern Camera *func_0021A4C0(s32);
+extern Camera *FldPointLightFindById(s32);
 extern void FadeSet(u32, f32);
-extern s32 D_00239458;
-extern s32 D_0023947C;
-extern s32 D_00239480;
-extern s32 D_00239484;
-extern s32 D_00239488;
+extern s32 gFieldBattleTransitionKind;
+extern s32 gFieldDrawSuppressed;
+extern s32 gFieldBattleTransitionFrame;
+extern s32 gBattleTransitionCamScript;
+extern s32 gBattleTransitionCamScriptAlt;
 extern u8 camField[];
-extern f32 D_00247200[2];
-extern f32 D_00247208;
-extern f32 D_0024720C;
+extern f32 gBattleTransitionSavedAngle[2];
+extern f32 gBattleTransitionSavedColor;
+extern f32 gBattleTransitionSavedColorAlt;
 
 /* the effect between the field and a battle, one of five chosen by
-   D_00239458; 1 when it has finished */
+   gFieldBattleTransitionKind; 1 when it has finished */
 s32 FieldBattleTransitionTick(void) {
     Vec offset;
     Vec angle;
     Camera *camera;
 
-    if (D_00239458 < 4) {
+    if (gFieldBattleTransitionKind < 4) {
         FieldDraw();
-        switch (D_00239458) {
+        switch (gFieldBattleTransitionKind) {
         case 0:
-            D_00239484 = CamScrExec(D_00239484, camField, 0);
-            if (D_00239480 == 15) {
+            gBattleTransitionCamScript = CamScrExec(gBattleTransitionCamScript, camField, 0);
+            if (gFieldBattleTransitionFrame == 15) {
                 FadeSet(0, 0.0f);
                 FldMoveCmdGlobalAdd12(30, 1.0f);
             }
-            D_00239480++;
-            if (D_00239484 == 0) {
-                D_00239480 = 0;
-                D_00239484 = 0x10;
+            gFieldBattleTransitionFrame++;
+            if (gBattleTransitionCamScript == 0) {
+                gFieldBattleTransitionFrame = 0;
+                gBattleTransitionCamScript = 0x10;
                 return 1;
             }
             break;
         case 1:
-            D_00239488 = CamScrExec(D_00239488, camField, 0);
-            if (D_00239480 == 15) {
+            gBattleTransitionCamScriptAlt = CamScrExec(gBattleTransitionCamScriptAlt, camField, 0);
+            if (gFieldBattleTransitionFrame == 15) {
                 FadeSet(0, 0.0f);
                 FldMoveCmdGlobalAdd12(30, 1.0f);
             }
-            D_00239480++;
-            if (D_00239488 == 0) {
-                D_00239480 = 0;
-                D_00239488 = 0x11;
+            gFieldBattleTransitionFrame++;
+            if (gBattleTransitionCamScriptAlt == 0) {
+                gFieldBattleTransitionFrame = 0;
+                gBattleTransitionCamScriptAlt = 0x11;
                 return 1;
             }
             break;
         case 2:
-            camera = func_0021A4C0(2);
+            camera = FldPointLightFindById(2);
             offset.x = -camera->position.x;
             offset.y = -camera->position.y;
             offset.z = -camera->position.z;
             OccRotToVecStub(&offset, &angle);
-            if (D_00239480 == 0) {
-                D_00247200[0] = angle.x;
-                D_00247200[1] = angle.y;
-                D_00247208 = camera->zoom;
+            if (gFieldBattleTransitionFrame == 0) {
+                gBattleTransitionSavedAngle[0] = angle.x;
+                gBattleTransitionSavedAngle[1] = angle.y;
+                gBattleTransitionSavedColor = camera->zoom;
             }
             camera->zoom += 0.07f;
-            angle.y += D_00239480 * 3;
+            angle.y += gFieldBattleTransitionFrame * 3;
             OccVecToRotStub(&angle, &offset);
             camera->position.x = offset.x;
             camera->position.y = offset.y;
             camera->position.z = offset.z;
-            if (D_00239480 == 15) {
+            if (gFieldBattleTransitionFrame == 15) {
                 FadeSet(0xFFFFFF, 0.0f);
                 FldMoveCmdGlobalAdd12(30, 1.0f);
             }
-            if (D_00239480 == 45) {
+            if (gFieldBattleTransitionFrame == 45) {
                 FldMoveCmdGlobalAdd11(0, 15);
             }
-            D_00239480++;
-            if (D_00239480 > 60) {
-                OccVecToRotStub((Vec *) D_00247200, &offset);
+            gFieldBattleTransitionFrame++;
+            if (gFieldBattleTransitionFrame > 60) {
+                OccVecToRotStub((Vec *) gBattleTransitionSavedAngle, &offset);
                 camera->position.x = offset.x;
-                D_00239480 = 0;
+                gFieldBattleTransitionFrame = 0;
                 camera->position.y = offset.y;
                 camera->position.z = offset.z;
-                camera->zoom = D_00247208;
+                camera->zoom = gBattleTransitionSavedColor;
                 return 1;
             }
             break;
         case 3:
-            camera = func_0021A4C0(1);
-            if (D_00239480 == 0) {
-                D_0024720C = camera->zoom;
+            camera = FldPointLightFindById(1);
+            if (gFieldBattleTransitionFrame == 0) {
+                gBattleTransitionSavedColorAlt = camera->zoom;
             }
             camera->zoom += 0.08f;
-            if (D_00239480 == 15) {
+            if (gFieldBattleTransitionFrame == 15) {
                 FadeSet(0xFFFFFF, 0.0f);
                 FldMoveCmdGlobalAdd12(30, 1.0f);
             }
-            if (D_00239480 == 45) {
+            if (gFieldBattleTransitionFrame == 45) {
                 FldMoveCmdGlobalAdd11(0, 15);
             }
-            D_00239480++;
-            if (D_00239480 > 60) {
-                D_00239480 = 0;
-                camera->zoom = D_0024720C;
+            gFieldBattleTransitionFrame++;
+            if (gFieldBattleTransitionFrame > 60) {
+                gFieldBattleTransitionFrame = 0;
+                camera->zoom = gBattleTransitionSavedColorAlt;
                 return 1;
             }
             break;
         }
     } else {
-        if (D_00239480 == 0) {
+        if (gFieldBattleTransitionFrame == 0) {
             func_0025FB98();
-            D_0023947C = 1;
-            D_00239480++;
+            gFieldDrawSuppressed = 1;
+            gFieldBattleTransitionFrame++;
             return 0;
         }
-        D_00239480++;
-        if (D_00239480 != 15) {
-            if (D_00239480 > 30) {
-                D_00239480 = 0;
-                D_0023947C = 0;
+        gFieldBattleTransitionFrame++;
+        if (gFieldBattleTransitionFrame != 15) {
+            if (gFieldBattleTransitionFrame > 30) {
+                gFieldBattleTransitionFrame = 0;
+                gFieldDrawSuppressed = 0;
                 return 1;
             }
         } else {

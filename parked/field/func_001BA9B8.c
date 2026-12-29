@@ -46,20 +46,20 @@ typedef struct {
     u8 unk48[8];
 } Item;
 
-extern Item *mapModelTable;
-extern SkillTree *D_0023A378;
-extern Skill *D_0023A384;
-extern NJS_TEXANIM D_00237A60[];
+extern Item *gItemTable;
+extern SkillTree *gSetSkillBookTable;
+extern Skill *gSetSkillTable;
+extern NJS_TEXANIM gMenuItemNameAnim[];
 extern NJS_TEXANIM D_00240E40;
-extern NJS_TEXANIM D_00241D60[];
-extern NJS_TEXANIM D_00242178[];
-extern NJS_TEXANIM D_002414A8[];
+extern NJS_TEXANIM gMenuMemberMarkAnim[];
+extern NJS_TEXANIM gMenuSetSkillIconAnim[];
+extern NJS_TEXANIM gMenuSmallLabelAnim[];
 extern NJS_TEXLIST gMsgTexList;
 extern NJS_TEXLIST gMenuTexList;
 extern NJS_TEXLIST gMenuTextTexList;
 extern void MenuDrawNumberEx(NJS_SPRITE *sprite, Number *number);
 
-void func_001BA9B8(SkillPlace *place, s32 id, s32 level) {
+void MenuDrawSetSkillRow(SkillPlace *place, s32 id, s32 level) {
     NJS_SPRITE sprite;
     Number number;
     Item *items;
@@ -70,15 +70,15 @@ void func_001BA9B8(SkillPlace *place, s32 id, s32 level) {
     s32 total;
     s32 i;
     item = &items[id];
-    items = mapModelTable;
+    items = gItemTable;
     number.padding = 1;
     number.wide = 1;
     number.suffix = 0;
-    skill = D_0023A384;
+    skill = gSetSkillTable;
     number.pri = -16.0f;
-    tree = D_0023A378;
+    tree = gSetSkillBookTable;
     if (item->tree != (-1)) {
-        tree = &D_0023A378[(((u8 *) items) + item->tree)[0x1A]];
+        tree = &gSetSkillBookTable[(((u8 *) items) + item->tree)[0x1A]];
         do {
         }
         while (0);
@@ -86,9 +86,9 @@ void func_001BA9B8(SkillPlace *place, s32 id, s32 level) {
         for (i = 0; i < 6; i++) {
             total += tree->step[i].rank;
         }
-        skill = &D_0023A384[tree->step[level].skill];
+        skill = &gSetSkillTable[tree->step[level].skill];
     }
-    D_00237A60[1].texid = place->name;
+    gMenuItemNameAnim[1].texid = place->name;
     sprite.sy = 1.0f;
     sprite.p.x = place->x + 24.0f;
     sprite.p.y = place->y;
@@ -96,7 +96,7 @@ void func_001BA9B8(SkillPlace *place, s32 id, s32 level) {
     sprite.sx = 1.0f;
     sprite.p.z = 0.0f;
     sprite.tlist = &gMenuTextTexList;
-    sprite.tanim = D_00237A60;
+    sprite.tanim = gMenuItemNameAnim;
     DrawSprite2D(&sprite, 1, -16.0f, 0x22);
     do {
         if (item->tree == (-1)) {
@@ -124,9 +124,9 @@ void func_001BA9B8(SkillPlace *place, s32 id, s32 level) {
     }
     sprite.p.x = place->x;
     sprite.p.y = place->y;
-    sprite.tanim = D_00242178;
+    sprite.tanim = gMenuSetSkillIconAnim;
     DrawSprite2D(&sprite, skill->icon, -16.0f, 0x22);
-    sprite.tanim = D_002414A8;
+    sprite.tanim = gMenuSmallLabelAnim;
     if (tree->step[level].rank != 0) {
         sprite.p.x = place->x + 24.0f;
         sprite.p.y = place->y + 24.0f;
@@ -144,7 +144,7 @@ void func_001BA9B8(SkillPlace *place, s32 id, s32 level) {
     }
     if ((place->mode != 0) && (place->mark != (-1))) {
         sprite.tlist = &gMenuTexList;
-        sprite.tanim = D_00241D60;
+        sprite.tanim = gMenuMemberMarkAnim;
         sprite.p.x = (place->x + 240.0f) - 12.0f;
         sprite.p.y = place->y;
         DrawSprite2D(&sprite, place->mark, -16.0f, 0x22);

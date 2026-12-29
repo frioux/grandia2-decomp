@@ -19,16 +19,16 @@ typedef struct  {
     Obj1D4E18 *objs;
 } List1D4E18;
 extern List1D4E18 *chrTenants;
-extern u8 D_0023980C;
+extern u8 gDebugDispFlags;
 extern u16 gMsgState;
 extern s32 EvtScnrFlagGet(s32 flag);
-extern void func_001DAAB8(Obj1D4E18 *o, void *script);
+extern void ChrTenantAiUpdateSpecial(Obj1D4E18 *o, void *script);
 extern void ChrTenantAiUpdate(Obj1D4E18 *o, void *script);
 extern void ChrTenantMoveUpdate(Obj1D4E18 *o);
 
 void ChrTenantUpdate(void) {
     s32 i;
-    if (!(D_0023980C & 2)) {
+    if (!(gDebugDispFlags & 2)) {
         return;
     }
     for (i = 0; i < chrTenants->count; i++) {
@@ -60,7 +60,7 @@ void ChrTenantUpdate(void) {
             if (script != 0) {
                 do {
                     if ((o->kind & 0xF0) == 0xF0) {
-                        func_001DAAB8(o, script);
+                        ChrTenantAiUpdateSpecial(o, script);
                     } else {
                         ChrTenantAiUpdate(o, script);
                     }

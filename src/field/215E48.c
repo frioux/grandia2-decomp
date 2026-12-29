@@ -1,6 +1,6 @@
 #include "common.h"
 
-void func_00215E48(u8 *p, s8 value) {
+void ChrObjSetAlphaDraw(u8 *p, s8 value) {
     *(s8 *)(p + 0x36) = value;
 }
 
@@ -9,7 +9,7 @@ typedef struct {
     u8 unk36;
 } S215E50_arg0;
 
-void func_00215E50(S215E50_arg0 *arg0, s32 *arg1) {
+void ChrObjGetAlphaDraw(S215E50_arg0 *arg0, s32 *arg1) {
     *arg1 = (s32) arg0->unk36;
 }
 

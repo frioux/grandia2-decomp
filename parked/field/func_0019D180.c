@@ -84,11 +84,11 @@ typedef struct  {
     f32 distance;
 } Camera;
 extern Emitters gSndManager;
-extern f32 D_00237228;
-extern f32 D_0023722C[];
+extern f32 gSndDistanceScale;
+extern f32 gSndDepthScale[];
 extern s32 D_00237230;
 extern Camera camField;
-extern s32 D_00246748;
+extern s32 gSndEmittersEnabled;
 extern s32 D_002467E8;
 extern double D_0023FFD0;
 
@@ -124,9 +124,9 @@ void SndUpdateEmitters(void) {
     facing.x = 0.0f;
     facing.y = 0.0f;
     (*((void (**)(Point *, Point *)) sdSetListener_3Slot))(&origin, &facing);
-    (*((void (**)(f32)) func_0027A8B0_3Slot))(D_00237228);
+    (*((void (**)(f32)) func_0027A8B0_3Slot))(gSndDistanceScale);
     base = camField.distance;
-    if (D_00246748 != 0) {
+    if (gSndEmittersEnabled != 0) {
         for (i = 0; i < count; i++) {
             Emitter *emitter = &gSndManager.emitters[i];
             f32 x;
@@ -224,7 +224,7 @@ void SndUpdateEmitters(void) {
             x = view.x;
             y = -view.y;
             request.sound = emitter->sound;
-            z = view.z - (base * (1.0f - D_0023722C[0]));
+            z = view.z - (base * (1.0f - gSndDepthScale[0]));
             do {
             }
             while (0);

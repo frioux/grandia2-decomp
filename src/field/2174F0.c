@@ -2,17 +2,17 @@
 #include "field_node.h"
 #include "slots.h"
 
-extern s32 (*D_0023AF28[2])(f32 *, f32);
-extern u8 D_0023AF10;
-extern s8 D_0023AF12;
-extern u16 D_0023AF1C;
-extern FieldNode *D_0023AF50;
-extern f32 D_0023AF60;
-extern f32 D_0023AF64;
+extern s32 (*gFieldNodeCullFuncs[2])(f32 *, f32);
+extern u8 gFieldNodeScaleDepth;
+extern s8 gFieldNodeCullEnabled;
+extern u16 gFieldNodeDrawMode;
+extern FieldNode *gFieldNodeCurrent;
+extern f32 gFieldNodeScrollU;
+extern f32 gFieldNodeScrollV;
 extern void FieldNodeDrawCulled(FieldNode *);
 extern void func_002148B0(u8 *);
-extern void func_0021AE98(s16 *, f32, f32);
-extern void func_0021A5E8(FieldNodeModel *);
+extern void ModelUvScroll(s16 *, f32, f32);
+extern void ModelDrawChunks(FieldNodeModel *);
 
 void FieldNodeDraw(FieldNode *node) {
     FieldNodeModel *model;
@@ -25,10 +25,10 @@ void FieldNodeDraw(FieldNode *node) {
         }
         func_002148B0((u8 *) node->pos + 4);
         pushed = 0;
-        D_0023AF50 = node;
+        gFieldNodeCurrent = node;
         njPushMatrixEx();
         skip = node->state;
-        D_0023AF1C = node->command;
+        gFieldNodeDrawMode = node->command;
         if (!(skip & 1)) {
             MtxTranslateVec(node->pos);
         }
@@ -36,32 +36,32 @@ void FieldNodeDraw(FieldNode *node) {
             MtxRotateVec(node->angle);
         }
         if (!(skip & 4)) {
-            D_0023AF10++;
+            gFieldNodeScaleDepth++;
             pushed = 1;
             MtxScaleV(node->scale);
         }
         {
             f32 u = node->scrollU;
             f32 v = node->scrollV;
-            D_0023AF60 = u;
-            D_0023AF64 = v;
+            gFieldNodeScrollU = u;
+            gFieldNodeScrollV = v;
         }
-        if (((u16) D_0023AF1C) & 0x80) {
+        if (((u16) gFieldNodeDrawMode) & 0x80) {
             if (node->u.model != 0 && node->u.model->keys != 0) {
-                func_0021AE98(node->u.model->keys, D_0023AF60, D_0023AF64);
+                ModelUvScroll(node->u.model->keys, gFieldNodeScrollU, gFieldNodeScrollV);
             }
         }
         model = node->u.model;
         do {
             if ((!(skip & 8)) && (model != 0)) {
-                if (((model->radius == 0.0f) || (D_0023AF12 == 0)) || (D_0023AF28[D_0023AF10 & 1](model->centre, model->radius) != 0)) {
-                    s32 command = (s16) D_0023AF1C;
+                if (((model->radius == 0.0f) || (gFieldNodeCullEnabled == 0)) || (gFieldNodeCullFuncs[gFieldNodeScaleDepth & 1](model->centre, model->radius) != 0)) {
+                    s32 command = (s16) gFieldNodeDrawMode;
                     if (((command == 0x2A) || (command == 0x3A)) || (command == 0x22)) {
                         njControl3D(0x40200000);
-                        func_0021A5E8(model);
+                        ModelDrawChunks(model);
                         njControl3D(0x40200000);
                     } else {
-                        func_0021A5E8(model);
+                        ModelDrawChunks(model);
                     }
                 }
             }
@@ -73,7 +73,7 @@ void FieldNodeDraw(FieldNode *node) {
         if ((!(skip & 0x10)) && (node->child != 0)) {
             FieldNodeDraw(node->child);
         }
-        D_0023AF10 -= pushed;
+        gFieldNodeScaleDepth -= pushed;
         (*((s32 (**)(void)) njPopMatrixExSlot))();
         node = node->next;
     }

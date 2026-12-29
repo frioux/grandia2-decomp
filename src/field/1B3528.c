@@ -34,24 +34,24 @@ typedef struct {
     u16 pad;
 } Mark;
 
-extern Windows D_00240798;
+extern Windows gMenuSetSkillWindowPlaces;
 extern s32 gMenuState[];
 extern s32 gMenuMemberCount;
 extern s32 gMenuMembers[];
 extern s32 gMenuMemberStates[];
 extern u32 gMenuRedrawFlags;
 extern volatile s32 gMenuFrame;
-extern s32 D_002388E4;
+extern s32 gMenuNoHelpText;
 extern Member *gMembers;
 extern Screen *gMovingWindows;
 extern u16 gMenuPage;
 extern s32 gOwnedSetSkillIds[];
-extern Mark D_00246930[][8];
+extern Mark gMenuSetSkillMarks[][8];
 extern s32 gOwnedSetSkillCount;
-extern NJS_TEXANIM D_00237E08[];
-extern NJS_TEXANIM D_00237FC0[];
+extern NJS_TEXANIM gMenuSetSkillTextAnim[];
+extern NJS_TEXANIM gMenuMemberLabelAnim[];
 extern NJS_TEXANIM gMenuDigitAnim[];
-extern NJS_TEXANIM D_00241D60[];
+extern NJS_TEXANIM gMenuMemberMarkAnim[];
 extern NJS_TEXANIM gMenuArrowAnim[];
 extern NJS_TEXLIST gMenuTexList;
 extern NJS_TEXLIST gMenuTextTexList;
@@ -62,7 +62,7 @@ extern void MenuDrawMemberSets(s32 member, s32 row, s32 count);
 extern void MenuDrawDescriptionText(void);
 extern void MenuDrawItemLine(s32 item, s32 count, f32 x, f32 y);
 extern void MenuDrawMemberSlotRow(SkillPlace *place, s32 member, s32 slot);
-extern void func_001BA9B8(SkillPlace *place, s32 id, s32 level);
+extern void MenuDrawSetSkillRow(SkillPlace *place, s32 id, s32 level);
 extern void MenuDrawTextCell(NJS_TEXANIM *tanim, s32 n, f32 x, f32 y);
 extern void MenuDrawCell(NJS_TEXANIM *tanim, s32 n, f32 x, f32 y);
 extern void MenuDrawScreenIcon(s32 n, f32 x, f32 y);
@@ -71,7 +71,7 @@ extern void MenuDrawNumber(s32 value, NJS_SPRITE *sprite, f32 pri, s32 arg2, u8 
 
 void MenuSetSkillDrawPage(void) {
     NJS_SPRITE sprite;
-    Windows windows = D_00240798;
+    Windows windows = gMenuSetSkillWindowPlaces;
     SkillPlace place;
     s32 who;
     s32 slot;
@@ -93,7 +93,7 @@ void MenuSetSkillDrawPage(void) {
     m += id;
     state = gMenuMemberStates[who];
     sprite.tlist = &gMenuTexList;
-    sprite.tanim = D_00237E08;
+    sprite.tanim = gMenuSetSkillTextAnim;
     sprite.ang = 0;
     sprite.sx = 1.0f;
     sprite.sy = 1.0f;
@@ -101,14 +101,14 @@ void MenuSetSkillDrawPage(void) {
     switch (gMenuPage) {
         case 0x5000:
             MenuDrawScreenIcon(5, windows.window[0].x, windows.window[0].y - 56.0f);
-            MenuDrawTextCell(D_00237E08, 1, windows.window[0].x + 32.0f, (windows.window[0].y - 48.0f) - 4.0f);
-            MenuDrawTextCell(D_00237E08, 3, windows.window[0].x + 24.0f, windows.window[0].y);
+            MenuDrawTextCell(gMenuSetSkillTextAnim, 1, windows.window[0].x + 32.0f, (windows.window[0].y - 48.0f) - 4.0f);
+            MenuDrawTextCell(gMenuSetSkillTextAnim, 3, windows.window[0].x + 24.0f, windows.window[0].y);
             if (id >= 7) {
-            MenuDrawCell(D_00241D60, 0, screen->members.window.x, screen->members.window.y - 48.0f);
-            MenuDrawCell(D_00237FC0, 0, screen->members.window.x + 32.0f, screen->members.window.y - 48.0f);
+            MenuDrawCell(gMenuMemberMarkAnim, 0, screen->members.window.x, screen->members.window.y - 48.0f);
+            MenuDrawCell(gMenuMemberLabelAnim, 0, screen->members.window.x + 32.0f, screen->members.window.y - 48.0f);
         } else {
-            MenuDrawCell(D_00241D60, state, screen->members.window.x, screen->members.window.y - 48.0f);
-            MenuDrawCell(D_00237FC0, state, screen->members.window.x + 32.0f, screen->members.window.y - 48.0f);
+            MenuDrawCell(gMenuMemberMarkAnim, state, screen->members.window.x, screen->members.window.y - 48.0f);
+            MenuDrawCell(gMenuMemberLabelAnim, state, screen->members.window.x + 32.0f, screen->members.window.y - 48.0f);
         }
             if (!(gMenuRedrawFlags & 0x30)) {
             if (screen->members.frames < 6) {
@@ -145,7 +145,7 @@ void MenuSetSkillDrawPage(void) {
                 DrawSprite2D(&sprite, 1, -15.0f, 0x22);
             }
         }
-            sprite.tanim = D_00237E08;
+            sprite.tanim = gMenuSetSkillTextAnim;
             if (gMenuPage == 0x5100) {
             sprite.tlist = &gMenuTextTexList;
             sprite.p.x = screen->list.window.x + 48.0f;
@@ -153,14 +153,14 @@ void MenuSetSkillDrawPage(void) {
             DrawSprite2D(&sprite, 3, -16.0f, 0x22);
             MenuDrawHighlightBar(0x48, 0x18, (screen->list.window.x + 48.0f) + (page * 84.0f), screen->list.window.y);
             if (!(gMenuRedrawFlags & 0x30)) {
-                sprite.tanim = D_00237E08;
+                sprite.tanim = gMenuSetSkillTextAnim;
                 place.x = screen->list.window.x;
                 place.name = 4;
                 place.y = screen->list.window.y + 48.0f;
                 place.mark = 0xFF;
                 place.mode = 0;
                 for (i = 0; i < m->count; i++) {
-                    func_001BA9B8(&place, m->equipped[i], m->slot[i]);
+                    MenuDrawSetSkillRow(&place, m->equipped[i], m->slot[i]);
                     place.y += 40.0f;
                     place.name++;
                 }
@@ -187,8 +187,8 @@ void MenuSetSkillDrawPage(void) {
             place.mode = 1;
             place.y = screen->list.window.y + 48.0f;
             for (i = 0; i < 6; i++) {
-                place.mark = D_00246930[entry][i].mark;
-                func_001BA9B8(&place, gOwnedSetSkillIds[entry], i);
+                place.mark = gMenuSetSkillMarks[entry][i].mark;
+                MenuDrawSetSkillRow(&place, gOwnedSetSkillIds[entry], i);
                 place.y += 40.0f;
                 place.name++;
             }
@@ -199,7 +199,7 @@ void MenuSetSkillDrawPage(void) {
                 place.y = windows.window[4].y + 216.0f;
                 place.mark = 0xFF;
                 place.mode = 0;
-                func_001BA9B8(&place, m->equipped[slot], m->slot[slot]);
+                MenuDrawSetSkillRow(&place, m->equipped[slot], m->slot[slot]);
             }
             if (gOwnedSetSkillCount > 1) {
                 sprite.tanim = gMenuArrowAnim;
@@ -219,7 +219,7 @@ void MenuSetSkillDrawPage(void) {
                 if (m->equipped[slot] != 0) {
                     MenuDrawSetSkillName(m->equipped[slot], m->slot[slot]);
                 } else {
-                    TextDrawSjisProportional(D_002388E4, &gMenuHeadingTexList, 0, 0x200);
+                    TextDrawSjisProportional(gMenuNoHelpText, &gMenuHeadingTexList, 0, 0x200);
                 }
             } else
                 if (gMenuPage == 0x5200) {

@@ -27,18 +27,18 @@ void func_01204008(s32 a0) {
         break;
     case 3:
         v48 = PackEntry(*(s32 *)(*(s32 *)btlReadBufferPtr), 0);
-        *(s32 *)v40 = func_0010F748(((u8 *)&v48));
+        *(s32 *)v40 = BtlChunkUnpackAlloc(((u8 *)&v48));
         M(s32, v40, 0x4) = PackEntryCopy(*(s32 *)(*(s32 *)btlReadBufferPtr), 1);
         M(s32, v40, 0x3c)++;
         break;
     case 4:
         v48 = PackEntry(*(s32 *)(*(s32 *)btlReadBufferPtr), 4);
-        M(s32, v40, 0xc) = func_0010F748(((u8 *)&v48));
+        M(s32, v40, 0xc) = BtlChunkUnpackAlloc(((u8 *)&v48));
         v48 = PackEntry(*(s32 *)(*(s32 *)btlReadBufferPtr), 6);
-        M(s32, v40, 0x8) = func_0010F748(((u8 *)&v48));
+        M(s32, v40, 0x8) = BtlChunkUnpackAlloc(((u8 *)&v48));
         *(s32 *)(M(s32, v40, 0x8)) = ((*(s32 *)(M(s32, v40, 0x8))) & 0xfffffff8);
         v48 = PackEntry(*(s32 *)(*(s32 *)btlReadBufferPtr), 7);
-        M(s32, v40, 0x10) = func_0010F748(((u8 *)&v48));
+        M(s32, v40, 0x10) = BtlChunkUnpackAlloc(((u8 *)&v48));
         *(s32 *)(M(s32, v40, 0x10)) = ((*(s32 *)(M(s32, v40, 0x10))) & 0xfffffff8);
         M(s32, v40, 0x3c)++;
         break;

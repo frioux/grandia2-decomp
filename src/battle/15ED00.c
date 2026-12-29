@@ -1,10 +1,10 @@
 #include "common.h"
 #include "slots.h"
 
-#undef njCnkSetEasyLightColor
-#define njCnkSetEasyLightColor ((void (*)(f32, f32, f32)) * (s32 *)njCnkSetEasyLightColorSlot)
-#undef njSetConstantMaterial
-#define njSetConstantMaterial ((s32 (*)(f32 *)) * (s32 *)njSetConstantMaterialSlot)
+#undef njCnkSetEasyLightColorFn
+#define njCnkSetEasyLightColorFn ((void (*)(f32, f32, f32)) * (s32 *)njCnkSetEasyLightColorSlot)
+#undef njSetConstantMaterialFn
+#define njSetConstantMaterialFn ((s32 (*)(f32 *)) * (s32 *)njSetConstantMaterialSlot)
 
 typedef struct {
     f32 x;
@@ -58,18 +58,18 @@ typedef struct {
     u8 unk0[0x20];
 } TexturePart;
 
-extern u8 D_00161AC0[];
+extern u8 btlFxTexList[];
 extern TexturePart D_0016C1A0;
-extern Object *D_00170968;
-extern void *D_0017096C;
-extern Object *D_00170970;
+extern Object *btlMagicCircleModel;
+extern void *btlMagicCircleTextures;
+extern Object *btlMagicCircleOuterModel;
 extern CameraShot btlCameraShot;
-extern void func_001191E8(Glyph *, TexturePart *, f32, f32, f32, f32);
-extern void func_00121A68(s32, f32, f32, f32);
-extern void func_00121AB0(s32, f32);
+extern void BtlSpriteDraw3d(Glyph *, TexturePart *, f32, f32, f32, f32);
+extern void EnvLightSetPosition(s32, f32, f32, f32);
+extern void EnvLightSetIntensity(s32, f32);
 
 /* The glow on the ground under a unit, the sparks over it and its flare. */
-void func_0015ED00(Effect *effect, Actor *target) {
+void MagicCircleDraw(Effect *effect, Actor *target) {
     Vec3f *point = effect->points;
     Color color;
     Glyph glyph;
@@ -78,29 +78,29 @@ void func_0015ED00(Effect *effect, Actor *target) {
     f32 size;
 
     size = (njCos(effect->time * 682.66669f) * 0.2f + 0.8f) * effect->size;
-    njSetTexture(D_0017096C);
-    D_00170968->position.x = D_00170970->position.x = target->position.x;
-    D_00170968->position.y = D_00170970->position.y = 0.02f;
-    D_00170968->angle[1] = effect->angle;
-    D_00170968->position.z = D_00170970->position.z = target->position.z;
-    njCnkSetEasyLightColor(1.0f, 1.0f, 1.0f);
+    njSetTexture(btlMagicCircleTextures);
+    btlMagicCircleModel->position.x = btlMagicCircleOuterModel->position.x = target->position.x;
+    btlMagicCircleModel->position.y = btlMagicCircleOuterModel->position.y = 0.02f;
+    btlMagicCircleModel->angle[1] = effect->angle;
+    btlMagicCircleModel->position.z = btlMagicCircleOuterModel->position.z = target->position.z;
+    njCnkSetEasyLightColorFn(1.0f, 1.0f, 1.0f);
     njCnkSetEasyLightIntensity(0.0f, size);
     njCnkSetEasyLight(0.0f, 0.0f, 1.0f);
     njControl3D(0x120);
     color.g = color.b = color.a = 0.0f;
     color.r = size - 1.0f;
-    njSetConstantMaterial(&color.r);
-    njCnkEasyDrawObject(D_00170968);
+    njSetConstantMaterialFn(&color.r);
+    njCnkEasyDrawObject(btlMagicCircleModel);
     njControl3D(0x100);
     color.r = color.g = color.b = color.a = 1.0f;
-    njSetConstantMaterial(&color.r);
+    njSetConstantMaterialFn(&color.r);
     njCnkSetEasyLightIntensity(size, 0.0f);
-    njCnkEasyDrawObject(D_00170970);
-    func_00121A68(effect->light, target->position.x, 0.0f, target->position.z);
-    func_00121AB0(effect->light, size);
+    njCnkEasyDrawObject(btlMagicCircleOuterModel);
+    EnvLightSetPosition(effect->light, target->position.x, 0.0f, target->position.z);
+    EnvLightSetIntensity(effect->light, size);
     njColorBlendingMode(0, 8);
     njColorBlendingMode(1, 10);
-    njSetTexture(D_00161AC0);
+    njSetTexture(btlFxTexList);
     njQuadTextureStart(1);
     njSetQuadTexture(2, 0xFFFFFFFF);
     glyph.unk8 = 0;
@@ -112,7 +112,7 @@ void func_0015ED00(Effect *effect, Actor *target) {
             } else {
                 glyph.width = glyph.height = 1.0f;
             }
-            func_001191E8(&glyph, &D_0016C1A0, point->x, point->y, point->z, 0.0f);
+            BtlSpriteDraw3d(&glyph, &D_0016C1A0, point->x, point->y, point->z, 0.0f);
         }
     }
     njQuadTextureEnd();

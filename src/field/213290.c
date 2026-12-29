@@ -1,18 +1,18 @@
 #include "common.h"
 #include "field_camera.h"
 
-extern s8 D_002397FE;
-extern f32 D_0023AEFC;
-extern s32 D_0023AED4;
-extern s32 D_0024931C;
-extern s32 D_00249320;
+extern s8 gCamTiltEnabled;
+extern f32 gCamTiltFrames;
+extern s32 gCamTiltMode;
+extern s32 gCamPitchLow;
+extern s32 gCamPitchHigh;
 
 void CamTiltStep(CamPad *pad, FieldCamera *camera) {
-    f32 rate = D_0023AEFC;
-    if (D_002397FE == 1) {
-        s32 max = D_00249320;
-        s32 min = D_0024931C;
-        s32 mode = D_0023AED4;
+    f32 rate = gCamTiltFrames;
+    if (gCamTiltEnabled == 1) {
+        s32 max = gCamPitchHigh;
+        s32 min = gCamPitchLow;
+        s32 mode = gCamTiltMode;
         s32 step = (max - min) / rate;
         s32 v = camera->pitch;
         s32 d;

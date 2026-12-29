@@ -6,7 +6,7 @@
 typedef struct { s32 w[3]; } Block12;
 
 
-void func_015D23F0(s32 a0, s32 a1) {
+void BtlMod15DCameraShot(s32 a0, s32 a1) {
     s32 v8;
     f32 vC;
     v8 = ((M(s32, a1, 0xc)) + 0x108);

@@ -11,19 +11,19 @@ typedef struct {
 
 extern Actor btlUnits[];
 extern s32 gSpecialBattle;
-extern s32 func_00158A78(Actor *);
-extern s32 func_0012A490(Actor *);
-extern void func_0012E220(Actor *, f32);
-extern void func_0010C1B0(Actor *);
+extern s32 BtlEnemyMoveBegin(Actor *);
+extern s32 BtlUnitApproachTarget(Actor *);
+extern void FxFailLabelShow(Actor *, f32);
+extern void BtlUnitTurnToTarget(Actor *);
 extern s32 KeyListFind(Actor *, s32, s32);
-extern s32 func_0010C748(Actor *);
+extern s32 BtlUnitAttackReaches(Actor *);
 extern void UnitHitReaction(Actor *, s32, s32, f32);
-extern void func_0011CE28(Actor *, Actor *, s32);
-extern void func_0010C988(Point *, s32);
-extern void func_0011A2C8(Actor *, s32);
+extern void BtlHitResolve(Actor *, Actor *, s32);
+extern void BtlFindOpenSpots(Point *, s32);
+extern void BtlUnitSetState(Actor *, s32);
 
 /* A party member's skill used at close range: run up, strike, step back. */
-void func_00158D30(Actor *actor) {
+void ActionEnemyMeleeMove(Actor *actor) {
     MemberData *data = actor->data;
     Actor *target = &btlUnits[actor->target];
     Point point;
@@ -32,17 +32,17 @@ void func_00158D30(Actor *actor) {
     case 0:
         switch (actor->step) {
         case 0:
-            if (!func_00158A78(actor)) {
+            if (!BtlEnemyMoveBegin(actor)) {
                 return;
             }
             SET_MOTION_SHAPE(actor, data->motions[1], data->shapes[1], data->events[1], 0.0f);
             actor->step++;
         case 1:
-            if (func_0012A490(actor)) {
+            if (BtlUnitApproachTarget(actor)) {
                 actor->step++;
             }
             if (--actor->timer <= 0) {
-                func_0012E220(actor, data->skills[actor->skill].wait * 0.0001f);
+                FxFailLabelShow(actor, data->skills[actor->skill].wait * 0.0001f);
             }
             break;
         case 2:
@@ -52,8 +52,8 @@ void func_00158D30(Actor *actor) {
             actor->nextEvents = NULL;
             actor->step++;
         case 3:
-            func_0010C1B0(actor);
-            if (KeyListFind(actor, 3, 0) && func_0010C748(actor)) {
+            BtlUnitTurnToTarget(actor);
+            if (KeyListFind(actor, 3, 0) && BtlUnitAttackReaches(actor)) {
                 Skill *skill = &data->skills[actor->skill];
                 s32 angle = ANGLE(actor->position.x - target->position.x, actor->position.z - target->position.z);
 
@@ -64,8 +64,8 @@ void func_00158D30(Actor *actor) {
                 }
             }
             if (KeyListFind(actor, 1, 0)) {
-                if (func_0010C748(actor)) {
-                    func_0011CE28(actor, target,
+                if (BtlUnitAttackReaches(actor)) {
+                    BtlHitResolve(actor, target,
                         ANGLE(actor->position.x - target->position.x, actor->position.z - target->position.z));
                 }
                 actor->flags &= 0xFFFFFFFE;
@@ -81,11 +81,11 @@ void func_00158D30(Actor *actor) {
     case 1:
         if (actor->step == 0 || actor->frame == actor->last) {
             if (gSpecialBattle <= 100) {
-                func_0010C988(&point, 1);
+                BtlFindOpenSpots(&point, 1);
                 actor->goal.x = point.x;
                 actor->goal.z = point.z;
             }
-            func_0011A2C8(actor, 0x80);
+            BtlUnitSetState(actor, 0x80);
         }
         break;
     }

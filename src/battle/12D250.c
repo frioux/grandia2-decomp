@@ -15,11 +15,11 @@ typedef struct {
     f32 unkC8;
 } Unk12D250;
 
-extern Unk16E9D8 D_0016E9D8[];
+extern Unk16E9D8 fxCastAuras[];
 extern s32 btlPhase;
 
-void func_0012D250(Unk12D250 *p) {
-    Unk16E9D8 *s = &D_0016E9D8[p->id];
+void FxCastRingUpdate(Unk12D250 *p) {
+    Unk16E9D8 *s = &fxCastAuras[p->id];
 
     switch (s->flags & 0xFF) {
     case 0:

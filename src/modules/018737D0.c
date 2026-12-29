@@ -4,9 +4,9 @@
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
 extern u8 btlUnitsPtr[];
-extern s32 func_01873B58(s32);
+extern s32 BtlMod187MoveRelease(s32);
 
-s32 func_018737D0(s32 a0) {
+s32 BtlMod187MovePay(s32 a0) {
     s32 v4;
     s32 v8;
     s32 vC;
@@ -50,7 +50,7 @@ s32 func_018737D0(s32 a0) {
     if (!v8) {
         M(s32, v4, 0xc0) = 1;
         M(f32, v4, 0xc8) = (((f32)(M(s16, vC, 0x28))) * 0.0001f);
-        func_01873B58(a0);
+        BtlMod187MoveRelease(a0);
         return 0;
     }
     M(s32, v4, 0x13c) = ((M(s32, v4, 0x13c)) - (M(s16, vC, 0x12)));
@@ -66,8 +66,8 @@ s32 func_018737D0(s32 a0) {
         M(s32, v4, 0x144) = M(s32, v4, 0x140);
     }
     if (!(M(s8, vC, 0x1f))) {
-        func_00123488(v4, 1, 32, 0.25f);
-        func_0011A370(a0);
+        BtlLightFadeStart(v4, 1, 32, 0.25f);
+        BtlSchedActStart(a0);
         MessageShow(vC, 18, 180);
         SoundSetVolume(126, 224, 245);
     }

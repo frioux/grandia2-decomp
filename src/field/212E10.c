@@ -2,14 +2,14 @@
 #include "field_camera.h"
 
 extern void *PartyLeaderGetPosition();
-extern s32 D_00249368;
+extern s32 gCamLockFlags;
 
-void func_00212E10(void) {
+void CamFollowLeader(void) {
     FieldCamera *camera;
     f32 *angles;
 
     camera = CamGet();
-    if (!(D_00249368 & 1)) {
+    if (!(gCamLockFlags & 1)) {
         angles = PartyLeaderGetPosition();
         camera->lookAt[0] = angles[0];
         camera->lookAt[1] = angles[1] + 180.0f;

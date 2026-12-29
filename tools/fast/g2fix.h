@@ -304,9 +304,37 @@ static char *return_after_mtc1(char *text, size_t *len) {
     return out;
 }
 
+/* Takes out the strings of NUMBER_STRINGS (include/common.h), which are there
+ * to be counted, not to be stored. Changes `text` in place. */
+static char *drop_counted_strings(char *text, size_t *len) {
+    static const char align[] = "\t.align\t3\n$LC", string[] = ":\n\t.ascii\t\"@before ";
+    if (!strstr(text, string)) return text;
+    char *at = text;
+    for (const char *line = text, *stop = text + *len; line < stop;) {
+        if (!strncmp(line, align, sizeof align - 1)) {
+            const char *colon = line + sizeof align - 1;
+            while (isdigit((unsigned char)*colon)) colon++;
+            if (!strncmp(colon, string, sizeof string - 1)) {
+                line = strchr(colon + sizeof string - 1, '\n') + 1;
+                continue;
+            }
+        }
+        const char *end = memchr(line, '\n', stop - line);
+        end = end ? end + 1 : stop;
+        size_t n = end - line;
+        memmove(at, line, n);
+        at += n;
+        line = end;
+    }
+    *at = 0;
+    *len = at - text;
+    return text;
+}
+
 /* Everything done to the compiler's assembly before it is assembled, but the
  * jump tables. */
 static char *fixups(char *text, size_t *len, int volatile_slots, int later) {
+    text = drop_counted_strings(text, len);
     text = hazard_nops(text, len);
     text = slot_rules(text, len, volatile_slots, later);
     text = return_after_mtc1(text, len);

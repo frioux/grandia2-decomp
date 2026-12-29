@@ -32,7 +32,7 @@ void func_01004FD8(s32 a0) {
             M(s32, a0, 0x34) = 0;
             M(s32, a0, 0x54)++;
         case 1:
-            func_0012A5B0(a0, ((M(s32, a0, 0xa8)) + 0x8000), M(f32, a0, 0x108), 1);
+            BtlUnitMoveDir(a0, ((M(s32, a0, 0xa8)) + 0x8000), M(f32, a0, 0x108), 1);
             M(f32, a0, 0x84) = (M(f32, a0, 0x84) + M(f32, a0, 0x10c));
             M(f32, a0, 0x10c) = (M(f32, a0, 0x10c) - 2.0f);
             break;

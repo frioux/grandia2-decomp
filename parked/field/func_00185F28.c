@@ -44,14 +44,14 @@ typedef struct  {
     u8 pad18[0x2C - 0x18];
     f32 aspect;
 } Screen;
-extern s32 D_00236B48;
+extern s32 gDebugMotionShow;
 
 typedef struct  {
     f32 unk0;
     Point target;
 } Camera;
 extern Camera camField;
-extern Screen D_00239E28;
+extern Screen gFieldDisplay;
 extern Vertex D_00246560[];
 
 s32 SndGetEmitterCount(void);
@@ -59,7 +59,7 @@ SoundSource *SndGetEmitter(s32 index);
 void DbgDrawBox(Vector *position, Vector *size, u32 colour);
 void DbgDrawLine(Vector *from, Vector *to, u32 colour);
 void MtxTranslateVec(Vector *position);
-void func_002146B0(s32 pitch, s32 yaw, s32 roll);
+void MtxRotate(s32 pitch, s32 yaw, s32 roll);
 void MtxSinCos(s32 angle, f32 *sine, f32 *cosine);
 void MtxTransformFull(Vertex *out, Vertex *in);
 
@@ -82,7 +82,7 @@ void DebugSoundEmittersDraw(void) {
     s32 pitch;
     f32 sine;
     f32 cosine;
-    if (D_00236B48 == 0) {
+    if (gDebugMotionShow == 0) {
         return;
     }
     for (i = 0; i < count; i++) {
@@ -116,10 +116,10 @@ void DebugSoundEmittersDraw(void) {
                 DbgDrawLine(&from, &to, 0xFFC00000);
                 break;
             case 2: {
-                f32 aspect = D_00239E28.aspect;
-                f32 scale = D_00239E28.scale;
-                f32 centreX = D_00239E28.centreX;
-                f32 centreY = D_00239E28.centreY;
+                f32 aspect = gFieldDisplay.aspect;
+                f32 scale = gFieldDisplay.scale;
+                f32 centreX = gFieldDisplay.centreX;
+                f32 centreY = gFieldDisplay.centreY;
                 f32 length;
                 f32 dirY;
                 f32 dirX;
@@ -163,7 +163,7 @@ void DebugSoundEmittersDraw(void) {
                 (*((void (**)()) njPushMatrixExSlot))(i);
                 angle = 0;
                 MtxTranslateVec(&position);
-                func_002146B0(pitch, yaw, 0);
+                MtxRotate(pitch, yaw, 0);
                 for (i = 0; i < 17; i++) {
                     MtxSinCos(angle, &sine, &cosine);
                     angle += 0x1000;

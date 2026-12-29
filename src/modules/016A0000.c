@@ -3,9 +3,9 @@
 
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
-extern s32 func_016A0400();
+extern s32 FxMod16AUpdate();
 
-s32 func_016A0000(s32 a0) {
+s32 FxMod16AEntry(s32 a0) {
     s32 v4;
     s32 pad8;
     s32 padC;
@@ -17,10 +17,10 @@ s32 func_016A0000(s32 a0) {
     s32 pad24;
     s32 pad28;
     s32 pad2C;
-    M(s32, a0, 0x14) = func_0010F410(36);
+    M(s32, a0, 0x14) = BattleAlloc(36);
     v4 = M(s32, a0, 0x14);
     M(s32, v4, 0x18) = 0;
     M(s32, v4, 0x1c) = 0;
     M(s32, v4, 0x20) = (((s32)((((f32)(syRand())) / 32768.0f) * 16384.0f)) + 0x6000);
-    return func_016A0400;
+    return FxMod16AUpdate;
 }

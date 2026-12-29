@@ -2,7 +2,7 @@
 #include "btl_motion.h"
 #include "slots.h"
 
-void func_0014E820(void) {
+void BtlChrStateNone(void) {
 }
 
 typedef struct {
@@ -76,54 +76,54 @@ typedef struct {
 } Surprise;
 
 extern Actor btlUnits[];
-extern s32 D_00164ACC;
-extern s32 D_00164AC8;
-extern s32 D_001656DC;
+extern s32 btlEnemiesLeft;
+extern s32 btlPartyLeft;
+extern s32 btlRageDisabled;
 extern s32 btlActingUnit;
-extern Surprise D_001656D0;
+extern Surprise btlChar3Gauge;
 extern f32 btlAverageSpeed;
 
-extern void func_0011A2C8(Actor *actor, s32 command);
-extern void func_0011A370(Actor *actor);
-extern s32 func_00159610(Actor *actor, s32 kind, s32 flags);
+extern void BtlUnitSetState(Actor *actor, s32 command);
+extern void BtlSchedActStart(Actor *actor);
+extern s32 AiPickTarget(Actor *actor, s32 kind, s32 flags);
 extern s32 BtlUnitMoveToward(Actor *actor, Vec3 *goal, s32 flags, f32 step, f32 near);
-extern void func_0012A5B0(Actor *actor, s32 model, s32 flags, f32 timer);
-extern void func_0010C1B0(Actor *actor);
-extern void func_0015A8C0(Actor *actor);
+extern void BtlUnitMoveDir(Actor *actor, s32 model, s32 flags, f32 timer);
+extern void BtlUnitTurnToTarget(Actor *actor);
+extern void AiPartyChooseCommand(Actor *actor);
 
 
 /* Closes on the target, then readies the blow. */
-void func_0014E828(Actor *actor) {
+void ActionApproach(Actor *actor) {
     Actor *target = &btlUnits[actor->target];
     ActorData *data = actor->data;
     f32 dx;
     f32 dz;
 
-    if (D_00164ACC <= 0) {
+    if (btlEnemiesLeft <= 0) {
         actor->goal = actor->position;
-        func_0011A2C8(actor, 0x83);
+        BtlUnitSetState(actor, 0x83);
         return;
     }
-    if (D_001656DC == 0 && data->character == 3 && D_001656D0.chance > 0.0f) {
-        if (D_001656D0.cooldown <= 0 && syRand() * (1.0f / 32768.0f) <= D_001656D0.chance) {
-            func_0011A370(actor);
+    if (btlRageDisabled == 0 && data->character == 3 && btlChar3Gauge.chance > 0.0f) {
+        if (btlChar3Gauge.cooldown <= 0 && syRand() * (1.0f / 32768.0f) <= btlChar3Gauge.chance) {
+            BtlSchedActStart(actor);
             actor->unkD8 = 0;
-            D_001656D0.cooldown = 0x4B0;
+            btlChar3Gauge.cooldown = 0x4B0;
             actor->pace = 0.0f;
             actor->unkD0 = 0.0f;
             actor->unk144 = actor->unk140;
-            func_0011A2C8(actor, 0xA6);
+            BtlUnitSetState(actor, 0xA6);
             return;
         }
-        D_001656D0.chance = 0.0f;
+        btlChar3Gauge.chance = 0.0f;
     }
     switch (actor->state) {
     case 0:
         switch (actor->step) {
         case 0:
-            actor->speed = ((f32)actor->quickness / btlAverageSpeed) / ((f32)D_00164AC8 * 60.0f + 240.0f);
+            actor->speed = ((f32)actor->quickness / btlAverageSpeed) / ((f32)btlPartyLeft * 60.0f + 240.0f);
             if (actor->target < 4 || target->kind < 0x40) {
-                actor->target = func_00159610(actor, 0, 0x1004);
+                actor->target = AiPickTarget(actor, 0, 0x1004);
                 target = &btlUnits[actor->target];
             }
             dx = actor->position.x - actor->goal.x;
@@ -153,14 +153,14 @@ void func_0014E828(Actor *actor) {
         switch (actor->step) {
         case 0:
             SET_MOTION(actor, data->motion, data->motionEvents, 0.0f);
-            actor->speed = ((f32)actor->quickness / btlAverageSpeed) / ((f32)D_00164AC8 * 60.0f + 240.0f);
+            actor->speed = ((f32)actor->quickness / btlAverageSpeed) / ((f32)btlPartyLeft * 60.0f + 240.0f);
             actor->step++;
             actor->unk4C = 0;
         case 1:
             if (actor->unk4C < 0x20) {
-                func_0012A5B0(actor, 0, 3, 0.0f);
+                BtlUnitMoveDir(actor, 0, 3, 0.0f);
             }
-            func_0010C1B0(actor);
+            BtlUnitTurnToTarget(actor);
             if (actor->pace <= 0.0f) {
                 actor->goal = actor->position;
                 actor->pace = 1.0f;
@@ -168,15 +168,15 @@ void func_0014E828(Actor *actor) {
                 actor->charge = 2;
                 actor->speed = 0.0f;
                 actor->flags &= ~0x10;
-                func_0015A8C0(actor);
+                AiPartyChooseCommand(actor);
                 if (data->character == 3) {
                     switch (actor->kind) {
                     case 0x84:
-                        D_001656D0.wait += syRand() * (1.0f / 32768.0f) * 3.0f + 2.0f;
+                        btlChar3Gauge.wait += syRand() * (1.0f / 32768.0f) * 3.0f + 2.0f;
                         break;
                     case 0x85:
                     case 0x86:
-                        D_001656D0.wait += syRand() * (1.0f / 32768.0f) * 2.0f + 1.0f;
+                        btlChar3Gauge.wait += syRand() * (1.0f / 32768.0f) * 2.0f + 1.0f;
                         break;
                     }
                 }

@@ -47,26 +47,26 @@ typedef struct {
 } Record;
 
 extern Actor btlUnits[];
-extern Record *D_00161B00;
+extern Record *btlChrParams;
 extern f32 btlAverageSpeed;
-extern s32 D_00164AC8;
+extern s32 btlPartyLeft;
 extern s32 btlPhase;
-extern s32 func_00159610(Actor *, s32, s32);
-extern f32 func_0010C130(Actor *, s32, s32);
-extern void func_0010C908(Actor *, f32);
-extern void func_0010C1B0(Actor *);
-extern void func_0011A2C8(Actor *, s32);
+extern s32 AiPickTarget(Actor *, s32, s32);
+extern f32 BtlMotionKeyTime(Actor *, s32, s32);
+extern void BtlMotionSetTime(Actor *, f32);
+extern void BtlUnitTurnToTarget(Actor *);
+extern void BtlUnitSetState(Actor *, s32);
 
-void func_00152E28(Actor *actor) {
+void BtlChrStateDefend(Actor *actor) {
     ActorData *data = actor->data;
 
     switch (actor->step) {
     case 0:
         actor->unkC0 = 1;
-        actor->charge = D_00161B00[data->record - 1].time * 0.0001f;
-        actor->rate = actor->speedStat / btlAverageSpeed / (D_00164AC8 * 60.0f + 240.0f);
+        actor->charge = btlChrParams[data->record - 1].time * 0.0001f;
+        actor->rate = actor->speedStat / btlAverageSpeed / (btlPartyLeft * 60.0f + 240.0f);
         if (actor->target < 4 || btlUnits[actor->target].state < 0x40) {
-            actor->target = func_00159610(actor, 0, 0x1004);
+            actor->target = AiPickTarget(actor, 0, 0x1004);
         }
         actor->sub = 0;
         actor->step++;
@@ -76,7 +76,7 @@ void func_00152E28(Actor *actor) {
             actor->flags |= 4;
             if (actor->motion == data->unk54) {
                 SET_MOTION(actor, data->motion, data->events, 0.0f);
-                func_0010C908(actor, func_0010C130(actor, 0x401, 0) - 0.5f);
+                BtlMotionSetTime(actor, BtlMotionKeyTime(actor, 0x401, 0) - 0.5f);
             } else {
                 SET_MOTION(actor, data->motion, data->events, 0.0f);
                 actor->nextEvents = 0;
@@ -84,7 +84,7 @@ void func_00152E28(Actor *actor) {
             }
             actor->sub++;
         case 1:
-            func_0010C1B0(actor);
+            BtlUnitTurnToTarget(actor);
             if (actor->charge <= 0.0f || btlPhase != 0x80) {
                 actor->sub = 0;
                 actor->step++;
@@ -97,14 +97,14 @@ void func_00152E28(Actor *actor) {
         case 0:
             actor->flags |= 4;
             SET_MOTION(actor, data->motion, data->events, 0.0f);
-            func_0010C908(actor, func_0010C130(actor, 0x401, 0));
+            BtlMotionSetTime(actor, BtlMotionKeyTime(actor, 0x401, 0));
             actor->last = actor->end = (f32)actor->motion->frames - 1.0f;
             actor->events = actor->nextEvents = 0;
             actor->sub++;
         case 1:
             if (actor->frame == actor->last) {
                 actor->flags &= 0xFFFFFFFB;
-                func_0011A2C8(actor, 0x80);
+                BtlUnitSetState(actor, 0x80);
             }
             break;
         }

@@ -4,7 +4,7 @@
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
 extern u8 btlMoviePlayerPtr[];
-extern u8 D_00108364[];
+extern u8 btlCamMotionPtr[];
 
 void func_014712A8(s32 a0, s32 a1, s32 a2, s32 a3) {
     s32 v10;
@@ -19,41 +19,41 @@ void func_014712A8(s32 a0, s32 a1, s32 a2, s32 a3) {
         if (a1 >= 75) {
             M(s32, v14, 0xc)++;
             movSetBlendMode(*(s32 *)(*(s32 *)btlMoviePlayerPtr), 2);
-            func_00125CE0(*(s32 *)v14, M(s32, v14, 0x4), 0);
-            M(f32, *(s32 *)D_00108364, 0x8) = 0.5f;
-            M(f32, *(s32 *)D_00108364, 0x10) = M(f32, v14, 0x14);
-            M(f32, *(s32 *)D_00108364, 0x14) = M(f32, v14, 0x28);
-            M(f32, *(s32 *)D_00108364, 0x18) = M(f32, v14, 0x18);
-            M(s32, *(s32 *)D_00108364, 0x28) = M(s32, v14, 0x1c);
-            M(f32, *(s32 *)D_00108364, 0x1c) = M(f32, v14, 0x2c);
+            BtlCamMotionStart(*(s32 *)v14, M(s32, v14, 0x4), 0);
+            M(f32, *(s32 *)btlCamMotionPtr, 0x8) = 0.5f;
+            M(f32, *(s32 *)btlCamMotionPtr, 0x10) = M(f32, v14, 0x14);
+            M(f32, *(s32 *)btlCamMotionPtr, 0x14) = M(f32, v14, 0x28);
+            M(f32, *(s32 *)btlCamMotionPtr, 0x18) = M(f32, v14, 0x18);
+            M(s32, *(s32 *)btlCamMotionPtr, 0x28) = M(s32, v14, 0x1c);
+            M(f32, *(s32 *)btlCamMotionPtr, 0x1c) = M(f32, v14, 0x2c);
             M(s32, v14, 0x20)++;
         }
         break;
     case 2:
         if (a1 >= 160) {
             M(s32, v14, 0xc)++;
-            func_0012B4D0(17);
-            func_0010D370(M(s32, v10, 0x18), 2, 1.0f);
+            EnvStageSetFlags(17);
+            BtlUnitsSetSpeed(M(s32, v10, 0x18), 2, 1.0f);
         }
         break;
     case 3:
         if (a1 >= 215) {
             M(s32, v14, 0xc)++;
-            PanelSetValue(4, 16, 1);
-            func_001332E0(1);
+            IpPanelSetMode(4, 16, 1);
+            IpGaugeSetShown(1);
         }
         break;
     case 4:
         if (a1 >= 217) {
             M(s32, v14, 0xc)++;
-            func_0011DEB0(M(s32, v10, 0x18), 0);
-            func_00126978(40, 15.0f, 5.0f, 15.0f, 5.0f, 0);
+            BtlUnitHitAreaTargets(M(s32, v10, 0x18), 0);
+            BtlCamShakeStart(40, 15.0f, 5.0f, 15.0f, 5.0f, 0);
         }
         break;
     case 5:
         if (a1 >= 227) {
             M(s32, v14, 0xc)++;
-            func_00126978(180, 5.0f, 0.0f, 5.0f, 0.0f, 0);
+            BtlCamShakeStart(180, 5.0f, 0.0f, 5.0f, 0.0f, 0);
         }
     }
     switch (a1) {

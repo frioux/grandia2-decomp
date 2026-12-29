@@ -22,9 +22,9 @@ typedef struct {
     NJS_TEXANIM anim[2];
 } FaceAnims;
 
-extern FaceAnims D_00240DD8;
-extern NJS_TEXANIM D_002414A8[];
-extern NJS_TEXANIM D_00237FC0[];
+extern FaceAnims gMenuMemberFaceAnims;
+extern NJS_TEXANIM gMenuSmallLabelAnim[];
+extern NJS_TEXANIM gMenuMemberLabelAnim[];
 extern NJS_TEXLIST msgFaceTexList;
 extern NJS_TEXLIST gMsgTexList;
 extern NJS_TEXLIST gMenuTexList;
@@ -34,7 +34,7 @@ extern void MenuDrawNumberEx(NJS_SPRITE *sprite, Number *number);
 /* a member's face, level and state at one place on the screen */
 void MenuDrawMemberFace(MemberPlace *place, s32 state, s32 member, s32 level) {
     NJS_SPRITE sprite;
-    FaceAnims anims = D_00240DD8;
+    FaceAnims anims = gMenuMemberFaceAnims;
     Number number;
 
     sprite.tlist = &msgFaceTexList;
@@ -56,7 +56,7 @@ void MenuDrawMemberFace(MemberPlace *place, s32 state, s32 member, s32 level) {
     sprite.p.y = place->y + 72.0f;
     DrawSprite2D(&sprite, 1, -16.0f, 0x22);
     sprite.tlist = &gMenuTexList;
-    sprite.tanim = D_002414A8;
+    sprite.tanim = gMenuSmallLabelAnim;
     sprite.p.x = place->x + 4.0f;
     sprite.p.y = place->y + 80.0f;
     DrawSprite2D(&sprite, 5, -15.9f, 0x22);
@@ -71,7 +71,7 @@ void MenuDrawMemberFace(MemberPlace *place, s32 state, s32 member, s32 level) {
     number.suffix = 0;
     MenuDrawNumberEx(&sprite, &number);
     sprite.tlist = &gMenuTexList;
-    sprite.tanim = D_00237FC0;
+    sprite.tanim = gMenuMemberLabelAnim;
     switch (place->side) {
     case 0:
         sprite.p.x = place->x;

@@ -3,32 +3,32 @@
 #include "slots.h"
 
 extern Actor btlUnits[];
-extern s32 D_001660B8[];
-extern f32 D_00166088[];
+extern s32 btlUnitPendingReflect[];
+extern f32 btlUnitCounterChance[];
 extern s32 btlActingUnit;
-extern void func_0012A5B0(Actor *, s32, s32, f32);
+extern void BtlUnitMoveDir(Actor *, s32, s32, f32);
 extern s32 KeyListFind(Actor *, s32, s32);
-extern void func_0011A2C8(Actor *, s32);
-extern void func_0011E278(Actor *, s32, s32);
+extern void BtlUnitSetState(Actor *, s32);
+extern void BtlUnitChangeHp(Actor *, s32, s32);
 extern void ShakeOffset(Actor *, f32, f32, f32);
-extern void func_00136A68(s32);
+extern void BtlHudComboPopupAdd(s32);
 
 /* A party member knocked down: fall, lie, and get up unless out of it. */
-void func_001579B0(Actor *actor) {
+void BtlEnemyStateHit(Actor *actor) {
     MemberData *data = actor->data;
 
     switch (actor->state) {
     case 0:
         switch (actor->step) {
         case 0:
-            if (D_001660B8[actor->index] > 0) {
-                if (D_00166088[actor->index] > 0.0f) {
-                    if (D_00166088[actor->index] >= syRand() / 32768.0f && btlActingUnit == 0xC) {
-                        func_0011E278(
-                            &btlUnits[D_001660B8[actor->index] >> 16], (D_001660B8[actor->index] & 0xFFFF) * 0.1f, 1);
+            if (btlUnitPendingReflect[actor->index] > 0) {
+                if (btlUnitCounterChance[actor->index] > 0.0f) {
+                    if (btlUnitCounterChance[actor->index] >= syRand() / 32768.0f && btlActingUnit == 0xC) {
+                        BtlUnitChangeHp(
+                            &btlUnits[btlUnitPendingReflect[actor->index] >> 16], (btlUnitPendingReflect[actor->index] & 0xFFFF) * 0.1f, 1);
                     }
                 }
-                D_001660B8[actor->index] = 0;
+                btlUnitPendingReflect[actor->index] = 0;
             }
             actor->time = 1;
             SET_MOTION_SHAPE(actor, data->motions[4], data->shapes[4], data->events[4], 0.0f);
@@ -46,7 +46,7 @@ void func_001579B0(Actor *actor) {
         case 2:
         case 3:
             if (actor->push > 0.0f) {
-                func_0012A5B0(actor, actor->angle + 0x8000, 3, actor->push);
+                BtlUnitMoveDir(actor, actor->angle + 0x8000, 3, actor->push);
                 actor->push -= 1.0f;
             }
             if (actor->step == 2) {
@@ -60,7 +60,7 @@ void func_001579B0(Actor *actor) {
                     actor->state++;
                     actor->step = 0;
                 } else {
-                    func_0011A2C8(actor, 0x40);
+                    BtlUnitSetState(actor, 0x40);
                 }
             }
             break;
@@ -73,13 +73,13 @@ void func_001579B0(Actor *actor) {
             actor->step++;
         case 1:
             if (actor->push > 0.0f) {
-                func_0012A5B0(actor, actor->angle + 0x8000, 3, actor->push);
+                BtlUnitMoveDir(actor, actor->angle + 0x8000, 3, actor->push);
                 actor->push -= 1.0f;
             }
             if (btlActingUnit == 0xC) {
                 if (actor->keep.v.wait >= 0.0f) {
                     if (actor->keep.v.wait >= 68.0f) {
-                        func_00136A68(actor->index);
+                        BtlHudComboPopupAdd(actor->index);
                         actor->keep.v.wait = -1.0f;
                     }
                     actor->keep.v.wait += 1.0f;
@@ -90,7 +90,7 @@ void func_001579B0(Actor *actor) {
                 }
             }
             if (!(actor->status & 6)) {
-                func_0011A2C8(actor, 0x40);
+                BtlUnitSetState(actor, 0x40);
             }
             break;
         }

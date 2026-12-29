@@ -11,35 +11,35 @@ typedef struct {
     s16 second;
 } S249810;
 
-extern S23B398 D_0023B398[];
-extern S249810 D_249810;
-extern s16 D_0023B382;
+extern S23B398 gMiniGameQuads[];
+extern S249810 gMiniGameWins;
+extern s16 gMiniGameLevel;
 extern void MiniGameQuadDraw(S23B398 *);
 
-void func_0022D520(void) {
+void MiniGameDrawMarks(void) {
     s32 i;
 
     for (i = 0; i < 5; i++) {
-        MiniGameQuadDraw(&D_0023B398[i]);
+        MiniGameQuadDraw(&gMiniGameQuads[i]);
     }
-    if (D_0023B382 != 0) {
-        if (D_249810.first > 0) {
-            D_0023B398[9].x = 177.0f;
-            D_0023B398[9].y = 340.0f;
-            MiniGameQuadDraw(&D_0023B398[9]);
+    if (gMiniGameLevel != 0) {
+        if (gMiniGameWins.first > 0) {
+            gMiniGameQuads[9].x = 177.0f;
+            gMiniGameQuads[9].y = 340.0f;
+            MiniGameQuadDraw(&gMiniGameQuads[9]);
         }
-        if (D_249810.first >= 2) {
-            D_0023B398[9].x = 209.0f;
-            MiniGameQuadDraw(&D_0023B398[9]);
+        if (gMiniGameWins.first >= 2) {
+            gMiniGameQuads[9].x = 209.0f;
+            MiniGameQuadDraw(&gMiniGameQuads[9]);
         }
     }
-    if (D_249810.second > 0) {
-        D_0023B398[9].x = 177.0f;
-        D_0023B398[9].y = 40.0f;
-        MiniGameQuadDraw(&D_0023B398[9]);
+    if (gMiniGameWins.second > 0) {
+        gMiniGameQuads[9].x = 177.0f;
+        gMiniGameQuads[9].y = 40.0f;
+        MiniGameQuadDraw(&gMiniGameQuads[9]);
     }
-    if (D_249810.second >= 2) {
-        D_0023B398[9].x = 209.0f;
-        MiniGameQuadDraw(&D_0023B398[9]);
+    if (gMiniGameWins.second >= 2) {
+        gMiniGameQuads[9].x = 209.0f;
+        MiniGameQuadDraw(&gMiniGameQuads[9]);
     }
 }

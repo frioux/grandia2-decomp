@@ -44,9 +44,9 @@ typedef struct {
 #define Sin ((f32 (*)(s32)) * (s32 *)njSinSlot)
 #define Cos ((f32 (*)(s32)) * (s32 *)njCosSlot)
 
-extern s32 D_001661AC;
+extern s32 btlCameraFacingYaw;
 
-void func_00150140(View *view, Track *track) {
+void BtlCamProcCircleBehind(View *view, Track *track) {
     Vec spot;
     f32 t;
     f32 ease;
@@ -78,15 +78,15 @@ void func_00150140(View *view, Track *track) {
         view->size = 320.0f * blend + view->zoom * wave;
         wave = (Cos((s32)(t * 24576.0f)) + Cos(0x2000)) / (Cos(0x2000) + 1.0f);
         blend = 1.0f - wave;
-        if (D_001661AC & 1) {
-            view->lean = view->pitch + (((D_001661AC - view->pitch) & 0xFFFF) * blend);
+        if (btlCameraFacingYaw & 1) {
+            view->lean = view->pitch + (((btlCameraFacingYaw - view->pitch) & 0xFFFF) * blend);
         } else {
-            view->lean = view->pitch - (((view->pitch - D_001661AC) & 0xFFFF) * blend);
+            view->lean = view->pitch - (((view->pitch - btlCameraFacingYaw) & 0xFFFF) * blend);
         }
         if (t >= 1.0f) {
             track->done++;
         }
-    } else if (D_001661AC & 1) {
+    } else if (btlCameraFacingYaw & 1) {
         view->lean += 8;
     } else {
         view->lean -= 8;

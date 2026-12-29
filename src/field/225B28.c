@@ -4,7 +4,7 @@ extern void FieldReadFree(s32);
 extern s32 FieldReadState(s32);
 extern s32 FieldReadData(s32);
 extern s32 FieldReadSectors(s32);
-extern s32 FieldReadStart(s32, s32, s32 *);
+extern u8 FieldReadStart(s32, s32, s32 *);
 extern void FieldHeapFree(s32);
 extern void func_00225C00(s32);
 extern s32 D_0023B2B0;

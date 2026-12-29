@@ -47,7 +47,7 @@ typedef struct  {
     u16 unk42;
 } S233D00;
 extern void NoteLogAdd(s32, s32);
-extern void func_00233A88(u32);
+extern void TexMapIdAdd(u32);
 extern void TexEntryClear(void *);
 
 s32 TexEntryLoad(void *data) {
@@ -133,13 +133,13 @@ s32 TexChunksLoadFree(u8 *p, s32 size) {
         buf = p;
         if (((S234188 *) buf)->tag == 0x58494247) {
             TexEntryLoad(p);
-            func_00233A88(((S234188 *) p)->data);
+            TexMapIdAdd(((S234188 *) p)->data);
         }
         new_var = &buf;
         if (((S234188 *) p)->tag == 0x4332364C) {
             buf = (void *) memAlloc(((S234188 *) p)->data);
             (*new_var2)(*new_var, p + 0xC);
-            func_00233A88(((S234188 *) (*new_var))->data);
+            TexMapIdAdd(((S234188 *) (*new_var))->data);
             TexEntryLoad(*new_var);
             memFree(*new_var);
         }

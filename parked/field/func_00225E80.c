@@ -14,7 +14,7 @@ extern s32 D_0023B290;
 extern void MtxSinCos();
 extern s32 FogIsOn();
 
-void func_00225E80(void) {
+void FldSkyDraw(void) {
     u8 sp[32];
     f32 sp4;
     f32 sp8;

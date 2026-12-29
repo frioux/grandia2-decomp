@@ -33,7 +33,7 @@ typedef union {
 } FLO_union_type;
 extern fp_number_type __thenan_sf;
 
-FLO_type D_0100F510(fp_number_type *src);
+FLO_type __pack_f_m100(fp_number_type *src);
 void __unpack_f(FLO_union_type *src, fp_number_type *dst);
 int __fpcmp_parts_f(fp_number_type *a, fp_number_type *b);
 
@@ -52,7 +52,7 @@ int __fpcmp_parts_f(fp_number_type *a, fp_number_type *b);
 
 
 
-FLO_type func_0100FE68(SItype arg_a) {
+FLO_type __floatsisf_m100(SItype arg_a) {
         fp_number_type in;
         in.class = CLASS_NUMBER;
         in.sign = arg_a < 0;
@@ -73,7 +73,7 @@ FLO_type func_0100FE68(SItype arg_a) {
                         in.normal_exp -= 1;
                 }
         }
-        return D_0100F510(&in);
+        return __pack_f_m100(&in);
 }
 
 

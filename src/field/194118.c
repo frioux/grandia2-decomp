@@ -8,7 +8,7 @@ void MsgHighlightClear(void) {
 }
 
 extern u8 gMsgBoxKind; /* kind of the open box */
-extern u8 D_00236E0A; /* box kind the request asked for */
+extern u8 gMsgForcedBox; /* box kind the request asked for */
 extern s16 gMsgAutoCloseTimer;
 
 /* Opens the text window over the given cells; 1 if it is already open. */
@@ -36,7 +36,7 @@ s32 MsgWindowOpen(u8 left, u8 top, u8 right, u8 bottom, u8 *text) {
     gWin.line = 0;
     gWin.timer = 0;
     gWin.choice = 0;
-    if (D_00236E0A >= 5) {
+    if (gMsgForcedBox >= 5) {
         gWin.text = text + 2;
     } else {
         gWin.text = text;

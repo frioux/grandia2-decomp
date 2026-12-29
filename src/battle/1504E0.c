@@ -57,37 +57,37 @@ typedef struct  {
     f32 z;
 } View;
 extern Actor btlUnits[];
-extern s32 D_00164ACC;
+extern s32 btlEnemiesLeft;
 extern s32 btlPhase;
 extern s32 btlActingUnit;
-extern s32 D_00161884;
+extern s32 btlAbortStatus;
 extern View btlCameraShot;
-extern s32 D_0016B978[];
-extern u8 D_0016B9C8[][0x28];
-extern void func_0010C1B0(Actor *);
-extern void func_0011A370(Actor *);
+extern s32 btlEscapeVoices[];
+extern u8 btlEscapeMessages[][0x28];
+extern void BtlUnitTurnToTarget(Actor *);
+extern void BtlSchedActStart(Actor *);
 extern void CameraStart(s32, s32, Actor *, void (*)());
-extern void func_00150AA0(void);
+extern void BtlCamProcHold(void);
 extern void SoundSetVolume(s32, s32, s32);
 extern void MessageShow(u8 *, s32, s32);
 extern void MessageClose(void);
-extern void func_0011A2C8(Actor *, s32);
+extern void BtlUnitSetState(Actor *, s32);
 extern void VoicePlayStream(s32);
 extern void VoicePlayStored(void);
 extern void BtlUnitMoveToward(Actor *, f32 *, s32, f32, f32);
-extern void func_0012F5B8(s32);
-extern void func_001332E0(s32);
-extern void func_00117848(s32, s32, s32, s32);
+extern void FxTraceStopAll(s32);
+extern void IpGaugeSetShown(s32);
+extern void BtlFadeStart(s32, s32, s32, s32);
 
-void func_001504E0(Actor *actor) {
+void ActionPartyEscape(Actor *actor) {
     ActorData *data = actor->data;
     u8 status[4];
     s32 i;
     switch (actor->step) {
         case 0:
-            if (D_00164ACC <= 0) {
+            if (btlEnemiesLeft <= 0) {
             actor->goal = actor->position;
-            func_0011A2C8(actor, 0x83);
+            BtlUnitSetState(actor, 0x83);
         } else {
             if (actor->sub == 0) {
                 actor->rate = 0.0055555557f;
@@ -97,14 +97,14 @@ void func_001504E0(Actor *actor) {
                 if ((actor->frame == actor->last) && (actor->motion == data->start)) {
                 SET_MOTION(actor, data->wait, data->waitArg, 0.0f);
             }
-            func_0010C1B0(actor);
+            BtlUnitTurnToTarget(actor);
             if (actor->charge <= 0.0f) {
                 actor->rate = 0.0f;
                 actor->charge = 0.0f;
-                func_0011A370(actor);
-                CameraStart(0, 0, actor, func_00150AA0);
+                BtlSchedActStart(actor);
+                CameraStart(0, 0, actor, BtlCamProcHold);
                 SoundSetVolume(0x7E, 0xE0, 0xE6);
-                MessageShow(D_0016B9C8[data->record], 0x28, 0xB4);
+                MessageShow(btlEscapeMessages[data->record], 0x28, 0xB4);
                 btlPhase = 0x82;
                 actor->step++;
                 actor->sub = 0;
@@ -114,11 +114,11 @@ void func_001504E0(Actor *actor) {
         case 1:
             switch (actor->sub) {
             case 0:
-                VoicePlayStream(D_0016B978[data->record - 1]);
+                VoicePlayStream(btlEscapeVoices[data->record - 1]);
                 actor->timer = 0;
                 actor->sub++;
             case 1:
-                func_0010C1B0(actor);
+                BtlUnitTurnToTarget(actor);
                 ((s32 (*)(s32, s32 *)) (*((s32 *) 0x10222C)))(0x7D, status);
                 if (((u32) (status[0] - 1)) < 2) {
                 actor->sub = 0;
@@ -143,26 +143,26 @@ void func_001504E0(Actor *actor) {
                 Actor *other = btlUnits;
                 for (i = 3; i >= 0; i--) {
                     if ((other->state >= 0x40) && (other != actor)) {
-                        func_0011A2C8(other, 0x89);
+                        BtlUnitSetState(other, 0x89);
                         other->speed = 0.5f;
                         other->flags |= 8;
                         other->alpha = 1.0f;
                         other->nextEvents = 0;
                         other->events = 0;
-                        func_0012F5B8(other->index);
+                        FxTraceStopAll(other->index);
                     }
                     other++;
                 }
-                func_001332E0(0);
+                IpGaugeSetShown(0);
             } else
                 if (actor->timer == 0x3C) {
-                func_00117848(1, 0, 0xFF000000, 0x78);
+                BtlFadeStart(1, 0, 0xFF000000, 0x78);
             } else
                 if (actor->timer == 0xD2) {
                 MessageClose();
             } else
                 if (actor->timer == 0xDC) {
-                D_00161884 = 1;
+                btlAbortStatus = 1;
             }
                 break;
         }

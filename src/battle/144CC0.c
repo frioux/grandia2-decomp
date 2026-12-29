@@ -5,29 +5,29 @@
  * once it is in, else 0. A buffer of 0 allocates one. */
 extern void *btlReadFile; /* the stream, while a read runs */
 extern void *btlReadBuffer;
-extern s32 D_00161884;
-extern s32 D_00170428; /* sectors */
-extern s32 D_00170448; /* calls to wait before trying again */
+extern s32 btlAbortStatus;
+extern s32 btlReadSectors; /* sectors */
+extern s32 btlReadRetryWait; /* calls to wait before trying again */
 extern void func_00144880(void);
-extern void *func_0010F410(s32 size);
+extern void *BattleAlloc(s32 size);
 
 void *ArchiveReadAsync(s32 archive, s32 entry, void *buffer) {
     s32 status;
 
-    if (D_00161884 >= 0) {
+    if (btlAbortStatus >= 0) {
         if (btlReadFile == 0) {
             btlReadFile = (*(void *(**)(s32, s32))afsOpenSlot)(archive, entry);
-            D_00170428 = 0;
-        } else if (D_00170428 <= 0) {
-            D_00170428 = afsGetSectors(btlReadFile);
-            if (D_00170428 > 0) {
+            btlReadSectors = 0;
+        } else if (btlReadSectors <= 0) {
+            btlReadSectors = afsGetSectors(btlReadFile);
+            if (btlReadSectors > 0) {
                 if (buffer == 0) {
-                    buffer = btlReadBuffer = func_0010F410(D_00170428 << 11);
+                    buffer = btlReadBuffer = BattleAlloc(btlReadSectors << 11);
                 }
-                afsRead(btlReadFile, D_00170428, buffer);
+                afsRead(btlReadFile, btlReadSectors, buffer);
             }
-        } else if (D_00170448 > 0) {
-            D_00170448--;
+        } else if (btlReadRetryWait > 0) {
+            btlReadRetryWait--;
             return 0;
         } else {
             status = afsGetState(btlReadFile);
@@ -41,9 +41,9 @@ void *ArchiveReadAsync(s32 archive, s32 entry, void *buffer) {
                     return buffer;
                 }
                 func_00144880();
-                if (D_00161884 >= 0) {
-                    afsRead(btlReadFile, D_00170428, buffer);
-                    D_00170448 = 10;
+                if (btlAbortStatus >= 0) {
+                    afsRead(btlReadFile, btlReadSectors, buffer);
+                    btlReadRetryWait = 10;
                 }
             }
         }

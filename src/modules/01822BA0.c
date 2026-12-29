@@ -6,7 +6,7 @@
 typedef struct { s32 w[3]; } Block12;
 
 extern u8 btlUnitsPtr[];
-extern u8 D_00108374[];
+extern u8 btlAbortStatusPtr[];
 extern s32 func_01823370(s32);
 extern s32 func_01823538(s32);
 
@@ -23,13 +23,13 @@ void func_01822BA0(s32 a0) {
     case 0:
         switch (M(s32, a0, 0x54)) {
         case 0:
-            if (!(func_00158A78(a0))) return;
-            M(s32, a0, 0x118) = func_0010F410(16);
+            if (!(BtlEnemyMoveBegin(a0))) return;
+            M(s32, a0, 0x118) = BattleAlloc(16);
             v4 = M(s32, a0, 0x118);
             M(s32, v4, 0xc) = 1;
             M(s32, a0, 0x54)++;
         case 1:
-            func_0010C1B0(a0);
+            BtlUnitTurnToTarget(a0);
             func_01823370(a0);
             if (!(M(s32, v4, 0xc))) {
                 M(s32, a0, 0x50)++;
@@ -43,7 +43,7 @@ void func_01822BA0(s32 a0) {
         case 0:
             v10 = M(s32, a0, 0x30);
             M(s32, a0, 0x30) = M(s32, v4, 0x8);
-            v14 = func_0010C130(a0, 3, 0);
+            v14 = BtlMotionKeyTime(a0, 3, 0);
             M(s32, a0, 0x30) = v10;
             EffectLoad(M(s32, a0, 0x78), a0, v14);
             if (M(s32, a0, 0x58) != *(s32 *)a0) {
@@ -68,7 +68,7 @@ void func_01822BA0(s32 a0) {
             M(s32, a0, 0x54)++;
         case 1:
             if (KeyListFind(a0, 3, 0)) {
-                func_0015E058();
+                EffectAdvanceStep();
                 M(s32, a0, 0x54)++;
             }
             break;
@@ -79,7 +79,7 @@ void func_01822BA0(s32 a0) {
     case 4:
         if (M(s32, M(s32, a0, 0x11c), 0x110) >= 4) {
             SoundSetVolume(126, 0, 230);
-            (*(s32 (**)(s32, s32, s32, s32))func_00117848Slot)(1, 0, -0x1000000, 120);
+            (*(s32 (**)(s32, s32, s32, s32))BtlFadeStartSlot)(1, 0, -0x1000000, 120);
             M(s32, a0, 0x4c) = 0;
             M(s32, a0, 0x50)++;
             M(s32, a0, 0x54) = 0;
@@ -92,8 +92,8 @@ void func_01822BA0(s32 a0) {
             M(s32, a0, 0xc0) = 1;
             M(f32, a0, 0xc8) = (((f32)(((struct { u8 pad[0x104]; struct { s16 a; u8 p[58]; } e[1]; } *)v8)->e[M(s32, a0, 0x74)].a)) * 0.0001f);
             M(Block12, a0, 140) = M(Block12, a0, 128);
-            func_0011A2C8(a0, 128);
-            func_0011A400(*(s32 *)a0);
+            BtlUnitSetState(a0, 128);
+            BtlSchedActFinish(*(s32 *)a0);
             SoundSetVolume(126, 255, 245);
             func_01823538(a0);
         }
@@ -106,7 +106,7 @@ void func_01822BA0(s32 a0) {
             M(f32, a0, 0x38) = M(f32, a0, 0x40) = 0.0f;
             M(f32, a0, 0x44) = (((f32)((u32)(M(s32, M(s32, a0, 0x28), 0x4)))) - 1.0f);
             func_01823538(a0);
-            *(s32 *)(*(s32 *)D_00108374) = 1;
+            *(s32 *)(*(s32 *)btlAbortStatusPtr) = 1;
             M(s32, a0, 0x50)++;
             M(s32, a0, 0x54) = 0;
         }

@@ -30,13 +30,13 @@ extern void *gFldRainDrops;
 extern void *gFldRainDropFlags;
 extern void *gFldRainSplashes;
 extern s32 gFldRainDropCount;
-extern f32 D_0023B1A4;
+extern f32 gFldRainSpawnHeight;
 extern f32 D_0023B1A8;
-extern f32 D_0023B1AC;
+extern f32 gFldRainSpread;
 extern f32 D_0023B1B0;
 extern f32 D_0023B1B8[3];
 extern f32 D_0023B1C4;
-extern s32 D_0023B1C8;
+extern s32 gFldRainSplashCount;
 extern f32 D_0023B1CC;
 extern s32 D_0023B1F0;
 extern void *FieldHeapAlloc(s32);
@@ -88,15 +88,15 @@ void FldRainStart(S2226B0 *obj) {
     }
     gFldRainDropCount = count;
     D_0023B1B8[0] = obj->x;
-    D_0023B1A4 = obj->top;
+    gFldRainSpawnHeight = obj->top;
     D_0023B1B8[1] = obj->spacing;
     do {
         D_0023B1A8 = obj->bottom;
     }
     while (0);
-    D_0023B1AC = obj->unkC;
+    gFldRainSpread = obj->unkC;
     D_0023B1B8[2] = obj->z;
-    D_0023B1C8 = drops;
+    gFldRainSplashCount = drops;
     do {
         D_0023B1B0 = obj->density;
     }

@@ -44,13 +44,13 @@ typedef struct {
     u16 frame;
 } RowPos;
 
-extern s8 *D_0023A380;
-extern SkillInfo *D_0023A37C;
-extern NJS_TEXANIM D_00237A60[];
+extern s8 *gMemberSkillTable;
+extern SkillInfo *gSkillTable;
+extern NJS_TEXANIM gMenuItemNameAnim[];
 extern NJS_TEXLIST gMenuTexList;
 extern NJS_TEXLIST gMenuTextTexList;
 extern NJS_TEXANIM D_00241FA8[];
-extern NJS_TEXANIM D_002414A8[];
+extern NJS_TEXANIM gMenuSmallLabelAnim[];
 extern NJS_TEXANIM gMenuDigitAnim[];
 extern u16 gMenuPage;
 extern s32 ScriptVarCompare(u8 width, u16 offset, u32 value, u8 op);
@@ -79,16 +79,16 @@ inline static void SetSpriteAt(NJS_SPRITE *sprite, f32 x, f32 y, NJS_TEXLIST *tl
     sprite->tanim = tanim;
 }
 
-void func_001BA488(RowPos *pos, s32 member, s32 slot) {
+void MenuDrawMemberSkillRow(RowPos *pos, s32 member, s32 slot) {
     NJS_SPRITE sprite;
     Number number;
     Skill *set;
     Skill *skill;
     SkillInfo *info;
     s32 i;
-    set = (Skill *) D_0023A380;
+    set = (Skill *) gMemberSkillTable;
     set = (Skill *) (((s8 *) set) + ((member * 24) + 0x18));
-    info = D_0023A37C;
+    info = gSkillTable;
     number.padding = 1;
     number.wide = 1;
     number.pri = -16.0f;
@@ -108,8 +108,8 @@ void func_001BA488(RowPos *pos, s32 member, s32 slot) {
     sprite.p.z = 0.0f;
     sprite.p.x = pos->x + 24.0f;
     sprite.sx = 1.0f;
-    sprite.tanim = D_00237A60;
-    D_00237A60[1].texid = pos->frame;
+    sprite.tanim = gMenuItemNameAnim;
+    gMenuItemNameAnim[1].texid = pos->frame;
     sprite.p.y = pos->y;
     DrawSprite2D(&sprite, 1, -16.0f, 0x22);
     sprite.tlist = &gMenuTexList;
@@ -117,7 +117,7 @@ void func_001BA488(RowPos *pos, s32 member, s32 slot) {
     sprite.tanim = D_00241FA8;
     sprite.p.y = pos->y;
     DrawSprite2D(&sprite, info->icon, -16.0f, 0x22);
-    sprite.tanim = D_002414A8;
+    sprite.tanim = gMenuSmallLabelAnim;
     if (skill->level != 0) {
         sprite.p.x = pos->x + 24.0f;
         sprite.p.y = pos->y + 24.0f;

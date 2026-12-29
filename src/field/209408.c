@@ -32,7 +32,7 @@ extern Lists *gMdlPool;
 extern void FieldFatalError(s32);
 
 /* takes the next free entry; 0xA and 0xB are the errors for a full list */
-void *func_00209408(void) {
+void *MdlPoolAllocPart(void) {
     SmallList *list = gMdlPool->small;
     s32 index = list->count;
     s32 next = index + 1;
@@ -44,7 +44,7 @@ void *func_00209408(void) {
     return &list->entries[index];
 }
 
-void *func_00209478(void) {
+void *MdlPoolAllocModel(void) {
     LargeList *list = gMdlPool->large;
     s32 index = list->count;
     s32 next = index + 1;

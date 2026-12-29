@@ -1,6 +1,6 @@
 #include "common.h"
 
-u32 func_0015F8C8(u8 *p, s32 offset) {
+u32 UtilReadU32LE(u8 *p, s32 offset) {
     u32 value = 0;
 
     if (p != 0) {

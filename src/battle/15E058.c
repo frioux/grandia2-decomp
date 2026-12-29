@@ -3,6 +3,6 @@
 
 extern s32 btlEffects[];
 
-void func_0015E058(void) {
+void EffectAdvanceStep(void) {
     btlEffects[2]++;
 }

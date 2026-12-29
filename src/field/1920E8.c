@@ -21,7 +21,7 @@ void ScriptVarAdd(u8 width, u16 offset, u32 value) {
     }
 }
 
-extern u8 D_00236DFD; /* result of the script's condition */
+extern u8 gEvtScnrCondition; /* result of the script's condition */
 
 u8 *EvtScnrReadU16(u8 *p, u16 *value);
 u8 *EvtScnrReadU32(u8 *p, u32 *value);
@@ -61,8 +61,8 @@ u8 *EvtScnrOpVar(u8 *p, s8 width) {
         ScriptVarAdd(width, offset, value);
         break;
     default:
-        if (D_00236DFD == 1) {
-            D_00236DFD = ScriptVarCompare(width, offset, value, op - 2);
+        if (gEvtScnrCondition == 1) {
+            gEvtScnrCondition = ScriptVarCompare(width, offset, value, op - 2);
         }
         break;
     }

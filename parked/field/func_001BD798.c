@@ -56,11 +56,11 @@ inline static void InitPoly(NJS_POINT2COL *poly, void *p, void *col, void *tex) 
     poly->num = 4;
 }
 extern NJS_TEXANIM D_00240F80;
-extern Panel D_00237978[];
+extern Panel gMenuMemberPanels[];
 extern NJS_TEXLIST msgFaceTexList;
 extern NJS_TEXLIST gMenuTexList;
 extern NJS_TEXANIM gMenuDigitAnim[];
-extern NJS_TEXANIM D_00241E68[];
+extern NJS_TEXANIM gMenuElementIconAnim[];
 extern s32 gMenuMemberCount;
 extern s32 gMenuMembers[];
 extern Chara *gMembers;
@@ -68,11 +68,11 @@ extern Party *gMenuPartyChanges;
 extern volatile s32 gMenuFrame;
 extern s32 EvtScnrFlagGet(s32 flag);
 extern u32 ColorFromHue(f32 hue);
-extern void func_001BC248(Gradient *gradient);
+extern void MenuDrawGradientBox(Gradient *gradient);
 extern void MenuDrawNumber(s32 value, f32 pri, NJS_SPRITE *sprite, s32 arg2, u8 digits);
 extern void MemberRecalcStats(Chara *chara, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 
-void func_001BD798(void) {
+void MenuDrawMemberPanels(void) {
     Chara chara;
     NJS_SPRITE sprite;
     NJS_TEXANIM anim = D_00240F80;
@@ -88,7 +88,7 @@ void func_001BD798(void) {
     s32 member;
     Record *record;
     InitPoly(&poly, points, colors, tex);
-    panel = D_00237978;
+    panel = gMenuMemberPanels;
     material.b = (material.g = (material.r = (material.a = 1.0f)));
     (*(void (**)(Argb *))njSetConstantMaterialSlot)(&material);
     sprite.tlist = &gMenuTexList;
@@ -123,7 +123,7 @@ void func_001BD798(void) {
             gradient.color[1] = ColorFromHue((((gMenuFrame + (1 * 0x20)) % 2) * 0.5f) * 65536.0f) & 0x80FFFFFF;
             gradient.color[2] = ColorFromHue((((gMenuFrame + (2 * 0x20)) % 2) * 0.5f) * 65536.0f) & 0x80FFFFFF;
             gradient.color[3] = ColorFromHue((((gMenuFrame + (3 * 0x20)) % 2) * 0.5f) * 65536.0f) & 0x80FFFFFF;
-            func_001BC248(&gradient);
+            MenuDrawGradientBox(&gradient);
             record->flash--;
         }
         sprite.p.x = panel->x + 64.0f;
@@ -146,7 +146,7 @@ void func_001BD798(void) {
         sprite.p.x = panel->x + 4.0f;
         sprite.p.y = panel->y + 72.0f;
         sprite.tlist = &gMenuTexList;
-        sprite.tanim = D_00241E68;
+        sprite.tanim = gMenuElementIconAnim;
         if (chara.status & 0x80) {
             sprite.p.x += 24.0f;
             DrawSprite2D(&sprite, 7, -16.0f, 0x22);

@@ -36,7 +36,7 @@ typedef struct {
     } slots[6];
 } Row;
 
-extern Windows D_00240238;
+extern Windows gMenuSkillWindowPlaces;
 extern s32 gMenuState[];
 extern s32 gMenuMemberCount;
 extern s32 gMenuMembers[];
@@ -44,13 +44,13 @@ extern s32 gMenuMemberStates[];
 extern u32 gMenuRedrawFlags;
 extern s32 gMenuFrame;
 extern Member *gMembers;
-extern Row *D_0023A380;
+extern Row *gMemberSkillTable;
 extern Screen *gMovingWindows;
 extern u16 gMenuPage;
 extern NJS_TEXANIM D_00237B80[];
-extern NJS_TEXANIM D_00237FC0[];
+extern NJS_TEXANIM gMenuMemberLabelAnim[];
 extern NJS_TEXANIM gMenuDigitAnim[];
-extern NJS_TEXANIM D_00241D60[];
+extern NJS_TEXANIM gMenuMemberMarkAnim[];
 extern NJS_TEXANIM gMenuArrowAnim[];
 extern NJS_TEXLIST gMenuTexList;
 extern void MenuDrawSlotSkillHelp(s16 id, s32 index);
@@ -60,8 +60,8 @@ extern void MenuDrawMemberFace(SpellPlace *place, s32 state, s32 member, s32 lev
 extern void MenuDrawMemberLevel(s32 member, f32 x, f32 y);
 extern void MenuDrawMemberAilments(Member *member, f32 x, f32 y);
 extern void MenuDrawItemIconName(s32 item, s32 count, f32 x, f32 y);
-extern void func_001BA488(SpellPlace *place, s32 member, s32 slot);
-extern void func_001BAE50(SpellPlace *place, s32 egg, s32 index, s32 member);
+extern void MenuDrawMemberSkillRow(SpellPlace *place, s32 member, s32 slot);
+extern void MenuDrawBookSkillRow(SpellPlace *place, s32 egg, s32 index, s32 member);
 extern void MenuDrawTextCell(NJS_TEXANIM *tanim, s32 n, f32 x, f32 y);
 extern void MenuDrawCell(NJS_TEXANIM *tanim, s32 n, f32 x, f32 y);
 extern void MenuDrawScreenIcon(s32 n, f32 x, f32 y);
@@ -73,7 +73,7 @@ void MenuSkillDrawPage(void) {
     Member *m2;
     NJS_SPRITE sprite;
     s32 state2;
-    Windows windows = D_00240238;
+    Windows windows = gMenuSkillWindowPlaces;
     SpellPlace place;
     s32 who;
     s32 other;
@@ -107,8 +107,8 @@ void MenuSkillDrawPage(void) {
             MenuDrawTextCell(D_00237B80, 1, windows.window[0].x + 48.0f, (windows.window[0].y - 48.0f) - 4.0f);
             MenuDrawTextCell(D_00237B80, 2, windows.window[0].x + 24.0f, windows.window[0].y);
             MenuDrawCell(gMenuArrowAnim, 2, (who * 148.0f) + 40.0f, 120.0f - __builtin_fabsf((gMenuFrame % 24) - 12.0f));
-            MenuDrawCell(D_00241D60, state, screen->members.window.x, screen->members.window.y - 48.0f);
-            MenuDrawCell(D_00237FC0, state, screen->members.window.x + 32.0f, screen->members.window.y - 48.0f);
+            MenuDrawCell(gMenuMemberMarkAnim, state, screen->members.window.x, screen->members.window.y - 48.0f);
+            MenuDrawCell(gMenuMemberLabelAnim, state, screen->members.window.x + 32.0f, screen->members.window.y - 48.0f);
             MenuDrawMemberLevel(id, screen->members.window.x + 24.0f, screen->members.window.y);
             MenuDrawMemberAilments(m, screen->members.window.x + 24.0f, screen->members.window.y + 72.0f);
             break;
@@ -147,13 +147,13 @@ void MenuSkillDrawPage(void) {
             for (i = 0; i < 6; i++) {
                 place.name = i + 3;
                 place.y = ((screen->list.window.y + 48.0f) + (i * 40.0f)) - 4.0f;
-                func_001BAE50(&place, m->egg, (((row - 6) / 6) * 6) + i, id);
+                MenuDrawBookSkillRow(&place, m->egg, (((row - 6) / 6) * 6) + i, id);
             }
         } else {
             for (i = 0; i < 6; i++) {
                 place.name = i + 3;
                 place.y = ((screen->list.window.y + 48.0f) + (i * 40.0f)) - 4.0f;
-                func_001BA488(&place, id, i);
+                MenuDrawMemberSkillRow(&place, id, i);
             }
         }
             MenuDrawHighlightBar(screen->list.window.width, 0x28, screen->list.window.x, ((screen->list.window.y + 48.0f) + ((row % 6) * 40.0f)) - 4.0f);
@@ -168,7 +168,7 @@ void MenuSkillDrawPage(void) {
         }
             MenuDrawDescriptionText();
             if (gMenuRedrawFlags & 0x40) {
-            Row *entry = &D_0023A380[id + 1];
+            Row *entry = &gMemberSkillTable[id + 1];
             gMenuRedrawFlags &= ~0x40;
             if (row >= 6) {
                 MenuDrawSlotSkillHelp(m->egg, row - 6);
@@ -182,14 +182,14 @@ void MenuSkillDrawPage(void) {
             break;
         case 0x1110:
         case 0x1120:
-            MenuDrawCell(D_00241D60, state, windows.window[4].x, windows.window[4].y - 48.0f);
-            MenuDrawCell(D_00237FC0, state, windows.window[4].x + 32.0f, windows.window[4].y - 48.0f);
+            MenuDrawCell(gMenuMemberMarkAnim, state, windows.window[4].x, windows.window[4].y - 48.0f);
+            MenuDrawCell(gMenuMemberLabelAnim, state, windows.window[4].x + 32.0f, windows.window[4].y - 48.0f);
             place.x = windows.window[4].x;
             place.y = windows.window[4].y;
             place.name = 2;
-            func_001BAE50(&place, m->egg, row - 6, id);
-            MenuDrawCell(D_00241D60, state2, screen->members.window.x, screen->members.window.y - 48.0f);
-            MenuDrawCell(D_00237FC0, state2, screen->members.window.x + 32.0f, screen->members.window.y - 48.0f);
+            MenuDrawBookSkillRow(&place, m->egg, row - 6, id);
+            MenuDrawCell(gMenuMemberMarkAnim, state2, screen->members.window.x, screen->members.window.y - 48.0f);
+            MenuDrawCell(gMenuMemberLabelAnim, state2, screen->members.window.x + 32.0f, screen->members.window.y - 48.0f);
             MenuDrawMemberLevel(id2, screen->members.window.x + 24.0f, screen->members.window.y);
             MenuDrawMemberAilments(m2, screen->members.window.x + 24.0f, screen->members.window.y + 72.0f);
             MenuDrawCell(gMenuArrowAnim, 2, (other * 148.0f) + 40.0f, 120.0f - __builtin_fabsf((gMenuFrame % 24) - 12.0f));

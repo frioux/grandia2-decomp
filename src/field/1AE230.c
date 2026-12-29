@@ -49,27 +49,27 @@ typedef struct {
     u8 pad18[0x54];
 } Entry;
 
-extern const Layout D_00240238;
+extern const Layout gMenuSkillWindowPlaces;
 extern s32 gMenuState[];
 extern s32 gMenuMembers[];
 extern MovingWindow *gMovingWindows;
 extern u16 gMenuPage;
 extern Member *gMembers;
-extern Item *mapModelTable;
-extern Set *D_0023A374;
-extern Entry *D_0023A37C;
-extern Row *D_0023A380;
+extern Item *gItemTable;
+extern Set *gSkillBookTable;
+extern Entry *gSkillTable;
+extern Row *gMemberSkillTable;
 
 #define sysMemcpy (*(void *(**)(void *, void *, s32))memcpySlot)
 
 void MenuDrawHelpWindow(void);
 void MenuDrawWindow(MenuWindow *window, s32 style);
 void MenuMovingWindowDrawDivider(MovingWindow *window, s32 style);
-void func_001BBBC8(s32 n, f32 x, f32 y);
+void MenuDrawSkillKindIcon(s32 n, f32 x, f32 y);
 s32 ScriptVarCompare(u8 width, u16 offset, u32 value, u8 op);
 
 void MenuSkillDrawWindows(void) {
-    Layout layout = D_00240238;
+    Layout layout = gMenuSkillWindowPlaces;
     MovingWindow moving;
     MovingWindow *panels = gMovingWindows;
     s32 index = gMenuState[0x1C / 4];
@@ -97,10 +97,10 @@ void MenuSkillDrawWindows(void) {
         break;
     }
     if (gMenuPage != 0x1000) {
-        Item *item = mapModelTable;
-        Set *set = D_0023A374;
-        Entry *entry = D_0023A37C;
-        Row *row = D_0023A380;
+        Item *item = gItemTable;
+        Set *set = gSkillBookTable;
+        Entry *entry = gSkillTable;
+        Row *row = gMemberSkillTable;
         u8 *base = (u8 *) item;
 
         if (member->item != 0 && index >= 6) {
@@ -115,14 +115,14 @@ void MenuSkillDrawWindows(void) {
                     total += set->skill[i].rank;
                 }
                 if (total >= set->skill[index - 6].limit) {
-                    func_001BBBC8(entry->name, 40.0f, 408.0f);
+                    MenuDrawSkillKindIcon(entry->name, 40.0f, 408.0f);
                 }
             }
         } else if (index < 6) {
             row += id + 1;
             entry += row->slot[index].entry;
             if (ScriptVarCompare(1, 8, row->slot[index].value, 3) != 0) {
-                func_001BBBC8(entry->name, 40.0f, 408.0f);
+                MenuDrawSkillKindIcon(entry->name, 40.0f, 408.0f);
             }
         }
     }

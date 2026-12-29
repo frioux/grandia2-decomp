@@ -58,20 +58,20 @@ typedef struct {
     u8 unk3E[0x12];
 } Kind;
 extern Sheet *D_00161B04;
-extern Kind *D_00161B00;
-extern Level *D_00161B08;
+extern Kind *btlChrParams;
+extern Level *gLevelTables;
 extern s32 btlStartMode;
 extern s32 gSpecialBattle;
-extern Sheet *func_0010F410(s32);
+extern Sheet *BattleAlloc(s32);
 
-void func_0014B378(Actor *actor, Member *member) {
+void PartySheetInit(Actor *actor, Member *member) {
     Sheet *sheet;
     Level *row;
     s32 i;
     s32 exp;
-    actor->speed = D_00161B00[member->id - 1].speed;
+    actor->speed = btlChrParams[member->id - 1].speed;
     if ((((u32)(gSpecialBattle - 0x65)) < 5) || (btlStartMode == 0)) {
-        sheet = func_0010F410(0x6C);
+        sheet = BattleAlloc(0x6C);
         member->sheet = sheet;
         if (((u32)(gSpecialBattle - 0x65)) < 5) {
             s32 n;
@@ -80,13 +80,13 @@ void func_0014B378(Actor *actor, Member *member) {
             if (gSpecialBattle >= 0x68) {
                 n++;
             }
-            actor->exp = D_00161B00[n].exp;
-            actor->bonus[0] = D_00161B00[n].gains[0];
-            actor->bonus[1] = D_00161B00[n].gains[1];
-            actor->bonus[2] = D_00161B00[n].gains[2];
-            actor->bonus[3] = D_00161B00[n].gains[3];
-            actor->bonus[4] = D_00161B00[n].gains[4];
-            actor->bonus[5] = D_00161B00[n].gains[5];
+            actor->exp = btlChrParams[n].exp;
+            actor->bonus[0] = btlChrParams[n].gains[0];
+            actor->bonus[1] = btlChrParams[n].gains[1];
+            actor->bonus[2] = btlChrParams[n].gains[2];
+            actor->bonus[3] = btlChrParams[n].gains[3];
+            actor->bonus[4] = btlChrParams[n].gains[4];
+            actor->bonus[5] = btlChrParams[n].gains[5];
         }
         exp = actor->exp;
         sheet->level = 0;
@@ -101,13 +101,13 @@ void func_0014B378(Actor *actor, Member *member) {
         sheet->stats[3] = 0;
         sheet->stats[4] = 0;
         sheet->stats[5] = 0;
-        row = D_00161B08 + (member->id - 1) * 99;
+        row = gLevelTables + (member->id - 1) * 99;
         while (sheet->exp >= row->exp) {
             row++;
             sheet->level++;
         }
         sheet->next = row->exp - sheet->exp;
-        row = D_00161B08 + (member->id - 1) * 99;
+        row = gLevelTables + (member->id - 1) * 99;
         for (i = sheet->level; i > 0; i--) {
             sheet->hp += row->hp;
             sheet->mp += row->mp;

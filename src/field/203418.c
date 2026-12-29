@@ -48,16 +48,16 @@ typedef struct Desc {
     u16 last;
 } Desc;
 
-extern u32 D_00239538;
+extern u32 gFldTreasureNextPhase;
 extern u8 gFldTreasurePool[];
 
 void FldTreasureSetCount(s32);
 Item *FldTreasureGet(s16);
-s32 func_002033F8(s16);
+s32 ItemGetTreasureModel(s16);
 void *FldTreasureModelFindById(s32);
 s32 MdlPoolSelect(void *);
-Fig *func_00209950(void *);
-void func_0021CCF8(Turns *, u8 *, f32 *);
+Fig *ChrModelCreate(void *);
+void ModelCalcBounds(Turns *, u8 *, f32 *);
 
 /* Sets up what lies on the floor of a map from its descriptions. */
 void FldTreasurePlace(Desc *descs, s32 n) {
@@ -73,21 +73,21 @@ void FldTreasurePlace(Desc *descs, s32 n) {
         item->id = d->id;
         item->keep = 0;
         item->time = 0;
-        if (D_00239538 > 60) {
-            D_00239538 = 0;
+        if (gFldTreasureNextPhase > 60) {
+            gFldTreasureNextPhase = 0;
         }
         switch (d->type) {
             case 0:
                 item->kind = 0;
                 item->keep = 0;
-                item->time = D_00239538++;
-                id = func_002033F8(d->arg);
+                item->time = gFldTreasureNextPhase++;
+                id = ItemGetTreasureModel(d->arg);
                 model = FldTreasureModelFindById(id);
                 break;
             case 1:
                 item->kind = 0;
                 item->keep = 0;
-                item->time = D_00239538++;
+                item->time = gFldTreasureNextPhase++;
                 id = 0x35;
                 model = FldTreasureModelFindById(id);
                 break;
@@ -113,7 +113,7 @@ void FldTreasurePlace(Desc *descs, s32 n) {
                 item->keep = 0;
                 item->kind = 1;
                 id = 0x39;
-                item->time = D_00239538++;
+                item->time = gFldTreasureNextPhase++;
                 model = FldTreasureModelFindById(id);
                 break;
             case 6:
@@ -158,7 +158,7 @@ void FldTreasurePlace(Desc *descs, s32 n) {
         }
         MdlPoolSelect(gFldTreasurePool);
         item->state = 3;
-        fig = func_00209950(model);
+        fig = ChrModelCreate(model);
         fig->pos[0] = d->pos[0];
         item->model = fig;
         fig->pos[1] = d->pos[1];
@@ -173,7 +173,7 @@ void FldTreasurePlace(Desc *descs, s32 n) {
         }
         fig->turn = (s32) ((((double) d->turn) * 65536.0) / 360.0);
         fig->unk4 = 0;
-        func_0021CCF8(fig->turns, fig->unk54, &fig->size);
+        ModelCalcBounds(fig->turns, fig->unk54, &fig->size);
         if (item->kind < 2) {
             f32 size = item->model->size;
             if ((item->kind == 0) && (item->keep == 1)) {

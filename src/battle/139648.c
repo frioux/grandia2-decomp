@@ -30,10 +30,10 @@ typedef struct {
 extern Actor btlUnits[];
 extern s32 btlUnitMask;
 extern Targets *btlTargetMenu;
-extern s32 func_00159610(Actor *actor, s32 kind, s32 flags);
+extern s32 AiPickTarget(Actor *actor, s32 kind, s32 flags);
 
 /* Lists the units a command may be aimed at, from the left, and picks the first choice. */
-void func_00139648(s32 kind, s32 mode) {
+void TargetListBuild(s32 kind, s32 mode) {
     s32 *list;
     s32 first;
     s32 last;
@@ -71,7 +71,7 @@ void func_00139648(s32 kind, s32 mode) {
         Actor *unit;
 
         btlTargetMenu->count = 14;
-        btlTargetMenu->actor->target = func_00159610(btlTargetMenu->actor, 0, 0x1004);
+        btlTargetMenu->actor->target = AiPickTarget(btlTargetMenu->actor, 0, 0x1004);
         btlUnitMask = 0;
         for (first = kind == 15 ? 0 : 4, unit = &btlUnits[first]; first < 12; first++, unit++) {
             if (unit->state >= 0x40) {

@@ -4,7 +4,7 @@
 
 /* volatile in delay slots */
 
-s32 func_0027C578(u32 arg0) {
+s32 sceDmaPutStallAddr(u32 arg0) {
     s32 old = *(volatile s32 *)0x1000E060;
     if (arg0 != 0xFFFFFFFF) {
         *(volatile s32 *)0x1000E060 = arg0;

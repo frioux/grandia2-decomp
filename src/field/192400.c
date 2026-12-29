@@ -1,7 +1,7 @@
 #include "common.h"
 
 extern u8 *gSaveData;
-extern u8 D_00236DFD; /* the script's condition */
+extern u8 gEvtScnrCondition; /* the script's condition */
 
 u8 *EvtScnrReadU16(u8 *p, u16 *value);
 void EvtScnrFlagSet(s32 flag, s32 value); /* writes a game flag */
@@ -29,20 +29,20 @@ u8 *EvtScnrOpFlag(u8 *p) {
         EvtScnrFlagSet(flag, 1);
         break;
     case 2: /* condition and not flag */
-        if (D_00236DFD == 1) {
+        if (gEvtScnrCondition == 1) {
             if (EvtScnrFlagGet(flag)) {
-                D_00236DFD = 0;
+                gEvtScnrCondition = 0;
             } else {
-                D_00236DFD = 1;
+                gEvtScnrCondition = 1;
             }
         }
         break;
     case 3: /* condition and flag */
-        if (D_00236DFD == 1) {
+        if (gEvtScnrCondition == 1) {
             if (EvtScnrFlagGet(flag)) {
-                D_00236DFD = 1;
+                gEvtScnrCondition = 1;
             } else {
-                D_00236DFD = 0;
+                gEvtScnrCondition = 0;
             }
         }
         break;

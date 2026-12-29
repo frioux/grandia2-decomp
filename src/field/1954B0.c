@@ -2,7 +2,7 @@
 #include "field_msg.h"
 
 extern u8 gMsgBoxKind; /* kind of the open box */
-extern u8 D_00236E0A; /* box kind the request asked for */
+extern u8 gMsgForcedBox; /* box kind the request asked for */
 void MsgCursorSet(u8 kind, u16 x, u16 y);
 
 /* Sets up box kind 0x80. */
@@ -10,9 +10,9 @@ void MsgCodeWinNotice(void) {
     if (gMsgBoxKind != 2) {
         gWin.flags |= 0x2000;
         if (gMsg.id == 0xEF00) {
-            D_00236E0A = 6;
+            gMsgForcedBox = 6;
         } else {
-            D_00236E0A = 5;
+            gMsgForcedBox = 5;
         }
         MsgCursorSet(0, 0, 0);
     }
@@ -20,23 +20,24 @@ void MsgCodeWinNotice(void) {
 
 typedef struct {
     u8 pad0[0x22];
-    u8 unk22;
-} Unk23A358;
+    u8 shownFlags; /* every page end sets the low seven */
+} SavedMsgState;
 
-extern Unk23A358 *gSaveData;
+extern SavedMsgState *gSaveData;
 extern u8 gMsgBoxKind; /* kind of the open box */
 extern u8 gMsgFastForward; /* fast-forwarding */
 void MsgTextClear(u8 arg);
 void MsgArrowShow(u16 kind, u16 where);
 
+/* finishes a page: waits for the player, with the arrow where the box wants it */
 void MsgPageEnd(void) {
-    gSaveData->unk22 |= 0x7F;
+    gSaveData->shownFlags |= 0x7F;
     gWin.flags |= WIN_PAGE_DONE | WIN_CLOSING;
     if (gWin.flags & WIN_CHOICE) {
         MsgTextClear(0xFF);
         return;
     }
-    if (!(*(u32 *)&gWin & 0x30000000)) {
+    if (!(*(u32 *)&gWin & 0x30000000)) { /* flags 0x1000 and 0x2000, read as a word */
         if (gMsgBoxKind == 2) {
             gWin.rect[1] = 0x13;
             MsgArrowShow(1, 0);

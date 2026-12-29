@@ -13,6 +13,6 @@ void func_01441210(s32 a0) {
         return;
     }
     M(f32, a0, 0x33c) = (((1.0f - M(f32, a0, 0x338)) * 1.75f) + 0.25f);
-    func_00117C88(M(s32, a0, 0x2f8), 4, -4);
+    ModelTreeScrollUv(M(s32, a0, 0x2f8), 4, -4);
     M(s32, a0, 0x340)++;
 }

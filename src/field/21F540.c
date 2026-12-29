@@ -16,7 +16,7 @@ typedef struct {
 } S21F540;
 
 extern s32 *gFldBgList;
-extern void *D_00249508;
+extern void *gFldBgHeapBlock;
 extern S21F540 *FldBgGet(s32);
 extern void FieldHeapFree(void *);
 
@@ -52,12 +52,12 @@ void FldBgReset(void) {
         }
     }
     {
-        void *block = D_00249508;
+        void *block = gFldBgHeapBlock;
 
         *gFldBgList = 0;
         if (block != 0) {
             FieldHeapFree(block);
-            D_00249508 = 0;
+            gFldBgHeapBlock = 0;
         }
     }
 }

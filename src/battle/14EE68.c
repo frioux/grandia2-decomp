@@ -1,18 +1,18 @@
 #include "common.h"
 #include "btl_actor.h"
 
-extern s32 func_0010C1B0(Actor *);
-extern void func_00139318(Actor *);
+extern s32 BtlUnitTurnToTarget(Actor *);
+extern void BtlCmdMenuOpen(Actor *);
 
 /* An enemy's entrance: its third motion once, then the fourth over and over. */
-void func_0014EE68(Actor *actor) {
+void BtlChrStateCommand(Actor *actor) {
     EnemyData *data = actor->data;
 
     switch (actor->state) {
     case 0:
-        func_0010C1B0(actor);
+        BtlUnitTurnToTarget(actor);
         if (actor->step == 0) {
-            func_00139318(actor);
+            BtlCmdMenuOpen(actor);
             actor->step++;
             SET_MOTION(actor, data->motions[2], data->events[2], 0.0f);
             actor->last = actor->end;

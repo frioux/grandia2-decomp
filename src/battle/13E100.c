@@ -60,22 +60,22 @@ typedef struct {
     s32 titleWidth;
 } Menu;
 
-extern Menu *D_001703C0;
-extern MenuPlace D_001703C8;
-extern s32 D_00164AD8[];
-extern s8 D_00164F74[];
+extern Menu *btlUnitInfo;
+extern MenuPlace btlSelectMenuMemory;
+extern s32 btlUnitHeldItem[];
+extern s8 btlItemCounts[];
 extern Unit btlUnits[];
 extern u8 D_00169260[][20];
 extern u8 D_001692B0[][20];
 extern u8 D_001692BB[];
-extern void *func_0010F410(s32);
-extern void func_0013E598(void);
+extern void *BattleAlloc(s32);
+extern void ListWindowCount(void);
 extern void TextRender(u8 *, s32, s32);
 extern s32 TextWidth(u8 *, s32);
 
 /* Opens the window of the skills or items: `kind` is the list (1 items), 0x10
  * to start at its top. */
-void func_0013E100(s32 kind, void *actor) {
+void BtlUnitInfoOpen(s32 kind, void *actor) {
     Menu *menu;
     Panel *panel;
     TexInfo info;
@@ -84,58 +84,58 @@ void func_0013E100(s32 kind, void *actor) {
     s32 i;
     s32 n;
 
-    D_001703C0 = func_0010F410(0x7CC);
-    menu = D_001703C0;
+    btlUnitInfo = BattleAlloc(0x7CC);
+    menu = btlUnitInfo;
     menu->actor = actor;
     menu->state = 0;
     menu->unk1C = 0;
     menu->unk20 = 0;
     menu->unk7C0 = 0;
     for (i = 0; i < 4; i++) {
-        if (D_00164AD8[i] > 0) {
+        if (btlUnitHeldItem[i] > 0) {
             if (btlUnits[i].state != 0xA3 && (btlUnits[i].state >= 0x80 || btlUnits[i].nextState != 0xA3)) {
-                if (++D_00164F74[D_00164AD8[i]] >= 100) {
-                    D_00164F74[D_00164AD8[i]] = 99;
+                if (++btlItemCounts[btlUnitHeldItem[i]] >= 100) {
+                    btlItemCounts[btlUnitHeldItem[i]] = 99;
                 }
-                D_00164AD8[i] = 0;
+                btlUnitHeldItem[i] = 0;
             }
         }
     }
     if (kind & 0x10) {
-        D_001703C8.page = -1;
+        btlSelectMenuMemory.page = -1;
     }
     if ((kind & 0xF) == 1) {
-        if (D_001703C8.kind != 0) {
-            D_001703C8.kind = 0;
-            D_001703C8.page = -1;
+        if (btlSelectMenuMemory.kind != 0) {
+            btlSelectMenuMemory.kind = 0;
+            btlSelectMenuMemory.page = -1;
         }
     } else {
-        if (D_001703C8.kind != 1) {
-            D_001703C8.kind = 1;
-            D_001703C8.page = -1;
+        if (btlSelectMenuMemory.kind != 1) {
+            btlSelectMenuMemory.kind = 1;
+            btlSelectMenuMemory.page = -1;
         }
     }
-    func_0013E598();
+    ListWindowCount();
     if (menu->total <= 0) {
         menu->state = 0xFF;
     } else {
         PageCounts *counts = &menu->counts;
 
-        if (D_001703C8.page < 0) {
+        if (btlSelectMenuMemory.page < 0) {
             s32 k;
 
-            D_001703C8.page = 0;
+            btlSelectMenuMemory.page = 0;
             for (k = 0; k < 5; k++) {
-                D_001703C8.choice[k] = 0;
-                D_001703C8.top[k] = 0;
+                btlSelectMenuMemory.choice[k] = 0;
+                btlSelectMenuMemory.top[k] = 0;
             }
         }
         /* matching quirk: a loop round the loop */
         do {
-            while (counts->n[D_001703C8.page] <= 0) {
-                D_001703C8.page++;
-                if (D_001703C8.page >= 5) {
-                    D_001703C8.page = 0;
+            while (counts->n[btlSelectMenuMemory.page] <= 0) {
+                btlSelectMenuMemory.page++;
+                if (btlSelectMenuMemory.page >= 5) {
+                    btlSelectMenuMemory.page = 0;
                 }
             }
         } while (0);
@@ -183,12 +183,12 @@ void func_0013E100(s32 kind, void *actor) {
     ((void (*)(void *)) * (s32 *)memFreeSlot)(pixels);
     ((s32 (*)(TexList *)) * (s32 *)njSetTextureSlot)(&menu->nameList);
     menu->unk14 = 0;
-    if (D_001703C8.kind == 0) {
-        TextRender(D_001692B0[D_001703C8.page], 0, 20);
-        menu->titleWidth = TextWidth(D_001692B0[D_001703C8.page], 12);
+    if (btlSelectMenuMemory.kind == 0) {
+        TextRender(D_001692B0[btlSelectMenuMemory.page], 0, 20);
+        menu->titleWidth = TextWidth(D_001692B0[btlSelectMenuMemory.page], 12);
     } else {
-        TextRender(D_00169260[D_001703C8.page], 0, 20);
-        menu->titleWidth = TextWidth(D_00169260[D_001703C8.page], 12);
+        TextRender(D_00169260[btlSelectMenuMemory.page], 0, 20);
+        menu->titleWidth = TextWidth(D_00169260[btlSelectMenuMemory.page], 12);
     }
     menu->markWidth = TextWidth(D_001692BB, 9) - TextWidth(D_001692BB, 1) - 3;
 }

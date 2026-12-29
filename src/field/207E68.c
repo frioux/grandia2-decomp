@@ -2,15 +2,15 @@
 #include "slots.h"
 
 void FieldReadQueuePush(FieldReadSlot *slot) {
-    D_0023A3F8.items[D_0023A3F8.count] = slot;
-    D_0023A3F8.count += 1;
+    gFieldReadQueue.items[gFieldReadQueue.count] = slot;
+    gFieldReadQueue.count += 1;
 }
 
-extern s32 D_0023A3E0;
-extern s32 D_0023A3E4;
-extern s32 D_0023A3E8;
-extern s32 D_0023A3EC;
-extern FieldReadSlot *D_002480CC;
+extern s32 gFieldReadStep;
+extern s32 gFieldReadRetrying;
+extern s32 gFieldReadErrorCount;
+extern s32 gFieldReadRetryWait;
+extern FieldReadSlot *gFieldReadCurrent;
 extern void FieldFatalError(s32);
 
 void FieldReadUpdate(void) {
@@ -22,67 +22,67 @@ void FieldReadUpdate(void) {
     s32 data;
     s32 state;
 
-    switch (D_0023A3E0) {
+    switch (gFieldReadStep) {
     case 0:
         next = FieldReadQueuePop();
         if (next == 0) {
             break;
         }
-        D_002480CC = *next;
-        D_0023A3E0++;
+        gFieldReadCurrent = *next;
+        gFieldReadStep++;
     case 1:
-        group = D_002480CC->partition;
-        id = D_002480CC->file;
+        group = gFieldReadCurrent->partition;
+        id = gFieldReadCurrent->file;
         file = afsOpen(group, id);
         if (file == 0) {
             break;
         }
-        *(s32 *) D_002480CC->pad4 = file;
+        *(s32 *) gFieldReadCurrent->pad4 = file;
         size = (*(s32 (**)(s32))afsGetSectorsSlot)(file);
-        D_002480CC->sectors = size;
+        gFieldReadCurrent->sectors = size;
         if (size == 0) {
             (*(void (**)(s32))afsCloseSlot)(file);
-            D_0023A3E0 = 0;
-            D_002480CC->state = 2;
+            gFieldReadStep = 0;
+            gFieldReadCurrent->state = 2;
             break;
         }
-        data = D_002480CC->alloc(size << 11);
+        data = gFieldReadCurrent->alloc(size << 11);
         if (data == 0) {
             (*(void (**)(s32))afsCloseSlot)(file);
-            D_002480CC->state = 2;
-            D_0023A3E0 = 0;
+            gFieldReadCurrent->state = 2;
+            gFieldReadStep = 0;
             FieldFatalError(0x15);
             break;
         }
-        D_002480CC->buffer = data;
+        gFieldReadCurrent->buffer = data;
         (*(s32 (**)(s32, s32))afsReadSlot)(file, size);
-        D_002480CC->state = 1;
-        D_0023A3E0++;
+        gFieldReadCurrent->state = 1;
+        gFieldReadStep++;
         break;
     case 2:
-        file = *(s32 *) D_002480CC->pad4;
+        file = *(s32 *) gFieldReadCurrent->pad4;
         state = (*(s32 (**)(s32))afsGetStateSlot)(file);
         if (state == 4) {
-            if (D_0023A3E4 == 0) {
-                D_0023A3EC = 30;
-                D_0023A3E4 = 1;
-                D_0023A3E8++;
+            if (gFieldReadRetrying == 0) {
+                gFieldReadRetryWait = 30;
+                gFieldReadRetrying = 1;
+                gFieldReadErrorCount++;
             }
-            if (D_0023A3EC != 0) {
-                D_0023A3EC--;
+            if (gFieldReadRetryWait != 0) {
+                gFieldReadRetryWait--;
                 break;
             }
-            (*(s32 (**)(s32, s32, s32))afsReadSlot)(file, D_002480CC->sectors, D_002480CC->buffer);
-            D_0023A3E4 = 0;
+            (*(s32 (**)(s32, s32, s32))afsReadSlot)(file, gFieldReadCurrent->sectors, gFieldReadCurrent->buffer);
+            gFieldReadRetrying = 0;
         } else if (state == 3) {
-            D_0023A3E8 = 0;
+            gFieldReadErrorCount = 0;
             (*(void (**)(s32))afsCloseSlot)(file);
-            D_002480CC->state = 2;
-            D_0023A3E0 = 0;
+            gFieldReadCurrent->state = 2;
+            gFieldReadStep = 0;
         }
         break;
     }
-    if (D_0023A3E8 > 20u) {
-        func_00250730(1, (group << 16) + id);
+    if (gFieldReadErrorCount > 20u) {
+        sysDiscErrorStub(1, (group << 16) + id);
     }
 }

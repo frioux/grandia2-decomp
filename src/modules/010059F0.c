@@ -5,7 +5,7 @@
 
 extern u8 btlUnitsPtr[];
 
-void func_010059F0(s32 a0, s32 a1) {
+void BtlMod100CameraShot5(s32 a0, s32 a1) {
     s32 v8;
     s32 vC;
     f32 v10;
@@ -16,7 +16,7 @@ void func_010059F0(s32 a0, s32 a1) {
         M(s32, a0, 0x4c) = 0x4100;
         M(s32, a0, 0x54) = 0;
         M(f32, a0, 0x34) = (M(f32, vC, 0x80) + (njSin(((M(s32, M(s32, a1, 0xc), 0xa8)) + 0x9000)) * 6.8e+02f));
-        M(f32, a0, 0x38) = (func_00118688(*(s32 *)vC) + 7e+01f);
+        M(f32, a0, 0x38) = (BtlUnitTop(*(s32 *)vC) + 7e+01f);
         M(f32, a0, 0x3c) = (M(f32, vC, 0x88) + (njCos(((M(s32, M(s32, a1, 0xc), 0xa8)) + 0x9000)) * 6.8e+02f));
         M(s32, a0, 0x50) = (((s32)((((double)(atan2f((M(f32, vC, 0x80) - M(f32, a0, 0x34)), (M(f32, vC, 0x88) - M(f32, a0, 0x3c))))) * 65536.0) / 6.283184)) + 0x4200);
         M(s32, a1, 0x4) = 0;

@@ -1,10 +1,10 @@
 #include "common.h"
 #include "battle.h"
 
-extern s32 *D_001703F8;
+extern s32 *btlCaption;
 
-void func_00141420(void) {
-    D_001703F8 = 0;
+void BtlCaptionInit(void) {
+    btlCaption = 0;
 }
 
 typedef struct {
@@ -19,7 +19,7 @@ typedef struct {
     s32 *kind;
 } Actor141430;
 
-void func_00141430(Tint141430 *arg0, Actor141430 *arg1) {
+void ActionPopupSetColours(Tint141430 *arg0, Actor141430 *arg1) {
     if (arg1->index < 4) {
         switch (*arg1->kind) {
             case 1:

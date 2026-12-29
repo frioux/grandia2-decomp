@@ -2,19 +2,19 @@
 #include "btl_actor.h"
 #include "slots.h"
 
-extern s32 D_001660B8[];
+extern s32 btlUnitPendingReflect[];
 extern void ShakeOffset(Actor *, f32, f32, f32);
-extern void func_0011A2C8(Actor *, s32);
+extern void BtlUnitSetState(Actor *, s32);
 
 /* A party member hit without falling: shake, then hold the last frame. */
-void func_001577C8(Actor *actor) {
+void BtlEnemyStateHitBlocked(Actor *actor) {
     MemberData *data = actor->data;
 
     switch (actor->state) {
     case 0:
         switch (actor->step) {
         case 0:
-            D_001660B8[actor->index] = 0;
+            btlUnitPendingReflect[actor->index] = 0;
             actor->time = 1;
             SET_MOTION_SHAPE(actor, data->motions[0], data->shapes[0], data->events[0], 0.0f);
             actor->last = actor->end;
@@ -32,7 +32,7 @@ void func_001577C8(Actor *actor) {
             if (actor->frame == actor->last || actor->time >= 50) {
                 actor->frame = actor->last;
                 actor->speed = 0.0f;
-                func_0011A2C8(actor, 0x40);
+                BtlUnitSetState(actor, 0x40);
             }
             break;
         }

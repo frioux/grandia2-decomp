@@ -2,44 +2,44 @@
 #include "common.h"
 #include "ninja.h"
 #include "slots.h"
-#undef func_0025E0B8
-#define func_0025E0B8 ((void (*)(s32)) * (s32 *)func_0025E0B8Slot)
-#undef njCnkSetEasyLight
-#define njCnkSetEasyLight ((void (*)(f32, f32, f32)) * (s32 *)njCnkSetEasyLightSlot)
-#undef njCnkSetEasyLightColor
-#define njCnkSetEasyLightColor ((void (*)(f32, f32, f32)) * (s32 *)njCnkSetEasyLightColorSlot)
-#undef njCnkSetEasyLightIntensity
-#define njCnkSetEasyLightIntensity ((void (*)(f32, f32)) * (s32 *)njCnkSetEasyLightIntensitySlot)
-#undef njCnkSetGaMultiAmbient
-#define njCnkSetGaMultiAmbient ((void (*)(f32, f32, f32)) * (s32 *)njCnkSetGaMultiAmbientSlot)
-#undef njCnkSetGaMultiExtraColorSwitch
-#define njCnkSetGaMultiExtraColorSwitch ((void (*)(s32)) * (s32 *)njCnkSetGaMultiExtraColorSwitchSlot)
-#undef njCnkSetGaMultiLightAlpha
-#define njCnkSetGaMultiLightAlpha ((void (*)(s32, f32)) * (s32 *)njCnkSetGaMultiLightAlphaSlot)
-#undef njCnkSetGaMultiLightColor
-#define njCnkSetGaMultiLightColor ((void (*)(s32, f32, f32, f32)) * (s32 *)njCnkSetGaMultiLightColorSlot)
-#undef njCnkSetGaMultiLightMatrices
-#define njCnkSetGaMultiLightMatrices ((void (*)(void)) * (s32 *)njCnkSetGaMultiLightMatricesSlot)
-#undef njCnkSetGaMultiLightNum
-#define njCnkSetGaMultiLightNum ((void (*)(s32)) * (s32 *)njCnkSetGaMultiLightNumSlot)
-#undef njCnkSetGaMultiLightSpecular
-#define njCnkSetGaMultiLightSpecular ((void (*)(s32, s32)) * (s32 *)njCnkSetGaMultiLightSpecularSlot)
-#undef njCnkSetGaMultiLightSpecularIntensity
-#define njCnkSetGaMultiLightSpecularIntensity ((void (*)(s32, f32)) * (s32 *)njCnkSetGaMultiLightSpecularIntensitySlot)
-#undef njColorBlendingMode
-#define njColorBlendingMode ((void (*)(s32, s32)) * (s32 *)njColorBlendingModeSlot)
-#undef njPopMatrixEx
-#define njPopMatrixEx ((void (*)(void)) * (s32 *)njPopMatrixExSlot)
-#undef njQuadTextureEnd
-#define njQuadTextureEnd ((void (*)(void)) * (s32 *)njQuadTextureEndSlot)
-#undef njQuadTextureStart
-#define njQuadTextureStart ((void (*)(s32)) * (s32 *)njQuadTextureStartSlot)
-#undef njSetQuadTexture
-#define njSetQuadTexture ((void (*)(s32, u32)) * (s32 *)njSetQuadTextureSlot)
-#undef njSetTexture
-#define njSetTexture ((s32 (*)(void *)) * (s32 *)njSetTextureSlot)
-#undef njSin
-#define njSin ((f32 (*)(s32)) * (s32 *)njSinSlot)
+#undef func_0025E0B8Fn
+#define func_0025E0B8Fn ((void (*)(s32)) * (s32 *)func_0025E0B8Slot)
+#undef njCnkSetEasyLightFn
+#define njCnkSetEasyLightFn ((void (*)(f32, f32, f32)) * (s32 *)njCnkSetEasyLightSlot)
+#undef njCnkSetEasyLightColorFn
+#define njCnkSetEasyLightColorFn ((void (*)(f32, f32, f32)) * (s32 *)njCnkSetEasyLightColorSlot)
+#undef njCnkSetEasyLightIntensityFn
+#define njCnkSetEasyLightIntensityFn ((void (*)(f32, f32)) * (s32 *)njCnkSetEasyLightIntensitySlot)
+#undef njCnkSetGaMultiAmbientFn
+#define njCnkSetGaMultiAmbientFn ((void (*)(f32, f32, f32)) * (s32 *)njCnkSetGaMultiAmbientSlot)
+#undef njCnkSetGaMultiExtraColorSwitchFn
+#define njCnkSetGaMultiExtraColorSwitchFn ((void (*)(s32)) * (s32 *)njCnkSetGaMultiExtraColorSwitchSlot)
+#undef njCnkSetGaMultiLightAlphaFn
+#define njCnkSetGaMultiLightAlphaFn ((void (*)(s32, f32)) * (s32 *)njCnkSetGaMultiLightAlphaSlot)
+#undef njCnkSetGaMultiLightColorFn
+#define njCnkSetGaMultiLightColorFn ((void (*)(s32, f32, f32, f32)) * (s32 *)njCnkSetGaMultiLightColorSlot)
+#undef njCnkSetGaMultiLightMatricesFn
+#define njCnkSetGaMultiLightMatricesFn ((void (*)(void)) * (s32 *)njCnkSetGaMultiLightMatricesSlot)
+#undef njCnkSetGaMultiLightNumFn
+#define njCnkSetGaMultiLightNumFn ((void (*)(s32)) * (s32 *)njCnkSetGaMultiLightNumSlot)
+#undef njCnkSetGaMultiLightSpecularFn
+#define njCnkSetGaMultiLightSpecularFn ((void (*)(s32, s32)) * (s32 *)njCnkSetGaMultiLightSpecularSlot)
+#undef njCnkSetGaMultiLightSpecularIntensityFn
+#define njCnkSetGaMultiLightSpecularIntensityFn ((void (*)(s32, f32)) * (s32 *)njCnkSetGaMultiLightSpecularIntensitySlot)
+#undef njColorBlendingModeFn
+#define njColorBlendingModeFn ((void (*)(s32, s32)) * (s32 *)njColorBlendingModeSlot)
+#undef njPopMatrixExFn
+#define njPopMatrixExFn ((void (*)(void)) * (s32 *)njPopMatrixExSlot)
+#undef njQuadTextureEndFn
+#define njQuadTextureEndFn ((void (*)(void)) * (s32 *)njQuadTextureEndSlot)
+#undef njQuadTextureStartFn
+#define njQuadTextureStartFn ((void (*)(s32)) * (s32 *)njQuadTextureStartSlot)
+#undef njSetQuadTextureFn
+#define njSetQuadTextureFn ((void (*)(s32, u32)) * (s32 *)njSetQuadTextureSlot)
+#undef njSetTextureFn
+#define njSetTextureFn ((s32 (*)(void *)) * (s32 *)njSetTextureSlot)
+#undef njSinFn
+#define njSinFn ((f32 (*)(s32)) * (s32 *)njSinSlot)
 
 typedef struct {
     f32 x;
@@ -161,18 +161,18 @@ extern Model *D_001703B0;
 extern void *D_001703B4;
 extern Model *D_001703B8;
 extern Unit btlUnits[];
-extern u8 D_00161AC0[];
-extern void *D_00161AD4;
+extern u8 btlFxTexList[];
+extern void *btlMenuTextures;
 extern u8 D_001689A0[];
 extern Glyph D_00168A58[];
-extern u8 D_00165738[];
-extern f32 func_00118688(s32);
+extern u8 btlCameraView[];
+extern f32 BtlUnitTop(s32);
 extern void DrawViewSet(s32);
-extern void func_0013C110(void);
-extern void func_0013CB10(void);
-extern void func_0010E170(View *);
-extern void func_0010DFD8(Sprite *, s32, s32, f32);
-extern void func_00118B08(Scale *, Glyph *, f32, f32, f32);
+extern void TargetCircleDraw(void);
+extern void TargetLaneDraw(void);
+extern void BtlSetScreen(View *);
+extern void BtlDrawSprite2D(Sprite *, s32, s32, f32);
+extern void BtlSpriteDraw(Scale *, Glyph *, f32, f32, f32);
 
 #define DrawModel ((void (*)(Model *)) * (s32 *)njCnkEasyDrawObjectSlot)
 #define SetBank ((void (*)(s32)) * (s32 *)njTextureFilterModeSlot)
@@ -198,20 +198,20 @@ void func_0013B598(void) {
         return;
     }
     if (btlTargetMenu->kind == 0x45) {
-        njSetTexture(D_001703AC);
-        njCnkSetEasyLightColor(1.0f, 1.0f, 1.0f);
-        njCnkSetEasyLightIntensity(0.0f, 1.0f);
-        njCnkSetEasyLight(1.0f, 0.0f, 0.0f);
+        njSetTextureFn(D_001703AC);
+        njCnkSetEasyLightColorFn(1.0f, 1.0f, 1.0f);
+        njCnkSetEasyLightIntensityFn(0.0f, 1.0f);
+        njCnkSetEasyLightFn(1.0f, 0.0f, 0.0f);
         D_001703B8->y = 0.0f;
         D_001703B8->x = btlTargetMenu->spots[btlTargetMenu->spot].x;
         D_001703B8->z = btlTargetMenu->spots[btlTargetMenu->spot].z;
         D_001703B8->angle = btlTargetMenu->timer * 0x555;
-        D_001703B8->sy = njSin(D_001703B8->angle) * 0.1f + 1.0f;
-        D_001703B8->sx = D_001703B8->sz = -njSin(D_001703B8->angle) * 0.05f + 1.0f;
+        D_001703B8->sy = njSinFn(D_001703B8->angle) * 0.1f + 1.0f;
+        D_001703B8->sx = D_001703B8->sz = -njSinFn(D_001703B8->angle) * 0.05f + 1.0f;
         DrawModel(D_001703B8);
         D_001703B8->angle = 0;
         D_001703B8->sx = D_001703B8->sy = D_001703B8->sz = 1.0f;
-        njCnkSetEasyLightIntensity(0.0f, 0.0f);
+        njCnkSetEasyLightIntensityFn(0.0f, 0.0f);
         for (i = 0; i < 5; i++) {
             if (i != btlTargetMenu->spot) {
                 D_001703B8->x = btlTargetMenu->spots[i].x;
@@ -223,17 +223,17 @@ void func_0013B598(void) {
     } else if ((btlTargetMenu->kind & 0x40) && btlTargetMenu->closing < 13) {
         unit = &btlUnits[btlTargetMenu->command->target];
         if (unit->id < 4) {
-            njSetTexture(D_001703AC);
+            njSetTextureFn(D_001703AC);
             model = D_001703A8;
         } else {
-            njSetTexture(D_001703B4);
+            njSetTextureFn(D_001703B4);
             model = D_001703B0;
         }
-        njCnkSetEasyLightColor(1.0f, 1.0f, 1.0f);
-        njCnkSetEasyLightIntensity(0.0f, 1.0f);
-        njCnkSetEasyLight(1.0f, 0.0f, 0.0f);
+        njCnkSetEasyLightColorFn(1.0f, 1.0f, 1.0f);
+        njCnkSetEasyLightIntensityFn(0.0f, 1.0f);
+        njCnkSetEasyLightFn(1.0f, 0.0f, 0.0f);
         model->x = unit->position.x + unit->offset.x;
-        model->y = func_00118688(unit->id);
+        model->y = BtlUnitTop(unit->id);
         model->z = unit->position.z + unit->offset.z;
         t = btlTargetMenu->timer & 0x1F;
         if (t < 8.0f) {
@@ -261,9 +261,9 @@ void func_0013B598(void) {
     SetBank(0);
     if (btlTargetMenu->ring != 0) {
         if (btlTargetMenu->ringKind == 0) {
-            func_0013C110();
+            TargetCircleDraw();
         } else {
-            func_0013CB10();
+            TargetLaneDraw();
         }
     }
     if (btlTargetMenu->kind != 0x10) {
@@ -275,7 +275,7 @@ void func_0013B598(void) {
     view.height = 480.0f;
     view.x = btlTargetMenu->window.x;
     view.y = btlTargetMenu->window.y;
-    func_0010E170(&view);
+    BtlSetScreen(&view);
     ((void (*)(Object *)) * (s32 *)njInitCameraSlot)(&object);
     ((void (*)(Object *, s32)) * (s32 *)njSetCameraAngleSlot)(&object, 0x6000);
     ((void (*)(Object *, f32, f32, f32)) * (s32 *)njTranslateCameraPositionSlot)(&object, 0.0f, 0.0f, 16.0f);
@@ -286,7 +286,7 @@ void func_0013B598(void) {
         ((void (*)(Object *, s32)) * (s32 *)njRollCameraInterestSlot)(&object, 0x8000);
     }
     ((void (*)(Object *)) * (s32 *)njSetCameraSlot)(&object);
-    sprite.texture = D_00161AD4;
+    sprite.texture = btlMenuTextures;
     sprite.frames = D_001689A0;
     sprite.unk14 = 0;
     sprite.sy = sprite.sx = 1.0f;
@@ -322,9 +322,9 @@ void func_0013B598(void) {
             sprite.sy = sprite.sx =
                 (btlTargetMenu->pulse < 8.0f ? btlTargetMenu->pulse : 16.0f - btlTargetMenu->pulse) + 16.0f;
             if (n == 7 && btlTargetMenu->noEscape != 0) {
-                func_0010DFD8(&sprite, 8, 0x32, -1.6f);
+                BtlDrawSprite2D(&sprite, 8, 0x32, -1.6f);
             } else {
-                func_0010DFD8(&sprite, n, 0x32, -1.6f);
+                BtlDrawSprite2D(&sprite, n, 0x32, -1.6f);
                 if (n < 4) {
                     sprite.y = 3.0f;
                 } else {
@@ -351,20 +351,20 @@ void func_0013B598(void) {
             }
         }
     }
-    njCnkSetGaMultiAmbient(0.2f, 0.2f, 0.2f);
-    njCnkSetGaMultiLightNum(1);
+    njCnkSetGaMultiAmbientFn(0.2f, 0.2f, 0.2f);
+    njCnkSetGaMultiLightNumFn(1);
     vector.x = 0.0f;
     vector.y = -0.3f;
     vector.z = 0.8f;
     ((void (*)(Vec *)) * (s32 *)njUnitVectorSlot)(&vector);
     ((void (*)(f32, f32, f32)) * (s32 *)njCnkSetGaMultiLightVectorSlot)(vector.x, vector.y, vector.z);
-    njCnkSetGaMultiLightColor(1, 1.0f, 1.0f, 1.0f);
-    njCnkSetGaMultiLightSpecular(1, 0);
-    njCnkSetGaMultiLightSpecularIntensity(1, 1.0f);
-    njCnkSetGaMultiLightAlpha(1, 1.0f);
-    njCnkSetGaMultiExtraColorSwitch(0);
-    func_0025E0B8(0);
-    njCnkSetGaMultiLightMatrices();
+    njCnkSetGaMultiLightColorFn(1, 1.0f, 1.0f, 1.0f);
+    njCnkSetGaMultiLightSpecularFn(1, 0);
+    njCnkSetGaMultiLightSpecularIntensityFn(1, 1.0f);
+    njCnkSetGaMultiLightAlphaFn(1, 1.0f);
+    njCnkSetGaMultiExtraColorSwitchFn(0);
+    func_0025E0B8Fn(0);
+    njCnkSetGaMultiLightMatricesFn();
     ((void (*)(void *)) * (s32 *)njCnkGaMultiDrawObjectSlot)(D_001703A4);
     SetBank(0);
     full.distance = 500.0f;
@@ -372,25 +372,25 @@ void func_0013B598(void) {
     full.height = 480.0f;
     full.x = 320.0f;
     full.y = 240.0f;
-    func_0010E170(&full);
-    njPopMatrixEx();
-    ((void (*)(u8 *)) * (s32 *)njSetCameraSlot)(D_00165738);
+    BtlSetScreen(&full);
+    njPopMatrixExFn();
+    ((void (*)(u8 *)) * (s32 *)njSetCameraSlot)(btlCameraView);
     if (btlTargetMenu->timer >= 16) {
         f32 x;
         f32 y;
 
-        njQuadTextureStart(1);
-        njSetTexture(D_00161AC0);
-        njSetQuadTexture(3, 0xFFFFFFFF);
+        njQuadTextureStartFn(1);
+        njSetTextureFn(btlFxTexList);
+        njSetQuadTextureFn(3, 0xFFFFFFFF);
         scale.sy = 1.0f;
         scale.sx = 1.0f;
         scale.unk8 = 0;
         scale.unkC = 0;
-        func_00118B08(&scale, &D_00168A58[btlTargetMenu->selected], btlTargetMenu->window.x + 64.0f,
+        BtlSpriteDraw(&scale, &D_00168A58[btlTargetMenu->selected], btlTargetMenu->window.x + 64.0f,
             btlTargetMenu->window.y + 56.0f, 0.625f);
-        njQuadTextureEnd();
-        njColorBlendingMode(0, 8);
-        njColorBlendingMode(1, 10);
+        njQuadTextureEndFn();
+        njColorBlendingModeFn(0, 8);
+        njColorBlendingModeFn(1, 10);
         quad[0].x = btlTargetMenu->cursor.x + 20.0f;
         quad[0].y = btlTargetMenu->cursor.y + 20.0f;
         x = btlTargetMenu->window.x + 64.0f;
@@ -405,6 +405,6 @@ void func_0013B598(void) {
         quad[1].color = quad[2].color = 0xFF000070;
         ((s32 (*)(Vertex *, s32, s32)) * (s32 *)njDrawPolygonSlot)(quad, 3, 1);
         ((s32 (*)(s32, s32)) * (s32 *)njColorBlendingModeSlot)(0, 8);
-        njColorBlendingMode(1, 6);
+        njColorBlendingModeFn(1, 6);
     }
 }

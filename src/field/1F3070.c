@@ -3,25 +3,17 @@
 
 void OccsStopLoop(s16 index) {
     if (index >= 0 && index < occsTable->count) {
-        /* matching quirk: the order of the address's operands */
-        OccsEntry *script =
-            (OccsEntry *)(index * sizeof(OccsEntry) + (u32)occsTable->items);
-
-        if (script->flags & 0x10) {
-            script->flags |= 0x20;
+        if (occsTable->items[index].flags & 0x10) {
+            occsTable->items[index].flags |= 0x20;
         }
     }
 }
 
 void OccsSleep(s16 index) {
     if (index >= 0 && index < occsTable->count) {
-        /* matching quirk: the order of the address's operands */
-        OccsEntry *script =
-            (OccsEntry *)(index * sizeof(OccsEntry) + (u32)occsTable->items);
-
-        if (script->flags & 0x10) {
-            script->state = 0;
-            script->flags &= ~0x10;
+        if (occsTable->items[index].flags & 0x10) {
+            occsTable->items[index].flags &= ~0x10;
+            occsTable->items[index].state = 0;
         }
     }
 }
@@ -47,7 +39,7 @@ typedef struct {
 } FlagAt;
 
 extern s32 EvtFlagGetByType(s32, s32);
-extern u8 *D_00236E44;
+extern u8 *gSaveTimeOfDayPtr;
 
 s32 OccCondCheck(OccCond *condition) {
     s32 results[4];
@@ -95,5 +87,5 @@ s32 OccCondCheck(OccCond *condition) {
         }
         return 0;
     }
-    return *D_00236E44 == (u8) (*(u8 *) &condition->op - 5);
+    return *gSaveTimeOfDayPtr == (u8) (*(u8 *) &condition->op - 5);
 }

@@ -23,7 +23,7 @@ extern s32 _sceCdNCmdNum;
 extern volatile s32 _sceCdNCmdSema;
 extern volatile s32 _sceCdSCmdSema;
 extern volatile s32 _sceCdCbSema;
-extern s32 D_003F9F68;
+extern s32 _sceCdSearchFileBind;
 extern s32 _sceCdThreadId;
 extern u8 _sceCdThreadStatus[];
 extern SearchFileBuf _sceCdSearchFileBuf;
@@ -62,7 +62,7 @@ s32 sceCdSearchFile(sceCdlFILE *fp, const char *name) {
     }
     do {
         sceSifInitRpc(0);
-        j = D_003F9F68;
+        j = _sceCdSearchFileBind;
     } while (0);
     if (j < 0) {
         while (1) {
@@ -80,7 +80,7 @@ s32 sceCdSearchFile(sceCdlFILE *fp, const char *name) {
             for (j = 0x100000; j != -1; j--) {
             }
         }
-        D_003F9F68 = 0;
+        _sceCdSearchFileBind = 0;
     }
     for (i = 0; i < 256; i++) {
         if ((_sceCdSearchFileBuf.name[i] = name[i]) == 0) {

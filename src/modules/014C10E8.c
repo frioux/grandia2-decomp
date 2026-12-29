@@ -26,7 +26,7 @@ void func_014C10E8(s32 a0, s32 a1) {
                 (((struct { u8 pad[92]; struct { s32 a; u8 p[28]; } e[1]; } *)a1)->e[func_014C13C8(a0, a1)].a)++;
             }
             if (M(s32, v8, 0x8) == 76) {
-                func_0011CE28(M(s32, a0, 0x18), *(s32 *)v8, M(s32, *(s32 *)v8, 0xa8));
+                BtlHitResolve(M(s32, a0, 0x18), *(s32 *)v8, M(s32, *(s32 *)v8, 0xa8));
             }
             if (M(s32, v8, 0x8) == 112) {
                 M(s32, a1, 0x44)--;

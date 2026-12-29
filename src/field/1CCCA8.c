@@ -18,9 +18,9 @@ typedef struct {
     s32 unk28;
 } Obj1CCCA8;
 
-extern s32 D_00239888;
-extern s32 D_0023988C;
-extern s32 D_00238A70;
+extern s32 gEvtAreaStepSoundPriority;
+extern s32 gEvtAreaStepSound;
+extern s32 gPartyFootstepSound;
 extern s32 SndAlloc(s32 sound);
 extern void SndPlayAt(s32 handle, s32 sound, f32 *pos);
 
@@ -48,10 +48,10 @@ void PartyMemberStepSound(Obj1CCCA8 *o) {
             if (o->unk28 == 0) {
                 return;
             }
-            if (D_00239888 == 0) {
-                sound = D_00238A70;
+            if (gEvtAreaStepSoundPriority == 0) {
+                sound = gPartyFootstepSound;
             } else {
-                sound = D_0023988C + 0x3E8;
+                sound = gEvtAreaStepSound + 0x3E8;
             }
             handle = SndAlloc(sound);
             if (handle >= 0) {
@@ -132,11 +132,11 @@ typedef struct {
     Floor1CCE50 *floor;
     s32 extra;
 } Obj1CCE50;
-extern s32 D_00239E84;
+extern s32 gMapSphereHitMask;
 extern u8 mapPolyHitFlags;
 extern void CamTiltModeSet(void);
 extern void FldObjMoveCmdUpdate(Obj1CCE50 *o, s32 extra);
-extern Floor1CCE50 *func_001DE748(f32 *pos, f32 *vel, f32 radius);
+extern Floor1CCE50 *MapSphereMove(f32 *pos, f32 *vel, f32 radius);
 extern void AreaTriggerUpdate(Obj1CCE50 *o);
 extern void PartyMemberSelectMotion(Obj1CCE50 *o, f32 speed);
 extern void ObjMotionHoldEndPartyModel(Model1CCE50 *model);
@@ -198,8 +198,8 @@ void PartyLeaderPhysics(Obj1CCE50 *o) {
             touch |= 4;
         }
         if (touch != 0) {
-            D_00239E84 = touch;
-            o->floor = func_001DE748(pos, &o->velX, 40.0f);
+            gMapSphereHitMask = touch;
+            o->floor = MapSphereMove(pos, &o->velX, 40.0f);
             o->unk5 = mapPolyHitFlags;
         }
     }

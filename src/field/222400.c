@@ -1,13 +1,13 @@
 #include "common.h"
 
-extern f32 D_0023B160;
-extern f32 D_0023B164;
-extern f32 D_0023B168;
-extern f32 D_0023B16C;
+extern f32 gFogNear;
+extern f32 gFogNearStep;
+extern f32 gFogFar;
+extern f32 gFogFarStep;
 
 void FogGetRange(f32 *arg0, f32 *arg1, f32 *arg2, f32 *arg3) {
-    *arg0 = D_0023B160;
-    *arg1 = D_0023B164;
-    *arg2 = D_0023B168;
-    *arg3 = D_0023B16C;
+    *arg0 = gFogNear;
+    *arg1 = gFogNearStep;
+    *arg2 = gFogFar;
+    *arg3 = gFogFarStep;
 }

@@ -14,24 +14,24 @@ typedef struct {
     u16 unk18;
 } S22C9F0Info;
 
-extern S249860 *D_00249860;
-extern s16 D_0023B394;
+extern S249860 *gMiniGamePlayer;
+extern s16 gMiniGameBoostTimer;
 
-void func_0022C9F0(void) {
+void MiniGamePlayerUpdate(void) {
     S22C9F0Info *info = (*(S22C9F0Info *(**)(s32))pdGetPeripheralSlot)(0);
 
-    if ((gFieldPad->pressed & 4) && D_00249860->unk0 < 65535.0f) {
-        D_0023B394 = 6;
-        D_00249860->unk10 += 6;
-        if (D_00249860->unk10 > 100) {
-            D_00249860->unk10 = 100;
+    if ((gFieldPad->pressed & 4) && gMiniGamePlayer->unk0 < 65535.0f) {
+        gMiniGameBoostTimer = 6;
+        gMiniGamePlayer->unk10 += 6;
+        if (gMiniGamePlayer->unk10 > 100) {
+            gMiniGamePlayer->unk10 = 100;
         }
     }
-    if (D_0023B394 > 0 || D_00249860->unk0 <= 0.0f) {
-        D_0023B394--;
-        D_00249860->unk14 = 0.0f;
+    if (gMiniGameBoostTimer > 0 || gMiniGamePlayer->unk0 <= 0.0f) {
+        gMiniGameBoostTimer--;
+        gMiniGamePlayer->unk14 = 0.0f;
     } else {
-        D_00249860->unk14 = info->unk18;
+        gMiniGamePlayer->unk14 = info->unk18;
     }
 }
 
@@ -41,37 +41,37 @@ typedef struct {
     f32 y;
 } S249864;
 
-extern S249864 *D_00249864;
-extern s16 D_0023B382;
-extern f32 D_0023B838[];
-extern f32 D_0023B858[][4];
-extern s16 D_00249876;
-extern s16 D_00249874;
+extern S249864 *gMiniGameRival;
+extern s16 gMiniGameLevel;
+extern f32 gMiniGameRivalFinishValues[];
+extern f32 gMiniGameRivalPhaseValues[][4];
+extern s16 gMiniGameRivalPhaseTimer;
+extern s16 gMiniGameRivalPhase;
 extern f32 RandSpreadMiniGame(f32);
 
-void func_0022CAC8(void) {
+void MiniGameRivalUpdate(void) {
     f32 v;
     f32 r;
 
-    if (D_00249864->x <= 0.0f) {
+    if (gMiniGameRival->x <= 0.0f) {
         v = RandSpreadMiniGame(30.0f);
-        D_00249864->y = D_0023B838[D_0023B382] + v;
+        gMiniGameRival->y = gMiniGameRivalFinishValues[gMiniGameLevel] + v;
         return;
     }
-    if (D_00249876 <= 0) {
-        D_00249876 = (s32)RandSpreadMiniGame(60.0f) + 90;
+    if (gMiniGameRivalPhaseTimer <= 0) {
+        gMiniGameRivalPhaseTimer = (s32)RandSpreadMiniGame(60.0f) + 90;
         r = syRand() * (1.0f / 32768.0f);
         if (r < 0.2) {
-            D_00249874 = 0;
+            gMiniGameRivalPhase = 0;
         } else if (r < 0.5) {
-            D_00249874 = 1;
+            gMiniGameRivalPhase = 1;
         } else if (r < 0.8) {
-            D_00249874 = 2;
+            gMiniGameRivalPhase = 2;
         } else {
-            D_00249874 = 3;
+            gMiniGameRivalPhase = 3;
         }
     }
-    D_00249876--;
+    gMiniGameRivalPhaseTimer--;
     v = RandSpreadMiniGame(30.0f);
-    D_00249864->y = D_0023B858[D_0023B382][D_00249874] + v;
+    gMiniGameRival->y = gMiniGameRivalPhaseValues[gMiniGameLevel][gMiniGameRivalPhase] + v;
 }

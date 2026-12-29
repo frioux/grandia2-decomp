@@ -16,7 +16,7 @@ typedef struct {
 
 extern Message *gMessage;
 extern s32 TextWidth(u8 *text, s32 length);
-extern void *func_0010F410(s32 size);
+extern void *BattleAlloc(s32 size);
 
 void MessageShow(u8 *text, s32 length, s32 frames) {
     Message *message = gMessage;
@@ -24,7 +24,7 @@ void MessageShow(u8 *text, s32 length, s32 frames) {
     Panel *box;
 
     if (message == 0) {
-        gMessage = func_0010F410(0x80);
+        gMessage = BattleAlloc(0x80);
         message = gMessage;
         message->hasTexture = 0;
     }

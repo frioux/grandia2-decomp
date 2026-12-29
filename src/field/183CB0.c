@@ -12,7 +12,7 @@ typedef struct {
     Entry entry[1];
 } List;
 
-extern List D_0023A440;
+extern List gFieldHeapList;
 
 void DebugMem2Page(void) {
     s32 i;
@@ -20,8 +20,8 @@ void DebugMem2Page(void) {
     Entry *e;
 
     DebugPuts(0xA0002, STR_0023DA98);
-    count = D_0023A440.count;
-    e = D_0023A440.entry;
+    count = gFieldHeapList.count;
+    e = gFieldHeapList.entry;
     for (i = 0; i < count && e->name != 0; i++, e++) {
         DebugPrintf((i + 5) | 0x20000, STR_0023DAA0, e->name);
         DebugPrintf((i + 5) | 0x110000, STR_0023DAB0, e->value);
@@ -35,74 +35,74 @@ typedef struct {
     char name[0x22];
 } ListEntry;
 
-extern s32 D_00236B18; /* line */
+extern s32 gDebugFileCursor; /* line */
 extern s32 D_00236B1C;
-extern s32 D_00236B20; /* listing loaded */
-extern void *D_00245A30;
-extern s32 *D_00245A34; /* entry count */
-extern ListEntry *D_00245A38;
-extern s32 D_00245A3C;
+extern s32 gDebugFileListLoaded; /* listing loaded */
+extern void *gDebugFileDirRecords;
+extern s32 *gDebugFileEntryCount; /* entry count */
+extern ListEntry *gDebugFileEntries;
+extern s32 gDebugFileCount;
 extern s32 D_245A40[];
 
 static __inline__ s32 EntryCount(void) {
-    return *D_00245A34;
+    return *gDebugFileEntryCount;
 }
 
 static __inline__ void UseListing(void) {
     s32 *header = D_245A40;
 
-    D_00245A34 = header;
-    D_00245A38 = (ListEntry *)(header + 4);
+    gDebugFileEntryCount = header;
+    gDebugFileEntries = (ListEntry *)(header + 4);
 }
 
 /* "File MODE": browses the directories of the disc */
 void DebugFileModePage(void) {
     s32 i;
     s32 count;
-    if (D_00236B20 != 1) {
-        D_00245A30 = (*((void *(**)(void *, s32)) func_00254E40Slot))(D_245A40, 0x40);
-        gdFsLoadDir(STR_0023DAC0, D_00245A30);
-        (*((s32 (**)(void *)) gdFsSetDirSlot))(D_00245A30);
+    if (gDebugFileListLoaded != 1) {
+        gDebugFileDirRecords = (*((void *(**)(void *, s32)) gdFsCreateDirhnSlot))(D_245A40, 0x40);
+        gdFsLoadDir(STR_0023DAC0, gDebugFileDirRecords);
+        (*((s32 (**)(void *)) gdFsSetDirSlot))(gDebugFileDirRecords);
         UseListing();
-        D_00236B20 = 1;
+        gDebugFileListLoaded = 1;
         D_00236B1C = 1;
     }
-    if (gFieldPad->held & 0x200) {
-        if (gFieldPad->pressed & 0x10) {
-            D_00236B18 -= 1;
+    if (gFieldPad->held & PAD_Y) {
+        if (gFieldPad->pressed & PAD_UP) {
+            gDebugFileCursor -= 1;
         }
-        if (gFieldPad->pressed & 0x20) {
-            D_00236B18 += 1;
+        if (gFieldPad->pressed & PAD_DOWN) {
+            gDebugFileCursor += 1;
         }
         count = EntryCount();
-        if (D_00236B18 > count) {
-            D_00236B18 = 0;
+        if (gDebugFileCursor > count) {
+            gDebugFileCursor = 0;
         }
-        if (D_00236B18 < 0) {
-            D_00236B18 = count;
+        if (gDebugFileCursor < 0) {
+            gDebugFileCursor = count;
         }
-        if (gFieldPad->pressed & 0x80) {
-            D_00245A3C = D_00236B18;
-            if ((count >= D_00236B18) && (D_00245A38[D_00236B18].kind != 0)) {
-                gdFsLoadDir(D_00245A38[D_00236B18].name, D_00245A30);
-                (*((s32 (**)(void *)) gdFsSetDirSlot))(D_00245A30);
+        if (gFieldPad->pressed & PAD_RIGHT) {
+            gDebugFileCount = gDebugFileCursor;
+            if ((count >= gDebugFileCursor) && (gDebugFileEntries[gDebugFileCursor].kind != 0)) {
+                gdFsLoadDir(gDebugFileEntries[gDebugFileCursor].name, gDebugFileDirRecords);
+                (*((s32 (**)(void *)) gdFsSetDirSlot))(gDebugFileDirRecords);
                 UseListing();
             }
         }
-        if ((gFieldPad->held & 0x200) && (gFieldPad->pressed & 0x40)) {
-            gdFsLoadDir(STR_0023DAC8, D_00245A30);
-            (*((s32 (**)(void *)) gdFsSetDirSlot))(D_00245A30);
+        if ((gFieldPad->held & PAD_Y) && (gFieldPad->pressed & PAD_LEFT)) {
+            gdFsLoadDir(STR_0023DAC8, gDebugFileDirRecords);
+            (*((s32 (**)(void *)) gdFsSetDirSlot))(gDebugFileDirRecords);
             UseListing();
         }
     }
-    njPrintC((D_00236B18 + 3) | 0x10000, STR_0023DAD0);
-    D_00245A3C = EntryCount();
+    njPrintC((gDebugFileCursor + 3) | 0x10000, STR_0023DAD0);
+    gDebugFileCount = EntryCount();
     njPrintC(0x20002, STR_0023DAD8);
-    for (i = 0; i < D_00245A3C; i++) {
-        if (D_00245A38[i].kind == 2) {
-            njPrint(((((i / 30) * 20) + 2) << 16) | ((i % 30) + 3), STR_0023DAE8, D_00245A38[i].name);
+    for (i = 0; i < gDebugFileCount; i++) {
+        if (gDebugFileEntries[i].kind == 2) {
+            njPrint(((((i / 30) * 20) + 2) << 16) | ((i % 30) + 3), STR_0023DAE8, gDebugFileEntries[i].name);
         } else {
-            njPrint(((((i / 30) * 20) + 2) << 16) | ((i % 30) + 3), STR_0023DAF0, D_00245A38[i].name);
+            njPrint(((((i / 30) * 20) + 2) << 16) | ((i % 30) + 3), STR_0023DAF0, gDebugFileEntries[i].name);
         }
     }
 }

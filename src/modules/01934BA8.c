@@ -15,12 +15,12 @@ void func_01934BA8(s32 a0) {
     if (M(s32, v4, 0x48) >= 64) {
         UnitHitReaction(v4, M(s32, a0, 0xa8), 0.0f, 0);
         if (M(s32, a0, 0x48) == 69) {
-            func_0011A2C8(v4, 69);
+            BtlUnitSetState(v4, 69);
         }
         M(f32, v4, 0x68) = M(f32, a0, 0x68);
     }
     if (M(s32, a0, 0x48) >= 64) {
-        func_0011A2C8(a0, 126);
+        BtlUnitSetState(a0, 126);
     } else {
         M(s32, a0, 0x74) = 5;
     }

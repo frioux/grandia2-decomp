@@ -70,24 +70,24 @@ typedef struct {
     u8 unk0[0x64];
     Template template;
 } Kind;
-extern f32 D_00165E48[];
-extern s32 D_00165E78[];
-extern f32 D_00165EA8[];
-extern f32 D_00165ED8[];
-extern s32 D_00165F08[];
+extern f32 btlUnitKnockbackScale[];
+extern s32 btlUnitSpTakeBonus[];
+extern f32 btlUnitHpDrainRate[];
+extern f32 btlUnitMpDrainRate[];
+extern s32 btlUnitSpAttackBonus[];
 extern s32 D_00165F38[];
 extern s32 D_00165F68[];
 extern s32 D_00165F98[];
-extern s32 D_00165FC8[];
-extern f32 D_00165FF8[];
-extern f32 D_00166028[];
-extern f32 D_00166058[];
-extern f32 D_00166088[];
-extern s32 D_001660B8[];
-extern f32 D_001660E8[];
-extern void func_0014A140(Actor *, Sheet *, s32);
+extern s32 btlUnitDamageIgnore[];
+extern f32 btlUnitHpRegen[];
+extern f32 btlUnitSpCostRate[];
+extern f32 btlUnitMpCostRate[];
+extern f32 btlUnitCounterChance[];
+extern s32 btlUnitPendingReflect[];
+extern f32 btlUnitMpRegen[];
+extern void BtlUnitAbilityApply(Actor *, Sheet *, s32);
 
-void func_0014BF38(Actor *actor, Kind *kind) {
+void ActorLoadEnemyStats(Actor *actor, Kind *kind) {
     Template *template = &kind->template;
     Sheet *sheet = &actor->sheet;
     sheet->template = template;
@@ -114,23 +114,23 @@ void func_0014BF38(Actor *actor, Kind *kind) {
     sheet->unkDC = template->unk28;
     sheet->unkE0 = template->unk37;
     sheet->unk120 = 1;
-    D_00165E48[actor->index] = 1.0f;
-    D_00165E78[actor->index] = 0;
-    D_00165EA8[actor->index] = 0.0f;
-    D_00165ED8[actor->index] = 0.0f;
-    D_00165F08[actor->index] = 0;
+    btlUnitKnockbackScale[actor->index] = 1.0f;
+    btlUnitSpTakeBonus[actor->index] = 0;
+    btlUnitHpDrainRate[actor->index] = 0.0f;
+    btlUnitMpDrainRate[actor->index] = 0.0f;
+    btlUnitSpAttackBonus[actor->index] = 0;
     D_00165F38[actor->index] = 0;
     D_00165F68[actor->index] = 0;
     D_00165F98[actor->index] = 0;
-    D_00165FC8[actor->index] = 0;
-    D_00165FF8[actor->index] = 0.0f;
-    D_00166028[actor->index] = 1.0f;
-    D_00166058[actor->index] = 1.0f;
-    D_00166088[actor->index] = 0.0f;
-    D_001660B8[actor->index] = 0;
-    D_001660E8[actor->index] = 0.0f;
+    btlUnitDamageIgnore[actor->index] = 0;
+    btlUnitHpRegen[actor->index] = 0.0f;
+    btlUnitSpCostRate[actor->index] = 1.0f;
+    btlUnitMpCostRate[actor->index] = 1.0f;
+    btlUnitCounterChance[actor->index] = 0.0f;
+    btlUnitPendingReflect[actor->index] = 0;
+    btlUnitMpRegen[actor->index] = 0.0f;
     if (template->ability != 0) {
-        func_0014A140(actor, sheet, template->ability);
+        BtlUnitAbilityApply(actor, sheet, template->ability);
     }
     sheet->counters[0] = 0;
     sheet->counters[1] = 0;

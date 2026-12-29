@@ -46,9 +46,9 @@ extern s32 D_002364AC;
 extern char *gDebugOffOn[];
 extern char *D_002364B0[];
 extern char *D_002364C8[];
-extern s8 D_002397FE;
-extern DebugBits D_0023980D;
-extern DebugView D_00239E28;
+extern s8 gCamTiltEnabled;
+extern DebugBits gCamLimitsEnabled;
+extern DebugView gFieldDisplay;
 
 DebugCamera *CamGet(void);
 void CamLockSet(s32 a, s32 b);
@@ -235,10 +235,10 @@ void DebugCameraPage(void) {
             case 6:
                 D_002364A4 = 0xE;
                 if (gFieldPad->pressed & 0xC0) {
-                if (D_002397FE) {
-                    D_002397FE = 0;
+                if (gCamTiltEnabled) {
+                    gCamTiltEnabled = 0;
                 } else {
-                    D_002397FE = 1;
+                    gCamTiltEnabled = 1;
                 }
             }
                 break;
@@ -266,11 +266,11 @@ void DebugCameraPage(void) {
                         fov = 0x638E;
                     }
                     if (moved) {
-                        f32 half = D_00239E28.width * 0.5f;
-                        f32 dist = D_00239E28.dist;
+                        f32 half = gFieldDisplay.width * 0.5f;
+                        f32 dist = gFieldDisplay.dist;
                         half *= ((f32 (*)(s32)) (*((s32 *) 0x100A60)))(0x4000 - (fov >> 1));
                         camera->fov = fov;
-                        D_00239E28.dist = half;
+                        gFieldDisplay.dist = half;
                         camera->scale = half * (scale / dist);
                         ((void (*)(s32)) (*((s32 *) 0x1009EC)))(fov);
                         ((void (*)(f32 *, s32)) (*((s32 *) 0x100960)))(&camera->ax, fov);
@@ -281,7 +281,7 @@ void DebugCameraPage(void) {
             case 8:
                 D_002364A4 = 0x10;
                 if (gFieldPad->held & 0x200) {
-                f32 dist = D_00239E28.dist;
+                f32 dist = gFieldDisplay.dist;
                 s32 fov;
                 if (gFieldPad->held & 0x40) {
                     dist -= dist * 0.03125f;
@@ -289,13 +289,13 @@ void DebugCameraPage(void) {
                 if (gFieldPad->held & 0x80) {
                     dist += dist * 0.03125f;
                 }
-                fov = ((s32) ((((f32 (*)(f32)) (*((s32 *) 0x101910)))((D_00239E28.width * 0.5f) / dist) * 65536.0) / 6.283184)) * 2;
+                fov = ((s32) ((((f32 (*)(f32)) (*((s32 *) 0x101910)))((gFieldDisplay.width * 0.5f) / dist) * 65536.0) / 6.283184)) * 2;
                 do {
                 }
                 while (0);
                 camera->fov = fov;
                 ((void (*)(s32)) (*((s32 *) 0x1009EC)))(fov);
-                D_00239E28.dist = dist;
+                gFieldDisplay.dist = dist;
                 ((void (*)(f32 *, s32)) (*((s32 *) 0x100960)))(&camera->ax, fov);
             }
                 break;
@@ -348,43 +348,43 @@ void DebugCameraPage(void) {
             case 13:
                 D_002364A4 = 0x17;
                 if (gFieldPad->held & 0x40) {
-                D_00239E28.width -= 10.0f;
+                gFieldDisplay.width -= 10.0f;
             }
                 if (gFieldPad->held & 0x80) {
-                D_00239E28.width += 10.0f;
+                gFieldDisplay.width += 10.0f;
             }
                 break;
             case 14:
                 D_002364A4 = 0x18;
                 if (gFieldPad->held & 0x40) {
-                D_00239E28.height -= 10.0f;
+                gFieldDisplay.height -= 10.0f;
             }
                 if (gFieldPad->held & 0x80) {
-                D_00239E28.height += 10.0f;
+                gFieldDisplay.height += 10.0f;
             }
                 break;
             case 15:
                 D_002364A4 = 0x19;
                 if (gFieldPad->held & 0x40) {
-                D_00239E28.unk10 -= 10.0f;
+                gFieldDisplay.unk10 -= 10.0f;
             }
                 if (gFieldPad->held & 0x80) {
-                D_00239E28.unk10 += 10.0f;
+                gFieldDisplay.unk10 += 10.0f;
             }
                 break;
             case 16:
                 D_002364A4 = 0x1A;
                 if (gFieldPad->held & 0x40) {
-                D_00239E28.unk14 -= 10.0f;
+                gFieldDisplay.unk14 -= 10.0f;
             }
                 if (gFieldPad->held & 0x80) {
-                D_00239E28.unk14 += 10.0f;
+                gFieldDisplay.unk14 += 10.0f;
             }
                 break;
             case 17:
                 D_002364A4 = 0x1B;
                 if (gFieldPad->pressed & 0xC0) {
-                D_0023980D.bit = ~D_0023980D.bit;
+                gCamLimitsEnabled.bit = ~gCamLimitsEnabled.bit;
             }
                 break;
             default:
@@ -418,16 +418,16 @@ void DebugCameraPage(void) {
     }
     ((void (*)(s32, const char *, ...)) (*((s32 *) 0x100810)))(0x2000C, STR_0023C268, D_002364C8[(camera->flags >> 1) & 1]);
     ((void (*)(s32, const char *, ...)) (*((s32 *) 0x100810)))(0x2000D, STR_0023C278, camera->rate);
-    ((void (*)(s32, const char *, ...)) (*((s32 *) 0x100810)))(0x2000E, STR_0023C288, gDebugOffOn[D_002397FE]);
+    ((void (*)(s32, const char *, ...)) (*((s32 *) 0x100810)))(0x2000E, STR_0023C288, gDebugOffOn[gCamTiltEnabled]);
     ((void (*)(s32, const char *, ...)) (*((s32 *) 0x100810)))(0x2000F, STR_0023C298, (camera->fov * 360.0) / 65536.0);
-    ((void (*)(s32, const char *, ...)) (*((s32 *) 0x100810)))(0x20010, STR_0023C2A8, D_00239E28.dist);
+    ((void (*)(s32, const char *, ...)) (*((s32 *) 0x100810)))(0x20010, STR_0023C2A8, gFieldDisplay.dist);
     ((void (*)(s32, const char *, ...)) (*((s32 *) 0x100810)))(0x20011, STR_0023C2C0, camera->scale);
     ((void (*)(s32, const char *, ...)) (*((s32 *) 0x100810)))(0x20012, STR_0023C2D8, D_002364B0[D_002364A8]);
     ((void (*)(s32, const char *, ...)) (*((s32 *) 0x100810)))(0x20014, STR_0023C2E8, fabsf(camera->nearZ));
     ((void (*)(s32, const char *, ...)) (*((s32 *) 0x100810)))(0x20015, STR_0023C300, fabsf(camera->farZ));
     ((void (*)(s32, const char *)) (*((s32 *) 0x100818)))(0x20016, STR_0023C318);
-    ((void (*)(s32, const char *, ...)) (*((s32 *) 0x100810)))(0x20017, STR_0023C320, D_00239E28.width);
-    ((void (*)(s32, const char *, ...)) (*((s32 *) 0x100810)))(0x20018, STR_0023C338, D_00239E28.height);
-    ((void (*)(s32, const char *, ...)) (*((s32 *) 0x100810)))(0x20019, STR_0023C350, D_00239E28.unk10, D_00239E28.unk14);
-    ((void (*)(s32, const char *, ...)) (*((s32 *) 0x100810)))(0x2001B, STR_0023C370, gDebugOffOn[D_0023980D.bit]);
+    ((void (*)(s32, const char *, ...)) (*((s32 *) 0x100810)))(0x20017, STR_0023C320, gFieldDisplay.width);
+    ((void (*)(s32, const char *, ...)) (*((s32 *) 0x100810)))(0x20018, STR_0023C338, gFieldDisplay.height);
+    ((void (*)(s32, const char *, ...)) (*((s32 *) 0x100810)))(0x20019, STR_0023C350, gFieldDisplay.unk10, gFieldDisplay.unk14);
+    ((void (*)(s32, const char *, ...)) (*((s32 *) 0x100810)))(0x2001B, STR_0023C370, gDebugOffOn[gCamLimitsEnabled.bit]);
 }

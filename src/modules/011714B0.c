@@ -47,7 +47,7 @@ void func_011714B0(s32 a0) {
             M(f32, v8, 0x2c) = (M(f32, v8, 0x2c) + 0.005f);
         } else {
             if (M(s32, v8, 0x28) == 60) {
-                func_0011CE28(a0, (((M(s32, a0, 0x58)) * 0x254) + (*(s32 *)btlUnitsPtr)), ((M(s32, a0, 0xa8)) + 0x8000));
+                BtlHitResolve(a0, (((M(s32, a0, 0x58)) * 0x254) + (*(s32 *)btlUnitsPtr)), ((M(s32, a0, 0xa8)) + 0x8000));
             }
             M(f32, v8, 0x30) = (M(f32, v8, 0x30) - 0.05f);
         }

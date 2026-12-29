@@ -41,9 +41,9 @@ void MtxRotateVec(s32 *);
 void MtxScaleV(f32 *);
 void DbgDrawBox(void *, void *, u32);
 void DbgDrawLine(Vec4 *, Vec4 *, u32);
-void func_00232C68(void *, u32, f32);
+void DbgDrawSphere(void *, u32, f32);
 void DbgDrawCylinder(Vec4 *, u32, f32, f32);
-void func_00232F68(Vec4 *, Vec4 *, Vec4 *, u32);
+void DbgDrawTriangle(Vec4 *, Vec4 *, Vec4 *, u32);
 
 /* Draws one event area, for debugging. */
 s32 EvtAreaDebugDraw(Area *o) {
@@ -104,8 +104,8 @@ s32 EvtAreaDebugDraw(Area *o) {
         DbgDrawLine(&a, &b, color);
         c.y += o->rise;
         d.y += o->rise;
-        func_00232F68(&a, &b, &c, color);
-        func_00232F68(&b, &c, &d, color);
+        DbgDrawTriangle(&a, &b, &c, color);
+        DbgDrawTriangle(&b, &c, &d, color);
         break;
     case 2:
         a.x = o->size[0] + pos.x;
@@ -126,14 +126,14 @@ s32 EvtAreaDebugDraw(Area *o) {
             if (o->flags & 8) {
                 MtxScaleV(o->scale);
             }
-            func_00232C68(o->offset, color, o->radius);
+            DbgDrawSphere(o->offset, color, o->radius);
             njPopMatrixEx();
         } else if (o->flags & 8) {
             s = o->scale[0];
             size.x = o->size[0] * s;
             size.y = o->size[1] * s;
             size.z = o->size[2] * s;
-            func_00232C68(&pos, color, o->radius * s);
+            DbgDrawSphere(&pos, color, o->radius * s);
         } else {
             DbgDrawBox(&pos, o->size, color);
         }

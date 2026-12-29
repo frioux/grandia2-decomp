@@ -57,24 +57,24 @@ typedef struct {
     s32 character;
 } CharacterData;
 
-extern s32 D_0016B958[];
-extern s32 D_001660B8[];
-extern f32 D_00166088[];
-extern s32 D_001661B0[];
+extern s32 btlCharacterCries[];
+extern s32 btlUnitPendingReflect[];
+extern f32 btlUnitCounterChance[];
+extern s32 btlUnitCryDelay[];
 extern s32 btlActingUnit;
 extern Actor btlUnits[];
 
 extern void SePlay(s32 sound, Vec3 *position);
-extern void func_0011E278(Actor *actor, s32 damage, s32 flags);
-extern void func_0012A5B0(Actor *actor, s32 model, s32 flags, f32 timer);
+extern void BtlUnitChangeHp(Actor *actor, s32 damage, s32 flags);
+extern void BtlUnitMoveDir(Actor *actor, s32 model, s32 flags, f32 timer);
 extern s32 KeyListFind(Actor *actor, s32 key, s32 *value);
-extern void func_0011A2C8(Actor *actor, s32 command);
-extern void func_00136A68(s32 index);
+extern void BtlUnitSetState(Actor *actor, s32 command);
+extern void BtlHudComboPopupAdd(s32 index);
 extern void ShakeOffset(Actor *actor, f32 x, f32 y, f32 z);
 
 
 /* Runs a combatant's damage reaction and its recovery. */
-void func_00151130(Actor *actor) {
+void BtlChrStateHitHeavy(Actor *actor) {
     ActorData *data = actor->data;
 
     switch (actor->state) {
@@ -82,17 +82,17 @@ void func_00151130(Actor *actor) {
         switch (actor->step) {
         case 0:
             if (!(actor->status & 6)) {
-                SePlay(D_0016B958[((CharacterData *)data)->character - 1] + 9, &actor->position);
+                SePlay(btlCharacterCries[((CharacterData *)data)->character - 1] + 9, &actor->position);
             }
-            if (D_001660B8[actor->index] > 0) {
-                f32 *chance = &D_00166088[actor->index];
+            if (btlUnitPendingReflect[actor->index] > 0) {
+                f32 *chance = &btlUnitCounterChance[actor->index];
 
                 if (*chance > 0.0f) {
                     if (syRand() * (1.0f / 32768.0f) <= *chance && btlActingUnit == 0xC) {
-                        func_0011E278(&btlUnits[D_001660B8[actor->index] >> 16], (s32)((D_001660B8[actor->index] & 0xFFFF) * 0.1f), 1);
+                        BtlUnitChangeHp(&btlUnits[btlUnitPendingReflect[actor->index] >> 16], (s32)((btlUnitPendingReflect[actor->index] & 0xFFFF) * 0.1f), 1);
                     }
                 }
-                D_001660B8[actor->index] = 0;
+                btlUnitPendingReflect[actor->index] = 0;
             }
             SET_MOTION(actor, data->motion, data->motionEvents, 0.0f);
             actor->nextEvents = 0;
@@ -121,7 +121,7 @@ void func_00151130(Actor *actor) {
                 } else {
                     actor->timer -= 3.0f;
                 }
-                func_0012A5B0(actor, actor->model + 0x8000, 3, actor->timer);
+                BtlUnitMoveDir(actor, actor->model + 0x8000, 3, actor->timer);
             }
             if (KeyListFind(actor, 2, 0)) {
                 actor->unk3C = 0;
@@ -129,8 +129,8 @@ void func_00151130(Actor *actor) {
                     actor->step = 0;
                     actor->state++;
                 } else {
-                    D_001661B0[actor->index] = 0x1E;
-                    func_0011A2C8(actor, 0x40);
+                    btlUnitCryDelay[actor->index] = 0x1E;
+                    BtlUnitSetState(actor, 0x40);
                 }
             }
             break;
@@ -143,13 +143,13 @@ void func_00151130(Actor *actor) {
             actor->wait = 0.0f;
         case 1:
             if (actor->timer > 0.0f) {
-                func_0012A5B0(actor, actor->model + 0x8000, 3, actor->timer);
+                BtlUnitMoveDir(actor, actor->model + 0x8000, 3, actor->timer);
                 actor->timer -= 1.0f;
             }
             if (btlActingUnit == 0xC) {
                 if (actor->wait >= 0.0f) {
                     if (actor->wait >= 68.0f) {
-                        func_00136A68(actor->index);
+                        BtlHudComboPopupAdd(actor->index);
                         actor->wait = -1.0f;
                     }
                     actor->wait += 1.0f;
@@ -159,7 +159,7 @@ void func_00151130(Actor *actor) {
                 }
             }
             if (!(actor->status & 6)) {
-                func_0011A2C8(actor, 0x40);
+                BtlUnitSetState(actor, 0x40);
             }
             break;
         }

@@ -1,15 +1,15 @@
 #include "common.h"
 
-extern f32 D_0023B1A4;
+extern f32 gFldRainSpawnHeight;
 extern f32 D_0023B1A8;
-extern f32 D_0023B1AC;
+extern f32 gFldRainSpread;
 extern f32 D_0023B1B0;
 extern f32 D_0023B1B8;
 extern f32 D_0023B1BC;
 extern f32 D_0023B1C0;
 extern f32 D_0023B1C4;
 extern f32 D_0023B1CC;
-extern s32 D_0023B1E8;
+extern s32 gFldRainTriCull;
 extern s32 D_0023B1EC;
 extern s32 D_0023B1F0;
 extern s32 D_0023B1F4;
@@ -34,13 +34,13 @@ typedef struct {
 
 void FldRainSetSetup(S223B30_arg0 *arg0, s32 arg1) {
     if (arg1 & 2) {
-        D_0023B1A4 = (arg0->unk4);
+        gFldRainSpawnHeight = (arg0->unk4);
     }
     if (arg1 & 4) {
         D_0023B1A8 = (arg0->unk8);
     }
     if (arg1 & 8) {
-        D_0023B1AC = (arg0->unkC);
+        gFldRainSpread = (arg0->unkC);
     }
     if (arg1 & 0x10) {
         D_0023B1B0 = (arg0->unk10);
@@ -61,7 +61,7 @@ void FldRainSetSetup(S223B30_arg0 *arg0, s32 arg1) {
         D_0023B1CC = (arg0->unk28);
     }
     if (arg1 & 0x800) {
-        D_0023B1E8 = (s32) (arg0->unk2C) & 1;
+        gFldRainTriCull = (s32) (arg0->unk2C) & 1;
     }
     if (arg1 & 0x1000) {
         D_0023B1EC = (s32) (arg0->unk30) & 1;

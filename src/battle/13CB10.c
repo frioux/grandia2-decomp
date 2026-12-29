@@ -58,7 +58,7 @@ extern s32 btlFrameCount;
 
 /* The lane from the acting unit to its target: five bands of light one over
  * the other, two waves that run along the edges, and the floor. */
-void func_0013CB10(void) {
+void TargetLaneDraw(void) {
     Vertex v[10];
     Vertex quad[4];
     Ring *ring;

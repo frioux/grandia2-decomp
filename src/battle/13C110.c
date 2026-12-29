@@ -60,7 +60,7 @@ extern s32 btlFrameCount;
 
 /* The circle around the target: five bands of light one over the other, four
  * pillars that run round it, and the floor. */
-void func_0013C110(void) {
+void TargetCircleDraw(void) {
     Vertex v[10];
     Vertex disc[66];
     Ring *ring;

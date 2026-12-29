@@ -112,18 +112,18 @@ typedef struct {
     u8 party[4];
 } Encounter;
 
-extern Encounter D_001655C8;
+extern Encounter btlStageSetup;
 extern Actor btlUnits[];
 extern Record btlParty[];
-extern s32 D_00164AC8;
-extern s32 D_00164AD0;
-extern s32 D_00164AD8[];
-extern s32 D_00164AF8[];
-extern void func_0014B378(Actor *actor, Record *record);
-extern void func_0014B630(Actor *actor, Record *record);
+extern s32 btlPartyLeft;
+extern s32 btlPartyCountAtStart;
+extern s32 btlUnitHeldItem[];
+extern s32 btlUnitCallbacks[];
+extern void PartySheetInit(Actor *actor, Record *record);
+extern void ActorLoadStats(Actor *actor, Record *record);
 
 /* Creates the party's combatants, places them and orders their turns. */
-void func_0014B890(Formation *formation) {
+void BtlPartyCreate(Formation *formation) {
     s32 order[4];
     f32 weight[4];
     Actor *unit;
@@ -147,12 +147,12 @@ void func_0014B890(Formation *formation) {
         s32 j;
 
         for (slot = 0; slot < 4; slot++) {
-            if (D_001655C8.party[slot]) {
+            if (btlStageSetup.party[slot]) {
                 Actor *actor = &btlUnits[count];
                 Record *record = btlParty;
 
                 for (j = 0; j < 4; j++, record++) {
-                    if (record->id == D_001655C8.party[slot]) {
+                    if (record->id == btlStageSetup.party[slot]) {
                         break;
                     }
                 }
@@ -161,7 +161,7 @@ void func_0014B890(Formation *formation) {
                 }
                 actor->unk8 = 5;
                 actor->data = &btlParty[j];
-                func_0014B378(actor, record);
+                PartySheetInit(actor, record);
                 {
                     Motion *motion = record->motion;
                     s32 flags = record->motionFlags;
@@ -190,7 +190,7 @@ void func_0014B890(Formation *formation) {
                 record->setup(actor, 0x80);
                 actor->state = 1;
                 actor->unkEC = 0;
-                D_00164AF8[actor->index] = 0;
+                btlUnitCallbacks[actor->index] = 0;
                 actor->unkF0 = 0;
                 actor->unkF4 = 0;
                 actor->unkF8 = 0;
@@ -212,14 +212,14 @@ void func_0014B890(Formation *formation) {
                 actor->flags = 0;
                 actor->unk64 = 0;
                 actor->timer = 0;
-                func_0014B630(actor, record);
+                ActorLoadStats(actor, record);
                 count++;
             }
-            D_00164AD8[slot] = 0;
+            btlUnitHeldItem[slot] = 0;
         }
     }
-    D_00164AD0 = count;
-    D_00164AC8 = count;
+    btlPartyCountAtStart = count;
+    btlPartyLeft = count;
     {
         Actor *actor;
         s32 i;
@@ -237,18 +237,18 @@ void func_0014B890(Formation *formation) {
                 actor->state = 2;
                 actor->unkC8 = 1.0f;
                 actor->angle = (s32)(syRand() * (1.0f / 32768.0f) * 65536.0f);
-                D_00164AC8--;
+                btlPartyLeft--;
             }
         }
     }
-    for (place = 0; place < D_00164AD0; place++) {
+    for (place = 0; place < btlPartyCountAtStart; place++) {
         order[place] = place;
     }
     {
         s32 j;
 
-        for (place = 0; place < D_00164AD0; place++) {
-            for (j = place + 1; j < D_00164AC8; j++) {
+        for (place = 0; place < btlPartyCountAtStart; place++) {
+            for (j = place + 1; j < btlPartyLeft; j++) {
                 if (syRand() * (1.0f / 32768.0f) < 0.5f) {
                     s32 swap = order[place];
 
@@ -261,28 +261,28 @@ void func_0014B890(Formation *formation) {
     {
         Actor *actor;
 
-        for (place = 0, actor = btlUnits; place < D_00164AD0; place++, actor++) {
+        for (place = 0, actor = btlUnits; place < btlPartyCountAtStart; place++, actor++) {
             actor->position.x = actor->goal.x = formation->party[order[place]].x;
             actor->position.y = actor->goal.y = 0.0f;
             actor->position.z = actor->goal.z = formation->party[order[place]].z;
         }
     }
     total = 0;
-    for (turn = 0, unit = btlUnits; turn < D_00164AC8; unit++) {
+    for (turn = 0, unit = btlUnits; turn < btlPartyLeft; unit++) {
         if (unit->kind >= 0x40) {
             total += unit->data->stats->weight;
             order[turn++] = unit->index;
         }
     }
-    for (turn = 0; turn < D_00164AC8; turn++) {
+    for (turn = 0; turn < btlPartyLeft; turn++) {
         unit = &btlUnits[order[turn]];
         weight[turn] = (f32)unit->data->stats->weight / (f32)total * (syRand() * (1.0f / 32768.0f));
     }
     {
         s32 j;
 
-        for (turn = 0; turn < D_00164AC8 - 1; turn++) {
-            for (j = turn + 1; j < D_00164AC8; j++) {
+        for (turn = 0; turn < btlPartyLeft - 1; turn++) {
+            for (j = turn + 1; j < btlPartyLeft; j++) {
                 if (weight[order[turn]] < weight[order[j]]) {
                     s32 first = order[turn];
 
@@ -292,7 +292,7 @@ void func_0014B890(Formation *formation) {
             }
         }
     }
-    for (turn = 0; turn < D_00164AC8; turn++) {
+    for (turn = 0; turn < btlPartyLeft; turn++) {
         unit = &btlUnits[order[turn]];
         unit->unkC8 = (turn + 0.5f) * 0.25f;
         unit->unkC4 = 200.0f - unit->unkC8 * 200.0f;

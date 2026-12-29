@@ -27,13 +27,13 @@ void func_01811FD8(s32 a0) {
         break;
     case 3:
         v4 = PackEntry(*(s32 *)(*(s32 *)btlReadBufferPtr), 0);
-        M(s32, a0, 0xac) = func_0010F748(((u8 *)&v4));
-        M(s32, a0, 0xa8) = func_0010F748(((u8 *)&v4));
+        M(s32, a0, 0xac) = BtlChunkUnpackAlloc(((u8 *)&v4));
+        M(s32, a0, 0xa8) = BtlChunkUnpackAlloc(((u8 *)&v4));
         *(s32 *)(M(s32, a0, 0xa8)) = ((*(s32 *)(M(s32, a0, 0xa8))) & 0xfffffff8);
         M(s32, a0, 0xb4) = *(s32 *)(M(s32, M(s32, a0, 0xa8), 0x4));
-        M(s32, a0, 0xb0) = func_00117BC8(*(s32 *)(M(s32, M(s32, a0, 0xa8), 0x4)));
+        M(s32, a0, 0xb0) = ModelVlistCopy(*(s32 *)(M(s32, M(s32, a0, 0xa8), 0x4)));
         *(s32 *)(M(s32, M(s32, a0, 0xa8), 0x4)) = M(s32, a0, 0xb0);
-        func_0010F878(*(s32 *)(*(s32 *)btlReadBufferPtr), M(s32, a0, 0xac));
+        BtlTexListLoadPack(*(s32 *)(*(s32 *)btlReadBufferPtr), M(s32, a0, 0xac));
         M(s32, a0, 0x30)++;
         break;
     case 4:

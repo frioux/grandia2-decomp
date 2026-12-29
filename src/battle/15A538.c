@@ -19,7 +19,7 @@ typedef struct {
 extern Actor btlUnits[];
 
 /* Any one of the units whose status under `mask` is `value`. */
-void func_0015A538(Pick *pick, s32 from, s32 to, u32 mask, s32 value) {
+void AiPickByAilment(Pick *pick, s32 from, s32 to, u32 mask, s32 value) {
     f32 roll = syRand() * (1.0f / 32768.0f);
     s32 count = 0;
     f32 step;

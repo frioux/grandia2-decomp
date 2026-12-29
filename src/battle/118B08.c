@@ -32,7 +32,7 @@ typedef struct {
 
 
 /* Draws a sprite frame at a point, turned if the style says so. */
-void func_00118B08(Style00118B08 *style, Frame00118B08 *frame, f32 x, f32 y, f32 z) {
+void BtlSpriteDraw(Style00118B08 *style, Frame00118B08 *frame, f32 x, f32 y, f32 z) {
     if (!(style->angle & 0xFFFF)) {
         Rect00118B08 rect;
 
@@ -107,7 +107,7 @@ typedef struct {
 
 
 /* The same sprite as a four-cornered strip. */
-void func_00118E78(Style00118B08 *style, Frame00118B08 *frame, f32 x, f32 y, f32 z) {
+void BtlSpriteDrawStrip(Style00118B08 *style, Frame00118B08 *frame, f32 x, f32 y, f32 z) {
     Vertex00118E78 vertex[4];
     s32 base;
     s32 i;

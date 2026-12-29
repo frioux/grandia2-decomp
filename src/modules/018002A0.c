@@ -7,7 +7,7 @@ extern u8 btlUnitsPtr[];
 extern s32 func_01800058(s32, s32);
 extern s32 func_01800228(s32);
 extern s32 func_018007D0();
-extern s32 func_01800A88();
+extern s32 BtlMod180CameraShot();
 
 void func_018002A0(s32 a0) {
     s32 v4;
@@ -32,7 +32,7 @@ void func_018002A0(s32 a0) {
             M(s32, M(s32, a0, 0x18), 0x50)++;
             M(s32, M(s32, a0, 0x18), 0x54) = 0;
         } else if (M(s32, a0, 0xc) == 128) {
-            CameraStart(0, 0x100, M(s32, a0, 0x18), func_01800A88);
+            CameraStart(0, 0x100, M(s32, a0, 0x18), BtlMod180CameraShot);
         }
         if (!((M(s32, a0, 0x8) != 2) || *(s32 *)v8)) {
             M(s32, a0, 0xc) = 0;
@@ -42,7 +42,7 @@ void func_018002A0(s32 a0) {
     case 3:
         v10 = (((f32)syRand()) / 32768.0f);
         M(s32, M(s32, v8, 0x8), 0x18) = ((M(s32, M(s32, v8, 0x8), 0x18)) + ((s32)(v10 * 65536.0f)));
-        func_00117C88(M(s32, v8, 0x8), ((s16)(v10 * 256.0f)), 2);
+        ModelTreeScrollUv(M(s32, v8, 0x8), ((s16)(v10 * 256.0f)), 2);
         if (M(s32, a0, 0xc) < 32) {
             M(f32, v8, 0x4) = (M(f32, v8, 0x4) + 0.05f);
             if (1.0f <= M(f32, v8, 0x4)) {
@@ -71,7 +71,7 @@ void func_018002A0(s32 a0) {
         v4 = (*(s32 *)(M(s32, a0, 0x18)) < 4 ? 8 : 4);
         while (v4 > 0) {
             if (M(s32, v14, 0x48) >= 64) {
-                func_0011CE28(M(s32, a0, 0x18), v14, M(s32, v14, 0xa8));
+                BtlHitResolve(M(s32, a0, 0x18), v14, M(s32, v14, 0xa8));
             }
             v4 = (v4 - 1);
             v14 = (v14 + 0x254);

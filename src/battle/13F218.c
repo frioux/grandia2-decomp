@@ -81,11 +81,11 @@ typedef struct {
     u8 unk3B[0x15];
 } Item;
 
-extern Select *D_001703C0;
-extern Cursor D_001703C8;
+extern Select *btlUnitInfo;
+extern Cursor btlSelectMenuMemory;
 extern Pad btlPads;
 extern Save btlOptions;
-extern s32 D_00164AD8[];
+extern s32 btlUnitHeldItem[];
 extern char D_00169260[][0x14];
 extern char D_001692B0[][0x14];
 extern Item *gItems;
@@ -93,8 +93,8 @@ extern void BattleFree(void *);
 extern s32 SePlay(s32, s32);
 extern void TextRender(char *, s32, s32);
 extern s32 TextWidth(char *, s32);
-extern void func_0013EE38(void);
-extern void func_0014A520(Member *, Sheet *, s32);
+extern void BtlCmdListTextRender(void);
+extern void ActorCalcPartySheet(Member *, Sheet *, s32);
 
 #define RELEASE (*(s32(**)(void *))njReleaseTextureSlot)
 
@@ -111,8 +111,8 @@ extern void func_0014A520(Member *, Sheet *, s32);
         sheet->slot = item;                                                                                            \
     }
 
-s32 func_0013F218(void) {
-    Select *menu = D_001703C0;
+s32 ListWindowUpdate(void) {
+    Select *menu = btlUnitInfo;
     Member *actor;
     Sheet *sheet;
     s32 result;
@@ -128,13 +128,13 @@ s32 func_0013F218(void) {
         RELEASE(menu->texture2);
         if (menu->time <= 0) {
             result = -1;
-        } else if (D_001703C8.mode == 0) {
+        } else if (btlSelectMenuMemory.mode == 0) {
             actor = menu->actor;
-            actor->choice = menu->items[D_001703C8.cursor[D_001703C8.page]];
-            if ((u32)(D_001703C8.page - 2) < 2) {
+            actor->choice = menu->items[btlSelectMenuMemory.cursor[btlSelectMenuMemory.page]];
+            if ((u32)(btlSelectMenuMemory.page - 2) < 2) {
                 type = actor->info->type;
                 sheet = &actor->sheet;
-                item = menu->items[D_001703C8.cursor[D_001703C8.page]];
+                item = menu->items[btlSelectMenuMemory.cursor[btlSelectMenuMemory.page]];
                 btlOptions.counts[item]--;
                 result = 3;
                 switch ((s8)(gItems[item].kind - 4)) {
@@ -157,21 +157,21 @@ s32 func_0013F218(void) {
                     GIVE_BACK(equip[5]);
                     break;
                 }
-                func_0014A520(menu->actor, sheet, type);
+                ActorCalcPartySheet(menu->actor, sheet, type);
             } else {
                 result = 2;
-                if (D_001703C8.page < 4) {
+                if (btlSelectMenuMemory.page < 4) {
                     btlOptions.counts[actor->choice]--;
-                    D_00164AD8[menu->actor->index] = menu->actor->choice;
+                    btlUnitHeldItem[menu->actor->index] = menu->actor->choice;
                 }
             }
         } else {
             result = 1;
-            menu->actor->choice = menu->items[D_001703C8.cursor[D_001703C8.page]];
-            menu->actor->choiceFlags = menu->flags[D_001703C8.cursor[D_001703C8.page]];
+            menu->actor->choice = menu->items[btlSelectMenuMemory.cursor[btlSelectMenuMemory.page]];
+            menu->actor->choiceFlags = menu->flags[btlSelectMenuMemory.cursor[btlSelectMenuMemory.page]];
         }
         BattleFree(menu);
-        D_001703C0 = 0;
+        btlUnitInfo = 0;
         return result;
     }
     if ((u32)(menu->state.value - 0x10) < 0x10) {
@@ -179,8 +179,8 @@ s32 func_0013F218(void) {
             menu->delay--;
             return 0;
         }
-        cursor = D_001703C8.cursor[D_001703C8.page];
-        top = D_001703C8.top[D_001703C8.page];
+        cursor = btlSelectMenuMemory.cursor[btlSelectMenuMemory.page];
+        top = btlSelectMenuMemory.top[btlSelectMenuMemory.page];
         if (btlPads.held & 0x30000) {
             if (menu->time < 2) {
                 return 0;
@@ -188,28 +188,28 @@ s32 func_0013F218(void) {
             SePlay(5, 0);
             if (btlPads.held & 0x20000) {
                 do {
-                    if (--D_001703C8.page < 0) {
-                        D_001703C8.page = D_001703C8.mode == 0 ? 4 : 3;
+                    if (--btlSelectMenuMemory.page < 0) {
+                        btlSelectMenuMemory.page = btlSelectMenuMemory.mode == 0 ? 4 : 3;
                     }
-                } while (menu->counts[D_001703C8.page] <= 0);
+                } while (menu->counts[btlSelectMenuMemory.page] <= 0);
             } else {
                 do {
-                    D_001703C8.page++;
-                    if (D_001703C8.page >= (D_001703C8.mode == 0 ? 5 : 4)) {
-                        D_001703C8.page = 0;
+                    btlSelectMenuMemory.page++;
+                    if (btlSelectMenuMemory.page >= (btlSelectMenuMemory.mode == 0 ? 5 : 4)) {
+                        btlSelectMenuMemory.page = 0;
                     }
-                } while (menu->counts[D_001703C8.page] <= 0);
+                } while (menu->counts[btlSelectMenuMemory.page] <= 0);
             }
             menu->state.value = 0x30;
             menu->unk138 = menu->unk164 = 0.0f;
             njSetTexture(menu->texture0);
             menu->buffer ^= 1;
-            if (D_001703C8.mode == 0) {
-                TextRender(D_001692B0[D_001703C8.page], menu->buffer, 0x14);
-                menu->width = TextWidth(D_001692B0[D_001703C8.page], 0xC);
+            if (btlSelectMenuMemory.mode == 0) {
+                TextRender(D_001692B0[btlSelectMenuMemory.page], menu->buffer, 0x14);
+                menu->width = TextWidth(D_001692B0[btlSelectMenuMemory.page], 0xC);
             } else {
-                TextRender(D_00169260[D_001703C8.page], menu->buffer, 0x14);
-                menu->width = TextWidth(D_00169260[D_001703C8.page], 0xC);
+                TextRender(D_00169260[btlSelectMenuMemory.page], menu->buffer, 0x14);
+                menu->width = TextWidth(D_00169260[btlSelectMenuMemory.page], 0xC);
             }
             return 0;
         }
@@ -224,7 +224,7 @@ s32 func_0013F218(void) {
                 }
             }
         } else if (btlPads.held & 0x20) {
-            count = menu->counts[D_001703C8.page];
+            count = menu->counts[btlSelectMenuMemory.page];
             if (cursor < count - 1) {
                 cursor++;
                 if (top + 5 < cursor) {
@@ -246,7 +246,7 @@ s32 func_0013F218(void) {
                 }
             }
         } else if (btlPads.held & 0x80) {
-            count = menu->counts[D_001703C8.page];
+            count = menu->counts[btlSelectMenuMemory.page];
             if (cursor < count - 1) {
                 top += 6;
                 cursor += 6;
@@ -258,11 +258,11 @@ s32 func_0013F218(void) {
                 }
             }
         }
-        if (cursor != D_001703C8.cursor[D_001703C8.page]) {
+        if (cursor != btlSelectMenuMemory.cursor[btlSelectMenuMemory.page]) {
             SePlay(1, 0);
-            D_001703C8.cursor[D_001703C8.page] = cursor;
-            D_001703C8.top[D_001703C8.page] = top;
-            func_0013EE38();
+            btlSelectMenuMemory.cursor[btlSelectMenuMemory.page] = cursor;
+            btlSelectMenuMemory.top[btlSelectMenuMemory.page] = top;
+            BtlCmdListTextRender();
             menu->unk1C = 0;
             menu->unk20 = 0;
         }
@@ -271,7 +271,7 @@ s32 func_0013F218(void) {
                 SePlay(3, 0);
                 menu->time = 0;
             } else {
-                if (menu->counts[D_001703C8.page] == 0 || (menu->flags[D_001703C8.cursor[D_001703C8.page]] & 0x100)) {
+                if (menu->counts[btlSelectMenuMemory.page] == 0 || (menu->flags[btlSelectMenuMemory.cursor[btlSelectMenuMemory.page]] & 0x100)) {
                     SePlay(8, 0);
                     return 0;
                 }

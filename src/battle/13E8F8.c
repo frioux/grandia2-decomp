@@ -60,21 +60,21 @@ typedef struct {
     s32 page;
 } MenuPlace;
 
-extern Menu *D_001703C0;
-extern MenuPlace D_001703C8;
+extern Menu *btlUnitInfo;
+extern MenuPlace btlSelectMenuMemory;
 extern Item *gItems;
 extern Move *gPartyMoves;
-extern s8 D_00164F74[];
-extern MoveSet *D_00161AFC;
-extern EnemyMoves *D_00161AF4;
+extern s8 btlItemCounts[];
+extern MoveSet *btlChrSkills;
+extern EnemyMoves *btlEggSpells;
 extern s32 gSpecialBattle;
-extern f32 D_00166028[];
-extern f32 D_00166058[];
+extern f32 btlUnitSpCostRate[];
+extern f32 btlUnitMpCostRate[];
 
 /* Lists the entries of the page that is open; 0x100 is added to the count of
  * those that cannot be used. */
-void func_0013E8F8(void) {
-    Menu *menu = D_001703C0;
+void BtlCmdListBuild(void) {
+    Menu *menu = btlUnitInfo;
     s32 *counts = menu->count;
     s32 i;
 
@@ -86,10 +86,10 @@ void func_0013E8F8(void) {
             *p++ = 0;
         }
     }
-    if (D_001703C8.kind == 0) {
+    if (btlSelectMenuMemory.kind == 0) {
         s32 n = 0;
 
-        if (D_001703C8.page == 4) {
+        if (btlSelectMenuMemory.page == 4) {
             s32 j;
             s32 *list = menu->list;
             s32 *items = menu->actor->items;
@@ -104,12 +104,12 @@ void func_0013E8F8(void) {
                     n++;
                 }
             }
-        } else if (D_001703C8.page < 2) {
+        } else if (btlSelectMenuMemory.page < 2) {
             s32 first;
             s32 last;
             s8 *held;
 
-            switch (D_001703C8.page) {
+            switch (btlSelectMenuMemory.page) {
             case 0:
                 first = 101;
                 last = 200;
@@ -119,7 +119,7 @@ void func_0013E8F8(void) {
                 last = 300;
                 break;
             }
-            held = &D_00164F74[first];
+            held = &btlItemCounts[first];
             for (; first <= last; first++, held++) {
                 if (*held > 0) {
                     menu->list[n] = first;
@@ -132,7 +132,7 @@ void func_0013E8F8(void) {
             s32 last;
             s8 *held;
 
-            switch (D_001703C8.page) {
+            switch (btlSelectMenuMemory.page) {
             case 2:
                 first = 301;
                 last = 500;
@@ -142,7 +142,7 @@ void func_0013E8F8(void) {
                 last = 800;
                 break;
             }
-            held = &D_00164F74[first];
+            held = &btlItemCounts[first];
             for (; first <= last; first++, held++) {
                 if (*held > 0 && (((u8 *)gItems)[gItems[first].users] >> (*menu->actor->record - 1)) & 1) {
                     menu->list[n] = first;
@@ -154,16 +154,16 @@ void func_0013E8F8(void) {
     } else {
         s32 n = 0;
 
-        switch (D_001703C8.page) {
+        switch (btlSelectMenuMemory.page) {
         case 0: {
             s32 *list = menu->list;
-            Learned *move = D_00161AFC[*menu->actor->record].moves;
+            Learned *move = btlChrSkills[*menu->actor->record].moves;
 
             if (gSpecialBattle >= 0x65 && gSpecialBattle < 0x6A) {
                 if (gSpecialBattle < 0x68) {
-                    move = D_00161AFC[gSpecialBattle - 93].moves;
+                    move = btlChrSkills[gSpecialBattle - 93].moves;
                 } else {
-                    move = D_00161AFC[gSpecialBattle - 92].moves;
+                    move = btlChrSkills[gSpecialBattle - 92].moves;
                 }
             }
             for (i = 0; i < 6; i++, move++) {
@@ -172,7 +172,7 @@ void func_0013E8F8(void) {
                         *list++ = move->id;
                         counts[n] = move->level;
                         if ((s32)((f32 (*)(f32)) * (s32 *)floorfSlot)(
-                                gPartyMoves[move->id].cost * D_00166028[menu->actor->index] + 0.001f) >
+                                gPartyMoves[move->id].cost * btlUnitSpCostRate[menu->actor->index] + 0.001f) >
                                 menu->actor->mp ||
                             (menu->actor->status & 0x40)) {
                             counts[n] += 0x100;
@@ -190,13 +190,13 @@ void func_0013E8F8(void) {
         case 2:
         case 3:
             if (menu->actor->kind >= 700) {
-                Learned *move = D_00161AF4[menu->actor->kind - 700].basic;
+                Learned *move = btlEggSpells[menu->actor->kind - 700].basic;
                 s32 *list = menu->list;
 
-                if (D_001703C8.page == 2) {
+                if (btlSelectMenuMemory.page == 2) {
                     move += 6;
                 }
-                if (D_001703C8.page == 3) {
+                if (btlSelectMenuMemory.page == 3) {
                     move += 12;
                 }
                 for (i = 0; i < 6; i++, move++) {
@@ -205,7 +205,7 @@ void func_0013E8F8(void) {
                             *list++ = move->id;
                             menu->count[n] = move->level;
                             if ((s32)((f32 (*)(f32)) * (s32 *)floorfSlot)(
-                                    gPartyMoves[move->id].cost * D_00166058[menu->actor->index] + 0.001f) >
+                                    gPartyMoves[move->id].cost * btlUnitMpCostRate[menu->actor->index] + 0.001f) >
                                     menu->actor->sp ||
                                 (menu->actor->status & 0x20) || (menu->actor->flags & 0x800)) {
                                 menu->count[n] += 0x100;

@@ -37,9 +37,9 @@ typedef struct  {
 extern f32 fldMoveJumpVelX;
 extern f32 fldMoveJumpVelY;
 extern f32 fldMoveJumpVelZ;
-extern Pad1CE748 *D_00246D60;
-extern void func_001CA6B8(f32 *r, f32 *a, f32 *b);
-extern f32 func_001CA870(f32 *a, f32 *b);
+extern Pad1CE748 *gPartyStatePtr;
+extern void VecSubPartyModel(f32 *r, f32 *a, f32 *b);
+extern f32 VecDotPartyModel(f32 *a, f32 *b);
 extern s32 FldDirXZToAngle(f32 x, f32 z);
 extern void PartyMoveCmdRemove(Obj1CE748 *o, Cmd1CE748 *c);
 extern f32 VuVecDot(f32 *a, f32 *b);
@@ -67,7 +67,7 @@ void FldObjMoveCmdUpdate(Obj1CE748 *o, Cmd1CE748 *c) {
                         c->state++;
                         to = c->pos;
                         speed = c->speed;
-                        func_001CA6B8(d, to, o->model->pos);
+                        VecSubPartyModel(d, to, o->model->pos);
                         d[1] = 0.0f;
                         d[3] = 0.0f;
                         len = VuVecDot(d, d);
@@ -94,12 +94,12 @@ void FldObjMoveCmdUpdate(Obj1CE748 *o, Cmd1CE748 *c) {
                         if (!(c->flags & 0x20)) {
                             o->heading = FldDirXZToAngle(fldMoveJumpVelX, fldMoveJumpVelZ);
                         }
-                        D_00246D60->flags |= 3;
+                        gPartyStatePtr->flags |= 3;
                     } else if (c->state == 2) {
                         if ((o->timer++) < 30) {
                             o->timer++;
                         } else {
-                            D_00246D60->flags &= 0xFC;
+                            gPartyStatePtr->flags &= 0xFC;
                             c->state = 3;
                         }
                     } else if (o->floor != 0) {
@@ -126,7 +126,7 @@ void FldObjMoveCmdUpdate(Obj1CE748 *o, Cmd1CE748 *c) {
                         c->state++;
                     }
                     speed = c->speed;
-                    func_001CA6B8(d, c->pos, o->model->pos);
+                    VecSubPartyModel(d, c->pos, o->model->pos);
                     d[3] = 0.0f;
                     far = VuVecDot(d, d);
                     inv = InvSqrt(far);
@@ -173,7 +173,7 @@ void FldObjMoveCmdUpdate(Obj1CE748 *o, Cmd1CE748 *c) {
                         o->flags |= 0x80;
                         c->state = 3;
                     } else {
-                        o->speed = sqrtf(func_001CA870(d, d));
+                        o->speed = sqrtf(VecDotPartyModel(d, d));
                         o->vel[0] = c->pos[0];
                         o->vel[1] = to[1];
                         o->vel[2] = to[2];

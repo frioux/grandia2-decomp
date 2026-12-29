@@ -3,7 +3,7 @@
 
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
-extern u8 D_00108394[];
+extern u8 btlFlareTexListPtr[];
 extern u8 D_011B6ED0[];
 
 void func_011B4638(s32 a0) {
@@ -38,7 +38,7 @@ void func_011B4638(s32 a0) {
     DrawViewSet(0);
     njColorBlendingMode(0, 8);
     njColorBlendingMode(1, 6);
-    njSetTexture(*(s32 *)D_00108394);
+    njSetTexture(*(s32 *)btlFlareTexListPtr);
     njQuadTextureStart(1);
     njSetQuadTexture(0, 0);
     v8 = (v4 + 0x80c);
@@ -49,7 +49,7 @@ void func_011B4638(s32 a0) {
     for (; vC < 24; vC = (vC + 1), v8 = (v8 + 28)) {
         if (*(s32 *)v8 < 0) continue;
         (*(s32 (**)(s32, u32))njSetQuadTextureSlot)(((((*(s32 *)v8) - 1) / 2) + 9), 0xffffffff);
-        func_001191E8(((u8 *)&v10), D_011B6ED0, M(f32, v8, 0x4), M(f32, v8, 0x8), M(f32, v8, 0xc), 0.0f);
+        BtlSpriteDraw3d(((u8 *)&v10), D_011B6ED0, M(f32, v8, 0x4), M(f32, v8, 0x8), M(f32, v8, 0xc), 0.0f);
     }
     njQuadTextureEnd();
 }

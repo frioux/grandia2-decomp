@@ -11,10 +11,10 @@ typedef struct {
 extern s32 ArchiveReadAsync(s32 archive, s32 entry, void *buffer);
 extern u8 *PackEntry(s32 *pack, s32 i);
 extern void *PackEntryCopy(s32 *pack, s32 i);
-extern void *func_0010F748(u8 **stream);
-extern s32 *D_00161878;
+extern void *BtlChunkUnpackAlloc(u8 **stream);
+extern s32 *btlWorkBuffer;
 
-s32 func_00146AF0(Enemy *enemy) {
+s32 BtlEnemyMotionsLoadAsync(Enemy *enemy) {
     u8 *stream;
     s32 archive;
     s32 entry;
@@ -35,25 +35,25 @@ s32 func_00146AF0(Enemy *enemy) {
         archive = 6;
         entry = (enemy->kind - 0x6F) * 2 + 1;
     }
-    if (ArchiveReadAsync(archive, entry, D_00161878) != 0) {
+    if (ArchiveReadAsync(archive, entry, btlWorkBuffer) != 0) {
         i = 2;
         if ((u32)(enemy->kind - 0x6F) <= 3) {
             i = 1;
         }
         for (; i < 5; i++) {
-            stream = PackEntry(D_00161878, i);
-            if (stream != (u8 *)D_00161878) {
-                enemy->unk28[i] = func_0010F748(&stream);
+            stream = PackEntry(btlWorkBuffer, i);
+            if (stream != (u8 *)btlWorkBuffer) {
+                enemy->unk28[i] = BtlChunkUnpackAlloc(&stream);
             } else {
                 enemy->unk28[i] = enemy->unk28[0];
             }
-            stream = PackEntry(D_00161878, i + 5);
-            if (stream != (u8 *)D_00161878) {
-                enemy->unk3C[i] = func_0010F748(&stream);
+            stream = PackEntry(btlWorkBuffer, i + 5);
+            if (stream != (u8 *)btlWorkBuffer) {
+                enemy->unk3C[i] = BtlChunkUnpackAlloc(&stream);
             } else {
                 enemy->unk3C[i] = 0;
             }
-            enemy->unk50[i] = PackEntryCopy(D_00161878, i + 10);
+            enemy->unk50[i] = PackEntryCopy(btlWorkBuffer, i + 10);
         }
         return 1;
     }

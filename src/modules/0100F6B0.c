@@ -31,7 +31,7 @@ typedef union {
                 unsigned int sign:1 __attribute__((packed));
         } bits;
 } FLO_union_type;
-extern fp_number_type D_010103D8;
+extern fp_number_type __thenan_sf_m100;
 
 FLO_type __pack_f(fp_number_type *src);
 void __unpack_f(FLO_union_type *src, fp_number_type *dst);
@@ -50,12 +50,12 @@ static inline int iszero(fp_number_type *x) {
 }
 
 static inline fp_number_type *nan(void) {
-        return &D_010103D8;
+        return &__thenan_sf_m100;
 }
 
 
 
-fp_number_type *func_0100F6B0(fp_number_type *a, fp_number_type *b, fp_number_type *tmp) {
+fp_number_type *__fpadd_parts_f_m100(fp_number_type *a, fp_number_type *b, fp_number_type *tmp) {
         intfrac tfraction;
         int a_normal_exp;
         int b_normal_exp;

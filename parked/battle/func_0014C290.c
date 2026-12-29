@@ -113,17 +113,17 @@ typedef struct {
     u8 ids[8];
 } Encounter;
 
-extern Encounter D_001655C8;
-extern Actor D_00162468[];
+extern Encounter btlStageSetup;
+extern Actor btlEnemyUnits[];
 extern Record btlEnemies[];
-extern s32 D_00164ACC;
-extern s32 D_00164AD4;
-extern s32 D_00164AF8[];
+extern s32 btlEnemiesLeft;
+extern s32 btlEnemyCountAtStart;
+extern s32 btlUnitCallbacks[];
 extern s32 gSpecialBattle;
-extern void func_0014BF38(Actor *actor, Record *record);
+extern void ActorLoadEnemyStats(Actor *actor, Record *record);
 
 /* Creates the enemies of an encounter, places them and orders their turns. */
-void func_0014C290(Formation *formation) {
+void BtlEnemiesCreate(Formation *formation) {
     s32 order[8];
     f32 weight[8];
     f32 *chance;
@@ -139,13 +139,13 @@ void func_0014C290(Formation *formation) {
 
     count = 0;
     for (slot = 0; slot < 8; slot++) {
-        if (D_001655C8.ids[slot]) {
-            Actor *actor = &D_00162468[count];
+        if (btlStageSetup.ids[slot]) {
+            Actor *actor = &btlEnemyUnits[count];
             Record *record;
 
             record = btlEnemies;
             for (j = 0; j < 8; j++, record++) {
-                if (record->id == D_001655C8.ids[slot]) {
+                if (record->id == btlStageSetup.ids[slot]) {
                     break;
                 }
             }
@@ -184,7 +184,7 @@ void func_0014C290(Formation *formation) {
             actor->speed = record->speed;
             actor->unkEC = 0;
             actor->state = (void *)1;
-            D_00164AF8[actor->index] = 0;
+            btlUnitCallbacks[actor->index] = 0;
             actor->unkF0 = 0;
             actor->unkF4 = 0;
             actor->unkF8 = 0;
@@ -206,16 +206,16 @@ void func_0014C290(Formation *formation) {
             actor->unk64 = 0;
             actor->timer = 0;
             actor->unk74 = 5;
-            func_0014BF38(actor, record);
+            ActorLoadEnemyStats(actor, record);
             count++;
         }
     }
-    D_00164AD4 = count;
-    D_00164ACC = count;
+    btlEnemyCountAtStart = count;
+    btlEnemiesLeft = count;
     if (gSpecialBattle) {
         Actor *actor;
 
-        for (place = 0, actor = D_00162468; place < D_00164ACC; place++, actor++) {
+        for (place = 0, actor = btlEnemyUnits; place < btlEnemiesLeft; place++, actor++) {
             actor->position.x = actor->goal.x = formation->enemies[place].x;
             actor->position.y = actor->goal.y = 0.0f;
             actor->position.z = actor->goal.z = formation->enemies[place].z;
@@ -224,11 +224,11 @@ void func_0014C290(Formation *formation) {
         Actor *actor;
         s32 j;
 
-        for (place = 0; place < D_00164ACC; place++) {
+        for (place = 0; place < btlEnemiesLeft; place++) {
             order[place] = place;
         }
-        for (place = 0; place < D_00164ACC; place++) {
-            for (j = place + 1; j < D_00164ACC; j++) {
+        for (place = 0; place < btlEnemiesLeft; place++) {
+            for (j = place + 1; j < btlEnemiesLeft; j++) {
                 if (syRand() * (1.0f / 32768.0f) < 0.5f) {
                     s32 swap = order[place];
 
@@ -237,7 +237,7 @@ void func_0014C290(Formation *formation) {
                 }
             }
         }
-        for (place = 0, actor = D_00162468; place < D_00164ACC; place++, actor++) {
+        for (place = 0, actor = btlEnemyUnits; place < btlEnemiesLeft; place++, actor++) {
             actor->position.x = actor->goal.x = formation->enemies[order[place]].x;
             actor->position.y = actor->goal.y = 0.0f;
             actor->position.z = actor->goal.z = formation->enemies[order[place]].z;
@@ -245,18 +245,18 @@ void func_0014C290(Formation *formation) {
     }
     total = 0;
     next = order;
-    for (turn = 0, unit = D_00162468; turn < D_00164ACC; turn++, unit++) {
+    for (turn = 0, unit = btlEnemyUnits; turn < btlEnemiesLeft; turn++, unit++) {
         total += unit->data->weight;
         *next++ = turn;
     }
-    for (turn = 0, unit = D_00162468, chance = weight; turn < D_00164ACC; turn++, unit++, chance++) {
+    for (turn = 0, unit = btlEnemyUnits, chance = weight; turn < btlEnemiesLeft; turn++, unit++, chance++) {
         *chance = (f32)unit->data->weight / (f32)total * (syRand() * (1.0f / 32768.0f));
     }
     {
         s32 j;
 
-        for (turn = 0; turn < D_00164ACC - 1; turn++) {
-            for (j = turn + 1; j < D_00164ACC; j++) {
+        for (turn = 0; turn < btlEnemiesLeft - 1; turn++) {
+            for (j = turn + 1; j < btlEnemiesLeft; j++) {
                 if (weight[order[turn]] < weight[order[j]]) {
                     s32 first = order[turn];
 
@@ -266,7 +266,7 @@ void func_0014C290(Formation *formation) {
             }
         }
     }
-    switch (D_001655C8.rank) {
+    switch (btlStageSetup.rank) {
     case 0:
         base = 0.3f;
         break;
@@ -277,9 +277,9 @@ void func_0014C290(Formation *formation) {
         base = 0.1f;
         break;
     }
-    for (turn = 0; turn < D_00164ACC; turn++) {
-        unit = &D_00162468[order[turn]];
-        unit->unkC8 = 0.5f / D_00164ACC * turn + base;
+    for (turn = 0; turn < btlEnemiesLeft; turn++) {
+        unit = &btlEnemyUnits[order[turn]];
+        unit->unkC8 = 0.5f / btlEnemiesLeft * turn + base;
         unit->unkC4 = 200.0f - unit->unkC8 * 200.0f;
     }
 }

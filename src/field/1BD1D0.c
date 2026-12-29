@@ -4,17 +4,17 @@
 extern void EvtScnrFlagSet(s32, s32);
 extern void MenuCommitPartyChanges();
 extern void DebugGiveAllItems();
-extern void func_00205468(s32);
-extern s32 func_002068A8(s32);
+extern void SaveGameApply(s32);
+extern s32 FieldIniGoldGet(s32);
 extern s32 func_002068B8();
 extern s32 func_002068C8();
-extern u8 D_0023729C;
+extern u8 gMenuLoadedSet;
 extern s8 gDebugEnabled;
 extern void *gSaveData[];
-extern s32 D_0023A3A0;
-extern s32 D_0023A3A4;
+extern s32 gFieldArgData;
+extern s32 gFieldProgramArg;
 
-void func_001BD1D0(void) {
+void FieldStartupPartySetup(void) {
     s32 temp_v0;
     s32 temp_v0_2;
     s32 temp_v0_3;
@@ -25,9 +25,9 @@ void func_001BD1D0(void) {
         EvtScnrFlagSet(0x8CA, 1);
     }
     MenuCommitPartyChanges();
-    if (D_0023A3A4 & 1) {
-        func_00205468(D_0023A3A0);
-        D_0023729C = 0xFF;
+    if (gFieldProgramArg & 1) {
+        SaveGameApply(gFieldArgData);
+        gMenuLoadedSet = 0xFF;
         temp_v0 = (*((s32 *) (((u8 *) temp_s0) + 0x1C))) + 1;
         *((s32 *) (((u8 *) temp_s0) + 0x1C)) = temp_v0;
         if (temp_v0 > 0x98967E) {
@@ -37,7 +37,7 @@ void func_001BD1D0(void) {
             EvtScnrFlagSet(0x8CA, 1);
         }
     } else
-        if (D_0023A3A4 & 0x10) {
+        if (gFieldProgramArg & 0x10) {
         *((s32 *) (((u8 *) temp_s0) + 4)) = 0xC8;
         *((s32 *) (((u8 *) temp_s0) + 8)) = 0x64;
         *((s32 *) (((u8 *) temp_s0) + 0xC)) = 0x32;
@@ -48,7 +48,7 @@ void func_001BD1D0(void) {
     } else {
         DebugGiveAllItems();
         if (gDebugEnabled == 1) {
-            temp_v0_2 = func_002068A8(1);
+            temp_v0_2 = FieldIniGoldGet(1);
             *((s32 *) (((u8 *) gSaveData[0]) + 4)) = temp_v0_2;
             if (temp_v0_2 > 0x98967E) {
                 *((s32 *) (((u8 *) gSaveData[0]) + 4)) = 0x98967F;

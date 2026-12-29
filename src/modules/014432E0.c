@@ -4,7 +4,7 @@
 
 extern u8 gSpecialBattlePtr[];
 
-void func_014432E0(s32 a0, s32 a1) {
+void BtlMod144CameraShot(s32 a0, s32 a1) {
     s32 v8;
     s32 vC;
     s32 v10;

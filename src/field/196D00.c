@@ -1,8 +1,8 @@
 #include "common.h"
 #include "field_msg.h"
 
-extern u8 D_00236DFD;    /* result of the script's last condition */
-extern u8 *D_00236E34;   /* the map's message data */
+extern u8 gEvtScnrCondition;    /* result of the script's last condition */
+extern u8 *gMsgMapData;   /* the map's message data */
 
 u8 *EvtScnrReadU16(u8 *p, u16 *value); /* reads a little-endian u16 */
 
@@ -24,9 +24,9 @@ u8 *EvtScnrOpJump(u8 *p) {
         }
         break;
     case 1: /* if the condition is false */
-        if (D_00236DFD == 0) {
-            D_00236DFD = 1;
-            p = D_00236E34 + (((op & 0xF) << 16) + offset);
+        if (gEvtScnrCondition == 0) {
+            gEvtScnrCondition = 1;
+            p = gMsgMapData + (((op & 0xF) << 16) + offset);
         }
         break;
     case 3: /* call */
@@ -36,7 +36,7 @@ u8 *EvtScnrOpJump(u8 *p) {
             gWin.scriptReturn[1] = p;
         }
     case 2: /* jump */
-        p = D_00236E34 + (((op & 0xF) << 16) + offset);
+        p = gMsgMapData + (((op & 0xF) << 16) + offset);
         break;
     }
     return p;
@@ -45,32 +45,32 @@ u8 *EvtScnrOpJump(u8 *p) {
 /* The interpreter's working copy of the message's state. */
 extern u8 gMsgWideFont;  /* wide font */
 extern u8 gMsgTextColor;  /* text color */
-extern u8 D_00236DFB;  /* window state the script waits on */
-extern u8 D_00236DFC;  /* script done */
-extern u8 D_00236E08;  /* saved portrait */
-extern u8 D_00236E0A;  /* forced box */
+extern u8 gMsgScriptWaitState;  /* window state the script waits on */
+extern u8 gMsgScriptDone;  /* script done */
+extern u8 gMsgBoxSetupKind;  /* saved portrait */
+extern u8 gMsgForcedBox;  /* forced box */
 extern u8 *gMsgCursor; /* command or character being read */
 
 void MsgRunCommands(void);
 
 static inline void msgLoad(void) {
-    D_00236DFC = (gMsg.flags >> 1) & 1;
+    gMsgScriptDone = (gMsg.flags >> 1) & 1;
     gMsgWideFont = (gMsg.flags >> 2) & 1;
     gMsgTextColor = gMsg.savedColor;
-    D_00236E08 = gMsg.savedPortrait;
-    D_00236DFB = gMsg.savedWait;
-    D_00236E0A = gMsg.forcedBox;
+    gMsgBoxSetupKind = gMsg.savedPortrait;
+    gMsgScriptWaitState = gMsg.savedWait;
+    gMsgForcedBox = gMsg.forcedBox;
     gMsgCursor = gMsg.script;
 }
 
 void MsgStepScript(s32 runOnRequest) {
     msgLoad();
-    if (D_00236DFC != 0) {
+    if (gMsgScriptDone != 0) {
         gMsg.id = MSG_NONE;
     } else {
         MsgRunCommands();
         if ((gMsg.flags >> 1) & 1) {
-            D_00236DFC = 1;
+            gMsgScriptDone = 1;
             if (gMsg.flags & MSG_RUN_ON_REQUEST) {
                 gMsg.id = MSG_NONE;
             }
@@ -80,11 +80,11 @@ void MsgStepScript(s32 runOnRequest) {
             } else {
                 gMsg.flags &= 0xF8;
             }
-            gMsg.flags |= D_00236DFC << 1;
+            gMsg.flags |= gMsgScriptDone << 1;
             gMsg.flags |= gMsgWideFont << 2;
             gMsg.savedColor = gMsgTextColor;
-            gMsg.savedPortrait = D_00236E08;
-            gMsg.savedWait = D_00236DFB;
+            gMsg.savedPortrait = gMsgBoxSetupKind;
+            gMsg.savedWait = gMsgScriptWaitState;
             gMsg.script = gMsgCursor;
         }
     }

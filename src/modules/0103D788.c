@@ -28,7 +28,7 @@ void func_0103D788(s32 a0) {
     M(s32, M(s32, v4, 0x20), 0x14) = M(s32, a0, 0xa4);
     M(s32, M(s32, v4, 0x20), 0x18) = M(s32, a0, 0xa8);
     M(s32, M(s32, v4, 0x20), 0x1c) = M(s32, a0, 0xac);
-    if (!(func_00122150((a0 + 128), a0))) {
+    if (!(EnvLightPickNearest((a0 + 128), a0))) {
         njCnkEasyDrawMotion(M(s32, v4, 0x20), M(s32, v4, 0x24), M(f32, a0, 0x38));
         DrawViewSet(0);
     } else {

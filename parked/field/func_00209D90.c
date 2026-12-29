@@ -12,7 +12,7 @@ typedef struct  {
 } S209D90;
 extern S209D90Node *D_2480E0[];
 
-S209D90Node *func_00209D90(S209D90 *arg0, s32 arg1) {
+S209D90Node *ModelNodeByIndex(S209D90 *arg0, s32 arg1) {
     S209D90Node *node = arg0->root;
     s32 i = 0;
     s32 depth = 0;

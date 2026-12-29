@@ -1,33 +1,29 @@
 #include "common.h"
+#include "field_item.h"
+#include "slots.h"
 
-extern s32 D_002387E8[];
+extern s32 gMenuLabelTexts[];
 extern void *gMenuTextTexList;
 
-void TextDrawSjisProportional(s32 id, void **out, s32 arg2, s32 arg3);
+void TextDrawSjisProportional(s32 text, void **texList, s32 line, s32 flags);
 
-void MenuDrawLabel(s32 index, s32 arg1) {
-    TextDrawSjisProportional(D_002387E8[index], &gMenuTextTexList, arg1, 0x100);
+void MenuDrawLabel(s32 label, s32 line) {
+    TextDrawSjisProportional(gMenuLabelTexts[label], &gMenuTextTexList, line, 0x100);
 }
 
-typedef struct  {
-    u8 pad0[0x3A];
-    u8 category;
-    u8 pad3B[9];
-    u32 effect;
-    u8 pad48[8];
-} Item;
 extern u8 *gSaveData;
-extern Item *mapModelTable;
+extern ItemRecord *gItemTable;
 extern s32 *gMenuEntryLists;
 extern s32 gMenuEntryListCounts[6];
 
+/* lists the items held, by kind; or those member `flag` - 1 can equip, by slot */
 void MenuBuildItemLists(s32 flag) {
     u8 *save = gSaveData;
-    Item *item = mapModelTable;
+    ItemRecord *item = gItemTable;
     s8 *held;
     s32 i;
     gMenuEntryListCounts[0] = (gMenuEntryListCounts[1] = (gMenuEntryListCounts[2] = (gMenuEntryListCounts[3] = (gMenuEntryListCounts[4] = (gMenuEntryListCounts[5] = 0)))));
-((s32 (*)(void *, s32, s32)) *((s32 *) 0x10199C))(gMenuEntryLists, 0, 0x1800);
+((s32 (*)(void *, s32, s32)) *(s32 *)memsetSlot)(gMenuEntryLists, 0, 0x1800);
     held = ((s8 *) save) + 0x24;
     for (i = 1; i < 0x320; i++) {
         item++;
@@ -55,9 +51,9 @@ void MenuBuildItemLists(s32 flag) {
                     gMenuEntryLists[(gMenuEntryListCounts[5]++) + 0x500] = i;
                 }
             } else {
-                u32 effect = item->effect;
-                if ((effect != 0xFFFFFFFF) && ((((u8 *) mapModelTable)[effect] >> (flag - 1)) & 1)) {
-                    switch ((s8) (item->category - 4)) {
+                u32 equip = item->equip;
+                if ((equip != ITEM_NONE) && ((((u8 *) gItemTable)[equip] >> (flag - 1)) & 1)) {
+                    switch ((s8) ((u8)item->type - 4)) {
                         case 0:
                             gMenuEntryLists[gMenuEntryListCounts[0]++] = i;
                             break;

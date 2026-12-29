@@ -11,8 +11,8 @@ typedef struct {
     u8 flags;
 } Unk00164F50;
 
-extern Block0010F570 *D_16C330[];
-extern s32 D_0016C328;
+extern Block0010F570 *btlPoolBlocks[];
+extern s32 btlPoolFirstFree;
 extern s32 btlOptions;
 extern char D_00166498[];
 
@@ -26,7 +26,7 @@ void BattleFree(void *data) {
     if (block != 0) {
         block--;
         index = block->index;
-        if (block != D_16C330[index]) {
+        if (block != btlPoolBlocks[index]) {
             while (1) {
                 if (((Unk00164F50 *)&btlOptions)->flags & 0x40) {
                     PRINT(0x10007, D_00166498);
@@ -34,10 +34,10 @@ void BattleFree(void *data) {
                 njWaitVSync();
             }
         }
-        if (D_0016C328 > block->index) {
-            D_0016C328 = block->index;
+        if (btlPoolFirstFree > block->index) {
+            btlPoolFirstFree = block->index;
         }
-        D_16C330[block->index] = 0;
+        btlPoolBlocks[block->index] = 0;
         memFree(block);
     }
 }

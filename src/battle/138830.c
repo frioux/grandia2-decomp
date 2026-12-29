@@ -7,15 +7,15 @@ typedef struct {
     void *data;
 } Unk1702E0;
 
-extern Unk1702E0 *D_00170340[12];
+extern Unk1702E0 *btlHudLabelMarks[12];
 extern void BattleFree(void *block);
 
-void func_00138830(void) {
+void BtlHudLabelMarksUpdate(void) {
     s32 i;
     Unk1702E0 *p;
 
     for (i = 0; i < 12; i++) {
-        p = D_00170340[i];
+        p = btlHudLabelMarks[i];
         if (p != 0) {
             switch (p->state) {
             case 0:
@@ -27,7 +27,7 @@ void func_00138830(void) {
             case 1:
                 if (p->timer >= 0x40) {
                     BattleFree(p);
-                    D_00170340[i] = 0;
+                    btlHudLabelMarks[i] = 0;
                     continue;
                 }
                 break;

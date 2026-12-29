@@ -36,53 +36,53 @@ typedef struct {
 } Camera0010AC08;
 
 extern Unit0010AC08 btlUnits[];
-extern Unit0010AC08 D_00162468[];
-extern Camera0010AC08 D_00165738;
+extern Unit0010AC08 btlEnemyUnits[];
+extern Camera0010AC08 btlCameraView;
 extern s32 btlActingUnit;
-extern s32 D_00164ACC;
-extern s32 D_001661AC;
+extern s32 btlEnemiesLeft;
+extern s32 btlCameraFacingYaw;
 extern s32 btlPhase;
-extern void func_0011A370(Unit0010AC08 *);
-extern void func_0011A2C8(Unit0010AC08 *, s32);
-extern void func_00136A68(s32);
+extern void BtlSchedActStart(Unit0010AC08 *);
+extern void BtlUnitSetState(Unit0010AC08 *, s32);
+extern void BtlHudComboPopupAdd(s32);
 extern s32 SePlay(s32, s32);
 
 /* Ends the battle well: the enemies vanish and the party celebrates. */
-void func_0010AC08(void) {
+void BtlForceVictory(void) {
     Unit0010AC08 *unit;
     s32 i;
     s32 first;
 
-    for (i = 7, unit = D_00162468; i >= 0; i--, unit++) {
+    for (i = 7, unit = btlEnemyUnits; i >= 0; i--, unit++) {
         if (unit->state >= 2) {
             unit->unk3C = 0.5f;
             unit->unk68 = 0;
             unit->hp = 0;
             unit->flags60 = 8;
             if (btlActingUnit == 12) {
-                func_0011A370(unit);
+                BtlSchedActStart(unit);
             }
-            func_0011A2C8(unit, 2);
+            BtlUnitSetState(unit, 2);
             {
                 s32 id = unit->id;
 
                 unit->unkDC = 0x80;
                 unit->unkE0 = 1;
-                func_00136A68(id);
+                BtlHudComboPopupAdd(id);
             }
             unit->unkC0 = 0;
             unit->unkC8 = 1.0f;
             SePlay(0x15, 0);
-            D_00164ACC--;
+            btlEnemiesLeft--;
         }
     }
-    D_001661AC = ((s32)(atan2f(D_00165738.x, D_00165738.z) * 65536.0 / 6.283184) - 0x8000) & 0xFFFF;
+    btlCameraFacingYaw = ((s32)(atan2f(btlCameraView.x, btlCameraView.z) * 65536.0 / 6.283184) - 0x8000) & 0xFFFF;
     for (i = 0, unit = btlUnits; i < 4; i++, unit++) {
         if (unit->state >= 0x40) {
             break;
         }
     }
-    func_0011A2C8(unit, 0x83);
+    BtlUnitSetState(unit, 0x83);
     first = i;
     unit->pace = 0.0f;
     unit->status &= ~6;
@@ -93,7 +93,7 @@ void func_0010AC08(void) {
             unit->status &= ~6;
             if (i != first) {
                 if (unit->state >= 0x80) {
-                    func_0011A2C8(unit, 0x82);
+                    BtlUnitSetState(unit, 0x82);
                 } else {
                     unit->unkDC = 0x82;
                     unit->unkE0 = 0;

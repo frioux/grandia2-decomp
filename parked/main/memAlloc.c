@@ -9,7 +9,7 @@ typedef struct {
 extern Block syMallocBlocks[];
 extern s32 syMallocUsedSize;
 extern s32 syMallocFreeSize;
-extern u32 func_0029A3E8(s32);
+extern u32 malloc(s32);
 extern s32 scePrintf(const char *, ...);
 
 /* Allocate from the heap and remember the block; on failure print the heap and stop. */
@@ -17,7 +17,7 @@ void *memAlloc(s32 size) {
     u32 data;
     s32 i;
 
-    data = func_0029A3E8(size);
+    data = malloc(size);
     if (data != 0) {
         for (i = 0; i < 0x400; i++) {
             if (syMallocBlocks[i].data == 0) {

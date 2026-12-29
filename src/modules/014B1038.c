@@ -39,7 +39,7 @@ s32 func_014B1038(s32 a0, s32 a1) {
         M(f32, M(s32, a0, 0x8), 0x18) = 2.0f;
         M(f32, M(s32, a0, 0x8), 0x1c) = 1.5f;
         if (M(s32, a0, 0x4) == 64) {
-            func_0011CE28(M(s32, a1, 0x18), M(s32, a0, 0x8), M(s32, M(s32, a0, 0x8), 0xa8));
+            BtlHitResolve(M(s32, a1, 0x18), M(s32, a0, 0x8), M(s32, M(s32, a0, 0x8), 0xa8));
         }
         if (!(M(s32, a0, 0x21c))) {
             (*(s32 *)a0)++;

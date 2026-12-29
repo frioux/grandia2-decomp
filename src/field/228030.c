@@ -7,7 +7,7 @@ typedef struct {
     u16 unk8;
 } S228030_temp_v0;
 
-void func_00228030(void) {
+void GuestAttachEnd(void) {
     S228030_temp_v0 *temp_v0;
 
     temp_v0 = PartyGetMemberById(8);

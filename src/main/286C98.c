@@ -12,7 +12,7 @@ typedef struct {
 
 Info *sceGsGetGParam(void);
 
-s16 func_00286C98(s16 psm, s16 w, s16 h) {
+s16 sceGszbufaddr(s16 psm, s16 w, s16 h) {
     Info *gp;
     s32 fbw;
     s32 fbh;

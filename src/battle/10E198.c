@@ -12,7 +12,7 @@ typedef struct {
 
 #define DRAW (*(void (**)(Sprite0010E198 *, s32, f32, s32))njDrawTriangle2DSlot)
 
-void func_0010E198(Sprite0010E198 *sprite, s32 outline, f32 z, f32 dx) {
+void BtlDrawQuadOutlined(Sprite0010E198 *sprite, s32 outline, f32 z, f32 dx) {
     Vec0010E198 pos[4];
     Vec0010E198 *saved;
     s32 i;

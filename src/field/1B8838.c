@@ -6,7 +6,7 @@
 
 extern u16 *evtMsgTileGrid;
 extern NJS_TEXLIST gMsgTexList;
-extern NJS_TEXANIM *D_00239894;
+extern NJS_TEXANIM *gMsgTileCells;
 
 /* draws the grid of background tiles, a run of equal tiles as one wide sprite */
 void MsgTileGridDraw(void) {
@@ -21,7 +21,7 @@ void MsgTileGridDraw(void) {
     njColorBlendingMode(0, 8);
     njColorBlendingMode(1, 6);
     sprite.tlist = &gMsgTexList;
-    sprite.tanim = D_00239894;
+    sprite.tanim = gMsgTileCells;
     sprite.sy = 1.0f;
     sprite.p.z = 0.0f;
     sprite.ang = 0;

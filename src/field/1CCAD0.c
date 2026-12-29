@@ -11,13 +11,13 @@ typedef struct {
 } Obj1CCAD0;
 
 extern Obj1CCAD0 *PartyMemberGet(s32 index);
-extern f32 D_00246C88[3];
+extern f32 gPartyLeaderPosition[3];
 
 f32 *PartyLeaderGetPosition(void) {
     Model1CCAD0 *m = PartyMemberGet(0)->model;
 
-    D_00246C88[0] = m->pos[0];
-    D_00246C88[1] = m->pos[1];
-    D_00246C88[2] = m->pos[2];
-    return D_00246C88;
+    gPartyLeaderPosition[0] = m->pos[0];
+    gPartyLeaderPosition[1] = m->pos[1];
+    gPartyLeaderPosition[2] = m->pos[2];
+    return gPartyLeaderPosition;
 }

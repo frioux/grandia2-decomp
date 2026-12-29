@@ -29,12 +29,12 @@ typedef struct {
     Panel panel;
 } Popup;
 
-extern Popup *D_001703F8;
-extern void *func_0010F410(s32);
+extern Popup *btlCaption;
+extern void *BattleAlloc(s32);
 
 /* Makes the popup of an owner, or restarts it for a new one. */
-void func_00141518(s32 owner, s32 arg) {
-    Popup *popup = D_001703F8;
+void BtlCaptionShow(s32 owner, s32 arg) {
+    Popup *popup = btlCaption;
 
     if (popup == 0) {
         TexInfo info;
@@ -43,8 +43,8 @@ void func_00141518(s32 owner, s32 arg) {
         u32 *pixels;
         s32 i;
 
-        D_001703F8 = func_0010F410(0x60);
-        popup = D_001703F8;
+        btlCaption = BattleAlloc(0x60);
+        popup = btlCaption;
         panel = &popup->panel;
         panel->width = 256.0f;
         panel->height = 128.0f;

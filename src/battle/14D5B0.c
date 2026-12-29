@@ -49,11 +49,11 @@ typedef struct {
 } Frame;
 
 extern Frame btlPads;
-extern s32 D_00161818;
-extern s32 D_00165B30;
+extern s32 btlPadPressed;
+extern s32 dbgAiSkill;
 
-extern void func_00117848(s32 a, s32 b, s32 c, s32 d);
-extern void func_001173A0(s32 line, s32 length);
+extern void BtlFadeStart(s32 a, s32 b, s32 c, s32 d);
+extern void BtlTextClear(s32 line, s32 length);
 extern s32 TutorialCondition(s32 condition);
 extern void func_001395F8(s32 arg0);
 extern s32 func_00117270(s32 character, s32 line, s32 x);
@@ -80,7 +80,7 @@ void TutorialStep(void) {
                 break;
             }
             if (t->fade == 0) {
-                func_00117848(1, 0, 0xFF000000, 0x3C);
+                BtlFadeStart(1, 0, 0xFF000000, 0x3C);
                 t->fade = 0x3C;
             }
             return;
@@ -91,9 +91,9 @@ void TutorialStep(void) {
                 t->alpha = 0.0f;
                 t->line = 0;
                 t->width = 0;
-                func_001173A0(0, 0x200);
-                func_001173A0(1, 0x200);
-                func_001173A0(2, 0x200);
+                BtlTextClear(0, 0x200);
+                BtlTextClear(1, 0x200);
+                BtlTextClear(2, 0x200);
                 t->script += 2;
                 return;
             }
@@ -110,19 +110,19 @@ void TutorialStep(void) {
             t->y = Word(t->script);
             break;
         case 0x1A:
-            if (!(D_00161818 & 4)) {
+            if (!(btlPadPressed & 4)) {
                 t->waiting = 2;
                 return;
             }
             t->line = 0;
             t->width = 0;
-            func_001173A0(0, 0x200);
-            func_001173A0(1, 0x200);
-            func_001173A0(2, 0x200);
+            BtlTextClear(0, 0x200);
+            BtlTextClear(1, 0x200);
+            BtlTextClear(2, 0x200);
             t->waiting = 0;
             break;
         case 0x1B:
-            if (!(D_00161818 & 4)) {
+            if (!(btlPadPressed & 4)) {
                 t->waiting = 1;
                 return;
             }
@@ -214,7 +214,7 @@ void TutorialStep(void) {
                 break;
             }
             case 5:
-                D_00165B30 = Word(t->script);
+                dbgAiSkill = Word(t->script);
                 break;
             case 6:
                 t->choice = ReadWord(t) - 1;

@@ -29,15 +29,15 @@ typedef struct {
 } Target;
 
 extern Target *btlTargetMenu;
-extern u32 D_00161818;
+extern u32 btlPadPressed;
 extern u32 btlUnitMask;
-extern f32 D_00164E98[];
+extern f32 btlUnitBlend[];
 extern Unit btlUnits[];
 extern void SePlay(s32, f32 *);
-extern void func_00141518(Unit *, s32);
-extern void func_00133320(void);
+extern void BtlCaptionShow(Unit *, s32);
+extern void IpGaugeSetTargets(void);
 
-void func_00139C10(void) {
+void BtlTargetMenuSelectInput(void) {
     f32 alpha;
     Chooser *chooser;
     Unit *unit;
@@ -57,18 +57,18 @@ void func_00139C10(void) {
             u32 flags = btlUnitMask;
             for (bit = 0x800; bit != 0; bit >>= 1, u--) {
                 if (flags & bit) {
-                    D_00164E98[u->index] = alpha;
+                    btlUnitBlend[u->index] = alpha;
                 }
             }
         }
         return;
     }
     chooser = btlTargetMenu->chooser;
-    if (D_00161818 & 0x40) {
+    if (btlPadPressed & 0x40) {
         if (--btlTargetMenu->cursor < 0) {
             btlTargetMenu->cursor = btlTargetMenu->count - 1;
         }
-    } else if (D_00161818 & 0x80) {
+    } else if (btlPadPressed & 0x80) {
         if (++btlTargetMenu->cursor >= btlTargetMenu->count) {
             btlTargetMenu->cursor = 0;
         }
@@ -84,10 +84,10 @@ void func_00139C10(void) {
             btlTargetMenu->moved = 3;
             unit = &btlUnits[next];
         }
-        func_00141518(unit, btlTargetMenu->moves[unit->index]);
+        BtlCaptionShow(unit, btlTargetMenu->moves[unit->index]);
         btlTargetMenu->position = unit->position;
         btlTargetMenu->blink = 0;
     }
-    func_00133320();
-    D_00164E98[unit->index] = alpha;
+    IpGaugeSetTargets();
+    btlUnitBlend[unit->index] = alpha;
 }

@@ -19,39 +19,39 @@ typedef struct {
 } Actor;
 
 extern Actor btlUnits[];
-extern s32 D_00164AC8;
-extern s32 func_0015BD28(Actor *);
-extern s32 func_0015BC90(Actor *, s32, f32);
-extern s32 func_0015C6A8(Actor *);
-extern s32 func_0015B368(s32, s32);
-extern s32 func_0015B810(Actor *, s32);
-extern s32 func_0015B0B0(s32);
-extern s32 func_0015BB80(Actor *, s32, s32);
-extern s32 func_0015B970();
-extern s32 func_0015BFF8(Actor *, s32);
-extern s32 func_00159610(Actor *, s32, s32);
-extern void func_0011A2C8(Actor *, s32);
+extern s32 btlPartyLeft;
+extern s32 AiTryRevive(Actor *);
+extern s32 AiTryHeal(Actor *, s32, f32);
+extern s32 AiTryDefend(Actor *);
+extern s32 AiBuffShortfall(s32, s32);
+extern s32 AiSelectSpell(Actor *, s32);
+extern s32 AiPickBuffTarget(s32);
+extern s32 AiTrySkill(Actor *, s32, s32);
+extern s32 AiTryRandomSkill();
+extern s32 AiUseSupportSpell(Actor *, s32);
+extern s32 AiPickTarget(Actor *, s32, s32);
+extern void BtlUnitSetState(Actor *, s32);
 
-void func_0015C7E8(Actor *actor) {
+void AiTacticSupport(Actor *actor) {
     f32 score[4];
     s32 best;
     s32 found;
     s32 i;
 
-    if (func_0015BD28(actor) != 0) {
+    if (AiTryRevive(actor) != 0) {
         return;
     }
-    if (func_0015BC90(actor, 0, 0.3f) != 0) {
+    if (AiTryHeal(actor, 0, 0.3f) != 0) {
         return;
     }
-    if (func_0015C6A8(actor) != 0) {
+    if (AiTryDefend(actor) != 0) {
         return;
     }
     best = 0;
-    score[0] = Random() * 0.5f + func_0015B368(1, 0);
-    score[1] = Random() * 0.5f + func_0015B368(2, 0);
-    score[2] = Random() * 0.5f + func_0015B368(4, 0);
-    score[3] = Random() * 0.5f + func_0015B368(8, 0);
+    score[0] = Random() * 0.5f + AiBuffShortfall(1, 0);
+    score[1] = Random() * 0.5f + AiBuffShortfall(2, 0);
+    score[2] = Random() * 0.5f + AiBuffShortfall(4, 0);
+    score[3] = Random() * 0.5f + AiBuffShortfall(8, 0);
     if (score[best] < score[1]) {
         best = 1;
     }
@@ -65,47 +65,47 @@ void func_0015C7E8(Actor *actor) {
         found = 0;
         switch (best) {
         case 0:
-            if (func_0015B810(actor, 0x18) != 0) {
-                found = func_0015B0B0(1);
+            if (AiSelectSpell(actor, 0x18) != 0) {
+                found = AiPickBuffTarget(1);
             }
             break;
         case 1:
-            if (func_0015B810(actor, 0x12) != 0) {
-                found = func_0015B0B0(2);
+            if (AiSelectSpell(actor, 0x12) != 0) {
+                found = AiPickBuffTarget(2);
             }
             break;
         case 2:
-            if (func_0015B810(actor, 0x1F) != 0) {
-                found = func_0015B0B0(4);
+            if (AiSelectSpell(actor, 0x1F) != 0) {
+                found = AiPickBuffTarget(4);
             }
             break;
         case 3:
-            if (func_0015B810(actor, 8) != 0) {
-                found = func_0015B0B0(8);
+            if (AiSelectSpell(actor, 8) != 0) {
+                found = AiPickBuffTarget(8);
             }
             break;
         }
         if (found != 0) {
             actor->target = found & 0xF;
-            func_0011A2C8(actor, 0xA0);
+            BtlUnitSetState(actor, 0xA0);
             return;
         }
     }
-    if (!(actor->stats[0] < 2 && func_0015B368(0xF, 5) > D_00164AC8 * 15)) {
+    if (!(actor->stats[0] < 2 && AiBuffShortfall(0xF, 5) > btlPartyLeft * 15)) {
         f32 roll = Random();
 
         if (roll < 0.6f) {
             if (roll < 0.1f) {
-                if (func_0015B970(actor, 0) != 0) {
+                if (AiTryRandomSkill(actor, 0) != 0) {
                     return;
                 }
             }
-            actor->target = func_00159610(actor, 0, 4);
-            func_0011A2C8(actor, 0x85);
+            actor->target = AiPickTarget(actor, 0, 4);
+            BtlUnitSetState(actor, 0x85);
             return;
         }
     } else {
-        if ((u32)(*actor->record - 5) < 2 && func_0015BB80(actor, 3, actor->index) != 0) {
+        if ((u32)(*actor->record - 5) < 2 && AiTrySkill(actor, 3, actor->index) != 0) {
             return;
         }
     }
@@ -115,14 +115,14 @@ void func_0015C7E8(Actor *actor) {
                 break;
             }
         }
-        if (i >= 4 && func_0015B810(actor, 0x12) != 0) {
+        if (i >= 4 && AiSelectSpell(actor, 0x12) != 0) {
             actor->target = actor->index;
-            func_0011A2C8(actor, 0xA0);
+            BtlUnitSetState(actor, 0xA0);
             return;
         }
     }
-    if (func_0015BFF8(actor, 0) == 0) {
-        actor->target = func_00159610(actor, 0, 4);
-        func_0011A2C8(actor, 0x85);
+    if (AiUseSupportSpell(actor, 0) == 0) {
+        actor->target = AiPickTarget(actor, 0, 4);
+        BtlUnitSetState(actor, 0x85);
     }
 }

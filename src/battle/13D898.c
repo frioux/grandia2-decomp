@@ -31,12 +31,12 @@ typedef struct {
     f32 v2;
 } Quad;
 
-extern s32 D_00161AB8[];
+extern s32 btlFlareTexList[];
 
 #define Fade(value, alpha) (((value) & 0xFFFFFF) | ((s32)((s32)((value) >> 24) * (alpha)) << 24))
 
 /* Draws a window: the shaded back, the four corners and the four edges. */
-void func_0013D898(Window *window) {
+void WindowDraw(Window *window) {
     Vertex vertex[4];
     Quad quad;
     u32 c;
@@ -64,7 +64,7 @@ void func_0013D898(Window *window) {
     c = Fade(c, window->alpha);
     vertex[3].color.color = c;
     njDrawPolygon(vertex, 4, 1);
-    njSetTexture(D_00161AB8);
+    njSetTexture(btlFlareTexList);
     njQuadTextureStart(1);
     z = -1.0f / (window->depth + 0.01f);
     color = (u32)(window->alpha * 4278190080.0f) | 0xFFFFFF;

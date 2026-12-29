@@ -1,7 +1,7 @@
 #include "common.h"
 
 extern void *McGetWork();
-extern void func_002044B8(s32);
+extern void McMount(s32);
 extern void SaveSlotsClear();
 extern s32 gMcOperation;
 
@@ -13,7 +13,7 @@ typedef struct {
     s32 unk58;
 } S204AE0_temp_v0;
 
-void func_00204AE0(s32 arg0) {
+void SaveCardOpen(s32 arg0) {
     S204AE0_temp_v0 *temp_v0;
     temp_v0 = McGetWork();
     if (((u32) (temp_v0->unk54)) > 0xDFFFU) {
@@ -22,7 +22,7 @@ void func_00204AE0(s32 arg0) {
         temp_v0->unk58 = 0;
         return;
     }
-    func_002044B8(arg0);
+    McMount(arg0);
     SaveSlotsClear();
     gMcOperation = 5;
 }

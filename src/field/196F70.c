@@ -1,10 +1,10 @@
 #include "common.h"
 #include "field_msg.h"
 
-extern u8 D_00236DFB;    /* window state the script waits on */
+extern u8 gMsgScriptWaitState;    /* window state the script waits on */
 extern u8 gMsgSoundWait;    /* waiting for a sound to load */
-extern u16 D_00236E90;   /* handle waited on */
-extern u8 D_00236E94;    /* lay out more text once it has loaded */
+extern u16 gMsgSoundWaitHandle;   /* handle waited on */
+extern u8 gMsgSoundWaitRelayout;    /* lay out more text once it has loaded */
 extern f32 gMsgScriptWait;   /* script wait, in frames */
 extern u8 *gSaveData;   /* the game's save data */
 
@@ -28,12 +28,12 @@ void MsgScriptTick(void) {
         return;
     }
     if (gMsgSoundWait) {
-        sdGetStatus(gChannels[D_00236E90].handle, &status);
+        sdGetStatus(gChannels[gMsgSoundWaitHandle].handle, &status);
         if (status.state == SD_LOADING) {
             return;
         }
         if (status.state == SD_READY) {
-            if (D_00236E94) {
+            if (gMsgSoundWaitRelayout) {
                 gWin.flags = (gWin.flags & ~WIN_TIMER) | WIN_LAYOUT;
             }
             gMsgSoundWait = 0;
@@ -41,7 +41,7 @@ void MsgScriptTick(void) {
     }
     if (gMsg.id != MSG_NONE) {
         if (gMsg.savedWait != 0xFF) {
-            u8 state = D_00236DFB = gWin.state;
+            u8 state = gMsgScriptWaitState = gWin.state;
 
             if (state != WIN_CLOSED) {
                 return;
@@ -61,7 +61,7 @@ void MsgScriptTick(void) {
 }
 
 extern u8 gFieldMenuOpen;
-extern s32 D_00239424;
+extern s32 gFieldPlayFrames;
 extern u16 gMsgAutoCloseTimer; /* frames until the message closes itself */
 extern FieldPad *gFieldPad;
 
@@ -86,7 +86,7 @@ s32 MsgRequest(u16 id, u8 box) {
         if ((gMsg.id & 0xF000) != 0xE000) {
             busy = 1;
         } else if (gMsg.id == 0xE000 && (id & 0xF000) == 0xE000) {
-            if (D_00239424 < 10) {
+            if (gFieldPlayFrames < 10) {
                 busy = 1;
             }
         } else if (gMsg.id == id) {

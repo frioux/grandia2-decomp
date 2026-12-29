@@ -6,7 +6,7 @@ extern s32 btlActingUnit;
 extern s32 BtlUnitMoveToward(Actor *, ActorVec *, s32, f32, f32);
 
 /* An enemy runs to where the camera looks. */
-void func_00150998(Actor *actor) {
+void ActionPartyEscapeFollow(Actor *actor) {
     EnemyData *data = actor->data;
 
     switch (actor->state) {

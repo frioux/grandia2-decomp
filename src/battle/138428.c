@@ -10,7 +10,7 @@ extern Unk1702E0 *btlHudStatChanges[12];
 extern s32 btlActingUnit;
 extern void BattleFree(void *block);
 
-void func_00138428(void) {
+void BtlHudStatChangesUpdate(void) {
     s32 i;
     Unk1702E0 *p;
 

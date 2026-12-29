@@ -2,7 +2,7 @@
 
 extern u64 D_0040FB70;
 
-u64 func_0025FF88(void) {
+u64 gsGetZbufPage(void) {
     return D_0040FB70 & 0x1FF;
 }
 
@@ -61,7 +61,7 @@ void gsSetClearColor(s32, s32, s32, s32);
 void FlushCache(s32);
 s32 sceGsSyncV(s32);
 void sceGsSyncPath(s32, s16);
-void func_00285A20(DBuff *, s32);
+void sceGsSwapDBuff(DBuff *, s32);
 
 /* set up the two 640x448 display buffer pairs */
 void gsInitDisplay(void) {
@@ -101,7 +101,7 @@ void gsInitDisplay(void) {
     FlushCache(0);
     gsDisplayField = sceGsSyncV(0) == 0;
     sceGsSyncPath(0, 0);
-    func_00285A20(&gsDoubleBuffer, 0);
+    sceGsSwapDBuff(&gsDoubleBuffer, 0);
     sceGsSyncPath(0, 0);
-    func_00285A20(&gsDoubleBuffer, 1);
+    sceGsSwapDBuff(&gsDoubleBuffer, 1);
 }

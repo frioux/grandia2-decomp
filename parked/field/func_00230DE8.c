@@ -18,16 +18,16 @@ typedef struct  {
     f32 x;
     f32 y;
 } S249920;
-extern S2498A4 *D_002498A4;
+extern S2498A4 *gLaneGameRunner;
 extern s16 D_00249910;
 extern s16 D_00249918;
 extern s16 D_0024991A;
 extern S249914 *D_00249914;
 extern f32 D_00249920[3];
-extern s16 D_002498B0;
-extern s16 D_0023B8DA;
+extern s16 gLaneGameRunnerDelay;
+extern s16 gLaneGameLevel;
 extern s16 D_0023B9A0[];
-extern f32 func_00231540(f32);
+extern f32 RandScaleMiniGameDraw(f32);
 extern f32 RandSpreadMiniGameDraw(f32);
 extern s32 SndAlloc(s32);
 extern void SndPlay(s32, s32);
@@ -39,7 +39,7 @@ void func_00230DE8(void) {
     f32 dx;
     f32 dy;
     f32 dz;
-    if (D_0023B8DA == 0) {
+    if (gLaneGameLevel == 0) {
         return;
     }
     switch (D_00249918) {
@@ -49,7 +49,7 @@ void func_00230DE8(void) {
                 break;
             }
         }
-            range = func_00231540(3.0f);
+            range = RandScaleMiniGameDraw(3.0f);
             D_00249914->y = 300.0f;
             D_00249914->x = 4360.0f;
             if (range < 1.0f) {
@@ -69,7 +69,7 @@ void func_00230DE8(void) {
         case 1:
             D_00249920[1] += -4.0f;
             obj = D_00249914;
-            p = D_002498A4->position;
+            p = gLaneGameRunner->position;
             obj->x += D_00249920[0];
             obj->y += D_00249920[1];
             obj->z += D_00249920[2];
@@ -78,7 +78,7 @@ void func_00230DE8(void) {
             dy = obj->y - p[3];
             if ((njSqrt((dx * dx) + (dz * dz)) < 20.0f) && (__builtin_fabsf(dy) < 40.0f)) {
             D_00249918 = 2;
-            D_002498B0 = 150;
+            gLaneGameRunnerDelay = 150;
             do {
             }
             while (0);
@@ -89,15 +89,15 @@ void func_00230DE8(void) {
         }
             break;
         case 2:
-            if (D_002498B0 > 0) {
-            D_002498B0--;
-            p = D_002498A4->position;
+            if (gLaneGameRunnerDelay > 0) {
+            gLaneGameRunnerDelay--;
+            p = gLaneGameRunner->position;
             D_00249914->x = p[2];
             D_00249914->y = p[3];
             D_00249914->z = p[4];
             break;
         }
-            D_00249920[0] = func_00231540(15.0f);
+            D_00249920[0] = RandScaleMiniGameDraw(15.0f);
             D_00249920[1] = 0.0f;
             D_00249920[2] = RandSpreadMiniGameDraw(15.0f);
             D_00249918 = 3;
@@ -111,7 +111,7 @@ void func_00230DE8(void) {
             if (D_00249914->y < (-500.0f)) {
             D_00249914->flags |= 8;
             D_00249918 = 0;
-            D_0024991A = D_0023B9A0[D_0023B8DA] + func_00231540(30.0f);
+            D_0024991A = D_0023B9A0[gLaneGameLevel] + RandScaleMiniGameDraw(30.0f);
         }
             break;
     }

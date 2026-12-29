@@ -16,7 +16,7 @@ typedef struct TenantChr {
     ChrAnimBits *anim;
 } TenantChr;
 
-void func_001D5510(TenantChr *, s32, s32, f32, f32);
+void ChrTenantSlotsMoveAdd41(TenantChr *, s32, s32, f32, f32);
 
 s32 ChrTenantOpAppear(void *ctl, TenantChr *c) {
     if (c->wait > 0) {
@@ -32,7 +32,7 @@ s32 ChrTenantOpAppear(void *ctl, TenantChr *c) {
     } else {
         c->wait = 0;
         c->state = 0x11;
-        func_001D5510(c, 0xFFFFFF, 0x1E, 1.0f, 0.0f);
+        ChrTenantSlotsMoveAdd41(c, 0xFFFFFF, 0x1E, 1.0f, 0.0f);
         c->flags |= 1;
     }
     return 1;

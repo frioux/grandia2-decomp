@@ -29,7 +29,7 @@ void func_01908988(s32 a0) {
             (*(s32 *)v8)++;
             if (*(s32 *)v8 >= 7) {
                 *(s32 *)v8 = 0;
-                func_00121848(M(s32, v8, 0x8));
+                EnvLightFree(M(s32, v8, 0x8));
                 M(s32, v8, 0x8) = -1;
                 return;
             } else {
@@ -39,6 +39,6 @@ void func_01908988(s32 a0) {
         break;
     }
     if (M(s32, v8, 0x8) >= 0) {
-        func_00121AB0(M(s32, v8, 0x8), (M(f32, v8, 0x4) * 0.5f));
+        EnvLightSetIntensity(M(s32, v8, 0x8), (M(f32, v8, 0x4) * 0.5f));
     }
 }

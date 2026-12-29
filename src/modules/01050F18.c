@@ -83,7 +83,7 @@ void func_01050F18(s32 a0) {
         v8.w = 0xffffffff;
         v8.sb[3] = ((s32)(*(f32 *)v30 * 255.0f));
         njSetQuadTexture(0, v8.w);
-        func_001191E8(((u8 *)v60), D_010599B0, M(f32, v30, 0x4), M(f32, v30, 0x8), M(f32, v30, 0xc), v80);
+        BtlSpriteDraw3d(((u8 *)v60), D_010599B0, M(f32, v30, 0x4), M(f32, v30, 0x8), M(f32, v30, 0xc), v80);
     }
     njQuadTextureEnd();
 }

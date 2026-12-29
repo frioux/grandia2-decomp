@@ -22,7 +22,7 @@ void sysUserExit(void) {
     syBtExit();
 }
 
-void func_002505B8(void) {
+void sysMain(void) {
     u32 arg = 0;
 
     __main();

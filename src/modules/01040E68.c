@@ -35,7 +35,7 @@ void func_01040E68(s32 a0) {
             M(f32, a0, 0x84) = (M(f32, a0, 0x84) + M(f32, a0, 0x108));
             if (M(f32, a0, 0x84) <= M(f32, a0, 0x70)) {
                 M(s32, a0, 0x84) = 0;
-                func_0011A2C8(a0, 64);
+                BtlUnitSetState(a0, 64);
             } else {
                 M(f32, a0, 0x108) = (M(f32, a0, 0x108) - 1.0f);
             }

@@ -15,28 +15,28 @@ typedef struct {
     HeapEntry entries[1];
 } HeapList;
 
-extern HeapList D_0023A440;
+extern HeapList gFieldHeapList;
 extern s8 D_002378BC;
-extern s32 D_00246A88;
-extern s32 D_00246A8C;
-extern s32 D_00246A90;
+extern s32 gMenuFileBuffer;
+extern s32 gMenuFilePartition;
+extern s32 gMenuFileBufferUsed;
 extern s32 D_00246A98[11];
-extern s32 D_0023A354;
-extern s32 D_0023A398;
+extern s32 gFieldMenuDir;
+extern s32 gMsgFaceData;
 extern void *gSaveData;
 extern void *gMembers[];
-extern s32 D_00236E88;
+extern s32 gFontCharCount;
 extern void *D_0023A35C;
 extern void *D_0023A364;
-extern void *D_0023A374;
-extern void *D_0023A380;
-extern void *D_0023A37C;
-extern void *D_0023A378;
-extern void *D_0023A384;
-extern void *mapModelTable;
-extern void *D_00236E6C;
-extern void *D_00236E70;
-extern void *D_00236E74;
+extern void *gSkillBookTable;
+extern void *gMemberSkillTable;
+extern void *gSkillTable;
+extern void *gSetSkillBookTable;
+extern void *gSetSkillTable;
+extern void *gItemTable;
+extern void *gFontGlyphData;
+extern void *gFontCharCodes;
+extern void *gFontGlyphMargins;
 extern void *FieldHeapAlloc(s32 size);
 extern s32 FieldReadStart(s32 partition, s32 file, void *(*alloc)(s32));
 extern s32 FieldReadState(s32 read);
@@ -45,7 +45,7 @@ extern void *FieldReadData();
 extern s32 FieldReadFree(s32 read);
 extern void *FieldStaticAlloc32(s32 size);
 extern s32 TextBuffersAlloc(void);
-extern s32 func_001BC3B0(char *name, s32 arg1);
+extern s32 MenuLoadPartition(char *name, s32 arg1);
 
 s32 MenuLoadResourcesStep(void) {
     s32 read;
@@ -54,21 +54,21 @@ s32 MenuLoadResourcesStep(void) {
     s32 unused[8];
     switch (D_002378BC) {
         case 0:
-            D_00246A88 = (s32) FieldStaticAlloc32(0x118);
-            D_00246A8C = 0xA0;
-            D_00246A90 = 0;
+            gMenuFileBuffer = (s32) FieldStaticAlloc32(0x118);
+            gMenuFilePartition = 0xA0;
+            gMenuFileBufferUsed = 0;
             TextBuffersAlloc();
-            D_0023A398 = (s32) FieldStaticAlloc32(0x49000);
+            gMsgFaceData = (s32) FieldStaticAlloc32(0x49000);
             gSaveData = FieldStaticAlloc32(0x678);
             gMembers[0] = FieldStaticAlloc32(0x57C);
             (*(void (**)(s32 *, s32, s32))memsetSlot)(gSaveData, 0, 0x678);
             (*(void (**)(s32 *, s32, s32))memsetSlot)(gMembers[0], 0, 0x57C);
-            gdFsSetDir(D_0023A354);
-            func_001BC3B0(STR_00240E80, 0xB);
-            func_001BC3B0(STR_00240E90, 0xC);
-            func_001BC3B0(STR_00240EA0, 0x15);
-            func_001BC3B0(STR_00240EB0, 1);
-            func_001BC3B0(STR_00240EC0, 9);
+            gdFsSetDir(gFieldMenuDir);
+            MenuLoadPartition(STR_00240E80, 0xB);
+            MenuLoadPartition(STR_00240E90, 0xC);
+            MenuLoadPartition(STR_00240EA0, 0x15);
+            MenuLoadPartition(STR_00240EB0, 1);
+            MenuLoadPartition(STR_00240EC0, 9);
             D_002378BC++;
             break;
         case 1:
@@ -122,7 +122,7 @@ s32 MenuLoadResourcesStep(void) {
             data = FieldReadData(read);
             (*(void (**)(s32 *, void *, s32))njMemCopy32Slot)(buffer, data, size >> 5);
             FieldHeapFree(data);
-            D_0023A374 = buffer;
+            gSkillBookTable = buffer;
             FieldReadFree(read);
             D_002378BC++;
         }
@@ -136,7 +136,7 @@ s32 MenuLoadResourcesStep(void) {
             data = FieldReadData(read);
             (*(void (**)(s32 *, void *, s32))njMemCopy32Slot)(buffer, data, size >> 5);
             FieldHeapFree(data);
-            D_0023A380 = buffer;
+            gMemberSkillTable = buffer;
             FieldReadFree(read);
             D_002378BC++;
         }
@@ -150,7 +150,7 @@ s32 MenuLoadResourcesStep(void) {
             data = FieldReadData(read);
             (*(void (**)(s32 *, void *, s32))njMemCopy32Slot)(buffer, data, size >> 5);
             FieldHeapFree(data);
-            D_0023A37C = buffer;
+            gSkillTable = buffer;
             FieldReadFree(read);
             D_002378BC++;
         }
@@ -164,7 +164,7 @@ s32 MenuLoadResourcesStep(void) {
             data = FieldReadData(read);
             (*(void (**)(s32 *, void *, s32))njMemCopy32Slot)(buffer, data, size >> 5);
             FieldHeapFree(data);
-            D_0023A378 = buffer;
+            gSetSkillBookTable = buffer;
             FieldReadFree(read);
             D_002378BC++;
         }
@@ -178,7 +178,7 @@ s32 MenuLoadResourcesStep(void) {
             data = FieldReadData();
             (*(void (**)(s32 *, void *, s32))njMemCopy32Slot)(buffer, data, size >> 5);
             FieldHeapFree(data);
-            D_0023A384 = buffer;
+            gSetSkillTable = buffer;
             FieldReadFree(read);
             D_002378BC++;
         }
@@ -195,7 +195,7 @@ s32 MenuLoadResourcesStep(void) {
             data = FieldReadData(read);
             (*(void (**)(s32 *, void *, s32))njMemCopy32Slot)(buffer, data, size >> 5);
             FieldHeapFree(data);
-            mapModelTable = buffer;
+            gItemTable = buffer;
             FieldReadFree(read);
             D_002378BC++;
         }
@@ -210,7 +210,7 @@ s32 MenuLoadResourcesStep(void) {
             data = FieldReadData(read);
             (*(void (**)(s32 *, void *, s32))njMemCopy32Slot)(buffer, data, size >> 5);
             FieldHeapFree(data);
-            D_00236E6C = buffer;
+            gFontGlyphData = buffer;
             FieldReadFree(read);
             D_002378BC++;
         }
@@ -225,8 +225,8 @@ s32 MenuLoadResourcesStep(void) {
             data = FieldReadData(read);
             (*(void (**)(s32 *, void *, s32))njMemCopy32Slot)(buffer, data, size >> 5);
             FieldHeapFree(data);
-            D_00236E70 = buffer;
-            D_00236E88 = size;
+            gFontCharCodes = buffer;
+            gFontCharCount = size;
             FieldReadFree(read);
             D_002378BC++;
         }
@@ -241,7 +241,7 @@ s32 MenuLoadResourcesStep(void) {
             data = FieldReadData(read);
             (*(void (**)(s32 *, void *, s32))njMemCopy32Slot)(buffer, data, size >> 5);
             FieldHeapFree(data);
-            D_00236E74 = buffer;
+            gFontGlyphMargins = buffer;
             FieldReadFree(read);
             D_002378BC++;
         }

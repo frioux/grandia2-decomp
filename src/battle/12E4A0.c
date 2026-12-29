@@ -10,10 +10,10 @@ typedef struct {
     s32 angle[2];           /* +0x18 */
 } Ripple0012E4C8;
 
-extern Ripple0012E4C8 D_0016F0F8[];
+extern Ripple0012E4C8 fxStoredDamageMarks[];
 
-void func_0012E4A0(s32 *p) {
-    Ripple0012E4C8 *r = (Ripple0012E4C8 *)(*p * sizeof(Ripple0012E4C8) + (s32)D_0016F0F8);
+void FxStoredDamageMarkBurst(s32 *p) {
+    Ripple0012E4C8 *r = (Ripple0012E4C8 *)(*p * sizeof(Ripple0012E4C8) + (s32)fxStoredDamageMarks);
 
     r->size = 1.5f;
 }
@@ -22,15 +22,15 @@ typedef struct {
     s32 id;
 } Unit0012E4C8;
 
-extern s32 D_00165C50[];
+extern s32 btlHitStoredDamage[];
 
 /* Ages the two ripples under a unit, starting new ones at random. */
-void func_0012E4C8(Unit0012E4C8 *unit) {
-    Ripple0012E4C8 *ripple = &D_0016F0F8[unit->id];
+void FxStoredDamageMarkUpdate(Unit0012E4C8 *unit) {
+    Ripple0012E4C8 *ripple = &fxStoredDamageMarks[unit->id];
     s32 i;
 
     if (ripple->alpha <= 0.0f) {
-        if (D_00165C50[unit->id] <= 0) {
+        if (btlHitStoredDamage[unit->id] <= 0) {
             return;
         }
         ripple->alpha = 1.0f;
@@ -38,7 +38,7 @@ void func_0012E4C8(Unit0012E4C8 *unit) {
         ripple->age[1] = 0.0f;
         ripple->age[0] = 0.0f;
     }
-    if (D_00165C50[unit->id] <= 0) {
+    if (btlHitStoredDamage[unit->id] <= 0) {
         ripple->alpha -= 1.0f / 32.0f;
     }
     if (ripple->size > 0.0f) {

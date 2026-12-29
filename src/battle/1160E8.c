@@ -24,15 +24,15 @@ typedef struct {
     s32 uv;
 } Strip001160E8;
 
-extern Ripple001160E8 D_0016CBF0;
-extern u8 D_0016CBE8[];
-extern void func_0010B0B0(Strip001160E8 *, s32);
-extern void func_0010DEB8(Strip001160E8 *, f32, s32, u32);
-extern void func_0010B130(Strip001160E8 *);
+extern Ripple001160E8 btlScreenFxKind;
+extern u8 btlScreenFxTexList[];
+extern void BtlKeyListAlloc8(Strip001160E8 *, s32);
+extern void BtlDrawTriangle2D(Strip001160E8 *, f32, s32, u32);
+extern void BtlKeyListFree8(Strip001160E8 *);
 
 /* Draws the screen as a waving strip of seventeen rows. */
-void func_001160E8(void) {
-    Ripple001160E8 *ripple = &D_0016CBF0;
+void BtlScreenFxDrawWave(void) {
+    Ripple001160E8 *ripple = &btlScreenFxKind;
     Strip001160E8 strip;
     s32 i;
     f32 y;
@@ -43,10 +43,10 @@ void func_001160E8(void) {
     } else {
         ripple->time++;
     }
-    (*(void (**)(void *))njSetTextureSlot)(D_0016CBE8);
+    (*(void (**)(void *))njSetTextureSlot)(btlScreenFxTexList);
     njSetTextureNum(0);
     njRenderTextureNum(0);
-    func_0010B0B0(&strip, 0x22);
+    BtlKeyListAlloc8(&strip, 0x22);
     for (i = 0; i < 17; i++) {
         ((Point001160E8 *)strip.point)[i].x = 0.0f;
         ((Point001160E8 *)strip.point)[i].z = 640.0f;
@@ -61,6 +61,6 @@ void func_001160E8(void) {
         ((Uv001160E8 *)strip.uv)[i].u1 = 160;
         ((Uv001160E8 *)strip.uv)[i].v0 = ((Uv001160E8 *)strip.uv)[i].v1 = i * 15;
     }
-    func_0010DEB8(&strip, -3.0f, 0x20, 0x80000022);
-    func_0010B130(&strip);
+    BtlDrawTriangle2D(&strip, -3.0f, 0x20, 0x80000022);
+    BtlKeyListFree8(&strip);
 }

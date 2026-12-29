@@ -6,15 +6,15 @@
 extern u8 gItemsPtr[];
 extern u8 gPartyMovesPtr[];
 extern u8 btlUnitsPtr[];
-extern s32 func_018124C8();
+extern s32 FxMod181Update();
 
-s32 func_01810000(s32 a0) {
+s32 FxMod181Entry(s32 a0) {
     s32 v4;
     s32 v8;
     s32 vC;
     s32 v10;
     s32 v14;
-    M(s32, a0, 0x14) = func_0010F410(220);
+    M(s32, a0, 0x14) = BattleAlloc(220);
     v4 = M(s32, a0, 0x14);
     v10 = (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)btlUnitsPtr))[M(s32, M(s32, a0, 0x18), 0x58)]);
     v8 = 0;
@@ -43,5 +43,5 @@ s32 func_01810000(s32 a0) {
         v8 = (v8 - 1);
         vC = (vC + 0x254);
     }
-    return func_018124C8;
+    return FxMod181Update;
 }

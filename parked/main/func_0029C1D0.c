@@ -24,7 +24,7 @@ extern char *strcpy(char *, const char *);
         r_;                                                           \
     })
 
-char *func_0029C1D0(char *s1, const char *s2) {
+char *strcat(char *s1, const char *s2) {
     char *s = s1;
 
     if (((long)s1 & 7) == 0) {

@@ -7,7 +7,7 @@ typedef struct {
     u16 unk8;
 } S227FE0_temp_v0;
 
-void func_00227FE0(void) {
+void GuestPerchEnd(void) {
     S227FE0_temp_v0 *temp_v0;
 
     temp_v0 = PartyGetMemberById(9);

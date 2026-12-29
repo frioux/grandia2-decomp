@@ -5,8 +5,8 @@
 
 extern u8 btlUnitsPtr[];
 extern u8 btlUnitMaskPtr[];
-extern s32 func_01054248(s32);
-extern s32 func_010548E8();
+extern s32 FxMod105Spawn(s32);
+extern s32 BtlMod105CameraShot3();
 extern s32 func_010549A8();
 
 void func_01053B50(s32 a0) {
@@ -33,7 +33,7 @@ void func_01053B50(s32 a0) {
         M(f32, v8, 0x1c) = (M(f32, v8, 0x1c) - 1.0f);
         if (!((*(s32 *)v8 != 3) || !(M(f32, v8, 0x1c) <= 0.0f))) {
             SePlayHeld(0x375, (v8 + 8));
-            CameraStart(0, 128, a0, func_010548E8);
+            CameraStart(0, 128, a0, BtlMod105CameraShot3);
             (*(s32 *)v8)++;
         }
         break;
@@ -53,13 +53,13 @@ void func_01053B50(s32 a0) {
             vC = 1;
             while (((u32)vC < 0x1000)) {
                 if (((*(s32 *)(*(s32 *)btlUnitMaskPtr)) & vC)) {
-                    func_0011CE28(a0, v10, ((M(s32, a0, 0xa8)) + 0x8000));
+                    BtlHitResolve(a0, v10, ((M(s32, a0, 0xa8)) + 0x8000));
                     if (!((M(s32, v10, 0x60)) & 4)) {
-                        func_0011E0F0(v10, func_010549A8);
+                        BtlUnitSetReactionHandler(v10, func_010549A8);
                         if (M(s32, v10, 0x4)) {
                             v14 = (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)btlUnitsPtr))[M(s32, v10, 0x4)]);
                             UnitHitReaction(v14, ((M(s32, v14, 0xa8)) + 0x8000), 0.0f, 0);
-                            func_0011E0F0(v14, func_010549A8);
+                            BtlUnitSetReactionHandler(v14, func_010549A8);
                         }
                     }
                 }
@@ -67,7 +67,7 @@ void func_01053B50(s32 a0) {
                 v10 = (v10 + 0x254);
             }
             M(f32, v8, 0xc) = (M(f32, v8, 0x20) * 6e+02f);
-            func_00126978(50, 1e+02f, 0.0f, 8e+01f, 0.0f, 0);
+            BtlCamShakeStart(50, 1e+02f, 0.0f, 8e+01f, 0.0f, 0);
             (*(s32 *)v8)++;
             M(s32, v8, 0x4) = 0;
         }
@@ -78,7 +78,7 @@ void func_01053B50(s32 a0) {
             M(s32, v8, 0x28) = 0;
             v14 = 0;
             while (v14 < 32) {
-                func_01054248(a0);
+                FxMod105Spawn(a0);
                 v14 = (v14 + 1);
             }
             (*(s32 *)v8)++;
@@ -91,7 +91,7 @@ void func_01053B50(s32 a0) {
             (*(s32 *)v8)++;
             M(s32, v8, 0x4) = 0;
         }
-        func_01054248(a0);
+        FxMod105Spawn(a0);
         break;
     case 8:
         if (M(s32, v8, 0x4) >= 129) {
@@ -101,7 +101,7 @@ void func_01053B50(s32 a0) {
                 *(s32 *)v8 = 0;
             }
         } else {
-            func_01054248(a0);
+            FxMod105Spawn(a0);
         }
         break;
     }

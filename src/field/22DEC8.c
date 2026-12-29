@@ -7,88 +7,88 @@ typedef struct {
 } S249860;
 
 extern s16 D_00249822;
-extern S249860 *D_00249860;
-extern S249860 *D_00249864;
+extern S249860 *gMiniGamePlayer;
+extern S249860 *gMiniGameRival;
 
-void func_0022DEC8(void) {
+void MiniGameSetScales(void) {
     s32 step = abs(D_00249822 - 2);
 
     if (step >= 7) {
-        D_00249860->scale = 0.5f;
-        D_00249864->scale = 1.0f;
+        gMiniGamePlayer->scale = 0.5f;
+        gMiniGameRival->scale = 1.0f;
     } else {
         switch (step) {
         case 6:
-            D_00249860->scale = 0.6f;
-            D_00249864->scale = 1.0f;
+            gMiniGamePlayer->scale = 0.6f;
+            gMiniGameRival->scale = 1.0f;
             break;
         case 5:
-            D_00249860->scale = 0.7f;
-            D_00249864->scale = 1.0f;
+            gMiniGamePlayer->scale = 0.7f;
+            gMiniGameRival->scale = 1.0f;
             break;
         case 4:
-            D_00249860->scale = 0.8f;
-            D_00249864->scale = 1.0f;
+            gMiniGamePlayer->scale = 0.8f;
+            gMiniGameRival->scale = 1.0f;
             break;
         case 3:
-            D_00249860->scale = 0.9f;
-            D_00249864->scale = 1.0f;
+            gMiniGamePlayer->scale = 0.9f;
+            gMiniGameRival->scale = 1.0f;
             break;
         case 2:
-            D_00249860->scale = 1.0f;
-            D_00249864->scale = 0.9f;
+            gMiniGamePlayer->scale = 1.0f;
+            gMiniGameRival->scale = 0.9f;
             break;
         case 1:
-            D_00249860->scale = 1.0f;
-            D_00249864->scale = 0.7f;
+            gMiniGamePlayer->scale = 1.0f;
+            gMiniGameRival->scale = 0.7f;
             break;
         case 0:
-            D_00249860->scale = 1.0f;
-            D_00249864->scale = 0.5f;
+            gMiniGamePlayer->scale = 1.0f;
+            gMiniGameRival->scale = 0.5f;
             break;
         }
     }
 }
 
-extern s16 D_0023B380;
-extern s16 D_0023B384;
-extern s16 D_0023B386;
-extern s16 D_0023B388;
-extern s16 D_0023B38A;
-extern s16 D_0023B38C;
-extern f32 D_00249814;
+extern s16 gMiniGameState;
+extern s16 gMiniGameSoundCount;
+extern s16 gMiniGameSoundDelay;
+extern s16 gMiniGameFallSoundDone;
+extern s16 gMiniGameEmptySoundDone;
+extern s16 gMiniGameSoundTimer;
+extern f32 gMiniGameArm;
 extern s32 SndAlloc(s32);
 extern s32 SndPlay(s32, s32);
 
-void func_0022E060(void) {
-    if (D_0023B384 > 0) {
-        if (D_0023B386 == 0) {
+void MiniGameSoundUpdate(void) {
+    if (gMiniGameSoundCount > 0) {
+        if (gMiniGameSoundDelay == 0) {
             SndPlay(SndAlloc(0xDBF), 0xDBF);
-            if (--D_0023B384 > 0) {
-                D_0023B386 = 7;
+            if (--gMiniGameSoundCount > 0) {
+                gMiniGameSoundDelay = 7;
             }
         } else {
-            D_0023B386--;
+            gMiniGameSoundDelay--;
         }
     }
-    if (D_0023B380 == 0x13) {
-        if (D_0023B388 == 0 && D_00249814 < -200.0f) {
+    if (gMiniGameState == 0x13) {
+        if (gMiniGameFallSoundDone == 0 && gMiniGameArm < -200.0f) {
             SndPlay(SndAlloc(0xDC1), 0xDC1);
-            D_0023B388 = 1;
+            gMiniGameFallSoundDone = 1;
         }
-        if (D_0023B38A == 0 && *(f32 *)D_00249860 < 1.0f) {
+        if (gMiniGameEmptySoundDone == 0 && *(f32 *)gMiniGamePlayer < 1.0f) {
             SndPlay(SndAlloc(0xDC2), 0xDC2);
-            D_0023B38A = 1;
+            gMiniGameEmptySoundDone = 1;
         }
-        if (240.0f < ((f32 *)D_00249860)[1]) {
-            if (++D_0023B38C > 60) {
+        if (240.0f < ((f32 *)gMiniGamePlayer)[1]) {
+            if (++gMiniGameSoundTimer > 60) {
                 SndPlay(SndAlloc(0xDC3), 0xDC3);
-                D_0023B38C = -90;
+                gMiniGameSoundTimer = -90;
             }
-        } else if (D_0023B38C > 0) {
-            D_0023B38C--;
-        } else if (D_0023B38C < 0) {
-            D_0023B38C++;
+        } else if (gMiniGameSoundTimer > 0) {
+            gMiniGameSoundTimer--;
+        } else if (gMiniGameSoundTimer < 0) {
+            gMiniGameSoundTimer++;
         }
     }
 }

@@ -60,10 +60,10 @@ M(Block12, a1, 0x38) = *(Block12 *)UnitPartPosition(*(s32 *)a0, 33);
 *(Block12 *)((M(s32, a1, 0x18)) + 8) = M(Block12, a1, 0x38);
 
         M(f32, M(s32, a1, 0x18), 0x20) = M(f32, M(s32, a1, 0x18), 0x24) = M(f32, M(s32, a1, 0x18), 0x28) = M(f32, a1, 0x34);
-        func_00121A68(M(s32, a1, 0x44), M(f32, a1, 0x38), M(f32, a1, 0x3c), M(f32, a1, 0x40));
+        EnvLightSetPosition(M(s32, a1, 0x44), M(f32, a1, 0x38), M(f32, a1, 0x3c), M(f32, a1, 0x40));
         v34 = ((((((f32)syRand()) / 32768.0f) * 0.5f) + 0.75f) * M(f32, a1, 0x30));
-        func_00121AB0(M(s32, a1, 0x44), v34);
-        func_00121B68(M(s32, a1, 0x44), 2e+02f, (M(f32, a1, 0x30) * 3e+02f));
+        EnvLightSetIntensity(M(s32, a1, 0x44), v34);
+        EnvLightSetRange(M(s32, a1, 0x44), 2e+02f, (M(f32, a1, 0x30) * 3e+02f));
     }
     if (!((M(s32, a0, 0x4c) < 87) || !(M(s32, a0, 0x4c) < 249))) {
         if (M(s32, a0, 0x4c) < 118) {
@@ -71,7 +71,7 @@ M(Block12, a1, 0x38) = *(Block12 *)UnitPartPosition(*(s32 *)a0, 33);
         } else if (M(s32, a0, 0x4c) >= 217) {
             M(f32, a1, 0x28) = (1.0f - (((f32)((M(s32, a0, 0x4c)) - 216)) / 32.0f));
         }
-        func_00117D18(M(s32, M(s32, M(s32, M(s32, a1, 0x8), 0x2c), 0x4), 0x4), ((s16)((((f32)syRand()) / 32768.0f) * 256.0f)), 0);
+        ModelPlistScrollUv(M(s32, M(s32, M(s32, M(s32, a1, 0x8), 0x2c), 0x4), 0x4), ((s16)((((f32)syRand()) / 32768.0f) * 256.0f)), 0);
     }
     if (!((M(s32, a0, 0x4c) < 151) || !(M(s32, a0, 0x4c) < 233))) {
         if (M(s32, a0, 0x4c) < 170) {
@@ -79,7 +79,7 @@ M(Block12, a1, 0x38) = *(Block12 *)UnitPartPosition(*(s32 *)a0, 33);
         } else if (M(s32, a0, 0x4c) >= 217) {
             M(f32, a1, 0x2c) = (1.0f - (((f32)((M(s32, a0, 0x4c)) - 216)) / 16.0f));
         }
-        func_00117C88(M(s32, a1, 0x10), 0, 2);
+        ModelTreeScrollUv(M(s32, a1, 0x10), 0, 2);
     }
     if (M(f32, a0, 0x38) == M(f32, a0, 0x40)) {
         M(s32, a0, 0x4c) = 0;

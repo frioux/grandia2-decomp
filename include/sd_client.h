@@ -1,0 +1,61 @@
+/* How the overlays call the main executable's sound driver. */
+#ifndef SD_CLIENT_H
+#define SD_CLIENT_H
+
+#include "common.h"
+#include "sd.h"
+#include "slots.h"
+
+#define mSdPlay (((s32 (**)(void *))sdPlaySlot)[0])
+#define mSdPlayAt (((s32 (**)(void *))sdPlayAt_3Slot)[0])
+#define mSdStop (((s32 (**)(s32))sdStopSlot)[0])
+#define mSdGetStatus (((s32 (**)(s32, void *))sdGetStatusSlot)[0])
+#define mSdPlayStream (((s32 (**)(void *))sdPrepare_3Slot)[0])
+#define mSdLoadBank (((s32 (**)(void *))sdLoadBankSlot)[0])
+#define mSdFlush (((s32 (**)(void))sdFlushSlot)[0])
+#define mSdLoading (((s32 (**)(void))sdLoading_2Slot)[0])
+
+/* Requests of the main executable's sound driver (docs/voice-hooks.md). */
+typedef struct {
+    s32 handle;
+    s32 sound;
+    s32 unk8;
+    s32 unkC;
+    s32 unk10;
+} SdPlayRequest;
+
+typedef struct {
+    s32 handle;
+    s32 sound;
+    f32 position[3];
+} SdPlayAtRequest;
+
+typedef struct {
+    s32 handle;
+    s32 volume;
+    s32 time;
+} SdVolumeRequest;
+
+typedef struct {
+    s32 handle;
+    s32 sound;
+    s32 unk8;
+    s32 unkC;
+} SdStreamRequest;
+
+typedef struct {
+    s32 unk0;
+    s32 bank;
+    void *data;
+    void *unkC;
+} SdBankRequest;
+
+/* The stream and emitter calls, typed for their requests. */
+#define sdPlayStreamRequest ((s32 (*)(SdStreamRequest *))*(s32 *)sdPrepare_3Slot)
+#define sdPlayRequest (*(s32 (**)(SdPlayRequest *))sdPlaySlot)
+#define sdPlayAt (*(s32 (**)(SdPlayAtRequest *))sdPlayAt_3Slot)
+#define sdSetListener (*(void (**)(f32 *, f32 *))sdSetListener_3Slot)
+#define sdPowf (*(f32 (**)(f32, f32))powfSlot)
+#define sdSetDistanceScale (*(s32 (**)(f32))func_0027A8B0_3Slot)
+
+#endif

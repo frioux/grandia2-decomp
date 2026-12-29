@@ -90,26 +90,26 @@ typedef struct {
 
 extern Menu *btlTargetMenu;
 extern Pad btlPads;
-extern u32 D_00161818;
-extern Stat *D_00161B00;
-extern Unit D_00161B98[];
+extern u32 btlPadPressed;
+extern Stat *btlChrParams;
+extern Unit btlUnitPositions[];
 extern u8 D_00164F73;
 extern u8 D_0016548D;
-extern f32 D_001656D0[];
+extern f32 btlChar3Gauge[];
 extern Move *gPartyMoves;
 extern Item *gItems;
 extern s32 gSpecialBattle;
 extern s32 SePlay(s32, f32 *);
-extern void func_00139648(s32, s32);
-extern void func_00139C10(void);
-extern void func_00139E18(u32);
-extern void func_0011A2C8(Actor *, s32);
-extern s32 func_0013F218(void);
-extern s32 func_00143570(void);
+extern void TargetListBuild(s32, s32);
+extern void BtlTargetMenuSelectInput(void);
+extern void BtlTargetMenuSetState(u32);
+extern void BtlUnitSetState(Actor *, s32);
+extern s32 ListWindowUpdate(void);
+extern s32 MenuTacticsUpdate(void);
 extern s32 func_0014DBA0(s32);
-extern void func_0015A8C0(Actor *);
+extern void AiPartyChooseCommand(Actor *);
 
-void func_0013A110(void) {
+void BtlCmdMenuInput(void) {
     Move *move;
     s32 range;
     s32 result;
@@ -291,36 +291,36 @@ void func_0013A110(void) {
                 btlTargetMenu->slide = 0;
                 switch (btlTargetMenu->choice) {
                 case 0:
-                    func_00139648(4, 0);
-                    func_00139E18(0x40);
+                    TargetListBuild(4, 0);
+                    BtlTargetMenuSetState(0x40);
                     break;
                 case 1:
-                    func_00139648(4, 0);
-                    func_00139E18(0x41);
+                    TargetListBuild(4, 0);
+                    BtlTargetMenuSetState(0x41);
                     break;
                 case 2:
-                    func_00139E18(0x22);
+                    BtlTargetMenuSetState(0x22);
                     break;
                 case 3:
-                    func_00139E18(0x23);
+                    BtlTargetMenuSetState(0x23);
                     break;
                 case 4:
-                    func_0011A2C8(btlTargetMenu->actor, 0x84);
+                    BtlUnitSetState(btlTargetMenu->actor, 0x84);
                     if (btlTargetMenu->actor->data->kind == 3) {
-                        D_001656D0[0] += (f32)syRand() * (1.0f / 32768.0f) * 3.0f + 2.0f;
+                        btlChar3Gauge[0] += (f32)syRand() * (1.0f / 32768.0f) * 3.0f + 2.0f;
                     }
-                    func_00139E18(0);
+                    BtlTargetMenuSetState(0);
                     break;
                 case 5:
-                    func_00139E18(0x45);
+                    BtlTargetMenuSetState(0x45);
                     break;
                 case 6:
-                    func_00139E18(0x26);
+                    BtlTargetMenuSetState(0x26);
                     break;
                 case 7:
                     if (btlTargetMenu->noEscape != 0) {
-                        func_0011A2C8(btlTargetMenu->actor, 0x88);
-                        func_00139E18(0);
+                        BtlUnitSetState(btlTargetMenu->actor, 0x88);
+                        BtlTargetMenuSetState(0);
                     }
                     break;
                 }
@@ -332,20 +332,20 @@ void func_0013A110(void) {
             actor = btlTargetMenu->actor;
             actor->orderType = 1;
             actor->speed = 1.0f;
-            func_0011A2C8(actor, 0x80);
-            func_00139E18(0);
+            BtlUnitSetState(actor, 0x80);
+            BtlTargetMenuSetState(0);
         }
         break;
     case 0x22:
     case 0x23:
-        result = func_0013F218();
+        result = ListWindowUpdate();
         switch (result) {
         case -1:
-            func_00139E18(0x10);
+            BtlTargetMenuSetState(0x10);
             break;
         case 3:
-            func_0011A2C8(btlTargetMenu->actor, 0x87);
-            func_00139E18(0);
+            BtlUnitSetState(btlTargetMenu->actor, 0x87);
+            BtlTargetMenuSetState(0);
             break;
         case 1:
         case 2:
@@ -354,22 +354,22 @@ void func_0013A110(void) {
                 btlTargetMenu->cost = gPartyMoves[btlTargetMenu->actor->move].cost;
                 move = &gPartyMoves[btlTargetMenu->actor->move];
                 if ((move->flags & 0x80) && (move->target < 5 || move->target == 8)) {
-                    func_00139648(range, 1);
+                    TargetListBuild(range, 1);
                 } else {
-                    func_00139648(range, 0);
+                    TargetListBuild(range, 0);
                 }
-                func_00139E18(0x43);
+                BtlTargetMenuSetState(0x43);
             } else {
                 range = *(s8 *)(((u8 *)gItems + gItems[btlTargetMenu->actor->move].data) + 1);
                 btlTargetMenu->cost = *(s16 *)(((u8 *)gItems + gItems[btlTargetMenu->actor->move].data) + 4);
                 if ((*(s8 *)(((u8 *)gItems + gItems[btlTargetMenu->actor->move].data) + 0x16) & 0x80) &&
                     (*(s8 *)((u8 *)gItems + gItems[btlTargetMenu->actor->move].data) < 5 ||
                         *(s8 *)((u8 *)gItems + gItems[btlTargetMenu->actor->move].data) == 8)) {
-                    func_00139648(range, 1);
+                    TargetListBuild(range, 1);
                 } else {
-                    func_00139648(range, 0);
+                    TargetListBuild(range, 0);
                 }
-                func_00139E18(0x42);
+                BtlTargetMenuSetState(0x42);
             }
             switch (range) {
             case 2:
@@ -381,7 +381,7 @@ void func_0013A110(void) {
                 btlTargetMenu->targeting = 1;
                 btlTargetMenu->aimed = 0;
                 btlTargetMenu->aimedAlly = 0;
-                btlTargetMenu->target = &D_00161B98[btlTargetMenu->actor->unit];
+                btlTargetMenu->target = &btlUnitPositions[btlTargetMenu->actor->unit];
                 if (range == 7) {
                     btlTargetMenu->ally = 1;
                 } else {
@@ -393,65 +393,65 @@ void func_0013A110(void) {
         }
         break;
     case 0x26:
-        switch (func_00143570()) {
+        switch (MenuTacticsUpdate()) {
         case -1:
-            func_00139E18(0x10);
+            BtlTargetMenuSetState(0x10);
             break;
         case 1:
             if ((D_00164F73 & 0xF) || btlTargetMenu->actor->charged != 0) {
-                func_0015A8C0(btlTargetMenu->actor);
-                func_00139E18(0);
+                AiPartyChooseCommand(btlTargetMenu->actor);
+                BtlTargetMenuSetState(0);
             } else {
-                func_00139E18(0x10);
+                BtlTargetMenuSetState(0x10);
             }
             break;
         }
         break;
     case 0x40:
     case 0x41:
-        func_00139C10();
-        if (D_00161818 & 2) {
+        BtlTargetMenuSelectInput();
+        if (btlPadPressed & 2) {
             SePlay(3, 0);
-            func_00139E18(0x10);
-        } else if (D_00161818 & 4) {
+            BtlTargetMenuSetState(0x10);
+        } else if (btlPadPressed & 4) {
             SePlay(2, 0);
             if (btlTargetMenu->kind == 0x40) {
-                func_0011A2C8(btlTargetMenu->actor, 0x85);
+                BtlUnitSetState(btlTargetMenu->actor, 0x85);
             } else {
-                func_0011A2C8(btlTargetMenu->actor, 0x86);
+                BtlUnitSetState(btlTargetMenu->actor, 0x86);
             }
             if (btlTargetMenu->actor->data->kind == 3) {
-                D_001656D0[0] += (f32)syRand() * (1.0f / 32768.0f) * 2.0f + 1.0f;
+                btlChar3Gauge[0] += (f32)syRand() * (1.0f / 32768.0f) * 2.0f + 1.0f;
             }
-            func_00139E18(0);
+            BtlTargetMenuSetState(0);
         }
         break;
     case 0x43:
-        func_00139C10();
-        if (D_00161818 & 2) {
+        BtlTargetMenuSelectInput();
+        if (btlPadPressed & 2) {
             SePlay(3, 0);
             btlTargetMenu->busy = 2;
-            func_00139E18(0x23);
-        } else if (D_00161818 & 4) {
+            BtlTargetMenuSetState(0x23);
+        } else if (btlPadPressed & 4) {
             SePlay(2, 0);
             if (btlTargetMenu->actor->move >= 0x3D) {
-                func_0011A2C8(btlTargetMenu->actor, 0xA1);
+                BtlUnitSetState(btlTargetMenu->actor, 0xA1);
             } else {
-                func_0011A2C8(btlTargetMenu->actor, 0xA0);
+                BtlUnitSetState(btlTargetMenu->actor, 0xA0);
             }
-            func_00139E18(0);
+            BtlTargetMenuSetState(0);
         }
         break;
     case 0x42:
-        func_00139C10();
-        if (D_00161818 & 2) {
+        BtlTargetMenuSelectInput();
+        if (btlPadPressed & 2) {
             SePlay(3, 0);
             btlTargetMenu->busy = 2;
-            func_00139E18(0x22);
-        } else if (D_00161818 & 4) {
+            BtlTargetMenuSetState(0x22);
+        } else if (btlPadPressed & 4) {
             SePlay(2, 0);
-            func_0011A2C8(btlTargetMenu->actor, 0xA3);
-            func_00139E18(0);
+            BtlUnitSetState(btlTargetMenu->actor, 0xA3);
+            BtlTargetMenuSetState(0);
         }
         break;
     case 0x45:
@@ -473,7 +473,7 @@ void func_0013A110(void) {
         }
         if (btlPads.pressed & 2) {
             SePlay(3, 0);
-            func_00139E18(0x10);
+            BtlTargetMenuSetState(0x10);
         } else if (btlPads.pressed & 4) {
             Actor *actor;
 
@@ -482,10 +482,10 @@ void func_0013A110(void) {
             actor->x = btlTargetMenu->spots[btlTargetMenu->spot].x;
             actor->z = btlTargetMenu->spots[btlTargetMenu->spot].z;
             actor->orderType = 1;
-            actor->speed = D_00161B00[actor->data->kind - 1].speed * 0.0001f;
+            actor->speed = btlChrParams[actor->data->kind - 1].speed * 0.0001f;
             actor->flags |= 0x10;
-            func_0011A2C8(actor, 0x80);
-            func_00139E18(0);
+            BtlUnitSetState(actor, 0x80);
+            BtlTargetMenuSetState(0);
         }
         break;
     }

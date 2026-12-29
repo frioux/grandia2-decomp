@@ -35,11 +35,11 @@ extern Popup btlHudEnemyComboPopups[];
 extern Popup btlHudPartyComboPopups[];
 extern Actor btlUnits[];
 extern s32 gSpecialBattle;
-extern s32 func_0010BAF0(s32, s32 *);
+extern s32 UtilSplitDigits(s32, s32 *);
 extern f32 *UnitPartPosition(s32, s32);
 extern void UtilWorldToScreen(s32, f32 *, f32 *);
 
-void func_00136A68(s32 index) {
+void BtlHudComboPopupAdd(s32 index) {
     Hits *hits = &btlHudUnitGauges[index];
     f32 screen[2];
     s32 digits[8];
@@ -85,7 +85,7 @@ void func_00136A68(s32 index) {
             slot->slide = index >= 4 ? -256.0f : 256.0f;
             slot->y = slot->value * 24.0f + 96.0f;
         }
-        width = (8 - func_0010BAF0(hits->count, digits)) * 16.0f;
+        width = (8 - UtilSplitDigits(hits->count, digits)) * 16.0f;
         if (index >= 4) {
             if (slot->y == 0.0f) {
                 slot->slide = screen[0] - width * 0.5f - 20.0f;
@@ -95,7 +95,7 @@ void func_00136A68(s32 index) {
             if (slot->y == 0.0f) {
                 slot->slide = screen[0] - width * 0.5f - 620.0f;
             }
-            width += (8 - func_0010BAF0(hits->total, digits)) * 15.0f;
+            width += (8 - UtilSplitDigits(hits->total, digits)) * 15.0f;
             slot->width = -(width + 24.0f + 8.0f + 32.0f + 4.0f + 48.0f);
         }
         if (slot->y == 0.0f) {

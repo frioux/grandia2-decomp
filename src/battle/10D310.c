@@ -1,11 +1,11 @@
 #include "common.h"
 
-extern f32 func_0015F768(f32 *, f32 *);
+extern f32 MtxDot4(f32 *, f32 *);
 extern f32 InvSqrt(f32);
 
 /* Makes a vector one long. */
-void func_0010D310(f32 *v) {
-    f32 scale = InvSqrt(func_0015F768(v, v));
+void UtilVecNormalize(f32 *v) {
+    f32 scale = InvSqrt(MtxDot4(v, v));
 
     *v++ *= scale;
     *v++ *= scale;

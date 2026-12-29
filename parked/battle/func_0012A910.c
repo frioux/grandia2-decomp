@@ -1,26 +1,28 @@
-/* Parked: score 1355. Where a light aimed at an object points; prologue order and saved registers differ. */
+/* Parked: score 130. At the end of the loop over the chunks the disc loads the next header into one register and
+   copies it to the other. */
 #include "common.h"
+#include "slots.h"
 
-typedef struct  {
+typedef struct {
     u16 type;
     s16 words;
     u16 unk4;
     s16 count;
 } Chunk0012A910;
-typedef struct  {
+typedef struct {
     s32 unk0;
     u32 **model;
     f32 x;
     f32 y;
     f32 z;
 } Object0012A910;
-typedef struct  {
+typedef struct {
     s32 yaw;
     s32 spread;
     s32 pitch;
 } Light0012A910;
 
-void func_0012A910(Object0012A910 *object, Light0012A910 *light) {
+void EnvStageZoneInit(Object0012A910 *object, Light0012A910 *light) {
     f32 direction[4];
     u8 *chunk;
     u8 *point;
@@ -31,57 +33,52 @@ void func_0012A910(Object0012A910 *object, Light0012A910 *light) {
     s32 high;
     s32 n;
     f32 top;
-    do {
-    }
-    while (0);
-    facing = 0;
-    if (!(((f32 (*)(f32)) (*((s32 *) 0x100A4C)))((object->x * object->x) + (object->z * object->z)) < 1.0f)) {
-        facing = (s32) ((((f32 (*)(f32, f32)) (*((s32 *) 0x10190C)))(object->x, object->z) * 65536.0) / 6.283184);
+
+    if (((f32 (*)(f32))*(s32 *)njSqrtSlot)((object->x * object->x) + (object->z * object->z)) < 1.0f) {
+        facing = 0;
+    } else {
+        facing = (s32)((((f32 (*)(f32, f32))*(s32 *)atan2fSlot)(object->x, object->z) * 65536.0) / 6.283184);
     }
     low = 0x10000;
     top = 0.0f;
-    chunk = (u8 *) (*object->model);
+    chunk = (u8 *)(*object->model);
     high = 0;
     if (chunk != 0) {
-        for (header = *((u32 *) chunk); (header & 0xFFFF) != 0xFF; header = *((u32 *) chunk)) {
+        for (header = *(u32 *)chunk; (u16)header != 0xFF; header = *(u32 *)chunk) {
             switch (header & 0xFFFF) {
-                case 0x29:
-                case 0x2A:
-                    n = ((Chunk0012A910 *) chunk)->count;
-                    point = chunk + 8;
-                    for (; n > 0; n--) {
-                    delta = (s32) ((((f32 (*)(f32, f32)) (*((s32 *) 0x10190C)))(((f32 *) point)[0] + object->x, ((f32 *) point)[2] + object->z) * 65536.0) / 6.283184);
-                    if (((f32 *) point)[1] > top) {
-                        top = ((f32 *) point)[1];
+            case 0x29: case 0x2A: n = ((Chunk0012A910 *)chunk)->count;
+                point = chunk + 8;
+                for (; n > 0; n--) {
+                    delta = (s32)((((f32 (*)(f32, f32))*(s32 *)atan2fSlot)(((f32 *)point)[0] + object->x, ((f32 *)point)[2] + object->z) * 65536.0) / 6.283184);
+                    if (((f32 *)point)[1] > top) {
+                        top = ((f32 *)point)[1];
                     }
-                    header = *((u32 *) chunk);
-                    do {
-                    }
-                    while (0);
+                    header = *(u32 *)chunk;
                     delta = (delta - facing) & 0xFFFF;
                     point += 0x18;
-                    if (((Chunk0012A910 *) chunk)->type == 0x2A) {
+                    if ((header & 0xFFFF) == 0x2A) {
                         point += 4;
                     }
                     if (delta > 0x8000) {
                         if (delta < low) {
                             low = delta;
                         }
-                    } else
-                        if (high < delta) {
+                    } else if (high < delta) {
                         high = delta;
                     }
                 }
-                    break;
+                break;
             }
-            chunk += ((((s32) header) >> 16) << 2) + 4;
+            chunk += (((s32)header >> 16) << 2) + 4;
         }
     }
-    light->yaw = ((facing + low) - 0x1000) & 0xFFFF;
     light->spread = ((high - low) & 0xFFFF) + 0x2000;
+    light->yaw = ((facing + low) - 0x1000) & 0xFFFF;
     direction[0] = object->x;
     direction[1] = (object->y + top) + 300.0f;
     direction[2] = object->z;
-    ((s32 (*)()) (*((s32 *) 0x100AA4)))(direction, chunk);
-    light->pitch = (s32) ((((f32 (*)(f32)) (*((s32 *) 0x101904)))(direction[1]) * 65536.0) / 6.283184);
+
+    ((void (*)())*(s32 *)njUnitVectorSlot)(direction);
+
+    light->pitch = (s32)((((f32 (*)(f32))*(s32 *)acosfSlot)(direction[1]) * 65536.0) / 6.283184);
 }

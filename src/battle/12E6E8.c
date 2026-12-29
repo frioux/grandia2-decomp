@@ -17,7 +17,7 @@ typedef struct {
     s32 angle[2];           /* +0x18 */
 } Mark0012E6E8;
 
-/* func_001191E8's sprite */
+/* BtlSpriteDraw3d's sprite */
 typedef struct {
     f32 width, height;
     s32 angle;
@@ -25,19 +25,19 @@ typedef struct {
     u8 pad10[0x10];
 } Sprite0012E6E8;
 
-extern Mark0012E6E8 D_16F0F8[];
-extern s32 D_00161AC0;
+extern Mark0012E6E8 fxStoredDamageMarks[];
+extern s32 btlFxTexList;
 extern s32 D_00167E48;
 extern u32 __fixunssfsi(f32);
 extern f32 *UnitPartPosition(s32, s32);
-extern void func_001191E8(Sprite0012E6E8 *, void *, f32, f32, f32, f32);
+extern void BtlSpriteDraw3d(Sprite0012E6E8 *, void *, f32, f32, f32, f32);
 
 #define BLEND(a, b) njColorBlendingMode(a, b)
 #define TEXTURE(n, a) njSetQuadTexture(n, a)
 #define ALPHA(a) ((__fixunssfsi(a) & 0xFF000000) | 0xFFFFFF)
 
-void func_0012E6E8(Unit0012E6E8 *unit) {
-    Mark0012E6E8 *mark = &D_16F0F8[unit->id];
+void FxStoredDamageMarkDraw(Unit0012E6E8 *unit) {
+    Mark0012E6E8 *mark = &fxStoredDamageMarks[unit->id];
     Sprite0012E6E8 sprite;
     Sprite0012E6E8 flash;
     f32 *pos;
@@ -50,7 +50,7 @@ void func_0012E6E8(Unit0012E6E8 *unit) {
     BLEND(0, 8);
     BLEND(1, 0xA);
     njFogDisable();
-    (*(void (**)(s32 *)) njSetTextureSlot)(&D_00161AC0);
+    (*(void (**)(s32 *)) njSetTextureSlot)(&btlFxTexList);
     njQuadTextureStart(1);
     TEXTURE(0, 0);
     pos = UnitPartPosition(unit->id, 1);
@@ -64,7 +64,7 @@ void func_0012E6E8(Unit0012E6E8 *unit) {
             } else {
                 TEXTURE(mark->texture[i] + 0xF, ALPHA(unit->alpha * 4278190080.0f * mark->alpha * mark->time[i]));
             }
-            func_001191E8(&sprite, &D_00167E48, pos[0], pos[1], pos[2], 0.29585797f);
+            BtlSpriteDraw3d(&sprite, &D_00167E48, pos[0], pos[1], pos[2], 0.29585797f);
         }
     }
     njQuadTextureEnd();
@@ -86,7 +86,7 @@ void func_0012E6E8(Unit0012E6E8 *unit) {
             flash.width = flash.height = unit->size * 0.01f + (1.0f - mark->burst) * 0.5f;
             TEXTURE(0xE, ALPHA(unit->alpha * 4278190080.0f * mark->alpha * mark->burst));
         }
-        func_001191E8(&flash, &D_00167E48, at[0], at[1], at[2], 0.29411763f);
+        BtlSpriteDraw3d(&flash, &D_00167E48, at[0], at[1], at[2], 0.29411763f);
         njQuadTextureEnd();
     }
 }

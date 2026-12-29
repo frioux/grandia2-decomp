@@ -25,17 +25,17 @@ typedef struct  {
 extern S2498B8 D_002498B8[3];
 extern S2498F8 *D_002498F8[3];
 extern S249908 *D_00249908[3];
-extern s16 D_0023B8DA;
+extern s16 gLaneGameLevel;
 extern f32 D_0023B8F0[][4];
 extern S23B970 D_0023B970[];
 extern f32 RandSpreadMiniGameDraw(f32);
-extern f32 func_00231540();
-extern void *func_0021A4C0(s32);
+extern f32 RandScaleMiniGameDraw();
+extern void *FldPointLightFindById(s32);
 extern void LightSetPositionMiniGameDraw(void *, f32 *);
 extern void LightOnMiniGameDraw(void *);
 extern void LightOffMiniGameDraw(void *);
 
-void func_00230A30(void) {
+void LaneGameTargetsUpdate(void) {
     S23B970 *range;
     S2498B8 *slot;
     s32 i;
@@ -46,7 +46,7 @@ void func_00230A30(void) {
     }
     while (0);
     range = D_0023B970;
-    range += (D_0023B8DA < 3) ? (0) : ((D_0023B8DA >= 6) ? (1) : (2));
+    range += (gLaneGameLevel < 3) ? (0) : ((gLaneGameLevel >= 6) ? (1) : (2));
     temp_new = range->wait;
     for (i = 0; i < 3; i++) {
         slot = D_002498B8;
@@ -79,23 +79,23 @@ void func_00230A30(void) {
                 slot->flags |= 1;
                 D_00249908[i]->flags &= ~8;
                 slot->target = 0.0f - RandSpreadMiniGameDraw(120.0f);
-                slot->speed = D_0023B8F0[D_0023B8DA][2] + func_00231540(D_0023B8F0[D_0023B8DA][3]);
-                slot->wait = temp_new + func_00231540(range->waitRange);
+                slot->speed = D_0023B8F0[gLaneGameLevel][2] + RandScaleMiniGameDraw(D_0023B8F0[gLaneGameLevel][3]);
+                slot->wait = temp_new + RandScaleMiniGameDraw(range->waitRange);
             } else
                 if (slot->flags & 1) {
                 slot->target = 0.0f - RandSpreadMiniGameDraw(120.0f);
-                slot->speed = D_0023B8F0[D_0023B8DA][0] + func_00231540(D_0023B8F0[D_0023B8DA][1], 0);
-                slot->wait = range->speed + func_00231540(range->range);
+                slot->speed = D_0023B8F0[gLaneGameLevel][0] + RandScaleMiniGameDraw(D_0023B8F0[gLaneGameLevel][1], 0);
+                slot->wait = range->speed + RandScaleMiniGameDraw(range->range);
             } else {
                 slot->target = -700.0f;
-                slot->speed = D_0023B8F0[D_0023B8DA][2] + func_00231540(D_0023B8F0[D_0023B8DA][3]);
-                slot->wait = temp_new + func_00231540(range->waitRange);
+                slot->speed = D_0023B8F0[gLaneGameLevel][2] + RandScaleMiniGameDraw(D_0023B8F0[gLaneGameLevel][3]);
+                slot->wait = temp_new + RandScaleMiniGameDraw(range->waitRange);
             }
         }
         D_002498F8[i]->x = slot->x + (-1050.0f);
     }
     for (i = 0; i < 3; i++) {
-        p = func_0021A4C0(i + 4);
+        p = FldPointLightFindById(i + 4);
         if (p == 0) {
             break;
         }

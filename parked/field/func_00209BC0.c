@@ -18,10 +18,10 @@ typedef struct Node {
     struct Node *sibling;
     u16 unk38;
 } Node;
-extern Node *func_00209408(void);
+extern Node *MdlPoolAllocPart(void);
 
-Node *func_00209BC0(Node *source) {
-    Node *first = func_00209408();
+Node *ChrModelCloneParts(Node *source) {
+    Node *first = MdlPoolAllocPart();
     Node *node = first;
     unsigned short new_var;
     for (;;) {
@@ -41,13 +41,13 @@ Node *func_00209BC0(Node *source) {
         node->unk38 = source->unk38;
         node->unk8 = new_var;
         if (source->child != 0) {
-            node->child = func_00209BC0(source->child);
+            node->child = ChrModelCloneParts(source->child);
         }
         if (source->sibling == 0) {
             break;
         }
         source = source->sibling;
-        node->sibling = func_00209408();
+        node->sibling = MdlPoolAllocPart();
         node = node->sibling;
     }
     return first;

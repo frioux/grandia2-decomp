@@ -8,40 +8,40 @@ typedef struct {
     u8 a;
 } __attribute__((aligned(4))) Color00108818;
 
-extern s32 D_0016189C;
-extern s32 D_001618A0[];
-extern Color00108818 D_00161AA0;
-extern f32 D_00161AA4;
-extern f32 D_00161AA8;
+extern s32 btlFogPending;
+extern s32 btlFogTable[];
+extern Color00108818 btlFogRgb;
+extern f32 btlFogNear;
+extern f32 btlFogFar;
 extern f32 D_00165C80;
 extern f32 D_00165720;
-extern f32 func_00125A78(void);
+extern f32 BtlCamFovScale(void);
 
-void func_00108818(void) {
+void BtlFogApply(void) {
     Color00108818 color;
     f32 scale;
     f32 x;
     s32 *buffer;
 
-    if (D_0016189C != 0) {
-        if (D_0016189C == 2) {
+    if (btlFogPending != 0) {
+        if (btlFogPending == 2) {
             scale = D_00165C80;
             color.a = 0xFF;
-            color.b = D_00161AA0.b * scale;
-            color.g = D_00161AA0.g * scale;
-            color.r = D_00161AA0.r * scale;
+            color.b = btlFogRgb.b * scale;
+            color.g = btlFogRgb.g * scale;
+            color.r = btlFogRgb.r * scale;
             (*(void (**)(Color00108818))njSetFogColorSlot)(color);
         } else {
-            (*(void (**)(Color00108818))njSetFogColorSlot)(D_00161AA0);
-            if (D_0016189C == 3) {
-                buffer = D_001618A0;
-                x = D_00161AA4 * func_00125A78();
-                scale = func_00125A78();
-                func_002590D8(buffer, x, D_00161AA8 - D_00165720 + D_00165720 * scale);
+            (*(void (**)(Color00108818))njSetFogColorSlot)(btlFogRgb);
+            if (btlFogPending == 3) {
+                buffer = btlFogTable;
+                x = btlFogNear * BtlCamFovScale();
+                scale = BtlCamFovScale();
+                func_002590D8(buffer, x, btlFogFar - D_00165720 + D_00165720 * scale);
             }
         }
-        njSetFogTable(D_001618A0);
-        D_0016189C = 0;
+        njSetFogTable(btlFogTable);
+        btlFogPending = 0;
     }
 }
 
@@ -54,7 +54,7 @@ typedef struct {
     s32 unk4;
 } Texture00108998;
 
-void func_00108998(s32 data, Texture00108998 *texture, s32 width, s32 height, s32 id) {
+void BtlTexCreateBlank(s32 data, Texture00108998 *texture, s32 width, s32 height, s32 id) {
     Image00108998 image;
     s32 *buffer;
     buffer = ((s32 *(*)(s32)) *(s32 *)memAllocSlot)((width * height) * 2);

@@ -1,14 +1,14 @@
 /* Third-party library code (newlib): see THIRD_PARTY.md. */
 #include "common.h"
 
-extern s32 func_002A5170(s32, s32);
+extern s32 sysGlueFstat(s32, s32);
 extern s32 errno;
 
 s32 _fstat_r(s32 *arg0, s32 arg1, s32 arg2) {
     s32 temp_v0;
     s32 temp_v0_2;
     errno = 0;
-    temp_v0 = func_002A5170(arg1, arg2);
+    temp_v0 = sysGlueFstat(arg1, arg2);
     if (temp_v0 == (-1)) {
         temp_v0_2 = errno;
         if (temp_v0_2 != 0) {

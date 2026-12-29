@@ -96,13 +96,13 @@ typedef struct {
     u8 unk3F[0x11];
 } Item;
 
-extern Window *D_001708FC;
+extern Window *btlResult;
 extern Spoils btlReward;
 extern Unit btlUnits[];
 extern Totals btlOptions;
-extern u8 D_00161AC0[];
-extern void *D_00161AD0;
-extern void *D_00161AD4;
+extern u8 btlFxTexList[];
+extern void *btlMenuTexList;
+extern void *btlMenuTextures;
 extern u8 D_00165E40[];
 extern s32 D_00165DC8;
 extern s32 D_00165DA8[];
@@ -117,10 +117,10 @@ extern Glyph D_0016AF18[];
 extern Glyph D_0016AF98[];
 extern Glyph D_0016B098[];
 extern Item *gItems;
-extern void func_0013D898(Box *);
+extern void WindowDraw(Box *);
 extern void func_0010BD78(s32, s32, Rect *, Uv *, f32);
-extern s32 func_0010BAF0(s32, s32 *);
-extern void func_00118B08(Scale *, Glyph *, f32, f32, f32);
+extern s32 UtilSplitDigits(s32, s32 *);
+extern void BtlSpriteDraw(Scale *, Glyph *, f32, f32, f32);
 
 #define Alpha (*(void (**)(u32))njSetQuadTextureColorSlot)
 #define DrawRect (*(void (**)(Rect *, f32))njDrawQuadTextureSlot)
@@ -129,8 +129,8 @@ extern void func_00118B08(Scale *, Glyph *, f32, f32, f32);
 
 #define SetQuad(n, color) ((void (*)(s32, u32)) * (s32 *)njSetQuadTextureSlot)(n, color)
 
-void func_00148CB8(void) {
-    Window *w = D_001708FC;
+void BtlResultDraw(void) {
+    Window *w = btlResult;
     Rect rect;
     Rect small;
     Scale scale;
@@ -138,9 +138,9 @@ void func_00148CB8(void) {
     if (w == 0 || w->state < 2 || w->state >= 0x10) {
         return;
     }
-    func_0013D898(&w->party);
-    func_0013D898(&w->spoils);
-    func_0013D898(&w->members);
+    WindowDraw(&w->party);
+    WindowDraw(&w->spoils);
+    WindowDraw(&w->members);
     njQuadTextureStart(1);
     njSetTexture(w->texture);
     rect.uv.v1 = 0.84375f;
@@ -239,7 +239,7 @@ void func_00148CB8(void) {
     rect.y1 = rect.y0 + 24.0f;
     DrawRect(&rect, SCALE);
 
-    njSetTexture(D_00161AC0);
+    njSetTexture(btlFxTexList);
     SetQuad(4, 0xFFFFFFFF);
     {
         f32 x;
@@ -344,7 +344,7 @@ void func_00148CB8(void) {
 
         x = w->members.x;
         y = w->members.y;
-        func_00118B08(&scale, D_0016AED8, w->titleX, 192.0f, SCALE);
+        BtlSpriteDraw(&scale, D_0016AED8, w->titleX, 192.0f, SCALE);
         for (i = 0; i < 4; i++) {
             s32 digits[8];
             s32 count;
@@ -353,31 +353,31 @@ void func_00148CB8(void) {
             if (btlUnits[i].hp <= 0) {
                 continue;
             }
-            njSetTexture(D_00161AD4);
+            njSetTexture(btlMenuTextures);
             SetQuad(2, 0xFFFFFFFF);
-            func_00118B08(
+            BtlSpriteDraw(
                 &scale, &D_0016AF18[btlUnits[i].data->kind + 4], x + 104.0f + i * 112.0f, y + 24.0f - 24.0f, SCALE);
             if (btlUnits[i].bonus <= 0) {
-                njSetTexture(D_00161AD0);
+                njSetTexture(btlMenuTexList);
                 SetQuad(i, 0xFF808080);
             } else {
                 if (w->levels[i] > 0) {
                     njSetTexture(D_00165E40);
                 } else {
-                    njSetTexture(D_00161AD0);
+                    njSetTexture(btlMenuTexList);
                 }
                 SetQuad(i, 0xFFFFFFFF);
             }
-            func_00118B08(&scale, D_0016AF98, x + 104.0f + i * 112.0f, y + 24.0f, SCALE);
+            BtlSpriteDraw(&scale, D_0016AF98, x + 104.0f + i * 112.0f, y + 24.0f, SCALE);
             njSetTexture(D_00165E40);
             SetQuad(4, 0xFFFFFFFF);
-            func_00118B08(&scale, D_0016AEF8, x + 104.0f + 4.0f + i * 112.0f, y + 24.0f + 80.0f, 0.64935064f);
+            BtlSpriteDraw(&scale, D_0016AEF8, x + 104.0f + 4.0f + i * 112.0f, y + 24.0f + 80.0f, 0.64935064f);
             if (w->levels[i] > 0) {
                 if (w->levels[i] < 32) {
                     Alpha(((s32)(w->levels[i] * 0.03125f * 255.0f) << 24) | 0xFFFFFF);
                 }
                 if (w->levels[i] < 48) {
-                    func_00118B08(&scale, &D_0016AEF8[1], x + 104.0f + 48.0f + i * 112.0f,
+                    BtlSpriteDraw(&scale, &D_0016AEF8[1], x + 104.0f + 48.0f + i * 112.0f,
                         y + 152.0f + 24.0f - 48.0f + w->levels[i], 0.66666663f);
                 } else {
                     scale.sx = njSin((64 - w->levels[i]) << 10);
@@ -386,12 +386,12 @@ void func_00148CB8(void) {
                     } else {
                         scale.sy = (1.0f - njSin((w->levels[i] - 48) << 11)) * 0.7f + 0.3f;
                     }
-                    func_00118B08(&scale, D_0016AF18, x + 104.0f + 48.0f + i * 112.0f, y + 152.0f + 24.0f, 0.66666663f);
+                    BtlSpriteDraw(&scale, D_0016AF18, x + 104.0f + 48.0f + i * 112.0f, y + 152.0f + 24.0f, 0.66666663f);
                 }
             }
-            njSetTexture(D_00161AC0);
+            njSetTexture(btlFxTexList);
             SetQuad(0, 0xFFF0D020);
-            count = func_0010BAF0(btlUnits[i].unk128, digits);
+            count = UtilSplitDigits(btlUnits[i].unk128, digits);
             if (w->levels[i] > 48) {
                 scale.sx = scale.sy = 2.0f;
             } else if (w->levels[i] > 16) {
@@ -401,7 +401,7 @@ void func_00148CB8(void) {
             }
             at = x + 104.0f + i * 112.0f + 92.0f - (8 - count) * 14.0f * scale.sx;
             for (; count < 8; count++) {
-                func_00118B08(
+                BtlSpriteDraw(
                     &scale, &D_001684E0[digits[count]], at, y + 24.0f + 72.0f + 24.0f - scale.sy * 12.0f, 0.657894731f);
                 at += scale.sx * 14.0f;
             }
@@ -417,28 +417,28 @@ void func_00148CB8(void) {
         y = w->party.y;
         njSetTexture(D_00165E40);
         SetQuad(4, 0xFFFFFFFF);
-        func_00118B08(&scale, D_0016AE78, x + 136.0f + 212.0f + 4.0f, y + 0.0f, SCALE);
-        func_00118B08(&scale, &D_0016AE78[1], w->nameX, 52.0f, SCALE);
-        njSetTexture(D_00161AC0);
+        BtlSpriteDraw(&scale, D_0016AE78, x + 136.0f + 212.0f + 4.0f, y + 0.0f, SCALE);
+        BtlSpriteDraw(&scale, &D_0016AE78[1], w->nameX, 52.0f, SCALE);
+        njSetTexture(btlFxTexList);
         SetQuad(1, 0xFFFFFFFF);
         for (i = 0; i < D_00165DC8; i++) {
             if (i < 6) {
-                func_00118B08(&scale, &D_0016AF18[D_00165DA8[i]], x + 136.0f + 212.0f + 4.0f + 36.0f + i * 24.0f,
+                BtlSpriteDraw(&scale, &D_0016AF18[D_00165DA8[i]], x + 136.0f + 212.0f + 4.0f + 36.0f + i * 24.0f,
                     y + 80.0f, SCALE);
             } else {
-                func_00118B08(&scale, &D_0016AF18[D_00165DA8[i]], x + 136.0f + 212.0f + 4.0f + 36.0f + (i - 6) * 24.0f,
+                BtlSpriteDraw(&scale, &D_0016AF18[D_00165DA8[i]], x + 136.0f + 212.0f + 4.0f + 36.0f + (i - 6) * 24.0f,
                     y + 80.0f - 24.0f, SCALE);
             }
         }
-        njSetTexture(D_00161AD4);
+        njSetTexture(btlMenuTextures);
         SetQuad(3, 0xFFFFFFFF);
-        func_00118B08(&scale, D_0016AE18, x + 112.0f + 236.0f + 4.0f, y + 32.0f, SCALE);
-        func_00118B08(&scale, &D_0016AE18[1], x + 112.0f + 236.0f + 4.0f, y + 32.0f + 24.0f, SCALE);
-        func_00118B08(&scale, &D_0016AE18[2], x + 136.0f + 212.0f + 4.0f, y + 80.0f, SCALE);
+        BtlSpriteDraw(&scale, D_0016AE18, x + 112.0f + 236.0f + 4.0f, y + 32.0f, SCALE);
+        BtlSpriteDraw(&scale, &D_0016AE18[1], x + 112.0f + 236.0f + 4.0f, y + 32.0f + 24.0f, SCALE);
+        BtlSpriteDraw(&scale, &D_0016AE18[2], x + 136.0f + 212.0f + 4.0f, y + 80.0f, SCALE);
     }
-    func_00118B08(&scale, D_0016AE18, 280.0f, w->rowY, SCALE);
-    func_00118B08(&scale, &D_0016AE18[1], 280.0f, w->rowY + 28.0f, SCALE);
-    func_00118B08(&scale, &D_0016AE18[2], 552.0f, w->rowY, SCALE);
+    BtlSpriteDraw(&scale, D_0016AE18, 280.0f, w->rowY, SCALE);
+    BtlSpriteDraw(&scale, &D_0016AE18[1], 280.0f, w->rowY + 28.0f, SCALE);
+    BtlSpriteDraw(&scale, &D_0016AE18[2], 552.0f, w->rowY, SCALE);
     {
         f32 x;
         f32 y;
@@ -448,17 +448,17 @@ void func_00148CB8(void) {
         y = w->spoils.y;
         SetQuad(4, 0xFFFFFFFF);
         for (i = 0; i < 4 && btlReward.list[i * 2].count != 0; i++) {
-            func_00118B08(&scale, &D_0016B098[gItems[btlReward.list[i * 2].item].icon], x + 32.0f - 24.0f,
+            BtlSpriteDraw(&scale, &D_0016B098[gItems[btlReward.list[i * 2].item].icon], x + 32.0f - 24.0f,
                 y + 48.0f + i * 32.0f, SCALE);
             if (btlReward.list[i * 2 + 1].count == 0) {
                 break;
             }
-            func_00118B08(&scale, &D_0016B098[gItems[btlReward.list[i * 2 + 1].item].icon], x + 32.0f - 24.0f + 272.0f,
+            BtlSpriteDraw(&scale, &D_0016B098[gItems[btlReward.list[i * 2 + 1].item].icon], x + 32.0f - 24.0f + 272.0f,
                 y + 48.0f + i * 32.0f, SCALE);
         }
     }
     njSetTexture(D_00165E40);
     SetQuad(4, 0xFFFFFFFF);
-    func_00118B08(&scale, D_0016AEB8, w->totalX, 192.0f, SCALE);
+    BtlSpriteDraw(&scale, D_0016AEB8, w->totalX, 192.0f, SCALE);
     Flush();
 }

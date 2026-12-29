@@ -108,14 +108,18 @@ class Binary:
     def scan(self):
         """Function sizes from the split's assembly and the built C objects."""
         found = {}
+        # where each C file of the config starts, by its name
+        config = ROOT / f"config/{self.name}.yaml"
+        starts = {name: BY_NAME[self.name].vram + int(offset, 16) for offset, name in
+                  re.findall(r"\[0x([0-9A-F]+), c, (\w+)\]", config.read_text() if config.exists() else "")}
         for obj in (ROOT / "build/src" / self.name).rglob("*.o"):
             try:
                 for name, size, offset in object_functions(obj.read_bytes()):
                     # a function renamed in its C file has no symbol entry: the
-                    # file is named after the address it starts at
+                    # config says where the file starts
                     address = self.address_of(name)
-                    if address is None and re.fullmatch(r"[0-9A-F]{6}", obj.stem):
-                        address = int(obj.stem, 16) + offset
+                    if address is None and obj.stem in starts:
+                        address = starts[obj.stem] + offset
                     if address is not None:
                         found[name] = (address, size)
             except (struct.error, ValueError, IndexError):
@@ -185,7 +189,6 @@ class Engine:
         self.process = subprocess.Popen(
             [str(ENGINE), "-j", str(self.workers), "-I", str(ROOT / "include"), "-w", self.work,
              "-c", str(CC1), "-C", str(CC1_01), "-a", str(AS), "-A", str(OLD_AS), "-i", str(binary.path), "-v", f"{binary.info.vram:x}",
-             *(["-S", str(ROOT / "build/modules/skew.txt")] if binary.name == "modules" else []),
              *(["-k", str(keep)] if keep else [])], stdin=subprocess.PIPE, stdout=subprocess.PIPE)
         self.lock = threading.Lock()
         self.sent = set()
@@ -198,7 +201,7 @@ class Engine:
             found = modules.index()
             for name, group in found["functions"].items():
                 for symbol, address in found["libgcc"].get(str(group["module"]), {}).items():
-                    symbols[f"func_{name}/{symbol}"] = address
+                    symbols[f"{modules.name_of(name)}/{symbol}"] = address
         self._write("".join(f"S {n} {a:x}\n" for n, a in symbols.items()).encode())
 
     def _write(self, data):

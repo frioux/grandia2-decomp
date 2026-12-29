@@ -31,18 +31,18 @@ typedef struct  {
 extern Command *btlTargetMenu;
 extern Actor btlUnits[];
 extern void SePlay(s32, s32);
-extern void func_00141518(Actor *, s32);
-extern void PanelSetValue(s32, s32, s32);
-extern void func_0013E100(s32, Actor *);
-extern void func_00141680(void);
-extern void func_00143348(void);
-extern void func_0010C988(f32 *, s32);
-extern void func_00133390(void);
-extern void func_0011A400(s32);
+extern void BtlCaptionShow(Actor *, s32);
+extern void IpPanelSetMode(s32, s32, s32);
+extern void BtlUnitInfoOpen(s32, Actor *);
+extern void BtlCaptionClose(void);
+extern void MenuTacticsOpen(void);
+extern void BtlFindOpenSpots(f32 *, s32);
+extern void IpGaugeClearActor(void);
+extern void BtlSchedActFinish(s32);
 extern void CameraStart(s32, s32, Actor *, s32);
 extern void BattleFree(void *);
 
-void func_00139E18(u32 state) {
+void BtlTargetMenuSetState(u32 state) {
     s32 i;
     s32 j;
     switch (state) {
@@ -50,8 +50,8 @@ void func_00139E18(u32 state) {
             SePlay(0x10, 0);
             btlTargetMenu->x = 420.0f;
             btlTargetMenu->y = -60.0f;
-            func_00141518(btlTargetMenu->actor, btlTargetMenu->cursor[btlTargetMenu->actor->index]);
-            PanelSetValue(4, 0x10, 1);
+            BtlCaptionShow(btlTargetMenu->actor, btlTargetMenu->cursor[btlTargetMenu->actor->index]);
+            IpPanelSetMode(4, 0x10, 1);
             btlTargetMenu->phase = 2;
             break;
         case 0x22:
@@ -60,14 +60,14 @@ void func_00139E18(u32 state) {
             if (btlTargetMenu->state == 0x10) {
                 mode |= 0x10;
             }
-            func_0013E100(mode, btlTargetMenu->actor);
-            PanelSetValue(4, 0x12, 1);
-            func_00141518(btlTargetMenu->actor, btlTargetMenu->cursor[btlTargetMenu->actor->index]);
+            BtlUnitInfoOpen(mode, btlTargetMenu->actor);
+            IpPanelSetMode(4, 0x12, 1);
+            BtlCaptionShow(btlTargetMenu->actor, btlTargetMenu->cursor[btlTargetMenu->actor->index]);
             break;
         }
         case 0x26:
-            func_00141680();
-            func_00143348();
+            BtlCaptionClose();
+            MenuTacticsOpen();
             break;
         case 0x40:
         case 0x41:
@@ -75,19 +75,19 @@ void func_00139E18(u32 state) {
         case 0x43: {
             Actor *target = &btlUnits[btlTargetMenu->actor->target];
             if (btlTargetMenu->count < 13) {
-                func_00141518(target, btlTargetMenu->cursor[target->index]);
+                BtlCaptionShow(target, btlTargetMenu->cursor[target->index]);
                 btlTargetMenu->phase = 3;
             } else {
-                func_00141680();
+                BtlCaptionClose();
                 btlTargetMenu->phase = 8;
             }
-            PanelSetValue(4, 0x10, 1);
+            IpPanelSetMode(4, 0x10, 1);
             btlTargetMenu->focus = target->position;
             btlTargetMenu->timer = 0;
             break;
         }
         case 0x45:
-            func_0010C988(btlTargetMenu->points[0], 0);
+            BtlFindOpenSpots(btlTargetMenu->points[0], 0);
             btlTargetMenu->unkB8 = 2;
             btlTargetMenu->phase = 0;
             for (i = 0; i < 4; i++) {
@@ -105,10 +105,10 @@ void func_00139E18(u32 state) {
         }
             break;
         case 0:
-            func_00141680();
-            func_00133390();
-            PanelSetValue(4, 0x10, 1);
-            func_0011A400(btlTargetMenu->actor->index);
+            BtlCaptionClose();
+            IpGaugeClearActor();
+            IpPanelSetMode(4, 0x10, 1);
+            BtlSchedActFinish(btlTargetMenu->actor->index);
             CameraStart(1, 0x40, btlTargetMenu->actor, 0);
             BattleFree(btlTargetMenu);
             btlTargetMenu = 0;

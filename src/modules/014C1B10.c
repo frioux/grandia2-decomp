@@ -25,8 +25,8 @@ void func_014C1B10(s32 a0, s32 a1) {
     M(s32, a1, 0x4c) = -1;
     v10 = (a1 + 88);
     v14 = (a1 + 0x1d8);
-    func_0010C048(v10, 96, 0);
-    func_0010C048(v14, 0x1a4, 0);
+    UtilFillWords(v10, 96, 0);
+    UtilFillWords(v14, 0x1a4, 0);
     vC = ((*(s32 *)btlUnitsPtr) + 0x1bf0);
     v8 = *(s32 *)btlUnitsPtr;
     v1C = 1;

@@ -19,7 +19,7 @@ typedef struct SubOwner {
     SubSet *set;
 } SubOwner;
 
-s32 func_001F7F28(SubOwner *o) {
+s32 SndCueListForMotion(SubOwner *o) {
     SubEntry *e;
     s32 i;
 

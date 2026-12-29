@@ -7,7 +7,7 @@ typedef struct {
     s32 unk14[3];
 } Unk10E000;
 
-void func_0010E000(Unk10E000 *p, s32 arg1, s32 arg2) {
+void BtlDrawSprite2DAspect(Unk10E000 *p, s32 arg1, s32 arg2) {
     Unk10E000 copy = *p;
 
     copy.height *= 0.91f;

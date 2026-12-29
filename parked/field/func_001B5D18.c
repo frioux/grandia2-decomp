@@ -35,16 +35,16 @@ typedef struct {
 extern Windows D_00240B50;
 extern Table D_00240BC0;
 extern s32 gMenuState[];
-extern s32 D_00237298;
+extern s32 gMenuCardStep;
 extern s32 gMenuMemberCount;
 extern s32 gMenuMembers[];
 extern s32 gMenuFrame;
 extern Party *gSaveData;
 extern Member *gMembers;
-extern Save *D_0023A390;
-extern s32 D_0024683C;
+extern Save *gMenuSaveList;
+extern s32 gMenuCardTopRow;
 extern u16 gMenuPage;
-extern NJS_TEXANIM D_00237EA8[];
+extern NJS_TEXANIM gMenuColumnCell[];
 extern NJS_TEXANIM gMenuDigitAnim[];
 extern NJS_TEXANIM gMenuArrowAnim[];
 extern NJS_TEXLIST gMenuTexList;
@@ -78,14 +78,14 @@ void MenuCardDrawPage(void) {
     party = gSaveData;
     table = D_00240BC0;
     sprite.tlist = &gMenuTexList;
-    sprite.tanim = D_00237EA8;
+    sprite.tanim = gMenuColumnCell;
     sprite.ang = 0;
     sprite.sx = 1.0f;
     sprite.sy = 1.0f;
     sprite.p.z = 0.0f;
     member = gMenuState[0xC0 / 4];
     if ((gMenuPage == 0xE800) || (gMenuPage == 0xE810)) {
-        save = &D_0023A390[member];
+        save = &gMenuSaveList[member];
         time = save->time / 30;
         gMenuMemberCount = 0;
         for (i = 0; i < 8; i++) {
@@ -97,7 +97,7 @@ void MenuCardDrawPage(void) {
         time = (party->time / 30) + PlayTimeSessionSeconds();
     }
     sprite.tlist = &gMenuHeadingTexList;
-    sprite.tanim = D_00237EA8;
+    sprite.tanim = gMenuColumnCell;
     sprite.p.x = (windows.window[0].x + 24.0f) + 12.0f;
     sprite.p.y = windows.window[0].y + 216.0f;
     DrawSprite2D(&sprite, 7, -16.0f, 0x22);
@@ -107,7 +107,7 @@ void MenuCardDrawPage(void) {
     for (i = 0; i < gMenuMemberCount; i++) {
         if ((gMenuPage == 0xE800) || (gMenuPage == 0xE810)) {
             who = gMenuMembers[i];
-            level = D_0023A390[member].level[who];
+            level = gMenuSaveList[member].level[who];
         } else {
             who = gMenuMembers[i];
             level = gMembers[who].level;
@@ -120,21 +120,21 @@ void MenuCardDrawPage(void) {
         MenuDrawFaceLevel(pos, i, who, level);
     }
     sprite.tlist = &gMenuTextTexList;
-    sprite.tanim = D_00237EA8;
-    D_00237EA8[8].texid = 0;
-    if (D_00237298 != 0) {
-        if (D_00237298 < 3) {
+    sprite.tanim = gMenuColumnCell;
+    gMenuColumnCell[8].texid = 0;
+    if (gMenuCardStep != 0) {
+        if (gMenuCardStep < 3) {
             MenuDrawCellColumn(windows.window[0].x + 72.0f, (windows.window[0].y + 48.0f) + 12.0f);
         }
     } else
-        if ((((D_0023A390->state == 1) || (D_0023A390->state == 2)) || (D_0023A390->state == 4)) || (D_0023A390->state == 3)) {
-        if (D_00237298 < 3) {
+        if ((((gMenuSaveList->state == 1) || (gMenuSaveList->state == 2)) || (gMenuSaveList->state == 4)) || (gMenuSaveList->state == 3)) {
+        if (gMenuCardStep < 3) {
             MenuDrawCellColumn(windows.window[0].x + 72.0f, (windows.window[0].y + 48.0f) + 12.0f);
         }
         MenuDrawCell(gMenuDigitAnim, 32, windows.window[0].x + 480.0f, (windows.window[0].y + 312.0f) - 4.0f);
-        MenuDrawTextCell(D_00237EA8, 12, windows.window[0].x + 432.0f, (windows.window[0].y + 312.0f) - 4.0f);
+        MenuDrawTextCell(gMenuColumnCell, 12, windows.window[0].x + 432.0f, (windows.window[0].y + 312.0f) - 4.0f);
     } else {
-        if ((D_0023A390->state == 0xFFFFFF01) || (D_0023A390->state == 0xFFFFFF03)) {
+        if ((gMenuSaveList->state == 0xFFFFFF01) || (gMenuSaveList->state == 0xFFFFFF03)) {
             MenuDrawCellColumn(windows.window[0].x + 72.0f, (windows.window[0].y + 48.0f) + 12.0f);
         } else {
             for (i = 0; i < 6; i++) {
@@ -149,10 +149,10 @@ void MenuCardDrawPage(void) {
                     }
                     while (0);
                 }
-                MenuDrawNumber((D_0024683C + i) + 1, &sprite, -16.0f, 1, 2);
+                MenuDrawNumber((gMenuCardTopRow + i) + 1, &sprite, -16.0f, 1, 2);
                 MenuDrawCell(gMenuDigitAnim, 19, sprite.p.x, sprite.p.y);
-                MenuDrawTextCell(D_00237EA8, 8, sprite.p.x + 12.0f, sprite.p.y);
-                save = &D_0023A390[D_0024683C + i];
+                MenuDrawTextCell(gMenuColumnCell, 8, sprite.p.x + 12.0f, sprite.p.y);
+                save = &gMenuSaveList[gMenuCardTopRow + i];
                 do {
                     if (save->state == 0) {
                         time = save->time / 30;
@@ -169,7 +169,7 @@ void MenuCardDrawPage(void) {
                 }
                 while (0);
                 if (gMenuPage & 1) {
-                    save = &D_0023A390[D_0024683C + i];
+                    save = &gMenuSaveList[gMenuCardTopRow + i];
                     do {
                     }
                     while (0);
@@ -184,18 +184,18 @@ void MenuCardDrawPage(void) {
                         who = list[j];
                         pos.x = (windows.window[0].x + 48.0f) + (j * 132.0f);
                         pos.y = sprite.p.y + 24.0f;
-                        MenuDrawFaceLevel(pos, j, who, D_0023A390[D_0024683C + i].level[who]);
+                        MenuDrawFaceLevel(pos, j, who, gMenuSaveList[gMenuCardTopRow + i].level[who]);
                     }
                     if (i > 0) {
                         break;
                     }
                 }
-                D_00237EA8[8].texid++;
+                gMenuColumnCell[8].texid++;
             }
             if (gMenuPage & 1) {
-                MenuDrawHighlightBar(0x240, 0x48, windows.window[0].x, (windows.window[0].y + 48.0f) + ((member - D_0024683C) * 72));
+                MenuDrawHighlightBar(0x240, 0x48, windows.window[0].x, (windows.window[0].y + 48.0f) + ((member - gMenuCardTopRow) * 72));
             } else {
-                MenuDrawHighlightBar(0x240, 0x18, windows.window[0].x, (windows.window[0].y + 48.0f) + ((member - D_0024683C) * 24));
+                MenuDrawHighlightBar(0x240, 0x18, windows.window[0].x, (windows.window[0].y + 48.0f) + ((member - gMenuCardTopRow) * 24));
             }
         }
         MenuDrawCell(gMenuArrowAnim, 0, (windows.window[0].x - 24.0f) - __builtin_fabsf((gMenuFrame % 24) - 12.0f), windows.window[0].y);

@@ -7,9 +7,9 @@ typedef struct  {
     f32 z;
 } S23B210;
 extern u16 gFldLensFlareOn;
-extern S23B210 D_0023B210;
-extern f32 D_0023B208;
-extern f32 D_0023B20C;
+extern S23B210 gFldLensFlareOffset;
+extern f32 gFldLensFlareDistance;
+extern f32 gFldLensFlareAngle;
 
 void FldLensFlareSetOffset(S23B210 *in) {
     f32 x;
@@ -19,8 +19,8 @@ void FldLensFlareSetOffset(S23B210 *in) {
     if (gFldLensFlareOn & 1) {
         x = in->x;
         z = -in->z;
-        D_0023B210.x = x;
-        D_0023B210.z = z;
+        gFldLensFlareOffset.x = x;
+        gFldLensFlareOffset.z = z;
         length = njSqrt((x * x) + (z * z));
         if (length != 0.0f) {
             angle = x / length;
@@ -30,9 +30,9 @@ void FldLensFlareSetOffset(S23B210 *in) {
                 angle = -angle;
             }
         } else {
-            angle = D_0023B208;
+            angle = gFldLensFlareDistance;
         }
-        D_0023B208 = length;
-        D_0023B20C = angle;
+        gFldLensFlareDistance = length;
+        gFldLensFlareAngle = angle;
     }
 }

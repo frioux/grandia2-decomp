@@ -1,6 +1,6 @@
 #include "common.h"
 
-void func_0015F908(u8 *p, s32 offset, u32 value) {
+void UtilWriteU32LE(u8 *p, s32 offset, u32 value) {
     if (p == 0) {
         return;
     }

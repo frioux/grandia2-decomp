@@ -25,7 +25,7 @@ typedef struct {
 extern Actor btlUnits[];
 extern Move *gPartyMoves;
 
-s32 func_0015AE60(void) {
+s32 AiFindMostAiling(void) {
     f32 score[4];
     f32 best;
     s32 pick;

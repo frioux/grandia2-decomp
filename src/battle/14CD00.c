@@ -1,10 +1,10 @@
 #include "common.h"
 #include "slots.h"
 
-#undef memFree
-#define memFree ((void (*)(void *)) * (s32 *)memFreeSlot)
-#undef njLoadPvrHeader
-#define njLoadPvrHeader ((u32 * (*)(void *, s32 *, s32)) * (s32 *)njLoadPvrHeaderSlot)
+#undef memFreeFn
+#define memFreeFn ((void (*)(void *)) * (s32 *)memFreeSlot)
+#undef njLoadPvrHeaderFn
+#define njLoadPvrHeaderFn ((u32 * (*)(void *, s32 *, s32)) * (s32 *)njLoadPvrHeaderSlot)
 
 typedef struct {
     s32 name;
@@ -65,15 +65,15 @@ typedef struct {
     u8 unk124[0x130];
 } Actor;
 
-extern s32 *D_00161878;
+extern s32 *btlWorkBuffer;
 extern Tutorial *gTutorial;
 extern s32 ArchiveRead(s32, s32, void *);
-extern Actor D_00162468[];
+extern Actor btlEnemyUnits[];
 extern Enemy btlEnemies[8];
 extern u8 *PackEntry(void *, s32);
 extern void *PackEntryCopy(void *, s32);
-extern void *func_0010F410(s32);
-extern void func_0014BF38(void *, s32);
+extern void *BattleAlloc(s32);
+extern void ActorLoadEnemyStats(void *, s32);
 extern s32 gSpecialBattle;
 
 void TutorialLoad(void) {
@@ -93,10 +93,10 @@ void TutorialLoad(void) {
     gTutorial = 0;
     if (gSpecialBattle >= 0x65) {
         ((void (*)(s32)) * (s32 *)func_0029BA28_2Slot)(0);
-        tutorial = func_0010F410(0xE8);
+        tutorial = BattleAlloc(0xE8);
         gTutorial = tutorial;
-        if (ArchiveRead(2, 0xF, D_00161878) != 0) {
-            tutorial->script = PackEntryCopy(D_00161878, gSpecialBattle - 0x65);
+        if (ArchiveRead(2, 0xF, btlWorkBuffer) != 0) {
+            tutorial->script = PackEntryCopy(btlWorkBuffer, gSpecialBattle - 0x65);
             pixels = ((s32 * (*)(s32)) * (s32 *)memAllocSlot)(0x8000);
             *pixels = 0;
             ((void (*)(void *, void *, s32, s32, s32)) * (s32 *)njSetTextureInfoSlot)(
@@ -110,8 +110,8 @@ void TutorialLoad(void) {
             ((void (*)(void *, void *, s32, s32)) * (s32 *)njSetTextureNameSlot)(
                 &tutorial->textures[2], &images[0], 0xF8, 0x40800000);
             ((void (*)(void *, void *, s32, s32, s32)) * (s32 *)njSetTextureInfoSlot)(
-                &images[1], PackEntry(D_00161878, 5), 0, 0, 0);
-            flags = njLoadPvrHeader(&header1, &magic1, images[1].name);
+                &images[1], PackEntry(btlWorkBuffer, 5), 0, 0, 0);
+            flags = njLoadPvrHeaderFn(&header1, &magic1, images[1].name);
             if (flags != 0) {
                 flags -= 2;
                 *flags |= 0x8000;
@@ -119,8 +119,8 @@ void TutorialLoad(void) {
             ((void (*)(void *, void *, s32, s32)) * (s32 *)njSetTextureNameSlot)(
                 &tutorial->textures[3], &images[1], 0, 0x40000000);
             ((void (*)(void *, void *, s32, s32, s32)) * (s32 *)njSetTextureInfoSlot)(
-                &images[2], PackEntry(D_00161878, 6), 0, 0, 0);
-            flags = njLoadPvrHeader(&header2, &magic2, images[1].name);
+                &images[2], PackEntry(btlWorkBuffer, 6), 0, 0, 0);
+            flags = njLoadPvrHeaderFn(&header2, &magic2, images[1].name);
             if (flags != 0) {
                 flags -= 2;
                 *flags |= 0x8000;
@@ -128,13 +128,13 @@ void TutorialLoad(void) {
             ((void (*)(void *, void *, s32, s32)) * (s32 *)njSetTextureNameSlot)(
                 &tutorial->textures[4], &images[2], 0, 0x40000000);
             ((s32 (*)(void *)) * (s32 *)njLoadTextureSlot)(&tutorial->list);
-            memFree(pixels);
+            memFreeFn(pixels);
             enemy = btlEnemies;
             for (i = 0; i < 8; i++, enemy++) {
                 if (enemy->kind != 0) {
-                    enemy->unk64 = *(Block78 *)PackEntry(D_00161878, 0xF - (gSpecialBattle - 0x65) * 2);
+                    enemy->unk64 = *(Block78 *)PackEntry(btlWorkBuffer, 0xF - (gSpecialBattle - 0x65) * 2);
                     {
-                        Block3C *source = (Block3C *)PackEntry(D_00161878, 0x10 - (gSpecialBattle - 0x65) * 2);
+                        Block3C *source = (Block3C *)PackEntry(btlWorkBuffer, 0x10 - (gSpecialBattle - 0x65) * 2);
 
                         enemy->unkDC = source[0];
                         enemy->unk118 = source[1];
@@ -144,10 +144,10 @@ void TutorialLoad(void) {
                     }
                 }
             }
-            actor = D_00162468;
+            actor = btlEnemyUnits;
             for (j = 7; j >= 0; j--, actor++) {
                 if (actor->unk48 > 0) {
-                    func_0014BF38(actor, actor->unk120);
+                    ActorLoadEnemyStats(actor, actor->unk120);
                 }
             }
             tutorial->unk0 = 0;

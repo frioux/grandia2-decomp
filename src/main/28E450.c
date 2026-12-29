@@ -70,7 +70,7 @@ extern sceMpeg *_sceMpegCurMp;
 struct sceMpeg;
 void _sceMpegCscSingle(u32, s32);
 void _sceMpegIpuCmd(u32);
-void _sceMpegDoCallback(sceMpeg *, s32 *);
+s32 _sceMpegDoCallback(sceMpeg *, s32 *);
 void _sceMpegCscSingle(u32 addr, s32 qwc) {
     s32 cmd[8];
     s32 n;
@@ -171,4 +171,37 @@ void _sceMpegCscMulti(u8 *data, s32 size) {
     }
     DisableDmac(3);
     RemoveDmacHandler(3, id);
+}
+
+void _sceMpegCsc(SceMpegPicture *picture) {
+    s32 cmd[8];
+    SceMpegSys *s;
+    s32 n;
+    u32 src;
+    u32 masked;
+
+    n = picture->mbWidth * picture->mbHeight;
+    s = *(SceMpegSys *volatile *) &_sceMpegCurMp->sys;
+    *(volatile s32 *) cmd = 2;
+    _sceMpegDoCallback(_sceMpegCurMp, cmd);
+    if (*(volatile u32 *)0x10002010 & 0x4000) {
+        *(volatile u32 *)0x10002010 = 0x40000000;
+    }
+    while (*(volatile s32 *)0x10002010 < 0) {
+    }
+    _sceMpegIpuCmd(0);
+    src = picture->addr;
+    while (*(volatile s32 *)0x10002010 < 0) {
+    }
+    masked = src & 0x0FFFFFFF;
+    *(volatile u32 *)0x1000B410 = masked;
+    *(volatile u32 *)0x1000B420 = n * 0x18;
+    *(volatile u32 *)0x1000B400 = 0x101;
+    if (n < 0x400) {
+        _sceMpegCscSingle(s->imageAddr, n);
+    } else {
+        _sceMpegCscMulti((u8 *) s->imageAddr, n);
+    }
+    cmd[0] = 3;
+    _sceMpegDoCallback(_sceMpegCurMp, cmd);
 }

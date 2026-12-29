@@ -9,9 +9,9 @@ extern s32 func_016004A8(s32);
 extern s32 func_01600550(s32, s32);
 extern s32 func_01600A18(s32, s32);
 extern s32 func_01601750();
-extern s32 func_01602B40();
+extern s32 BtlMod160CameraShot();
 
-void func_01600710(s32 a0) {
+void FxMod160Update(s32 a0) {
     s32 v4;
     s32 v8;
     v4 = M(s32, a0, 0x14);
@@ -19,7 +19,7 @@ void func_01600710(s32 a0) {
     switch (M(s32, a0, 0x8)) {
     case 0:
         M(s32, v4, 0x150) = 1;
-        CameraStart(0, 96, (((M(s32, v8, 0x58)) * 0x254) + (*(s32 *)btlUnitsPtr)), func_01602B40);
+        CameraStart(0, 96, (((M(s32, v8, 0x58)) * 0x254) + (*(s32 *)btlUnitsPtr)), BtlMod160CameraShot);
         M(s32, a0, 0xc) = 0;
         M(s32, a0, 0x8)++;
     case 1:

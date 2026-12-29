@@ -113,16 +113,16 @@ typedef struct {
     Step steps[6];
 } Skill;
 
-extern Kind *D_00161B00;
+extern Kind *btlChrParams;
 extern Skill *D_00161B0C;
 extern s32 btlStartMode;
 extern s32 gSpecialBattle;
-extern void func_0014A520(Unit *, Stats *, Data *);
+extern void ActorCalcPartySheet(Unit *, Stats *, Data *);
 
-void func_0014B630(Unit *unit, Source *source, s32 unused) {
+void ActorLoadStats(Unit *unit, Source *source, s32 unused) {
     Stats *stats = &unit->stats;
     Data *data = source->data;
-    Kind *kind = &D_00161B00[source->id - 1];
+    Kind *kind = &btlChrParams[source->id - 1];
     s32 i;
 
     stats->unkCC = kind->unk26;
@@ -151,7 +151,7 @@ void func_0014B630(Unit *unit, Source *source, s32 unused) {
             }
         }
     }
-    func_0014A520(unit, stats, data);
+    ActorCalcPartySheet(unit, stats, data);
     stats->unk4 = data->unk12;
     stats->unk8 = data->unk14;
     stats->unk10 = data->unk1E;

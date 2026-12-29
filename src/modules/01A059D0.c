@@ -6,8 +6,8 @@
 typedef struct { s32 w[3]; } Block12;
 
 extern u8 btlUnitsPtr[];
-extern s32 func_019F3FD8(s32);
-extern s32 func_019F4360(s32);
+extern s32 BtlMod19FMovePay(s32);
+extern s32 BtlMod19FMoveRelease(s32);
 extern s32 func_01A057F8(s32);
 extern s32 func_01A05950(s32);
 
@@ -24,8 +24,8 @@ void func_01A059D0(s32 a0) {
     case 0:
         switch (M(s32, a0, 0x54)) {
         case 0:
-            if (!(func_019F3FD8(a0))) return;
-            M(s32, a0, 0x118) = func_0010F410(12);
+            if (!(BtlMod19FMovePay(a0))) return;
+            M(s32, a0, 0x118) = BattleAlloc(12);
             v4 = M(s32, a0, 0x118);
             M(s32, v4, 0x8) = 1;
             M(s32, a0, 0x54)++;
@@ -43,7 +43,7 @@ void func_01A059D0(s32 a0) {
         case 0:
             v10 = M(s32, a0, 0x30);
             M(s32, a0, 0x30) = M(s32, v4, 0x4);
-            v14 = func_0010C130(a0, 3, 0);
+            v14 = BtlMotionKeyTime(a0, 3, 0);
             M(s32, a0, 0x30) = v10;
             EffectLoad(57, a0, v14);
             M(s32, a0, 0x28) = *(s32 *)v4;
@@ -71,7 +71,7 @@ void func_01A059D0(s32 a0) {
             break;
         case 1:
             if (KeyListFind(a0, 3, 0)) {
-                func_0015E058();
+                EffectAdvanceStep();
                 M(s32, a0, 0x54)++;
             }
             break;
@@ -93,8 +93,8 @@ void func_01A059D0(s32 a0) {
         M(s32, a0, 0xc0) = 1;
         M(f32, a0, 0xc8) = (((f32)(((struct { u8 pad[0x104]; struct { s16 a; u8 p[58]; } e[1]; } *)v8)->e[M(s32, a0, 0x74)].a)) * 0.0001f);
         SoundSetVolume(126, 255, 245);
-        func_0011A400(*(s32 *)a0);
-        func_019F4360(a0);
+        BtlSchedActFinish(*(s32 *)a0);
+        BtlMod19FMoveRelease(a0);
         func_01A05950(a0);
         break;
     }

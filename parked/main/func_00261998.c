@@ -20,7 +20,7 @@ extern s32 thPacketTexId[];
 extern void *thCurrentModelCache[];
 extern s32 D_00BB8B04[];
 
-void func_00261998(void *arg0, u32 arg1, s16 *arg2, s32 arg3, f32 fparg0) {
+void thStripGenerate(void *arg0, u32 arg1, s16 *arg2, s32 arg3, f32 fparg0) {
     s32 unksp44;
     s32 unksp3C;
     s32 unksp34;

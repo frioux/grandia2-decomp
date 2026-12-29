@@ -50,7 +50,7 @@ void MsgFrameDraw(void);
 
 typedef struct {
     u8 pad0[2];
-    s16 unk2;
+    s16 index;
     s16 id;
     u8 pad6[2];
     s16 frame;
@@ -60,11 +60,11 @@ typedef struct {
     f32 rotation[3];
 } Motion;
 
-extern char *D_00236B40[];
-extern s32 D_00236B48; /* shown or not */
-extern s32 D_00236B4C; /* row */
-extern s32 D_00236B50; /* first listed */
-extern s32 D_00236B54; /* cursor line */
+extern char *gDebugMotionShowNames[];
+extern s32 gDebugMotionShow; /* shown or not */
+extern s32 gDebugMotionCursor; /* row */
+extern s32 gDebugMotionFirst; /* first listed */
+extern s32 gDebugMotionCursorLine; /* cursor line */
 extern s32 D_2465F0[];
 extern Motion *SndGetEmitter(s32);
 extern s32 SndGetEmitterCount(void);
@@ -79,63 +79,63 @@ void DebugMotionPage(void) {
     s32 count;
     s32 i;
 
-    if (gFieldPad->held & 0x200) {
-        if (gFieldPad->pressed & 0x10) {
-            D_00236B4C -= 1;
+    if (gFieldPad->held & PAD_Y) {
+        if (gFieldPad->pressed & PAD_UP) {
+            gDebugMotionCursor -= 1;
         }
-        if (gFieldPad->pressed & 0x20) {
-            D_00236B4C -= 1;
+        if (gFieldPad->pressed & PAD_DOWN) {
+            gDebugMotionCursor -= 1;
         }
-        if (D_00236B4C >= 3) {
-            D_00236B4C = 0;
+        if (gDebugMotionCursor >= 3) {
+            gDebugMotionCursor = 0;
         }
-        if (D_00236B4C < 0) {
-            D_00236B4C = 2;
+        if (gDebugMotionCursor < 0) {
+            gDebugMotionCursor = 2;
         }
-        switch (D_00236B4C) {
+        switch (gDebugMotionCursor) {
         case 0:
-            D_00236B54 = 0;
-            if (gFieldPad->pressed & 0xC0) {
-                if (D_00236B48 != 0) {
-                    D_00236B48 = 0;
+            gDebugMotionCursorLine = 0;
+            if (gFieldPad->pressed & (PAD_LEFT | PAD_RIGHT)) {
+                if (gDebugMotionShow != 0) {
+                    gDebugMotionShow = 0;
                 } else {
-                    D_00236B48 = 1;
+                    gDebugMotionShow = 1;
                 }
             }
             break;
         case 1:
-            D_00236B54 = D_00236B4C;
-            if (gFieldPad->pressed & 0x80) {
-                D_00236B50 += 1;
+            gDebugMotionCursorLine = gDebugMotionCursor;
+            if (gFieldPad->pressed & PAD_RIGHT) {
+                gDebugMotionFirst += 1;
             }
-            if (gFieldPad->pressed & 0x40) {
-                D_00236B50 -= 1;
-                if (D_00236B50 < 0) {
-                    D_00236B50 = 0;
+            if (gFieldPad->pressed & PAD_LEFT) {
+                gDebugMotionFirst -= 1;
+                if (gDebugMotionFirst < 0) {
+                    gDebugMotionFirst = 0;
                 }
             }
             break;
         case 2:
-            D_00236B54 = D_00236B4C;
+            gDebugMotionCursorLine = gDebugMotionCursor;
             break;
         }
     }
     count = SndGetEmitterCount();
     DebugPuts(0x20003, STR_0023DDF8);
     DebugPrintf(0xF0003, STR_0023DE08, count);
-    DebugPuts((D_00236B54 + 4) | 0x10000, STR_0023DE18);
+    DebugPuts((gDebugMotionCursorLine + 4) | 0x10000, STR_0023DE18);
     DebugPuts(0x20004, STR_0023DE20);
-    DebugPuts(0xC0004, D_00236B40[D_00236B48]);
+    DebugPuts(0xC0004, gDebugMotionShowNames[gDebugMotionShow]);
     DebugPuts(0x20005, STR_0023DE30);
-    for (i = 0; i < 4 && Listed(D_00236B50 + i, count); i++) {
+    for (i = 0; i < 4 && Listed(gDebugMotionFirst + i, count); i++) {
         s32 line = i * 5 + 7;
 
-        motion = SndGetEmitter(D_00236B50 + i);
+        motion = SndGetEmitter(gDebugMotionFirst + i);
         if (motion != NULL) {
             (*(void (**)(s16, s32 *))sdGetStatusSlot)(motion->id, D_2465F0);
-            DebugPrintf(line | 0x20000, STR_0023DE40, D_00236B50 + i);
+            DebugPrintf(line | 0x20000, STR_0023DE40, gDebugMotionFirst + i);
             DebugPrintf(line | 0xA0000, STR_0023DE50, motion->frame);
-            DebugPrintf(line | 0x140000, STR_0023DE60, motion->unk2);
+            DebugPrintf(line | 0x140000, STR_0023DE60, motion->index);
             DebugPrintf(line | 0x220000, STR_0023DE70, motion->id);
             DebugPrintf((line + 1) | 0x20000, STR_0023DE80, motion->position[0], motion->position[1],
                         motion->position[2]);

@@ -2,14 +2,14 @@
 #include "common.h"
 #include "slots.h"
 
-extern f32 D_0023A308;
+extern f32 gFieldInvViewMatrix;
 extern s32 D_2497A0;
 extern f32 D_2497B0;
 extern void MtxLoad();
 extern void MtxTransformFull();
 extern void AnglesToVec();
 
-void func_00228A68(u8 *arg0) {
+void ParticleEmitterUpdate(u8 *arg0) {
     u8 *sp0;
     f32 temp_f12;
     f32 temp_f1;
@@ -54,7 +54,7 @@ void func_00228A68(u8 *arg0) {
         temp_s0 = (*(s32 *)((u8 *)(arg0) + 0x6C));
         sp0 = (*(void **)((u8 *)(arg0) + 0xBC));
         if (temp_s0 != 0) {
-            MtxLoad(&D_0023A308);
+            MtxLoad(&gFieldInvViewMatrix);
             (*(s32 (**)())njMultiMatrixSlot)(0, temp_s0 + 0xC);
             (*(f32 *)((u8 *)(&D_2497A0) + -0x6860)) = (f32) (*(f32 *)((u8 *)(arg0) + 0x2C));
             temp_a0 = &D_2497A0 + 4;

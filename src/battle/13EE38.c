@@ -27,18 +27,18 @@ typedef struct {
     u8 name[0x42];
     u8 text[0x28];
 } Move;
-extern Selection D_001703C8;
+extern Selection btlSelectMenuMemory;
 extern Item *gItems;
 extern Move *gPartyMoves;
 extern u8 D_00169318[];
 extern s32 D_00165DF8;
 extern void TextRender(u8 *text, s32 line, s32 flags);
-extern s32 func_00117700(u8 *text, s32 length, s32 width);
-extern Menu *D_001703C0;
+extern s32 TextLineFit(u8 *text, s32 length, s32 width);
+extern Menu *btlUnitInfo;
 
 /* Renders the page of six names that is in view and the chosen one's text. */
-void func_0013EE38(void) {
-    Menu *menu = D_001703C0;
+void BtlCmdListTextRender(void) {
+    Menu *menu = btlUnitInfo;
     s32 *list;
     s32 end;
     s32 i;
@@ -47,11 +47,11 @@ void func_0013EE38(void) {
     menu->page ^= 1;
     ((s32 (*)(void *)) * (s32 *)njSetTextureSlot)(menu->help);
     i = menu->page * 6;
-    list = &menu->list[D_001703C8.scroll[D_001703C8.character]];
-    end = menu->count[D_001703C8.character] - D_001703C8.scroll[D_001703C8.character] <= 5
-              ? menu->count[D_001703C8.character] - D_001703C8.scroll[D_001703C8.character] + i
+    list = &menu->list[btlSelectMenuMemory.scroll[btlSelectMenuMemory.character]];
+    end = menu->count[btlSelectMenuMemory.character] - btlSelectMenuMemory.scroll[btlSelectMenuMemory.character] <= 5
+              ? menu->count[btlSelectMenuMemory.character] - btlSelectMenuMemory.scroll[btlSelectMenuMemory.character] + i
               : i + 6;
-    if (D_001703C8.mode == 0) {
+    if (btlSelectMenuMemory.mode == 0) {
         for (; i < end; i++, list++) {
             TextRender(gItems[*list].name, i, 0x112);
         }
@@ -65,9 +65,9 @@ void func_0013EE38(void) {
         }
     }
     ((s32 (*)(void *)) * (s32 *)njSetTextureSlot)(menu->window);
-    if (D_001703C8.mode == 0) {
-        Item *item = &gItems[menu->list[D_001703C8.cursor[D_001703C8.character]]];
-        s32 split = func_00117700(item->text, 40, 240);
+    if (btlSelectMenuMemory.mode == 0) {
+        Item *item = &gItems[menu->list[btlSelectMenuMemory.cursor[btlSelectMenuMemory.character]]];
+        s32 split = TextLineFit(item->text, 40, 240);
         s32 length;
         s32 trim;
 
@@ -77,17 +77,17 @@ void func_0013EE38(void) {
         }
         length = 40 - trim;
         length -= split;
-        if (func_00117700(&item->text[split], length, 240) < length) {
+        if (TextLineFit(&item->text[split], length, 240) < length) {
             D_00165DF8 = 1;
         } else {
             D_00165DF8 = 0;
         }
     } else {
-        s32 index = menu->list[D_001703C8.cursor[D_001703C8.character]];
+        s32 index = menu->list[btlSelectMenuMemory.cursor[btlSelectMenuMemory.character]];
 
         if (index > 0) {
             Move *move = &gPartyMoves[index];
-            s32 split = func_00117700(move->text, 40, 240);
+            s32 split = TextLineFit(move->text, 40, 240);
             s32 length;
             s32 trim;
 
@@ -97,7 +97,7 @@ void func_0013EE38(void) {
             }
             length = 40 - trim;
             length -= split;
-            if (func_00117700(&move->text[split], length, 240) < length) {
+            if (TextLineFit(&move->text[split], length, 240) < length) {
                 D_00165DF8 = 1;
             } else {
                 D_00165DF8 = 0;

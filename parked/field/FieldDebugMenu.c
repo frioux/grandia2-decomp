@@ -16,13 +16,13 @@ extern s32 gDebugMode;   /* the menu is showing */
 extern s32 gDebugResult; /* the row a list page returns */
 extern s32 D_0023646C;   /* the camera's unk54 while the target is shown */
 extern u8 D_002397E8;
-extern s8 D_002397FF;
+extern s8 gDebugFrameStepOn;
 extern s8 D_00239800;
 extern Camera camField;
 extern u16 gFieldMap;
 extern s32 FieldGetState(void);
-extern DebugPad *FieldPadRead(s32);
-extern s32 func_00207758(void);
+extern FieldPad *FieldPadRead(s32);
+extern s32 NoteLogCountGet(void);
 extern void DebugErrorPage(void);
 extern void DebugMem2Page(void);
 extern void DebugTestModePage(void);
@@ -68,7 +68,7 @@ extern s32 DebugScenarioPage(void);
 /* The debug menu, run by the main loop before the field itself. Pad port 2
  * works the menu: every page reads gFieldPad, which points at it meanwhile. */
 void FieldDebugMenu(void) {
-    DebugPad *pad;
+    FieldPad *pad;
     s32 area;
     if (FieldGetState() == 0) {
         gFieldPad->held = 0;
@@ -100,10 +100,10 @@ void FieldDebugMenu(void) {
     if ((D_00239800 != 0) && (gDebugMode == 0)) {
         njPrintC(0x30003, STR_0023C0B0);
         njPrint(0x30004, STR_0023C0C0, gFieldMap);
-        if ((gFieldPad->held & 0x200) || (D_002397FF == 1)) {
+        if ((gFieldPad->held & 0x200) || (gDebugFrameStepOn == 1)) {
             njPrintC(0xF0003, STR_0023C0D8);
         }
-        area = func_00207758();
+        area = NoteLogCountGet();
         njPrint(0x190003, STR_0023C0E0, area);
     }
     if (gDebugMode != 0) {

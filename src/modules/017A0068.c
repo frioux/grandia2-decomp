@@ -13,8 +13,8 @@ extern u8 btlUnitsPtr[];
 extern u8 btlMoviePlayerPtr[];
 extern u8 D_017A0B80[];
 extern s32 func_017A09C0();
-extern s32 func_017A0A98();
-void func_017A0068(s32 a0)
+extern s32 BtlMod17ACameraShot();
+void FxMod17AUpdate(s32 a0)
 {
   s32 v4;
   s32 v8;
@@ -39,7 +39,7 @@ void func_017A0068(s32 a0)
   {
     case 0:
       CameraStart(0, 120, v8, func_017A09C0);
-      func_0015E388(*((s32 *) v8), 5);
+      UnitEffectSetState(*((s32 *) v8), 5);
       ((struct 
     {
       u8 pad[0xc];
@@ -88,7 +88,7 @@ void func_017A0068(s32 a0)
       s32 v;
     } *) a0)->v == 120)
     {
-      func_00114D80();
+      BtlMovieInit();
     }
     else
       if (((struct 
@@ -97,7 +97,7 @@ void func_017A0068(s32 a0)
       s32 v;
     } *) a0)->v == 128)
     {
-      func_00114FF0(D_017A0B80, 2);
+      BtlMoviePlay(D_017A0B80, 2);
     }
     else
       if (((struct 
@@ -121,7 +121,7 @@ void func_017A0068(s32 a0)
       movSetVertexColor(*((s32 *) (*((s32 *) btlMoviePlayerPtr))), 1, 0.0f, 1.0f, 1.0f, 1.0f);
       movSetVertexColor(*((s32 *) (*((s32 *) btlMoviePlayerPtr))), 2, 0.0f, 1.0f, 1.0f, 1.0f);
       movSetVertexColor(*((s32 *) (*((s32 *) btlMoviePlayerPtr))), 3, 0.0f, 1.0f, 1.0f, 1.0f);
-      func_00256BB0(*((s32 *) (*((s32 *) btlMoviePlayerPtr))), 1);
+      movSetVisible(*((s32 *) (*((s32 *) btlMoviePlayerPtr))), 1);
       ((struct 
       {
         u8 pad[0xc];
@@ -169,8 +169,8 @@ void func_017A0068(s32 a0)
     {
       *((f32 *) v4) = 1.0f;
     }
-      func_001218A8(1.0f, 1.0f, 0.5f, 0.5f, *((f32 *) v4));
-      func_00121920(njSin(((struct 
+      EnvLightBlendColor(1.0f, 1.0f, 0.5f, 0.5f, *((f32 *) v4));
+      EnvLightBlendDirection(njSin(((struct 
     {
       u8 pad[0xa8];
       s32 v;
@@ -179,7 +179,7 @@ void func_017A0068(s32 a0)
       u8 pad[0xa8];
       s32 v;
     } *) v8)->v), *((f32 *) v4));
-      func_00121A38(0.2f, *((f32 *) v4));
+      EnvLightBlendIntensity(0.2f, *((f32 *) v4));
       movSetVertexColor(*((s32 *) (*((s32 *) btlMoviePlayerPtr))), 0, *((f32 *) v4), 1.0f, 1.0f, 1.0f);
       movSetVertexColor(*((s32 *) (*((s32 *) btlMoviePlayerPtr))), 1, *((f32 *) v4), 1.0f, 1.0f, 1.0f);
       movSetVertexColor(*((s32 *) (*((s32 *) btlMoviePlayerPtr))), 2, *((f32 *) v4), 1.0f, 1.0f, 1.0f);
@@ -207,7 +207,7 @@ void func_017A0068(s32 a0)
     {
       movSetBlendMode(*((s32 *) (*((s32 *) btlMoviePlayerPtr))), 2);
       movSetDepth(*((s32 *) (*((s32 *) btlMoviePlayerPtr))), 1.0f);
-      CameraStart(0, 0, v8, func_017A0A98);
+      CameraStart(0, 0, v8, BtlMod17ACameraShot);
       ((struct 
       {
         u8 pad[0x8];
@@ -228,9 +228,9 @@ void func_017A0068(s32 a0)
       s32 v;
     } *) a0)->v == 1)
     {
-      func_001218A8(1.0f, 1.0f, 0.5f, 0.5f, 0.0f);
-      func_00121920(1.0f, 0.0f, 0.0f, 0.0f);
-      func_00121A38(0.2f, 0.0f);
+      EnvLightBlendColor(1.0f, 1.0f, 0.5f, 0.5f, 0.0f);
+      EnvLightBlendDirection(1.0f, 0.0f, 0.0f, 0.0f);
+      EnvLightBlendIntensity(0.2f, 0.0f);
       v10 = *((s32 *) btlUnitsPtr);
       vC = 0;
       while (vC < 12)
@@ -247,7 +247,7 @@ void func_017A0068(s32 a0)
     }
       if (!(*((s32 *) (*((s32 *) btlMoviePlayerPtr)))))
     {
-      func_00114E50();
+      BtlMovieExit();
       ((struct 
       {
         u8 pad[0x50];
@@ -258,7 +258,7 @@ void func_017A0068(s32 a0)
         u8 pad[0x54];
         s32 v;
       } *) v8)->v = 0;
-      func_0011DEB0(v8, 0);
+      BtlUnitHitAreaTargets(v8, 0);
       ((struct 
       {
         u8 pad[0xc];

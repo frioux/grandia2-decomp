@@ -566,7 +566,7 @@ void func_016C1258(s32 a0, s32 a1, s32 a2)
         u8 pad[0x8];
         s32 v;
       } *) a1)->v]))) + 128;
-      func_0011CE28(a0, (s32) ((u8 *) (&((struct 
+      BtlHitResolve(a0, (s32) ((u8 *) (&((struct 
       {
         u8 b[0x254];
       } *) (*((s32 *) btlUnitsPtr)))[((struct 

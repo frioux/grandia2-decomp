@@ -53,7 +53,7 @@ extern void *PackEntryCopy(s32 *, s32);
 extern void BattleFree(void *);
 extern void VoicePlayStream(s32);
 
-void func_0014FE08(Actor *actor) {
+void SpellPortraitLoad(Actor *actor) {
     Cast *cast = actor->cast;
     ActorData *data = actor->data;
 

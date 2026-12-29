@@ -5,7 +5,7 @@ extern s32 ChrModelFindPart();
 extern s32 *PartTexFind(s32);
 extern void PartTexRelease(s32 *);
 struct S21EAC8;
-extern void func_0021EAC8(struct S21EAC8 *);
+extern void PartTexUpdate(struct S21EAC8 *);
 extern s32 *gPartTexTable;
 
 typedef struct {
@@ -34,7 +34,7 @@ void PartTexDetach(s32 arg0, s32 arg1, S21E9D0_arg2 *arg2) {
     }
 }
 
-void func_0021EA40(void) {
+void PartTexUpdateAll(void) {
     s32 *temp_a0;
     s32 temp_v1;
     s32 var_s0;
@@ -47,7 +47,7 @@ void func_0021EA40(void) {
         do {
             temp_a0 = (s32 *) (((u8 *) gPartTexTable) + var_s1);
             if ((*temp_a0) != 0) {
-                func_0021EAC8((struct S21EAC8 *)temp_a0);
+                PartTexUpdate((struct S21EAC8 *)temp_a0);
             }
             var_s1 += 0x4C;
             var_s0 -= 1;
@@ -95,10 +95,10 @@ typedef struct {
     } unkA;
 } S21EAC8Motion;
 
-extern s8 D_0023AF1A;
-extern s32 D_0023AF54;
-extern s32 D_0023AF58;
-extern s8 D_0023AF4C;
+extern s8 gModelMotionInterp;
+extern s32 gModelMotionData;
+extern s32 gModelMotionType;
+extern s8 gModelMotionElements;
 extern void MtxLoad(void *);
 extern void MtxTranslateVec(void *);
 extern void MtxRotateVec(void *);
@@ -107,7 +107,7 @@ extern S21EAC8Motion *ChrModelGetMotion(S21EAC8Obj *, s16);
 extern s32 FieldNodeGetMatrix(void *, void *, void *);
 extern void FieldNodeGetMotionMatrix(void *, void *, void *);
 
-void func_0021EAC8(S21EAC8 *node) {
+void PartTexUpdate(S21EAC8 *node) {
     S21EAC8Obj *obj;
     S21EAC8Motion *motion;
     s32 mask;
@@ -137,10 +137,10 @@ void func_0021EAC8(S21EAC8 *node) {
     if (!found) {
         FieldNodeGetMatrix(obj->child, node->target, &node->arg);
     } else {
-        D_0023AF1A = (motion->unkA.half >> 6) & 3;
-        D_0023AF54 = motion->unk0;
-        D_0023AF58 = motion->unk8;
-        D_0023AF4C = motion->unkA.byte & 0xF;
+        gModelMotionInterp = (motion->unkA.half >> 6) & 3;
+        gModelMotionData = motion->unk0;
+        gModelMotionType = motion->unk8;
+        gModelMotionElements = motion->unkA.byte & 0xF;
         njSetCnkMotion(motion, obj->frame);
         FieldNodeGetMotionMatrix(obj->child, node->target, &node->arg);
     }

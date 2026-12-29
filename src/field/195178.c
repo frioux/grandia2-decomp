@@ -3,7 +3,7 @@
 
 extern u8 gMsgFastForward;  /* fast-forwarding */
 extern u16 gMsgLineDelay; /* frames per line */
-extern u16 D_00237292;
+extern u16 gTextFlags;
 void MsgBoxTextClear(void);
 
 extern u8 gMsgBoxKind; /* kind of the open box */
@@ -14,7 +14,7 @@ void MsgArrowShow(u16 kind, u16 where);
 void MsgNewLine(void) {
     gWin.x = 0;
     gWin.line += 2;
-    if (D_00237292 & 1) {
+    if (gTextFlags & 1) {
         MsgBoxTextClear();
     }
     if (gMsgFastForward == 0 && !(gWin.flags & (WIN_CHOICE | WIN_EVENT | 0x1000))) {
@@ -28,7 +28,7 @@ void MsgPageBreak(void) {
     gWin.x = 0;
     gWin.flags |= WIN_PAGE_DONE | WIN_PAUSE;
     gWin.line += 2;
-    if (D_00237292 & 1) {
+    if (gTextFlags & 1) {
         MsgBoxTextClear();
     }
     gWin.line = 0;
@@ -42,7 +42,7 @@ void MsgPageBreak(void) {
     gMsgFastForward = 0;
 }
 
-extern u8 D_00236E08[];
+extern u8 gMsgBoxSetupKind[];
 extern u8 gMsgBoxKind; /* kind of the open box */
 extern u8 *gMsgCursor; /* command or character being read */
 void MsgBoxSetup(s32 type, u8 *left, u8 *top, u8 *right, u8 *bottom, u8 mode, u16 value, u8 *vars);
@@ -62,7 +62,7 @@ void MsgChoiceBegin(void) {
             high = gMsgCursor[0];
             gMsgCursor++;
             gWin.choiceCount = high >> 5;
-            MsgBoxSetup(2, &rect[0], &rect[1], &rect[2], &rect[3], high >> 5, low | ((high & 0x1F) << 8), D_00236E08);
+            MsgBoxSetup(2, &rect[0], &rect[1], &rect[2], &rect[3], high >> 5, low | ((high & 0x1F) << 8), gMsgBoxSetupKind);
             gWin.rect[0] = rect[0];
             gWin.rect[1] = rect[1];
             gWin.flags |= WIN_CHOICE | WIN_LAYOUT;
@@ -75,7 +75,7 @@ void MsgChoiceBegin(void) {
     }
 }
 
-extern u8 D_00236E08[];
+extern u8 gMsgBoxSetupKind[];
 extern u8 gMsgBoxKind; /* kind of the open box */
 void MsgBoxSetup(s32 type, u8 *left, u8 *top, u8 *right, u8 *bottom, u8 mode, u16 value, u8 *vars);
 void MsgEventBoxDraw(u8 left, u8 top, u8 right, u8 bottom);
@@ -92,7 +92,7 @@ u8 *MsgEventBoxBegin(u8 *script) {
             gWin.line = 0;
             low = *script++;
             high = *script++;
-            MsgBoxSetup(3, &rect[0], &rect[1], &rect[2], &rect[3], high >> 5, low | ((high & 0x1F) << 8), D_00236E08);
+            MsgBoxSetup(3, &rect[0], &rect[1], &rect[2], &rect[3], high >> 5, low | ((high & 0x1F) << 8), gMsgBoxSetupKind);
             MsgEventBoxDraw(rect[0], rect[1], rect[2], rect[3]);
             TextClear(2);
             gWin.rect[0] = rect[0];

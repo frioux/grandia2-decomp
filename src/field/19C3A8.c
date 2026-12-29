@@ -6,6 +6,7 @@
 extern SndManager gSndManager;
 
 
+/* refreshes every sound slot from the driver and frees those that have ended */
 void SndUpdateSlots(void) {
     s32 i;
     SndStatus status;
@@ -18,10 +19,10 @@ void SndUpdateSlots(void) {
             slot->sound = 0;
         }
         slot->state = status.state;
-        slot->unk5 = status.bank;
-        slot->unk6 = 0;
-        if (status.unk4 > 0) {
-            slot->unk6 = (status.unk4 >> 8) - 1;
+        slot->bank = status.bank;
+        slot->position = 0;
+        if (status.volume > 0) {
+            slot->position = (status.volume >> 8) - 1;
         }
     }
 }

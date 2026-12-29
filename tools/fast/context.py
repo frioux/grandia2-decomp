@@ -84,7 +84,7 @@ def from_sources(binary):
     if binary == "modules":
         # a copy of a written function, called under its own address
         for copy, first in modules.aliases().items():
-            name, alias = f"func_{first:08X}", f"func_{copy:08X}"
+            name, alias = modules.name_of(f"{first:08X}"), modules.name_of(f"{copy:08X}")
             if copy != first and name in functions:
                 functions[alias] = re.sub(rf"\b{name}\b", alias, functions[name])
     return functions

@@ -2,8 +2,8 @@
 #include "slots.h"
 
 extern u8 D_00239802;
-extern s32 D_00239E60;
-extern s32 D_00239E68;
+extern s32 gFldDrawModelFuncPtr;
+extern s32 gFieldModelDrawFuncs;
 
 void FieldDrawInit(void) {
     njControl3D(4);
@@ -11,5 +11,5 @@ void FieldDrawInit(void) {
     njSetBackColor(0, 0, 0);
     njSetBorderColor(0);
     D_00239802 = 0;
-    D_00239E60 = D_00239E68;
+    gFldDrawModelFuncPtr = gFieldModelDrawFuncs;
 }

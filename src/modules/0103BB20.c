@@ -17,8 +17,8 @@ void func_0103BB20(s32 a0, s32 a1, s32 a2, s32 a3) {
     } else if (a1 == 183) {
         M(s32, v10, 0x54)++;
     } else if (a1 == 250) {
-        func_00126978(160, 0.0f, 5.0f, 0.0f, 5.0f, 1);
-        func_001269F8(-13.333313f, -1e+01f);
+        BtlCamShakeStart(160, 0.0f, 5.0f, 0.0f, 5.0f, 1);
+        BtlCamShakeSetMoviePos(-13.333313f, -1e+01f);
     }
     switch (a1) {
     case 2:

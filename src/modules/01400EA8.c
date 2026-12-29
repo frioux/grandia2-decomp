@@ -73,8 +73,8 @@ void func_01400EA8(s32 a0, s32 a1) {
         M(f32, a1, 0x104) = (M(f32, a1, 0x104) + (M(f32, a1, 0x110) * 3e+01f));
         M(f32, a1, 0xf4) = (M(f32, a1, 0xf4) - 3e+01f);
         if (M(f32, a1, 0xf4) < 0.0f) {
-            func_0011DEB0(a0, 0);
-            func_00117848(1, 0xffc0c0c0, 0xc0c0c0, 30);
+            BtlUnitHitAreaTargets(a0, 0);
+            BtlFadeStart(1, 0xffc0c0c0, 0xc0c0c0, 30);
             M(s32, a1, 0xd14)++;
             if (M(s32, a1, 0xe8) != -1) {
                 sdStop(M(s32, a1, 0xe8));

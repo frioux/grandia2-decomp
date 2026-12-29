@@ -46,10 +46,10 @@ typedef struct {
 extern Tutorial *gTutorial;
 extern Pad btlPads;
 extern Unit btlUnits[];
-extern s32 D_00161884;
-extern s32 D_00161890;
+extern s32 btlAbortStatus;
+extern s32 btlSlowCounter;
 extern void TutorialStep(void);
-extern void func_00148158(void);
+extern void BtlResultExit(void);
 
 void TutorialUpdate(void) {
     Tutorial *tutorial = gTutorial;
@@ -89,7 +89,7 @@ void TutorialUpdate(void) {
         btlPads.pressed = 0;
     }
     if (tutorial->kind == 2) {
-        D_00161890 = 1;
+        btlSlowCounter = 1;
     }
     if (tutorial->kind == 1) {
         Unit *unit = btlUnits;
@@ -125,8 +125,8 @@ void TutorialUpdate(void) {
             njWaitVSync();
             njWaitVSync();
             njWaitVSync();
-            func_00148158();
-            D_00161884 = 1;
+            BtlResultExit();
+            btlAbortStatus = 1;
             tutorial->state = 0;
         }
     }

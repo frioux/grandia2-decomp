@@ -17,7 +17,7 @@ typedef struct {
 } Choice;
 extern Unit btlUnits[];
 
-void func_0015A0F8(Choice *choice, s32 start, s32 end, s32 ascending) {
+void AiFindByCrowding(Choice *choice, s32 start, s32 end, s32 ascending) {
     Unit *unit = &btlUnits[start];
     Unit *other;
     f32 best[2];

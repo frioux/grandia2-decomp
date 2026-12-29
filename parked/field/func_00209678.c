@@ -22,7 +22,7 @@ typedef struct  {
 } Context;
 extern Context *gMdlPool;
 
-void func_00209678(void) {
+void MdlPoolClear(void) {
     Context *context = gMdlPool;
     Context *new_var;
     u32 *word;

@@ -28,7 +28,7 @@ inline static f32 Abs(f32 value) {
     return __builtin_fabsf(value);
 }
 
-void func_00137500(void) {
+void BtlHudDamageNumsUpdate(void) {
     Popup *popup = btlHudDamageNums;
     s32 i;
     s32 j;

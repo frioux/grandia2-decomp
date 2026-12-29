@@ -4,7 +4,7 @@
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
 extern u8 btlPhasePtr[];
-extern u8 D_001083AC[];
+extern u8 btlFxTexListPtr[];
 extern u8 D_01045CE0[];
 extern u8 D_01045D00[];
 extern s32 func_01045B30(f32);
@@ -61,7 +61,7 @@ void func_01030A00(s32 a0) {
         njFogDisable();
         njColorBlendingMode(0, 8);
         njColorBlendingMode(1, 10);
-        njSetTexture(*(s32 *)D_001083AC);
+        njSetTexture(*(s32 *)btlFxTexListPtr);
         njQuadTextureStart(1);
         njSetQuadTexture(0, 0);
         v2C = 0;
@@ -72,7 +72,7 @@ void func_01030A00(s32 a0) {
             njSetQuadTexture(18, (((func_01045B30(((*(f32 *)v8 * 4.27819e+09f) * M(f32, a0, 0xc)))) & (-0x1000000)) + 0xffffff));
             v28 = M(s32, v8, 0x4);
             v20 = v24 = M(f32, v8, 0x8);
-            func_001191E8(((u8 *)&v20), D_01045CE0, M(f32, v8, 0xc), M(f32, v8, 0x10), M(f32, v8, 0x14), 0.0f);
+            BtlSpriteDraw3d(((u8 *)&v20), D_01045CE0, M(f32, v8, 0xc), M(f32, v8, 0x10), M(f32, v8, 0x14), 0.0f);
         }
         v28 = 0;
         njSetQuadTexture(19, (((func_01045B30((M(f32, a0, 0xc) * 4.27819e+09f))) & (-0x1000000)) + 0xffffff));
@@ -81,7 +81,7 @@ void func_01030A00(s32 a0) {
         for (; vC < 16; vC = (vC + 1), v8 = (v8 + 28)) {
             if (*(f32 *)v8 <= 0.0f) continue;
             v20 = v24 = *(f32 *)v8;
-            func_001191E8(((u8 *)&v20), D_01045D00, M(f32, v8, 0x4), M(f32, v8, 0x8), M(f32, v8, 0xc), 0.0f);
+            BtlSpriteDraw3d(((u8 *)&v20), D_01045D00, M(f32, v8, 0x4), M(f32, v8, 0x8), M(f32, v8, 0xc), 0.0f);
         }
         njQuadTextureEnd();
         njColorBlendingMode(0, 8);

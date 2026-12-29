@@ -37,11 +37,11 @@ typedef struct {
     s32 flags;
 } Tutorial;
 extern Tutorial *gTutorial;
-extern u8 *D_00161AD4;
+extern u8 *btlMenuTextures;
 extern s32 btlFrameCount;
-extern void func_0014E238(s32 *);
-extern void func_0014E528(s32 *);
-extern void func_0013D898(Box *);
+extern void TutorialSpotlightDraw(s32 *);
+extern void TutorialArrowDraw(s32 *);
+extern void WindowDraw(Box *);
 
 #define ASPECT (100.0f / 65.0f)
 #define DrawQuad(quad) ((void (*)(Quad *, f32)) * (s32 *)njDrawQuadTextureSlot)(quad, ASPECT)
@@ -49,7 +49,7 @@ extern void func_0013D898(Box *);
 #define SetPane(pane) ((s32 (*)(u8 *)) * (s32 *)njSetTextureSlot)(pane)
 
 /* Draws the tutorial's window, its three lines of text and the cursor. */
-void func_0014DEA8(void) {
+void TutorialDraw(void) {
     Tutorial *tutorial = gTutorial;
     Quad quad;
     Box *box;
@@ -61,10 +61,10 @@ void func_0014DEA8(void) {
     }
     SetPane(tutorial->pane);
     if (tutorial->focus != 0) {
-        func_0014E238(&tutorial->focus);
+        TutorialSpotlightDraw(&tutorial->focus);
     }
     if (tutorial->flags & 1) {
-        func_0014E528(&tutorial->flags);
+        TutorialArrowDraw(&tutorial->flags);
     }
     if (tutorial->state == 0) {
         return;
@@ -72,7 +72,7 @@ void func_0014DEA8(void) {
     tutorial->box.x = tutorial->x + ((640.0f - tutorial->box.width) * 0.5f - 60.0f);
     tutorial->box.y = tutorial->y;
     box = &tutorial->box;
-    func_0013D898(box);
+    WindowDraw(box);
     if (tutorial->state == 2) {
         return;
     }
@@ -98,7 +98,7 @@ void func_0014DEA8(void) {
     quad.y1 = quad.y0 + 24.0f;
     DrawQuad(&quad);
     if (tutorial->cursor != 0) {
-        SetPane(D_00161AD4);
+        SetPane(btlMenuTextures);
         SetTexture(1, color);
         if (tutorial->cursor == 1) {
             quad.u0 = 0.2109375f;

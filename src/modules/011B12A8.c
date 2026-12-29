@@ -18,7 +18,7 @@ void func_011B12A8(s32 a0) {
     case 0:
         switch (M(s32, a0, 0x54)) {
         case 0:
-            if (!(func_00158A78(a0))) return;
+            if (!(BtlEnemyMoveBegin(a0))) return;
             if ((njSqrt((((M(f32, v8, 0x80) - M(f32, a0, 0x80)) * (M(f32, v8, 0x80) - M(f32, a0, 0x80))) + ((M(f32, v8, 0x88) - M(f32, a0, 0x88)) * (M(f32, v8, 0x88) - M(f32, a0, 0x88))))) < ((M(f32, a0, 0x70) + M(f32, v8, 0x70)) + 2e+02f))) {
                 M(s32, a0, 0x54) = 4;
                 return;
@@ -33,24 +33,24 @@ void func_011B12A8(s32 a0) {
             if (KeyListFind(a0, 3, 0)) {
                 v10[0] = v10[1] = v10[2] = 0.0f;
                 *(s32 *)&v10[3] = 21;
-                func_0010D8F0(a0, ((u8 *)v10), 1);
+                BtlUnitCalcModelPoints(a0, ((u8 *)v10), 1);
                 BtlUnitMoveToward(a0, ((u8 *)v10), njSqrt((((M(f32, a0, 0x80) - v10[0]) * (M(f32, a0, 0x80) - v10[0])) + ((M(f32, a0, 0x88) - v10[2]) * (M(f32, a0, 0x88) - v10[2])))), 0.0f, 1);
                 M(s32, a0, 0x4c) = 0;
                 M(s32, a0, 0x54)++;
             }
             break;
         case 2:
-            if (func_0012A490(a0)) {
+            if (BtlUnitApproachTarget(a0)) {
                 M(s32, a0, 0x30) = M(s32, a0, 0x34) = 0;
                 M(f32, a0, 0x40) = M(f32, a0, 0x44) = (((f32)((u32)(M(s32, M(s32, a0, 0x28), 0x4)))) - 1.0f);
                 M(s32, a0, 0x54)++;
             }
             if (M(s32, a0, 0x4c) >= 0x101) {
-                func_0012E220(a0, (((f32)(((struct { u8 pad[0x104]; struct { s16 a; u8 p[58]; } e[1]; } *)v4)->e[M(s32, a0, 0x74)].a)) * 0.0001f));
+                FxFailLabelShow(a0, (((f32)(((struct { u8 pad[0x104]; struct { s16 a; u8 p[58]; } e[1]; } *)v4)->e[M(s32, a0, 0x74)].a)) * 0.0001f));
             }
             break;
         case 3:
-            func_0010C1B0(a0);
+            BtlUnitTurnToTarget(a0);
             if (M(f32, a0, 0x38) == M(f32, a0, 0x40)) {
                 M(s32, a0, 0x54)++;
             }
@@ -66,10 +66,10 @@ void func_011B12A8(s32 a0) {
             M(s32, a0, 0x34) = 0;
             M(s32, a0, 0x54)++;
         case 5:
-            func_0010C1B0(a0);
+            BtlUnitTurnToTarget(a0);
             if (KeyListFind(a0, 1, 0)) {
-                if (func_0010C748(a0)) {
-                    func_0011CE28(a0, v8, ((s32)((((double)(atan2f((M(f32, a0, 0x80) - M(f32, v8, 0x80)), (M(f32, a0, 0x88) - M(f32, v8, 0x88))))) * 65536.0) / 6.283184)));
+                if (BtlUnitAttackReaches(a0)) {
+                    BtlHitResolve(a0, v8, ((s32)((((double)(atan2f((M(f32, a0, 0x80) - M(f32, v8, 0x80)), (M(f32, a0, 0x88) - M(f32, v8, 0x88))))) * 65536.0) / 6.283184)));
                 }
                 M(s32, a0, 0x60) = ((M(s32, a0, 0x60)) & 0xfffffffe);
                 M(s32, a0, 0x50)++;
@@ -84,11 +84,11 @@ void func_011B12A8(s32 a0) {
     case 1:
         if (!(M(s32, a0, 0x54)) || (M(f32, a0, 0x38) == M(f32, a0, 0x40))) {
             if (*(s32 *)(*(s32 *)gSpecialBattlePtr) < 101) {
-                func_0010C988(((u8 *)v20), 1);
+                BtlFindOpenSpots(((u8 *)v20), 1);
                 M(f32, a0, 0x8c) = v20[0];
                 M(f32, a0, 0x94) = v20[1];
             }
-            func_0011A2C8(a0, 128);
+            BtlUnitSetState(a0, 128);
         }
         break;
     }

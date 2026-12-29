@@ -15,7 +15,7 @@ void func_01872110(s32 a0) {
             v8 = (s32)((u8 *)&((struct { u8 pad[220]; struct { u8 b[60]; } e[1]; } *)v4)->e[M(s32, a0, 0x74)]);
             M(f32, a0, 0xcc) = (1.0f / ((f32)(M(s16, v8, 0x26))));
             if (!(M(s8, v8, 0x1f))) {
-                func_0012D148(a0);
+                FxCastAuraStart(a0);
             }
             if (M(s32, a0, 0x28) != M(s32, v4, 0x28)) {
                 M(s32, a0, 0x28) = M(s32, v4, 0x28);

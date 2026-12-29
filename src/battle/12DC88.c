@@ -9,7 +9,7 @@ typedef struct {
 } Fade;
 extern f32 fabsf(f32);
 
-void func_0012DC88(Fade *fade, s32 on) {
+void FxStatusIconSetActive(Fade *fade, s32 on) {
     if (on != 0) {
         if (fade->state <= 0) {
             fade->state = 1;
@@ -22,7 +22,7 @@ void func_0012DC88(Fade *fade, s32 on) {
     }
 }
 
-void func_0012DCD0(Fade *fade, f32 target) {
+void FxStatusIconMove(Fade *fade, f32 target) {
     if (fade->state > 0) {
         f32 d;
 

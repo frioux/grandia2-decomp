@@ -46,18 +46,18 @@ typedef struct {
 
 extern Options btlOptions;
 extern Item *gItems;
-extern EnemyMoves *D_00161AF4;
-extern MoveSet *D_00161AFC;
+extern EnemyMoves *btlEggSpells;
+extern MoveSet *btlChrSkills;
 extern s32 gSpecialBattle;
 extern s8 D_00164FD9[];
 extern s8 D_0016503D[];
 extern s8 D_001650A1[];
 extern s8 D_00165231[];
-extern Menu *D_001703C0;
-extern s32 D_001703C8;
+extern Menu *btlUnitInfo;
+extern s32 btlSelectMenuMemory;
 
-void func_0013E598(void) {
-    Menu *menu = D_001703C0;
+void ListWindowCount(void) {
+    Menu *menu = btlUnitInfo;
     s32 i;
     s32 k;
     s32 r;
@@ -66,7 +66,7 @@ void func_0013E598(void) {
     for (r = 4; r >= 0; r--) {
         menu->counts[r] = 0;
     }
-    if (D_001703C8 == 0) {
+    if (btlSelectMenuMemory == 0) {
         {
             s32 *list = menu->actor->items;
 
@@ -120,7 +120,7 @@ void func_0013E598(void) {
         s32 points;
 
         if (menu->actor->kind >= 700) {
-            move = D_00161AF4[menu->actor->kind - 700].basic;
+            move = btlEggSpells[menu->actor->kind - 700].basic;
             for (i = 0; i < 6; i++) {
                 if ((move++)->id > 0) {
                     menu->counts[1]++;
@@ -137,13 +137,13 @@ void func_0013E598(void) {
                 }
             }
         }
-        move = D_00161AFC[*menu->actor->record].moves;
+        move = btlChrSkills[*menu->actor->record].moves;
         points = (btlOptions.points[0] << 8) + btlOptions.points[1];
         if (gSpecialBattle >= 0x65 && gSpecialBattle < 0x6A) {
             if (gSpecialBattle < 0x68) {
-                move = D_00161AFC[gSpecialBattle - 93].moves;
+                move = btlChrSkills[gSpecialBattle - 93].moves;
             } else {
-                move = D_00161AFC[gSpecialBattle - 92].moves;
+                move = btlChrSkills[gSpecialBattle - 92].moves;
             }
         }
         for (i = 5; i >= 0; i--, move++) {

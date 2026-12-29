@@ -22,8 +22,10 @@
  * `#pragma O0` says the same elsewhere.
  * Hand-written library code is only 4-aligned: a function followed, inside
  * what would be its padding, by the next one goes in a file marked with a
- * comment "unpadded text": its .text ends with its last function. A file named
- * by an address that ends in 4 or C starts on one, and is only 4-aligned.
+ * comment "unpadded text": its .text ends with its last function. A file that
+ * starts on such an address (the config says where) is only 4-aligned.
+ * A file whose jump table is the last thing in its program says "unpadded
+ * rodata": its .rodata ends with the table.
  *
  * A string literal the file owns is written STR_XXXXXXXX (its address on the
  * disc), so that no game text is in the source: the definition is read from
@@ -183,32 +185,40 @@ static int strings(const char *code, const char *binary, const char *header) {
 
 /* ---- where the .rodata goes ---------------------------------------------- */
 
-/* `source` is <root>/src/<directory>/<stem>.c, or else 0. For a module
- * function, tools/modules.py lists where its jump tables are; for the rest the
- * config says where the file's .rodata is. */
-static int rodata_skew(const char *source) {
+/* The offset in the program of the `kind` piece named after the file
+ * `source`, <root>/src/<directory>/<stem>.c, in config/<directory>.yaml; -1 if
+ * it has none. */
+static long config_offset(const char *source, const char *kind) {
     char *prefix = format("%s/src/", root);
-    if (strncmp(source, prefix, strlen(prefix))) return 0;
+    if (strncmp(source, prefix, strlen(prefix))) return -1;
     const char *directory = source + strlen(prefix), *slash = strchr(directory, '/');
-    if (!slash || strchr(slash + 1, '/')) return 0;
+    if (!slash || strchr(slash + 1, '/')) return -1;
     const char *dot = strrchr(slash + 1, '.');
     int stem = dot ? (int)(dot - slash - 1) : (int)strlen(slash + 1);
-    if (!strncmp(directory, "modules/", 8)) {
-        char *skews = slurp(format("%s/build/modules/skew.txt", root), NULL);
-        if (!skews) return 0;
-        const char *at = line_after(skews, format("%.*s ", stem, slash + 1));
-        return at ? atoi(at) : 0;
-    }
     char *config = slurp(format("%s/config/%.*s.yaml", root, (int)(slash - directory), directory), NULL);
-    if (!config) return 0;
-    char *wanted = format(", .rodata, %.*s]", stem, slash + 1);
+    if (!config) return -1;
+    char *wanted = format(", %s, %.*s]", kind, stem, slash + 1);
     for (const char *at = config; (at = strstr(at, wanted)); at++) {
         const char *digits = at;
         while (digits > config && strchr("0123456789ABCDEF", digits[-1])) digits--;
-        if (digits < at && digits - config >= 3 && !strncmp(digits - 3, "[0x", 3))
-            return strtoul(digits, NULL, 16) % 16;
+        if (digits < at && digits - config >= 3 && !strncmp(digits - 3, "[0x", 3)) return strtol(digits, NULL, 16);
     }
-    return 0;
+    return -1;
+}
+
+/* For a module function, tools/modules.py lists where its jump tables are; for
+ * the rest the config says where the file's .rodata is. */
+static int rodata_skew(const char *source) {
+    char *prefix = format("%s/src/modules/", root);
+    if (!strncmp(source, prefix, strlen(prefix))) {
+        const char *name = source + strlen(prefix), *dot = strrchr(name, '.');
+        char *skews = slurp(format("%s/build/modules/skew.txt", root), NULL);
+        if (!skews) return 0;
+        const char *at = line_after(skews, format("%.*s ", dot ? (int)(dot - name) : (int)strlen(name), name));
+        return at ? atoi(at) : 0;
+    }
+    long at = config_offset(source, ".rodata");
+    return at < 0 ? 0 : at % 16;
 }
 
 /* ---- the compiler and the assembler -------------------------------------- */
@@ -260,6 +270,31 @@ static void unpad_text(const char *path) {
     }
     if (!text || !end || end > sections[text].sh_size) die("%s: no function to end .text at", path);
     sections[text].sh_size = end;
+    spit(path, data, len);
+    free(data);
+}
+
+/* Cut the padding after the last jump table off the object's .rodata, for a
+ * file whose table ends the program on the disc. */
+static void unpad_rodata(const char *path) {
+    size_t len;
+    char *data = slurp(path, &len);
+    if (!data) die("cannot read %s", path);
+    Elf32_Ehdr *ehdr = (Elf32_Ehdr *)data;
+    Elf32_Shdr *sections = (Elf32_Shdr *)(data + ehdr->e_shoff);
+    const char *names = data + sections[ehdr->e_shstrndx].sh_offset;
+    int rodata = 0;
+    Elf32_Word end = 0;
+    for (int i = 1; i < ehdr->e_shnum; i++)
+        if (!strcmp(names + sections[i].sh_name, ".rodata")) rodata = i;
+    for (int i = 1; i < ehdr->e_shnum; i++) {
+        if (sections[i].sh_type != SHT_REL || (int)sections[i].sh_info != rodata) continue;
+        const Elf32_Rel *rel = (const Elf32_Rel *)(data + sections[i].sh_offset);
+        for (size_t r = 0; r < sections[i].sh_size / sizeof *rel; r++)
+            if (rel[r].r_offset + 4 > end) end = rel[r].r_offset + 4;
+    }
+    if (!rodata || !end || end > sections[rodata].sh_size) die("%s: no table to end .rodata at", path);
+    sections[rodata].sh_size = end;
     spit(path, data, len);
     free(data);
 }
@@ -347,12 +382,15 @@ int main(int argc, char **argv) {
     /* ee-as writes a symbol table modern ld rejects; objcopy rewrites it.
      * Functions are only 8-aligned, so a file can start on such an address,
      * and so can its .rodata. */
-    /* a file named by its address can start 4 past such a boundary */
+    /* the config says where a file starts; one it doesn't list (a copy, say) may
+     * be named by an address, which then ends in 4 or C on such a boundary */
+    long start = config_offset(source, "c");
     const char *name = strrchr(source, '/') + 1, *dot = strrchr(name, '.');
-    int odd = dot && dot > name && (dot[-1] == '4' || dot[-1] == 'C');
+    int odd = start >= 0 ? start % 8 == 4 : dot && dot > name && (dot[-1] == '4' || dot[-1] == 'C');
     char *copy[] = {"mips-linux-gnu-objcopy", "--set-section-alignment", odd ? ".text=4" : ".text=8",
                     "--set-section-alignment", ".rodata=8", (char *)out, NULL};
     run(copy);
     if (marked(code, "/* unpadded text */")) unpad_text(out);
+    if (marked(code, "/* unpadded rodata */")) unpad_rodata(out);
     return 0;
 }

@@ -4,7 +4,7 @@ extern f32 D_00249470;
 extern f32 D_00249474;
 extern f32 D_00249478;
 
-void func_00218398(f32 *arg0, f32 *arg1, f32 *arg2) {
+void LightGetSpecOffset(f32 *arg0, f32 *arg1, f32 *arg2) {
     if (arg0 != 0) {
         *arg0 = D_00249470;
     }
@@ -34,7 +34,7 @@ extern u8 *ChrModelFindPart(s32, s32);
 extern S2183D0Entry *PartTexFind(u8 *);
 extern S2183D0Entry *PartTexFindFree(void);
 
-void func_002183D0(S2183D0 *arg0, s32 arg1, s32 arg2) {
+void FldPointLightAttachPart(S2183D0 *arg0, s32 arg1, s32 arg2) {
     u8 *key;
     S2183D0Entry *e;
 

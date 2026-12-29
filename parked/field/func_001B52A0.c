@@ -39,13 +39,13 @@ typedef struct {
 
 extern Windows D_00240B50;
 extern s32 gMenuState[];
-extern s32 D_00237298;
+extern s32 gMenuCardStep;
 extern u8 D_002373E0;
-extern NJS_TEXANIM D_00237EA8[];
+extern NJS_TEXANIM gMenuColumnCell[];
 extern NJS_TEXANIM gMenuDigitAnim[];
 extern NJS_TEXLIST gMenuTexList;
 extern u16 gMenuPage;
-extern s32 *D_0023A390;
+extern s32 *gMenuSaveList;
 extern s32 D_0024681C;
 extern s32 D_00246820;
 extern s32 D_00246824;
@@ -56,7 +56,7 @@ extern void MenuDrawCell(NJS_TEXANIM *tanim, s32 n, f32 x, f32 y);
 extern void MenuDrawScreenIcon(s32 n, f32 x, f32 y);
 extern void func_001BBDF8(s32 n, f32 x, f32 y);
 extern void MenuDrawHighlightBar(s32 width, s32 height, f32 x, f32 y);
-extern void func_001BC248(Gradient *gradient);
+extern void MenuDrawGradientBox(Gradient *gradient);
 extern void DrawTriangle2DScaled(NJS_POINT2COL *poly, s32 n, f32 pri, u32 attr);
 extern void MenuDrawNumber(s32 value, NJS_SPRITE *sprite, f32 pri, s32 arg2, u8 digits);
 extern void MenuDrawWindow(MenuWindow *window, s32 style);
@@ -90,13 +90,13 @@ void MenuCardDrawWindows(void) {
     }
     info = McGetWork(member);
     sprite.tlist = &gMenuTexList;
-    sprite.tanim = D_00237EA8;
+    sprite.tanim = gMenuColumnCell;
     sprite.ang = 0;
     sprite.sx = 1.0f;
     sprite.sy = 1.0f;
     sprite.p.z = 0.0f;
     MenuDrawScreenIcon(8, 32.0f, 40.0f);
-    MenuDrawTextCell(D_00237EA8, 1, 70.0f, 44.0f);
+    MenuDrawTextCell(gMenuColumnCell, 1, 70.0f, 44.0f);
     poly.p = points;
     poly.col = colors;
     poly.tex = uv;
@@ -122,11 +122,11 @@ void MenuCardDrawWindows(void) {
         x = (i >> 1) * 96 + 228;
         func_001BBDF8(i == 0 ? 7 : 1, (i & 1) * 32 + x - 64, 42.0f);
     }
-    MenuDrawTextCell(D_00237EA8, 3, windows.window[0].x + 24.0f, windows.window[0].y + 4.0f);
-    MenuDrawTextCell(D_00237EA8, 10, windows.window[0].x + 154.0f + 24.0f, windows.window[0].y + 4.0f);
-    MenuDrawTextCell(D_00237EA8, 4, windows.window[0].x + 336.0f, windows.window[0].y + 4.0f);
-    MenuDrawTextCell(D_00237EA8, 13, windows.window[0].x + 336.0f + 70.0f + 48.0f - 8.0f, windows.window[0].y + 6.0f);
-    MenuDrawTextCell(D_00237EA8, 13, windows.window[0].x + 336.0f + 98.0f + 108.0f - 8.0f, windows.window[0].y + 6.0f);
+    MenuDrawTextCell(gMenuColumnCell, 3, windows.window[0].x + 24.0f, windows.window[0].y + 4.0f);
+    MenuDrawTextCell(gMenuColumnCell, 10, windows.window[0].x + 154.0f + 24.0f, windows.window[0].y + 4.0f);
+    MenuDrawTextCell(gMenuColumnCell, 4, windows.window[0].x + 336.0f, windows.window[0].y + 4.0f);
+    MenuDrawTextCell(gMenuColumnCell, 13, windows.window[0].x + 336.0f + 70.0f + 48.0f - 8.0f, windows.window[0].y + 6.0f);
+    MenuDrawTextCell(gMenuColumnCell, 13, windows.window[0].x + 336.0f + 98.0f + 108.0f - 8.0f, windows.window[0].y + 6.0f);
     sprite.p.x = windows.window[0].x + 336.0f + 132.0f - 72.0f;
     sprite.p.y = windows.window[0].y + 4.0f;
     record = func_002066E8(member);
@@ -138,26 +138,26 @@ void MenuCardDrawWindows(void) {
     sprite.p.x += 12.0f;
     MenuDrawNumber(record->unk22 >> 1, &sprite, -16.0f, 2, 4);
     if ((gMenuPage & 0xF0) == 0x10 || (gMenuPage & 0xF0) == 0x20) {
-        MenuDrawTextCell(D_00237EA8, 9, windows.window[0].x, windows.window[0].y + 312.0f - 4.0f);
+        MenuDrawTextCell(gMenuColumnCell, 9, windows.window[0].x, windows.window[0].y + 312.0f - 4.0f);
         if (gMenuPage == 0xE810) {
             offset = 432.0f;
         } else {
             offset = 384.0f;
         }
-        MenuDrawTextCell(D_00237EA8, 6, windows.window[0].x + offset, windows.window[0].y + 312.0f - 4.0f);
+        MenuDrawTextCell(gMenuColumnCell, 6, windows.window[0].x + offset, windows.window[0].y + 312.0f - 4.0f);
         MenuDrawHighlightBar(choice ? 0x18 : 0x24, 0x18, windows.window[0].x + offset + choice * 48,
                       windows.window[0].y + 312.0f - 4.0f);
-    } else if (D_00237298 == 0) {
-        if (*D_0023A390 != 1 && *D_0023A390 != 2 && *D_0023A390 != 4 && *D_0023A390 != 3) {
-            MenuDrawTextCell(D_00237EA8, 9, windows.window[0].x, windows.window[0].y + 312.0f - 4.0f);
+    } else if (gMenuCardStep == 0) {
+        if (*gMenuSaveList != 1 && *gMenuSaveList != 2 && *gMenuSaveList != 4 && *gMenuSaveList != 3) {
+            MenuDrawTextCell(gMenuColumnCell, 9, windows.window[0].x, windows.window[0].y + 312.0f - 4.0f);
             if (!(gMenuPage & 2)) {
                 MenuDrawCell(gMenuDigitAnim, 30, windows.window[0].x + 480.0f, windows.window[0].y + 312.0f - 4.0f);
-                MenuDrawTextCell(D_00237EA8, 12, windows.window[0].x + 432.0f, windows.window[0].y + 312.0f - 4.0f);
+                MenuDrawTextCell(gMenuColumnCell, 12, windows.window[0].x + 432.0f, windows.window[0].y + 312.0f - 4.0f);
             }
-        } else if (*D_0023A390 == 3) {
-            MenuDrawTextCell(D_00237EA8, 9, windows.window[0].x, windows.window[0].y + 312.0f - 4.0f);
+        } else if (*gMenuSaveList == 3) {
+            MenuDrawTextCell(gMenuColumnCell, 9, windows.window[0].x, windows.window[0].y + 312.0f - 4.0f);
         }
-    } else if (D_002373E0 != 0 && D_00237298 != 6 && D_00237298 != 7 && *D_0023A390 != 4 && *D_0023A390 != 1) {
+    } else if (D_002373E0 != 0 && gMenuCardStep != 6 && gMenuCardStep != 7 && *gMenuSaveList != 4 && *gMenuSaveList != 1) {
         info->exp = info->next < info->exp ? info->next : info->exp;
         ratio = (f32)info->exp / (f32)info->next;
         if (ratio > 1.0f) {
@@ -176,7 +176,7 @@ void MenuCardDrawWindows(void) {
             gauge.color[1] = 0x80800000;
             gauge.color[2] = 0x80804000;
             gauge.color[3] = 0x80804000;
-            func_001BC248(&gauge);
+            MenuDrawGradientBox(&gauge);
             sprite.p.x = windows.window[0].x + 336.0f + 144.0f;
             sprite.p.y = windows.window[0].y + 312.0f - 4.0f;
             sprite.tlist = &gMenuTexList;

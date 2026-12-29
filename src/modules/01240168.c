@@ -28,7 +28,7 @@ void func_01240168(s32 a0) {
         break;
     case 3:
         vC = PackEntry(*(s32 *)(*(s32 *)btlReadBufferPtr), 0);
-        *(s32 *)v4 = func_0010F748(((u8 *)&vC));
+        *(s32 *)v4 = BtlChunkUnpackAlloc(((u8 *)&vC));
         M(s32, v4, 0x4) = PackEntryCopy(*(s32 *)(*(s32 *)btlReadBufferPtr), 1);
         M(s32, v4, 0x16c)++;
         M(s32, v4, 0x16c)++;

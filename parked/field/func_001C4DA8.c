@@ -95,7 +95,7 @@ typedef struct  {
     s32 wide;
     s32 suffix;
 } Number;
-extern NJS_TEXANIM D_00238370[];
+extern NJS_TEXANIM gShopTextAnim[];
 extern NJS_TEXANIM gMenuDigitAnim[];
 extern NJS_TEXLIST gMenuTexList;
 extern NJS_TEXLIST gMenuTextTexList;
@@ -131,7 +131,7 @@ void ShopDrawBuyEquipPage(void) {
     s32 member;
     s32 change;
     sprite.tlist = &gMenuTextTexList;
-    sprite.tanim = D_00238370;
+    sprite.tanim = gShopTextAnim;
     sprite.ang = 0;
     sprite.sx = 1.0f;
     sprite.sy = 1.0f;
@@ -139,15 +139,15 @@ void ShopDrawBuyEquipPage(void) {
     ShopDrawTotals();
     ShopDrawPriceLine();
     ShopDrawConfirm(multiple);
-    MenuDrawTextCell(D_00238370, 11, window[4].window.x + 24.0f, window[4].window.y + 120.0f);
-    MenuDrawTextCell(D_00238370, 13, window[4].window.x + 384.0f, window[4].window.y + 120.0f);
+    MenuDrawTextCell(gShopTextAnim, 11, window[4].window.x + 24.0f, window[4].window.y + 120.0f);
+    MenuDrawTextCell(gShopTextAnim, 13, window[4].window.x + 384.0f, window[4].window.y + 120.0f);
     MenuDrawCell(gMenuDigitAnim, 32, window[4].window.x + 408.0f, window[4].window.y + 120.0f);
-    D_00238370[6].texid = 15;
+    gShopTextAnim[6].texid = 15;
     for (i = 0; i < 4; i++) {
         sprite.p.x = window[4].window.x;
         sprite.p.y = window[4].window.y + (i * 24);
         DrawSprite2D(&sprite, 6, -16.0f, 0x22);
-        D_00238370[6].texid++;
+        gShopTextAnim[6].texid++;
     }
     for (i = 0; i < gMenuMemberCount; i++) {
         member = gMenuMembers[i];
@@ -204,7 +204,7 @@ void ShopDrawBuyEquipPage(void) {
                 }
                 if (change != 0) {
                     sprite.tlist = &gMenuTextTexList;
-                    sprite.tanim = D_00238370;
+                    sprite.tanim = gShopTextAnim;
                     DrawSprite2D(&sprite, 5, -16.0f, 0x22);
                     sprite.p.x += 24.0f;
                     number.color = 0;

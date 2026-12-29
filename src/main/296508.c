@@ -18,7 +18,7 @@ s32 _sceCdCheckSCmd(s32);
 s32 sceSifCallRpc(sceSifClientData *, s32, s32, void *, s32, void *, s32, void *, void *);
 void SignalSema(s32);
 
-s32 sceCdGetReadPos(void) {
+s32 sceCdBreak(void) {
     s32 *buf;
 
     if (_sceCdCheckSCmd(0x1E) == 0) {

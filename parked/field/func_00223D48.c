@@ -2,12 +2,12 @@
 #pragma nosched
 #include "common.h"
 
-extern s32 D_0023B198;
-extern s32 D_0023B19C;
-extern f32 D_0023B1AC;
+extern s32 gFldRainVertexCount;
+extern s32 gFldRainTriCount;
+extern f32 gFldRainSpread;
 extern u8 * CamGet();
 
-void func_00223D48(u8 *arg0) {
+void FldRainTrisGather(u8 *arg0) {
     s32 saved_reg_s2;
     f32 temp_f1;
     f32 temp_f2;
@@ -58,11 +58,11 @@ loop_1:
     if ((*(s16 *)((u8 *)(var_s0) + 0)) != 0x1001) {
         temp_a0 = (*(void **)((u8 *)(var_s0) + 0x30));
         if (temp_a0 != 0) {
-            func_00223D48(temp_a0);
+            FldRainTrisGather(temp_a0);
         }
         temp_a0_2 = (*(void **)((u8 *)(var_s0) + 0x34));
         if (temp_a0_2 != 0) {
-            func_00223D48(temp_a0_2);
+            FldRainTrisGather(temp_a0_2);
         }
         if ((*(u16 *)((u8 *)(var_s0) + 0x3A)) & 1) {
             temp_a0_3 = (*(void **)((u8 *)(var_s0) + 8));
@@ -80,7 +80,7 @@ loop_1:
                         } else {
                             var_f3 = temp_f1 + (temp_f2 * 0.5f);
                         }
-                        if (!(((D_0023B1AC * 0.5f) + (*(f32 *)((u8 *)(temp_a0_3) + 0x14))) < var_f3)) {
+                        if (!(((gFldRainSpread * 0.5f) + (*(f32 *)((u8 *)(temp_a0_3) + 0x14))) < var_f3)) {
                             var_a2 = temp_a2 + 8;
                             var_t1 = 0;
                             if (temp_t5 > 0) {
@@ -88,10 +88,10 @@ loop_1:
                                 var_t2 = (*(u16 *)((u8 *)(var_a3) + 2));
                                 var_t0 = (*(u16 *)((u8 *)(var_a3) + 4));
 loop_21:
-                                temp_v0 = D_0023B198 * 0xC;
+                                temp_v0 = gFldRainVertexCount * 0xC;
                                 temp_a2_2 = var_a2 + 4;
-                                temp_v1 = D_0023B198 + 1;
-                                D_0023B198 = temp_v1;
+                                temp_v1 = gFldRainVertexCount + 1;
+                                gFldRainVertexCount = temp_v1;
                                 temp_v0_2 = temp_v0 + *(s32 *)0x249778;
                                 (*(f32 *)((u8 *)(temp_v0_2) + 0)) = (f32) (*(f32 *)((u8 *)(var_a2) + 0));
                                 temp_a2_3 = temp_a2_2 + 4;
@@ -135,7 +135,7 @@ loop_32:
                                             goto block_58;
                                         }
                                         var_a3 += 6;
-                                        var_a2_2 = *(s32 *)0x24977C + (D_0023B19C * 0x14);
+                                        var_a2_2 = *(s32 *)0x24977C + (gFldRainTriCount * 0x14);
                                         if (temp_t0 != 0) {
                                             var_t0_2 = 0;
                                             if (temp_t0 != 0x4000) {
@@ -153,18 +153,18 @@ block_47:
                                             temp_a1 = *var_a3;
                                             var_a1 = (temp_a1 <= -1) ? -temp_a1 : temp_a1;
                                             var_a3 += 2;
-                                            if (((D_0023B19C + var_a1) - 2) < 0x400) {
+                                            if (((gFldRainTriCount + var_a1) - 2) < 0x400) {
                                                 temp_t2 = (((temp_a0_4 ^ 0x40) == 0) ? 0 : 2) * 2;
                                                 temp_t5_2 = var_s2 * 2;
 loop_51:
                                                 var_t1_2 = var_a2_2;
                                                 temp_a3 = var_a3 + 2 + temp_t2;
-                                                (*(s16 *)((u8 *)(var_a2_2) + 0)) = (s16) (*var_a3 + D_0023B198);
+                                                (*(s16 *)((u8 *)(var_a2_2) + 0)) = (s16) (*var_a3 + gFldRainVertexCount);
                                                 var_t3_2 = 3;
-                                                D_0023B19C += 1;
+                                                gFldRainTriCount += 1;
                                                 temp_a3_2 = temp_a3 + 2 + temp_t2;
-                                                (*(s16 *)((u8 *)(var_a2_2) + 2)) = (s16) (*temp_a3 + D_0023B198);
-                                                (*(s16 *)((u8 *)(var_a2_2) + 4)) = (s16) (*temp_a3_2 + D_0023B198);
+                                                (*(s16 *)((u8 *)(var_a2_2) + 2)) = (s16) (*temp_a3 + gFldRainVertexCount);
+                                                (*(s16 *)((u8 *)(var_a2_2) + 4)) = (s16) (*temp_a3_2 + gFldRainVertexCount);
                                                 var_a3 = temp_a3_2 + 2 + temp_t2 + temp_t5_2;
                                                 var_a2_2 += 0x14;
                                                 if (var_a1 > 3) {
@@ -173,10 +173,10 @@ loop_51:
                                                         var_t3_2 += 1;
                                                         (*(u16 *)((u8 *)(var_a2_2) + 0)) = (u16) (*(u16 *)((u8 *)(var_t1_2) + 2));
                                                         temp_v1_2 = (*(u16 *)((u8 *)(var_t1_2) + 4));
-                                                        D_0023B19C += 1;
+                                                        gFldRainTriCount += 1;
                                                         var_t1_2 = var_a2_2;
                                                         (*(u16 *)((u8 *)(var_a2_2) + 2)) = temp_v1_2;
-                                                        (*(s16 *)((u8 *)(var_a2_2) + 4)) = (s16) (*var_a3 + D_0023B198);
+                                                        (*(s16 *)((u8 *)(var_a2_2) + 4)) = (s16) (*var_a3 + gFldRainVertexCount);
                                                         var_a3 = var_a3 + 2 + temp_t2 + temp_t5_2;
                                                         var_a2_2 += 0x14;
                                                     } while (var_t3_2 < var_a1);
@@ -187,7 +187,7 @@ loop_51:
                                                     temp_a1_2 = *var_a3;
                                                     var_a1 = (temp_a1_2 <= -1) ? -temp_a1_2 : temp_a1_2;
                                                     var_a3 += 2;
-                                                    if (((D_0023B19C + var_a1) - 2) >= 0x400) {
+                                                    if (((gFldRainTriCount + var_a1) - 2) >= 0x400) {
                                                         goto block_58;
                                                     }
                                                     goto loop_51;

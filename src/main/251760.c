@@ -8,7 +8,7 @@ extern void njPrintSize(s32);
 extern void njSetBackColor(s32, s32, s32);
 extern void njSetBorderColor(s32);
 extern u32 syCblCheckCable();
-extern s32 D_002E5090;
+extern s32 sysWarningTexMemList;
 
 void sysWarningInit(void) {
     int new_var; /* from the permuter: keeps the compiler from folding the two tests into "< 2" */
@@ -23,7 +23,7 @@ void sysWarningInit(void) {
     njChangeSystem(var_a0, 0, 1);
     njSetBackColor(0, 0, 0);
     njInitVertexBuffer(0xFFF3CB00, 0, 0x30D40, 0, 0);
-    njInitTexture(&D_002E5090, 0x40);
+    njInitTexture(&sysWarningTexMemList, 0x40);
     njInitPrint(0, 0, 0);
     njPrintSize(0xC);
 }

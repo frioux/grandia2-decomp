@@ -16,31 +16,31 @@ typedef struct {
     s32 flags;
 } Actor;
 
-extern f32 D_00165E48[];
-extern s32 D_00165E78[];
-extern f32 D_00165EA8[];
-extern f32 D_00165ED8[];
-extern s32 D_00165F08[];
+extern f32 btlUnitKnockbackScale[];
+extern s32 btlUnitSpTakeBonus[];
+extern f32 btlUnitHpDrainRate[];
+extern f32 btlUnitMpDrainRate[];
+extern s32 btlUnitSpAttackBonus[];
 extern s32 D_00165F38[];
 extern s32 D_00165F68[];
 extern s32 D_00165F98[];
-extern s32 D_00165FC8[];
-extern f32 D_00165FF8[];
-extern f32 D_00166028[];
-extern f32 D_00166058[];
-extern f32 D_00166088[];
-extern f32 D_001660E8[];
+extern s32 btlUnitDamageIgnore[];
+extern f32 btlUnitHpRegen[];
+extern f32 btlUnitSpCostRate[];
+extern f32 btlUnitMpCostRate[];
+extern f32 btlUnitCounterChance[];
+extern f32 btlUnitMpRegen[];
 
-void func_0014A140(Actor *actor, Sheet *sheet, s32 ability) {
+void BtlUnitAbilityApply(Actor *actor, Sheet *sheet, s32 ability) {
     if (ability < 0x1F) {
         return;
     }
     if (ability < 0x29) {
-        D_00165EA8[actor->index] += (ability - 0x1E) * 0.1f;
+        btlUnitHpDrainRate[actor->index] += (ability - 0x1E) * 0.1f;
     } else if (ability < 0x33) {
-        D_00165ED8[actor->index] += (ability - 0x28) * 0.1f;
+        btlUnitMpDrainRate[actor->index] += (ability - 0x28) * 0.1f;
     } else if (ability < 0x38) {
-        D_00165F08[actor->index] += ability - 0x32;
+        btlUnitSpAttackBonus[actor->index] += ability - 0x32;
     } else if (ability < 0x3D) {
         D_00165F38[actor->index] += (ability - 0x37) * 20;
     } else if (ability < 0x47) {
@@ -60,30 +60,30 @@ void func_0014A140(Actor *actor, Sheet *sheet, s32 ability) {
         sheet->unkD4 += (ability - 0x4B) * 5;
         sheet->unkD8 += (ability - 0x4B) * 15;
     } else if (ability < 0x56) {
-        D_00165E48[actor->index] -= (ability - 0x50) * 0.2f;
-        if (D_00165E48[actor->index] < 0.0f) {
-            D_00165E48[actor->index] = 0.0f;
+        btlUnitKnockbackScale[actor->index] -= (ability - 0x50) * 0.2f;
+        if (btlUnitKnockbackScale[actor->index] < 0.0f) {
+            btlUnitKnockbackScale[actor->index] = 0.0f;
         }
     } else if (ability < 0x5B) {
-        D_00165E78[actor->index] += ability - 0x55;
+        btlUnitSpTakeBonus[actor->index] += ability - 0x55;
     } else if (ability < 0x60) {
-        D_00165FC8[actor->index] += (ability - 0x5A) * 50;
+        btlUnitDamageIgnore[actor->index] += (ability - 0x5A) * 50;
     } else if (ability < 0x65) {
-        D_00165FF8[actor->index] += (ability - 0x5F) * 0.01f;
+        btlUnitHpRegen[actor->index] += (ability - 0x5F) * 0.01f;
     } else if (ability < 0x6A) {
-        D_00166028[actor->index] -= (ability - 0x64) * 0.05f;
-        if (D_00166028[actor->index] < 0.0f) {
-            D_00166028[actor->index] = 0.0f;
+        btlUnitSpCostRate[actor->index] -= (ability - 0x64) * 0.05f;
+        if (btlUnitSpCostRate[actor->index] < 0.0f) {
+            btlUnitSpCostRate[actor->index] = 0.0f;
         }
     } else if (ability < 0x6F) {
-        D_00166058[actor->index] -= (ability - 0x69) * 0.05f;
-        if (D_00166058[actor->index] < 0.0f) {
-            D_00166058[actor->index] = 0.0f;
+        btlUnitMpCostRate[actor->index] -= (ability - 0x69) * 0.05f;
+        if (btlUnitMpCostRate[actor->index] < 0.0f) {
+            btlUnitMpCostRate[actor->index] = 0.0f;
         }
     } else if (ability < 0x74) {
-        D_00166088[actor->index] += (ability - 0x6E) * 0.1f;
+        btlUnitCounterChance[actor->index] += (ability - 0x6E) * 0.1f;
     } else if ((u32)(ability - 0x7E) < 5) {
-        D_001660E8[actor->index] += (ability - 0x7D) * 0.01f;
+        btlUnitMpRegen[actor->index] += (ability - 0x7D) * 0.01f;
     } else {
         switch (ability) {
         case 0x74:

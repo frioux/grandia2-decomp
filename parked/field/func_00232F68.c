@@ -14,7 +14,7 @@ typedef struct  {
 } S232BD8;
 extern s32 *gFieldWorkBuffer;
 
-void func_00232F68(S232BD8Vec *a, S232BD8Vec *b, S232BD8Vec *c, s32 color) {
+void DbgDrawTriangle(S232BD8Vec *a, S232BD8Vec *b, S232BD8Vec *c, s32 color) {
     S232BD8 prim;
     s32 *colors = gFieldWorkBuffer;
     f32 new_var;

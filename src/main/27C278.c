@@ -22,7 +22,7 @@ typedef struct  {
     u32 sadr;
 } DmaCh;
 extern volatile DmaCh *_sceDmaChanTable[10];
-extern s32 D_003F89C0[10];
+extern s32 _sceDmaChanHasTag[10];
 
 s32 sceDmaReset(s32 arg0) {
     u8 buf[0x20];
@@ -30,7 +30,7 @@ s32 sceDmaReset(s32 arg0) {
     s32 enabled;
     enabled = (*((volatile u32 *) 0x1000E000)) & 1;
     for (i = 0; i < 10; i++) {
-        if (D_003F89C0[i] != 0) {
+        if (_sceDmaChanHasTag[i] != 0) {
             _sceDmaChanTable[i]->sadr = 0;
             _sceDmaChanTable[i]->chcr = 0;
             _sceDmaChanTable[i]->tadr = 0;

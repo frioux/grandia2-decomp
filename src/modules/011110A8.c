@@ -19,7 +19,7 @@ void func_011110A8(s32 a0) {
     case 0:
         switch (M(s32, a0, 0x54)) {
         case 0:
-            if (!func_00158A78(a0)) return;
+            if (!BtlEnemyMoveBegin(a0)) return;
             M(s32, a0, 0x28) = M(s32, v4, 0x2c);
             M(s32, a0, 0x2c) = M(s32, v4, 0x40);
             M(s32, a0, 0x30) = M(s32, a0, 0x34) = M(s32, v4, 0x54);
@@ -31,10 +31,10 @@ void func_011110A8(s32 a0) {
             if (BtlUnitMoveToward(a0, (v8 + 128), ((((((f32)(M(s32, a0, 0x15c))) * 9.6f) * (*(s32 *)(*(s32 *)btlActingUnitPtr) == 12 ? M(f32, a0, 0x24c) : 0.01f)) * __builtin_fabsf(njCos(((s32)(((M(f32, a0, 0x38) / ((f32)((u32)(M(s32, M(s32, a0, 0x28), 0x4))))) - 1.0f) * 65536.0f))))) + (((((f32)(M(s32, a0, 0x15c))) * 9.6f) * (*(s32 *)(*(s32 *)btlActingUnitPtr) == 12 ? M(f32, a0, 0x24c) : 0.01f)) / 4.0f)), (M(f32, v8, 0x70) + 4e+02f), 3)) {
                 M(s32, a0, 0x54)++;
             }
-            func_0012A5B0(a0, (((M(s32, a0, 0xa8)) + 0x4000) & 0xffff), ((((((f32)(M(s32, a0, 0x15c))) * 9.6f) * (*(s32 *)(*(s32 *)btlActingUnitPtr) == 12 ? M(f32, a0, 0x24c) : 0.01f)) / 4.0f) * njCos(((s32)(((M(f32, a0, 0x38) / ((f32)((u32)(M(s32, M(s32, a0, 0x28), 0x4))))) - 1.0f) * 65536.0f)))), 3);
+            BtlUnitMoveDir(a0, (((M(s32, a0, 0xa8)) + 0x4000) & 0xffff), ((((((f32)(M(s32, a0, 0x15c))) * 9.6f) * (*(s32 *)(*(s32 *)btlActingUnitPtr) == 12 ? M(f32, a0, 0x24c) : 0.01f)) / 4.0f) * njCos(((s32)(((M(f32, a0, 0x38) / ((f32)((u32)(M(s32, M(s32, a0, 0x28), 0x4))))) - 1.0f) * 65536.0f)))), 3);
             M(s32, a0, 0x6c)--;
             if (M(s32, a0, 0x6c) <= 0) {
-                func_0012E220(a0, (((f32)(((struct { u8 pad[0x104]; struct { s16 a; u8 p[58]; } e[1]; } *)v4)->e[M(s32, a0, 0x74)].a)) * 0.0001f));
+                FxFailLabelShow(a0, (((f32)(((struct { u8 pad[0x104]; struct { s16 a; u8 p[58]; } e[1]; } *)v4)->e[M(s32, a0, 0x74)].a)) * 0.0001f));
             }
             break;
         case 2:
@@ -48,7 +48,7 @@ void func_011110A8(s32 a0) {
             M(s32, a0, 0x34) = 0;
             M(s32, a0, 0x54)++;
         case 3:
-            func_0010C1B0(a0);
+            BtlUnitTurnToTarget(a0);
             if (KeyListFind(a0, 3, 0)) {
                 func_01112040(a0);
                 M(s32, a0, 0x60) = ((M(s32, a0, 0x60)) & 0xfffffffe);
@@ -64,11 +64,11 @@ void func_011110A8(s32 a0) {
     case 1:
         if (!(M(s32, a0, 0x54)) || (M(f32, a0, 0x38) == M(f32, a0, 0x40))) {
             if (*(s32 *)(*(s32 *)gSpecialBattlePtr) < 101) {
-                func_0010C988(((u8 *)v10), 1);
+                BtlFindOpenSpots(((u8 *)v10), 1);
                 M(f32, a0, 0x8c) = v10[0];
                 M(f32, a0, 0x94) = v10[1];
             }
-            func_0011A2C8(a0, 128);
+            BtlUnitSetState(a0, 128);
         }
         break;
     }

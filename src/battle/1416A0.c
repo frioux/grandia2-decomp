@@ -58,19 +58,19 @@ typedef struct {
     u8 name[0x50];
 } Item;
 
-extern Popup *D_001703F8;
+extern Popup *btlCaption;
 extern Move *gPartyMoves;
 extern Item *gItems;
 extern u8 D_001694C2[];
 extern u8 D_001694D4[];
 extern u8 D_00169420[];
 extern u8 D_00168B20[][0x12];
-extern void func_00141430(Panel *, Actor *);
+extern void ActionPopupSetColours(Panel *, Actor *);
 extern void TextRender(u8 *, s32, s32);
 extern void BattleFree(void *);
 
-void func_001416A0(void) {
-    Popup *popup = D_001703F8;
+void BtlCaptionUpdate(void) {
+    Popup *popup = btlCaption;
     Panel *panel;
     Actor *actor;
     s32 action;
@@ -83,7 +83,7 @@ void func_001416A0(void) {
     switch (popup->state) {
     case 0:
         panel->alpha = 0.0f;
-        func_00141430(panel, popup->actor);
+        ActionPopupSetColours(panel, popup->actor);
         popup->timer = 0;
         popup->state++;
     case 1:
@@ -140,7 +140,7 @@ void func_001416A0(void) {
         if (++popup->timer >= 4) {
             SLOT(void (*)(u8 *), 0x1008AC)(popup->image);
             BattleFree(popup);
-            D_001703F8 = 0;
+            btlCaption = 0;
         }
         break;
     }

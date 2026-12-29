@@ -14,8 +14,8 @@ typedef struct  {
     void *buffer;
     s32 size;
 } S206218Request;
-extern u8 *D_0023A38C;
-extern s32 D_0023A3AC;
+extern u8 *gSaveImageData;
+extern s32 gMenuCardIcons;
 extern s32 gSaveFileBuffer;
 extern u8 *D_002395BC;
 extern s32 D_002395C0;
@@ -24,7 +24,7 @@ extern u8 D_00244AD8[];
 extern u8 D_00244AE8[];
 extern void SaveFileName(u8, char *);
 extern s32 MenuPickRandomMember(void);
-extern void func_00204EA8(u8 *);
+extern void SaveGameBuild(u8 *);
 extern void FontCodeFromChar(u16 *, u16 *);
 extern s32 McSaveStartDated(s32, char *, char *, s32);
 
@@ -49,12 +49,12 @@ s32 func_00206218(s32 port, s32 file) {
     if (chapter >= 9) {
         chapter = 0;
     }
-    data = ((u8 *) D_0023A3AC) + (chapter << 11);
-    D_0023A38C = D_002395BC;
-    func_00204EA8(D_002395BC);
-    D_0023A38C[0xE71] = chapter;
+    data = ((u8 *) gMenuCardIcons) + (chapter << 11);
+    gSaveImageData = D_002395BC;
+    SaveGameBuild(D_002395BC);
+    gSaveImageData[0xE71] = chapter;
     length = 9;
-    entry = D_0023A38C + 0x14;
+    entry = gSaveImageData + 0x14;
     strcpy(name, D_00244AD8, port);
     while (length < 0x20) {
         if (entry[1] >= 0xF0) {
@@ -90,7 +90,7 @@ s32 func_00206218(s32 port, s32 file) {
     request.icon = data + 0x20;
     request.unk4C = 0x0;
     request.unk50 = D_002395C0;
-    request.buffer = D_0023A38C;
+    request.buffer = gSaveImageData;
     request.unk4E = 0x0;
     request.unk54 = 0;
     if ((*((s32 (**)(s32, s32, s32, s32)) func_002529D8_2Slot))(1, 0, 0xE84, 1) != (-0x100)) {

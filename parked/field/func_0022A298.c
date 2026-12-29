@@ -2,14 +2,14 @@
 #include "common.h"
 #include "slots.h"
 
-extern s8 D_00239ECC;
+extern s8 gFieldPlayFramesThisTick;
 extern void *gFieldWorkBuffer;
 extern void *D_0023B378;
 extern void * FieldHeapAlloc();
 extern void FieldHeapFree();
-extern void func_0022A258();
+extern void GphWipeShardSet();
 
-void func_0022A298(u8 *arg0) {
+void GphWipeShatterDraw(u8 *arg0) {
     f32 temp_f0;
     f32 temp_f0_2;
     f32 temp_f0_3;
@@ -130,9 +130,9 @@ loop_7:
             var_s2_5 = temp_s7 + temp_a0;
 loop_15:
             temp_s0_2 = var_s1_5 + 0x1C;
-            func_0022A258(var_s1_5, var_s2_5, var_s3, var_s4);
+            GphWipeShardSet(var_s1_5, var_s2_5, var_s3, var_s4);
             var_s1_5 = temp_s0_2 + 0x1C;
-            func_0022A258(temp_s0_2, var_s3, var_s4, var_s2_5 + 0xB0);
+            GphWipeShardSet(temp_s0_2, var_s3, var_s4, var_s2_5 + 0xB0);
             var_s4 += 8;
             var_s3 += 8;
             var_s5_2 -= 1;
@@ -145,9 +145,9 @@ loop_15:
         (*(s8 *)((u8 *)(arg0) + 4)) = (s8) ((u8) (*(s8 *)((u8 *)(arg0) + 4)) + 1);
         
     case 1:
-        var_a0 = &D_00239ECC;
+        var_a0 = &gFieldPlayFramesThisTick;
         temp_f20_2 = (f32) (*(s8 *)((u8 *)(arg0) + 5));
-        if (D_00239ECC != 0) {
+        if (gFieldPlayFramesThisTick != 0) {
             var_s1_6 = 9;
             if (temp_f20_2 < 60.0f) {
 loop_25:

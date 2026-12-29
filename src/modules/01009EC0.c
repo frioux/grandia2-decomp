@@ -45,6 +45,6 @@ void func_01009EC0(s32 a0) {
         M(s32, v8, 0xc)++;
         break;
     }
-    func_00117C88(M(s32, v4, 0x34), 0, 4);
-    func_00117C88(M(s32, v4, 0x3c), 0, 2);
+    ModelTreeScrollUv(M(s32, v4, 0x34), 0, 4);
+    ModelTreeScrollUv(M(s32, v4, 0x3c), 0, 2);
 }

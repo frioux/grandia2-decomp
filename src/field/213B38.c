@@ -1,11 +1,11 @@
 #include "common.h"
 
-extern s32 D_0023AED4;
+extern s32 gCamTiltMode;
 
 s32 CamTiltModeGet(void) {
-    return D_0023AED4;
+    return gCamTiltMode;
 }
 
 void CamTiltModeSet(void) {
-    D_0023AED4 = 1;
+    gCamTiltMode = 1;
 }

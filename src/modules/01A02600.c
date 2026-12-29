@@ -4,7 +4,7 @@
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
 
-void func_01A02600(s32 a0, s32 a1) {
+void BtlMod19FCameraShot12(s32 a0, s32 a1) {
     s32 v8;
     v8 = UnitPartPosition(*(s32 *)(M(s32, a1, 0xc)), 30);
     if (!M(s32, a1, 0x8)) {

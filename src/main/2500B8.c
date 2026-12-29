@@ -3,6 +3,6 @@
 
 extern void Exit();
 
-void func_002500B8(void) {
+void sysCrtExit(void) {
     Exit(0);
 }

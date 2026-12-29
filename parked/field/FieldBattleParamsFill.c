@@ -1,9 +1,11 @@
+/* score 185. Source and destination of the model pairs have different pointer types
+ * (the loads come first). Open: the address copies of members[count]. */
 #include "common.h"
 
 typedef struct {
     s32 pad0;
-    s32 unk4;
-    s32 unk8;
+    u8 * model;
+    u8 * motion;
 } Model;
 
 typedef struct {
@@ -20,19 +22,19 @@ typedef struct {
 
 typedef struct {
     s32 id;
-    s32 model;
-    s32 motion;
+    void * model;
+    void * motion;
 } BattleMember;
 
 typedef struct {
     s32 id;
     s32 count;
-    s32 model;
-    s32 motion;
-    s32 extra1Model;
-    s32 extra1Motion;
-    s32 extra2Model;
-    s32 extra2Motion;
+    void * model;
+    void * motion;
+    void * extra1Model;
+    void * extra1Motion;
+    void * extra2Model;
+    void * extra2Motion;
 } BattleGroup;
 
 typedef struct {
@@ -60,7 +62,7 @@ typedef struct {
     u8 pad2[2];
     u8 count;
     u8 pad5[3];
-    Actor *actor;
+    Body *body;
     u8 padC[4];
 } MonsterEntry;
 
@@ -79,23 +81,23 @@ extern s32 EvtScnrFlagGet(u16);
 extern Actor *PartyMemberGet(s32);
 extern u8 *FldCamConfigGet(void);
 extern Model *FldTreasureModelFindById(s32);
-extern Model *ChrModelFindMotion(Actor *, s32);
+extern Model *ChrModelFindMotion(Body *, s32);
 extern s32 func_00225B00(void);
 extern BattleParams *gBattleParams;
-extern s32 D_00236E6C;
-extern s32 D_00236E74;
+extern s32 gFontGlyphData;
+extern s32 gFontGlyphMargins;
 extern u8 msgFaceTexList[];
 extern u8 gMenuTexList[];
 extern void *gSaveData;
 extern s32 D_0023A35C;
 extern s32 gMembers;
 extern s32 D_0023A364;
-extern s32 mapModelTable;
-extern s32 D_0023A374;
-extern s32 D_0023A378;
-extern s32 D_0023A37C;
-extern s32 D_0023A380;
-extern s32 D_0023A384;
+extern s32 gItemTable;
+extern s32 gSkillBookTable;
+extern s32 gSetSkillBookTable;
+extern s32 gSkillTable;
+extern s32 gMemberSkillTable;
+extern s32 gSetSkillTable;
 
 /* fills the block the battle overlay is given */
 void FieldBattleParamsFill(Encounter *encounter) {
@@ -112,65 +114,66 @@ void FieldBattleParamsFill(Encounter *encounter) {
 
         if (actor != 0 && EvtScnrFlagGet(actor->id + 0x84F) == 0) {
             gBattleParams->members[count].id = actor->id;
-            gBattleParams->members[count].model = actor->body->info->unk4;
-            gBattleParams->members[count].motion = actor->body->info->unk8;
+            gBattleParams->members[count].model = actor->body->info->model;
+            gBattleParams->members[count].motion = actor->body->info->motion;
             count++;
         }
     }
     gBattleParams->memberCount = count;
     group = encounter->group;
+    gBattleParams->unk1DC = group->unk0;
     gBattleParams->groupCount = 4;
     groups = 0;
-    gBattleParams->unk1DC = group->unk0;
     for (i = 0, entry = group->entries; i < 4; i++, entry++) {
-        Actor *actor = entry->actor;
+        Body *body = entry->body;
         Model *part;
         BattleGroup *to;
 
-        if (actor != 0) {
+        if (body != 0) {
             to = &gBattleParams->groups[i];
             to->id = entry->id;
             to->count = entry->count;
-            to->model = actor->body->info->unk4;
-            to->motion = actor->body->info->unk8;
-            part = ChrModelFindMotion(actor, 1);
-            to->extra1Motion = part->unk8;
-            to->extra1Model = part->unk4;
-            part = ChrModelFindMotion(actor, 2);
+            to->model = body->info->model;
+            to->motion = body->info->motion;
+            part = ChrModelFindMotion(body, 1);
+            to->extra1Model = part->model;
+            to->extra1Motion = part->motion;
+            part = ChrModelFindMotion(body, 2);
             to->extra2Model = 0;
             to->extra2Motion = 0;
-            if (part != 0 || (part = ChrModelFindMotion(actor, 3)) != 0) {
-                to->extra2Motion = part->unk8;
-                to->extra2Model = part->unk4;
+            if (part != 0 || (part = ChrModelFindMotion(body, 3)) != 0) {
+                to->extra2Model = part->model;
+                to->extra2Motion = part->motion;
             }
             groups++;
         }
     }
     gBattleParams->groupCount = groups;
-    gBattleParams->unkB8 = FldTreasureModelFindById(1)->unk8;
+    gBattleParams->unkB8 = FldTreasureModelFindById(1)->motion;
     for (i = 0; i < 0x46; i++) {
         Model *sound = FldTreasureModelFindById(i);
 
         if (sound == 0) {
             gBattleParams->sounds[i] = 0;
         } else {
-            gBattleParams->sounds[i] = sound->unk4;
+            gBattleParams->sounds[i] = sound->model;
         }
     }
-    gBattleParams->save = gSaveData;
+
     gBattleParams->unk1D4 = msgFaceTexList;
     gBattleParams->unk1D8 = gMenuTexList;
     gBattleParams->data[0] = D_0023A35C;
     gBattleParams->data[1] = gMembers;
     gBattleParams->data[2] = D_0023A364;
-    gBattleParams->data[3] = mapModelTable;
-    gBattleParams->data[4] = D_0023A374;
-    gBattleParams->data[5] = D_0023A378;
-    gBattleParams->data[6] = D_0023A37C;
-    gBattleParams->data[7] = D_0023A380;
-    gBattleParams->data[8] = D_0023A384;
+    gBattleParams->data[3] = gItemTable;
+    gBattleParams->data[4] = gSkillBookTable;
+    gBattleParams->data[5] = gSetSkillBookTable;
+    gBattleParams->data[6] = gSkillTable;
+    gBattleParams->data[7] = gMemberSkillTable;
+    gBattleParams->data[8] = gSetSkillTable;
+    gBattleParams->save = gSaveData;
     gBattleParams->unk20C = func_00225B00();
-    gBattleParams->unk210 = D_00236E6C;
+    gBattleParams->unk210 = gFontGlyphData;
     {
         s32 *from = (s32 *) (FldCamConfigGet() + 0x34);
 
@@ -178,5 +181,5 @@ void FieldBattleParamsFill(Encounter *encounter) {
             gBattleParams->unk214[i] = from[i];
         }
     }
-    gBattleParams->unk224 = D_00236E74;
+    gBattleParams->unk224 = gFontGlyphMargins;
 }

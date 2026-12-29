@@ -19,11 +19,11 @@ typedef struct {
     } slots[18];
 } Row001C9B80;
 
-extern Member001C9B80 *mapModelTable;
-extern Row001C9B80 *D_0023A374;
+extern Member001C9B80 *gItemTable;
+extern Row001C9B80 *gSkillBookTable;
 
-s32 func_001C9B80(s32 member) {
-    Row001C9B80 *rows = D_0023A374;
+s32 SkillBookLevelTotal(s32 member) {
+    Row001C9B80 *rows = gSkillBookTable;
     u32 item;
     s32 total;
     s32 i;
@@ -33,8 +33,8 @@ s32 func_001C9B80(s32 member) {
         u8 *data;
         Item001C9B80 *it;
 
-        entry = &mapModelTable[member];
-        data = (u8 *)mapModelTable;
+        entry = &gItemTable[member];
+        data = (u8 *)gItemTable;
         item = entry->item;
         if (item == 0xFFFFFFFF) {
             return -1;
@@ -72,14 +72,14 @@ typedef struct {
 } SaveData001C9C00;
 
 extern SaveData001C9C00 *gSaveData;
-extern Skill001C9C00 *D_0023A37C;
+extern Skill001C9C00 *gSkillTable;
 
 /* raise the level of a skill in a skill book, paid for with skill points */
 s32 SkillBookLevelUp(s16 id, s16 slot) {
-    Member001C9B80 *items = mapModelTable;
+    Member001C9B80 *items = gItemTable;
     SaveData001C9C00 *save = gSaveData;
-    SkillBook001C9C00 *books = (SkillBook001C9C00 *) D_0023A374;
-    Skill001C9C00 *skills = D_0023A37C;
+    SkillBook001C9C00 *books = (SkillBook001C9C00 *) gSkillBookTable;
+    Skill001C9C00 *skills = gSkillTable;
     Member001C9B80 *item;
     s32 total;
     s32 i;

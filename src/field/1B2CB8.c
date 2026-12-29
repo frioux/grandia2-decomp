@@ -49,7 +49,7 @@ typedef struct {
     s16 unk2;
 } Item;
 
-extern Windows D_00240798;
+extern Windows gMenuSetSkillWindowPlaces;
 extern s32 gMenuState[];
 extern s32 gMenuMembers[];
 extern s32 gMenuMemberStates[];
@@ -57,7 +57,7 @@ extern Member *gMembers;
 extern Screen *gMovingWindows;
 extern u16 gMenuPage;
 extern Item gOwnedSetSkillIds[];
-extern NJS_TEXANIM D_00237E08[];
+extern NJS_TEXANIM gMenuSetSkillTextAnim[];
 extern NJS_TEXANIM gMenuDigitAnim[];
 extern NJS_TEXLIST gMenuTexList;
 extern NJS_TEXLIST gMenuTextTexList;
@@ -70,12 +70,12 @@ extern void MenuDrawMemberFace(MemberPlace *place, s32 state, s32 member, s32 le
 extern s32 MemberRecalcStats(Member *member, s16 slot, s32 item, s16 arg3, s32 mode);
 extern void MenuDrawNumberEx(NJS_SPRITE *sprite, Number *number);
 extern void MenuMovingWindowDrawDivider(MovingWindow *window, s32 style);
-extern void func_001BBBC8(s32 n, f32 x, f32 y);
+extern void MenuDrawSkillKindIcon(s32 n, f32 x, f32 y);
 
 /* the accessory screen: the member's figures, and what another one would
  * change */
 void MenuSetSkillDrawWindows(void) {
-    Windows windows = D_00240798;
+    Windows windows = gMenuSetSkillWindowPlaces;
     s32 level;
     NJS_SPRITE sprite;
     MemberPlace place;
@@ -116,13 +116,13 @@ void MenuSetSkillDrawWindows(void) {
         case 0x5100:
         case 0x5200:
             sprite.tlist = &gMenuTexList;
-            sprite.tanim = D_00237E08;
+            sprite.tanim = gMenuSetSkillTextAnim;
             sprite.ang = 0;
             sprite.sx = 1.0f;
             sprite.sy = 1.0f;
             sprite.p.z = 0.0f;
             MenuDrawScreenIcon(5, 32.0f, 40.0f);
-            MenuDrawTextCell(D_00237E08, 1, 70.0f, 44.0f);
+            MenuDrawTextCell(gMenuSetSkillTextAnim, 1, 70.0f, 44.0f);
             place.x = screen->items.window.x;
             place.y = screen->items.window.y;
             place.side = 0;
@@ -151,9 +151,9 @@ void MenuSetSkillDrawWindows(void) {
             sprite.tlist = &gMenuTextTexList;
             number.pri = -16.0f;
             number.wide = 0;
-            sprite.tanim = D_00237E08;
+            sprite.tanim = gMenuSetSkillTextAnim;
             for (i = 0; i < 3; i++) {
-            D_00237E08[7].texid = i + 0x12;
+            gMenuSetSkillTextAnim[7].texid = i + 0x12;
             sprite.p.x = (screen->items.window.x + 96.0f) + 12.0f;
             sprite.p.y = (screen->items.window.y + (i * 24.0f)) + 12.0f;
             DrawSprite2D(&sprite, 7, -16.0f, 0x22);
@@ -190,15 +190,15 @@ void MenuSetSkillDrawWindows(void) {
             MenuDrawNumberEx(&sprite, &number);
         }
             sprite.tlist = &gMenuTextTexList;
-            D_00237E08[2].texid = 12;
-            sprite.tanim = D_00237E08;
+            gMenuSetSkillTextAnim[2].texid = 12;
+            sprite.tanim = gMenuSetSkillTextAnim;
             for (i = 0; i < 2; i++) {
             for (j = 0; j < 3; j++) {
                 sprite.p.x = (screen->items.window.x + (i * 144.0f)) + 12.0f;
                 sprite.p.y = ((screen->items.window.y + 120.0f) + (j * 24.0f)) - 4.0f;
                 DrawSprite2D(&sprite, 2, -16.0f, 0x22);
                 sprite.p.x += 60.0f;
-                D_00237E08[2].texid++;
+                gMenuSetSkillTextAnim[2].texid++;
                 switch (j + (i * 3)) {
                     case 0:
                         number.value = buf[1].stat[0];
@@ -254,10 +254,10 @@ void MenuSetSkillDrawWindows(void) {
             MenuMovingWindowDrawDivider(&w, 0);
             if (gMenuPage == 0x5100) {
             if (m->worn[slot] != 0) {
-                func_001BBBC8(0x10, 40.0f, 408.0f);
+                MenuDrawSkillKindIcon(0x10, 40.0f, 408.0f);
             }
         } else {
-            func_001BBBC8(0x10, 40.0f, 408.0f);
+            MenuDrawSkillKindIcon(0x10, 40.0f, 408.0f);
         }
             break;
     }

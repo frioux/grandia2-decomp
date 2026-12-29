@@ -25,7 +25,7 @@ void func_01400348(s32 a0) {
         break;
     case 3:
         vC = PackEntry(*(s32 *)(*(s32 *)btlReadBufferPtr), 0);
-        *(s32 *)v4 = func_0010F748(((u8 *)&vC));
+        *(s32 *)v4 = BtlChunkUnpackAlloc(((u8 *)&vC));
         M(s32, v4, 0x4) = PackEntryCopy(*(s32 *)(*(s32 *)btlReadBufferPtr), 1);
         M(s32, v4, 0x8)++;
         break;
@@ -36,10 +36,10 @@ void func_01400348(s32 a0) {
         break;
     case 5:
         vC = PackEntry(*(s32 *)(*(s32 *)btlReadBufferPtr), 4);
-        M(s32, v4, 0xd8) = func_0010F748(((u8 *)&vC));
-        M(s32, v4, 0xd4) = func_0010F748(((u8 *)&vC));
+        M(s32, v4, 0xd8) = BtlChunkUnpackAlloc(((u8 *)&vC));
+        M(s32, v4, 0xd4) = BtlChunkUnpackAlloc(((u8 *)&vC));
         *(s32 *)(M(s32, v4, 0xd4)) = ((*(s32 *)(M(s32, v4, 0xd4))) & 0xfffffff8);
-        func_0010F878(*(s32 *)(*(s32 *)btlReadBufferPtr), M(s32, v4, 0xd8));
+        BtlTexListLoadPack(*(s32 *)(*(s32 *)btlReadBufferPtr), M(s32, v4, 0xd8));
         M(s32, v4, 0x8)++;
         break;
     case 6:

@@ -6,20 +6,20 @@ typedef struct {
     u8 unk4[0x28];
 } Slot;
 
-extern Slot D_0016D2C8[];
-extern void func_0011F9C0(Slot *slot);
+extern Slot fxHitSlots[];
+extern void FxHitRingSlotDraw(Slot *slot);
 extern void func_0011FFB8(Slot *slot);
-extern void func_00120298(Slot *slot);
+extern void FxHitFlashSlotDraw(Slot *slot);
 
-void func_001204C0(void) {
-    Slot *slot = D_0016D2C8;
+void FxHitDraw(void) {
+    Slot *slot = fxHitSlots;
     s32 i;
 
     for (i = 0; i < 12; i++, slot++) {
         if (slot->state != 0) {
             switch (slot->state) {
             case 1:
-                func_0011F9C0(slot);
+                FxHitRingSlotDraw(slot);
                 break;
             case 2:
             case 4:
@@ -30,7 +30,7 @@ void func_001204C0(void) {
                 func_0011FFB8(slot);
                 break;
             case 3:
-                func_00120298(slot);
+                FxHitFlashSlotDraw(slot);
                 break;
             }
         }

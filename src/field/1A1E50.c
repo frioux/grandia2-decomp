@@ -10,7 +10,7 @@ typedef struct {
 
 extern FileSlot *msgFaceTexList;
 extern FileSlot *gMsgTexList;
-extern FileSlot *D_002397C8;
+extern FileSlot *gTextTexList;
 extern FileSlot *gMenuTexList;
 extern FileSlot *gMenuTextTexList;
 extern FileSlot *gMenuHeadingTexList;
@@ -37,7 +37,7 @@ void MenuFreeTextures(s32 mask) {
     }
     if (mask & 2) {
         FREE(gMsgTexList)
-        FREE(D_002397C8)
+        FREE(gTextTexList)
     }
     if (mask & 4) {
         FREE(msgFaceTexList)
@@ -46,7 +46,7 @@ void MenuFreeTextures(s32 mask) {
         FREE(gMenuTexList)
     }
     if (mask & 0x10) {
-        FREE(D_002397C8)
+        FREE(gTextTexList)
     }
     if (FieldGetState() == 2) {
         func_002590A8(gFieldTexList, 0x200);

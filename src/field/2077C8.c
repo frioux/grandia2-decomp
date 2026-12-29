@@ -2,13 +2,13 @@
 #include "slots.h"
 
 extern s32 D_00244D58;
-extern s32 D_247420;
+extern s32 gNoteLogEntries;
 
 void NoteLogClear(void) {
     s32 *temp_a0;
     s32 *var_s1;
     s32 var_s0;
-    var_s1 = &D_247420;
+    var_s1 = &gNoteLogEntries;
     var_s0 = 0x63;
     do {
         temp_a0 = var_s1;

@@ -49,14 +49,14 @@ extern Actor btlUnits[];
 extern Sprite D_00168380[];
 extern Sprite D_001684C0;
 extern s32 *UnitPartPosition(s32, s32);
-extern s32 func_0010BAF0(s32, s32 *);
+extern s32 UtilSplitDigits(s32, s32 *);
 extern void UtilWorldToScreen(s32, s32 *, Point *);
-extern void func_00118B08(Glyph *, Sprite *, f32, f32, f32);
+extern void BtlSpriteDraw(Glyph *, Sprite *, f32, f32, f32);
 
 #define DrawQuad (*(void (**)(Quad *, f32))njDrawQuadTextureSlot)
 
 /* Draws each unit's health bar and the number floating off it. */
-void func_00136FA8(void) {
+void DamageGaugesDraw(void) {
     Gauge *gauge = btlHudUnitGauges;
     Point screen;
     Quad quad;
@@ -107,21 +107,21 @@ void func_00136FA8(void) {
                 glyph.unkC = 0;
                 glyph.width = ((rest * rest) * 4.0f) + 1.0f;
                 glyph.height = gauge->pop * (njSin(gauge->time << 12) + 1.0f);
-                n = func_0010BAF0(gauge->amount, digits);
+                n = UtilSplitDigits(gauge->amount, digits);
                 x = screen.x - ((((8 - n) * 16.0f) * glyph.width) * 0.5f);
                 for (; n < 8; n++) {
-                    func_00118B08(&glyph, &D_00168380[digits[n]], x, screen.y - 12.0f, 0.41666666f);
+                    BtlSpriteDraw(&glyph, &D_00168380[digits[n]], x, screen.y - 12.0f, 0.41666666f);
                     x += glyph.width * 16.0f;
                 }
                 glyph.height = gauge->pop;
-                func_00118B08(&glyph, &D_001684C0, x + 8.0f, screen.y - 12.0f, 0.41666666f);
+                BtlSpriteDraw(&glyph, &D_001684C0, x + 8.0f, screen.y - 12.0f, 0.41666666f);
             }
         }
     }
 }
 
 /* Counts damage on a unit's bar. A negative amount only holds it on screen. */
-void func_00137438(s32 amount, Actor *unit) {
+void DamageGaugeAdd(s32 amount, Actor *unit) {
     Gauge *gauge = &btlHudUnitGauges[unit->id];
     s32 hits = gauge->amount;
 

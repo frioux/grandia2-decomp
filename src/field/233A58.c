@@ -7,7 +7,7 @@ typedef struct {
     s16 unk40;
 } S233A58_temp_v0;
 
-void func_00233A58(s32 arg0) {
+void TexDefaultSetMark(s32 arg0) {
     S233A58_temp_v0 *temp_v0;
     temp_v0 = TexEntryFind(0x1000);
     if (temp_v0 != 0) {

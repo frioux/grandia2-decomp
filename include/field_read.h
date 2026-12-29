@@ -27,7 +27,7 @@ typedef struct {
     FieldReadSlot slots[32];
 } FieldReadTable;
 
-extern FieldReadTable *D_0023A3F4;
+extern FieldReadTable *gFieldReadTable;
 
 /* the requests waiting to be read */
 typedef struct {
@@ -35,7 +35,7 @@ typedef struct {
     FieldReadSlot *items[1];
 } FieldReadQueue;
 
-extern FieldReadQueue D_0023A3F8;
+extern FieldReadQueue gFieldReadQueue;
 
 extern FieldReadSlot *FieldReadSlotNew(void);
 extern FieldReadSlot *FieldReadSlotFind(s32 id);
