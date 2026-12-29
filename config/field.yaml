@@ -498,7 +498,7 @@ segments:
       - [0x04C630, c, 1C4630]
       - [0x04C8C8, c, 1C48C8]
       - [0x04CCD8, c, 1C4CD8]
-      - [0x04CDA8, asm, 1C4DA8]
+      - [0x04CDA8, c, 1C4DA8]
       - [0x04D308, c, 1C5308]
       - [0x04D5C8, c, 1C55C8]
       - [0x04D7C0, c, 1C57C0]

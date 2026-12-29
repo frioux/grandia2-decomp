@@ -1,8 +1,9 @@
-/* Parked: score 125. Opens the picture of places, a step a frame. In the last loop the disc loads
- * the count of places a second time, before the loop, although nothing changed it (volatile here),
- * and in front of the list; a few registers of that block follow from it. A plain for loop has both
- * loads up to the second cse pass, which makes the second a copy (625). Setting j to 0x200 in the
- * second loop and storing it as render.stride gives 105 (the permuter's; j is then too low). */
+/* Parked: score 115. Opens the picture of places, a step a frame. In the last loop the disc loads
+ * the count of places a second time, before the loop, although nothing changed it (volatile here).
+ * On the disc j is cleared before the test of the count, here behind it: cleared before, it is allocated
+ * after the count (125). The count's address should get $a0 and the selected place $a2, and the two
+ * float registers of the y before it follow. A plain for loop has both loads up to the second cse pass,
+ * which makes the second a copy (625). */
 #include "common.h"
 #include "field_draw.h"
 #include "slots.h"
@@ -152,6 +153,7 @@ s32 AreaMapOpen(void) {
             s32 *list;
             s32 *open;
             s32 j;
+            s32 m;
 
             list = gAreaMapPlaceList;
             open = gAreaMapPlaceOpen;
@@ -192,7 +194,7 @@ s32 AreaMapOpen(void) {
                 gMsgTextColor = 0x3F;
                 (*(void (**)(s32 *, s32, s32))memsetSlot)(buf, 0, 0x40);
                 n = MsgTextCopy(i - 0x1FFF, buf, 1);
-{ TextRender *p; s32 w; s32 g; u8 *q; TexList *t;
+{
                 render.texture = &gMenuTextTexList;
                 render.page = count;
                 render.page += 8;
@@ -216,7 +218,9 @@ s32 AreaMapOpen(void) {
             gAreaMapCursorPhase = 0;
             gAreaMapCursor.base.x = gAreaMapCursor.target.x = gAreaMapCursor.trail[0].x = (gAreaMapSpots[ScriptVarRead(1, 0x102) & 0xF][gAreaMapSelected][0] - gMenuScroll.x) - zero;
             gAreaMapCursor.base.y = gAreaMapCursor.target.y = gAreaMapCursor.trail[0].y = (gAreaMapSpots[ScriptVarRead(1, 0x102) & 0xF][gAreaMapSelected][1] - gMenuScroll.y) - 80.0f;
-            list = gAreaMapPlaceList; open = gAreaMapPlaceOpen; j = 0; if (gAreaMapPlaceCount > 0) { n = *(volatile s32 *) &gAreaMapPlaceCount; do {do { if (*list == gAreaMapSelected && open[j] != 0) { gAreaMapCursor.target.x = gAreaMapCursor.base.x = gAreaMapCursor.trail[0].x = gAreaMapCursor.trail[0].x + gAreaMapPlaceSides[j] * 6; break; }  list++; j++; } while (j < n);} while (0); }
+            list = gAreaMapPlaceList;
+            open = gAreaMapPlaceOpen;
+            if (gAreaMapPlaceCount > 0) { m = *(volatile s32 *) &gAreaMapPlaceCount; j = 0; do { do { if (*list == gAreaMapSelected && open[j] != 0) { gAreaMapCursor.target.x = gAreaMapCursor.base.x = gAreaMapCursor.trail[0].x = gAreaMapCursor.trail[0].x + gAreaMapPlaceSides[j] * 6; break; } list++; j++; } while (j < m); } while (0); }
         for (i = 1; i < 16; i++) {
             gAreaMapCursor.trail[i].x = gAreaMapCursor.trail[0].x;
             gAreaMapCursor.trail[i].y = gAreaMapCursor.trail[0].y;
