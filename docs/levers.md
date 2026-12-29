@@ -237,3 +237,25 @@ write the C that has the property; most of them are ordinary source.
 | two `lui` in the other order | neighbouring "scalars" that are elements of one array |
 | an argument's sum added in another order | the grouping: `width + (32 - rest)` against `width + 32 - rest` |
 | a string or small table among the file's strings that ours lacks | a `const char name[] = STR_XXXXXXXX;` at file scope, or a local array with an initialiser; then `decomp.py rodata` |
+
+The same, from the battle overlay (0x108000-0x136000):
+
+| Difference | What closed it |
+| --- | --- |
+| `sw $zero` stores of a clearing in another order | the fields' true types: a pointer cleared with `NULL`, a float with `0.0f`. All are `sw $zero`, but each type orders differently. The function that reads the block has the types (`func_00125CE0`) |
+| `sh` stores (texture coordinates) that wait for the float stores before them, or a pointer reloaded after each | the element is a union, `union { s32 all; struct { s16 u, v; } s; }` (`func_00115F20`). Remove the `do { } while (0)` the permuter put there |
+| copies of three floats, each load after the last store | one of the two vectors is in a union |
+| `lbu`/`addiu` of `*p++` on both ways out of a loop's end, entered by a jump into the middle | nothing special: `if (*p++ != 0)` at the top of the loop. The load is moved to the edges by gcse; do not write it at the bottom (`func_00116770`) |
+| a loop that ours lays out without the disc's alignment `nop`, the parameter and the count in each other's register | `for (;;) { if (end) { return size; } ... }`, the return inside the loop (`func_00117B18`) |
+| two loops over a table: ours keeps the table's address over the first, or a pointer 8 past the element | a pointer variable of its own for each loop, or the table by index in one and by pointer in the other: `check.py` all of them (`func_00123488`, `func_0012CA30`) |
+| the same in an `if` and its `else` | a pointer variable for each branch (`func_001182E8`) |
+| constants loaded early and in another order than they are stored | arguments of a `static inline` (`func_00114D80`) |
+| constants of a clearing loop loaded after its pointers | the pointers are locals that walk: `*b++ = 16; *d++ = 1.0f;` (`func_00123278`) |
+| a value kept over the last call that nothing reads | a last `if` like the ones before it, updating a local that is then dead (`func_0012DDF0`) |
+| the test after a failed call jumping back into the middle of the first test's branch | the early return written out both times, not nested `if`s (`func_001085E0`) |
+| registers of three or more `lui` for globals exchanged, all else the same | the globals' *names*: gcse hashes them, and the order of its table is the order of the registers. Give them other names to see (`func_00110F20` matches with the right ones); a name in place of `D_XXXXXXXX` may close it or open it |
+| a float stored through a chain, the first field last | which values share a chain: `a.x = d.x = x;` before the sums, not each corner in turn (`func_0012CA30`) |
+
+A parked draft can also be wrong in what it does: an argument left out
+(`&at` in `SePlay`), a count or an index off by one, rows of a table paired
+with the wrong result. Compare what it does with the disc before how.
