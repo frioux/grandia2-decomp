@@ -8589,3 +8589,4 @@ field D_002395C0 gSaveVisual the picture SaveFileWriteStart puts in a card file'
 field gCamTurnPressureR gCamTurnTriggerL how hard the left shoulder button was last pressed: Ninja's peripheral has r at 0x18 and l at 0x1A, and this is compared with 0x1A
 field gCamTurnPressureL gCamTurnTriggerR as gCamTurnTriggerL, compared with 0x18
 field D_00247390 gFieldPadState FieldPadRead's copy of the controller, with the repeats added
+battle D_0016B920 btlCharacterKoParts [behaviour] per character, the two model parts BtlChrStateKo hides or shows
