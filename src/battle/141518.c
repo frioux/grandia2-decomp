@@ -1,6 +1,6 @@
-/* Parked: score 678. Opens a popup; the order of the first stores and so a saved register differ. */
 #include "common.h"
 #include "btl_panel.h"
+#include "btl_actor.h"
 #include "slots.h"
 
 typedef struct {
@@ -23,7 +23,7 @@ typedef struct {
     s32 unk4;
     s32 unk8;
     s32 arg;
-    s32 owner;
+    Actor *owner;
     TexName names[2];
     TexList list;
     Panel panel;
@@ -33,7 +33,7 @@ extern Popup *btlCaption;
 extern void *BattleAlloc(s32);
 
 /* Makes the popup of an owner, or restarts it for a new one. */
-void BtlCaptionShow(s32 owner, s32 arg) {
+void BtlCaptionShow(Actor *owner, s32 arg) {
     Popup *popup = btlCaption;
 
     if (popup == 0) {
@@ -46,12 +46,12 @@ void BtlCaptionShow(s32 owner, s32 arg) {
         btlCaption = BattleAlloc(0x60);
         popup = btlCaption;
         panel = &popup->panel;
+        popup->state = 0;
         panel->width = 256.0f;
         panel->height = 128.0f;
         panel->z = -2.0f;
         panel->kind = 0;
         panel->alpha = 0.0f;
-        popup->state = 0;
         popup->arg = arg;
         popup->owner = owner;
         pixels = ((u32 * (*)(s32)) * (s32 *)memAllocSlot)(0x4000);
