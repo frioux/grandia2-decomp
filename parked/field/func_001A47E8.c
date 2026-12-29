@@ -29,7 +29,7 @@ extern Member *gMembers;
 extern s32 gMenuMemberCount[];
 extern s32 gMenuMembers[];
 extern s32 gMenuListedItemIds[];
-extern s32 D_2468E0[];
+extern s32 gMenuListedItemMembers[];
 extern s32 gOwnedSetSkillIds[];
 extern s32 gMenuSetSkillMarks[10][8];
 
@@ -50,7 +50,7 @@ void MenuBuildOwnedSetSkills(void) {
     save = gSaveData;
     item = gItemTable;
     ((s32 (*)(void *, s32, s32)) (*((s32 *) 0x10199C)))(gMenuListedItemIds, 0, 0x20);
-    ((void (*)(void *, s32, s32)) (*((s32 *) 0x10199C)))(D_2468E0, -1, 0x20);
+    ((void (*)(void *, s32, s32)) (*((s32 *) 0x10199C)))(gMenuListedItemMembers, -1, 0x20);
     ((void (*)(void *, s32, s32)) (*((s32 *) 0x10199C)))(gOwnedSetSkillIds, 0, 0x28);
     ((void (*)(void *, s32, s32)) (*((s32 *) 0x10199C)))(gMenuSetSkillMarks, -1, 0x140);
     for (i = 0; i < 0x320; i++, item++) {
@@ -92,7 +92,7 @@ void MenuBuildOwnedSetSkills(void) {
             for (j = 0; j < gMenuListedItemCount; j++) {
                 if (id == gMenuListedItemIds[j]) {
                     do {
-                        D_2468E0[j] = gMenuMembers[k];
+                        gMenuListedItemMembers[j] = gMenuMembers[k];
                     }
                     while (0);
                 }

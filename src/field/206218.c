@@ -36,7 +36,7 @@ extern void FontCodeFromChar(u16 *, u16 *);
 extern s32 McSaveStartDated(s32, char *, s32, s32);
 
 /* starts writing a save file: its comment comes from the save's own title */
-u32 func_00206218(s32 port, s32 file) {
+u32 SaveFileWriteStart(s32 port, s32 file) {
     BackupHeader header;
     char title[0x10];
     char path[0x20];

@@ -12,7 +12,7 @@ extern void MtxScaleV(f32 *scale);
 extern void MtxTransformFull(f32 *v, f32 *out);
 extern EvtArea *gAreaTriggerArea;
 
-s32 func_001D1DF0(f32 *at, EvtArea *area) {
+s32 AreaBoxCornersHit(f32 *at, EvtArea *area) {
     f32 v[4];
     Vec4 *points = gFieldWorkBuffer;
     s32 flag;

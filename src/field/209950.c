@@ -71,7 +71,7 @@ typedef struct {
 } ChrModel;
 
 extern ChrModel *MdlPoolAllocModel(void);
-extern ModelNode *func_00209740(void *);
+extern ModelNode *ModelTreeCopy(void *);
 extern s32 ChrModelCountParts(ModelNode *);
 extern ModelPartList *MdlPoolAllocWords(s32);
 extern ModelNode *ModelNodeByIndex(ChrModel *, s32);
@@ -94,7 +94,7 @@ ChrModel *ChrModelCreate(ModelSource *src) {
 
     obj = MdlPoolAllocModel();
     unk8 = src->unk8;
-    node = func_00209740(src->source);
+    node = ModelTreeCopy(src->source);
     obj->unk0 = 0;
     obj->unk2 = 0;
     obj->kind = 7;

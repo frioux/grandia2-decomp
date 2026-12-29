@@ -8486,3 +8486,23 @@ battle D_00168E80 btlMoveLevelGlyph drawn once per level of the chosen move (its
 battle D_00168A58 btlWheelLabelGlyph indexed by the wheel's selected command; its size also places the label's triangle (func_0013B598)
 battle func_0013B598 CommandWheelDraw draws the target's marks and, for kind 0x10, the wheel's eight icons and the selected one's label
 battle btlAreaKind btlAreaTargetKind the kind of area the move being aimed covers, stored by BtlAreaTargetMask and switched on by BtlUnitHitAreaTargets
+field func_001D1DF0 AreaBoxCornersHit [body] 1 when a corner of the box, moved by at, touches another area of target 2
+field D_00238B08 gBoxPushState the switch in AreaTriggerUpdate over find, start, push, stop
+field D_00246D64 gBoxPushFrame frames spent in the state, set to 0 at each change of gBoxPushState
+field D_00246D68 gBoxPushModel model of the pushed box, moved along with it
+field D_00246D6C gBoxPushMoved distance moved so far, compared with D_00246D80
+field D_00246D70 gBoxPushHeading heading the pusher is held at, the angle of the side's normal
+field D_00238A9C gLadderDirection 0 up, 1 down; picks the motion and the sign of the climb in PartyMemberUpdateModel
+field D_00238A88 gLadderDownStartFrames frame of motion 6 per member, used when gLadderDirection is not 0
+field D_00238A90 gLadderUpStartFrames frame of motion 9 per member, used when gLadderDirection is 0
+field D_00246CB0 gMemberPartPosition part position filled by ChrModelGetPartXform for the climb
+field func_00206218 SaveFileWriteStart builds the save and its Dreamcast backup file header (comments, icon, picture), makes the image and starts the write
+field func_00209740 ModelTreeCopy copies a loaded NJS_OBJECT tree into nodes from MdlPoolAllocPart, children by calling itself
+field D_0023AF00 gCamLastLookAtX CamApply stores the x of the point it looked at here; read to smooth small height changes
+field D_0023AF04 gCamLastLookAtY the same, y
+field D_0023AF08 gCamLastLookAtZ the same, z
+field D_0023BA80 gDbgBoxLines the NJS_POINT3COL that DbgDrawBox hands to njDrawLine3D
+field D_00249930 gDbgBoxCorners the eight corners DbgDrawBox computes
+field D_00249990 gDbgBoxPoints the points of the lines DbgDrawBox draws, copied from the corners
+field D_002499F0 gDbgBoxColors their colours, all one
+field D_002468E0 gMenuListedItemMembers [body] MenuBuildOwnedSetSkills: for each entry of gMenuListedItemIds the member that wears it, -1 for nobody

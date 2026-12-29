@@ -80,7 +80,7 @@ extern Cast (*gMemberSkillTable)[6];
 extern Screen *gMovingWindows;
 extern u16 gMenuPage;
 extern s32 gMenuListedItemIds[];
-extern s32 D_002468E0[];
+extern s32 gMenuListedItemMembers[];
 extern s32 gMenuListedItemCount;
 extern s32 gOwnedSetSkillIds[];
 extern Mark gMenuSetSkillMarks[][8];
@@ -328,7 +328,7 @@ void MenuUpgradeDrawPage(void) {
             sprite.p.y = screen->list.window.y + 24.0f;
             MenuDrawNumber(SkillBookLevelTotal(gMenuListedItemIds[egg]), &sprite, -16.0f, 1, 2);
         {
-            s32 element = D_002468E0[egg];
+            s32 element = gMenuListedItemMembers[egg];
             if (element != (-1)) {
                 do {
                 }

@@ -25,7 +25,7 @@ typedef struct FieldNode {
 extern FieldNode *MdlPoolAllocPart(void);
 
 /* copies a model tree into nodes of the map's list */
-FieldNode *func_00209740(NJS_OBJECT *src) {
+FieldNode *ModelTreeCopy(NJS_OBJECT *src) {
     FieldNode *head;
     FieldNode *node;
     s32 kind;
@@ -94,7 +94,7 @@ FieldNode *func_00209740(NJS_OBJECT *src) {
             node->command |= 1;
         }
         if (src->child != NULL) {
-            node->child = func_00209740(src->child);
+            node->child = ModelTreeCopy(src->child);
         }
         if (src->sibling == NULL) {
             break;

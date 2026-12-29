@@ -27,9 +27,9 @@ typedef struct {
 
 extern FieldScreen gFieldDisplay;
 extern Screen gCamDefaultScreen;
-extern f32 D_0023AF00;
-extern f32 D_0023AF04;
-extern f32 D_0023AF08;
+extern f32 gCamLastLookAtX;
+extern f32 gCamLastLookAtY;
+extern f32 gCamLastLookAtZ;
 extern NJS_MATRIX D_002492B0;
 extern NJS_VECTOR D_002492F0;
 extern NJS_VECTOR D_00249300;
@@ -41,7 +41,7 @@ extern void CamTiltModeClear(void);
 
 /*
  * Places the camera from where it looks, or turns it to where it looks, and
- * sets it. D_0023AF00 to 08 is the point it looked at last.
+ * sets it. gCamLastLookAtX to 08 is the point it looked at last.
  */
 void CamApply(FieldCamera *camera) {
     CameraView *view = (CameraView *) camera->eye;
@@ -66,20 +66,20 @@ void CamApply(FieldCamera *camera) {
     pitch = camera->pitch;
     if (camera->flags & 8) {
         double change;
-        f32 lastX = D_0023AF00; /* not used, but the disc's code has taken its address */
-        f32 lastY = D_0023AF04;
-        f32 lastZ = D_0023AF08;
+        f32 lastX = gCamLastLookAtX; /* not used, but the disc's code has taken its address */
+        f32 lastY = gCamLastLookAtY;
+        f32 lastZ = gCamLastLookAtZ;
         change = lastY - y;
         if (change < 0)
             change = -change;
         length = change;
         if (length < 50.0f && length > 10.0f) {
-            y = (D_0023AF04 + y) * 0.5f;
-            x = (D_0023AF00 + x) * 0.5f;
-            z = (D_0023AF08 + z) * 0.5f;
-            D_0023AF04 = y;
-            D_0023AF00 = x;
-            D_0023AF08 = z;
+            y = (gCamLastLookAtY + y) * 0.5f;
+            x = (gCamLastLookAtX + x) * 0.5f;
+            z = (gCamLastLookAtZ + z) * 0.5f;
+            gCamLastLookAtY = y;
+            gCamLastLookAtX = x;
+            gCamLastLookAtZ = z;
         }
     }
     if (!(camera->flags & 2)) {
@@ -154,9 +154,9 @@ void CamApply(FieldCamera *camera) {
     screen->centreX = gCamDefaultScreen.centreX;
     screen->centreY = gCamDefaultScreen.centreY;
     (*(void (**)(f32)) njSetScreenDistSlot)(screen->dist);
-    D_0023AF00 = x;
-    D_0023AF04 = y;
-    D_0023AF08 = z;
+    gCamLastLookAtX = x;
+    gCamLastLookAtY = y;
+    gCamLastLookAtZ = z;
     CamTiltModeClear();
     NO_TAIL_CALL();
 }
