@@ -9,7 +9,7 @@ extern void func_001826E0();
 extern s32 D_00187C78;
 extern s32 D_00187CB8;
 
-void func_0017B2A0(void) {
+void CardScreenOpen(void) {
     D_00187CB8 = 1;
     func_001826E0();
     func_0017B9B8();
@@ -25,7 +25,7 @@ extern u8 gTitleState;
 extern void CardClosePort(s32 x);
 extern s32 FadeBegin(s32 mode);
 
-void func_0017B300(void) {
+void CardScreenClose(void) {
     CardClosePort(D_00187C78);
     if (gTitleFading != -1) {
         gTitleCursor = 1;

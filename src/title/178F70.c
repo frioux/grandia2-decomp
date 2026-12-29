@@ -22,7 +22,7 @@ extern void TitlePrintDebugInfo(void);
 extern void FadeGet(s32 *color, f32 *alpha);
 extern void FadeBegin(s32 mode);
 extern void FadeDraw(ScreenFade *p);
-extern void func_0017B2A0(void);
+extern void CardScreenOpen(void);
 extern s32 func_0017B370(void);
 extern void func_0017BFE0(void);
 extern void TitleDrawLoadScreen(void);
@@ -117,7 +117,7 @@ s32 TitleMenuUpdate(void) {
             TitleDrawMenuItems();
         }
         if (D_0018EF80 >= 4) {
-            func_0017B2A0();
+            CardScreenOpen();
             FadeBegin(0);
             gTitleState = 3;
         }

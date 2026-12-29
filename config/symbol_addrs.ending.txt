@@ -73,3 +73,4 @@ SoundSetVoiceKeep = 0x0017CF98; // flag bit 0 of a voice by id (guess)
 SoundFadeOutStreams = 0x0017D070; // fades kinds 4 and 5
 gSavedStream = 0x00183224; // type:u32 sound number
 gSavedStreamSlot = 0x00183228; // type:u32 slot index
+gSavedStreamPosition = 0x0018322C; // type:u32 named by the second library lane from its behaviour

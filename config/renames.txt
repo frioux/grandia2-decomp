@@ -4577,3 +4577,7 @@ movie D_0010D0C0 gStaffRollColor named by the lane
 movie D_0010D0D0 gMoviePlayerParams named by the lane
 movie D_0010D0F8 gMovieBlankTexture 8 by 8 zeros
 movie D_0010D1F8 gCtorsRun libgcc, set once the constructors have run
+title func_0017B2A0 CardScreenOpen named by the second library lane from its behaviour
+title func_0017B300 CardScreenClose named by the second library lane from its behaviour
+ending D_0018322C gSavedStreamPosition named by the second library lane from its behaviour
+title D_0018F074 gMarkerTimer named by the second library lane from its behaviour

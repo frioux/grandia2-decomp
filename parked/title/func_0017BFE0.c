@@ -15,7 +15,7 @@ extern s32 func_0017AF78(s32);
 extern s32 CardLoadSlot(s32, s32);
 extern s32 CardAnalyzeSaveSize();
 extern s32 CardGetState();
-extern void func_0017B300();
+extern void CardScreenClose();
 extern void func_0017BD20();
 extern void func_0017BDA0(s32);
 extern void func_0017C9F0();
@@ -195,7 +195,7 @@ void func_0017BFE0(void) {
                     gTitleFading = -1;
                     gTitleResult = 0x10000;
                     FadeBegin(1, &gTitleResult, &gTitleFading);
-                    func_0017B300();
+                    CardScreenClose();
                 }
             } else {
                 func_0017AF78(2);
@@ -356,7 +356,7 @@ void func_0017BFE0(void) {
                             if (temp_a2 & 2) {
                                 func_00179B70();
                                 *D_00104010 = 0;
-                                func_0017B300();
+                                CardScreenClose();
                             } else {
                                 temp_s3 = (temp_a2 & 0x10000) ? (var_s3 + 1) : (var_s3);
                                 temp_s3_2 = (temp_a2 & 0x20000) ? (temp_s3 - 1) : (temp_s3);

@@ -117,3 +117,6 @@ TitleDrawMenuItems = 0x00182138; // named by the title menu lane from its behavi
 TitleDebugMenuUpdate = 0x00182318; // named by the title menu lane from its behaviour
 TitleDrawDebugMenu = 0x001824D8; // named by the title menu lane from its behaviour
 TitleDrawLoadScreen = 0x0017CE88; // list of saved games and the chosen one's party (parked)
+CardScreenOpen = 0x0017B2A0; // named by the second library lane from its behaviour
+CardScreenClose = 0x0017B300; // named by the second library lane from its behaviour
+gMarkerTimer = 0x0018F074; // type:u32 named by the second library lane from its behaviour
