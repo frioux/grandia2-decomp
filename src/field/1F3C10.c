@@ -1,4 +1,3 @@
-/* score 3110. The switch dispatch and the registers holding constants differ. */
 #include "common.h"
 #include "slots.h"
 
@@ -51,6 +50,7 @@ void func_0021BD60(void *, f32);
 /* One frame of the moving parts of what lies on the floor. */
 void func_001F3C10(void) {
     s32 i, frame;
+    f32 s;
 
     D_00239350++;
     if (D_00239350 >= 15) {
@@ -65,7 +65,7 @@ void func_001F3C10(void) {
         Item *item = &gFldTreasureList->items[i];
         s32 kind, keep, moving;
         Part *part;
-        void *model;
+        Fig *fig;
 
         if ((item->state & 3) != 3) {
             continue;
@@ -77,53 +77,68 @@ void func_001F3C10(void) {
         }
         switch (kind) {
         case 3:
-            model = item->model;
-            part = ChrModelFindPart(model, 1);
+            fig = (Fig *)item->model;
+            part = ChrModelFindPart(fig, 1);
+            part->flags &= ~2;
             part->rx = (part->rx + 0x28F) & 0xFFFF;
+            part = ChrModelFindPart(fig, 2);
             part->flags &= ~2;
-            part = ChrModelFindPart(model, 2);
             part->rx = (part->rx - 0x28F) & 0xFFFF;
-            part->flags &= ~2;
-            part = ChrModelFindPart(model, 3);
-            part->rx = (part->rx - 0x51E) & 0xFFFF;
+            part = ChrModelFindPart(fig, 3);
             part->flags &= ~2;
             part->flags &= ~4;
+            part->rx = (part->rx - 0x51E) & 0xFFFF;
+            s = part->scale[0];
             if (D_00239354 == 0) {
-                part->scale[0] += 0.006f;
+                s += 0.006f;
             } else {
-                part->scale[0] -= 0.006f;
+                s -= 0.006f;
             }
-            part->scale[1] = part->scale[2] = part->scale[0];
+            part->scale[0] = s;
+            part->scale[1] = s;
+            part->scale[2] = s;
             break;
         case 2:
             ((Fig *)item->model)->turn -= 0x51E;
             break;
-        case 4: {
-            Fig *fig = (Fig *)item->model;
-
+        case 4:
+            fig = (Fig *)item->model;
             fig->turn = (fig->turn - 0x28F) & 0xFFFF;
             if (item->time < 25) {
                 fig->scale[0] += 0.004f;
+                fig->scale[2] = fig->scale[1] = fig->scale[0];
             } else {
                 fig->scale[0] -= 0.004f;
+                fig->scale[2] = fig->scale[1] = fig->scale[0];
             }
-            fig->scale[1] = fig->scale[2] = fig->scale[0];
             item->time++;
             if (item->time >= 50) {
                 item->time = 0;
             }
             break;
         }
-        }
         if (kind == 3 && !(item->state & 4)) {
             continue;
         }
         moving = 0;
-        if (kind == 3 || kind == 2 || kind == 4 || (kind == 1 && keep == 1)
-            || (kind == 0 && keep == 1)) {
-        } else {
+        do {
+            if (kind == 3) {
+                break;
+            }
+            if (kind == 2) {
+                break;
+            }
+            if (kind == 4) {
+                break;
+            }
+            if (kind == 1 && keep == 1) {
+                break;
+            }
+            if (kind == 0 && keep == 1) {
+                break;
+            }
             moving = 1;
-        }
+        } while (0);
         if (moving) {
             item->time++;
             if (item->time >= 61) {
@@ -138,15 +153,15 @@ void func_001F3C10(void) {
             f32 size;
 
             njControl3D(0x2400);
-            model = item->model;
-            size = ((Fig *)model)->size;
+            fig = (Fig *)item->model;
+            size = fig->size;
             if (50.0f < size) {
                 size = 50.0f;
             }
             if (size < 25.0f) {
                 size = 25.0f;
             }
-            func_0021BD60(model, size);
+            func_0021BD60(fig, size);
             njControl3D(0);
         }
     }

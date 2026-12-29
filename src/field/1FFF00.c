@@ -1,4 +1,3 @@
-/* score 2282. A tag constant is kept in a saved register, the original loads it each time. */
 #include "common.h"
 
 typedef struct Chunk {
@@ -38,7 +37,7 @@ void *func_00209E78(s32);
 #define TAG_END 0x544D4147
 
 /* Reads a scene's tracks and their lines from its chunks. */
-void func_001FFF00(Chunk *c, Chunk *end) {
+s32 func_001FFF00(Chunk *c, Chunk *end) {
     Track *track;
     s32 n;
     s32 i;
@@ -50,7 +49,7 @@ void func_001FFF00(Chunk *c, Chunk *end) {
     while (c < end) {
         if (c->tag == TAG_HEAD) {
             if (*(s32 *)c->data > 0) {
-                return;
+                break;
             }
             c++;
         } else if (c->tag == TAG_TRACK) {
@@ -80,11 +79,14 @@ void func_001FFF00(Chunk *c, Chunk *end) {
             }
             c++;
         } else if (c->tag == TAG_LINE) {
-            Line *l = 0;
-            void *data = c->data;
-            u8 t = times[i];
+            Line *l;
+            void *data;
+            u8 t;
 
+            data = c->data;
+            t = times[i];
             i++;
+            l = 0;
             if (track != 0) {
                 l = &track->lines[n];
                 n++;
@@ -95,15 +97,16 @@ void func_001FFF00(Chunk *c, Chunk *end) {
             }
             c++;
             if (c->tag == TAG_NAME) {
+                data = c->data;
                 if (l != 0) {
-                    l->unk8 = c->data;
+                    l->unk8 = data;
                 }
                 c++;
             }
             if (l != 0) {
                 l++;
-                l->unk4 = 0;
                 l->frame = 0;
+                l->unk4 = 0;
             }
         } else if (c->tag == TAG_END) {
             c++;

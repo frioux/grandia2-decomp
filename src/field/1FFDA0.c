@@ -17,7 +17,7 @@ typedef struct {
 extern void MdlPoolSelect(void *);
 extern s32 func_00234278(void *);
 extern FieldModel *VuMtxMul(void *, s32);
-extern void func_001FFF00(FieldChunk *, FieldChunk *);
+extern s32 func_001FFF00(FieldChunk *, FieldChunk *);
 
 s32 func_001FFDA0(void *context, s32 *list) {
     FieldChunk *chunk = (FieldChunk *) (list + 1);
