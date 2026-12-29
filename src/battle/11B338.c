@@ -1,17 +1,17 @@
-/* Parked: score 800. The model pointer and the turn values take each other's registers. */
 #include "common.h"
+#include "slots.h"
 
-typedef struct  {
+typedef struct {
     f32 x;
     f32 y;
     f32 z;
 } Vec0011B338;
-typedef struct  {
+typedef struct {
     s32 x;
     s32 y;
     s32 z;
 } Turn0011B338;
-typedef struct  {
+typedef struct {
     u8 pad0[8];
     Vec0011B338 pos;
     Turn0011B338 turn;
@@ -43,7 +43,13 @@ struct Object0011B338 {
     void (*update)(Object0011B338 *);
     void (*last)(Object0011B338 *);
 };
-extern s32 D_00164ED0;
+typedef struct {
+    s32 top;                    /* -1 when nothing is marked */
+    void (*callback)(void *, s32);
+    s32 marks[1];
+} MarkStack0011B338;
+
+extern MarkStack0011B338 D_00164ED0;
 extern f32 D_00164E98[];
 extern void func_0012EBF8(Object0011B338 *);
 extern void func_0011B920(s32);
@@ -53,13 +59,15 @@ extern void func_00118970(Model0011B338 *);
 extern void func_0012EED0(Object0011B338 *);
 extern void DrawViewSet(s32);
 
+/* Draws an object: its model at its place, posed by its motion (blended with a
+   second one), faded by its alpha. */
 void func_0011B338(Object0011B338 *object) {
     f32 colour[4];
     Model0011B338 *model;
-    if (object->before != ((void *) 0)) {
+    if (object->before != NULL) {
         object->before(object);
     }
-    if (object->update != ((void *) 0)) {
+    if (object->update != NULL) {
         object->update(object);
     }
     if ((object->flags & 1) && (object->alpha > 0.0f)) {
@@ -68,16 +76,15 @@ void func_0011B338(Object0011B338 *object) {
             return;
         }
         if (object->alpha < 1.0f) {
-            ((void (*)(s32)) (*((s32 *) 0x100594)))(0x920);
-            ((void (*)(u32, s32)) (*((s32 *) 0x10097C)))(0xFFFFFFFF, 0x800);
-            colour[1] = (colour[2] = (colour[3] = 0.0f));
+            ((void (*)(s32))*(s32 *)njControl3DSlot)(0x920);
+            ((void (*)(u32, s32))*(s32 *)njSetConstantAttrSlot)(0xFFFFFFFF, 0x800);
+            colour[1] = colour[2] = colour[3] = 0.0f;
             colour[0] = object->alpha - 1.0f;
-            ((void (*)(f32 *)) (*((s32 *) 0x100980)))(colour);
+            ((void (*)(f32 *))*(s32 *)njSetConstantMaterialSlot)(colour);
         }
         func_0011B920(object->type);
-        ((void (*)(void *)) (*((s32 *) 0x100A14)))(object->texture);
+        ((void (*)(void *))*(s32 *)njSetTextureSlot)(object->texture);
         model = object->model;
-        model = (Model0011B338 *) object->model;
         model->pos.x = object->pos.x + object->offset.x;
         model->turn.x = object->turn.x;
         model->pos.y = object->pos.y + object->offset.y;
@@ -87,9 +94,8 @@ void func_0011B338(Object0011B338 *object) {
         model->scale.x = object->scale.x;
         model->scale.y = object->scale.y;
         model->scale.z = object->scale.z;
-        model->scale = object->scale;
-        if (D_00164ED0 >= 0) {
-            ((void (*)(s32, f32)) (*((s32 *) 0x100970)))(object->motion, object->frame);
+        if (D_00164ED0.top >= 0) {
+            ((void (*)(s32, f32))*(s32 *)njSetCnkMotionSlot)(object->motion, object->frame);
             if (!func_00122150(&object->pos, object)) {
                 func_001187E0(object->model);
                 if ((D_00164E98[object->type] > 0.0f) || (object->flags & 0x10)) {
@@ -98,40 +104,37 @@ void func_0011B338(Object0011B338 *object) {
             } else {
                 func_00118970(object->model);
             }
-            do {
-                D_00164ED0 = -1;
-            }
-            while (0);
+            D_00164ED0.top = -1;
         } else {
             if (!func_00122150(&object->pos, object)) {
                 if (object->blended == 0) {
-                    ((void (*)(Model0011B338 *, s32, f32)) (*((s32 *) 0x100470)))(object->model, object->motion, object->frame);
+                    ((void (*)(Model0011B338 *, s32, f32))*(s32 *)njCnkEasyDrawMotionSlot)(object->model, object->motion, object->frame);
                 } else {
-                    ((void (*)(Model0011B338 *, s32, s32, f32)) (*((s32 *) 0x10047C)))(object->model, object->motion, object->blended, object->frame);
+                    ((void (*)(Model0011B338 *, s32, s32, f32))*(s32 *)njCnkEasyDrawShapeMotionSlot)(object->model, object->motion, object->blended, object->frame);
                 }
                 if ((D_00164E98[object->type] > 0.0f) || (object->flags & 0x10)) {
                     DrawViewSet(0);
                 }
             } else {
                 if (object->blended == 0) {
-                    ((void (*)(Model0011B338 *, s32, f32)) (*((s32 *) 0x100488)))(object->model, object->motion, object->frame);
+                    ((void (*)(Model0011B338 *, s32, f32))*(s32 *)njCnkEasyMultiDrawMotionSlot)(object->model, object->motion, object->frame);
                 } else {
-                    ((void (*)(Model0011B338 *, s32, s32, f32)) (*((s32 *) 0x100494)))(object->model, object->motion, object->blended, object->frame);
+                    ((void (*)(Model0011B338 *, s32, s32, f32))*(s32 *)njCnkEasyMultiDrawShapeMotionSlot)(object->model, object->motion, object->blended, object->frame);
                 }
             }
         }
         if (object->flags & 2) {
             func_0012EED0(object);
         }
-        colour[0] = (colour[1] = (colour[2] = (colour[3] = 1.0f)));
-        ((void (*)(f32 *)) (*((s32 *) 0x100980)))(colour);
-        ((void (*)(s32)) (*((s32 *) 0x100594)))(0x100);
+        colour[0] = colour[1] = colour[2] = colour[3] = 1.0f;
+        ((void (*)(f32 *))*(s32 *)njSetConstantMaterialSlot)(colour);
+        ((void (*)(s32))*(s32 *)njControl3DSlot)(0x100);
         func_0011B920(object->type);
     }
-    if (object->after != ((void *) 0)) {
+    if (object->after != NULL) {
         object->after(object);
     }
-    if (object->last != ((void *) 0)) {
+    if (object->last != NULL) {
         object->last(object);
     }
 }
