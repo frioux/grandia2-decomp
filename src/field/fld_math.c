@@ -21,20 +21,13 @@ typedef struct {
 f32 VuVecDot(Vec4 *, Vec4 *);
 f32 InvSqrt(f32);
 
-void VecRotateY(void *arg0, s32 arg1) {
-    f32 temp_f0;
-    f32 temp_f20;
-    f32 temp_f20_2;
-    f32 temp_f21;
-    f32 temp_f21_2;
+/* Turns v about Y (and mirrors z). */
+void VecRotateY(f32 *v, s32 angle) {
+    f32 x = njCos(angle) * v[0] - njSin(angle) * v[2];
+    f32 z = njSin(angle) * v[0] + njCos(angle) * v[2];
 
-    temp_f21 = njCos(arg1);
-    temp_f21_2 = (temp_f21 * (*(f32 *)((u8 *)(arg0) + 0))) - (njSin(arg1) * (*(f32 *)((u8 *)(arg0) + 8)));
-    temp_f20 = njSin(arg1);
-    temp_f0 = njCos(arg1);
-    temp_f20_2 = temp_f20 * (*(f32 *)((u8 *)(arg0) + 0));
-    (*(f32 *)((u8 *)(arg0) + 0)) = temp_f21_2;
-    (*(f32 *)((u8 *)(arg0) + 8)) = (f32) -(temp_f20_2 + (temp_f0 * (*(f32 *)((u8 *)(arg0) + 8))));
+    v[0] = x;
+    v[2] = -z;
 }
 
 /* The heading in degrees from one place to another. */
