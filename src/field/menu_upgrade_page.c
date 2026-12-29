@@ -18,13 +18,6 @@ typedef struct {
     s32 column[3];
 } UpgradeColumns;
 
-/* a record of the skill file, as far as the page reads it */
-typedef struct {
-    u8 unk0[0x17];
-    s8 kind;
-    u8 unk18[0x54];
-} SkillRecord;
-
 typedef struct {
     u16 mark;
     u16 pad;

@@ -10,13 +10,6 @@
 
 #define sysMemcpy (*(void *(**)(void *, void *, s32))memcpySlot)
 
-/* a record of the skill file, as far as the page reads it */
-typedef struct {
-    u8 unk0[0x17];
-    s8 kind;
-    u8 unk18[0x54];
-} SkillRecord;
-
 typedef struct {
     MenuWindow windows[7];
 } SkillPageWindows;
