@@ -1,11 +1,8 @@
-/* Parked: score 170. At the end of the loop over the chunks the disc loads the next header into one register and
-   copies it to the other (as in EnvStageZoneInit). */
 #include "common.h"
 #include "slots.h"
 
 /* Shakes every vertex of a model about where it rests. */
 void ModelVlistJitter(s32 *part, s32 *rest, f32 width, f32 height, f32 depth) {
-    s32 header;
     f32 *to;
     f32 *from;
     f32 offset;
@@ -15,8 +12,11 @@ void ModelVlistJitter(s32 *part, s32 *rest, f32 width, f32 height, f32 depth) {
     f32 r;
     f32 t;
 
-    for (header = *part; (u16)header != 0xFF; header = *part) {
-        switch (header & 0xFFFF) {
+    for (;;) {
+        if ((*part & 0xFFFF) == 0xFF) {
+            break;
+        }
+        switch (*part & 0xFFFF) {
         case 0x29:
         case 0x2A:
             count = ((s16 *)part)[3];
@@ -38,8 +38,7 @@ void ModelVlistJitter(s32 *part, s32 *rest, f32 width, f32 height, f32 depth) {
                 offset = (f32)((s32 (*)(void)) *(s32 *)syRandSlot)() * (1.0f / 32768.0f) * (0.5f - offset) +
                     (f32)((s32 (*)(void)) *(s32 *)syRandSlot)() * (1.0f / 32768.0f) * (-0.5f - offset);
                 *to++ = *from++ + offset * 0.5f * depth;
-                header = *part;
-                switch (header & 0xFFFF) {
+                switch (*part & 0xFFFF) {
                 case 0x29:
                     to += 3;
                     from += 3;
