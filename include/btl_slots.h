@@ -406,8 +406,8 @@ extern unsigned char ShakeOffsetSlot[];
 #define ShakeOffset (*(s32 (**)(s32, f32, f32, f32))ShakeOffsetSlot)
 extern unsigned char FxTraceStartSlot[];
 #define FxTraceStart (*(s32 (**)(s32, s32, s32, s32, s32))FxTraceStartSlot)
-extern unsigned char FxTraceStopAllSlot[];
-#define FxTraceStopAll (*(s32 (**)(s32))FxTraceStopAllSlot)
+extern unsigned char FxTraceStopSlot[];
+#define FxTraceStop (*(s32 (**)(s32))FxTraceStopSlot)
 extern unsigned char FxTrailCreateSlot[];
 #define FxTrailCreate (*(s32 (**)(s32, s32, s32, s32, f32, f32))FxTrailCreateSlot)
 extern unsigned char PointTrailFreeSlot[];

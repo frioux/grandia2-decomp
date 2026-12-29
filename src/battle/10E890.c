@@ -107,7 +107,7 @@ extern void FxFailLabelShow(void);
 extern void FxAfterimageStart(void);
 extern void FxAfterimageStop(void);
 extern void FxTraceStart(void);
-extern void FxTraceStopAll(void);
+extern void FxTraceStop(void);
 extern void FxTraceSetColors(void);
 extern void FxTrailCreate(void);
 extern void PointTrailFree(void);
@@ -278,7 +278,7 @@ void ExportTableInit(void) {
     *calls++ = ModelToggleNodeHidden;
     *calls++ = ShakeOffset;
     *calls++ = FxTraceStart;
-    *calls++ = FxTraceStopAll;
+    *calls++ = FxTraceStop;
     *calls++ = FxTraceSetColors;
     *calls++ = FxTrailCreate;
     *calls++ = PointTrailFree;

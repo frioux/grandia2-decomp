@@ -52,7 +52,7 @@ extern void ChrLadderMotionDelta(Model *model, s32 from, f32 fromArg, f32 toArg,
 extern void *ChrTrailGet(void *trail, s32 back);
 extern void FldObjMoveToDirect(Member *m, void *to, s32 flags, f32 time);
 extern void FldObjMoveVelocityDirect(Member *m, void *to, s32 flags, f32 time);
-extern void FldMoveCmdGlobalAdd31(Vec *position, f32 time);
+extern void FldMoveCmdLightMove(Vec *position, f32 time);
 extern void FldInputLockSet(s32 arg0, s32 arg1);
 extern s32 CamGet(void);
 extern void CamLockSet(s32 arg0, s32 arg1);
@@ -168,7 +168,7 @@ void PartyMemberUpdateModel(Member *m, s32 order) {
                     at.y = model->pos.y + 180.0f;
                     at.z = model->pos.z;
                     CamLockSet(0, 1);
-                    FldMoveCmdGlobalAdd31(&at, 5.0f);
+                    FldMoveCmdLightMove(&at, 5.0f);
                 }
             } else {
                 ObjSetMotionNumberPartyModel(model, 5);
@@ -226,7 +226,7 @@ void PartyMemberUpdateModel(Member *m, s32 order) {
                     at.y += model->pos.y + 180.0f;
                     at.z += model->pos.z;
                     CamLockSet(0, 1);
-                    FldMoveCmdGlobalAdd31(&at, 5.0f);
+                    FldMoveCmdLightMove(&at, 5.0f);
                 }
                 break;
             }

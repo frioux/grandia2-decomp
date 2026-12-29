@@ -57,7 +57,7 @@ extern void BattleFree(void *);
 
 /* Draws the trails: a tube through each one's samples, thinning and fading
    from the newest to the oldest. */
-void FxTrailDraw(void) {
+void PointTrailsDraw(void) {
     Vec00130658 point;
     Vec00130658 ring;
     s32 yaw;

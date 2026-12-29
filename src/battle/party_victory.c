@@ -203,7 +203,7 @@ typedef struct {
 extern Actor btlUnits[];
 extern s32 btlActingUnit;
 extern s32 btlCameraFacingYaw;
-extern void FxTraceStopAll(s32);
+extern void FxTraceStop(s32);
 extern s32 BtlUnitMoveToward(Actor *, ActorVec *, s32, f32, f32);
 extern s32 BtlUnitMoveDir(Actor *, s32, s32, f32);
 extern s32 btlPadPressed;
@@ -255,7 +255,7 @@ void ActionPartyVictoryFollow(Actor *actor) {
             actor->goal = target->position;
             SET_MOTION(actor, data->charge, data->chargeArg, 0.0f);
             actor->fade = 1.0f;
-            FxTraceStopAll(actor->index);
+            FxTraceStop(actor->index);
             actor->time = 0;
             actor->step++;
         }
@@ -306,7 +306,7 @@ void ActionPartyVictory(Actor *actor) {
             SET_MOTION(actor, data->motion, data->motionEvents, 0.0f);
             actor->fade = 1.0f;
             actor->angle = (btlCameraFacingYaw + 0x6000) & 0xFFFF;
-            FxTraceStopAll(actor->index);
+            FxTraceStop(actor->index);
             {
                 Work *made = BattleAlloc(0x14);
 

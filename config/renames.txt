@@ -9180,3 +9180,21 @@ all D_003FF104 _log10fNegInf the constant log10f returns for zero
 field MapWallSlideCylinder MapWallGatherChain MapWallSlide calls it for MAP_WALL_CHAIN walls; files the sides near a place
 field MapWallSlideSegment MapWallGatherCircle MapWallSlide calls it for MAP_WALL_CIRCLE walls; files the circle
 field MapWallAllocCylinder MapWallAllocCircle allocates a MAP_WALL_CIRCLE wall
+battle fxStatusIcons fxStatusIconsFrom1 the array really begins at 0x0016EA98 (D_0016EA98), 12 units of 8 icons, entry 0 unused; this address is entry 1 of unit 0
+battle FxTrailUpdate PointTrailsUpdate takes a sample of each of pointTrails
+battle FxTrailDraw PointTrailsDraw draws all of pointTrails
+battle FxTraceStopAll FxTraceStop ends the traces of the one unit given
+field FldMoveCmdUpdateGlobal1 FldMoveCmdUpdateFade runs MOVE_CMD_FADE commands (screen fade)
+field FldMoveCmdUpdateGlobal2 FldMoveCmdUpdateParty runs MOVE_CMD_PARTY commands
+field FldMoveCmdUpdateGlobal3 FldMoveCmdUpdateLight runs MOVE_CMD_LIGHT commands
+field FldMoveCmdUpdateGlobal4 FldMoveCmdUpdateModel runs MOVE_CMD_MODEL commands (model colour)
+field FldMoveCmdGlobalAdd11 FldMoveCmdFadeColor queues a screen fade colour change
+field FldMoveCmdGlobalAdd12 FldMoveCmdFadeLevel queues a screen fade level change
+field FldMoveCmdGlobalAdd21 FldMoveCmdGuestFlyOff queues party command 1, which calls GuestFlyOffStep
+field FldMoveCmdGlobalAdd22 FldMoveCmdHoldMember party command 2, sets bit 0x1000 of a member for some frames
+field FldMoveCmdGlobalAdd23 FldMoveCmdGatherParty party command 3 gathers the members at the leader
+field FldMoveCmdGlobalAdd24 FldMoveCmdHoldInputDark party command 4 locks input while the fade level is over 0.5
+field FldMoveCmdGlobalAdd31 FldMoveCmdLightMove light command 1 moves to a place
+field FldMoveCmdGlobalAdd32 FldMoveCmdLightPulse light command 2 pulses the colour with a sine
+field FldMoveCmdGlobalAdd41 FldMoveCmdModelFade model command 1 fades intensity
+field FldMoveCmdGlobalAdd42 FldMoveCmdModelGlow model command 2 swings the intensity

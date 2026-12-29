@@ -195,11 +195,11 @@ void BtlMod108Move99Proc(s32 a0) {
             if (BtlMotionEventFind(a0, 3, 0)) {
                 M(s32, a0, 0x54) = 7;
                 FxAfterimageStop(a0);
-                FxTraceStopAll(*(s32 *)a0);
+                FxTraceStop(*(s32 *)a0);
             }
             if (M(f32, a0, 0x38) == M(f32, a0, 0x40)) {
                 FxAfterimageStop(a0);
-                FxTraceStopAll(*(s32 *)a0);
+                FxTraceStop(*(s32 *)a0);
                 M(s32, a0, 0x28) = M(s32, v8, 0x38);
                 M(s32, a0, 0x30) = M(s32, a0, 0x34) = M(s32, v8, 0x70);
                 M(f32, a0, 0x38) = M(f32, a0, 0x40) = 0.0f;

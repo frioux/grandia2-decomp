@@ -5,7 +5,7 @@
 
 extern s32 *fxTraceStrips[16];
 extern void FxTraceStripDraw(s32 *);
-extern void FxTrailDraw(void);
+extern void PointTrailsDraw(void);
 
 #define mSetBlend(a, b) njColorBlendingMode(a, b)
 #define mDrawBegin(a) (*(void (**)(s32))njDrawPolygon3DExStartSlot)(a)
@@ -33,7 +33,7 @@ void FxTraceDraw(void) {
     mSetBlend(0, 8);
     mSetBlend(1, 0xA);
     mDrawBegin(1);
-    FxTrailDraw();
+    PointTrailsDraw();
     mDrawEnd();
     mSetBlend(0, 8);
     mSetBlend(1, 6);

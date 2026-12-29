@@ -167,7 +167,7 @@ void BtlMod107Move93Proc(s32 a0) {
         case 3:
             if (M(f32, a0, 0x38) == M(f32, a0, 0x40)) {
                 CameraStart(1, 64, 0, 0);
-                FxTraceStopAll(*(s32 *)a0);
+                FxTraceStop(*(s32 *)a0);
                 M(s32, a0, 0x28) = M(s32, v8, 0x38);
                 M(s32, a0, 0x30) = M(s32, a0, 0x34) = M(s32, v8, 0x70);
                 M(f32, a0, 0x38) = M(f32, a0, 0x40) = 0.0f;

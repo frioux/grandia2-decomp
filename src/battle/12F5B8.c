@@ -4,7 +4,7 @@ extern void BattleFree(void *);
 extern void FxTraceStripFree(s32);
 extern s32 fxUnitTraces;
 
-void FxTraceStopAll(s32 arg0) {
+void FxTraceStop(s32 arg0) {
     void **temp_s1;
     void *temp_s0;
     temp_s1 = (s32 *) ((arg0 * 4) + ((u8 *) (&fxUnitTraces)));
