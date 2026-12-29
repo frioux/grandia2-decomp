@@ -89,7 +89,7 @@ typedef struct {
     } w;
 } Vertex;
 
-/* a white-out style quad over the whole 640x480 screen */
+/* a black quad over the whole 640x480 screen */
 void DrawScreenBlack(void) {
     Vertex v[4];
 
