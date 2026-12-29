@@ -1,5 +1,18 @@
 /* score 5: the disc compares the width with 0, not with 1. Comparing with a zero (v > 0 through an inline) does that, but
-   then columns gets a3 instead of a2: its priority is just above that of the flag bit, which prefers a2. */
+   then columns gets a3 instead of a2: its priority is just above that of the flag bit, which prefers a2.
+
+   2026-12-29: the disc's sltu operand pinned down: it is the `item->flags & 0x10` andi
+   pseudo (v0), which is dead-but-reused on the else path (it is 0 there).  So the disc
+   compiles something like `*w = ((item->flags & 0x10) < *w) ? *w : columns;` — but every
+   spelling of that (<, >, >=, flag as a variable, assignment inside the arm) expands the
+   cond_expr the jump way: `lw a1,0(s2); daddu v1,columns; sltu v0,v0,a1; movn v1,a1,v0`
+   (score 435) — the *w load misses the destination and a columns copy appears, and
+   columns moves to a3 with a2 left unused.  The disc instead preloads *w into the
+   destination (`lw v1`) and movz-selects a2, the shape this file's `columns < *w` cond
+   (the Max inline) already produces.  levers (1777 on this base, 2070 from the 435
+   spelling) and permute (3 min) improve neither.  What is still missing is a source whose
+   compare operand is the andi pseudo while the select keeps the load-into-destination
+   shape with columns in a2. */
 #include "common.h"
 
 typedef struct  {
