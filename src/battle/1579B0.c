@@ -13,9 +13,9 @@ extern void BtlUnitChangeHp(Actor *, s32, s32);
 extern void ShakeOffset(Actor *, f32, f32, f32);
 extern void BtlHudComboPopupAdd(s32);
 
-/* A party member knocked down: fall, lie, and get up unless out of it. */
+/* An enemy knocked down: fall, lie, and get up unless out of it. */
 void BtlEnemyStateHit(Actor *actor) {
-    MemberData *data = actor->data;
+    EnemyData *data = actor->data;
 
     switch (actor->state) {
     case 0:

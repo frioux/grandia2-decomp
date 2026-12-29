@@ -95,7 +95,7 @@ typedef struct Actor {
     s32 unk250;
 } Actor;
 
-/* a party member's skill */
+/* an enemy's skill */
 typedef struct {
     u8 unk0[0x12];
     s16 cost;               /* +0x12: of Actor.points */
@@ -113,25 +113,25 @@ typedef struct {
     u8 unk34[8];
 } Skill;
 
-/* `data` of a party member: its motions are stand, run, call, act, end */
+/* `data` of an enemy (unit 4 and up): its motions are stand, run, call, act, end */
 typedef struct {
-    s32 character;
+    s32 kind;
     u8 unk4[0x24];
     Motion *motions[5];     /* +0x28 */
     Motion *shapes[5];
     void *events[5];        /* +0x50 */
     u8 unk64[0x78];
     Skill skills[1];        /* +0xDC */
-} MemberData;
+} EnemyData;
 
-/* `data` of an enemy */
+/* `data` of a party member (units 0 to 3) */
 typedef struct {
-    s32 kind;
+    s32 character;          /* 1 and up */
     u8 unk4[0xC];
     s32 level;              /* +0x10 */
     u8 unk14[0x24];
     Motion *motions[14];    /* +0x38 */
     void *events[14];       /* +0x70 */
-} EnemyData;
+} MemberData;
 
 #endif

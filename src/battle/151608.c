@@ -56,7 +56,7 @@ extern void VoicePlayStored(void);
 extern void IpPanelSetMode(s32, s32, s32);
 
 void BtlChrStateKo(Actor *actor) {
-    EnemyData *data = actor->data;
+    MemberData *data = actor->data;
     Effect *effect;
     Actor *unit;
     s32 i;
@@ -86,7 +86,7 @@ void BtlChrStateKo(Actor *actor) {
                 }
                 btlPendingFocusUnit = -1;
             }
-            SePlay(btlCharacterCries[data->kind - 1] + 0xA, &actor->position);
+            SePlay(btlCharacterCries[data->character - 1] + 0xA, &actor->position);
             actor->time = 0;
             actor->step++;
         case 1:
@@ -127,7 +127,7 @@ void BtlChrStateKo(Actor *actor) {
             actor->time = 0;
             effect = (Effect *)((u8 *)gItems + gItems[actor->item].effect);
             if (effect->type == 0x78) {
-                EnemyData *own = actor->data;
+                MemberData *own = actor->data;
 
                 actor->item = 0;
                 ActorCalcPartySheet(actor, &actor->name, own->level);
@@ -181,8 +181,8 @@ void BtlChrStateKo(Actor *actor) {
             actor->nextEvents = NULL;
             BtlMotionSetTime(actor, BtlMotionKeyTime(actor, 2, 0));
             actor->speed = 0.0f;
-            BtlUnitPartDispSet(actor, D_0016B920[data->kind - 1][0], 0);
-            BtlUnitPartDispSet(actor, D_0016B920[data->kind - 1][1], 1);
+            BtlUnitPartDispSet(actor, D_0016B920[data->character - 1][0], 0);
+            BtlUnitPartDispSet(actor, D_0016B920[data->character - 1][1], 1);
             actor->step++;
         }
         break;
@@ -192,7 +192,7 @@ void BtlChrStateKo(Actor *actor) {
             case 0:
                 MusicPlayStream(0x298);
                 CameraStart(0, 0, actor, BtlCamProcGameOver);
-                VoicePlayStream(data->kind + 0x690);
+                VoicePlayStream(data->character + 0x690);
                 IpPanelSetMode(4, 0x12, 1);
                 IpGaugeSetShown(0);
                 actor->time = 0;

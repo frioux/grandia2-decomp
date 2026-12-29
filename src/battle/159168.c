@@ -23,10 +23,10 @@ extern void BtlUnitSetState(Actor *, s32);
 extern void BtlSchedActFinish(s32);
 extern void SoundSetVolume(s32, s32, s32);
 
-/* Runs a party member's skill: load its motion, start the effect, play it. */
+/* Runs an enemy's skill: load its motion, start the effect, play it. */
 void ActionEnemyCastMove(Actor *actor) {
     Work *work = actor->work;
-    MemberData *data = actor->data;
+    EnemyData *data = actor->data;
     Actor *target = &btlUnits[actor->target];
 
     switch (actor->state) {

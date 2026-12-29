@@ -22,9 +22,9 @@ extern void BtlHitResolve(Actor *, Actor *, s32);
 extern void BtlFindOpenSpots(Point *, s32);
 extern void BtlUnitSetState(Actor *, s32);
 
-/* A party member's skill used at close range: run up, strike, step back. */
+/* An enemy's skill used at close range: run up, strike, step back. */
 void ActionEnemyMeleeMove(Actor *actor) {
-    MemberData *data = actor->data;
+    EnemyData *data = actor->data;
     Actor *target = &btlUnits[actor->target];
     Point point;
 
