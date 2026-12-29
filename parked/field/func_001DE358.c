@@ -28,7 +28,7 @@ Obj *ChrTenantGetChecked(s32);
 Chr *PartyMemberGet(s32);
 s32 MapCollPushCircle(f32 *, VuVec3 *, VuVec3 *, f32, f32);
 
-s32 func_001DE358(VuVec3 *v, VuVec3 *pos, f32 r) {
+s32 MapCollSlideChrs(VuVec3 *v, VuVec3 *pos, f32 r) {
     s32 n;
     s32 i;
     s32 hit;

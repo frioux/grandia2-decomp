@@ -4,5 +4,7 @@
   {"name": "All seven files rebuild byte-identical from disassembly", "done": true},
   {"name": "Compiler proven: first game functions matched in C", "done": true},
   {"name": "Decompile tooling: function check, m2c drafts, progress report", "done": true},
+  {"name": "Battle modules: every function matched", "done": true},
+  {"name": "Title, movie, ending and logo programs matched (all but their start-up code)", "done": true},
   {"name": "Decompiling game functions", "done": false}
 ]

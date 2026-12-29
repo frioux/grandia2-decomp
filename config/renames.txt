@@ -7495,3 +7495,10 @@ field SaveWordToVar SaveGoldToVar copies save +4, the gold, to script variable 0
 field SaveCountTest SaveItemTest tests save +0x24, the item counts of the debug item page
 field SaveCountAdd SaveItemAdd adds one of an item, to 99
 field SaveCountRemove SaveItemRemove removes one of an item
+field func_001DE358 MapCollSlideChrs slides a move along the 40-unit circles of the checked tenants and the first party member, by MapCollPushCircle
+field func_001DE580 MapCollSlideHtas slides a move along the areas of the collision list by MapHtaHitArea, returns the last one that is floor
+field func_001DD7A8 MapCollMove runs the walls, borders, areas and polygons over a move and returns the ground's height
+field func_001F8B28 FieldMemLayoutInit gives each field work area its place, one after the other rounded up to 32 bytes
+field func_001FFF00 MdlFileLoadTracks reads the motion tracks and their lines from the chunks of a model file
+field func_00200348 MdlFileLoadTables reads one map's models from chunks into the tables they belong to
+field func_001F6340 FldTreasureSwitchTick blinks the switches the leader is near and turns off those an area owns

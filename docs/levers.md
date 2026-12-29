@@ -181,7 +181,6 @@ address" or "keeps its tests apart":
 | a run of float stores of the same few constants in another order | chain the pairs across the two arrays: `to[0] = from[0] = 320.0f;` |
 | a loop counter and an index into the same array in two registers | two variables, `for (i = 0, k = 0; ...; i++, k++)` |
 
-
 ### By hand in 0x1B0000-0x1C5698
 
 | Difference | What closed it |
@@ -237,6 +236,30 @@ write the C that has the property; most of them are ordinary source.
 | two `lui` in the other order | neighbouring "scalars" that are elements of one array |
 | an argument's sum added in another order | the grouping: `width + (32 - rest)` against `width + 32 - rest` |
 | a string or small table among the file's strings that ours lacks | a `const char name[] = STR_XXXXXXXX;` at file scope, or a local array with an initialiser; then `decomp.py rodata` |
+
+The same from the field program (0x1D8F40-0x204A00), mostly a shape of source
+the drafts do not suggest:
+
+| Difference | What closed it |
+| --- | --- |
+| a tag or state in a register at the top of a loop, copied there on both ways in, and loaded again wherever the pointer moved | no variable: the source reads `c->tag` at every test, and the compiler keeps the value itself. A `tag` variable adds a copy |
+| stores and loads that keep the order of the source, a field loaded again after an unrelated store | the member is a union's (a vector that is also `x, y, z`, a box that is also corners): it may alias everything. Loads that move above such stores belong to a store through a plain `f32 *` |
+| pairs copied as load, load, store, store | source and destination fields have different pointer types (`u8 *` and `void *`), so the second load may pass the first store |
+| the whole loop's constants in other saved registers, a constant hoisted or not (score in the thousands) | how the loop is left: `break` against `return` in the middle of it. Then the number of uses: `kind == 3 \|\| kind == 2 \|\| kind == 4` folds into a range test, a chain of `if (kind == 3) break;` does not |
+| an epilogue's `ld ra` missing from the slots of the branches to it | the function is declared with a result it never returns. The caller's side of it: a value right after the call is in v1, not v0 |
+| `addu` of index and base in the other order (`index * size + base`) | no pointer to the element: `table->items[index].state` at each use |
+| stores that stay in front of a statement they could be mixed with | they are written at the end of both arms of the `if` before it; the arms' ends are merged only after scheduling. The same for `*name = digit + 'A' - 10; else *name = digit + '0';` |
+| nothing left but a dead `andi`, or a value allocated too late | a whole block written in both arms of an `if`: the copies are merged after allocation and leave the test, and they count twice for the allocator |
+| `daddu v0,s5` and then `0(v0)`, `addiu v0,4`, `0(v0)`, `4(v0)` | a vector copy through two scratch pointers shared by the whole function: `q = v; p = &at.x; *p++ = *q++; *p++ = *q++; *p = *q;`. An unused component is still stepped over |
+| float registers that agree in block after block | one `x, y, z` for the whole function, loaded first, then changed (`x = p->x; x -= cx;`) |
+| an argument register set that the callee does not seem to read, or a value left in a3 | look the callee up: a parameter is missing from the prototype, or a3 is only the next free register |
+| the address of a global loaded before the call whose result goes there | the call's type is not the global's: the conversion evaluates the left side first |
+| a clamp or an early result with the registers swapped | assign the parameter (`if (n > 0x20) { n = 0x20; }`), return early, and give counters their zero at the declaration even when a loop sets them again |
+| `addiu` and a store at 0 where ours folds the offset; everything in v0 | a running value: `work = base; work += SIZE; global = work;` and `return work;` |
+| `sw zero` where a load is scheduled too early | the field is an `f32` cleared with `0.0f`: another alias set |
+| a sum's loads in a strange tree | the flat sum: the compiler rebalances long ones itself |
+| the same expression computed twice, one float register for all | a macro with a shared variable, not an inline function |
+| scores that no rewrite moves | the pragmas (`#pragma cc 991111-01`, `oldas`, `nosched`), tried again after each real improvement: one that helped a bad draft can be what keeps a good one from matching |
 
 ### The small overlays' last functions (title, movie, ending, copylogo)
 

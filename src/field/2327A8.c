@@ -3,7 +3,7 @@
 extern void MtxSinCos(s32, f32 *, f32 *);
 extern f32 InvSqrt(f32);
 
-void AnglesToVec(f32 *out, s32 angle, s32 heading) {
+s32 AnglesToVec(f32 *out, s32 angle, s32 heading) {
     f32 sinA;
     f32 cosA;
     f32 sinB;

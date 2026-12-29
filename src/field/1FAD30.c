@@ -19,7 +19,7 @@ void LightOffState(FieldLight *light) {
     light->flags &= ~1;
 }
 
-void FieldBattleParamsAlloc(void) {
+s32 FieldBattleParamsAlloc(void) {
     gBattleDataBuffer = 0;
-    gBattleParams = FieldStaticAlloc32(0x228);
+    return gBattleParams = FieldStaticAlloc32(0x228);
 }

@@ -1,6 +1,6 @@
 #include "common.h"
 
-extern void func_00200348(s32, s32, s32, s32);
+extern void MdlFileLoadTables(s32, s32, s32, s32);
 extern void MdlPoolSelect(s32 *);
 extern s32 gFieldTenantKeptFile;
 extern s32 gFieldObjKeptFile;
@@ -23,12 +23,12 @@ void func_002002A0(s32 arg0) {
     if (temp_s1 != 0) {
         temp_s0 = gFieldTenantKeptFileSize;
         MdlPoolSelect(&gFieldMapModelPool);
-        func_00200348(arg0, temp_s1, temp_s0, 1);
+        MdlFileLoadTables(arg0, temp_s1, temp_s0, 1);
     }
     temp_s1_2 = (temp_s1 = gFieldObjKeptFile);
     if (temp_s1_2 != 0) {
         temp_s0_2 = gFieldObjKeptFileSize;
         MdlPoolSelect(&gFldModelPool);
-        func_00200348(arg0, temp_s1_2, temp_s0_2, 0);
+        MdlFileLoadTables(arg0, temp_s1_2, temp_s0_2, 0);
     }
 }

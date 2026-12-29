@@ -3,25 +3,17 @@
 
 void OccsStopLoop(s16 index) {
     if (index >= 0 && index < occsTable->count) {
-        /* matching quirk: the order of the address's operands */
-        OccsEntry *script =
-            (OccsEntry *)(index * sizeof(OccsEntry) + (u32)occsTable->items);
-
-        if (script->flags & 0x10) {
-            script->flags |= 0x20;
+        if (occsTable->items[index].flags & 0x10) {
+            occsTable->items[index].flags |= 0x20;
         }
     }
 }
 
 void OccsSleep(s16 index) {
     if (index >= 0 && index < occsTable->count) {
-        /* matching quirk: the order of the address's operands */
-        OccsEntry *script =
-            (OccsEntry *)(index * sizeof(OccsEntry) + (u32)occsTable->items);
-
-        if (script->flags & 0x10) {
-            script->state = 0;
-            script->flags &= ~0x10;
+        if (occsTable->items[index].flags & 0x10) {
+            occsTable->items[index].flags &= ~0x10;
+            occsTable->items[index].state = 0;
         }
     }
 }

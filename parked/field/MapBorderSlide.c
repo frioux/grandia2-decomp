@@ -1,4 +1,5 @@
-/* score 240. Two saved registers are exchanged. */
+/* score 230. The disc keeps the first 0.0f in $f1 and copies it (some variable that is
+ * also the loop's lastz * z), and has the walls' offset in $s3, pos in $s4. */
 #include "common.h"
 
 typedef struct VuVec3 {
@@ -28,6 +29,7 @@ s32 MapBorderSlide(VuVec3 *v, VuVec3 *pos, f32 r) {
     s32 backs;
     s32 i;
     s32 hit;
+    f32 x, z;
     f32 lastx;
     f32 lastz;
     n = mapBorderHitList->count;
@@ -36,7 +38,7 @@ s32 MapBorderSlide(VuVec3 *v, VuVec3 *pos, f32 r) {
     }
     hits = 0;
     backs = 0;
-    lastz = (lastx = 0.0f);
+    lastz = lastx = z = 0.0f;
     for (i = 0; i < n; i++) {
         Wall *w = &mapBorderHitList->walls[i];
         switch (w->kind) {
@@ -49,16 +51,16 @@ s32 MapBorderSlide(VuVec3 *v, VuVec3 *pos, f32 r) {
         }
         if (hit) {
             hits++;
-            if (0.0f < ((lastx * v->x) + (lastz * v->z))) {
+            x = v->x;
+            z = v->z;
+            if (0.0f < lastx * x + lastz * z) {
                 backs++;
             }
-            lastx = v->x;
-            lastz = v->z;
+            lastx = x;
+            lastz = z;
         }
     }
-    do {
-    }
-    while (0);
+
     hit = 0;
     if (hits > 0) {
         mapPolyHitFlags |= 2;

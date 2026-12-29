@@ -19,7 +19,7 @@ void *FieldHeapAlloc(s32 size);
 void *FieldReadData(s32 read);
 s32 FieldReadFree(s32 read);
 s32 FieldReadSectors(s32 read);
-s32 FieldReadStart(s32 partition, s32 file, void *(*alloc)(s32));
+u8 FieldReadStart(s32 partition, s32 file, void *(*alloc)(s32));
 s32 FieldReadState(s32 read);
 void MenuFreeTextures(s32);
 void MenuLoadFaceTextures(s32);
@@ -51,7 +51,8 @@ s32 MenuLoadResources(u8 which) {
         while (which != table.id[i]) {
             i++;
         }
-        gMenuReadRequests = FieldReadStart(0xA2, i, FieldHeapAlloc);
+        read = FieldReadStart(0xA2, i, FieldHeapAlloc);
+        gMenuReadRequests = read;
         gMenuLoadStep++;
         break;
     case 1:
