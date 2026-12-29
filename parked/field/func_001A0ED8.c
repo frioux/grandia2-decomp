@@ -15,7 +15,7 @@ extern u16 D_00237292;
 extern s32 D_002467EC;
 extern u16 *D_002467F0;
 
-void func_001A0ED8(s32 code, s32 pitch, s32 x, s32 y) {
+void TextBlitGlyph(s32 code, s32 pitch, s32 x, s32 y) {
     u16 c = code;
     s32 total;
     s32 width;

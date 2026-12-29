@@ -101,13 +101,13 @@ void func_00218468(void) {
     ((u8 *) D_0024945C[0])[0x53] = 1;
     D_0024945C[0][0] = 7;
     do {
-        (*((s32 (**)(s32)) func_00257580Slot))(4);
+        (*((s32 (**)(s32)) njCnkSetEasyMultiLightSlot))(4);
     }
     while (0);
-    func_00257968(4);
+    njCnkSetSimpleMultiLight(4);
     func_0025DC70();
-    func_0025DD90(4);
-    func_0025DD20(1);
+    njCnkSetGaMultiLightNum(4);
+    njCnkSetGaMultiExtraColorSwitch(1);
     func_0025E0B8(0);
     func_0025E018(1.0f, 1.0f, 1.0f);
     func_0025DD60(0);

@@ -54,12 +54,12 @@ extern s16 D_0023B382;
 extern f32 D_0023B7D8[];
 extern f32 D_0023B818[];
 extern void func_002002A0(s32);
-extern S22DA78Actor *func_0020D248(s32);
+extern S22DA78Actor *PartyGetMemberById(s32);
 extern S22DA78Object *ChrTenantFindById(s32);
-extern S22DA78Actor *func_001CEE38(s32);
-extern void func_0022BE78(S22DA78Model *, s32);
+extern S22DA78Actor *PartyMemberGet(s32);
+extern void ChrObjSetMotionNumberMiniGame(S22DA78Model *, s32);
 extern void func_0022C058(S22DA78Model *, s32, s32);
-extern void func_0022BE88(S22DA78Model *, f32);
+extern void ChrObjSetMotionFrameMiniGame(S22DA78Model *, f32);
 
 void func_0022DA78(void) {
     f32 *from;
@@ -86,21 +86,21 @@ void func_0022DA78(void) {
     ((s16 *)&D_00249810)[1] = 0;
     func_002002A0(1);
     zero = 0.0f;
-    actor = func_0020D248(1);
+    actor = PartyGetMemberById(1);
     D_00249868 = actor;
     actor->flags |= 0x40;
-    func_0022BE78(actor->model, 0x81);
+    ChrObjSetMotionNumberMiniGame(actor->model, 0x81);
     func_0022C058(D_00249868->model, 0x400, 1);
     func_0022C058(D_00249868->model, 0x1000, 0);
-    func_0022BE88(D_00249868->model, zero);
-    D_00249870 = func_0020D248(2);
+    ChrObjSetMotionFrameMiniGame(D_00249868->model, zero);
+    D_00249870 = PartyGetMemberById(2);
     object = ChrTenantFindById(0x65);
     D_0024986C = object;
     object->flags |= 0x40;
-    func_0022BE78(object->model, 0x81);
+    ChrObjSetMotionNumberMiniGame(object->model, 0x81);
     func_0022C058(D_0024986C->model, 0x400, 1);
     func_0022C058(D_0024986C->model, 0x1000, 0);
-    func_0022BE88(D_0024986C->model, zero);
+    ChrObjSetMotionFrameMiniGame(D_0024986C->model, zero);
     from = &D_00249868->model->x;
     to = &D_0024986C->model->x;
     for (i = 0; i < 3; i++) {
@@ -111,7 +111,7 @@ void func_0022DA78(void) {
     D_00249804 = D_0024986C->angle;
     if (D_0023B382 != 0) {
         for (i = 1; i < 4; i++) {
-            actor = func_001CEE38(i);
+            actor = PartyMemberGet(i);
             if (actor != 0) {
                 actor->flags ^= 1;
             }
@@ -134,7 +134,7 @@ void func_0022DA78(void) {
         model->x = -190.0f;
         model->y = 0.0f;
     }
-    actor = func_0020D248(9);
+    actor = PartyGetMemberById(9);
     if (actor != 0) {
         actor->flags &= 0xFFFE;
     }

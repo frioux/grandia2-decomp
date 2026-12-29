@@ -1,6 +1,6 @@
 #include "common.h"
 
-void func_001E7800(void *arg0, s32 arg1, s32 arg2) {
+void ChrObjSetFlagsOccOp(void *arg0, s32 arg1, s32 arg2) {
     if (arg2 != 0) {
         *((u16 *) (((u8 *) arg0) + 0x32)) = (u16) ((*((u16 *) (((u8 *) arg0) + 0x32))) | arg1);
         return;
@@ -8,7 +8,7 @@ void func_001E7800(void *arg0, s32 arg1, s32 arg2) {
     *((u16 *) (((u8 *) arg0) + 0x32)) = (u16) ((*((u16 *) (((u8 *) arg0) + 0x32))) & (~arg1));
 }
 
-void func_001E7828(void *arg0, s32 arg1, s32 arg2) {
+void ChrObjSetFlags2OccOp(void *arg0, s32 arg1, s32 arg2) {
     if (arg2 != 0) {
         *((u16 *) (((u8 *) arg0) + 0x38)) = (u16) ((*((u16 *) (((u8 *) arg0) + 0x38))) | arg1);
         return;
@@ -16,7 +16,7 @@ void func_001E7828(void *arg0, s32 arg1, s32 arg2) {
     *((u16 *) (((u8 *) arg0) + 0x38)) = (u16) ((*((u16 *) (((u8 *) arg0) + 0x38))) & (~arg1));
 }
 
-void func_001E7850(void *arg0, void *arg1) {
+void EvtAreaSetPosOccOp(void *arg0, void *arg1) {
     f32 temp_f0;
     f32 temp_f1;
     f32 temp_f2;

@@ -37,7 +37,7 @@ void func_014220C8(s32 a0) {
         M(f32, M(s32, v4, 0x8), 0x10) = M(f32, v20, 0x8);
         M(s32, M(s32, v4, 0x8), 0x18) = ((s32)((((f32)(syRand())) / 32768.0f) * 65536.0f));
         njCnkSetEasyMultiAmbient(1.0f, 1.0f, 1.0f);
-        func_00257580(0);
+        njCnkSetEasyMultiLight(0);
         njCnkSetEasyMultiLightMatrices();
         njCnkEasyMultiDrawObject(M(s32, v4, 0x8));
     }

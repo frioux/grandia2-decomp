@@ -12,10 +12,10 @@ void func_015E1210(s32 a0, s32 a1, s32 a2, s32 a3) {
     v14 = M(s32, v10, 0x14);
     if (a1 < 21) {
         if (a1 >= 11) {
-            func_00256B38(a0, 0, (((f32)(a1 - 10)) / 1e+01f), 1.0f, 1.0f, 1.0f);
-            func_00256B38(a0, 1, (((f32)(a1 - 10)) / 1e+01f), 1.0f, 1.0f, 1.0f);
-            func_00256B38(a0, 2, (((f32)(a1 - 10)) / 1e+01f), 1.0f, 1.0f, 1.0f);
-            func_00256B38(a0, 3, (((f32)(a1 - 10)) / 1e+01f), 1.0f, 1.0f, 1.0f);
+            movSetVertexColor(a0, 0, (((f32)(a1 - 10)) / 1e+01f), 1.0f, 1.0f, 1.0f);
+            movSetVertexColor(a0, 1, (((f32)(a1 - 10)) / 1e+01f), 1.0f, 1.0f, 1.0f);
+            movSetVertexColor(a0, 2, (((f32)(a1 - 10)) / 1e+01f), 1.0f, 1.0f, 1.0f);
+            movSetVertexColor(a0, 3, (((f32)(a1 - 10)) / 1e+01f), 1.0f, 1.0f, 1.0f);
         }
     } else if (a1 == 101) {
         M(s32, v14, 0x1c)++;

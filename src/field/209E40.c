@@ -20,10 +20,10 @@ typedef struct {
     Arena arena;
 } Context;
 
-extern Context *D_0023A878;
+extern Context *gMdlPool;
 
 u32 func_00209E40(s32 count) {
-    Context *context = D_0023A878;
+    Context *context = gMdlPool;
     u32 block = context->bumpTop;
     u32 next = block + count * 4;
 
@@ -42,7 +42,7 @@ u32 *func_00209E78(s32 count) {
     s32 i;
 
     count++;
-    context = D_0023A878;
+    context = gMdlPool;
     words = count * 4;
     block = (u32 *) context->wordTop;
     next = (u32) block + count * 16;

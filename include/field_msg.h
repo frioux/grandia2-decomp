@@ -151,13 +151,40 @@ typedef struct {
     s32 unk4;
 } SndStatus;
 
-/* The sound driver, through the main executable's table at 0x102200. */
-#define sdPrepare (*(s32 (**)(void *))sdPrepare_3Slot)
+/* The sound driver, through the main executable's table at 0x102200. The tables
+ * are words, not function pointers: read as such, an entry is loaded after the
+ * words of the request before the call are stored. */
+#define sdPrepare ((s32 (*)(void *))*(s32 *)sdPrepare_3Slot)
+#define sdGetStatusFn ((s32 (*)(s32, SdStatus *))*(s32 *)sdGetStatusSlot)
+#define sdPlayFn ((s32 (*)(void *))*(s32 *)sdPlaySlot)
+#define sdStopFn ((void (*)(s32))*(s32 *)sdStopSlot)
+
+/* A bank of sound effects in memory, for the driver to copy. */
+typedef struct {
+    s32 unk0;
+    s32 bank;    /* its number, the bank's first half word */
+    s32 address;
+    s32 unkC;
+} SndBankRequest;
+
+#define sdLoadBankFn ((void (*)(SndBankRequest *))*(s32 *)sdLoadBankSlot)
+#define sdLoadBankEnd ((void (*)(void))*(s32 *)sdFlushSlot)
+
+static inline void SndSendBank(s16 *bank) {
+    SndBankRequest r;
+
+    r.bank = *bank;
+    r.unk0 = 0;
+    r.address = (s32)bank;
+    r.unkC = 0;
+    sdLoadBankFn(&r);
+    sdLoadBankEnd();
+}
 
 /* The C library, through the table at 0x101900. */
-#define sysSprintf (*(s32 (**)(char *, char *, ...))sprintfSlot)
-#define sysMemset (*(void *(**)(void *, s32, s32))memsetSlot)
-#define sysMemcpy (*(void *(**)(void *, void *, s32))memcpySlot)
+#define sysSprintf ((s32 (*)(char *, char *, ...))*(s32 *)sprintfSlot)
+#define sysMemset ((void *(*)(void *, s32, s32))*(s32 *)memsetSlot)
+#define sysMemcpy ((void *(*)(void *, void *, s32))*(s32 *)memcpySlot)
 
 #define PAD_B 0x02
 #define PAD_A 0x04
@@ -169,11 +196,11 @@ extern MsgWindow gMsgWindow;
 extern MsgChannel D_00236D28[MSG_CHANNELS];
 
 extern MsgBox D_00236CD0[2];
-extern MsgPortrait D_00236D10[MSG_PORTRAITS];
+extern MsgPortrait gMsgPortraits[MSG_PORTRAITS];
 
 #define gMsg gMsgState
 #define gBoxes D_00236CD0
-#define gPortraits D_00236D10
+#define gPortraits gMsgPortraits
 #define gWin gMsgWindow
 #define gChannels D_00236D28
 

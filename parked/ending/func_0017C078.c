@@ -62,9 +62,9 @@ extern f32 D_0017FBB0;
 extern f32 D_0017FBB4;
 extern s32 D_0017FBB8;
 extern Work183BC8 endingSndManager;
-extern s32 func_0017BB80();
+extern s32 SoundAllocSlot();
 extern void func_0017C898(s32, s32, s32);
-extern s32 func_0017CEE0(void);
+extern s32 SoundGetStreamSlot(void);
 extern void MtxTransformFull(f32 *, f32 *);
 
 #define STATUS (*(s32 (**)(s32, Status183BC8 *))sdGetStatusSlot)
@@ -108,7 +108,7 @@ void func_0017C078(void) {
         if (voice->state == 0) {
             handle = voice->handle;
             if (handle == -1) {
-                handle = func_0017BB80(handle);
+                handle = SoundAllocSlot(handle);
                 voice->handle = handle;
             }
             request.handle = handle;
@@ -187,12 +187,12 @@ void func_0017C078(void) {
     }
     __asm__ volatile("li %0, 1" : "=r"(off));
     if (!off && D_0017FBB8 == 0) {
-        handle = func_0017CEE0();
+        handle = SoundGetStreamSlot();
         STATUS(handle, &query);
         *(s32 *)0x18F108 = (query.position >> 8) - 1;
         func_0017C898(handle, 0xE6, 0xF5);
     } else if (D_0017FBB8 == 1) {
-        func_0017C898(func_0017CEE0(), *(s32 *)0x18F108, 0xF5);
+        func_0017C898(SoundGetStreamSlot(), *(s32 *)0x18F108, 0xF5);
     }
     D_0017FBB8 = 0;
 }

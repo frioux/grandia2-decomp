@@ -1,22 +1,22 @@
 #include "common.h"
 /* G: 8 */
 
-extern s32 D_004018E0;
+extern s32 sndBankLoadStep;
 extern void iopUpdate();
-extern void func_00279E00();
-extern void func_0027B068();
+extern void iopBusyWait();
+extern void sdPumpBankLoad();
 
 s32 sdLoading(void) {
-    return D_004018E0;
+    return sndBankLoadStep;
 }
 
 void sdFlush(void) {
-    if (D_004018E0 != 0) {
+    if (sndBankLoadStep != 0) {
         do {
             iopUpdate();
-            func_0027B068();
-            func_00279E00();
-        } while (D_004018E0 != 0);
+            sdPumpBankLoad();
+            iopBusyWait();
+        } while (sndBankLoadStep != 0);
     }
 }
 
@@ -43,16 +43,16 @@ typedef struct {
 } SdStreamChannel;
 
 extern SdStreamChannel sndStrmSlots[];
-extern s32 D_003F4400[];  /* fade step by rate */
-extern s32 D_003F4800[];  /* fade factor by rate */
+extern s32 sndFadeInStep[];  /* fade step by rate */
+extern s32 sndFadeOutRate[];  /* fade factor by rate */
 extern s32 sndSeVoiceTimer[24];
 extern s8 sndSeVoiceState[24];
 extern SdHandle sdHandles[64];
 extern SdIopStatus *sndIopStatus;
 extern s8 sndPaused;     /* paused */
-extern s32 D_004018AC;    /* driver running */
+extern s32 sndInitDone;    /* driver running */
 extern s32 iopCommand(s32, s32, s32, s32);
-extern void func_0027B068(void);
+extern void sdPumpBankLoad(void);
 extern s32 sdRelease(SdHandle *h);
 extern s32 sdSendVolume(SdHandle *h, s32 gain);
 
@@ -65,10 +65,10 @@ void sdTick(void) {
     s32 i;
 
     h = sdHandles;
-    if (D_004018AC == 0) {
+    if (sndInitDone == 0) {
         return;
     }
-    func_0027B068();
+    sdPumpBankLoad();
     if (sndPaused != 0) {
         return;
     }
@@ -109,8 +109,8 @@ void sdTick(void) {
         if (h->state != 0) {
             gain = h->gain;
             if (gain < h->target) {
-                gain += D_003F4400[h->fadeIndex];
-                gain += D_003F4400[h->fadeIndex];
+                gain += sndFadeInStep[h->fadeIndex];
+                gain += sndFadeInStep[h->fadeIndex];
                 if (gain > h->target) {
                     gain = h->target;
                 }
@@ -119,7 +119,7 @@ void sdTick(void) {
                 }
             }
             if (h->gain > h->target) {
-                gain = gain * D_003F4800[h->fadeIndex] / 10000 * D_003F4800[h->fadeIndex] / 10000;
+                gain = gain * sndFadeOutRate[h->fadeIndex] / 10000 * sndFadeOutRate[h->fadeIndex] / 10000;
                 if (gain < h->target) {
                     gain = h->target;
                 }

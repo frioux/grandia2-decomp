@@ -18,7 +18,7 @@ typedef struct {
 
 extern S234278 *func_00209FA8(void);
 extern S234278Entry *func_00209F68(s32);
-extern S234278Tex *func_00234328(s32);
+extern S234278Tex *TexEntryFindOrFree(s32);
 
 S234278 *func_00234278(s32 *arg0) {
     s32 n = arg0[0];
@@ -30,7 +30,7 @@ S234278 *func_00234278(s32 *arg0) {
     set->count = n;
     set->entries = entries;
     for (i = 0; i < n; i++) {
-        tex = func_00234328(arg0[i + 1]);
+        tex = TexEntryFindOrFree(arg0[i + 1]);
         entries[i].tex = tex;
         tex->refs++;
     }

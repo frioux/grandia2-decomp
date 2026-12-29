@@ -49,13 +49,13 @@ void func_00178FA8(void);
 void func_001796F8(void);
 void func_001797E0(void);
 void func_0017BEB0(Sound17FA98 *);
-s32 func_0017C640(s32);
+s32 SoundPlayOnce(s32);
 void func_0017D1D0(Fade17FAB0 *);
 
 void func_00178740(void) {
     s32 voice;
     f32 scale;
-    switch (func_0025EF30()) {
+    switch (syCblCheckBroadcast()) {
         case 1:
             scale = 1.0f;
             voice = 1;
@@ -70,15 +70,15 @@ void func_00178740(void) {
             voice = 0x3A;
             break;
     }
-    func_00257068(voice, 0, (s32) scale);
+    njChangeSystem(voice, 0, (s32) scale);
     (*((void (**)(s32, s32)) func_002510C0_4Slot))(0xF, 6);
     njSetBackColor(0, 0, 0);
     njInitVertexBuffer(0x27100, 0, 0x27100, 0, 0);
     func_0025F2C8(&D_0017FA6C, &D_0017FA70);
-    D_0017FA74 = func_00256D48(0);
-    D_0017FA7C = func_00256D48(2);
-    D_0017FA78 = func_00256D48(1);
-    func_00259598(0, 0, 0);
+    D_0017FA74 = njCalcTexture(0);
+    D_0017FA7C = njCalcTexture(2);
+    D_0017FA78 = njCalcTexture(1);
+    njInitPrint(0, 0, 0);
     (*((void (**)(s32)) njPrintSizeSlot))(0x10);
     (*((void (**)(s32)) njPrintColorSlot))(D_0017FA08);
     D_0017FAC8 = (*((s32 *(**)(s32)) memAllocSlot))(0x5000);
@@ -97,7 +97,7 @@ void func_00178740(void) {
     D_0017FA98.unk10 = -1;
     D_0017FA98.unk4 = -1;
     func_0017BEB0(&D_0017FA98);
-    D_0017FA98.unk0 = func_0017C640(0x6C1);
+    D_0017FA98.unk0 = SoundPlayOnce(0x6C1);
     func_00178FA8();
     func_001796F8();
     endingFade.active = 1;

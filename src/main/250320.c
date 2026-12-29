@@ -1,14 +1,14 @@
 #include "common.h"
 
-extern s32 func_00251EA8(const char *, s32);
-extern void func_00254F60(s32, void *);
+extern s32 sysFileOpen(const char *, s32);
+extern void gdFsGetFileSctSize(s32, void *);
 extern void *memAlloc(s32);
-extern void func_00251F00(s32, s32, void *);
+extern void sysFileRead(s32, s32, void *);
 extern void gdFsClose(s32);
 extern s32 SndDriverInit(void *);
-extern void func_0025EF90(void *);
-extern void func_0025EF78(void *);
-extern s32 func_0025EF48(void);
+extern void syCfgInit(void *);
+extern void syCfgGetSoundMode(void *);
+extern s32 syCfgExit(void);
 extern void sdControl(s32, void *);
 extern char D_003FA8B0[];
 extern char D_003FA8B8[];
@@ -26,25 +26,25 @@ typedef struct  {
     s32 mode;
 } S;
 
-s32 func_00250320(void) {
+s32 sysSoundInit(void) {
     S s;
     s32 f;
     void *m;
-    f = func_00251EA8(D_003FA8B0, 0);
+    f = sysFileOpen(D_003FA8B0, 0);
     if (f == 0) {
         return -1;
     }
-    func_00254F60(f, &s.sectors);
+    gdFsGetFileSctSize(f, &s.sectors);
     D_002AF4F0 = memAlloc(s.sectors << 11);
-    func_00251F00(f, s.sectors, D_002AF4F0);
+    sysFileRead(f, s.sectors, D_002AF4F0);
     gdFsClose(f);
-    f = func_00251EA8(D_003FA8B8, 0);
+    f = sysFileOpen(D_003FA8B8, 0);
     if (f == 0) {
         return -1;
     }
-    func_00254F60(f, &s.sectors);
+    gdFsGetFileSctSize(f, &s.sectors);
     m = memAlloc(s.sectors << 11);
-    func_00251F00(f, s.sectors, m);
+    sysFileRead(f, s.sectors, m);
     gdFsClose(f);
     s.mem0 = D_002AF4F0;
     s.mem1 = m;
@@ -52,9 +52,9 @@ s32 func_00250320(void) {
     if (SndDriverInit(&s) < 0) {
         return -1;
     }
-    func_0025EF90(s.info);
-    func_0025EF78(&s.mode);
-    func_0025EF48();
+    syCfgInit(s.info);
+    syCfgGetSoundMode(&s.mode);
+    syCfgExit();
     if (s.mode == 0) {
         s.flag = 0;
     } else {

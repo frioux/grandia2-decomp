@@ -4,10 +4,10 @@
 extern IopStatus *sndIopStatus;
 extern s16 sndIopWaitSeq; /* sequence number the status must have passed */
 
-s32 func_00275BD0(void) {
+s32 fsUnused1(void) {
     return -0x2;
 }
 
-s32 func_00275BD8(void) {
+s32 fsUnused2(void) {
     return -0x2;
 }

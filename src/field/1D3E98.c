@@ -34,12 +34,12 @@ typedef struct {
 extern List1D3E98 *chrTenants;
 extern u8 D_0023980C;
 extern u8 D_0023AF11;
-extern s32 func_00207658(s32 a, s32 b);
+extern s32 ScriptFlagsGet(s32 a, s32 b);
 extern void func_00217190(s32 model);
 extern void func_0021BA88(s32 model, u32 flag, f32 alpha);
 
 /* draw the objects' models, blinking every other frame */
-void func_001D3E98(void) {
+void ChrTenantDrawPass(void) {
     s32 frame;
     s32 i;
     s32 n;
@@ -49,7 +49,7 @@ void func_001D3E98(void) {
     if (!(D_0023980C & 2)) {
         return;
     }
-    frame = func_00207658(0x18, 0xC0) >> 6;
+    frame = ScriptFlagsGet(0x18, 0xC0) >> 6;
     n = chrTenants->count;
     objs = chrTenants->objs;
     for (i = 0; i < n; i++) {

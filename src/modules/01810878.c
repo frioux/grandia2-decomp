@@ -58,7 +58,7 @@ void func_01810878(s32 a0, s32 a1) {
             M(f32, (((vC * 24) + v10[0]) + 12), 0x8) = (M(f32, a0, 0x10) + ((M(f32, a0, 0x14) * 3.0f) * njCos(((vC * 0x1000) + (M(s32, a0, 0x1c))))));
             vC = (vC + 1);
         }
-        (*(s32 (**)(s32, s32, s32))func_00258FA0Slot)(((u8 *)v10), 32, 98);
+        (*(s32 (**)(s32, s32, s32))njDrawTriangle3DSlot)(((u8 *)v10), 32, 98);
     }
     njSetTexture((a1 + 112));
     njSetTextureNum(0);
@@ -125,7 +125,7 @@ void func_01810878(s32 a0, s32 a1) {
             }
             vC = (vC + 1);
         }
-        func_00258FA0(((u8 *)v10), 32, 0x80000062);
+        njDrawTriangle3D(((u8 *)v10), 32, 0x80000062);
         v8 = (v8 + 1);
     }
     njSetTextureNum(1);
@@ -163,7 +163,7 @@ void func_01810878(s32 a0, s32 a1) {
         *(f32 *)(v10[0] + 36) = (M(f32, a0, 0x8) + (njSin((((v8 + 1) * 0x1000) + (M(s32, a0, 0x1c)))) * v5C));
         M(f32, (v10[0] + 36), 0x4) = (M(f32, a0, 0xc) + 0.0f);
         M(f32, (v10[0] + 36), 0x8) = (M(f32, a0, 0x10) + (njCos((((v8 + 1) * 0x1000) + (M(s32, a0, 0x1c)))) * v5C));
-        func_00258FA0(((u8 *)v10), 2, 0x80000062);
+        njDrawTriangle3D(((u8 *)v10), 2, 0x80000062);
         v8 = (v8 + 1);
     }
     njSetTextureNum(2);
@@ -179,7 +179,7 @@ void func_01810878(s32 a0, s32 a1) {
     *(f32 *)(v10[0] + 36) = (M(f32, a0, 0x8) + 1e+03f);
     M(f32, (v10[0] + 36), 0x4) = 0.05f;
     M(f32, (v10[0] + 36), 0x8) = (M(f32, a0, 0x10) + 1e+03f);
-    func_00258FA0(((u8 *)v10), 2, 0x80000062);
+    njDrawTriangle3D(((u8 *)v10), 2, 0x80000062);
     v80[1] = v80[2] = v80[3] = 1.0f;
     v80[0] = (M(f32, a0, 0x18) * 0.25f);
     njSetConstantMaterial(((u8 *)v80));

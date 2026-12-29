@@ -23,13 +23,13 @@ typedef struct Chr {
 
 extern u16 gMsgState;
 
-Chr *func_001CEE38(s32);
-void func_001D9DC8(Chr *, f32 *, s32, s32);
+Chr *PartyMemberGet(s32);
+void ChrMoveTowardPos(Chr *, f32 *, s32, s32);
 
 /* Turns the leader towards a place and walks there when it is far enough. */
-s32 func_001DA1E0(f32 *to) {
+s32 ChrTalkApproach(f32 *to) {
     Vec4 d;
-    Chr *c = func_001CEE38(0);
+    Chr *c = PartyMemberGet(0);
     f32 ax, az, dist, len;
     s32 angle;
 
@@ -50,7 +50,7 @@ s32 func_001DA1E0(f32 *to) {
     c->heading = (angle - 0x8000) & 0xFFFF;
     if ((gMsgState & 0xF000) != 0x5000) {
         if (100.0f < dist && !(c->flags & 2)) {
-            func_001D9DC8(c, to, 10, 1);
+            ChrMoveTowardPos(c, to, 10, 1);
             return 1;
         }
     }

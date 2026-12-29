@@ -17,7 +17,7 @@ extern s32 D_0023941C;
 extern s32 D_00239418;
 extern u8 *gFieldWorkBuffer;
 extern u8 *D_0023AF68;
-extern s32 D_00239E8C;
+extern s32 gLibVersion;
 
 void func_001F8B28(void);
 
@@ -26,7 +26,7 @@ void func_001F8DF8(void) {
     s32 mode;
     f32 scale;
 
-    switch ((*(s32 (**)(void))func_0025EF30Slot)()) {
+    switch ((*(s32 (**)(void))syCblCheckBroadcastSlot)()) {
     case 1:
         scale = 1.0f;
         mode = 1;
@@ -40,12 +40,12 @@ void func_001F8DF8(void) {
         mode = 0x3A;
         break;
     }
-    D_00239E8C = (*(s32 (**)(void))func_0025DA60Slot)();
+    gLibVersion = (*(s32 (**)(void))func_0025DA60Slot)();
     D_00239E28.scale = scale;
     D_00239E28.mode = mode;
     D_00239806 = 1;
     (*(void (**)(s32))func_0025D260Slot)(0x120000);
-    func_00257068(mode, D_00239818, D_00239806);
+    njChangeSystem(mode, D_00239818, D_00239806);
     (*(void (**)(s32, s32))func_002510C0_4Slot)(0xF, 6);
     njSetAspect(1.0f, scale);
     njInitVertexBuffer(0xFFFA0000, 0x10000, 0x2C000, 0x10000, 0x4000);
@@ -53,10 +53,10 @@ void func_001F8DF8(void) {
     func_001F8B28();
     njInitMatrix(D_0023941C, 0x40, 1);
     D_00239418 = (s32)gFieldWorkBuffer;
-    (*(void (**)(u8 *, s32))func_002594C0Slot)(gFieldWorkBuffer, 0x800);
+    (*(void (**)(u8 *, s32))njInit3DSlot)(gFieldWorkBuffer, 0x800);
     D_0023AF68 = gFieldWorkBuffer + 0x21000;
     (*(void (**)(void))func_002595A0Slot)();
-    (*(void (**)(s32))func_0025ABD0Slot)(1);
+    (*(void (**)(s32))njPolygonCullingSlot)(1);
     njControl3D(0);
     CamFollowRequest(0xFF);
     njSetBorderColor(0);

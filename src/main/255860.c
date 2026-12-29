@@ -1,10 +1,10 @@
 #include "common.h"
 
-extern f32 D_002E6AE4, D_002E6AE8;
-extern f32 D_0040B760[4][4], D_0040B7A0[4][4];
-extern s32 D_0040B7E0[4][4];
+extern f32 movBrightness, movDarknessScale;
+extern f32 movVertexColor[4][4], movVertexColorScale[4][4];
+extern s32 movDrawColor[4][4];
 
-void func_00255860(u8 *p) {
+void gdFsStop(u8 *p) {
     *(s16 *)(p + 0x50) = 0;
 }
 
@@ -14,15 +14,15 @@ void func_00255868(void) {
 void func_00255870(void) {
 }
 
-void func_00255878(void) {
-    f32 scale = D_002E6AE4 * D_002E6AE8;
+void movUpdateColors(void) {
+    f32 scale = movBrightness * movDarknessScale;
     s32 i;
 
     for (i = 0; i < 4; i++) {
-        D_0040B7E0[i][0] = scale * D_0040B760[i][0] * D_0040B7A0[i][0] * 128.0f;
-        D_0040B7E0[i][1] = scale * D_0040B760[i][1] * D_0040B7A0[i][1] * 128.0f;
-        D_0040B7E0[i][2] = scale * D_0040B760[i][2] * D_0040B7A0[i][2] * 128.0f;
-        D_0040B7E0[i][3] = scale * D_0040B760[i][3] * D_0040B7A0[i][3] * 128.0f;
+        movDrawColor[i][0] = scale * movVertexColor[i][0] * movVertexColorScale[i][0] * 128.0f;
+        movDrawColor[i][1] = scale * movVertexColor[i][1] * movVertexColorScale[i][1] * 128.0f;
+        movDrawColor[i][2] = scale * movVertexColor[i][2] * movVertexColorScale[i][2] * 128.0f;
+        movDrawColor[i][3] = scale * movVertexColor[i][3] * movVertexColorScale[i][3] * 128.0f;
     }
 }
 

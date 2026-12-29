@@ -4,12 +4,12 @@ extern s32 SndAlloc(s32);
 extern void SndPlay(s32, s32);
 extern void EvtScnrFlagSet(s32, s32);
 
-s32 func_001D96C0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+s32 ChrTenantOpPlaySe(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     SndPlay(SndAlloc(arg3), arg3);
     return 0;
 }
 
-s16 func_001D96F8(s32 arg0, void *arg1) {
+s16 ChrTenantOpHide(s32 arg0, void *arg1) {
     s16 var_v0;
     u16 temp_a0;
     void *temp_v1;
@@ -28,7 +28,7 @@ s16 func_001D96F8(s32 arg0, void *arg1) {
     return var_v0;
 }
 
-s32 func_001D9758(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+s32 ChrTenantOpSetFlags(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     if (arg2 != 0) {
         EvtScnrFlagSet(arg2 & 0xFFFF, 1);
     }
@@ -38,12 +38,12 @@ s32 func_001D9758(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     return 0;
 }
 
-s32 func_001D97A0(s32 arg0, void *arg1) {
+s32 ChrTenantOpGroundOff(s32 arg0, void *arg1) {
     *((u16 *) (((u8 *) arg1) + 8)) = (u16) ((*((u16 *) (((u8 *) arg1) + 8))) & 0xFFFB);
     return 0;
 }
 
-s32 func_001D97B8(s32 arg0, void *arg1) {
+s32 ChrTenantOpGroundOn(s32 arg0, void *arg1) {
     *((u16 *) (((u8 *) arg1) + 8)) = (u16) ((*((u16 *) (((u8 *) arg1) + 8))) | 4);
     return 0;
 }

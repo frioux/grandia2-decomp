@@ -26,7 +26,7 @@ typedef struct Task {
 } Task;
 
 f32 InvSqrt(f32);
-Light *func_00212DB8(void);
+Light *CamGet(void);
 
 #define SINE(x) (*sine)(x)
 
@@ -39,7 +39,7 @@ void func_001F70A0(Task *o) {
 
     switch (kind) {
     case 1: {
-        Light *l = func_00212DB8();
+        Light *l = CamGet();
         f32 len2, inv, speed, k;
 
         p = &o->pulse;
@@ -72,7 +72,7 @@ void func_001F70A0(Task *o) {
         f32 a;
 
         p = &o->pulse;
-        l = func_00212DB8();
+        l = CamGet();
 
         if (o->state == 0) {
             o->state++;

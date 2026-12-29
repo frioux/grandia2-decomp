@@ -11,7 +11,7 @@ static inline void Finish(MovingWindow *moving) {
     }
 }
 
-void func_001C0000(s32 index, s32 side, s32 style) {
+void MenuWindowSlide(s32 index, s32 side, s32 style) {
     MovingWindow *moving = gMovingWindows;
     moving += index;
 

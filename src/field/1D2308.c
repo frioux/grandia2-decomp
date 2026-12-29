@@ -1,6 +1,6 @@
 #include "common.h"
 
-void func_001D2308(void *arg0, void *arg1) {
+void LightSetDirectionTenant(void *arg0, void *arg1) {
     void **new_var;
     u8 *new_var2;
     int temp_new;

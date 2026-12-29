@@ -2,7 +2,7 @@
 
 extern u8 *mapModelTable;
 
-s32 func_001C8838(s32 arg0, s32 arg1) {
+s32 ItemCanMemberUse(s32 arg0, s32 arg1) {
     s32 temp_v1;
     s32 *temp_new;
     temp_new = (s32 *) (((u8 *) (mapModelTable + (arg1 * 0x50))) + 0x44);

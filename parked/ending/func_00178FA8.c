@@ -41,8 +41,8 @@ void func_00178FA8(void) {
     D_0017FA60 = func_0017D180(0xD4);
     D_0017FA68 = 0;
     D_0017FA64 = 0xA0;
-    func_00254CD0(D_00182F00);
-    func_00254CD0(STR_00182FA8);
+    gdFsChangeDir(D_00182F00);
+    gdFsChangeDir(STR_00182FA8);
     func_00178F28(STR_00182FB0, 5);
     for (i = 0; i < 1; i++) {
         s32 file;

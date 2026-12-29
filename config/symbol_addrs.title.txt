@@ -97,3 +97,6 @@ gCardState = 0x00187B38; // type:u32 step of the card operation, set by CardForm
 gCardMessageRows = 0x00187B50; // type:u32 rows of the last message drawn
 gCardPortShown = 0x00187B54; // type:u32 digit written into messages
 gCardBuffers = 0x0018EF90; // type:u32 the 0xC000 block of CardAllocBuffers
+TitlePrintDebugInfo = 0x00178E58; // debug text behind two flag bits
+TitleDrawPrompt = 0x00181CE0; // draws a pulsing sprite under the title unless bit 0 of 0x104018's word is set (guess from shape)
+gPromptAngle = 0x0018F070; // type:u32 degrees, advanced 4 a frame

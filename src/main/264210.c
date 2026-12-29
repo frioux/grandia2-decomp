@@ -1,6 +1,6 @@
 #include "common.h"
 
-s32 func_00264210(s32 arg0, s32 arg1, s32 arg2) {
+s32 thTexBindFlags(s32 arg0, s32 arg1, s32 arg2) {
     s32 temp_v0;
     s32 temp_v0_2;
     temp_v0_2 = arg0 != 0;
@@ -40,30 +40,30 @@ typedef struct  {
     s32 batches;
     Mesh *mesh;
 } Model;
-extern Packet D_00820D00;
-extern u8 D_00820F80[];
-extern s32 D_00845C68;
-extern s32 D_008459D4;
+extern Packet thEntryPacket;
+extern u8 thPacketBuffer[];
+extern s32 thCurrentScreenPacket;
+extern s32 thPacketTexId;
 extern s32 njBlendDstMode;
 extern s32 njBlendSrcMode;
-extern s32 D_002E8468;
-extern s32 D_002E846C;
+extern s32 njTexClamp;
+extern s32 njTexFlip;
 extern char D_003FD878[];
 extern char D_003FD8A0[];
 extern void scePrintf(char *, ...);
-extern void func_002605A0();
-extern void func_002605C8();
-extern void func_00260828(s32);
-extern void func_0026D268(s32);
-extern void func_00260408(void);
-extern void func_002603B8(void);
-extern void func_00261130(u16);
-extern s32 func_00264210(s32, s32, s32);
-extern void func_00273E40(s32, void *, s32 *, s32, s32);
-extern void func_002640D0(Model *, Mesh *, s32);
-extern void func_0026A298(Mesh *);
+extern void vifUnpackBegin();
+extern void vifUnpackAddQwords();
+extern void vifUnpackEnd(s32);
+extern void thScreenPacketSend(s32);
+extern void vifAddFlusha(void);
+extern void vifAddMscnt(void);
+extern void njSetBlendFromAttr(u16);
+extern s32 thTexBindFlags(s32, s32, s32);
+extern void thTexBind(s32, void *, s32 *, s32, s32);
+extern void thEntrySendGsState(Model *, Mesh *, s32);
+extern void thStripNodeFree(Mesh *);
 
-void func_00264228(Model *m, s32 clip) {
+void thEntryDrawPrimitive(Model *m, s32 clip) {
     s32 size = 0;
     s32 changed;
     Mesh *mesh;
@@ -74,28 +74,28 @@ void func_00264228(Model *m, s32 clip) {
     if (m == 0) {
         scePrintf(D_003FD878);
     }
-    D_00820D00.command = 4;
-    D_00820D00.matrix = m->matrix;
+    thEntryPacket.command = 4;
+    thEntryPacket.matrix = m->matrix;
     size = 5;
-    if (D_00845C68 != m->view) {
-        D_00845C68 = m->view;
+    if (thCurrentScreenPacket != m->view) {
+        thCurrentScreenPacket = m->view;
         changed = 1;
-        D_00820D00.changed = 1;
+        thEntryPacket.changed = 1;
     } else {
-        D_00820D00.changed = 0;
+        thEntryPacket.changed = 0;
         changed = 0;
     }
-    func_002605A0();
-    func_002605C8(&D_00820D00, size);
-    func_00260828(0x6C);
+    vifUnpackBegin();
+    vifUnpackAddQwords(&thEntryPacket, size);
+    vifUnpackEnd(0x6C);
     if (changed) {
-        func_0026D268(D_00845C68);
+        thScreenPacketSend(thCurrentScreenPacket);
     }
-    func_00260408();
-    func_002603B8();
+    vifAddFlusha();
+    vifAddMscnt();
     mesh = m->mesh;
     if (m->flags & 0x40) {
-        func_00261130(m->format);
+        njSetBlendFromAttr(m->format);
     } else {
         u32 clamp = mesh->clamp;
         njBlendSrcMode = (clamp >> 4) & 0xF;
@@ -112,29 +112,29 @@ void func_00264228(Model *m, s32 clip) {
     }
     if (flags & 2) {
         u32 texture = mesh->texture;
-        if ((texture != 0xFFFFFFFE) && (texture != D_008459D4)) {
-            D_008459D4 = texture;
+        if ((texture != 0xFFFFFFFE) && (texture != thPacketTexId)) {
+            thPacketTexId = texture;
             size = 0;
-            D_002E8468 = mesh->wrapS;
-            D_002E846C = mesh->wrapT;
-            func_00273E40(D_008459D4, D_00820F80, &size, 0, func_00264210(mesh->flags & 4, 1, 0));
+            njTexClamp = mesh->wrapS;
+            njTexFlip = mesh->wrapT;
+            thTexBind(thPacketTexId, thPacketBuffer, &size, 0, thTexBindFlags(mesh->flags & 4, 1, 0));
         }
     }
-    func_002640D0(m, mesh, clip);
+    thEntrySendGsState(m, mesh, clip);
     data = mesh->data;
     if (mesh->flags & 0x100) {
-        func_002605A0();
-        func_002605C8(data, 10);
-        func_00260828(0x6C);
-        func_00260408();
-        func_002603B8();
+        vifUnpackBegin();
+        vifUnpackAddQwords(data, 10);
+        vifUnpackEnd(0x6C);
+        vifAddFlusha();
+        vifAddMscnt();
     } else
         if (m->batches == 1) {
-        func_002605A0();
-        func_002605C8(data, mesh->count);
-        func_00260828(0x6C);
-        func_00260408();
-        func_002603B8();
+        vifUnpackBegin();
+        vifUnpackAddQwords(data, mesh->count);
+        vifUnpackEnd(0x6C);
+        vifAddFlusha();
+        vifAddMscnt();
     } else {
         left = mesh->count;
         for (i = 0; i < m->batches; i++) {
@@ -146,13 +146,13 @@ void func_00264228(Model *m, s32 clip) {
             } else {
                 n = left;
             }
-            func_002605A0();
-            func_002605C8(data, n);
-            func_00260828(0x6C);
-            func_00260408();
-            func_002603B8();
+            vifUnpackBegin();
+            vifUnpackAddQwords(data, n);
+            vifUnpackEnd(0x6C);
+            vifAddFlusha();
+            vifAddMscnt();
             data += n * 16;
         }
     }
-    func_0026A298(m->mesh);
+    thStripNodeFree(m->mesh);
 }

@@ -1,14 +1,14 @@
 #include "common.h"
 
-extern char *func_00254CB8(void);
+extern char *gdFsGetCurrentDir(void);
 extern char *strcpy(char *, const char *);
 extern s32 func_0029C1D0(char *, const char *);
 extern u32 strlen(const char *);
 extern s32 toupper(s32);
-extern s32 func_002773B8(const char *, s32, s32);
-extern s32 D_0040A738;
-extern s32 movCurrentMovie;
-extern s32 D_002E6AEC;
+extern s32 movPlay(const char *, s32, s32);
+extern s32 movConfig;
+extern s32 movPlayerStatus;
+extern s32 movGsPage;
 
 void func_00256350(void) {
 }
@@ -28,14 +28,14 @@ void func_00256370(void) {
 void func_00256378(void) {
 }
 
-void func_00256380(s32 a, char *name) {
+void movStartFile(s32 a, char *name) {
     char path[0x20];
     u32 i;
-    strcpy(path, func_00254CB8());
+    strcpy(path, gdFsGetCurrentDir());
     func_0029C1D0(path, name);
     for (i = 0; i < (strlen(path) + 1); i++) {
         path[i] = toupper(path[i]);
     }
-    func_002773B8(path, (D_0040A738 ^ 1) == 0, D_002E6AEC);
-    movCurrentMovie = 1;
+    movPlay(path, (movConfig ^ 1) == 0, movGsPage);
+    movPlayerStatus = 1;
 }

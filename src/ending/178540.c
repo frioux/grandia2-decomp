@@ -58,7 +58,7 @@ s32 func_00178668(void) {
             while (D_0017FC2C == 0) {
             }
         }
-        func_00250720();
+        vmsLcdUpdateBoot();
         njWaitVSync();
     } while (done == 0);
     func_00178A30();

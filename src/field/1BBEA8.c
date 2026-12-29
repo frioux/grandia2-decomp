@@ -15,7 +15,7 @@ static inline void InitPoly(NJS_POINT2COL *poly, NJS_POINT2 *p, void *col, void 
 }
 
 /* the green bar behind a chosen line */
-void func_001BBEA8(s32 width, s32 height, f32 x, f32 y) {
+void MenuDrawHighlightBar(s32 width, s32 height, f32 x, f32 y) {
     NJS_POINT2COL poly;
     NJS_POINT2 points[4];
     Argb8 colors[4];

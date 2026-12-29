@@ -25,20 +25,20 @@ typedef struct {
 extern char D_003FE360[];
 extern char D_003FE3A0[];
 extern char D_003FE3E8[];
-extern u8 D_00BBB380[];
-extern u8 D_00BBB500[];
-extern u8 D_00CBB520[];
+extern u8 thTexStoreImage[];
+extern u8 thTexWorkBuffer[];
+extern u8 thTexConvBuffer[];
 void scePrintf(const char *, ...);
-Image *func_00272A68(void *);
+Image *thTexBufferFind(void *);
 void *memcpy(void *, const void *, u32);
-s32 func_00273DF0(s32);
-u32 func_00273CF8(Texture *);
-u32 func_00273D48(Texture *);
+s32 thTexTypeToPsm(s32);
+u32 thTexWidth(Texture *);
+u32 thTexHeight(Texture *);
 void sceGsSetDefStoreImage(void *, s16, s16, s16, s16, s16, s16, s16);
 void sceGsExecStoreImage(void *, void *);
 void FlushCache(s32);
-void func_00285B18(s32, s32);
-s32 func_00270580(s32, s32, u8 *, u8 *);
+void sceGsSyncPath(s32, s32);
+s32 pvrUnswizzle4(s32, s32, u8 *, u8 *);
 
 static inline void disable(void) {
     u32 status;
@@ -66,22 +66,22 @@ u8 *thTex_Get_Image(Handle *handle) {
         }
     }
     if (t->addr == 0) {
-        image = func_00272A68(handle->file);
+        image = thTexBufferFind(handle->file);
         if (image->size > 0x200040) {
             scePrintf(D_003FE3A0, image->size, 0x200040);
             for (;;) {
             }
         }
-        memcpy(D_00BBB500, image->data, image->size);
-        return D_00BBB500;
+        memcpy(thTexWorkBuffer, image->data, image->size);
+        return thTexWorkBuffer;
     } else {
-        psm = func_00273DF0(t->format);
+        psm = thTexTypeToPsm(t->format);
         if (psm == 0x14) {
-            w = func_00273CF8(t) >> 1;
-            h = func_00273D48(t) >> 2;
+            w = thTexWidth(t) >> 1;
+            h = thTexHeight(t) >> 2;
             if (t->size * 2 <= 0x100020) {
-                out = D_00CBB520;
-                sceGsSetDefStoreImage(D_00BBB380, t->addr, (w + 0x3F) >> 6, 0, 0, 0, w, h);
+                out = thTexConvBuffer;
+                sceGsSetDefStoreImage(thTexStoreImage, t->addr, (w + 0x3F) >> 6, 0, 0, 0, w, h);
                 FlushCache(0);
             } else {
                 scePrintf(D_003FE3E8, t->size * 2, 0x100020);
@@ -89,21 +89,21 @@ u8 *thTex_Get_Image(Handle *handle) {
                 }
             }
             disable();
-            sceGsExecStoreImage(D_00BBB380, out);
-            func_00285B18(0, 0);
+            sceGsExecStoreImage(thTexStoreImage, out);
+            sceGsSyncPath(0, 0);
             __asm__ volatile("ei");
-            w = func_00273CF8(t);
-            h = func_00273D48(t);
-            func_00270580(w, h, D_00BBB500, out);
+            w = thTexWidth(t);
+            h = thTexHeight(t);
+            pvrUnswizzle4(w, h, thTexWorkBuffer, out);
         } else {
-            sceGsSetDefStoreImage(D_00BBB380, t->addr, (func_00273CF8(t) + 0x3F) >> 6, psm, 0, 0,
-                                  func_00273CF8(t), func_00273D48(t));
+            sceGsSetDefStoreImage(thTexStoreImage, t->addr, (thTexWidth(t) + 0x3F) >> 6, psm, 0, 0,
+                                  thTexWidth(t), thTexHeight(t));
             FlushCache(0);
             disable();
-            sceGsExecStoreImage(D_00BBB380, D_00BBB500);
-            func_00285B18(0, 0);
+            sceGsExecStoreImage(thTexStoreImage, thTexWorkBuffer);
+            sceGsSyncPath(0, 0);
             __asm__ volatile("ei");
         }
     }
-    return D_00BBB500;
+    return thTexWorkBuffer;
 }

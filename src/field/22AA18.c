@@ -1,6 +1,6 @@
 #include "common.h"
 
-void func_0022AA18(f32 *r, f32 *a) {
+void VecCopyDirMiniGame(f32 *r, f32 *a) {
     *r++ = *a++;
     *r++ = a[0];
     r[0] = a[1];

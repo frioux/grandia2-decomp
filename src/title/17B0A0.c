@@ -2,7 +2,7 @@
 #include "slots.h"
 
 extern s32 D_002395C4;
-extern void func_00204E70(u8, char *);
+extern void SaveFileName(u8, char *);
 extern void func_00204490(s32, char *);
 extern s32 D_00187B2C;
 extern s32 func_00204378(s32, char *, s32);
@@ -16,7 +16,7 @@ extern s32 D_0018BA84;
 
 s32 CardAnalyzeSaveSize(void) {
     Info info;
-    s32 result = func_00252918(&info, D_00187B2C);
+    s32 result = mcAnalyzeSaveImage(&info, D_00187B2C);
 
     if (result == 0) {
         D_0018BA84 = info.size;

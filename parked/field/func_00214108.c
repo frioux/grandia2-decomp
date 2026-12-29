@@ -14,9 +14,9 @@ typedef struct  {
     f32 min;
     f32 max;
 } S214050;
-extern s32 func_001FCDE8(void);
-extern S214050 *func_001FCDD8(void);
-extern S212DB8 *func_00212DB8(void);
+extern s32 FieldCamGetZoomMode(void);
+extern S214050 *FldCamConfigGet(void);
+extern S212DB8 *CamGet(void);
 
 f32 CamEdgeFade(void) {
     s32 mode;
@@ -24,9 +24,9 @@ f32 CamEdgeFade(void) {
     f32 angle;
     f32 edge;
     f32 over;
-    mode = func_001FCDE8();
-    limits = func_001FCDD8();
-    angle = (func_00212DB8()->heading * 360.0) / 65536.0;
+    mode = FieldCamGetZoomMode();
+    limits = FldCamConfigGet();
+    angle = (CamGet()->heading * 360.0) / 65536.0;
     edge = 1.0f;
     if ((mode != 4) && (!(limits->flags & 0x10))) {
         return edge;

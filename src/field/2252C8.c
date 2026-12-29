@@ -34,7 +34,7 @@ extern S23B184 *D_0023B184;
 extern S249738 D_249738[4];
 extern void func_002249A0(void);
 
-void func_002252C8(void) {
+void FldRainDraw(void) {
     S2252C8Vert v[4];
     s32 drawn = 0;
     s32 i = 0;

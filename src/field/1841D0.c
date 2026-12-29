@@ -42,8 +42,8 @@ typedef struct {
     s16 rightY;
 } Sticks;
 
-extern u16 D_00236B24;
-extern s8 D_00236B26;
+extern u16 gDebugMessageId;
+extern s8 gDebugDigitColumn;
 extern s32 gDebugCursorRow;
 extern s8 D_00236B3C;
 extern u16 gMsgState;
@@ -59,31 +59,31 @@ s32 MsgRequest(u16 id, u8 box);
 void TextClear(s32 a);
 
 
-void func_00184320(void) {
+void DebugMessageTestPage(void) {
     s32 value = ScriptVarRead(1, 8);
     s32 step;
 
     njPrint(0x10003, STR_0023DB98);
     if (gFieldPad->held & 0x200) {
         if (gFieldPad->pressed & 0x80) {
-            D_00236B26--;
+            gDebugDigitColumn--;
         }
         if (gFieldPad->pressed & 0x40) {
-            D_00236B26++;
+            gDebugDigitColumn++;
         }
         if (gDebugCursorRow == 1) {
-            if (D_00236B26 < 0) {
-                D_00236B26 = 0;
+            if (gDebugDigitColumn < 0) {
+                gDebugDigitColumn = 0;
             }
-            if (D_00236B26 >= 5) {
-                D_00236B26 = 4;
+            if (gDebugDigitColumn >= 5) {
+                gDebugDigitColumn = 4;
             }
         } else {
-            if (D_00236B26 < 0) {
-                D_00236B26 = 0;
+            if (gDebugDigitColumn < 0) {
+                gDebugDigitColumn = 0;
             }
-            if (D_00236B26 >= 4) {
-                D_00236B26 = 3;
+            if (gDebugDigitColumn >= 4) {
+                gDebugDigitColumn = 3;
             }
         }
         if (gFieldPad->pressed & 2) {
@@ -98,27 +98,27 @@ void func_00184320(void) {
         }
         if (gDebugCursorRow == 0) {
             if (gFieldPad->pressed & 0x20) {
-                D_00236B24 -= 1 << (D_00236B26 * 4);
+                gDebugMessageId -= 1 << (gDebugDigitColumn * 4);
             }
             if (gFieldPad->pressed & 0x10) {
-                D_00236B24 += 1 << (D_00236B26 * 4);
+                gDebugMessageId += 1 << (gDebugDigitColumn * 4);
             }
         } else if (gDebugCursorRow == 3) {
             if (gFieldPad->pressed & 0x20) {
-                D_0023728C -= 1 << (D_00236B26 * 4);
+                D_0023728C -= 1 << (gDebugDigitColumn * 4);
             }
             if (gFieldPad->pressed & 0x10) {
-                D_0023728C += 1 << (D_00236B26 * 4);
+                D_0023728C += 1 << (gDebugDigitColumn * 4);
             }
         } else if (gDebugCursorRow == 2) {
             if (gFieldPad->pressed & 0x20) {
-                D_0023728E -= 1 << (D_00236B26 * 4);
+                D_0023728E -= 1 << (gDebugDigitColumn * 4);
             }
             if (gFieldPad->pressed & 0x10) {
-                D_0023728E += 1 << (D_00236B26 * 4);
+                D_0023728E += 1 << (gDebugDigitColumn * 4);
             }
         } else if (gDebugCursorRow == 1) {
-            switch (D_00236B26) {
+            switch (gDebugDigitColumn) {
             case 0:
                 step = 1;
                 break;
@@ -143,9 +143,9 @@ void func_00184320(void) {
             }
         }
         if (gFieldPad->pressed & 0x10000) {
-            if (D_00236B24 == 0xFFFF) {
+            if (gDebugMessageId == 0xFFFF) {
                 MsgClose();
-            } else if (MsgRequest(D_00236B24, 0) == 0) {
+            } else if (MsgRequest(gDebugMessageId, 0) == 0) {
                 D_00236B3C = 2;
                 TextClear(1);
             } else {
@@ -164,9 +164,9 @@ void func_00184320(void) {
     njPrint(0x10009, STR_0023DBF8, D_0023728C);
     njPrint(0x1000A, STR_0023DC08, D_0023728E);
     njPrint(0x1000B, STR_0023DC18, value);
-    njPrint(0x1000C, STR_0023DC28, D_00236B24);
+    njPrint(0x1000C, STR_0023DC28, gDebugMessageId);
     njPrintColor(0xFFC0C000);
-    njPrint(((0xF - D_00236B26) << 16) | (0xD - gDebugCursorRow), STR_0023DC38);
+    njPrint(((0xF - gDebugDigitColumn) << 16) | (0xD - gDebugCursorRow), STR_0023DC38);
     njPrintColor(0xFFC0C000);
     switch (D_00236B3C) {
     case 0:

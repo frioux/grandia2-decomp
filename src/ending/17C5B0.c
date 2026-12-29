@@ -5,7 +5,7 @@
 extern SoundWork endingSndManager;
 extern void func_0017C898(s32, s32, s32);
 
-s32 func_0017C5B0(s32 handle, s32 sound) {
+s32 SoundStartInSlot(s32 handle, s32 sound) {
     SdStreamRequest request = { handle, sound, 0, 0 };
     s32 error;
 

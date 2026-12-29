@@ -1,16 +1,18 @@
 #include "common.h"
 
-void func_0022F998(void *arg0, void *arg1) {
-    void **new_var;
-    u8 *new_var2;
+typedef struct {
+    u8 pad0[0x10];
+    f32 unk10;
+    f32 unk14;
+} S22F998_arg0;
+
+void func_0022F998(S22F998_arg0 *arg0, void *arg1) {
+    u8 *new_var2; /* matching quirk */
     int temp_new;
-    u8 *new_var3;
     new_var2 = (u8 *) arg1;
-    new_var3 = new_var2;
-    *((f32 *) (((u8 *) arg0) + 0x10)) = (f32) (*((f32 *) (new_var3 + 0)));
+    arg0->unk10 = (f32) (*((f32 *) (new_var2 + 0)));
     temp_new = new_var2 + 4;
     new_var2 = (u8 *) (arg1 + 4);
-  do { *((f32 *) (((u8 *) arg0) + 0x14)) = (f32) (*((f32 *) temp_new)); } while (0);
-    new_var = &arg0;
-    *((f32 *) (((u8 *) (*new_var)) + 0x18)) = (f32) (*((f32 *) (new_var2 + 4)));
+  do { arg0->unk14 = (f32) (*((f32 *) temp_new)); } while (0); /* matching quirk */
+    *((f32 *) (((u8 *) (*(&arg0))) + 0x18)) = (f32) (*((f32 *) (new_var2 + 4)));
 }

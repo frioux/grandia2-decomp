@@ -26,9 +26,9 @@ typedef struct MsgChr {
     MsgModel *model;
 } MsgChr;
 
-s32 func_002074E8(void);
+s32 MsgBlocksPlay(void);
 void MsgRequest(u16, s32);
-MsgChr *func_001CEE38(s32);
+MsgChr *PartyMemberGet(s32);
 f32 FldCalcYaw(f32 *, f32 *);
 
 void func_001E7A70(OccEntry *o) {
@@ -36,12 +36,12 @@ void func_001E7A70(OccEntry *o) {
     MsgChr *e;
     s32 unused[4];
 
-    if (func_002074E8() == 1) {
+    if (MsgBlocksPlay() == 1) {
         return;
     }
     MsgRequest(s->msg, 0);
     if (o->flags & 0x100) {
-        e = func_001CEE38(0);
+        e = PartyMemberGet(0);
         e->angle = (s32)(FldCalcYaw(s->pos, e->model->pos) * 65536.0 / 360.0);
         e->vel[0] = 0;
         e->vel[1] = 0;

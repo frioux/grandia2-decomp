@@ -138,7 +138,7 @@ extern MsgState gMsgState;
 extern MsgWindow gMsgWindow;
 extern MsgChannel D_00236D28[11];
 extern MsgBox D_00236CD0[2];
-extern MsgPortrait D_00236D10[3];
+extern MsgPortrait gMsgPortraits[3];
 
 s32 EvtScnrFlagGet(s32 flag);
 SndManager *SndGetManager(void);
@@ -173,7 +173,7 @@ typedef struct  {
 } Set;
 extern s32 gMenuState[];
 extern s32 gMenuMembers[];
-extern s32 D_002373E4;
+extern s32 gMenuRedrawFlags;
 extern s32 gMenuMemberCount;
 extern u16 gMenuPage;
 extern s32 gMenuHeadingTexList;
@@ -182,22 +182,22 @@ extern FieldPad *gFieldPad;
 extern Member *gMembers;
 extern Item *mapModelTable;
 extern Set *D_0023A378;
-extern s32 D_00246908[];
+extern s32 gOwnedSetSkillIds[];
 extern u8 D_00246930[][8][4];
 
 void TextDrawSjisProportional(s32 file, void *slot, s32 offset, s32 size);
 void MenuDrawItemName(s32 item, s32 row);
-void func_001A47E8(void);
+void MenuBuildOwnedSetSkills(void);
 void MenuDrawSetSkillName(s32 id, s32 index);
 void MenuDrawMemberSets(s32 member, s32 row, s32 count);
-void func_001A5818(s32 id, s32 group, s32 first);
-void func_001BFDD0(void);
-void func_001C0000(s32 a, s32 b, s32 c);
-void func_001C00E0(s32 a, s32 b, s32 c);
-Member *func_001C9288(Member *member, s16 slot, s16 item, s16 column, s32 mode);
+void MenuDrawSetSkillColumn(s32 id, s32 group, s32 first);
+void MenuMovingWindowsClear(void);
+void MenuWindowSlide(s32 a, s32 b, s32 c);
+void MenuWindowPlaceOffside(s32 a, s32 b, s32 c);
+Member *MemberRecalcStats(Member *member, s16 slot, s16 item, s16 column, s32 mode);
 void MsgPlaySound(s32 sound);
 
-void func_001A8248(void) {
+void MenuSetSkillPageInput(void) {
     s32 who = gMenuState[0x78 / 4];
     s32 slot = gMenuState[0x7C / 4];
     s32 row = gMenuState[0x80 / 4];
@@ -220,15 +220,15 @@ void func_001A8248(void) {
                     MsgPlaySound(2);
                     slot = 0;
                     gMenuPage += 0x100;
-                    func_001C00E0(0, 3, 2);
-                    func_001C0000(1, 2, 1);
-                    func_001C0000(2, 3, 1);
+                    MenuWindowPlaceOffside(0, 3, 2);
+                    MenuWindowSlide(1, 2, 1);
+                    MenuWindowSlide(2, 3, 1);
                 }
             } else
                 if (pressed & 2) {
                 MsgPlaySound(3);
                 gMenuPage = 0xFFFF;
-                func_001BFDD0();
+                MenuMovingWindowsClear();
             } else {
                 if (pressed & 0x80) {
                     who++;
@@ -247,9 +247,9 @@ void func_001A8248(void) {
                         MsgPlaySound(4);
                     } else {
                         MsgPlaySound(1);
-                        D_002373E4 |= 0x20;
-                        func_001C00E0(0, 3, 2);
-                        func_001C0000(0, 2, 1);
+                        gMenuRedrawFlags |= 0x20;
+                        MenuWindowPlaceOffside(0, 3, 2);
+                        MenuWindowSlide(0, 2, 1);
                     }
                 }
             }
@@ -264,9 +264,9 @@ void func_001A8248(void) {
                     } else {
                         MsgPlaySound(2);
                         gMenuPage += 0x100;
-                        func_001C00E0(1, 4, 2);
-                        func_001C00E0(2, 2, 2);
-                        func_001C0000(2, 3, 1);
+                        MenuWindowPlaceOffside(1, 4, 2);
+                        MenuWindowPlaceOffside(2, 2, 2);
+                        MenuWindowSlide(2, 3, 1);
                     }
                 } else
                     if (member->kind[slot] == 0) {
@@ -274,8 +274,8 @@ void func_001A8248(void) {
                 } else {
                     Member *result;
                     MsgPlaySound(3);
-                    result = func_001C9288(member, slot, 0, 0, 1);
-                    func_001A47E8();
+                    result = MemberRecalcStats(member, slot, 0, 0, 1);
+                    MenuBuildOwnedSetSkills();
                     MenuDrawMemberSets(id, 4, result->count);
                     TextDrawSjisProportional(D_002388E4, &gMenuHeadingTexList, 0, 0x200);
                 }
@@ -283,9 +283,9 @@ void func_001A8248(void) {
                 if (pressed & 2) {
                 MsgPlaySound(3);
                 gMenuPage -= 0x100;
-                func_001C00E0(1, 3, 2);
-                func_001C00E0(2, 2, 2);
-                func_001C0000(0, 2, 1);
+                MenuWindowPlaceOffside(1, 3, 2);
+                MenuWindowPlaceOffside(2, 2, 2);
+                MenuWindowSlide(0, 2, 1);
             } else
                 if (pressed & 0xC0) {
                 MsgPlaySound(1);
@@ -310,7 +310,7 @@ void func_001A8248(void) {
                     slot = 0;
                 }
                 MsgPlaySound(1);
-                D_002373E4 |= 0x80;
+                gMenuRedrawFlags |= 0x80;
             } else {
                 if (pressed & 0x10000) {
                     who++;
@@ -329,10 +329,10 @@ void func_001A8248(void) {
                         MsgPlaySound(4);
                     } else {
                         MsgPlaySound(1);
-                        func_001C00E0(1, 3, 2);
-                        func_001C00E0(2, 2, 2);
-                        func_001C0000(1, 2, 1);
-                        func_001C0000(2, 3, 1);
+                        MenuWindowPlaceOffside(1, 3, 2);
+                        MenuWindowPlaceOffside(2, 2, 2);
+                        MenuWindowSlide(1, 2, 1);
+                        MenuWindowSlide(2, 3, 1);
                         member = gMembers;
                         id = gMenuMembers[who];
                         do {
@@ -345,7 +345,7 @@ void func_001A8248(void) {
                         if (slot >= member->count) {
                             slot = 0;
                         }
-                        D_002373E4 |= 0x20;
+                        gMenuRedrawFlags |= 0x20;
                         if (member->kind[slot] != 0) {
                             MenuDrawSetSkillName(member->kind[slot], member->value[slot]);
                         } else {
@@ -360,16 +360,16 @@ void func_001A8248(void) {
             s32 pressed = gFieldPad->pressed;
             if (pressed & 4) {
                 if (!(D_00246930[row][column][0] != 0xFF)) {
-                    s32 item = D_00246908[row];
+                    s32 item = gOwnedSetSkillIds[row];
                     Set *set = sets + ((Link *) (((u8 *) items) + items[item].link))->set;
                     if (set->skill[column].rank == 0) {
                         MsgPlaySound(4);
                     } else {
-                        func_001C9288(member, slot, D_00246908[row], column, 1);
-                        func_001A47E8();
+                        MemberRecalcStats(member, slot, gOwnedSetSkillIds[row], column, 1);
+                        MenuBuildOwnedSetSkills();
                         gMenuPage = 0x5100;
                         MsgPlaySound(2);
-                        func_001C00E0(1, 4, 1);
+                        MenuWindowPlaceOffside(1, 4, 1);
                     }
                 } else {
                     MsgPlaySound(4);
@@ -378,7 +378,7 @@ void func_001A8248(void) {
                 if (pressed & 2) {
                 MsgPlaySound(3);
                 gMenuPage -= 0x100;
-                func_001C00E0(1, 4, 1);
+                MenuWindowPlaceOffside(1, 4, 1);
             } else {
                 s32 old;
                 if (pressed & 0x20) {
@@ -395,7 +395,7 @@ void func_001A8248(void) {
                 }
                 if (pressed & 0x30) {
                     MsgPlaySound(1);
-                    D_002373E4 |= 0x80;
+                    gMenuRedrawFlags |= 0x80;
                 }
                 pressed = gFieldPad->pressed;
                 old = row;
@@ -414,11 +414,11 @@ void func_001A8248(void) {
                 if (pressed & 0xC0) {
                     if (old != row) {
                         MsgPlaySound(1);
-                        MenuDrawItemName(D_00246908[row], 3);
-                        func_001A5818(D_00246908[row], 0, 4);
-                        MenuDrawSetSkillName(D_00246908[row], column);
-                        func_001C00E0(2, 2, 2);
-                        func_001C0000(2, 3, 1);
+                        MenuDrawItemName(gOwnedSetSkillIds[row], 3);
+                        MenuDrawSetSkillColumn(gOwnedSetSkillIds[row], 0, 4);
+                        MenuDrawSetSkillName(gOwnedSetSkillIds[row], column);
+                        MenuWindowPlaceOffside(2, 2, 2);
+                        MenuWindowSlide(2, 3, 1);
                     } else {
                         MsgPlaySound(4);
                     }

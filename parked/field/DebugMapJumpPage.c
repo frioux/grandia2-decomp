@@ -13,7 +13,7 @@ extern s32 D_0023653C;
 extern s32 D_00236540[];
 extern u8 *D_00236E44;
 extern s32 D_00239ED0;
-extern s32 *evtAreaTable;
+extern s32 *fldModelTable;
 extern char D_0023C508[];
 extern s32 D_00245890;
 extern s32 D_00245894;
@@ -27,8 +27,8 @@ extern u16 gFieldMap;
 
 s32 FieldGetState(void);
 void FieldMapRequest(s32 map, s32 entry);
-s32 func_001FD688(s32 index);
-s32 func_001FD748(s32 map);
+s32 FieldMapListGet(s32 index);
+s32 FieldMapListNearestIndex(s32 map);
 char *func_00207788(s32 value);
 
 
@@ -125,10 +125,10 @@ void DebugMapJumpPage(void) {
                 if (D_0023653C < 0) {
                     D_0023653C = 0;
                 }
-                D_002458D0 = func_001FD688(D_0023653C);
+                D_002458D0 = FieldMapListGet(D_0023653C);
                 while (D_002458D0 == (-1)) {
                     D_0023653C--;
-                    D_002458D0 = func_001FD688(D_00245890);
+                    D_002458D0 = FieldMapListGet(D_00245890);
                 }
             }
         }
@@ -160,7 +160,7 @@ void DebugMapJumpPage(void) {
                     }
                     D_00245894 = (u16) D_00245894;
                 } else {
-                    D_00245890 = func_001FD748(D_00245894);
+                    D_00245890 = FieldMapListNearestIndex(D_00245894);
                     if (gFieldPad->pressed & 0x80) {
                         D_00245890++;
                     }
@@ -170,10 +170,10 @@ void DebugMapJumpPage(void) {
                     if (D_00245890 < 0) {
                         D_00245890 = 0;
                     }
-                    if (func_001FD688(D_00245890) == (-1)) {
+                    if (FieldMapListGet(D_00245890) == (-1)) {
                         D_00245890--;
                     }
-                    D_00245894 = func_001FD688(D_00245890);
+                    D_00245894 = FieldMapListGet(D_00245890);
                 }
                     break;
                 case 3: {
@@ -218,7 +218,7 @@ void DebugMapJumpPage(void) {
                     }
                     D_00245894 = (u16) D_00245894;
                 } else {
-                    D_00245890 = func_001FD748(D_00245894);
+                    D_00245890 = FieldMapListNearestIndex(D_00245894);
                     if (gFieldPad->pressed & 0x80) {
                         D_00245890++;
                     }
@@ -228,10 +228,10 @@ void DebugMapJumpPage(void) {
                     if (D_00245890 < 0) {
                         D_00245890 = 0;
                     }
-                    if (func_001FD688(D_00245890) == (-1)) {
+                    if (FieldMapListGet(D_00245890) == (-1)) {
                         D_00245890--;
                     }
-                    D_00245894 = func_001FD688(D_00245890);
+                    D_00245894 = FieldMapListGet(D_00245890);
                 }
             } else {
                 if (D_00236528 < 0) {
@@ -354,9 +354,9 @@ void DebugMapJumpPage(void) {
                     D_002458C4 = 0;
                     D_002458C8 = 0;
                     do {
-                        found = func_001FD688(index);
+                        found = FieldMapListGet(index);
                         if (found != (-1)) {
-                            s32 id = func_001FD688(index);
+                            s32 id = FieldMapListGet(index);
                             if ((last & 0xFF00) != (id & 0xFF00)) {
                                 last = id;
                                 if (n == D_00236538) {
@@ -383,9 +383,9 @@ void DebugMapJumpPage(void) {
                     D_00245894 = 0;
                     D_002458CC = 0;
                     do {
-                        found = func_001FD688(index);
+                        found = FieldMapListGet(index);
                         if (found != (-1)) {
-                            s32 id = func_001FD688(index);
+                            s32 id = FieldMapListGet(index);
                             do {
                             } while (0);
                             if ((D_002458C4 & 0xFF00) == (id & 0xFF00)) {
@@ -419,7 +419,7 @@ void DebugMapJumpPage(void) {
         s32 seconds;
         njPrint(0x20008, STR_0023C7B0, D_002458D0);
         njPrint(0x20009, STR_0023C7E8, D_00236540[*D_00236E44]);
-        njPrint(0x2000A, STR_0023C7F8, *evtAreaTable);
+        njPrint(0x2000A, STR_0023C7F8, *fldModelTable);
         func_0025F2C8(&minutes, &seconds);
         njPrint(0x2000B, STR_0023C808, minutes);
         njPrint(0x2000C, STR_0023C820, seconds);

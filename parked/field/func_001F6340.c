@@ -45,11 +45,11 @@ typedef struct Item {
 
 extern s32 D_002397F4;
 
-Chr *func_001CEE38(s32);
+Chr *PartyMemberGet(s32);
 s32 EvtAreaGetCount(void);
 Area *EvtAreaGet(s32);
 Item *func_001F3BD0(s16);
-void func_001F4318(Vec4 *, f32 *, u8 *);
+void VecSubDirMoveCmd(Vec4 *, f32 *, u8 *);
 Model *FldObjGet(s32);
 f32 VuVecDot(Vec4 *, Vec4 *);
 void *SndAlloc(s32);
@@ -57,7 +57,7 @@ void SndPlayAt(void *, s32, u8 *);
 
 /* One frame of the switches the leader can step near. */
 void func_001F6340(void) {
-    Model *leader = func_001CEE38(0)->model;
+    Model *leader = PartyMemberGet(0)->model;
     f32 radius = leader->radius;
     f32 *pos = leader->pos;
     s32 off = D_002397F4 & 1;
@@ -79,7 +79,7 @@ void func_001F6340(void) {
             continue;
         }
         range = radius + item->radius;
-        func_001F4318(&d, pos, item->model + 8);
+        VecSubDirMoveCmd(&d, pos, item->model + 8);
         d.w = 0.0f;
         dist = sqrtf(VuVecDot(&d, &d));
         if (dist < range) {
@@ -130,7 +130,7 @@ void func_001F6340(void) {
                 if (link != FldObjGet(item->id)) {
                     continue;
                 }
-                if (func_001CEE38(0)->model->motion > 10) {
+                if (PartyMemberGet(0)->model->motion > 10) {
                     item->state &= 0xFFFE;
                 }
             }

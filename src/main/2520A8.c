@@ -25,18 +25,18 @@ typedef struct {
     void *arc;
 } Entry;
 
-extern Entry sndBgmChannels[];
+extern Entry gAfsPartitions[];
 
 extern void memset(s32 *, s32, s32);
-extern s32 D_401B20[];
+extern s32 gAfsHandles[];
 
-void func_002520A8(void) {
-    memset((s32 *)sndBgmChannels, 0, 0x83C0);
-    memset(D_401B20, 0, 0x300);
+void afsReset(void) {
+    memset((s32 *)gAfsPartitions, 0, 0x83C0);
+    memset(gAfsHandles, 0, 0x300);
 }
 
-extern s32 D_002E6518;
-extern void func_002520A8(void);
+extern s32 gAfsNeedsReset;
+extern void afsReset(void);
 extern void memFree(void *);
 extern void *memAlloc(s32);
 extern char *strcpy(char *, const char *);
@@ -49,34 +49,34 @@ extern void *memcpy(void *, const void *, u32);
 s32 afsLoadPartition(s32 n, const char *name, s32 unused, s32 count) {
     u8 *buffer;
 
-    if (D_002E6518 != 0) {
-        func_002520A8();
-        D_002E6518 = 0;
+    if (gAfsNeedsReset != 0) {
+        afsReset();
+        gAfsNeedsReset = 0;
     }
-    if (sndBgmChannels[n].arc != 0) {
-        memFree(sndBgmChannels[n].arc);
+    if (gAfsPartitions[n].arc != 0) {
+        memFree(gAfsPartitions[n].arc);
     }
-    strcpy(sndBgmChannels[n].name, name);
-    sndBgmChannels[n].file = gdFsOpen(name, 0);
-    if (sndBgmChannels[n].file == 0) {
+    strcpy(gAfsPartitions[n].name, name);
+    gAfsPartitions[n].file = gdFsOpen(name, 0);
+    if (gAfsPartitions[n].file == 0) {
         return -1;
     }
-    sndBgmChannels[n].size = count * 8 + 0x10;
+    gAfsPartitions[n].size = count * 8 + 0x10;
     buffer = memAlloc(((count * 8 + 0x80F) >> 11 << 11) + 0x800);
-    if (gdFsRead(sndBgmChannels[n].file, (sndBgmChannels[n].size + 0x7FF) >> 11, buffer) != 0) {
+    if (gdFsRead(gAfsPartitions[n].file, (gAfsPartitions[n].size + 0x7FF) >> 11, buffer) != 0) {
         memFree(buffer);
-        gdFsClose(sndBgmChannels[n].file);
+        gdFsClose(gAfsPartitions[n].file);
         return -1;
     }
     {
-        Info *info = &sndBgmChannels[n].info;
-        *info = *sndBgmChannels[n].file->node->info;
+        Info *info = &gAfsPartitions[n].info;
+        *info = *gAfsPartitions[n].file->node->info;
     }
-    gdFsClose(sndBgmChannels[n].file);
-    sndBgmChannels[n].arc = memAlloc(sndBgmChannels[n].size);
-    memcpy(sndBgmChannels[n].arc, buffer, sndBgmChannels[n].size);
+    gdFsClose(gAfsPartitions[n].file);
+    gAfsPartitions[n].arc = memAlloc(gAfsPartitions[n].size);
+    memcpy(gAfsPartitions[n].arc, buffer, gAfsPartitions[n].size);
     memFree(buffer);
-    sndBgmChannels[n].count = count;
+    gAfsPartitions[n].count = count;
     return 0;
 }
 
@@ -110,10 +110,10 @@ typedef struct  {
     FileInfo info;
     u8 unk60[0x1C];
 } FileRecord;
-#define SLOTS ((StreamSlot *) D_401B20)
+#define SLOTS ((StreamSlot *) gAfsHandles)
 extern FileRecord D_401E38[];
 
-StreamSlot *func_002522D8(const char *name) {
+StreamSlot *afsOpenByName(const char *name) {
     StreamSlot *slot = SLOTS;
     s32 i;
     s32 id;

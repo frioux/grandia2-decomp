@@ -22,7 +22,7 @@ void func_00204B60(void) {
     gFieldMenuOpen = 1;
     D_00237298 = 1;
     gMenuPage = 0xE000;
-    func_002530E0(0, 0, 0, 0);
+    mcInit(0, 0, 0, 0);
     func_001A3E50(1);
 }
 

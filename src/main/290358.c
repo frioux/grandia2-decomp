@@ -4,7 +4,7 @@ typedef struct {
     u64 lo, hi;
 } Q;
 
-Q *func_00290358(Q *p) {
+Q *dbgPacketBegin(Q *p) {
     p[0].lo = 0x1000000000000002;
     p[0].hi = 0xE;
     p[1].lo = 0;

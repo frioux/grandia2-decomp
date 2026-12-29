@@ -9,7 +9,7 @@ typedef struct {
     s32 unk4;
 } SoundStatus;
 extern SoundWork endingSndManager;
-s32 func_0017BB80(void) {
+s32 SoundAllocSlot(void) {
     s32 i;
 
     for (i = 0; i < endingSndManager.slotCount; i++) {

@@ -4,7 +4,7 @@ extern s32 gMenuItemListCounts[];
 extern s32 *gMenuItemLists;
 extern void MenuDrawItemName(s32 handle, s32 n);
 
-void func_001C3DC0(s32 first, s32 group) {
+void ShopDrawItemNames(s32 first, s32 group) {
     s32 i;
     s32 end;
     s32 n;

@@ -2,7 +2,7 @@
 
 extern u8 *D_0023B18C;
 
-void func_00223A28(s32 arg0) {
+void FldRainSplashKill(s32 arg0) {
     s32 temp_new;
     temp_new = arg0 * 0x10;
     *(D_0023B18C + temp_new) = 0;
@@ -24,7 +24,7 @@ extern f32 D_0023B1B8[3];
 extern f32 D_0023B1CC;
 extern s32 D_0023B19C;
 
-void func_00223A40(f32 *out, f32 *out2) {
+void FldRainGetSetup(f32 *out, f32 *out2) {
     out[0] = D_0023B1A0;
     out[1] = D_0023B1A4;
     out[2] = D_0023B1A8;

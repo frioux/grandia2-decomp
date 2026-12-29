@@ -111,8 +111,8 @@ typedef struct {
     s32 status; /* 2: ready, 1: first field shown, 0: free */
 } VoTag;
 
-extern volatile s32 D_00401804, D_00401808, D_00401810, D_00401818, D_0040180C, D_00401894;
-extern s32 D_00401830;
+extern volatile s32 movDispActive, movVblankCount, movOddField, movFrameStarve, movFrameSent, movFrameCount;
+extern s32 movPaused;
 extern char movVoBuf[];
 extern VoTag *voBufGetTag(const char *, u8 **);
 
@@ -121,31 +121,31 @@ s32 movVblank(s32 field) {
     u8 *picture;
     VoTag *tag;
 
-    D_00401810 = field & 1;
-    if (D_00401804 == 0) {
+    movOddField = field & 1;
+    if (movDispActive == 0) {
         return 0;
     }
-    D_00401808++;
+    movVblankCount++;
     tag = voBufGetTag(movVoBuf, &picture);
     if (tag == 0) {
-        D_00401818++;
+        movFrameStarve++;
         return 0;
     }
-    if (D_00401830 != 0) {
+    if (movPaused != 0) {
         return (s32)picture;
     }
-    if (D_00401810 == 0 && tag->status == 2) {
+    if (movOddField == 0 && tag->status == 2) {
         tag->status = 1;
         return (s32)picture;
     }
-    if (D_00401810 != 0 && tag->status == 1) {
-        if (D_00401830 == 0) {
-            D_00401894++;
+    if (movOddField != 0 && tag->status == 1) {
+        if (movPaused == 0) {
+            movFrameCount++;
         }
         tag->status = 0;
-        D_0040180C = 1;
+        movFrameSent = 1;
         return (s32)picture;
     }
-    D_00401818 = 0;
+    movFrameStarve = 0;
     return 0;
 }

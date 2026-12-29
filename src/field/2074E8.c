@@ -2,7 +2,7 @@
 
 extern u16 gMsgState;
 
-s32 func_002074E8(void) {
+s32 MsgBlocksPlay(void) {
     if (gMsgState == 0xFFFF) {
         return 0;
     }

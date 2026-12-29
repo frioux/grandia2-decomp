@@ -4,7 +4,7 @@ typedef struct {
     s32 w[11];
 } S;
 
-void func_00273470(S *src, S *dst) {
+void thTexInfoCopy(S *src, S *dst) {
     *dst = *src;
 }
 
@@ -24,16 +24,16 @@ typedef struct {
     u16 format;
 } Tex;
 
-extern s32 func_00273DF0(s32);
-extern u32 func_002730E8(Entry *);
-extern u32 func_00273D98(u32, s32);
-extern u8 *func_00273250(Tex *, u8 *, s32 *);
-extern s32 func_00271FF0(Entry *);
-extern void func_0026E6C8(void *, s32, u8 *, u8 *, s32, s32);
-extern void func_0026D6B8(void *, s32, u8 *, u8 *, s32);
+extern s32 thTexTypeToPsm(s32);
+extern u32 thTexDataSize(Entry *);
+extern u32 thTexPixelBytes(u32, s32);
+extern u8 *thTexReadCodebook(Tex *, u8 *, s32 *);
+extern s32 thTexIsFullSize(Entry *);
+extern void pvrConvTextureFullSize(void *, s32, u8 *, u8 *, s32, s32);
+extern void pvrConvTexture(void *, s32, u8 *, u8 *, s32);
 extern void scePrintf(char *, ...);
 extern char D_003FE5C8[];
-extern u8 D_00BBB500[];
+extern u8 thTexWorkBuffer[];
 
 /* Convert a texture's pixels to the form the GS takes, in a work buffer if the
  * caller gives none. */
@@ -43,34 +43,34 @@ u8 *thTex_Load_Conv(Tex *tex, u8 *data, s32 a2, u8 *out, s32 a4) {
     s32 flag;
     s32 size;
 
-    func_00273DF0(entry->group);
-    entry->handle = func_002730E8(entry);
+    thTexTypeToPsm(entry->group);
+    entry->handle = thTexDataSize(entry);
     if (out == 0) {
-        size = func_00273D98(entry->width * entry->height, entry->group);
+        size = thTexPixelBytes(entry->width * entry->height, entry->group);
         if (size > 0x200040) {
             scePrintf(D_003FE5C8, size, 0x200040);
             for (;;) {
             }
         }
-        out = D_00BBB500;
+        out = thTexWorkBuffer;
     }
     switch ((u32)(tex->format & 0x7F00)) {
     case 0x300:
     case 0x400:
     case 0x1000:
     case 0x1100:
-        data = func_00273250(tex, data, &flag);
-        if (func_00271FF0(entry)) {
-            func_0026E6C8(image, flag, data, out, a2, a4);
+        data = thTexReadCodebook(tex, data, &flag);
+        if (thTexIsFullSize(entry)) {
+            pvrConvTextureFullSize(image, flag, data, out, a2, a4);
         } else {
-            func_0026D6B8(image, flag, data, out, a2);
+            pvrConvTexture(image, flag, data, out, a2);
         }
         break;
     default:
-        if (func_00271FF0(entry)) {
-            func_0026E6C8(image, 0, data, out, a2, a4);
+        if (thTexIsFullSize(entry)) {
+            pvrConvTextureFullSize(image, 0, data, out, a2, a4);
         } else {
-            func_0026D6B8(image, 0, data, out, a2);
+            pvrConvTexture(image, 0, data, out, a2);
         }
         break;
     }

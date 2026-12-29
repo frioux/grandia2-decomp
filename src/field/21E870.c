@@ -11,7 +11,7 @@ typedef struct  {
 } S23B140;
 extern S23B140 *D_0023B140;
 
-S21E870 *func_0021E870(void) {
+S21E870 *PartTexFindFree(void) {
     S23B140 *t = D_0023B140;
     s32 n = t->count;
     s32 i;

@@ -6,7 +6,7 @@ extern f32 D_0023AF38;
 extern f32 D_0023AF40;
 extern f32 D_0023AF44;
 extern f32 D_0023AF48;
-extern s32 func_002220D8(void);
+extern s32 FogIsOn(void);
 
 void func_0021A890(s32 arg0, s32 arg1) {
     s32 flags = D_0023AF1C;
@@ -15,7 +15,7 @@ void func_0021A890(s32 arg0, s32 arg1) {
         njPopMatrixEx();
     }
     if (flags & 0x20) {
-        if (func_002220D8() != 0) {
+        if (FogIsOn() != 0) {
             njFogEnable();
         }
         if (arg1 != 0) {
@@ -61,8 +61,8 @@ void func_0021A940(void *obj, s32 keep) {
             break;
         case 2:
             njCnkSetGaMultiAmbient(1.0f, 1.0f, 1.0f);
-            func_0025E048(0, 0);
-            func_0025E0C8(0, 0);
+            njCnkSetGaMultiLightSwitch(0, 0);
+            njCnkSetGaMultiSpotLightSwitch(0, 0);
             break;
         }
         D_0023AF19 &= 6;
@@ -70,8 +70,8 @@ void func_0021A940(void *obj, s32 keep) {
         D_0023AFE8 = 0;
     } else if (flags & 0x40) {
         if (keep != 0) {
-            func_0025E048(0, 0);
-            func_0025E0C8(0, 0);
+            njCnkSetGaMultiLightSwitch(0, 0);
+            njCnkSetGaMultiSpotLightSwitch(0, 0);
             D_0023AF19 = 4;
         } else {
             njCnkSetEasyLightIntensity(0.0f, D_0023AF38);

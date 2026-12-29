@@ -42,7 +42,7 @@ void func_011C4488(s32 a0, s32 a1) {
             v18 = (M(f32, v8, 0x10) - M(f32, *(s32 *)btlCameraShotPtr, 0x28));
             njUnitVector(((u8 *)&v10));
             v3C = (1.0f / M(f32, v34, 0x20));
-            func_00257580(3);
+            njCnkSetEasyMultiLight(3);
             njCnkSetEasyMultiLightSwitch(1, 0);
             njCnkSetEasyMultiLightSwitch(2, 1);
             njCnkSetEasyMultiLightSwitch(3, 1);

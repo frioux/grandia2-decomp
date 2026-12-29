@@ -20,14 +20,14 @@ typedef struct {
     f32 x, y, z;
 } Vec1CDAE8;
 
-extern Obj1CDAE8 *func_001CEE38(s32 index);
+extern Obj1CDAE8 *PartyMemberGet(s32 index);
 extern Vec1CDAE8 chrLadderWork[];
 extern s32 D_00246D08;
 extern void FldInputLockSet(s32 arg0, s32 arg1);
 
 /* start a climb between two points */
 void ChrLadderStart(Vec1CDAE8 *ends, f32 angle) {
-    Obj1CDAE8 *lead = func_001CEE38(0);
+    Obj1CDAE8 *lead = PartyMemberGet(0);
     float new_var;
     Model1CDAE8 *m;
     s32 i;
@@ -72,7 +72,7 @@ void ChrLadderStart(Vec1CDAE8 *ends, f32 angle) {
         step = 30;
     }
     for (i = 0; i < 4; i++) {
-        lead = func_001CEE38(i);
+        lead = PartyMemberGet(i);
         if (lead != 0) {
             lead->delay = i * step;
   do { } while (0);

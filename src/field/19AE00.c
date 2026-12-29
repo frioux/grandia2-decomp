@@ -34,8 +34,8 @@ extern u8 D_00237128[];
 extern s8 D_0023718C;
 
 Actor *ChrTenantFindById(u8 index);
-Party *func_001FCDD8();
-void *func_0020DDB8(u8 index);
+Party *FldCamConfigGet();
+void *FldObjFindById(u8 index);
 void PartyPickMotionA(s32 state, void *pose, void *effect);
 void PartyPickMotionB(s32 state, void *pose, void *effect);
 void PartyPickMotionC(s32 state, void *pose, void *effect);
@@ -55,7 +55,7 @@ void PartyPickAnimate(Screen *screen) {
     } else {
         state = 1;
     }
-    party = func_001FCDD8();
+    party = FldCamConfigGet();
     for (i = 0; i < 4; i++) {
         s32 who = screen->member[i];
         u8 *slot = D_00237128 + who;
@@ -63,7 +63,7 @@ void PartyPickAnimate(Screen *screen) {
 
         if (actor != 0) {
             void *pose = actor->pose;
-            void *effect = func_0020DDB8(party->member[*slot].other);
+            void *effect = FldObjFindById(party->member[*slot].other);
 
             if (pose != 0 && effect != 0) {
                 switch (who) {

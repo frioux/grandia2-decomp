@@ -1,16 +1,13 @@
 #include "field_read.h"
 
 extern s32 D_0023A3F0; /* the next request's id */
-extern FieldReadSlot *func_00208180();
-extern FieldReadSlot *func_00208140(void);
-extern void func_00207E68(FieldReadSlot *slot);
 
-void FieldReadFree(void) {
-    func_00208180()->used = 0;
+void FieldReadFree(s32 id) {
+    FieldReadSlotFind(id)->used = 0;
 }
 
 s32 FieldReadState(s32 id) {
-    FieldReadSlot *slot = func_00208180(id);
+    FieldReadSlot *slot = FieldReadSlotFind(id);
 
     if (slot == NULL) {
         return 0;
@@ -20,7 +17,7 @@ s32 FieldReadState(s32 id) {
 }
 
 void *FieldReadData(s32 id) {
-    FieldReadSlot *slot = func_00208180(id);
+    FieldReadSlot *slot = FieldReadSlotFind(id);
 
     if (slot == NULL) {
         return 0;
@@ -30,7 +27,7 @@ void *FieldReadData(s32 id) {
 }
 
 s32 FieldReadSectors(s32 id) {
-    FieldReadSlot *slot = func_00208180(id);
+    FieldReadSlot *slot = FieldReadSlotFind(id);
 
     if (slot == NULL) {
         return 0;
@@ -40,7 +37,7 @@ s32 FieldReadSectors(s32 id) {
 }
 
 s32 FieldReadStart(s32 partition, s32 file, void *(*alloc)(s32)) {
-    FieldReadSlot *slot = func_00208140();
+    FieldReadSlot *slot = FieldReadSlotNew();
 
     slot->id = D_0023A3F0++;
     slot->alloc = alloc;
@@ -50,6 +47,6 @@ s32 FieldReadStart(s32 partition, s32 file, void *(*alloc)(s32)) {
     slot->unk10 = 0;
     slot->sectors = 0;
     slot->used = 1;
-    func_00207E68(slot);
+    FieldReadQueuePush(slot);
     return slot->id;
 }

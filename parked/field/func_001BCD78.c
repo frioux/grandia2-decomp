@@ -52,18 +52,18 @@ typedef struct {
 } Name;
 
 extern Name D_00238978[];
-extern s8 D_002397FD;
-#define FLAG D_002397FD
-#define FLAG D_002397FD
+extern s8 gDebugEnabled;
+#define FLAG gDebugEnabled
+#define FLAG gDebugEnabled
 extern Saved *D_0023A35C;
 extern Member *gMembers;
 extern Level *D_0023A364;
 extern s32 D_0023A3A4;
 extern s32 func_00206898(void);
-extern Member *func_001C8998(Member *member, s8 stat, s16 amount, s32 arg3);
+extern Member *MemberEquip(Member *member, s8 stat, s16 amount, s32 arg3);
 
 /* rebuilds the members' records from what the save keeps of them */
-void func_001BCD78(void) {
+void MenuCommitPartyChanges(void) {
     Member *member;
     Saved *saved;
     Level *level;
@@ -138,22 +138,22 @@ void func_001BCD78(void) {
         for (j = 0; j < 6; j++) {
             switch ((u32)j) {
             case 0:
-                member = func_001C8998(member, j, saved->bonus[0], 2);
+                member = MemberEquip(member, j, saved->bonus[0], 2);
                 break;
             case 1:
-                member = func_001C8998(member, j, saved->bonus[1], 2);
+                member = MemberEquip(member, j, saved->bonus[1], 2);
                 break;
             case 2:
-                member = func_001C8998(member, j, saved->bonus[2], 2);
+                member = MemberEquip(member, j, saved->bonus[2], 2);
                 break;
             case 3:
-                member = func_001C8998(member, j, saved->bonus[3], 2);
+                member = MemberEquip(member, j, saved->bonus[3], 2);
                 break;
             case 4:
-                member = func_001C8998(member, j, saved->bonus[4], 2);
+                member = MemberEquip(member, j, saved->bonus[4], 2);
                 break;
             case 5:
-                member = func_001C8998(member, j, saved->bonus[5], 2);
+                member = MemberEquip(member, j, saved->bonus[5], 2);
                 break;
             }
         }

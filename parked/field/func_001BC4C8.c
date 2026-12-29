@@ -44,10 +44,10 @@ extern s32 FieldReadSectors(s32 read);
 extern void *FieldReadData();
 extern s32 FieldReadFree(s32 read);
 extern void *FieldStaticAlloc32(s32 size);
-extern s32 func_001BC430(void);
+extern s32 TextBuffersAlloc(void);
 extern s32 func_001BC3B0(char *name, s32 arg1);
 
-s32 func_001BC4C8(void) {
+s32 MenuLoadResourcesStep(void) {
     s32 read;
     void *data;
     void *buffer;
@@ -57,13 +57,13 @@ s32 func_001BC4C8(void) {
             D_00246A88 = (s32) FieldStaticAlloc32(0x118);
             D_00246A8C = 0xA0;
             D_00246A90 = 0;
-            func_001BC430();
+            TextBuffersAlloc();
             D_0023A398 = (s32) FieldStaticAlloc32(0x49000);
             gSaveData = FieldStaticAlloc32(0x678);
             gMembers[0] = FieldStaticAlloc32(0x57C);
             (*(void (**)(s32 *, s32, s32))memsetSlot)(gSaveData, 0, 0x678);
             (*(void (**)(s32 *, s32, s32))memsetSlot)(gMembers[0], 0, 0x57C);
-            func_00255838(D_0023A354);
+            gdFsSetDir(D_0023A354);
             func_001BC3B0(STR_00240E80, 0xB);
             func_001BC3B0(STR_00240E90, 0xC);
             func_001BC3B0(STR_00240EA0, 0x15);

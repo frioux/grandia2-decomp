@@ -39,14 +39,14 @@ void MtxSetTranslationVec(f32 *);
 void MtxRotateXYZ(s32, s32, s32);
 void MtxTransScale(f32, f32, f32);
 void MtxTransformFull(Vec4 *, Vec4 *);
-void func_001DCDF8(Box *, s32, s32, s32);
+void MapPolyAddTriangle(Box *, s32, s32, s32);
 
 static inline void Scale(f32 *size, f32 x, f32 y, f32 z) {
     MtxTransScale(size[0] * x, size[1] * y, size[2] * z);
 }
 
 /* Adds the twelve triangles of a box's sides. */
-void func_001DCF30(Box *o) {
+void MapPolyAddBox(Box *o) {
     Vec4 pos;
     s8 flags;
     f32 x, y, z;
@@ -90,17 +90,17 @@ void func_001DCF30(Box *o) {
     MtxTransformFull(++src, ++dst);
     MtxTransformFull(++src, ++dst);
     MtxTransformFull(src + 1, dst + 1);
-    func_001DCDF8(o, 0, 1, 2);
-    func_001DCDF8(o, 3, 2, 1);
-    func_001DCDF8(o, 4, 5, 0);
-    func_001DCDF8(o, 1, 0, 5);
-    func_001DCDF8(o, 0, 2, 4);
-    func_001DCDF8(o, 6, 4, 2);
-    func_001DCDF8(o, 1, 5, 3);
-    func_001DCDF8(o, 7, 3, 5);
-    func_001DCDF8(o, 2, 3, 6);
-    func_001DCDF8(o, 7, 6, 3);
-    func_001DCDF8(o, 6, 7, 4);
-    func_001DCDF8(o, 5, 4, 7);
+    MapPolyAddTriangle(o, 0, 1, 2);
+    MapPolyAddTriangle(o, 3, 2, 1);
+    MapPolyAddTriangle(o, 4, 5, 0);
+    MapPolyAddTriangle(o, 1, 0, 5);
+    MapPolyAddTriangle(o, 0, 2, 4);
+    MapPolyAddTriangle(o, 6, 4, 2);
+    MapPolyAddTriangle(o, 1, 5, 3);
+    MapPolyAddTriangle(o, 7, 3, 5);
+    MapPolyAddTriangle(o, 2, 3, 6);
+    MapPolyAddTriangle(o, 7, 6, 3);
+    MapPolyAddTriangle(o, 6, 7, 4);
+    MapPolyAddTriangle(o, 5, 4, 7);
     njPopMatrixEx();
 }

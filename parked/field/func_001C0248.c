@@ -167,17 +167,17 @@ extern MsgState gMsgState;
 extern MsgWindow gMsgWindow;
 extern MsgChannel D_00236D28[11];
 extern MsgBox D_00236CD0[2];
-extern MsgPortrait D_00236D10[3];
+extern MsgPortrait gMsgPortraits[3];
 
 s32 EvtScnrFlagGet(s32 flag);
-SndManager *func_0019C260(void);
+SndManager *SndGetManager(void);
 s32 SndAlloc(s32 sound);
 s32 SndPlay(s32 handle, s32 sound);
 s32 SndSetVolume(s32 handle, s32 volume, s32 time);
 void SndFree(s32 handle);
 extern FieldPad *gFieldPad;
 extern u16 gMenuPage;
-extern u8 D_002425C8[];
+extern u8 gMenuWheelPages[];
 extern void MsgPlaySound(s32 sound);
 
 inline static s32 Zero(s32 page, s32 other, s32 zero) {
@@ -188,7 +188,7 @@ inline static s32 One(s32 page, s32 other, s32 one) {
     return (page != 1) ? (other) : (one);
 }
 
-void func_001C0248(void) {
+void MenuTutorialInput(void) {
     s32 c;
     if (D_00237938.unk34 < 160.0f) {
         return;
@@ -338,6 +338,6 @@ void func_001C0248(void) {
         }
         D_00237938.turn = 0;
         D_00237938.spin = 0;
-        gMenuPage = D_002425C8[D_00237938.choice] << 12;
+        gMenuPage = gMenuWheelPages[D_00237938.choice] << 12;
     }
 }

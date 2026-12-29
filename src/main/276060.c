@@ -14,10 +14,10 @@ extern s32 fsClose(s32 handle);
 extern s32 sceSifCheckStatRpc(void *client);
 extern s32 sceSifGetOtherData(void *receive, void *source, void *destination, s32 size, s32 mode);
 
-s32 func_00276060(void) {
+s32 fsUnused4(void) {
     return 0;
 }
 
-s32 func_00276068(void) {
+s32 fsUnused5(void) {
     return 0;
 }

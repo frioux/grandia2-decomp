@@ -85,13 +85,13 @@ typedef struct Chr {
 
 extern OccsTable *occsTable;
 s32 OccCondCheck(OccCond *);
-s32 func_001E41B8(s32);
-Chr *func_001CEE38(s32);
+s32 OccIsActive(s32);
+Chr *PartyMemberGet(s32);
 EvtArea *EvtAreaGet(s16);
 f32 FldCalcYaw(f32 *, f32 *);
 void OccWake(s16);
 void OccsWake(s16);
-void func_00207828(s32, s32);
+void NoteLogAdd(s32, s32);
 s32 EvtAreaGetResult(s16);
 
 void OccsUpdate(void) {
@@ -127,7 +127,7 @@ void OccsUpdate(void) {
                         }
                         break;
                     } else if (it->cmds[idx].op == 2) {
-                        if (func_001E41B8(it->cmds[idx].arg) != 0) {
+                        if (OccIsActive(it->cmds[idx].arg) != 0) {
                             break;
                         }
                         idx++;
@@ -136,13 +136,13 @@ void OccsUpdate(void) {
                         if (it->cmds[a].op != 0x101) {
                             idx++;
                         } else {
-                            if (func_001E41B8(it->cmds[a].arg) != 0) {
+                            if (OccIsActive(it->cmds[a].arg) != 0) {
                                 break;
                             }
                             idx++;
                         }
                     } else if (it->cmds[idx].op == 4) {
-                        e = func_001CEE38(0);
+                        e = PartyMemberGet(0);
                         o = EvtAreaGet(it->areaId);
                         if (e != 0 && o != 0) {
                             e->heading = (double)FldCalcYaw(o->pos, e->model->pos) * 65536.0 / 360.0;
@@ -159,7 +159,7 @@ void OccsUpdate(void) {
                         idx++;
                     } else {
                         idx++;
-                        func_00207828(0x50001, 0);
+                        NoteLogAdd(0x50001, 0);
                     }
                 }
                 if (idx >= 32) {
@@ -177,7 +177,7 @@ void OccsUpdate(void) {
                 }
                 break;
             default:
-                func_00207828(0x50000, 0);
+                NoteLogAdd(0x50000, 0);
                 break;
             }
         } else {

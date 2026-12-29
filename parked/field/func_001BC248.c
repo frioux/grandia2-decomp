@@ -12,7 +12,7 @@ typedef struct {
     u32 color[4];
 } Gradient;
 
-extern void func_001BE0B8(NJS_POINT2COL *poly, s32 n, f32 pri, u32 attr);
+extern void DrawTriangle2DScaled(NJS_POINT2COL *poly, s32 n, f32 pri, u32 attr);
 
 static inline void InitPoly(NJS_POINT2COL *poly, void *p, void *col, void *tex) {
     poly->p = p;
@@ -71,5 +71,5 @@ void func_001BC248(Gradient *gradient) {
     poly.p[1].x = (poly.p[3].x = r);
     poly.p[2].y = (poly.p[3].y = b);
     poly.p[0x2].x = (poly.p[2].x = x);
-    func_001BE0B8(&poly, 2, -15.9f, 0x62);
+    DrawTriangle2DScaled(&poly, 2, -15.9f, 0x62);
 }

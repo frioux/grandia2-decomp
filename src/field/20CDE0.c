@@ -1,36 +1,25 @@
 #include "common.h"
 
-extern s16 func_001CBB58(void);
-extern s32 func_001CEE38(s32);
+extern s16 PartyGetCount(void);
+extern void *PartyMemberGet(s32);
 
-s32 PartyHasMember(s32 arg0) {
-    s16 temp_v0;
-    s32 temp_v0_2;
-    s32 var_s0;
-    s32 var_v0;
-    var_s0 = 0;
-    temp_v0 = func_001CBB58();
-    do {
-        if (temp_v0 > 0) {
-            loop_2:
-            temp_v0_2 = func_001CEE38(var_s0);
-            var_s0 += 1;
-            if (temp_v0_2 != 0) {
-                if ((*((s16 *) (((u8 *) temp_v0_2) + 2))) == arg0) {
-                    return 1;
-                }
-                var_v0 = var_s0 < temp_v0;
-                goto block_6;
-            }
-            var_v0 = var_s0 < temp_v0;
-            block_6:
-            if (var_v0 == 0) {
-                return 0;
-            }
-            goto loop_2;
+typedef struct {
+    u8 pad0[2];
+    s16 id;
+} PartyMember;
+
+/* whether the character is in the party */
+s32 PartyHasMember(s32 id) {
+    s16 count = PartyGetCount();
+    s32 i;
+
+    for (i = 0; i < count; i++) {
+        PartyMember *member = PartyMemberGet(i);
+
+        if (member != 0 && member->id == id) {
+            return 1;
         }
     }
-    while (0);
     return 0;
 }
 
@@ -64,18 +53,18 @@ typedef struct {
 extern Area D_00239F20[];
 extern s32 D_00248724;
 extern s32 D_00248728;
-extern void func_002093F8(Area *);
+extern void MdlPoolSelect(Area *);
 extern s32 func_0020BB40(s32);
 extern void func_0020CBE0(void);
 extern s32 PartyAddMember(s32);
-extern void func_0020D130(s32);
-extern Slot *func_0020D248(s32);
-extern void func_00234088(s32, s32);
+extern void FieldPartyRemove(s32);
+extern Slot *PartyGetMemberById(s32);
+extern void TexChunksLoadFree(s32, s32);
 extern s32 func_00234278(s32);
 
 /* swaps the party member shown in place of another, keeping its position */
 s32 PartySwapMember(s32 from, s32 to) {
-    Slot *slot = func_0020D248(from);
+    Slot *slot = PartyGetMemberById(from);
 
     if (slot == 0) {
         return 0;
@@ -91,12 +80,12 @@ s32 PartySwapMember(s32 from, s32 to) {
         x = model->x;
         y = model->y;
         z = model->z;
-        func_0020D130(from);
+        FieldPartyRemove(from);
         func_0020CBE0();
         PartyAddMember(to);
-        func_00234088(D_00248724, D_00248728);
-        slot = func_0020D248(to);
-        func_002093F8(&D_00239F20[func_0020BB40(to)]);
+        TexChunksLoadFree(D_00248724, D_00248728);
+        slot = PartyGetMemberById(to);
+        MdlPoolSelect(&D_00239F20[func_0020BB40(to)]);
         next = slot->model;
         buffer = func_00234278(next->animation->unk18);
         next->buffer = buffer;
@@ -145,8 +134,8 @@ extern Entry D_00248580[];
 extern Party gParty;
 extern s32 D_0023A890[];
 extern s32 D_0023A88C;
-extern s32 func_0020CCB0(s32);
-extern Vec *func_001CF4E8(s32, s32);
+extern s32 FieldPartyModelAdd(s32);
+extern Vec *ChrTrailGet(s32, s32);
 
 s32 PartyAddMember(s32 id) {
     s32 result = PartyHasMember(id);
@@ -163,7 +152,7 @@ s32 PartyAddMember(s32 id) {
     }
     index = func_0020BB40(id);
     if (index == -1) {
-        if (func_0020CCB0(id) == 0) {
+        if (FieldPartyModelAdd(id) == 0) {
             return 0;
         }
     } else {
@@ -173,14 +162,14 @@ s32 PartyAddMember(s32 id) {
             entry->count = 1;
         }
     }
-    member = (Member *)func_0020D248(id);
+    member = (Member *)PartyGetMemberById(id);
     count = gParty.count;
     if (count >= 4) {
         return 0;
     }
     key = D_0023A890[member->id];
     for (i = 0; i < count; i++) {
-        if (key < D_0023A890[((Member *)func_001CEE38(i))->id]) {
+        if (key < D_0023A890[((Member *)PartyMemberGet(i))->id]) {
             for (j = count - 1; j >= i; j--) {
                 gParty.members[j + 1] = gParty.members[j];
             }
@@ -192,7 +181,7 @@ s32 PartyAddMember(s32 id) {
     gParty.members[count] = member;
     gParty.count++;
     D_0023A88C = 0;
-    at = func_001CF4E8(gParty.unk44, 0);
+    at = ChrTrailGet(gParty.unk44, 0);
     {
         PartyModel *model = member->model;
 

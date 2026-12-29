@@ -25,7 +25,7 @@ typedef struct  {
 } S21BD60;
 extern S239E58Model *D_00239E58;
 extern s32 D_0023B058;
-extern f32 func_001DD530(f32 *);
+extern f32 MapPolyGroundHeight(f32 *);
 extern s32 func_00214B68(f32 *, f32);
 
 void func_0021BD60(S21BD60 *obj, f32 size) {
@@ -44,7 +44,7 @@ void func_0021BD60(S21BD60 *obj, f32 size) {
     model->y = obj->y - 120.0f;
     model->z = obj->z;
     if (obj->flags & 0x2000) {
-        f32 ground = func_001DD530(&obj->x);
+        f32 ground = MapPolyGroundHeight(&obj->x);
         model->y -= obj->y - ground;
     }
     model->unk18 = D_0023B058 + 0x8000;
@@ -86,7 +86,7 @@ typedef struct  {
 extern u8 D_0023980B;
 extern S239840 gParty;
 extern s32 D_00239E5C;
-extern S21BF10Member *func_001CEE38(s32);
+extern S21BF10Member *PartyMemberGet(s32);
 extern void func_0021B808(S21BF10Body *, f32);
 
 void func_0021BF10(void) {
@@ -97,7 +97,7 @@ void func_0021BF10(void) {
         return;
     }
     for (i = 0; i < gParty.count; i++) {
-        member = func_001CEE38(i);
+        member = PartyMemberGet(i);
         if (member == 0) {
             continue;
         }

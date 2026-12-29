@@ -16,7 +16,7 @@ typedef struct {
     Entry1CF6A8 entries[1];
 } Trail1CF6A8;
 
-void func_001CF6A8(Trail1CF6A8 *trail, Vec1CF6A8 *pos, s32 value) {
+void ChrTrailFill(Trail1CF6A8 *trail, Vec1CF6A8 *pos, s32 value) {
     Entry1CF6A8 *e = trail->entries;
     u32 i;
 

@@ -13,27 +13,27 @@
 #define func_00251FB8Slot 0x100008
 #define func_00251FC0Slot 0x10000C
 #define func_00251FC8Slot 0x100010
-#define func_00251FD0Slot 0x100014
+#define afsGetSizeSlot 0x100014
 #define afsGetSectorsSlot 0x100018
 #define afsGetSectors (*(s32 (**)(void *))afsGetSectorsSlot)
 #define func_00251FE0Slot 0x10001C
 #define func_00251FE8Slot 0x100020
-#define func_00251FF0Slot 0x100024
-#define func_00251FF0 (*(s32 (**)(s32))func_00251FF0Slot)
+#define afsGetPartitionStateSlot 0x100024
+#define afsGetPartitionState (*(s32 (**)(s32))afsGetPartitionStateSlot)
 #define afsGetStateSlot 0x100028
 #define afsGetState (*(s32 (**)(void *))afsGetStateSlot)
-#define func_002520A8Slot 0x10002C
+#define afsResetSlot 0x10002C
 #define afsLoadPartitionSlot 0x100030
 #define afsLoadPartition (*(s32 (**)(s32, s32, s32, s32))afsLoadPartitionSlot)
-#define func_002522D8Slot 0x100034
-#define func_002522D8 (*(void * (**)(s32 *, s32))func_002522D8Slot)
+#define afsOpenByNameSlot 0x100034
+#define afsOpenByName (*(void * (**)(s32 *, s32))afsOpenByNameSlot)
 #define afsOpenSlot 0x100038
 #define afsOpen (*(s32 (**)(s32, s32))afsOpenSlot)
 #define afsReadSlot 0x10003C
 #define afsRead (*(void (**)(void *, s32, void *))afsReadSlot)
 #define func_00252678Slot 0x100040
 #define func_00252680Slot 0x100044
-#define func_00252688Slot 0x100048
+#define afsStopSlot 0x100048
 #define func_002526D0Slot 0x10004C
 #define func_002526D8Slot 0x100050
 #define func_002526E0Slot 0x100054
@@ -90,7 +90,7 @@
 #define func_00252878Slot 0x100120
 #define func_00252880Slot 0x100124
 #define func_00252918_2Slot 0x100128
-#define func_002529D8Slot 0x10012C
+#define mcCalcSaveSizeSlot 0x10012C
 #define func_002529E8Slot 0x100130
 #define func_002529F0Slot 0x100134
 #define func_002529F8_2Slot 0x100138
@@ -110,12 +110,12 @@
 #define func_002530D0Slot 0x100170
 #define func_002530D8Slot 0x100174
 #define func_002530E0_2Slot 0x100178
-#define func_002531C8Slot 0x10017C
+#define mcFindFileSlot 0x10017C
 #define func_00253258Slot 0x100180
 #define func_00253260Slot 0x100184
 #define func_00253268_2Slot 0x100188
 #define func_00253378Slot 0x10018C
-#define OccLoadSlot 0x100190
+#define mcMakeSaveImageSlot 0x100190
 #define func_00253470Slot 0x100194
 #define func_00253478_2Slot 0x100198
 #define func_00253520Slot 0x10019C
@@ -143,13 +143,13 @@
 #define func_00254E70Slot 0x1001F4
 #define func_00254E78Slot 0x1001F8
 #define func_00254E80Slot 0x1001FC
-#define func_00252918Slot 0x100200
-#define func_00252918 (*(s32 (**)(Info *, s32))func_00252918Slot)
+#define mcAnalyzeSaveImageSlot 0x100200
+#define mcAnalyzeSaveImage (*(s32 (**)(Info *, s32))mcAnalyzeSaveImageSlot)
 #define func_002529D8_2Slot 0x100204
 #define func_002529E8_2Slot 0x100208
 #define func_002529F0_2Slot 0x10020C
-#define func_002529F8Slot 0x100210
-#define func_002529F8 (*(void (**)(void))func_002529F8Slot)
+#define mcDeleteFileSlot 0x100210
+#define mcDeleteFile (*(void (**)(void))mcDeleteFileSlot)
 #define func_00252A00_2Slot 0x100214
 #define func_00252A08_2Slot 0x100218
 #define mcCheckSyncSlot 0x10021C
@@ -162,16 +162,16 @@
 #define mcFormatStartSlot 0x100234
 #define mcFormatStart (*(void (**)(s32, s32, s32, s32, s32))mcFormatStartSlot)
 #define func_00252AD0_2Slot 0x100238
-#define func_00252AD8Slot 0x10023C
-#define func_00252AD8 (*(s32 (**)())func_00252AD8Slot)
-#define func_00252EE0Slot 0x100240
-#define func_00252EE0 (*(s32 (**)(s32, u8 *, u8 *))func_00252EE0Slot)
-#define func_00253088Slot 0x100244
-#define func_00253088 (*(s32 (**)(s32, char *))func_00253088Slot)
+#define mcGetDiskInfoSlot 0x10023C
+#define mcGetDiskInfo (*(s32 (**)())mcGetDiskInfoSlot)
+#define mcGetFileInfoSlot 0x100240
+#define mcGetFileInfo (*(s32 (**)(s32, u8 *, u8 *))mcGetFileInfoSlot)
+#define mcGetFileSizeSlot 0x100244
+#define mcGetFileSize (*(s32 (**)(s32, char *))mcGetFileSizeSlot)
 #define func_002530D0_2Slot 0x100248
 #define func_002530D8_2Slot 0x10024C
-#define func_002530E0Slot 0x100250
-#define func_002530E0 (*(s32 (**)(s32, s32, s32, s32))func_002530E0Slot)
+#define mcInitSlot 0x100250
+#define mcInit (*(s32 (**)(s32, s32, s32, s32))mcInitSlot)
 #define func_002531C8_2Slot 0x100254
 #define func_00253258_2Slot 0x100258
 #define func_00253260_2Slot 0x10025C
@@ -180,27 +180,27 @@
 #define func_00253378_2Slot 0x100264
 #define OccLoad_2Slot 0x100268
 #define func_00253470_2Slot 0x10026C
-#define func_00253478Slot 0x100270
-#define func_00253478 (*(s32 (**)(s32, s32, s32))func_00253478Slot)
+#define mcMountSlot 0x100270
+#define mcMount (*(s32 (**)(s32, s32, s32))mcMountSlot)
 #define func_00253520_2Slot 0x100274
 #define func_00253528_2Slot 0x100278
 #define func_00253530_2Slot 0x10027C
 #define func_00253538Slot 0x100280
 #define func_00253538 (*(s32 (**)(s32, char *, s32, s32, Color *, u32))func_00253538Slot)
-#define func_00253540Slot 0x100284
-#define func_00253540 (*(s32 (**)(s32, s32, s32, s32, Stamp *, u32))func_00253540Slot)
+#define mcSaveStartSlot 0x100284
+#define mcSaveStart (*(s32 (**)(s32, s32, s32, s32, Stamp *, u32))mcSaveStartSlot)
 #define func_002544A8_2Slot 0x100288
-#define func_002544B0Slot 0x10028C
-#define func_002544B0 (*(s32 (**)(s32 *))func_002544B0Slot)
+#define mcSetCompleteCallbackSlot 0x10028C
+#define mcSetCompleteCallback (*(s32 (**)(s32 *))mcSetCompleteCallbackSlot)
 #define func_002544C0_2Slot 0x100290
 #define func_002544C8_2Slot 0x100294
-#define func_002544D0Slot 0x100298
-#define func_002544D0 (*(s32 (**)(s32 *))func_002544D0Slot)
+#define mcSetProgressCallbackSlot 0x100298
+#define mcSetProgressCallback (*(s32 (**)(s32 *))mcSetProgressCallbackSlot)
 #define func_002544E0_2Slot 0x10029C
-#define func_002544E8Slot 0x1002A0
-#define func_002544E8 (*(s32 (**)(s32))func_002544E8Slot)
-#define func_00254C10Slot 0x1002A4
-#define func_00254C10 (*(s32 (**)(s32))func_00254C10Slot)
+#define mcStatSlot 0x1002A0
+#define mcStat (*(s32 (**)(s32))mcStatSlot)
+#define mcUnmountSlot 0x1002A4
+#define mcUnmount (*(s32 (**)(s32))mcUnmountSlot)
 #define func_00254C18_2Slot 0x1002A8
 #define func_00254CD0_3Slot 0x1002AC
 #define func_00254D88_2Slot 0x1002B0
@@ -216,15 +216,15 @@
 #define func_00254E88_2Slot 0x1002D8
 #define func_00254E90Slot 0x1002DC
 #define func_00254E98Slot 0x1002E0
-#define func_00254EA0Slot 0x1002E4
+#define gdFsExecServerSlot 0x1002E4
 #define func_00254EA8_2Slot 0x1002E8
 #define func_00254EB0Slot 0x1002EC
 #define func_00254EB8_2Slot 0x1002F0
 #define func_00254F50Slot 0x1002F4
 #define func_00254F58Slot 0x1002F8
 #define func_00254F60_2Slot 0x1002FC
-#define func_00254CD0Slot 0x100300
-#define func_00254CD0 (*(s32 (**)(char *))func_00254CD0Slot)
+#define gdFsChangeDirSlot 0x100300
+#define gdFsChangeDir (*(s32 (**)(char *))gdFsChangeDirSlot)
 #define func_00254D88_3Slot 0x100304
 #define gdFsCloseSlot 0x100308
 #define gdFsClose (*(void (**)(s32))gdFsCloseSlot)
@@ -242,33 +242,33 @@
 #define func_00254E90_2Slot 0x100330
 #define func_00254E98_2Slot 0x100334
 #define func_00254EA0_2Slot 0x100338
-#define func_00254EA8Slot 0x10033C
-#define func_00254EA8 (*(s32 (**)(void))func_00254EA8Slot)
+#define gdFsFinishSlot 0x10033C
+#define gdFsFinish (*(s32 (**)(void))gdFsFinishSlot)
 #define func_00254EB0_2Slot 0x100340
-#define func_00254EB8Slot 0x100344
-#define func_00254EB8 (*(s32 (**)(void))func_00254EB8Slot)
+#define gdFsGetDrvStatSlot 0x100344
+#define gdFsGetDrvStat (*(s32 (**)(void))gdFsGetDrvStatSlot)
 #define func_00254F50_2Slot 0x100348
 #define func_00254F58_2Slot 0x10034C
-#define func_00254F60Slot 0x100350
-#define func_00254F60 (*(s32 (**)(s32, s32 *))func_00254F60Slot)
-#define func_00254F70Slot 0x100354
-#define func_00254F70 (*(void (**)(s32, s32 *))func_00254F70Slot)
-#define func_00254F80Slot 0x100358
-#define func_00254F80 (*(s32 (**)(s32))func_00254F80Slot)
-#define func_00254F88Slot 0x10035C
-#define func_00254F88 (*(s32 (**)(s32))func_00254F88Slot)
-#define func_00255088Slot 0x100360
-#define func_00255088 (*(s32 (**)(void))func_00255088Slot)
+#define gdFsGetFileSctSizeSlot 0x100350
+#define gdFsGetFileSctSize (*(s32 (**)(s32, s32 *))gdFsGetFileSctSizeSlot)
+#define gdFsGetFileSizeSlot 0x100354
+#define gdFsGetFileSize (*(void (**)(s32, s32 *))gdFsGetFileSizeSlot)
+#define gdFsGetNumRdSlot 0x100358
+#define gdFsGetNumRd (*(s32 (**)(s32))gdFsGetNumRdSlot)
+#define gdFsGetStatSlot 0x10035C
+#define gdFsGetStat (*(s32 (**)(s32))gdFsGetStatSlot)
+#define gdFsGetSysHnSlot 0x100360
+#define gdFsGetSysHn (*(s32 (**)(void))gdFsGetSysHnSlot)
 #define func_00255090Slot 0x100364
 #define func_00255098Slot 0x100368
 #define func_00255098 (*(s32 (**)(s32))func_00255098Slot)
-#define func_002550A0Slot 0x10036C
-#define func_002550A0 (*(s32 (**)(void))func_002550A0Slot)
-#define func_002550C8Slot 0x100370
+#define gdFsGetReadingFileSlot 0x10036C
+#define gdFsGetReadingFile (*(s32 (**)(void))gdFsGetReadingFileSlot)
+#define gdFsInitSlot 0x100370
 #define func_00255230Slot 0x100374
 #define func_00255238Slot 0x100378
-#define func_00255240Slot 0x10037C
-#define func_00255240 (*(void (**)(char *, void *))func_00255240Slot)
+#define gdFsLoadDirSlot 0x10037C
+#define gdFsLoadDir (*(void (**)(char *, void *))gdFsLoadDirSlot)
 #define func_00255328Slot 0x100380
 #define gdFsOpenSlot 0x100384
 #define gdFsOpen (*(void (**)(void))gdFsOpenSlot)
@@ -278,13 +278,13 @@
 #define func_00255670Slot 0x100390
 #define func_00255678Slot 0x100394
 #define func_00255678 (*(void (**)(s32))func_00255678Slot)
-#define func_00255680Slot 0x100398
-#define func_002556F0Slot 0x10039C
-#define func_002556F0 (*(void (**)(s32, s32, s32))func_002556F0Slot)
-#define func_00255768Slot 0x1003A0
-#define func_00255838Slot 0x1003A4
-#define func_00255838 (*(s32 (**)(s32))func_00255838Slot)
-#define func_00255860Slot 0x1003A8
+#define gdFsReqDrvReadSlot 0x100398
+#define gdFsReqRd32Slot 0x10039C
+#define gdFsReqRd32 (*(void (**)(s32, s32, s32))gdFsReqRd32Slot)
+#define gdFsSeekSlot 0x1003A0
+#define gdFsSetDirSlot 0x1003A4
+#define gdFsSetDir (*(s32 (**)(s32))gdFsSetDirSlot)
+#define gdFsStopSlot 0x1003A8
 #define func_00255868Slot 0x1003AC
 #define func_00255870Slot 0x1003B0
 #define njAddMatrixSlot 0x1003B4
@@ -300,7 +300,7 @@
 #define njCalcVector_2Slot 0x1003DC
 #define njCalcVectorsSlot 0x1003E0
 #define njCameraActionSlot 0x1003E4
-#define func_00256EC0Slot 0x1003E8
+#define njCameraMotionSlot 0x1003E8
 #define njCardinalSplineSlot 0x1003EC
 #define func_00257068_2Slot 0x1003F0
 #define njChangeTextureMemorySizeSlot 0x1003F4
@@ -308,16 +308,16 @@
 #define njClip2DSlot 0x1003FC
 #define njAddMatrix_2Slot 0x100400
 #define njAddVectorSlot 0x100404
-#define func_00256C38Slot 0x100408
-#define func_00256C38 (*(void (**)(s32, s32))func_00256C38Slot)
+#define njAdjustDisplaySlot 0x100408
+#define njAdjustDisplay (*(void (**)(s32, s32))njAdjustDisplaySlot)
 #define njAlphaMode_2Slot 0x10040C
 #define njBezierSpline_2Slot 0x100410
 #define njCalcPointSlot 0x100414
 #define njCalcPoint (*(void (**)(s32, f32 *, f32 *))njCalcPointSlot)
 #define njCalcPoints_2Slot 0x100418
 #define njCalcScreen_2Slot 0x10041C
-#define func_00256D48Slot 0x100420
-#define func_00256D48 (*(s32 (**)(s32))func_00256D48Slot)
+#define njCalcTextureSlot 0x100420
+#define njCalcTexture (*(s32 (**)(s32))njCalcTextureSlot)
 #define njCalcTextureSize_2Slot 0x100424
 #define njCalcVectorSlot 0x100428
 #define njCalcVector (*(void (**)(s32, u8 *, f32 *))njCalcVectorSlot)
@@ -325,14 +325,14 @@
 #define njCameraAction_2Slot 0x100430
 #define func_00256EC0_2Slot 0x100434
 #define njCardinalSpline_2Slot 0x100438
-#define func_00257068Slot 0x10043C
-#define func_00257068 (*(void (**)(s32, s32, s32))func_00257068Slot)
+#define njChangeSystemSlot 0x10043C
+#define njChangeSystem (*(void (**)(s32, s32, s32))njChangeSystemSlot)
 #define njChangeTextureMemorySize_2Slot 0x100440
 #define njClearMatrix_2Slot 0x100444
 #define njClip2D_2Slot 0x100448
 #define njClipZSlot 0x10044C
 #define njCloseBinarySlot 0x100450
-#define func_002570C0Slot 0x100454
+#define njCnkDrawModelSlot 0x100454
 #define njCnkDrawMotionSlot 0x100458
 #define njCnkDrawMotionLinkSlot 0x10045C
 #define njCnkDrawObjectSlot 0x100460
@@ -363,15 +363,15 @@
 #define njCnkMotionRotateZXYSlot 0x1004B0
 #define njCnkMotionScaleSlot 0x1004B4
 #define njCnkMotionTransformSlot 0x1004B8
-#define func_00257450Slot 0x1004BC
-#define func_00257450 (*(s32 (**)(s32, Unk1187E0 *, s32))func_00257450Slot)
+#define njCnkMotionTransformXYZSlot 0x1004BC
+#define njCnkMotionTransformXYZ (*(s32 (**)(s32, Unk1187E0 *, s32))njCnkMotionTransformXYZSlot)
 #define njCnkMotionTransformZXYSlot 0x1004C0
 #define njCnkMotionTranslateSlot 0x1004C4
 #define njCnkPreLightModelSlot 0x1004C8
 #define njCnkPreLightObjectSlot 0x1004CC
 #define func_002574C8Slot 0x1004D0
 #define func_002574C8 (*(void (**)(f32, f32, f32))func_002574C8Slot)
-#define func_002574E8Slot 0x1004D4
+#define njCnkSetShapeMotionSlot 0x1004D4
 #define njCnkSetEasyLightSlot 0x1004D8
 #define njCnkSetEasyLight (*(void (**)(f32, f32, f32))njCnkSetEasyLightSlot)
 #define njCnkSetEasyLightColorSlot 0x1004DC
@@ -380,8 +380,8 @@
 #define njCnkSetEasyLightIntensity (*(void (**)(f32, f32))njCnkSetEasyLightIntensitySlot)
 #define njCnkSetEasyMultiAmbientSlot 0x1004E4
 #define njCnkSetEasyMultiAmbient (*(void (**)(f32, f32, f32))njCnkSetEasyMultiAmbientSlot)
-#define func_00257580Slot 0x1004E8
-#define func_00257580 (*(void (**)(s32))func_00257580Slot)
+#define njCnkSetEasyMultiLightSlot 0x1004E8
+#define njCnkSetEasyMultiLight (*(void (**)(s32))njCnkSetEasyMultiLightSlot)
 #define njCnkSetEasyMultiLightColorSlot 0x1004EC
 #define njCnkSetEasyMultiLightColor (*(void (**)(s32, f32, f32, f32))njCnkSetEasyMultiLightColorSlot)
 #define njCnkSetEasyMultiLightMatricesSlot 0x1004F0
@@ -392,8 +392,8 @@
 #define njCnkSetEasyMultiLightRange (*(void (**)(s32, f32, f32))njCnkSetEasyMultiLightRangeSlot)
 #define njCnkSetEasyMultiLightSwitchSlot 0x1004FC
 #define njCnkSetEasyMultiLightSwitch (*(void (**)(s32, s32))njCnkSetEasyMultiLightSwitchSlot)
-#define func_002578B0Slot 0x100500
-#define func_002578B0 (*(void (**)(f32, f32, f32))func_002578B0Slot)
+#define njCnkSetEasyMultiLightVectorSlot 0x100500
+#define njCnkSetEasyMultiLightVector (*(void (**)(f32, f32, f32))njCnkSetEasyMultiLightVectorSlot)
 #define func_002578D0Slot 0x100504
 #define njCnkSetMotionCallbackSlot 0x100508
 #define njCnkSetSimpleLightSlot 0x10050C
@@ -402,17 +402,17 @@
 #define njCnkSetSimpleLightColor (*(void (**)(f32, f32, f32))njCnkSetSimpleLightColorSlot)
 #define njCnkSetSimpleLightIntensitySlot 0x100514
 #define njCnkSetSimpleLightIntensity (*(void (**)(f32, f32))njCnkSetSimpleLightIntensitySlot)
-#define func_00257948Slot 0x100518
-#define func_00257948 (*(void (**)(f32, f32, f32))func_00257948Slot)
-#define func_00257968Slot 0x10051C
-#define func_00257968 (*(void (**)(s32))func_00257968Slot)
-#define func_00257978Slot 0x100520
-#define func_002579A8Slot 0x100524
-#define func_002579A8 (*(void (**)(void))func_002579A8Slot)
-#define func_00257AF0Slot 0x100528
-#define func_00257B20Slot 0x10052C
-#define func_00257B48Slot 0x100530
-#define func_00257B68Slot 0x100534
+#define njCnkSetSimpleMultiAmbientSlot 0x100518
+#define njCnkSetSimpleMultiAmbient (*(void (**)(f32, f32, f32))njCnkSetSimpleMultiAmbientSlot)
+#define njCnkSetSimpleMultiLightSlot 0x10051C
+#define njCnkSetSimpleMultiLight (*(void (**)(s32))njCnkSetSimpleMultiLightSlot)
+#define njCnkSetSimpleMultiLightColorSlot 0x100520
+#define njCnkSetSimpleMultiLightMatricesSlot 0x100524
+#define njCnkSetSimpleMultiLightMatrices (*(void (**)(void))njCnkSetSimpleMultiLightMatricesSlot)
+#define njCnkSetSimpleMultiLightPointSlot 0x100528
+#define njCnkSetSimpleMultiLightRangeSlot 0x10052C
+#define njCnkSetSimpleMultiLightSwitchSlot 0x100530
+#define njCnkSetSimpleMultiLightVectorSlot 0x100534
 #define func_00257B88Slot 0x100538
 #define njCnkSetUvScrollSlot 0x10053C
 #define njCnkSimpleDrawModelSlot 0x100540
@@ -448,7 +448,7 @@
 #define njCubicBezierSplineSlot 0x1005A8
 #define njDeleteAllLightSlot 0x1005AC
 #define njDeleteLightSlot 0x1005B0
-#define func_00257E80Slot 0x1005B4
+#define njDetMatrixSlot 0x1005B4
 #define njDistanceL2LSlot 0x1005B8
 #define njDistanceL2PLSlot 0x1005BC
 #define njDistanceP2LSlot 0x1005C0
@@ -473,8 +473,8 @@
 #define njDrawPolygon3DExStartSlot 0x1005FC
 #define njDrawQuadTextureSlot 0x100600
 #define njDrawQuadTexture (*(void (**)(Rect00118B08 *, f32))njDrawQuadTextureSlot)
-#define func_00258810Slot 0x100604
-#define func_00258810 (*(void (**)(Turned00118B08 *))func_00258810Slot)
+#define njDrawQuadTextureExSlot 0x100604
+#define njDrawQuadTextureEx (*(void (**)(Turned00118B08 *))njDrawQuadTextureExSlot)
 #define njDrawScrollSlot 0x100608
 #define njDrawScroll (*(void (**)(Sprite *))njDrawScrollSlot)
 #define njDrawShapeMotionSlot 0x10060C
@@ -490,16 +490,16 @@
 #define njDrawTexture3DExEndSlot 0x100624
 #define njDrawTexture3DExSetDataSlot 0x100628
 #define njDrawTexture3DExStartSlot 0x10062C
-#define func_00258DE8Slot 0x100630
-#define func_00258E40Slot 0x100634
-#define func_00258E60Slot 0x100638
-#define func_00258EB0Slot 0x10063C
+#define njDrawTexture3DHSlot 0x100630
+#define njDrawTexture3DHExEndSlot 0x100634
+#define njDrawTexture3DHExSetDataSlot 0x100638
+#define njDrawTexture3DHExStartSlot 0x10063C
 #define func_00258EE8Slot 0x100640
 #define func_00258EE8 (*(void (**)(Vertex00118E78 *, s32, s32, s32))func_00258EE8Slot)
-#define func_00258F58Slot 0x100644
+#define njDrawTextureNumSlot 0x100644
 #define njDrawTriangle2DSlot 0x100648
 #define njDrawTriangle2D (*(void (**)(Shape *, s32, s32))njDrawTriangle2DSlot)
-#define func_00258FA0Slot 0x10064C
+#define njDrawTriangle3DSlot 0x10064C
 #define func_00258FA8Slot 0x100650
 #define func_00258FA8 (*(void (**)(f32))func_00258FA8Slot)
 #define func_00258FB8Slot 0x100654
@@ -533,14 +533,14 @@
 #define njGetActionSlot 0x100698
 #define njGetCameraActionSlot 0x10069C
 #define njGetCameraMotionSlot 0x1006A0
-#define func_00259138Slot 0x1006A4
-#define func_00259138 (*(void (**)(u8 *, s32))func_00259138Slot)
-#define func_002591A0Slot 0x1006A8
-#define func_002591A0 (*(void (**)(s32 *, s32))func_002591A0Slot)
-#define func_002591E8Slot 0x1006AC
-#define func_002591E8 (*(void (**)(s32 *, s32))func_002591E8Slot)
-#define func_00259230Slot 0x1006B0
-#define func_00259230 (*(void (**)(s32 *, s32))func_00259230Slot)
+#define njGetCnkMotionQuaternionSlot 0x1006A4
+#define njGetCnkMotionQuaternion (*(void (**)(u8 *, s32))njGetCnkMotionQuaternionSlot)
+#define njGetCnkMotionRotateSlot 0x1006A8
+#define njGetCnkMotionRotate (*(void (**)(s32 *, s32))njGetCnkMotionRotateSlot)
+#define njGetCnkMotionScaleSlot 0x1006AC
+#define njGetCnkMotionScale (*(void (**)(s32 *, s32))njGetCnkMotionScaleSlot)
+#define njGetCnkMotionPositionSlot 0x1006B0
+#define njGetCnkMotionPosition (*(void (**)(s32 *, s32))njGetCnkMotionPositionSlot)
 #define njGetDrawMotionSlot 0x1006B4
 #define njGetLightActionSlot 0x1006B8
 #define njGetLightMotionSlot 0x1006BC
@@ -554,7 +554,7 @@
 #define njGetPeripheralSlot 0x1006D8
 #define njGetPlaneNormalSlot 0x1006DC
 #define njGetPlaneNormal2Slot 0x1006E0
-#define func_00259380Slot 0x1006E4
+#define njGetSystemAttrSlot 0x1006E4
 #define func_00259408Slot 0x1006E8
 #define func_00259408 (*(void (**)(DmaTimes *))func_00259408Slot)
 #define func_00259410Slot 0x1006EC
@@ -566,14 +566,14 @@
 #define njGetTranslationSlot 0x1006F8
 #define njHermiteSplineSlot 0x1006FC
 #define func_002594B0Slot 0x100700
-#define func_002594C0Slot 0x100704
+#define njInit3DSlot 0x100704
 #define njInitCacheTextureBufferSlot 0x100708
 #define njInitCameraSlot 0x10070C
 #define njInitCamera (*(void (**)(s32 *))njInitCameraSlot)
 #define njInitMatrixSlot 0x100710
 #define njInitMatrix (*(void (**)(s32, s32, s32))njInitMatrixSlot)
-#define func_00259598Slot 0x100714
-#define func_00259598 (*(void (**)(s32, s32, s32))func_00259598Slot)
+#define njInitPrintSlot 0x100714
+#define njInitPrint (*(void (**)(s32, s32, s32))njInitPrintSlot)
 #define func_002595A0Slot 0x100718
 #define njInitSystemSlot 0x10071C
 #define njInitTextureSlot 0x100720
@@ -603,13 +603,13 @@
 #define njLoadCacheTextureNumSlot 0x10076C
 #define njLoadCacheTextureNumGSlot 0x100770
 #define njLoadPaletteFileSlot 0x100774
-#define func_00259FA8Slot 0x100778
-#define func_00259FA8 (*(u32 * (**)(void *, s32 *, s32))func_00259FA8Slot)
+#define njLoadPvrHeaderSlot 0x100778
+#define njLoadPvrHeader (*(u32 * (**)(void *, s32 *, s32))njLoadPvrHeaderSlot)
 #define njLoadTextureSlot 0x10077C
 #define njLoadTexture (*(s32 (**)(s32))njLoadTextureSlot)
 #define func_0025A098Slot 0x100780
 #define func_0025A098 (*(s32 (**)(void))func_0025A098Slot)
-#define func_0025A0A0Slot 0x100784
+#define njLoadTextureNumSlot 0x100784
 #define njLoadTexturePartLowSlot 0x100788
 #define njLoadTexturePartLow (*(s32 (**)(S233D00 *, void *, s32, s32))njLoadTexturePartLowSlot)
 #define njLoadTexturePvmFileSlot 0x10078C
@@ -629,9 +629,9 @@
 #define njMemCopy4Slot 0x1007B8
 #define njMemCopy4 (*(s32 (**)(s32, s32, s32))njMemCopy4Slot)
 #define njMemCopy8Slot 0x1007BC
-#define func_0025A348Slot 0x1007C0
-#define func_0025A348 (*(s32 (**)(void *, void *, s32))func_0025A348Slot)
-#define func_0025A350Slot 0x1007C4
+#define njMemCopySQSlot 0x1007C0
+#define njMemCopySQ (*(s32 (**)(void *, void *, s32))njMemCopySQSlot)
+#define njMipmapAdjustSlot 0x1007C4
 #define njMirrorSlot 0x1007C8
 #define njMotionRotateXYZSlot 0x1007CC
 #define njMotionRotateZXYSlot 0x1007D0
@@ -646,8 +646,8 @@
 #define njOuterProductSlot 0x1007F0
 #define njOverhauserSplineSlot 0x1007F4
 #define njPitchCameraInterestSlot 0x1007F8
-#define func_0025A9E0Slot 0x1007FC
-#define func_0025ABD0Slot 0x100800
+#define njPointCameraInterestSlot 0x1007FC
+#define njPolygonCullingSlot 0x100800
 #define njPolygonCullingSizeSlot 0x100804
 #define njPopMatrixSlot 0x100808
 #define njPopMatrixExSlot 0x10080C
@@ -713,8 +713,8 @@
 #define njReleaseTextureNumG (*(void (**)(void))njReleaseTextureNumGSlot)
 #define njReLoadRectangleTexturePartNumSlot 0x1008C0
 #define func_0025B508Slot 0x1008C4
-#define func_0025B510Slot 0x1008C8
-#define func_0025B510 (*(s32 (**)())func_0025B510Slot)
+#define njReLoadTextureNumSlot 0x1008C8
+#define njReLoadTextureNum (*(s32 (**)())njReLoadTextureNumSlot)
 #define njReLoadTextureNumGSlot 0x1008CC
 #define njReLoadTexturePartNumSlot 0x1008D0
 #define njReLoadTexturePartNumGSlot 0x1008D4
@@ -725,7 +725,7 @@
 #define njRenderTextureNum (*(void (**)(s32))njRenderTextureNumSlot)
 #define func_0025B770Slot 0x1008E8
 #define njResMatrixSlot 0x1008EC
-#define func_0025B788Slot 0x1008F0
+#define njRollCameraInterestSlot 0x1008F0
 #define njRotateSlot 0x1008F4
 #define njRotateCameraPositionXSlot 0x1008F8
 #define njRotateCameraPositionXYZSlot 0x1008FC
@@ -751,7 +751,7 @@
 #define njScale (*(void (**)(s32, f32, f32, f32))njScaleSlot)
 #define njScaleVSlot 0x10093C
 #define njScaleV (*(void (**)(void))njScaleVSlot)
-#define func_0025C510Slot 0x100940
+#define njScaleExSlot 0x100940
 #define njScalorSlot 0x100944
 #define njScalor2Slot 0x100948
 #define njSecSlot 0x10094C
@@ -768,11 +768,11 @@
 #define njSetCameraDepth (*(void (**)(f32 *, f32, f32))njSetCameraDepthSlot)
 #define CamFollowRequestSlot 0x100968
 #define CamFollowRequest (*(void (**)(s32))CamFollowRequestSlot)
-#define func_0025CAE8Slot 0x10096C
-#define func_0025CB18Slot 0x100970
-#define func_0025CB18 (*(void (**)(S21EAC8Motion *, f32))func_0025CB18Slot)
-#define func_0025CB38Slot 0x100974
-#define func_0025CB38 (*(void (**)(void))func_0025CB38Slot)
+#define njSetCnkBlendModeSlot 0x10096C
+#define njSetCnkMotionSlot 0x100970
+#define njSetCnkMotion (*(void (**)(S21EAC8Motion *, f32))njSetCnkMotionSlot)
+#define njCnkNextMotionNodeSlot 0x100974
+#define njCnkNextMotionNode (*(void (**)(void))njCnkNextMotionNodeSlot)
 #define njSetColorClampSlot 0x100978
 #define njSetConstantAttrSlot 0x10097C
 #define njSetConstantAttr (*(void (**)(u32, s32))njSetConstantAttrSlot)
@@ -792,8 +792,8 @@
 #define njSetFogColor (*(void (**)(s32))njSetFogColorSlot)
 #define func_0025CCC0Slot 0x1009A8
 #define func_0025CCC0 (*(void (**)(s32))func_0025CCC0Slot)
-#define func_0025CCC8Slot 0x1009AC
-#define func_0025CCC8 (*(void (**)(s32 *))func_0025CCC8Slot)
+#define njSetFogTableSlot 0x1009AC
+#define njSetFogTable (*(void (**)(s32 *))njSetFogTableSlot)
 #define njSetLightSlot 0x1009B0
 #define njSetLightAlphaSlot 0x1009B4
 #define njSetLightAngleSlot 0x1009B8
@@ -812,7 +812,7 @@
 #define func_0025CFF0Slot 0x1009E4
 #define njSetPaletteModeSlot 0x1009E8
 #define func_0025D020Slot 0x1009EC
-#define func_0025D028Slot 0x1009F0
+#define njSetPvmTextureListSlot 0x1009F0
 #define njSetQuadTextureSlot 0x1009F4
 #define njSetQuadTexture (*(void (**)(s32, u32))njSetQuadTextureSlot)
 #define njSetQuadTextureColorSlot 0x1009F8
@@ -822,7 +822,7 @@
 #define njSetScreen (*(void (**)(DebugScreen *))njSetScreenSlot)
 #define njSetScreenDistSlot 0x100A08
 #define njSetSizeYUV420Slot 0x100A0C
-#define func_0025D1B0Slot 0x100A10
+#define njSetSystemAttrSlot 0x100A10
 #define njSetTextureSlot 0x100A14
 #define njSetTexture (*(s32 (**)(void *))njSetTextureSlot)
 #define njSetTextureInfoSlot 0x100A18
@@ -851,7 +851,7 @@
 #define njStopDisplay (*(void (**)(void))njStopDisplaySlot)
 #define njSubMatrixSlot 0x100A54
 #define njSubVectorSlot 0x100A58
-#define func_0025D5F0Slot 0x100A5C
+#define njSuperSampleModeSlot 0x100A5C
 #define njTanSlot 0x100A60
 #define njTan (*(f32 (**)(s32))njTanSlot)
 #define njTextureClampSlot 0x100A64
@@ -861,11 +861,11 @@
 #define njTextureShadingModeSlot 0x100A70
 #define njTranslateSlot 0x100A74
 #define njTranslate (*(void (**)(s32, f32, f32, f32))njTranslateSlot)
-#define func_0025D758Slot 0x100A78
+#define njTranslateCameraPositionSlot 0x100A78
 #define njTranslateVSlot 0x100A7C
 #define njTranslateLightSlot 0x100A80
 #define njTranslateLightVSlot 0x100A84
-#define func_0025D7B8Slot 0x100A88
+#define njTranslateExSlot 0x100A88
 #define njTransposeMatrixSlot 0x100A8C
 #define njTwiddledTextureSlot 0x100A90
 #define njUnitLightMatrixSlot 0x100A94
@@ -948,7 +948,7 @@
 #define func_002564E8Slot 0x100BBC
 #define func_002564F0Slot 0x100BC0
 #define func_002564F8Slot 0x100BC4
-#define func_00256558Slot 0x100BC8
+#define movCreateSlot 0x100BC8
 #define func_00256750Slot 0x100BCC
 #define func_00256758_2Slot 0x100BD0
 #define func_00256778Slot 0x100BD4
@@ -980,9 +980,9 @@
 #define func_00256A00Slot 0x100C3C
 #define func_00256A10Slot 0x100C40
 #define func_00256A18Slot 0x100C44
-#define func_00256A20Slot 0x100C48
+#define movPlayerInitSlot 0x100C48
 #define func_00256A50Slot 0x100C4C
-#define func_00256A58Slot 0x100C50
+#define movResetSlot 0x100C50
 #define func_00256A70Slot 0x100C54
 #define func_00256A78_2Slot 0x100C58
 #define func_00256A80Slot 0x100C5C
@@ -998,13 +998,13 @@
 #define func_00256B28Slot 0x100C84
 #define func_00256B30Slot 0x100C88
 #define func_00256B38_2Slot 0x100C8C
-#define func_00256B68Slot 0x100C90
+#define movSetVertexColorScaleSlot 0x100C90
 #define func_00256B98Slot 0x100C94
 #define func_00256BA0Slot 0x100C98
 #define func_00256BA8Slot 0x100C9C
 #define func_00256BB0_2Slot 0x100CA0
 #define func_00256BB8_2Slot 0x100CA4
-#define func_0025E810Slot 0x100CA8
+#define pdExecServerSlot 0x100CA8
 #define func_0025EAB0Slot 0x100CAC
 #define func_0025EAB8_2Slot 0x100CB0
 #define func_0025EAC0Slot 0x100CB4
@@ -1022,7 +1022,7 @@
 #define func_0025EB80Slot 0x100CE4
 #define func_0025EB88Slot 0x100CE8
 #define func_0025EB90Slot 0x100CEC
-#define func_0025EB98Slot 0x100CF0
+#define pdInitPeripheralSlot 0x100CF0
 #define func_0025EC90Slot 0x100CF4
 #define func_0025EC98Slot 0x100CF8
 #define func_0025ECA0Slot 0x100CFC
@@ -1050,9 +1050,9 @@
 #define func_0025ED50Slot 0x100D54
 #define func_0025ED58Slot 0x100D58
 #define func_0025ED60Slot 0x100D5C
-#define func_0025ED68Slot 0x100D60
+#define pdVmsLcdIsReadySlot 0x100D60
 #define func_0025ED70Slot 0x100D64
-#define func_0025ED78Slot 0x100D68
+#define pdVmsLcdWriteSlot 0x100D68
 #define abs_2Slot 0x100D6C
 #define acosf_2Slot 0x100D70
 #define asinf_2Slot 0x100D74
@@ -1130,7 +1130,7 @@
 #define func_0025EF10Slot 0x100E94
 #define func_0025EF30_2Slot 0x100E98
 #define func_0025EF38Slot 0x100E9C
-#define func_0025EF40Slot 0x100EA0
+#define syCblCheckCableSlot 0x100EA0
 #define func_0025EF48_2Slot 0x100EA4
 #define func_0025EF50Slot 0x100EA8
 #define func_0025EF58Slot 0x100EAC
@@ -1145,22 +1145,22 @@
 #define func_0025EFF8Slot 0x100ED0
 #define memFree_2Slot 0x100ED4
 #define func_0025F078_2Slot 0x100ED8
-#define func_0025F080Slot 0x100EDC
-#define func_0025F088Slot 0x100EE0
+#define syHwInitSlot 0x100EDC
+#define syHwInit2Slot 0x100EE0
 #define memAlloc_2Slot 0x100EE4
 #define func_0025F280Slot 0x100EE8
 #define func_0025F288_2Slot 0x100EEC
-#define func_0025F290Slot 0x100EF0
+#define syMallocInitSlot 0x100EF0
 #define func_0025F2C8_2Slot 0x100EF4
 #define func_0025F2D0Slot 0x100EF8
 #define func_0025F2F0Slot 0x100EFC
 #define func_0025F2F8Slot 0x100F00
 #define func_0025F300_2Slot 0x100F04
-#define func_0025F378Slot 0x100F08
+#define syRtcReadClockSlot 0x100F08
 #define func_0025F458_2Slot 0x100F0C
 #define func_0025F480_2Slot 0x100F10
 #define func_0025F508Slot 0x100F14
-#define func_0025F510Slot 0x100F18
+#define syRtcInitSlot 0x100F18
 #define func_0025F518Slot 0x100F1C
 #define func_0025F520Slot 0x100F20
 #define func_0025F528Slot 0x100F24
@@ -1231,8 +1231,8 @@
 #define njCnkSetGaMultiSpotLightSpecularIntensitySlot 0x10114C
 #define func_0025E0C8_2Slot 0x101150
 #define njCnkSetGaMultiSpotLightVectorSlot 0x101154
-#define func_0027A960Slot 0x101158
-#define func_0027A8B0Slot 0x10115C
+#define sdUnused1Slot 0x101158
+#define sdSetDistanceScaleSlot 0x10115C
 #define SndCheckFadeParamsSlot 0x101160
 #define func_0025F628Slot 0x101164
 #define sdControl_2Slot 0x101168
@@ -1244,7 +1244,7 @@
 #define sdSetListenerSlot 0x101180
 #define sdGetStatus_2Slot 0x101184
 #define sdUpdate_2Slot 0x101188
-#define func_0027B9D8Slot 0x10118C
+#define sdUnused2Slot 0x10118C
 #define sdPlay_2Slot 0x101190
 #define sdPlayAtSlot 0x101194
 #define sdStop_2Slot 0x101198
@@ -1252,9 +1252,9 @@
 #define sdLoadBank_2Slot 0x1011A0
 #define sdLoadingSlot 0x1011A4
 #define sdFlush_2Slot 0x1011A8
-#define func_00250678Slot 0x1011D8
+#define sysInputInitSlot 0x1011D8
 #define func_00250720_2Slot 0x1011DC
-#define func_002510C0Slot 0x1011F8
+#define padRepeatSetSlot 0x1011F8
 #define func_002510F8_2Slot 0x1011FC
 #define func_00251D88_2Slot 0x101208
 #define func_00250730_2Slot 0x10120C
@@ -1345,14 +1345,14 @@
 #define func_002564F8_2Slot 0x101518
 #define func_00256558_2Slot 0x10151C
 #define func_00256750_2Slot 0x101520
-#define func_00256758Slot 0x101524
+#define movSetSizeCallbackSlot 0x101524
 #define func_00256778_2Slot 0x101528
-#define func_00256810Slot 0x10152C
-#define func_00256810 (*(void (**)(void))func_00256810Slot)
+#define movUpdateSlot 0x10152C
+#define movUpdate (*(void (**)(void))movUpdateSlot)
 #define func_00256900_2Slot 0x101530
 #define func_00256908_2Slot 0x101534
-#define func_00256910Slot 0x101538
-#define func_00256910 (*(void (**)(void))func_00256910Slot)
+#define movDestroySlot 0x101538
+#define movDestroy (*(void (**)(void))movDestroySlot)
 #define func_00256958_2Slot 0x10153C
 #define func_00256960_2Slot 0x101540
 #define func_00256968_2Slot 0x101544
@@ -1384,17 +1384,17 @@
 #define func_00256A78Slot 0x1015AC
 #define func_00256A80_2Slot 0x1015B0
 #define func_00256A88_2Slot 0x1015B4
-#define func_00256A90Slot 0x1015B8
-#define func_00256AB8Slot 0x1015BC
-#define func_00256AE8Slot 0x1015C0
+#define movSetBrightnessSlot 0x1015B8
+#define movSetDarknessSlot 0x1015BC
+#define movSetBlendModeSlot 0x1015C0
 #define func_00256AF8_2Slot 0x1015C4
-#define func_00256B00Slot 0x1015C8
-#define func_00256B08Slot 0x1015CC
-#define func_00256B10Slot 0x1015D0
+#define movSetPositionSlot 0x1015C8
+#define movSetSizeSlot 0x1015CC
+#define movSetDepthSlot 0x1015D0
 #define func_00256B20_2Slot 0x1015D4
 #define func_00256B28_2Slot 0x1015D8
 #define func_00256B30_2Slot 0x1015DC
-#define func_00256B38Slot 0x1015E0
+#define movSetVertexColorSlot 0x1015E0
 #define func_00256B68_2Slot 0x1015E4
 #define func_00256B98_2Slot 0x1015E8
 #define func_00256BA0_2Slot 0x1015EC
@@ -1405,12 +1405,12 @@
 #define func_0025E810_2Slot 0x1015FC
 #define func_0025E810_3Slot 0x101600
 #define func_0025EAB0_2Slot 0x101604
-#define func_0025EAB8Slot 0x101608
-#define func_0025EAB8 (*(s32 (**)(void))func_0025EAB8Slot)
+#define pdExitPeripheralSlot 0x101608
+#define pdExitPeripheral (*(s32 (**)(void))pdExitPeripheralSlot)
 #define func_0025EAC0_2Slot 0x10160C
 #define func_0025EAC8_2Slot 0x101610
-#define func_0025EAD0Slot 0x101614
-#define func_0025EAD0 (*(void * (**)(s32))func_0025EAD0Slot)
+#define pdGetPeripheralSlot 0x101614
+#define pdGetPeripheral (*(void * (**)(s32))pdGetPeripheralSlot)
 #define func_0025EB38_2Slot 0x101618
 #define func_0025EB40_2Slot 0x10161C
 #define func_0025EB48_2Slot 0x101620
@@ -1472,8 +1472,8 @@
 #define expf_2Slot 0x1016FC
 #define func_0025EE10_2Slot 0x101700
 #define func_0025EE18_2Slot 0x101704
-#define func_0025EE20Slot 0x101708
-#define func_0025EE20 (*(void (**)(void))func_0025EE20Slot)
+#define syBtExitSlot 0x101708
+#define syBtExit (*(void (**)(void))syBtExitSlot)
 #define func_0025EE40_2Slot 0x10170C
 #define func_0025EE48_2Slot 0x101710
 #define func_0025EE50_2Slot 0x101714
@@ -1494,50 +1494,50 @@
 #define func_0025EF00_2Slot 0x101750
 #define func_0025EF08_2Slot 0x101754
 #define func_0025EF10_2Slot 0x101758
-#define func_0025EF30Slot 0x10175C
-#define func_0025EF30 (*(u32 (**)(void))func_0025EF30Slot)
+#define syCblCheckBroadcastSlot 0x10175C
+#define syCblCheckBroadcast (*(u32 (**)(void))syCblCheckBroadcastSlot)
 #define func_0025EF38_2Slot 0x101760
 #define func_0025EF40_2Slot 0x101764
-#define func_0025EF48Slot 0x101768
-#define func_0025EF48 (*(void (**)(void))func_0025EF48Slot)
+#define syCfgExitSlot 0x101768
+#define syCfgExit (*(void (**)(void))syCfgExitSlot)
 #define func_0025EF50_2Slot 0x10176C
 #define func_0025EF58_2Slot 0x101770
 #define func_0025EF60_2Slot 0x101774
 #define func_0025EF68_2Slot 0x101778
 #define func_0025EF70_2Slot 0x10177C
-#define func_0025EF78Slot 0x101780
-#define func_0025EF78 (*(s32 (**)(s32 *))func_0025EF78Slot)
-#define func_0025EF90Slot 0x101784
-#define func_0025EF90 (*(void (**)(u8 *))func_0025EF90Slot)
-#define func_0025EFA0Slot 0x101788
-#define func_0025EFA0 (*(void (**)(s32))func_0025EFA0Slot)
+#define syCfgGetSoundModeSlot 0x101780
+#define syCfgGetSoundMode (*(s32 (**)(s32 *))syCfgGetSoundModeSlot)
+#define syCfgInitSlot 0x101784
+#define syCfgInit (*(void (**)(u8 *))syCfgInitSlot)
+#define syCfgSetSoundModeSlot 0x101788
+#define syCfgSetSoundMode (*(void (**)(s32))syCfgSetSoundModeSlot)
 #define func_0025EFE8_2Slot 0x10178C
 #define func_0025EFF0_2Slot 0x101790
 #define func_0025EFF8_2Slot 0x101794
 #define memFreeSlot 0x101798
 #define memFree (*(void (**)(void *))memFreeSlot)
-#define func_0025F078Slot 0x10179C
-#define func_0025F078 (*(void (**)(void))func_0025F078Slot)
+#define syHwFinishSlot 0x10179C
+#define syHwFinish (*(void (**)(void))syHwFinishSlot)
 #define func_0025F080_2Slot 0x1017A0
 #define func_0025F088_2Slot 0x1017A4
 #define memAllocSlot 0x1017A8
 #define memAlloc (*(s32 (**)(s32))memAllocSlot)
 #define func_0025F280_2Slot 0x1017AC
-#define func_0025F288Slot 0x1017B0
-#define func_0025F288 (*(void (**)(void))func_0025F288Slot)
+#define syMallocFinishSlot 0x1017B0
+#define syMallocFinish (*(void (**)(void))syMallocFinishSlot)
 #define func_0025F290_2Slot 0x1017B4
 #define func_0025F2C8Slot 0x1017B8
 #define func_0025F2C8 (*(void (**)(s32 *, s32 *))func_0025F2C8Slot)
 #define func_0025F2D0_2Slot 0x1017BC
 #define func_0025F2F0_2Slot 0x1017C0
 #define func_0025F2F8_2Slot 0x1017C4
-#define func_0025F300Slot 0x1017C8
-#define func_0025F300 (*(void (**)(Clock *, s32 *))func_0025F300Slot)
+#define syRtcDateToCountSlot 0x1017C8
+#define syRtcDateToCount (*(void (**)(Clock *, s32 *))syRtcDateToCountSlot)
 #define func_0025F378_2Slot 0x1017CC
-#define func_0025F458Slot 0x1017D0
-#define func_0025F458 (*(void (**)(void))func_0025F458Slot)
-#define func_0025F480Slot 0x1017D4
-#define func_0025F480 (*(void (**)(Color *))func_0025F480Slot)
+#define syRtcFinishSlot 0x1017D0
+#define syRtcFinish (*(void (**)(void))syRtcFinishSlot)
+#define syRtcGetDateSlot 0x1017D4
+#define syRtcGetDate (*(void (**)(Color *))syRtcGetDateSlot)
 #define func_0025F508_2Slot 0x1017D8
 #define func_0025F510_2Slot 0x1017DC
 #define func_0025F518_2Slot 0x1017E0
@@ -1546,10 +1546,10 @@
 #define func_0025F530_2Slot 0x1017EC
 #define func_0025F538_2Slot 0x1017F0
 #define func_0025F540_2Slot 0x1017F4
-#define func_0025F548Slot 0x1017F8
-#define func_0025F548 (*(u32 (**)(u32))func_0025F548Slot)
-#define func_0025F5A0Slot 0x1017FC
-#define func_0025F5A0 (*(s32 (**)(s32, s32))func_0025F5A0Slot)
+#define syTmrCountToMicroSlot 0x1017F8
+#define syTmrCountToMicro (*(u32 (**)(u32))syTmrCountToMicroSlot)
+#define syTmrDiffCountSlot 0x1017FC
+#define syTmrDiffCount (*(s32 (**)(s32, s32))syTmrDiffCountSlot)
 #define func_0025F5A8_2Slot 0x101800
 #define func_0025F5B0_2Slot 0x101804
 #define func_0025F5B8_2Slot 0x101808
@@ -1560,8 +1560,8 @@
 #define func_0025F5E0_2Slot 0x10181C
 #define func_0025F5E8_2Slot 0x101820
 #define func_0025F5F0_2Slot 0x101824
-#define func_0025F5F8Slot 0x101828
-#define func_0025F5F8 (*(s32 (**)(void))func_0025F5F8Slot)
+#define syTmrGetCountSlot 0x101828
+#define syTmrGetCount (*(s32 (**)(void))syTmrGetCountSlot)
 #define func_0025F608_2Slot 0x10182C
 #define func_0025F610_2Slot 0x101830
 #define absSlot 0x101900
@@ -1785,40 +1785,40 @@
 #define njCnkGaMultiVertexVN_3Slot 0x103348
 #define njCnkSetGaMultiAmbientSlot 0x10334C
 #define njCnkSetGaMultiAmbient (*(void (**)(f32, f32, f32))njCnkSetGaMultiAmbientSlot)
-#define func_0025DD20Slot 0x103350
-#define func_0025DD20 (*(void (**)(s32))func_0025DD20Slot)
-#define func_0025DD30Slot 0x103354
-#define func_0025DD30 (*(void (**)(f32, f32, f32))func_0025DD30Slot)
+#define njCnkSetGaMultiExtraColorSwitchSlot 0x103350
+#define njCnkSetGaMultiExtraColorSwitch (*(void (**)(s32))njCnkSetGaMultiExtraColorSwitchSlot)
+#define njCnkSetGaMultiExtraColorSlot 0x103354
+#define njCnkSetGaMultiExtraColor (*(void (**)(f32, f32, f32))njCnkSetGaMultiExtraColorSlot)
 #define func_0025DD50Slot 0x103358
 #define func_0025DD50 (*(void (**)(s32))func_0025DD50Slot)
 #define func_0025DD60Slot 0x10335C
 #define func_0025DD60 (*(void (**)(s32))func_0025DD60Slot)
 #define func_0025DD80Slot 0x103360
 #define func_0025DD80 (*(void (**)(f32))func_0025DD80Slot)
-#define func_0025DD90Slot 0x103364
-#define func_0025DD90 (*(void (**)(s32))func_0025DD90Slot)
-#define func_0025DDA0Slot 0x103368
-#define func_0025DDA0 (*(void (**)(s32, f32))func_0025DDA0Slot)
-#define func_0025DDC0Slot 0x10336C
-#define func_0025DDC0 (*(void (**)(s32, f32, f32, f32))func_0025DDC0Slot)
-#define func_0025DE00Slot 0x103370
-#define func_0025DE00 (*(void (**)(void))func_0025DE00Slot)
-#define func_0025DF40Slot 0x103374
-#define func_0025DF40 (*(void (**)(s32, f32, f32, f32))func_0025DF40Slot)
-#define func_0025DF70Slot 0x103378
-#define func_0025DF70 (*(void (**)(s32, f32, f32))func_0025DF70Slot)
-#define func_0025DFA0Slot 0x10337C
-#define func_0025DFA0 (*(void (**)(s32, s32))func_0025DFA0Slot)
-#define func_0025DFF8Slot 0x103380
-#define func_0025DFF8 (*(void (**)(s32, f32))func_0025DFF8Slot)
+#define njCnkSetGaMultiLightNumSlot 0x103364
+#define njCnkSetGaMultiLightNum (*(void (**)(s32))njCnkSetGaMultiLightNumSlot)
+#define njCnkSetGaMultiLightAlphaSlot 0x103368
+#define njCnkSetGaMultiLightAlpha (*(void (**)(s32, f32))njCnkSetGaMultiLightAlphaSlot)
+#define njCnkSetGaMultiLightColorSlot 0x10336C
+#define njCnkSetGaMultiLightColor (*(void (**)(s32, f32, f32, f32))njCnkSetGaMultiLightColorSlot)
+#define njCnkSetGaMultiLightMatricesSlot 0x103370
+#define njCnkSetGaMultiLightMatrices (*(void (**)(void))njCnkSetGaMultiLightMatricesSlot)
+#define njCnkSetGaMultiLightPointSlot 0x103374
+#define njCnkSetGaMultiLightPoint (*(void (**)(s32, f32, f32, f32))njCnkSetGaMultiLightPointSlot)
+#define njCnkSetGaMultiLightRangeSlot 0x103378
+#define njCnkSetGaMultiLightRange (*(void (**)(s32, f32, f32))njCnkSetGaMultiLightRangeSlot)
+#define njCnkSetGaMultiLightSpecularSlot 0x10337C
+#define njCnkSetGaMultiLightSpecular (*(void (**)(s32, s32))njCnkSetGaMultiLightSpecularSlot)
+#define njCnkSetGaMultiLightSpecularIntensitySlot 0x103380
+#define njCnkSetGaMultiLightSpecularIntensity (*(void (**)(s32, f32))njCnkSetGaMultiLightSpecularIntensitySlot)
 #define func_0025E018Slot 0x103384
 #define func_0025E018 (*(void (**)(f32, f32, f32))func_0025E018Slot)
 #define func_0025E030Slot 0x103388
 #define func_0025E030 (*(void (**)(f32, f32, f32))func_0025E030Slot)
-#define func_0025E048Slot 0x10338C
-#define func_0025E048 (*(void (**)(s32, s32))func_0025E048Slot)
-#define func_0025E0A0Slot 0x103390
-#define func_0025E0A0 (*(s32 (**)(f32, f32, f32))func_0025E0A0Slot)
+#define njCnkSetGaMultiLightSwitchSlot 0x10338C
+#define njCnkSetGaMultiLightSwitch (*(void (**)(s32, s32))njCnkSetGaMultiLightSwitchSlot)
+#define njCnkSetGaMultiLightVectorSlot 0x103390
+#define njCnkSetGaMultiLightVector (*(s32 (**)(f32, f32, f32))njCnkSetGaMultiLightVectorSlot)
 #define func_0025E0B8Slot 0x103394
 #define func_0025E0B8 (*(void (**)(s32))func_0025E0B8Slot)
 #define njCnkSetGaMultiSpotLight_3Slot 0x103398
@@ -1829,8 +1829,8 @@
 #define njCnkSetGaMultiSpotLightPoint_3Slot 0x1033AC
 #define njCnkSetGaMultiSpotLightRange_3Slot 0x1033B0
 #define njCnkSetGaMultiSpotLightSpecularIntensity_3Slot 0x1033B4
-#define func_0025E0C8Slot 0x1033B8
-#define func_0025E0C8 (*(void (**)(s32, s32))func_0025E0C8Slot)
+#define njCnkSetGaMultiSpotLightSwitchSlot 0x1033B8
+#define njCnkSetGaMultiSpotLightSwitch (*(void (**)(s32, s32))njCnkSetGaMultiSpotLightSwitchSlot)
 #define njCnkSetGaMultiSpotLightVector_3Slot 0x1033BC
 #define func_0027A960_4Slot 0x1033C0
 #define func_0027A8B0_4Slot 0x1033C4
@@ -1871,13 +1871,13 @@
 #define sceVu0RotMatrixZ_3Slot 0x1034A0
 #define FlushCache_4Slot 0x1034A4
 #define func_00250678_4Slot 0x103E00
-#define func_00250720Slot 0x103E04
-#define func_00250720 (*(void (**)(void))func_00250720Slot)
+#define vmsLcdUpdateBootSlot 0x103E04
+#define vmsLcdUpdateBoot (*(void (**)(void))vmsLcdUpdateBootSlot)
 #define func_002510C0_4Slot 0x103E20
-#define func_002510F8Slot 0x103E24
-#define func_002510F8 (*(void * (**)(s32))func_002510F8Slot)
-#define func_00251D88Slot 0x103E30
-#define func_00251D88 (*(s32 (**)(void *, void *))func_00251D88Slot)
+#define padGetPeripheralSlot 0x103E24
+#define padGetPeripheral (*(void * (**)(s32))padGetPeripheralSlot)
+#define sysLzExpandSlot 0x103E30
+#define sysLzExpand (*(s32 (**)(void *, void *))sysLzExpandSlot)
 #define func_00250730Slot 0x103E34
 #define func_00250730 (*(void (**)(s32, s32))func_00250730Slot)
 #define printf_4Slot 0x103E3C

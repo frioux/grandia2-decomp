@@ -1,6 +1,6 @@
 #include "common.h"
 
-void func_0021B528(f32 *v, f32 s) {
+void VecScale3Shadow(f32 *v, f32 s) {
     *v++ *= s;
     *v++ *= s;
     *v *= s;

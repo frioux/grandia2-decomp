@@ -144,7 +144,7 @@ extern MsgState gMsgState;
 extern MsgWindow gMsgWindow;
 extern MsgChannel D_00236D28[11];
 extern MsgBox D_00236CD0[2];
-extern MsgPortrait D_00236D10[3];
+extern MsgPortrait gMsgPortraits[3];
 
 s32 EvtScnrFlagGet(s32 flag);
 SndManager *SndGetManager(void);
@@ -216,12 +216,12 @@ extern MsgCamera D_00236DC8;
 extern MsgMarks D_00236DB8;
 extern MsgShopArgs D_00237168;
 extern s32 D_00237388;
-extern MsgPicture D_002381D0[8];
+extern MsgPicture gMenuTutorialArrows[8];
 extern u8 gFieldMenuOpen;
 extern u8 gFieldShopOpen;
 extern u16 gMenuPage;
 extern u8 gFieldExit;
-extern s32 D_00239830;
+extern s32 gShopScreen;
 extern FieldPad *gFieldPad;
 extern u8 gFieldNextProgram;
 
@@ -253,13 +253,13 @@ extern u8 *D_0023A3C0;
 extern s32 *D_0023A3C4;
 
 void MsgClose(void);
-u8 *MsgCommandJump(u8 *p);
+u8 *EvtScnrOpJump(u8 *p);
 u8 *EvtScnrReadU16(u8 *p, u16 *value);
 u8 *EvtScnrReadU32(u8 *p, u32 *value);
 void MsgNextSpeaker(u8 kind);
 void MsgPlayChannelSound(s32 channel, s16 sound, s32 volume);
 void MsgPortraitSet(u8 face, u8 side);
-void MsgSystemBox(void);
+void MsgCodeWinNotice(void);
 void SaveCountAdd(s16 index);
 void SaveCountRemove(s16 index);
 void SaveCountTest(s16 index);
@@ -268,7 +268,7 @@ u8 *EvtScnrOpFlag(u8 *p);
 u32 ScriptVarRead(u8 width, u16 offset);
 void ScriptVarWrite(u8 width, u16 offset, u32 value);
 void ScriptVarClear(s8 arg);
-u8 *MsgVarCommand(u8 *p, s32 width);
+u8 *EvtScnrOpVar(u8 *p, s32 width);
 void EvtScnrFlagSet(s32 flag, s32 value);
 void SaveWordAdd(s32 arg);
 void SaveWordSub(s32 arg);
@@ -277,22 +277,22 @@ void MsgPageEnd(void);
 void MsgTextClear(s32 arg);
 void MsgSkipPage(s32 arg);
 void PartyPickOpen(MsgShopArgs *args);
-void func_0019A9F8(MsgShopArgs *args);
+void PartyPickClose(MsgShopArgs *args);
 void SndSetBankVolume(u8 a, u8 b, u8 c);
 void SndSetLoop(u8 a, s32 b);
 void TextClear(s32 arg);
 void TextUpload(s32 arg);
 void TextFill(s32 a, s32 b, s32 c);
-void func_001A1E50(s32 arg);
+void MenuFreeTextures(s32 arg);
 void MenuSetupStatusLabels(void);
 void func_001A3E50(s32 a);
 void func_001B74A8(s32 arg);
 void func_001B7E70(void);
 void EvtMsgTileGridClear(void);
-s32 func_001C8838(s32 member, u16 arg);
-void func_001C8878(u8 a, s32 member);
-void func_001C8998(Member *m, s32 a, u16 b, s32 c);
-void func_001C9288(Member *m, s32 a, s32 b, s32 c, s32 d);
+s32 ItemCanMemberUse(s32 member, u16 arg);
+void MemberUnequipSlots(u8 a, s32 member);
+void MemberEquip(Member *m, s32 a, u16 b, s32 c);
+void MemberRecalcStats(Member *m, s32 a, s32 b, s32 c, s32 d);
 void ChrTenantSetArea(s32 a, u8 b);
 s32 ChrTenantFindById(u8 a);
 s32 func_001D5278(u16 a, u8 b);
@@ -307,11 +307,11 @@ s32 func_001FB0E8(s32 arg);
 void func_00204B60(s32 arg);
 void func_00204BB8(s32 arg);
 void CamScrStart(s32 arg);
-void func_0020CCB0(u8 member);
+void FieldPartyModelAdd(u8 member);
 void func_0020CD48(u8 member);
 void PartySwapMember(u8 member, u8 arg);
 void PartyAddMember(u8 member);
-void func_0020D130(u8 member);
+void FieldPartyRemove(u8 member);
 
 void MsgRunCommands(void) {
     u8 b[16];
@@ -324,7 +324,7 @@ void MsgRunCommands(void) {
     Member *m;
     MsgCamera *camera = &D_00236DC8;
     s32 i;
-    thread = func_0025F5F8();
+    thread = syTmrGetCount();
     D_00236DFD = 1;
     do {
         switch (*(gMsgCursor++)) {
@@ -336,7 +336,7 @@ void MsgRunCommands(void) {
                 b[0] = *p;
                 op = (b[0] & 0xF0) >> 4;
                 if (op < 4) {
-                    next = MsgCommandJump(p);
+                    next = EvtScnrOpJump(p);
                     gMsgCursor = next;
                     if (p < next) {
                         break;
@@ -432,7 +432,7 @@ void MsgRunCommands(void) {
                     return;
                 case 2:
                     gFieldShopOpen = 1;
-                    D_00239830 = -1;
+                    gShopScreen = -1;
                     gMsgCursor += 4;
                     func_001A3E50(1);
                     return;
@@ -444,7 +444,7 @@ void MsgRunCommands(void) {
                     PartyPickOpen(&D_00237168);
                     return;
                 case 4:
-                    func_0019A9F8(&D_00237168);
+                    PartyPickClose(&D_00237168);
                     gMsgCursor += 4;
                     return;
                 case 5:
@@ -470,13 +470,13 @@ void MsgRunCommands(void) {
                 MsgClose();
                 return;
             case 0x08:
-                gMsgCursor = MsgVarCommand(gMsgCursor, 0);
+                gMsgCursor = EvtScnrOpVar(gMsgCursor, 0);
                 break;
             case 0x09:
-                gMsgCursor = MsgVarCommand(gMsgCursor, 1);
+                gMsgCursor = EvtScnrOpVar(gMsgCursor, 1);
                 break;
             case 0x0A:
-                gMsgCursor = MsgVarCommand(gMsgCursor, 2);
+                gMsgCursor = EvtScnrOpVar(gMsgCursor, 2);
                 break;
             case 0x0B:
                 gMsgCursor = EvtScnrOpFlag(gMsgCursor);
@@ -548,7 +548,7 @@ void MsgRunCommands(void) {
                 }
                 for (i = 0, m = gMembers; i < 7; i++, m++) {
                     (*((void *(**)(void *, void *, s32)) memcpySlot))(&record, m, sizeof(Member));
-                    func_001C9288(&record, 0, 0, 0, 3);
+                    MemberRecalcStats(&record, 0, 0, 0, 3);
                     if (b[0] < 2) {
                         m->hp = record.hpMax;
                     }
@@ -592,16 +592,16 @@ void MsgRunCommands(void) {
                 b[2] = b[3] & 7;
                 switch (b[0]) {
                     case 0:
-                        func_0020D130(b[2]);
+                        FieldPartyRemove(b[2]);
                     case 5:
                     case 6:
-                        func_001C8878(b[1], b[2] - 1);
+                        MemberUnequipSlots(b[1], b[2] - 1);
                         break;
                     case 1:
                         PartyAddMember(b[2]);
                         break;
                     case 2:
-                        func_0020CCB0(b[2]);
+                        FieldPartyModelAdd(b[2]);
                         break;
                     case 3:
                         b[4] = *(gMsgCursor++);
@@ -614,8 +614,8 @@ void MsgRunCommands(void) {
                         m = gMembers;
                         m += b[2] - 1;
                         gMsgCursor = EvtScnrReadU16(gMsgCursor, &w[0]);
-                        if (func_001C8838(b[2] - 1, w[0]) == 1) {
-                            func_001C8998(m, -1, w[0], 1);
+                        if (ItemCanMemberUse(b[2] - 1, w[0]) == 1) {
+                            MemberEquip(m, -1, w[0], 1);
                         }
                         break;
                     }
@@ -797,9 +797,9 @@ void MsgRunCommands(void) {
                     func_001A3E50(1);
                 }
                     for (i = 0; i < 8; i++) {
-                    D_002381D0[i].id = 0xFFFF;
-                    D_002381D0[i].unk8 = -1;
-                    D_002381D0[i].unkC = -1;
+                    gMenuTutorialArrows[i].id = 0xFFFF;
+                    gMenuTutorialArrows[i].unk8 = -1;
+                    gMenuTutorialArrows[i].unkC = -1;
                 }
                     for (i = 0; i < 4; i++) {
                     D_00236DB8.unk6[i] = -1;
@@ -822,7 +822,7 @@ void MsgRunCommands(void) {
                         m->unk53[i] = 0;
                     }
                     EvtScnrFlagSet(0x8DF, 0);
-                    func_001A1E50(0x10);
+                    MenuFreeTextures(0x10);
                     MenuSetupStatusLabels();
                     ScriptVarWrite(0, 0x11C, 0);
                     break;
@@ -842,32 +842,32 @@ void MsgRunCommands(void) {
                     gMsgCursor = EvtScnrReadU16(gMsgCursor, &w[2]);
                     b[3] = *(gMsgCursor++);
                     if (b[1] < 8) {
-                    D_002381D0[b[1]].id = w[0];
-                    D_002381D0[b[1]].unk2 = w[1];
-                    D_002381D0[b[1]].unk4 = w[2];
-                    D_002381D0[b[1]].unk6 = b[3];
-                    D_002381D0[b[1]].state = 0;
+                    gMenuTutorialArrows[b[1]].id = w[0];
+                    gMenuTutorialArrows[b[1]].unk2 = w[1];
+                    gMenuTutorialArrows[b[1]].unk4 = w[2];
+                    gMenuTutorialArrows[b[1]].unk6 = b[3];
+                    gMenuTutorialArrows[b[1]].state = 0;
                 }
                     break;
                 case 0x11:
                     b[1] = *(gMsgCursor++);
                     if (b[1] < 8) {
-                    D_002381D0[b[1]].state = 0;
+                    gMenuTutorialArrows[b[1]].state = 0;
                 }
                     break;
                 case 0x12:
                     b[1] = *(gMsgCursor++);
                     if (b[1] < 8) {
-                    D_002381D0[b[1]].state = -1;
+                    gMenuTutorialArrows[b[1]].state = -1;
                 }
                     break;
                 case 0x13:
                     b[1] = *(gMsgCursor++);
                     if (b[1] < 8) {
-                    D_002381D0[b[1]].unk8 = -1;
-                    D_002381D0[b[1]].id = 0xFFFF;
-                    D_002381D0[b[1]].unkC = -1;
-                    D_002381D0[b[1]].state = -1;
+                    gMenuTutorialArrows[b[1]].unk8 = -1;
+                    gMenuTutorialArrows[b[1]].id = 0xFFFF;
+                    gMenuTutorialArrows[b[1]].unkC = -1;
+                    gMenuTutorialArrows[b[1]].state = -1;
                 }
                     break;
                 case 0x14:
@@ -875,8 +875,8 @@ void MsgRunCommands(void) {
                     b[2] = *(gMsgCursor++);
                     gMsgCursor = EvtScnrReadU16(gMsgCursor, &w[0]);
                     if (b[1] < 8) {
-                    D_002381D0[b[1]].unk8 = b[2];
-                    D_002381D0[b[1]].unkA = w[0];
+                    gMenuTutorialArrows[b[1]].unk8 = b[2];
+                    gMenuTutorialArrows[b[1]].unkA = w[0];
                 }
                     break;
                 case 0x15:
@@ -885,9 +885,9 @@ void MsgRunCommands(void) {
                     gMsgCursor = EvtScnrReadU16(gMsgCursor, &w[0]);
                     gMsgCursor = EvtScnrReadU16(gMsgCursor, &w[1]);
                     if (b[1] < 8) {
-                    D_002381D0[b[1]].unkC = b[2];
-                    D_002381D0[b[1]].unkE = w[0];
-                    D_002381D0[b[1]].unk10 = w[1];
+                    gMenuTutorialArrows[b[1]].unkC = b[2];
+                    gMenuTutorialArrows[b[1]].unkE = w[0];
+                    gMenuTutorialArrows[b[1]].unk10 = w[1];
                 }
                     break;
                 case 0x20:
@@ -981,7 +981,7 @@ void MsgRunCommands(void) {
                 MsgChoiceBegin();
             } else
                 if (b[0] == 0x80) {
-                MsgSystemBox();
+                MsgCodeWinNotice();
             } else
                 if (gMsgBoxKind != 0xFF) {
                 MsgNextSpeaker(b[0]);
@@ -995,5 +995,5 @@ void MsgRunCommands(void) {
                 return;
         }
     } while (!D_00236DFC);
-    (*((s32 (**)(s32)) func_0025F548Slot))(func_0025F5A0(thread, func_0025F5F8()));
+    (*((s32 (**)(s32)) syTmrCountToMicroSlot))(syTmrDiffCount(thread, syTmrGetCount()));
 }

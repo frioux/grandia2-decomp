@@ -21,12 +21,12 @@ typedef struct OccCam {
     u8 pad30[1];
 } OccCam;
 
-void func_002226B0(void *);
-void func_00223A40(CamState *, f32 *);
-void func_00223B30(CamState *, s32);
+void FldRainStart(void *);
+void FldRainGetSetup(CamState *, f32 *);
+void FldRainSetSetup(CamState *, s32);
 void func_00222998(void);
-void func_00223CC0(void *, s32);
-void func_00223798(void);
+void FldRainSetFlags(void *, s32);
+void FldRainFree(void);
 
 void func_001F1450(OccEntry *o) {
     OccCam *s = (OccCam *)((u8 *)(o) + 0x20);
@@ -37,27 +37,27 @@ void func_001F1450(OccEntry *o) {
 
     switch (((OccCam *)((u8 *)(o) + 0x20))->kind) {
     case 0:
-        func_002226B0((u8 *)o + 0x24);
+        FldRainStart((u8 *)o + 0x24);
         if (s->frames > 0) {
-            func_00223A40(&cam, extra);
+            FldRainGetSetup(&cam, extra);
             v = cam.v[13];
             cam.v[13] = 0;
-            func_00223B30(&cam, 0x2000);
+            FldRainSetSetup(&cam, 0x2000);
             for (i = 0; i < s->frames; i++) {
                 func_00222998();
             }
             cam.v[13] = v;
-            func_00223B30(&cam, 0x2000);
+            FldRainSetSetup(&cam, 0x2000);
         }
         if (o->flags & 0x100) {
-            func_00223CC0((u8 *)s + 0x30, 0xFFFF);
+            FldRainSetFlags((u8 *)s + 0x30, 0xFFFF);
         }
         break;
     case 1:
-        func_00223798();
+        FldRainFree();
         break;
     case 2:
-        func_00223A40(&cam, extra);
+        FldRainGetSetup(&cam, extra);
         cam.v[1] = s->values[0];
         cam.v[2] = s->values[1];
         cam.v[3] = s->values[2];
@@ -67,9 +67,9 @@ void func_001F1450(OccEntry *o) {
         cam.v[7] = s->values[6];
         cam.v[8] = s->values[7];
         cam.v[13] = s->roll;
-        func_00223B30(&cam, 0xFFFF);
+        FldRainSetSetup(&cam, 0xFFFF);
         if (o->flags & 0x100) {
-            func_00223CC0((u8 *)o + 0x50, 0xFFFF);
+            FldRainSetFlags((u8 *)o + 0x50, 0xFFFF);
         }
         break;
     }

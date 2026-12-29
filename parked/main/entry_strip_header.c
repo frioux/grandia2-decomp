@@ -11,31 +11,31 @@ typedef struct Node {
     struct Node *next;
     u8 pad30[4];
 } Node;
-extern Node D_00B72408[];
-extern s32 D_00B891A8;
-extern Node *D_00B891AC;
-extern s32 D_00B891B0;
+extern Node thStripNodes[];
+extern s32 thStripNodeCount;
+extern Node *thStripNodeFreeHint;
+extern s32 thStripNodeOverflow;
 extern char D_003FDDC8[];
 extern char D_003FDE08[];
 extern void scePrintf(const char *, ...);
 
 Node *entry_strip_header(Node *tail) {
-    Node *node = D_00B72408;
-    Node *end = D_00B72408 + 0x708;
+    Node *node = thStripNodes;
+    Node *end = thStripNodes + 0x708;
     Node *spare;
-    spare = D_00B891AC;
-    D_00B891AC = 0;
+    spare = thStripNodeFreeHint;
+    thStripNodeFreeHint = 0;
     if (tail != 0) {
         while (tail->next != 0) {
             tail = tail->next;
         }
     }
-    if (D_00B891A8 >= 0x708) {
-        scePrintf(D_003FDDC8, D_00B891B0);
-        D_00B891B0++;
+    if (thStripNodeCount >= 0x708) {
+        scePrintf(D_003FDDC8, thStripNodeOverflow);
+        thStripNodeOverflow++;
         return node;
     }
-    D_00B891A8++;
+    thStripNodeCount++;
     if (spare != 0) {
         spare->flags = 1;
         spare->unk24 = -1;
@@ -49,7 +49,7 @@ Node *entry_strip_header(Node *tail) {
         if (!(node->flags & 1)) {
             do {
                 if (spare != 0) {
-                    D_00B891AC = node;
+                    thStripNodeFreeHint = node;
                     return spare;
                 }
             }
@@ -69,6 +69,6 @@ Node *entry_strip_header(Node *tail) {
     if (spare != 0) {
         return spare;
     }
-    scePrintf(D_003FDE08, D_00B891A8);
+    scePrintf(D_003FDE08, thStripNodeCount);
     return tail;
 }

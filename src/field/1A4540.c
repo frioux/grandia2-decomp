@@ -17,7 +17,7 @@ extern Party gParty;
 
 s32 EvtScnrFlagGet(s32 flag);
 s32 ScriptVarRead(s32 kind, s32 index);
-Member *func_001CEE38(s32 index);
+Member *PartyMemberGet(s32 index);
 
 void MenuBuildPartyOrder(void) {
     s32 i;
@@ -33,7 +33,7 @@ void MenuBuildPartyOrder(void) {
     }
     seen = 0;
     for (i = 0; seen < gParty.count; i++) {
-        member = func_001CEE38(i);
+        member = PartyMemberGet(i);
         if (member != NULL) {
             seen++;
             if (!EvtScnrFlagGet((u16)(member->id + 0x84F))) {

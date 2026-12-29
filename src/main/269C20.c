@@ -8,7 +8,7 @@ typedef struct {
 } E;
 extern E sysHeapNodes[];
 
-s32 func_00269C20(u32 a) {
+s32 thHeapFindBlockAt(u32 a) {
     E *e = sysHeapNodes;
     s32 i;
 

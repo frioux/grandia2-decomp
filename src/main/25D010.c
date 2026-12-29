@@ -1,7 +1,7 @@
 #include "common.h"
 
-extern s32 D_002E7198;
-extern u32 *func_002745D8(s32);
+extern s32 njPaletteMode;
+extern u32 *thTexListGetNum(s32);
 extern s32 njCurrentTextureNum;
 extern u32 njQuadColor;
 extern u32 njQuadGbix;
@@ -9,13 +9,13 @@ extern char D_003FD050[];
 extern void scePrintf(char *, s32);
 
 void njSetPaletteMode(s32 value) {
-    D_002E7198 = value;
+    njPaletteMode = value;
 }
 
 void func_0025D020(void) {
 }
 
-void func_0025D028(void *arg0, void *arg1, s32 arg2, s32 arg3) {
+void njSetPvmTextureList(void *arg0, void *arg1, s32 arg2, s32 arg3) {
     s32 var_a2;
     s32 var_a3;
     void *var_a1;
@@ -38,7 +38,7 @@ void func_0025D028(void *arg0, void *arg1, s32 arg2, s32 arg3) {
 }
 
 void njSetQuadTexture(s32 tex, u32 color) {
-    u32 *p = func_002745D8(tex);
+    u32 *p = thTexListGetNum(tex);
     s32 first;
 
     njCurrentTextureNum = tex;

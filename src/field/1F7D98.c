@@ -3,7 +3,7 @@
 extern void *FldMoveCmdAlloc();
 extern void FldMoveCmdGlobalAppend(void *);
 
-s16 func_001F7D98(s32 arg0, s32 arg1, s32 arg2, f32 fparg0, f32 fparg1) {
+s16 FldMoveCmdGlobalAdd41(s32 arg0, s32 arg1, s32 arg2, f32 fparg0, f32 fparg1) {
     void *temp_v0;
     void *temp_v0_2;
     temp_v0 = FldMoveCmdAlloc();
@@ -21,7 +21,7 @@ s16 func_001F7D98(s32 arg0, s32 arg1, s32 arg2, f32 fparg0, f32 fparg1) {
     return *((s16 *) (((u8 *) temp_v0) + 0));
 }
 
-s16 func_001F7E38(s32 arg0, s32 arg1, s32 arg2, f32 fparg0, f32 fparg1) {
+s16 FldMoveCmdGlobalAdd42(s32 arg0, s32 arg1, s32 arg2, f32 fparg0, f32 fparg1) {
     void *temp_v0;
     void *temp_v0_2;
     temp_v0 = FldMoveCmdAlloc();

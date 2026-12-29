@@ -17,7 +17,7 @@ s32 MsgRunScript(u8 *script, u8 force) {
 }
 
 /* The address of message `id`'s script, or -1. */
-u8 *MsgFind(u16 id) {
+u8 *EvtScnrFind(u16 id) {
     u16 *entry;
     u16 found;
     u16 offset;

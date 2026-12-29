@@ -2,24 +2,24 @@
 #include "field_read.h"
 #include "slots.h"
 
-extern short func_001F8288();
-extern void func_001F8490();
+extern short FieldSoftReset();
+extern void FieldWaitSecond();
 extern s32 func_001FA328();
 
-void func_00207D00(void) {
+void FieldGdFsOpen(void) {
     gdFsOpen();
 }
 
-s32 func_00207D28(s32 arg0) {
-    int new_var;
-    new_var = 1;
-    loop_1:
-    if ((*((s32 (**)(s32)) func_00254CD0Slot))(arg0) != 0) {
-        if (func_001FA328() == new_var) {
-            func_001F8288();
+s32 FieldGdFsCloseRetry(s32 file) {
+    s32 one = 1;
+
+retry:                      /* matching quirk: a loop statement is compiled differently */
+    if ((*(s32 (**)(s32)) gdFsChangeDirSlot)(file) != 0) {
+        if (func_001FA328() == one) {
+            FieldSoftReset();
         }
-        func_001F8490();
-        goto loop_1;
+        FieldWaitSecond();
+        goto retry;
     }
     return 0;
 }
@@ -27,7 +27,7 @@ s32 func_00207D28(s32 arg0) {
 extern FieldReadTable *FieldStaticAlloc32(s32);
 
 /* allocates the table of archive reads */
-void func_00207D98(void) {
+void FieldReadInit(void) {
     FieldReadTable *table;
     s32 i;
 
@@ -39,15 +39,10 @@ void func_00207D98(void) {
     }
 }
 
-typedef struct {
-    u8 count;
-    s32 items[1];
-} Queue;
-extern Queue D_0023A3F8;
-extern s32 D_002480C8;
+extern FieldReadSlot *D_002480C8;
 
 /* takes the first entry off the queue; the pointer is to a copy of it */
-s32 *func_00207E00(void) {
+FieldReadSlot **FieldReadQueuePop(void) {
     u16 count = D_0023A3F8.count;
     u8 left = count;
     s32 i;

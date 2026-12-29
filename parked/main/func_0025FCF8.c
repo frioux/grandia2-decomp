@@ -9,9 +9,9 @@ extern volatile s32 D_002E70C8;
 extern Tag D_00420180[];
 
 u64 func_0025FF88();
-void func_002604D8(void);
-void func_00260530(void *, s32);
-void func_00260808(void);
+void vifDirectBegin(void);
+void vifDirectAddQwords(void *, s32);
+void vifDirectEnd(void);
 
 void func_0025FCF8(void) {
     Tag *p;
@@ -85,10 +85,10 @@ void func_0025FCF8(void) {
     p++;
     p->reg = 0x3F;
     p->data = 0;
-    func_002604D8();
+    vifDirectBegin();
     p++;
     temp_new = (((s32) p) - ((s32) D_00420180)) >> 4;
     count = temp_new;
-    func_00260530(D_00420180, count);
-    func_00260808();
+    vifDirectAddQwords(D_00420180, count);
+    vifDirectEnd();
 }

@@ -41,7 +41,7 @@ void func_0017DE50(s32 slot, s32 *flags) {
         i = 0;
         end = 2;
     }
-    func_002530E0(0, 0, 0, 0);
+    mcInit(0, 0, 0, 0);
     for (; i < end; i++) {
         card = CardGetPort(i);
         *flags &= ~(0x10101 << i);
@@ -58,7 +58,7 @@ void func_0017DE50(s32 slot, s32 *flags) {
                 }
                 for (n = 0; n < count; n++) {
                     CardFileName(n & 0xFF, name);
-                    if (func_00252EE0(i, name, stat) == 0) {
+                    if (mcGetFileInfo(i, name, stat) == 0) {
                         *flags |= 1 << (i + 0x10);
                         n = count;
                     }

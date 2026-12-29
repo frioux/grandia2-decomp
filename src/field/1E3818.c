@@ -10,10 +10,10 @@ typedef struct {
     u32 size;
 } Found;
 
-Found *func_00216FB0(void *item, s16 key);
+Found *ChrModelGetMotion(void *item, s16 key);
 
-f32 func_001E3818(Item *item) {
-    Found *f = func_00216FB0(item, item->key);
+f32 ChrObjMotionLastFrameOcc(Item *item) {
+    Found *f = ChrModelGetMotion(item, item->key);
 
     if (f == 0) {
         return -1.0f;

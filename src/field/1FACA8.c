@@ -15,7 +15,7 @@ void func_001FACD0(void *arg0, f32 fparg0, f32 fparg1) {
     *((f32 *) (((u8 *) arg0) + 0x20)) = fparg1;
 }
 
-void func_001FACE0(void *arg0, void *arg1) {
+void LightSetPositionState(void *arg0, void *arg1) {
     void **new_var;
     u8 *new_var2;
     int temp_new;

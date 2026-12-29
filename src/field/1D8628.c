@@ -37,12 +37,12 @@ typedef struct {
     } *motions[4];
 } Act001D8628;
 
-extern Chr001D8628 *func_001CEE38(s32 index);
+extern Chr001D8628 *PartyMemberGet(s32 index);
 extern void func_001DA4A8(f32 dist, f32 pitch, f32 yaw, f32 *out);
 extern s32 ChrTenantMoveToward(Act001D8628 *o, f32 *pos, s32 arg2, s32 arg3);
 
 
-s32 func_001D8628(void *arg0, Act001D8628 *o, s32 range, s32 arg3) {
+s32 ChrTenantOpHopToLeader(void *arg0, Act001D8628 *o, s32 range, s32 arg3) {
     f32 v[4];
     f32 unused[4];
     f32 dist = range;
@@ -55,7 +55,7 @@ s32 func_001D8628(void *arg0, Act001D8628 *o, s32 range, s32 arg3) {
     f32 len;
 
     if (o->state != 8) {
-        Chr001D8628 *t = func_001CEE38(0);
+        Chr001D8628 *t = PartyMemberGet(0);
 
         o->state = 8;
         o->unk28 = 0.0f;

@@ -1,6 +1,6 @@
 #include "common.h"
 
-extern s32 D_002E6B00;
+extern s32 syMallocFreeSize;
 
 void func_0025EC90(void) {
 }
@@ -83,14 +83,14 @@ void func_0025ED58(void) {
 void func_0025ED60(void) {
 }
 
-s32 func_0025ED68(void) {
+s32 pdVmsLcdIsReady(void) {
     return 0;
 }
 
 void func_0025ED70(void) {
 }
 
-void func_0025ED78(void) {
+void pdVmsLcdWrite(void) {
 }
 
 void func_0025ED80(void) {
@@ -141,8 +141,8 @@ void func_0025EDF0(void) {
 void func_0025EDF8(void) {
 }
 
-void func_0025EE00(s32 value) {
-    D_002E6B00 = value;
+void syMallocSetFreeSize(s32 value) {
+    syMallocFreeSize = value;
 }
 
 void func_0025EE10(void) {
@@ -151,7 +151,7 @@ void func_0025EE10(void) {
 void func_0025EE18(void) {
 }
 
-void func_0025EE20(void) {
+void syBtExit(void) {
     for (;;) {
     }
 }

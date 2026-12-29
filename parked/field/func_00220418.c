@@ -24,7 +24,7 @@ typedef struct  {
 } S220418;
 extern S220418Vertex *gFieldWorkBuffer;
 extern void MtxSinCos();
-extern s32 func_002220D8(void);
+extern s32 FogIsOn(void);
 
 void func_00220418(S220418 *obj) {
     S220418Vertex *first;
@@ -157,14 +157,14 @@ void func_00220418(S220418 *obj) {
         gFieldWorkBuffer[i].x = ((px * cosine[0]) + (py * (-sine[0]))) + cx;
         gFieldWorkBuffer[i].y = (temp_new + (py * cosine[0])) + cy;
     }
-    if (func_002220D8() != 0) {
+    if (FogIsOn() != 0) {
         njFogDisable();
     }
     (*((void (**)(S220418Vertex *, s32, s32, s32)) njDrawTextureSlot))(first, 4, obj->texture0, 0);
     (*((void (**)(S220418Vertex *, s32, s32, s32)) njDrawTextureSlot))(second, 4, obj->texture1, 0);
     (*((void (**)(S220418Vertex *, s32, s32, s32)) njDrawTextureSlot))(third, 4, obj->texture2, 0);
     (*((void (**)(S220418Vertex *, s32, s32, s32)) njDrawTextureSlot))(fourth, 4, obj->texture3, 0);
-    if (func_002220D8() != 0) {
+    if (FogIsOn() != 0) {
         njFogEnable();
     }
     (*((void (**)(s32)) njTextureClampSlot))(0);

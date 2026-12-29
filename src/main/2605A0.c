@@ -1,17 +1,17 @@
 #include "common.h"
 
-extern s32 D_00820B90;
-extern s32 D_00820B94;
+extern s32 vifUnpackCodePtr;
+extern s32 vifUnpackCount;
 extern u32 *gsPacketPtr;
 
-void func_002605A0(void) {
-    D_00820B90 = (s32)gsPacketPtr;
-    D_00820B94 = 0;
+void vifUnpackBegin(void) {
+    vifUnpackCodePtr = (s32)gsPacketPtr;
+    vifUnpackCount = 0;
     gsPacketPtr++;
 }
 
 /* hand-written: append quadwords to the packet at gsPacketPtr */
-void func_002605C8(void *src, s32 count) {
+void vifUnpackAddQwords(void *src, s32 count) {
     asm volatile(
         ".set noreorder\n"
         "lui $7, 0x82\n"

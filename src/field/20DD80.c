@@ -1,14 +1,14 @@
 #include "common.h"
 
-extern s32 *evtAreaTable;
+extern s32 *fldModelTable;
 
 s32 FldObjGet(s32 arg0) {
-    u8 *new_var;
+    u8 *new_var; /* matching quirk */
     if (arg0 < 0) {
         return 0;
     }
-    if (arg0 < (*evtAreaTable)) {
-        return *((s32 *) ((new_var = (u8 *) (&evtAreaTable[arg0])) + 4));
+    if (arg0 < (*fldModelTable)) {
+        return *((s32 *) ((new_var = (u8 *) (&fldModelTable[arg0])) + 4));
     }
     return 0;
 }
@@ -23,11 +23,11 @@ typedef struct {
     Item *items[1];
 } ItemList;
 
-Item *func_0020DDB8(s32 id) {
+Item *FldObjFindById(s32 id) {
     s32 i;
 
-    for (i = 0; i < ((ItemList *) evtAreaTable)->count; i++) {
-        Item *item = ((ItemList *) evtAreaTable)->items[i];
+    for (i = 0; i < ((ItemList *) fldModelTable)->count; i++) {
+        Item *item = ((ItemList *) fldModelTable)->items[i];
 
         if (item->id == id) {
             return item;

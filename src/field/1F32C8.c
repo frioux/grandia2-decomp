@@ -2,7 +2,7 @@
 
 extern u8 *gScriptVars;
 
-s32 func_001F32C8(s16 type, s16 index) {
+s32 EvtFlagGetByType(s16 type, s16 index) {
     u8 *flags;
     s32 byte;
     s32 bit;

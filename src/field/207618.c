@@ -8,7 +8,7 @@ typedef struct {
 extern Script *gSaveData;
 
 /* eight flags for each of 33 entries: set those in mask, and test them */
-void func_00207618(s32 index, s32 mask, s32 value) {
+void ScriptFlagsSet(s32 index, s32 mask, s32 value) {
     if (index < 0) {
         return;
     }
@@ -17,7 +17,7 @@ void func_00207618(s32 index, s32 mask, s32 value) {
     }
 }
 
-s32 func_00207658(s32 index, s32 mask) {
+s32 ScriptFlagsGet(s32 index, s32 mask) {
     if (index >= 0) {
         if (index < 0x21) {
             return gSaveData->flags[index] & mask;

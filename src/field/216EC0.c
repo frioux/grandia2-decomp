@@ -15,9 +15,9 @@ typedef struct {
     u32 count;
 } S216CF0;
 
-extern S216CF0 *func_00216FB0(S216EC0 *, s32);
+extern S216CF0 *ChrModelGetMotion(S216EC0 *, s32);
 
-void func_00216EC0(S216EC0 *obj) {
+void ChrMotUpdate(S216EC0 *obj) {
     S216CF0 *e;
     f32 frame;
     f32 speed;
@@ -25,7 +25,7 @@ void func_00216EC0(S216EC0 *obj) {
     s32 flags;
 
     if (obj != 0 && (flags = obj->flags, flags & 0x400) && (flags & 0x1000)) if (!(flags & 0x100)) {
-        e = func_00216FB0(obj, obj->unk38);
+        e = ChrModelGetMotion(obj, obj->unk38);
         if (e != 0) {
             frame = obj->frame;
             speed = obj->speed;

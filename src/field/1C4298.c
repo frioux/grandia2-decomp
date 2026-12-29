@@ -5,9 +5,9 @@ extern MovingWindow *gMovingWindows;
 extern NJS_TEXANIM D_00238370[];
 extern NJS_TEXLIST gMenuTexList;
 extern NJS_TEXLIST gMenuTextTexList;
-extern NJS_TEXANIM D_00241DF0;
+extern NJS_TEXANIM gMenuArrowAnim;
 
-void func_001C4298(s32 line) {
+void ShopDrawConfirm(s32 line) {
     NJS_SPRITE sprite;
     f32 x;
     f32 y;
@@ -29,7 +29,7 @@ void func_001C4298(s32 line) {
     DrawSprite2D(&sprite, 9, -16.0f, 0x22);
     sprite.sx = 0.75f;
     sprite.tlist = &gMenuTexList;
-    sprite.tanim = &D_00241DF0;
+    sprite.tanim = &gMenuArrowAnim;
     sprite.sy = 0.75f;
     sprite.p.x = x;
     sprite.p.y = y + line * 24;

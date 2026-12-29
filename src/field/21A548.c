@@ -3,11 +3,11 @@
 
 extern s32 D_0023AFE4;
 
-void func_0021A548(s32 value) {
+void ProfileSetOn(s32 value) {
     D_0023AFE4 = value;
 }
 
-s32 func_0021A558(void) {
+s32 ProfileIsOn(void) {
     return D_0023AFE4;
 }
 
@@ -24,5 +24,5 @@ void func_0021A568(void) {
     D_00239E68[2] = *(s32 *)njCnkSimpleDrawModelSlot;
     D_00239E68[3] = *(s32 *)njCnkSimpleMultiDrawModelSlot;
     D_00239E68[5] = D_00239E68[4] = *(s32 *)njCnkGaMultiDrawModelSlot;
-    D_00239E68[7] = D_00239E68[6] = *(s32 *)func_002570C0Slot;
+    D_00239E68[7] = D_00239E68[6] = *(s32 *)njCnkDrawModelSlot;
 }

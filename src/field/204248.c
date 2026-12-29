@@ -13,9 +13,9 @@ typedef struct {
 } EntryTable;
 
 extern EntryTable *mapEntrances;
-extern u8 *D_002395B4;
+extern u8 *gMcWork;
 extern s32 D_00247388;
-extern void func_00204828(void);
+extern void McCallbacksInit(void);
 
 s32 MapEntranceGet(s32 index) {
     if (index < 0 || index >= (s32) mapEntrances->count) {
@@ -41,7 +41,7 @@ EntryPoint *MapEntranceFindById(u16 id) {
     return NULL;
 }
 
-void func_002042E0(void) {
-    (*(s32 (**)(u8 *, s32, s32)) memsetSlot)(D_002395B4, 0, 0xB8);
-    D_00247388 = (*(s32 (**)(s32, s32, s32, void (*)(void))) func_002530E0Slot)(0x7A, 0xFF, 0, func_00204828);
+void McInit(void) {
+    (*(s32 (**)(u8 *, s32, s32)) memsetSlot)(gMcWork, 0, 0xB8);
+    D_00247388 = (*(s32 (**)(s32, s32, s32, void (*)(void))) mcInitSlot)(0x7A, 0xFF, 0, McCallbacksInit);
 }

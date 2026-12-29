@@ -4,7 +4,7 @@ extern s32 *D_00238ED8;
 extern s32 D_00238EDC;
 extern s32 D_00238EE4;
 
-void func_001DBF68(void) {
+void MapPolyGridClear(void) {
     s32 *var_v0;
     s32 var_v1;
 

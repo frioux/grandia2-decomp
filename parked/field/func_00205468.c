@@ -6,7 +6,7 @@
 extern u16 *D_00236E40;
 extern s32 camField;
 extern void *gSaveData;
-extern s8 D_002397FD;
+extern s8 gDebugEnabled;
 extern s16 D_0023982C;
 extern u8 * gMembers;
 extern u8 * D_0023A374;
@@ -270,5 +270,5 @@ void func_00205468(u8 *arg0) {
     if (!(D_0023A3A4 & 1)) {
         FieldMapRequest((s32) *D_00236E40, -1);
     }
-    D_002397FD = EvtScnrFlagGet(0x8C8);
+    gDebugEnabled = EvtScnrFlagGet(0x8C8);
 }

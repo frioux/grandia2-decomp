@@ -31,13 +31,13 @@ typedef struct {
 extern 
 extern 
 
-void func_001DB730(s32);
+void ChrTenantAreaSetUsed(s32);
 extern MapRecord68 *ChrTenantAreaGet(s32);
 
-void func_002026D0(MapRecord68 *records, s32 count) {
+void ChrTenantAreaLoad(MapRecord68 *records, s32 count) {
     s32 i;
 
-    func_001DB730(count);
+    ChrTenantAreaSetUsed(count);
     for (i = 0; i < count; i++) {
         MapRecord68 *from = &records[i];
         MapRecord68 *to = ChrTenantAreaGet(i);

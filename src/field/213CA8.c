@@ -9,6 +9,6 @@ void CamScrStart(s32 arg0) {
     D_00249318 = arg0;
 }
 
-void func_00213CC0(s32 arg0) {
+void CamScrSetTable(s32 arg0) {
     camScrTable = arg0;
 }

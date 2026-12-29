@@ -23,7 +23,7 @@ typedef struct OccAnim {
 
 void *FldObjGet(s32);
 void OccEnd(OccEntry *);
-void func_002346A8(void *, s32, s32, s32);
+void ChrModelSwapTexture(void *, s32, s32, s32);
 
 void func_001EFBD8(OccEntry *o) {
     OccAnim *s = (OccAnim *)((u8 *)(o) + 0x20);
@@ -41,5 +41,5 @@ void func_001EFBD8(OccEntry *o) {
     s->state = 0;
     s->midFrame = s->first + s->mid;
     s->lastFrame = s->first + s->last + 1;
-    func_002346A8(m, s->first, s->lastFrame, s->next = s->first + 1);
+    ChrModelSwapTexture(m, s->first, s->lastFrame, s->next = s->first + 1);
 }

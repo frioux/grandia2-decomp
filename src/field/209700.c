@@ -1,9 +1,9 @@
 #include "common.h"
 
-extern void *D_0023A878;
+extern void *gMdlPool;
 
 void func_00209700(void) {
-    *(s32 *)((u8 *)(D_0023A878) + 0x40) = (s32) *(s32 *)((u8 *)(D_0023A878) + 0x3C);
+    *(s32 *)((u8 *)(gMdlPool) + 0x40) = (s32) *(s32 *)((u8 *)(gMdlPool) + 0x3C);
 }
 
 #pragma nosched
@@ -16,7 +16,7 @@ typedef struct {
 } Context;
 
 void func_00209718(void) {
-    Context *context = D_0023A878;
+    Context *context = gMdlPool;
     s32 top;
     s32 zero = 0;
 

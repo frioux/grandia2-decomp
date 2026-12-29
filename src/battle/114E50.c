@@ -28,7 +28,7 @@ void func_00114E50(void) {
             BattleFree(D_0016CB9C);
             btlMoviePlayer = 0;
         }
-        func_00256910();
+        movDestroy();
         D_00161894 = 0;
     }
 }

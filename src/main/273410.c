@@ -7,7 +7,7 @@ typedef struct {
 extern E *njTexMemList;
 extern u32 njTexMemCount;
 
-E *func_00273410(s32 id) {
+E *thTexMemListFind(s32 id) {
     u32 i;
 
     if (njTexMemList == 0) {

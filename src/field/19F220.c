@@ -3,7 +3,6 @@
 #include "field_text.h"
 
 void FontDrawGlyph(u16 code, s32 stride, s32 x, s32 y);
-void TextUploadRect(TextRender *render);
 
 /* Draws one character at the window's cursor. */
 void TextDrawAtCursor(TextRender *r) {
@@ -17,5 +16,5 @@ void TextDrawAtCursor(TextRender *r) {
     r->y = 0;
     r->width = 0x1F8;
     r->height = 0x4A;
-    TextUploadRect(r);
+    TextUploadRect((TextRect *)r);
 }

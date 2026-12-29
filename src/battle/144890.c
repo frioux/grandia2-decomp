@@ -16,7 +16,7 @@ void *func_00144890(s32 *name, void *buffer) {
         if (D_00161884 < 0) {
             return 0;
         }
-        btlReadFile = func_002522D8(name, 0);
+        btlReadFile = afsOpenByName(name, 0);
     }
     while (btlReadFile == 0);
     sectors = afsGetSectors(btlReadFile);

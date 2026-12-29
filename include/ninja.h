@@ -15,6 +15,23 @@ typedef struct {
 
 typedef s32 NJS_ANGLE3[3];
 
+/* Stores through the union are in no alias set of their own, so the compiler
+ * keeps them in order with the stores around them. */
+typedef union {
+    u32 color;
+    struct {
+        u8 b, g, r, a;
+    } argb;
+} NJS_COLOR;
+
+/* a list of coloured points for the drawing functions */
+typedef struct {
+    NJS_VECTOR *p;
+    NJS_COLOR *col;
+    void *tex;
+    s32 num;
+} NJS_POINT3COL;
+
 /* one node of a model tree; the drawing and motion code walk child and sibling */
 typedef struct NJS_OBJECT {
     u32 evalflags; /* 1: no position, 2: no angle, 4: no scale, 8: not drawn,

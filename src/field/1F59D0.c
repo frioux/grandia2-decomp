@@ -1,6 +1,6 @@
 #include "common.h"
 
-void func_001F59D0(void *arg0, s32 arg1, s32 arg2) {
+void ChrObjSetFlagsMoveCmd(void *arg0, s32 arg1, s32 arg2) {
     if (arg2 != 0) {
         *((u16 *) (((u8 *) arg0) + 0x32)) = (u16) ((*((u16 *) (((u8 *) arg0) + 0x32))) | arg1);
         return;
@@ -8,7 +8,7 @@ void func_001F59D0(void *arg0, s32 arg1, s32 arg2) {
     *((u16 *) (((u8 *) arg0) + 0x32)) = (u16) ((*((u16 *) (((u8 *) arg0) + 0x32))) & (~arg1));
 }
 
-void func_001F59F8(void *arg0, s32 arg1, s32 arg2) {
+void ChrObjSetFlags2MoveCmd(void *arg0, s32 arg1, s32 arg2) {
     if (arg2 != 0) {
         *((u16 *) (((u8 *) arg0) + 0x38)) = (u16) ((*((u16 *) (((u8 *) arg0) + 0x38))) | arg1);
         return;
@@ -40,7 +40,7 @@ extern CharacterPool *fldMoveCmdPool;
 extern Character *fldMoveCmdGlobalList;
 
 /* empties the character pool and the character list */
-void func_001F5A20(void) {
+void FldMoveCmdPoolInit(void) {
     CharacterPool *pool;
     s32 i;
 

@@ -1,4 +1,5 @@
 #include "common.h"
+#include "field_msg.h"
 #include "slots.h"
 
 typedef struct {
@@ -11,9 +12,7 @@ extern s32 D_00237230;
 extern s32 D_00246738;
 extern s32 D_00246748;
 
-Entry *func_001FCDD8(void);
-s32 SndGetStreamHandle(void);
-void SndSetVolume(s32 handle, s32 volume, s32 pan);
+Entry *FldCamConfigGet(void);
 
 s32 func_0019CA20(void) {
     Entry *entry;
@@ -21,7 +20,7 @@ s32 func_0019CA20(void) {
     s32 value;
 
     D_00246748 = 1;
-    entry = func_001FCDD8();
+    entry = FldCamConfigGet();
     value = entry->unkA;
     D_00246738 = value;
     sdControl(1, &D_00246738);
@@ -33,4 +32,9 @@ s32 func_0019CA20(void) {
         }
     }
     return 1;
+}
+
+/* Hands a bank already in memory to the sound driver. */
+void SndBankFlush(s16 *bank) {
+    SndSendBank(bank);
 }

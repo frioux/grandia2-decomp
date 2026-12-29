@@ -12,7 +12,7 @@ typedef struct {
 } SoundStatus;
 extern SoundWork endingSndManager;
 
-s32 func_0017BBD8(s32 i) {
+s32 SoundIsSlotFree(s32 i) {
     if (i < 0) {
         return 0;
     }
@@ -22,7 +22,7 @@ s32 func_0017BBD8(s32 i) {
     return D_0017FBCC[i * 8] == 0;
 }
 
-void func_0017BC10(void) {
+void SoundUpdateSlots(void) {
     s32 i;
     SoundStatus status;
 

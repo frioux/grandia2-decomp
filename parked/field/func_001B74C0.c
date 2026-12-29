@@ -71,17 +71,17 @@ extern f32 D_002373EC;
 extern f32 D_002373F0;
 extern s32 EvtScnrFlagGet(s32 flag);
 extern s32 FieldGetState(void);
-extern s32 func_001FCDE8(void);
-extern Camera *func_001FCDD8(void);
-extern s32 func_002220D8(void);
-extern f32 *func_001CCAD0(void);
-extern void func_00222518(f32 *x, f32 *y);
+extern s32 FieldCamGetZoomMode(void);
+extern Camera *FldCamConfigGet(void);
+extern s32 FogIsOn(void);
+extern f32 *PartyLeaderGetPosition(void);
+extern void FadeGet(f32 *x, f32 *y);
 extern void MsgClose(void);
 extern s32 MsgTextCopy(u16 id, u8 *out, s32 boxed);
-extern void func_00196190(u8 *text, s32 length);
-extern Actor *func_001CEE38(s32 index);
+extern void MsgBuildFromString(u8 *text, s32 length);
+extern Actor *PartyMemberGet(s32 index);
 
-s32 func_001B74C0(void) {
+s32 FieldCompassDraw(void) {
     NJS_POINT3 way;
     Place *place = D_0023A394;
     Anims anims = D_00240BE0;
@@ -101,7 +101,7 @@ s32 func_001B74C0(void) {
         gMsgAutoCloseTimer = 0;
         return -1;
     }
-    if ((((gFieldShopOpen || (func_001FCDE8() == 1)) || EvtScnrFlagGet(0x8F3)) || EvtScnrFlagGet(0x8F0)) || EvtScnrFlagGet(0x8F7)) {
+    if ((((gFieldShopOpen || (FieldCamGetZoomMode() == 1)) || EvtScnrFlagGet(0x8F3)) || EvtScnrFlagGet(0x8F0)) || EvtScnrFlagGet(0x8F7)) {
         return -1;
     }
     if ((gMsgState != 0xFFFF) && ((gMsgState & 0xF000) != 0xE000)) {
@@ -112,27 +112,27 @@ s32 func_001B74C0(void) {
     ((void (*)(s32, s32)) (*((s32 *) 0x100588)))(0, 8);
     ((void (*)(s32, s32)) (*((s32 *) 0x100588)))(1, 6);
     ((void (*)(s32)) (*((s32 *) 0x100594)))(0);
-    if (func_002220D8()) {
+    if (FogIsOn()) {
         ((void (*)(void)) (*((s32 *) 0x10066C)))();
     }
     for (i = 0; i < 16; i++) {
         D_00239DB4[i].tanim = anims.anim;
     }
-    D_00239DB4[12].ang = camField.heading - ((s32) ((func_001FCDD8()->angle * 65536.0) / 360.0));
+    D_00239DB4[12].ang = camField.heading - ((s32) ((FldCamConfigGet()->angle * 65536.0) / 360.0));
     ((void (*)(NJS_SPRITE *, s32, f32, u32)) (*((s32 *) 0x100614)))(&D_00239DB4[12], 7, -16.1f, 0x21);
     ((void (*)(NJS_SPRITE *, s32, f32, u32)) (*((s32 *) 0x100614)))(&D_00239DB4[13], 8, -16.2f, 0x21);
     if (D_002373F8.count == 0) {
-        if (func_002220D8()) {
+        if (FogIsOn()) {
             ((void (*)(void)) (*((s32 *) 0x100670)))();
         }
         return 1;
     }
     place += D_002373F8.index[gSaveData->place];
-    at = func_001CCAD0();
+    at = PartyLeaderGetPosition();
     x = at[0];
     z = -at[2];
     D_00239DB4[0].ang = camField.heading;
-    func_00222518(&stickX, &stickY);
+    FadeGet(&stickX, &stickY);
     if (((gFieldPad->held & 0x208) == 0x200) && (stickY == 0.0f)) {
         if ((gMsgState & 0xF000) == 0xE000) {
             MsgClose();
@@ -167,7 +167,7 @@ s32 func_001B74C0(void) {
             turn = 0x8000 - turn;
         }
     }
-    actor = func_001CEE38(0);
+    actor = PartyMemberGet(0);
     if (((((actor->velX == 0.0f) && (actor->velY == 0.0f)) && (actor->velZ == 0.0f)) && (gFieldPad->stickY == 0.0f)) && (gFieldPad->stickX == 0.0f)) {
         D_00246A7C = ((f32 (*)(f32)) (*((s32 *) 0x101978)))((f32) D_00239424);
         D_00239DB4[0].ang += turn + ((s32) ((D_00246A7C * 65536.0) / 360.0));
@@ -185,11 +185,11 @@ s32 func_001B74C0(void) {
         ((void (*)(u8 *, s32, s32)) (*((s32 *) 0x10199C)))(D_00236E1C, 0, 0x400);
         length = MsgTextCopy(place->name - 0x3000, D_00236E1C, 0);
         if (length != 0) {
-            func_00196190(D_00236E1C, length);
+            MsgBuildFromString(D_00236E1C, length);
             gMsgAutoCloseTimer = 60;
         }
     }
-    if (func_001FCDE8() >= 2) {
+    if (FieldCamGetZoomMode() >= 2) {
         if (D_002373EC <= 1000.0f) {
             D_00239DB4[2].sx = (D_00239DB4[2].sy = 0.0f);
         } else
@@ -230,7 +230,7 @@ s32 func_001B74C0(void) {
             ((void (*)(NJS_SPRITE *, s32, f32, u32)) (*((s32 *) 0x100614)))(&D_00239DB4[i + 4], 2, -16.0f, 0x21);
         }
     }
-    if (func_002220D8()) {
+    if (FogIsOn()) {
         ((void (*)(void)) (*((s32 *) 0x100670)))();
     }
     return 0;

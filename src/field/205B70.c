@@ -3,7 +3,7 @@
 extern char D_00244A20[];
 
 /* whether either of the two names differs from the game's */
-s32 func_00205B70(u8 *data) {
+s32 SaveNameDiffers(u8 *data) {
     u8 *second = data + 0xE74;
     char *name = D_00244A20;
     s32 differs = 0;
@@ -33,7 +33,7 @@ typedef struct  {
 } S205BD0;
 extern u8 *D_0023A390;
 extern u8 gMenuTextTexList[];
-extern s32 D_002386C0[];
+extern s32 gMenuCardText[];
 extern s32 D_00238708;
 extern s32 D_00238738;
 extern s32 D_0023873C;
@@ -47,9 +47,9 @@ extern s32 D_00238758;
 extern s32 D_00238760;
 extern s32 func_002049D0(s32);
 extern void TextDrawSjisProportional(s32, void *, s32, s32);
-extern void func_0019FE38(S205BD0 *, s32);
+extern void TextRenderSjisString(S205BD0 *, s32);
 
-void func_00205BD0(s32 id, s32 slot) {
+void SaveRowTextDraw(s32 id, s32 slot) {
     S205BD0 r;
     s32 page = slot & 0xF;
     u8 *name = D_0023A390;
@@ -97,13 +97,13 @@ void func_00205BD0(s32 id, s32 slot) {
             TextDrawSjisProportional(D_00238708, gMenuTextTexList, 0xB, 0x80);
             break;
         case 0xB000:
-            func_002049D0(D_002386C0[14]);
-            TextDrawSjisProportional(D_002386C0[18], gMenuTextTexList, 0xB, 0x80);
+            func_002049D0(gMenuCardText[14]);
+            TextDrawSjisProportional(gMenuCardText[18], gMenuTextTexList, 0xB, 0x80);
             break;
         default:
             r.width = 0x1B0;
             r.unk1C = name + 0xC;
-            func_0019FE38(&r, 0x20);
+            TextRenderSjisString(&r, 0x20);
             break;
     }
 }
@@ -124,7 +124,7 @@ extern s32 D_00238700;
 extern s32 D_00238704;
 extern s32 D_00238710;
 
-void func_00205E10(s32 kind) {
+void SaveMessageDraw(s32 kind) {
     S205E10Window window;
     window.data = gMenuTextTexList;
     window.unkC = 0x18;
@@ -151,16 +151,16 @@ void func_00205E10(s32 kind) {
             func_002049D0(D_00238710);
             break;
         case 4:
-            func_002049D0(D_002386C0[27]);
-            TextDrawSjisProportional(D_002386C0[24], gMenuTextTexList, 0, 0x200);
+            func_002049D0(gMenuCardText[27]);
+            TextDrawSjisProportional(gMenuCardText[24], gMenuTextTexList, 0, 0x200);
             break;
         case 5:
-            func_002049D0(D_002386C0[27]);
-            TextDrawSjisProportional(D_002386C0[25], gMenuTextTexList, 0, 0x200);
+            func_002049D0(gMenuCardText[27]);
+            TextDrawSjisProportional(gMenuCardText[25], gMenuTextTexList, 0, 0x200);
             break;
         case 6:
-            func_002049D0(D_002386C0[27]);
-            TextDrawSjisProportional(D_002386C0[26], gMenuTextTexList, 0, 0x200);
+            func_002049D0(gMenuCardText[27]);
+            TextDrawSjisProportional(gMenuCardText[26], gMenuTextTexList, 0, 0x200);
             break;
     }
 }

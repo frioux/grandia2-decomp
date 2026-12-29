@@ -46,7 +46,7 @@ extern NJS_TEXANIM D_00242178;
 
 /* one line of a member's skills: the frame, and the effect's icon if there is
  * one */
-void func_001BA838(Row *row, s32 member, s32 slot) {
+void MenuDrawMemberSlotRow(Row *row, s32 member, s32 slot) {
     NJS_SPRITE sprite;
     Member *m = gMembers;
     Item *items = mapModelTable;

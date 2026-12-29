@@ -10,7 +10,7 @@ void func_0017B410(void) {
 
 s32 func_0017B438(s32 a) {
     for (;;) {
-        if ((*(s32 (**)(s32))func_00254CD0Slot)(a) == 0) {
+        if ((*(s32 (**)(s32))gdFsChangeDirSlot)(a) == 0) {
             return 0;
         }
         if (func_001793F8() == 1) {

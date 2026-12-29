@@ -9,9 +9,9 @@ extern s16 D_0023B382;
 extern s16 D_0023B394;
 extern u32 ScriptVarRead();
 extern void ScriptVarWrite();
-extern void func_0022BE78();
-extern void func_0022BE88();
-extern f32 func_0022DD60();
+extern void ChrObjSetMotionNumberMiniGame();
+extern void ChrObjSetMotionFrameMiniGame();
+extern f32 RandSpreadMiniGame();
 extern void *D_00249860[];
 extern void *D_00249864[];
 extern f32 D_00249818[];
@@ -267,7 +267,7 @@ void func_0022CC78(void) {
         } else {
             var_f0_3 = D_00249814[0];
             if (temp_v0_2 < 6) {
-                var_f0_3 = func_0022DD60(10.0f);
+                var_f0_3 = RandSpreadMiniGame(10.0f);
                 var_f1_2 = -250.0f;
             } else {
                 var_f1_2 = 10.0f;
@@ -294,13 +294,13 @@ void func_0022CC78(void) {
     }
     temp_v0_3 = D_00249868[0];
     if (D_00249814[0] >= 0.0f) {
-        func_0022BE78(*((u8 **) (((u8 *) temp_v0_3) + 0x24)), 0x81);
-        func_0022BE78(*((u8 **) (((u8 *) D_0024986C[0]) + 0xC)), 0x82);
+        ChrObjSetMotionNumberMiniGame(*((u8 **) (((u8 *) temp_v0_3) + 0x24)), 0x81);
+        ChrObjSetMotionNumberMiniGame(*((u8 **) (((u8 *) D_0024986C[0]) + 0xC)), 0x82);
         var_v0 = (double) D_00249814[0];
         var_a1_2 = D_00245470;
     } else {
-        func_0022BE78(*((u8 **) (((u8 *) temp_v0_3) + 0x24)), 0x82);
-        func_0022BE78(*((u8 **) (((u8 *) D_0024986C[0]) + 0xC)), 0x81);
+        ChrObjSetMotionNumberMiniGame(*((u8 **) (((u8 *) temp_v0_3) + 0x24)), 0x82);
+        ChrObjSetMotionNumberMiniGame(*((u8 **) (((u8 *) D_0024986C[0]) + 0xC)), 0x81);
         var_v0 = (double) D_00249814[0];
         var_a1_2 = D_00245478;
     }
@@ -308,6 +308,6 @@ void func_0022CC78(void) {
     if (var_f20_2 > 30.0f) {
         var_f20_2 = 30.0f;
     }
-    func_0022BE88(*((u8 **) (((u8 *) D_00249868[0]) + 0x24)), var_f20_2);
-    func_0022BE88(*((u8 **) (((u8 *) D_0024986C[0]) + 0xC)), var_f20_2);
+    ChrObjSetMotionFrameMiniGame(*((u8 **) (((u8 *) D_00249868[0]) + 0x24)), var_f20_2);
+    ChrObjSetMotionFrameMiniGame(*((u8 **) (((u8 *) D_0024986C[0]) + 0xC)), var_f20_2);
 }

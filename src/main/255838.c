@@ -10,9 +10,9 @@ typedef struct {
     s32 unk0[4];
     u8 *table;
 } W;
-extern W *D_002E6AE0;
+extern W *gdFsWork;
 extern void *memcpy(void *, const void *, unsigned int);
 
-void func_00255838(S *s) {
-    memcpy(D_002E6AE0->table + 0x10, s->names, s->count * 0x2C);
+void gdFsSetDir(S *s) {
+    memcpy(gdFsWork->table + 0x10, s->names, s->count * 0x2C);
 }

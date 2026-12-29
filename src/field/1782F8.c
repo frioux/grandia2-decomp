@@ -60,7 +60,7 @@ extern f32 D_002457A8;
 extern f32 D_002457AC;
 extern f32 D_002457B0;
 
-Member *func_001CEE38(s32 index);
+Member *PartyMemberGet(s32 index);
 Light *FldPointLightGet(s32 type);
 void LightSetColor(Light *light, f32 x, f32 y, f32 z);
 
@@ -88,7 +88,7 @@ void DebugLightTestPage(void) {
         }
     }
     if (D_00236418 == 0) {
-        (*(void (**)(char *))func_00254CD0Slot)(STR_0023BD60);
+        (*(void (**)(char *))gdFsChangeDirSlot)(STR_0023BD60);
         (*(void (**)(char *, char *, s32, s32))njSetTextureNameSlot)(D_002457B8, STR_0023BD68, 0, 0);
         (*(void (**)(char *))njLoadTextureSlot)(D_00236420);
         D_00236418 = 1;
@@ -209,7 +209,7 @@ void DebugLightTestPage(void) {
     if (D_002457B0 > 6.283) {
         D_002457B0 = 0.0f;
     }
-    model = func_001CEE38(0)->model;
+    model = PartyMemberGet(0)->model;
     pos.x = model->pos.x + D_00245780 + D_0024578C * cosf(D_002457B0 * D_002457A0);
     pos.z = model->pos.z + D_00245788 + D_00245790 * sinf(D_002457B0 * D_002457A0);
     pos.y = model->pos.y + D_00245784 + D_00245794 * sinf(D_002457B0 * D_002457A4);

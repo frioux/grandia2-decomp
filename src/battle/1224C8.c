@@ -58,13 +58,13 @@ void func_00122550(void) {
     f32 b;
 
     if (D_0016D730.index[2] != 16) {
-        func_00257580(4);
+        njCnkSetEasyMultiLight(4);
     } else if (D_0016D730.index[1] != D_0016D730.index[2]) {
-        func_00257580(3);
+        njCnkSetEasyMultiLight(3);
     } else if (D_0016D730.index[0] != D_0016D730.index[1]) {
-        func_00257580(2);
+        njCnkSetEasyMultiLight(2);
     } else {
-        func_00257580(1);
+        njCnkSetEasyMultiLight(1);
     }
     light = &btlLight;
     lamps = light->lamp;
@@ -117,17 +117,17 @@ void func_00122778(void) {
 
     func_0025DC70();
     if (D_0016D730.index[2] != 16) {
-        func_0025DD90(4);
+        njCnkSetGaMultiLightNum(4);
     } else if (D_0016D730.index[1] != D_0016D730.index[2]) {
-        func_0025DD90(3);
+        njCnkSetGaMultiLightNum(3);
     } else if (D_0016D730.index[0] != D_0016D730.index[1]) {
-        func_0025DD90(2);
+        njCnkSetGaMultiLightNum(2);
     } else {
-        func_0025DD90(1);
+        njCnkSetGaMultiLightNum(1);
     }
     light = &btlLight;
     lamps = light->lamp;
-    func_0025E048(1, 0);
+    njCnkSetGaMultiLightSwitch(1, 0);
     r = light->ambient[0];
     g = light->ambient[1];
     b = light->ambient[2];
@@ -152,17 +152,17 @@ void func_00122778(void) {
             slot = 4;
             lamp = &lamps[D_0016D730.index[2]];
         }
-        func_0025DDC0(slot, lamp->colour[0] * lamp->fade * lamp->level * 0.5f,
+        njCnkSetGaMultiLightColor(slot, lamp->colour[0] * lamp->fade * lamp->level * 0.5f,
                                                    lamp->colour[1] * lamp->fade * lamp->level * 0.5f,
                                                    lamp->colour[2] * lamp->fade * lamp->level * 0.5f);
-        func_0025DF40(slot, lamp->place[0], lamp->place[1], lamp->place[2]);
-        func_0025DF70(slot, lamp->aim[0], lamp->aim[1]);
-        func_0025DFA0(slot, 0);
-        func_0025E048(slot, 1);
+        njCnkSetGaMultiLightPoint(slot, lamp->place[0], lamp->place[1], lamp->place[2]);
+        njCnkSetGaMultiLightRange(slot, lamp->aim[0], lamp->aim[1]);
+        njCnkSetGaMultiLightSpecular(slot, 0);
+        njCnkSetGaMultiLightSwitch(slot, 1);
     }
-    func_0025DD20(0);
+    njCnkSetGaMultiExtraColorSwitch(0);
     func_0025E0B8(0);
-    func_0025DE00();
+    njCnkSetGaMultiLightMatrices();
 }
 
 typedef struct {

@@ -22,10 +22,10 @@ typedef struct {
     s32 unk34;
 } Slot;
 
-extern u8 *func_00259FA8(PvrHeader *, u32 *, u8 *);
-extern Slot *func_00272918(u32);
-extern void func_00272C20(u32 *, u32, u32, u32);
-extern void func_00273470(u32 *, u32 **);
+extern u8 *njLoadPvrHeader(PvrHeader *, u32 *, u8 *);
+extern Slot *thTexMemListGet(u32);
+extern void thTexSetFormat(u32 *, u32, u32, u32);
+extern void thTexInfoCopy(u32 *, u32 **);
 
 void njSetTextureName(Entry *entry, u32 *data, u32 gbix, u32 attr) {
     PvrHeader header;
@@ -36,11 +36,11 @@ void njSetTextureName(Entry *entry, u32 *data, u32 gbix, u32 attr) {
     entry->texture = data;
     entry->attr = attr;
     if (attr & 0x40000000) {
-        pixels = func_00259FA8(&header, number, (u8 *)*data);
+        pixels = njLoadPvrHeader(&header, number, (u8 *)*data);
         if (pixels != 0) {
             loaded = 1;
             *data = (u32)pixels;
-            func_00272C20(data + 1, header.format, header.width, header.height);
+            thTexSetFormat(data + 1, header.format, header.width, header.height);
             entry->gbix = number[0];
         }
     }
@@ -48,13 +48,13 @@ void njSetTextureName(Entry *entry, u32 *data, u32 gbix, u32 attr) {
         entry->gbix = gbix;
     }
     if (loaded) {
-        Slot *slot = func_00272918(entry->gbix);
+        Slot *slot = thTexMemListGet(entry->gbix);
 
         u32 *texture = entry->texture;
 
         entry->attr |= 0x800000;
         if (slot != 0) {
-            func_00273470(texture, &slot->texture);
+            thTexInfoCopy(texture, &slot->texture);
             slot->texture = (u32 *)pixels;
             slot->unk34 = 0;
             entry->texture = 0;

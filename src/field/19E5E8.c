@@ -3,7 +3,6 @@
 #include "battle.h"
 
 extern SndManager gSndManager;
-extern void func_0019DE20(s32, s32, s32);
 
 void SndFadeOutSlots(void) {
     s32 i;
@@ -17,12 +16,12 @@ void SndFadeOutSlots(void) {
                 switch (status.type) {
                 case 4:
                     if (status.bank != 0xE) {
-                        func_0019DE20(i, 0, 0x30);
+                        SndSetVolume(i, 0, 0x30);
                     }
                     break;
                 case 5:
                     if (slot->used != 0) {
-                        func_0019DE20(i, 0, 0x30);
+                        SndSetVolume(i, 0, 0x30);
                     }
                     break;
                 }

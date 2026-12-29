@@ -13,7 +13,7 @@ s32 CardLoadSlot(s32 port, s32 file) {
     s32 result;
 
     CardFileName(file, name);
-    result = func_00253088(port, name);
+    result = mcGetFileSize(port, name);
     if (result <= 0) {
         return result;
     }

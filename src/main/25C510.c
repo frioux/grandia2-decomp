@@ -3,7 +3,7 @@
 extern void njScale(f32, f32, f32);
 extern float sqrtf(float);
 
-void func_0025C510(s32 unused, f32 *v) {
+void njScaleEx(s32 unused, f32 *v) {
     njScale(v[0], v[1], v[2]);
 }
 

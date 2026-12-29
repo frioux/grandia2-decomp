@@ -285,7 +285,7 @@ void func_011C3E20(s32 a0, s32 a1)
         u8 pad[0x20];
         f32 v;
       } *) v8)->v;
-      func_00257580(3);
+      njCnkSetEasyMultiLight(3);
       njCnkSetEasyMultiLightSwitch(1, 0);
       njCnkSetEasyMultiLightSwitch(2, 1);
       njCnkSetEasyMultiLightSwitch(3, 1);

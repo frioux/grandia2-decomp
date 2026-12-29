@@ -1,6 +1,6 @@
 #include "common.h"
 
-void func_00265AE8(s32 arg0, s32 arg1) {
+void thPolygonEntriesSortPass(s32 arg0, s32 arg1) {
     s32 var_a1;
     void *temp_a0;
     void *temp_v1;

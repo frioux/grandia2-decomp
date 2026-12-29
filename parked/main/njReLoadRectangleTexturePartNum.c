@@ -25,12 +25,12 @@ typedef struct  {
     s32 width;
 } Rect;
 extern TexList *njCurrentTexList[];
-extern Tex *func_002745D8(u32);
+extern Tex *thTexListGetNum(u32);
 extern u8 *thTex_Get_Image(Tex *);
-extern s32 func_00273DF0(s32);
-extern s32 func_00273CF8(void *);
+extern s32 thTexTypeToPsm(s32);
+extern s32 thTexWidth(void *);
 extern void thTex_Load_Conv(Tex *, u8 *, u32, u8 *, Rect *);
-extern void func_00273690(Tex *, u8 *);
+extern void thTexLoadImage(Tex *, u8 *);
 extern void scePrintf(char *, ...);
 extern char D_003FCBE8[];
 
@@ -50,12 +50,12 @@ s32 njReLoadRectangleTexturePartNum(u32 number, u8 *data, s32 unused, Rect *rect
     if ((!njCurrentTexList[0]) || (number >= njCurrentTexList[0]->count)) {
         return -1;
     }
-    tex = func_002745D8(number);
+    tex = thTexListGetNum(number);
     image = thTex_Get_Image(tex);
     if (((rect->x || rect->y) || rect->source_x) || rect->source_y) {
         format = tex->format;
-        kind = func_00273DF0(tex->group);
-        stride = func_00273CF8(&tex->pad18);
+        kind = thTexTypeToPsm(tex->group);
+        stride = thTexWidth(&tex->pad18);
         do {
         }
         while (0);
@@ -100,6 +100,6 @@ s32 njReLoadRectangleTexturePartNum(u32 number, u8 *data, s32 unused, Rect *rect
     tex->unk24 = saved24;
     tex->unk28 = saved28;
     tex->unk2C = saved2C;
-    func_00273690(tex, image);
+    thTexLoadImage(tex, image);
     return 1;
 }

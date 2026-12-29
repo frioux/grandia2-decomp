@@ -6,7 +6,7 @@ typedef struct {
     f32 y;
 } Point00117578;
 
-#define DRAW(p) ((*(void (**)(Point00117578 *))func_00258810Slot)(p))
+#define DRAW(p) ((*(void (**)(Point00117578 *))njDrawQuadTextureExSlot)(p))
 
 void func_00117578(Point00117578 *p, s32 flags) {
     DRAW(p);

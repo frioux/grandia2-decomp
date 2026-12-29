@@ -41,9 +41,9 @@ void func_00178B78(void) {
     CardExit();
     func_00183B98();
     func_0025F2C8(&D_00187AD8, &D_00187ADC);
-    D_00187AE0 = func_00256D48(0);
-    D_00187AE8 = func_00256D48(2);
-    D_00187AE4 = func_00256D48(1);
+    D_00187AE0 = njCalcTexture(0);
+    D_00187AE8 = njCalcTexture(2);
+    D_00187AE4 = njCalcTexture(1);
     if (func_001852E8() != 0) {
         if (D_00187AD8 != D_00187AC4 || D_00187ADC != D_00187AC8 || D_00187AE0 != D_00187ACC ||
             D_00187AE8 != D_00187AD4 || D_00187AE4 != D_00187AD0) {
@@ -53,7 +53,7 @@ void func_00178B78(void) {
                 PRINT(0x20005, STR_0018CAD0, D_00187ACC, D_00187AE0);
                 PRINT(0x20006, STR_0018CAF0, D_00187AD4, D_00187AE8);
                 PRINT(0x20007, STR_0018CB10, D_00187AD0, D_00187AE4);
-                func_00250720();
+                vmsLcdUpdateBoot();
                 njWaitVSync();
             }
         }

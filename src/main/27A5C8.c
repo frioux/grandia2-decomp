@@ -21,7 +21,7 @@ typedef struct {
 
 extern SdVector sndListenerPos;
 extern s32 sndListenerAngle;
-extern f32 D_004018B8;
+extern f32 sndDistanceScale;
 extern u8 sdAngle(f32 x, f32 z);
 extern s32 sdPlay(SdPlayRequest *request);
 
@@ -36,7 +36,7 @@ s32 sdPlayAt(SdPlayAtRequest *request) {
     play.handle = request->handle;
     play.sound = request->sound;
     z = request->position.z - sndListenerPos.z;
-    play.volume = sqrtf(x * x + y * y + z * z) * D_004018B8 * 0.00390625f;
+    play.volume = sqrtf(x * x + y * y + z * z) * sndDistanceScale * 0.00390625f;
     play.pan = (sdAngle(x, z) - sndListenerAngle) & 0xFF;
     return sdPlay(&play);
 }

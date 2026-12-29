@@ -21,7 +21,7 @@ extern void *FieldReadData(s32 read);
 extern s32 FieldReadSectors(s32 read);
 extern s32 FieldReadFree(s32 read);
 extern void FileChunkParse(void *, s32, s32);
-extern void func_002093F8(void *);
+extern void MdlPoolSelect(void *);
 
 s32 func_002002A0(s32);
 
@@ -51,13 +51,13 @@ s32 func_001FF1C0(void) {
             if (packed->magic == PACKED_MAGIC) {
                 sectors = ((packed->size - 1) >> 11) + 1;
                 buffer = FieldHeapAlloc(sectors << 11);
-                func_00251D88(buffer, packed->data);
+                sysLzExpand(buffer, packed->data);
                 FieldHeapFree(packed);
             }
             D_00239508 = buffer;
             D_00247308 = gFieldWorkBuffer;
             FileChunkParse(buffer, D_00239594, D_00247308);
-            func_002093F8(&D_00239ED8);
+            MdlPoolSelect(&D_00239ED8);
         }
         FieldReadFree(handle);
         D_0023952C++;
@@ -74,13 +74,13 @@ s32 func_001FF1C0(void) {
             if (packed->magic == PACKED_MAGIC) {
                 sectors = ((packed->size - 1) >> 11) + 1;
                 buffer = FieldHeapAlloc(sectors << 11);
-                func_00251D88(buffer, packed->data);
+                sysLzExpand(buffer, packed->data);
                 FieldHeapFree(packed);
             }
             D_00239500 = buffer;
             D_00247308 = gFieldWorkBuffer;
             FileChunkParse(buffer, D_0023958C, D_00247308);
-            func_002093F8(&D_0023A1A8);
+            MdlPoolSelect(&D_0023A1A8);
         }
         FieldReadFree(handle);
         D_0023952C = 0;

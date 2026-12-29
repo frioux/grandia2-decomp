@@ -13,7 +13,7 @@ void func_010267F0(s32 a0, s32 a1, s32 a2, s32 a3) {
     v14 = M(s32, v10, 0x118);
     v18 = M(s32, v10, 0x120);
     if (a1 == 75) {
-        func_00256AE8(a0, 1);
+        movSetBlendMode(a0, 1);
     } else if (a1 == 195) {
         M(s32, v10, 0x54)++;
     }

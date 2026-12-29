@@ -14,7 +14,7 @@ extern NJS_TEXLIST gMenuTexList;
 extern NJS_TEXANIM D_002421B8;
 
 /* the blinking arrow under a finished page of text */
-void func_001BB458(void) {
+void MsgDrawPageCursor(void) {
     NJS_SPRITE sprite;
 
     if (gMsg.id == MSG_NONE) {

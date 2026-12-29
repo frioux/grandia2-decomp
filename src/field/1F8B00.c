@@ -1,8 +1,8 @@
 #include "common.h"
 #include "slots.h"
 
-extern s32 func_001F9C10;
+extern s32 FieldVSyncHandler;
 
-void func_001F8B00(void) {
-    (*(s32 (**)(s32 *))njSetVSyncFunctionSlot)(&func_001F9C10);
+void FieldVSyncInstall(void) {
+    (*(s32 (**)(s32 *))njSetVSyncFunctionSlot)(&FieldVSyncHandler);
 }

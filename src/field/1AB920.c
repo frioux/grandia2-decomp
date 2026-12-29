@@ -43,12 +43,12 @@ void MenuBuildItemLists(s32 flag);
 void MenuDrawEquipment(s32 member, s32 row);
 void MenuDrawItemName(s32 id, s32 arg);
 void MenuDrawSlotEntry(s16 id, s32 index, s32 arg, s32 member);
-void func_001A4E50(s16 id, s32 index);
+void MenuDrawSlotSkillHelp(s16 id, s32 index);
 void MenuDrawSlotColumn(s16 id, s32 page, s32 count, s32 member);
 void MenuDrawSkillName(s8 arg0, u16 arg1);
 void MenuDrawSkills(s32 member, s32 row);
 
-void func_001AB920(void) {
+void MenuSkillSetupText(void) {
     s32 index = gMenuState[0x1C / 4];
     s32 member = gMenuMembers[gMenuState[0x18 / 4]];
     Member *m = gMembers;
@@ -65,7 +65,7 @@ void func_001AB920(void) {
     case 0x1100:
         if (index >= 6) {
             MenuDrawSlotColumn(m->item[5], index / 6 - 1, 3, member);
-            func_001A4E50(m->item[5], index - 6);
+            MenuDrawSlotSkillHelp(m->item[5], index - 6);
         } else {
             MenuDrawSkills(member, 3);
             MenuDrawSkillName(row->slots[index].unk0, row->slots[index].unk2);
@@ -76,12 +76,12 @@ void func_001AB920(void) {
     case 0x1110:
         TextDrawSjisProportional(D_002387D0, gMenuTextTexList, 1, 0x100);
         MenuDrawSlotEntry(m->item[5], index - 6, 2, member);
-        func_001A4E50(m->item[5], index - 6);
+        MenuDrawSlotSkillHelp(m->item[5], index - 6);
         break;
     case 0x1120:
         TextDrawSjisProportional(D_002387D0, gMenuTextTexList, 1, 0x100);
         MenuDrawSlotEntry(m->item[5], index - 6, 2, member);
-        func_001A4E50(m->item[5], index - 6);
+        MenuDrawSlotSkillHelp(m->item[5], index - 6);
         break;
     }
 }
@@ -89,7 +89,7 @@ void func_001AB920(void) {
 /* Draws the equipment screen that is open (0x2000 member list, 0x2100 choosing
  * what to equip, 0x2200 the change). The cursor's four values are written back
  * unchanged. */
-void func_001ABB90(void) {
+void MenuEquipSetupText(void) {
     s32 who = gMenuState[0x30 / 4];
     s32 slot = gMenuState[0x34 / 4];
     s32 row = gMenuState[0x38 / 4];

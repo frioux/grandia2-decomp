@@ -84,7 +84,7 @@ void func_00219AF8(void) {
         S219AF8Camera *camera;
         camera = D_00249458;
         njCnkSetEasyMultiLightColor(1, scale * ((f32 *) D_0024945C)[30], scale * ((f32 *) D_0024945C)[31], scale * ((f32 *) D_0024945C)[32]);
-        func_002578B0(camera->position[0], camera->position[1], camera->position[2]);
+        njCnkSetEasyMultiLightVector(camera->position[0], camera->position[1], camera->position[2]);
     }
     njCnkSetEasyMultiLightSwitch(1, 1);
     if (D_0023AF5C != 0) {
@@ -105,7 +105,7 @@ void func_00219AF8(void) {
         }
         while (item != 0);
     }
-    func_00257580(count);
+    njCnkSetEasyMultiLight(count);
     njCnkSetEasyMultiLightMatrices();
     njPopMatrixEx();
 }

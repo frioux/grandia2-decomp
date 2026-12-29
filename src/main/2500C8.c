@@ -16,7 +16,7 @@ extern s32 D_003EA9E0;
 extern s32 D_003EAA40;
 extern s32 D_003EAA60;
 
-void func_002500C8(void) {
+void sysInitSlotTables(void) {
     njMemCopy32(0x100000, &D_003E9A00, 0x10);
     njMemCopy32(0x100200, &D_003E9B28, 8);
     njMemCopy32(0x100300, &D_003E9BD4, 8);
@@ -39,15 +39,15 @@ typedef struct {
     char *name;
     u8 *load;
 } Program; /* size 0xC */
-extern Program D_002AF200[];
-extern u8 D_002AF4F8[];
+extern Program sysProgramTable[];
+extern u8 sysSharedParams[];
 extern char D_003FA880[];
 extern char D_003FA888[];
 extern char D_003FA898[];
-extern void func_00251E60(char *directory);
-extern void *func_00251EA8(char *name, s32 mode);
-extern void func_00254F70(void *file, s32 *size);
-extern void func_00251F00(void *file, s32 sectors, u8 *destination);
+extern void sysChangeDir(char *directory);
+extern void *sysFileOpen(char *name, s32 mode);
+extern void gdFsGetFileSize(void *file, s32 *size);
+extern void sysFileRead(void *file, s32 sectors, u8 *destination);
 extern void gdFsClose(void *file);
 extern s32 printf(const char *format, ...);
 extern void FlushCache(s32 mode);
@@ -58,24 +58,24 @@ extern void FlushCache(s32 mode);
  * returns: main() takes the next program's number from the low half.
  */
 s32 LoadProgram(s32 number, s32 argument) {
-    char *name = D_002AF200[number].name;
-    u8 *load = D_002AF200[number].load;
-    Entry *slot = &D_002AF200[number + 1].entry;
+    char *name = sysProgramTable[number].name;
+    u8 *load = sysProgramTable[number].load;
+    Entry *slot = &sysProgramTable[number + 1].entry;
     void *file;
     s32 size;
 
-    func_00251E60(D_003FA880);
+    sysChangeDir(D_003FA880);
     printf(D_003FA888, name);
-    file = func_00251EA8(name, 0);
+    file = sysFileOpen(name, 0);
     if (file == 0) {
         return 0;
     }
-    func_00254F70(file, &size);
-    func_00251F00(file, (size + 0x7FF) >> 11, load);
+    gdFsGetFileSize(file, &size);
+    sysFileRead(file, (size + 0x7FF) >> 11, load);
     gdFsClose(file);
     load = (u8 *)*slot; /* the variable is reused, as the disc's registers are */
     FlushCache(0);
     FlushCache(2);
     printf(D_003FA898, load);
-    return ((Entry)load)(argument, D_002AF4F8);
+    return ((Entry)load)(argument, sysSharedParams);
 }

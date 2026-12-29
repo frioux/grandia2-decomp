@@ -2,8 +2,8 @@
 #include "slots.h"
 
 extern void MsgTick();
-extern void func_0019D180();
-extern void func_001C60A0();
+extern void SndUpdateEmitters();
+extern void AreaMapUpdate();
 extern void OccUpdate();
 extern void OccsUpdate();
 extern void func_001F7510();
@@ -13,10 +13,10 @@ extern u8 gFieldShopOpen;
 
 void FieldStateMap1000(void) {
     func_001F7510();
-    func_001C60A0();
+    AreaMapUpdate();
     OccsUpdate();
     OccUpdate();
-    func_0019D180();
+    SndUpdateEmitters();
     if ((gFieldShopOpen == 0) && (D_002397E8 != 2)) {
         MsgTick(2);
     }
@@ -35,25 +35,25 @@ extern void MsgPlaySound(s32);
 extern s32 EvtScnrFlagGet(s32);
 extern void PartyPickTick(u8 *);
 extern void func_001A3E50(s32);
-extern void func_001AAC68(void);
-extern void func_001C27C8(void);
+extern void MenuUpdate(void);
+extern void ShopUpdate(void);
 extern void func_001DA7D0(void);
 extern void FieldPlayFrame(void);
-extern void func_001F9DC0(void);
-extern void func_001FA970(void);
-extern s32 func_002074E8(void);
+extern void FieldDebugStepFrame(void);
+extern void FieldDraw(void);
+extern s32 MsgBlocksPlay(void);
 extern s32 FieldGetState(void);
-extern s32 func_00207658(s32, s32);
+extern s32 ScriptFlagsGet(s32, s32);
 extern s32 func_002076D0(s32);
-extern void func_00213B68(void);
-extern void func_00222518(f32 *, f32 *);
+extern void CamPadUpdate(void);
+extern void FadeGet(f32 *, f32 *);
 extern Pad *gFieldPad;
 extern u16 gMsgState;
 extern u8 D_00237168[];
 extern u8 gFieldMenuOpen;
 extern u16 gMenuPage;
 extern u32 D_002397F4;
-extern s8 D_002397FD;
+extern s8 gDebugEnabled;
 extern u8 D_0023980B;
 extern s32 D_00239E94;
 extern s32 D_00239E98;
@@ -67,36 +67,36 @@ s32 FieldStatePlay(void) {
     s32 moved;
     s32 before;
 
-    start = func_0025F5F8();
+    start = syTmrGetCount();
     D_0023980B = 0;
-    D_0023980B |= (~func_00207658(0x18, 0xC0) >> 5) & 6;
+    D_0023980B |= (~ScriptFlagsGet(0x18, 0xC0) >> 5) & 6;
     if (gFieldMenuOpen == 0) {
         /* the loop matches the disc's padding after the branch */
         do {
             D_002397F4 = 0;
-            if (func_002074E8() == 1 || EvtScnrFlagGet(0x8F0) == 1) {
+            if (MsgBlocksPlay() == 1 || EvtScnrFlagGet(0x8F0) == 1) {
                 D_002397F4 |= 3;
             }
         } while (0);
         D_002397F4 |= func_002076D0(0);
-        if (D_002397FD == 1) {
+        if (gDebugEnabled == 1) {
             if (gFieldPad->held & 0x400) {
                 D_002397F4 |= 1;
             }
-            func_00213B68();
+            CamPadUpdate();
         }
     }
     D_00239ECC = 0;
     if (gFieldMenuOpen == 0) {
-        if (D_002397FD == 0) {
+        if (gDebugEnabled == 0) {
             FieldPlayFrame();
         } else {
-            func_001F9DC0();
+            FieldDebugStepFrame();
         }
     }
-    moved = func_0025F5F8();
+    moved = syTmrGetCount();
     if (gFieldPad->pressed & 8) {
-        if (!(D_002397FD == 1 && (gFieldPad->held & 0x208) == 0x208) && EvtScnrFlagGet(0x8F0) == 0) {
+        if (!(gDebugEnabled == 1 && (gFieldPad->held & 0x208) == 0x208) && EvtScnrFlagGet(0x8F0) == 0) {
             if (gFieldMenuOpen != 0) {
                 goto menu;
             }
@@ -107,7 +107,7 @@ s32 FieldStatePlay(void) {
                 MsgBoxesClose();
                 MsgClose();
             }
-            func_00222518(&x, &y);
+            FadeGet(&x, &y);
             {
                 s32 state = FieldGetState();
 
@@ -127,18 +127,18 @@ s32 FieldStatePlay(void) {
 open:
     if (gFieldMenuOpen != 0) {
     menu:
-        func_001AAC68();
+        MenuUpdate();
     } else if (gFieldShopOpen != 0) {
-        func_001C27C8();
+        ShopUpdate();
     }
     PartyPickTick(D_00237168);
-    D_00239E9C = func_0025F5A0(moved, func_0025F5F8());
-    before = func_0025F5F8();
-    D_00239E98 = func_0025F5A0(start, before);
+    D_00239E9C = syTmrDiffCount(moved, syTmrGetCount());
+    before = syTmrGetCount();
+    D_00239E98 = syTmrDiffCount(start, before);
     if (gFieldMenuOpen < 2 && gFieldShopOpen < 2) {
-        func_001FA970();
+        FieldDraw();
     }
     func_001DA7D0();
-    D_00239E94 = func_0025F5A0(before, func_0025F5F8());
+    D_00239E94 = syTmrDiffCount(before, syTmrGetCount());
     return 0;
 }

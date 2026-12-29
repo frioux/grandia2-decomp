@@ -2,19 +2,19 @@
 #include "field_draw.h"
 
 extern NJS_TEXANIM D_00240B18;
-extern NJS_TEXLIST D_002397B8;
+extern NJS_TEXLIST msgFaceTexList;
 extern NJS_TEXLIST gMenuTexList;
 extern NJS_TEXANIM D_00238038[];
 extern NJS_TEXANIM D_002414A8[];
 extern NJS_TEXANIM D_00241378[];
-extern void func_001BE7E0(s32 value, NJS_SPRITE *sprite, s32 arg2, u8 digits, f32 pri);
+extern void MenuDrawNumber(s32 value, NJS_SPRITE *sprite, s32 arg2, u8 digits, f32 pri);
 
-void func_001B4FD0(NJS_POINT2 pos, s32 unused, s32 icon, s32 value) {
+void MenuDrawFaceLevel(NJS_POINT2 pos, s32 unused, s32 icon, s32 value) {
     NJS_SPRITE sprite;
     NJS_TEXANIM anim = D_00240B18;
 
     anim.texid = icon;
-    sprite.tlist = &D_002397B8;
+    sprite.tlist = &msgFaceTexList;
     sprite.tanim = &anim;
     sprite.sy = sprite.sx = 0.5f;
     sprite.p.x = pos.x;
@@ -36,5 +36,5 @@ void func_001B4FD0(NJS_POINT2 pos, s32 unused, s32 icon, s32 value) {
     sprite.tanim = D_00241378;
     sprite.p.x += 36.0f;
     sprite.p.y -= 1.0f;
-    func_001BE7E0(value, &sprite, 1, 2, -15.8f);
+    MenuDrawNumber(value, &sprite, 1, 2, -15.8f);
 }

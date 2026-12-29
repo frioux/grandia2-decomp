@@ -25,7 +25,7 @@ extern s32 SndAlloc(s32 sound);
 extern void SndPlayAt(s32 handle, s32 sound, f32 *pos);
 
 /* the sound of a footstep */
-void func_001CCCA8(Obj1CCCA8 *o) {
+void PartyMemberStepSound(Obj1CCCA8 *o) {
     s32 limit;
     s8 step;
     f32 speed;
@@ -82,7 +82,7 @@ typedef struct {
 
 extern s32 FldDirXZToAngle(f32 x, f32 z);
 
-void func_001CCDA0(Obj1CCDA0 *o) {
+void PartyMemberFaceVelocity(Obj1CCDA0 *o) {
     if (o->flags & 0x80) {
         f32 x = o->unk14;
         f32 z = o->unk1C;
@@ -134,16 +134,16 @@ typedef struct {
 } Obj1CCE50;
 extern s32 D_00239E84;
 extern u8 mapPolyHitFlags;
-extern void func_00213B48(void);
+extern void CamTiltModeSet(void);
 extern void FldObjMoveCmdUpdate(Obj1CCE50 *o, s32 extra);
 extern Floor1CCE50 *func_001DE748(f32 *pos, f32 *vel, f32 radius);
-extern void func_001D1020(Obj1CCE50 *o);
-extern void func_001CCBE0(Obj1CCE50 *o, f32 speed);
-extern void func_001CB900(Model1CCE50 *model);
+extern void AreaTriggerUpdate(Obj1CCE50 *o);
+extern void PartyMemberSelectMotion(Obj1CCE50 *o, f32 speed);
+extern void ObjMotionHoldEndPartyModel(Model1CCE50 *model);
 
 /* one frame of a figure the player walks: the floor's push, gravity, collision and the move.
    The empty loops stand for checks compiled out of the game; the code differs without them. */
-void func_001CCE50(Obj1CCE50 *o) {
+void PartyLeaderPhysics(Obj1CCE50 *o) {
     f32 len;
     f32 x;
     f32 y;
@@ -155,7 +155,7 @@ void func_001CCE50(Obj1CCE50 *o) {
     model = o->model;
     speed = o->speed;
     if (speed > 11.99f) {
-        func_00213B48();
+        CamTiltModeSet();
     }
     if (o->extra != 0) {
         FldObjMoveCmdUpdate(o, o->extra);
@@ -203,7 +203,7 @@ void func_001CCE50(Obj1CCE50 *o) {
             o->unk5 = mapPolyHitFlags;
         }
     }
-    func_001D1020(o);
+    AreaTriggerUpdate(o);
     x = o->velX;
     y = o->velY;
     z = o->velZ;
@@ -224,10 +224,10 @@ void func_001CCE50(Obj1CCE50 *o) {
         o->heading -= 0x10000;
     }
     len = sqrtf((x * x) + (z * z));
-    func_001CCBE0(o, len);
-    func_001CCCA8((Obj1CCCA8 *)o);
-    func_001CCDA0((Obj1CCDA0 *)o);
-    func_001CB900(o->model);
+    PartyMemberSelectMotion(o, len);
+    PartyMemberStepSound((Obj1CCCA8 *)o);
+    PartyMemberFaceVelocity((Obj1CCDA0 *)o);
+    ObjMotionHoldEndPartyModel(o->model);
     if ((o->floor != 0) && (o->extra == 0)) {
         if (len > 0.5f) {
             o->velX *= 0.5f;

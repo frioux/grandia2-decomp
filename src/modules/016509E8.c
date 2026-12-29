@@ -76,9 +76,9 @@ void func_016509E8(s32 a0) {
         v70[0] = (v68 - 1.0f);
         v70[1] = v70[2] = v70[3] = 0.0f;
         njSetConstantMaterial(((u8 *)v70));
-        func_0025CAE8(0x2100);
-        func_0025DD90(0);
-        func_0025DE00();
+        njSetCnkBlendMode(0x2100);
+        njCnkSetGaMultiLightNum(0);
+        njCnkSetGaMultiLightMatrices();
         njSetTexture((v4 + 20));
         njCnkGaMultiDrawObject(M(s32, v4, 0x4));
     }

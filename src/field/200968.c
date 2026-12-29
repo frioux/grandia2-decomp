@@ -39,13 +39,13 @@ typedef struct Holder {
 
 void *FldObjGet(s32);
 Holder *ChrTenantGet(s32);
-Holder *func_0020D248(s32);
+Holder *PartyGetMemberById(s32);
 void func_002183D0(Light *, void *, s32);
 
 #define TURNS(d) ((s32)((double)(d) * 65536.0 / 360.0))
 
 /* Sets up a light from a map's description of it. */
-void func_00200968(Light *o, Desc *d) {
+void FldPointLightAddRecord(Light *o, Desc *d) {
     void *follow = 0;
     Holder *h;
     f32 heading, tilt, x, y, z;
@@ -67,7 +67,7 @@ void func_00200968(Light *o, Desc *d) {
         }
         break;
     case 3:
-        h = func_0020D248(d->number);
+        h = PartyGetMemberById(d->number);
         if (h != 0) {
             follow = h->model24;
         }

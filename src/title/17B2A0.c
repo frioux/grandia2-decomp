@@ -15,7 +15,7 @@ void func_0017B2A0(void) {
     func_0017B9B8();
     func_0017BDC8(0);
     CardShowMessage(0);
-    func_002530E0(0, 0, 0, 0);
+    mcInit(0, 0, 0, 0);
     CardStartMount(D_00187C78);
 }
 

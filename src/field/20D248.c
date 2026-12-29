@@ -19,7 +19,7 @@ typedef struct {
 extern SlotList *D_0023A8EC;
 extern Fixed D_002484F8[];
 
-void *func_0020D248(s32 id) {
+void *PartyGetMemberById(s32 id) {
     s32 i;
 
     if (id <= 0) {

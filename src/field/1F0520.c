@@ -29,10 +29,10 @@ typedef struct {
 } Command;
 
 extern Actor *ChrTenantGet(s32);
-extern Slot *func_0020D248(s32);
+extern Slot *PartyGetMemberById(s32);
 extern void *FldObjGet(s32);
-extern void func_0021E940(void *, s32, Prop *);
-extern void func_0021E9D0(void *, s32, Prop *);
+extern void PartTexAttach(void *, s32, Prop *);
+extern void PartTexDetach(void *, s32, Prop *);
 
 /* script: hangs a prop on a bone of a prop, a map actor or a party member,
    or takes it off */
@@ -58,7 +58,7 @@ void func_001F0520(Command *command) {
         break;
     }
     case 2: {
-        Slot *slot = func_0020D248(args->owner);
+        Slot *slot = PartyGetMemberById(args->owner);
 
         if (slot == 0) {
             return;
@@ -74,11 +74,11 @@ void func_001F0520(Command *command) {
         switch (args->attach) {
         case 0:
             prop->flags |= 2;
-            func_0021E940(model, args->bone, prop);
+            PartTexAttach(model, args->bone, prop);
             break;
         case 1:
             prop->flags &= 0xFFFD;
-            func_0021E9D0(model, args->bone, prop);
+            PartTexDetach(model, args->bone, prop);
             break;
         }
     }

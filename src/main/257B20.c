@@ -9,9 +9,9 @@ typedef struct {
     f32 unk2C;
 } Unk2E7230;
 
-extern Unk2E7230 njCnkGaLights[];
+extern Unk2E7230 njCnkSimpleMultiLights[];
 
-void func_00257B20(s32 index, f32 a, f32 b) {
-    njCnkGaLights[index].unk28 = a;
-    njCnkGaLights[index].unk2C = b;
+void njCnkSetSimpleMultiLightRange(s32 index, f32 a, f32 b) {
+    njCnkSimpleMultiLights[index].unk28 = a;
+    njCnkSimpleMultiLights[index].unk2C = b;
 }

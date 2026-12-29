@@ -21,7 +21,7 @@ void func_01027B18(s32 a0, s32 a1, s32 a2, s32 a3) {
         func_0010D370(v10, 1, 1.0f);
         M(s32, v10, 0x54)++;
     } else if (a1 == 143) {
-        func_00256AE8(a0, 1);
+        movSetBlendMode(a0, 1);
         CameraStart(7, 0, 0, 0);
     } else if (a1 == 190) {
         PanelSetValue(4, 16, 1);

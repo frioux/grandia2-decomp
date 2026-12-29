@@ -38,21 +38,21 @@ typedef struct Cam {
 
 extern s32 D_00239584;
 
-Cam *func_001FCDD8(void);
-void func_001CBB38(s32);
+Cam *FldCamConfigGet(void);
+void PartyFootstepSetSound(s32);
 void func_0019C270(f32);
 void func_0019C290(f32);
 
 /* Sets up the camera from a map's description of it. */
-void func_00203F50(Src *s) {
-    Cam *c = func_001FCDD8();
+void FldCamConfigLoad(Src *s) {
+    Cam *c = FldCamConfigGet();
     s32 i;
 
     c->kind = s->kind;
     c->value = s->value;
     c->flags = s->flags;
     c->depth = s->depth;
-    func_001CBB38(s->track);
+    PartyFootstepSetSound(s->track);
     func_0019C270(s->near);
     func_0019C290(s->far);
     for (i = 0; i < 2; i++) {

@@ -12,7 +12,7 @@ void func_0103D9F8(s32 a0, s32 a1, s32 a2, s32 a3) {
     if (a1 == 3) {
         M(s32, v10, 0x54)++;
     } else if (a1 == 25) {
-        func_00256AE8(*(s32 *)(*(s32 *)btlMoviePlayerPtr), 1);
+        movSetBlendMode(*(s32 *)(*(s32 *)btlMoviePlayerPtr), 1);
     } else if (a1 == 85) {
         PanelSetValue(4, 16, 1);
         func_001332E0(1);

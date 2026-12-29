@@ -25,36 +25,36 @@ typedef struct {
     s32 sellYes;
 } Shop;
 
-extern Shop D_00246BC8;
+extern Shop gShopCursor;
 extern s32 gMenuItemListCounts[];
 extern s32 *gMenuItemLists;
-extern s32 D_00238268;
+extern s32 gShopListTop;
 extern s32 D_00238970;
 extern s32 D_00238974;
 extern s32 gMenuMemberCount;
 extern s32 gMenuMembers[];
 extern u8 gMenuTextTexList[];
-extern s32 D_00239830;
+extern s32 gShopScreen;
 extern Member *gMembers;
 extern Pad *gFieldPad;
 extern u8 gFieldShopOpen;
-extern void func_0019FA00(s32 text, void *window, s32 line, s32 flags);
+extern void TextDrawSjisProportional(s32 text, void *window, s32 line, s32 flags);
 extern void func_001A3E50(s32 flag);
-extern void func_001A3FE0(s32 item, s32 page);
-extern void func_001A4190(s32 item, s32 page);
-extern void func_001AA908(void);
-extern void func_001C2A88(void);
-extern void func_001C2C08(s32 screen);
-extern void func_001C3388(u32 preset);
-extern void func_001C3698(u32 preset);
-extern void func_001C3DC0(s32 first, s32 group);
-extern s32 func_001C5698(s32 shop, s32 slot, s32 ask, s32 number);
-extern s32 func_001C57C0(s32 id, s32 all, s32 check);
-extern s32 func_001C8838(s32 who, s32 item);
-extern s32 func_001C8998(Member *member, s8 slot, s32 item, s32 mode);
+extern void MenuDrawItemName(s32 item, s32 page);
+extern void MenuDrawItemDescription(s32 item, s32 page);
+extern void MenuTutorialFilterInput(void);
+extern void ShopBuildSellLists(void);
+extern void ShopSetupText(s32 screen);
+extern void ShopWindowsPreset(u32 preset);
+extern void ShopCardsPreset(u32 preset);
+extern void ShopDrawItemNames(s32 first, s32 group);
+extern s32 ShopBuy(s32 shop, s32 slot, s32 ask, s32 number);
+extern s32 ShopSell(s32 id, s32 all, s32 check);
+extern s32 ItemCanMemberUse(s32 who, s32 item);
+extern s32 MemberEquip(Member *member, s8 slot, s32 item, s32 mode);
 extern void MsgPlaySound(s32 id);
 
-void func_001C1790(void) {
+void ShopInput(void) {
     s32 tab;
     s32 asked;
     s32 yes;
@@ -67,53 +67,53 @@ void func_001C1790(void) {
     s32 sellItem;
     s32 id;
     Member *member;
-    tab = D_00246BC8.tab;
-    asked = D_00246BC8.asked;
-    who = D_00246BC8.who;
-    id = gMenuMembers[D_00246BC8.who];
+    tab = gShopCursor.tab;
+    asked = gShopCursor.asked;
+    who = gShopCursor.who;
+    id = gMenuMembers[gShopCursor.who];
     member = gMembers;
     member += id;
-    group = D_00246BC8.group;
-    item = D_00246BC8.item;
-    yes = D_00246BC8.yes;
-    sellGroup = D_00246BC8.sellGroup;
-    sellItem = D_00246BC8.sellItem;
-    sellYes = D_00246BC8.sellYes;
-    func_001AA908();
-    switch (D_00239830) {
+    group = gShopCursor.group;
+    item = gShopCursor.item;
+    yes = gShopCursor.yes;
+    sellGroup = gShopCursor.sellGroup;
+    sellItem = gShopCursor.sellItem;
+    sellYes = gShopCursor.sellYes;
+    MenuTutorialFilterInput();
+    switch (gShopScreen) {
         case 0xA000:
             if (gFieldPad->press & 4) {
-            D_00238268 = 0;
+            gShopListTop = 0;
             sellItem = 0;
             item = 0;
             switch (tab) {
                 case 0:
                     MsgPlaySound(2);
                     item = 0;
-                    D_00239830 = 0xA100;
+                    gShopScreen = 0xA100;
                     break;
                 case 1:
                     MsgPlaySound(2);
-                    D_00239830 = 0xA200;
+                    gShopScreen = 0xA200;
                     break;
                 case 2:
                     MsgPlaySound(2);
                     gFieldShopOpen = 3;
                     func_001A3E50(1);
-                    func_001C3698(0x11);
-                    func_001C3388(0x11);
+                    ShopCardsPreset(0x11);
+                    ShopWindowsPreset(0x11);
                     break;
             }
-            if ((D_00239830 != 0xA000) || (gFieldShopOpen != 3)) {
-                func_001C2C08(D_00239830);
+            if ((gShopScreen != 0xA000) || (gFieldShopOpen != 3)) {
+                ShopSetupText(gShopScreen);
             }
         } else
             if (gFieldPad->press & 2) {
             MsgPlaySound(3);
             gFieldShopOpen = 3;
             func_001A3E50(1);
-            func_001C3698(0x11);
-            func_001C3388(0x11);
+            ShopCardsPreset(0x11);
+            ShopWindowsPreset(0x11);
         } else {
             if (gFieldPad->press & 0x20) {
                 tab++;
@@ -136,21 +136,21 @@ void func_001C1790(void) {
             if (gFieldPad->press & 4) {
             if (group == 5) {
                 MsgPlaySound(3);
-                D_00239830 = 0xA000;
-                func_001C2C08(0xA000);
+                gShopScreen = 0xA000;
+                ShopSetupText(0xA000);
             } else
                 if (gMenuItemListCounts[group] != 0) {
                 MsgPlaySound(2);
-                D_00239830 = 0xA110;
-                func_001C2C08(0xA110);
+                gShopScreen = 0xA110;
+                ShopSetupText(0xA110);
             } else {
                 MsgPlaySound(4);
             }
         } else
             if (gFieldPad->press & 2) {
             MsgPlaySound(3);
-            D_00239830 = 0xA000;
-            func_001C2C08(0xA000);
+            gShopScreen = 0xA000;
+            ShopSetupText(0xA000);
         } else
             if (gFieldPad->press & 0x30) {
             MsgPlaySound(1);
@@ -159,37 +159,37 @@ void func_001C1790(void) {
                 while ((gMenuItemListCounts[group] == 0) && (group < 5)) {
                     group++;
                 }
-                D_00238268 = 0;
+                gShopListTop = 0;
                 if (group >= 6) {
                     group = 0;
                 }
                 item = 0;
-                func_001C3DC0(0, group);
+                ShopDrawItemNames(0, group);
             } else
                 if (gFieldPad->press & 0x10) {
                 group--;
                 while ((gMenuItemListCounts[group] == 0) && (group >= 0)) {
                     group--;
                 }
-                D_00238268 = 0;
+                gShopListTop = 0;
                 if (group < 0) {
                     group = 5;
                 }
                 item = 0;
-                func_001C3DC0(0, group);
+                ShopDrawItemNames(0, group);
             }
         }
             break;
         case 0xA110:
             if (gFieldPad->press & 4) {
-            s32 r = func_001C5698(group, item, 1, 1);
+            s32 r = ShopBuy(group, item, 1, 1);
             yes = 0;
             if (r != (-1)) {
                 MsgPlaySound(2);
-                D_00239830 = 0xA120;
-                func_001C2C08(0xA120);
-                func_001C3698(0x20);
-                func_001C3388(0x20);
+                gShopScreen = 0xA120;
+                ShopSetupText(0xA120);
+                ShopCardsPreset(0x20);
+                ShopWindowsPreset(0x20);
             } else {
                 MsgPlaySound(4);
             }
@@ -197,8 +197,8 @@ void func_001C1790(void) {
         } else
             if (gFieldPad->press & 2) {
             MsgPlaySound(3);
-            D_00239830 = 0xA100;
-            func_001C2C08(0xA100);
+            gShopScreen = 0xA100;
+            ShopSetupText(0xA100);
             gFieldPad->press = 0;
         } else
             if (gFieldPad->press & 0x20) {
@@ -209,14 +209,14 @@ void func_001C1790(void) {
         } else
             if (gFieldPad->press & 0x80) {
             if (gMenuItemListCounts[group] >= 7) {
-                D_00238268 = 6;
+                gShopListTop = 6;
                 item = 6;
-                func_001C3DC0(6, group);
+                ShopDrawItemNames(6, group);
             }
         } else
             if (gFieldPad->press & 0x40) {
-            D_00238268 = 0;
-            func_001C3DC0(0, group);
+            gShopListTop = 0;
+            ShopDrawItemNames(0, group);
             do {
                 item = 0;
             }
@@ -228,19 +228,19 @@ void func_001C1790(void) {
             if (item >= gMenuItemListCounts[group]) {
             item = gMenuItemListCounts[group] - 1;
         }
-            if (item >= (D_00238268 + 6)) {
-            D_00238268 = item - 5;
-            func_001C3DC0(item - 5, group);
+            if (item >= (gShopListTop + 6)) {
+            gShopListTop = item - 5;
+            ShopDrawItemNames(item - 5, group);
         }
-            if (item < D_00238268) {
-            D_00238268 = item;
-            func_001C3DC0(item, group);
+            if (item < gShopListTop) {
+            gShopListTop = item;
+            ShopDrawItemNames(item, group);
         }
             if (gFieldPad->press & 0xF0) {
-            if (item != D_00246BC8.item) {
+            if (item != gShopCursor.item) {
                 MsgPlaySound(1);
-                func_001A3FE0(gMenuItemLists[(group << 8) + item], 9);
-                func_001A4190(gMenuItemLists[(group << 8) + item], 0);
+                MenuDrawItemName(gMenuItemLists[(group << 8) + item], 9);
+                MenuDrawItemDescription(gMenuItemLists[(group << 8) + item], 0);
             } else {
                 MsgPlaySound(4);
             }
@@ -251,60 +251,60 @@ void func_001C1790(void) {
             if (gFieldPad->press & 6) {
                 MsgPlaySound(2);
                 asked = 0;
-                D_00239830 = 0xA110;
+                gShopScreen = 0xA110;
                 yes = 0;
-                func_001C2C08(0xA110);
-                func_001C3698(0x21);
-                func_001C3388(0x21);
+                ShopSetupText(0xA110);
+                ShopCardsPreset(0x21);
+                ShopWindowsPreset(0x21);
             }
         } else
             if (gFieldPad->press & 4) {
             if (((u32) group) < 2) {
                 if (yes != 0) {
-                    if (func_001C5698(group, item, 0, 1) != (-1)) {
+                    if (ShopBuy(group, item, 0, 1) != (-1)) {
                         asked = 1;
                         MsgPlaySound(0xB);
-                        func_001C3DC0(D_00238268, group);
+                        ShopDrawItemNames(gShopListTop, group);
                     } else {
                         MsgPlaySound(4);
                     }
                 } else {
                     MsgPlaySound(2);
-                    D_00239830 = 0xA130;
-                    func_001C2C08(0xA130);
-                    func_001C3698(0x30);
-                    func_001C3388(0x30);
+                    gShopScreen = 0xA130;
+                    ShopSetupText(0xA130);
+                    ShopCardsPreset(0x30);
+                    ShopWindowsPreset(0x30);
                 }
             } else {
                 if (yes != 0) {
-                    if (func_001C5698(group, item, 0, 5) != (-1)) {
+                    if (ShopBuy(group, item, 0, 5) != (-1)) {
                         asked = 1;
                         MsgPlaySound(0xB);
-                        func_001C3DC0(D_00238268, group);
+                        ShopDrawItemNames(gShopListTop, group);
                     } else {
                         MsgPlaySound(4);
                     }
                 } else {
-                    if (func_001C5698(group, item, 0, 1) != (-1)) {
+                    if (ShopBuy(group, item, 0, 1) != (-1)) {
                         asked = 1;
                         MsgPlaySound(0xB);
-                        func_001C3DC0(D_00238268, group);
+                        ShopDrawItemNames(gShopListTop, group);
                     } else {
                         MsgPlaySound(4);
                     }
                 }
             }
             if (asked != 0) {
-                func_0019FA00(D_00238970, gMenuTextTexList, 0xA, 0x100);
+                TextDrawSjisProportional(D_00238970, gMenuTextTexList, 0xA, 0x100);
             }
         } else
             if (gFieldPad->press & 2) {
             MsgPlaySound(3);
             yes = 0;
-            D_00239830 = 0xA110;
-            func_001C2C08(0xA110);
-            func_001C3698(0x21);
-            func_001C3388(0x21);
+            gShopScreen = 0xA110;
+            ShopSetupText(0xA110);
+            ShopCardsPreset(0x21);
+            ShopWindowsPreset(0x21);
         } else
             if (gFieldPad->press & 0x30) {
             yes ^= 1;
@@ -316,35 +316,35 @@ void func_001C1790(void) {
             if (gFieldPad->press & 6) {
                 MsgPlaySound(2);
                 asked = 0;
-                D_00239830 = 0xA110;
-                func_001C2C08(0xA110);
-                func_001C3698(0x32);
-                func_001C3388(0x32);
+                gShopScreen = 0xA110;
+                ShopSetupText(0xA110);
+                ShopCardsPreset(0x32);
+                ShopWindowsPreset(0x32);
             }
         } else
             if (gFieldPad->press & 4) {
-            if (func_001C8838(id, gMenuItemLists[(group << 8) + item]) != 0) {
-                if (func_001C5698(group, item, 0, 1) != (-1)) {
+            if (ItemCanMemberUse(id, gMenuItemLists[(group << 8) + item]) != 0) {
+                if (ShopBuy(group, item, 0, 1) != (-1)) {
                     asked = 1;
                     MsgPlaySound(0xB);
-                    func_001C3DC0(D_00238268, group);
-                    func_001C8998(member, -1, *((s16 *) (&gMenuItemLists[(group << 8) + item])), 1);
-                    func_0019FA00(D_00238970, gMenuTextTexList, 0xA, 0x100);
+                    ShopDrawItemNames(gShopListTop, group);
+                    MemberEquip(member, -1, *((s16 *) (&gMenuItemLists[(group << 8) + item])), 1);
+                    TextDrawSjisProportional(D_00238970, gMenuTextTexList, 0xA, 0x100);
                 } else {
                     MsgPlaySound(4);
                 }
             } else {
-                func_0019FA00(D_00238974, gMenuTextTexList, 0xA, 0x100);
+                TextDrawSjisProportional(D_00238974, gMenuTextTexList, 0xA, 0x100);
                 asked = 2;
                 MsgPlaySound(4);
             }
         } else
             if (gFieldPad->press & 2) {
             MsgPlaySound(3);
-            D_00239830 = 0xA120;
-            func_001C2C08(0xA120);
-            func_001C3698(0x31);
-            func_001C3388(0x31);
+            gShopScreen = 0xA120;
+            ShopSetupText(0xA120);
+            ShopCardsPreset(0x31);
+            ShopWindowsPreset(0x31);
         } else {
             if (gFieldPad->press & 0x40) {
                 who--;
@@ -366,39 +366,39 @@ void func_001C1790(void) {
         case 0xA200:
             if (gFieldPad->press & 2) {
             MsgPlaySound(3);
-            D_00239830 = 0xA000;
-            func_001C2C08(0xA000);
+            gShopScreen = 0xA000;
+            ShopSetupText(0xA000);
         } else
             if (gFieldPad->press & 4) {
             if (sellGroup != 5)
                 if (gMenuItemListCounts[sellGroup] != 0) {
                 MsgPlaySound(2);
-                D_00239830 = 0xA210;
+                gShopScreen = 0xA210;
             } else {
                 MsgPlaySound(4);
             } else {
                 MsgPlaySound(3);
-                D_00239830 = 0xA000;
+                gShopScreen = 0xA000;
             }
-            func_001C2C08(D_00239830);
+            ShopSetupText(gShopScreen);
         } else {
             if (gFieldPad->press & 0x20) {
                 sellGroup++;
-                D_00238268 = 0;
+                gShopListTop = 0;
                 if (sellGroup >= 6) {
                     sellGroup = 0;
                 }
                 sellItem = 0;
-                func_001C3DC0(0, sellGroup);
+                ShopDrawItemNames(0, sellGroup);
             } else
                 if (gFieldPad->press & 0x10) {
                 sellGroup--;
-                D_00238268 = 0;
+                gShopListTop = 0;
                 if (sellGroup < 0) {
                     sellGroup = 5;
                 }
                 sellItem = 0;
-                func_001C3DC0(0, sellGroup);
+                ShopDrawItemNames(0, sellGroup);
             }
             if (gFieldPad->press & 0x30) {
                 MsgPlaySound(1);
@@ -408,16 +408,16 @@ void func_001C1790(void) {
         case 0xA210:
             if (gFieldPad->press & 2) {
             MsgPlaySound(3);
-            D_00239830 = 0xA200;
-            func_001C2C08(0xA200);
+            gShopScreen = 0xA200;
+            ShopSetupText(0xA200);
         } else
             if (gFieldPad->press & 4) {
-            if (func_001C57C0(gMenuItemLists[(sellGroup << 8) + sellItem], 1, 0) != (-1)) {
-                D_00239830 = 0xA220;
-                func_001C2C08(0xA220);
+            if (ShopSell(gMenuItemLists[(sellGroup << 8) + sellItem], 1, 0) != (-1)) {
+                gShopScreen = 0xA220;
+                ShopSetupText(0xA220);
                 MsgPlaySound(2);
-                func_001C3698(0x20);
-                func_001C3388(0x20);
+                ShopCardsPreset(0x20);
+                ShopWindowsPreset(0x20);
             } else {
                 MsgPlaySound(4);
             }
@@ -435,13 +435,13 @@ void func_001C1790(void) {
             if (sellItem >= gMenuItemListCounts[sellGroup]) {
             sellItem = gMenuItemListCounts[sellGroup] - 1;
         }
-            if (sellItem >= (D_00238268 + 6)) {
-            D_00238268++;
-            func_001C3DC0(D_00238268, sellGroup);
+            if (sellItem >= (gShopListTop + 6)) {
+            gShopListTop++;
+            ShopDrawItemNames(gShopListTop, sellGroup);
         }
-            if (sellItem < D_00238268) {
-            D_00238268--;
-            func_001C3DC0(D_00238268, sellGroup);
+            if (sellItem < gShopListTop) {
+            gShopListTop--;
+            ShopDrawItemNames(gShopListTop, sellGroup);
         }
             if (gFieldPad->press & 0x80) {
 sellItem += 6;
@@ -450,22 +450,22 @@ sellItem = 0;
 } else if (sellItem >= (gMenuItemListCounts[sellGroup] - 6)) {
 sellItem = gMenuItemListCounts[sellGroup] - 6;
 }
-            D_00238268 = sellItem;
-            func_001C3DC0(sellItem, sellGroup);
+            gShopListTop = sellItem;
+            ShopDrawItemNames(sellItem, sellGroup);
         }
             if (gFieldPad->press & 0x40) {
             sellItem -= 6;
             if (sellItem < 0) {
                 sellItem = 0;
             }
-            D_00238268 = sellItem;
-            func_001C3DC0(sellItem, sellGroup);
+            gShopListTop = sellItem;
+            ShopDrawItemNames(sellItem, sellGroup);
         }
             if (gFieldPad->press & 0xF0) {
-            if (sellItem != D_00246BC8.sellItem) {
+            if (sellItem != gShopCursor.sellItem) {
                 MsgPlaySound(1);
-                func_001A3FE0(gMenuItemLists[(sellGroup << 8) + sellItem], 9);
-                func_001A4190(gMenuItemLists[(sellGroup << 8) + sellItem], 0);
+                MenuDrawItemName(gMenuItemLists[(sellGroup << 8) + sellItem], 9);
+                MenuDrawItemDescription(gMenuItemLists[(sellGroup << 8) + sellItem], 0);
             } else {
                 MsgPlaySound(4);
             }
@@ -485,33 +485,33 @@ sellItem = gMenuItemListCounts[sellGroup] - 6;
                             }
                         }
                         while (gMenuItemListCounts[sellGroup] == 0);
-                        D_00239830 = 0xA200;
+                        gShopScreen = 0xA200;
                         sellItem = 0;
-                        func_001C2C08(0xA200);
-                        D_00238268 = 0;
-                        func_001C3DC0(0, sellGroup);
-                        func_001C3698(0x21);
-                        func_001C3388(0x21);
+                        ShopSetupText(0xA200);
+                        gShopListTop = 0;
+                        ShopDrawItemNames(0, sellGroup);
+                        ShopCardsPreset(0x21);
+                        ShopWindowsPreset(0x21);
                     }
                 } else {
-                    D_00239830 = 0xA210;
-                    func_001C3698(0x21);
+                    gShopScreen = 0xA210;
+                    ShopCardsPreset(0x21);
                     sellYes = 0;
-                    func_001C3388(0x21);
+                    ShopWindowsPreset(0x21);
                 }
             }
         } else
             if (gFieldPad->press & 4) {
             s32 r;
             if (sellYes == 0) {
-                r = func_001C57C0(gMenuItemLists[(sellGroup << 8) + sellItem], 0, 0);
+                r = ShopSell(gMenuItemLists[(sellGroup << 8) + sellItem], 0, 0);
             } else {
-                r = func_001C57C0(gMenuItemLists[(sellGroup << 8) + sellItem], 0, 1);
+                r = ShopSell(gMenuItemLists[(sellGroup << 8) + sellItem], 0, 1);
             }
             if (r != (-1)) {
-                func_0019FA00(D_00238970, gMenuTextTexList, 0xA, 0x100);
+                TextDrawSjisProportional(D_00238970, gMenuTextTexList, 0xA, 0x100);
                 asked = 1;
-                func_001C2A88();
+                ShopBuildSellLists();
                 MsgPlaySound(0xB);
             } else {
                 MsgPlaySound(4);
@@ -525,31 +525,31 @@ sellItem = gMenuItemListCounts[sellGroup] - 6;
                 }
                 sellItem = gMenuItemListCounts[sellGroup] - 1;
             }
-            if ((D_00238268 + 6) < sellItem) {
-                D_00238268++;
-                func_001C3DC0(D_00238268, sellGroup);
+            if ((gShopListTop + 6) < sellItem) {
+                gShopListTop++;
+                ShopDrawItemNames(gShopListTop, sellGroup);
             }
-            if (sellItem < D_00238268) {
-                D_00238268--;
-                func_001C3DC0(D_00238268, sellGroup);
+            if (sellItem < gShopListTop) {
+                gShopListTop--;
+                ShopDrawItemNames(gShopListTop, sellGroup);
             }
-            if (gMenuItemListCounts[sellGroup] < (D_00238268 + 6)) {
-                if (D_00238268 != 0) {
-                    D_00238268--;
+            if (gMenuItemListCounts[sellGroup] < (gShopListTop + 6)) {
+                if (gShopListTop != 0) {
+                    gShopListTop--;
                 }
-                func_001C3DC0(D_00238268, sellGroup);
+                ShopDrawItemNames(gShopListTop, sellGroup);
             }
-            func_001C3DC0(D_00238268, sellGroup);
-            func_001A3FE0(gMenuItemLists[(sellGroup << 8) + sellItem], 9);
-            func_001A4190(gMenuItemLists[(sellGroup << 8) + sellItem], 0);
+            ShopDrawItemNames(gShopListTop, sellGroup);
+            MenuDrawItemName(gMenuItemLists[(sellGroup << 8) + sellItem], 9);
+            MenuDrawItemDescription(gMenuItemLists[(sellGroup << 8) + sellItem], 0);
         } else
             if (gFieldPad->press & 2) {
             MsgPlaySound(3);
             sellYes = 0;
-            D_00239830 = 0xA210;
-            func_001C2C08(0xA210);
-            func_001C3698(0x21);
-            func_001C3388(0x21);
+            gShopScreen = 0xA210;
+            ShopSetupText(0xA210);
+            ShopCardsPreset(0x21);
+            ShopWindowsPreset(0x21);
         } else
             if (gFieldPad->press & 0x30) {
             MsgPlaySound(1);
@@ -557,13 +557,13 @@ sellItem = gMenuItemListCounts[sellGroup] - 6;
         }
             break;
     }
-    D_00246BC8.tab = tab;
-    D_00246BC8.asked = asked;
-    D_00246BC8.group = group;
-    D_00246BC8.item = item;
-    D_00246BC8.yes = yes;
-    D_00246BC8.who = who;
-    D_00246BC8.sellGroup = sellGroup;
-    D_00246BC8.sellItem = sellItem;
-    D_00246BC8.sellYes = sellYes;
+    gShopCursor.tab = tab;
+    gShopCursor.asked = asked;
+    gShopCursor.group = group;
+    gShopCursor.item = item;
+    gShopCursor.yes = yes;
+    gShopCursor.who = who;
+    gShopCursor.sellGroup = sellGroup;
+    gShopCursor.sellItem = sellItem;
+    gShopCursor.sellYes = sellYes;
 }

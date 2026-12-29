@@ -4,7 +4,7 @@ extern char D_003FC368[];
 extern void scePrintf(char *);
 extern char D_003FC378[];
 extern void __th_PolygonEntry(s32, s32, s32, s32, s32);
-extern void func_002581D8(s32, s32, s32, s32);
+extern void njDrawPrimitive2D(s32, s32, s32, s32);
 
 void njDrawPoint2D(void) {
     scePrintf(D_003FC368);
@@ -26,5 +26,5 @@ void njDrawPolygon2D(s32 a, s32 b, s32 c) {
         c |= 2;
         c &= 0x7FFFFFFF;
     }
-    func_002581D8(type, a, b, c);
+    njDrawPrimitive2D(type, a, b, c);
 }

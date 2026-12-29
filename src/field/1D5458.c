@@ -16,15 +16,15 @@ typedef struct {
 extern struct {
     s32 count;
 } *chrTenants;
-extern Obj001D5458 *func_001D5200(s32 index);
-extern void func_001F69B0(Cmd001D5458 *cmd);
+extern Obj001D5458 *ChrTenantGetChecked(s32 index);
+extern void FldMoveCmdFree(Cmd001D5458 *cmd);
 
-void func_001D5458(void) {
+void ChrTenantMoveCmdClearAll(void) {
     s32 n = chrTenants->count;
     s32 i;
 
     for (i = 0; i < n; i++) {
-        Obj001D5458 *o = func_001D5200(i);
+        Obj001D5458 *o = ChrTenantGetChecked(i);
         Cmd001D5458 *cmd;
 
         if (o == 0) {
@@ -39,7 +39,7 @@ void func_001D5458(void) {
             o->cmds = 0;
             do {
                 Cmd001D5458 *next = cmd->next;
-                func_001F69B0(cmd);
+                FldMoveCmdFree(cmd);
                 cmd = next;
             } while (cmd != 0);
         }

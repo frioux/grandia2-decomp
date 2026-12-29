@@ -1,26 +1,26 @@
 #include "common.h"
 
-extern s32 D_002E7194;
-extern s32 D_002E719C;
-extern f32 D_002E71A0;
-extern s32 D_002E71A4;
+extern s32 njCnkBlendMode;
+extern s32 njCnkMotion;
+extern f32 njCnkMotionFrame;
+extern s32 njCnkMotionNode;
 
-void func_0025CAE8(s32 value) {
-    D_002E7194 = value;
+void njSetCnkBlendMode(s32 value) {
+    njCnkBlendMode = value;
 }
 
-void func_0025CAF8(s32 arg0, f32 fparg0) {
-    D_002E719C = arg0;
-    D_002E71A0 = fparg0;
-    D_002E71A4 = 0;
+void njCnkStartMotion(s32 arg0, f32 fparg0) {
+    njCnkMotion = arg0;
+    njCnkMotionFrame = fparg0;
+    njCnkMotionNode = 0;
 }
 
-void func_0025CB18(s32 arg0, f32 fparg0) {
-    D_002E719C = arg0;
-    D_002E71A0 = fparg0;
-    D_002E71A4 = 0;
+void njSetCnkMotion(s32 arg0, f32 fparg0) {
+    njCnkMotion = arg0;
+    njCnkMotionFrame = fparg0;
+    njCnkMotionNode = 0;
 }
 
-void func_0025CB38(void) {
-    D_002E71A4 += 1;
+void njCnkNextMotionNode(void) {
+    njCnkMotionNode += 1;
 }

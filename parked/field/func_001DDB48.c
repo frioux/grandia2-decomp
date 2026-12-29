@@ -18,21 +18,21 @@ typedef struct EntryList {
     Entry items[1];
 } EntryList;
 
-extern EntryList *D_00238EE8;
+extern EntryList *gMapPolyList;
 extern u8 *gFieldWorkBuffer;
 extern s32 D_00239E84;
 extern s32 mapPolyHitFlags;
 
-void func_001DBCC0(VuVec4 *, VuVec4 *);
-void func_001DBC90(VuVec4 *, f32);
-void func_001DBBD0(VuVec4 *, VuVec4 *, VuVec4 *);
+void VecCopyColl(VuVec4 *, VuVec4 *);
+void VecScale3Coll(VuVec4 *, f32);
+void VecAddColl(VuVec4 *, VuVec4 *, VuVec4 *);
 s32 func_001DC7C0(VuVec4 *, f32);
 s32 MapPolyHitTest(VuVec4 *, VuVec4 *, f32, Entry *);
 f32 MapPolyHeightAt(VuVec4 *, Entry *);
 
 static inline void Take(EntryList *list) {
     list->count = 0;
-    D_00238EE8 = list;
+    gMapPolyList = list;
 }
 
 #define ABS(x) __builtin_fabsf(x)
@@ -50,25 +50,25 @@ s32 func_001DDB48(VuVec4 *pos, VuVec4 *v) {
         v->z = 0.0f - from.z;
         return 0;
     }
-    func_001DBCC0(&from, pos);
+    VecCopyColl(&from, pos);
     from.w = 0.0f;
-    func_001DBCC0(&half, v);
-    func_001DBC90(&half, 0.5f);
-    func_001DBBD0(&half, &half, pos);
+    VecCopyColl(&half, v);
+    VecScale3Coll(&half, 0.5f);
+    VecAddColl(&half, &half, pos);
     half.w = 0.0f;
-    func_001DBCC0(&to, pos);
-    func_001DBBD0(&to, &to, v);
+    VecCopyColl(&to, pos);
+    VecAddColl(&to, &to, v);
     to.w = 1.0f;
-    func_001DBCC0(&step, v);
+    VecCopyColl(&step, v);
     step.w = 0.0f;
-    D_00238EE8 = (EntryList *)(gFieldWorkBuffer + 0x4000);
-    *(volatile s32 *)D_00238EE8 = 0;
+    gMapPolyList = (EntryList *)(gFieldWorkBuffer + 0x4000);
+    *(volatile s32 *)gMapPolyList = 0;
     func_001DC7C0(&half, 100.0f);
     mapPolyHitFlags = 0;
     if (D_00239E84 & 1) {
-        n = D_00238EE8->count;
+        n = gMapPolyList->count;
         for (i = 0; i < n; i++) {
-            Entry *t = &D_00238EE8->items[i];
+            Entry *t = &gMapPolyList->items[i];
 
             if (MapPolyHitTest(&from, &step, 10.0f, t)) {
                 f32 h = MapPolyHeightAt(&to, t);

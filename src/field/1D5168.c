@@ -28,7 +28,7 @@ s32 ChrTenantGet(s32 arg0) {
     return (*((s32 *) (((u8 *) temp_v1) + 4))) + (arg0 * 0xBC);
 }
 
-s32 func_001D5200(s32 arg0) {
+s32 ChrTenantGetChecked(s32 arg0) {
     void *temp_v1;
     if ((arg0 < 0) || ((temp_v1 = chrTenants, (arg0 < (*((s32 *) (((u8 *) temp_v1) + 0)))) == 0))) {
         return 0;

@@ -47,9 +47,9 @@ typedef struct SndEmitter {
 
 SndEmitter *SndGetEmitter(s32);
 void SndSetEmitterCount(s32);
-SndModel *func_001D5200(s32);
+SndModel *ChrTenantGetChecked(s32);
 void *FldObjGet(s32);
-void func_002327A8(f32 *, s32, s32);
+void AnglesToVec(f32 *, s32, s32);
 
 /* Sets the map's sound sources up from its list of them. */
 void FldSndEmitterLoad(SndEmitterSrc *src, s32 n) {
@@ -84,7 +84,7 @@ void FldSndEmitterLoad(SndEmitterSrc *src, s32 n) {
             d->pos[0] = s->pos[0];
             d->pos[1] = s->pos[1];
             d->pos[2] = s->pos[2];
-            func_002327A8(b, (s32)((double)s->pos2[0] * 65536.0 / 360.0), (s32)((double)s->pos2[1] * 65536.0 / 360.0));
+            AnglesToVec(b, (s32)((double)s->pos2[0] * 65536.0 / 360.0), (s32)((double)s->pos2[1] * 65536.0 / 360.0));
             d->box[3] = s->pos2[2];
             break;
         }
@@ -103,7 +103,7 @@ void FldSndEmitterLoad(SndEmitterSrc *src, s32 n) {
             d->attach = FldObjGet(s->attachId);
             break;
         case 2:
-            d->attach = func_001D5200(s->attachId)->model;
+            d->attach = ChrTenantGetChecked(s->attachId)->model;
             break;
         }
         d->volume = 0xFF;

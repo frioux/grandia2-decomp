@@ -3,11 +3,11 @@
 extern u8 gParty[];
 extern s16 D_00239842;
 
-u8 *func_001CBB48(void) {
+u8 *PartyGetState(void) {
     return gParty;
 }
 
-s16 func_001CBB58(void) {
+s16 PartyGetCount(void) {
     return D_00239842;
 }
 

@@ -32,7 +32,7 @@ void func_0010D9C0(Walk0010D9C0 *walk, Node0010D9C0 *node) {
     Position0010D9C0 pos;
 
     (*(void (**)(void))njPushMatrixExSlot)();
-    (*(void (**)(s32, Node0010D9C0 *, s32))func_00257450Slot)(0, node, 0);
+    (*(void (**)(s32, Node0010D9C0 *, s32))njCnkMotionTransformXYZSlot)(0, node, 0);
     v = &walk->vertices[walk->next];
     while (walk->node == v->index && walk->next < walk->count) {
         pos = *(Position0010D9C0 *)v;

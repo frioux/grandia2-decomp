@@ -1,7 +1,7 @@
 #include "common.h"
 
 extern s32 FldObjGet(s16);
-extern s32 func_002346A8(s32, u32, s32);
+extern s32 ChrModelSwapTexture(s32, u32, s32);
 
 void func_001EFD50(void *arg0) {
     s32 temp_a0;
@@ -18,7 +18,7 @@ void func_001EFD50(void *arg0) {
     temp_a1 = (*(u32 *)((u8 *)(temp_s0) + 0x18));
     if ((u32) (*(u32 *)((u8 *)(temp_s0) + 0x10)) < temp_a1) {
         (*(s16 *)((u8 *)(temp_s0) + 0x1C)) = (s16) (*(u16 *)((u8 *)(temp_s0) + 2));
-        func_002346A8(temp_a0, temp_a1, temp_a1 - 1);
+        ChrModelSwapTexture(temp_a0, temp_a1, temp_a1 - 1);
         (*(s16 *)((u8 *)(arg0) + 0)) = 1;
         (*(u32 *)((u8 *)(temp_s0) + 0x18)) = (u32) ((*(u32 *)((u8 *)(temp_s0) + 0x18)) - 1);
         return;

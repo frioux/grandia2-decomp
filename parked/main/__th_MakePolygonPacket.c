@@ -4,19 +4,19 @@
 #pragma oldas
 s32 fptoui(f32);
 s32 func_0025FF88(s32, s32 *);
-s32 func_002610E8(s32 *, s32);
-s32 func_00264210(s32, s32, s32, s32);
-s32 func_00265C50();
+s32 vifDirectSend(s32 *, s32);
+s32 thTexBindFlags(s32, s32, s32, s32);
+s32 thFloatToFixed4();
 s32 th_alphablend(void *, void *, s32, void *);
-s32 func_00273E40(void *, s32 *, void *, s32);
+s32 thTexBind(void *, s32 *, void *, s32);
 s32 scePrintf(s32 *, s32, s32);
-extern s32 D_002E6B08;
-extern s32 D_002E7184;
-extern s32 D_002E7188;
+extern s32 njScreen;
+extern s32 njDisplayOffsetX;
+extern s32 njDisplayOffsetY;
 extern u32 njBlendSrcMode;
 extern s32 njBlendDstMode;
-extern s32 D_820F80;
-extern void *D_008459D4;
+extern s32 thPacketBuffer;
+extern void *thPacketTexId;
 extern s32 D_008459D8;
 
 void __th_MakePolygonPacket(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
@@ -84,8 +84,8 @@ void __th_MakePolygonPacket(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
         njBlendDstMode = temp_t1;
     }
     if (arg0 != ((void *) 0)) {
-        if (arg0 != D_008459D4) {
-            D_008459D4 = arg0;
+        if (arg0 != thPacketTexId) {
+            thPacketTexId = arg0;
             D_008459D8 = temp_s1;
             var_a2 = 0;
         } else
@@ -99,9 +99,9 @@ void __th_MakePolygonPacket(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
             D_008459D8 = temp_s1;
         }
         if (var_a2 != (-1)) {
-            func_00264210(temp_s3, temp_a3, var_a2, temp_a3);
+            thTexBindFlags(temp_s3, temp_a3, var_a2, temp_a3);
             var_v1 = 4;
-            if (func_00273E40(arg0, &D_820F80, sp, temp_s1) != 0) {
+            if (thTexBind(arg0, &thPacketBuffer, sp, temp_s1) != 0) {
                 goto block_20;
             }
         } else {
@@ -116,23 +116,23 @@ void __th_MakePolygonPacket(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
             var_v1 = 5;
             var_s4 = 1;
         }
-        temp_v1 = (sp0 * 0x10) + (&D_820F80);
+        temp_v1 = (sp0 * 0x10) + (&thPacketBuffer);
         *((s64 *) (((s8 *) temp_v1) + 0)) = (s64) (((arg3 & 0x1840) ? (var_v1 + 1) : (var_v1)) | (0x8000 << 0x2D));
         *((s64 *) (((s8 *) temp_v1) + 8)) = 0xE;
         *((s64 *) (((s8 *) temp_a1) + 8)) = 0x47;
-        temp_a1 = ((sp0 + 1) * 0x10) + (&D_820F80);
+        temp_a1 = ((sp0 + 1) * 0x10) + (&thPacketBuffer);
         *((s64 *) (((s8 *) temp_a1) + 0)) = 0x5000D;
         sp0 = temp_v0;
         temp_a2 = sp0 + 3;
-        temp_a3_2 = ((sp0 + 2) * 0x10) + (&D_820F80);
+        temp_a3_2 = ((sp0 + 2) * 0x10) + (&thPacketBuffer);
         *((s64 *) (((s8 *) temp_a3_2) + 0)) = 1;
         *((s64 *) (((s8 *) temp_a3_2) + 8)) = 0x1A;
         sp0 = temp_a2;
-        th_alphablend((temp_a2 * 0x10) + (&D_820F80), temp_a1, temp_a2, temp_a3_2);
+        th_alphablend((temp_a2 * 0x10) + (&thPacketBuffer), temp_a1, temp_a2, temp_a3_2);
         var_a0 = sp0;
         temp_v0 = var_a0 + 1;
         if (temp_s3 != 0) {
-            temp_v0_2 = (temp_v0 * 0x10) + (&D_820F80);
+            temp_v0_2 = (temp_v0 * 0x10) + (&thPacketBuffer);
             var_a0 += 2;
             *((s64 *) (((s8 *) temp_v0_2) + 8)) = 0x4A;
             var_s2 = 1;
@@ -141,21 +141,21 @@ void __th_MakePolygonPacket(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
         } else {
             var_s2 = 0;
         }
-        *((s64 *) (((s8 *) ((sp0 * 0x10) + (&D_820F80))) + 8)) = 0x4E;
-        temp_v0_3 = func_0025FF88(var_a0, &D_820F80) | ((var_s2 << 0x20) | 0x3A000000);
+        *((s64 *) (((s8 *) ((sp0 * 0x10) + (&thPacketBuffer))) + 8)) = 0x4E;
+        temp_v0_3 = func_0025FF88(var_a0, &thPacketBuffer) | ((var_s2 << 0x20) | 0x3A000000);
         temp_a3_3 = temp_t0 + 1;
-        temp_v1_2 = (temp_t0 * 0x10) + (&D_820F80);
+        temp_v1_2 = (temp_t0 * 0x10) + (&thPacketBuffer);
         sp0 = temp_a3_3;
         temp_t0 = sp0;
         *temp_v1_2 = temp_v0_3;
         if (arg3 & 0x40) {
-            temp_v0_4 = (temp_a3_3 * 0x10) + (&D_820F80);
+            temp_v0_4 = (temp_a3_3 * 0x10) + (&thPacketBuffer);
             *((s64 *) (((s8 *) temp_v0_4) + 8)) = 8;
             *((s64 *) (((s8 *) temp_v0_4) + 0)) = 0;
             sp0 = temp_t0 + 2;
         } else
             if (arg3 & 0x1800) {
-            temp_v1_3 = (temp_a3_3 * 0x10) + (&D_820F80);
+            temp_v1_3 = (temp_a3_3 * 0x10) + (&thPacketBuffer);
             *((s64 *) (((s8 *) temp_v1_3) + 0)) = (s64) ((((!(arg3 & 0x1000)) ? (0) : (1)) * 4) | ((!(arg3 & 0x800)) ? (0) : (1)));
             *((s64 *) (((s8 *) temp_v1_3) + 8)) = 8;
             sp0 = temp_t0 + 2;
@@ -174,7 +174,7 @@ void __th_MakePolygonPacket(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
             }
         }
         var_s3 = 0;
-        temp_v1_4 = (sp0 * 0x10) + (&D_820F80);
+        temp_v1_4 = (sp0 * 0x10) + (&thPacketBuffer);
         *((s64 *) (((s8 *) temp_v1_4) + 8)) = 0x512;
         *((s64 *) (((s8 *) temp_v1_4) + 0)) = (s64) (((arg2 | 0x8000) | (0xC000 << 0x2E)) | (((((sp4 * 0x10) | 8) | (var_a0_2 | (var_s4 << 6))) << 0x2F) | (0x8000 << 0x1F)));
         sp0 += 1;
@@ -197,7 +197,7 @@ void __th_MakePolygonPacket(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
                     var_f22 = *((f32 *) (((s8 *) temp_v0_6) + 8));
                     var_a1 = *((u32 *) (((s8 *) temp_v0_6) + 0xC));
                 }
-                temp_v0_7 = (sp0 * 0x10) + (&D_820F80);
+                temp_v0_7 = (sp0 * 0x10) + (&thPacketBuffer);
                 sp0 += 1;
                 *((f32 *) (((s8 *) temp_v0_7) + 0xC)) = 1.0f;
                 *((f32 *) (((s8 *) temp_v0_7) + 0)) = var_f2;
@@ -220,16 +220,16 @@ void __th_MakePolygonPacket(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
                     var_a2_2 = var_a1 >> 0x19;
                 }
                 var_s3 += 1;
-                temp_v0_8 = (sp0 * 0x10) + (&D_820F80);
+                temp_v0_8 = (sp0 * 0x10) + (&thPacketBuffer);
                 temp_v1_5 = sp0 + 1;
                 *((u32 *) (((s8 *) temp_v0_8) + 0xC)) = var_a2_2;
                 *((s32 *) (((s8 *) temp_v0_8) + 0)) = var_a3;
                 *((s32 *) (((s8 *) temp_v0_8) + 4)) = var_t0;
                 *((s32 *) (((s8 *) temp_v0_8) + 8)) = var_a0_3;
-                *((s32 *) (((s8 *) temp_s0) + 4)) = func_00265C50(var_f21 + (((((f32) D_002E7188) + 2048.0f) - 480.0f) + (*((f32 *) (((s8 *) (&D_002E6B08)) + 0x10)))));
+                *((s32 *) (((s8 *) temp_s0) + 4)) = thFloatToFixed4(var_f21 + (((((f32) njDisplayOffsetY) + 2048.0f) - 480.0f) + (*((f32 *) (((s8 *) (&njScreen)) + 0x10)))));
                 sp0 = temp_v1_5;
-                *((temp_v1_5 * 0x10) + (&D_820F80)) = func_00265C50((f32) var_a0_3, &D_820F80, var_a2_2, var_a3, var_f3 + (((((f32) D_002E7184) + 2048.0f) - 640.0f) + (*((f32 *) (((s8 *) (&D_002E6B08)) + 0xC)))));
-                temp_s0 = (sp0 * 0x10) + (&D_820F80);
+                *((temp_v1_5 * 0x10) + (&thPacketBuffer)) = thFloatToFixed4((f32) var_a0_3, &thPacketBuffer, var_a2_2, var_a3, var_f3 + (((((f32) njDisplayOffsetX) + 2048.0f) - 640.0f) + (*((f32 *) (((s8 *) (&njScreen)) + 0xC)))));
+                temp_s0 = (sp0 * 0x10) + (&thPacketBuffer);
                 temp_v0_9 = fptoui(var_f22);
                 *((s32 *) (((s8 *) temp_s0) + 0xC)) = 1;
                 *((s32 *) (((s8 *) temp_s0) + 8)) = temp_v0_9;
@@ -242,6 +242,6 @@ void __th_MakePolygonPacket(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
             loop_47:
             goto loop_47;
         }
-        func_002610E8(&D_820F80, sp0);
+        vifDirectSend(&thPacketBuffer, sp0);
     }
 }

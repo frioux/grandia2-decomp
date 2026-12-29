@@ -14,7 +14,7 @@ extern s32 mcScreenStep;
 extern McWork mcWork;
 
 /* Make the save directory, a step per call. */
-s32 func_002538F0(void) {
+s32 mcSaveMakeDir(void) {
     s32 state[2];
     s32 r;
     McWork *work = &mcWork;

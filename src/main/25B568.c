@@ -73,12 +73,12 @@ typedef struct  {
     E *list;
     u32 count;
 } L;
-extern s32 func_00272B68(u8 *, s32);
+extern s32 thTexRelease(u8 *, s32);
 
 s32 njReleaseTexture(L *l) {
     u32 i;
     for (i = 0; i < l->count; i++) {
-        func_00272B68(l->list[i].tex, 0);
+        thTexRelease(l->list[i].tex, 0);
     }
     return 1;
 }

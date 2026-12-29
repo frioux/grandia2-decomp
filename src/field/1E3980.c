@@ -2,12 +2,12 @@
 
 extern u8 *mapPathWork;
 extern u8 *mapSplineSecondDeriv[];
-extern u8 *D_00246F24;
-extern u8 *D_00246F28;
+extern u8 *mapSplineTriUpper;
+extern u8 *mapSplineTriDiag;
 extern u8 *mapSplineStepLengths;
 extern s32 *occTable;
 
-u8 *func_001E3980(u8 *base) {
+u8 *MapPathInit(u8 *base) {
     u8 *p = base + 0xFF30;
 
     mapSplineSecondDeriv[0] = p;
@@ -16,9 +16,9 @@ u8 *func_001E3980(u8 *base) {
     p += 0x54;
     mapSplineSecondDeriv[2] = p;
     p += 0x54;
-    D_00246F24 = p;
+    mapSplineTriUpper = p;
     p += 0x54;
-    D_00246F28 = p;
+    mapSplineTriDiag = p;
     p += 0x54;
     mapPathWork = base;
     mapSplineStepLengths = p;

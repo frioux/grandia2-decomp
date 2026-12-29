@@ -1,19 +1,29 @@
 #include "common.h"
 
-void func_0020B708(void *arg0, s32 arg1, s32 arg2) {
+typedef struct {
+    u8 pad0[0x32];
+    u16 unk32;
+} S20B708_arg0;
+
+void func_0020B708(S20B708_arg0 *arg0, s32 arg1, s32 arg2) {
     if (arg2 != 0) {
-        *((u16 *) (((u8 *) arg0) + 0x32)) = (u16) ((*((u16 *) (((u8 *) arg0) + 0x32))) | arg1);
+        arg0->unk32 = (u16) ((arg0->unk32) | arg1);
         return;
     }
-    *((u16 *) (((u8 *) arg0) + 0x32)) = (u16) ((*((u16 *) (((u8 *) arg0) + 0x32))) & (~arg1));
+    arg0->unk32 = (u16) ((arg0->unk32) & (~arg1));
 }
 
-void func_0020B730(void *arg0, s32 arg1, s32 arg2) {
+typedef struct {
+    u8 pad0[0x38];
+    u16 unk38;
+} S20B730_arg0;
+
+void func_0020B730(S20B730_arg0 *arg0, s32 arg1, s32 arg2) {
     if (arg2 != 0) {
-        *((u16 *) (((u8 *) arg0) + 0x38)) = (u16) ((*((u16 *) (((u8 *) arg0) + 0x38))) | arg1);
+        arg0->unk38 = (u16) ((arg0->unk38) | arg1);
         return;
     }
-    *((u16 *) (((u8 *) arg0) + 0x38)) = (u16) ((*((u16 *) (((u8 *) arg0) + 0x38))) & (~arg1));
+    arg0->unk38 = (u16) ((arg0->unk38) & (~arg1));
 }
 
 typedef struct {

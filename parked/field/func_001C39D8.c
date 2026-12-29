@@ -16,7 +16,7 @@ typedef struct {
     s32 stack;
 } ShopState;
 
-extern ShopState D_00246BC8;
+extern ShopState gShopCursor;
 extern s32 gMenuItemListCounts[5];
 
 typedef struct {
@@ -35,20 +35,20 @@ typedef struct {
 } MemberSlot;
 
 extern NJS_TEXANIM D_00242870;
-extern NJS_TEXANIM D_002410E0[];
-extern NJS_TEXLIST D_002397B8;
+extern NJS_TEXANIM gMenuDigitAnim[];
+extern NJS_TEXLIST msgFaceTexList;
 extern NJS_TEXLIST gMenuTexList;
-extern MemberSlot *D_00246BC0;
+extern MemberSlot *gShopCards;
 extern s32 gMenuMemberCount;
 extern s32 gMenuMembers[];
 extern volatile s32 gMenuFrame;
-extern s32 D_00239830;
+extern s32 gShopScreen;
 extern Chara *gMembers;
 extern s32 *gMenuItemLists;
-extern void func_001C3980(void);
-extern s32 func_001C8838(s32 member, s32 item);
-extern s32 func_001C8998(Chara *chara, s32 slot, s32 item, s32 arg3);
-extern void func_001C9288(Chara *chara, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
+extern void ShopCardsStep(void);
+extern s32 ItemCanMemberUse(s32 member, s32 item);
+extern s32 MemberEquip(Chara *chara, s32 slot, s32 item, s32 arg3);
+extern void MemberRecalcStats(Chara *chara, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 
 inline static s32 ItemIndex(s32 category, s32 selected) {
     return (category << 8) + selected;
@@ -59,11 +59,11 @@ inline static s32 OtherIndex(s32 selected, s32 category) {
 }
 extern s32 D_001019A0;
 
-void func_001C39D8(void) {
+void ShopDrawMemberCards(void) {
     NJS_SPRITE sprite;
     NJS_TEXANIM anim = D_00242870;
     Chara chara[2];
-    MemberSlot *slot = D_00246BC0;
+    MemberSlot *slot = gShopCards;
     s32 i;
     s32 k;
     s32 index;
@@ -74,33 +74,33 @@ void func_001C39D8(void) {
     sprite.sx = 1.0f;
     sprite.sy = 1.0f;
     sprite.p.z = 0.0f;
-    func_001C3980();
+    ShopCardsStep();
     for (i = 0; i < gMenuMemberCount; i++, slot++) {
         sprite.p.x = slot->x;
         member = gMenuMembers[i];
-        sprite.tlist = &D_002397B8;
+        sprite.tlist = &msgFaceTexList;
         sprite.p.y = slot->y;
         sprite.tanim = &anim;
         anim.texid = i;
         DrawSprite2D(&sprite, 0, -16.0f, 0x22);
-        if (D_00239830 & 0xFF) {
+        if (gShopScreen & 0xFF) {
             sprite.tlist = &gMenuTexList;
-            sprite.tanim = D_002410E0;
-            if ((D_00239830 & 0xF00) == 0x100) {
-                index = D_00246BC8.selected;
-                index += D_00246BC8.category << 8;
+            sprite.tanim = gMenuDigitAnim;
+            if ((gShopScreen & 0xF00) == 0x100) {
+                index = gShopCursor.selected;
+                index += gShopCursor.category << 8;
             } else {
-                index = D_00246BC8.sellSelected;
-                index += D_00246BC8.sellCategory << 8;
+                index = gShopCursor.sellSelected;
+                index += gShopCursor.sellCategory << 8;
             }
-            if (func_001C8838(member, gMenuItemLists[index]) != 0) {
+            if (ItemCanMemberUse(member, gMenuItemLists[index]) != 0) {
                 Chara *source = &gMembers[member];
                 ((s32 (*)(void *, void *, s32)) D_001019A0)(&chara[0], source, 0x6C);
                 ((s32 (*)(void *, void *, s32)) D_001019A0)(&chara[1], source, 0x6C);
-                func_001C9288(&chara[0], 0, 0, 0, 3);
-                func_001C9288(&chara[1], 0, 0, 0, 3);
-                func_001C8998(&chara[0], -1, 0, 3);
-                func_001C8998(&chara[1], -1, *((s16 *) (&gMenuItemLists[index])), 0);
+                MemberRecalcStats(&chara[0], 0, 0, 0, 3);
+                MemberRecalcStats(&chara[1], 0, 0, 0, 3);
+                MemberEquip(&chara[0], -1, 0, 3);
+                MemberEquip(&chara[1], -1, *((s16 *) (&gMenuItemLists[index])), 0);
                 for (k = 0; k < 4; k++) {
                     switch (k) {
                         case 0:

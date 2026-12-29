@@ -43,15 +43,15 @@ typedef struct OccMot {
 
 MotModel *FldObjGet(s16);
 MotChr *ChrTenantGet(s16);
-MotChr *func_0020D248(s16);
-MotChr *func_001CEE38(s16);
+MotChr *PartyGetMemberById(s16);
+MotChr *PartyMemberGet(s16);
 void OccEnd(OccEntry *);
-void func_001E7620(MotModel *, s32);
-void func_001E7800(MotModel *, s32, s32);
+void ChrObjSetMotionNumberOccOp(MotModel *, s32);
+void ChrObjSetFlagsOccOp(MotModel *, s32, s32);
 f32 ChrMotGetLastFrame(MotModel *);
-void func_001E7630(MotModel *, f32);
+void ChrObjSetMotionFrameOccOp(MotModel *, f32);
 
-void func_001EC578(OccEntry *o) {
+void OccMotionForwardStart(OccEntry *o) {
     OccMot *s = (OccMot *)((u8 *)(o) + 0x20);
     MotModel *m;
     MotChr *e;
@@ -79,9 +79,9 @@ void func_001EC578(OccEntry *o) {
     case 2:
     case 3:
         if (s->target == 2) {
-            e = func_0020D248(s->id);
+            e = PartyGetMemberById(s->id);
         } else {
-            e = func_001CEE38(s->id);
+            e = PartyMemberGet(s->id);
         }
         if (e == 0) {
             OccEnd(o);
@@ -102,26 +102,26 @@ void func_001EC578(OccEntry *o) {
             } else {
                 n = s->mot;
             }
-            func_001E7620(m, n);
+            ChrObjSetMotionNumberOccOp(m, n);
         }
-        func_001E7800(m, 0x400, 1);
-        func_001E7800(m, 0x1000, 1);
+        ChrObjSetFlagsOccOp(m, 0x400, 1);
+        ChrObjSetFlagsOccOp(m, 0x1000, 1);
         if (o->flags & 0x100) {
-            func_001E7800(m, 0x200, 1);
-            func_001E7800(m, 0x800, 0);
+            ChrObjSetFlagsOccOp(m, 0x200, 1);
+            ChrObjSetFlagsOccOp(m, 0x800, 0);
         } else {
-            func_001E7800(m, 0x200, 0);
-            func_001E7800(m, 0x800, 1);
+            ChrObjSetFlagsOccOp(m, 0x200, 0);
+            ChrObjSetFlagsOccOp(m, 0x800, 1);
         }
         s->length = ChrMotGetLastFrame(m);
         if (o->flags & 0x200) {
             s->frame = s->length;
-            func_001E7800(m, 0x200, 1);
-            func_001E7800(m, 0x800, 0);
+            ChrObjSetFlagsOccOp(m, 0x200, 1);
+            ChrObjSetFlagsOccOp(m, 0x800, 0);
         } else {
             s->frame = 0;
         }
-        func_001E7630(m, s->frame);
+        ChrObjSetMotionFrameOccOp(m, s->frame);
         if (s->loops != 0) {
             o->timer = (s->length + 1.0f) * s->loops - 1.0f;
         } else {
@@ -136,23 +136,23 @@ void func_001EC578(OccEntry *o) {
             } else {
                 n = s->mot;
             }
-            func_001E7620(m, n);
+            ChrObjSetMotionNumberOccOp(m, n);
         }
-        func_001E7800(m, 0xC00, 1);
-        func_001E7800(m, 0x1000, 0);
+        ChrObjSetFlagsOccOp(m, 0xC00, 1);
+        ChrObjSetFlagsOccOp(m, 0x1000, 0);
         if (o->flags & 0x100) {
-            func_001E7800(m, 0x200, 1);
+            ChrObjSetFlagsOccOp(m, 0x200, 1);
         } else {
-            func_001E7800(m, 0x200, 0);
+            ChrObjSetFlagsOccOp(m, 0x200, 0);
         }
         s->length = ChrMotGetLastFrame(m);
         if (o->flags & 0x200) {
             s->frame = s->length;
-            func_001E7800(m, 0x200, 1);
+            ChrObjSetFlagsOccOp(m, 0x200, 1);
         } else {
             s->frame = 0;
         }
-        func_001E7630(m, s->frame);
+        ChrObjSetMotionFrameOccOp(m, s->frame);
         s->model = m;
         s->loop = 1;
         o->timer = 1;

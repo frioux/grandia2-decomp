@@ -12,7 +12,7 @@ typedef struct {
     State *state;
 } Decoder;
 
-void func_00288318(Decoder *d, s32 a, s32 b, s32 c) {
+void sceMpegSetDecodeMode(Decoder *d, s32 a, s32 b, s32 c) {
     State *state = d->state;
 
     state->unk94 = a;

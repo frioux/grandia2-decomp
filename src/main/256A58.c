@@ -1,9 +1,9 @@
 #include "common.h"
 
-extern u32 movCurrentMovie;
-extern void func_00256500(void);
+extern u32 movPlayerStatus;
+extern void movResetColors(void);
 
-void func_00256A58(void) {
-    movCurrentMovie = 0xFFFFFFFF;
-    func_00256500();
+void movReset(void) {
+    movPlayerStatus = 0xFFFFFFFF;
+    movResetColors();
 }

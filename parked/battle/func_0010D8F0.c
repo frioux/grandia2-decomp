@@ -60,7 +60,7 @@ void func_0010D8F0(Unit0010D8F0 *unit, s32 arg1, s32 arg2) {
     unit->object->ry = unit->ry;
     (*((void (**)(void)) njPushMatrixExSlot))();
     njUnitMatrix(0);
-    (*((void (**)(f32, s32)) func_0025CB18Slot))(unit->frame, unit->motion);
+    (*((void (**)(f32, s32)) njSetCnkMotionSlot))(unit->frame, unit->motion);
     object = unit->object;
     arg2++;
     arg2--;

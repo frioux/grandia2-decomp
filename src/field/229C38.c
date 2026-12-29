@@ -21,7 +21,7 @@ typedef struct  {
 extern S23B2D8 D_0023B2D8[];
 extern S229Vert *gFieldWorkBuffer;
 
-void func_00229C38(S229C38 *obj) {
+void WipeDrawSlide(S229C38 *obj) {
     S229Vert *p;
     f32 amount = obj->value;
     f32 width = amount * 20.0f;

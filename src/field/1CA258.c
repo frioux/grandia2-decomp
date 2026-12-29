@@ -1,6 +1,6 @@
 #include "common.h"
 
-void func_001CA258(void *arg0, void *arg1) {
+void LightSetDirectionParty(void *arg0, void *arg1) {
     void **new_var;
     u8 *new_var2;
     int temp_new;

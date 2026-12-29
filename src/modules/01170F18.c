@@ -267,7 +267,7 @@ void func_01170F18(s32 a0)
       u8 pad[0x5c];
       f32 v;
     } *) v4)->v * 1e+02f);
-    func_00258FA0((u8 *) (&v20), 2, 0x80000062);
+    njDrawTriangle3D((u8 *) (&v20), 2, 0x80000062);
     func_0010B058((u8 *) (&v20));
   }
   njColorBlendingMode(0, 8);

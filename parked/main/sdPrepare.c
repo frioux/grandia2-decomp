@@ -1,7 +1,7 @@
 /* PARKED: score 1440, 1456 bytes against the disc's 1424; most differences are
  * register choice. Seen earlier and worth checking: store order after command
  * 0x208, the order of the marked/sample cases tail, the busy test of the disc
- * read (bnez form), and the uncached pointers built from D_003F4F90. */
+ * read (bnez form), and the uncached pointers built from sndBankHdrIds. */
 #include "common.h"
 /* G: 8 */
 
@@ -85,9 +85,9 @@ typedef struct  {
     s8 bank[16];
 } SdIopStatus;
 extern SdStreamChannel sndStrmSlots[];
-extern s8 D_003F4E98[16];
-extern u8 D_003F4F80[];
-extern u32 D_003F4F90[];
+extern s8 sndBankLoaded[16];
+extern u8 sndBankHdr[];
+extern u32 sndBankHdrIds[];
 extern char D_003FE970[];
 extern char D_003FE980[];
 extern char D_003FE9A0[];
@@ -101,12 +101,12 @@ extern s32 fsTransfer(s32, void *, s32);
 extern void fsStartTransfer();
 extern s32 fsAvailable(s32, s32);
 extern s32 fsTransferDone(void);
-extern void func_00279E00(void);
+extern void iopBusyWait(void);
 extern s32 sdFindStream(s32 channel);
 extern s32 sdRelease(SdHandle *h);
 extern s32 sdFindStz(s32 channel, s32 key, s32 *sectors);
 extern void printf(char *, ...);
-extern s32 func_0029C9D0(void *, void *, s32);
+extern s32 strncmp(void *, void *, s32);
 extern void scePrintf(char *, ...);
 
 s32 sdPrepare(SdPrepareRequest *request) {
@@ -184,10 +184,10 @@ s32 sdPrepare(SdPrepareRequest *request) {
             if (!((request->sectors >= 8) ? (count < 8) : (count < 2))) {
                 break;
             }
-            func_00279E00();
+            iopBusyWait();
             iopUpdate();
         }
-            fsStartTransfer(request->sector, D_003F4F80);
+            fsStartTransfer(request->sector, sndBankHdr);
             do {
         }
         while (0);
@@ -197,22 +197,22 @@ s32 sdPrepare(SdPrepareRequest *request) {
         }
         while (fsTransferDone() != 1);
             sndStrmFetchSlot = -0x10;
-            if (fsTransfer(request->sector, D_003F4F80, 1) <= 0) {
+            if (fsTransfer(request->sector, sndBankHdr, 1) <= 0) {
             return -0xA;
         }
-            header = (SdBankHeader *) (((u32) D_003F4F80) | 0x20000000);
+            header = (SdBankHeader *) (((u32) sndBankHdr) | 0x20000000);
             sound = &sdSoundTable[header->sound];
             do {
         }
         while (0);
             request->sound = header->sound;
             for (i = 0x10; i < 0x1000; i += 0x10) {
-            if (func_0029C9D0(&D_003F4F80[i], D_004018D8, 4) == 0) {
+            if (strncmp(&sndBankHdr[i], D_004018D8, 4) == 0) {
                 goto marked;
             }
         }
             bank = sound->bank & 0xF;
-            D_003F4E98[bank] = 0;
+            sndBankLoaded[bank] = 0;
             s = sdSoundTable;
             while (1) {
             if (((s->type & 0x7F) == 5) && ((s->bank & 0xF) == bank)) {
@@ -229,11 +229,11 @@ s32 sdPrepare(SdPrepareRequest *request) {
         }
             i = 0;
             iopCommand(0x20A, request->sector, bank, request->sectors);
-            list = (u32 *) (((u32) D_003F4F90) | 0x20000000);
-            sample = (SdBankSample *) (((u32) (&D_003F4F90[0x7F0 / 4])) | 0x20000000);
+            list = (u32 *) (((u32) sndBankHdrIds) | 0x20000000);
+            sample = (SdBankSample *) (((u32) (&sndBankHdrIds[0x7F0 / 4])) | 0x20000000);
             do {
             if ((*list) >= 7001) {
-                scePrintf(D_003FE9A0, *list, ((SdBankHeader *) (((u32) (&D_003F4F90[-4])) | 0x20000000))->sound);
+                scePrintf(D_003FE9A0, *list, ((SdBankHeader *) (((u32) (&sndBankHdrIds[-4])) | 0x20000000))->sound);
             } else {
                 sdSoundTable[*list].type |= ~0x7F;
                 value = sample->duration;
@@ -251,10 +251,10 @@ s32 sdPrepare(SdPrepareRequest *request) {
             sample++;
         }
         while (i < header->count);
-            D_003F4E98[bank] = 1;
+            sndBankLoaded[bank] = 1;
             if (sndIopStatus->bank[bank] != 2) {
             do {
-                func_00279E00();
+                iopBusyWait();
                 iopUpdate();
             }
             while (sndIopStatus->bank[bank] != 2);

@@ -8,7 +8,7 @@ extern f32 D_00239E08;
 extern f32 D_0023722C;
 
 s32 SndLimitGet(s32 type);
-void func_00207828(s32 code, char *note);
+void NoteLogAdd(s32 code, char *note);
 void MtxTransformFull(f32 *out, f32 *in);
 
 #define sdPlayAtRequest ((s32 (*)(void *))*(s32 *)sdPlayAt_3Slot)
@@ -36,7 +36,7 @@ s32 SndPlayAt(s32 handle, s32 sound, f32 *position) {
         bad++;
     }
     if (bad) {
-        func_00207828(0x70002, D_0023FFE0);
+        NoteLogAdd(0x70002, D_0023FFE0);
         return -1;
     }
     {
@@ -63,7 +63,7 @@ s32 SndPlayAt(s32 handle, s32 sound, f32 *position) {
     if (error == -8) {
         return 0;
     }
-    func_00207828(0x70002, 0);
+    NoteLogAdd(0x70002, 0);
     return error;
 }
 

@@ -78,7 +78,7 @@ typedef struct  {
     s32 sellSelected;
     s32 stack;
 } ShopState;
-extern ShopState D_00246BC8;
+extern ShopState gShopCursor;
 extern s32 gMenuItemListCounts[5];
 
 typedef struct  {
@@ -96,7 +96,7 @@ typedef struct  {
     s32 suffix;
 } Number;
 extern NJS_TEXANIM D_00238370[];
-extern NJS_TEXANIM D_002410E0[];
+extern NJS_TEXANIM gMenuDigitAnim[];
 extern NJS_TEXLIST gMenuTexList;
 extern NJS_TEXLIST gMenuTextTexList;
 extern MovingWindow *gMovingWindows;
@@ -104,28 +104,28 @@ extern s32 gMenuMemberCount;
 extern s32 gMenuMembers[];
 extern Chara *gMembers;
 extern s32 *gMenuItemLists;
-extern void func_001BBC70(NJS_TEXANIM *tanim, s32 n, f32 x, f32 y);
-extern void func_001BBCC8(NJS_TEXANIM *tanim, s32 n, f32 x, f32 y);
-extern void func_001BBF78(s32 width, s32 height, f32 x, f32 y);
-extern void func_001BE7E0(s32 value, f32 pri, NJS_SPRITE *sprite, s32 arg2, u8 digits);
-extern void func_001BE838(NJS_SPRITE *sprite, Number *number);
-extern void func_001C39D8(void);
-extern void func_001C3E78(void);
-extern void func_001C4298(s32 multiple);
-extern void func_001C43D8(void);
-extern s32 func_001C8838(s32 member, s32 item);
-extern s32 func_001C8998(Chara *chara, s32 slot, s32 item, s32 arg3);
-extern void func_001C9288(Chara *chara, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
+extern void MenuDrawTextCell(NJS_TEXANIM *tanim, s32 n, f32 x, f32 y);
+extern void MenuDrawCell(NJS_TEXANIM *tanim, s32 n, f32 x, f32 y);
+extern void MenuDrawRainbowCursor(s32 width, s32 height, f32 x, f32 y);
+extern void MenuDrawNumber(s32 value, f32 pri, NJS_SPRITE *sprite, s32 arg2, u8 digits);
+extern void MenuDrawNumberEx(NJS_SPRITE *sprite, Number *number);
+extern void ShopDrawMemberCards(void);
+extern void ShopDrawTotals(void);
+extern void ShopDrawConfirm(s32 multiple);
+extern void ShopDrawPriceLine(void);
+extern s32 ItemCanMemberUse(s32 member, s32 item);
+extern s32 MemberEquip(Chara *chara, s32 slot, s32 item, s32 arg3);
+extern void MemberRecalcStats(Chara *chara, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 
-void func_001C4DA8(void) {
+void ShopDrawBuyEquipPage(void) {
     NJS_SPRITE sprite;
     Chara chara[2];
     Number number;
     MovingWindow *window = gMovingWindows;
-    s32 category = D_00246BC8.category;
-    s32 selected = D_00246BC8.selected;
-    s32 multiple = D_00246BC8.multiple;
-    s32 unk1C = D_00246BC8.unk1C;
+    s32 category = gShopCursor.category;
+    s32 selected = gShopCursor.selected;
+    s32 multiple = gShopCursor.multiple;
+    s32 unk1C = gShopCursor.unk1C;
     s32 i;
     s32 k;
     s32 member;
@@ -136,12 +136,12 @@ void func_001C4DA8(void) {
     sprite.sx = 1.0f;
     sprite.sy = 1.0f;
     sprite.p.z = 0.0f;
-    func_001C3E78();
-    func_001C43D8();
-    func_001C4298(multiple);
-    func_001BBC70(D_00238370, 11, window[4].window.x + 24.0f, window[4].window.y + 120.0f);
-    func_001BBC70(D_00238370, 13, window[4].window.x + 384.0f, window[4].window.y + 120.0f);
-    func_001BBCC8(D_002410E0, 32, window[4].window.x + 408.0f, window[4].window.y + 120.0f);
+    ShopDrawTotals();
+    ShopDrawPriceLine();
+    ShopDrawConfirm(multiple);
+    MenuDrawTextCell(D_00238370, 11, window[4].window.x + 24.0f, window[4].window.y + 120.0f);
+    MenuDrawTextCell(D_00238370, 13, window[4].window.x + 384.0f, window[4].window.y + 120.0f);
+    MenuDrawCell(gMenuDigitAnim, 32, window[4].window.x + 408.0f, window[4].window.y + 120.0f);
     D_00238370[6].texid = 15;
     for (i = 0; i < 4; i++) {
         sprite.p.x = window[4].window.x;
@@ -152,35 +152,35 @@ void func_001C4DA8(void) {
     for (i = 0; i < gMenuMemberCount; i++) {
         member = gMenuMembers[i];
         k = 0;
-        if (func_001C8838(member, gMenuItemLists[(category << 8) + selected]) != 0) {
+        if (ItemCanMemberUse(member, gMenuItemLists[(category << 8) + selected]) != 0) {
             Chara *source = &gMembers[member];
             ((s32 (*)(void *, void *, s32)) (*((s32 *) 0x1019A0)))(&chara[0], source, 0x6C);
             ((s32 (*)(void *, void *, s32)) (*((s32 *) 0x1019A0)))(&chara[1], source, 0x6C);
-            func_001C9288(&chara[0], 0, 0, 0, 3);
-            func_001C9288(&chara[1], 0, 0, 0, 3);
-            func_001C8998(&chara[0], -1, 0, 3);
-            func_001C8998(&chara[1], -1, *((s16 *) (&gMenuItemLists[(category << 8) + selected])), 0);
+            MemberRecalcStats(&chara[0], 0, 0, 0, 3);
+            MemberRecalcStats(&chara[1], 0, 0, 0, 3);
+            MemberEquip(&chara[0], -1, 0, 3);
+            MemberEquip(&chara[1], -1, *((s16 *) (&gMenuItemLists[(category << 8) + selected])), 0);
             number.padding = 1;
             number.pri = -16.0f;
             number.digits = 3;
             number.wide = 0;
             for (; k < 4; k++) {
                 sprite.tlist = &gMenuTexList;
-                sprite.tanim = D_002410E0;
+                sprite.tanim = gMenuDigitAnim;
                 sprite.p.x = (window[4].window.x + 120.0f) + (i * 120);
                 sprite.p.y = (window[4].window.y + (k * 24)) + 4.0f;
                 switch (k) {
                     case 0:
-                        func_001BE7E0(chara[0].stats[0], -16.0f, &sprite, 1, 3);
+                        MenuDrawNumber(chara[0].stats[0], -16.0f, &sprite, 1, 3);
                         break;
                     case 1:
-                        func_001BE7E0(chara[0].stats[1], -16.0f, &sprite, 1, 3);
+                        MenuDrawNumber(chara[0].stats[1], -16.0f, &sprite, 1, 3);
                         break;
                     case 2:
-                        func_001BE7E0(chara[0].stats[2], -16.0f, &sprite, 1, 3);
+                        MenuDrawNumber(chara[0].stats[2], -16.0f, &sprite, 1, 3);
                         break;
                     case 3:
-                        func_001BE7E0(chara[0].stats[3], -16.0f, &sprite, 1, 3);
+                        MenuDrawNumber(chara[0].stats[3], -16.0f, &sprite, 1, 3);
                         break;
                 }
                 sprite.p.x = ((window[4].window.x + 120.0f) + (i * 120)) + 36.0f;
@@ -215,11 +215,11 @@ void func_001C4DA8(void) {
                         if (change < 0) {
                         number.color = 2;
                     }
-                    func_001BE838(&sprite, &number);
+                    MenuDrawNumberEx(&sprite, &number);
                 }
             }
         }
     }
-    func_001BBF78(104, 104, ((window[2].window.x + 120.0f) + (unk1C * 120)) - 4.0f, (window[2].window.y + 72.0f) - 4.0f);
-    func_001C39D8();
+    MenuDrawRainbowCursor(104, 104, ((window[2].window.x + 120.0f) + (unk1C * 120)) - 4.0f, (window[2].window.y + 72.0f) - 4.0f);
+    ShopDrawMemberCards();
 }

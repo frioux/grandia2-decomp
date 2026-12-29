@@ -1,7 +1,7 @@
 #include "common.h"
 
 extern void func_00200348(s32, s32, s32, s32);
-extern void func_002093F8(s32 *);
+extern void MdlPoolSelect(s32 *);
 extern s32 D_00239500;
 extern s32 D_00239508;
 extern s32 D_00239524;
@@ -22,13 +22,13 @@ void func_002002A0(s32 arg0) {
     D_00239524 = arg0;
     if (temp_s1 != 0) {
         temp_s0 = D_0023958C;
-        func_002093F8(&D_0023A1A8);
+        MdlPoolSelect(&D_0023A1A8);
         func_00200348(arg0, temp_s1, temp_s0, 1);
     }
     temp_s1_2 = (temp_s1 = D_00239508);
     if (temp_s1_2 != 0) {
         temp_s0_2 = D_00239594;
-        func_002093F8(&D_00239ED8);
+        MdlPoolSelect(&D_00239ED8);
         func_00200348(arg0, temp_s1_2, temp_s0_2, 0);
     }
 }

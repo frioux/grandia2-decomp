@@ -5,13 +5,13 @@ typedef struct  {
     void *unk4;
     s32 unk8;
 } E;
-extern E D_00DBBEA0[];
-extern u32 mapModelCount;
+extern E thTexBuffers[];
+extern u32 thTexBufferCount;
 extern s32 memFree(void *);
 
-void MapModelAttachEffects(void) {
+void thTexBufferFreeAll(void) {
     u32 i;
-    for (i = 0; i < mapModelCount; i++) {
-        memFree(D_00DBBEA0[i].unk4);
+    for (i = 0; i < thTexBufferCount; i++) {
+        memFree(thTexBuffers[i].unk4);
     }
 }

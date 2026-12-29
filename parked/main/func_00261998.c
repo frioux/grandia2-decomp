@@ -1,23 +1,23 @@
 /* score 48237: a compiling draft from the disc's code, not yet worked on. */
 #include "common.h"
 
-s32 func_00261760(f32 *, s32, s16, s32);
-s32 func_002617E8(u32);
-s32 func_00267AC0(s64 *, s32, s64, s64);
+s32 njCnkShapeGetVertex(f32 *, s32, s16, s32);
+s32 njCnkWrapTexCoord(u32);
+s32 thTransformVertexNormal(s64 *, s32, s64, s64);
 s32 vtxpool_list(s32, s32, void **, s32);
 s32 scePrintf();
-extern s32 D_002E6C0C;
+extern s32 njVertexBuffer;
 extern s32 njBlendSrcMode;
 extern s32 njBlendDstMode;
 extern s32 D_002E71B4;
-extern u8 D_002E8468;
-extern u8 D_002E846C;
+extern u8 njTexClamp;
+extern u8 njTexFlip;
 extern s32 sysHeapNodes;
-extern s32 D_00845994[];
-extern s32 D_0084599C[];
-extern s32 D_00845998[];
-extern s32 D_008459D4[];
-extern void *D_00BB8AFC[];
+extern s32 njCnkDiffuseColor[];
+extern s32 njCnkSpecularColor[];
+extern s32 njCnkAmbientColor[];
+extern s32 thPacketTexId[];
+extern void *thCurrentModelCache[];
 extern s32 D_00BB8B04[];
 
 void func_00261998(void *arg0, u32 arg1, s16 *arg2, s32 arg3, f32 fparg0) {
@@ -186,19 +186,19 @@ void func_00261998(void *arg0, u32 arg1, s16 *arg2, s32 arg3, f32 fparg0) {
     var_f21 = saved_reg_f21;
     var_f22 = saved_reg_f22;
     sp70 = arg0;
-    sp78 = D_002E6C0C;
-    *((s32 *) (((s8 *) sp70) + 0)) = (s32) D_00845994[0];
-    *((s32 *) (((s8 *) sp70) + 8)) = (s32) D_0084599C[0];
-    *((s32 *) (((s8 *) sp70) + 4)) = (s32) D_00845998[0];
-    *((s32 *) (((s8 *) sp70) + 0x10)) = (s32) D_008459D4[0];
+    sp78 = njVertexBuffer;
+    *((s32 *) (((s8 *) sp70) + 0)) = (s32) njCnkDiffuseColor[0];
+    *((s32 *) (((s8 *) sp70) + 8)) = (s32) njCnkSpecularColor[0];
+    *((s32 *) (((s8 *) sp70) + 4)) = (s32) njCnkAmbientColor[0];
+    *((s32 *) (((s8 *) sp70) + 0x10)) = (s32) thPacketTexId[0];
     *((s32 *) (((s8 *) sp70) + 0x1C)) = (s32) ((njBlendSrcMode * 0x10) | njBlendDstMode);
     sp80 = arg1 & 0x2FFF;
     var_s4 = arg2;
     var_a2 = (void **) 4;
     sp7C = arg1 >> 0xE;
     sp74 = arg3;
-    *((u8 *) (((s8 *) sp70) + 0x16)) = (u8) D_002E8468;
-    *((u8 *) (((s8 *) sp70) + 0x17)) = (u8) D_002E846C;
+    *((u8 *) (((s8 *) sp70) + 0x16)) = (u8) njTexClamp;
+    *((u8 *) (((s8 *) sp70) + 0x17)) = (u8) njTexFlip;
     temp_v1 = *((s32 *) (((s8 *) (sp78 + ((*((s16 *) (((s8 *) var_s4) + 2))) << 6))) + 0x3C));
     *((s32 *) (((s8 *) sp70) + 0x28)) = 4;
     *((s32 *) (((s8 *) sp70) + 0x20)) = temp_v1;
@@ -209,7 +209,7 @@ void func_00261998(void *arg0, u32 arg1, s16 *arg2, s32 arg3, f32 fparg0) {
     if (fparg0 != 1.0f) {
         var_a2 = (void **) 0xBC0000;
         var_a3 = sp80;
-        if (!((*((s32 *) (((s8 *) D_00BB8AFC[0]) + 0xC))) & 0x100)) {
+        if (!((*((s32 *) (((s8 *) thCurrentModelCache[0]) + 0xC))) & 0x100)) {
             var_a3 = (s32) sp70;
             if ((*((s32 *) (((s8 *) var_a3) + 0x20))) != 0xC) {
                 var_a3 = sp80;
@@ -331,7 +331,7 @@ void func_00261998(void *arg0, u32 arg1, s16 *arg2, s32 arg3, f32 fparg0) {
                     *((f32 *) (((s8 *) var_s1) + 0x24)) = (f32) (*((f32 *) (((s8 *) temp_s2) + 0x28)));
                     *((f32 *) (((s8 *) var_s1) + 0x28)) = (f32) (*((f32 *) (((s8 *) temp_s2) + 0x2C)));
                     *((f32 *) (((s8 *) var_s1) + 0x2C)) = (f32) (*((f32 *) (((s8 *) temp_s2) + 0x20)));
-                    if ((*((s32 *) (((s8 *) D_00BB8AFC[0]) + 0xC))) & 0x100) {
+                    if ((*((s32 *) (((s8 *) thCurrentModelCache[0]) + 0xC))) & 0x100) {
                         var_s3_2 += 1;
                         if (fparg0 != 1.0f) {
                             var_s2_5 = var_s1 + 0x30;
@@ -363,7 +363,7 @@ void func_00261998(void *arg0, u32 arg1, s16 *arg2, s32 arg3, f32 fparg0) {
                                         var_s3_2 += 1;
                                         var_s2_5 = var_s0 + 0x30;
                                         loop_134:
-                                        temp_v0_5 = func_002617E8((u32) var_s0);
+                                        temp_v0_5 = njCnkWrapTexCoord((u32) var_s0);
                                         var_s0 -= 0x30;
                                         if (((u32) var_s6) < ((u32) var_s0)) {
                                             if (temp_v0_5 == 0) {
@@ -380,7 +380,7 @@ void func_00261998(void *arg0, u32 arg1, s16 *arg2, s32 arg3, f32 fparg0) {
                                         var_s3_2 += 1;
                                         var_s2_5 = var_s0_2 + 0x30;
                                         loop_139:
-                                        temp_v0_6 = func_002617E8((u32) var_s0_2);
+                                        temp_v0_6 = njCnkWrapTexCoord((u32) var_s0_2);
                                         var_s0_2 -= 0x30;
                                         if (((u32) var_s6) < ((u32) var_s0_2)) {
                                             if (temp_v0_6 == 0) {
@@ -615,7 +615,7 @@ void func_00261998(void *arg0, u32 arg1, s16 *arg2, s32 arg3, f32 fparg0) {
                                 loop_124:
                                 spA0 = var_a2_2;
                                 var_s0_3 -= 0x30;
-                                temp_v1_3 = func_002617E8((u32) var_a0_3);
+                                temp_v1_3 = njCnkWrapTexCoord((u32) var_a0_3);
                                 if (((u32) var_s6) < ((u32) var_s0_3)) {
                                     var_a0_3 = var_s0_3;
                                     if (temp_v1_3 != 0) {
@@ -625,7 +625,7 @@ void func_00261998(void *arg0, u32 arg1, s16 *arg2, s32 arg3, f32 fparg0) {
                                 var_s0_4 = var_s1 - 0x30;
                                 if ((var_a2_2 != 0) && (((u32) var_s6) < ((u32) var_s0_4))) {
                                     loop_128:
-                                    temp_v0_7 = func_002617E8((u32) var_s0_4);
+                                    temp_v0_7 = njCnkWrapTexCoord((u32) var_s0_4);
                                     var_s0_4 -= 0x30;
                                     if (((u32) var_s6) < ((u32) var_s0_4)) {
                                         if (temp_v0_7 == 0) {
@@ -662,7 +662,7 @@ void func_00261998(void *arg0, u32 arg1, s16 *arg2, s32 arg3, f32 fparg0) {
                             temp_a2 = *var_s4_4;
                             var_s4_4 += 2;
                             temp_s2_2 = sp78 + (temp_a2 << 6);
-                            if (func_00261760(&sp10, 0, temp_a2, sp78) != 0) {
+                            if (njCnkShapeGetVertex(&sp10, 0, temp_a2, sp78) != 0) {
                                 *((f32 *) (((s8 *) var_s1) + 0)) = sp10;
                                 *((f32 *) (((s8 *) var_s1) + 4)) = sp14;
                                 var_f0_3 = sp18;
@@ -730,7 +730,7 @@ void func_00261998(void *arg0, u32 arg1, s16 *arg2, s32 arg3, f32 fparg0) {
                             goto block_184;
                         }
                         if ((*((s32 *) (((s8 *) temp_s2_4) + 0x38))) == 1) {
-                            temp_a0 = D_00BB8AFC[0];
+                            temp_a0 = thCurrentModelCache[0];
                             *((s32 *) (((s8 *) temp_a0) + 0xC)) = (s32) ((*((s32 *) (((s8 *) temp_a0) + 0xC))) | 0x60);
                             if ((*((s32 *) (((s8 *) sp70) + 0x20))) != 0x26) {
                                 goto block_183;
@@ -787,7 +787,7 @@ void func_00261998(void *arg0, u32 arg1, s16 *arg2, s32 arg3, f32 fparg0) {
                                 sp58 = temp_a3;
                                 sp60 = *((s64 *) (((s8 *) temp_s2_4) + 0x30));
                                 sp68 = (s64) (*((s32 *) (((s8 *) temp_s2_4) + 0x38)));
-                                func_00267AC0(&sp30, 0, temp_a2_2, temp_a3);
+                                thTransformVertexNormal(&sp30, 0, temp_a2_2, temp_a3);
                                 *((f32 *) (((s8 *) var_s0_5) + 0)) = (f32) sp30;
                                 temp_s0_7 = var_s0_5 + 4;
                                 *((f32 *) (((s8 *) var_s0_5) + 4)) = unksp34;

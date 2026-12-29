@@ -37,7 +37,7 @@ typedef struct {
 
 extern Slot *MapEntranceGet(s32);
 
-void func_00200F88(MapRecord20 *records, s32 count) {
+void MapEntranceLoad(MapRecord20 *records, s32 count) {
     s32 i;
 
     for (i = 0; i < count; i++) {

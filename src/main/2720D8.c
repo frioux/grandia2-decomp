@@ -1,12 +1,12 @@
 #include "common.h"
 
-extern u32 D_DBB540[];
+extern u32 thTexManEntries[];
 
-void func_002720D8(void) {
+void thTexMan_Init(void) {
     s32 i;
     u32 *p;
 
-    for (i = 0, p = D_DBB540; i < 300; i++, p += 2) {
+    for (i = 0, p = thTexManEntries; i < 300; i++, p += 2) {
         *p = 0xFFFFFFFF;
     }
 }

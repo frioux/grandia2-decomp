@@ -20,7 +20,7 @@ void func_01203490(s32 a0) {
     njColorBlendingMode(1, 10);
     v10 = v14 = v18 = v1C = 0.0f;
     njCnkSetEasyMultiAmbient(1.0f, 1.0f, 1.0f);
-    func_00257580(0);
+    njCnkSetEasyMultiLight(0);
     njCnkSetEasyMultiLightMatrices();
     if (0.0f < M(f32, v4, 0x28)) {
         v10 = (M(f32, v4, 0x28) - 1.0f);

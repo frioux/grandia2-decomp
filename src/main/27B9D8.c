@@ -2,13 +2,13 @@
 #include "sd.h"
 /* G: 8 */
 
-void func_0027B9D8(void) {
+void sdUnused2(void) {
 }
 
-void func_0027B9E0(void) {
+void sdUnused3(void) {
 }
 
-void func_0027B9E8(void) {
+void sdUnused4(void) {
 }
 
 extern u8 sndPcmBuf[0x8000];

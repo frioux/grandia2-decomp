@@ -4,19 +4,19 @@
 
 extern s32 *gMenuItemLists;
 extern MovingWindow *gMovingWindows;
-extern s32 D_00238268;
+extern s32 gShopListTop;
 extern s32 gMenuFrame;
 extern NJS_TEXLIST gMenuTexList;
 extern NJS_TEXLIST gMenuTextTexList;
 extern NJS_TEXANIM D_00238370[];
-extern NJS_TEXANIM D_00241DF0;
+extern NJS_TEXANIM gMenuArrowAnim;
 extern f32 fabsf(f32 x);
-extern void func_001BBEA8(s32 w, s32 h, f32 x, f32 y);
-extern void func_001C43D8(void);
-extern void func_001C4630(NJS_POINT2 pos, u16 category, s16 index, s16 row);
+extern void MenuDrawHighlightBar(s32 w, s32 h, f32 x, f32 y);
+extern void ShopDrawPriceLine(void);
+extern void ShopDrawItemRow(NJS_POINT2 pos, u16 category, s16 index, s16 row);
 
 /* the six visible lines of a scrolling list, its marker and arrows */
-void func_001C5308(s32 unused, s16 focus) {
+void ShopDrawSellList(s32 unused, s16 focus) {
     NJS_SPRITE sprite;
     NJS_POINT2 pos;
     s32 i;
@@ -27,8 +27,8 @@ void func_001C5308(s32 unused, s16 focus) {
     MovingWindow *panel;
     s32 end;
 
-    category = D_00246BC8.sellCategory;
-    selected = D_00246BC8.sellSelected;
+    category = gShopCursor.sellCategory;
+    selected = gShopCursor.sellSelected;
     panel = gMovingWindows;
     sprite.tlist = &gMenuTextTexList;
     sprite.tanim = D_00238370;
@@ -38,30 +38,30 @@ void func_001C5308(s32 unused, s16 focus) {
     sprite.p.z = 0.0f;
     if (category != 5) {
         pos.x = panel[1].window.x;
-        limit = D_00238268 + 6;
+        limit = gShopListTop + 6;
         pos.y = panel[1].window.y;
         end = gMenuItemListCounts[category];
-        if (!(end < D_00238268 + 6)) {
+        if (!(end < gShopListTop + 6)) {
             end = limit;
         }
-        for (i = D_00238268, row = 0; i < end; i++, row++) {
-            func_001C4630(pos, 0x80, gMenuItemLists[(category << 8) + i], row + 3);
+        for (i = gShopListTop, row = 0; i < end; i++, row++) {
+            ShopDrawItemRow(pos, 0x80, gMenuItemLists[(category << 8) + i], row + 3);
             pos.y += 24.0f;
         }
     }
     if (focus != 0) {
-        func_001BBEA8(0x150, 0x18, panel[1].window.x, panel[1].window.y + (selected - D_00238268) * 24);
+        MenuDrawHighlightBar(0x150, 0x18, panel[1].window.x, panel[1].window.y + (selected - gShopListTop) * 24);
         sprite.p.x = panel[1].window.x + 365.0f;
         sprite.tlist = &gMenuTexList;
-        sprite.tanim = &D_00241DF0;
-        if (D_00238268 > 0) {
+        sprite.tanim = &gMenuArrowAnim;
+        if (gShopListTop > 0) {
             sprite.p.y = panel[1].window.y - 32.0f - fabsf(gMenuFrame % 24 - 12.0f);
             DrawSprite2D(&sprite, 2, -16.0f, 0x22);
         }
-        if (D_00238268 + 6 < gMenuItemListCounts[category]) {
+        if (gShopListTop + 6 < gMenuItemListCounts[category]) {
             sprite.p.y = panel[1].window.y + panel[1].window.height + fabsf(gMenuFrame % 24 - 12.0f);
             DrawSprite2D(&sprite, 3, -16.0f, 0x22);
         }
-        func_001C43D8();
+        ShopDrawPriceLine();
     }
 }

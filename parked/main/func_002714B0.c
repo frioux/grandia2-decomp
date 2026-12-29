@@ -5,8 +5,8 @@
 s32 __extendsfdf2(f32);
 s32 dpdiv(s64, s32);
 f32 dptofp(s32);
-s32 func_002713B0();
-s32 func_002713F8(f32 *);
+s32 thVec4DotToW();
+s32 thVec4LengthSqToW(f32 *);
 s32 func_00271430(f32 *);
 s32 func_00271468(f32 *, f32 *);
 s32 sqrt(s32);
@@ -204,7 +204,7 @@ void func_002714B0(void *arg0) {
     sp14 = var_f28;
     sp18 = var_f27;
     sp120 = (s64) ((&D_002E8320) - 0x7C);
-    func_002713B0(sp, &sp10, var_f24, var_f23, var_f26, var_f21);
+    thVec4DotToW(sp, &sp10, var_f24, var_f23, var_f26, var_f21);
     var_f25 = sp1C;
     if (var_f25 < ((f32) var_f21)) {
         goto block_9;
@@ -279,7 +279,7 @@ void func_002714B0(void *arg0) {
     sp30 = var_f24;
     sp34 = var_f23;
     sp38 = var_f26;
-    func_002713F8(&sp30);
+    thVec4LengthSqToW(&sp30);
     var_f21_2 = sp3C;
     goto block_40;
     block_14:
@@ -332,7 +332,7 @@ void func_002714B0(void *arg0) {
     sp54 = var_f28;
     sp58 = var_f27;
     sp5C = 0.0f;
-    func_002713B0(&sp40, &sp50);
+    thVec4DotToW(&sp40, &sp50);
     temp_f20 = *((f32 *) (((s8 *) temp_s2_3) + 4));
     sp60 = temp_f24_2;
     temp_s2_5 = temp_s2_4 + 4;
@@ -340,7 +340,7 @@ void func_002714B0(void *arg0) {
     sp68 = temp_f26_2;
     var_f25 = sp5C;
     sp6C = 0.0f;
-    func_002713F8(&sp60);
+    thVec4LengthSqToW(&sp60);
     var_f21 = (s32) sp6C;
     var_f26 = *((f32 *) (((s8 *) var_s6) + (-4)));
     var_v0 = 0;
@@ -424,7 +424,7 @@ void func_002714B0(void *arg0) {
     sp80 = var_f24;
     sp84 = var_f23;
     sp88 = var_f26;
-    func_002713F8(&sp80);
+    thVec4LengthSqToW(&sp80);
     var_f21_2 = sp8C;
     block_40:
     __extendsfdf2(var_f21_2);
@@ -506,7 +506,7 @@ void func_002714B0(void *arg0) {
     spB8 = temp_f26_4;
     spBC = 0.0f;
     spCC = 0.0f;
-    func_002713B0(&spB0, &spC0);
+    thVec4DotToW(&spB0, &spC0);
     var_f29 = *((f32 *) (((s8 *) temp_s6_5) + 0));
     temp_s6_6 = temp_s6_5 + 4;
     var_f28 = *((f32 *) (((s8 *) temp_s6_5) + 4));
@@ -520,13 +520,13 @@ void func_002714B0(void *arg0) {
     spE0 = var_f29;
     spE4 = var_f28;
     spE8 = var_f27;
-    func_002713B0(&spD0, &spE0);
+    thVec4DotToW(&spD0, &spE0);
     spF0 = temp_f24_4;
     spF4 = temp_f23_4;
     spF8 = temp_f26_4;
     var_f26 = 0.0f;
     spFC = 0.0f;
-    func_002713F8(&spF0);
+    thVec4LengthSqToW(&spF0);
     var_f24 = *((f32 *) (((s8 *) var_s0_2) + 0x38));
     var_f22 = spFC;
     var_f23 = *((f32 *) (((s8 *) var_s0_2) + 0x3C));

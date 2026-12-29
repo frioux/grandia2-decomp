@@ -21,7 +21,7 @@ s32 func_00108040(s32 arg0) {
         result = func_001083E0();
         njWaitVSync();
         if (result == -2) {
-            func_0025EE20();
+            syBtExit();
         }
     } while (result == 0);
     func_001083A8();

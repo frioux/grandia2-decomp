@@ -42,24 +42,24 @@ extern u8 D_0023A118[];
 extern u8 D_0023A308[];
 extern f32 D_00246D50[4];
 extern s32 D_00246CF0[];
-extern s32 func_00207658(s32 arg0, s32 arg1);
-extern Chr1CBF68 *func_001CEE38(s32 index);
+extern s32 ScriptFlagsGet(s32 arg0, s32 arg1);
+extern Chr1CBF68 *PartyMemberGet(s32 index);
 extern s32 func_0021C850(Model1CBF68 *model, s32 arg1);
-extern Share1CBF68 *func_0021E8B0(s32 motion);
-extern Share1CBF68 *func_0021E870(void);
-extern s32 func_002075C0(s32 arg0, s32 arg1, s32 arg2);
+extern Share1CBF68 *PartTexFind(s32 motion);
+extern Share1CBF68 *PartTexFindFree(void);
+extern s32 ScriptFlagTestBit(s32 arg0, s32 arg1, s32 arg2);
 extern void func_00217190(Model1CBF68 *model);
 extern void func_0021BA88(Model1CBF68 *model, s32 arg1, f32 arg2);
-extern Chr1CBF68 *func_0020D248(s32 id);
+extern Chr1CBF68 *PartyGetMemberById(s32 id);
 extern s32 MtxLoad(void *matrix);
 extern void MtxTransformFull(f32 *v, f32 *out);
 extern void func_001CA488(u8 *pos, f32 *v);
 extern void func_00216848(Model1CBF68 *model, s32 arg1, s32 frame, s32 *out, f32 time);
-extern void func_002093F8(u8 *arg0);
+extern void MdlPoolSelect(u8 *arg0);
 extern s32 func_00209700(void);
 extern s32 func_00234278(s32 data);
 
-void func_001CBF68(Args1CBF68 *args) {
+void PartyDrawPass(Args1CBF68 *args) {
     s32 count = args->count;
     Share1CBF68 *share;
     Chr1CBF68 *lead;
@@ -77,22 +77,22 @@ void func_001CBF68(Args1CBF68 *args) {
     if (!(D_0023980C & 1)) {
         return;
     }
-    has = func_00207658(0x19, 6);
+    has = ScriptFlagsGet(0x19, 6);
     share = 0;
-    lead = func_001CEE38(0);
+    lead = PartyMemberGet(0);
     motion = func_0021C850(lead->model, 2);
     if (has != 0) {
-        share = func_0021E8B0(motion);
+        share = PartTexFind(motion);
         if (share == 0) {
-            share = func_0021E870();
+            share = PartTexFindFree();
             share->model = lead->model;
             share->motion = motion;
             share->refs++;
         }
     }
-    loaded = func_002075C0(0x19, 0, 1) != 0;
+    loaded = ScriptFlagTestBit(0x19, 0, 1) != 0;
     for (i = 0; i < count; i++) {
-        o = func_001CEE38(i);
+        o = PartyMemberGet(i);
         if (o == 0) {
             continue;
         }
@@ -113,7 +113,7 @@ void func_001CBF68(Args1CBF68 *args) {
         if (o->flags & 8) {
             Chr1CBF68 *t;
             njControl3D(0x2400);
-            t = func_001CEE38(0);
+            t = PartyMemberGet(0);
             {
                 s32 f = *(s16 *)&t->flags;
 
@@ -122,11 +122,11 @@ void func_001CBF68(Args1CBF68 *args) {
             njControl3D(0);
         }
     }
-    o = func_0020D248(9);
+    o = PartyGetMemberById(9);
     if (o->flags & 1) {
         m = o->model;
         m->bits &= 0xFF7F;
-        if (func_002075C0(0x19, 1, 1) != 0) {
+        if (ScriptFlagTestBit(0x19, 1, 1) != 0) {
             ((void (*)(void)) (*((s32 *) 0x10087C)))();
             MtxLoad(D_0023A308);
             ((void (*)(s32, void *)) (*((s32 *) 0x1007E8)))(0, share->matrix);
@@ -151,16 +151,16 @@ void func_001CBF68(Args1CBF68 *args) {
         }
         func_00217190(m);
     }
-    o = func_0020D248(8);
+    o = PartyGetMemberById(8);
     if (o->flags & 1) {
         if (o->model->handle == 0) {
-            func_002093F8(D_0023A118);
+            MdlPoolSelect(D_0023A118);
             func_00209700();
             work = o->model->work;
             work->loaded = func_00234278(work->data);
             o->model->handle = work->loaded;
         }
-        if (func_002075C0(0x19, 2, 1) != 0) {
+        if (ScriptFlagTestBit(0x19, 2, 1) != 0) {
             ((void (*)(void)) (*((s32 *) 0x10087C)))();
             MtxLoad(share->matrix);
             if (!(o->flags & 0x40)) {

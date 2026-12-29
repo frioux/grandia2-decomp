@@ -80,7 +80,7 @@ void func_00129240(void) {
         wall.points[0].z = wall.points[1].z = SIN(i << 11) * 900.0f;
         wall.points[2].x = wall.points[3].x = COS((i + 1) << 11) * 900.0f;
         wall.points[2].z = wall.points[3].z = SIN((i + 1) << 11) * 900.0f;
-        ((void (*)(Strip00129240 *, s32, s32))*(s32 *)func_00258FA0Slot)(&wall, 2, 0x62);
+        ((void (*)(Strip00129240 *, s32, s32))*(s32 *)njDrawTriangle3DSlot)(&wall, 2, 0x62);
     }
     func_0010AED8(&wall);
     n = 16;
@@ -99,7 +99,7 @@ void func_00129240(void) {
                 circle.points[j * 2].y = 0.0f;
                 circle.points[j * 2 + 1].y = 100.0f;
             }
-            ((void (*)(Strip00129240 *, s32, s32))*(s32 *)func_00258FA0Slot)(&circle, n * 2, 0x62);
+            ((void (*)(Strip00129240 *, s32, s32))*(s32 *)njDrawTriangle3DSlot)(&circle, n * 2, 0x62);
         }
     }
     func_0010AED8(&circle);

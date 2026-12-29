@@ -5,13 +5,13 @@
 extern u32 FieldHeapAlloc();
 extern void FieldHeapFree();
 extern void func_001F5AF0();
-extern s32 func_00206A58();
-extern s32 func_00206AE0();
-extern s32 func_00206B60();
-extern s32 func_00206C08();
-extern s8 *func_00206C70();
-extern s32 func_00207BD8();
-extern s32 func_00207D00();
+extern s32 IniSkipAssign();
+extern s32 IniReadDecimal();
+extern s32 IniReadHex();
+extern s32 IniReadWord();
+extern s8 *IniLineEnd();
+extern s32 FieldGdFsRead();
+extern s32 FieldGdFsOpen();
 extern s32 D_002396D0;
 extern s32 D_002396D4;
 extern s8 D_002396D8;
@@ -22,9 +22,9 @@ extern u8 D_002396E8;
 extern u8 D_002396EC;
 extern s8 D_002396F0;
 extern s8 D_002396F1;
-extern s8 D_002397FD;
+extern s8 gDebugEnabled;
 extern s8 D_00239800;
-extern s8 D_00239808;
+extern s8 gPerfShow;
 extern s32 D_0023A348;
 extern s32 D_00244B60;
 extern s32 D_00244B68;
@@ -63,14 +63,14 @@ void func_00206CA8(void) {
     var_s5 = 0;
     temp_a1 = D_0023A348;
 loop_1:
-    temp_v0 = func_00207D00(STR_00244B08, temp_a1);
+    temp_v0 = FieldGdFsOpen(STR_00244B08, temp_a1);
     if (temp_v0 != 0) {
-        (*(s32 (**)())func_00254F70Slot)(temp_v0, sp);
-        (*(s32 (**)())func_00254F60Slot)(temp_v0, &sp4);
+        (*(s32 (**)())gdFsGetFileSizeSlot)(temp_v0, sp);
+        (*(s32 (**)())gdFsGetFileSctSizeSlot)(temp_v0, &sp4);
         if (var_s5 == 0) {
             var_s5 = FieldHeapAlloc(sp4 << 0xB, sp4);
         }
-        temp_s0 = func_00207BD8(temp_v0, sp4, var_s5);
+        temp_s0 = FieldGdFsRead(temp_v0, sp4, var_s5);
         (*(s32 (**)())gdFsCloseSlot)(temp_v0);
         if (temp_s0 == 0) {
             temp_s6 = var_s5 + (*(s32 *)(sp + 0x0));
@@ -112,22 +112,22 @@ loop_24:
                             var_s1_2 += 1;
                             var_s7 = (*(s8 *)((u8 *)(var_s1) + 6)) - 0x30;
                         }
-                        var_a0_2 = func_00206AE0(func_00206A58(var_s1_2), &sp8);
+                        var_a0_2 = IniReadDecimal(IniSkipAssign(var_s1_2), &sp8);
                         *(var_s7 + &D_2473F0) = sp8;
                         goto block_84;
                     }
                     if ((*(s32 (**)())strncmpSlot)(var_s1, STR_00244B30, 9) == 0) {
                         D_002396D0 = 0;
-                        var_v0 = func_00206B60(func_00206A58(var_s1 + 9, STR_00244B40), &D_002396D0);
+                        var_v0 = IniReadHex(IniSkipAssign(var_s1 + 9, STR_00244B40), &D_002396D0);
                         goto block_83;
                     }
                     if ((*(s32 (**)())strncmpSlot)(var_s1, STR_00244B40, 0xB) == 0) {
                         D_002396D4 = 0;
-                        var_v0 = func_00206B60(func_00206A58(var_s1 + 0xB, STR_00244B50), &D_002396D4);
+                        var_v0 = IniReadHex(IniSkipAssign(var_s1 + 0xB, STR_00244B50), &D_002396D4);
                         goto block_83;
                     }
                     if ((*(s32 (**)())strncmpSlot)(var_s1, STR_00244B50, 0xF) == 0) {
-                        temp_s1 = func_00206C08(func_00206A58(var_s1 + 0xF, STR_00244B70), &spC);
+                        temp_s1 = IniReadWord(IniSkipAssign(var_s1 + 0xF, STR_00244B70), &spC);
                         if ((*(s32 (**)())strncmpSlot)((u32) spC, &D_00244B60, 2) == 0) {
                             D_002396D8 = 1;
                         }
@@ -138,7 +138,7 @@ loop_24:
                         goto block_84;
                     }
                     if ((*(s32 (**)())strncmpSlot)(var_s1, STR_00244B70, 0xA) == 0) {
-                        temp_s1_2 = func_00206C08(func_00206A58(var_s1 + 0xA, STR_00244B80), &spC);
+                        temp_s1_2 = IniReadWord(IniSkipAssign(var_s1 + 0xA, STR_00244B80), &spC);
                         if ((*(s32 (**)())strncmpSlot)((u32) spC, &D_00244B60, 2) == 0) {
                             D_00239800 = 1;
                         }
@@ -149,29 +149,29 @@ loop_24:
                         goto block_84;
                     }
                     if ((*(s32 (**)())strncmpSlot)(var_s1, STR_00244B80, 5) == 0) {
-                        temp_s1_3 = func_00206C08(func_00206A58(var_s1 + 5, STR_00244B88), &spC);
+                        temp_s1_3 = IniReadWord(IniSkipAssign(var_s1 + 5, STR_00244B88), &spC);
                         if ((*(s32 (**)())strncmpSlot)((u32) spC, &D_00244B60, 2) == 0) {
-                            D_002397FD = 1;
+                            gDebugEnabled = 1;
                         }
                         var_a0_2 = temp_s1_3;
                         if ((*(s32 (**)())strncmpSlot)((u32) spC, &D_00244B68, 3) == 0) {
-                            D_002397FD = 0;
+                            gDebugEnabled = 0;
                         }
                         goto block_84;
                     }
                     if ((*(s32 (**)())strncmpSlot)(var_s1, STR_00244B88, 9) == 0) {
-                        temp_s1_4 = func_00206C08(func_00206A58(var_s1 + 9, STR_00244B98), &spC);
+                        temp_s1_4 = IniReadWord(IniSkipAssign(var_s1 + 9, STR_00244B98), &spC);
                         if ((*(s32 (**)())strncmpSlot)((u32) spC, &D_00244B60, 2) == 0) {
-                            D_00239808 = 1;
+                            gPerfShow = 1;
                         }
                         var_a0_2 = temp_s1_4;
                         if ((*(s32 (**)())strncmpSlot)((u32) spC, &D_00244B68, 3) == 0) {
-                            D_00239808 = 0;
+                            gPerfShow = 0;
                         }
                         goto block_84;
                     }
                     if ((*(s32 (**)())strncmpSlot)(var_s1, STR_00244B98, 7) == 0) {
-                        temp_s1_5 = func_00206C08(func_00206A58(var_s1 + 7, STR_00244BA0), &spC);
+                        temp_s1_5 = IniReadWord(IniSkipAssign(var_s1 + 7, STR_00244BA0), &spC);
                         func_001F5AF0(1);
                         if ((*(s32 (**)())strncmpSlot)((u32) spC, &D_00244B60, 2) == 0) {
                             D_002396F1 = 1;
@@ -183,7 +183,7 @@ loop_24:
                         goto block_84;
                     }
                     if ((*(s32 (**)())strncmpSlot)(var_s1, STR_00244BA0, 4) == 0) {
-                        temp_s1_6 = func_00206C08(func_00206A58(var_s1 + 4, STR_00244BA8), &spC);
+                        temp_s1_6 = IniReadWord(IniSkipAssign(var_s1 + 4, STR_00244BA8), &spC);
                         if ((*(s32 (**)())strncmpSlot)((u32) spC, &D_00244B60, 2) == 0) {
                             D_002396F0 = 1;
                         }
@@ -198,7 +198,7 @@ loop_24:
                             if ((*(s32 (**)())strncmpSlot)(var_s1, STR_00244BC0, 4) != 0) {
                                 if ((*(s32 (**)())strncmpSlot)(var_s1, STR_00244BC8, 2) != 0) {
                                     if ((*(s32 (**)())strncmpSlot)(var_s1, STR_00244BD0, 2) == 0) {
-                                        var_a0_3 = func_00206A58(var_s1 + 2);
+                                        var_a0_3 = IniSkipAssign(var_s1 + 2);
                                         var_a1 = &D_002396EC;
                                         goto block_82;
                                     }
@@ -207,29 +207,29 @@ loop_24:
                                         var_s1 += 1;
                                     } while (temp_v0_3 != 0xA);
                                 } else {
-                                    var_a0_3 = func_00206A58(var_s1 + 2);
+                                    var_a0_3 = IniSkipAssign(var_s1 + 2);
                                     var_a1 = &D_002396E8;
                                     goto block_82;
                                 }
                             } else {
-                                var_a0_3 = func_00206A58(var_s1 + 4);
+                                var_a0_3 = IniSkipAssign(var_s1 + 4);
                                 var_a1 = &D_002396E4;
                                 goto block_82;
                             }
                         } else {
-                            var_a0_3 = func_00206A58(var_s1 + 3);
+                            var_a0_3 = IniSkipAssign(var_s1 + 3);
                             var_a1 = &D_002396E0;
                             goto block_82;
                         }
                     } else {
-                        var_a0_3 = func_00206A58(var_s1 + 9);
+                        var_a0_3 = IniSkipAssign(var_s1 + 9);
                         var_a1 = &D_002396DC;
 block_82:
-                        var_v0 = func_00206AE0(var_a0_3, var_a1);
+                        var_v0 = IniReadDecimal(var_a0_3, var_a1);
 block_83:
                         var_a0_2 = var_v0;
 block_84:
-                        var_s1 = func_00206C70(var_a0_2);
+                        var_s1 = IniLineEnd(var_a0_2);
                     }
                     break;
                 }

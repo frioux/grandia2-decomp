@@ -7,7 +7,7 @@ typedef struct {
 } E;
 extern E dbgWidgets[];
 
-void func_00291640(void) {
+void dbgWidgetsInit(void) {
     s32 i;
 
     for (i = 0; i < 0x80; i++) {

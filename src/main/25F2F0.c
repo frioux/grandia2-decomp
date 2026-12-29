@@ -11,15 +11,15 @@ typedef struct {
     u8 month, day, hour, minute, second;
 } T;
 
-void func_0025F300(T *t, s32 *out) {
+void syRtcDateToCount(T *t, s32 *out) {
     *out = (t->year - 1950) * 31536000 + (t->month - 1) * 2678400 + (t->day - 1) * 86400 + t->hour * 3600 + t->minute * 60 + t->second;
 }
 
-extern volatile u8 *func_00274F00(void);
+extern volatile u8 *iopGetStatus58(void);
 extern u8 D_0040FAD1, D_0040FAD2, D_0040FAD3, D_0040FAD5, D_0040FAD6, D_0040FAD7;
 
-void func_0025F378(void) {
-    volatile u8 *clock = func_00274F00();
+void syRtcReadClock(void) {
+    volatile u8 *clock = iopGetStatus58();
 
     if (clock[7] >= 0 && clock[7] < 0x9A) {
         D_0040FAD7 = clock[7];

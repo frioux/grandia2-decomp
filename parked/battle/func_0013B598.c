@@ -241,12 +241,12 @@ void func_0013B598(void) {
     func_0010E170(&view);
     (*(void (**)(Object *))njInitCameraSlot)(&object);
     (*(void (**)(Object *, s32))njSetCameraAngleSlot)(&object, 0x6000);
-    (*(void (**)(Object *, f32, f32, f32))func_0025D758Slot)(&object, 0.0f, 0.0f, 16.0f);
+    (*(void (**)(Object *, f32, f32, f32))njTranslateCameraPositionSlot)(&object, 0.0f, 0.0f, 16.0f);
     (*(void (**)(Object *, s32))njRotateCameraPositionXSlot)(&object, (btlTargetMenu->angle - 0x1010) & 0xFFFF);
     (*(void (**)(Object *, s32))njRotateCameraPositionYSlot)(&object, btlTargetMenu->tilt);
-    (*(void (**)(Object *, f32, f32, f32))func_0025A9E0Slot)(&object, 0.0f, 0.0f, 0.0f);
+    (*(void (**)(Object *, f32, f32, f32))njPointCameraInterestSlot)(&object, 0.0f, 0.0f, 0.0f);
     if (((btlTargetMenu->angle - 0x5010) & 0xFFFF) <= 0x8000) {
-        (*(void (**)(Object *, s32))func_0025B788Slot)(&object, 0x8000);
+        (*(void (**)(Object *, s32))njRollCameraInterestSlot)(&object, 0x8000);
     }
     (*(void (**)(Object *))njSetCameraSlot)(&object);
     sprite.texture = D_00161AD4;
@@ -317,19 +317,19 @@ void func_0013B598(void) {
         }
     }
     njCnkSetGaMultiAmbient(0.2f, 0.2f, 0.2f);
-    func_0025DD90(1);
+    njCnkSetGaMultiLightNum(1);
     vector.x = 0.0f;
     vector.y = -0.3f;
     vector.z = 0.8f;
     (*(void (**)(Vec *))njUnitVectorSlot)(&vector);
-    (*(void (**)(f32, f32, f32))func_0025E0A0Slot)(vector.x, vector.y, vector.z);
-    func_0025DDC0(1, 1.0f, 1.0f, 1.0f);
-    func_0025DFA0(1, 0);
-    func_0025DFF8(1, 1.0f);
-    func_0025DDA0(1, 1.0f);
-    func_0025DD20(0);
+    (*(void (**)(f32, f32, f32))njCnkSetGaMultiLightVectorSlot)(vector.x, vector.y, vector.z);
+    njCnkSetGaMultiLightColor(1, 1.0f, 1.0f, 1.0f);
+    njCnkSetGaMultiLightSpecular(1, 0);
+    njCnkSetGaMultiLightSpecularIntensity(1, 1.0f);
+    njCnkSetGaMultiLightAlpha(1, 1.0f);
+    njCnkSetGaMultiExtraColorSwitch(0);
     func_0025E0B8(0);
-    func_0025DE00();
+    njCnkSetGaMultiLightMatrices();
     (*(void (**)(void *))njCnkGaMultiDrawObjectSlot)(D_001703A4);
     SetBank(0);
     full.distance = 500.0f;

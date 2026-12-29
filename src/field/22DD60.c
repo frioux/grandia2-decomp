@@ -1,7 +1,7 @@
 #include "common.h"
 #include "slots.h"
 
-f32 func_0022DD60(f32 fparg0) {
+f32 RandSpreadMiniGame(f32 fparg0) {
     return (((f32) (*(s32 (**)())syRandSlot)() * 0.000030517578f) - 0.5f) * (2.0f * fparg0);
 }
 
@@ -30,7 +30,7 @@ typedef struct  {
     s32 color;
 } QuadDesc;
 
-void func_0022DE00(QuadDesc *q) {
+void MiniGameQuadDraw(QuadDesc *q) {
     QuadVert v[4];
     f32 x = q->x;
     f32 y = q->y;

@@ -1,12 +1,12 @@
 #include "common.h"
 #include "slots.h"
 
-extern s32 func_00214B88(f32 *, f32);
+extern s32 ViewSphereVisible(f32 *, f32);
 extern s32 func_00214D08(f32 *, f32);
-extern s32 func_00214F70();
+extern s32 ViewRadiusVisible();
 
 s32 func_00214A88(f32 *p, f32 t) {
-    if (func_00214B88(p, t) == 0) {
+    if (ViewSphereVisible(p, t) == 0) {
         (*(void (**)(char *, s32, s32, s32, s32))scePrintfSlot)(STR_00245120, p[0], p[1], p[2], t);
     } else {
         (*(void (**)(char *, s32, s32, s32, s32))scePrintfSlot)(STR_00245140, p[0], p[1], p[2], t);
@@ -19,7 +19,7 @@ s32 func_00214B48(f32 *p, f32 t) {
 }
 
 s32 func_00214B68(void) {
-    return func_00214F70();
+    return ViewRadiusVisible();
 }
 
 extern void MtxTransformFull(f32 *, f32 *);
@@ -31,7 +31,7 @@ extern f32 D_0024940C;
 extern f32 D_00249410;
 extern f32 D_00249414;
 
-s32 func_00214B88(f32 *pos, f32 half) {
+s32 ViewSphereVisible(f32 *pos, f32 half) {
     f32 v[4];
     f32 corner[4];
     f32 z;

@@ -369,13 +369,13 @@ extern PathWork *mapPathWork;
 extern PathHead *fldPathTable;
 extern PathEvent *D_00239544;
 
-void func_001E6700(GphModel *, f32 *);
-void func_001E7850(void *, f32 *);
+void ObjMoveToOccOp(GphModel *, f32 *);
+void EvtAreaSetPosOccOp(void *, f32 *);
 void *FldPointLightGet(s16);
-void func_001E79D0(void *, f32 *);
+void LightSetPositionOccOp(void *, f32 *);
 void *ChrTenantGet(s16);
-void *func_0020D248(s16);
-void *func_001CEE38(s16);
+void *PartyGetMemberById(s16);
+void *PartyMemberGet(s16);
 void FldObjMoveTo(void *, f32 *, s32, f32);
 void func_001F78D0(void *, f32 *, s32, f32);
 void OccWake(s16);
@@ -404,14 +404,14 @@ void OccPathForward(OccEntry *o) {
     case 0: {
         GphModel *m = FldObjGet(s->id);
         if (m != 0) {
-            func_001E6700(m, v);
+            ObjMoveToOccOp(m, v);
         }
         break;
     }
     case 1: {
         void *m = EvtAreaGet(s->id);
         if (m != 0) {
-            func_001E7850(m, v);
+            EvtAreaSetPosOccOp(m, v);
         }
         break;
     }
@@ -420,7 +420,7 @@ void OccPathForward(OccEntry *o) {
     case 3: {
         void *m = FldPointLightGet(s->id);
         if (m != 0) {
-            func_001E79D0(m, v);
+            LightSetPositionOccOp(m, v);
         }
         break;
     }
@@ -439,9 +439,9 @@ void OccPathForward(OccEntry *o) {
     case 5:
     case 6:
         if (s->target == 5) {
-            t = func_0020D248(s->id);
+            t = PartyGetMemberById(s->id);
         } else if (s->target == 6) {
-            t = func_001CEE38(s->id);
+            t = PartyMemberGet(s->id);
         } else {
             return;
         }

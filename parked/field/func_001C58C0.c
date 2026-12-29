@@ -49,7 +49,7 @@ extern f32 D_0023861C;
 extern f32 D_00238620;
 extern s32 D_00238610;
 extern u8 *D_00238628;
-extern Cursor D_00238630;
+extern Cursor gAreaMapCursor;
 extern Spot D_00238490[];
 extern u8 D_00237290;
 extern u8 *D_00236E58;
@@ -78,11 +78,11 @@ extern void *FieldReadData(s32 read);
 extern s32 FieldReadFree(s32 read);
 extern s32 ScriptVarRead(s32 arg0, s32 var);
 extern s32 MsgTextCopy(u16 id, u8 *out, s32 boxed);
-extern void func_0019FE38();
-extern s32 func_001A2048(TexList *list);
+extern void TextRenderSjisString();
+extern s32 MenuLoadTexture(TexList *list);
 extern s32 func_001A3E50(s32 flag);
 
-s32 func_001C58C0(void) {
+s32 AreaMapOpen(void) {
     u8 before[0x40];
     s32 count = 0;
     f32 zero;
@@ -92,7 +92,7 @@ s32 func_001C58C0(void) {
     s32 *open;
     switch (D_00238625) {
         case 0:
-            func_00255838(D_0023A354);
+            gdFsSetDir(D_0023A354);
             D_00246C48 = 0;
             D_00246C30 = 1;
             D_00238618 = (gMenuScroll.x = (D_0023861C = (gMenuScroll.y = 0.0f)));
@@ -145,11 +145,11 @@ s32 func_001C58C0(void) {
         }
             gMenuTextTexList.textures = gMenuTextTexNames;
             gMenuTextTexList.count = 16;
-            func_001A2048(&gMenuTextTexList);
+            MenuLoadTexture(&gMenuTextTexList);
             D_00238625++;
             break;
             found:
-        D_00238630.target.x = D_00238630.base.x = D_00238630.trail[0].x = D_00238630.trail[0].x + (D_00246C60[i] * 6);
+        gAreaMapCursor.target.x = gAreaMapCursor.base.x = gAreaMapCursor.trail[0].x = gAreaMapCursor.trail[0].x + (D_00246C60[i] * 6);
             goto done;
         case 6:
             list = D_00246C18;
@@ -179,7 +179,7 @@ s32 func_001C58C0(void) {
                 render.x = 0;
                 render.y = 0;
                 render.text = buf;
-                func_0019FE38(&render, n);
+                TextRenderSjisString(&render, n);
                 D_00246C24++;
                 D_00246C28++;
             }
@@ -200,7 +200,7 @@ s32 func_001C58C0(void) {
                 render.y = 0;
                 render.stride = 0x200;
                 render.text = buf;
-                func_0019FE38(&render, n);
+                TextRenderSjisString(&render, n);
                 count++;
             }
         }
@@ -211,8 +211,8 @@ s32 func_001C58C0(void) {
             gMenuScroll.toY = zero;
             gMenuScroll.toX = zero;
             D_00238610 = 0;
-            D_00238630.base.x = D_00238630.target.x = D_00238630.trail[0].x = (D_00238490[ScriptVarRead(1, 0x102) & 0xF][D_00246C2C][0] - gMenuScroll.x) - zero;
-            D_00238630.base.y = D_00238630.target.y = D_00238630.trail[0].y = (D_00238490[ScriptVarRead(1, 0x102) & 0xF][D_00246C2C][1] - gMenuScroll.y) - 80.0f;
+            gAreaMapCursor.base.x = gAreaMapCursor.target.x = gAreaMapCursor.trail[0].x = (D_00238490[ScriptVarRead(1, 0x102) & 0xF][D_00246C2C][0] - gMenuScroll.x) - zero;
+            gAreaMapCursor.base.y = gAreaMapCursor.target.y = gAreaMapCursor.trail[0].y = (D_00238490[ScriptVarRead(1, 0x102) & 0xF][D_00246C2C][1] - gMenuScroll.y) - 80.0f;
             list = D_00246C18;
             open = D_00246C1C;
             do {
@@ -225,8 +225,8 @@ s32 func_001C58C0(void) {
         }
             done:
         for (i = 1; i < 16; i++) {
-            D_00238630.trail[i].x = D_00238630.trail[0].x;
-            D_00238630.trail[i].y = D_00238630.trail[0].y;
+            gAreaMapCursor.trail[i].x = gAreaMapCursor.trail[0].x;
+            gAreaMapCursor.trail[i].y = gAreaMapCursor.trail[0].y;
         }
             D_00238625++;
             break;

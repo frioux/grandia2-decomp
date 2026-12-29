@@ -20,18 +20,18 @@ extern char *D_00236C18[];
 extern s32 D_00236C20; /* row */
 extern s32 D_00236C24; /* cursor line */
 extern s32 D_00236C28; /* background shown */
-extern s32 func_0021F6F0(void);
-extern Background *func_0021F700(s32);
-extern void func_0021F778(s32);
-extern void func_0021F8C8(s32);
+extern s32 FldBgGetCount(void);
+extern Background *FldBgGet(s32);
+extern void FldBgLoadTextures(s32);
+extern void FldBgReleaseTextures(s32);
 
 /* "BG": shows and edits one background */
 void DebugBgPage(void) {
     s32 count;
     Background *bg;
 
-    count = func_0021F6F0();
-    bg = func_0021F700(D_00236C28);
+    count = FldBgGetCount();
+    bg = FldBgGet(D_00236C28);
     if (gFieldPad->held & 0x200) {
         if (!(gFieldPad->held & 2)) {
             if (gFieldPad->pressed & 0x10) {
@@ -70,9 +70,9 @@ void DebugBgPage(void) {
             D_00236C24 = 1;
             if (gFieldPad->pressed & 2) {
                 if (bg->flags & 1) {
-                    func_0021F8C8(bg->id);
+                    FldBgReleaseTextures(bg->id);
                 } else {
-                    func_0021F778(bg->id);
+                    FldBgLoadTextures(bg->id);
                 }
             }
             break;
@@ -141,7 +141,7 @@ void DebugBgPage(void) {
             break;
         }
     }
-    bg = func_0021F700(D_00236C28);
+    bg = FldBgGet(D_00236C28);
     njPrint(0xA0002, STR_0023F208);
     njPrintC((D_00236C24 + 5) | 0x10000, STR_0023F218);
     njPrint(0xA0003, STR_0023F220, count);

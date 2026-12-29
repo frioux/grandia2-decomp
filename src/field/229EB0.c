@@ -35,7 +35,7 @@ inline static void StripY(S22A810Vert *v, f32 y, Draw *draw) {
     ((void (*)(S22A810Vert *, s32, s32)) *(s32 *) draw)(v, 4, 0);
 }
 
-void func_00229EB0(S22A810 *gauge) {
+void WipeDrawBars(S22A810 *gauge) {
     S22A810Vert *v;
     f32 amount = gauge->amount;
     f32 width = amount * 20.0f;
@@ -94,7 +94,7 @@ inline static void StripX(S22A810Vert *v, f32 x, s32 color, Draw *draw) {
     ((void (*)(S22A810Vert *, s32, s32)) *(s32 *) draw)(v, 4, 1);
 }
 
-void func_0022A068(S22A810 *gauge) {
+void WipeDrawSides(S22A810 *gauge) {
     S22A810Vert *v;
     f32 width;
     f32 amount;

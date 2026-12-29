@@ -10,7 +10,7 @@ typedef struct {
     Setting setting;
 } Command;
 
-extern void func_00224F30(s16, s16 *);
+extern void FldLensFlareSetColor(s16, s16 *);
 
 void func_001F1EA8(Command *command) {
     Setting *setting = &command->setting;
@@ -21,6 +21,6 @@ void func_001F1EA8(Command *command) {
         values[1] = setting->values[1];
         values[2] = setting->values[2];
         values[3] = setting->values[3];
-        func_00224F30(setting->kind, values);
+        FldLensFlareSetColor(setting->kind, values);
     }
 }

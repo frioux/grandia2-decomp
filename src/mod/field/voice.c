@@ -9,13 +9,13 @@
 #include "sd.h"
 
 #define NOTE_MESSAGE gMsg.id
-#define NOTE_WINDOW (gWin.flags | gWin.state << 16 | D_00239828 << 24)
+#define NOTE_WINDOW (gWin.flags | gWin.state << 16 | gFieldMap << 24)
 #define ADVANCE_FLAG 0x8F2    /* the game flag: complete pages advance */
 
-extern u32 D_00239828;    /* the map in play */
+extern u32 gFieldMap;    /* the map in play */
 #include "mod_voice.h"
 
-extern u32 D_00239494;    /* the map being loaded */
+extern u32 gFieldMapRequest;    /* the map being loaded */
 extern u8 *gMsgCursor;    /* the byte of page text being read */
 extern u8 *D_00236E34;    /* the map's message data */
 #ifdef MOD_VOICE_TEST
@@ -59,7 +59,7 @@ static s32 fromMap(void) {
 /* hook: MsgLayout = modMsgLayout */
 void modMsgLayout(void) {
     u32 offset = gMsgCursor - D_00236E34;
-    s32 map = D_00239828;
+    s32 map = gFieldMap;
 
 #ifdef MOD_VOICE_TEST
     voiceLayouts[voiceLayoutCount++ & 63] = offset;
@@ -168,10 +168,10 @@ void modMsgTick(void) {
 void modMsgSetMapData(u8 *block) {
     stop();
     MsgSetMapData(block);
-    note('M', D_00239828 | D_00239494 << 16);
+    note('M', gFieldMap | gFieldMapRequest << 16);
     /* read the new map's index while it is loading, so that no page waits
      * for the disc (loadIndex is tried again at a page if this fails) */
     if (block != NULL) {
-        loadIndex(D_00239494);
+        loadIndex(gFieldMapRequest);
     }
 }

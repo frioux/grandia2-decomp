@@ -7,7 +7,7 @@ typedef struct {
 extern void njMultiMatrix(f32 *, Matrix *);
 
 /* turn a matrix by the three angles of a motion key */
-void func_00268BE0(f32 *m, s32 ax, s32 ay, s32 az) {
+void thMtxRotateXYZ(f32 *m, s32 ax, s32 ay, s32 az) {
     Matrix rot[2]; /* the second is never used; it gives the frame its size */
     f32 sx = njSin(ax);
     f32 cx = njCos(ax);

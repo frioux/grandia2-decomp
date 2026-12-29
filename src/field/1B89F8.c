@@ -30,7 +30,7 @@ extern s32 *D_002378B0;
 extern Panel *D_002378B8;
 extern NJS_TEXLIST gMenuTexList;
 
-void func_001B89F8(void) {
+void MenuBackgroundInit(void) {
     s32 *uv = D_002378B0;
     f32 depth;
     Panel *panel = D_002378B8;

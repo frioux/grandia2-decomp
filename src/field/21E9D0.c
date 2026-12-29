@@ -2,26 +2,33 @@
 #include "slots.h"
 
 extern s32 ChrModelFindPart();
-extern s32 *func_0021E8B0(s32);
-extern void func_0021E900(s32 *);
+extern s32 *PartTexFind(s32);
+extern void PartTexRelease(s32 *);
 struct S21EAC8;
 extern void func_0021EAC8(struct S21EAC8 *);
 extern s32 *D_0023B140;
 
-void func_0021E9D0(s32 arg0, s32 arg1, void *arg2) {
+typedef struct {
+    u8 pad0[0x32];
+    u16 unk32;
+    u8 pad34[0x48];
+    s32 unk7C;
+} S21E9D0_arg2;
+
+void PartTexDetach(s32 arg0, s32 arg1, S21E9D0_arg2 *arg2) {
     s32 *temp_v0_2;
     s32 temp_v0;
     s32 temp_v1;
     temp_v0 = ChrModelFindPart();
     if (temp_v0 != 0) {
-        temp_v0_2 = func_0021E8B0(temp_v0);
+        temp_v0_2 = PartTexFind(temp_v0);
         if (temp_v0_2 != 0) {
             temp_v1 = (*temp_v0_2) - 1;
-            *((s32 *) (((u8 *) arg2) + 0x7C)) = 0;
+            arg2->unk7C = 0;
             *temp_v0_2 = temp_v1;
-            *((u16 *) (((u8 *) arg2) + 0x32)) = (u16) ((*((u16 *) (((u8 *) arg2) + 0x32))) & 0xFF7F);
+            arg2->unk32 = (u16) ((arg2->unk32) & 0xFF7F);
             if (temp_v1 == 0) {
-                func_0021E900(temp_v0_2);
+                PartTexRelease(temp_v0_2);
             }
         }
     }
@@ -96,9 +103,9 @@ extern void MtxLoad(void *);
 extern void MtxTranslateVec(void *);
 extern void MtxRotateVec(void *);
 extern void MtxScaleV(void *);
-extern S21EAC8Motion *func_00216FB0(S21EAC8Obj *, s16);
-extern s32 func_0021EC18(void *, void *, void *);
-extern void func_0021ED48(void *, void *, void *);
+extern S21EAC8Motion *ChrModelGetMotion(S21EAC8Obj *, s16);
+extern s32 FieldNodeGetMatrix(void *, void *, void *);
+extern void FieldNodeGetMotionMatrix(void *, void *, void *);
 
 void func_0021EAC8(S21EAC8 *node) {
     S21EAC8Obj *obj;
@@ -124,18 +131,18 @@ void func_0021EAC8(S21EAC8 *node) {
     }
     found = 0;
     if (obj->flags & 0x400) {
-        motion = func_00216FB0(obj, obj->motion);
+        motion = ChrModelGetMotion(obj, obj->motion);
         found = motion != 0;
     }
     if (!found) {
-        func_0021EC18(obj->child, node->target, &node->arg);
+        FieldNodeGetMatrix(obj->child, node->target, &node->arg);
     } else {
         D_0023AF1A = (motion->unkA.half >> 6) & 3;
         D_0023AF54 = motion->unk0;
         D_0023AF58 = motion->unk8;
         D_0023AF4C = motion->unkA.byte & 0xF;
-        func_0025CB18(motion, obj->frame);
-        func_0021ED48(obj->child, node->target, &node->arg);
+        njSetCnkMotion(motion, obj->frame);
+        FieldNodeGetMotionMatrix(obj->child, node->target, &node->arg);
     }
     njPopMatrixEx();
 }

@@ -14,32 +14,32 @@ typedef struct {
 extern S23B398 D_0023B398[];
 extern S249810 D_249810;
 extern s16 D_0023B382;
-extern void func_0022DE00(S23B398 *);
+extern void MiniGameQuadDraw(S23B398 *);
 
 void func_0022D520(void) {
     s32 i;
 
     for (i = 0; i < 5; i++) {
-        func_0022DE00(&D_0023B398[i]);
+        MiniGameQuadDraw(&D_0023B398[i]);
     }
     if (D_0023B382 != 0) {
         if (D_249810.first > 0) {
             D_0023B398[9].x = 177.0f;
             D_0023B398[9].y = 340.0f;
-            func_0022DE00(&D_0023B398[9]);
+            MiniGameQuadDraw(&D_0023B398[9]);
         }
         if (D_249810.first >= 2) {
             D_0023B398[9].x = 209.0f;
-            func_0022DE00(&D_0023B398[9]);
+            MiniGameQuadDraw(&D_0023B398[9]);
         }
     }
     if (D_249810.second > 0) {
         D_0023B398[9].x = 177.0f;
         D_0023B398[9].y = 40.0f;
-        func_0022DE00(&D_0023B398[9]);
+        MiniGameQuadDraw(&D_0023B398[9]);
     }
     if (D_249810.second >= 2) {
         D_0023B398[9].x = 209.0f;
-        func_0022DE00(&D_0023B398[9]);
+        MiniGameQuadDraw(&D_0023B398[9]);
     }
 }

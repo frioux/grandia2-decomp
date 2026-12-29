@@ -41,7 +41,7 @@ extern Pad1CE748 *D_00246D60;
 extern void func_001CA6B8(f32 *r, f32 *a, f32 *b);
 extern f32 func_001CA870(f32 *a, f32 *b);
 extern s32 FldDirXZToAngle(f32 x, f32 z);
-extern void func_001CED90(Obj1CE748 *o, Cmd1CE748 *c);
+extern void PartyMoveCmdRemove(Obj1CE748 *o, Cmd1CE748 *c);
 extern f32 VuVecDot(f32 *a, f32 *b);
 extern f32 InvSqrt(f32 x);
 
@@ -183,7 +183,7 @@ void FldObjMoveCmdUpdate(Obj1CE748 *o, Cmd1CE748 *c) {
                 break;
             }
             if (c->state == 3) {
-                func_001CED90(o, c);
+                PartyMoveCmdRemove(o, c);
                 c = c->next;
                 if (c == 0) {
                     break;

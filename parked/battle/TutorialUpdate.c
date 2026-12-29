@@ -44,7 +44,7 @@ typedef struct  {
     s32 halted;
     u8 padDC[0x254 - 0xDC];
 } Unit;
-extern Tutorial *D_00170900;
+extern Tutorial *gTutorial;
 extern Pad btlPads;
 extern Unit btlUnits[];
 extern s32 D_00161884;
@@ -53,7 +53,7 @@ extern void TutorialStep(void);
 extern void func_00148158(void);
 
 void TutorialUpdate(void) {
-    Tutorial *tutorial = D_00170900;
+    Tutorial *tutorial = gTutorial;
     TutorialMark *mark;
     s32 *new_var3;
     float new_var2;

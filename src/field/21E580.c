@@ -6,11 +6,11 @@ typedef struct {
     u32 frames;
 } Motion;
 
-extern Motion *func_00216FB0(Animated *, s16);
+extern Motion *ChrModelGetMotion(Animated *, s16);
 
 /* holds the motion on its last frame */
-void func_0021E580(Animated *object) {
-    Motion *motion = func_00216FB0(object, object->motion);
+void ChrObjMotionHoldEndPartTex(Animated *object) {
+    Motion *motion = ChrModelGetMotion(object, object->motion);
 
     if (motion != NULL) {
         if (object->flags & 0x800) {

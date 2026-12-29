@@ -36,8 +36,8 @@ typedef struct  {
 extern S23A918 D_0023A918;
 extern s32 D_0023A1F0[];
 extern s32 D_0023AD20;
-extern s32 func_00233D00(void *);
-extern void func_002093F8(void *);
+extern s32 TexEntryLoad(void *);
+extern void MdlPoolSelect(void *);
 extern s32 func_00234278(void *);
 
 void func_0020E758(u8 *data, s32 size) {
@@ -52,20 +52,20 @@ void func_0020E758(u8 *data, s32 size) {
             n = D_0023A918.count;
             D_0023A918.count = n + 1;
             D_0023A918.ids[n] = chunk->value;
-            func_00233D00(chunk);
+            TexEntryLoad(chunk);
         }
         if (chunk->magic == 0x4332364C) {
             tex = (*((S20E758Tex *(**)(s32)) memAllocSlot))(chunk->value);
-            (*((void (**)(S20E758Tex *, void *)) func_00251D88Slot))(tex, chunk + 1);
+            (*((void (**)(S20E758Tex *, void *)) sysLzExpandSlot))(tex, chunk + 1);
             n = D_0023A918.count;
             D_0023A918.count = n + 1;
             D_0023A918.ids[n] = tex->buffer;
-            func_00233D00(tex);
+            TexEntryLoad(tex);
             (*((void (**)(S20E758Tex *)) memFreeSlot))(tex);
         }
         data = (data + chunk->size) + 8;
     }
-    func_002093F8(D_0023A1F0);
+    MdlPoolSelect(D_0023A1F0);
     D_0023AD20 = func_00234278(&D_0023A918);
 }
 

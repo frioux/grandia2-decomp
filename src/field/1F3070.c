@@ -11,7 +11,7 @@ typedef struct {
 } ObjectList;
 extern ObjectList *occsTable;
 
-void func_001F3070(s16 arg0) {
+void OccsStopLoop(s16 arg0) {
     u16 temp_v1;
     void *temp_a0;
 
@@ -71,7 +71,7 @@ typedef struct {
     FlagTest flags[2];
 } Condition;
 
-extern s32 func_001F32C8(s32, s32);
+extern s32 EvtFlagGetByType(s32, s32);
 extern u8 *D_00236E44;
 
 s32 OccCondCheck(Condition *condition) {
@@ -86,7 +86,7 @@ s32 OccCondCheck(Condition *condition) {
         for (i = 0; i < 2; i++) {
             FlagAt *test = (FlagAt *) ((u8 *) condition + i * 6);
             u16 expected = test->expected;
-            s32 value = func_001F32C8(test->group, test->number);
+            s32 value = EvtFlagGetByType(test->group, test->number);
 
             if (expected != 0) {
                 if (value != 0) {

@@ -40,9 +40,9 @@ typedef struct TrapStat {
 
 extern TrapStat *gMembers;
 
-TrapChr *func_001CEE38(s32);
-void func_001C9288(TrapStat *, s32, s32, s32, s32);
-void func_001C8998(TrapStat *, s32, s32, s32);
+TrapChr *PartyMemberGet(s32);
+void MemberRecalcStats(TrapStat *, s32, s32, s32, s32);
+void MemberEquip(TrapStat *, s32, s32, s32);
 void FldMoveCmdGlobalAdd22(s32, s32);
 s32 SndAlloc(s32);
 void SndPlay(s32, s32);
@@ -57,7 +57,7 @@ void func_001EDB90(OccEntry *o) {
     for (i = 0; i < 4; i++) {
         hit[i] = 0;
         if ((s->mask >> i) & 1) {
-            c = func_001CEE38(i);
+            c = PartyMemberGet(i);
             if (c != 0 && !(c->flags & 0x1000)) {
                 TrapStat st;
                 TrapStat *p;
@@ -65,8 +65,8 @@ void func_001EDB90(OccEntry *o) {
                 hit[i] = 1;
                 p = (TrapStat *)((u8 *)gMembers + (c->id - 1) * 0x6C);
                 (*(void *(**)(void *, void *, s32))memcpySlot)(&st, p, 0x6C);
-                func_001C9288(&st, 0, 0, 0, 3);
-                func_001C8998(&st, -1, 0, 3);
+                MemberRecalcStats(&st, 0, 0, 0, 3);
+                MemberEquip(&st, -1, 0, 3);
                 if (p->hp > 0) {
                     switch (s->damage) {
                     case 1:
@@ -110,7 +110,7 @@ void func_001EDB90(OccEntry *o) {
         SndPlay(SndAlloc(0x17), 0x17);
     }
     if (s->mask & 1) {
-        c = func_001CEE38(0);
+        c = PartyMemberGet(0);
         if (c != 0 && !(c->flags & 0x1000)) {
             f32 v[3];
             f32 spd;

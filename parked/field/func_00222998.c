@@ -3,7 +3,7 @@
 #include "slots.h"
 
 extern s32 camField;
-extern s32 *evtAreaTable;
+extern s32 *fldModelTable;
 extern s32 *D_0023B184;
 extern s32 D_0023B188;
 extern s32 D_0023B18C;
@@ -29,11 +29,11 @@ extern s32 D_0023B1D0;
 extern s32 D_0023B1F0;
 extern void * FieldHeapAlloc();
 extern void FieldHeapFree();
-extern u8 * func_00212DB8();
-extern void func_00223830();
-extern void func_002238F8();
-extern void func_00223958();
-extern void func_00223A28();
+extern u8 * CamGet();
+extern void FldRainDropSpawn();
+extern void FldRainDropKill();
+extern void FldRainSplashSpawn();
+extern void FldRainSplashKill();
 extern void func_00223D48();
 extern void func_00224140();
 
@@ -85,7 +85,7 @@ void func_00222998(void) {
     u8 *temp_v0_9;
 
     if (D_0023B1A0 > 0) {
-        temp_v0 = func_00212DB8();
+        temp_v0 = CamGet();
         temp_f28 = (*(f32 *)((u8 *)(&camField) + 0x48)) + D_0023B1A8;
         temp_f27 = *(f32 *)0x249768 - (*(f32 *)((u8 *)(temp_v0) + 0x44));
         temp_f26 = (*(f32 *)((u8 *)(&D_249768) + 4)) - (*(f32 *)((u8 *)(temp_v0) + 0x48));
@@ -139,7 +139,7 @@ void func_00222998(void) {
                     (*(f32 *)((u8 *)(temp_s3) + 4)) = temp_f1_2;
                     (*(f32 *)((u8 *)(temp_s3) + 8)) = (f32) (((*(f32 *)((u8 *)(temp_s2) + 8)) - ((*(f32 *)((u8 *)(&D_0023B1B8) + 8)) * temp_f20_2 * var_f21)) - (var_f23 * temp_f20_2 * var_f21));
                     if (temp_f1_2 < temp_f28) {
-                        func_002238F8(var_s1);
+                        FldRainDropKill(var_s1);
                     }
                 }
                 var_s1 += 1;
@@ -161,7 +161,7 @@ loop_23:
             temp_v0_4 = D_0023B1A0;
             if (*(u8 *)((var_s1_2 * 8) + temp_v0_3) == 0) {
                 var_s2 -= 1;
-                func_00223830(var_s1_2);
+                FldRainDropSpawn(var_s1_2);
             }
             var_s1_2 += 1;
             if ((var_s1_2 < temp_v0_4) && (var_s2 > 0)) {
@@ -187,7 +187,7 @@ loop_23:
                             temp_v1 = (*(u8 *)((u8 *)(temp_a1) + 1)) + 1;
                             (*(u8 *)((u8 *)(temp_a1) + 1)) = (u8) temp_v1;
                             if (temp_v1 >= 8) {
-                                func_00223A28(var_s1_3);
+                                FldRainSplashKill(var_s1_3);
                             }
                         }
                     }
@@ -211,8 +211,8 @@ loop_23:
                     D_0023B198 = 0;
                     var_s0 = 0;
                     D_0023B19C = 0;
-                    if (*evtAreaTable > 0) {
-                        temp_a0 = evtAreaTable;
+                    if (*fldModelTable > 0) {
+                        temp_a0 = fldModelTable;
                         do {
                             temp_v0_9 = (*(void **)((u8 *)(&temp_a0[var_s0]) + 4));
                             if ((*(u16 *)((u8 *)(temp_v0_9) + 0x32)) & 1) {
@@ -229,7 +229,7 @@ loop_51:
                         temp_v0_11 = D_0023B1C8;
                         if (*(u8 *)((var_s1_4 * 0x10) + temp_v0_10) == 0) {
                             var_s2_2 -= 1;
-                            func_00223958(var_s1_4);
+                            FldRainSplashSpawn(var_s1_4);
                         }
                         var_s1_4 += 1;
                         if (var_s1_4 < temp_v0_11) {

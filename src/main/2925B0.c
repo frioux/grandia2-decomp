@@ -17,14 +17,14 @@ struct O {
 };
 extern s16 dbgPointer[];
 extern s32 dbgCellWidth, dbgCellHeight;
-extern s32 func_002902E8(s32, s32, s32, s32, s32, s32);
+extern s32 dbgPointInRect(s32, s32, s32, s32, s32, s32);
 
-void func_002925B0(W *w) {
+void dbgWidgetRelease(W *w) {
     if (dbgPointer[2] & 1) {
         return;
     }
     w->flags &= ~0x80;
-    if (func_002902E8(w->x, w->y, w->w, w->h, dbgPointer[0] / dbgCellWidth - w->owner->x, dbgPointer[1] / dbgCellHeight - w->owner->y)) {
+    if (dbgPointInRect(w->x, w->y, w->w, w->h, dbgPointer[0] / dbgCellWidth - w->owner->x, dbgPointer[1] / dbgCellHeight - w->owner->y)) {
         if (w->type == 2) {
             w->flags ^= 4;
         }
@@ -69,13 +69,13 @@ typedef struct  {
     u8 unk24[0x20];
     s32 unk44;
 } Menu;
-extern s16 D_003F9F22[];
+extern s16 dbgPointerY[];
 extern s32 dbgCellHeight;
-extern s32 D_00401940;
-extern void func_00293DE8(Menu *);
-extern void func_002920F8(Widget *);
+extern s32 dbgHoldCount;
+extern void dbgMenuOpen(Menu *);
+extern void dbgSliderPress(Widget *);
 
-void func_00292690(Widget *w) {
+void dbgWidgetPress(Widget *w) {
     s32 line;
     if (w->enabled == 0) {
         return;
@@ -85,29 +85,29 @@ void func_00292690(Widget *w) {
         menu->dx = ((w->w < menu->w) ? ((w->w >> 1) - (menu->w >> 1)) : ((menu->w >> 1) - (w->w >> 1))) + w->x;
         menu->dy = w->y;
         menu->unk44 = 1;
-        func_00293DE8(menu);
+        dbgMenuOpen(menu);
         return;
     } else
         if (w->type == 5) {
-        func_002920F8(w);
+        dbgSliderPress(w);
         return;
     } else
         if (w->type == 6) {
         w->flags |= 0x80;
-        line = ((w->top + (D_003F9F22[0] / dbgCellHeight)) - w->window->y) - w->y;
+        line = ((w->top + (dbgPointerY[0] / dbgCellHeight)) - w->window->y) - w->y;
         if (w->line != line) {
             w->line = line;
-            D_00401940 = 0;
+            dbgHoldCount = 0;
             return;
         }
-        if (D_00401940 < 0x11) {
-            D_00401940 = 0x11;
+        if (dbgHoldCount < 0x11) {
+            dbgHoldCount = 0x11;
             if (w->action != 0) {
                 w->action(w);
             }
             return;
         }
-        D_00401940 = 0;
+        dbgHoldCount = 0;
     } else {
         w->flags = (w->flags | 0x80) ^ 2;
     }

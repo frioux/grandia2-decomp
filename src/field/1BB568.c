@@ -22,7 +22,7 @@ typedef struct {
 } FieldState;
 
 extern u16 gMsgState;
-extern MapArrow D_002381D0[8];
+extern MapArrow gMenuTutorialArrows[8];
 extern NJS_TEXANIM D_002410B8[];
 extern NJS_TEXLIST gMenuTexList;
 extern FieldState gMenuState;
@@ -30,7 +30,7 @@ extern u16 gMenuPage;
 extern s32 gMenuFrame;
 
 /* draws the map's arrows, each pointing its way and bobbing */
-void func_001BB568(void) {
+void MenuDrawTutorialArrows(void) {
     NJS_SPRITE sprite;
     NJS_TEXANIM *anim;
     s32 i;
@@ -44,40 +44,40 @@ void func_001BB568(void) {
     sprite.p.z = 0.0f;
     sprite.tanim = D_002410B8;
     for (i = 0; i < 8; i++) {
-        if (D_002381D0[i].kind == 0xFFFF || D_002381D0[i].unk7 == -1) {
+        if (gMenuTutorialArrows[i].kind == 0xFFFF || gMenuTutorialArrows[i].unk7 == -1) {
             continue;
         }
-        if (gMenuPage == 0xFFFF || D_002381D0[i].kind == 0) {
+        if (gMenuPage == 0xFFFF || gMenuTutorialArrows[i].kind == 0) {
             continue;
         }
-        if (!D_002381D0[i].always) {
-            if (D_002381D0[i].event != gMenuPage) {
+        if (!gMenuTutorialArrows[i].always) {
+            if (gMenuTutorialArrows[i].event != gMenuPage) {
                 continue;
             }
-            if (D_002381D0[i].event == 0x4210) {
-                if ((D_002381D0[i].value & 0xF) != gMenuState.step / 6 + 1) {
+            if (gMenuTutorialArrows[i].event == 0x4210) {
+                if ((gMenuTutorialArrows[i].value & 0xF) != gMenuState.step / 6 + 1) {
                     continue;
                 }
-                if (((D_002381D0[i].value & 0xF0) >> 4) != gMenuState.floor + 1) {
+                if (((gMenuTutorialArrows[i].value & 0xF0) >> 4) != gMenuState.floor + 1) {
                     continue;
                 }
             }
         }
-        if (D_002381D0[i].always == 1) {
-            if (gMenuState.done[gMenuPage >> 12][D_002381D0[i].event] != D_002381D0[i].value) {
+        if (gMenuTutorialArrows[i].always == 1) {
+            if (gMenuState.done[gMenuPage >> 12][gMenuTutorialArrows[i].event] != gMenuTutorialArrows[i].value) {
                 continue;
             }
         }
-        anim = &D_002410B8[D_002381D0[i].kind];
-        sprite.p.x = D_002381D0[i].x;
-        if (D_002381D0[i].bob == 1) {
+        anim = &D_002410B8[gMenuTutorialArrows[i].kind];
+        sprite.p.x = gMenuTutorialArrows[i].x;
+        if (gMenuTutorialArrows[i].bob == 1) {
             sprite.p.x += __builtin_fabsf(gMenuFrame % anim->sx - (anim->sx >> 1));
         }
-        sprite.p.y = D_002381D0[i].y;
-        if (D_002381D0[i].bob == 0) {
+        sprite.p.y = gMenuTutorialArrows[i].y;
+        if (gMenuTutorialArrows[i].bob == 0) {
             sprite.p.y += __builtin_fabsf(gMenuFrame % anim->sy - (anim->sy >> 1));
         }
-        switch (D_002381D0[i].kind) {
+        switch (gMenuTutorialArrows[i].kind) {
         case 0:
             sprite.ang = 0x4000;
             break;

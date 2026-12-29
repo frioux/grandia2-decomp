@@ -8,16 +8,16 @@ typedef union {
 } Qword;
 
 extern u32 *gsPacketPtr;
-extern u32 *D_00820B80;
-extern u32 *D_00820B88;
-extern u32 *D_00820B8C;
-extern s32 D_00820B98;
+extern u32 *vifDmaTagPtr;
+extern u32 *vifRecordEndPtr;
+extern u32 *vifRecordStart;
+extern s32 vifUnpackAddr;
 
-void func_002609E8(void) {
-    D_00820B8C = D_00820B88 = gsPacketPtr;
+void vifRecordBegin(void) {
+    vifRecordStart = vifRecordEndPtr = gsPacketPtr;
 }
 
-void func_00260A08(u32 a, u32 b) {
+void vifAddRefTag(u32 a, u32 b) {
     u32 *p = gsPacketPtr;
 
     ((Qword *)p)->q = 0;
@@ -25,24 +25,24 @@ void func_00260A08(u32 a, u32 b) {
     ((Qword *)p)->w[1] = a;
     p += 4;
     gsPacketPtr = p;
-    D_00820B80 = p;
+    vifDmaTagPtr = p;
 }
 
-void func_00260A40(void) {
+void vifAddCntTag(void) {
     u32 *p = gsPacketPtr;
 
     ((Qword *)p)->q = 0;
     ((Qword *)p)->w[0] = 0x10000000;
     p += 4;
-    D_00820B98 = 0;
+    vifUnpackAddr = 0;
     gsPacketPtr = p;
 }
 
-extern s32 D_00820B98;
+extern s32 vifUnpackAddr;
 
-s32 func_00260A70(void) {
+s32 vifResetUnpackAddr(void) {
     s32 ret;
 
-    D_00820B98 = 0;
+    vifUnpackAddr = 0;
     return ret;
 }

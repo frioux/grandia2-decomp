@@ -32,7 +32,7 @@ void func_01451520(s32 a0) {
     njSetTexture(M(s32, v4, 0x8));
     M(f32, M(s32, v4, 0x4), 0x20) = (M(f32, M(s32, v4, 0x4), 0x28) = M(f32, v4, 0x27c));
     M(f32, M(s32, v4, 0x4), 0x24) = M(f32, v4, 0x280);
-    func_00257580(3);
+    njCnkSetEasyMultiLight(3);
     njCnkSetEasyMultiLightSwitch(1, 0);
     njCnkSetEasyMultiAmbient(0.0f, 0.0f, 0.0f);
     v10[0] = M(f32, M(s32, v4, 0x4), 0x8) - M(f32, (*((s32 *) btlCameraShotPtr)), 0x20);
@@ -102,7 +102,7 @@ void func_01451520(s32 a0) {
         *((f32 *) (v60[0] + 36)) = M(f32, M(s32, v4, 0x4), 0x8) + (M(f32, v4, 0x47c) * 1.2e+03f);
         M(f32, (v60[0] + 36), 0x4) = 0.2f;
         M(f32, (v60[0] + 36), 0x8) = M(f32, M(s32, v4, 0x4), 0x10) + (M(f32, v4, 0x47c) * 1.2e+03f);
-        func_00258FA0((u8 *) v60, 2, 0x80000062);
+        njDrawTriangle3D((u8 *) v60, 2, 0x80000062);
         func_0010B058((u8 *) v60);
     }
     if (0.0f < M(f32, v4, 0x484)) {
