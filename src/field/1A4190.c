@@ -24,5 +24,5 @@ void MenuDrawItemDescription(s32 row, s32 page) {
     r.y = 0;
     r.stride = 0x200;
     r.text = entry + 0x12;
-    TextDrawProportional(&r, 0x28);
+    TextRenderSjisString(&r, 0x28);
 }

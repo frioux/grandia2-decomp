@@ -8,6 +8,7 @@
 
 #include "common.h"
 #include "sd.h"
+#include "field_pad.h"
 #include "slots.h"
 
 /* MsgState.flags */
@@ -184,14 +185,6 @@ static inline void SndSendBank(s16 *bank) {
 #define sysSprintf ((s32 (*)(char *, char *, ...))*(s32 *)sprintfSlot)
 #define sysMemset ((void *(*)(void *, s32, s32))*(s32 *)memsetSlot)
 #define sysMemcpy ((void *(*)(void *, void *, s32))*(s32 *)memcpySlot)
-
-/* The game's controller state: buttons newly pressed this frame at +0x10. */
-typedef struct {
-    u8 pad0[8];
-    s32 held;
-    s32 unkC;
-    s32 pressed;
-} FieldPad;
 
 #define PAD_B 0x02
 #define PAD_A 0x04

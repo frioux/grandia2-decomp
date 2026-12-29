@@ -6,7 +6,7 @@ extern s32 D_00236BC8;
 extern s32 MapWallGetCount(void);
 extern s32 MapWallGet(s32);
 
-void DebugDrawBorders(void) {
+void DebugDrawMapWalls(void) {
     s32 count;
     s32 i;
 
@@ -16,9 +16,9 @@ void DebugDrawBorders(void) {
             s32 *entry = (s32 *)MapWallGet(i);
 
             if (entry[0] == 1) {
-                DebugDrawBorderFence((BorderLine *)(entry + 1), 0x88404040, 200.0f);
+                DebugDrawWallStrip((BorderLine *)(entry + 1), 0x88404040, 200.0f);
             } else if (entry[0] == 2) {
-                DebugDrawBorderCylinder((BorderCircle *)(entry + 1), 0x88404040, 200.0f);
+                DebugDrawWallCylinder((BorderCircle *)(entry + 1), 0x88404040, 200.0f);
             }
         }
     }
@@ -149,35 +149,35 @@ void DebugCharacterPage(void) {
     }
     character = ChrTenantGetChecked(D_00236BEC);
     motion = (Motion *)character->parts;
-    DebugPrintf(0xA0002, STR_0023EF18);
-    DebugPuts((D_00236BE8 + 5) | 0x10000, STR_0023EF28);
-    DebugPrintf(0xA0003, STR_0023EF30, count);
-    DebugPrintf(0x20005, STR_0023EF40, D_00236BEC);
+    njPrint(0xA0002, STR_0023EF18);
+    njPrintC((D_00236BE8 + 5) | 0x10000, STR_0023EF28);
+    njPrint(0xA0003, STR_0023EF30, count);
+    njPrint(0x20005, STR_0023EF40, D_00236BEC);
     if (character != NULL) {
-        DebugPrintf(0x20006, STR_0023EF50, character->id);
-        DebugPrintf(0x20007, STR_0023EF60, character->unk4);
-        DebugPrintf(0xC0007, STR_0023EF70, character->unk6);
-        DebugPrintf(0x20008, STR_0023EF80, character->flags);
-        DebugPrintf(0xF0008, STR_0023EF90, character->unkA);
-        DebugPrintf(0x20009, STR_0023EFA0, character->unk4A);
-        DebugPrintf(0x2000A, STR_0023EFB0, character->unk14);
+        njPrint(0x20006, STR_0023EF50, character->id);
+        njPrint(0x20007, STR_0023EF60, character->unk4);
+        njPrint(0xC0007, STR_0023EF70, character->unk6);
+        njPrint(0x20008, STR_0023EF80, character->flags);
+        njPrint(0xF0008, STR_0023EF90, character->unkA);
+        njPrint(0x20009, STR_0023EFA0, character->unk4A);
+        njPrint(0x2000A, STR_0023EFB0, character->unk14);
         model = character->model;
-        DebugPrintf(0x2000B, STR_0023EFC0, model->rotation[0], model->rotation[1], model->rotation[2]);
-        DebugPrintf(0x2000C, STR_0023EFE0, character->position[0], character->position[1], character->position[2]);
-        DebugPrintf(0x2000D, STR_0023F000, (f32)(character->angle * 360.0 / 65536.0));
-        DebugPrintf(0x2000E, STR_0023F010, character->unk44);
-        DebugPrintf(0x2000F, STR_0023F020, character->unk45);
-        DebugPrintf(0x20011, STR_0023F030);
-        DebugPrintf(0x20012, STR_0023F040, model->unk38);
-        DebugPrintf(0x20013, STR_0023F050, model->unk40);
-        DebugPrintf(0x20014, STR_0023F060, model->unk32);
+        njPrint(0x2000B, STR_0023EFC0, model->rotation[0], model->rotation[1], model->rotation[2]);
+        njPrint(0x2000C, STR_0023EFE0, character->position[0], character->position[1], character->position[2]);
+        njPrint(0x2000D, STR_0023F000, (f32)(character->angle * 360.0 / 65536.0));
+        njPrint(0x2000E, STR_0023F010, character->unk44);
+        njPrint(0x2000F, STR_0023F020, character->unk45);
+        njPrint(0x20011, STR_0023F030);
+        njPrint(0x20012, STR_0023F040, model->unk38);
+        njPrint(0x20013, STR_0023F050, model->unk40);
+        njPrint(0x20014, STR_0023F060, model->unk32);
         if (motion != NULL) {
-            DebugPrintf(0x20015, STR_0023F070, motion->unk8);
+            njPrint(0x20015, STR_0023F070, motion->unk8);
         }
-        DebugPrintf(0x20016, STR_0023F080, D_00236BE4[0]);
+        njPrint(0x20016, STR_0023F080, D_00236BE4[0]);
         if (character->parts != NULL) {
             for (i = 0; i < 4; i++) {
-                DebugPrintf((i + 0x17) | 0x20000, STR_0023F090, i, *(u8 *)((s32)character->parts + (i << 4) + 0x19));
+                njPrint((i + 0x17) | 0x20000, STR_0023F090, i, *(u8 *)((s32)character->parts + (i << 4) + 0x19));
             }
         }
     }

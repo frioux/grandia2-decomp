@@ -72,11 +72,11 @@ s32 SndPlay(s32 handle, s32 sound) {
     request.unk8 = 0;
     request.unkC = 0;
     request.unk10 = 0;
-    error = sdPlay(&request);
+    error = sdPlayFn(&request);
     if (error == 0) {
         return 0;
     }
-    sdStop(handle);
+    sdStopFn(handle);
     func_00207828(0x70002, 0);
     return error;
 }

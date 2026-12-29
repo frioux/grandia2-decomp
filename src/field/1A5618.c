@@ -45,7 +45,7 @@ extern s32 D_002388E4;
 extern s32 D_002388EC;
 extern s32 gMenuHeadingTexList;
 
-void TextDrawProportional(TextRender *render, s32 length);
+void TextRenderSjisString(TextRender *render, s32 length);
 void TextDrawSjisProportional(s32 file, void *slot, s32 offset, s32 size);
 
 /* Draws the name of the skill in slot `index` of skill `id`'s set (or entry
@@ -89,7 +89,7 @@ void MenuDrawSetSkillName(s32 id, s32 index) {
             r.y = 0;
             r.stride = 0x200;
             r.text = entry->name;
-            TextDrawProportional(&r, 0x28);
+            TextRenderSjisString(&r, 0x28);
         }
     } else {
         TextDrawSjisProportional(D_002388E4, &gMenuHeadingTexList, 0, 0x200);

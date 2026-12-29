@@ -30,5 +30,5 @@ void MenuDrawItemHelp(s32 row, s32 page) {
     r.y = 0;
     r.stride = 0x200;
     r.text = entry + 0x12;
-    TextDrawTwoColumns(&r, 0x28);
+    TextRenderProportionalString(&r, 0x28);
 }

@@ -78,7 +78,7 @@ extern void *FieldReadData(s32 read);
 extern s32 FieldReadFree(s32 read);
 extern s32 ScriptVarRead(s32 arg0, s32 var);
 extern s32 MsgTextCopy(u16 id, u8 *out, s32 boxed);
-extern void TextDrawProportional();
+extern void TextRenderSjisString();
 extern s32 MenuLoadTexture(TexList *list);
 extern s32 func_001A3E50(s32 flag);
 
@@ -179,7 +179,7 @@ s32 AreaMapOpen(void) {
                 render.x = 0;
                 render.y = 0;
                 render.text = buf;
-                TextDrawProportional(&render, n);
+                TextRenderSjisString(&render, n);
                 D_00246C24++;
                 D_00246C28++;
             }
@@ -200,7 +200,7 @@ s32 AreaMapOpen(void) {
                 render.y = 0;
                 render.stride = 0x200;
                 render.text = buf;
-                TextDrawProportional(&render, n);
+                TextRenderSjisString(&render, n);
                 count++;
             }
         }

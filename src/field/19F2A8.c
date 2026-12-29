@@ -21,7 +21,7 @@ void TextDrawChar(TextRender *r) {
 
 /* Draws the next character or two at the message window's cursor and returns
  * where the text goes on. */
-u8 *TextDrawNextTwo(TextRender *render) {
+u8 *TextDrawBoxLine(TextRender *render) {
     u8 *p = render->text;
     s32 i;
     u16 code;

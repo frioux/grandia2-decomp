@@ -37,7 +37,7 @@ void EvtSystemFlagSet(s32, s32, s32);
 void func_00227B20(f32 *, Model *, s32);
 s32 FieldCamGetZoomMode(void);
 u8 *PartyGetState(void);
-void func_00212DC8(s32, s32);
+void CamLockSet(s32, s32);
 void FadeGet(f32 *, f32 *);
 void FldInputLockSet(s32, s32);
 
@@ -109,7 +109,7 @@ void func_001F6CD0(Task *o) {
                     D_002471B4 = x;
                     D_002471B8 = y;
                     D_002471BC = z;
-                    func_00212DC8(0, 1);
+                    CamLockSet(0, 1);
                     c = PartyGetMemberById(9);
                     c->flags &= ~1;
                     o->flags |= 0x10;

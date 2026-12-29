@@ -15,7 +15,7 @@ typedef struct {
     u8 pad5;
 } PartEvent;
 
-void ModelShowPart(void *model, s32 part, s32 show);
-void MotionPlayPartEvents(PartEvent *event, f32 frame, void *first, void *second);
+void ChrModelSetPartVisible(void *model, s32 part, s32 show);
+void MotionPartEventsRun(PartEvent *event, f32 frame, void *first, void *second);
 
 #endif

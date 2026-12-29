@@ -38,7 +38,7 @@ void PartyPickMotionD(s32 step, Model *model, s32 other) {
         if (D_00237158 == 0) {
             ObjSetMotion(model, 2, 0.0f);
         }
-        MotionPlayPartEvents(D_00237050, model->frame, model, other);
+        MotionPartEventsRun(D_00237050, model->frame, model, other);
         if (!ChrMotIsEnd(model)) {
             D_00237158++;
             break;
@@ -49,7 +49,7 @@ void PartyPickMotionD(s32 step, Model *model, s32 other) {
         if (D_00237158 == 0) {
             ObjSetMotion(model, 3, 0.0f);
         }
-        MotionPlayPartEvents(D_00237098, model->frame, model, other);
+        MotionPartEventsRun(D_00237098, model->frame, model, other);
         if (!ChrMotIsEnd(model)) {
             D_00237158++;
         } else {

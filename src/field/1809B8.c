@@ -120,7 +120,7 @@ void DebugSoundPage(void) {
     showStep = 0;
     sound = &(**(DebugSound ***)0x104000)[D_0023670C];
     if (gFieldPad->held & 0x200) {
-        if (gFieldPad->unkC & 0x10000) {
+        if (gFieldPad->down & 0x10000) {
             if (gFieldPad->pressed & 0x10) {
                 D_002459A4--;
             }

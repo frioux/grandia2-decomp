@@ -37,26 +37,26 @@ void DebugSaveTotalsDraw(void) {
         seconds = 0x66FF2E2;
     }
     seconds /= 30;
-    DebugPrintf(0x20013, STR_0023DFF8, status->gold);
-    DebugPrintf(0x20014, STR_0023E010, status->skillPoints);
-    DebugPrintf(0x20015, STR_0023E028, status->magicPoints);
-    DebugPrintf(0x20016, STR_0023E040, status->ai);
-    DebugPrintf(0x20017, STR_0023E058, status->encounters);
-    DebugPrintf(0x20018, STR_0023E070, status->escapes);
-    DebugPrintf(0x20019, STR_0023E088, status->defeats);
-    DebugPrintf(0x2001A, STR_0023E0A0, status->continues);
-    DebugPrintf(0x2001B, STR_0023E0B8, seconds / 3600, seconds / 60 % 60, seconds % 60);
-    DebugColor(0xFFC0C000);
+    njPrint(0x20013, STR_0023DFF8, status->gold);
+    njPrint(0x20014, STR_0023E010, status->skillPoints);
+    njPrint(0x20015, STR_0023E028, status->magicPoints);
+    njPrint(0x20016, STR_0023E040, status->ai);
+    njPrint(0x20017, STR_0023E058, status->encounters);
+    njPrint(0x20018, STR_0023E070, status->escapes);
+    njPrint(0x20019, STR_0023E088, status->defeats);
+    njPrint(0x2001A, STR_0023E0A0, status->continues);
+    njPrint(0x2001B, STR_0023E0B8, seconds / 3600, seconds / 60 % 60, seconds % 60);
+    njPrintColor(0xFFC0C000);
     if (gDebugCursor.line != 8) {
-        DebugPuts((((gDebugCursor.column + 0x10) << 16) | (gDebugCursor.line + 0x13)) + 1, STR_0023E0D8);
+        njPrintC((((gDebugCursor.column + 0x10) << 16) | (gDebugCursor.line + 0x13)) + 1, STR_0023E0D8);
     } else if (gDebugCursor.column < 3) {
-        DebugPuts((((gDebugCursor.column + 0x10) << 16) | 0x1B) + 1, STR_0023E0D8);
+        njPrintC((((gDebugCursor.column + 0x10) << 16) | 0x1B) + 1, STR_0023E0D8);
     } else if (gDebugCursor.column < 5) {
-        DebugPuts((((gDebugCursor.column + 0x11) << 16) | 0x1B) + 1, STR_0023E0D8);
+        njPrintC((((gDebugCursor.column + 0x11) << 16) | 0x1B) + 1, STR_0023E0D8);
     } else if (gDebugCursor.column < 7) {
-        DebugPuts((((gDebugCursor.column + 0x12) << 16) | 0x1B) + 1, STR_0023E0D8);
+        njPrintC((((gDebugCursor.column + 0x12) << 16) | 0x1B) + 1, STR_0023E0D8);
     }
-    DebugColor(0xFFC0C0C0);
+    njPrintColor(0xFFC0C0C0);
 }
 
 /* One item of the item file; the two offsets are from the file's start. */
@@ -131,13 +131,13 @@ extern s32 gDebugItem; /* the item shown */
 extern ItemView gDebugItemView;
 extern s8 D_00246600;
 extern u8 *mapModelTable; /* the item file */
-extern NJS_TEXLIST gMenuTextWindow;
+extern NJS_TEXLIST gMenuTextTexList;
 
 void MenuDrawWindow(MenuWindow *window, s32 style);
 void MenuDrawItemName(s32 item, s32 row);
 
 /* Picks the item and changes how many of it the save has. */
-void DebugItemInput(void) {
+void DebugItemCountsInput(void) {
     SaveStatus *save = gSaveData;
 
     if (gFieldPad->pressed & 0x40) {
@@ -185,7 +185,7 @@ void DebugItemInput(void) {
 }
 
 /* The item page: one item's record and its equipment or use data. */
-void DebugItemPage(void) {
+void DebugItemCountsDraw(void) {
     NJS_SPRITE sprite;
     NJS_TEXANIM anim[] = {{0x100, 0x18, 0, 0, 0, 0, 0xFF, 0xC0, 0, 0}};
     MenuWindow window = {1, 0x240, 0x18, 32.0f, 408.0f, 1.0f, -32.0f};
@@ -195,7 +195,7 @@ void DebugItemPage(void) {
 
     item += gDebugItem;
     sprite.ang = 0;
-    sprite.tlist = &gMenuTextWindow;
+    sprite.tlist = &gMenuTextTexList;
     sprite.tanim = anim;
     sprite.sy = sprite.sx = 1.0f;
     sprite.p.z = 0.0f;

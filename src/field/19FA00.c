@@ -71,7 +71,7 @@ void TextDrawSjisProportional(u8 *text, void *texture, s32 page, s32 width) {
  * is a line break. */
 
 /* Fixed pitch. */
-void TextDrawString(TextRender *render, s32 length) {
+void TextRenderString(TextRender *render, s32 length) {
     u8 *p = render->text;
     s32 count = 0;
     s32 newlines = 0;
@@ -103,7 +103,7 @@ void TextDrawString(TextRender *render, s32 length) {
                 break;
             }
             code = p[0];
-            if (p[1] == 0) { /* TextDrawProportional skips the terminator here */
+            if (p[1] == 0) { /* TextRenderSjisString skips the terminator here */
                 p++;
             } else {
                 p++;
@@ -133,7 +133,7 @@ void TextDrawString(TextRender *render, s32 length) {
 
 /* Proportional: each character is as wide as its glyph and 3 more. A '|' takes
  * a column but is not drawn. */
-void TextDrawProportional(TextRender *render, s32 length) {
+void TextRenderSjisString(TextRender *render, s32 length) {
     u8 *p = render->text;
     s32 count = 0;
     s32 x = 0;
@@ -219,7 +219,7 @@ void TextDrawProportional(TextRender *render, s32 length) {
 
 /* Proportional, in two columns: the text goes on at x 240 after the last word
  * that ends before it. */
-void TextDrawTwoColumns(TextRender *render, s32 length) {
+void TextRenderProportionalString(TextRender *render, s32 length) {
     u8 *p = render->text;
     u8 *ahead = p;
     s32 count = 0;

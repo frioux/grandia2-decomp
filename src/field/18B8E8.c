@@ -5,7 +5,7 @@
 #define WALL_ATTR(color) (((color >> 24) & 0xFF) != 0xFF ? 0x62 : 0x22)
 
 /* draws a fence along the points, from `height` above to `height` below the player */
-void DebugDrawBorderFence(BorderLine *line, s32 color, f32 height) {
+void DebugDrawWallStrip(BorderLine *line, s32 color, f32 height) {
     NJS_POINT3COL strip;
     NJS_COLOR *colors = (NJS_COLOR *)gFieldWorkBuffer;
     NJS_VECTOR *points = (NJS_VECTOR *)(colors + line->count * 2);
@@ -34,7 +34,7 @@ void DebugDrawBorderFence(BorderLine *line, s32 color, f32 height) {
 }
 
 /* draws the circle as an octagon, `pos.y` above the player */
-void DebugDrawBorderCircle(BorderCircle *circle) {
+void DebugDrawWallCircle(BorderCircle *circle) {
     NJS_POINT3COL line;
     f32 s;
     f32 c;
@@ -57,11 +57,11 @@ void DebugDrawBorderCircle(BorderCircle *circle) {
         colors[i].color = 0xFFC0C0C0;
     }
     line.num = 9;
-    njDrawLine3D(&line, 8, 2);
+    njDrawLine3DFn(&line, 8, 2);
 }
 
-/* draws the circle as the wall DebugDrawBorderFence draws */
-void DebugDrawBorderCylinder(BorderCircle *circle, s32 color, f32 height) {
+/* draws the circle as the wall DebugDrawWallStrip draws */
+void DebugDrawWallCylinder(BorderCircle *circle, s32 color, f32 height) {
     NJS_POINT3COL strip;
     f32 s;
     f32 c;

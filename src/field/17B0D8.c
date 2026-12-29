@@ -29,7 +29,7 @@ extern s32 sPerfCursorLine;
 extern char *gDebugOffOn[];
 extern char *gDebugCornerNames[];
 
-char *MdtVersion(void);
+char *FieldMapVersionString(void);
 void ProfileSetOn(s32 on);
 s32 ProfileIsOn(void);
 
@@ -120,7 +120,7 @@ void DebugPerformancePage(void) {
     DebugPrintf(0x1A0004, STR_0023C4A8, gLibVersion);
     DebugPrintf(0x1A0005, STR_0023C4B8, STR_0023C4C8);
     DebugPrintf(0x1A0006, STR_0023C4D8, STR_0023C4E8);
-    DebugPrintf(0x1A0007, STR_0023C4F8, MdtVersion());
+    DebugPrintf(0x1A0007, STR_0023C4F8, FieldMapVersionString());
     DebugPuts((sPerfCursorLine + 4) | 0x10000, STR_0023C508);
     on = gPerfShow & 1;
     DebugPrintf(0x20004, STR_0023C510, gDebugOffOn[on]);

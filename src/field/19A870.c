@@ -44,7 +44,7 @@ Actor *ChrTenantFindById(u8 index);
 Party *FldCamConfigGet();
 Effect *FldObjFindById(u8 index);
 Object *PartyGetMemberById(s32);
-s32 func_002075C0(s32, s32, s32);
+s32 ScriptFlagTestBit(s32, s32, s32);
 void PartyPickReset(void);
 void FldInputLockSet(s32, s32);
 
@@ -58,7 +58,7 @@ void PartyPickOpen(Screen *screen) {
     value = 0;
     D_0023718F = value;
     party = FldCamConfigGet();
-    screen->mode = func_002075C0(0x1E, 1, 1);
+    screen->mode = ScriptFlagTestBit(0x1E, 1, 1);
     for (i = 0; i < 4; i++) {
         s32 who = screen->member[i];
 

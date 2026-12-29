@@ -96,7 +96,7 @@ void ShopSetupText(s32 screen) {
         render.y = 0;
         for (i = 0; i < 5; i++, render.page++) {
             render.text = ((ShopNames *)shop)->names[i];
-            TextDrawProportional(&render, 8);
+            TextRenderSjisString(&render, 8);
         }
         TextDrawSjisProportional(gMenuStrings[9], &gMenuTextTexList, 0x14, 0x80);
         TextDrawSjisProportional(gMenuStrings[10], &gMenuTextTexList, 0, 0x200);
@@ -112,7 +112,7 @@ void ShopSetupText(s32 screen) {
         render.y = 0;
         for (i = 0; i < 5; i++, render.page++) {
             render.text = ((ShopNames *)shop)->names[i];
-            TextDrawProportional(&render, 8);
+            TextRenderSjisString(&render, 8);
         }
         ShopDrawItemNames(gShopListTop, category);
         MenuDrawItemName(gMenuItemLists[(category << 8) + selected], 9);
@@ -131,7 +131,7 @@ void ShopSetupText(s32 screen) {
         render.y = 0;
         for (i = 0; i < 5; i++, render.page++) {
             render.text = ((ShopNames *)shop)->names[i];
-            TextDrawProportional(&render, 8);
+            TextRenderSjisString(&render, 8);
         }
         if (first) {
             TextDrawSjisProportional(gMenuStrings[11], &gMenuTextTexList, 0x19, 0x40);

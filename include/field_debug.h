@@ -1,6 +1,8 @@
-#include "slots.h"
 #ifndef FIELD_DEBUG_H
 #define FIELD_DEBUG_H
+
+#include "slots.h"
+#include "field_pad.h"
 
 /*
  * The field's debug menu (FIELD.BIN 0x178000-0x191000, docs/binaries.md).
@@ -13,16 +15,6 @@
 #define DebugPrintf ((void (*)(s32, const char *, ...))*(s32 *)njPrintSlot)
 #define DebugPuts ((void (*)(s32, const char *))*(s32 *)njPrintCSlot)
 #define DebugColor ((void (*)(u32))*(s32 *)njPrintColorSlot)
-
-/* a controller as the main loop reads it */
-typedef struct {
-    u8 pad0[8];
-    u32 held;
-    u32 unkC;
-    u32 pressed; /* went down this frame */
-} DebugPad;
-
-extern DebugPad *gFieldPad; /* port 1, read every frame by the main loop */
 
 /*
  * The page shown, category << 8 | item. 0 is the top menu, 0x100 and 0x200 the

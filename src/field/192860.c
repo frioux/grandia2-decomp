@@ -19,8 +19,8 @@ typedef struct {
 } TextRender;
 
 void MsgPortraitUpload(s32 slot, u8 face);
-s32 func_00193500(s32 face, char *name);
-void TextDrawString(TextRender *render, s32 length);
+s32 MsgNameCopy(s32 face, char *name);
+void TextRenderString(TextRender *render, s32 length);
 
 /* Puts `face` in portrait slot `index`; renders its name plate on the left. */
 void MsgPortraitShow(u16 index, u8 face, u8 side) {
@@ -34,7 +34,7 @@ void MsgPortraitShow(u16 index, u8 face, u8 side) {
     }
     if (face != 0xFF && side == 0 && gPortraits[index].face != face) {
         sysMemset(name, 0, 0x20);
-        length = func_00193500(face, name);
+        length = MsgNameCopy(face, name);
         gPortraits[index].nameLength = length;
         if (gPortraits[index].named == 0xFF) {
             gPortraits[index].named = 0;
@@ -61,7 +61,7 @@ void MsgPortraitShow(u16 index, u8 face, u8 side) {
             render.y = 0;
             render.text = name;
             gMsgTextColor = 0xF;
-            TextDrawString(&render, length);
+            TextRenderString(&render, length);
             gMsgTextColor = 0xF;
             D_00237292 &= ~2;
         }

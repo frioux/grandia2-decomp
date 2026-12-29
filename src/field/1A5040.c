@@ -52,7 +52,7 @@ extern s32 gMenuHeadingTexList;
 
 void MenuDrawItemName(s16 item, s32 row);
 s32 ScriptVarCompare(u8 width, u16 offset, u32 value, u8 op);
-void TextDrawProportional(TextRender *render, s32 length);
+void TextRenderSjisString(TextRender *render, s32 length);
 void TextDrawSjisProportional(s32 file, void *slot, s32 offset, s32 size);
 void MenuDrawSlotEntry(s32 id, s32 index, s32 line, s32 member);
 
@@ -86,7 +86,7 @@ void MenuDrawSkillName(s32 index, u16 value) {
         r.y = 0;
         r.stride = 0x200;
         r.text = entry->name;
-        TextDrawProportional(&r, 0x28);
+        TextRenderSjisString(&r, 0x28);
     }
 }
 

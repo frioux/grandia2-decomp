@@ -1,5 +1,4 @@
 #include "common.h"
-#include "field_obj.h"
 #include "field_msg.h"
 #include "slots.h"
 
@@ -48,16 +47,27 @@ void MsgClose(void);
 void MsgFrameUpdate(void);
 void MsgFrameDraw(void);
 
-void ObjMoveToC(FieldMover *m, NJS_VECTOR *to) {
+typedef struct {
+    f32 x, y, z;
+} Point;
+
+typedef struct {
+    u8 pad0[8];
+    Point pos;
+    u8 pad14[0x34];
+    Point moved;
+} Tracked;
+
+void ObjMoveToC(Tracked *t, Point *to) {
     f32 x, y, z;
 
     z = to->z;
     y = to->y;
     x = to->x;
-    m->moved.x = x - m->pos.x;
-    m->moved.y = y - m->pos.y;
-    m->moved.z = z - m->pos.z;
-    m->pos.x = x;
-    m->pos.y = y;
-    m->pos.z = z;
+    t->moved.x = x - t->pos.x;
+    t->moved.y = y - t->pos.y;
+    t->moved.z = z - t->pos.z;
+    t->pos.x = x;
+    t->pos.y = y;
+    t->pos.z = z;
 }

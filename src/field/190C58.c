@@ -85,24 +85,24 @@ void DebugIconPage(void) {
             D_00236CB4 = 0;
         }
     }
-    DebugPrintf(0xA0002, STR_0023FB00);
-    DebugPuts((D_00236CB0 + 5) | 0x10000, STR_0023FB08);
-    DebugPrintf(0xA0003, STR_0023FB10, D_00236CB4);
+    njPrint(0xA0002, STR_0023FB00);
+    njPrintC((D_00236CB0 + 5) | 0x10000, STR_0023FB08);
+    njPrint(0xA0003, STR_0023FB10, D_00236CB4);
     icon = func_001F3BD0(D_00236CB4);
     if (icon == 0) {
         D_00236CB4 -= 1;
     } else {
         f32 x, y, z;
 
-        DebugPrintf(0x20005, STR_0023FB20, icon->unk2);
-        DebugPrintf(0x20006, STR_0023FB30, icon->unk4);
-        DebugPrintf(0x20007, STR_0023FB40, icon->unk5);
-        DebugPrintf(0x20008, STR_0023FB50, icon->unk6);
-        DebugPrintf(0x20009, STR_0023FB60, icon->unk8);
+        njPrint(0x20005, STR_0023FB20, icon->unk2);
+        njPrint(0x20006, STR_0023FB30, icon->unk4);
+        njPrint(0x20007, STR_0023FB40, icon->unk5);
+        njPrint(0x20008, STR_0023FB50, icon->unk6);
+        njPrint(0x20009, STR_0023FB60, icon->unk8);
         x = icon->at->x;
         y = icon->at->y;
         z = icon->at->z;
-        DebugPrintf(0x2000A, STR_0023FB70, x, y, z);
+        njPrint(0x2000A, STR_0023FB70, x, y, z);
     }
 }
 s32 FileLoadByName(char *name, s32 mode, void *to) {

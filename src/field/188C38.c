@@ -2,7 +2,7 @@
 
 extern u16 gMenuPage;
 extern void DebugSaveTotalsDraw(void);
-extern void DebugItemPage(void);
+extern void DebugItemCountsDraw(void);
 extern void DebugMemberStatsDraw(void);
 
 void DebugStatusEditDraw(void) {
@@ -15,7 +15,7 @@ void DebugStatusEditDraw(void) {
     case 0x110:
     case 0x120:
     case 0x130:
-        DebugItemPage();
+        DebugItemCountsDraw();
         break;
     case 0x3000:
     case 0x3100:

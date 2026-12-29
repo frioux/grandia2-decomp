@@ -1,5 +1,6 @@
 #include "common.h"
 #include "slots.h"
+#include "field_pad.h"
 
 extern s32 SndAlloc(s32);
 extern void SndPlay(s32, s32);
@@ -56,7 +57,6 @@ extern s32 D_00239E90;
 extern s8 gFieldNextProgram;
 extern s32 D_0023A3A0;
 extern s32 D_0023A3A4;
-extern s32 gFieldPad;
 extern char D_00244468[];
 extern char D_00244478[];
 

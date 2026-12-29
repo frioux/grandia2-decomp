@@ -105,7 +105,7 @@ void MenuDrawSetSkill(s32 id, s32 index, s32 line) {
             r.y = 0;
             r.stride = 0x100;
             r.text = entry;
-            TextDrawProportional(&r, 0x12);
+            TextRenderSjisString(&r, 0x12);
         }
     } else {
         TextDrawSjisProportional(D_002388E0[0], &gMenuTextTexList, line, 0x100);

@@ -7,7 +7,7 @@ extern char D_0023FFD8[]; /* its format */
 void func_00207828(s32 code, char *note);
 
 /* Prepares `sound` on slot `handle`. */
-s32 SndSlotLoad(s32 handle, s32 sound) {
+s32 SndEmitterSetVolume(s32 handle, s32 sound) {
     struct {
         s32 handle;
         s32 sound;

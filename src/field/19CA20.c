@@ -35,6 +35,6 @@ s32 func_0019CA20(void) {
 }
 
 /* Hands a bank already in memory to the sound driver. */
-void SndLoadBank(s16 *bank) {
+void SndBankFlush(s16 *bank) {
     SndSendBank(bank);
 }

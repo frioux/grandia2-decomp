@@ -10,7 +10,7 @@ extern u8 gParty[];
 extern u8 camField[];
 extern u8 D_0023A2C8[];
 extern u8 D_0023A308[];
-extern void DebugDrawBorders(void);
+extern void DebugDrawMapWalls(void);
 extern void MsgAutoCloseHold(void);
 extern void PartyDrawPass(u8 *);
 extern void ChrTenantDrawPass(void);
@@ -60,6 +60,6 @@ void FieldDraw(void) {
         if (D_00239809 == 1) {
             EvtAreaDebugDrawList(1);
         }
-        DebugDrawBorders();
+        DebugDrawMapWalls();
     }
 }

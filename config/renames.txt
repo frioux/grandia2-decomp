@@ -3987,3 +3987,35 @@ field func_001DD1B0 EvtAreaGatherNear lists the enabled areas of target 2 whose 
 field func_001F2228 OccWrapAngles3 wraps three binary angles into half a turn, the degrees version is OccWrapDegrees3
 field gFaceTexList msgFaceTexList portrait textures used by the face sprites, this spelling keeps MsgDrawPortraits matching
 all vifPacketBuffer vifPacketData the two 2 MB packet buffers, this spelling keeps vifPacketSend matching
+field D_002386C0 gMenuCardText the texts those pages (and the save point's, 0x205B70) show
+field func_002221E0 FogSetRange near, near step, far, far step
+field func_00222500 FadeSet color and rate, the debug menu's Fade Color and Fade Rate
+field func_00222518 FadeGet named with the match
+field D_00236490 gDebugOffOn the strings Off and On
+field D_00236498 gDebugOutIn the strings Out and In
+field D_002364D0 gDebugCornerNames named with the match
+field D_00236470 gPerfCorner where the performance figures are drawn, 0 to 8
+field D_00239807 gFixed30Fps the debug menu's Fixed 30FPS, the main loop waits by it
+field D_00239808 gPerfShow the debug menu's Disp Perf
+field D_0023981C gBackColor 0xRRGGBB, the debug menu's Back Color
+field D_00239E8C gLibVersion named with the match
+field D_00239EB8 gDrawVertices counted while drawing, the performance page clears them
+field D_00239EBC gDrawPolygons named with the match
+field D_00239EC4 gDrawObjects named with the match
+field D_00239EC8 gDrawParts named with the match
+field D_0023A240 gPerfStats buffer use and times, filled by the call at 0x1006E8
+field D_00245888 sPerfCursor named with the match
+field D_0024588C sPerfCursorLine named with the match
+field D_00236628 sEffectCursor named with the match
+field D_0023662C sEffectCursorLine named with the match
+field func_0021A548 ProfileSetOn the debug menu's Calc Profile
+field func_0021A558 ProfileIsOn named with the match
+field D_00236B64 gDebugItem named with the match
+field D_00246610 gDebugItemView whether the use data or the equipment data is shown
+field func_0018B820 DebugDrawBorderLine a line through the border points
+field D_00236B14 gDebugMemoryAddress the address the memory page shows
+field D_00245A24 gDebugMemoryDigit the digit of it being changed
+field D_00245A28 gDebugMemoryText the lines of the dump
+field D_0023DA50 gDebugMemoryHeads the column heads
+field D_002425C8 gMenuWheelPages the page each place of the wheel stands for
+field func_0019A9F8 PartyPickClose undoes PartyPickOpen and resets the choice

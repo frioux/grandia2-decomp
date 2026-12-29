@@ -32,9 +32,9 @@ void DebugBorderPage(void) {
             }
         }
     }
-    DebugPuts(0xA0002, STR_0023EEE8);
-    DebugPuts((D_00236BDC + 5) | 0x10000, STR_0023EEF8);
-    DebugPrintf(0x20005, STR_0023EF00, D_00236BD0[D_00236BC8]);
+    njPrintC(0xA0002, STR_0023EEE8);
+    njPrintC((D_00236BDC + 5) | 0x10000, STR_0023EEF8);
+    njPrint(0x20005, STR_0023EF00, D_00236BD0[D_00236BC8]);
 }
 
 /* draws a line through the points */
@@ -54,5 +54,5 @@ void DebugDrawBorderLine(BorderLine *line) {
         colors[i].color = 0xFFC0C0C0;
     }
     strip.num = line->count;
-    njDrawLine3D(&strip, strip.num - 1, 2);
+    njDrawLine3DFn(&strip, strip.num - 1, 2);
 }

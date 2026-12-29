@@ -1,4 +1,4 @@
-/* Score 1837: draws the wheel of places: the ring of markers, the party's
+/* Score 1802: draws the wheel of places: the ring of markers, the party's
  * figures on it and the pointer to the chosen one. Data and control flow are
  * worked out; the order of a few loads and of the pointer's stores differ. */
 #include "common.h"
@@ -72,7 +72,7 @@ extern Offsets D_002425D0;
 extern s32 gMenuFrame;
 extern void *D_00238264;
 extern s32 EvtScnrFlagGet(s32 flag);
-extern void DrawQuadTexture(Quad *quad);
+extern s32 DrawQuadTexture(Quad *quad);
 extern void DrawSpriteScaled(NJS_SPRITE *sprite, s32 n, f32 pri, u32 attr);
 
 void MenuTutorialDraw(void) {
@@ -84,6 +84,9 @@ void MenuTutorialDraw(void) {
     Quad window;
     s32 i;
     s32 n;
+    do {
+    }
+    while (0);
     quad.unk0 = D_00239E28.unk4;
     quad.x1 = D_00239E28.x1;
     quad.y1 = D_00239E28.y1;

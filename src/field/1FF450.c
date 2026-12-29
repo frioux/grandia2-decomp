@@ -55,7 +55,7 @@ extern void FileChunkParse(void *, s32, s32);
 extern void func_001FFDA0(void *, s32);
 extern void MdlPoolSelect(void *);
 extern void FieldMapChunksSetup(s32);
-extern void SndLoadBank(void *bank);
+extern void SndBankFlush(void *bank);
 extern void FieldMapSetup(void);
 
 s32 FieldMapLoad(s32 map) {
@@ -271,7 +271,7 @@ s32 FieldMapLoad(s32 map) {
             }
             if (FieldReadSectors(handle) != 0) {
                 u8 *extra = FieldReadData(handle);
-                SndLoadBank(extra);
+                SndBankFlush(extra);
                 FieldHeapFree(extra);
             }
             FieldReadFree(handle);

@@ -6,7 +6,7 @@ extern u16 gMenuPage; /* which menu page is open: the high nibble is the menu */
 
 void MenuWindowsSetup(void);
 void MenuTopSetupText(void);
-void MenuDrawCardPage(void);
+void MenuCardSetupText(void);
 void MenuItemSetupText(void);
 void MenuSkillSetupText(void);
 void MenuEquipSetupText(void);
@@ -83,7 +83,7 @@ void MenuSetupPageText(void) {
     case 0xE020:
     case 0xE800:
     case 0xE810:
-        MenuDrawCardPage();
+        MenuCardSetupText();
         break;
     }
 }

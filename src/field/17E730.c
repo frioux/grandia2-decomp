@@ -4,7 +4,6 @@
 
 extern s32 D_0023664C;
 extern s8 D_00239801;
-extern void *gFieldPad;
 
 void DebugNindowsPage(void) {
     s32 (*temp_a2)();

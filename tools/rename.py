@@ -172,8 +172,7 @@ def unshadow(paths, names):
             return "" if found.setdefault(name, own) != own else m[0]
         new = EXTERN.sub(keep, text)
         if new != text:
-            if write:
-                path.write_text(new, errors="surrogateescape")
+            path.write_text(new, errors="surrogateescape")
             changed += 1
     return changed
 

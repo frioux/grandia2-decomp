@@ -21,9 +21,9 @@ typedef struct {
 } BorderCircle;
 
 void DebugDrawBorderLine(BorderLine *line);
-void DebugDrawBorderFence(BorderLine *line, s32 color, f32 height);
-void DebugDrawBorderCircle(BorderCircle *circle);
-void DebugDrawBorderCylinder(BorderCircle *circle, s32 color, f32 height);
+void DebugDrawWallStrip(BorderLine *line, s32 color, f32 height);
+void DebugDrawWallCircle(BorderCircle *circle);
+void DebugDrawWallCylinder(BorderCircle *circle, s32 color, f32 height);
 
 /* the first argument is what to draw, then the number of lines or triangles
  * and the drawing attributes */

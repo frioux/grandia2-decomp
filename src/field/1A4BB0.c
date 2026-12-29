@@ -125,7 +125,7 @@ void MenuDrawSlotEntry(s32 id, s32 index, s32 line, s32 member) {
             r.y = 0;
             r.stride = 0x100;
             r.text = entry->name;
-            TextDrawProportional(&r, 0x12);
+            TextRenderSjisString(&r, 0x12);
         }
     } else {
         TextDrawSjisProportional(D_002388E0[1], &gMenuTextTexList, line, 0x100);
@@ -184,7 +184,7 @@ void MenuDrawSlotSkillHelp(s32 id, s32 index)
       r.y = 0;
       r.stride = 0x200;
       r.text = (u8 *) entry + 0x44;
-      TextDrawProportional(&r, 0x28);
+      TextRenderSjisString(&r, 0x28);
     }
   }
   else

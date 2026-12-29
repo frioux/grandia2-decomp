@@ -79,7 +79,7 @@ s32 MenuMemberPanelSetState(s32 a, s32 b, s32 c);
 s32 MenuLoadResourcePack(void);
 void MenuWheelInit(void);
 void func_00204AE0(s32 value);
-void func_00205E10(s32 value);
+void SaveMessageDraw(s32 value);
 void FadeGet(f32 *sin, f32 *cos);
 
 s32 MenuOpenStep(void) {
@@ -179,7 +179,7 @@ s32 MenuOpenStep(void) {
         MenuSetupCommandLabels();
         if ((gMenuPage & 0xF000) == 0xE000) {
             MenuSetupScreenLabels();
-            func_00205E10(0);
+            SaveMessageDraw(0);
         }
         MenuSetupPageText();
         (*(s32 (**)(u8 *, s32, s32))memsetSlot)(gFieldWorkBuffer, 0, 0x4000);

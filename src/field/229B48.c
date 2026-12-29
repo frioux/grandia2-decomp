@@ -1,18 +1,5 @@
 #include "common.h"
 
-extern u8 gphWipe[];
-extern s8 D_00239ECC;
-extern void func_00207828(s32, s32);
-extern void WipeDrawSlide(void *);
-extern void WipeDrawDiagonal(void *);
-extern void WipeDrawBars(void *);
-extern void WipeDrawSides(void *);
-extern void WipeDrawSlideFast(void *);
-
-u8 *WipeGet(void) {
-    return gphWipe;
-}
-
 typedef struct {
     s8 active;
     s8 state;
@@ -22,6 +9,17 @@ typedef struct {
 } Sequence;
 
 extern Sequence gphWipe;
+extern s8 D_00239ECC;
+extern void NoteLogAdd(s32, s32);
+extern void WipeDrawSlide(void *);
+extern void WipeDrawDiagonal(void *);
+extern void WipeDrawBars(void *);
+extern void WipeDrawSides(void *);
+extern void WipeDrawSlideFast(void *);
+
+u8 *WipeGet(void) {
+    return (u8 *)&gphWipe;
+}
 
 void WipeUpdate(void) {
     s32 state;
@@ -31,7 +29,7 @@ void WipeUpdate(void) {
     }
     state = gphWipe.state;
     if ((u32)state >= 7) {
-        func_00207828(0x90000, 0);
+        NoteLogAdd(0x90000, 0);
         gphWipe.active = 0;
         return;
     }

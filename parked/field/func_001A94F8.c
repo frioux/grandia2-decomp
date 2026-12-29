@@ -30,7 +30,7 @@ extern s32 D_002372B0;
 extern s32 D_002372B4;
 extern s32 gMenuState[];
 extern u8 D_002373E0;
-extern s32 D_002386C0[];
+extern s32 gMenuCardText[];
 extern s32 D_0023875C;
 extern u8 gMenuTextTexList[];
 extern u16 gMenuPage;
@@ -266,8 +266,8 @@ void MenuCardPageUpdate(void) {
                     while (0);
                     D_00237298 = 1;
                     SaveMessageDraw(0);
-                    TextDrawSjisProportional(D_002386C0[4], gMenuTextTexList, 6, 0x200);
-                    TextDrawSjisProportional((gMenuPage != 0xE000) ? (D_002386C0[13]) : (D_002386C0[12]), gMenuTextTexList, 0xB, 0x80);
+                    TextDrawSjisProportional(gMenuCardText[4], gMenuTextTexList, 6, 0x200);
+                    TextDrawSjisProportional((gMenuPage != 0xE000) ? (gMenuCardText[13]) : (gMenuCardText[12]), gMenuTextTexList, 0xB, 0x80);
                 }
             } else
                 if ((slots->result != 0xFFFFFF01) && (info->unk4C != 1)) {
@@ -276,7 +276,7 @@ void MenuCardPageUpdate(void) {
                 D_00237298 = 1;
                 gMenuPage &= 0xFFCD;
                 SaveMessageDraw(0);
-                TextDrawSjisProportional(D_002386C0[4], gMenuTextTexList, 6, 0x200);
+                TextDrawSjisProportional(gMenuCardText[4], gMenuTextTexList, 6, 0x200);
             } else
                 if ((slots->result == 0xFFFFFF01) && (info->unk4C == 1)) {
                 func_00204B48(port);
@@ -284,7 +284,7 @@ void MenuCardPageUpdate(void) {
                 D_00237298 = 1;
                 gMenuPage &= 0xFFCD;
                 SaveMessageDraw(0);
-                TextDrawSjisProportional(D_002386C0[4], gMenuTextTexList, 6, 0x200);
+                TextDrawSjisProportional(gMenuCardText[4], gMenuTextTexList, 6, 0x200);
             } else
                 if (gMenuPage & 2) {
                 if (gFieldPad->pressed & 6) {
@@ -300,7 +300,7 @@ void MenuCardPageUpdate(void) {
                     if ((slots->result != 0xFFFFFF01) && (slots->result != 0xFFFFFF03)) {
                     if (D_002372AC != 0) {
                         if ((D_002372AC == 1) || (gFieldPad->pressed != 0)) {
-                            TextDrawSjisProportional(D_002386C0[4], gMenuTextTexList, 6, 0x200);
+                            TextDrawSjisProportional(gMenuCardText[4], gMenuTextTexList, 6, 0x200);
                             D_002372AC = 0;
                         } else {
                             D_002372AC--;

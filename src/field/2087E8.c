@@ -6,7 +6,7 @@ f32 InvSqrt(f32 x);
 
 /* Snaps a direction to whichever of the four axis directions in the ground
  * plane it is nearest; y is kept. */
-void func_002087E8(f32 *in, f32 *out) {
+void FieldVecSnapAxis(f32 *in, f32 *out) {
     f32 x = *in++;
     f32 y = in[0];
     f32 z = in[1];

@@ -40,7 +40,7 @@ void PartyPickMotionE(s32 step, Model *model, s32 other) {
         if (D_00237160 == 0) {
             ObjSetMotion(model, 2, 0.0f);
         }
-        MotionPlayPartEvents(D_002370C8, model->frame, model, other);
+        MotionPartEventsRun(D_002370C8, model->frame, model, other);
         if (!ChrMotIsEnd(model)) {
             D_00237160++;
             break;
@@ -51,7 +51,7 @@ void PartyPickMotionE(s32 step, Model *model, s32 other) {
         if (D_00237160 == 0) {
             ObjSetMotion(model, 3, 0.0f);
         }
-        MotionPlayPartEvents(D_002370F8, model->frame, model, other);
+        MotionPartEventsRun(D_002370F8, model->frame, model, other);
         if (!ChrMotIsEnd(model)) {
             D_00237160++;
         } else {
@@ -62,13 +62,13 @@ void PartyPickMotionE(s32 step, Model *model, s32 other) {
 }
 
 /* Plays the events of `frame` on the models `first` and `second`. */
-void MotionPlayPartEvents(PartEvent *event, f32 frame, void *first, void *second) {
+void MotionPartEventsRun(PartEvent *event, f32 frame, void *first, void *second) {
     while (event->frame != 0xFFFF) {
         if (fabsf((s16)event->frame - frame) < 0.01f) {
             void *model = event->second == 0 ? first : second;
 
             if (!(event->flags & 0xFE)) {
-                ModelShowPart(model, event->part, ~event->flags & 1);
+                ChrModelSetPartVisible(model, event->part, ~event->flags & 1);
             }
         }
         if (frame + 1.0f < (s16)event->frame) {

@@ -1,7 +1,7 @@
 #include "common.h"
 #include "field_draw.h"
 
-extern void MenuDrawWheel(void);
+extern void MenuTopDrawPage(void);
 extern void MenuItemDrawPage(void);
 extern void MenuSkillDrawPage(void);
 extern void MenuEquipDrawPage(void);
@@ -36,7 +36,7 @@ void MenuDrawPage(void) {
     gMenuFrame++;
     switch (gMenuPage) {
     case 0xFFFF:
-        MenuDrawWheel();
+        MenuTopDrawPage();
         break;
     case 0:
     case 0x100:

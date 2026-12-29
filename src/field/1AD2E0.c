@@ -17,7 +17,7 @@ void MenuTopDrawWindows(void) {
 }
 
 /* Draws the wheel and the title of the page chosen on it. */
-void MenuDrawWheel(void) {
+void MenuTopDrawPage(void) {
     MenuWindow window = D_00240178;
     s32 page = gMenuWheelPages[D_00237938.choice];
 
