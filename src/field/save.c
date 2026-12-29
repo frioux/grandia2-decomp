@@ -142,7 +142,7 @@ extern S23A390 *gMenuSaveList;
 extern u8 gMenuTextTexList[];
 extern s32 gMenuCardText[];
 extern s32 D_00238708;
-extern s32 D_00238738;
+extern s32 gMenuCardRowText;
 extern s32 D_0023873C;
 extern s32 D_00238740;
 extern s32 D_00238744;
@@ -165,8 +165,8 @@ extern u8 *gSaveImageData;
 extern s32 gSaveFileBuffer;
 extern void McFormat(s32);
 extern u8 *gMenuCardIcons;
-extern u8 *D_002395BC;
-extern u8 *D_002395C0;
+extern u8 *gSaveNewImage;
+extern u8 *gSaveVisual;
 extern char D_00244AD8[];
 extern char D_00244AE8[];
 extern s32 MenuPickRandomMember(void);
@@ -493,7 +493,7 @@ void SaveRowTextDraw(s32 id, s32 slot) {
     r.unk18 = 0x200;
     switch (id & 0xF000) {
         case 0x1000:
-            SaveTextLinesDraw(D_00238738);
+            SaveTextLinesDraw(gMenuCardRowText);
             break;
         case 0x2000:
             SaveTextLinesDraw(D_0023873C);
@@ -685,8 +685,8 @@ u32 SaveFileWriteStart(s32 port, s32 file) {
     member = picked;
     palette = gMenuCardIcons + (member << 11);
     icon = palette + 0x20;
-    visual = D_002395C0;
-    gSaveImageData = D_002395BC;
+    visual = gSaveVisual;
+    gSaveImageData = gSaveNewImage;
     SaveGameBuild(gSaveImageData);
     gSaveImageData[0xE71] = member;
     text = gSaveImageData + 0x14;

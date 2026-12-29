@@ -258,8 +258,8 @@ extern u8 D_00239DC8[];
 extern f32 gCamScreenWidth;
 extern f32 gCamTiltFrames;
 extern f32 gCamTurnSpeed;
-extern f32 gCamTurnPressureL;
-extern f32 gCamTurnPressureR;
+extern f32 gCamTurnTriggerR;
+extern f32 gCamTurnTriggerL;
 extern s32 __fixunssfsi(f32);
 extern s32 gCamTiltMode;
 extern s32 gCamMatrixStack;
@@ -1847,38 +1847,38 @@ void CamPadTurn(CamPad *pad, FieldCamera *cam) {
     angle = (cam->yaw * 360.0) / 65536.0;
     limit = CamEdgeFade();
     speed = gCamTurnSpeed * limit;
-    if ((gCamTurnPressureR * decay) > ((f32) pad->pressureR)) {
-        t = PadPressureRatio(__fixunssfsi(gCamTurnPressureR));
+    if ((gCamTurnTriggerL * decay) > ((f32) pad->pressureR)) {
+        t = PadPressureRatio(__fixunssfsi(gCamTurnTriggerL));
         angle += (t * t) * speed;
-        gCamTurnPressureR *= decay;
-        if (gCamTurnPressureR < 10.0f) {
-            gCamTurnPressureR = 0.0f;
+        gCamTurnTriggerL *= decay;
+        if (gCamTurnTriggerL < 10.0f) {
+            gCamTurnTriggerL = 0.0f;
         }
     } else
         if (pad->pressureR > 20) {
         t = PadPressureRatio(pad->pressureR - 20);
         angle += (t * t) * speed;
-        gCamTurnPressureR = pad->pressureR;
+        gCamTurnTriggerL = pad->pressureR;
     }
-    if (((f32) pad->pressureL) < (gCamTurnPressureL * decay)) {
-        t = PadPressureRatio(__fixunssfsi(gCamTurnPressureL));
+    if (((f32) pad->pressureL) < (gCamTurnTriggerR * decay)) {
+        t = PadPressureRatio(__fixunssfsi(gCamTurnTriggerR));
         angle -= (t * t) * speed;
-        gCamTurnPressureL *= decay;
-        if (gCamTurnPressureL < 10.0f) {
-            gCamTurnPressureL = 0.0f;
+        gCamTurnTriggerR *= decay;
+        if (gCamTurnTriggerR < 10.0f) {
+            gCamTurnTriggerR = 0.0f;
         }
     } else
         if (pad->pressureL > 20) {
         t = PadPressureRatio(pad->pressureL - 20);
         angle -= (t * t) * speed;
-        gCamTurnPressureL = pad->pressureL;
+        gCamTurnTriggerR = pad->pressureL;
     }
     cam->yaw = (angle * 65536.0) / 360.0;
 }
 
 void CamPadTurnReset(void) {
-    (*(s32 *) &gCamTurnPressureR) = 0;
-    (*(s32 *) &gCamTurnPressureL) = 0;
+    (*(s32 *) &gCamTurnTriggerL) = 0;
+    (*(s32 *) &gCamTurnTriggerR) = 0;
 }
 
 void CamPadTilt(CamPad *pad, FieldCamera *camera) {

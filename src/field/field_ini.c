@@ -17,8 +17,8 @@ extern s8 gFieldIniPartyMembers[];
 extern s32 gFieldIniMainFlag;
 extern s32 gFieldIniExp;
 extern s32 gFieldIniGold;
-extern s32 D_002396E8;
-extern s32 D_002396EC;
+extern s32 gFieldIniSkillPoints;
+extern s32 gFieldIniMagicPoints;
 extern s8 gFieldIniAllItems;
 extern s8 gFieldIniDevMode;
 extern s8 gFieldIniMonsterContact;
@@ -62,12 +62,12 @@ s32 FieldIniGoldGet(void) {
     return gFieldIniGold;
 }
 
-s32 FieldIniCurrency1Get(void) {
-    return D_002396E8;
+s32 FieldIniSkillPointsGet(void) {
+    return gFieldIniSkillPoints;
 }
 
-s32 FieldIniCurrency2Get(void) {
-    return D_002396EC;
+s32 FieldIniMagicPointsGet(void) {
+    return gFieldIniMagicPoints;
 }
 
 s8 FieldIniAllItemsGet(void) {
@@ -310,10 +310,10 @@ void FieldIniRead(void) {
                 text = IniReadDecimal(IniSkipAssign(text + 4), &gFieldIniGold);
                 text = IniLineEnd(text);
             } else if (strncmp(text, STR_00244BC8, 2) == 0) {
-                text = IniReadDecimal(IniSkipAssign(text + 2), &D_002396E8);
+                text = IniReadDecimal(IniSkipAssign(text + 2), &gFieldIniSkillPoints);
                 text = IniLineEnd(text);
             } else if (strncmp(text, STR_00244BD0, 2) == 0) {
-                text = IniReadDecimal(IniSkipAssign(text + 2), &D_002396EC);
+                text = IniReadDecimal(IniSkipAssign(text + 2), &gFieldIniMagicPoints);
                 text = IniLineEnd(text);
             } else {
                 while (*text++ != '\n') {
