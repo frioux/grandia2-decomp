@@ -8590,3 +8590,4 @@ field gCamTurnPressureR gCamTurnTriggerL how hard the left shoulder button was l
 field gCamTurnPressureL gCamTurnTriggerR as gCamTurnTriggerL, compared with 0x18
 field D_00247390 gFieldPadState FieldPadRead's copy of the controller, with the repeats added
 battle D_0016B920 btlCharacterKoParts [behaviour] per character, the two model parts BtlChrStateKo hides or shows
+battle D_00167630 btlPowerStageRates eleven factors indexed by the attack or defence boost plus 5 in BtlHitCalc's and the move damage functions; the table btlSpeedStageRates for agility and movement follows it
