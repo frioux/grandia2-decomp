@@ -481,7 +481,7 @@ void UnitTurnTick(Actor *unit) {
                 } else if (sheet->maxMp < sheet->mp) {
                     sheet->mp = sheet->maxMp;
                 }
-                BtlHudDamageNumSpawn((s32)((f32)sheet->maxMp * btlUnitMpRegen[unit->index]), UnitPartPosition(unit->index, 1), 2);
+                BtlHudDamageNumSpawn((s32)((f32)sheet->maxMp * btlUnitMpRegen[unit->index]), &UnitPartPosition(unit->index, 1)->p, 2);
                 SePlay(10, &unit->position);
             }
         }
@@ -583,7 +583,7 @@ void UnitDraw(Actor *unit) {
             ((void (*)(s32, f32))*(s32 *)njSetCnkMotionSlot)(unit->motion, unit->frame);
             if (!EnvLightPickNearest(&unit->position, unit)) {
                 ModelDrawHooked(unit->model);
-                if ((btlUnitBlend[unit->index] > 0.0f) || (unit->visible & UNIT_BLEND_ADD)) {
+                if ((btlUnitBlend[unit->index] > 0.0f) || (unit->visible & UNIT_STAYS_LIT)) {
                     DrawViewSet(0);
                 }
             } else {
@@ -597,7 +597,7 @@ void UnitDraw(Actor *unit) {
                 } else {
                     ((void (*)(NJS_OBJECT *, s32, s32, f32))*(s32 *)njCnkEasyDrawShapeMotionSlot)(unit->model, unit->motion, unit->shape, unit->frame);
                 }
-                if ((btlUnitBlend[unit->index] > 0.0f) || (unit->visible & UNIT_BLEND_ADD)) {
+                if ((btlUnitBlend[unit->index] > 0.0f) || (unit->visible & UNIT_STAYS_LIT)) {
                     DrawViewSet(0);
                 }
             } else {

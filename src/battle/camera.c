@@ -706,8 +706,8 @@ void BtlCamProcActorAndTarget(BattleCamera *camera, CameraShot *shot) {
         scale = ratio + 1.0f;
         camera->target.x = (other->x * ratio + actor->position.x) / scale;
         camera->target.z = (other->z * ratio + position->z) / scale;
-        a = UnitPartPosition(shot->actor->index, 1);
-        height = UnitPartPosition(shot->actor->target, 1)->y;
+        a = &UnitPartPosition(shot->actor->index, 1)->p;
+        height = UnitPartPosition(shot->actor->target, 1)->p.y;
         camera->roll = 0;
         shot->step++;
         camera->target.y = (a->y + height) * 0.5f + 50.0f;
@@ -730,7 +730,7 @@ void BtlCamProcSideOn(BattleCamera *camera, CameraShot *shot) {
         shot->step++;
     }
     camera->target.x = actor->position.x;
-    camera->target.y = UnitPartPosition(actor->index, 1)->y + 50.0f;
+    camera->target.y = UnitPartPosition(actor->index, 1)->p.y + 50.0f;
     camera->target.z = position->z;
     if (other->z < position->z) {
         camera->pitch = 0x38E3;

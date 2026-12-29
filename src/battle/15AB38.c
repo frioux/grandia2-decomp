@@ -1,12 +1,12 @@
 #include "common.h"
 
-typedef struct  {
+typedef struct {
     u8 pad0[0x16];
     s8 type;
     s8 target;
     u8 pad18[0x54];
 } Move15AB38;
-typedef struct  {
+typedef struct {
     s32 id;
     u8 pad4[0x44];
     s32 state;

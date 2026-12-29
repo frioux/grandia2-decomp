@@ -4,16 +4,9 @@
 #include "battle.h"
 #include "slots.h"
 #include "btl_actor.h"
-
-typedef struct {
-    u8 pad0[0x30];
-    Vec3f place;
-} Light00124B28;
-
-typedef struct {
-    u8 pad0[0x2C];
-    f32 level;              /* +0x2C */
-} View00124C80;
+#include "btl_env.h"
+#include "btl_draw.h"
+#include "btl_camera.h"
 
 typedef struct {
     f32 corner[4];          /* filled in for each disc */
@@ -21,9 +14,6 @@ typedef struct {
 } Quad00124C80;
 
 extern f32 btlFlareStrength;
-extern Light00124B28 btlLight;
-extern void UtilWorldToScreen(s32, Vec3f *, f32 *);
-extern View00124C80 envStageParam;
 extern Vec3f btlLightSunPosition;
 extern u8 btlFlareTexList[];
 
@@ -41,9 +31,9 @@ void EnvFlareDrawSprite(s32 index, f32 *quad, f32 alpha, f32 step, f32 size) {
     f32 screen[4];
 
     (*(void (**)(s32, s32))njSetQuadTextureSlot)(index + 1, ((s32)(alpha * 255.0f) << 24) | 0xFFFFFF);
-    place.x = btlCameraShot.target.x + (btlLight.place.x - btlCameraShot.target.x) * step;
-    place.y = btlCameraShot.target.y + (btlLight.place.y - btlCameraShot.target.y) * step;
-    place.z = btlCameraShot.target.z + (btlLight.place.z - btlCameraShot.target.z) * step;
+    place.x = btlCameraShot.target.x + (btlLight.sunPosition.x - btlCameraShot.target.x) * step;
+    place.y = btlCameraShot.target.y + (btlLight.sunPosition.y - btlCameraShot.target.y) * step;
+    place.z = btlCameraShot.target.z + (btlLight.sunPosition.z - btlCameraShot.target.z) * step;
     UtilWorldToScreen(0, &place, screen);
     quad[0] = screen[0] - size;
     quad[2] = screen[0] + size;
@@ -59,7 +49,7 @@ void EnvFlareDraw(void) {
     f32 alpha;
     f32 scale;
 
-    if (btlFlareStrength <= 0.0f || envStageParam.level <= 0.0f) {
+    if (btlFlareStrength <= 0.0f || envStageParam.flare <= 0.0f) {
         return;
     }
     UtilWorldToScreen(0, &btlLightSunPosition, screen);
@@ -84,7 +74,7 @@ void EnvFlareDraw(void) {
     if (256.0f < screen[0]) {
         alpha = 0.0f;
     } else {
-        alpha = (256.0f - screen[0]) * 0.00390625f * envStageParam.level * btlFlareStrength;
+        alpha = (256.0f - screen[0]) * 0.00390625f * envStageParam.flare * btlFlareStrength;
     }
     if (0.0f < alpha) {
         njColorBlendingMode(0, 8);

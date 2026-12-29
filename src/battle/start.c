@@ -273,7 +273,7 @@ void BtlSpecialIntroCamLookUp(BattleCamera *camera, CameraShot *shot) {
         u16 low;
 
         camera->distanceStep = btlUnits[4].radius * 1.5f + 100.0f;
-        at = UnitPartPosition(4, 1);
+        at = &UnitPartPosition(4, 1)->p;
         camera->target.x = at->x;
         y = at->y;
         camera->target.y = y;
@@ -318,7 +318,7 @@ void BtlSpecialIntroCamPullBack(BattleCamera *camera, CameraShot *shot) {
         s32 facing;
 
         camera->distance = 250.0f;
-        at = UnitPartPosition(4, 1);
+        at = &UnitPartPosition(4, 1)->p;
         camera->target.x = at->x;
         camera->pitch = 0x3E00;
         camera->target.y = at->y + btlUnits[4].radius * 0.2f;

@@ -1,10 +1,10 @@
 #include "common.h"
 
-typedef struct  {
+typedef struct {
     s8 condition;
     s8 weight[5];
 } Pattern;
-typedef struct  {
+typedef struct {
     u8 unk0[0x12];
     s16 mp;
     s16 sp;
@@ -15,12 +15,12 @@ typedef struct  {
     s8 move;
     u8 unk2B[0x11];
 } Skill;
-typedef struct  {
+typedef struct {
     u8 unk0[0xC4];
     Pattern patterns[4];
     Skill skills[5];
 } Kind;
-typedef struct  {
+typedef struct {
     s32 index;
     u8 unk4[0x54];
     s32 target;

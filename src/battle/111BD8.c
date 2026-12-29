@@ -1,7 +1,7 @@
 #include "common.h"
 #include "slots.h"
 
-typedef struct  {
+typedef struct {
     u32 unk0[2];
     u32 held;
     u32 unkC;

@@ -419,7 +419,7 @@
 #define njCnkSimpleDrawMotionSlot 0x100544
 #define njCnkSimpleDrawMotionLinkSlot 0x100548
 #define njCnkSimpleDrawObjectSlot 0x10054C
-#define njCnkSimpleDrawObject (*(void (**)(Model00132E38 *))njCnkSimpleDrawObjectSlot)
+#define njCnkSimpleDrawObject (*(void (**)(void *))njCnkSimpleDrawObjectSlot)
 #define njCnkSimpleDrawShapeMotionSlot 0x100550
 #define njCnkSimpleDrawShapeMotionLinkSlot 0x100554
 #define njCnkSimpleMultiDrawModelSlot 0x100558
@@ -472,17 +472,17 @@
 #define njDrawPolygon3DExSetDataSlot 0x1005F8
 #define njDrawPolygon3DExStartSlot 0x1005FC
 #define njDrawQuadTextureSlot 0x100600
-#define njDrawQuadTexture (*(void (**)(Rect00118B08 *, f32))njDrawQuadTextureSlot)
+#define njDrawQuadTexture (*(void (**)(void *, f32))njDrawQuadTextureSlot)
 #define njDrawQuadTextureExSlot 0x100604
-#define njDrawQuadTextureEx (*(void (**)(Turned00118B08 *))njDrawQuadTextureExSlot)
+#define njDrawQuadTextureEx (*(void (**)(void *))njDrawQuadTextureExSlot)
 #define njDrawScrollSlot 0x100608
-#define njDrawScroll (*(void (**)(Sprite *))njDrawScrollSlot)
+#define njDrawScroll (*(void (**)(void *))njDrawScrollSlot)
 #define njDrawShapeMotionSlot 0x10060C
 #define njDrawShapeMotionLinkSlot 0x100610
 #define njDrawSprite2DSlot 0x100614
 #define njDrawSprite2D (*(void (**)(NJS_SPRITE *, s32, f32, u32))njDrawSprite2DSlot)
 #define njDrawSprite3DSlot 0x100618
-#define njDrawSprite3D (*(void (**)(Sprite00123770 *, s32, s32))njDrawSprite3DSlot)
+#define njDrawSprite3D (*(void (**)(void *, s32, s32))njDrawSprite3DSlot)
 #define njDrawTextureSlot 0x10061C
 #define njDrawTexture (*(void (**)(QuadVert *, s32, s32, s32))njDrawTextureSlot)
 #define njDrawTexture3DSlot 0x100620
@@ -495,7 +495,7 @@
 #define njDrawTexture3DHExSetDataSlot 0x100638
 #define njDrawTexture3DHExStartSlot 0x10063C
 #define func_00258EE8Slot 0x100640
-#define func_00258EE8 (*(void (**)(Vertex00118E78 *, s32, s32, s32))func_00258EE8Slot)
+#define func_00258EE8 (*(void (**)(void *, s32, s32, s32))func_00258EE8Slot)
 #define njDrawTextureNumSlot 0x100644
 #define njDrawTriangle2DSlot 0x100648
 #define njDrawTriangle2D (*(void (**)(Shape *, s32, s32))njDrawTriangle2DSlot)
@@ -670,7 +670,7 @@
 #define njProjectSlot 0x100834
 #define njProject2Slot 0x100838
 #define njProjectScreenSlot 0x10083C
-#define njProjectScreen (*(void (**)(void *, Vec0010E080 *, f32 *))njProjectScreenSlot)
+#define njProjectScreen (*(void (**)(s32, void *, f32 *))njProjectScreenSlot)
 #define njPtclDrawModelSlot 0x100840
 #define njPtclDrawMotionSlot 0x100844
 #define njPtclDrawObjectSlot 0x100848
@@ -875,7 +875,7 @@
 #define njUnitRotPortionSlot 0x100A9C
 #define njUnitTransPortionSlot 0x100AA0
 #define njUnitVectorSlot 0x100AA4
-#define njUnitVector (*(void (**)(Vec3f *))njUnitVectorSlot)
+#define njUnitVector (*(void (**)(void *))njUnitVectorSlot)
 #define njUserClippingSlot 0x100AA8
 #define njVersionSlot 0x100AAC
 #define njWaitVSyncSlot 0x100AB0

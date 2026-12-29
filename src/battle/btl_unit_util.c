@@ -33,7 +33,7 @@ typedef struct {
     f32 time;
 } Anim0010C908;
 
-typedef struct  {
+typedef struct {
     f32 x;
     f32 y;
 } Spot0010C988;

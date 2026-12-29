@@ -77,7 +77,12 @@ extern void BtlUnitPartDispClear(s32 unit);
 extern void BtlUnitPartDispSet(Actor *unit, s32 count, s32 value);
 
 /* the parts of a posed model (unit_parts.c) */
-extern NJS_VECTOR *UnitPartPosition(s32 unit, s32 part);
+typedef struct {
+    NJS_VECTOR p;
+    f32 radius;             /* 0: not posed; below 0 after the last */
+} PartSphere;
+
+extern PartSphere *UnitPartPosition(s32 unit, s32 part);
 extern void ModelDrawHooked(NJS_OBJECT *model);
 extern void ModelMultiDrawHooked(NJS_OBJECT *model);
 

@@ -1,7 +1,7 @@
 #include "common.h"
 #include "slots.h"
 
-typedef struct  {
+typedef struct {
     u8 unk0[0x14];
     s16 cost;
     s8 type;
@@ -10,7 +10,7 @@ typedef struct  {
     u8 status;
     u8 unk31[0x3B];
 } Move;
-typedef struct  {
+typedef struct {
     s32 index;
     u8 unk4[0x44];
     s32 state;

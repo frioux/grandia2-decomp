@@ -92,12 +92,12 @@ void BtlChrMoveLoadUpdate(Object *object) {
     }
 }
 
-typedef struct  {
+typedef struct {
     f32 x;
     f32 y;
     f32 z;
 } Vec;
-typedef struct  {
+typedef struct {
     u8 unk0[0x3C];
     Motion *charge;
     Motion *start;
@@ -107,7 +107,7 @@ typedef struct  {
     void *startArg;
     void *waitArg;
 } CastData;
-typedef struct  {
+typedef struct {
     u8 unk0[0x28];
     Motion *motion;
     Motion *shape;
@@ -130,7 +130,7 @@ typedef struct  {
     u8 unkD0[0x50];
     CastData *data;
 } Caster;
-typedef struct  {
+typedef struct {
     u8 unk0[0x1E];
     s16 time;
     s16 delay;

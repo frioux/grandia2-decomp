@@ -1,17 +1,17 @@
 /* A creature's hit reaction: it may shout back at its attacker, then shakes. */
 #include "common.h"
 
-typedef struct  {
+typedef struct {
     u8 unk0[4];
     u32 length;
 } Anim;
-typedef struct  {
+typedef struct {
     u8 unk0[0x54];
     Anim *anim;
     u8 unk58[0x34];
     s32 loop;
 } Record;
-typedef struct  {
+typedef struct {
     s32 index;
     u8 unk4[0x24];
     Anim *anim;

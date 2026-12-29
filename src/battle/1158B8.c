@@ -4,10 +4,10 @@
 void BtlScreenFxRelease(void) {
 }
 
-typedef struct  {
+typedef struct {
     u8 data[0x30];
 } Image001158C0;
-typedef struct  {
+typedef struct {
     Image001158C0 *image;
     s32 unk4;
 } Texture001158C0;

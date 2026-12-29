@@ -429,7 +429,7 @@ void BtlHitShowEffect(Hit *hit) {
     NJS_VECTOR at;
 
     at.x = unit->position.x + unit->radius * 0.5f * njSin(hit->angle);
-    at.y = UnitPartPosition(unit->index, 1)->y;
+    at.y = UnitPartPosition(unit->index, 1)->p.y;
     at.z = unit->position.z + unit->radius * 0.5f * njCos(hit->angle);
     if (hit->flags & HIT_GUARDED) {
         FxHitSpawn(3, unit->index, &at, hit->angle);
@@ -615,31 +615,31 @@ void BtlHitResolve(Actor *attacker, Actor *target, s32 facing) {
                 sheet->hp += hit.damage;
                 RANGE(sheet->hp, sheet->maxHp)
                 if (hit.damage >= 1000) {
-                    FxHitSpawn(2, target->index, UnitPartPosition(target->index, 1), (facing - 0x8000) & 0xFFFF);
+                    FxHitSpawn(2, target->index, &UnitPartPosition(target->index, 1)->p, (facing - 0x8000) & 0xFFFF);
                 } else {
-                    FxHitSpawn(4, target->index, UnitPartPosition(target->index, 1), (facing - 0x8000) & 0xFFFF);
+                    FxHitSpawn(4, target->index, &UnitPartPosition(target->index, 1)->p, (facing - 0x8000) & 0xFFFF);
                 }
                 break;
             case HIT_MP:
                 sheet->mp += hit.damage;
                 RANGE(sheet->mp, sheet->maxMp)
                 if (hit.damage >= 100) {
-                    FxHitSpawn(5, target->index, UnitPartPosition(target->index, 1), (facing - 0x8000) & 0xFFFF);
+                    FxHitSpawn(5, target->index, &UnitPartPosition(target->index, 1)->p, (facing - 0x8000) & 0xFFFF);
                 } else {
-                    FxHitSpawn(6, target->index, UnitPartPosition(target->index, 1), (facing - 0x8000) & 0xFFFF);
+                    FxHitSpawn(6, target->index, &UnitPartPosition(target->index, 1)->p, (facing - 0x8000) & 0xFFFF);
                 }
                 break;
             case HIT_SP:
                 sheet->sp += hit.damage;
                 RANGE(sheet->sp, sheet->maxSp)
                 if (hit.damage >= 100) {
-                    FxHitSpawn(7, target->index, UnitPartPosition(target->index, 1), (facing - 0x8000) & 0xFFFF);
+                    FxHitSpawn(7, target->index, &UnitPartPosition(target->index, 1)->p, (facing - 0x8000) & 0xFFFF);
                 } else {
-                    FxHitSpawn(8, target->index, UnitPartPosition(target->index, 1), (facing - 0x8000) & 0xFFFF);
+                    FxHitSpawn(8, target->index, &UnitPartPosition(target->index, 1)->p, (facing - 0x8000) & 0xFFFF);
                 }
                 break;
             }
-            BtlHudDamageNumSpawn(hit.damage, UnitPartPosition(target->index, 1), hit.flags & HIT_KIND);
+            BtlHudDamageNumSpawn(hit.damage, &UnitPartPosition(target->index, 1)->p, hit.flags & HIT_KIND);
             SePlay(0xA, &target->position);
             return;
         }
@@ -715,7 +715,7 @@ void BtlHitResolve(Actor *attacker, Actor *target, s32 facing) {
             }
             attacker->sheet.hp += value;
             RANGE(attacker->sheet.hp, attacker->sheet.maxHp)
-            BtlHudDamageNumSpawn(value, UnitPartPosition(attacker->index, 1), 1);
+            BtlHudDamageNumSpawn(value, &UnitPartPosition(attacker->index, 1)->p, 1);
             SePlay(0xA, &target->position);
         }
         if (btlUnitMpDrainRate[attacker->index] > 0.0f) {
@@ -727,7 +727,7 @@ void BtlHitResolve(Actor *attacker, Actor *target, s32 facing) {
             RANGE(sheet->mp, sheet->maxMp)
             attacker->sheet.mp += value;
             RANGE(attacker->sheet.mp, attacker->sheet.maxMp)
-            BtlHudDamageNumSpawn(value, UnitPartPosition(attacker->index, 1), 2);
+            BtlHudDamageNumSpawn(value, &UnitPartPosition(attacker->index, 1)->p, 2);
             SePlay(0xA, &target->position);
         }
         if (attacker->index >= 4 || MEMBER(attacker)->character != 3) {
@@ -742,7 +742,7 @@ void BtlHitResolve(Actor *attacker, Actor *target, s32 facing) {
             }
             attacker->sheet.hp += value;
             RANGE(attacker->sheet.hp, attacker->sheet.maxHp)
-            BtlHudDamageNumSpawn(value, UnitPartPosition(attacker->index, 1), 1);
+            BtlHudDamageNumSpawn(value, &UnitPartPosition(attacker->index, 1)->p, 1);
             SePlay(0xA, &target->position);
         } else if (hit.useEffect < USE_DRAIN_MP + 10) {
             value = CEIL((f32)hit.damage * ((f32)(hit.useEffect - (USE_DRAIN_MP - 1)) * 0.1f));
@@ -753,7 +753,7 @@ void BtlHitResolve(Actor *attacker, Actor *target, s32 facing) {
             RANGE(sheet->mp, sheet->maxMp)
             attacker->sheet.mp += value;
             RANGE(attacker->sheet.mp, attacker->sheet.maxMp)
-            BtlHudDamageNumSpawn(value, UnitPartPosition(attacker->index, 1), 2);
+            BtlHudDamageNumSpawn(value, &UnitPartPosition(attacker->index, 1)->p, 2);
             SePlay(0xA, &target->position);
             return;
         }
@@ -905,7 +905,7 @@ void BtlUnitChangeHp(Actor *unit, s32 damage, s32 flags) {
     if (sheet->hp <= 0) {
         return;
     }
-    at = *UnitPartPosition(unit->index, 1);
+    at = UnitPartPosition(unit->index, 1)->p;
     if (damage >= 0) {
         if (!(flags & HP_NO_SPARK)) {
             SparkSpawn(1, &at, unit->angle);

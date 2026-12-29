@@ -30,6 +30,7 @@ modules (`BTL_*`), which is something else.
 | 119F30–11B8B0 | `units` | the units each frame: turn gauge, ailments, motion events, drawing; who acts |
 | 11B8B0–11BD10 | `unit_hide` | hiding and showing parts of a unit's model |
 | 11BD68–11F588 | `hit` | blows: damage, ailments, reactions, sparks and numbers (`include/btl_hit.h`) |
+| 1215C0–124B08 | `env_light` | the sun, the ground light and the point lights, which of them a drawing gets, the darkening of the field (`include/btl_env.h`); the debug menu's page for them |
 | 124B08–125068 | `env_flare` | lens flares |
 | 125068–1259E8 | `env_shadow` | ground shadows |
 | 1259E8–128328 | `camera` | the camera's shots, the move between views, the shake (`include/btl_camera.h`) |

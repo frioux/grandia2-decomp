@@ -1,6 +1,6 @@
 #include "common.h"
 
-typedef struct  {
+typedef struct {
     s32 id;
     u8 pad4[0x40];
 } Unk1020BC;

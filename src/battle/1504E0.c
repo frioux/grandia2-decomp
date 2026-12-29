@@ -1,12 +1,12 @@
 #include "common.h"
 #include "btl_motion.h"
 
-typedef struct  {
+typedef struct {
     f32 x;
     f32 y;
     f32 z;
 } Vec;
-typedef struct  {
+typedef struct {
     s32 record;
     u8 unk4[0x38];
     Motion *charge;
@@ -17,7 +17,7 @@ typedef struct  {
     void *startArg;
     void *waitArg;
 } ActorData;
-typedef struct  {
+typedef struct {
     s32 index;
     u8 unk4[8];
     f32 alpha;
@@ -50,7 +50,7 @@ typedef struct  {
     f32 scale;
     u8 unk250[4];
 } Actor;
-typedef struct  {
+typedef struct {
     u8 unk0[0x20];
     f32 x;
     u8 unk24[4];

@@ -1,35 +1,35 @@
 #include "common.h"
 
-typedef struct  {
+typedef struct {
     s32 handle;
     s32 sound;
     s32 unk8;
     s32 unkC;
     s32 unk10;
 } SdPlayRequest;
-typedef struct  {
+typedef struct {
     s32 handle;
     s32 sound;
     f32 position[3];
 } SdPlayAtRequest;
-typedef struct  {
+typedef struct {
     s32 handle;
     s32 volume;
     s32 time;
 } SdVolumeRequest;
-typedef struct  {
+typedef struct {
     s32 handle;
     s32 sound;
     s32 unk8;
     s32 unkC;
 } SdStreamRequest;
-typedef struct  {
+typedef struct {
     s32 unk0;
     s32 bank;
     void *data;
     s32 unkC;
 } SdBankRequest;
-typedef struct  {
+typedef struct {
     u32 id;
     s32 gone;
     u8 pad8[0x40];
@@ -49,7 +49,7 @@ typedef struct  {
 extern BattleUnit btlUnits[];
 extern u32 btlUnitMask;
 
-typedef struct  {
+typedef struct {
     f32 x;
     f32 y;
     f32 z;

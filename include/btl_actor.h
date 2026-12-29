@@ -106,7 +106,8 @@ typedef struct {
 /* Actor.visible */
 #define UNIT_SHOWN 1
 #define UNIT_AFTERIMAGE 2
-#define UNIT_BLEND_ADD 0x10
+#define UNIT_SHADOW 4
+#define UNIT_STAYS_LIT 0x10
 #define UNIT_NO_SNAPSHOT 0x20
 
 /* Actor.flags */
