@@ -10,7 +10,7 @@
 #define MOVE_CMD_OBJECT 0       /* a character, on its own list */
 #define MOVE_CMD_FADE 1         /* the screen fade */
 #define MOVE_CMD_PARTY 2
-#define MOVE_CMD_LIGHT 3
+#define MOVE_CMD_CAMERA 3
 #define MOVE_CMD_MODEL 4        /* a model's colour */
 
 /* FldMoveCmd.state */
@@ -21,7 +21,7 @@
 
 typedef struct FldMoveCmdMove {
     f32 pos[3];
-    f32 speed;      /* for a pulsing light, its period in frames */
+    f32 speed;      /* for a shake, its period in frames */
     f32 speed2;     /* and how long it lasts, 0 for good */
 } FldMoveCmdMove;
 

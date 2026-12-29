@@ -29,7 +29,7 @@ typedef struct {
 } Unk16F0F8;
 
 extern Unk16E9D8 fxCastAuras[];
-extern Unk16EA98 D_0016EA98[];
+extern Unk16EA98 fxCastAuraRows[];
 extern f32 fxStatusIconAlpha[];
 extern Unk16F098 fxFailLabels[];
 extern Unk16F0F8 fxStoredDamageMarks[];
@@ -46,7 +46,7 @@ void FxUnitInit(void) {
         fxCastAuras[i].state = 0;
         fxCastAuras[i].data = NULL;
     }
-    row = D_0016EA98;
+    row = fxCastAuraRows;
     entry = row->e;
     for (j = 0; j < 12; j++, row++, entry += 8) {
         row->first.unk0 = 0;

@@ -1,5 +1,4 @@
 /* The handlers' shared maths: interpolating vectors, easing, wrapping angles, part trees and random spread. */
-#pragma cc 991111-01
 #pragma oldas
 #include "common.h"
 #include "field_occ.h"

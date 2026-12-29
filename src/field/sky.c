@@ -12,7 +12,6 @@
 #include "field_read.h"
 #include "field_heap.h"
 
-#pragma cc 991111-01
 #define ANG_DEG(a) ((a) * 360.0 / 65536.0)
 
 /* a chunk of the sky's file: the settings of its tiles, one for each time of the day */
@@ -37,7 +36,7 @@ typedef struct {
 
 extern s32 gFldSkyOn;
 extern u32 gFldSkyTexId;
-extern s32 D_0023B2A8;
+extern s32 gFldSkyParams;
 extern s32 gFldSkyLoadPhase;
 extern u32 gFldSkyRead;
 extern u8 *gSaveTimeOfDayPtr;
@@ -69,7 +68,7 @@ void FldSkyFree(void) {
 
 s32 *FldSkyParamsGet(void) {
     if (gFldSkyOn == 1) {
-        return &D_0023B2A8;
+        return &gFldSkyParams;
     }
     return NULL;
 }

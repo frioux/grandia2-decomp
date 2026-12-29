@@ -12,11 +12,11 @@ extern Pad00114390 btlPads[];
 extern s32 btlDebugItem;
 extern s32 btlDebugCursor;
 extern s32 btlDebugUnit;
-extern char D_00167348[];
-extern char D_00167358[];
-extern char D_00167368[];
-extern char D_00167378[];
-extern char D_00167388[];
+extern char dbgTestMenuTitleText[];
+extern char dbgTestMenuLine1Text[];
+extern char dbgTestMenuLine2Text[];
+extern char dbgTestMenuLine3Text[];
+extern char dbgTestMenuLine4Text[];
 extern void DbgBtlScreenFxPage(void);
 extern void DbgBtlMoviePage(void);
 extern void SoundTest(void);
@@ -73,10 +73,10 @@ void DbgBtlTestMenu(void) {
                 break;
         }
     }
-    ((s32 (*)(s32, const char *, ...)) (*((s32 *) 0x100810)))(0x10007, D_00167348);
+    ((s32 (*)(s32, const char *, ...)) (*((s32 *) 0x100810)))(0x10007, dbgTestMenuTitleText);
     DbgBtlPrintCursor(1, btlDebugCursor + 9);
-    ((s32 (*)(s32, const char *, ...)) (*((s32 *) 0x100810)))(0x30009, D_00167358);
-    ((s32 (*)(s32, const char *, ...)) (*((s32 *) 0x100810)))(0x3000A, D_00167368);
-    ((s32 (*)(s32, const char *, ...)) (*((s32 *) 0x100810)))(0x3000B, D_00167378);
-    ((void (*)(s32, const char *, ...)) (*((s32 *) 0x100810)))(0x3000C, D_00167388);
+    ((s32 (*)(s32, const char *, ...)) (*((s32 *) 0x100810)))(0x30009, dbgTestMenuLine1Text);
+    ((s32 (*)(s32, const char *, ...)) (*((s32 *) 0x100810)))(0x3000A, dbgTestMenuLine2Text);
+    ((s32 (*)(s32, const char *, ...)) (*((s32 *) 0x100810)))(0x3000B, dbgTestMenuLine3Text);
+    ((void (*)(s32, const char *, ...)) (*((s32 *) 0x100810)))(0x3000C, dbgTestMenuLine4Text);
 }

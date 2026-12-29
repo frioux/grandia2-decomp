@@ -124,7 +124,7 @@ void BtlMod117Draw(s32 a0)
     f32 v;
   } *) v4)->v)
   {
-    BtlKeyListAlloc12((u8 *) (&v20), 4);
+    Point3ColTexAlloc((u8 *) (&v20), 4);
     njSetTexture(v4 + 20);
     njSetTextureNum(0);
     *((u32 *) v24) = 0xffffffff;
@@ -268,7 +268,7 @@ void BtlMod117Draw(s32 a0)
       f32 v;
     } *) v4)->v * 1e+02f);
     njDrawTriangle3D((u8 *) (&v20), 2, 0x80000062);
-    BtlKeyListFree12((u8 *) (&v20));
+    Point3ColTexFree((u8 *) (&v20));
   }
   njColorBlendingMode(0, 8);
   njColorBlendingMode(1, 6);

@@ -7,9 +7,9 @@
 #include "slots.h"
 #include "sys_vars.h"
 
-extern char D_0018EE88[]; /* the stubs' messages */
-extern char D_0018EE98[];
-extern char D_0018EEA8[];
+extern char gMtxTransScaleMessage[]; /* the stubs' messages */
+extern char gMtxScaleMessage[];
+extern char gMtxPushMatrixMessage[];
 
 void MtxSetTranslationVec(f32 *in);
 void MtxRotateXYZ(s32 x, s32 y, s32 z);
@@ -101,7 +101,7 @@ void MtxRotateXYZ(s32 x, s32 y, s32 z) {
 }
 
 void MtxTransScale(f32 x, f32 y, f32 z) {
-    scePrintf(D_0018EE88);
+    scePrintf(gMtxTransScaleMessage);
 }
 
 void MtxTranslateVec(f32 *v) {
@@ -123,7 +123,7 @@ void MtxRotateVec(s32 *angles) {
 }
 
 /* rotates by the three angles (another name for the rotation above) */
-void func_00185DD8(s32 x, s32 y, s32 z) {
+void MtxRotate(s32 x, s32 y, s32 z) {
     MtxRotateXYZ(x, y, z);
 }
 
@@ -132,12 +132,12 @@ void MtxScaleV(void) {
 }
 
 void MtxScale(f32 x, f32 y, f32 z) {
-    scePrintf(D_0018EE98);
+    scePrintf(gMtxScaleMessage);
     MtxTransScale(x, y, z);
 }
 
 void MtxPushMatrix(void) {
-    scePrintf(D_0018EEA8);
+    scePrintf(gMtxPushMatrixMessage);
 }
 
 /* the dot product of two four-component vectors */

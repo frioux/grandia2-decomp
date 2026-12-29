@@ -8,7 +8,8 @@ typedef struct ScePadData {
     u8 data[32];
     u32 actDirData[2];
     u32 actAlignData[2];
-    u8 actData[32];
+    u8 actData[4][4];
+    u8 actComb[4][4];
     u16 modeTable[4];
     s32 frame;
     u32 findPadRetries;
@@ -30,7 +31,9 @@ typedef struct ScePadData {
     u8 currentTask;
     u8 runTask;
     u8 stat70bit;
-    u8 pad75[11];
+    u8 pad75[4];
+    u8 buttonMask[4];
+    u8 pad7D[3];
 } ScePadData;
 
 typedef struct ScePadActBuf {

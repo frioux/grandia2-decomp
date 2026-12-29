@@ -19,7 +19,7 @@ void BtlMod103Move78MovieFrame(s32 a0, s32 a1, s32 a2, s32 a3) {
         M(s32, v10, 0x54)++;
     } else if (a1 == 70) {
         movSetBlendMode(a0, 1);
-        BtlUnitsSetSpeed(0, 7, 0.0f);
+        BtlUnitsSetFade(0, 7, 0.0f);
         CameraStart(0, 0, (((M(s32, v10, 0x58)) * 0x254) + (*(s32 *)btlUnitsPtr)), BtlMod103CameraShot7);
     } else if (a1 == 220) {
         IpPanelSetMode(4, 16, 1);

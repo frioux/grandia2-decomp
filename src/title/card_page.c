@@ -74,25 +74,25 @@ extern CardCursor gCardCursor;
 extern s32 gCardScreenPhase;
 extern CardSummary *gCardFileList;
 extern s32 gCardSaveContents;
-extern s32 D_0018C804; /* messages */
-extern s32 D_0018C808;
-extern s32 D_0018C83C;
-extern char D_0018CDE0[];
+extern s32 gCardLoadFailedText; /* messages */
+extern s32 gCardConfirmText;
+extern s32 gCardLoadedText;
+extern char gCardStateDebugFormat[];
 extern s32 gCardLastState; /* the card state the screen last saw */
 extern s32 gCardLoadStarted; /* the file has been read for loading */
 extern s32 gCardListTop;
 extern volatile s32 gMenuFrame;
-extern Windows D_0018CE08; /* the screen's four windows */
+extern Windows gCardWindowPlaces; /* the screen's four windows */
 extern struct NJS_TEXLIST titleCardTexList;
 extern struct NJS_TEXLIST titleCardTextTexList;
 extern struct NJS_TEXLIST titleTextTexList;
-extern NJS_TEXANIM D_0018BF60[]; /* the menu's text cells */
+extern NJS_TEXANIM gCardTextAnims[]; /* the menu's text cells */
 extern NJS_TEXANIM gMenuDigitAnim[];
 extern NJS_TEXANIM gMenuArrowAnim[];
-extern NJS_TEXANIM D_0018C0F0;
-extern NJS_TEXANIM D_0018CDF0; /* a face */
-extern NJS_TEXANIM D_0018D3C8;
-extern NJS_TEXANIM D_0018D4F8;
+extern NJS_TEXANIM gCardRowNameAnim;
+extern NJS_TEXANIM gCardFaceAnimInit; /* a face */
+extern NJS_TEXANIM gCardRowNumberAnim;
+extern NJS_TEXANIM gCardRowLabelAnim;
 extern void DrawSprite2D(NJS_SPRITE *, s32, f32, u32);
 
 /* one frame of the screen */
@@ -174,7 +174,7 @@ void CardPageUpdate(void) {
             }
         } else if (CardAnalyzeSaveSize() == 0) {
             if (gCardLoadDelay < 0) {
-                TextDrawSjisProportional(D_0018C83C, &titleCardTextTexList, 4, 0x200);
+                TextDrawSjisProportional(gCardLoadedText, &titleCardTextTexList, 4, 0x200);
                 gCardMessageRows = 1;
                 gCardLoadDelay = 60;
             } else if (gCardLoadDelay != 0) {
@@ -194,7 +194,7 @@ void CardPageUpdate(void) {
             record->state = CARD_MSG_FAILED;
             gCardScreenPhase = CARD_PHASE_SHOWN;
             gCardLoadStarted = 0;
-            TextDrawSjisProportional(D_0018C804, &titleCardTextTexList, 10, 0x200);
+            TextDrawSjisProportional(gCardLoadFailedText, &titleCardTextTexList, 10, 0x200);
         }
     } else if (phase == CARD_PHASE_LISTED) {
         gCardLastState = CARD_DONE;
@@ -219,7 +219,7 @@ void CardPageUpdate(void) {
             CardDrawKindMessage(2);
             record->state = CARD_MSG_FAILED;
             gCardScreenPhase = CARD_PHASE_SHOWN;
-            TextDrawSjisProportional(D_0018C804, &titleCardTextTexList, 10, 0x200);
+            TextDrawSjisProportional(gCardLoadFailedText, &titleCardTextTexList, 10, 0x200);
         }
     } else if (phase == CARD_PHASE_CHANGE_PORT) {
         gCardScreenPhase = CARD_PHASE_CHECK;
@@ -235,7 +235,7 @@ void CardPageUpdate(void) {
             for (i = gCardListTop; i < gCardListTop + rows; i++, record++) {
                 s32 above = gCardListTop - 3;
 
-                (*(void (**)(s32, char *, s32))njPrintSlot)((i - above) | 0x20000, D_0018CDE0, record->state);
+                (*(void (**)(s32, char *, s32))njPrintSlot)((i - above) | 0x20000, gCardStateDebugFormat, record->state);
             }
             record = gCardFileList;
         }
@@ -252,7 +252,7 @@ void CardPageUpdate(void) {
             CardStartMount(port);
             gCardScreenPhase = CARD_PHASE_CHECK;
             CardShowMessage(0);
-            TextDrawSjisProportional(D_0018C804, &titleCardTextTexList, 10, 0x200);
+            TextDrawSjisProportional(gCardLoadFailedText, &titleCardTextTexList, 10, 0x200);
             vmsLcdFrame = 0;
         } else if (record->state == CARD_ERR_NO_CARD && card->ready == 1) {
             mode = CARD_MODE_BROWSE;
@@ -260,12 +260,12 @@ void CardPageUpdate(void) {
             CardStartMount(port);
             gCardScreenPhase = CARD_PHASE_CHECK;
             CardShowMessage(0);
-            TextDrawSjisProportional(D_0018C804, &titleCardTextTexList, 10, 0x200);
+            TextDrawSjisProportional(gCardLoadFailedText, &titleCardTextTexList, 10, 0x200);
         } else if (mode == CARD_MODE_BROWSE) {
             if (record->state != CARD_ERR_NO_CARD && record->state != CARD_ERR_DISCONNECTED) {
                 if (titlePad->pressed & 4) {
                     if (gCardFileList[line].state == 0) {
-                        TextDrawSjisProportional(D_0018C808, &titleCardTextTexList, 10, 0x200);
+                        TextDrawSjisProportional(gCardConfirmText, &titleCardTextTexList, 10, 0x200);
                         mode = CARD_MODE_CONFIRM;
                         SoundPlayEffect(2);
                         gCardLoadDelay = -1;
@@ -341,11 +341,11 @@ void CardPageUpdate(void) {
                 if (no == 0) {
                     gCardScreenPhase = CARD_PHASE_LOAD;
                 } else {
-                    TextDrawSjisProportional(D_0018C804, &titleCardTextTexList, 10, 0x200);
+                    TextDrawSjisProportional(gCardLoadFailedText, &titleCardTextTexList, 10, 0x200);
                 }
                 mode = CARD_MODE_BROWSE;
             } else if (titlePad->pressed & 2) {
-                TextDrawSjisProportional(D_0018C804, &titleCardTextTexList, 10, 0x200);
+                TextDrawSjisProportional(gCardLoadFailedText, &titleCardTextTexList, 10, 0x200);
                 mode = CARD_MODE_BROWSE;
                 SoundPlayEffect(3);
             }
@@ -432,7 +432,7 @@ void CardDrawPlayTime(s32 time, f32 x, f32 y) {
 /* draws one party member: face, name and level */
 void CardDrawFaceLevel(NJS_POINT2 pos, s32 unused, s32 id, s32 value) {
     NJS_SPRITE sprite;
-    NJS_TEXANIM anim = D_0018CDF0;
+    NJS_TEXANIM anim = gCardFaceAnimInit;
 
     anim.texid = id;
     sprite.tlist = &titleTextTexList;
@@ -445,17 +445,17 @@ void CardDrawFaceLevel(NJS_POINT2 pos, s32 unused, s32 id, s32 value) {
     sprite.p.y = pos.y;
     DrawSprite2D(&sprite, 0, -16.0f, 0x22);
     sprite.tlist = &titleCardTexList;
-    sprite.tanim = &D_0018C0F0;
+    sprite.tanim = &gCardRowNameAnim;
     sprite.sx = 1.0f;
     sprite.sy = 1.0f;
     sprite.p.x += 52.0f;
     sprite.p.y += 8.0f;
     DrawSprite2D(&sprite, id, -15.9f, 0x22);
     sprite.tlist = &titleCardTexList;
-    sprite.tanim = &D_0018D4F8;
+    sprite.tanim = &gCardRowLabelAnim;
     sprite.p.y += 24.0f;
     DrawSprite2D(&sprite, 6, -15.9f, 0x22);
-    sprite.tanim = &D_0018D3C8;
+    sprite.tanim = &gCardRowNumberAnim;
     sprite.p.x += 36.0f;
     DrawNumber(value, &sprite, -15.8f, 1, 2);
 }
@@ -464,7 +464,7 @@ void CardDrawFaceLevel(NJS_POINT2 pos, s32 unused, s32 id, s32 value) {
  * file's party. */
 void TitleDrawLoadScreen(void) {
     NJS_SPRITE sprite;
-    Windows windows = D_0018CE08;
+    Windows windows = gCardWindowPlaces;
     s32 list[4];
     NJS_POINT2 pos;
     NJS_POINT2COL poly;
@@ -488,7 +488,7 @@ void TitleDrawLoadScreen(void) {
     slot = gCardCursor.port;
     mode = gCardMode;
     gMenuFrame++;
-    sprite.tanim = D_0018BF60;
+    sprite.tanim = gCardTextAnims;
     sprite.tlist = &titleCardTexList;
     sprite.ang = 0;
     sprite.sx = 1.0f;
@@ -499,7 +499,7 @@ void TitleDrawLoadScreen(void) {
     MenuDrawWindowDivider(&windows.w[2], 0);
     MenuDrawWindowDivider(&windows.w[3], 0);
     MenuDrawScreenIcon(8, 32.0f, 40.0f);
-    MenuDrawTextCell(70.0f, 44.0f, D_0018BF60, 1);
+    MenuDrawTextCell(70.0f, 44.0f, gCardTextAnims, 1);
     poly.col = colors;
     poly.p = points;
     poly.tex = uv;
@@ -533,11 +533,11 @@ void TitleDrawLoadScreen(void) {
 
         MenuDrawPortIcon(i == 0 ? 7 : 1, y + x - 0x40, 42.0f);
     }
-    MenuDrawTextCell(windows.w[0].x + 24.0f, windows.w[0].y + 4.0f, D_0018BF60, 3);
-    MenuDrawTextCell((windows.w[0].x + 154.0f) + 24.0f, windows.w[0].y + 4.0f, D_0018BF60, 0xA);
-    MenuDrawTextCell(windows.w[0].x + 336.0f, windows.w[0].y + 4.0f, D_0018BF60, 4);
-    MenuDrawTextCell((((windows.w[0].x + 336.0f) + 70.0f) + 48.0f) - 8.0f, windows.w[0].y + 6.0f, D_0018BF60, 0xD);
-    MenuDrawTextCell((((windows.w[0].x + 336.0f) + 98.0f) + 108.0f) - 8.0f, windows.w[0].y + 6.0f, D_0018BF60, 0xD);
+    MenuDrawTextCell(windows.w[0].x + 24.0f, windows.w[0].y + 4.0f, gCardTextAnims, 3);
+    MenuDrawTextCell((windows.w[0].x + 154.0f) + 24.0f, windows.w[0].y + 4.0f, gCardTextAnims, 0xA);
+    MenuDrawTextCell(windows.w[0].x + 336.0f, windows.w[0].y + 4.0f, gCardTextAnims, 4);
+    MenuDrawTextCell((((windows.w[0].x + 336.0f) + 70.0f) + 48.0f) - 8.0f, windows.w[0].y + 6.0f, gCardTextAnims, 0xD);
+    MenuDrawTextCell((((windows.w[0].x + 336.0f) + 98.0f) + 108.0f) - 8.0f, windows.w[0].y + 6.0f, gCardTextAnims, 0xD);
     sprite.p.x = ((windows.w[0].x + 336.0f) + 132.0f) - 72.0f;
     y = windows.w[0].y + 4.0f;
     sprite.p.y = y;
@@ -549,9 +549,9 @@ void TitleDrawLoadScreen(void) {
     DrawSprite2D(&sprite, 0xC, -16.0f, 0x22);
     sprite.p.x += 12.0f;
     DrawNumber(disk->totalClusters >> 1, &sprite, -16.0f, 2, 4);
-    sprite.tanim = D_0018BF60;
+    sprite.tanim = gCardTextAnims;
     sprite.tlist = &titleCardTextTexList;
-    D_0018BF60[8].texid = 4;
+    gCardTextAnims[8].texid = 4;
     if (gCardScreenPhase != CARD_PHASE_IDLE) {
         if (gCardScreenPhase < CARD_PHASE_LISTED) {
             CardDrawCellColumn(windows.w[0].x + 72.0f, windows.w[0].y + 48.0f + 12.0f);
@@ -563,7 +563,7 @@ void TitleDrawLoadScreen(void) {
         y = windows.w[0].y + 48.0f;
         CardDrawCellColumn(windows.w[0].x + 72.0f, y + 12.0f);
         MenuDrawCell(windows.w[0].x + 480.0f, (windows.w[0].y + 312.0f) - 4.0f, gMenuDigitAnim, 0x20);
-        MenuDrawTextCell(windows.w[0].x + 432.0f, (windows.w[0].y + 312.0f) - 4.0f, D_0018BF60, 0xC);
+        MenuDrawTextCell(windows.w[0].x + 432.0f, (windows.w[0].y + 312.0f) - 4.0f, gCardTextAnims, 0xC);
     } else if ((state == CARD_ERR_NO_CARD) || (state == CARD_ERR_DISCONNECTED)) {
         CardDrawCellColumn(windows.w[0].x + 72.0f, windows.w[0].y + 48.0f + 12.0f);
         if (gCardScreenPhase == CARD_PHASE_IDLE) {
@@ -589,7 +589,7 @@ void TitleDrawLoadScreen(void) {
             DrawSprite2D(&sprite, 0x13, -16.0f, 0x22);
             sprite.p.x += 12.0f;
             sprite.tlist = &titleCardTextTexList;
-            sprite.tanim = D_0018BF60;
+            sprite.tanim = gCardTextAnims;
             DrawSprite2D(&sprite, 8, -16.0f, 0x22);
             if (gCardFileList[gCardListTop + i].state == 0) {
                 time = (u32)gCardFileList[gCardListTop + i].playFrames / 30;
@@ -603,7 +603,7 @@ void TitleDrawLoadScreen(void) {
             if (((mode & 0xF) == 1) && (i > 0)) {
                 break;
             }
-            D_0018BF60[8].texid++;
+            gCardTextAnims[8].texid++;
         }
         if ((mode & 0xF) == 1) {
             MenuDrawHighlightBar(0x240, 0x48, windows.w[0].x, (windows.w[0].y + 48.0f) + ((f32) ((line - gCardListTop) * 0x48)));
@@ -611,20 +611,20 @@ void TitleDrawLoadScreen(void) {
             MenuDrawHighlightBar(0x240, 0x18, windows.w[0].x, (windows.w[0].y + 48.0f) + ((f32) ((line - gCardListTop) * 0x18)));
         }
         sprite.tlist = &titleCardTextTexList;
-        sprite.tanim = D_0018BF60;
+        sprite.tanim = gCardTextAnims;
         if ((mode & 0xF0) == 0x10) {
             {
-                MenuDrawTextCell(windows.w[0].x, (windows.w[0].y + 312.0f) - 4.0f, D_0018BF60, 9);
+                MenuDrawTextCell(windows.w[0].x, (windows.w[0].y + 312.0f) - 4.0f, gCardTextAnims, 9);
             }
             if (mode == CARD_MODE_CONFIRM) {
-                MenuDrawTextCell(windows.w[0].x + 432.0f, (windows.w[0].y + 312.0f) - 4.0f, D_0018BF60, 6);
+                MenuDrawTextCell(windows.w[0].x + 432.0f, (windows.w[0].y + 312.0f) - 4.0f, gCardTextAnims, 6);
                 MenuDrawHighlightBar((column != 0) ? (0x18) : (0x24), 0x18, (windows.w[0].x + 432.0f) + ((f32) (column * 0x30)), (windows.w[0].y + 312.0f) - 4.0f);
             } else {
-                MenuDrawTextCell(windows.w[0].x + 384.0f, (windows.w[0].y + 312.0f) - 4.0f, D_0018BF60, 6);
+                MenuDrawTextCell(windows.w[0].x + 384.0f, (windows.w[0].y + 312.0f) - 4.0f, gCardTextAnims, 6);
                 MenuDrawHighlightBar((column != 0) ? (0x18) : (0x24), 0x18, (windows.w[0].x + 384.0f) + ((f32) (column * 0x30)), (windows.w[0].y + 312.0f) - 4.0f);
             }
         } else {
-            MenuDrawTextCell(windows.w[0].x, (windows.w[0].y + 312.0f) - 4.0f, D_0018BF60, 9);
+            MenuDrawTextCell(windows.w[0].x, (windows.w[0].y + 312.0f) - 4.0f, gCardTextAnims, 9);
         }
         if ((mode == CARD_MODE_BROWSE) || (mode == CARD_MODE_CONFIRM)) {
             time = (u32)gCardFileList[line].playFrames / 30;

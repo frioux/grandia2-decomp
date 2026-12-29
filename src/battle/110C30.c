@@ -14,13 +14,13 @@ extern Pad00110C30 btlPads[];
 extern s32 btlDebugItem;
 extern s32 btlDebugCursor;
 extern s32 btlDebugUnit;
-extern char D_00166930[];
-extern char D_00166940[];
-extern char D_00166950[];
-extern char D_00166960[];
-extern char D_00166970[];
-extern char D_00166978[];
-extern char D_00166980[];
+extern char dbgEnvMenuTitleText[];
+extern char dbgEnvMenuLine1Text[];
+extern char dbgEnvMenuLine2Text[];
+extern char dbgEnvMenuLine3Text[];
+extern char dbgEnvMenuLine4Text[];
+extern char dbgEnvMenuLine5Text[];
+extern char dbgEnvMenuLine6Text[];
 extern void DbgBtlCameraPage(void);
 extern void DbgBtlEnvLightPage(void);
 extern void DbgBtlFieldPage(void);
@@ -102,12 +102,12 @@ void DbgBtlEnvMenu(void) {
             break;
         }
     }
-    PRINT(0x10007, D_00166930);
+    PRINT(0x10007, dbgEnvMenuTitleText);
     DbgBtlPrintCursor(1, btlDebugCursor + 9);
-    PRINT(0x30009, D_00166940);
-    PRINT(0x3000A, D_00166950);
-    PRINT(0x3000B, D_00166960);
-    PRINT(0x3000C, D_00166970);
-    ((void (*)(s32, const char *, ...)) *(s32 *)njPrintSlot)(0x3000D, D_00166978);
-    ((void (*)(s32, const char *, ...)) *(s32 *)njPrintSlot)(0x3000E, D_00166980);
+    PRINT(0x30009, dbgEnvMenuLine1Text);
+    PRINT(0x3000A, dbgEnvMenuLine2Text);
+    PRINT(0x3000B, dbgEnvMenuLine3Text);
+    PRINT(0x3000C, dbgEnvMenuLine4Text);
+    ((void (*)(s32, const char *, ...)) *(s32 *)njPrintSlot)(0x3000D, dbgEnvMenuLine5Text);
+    ((void (*)(s32, const char *, ...)) *(s32 *)njPrintSlot)(0x3000E, dbgEnvMenuLine6Text);
 }

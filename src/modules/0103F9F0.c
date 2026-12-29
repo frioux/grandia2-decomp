@@ -46,7 +46,7 @@ void BtlMod103Move78Proc(s32 a0) {
                 M(f32, a0, 0x44) = (((f32)((u32)(M(s32, M(s32, a0, 0x28), 0x4)))) - 1.0f);
             }
             if (M(s32, a0, 0x4c) < 33) {
-                BtlUnitsSetSpeed(a0, 6, (1.0f - (((f32)(M(s32, a0, 0x4c))) / 32.0f)));
+                BtlUnitsSetFade(a0, 6, (1.0f - (((f32)(M(s32, a0, 0x4c))) / 32.0f)));
             } else if (!(M(s32, v4, 0x20) || (M(s32, a0, 0x28) != M(s32, v8, 0x44)))) {
                 BtlCamMotionStart(M(s32, v4, 0x8), M(s32, v4, 0xc), 64);
                 M(f32, *(s32 *)btlCamMotionPtr, 0x8) = 0.25f;
@@ -130,8 +130,8 @@ void BtlMod103Move78Proc(s32 a0) {
                 M(f32, *(s32 *)btlCamMotionPtr, 0x1c) = 2e+02f;
             } else if (M(s32, a0, 0x4c) == 3) {
                 movSetDepth(*(s32 *)(*(s32 *)btlMoviePlayerPtr), 3.0f);
-                BtlUnitsSetSpeed(0, 7, 0.0f);
-                BtlUnitsSetSpeed(a0, 2, 1.0f);
+                BtlUnitsSetFade(0, 7, 0.0f);
+                BtlUnitsSetFade(a0, 2, 1.0f);
                 *(s32 *)(*(s32 *)btlFlareStrengthPtr) = 0;
                 EnvStageSetFlags(0);
                 EnvSkySetColor(0.0f, 0.0f, 0.0f);
@@ -150,7 +150,7 @@ void BtlMod103Move78Proc(s32 a0) {
             }
             break;
         case 4:
-            BtlUnitsSetSpeed(0, 7, 1.0f);
+            BtlUnitsSetFade(0, 7, 1.0f);
             *(f32 *)(*(s32 *)btlFlareStrengthPtr) = 1.0f;
             EnvStageSetFlags(1);
             EnvSkySetColor(1.0f, 1.0f, 1.0f);

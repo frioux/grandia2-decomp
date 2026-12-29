@@ -52,8 +52,8 @@ void FxMod148Update(s32 a0) {
         break;
     case 6:
         if (M(s32, a0, 0xc) >= 33) {
-            BtlUnitsSetSpeed(v8, 7, (((f32)((M(s32, a0, 0xc)) - 32)) / 32.0f));
-            BtlUnitsSetSpeed(v8, 2, 1.0f);
+            BtlUnitsSetFade(v8, 7, (((f32)((M(s32, a0, 0xc)) - 32)) / 32.0f));
+            BtlUnitsSetFade(v8, 2, 1.0f);
             if (M(s32, a0, 0xc) == 64) {
                 M(s32, a0, 0x24) = 0;
                 func_01480628(a0);

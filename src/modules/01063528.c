@@ -48,8 +48,8 @@ void BtlMod106Move86Proc(s32 a0) {
                 M(f32, a0, 0x44) = (((f32)((u32)(M(s32, M(s32, a0, 0x28), 0x4)))) - 1.0f);
             }
             if (M(s32, a0, 0x4c) < 33) {
-                BtlUnitsSetSpeed(0, 7, (1.0f - (((f32)(M(s32, a0, 0x4c))) / 32.0f)));
-                BtlUnitsSetSpeed(a0, 1, 1.0f);
+                BtlUnitsSetFade(0, 7, (1.0f - (((f32)(M(s32, a0, 0x4c))) / 32.0f)));
+                BtlUnitsSetFade(a0, 1, 1.0f);
             } else if (!(M(s32, v4, 0x58) || (M(s32, a0, 0x28) != M(s32, v8, 0x44)))) {
                 BtlCamMotionStart(M(s32, v4, 0x8), M(s32, v4, 0xc), 64);
                 M(f32, *(s32 *)btlCamMotionPtr, 0x8) = 0.25f;
@@ -122,7 +122,7 @@ void BtlMod106Move86Proc(s32 a0) {
             M(s32, a0, 0x54)++;
         case 2:
             if (M(s32, a0, 0x4c) < 65) {
-                BtlUnitsSetSpeed(a0, 1, (1.0f - (((f32)(M(s32, a0, 0x4c))) / 64.0f)));
+                BtlUnitsSetFade(a0, 1, (1.0f - (((f32)(M(s32, a0, 0x4c))) / 64.0f)));
             }
             break;
         case 3:
@@ -136,8 +136,8 @@ void BtlMod106Move86Proc(s32 a0) {
                 BtlCamShakeStart(0, 2.0f, 2.0f, 2.0f, 2.0f, 1);
                 BtlCamShakeSetMoviePos(-13.333313f, -1e+01f);
             } else if (M(s32, a0, 0x4c) == 2) {
-                BtlUnitsSetSpeed(0, 7, 1.0f);
-                BtlUnitsSetSpeed(a0, 1, 0.0f);
+                BtlUnitsSetFade(0, 7, 1.0f);
+                BtlUnitsSetFade(a0, 1, 0.0f);
                 vC = 0;
                 while (vC < 12) {
                     if (!(((M(s32, (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)btlUnitsPtr))[vC]), 0x48) < 64) || (vC == *(s32 *)a0)) || M(s32, (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)btlUnitsPtr))[vC]), 0x4))) {
@@ -168,7 +168,7 @@ void BtlMod106Move86Proc(s32 a0) {
         case 8:
             if (M(s32, a0, 0x4c) == 1) {
                 BtlCamShakeStart(0, 0.0f, 0.0f, 0.0f, 0.0f, 0);
-                BtlUnitsSetSpeed(0, 7, 0.0f);
+                BtlUnitsSetFade(0, 7, 0.0f);
                 movSetBlendMode(*(s32 *)(*(s32 *)btlMoviePlayerPtr), 1);
                 M(s32, a0, 0xa8) = ((s32)((((double)(atan2f((-(M(f32, a0, 0x80))), (-(M(f32, a0, 0x88)))))) * 65536.0) / 6.283184));
                 BtlCamMotionStart(M(s32, v4, 0x20), M(s32, v4, 0x24), 0);
@@ -189,7 +189,7 @@ void BtlMod106Move86Proc(s32 a0) {
             M(s32, *(s32 *)btlCamMotionPtr, 0xc) = 0;
             if (M(s32, a0, 0x4c) == 1) {
                 movSetBlendMode(*(s32 *)(*(s32 *)btlMoviePlayerPtr), 2);
-                BtlUnitsSetSpeed(a0, 1, 1.0f);
+                BtlUnitsSetFade(a0, 1, 1.0f);
                 M(s32, a0, 0x50)++;
                 M(s32, a0, 0x54) = 0;
             }
@@ -203,7 +203,7 @@ void BtlMod106Move86Proc(s32 a0) {
                 IpPanelSetMode(4, 16, 1);
                 IpGaugeSetShown(1);
                 BtlMovieExit();
-                BtlUnitsSetSpeed(0, 7, 1.0f);
+                BtlUnitsSetFade(0, 7, 1.0f);
                 v10 = *(s32 *)btlUnitsPtr;
                 vC = 0;
                 while (vC < 12) {

@@ -162,6 +162,8 @@ piece of that:
 
 ## Things that matter for matching
 
+- Every file is compiled with ee-gcc 2.9-ee-991111-01; no file needs a pragma
+  for it (`docs/levers.md`).
 - Data is referred to by name (`D_XXXXXXXX`); declare it `extern`. Names with
   an address in them are resolved even if no object defines them
   (`tools/c_syms.py`).

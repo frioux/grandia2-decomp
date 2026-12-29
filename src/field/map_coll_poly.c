@@ -1,5 +1,4 @@
 /* Map collision: moving a sphere, and the tests against single polygons and border lines. */
-#pragma cc 991111-01
 #include "common.h"
 #include "slots.h"
 #include "field_mappoly.h"

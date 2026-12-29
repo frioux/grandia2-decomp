@@ -35,14 +35,14 @@ typedef struct {
 extern Pad00114880 btlPads[];
 extern s32 btlDebugCursor;
 extern s32 btlDebugUnit;
-extern char D_00167398[];
-extern char D_001673A0[];
-extern char D_001673B0[];
-extern char D_001673C0[];
-extern char D_001673D0[];
-extern char D_001673E0[];
-extern char D_001673F0[];
-extern char D_00167400[];
+extern char dbgTexturePageTitleText[];
+extern char dbgTexturePageDebugUnitText[];
+extern char dbgTexturePageUnk0Text[];
+extern char dbgTexturePageUnk4Text[];
+extern char dbgTexturePageUnk10Text[];
+extern char dbgTexturePageWidthText[];
+extern char dbgTexturePageHeightText[];
+extern char dbgTexturePageLoadedText[];
 
 void BtlDebugTexturePage(void) {
     Corner00114880 corner[4];
@@ -72,15 +72,15 @@ void BtlDebugTexturePage(void) {
         }
     }
     texture = *(*((Texture00114880 ***) 0x1020BC)); texture += btlDebugUnit;
-    ((void (*)(s32, const char *, ...))*(s32 *)njPrintSlot)(0x10007, D_00167398);
+    ((void (*)(s32, const char *, ...))*(s32 *)njPrintSlot)(0x10007, dbgTexturePageTitleText);
     image = &texture->image;
-    ((void (*)(s32, const char *, ...))*(s32 *)njPrintSlot)(0x30009, D_001673A0, btlDebugUnit, *(*((u32 **) 0x1020C0)));
-    ((void (*)(s32, const char *, ...))*(s32 *)njPrintSlot)(0x3000A, D_001673B0, texture->unk0);
-    ((void (*)(s32, const char *, ...))*(s32 *)njPrintSlot)(0x3000B, D_001673C0, texture->unk4);
-    ((void (*)(s32, const char *, ...))*(s32 *)njPrintSlot)(0x3000C, D_001673D0, texture->unk10);
-    ((void (*)(s32, const char *, ...))*(s32 *)njPrintSlot)(0x3000D, D_001673E0, image->width);
-    ((void (*)(s32, const char *, ...))*(s32 *)njPrintSlot)(0x3000E, D_001673F0, image->height);
-    ((void (*)(s32, const char *, ...))*(s32 *)njPrintSlot)(0x3000F, D_00167400, texture->loaded);
+    ((void (*)(s32, const char *, ...))*(s32 *)njPrintSlot)(0x30009, dbgTexturePageDebugUnitText, btlDebugUnit, *(*((u32 **) 0x1020C0)));
+    ((void (*)(s32, const char *, ...))*(s32 *)njPrintSlot)(0x3000A, dbgTexturePageUnk0Text, texture->unk0);
+    ((void (*)(s32, const char *, ...))*(s32 *)njPrintSlot)(0x3000B, dbgTexturePageUnk4Text, texture->unk4);
+    ((void (*)(s32, const char *, ...))*(s32 *)njPrintSlot)(0x3000C, dbgTexturePageUnk10Text, texture->unk10);
+    ((void (*)(s32, const char *, ...))*(s32 *)njPrintSlot)(0x3000D, dbgTexturePageWidthText, image->width);
+    ((void (*)(s32, const char *, ...))*(s32 *)njPrintSlot)(0x3000E, dbgTexturePageHeightText, image->height);
+    ((void (*)(s32, const char *, ...))*(s32 *)njPrintSlot)(0x3000F, dbgTexturePageLoadedText, texture->loaded);
     if (texture->loaded == 0) {
         return;
     }

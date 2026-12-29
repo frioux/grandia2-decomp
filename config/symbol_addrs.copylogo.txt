@@ -29,3 +29,7 @@ gLogoArg = 0x0010AC94; // type:u32 the program's argument as given
 gDtorNext = 0x0010ACAC; // type:u32 libgcc, next destructor to run
 gCtorList = 0x0010AD80; // type:u32 libgcc, constructor count and pointers
 gCtorsRun = 0x0010AE1C; // type:u32 libgcc, set once the constructors have run
+
+// Named by tools/rename.py (config/renames.txt).
+LogoFadeStub = 0x001085E0; // empty, first function of the fade file
+gLogoFrames = 0x0010AC98; // type:u32 start may skip the logo only once this reaches 240

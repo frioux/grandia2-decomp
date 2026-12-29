@@ -15,24 +15,24 @@ typedef struct {
 
 extern s32 gMcInitResult;
 extern volatile s32 gMcMountArea;
-extern char D_00244860[];
-extern char D_00244868[];
-extern char D_00244870[];
-extern char D_00244888[];
-extern char D_00244898[];
-extern char D_002448A8[];
-extern char D_002448B8[];
-extern char D_002448C8[];
-extern char D_002448D8[];
-extern char D_002448E8[];
-extern char D_002448F8[];
-extern char D_00244908[];
-extern char D_00244918[];
-extern char D_00244930[];
-extern char D_00244940[];
-extern char D_00244950[];
+extern char gMcErrorText0[];
+extern char gMcErrorTextN1[];
+extern char gMcErrorTextN100[];
+extern char gMcErrorTextN7F[];
+extern char gMcErrorTextN7D[];
+extern char gMcErrorTextNFF[];
+extern char gMcErrorTextNFD[];
+extern char gMcErrorTextNFC[];
+extern char gMcErrorTextNFB[];
+extern char gMcErrorTextNFA[];
+extern char gMcErrorTextNF9[];
+extern char gMcErrorTextNF8[];
+extern char gMcErrorTextNF7[];
+extern char gMcErrorTextNF5[];
+extern char gMcErrorTextNF0[];
+extern char gMcErrorTextUnknown[];
 extern s32 gMenuCellColumnCount;
-extern u8 D_002372A4;
+extern u8 gMenuCardPort;
 extern u8 gMenuTextTexList[];
 extern void TextDrawSjisProportional(s8 *, u8 *, s32, s32);
 
@@ -129,37 +129,37 @@ s32 McWorkReset(s32 slot) {
 char *McErrorString(s32 code) {
     switch (code) {
     case 0:
-        return D_00244860;
+        return gMcErrorText0;
     case -1:
-        return D_00244868;
+        return gMcErrorTextN1;
     case -0x100:
-        return D_00244870;
+        return gMcErrorTextN100;
     case -0x7F:
-        return D_00244888;
+        return gMcErrorTextN7F;
     case -0x7D:
-        return D_00244898;
+        return gMcErrorTextN7D;
     case -0xFF:
-        return D_002448A8;
+        return gMcErrorTextNFF;
     case -0xFD:
-        return D_002448B8;
+        return gMcErrorTextNFD;
     case -0xFC:
-        return D_002448C8;
+        return gMcErrorTextNFC;
     case -0xFB:
-        return D_002448D8;
+        return gMcErrorTextNFB;
     case -0xFA:
-        return D_002448E8;
+        return gMcErrorTextNFA;
     case -0xF9:
-        return D_002448F8;
+        return gMcErrorTextNF9;
     case -0xF8:
-        return D_00244908;
+        return gMcErrorTextNF8;
     case -0xF7:
-        return D_00244918;
+        return gMcErrorTextNF7;
     case -0xF5:
-        return D_00244930;
+        return gMcErrorTextNF5;
     case -0xF0:
-        return D_00244940;
+        return gMcErrorTextNF0;
     default:
-        return D_00244950;
+        return gMcErrorTextUnknown;
     }
 }
 
@@ -256,7 +256,7 @@ s32 SaveTextLinesDraw(u8 *text) {
         } else {
             if ((s8)ch == '%' && ((s8 *)text)[1] == 'd') {
                 text += 2;
-                *out = D_002372A4 + '1';
+                *out = gMenuCardPort + '1';
             } else {
                 *out = c;
                 text++;

@@ -233,7 +233,7 @@ WindSlot *ParticleFindById(s32 id) {
     return NULL;
 }
 
-void func_002288A0(void) {
+void ParticleStub(void) {
 }
 
 void ParticleDrawAll(void) {

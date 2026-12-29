@@ -66,8 +66,8 @@ extern void ChrTenantLightsSetup(void);
 extern void MapPathClearSlots(void);
 extern s32 FldTreasureRestoreOpened(void);
 extern void FldMoveCmdPoolClear(void);
-extern void FldMoveCmdGlobalAdd21(s32);
-extern void FldMoveCmdGlobalAdd24(void);
+extern void FldMoveCmdGuestFlyOff(s32);
+extern void FldMoveCmdHoldInputDark(void);
 extern s32 FieldCamGetZoomMode(void);
 extern void FieldSetState(s32);
 extern s32 ScriptFlagTestBit(s32, s32, s32);
@@ -496,7 +496,7 @@ s32 FieldStateMapChange(void) {
                 guest = PartyGetMemberById(9);
                 guest->attr |= 1;
                 if (ScriptFlagTestBit(0x19, 1, 0) != 0) {
-                    FldMoveCmdGlobalAdd21(0x1E);
+                    FldMoveCmdGuestFlyOff(0x1E);
                 }
                 break;
             case 1:
@@ -516,7 +516,7 @@ s32 FieldStateMapChange(void) {
         FieldSetState(2);
         ScriptFlagsSet(0x1A, 7, 0);
         gFieldProgramArg = 0;
-        FldMoveCmdGlobalAdd24();
+        FldMoveCmdHoldInputDark();
         break;
     }
     return 0;

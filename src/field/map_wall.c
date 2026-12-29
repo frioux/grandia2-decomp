@@ -48,6 +48,6 @@ s32 MapWallAllocChain(s32 points) {
     return FldMemAlloc((points * 3 + 5) * sizeof(f32));
 }
 
-s32 MapWallAllocCylinder(void) {
+s32 MapWallAllocCircle(void) {
     return FldMemAlloc(sizeof(s32) + sizeof(MapWallCircle));
 }

@@ -20,7 +20,6 @@ void dbgWidgetsDraw(s32 owner) {
 
 /* G: 8 */
 
-#pragma cc 991111-01
 typedef struct  {
     u8 pad0[0x10];
     s32 x;

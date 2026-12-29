@@ -28,7 +28,7 @@ extern Vertex *gFieldWorkBuffer;
 extern u8 gFieldTransitionTexList[];
 /* a 256 wide image of 16-bit pixels, and the channels of the last read */
 extern u16 *gFieldImagePixels;
-extern u8 D_00239460[];
+extern u8 gFieldTransitionTexInfo[];
 extern s32 gFieldImageRed;
 extern s32 gFieldImageGreen;
 extern s32 gFieldImageBlue;
@@ -127,7 +127,7 @@ void FieldTransitionGridDraw(s32 mode) {
         break;
     }
     (*(void (**)(u8 *))njSetTextureSlot)(gFieldTransitionTexList);
-    (*(void (**)(s32, u16 *, s32, u8 *))func_0025B508Slot)(0x2010, gFieldImagePixels, 0x40000000, D_00239460);
+    (*(void (**)(s32, u16 *, s32, u8 *))func_0025B508Slot)(0x2010, gFieldImagePixels, 0x40000000, gFieldTransitionTexInfo);
     if (mode == 0) {
         full = gFieldWorkBuffer;
         full[0].x = 0;

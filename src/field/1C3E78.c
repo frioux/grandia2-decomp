@@ -70,7 +70,7 @@ typedef struct  {
 } SaveItems;
 extern SaveItems *gSaveData;
 extern MovingWindow *gMovingWindows;
-extern s32 D_00246BCC;
+extern s32 gShopSelling;
 extern u8 gShopScreen;
 extern NJS_TEXLIST gMenuTexList;
 /* matching quirk: gcse's tables hash symbols by name, so the label changes the registers */
@@ -93,7 +93,7 @@ void ShopDrawTotals(void) {
 
     save = gSaveData;
     sprite.tlist = &gMenuTexList;
-    selling = D_00246BCC;
+    selling = gShopSelling;
     sprite.tanim = gShopTextAnim;
     window = gMovingWindows;
     sprite.ang = 0;

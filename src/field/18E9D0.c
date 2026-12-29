@@ -7,7 +7,7 @@ extern u16 gDebugEncountFrames; /* frames */
 extern s32 gFieldBattleTransitionKind; /* effect */
 extern char gDebugNumberFormat[];
 extern void DrawScreenBlack(void);
-extern void FldMoveCmdGlobalAdd12(s32, f32);
+extern void FldMoveCmdFadeLevel(s32, f32);
 extern s32 FieldBattleTransitionTick(void);
 extern s32 FieldGetState(void);
 
@@ -27,7 +27,7 @@ void DebugEncountEffectPage(void) {
                 DrawScreenBlack();
             }
             if (gDebugEncountDone == 1) {
-                FldMoveCmdGlobalAdd12(0, 0.0f);
+                FldMoveCmdFadeLevel(0, 0.0f);
             }
         } else if (gFieldPad->held & PAD_Y) {
             if (gFieldPad->pressed & PAD_LEFT) {

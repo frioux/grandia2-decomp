@@ -32,6 +32,38 @@ typedef struct _sif_queue_data {
     struct _sif_queue_data *next;
 } sceSifQueueData;
 
+/* An RPC client, bound to a server on the IOP. */
+typedef struct _sif_client_data {
+    sceSifRpcData rpcd;
+    u32 command;
+    void *buff;
+    void *cbuff;
+    sceSifEndFunc func;
+    void *para;
+    struct _sif_serve_data *serve;
+} sceSifClientData;
+
+/* An RPC server. */
+typedef struct _sif_serve_data {
+    u32 command;
+    sceSifRpcFunc func;
+    void *buff;
+    s32 size;
+    sceSifRpcFunc cfunc;
+    void *cbuff;
+    s32 csize;
+    sceSifClientData *client;
+    void *paddr;
+    u32 fno;
+    void *receive;
+    s32 rsize;
+    s32 rmode;
+    u32 rid;
+    struct _sif_serve_data *link;
+    struct _sif_serve_data *next;
+    struct _sif_queue_data *base;
+} sceSifServeData;
+
 typedef struct sceSifRpcPktHeader {
     sceSifCmdHdr sifcmd;
     s32 rec_id;

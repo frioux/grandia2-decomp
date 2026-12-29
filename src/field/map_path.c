@@ -1,5 +1,4 @@
 /* Paths the occasions move along: built from points, resampled linearly or as splines. */
-#pragma cc 991111-01
 #include "common.h"
 #include "field_mappath.h"
 #include "field_chr.h"

@@ -1,5 +1,4 @@
 #include "common.h"
-#pragma cc 991111-01
 #include "field_draw.h"
 
 typedef struct {

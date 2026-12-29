@@ -68,8 +68,8 @@ void BtlMod100Move64Proc(s32 a0) {
                 M(f32, a0, 0x44) = (((f32)((u32)(M(s32, M(s32, a0, 0x28), 0x4)))) - 1.0f);
             }
             if (M(s32, a0, 0x4c) < 33) {
-                BtlUnitsSetSpeed(0, 7, (1.0f - (((f32)(M(s32, a0, 0x4c))) / 32.0f)));
-                BtlUnitsSetSpeed(a0, 1, 1.0f);
+                BtlUnitsSetFade(0, 7, (1.0f - (((f32)(M(s32, a0, 0x4c))) / 32.0f)));
+                BtlUnitsSetFade(a0, 1, 1.0f);
             } else if (!(M(s32, v4, 0x213c) || (M(s32, a0, 0x28) != M(s32, v8, 0x44)))) {
                 SePlayHeld(0x1fa, 0);
                 M(s32, a0, 0x50)++;
@@ -154,7 +154,7 @@ void BtlMod100Move64Proc(s32 a0) {
             break;
         case 4:
             if (M(s32, a0, 0x4c) < 33) {
-                BtlUnitsSetSpeed(a0, 2, (((f32)(M(s32, a0, 0x4c))) / 32.0f));
+                BtlUnitsSetFade(a0, 2, (((f32)(M(s32, a0, 0x4c))) / 32.0f));
             } else if (M(s32, a0, 0x4c) == 96) {
                 BtlCamShakeStart(90, 0.0f, 5.0f, 0.0f, 5.0f, 0);
             } else if (M(s32, a0, 0x4c) == 144) {
@@ -192,10 +192,10 @@ void BtlMod100Move64Proc(s32 a0) {
                 M(s32, v4, 0x78) = 0;
             }
             if (M(s32, a0, 0x4c) < 32) {
-                BtlUnitsSetSpeed(0, 7, (((f32)(M(s32, a0, 0x4c))) / 32.0f));
-                BtlUnitsSetSpeed(a0, 3, 1.0f);
+                BtlUnitsSetFade(0, 7, (((f32)(M(s32, a0, 0x4c))) / 32.0f));
+                BtlUnitsSetFade(a0, 3, 1.0f);
             } else if (M(s32, a0, 0x4c) == 32) {
-                BtlUnitsSetSpeed(0, 7, 1.0f);
+                BtlUnitsSetFade(0, 7, 1.0f);
                 M(s32, a0, 0x104) = 0;
             } else if (M(f32, a0, 0x38) == M(f32, a0, 0x40)) {
                 M(s32, a0, 0x28) = M(s32, v8, 0x38);

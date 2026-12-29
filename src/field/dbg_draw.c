@@ -129,7 +129,7 @@ void MemZeroDbgDraw(u8 *p, s32 size) {
     }
 }
 
-void func_00232138(void) {
+void DbgDrawMemClear(void) {
     MemZeroDbgDraw(0x8CFFF000, 0x10);
 }
 
@@ -436,7 +436,7 @@ void DbgDrawTriangle(DbgVec3 *a, DbgVec3 *b, DbgVec3 *c, s32 color) {
     ((void (*)(DbgPoints *, s32, s32)) *(s32 *) njDrawLine3DSlot)(&prim, 3, 2);
 }
 
-void *func_00233030(S233030_arg0 *arg0) {
+void *FileChunkGetPayload(S233030_arg0 *arg0) {
     s32 temp_new;
     temp_new = (u8 *) arg0 + 8;
     return temp_new + ((arg0->unk4) * 4);

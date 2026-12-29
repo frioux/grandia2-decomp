@@ -556,7 +556,7 @@ s32 MapCollCellAt(f32 *pos, f32 r) {
 }
 
 /* files the sides of a chain that a circle reaches */
-void MapWallSlideCylinder(MapWallChain *b, MapWallPoint *pos, f32 r) {
+void MapWallGatherChain(MapWallChain *b, MapWallPoint *pos, f32 r) {
     MapWallPoint *p1 = b->points;
     MapWallPoint *p;
     f32 t, z;
@@ -638,7 +638,7 @@ void MapWallSlideCylinder(MapWallChain *b, MapWallPoint *pos, f32 r) {
 }
 
 /* files a round wall the circle reaches */
-void MapWallSlideSegment(MapWallCircle *c, f32 *pos, f32 r) {
+void MapWallGatherCircle(MapWallCircle *c, f32 *pos, f32 r) {
     f32 y = c->y;
     f32 z = c->z;
     f32 x = c->x;
@@ -669,9 +669,9 @@ s32 MapWallSlide(MapWallPoint *pos, f32 r) {
         MapWall *wall = MapWallGet(i);
 
         if (wall->kind == MAP_WALL_CHAIN) {
-            MapWallSlideCylinder(&wall->shape.chain, pos, r);
+            MapWallGatherChain(&wall->shape.chain, pos, r);
         } else if (wall->kind == MAP_WALL_CIRCLE) {
-            MapWallSlideSegment(&wall->shape.circle, (f32 *)pos, r);
+            MapWallGatherCircle(&wall->shape.circle, (f32 *)pos, r);
         }
     }
 }

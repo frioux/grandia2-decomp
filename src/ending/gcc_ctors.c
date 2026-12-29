@@ -4,7 +4,7 @@
 extern void (*gCtorList[])(void);
 
 /* calls the static constructors */
-void func_0017DFC8(void) {
+void EndingDoGlobalCtors(void) {
     unsigned long count = (unsigned long)gCtorList[0];
     u32 i;
 

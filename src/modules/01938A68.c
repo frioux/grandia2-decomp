@@ -57,8 +57,8 @@ void func_01938A68(s32 a0) {
         case 1:
             func_019385D8(a0);
             if (M(s32, a0, 0x4c) < 33) {
-                BtlUnitsSetSpeed(0, 7, (1.0f - (((f32)(M(s32, a0, 0x4c))) / 32.0f)));
-                BtlUnitsSetSpeed(a0, 1, 1.0f);
+                BtlUnitsSetFade(0, 7, (1.0f - (((f32)(M(s32, a0, 0x4c))) / 32.0f)));
+                BtlUnitsSetFade(a0, 1, 1.0f);
             } else if (!(M(s32, v4, 0x794))) {
                 M(s32, a0, 0x50)++;
                 M(s32, a0, 0x54) = 0;
@@ -142,7 +142,7 @@ void func_01938A68(s32 a0) {
                     CameraStart(0, 0, a0, BtlMod193CameraShot4);
                     func_01939DC8(a0);
                 } else if (M(s32, a0, 0x4c) == 16) {
-                    BtlUnitsSetSpeed(a0, 2, 1.0f);
+                    BtlUnitsSetFade(a0, 2, 1.0f);
                     CameraStart(0, 0x100, a0, BtlMod193CameraShot5);
                 }
             } else {
@@ -181,10 +181,10 @@ void func_01938A68(s32 a0) {
             M(s32, a0, 0x54)++;
         case 1:
             if (M(s32, a0, 0x4c) < 32) {
-                BtlUnitsSetSpeed(0, 7, (((f32)(M(s32, a0, 0x4c))) / 32.0f));
-                BtlUnitsSetSpeed(a0, 3, 1.0f);
+                BtlUnitsSetFade(0, 7, (((f32)(M(s32, a0, 0x4c))) / 32.0f));
+                BtlUnitsSetFade(a0, 3, 1.0f);
             } else if (M(s32, a0, 0x4c) == 32) {
-                BtlUnitsSetSpeed(0, 7, 1.0f);
+                BtlUnitsSetFade(0, 7, 1.0f);
             } else if (M(f32, a0, 0x38) == M(f32, a0, 0x40)) {
                 M(s32, a0, 0x28) = M(s32, v8, 0x28);
                 M(s32, a0, 0x2c) = M(s32, v8, 0x3c);

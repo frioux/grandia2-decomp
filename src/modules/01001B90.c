@@ -53,8 +53,8 @@ void BtlMod100Move62Proc(s32 a0) {
                 M(f32, a0, 0x44) = (((f32)((u32)(M(s32, M(s32, a0, 0x28), 0x4)))) - 1.0f);
             }
             if (M(s32, a0, 0x4c) < 33) {
-                BtlUnitsSetSpeed(0, 7, (1.0f - (((f32)(M(s32, a0, 0x4c))) / 32.0f)));
-                BtlUnitsSetSpeed(a0, 1, 1.0f);
+                BtlUnitsSetFade(0, 7, (1.0f - (((f32)(M(s32, a0, 0x4c))) / 32.0f)));
+                BtlUnitsSetFade(a0, 1, 1.0f);
             } else if (!(M(s32, v4, 0x180) || (M(s32, a0, 0x28) != M(s32, v8, 0x44)))) {
                 M(s32, a0, 0x4c) = 0;
                 M(s32, a0, 0x54)++;
@@ -136,8 +136,8 @@ void BtlMod100Move62Proc(s32 a0) {
             break;
         case 2:
             SePlayHeld(0x1f7, 0);
-            BtlUnitsSetSpeed(0, 7, 0.0f);
-            BtlUnitsSetSpeed(a0, 3, 1.0f);
+            BtlUnitsSetFade(0, 7, 0.0f);
+            BtlUnitsSetFade(a0, 3, 1.0f);
             M(f32, vC, 0x84) = (M(f32, vC, 0x84) + 5.04e+03f);
             M(s32, a0, 0x4c) = 0;
             M(s32, a0, 0x54)++;
@@ -188,8 +188,8 @@ void BtlMod100Move62Proc(s32 a0) {
             break;
         case 1:
             SePlayHeld(0x1f7, 0);
-            BtlUnitsSetSpeed(0, 7, 0.0f);
-            BtlUnitsSetSpeed(a0, 3, 1.0f);
+            BtlUnitsSetFade(0, 7, 0.0f);
+            BtlUnitsSetFade(a0, 3, 1.0f);
             M(s32, a0, 0x4c) = 0;
             M(s32, a0, 0x54)++;
         case 2:
@@ -227,11 +227,11 @@ void BtlMod100Move62Proc(s32 a0) {
             break;
         case 1:
             if (M(s32, a0, 0x4c) < 32) {
-                BtlUnitsSetSpeed(0, 7, (((f32)(M(s32, a0, 0x4c))) / 32.0f));
-                BtlUnitsSetSpeed(a0, 3, 1.0f);
+                BtlUnitsSetFade(0, 7, (((f32)(M(s32, a0, 0x4c))) / 32.0f));
+                BtlUnitsSetFade(a0, 3, 1.0f);
             } else {
                 M(s32, a0, 0x104) = 0;
-                BtlUnitsSetSpeed(0, 7, 1.0f);
+                BtlUnitsSetFade(0, 7, 1.0f);
                 M(s32, a0, 0x50)++;
                 M(s32, a0, 0x54) = 0;
                 M(s32, a0, 0x4c) = 0;

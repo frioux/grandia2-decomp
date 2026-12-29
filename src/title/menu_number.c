@@ -16,9 +16,9 @@ typedef struct {
 extern s32 FldIntToDigits();
 extern s32 FldIntToDigitsN();
 extern void DrawSprite2D(NJS_SPRITE *sprite, s32 n, f32 pri, u32 attr);
-extern const NJS_TEXANIM D_0018CF60;
-extern const NJS_TEXANIM D_0018CF78;
-extern struct NJS_TEXLIST D_00187C38;
+extern const NJS_TEXANIM gMenuNumberFirstAnimInit;
+extern const NJS_TEXANIM gMenuNumberOtherAnimInit;
+extern struct NJS_TEXLIST gMenuNumberTexList;
 extern struct NJS_TEXLIST titleCardTexList;
 extern NJS_TEXANIM gMenuDigitAnim;
 
@@ -111,9 +111,9 @@ void DrawNumberEx(NJS_SPRITE *sprite, NumberStyle *item) {
     u8 *p;
     oldList = sprite->tlist;
     oldAnim = sprite->tanim;
-   first = D_0018CF60;
-    sprite->tlist = &D_00187C38;
-    other = D_0018CF78;
+   first = gMenuNumberFirstAnimInit;
+    sprite->tlist = &gMenuNumberTexList;
+    other = gMenuNumberOtherAnimInit;
     for (i = 0; i < 2; i++) {
         if (i != 0) {
             sprite->tanim = &other;

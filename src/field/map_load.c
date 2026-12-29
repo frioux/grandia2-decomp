@@ -57,7 +57,7 @@ extern void FieldHeapFree(void *block);
 extern u8 *gFieldTenantKeptFile;
 extern u8 *gFieldObjKeptFile;
 extern s32 gFieldKeptFilesStep;
-extern s32 D_00239524;
+extern s32 gFieldKeptTablesChunk;
 extern s32 gFieldMapReads[];
 extern s32 gFieldTenantKeptFileSize;
 extern s32 gFieldObjKeptFileSize;
@@ -733,8 +733,8 @@ s32 FieldMapKeptFilesLoad(void) {
         }
         FieldReadFree(handle);
         gFieldKeptFilesStep = 0;
-        if (D_00239524 != 0) {
-            FieldMapKeptTablesLoad(D_00239524);
+        if (gFieldKeptTablesChunk != 0) {
+            FieldMapKeptTablesLoad(gFieldKeptTablesChunk);
         }
         return 1;
     }
@@ -1171,7 +1171,7 @@ void FieldMapKeptTablesLoad(s32 id) {
     if (id <= 0) {
         return;
     }
-    D_00239524 = id;
+    gFieldKeptTablesChunk = id;
     data = (s32)gFieldTenantKeptFile;
     if (data != 0) {
         s32 size = gFieldTenantKeptFileSize;

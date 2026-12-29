@@ -26,16 +26,16 @@ extern s32 gTitleDebugColor;
 extern u32 gTitleCardFlags;
 extern s32 gTitleDebugNumber;
 extern NJS_SPRITE gTitleSprite;
-extern s32 D_00187AC4; /* memory and texture memory free at the start */
-extern s32 D_00187AC8;
-extern s32 D_00187ACC;
-extern s32 D_00187AD0;
-extern s32 D_00187AD4;
-extern s32 D_00187AD8; /* the same at the end */
-extern s32 D_00187ADC;
-extern s32 D_00187AE0;
-extern s32 D_00187AE4;
-extern s32 D_00187AE8;
+extern s32 gTitleStartMemFree; /* memory and texture memory free at the start */
+extern s32 gTitleStartMemBiggest;
+extern s32 gTitleStartTextureCalc0;
+extern s32 gTitleStartTextureCalc1;
+extern s32 gTitleStartTextureCalc2;
+extern s32 gTitleEndMemFree; /* the same at the end */
+extern s32 gTitleEndMemBiggest;
+extern s32 gTitleEndTextureCalc0;
+extern s32 gTitleEndTextureCalc1;
+extern s32 gTitleEndTextureCalc2;
 extern Slots gTitleSoundHandles;
 extern ScreenFade titleFade;
 extern void *gTitleTextureBuffer;
@@ -47,7 +47,7 @@ extern s32 gTitleDirectoryBuffer;
 extern s32 gArchiveDirectory;
 extern NJS_TEXANIM gTitleTexAnims;
 
-extern s32 func_001860A0();
+extern s32 TitleGccMain();
 extern s32 TitleMenuUpdate();
 extern void TitleLoadResources(void);
 extern void TitleLoadDirectories();
@@ -74,7 +74,7 @@ void TitleVsyncCallback(void);
 s32 TitleMain(s32 argument, s32 saveData) {
     s32 done;
 
-    func_001860A0();
+    TitleGccMain();
     (*(s32 (**)(char *))scePrintfSlot)(STR_0018CA80);
     (*(s32 (**)(s32))njSetBorderColorSlot)(0);
 
@@ -122,10 +122,10 @@ void TitleInit(void) {
     njAdjustDisplay(0, 0);
     njSetBackColor(0, 0, 0);
     njInitVertexBuffer(0x27100, 0, 0x27100, 0, 0);
-    syMallocStat(&D_00187AC4, &D_00187AC8);
-    D_00187ACC = njCalcTexture(0);
-    D_00187AD4 = njCalcTexture(2);
-    D_00187AD0 = njCalcTexture(1);
+    syMallocStat(&gTitleStartMemFree, &gTitleStartMemBiggest);
+    gTitleStartTextureCalc0 = njCalcTexture(0);
+    gTitleStartTextureCalc2 = njCalcTexture(2);
+    gTitleStartTextureCalc1 = njCalcTexture(1);
     njInitPrint(0, 0, 0);
     (*((void (**)(s32)) njPrintSizeSlot))(0x10);
     (*((void (**)(s32)) njPrintColorSlot))(gTitleDebugColor);
@@ -190,18 +190,18 @@ void TitleShutdown(void) {
     TextFree(1);
     CardExit();
     SoundManagerFree();
-    syMallocStat(&D_00187AD8, &D_00187ADC);
-    D_00187AE0 = njCalcTexture(0);
-    D_00187AE8 = njCalcTexture(2);
-    D_00187AE4 = njCalcTexture(1);
+    syMallocStat(&gTitleEndMemFree, &gTitleEndMemBiggest);
+    gTitleEndTextureCalc0 = njCalcTexture(0);
+    gTitleEndTextureCalc2 = njCalcTexture(2);
+    gTitleEndTextureCalc1 = njCalcTexture(1);
     if (TitleIsDebugMode() != 0) {
-        if (((((D_00187AD8 != D_00187AC4) || (D_00187ADC != D_00187AC8)) || (D_00187AE0 != D_00187ACC)) || (D_00187AE8 != D_00187AD4)) || (D_00187AE4 != D_00187AD0)) {
+        if (((((gTitleEndMemFree != gTitleStartMemFree) || (gTitleEndMemBiggest != gTitleStartMemBiggest)) || (gTitleEndTextureCalc0 != gTitleStartTextureCalc0)) || (gTitleEndTextureCalc2 != gTitleStartTextureCalc2)) || (gTitleEndTextureCalc1 != gTitleStartTextureCalc1)) {
             for (;;) {
-                (*(void (**)(s32, char *, s32, s32))njPrintSlot)(0x20003, STR_0018CA90, D_00187AC4, D_00187AD8);
-                (*(void (**)(s32, char *, s32, s32))njPrintSlot)(0x20004, STR_0018CAB0, D_00187AC8, D_00187ADC);
-                (*(void (**)(s32, char *, s32, s32))njPrintSlot)(0x20005, STR_0018CAD0, D_00187ACC, D_00187AE0);
-                (*(void (**)(s32, char *, s32, s32))njPrintSlot)(0x20006, STR_0018CAF0, D_00187AD4, D_00187AE8);
-                (*(void (**)(s32, char *, s32, s32))njPrintSlot)(0x20007, STR_0018CB10, D_00187AD0, D_00187AE4);
+                (*(void (**)(s32, char *, s32, s32))njPrintSlot)(0x20003, STR_0018CA90, gTitleStartMemFree, gTitleEndMemFree);
+                (*(void (**)(s32, char *, s32, s32))njPrintSlot)(0x20004, STR_0018CAB0, gTitleStartMemBiggest, gTitleEndMemBiggest);
+                (*(void (**)(s32, char *, s32, s32))njPrintSlot)(0x20005, STR_0018CAD0, gTitleStartTextureCalc0, gTitleEndTextureCalc0);
+                (*(void (**)(s32, char *, s32, s32))njPrintSlot)(0x20006, STR_0018CAF0, gTitleStartTextureCalc2, gTitleEndTextureCalc2);
+                (*(void (**)(s32, char *, s32, s32))njPrintSlot)(0x20007, STR_0018CB10, gTitleStartTextureCalc1, gTitleEndTextureCalc1);
                 vmsLcdUpdateBoot();
                 njWaitVSync();
             }

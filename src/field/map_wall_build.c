@@ -1,5 +1,4 @@
 /* Building the map's extra walls; its own file for the pragma. */
-#pragma cc 991111-01
 #include "common.h"
 #include "slots.h"
 #include "field_mapwall.h"
@@ -24,7 +23,7 @@ typedef struct {
 extern MapWall *MapWallAllocChain(s32);
 extern void MapWallAdd(MapWall *);
 extern void NoteLogAdd(u32, s32);
-extern MapWall *MapWallAllocCylinder(void);
+extern MapWall *MapWallAllocCircle(void);
 
 /* Makes a node for each area of the map from its range of points, with their
  * middle and the square root of the farthest distance. */
@@ -95,7 +94,7 @@ void MapWallBuildCylinders(CircleRecord *record, s32 count) {
         s32 n = count;
 
         do {
-            MapWall *node = MapWallAllocCylinder();
+            MapWall *node = MapWallAllocCircle();
             MapWallCircle *at = &node->shape.circle;
 
             n--;

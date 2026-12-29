@@ -82,7 +82,7 @@ reverse, `...BackwardStart`, `...Backward`.
 | `fld_treasure` | 1F3AE8-1F42A8 | treasure boxes: the list, opening, restoring the opened ones |
 | `fld_move_cmd` | 1F42A8-1F5AF0 | the move commands' copies of the vector and object helpers, and setting up the command pool |
 | `fld_contact` | 1F5AF0-1F6940 | touching a monster (which starts a battle and decides who is surprised), talking, using a treasure switch |
-| `fld_move_cmd_update` | 1F6940-1F7F28 | allocating, queueing and running commands: moving a character, the screen fade, the party, a light, a model's colour (`include/field_movecmd.h`) |
+| `fld_move_cmd_update` | 1F6940-1F7F28 | allocating, queueing and running commands: moving a character, the screen fade, the party, the camera, a model's colour (`include/field_movecmd.h`) |
 
 ## Loading a map
 

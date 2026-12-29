@@ -3,19 +3,19 @@
 #include "slots.h"
 #include "btl_actor.h"
 
-extern void func_00144880();
+extern void BtlFileReadBeginStub();
 extern s32 BtlFileLoad(s32 *, s32);
 extern s32 btlAbortStatus;
 extern s32 btlExitBank;
-extern s32 D_00166518;
-extern s32 D_00166538;
+extern s32 btlExitBankDirName;
+extern s32 btlExitBankFileName;
 
 void SoundShutdownPrepare(void) {
     if (btlExitBank == 0) {
-        func_00144880();
+        BtlFileReadBeginStub();
         if (btlAbortStatus >= 0) {
-            (*(s32 (**)(s32 *))gdFsChangeDirSlot)(&D_00166518);
-            btlExitBank = BtlFileLoad(&D_00166538, 0);
+            (*(s32 (**)(s32 *))gdFsChangeDirSlot)(&btlExitBankDirName);
+            btlExitBank = BtlFileLoad(&btlExitBankFileName, 0);
         }
     }
 }

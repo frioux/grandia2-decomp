@@ -58,7 +58,7 @@ extern s32 AiPickTarget(Actor *, s32, s32);
 extern void AiEnemyChooseCommand(Actor *, s32);
 extern void BtlFadeStart(s32, u32, u32, s32);
 extern void BtlHudStatusIconShow(Actor *, s32);
-extern void FxTraceStopAll(s32);
+extern void FxTraceStop(s32);
 extern s32 btlUnitCryDelay[];
 extern void FxHitSpawn(s32, s32, NJS_VECTOR *, s32);
 extern void SparkSpawn(s32, NJS_VECTOR *, s32);
@@ -398,7 +398,7 @@ void BtlUnitHitReact(Actor *unit, s32 angle, f32 power, s32 state) {
     if (btlActingUnit < NO_UNIT) {
         unit->flags |= UNIT_ACTIVE;
     }
-    FxTraceStopAll(unit->index);
+    FxTraceStop(unit->index);
     unit->flags &= ~UNIT_OPEN;
     unit->fade = 1.0f;
     if (unit->index < 4) {

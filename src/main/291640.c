@@ -15,8 +15,6 @@ void dbgWidgetsInit(void) {
     }
 }
 
-#pragma cc 991111-01
-
 typedef struct Widget {
     s32 type;
     struct Window *window;

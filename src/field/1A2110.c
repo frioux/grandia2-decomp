@@ -17,8 +17,8 @@ typedef struct {
 extern u8 *gSaveData;
 extern TextureList gMsgTexList;
 extern TextureList gMenuTexList;
-extern TextureName D_00239900[];
-extern TextureName D_00239A50[];
+extern TextureName gMsgTexNames[];
+extern TextureName gMenuTexNames[];
 
 void *FieldHeapAlloc(s32 size);
 void FieldHeapFree(void *p);
@@ -61,9 +61,9 @@ void MenuLoadItemTextures(void) {
         height = *(s16 *) p;
         p += 2;
         TextureLoad(&texture[i], p, format | 0x8000, width, height);
-        TextureSetName(&D_00239900[i], &texture[i], 0x88000000 + i, 0x40800000);
+        TextureSetName(&gMsgTexNames[i], &texture[i], 0x88000000 + i, 0x40800000);
     }
-    gMsgTexList.entries = D_00239900;
+    gMsgTexList.entries = gMsgTexNames;
     gMsgTexList.count = 4;
     MenuLoadTexture(&gMsgTexList);
     for (i = 0; i < 4; i++) {
@@ -87,9 +87,9 @@ void MenuLoadItemTextures(void) {
             height = *(s16 *) p;
             p += 2;
             TextureLoad(&texture[i], p, format | 0x8000, width, height);
-            TextureSetName(&D_00239A50[i], &texture[i], 0x89000000 + i, 0x40800000);
+            TextureSetName(&gMenuTexNames[i], &texture[i], 0x89000000 + i, 0x40800000);
         }
-        gMenuTexList.entries = D_00239A50;
+        gMenuTexList.entries = gMenuTexNames;
         gMenuTexList.count = 5;
         MenuLoadTexture(&gMenuTexList);
         for (i = 0; i < 5; i++) {
