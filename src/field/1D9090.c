@@ -1,5 +1,3 @@
-/* score 230. The disc clears the first anim bit with a register mask (-2),
- * the compiler here emits andi 0xfe whatever the field type. */
 #include "common.h"
 
 typedef struct ChrAnimBits {
@@ -34,15 +32,19 @@ void func_001D5510(TenantChr *, s32, s32, f32, f32);
 extern s8 D_00238D56;
 extern f32 D_00238DD8[4];
 
+static inline s32 ClearBit(s32 flags, s32 bit) {
+    return flags & ~bit;
+}
+
 s32 func_001D9090(void *ctl, TenantChr *c) {
     if (c->wait > 0) {
         c->wait--;
     } else if (c->state == 0x12) {
-        c->flags &= ~0x801;
+        c->flags = ClearBit(ClearBit(c->flags, 1), 0x800);
         c->state = 0;
         if (c->anim != 0) {
-            c->anim->flags &= ~1;
-            c->anim->flags &= ~4;
+            c->anim->flags = ClearBit(c->anim->flags, 1);
+            c->anim->flags = ClearBit(c->anim->flags, 4);
         }
         return 0;
     } else {

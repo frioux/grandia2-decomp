@@ -1,4 +1,3 @@
-/* score 80. The loads of v at the end come after both products on the disc. */
 #include "common.h"
 #include "slots.h"
 
@@ -65,13 +64,15 @@ s32 func_001DF588(f32 *c, f32 radius, f32 *v, f32 *pos, f32 r) {
         k = tx * t;
         if (k > 0.0f) {
             t = t * (sum - k);
+            vx *= t;
+            vz *= t;
         } else {
             t = -t * (sum + k);
+            vx *= t;
+            vz *= t;
         }
-        vz *= t;
-        vx *= t;
-        v[2] += vz;
         v[0] += vx;
+        v[2] += vz;
     }
     if (gMapCollFlags != 0) {
         func_00232C68(c, 0xFFC0C000, r);

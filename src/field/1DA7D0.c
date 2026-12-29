@@ -1,4 +1,3 @@
-/* score 582. The first block is scheduled differently. */
 #include "common.h"
 
 typedef struct Text {
@@ -43,20 +42,17 @@ void func_001DA7D0(void) {
     Text t;
     s32 i;
     s32 k;
-    do {
-        if (D_00238D56 != 0) {
-            t.scale[0] = 1.0f;
-            t.unk14 = 0;
-            t.scale[1] = 1.0f;
-            t.unk1C = D_00242258;
-            t.unk18 = gMsgTexList;
-            t.pos[2] = D_00238DD8[2] + 0.0f;
-            t.pos[1] = D_00238DD8[1] + 250.0f;
-            t.pos[0] = D_00238DD8[0] + 0.0f;
-            ((void (*)(Text *, s32, s32)) (*((s32 *) 0x100618)))(&t, (s32) (D_00238DD8[3] - 1.0f), 0x30);
-        }
+    if (D_00238D56 != 0) {
+        t.scale[0] = 1.0f;
+        t.scale[1] = 1.0f;
+        t.unk14 = 0;
+        t.unk18 = gMsgTexList;
+        t.unk1C = D_00242258;
+        t.pos[0] = D_00238DD8[0] + 0.0f;
+        t.pos[1] = D_00238DD8[1] + 250.0f;
+        t.pos[2] = D_00238DD8[2] + 0.0f;
+        ((void (*)(Text *, s32, s32)) (*((s32 *) 0x100618)))(&t, (s32) (D_00238DD8[3] - 1.0f), 0x30);
     }
-    while (0);
     for (i = 0; i < gParty.count; i++) {
         if (ScriptFlagTestBit(0x19, 0, 1) != 0) {
             Chr *c = PartyMemberGet(i);

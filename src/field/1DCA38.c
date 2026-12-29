@@ -1,4 +1,3 @@
-/* score 950. The position is read through a copy of its pointer. */
 #include "common.h"
 #include "slots.h"
 
@@ -39,46 +38,53 @@ extern NearList *mapBorderHitList;
 
 #define SQRT(x) sqrtf(x)
 
-static inline void Offset(Point *p, f32 x, f32 z, f32 *dx, f32 *dz) {
-    *dx = p->x - x;
-    *dz = p->z - z;
-}
-
-static inline f32 FlatDistance(f32 x, f32 z, Point *p) {
-    f32 dz = p->z - z;
-    f32 dx = p->x - x;
-
-    return SQRT(dx * dx + dz * dz);
-}
-
 /* Files the sides of a border that a circle reaches. */
 void func_001DCA38(Border *b, Point *pos, f32 r) {
     Point *p1 = b->points;
+    Point *p;
+    f32 t, z;
     s32 i;
-    f32 away = FlatDistance(b->x, b->z, pos);
+    f32 dx, dz, away;
+
+    p = pos;
+    dx = b->x;
+    dz = b->z;
+    t = p->x;
+    z = p->z;
+    t -= dx;
+    dz = z - dz;
+    away = SQRT(t * t + dz * dz);
 
     if (b->reach + r < away) {
         return;
     }
     for (i = 1; i < b->count; i++) {
         Point *p0 = p1;
-        f32 x = p0->x;
-        f32 z = p0->z;
-        f32 qx, qz, ex, ez, len2, len, inv, d, along;
+        f32 qx, qz, ex, ez, len, inv, d, along;
 
         p1 = &b->points[i];
-        qx = pos->x - x;
-        qz = pos->z - z;
-        ex = p1->x - x;
-        ez = p1->z - z;
-        len2 = ex * ex + ez * ez;
+        p = p0;
+        t = p->x;
+        z = p->z;
+        p = pos;
+        qx = p->x;
+        qz = p->z;
+        qx -= t;
+        qz -= z;
+        p = p1;
+        ex = p->x;
+        ez = p->z;
+        ex -= t;
+        ez -= z;
+        t = ex * ex + ez * ez;
 
-        if (len2 < 1.0f) {
+        if (t < 1.0f) {
             continue;
         }
-        len = SQRT(len2);
+        len = SQRT(t);
         inv = 1.0f / len;
-        d = __builtin_fabsf((-ez * qx + ex * qz) * inv);
+        t = -ez;
+        d = __builtin_fabsf((t * qx + ex * qz) * inv);
         if (!(d <= r)) {
             continue;
         }
@@ -86,29 +92,30 @@ void func_001DCA38(Border *b, Point *pos, f32 r) {
         if (len < along) {
             qx -= ex;
             qz -= ez;
-            d = SQRT(qx * qx + qz * qz);
-            if (r < d) {
+            away = SQRT(qx * qx + qz * qz);
+            if (r < away) {
                 continue;
             }
-            d = __builtin_fabsf(d);
+            d = __builtin_fabsf(away);
         } else if (along < 0.0f) {
-            d = SQRT(qx * qx + qz * qz);
-            if (r < d) {
+            away = SQRT(qx * qx + qz * qz);
+            if (r < away) {
                 continue;
             }
-            d = __builtin_fabsf(d);
+            d = __builtin_fabsf(away);
         }
         {
             Near *n = &mapBorderHitList->items[mapBorderHitList->count];
+            Wall *w = &n->wall;
 
             n->kind = 1;
             n->dist = d;
-            n->wall.p0 = p0;
+            w->p0 = p0;
             mapBorderHitList->count++;
-            n->wall.len = len;
-            n->wall.dx = ex * inv;
-            n->wall.dz = ez * inv;
-            n->wall.p1 = p1;
+            w->len = len;
+            w->dx = ex * inv;
+            w->dz = ez * inv;
+            w->p1 = p1;
         }
     }
 }
