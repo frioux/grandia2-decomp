@@ -1,6 +1,7 @@
 /* Move commands: allocating, queueing and running them. */
 #pragma oldas
 #include "common.h"
+#include "field_matrix.h"
 #include "field_movecmd.h"
 #include "slots.h"
 
@@ -88,7 +89,6 @@ s32 FieldCamGetZoomMode(void);
 u8 *PartyGetState(void);
 void func_00212DC8(s32, s32);
 void FldInputLockSet(s32, s32);
-f32 InvSqrt(f32);
 Light *func_00212DB8(void);
 extern u8 gFieldMenuOpen;
 

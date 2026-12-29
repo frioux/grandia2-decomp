@@ -1,8 +1,7 @@
 #include "common.h"
+#include "field_matrix.h"
 #include "slots.h"
 
-extern f32 VuVecDot(f32 *a, f32 *b);
-extern f32 InvSqrt(f32 x);
 
 /* step a point on the ground toward another; 1 when it is there */
 s32 AreaMapStepToward(f32 *pos, f32 *to, s32 step) {

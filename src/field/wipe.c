@@ -3,6 +3,8 @@
  */
 
 #include "common.h"
+#include "field_heap.h"
+#include "field_wipe.h"
 #include "slots.h"
 
 #define JITTER (syRand() * (1.0f / 32768.0f) * 20.0f - 10.0f)
@@ -14,44 +16,25 @@ typedef struct {
     s32 color;
 } WipeVert;
 
-/* the wipe in progress */
-typedef struct GphWipe {
-    s8 active;
-    s8 type;
-    u8 dir;
-    s8 mode;
-    s8 state;
-    s8 step;
-} GphWipe;
+/* where a slide starts and which way it goes */
+typedef struct {
+    f32 speed; /* 1 or -1 */
+    f32 x;
+} WipeSlideRow;
 
-typedef struct  {
-    f32 scale;
-    f32 y;
-} S23B2D8;
-
-typedef struct  {
+typedef struct {
+    f32 speedX;
+    f32 speedY;
     f32 x;
     f32 y;
-    f32 dx;
-    f32 dy;
-} S23B2F8;
+} WipeDiagonalRow;
 
-typedef void (*Draw)(WipeVert *, s32, s32);
+/* The strips take the address of the slot njDrawPolygon is called through: with the call written
+ * out in them the compiler does not keep it from one to the next. */
 
-typedef struct {
-    s32 unk0;
-    f32 unk4;
-    f32 unk8;
-    f32 unkC;
-    f32 unk10;
-    f32 unk14;
-    f32 unk18;
-} S22A258_arg0;
-
-typedef struct {
-    f32 unk0;
-    f32 unk4;
-} S22A258_arg1;
+#define SHARD_COLUMNS 20
+#define SHARD_ROWS    15
+#define SHARDS        (SHARD_COLUMNS * SHARD_ROWS * 2)
 
 typedef struct {
     f32 x;
@@ -59,37 +42,31 @@ typedef struct {
 } Point;
 
 typedef struct {
-    s32 flags;
-    f32 x0;
-    f32 y0;
-    f32 x1;
-    f32 y1;
-    f32 x2;
-    f32 y2;
+    s32 flags; /* bit 0: still there */
+    Point corners[3];
 } Shard;
 
 extern GphWipe gphWipe;
 extern s8 gFieldPlayFramesThisTick;
 extern void NoteLogAdd(s32, s32);
-extern S23B2D8 gWipeSlideTable[];
+extern WipeSlideRow gWipeSlideTable[];
 extern void *gFieldWorkBuffer;
-extern S23B2F8 gWipeDiagonalTable[];
+extern WipeDiagonalRow gWipeDiagonalTable[];
 extern Shard *gGphWipeShards;
-extern Point (*gGphWipeShatterPoints)[21];
-extern void *FieldHeapAlloc(s32);
-extern void FieldHeapFree(void *);
+extern Point (*gGphWipeShatterPoints)[SHARD_COLUMNS + 1];
 
-void WipeDrawSlide(GphWipe *obj);
-void WipeDrawDiagonal(GphWipe *gauge);
-void WipeDrawBars(GphWipe *gauge);
-void WipeDrawSides(GphWipe *gauge);
-void WipeDrawSlideFast(GphWipe *obj);
+void WipeDrawSlide(GphWipe *wipe);
+void WipeDrawDiagonal(GphWipe *wipe);
+void WipeDrawBars(GphWipe *wipe);
+void WipeDrawSides(GphWipe *wipe);
+void WipeDrawSlideFast(GphWipe *wipe);
 
-void GphWipeStart(s8 arg0, s8 arg1, s8 arg2) {
+/* starts a wipe, from its first frame */
+s32 GphWipeStart(s32 type, s32 dir, s32 in) {
     gphWipe.active = 1;
-    gphWipe.type = arg0;
-    gphWipe.dir = arg1;
-    gphWipe.mode = arg2;
+    gphWipe.type = type;
+    gphWipe.dir = dir;
+    gphWipe.in = in;
     gphWipe.step = 0;
     gphWipe.state = 0;
 }
@@ -98,67 +75,68 @@ void GphWipeStop(void) {
     gphWipe.active = 0;
     gphWipe.type = 0;
     gphWipe.dir = 0;
-    gphWipe.mode = 0;
+    gphWipe.in = 0;
     gphWipe.step = 0;
     gphWipe.state = 0;
 }
 
-u8 *WipeGet(void) {
-    return (u8 *)&gphWipe;
+GphWipe *WipeGet(void) {
+    return &gphWipe;
 }
 
+/* draws the wipe there is and moves it on by a frame */
 void WipeUpdate(void) {
-    s32 state;
+    s32 type;
 
     if (gphWipe.active == 0) {
         return;
     }
-    state = gphWipe.type;
-    if ((u32)state >= 7) {
+    type = gphWipe.type;
+    if ((u32) type > WIPE_SLIDE_FAST) {
         NoteLogAdd(0x90000, 0);
         gphWipe.active = 0;
         return;
     }
-    switch (state) {
-    case 1:
+    switch (type) {
+    case WIPE_DIAGONAL:
         WipeDrawDiagonal(&gphWipe);
         break;
-    case 2:
+    case WIPE_BARS:
         WipeDrawBars(&gphWipe);
         break;
-    case 4:
+    case WIPE_SIDES:
         WipeDrawSides(&gphWipe);
         break;
-    case 0:
-    case 5:
+    case WIPE_SLIDE:
+    case WIPE_SLIDE_2:
         WipeDrawSlide(&gphWipe);
         break;
-    case 6:
+    case WIPE_SLIDE_FAST:
         WipeDrawSlideFast(&gphWipe);
         break;
     }
-    if (gFieldPlayFramesThisTick != 0 && gphWipe.state != 2) {
+    if (gFieldPlayFramesThisTick != 0 && gphWipe.state != WIPE_DONE) {
         gphWipe.step++;
     }
 }
 
-void WipeDrawSlide(GphWipe *obj) {
+void WipeDrawSlide(GphWipe *wipe) {
     WipeVert *p;
-    f32 amount = obj->step;
+    f32 amount = wipe->step;
     f32 width = amount * 20.0f;
-    s32 row = ((obj->mode << 1) & 2) + (obj->dir & 1);
-    f32 scale = gWipeSlideTable[row].scale;
-    f32 base = gWipeSlideTable[row].y;
+    s32 row = ((wipe->in << 1) & 2) + (wipe->dir & 1);
+    f32 speed = gWipeSlideTable[row].speed;
+    f32 base = gWipeSlideTable[row].x;
     f32 top = 0.0f;
     f32 left;
 
     p = gFieldWorkBuffer;
     if (640.0f <= width) {
         width = 640.0f;
-        obj->state = 2;
+        wipe->state = WIPE_DONE;
     }
     if (amount != top) {
-        left = base + (width * scale);
+        left = base + (width * speed);
     } else {
         left = base;
     }
@@ -178,18 +156,18 @@ void WipeDrawSlide(GphWipe *obj) {
     p[3].x = left + 640.0f;
     p[3].y = top + 480.0f;
     p[3].z = 0.75f;
-    ((void (*)(WipeVert *, s32, s32)) (*((s32 *) 0x1005E4)))(p, 4, 0);
+    SLOT_AS_INT(njDrawPolygon)(p, 4, 0);
 }
 
-void WipeDrawDiagonal(GphWipe *gauge) {
+void WipeDrawDiagonal(GphWipe *wipe) {
     WipeVert *v;
-    f32 amount = gauge->step;
+    f32 amount = wipe->step;
     f32 width = amount * 20.0f;
-    s32 row = ((gauge->mode * 4) & 4) + (gauge->dir & 3);
-    f32 sx = gWipeDiagonalTable[row].x;
-    f32 sy = gWipeDiagonalTable[row].y;
-    f32 bx = gWipeDiagonalTable[row].dx;
-    f32 by = gWipeDiagonalTable[row].dy;
+    s32 row = ((wipe->in * 4) & 4) + (wipe->dir & 3);
+    f32 speedX = gWipeDiagonalTable[row].speedX;
+    f32 speedY = gWipeDiagonalTable[row].speedY;
+    f32 startX = gWipeDiagonalTable[row].x;
+    f32 startY = gWipeDiagonalTable[row].y;
     f32 left = 0.0f;
     f32 top;
     f32 bottom;
@@ -197,14 +175,14 @@ void WipeDrawDiagonal(GphWipe *gauge) {
     v = gFieldWorkBuffer;
     if (640.0f <= width) {
         width = 640.0f;
-        gauge->state = 2;
+        wipe->state = WIPE_DONE;
     }
     if (amount == top) {
-        left = bx;
-        top = by;
+        left = startX;
+        top = startY;
     } else {
-        left = bx + (width * sx);
-        top = by + ((width * sy) * 0.75f);
+        left = startX + (width * speedX);
+        top = startY + ((width * speedY) * 0.75f);
     }
     v[0].color = 0;
     v[1].color = 0;
@@ -223,10 +201,10 @@ void WipeDrawDiagonal(GphWipe *gauge) {
     v[3].x = left + 1280.0f;
     v[3].y = top;
     v[3].z = 0.75f;
-    ((void (*)(WipeVert *, s32, s32)) (*((s32 *) 0x1005E4)))(v, 4, 0);
+    SLOT_AS_INT(njDrawPolygon)(v, 4, 0);
 }
 
-inline static void StripY(WipeVert *v, f32 y, Draw *draw) {
+inline static void StripY(WipeVert *v, f32 y, s32 *draw) {
     v[0].color = 0;
     v[1].color = 0;
     v[2].color = 0;
@@ -243,14 +221,15 @@ inline static void StripY(WipeVert *v, f32 y, Draw *draw) {
     v[3].x = 640.0f;
     v[3].y = y + 240.0f;
     v[3].z = 0.75f;
-    ((void (*)(WipeVert *, s32, s32)) *(s32 *) draw)(v, 4, 0);
+    ((__typeof__(njDrawPolygon)) *draw)(v, 4, 0);
 }
 
-void WipeDrawBars(GphWipe *gauge) {
+void WipeDrawBars(GphWipe *wipe) {
     WipeVert *v;
-    f32 amount = gauge->step;
+    s32 *draw;
+    f32 amount = wipe->step;
     f32 width = amount * 20.0f;
-    s32 kind = gauge->mode;
+    s32 kind = wipe->in;
     f32 dir;
     f32 y0;
     f32 y1;
@@ -260,7 +239,7 @@ void WipeDrawBars(GphWipe *gauge) {
     v = gFieldWorkBuffer;
     if (240.0f <= width) {
         width = 240.0f;
-        gauge->state = 2;
+        wipe->state = WIPE_DONE;
     }
     y1 = 240.0f;
     if (kind & 1) {
@@ -278,14 +257,12 @@ void WipeDrawBars(GphWipe *gauge) {
         top = y0 + (width * dir);
         bottom = y1 - (width * dir);
     }
-    {
-        Draw *draw = (Draw *) 0x1005E4;
-        StripY(v, top, draw);
-        StripY(v, bottom, draw);
-    }
+    draw = (s32 *) njDrawPolygonSlot;
+    StripY(v, top, draw);
+    StripY(v, bottom, draw);
 }
 
-inline static void StripX(WipeVert *v, f32 x, s32 color, Draw *draw) {
+inline static void StripX(WipeVert *v, f32 x, s32 color, s32 *draw) {
     v[0].color = color;
     v[1].color = color;
     v[2].color = color;
@@ -302,11 +279,12 @@ inline static void StripX(WipeVert *v, f32 x, s32 color, Draw *draw) {
     v[3].x = x + 320.0f;
     v[3].y = 480.0f;
     v[3].z = 0.75f;
-    ((void (*)(WipeVert *, s32, s32)) *(s32 *) draw)(v, 4, 1);
+    ((__typeof__(njDrawPolygon)) *draw)(v, 4, 1);
 }
 
-void WipeDrawSides(GphWipe *gauge) {
+void WipeDrawSides(GphWipe *wipe) {
     WipeVert *v;
+    s32 *draw;
     f32 width;
     f32 amount;
     f32 dir;
@@ -317,13 +295,13 @@ void WipeDrawSides(GphWipe *gauge) {
     s32 kind;
     s32 alpha;
     s32 color;
-    amount = gauge->step;
-    kind = gauge->mode;
+    amount = wipe->step;
+    kind = wipe->in;
     width = amount * 20.0f;
     v = gFieldWorkBuffer;
     if (320.0f <= width) {
         width = 320.0f;
-        gauge->state = 2;
+        wipe->state = WIPE_DONE;
     }
     x1 = 320.0f;
     if (kind & 1) {
@@ -346,29 +324,27 @@ void WipeDrawSides(GphWipe *gauge) {
         alpha = 0;
     }
     color = alpha << 24;
-    {
-        Draw *draw = (Draw *) 0x1005E4;
-        StripX(v, left, color, draw);
-        StripX(v, right, color, draw);
-    }
+    draw = (s32 *) njDrawPolygonSlot;
+    StripX(v, left, color, draw);
+    StripX(v, right, color, draw);
 }
 
-void GphWipeShardSet(S22A258_arg0 *arg0, S22A258_arg1 *arg1, S22A258_arg1 *arg2, S22A258_arg1 *arg3) {
-    arg0->unk0 = 1;
-    arg0->unk4 = (f32) arg1->unk0;
-    arg0->unk8 = arg1->unk4;
-    arg0->unkC = (f32) arg2->unk0;
-    arg0->unk10 = arg2->unk4;
-    arg0->unk14 = (f32) arg3->unk0;
-    arg0->unk18 = arg3->unk4;
+void GphWipeShardSet(Shard *shard, Point *a, Point *b, Point *c) {
+    shard->flags = 1;
+    shard->corners[0].x = a->x;
+    shard->corners[0].y = a->y;
+    shard->corners[1].x = b->x;
+    shard->corners[1].y = b->y;
+    shard->corners[2].x = c->x;
+    shard->corners[2].y = c->y;
 }
 
-/* breaks the screen into shards that disappear at random */
+/* breaks the screen into shards that disappear at random; nothing calls it */
 void GphWipeShatterDraw(GphWipe *wipe) {
     f32 *p;
     Shard *shard;
     WipeVert *v;
-    Point(*points)[21];
+    Point (*points)[SHARD_COLUMNS + 1];
     f32 x, y;
     f32 time;
     s32 i, j, n;
@@ -376,22 +352,22 @@ void GphWipeShatterDraw(GphWipe *wipe) {
 
     switch (wipe->state) {
     case 0:
-        gGphWipeShatterPoints = (Point(*)[21]) gFieldWorkBuffer;
+        gGphWipeShatterPoints = gFieldWorkBuffer;
         p = (f32 *) gFieldWorkBuffer;
         y = 0.0f;
         *p++ = 0.0f;
         *p++ = y;
-        for (j = 1; j < 20; j++) {
+        for (j = 1; j < SHARD_COLUMNS; j++) {
             x = j * 32.0f + JITTER;
             *p++ = x;
             *p++ = y;
         }
         *p++ = 640.0f;
         *p++ = 0.0f;
-        for (j = 1; j < 15; j++) {
+        for (j = 1; j < SHARD_ROWS; j++) {
             *p++ = 0.0f;
             *p++ = j * 32.0f;
-            for (i = 1; i < 20; i++) {
+            for (i = 1; i < SHARD_COLUMNS; i++) {
                 x = i * 32.0f + JITTER;
                 y = j * 32.0f + JITTER;
                 *p++ = x;
@@ -403,7 +379,7 @@ void GphWipeShatterDraw(GphWipe *wipe) {
         y = 480.0f;
         *p++ = 0.0f;
         *p++ = y;
-        for (j = 1; j < 20; j++) {
+        for (j = 1; j < SHARD_COLUMNS; j++) {
             x = j * 32.0f + JITTER;
             *p++ = x;
             *p++ = y;
@@ -414,9 +390,10 @@ void GphWipeShatterDraw(GphWipe *wipe) {
         if (gGphWipeShards == NULL) {
             gGphWipeShards = FieldHeapAlloc(672 * sizeof(Shard));
         }
+        /* the points' cursor serves for the shards too */
         p = (f32 *) gGphWipeShards;
-        for (j = 0; j < 15; j++) {
-            for (i = 0; i < 20; i++) {
+        for (j = 0; j < SHARD_ROWS; j++) {
+            for (i = 0; i < SHARD_COLUMNS; i++) {
                 shard = (Shard *) p;
                 GphWipeShardSet(shard, &points[j][i], &points[j + 1][i], &points[j][i + 1]);
                 shard++;
@@ -430,7 +407,7 @@ void GphWipeShatterDraw(GphWipe *wipe) {
         if (gFieldPlayFramesThisTick && time < 60.0f) {
             left = 9;
             while (left != 0) {
-                n = syRand() * (1.0f / 32768.0f) * 600.0f;
+                n = syRand() * (1.0f / 32768.0f) * (f32) SHARDS;
                 shard = &gGphWipeShards[n];
                 if (shard->flags & 1) {
                     shard->flags = 0;
@@ -460,13 +437,13 @@ void GphWipeShatterDraw(GphWipe *wipe) {
             wipe->active = 0;
             FieldHeapFree(gGphWipeShards);
             gGphWipeShards = NULL;
-            wipe->state = 2;
+            wipe->state = WIPE_DONE;
             return;
         }
     }
     v = gFieldWorkBuffer;
     shard = gGphWipeShards;
-    for (j = 0; j < 600; j++) {
+    for (j = 0; j < SHARDS; j++) {
         if (shard->flags == 0) {
             shard++;
             continue;
@@ -474,44 +451,40 @@ void GphWipeShatterDraw(GphWipe *wipe) {
         v[0].color = 0xFF000000;
         v[1].color = 0xFF000000;
         v[2].color = 0xFF000000;
-        v[0].x = shard->x0;
-        v[0].y = shard->y0;
+        v[0].x = shard->corners[0].x;
+        v[0].y = shard->corners[0].y;
         v[0].z = 0.75f;
-        v[1].x = shard->x1;
-        v[1].y = shard->y1;
+        v[1].x = shard->corners[1].x;
+        v[1].y = shard->corners[1].y;
         v[1].z = 0.75f;
-        v[2].x = shard->x2;
-        v[2].y = shard->y2;
+        v[2].x = shard->corners[2].x;
+        v[2].y = shard->corners[2].y;
         v[2].z = 0.75f;
         shard++;
-        (*(void (**)(WipeVert *, s32, s32)) njDrawPolygonSlot)(v, 3, 0);
+        SLOT_AS_INT(njDrawPolygon)(v, 3, 0);
     }
 }
 
-void WipeDrawSlideFast(GphWipe *obj) {
+void WipeDrawSlideFast(GphWipe *wipe) {
     WipeVert *p;
-    f32 amount = obj->step;
+    f32 amount = wipe->step;
     f32 width = amount * 40.0f;
-    s32 row = ((obj->mode << 1) & 2) + (obj->dir & 1);
-    f32 scale = gWipeSlideTable[row].scale;
-    f32 base = gWipeSlideTable[row].y;
+    s32 row = ((wipe->in << 1) & 2) + (wipe->dir & 1);
+    f32 speed = gWipeSlideTable[row].speed;
+    f32 base = gWipeSlideTable[row].x;
     f32 top = 0.0f;
     f32 left;
-    f32 right;
-    f32 bottom;
 
     p = gFieldWorkBuffer;
     if (640.0f <= width) {
         width = 640.0f;
-        obj->state = 2;
+        wipe->state = WIPE_DONE;
     }
     if (amount != top) {
-        left = base + (width * scale);
+        left = base + (width * speed);
     } else {
         left = base;
     }
-    bottom = top + 480.0f;
-    right = left + 640.0f;
     p[0].color = 0;
     p[1].color = 0;
     p[2].color = 0;
@@ -528,5 +501,5 @@ void WipeDrawSlideFast(GphWipe *obj) {
     p[3].x = left + 640.0f;
     p[3].y = top + 480.0f;
     p[3].z = 0.75f;
-    ((void (*)(WipeVert *, s32, s32)) (*((s32 *) 0x1005E4)))(p, 4, 0);
+    SLOT_AS_INT(njDrawPolygon)(p, 4, 0);
 }

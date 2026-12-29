@@ -5,6 +5,7 @@
  */
 
 #include "common.h"
+#include "field_matrix.h"
 #include "field_parts.h"
 #include "field_model.h"
 #include "field_msg.h"
@@ -23,7 +24,6 @@ extern s32 *gModelMotionData;
 extern s32 gModelMotionType;
 extern s8 gModelMotionElements;
 
-extern void MtxLoad(f32 *matrix);
 extern s32 FieldNodeGetMatrix(FieldNode *node, FieldNode *target, f32 *matrix);
 extern s32 FieldNodeGetMotionMatrix(FieldNode *node, FieldNode *target, f32 *matrix);
 

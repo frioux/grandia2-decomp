@@ -1,5 +1,6 @@
 /* The icons over characters' heads, and the direction helpers they use. */
 #include "common.h"
+#include "field_matrix.h"
 #include "slots.h"
 
 #define COS(x) cosf(x)
@@ -36,7 +37,6 @@ typedef struct {
     s16 count;
 } Party;
 
-f32 InvSqrt(f32);
 extern u8 gChrTenantIconShown;
 extern f32 gChrTenantIcon[];
 extern Party gParty;

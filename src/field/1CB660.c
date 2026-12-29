@@ -1,4 +1,5 @@
 #include "common.h"
+#include "field_matrix.h"
 #include "field_obj.h"
 #include "slots.h"
 
@@ -6,8 +7,6 @@ typedef struct {
     f32 x, y, z, w;
 } Vec4;
 
-void MtxPushMatrix(s32 matrix);
-void MtxTransformFull(Vec4 *out, Vec4 *in);
 
 
 /* Turns the node's position about `center` and gives it the same angles. */

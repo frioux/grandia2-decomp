@@ -1,5 +1,6 @@
 /* Loading a map: its files, their cache, and setting up what they hold. */
 #include "common.h"
+#include "field_matrix.h"
 #include "field_obj.h"
 #include "field_msg.h"
 #include "field_vec.h"
@@ -78,8 +79,6 @@ typedef struct {
     FieldChunk chunks[1];
 } FieldChunkList;
 
-void MtxPushMatrix(s32 matrix);
-void MtxTransformFull(Vec4 *out, Vec4 *in);
 extern Motion *ChrModelGetMotion(Animated *, s16);
 extern u8 *gFieldMapData;
 extern char gFieldMapVersionText[];

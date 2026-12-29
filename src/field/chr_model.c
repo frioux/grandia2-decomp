@@ -4,6 +4,7 @@
  */
 
 #include "common.h"
+#include "field_matrix.h"
 #include "field_parts.h"
 #include "field_msg.h"
 #include "slots.h"
@@ -62,7 +63,6 @@ extern f32 gFieldNodeScrollV;
 extern s32 *gFieldNodeShapeBuffer;
 
 extern void func_002148B0(void *); /* empty; it was given what is read next */
-extern void MtxLoad(f32 *matrix);
 extern u8 FldPointLightCollect(f32 *centre, f32 radius);
 extern void FldPointLightApplyChr(void);
 extern void ModelUvScroll(s16 *plist, f32 u, f32 v);

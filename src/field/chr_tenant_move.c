@@ -1,5 +1,6 @@
 /* Townspeople walking: moving towards a point, picking a point of the tenant area, turning to the player to be talked to. */
 #include "common.h"
+#include "field_matrix.h"
 #include "slots.h"
 #include "field_tenant.h"
 
@@ -12,8 +13,6 @@ typedef struct {
 
 typedef f32 Vec4Array[4] __attribute__((aligned(16)));
 
-f32 VuVecDot(Vec4 *, Vec4 *);
-f32 InvSqrt(f32);
 void ChrTenantAreaGetPoint(TenantChr *, s32, f32 *);
 extern u16 gMsgState;
 

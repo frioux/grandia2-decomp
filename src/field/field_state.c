@@ -1,5 +1,6 @@
 /* The field's states: playing a frame, changing map and drawing. */
 #include "common.h"
+#include "field_particle.h"
 #include "field_vec.h"
 #include "slots.h"
 #include "field_pad.h"
@@ -17,15 +18,6 @@ typedef struct {
     u8 unk0[0x8];
     u16 flags;
 } Actor;
-
-typedef struct {
-    f32 x;
-    f32 y;
-    f32 z;
-    f32 u;
-    f32 v;
-    u32 color;
-} TexVertex;
 
 typedef struct {
     f32 x;
@@ -66,7 +58,6 @@ extern void FldObjClearAllMoves();
 extern void FldObjUpdateMotions();
 extern void CamUpdate();
 extern void FldRainUpdate();
-extern void ParticleDrawAll();
 extern void MiniGameUpdate();
 extern void LaneGameUpdate();
 extern s32 gFieldPlayFrames;
@@ -168,8 +159,7 @@ extern void FldBgDraw(void);
 extern void FldRainDrawAll(void);
 extern void FldLensFlareDraw(void);
 extern void FldSkyDraw(void);
-extern void ParticleDrawQuads(void);
-extern TexVertex *gFieldWorkBuffer;
+extern NJS_TEXTURE_VTX *gFieldWorkBuffer;
 extern s32 FieldStaticAlloc32(s32);
 extern u32 gBattleParams;
 extern s32 gBattleBuffer;
@@ -814,7 +804,7 @@ void FieldDraw(void) {
 /* Draws the 256 by 32 picture near the bottom of the screen. */
 void FieldDrawLoadingSign(void) {
     f32 right;
-    TexVertex *v = gFieldWorkBuffer;
+    NJS_TEXTURE_VTX *v = gFieldWorkBuffer;
 
     v[0].x = 420.0f;
     right = 676.0f;
@@ -822,26 +812,26 @@ void FieldDrawLoadingSign(void) {
     v[0].z = 1.0f;
     v[0].u = 0.0f;
     v[0].v = 0.0f;
-    v[0].color = 0xFFFFFFFF;
+    v[0].color.color = 0xFFFFFFFF;
     v[1].x = 420.0f;
     v[1].y = 442.0f;
     v[1].z = 1.0f;
     v[1].u = 0.0f;
     v[1].v = 1.0f;
-    v[1].color = 0xFFFFFFFF;
+    v[1].color.color = 0xFFFFFFFF;
     v[2].x = right;
     v[2].y = 410.0f;
     v[2].z = 1.0f;
     v[2].u = 1.0f;
     v[2].v = 0.0f;
-    v[2].color = 0xFFFFFFFF;
+    v[2].color.color = 0xFFFFFFFF;
     v[3].x = right;
     v[3].y = 442.0f;
     v[3].z = 1.0f;
     v[3].u = 1.0f;
     v[3].v = 1.0f;
-    v[3].color = 0xFFFFFFFF;
-    ((void (*)(TexVertex *, s32, s32, s32))(*(s32 *)njDrawTextureSlot))(v, 4, 0x1002, 0);
+    v[3].color.color = 0xFFFFFFFF;
+    ((void (*)(NJS_TEXTURE_VTX *, s32, s32, s32))(*(s32 *)njDrawTextureSlot))(v, 4, 0x1002, 0);
 }
 
 void FieldFreeLoadingSign(void) {

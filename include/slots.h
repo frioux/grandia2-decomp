@@ -473,7 +473,7 @@
 #define njDrawPoint2DSlot 0x1005DC
 #define njDrawPoint3DSlot 0x1005E0
 #define njDrawPolygonSlot 0x1005E4
-#define njDrawPolygon (*(void (**)(Vertex *, s32, s32))njDrawPolygonSlot)
+#define njDrawPolygon (*(void (**)(void *, s32, s32))njDrawPolygonSlot)
 #define njDrawPolygon2DSlot 0x1005E8
 #define njDrawPolygon2D (*(void (**)(NJS_POINT2COL *, s32, f32, u32))njDrawPolygon2DSlot)
 #define njDrawPolygon3DSlot 0x1005EC
@@ -760,7 +760,7 @@
 #define njScaleSlot 0x100938
 #define njScale (*(void (**)(s32, f32, f32, f32))njScaleSlot)
 #define njScaleVSlot 0x10093C
-#define njScaleV (*(void (**)(void))njScaleVSlot)
+#define njScaleV (*(void (**)(f32 *))njScaleVSlot)
 #define njScaleExSlot 0x100940
 #define njScalorSlot 0x100944
 #define njScalor2Slot 0x100948

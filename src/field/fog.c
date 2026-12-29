@@ -9,6 +9,7 @@
 #include "field_map.h"
 #include "field_pad.h"
 #include "field_screen.h"
+#include "field_wipe.h"
 
 #pragma cc 991111-01
 #define fabsf __builtin_fabsf
@@ -41,7 +42,6 @@ extern s32 gScreenIdleFrames;
 extern u16 gMsgWindowFlags;
 extern s32 MsgBlocksPlay(void);
 extern s32 gFogOn;
-extern void WipeUpdate(void);
 extern s32 gFogDirty;
 extern f32 gFogNearStep;
 extern f32 gFogFarStep;

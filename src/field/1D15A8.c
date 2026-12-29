@@ -1,11 +1,9 @@
 #include "common.h"
+#include "field_matrix.h"
 #include "field_evtarea.h"
 #include "slots.h"
 
 extern f32 gEvtAreaBoxNormals[6][4];
-extern void MtxTranslateVec(f32 *v);
-extern void MtxRotateVec(s32 *rot);
-extern void MtxTransformFull(f32 *v, f32 *out);
 
 /* how far `at` is in front of the one side of the box it is near (from 40 behind it to `reach`); 1 when it is near none, 0 when farther or near two */
 f32 AreaTriggerBoxDistance(f32 *at, EvtArea *area, f32 reach) {

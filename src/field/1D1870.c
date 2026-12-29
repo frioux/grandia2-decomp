@@ -1,11 +1,9 @@
 #include "common.h"
+#include "field_matrix.h"
 #include "field_evtarea.h"
 #include "slots.h"
 
 extern f32 gEvtAreaBoxNormals[6][4];
-extern void MtxTranslateVec(f32 *v);
-extern void MtxRotateVec(s32 *rot);
-extern void MtxTransformFull(f32 *v, f32 *out);
 extern f32 gAreaBoxSideNormalX;
 extern f32 gAreaBoxSideNormalY;
 extern f32 gAreaBoxSideNormalZ;

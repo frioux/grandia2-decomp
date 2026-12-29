@@ -1,6 +1,6 @@
 #include "common.h"
 #include "field_debug.h"
-#include "field_debug.h"
+#include "field_wipe.h"
 
 extern void DebugTestModePrint();
 extern s32 gDebugTestModeCursor;
@@ -25,7 +25,6 @@ extern s32 gFieldObjKeptFileSize;
 extern s32 gFieldTenantKeptFile;
 extern s32 gFieldTenantKeptFileSize;
 extern s32 gFieldCache;
-extern void GphWipeStart(s32, s32, s32);
 
 void DebugTestModePrint(void) {
     DebugPrintf(0x20014, STR_0023BD10, gFieldObjKeptFile);
@@ -34,6 +33,6 @@ void DebugTestModePrint(void) {
     DebugPrintf(0x190015, STR_0023BD40, gFieldTenantKeptFileSize);
     DebugPrintf(0x20016, STR_0023BD50, gFieldCache);
     if ((gFieldPad->held & PAD_X) && (gFieldPad->pressed & PAD_B)) {
-        GphWipeStart(5, 0, 0);
+        GphWipeStart(WIPE_SLIDE_2, 0, 0);
     }
 }

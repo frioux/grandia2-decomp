@@ -4,6 +4,7 @@
  */
 
 #include "common.h"
+#include "field_matrix.h"
 #include "field_parts.h"
 #include "field_msg.h"
 #include "slots.h"
@@ -79,7 +80,6 @@ typedef struct {
 } S233030_arg0;
 
 extern f32 gPartOffsetMatrix[16];
-extern void MtxSinCos(s32, f32 *, f32 *);
 extern NJS_COLOR gDbgBoxColors[8];
 extern NJS_VECTOR gDbgBoxCorners[8];
 extern NJS_VECTOR gDbgBoxPoints[8];

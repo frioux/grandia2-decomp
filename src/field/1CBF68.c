@@ -1,4 +1,5 @@
 #include "common.h"
+#include "field_matrix.h"
 #include "slots.h"
 
 typedef struct  {
@@ -51,8 +52,6 @@ extern s32 ScriptFlagTestBit(s32 arg0, s32 arg1, s32 arg2);
 extern void ChrModelDraw(Model1CBF68 *model);
 extern void ShadowDrawModelOnGround(Model1CBF68 *model, s32 arg1, f32 arg2);
 extern Chr1CBF68 *PartyGetMemberById(s32 id);
-extern s32 MtxLoad(void *matrix);
-extern void MtxTransformFull(f32 *v, f32 *out);
 extern void VecCopyDirPartyModel(u8 *pos, f32 *v);
 extern void ChrModelGetPartXform(Model1CBF68 *model, s32 arg1, s32 frame, s32 *out, f32 time);
 extern void MdlPoolSelect(u8 *arg0);

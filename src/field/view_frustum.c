@@ -3,6 +3,7 @@
  */
 
 #include "common.h"
+#include "field_matrix.h"
 #include "slots.h"
 #include "field_camera.h"
 
@@ -18,8 +19,6 @@ extern f32 gViewSlopeY;
 extern f32 gViewFarZ;
 extern f32 gViewNearZ;
 extern void DbgDrawBox(u8 *, f32 *, u32);
-extern void MtxTransformFull(f32 *, f32 *);
-extern f32 VuVecDot(f32 *, f32 *);
 extern void MtxTransformInPlace(f32 *);
 
 s32 ViewSphereVisible(f32 *pos, f32 half);

@@ -1,4 +1,5 @@
 #include "common.h"
+#include "field_matrix.h"
 #include "field_evtarea.h"
 #include "slots.h"
 #undef njUnitMatrixFn
@@ -7,10 +8,6 @@
 typedef f32 Vec4[4];
 extern Vec4 *gFieldWorkBuffer;
 extern Vec4 D_00238B10[8];
-extern void MtxTranslate(f32 x, f32 y, f32 z);
-extern void MtxRotateVec(s32 *rot);
-extern void MtxScaleV(f32 *scale);
-extern void MtxTransformFull(f32 *v, f32 *out);
 extern EvtArea *gAreaTriggerArea;
 extern void MapHtaHitArea(f32 *point, void *arg1, EvtArea *thing, f32 radius);
 

@@ -1,14 +1,11 @@
 #include "common.h"
+#include "field_matrix.h"
 #include "field_evtarea.h"
 #include "slots.h"
 
 typedef f32 Vec4[4];
 extern Vec4 *gFieldWorkBuffer;
 extern Vec4 gEvtAreaBoxCorners[8];
-extern void MtxTranslate(f32 x, f32 y, f32 z);
-extern void MtxRotateVec(s32 *rot);
-extern void MtxScaleV(f32 *scale);
-extern void MtxTransformFull(f32 *v, f32 *out);
 extern EvtArea *gAreaTriggerArea;
 
 /* whether all eight corners of the box, moved by `at`, lie in areas of target 5 */

@@ -1,4 +1,5 @@
 #include "common.h"
+#include "field_matrix.h"
 #include "slots.h"
 
 typedef struct {
@@ -50,8 +51,6 @@ typedef struct {
 extern void ChrTrailFill(void *trail, f32 *pos, s32 value);
 extern s32 ChrTenantFindAreaPoint(Act001D7E20 *o, f32 *pos, s32 arg2);
 extern void ChrTenantAreaGetPoint(Act001D7E20 *o, s32 motion, f32 *pos);
-extern f32 VuVecDot(f32 *a, f32 *b);
-extern f32 InvSqrt(f32 x);
 
 s32 ChrTenantOpWarpToPoint(void *arg0, Act001D7E20 *o, s32 mode, s32 frames) {
     f32 pos[3];

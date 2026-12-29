@@ -127,8 +127,8 @@ void func_0017DD60(s32 x, s32 y, s32 z) {
     MtxRotateXYZ(x, y, z);
 }
 
-void MtxScaleV(void) {
-    njScaleV();
+void MtxScaleV(f32 *scale) {
+    njScaleV(scale);
 }
 
 void MtxScale(f32 x, f32 y, f32 z) {

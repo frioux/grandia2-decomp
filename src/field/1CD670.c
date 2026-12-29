@@ -1,4 +1,5 @@
 #include "common.h"
+#include "field_matrix.h"
 #include "slots.h"
 #include "field_camera.h"
 
@@ -39,7 +40,6 @@ extern s8 gDebugEnabled;
 extern s32 gPartyMoveFlags;
 extern s8 gFieldCollisionMode;
 extern Obj1CD670 *PartyMemberGet(s32 index);
-extern void MtxSinCos(s32 angle, f32 *a, f32 *b);
 
 /* turns the pad into the leader's velocity and heading */
 void PartyPadMove(Pad1CD670 *pad, FieldCamera *cam) {

@@ -1,4 +1,5 @@
 #include "common.h"
+#include "field_matrix.h"
 #include "field_debug.h"
 #include "slots.h"
 #include "field_light.h"
@@ -32,8 +33,6 @@ extern s32 gDebugLightPitch;
 extern s32 gDebugLightYaw;
 extern FieldLight *gDebugLight;
 
-f32 VuVecDot(LightVector *a, LightVector *b);
-f32 InvSqrt(f32 value);
 void LightSetSpecThreshold(f32 r, f32 g, f32 b);
 void LightGetSpecThreshold(f32 *r, f32 *g, f32 *b);
 void LightSetSpecOffset(f32 r, f32 g, f32 b);

@@ -4,6 +4,7 @@
  */
 
 #include "common.h"
+#include "field_matrix.h"
 #include "field_parts.h"
 #include "field_msg.h"
 #include "slots.h"
@@ -73,7 +74,6 @@ extern s32 gFldBgRead;
 
 extern s32 FogIsOn(void);
 extern void TexMapIdAdd(u32 id);
-extern void MtxSinCos(s32 angle, f32 *sine, f32 *cosine);
 
 Bg *FldBgGet(s32 index);
 void FldBgDraw640x512(Bg *bg, void *unused);

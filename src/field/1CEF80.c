@@ -1,7 +1,6 @@
 #include "common.h"
+#include "field_matrix.h"
 
-extern f32 VuVecDot();
-extern f32 InvSqrt(f32);
 
 void VecRotateQuarterDirTrail(void *arg0) {
     f32 temp_f0;

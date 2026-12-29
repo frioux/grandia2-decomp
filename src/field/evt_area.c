@@ -1,5 +1,6 @@
 /* Event areas: the zones of a map that start events, their movement and hit tests. */
 #include "common.h"
+#include "field_matrix.h"
 #include "field_msg.h"
 #include "field_vec.h"
 #include "slots.h"
@@ -33,7 +34,6 @@ TenantChr *ChrTenantGet(s32);
 Prop *FldObjGet(s32);
 FieldActor *PartyGetMemberById(s32);
 f32 *PartyLeaderGetPosition(void);
-void MtxTransformFull(Vec4 *, Vec4 *);
 extern Vec4 D_00238F08[];
 void DbgDrawBox(void *, void *, u32);
 void DbgDrawLine(Vec4 *, Vec4 *, u32);

@@ -1,5 +1,6 @@
 /* The map list, the field camera settings, a memory arena and requesting and loading maps. */
 #include "common.h"
+#include "field_particle.h"
 #include "field_msg.h"
 #include "field_vec.h"
 #include "slots.h"
@@ -79,7 +80,6 @@ extern void FldObjReset(void);
 extern void FldObjFree(void);
 extern void PartTexInit(void);
 extern void FldSkyFree(void);
-extern void ParticleReset(void);
 extern void FieldTexListInit(void);
 extern void TexMapIdsRelease(void);
 extern s32 gFieldProgramArg;

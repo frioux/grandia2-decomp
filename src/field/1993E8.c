@@ -1,7 +1,6 @@
 #include "common.h"
+#include "field_matrix.h"
 
-f32 VuVecDot(f32 *a, f32 *b); /* dot product */
-f32 InvSqrt(f32 x);  /* 1 / sqrt */
 
 
 

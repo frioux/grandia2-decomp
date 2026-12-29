@@ -1,4 +1,5 @@
 #include "common.h"
+#include "field_matrix.h"
 #include "slots.h"
 
 typedef struct  {
@@ -42,8 +43,6 @@ extern void VecSubPartyModel(f32 *r, f32 *a, f32 *b);
 extern f32 VecDotPartyModel(f32 *a, f32 *b);
 extern s32 FldDirXZToAngle(f32 x, f32 z);
 extern void PartyMoveCmdRemove(Obj1CE748 *o, Cmd1CE748 *c);
-extern f32 VuVecDot(f32 *a, f32 *b);
-extern f32 InvSqrt(f32 x);
 
 /* one frame of a figure's move command: hop or walk to a point, then settle there */
 void FldObjMoveCmdUpdate(Obj1CE748 *o, Cmd1CE748 *c) {

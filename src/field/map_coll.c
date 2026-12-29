@@ -1,5 +1,6 @@
 /* The map's collision: its own vector helpers, the grid of polygons, walls and ground height. */
 #include "common.h"
+#include "field_matrix.h"
 #include "field_vec.h"
 #include "slots.h"
 #include "field_mapwall.h"
@@ -161,10 +162,6 @@ s32 MapWallGetCount(void);
 MapWall *MapWallGet(s32 index);
 extern Vec4 gMapPolyBoxPoints[];
 extern Vec4 gMapPolyBoxCorners[];
-void MtxSetTranslationVec(f32 *);
-void MtxRotateXYZ(s32, s32, s32);
-void MtxTransScale(f32, f32, f32);
-void MtxTransformFull(Vec4 *, Vec4 *);
 extern EvtAreaList *gEvtAreaNearList;
 void DbgDrawSphere(void *, s32, f32);
 void DbgDrawTriangle(Vec3 *, Vec4 *, Vec4 *, u32);

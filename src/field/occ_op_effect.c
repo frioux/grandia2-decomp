@@ -5,8 +5,7 @@
 #include "field_gph.h"
 #include "field_party.h"
 #include "field_tenant.h"
-
-#include "field_gph.h"
+#include "field_wipe.h"
 #include "field_chr.h"
 
 extern TenantChr *ChrTenantGet(u32);
@@ -16,8 +15,6 @@ f32 OccEase(s32, f32);
 void ChrObjGetPositionOccOp(FieldNode *, f32 *);
 f32 OccRandSpread(f32);
 void ChrObjSetPositionOccOp(FieldNode *, f32 *);
-extern void GphWipeStop(OccWipe *);
-extern void GphWipeStart(s16, s16, s16);
 void FldRainStart(RainStart *);
 void FldRainGetSetup(f32 *, f32 *);
 void FldRainSetSetup(f32 *, s32);
@@ -262,10 +259,10 @@ void OccPartCollapseBackward(OccEntry *obj) {
 void OccWipeForward(OccEntry *o) {
     OccWipe *wipe = &o->params.wipe;
 
-    if (wipe->type >= 2) {
+    if (wipe->in >= 2) {
         GphWipeStop(wipe);
     } else {
-        GphWipeStart(wipe->x, wipe->y, wipe->type);
+        GphWipeStart(wipe->type, wipe->dir, (s16) wipe->in);
     }
 }
 

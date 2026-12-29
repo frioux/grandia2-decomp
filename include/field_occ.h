@@ -447,9 +447,9 @@ typedef struct OccPartCollapse {
 } OccPartCollapse;
 
 typedef struct OccWipe {
-    u16 type;       /* from 2 on stops the wipe */
-    s16 x;
-    s16 y;
+    u16 in;         /* 0 or 1 as in GphWipe, from 2 on stops the wipe */
+    s16 type;       /* WIPE_* */
+    s16 dir;
 } OccWipe;
 
 typedef struct OccMotionTimed {

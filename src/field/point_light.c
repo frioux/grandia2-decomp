@@ -4,6 +4,7 @@
  */
 
 #include "common.h"
+#include "field_matrix.h"
 #include "field_parts.h"
 #include "field_msg.h"
 #include "slots.h"
@@ -58,7 +59,6 @@ extern f32 gFldLightAmbientIntensity;
 extern f32 gFldLightDiffuseIntensity;
 extern u8 gModelPointLightsApplied;
 extern LightView *gModelLightList;
-extern void MtxLoad(void *);
 extern s8 gModelLightDimStep;
 extern s16 gModelSpecularLevel;
 extern s16 gModelSpecularMode;

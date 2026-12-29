@@ -6,6 +6,7 @@
 #define FIELD_PARTS_H
 
 #include "common.h"
+#include "field_matrix.h"
 #include "field_model.h"
 #include "field_obj.h"
 #include "slots.h"
@@ -15,10 +16,5 @@
 typedef struct {
     f32 x, y, z, w;
 } FieldVec4;
-
-f32 VuVecDot(f32 *a, f32 *b); /* dot product */
-f32 InvSqrt(f32 x);           /* 1 / sqrt */
-void MtxPushMatrix(s32 matrix);
-void MtxTransformFull(FieldVec4 *out, FieldVec4 *in);
 
 #endif

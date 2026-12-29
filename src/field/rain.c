@@ -13,7 +13,7 @@
 
 #define DrawLines(lines, count, mode)                                                                        \
     (*(void (**)(RainLines *, s32, s32)) njDrawLine3DSlot)(lines, count, mode)
-#define DrawSplash(vertices) (*(void (**)(SplashVertex *, s32)) njDrawTexture3DExSetDataSlot)(vertices, 4)
+#define DrawSplash(vertices) (*(void (**)(NJS_TEXTURE_VTX *, s32)) njDrawTexture3DExSetDataSlot)(vertices, 4)
 #pragma cc 991111-01
 
 typedef struct {
@@ -38,15 +38,6 @@ typedef struct {
     s32 head;
     s32 tail;
 } RainColor;
-
-typedef struct {
-    f32 x;
-    f32 y;
-    f32 z;
-    f32 u;
-    f32 v;
-    s32 color;
-} SplashVertex;
 
 typedef struct {
     void *points;
@@ -340,7 +331,7 @@ void FldRainUpdate(void) {
 /* draws the rain, its splashes and, to test, the roofs it falls on */
 void FldRainDrawAll(void) {
     RainLines lines;
-    SplashVertex q[4];
+    NJS_TEXTURE_VTX q[4];
     RainLines edges;
     RainColor *colors;
     RainSplash *splash;
@@ -415,10 +406,10 @@ void FldRainDrawAll(void) {
                 v = 0.0f;
             }
             color = 0x90FFFFFF - (splash->frame << 28);
-            q[0].color = color;
-            q[1].color = color;
-            q[2].color = color;
-            q[3].color = color;
+            q[0].color.color = color;
+            q[1].color.color = color;
+            q[2].color.color = color;
+            q[3].color.color = color;
             if (gFldRainSplashMode & RAIN_SPLASH_FLAT) {
                 q[0].x = splash->pos.x - 32.0f;
                 q[0].y = splash->pos.y;
@@ -1204,7 +1195,7 @@ void FldLensFlareSetColor(s32 number, LensFlarePart *part) {
 }
 
 void FldLensFlareDraw(void) {
-    SplashVertex quad[4];
+    NJS_TEXTURE_VTX quad[4];
     f32 cosine;
     f32 sine;
     f32 scale;
@@ -1253,16 +1244,16 @@ void FldLensFlareDraw(void) {
                 color = (color << 24) + 0xFFFFFF;
                 quad[0].x = x - half;
                 quad[0].y = y - half;
-                quad[0].color = color;
+                quad[0].color.color = color;
                 quad[1].x = x - half;
                 quad[1].y = y + half;
-                quad[1].color = color;
+                quad[1].color.color = color;
                 quad[2].x = x + half;
                 quad[2].y = y - half;
-                quad[2].color = color;
+                quad[2].color.color = color;
                 quad[3].x = x + half;
                 quad[3].y = y + half;
-                quad[3].color = color;
+                quad[3].color.color = color;
                 SLOT_AS_INT(njDrawTexture)(quad, 4, 0x2002 + i, 1);
             }
         }
@@ -1272,7 +1263,7 @@ void FldLensFlareDraw(void) {
 }
 
 void FldRainDraw(void) {
-    SplashVertex v[4];
+    NJS_TEXTURE_VTX v[4];
     s32 drawn = 0;
     s32 i = 0;
     NJS_VECTOR *pos;
@@ -1281,16 +1272,16 @@ void FldRainDraw(void) {
     njSetTextureNumG(0x1000);
     v[0].u = 0.0f;
     v[0].v = 0.0f;
-    v[0].color = 0x7FFFFFFF;
+    v[0].color.color = 0x7FFFFFFF;
     v[1].u = 0.0f;
     v[1].v = 1.0f;
-    v[1].color = 0x7FFFFFFF;
+    v[1].color.color = 0x7FFFFFFF;
     v[2].u = 1.0f;
     v[2].v = 0.0f;
-    v[2].color = 0x7FFFFFFF;
+    v[2].color.color = 0x7FFFFFFF;
     v[3].u = 1.0f;
     v[3].v = 1.0f;
-    v[3].color = 0x7FFFFFFF;
+    v[3].color.color = 0x7FFFFFFF;
     for (; i < gFldRainDropCount; i++) {
         if (gFldRainDropFlags[i].active != 0) {
             pos = &gFldRainDrops[i].tail;

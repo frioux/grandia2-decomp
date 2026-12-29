@@ -1,5 +1,6 @@
 /* The occasion handlers' own copies of the vector, object, event-area and light helpers. */
 #include "common.h"
+#include "field_matrix.h"
 #include "field_obj.h"
 #include "field_msg.h"
 #include "field_vec.h"
@@ -21,8 +22,6 @@ typedef struct {
     u32 frames;
 } Motion;
 
-void MtxPushMatrix(s32 matrix);
-void MtxTransformFull(Vec4 *out, Vec4 *in);
 
 s32 OccOpTypeSize(s16 *type) {
     s16 t = *type;

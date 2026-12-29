@@ -8,13 +8,9 @@
 #include "field_tenant.h"
 #include "field_light.h"
 #include "field_msg.h"
+#include "field_particle.h"
 #include "field_treasure.h"
 #include "slots.h"
-
-typedef struct {
-    u8 pad0[0x4];
-    u16 flags;
-} ParticleObj;
 
 typedef struct {
     s16 mask;
@@ -41,9 +37,6 @@ TenantChr *ChrTenantGet(s32);
 s32 FogOn();
 s32 FogOff();
 FldBg *FldBgFindById(s16);
-ParticleObj *ParticleGet(s32);
-ParticleObj *ParticleEmitterGet(s32);
-void ParticleEmitterPrewarm(s32, s32);
 FldTreasure *FldTreasureGet(s16);
 void FldLensFlareGet(s16 *, s16 *, f32 *, f32 *);
 void FldLensFlareSetMask(s16);
@@ -231,17 +224,17 @@ void OccSwitchForward(OccEntry *o) {
             break;
         case OCC_SWITCH_PARTICLE:
             for (i = 0; i <= s->last; i++) {
-                ParticleObj *h = ParticleGet(s->id + i);
-                if (h != 0) {
-                    h->flags = (s16)h->flags & ~1;
+                ParticleWind *wind = ParticleGet(s->id + i);
+                if (wind != NULL) {
+                    wind->flags = (s16)wind->flags & ~WIND_ON;
                 }
             }
             break;
         case OCC_SWITCH_EMITTER:
             for (i = 0; i <= s->last; i++) {
-                ParticleObj *h = ParticleEmitterGet(s->id + i);
-                if (h != 0) {
-                    h->flags = (s16)h->flags & ~1;
+                ParticleEmitter *emitter = ParticleEmitterGet(s->id + i);
+                if (emitter != NULL) {
+                    emitter->flags = (s16)emitter->flags & ~EMITTER_ON;
                 }
             }
             break;
@@ -259,9 +252,9 @@ void OccSwitchForward(OccEntry *o) {
             break;
         case OCC_SWITCH_EMITTER_10:
             for (i = 0; i <= s->last; i++) {
-                ParticleObj *h = ParticleEmitterGet(s->id + i);
-                if (h != 0) {
-                    h->flags = (s16)h->flags & ~0x10;
+                ParticleEmitter *emitter = ParticleEmitterGet(s->id + i);
+                if (emitter != NULL) {
+                    emitter->flags = (s16)emitter->flags & ~EMITTER_SHOWN;
                 }
             }
             break;
@@ -402,18 +395,19 @@ void OccSwitchForward(OccEntry *o) {
             break;
         case OCC_SWITCH_PARTICLE:
             for (i = 0; i <= s->last; i++) {
-                ParticleObj *h = ParticleGet(s->id + i);
-                if (h != 0) {
-                    h->flags |= 1;
+                ParticleWind *wind = ParticleGet(s->id + i);
+                if (wind != NULL) {
+                    wind->flags |= WIND_ON;
                 }
             }
             break;
         case OCC_SWITCH_EMITTER:
             for (i = 0; i <= s->last; i++) {
-                ParticleObj *h = ParticleEmitterGet(s->id + i);
-                if (h != 0) {
-                    h->flags |= 1;
+                ParticleEmitter *emitter = ParticleEmitterGet(s->id + i);
+                if (emitter != NULL) {
+                    emitter->flags |= EMITTER_ON;
                     if (s->prewarm > 0) {
+                        /* always the first of them (looks unintended) */
                         ParticleEmitterPrewarm(s->id, s->prewarm);
                     }
                 }
@@ -433,9 +427,9 @@ void OccSwitchForward(OccEntry *o) {
             break;
         case OCC_SWITCH_EMITTER_10:
             for (i = 0; i <= s->last; i++) {
-                ParticleObj *h = ParticleEmitterGet(s->id + i);
-                if (h != 0) {
-                    h->flags |= 0x10;
+                ParticleEmitter *emitter = ParticleEmitterGet(s->id + i);
+                if (emitter != NULL) {
+                    emitter->flags |= EMITTER_SHOWN;
                 }
             }
             break;
@@ -592,17 +586,17 @@ void OccSwitchForward(OccEntry *o) {
             break;
         case OCC_SWITCH_PARTICLE:
             for (i = 0; i <= s->last; i++) {
-                ParticleObj *h = ParticleGet(s->id + i);
-                if (h != 0) {
-                    h->flags ^= 1;
+                ParticleWind *wind = ParticleGet(s->id + i);
+                if (wind != NULL) {
+                    wind->flags ^= WIND_ON;
                 }
             }
             break;
         case OCC_SWITCH_EMITTER:
             for (i = 0; i <= s->last; i++) {
-                ParticleObj *h = ParticleEmitterGet(s->id + i);
-                if (h != 0) {
-                    h->flags ^= 1;
+                ParticleEmitter *emitter = ParticleEmitterGet(s->id + i);
+                if (emitter != NULL) {
+                    emitter->flags ^= EMITTER_ON;
                 }
             }
             break;
@@ -620,9 +614,9 @@ void OccSwitchForward(OccEntry *o) {
             break;
         case OCC_SWITCH_EMITTER_10:
             for (i = 0; i <= s->last; i++) {
-                ParticleObj *h = ParticleEmitterGet(s->id + i);
-                if (h != 0) {
-                    h->flags ^= 0x10;
+                ParticleEmitter *emitter = ParticleEmitterGet(s->id + i);
+                if (emitter != NULL) {
+                    emitter->flags ^= EMITTER_SHOWN;
                 }
             }
             break;

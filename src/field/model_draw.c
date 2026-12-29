@@ -4,6 +4,7 @@
  */
 
 #include "common.h"
+#include "field_matrix.h"
 #include "slots.h"
 
 #pragma cc 991111-01
@@ -56,10 +57,6 @@ extern s32 FogIsOn(void);
 extern f32 gModelBillboardPos[4];
 extern s32 gCamAnglePitch;
 extern u8 *gFieldNodeCurrent;
-extern void MtxTransformFull(f32 *, f32 *);
-extern void MtxTranslateVec(f32 *);
-extern void MtxRotate(s32, s32, s32);
-extern void MtxScaleV(u8 *);
 
 void ModelDrawModeEnd(s32 arg0, s32 arg1);
 void ModelDrawModeBegin(void *obj, s32 keep);

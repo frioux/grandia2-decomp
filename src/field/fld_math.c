@@ -2,6 +2,7 @@
 #pragma cc 991111-01
 #pragma oldas
 #include "common.h"
+#include "field_matrix.h"
 #include "slots.h"
 
 #define ASIN(x) asinf(x)
@@ -19,8 +20,6 @@ typedef struct {
     f32 z;
 } Vector;
 
-f32 VuVecDot(Vec4 *, Vec4 *);
-f32 InvSqrt(f32);
 
 void VecRotateY(void *arg0, s32 arg1) {
     f32 temp_f0;

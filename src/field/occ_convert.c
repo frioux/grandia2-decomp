@@ -470,9 +470,9 @@ void OccConvertRecords(MapOccRecord *records, s32 count) {
         case OCC_KIND_WIPE: {
             OccWipe *p = &o->params.wipe;
 
-            p->type = r->byte[0];
-            p->x = r->byte[1];
-            p->y = r->byte[2];
+            p->in = r->byte[0];
+            p->type = r->byte[1];
+            p->dir = r->byte[2];
             break;
         }
         case OCC_KIND_RAIN: {

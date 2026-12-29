@@ -11,6 +11,7 @@
 #include "field_gph.h"
 #include "field_pad.h"
 #include "field_camera.h"
+#include "field_wipe.h"
 
 typedef struct {
     u8 pad0[8];
@@ -136,7 +137,6 @@ extern s16 gMiniGameGoTimer;
 extern s16 gMiniGameScriptedDelay;
 extern MiniActor *gMiniGamePlayerActor;
 extern MiniObject *gMiniGameRivalActor;
-extern s32 GphWipeStart(s32, s32, s32);
 extern void ScriptVarWrite(s32, s32, s32);
 extern s32 SndAlloc(s32);
 extern void SndFree(s32);
@@ -230,7 +230,7 @@ s32 MiniGameUpdate(void) {
         MiniGameRoundReset();
         gMiniGameState = 11;
     case 11:
-        GphWipeStart(2, 0, 1);
+        GphWipeStart(WIPE_BARS, 0, 1);
         gMiniGameTimer = 30;
         gMiniGameState = 12;
         break;
@@ -331,7 +331,7 @@ s32 MiniGameUpdate(void) {
         if (gMiniGameWins[0] < 2 && gMiniGameWins[1] < 2) {
             if (gMiniGameTimer == 0 || gFieldPad->pressed & 2) {
                 gMiniGameRound++;
-                GphWipeStart(2, 0, 0);
+                GphWipeStart(WIPE_BARS, 0, 0);
                 gMiniGameTimer = 30;
                 gMiniGameState = 22;
             }
@@ -345,7 +345,7 @@ s32 MiniGameUpdate(void) {
         }
         break;
     case 30:
-        GphWipeStart(2, 0, 0);
+        GphWipeStart(WIPE_BARS, 0, 0);
         gMiniGameTimer = 30;
         gMiniGameState = 31;
         break;
