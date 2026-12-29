@@ -273,6 +273,31 @@ The same, from the battle overlay (0x108000-0x136000):
 | two products stored in the wrong order, the registers of their factors exchanged | `sum_z` before `sum_x`: the order of the sums, not only of the loads (`BtlCamCalcUnitsCentre`) |
 | registers of string addresses exchanged | the numbers of the string literals, which gcse hashes: write the strings `STR_XXXXXXXX`, and if the file is the middle of an original one, count the strings before it with `NUMBER_STRINGS(STRINGS_10("a") STRINGS_2("b"))` (`include/common.h`, `SoundTest`). Nothing of it reaches the object |
 
+The menu's and the debug menu's large functions (0x178000-0x1AE000). When a
+function is all but right and hundreds of registers differ, the cause is one
+of these more often than anything near the first difference:
+
+| Difference | What closed it |
+| --- | --- |
+| saved registers and spilled addresses all through a function with many early exits | the ending written out at every exit (`gFieldPad->pressed = pressed; gFieldPad->held = held; return;`), not a `goto` to one. The copies are merged after allocation, but each counts as a use (`MenuUpdate`, 7125 to 0; `FieldDebugMenu`) |
+| from some point on, every register that holds an address is a few steps off | reload takes its registers in turn (v0, v1, a0, a2 ...), so a reload is missing before that point: an arm written twice, `if (!a) { X } else if (b) { Y } else { X }` for `if (a && b) { Y } else { X }` (`MenuCardPageUpdate`, 965 to 165). Count the `lui`s in the order of the source to see how many |
+| the same, in a function of blocks that each have a counter | one `i` and `j` for the whole function (`MenuItemDrawPage`, 1075 to 120); one set of scratch variables for all blocks (`DebugFlagsTestPage`, 785 to 0) |
+| a copy and `movn` on the copy where ours changes the first register, `x = a; if (x < b) x = b;` | an initialiser at the declaration, `s32 x = 0;`, even if dead: the variable's first use is then before the block, and cse prefers it to `a` (`MsgBuildFromString`, 830 to 0) |
+| two pointers or saved globals exchanged | the order of the statements that load globals at the head of the function: declare first, assign after, and try every order (`MenuSkillPageInput`, `MenuSetSkillPageInput`, `MenuUpgradePageInput`) |
+| v0 and v1 exchanged after a call, and much that follows | the callee's return type again: `s32` for `MenuWindowSlide`, `SaveStatusDraw`, `SaveMessageDraw`, whose results nobody reads |
+| a page's tail of small differences | one wrong slot: `njPrintC(pos, text)` and `njPrint(pos, text, 0)` set up the same registers (`DebugCameraPage`, 2565 to 145) |
+| `addu` operands exchanged in an index of two dimensions | the grouping: `(bank << 8) + (top + j + 2 * i)` against the other sums and `t[bank][...]`. For a table of structs, `m = gMembers; m += id;` puts the base first and `&gMembers[id]` the index |
+| `lui`s that ours moves in front of a loop, or keeps in it | the loop's guard: `for (i = n; i < count; i++)` lets gcse put code between the loop's start and its label, and loop.c then leaves the loop alone. `if (n < count) { for (...) }` gives it a real head (`MenuLoadFaceTextures`) |
+| a constant used twice in a loop is hoisted | `one = 1;` as a variable stops it |
+| a block of the disc is behind the code that follows it | macro style, `do { ... break; ... } while (0)`: a block that ends in `break` is moved out behind the next barrier (`DebugMapJumpPage`) |
+| extra `nop`s before a label, in a draft of m2c or the permuter | a leftover `do { } while (0)`. Take them all out before anything else |
+| ours joins a test with the one that set the flag | a statement between: `more = ++i < total; bits <<= 1; if (!more) { break; }` |
+| `nor; andi 1; andi 0xFE; or` | a toggle of one bit of an `s8`: `x = (x & ~1) \| (~x & 1);` |
+| `lui; ori` of a mask where ours has `addiu -3` | the global is `u32`, not `s32` |
+
+`%hi` hoisted by gcse to every way into a test, where the disc has it at the
+test: gcse does this when any path to the test has a loop in it.
+
 A parked draft can also be wrong in what it does: an argument left out
 (`&at` in `SePlay`), a count or an index off by one, rows of a table paired
 with the wrong result. Compare what it does with the disc before how.

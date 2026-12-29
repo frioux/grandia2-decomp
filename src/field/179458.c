@@ -1,9 +1,10 @@
-/* parked (score 945): every instruction is there; the three callee-saved
- * registers holding the saved pad, the page address and the mode address are
- * assigned in another order (and one temporary differs after the switch). */
 #include "common.h"
 #include "field_debug.h"
 #include "slots.h"
+
+/* parked (score 945): every instruction is there; the three callee-saved
+ * registers holding the saved pad, the page address and the mode address are
+ * assigned in another order (and one temporary differs after the switch). */
 
 typedef struct {
     u8 pad0[0x44];
@@ -12,9 +13,9 @@ typedef struct {
     s32 unk54;
 } Camera;
 
-extern s32 gDebugMode;   /* the menu is showing */
+extern s32 gDebugMode; /* the menu is showing */
 extern s32 gDebugResult; /* the row a list page returns */
-extern s32 D_0023646C;   /* the camera's unk54 while the target is shown */
+extern s32 D_0023646C; /* the camera's unk54 while the target is shown */
 extern u8 gFieldAreaMapOpen;
 extern s8 gDebugFrameStepOn;
 extern s8 D_00239800;
@@ -70,6 +71,8 @@ extern s32 DebugScenarioPage(void);
 void FieldDebugMenu(void) {
     FieldPad *pad;
     s32 area;
+    s32 category;
+    s32 item;
     if (FieldGetState() == 0) {
         gFieldPad->held = 0;
         gFieldPad->pressed = 0;
@@ -92,8 +95,7 @@ void FieldDebugMenu(void) {
         njPrint(0x30004, STR_0023C080, camField.target[0]);
         njPrint(0x30005, STR_0023C090, camField.target[1]);
         njPrint(0x30006, STR_0023C0A0, camField.target[2]);
-    } else
-        if (D_0023646C != 0) {
+    } else if (D_0023646C != 0) {
         camField.unk54 = D_0023646C;
         D_0023646C = 0;
     }
@@ -108,146 +110,146 @@ void FieldDebugMenu(void) {
     }
     if (gDebugMode != 0) {
         switch (gDebugPage) {
-            case 0x0:
-                gDebugResult = DebugTopMenu();
-                break;
-            case 0x100:
-                gDebugResult = DebugMenu1();
-                break;
-            case 0x101:
-                DebugCameraPage();
-                break;
-            case 0x102:
-                DebugLightPage();
-                break;
-            case 0x103:
-                DebugPerformancePage();
-                break;
-            case 0x104:
-                DebugProgramCallPage();
-                break;
-            case 0x105:
-                DebugMapJumpPage();
-                break;
-            case 0x106:
-                DebugDispPage();
-                break;
-            case 0x107:
-                DebugPartyPage();
-                break;
-            case 0x108:
-                DebugObjectPage();
-                break;
-            case 0x109:
-                DebugEffectPage();
-                break;
-            case 0x10A:
-                DebugMotionPage();
-                break;
-            case 0x10B:
-                DebugBorderPage();
-                break;
-            case 0x10C:
-                DebugCharacterPage();
-                break;
-            case 0x10D:
-                DebugBgPage();
-                break;
-            case 0x10E:
-                DebugParticlePage();
-                break;
-            case 0x10F:
-                DebugIconPage();
-                break;
-            case 0x110:
-                DebugSoMgrPage();
-                break;
-            case 0x200:
-                gDebugResult = DebugMenu2();
-                break;
-            case 0x201:
-                DebugSoundPage();
-                break;
-            case 0x202:
-                DebugMemoryPage();
-                break;
-            case 0x203:
-                DebugDisplayModePage();
-                break;
-            case 0x204:
-                DebugFileModePage();
-                break;
-            case 0x205:
-                DebugHtaPage();
-                break;
-            case 0x206:
-                DebugDiscStatusPage();
-                break;
-            case 0x207:
-                DebugPeripheralPage();
-                break;
-            case 0x208:
-                DebugOccPage();
-                break;
-            case 0x209:
-                DebugErrorPage();
-                break;
-            case 0x20A:
-                DebugTexturePage();
-                break;
-            case 0x20B:
-                DebugCameraScriptPage();
-                break;
-            case 0x20C:
-                DebugEncountEffectPage();
-                break;
-            case 0x20D:
-                DebugWindowPage();
-                break;
-            case 0x20E:
-                DebugCharacterMovePage();
-                break;
-            case 0x20F:
-                DebugRainPage();
-                break;
-            case 0x210:
-                DebugOccsPage();
-                break;
-            case 0x211:
-                DebugMem2Page();
-                break;
-            case 0x212:
-                DebugFlarePage();
-                break;
-            case 0x300:
-            case 0x301:
-                break;
-            case 0x400:
-                DebugTestModePage();
-                break;
-            case 0x500:
-                DebugLightTestPage();
-                break;
-            case 0x600:
-                DebugNindowsPage();
-                break;
-            case 0x700:
-            case 0x701:
-            case 0x702:
-            case 0x703:
-            case 0x704:
-            case 0x705:
-            case 0x706:
-                gDebugResult = DebugScenarioPage();
-                break;
-            default:
-                gDebugPage = 0;
-                break;
+        case 0x0:
+            gDebugResult = DebugTopMenu();
+            break;
+        case 0x100:
+            gDebugResult = DebugMenu1();
+            break;
+        case 0x101:
+            DebugCameraPage();
+            break;
+        case 0x102:
+            DebugLightPage();
+            break;
+        case 0x103:
+            DebugPerformancePage();
+            break;
+        case 0x104:
+            DebugProgramCallPage();
+            break;
+        case 0x105:
+            DebugMapJumpPage();
+            break;
+        case 0x106:
+            DebugDispPage();
+            break;
+        case 0x107:
+            DebugPartyPage();
+            break;
+        case 0x108:
+            DebugObjectPage();
+            break;
+        case 0x109:
+            DebugEffectPage();
+            break;
+        case 0x10A:
+            DebugMotionPage();
+            break;
+        case 0x10B:
+            DebugBorderPage();
+            break;
+        case 0x10C:
+            DebugCharacterPage();
+            break;
+        case 0x10D:
+            DebugBgPage();
+            break;
+        case 0x10E:
+            DebugParticlePage();
+            break;
+        case 0x10F:
+            DebugIconPage();
+            break;
+        case 0x110:
+            DebugSoMgrPage();
+            break;
+        case 0x200:
+            gDebugResult = DebugMenu2();
+            break;
+        case 0x201:
+            DebugSoundPage();
+            break;
+        case 0x202:
+            DebugMemoryPage();
+            break;
+        case 0x203:
+            DebugDisplayModePage();
+            break;
+        case 0x204:
+            DebugFileModePage();
+            break;
+        case 0x205:
+            DebugHtaPage();
+            break;
+        case 0x206:
+            DebugDiscStatusPage();
+            break;
+        case 0x207:
+            DebugPeripheralPage();
+            break;
+        case 0x208:
+            DebugOccPage();
+            break;
+        case 0x209:
+            DebugErrorPage();
+            break;
+        case 0x20A:
+            DebugTexturePage();
+            break;
+        case 0x20B:
+            DebugCameraScriptPage();
+            break;
+        case 0x20C:
+            DebugEncountEffectPage();
+            break;
+        case 0x20D:
+            DebugWindowPage();
+            break;
+        case 0x20E:
+            DebugCharacterMovePage();
+            break;
+        case 0x20F:
+            DebugRainPage();
+            break;
+        case 0x210:
+            DebugOccsPage();
+            break;
+        case 0x211:
+            DebugMem2Page();
+            break;
+        case 0x212:
+            DebugFlarePage();
+            break;
+        case 0x300:
+        case 0x301:
+            break;
+        case 0x400:
+            DebugTestModePage();
+            break;
+        case 0x500:
+            DebugLightTestPage();
+            break;
+        case 0x600:
+            DebugNindowsPage();
+            break;
+        case 0x700:
+        case 0x701:
+        case 0x702:
+        case 0x703:
+        case 0x704:
+        case 0x705:
+        case 0x706:
+            gDebugResult = DebugScenarioPage();
+            break;
+        default:
+            gDebugPage = 0;
+            break;
         }
+        category = gDebugPage >> 8;
+        item = gDebugPage & 0xFF;
         if (gFieldPad->held & 0x200) {
             if (gFieldPad->pressed & 0x20000) {
-                s32 category = gDebugPage >> 8;
-                s32 item = gDebugPage & 0xFF;
                 if ((category == 0) || (item == 0)) {
                     gFieldPad = pad;
                     gDebugPage = 0;
@@ -283,13 +285,11 @@ void FieldDebugMenu(void) {
                     gDebugPage = gDebugResult << 8;
                 }
             }
-        }
-    }
-    do {
-        do {
             gFieldPad = pad;
+            return;
         }
-        while (0);
+        gFieldPad = pad;
+        return;
     }
-    while (0);
+    gFieldPad = pad;
 }
