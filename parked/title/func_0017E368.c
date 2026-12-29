@@ -3,7 +3,7 @@
 
 #pragma nosched
 extern u8 *D_0018BA8C;
-extern u32 *D_0018BA90;
+extern u8 *D_0018BA90;
 extern u8 *D_0018BA94;
 extern u8 *D_0018EFA4;
 extern u8 D_0018BAA8;

@@ -14,7 +14,7 @@ typedef struct {
     s32 count;
 } List17B9B8;
 
-#define SETUP ((void (**)(Tex17B9B8 *, s32, s32, s32, s32))0x100A18)
+#define SETUP ((s32 (**)(Tex17B9B8 *, s32, s32, s32, s32))0x100A18)
 #define BIND ((void (**)(Item17B9B8 *, Tex17B9B8 *, u32, u32))0x100A20)
 
 extern Item17B9B8 D_0018A198[];

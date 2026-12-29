@@ -1,14 +1,14 @@
 /* score 19302: m2c's draft made to compile; the state machine is not hand-written yet */
 #include "common.h"
 
-extern void func_00179B70();
+extern s32 func_00179B70();
 extern void func_00179CD8(s32, s32 *, s8 *);
 extern void *func_00179FA8(s32, s32);
 extern void func_0017A6F8(s32);
 extern void func_0017A760();
 extern void func_0017A818(s32, s32);
 extern void func_0017AA48(s32, s32 *);
-extern void func_0017ACC0();
+extern s32 func_0017ACC0();
 extern void func_0017ADF0(s32, s32);
 extern void func_0017AF78(s32);
 extern s32 func_0017B020(s32, s32);
@@ -25,7 +25,7 @@ extern s32 D_00187B60;
 extern s32 D_00187B64;
 extern s32 D_00187B6C;
 extern s8 D_00187C18;
-extern s32 D_00187C24;
+extern u16 D_00187C24;
 extern s32 D_00187C28;
 extern s32 D_00187C50;
 extern void *D_00187C6C;
@@ -80,7 +80,7 @@ void func_0017BFE0(void) {
     D_00187B54 = var_s3;
     sp18 = D_00187B64;
     temp_s7 = func_00179FA8(var_s3, D_00187B64);
-    if ((*(s32 (**)(s32))0x1002A0)(var_s3) != 0) {
+    if ((*(void (**)(s32))0x1002A0)(var_s3) != 0) {
         func_0017A818(var_s3, var_s6);
     } else {
         temp_s0 = D_00187CB8;

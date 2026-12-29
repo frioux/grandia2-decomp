@@ -32,7 +32,7 @@ extern s32 func_00184FC0();
 extern s32 func_00185008();
 extern s32 func_00185190();
 extern u8 *func_00185278();
-extern s32 func_001852A0();
+extern void func_001852A0();
 
 #define MEMSET (*(void (**)(u8 *, s32, s32))0x10199C)
 #define SECTORS (*(long (**)(s32))0x100018)

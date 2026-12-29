@@ -1,12 +1,11 @@
-// Parked: score 90.
 #include "common.h"
 
 typedef struct {
     u8 pad[0x50];
     s32 unk50;
-} Entry178E58;
+} DebugEntry;
 
-extern Entry178E58 *func_00179FA8(s32);
+extern DebugEntry *func_00179FA8(s32);
 extern s32 func_001852C8();
 
 void func_00178E58(void) {
@@ -29,7 +28,7 @@ void func_00178E58(void) {
             n = func_00179FA8(i)->unk50;
             id = (i + 3) | 0x140000;
             i++;
-            (*(s32 (**)(s32, char *, s32))0x100810)(id, STR_0018CB70, n);
+            (*(void (**)(s32, char *, s32))0x100810)(id, STR_0018CB70, n);
         } while (i < 4);
     }
 }
