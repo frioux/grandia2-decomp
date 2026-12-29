@@ -4494,3 +4494,4 @@ title func_00181E58 TitleMenuSelectUpdate named by the title menu lane from its 
 title func_00182138 TitleDrawMenuItems named by the title menu lane from its behaviour
 title func_00182318 TitleDebugMenuUpdate named by the title menu lane from its behaviour
 title func_001824D8 TitleDrawDebugMenu named by the title menu lane from its behaviour
+battle func_0012F148 FxTraceColoursInit clears the effect trail slot arrays and fills the trail colour table read by the trail effects

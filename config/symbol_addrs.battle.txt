@@ -332,3 +332,4 @@ EffectTableFind = 0x0012AF08; // looks up a record of the table at 0x1020BC by i
 UnitEffectsReset = 0x0012D040; // clears the per unit effect tables
 PhaseAnimStep = 0x0012E2A0; // steps a 113 frame counter and picks phase 0-3 every 8 frames
 EffectTexturesLoad = 0x00131490; // loads archive 2 file 14 into the effect texture table
+FxTraceColoursInit = 0x0012F148; // clears the effect trail slot arrays and fills the trail colour table read by the trail effects
