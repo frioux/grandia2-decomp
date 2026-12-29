@@ -88,5 +88,5 @@ void BtlFadeDrawQuad(void) {
     corner[1].y = corner[3].y = 480.0f;
     corner[0].z = corner[1].z = corner[2].z = corner[3].z = 50.0f / 61.0f;
     corner[0].color = corner[1].color = corner[2].color = corner[3].color = color.all;
-    ((s32 (*)(Corner00117960 *, s32, s32)) (*((s32 *) 0x1005E4)))(corner, 4, 1);
+    njDrawPolygon(corner, 4, 1);
 }

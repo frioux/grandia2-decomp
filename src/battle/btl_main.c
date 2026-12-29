@@ -2,13 +2,16 @@
 #include "common.h"
 #include "slots.h"
 #include "btl_handoff.h"
-
-typedef struct {
-    u8 r;
-    u8 g;
-    u8 b;
-    u8 a;
-} __attribute__((aligned(4))) FogColor;
+#include "btl_env.h"
+#include "btl_camera.h"
+#include "btl_options.h"
+#include "btl_list.h"
+#include "btl_files.h"
+#include "btl_sound.h"
+#include "btl_fx.h"
+#include "btl_screen_fx.h"
+#include "btl_ip.h"
+#include "btl_drop.h"
 
 typedef struct {
     u8 data[0x30];
@@ -53,7 +56,6 @@ struct Movie {
 };
 
 extern s32 btlStartMode;
-extern BtlHandoff *btlHandoff;
 extern s32 btlAbortStatus;
 extern char btlStartMessage[];
 extern s32 D_16C300;
@@ -63,11 +65,7 @@ extern s32 btlStartTextureCalc1;
 extern void BtlGccMain(void);
 extern void BtlFreeMemory(void);
 extern void *btlTextureMemory;
-extern void *btlEggSpells;
-extern void *btlChrSkills;
-extern void *btlWorkBuffer;
 extern volatile s32 btlVblankCount;
-extern s32 btlFogPending;
 extern void *btlMatrixStack;
 extern void *btl3dWork;
 extern void *btlNodeShapeBuffer;
@@ -77,18 +75,9 @@ extern void ExportTableInit(void);
 extern void BtlFileReadBeginStub(void);
 extern void BtlSetupLoad(void);
 extern volatile s32 btlElapsedVblanks;
-extern s32 btlFogTable[];
-extern FogColor btlFogRgb;
-extern f32 btlFogNear;
-extern f32 btlFogFar;
-extern f32 btlFogBrightness;
-extern f32 btlCameraShotDistance;
-extern f32 BtlCamFovScale(void);
 extern s32 btlScreenTexName;
 extern s32 btlScreenTexList;
 extern s32 gSpecialBattle;
-extern u8 btlSaveStatus[];
-extern u8 btlStageSetup[];
 extern s32 btlMovieReady;
 extern s32 btlRageDisabled;
 extern s32 btlSlowSkip;
@@ -106,38 +95,20 @@ extern void BattlePoolInit(void);
 extern void BtlFileInit(void);
 extern void BtlPartyRecordsInit(void);
 extern void BtlEnemyRecordsInit(void);
-extern void EnvStageLoad(void);
-extern void SoundLoadBanks(void);
 extern void BattleLoad(void);
-extern void BtlCamInit(void);
-extern void EnvLightReset(void);
 extern void EnvFlareInit(void);
 extern void EnvShadowInit(void);
 extern void BtlUnitsInit(void);
-extern void FxTraceColoursInit(void);
 extern void EffectInit(void);
 extern void BtlTargetMenuInit(void);
-extern void FxHitInit(void);
-extern void BtlSparksInit(void);
-extern void PtclBtlDustInit(void);
 extern void BtlMenuInit(void);
-extern void IpInit(void);
-extern void BtlScreenFxInit(void);
 extern void BtlFadeInit(void);
 extern void UnitPartsInit(void);
 extern void TutorialLoad(void);
-extern void BtlSpoilsRoll(void);
-extern void FxUnitInit(void);
 extern void BtlResultInit(void);
 extern void BtlResultsStore();
-extern void SoundShutdownPrepare();
-extern void BtlScreenFxRelease();
-extern void FxHitRelease();
 extern void EnvFlareRelease();
 extern void EnvShadowRelease();
-extern void EnvStageRelease();
-extern void PtclBtlDustRelease();
-extern void BtlDropModelsRelease();
 extern void BtlTargetMenuRelease();
 extern void BtlMenuExit();
 extern void BtlModelsRelease();
@@ -151,39 +122,22 @@ extern Pad btlPads[2];
 extern void *btlReadFile;
 extern Movie *btlMoviePlayer;
 extern void BtlMovieUpdate(void);
-extern void BtlCamUpdate(void);
-extern void EnvLightUpdate(void);
 extern void TutorialUpdate(void);
 extern void BtlUnitSpheresClear(void);
 extern void BtlUpdate(void);
-extern void FxTraceUpdate(void);
 extern void EffectUpdate(void);
-extern void EnvStageUpdate(void);
-extern void FxHitUpdate(void);
-extern void BtlSparksUpdate(void);
-extern void PtclBtlDustUpdate(void);
-extern void BtlDropObjsUpdate(void);
 extern void BtlCmdMenuUpdate(void);
 extern void BtlMenuUpdate(void);
 extern void BtlHudUpdate(void);
 extern void BtlFadeUpdate(void);
-extern void SoundUpdate(void);
 extern void BtlDraw(void);
-extern void FxTraceDraw(void);
 extern void ScreenEffectDraw(void);
-extern void EnvStageDraw(void);
-extern void PtclBtlDustDraw(void);
-extern void BtlDropObjsDraw(void);
-extern void FxHitDraw(void);
-extern void BtlSparksDraw(void);
 extern void EnvSkyDraw(void);
 extern void EnvFlareDraw(void);
-extern void BtlScreenFxDraw(void);
 extern void CommandWheelDraw(void);
 extern void BtlMenuDraw(void);
 extern void BtlHudDraw(void);
 extern void BtlFadeDraw(void);
-extern void SoundListenerFromCamera(void);
 extern void DbgBtlMenuUpdate(void);
 extern void TutorialDraw(void);
 extern void BtlMovieExit(void);
@@ -205,7 +159,7 @@ s32 BtlMain(s32 mode, BtlHandoff *arg) {
     btlHandoff = arg;
     if (mode == 1) {
         arg->result = 0;
-        ((void (*)(s32 *, s32 *)) *(s32 *)syMallocStatSlot)(&D_16C300, &D_16C304);
+        syMallocStat(&D_16C300, &D_16C304);
         btlStartTextureCalc0 = njCalcTexture(0);
         btlStartTextureCalc1 = njCalcTexture(1);
     }
@@ -231,7 +185,7 @@ void BtlSystemInit(void) {
     if (btlStartMode == 0) {
         njStopDisplay();
         btl3dWork = (s32 *)memAlloc(0x100000);
-        ((void (*)(void *, s32))*(s32 *)njInit3DSlot)(btl3dWork, 0x4000);
+        njInit3D(btl3dWork, 0x4000);
         btlTextureMemory = (s32 *)memAlloc(0x4400);
         njInitTexture(btlTextureMemory, 0x100);
         ((void (*)(s32, s32))*(s32 *)func_0025E278_2Slot)(0x100, 6);
@@ -240,7 +194,7 @@ void BtlSystemInit(void) {
     btlMatrixStack = (s32 *)memAlloc(0x2000);
     njInitMatrix(btlMatrixStack, 0x80, 0);
     btlNodeShapeBuffer = (s32 *)memAlloc(0x1800);
-    ((void (*)(void *))*(s32 *)njCnkSetMorphVerticesSlot)(btlNodeShapeBuffer);
+    njCnkSetMorphVertices(btlNodeShapeBuffer);
     if (btlStartMode == 0) {
         btlChrSkills = (s32 *)memAlloc(0x150);
         btlEggSpells = (s32 *)memAlloc(0x318);
@@ -282,9 +236,9 @@ void BtlFogApply(void) {
         if (btlFogPending == 2) {
             scale = btlFogBrightness;
             color.a = 0xFF;
-            color.b = btlFogRgb.b * scale;
-            color.g = btlFogRgb.g * scale;
             color.r = btlFogRgb.r * scale;
+            color.g = btlFogRgb.g * scale;
+            color.b = btlFogRgb.b * scale;
             (*(void (**)(FogColor))njSetFogColorSlot)(color);
         } else {
             (*(void (**)(FogColor))njSetFogColorSlot)(btlFogRgb);
@@ -292,7 +246,7 @@ void BtlFogApply(void) {
                 buffer = btlFogTable;
                 x = btlFogNear * BtlCamFovScale();
                 scale = BtlCamFovScale();
-                njGenerateFogTable3(buffer, x, btlFogFar - btlCameraShotDistance + btlCameraShotDistance * scale);
+                njGenerateFogTable3(buffer, x, btlFogFar - btlCameraShot.distance + btlCameraShot.distance * scale);
             }
         }
         njSetFogTable(btlFogTable);
@@ -305,10 +259,10 @@ void BtlTexCreateBlank(s32 data, BlankTexture *texture, s32 width, s32 height, s
     s32 *buffer;
     buffer = (s32 *)memAlloc((width * height) * 2);
     *buffer = 0;
-    ((void (*)(void *, s32 *, s32, s32, s32)) *(s32 *)njSetTextureInfoSlot)(&image, buffer, 0x902, width, height);
+    njSetTextureInfo(&image, buffer, 0x902, width, height);
     texture->image = data;
     texture->unk4 = 1;
-    ((void (*)(s32, void *, s32, s32)) *(s32 *)njSetTextureNameSlot)(data, &image, id + 0x110, 0x40800000);
+    njSetTextureName(data, &image, id + 0x110, 0x40800000);
     njLoadTexture(texture);
     memFree(buffer);
     NO_TAIL_CALL();
@@ -352,15 +306,15 @@ void BtlLoad(void) {
     color.r = (color.g = (color.b = (color.a = 1.0f)));
     njSetConstantMaterial(&color);
     ((void (*)(s32)) (*(s32 *)njSuperSampleModeSlot))(0);
-    ((void (*)(s32)) (*(s32 *)njTextureFilterModeSlot))(0);
-    ((void (*)(s32)) (*(s32 *)njTextureClampSlot))(3);
+    njTextureFilterMode(0);
+    njTextureClamp(3);
     CamFollowRequest(0x80);
     njSetBorderColor(0);
     njSetBackColor(0, 0, 0);
     gSpecialBattle = 0;
     if (btlStartMode != 0) {
-        if (btlSaveStatus[0x53F] & 1) {
-            switch (btlSaveStatus[0x544]) {
+        if (btlSaveStatus.systemFlags[0x1B] & 1) {
+            switch (btlSaveStatus.mapVars32[0]) {
                 case 1:
                     gSpecialBattle = 101;
                     break;
@@ -377,15 +331,15 @@ void BtlLoad(void) {
                     gSpecialBattle = 105;
                     break;
             }
-            btlStageSetup[0x10] = 1;
-            btlStageSetup[0x11] = 0;
-            btlStageSetup[0x12] = 0;
-            btlStageSetup[0x13] = 0;
+            btlStageSetup.party[0] = 1;
+            btlStageSetup.party[1] = 0;
+            btlStageSetup.party[2] = 0;
+            btlStageSetup.party[3] = 0;
         }
     } else {
-        if ((btlStageSetup[0x14] >= 31) && (btlStageSetup[0x14] <= 35)) {
-            gSpecialBattle = btlStageSetup[0x14] + 70;
-            p = &btlStageSetup[0x14];
+        if ((btlStageSetup.enemies[0] >= 31) && (btlStageSetup.enemies[0] <= 35)) {
+            gSpecialBattle = btlStageSetup.enemies[0] + 70;
+            p = &btlStageSetup.enemies[0];
             for (i = 0; i < 8; i++, p++) {
                 if ((*p) != 0) {
                     *p = 0x1B;
@@ -464,7 +418,7 @@ void BtlLoad(void) {
     btlChar3Gauge.unk4 = 0;
     btlChar3Gauge.unk8 = 0;
     if (gSpecialBattle >= 101) {
-        btlSaveStatus[0x23] &= 0xF;
+        btlSaveStatus.ai &= 0xF;
     }
     btlFogPending = 3;
 }
@@ -501,7 +455,7 @@ static inline void WaitVsync(void) {
  * passed, then draws, then handles leaving and pausing. Returns -1 once the
  * battle is over. */
 s32 BtlMainLoop(void) {
-    ((void (*)(void)) *(s32 *)sdUpdateSlot)();
+    sdUpdate();
     if (btlMovieReady != 0) {
         BtlMovieUpdate();
     }
@@ -514,8 +468,8 @@ s32 BtlMainLoop(void) {
     } else {
         btlStepsToRun = 1.0f;
     }
-    btlPads[0] = *((Pad * (*)(s32)) *(s32 *)padGetPeripheralSlot)(1);
-    btlPads[1] = *((Pad * (*)(s32)) *(s32 *)pdGetPeripheralSlot)(6);
+    btlPads[0] = *(Pad *)padGetPeripheral(1);
+    btlPads[1] = *(Pad *)pdGetPeripheral(6);
     while (btlStepsToRun > 0.0f) {
         BtlCamUpdate();
         EnvLightUpdate();
@@ -560,29 +514,29 @@ s32 BtlMainLoop(void) {
     }
     btlElapsedVblanks = 0;
     {
-        Pad *pad = ((Pad * (*)(s32)) *(s32 *)padGetPeripheralSlot)(1);
+        Pad *pad = (Pad *)padGetPeripheral(1);
 
         btlPads[0].pressed = pad->pressed;
         btlPads[0].released = pad->released;
-        pad = ((Pad * (*)(s32)) *(s32 *)pdGetPeripheralSlot)(6);
+        pad = (Pad *)pdGetPeripheral(6);
         btlPads[1].pressed = pad->pressed;
         btlPads[1].released = pad->released;
     }
-    ((void (*)(void)) *(s32 *)njFogEnableSlot)();
-    ((void (*)(s32)) *(s32 *)njTextureFilterModeSlot)(1);
+    njFogEnable();
+    njTextureFilterMode(1);
     BtlDraw();
     FxTraceDraw();
     ScreenEffectDraw();
     EnvStageDraw();
     PtclBtlDustDraw();
     BtlDropObjsDraw();
-    ((void (*)(void)) *(s32 *)njFogDisableSlot)();
+    njFogDisable();
     FxHitDraw();
     BtlSparksDraw();
     EnvSkyDraw();
     EnvFlareDraw();
     BtlScreenFxDraw();
-    ((void (*)(s32)) *(s32 *)njTextureFilterModeSlot)(0);
+    njTextureFilterMode(0);
     CommandWheelDraw();
     BtlMenuDraw();
     BtlHudDraw();
@@ -596,21 +550,21 @@ s32 BtlMainLoop(void) {
     if (btlAbortStatus < 0) {
         return -1;
     }
-    if (btlAbortStatus != 0 || ((btlSaveStatus[0x53D] & 0x80) && (btlPads[1].held & 0x30000) == 0x30000 && (btlPads[1].pressed & 8))) {
+    if (btlAbortStatus != 0 || ((btlSaveStatus.SAVE_DEBUG & SAVE_DEBUG_ON) && (btlPads[1].held & 0x30000) == 0x30000 && (btlPads[1].pressed & 8))) {
         if (btlStartMode == 1) {
-            ((void (*)(void *)) *(s32 *)afsCloseSlot)(btlReadFile);
+            afsClose(btlReadFile);
             BtlExit();
             return -1;
         }
-        ((void (*)(s32)) *(s32 *)sdStopSlot)(0x7E);
-        ((void (*)(void *)) *(s32 *)afsCloseSlot)(btlReadFile);
+        sdStop(0x7E);
+        afsClose(btlReadFile);
         BtlMovieExit();
-        ((void (*)(void)) *(s32 *)njReleaseTextureAllSlot)();
+        njReleaseTextureAll();
         BattlePoolFreeAll();
-        ((void (*)(void)) *(s32 *)func_0025E270Slot)();
-        ((void (*)(s32)) *(s32 *)func_0025E2A0Slot)(3);
-        ((void (*)(s32, s32, s32)) *(s32 *)njInitPrintSlot)(0, 0, 0);
-        ((void (*)(s32)) *(s32 *)njPrintSizeSlot)(0xE);
+        func_0025E270();
+        func_0025E2A0(3);
+        njInitPrint(0, 0, 0);
+        njPrintSize(0xE);
         BtlLoad();
         {
             s32 result = -1;
@@ -621,7 +575,7 @@ s32 BtlMainLoop(void) {
             return result;
         }
     }
-    if ((btlPads[1].pressed & 8) && (btlSaveStatus[0x53D] & 0x80)) {
+    if ((btlPads[1].pressed & 8) && (btlSaveStatus.SAVE_DEBUG & SAVE_DEBUG_ON)) {
         if (btlPauseState == 0) {
             btlPauseState = 1;
         } else {

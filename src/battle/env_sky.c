@@ -4,9 +4,10 @@
 #include "btl_draw.h"
 #include "btl_camera.h"
 #include "btl_env.h"
+#include "btl_files.h"
+#include "btl_handoff.h"
+#include "btl_unit.h"
 
-#define TEXLIST (*(void (**)()) njSetTextureSlot)
-#define FLOOR ((f32 (*)(f32)) *(s32 *) floorfSlot)
 
 typedef union {
     u32 all;
@@ -20,9 +21,30 @@ extern LightColor envSkyColor;
 extern s32 envBackdropOverlayTex;
 extern LightColor *envBackdropOverlayColor;
 extern SpriteFrame envSkyFrames[];
-extern s32 btlStartMode;
-extern s32 gSpecialBattle;
 extern BtlTexList envSkyTexList;
+extern BtlTexName envSkyTexName[];
+
+/* The sky's picture: the field's own if it hands one over, else one that the
+ * stage's parameters name. */
+void EnvSkyLoad(void) {
+    s32 info[11];
+
+    if (btlStartMode != 0 && gSpecialBattle <= 100) {
+        if (btlHandoff->sky != NULL) {
+            envSkyTexList = *btlHandoff->sky;
+            return;
+        }
+        envSkyTexList.names = NULL;
+    } else if (envStageParam.skyArchiveEntry < 0x80) {
+        envSkyTexList.names = NULL;
+    } else if (ArchiveRead(8, envStageParam.skyArchiveEntry, btlWorkBuffer) != 0) {
+        njSetTextureInfo(info, btlWorkBuffer, 0, 0, 0);
+        njSetTextureName(envSkyTexName, info, 0, 0x40000000);
+        envSkyTexList.names = envSkyTexName;
+        envSkyTexList.count = 1;
+        njLoadTexture(&envSkyTexList);
+    }
+}
 
 void EnvSkyInit(void) {
     f32 v = (1.0f - envSkyHorizon) * 512.0f;
@@ -41,8 +63,8 @@ void EnvSkyRelease(void) {
     if (btlStartMode != 0 && gSpecialBattle < 0x65) {
         return;
     }
-    if (envSkyTexList.names != 0) {
-        (*(s32 (**)(s32 *))njReleaseTextureSlot)((s32 *)&envSkyTexList);
+    if (envSkyTexList.names != NULL) {
+        njReleaseTexture(&envSkyTexList);
     }
 }
 
@@ -75,8 +97,8 @@ void EnvSkyDraw(void) {
     world.y = 0.0f;
     world.z = btlCameraShot.target.z + njCos(btlCameraShot.yaw) * 8192.0f;
     UtilWorldToScreen(0, &world, &screen.x);
-    if (envSkyTexList.names != 0) {
-        TEXLIST(&envSkyTexList);
+    if (envSkyTexList.names != NULL) {
+        njSetTexture(&envSkyTexList);
         njQuadTextureStart(0);
         colour.c.a = 0xFF;
         colour.c.r = envSkyColor.r * 255.0f * envSkyColor.intensity;
@@ -89,11 +111,11 @@ void EnvSkyDraw(void) {
     sprite.flags = 0;
     sprite.scaleY = 1.0f;
     sprite.scaleX = 1.0f;
-    slide -= FLOOR(slide / 768.0f) * 768.0f;
+    slide -= floorf(slide / 768.0f) * 768.0f;
     slide -= 1472.0f;
     x = screen.x + slide * njCos(-sprite.angle);
     y = screen.y + slide * njSin(-sprite.angle);
-    if (envSkyTexList.names != 0) {
+    if (envSkyTexList.names != NULL) {
         BtlSpriteDraw(&sprite, &envSkyFrames[1], x, y, 1.0f / 65530.0f);
         BtlSpriteDraw(&sprite, &envSkyFrames[2], x, y, 1.0f / 65532.0f);
         sprite.angle = 0;
@@ -101,7 +123,7 @@ void EnvSkyDraw(void) {
         njQuadTextureEnd();
     }
     if (envBackdropOverlayTex != 0) {
-        (*(s32 (**)(s32)) njSetTextureSlot)(envBackdropOverlayTex);
+        njSetTexture(envBackdropOverlayTex);
         if (envBackdropOverlayColor != NULL) {
             tint.c.a = envBackdropOverlayColor->intensity * 255.0f;
             tint.c.r = envBackdropOverlayColor->r * 255.0f;

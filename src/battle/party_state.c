@@ -3,6 +3,7 @@
 #include "btl_actor.h"
 #include "btl_motion.h"
 #include "slots.h"
+#include "btl_move.h"
 
 typedef struct {
     u8 unk0[0xE8];
@@ -50,7 +51,6 @@ extern void ActionPartyCritical(void);
 extern void BtlChrStateItem(void);
 extern void BtlChrStateMagic(void);
 extern void BtlChrStateSpecialCast(void);
-extern Actor btlUnits[];
 extern s32 btlEnemiesLeft;
 extern s32 btlPartyLeft;
 extern s32 btlRageDisabled;
@@ -60,8 +60,6 @@ extern f32 btlAverageSpeed;
 extern void BtlUnitSetState(Actor *, s32);
 extern void BtlSchedActStart(Actor *actor);
 extern s32 AiPickTarget(Actor *, s32, s32);
-extern s32 BtlUnitMoveToward(Actor *, ActorVec *, s32, f32, f32);
-extern s32 BtlUnitMoveDir(Actor *, s32, s32, f32);
 extern s32 BtlUnitTurnToTarget(Actor *);
 extern void AiPartyChooseCommand(Actor *actor);
 extern void BtlCmdMenuOpen(Actor *);

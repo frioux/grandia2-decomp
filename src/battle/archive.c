@@ -3,12 +3,12 @@
 #include "battle.h"
 #include "slots.h"
 #include "btl_actor.h"
+#include "btl_unit.h"
 
 extern void *btlReadFile;
 /* the stream, while a read runs */
 extern void *btlReadBuffer;
 extern s32 btlReadRetryWait;
-extern s32 btlAbortStatus;
 extern void *BattleAlloc(s32 size);
 extern s32 btlReadSectors;
 extern s32 btlArchiveBuffer;
@@ -151,7 +151,7 @@ void *ArchiveReadAsync(s32 archive, s32 entry, void *buffer) {
 
     if (btlAbortStatus >= 0) {
         if (btlReadFile == 0) {
-            btlReadFile = (*(void *(**)(s32, s32))afsOpenSlot)(archive, entry);
+            btlReadFile = (void *)afsOpen(archive, entry);
             btlReadSectors = 0;
         } else if (btlReadSectors <= 0) {
             btlReadSectors = afsGetSectors(btlReadFile);

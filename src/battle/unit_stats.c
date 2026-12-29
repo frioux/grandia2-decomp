@@ -5,8 +5,9 @@
 #include "btl_handoff.h"
 #include "slots.h"
 #include "btl_env.h"
+#include "btl_unit.h"
+#include "btl_files.h"
 
-#define SLOT(type, address) ((type)*(s32 *)(address))
 
 /* one level's gain, gLevelTables[(id - 1) * 99 + level] */
 typedef struct {
@@ -106,19 +107,13 @@ extern s32 btlUnitDropBonus[];
 extern s32 btlUnitHeavyHitBonus[];
 extern s32 btlUnitSchool4StunBonus[];
 extern u8 *gItems;
-extern s32 btlStartMode;
-extern s32 gSpecialBattle;
-extern s32 btlPartyLeft;
 extern s32 btlPartyCountAtStart;
-extern s32 btlUnitHeldItem[];
 extern void (*btlUnitCallbacks[])();
 extern ChrParam *btlChrParams;
 extern SpecialSkill *gSkills;
 extern SkillLevels *btlSkillLevels;
 extern SaveMember *btlChrRecords;
-extern MemberData btlParty[];
 extern Level *gLevelTables;
-extern void *BattleAlloc(s32);
 
 void BtlUnitAbilityApply(Actor *actor, UnitSheet *sheet, s32 ability);
 void ActorCalcPartySheet(Actor *actor, UnitSheet *sheet, SaveMember *record);
@@ -531,11 +526,11 @@ void ActorLoadStats(Actor *unit, MemberData *source) {
     stats->boosts[3] = 0;
     stats->ailmentTimer = 0;
     stats->confusionTimer = 0;
-    stats->poisonTimer = SLOT(s32 (*)(void), 0x101970)() * 0.000030517578f * 100.0f;
+    stats->poisonTimer = syRand() * 0.000030517578f * 100.0f;
     stats->unk100 = 0;
     stats->unk104 = 0;
-    stats->hpRegenTimer = SLOT(s32 (*)(void), 0x101970)() * 0.000030517578f * 100.0f;
-    stats->mpRegenTimer = SLOT(s32 (*)(void), 0x101970)() * 0.000030517578f * 100.0f;
+    stats->hpRegenTimer = syRand() * 0.000030517578f * 100.0f;
+    stats->mpRegenTimer = syRand() * 0.000030517578f * 100.0f;
     stats->paceScale = 0.01f;
 }
 
@@ -606,7 +601,7 @@ void BtlPartyCreate(Formation *formation) {
                 actor->angleX = 0;
                 actor->angle = 0;
                 actor->turning = 0;
-                actor->scale[0] = actor->scale[1] = actor->scale[2] = 1.0f;
+                actor->scale.x = actor->scale.y = actor->scale.z = 1.0f;
                 actor->light[0] = actor->light[1] = actor->light[2] = actor->light[3] = 0.0f;
                 actor->fade = 1.0f;
                 actor->turnPhase = 0;
@@ -758,8 +753,8 @@ void ActorLoadEnemyStats(Actor *actor, EnemyData *kind) {
     sheet->poisonTimer = 0;
     sheet->unk100 = 0;
     sheet->unk104 = 0;
-    sheet->hpRegenTimer = (s32)((((s32 (*)(void)) * (s32 *)syRandSlot)() * 0.000030517578f) * 100.0f);
-    sheet->mpRegenTimer = (s32)((((s32 (*)(void)) * (s32 *)syRandSlot)() * 0.000030517578f) * 100.0f);
+    sheet->hpRegenTimer = (s32)((syRand() * 0.000030517578f) * 100.0f);
+    sheet->mpRegenTimer = (s32)((syRand() * 0.000030517578f) * 100.0f);
     sheet->ailmentTime = template->ailmentTime;
     sheet->poisonPeriod = template->poisonPeriod;
     sheet->mpRegenPeriod = template->mpRegenPeriod;

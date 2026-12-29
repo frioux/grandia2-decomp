@@ -120,7 +120,7 @@ void EndingInit(void) {
     gEndingBackgroundSprite.tlist = &endingTexList;
     gEndingBackgroundSprite.sy = gEndingBackgroundSprite.sx = 1.0f;
     gEndingBackgroundSprite.tanim = (NJS_TEXANIM *)&gEndingRollAnim;
-    gEndingWorkBuffer = ((s32 (*)(s32)) *(s32 *) memAllocSlot)(0x4000);
+    gEndingWorkBuffer = memAlloc(0x4000);
     gEndingSoundHandles.unkC = -1;
     gEndingSoundHandles.unk0 = -1;
     gEndingSoundHandles.unk10 = -1;
@@ -182,7 +182,7 @@ void EndingVsyncCallback(void) {
 s32 EndingUpdate(void) {
     s8 status[0x10];
     sdUpdate();
-    (*((void (**)(s32)) njTextureFilterModeSlot))(0);
+    njTextureFilterMode(0);
     njColorBlendingMode(0, 8);
     njColorBlendingMode(1, 6);
     (*((s32 (**)(s32, s8 *)) sdGetStatusSlot))(gEndingSoundHandles.unk0, status);

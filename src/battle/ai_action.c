@@ -1,14 +1,12 @@
 /* Which of its actions an enemy takes: the pattern sets in its data. */
 #include "common.h"
+#include "slots.h"
 #include "btl_actor.h"
+#include "btl_unit.h"
 
-extern Actor btlUnits[];
 extern Actor btlEnemyUnits[];
-extern s32 btlPartyLeft;
-extern s32 btlEnemiesLeft;
 extern s32 btlPartyCountAtStart;
 extern s32 btlEnemyCountAtStart;
-extern s32 btlPhase;
 extern s32 dbgAiActionSet;
 extern s32 dbgAiSkill;
 extern s32 AiPickTarget(Actor *, s32, s32);
@@ -163,7 +161,7 @@ void AiEnemyChooseCommand(Actor *actor, s32 opening) {
     } else {
         s8 *weight = pattern->weight;
         total = 0;
-        roll = ((s32 (*)(void)) (*((s32 *) 0x101970)))() * 0.000030517578f;
+        roll = syRand() * 0.000030517578f;
         for (i = 4; i >= 0; i--) {
             total += *(weight++);
         }

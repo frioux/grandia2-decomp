@@ -5,17 +5,16 @@
 #include "btl_options.h"
 #include "slots.h"
 #include "btl_list.h"
+#include "btl_unit.h"
+#include "btl_ip.h"
 
-extern Actor btlUnits[];
 
 typedef struct {
     s32 experience;
     u8 unk4[0x14];
 } Level;
 
-extern s32 btlPhase;
 extern Level *gLevelTables;
-extern void IpPanelSetMode(s32, s32, s32);
 extern u8 btlResultLabelTexts[5][0x12];
 extern void TextRender(void *, s32, s32);
 extern void *btlVictoryPropTexList;
@@ -33,16 +32,16 @@ void ResultOpen(s32 arg) {
     s32 i;
     btlPhase = 2;
     IpPanelSetMode(4, 0x12, 1);
-    if (btlSaveStatus.counts[0x51] > 0) {
+    if (btlSaveStatus.itemCount[0x51] > 0) {
         btlReward.money *= 2;
     }
-    if (btlSaveStatus.counts[0x52] > 0) {
+    if (btlSaveStatus.itemCount[0x52] > 0) {
         btlReward.experience *= 2;
     }
-    if (btlSaveStatus.counts[0x53] > 0) {
+    if (btlSaveStatus.itemCount[0x53] > 0) {
         btlReward.skill *= 2;
     }
-    if (btlSaveStatus.counts[0x54] > 0) {
+    if (btlSaveStatus.itemCount[0x54] > 0) {
         btlReward.magic *= 2;
     }
     btlResult = BattleAlloc(0x178);
@@ -107,18 +106,18 @@ void ResultListsDraw(void) {
     s32 i;
     s32 j;
     line = screen->lines[0];
-    image = ((void *(*)(s32)) (*((s32 *) 0x1017A8)))(0x4000);
+    image = (void *)memAlloc(0x4000);
     *((s32 *) image) = 0;
-    ((void (*)(s32 *, void *, s32, s32, s32)) (*((s32 *) 0x100A18)))(header, image, 0x8902, 0x100, 0x20);
+    njSetTextureInfo(header, image, 0x8902, 0x100, 0x20);
     screen->texture.names = line;
     screen->texture.count = 13;
     i = 13;
     for (; i > 0; i--, line += 0xC) {
-        ((void (*)()) (*((s32 *) 0x100A20)))(line, header, i + 0x120, 0x40800000);
+        njSetTextureName(line, header, i + 0x120, 0x40800000);
     }
-    ((s32 (*)()) (*((s32 *) 0x10077C)))(&screen->texture);
+    njLoadTexture(&screen->texture);
     memFree(image);
-    ((s32 (*)(BtlTexList *)) (*((s32 *) 0x100A14)))(&screen->texture);
+    njSetTexture(&screen->texture);
     for (j = 0; (j < 8) && (btlReward.drops[j].count != 0); j++) {
         /* matching quirk */
         do {
@@ -140,10 +139,10 @@ void BtlResultExit(void) {
 
     if (p != 0) {
         if (btlVictoryPropTexList != 0) {
-            (*(s32 (**)(void *))njReleaseTextureSlot)(btlVictoryPropTexList);
+            njReleaseTexture(btlVictoryPropTexList);
         }
-        (*(s32 (**)(void *))njReleaseTextureSlot)(btlResultPortraitTexList);
-        (*(s32 (**)(void *))njReleaseTextureSlot)(&p->texture);
+        njReleaseTexture(btlResultPortraitTexList);
+        njReleaseTexture(&p->texture);
         BattleFree(p);
         btlResult = 0;
     }

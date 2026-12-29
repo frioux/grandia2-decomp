@@ -1,73 +1,28 @@
 /* Hiding and showing parts of a unit's model. */
 #include "common.h"
-
-typedef struct {
-    s32 flags;
-    void *hit;
-} Node;
+#include "btl_unit.h"
 
 /* nodes of a unit's model that are shown against their own hidden flag */
 typedef struct {
-    s32 kind[16];
-    Node *node[16];
+    s32 kind[16];           /* the node's number; 0 free */
+    NJS_OBJECT *node[16];
 } HiddenNodes;
 
-typedef struct Node0011B988 {
-    s32 flags;
-    s32 unk4;
-    u8 pad8[0x24];
-    struct Node0011B988 *child;
-    struct Node0011B988 *next;
-} Node0011B988;
-
+/* a walk through a tree up to one of its nodes, by number */
 typedef struct {
     s32 index;
     s32 last;
-    Node0011B988 *found;
-} Range0011B988;
-
-typedef struct {
-    s32 unk0;
-    s32 count;
-    s32 unk8;
-    s32 unkC;
-    s32 unk10;
-} Args0011BAC0;
-
-typedef struct {
-    s32 unk0;
-    u8 pad4[0x1C];
-    void *root;
-} Unit0011BA80;
-
-typedef struct Node0011BAC0 {
-    s32 flags;
-    s32 unk4;
-    u8 pad8[0x24];
-    struct Node0011BAC0 *child;
-    struct Node0011BAC0 *next;
-} Node0011BAC0;
-
-typedef struct {
-    s32 index;
-    s32 last;
-    Node0011BAC0 *found;
-} Range0011BAC0;
-
-typedef struct {
-    s32 index;
-    s32 last;
-    Node *found;
-    s32 shown;
+    NJS_OBJECT *found;
+    s32 shown;              /* 0 or 1; else: the other way */
     s32 unit;
 } NodeWalk;
 
-extern s32 btlPartDispCount[];
-extern HiddenNodes btlPartDispTable[];
-extern void ModelTreeApplyAll(Range0011BAC0 *, Node0011BAC0 *);
+extern s32 btlPartDispCount[BATTLE_UNITS];
+extern HiddenNodes btlPartDispTable[BATTLE_UNITS];
 
-void ModelTreeApplyAtNode(Range0011BAC0 *range, Node0011BAC0 *node);
-void UnitHiddenNodeSet(NodeWalk *walk, Node *node);
+void ModelTreeApplyAll(NodeWalk *walk, NJS_OBJECT *node);
+void ModelTreeApplyAtNode(NodeWalk *walk, NJS_OBJECT *node);
+void UnitHiddenNodeSet(NodeWalk *walk, NJS_OBJECT *node);
 
 void UnitHiddenNodesInit(void) {
     s32 *count = btlPartDispCount;
@@ -75,7 +30,7 @@ void UnitHiddenNodesInit(void) {
     s32 i;
     s32 j;
 
-    for (i = 0; i < 12; i++) {
+    for (i = 0; i < BATTLE_UNITS; i++) {
         *count++ = 0;
         kind = btlPartDispTable[i].kind;
         for (j = 0; j < 16; j++) {
@@ -87,7 +42,7 @@ void UnitHiddenNodesInit(void) {
 /* Flips the hidden flag of a unit's listed nodes. */
 void BtlUnitPartDispToggle(s32 unit) {
     s32 *kind;
-    Node **node;
+    NJS_OBJECT **node;
     s32 i;
 
     if (btlPartDispCount[unit] > 0) {
@@ -95,31 +50,26 @@ void BtlUnitPartDispToggle(s32 unit) {
         node = btlPartDispTable[unit].node;
         for (i = 0; i < 16; i++, kind++, node++) {
             if (*kind != 0) {
-                (*node)->flags ^= 8;
+                (*node)->evalflags ^= 8;
             }
         }
     }
 }
 
-void ModelTreeFindNode(Range0011B988 *range, Node0011B988 *node) {
-  next:
-    if (range->index == range->last) {
-        if (node->unk4 != 0) {
-            range->found = node;
+/* Finds a node of a tree by its number; one without a model is no use. */
+void ModelTreeFindNode(NodeWalk *walk, NJS_OBJECT *node) {
+    if (walk->index == walk->last) {
+        if (node->model != NULL) {
+            walk->found = node;
         }
     }
-    if (++range->index > range->last) {
-        return;
-    }
-    if (node->child != 0) {
-        ModelTreeFindNode(range, node->child);
-    }
-    if (range->index > range->last) {
-        return;
-    }
-    if (node->next != 0) {
-        node = node->next;
-        goto next;
+    if (++walk->index <= walk->last) {
+        if (node->child != NULL) {
+            ModelTreeFindNode(walk, node->child);
+        }
+        if (walk->index <= walk->last && node->sibling != NULL) {
+            ModelTreeFindNode(walk, node->sibling);
+        }
     }
 }
 
@@ -137,50 +87,45 @@ void BtlUnitPartDispClear(s32 unit) {
     }
 }
 
-void BtlUnitPartDispSet(Unit0011BA80 *unit, s32 count, s32 value) {
-    Args0011BAC0 args;
+/* Shows or hides a node, by its number, and all below it. */
+void BtlUnitPartDispSet(Actor *unit, s32 number, s32 shown) {
+    NodeWalk walk;
 
-    if (count > 0) {
-        args.count = count;
-        args.unkC = value;
-        args.unk10 = unit->unk0;
-        args.unk0 = 0;
-        ModelTreeApplyAtNode(&args, unit->root);
+    if (number > 0) {
+        walk.last = number;
+        walk.shown = shown;
+        walk.unit = unit->index;
+        walk.index = 0;
+        ModelTreeApplyAtNode(&walk, unit->model);
     }
 }
 
-void ModelTreeApplyAtNode(Range0011BAC0 *range, Node0011BAC0 *node) {
-  next:
-    if (range->index == range->last) {
-        UnitHiddenNodeSet(range, node);
-        if (node->child != 0) {
-            ModelTreeApplyAll(range, node->child);
+void ModelTreeApplyAtNode(NodeWalk *walk, NJS_OBJECT *node) {
+    if (walk->index == walk->last) {
+        UnitHiddenNodeSet(walk, node);
+        if (node->child != NULL) {
+            ModelTreeApplyAll(walk, node->child);
         }
     }
-    if (++range->index > range->last) {
-        return;
-    }
-    if (node->child != 0) {
-        ModelTreeApplyAtNode(range, node->child);
-    }
-    if (range->index > range->last) {
-        return;
-    }
-    if (node->next != 0) {
-        node = node->next;
-        goto next;
+    if (++walk->index <= walk->last) {
+        if (node->child != NULL) {
+            ModelTreeApplyAtNode(walk, node->child);
+        }
+        if (walk->index <= walk->last && node->sibling != NULL) {
+            ModelTreeApplyAtNode(walk, node->sibling);
+        }
     }
 }
 
 /* Notes a node of a unit's model that is to be drawn against its own flag, or
  * takes it off the list, and steps the walk's index. */
-void UnitHiddenNodeSet(NodeWalk *walk, Node *node) {
+void UnitHiddenNodeSet(NodeWalk *walk, NJS_OBJECT *node) {
     s32 *index;
     s32 i;
     s32 found;
     s32 unit;
 
-    if (node->hit != NULL) {
+    if (node->model != NULL) {
         unit = walk->unit;
         index = btlPartDispTable[unit].kind;
         if (btlPartDispCount[unit] > 0) {
@@ -220,7 +165,7 @@ listed:
             }
             if (found) {
                 btlPartDispTable[walk->unit].node[i] = node;
-                if (!(node->flags & 8)) {
+                if (!(node->evalflags & 8)) {
                     if (walk->shown != 1) {
                         *index = walk->index;
                         btlPartDispCount[walk->unit]++;
@@ -233,7 +178,7 @@ listed:
                 }
             }
         } else {
-            if (!(node->flags & 8)) {
+            if (!(node->evalflags & 8)) {
                 if (walk->shown != 0) {
                     *index = 0;
                     btlPartDispCount[walk->unit]--;
@@ -247,4 +192,14 @@ listed:
         }
     }
     walk->index++;
+}
+
+void ModelTreeApplyAll(NodeWalk *walk, NJS_OBJECT *node) {
+    UnitHiddenNodeSet(walk, node);
+    if (node->child != NULL) {
+        ModelTreeApplyAll(walk, node->child);
+    }
+    if (node->sibling != NULL) {
+        ModelTreeApplyAll(walk, node->sibling);
+    }
 }

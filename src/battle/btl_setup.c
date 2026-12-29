@@ -3,6 +3,14 @@
 #include "slots.h"
 #include "btl_actor.h"
 #include "btl_handoff.h"
+#include "btl_camera.h"
+#include "btl_env.h"
+#include "btl_files.h"
+#include "btl_options.h"
+#include "btl_result.h"
+#include "btl_unit.h"
+#include "btl_hit.h"
+#include "btl_sound.h"
 
 #define READ_LEVELS(out)                                                                                               \
     {                                                                                                                  \
@@ -23,50 +31,12 @@
     }
 
 typedef struct {
-    s32 formation;
-    s32 place;
-    s32 pace;
-    s32 unkC;
-    u8 members[4]; /* +0x10 */
-    u8 enemies[8]; /* +0x14 */
-} StageSetup;
-
-typedef struct {
-    s32 count;
-    s32 item;
-} RewardDrop;
-
-/* what a won battle gives */
-typedef struct {
-    s32 experience;         /* +0x0 */
-    u8 unk4[0xC];
-    RewardDrop drops[8];    /* +0x10 */
-} BtlReward;
-
-typedef struct {
-    f32 gauge;
-    s32 unk4;
-    s32 unk8;
-    s32 unkC;
-} Char3Gauge;
-
-typedef struct {
     s32 experience;
     s16 gain4;
     s16 gain[8];
     u8 gainLevel;
 } LevelRow;
 
-typedef struct {
-    u8 pad0[0xC];
-    f32 x;                  /* +0xC */
-    u8 pad10[4];
-    f32 z;                  /* +0x14 */
-} CameraView;
-
-extern s32 btlAbortStatus;
-extern s32 btlStartMode;
-extern void *btlWorkBuffer;
 extern void *btlTextureMemory;
 extern u8 *btlEggSpells;
 extern u8 *btlChrSkills;
@@ -74,38 +44,17 @@ extern void *btl3dWork;
 extern void *btlMatrixStack;
 extern void *btlNodeShapeBuffer;
 extern void BtlMovieExit(void);
-extern void SoundStopAll(void);
 extern void BattlePoolFreeAll(void);
-extern volatile u32 btlFlags;
-extern BtlHandoff *btlHandoff;
-extern BtlSave btlSaveStatus;
-extern StageSetup btlStageSetup;
-extern s32 btlEnemyAltSet;
 extern s32 btlEnemyRemapped;
 extern s32 btlFormationOverride;
 extern s32 btlCommonBank;
 extern char btlCommonBankFile[];
 extern s32 BtlFileLoad(char *name, void *buffer);
-extern MemberData btlParty[4];
 extern u8 btlSetupParty[4];
-extern s32 btlRageDisabled;
-extern EnemyData btlEnemies[8];
 extern u8 btlSetupEnemies[8];
-extern Actor btlUnits[];
-extern s32 btlUnitHeldItem[4];
-extern s32 btlPhase;
-extern BtlReward btlReward;
-extern Char3Gauge btlChar3Gauge;
 extern LevelRow (*gLevelTables)[99];
 extern Actor btlEnemyUnits[];
-extern CameraView btlCameraView;
-extern s32 btlActingUnit;
-extern s32 btlEnemiesLeft;
-extern s32 btlCameraFacingYaw;
-extern void BtlSchedActStart(Actor *);
-extern void BtlUnitSetState(Actor *, s32);
 extern void BtlHudComboPopupAdd(s32);
-extern s32 SePlay(s32, s32);
 
 void BtlPartyLevelUp(void);
 
@@ -187,13 +136,13 @@ void BtlSetupLoad(void) {
 
         btlSaveStatus = *btlHandoff->save;
         for (i = 0; i < 4; i++) {
-            btlStageSetup.members[i] = 0;
+            btlStageSetup.party[i] = 0;
         }
         for (i = 0; i < 8; i++) {
             btlStageSetup.enemies[i] = 0;
         }
         for (i = 0; i < btlHandoff->memberCount; i++) {
-            btlStageSetup.members[i] = btlHandoff->members[i].id;
+            btlStageSetup.party[i] = btlHandoff->members[i].id;
         }
         n = 0;
         for (i = 0; i < btlHandoff->enemyCount; i++) {
@@ -221,9 +170,9 @@ void BtlSetupLoad(void) {
             }
         }
         btlFlags = 0x240000;
-        btlStageSetup.formation = btlHandoff->formation;
-        btlStageSetup.place = btlSaveStatus.place;
-        btlStageSetup.pace = (btlSaveStatus.config & 0x30) >> 4;
+        btlStageSetup.stage = btlHandoff->formation;
+        btlStageSetup.view = btlSaveStatus.SAVE_VIEW;
+        btlStageSetup.advantage = (btlSaveStatus.SAVE_CONFIG & 0x30) >> 4;
     } else {
         char *cursor;
         char *file;
@@ -239,9 +188,9 @@ void BtlSetupLoad(void) {
         UtilReadInt(&cursor, 1);
         btlCommonBank = UtilReadInt(&cursor, 0);
         UtilReadWord(&cursor, btlCommonBankFile);
-        btlStageSetup.formation = UtilReadInt(&cursor, 1);
-        btlStageSetup.place = UtilReadInt(&cursor, 1);
-        btlStageSetup.pace = UtilReadInt(&cursor, 1);
+        btlStageSetup.stage = UtilReadInt(&cursor, 1);
+        btlStageSetup.view = UtilReadInt(&cursor, 1);
+        btlStageSetup.advantage = UtilReadInt(&cursor, 1);
         btlFlags = 0x40000;
         if (UtilReadInt(&cursor, 1)) {
             btlFlags |= 0x200000;
@@ -265,10 +214,10 @@ void BtlSetupLoad(void) {
         btlStageSetup.enemies[6] = UtilReadInt(&cursor, 1);
         btlStageSetup.enemies[7] = UtilReadInt(&cursor, 1);
         UtilReadInt(&cursor, 1);
-        btlStageSetup.members[0] = UtilReadInt(&cursor, 1);
-        btlStageSetup.members[1] = UtilReadInt(&cursor, 1);
-        btlStageSetup.members[2] = UtilReadInt(&cursor, 1);
-        btlStageSetup.members[3] = UtilReadInt(&cursor, 1);
+        btlStageSetup.party[0] = UtilReadInt(&cursor, 1);
+        btlStageSetup.party[1] = UtilReadInt(&cursor, 1);
+        btlStageSetup.party[2] = UtilReadInt(&cursor, 1);
+        btlStageSetup.party[3] = UtilReadInt(&cursor, 1);
         UtilReadInt(&cursor, 1);
         {
             s32 i;
@@ -325,23 +274,23 @@ void BtlSetupLoad(void) {
         if (UtilReadInt(&cursor, 1)) {
             do {
                 item = UtilReadInt(&cursor, 0);
-                btlSaveStatus.items[item] = UtilReadInt(&cursor, 1);
+                btlSaveStatus.itemCount[item] = UtilReadInt(&cursor, 1);
             } while (item != 0);
         } else {
-            btlSaveStatus.items[0] = 1;
+            btlSaveStatus.itemCount[0] = 1;
         }
         memFree(file);
-        btlSaveStatus.unk4 = 1234567;
-        btlSaveStatus.unk8 = 12345;
-        btlSaveStatus.unkC = 12345;
-        btlSaveStatus.money = 0;
-        btlSaveStatus.unk23 = 0;
-        btlSaveStatus.unk10[0] = 0;
-        btlSaveStatus.unk10[1] = 0;
-        btlSaveStatus.unk10[2] = 0;
-        btlSaveStatus.unk10[3] = 0;
+        btlSaveStatus.gold = 1234567;
+        btlSaveStatus.skillPoints = 12345;
+        btlSaveStatus.magicPoints = 12345;
+        btlSaveStatus.playFrames = 0;
+        btlSaveStatus.ai = 0;
+        btlSaveStatus.encounters = 0;
+        btlSaveStatus.escapes = 0;
+        btlSaveStatus.defeats = 0;
+        btlSaveStatus.continues = 0;
         btlSaveStatus.gauge = 0.0f;
-        btlSaveStatus.unk53D = 0xC0;
+        btlSaveStatus.SAVE_DEBUG = SAVE_DEBUG_ALLOWED | SAVE_DEBUG_ON;
     }
     btlStageSetup.unkC = 0;
 }
@@ -453,11 +402,11 @@ void BtlResultsStore(void) {
     for (i = 0; i < 4; i++) {
         if (btlUnitHeldItem[i] > 0) {
 
-            btlSaveStatus.items[btlUnitHeldItem[i]] += 1;
-            if (btlSaveStatus.items[btlUnitHeldItem[i]] < 0) {
-                btlSaveStatus.items[btlUnitHeldItem[i]] = 0;
-            } else if (btlSaveStatus.items[btlUnitHeldItem[i]] > 99) {
-                btlSaveStatus.items[btlUnitHeldItem[i]] = 99;
+            btlSaveStatus.itemCount[btlUnitHeldItem[i]] += 1;
+            if (btlSaveStatus.itemCount[btlUnitHeldItem[i]] < 0) {
+                btlSaveStatus.itemCount[btlUnitHeldItem[i]] = 0;
+            } else if (btlSaveStatus.itemCount[btlUnitHeldItem[i]] > 99) {
+                btlSaveStatus.itemCount[btlUnitHeldItem[i]] = 99;
             }
             btlUnitHeldItem[i] = 0;
         }
@@ -466,18 +415,18 @@ void BtlResultsStore(void) {
         for (k = 0; (k < 8) && (btlReward.drops[k].count != 0); k++) {
             do {
             } while (0); /* matching quirk */
-            btlSaveStatus.items[btlReward.drops[k].item] += btlReward.drops[k].count;
-            if (btlSaveStatus.items[btlReward.drops[k].item] < 0) {
-                btlSaveStatus.items[btlReward.drops[k].item] = 0;
-            } else if (btlSaveStatus.items[btlReward.drops[k].item] > 99) {
-                btlSaveStatus.items[btlReward.drops[k].item] = 99;
+            btlSaveStatus.itemCount[btlReward.drops[k].item] += btlReward.drops[k].count;
+            if (btlSaveStatus.itemCount[btlReward.drops[k].item] < 0) {
+                btlSaveStatus.itemCount[btlReward.drops[k].item] = 0;
+            } else if (btlSaveStatus.itemCount[btlReward.drops[k].item] > 99) {
+                btlSaveStatus.itemCount[btlReward.drops[k].item] = 99;
             }
         }
     }
-    if ((btlChar3Gauge.unk8 > 0) || (btlRageDisabled != 0)) {
+    if ((btlChar3Gauge.cooldown > 0) || (btlRageDisabled != 0)) {
         btlSaveStatus.gauge = 0;
     } else {
-        btlSaveStatus.gauge = btlChar3Gauge.gauge;
+        btlSaveStatus.gauge = btlChar3Gauge.level;
     }
     *btlHandoff->save = btlSaveStatus;
     if (btlPhase == 2) {
@@ -549,7 +498,7 @@ void BtlForceVictory(void) {
             btlEnemiesLeft--;
         }
     }
-    btlCameraFacingYaw = ((s32)(atan2f(btlCameraView.x, btlCameraView.z) * 65536.0 / 6.283184) - 0x8000) & 0xFFFF;
+    btlCameraFacingYaw = ((s32)(atan2f(btlCameraView.v.x, btlCameraView.v.z) * 65536.0 / 6.283184) - 0x8000) & 0xFFFF;
     for (i = 0, unit = btlUnits; i < 4; i++, unit++) {
         if (unit->life >= 0x40) {
             break;

@@ -209,7 +209,7 @@ void DrawSpotlightQuad(Spotlight *light) {
             }
         }
     }
-    (*(void (**)(s32))njTextureFilterModeSlot)(1);
+    njTextureFilterMode(1);
     njQuadTextureStart(1);
     color = 0xA0FFFFFF;
     if (light->frames > 0) {
@@ -261,7 +261,7 @@ void DrawSpotlightQuad(Spotlight *light) {
     quad.y1 = y - halfHeight;
     (*(void (**)(Quad *, f32))njDrawQuadTextureSlot)(&quad, 1.0f / 1.22f);
     njQuadTextureEnd();
-    (*(void (**)(s32))njTextureFilterModeSlot)(0);
+    njTextureFilterMode(0);
 }
 
 /* the icon of a skill kind */

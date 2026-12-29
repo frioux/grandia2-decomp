@@ -237,7 +237,7 @@ void DebugCameraPage(void) {
                     gFieldDisplay.screen.dist = half;
                     scale = scale / dist * half;
                     camera->dist = scale;
-                    ((void (*)(s32))(*(s32 *) func_0025D020Slot))(fov);
+                    func_0025D020(fov);
                     njSetCameraAngle(&camera->eye[0], fov);
                 }
             }
@@ -258,7 +258,7 @@ void DebugCameraPage(void) {
                               6.283184)) *
                       2;
                 camera->fov = fov;
-                ((void (*)(s32))(*(s32 *) func_0025D020Slot))(fov);
+                func_0025D020(fov);
                 gFieldDisplay.screen.dist = dist;
                 njSetCameraAngle(&camera->eye[0], fov);
             }

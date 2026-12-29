@@ -11,7 +11,7 @@ void SndStopDriver(void) {
     for (i = 0; i < gSndManager.slotCount; i++) {
         if (gSndManager.slots[i].used != 0) {
             if ((*(s32 (**)(s32, SndStatus *))sdGetStatusSlot)(i, &status) != -3) {
-                (*(s32 (**)(s32))sdStopSlot)(i);
+                sdStop(i);
             }
         }
     }

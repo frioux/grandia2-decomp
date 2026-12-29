@@ -93,6 +93,7 @@ typedef struct {
     NJS_VECTOR v;           /* what it looks along */
     s32 roll;               /* +0x18 */
     s32 ang;                /* +0x1C: the field of view */
+    NJS_VECTOR n1, n2;      /* +0x20: Ninja's own */
 } CameraView;
 
 /* A camera's motion: frames, in an NJS_MOTION */

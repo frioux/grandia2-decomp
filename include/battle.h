@@ -24,15 +24,4 @@
 
 typedef NJS_VECTOR Vec3f;
 
-/* One of the sixteen spark effects (btlSparks). */
-typedef struct {
-    void *data;             /* its pieces */
-    s32 type;
-    f32 x, y, z;            /* +0x8 */
-    u8 pad14[8];
-    void (*update)(s32);    /* +0x1C */
-} SparkSlot;
-
-extern SparkSlot btlSparks[];
-
 #endif

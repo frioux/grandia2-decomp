@@ -4,8 +4,12 @@
 #include "btl_tactics.h"
 #include "btl_actor.h"
 #include "slots.h"
+#include "btl_files.h"
+#include "btl_hit.h"
+#include "btl_unit.h"
+#include "btl_draw.h"
+#include "btl_ip.h"
 
-#define Alpha (*(void (**)(s32))njSetQuadTextureColorSlot)
 
 typedef struct {
     u8 unk0[0x10];
@@ -29,13 +33,8 @@ typedef struct {
     f32 y;
 } Screen;
 
-extern Actor btlUnits[];
-extern void *BattleAlloc(s32);
 extern Pad btlPads;
 extern void BattleFree(void *);
-extern s32 SePlay(s32, s32);
-extern Screen btlIpGauge;
-extern s32 btlPhase;
 extern s32 btlCameraShotView;
 extern u8 btlFxTexList[];
 extern void *btlMenuTexList;
@@ -43,7 +42,6 @@ extern void *btlMenuTextures;
 extern Sprite menuTacticsSprites[];
 extern Sprite menuAutoCamSprites[];
 extern Sprite menuTacticsFaceSprites[];
-extern void BtlSpriteDraw(Scale *, Sprite *, f32, f32, f32);
 extern void WindowDraw(Panel *);
 extern void BtlMenuDrawCursorFrame(f32, f32, f32, f32, f32, f32);
 
@@ -68,7 +66,7 @@ void MenuTacticsOpen(void) {
     for (count = 0; count < 4 && btlUnits[count].life != 0; count++) {
     }
     menu->rows = count;
-    menu->values[4] = btlSaveStatus.tactics & 0xF;
+    menu->values[4] = btlSaveStatus.ai & AI_TACTIC;
     menu->fade[0] = menu->fade[1] = menu->fade[2] = menu->fade[3] = 0.0f;
     panel = &menu->panel;
     if (menu->values[4] == 0) {
@@ -110,14 +108,14 @@ s32 MenuTacticsUpdate(void) {
             for (i = 0; i < 4; i++) {
                 btlUnits[i].sheet.tactics = menu->values[i];
             }
-            btlSaveStatus.tactics = menu->values[4];
+            btlSaveStatus.ai = menu->values[4];
             for (i = 0; i < 5; i++) {
                 if (menu->values[i] != 0) {
                     break;
                 }
             }
             if (i < 5) {
-                btlSaveStatus.tactics |= 0x10;
+                btlSaveStatus.ai |= AI_ON;
             }
         }
         BattleFree(menu);
@@ -320,8 +318,8 @@ void MenuTacticsDraw(void) {
     Scale other;
     Scale big;
 
-    if ((btlSaveStatus.tactics & 0x10) && btlPhase == 0x80) {
-        if (btlSaveStatus.tactics & 0xF) {
+    if ((btlSaveStatus.ai & AI_ON) && btlPhase == 0x80) {
+        if (btlSaveStatus.ai & AI_TACTIC) {
             njSetTexture(btlFxTexList);
             njQuadTextureStart(1);
             njSetQuadTexture(4, 0xFFFFFFFF);
@@ -332,7 +330,7 @@ void MenuTacticsDraw(void) {
             BtlSpriteDraw(&scale, &menuAutoCamSprites[btlCameraShotView], 208.0f, btlIpGauge.y + 416.0f, 5.0f / 13.0f);
             njSetTexture(btlMenuTextures);
             njSetQuadTexture(2, 0xFFFFFFFF);
-            BtlSpriteDraw(&scale, &menuTacticsSprites[btlSaveStatus.tactics & 0xF], 64.0f, btlIpGauge.y + 416.0f, 5.0f / 13.0f);
+            BtlSpriteDraw(&scale, &menuTacticsSprites[btlSaveStatus.ai & AI_TACTIC], 64.0f, btlIpGauge.y + 416.0f, 5.0f / 13.0f);
             njQuadTextureEnd();
         } else {
             Actor *unit = btlUnits;
@@ -376,7 +374,7 @@ void MenuTacticsDraw(void) {
             if (menu->listState < 0x20 && menu->row != 1) {
                 color &= 0xFFFFFF;
                 color |= (s32)(box->alpha * 128.0f) << 24;
-                Alpha(color);
+                njSetQuadTextureColor(color);
             }
             BtlSpriteDraw(&scale, &menuTacticsSprites[9], box->x + 16.0f + 0.0f, box->y + 8.0f + 42.0f, 25.0f / 49.0f);
             BtlSpriteDraw(

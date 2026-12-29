@@ -379,7 +379,7 @@ void FldRainDrawAll(void) {
     if (gFldRainSplashMode & RAIN_SPLASH_UP) {
         FldRainSplashQuadBuild();
     }
-    (*(void (**)(s32)) njDrawTexture3DExStartSlot)(1);
+    njDrawTexture3DExStart(1);
     for (i = 0; i < gFldRainSplashCount; i++) {
         splash = &gFldRainSplashes[i];
         if (splash->active) {
@@ -437,7 +437,7 @@ void FldRainDrawAll(void) {
             }
         }
     }
-    (*(void (**)(void)) njDrawTexture3DExEndSlot)();
+    njDrawTexture3DExEnd();
     if (gFldRainShowRoofs == 0) {
         return;
     }

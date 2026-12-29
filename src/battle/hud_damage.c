@@ -3,9 +3,8 @@
 #include "btl_hud.h"
 #include "btl_actor.h"
 #include "slots.h"
+#include "btl_unit.h"
 
-extern Actor btlUnits[];
-extern s32 btlActingUnit;
 extern void BtlHudDamageNumsUpdate(void);
 extern void BtlHudGaugeUpdate(void);
 extern void BtlHudComboPopupsUpdate(HudCombo *list);
@@ -64,7 +63,7 @@ void BtlHudDmgDraw(void) {
     njTextureFilterMode(1);
     njSetTexture(btlFxTexList);
     njQuadTextureStart(1);
-    (*(s32 (**)(s32, u32))njSetQuadTextureSlot)(0, ~0u);
+    njSetQuadTexture(0, ~0u);
     BtlHudLabelMarksDraw();
     BtlHudMissMarkersDraw();
     BtlHudDamageNumsDraw();
@@ -77,6 +76,6 @@ void BtlHudDmgDraw(void) {
     BtlHudStatChangesDraw();
     njSetTexture(btlMenuTextures);
     BtlHudStatusIconsDraw();
-    (*(s32 (**)(void))njQuadTextureEndSlot)();
-    (*(void (**)(s32))njTextureFilterModeSlot)(0);
+    njQuadTextureEnd();
+    njTextureFilterMode(0);
 }

@@ -5,6 +5,8 @@
 #include "btl_hit.h"
 #include "btl_camera.h"
 #include "btl_tables.h"
+#include "btl_fx.h"
+#include "btl_ip.h"
 
 
 /* keeps a sheet's value between 0 and its limit */
@@ -48,7 +50,6 @@
         }                                                                                                              \
     }
 
-extern s32 btlIpPanelShake[];
 extern s32 btlVictoryVariant;
 extern s32 btlSlowSkip;
 extern s32 btlSlowTimer;
@@ -57,17 +58,12 @@ extern s32 AiPickTarget(Actor *, s32, s32);
 extern void AiEnemyChooseCommand(Actor *, s32);
 extern void BtlFadeStart(s32, u32, u32, s32);
 extern void BtlHudStatusIconShow(Actor *, s32);
-extern void FxTraceStop(s32);
 extern s32 btlUnitCryDelay[];
-extern void FxHitSpawn(s32, s32, NJS_VECTOR *, s32);
-extern void SparkSpawn(s32, NJS_VECTOR *, s32);
-extern void FxAfterimageSnapshot(Actor *, s32, f32, f32, f32);
 extern void DamageGaugeAdd(s32, Actor *);
 extern void BtlHudDamageNumSpawn(s32, NJS_VECTOR *, s32);
 extern f32 btlSpeedStageRates[];
 extern void BtlHudStatChangeShow(Actor *, s32);
 extern s32 btlAreaTargetKind;
-extern void FxStoredDamageMarkBurst(Actor *);
 extern f32 btlPowerStageRates[];
 
 /* Takes health, and when none is left ends the unit's part in the fight. Otherwise
@@ -275,10 +271,6 @@ void BtlUnitApplyDamage(Actor *unit, s32 damage, s32 ipDamage, s32 ipCancel) {
     }
 }
 
-/* matching quirk: RANDOM with its slot read as a number, which orders the read
- * after the stores before it */
-#define RANDOM_AFTER() (((s32 (*)(void))*(s32 *)syRandSlot)() * (1.0f / 32768.0f))
-
 /* Gives the ailments, each by its own rules, or with AIL_CURES ends them; the
  * ones that took. */
 s32 UnitStatusApply(Actor *unit, s32 ailments) {
@@ -325,9 +317,9 @@ s32 UnitStatusApply(Actor *unit, s32 ailments) {
                 unit->halted = 0;
                 unit->delay = 0.0f;
                 if (ailments & AIL_SLEEP) {
-                    sheet->ailmentTimer = (s32)((sheet->ailmentTime * (RANDOM_AFTER() * 0.5f + 0.75f)) * 1.5f);
+                    sheet->ailmentTimer = (s32)((sheet->ailmentTime * (RANDOM() * 0.5f + 0.75f)) * 1.5f);
                 } else {
-                    sheet->ailmentTimer = (s32)(sheet->ailmentTime * (RANDOM_AFTER() * 0.5f + 0.75f));
+                    sheet->ailmentTimer = (s32)(sheet->ailmentTime * (RANDOM() * 0.5f + 0.75f));
                 }
             }
             if (ailments & AIL_CONFUSION) {
@@ -344,7 +336,7 @@ s32 UnitStatusApply(Actor *unit, s32 ailments) {
                 unit->delayScale = 1.0f;
                 unit->halted = 0;
                 unit->delay = 0.0f;
-                sheet->confusionTimer = (s32)((sheet->ailmentTime * (RANDOM_AFTER() * 0.5f + 0.75f)) * 2.0f);
+                sheet->confusionTimer = (s32)((sheet->ailmentTime * (RANDOM() * 0.5f + 0.75f)) * 2.0f);
             }
         }
         BtlHudStatusIconShow(unit, ailments);
@@ -368,7 +360,7 @@ s32 UnitStatusApply(Actor *unit, s32 ailments) {
                 unit->gaugePlace = -64.0f;
                 unit->charge = 1.0f;
                 if (MEMBER(unit)->character == 3) {
-                    btlChar3Gauge.level += RANDOM_AFTER() * 20.0f + 30.0f;
+                    btlChar3Gauge.level += RANDOM() * 20.0f + 30.0f;
                     if (100.0f <= btlChar3Gauge.level) {
                         btlChar3Gauge.chance = 0.25f;
                     }
@@ -995,6 +987,9 @@ void BtlHitCalc(Hit *hit) {
                     damage = gear->resistIce * defence->resist[ELEMENT_ICE];
                     hit->element = ELEMENT_ICE;
                 }
+                /* A member can be the target here too (of one who is confused): then
+                 * this reads another field of its MemberData as a kind. It looks
+                 * unintended, as for items and skills below. */
                 if (gear->antiKind == ENEMY(hit->target)->template.kind) {
                     guard = 0.0f;
                     hit->flags |= HIT_WEAK;
@@ -1045,6 +1040,9 @@ void BtlHitCalc(Hit *hit) {
             } else {
                 hit->flags |= HIT_WEAK;
             }
+            /* This drops the HIT_WEAK just set. It looks unintended: against the
+             * kind it is made for, the item skips the defence but is not shown as
+             * a hit on a weakness. Skills do the same below. */
             hit->flags = use->type;
             switch (use->type) {
             case HIT_WEAPON:

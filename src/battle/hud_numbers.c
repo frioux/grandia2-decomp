@@ -3,9 +3,9 @@
 #include "btl_hud.h"
 #include "slots.h"
 #include "btl_actor.h"
+#include "btl_unit.h"
+#include "btl_draw.h"
 
-extern s32 btlActingUnit;
-extern void UtilWorldToScreen(s32, HudVec *, HudPoint *);
 extern HudSprite btlHudCriticalSprite;
 extern HudSprite btlHudCancelSprite;
 extern HudSprite btlHudCancelResistSprite;
@@ -13,7 +13,6 @@ extern HudSprite btlHudDamageDigitSprites[];
 extern HudSprite btlHudSuffixSpritesByKind[];
 extern HudSprite btlHudMpSuffixSprite;
 extern s32 UtilSplitDigits(s32, s32 *);
-extern void BtlSpriteDraw(HudStyle *, HudSprite *, f32, f32, f32);
 
 inline static f32 Abs(f32 value) {
     return __builtin_fabsf(value);
@@ -159,7 +158,7 @@ void BtlHudDamageNumsDraw(void) {
             x += glyph.scaleX * 15.0f;
         }
         color |= 0xFF;
-        (*((void (**)(u32))njSetQuadTextureColorSlot))(color | 0xFFFF00);
+        njSetQuadTextureColor(color | 0xFFFF00);
         kind = popup->kind & 0xF;
         if (((u32)(kind - 2)) < 2) {
             BtlSpriteDraw(&glyph, &btlHudSuffixSpritesByKind[kind], x - ((glyph.scaleX * 15.0f) * 0.33f),
@@ -197,7 +196,7 @@ void BtlHudDamageNumsDraw(void) {
                     fade &= 0xFFFFFF;
                     fade |= ((s32)(((48.0f - popup->time) * 0.0625f) * 255.0f)) << 24;
                 }
-                (*((void (**)(u32))njSetQuadTextureColorSlot))(fade);
+                njSetQuadTextureColor(fade);
                 glyph.scaleY = 1.0f;
                 glyph.scaleX = 1.0f;
                 top = popup->screen.y;

@@ -4,10 +4,8 @@
 #include "btl_actor.h"
 #include "btl_env.h"
 #include "btl_unit.h"
+#include "slots.h"
 
-#define njDrawTexture3DExStart (*(void (**)(s32))njDrawTexture3DExStartSlot)
-#define njDrawTexture3DExSetData ((void (*)(ShadowVertex *, s32)) * (s32 *)njDrawTexture3DExSetDataSlot)
-#define njDrawTexture3DExEnd (*(void (**)(void))njDrawTexture3DExEndSlot)
 #define SHADOW_HEIGHT 300.0f
 #define SHADOW_AXES(dir)                                                                                               \
     t = dir.y;                                                                                                         \

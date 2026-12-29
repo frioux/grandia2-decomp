@@ -5,13 +5,8 @@
 #include "btl_unit.h"
 #include "slots.h"
 #include "btl_actor.h"
-
-typedef struct {
-    f32 *points;
-    u32 *colours;
-    s32 used;
-    s32 count;
-} Shape;
+#include "btl_sound.h"
+#include "btl_ip.h"
 
 extern Actor btlEnemyUnits[];
 extern s32 btlStartAdvantage;
@@ -20,16 +15,9 @@ extern u8 btlStartPartyAdvantageText[];
 extern u8 btlStartEnemyAdvantageText[];
 extern s32 btlStartTimer;
 extern void MessageShow(u8 *, s32, s32);
-extern void MusicPlayStream(s32);
-extern void IpPanelSetMode(s32, s32, s32);
 extern void TutorialStart(void);
 extern void BtlFadeStart(s32, s32, s32, s32);
-extern void BtlHudSetVisible(s32);
-extern void IpGaugeSetShown(s32);
 extern s32 BtlLoadAsyncStep(void);
-extern void Point2ColAlloc(Shape *, s32);
-extern void BtlDrawTriangle2D(Shape *, f32, s32, s32);
-extern void Point2ColFree(Shape *);
 
 void BtlStartCamDefault(BattleCamera *camera, CameraShot *script);
 void BtlStartCamSurprised(BattleCamera *camera, CameraShot *shot);
@@ -118,32 +106,33 @@ void BtlStartUpdate(void) {
     }
 }
 
+/* Two black bars that open from the middle of the screen. */
 void BtlStartDraw(void) {
-    Shape shape;
-    f32 *xy;
+    BtlPoint2Col bar;
+    NJS_POINT2 *p;
     s32 i;
-    s32 *fade = &btlStartTimer;
+    s32 *time = &btlStartTimer;
 
     if (btlPhase == 1 && btlPhaseStep == 1) {
-        Point2ColAlloc(&shape, 4);
+        Point2ColAlloc(&bar, 4);
         for (i = 0; i < 4; i++) {
-            ((u32 *)*(s32 *)&shape.colours)[i] = 0xFF000000;
+            bar.col[i].color = 0xFF000000;
         }
-        ((u8 *)shape.colours)[3] = ((u8 *)shape.colours)[7] = (u16)((0x80 - *fade) * 0.0078125f * 127.0f) + 0x80;
-        ((u8 *)shape.colours)[11] = ((u8 *)shape.colours)[15] = (s32)((0x80 - *fade) * 0.0078125f * 255.0f);
-        xy = shape.points;
-        xy[0] = xy[4] = 0.0f;
-        xy[2] = xy[6] = 640.0f;
-        xy[1] = xy[3] = 0.0f;
-        xy[5] = xy[7] = (0x80 - *fade) * 0.0078125f * 240.0f;
-        BtlDrawTriangle2D(&shape, -1.27f, 2, 0x62);
-        xy = shape.points;
-        xy[0] = xy[4] = 0.0f;
-        xy[2] = xy[6] = 640.0f;
-        xy[1] = xy[3] = 480.0f;
-        xy[5] = xy[7] = *fade * 240.0f * 0.0078125f + 240.0f;
-        BtlDrawTriangle2D(&shape, -1.27f, 2, 0x62);
-        Point2ColFree(&shape);
+        bar.col[0].argb.a = bar.col[1].argb.a = (u16)((128 - *time) * (1.0f / 128.0f) * 127.0f) + 128;
+        bar.col[2].argb.a = bar.col[3].argb.a = (s32)((128 - *time) * (1.0f / 128.0f) * 255.0f);
+        p = bar.p;
+        p[0].x = p[2].x = 0.0f;
+        p[1].x = p[3].x = 640.0f;
+        p[0].y = p[1].y = 0.0f;
+        p[2].y = p[3].y = (128 - *time) * (1.0f / 128.0f) * 240.0f;
+        BtlDrawTriangle2D(&bar, 2, -1.27f, 0x62);
+        p = bar.p;
+        p[0].x = p[2].x = 0.0f;
+        p[1].x = p[3].x = 640.0f;
+        p[0].y = p[1].y = 480.0f;
+        p[2].y = p[3].y = *time * 240.0f * (1.0f / 128.0f) + 240.0f;
+        BtlDrawTriangle2D(&bar, 2, -1.27f, 0x62);
+        Point2ColFree(&bar);
     }
 }
 

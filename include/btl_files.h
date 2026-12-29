@@ -13,6 +13,7 @@ extern void *PackEntryCopy(void *pack, s32 index);
 extern void *BtlChunkUnpackAlloc(u8 **stream);
 extern void BtlTexListLoadPack(void *pack, void *textures);
 extern void *BattleAlloc(s32 size);
+extern void BattleFree(void *block);
 
 /* what a file is read into while the battle loads */
 extern void *btlWorkBuffer;

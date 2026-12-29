@@ -3,6 +3,11 @@
 #include "btl_actor.h"
 #include "btl_motion.h"
 #include "slots.h"
+#include "btl_tables.h"
+#include "btl_unit.h"
+#include "btl_hit.h"
+#include "btl_fx.h"
+#include "btl_move.h"
 
 typedef struct {
     s32 kind;
@@ -31,29 +36,15 @@ typedef struct {
     f32 z;
 } Vec2;
 
-extern Actor btlUnits[];
-extern ChrParam *btlChrParams;
-extern s32 btlEnemiesLeft;
-extern s32 btlActingUnit;
-extern s32 btlUnitSpAttackBonus[];
-extern s32 gSpecialBattle;
 extern s32 BtlUnitTurnToTarget(Actor *);
 extern s32 BtlUnitAttackReaches(Actor *);
 extern void BtlFindOpenSpots(Vec2 *, s32);
-extern void BtlUnitSetState(Actor *, s32);
-extern void BtlHitResolve(Actor *, Actor *, s32);
-extern void FxAfterimageSnapshot(Actor *, s32, f32, f32, f32);
-extern void BtlUnitMoveClamped(Actor *, f32, f32);
-extern s32 BtlUnitMoveToTarget(Actor *);
-extern s32 BtlUnitMoveDir(Actor *, s32, s32, f32);
-extern void FxFailLabelShow(Actor *, f32);
 extern s32 BtlMotionEventFind(Actor *, s32, s32 *);
-extern s32 SePlay(s32, ActorVec *);
 
 #define ANGLE(x, z) ((s32)((double)atan2f(x, z) * 65536.0 / 6.283184))
 
 static inline f32 Distance(Actor *a, Actor *b) {
-    return ((f32 (*)(f32)) * (s32 *)njSqrtSlot)((a->position.x - b->position.x) * (a->position.x - b->position.x) +
+    return njSqrt((a->position.x - b->position.x) * (a->position.x - b->position.x) +
                                                 (a->position.z - b->position.z) * (a->position.z - b->position.z));
 }
 

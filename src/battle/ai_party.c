@@ -2,14 +2,9 @@
 #include "common.h"
 #include "btl_actor.h"
 #include "slots.h"
+#include "btl_options.h"
 
-#define SLOT(type, address) ((type)*(s32 *)(address))
-#define Random() (SLOT(s32 (*)(void), 0x101970)() * 0.000030517578f)
-
-typedef struct {
-    u8 unk0[0x23];
-    u8 options;
-} Flags;
+#define Random() (syRand() * 0.000030517578f)
 
 /* a skill or spell of gPartyMoves, as the AI reads it (btl_list.h has the
  * window's view) */
@@ -37,7 +32,6 @@ typedef struct {
 } Usable;
 
 
-extern Flags btlSaveStatus;
 extern s32 btlRageTimer[];
 extern void AiTacticScripted(Actor *);
 extern s32 AiPickTarget(Actor *, s32, s32);
@@ -51,7 +45,6 @@ extern void AiTacticHealer(Actor *);
 extern void AiTacticOffense(Actor *);
 extern void AiTacticBasic(Actor *);
 extern Move *gPartyMoves;
-extern Actor btlUnits[];
 extern Actor btlEnemyUnits[];
 extern Choice *btlEggSpells;
 extern f32 btlUnitMpCostRate[];
@@ -78,12 +71,12 @@ void AiPartyChooseCommand(Actor *actor) {
         }
         return;
     }
-    if (!(btlSaveStatus.options & 0x10)) {
+    if (!(btlSaveStatus.ai & AI_ON)) {
         BtlSchedActStart(actor);
         BtlUnitSetState(actor, 0x81);
         return;
     }
-    low = btlSaveStatus.options & 0xF;
+    low = btlSaveStatus.ai & AI_TACTIC;
     if (low == 0) {
         if (actor->sheet.tactics == 0) {
             BtlSchedActStart(actor);
@@ -247,7 +240,7 @@ s32 AiFindMostAiling(void) {
         }
     }
     for (i = 0; i < 4; i++) {
-        score[i] += ((s32 (*)(void)) * (s32 *)syRandSlot)() * 0.000030517578f * 0.5f;
+        score[i] += syRand() * 0.000030517578f * 0.5f;
     }
     best = 2.0f;
     pick = 4;
@@ -579,7 +572,7 @@ s32 AiTryOffenseSpell(Actor *actor, s32 category) {
         }
         for (; i >= 0; i--) {
             s32 ok = AiSelectSpell(actor, ids[i]);
-            f32 score = ok + SLOT(s32 (*)(void), 0x101970)() * 0.000030517578f * 0.5f;
+            f32 score = ok + syRand() * 0.000030517578f * 0.5f;
 
             if (best <= score) {
                 move = actor->command;
@@ -665,7 +658,7 @@ s32 AiUseSupportSpell(Actor *actor, s32 category) {
         if (total <= 0.0f) {
             return 0;
         }
-        total *= ((s32 (*)(void))(*((s32 *)0x101970)))() * 0.000030517578f;
+        total *= syRand() * 0.000030517578f;
         for (i = count; i > 0; i--) {
             total -= weight[i];
             if (total <= 0.0f) {
@@ -748,7 +741,7 @@ s32 AiUseSupportSpell(Actor *actor, s32 category) {
                     chance[*((s32 *)btlUnits[j].data)] = 0.0f;
                 }
             }
-            roll *= ((s32 (*)(void))(*((s32 *)0x101970)))() * 0.000030517578f;
+            roll *= syRand() * 0.000030517578f;
             for (j = 3; j > 0; j--) {
                 roll -= chance[*((s32 *)btlUnits[j].data)];
                 if (roll <= 0.0f) {

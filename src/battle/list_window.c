@@ -3,16 +3,21 @@
 #include "btl_list.h"
 #include "btl_panel.h"
 #include "slots.h"
+#include "btl_options.h"
+#include "btl_actor.h"
+#include "btl_unit.h"
+#include "btl_files.h"
+#include "btl_tables.h"
+#include "btl_hit.h"
 
-#define RELEASE (*(s32(**)(void *))njReleaseTextureSlot)
 #define GIVE_BACK(slot)                                                                                                \
     {                                                                                                                  \
         if (sheet->slot > 0) {                                                                                         \
-            btlSaveStatus.counts[sheet->slot]++;                                                                          \
-            if (btlSaveStatus.counts[sheet->slot] < 0) {                                                                  \
-                btlSaveStatus.counts[sheet->slot] = 0;                                                                    \
-            } else if (btlSaveStatus.counts[sheet->slot] >= 0x64) {                                                       \
-                btlSaveStatus.counts[sheet->slot] = 0x63;                                                                 \
+            btlSaveStatus.itemCount[sheet->slot]++;                                                                          \
+            if (btlSaveStatus.itemCount[sheet->slot] < 0) {                                                                  \
+                btlSaveStatus.itemCount[sheet->slot] = 0;                                                                    \
+            } else if (btlSaveStatus.itemCount[sheet->slot] >= 0x64) {                                                       \
+                btlSaveStatus.itemCount[sheet->slot] = 0x63;                                                                 \
             }                                                                                                          \
         }                                                                                                              \
         sheet->slot = item;                                                                                            \
@@ -47,28 +52,21 @@ typedef struct {
     s32 held;
 } Pad;
 
-extern Actor btlUnits[];
-extern s32 btlUnitHeldItem[];
 extern s8 btlSaveItemCounts[];
 extern u8 btlListMoveTitles[][20];
 extern u8 btlListItemTitles[][20];
 extern u8 btlListMarkText[];
-extern void *BattleAlloc(s32);
 extern void TextRender(u8 *, s32, s32);
 extern s32 TextWidth(u8 *, s32);
-extern s32 gSpecialBattle;
 extern s8 btlItemCounts101[];
 extern s8 btlItemCounts201[];
 extern s8 btlItemCounts301[];
 extern s8 btlItemCounts701[];
-extern f32 btlUnitSpCostRate[];
-extern f32 btlUnitMpCostRate[];
 extern u8 btlListEmptyRowText[];
 extern s32 btlCmdListTextLong;
 extern s32 TextLineFit(u8 *text, s32 length, s32 width);
 extern Pad btlPads;
 extern void BattleFree(void *);
-extern s32 SePlay(s32, s32);
 extern void ActorCalcPartySheet(Actor *, Sheet *, s32);
 
 void ListWindowCount(void);
@@ -135,15 +133,12 @@ void BtlUnitInfoOpen(s32 kind, Actor *actor) {
                 btlSelectMenuMemory.top[k] = 0;
             }
         }
-        /* matching quirk: a loop round the loop */
-        do {
             while (counts->n[btlSelectMenuMemory.page] <= 0) {
                 btlSelectMenuMemory.page++;
                 if (btlSelectMenuMemory.page >= 5) {
                     btlSelectMenuMemory.page = 0;
                 }
             }
-        } while (0);
         panel = &menu->name;
         panel->width = 256.0f;
         panel->height = 80.0f;
@@ -161,32 +156,32 @@ void BtlUnitInfoOpen(s32 kind, Actor *actor) {
         panel->top[0].color = panel->top[1].color = 0xE0000020;
         panel->bottom[0].color = panel->bottom[1].color = 0xA04020A0;
     }
-    pixels = ((u32 * (*)(s32)) * (s32 *)memAllocSlot)(0x4000);
+    pixels = (u32 *)memAlloc(0x4000);
     *pixels = 0;
-    ((void (*)(TexInfo *, u32 *, s32, s32, s32)) * (s32 *)njSetTextureInfoSlot)(&info, pixels, 0x8902, 0x100, 0x20);
+    njSetTextureInfo(&info, pixels, 0x8902, 0x100, 0x20);
     name = menu->names;
     menu->nameList.names = name;
     menu->nameList.count = 2;
     for (n = 2; n > 0; n--, name++) {
-        ((void (*)(TexName *, TexInfo *, s32, s32)) * (s32 *)njSetTextureNameSlot)(name, &info, n + 0x100, 0x40800000);
+        njSetTextureName(name, &info, n + 0x100, 0x40800000);
     }
     name = menu->icons;
     menu->iconList.names = name;
     menu->iconList.count = 4;
     for (n = 4; n > 0; n--, name++) {
-        ((void (*)(TexName *, TexInfo *, s32, s32)) * (s32 *)njSetTextureNameSlot)(name, &info, n + 0x102, 0x40800000);
+        njSetTextureName(name, &info, n + 0x102, 0x40800000);
     }
     name = menu->marks;
     menu->markList.names = name;
     menu->markList.count = 12;
     for (n = 12; n > 0; n--, name++) {
-        ((void (*)(TexName *, TexInfo *, s32, s32)) * (s32 *)njSetTextureNameSlot)(name, &info, n + 0x110, 0x40800000);
+        njSetTextureName(name, &info, n + 0x110, 0x40800000);
     }
-    ((s32 (*)(TexList *)) * (s32 *)njLoadTextureSlot)(&menu->nameList);
-    ((s32 (*)(TexList *)) * (s32 *)njLoadTextureSlot)(&menu->iconList);
-    ((s32 (*)(TexList *)) * (s32 *)njLoadTextureSlot)(&menu->markList);
-    ((void (*)(void *)) * (s32 *)memFreeSlot)(pixels);
-    ((s32 (*)(TexList *)) * (s32 *)njSetTextureSlot)(&menu->nameList);
+    njLoadTexture(&menu->nameList);
+    njLoadTexture(&menu->iconList);
+    njLoadTexture(&menu->markList);
+    memFree(pixels);
+    njSetTexture(&menu->nameList);
     menu->unk14 = 0;
     if (btlSelectMenuMemory.kind == 0) {
         TextRender(btlListItemTitles[btlSelectMenuMemory.page], 0, 20);
@@ -280,7 +275,7 @@ void ListWindowCount(void) {
             }
         }
         move = btlChrSkills[((MemberData *)menu->actor->data)->character].moves;
-        points = (btlSaveStatus.points[0] << 8) + btlSaveStatus.points[1];
+        points = (btlSaveStatus.SAVE_POINTS_HIGH << 8) + btlSaveStatus.SAVE_POINTS_LOW;
         if (gSpecialBattle >= 0x65 && gSpecialBattle < 0x6A) {
             if (gSpecialBattle < 0x68) {
                 move = btlChrSkills[gSpecialBattle - 93].moves;
@@ -402,7 +397,7 @@ void BtlCmdListBuild(void) {
                     if (move->count > 0) {
                         *list++ = move->id;
                         counts[n] = move->count;
-                        if ((s32)((f32 (*)(f32)) * (s32 *)floorfSlot)(
+                        if ((s32)floorf(
                                 gPartyMoves[move->id].cost * btlUnitSpCostRate[menu->actor->index] + 0.001f) >
                                 menu->actor->sheet.sp ||
                             (menu->actor->sheet.status & 0x40)) {
@@ -435,7 +430,7 @@ void BtlCmdListBuild(void) {
                         if (move->count > 0) {
                             *list++ = move->id;
                             menu->flags[n] = move->count;
-                            if ((s32)((f32 (*)(f32)) * (s32 *)floorfSlot)(
+                            if ((s32)floorf(
                                     gPartyMoves[move->id].cost * btlUnitMpCostRate[menu->actor->index] + 0.001f) >
                                     menu->actor->sheet.mp ||
                                 (menu->actor->sheet.status & 0x20) || (menu->actor->options & 0x800)) {
@@ -463,7 +458,7 @@ void BtlCmdListTextRender(void) {
 
     menu->delay = 4;
     menu->bank ^= 1;
-    ((s32 (*)(void *)) * (s32 *)njSetTextureSlot)(&menu->markList);
+    njSetTexture(&menu->markList);
     i = menu->bank * 6;
     list = &menu->items[btlSelectMenuMemory.top[btlSelectMenuMemory.page]];
     end = menu->counts[btlSelectMenuMemory.page] - btlSelectMenuMemory.top[btlSelectMenuMemory.page] <= 5
@@ -482,7 +477,7 @@ void BtlCmdListTextRender(void) {
             }
         }
     }
-    ((s32 (*)(void *)) * (s32 *)njSetTextureSlot)(&menu->iconList);
+    njSetTexture(&menu->iconList);
     if (btlSelectMenuMemory.kind == 0) {
         ItemRecord *item = &gItems[menu->items[btlSelectMenuMemory.cursor[btlSelectMenuMemory.page]]];
         s32 split = TextLineFit(item->help, 40, 240);
@@ -536,9 +531,9 @@ s32 ListWindowUpdate(void) {
     s32 type;
 
     if (menu->state.value == 0xFF) {
-        RELEASE(&menu->nameList);
-        RELEASE(&menu->iconList);
-        RELEASE(&menu->markList);
+        njReleaseTexture(&menu->nameList);
+        njReleaseTexture(&menu->iconList);
+        njReleaseTexture(&menu->markList);
         if (menu->total <= 0) {
             result = -1;
         } else if (btlSelectMenuMemory.kind == 0) {
@@ -548,7 +543,7 @@ s32 ListWindowUpdate(void) {
                 type = ((MemberData *)actor->data)->record;
                 sheet = (Sheet *)&actor->sheet.name;
                 item = menu->items[btlSelectMenuMemory.cursor[btlSelectMenuMemory.page]];
-                btlSaveStatus.counts[item]--;
+                btlSaveStatus.itemCount[item]--;
                 result = 3;
                 switch ((s8)(gItems[item].type - 4)) {
                 case 0:
@@ -574,7 +569,7 @@ s32 ListWindowUpdate(void) {
             } else {
                 result = 2;
                 if (btlSelectMenuMemory.page < 4) {
-                    btlSaveStatus.counts[actor->command]--;
+                    btlSaveStatus.itemCount[actor->command]--;
                     btlUnitHeldItem[menu->actor->index] = menu->actor->command;
                 }
             }

@@ -205,7 +205,7 @@ void TextUploadRect(TextRect *rect) {
     upload.sourceX = upload.x = rect->x;
     upload.sourceY = upload.y = rect->y;
     upload.stride = rect->stride;
-    ((s32 (*)(void *))*(s32 *)njSetTextureSlot)(rect->texture);
+    njSetTexture(rect->texture);
     if (gTextFlags & TEXT_SECOND_PAGE) {
         (*(s32 (**)(s32, u16 *, s32, TextUpload *))njReLoadRectangleTexturePartNumSlot)(rect->page, gTextSecondPage, 0x40000000, &upload);
     } else {

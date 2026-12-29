@@ -59,7 +59,7 @@ s32 SndPlayAt(s32 handle, s32 sound, f32 *position) {
     if (error == 0) {
         return 0;
     }
-    (*(s32 (**)(s32))sdStopSlot)(handle);
+    sdStop(handle);
     if (error == -8) {
         return 0;
     }

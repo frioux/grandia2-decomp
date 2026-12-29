@@ -496,7 +496,7 @@ void ParticleDrawQuads(void) {
         if (emitter->flags & EMITTER_SHADOWS) {
             njColorBlendingMode(1, 6);
             (*(s32(**)(s32)) njSetTextureNumGSlot)(0x31020);
-            (*(void (**)(s32)) njDrawTexture3DExStartSlot)(1);
+            njDrawTexture3DExStart(1);
             for (j = 0; j < emitter->count; j++) {
                 p = &emitter->particles[j];
                 if (p->flags & PARTICLE_ALIVE) {
@@ -546,7 +546,7 @@ void ParticleDrawQuads(void) {
                     (*(void (**)(NJS_TEXTURE_VTX *, s32)) njDrawTexture3DExSetDataSlot)(v - 3, 4);
                 }
             }
-            (*(void (**)(void)) njDrawTexture3DExEndSlot)();
+            njDrawTexture3DExEnd();
         }
     }
     njColorBlendingMode(0, 8);

@@ -73,13 +73,13 @@ void StaffRollDraw(void) {
             if (draw) {
                 setLineSprite(gStaffRollLines[i].x, gStaffRollLines[i].y, gStaffRollLines[i].texture);
                 /* matching quirk: the slots read through an s32 keep the addresses in registers */
-                ((void (*)(s32))(*((s32 *)njControl3DSlot)))(4);
-                ((void (*)(u32, s32))(*((s32 *)njSetConstantAttrSlot)))(0xFFFFFFFFu, 0x100000);
+                njControl3D(4);
+                njSetConstantAttr(0xFFFFFFFFu, 0x100000);
                 gStaffRollColor.a = gStaffRollLines[i].alpha;
                 gStaffRollColor.r = gStaffRollColor.g = gStaffRollColor.b = 1.0f;
                 ((void (*)(StaffRollArgb *))(*((s32 *)njSetConstantMaterialSlot)))(&gStaffRollColor);
                 ((void (*)(NJS_SPRITE *, f32, s32, s32))(*((s32 *)njDrawSprite2DSlot)))(&gStaffRollSprite, 0.0f, 0, 0x22);
-                ((void (*)(s32))(*((s32 *)njControl3DSlot)))(0);
+                njControl3D(0);
             }
         }
     }

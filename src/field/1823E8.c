@@ -290,7 +290,7 @@ void DebugObjectPage(void) {
             }
             offset.z = (offset.y = (offset.x = 0));
 
-            njPushMatrixEx();
+            SLOT_AS_POINTER(njPushMatrixEx)();
             (*((void (**)(Vec3 *)) njTranslateVSlot))(&object->pos);
             (*((void (**)(Angle3 *, s32)) njRotateExSlot))(&object->rot, 0);
 

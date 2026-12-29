@@ -185,7 +185,7 @@ piece of that:
 - `j other` at the end of a function is a tail call: just call `other` last.
 - `lw $v0, 0x100xxx; jalr $v0` in an overlay is a call through the main
   executable's tables (`docs/binaries.md`). `include/slots.h` names every slot:
-  write `njSin(x)`, or `(*(void (**)(s32))njSinSlot)(x)` where the file needs
+  write `njSin(x)`, or `((void (*)(s32))*(s32 *)njSinSlot)(x)` where the file needs
   another type than the header's. `include/btl_slots.h` is the same for the
   battle modules, with the battle's own table. `tools/slots.py` converts files
   written with the addresses; run it after `tools/rename.py`.

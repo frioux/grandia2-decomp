@@ -94,7 +94,7 @@ void BtlUnitCalcModelPoints(Unit0010D8F0 *unit, void *vertices, s32 count) {
     object->ang[1] = *(u16 *)&unit->facing;
     object->scl[1] = unit->scale[1];
     object->scl[2] = unit->scale[2];
-    ((s32 (*)(void))*(s32 *)njPushMatrixExSlot)();
+    njPushMatrixEx();
     njUnitMatrix(0);
     (*(void (**)(f32, s32))njSetCnkMotionSlot)(unit->frame, unit->motion);
     walk.vertices = vertices;
@@ -109,12 +109,12 @@ void ModelCalcNodePoints(Walk0010D9C0 *walk, Node0010D9C0 *node) {
     Vertex0010D9C0 *v;
     Position0010D9C0 pos;
 
-    (*(void (**)(void))njPushMatrixExSlot)();
-    (*(void (**)(s32, Node0010D9C0 *, s32))njCnkMotionTransformXYZSlot)(0, node, 0);
+    njPushMatrixEx();
+    njCnkMotionTransformXYZ(0, node, 0);
     v = &walk->vertices[walk->next];
     while (walk->node == v->index && walk->next < walk->count) {
         pos = *(Position0010D9C0 *)v;
-        (*(void (**)(s32, Position0010D9C0 *, Vertex0010D9C0 *))njCalcPointSlot)(0, &pos, v);
+        njCalcPoint(0, &pos, v);
         v++;
         walk->next++;
     }

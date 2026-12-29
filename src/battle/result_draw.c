@@ -5,8 +5,14 @@
 #include "btl_options.h"
 #include "slots.h"
 #include "btl_list.h"
+#include "btl_hit.h"
+#include "btl_pad.h"
+#include "btl_unit.h"
+#include "btl_sound.h"
+#include "btl_draw.h"
+#include "btl_ip.h"
+#include "btl_drop.h"
 
-extern Actor btlUnits[];
 
 #define ADD_CLAMP(total, amount, max) \
     total += amount; \
@@ -15,11 +21,8 @@ extern Actor btlUnits[];
     } else if (total > max) { \
         total = max; \
     }
-#define Alpha (*(void (**)(u32))njSetQuadTextureColorSlot)
-#define DrawRect (*(void (**)(Rect *, f32))njDrawQuadTextureSlot)
-#define Flush (*(s32(**)(void))njQuadTextureEndSlot)
 #define SCALE 0.641025603f
-#define SetQuad(n, color) ((void (*)(s32, u32)) * (s32 *)njSetQuadTextureSlot)(n, color)
+#define SetQuad(n, color) njSetQuadTexture(n, color)
 
 typedef struct {
     s32 experience;
@@ -56,24 +59,15 @@ typedef struct {
 extern Level *gLevelTables;
 extern void *btlVictoryPropTexList;
 extern u8 btlResultPortraitTexList[];
-extern s32 SePlay(s32, s32);
-extern s32 btlPadPressed;
-extern s32 btlFrameCount;
-extern s32 btlAbortStatus;
 extern char btlResultMoveDropText[];
 extern char btlResultBookDropText[];
 extern char btlResultEndText[];
-extern void BtlHudSetVisible(s32);
 extern void BtlFadeStart(s32, s32, u32, s32);
-extern void SoundSetVolume(s32, s32, s32);
-extern void MusicPlayStream(s32);
 extern void MessageShow(char *, s32, s32);
 extern void MessageClose(void);
 extern u8 btlFxTexList[];
 extern void *btlMenuTexList;
 extern void *btlMenuTextures;
-extern s32 btlDropPurseCount;
-extern s32 btlDropPurses[];
 extern const Uv btlResultDigitUv[];
 extern const Glyph btlHudDamageDigitSprites[];
 extern const Glyph btlResultRewardGlyphs[];
@@ -87,12 +81,32 @@ extern const Glyph btlItemIconGlyph[];
 extern void WindowDraw(Panel *);
 extern void BtlDrawNumber(s32, s32, Rect *, const Uv *, f32);
 extern s32 UtilSplitDigits(s32, s32 *);
-extern void BtlSpriteDraw(Scale *, const Glyph *, f32, f32, f32);
 
 extern void ResultListsDraw(void);
 extern void ResultClearPending(void);
 extern void BtlResultExit(void);
-extern s32 BtlResultCountStep(s32 *left, s32 rate);
+
+/* How much of what is `left` to count out goes in this frame, of a total. */
+s32 BtlResultCountStep(s32 *left, s32 rate) {
+    s32 n = *left;
+    s32 step;
+
+    if (n <= 0) {
+        return 0;
+    }
+    step = rate / 100;
+    if (step >= 10) {
+        step = step / 10 * 10;
+        step++;
+    } else if (step <= 0) {
+        step = 1;
+    }
+    if (step > n) {
+        step = n;
+    }
+    *left = n - step;
+    return step;
+}
 
 void BtlResultExpStep(s32 amount) {
     ResultScreen *screen = btlResult;
@@ -193,19 +207,19 @@ void BtlResultUpdate(void) {
                     win->boxes[2].x = win->titleX = t * 2048.0f + 48.0f;
                 }
             } else {
-                ADD_CLAMP(btlSaveStatus.money, BtlResultCountStep(&win->money, btlReward.money), 9999999);
-                ADD_CLAMP(btlSaveStatus.skill, BtlResultCountStep(&win->skill, btlReward.skill), 99999);
-                ADD_CLAMP(btlSaveStatus.magic, BtlResultCountStep(&win->magic, btlReward.magic), 99999);
+                ADD_CLAMP(btlSaveStatus.gold, BtlResultCountStep(&win->money, btlReward.money), 9999999);
+                ADD_CLAMP(btlSaveStatus.skillPoints, BtlResultCountStep(&win->skill, btlReward.skill), 99999);
+                ADD_CLAMP(btlSaveStatus.magicPoints, BtlResultCountStep(&win->magic, btlReward.magic), 99999);
                 BtlResultExpStep(BtlResultCountStep(&win->experience, btlReward.experience));
                 if (!(btlFrameCount & 3) && (win->money > 0 || win->skill > 0 || win->magic > 0 || win->experience > 0)) {
                     SePlay(0xC, 0);
                 }
                 if (btlPadPressed & 4) {
-                    ADD_CLAMP(btlSaveStatus.money, win->money, 9999999);
+                    ADD_CLAMP(btlSaveStatus.gold, win->money, 9999999);
                     win->money = 0;
-                    ADD_CLAMP(btlSaveStatus.skill, win->skill, 99999);
+                    ADD_CLAMP(btlSaveStatus.skillPoints, win->skill, 99999);
                     win->skill = 0;
-                    ADD_CLAMP(btlSaveStatus.magic, win->magic, 99999);
+                    ADD_CLAMP(btlSaveStatus.magicPoints, win->magic, 99999);
                     win->magic = 0;
                     BtlResultExpStep(win->experience);
                     win->experience = 0;
@@ -356,25 +370,25 @@ void BtlResultDraw(void) {
         rect.y0 = y + 0.0f;
         rect.x1 = rect.x0 + 216.0f;
         rect.y1 = rect.y0 + 24.0f;
-        DrawRect(&rect, SCALE);
+        njDrawQuadTexture(&rect, SCALE);
         SetQuad(9, 0xFFFFFFFF);
         rect.x0 = x + 112.0f;
         rect.y0 = y + 32.0f;
         rect.x1 = rect.x0 + 216.0f;
         rect.y1 = rect.y0 + 24.0f;
-        DrawRect(&rect, SCALE);
+        njDrawQuadTexture(&rect, SCALE);
         SetQuad(10, 0xFFFFFFFF);
         rect.x0 = x + 112.0f;
         rect.y0 = y + 32.0f + 24.0f;
         rect.x1 = rect.x0 + 216.0f;
         rect.y1 = rect.y0 + 24.0f;
-        DrawRect(&rect, SCALE);
+        njDrawQuadTexture(&rect, SCALE);
         SetQuad(11, 0xFFFFFFFF);
         rect.x0 = x + 136.0f;
         rect.y0 = y + 80.0f;
         rect.x1 = rect.x0 + 216.0f;
         rect.y1 = rect.y0 + 24.0f;
-        DrawRect(&rect, SCALE);
+        njDrawQuadTexture(&rect, SCALE);
     }
     {
         f32 x;
@@ -387,14 +401,14 @@ void BtlResultDraw(void) {
             rect.x0 = x + 32.0f;
             rect.x1 = rect.x0 + 216.0f;
             SetQuad(i * 2, 0xFFFFFFFF);
-            DrawRect(&rect, SCALE);
+            njDrawQuadTexture(&rect, SCALE);
             if (btlReward.drops[i * 2 + 1].count == 0) {
                 break;
             }
             rect.x0 = x + 32.0f + 272.0f;
             rect.x1 = rect.x0 + 216.0f;
             SetQuad(i * 2 + 1, 0xFFFFFFFF);
-            DrawRect(&rect, SCALE);
+            njDrawQuadTexture(&rect, SCALE);
             rect.y0 += 32.0f;
             rect.y1 += 32.0f;
         }
@@ -410,32 +424,32 @@ void BtlResultDraw(void) {
         rect.y0 = y + 152.0f;
         rect.x1 = rect.x0 + 216.0f;
         rect.y1 = rect.y0 + 24.0f;
-        DrawRect(&rect, SCALE);
+        njDrawQuadTexture(&rect, SCALE);
         SetQuad(8, 0xFFFFFFFF);
         rect.x0 = x + 4.0f;
         rect.y0 = y + 124.0f;
         rect.x1 = rect.x0 + 216.0f;
         rect.y1 = rect.y0 + 24.0f;
-        DrawRect(&rect, SCALE);
+        njDrawQuadTexture(&rect, SCALE);
     }
     SetQuad(9, 0xFFFFFFFF);
     rect.x0 = 56.0f;
     rect.y0 = w->rowY;
     rect.x1 = rect.x0 + 216.0f;
     rect.y1 = rect.y0 + 24.0f;
-    DrawRect(&rect, SCALE);
+    njDrawQuadTexture(&rect, SCALE);
     SetQuad(10, 0xFFFFFFFF);
     rect.x0 = 56.0f;
     rect.y0 = w->rowY + 28.0f;
     rect.x1 = rect.x0 + 216.0f;
     rect.y1 = rect.y0 + 24.0f;
-    DrawRect(&rect, SCALE);
+    njDrawQuadTexture(&rect, SCALE);
     SetQuad(11, 0xFFFFFFFF);
     rect.x0 = 352.0f;
     rect.y0 = w->rowY;
     rect.x1 = rect.x0 + 216.0f;
     rect.y1 = rect.y0 + 24.0f;
-    DrawRect(&rect, SCALE);
+    njDrawQuadTexture(&rect, SCALE);
 
     njSetTexture(btlFxTexList);
     SetQuad(4, 0xFFFFFFFF);
@@ -477,7 +491,7 @@ void BtlResultDraw(void) {
                 small.x0 = at;
                 small.x1 = at + btlResultDigitUv[24].u0;
                 small.y1 = small.y0 + btlResultDigitUv[24].v0;
-                DrawRect(&small, SCALE);
+                njDrawQuadTexture(&small, SCALE);
                 at += btlResultDigitUv[24].v1;
                 small.x0 = at;
                 BtlDrawNumber(btlReward.drops[i * 2].count, 2, &small, btlResultDigitUv, SCALE);
@@ -494,7 +508,7 @@ void BtlResultDraw(void) {
                 small.x0 = at;
                 small.x1 = at + btlResultDigitUv[24].u0;
                 small.y1 = small.y0 + btlResultDigitUv[24].v0;
-                DrawRect(&small, SCALE);
+                njDrawQuadTexture(&small, SCALE);
                 at += 12.0f;
                 small.x0 = at;
                 BtlDrawNumber(btlReward.drops[i * 2 + 1].count, 2, &small, btlResultDigitUv, SCALE);
@@ -522,13 +536,13 @@ void BtlResultDraw(void) {
     }
     small.x0 = 276.0f;
     small.y0 = w->rowY;
-    BtlDrawNumber(btlSaveStatus.skill, -5, &small, btlResultDigitUv, SCALE);
+    BtlDrawNumber(btlSaveStatus.skillPoints, -5, &small, btlResultDigitUv, SCALE);
     small.x0 = 276.0f;
     small.y0 = w->rowY + 28.0f;
-    BtlDrawNumber(btlSaveStatus.magic, -5, &small, btlResultDigitUv, SCALE);
+    BtlDrawNumber(btlSaveStatus.magicPoints, -5, &small, btlResultDigitUv, SCALE);
     small.x0 = 548.0f;
     small.y0 = w->rowY;
-    BtlDrawNumber(btlSaveStatus.money, -7, &small, btlResultDigitUv, SCALE);
+    BtlDrawNumber(btlSaveStatus.gold, -7, &small, btlResultDigitUv, SCALE);
 
     njSetTexture(btlResultPortraitTexList);
     scale.unkC = 0;
@@ -572,7 +586,7 @@ void BtlResultDraw(void) {
             BtlSpriteDraw(&scale, btlResultLevelGlyphs, x + 104.0f + 4.0f + i * 112.0f, y + 24.0f + 80.0f, 0.64935064f);
             if (w->flash[i] > 0) {
                 if (w->flash[i] < 32) {
-                    Alpha(((s32)(w->flash[i] * 0.03125f * 255.0f) << 24) | 0xFFFFFF);
+                    njSetQuadTextureColor(((s32)(w->flash[i] * 0.03125f * 255.0f) << 24) | 0xFFFFFF);
                 }
                 if (w->flash[i] < 48) {
                     BtlSpriteDraw(&scale, &btlResultLevelGlyphs[1], x + 104.0f + 48.0f + i * 112.0f,
@@ -658,5 +672,5 @@ void BtlResultDraw(void) {
     njSetTexture(btlResultPortraitTexList);
     SetQuad(4, 0xFFFFFFFF);
     BtlSpriteDraw(&scale, btlResultTotalGlyph, w->totalX, 192.0f, SCALE);
-    Flush();
+    njQuadTextureEnd();
 }

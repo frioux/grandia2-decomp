@@ -3,15 +3,12 @@
 #include "btl_hud.h"
 #include "slots.h"
 #include "btl_actor.h"
+#include "btl_unit.h"
+#include "btl_draw.h"
+#include "btl_files.h"
 
-extern s32 btlActingUnit;
 extern void BattleFree(void *block);
 extern HudSprite btlHudStatusIconSprites[];
-extern HudVec *UnitPartPosition(s32, s32);
-extern void UtilWorldToScreen(s32, HudVec *, HudPoint *);
-extern void BtlSpriteDraw(HudStyle *, HudSprite *, f32, f32, f32);
-extern void *BattleAlloc(s32 size);
-extern Actor btlUnits[];
 extern HudSprite btlHudStatChangeSprites[];
 extern HudSprite btlHudStatDownSprite;
 extern HudSprite btlHudStatAmountSprites[];
@@ -57,7 +54,7 @@ void BtlHudStatusIconsDraw(void) {
 
     style.angle = 0;
     style.flags = 0;
-    ((void (*)(s32, u32)) *(s32 *)njSetQuadTextureSlot)(1, 0x80FFFFFF);
+    njSetQuadTexture(1, 0x80FFFFFF);
     for (i = 0; i < 12; i++) {
         HudIcons *status = btlHudStatusIcons[i];
 

@@ -3,6 +3,8 @@
 #include "btl_hud.h"
 #include "slots.h"
 #include "btl_actor.h"
+#include "btl_draw.h"
+#include "btl_unit.h"
 
 /* the sheet of an enemy, as far as this file reads it */
 typedef struct {
@@ -19,11 +21,6 @@ extern HudSprite btlHudDamageLabelSprite;
 extern HudSprite btlHudComboNameGlyphs[];
 extern HudSprite btlEnemyNameSprites[];
 extern s32 UtilSplitDigits(s32, s32 *);
-extern void BtlSpriteDraw(HudStyle *, HudSprite *, f32, f32, f32);
-extern Actor btlUnits[];
-extern s32 gSpecialBattle;
-extern f32 *UnitPartPosition(s32, s32);
-extern void UtilWorldToScreen(s32, f32 *, f32 *);
 
 /* clears every mark and number */
 void BtlHudDmgInit(void) {

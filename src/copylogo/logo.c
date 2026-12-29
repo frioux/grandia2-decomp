@@ -100,7 +100,7 @@ void LogoLoad(void) {
         (*(void (**)(void *, char *, s32, s32))njSetTextureNameSlot)(gLogoTexName, STR_0010AD30, 0, NJD_TEXATTR_GLOBALINDEX);
         break;
     }
-    if ((*(s32 (**)(void *))njLoadTextureSlot)(gLogoTexList) == -1) {
+    if (njLoadTexture(gLogoTexList) == -1) {
         memFree(gLogoTexBuffer);
         IpPanelUpdate();
         syBtExit();

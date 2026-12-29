@@ -76,7 +76,7 @@ void TitleDrawPrompt(void) {
         sprite.sy = 1.0f;
         sprite.p.z = 0;
         /* matching quirk: this slot read through an s32 */
-        ((void (*)(s32)) (*((s32 *) njControl3DSlot)))(4);
+        njControl3D(4);
         njSetConstantAttr(0xFFFFFFFF, 0x100000);
         gPromptAngle += 4;
         if (gPromptAngle % 360 < 180) {

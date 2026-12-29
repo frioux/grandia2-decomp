@@ -16,7 +16,7 @@ typedef struct {
 } StageSetup;
 
 typedef struct {
-    u8 b : 8, g : 8, r : 8, a : 8;
+    u32 b : 8, g : 8, r : 8, a : 8;
 } FogColor;
 
 /* A light's colour, its strength first */
@@ -118,20 +118,21 @@ typedef struct {
     StageArea area;         /* +0xC */
 } StageZone;
 
+#define STAGE_GROUND 0
+#define STAGE_REST 1        /* its first child has the rim, the second the rest */
+
 /* The stage being drawn */
 typedef struct {
     s32 flags;
-    NJS_OBJECT *ground;     /* +0x4 */
-    NJS_OBJECT *root;       /* +0x8: its first child the rim, the second the rest */
-    BtlTexList groundTextures; /* +0xC */
-    BtlTexList textures;    /* +0x14 */
+    NJS_OBJECT *models[2];  /* +0x4: STAGE_GROUND, STAGE_REST */
+    BtlTexList textures[2]; /* +0xC: theirs */
     s32 groundCount;        /* +0x1C */
     StageBox *groundBoxes;
     s32 zoneCount;          /* +0x24 */
     StageZone *zones;
     s32 boxCount;           /* +0x2C */
     StageBox *boxes;
-    BtlTexList models;      /* +0x34: the pictures of archive 8 */
+    BtlTexList loaded;      /* +0x34: the textures from the stage's second file */
 } EnvStage;
 
 extern StageSetup btlStageSetup;
@@ -160,10 +161,14 @@ extern void EnvLightReset(void);
 extern s32 EnvLightAlloc(s32 flags);
 extern void EnvLightFree(s32 index);
 extern void EnvLightSetWhite(void);
+extern void EnvLightSetPosition(s32 index, f32 x, f32 y, f32 z);
+extern void EnvLightSetIntensity(s32 index, f32 level);
+extern void EnvLightSetColor(s32 index, f32 intensity, f32 r, f32 g, f32 b);
+extern void EnvLightSetRange(s32 index, f32 nearRange, f32 farRange);
 extern s32 EnvLightPickNearest(NJS_VECTOR *at, Actor *unit);
-extern s32 EnvLightPickForBox(StageBox *box);
+extern s32 EnvLightPickForBox(StageBox *box, s32 flags);
 extern s32 EnvLightPickForBoxGa(StageBox *box);
-extern s32 EnvLightSelectForZoneGa(StageZone *zone);
+extern s32 EnvLightSelectForZoneGa(StageZone *zone, s32 unused);
 extern void DrawViewSet(s32 mode);
 extern void DrawViewSetBlend(s32 mode, f32 amount);
 extern void BtlLightFadeStart(Actor *unit, s32 flags, s32 frames, f32 floor);

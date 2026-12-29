@@ -2,9 +2,9 @@
 #include "common.h"
 #include "btl_actor.h"
 #include "slots.h"
+#include "btl_tables.h"
 
 #define Random() (syRand() * (1.0f / 32768.0f))
-#define SLOT(type, address) ((type)*(s32 *)(address))
 
 typedef struct {
     Actor *self;
@@ -19,8 +19,6 @@ typedef struct {
     s32 second;
 } Choice;
 
-extern Actor btlUnits[];
-extern f32 btlUnitTargetDraw[];
 extern Actor btlEnemyUnits[];
 
 void AiPickNearestTwo(Pick *pick, s32 from, s32 to);
@@ -392,7 +390,7 @@ void AiPickByStat(Choice *choice, s32 i, s32 end, s32 flags) {
         if (unit->life >= 0x40) {
             f32 value = *(s32 *)((u8 *)unit + 0x124 + offset);
 
-            value += SLOT(s32 (*)(void), 0x101970)() * 0.000030517578f * 0.5f;
+            value += syRand() * 0.000030517578f * 0.5f;
             if (!ascending ? value < best[0] : best[0] < value) {
                 best[1] = best[0];
                 best[0] = value;
@@ -460,7 +458,7 @@ void AiPickByParam(Choice *choice, s32 i, s32 end, s32 flags) {
         if (unit->life >= 0x40) {
             f32 value = *(s32 *)((u8 *)unit + 0x124 + offset);
 
-            value += SLOT(s32 (*)(void), 0x101970)() * 0.000030517578f * 0.5f;
+            value += syRand() * 0.000030517578f * 0.5f;
             if (!ascending ? value < best[0] : best[0] < value) {
                 best[1] = best[0];
                 best[0] = value;

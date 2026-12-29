@@ -1,163 +1,63 @@
-/* The battle's small tools: sort and key lists, colour conversion, segment intersection. */
+/* The battle's small tools: lists of points for Ninja's drawing functions,
+ * colours, and lines and circles on the ground. */
 #pragma oldas
 #include "common.h"
-#include "battle.h"
 #include "slots.h"
-#include "btl_actor.h"
+#include "btl_draw.h"
+#include "btl_util.h"
 
-#define NORMALIZE (*(void (**)(f32 *))njUnitVectorSlot)
-
-typedef struct {
-    s32 unk0[3];
-} Item10AE68;
-
-typedef struct {
-    Item10AE68 *items;
-    void **order;
-    s32 used;
-    s32 count;
-} List10AE68;
-
-typedef struct {
-    void *items;
-    void *order;
-} List0010AED8;
-
-typedef struct {
-    void *items;
-    void *order;
-} List0010AF88;
-
-typedef struct {
-    s32 unk0[3];
-} Item10AFD0;
-
-typedef struct {
-    Item10AFD0 *items;
-    void **keys;
-    void **order;
-    s32 count;
-} List10AFD0;
-
-typedef struct {
-    void *items;
-    void *keys;
-    void *order;
-} List0010B058;
-
-typedef struct {
-    s32 unk0[2];
-} Item10B0B0;
-
-typedef struct {
-    Item10B0B0 *items;
-    void **keys;
-    void **order;
-    s32 count;
-} List10B0B0;
-
-typedef struct {
-    void *items;
-    void *keys;
-    void *order;
-} List0010B130;
-
-typedef union {
-    u32 value;
-    struct {
-        u32 b : 8;
-        u32 g : 8;
-        u32 r : 8;
-        u32 a : 8;
-    } part;
-} Colour0010B188;
-
-typedef struct BtlSeg {
-    f32 x0, z0;
-    f32 x1, z1;
-} BtlSeg;
-
-typedef struct {
-    f32 x, y;
-} Point0010B770;
-
-typedef struct {
-    f32 x, y, radius;
-} Circle0010B770;
-
-typedef struct {
-    f32 x0, y0, x1, y1;
-} Segment0010B770;
-
-typedef struct {
-    Point0010B770 a, b;
-} Pair0010B770;
-
-extern f32 func_0010AF00(f32);
-
-/* Makes room for `count` items and their drawing order. */
-void Point3ColAlloc(List10AE68 *list, s32 count) {
-    s32 order;
-
-    list->items = (Item10AE68 *)memAlloc(count * sizeof(Item10AE68));
-    order = memAlloc(count * 4);
-    list->count = count;
-    list->order = (void **)order;
-    list->used = 0;
+void Point3ColAlloc(NJS_POINT3COL *list, s32 num) {
+    list->p = (NJS_VECTOR *)memAlloc(num * sizeof(NJS_VECTOR));
+    list->col = (NJS_COLOR *)memAlloc(num * sizeof(NJS_COLOR));
+    list->tex = NULL;
+    list->num = num;
 }
 
-void Point3ColFree(List0010AED8 *list) {
-    memFree(list->items);
-    memFree(list->order);
-    NO_TAIL_CALL();
+void Point3ColFree(NJS_POINT3COL *list) {
+    memFree(list->p);
+    memFree(list->col);
 }
 
-void Point2ColAlloc(void *arg0, s32 arg1) {
-    s32 temp_v0;
-
-    (*(s32 *)((u8 *)(arg0) + 0)) = memAlloc(arg1 * 8);
-    temp_v0 = memAlloc(arg1 * 4);
-    (*(s32 *)((u8 *)(arg0) + 0xC)) = arg1;
-    (*(s32 *)((u8 *)(arg0) + 4)) = temp_v0;
-    (*(s32 *)((u8 *)(arg0) + 8)) = 0;
+void Point2ColAlloc(BtlPoint2Col *list, s32 num) {
+    list->p = (NJS_POINT2 *)memAlloc(num * sizeof(NJS_POINT2));
+    list->col = (NJS_COLOR *)memAlloc(num * sizeof(NJS_COLOR));
+    list->num = num;
+    list->tex = NULL;
 }
 
-void Point2ColFree(List0010AF88 *list) {
-    memFree(list->items);
-    memFree(list->order);
-    NO_TAIL_CALL();
+void Point2ColFree(BtlPoint2Col *list) {
+    memFree(list->p);
+    memFree(list->col);
 }
 
-void Point3ColTexAlloc(List10AFD0 *list, s32 count) {
-    list->items = mAlloc(count * sizeof(Item10AFD0));
-    list->keys = mAlloc(count * 4);
-    list->order = mAlloc(count * 4);
-    list->count = count;
+void Point3ColTexAlloc(NJS_POINT3COL *list, s32 num) {
+    list->p = (NJS_VECTOR *)memAlloc(num * sizeof(NJS_VECTOR));
+    list->col = (NJS_COLOR *)memAlloc(num * sizeof(NJS_COLOR));
+    list->tex = (NJS_COLOR *)memAlloc(num * sizeof(NJS_COLOR));
+    list->num = num;
 }
 
-void Point3ColTexFree(List0010B058 *list) {
-    memFree(list->items);
-    memFree(list->keys);
-    memFree(list->order);
-    NO_TAIL_CALL();
+void Point3ColTexFree(NJS_POINT3COL *list) {
+    memFree(list->p);
+    memFree(list->col);
+    memFree(list->tex);
 }
 
-void Point2ColTexAlloc(List10B0B0 *list, s32 count) {
-    list->items = mAlloc(count * sizeof(Item10B0B0));
-    list->keys = mAlloc(count * 4);
-    list->order = mAlloc(count * 4);
-    list->count = count;
+void Point2ColTexAlloc(BtlPoint2Col *list, s32 num) {
+    list->p = (NJS_POINT2 *)memAlloc(num * sizeof(NJS_POINT2));
+    list->col = (NJS_COLOR *)memAlloc(num * sizeof(NJS_COLOR));
+    list->tex = (NJS_COLOR *)memAlloc(num * sizeof(NJS_COLOR));
+    list->num = num;
 }
 
-void Point2ColTexFree(List0010B130 *list) {
-    memFree(list->items);
-    memFree(list->keys);
-    memFree(list->order);
-    NO_TAIL_CALL();
+void Point2ColTexFree(BtlPoint2Col *list) {
+    memFree(list->p);
+    memFree(list->col);
+    memFree(list->tex);
 }
 
 u32 UtilHsvToRgb(s32 hue, f32 saturation, f32 value) {
-    Colour0010B188 colour;
+    NJS_COLOR color;
     f32 angle;
     f32 part;
     f32 p;
@@ -186,45 +86,44 @@ u32 UtilHsvToRgb(s32 hue, f32 saturation, f32 value) {
     t = value * (1.0f - saturation * (1.0f - part));
     switch (sector) {
     case 0:
-        colour.part.r = (s32)(value * 255.0f);
-        colour.part.g = (s32)(t * 255.0f);
-        colour.part.b = (s32)(p * 255.0f);
+        color.argb.r = (s32)(value * 255.0f);
+        color.argb.g = (s32)(t * 255.0f);
+        color.argb.b = (s32)(p * 255.0f);
         break;
     case 1:
-        colour.part.r = (s32)(q * 255.0f);
-        colour.part.g = (s32)(value * 255.0f);
-        colour.part.b = (s32)(p * 255.0f);
+        color.argb.r = (s32)(q * 255.0f);
+        color.argb.g = (s32)(value * 255.0f);
+        color.argb.b = (s32)(p * 255.0f);
         break;
     case 2:
-        colour.part.r = (s32)(p * 255.0f);
-        colour.part.g = (s32)(value * 255.0f);
-        colour.part.b = (s32)(t * 255.0f);
+        color.argb.r = (s32)(p * 255.0f);
+        color.argb.g = (s32)(value * 255.0f);
+        color.argb.b = (s32)(t * 255.0f);
         break;
     case 3:
-        colour.part.r = (s32)(p * 255.0f);
-        colour.part.g = (s32)(q * 255.0f);
-        colour.part.b = (s32)(value * 255.0f);
+        color.argb.r = (s32)(p * 255.0f);
+        color.argb.g = (s32)(q * 255.0f);
+        color.argb.b = (s32)(value * 255.0f);
         break;
     case 4:
-        colour.part.r = (s32)(t * 255.0f);
-        colour.part.g = (s32)(p * 255.0f);
-        colour.part.b = (s32)(value * 255.0f);
+        color.argb.r = (s32)(t * 255.0f);
+        color.argb.g = (s32)(p * 255.0f);
+        color.argb.b = (s32)(value * 255.0f);
         break;
     case 5:
-        colour.part.r = (s32)(value * 255.0f);
-        colour.part.g = (s32)(p * 255.0f);
-        colour.part.b = (s32)(q * 255.0f);
+        color.argb.r = (s32)(value * 255.0f);
+        color.argb.g = (s32)(p * 255.0f);
+        color.argb.b = (s32)(q * 255.0f);
         break;
     }
-    colour.part.a = 0xFF;
-    return colour.value;
+    color.argb.a = 0xFF;
+    return color.color;
 }
 
-/* Splits a colour into hue (an angle, 0x10000 a turn), saturation and value. */
-void UtilRgbToHsv(u32 colour, s32 *hue, f32 *saturation, f32 *value) {
-    s32 r = colour & 0xFF;
-    u32 g = (colour >> 8) & 0xFF;
-    u32 b = (colour >> 16) & 0xFF;
+void UtilRgbToHsv(u32 color, s32 *hue, f32 *saturation, f32 *value) {
+    s32 r = color & 0xFF;
+    u32 g = (color >> 8) & 0xFF;
+    u32 b = (color >> 16) & 0xFF;
     s32 high;
     s32 low;
     s32 delta;
@@ -259,7 +158,7 @@ void UtilRgbToHsv(u32 colour, s32 *hue, f32 *saturation, f32 *value) {
     *hue = (s32)(h * 10922.6669921875f) & 0xFFFF;
 }
 
-s32 BtlSegIntersect(f32 *out, BtlSeg *a, BtlSeg *b) {
+s32 BtlSegIntersect(GroundPoint *out, GroundLine *a, GroundLine *b) {
     f32 ax0, ay0, ax1, ay1, bx0, by0, bx1, by1;
     f32 dxa, dya, dxb, dyb;
     f32 ma, mb, ca, cb;
@@ -307,18 +206,17 @@ s32 BtlSegIntersect(f32 *out, BtlSeg *a, BtlSeg *b) {
         (b->z0 < y && b->z1 < y) || (y < b->z0 && y < b->z1)) {
         return 0;
     }
-    if (out != ((void *)0)) {
-        out[0] = x;
-        out[1] = y;
+    if (out != NULL) {
+        out->x = x;
+        out->z = y;
     }
     return 1;
 }
 
-/* Where a segment's line crosses a circle; bits say which crossings are on the segment. */
-s32 BtlCircleSegIntersect(Point0010B770 *out, Circle0010B770 *circle, Segment0010B770 *seg) {
-    Point0010B770 end[2];
-    f32 normal[3];
-    Point0010B770 cross[2];
+s32 BtlCircleSegIntersect(GroundCrossing *out, GroundCircle *circle, GroundLine *line) {
+    GroundPoint end[2];         /* also a vector, with end[1].x for its z */
+    NJS_VECTOR normal;
+    GroundCrossing cross;
     f32 x, y;
     f32 dx, dy, ex, ey;
     f32 m1, m2, c1, c2;
@@ -326,63 +224,63 @@ s32 BtlCircleSegIntersect(Point0010B770 *out, Circle0010B770 *circle, Segment001
     f32 half;
     s32 hit;
 
-    normal[0] = seg->y0 - seg->y1;
-    normal[1] = seg->x1 - seg->x0;
-    normal[2] = 0.0f;
-    NORMALIZE(normal);
-    end[0].x = circle->x + normal[0] * circle->radius;
-    end[0].y = circle->y + normal[1] * circle->radius;
-    end[1].x = circle->x - normal[0] * circle->radius;
-    end[1].y = circle->y - normal[1] * circle->radius;
-    dy = seg->y1 - seg->y0;
-    dx = seg->x1 - seg->x0;
+    normal.x = line->z0 - line->z1;
+    normal.y = line->x1 - line->x0;
+    normal.z = 0.0f;
+    njUnitVector(&normal);
+    end[0].x = circle->x + normal.x * circle->radius;
+    end[0].z = circle->z + normal.y * circle->radius;
+    end[1].x = circle->x - normal.x * circle->radius;
+    end[1].z = circle->z - normal.y * circle->radius;
+    dy = line->z1 - line->z0;
+    dx = line->x1 - line->x0;
     ex = end[1].x - end[0].x;
-    ey = end[1].y - end[0].y;
+    ey = end[1].z - end[0].z;
     m1 = dy / dx;
     m2 = ey / ex;
-    c2 = end[0].y - m2 * end[0].x;
-    c1 = seg->y0 - m1 * seg->x0;
+    c2 = end[0].z - m2 * end[0].x;
+    c1 = line->z0 - m1 * line->x0;
     if (dx == 0.0f || ey == 0.0f) {
-        x = seg->x0;
-        y = end[0].y;
+        x = line->x0;
+        y = end[0].z;
     } else if (ex == 0.0f || dy == 0.0f) {
         x = end[0].x;
-        y = seg->y0;
+        y = line->z0;
     } else {
         x = (c2 - c1) / (m1 - m2);
         y = m1 * x + c1;
     }
-    d = njSqrt((x - circle->x) * (x - circle->x) + (y - circle->y) * (y - circle->y));
+    d = njSqrt((x - circle->x) * (x - circle->x) + (y - circle->z) * (y - circle->z));
     hit = 0;
     if (circle->radius < d) {
         return 0;
     }
     half = njSqrt(circle->radius * circle->radius - d * d);
-    end[0].x = seg->x1 - seg->x0;
-    end[0].y = seg->y1 - seg->y0;
+    end[0].x = line->x1 - line->x0;
+    end[0].z = line->z1 - line->z0;
     end[1].x = 0.0f;
-    NORMALIZE(&end[0].x);
-    cross[0].x = x + end[0].x * half;
-    cross[0].y = y + end[0].y * half;
-    cross[1].x = x - end[0].x * half;
-    cross[1].y = y - end[0].y * half;
-    if (seg->x1 - seg->x0 == 0.0f) {
-        if ((seg->y0 <= cross[0].y && cross[0].y <= seg->y1) || (cross[0].y <= seg->y0 && seg->y1 <= cross[0].y)) {
+    njUnitVector(end);
+    cross.far.x = x + end[0].x * half;
+    cross.far.z = y + end[0].z * half;
+    cross.near.x = x - end[0].x * half;
+    cross.near.z = y - end[0].z * half;
+    if (line->x1 - line->x0 == 0.0f) {
+        if ((line->z0 <= cross.far.z && cross.far.z <= line->z1) || (cross.far.z <= line->z0 && line->z1 <= cross.far.z)) {
             hit = 1;
         }
-        if ((seg->y0 <= cross[1].y && cross[1].y <= seg->y1) || (cross[1].y <= seg->y0 && seg->y1 <= cross[1].y)) {
+        if ((line->z0 <= cross.near.z && cross.near.z <= line->z1) || (cross.near.z <= line->z0 && line->z1 <= cross.near.z)) {
             hit ^= 2;
         }
     } else {
-        if ((seg->x0 <= cross[0].x && cross[0].x <= seg->x1) || (cross[0].x <= seg->x0 && seg->x1 <= cross[0].x)) {
+        if ((line->x0 <= cross.far.x && cross.far.x <= line->x1) || (cross.far.x <= line->x0 && line->x1 <= cross.far.x)) {
             hit = 1;
         }
-        if ((seg->x0 <= cross[1].x && cross[1].x <= seg->x1) || (cross[1].x <= seg->x0 && seg->x1 <= cross[1].x)) {
+        if ((line->x0 <= cross.near.x && cross.near.x <= line->x1) || (cross.near.x <= line->x0 && line->x1 <= cross.near.x)) {
             hit ^= 2;
         }
     }
     if (out != NULL) {
-        *(Pair0010B770 *)out = *(Pair0010B770 *)cross;
+        *out = cross;
     }
     return hit;
 }

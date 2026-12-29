@@ -1,50 +1,12 @@
 /* The battle's font: loading it, decoding glyphs and rendering text into textures. */
 #include "common.h"
 #include "slots.h"
+#include "btl_unit.h"
+#include "btl_files.h"
+#include "btl_handoff.h"
+#include "btl_text.h"
 
-#define ALLOC (*(void *(**)(s32))memAllocSlot)
 #define BIT(out, bits) *out++ = (bits & 0x80) ? 0xFF : 0
-
-typedef struct {
-    u8 pad0[0x210];
-    s32 unk210;
-} Unk00161804;
-
-/* The columns a narrow character uses of its 24. */
-typedef struct {
-    u8 left;
-    u8 width;
-} GlyphSpan;
-
-typedef struct {
-    s32 width;
-    s32 height;
-    s32 unk8;
-    s32 unkC;
-    s32 unk10;
-    s32 unk14;
-    s32 stride;
-} Rect00116878;
-
-typedef struct {
-    s32 width;
-    s32 height;
-    s32 unk8;
-    s32 unkC;
-    s32 unk10;
-    s32 unk14;
-    s32 unk18;
-} Surface00117270;
-
-extern s32 btlStartMode;
-extern Unk00161804 *btlHandoff;
-extern s32 ArchiveRead(s32, s32, s32);
-extern u8 *btlFontData;
-extern GlyphSpan *btlFontSpans;
-extern s32 TextWidth(u8 *, s32);
-extern void UtilFillWords(void *, s32, s32);
-
-s32 TextGlyphDecode(u16 code, u8 *out);
 
 void TextFontLoad(void) {
     if (btlStartMode == 0) {
@@ -53,7 +15,7 @@ void TextFontLoad(void) {
             return;
         }
     } else {
-        btlFontData = btlHandoff->unk210;
+        btlFontData = btlHandoff->font;
     }
     btlFontSpans = (GlyphSpan *)ArchiveRead(2, 4, 0);
 }
@@ -103,7 +65,7 @@ void TextGlyphBlitWithShadow(u8 *glyph, u16 *image, s32 offset, s32 width, f32 s
 /* Draws a line of text into a texture. The low byte of flags is the length;
  * 0x100 keeps it left aligned, 0x200 makes it wide and 0x400 shadowed. */
 void TextRender(u8 *text, void *texture, s32 flags) {
-    Rect00116878 rect;
+    TextureRect rect;
     u8 *image;
     u8 *glyph;
     s32 wide;
@@ -112,15 +74,15 @@ void TextRender(u8 *text, void *texture, s32 flags) {
     s32 x;
     s32 width;
 
-    wide = flags & 0x200;
+    wide = flags & TEXT_WIDE;
     if (wide) {
-        image = ALLOC(0x8000);
+        image = (void *)memAlloc(0x8000);
         UtilFillWords(image, 0x2000, 0);
     } else {
-        image = ALLOC(0x4000);
+        image = (void *)memAlloc(0x4000);
         UtilFillWords(image, 0x1000, 0);
     }
-    glyph = ALLOC(0x240);
+    glyph = (void *)memAlloc(0x240);
     length = flags & 0xFF;
     x = 0;
     count = length;
@@ -128,7 +90,7 @@ void TextRender(u8 *text, void *texture, s32 flags) {
         length--;
         text++;
     }
-    if (!(flags & 0x100)) {
+    if (!(flags & TEXT_LEFT)) {
         x = count * 12 - TextWidth(text, length);
     }
     for (; length > 0; length--, text++) {
@@ -138,7 +100,7 @@ void TextRender(u8 *text, void *texture, s32 flags) {
                 length--;
                 text++;
                 TextGlyphDecode(width, glyph);
-                if (flags & 0x400) {
+                if (flags & TEXT_PLAIN) {
                     TextGlyphBlitPlain(glyph, image, x, 0x18, wide ? 512.0f : 256.0f);
                 } else {
                     TextGlyphBlitWithShadow(glyph, image, x, 0x18, wide ? 512.0f : 256.0f);
@@ -146,7 +108,7 @@ void TextRender(u8 *text, void *texture, s32 flags) {
                 x += 0x18;
             } else {
                 width = TextGlyphDecode(*text, glyph);
-                if (flags & 0x400) {
+                if (flags & TEXT_PLAIN) {
                     TextGlyphBlitPlain(glyph, image, x, width, wide ? 512.0f : 256.0f);
                 } else {
                     TextGlyphBlitWithShadow(glyph, image, x, width, wide ? 512.0f : 256.0f);
@@ -166,7 +128,7 @@ void TextRender(u8 *text, void *texture, s32 flags) {
     rect.unkC = 0;
     rect.unk10 = 0;
     rect.unk14 = 0;
-    ((void (*)(void *, void *, s32, Rect00116878 *)) *(s32 *)njReLoadRectangleTexturePartNumSlot)(texture, image, 0x40000000, &rect);
+    njReLoadRectangleTexturePartNum(texture, image, 0x40000000, &rect);
     memFree(image);
 }
 
@@ -314,14 +276,14 @@ s32 TextGlyphTextureLoad(u16 text, void *tex, s32 width) {
     void *buffer;
     s32 len;
     s32 size;
-    Surface00117270 surface;
-    image = (*(void *(**)(s32))memAllocSlot)(0x800);
+    TextureRect surface;
+    image = (void *)memAlloc(0x800);
     UtilFillWords(image, 0x200, 0);
-    buffer = (*(void *(**)(s32))memAllocSlot)(0x240);
+    buffer = (void *)memAlloc(0x240);
     len = TextGlyphDecode(text, buffer);
     TextGlyphBlitPlain(buffer, image, 0, len, 32.0f);
     size = len + 1;
-    (*(s32 (**)(void *))memFreeSlot)(buffer);
+    memFree(buffer);
     surface.height = 0x20;
     surface.width = size;
     if (width & 1) {
@@ -332,9 +294,9 @@ s32 TextGlyphTextureLoad(u16 text, void *tex, s32 width) {
         surface.unk10 = 0;
     }
     surface.unkC = 0;
-    surface.unk18 = 0x20;
+    surface.stride = 0x20;
     surface.unk14 = 0;
-    ((s32 (*)(void *, void *, s32, Surface00117270 *)) *(s32 *)njReLoadRectangleTexturePartNumSlot)(tex, image, 0x40000000, &surface);
+    njReLoadRectangleTexturePartNum(tex, image, 0x40000000, &surface);
     memFree(image);
     return size;
 }

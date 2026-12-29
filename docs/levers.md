@@ -644,6 +644,7 @@ the first group before anything else.
 | --- | --- |
 | a parked file only comes near with `#pragma nosched` | doubt the pragma first. Three of three that had it were ordinary files with a wrong type: a colour written as `u32` where it is a union, a slot's pointer read as the wrong type (`FxHitSpawn`, `FxTraceStripAlloc`, `func_00117270`) |
 | stores of `s32` fields that will not move past a call through a slot | the slot is read as an `s32`, `((s32 (*)(void))*(s32 *)syRandSlot)()`: its load then depends on the stores before it (`FxHitSpawn`) |
+| the same call matches in one function and is a few registers off in the next | the slot's macro in `slots.h`: whether it returns `s32` or nothing decides `v0` or `v1` for the `jalr`. Try both over every file before writing a local cast (`njPopMatrixEx` returns `s32`; `njRotateY` and `njCnkMotionTransformXYZ` nothing) |
 | one call through a slot has its pointer in `v1`, those around it in `v0` | that call alone is `void`, the ones around it return `s32` (`func_0010E3F0`) |
 | the same, for a function's last call, and no tail call | the function is declared `s32` and has no `return`: its last statement is the `void` call (`DebugEncountPage`) |
 | the high halves of two globals exchanged at the end of a function | the order of the two stores in the source, not only the names. gcse hashes names, but `asm("name")` on a declaration also changes the order, which avoids a new name (`BtlAreaTargetMask`) |

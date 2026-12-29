@@ -1,8 +1,8 @@
 /* The battle's own memory pool. */
 #include "common.h"
 #include "slots.h"
+#include "btl_options.h"
 
-#define PRINT (*(void (**)(s32, const char *))njPrintSlot)
 
 typedef struct {
     s32 index;
@@ -12,7 +12,6 @@ typedef struct {
 extern void *btlPoolBlocks[];
 extern s32 btlPoolFirstFree;
 extern s32 D_0016C32C;
-extern u8 btlSaveStatus[];
 extern char dbgBattleFreeTitleText[];
 
 void BattlePoolInit(void) {
@@ -33,7 +32,7 @@ void BattlePoolFreeAll(void) {
         void *block = *slot++;
 
         if (block != 0) {
-            (*(s32 (**)(void *))memFreeSlot)(block);
+            memFree(block);
         }
     }
 }
@@ -47,13 +46,13 @@ void *BattleAlloc(s32 size) {
     s32 entry;
     s32 i;
 
-    btlPoolBlocks[btlPoolFirstFree] = ((void *(*)(s32))*(s32 *)memAllocSlot)(size + 0x20);
+    btlPoolBlocks[btlPoolFirstFree] = (void *)memAlloc(size + 0x20);
     if (btlPoolBlocks[btlPoolFirstFree] == NULL) {
         for (;;) {
-            if (btlSaveStatus[0x53D] & 0x40) {
-                ((void (*)(s32, char *))*(s32 *)njPrintSlot)(0x10007, STR_00166468);
+            if (btlSaveStatus.SAVE_DEBUG & SAVE_DEBUG_ALLOWED) {
+                njPrint(0x10007, STR_00166468);
             }
-            ((void (*)(void))*(s32 *)njWaitVSyncSlot)();
+            njWaitVSync();
         }
     }
     entry = btlPoolFirstFree;
@@ -66,10 +65,10 @@ void *BattleAlloc(s32 size) {
     }
     if (i >= 0x200) {
         for (;;) {
-            if (btlSaveStatus[0x53D] & 0x40) {
-                ((void (*)(s32, char *))*(s32 *)njPrintSlot)(0x10007, STR_00166480);
+            if (btlSaveStatus.SAVE_DEBUG & SAVE_DEBUG_ALLOWED) {
+                njPrint(0x10007, STR_00166480);
             }
-            ((void (*)(void))*(s32 *)njWaitVSyncSlot)();
+            njWaitVSync();
         }
     }
     btlPoolFirstFree = i;
@@ -86,8 +85,8 @@ void BattleFree(void *data) {
         index = block->index;
         if (block != btlPoolBlocks[index]) {
             while (1) {
-                if (btlSaveStatus[0x53D] & 0x40) {
-                    PRINT(0x10007, dbgBattleFreeTitleText);
+                if (btlSaveStatus.SAVE_DEBUG & SAVE_DEBUG_ALLOWED) {
+                    njPrint(0x10007, dbgBattleFreeTitleText);
                 }
                 njWaitVSync();
             }

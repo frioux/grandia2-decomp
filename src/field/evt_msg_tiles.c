@@ -319,7 +319,7 @@ void MsgTileGridDraw(void) {
     s32 n;
     s32 k;
 
-    (*(void (**)(s32))njTextureFilterModeSlot)(0);
+    njTextureFilterMode(0);
     njColorBlendingMode(0, 8);
     njColorBlendingMode(1, 6);
     sprite.tlist = &gMsgTexList;

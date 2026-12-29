@@ -3,38 +3,22 @@
 #include "slots.h"
 #include "btl_hit.h"
 #include "btl_tables.h"
+#include "btl_files.h"
+#include "btl_fx.h"
+#include "btl_env.h"
 
-/* a point of a weapon that leaves a trace: in which node, and where in it */
-typedef struct {
-    NJS_VECTOR offset;
-    s32 node;
-} TracePoint;
 
 extern s32 btlFormationOverride;
 extern s32 btlStartAdvantage;
-extern u8 *PackEntry(void *pack, s32 index);
-extern void *BtlChunkUnpackAlloc(u8 **stream);
 extern void BtlPlaceUnits(void *formation);
-extern void BattleFree(void *);
 extern s32 btlUnitCryDelay[];
-extern void FxTraceStop(s32);
 extern void BtlHudReleaseHeld(void);
 extern void MessageClose(void);
-extern void PtclBtlDustSpawn(s32, s32, f32, f32);
-extern void FxTraceStart(Actor *, s32, TracePoint *, s32, s32);
-extern void FxTraceSetColorKind(s32, s32, s32);
-extern void FxTraceSetPoint(s32, TracePoint *);
 extern f32 btlStunStageRates[];
 extern f32 btlSpeedStageRates[];
 extern void (*btlUnitCallbacks[])(Actor *);
 extern void BtlHudStatChangeShow(Actor *unit);
 extern void BtlHudDamageNumSpawn(s32, void *, s32);
-extern void FxAfterimageUpdate(Actor *);
-extern void FxUnitUpdate(Actor *);
-extern void FxUnitDraw(Actor *);
-extern s32 EnvLightPickNearest(NJS_VECTOR *, Actor *);
-extern void FxAfterimageDraw(Actor *);
-extern void DrawViewSet(s32);
 extern void BtlStartUpdate(void);
 extern void BtlStartDraw(void);
 extern void BtlResultDraw(void);
@@ -576,11 +560,11 @@ void UnitDraw(Actor *unit) {
         model->ang[1] = unit->angle;
         model->pos.z = unit->position.z + unit->shake.z;
         model->ang[2] = unit->angleZ;
-        model->scl.x = unit->scale[0];
-        model->scl.y = unit->scale[1];
-        model->scl.z = unit->scale[2];
+        model->scl.x = unit->scale.x;
+        model->scl.y = unit->scale.y;
+        model->scl.z = unit->scale.z;
         if (modelNodeHook.top >= 0) {
-            ((void (*)(s32, f32))*(s32 *)njSetCnkMotionSlot)(unit->motion, unit->frame);
+            njSetCnkMotion(unit->motion, unit->frame);
             if (!EnvLightPickNearest(&unit->position, unit)) {
                 ModelDrawHooked(unit->model);
                 if ((btlUnitBlend[unit->index] > 0.0f) || (unit->visible & UNIT_STAYS_LIT)) {
@@ -595,7 +579,7 @@ void UnitDraw(Actor *unit) {
                 if (unit->shape == NULL) {
                     njCnkEasyDrawMotion(unit->model, unit->motion, unit->frame);
                 } else {
-                    ((void (*)(NJS_OBJECT *, s32, s32, f32))*(s32 *)njCnkEasyDrawShapeMotionSlot)(unit->model, unit->motion, unit->shape, unit->frame);
+                    njCnkEasyDrawShapeMotion(unit->model, unit->motion, unit->shape, unit->frame);
                 }
                 if ((btlUnitBlend[unit->index] > 0.0f) || (unit->visible & UNIT_STAYS_LIT)) {
                     DrawViewSet(0);
@@ -604,7 +588,7 @@ void UnitDraw(Actor *unit) {
                 if (unit->shape == NULL) {
                     njCnkEasyMultiDrawMotion(unit->model, unit->motion, unit->frame);
                 } else {
-                    ((void (*)(NJS_OBJECT *, s32, s32, f32))*(s32 *)njCnkEasyMultiDrawShapeMotionSlot)(unit->model, unit->motion, unit->shape, unit->frame);
+                    njCnkEasyMultiDrawShapeMotion(unit->model, unit->motion, unit->shape, unit->frame);
                 }
             }
         }

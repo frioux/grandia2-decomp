@@ -4,6 +4,12 @@
 #include "btl_motion.h"
 #include "slots.h"
 #include "btl_files.h"
+#include "btl_camera.h"
+#include "btl_pad.h"
+#include "btl_sound.h"
+#include "btl_fx.h"
+#include "btl_move.h"
+#include "btl_unit.h"
 
 #define ANGLE(x, z) ((s32)((double)atan2f(x, z) * 65536.0 / 6.283184))
 #define RESET_MODEL(model)                                                                                             \
@@ -101,13 +107,6 @@ typedef struct {
 } Unit;
 
 typedef struct {
-    u8 unk0[0x20];
-    f32 x;
-    f32 y;
-    f32 z;
-} Arena;
-
-typedef struct {
     s32 unk0;
     f32 x;
     f32 y;
@@ -200,38 +199,23 @@ typedef struct {
     u8 unk4[0x28];
 } TexInfo;
 
-extern Actor btlUnits[];
 extern s32 btlActingUnit;
-extern s32 btlCameraFacingYaw;
-extern void FxTraceStop(s32);
-extern s32 BtlUnitMoveToward(Actor *, ActorVec *, s32, f32, f32);
-extern s32 BtlUnitMoveDir(Actor *, s32, s32, f32);
-extern s32 btlPadPressed;
 extern s32 btlVictoryVariant;
-extern Arena btlCameraShot;
 extern s32 btlSpellPortraitStep;
-extern void MusicPlayStream(s32);
 extern f32 BtlMotionKeyTime(Actor *, s32, s32);
-extern void CameraStart(s32, s32, void *, void (*)(void));
-extern void BtlCamProcCircleBehind(void);
-extern void VoicePlayStored(void);
+void BtlCamProcCircleBehind(BattleCamera *camera, CameraShot *shot);
 extern void ResultOpen(s32);
-extern Point *UnitPartPosition(s32, s32);
 extern s32 BtlMotionEventFind(Actor *, s32, s32 *);
 extern Model *ModelNodeGet(void *, s32 *);
 extern void BtlUnitCalcModelPoints(Actor *, Point *, s32);
-extern void BtlUnitPartDispSet(Actor *, s32, s32);
 extern BtlTexList *btlVictoryPropTexList;
-extern void BattleFree(void *block);
 /* an array of one pointer here: as a plain pointer VictoryMotionLoad orders its loads differently */
 extern s32 *btlReadBuffer[];
-extern Party btlParty[];
 extern void *btlExitBank;
 extern TexName btlResultPortraitTexNames[];
 extern BtlTexList btlResultPortraitTexList;
 extern s32 btlSpellPortraitIndex;
 extern s32 btlSpellVoiceStreams[][3];
-extern void VoicePlayStream(s32);
 
 void VictoryMotionLoad(Actor *object);
 void ResultPortraitLoad(Actor *actor);
@@ -376,10 +360,10 @@ void ActionPartyVictory(Actor *actor) {
     case 2:
         unit = ((Unit *)btlUnits);
         pos = UnitPartPosition(actor->index, 1);
-        limit = njSqrt((btlCameraShot.x - pos->x) * (btlCameraShot.x - pos->x) +
-                       (btlCameraShot.z - pos->z) * (btlCameraShot.z - pos->z)) -
+        limit = njSqrt((btlCameraShot.eye.x - pos->x) * (btlCameraShot.eye.x - pos->x) +
+                       (btlCameraShot.eye.z - pos->z) * (btlCameraShot.eye.z - pos->z)) -
                 200.0f;
-        angle = ANGLE(btlCameraShot.x - pos->x, btlCameraShot.z - pos->z) - 0x2000;
+        angle = ANGLE(btlCameraShot.eye.x - pos->x, btlCameraShot.eye.z - pos->z) - 0x2000;
         for (i = 0; i < 4; i++, unit++) {
             if (unit->hp >= 0x40 && i != actor->index) {
                 if (limit < njSqrt((unit->x - pos->x) * (unit->x - pos->x) + (unit->z - pos->z) * (unit->z - pos->z)) &&
@@ -455,7 +439,7 @@ void VictoryThrownDraw(Object *object) {
     Shape *shape = object->work->shape;
 
     njPushMatrixEx();
-    (*(s32 (**)(s32, f32, f32, f32))njTranslateSlot)(0, shape->x, shape->y, shape->z);
+    njTranslate(0, shape->x, shape->y, shape->z);
     njRotateY(0, object->angle);
     njRotateX(0, 0x4000);
     njCnkEasyDrawObject((u8 *)shape + 0x10);
@@ -466,7 +450,7 @@ void VictoryPropDraw(SpriteObject *object) {
     SpriteShape *shape = object->work->shape;
     Sprite *sprite;
     s32 arg;
-    ((s32 (*)(void *)) *(s32 *)njSetTextureSlot)(btlVictoryPropTexList);
+    njSetTexture(btlVictoryPropTexList);
     sprite = shape->sprite;
     arg = shape->unk4;
     sprite->x = object->x + object->offsetX;
@@ -475,14 +459,14 @@ void VictoryPropDraw(SpriteObject *object) {
     sprite->unk18 = object->colour[1];
     sprite->z = object->z + object->offsetZ;
     sprite->unk1C = object->colour[2];
-    ((void (*)(Sprite *, s32, f32)) *(s32 *)njCnkEasyDrawMotionSlot)(sprite, arg, object->unk38);
+    njCnkEasyDrawMotion(sprite, arg, object->unk38);
 }
 
 void VictoryTossedDraw(Actor *object) {
     Shape *shape = ((PropWork *)object->work)->shape;
 
     njPushMatrixEx();
-    (*(s32 (**)(s32, f32, f32, f32))njTranslateSlot)(0, shape->x, shape->y, shape->z);
+    njTranslate(0, shape->x, shape->y, shape->z);
     njRotateY(0, object->angle);
     njRotateX(0, shape->unk48);
     njCnkEasyDrawObject(shape->model);
@@ -545,14 +529,14 @@ void ResultPortraitLoad(Actor *actor) {
                     s32 base;
                     u32 *header;
 
-                    ((void (*)(TexInfo *, void *, s32, s32, s32)) * (s32 *)njSetTextureInfoSlot)(
+                    njSetTextureInfo(
                         info, PackEntry(btlReadBuffer[0], party->character == 0 ? 0 : party->character - 1), 0, 0, 0);
-                    header = ((u32 * (*)(s32 *, s32 *, u32 *)) * (s32 *)njLoadPvrHeaderSlot)(size, &base, info->pixels);
+                    header = (u32 *)njLoadPvrHeader(size, &base, info->pixels);
                     if (header != 0) {
                         header -= 2;
                         *header |= 0x8000;
                     }
-                    ((void (*)(TexName *, TexInfo *, s32, s32)) * (s32 *)njSetTextureNameSlot)(
+                    njSetTextureName(
                         name, info, 0, 0x40000000);
                 }
                 for (i = 0; i < 1; i++, name++, info++) {
@@ -560,14 +544,14 @@ void ResultPortraitLoad(Actor *actor) {
                     s32 base;
                     u32 *header;
 
-                    ((void (*)(TexInfo *, void *, s32, s32, s32)) * (s32 *)njSetTextureInfoSlot)(
+                    njSetTextureInfo(
                         info, PackEntry(btlReadBuffer[0], i + 7), 0, 0, 0);
-                    header = ((u32 * (*)(s32 *, s32 *, u32 *)) * (s32 *)njLoadPvrHeaderSlot)(size, &base, info->pixels);
+                    header = (u32 *)njLoadPvrHeader(size, &base, info->pixels);
                     if (header != 0) {
                         header -= 2;
                         *header |= 0x8000;
                     }
-                    ((void (*)(TexName *, TexInfo *, s32, s32)) * (s32 *)njSetTextureNameSlot)(
+                    njSetTextureName(
                         name, info, 0, 0x40000000);
                 }
                 btlResultPortraitTexList.names = btlResultPortraitTexNames;
@@ -582,7 +566,7 @@ void ResultPortraitLoad(Actor *actor) {
 
                 list.names = &btlResultPortraitTexNames[btlSpellPortraitIndex];
                 list.count = 1;
-                ((s32 (*)(BtlTexList *)) * (s32 *)njLoadTextureSlot)(&list);
+                njLoadTexture(&list);
                 btlSpellPortraitIndex++;
             } else {
                 btlSpellPortraitStep = 1;
@@ -600,11 +584,63 @@ void ResultPortraitLoad(Actor *actor) {
     case 3: {
         u8 status[4];
 
-        ((s32 (*)(s32, u8 *)) * (s32 *)sdGetStatusSlot)(0x7D, status);
+        sdGetStatus(0x7D, status);
         if (status[0] == 1 || status[0] == 2) {
             cast->state = 0;
         }
         break;
     }
+    }
+}
+
+#define WORK(shot) ((Work *)(shot)->actor->work)
+
+/* The camera of a victory: from where it is to a view of the winner from the
+ * side they face, in the time of their pose; then it goes on turning slowly. */
+void BtlCamProcCircleBehind(BattleCamera *camera, CameraShot *shot) {
+    NJS_VECTOR spot;
+    f32 t;
+    f32 ease;
+    f32 rest;
+    f32 wave;
+    f32 length;
+    f32 blend;
+
+    if (shot->step == 0) {
+        spot = shot->actor->position;
+        spot.x += njSin(shot->actor->angle) * 10.0f;
+        spot.z += njCos(shot->actor->angle) * 10.0f;
+        t = shot->actor->frame < WORK(shot)->frames ? shot->actor->frame / WORK(shot)->frames : 1.0f;
+        ease = njSin((s32)(t * 16384.0f));
+        rest = 1.0f - ease;
+        length = njSqrt(spot.x * spot.x + spot.z * spot.z) * 0.002f * 2048.0f;
+        camera->pitch = (s32)(15872.0f - length) * ease + camera->fromPitch * rest;
+        if (camera->fromRoll < 0x8000) {
+            camera->roll = ease * 0.0f + camera->fromRoll * rest;
+        } else {
+            camera->roll = ease * 65536.0f + camera->fromRoll * rest;
+        }
+        rest = rest * (rest * rest);
+        ease = 1.0f - rest;
+        camera->target.x = spot.x * ease + camera->fromTarget.x * rest;
+        camera->target.y = 100.0f * ease + camera->fromTarget.y * rest;
+        camera->target.z = spot.z * ease + camera->fromTarget.z * rest;
+        wave = njCos((s32)(t * 16384.0f));
+        blend = 1.0f - wave;
+        camera->distance = 320.0f * blend + camera->fromDistance * wave;
+        wave = (njCos((s32)(t * 24576.0f)) + njCos(0x2000)) / (njCos(0x2000) + 1.0f);
+        blend = 1.0f - wave;
+        if (btlCameraFacingYaw & 1) {
+            camera->yaw = camera->fromYaw + (((btlCameraFacingYaw - camera->fromYaw) & 0xFFFF) * blend);
+        } else {
+            camera->yaw = camera->fromYaw - (((camera->fromYaw - btlCameraFacingYaw) & 0xFFFF) * blend);
+        }
+        if (t >= 1.0f) {
+            shot->step++;
+        }
+    } else if (btlCameraFacingYaw & 1) {
+        camera->yaw += 8;
+    } else {
+        camera->yaw -= 8;
     }
 }

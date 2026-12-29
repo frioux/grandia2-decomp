@@ -58,7 +58,7 @@ s32 TitleMenuUpdate(void) {
     u32 flags;
     u32 time;
 
-    (*(void (**)(s32))njTextureFilterModeSlot)(0);
+    njTextureFilterMode(0);
     njColorBlendingMode(0, 8);
     njColorBlendingMode(1, 6);
     if (TitleIsDebugMode() != 0) {

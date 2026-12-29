@@ -4,6 +4,12 @@
 #include "btl_cmd_menu.h"
 #include "slots.h"
 #include "btl_actor.h"
+#include "btl_files.h"
+#include "btl_hit.h"
+#include "btl_camera.h"
+#include "btl_pad.h"
+#include "btl_unit.h"
+#include "btl_ip.h"
 
 /* an enemy that may be escaped from */
 typedef struct {
@@ -11,11 +17,6 @@ typedef struct {
     s8 escape;
 } EnemyEscape;
 
-extern Actor btlUnits[];
-extern u32 btlUnitMask;
-extern u8 *PackEntry(s32 *pack, s32 i);
-extern void *BtlChunkUnpackAlloc(u8 **stream);
-extern void BtlTexListLoadPack(s32 *pack, void *textures);
 extern u32 *btlTargetWheelObject;
 extern u32 *btlTargetAllyModel;
 extern void *btlTargetAllyTextures;
@@ -24,23 +25,12 @@ extern void *btlTargetEnemyTextures;
 extern u32 *btlTargetSpotObject;
 extern Actor btlEnemyUnits[];
 extern s32 btlEnemyRemapped;
-extern CmdMenu *BattleAlloc(s32);
 extern void BtlCaptionShow(Actor *, s32);
-extern void IpGaugeSetActor(s32);
-extern void SePlay(s32, f32 *);
-extern void BtlCamViewInput(void);
 extern s32 AiPickTarget(Actor *actor, s32 kind, s32 flags);
-extern u32 btlPadPressed;
-extern f32 btlUnitBlend[];
-extern void IpGaugeSetTargets(void);
-extern void IpPanelSetMode(s32, s32, s32);
 extern void BtlUnitInfoOpen(s32, Actor *);
 extern void BtlCaptionClose(void);
 extern void MenuTacticsOpen(void);
 extern void BtlFindOpenSpots(f32 *, s32);
-extern void IpGaugeClearActor(void);
-extern void BtlSchedActFinish(s32);
-extern void CameraStart(s32, s32, Actor *, s32);
 extern void BattleFree(void *);
 
 void BtlTargetMenuLoad(s32 *pack) {
@@ -120,7 +110,7 @@ void BtlCmdMenuOpen(Actor *actor) {
         }
         for (i = 0; i < 8; i++, unit++, counter++) {
             *counter = 0;
-            if (((unit->life >= 0x40) && (rank < unit->sheet.level)) && (((unit->sheet.level - rank) * 0.02f) >= (((s32 (*)(void)) (*((s32 *) 0x101970)))() * 0.000030517578f))) {
+            if (((unit->life >= 0x40) && (rank < unit->sheet.level)) && (((unit->sheet.level - rank) * 0.02f) >= (syRand() * 0.000030517578f))) {
                 *counter = 1;
             }
         }
@@ -129,8 +119,8 @@ void BtlCmdMenuOpen(Actor *actor) {
         IpGaugeSetActor(actor->index);
         btlTargetMenu->view = 2;
         SePlay(0x10, 0);
-        if (btlSaveStatus.tactics & 0xF) {
-            btlSaveStatus.tactics &= 0xEF;
+        if (btlSaveStatus.ai & AI_TACTIC) {
+            btlSaveStatus.ai &= (u8)~AI_ON;
         }
         BtlCamViewInput();
     }

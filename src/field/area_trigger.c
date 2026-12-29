@@ -761,7 +761,7 @@ f32 AreaTriggerBoxDistance(f32 *at, EvtArea *area, f32 reach) {
     if (!(flags & 4)) {
         turned = 0;
     }
-    ((s32 (*)(void))*(s32 *)njPushMatrixExSlot)();
+    njPushMatrixEx();
     x = area->pos[0];
     y = area->pos[1];
     z = area->pos[2];
@@ -887,7 +887,7 @@ s32 AreaTriggerBoxFacing(f32 *at, EvtArea *area, f32 reach) {
     } else {
         turned = 0;
     }
-    ((s32 (*)(void))*(s32 *)njPushMatrixExSlot)();
+    njPushMatrixEx();
     x = area->pos[0];
     y = area->pos[1];
     z = area->pos[2];
@@ -1012,7 +1012,7 @@ s32 AreaTriggerBoxTestSphere(f32 *at, EvtArea *area) {
     s32 n;
     s32 k;
 
-    ((s32 (*)(void))*(s32 *)njPushMatrixExSlot)();
+    njPushMatrixEx();
     njUnitMatrix(0);
     turned = 0;
     if (flag & 4) {
@@ -1090,7 +1090,7 @@ s32 AreaBoxCornersHit(f32 *at, EvtArea *area) {
     s32 hit;
 
     flag = (s8) area->flags;
-    ((s32 (*)(void))*(s32 *)njPushMatrixExSlot)();
+    njPushMatrixEx();
     njUnitMatrix(0);
     turned = 0;
     if (flag & 4) {
@@ -1173,7 +1173,7 @@ s32 AreaTriggerBoxInsideAreas(f32 *at, EvtArea *area) {
     s32 n;
     s32 inside;
 
-    ((s32 (*)(void))*(s32 *)njPushMatrixExSlot)();
+    njPushMatrixEx();
     njUnitMatrix(0);
     turned = 0;
     if (flag & 4) {

@@ -429,7 +429,7 @@ void MenuTutorialDraw(void) {
     light.y = -0.3f;
     light.z = 0.8f;
     ((void (*)(NJS_POINT3 *)) (*(s32 *)njUnitVectorSlot))(&light);
-    ((void (*)(f32, f32, f32)) (*(s32 *)njCnkSetGaMultiLightVectorSlot))(light.x, light.y, light.z);
+    njCnkSetGaMultiLightVector(light.x, light.y, light.z);
     njCnkSetGaMultiLightColor(1, 1.0f, 1.0f, 1.0f);
     njCnkSetGaMultiLightSpecular(1, 0);
     njCnkSetGaMultiLightSpecularIntensity(1, 1.0f);
@@ -437,8 +437,8 @@ void MenuTutorialDraw(void) {
     njCnkSetGaMultiExtraColorSwitch(0);
     func_0025E0B8(0);
     njCnkSetGaMultiLightMatrices();
-    ((void (*)(void *)) (*(s32 *)njCnkGaMultiDrawObjectSlot))(gMenuPackModelChunk);
-    ((void (*)(s32)) (*(s32 *)njTextureFilterModeSlot))(0);
+    njCnkGaMultiDrawObject(gMenuPackModelChunk);
+    njTextureFilterMode(0);
     window.dist = gFieldDisplay.screen.dist;
     window.w = gFieldDisplay.screen.w;
     window.h = gFieldDisplay.screen.h;

@@ -133,11 +133,11 @@ void AreaMapDraw(void) {
     f32 w;
     f32 h;
 
-    ((void (*)(s32))*(s32 *)njTextureFilterModeSlot)(0);
-    ((void (*)(s32, s32))*(s32 *)njColorBlendingModeSlot)(0, 8);
-    ((void (*)(s32, s32))*(s32 *)njColorBlendingModeSlot)(1, 6);
-    ((void (*)(u32))*(s32 *)njPrintColorSlot)(0xFFC0C000);
-    ((void (*)(u32))*(s32 *)njPrintColorSlot)(0xFFC0C0C0);
+    njTextureFilterMode(0);
+    njColorBlendingMode(0, 8);
+    njColorBlendingMode(1, 6);
+    njPrintColor(0xFFC0C000);
+    njPrintColor(0xFFC0C0C0);
 
     w = anims.anim[0].sx;
     h = anims.anim[0].sy;
@@ -160,8 +160,8 @@ void AreaMapDraw(void) {
             gAreaMapCursor.base.x = gAreaMapCursor.trail[0].x;
             gAreaMapCursor.base.y = gAreaMapCursor.trail[0].y;
         }
-        gAreaMapCursor.target.x = ((f32 (*)(f32))*(s32 *)njRoundOffSlot)(gAreaMapCursor.base.x + ((f32 (*)(f32))*(s32 *)sinfSlot)((f32)(gAreaMapCursorPhase * 3.141592 / 180.0 * 4.0)) * 6.0f);
-        gAreaMapCursor.target.y = ((f32 (*)(f32))*(s32 *)njRoundOffSlot)(gAreaMapCursor.base.y + 2.0f * ((f32 (*)(f32))*(s32 *)sinfSlot)((f32)(gAreaMapCursorPhase * 3.141592 / 180.0 * 8.0)));
+        gAreaMapCursor.target.x = njRoundOff(gAreaMapCursor.base.x + sinf((f32)(gAreaMapCursorPhase * 3.141592 / 180.0 * 4.0)) * 6.0f);
+        gAreaMapCursor.target.y = njRoundOff(gAreaMapCursor.base.y + 2.0f * sinf((f32)(gAreaMapCursorPhase * 3.141592 / 180.0 * 8.0)));
         gAreaMapCursorPhase++;
     }
 
@@ -182,8 +182,8 @@ void AreaMapDraw(void) {
         ((void (*)(NJS_SPRITE *, s32, f32, u32))*(s32 *)njDrawSprite2DSlot)(&sprite, 1, -16.0f, 0x20);
     }
 
-    ((void (*)(s32))*(s32 *)njControl3DSlot)(4);
-    ((void (*)(u32, s32))*(s32 *)njSetConstantAttrSlot)(0xFFFFFFFF, 0x100000);
+    njControl3D(4);
+    njSetConstantAttr(0xFFFFFFFF, 0x100000);
     if (gAreaMapChosen == 1) {
         gAreaMapCursorRed = 1.0f;
         gAreaMapCursorAlpha -= 0.06f;
@@ -201,7 +201,7 @@ void AreaMapDraw(void) {
     sprite.p.y = gAreaMapCursor.trail[0].y;
     if (gAreaMapChosen == 1) {
         ((void (*)(NJS_SPRITE *, s32, f32, u32))*(s32 *)njDrawSprite2DSlot)(&sprite, 7, -15.0f, 0x22);
-        ((void (*)(s32))*(s32 *)njControl3DSlot)(0);
+        njControl3D(0);
         return;
     }
     ((void (*)(NJS_SPRITE *, s32, f32, u32))*(s32 *)njDrawSprite2DSlot)(&sprite, 7, -15.0f, 0x20);
@@ -219,5 +219,5 @@ void AreaMapDraw(void) {
             break;
         }
     }
-    ((void (*)(s32))*(s32 *)njControl3DSlot)(0);
+    njControl3D(0);
 }

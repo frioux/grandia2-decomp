@@ -119,17 +119,17 @@ void BtlTexListLoadPack(void *pack, TextureList0010F878 *list) {
 
     count = list->count;
     texture = list->textures;
-    images = (*(Image0010F878 *(**)(s32))memAllocSlot)(count * sizeof(Image0010F878));
+    images = (Image0010F878 *)memAlloc(count * sizeof(Image0010F878));
     for (image = images; count > 0; count--, image++, texture++) {
-        (*(void (**)(void *, void *, s32, s32, s32))njSetTextureInfoSlot)(image, PackEntry(pack, texture->name), 0, 0, 0);
+        njSetTextureInfo(image, PackEntry(pack, texture->name), 0, 0, 0);
         flags = njLoadPvrHeader(&header, &magic, *(s32 *)image);
         if (flags != 0 && (u32)(magic - 0x22814) < 2) {
             flags -= 2;
             *flags |= 0x8000;
         }
-        (*(void (**)(void *, void *, s32, s32))njSetTextureNameSlot)(texture, image, 0, 0x40000000);
+        njSetTextureName(texture, image, 0, 0x40000000);
     }
-    (*(void (**)(TextureList0010F878 *))njLoadTextureSlot)(list);
+    njLoadTexture(list);
     memFree(images);
     NO_TAIL_CALL();
 }

@@ -113,6 +113,14 @@ typedef struct {
     s32 num;
 } NJS_POINT3COL;
 
+/* a model made of chunks */
+typedef struct {
+    s32 *vlist;             /* chunks of points, each starting with its kind and length */
+    s16 *plist;             /* chunks of strips and materials */
+    NJS_VECTOR center;
+    f32 r;
+} NJS_CNK_MODEL;
+
 /* The chunks of a polygon list: a half word whose low byte says what follows.
  * The bits to be set on a strip are in the high byte of its first. */
 #define NJD_BITSOFF  0x01 /* the half word alone */
