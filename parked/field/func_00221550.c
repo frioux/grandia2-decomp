@@ -1,6 +1,5 @@
 /* score 2620 - 2 instructions fewer than the disc, so the shape of the code differs */
 #include "common.h"
-#include "slots.h"
 
 typedef struct {
     f32 x;
@@ -21,9 +20,9 @@ typedef struct {
     s32 texture;
 } S2212E0;
 
-extern S2212E0Vert *gFieldWorkBuffer;
+extern S2212E0Vert *D_0023A3D4;
 extern s32 FogIsOn(void);
-extern void MtxSinCos(s32, f32 *, f32 *);
+extern void func_002147A0(s32, f32 *, f32 *);
 
 void func_00221550(S2212E0 *wipe) {
     S2212E0Vert *verts;
@@ -49,8 +48,8 @@ void func_00221550(S2212E0 *wipe) {
     cx = 320.0f;
     x -= cx;
     y -= cy;
-    verts = gFieldWorkBuffer;
-    (*(void (**)(s32))njTextureClampSlot)(1);
+    verts = D_0023A3D4;
+    (*(void (**)(s32))0x100A64)(1);
     q = 1.0f / wipe->depth;
     s = 0.0f;
     for (i = 0; i < 2; i++) {
@@ -75,17 +74,17 @@ void func_00221550(S2212E0 *wipe) {
         f32 px = v->x * scale;
         f32 py = v->y * scale;
 
-        MtxSinCos(turn, &sine, &cosine);
+        func_002147A0(turn, &sine, &cosine);
         verts[i].x = px * cosine + py * -sine + cx;
         v->y = px * sine + py * cosine + cy;
         v++;
     }
     if (FogIsOn() != 0) {
-        njFogDisable();
+        (*(void (**)(void))0x10066C)();
     }
-    (*(void (**)(S2212E0Vert *, s32, s32, s32))njDrawTextureSlot)(verts, 4, wipe->texture, 0);
+    (*(void (**)(S2212E0Vert *, s32, s32, s32))0x10061C)(verts, 4, wipe->texture, 0);
     if (FogIsOn() != 0) {
-        njFogEnable();
+        (*(void (**)(void))0x100670)();
     }
-    (*(void (**)(s32))njTextureClampSlot)(0);
+    (*(void (**)(s32))0x100A64)(0);
 }

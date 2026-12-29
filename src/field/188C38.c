@@ -1,26 +1,26 @@
 #include "common.h"
 
-extern u16 gMenuPage;
-extern void DebugSaveTotalsDraw(void);
-extern void DebugItemCountsDraw(void);
-extern void DebugMemberStatsDraw(void);
+extern u16 D_002397EC;
+extern void func_00186C88(void);
+extern void DebugItemPage(void);
+extern void func_001884D0(void);
 
-void DebugStatusEditDraw(void) {
-    switch (gMenuPage) {
+void func_00188C38(void) {
+    switch (D_002397EC) {
     case 0xFFFF:
-        DebugSaveTotalsDraw();
+        func_00186C88();
         break;
     case 0x0:
     case 0x100:
     case 0x110:
     case 0x120:
     case 0x130:
-        DebugItemCountsDraw();
+        DebugItemPage();
         break;
     case 0x3000:
     case 0x3100:
     case 0x3110:
-        DebugMemberStatsDraw();
+        func_001884D0();
         break;
     }
 }

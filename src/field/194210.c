@@ -1,14 +1,14 @@
 #include "common.h"
 #include "field_msg.h"
 
-extern u8 gMsgTextColor; /* text color */
+extern u8 D_00236DF9; /* text color */
 
 /* Highlights the line being laid out if it is the selected choice. */
 void MsgChoiceColor(void) {
     if (gWin.line >> 1 == gWin.choice) {
-        gMsgTextColor = 0xEF;
+        D_00236DF9 = 0xEF;
     } else {
-        gMsgTextColor = 0xF;
+        D_00236DF9 = 0xF;
     }
 }
 
@@ -20,11 +20,11 @@ typedef struct {
     u8 *text;
 } TextDraw;
 
-extern u8 gMsgBoxKind;    /* kind of the open box */
-extern u8 *gMsgCursor;   /* the byte being read */
+extern u8 D_00236E09;    /* kind of the open box */
+extern u8 *D_00236E24;   /* the byte being read */
 extern u8 D_00236E8C;
-extern u8 gMsgFastForward;
-extern u16 gMsgCharDelay;   /* text speed, frames a step */
+extern u8 D_00236E8E;
+extern u16 D_00236E96;   /* text speed, frames a step */
 extern u16 D_00237292;
 extern u8 D_002397C8[];
 
@@ -32,11 +32,11 @@ extern u8 D_002397C8[];
 s32 MsgReadChar(u16 *c, u16 *next);
 void MsgBoxTextClear();
 void MsgPageCode(u8 code, u16 next);
-u8 *TextDrawBoxLine(TextDraw *draw);
+u8 *TextDrawNextTwo(TextDraw *draw);
 u8 *TextDrawPage(TextDraw *draw, s32 small);
 
 /*
- * Lays out page text from gMsgCursor until the step is over: one character
+ * Lays out page text from D_00236E24 until the step is over: one character
  * and then the text timer, or all of it when fast-forwarding and in choice and
  * event boxes. Codes below 0x20 go to MsgPageCode.
  */
@@ -53,7 +53,7 @@ void MsgLayout(void) {
     gWin.prevLine = gWin.line;
     gWin.hasHighlight = 0;
     layer = 2;
-    if (gMsgBoxKind == 1) {
+    if (D_00236E09 == 1) {
         layer = 0;
     }
     layer += D_00236E8C;
@@ -68,15 +68,15 @@ void MsgLayout(void) {
             MsgPageCode(c, next);
             D_00237292 &= ~1;
         } else {
-            u8 color = gMsgTextColor;
+            u8 color = D_00236DF9;
 
             D_00237292 |= 1;
             draw.surface = D_002397C8;
             draw.layer = layer;
-            if (gMsgFastForward || (gWin.flags & 0x3000)) {
-                gMsgCursor -= length;
-                draw.text = gMsgCursor;
-                gMsgCursor = TextDrawPage(&draw, 0);
+            if (D_00236E8E || (gWin.flags & 0x3000)) {
+                D_00236E24 -= length;
+                draw.text = D_00236E24;
+                D_00236E24 = TextDrawPage(&draw, 0);
             } else if ((gWin.flags & WIN_CHOICE) || (gWin.flags & WIN_EVENT)) {
                 if (gWin.flags & WIN_EVENT) {
                     if (D_00236E8C) {
@@ -86,19 +86,19 @@ void MsgLayout(void) {
                     }
                 }
                 gWin.flags &= ~WIN_PAGE_DONE;
-                gMsgCursor -= length;
-                draw.text = gMsgCursor;
-                gMsgCursor = TextDrawPage(&draw, 1);
+                D_00236E24 -= length;
+                draw.text = D_00236E24;
+                D_00236E24 = TextDrawPage(&draw, 1);
             } else {
-                gMsgCursor -= length;
-                draw.text = gMsgCursor;
-                gMsgCursor = TextDrawBoxLine(&draw);
+                D_00236E24 -= length;
+                draw.text = D_00236E24;
+                D_00236E24 = TextDrawNextTwo(&draw);
             }
-            gMsgTextColor = color;
-            if (!gMsgFastForward && !(gWin.flags & 0x3060)) {
+            D_00236DF9 = color;
+            if (!D_00236E8E && !(gWin.flags & 0x3060)) {
                 if (!(gWin.flags & WIN_TIMER)) {
                     gWin.flags |= WIN_TIMER;
-                    gWin.timer = gMsgCharDelay;
+                    gWin.timer = D_00236E96;
                     break;
                 }
             }

@@ -1,7 +1,6 @@
 /* score 4834 - 5 instructions fewer than the disc, so the shape of the code differs */
 /* one of four backdrop strip renderers that differ in strip sizes - register and loop-pointer shape differ */
 #include "common.h"
-#include "slots.h"
 
 typedef struct  {
     f32 x;
@@ -21,8 +20,8 @@ typedef struct  {
     s32 texture0;
     s32 texture1;
 } S2208B0;
-extern S2208B0Vertex *gFieldWorkBuffer;
-extern void MtxSinCos();
+extern S2208B0Vertex *D_0023A3D4;
+extern void func_002147A0();
 extern s32 FogIsOn(void);
 
 void func_0021FDE8(S2208B0 *obj) {
@@ -49,8 +48,8 @@ void func_0021FDE8(S2208B0 *obj) {
     y = obj->y - cy;
     angle = (s32) ((obj->rotation * 65536.0) / 360.0);
     scale = obj->scale;
-    verts = gFieldWorkBuffer;
-    (*((void (**)(s32)) njTextureClampSlot))(1);
+    verts = D_0023A3D4;
+    (*((void (**)(s32)) 0x100A64))(1);
     step = 1.0f / obj->width;
     u = 0.0f;
     x0 = x;
@@ -94,7 +93,7 @@ void func_0021FDE8(S2208B0 *obj) {
     for (i = 0; i < 8; i++) {
         px = verts[i].x * scale;
         py = verts[i].y * scale;
-        MtxSinCos((s32) angle, &sine, &cosine, i);
+        func_002147A0((s32) angle, &sine, &cosine, i);
         verts[i].x = ((px * cosine) - (py * sine)) + cx;
         do {
             verts[i].y = ((px * sine) + (py * cosine)) + cy;
@@ -102,12 +101,12 @@ void func_0021FDE8(S2208B0 *obj) {
         while (0);
     }
     if (FogIsOn() != 0) {
-        njFogDisable();
+        (*((void (**)(void)) 0x10066C))();
     }
-    (*((void (**)(S2208B0Vertex *, s32, s32, s32)) njDrawTextureSlot))(verts, 4, obj->texture0, 0);
-    (*((void (**)(S2208B0Vertex *, s32, s32, s32)) njDrawTextureSlot))(second, 4, obj->texture1, 0);
+    (*((void (**)(S2208B0Vertex *, s32, s32, s32)) 0x10061C))(verts, 4, obj->texture0, 0);
+    (*((void (**)(S2208B0Vertex *, s32, s32, s32)) 0x10061C))(second, 4, obj->texture1, 0);
     if (FogIsOn() != 0) {
-        njFogEnable();
+        (*((void (**)(void)) 0x100670))();
     }
-    (*((void (**)(s32)) njTextureClampSlot))(0);
+    (*((void (**)(s32)) 0x100A64))(0);
 }

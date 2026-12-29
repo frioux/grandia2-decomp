@@ -1,28 +1,28 @@
 #include "common.h"
 #include "field_menu.h"
-#include "slots.h"
 
+#define njCos (*(f32 (**)(s32))0x100A44)
 
-extern void func_00222518(f32 *a, f32 *b);
-extern void MenuTutorialInput(void);
+extern void FadeGet(f32 *a, f32 *b);
+extern void func_001C0248(void);
 
 /* steps the wheel: drops it into view, then eases its angles to rest */
-void MenuWheelUpdate(void) {
+void func_001C0690(void) {
     MenuWheel *wheel = &D_00237938;
     f32 unused;
     f32 fade;
 
     if (wheel->state != 0) {
-        func_00222518(&unused, &fade);
+        FadeGet(&unused, &fade);
         if (fade == 0.0f) {
-            MenuTutorialInput();
+            func_001C0248();
         }
     }
     if (wheel->state != 0x10) {
         return;
     }
     if (wheel->unk4 < 0x10) {
-        wheel->unk34 = (1.0f - njSin(wheel->unk4 << 10)) * -240.0f + 160.0f;
+        wheel->unk34 = (1.0f - njCos(wheel->unk4 << 10)) * -240.0f + 160.0f;
         wheel->unk4++;
     } else {
         wheel->unk2C += 0.0125f;

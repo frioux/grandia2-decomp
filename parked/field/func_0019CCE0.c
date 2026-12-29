@@ -1,76 +1,76 @@
-/* PARKED at score 560: the same size and shape; register allocation differs. */
+/* PARKED at score 265: only registers. The disc keeps the pointer to the
+ * listener in a1 (allocated after its neighbours, as if it were used in more
+ * than one block) and swaps the registers of ax, ay and bz. */
 #include "common.h"
-#include "slots.h"
 
-typedef struct  {
+typedef struct {
     f32 x;
     f32 y;
     f32 z;
 } Vec;
-typedef struct  {
+
+typedef struct {
     u8 pad0[0x38];
     Vec from;
     Vec to;
 } Track;
+
 extern Vec D_00239DBC;
 
-void SndEmitterTrackPosition(Track *track, Vec *origin) {
-    f32 ay;
-    f32 ax;
-    f32 az;
-    f32 bx;
-    f32 by;
-    f32 bz;
-    f32 dx;
-    f32 dy;
-    f32 dz;
-    f32 ex;
-    f32 ey;
-    f32 ez;
-    f32 length;
-    f32 inverse;
-    f32 t;
+#define sqrtf (*(f32 (**)(f32))0x101994)
+
+void func_0019CCE0(Track *track, Vec *origin) {
+    f32 *eye = &D_00239DBC.x;
+    f32 ex, ey, ez;
+    f32 ax, ay, az;
+    f32 bx, by, bz;
+    f32 dx, dy, dz;
+    f32 length, inverse, t;
+
     ax = track->from.x;
-    ay = track->from.y;
-    bx = track->to.x;
-    by = track->to.y;
     ax += origin->x;
+    ay = track->from.y;
     ay += origin->y;
-    bx += origin->x;
-    by += origin->y;
     az = track->from.z;
     az += origin->z;
-    {
-        f32 *eye = &D_00239DBC.x;
-        eye++;
-        ey = eye[0] - ay;
-        ex = eye[0] - ax;
-        ez = eye[1];
-        ez = ez - az;
-    }
+    bx = track->to.x;
+    bx += origin->x;
+    by = track->to.y;
+    by += origin->y;
+    bz = track->to.z;
+    bz += origin->z;
+    ex = *eye++;
+    ey = *eye++;
+    ez = *eye;
+    ex -= ax;
+    ey -= ay;
+    ez -= az;
     dx = bx - ax;
     dy = by - ay;
-    dz = (track->to.z + origin->z) - az;
-    length = sqrtf(((dx * dx) + (dy * dy)) + (dz * dz));
+    dz = bz - az;
+    length = sqrtf(dx * dx + dy * dy + dz * dz);
     inverse = 1.0f / length;
     dx *= inverse;
     dy *= inverse;
     dz *= inverse;
-    t = ((dx * ex) + (dy * ey)) + (dz * ez);
+    t = dx * ex + dy * ey + dz * ez;
     if (t < 0.0f) {
         origin->x = ax;
         origin->y = ay;
         origin->z = az;
-    } else
-        if (length < t) {
+    } else if (t > length) {
         origin->x = bx;
         origin->y = by;
         origin->z = bz;
     } else {
-        origin->x = (dx * t) + ax;
-        by = dy * t;
-        origin->y = ay + by;
-        origin->z = (dz * t) + az;
+        dx *= t;
+        dy *= t;
+        dz *= t;
+        dx += ax;
+        dy += ay;
+        dz += az;
+        origin->x = dx;
+        origin->y = dy;
+        origin->z = dz;
     }
-    bz = track->to.z + origin->z;
 }

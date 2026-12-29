@@ -1,19 +1,18 @@
 #include "common.h"
-#include "slots.h"
 
-extern s32 gFogColor;
+extern s32 D_0023B17C;
 
 void FogGetColor(s32 *arg0) {
-    *arg0 = gFogColor;
+    *arg0 = D_0023B17C;
 }
 
 extern s32 D_00249514;
 extern u8 D_00249518[];
 
-void FogRestore(void) {
+void func_00222188(void) {
     if (D_00249514 != 0) {
-        njSetFogColor(gFogColor);
-        (*(void (**)(u8 *))njSetFogTableSlot)(D_00249518);
+        (*(void (**)(s32))0x1009A4)(D_0023B17C);
+        (*(void (**)(u8 *))0x1009AC)(D_00249518);
         D_00249514 = 0;
     }
 }

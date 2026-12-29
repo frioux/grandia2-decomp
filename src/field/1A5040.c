@@ -6,7 +6,7 @@ typedef struct {
     u8 pad4C[0x20];
 } Member;
 
-extern Member *gMembers;
+extern Member *D_0023A360;
 
 typedef struct {
     void *texture;
@@ -42,22 +42,22 @@ typedef struct {
 
 extern Entry *D_0023A37C;
 extern Row *D_0023A380;
-extern Save *gSaveData;
-extern u16 gMenuPage;
-extern u8 gMsgTextColor; /* text colour */
+extern Save *D_0023A358;
+extern u16 D_002397EC;
+extern u8 D_00236DF9; /* text colour */
 extern s32 D_002388E0[];
-extern s32 gMenuTextTexList;
+extern s32 D_002397D8;
 extern s32 D_002388EC;
-extern s32 gMenuHeadingTexList;
+extern s32 D_002397E0;
 
 void MenuDrawItemName(s16 item, s32 row);
 s32 ScriptVarCompare(u8 width, u16 offset, u32 value, u8 op);
-void TextRenderSjisString(TextRender *render, s32 length);
+void TextDrawProportional(TextRender *render, s32 length);
 void TextDrawSjisProportional(s32 file, void *slot, s32 offset, s32 size);
 void MenuDrawSlotEntry(s32 id, s32 index, s32 line, s32 member);
 
 void MenuDrawEquipment(s32 member, s32 row) {
-    Member *m = &gMembers[member];
+    Member *m = &D_0023A360[member];
 
     MenuDrawItemName(m->item[0], row++);
     MenuDrawItemName(m->item[1], row++);
@@ -74,11 +74,11 @@ void MenuDrawSkillName(s32 index, u16 value) {
 
     entry += index;
     if (ScriptVarCompare(1, 8, value, 4) != 0) {
-        TextDrawSjisProportional(D_002388EC, &gMenuHeadingTexList, 0, 0x200);
+        TextDrawSjisProportional(D_002388EC, &D_002397E0, 0, 0x200);
     } else {
         TextRender r;
 
-        r.texture = &gMenuHeadingTexList;
+        r.texture = &D_002397E0;
         r.page = 0;
         r.width = 0x1E0;
         r.height = 0x18;
@@ -86,7 +86,7 @@ void MenuDrawSkillName(s32 index, u16 value) {
         r.y = 0;
         r.stride = 0x200;
         r.text = entry->name;
-        TextRenderSjisString(&r, 0x28);
+        TextDrawProportional(&r, 0x28);
     }
 }
 
@@ -94,7 +94,7 @@ void MenuDrawSkillName(s32 index, u16 value) {
  * whose next rank costs more than the points held. */
 void MenuDrawSkills(s32 member, s32 line) {
     Row *row = D_0023A380;
-    Save *save = gSaveData;
+    Save *save = D_0023A358;
     s32 i;
 
     row += member + 1;
@@ -102,26 +102,26 @@ void MenuDrawSkills(s32 member, s32 line) {
         Entry *entry = D_0023A37C;
 
         entry += row->slot[i].entry;
-        if (gMenuPage == 0x4010) {
+        if (D_002397EC == 0x4010) {
             s32 rank = row->slot[i].rank;
 
             if (save->points < entry->need[rank]) {
-                gMsgTextColor = 0xE;
+                D_00236DF9 = 0xE;
             } else if (rank < 5) {
-                gMsgTextColor = 0xF;
+                D_00236DF9 = 0xF;
             } else {
-                gMsgTextColor = 0xE;
+                D_00236DF9 = 0xE;
             }
         } else {
-            gMsgTextColor = 0xE;
+            D_00236DF9 = 0xE;
         }
         if (row->slot[i].entry == 0 || ScriptVarCompare(1, 8, row->slot[i].value, 4) != 0) {
-            TextDrawSjisProportional(D_002388E0[1], &gMenuTextTexList, line++, 0x100);
+            TextDrawSjisProportional(D_002388E0[1], &D_002397D8, line++, 0x100);
         } else if (row->slot[i].rank == 0) {
-            TextDrawSjisProportional(D_002388E0[0], &gMenuTextTexList, line++, 0x100);
+            TextDrawSjisProportional(D_002388E0[0], &D_002397D8, line++, 0x100);
         } else {
             MenuDrawSlotEntry(-1, row->slot[i].entry, line++, member);
         }
     }
-    gMsgTextColor = 0xF;
+    D_00236DF9 = 0xF;
 }

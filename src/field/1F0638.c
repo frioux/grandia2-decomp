@@ -52,16 +52,16 @@ typedef struct OnceFlags {
 
 extern u8 *D_00236E44;
 extern s32 D_002397F4;
-s32 EvtFlagSetByType(s16, s16, s32);
-OnceChr *PartyMemberGet(s32);
-OnceChr *PartyGetMemberById(s32);
-void PartyTrailRefill(void);
+s32 func_001F33D8(s16, s16, s32);
+OnceChr *func_001CEE38(s32);
+OnceChr *func_0020D248(s32);
+void func_001CF6F8(void);
 void FogGetColor(s32 *);
 void FogGetRange(f32 *, f32 *, f32 *, f32 *);
-FogMap *FldCamConfigGet(void);
+FogMap *func_001FCDD8(void);
 void func_0022C0A8(void);
 void func_0022FAE0(void);
-OnceFlags *PartyGetState(void);
+OnceFlags *func_001CBB48(void);
 
 void func_001F0638(OccEntry *o) {
     OccOnce *s = (OccOnce *)((u8 *)(o) + 0x20);
@@ -79,19 +79,19 @@ void func_001F0638(OccEntry *o) {
     switch (((OccOnce *)((u8 *)(o) + 0x20))->kind) {
     case 0:
         if ((u16)(s->type - 4) < 3) {
-            EvtFlagSetByType(s->type, s->id, s->on);
+            func_001F33D8(s->type, s->id, s->on);
         }
         break;
     case 1:
-        EvtFlagSetByType(1, 0xF0, s->on);
+        func_001F33D8(1, 0xF0, s->on);
         if (s->on != 0) {
             D_002397F4 |= 1;
         }
         if (o->flags & 0x100) {
-            EvtFlagSetByType(1, 0xC2, s->on);
+            func_001F33D8(1, 0xC2, s->on);
         }
         {
-            OnceChr *p = PartyMemberGet(0);
+            OnceChr *p = func_001CEE38(0);
             p->vel[0] = 0;
             p->vel[1] = 0;
             p->vel[2] = 0;
@@ -99,7 +99,7 @@ void func_001F0638(OccEntry *o) {
         break;
     case 2:
         for (i = 1; i < 8; i++) {
-            e = PartyGetMemberById(i);
+            e = func_0020D248(i);
             if (e != 0) {
                 if (s->on == 0) {
                     e->stop = 0;
@@ -112,7 +112,7 @@ void func_001F0638(OccEntry *o) {
             }
         }
         if (s->on == 0) {
-            PartyTrailRefill();
+            func_001CF6F8();
         }
         break;
     case 3:
@@ -125,7 +125,7 @@ void func_001F0638(OccEntry *o) {
         s->rangeFrom[1] = range[1];
         s->zFrom[0] = z[0];
         s->zFrom[1] = z[1];
-        fog = (FogEntry *)(*D_00236E44 * 0x74 + (s32)FldCamConfigGet()->entries);
+        fog = (FogEntry *)(*D_00236E44 * 0x74 + (s32)func_001FCDD8()->entries);
         cr = fog->color[0] * 255.0f;
         cg = fog->color[1] * 255.0f;
         cb = fog->color[2] * 255.0f;
@@ -150,7 +150,7 @@ void func_001F0638(OccEntry *o) {
         func_0022FAE0();
         break;
     case 6:
-        p = PartyGetState();
+        p = func_001CBB48();
         if (s->on == 0) {
             p->flags &= ~1;
         } else {

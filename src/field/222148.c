@@ -1,9 +1,8 @@
 #include "common.h"
-#include "slots.h"
 
-extern s32 gFogColor;
+extern s32 D_0023B17C;
 
 void FogSetColor(s32 arg0) {
-    gFogColor = arg0;
-    njSetFogColor(arg0);
+    D_0023B17C = arg0;
+    (*(void (**)(s32))0x1009A4)(arg0);
 }

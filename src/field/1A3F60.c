@@ -1,10 +1,9 @@
 #include "common.h"
 #include "field_text.h"
 
-extern s32 gMenuHeadingTexList;
+extern s32 D_002397E0;
 extern s32 D_002388E4;
 
-void TextRenderSjisString(TextRender *render, s32 length);
 void TextDrawSjisProportional(s32 file, void *slot, s32 offset, s32 size);
 
 typedef struct {
@@ -15,16 +14,16 @@ typedef struct {
     u8 pad4C[4];
 } Item;
 
-extern Item *mapModelTable;
-extern u16 gMenuPage;
-extern s32 gShopScreen;
-extern s32 gMenuTextTexList;
-extern u8 gMsgTextColor; /* text colour */
+extern Item *D_0023A368;
+extern u16 D_002397EC;
+extern s32 D_00239830;
+extern s32 D_002397D8;
+extern u8 D_00236DF9; /* text colour */
 
 void MenuDrawEntryName(u8 *entry) {
     TextRender r;
 
-    r.texture = &gMenuHeadingTexList;
+    r.texture = &D_002397E0;
     r.page = 0;
     r.width = 0x200;
     r.height = 0x18;
@@ -33,28 +32,28 @@ void MenuDrawEntryName(u8 *entry) {
     r.stride = 0x200;
     r.text = entry + 0xC;
     if (entry[0xC] != 0) {
-        TextRenderSjisString(&r, 0x20);
+        TextDrawProportional(&r, 0x20);
     } else {
-        TextDrawSjisProportional(D_002388E4, &gMenuHeadingTexList, 0, 0x200);
+        TextDrawSjisProportional(D_002388E4, &D_002397E0, 0, 0x200);
     }
 }
 
 void MenuDrawItemName(s32 item, s32 page) {
     TextRender r;
-    Item *e = mapModelTable;
+    Item *e = D_0023A368;
 
     e += item;
-    if (gMenuPage == 0) {
+    if (D_002397EC == 0) {
         if (e->target != 0xFFFFFFFF && (e->type == 1 || e->type == 3 || e->type == 0xD)) {
-            gMsgTextColor = 0xF;
+            D_00236DF9 = 0xF;
         } else {
-            gMsgTextColor = 0xE;
+            D_00236DF9 = 0xE;
         }
     }
-    if (gShopScreen != -1 && (gShopScreen & 0xFF) == 0) {
-        gMsgTextColor = 0xE;
+    if (D_00239830 != -1 && (D_00239830 & 0xFF) == 0) {
+        D_00236DF9 = 0xE;
     }
-    r.texture = &gMenuTextTexList;
+    r.texture = &D_002397D8;
     r.page = page;
     r.width = 0xD8;
     r.height = 0x18;
@@ -62,12 +61,12 @@ void MenuDrawItemName(s32 item, s32 page) {
     r.y = 0;
     r.stride = 0x100;
     r.text = e;
-    TextRenderSjisString(&r, 0x12);
-    gMsgTextColor = 0xF;
+    TextDrawProportional(&r, 0x12);
+    D_00236DF9 = 0xF;
 }
 
-extern s32 gMenuEntryListCounts[];
-extern s32 *gMenuEntryLists;
+extern s32 D_002468A8[];
+extern s32 *D_00237398;
 
 void MenuDrawItemList(s32 start, s32 count, s32 page, s32 row) {
     s32 max;
@@ -77,9 +76,9 @@ void MenuDrawItemList(s32 start, s32 count, s32 page, s32 row) {
 
     end = start + count;
     first = start;
-    max = gMenuEntryListCounts[page];
+    max = D_002468A8[page];
     max = max < end ? max : end;
     for (i = 0; first < max; first++, i++) {
-        MenuDrawItemName(gMenuEntryLists[page * 0x100 + first], row + i);
+        MenuDrawItemName(D_00237398[page * 0x100 + first], row + i);
     }
 }

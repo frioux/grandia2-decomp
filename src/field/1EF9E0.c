@@ -34,12 +34,12 @@ typedef struct Haze {
     s32 color;
 } Haze;
 
-void func_00222500(s32, f32);
+void FadeSet(s32, f32);
 void FogSetColor(s32);
-void func_002221E0(f32, f32, f32, f32);
-Haze *FogGet(s32);
+void FogSetRange(f32, f32, f32, f32);
+Haze *func_00221DC0(s32);
 
-void OccFogForward(OccEntry *o) {
+void func_001EF9E0(OccEntry *o) {
     OccFog *s = (OccFog *)((u8 *)(o) + 0x20);
     s32 color;
     f32 r;
@@ -61,22 +61,22 @@ void OccFogForward(OccEntry *o) {
     switch (s->mode) {
     case 0:
         if (s->count == s->time) {
-            func_00222500(s->color, s->range[0]);
+            FadeSet(s->color, s->range[0]);
         } else {
-            func_00222500(s->color, range[0]);
+            FadeSet(s->color, range[0]);
         }
         break;
     case 1:
         if (s->count == s->time) {
             FogSetColor(s->color);
-            func_002221E0(s->z[0], s->range[0], s->z[1], s->range[1]);
+            FogSetRange(s->z[0], s->range[0], s->z[1], s->range[1]);
         } else {
             FogSetColor(color);
-            func_002221E0(z[0], range[0], z[1], range[1]);
+            FogSetRange(z[0], range[0], z[1], range[1]);
         }
         break;
     case 2:
-        h = FogGet(1);
+        h = func_00221DC0(1);
         if (s->count == s->time) {
             h->color = s->color;
             h->unk4 = s->range[0];

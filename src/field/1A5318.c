@@ -36,21 +36,20 @@ typedef struct {
     s32 pointsC;
 } Save;
 
-extern Item *mapModelTable;
+extern Item *D_0023A368;
 extern Entry *D_0023A384;
 extern Set *D_0023A378;
-extern Save *gSaveData;
-extern u16 gMenuPage;
-extern u8 gMsgTextColor;
+extern Save *D_0023A358;
+extern u16 D_002397EC;
+extern u8 D_00236DF9;
 extern s32 D_002388E0[];
-extern s32 gMenuTextTexList;
+extern s32 D_002397D8;
 
-void TextRenderSjisString(TextRender *render, s32 length);
 void TextDrawSjisProportional(s32 file, void *slot, s32 offset, s32 size);
 
 void MenuDrawSetSkill(s32 id, s32 index, s32 line) {
-    Save *save = gSaveData;
-    Item *item = mapModelTable;
+    Save *save = D_0023A358;
+    Item *item = D_0023A368;
     Set *set = D_0023A378;
     Entry *entry = D_0023A384;
     s32 total;
@@ -59,9 +58,9 @@ void MenuDrawSetSkill(s32 id, s32 index, s32 line) {
     if (id != -1) {
         item += id;
         if (item->link == 0xFFFFFFFF) {
-            TextDrawSjisProportional(D_002388E0[0], &gMenuTextTexList, line, 0x100);
+            TextDrawSjisProportional(D_002388E0[0], &D_002397D8, line, 0x100);
         }
-        set += ((Link *) ((u8 *) mapModelTable + item->link))->set;
+        set += ((Link *) ((u8 *) D_0023A368 + item->link))->set;
         total = 0;
         for (i = 0; i < 6; i++) {
             total += set->skill[i].rank;
@@ -70,35 +69,35 @@ void MenuDrawSetSkill(s32 id, s32 index, s32 line) {
     } else if (index != id) {
         entry += index;
     }
-    if (gMenuPage == 0x4110) {
-        gMsgTextColor = 0xF;
+    if (D_002397EC == 0x4110) {
+        D_00236DF9 = 0xF;
         if (total < set->skill[index].limit) {
-            gMsgTextColor = 0xE;
+            D_00236DF9 = 0xE;
         }
         if (entry->kind == 1) {
             if (save->points8 < entry->need[set->skill[index].rank]) {
-                gMsgTextColor = 0xE;
+                D_00236DF9 = 0xE;
             }
         }
         if (entry->kind == 2) {
             if (save->pointsC < entry->need[set->skill[index].rank]) {
-                gMsgTextColor = 0xE;
+                D_00236DF9 = 0xE;
             }
         }
         if (set->skill[index].rank >= 5) {
-            gMsgTextColor = 0xE;
+            D_00236DF9 = 0xE;
         }
     }
-    if (gMenuPage == 0x5200 && set->skill[index].rank == 0) {
-        gMsgTextColor = 0xE;
+    if (D_002397EC == 0x5200 && set->skill[index].rank == 0) {
+        D_00236DF9 = 0xE;
     }
     if (id != -1 || index != id) {
         if (id != -1 && set->skill[index].rank == 0) {
-            TextDrawSjisProportional(D_002388E0[0], &gMenuTextTexList, line, 0x100);
+            TextDrawSjisProportional(D_002388E0[0], &D_002397D8, line, 0x100);
         } else {
             TextRender r;
     
-            r.texture = &gMenuTextTexList;
+            r.texture = &D_002397D8;
             r.page = line;
             r.width = 0xD8;
             r.height = 0x18;
@@ -106,10 +105,10 @@ void MenuDrawSetSkill(s32 id, s32 index, s32 line) {
             r.y = 0;
             r.stride = 0x100;
             r.text = entry;
-            TextRenderSjisString(&r, 0x12);
+            TextDrawProportional(&r, 0x12);
         }
     } else {
-        TextDrawSjisProportional(D_002388E0[0], &gMenuTextTexList, line, 0x100);
+        TextDrawSjisProportional(D_002388E0[0], &D_002397D8, line, 0x100);
     }
-    gMsgTextColor = 0xF;
+    D_00236DF9 = 0xF;
 }

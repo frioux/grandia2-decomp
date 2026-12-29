@@ -1,13 +1,13 @@
 #include "common.h"
 #include "field_msg.h"
 
-extern SndManager gSndManager;
+extern SndManager D_00237238;
 
 s32 SndSlotAlloc(void);
-extern SndSlot *D_00237244; /* gSndManager.slots */
+extern SndSlot *D_00237244; /* D_00237238.slots */
 
-s32 SndEmitterSetVolume(s32 handle, s32 sound);
-void NoteLogAdd(s32 code, char *note);
+s32 SndSlotLoad(s32 handle, s32 sound);
+void func_00207828(s32 code, char *note);
 
 /* A handle with `sound` on it or being loaded: one that has it already, else a
  * free one. */
@@ -16,14 +16,14 @@ s32 SndAlloc(s32 sound) {
     s32 i;
     s32 free;
 
-    for (i = 0; i < gSndManager.slotCount; i++) {
-        SndSlot *slot = (SndSlot *)((s32)gSndManager.slots + i * 8);
+    for (i = 0; i < D_00237238.slotCount; i++) {
+        SndSlot *slot = (SndSlot *)((s32)D_00237238.slots + i * 8);
         do { /* matching quirk */
         } while (0); /* emits nothing; the disc's registers need it */
         if (slot->used != 0 && slot->sound == sound) {
             if (slot->flags & 1) {
                 if (sdGetStatus(i, &status) == -3) {
-                    SndEmitterSetVolume(i, sound);
+                    SndSlotLoad(i, sound);
                 }
                 return i;
             }
@@ -35,10 +35,10 @@ s32 SndAlloc(s32 sound) {
     }
     free = SndSlotAlloc();
     if (free == -1) {
-        NoteLogAdd(0x70000, 0);
+        func_00207828(0x70000, 0);
         return -1;
     }
-    return SndEmitterSetVolume(free, sound);
+    return SndSlotLoad(free, sound);
 }
 
 
@@ -51,7 +51,7 @@ s32 SndAssign(s32 handle, s32 sound) {
     if (slot->used != 0 && slot->sound == sound) {
         if (slot->flags & 1) {
             if (sdGetStatus(i, &status) == -3) {
-                SndEmitterSetVolume(i, sound);
+                SndSlotLoad(i, sound);
             }
             return i;
         }
@@ -63,5 +63,5 @@ s32 SndAssign(s32 handle, s32 sound) {
             }
         } while (0);
     }
-    return SndEmitterSetVolume(handle, sound);
+    return SndSlotLoad(handle, sound);
 }

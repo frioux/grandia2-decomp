@@ -38,20 +38,20 @@ typedef struct {
     u8 *text;
 } TextRender;
 
-extern Item *mapModelTable;
+extern Item *D_0023A368;
 extern Entry *D_0023A384;
 extern Set *D_0023A378;
 extern s32 D_002388E4;
 extern s32 D_002388EC;
-extern s32 gMenuHeadingTexList;
+extern s32 D_002397E0;
 
-void TextRenderSjisString(TextRender *render, s32 length);
+void TextDrawProportional(TextRender *render, s32 length);
 void TextDrawSjisProportional(s32 file, void *slot, s32 offset, s32 size);
 
 /* Draws the name of the skill in slot `index` of skill `id`'s set (or entry
  * `index` when `id` is -1), or a placeholder while the set's points are short. */
 void MenuDrawSetSkillName(s32 id, s32 index) {
-    Item *item = mapModelTable;
+    Item *item = D_0023A368;
     Set *set = D_0023A378;
     Entry *entry = D_0023A384;
     u8 *base = (u8 *) item;
@@ -77,11 +77,11 @@ void MenuDrawSetSkillName(s32 id, s32 index) {
     }
     if (id != -1 || index != id) {
         if (total < set->skill[index].limit) {
-            TextDrawSjisProportional(D_002388EC, &gMenuHeadingTexList, 0, 0x200);
+            TextDrawSjisProportional(D_002388EC, &D_002397E0, 0, 0x200);
         } else {
             TextRender r;
 
-            r.texture = &gMenuHeadingTexList;
+            r.texture = &D_002397E0;
             r.page = 0;
             r.width = 0x1E0;
             r.height = 0x18;
@@ -89,9 +89,9 @@ void MenuDrawSetSkillName(s32 id, s32 index) {
             r.y = 0;
             r.stride = 0x200;
             r.text = entry->name;
-            TextRenderSjisString(&r, 0x28);
+            TextDrawProportional(&r, 0x28);
         }
     } else {
-        TextDrawSjisProportional(D_002388E4, &gMenuHeadingTexList, 0, 0x200);
+        TextDrawSjisProportional(D_002388E4, &D_002397E0, 0, 0x200);
     }
 }

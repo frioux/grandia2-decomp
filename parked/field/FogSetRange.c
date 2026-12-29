@@ -13,7 +13,7 @@ inline void (**inline_fn())(s32) {
     return (void (**)(s32)) func_0025CCC0Slot;
 }
 
-void func_002221E0(f32 near, f32 lo, f32 far, f32 hi) {
+void FogSetRange(f32 near, f32 lo, f32 far, f32 hi) {
     s32 i;
     f32 inv;
     f32 step;

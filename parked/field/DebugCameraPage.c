@@ -43,7 +43,7 @@ extern s32 D_002364A0;
 extern s32 D_002364A4;
 extern s32 D_002364A8;
 extern s32 D_002364AC;
-extern char *D_00236490[];
+extern char *gDebugOffOn[];
 extern char *D_002364B0[];
 extern char *D_002364C8[];
 extern s8 D_002397FE;
@@ -418,7 +418,7 @@ void DebugCameraPage(void) {
     }
     ((void (*)(s32, const char *, ...)) (*((s32 *) 0x100810)))(0x2000C, STR_0023C268, D_002364C8[(camera->flags >> 1) & 1]);
     ((void (*)(s32, const char *, ...)) (*((s32 *) 0x100810)))(0x2000D, STR_0023C278, camera->rate);
-    ((void (*)(s32, const char *, ...)) (*((s32 *) 0x100810)))(0x2000E, STR_0023C288, D_00236490[D_002397FE]);
+    ((void (*)(s32, const char *, ...)) (*((s32 *) 0x100810)))(0x2000E, STR_0023C288, gDebugOffOn[D_002397FE]);
     ((void (*)(s32, const char *, ...)) (*((s32 *) 0x100810)))(0x2000F, STR_0023C298, (camera->fov * 360.0) / 65536.0);
     ((void (*)(s32, const char *, ...)) (*((s32 *) 0x100810)))(0x20010, STR_0023C2A8, D_00239E28.dist);
     ((void (*)(s32, const char *, ...)) (*((s32 *) 0x100810)))(0x20011, STR_0023C2C0, camera->scale);
@@ -429,5 +429,5 @@ void DebugCameraPage(void) {
     ((void (*)(s32, const char *, ...)) (*((s32 *) 0x100810)))(0x20017, STR_0023C320, D_00239E28.width);
     ((void (*)(s32, const char *, ...)) (*((s32 *) 0x100810)))(0x20018, STR_0023C338, D_00239E28.height);
     ((void (*)(s32, const char *, ...)) (*((s32 *) 0x100810)))(0x20019, STR_0023C350, D_00239E28.unk10, D_00239E28.unk14);
-    ((void (*)(s32, const char *, ...)) (*((s32 *) 0x100810)))(0x2001B, STR_0023C370, D_00236490[D_0023980D.bit]);
+    ((void (*)(s32, const char *, ...)) (*((s32 *) 0x100810)))(0x2001B, STR_0023C370, gDebugOffOn[D_0023980D.bit]);
 }

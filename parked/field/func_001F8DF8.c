@@ -1,6 +1,5 @@
 /* score 1124. The case dispatch and one saved address register differ. */
 #include "common.h"
-#include "slots.h"
 
 typedef struct Screen {
     s32 mode;
@@ -15,9 +14,9 @@ extern s32 D_00239374;
 extern s32 D_00239378;
 extern s32 D_0023941C;
 extern s32 D_00239418;
-extern u8 *gFieldWorkBuffer;
+extern u8 *D_0023A3D4;
 extern u8 *D_0023AF68;
-extern s32 D_00239E8C;
+extern s32 gLibVersion;
 
 void func_001F8B28(void);
 
@@ -26,7 +25,7 @@ void func_001F8DF8(void) {
     s32 mode;
     f32 scale;
 
-    switch ((*(s32 (**)(void))syCblCheckBroadcastSlot)()) {
+    switch ((*(s32 (**)(void))0x10175C)()) {
     case 1:
         scale = 1.0f;
         mode = 1;
@@ -40,25 +39,25 @@ void func_001F8DF8(void) {
         mode = 0x3A;
         break;
     }
-    D_00239E8C = (*(s32 (**)(void))func_0025DA60Slot)();
+    gLibVersion = (*(s32 (**)(void))0x100AAC)();
     D_00239E28.scale = scale;
     D_00239E28.mode = mode;
     D_00239806 = 1;
-    (*(void (**)(s32))func_0025D260Slot)(0x120000);
-    njChangeSystem(mode, D_00239818, D_00239806);
-    (*(void (**)(s32, s32))func_002510C0_4Slot)(0xF, 6);
-    njSetAspect(1.0f, scale);
-    njInitVertexBuffer(0xFFFA0000, 0x10000, 0x2C000, 0x10000, 0x4000);
-    func_0025F2C8(&D_00239374, &D_00239378);
+    (*(void (**)(s32))0x100A1C)(0x120000);
+    (*(void (**)(s32, s32, s32))0x10043C)(mode, D_00239818, D_00239806);
+    (*(void (**)(s32, s32))0x103E20)(0xF, 6);
+    (*(void (**)(f32, f32))0x100950)(1.0f, scale);
+    (*(void (**)(s32, s32, s32, s32, s32))0x10072C)(0xFFFA0000, 0x10000, 0x2C000, 0x10000, 0x4000);
+    (*(void (**)(s32 *, s32 *))0x1017B8)(&D_00239374, &D_00239378);
     func_001F8B28();
-    njInitMatrix(D_0023941C, 0x40, 1);
-    D_00239418 = (s32)gFieldWorkBuffer;
-    (*(void (**)(u8 *, s32))njInit3DSlot)(gFieldWorkBuffer, 0x800);
-    D_0023AF68 = gFieldWorkBuffer + 0x21000;
-    (*(void (**)(void))func_002595A0Slot)();
-    (*(void (**)(s32))njPolygonCullingSlot)(1);
-    njControl3D(0);
-    CamFollowRequest(0xFF);
-    njSetBorderColor(0);
+    (*(void (**)(s32, s32, s32))0x100710)(D_0023941C, 0x40, 1);
+    D_00239418 = (s32)D_0023A3D4;
+    (*(void (**)(u8 *, s32))0x100704)(D_0023A3D4, 0x800);
+    D_0023AF68 = D_0023A3D4 + 0x21000;
+    (*(void (**)(void))0x100718)();
+    (*(void (**)(s32))0x100800)(1);
+    (*(void (**)(s32))0x100594)(0);
+    (*(void (**)(s32))0x100968)(0xFF);
+    (*(void (**)(s32))0x100958)(0);
     NO_TAIL_CALL();
 }

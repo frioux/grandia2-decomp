@@ -8,8 +8,6 @@
 
 #include "common.h"
 #include "sd.h"
-#include "field_pad.h"
-#include "slots.h"
 
 /* MsgState.flags */
 #define MSG_RUN_ON_REQUEST 0x01
@@ -151,33 +149,68 @@ typedef struct {
     s32 unk4;
 } SndStatus;
 
-/* The sound driver, through the main executable's table at 0x102200. */
-#define sdPrepare (*(s32 (**)(void *))sdPrepare_3Slot)
+/* The sound driver, through the main executable's table at 0x102200. The tables
+ * are words, not function pointers: read as such, an entry is loaded after the
+ * words of the request before the call are stored. */
+#define sdPrepare ((s32 (*)(void *))*(s32 *)0x102220)
+#define sdGetStatus ((s32 (*)(s32, SdStatus *))*(s32 *)0x10222C)
+#define sdPlay ((s32 (*)(void *))*(s32 *)0x102238)
+#define sdStop ((void (*)(s32))*(s32 *)0x102240)
+
+/* A bank of sound effects in memory, for the driver to copy. */
+typedef struct {
+    s32 unk0;
+    s32 bank;    /* its number, the bank's first half word */
+    s32 address;
+    s32 unkC;
+} SndBankRequest;
+
+#define sdLoadBank ((void (*)(SndBankRequest *))*(s32 *)0x102248)
+#define sdLoadBankEnd ((void (*)(void))*(s32 *)0x102250)
+
+static inline void SndSendBank(s16 *bank) {
+    SndBankRequest r;
+
+    r.bank = *bank;
+    r.unk0 = 0;
+    r.address = (s32)bank;
+    r.unkC = 0;
+    sdLoadBank(&r);
+    sdLoadBankEnd();
+}
 
 /* The C library, through the table at 0x101900. */
-#define sysSprintf (*(s32 (**)(char *, char *, ...))sprintfSlot)
-#define sysMemset (*(void *(**)(void *, s32, s32))memsetSlot)
-#define sysMemcpy (*(void *(**)(void *, void *, s32))memcpySlot)
+#define sysSprintf ((s32 (*)(char *, char *, ...))*(s32 *)0x101998)
+#define sysMemset ((void *(*)(void *, s32, s32))*(s32 *)0x10199C)
+#define sysMemcpy ((void *(*)(void *, void *, s32))*(s32 *)0x1019A0)
+
+/* The game's controller state: buttons newly pressed this frame at +0x10. */
+typedef struct {
+    u8 pad0[8];
+    s32 held;
+    s32 unkC;
+    s32 pressed;
+} FieldPad;
 
 #define PAD_B 0x02
 #define PAD_A 0x04
 #define PAD_UP 0x10
 #define PAD_DOWN 0x20
 
-extern MsgState gMsgState;
-extern MsgWindow gMsgWindow;
+extern MsgState D_00236CC0;
+extern MsgWindow D_00236CE8;
 extern MsgChannel D_00236D28[MSG_CHANNELS];
 
 extern MsgBox D_00236CD0[2];
-extern MsgPortrait gMsgPortraits[MSG_PORTRAITS];
+extern MsgPortrait D_00236D10[MSG_PORTRAITS];
 
-#define gMsg gMsgState
+#define gMsg D_00236CC0
 #define gBoxes D_00236CD0
-#define gPortraits gMsgPortraits
-#define gWin gMsgWindow
+#define gPortraits D_00236D10
+#define gWin D_00236CE8
 #define gChannels D_00236D28
 
-s32 EvtScnrFlagGet(s32 flag);
+s32 ScriptFlagTest(s32 flag);
 SndManager *SndGetManager(void);
 s32 SndAlloc(s32 sound);
 s32 SndPlay(s32 handle, s32 sound);

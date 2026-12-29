@@ -70,53 +70,53 @@ typedef struct  {
     u8 unk0[4];
     s32 money;
 } SaveItems;
-extern SaveItems *gSaveData;
-extern MovingWindow *gMovingWindows;
+extern SaveItems *D_0023A358;
+extern MovingWindow *D_0023848C;
 extern s32 D_00246BCC;
-extern u8 gShopScreen;
-extern NJS_TEXLIST gMenuTexList;
-extern NJS_TEXLIST gMenuTextTexList;
+extern u8 D_00239830;
+extern NJS_TEXLIST D_002397D0;
+extern NJS_TEXLIST D_002397D8;
 extern NJS_TEXANIM D_00238370[];
-extern NJS_TEXANIM gMenuDigitAnim[];
-extern void func_00222518(f32 *a, f32 *b);
-extern void MenuMovingWindowDraw(MovingWindow *window, s32 style);
-extern void MenuMovingWindowDrawDivider(MovingWindow *window, s32 style);
-extern void MenuDrawNumber(s32 value, NJS_SPRITE *sprite, f32 pri, s32 arg2, u8 digits);
+extern NJS_TEXANIM D_002410E0[];
+extern void FadeGet(f32 *a, f32 *b);
+extern void func_001BF728(MovingWindow *window, s32 style);
+extern void func_001BFD38(MovingWindow *window, s32 style);
+extern void func_001BE7E0(s32 value, NJS_SPRITE *sprite, f32 pri, s32 arg2, u8 digits);
 
-void ShopDrawTotals(void) {
+void func_001C3E78(void) {
     NJS_SPRITE sprite;
     f32 a;
     f32 b;
     SaveItems *save;
     s32 selling = D_00246BCC;
-    MovingWindow *window = gMovingWindows;
+    MovingWindow *window = D_0023848C;
     s32 i;
 
     sprite.tanim = D_00238370;
-    save = gSaveData;
-    sprite.tlist = &gMenuTexList;
+    save = D_0023A358;
+    sprite.tlist = &D_002397D0;
     sprite.ang = 0;
     sprite.sx = 1.0f;
     sprite.sy = 1.0f;
     sprite.p.z = 0.0f;
-    func_00222518(&a, &b);
+    FadeGet(&a, &b);
     for (i = 4; i >= 0; i--, window++) {
-        MenuMovingWindowDraw(window, 0);
+        func_001BF728(window, 0);
     }
-    MenuMovingWindowDrawDivider(window, 0);
-    window = gMovingWindows;
+    func_001BFD38(window, 0);
+    window = D_0023848C;
     if ((window->frames == 0) && (b == 0.0f)) {
         sprite.p.x = 32.0f;
         sprite.p.y = 40.0f;
         DrawSprite2D(&sprite, 0, -16.0f, 0x22);
-        sprite.tlist = &gMenuTextTexList;
+        sprite.tlist = &D_002397D8;
         sprite.p.x = 70.0f;
         sprite.p.y = 44.0f;
         sprite.tanim = D_00238370;
         DrawSprite2D(&sprite, 1, -16.0f, 0x22);
         D_00238370[2].texid = 13;
         sprite.p.x = window[1].window.x + 120.0f;
-        if (gShopScreen != 0x30) {
+        if (D_00239830 != 0x30) {
             sprite.p.y = window[1].window.y - 48.0f;
         } else {
             sprite.p.y = window[2].window.y - 48.0f;
@@ -126,15 +126,15 @@ void ShopDrawTotals(void) {
         while (0);
         DrawSprite2D(&sprite, 2, -16.0f, 0x22);
         sprite.p.x += 108.0f;
-        sprite.tlist = &gMenuTexList;
-        sprite.tanim = gMenuDigitAnim;
-        MenuDrawNumber(save->money, &sprite, -16.0f, 1, 7);
+        sprite.tlist = &D_002397D0;
+        sprite.tanim = D_002410E0;
+        func_001BE7E0(save->money, &sprite, -16.0f, 1, 7);
         DrawSprite2D(&sprite, 24, -16.0f, 0x22);
     }
-    sprite.tlist = &gMenuTextTexList;
+    sprite.tlist = &D_002397D8;
     sprite.tanim = D_00238370;
-    if ((gShopScreen == 0) || (selling != 0)) {
-        if (window || gShopScreen) {
+    if ((D_00239830 == 0) || (selling != 0)) {
+        if (window || D_00239830) {
             sprite.p.x = window[2].window.x + 48.0f;
             sprite.p.y = window[2].window.y;
         } else {

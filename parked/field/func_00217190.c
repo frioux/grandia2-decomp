@@ -49,7 +49,7 @@ extern f32 D_0023AF70;
 extern f32 D_0023AF74;
 extern f32 D_0023AF78;
 extern s32 D_0023AFE0;
-extern s32 D_00239EC4;
+extern s32 gDrawObjects;
 extern s32 (*D_0023AF28[2])(f32 *, f32);
 extern void func_002170A0(void);
 extern void func_002148B0();
@@ -125,7 +125,7 @@ void func_00217190(S217190 *obj) {
                 if (mode != 0) {
                     draw:
                     D_0023AF12 = 1;
-                    D_00239EC4++;
+                    gDrawObjects++;
                     if (mode == 2) {
                         D_0023AF12 = 0;
                     }
