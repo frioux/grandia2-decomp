@@ -13,7 +13,7 @@ void func_002739E8(s32 a, s32 b, s32 c) {
 
 extern u32 D_003E98A0[];
 extern char D_003FE610[];
-extern void scePrintf(char *);
+extern void scePrintf(char *, ...);
 
 u32 thTex_Get_ClutPt(s32 bits, u32 i) {
     u32 r;
@@ -76,4 +76,61 @@ void func_00273A88(s32 format, s32 bank) {
         sceGsSyncPath(0, 0);
         __asm__ volatile("ei");
     }
+}
+
+/* the GS ALPHA register and its pixel-adding constant, as an A+D packet quadword */
+typedef struct {
+    u32 alpha; /* A, B, C, D, two bits each */
+    s32 fix;
+    u64 address;
+} GsAlphaPacket;
+
+extern s32 njBlendSrcMode;
+extern s32 njBlendDstMode;
+extern char D_003FE640[];
+extern char D_003FE670[];
+extern char D_003FE6A8[];
+
+void th_alphablend(GsAlphaPacket *packet) {
+    s32 a = 0;
+    u32 d = 1;
+    s32 c = 0;
+    s32 b = 1;
+    s32 fix = 0x80;
+
+    if (njBlendSrcMode == 8) {
+        switch (njBlendDstMode) {
+        case 6:
+            do { /* matching quirk */
+            } while (0);
+            break;
+        case 10:
+            a = 0;
+            b = 2;
+            break;
+        }
+    } else if (njBlendSrcMode == 10) {
+        if (njBlendDstMode == 10) {
+            a = 0;
+            b = 2;
+            c = 2;
+        } else {
+            scePrintf(D_003FE640, njBlendDstMode);
+        }
+    } else if (njBlendSrcMode == 11) {
+        if (njBlendDstMode == 9) {
+            a = 2;
+            b = 2;
+            c = 2;
+            d = 0;
+        } else {
+            scePrintf(D_003FE670, njBlendDstMode);
+        }
+    } else {
+        scePrintf(D_003FE6A8, njBlendSrcMode);
+    }
+    packet->address = 0x42; /* ALPHA_1 */
+    packet->fix = fix;
+    packet->alpha = a;
+    packet->alpha = ((d << 6) | packet->alpha) | ((b << 2) | (c << 4));
 }
