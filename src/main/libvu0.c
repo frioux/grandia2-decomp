@@ -3,9 +3,10 @@
 
 /* libvu0: vectors and matrices on vector unit 0 in macro mode. The two `.word`
  * instructions are `vsqrt`, which the assembler encodes differently. */
-
 typedef f32 sceVu0FVECTOR[4];
+
 typedef f32 sceVu0FMATRIX[4][4];
+
 typedef s32 sceVu0IVECTOR[4];
 
 extern s128 sceVpu0ResetPacket[];
