@@ -19,7 +19,7 @@ typedef struct {
     s32 defeats;
     s32 continues;
     u16 options; /* a bit for each of the options page's choices */
-    u8 pad22;
+    u8 talking;          /* bit 0: the leader is talking to someone */
     s8 ai; /* the tactic when the whole party is set at once */
     s8 itemCount[SAVE_ITEM_COUNT];
     u8 pad344[0xE0];

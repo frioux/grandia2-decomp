@@ -812,8 +812,8 @@ static inline void vset(f32 *d, f32 x, f32 y, f32 z) {
     d[2] = z;
 }
 
-void EvtAreaSetDefault(s32 arg0, EvtArea *arg1) {
-    EvtArea *o = &evtAreas->areas[arg0];
+void EvtAreaSetDefault(s32 index, EvtArea *area) {
+    EvtArea *o = &evtAreas->areas[index];
 
     o->state = 1;
     o->id = 0;
@@ -826,8 +826,8 @@ void EvtAreaSetDefault(s32 arg0, EvtArea *arg1) {
     o->ofs[0] = 100.0f;
     o->ofs[2] = 100.0f;
     o->radius = 86.6025f;
-    vset(arg1->shapeData.box, 100.0f, 100.0f, 100.0f);
-    arg1->result = 0;
+    vset(area->shapeData.box, 100.0f, 100.0f, 100.0f);
+    area->result = 0;
 }
 
 /* Draws one event area, for debugging. */

@@ -2,46 +2,18 @@
 #include "common.h"
 #include "slots.h"
 #include "field_treasure.h"
-
-typedef struct {
-    s32 unk0;
-    u32 flags;
-    s32 unk8;
-    f32 y;
-    u8 unk10[0x8];
-    s32 rot;
-    s32 rx;
-    u8 unk20[0x4];
-    f32 scale[3];
-    u8 unk30[0x2];
-    u16 drawFlags;
-    u8 unk34[0x2];
-    u8 frame;
-} Part;
-
-typedef struct {
-    u8 unk0[0x18];
-    s32 turn;
-    u8 unk1C[0x4];
-    f32 scale[3];
-    u8 unk2C[0x34];
-    f32 size;
-} Fig;
+#include "field_mdlpool.h"
+#include "field_node.h"
 
 extern s32 *FieldStaticAlloc32(s32);
-extern s32 MdlPoolSelect(s32 *);
-extern s32 MdlPoolReset();
-extern s32 gFldTreasurePool;
+extern MdlPool gFldTreasurePool;
 extern s32 gFldTreasurePulseTimer;
 extern s32 gFldTreasurePulseShrink;
 extern u8 gDebugDispFlags;
 extern s32 gFieldInputLock;
-Part *ChrModelFindPart(void *, s32);
-void FldMoveCmdModelFade(void *, s32, f32, f32, s32);
-void ChrModelDraw(void *);
-void ShadowDrawObj(void *, f32);
+void FldMoveCmdModelFade(ChrModel *, s32, f32, f32, s32);
+void ShadowDrawObj(ChrModel *, f32);
 s32 SaveFlagTest(s32);
-Part *ChrModelGetPartByIndex(void *, s32);
 
 void FldTreasureAlloc(void) {
     gFldTreasureList = (FldTreasureList *)FieldStaticAlloc32(0x1000);
@@ -54,11 +26,11 @@ void FldTreasureClear(void) {
     gFldTreasureList->count = 0;
 }
 
-void FldTreasureSetCount(s32 arg0) {
-    gFldTreasureList->count = arg0;
+void FldTreasureSetCount(s32 count) {
+    gFldTreasureList->count = count;
 }
 
-void *FldTreasureFindById(s16 id) {
+FldTreasure *FldTreasureFindById(s16 id) {
     s32 i;
 
     if (id < 0) {
@@ -72,7 +44,7 @@ void *FldTreasureFindById(s16 id) {
     return 0;
 }
 
-/* The area of an index, or nothing when there is none. */
+/* The treasure of an index, or nothing when there is none. */
 FldTreasure *FldTreasureGet(s16 id) {
     s32 n = id;
 
@@ -102,30 +74,30 @@ void FldTreasureUpdate(void) {
     for (i = 0; i < gFldTreasureList->count; i++) {
         FldTreasure *item = &gFldTreasureList->items[i];
         s32 kind, keep, moving;
-        Part *part;
-        Fig *fig;
+        FieldNode *part;
+        ChrModel *fig;
 
         if ((item->state & 3) != 3) {
             continue;
         }
         kind = item->kind;
-        keep = item->open;
-        if ((frame & 1) && kind == 3) {
+        keep = item->lidded;
+        if ((frame & 1) && kind == FLD_TREASURE_SWITCH) {
             continue;
         }
         switch (kind) {
-        case 3:
-            fig = (Fig *)item->model;
+        case FLD_TREASURE_SWITCH:
+            fig = item->model;
             part = ChrModelFindPart(fig, 1);
-            part->flags &= ~2;
-            part->rx = (part->rx + 0x28F) & 0xFFFF;
+            part->state &= ~FIELD_NODE_NO_ROTATE;
+            part->angle[1] = (part->angle[1] + 0x28F) & 0xFFFF;
             part = ChrModelFindPart(fig, 2);
-            part->flags &= ~2;
-            part->rx = (part->rx - 0x28F) & 0xFFFF;
+            part->state &= ~FIELD_NODE_NO_ROTATE;
+            part->angle[1] = (part->angle[1] - 0x28F) & 0xFFFF;
             part = ChrModelFindPart(fig, 3);
-            part->flags &= ~2;
-            part->flags &= ~4;
-            part->rx = (part->rx - 0x51E) & 0xFFFF;
+            part->state &= ~FIELD_NODE_NO_ROTATE;
+            part->state &= ~FIELD_NODE_NO_SCALE;
+            part->angle[1] = (part->angle[1] - 0x51E) & 0xFFFF;
             s = part->scale[0];
             if (gFldTreasurePulseShrink == 0) {
                 s += 0.006f;
@@ -136,18 +108,18 @@ void FldTreasureUpdate(void) {
             part->scale[1] = s;
             part->scale[2] = s;
             break;
-        case 2:
-            ((Fig *)item->model)->turn -= 0x51E;
+        case FLD_TREASURE_SPINNER:
+            item->model->ang[1] -= 0x51E;
             break;
-        case 4:
-            fig = (Fig *)item->model;
-            fig->turn = (fig->turn - 0x28F) & 0xFFFF;
+        case FLD_TREASURE_PULSING:
+            fig = item->model;
+            fig->ang[1] = (fig->ang[1] - 0x28F) & 0xFFFF;
             if (item->time < 25) {
-                fig->scale[0] += 0.004f;
-                fig->scale[2] = fig->scale[1] = fig->scale[0];
+                fig->scl[0] += 0.004f;
+                fig->scl[2] = fig->scl[1] = fig->scl[0];
             } else {
-                fig->scale[0] -= 0.004f;
-                fig->scale[2] = fig->scale[1] = fig->scale[0];
+                fig->scl[0] -= 0.004f;
+                fig->scl[2] = fig->scl[1] = fig->scl[0];
             }
             item->time++;
             if (item->time >= 50) {
@@ -155,24 +127,24 @@ void FldTreasureUpdate(void) {
             }
             break;
         }
-        if (kind == 3 && !(item->state & 4)) {
+        if (kind == FLD_TREASURE_SWITCH && !(item->state & 4)) {
             continue;
         }
         moving = 0;
         do {
-            if (kind == 3) {
+            if (kind == FLD_TREASURE_SWITCH) {
                 break;
             }
-            if (kind == 2) {
+            if (kind == FLD_TREASURE_SPINNER) {
                 break;
             }
-            if (kind == 4) {
+            if (kind == FLD_TREASURE_PULSING) {
                 break;
             }
-            if (kind == 1 && keep == 1) {
+            if (kind == FLD_TREASURE_GOLD && keep == 1) {
                 break;
             }
-            if (kind == 0 && keep == 1) {
+            if (kind == FLD_TREASURE_CHEST && keep == 1) {
                 break;
             }
             moving = 1;
@@ -191,8 +163,8 @@ void FldTreasureUpdate(void) {
             f32 size;
 
             njControl3D(0x2400);
-            fig = (Fig *)item->model;
-            size = fig->size;
+            fig = item->model;
+            size = fig->radius;
             if (50.0f < size) {
                 size = 50.0f;
             }
@@ -207,29 +179,29 @@ void FldTreasureUpdate(void) {
 
 void FldTreasureRestoreOpened(void) {
     s32 i;
-    Part *p;
+    FieldNode *p;
 
     for (i = 0; i < gFldTreasureList->count; i++) {
         FldTreasure *g = &gFldTreasureList->items[i];
 
-        if (g->kind >= 2) {
+        if (g->kind >= FLD_TREASURE_SPINNER) {
             g->state = 3;
         } else if (SaveFlagTest(g->flag) != 0) {
             g->state = 0;
             switch (g->kind) {
-            case 0:
-                if (g->open == 1) {
+            case FLD_TREASURE_CHEST:
+                if (g->lidded == 1) {
                     g->state = 3;
                     p = ChrModelGetPartByIndex(g->model, 1);
-                    p->flags &= ~2;
-                    p->rot -= 0x4000;
+                    p->state &= ~FIELD_NODE_NO_ROTATE;
+                    p->angle[0] -= 0x4000;
                 }
                 break;
-            case 1:
-                if (g->open == 1) {
+            case FLD_TREASURE_GOLD:
+                if (g->lidded == 1) {
                     g->state = 3;
                     p = ChrModelGetPartByIndex(g->model, 1);
-                    p->flags |= 8;
+                    p->state |= FIELD_NODE_NO_DRAW;
                 }
                 break;
             }
@@ -238,61 +210,61 @@ void FldTreasureRestoreOpened(void) {
     }
 }
 
-/* Plays one frame of a gimmick giving way; says whether it has finished. */
+/* Plays frame t of the treasure being taken; says whether it has finished. */
 s32 FldTreasureTakeStep(FldTreasure *g, s32 t) {
 
     s32 kind = g->kind;
-    s32 open = g->open;
+    s32 lidded = g->lidded;
 
     switch (kind) {
-    case 0:
-        if (open == 0) {
+    case FLD_TREASURE_CHEST:
+        if (lidded == 0) {
             if (t < 20) {
-                Part *p = g->model;
-                p->drawFlags |= 0x2000;
-                p->rot += 0xE38;
-                p->y += 5.0f;
-                if (p->frame < 10) {
-                    p->frame = 0;
+                ChrModel *m = g->model;
+                m->attr |= 0x2000;
+                m->ang[1] += 0xE38;
+                m->pos[1] += 5.0f;
+                if (m->alpha < 10) {
+                    m->alpha = 0;
                 } else {
-                    p->frame -= 10;
+                    m->alpha -= 10;
                 }
                 return 0;
             }
         } else {
-            if (open != 1) {
+            if (lidded != 1) {
                 return 1;
             }
             if (t < 20) {
-                Part *p = ChrModelGetPartByIndex(g->model, 1);
-                p->flags &= ~2;
+                FieldNode *p = ChrModelGetPartByIndex(g->model, 1);
+                p->state &= ~FIELD_NODE_NO_ROTATE;
                 if (p != 0) {
-                    p->rot -= 0x333;
+                    p->angle[0] -= 0x333;
                 }
                 return 0;
             }
         }
         break;
-    case 1:
-        if (open == 0) {
+    case FLD_TREASURE_GOLD:
+        if (lidded == 0) {
             if (t < 20) {
-                Part *p = g->model;
-                p->y += 5.0f;
-                p->rot += 0xE38;
-                if (p->frame < 10) {
-                    p->frame = 0;
+                ChrModel *m = g->model;
+                m->pos[1] += 5.0f;
+                m->ang[1] += 0xE38;
+                if (m->alpha < 10) {
+                    m->alpha = 0;
                 } else {
-                    p->frame -= 10;
+                    m->alpha -= 10;
                 }
                 return 0;
             }
         } else {
-            Part *p = ChrModelGetPartByIndex(g->model, 1);
+            FieldNode *p = ChrModelGetPartByIndex(g->model, 1);
             if (t < 20) {
-                p->flags ^= 8;
+                p->state ^= FIELD_NODE_NO_DRAW;
                 return 0;
             }
-            p->flags |= 8;
+            p->state |= FIELD_NODE_NO_DRAW;
             return 1;
         }
         break;

@@ -2,51 +2,30 @@
 #include "common.h"
 #include "field_matrix.h"
 #include "slots.h"
+#include "nj_sprite.h"
+#include "field_model.h"
+#include "field_party.h"
+#include "field_member.h"
 
 #define COS(x) cosf(x)
 #define SIN(x) sinf(x)
 
-typedef struct {
-    f32 pos[3];
-    f32 scale[2];
-    s32 unk14;
-    void *unk18;
-    void *unk1C;
-} __attribute__((aligned(16))) Text;
+typedef NJS_SPRITE IconSprite __attribute__((aligned(16)));
 
-typedef struct {
-    u8 unk0[0x8];
-    f32 pos[3];
-} Model;
-
-typedef struct {
-    u8 unk0[0x2];
-    s16 member;
-    u8 unk4[0x20];
-    Model *model;
-} Chr;
-
-typedef struct {
-    u8 unk0[0x67];
-    u8 status;
-    u8 unk68[0x4];
-} Member;
-
-typedef struct {
-    s16 unk0;
-    s16 count;
-} Party;
+/* matching quirk: the slot read as a word; through njDrawSprite3D's function
+ * pointer the stores before the call are scheduled otherwise */
+#define DrawIcon ((void (*)(IconSprite *, s32, s32))*(s32 *)njDrawSprite3DSlot)
 
 extern u8 gChrTenantIconShown;
-extern f32 gChrTenantIcon[];
+extern f32 gChrTenantIcon[];  /* x, y, z, frame */
 extern Party gParty;
-extern u8 gMsgTexList[];
-extern u8 gFieldStatusIconAnim[];
+extern NJS_TEXLIST gMsgTexList;
+extern NJS_TEXANIM gFieldStatusIconAnim[];
 extern u8 gPartyStatusNew[];
 extern u8 gPartyStatusSeen[];
-extern Member *gMembers;
+extern SaveMember *gMembers;
 s32 ScriptFlagTestBit(s32, s32, s32);
-Chr *PartyMemberGet(s32);
+FieldActor *PartyMemberGet(s32);
 
 /* The heading, in the game's angle units, of a direction on the ground. */
 void FldDirToRot(f32 *v, s32 *out) {
@@ -98,43 +77,45 @@ void FieldPolarOffset(f32 *out, f32 r, f32 pitch, f32 turn) {
     out[2] = (double)r * sp * ct * -1.0;
 }
 
+/* The status icons over the heads of members whose status has just changed, and
+ * the icon over a tenant when one is shown. */
 void FieldHeadIconsDraw(void) {
-    Text t;
+    IconSprite t;
     s32 i;
     s32 k;
     if (gChrTenantIconShown != 0) {
-        t.scale[0] = 1.0f;
-        t.scale[1] = 1.0f;
-        t.unk14 = 0;
-        t.unk18 = gMsgTexList;
-        t.unk1C = gFieldStatusIconAnim;
-        t.pos[0] = gChrTenantIcon[0] + 0.0f;
-        t.pos[1] = gChrTenantIcon[1] + 250.0f;
-        t.pos[2] = gChrTenantIcon[2] + 0.0f;
-        ((void (*)(Text *, s32, s32)) (*((s32 *) 0x100618)))(&t, (s32) (gChrTenantIcon[3] - 1.0f), 0x30);
+        t.sx = 1.0f;
+        t.sy = 1.0f;
+        t.ang = 0;
+        t.tlist = &gMsgTexList;
+        t.tanim = gFieldStatusIconAnim;
+        t.p.x = gChrTenantIcon[0] + 0.0f;
+        t.p.y = gChrTenantIcon[1] + 250.0f;
+        t.p.z = gChrTenantIcon[2] + 0.0f;
+        DrawIcon(&t, (s32) (gChrTenantIcon[3] - 1.0f), 0x30);
     }
     for (i = 0; i < gParty.count; i++) {
         if (ScriptFlagTestBit(0x19, 0, 1) != 0) {
-            Chr *c = PartyMemberGet(i);
-            Member *m = &gMembers[c->member - 1];
+            FieldActor *c = PartyMemberGet(i);
+            SaveMember *m = &gMembers[c->chrNo - 1];
             u8 *seen = &gPartyStatusSeen[i];
             if (m->status != (*seen)) {
                 gPartyStatusNew[i] = m->status & (~(*seen));
                 *seen = m->status;
             }
             if (gPartyStatusNew[i] != 0) {
-                Model *model = c->model;
-                t.scale[0] = 2.0f;
-                t.scale[1] = 2.0f;
-                t.pos[0] = model->pos[0] + 0.0f;
-                t.pos[1] = model->pos[1] + 200.0f;
-                t.pos[2] = model->pos[2] + 0.0f;
-                t.unk14 = 0;
-                t.unk18 = gMsgTexList;
-                t.unk1C = gFieldStatusIconAnim;
+                ChrModel *model = c->model;
+                t.sx = 2.0f;
+                t.sy = 2.0f;
+                t.p.x = model->pos[0] + 0.0f;
+                t.p.y = model->pos[1] + 200.0f;
+                t.p.z = model->pos[2] + 0.0f;
+                t.ang = 0;
+                t.tlist = &gMsgTexList;
+                t.tanim = gFieldStatusIconAnim;
                 for (k = 0; k < 8; k++) {
                     if ((gPartyStatusNew[i] >> k) & 1) {
-                        ((void (*)(Text *, s32, s32)) (*((s32 *) 0x100618)))(&t, k, 0x30);
+                        DrawIcon(&t, k, 0x30);
                     }
                 }
             }

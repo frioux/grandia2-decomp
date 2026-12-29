@@ -12,10 +12,10 @@ typedef struct {
     f32 pos[3];
     f32 angle;
     f32 camYaw;
-    s16 enter;
+    u16 arrival;
     u16 flags;
-    s16 walkFrames;
-    s16 fadeFrames;
+    u16 walkFrames;
+    u16 fadeFrames;
 } EntranceRecord;
 
 EntryPoint *MapEntranceGet(s32);
@@ -34,7 +34,7 @@ void MapEntranceLoad(EntranceRecord *records, s32 count) {
         to->pos[1] = from->pos[1];
         to->flags = from->flags & 1;
         to->pos[2] = from->pos[2];
-        to->enter = from->enter;
+        to->arrival = from->arrival;
         to->camYaw = from->camYaw;
         to->fadeFrames = from->fadeFrames;
         to->angle = from->angle;
@@ -47,8 +47,8 @@ void MapEntranceLoad(EntranceRecord *records, s32 count) {
         if (angle >= 180.0f) {
             angle = -(360.0f - angle);
         }
-        to->walk[0] = -sinf(angle * 3.141592 / 180.0) * 10.0f;
-        to->walk[1] = 0.0f;
-        to->walk[2] = -cosf(angle * 3.141592 / 180.0) * 10.0f;
+        to->dir[0] = -sinf(angle * 3.141592 / 180.0) * 10.0f;
+        to->dir[1] = 0.0f;
+        to->dir[2] = -cosf(angle * 3.141592 / 180.0) * 10.0f;
     }
 }

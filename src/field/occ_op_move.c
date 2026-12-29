@@ -230,7 +230,7 @@ void OccMapJumpForward(OccEntry *o) {
             GuestAttachEnd();
         }
         FldRainFree();
-        gSaveData[0x668] = s->unkA;
+        gSaveData[0x668] = s->compassZone;
         FieldMapRequest(s->map, s->entrance);
     }
 }

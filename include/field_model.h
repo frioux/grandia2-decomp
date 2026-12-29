@@ -32,7 +32,7 @@ typedef struct {
     s32 number;
     ChrMotion *motion;
     ChrMotion *shape; /* moves the vertices: the faces */
-    void *gamt;       /* a "GAMT" chunk, which only the debug menu shows */
+    void *cues;       /* its "GAMT" chunk: the sounds and objects it sets off */
 } ChrMotionEntry;
 
 /* what a loaded model says of one of its nodes */
@@ -70,7 +70,7 @@ typedef struct {
 #define CHR_MOTION_SECOND 0x80 /* in a motion's number: from the second list */
 
 typedef struct ChrModel {
-    s16 unk0;
+    s16 unk0;      /* cleared as a model is placed; never read */
     s16 id;
     s32 flags;     /* FIELD_NODE_NO_TRANSLATE to FIELD_NODE_NO_DRAW */
     f32 pos[3];
@@ -83,7 +83,7 @@ typedef struct ChrModel {
     u8 alpha;
     u8 dim;        /* 0 to 4, how far areas of kind 4 have dimmed its light */
     s16 motion;
-    s16 unk3A;
+    s16 unk3A;     /* never read */
     struct PoolModel *source;
     f32 frame;
     f32 motSpeed;

@@ -133,7 +133,7 @@ void ChrTenantSetupModels(s32 kind, TenantChr *o, TenantDef *src) {
     s32 n;
     s32 i;
 
-    set->unk0 = src->unk10;
+    set->formation = src->formation;
     set->fov = src->fov;
     set->range = src->range;
     set->unk6 = src->unk16;

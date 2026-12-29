@@ -68,7 +68,7 @@ void OccConvertRecords(MapOccRecord *records, s32 count) {
             p->fade = r->byte[0];
             p->fadeTime = r->word[0];
             p->walkDir = r->byte[1];
-            p->unkA = r->word[5];
+            p->compassZone = r->word[5];
             p->x = (s16)r->word[10];
             p->z = (s16)r->word[11];
             break;
