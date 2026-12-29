@@ -13,9 +13,9 @@ extern s32 func_01540270(s32);
 extern s32 func_015402E0(s32);
 extern s32 func_01541758();
 extern s32 func_01541788();
-extern s32 func_015419B0();
+extern s32 BtlMod154CameraShot();
 
-void func_015407E8(s32 a0) {
+void FxMod154Update(s32 a0) {
     s32 v4;
     s32 v8;
     f32 vC;
@@ -41,7 +41,7 @@ void func_015407E8(s32 a0) {
             M(s32, a0, 0x24) = func_01541758;
             if (M(s32, v8, 0x8c) == 184) {
                 M(s32, *(s32 *)btlCameraShotPtr, 0x10) = a0;
-                CameraStart(0, 96, v4, func_015419B0);
+                CameraStart(0, 96, v4, BtlMod154CameraShot);
             } else {
                 CameraStart(2, 96, v4, 0);
             }
@@ -66,7 +66,7 @@ void func_015407E8(s32 a0) {
             M(s32, v4, 0x50)++;
             M(s32, v4, 0x54) = 0;
             M(s32, *(s32 *)btlCameraShotPtr, 0x10) = a0;
-            CameraStart(0, 0, v4, func_015419B0);
+            CameraStart(0, 0, v4, BtlMod154CameraShot);
         }
         break;
     case 4:

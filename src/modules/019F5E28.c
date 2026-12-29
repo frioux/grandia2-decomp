@@ -10,7 +10,7 @@ extern s32 func_019F5DA0(s32);
 extern s32 func_019F6438(s32);
 extern s32 func_019F73D8(s32);
 extern s32 func_019F74F0();
-extern s32 func_019F7E00();
+extern s32 BtlMod19FCameraShot2();
 
 void func_019F5E28(s32 a0) {
     s32 v4;
@@ -64,7 +64,7 @@ void func_019F5E28(s32 a0) {
             M(s32, v8, 0x1c) = 1;
             M(s32, a0, 0x104) = func_019F74F0;
             M(s32, a0, 0x108) = 0;
-            CameraStart(0, 128, a0, func_019F7E00);
+            CameraStart(0, 128, a0, BtlMod19FCameraShot2);
             M(s32, a0, 0x4c) = 0;
             M(s32, a0, 0x54)++;
         case 1:

@@ -9,12 +9,12 @@ extern u8 btlUnitsPtr[];
 extern s32 func_017F0078(s32);
 extern s32 func_017F03C0(s32);
 extern s32 func_017F0CE8();
-extern s32 func_017F12E0();
+extern s32 BtlMod17FCameraShot();
 extern s32 func_017F35C0(s32, s32, s32, s32);
 extern s32 func_017F4088(s32);
 extern s32 func_017F4118(s32);
 
-void func_017F0498(s32 a0) {
+void FxMod17FUpdate(s32 a0) {
     s32 v4;
     s32 v8;
     s32 vC;
@@ -57,7 +57,7 @@ void func_017F0498(s32 a0) {
             func_017F35C0((v8 + 32), ((u8 *)&v10), ((M(s32, a0, 0x18)) + 128), ((u8 *)&v20));
             v4 = (v4 + 1);
         }
-        CameraStart(0, 224, M(s32, a0, 0x18), func_017F12E0);
+        CameraStart(0, 224, M(s32, a0, 0x18), BtlMod17FCameraShot);
         M(s32, a0, 0x8)++;
     case 4:
         if (!(func_017F4088((v8 + 32)))) {

@@ -7018,3 +7018,452 @@ title D_00187CA8 gTitleDirectoryRecords [behaviour] pointers to the two records 
 title D_00187CB4 gTitleDataDirectory [behaviour] the second disc directory TitleLoadDirectories loads
 battle IpPanelUpdate IpPanelFrameUpdate updates the party status panels; the plain name is the slot macro's in slots.h
 field gTextTexNames gTextTexEntries entries of the rendered text texture list; this spelling matches MenuSetupStatusLabels
+modules func_01000000 BtlMod100Entry offset 0 of a unit module, installs the hooks in the record
+modules func_01000060 BtlMod100Load the hook at +0x18 that BATTLE.BIN calls after loading
+modules func_010000C8 BtlMod100Command the hook at +0x14 that takes a command number
+modules func_01000500 BtlMod100Move61Proc the command hook installs it for move number 61
+modules func_01001B90 BtlMod100Move62Proc the command hook installs it for move number 62
+modules func_010056B0 BtlMod100CameraShot passed to CameraStart as the shot function
+modules func_01005848 BtlMod100CameraShot2 passed to CameraStart as the shot function
+modules func_01005940 BtlMod100CameraShot8 passed to CameraStart as the shot function
+modules func_010059F0 BtlMod100CameraShot5 passed to CameraStart as the shot function
+modules func_01005D10 BtlMod100CameraShot6 passed to CameraStart as the shot function
+modules func_01005D88 BtlMod100CameraShot7 passed to CameraStart as the shot function
+modules func_01005F88 BtlMod100CameraShot3 passed to CameraStart as the shot function
+modules func_010061C8 BtlMod100CameraShot9 passed to CameraStart as the shot function
+modules func_010062F8 BtlMod100CameraShot4 passed to CameraStart as the shot function
+modules func_01006BA0 BtlMod100Move63Proc the command hook installs it for move number 63
+modules func_0100A180 BtlMod100CameraShot10 passed to CameraStart as the shot function
+modules func_0100A318 BtlMod100CameraShot11 passed to CameraStart as the shot function
+modules func_0100A470 BtlMod100CameraShot12 passed to CameraStart as the shot function
+modules func_0100A610 BtlMod100CameraShot13 passed to CameraStart as the shot function
+modules func_0100A7B8 BtlMod100CameraShot14 passed to CameraStart as the shot function
+modules func_0100A958 BtlMod100CameraShot15 passed to CameraStart as the shot function
+modules func_0100AB50 BtlMod100CameraShot16 passed to CameraStart as the shot function
+modules func_0100ACF8 BtlMod100CameraShot17 passed to CameraStart as the shot function
+modules func_0100AD98 BtlMod100CameraShot18 passed to CameraStart as the shot function
+modules func_0100AF48 BtlMod100CameraShot19 passed to CameraStart as the shot function
+modules func_0100B138 BtlMod100CameraShot20 passed to CameraStart as the shot function
+modules func_0100B918 BtlMod100Move64Proc the command hook installs it for move number 64
+modules func_0100DFB8 FxMod100Spawn takes the first free slot of a pool of 256 and fills it in
+modules func_0100E3D8 BtlMod100CameraShot21 passed to CameraStart as the shot function
+modules func_0100E4A0 BtlMod100CameraShot22 passed to CameraStart as the shot function
+modules func_0100E550 BtlMod100CameraShot23 passed to CameraStart as the shot function
+modules func_0100E5F8 BtlMod100CameraShot24 passed to CameraStart as the shot function
+modules func_0100E658 BtlMod100CameraShot25 passed to CameraStart as the shot function
+modules func_0100E6C8 BtlMod100CameraShot26 passed to CameraStart as the shot function
+modules func_0100E778 BtlMod100CameraShot27 passed to CameraStart as the shot function
+modules func_0100E818 __pack_d_m100 the module copy of __pack_d of BATTLE.BIN, same code and place in the block
+modules func_0100E948 __unpack_d_m100 the module copy of __unpack_d of BATTLE.BIN, same code and place in the block
+modules func_0100E9E8 __fpadd_parts_d_m100 the module copy of __fpadd_parts_d of BATTLE.BIN, same code and place in the block
+modules func_0100EC28 __adddf3_m100 the module copy of __adddf3 of BATTLE.BIN, same code and place in the block
+modules func_0100EC80 __subdf3_m100 the module copy of __subdf3 of BATTLE.BIN, same code and place in the block
+modules func_0100ECE8 __muldf3_m100 the module copy of __muldf3 of BATTLE.BIN, same code and place in the block
+modules func_0100EF90 __divdf3_m100 the module copy of __divdf3 of BATTLE.BIN, same code and place in the block
+modules func_0100F0F8 __fpcmp_parts_d_m100 the module copy of __fpcmp_parts_d of BATTLE.BIN, same code and place in the block
+modules func_0100F210 __cmpdf2_m100 the module copy of __cmpdf2 of BATTLE.BIN, same code and place in the block
+modules func_0100F260 __floatsidf_m100 the module copy of __floatsidf of BATTLE.BIN, same code and place in the block
+modules func_0100F318 __fixdfsi_m100 the module copy of __fixdfsi of BATTLE.BIN, same code and place in the block
+modules func_0100F3B0 __fixunsdfsi_m100 the module copy of __fixunsdfsi of BATTLE.BIN, same code and place in the block
+modules func_0100F450 __negdf2_m100 the module copy of __negdf2 of BATTLE.BIN, same code and place in the block
+modules func_0100F488 __make_dp_m100 the module copy of __make_dp of BATTLE.BIN, same code and place in the block
+modules func_0100F4B8 __truncdfsf2_m100 the module copy of __truncdfsf2 of BATTLE.BIN, same code and place in the block
+modules func_0100F510 __pack_f_m100 the module copy of __pack_f of BATTLE.BIN, same code and place in the block
+modules func_0100F620 __unpack_f_m100 the module copy of __unpack_f of BATTLE.BIN, same code and place in the block
+modules func_0100F6B0 __fpadd_parts_f_m100 the module copy of __fpadd_parts_f of BATTLE.BIN, same code and place in the block
+modules func_0100F8E8 __addsf3_m100 the module copy of __addsf3 of BATTLE.BIN, same code and place in the block
+modules func_0100F940 __subsf3_m100 the module copy of __subsf3 of BATTLE.BIN, same code and place in the block
+modules func_0100F9A8 __mulsf3_m100 the module copy of __mulsf3 of BATTLE.BIN, same code and place in the block
+modules func_0100FBA0 __divsf3_m100 the module copy of __divsf3 of BATTLE.BIN, same code and place in the block
+modules func_0100FD00 __fpcmp_parts_f_m100 the module copy of __fpcmp_parts_f of BATTLE.BIN, same code and place in the block
+modules func_0100FE18 __cmpsf2_m100 the module copy of __cmpsf2 of BATTLE.BIN, same code and place in the block
+modules func_0100FE68 __floatsisf_m100 the module copy of __floatsisf of BATTLE.BIN, same code and place in the block
+modules func_0100FF20 __fixsfsi_m100 the module copy of __fixsfsi of BATTLE.BIN, same code and place in the block
+modules func_0100FFB0 __fixunssfsi_m100 the module copy of __fixunssfsi of BATTLE.BIN, same code and place in the block
+modules func_01010048 __negsf2_m100 the module copy of __negsf2 of BATTLE.BIN, same code and place in the block
+modules func_01010080 __make_fp_m100 the module copy of __make_fp of BATTLE.BIN, same code and place in the block
+modules func_010100B0 __extendsfdf2_m100 the module copy of __extendsfdf2 of BATTLE.BIN, same code and place in the block
+modules func_010100F0 __muldi3_m100 the module copy of __muldi3 of BATTLE.BIN, same code and place in the block
+modules func_01020000 BtlMod102Entry offset 0 of a unit module, installs the hooks in the record
+modules func_01020060 BtlMod102Load the hook at +0x18 that BATTLE.BIN calls after loading
+modules func_010200C8 BtlMod102Command the hook at +0x14 that takes a command number
+modules func_01020668 BtlMod102Move67Proc the command hook installs it for move number 67
+modules func_01022BC8 BtlMod102CameraShot passed to CameraStart as the shot function
+modules func_01022DA8 BtlMod102CameraShot2 passed to CameraStart as the shot function
+modules func_010232F8 BtlMod102Move68Proc the command hook installs it for move number 68
+modules func_01024620 FxMod102Spawn takes the first free slot of a pool of 64 and fills it in
+modules func_01024E70 BtlMod102CameraShot3 passed to CameraStart as the shot function
+modules func_01025BB0 BtlMod102Move69Proc the command hook installs it for move number 69
+modules func_01026DD0 BtlMod102Move70Proc the command hook installs it for move number 70
+modules func_01030000 BtlMod103Entry offset 0 of a unit module, installs the hooks in the record
+modules func_01030070 BtlMod103Load the hook at +0x18 that BATTLE.BIN calls after loading
+modules func_010300D8 BtlMod103Init the hook at +0x1c, sets up the unit's work
+modules func_01031B50 BtlMod103Command the hook at +0x14 that takes a command number
+modules func_01031D88 BtlMod103Move68Proc the command hook installs it for move number 68
+modules func_010330C8 BtlMod103Move133Proc the command hook installs it for move number 133
+modules func_01034148 BtlMod103Move134Proc the command hook installs it for move number 134
+modules func_01035328 BtlMod103Move73Proc the command hook installs it for move number 73
+modules func_010372D0 BtlMod103CameraShot passed to CameraStart as the shot function
+modules func_010374B0 BtlMod103CameraShot2 passed to CameraStart as the shot function
+modules func_01037A00 BtlMod103Move74Proc the command hook installs it for move number 74
+modules func_01039370 BtlMod103CameraShot3 passed to CameraStart as the shot function
+modules func_01039600 BtlMod103CameraShot5 passed to CameraStart as the shot function
+modules func_01039B20 BtlMod103CameraShot4 passed to CameraStart as the shot function
+modules func_0103A358 BtlMod103Move75Proc the command hook installs it for move number 75
+modules func_0103BE10 BtlMod103CameraShot6 passed to CameraStart as the shot function
+modules func_0103C440 BtlMod103Move76Proc the command hook installs it for move number 76
+modules func_0103E1E8 BtlMod103Move77Proc the command hook installs it for move number 77
+modules func_0103F9F0 BtlMod103Move78Proc the command hook installs it for move number 78
+modules func_010411A0 BtlMod104CameraShot passed to CameraStart as the shot function
+modules func_01041460 BtlMod103Move101Proc the command hook installs it for move number 101
+modules func_01041D80 BtlMod103Move166Proc the command hook installs it for move number 166
+modules func_01043760 FxMod104Spawn takes the first free slot of a pool of 64 and fills it in
+modules func_01043D48 BtlMod104CameraShot2 passed to CameraStart as the shot function
+modules func_01043E20 BtlMod104CameraShot3 passed to CameraStart as the shot function
+modules func_01043EF0 BtlMod104CameraShot4 passed to CameraStart as the shot function
+modules func_01043FF0 BtlMod103Move167Proc the command hook installs it for move number 167
+modules func_01050000 BtlMod105Entry offset 0 of a unit module, installs the hooks in the record
+modules func_01050060 BtlMod105Load the hook at +0x18 that BATTLE.BIN calls after loading
+modules func_010500C8 BtlMod105Command the hook at +0x14 that takes a command number
+modules func_010506F0 BtlMod105Move79Proc the command hook installs it for move number 79
+modules func_01052B20 BtlMod105Move80Proc the command hook installs it for move number 80
+modules func_01054248 FxMod105Spawn takes the first free slot of a pool of 256 and fills it in
+modules func_01054618 BtlMod105CameraShot passed to CameraStart as the shot function
+modules func_010547F8 BtlMod105CameraShot2 passed to CameraStart as the shot function
+modules func_010548E8 BtlMod105CameraShot3 passed to CameraStart as the shot function
+modules func_01054F60 BtlMod105Move81Proc the command hook installs it for move number 81
+modules func_01055F18 BtlMod105CameraShot4 passed to CameraStart as the shot function
+modules func_010567F0 BtlMod105Move82Proc the command hook installs it for move number 82
+modules func_010579B8 FxMod105Spawn2 takes the first free slot of a pool of 128 and fills it in
+modules func_01057CA8 BtlMod105CameraShot5 passed to CameraStart as the shot function
+modules func_01058028 BtlMod105CameraShot6 passed to CameraStart as the shot function
+modules func_01060000 BtlMod106Entry offset 0 of a unit module, installs the hooks in the record
+modules func_01060068 BtlMod106Load the hook at +0x18 that BATTLE.BIN calls after loading
+modules func_010600D0 BtlMod106Command the hook at +0x14 that takes a command number
+modules func_010606F8 BtlMod106Move85Proc the command hook installs it for move number 85
+modules func_01062710 FxMod106Spawn takes the first free slot of a pool of 64 and fills it in
+modules func_01062C50 BtlMod106CameraShot passed to CameraStart as the shot function
+modules func_01062D08 BtlMod106CameraShot2 passed to CameraStart as the shot function
+modules func_01062DB8 BtlMod106CameraShot3 passed to CameraStart as the shot function
+modules func_01062E90 BtlMod106CameraShot4 passed to CameraStart as the shot function
+modules func_01063528 BtlMod106Move86Proc the command hook installs it for move number 86
+modules func_01064F80 BtlMod106CameraShot5 passed to CameraStart as the shot function
+modules func_01065E98 BtlMod106Move87Proc the command hook installs it for move number 87
+modules func_01067278 BtlMod106CameraShot6 passed to CameraStart as the shot function
+modules func_01067410 BtlMod106CameraShot7 passed to CameraStart as the shot function
+modules func_01067560 BtlMod106CameraShot8 passed to CameraStart as the shot function
+modules func_01067770 BtlMod106CameraShot9 passed to CameraStart as the shot function
+modules func_01067D10 BtlMod106Move88Proc the command hook installs it for move number 88
+modules func_01069260 BtlMod106CameraShot11 passed to CameraStart as the shot function
+modules func_01069418 BtlMod106CameraShot10 passed to CameraStart as the shot function
+modules func_01070000 BtlMod107Entry offset 0 of a unit module, installs the hooks in the record
+modules func_01070068 BtlMod107Load the hook at +0x18 that BATTLE.BIN calls after loading
+modules func_01070108 BtlMod107Command the hook at +0x14 that takes a command number
+modules func_01070260 BtlMod107Move160Proc the command hook installs it for move number 160
+modules func_01071FA8 BtlMod107Move91Proc the command hook installs it for move number 91
+modules func_01072F80 FxMod107Spawn takes the first free slot of a pool of 3 and fills it in
+modules func_01073E08 BtlMod107Move92Proc the command hook installs it for move number 92
+modules func_01075888 BtlMod107CameraShot passed to CameraStart as the shot function
+modules func_01075938 BtlMod107CameraShot2 passed to CameraStart as the shot function
+modules func_01075998 BtlMod107CameraShot3 passed to CameraStart as the shot function
+modules func_01075E30 BtlMod107Move93Proc the command hook installs it for move number 93
+modules func_01077440 FxMod107Spawn2 takes the first free slot of a pool of 64 and fills it in
+modules func_01077F78 BtlMod107Move94Proc the command hook installs it for move number 94
+modules func_01080000 BtlMod108Entry offset 0 of a unit module, installs the hooks in the record
+modules func_01080060 BtlMod108Load the hook at +0x18 that BATTLE.BIN calls after loading
+modules func_010800C8 BtlMod108Command the hook at +0x14 that takes a command number
+modules func_010806F0 BtlMod108Move97Proc the command hook installs it for move number 97
+modules func_01082958 BtlMod108Move98Proc the command hook installs it for move number 98
+modules func_01084D48 FxMod108Spawn takes the first free slot of a pool of 6 and fills it in
+modules func_01085DF0 BtlMod108CameraShot passed to CameraStart as the shot function
+modules func_01085EB8 BtlMod108CameraShot4 passed to CameraStart as the shot function
+modules func_010860E0 BtlMod108CameraShot2 passed to CameraStart as the shot function
+modules func_010862C8 BtlMod108CameraShot3 passed to CameraStart as the shot function
+modules func_010866F8 BtlMod108Move99Proc the command hook installs it for move number 99
+modules func_01087C70 FxMod108Spawn2 takes the first free slot of a pool of 4 and fills it in
+modules func_010880A0 BtlMod108CameraShot5 passed to CameraStart as the shot function
+modules func_010884A8 BtlMod108CameraShot6 passed to CameraStart as the shot function
+modules func_010886F0 BtlMod108CameraShot7 passed to CameraStart as the shot function
+modules func_01088848 BtlMod108CameraShot8 passed to CameraStart as the shot function
+modules func_01088E38 BtlMod108Move100Proc the command hook installs it for move number 100
+modules func_01090000 BtlMod109Entry offset 0 of a unit module, installs the hooks in the record
+modules func_01090048 BtlMod109Command the hook at +0x14 that takes a command number
+modules func_010A0000 BtlMod10AEntry offset 0 of a unit module, installs the hooks in the record
+modules func_010A0068 BtlMod10ALoad the hook at +0x18 that BATTLE.BIN calls after loading
+modules func_010A0230 BtlMod10AFree the hook at +0x20, releases its textures
+modules func_010A0288 BtlMod10AInit the hook at +0x1c, sets up the unit's work
+modules func_010D0000 BtlMod10DEntry offset 0 of a unit module, installs the hooks in the record
+modules func_010D0050 BtlMod10DInit the hook at +0x1c, sets up the unit's work
+modules func_010E23B8 BtlMod10ECameraShot passed to CameraStart as the shot function
+modules func_01100000 BtlMod110Entry offset 0 of a unit module, installs the hooks in the record
+modules func_01100050 BtlMod110Init the hook at +0x1c, sets up the unit's work
+modules func_01112498 FxMod111Spawn takes the first free slot of a pool of 16 and fills it in
+modules func_01121960 BtlMod112CameraShot passed to CameraStart as the shot function
+modules func_011323D8 BtlMod113CameraShot passed to CameraStart as the shot function
+modules func_01132578 BtlMod113CameraShot2 passed to CameraStart as the shot function
+modules func_01140000 BtlMod114Entry offset 0 of a unit module, installs the hooks in the record
+modules func_01140058 BtlMod114Load the hook at +0x18 that BATTLE.BIN calls after loading
+modules func_011400D8 BtlMod114Command the hook at +0x14 that takes a command number
+modules func_011401A0 BtlMod114Move1Proc the command hook installs it for move number 1
+modules func_01171960 BtlMod117CameraShot passed to CameraStart as the shot function
+modules func_01180000 BtlMod118Entry offset 0 of a unit module, installs the hooks in the record
+modules func_01180050 BtlMod118Load the hook at +0x18 that BATTLE.BIN calls after loading
+modules func_011B32E0 FxMod11BSpawn takes the first free slot of a pool of 16 and fills it in
+modules func_011B4970 FxMod11BSpawn2 takes the first free slot of a pool of 32 and fills it in
+modules func_011B5078 FxMod11BSpawn3 takes the first free slot of a pool of 24 and fills it in
+modules func_011C4E28 BtlMod11CCameraShot passed to CameraStart as the shot function
+modules func_011C4EF8 BtlMod11CCameraShot2 passed to CameraStart as the shot function
+modules func_01205628 BtlMod120CameraShot passed to CameraStart as the shot function
+modules func_01232028 BtlMod123CameraShot passed to CameraStart as the shot function
+modules func_01232218 BtlMod123CameraShot2 passed to CameraStart as the shot function
+modules func_01243F88 BtlMod124CameraShot2 passed to CameraStart as the shot function
+modules func_01244060 BtlMod124CameraShot passed to CameraStart as the shot function
+modules func_01244130 BtlMod124CameraShot3 passed to CameraStart as the shot function
+modules func_01246178 BtlMod124CameraShot4 passed to CameraStart as the shot function
+modules func_01252378 BtlMod125CameraShot passed to CameraStart as the shot function
+modules func_012F1938 BtlMod12FCameraShot passed to CameraStart as the shot function
+modules func_013522F0 BtlMod135CameraShot passed to CameraStart as the shot function
+modules func_01352520 BtlMod135CameraShot2 passed to CameraStart as the shot function
+modules func_013D58B0 BtlMod13DCameraShot passed to CameraStart as the shot function
+modules func_01401A00 BtlMod140CameraShot passed to CameraStart as the shot function
+modules func_01440000 FxMod144Entry offset 0 of an effect module, allocates the work and returns the per frame function
+modules func_014400B8 FxMod144Spawn takes the first free slot of a pool of 128 and fills it in
+modules func_01441B38 FxMod144Update what the effect module's entry returns, called every frame
+modules func_014432E0 BtlMod144CameraShot passed to CameraStart as the shot function
+modules func_01443460 BtlMod144CameraShot3 passed to CameraStart as the shot function
+modules func_014438A0 BtlMod144CameraShot2 passed to CameraStart as the shot function
+modules func_01450000 FxMod145Entry offset 0 of an effect module, allocates the work and returns the per frame function
+modules func_014508D8 FxMod145Update what the effect module's entry returns, called every frame
+modules func_01451EA8 FxMod145Spawn takes the first free slot of a pool of 16 and fills it in
+modules func_014525F0 FxMod145Spawn2 takes the first free slot of a pool of 128 and fills it in
+modules func_01452B30 BtlMod145CameraShot passed to CameraStart as the shot function
+modules func_01460000 FxMod146Entry offset 0 of an effect module, allocates the work and returns the per frame function
+modules func_01460438 FxMod146Update what the effect module's entry returns, called every frame
+modules func_01470000 FxMod147Entry offset 0 of an effect module, allocates the work and returns the per frame function
+modules func_01470578 FxMod147Update what the effect module's entry returns, called every frame
+modules func_01471768 BtlMod147CameraShot passed to CameraStart as the shot function
+modules func_01480000 FxMod148Entry offset 0 of an effect module, allocates the work and returns the per frame function
+modules func_01480F08 FxMod148Update what the effect module's entry returns, called every frame
+modules func_014827A8 BtlMod148CameraShot3 passed to CameraStart as the shot function
+modules func_014829E0 BtlMod148CameraShot2 passed to CameraStart as the shot function
+modules func_01482B28 BtlMod148CameraShot4 passed to CameraStart as the shot function
+modules func_01482C78 BtlMod148CameraShot passed to CameraStart as the shot function
+modules func_01490000 FxMod149Entry offset 0 of an effect module, allocates the work and returns the per frame function
+modules func_014909D8 FxMod149Update what the effect module's entry returns, called every frame
+modules func_01492098 FxMod149Spawn takes the first free slot of a pool of 32 and fills it in
+modules func_01492880 FxMod149Spawn2 takes the first free slot of a pool of 320 and fills it in
+modules func_01492C68 FxMod149Spawn3 takes the first free slot of a pool of 192 and fills it in
+modules func_014931E8 FxMod149Spawn4 takes the first free slot of a pool of 240 and fills it in
+modules func_01493DC8 BtlMod149CameraShot passed to CameraStart as the shot function
+modules func_01493EE0 BtlMod149CameraShot2 passed to CameraStart as the shot function
+modules func_014A0000 FxMod14AEntry offset 0 of an effect module, allocates the work and returns the per frame function
+modules func_014A03A0 FxMod14AUpdate what the effect module's entry returns, called every frame
+modules func_014B0000 FxMod14BEntry offset 0 of an effect module, allocates the work and returns the per frame function
+modules func_014B0488 FxMod14BUpdate what the effect module's entry returns, called every frame
+modules func_014B1EE0 BtlMod14BCameraShot passed to CameraStart as the shot function
+modules func_014C0000 FxMod14CEntry offset 0 of an effect module, allocates the work and returns the per frame function
+modules func_014C0C70 FxMod14CUpdate what the effect module's entry returns, called every frame
+modules func_014D0000 FxMod14DEntry offset 0 of an effect module, allocates the work and returns the per frame function
+modules func_014D0400 FxMod14DUpdate what the effect module's entry returns, called every frame
+modules func_014E0000 FxMod14EEntry offset 0 of an effect module, allocates the work and returns the per frame function
+modules func_014E0508 FxMod14EUpdate what the effect module's entry returns, called every frame
+modules func_014E0C68 FxMod14ESpawn takes the first free slot of a pool of 5 and fills it in
+modules func_014F0000 FxMod14FEntry offset 0 of an effect module, allocates the work and returns the per frame function
+modules func_014F0508 FxMod14FUpdate what the effect module's entry returns, called every frame
+modules func_014F0C68 FxMod14FSpawn takes the first free slot of a pool of 8 and fills it in
+modules func_01500000 FxMod150Entry offset 0 of an effect module, allocates the work and returns the per frame function
+modules func_01500508 FxMod150Update what the effect module's entry returns, called every frame
+modules func_01500C68 FxMod150Spawn takes the first free slot of a pool of 11 and fills it in
+modules func_01510000 FxMod151Entry offset 0 of an effect module, allocates the work and returns the per frame function
+modules func_01510910 FxMod151Update what the effect module's entry returns, called every frame
+modules func_01511200 BtlMod151CameraShot passed to CameraStart as the shot function
+modules func_015112D8 FxMod151Spawn takes the first free slot of a pool of 8 and fills it in
+modules func_01520000 FxMod152Entry offset 0 of an effect module, allocates the work and returns the per frame function
+modules func_015203A0 FxMod152Update what the effect module's entry returns, called every frame
+modules func_01530000 FxMod153Entry offset 0 of an effect module, allocates the work and returns the per frame function
+modules func_01530930 FxMod153Update what the effect module's entry returns, called every frame
+modules func_01532B40 BtlMod153CameraShot3 passed to CameraStart as the shot function
+modules func_01532C50 BtlMod153CameraShot passed to CameraStart as the shot function
+modules func_01532D60 BtlMod153CameraShot2 passed to CameraStart as the shot function
+modules func_01540000 FxMod154Entry offset 0 of an effect module, allocates the work and returns the per frame function
+modules func_015407E8 FxMod154Update what the effect module's entry returns, called every frame
+modules func_015419B0 BtlMod154CameraShot passed to CameraStart as the shot function
+modules func_01550000 FxMod155Entry offset 0 of an effect module, allocates the work and returns the per frame function
+modules func_01550398 FxMod155Update what the effect module's entry returns, called every frame
+modules func_01560000 FxMod156Entry offset 0 of an effect module, allocates the work and returns the per frame function
+modules func_01560458 FxMod156Update what the effect module's entry returns, called every frame
+modules func_01570000 FxMod157Entry offset 0 of an effect module, allocates the work and returns the per frame function
+modules func_01570660 FxMod157Update what the effect module's entry returns, called every frame
+modules func_01580000 FxMod158Entry offset 0 of an effect module, allocates the work and returns the per frame function
+modules func_015807A0 FxMod158Update what the effect module's entry returns, called every frame
+modules func_015818E8 BtlMod158CameraShot passed to CameraStart as the shot function
+modules func_01590000 FxMod159Entry offset 0 of an effect module, allocates the work and returns the per frame function
+modules func_01590320 FxMod159Update what the effect module's entry returns, called every frame
+modules func_015911C0 BtlMod159CameraShot passed to CameraStart as the shot function
+modules func_015A0000 FxMod15AEntry offset 0 of an effect module, allocates the work and returns the per frame function
+modules func_015A08D8 FxMod15AUpdate what the effect module's entry returns, called every frame
+modules func_015A2210 BtlMod15ACameraShot passed to CameraStart as the shot function
+modules func_015B0000 FxMod15BEntry offset 0 of an effect module, allocates the work and returns the per frame function
+modules func_015B0078 FxMod15BUpdate what the effect module's entry returns, called every frame
+modules func_015B11D8 BtlMod15BCameraShot passed to CameraStart as the shot function
+modules func_015C0000 FxMod15CEntry offset 0 of an effect module, allocates the work and returns the per frame function
+modules func_015C05E0 FxMod15CUpdate what the effect module's entry returns, called every frame
+modules func_015D0000 FxMod15DEntry offset 0 of an effect module, allocates the work and returns the per frame function
+modules func_015D0728 FxMod15DUpdate what the effect module's entry returns, called every frame
+modules func_015D23F0 BtlMod15DCameraShot passed to CameraStart as the shot function
+modules func_015E0000 FxMod15EEntry offset 0 of an effect module, allocates the work and returns the per frame function
+modules func_015E0478 FxMod15EUpdate what the effect module's entry returns, called every frame
+modules func_015F0000 FxMod15FEntry offset 0 of an effect module, allocates the work and returns the per frame function
+modules func_015F0458 FxMod15FUpdate what the effect module's entry returns, called every frame
+modules func_01600000 FxMod160Entry offset 0 of an effect module, allocates the work and returns the per frame function
+modules func_01600710 FxMod160Update what the effect module's entry returns, called every frame
+modules func_01602B40 BtlMod160CameraShot passed to CameraStart as the shot function
+modules func_01610000 FxMod161Entry offset 0 of an effect module, allocates the work and returns the per frame function
+modules func_016109F8 FxMod161Update what the effect module's entry returns, called every frame
+modules func_016126C8 BtlMod161CameraShot passed to CameraStart as the shot function
+modules func_01612850 BtlMod161CameraShot2 passed to CameraStart as the shot function
+modules func_01620000 FxMod162Entry offset 0 of an effect module, allocates the work and returns the per frame function
+modules func_01620078 FxMod162Update what the effect module's entry returns, called every frame
+modules func_01630000 FxMod163Entry offset 0 of an effect module, allocates the work and returns the per frame function
+modules func_01630638 FxMod163Update what the effect module's entry returns, called every frame
+modules func_01640000 FxMod164Entry offset 0 of an effect module, allocates the work and returns the per frame function
+modules func_01640078 FxMod164Update what the effect module's entry returns, called every frame
+modules func_01640CF8 BtlMod164CameraShot passed to CameraStart as the shot function
+modules func_01640DB8 BtlMod164CameraShot2 passed to CameraStart as the shot function
+modules func_01650000 FxMod165Entry offset 0 of an effect module, allocates the work and returns the per frame function
+modules func_01650078 FxMod165Update what the effect module's entry returns, called every frame
+modules func_01660000 FxMod166Entry offset 0 of an effect module, allocates the work and returns the per frame function
+modules func_016611C0 FxMod166Update what the effect module's entry returns, called every frame
+modules func_01670000 FxMod167Entry offset 0 of an effect module, allocates the work and returns the per frame function
+modules func_01670770 FxMod167Update what the effect module's entry returns, called every frame
+modules func_01671CD8 FxMod167Spawn takes the first free slot of a pool of 11 and fills it in
+modules func_01672C28 FxMod167Spawn2 takes the first free slot of a pool of 256 and fills it in
+modules func_01673258 BtlMod167CameraShot2 passed to CameraStart as the shot function
+modules func_01673408 BtlMod167CameraShot3 passed to CameraStart as the shot function
+modules func_01673538 BtlMod167CameraShot4 passed to CameraStart as the shot function
+modules func_01673680 BtlMod167CameraShot passed to CameraStart as the shot function
+modules func_01673948 FxMod167Spawn3 takes the first free slot of a pool of 16 and fills it in
+modules func_01680000 FxMod168Entry offset 0 of an effect module, allocates the work and returns the per frame function
+modules func_01680658 FxMod168Update what the effect module's entry returns, called every frame
+modules func_01690000 FxMod169Entry offset 0 of an effect module, allocates the work and returns the per frame function
+modules func_01690B28 FxMod169Update what the effect module's entry returns, called every frame
+modules func_016923C8 BtlMod169CameraShot passed to CameraStart as the shot function
+modules func_016A0000 FxMod16AEntry offset 0 of an effect module, allocates the work and returns the per frame function
+modules func_016A0400 FxMod16AUpdate what the effect module's entry returns, called every frame
+modules func_016A0F48 BtlMod16ACameraShot passed to CameraStart as the shot function
+modules func_016B0000 FxMod16BEntry offset 0 of an effect module, allocates the work and returns the per frame function
+modules func_016B0F90 FxMod16BUpdate what the effect module's entry returns, called every frame
+modules func_016C0000 FxMod16CEntry offset 0 of an effect module, allocates the work and returns the per frame function
+modules func_016C0C00 FxMod16CUpdate what the effect module's entry returns, called every frame
+modules func_016C25A0 BtlMod16CCameraShot passed to CameraStart as the shot function
+modules func_016C2680 BtlMod16CCameraShot2 passed to CameraStart as the shot function
+modules func_016C2768 BtlMod16CCameraShot3 passed to CameraStart as the shot function
+modules func_016D0000 FxMod16DEntry offset 0 of an effect module, allocates the work and returns the per frame function
+modules func_016D0910 FxMod16DUpdate what the effect module's entry returns, called every frame
+modules func_016D12D8 FxMod16DSpawn takes the first free slot of a pool of 11 and fills it in
+modules func_016E0000 FxMod16EEntry offset 0 of an effect module, allocates the work and returns the per frame function
+modules func_016E0C00 FxMod16EUpdate what the effect module's entry returns, called every frame
+modules func_01700000 FxMod170Entry offset 0 of an effect module, allocates the work and returns the per frame function
+modules func_01700918 FxMod170Update what the effect module's entry returns, called every frame
+modules func_01701F40 BtlMod170CameraShot passed to CameraStart as the shot function
+modules func_01702100 BtlMod170CameraShot2 passed to CameraStart as the shot function
+modules func_01710000 FxMod171Entry offset 0 of an effect module, allocates the work and returns the per frame function
+modules func_01710910 FxMod171Update what the effect module's entry returns, called every frame
+modules func_017112D8 FxMod171Spawn takes the first free slot of a pool of 5 and fills it in
+modules func_01760000 FxMod176Entry offset 0 of an effect module, allocates the work and returns the per frame function
+modules func_01761038 FxMod176Update what the effect module's entry returns, called every frame
+modules func_01761C88 BtlMod176CameraShot passed to CameraStart as the shot function
+modules func_01761D58 BtlMod176CameraShot2 passed to CameraStart as the shot function
+modules func_01761EA0 BtlMod176CameraShot3 passed to CameraStart as the shot function
+modules func_01780000 FxMod178Entry offset 0 of an effect module, allocates the work and returns the per frame function
+modules func_01780468 FxMod178Update what the effect module's entry returns, called every frame
+modules func_01782788 FxMod178Spawn takes the first free slot of a pool of 8 and fills it in
+modules func_01782C68 BtlMod178CameraShot passed to CameraStart as the shot function
+modules func_01782D88 BtlMod178CameraShot2 passed to CameraStart as the shot function
+modules func_01790000 FxMod179Entry offset 0 of an effect module, allocates the work and returns the per frame function
+modules func_01790538 FxMod179Update what the effect module's entry returns, called every frame
+modules func_01791A30 BtlMod179CameraShot passed to CameraStart as the shot function
+modules func_01791B00 BtlMod179CameraShot2 passed to CameraStart as the shot function
+modules func_017A0000 FxMod17AEntry offset 0 of an effect module, allocates the work and returns the per frame function
+modules func_017A0068 FxMod17AUpdate what the effect module's entry returns, called every frame
+modules func_017A0A98 BtlMod17ACameraShot passed to CameraStart as the shot function
+modules func_017B0000 FxMod17BEntry offset 0 of an effect module, allocates the work and returns the per frame function
+modules func_017B0228 FxMod17BUpdate what the effect module's entry returns, called every frame
+modules func_017C0948 BtlMod17CCameraShot passed to CameraStart as the shot function
+modules func_017F0000 FxMod17FEntry offset 0 of an effect module, allocates the work and returns the per frame function
+modules func_017F0498 FxMod17FUpdate what the effect module's entry returns, called every frame
+modules func_017F12E0 BtlMod17FCameraShot passed to CameraStart as the shot function
+modules func_017F4228 __fixsfdi_m17F libgcc __fixsfdi by its code and signature
+modules func_017F4268 __fixunssfdi_m17F libgcc __fixunssfdi by its code and signature
+modules func_017F4360 __floatdidf_m17F libgcc __floatdidf by its code and signature
+modules func_01800A88 BtlMod180CameraShot passed to CameraStart as the shot function
+modules func_01810000 FxMod181Entry offset 0 of an effect module, allocates the work and returns the per frame function
+modules func_018124C8 FxMod181Update what the effect module's entry returns, called every frame
+modules func_01820998 FxMod182Spawn takes the first free slot of a pool of 4 and fills it in
+modules func_01844320 FxMod184Spawn takes the first free slot of a pool of 72 and fills it in
+modules func_01844870 BtlMod184CameraShot passed to CameraStart as the shot function
+modules func_01844A00 BtlMod184CameraShot2 passed to CameraStart as the shot function
+modules func_01866E58 FxMod186Spawn takes the first free slot of a pool of 64 and fills it in
+modules func_01867BF8 BtlMod186CameraShot passed to CameraStart as the shot function
+modules func_018737D0 BtlMod187MovePay takes the move's two point costs from the unit and shows its name, else releases and returns 0
+modules func_01873B58 BtlMod187MoveRelease sends command 128 to the unit of the work record, restores the actor and clears the record
+modules func_01873C38 BtlMod187MoveFinish clears the highlight, restores the volume and ends the unit's action
+modules func_01877BB0 BtlMod187CameraShot passed to CameraStart as the shot function
+modules func_01879908 FxMod187Spawn takes the first free slot of a pool of 64 and fills it in
+modules func_0187A010 BtlMod187CameraShot2 passed to CameraStart as the shot function
+modules func_0187A0C0 BtlMod187CameraShot3 passed to CameraStart as the shot function
+modules func_0187C800 BtlMod187CameraShot4 passed to CameraStart as the shot function
+modules func_0187C9A0 BtlMod187CameraShot5 passed to CameraStart as the shot function
+modules func_01880F38 FxMod188Spawn takes the first free slot of a pool of 32 and fills it in
+modules func_018C8558 FxMod18CSpawn takes the first free slot of a pool of 128 and fills it in
+modules func_018C8DF8 BtlMod18CCameraShot passed to CameraStart as the shot function
+modules func_018C8FE0 BtlMod18CCameraShot2 passed to CameraStart as the shot function
+modules func_018C9130 BtlMod18CCameraShot3 passed to CameraStart as the shot function
+modules func_01908B90 BtlMod190CameraShot passed to CameraStart as the shot function
+modules func_01908D10 BtlMod190CameraShot2 passed to CameraStart as the shot function
+modules func_01908DD0 BtlMod190CameraShot3 passed to CameraStart as the shot function
+modules func_0190B580 BtlMod190CameraShot4 passed to CameraStart as the shot function
+modules func_0190D318 BtlMod190CameraShot5 passed to CameraStart as the shot function
+modules func_019383C8 BtlMod193CameraShot passed to CameraStart as the shot function
+modules func_0193A1D0 FxMod193Spawn takes the first free slot of a pool of 64 and fills it in
+modules func_0193A4A8 BtlMod193CameraShot2 passed to CameraStart as the shot function
+modules func_0193A578 BtlMod193CameraShot3 passed to CameraStart as the shot function
+modules func_0193A5D8 BtlMod193CameraShot4 passed to CameraStart as the shot function
+modules func_0193A660 BtlMod193CameraShot5 passed to CameraStart as the shot function
+modules func_0193D210 FxMod193Spawn2 takes the first free slot of a pool of 256 and fills it in
+modules func_0193D630 BtlMod193CameraShot6 passed to CameraStart as the shot function
+modules func_0193D700 BtlMod193CameraShot7 passed to CameraStart as the shot function
+modules func_0193D7A8 BtlMod193CameraShot8 passed to CameraStart as the shot function
+modules func_0193D830 BtlMod193CameraShot9 passed to CameraStart as the shot function
+modules func_01940400 BtlMod194CameraShot passed to CameraStart as the shot function
+modules func_019404D0 BtlMod194CameraShot2 passed to CameraStart as the shot function
+modules func_01940628 BtlMod194CameraShot3 passed to CameraStart as the shot function
+modules func_01940708 BtlMod194CameraShot4 passed to CameraStart as the shot function
+modules func_019407F0 BtlMod194CameraShot5 passed to CameraStart as the shot function
+modules func_019408C0 BtlMod194CameraShot6 passed to CameraStart as the shot function
+modules func_019A93C8 FxMod19ASpawn takes the first free slot of a pool of 256 and fills it in
+modules func_019A9960 BtlMod19ACameraShot passed to CameraStart as the shot function
+modules func_019ABD70 BtlMod19ACameraShot2 passed to CameraStart as the shot function
+modules func_019D6DB8 BtlMod19DCameraShot passed to CameraStart as the shot function
+modules func_019D6E50 BtlMod19DCameraShot2 passed to CameraStart as the shot function
+modules func_019D8220 BtlMod19DCameraShot3 passed to CameraStart as the shot function
+modules func_019E0000 BtlMod19EEntry offset 0 of a unit module, installs the hooks in the record
+modules func_019E2B00 FxMod19ESpawn takes the first free slot of a pool of 72 and fills it in
+modules func_019F56C0 BtlMod19FCameraShot passed to CameraStart as the shot function
+modules func_019F7E00 BtlMod19FCameraShot2 passed to CameraStart as the shot function
+modules func_019F99F0 BtlMod19FCameraShot3 passed to CameraStart as the shot function
+modules func_019F9B68 BtlMod19FCameraShot4 passed to CameraStart as the shot function
+modules func_019F9D40 BtlMod19FCameraShot5 passed to CameraStart as the shot function
+modules func_019FBFC8 FxMod19FSpawn takes the first free slot of a pool of 32 and fills it in
+modules func_019FC430 BtlMod19FCameraShot6 passed to CameraStart as the shot function
+modules func_019FC5A8 BtlMod19FCameraShot7 passed to CameraStart as the shot function
+modules func_019FC760 BtlMod19FCameraShot8 passed to CameraStart as the shot function
+modules func_019FC908 BtlMod19FCameraShot9 passed to CameraStart as the shot function
+modules func_019FCB38 BtlMod19FCameraShot10 passed to CameraStart as the shot function
+modules func_019FE260 BtlMod19FCameraShot11 passed to CameraStart as the shot function
+modules func_01A02198 FxMod19FSpawn2 takes the first free slot of a pool of 16 and fills it in
+modules func_01A02600 BtlMod19FCameraShot12 passed to CameraStart as the shot function
+modules func_01A02710 BtlMod19FCameraShot13 passed to CameraStart as the shot function
+modules func_01A027E8 BtlMod19FCameraShot14 passed to CameraStart as the shot function
+modules func_01A43640 FxMod1A4Spawn takes the first free slot of a pool of 64 and fills it in
+modules func_01A443E0 BtlMod1A4CameraShot passed to CameraStart as the shot function

@@ -11,8 +11,8 @@ extern s32 func_011C1F58(s32);
 extern s32 func_011C20A0(s32, s32);
 extern s32 func_011C2BC8(s32, s32);
 extern s32 func_011C3D08();
-extern s32 func_011C4E28();
-extern s32 func_011C4EF8();
+extern s32 BtlMod11CCameraShot();
+extern s32 BtlMod11CCameraShot2();
 
 void func_011C24D8(s32 a0) {
     s32 v4;
@@ -36,7 +36,7 @@ void func_011C24D8(s32 a0) {
                 M(f32, v4, 0x154) = ((f32)(M(s16, v8, 0x178)));
                 M(s32, v4, 0x158) = -1;
                 M(s32, v4, 0x15c) = -1;
-                CameraStart(0, 64, a0, func_011C4E28);
+                CameraStart(0, 64, a0, BtlMod11CCameraShot);
                 *(s32 *)v4 = 1;
                 M(s32, a0, 0x54)++;
             }
@@ -67,7 +67,7 @@ void func_011C24D8(s32 a0) {
             if (KeyListFind(a0, 3, 0)) {
                 func_011C20A0(a0, v4);
                 M(s32, a0, 0x104) = func_011C3D08;
-                CameraStart(0, 64, a0, func_011C4EF8);
+                CameraStart(0, 64, a0, BtlMod11CCameraShot2);
                 M(s32, v4, 0x160)++;
                 M(s32, v4, 0x158) = SePlayHeld(0x7cb, (v4 + 0x168));
                 M(s32, a0, 0x4c) = 0;

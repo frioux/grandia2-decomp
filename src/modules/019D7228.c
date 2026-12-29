@@ -9,7 +9,7 @@ extern s32 func_019D7148(s32);
 extern s32 func_019D7920();
 extern s32 func_019D7C90(s32, s32, s32);
 extern s32 func_019D7D68(s32);
-extern s32 func_019D8220();
+extern s32 BtlMod19DCameraShot3();
 
 void func_019D7228(s32 a0) {
     s32 v4;
@@ -84,7 +84,7 @@ void func_019D7228(s32 a0) {
                     }
                     M(s32, v4, 0x48)--;
                     if (M(s32, v4, 0x4c) == 1) {
-                        CameraStart(0, 64, v14, func_019D8220);
+                        CameraStart(0, 64, v14, BtlMod19DCameraShot3);
                     }
                 }
             } else {

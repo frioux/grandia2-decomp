@@ -8,8 +8,8 @@ typedef struct {
 } Block12;
 extern u8 btlUnitsPtr[];
 extern u8 btlActingUnitPtr[];
-extern s32 func_018737D0(s32);
-extern s32 func_01873B58(s32);
+extern s32 BtlMod187MovePay(s32);
+extern s32 BtlMod187MoveRelease(s32);
 
 void func_018725F8(s32 a0) {
     s32 v4;
@@ -27,7 +27,7 @@ void func_018725F8(s32 a0) {
         case 0:
             switch (M(s32, a0, 0x54)) {
             case 0:
-                if (!func_018737D0(a0))
+                if (!BtlMod187MovePay(a0))
                 return;
                 vC = (s32) ((((double) atan2f(M(f32, v8, 0x80) - M(f32, a0, 0x80), M(f32, v8, 0x88) - M(f32, a0, 0x88))) * 65536.0) / 6.283184);
                 if (0x7fff >= ((((s32) ((((double) atan2f(M(f32, v8, 0x80), M(f32, v8, 0x88))) * 65536.0) / 6.283184)) - vC) & 0xffff)) {
@@ -77,7 +77,7 @@ void func_018725F8(s32 a0) {
                         u8 p[58];
                     } e[1];
                 } *) v4)->e[M(s32, a0, 0x74)].a) * 0.0001f);
-                func_01873B58(a0);
+                BtlMod187MoveRelease(a0);
             }
                 break;
             case 3:
@@ -115,7 +115,7 @@ void func_018725F8(s32 a0) {
         case 1:
             if ((!M(s32, a0, 0x54)) || (M(f32, a0, 0x38) == M(f32, a0, 0x40))) {
             M(Block12, a0, 140) = M(Block12, a0, 128);
-            func_01873B58(a0);
+            BtlMod187MoveRelease(a0);
         }
             break;
     }

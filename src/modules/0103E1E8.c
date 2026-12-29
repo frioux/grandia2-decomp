@@ -16,7 +16,7 @@ extern s32 func_0103E0D8(s32);
 extern s32 func_0103F098();
 extern s32 func_0103F308();
 
-void func_0103E1E8(s32 a0) {
+void BtlMod103Move77Proc(s32 a0) {
     s32 v4;
     s32 v8;
     s32 vC;

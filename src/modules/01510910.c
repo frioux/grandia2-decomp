@@ -7,14 +7,14 @@ extern u8 btlCameraShotPtr[];
 extern s32 func_01510608(s32, s32);
 extern s32 func_015108A0(s32);
 extern s32 func_015110C8();
-extern s32 func_01511200();
-extern s32 func_015112D8(s32, s32);
+extern s32 BtlMod151CameraShot();
+extern s32 FxMod151Spawn(s32, s32);
 extern s32 func_015114E8(s32);
 extern s32 func_01512050(s32);
 extern s32 func_01512508(s32);
 extern s32 func_01512F88(s32);
 
-void func_01510910(s32 a0) {
+void FxMod151Update(s32 a0) {
     s32 v4;
     s32 v8;
     s32 vC;
@@ -22,7 +22,7 @@ void func_01510910(s32 a0) {
     switch (M(s32, a0, 0x8)) {
     case 0:
         M(s32, *(s32 *)btlCameraShotPtr, 0x10) = a0;
-        CameraStart(0, 120, 0, func_01511200);
+        CameraStart(0, 120, 0, BtlMod151CameraShot);
         *(s32 *)v4 = 1;
         M(s32, a0, 0xc) = 0;
         M(s32, a0, 0x8)++;
@@ -77,7 +77,7 @@ void func_01510910(s32 a0) {
         while (v8 < 12) {
             if (((struct { u8 pad[120]; struct { s32 a; } e[1]; } *)v4)->e[v8].a > 0) {
                 if (((struct { u8 pad[72]; struct { s32 a; } e[1]; } *)v4)->e[v8].a <= 0) {
-                    func_015112D8(v4, v8);
+                    FxMod151Spawn(v4, v8);
                     ((struct { u8 pad[72]; struct { s32 a; } e[1]; } *)v4)->e[v8].a = 8;
                     ((struct { u8 pad[120]; struct { s32 a; } e[1]; } *)v4)->e[v8].a--;
                 }

@@ -13,8 +13,8 @@ extern u8 btlUnitsPtr[];
 extern u8 btlMoviePlayerPtr[];
 extern u8 D_017A0B80[];
 extern s32 func_017A09C0();
-extern s32 func_017A0A98();
-void func_017A0068(s32 a0)
+extern s32 BtlMod17ACameraShot();
+void FxMod17AUpdate(s32 a0)
 {
   s32 v4;
   s32 v8;
@@ -207,7 +207,7 @@ void func_017A0068(s32 a0)
     {
       movSetBlendMode(*((s32 *) (*((s32 *) btlMoviePlayerPtr))), 2);
       movSetDepth(*((s32 *) (*((s32 *) btlMoviePlayerPtr))), 1.0f);
-      CameraStart(0, 0, v8, func_017A0A98);
+      CameraStart(0, 0, v8, BtlMod17ACameraShot);
       ((struct 
       {
         u8 pad[0x8];

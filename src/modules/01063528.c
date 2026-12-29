@@ -13,11 +13,11 @@ extern u8 D_0106B0A0[];
 extern s32 func_01062FC8(s32);
 extern s32 func_010633E8(s32);
 extern s32 func_01064C90();
-extern s32 func_01064F80();
+extern s32 BtlMod106CameraShot5();
 extern s32 func_01065040();
 extern s32 func_01065820();
 
-void func_01063528(s32 a0) {
+void BtlMod106Move86Proc(s32 a0) {
     s32 v4;
     s32 v8;
     s32 vC;
@@ -245,7 +245,7 @@ void func_01063528(s32 a0) {
             break;
         case 1:
             if (M(s32, a0, 0x4c) == 5) {
-                CameraStart(0, 48, a0, func_01064F80);
+                CameraStart(0, 48, a0, BtlMod106CameraShot5);
                 M(f32, a0, 0x3c) = 0.5f;
             }
             v10 = *(s32 *)btlUnitsPtr;

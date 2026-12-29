@@ -15,7 +15,7 @@ extern s32 func_019A8988(s32);
 extern s32 func_019A8C90(s32);
 extern s32 func_019A92F0(s32);
 extern s32 func_019A9838(s32);
-extern s32 func_019A9960();
+extern s32 BtlMod19ACameraShot();
 
 void func_019A7B60(s32 a0) {
     s32 v4;
@@ -40,7 +40,7 @@ void func_019A7B60(s32 a0) {
                 return;
             }
             if (!(BtlMod19AMovePay(a0))) return;
-            CameraStart(0, 64, a0, func_019A9960);
+            CameraStart(0, 64, a0, BtlMod19ACameraShot);
             M(s32, a0, 0x118) = BattleAlloc(0x37bc);
             v4 = M(s32, a0, 0x118);
             v10 = 0;

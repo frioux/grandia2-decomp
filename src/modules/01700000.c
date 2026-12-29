@@ -3,9 +3,9 @@
 
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
-extern s32 func_01700918();
+extern s32 FxMod170Update();
 
-s32 func_01700000(s32 a0) {
+s32 FxMod170Entry(s32 a0) {
     M(s32, a0, 0x14) = BattleAlloc(0xf37c);
-    return func_01700918;
+    return FxMod170Update;
 }

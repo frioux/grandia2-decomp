@@ -10,7 +10,7 @@ extern s32 func_01170108(s32);
 extern s32 func_011704C8(s32);
 extern s32 func_01170F18();
 extern s32 func_011714B0(s32);
-extern s32 func_01171960();
+extern s32 BtlMod117CameraShot();
 
 void func_011705B0(s32 a0) {
     s32 v4;
@@ -25,7 +25,7 @@ void func_011705B0(s32 a0) {
         switch (M(s32, a0, 0x54)) {
         case 0:
             if (!(BtlEnemyMoveBegin(a0))) return;
-            CameraStart(0, 64, a0, func_01171960);
+            CameraStart(0, 64, a0, BtlMod117CameraShot);
             M(s32, a0, 0x4c) = 0;
             M(s32, a0, 0x118) = BattleAlloc(112);
             v4 = M(s32, a0, 0x118);

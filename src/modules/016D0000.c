@@ -7,9 +7,9 @@ extern u8 gItemsPtr[];
 extern u8 gPartyMovesPtr[];
 extern u8 btlUnitsPtr[];
 extern u8 btlUnitMaskPtr[];
-extern s32 func_016D0910();
+extern s32 FxMod16DUpdate();
 
-s32 func_016D0000(s32 a0) {
+s32 FxMod16DEntry(s32 a0) {
     s32 v4;
     s32 v8;
     s32 vC;
@@ -110,5 +110,5 @@ s32 func_016D0000(s32 a0) {
         v10 = (v10 + 0x254);
     }
     M(f32, v4, 0x10) = v28;
-    return func_016D0910;
+    return FxMod16DUpdate;
 }

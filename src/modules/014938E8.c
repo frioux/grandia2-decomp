@@ -10,9 +10,9 @@ typedef unsigned long u64;
 typedef float f32;
 typedef int s128;
 extern u8 btlUnitsPtr[];
-extern s32 func_01492880(s32, s32, s32, f32);
-extern s32 func_01492C68(s32, s32);
-extern s32 func_014931E8(s32, s32);
+extern s32 FxMod149Spawn2(s32, s32, s32, f32);
+extern s32 FxMod149Spawn3(s32, s32);
+extern s32 FxMod149Spawn4(s32, s32);
 void func_014938E8(s32 a0, s32 a1)
 {
   s32 v8;
@@ -169,14 +169,14 @@ void func_014938E8(s32 a0, s32 a1)
             v10 = 0;
             while (v10 < 32)
             {
-              func_01492880(a0, (u8 *) (&v20), (s32) ((((f32) v10) + ((((f32) syRand()) / 32768.0f) * 0.5f)) * 2048.0f), ((((f32) syRand()) / 32768.0f) * 4.0f) + 2e+01f);
+              FxMod149Spawn2(a0, (u8 *) (&v20), (s32) ((((f32) v10) + ((((f32) syRand()) / 32768.0f) * 0.5f)) * 2048.0f), ((((f32) syRand()) / 32768.0f) * 4.0f) + 2e+01f);
               v10 = v10 + 1;
             }
 
           }
-          func_01492C68(a0, (u8 *) (&v20));
-          func_01492C68(a0, (u8 *) (&v20));
-          func_01492C68(a0, (u8 *) (&v20));
+          FxMod149Spawn3(a0, (u8 *) (&v20));
+          FxMod149Spawn3(a0, (u8 *) (&v20));
+          FxMod149Spawn3(a0, (u8 *) (&v20));
         }
         if (((struct 
         {
@@ -201,9 +201,9 @@ void func_014938E8(s32 a0, s32 a1)
               u8 pad[0xc];
               f32 v;
             } *) v8)->v;
-            func_014931E8(a0, (u8 *) (&v30));
-            func_014931E8(a0, (u8 *) (&v30));
-            func_014931E8(a0, (u8 *) (&v30));
+            FxMod149Spawn4(a0, (u8 *) (&v30));
+            FxMod149Spawn4(a0, (u8 *) (&v30));
+            FxMod149Spawn4(a0, (u8 *) (&v30));
           }
           else
           {

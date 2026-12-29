@@ -3,7 +3,7 @@
 
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
-extern s32 func_0193D210(s32);
+extern s32 FxMod193Spawn2(s32);
 
 void func_0193C4D8(s32 a0) {
     s32 v4;
@@ -83,7 +83,7 @@ void func_0193C4D8(s32 a0) {
             if (!(1.0f <= v10)) {
                 if (!((((f32)(syRand())) / 32768.0f) < v10)) continue;
             }
-            func_0193D210(a0);
+            FxMod193Spawn2(a0);
         }
     }
 }

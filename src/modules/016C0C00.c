@@ -8,11 +8,11 @@ extern s32 func_016C07D0(s32, s32);
 extern s32 func_016C0868(s32, s32);
 extern s32 func_016C1258(s32, s32, s32);
 extern s32 func_016C1EF0();
-extern s32 func_016C25A0();
-extern s32 func_016C2680();
-extern s32 func_016C2768();
+extern s32 BtlMod16CCameraShot();
+extern s32 BtlMod16CCameraShot2();
+extern s32 BtlMod16CCameraShot3();
 
-void func_016C0C00(s32 a0) {
+void FxMod16CUpdate(s32 a0) {
     s32 v4;
     s32 v8;
     s32 vC;
@@ -28,13 +28,13 @@ void func_016C0C00(s32 a0) {
         M(s32, vC, 0x4) = v4;
         switch (M(s32, v4, 0x96f8)) {
         case 0:
-            CameraStart(0, 96, v8, func_016C25A0);
+            CameraStart(0, 96, v8, BtlMod16CCameraShot);
             break;
         case 1:
-            CameraStart(0, 96, v8, func_016C2680);
+            CameraStart(0, 96, v8, BtlMod16CCameraShot2);
             break;
         case 2:
-            CameraStart(0, 96, v8, func_016C2768);
+            CameraStart(0, 96, v8, BtlMod16CCameraShot3);
             UnitEffectSetState(*(s32 *)v8, 5);
             break;
         }

@@ -9,7 +9,7 @@ extern u8 gSpecialBattlePtr[];
 extern s32 func_019E1B28(s32);
 extern s32 func_019E1DD0(s32);
 extern s32 func_019E28E0();
-extern s32 func_019E2B00(s32);
+extern s32 FxMod19ESpawn(s32);
 extern s32 func_019E2E28(s32);
 
 void func_019E1E70(s32 a0) {
@@ -107,7 +107,7 @@ void func_019E1E70(s32 a0) {
             if (M(s32, a0, 0x4c) < 13) {
                 v10 = 0;
                 while (v10 < 6) {
-                    func_019E2B00(a0);
+                    FxMod19ESpawn(a0);
                     v10 = (v10 + 1);
                 }
                 if (M(s32, a0, 0x4c) == 4) {

@@ -6,7 +6,7 @@
 extern u8 btlUnitsPtr[];
 extern u8 btlActingUnitPtr[];
 extern u8 btlPhasePtr[];
-extern s32 func_01112498(s32);
+extern s32 FxMod111Spawn(s32);
 
 void func_011118B0(s32 a0) {
     register f32 x, y, z;
@@ -69,7 +69,7 @@ void func_011118B0(s32 a0) {
             case 3:
                 break;
             }
-            func_01112498(a0);
+            FxMod111Spawn(a0);
         }
         v10 = ((M(s32, a0, 0x11c)) + 56);
         v14 = 0;

@@ -7,7 +7,7 @@ typedef struct { s32 w[3]; } Block12;
 
 extern u8 btlUnitsPtr[];
 extern u8 btlCameraShotPtr[];
-extern s32 func_01602B40();
+extern s32 BtlMod160CameraShot();
 
 void func_01600A18(s32 a0, s32 a1) {
     s32 pad8;
@@ -66,7 +66,7 @@ void func_01600A18(s32 a0, s32 a1) {
             BtlFadeStart(1, 0xffc0c0c0, 0xc0c0c0, 60);
         }
         if (M(s32, a1, 0x154) == 19) {
-            CameraStart(0, 60, (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)btlUnitsPtr))[M(s32, M(s32, a0, 0x18), 0x58)]), func_01602B40);
+            CameraStart(0, 60, (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)btlUnitsPtr))[M(s32, M(s32, a0, 0x18), 0x58)]), BtlMod160CameraShot);
             M(s32, a1, 0x15c)++;
             M(s32, a1, 0x154) = 0;
             M(s32, a1, 0x150)++;

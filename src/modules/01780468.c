@@ -14,10 +14,10 @@ extern s32 func_01782180(s32);
 extern s32 func_01782348(s32, s32);
 extern s32 func_017824A0(s32);
 extern s32 func_01782AB0(s32);
-extern s32 func_01782C68();
-extern s32 func_01782D88();
+extern s32 BtlMod178CameraShot();
+extern s32 BtlMod178CameraShot2();
 
-void func_01780468(s32 a0) {
+void FxMod178Update(s32 a0) {
     s32 v4;
     s32 v8;
     s32 vC;
@@ -41,7 +41,7 @@ void func_01780468(s32 a0) {
         } else {
             M(f32, v4, 0x28) = 1.0f;
         }
-        CameraStart(0, 64, M(s32, a0, 0x18), func_01782C68);
+        CameraStart(0, 64, M(s32, a0, 0x18), BtlMod178CameraShot);
         M(s32, v4, 0x20c) = 1;
         M(s32, a0, 0xc) = 0;
         M(s32, a0, 0x8)++;
@@ -72,7 +72,7 @@ void func_01780468(s32 a0) {
         if (M(s32, a0, 0xc) >= 201) {
             M(s32, M(s32, a0, 0x18), 0x50)++;
             M(s32, M(s32, a0, 0x18), 0x54) = 0;
-            CameraStart(0, 0x200, M(s32, a0, 0x18), func_01782D88);
+            CameraStart(0, 0x200, M(s32, a0, 0x18), BtlMod178CameraShot2);
             M(s32, a0, 0x8)++;
         }
         break;

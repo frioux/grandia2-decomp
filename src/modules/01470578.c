@@ -11,9 +11,9 @@ extern s32 func_01470508(s32);
 extern s32 func_01471060();
 extern s32 func_01471090(s32);
 extern s32 func_014712A8();
-extern s32 func_01471768();
+extern s32 BtlMod147CameraShot();
 
-void func_01470578(s32 a0) {
+void FxMod147Update(s32 a0) {
     s32 v4;
     s32 v8;
     f32 vC;
@@ -37,7 +37,7 @@ void func_01470578(s32 a0) {
             M(s32, a0, 0x8)++;
             M(s32, a0, 0xc) = 0;
             M(s32, a0, 0x24) = func_01471060;
-            CameraStart(0, 96, v4, func_01471768);
+            CameraStart(0, 96, v4, BtlMod147CameraShot);
             M(s32, v8, 0xc) = 1;
         }
         break;

@@ -11,7 +11,7 @@ extern s32 func_01250AE0(s32);
 extern s32 func_01250BA8(s32);
 extern s32 func_01251DE0(s32, s32);
 extern s32 func_012520C8();
-extern s32 func_01252378();
+extern s32 BtlMod125CameraShot();
 
 void func_01250EB8(s32 a0) {
     s32 v4;
@@ -85,7 +85,7 @@ void func_01250EB8(s32 a0) {
                 M(f32, v8, 0x24) = (*(f32 *)vC - M(f32, a0, 0x80));
                 M(f32, v8, 0x28) = ((BtlUnitTop(M(s32, v8, 0x14)) - 2.3e+02f) + 0.0f);
                 M(f32, v8, 0x2c) = (M(f32, vC, 0x8) - M(f32, a0, 0x88));
-                CameraStart(0, 128, a0, func_01252378);
+                CameraStart(0, 128, a0, BtlMod125CameraShot);
                 BtlCamShakeStart(32, 8.0f, 0.0f, 8.0f, 0.0f, 0);
                 M(s32, a0, 0x54)++;
             }

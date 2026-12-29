@@ -4,9 +4,9 @@
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
 extern u8 btlUnitMaskPtr[];
-extern s32 func_01500508();
+extern s32 FxMod150Update();
 
-s32 func_01500000(s32 a0) {
+s32 FxMod150Entry(s32 a0) {
     s32 v4;
     s32 v8;
     s32 vC;
@@ -42,5 +42,5 @@ s32 func_01500000(s32 a0) {
         vC = (vC + 1);
         v10 = (v10 << 1);
     }
-    return func_01500508;
+    return FxMod150Update;
 }

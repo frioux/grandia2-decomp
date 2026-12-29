@@ -5,7 +5,7 @@
 
 extern s32 func_01090100();
 
-void func_01090048(s32 a0, s32 a1) {
+void BtlMod109Command(s32 a0, s32 a1) {
     if (a1 != 165) {
     } else {
         if (M(s32, a0, 0x74)) {

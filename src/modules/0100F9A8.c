@@ -126,7 +126,7 @@ static inline fp_number_type *fpmul_parts(fp_number_type *a, fp_number_type *b, 
         return tmp;
 }
 
-FLO_type func_0100F9A8(FLO_type arg_a, FLO_type arg_b) {
+FLO_type __mulsf3_m100(FLO_type arg_a, FLO_type arg_b) {
         fp_number_type a;
         fp_number_type b;
         fp_number_type tmp;

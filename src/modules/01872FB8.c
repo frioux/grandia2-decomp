@@ -7,8 +7,8 @@ typedef struct { s32 w[3]; } Block12;
 
 extern u8 btlUnitsPtr[];
 extern s32 func_01873678(s32);
-extern s32 func_018737D0(s32);
-extern s32 func_01873B58(s32);
+extern s32 BtlMod187MovePay(s32);
+extern s32 BtlMod187MoveRelease(s32);
 
 void func_01872FB8(s32 a0) {
     s32 v4;
@@ -23,7 +23,7 @@ void func_01872FB8(s32 a0) {
     case 0:
         switch (M(s32, a0, 0x54)) {
         case 0:
-            if (!(func_018737D0(a0))) return;
+            if (!(BtlMod187MovePay(a0))) return;
             M(s32, a0, 0x118) = BattleAlloc(12);
             v4 = M(s32, a0, 0x118);
             M(s32, v4, 0x8) = 1;
@@ -93,7 +93,7 @@ void func_01872FB8(s32 a0) {
             M(f32, a0, 0xc8) = (((f32)(((struct { u8 pad[0x104]; struct { s16 a; u8 p[58]; } e[1]; } *)v8)->e[M(s32, a0, 0x74)].a)) * 0.0001f);
             BtlSchedActFinish(*(s32 *)a0);
             SoundSetVolume(126, 255, 245);
-            func_01873B58(a0);
+            BtlMod187MoveRelease(a0);
             BattleFree(*(s32 *)v4);
             BattleFree(M(s32, v4, 0x4));
             BattleFree(M(s32, a0, 0x118));

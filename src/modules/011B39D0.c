@@ -10,9 +10,9 @@ extern u8 btlActingUnitPtr[];
 extern s32 func_011B3698(s32);
 extern s32 func_011B3938(s32);
 extern s32 func_011B4638();
-extern s32 func_011B4970(s32);
+extern s32 FxMod11BSpawn2(s32);
 extern s32 func_011B4EF0(s32);
-extern s32 func_011B5078(s32);
+extern s32 FxMod11BSpawn3(s32);
 extern s32 func_011B52B8(s32);
 
 void func_011B39D0(s32 a0) {
@@ -104,21 +104,21 @@ void func_011B39D0(s32 a0) {
                 M(s32, a0, 0x104) = func_011B4638;
                 v14 = 0;
                 while (v14 < 32) {
-                    func_011B4970(a0);
+                    FxMod11BSpawn2(a0);
                     v14 = (v14 + 1);
                 }
-                func_011B5078(a0);
-                func_011B5078(a0);
-                func_011B5078(a0);
+                FxMod11BSpawn3(a0);
+                FxMod11BSpawn3(a0);
+                FxMod11BSpawn3(a0);
                 M(s32, a0, 0x54)++;
                 M(s32, a0, 0x4c) = 0;
             }
             break;
         case 2:
             if (M(s32, a0, 0x4c) < 8) {
-                func_011B5078(a0);
-                func_011B5078(a0);
-                func_011B5078(a0);
+                FxMod11BSpawn3(a0);
+                FxMod11BSpawn3(a0);
+                FxMod11BSpawn3(a0);
             } else if (M(s32, a0, 0x4c) == 60) {
                 sdStop(M(s32, v4, 0xab0));
             }

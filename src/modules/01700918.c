@@ -8,11 +8,11 @@ extern s32 func_01700618(s32, s32);
 extern s32 func_017008A8(s32);
 extern s32 func_01700D30(s32, s32);
 extern s32 func_01701CB0();
-extern s32 func_01701F40();
+extern s32 BtlMod170CameraShot();
 extern s32 func_01702018();
-extern s32 func_01702100();
+extern s32 BtlMod170CameraShot2();
 
-void func_01700918(s32 a0) {
+void FxMod170Update(s32 a0) {
     s32 v4;
     s32 v8;
     s32 vC;
@@ -26,13 +26,13 @@ void func_01700918(s32 a0) {
         M(s32, vC, 0x4) = v4;
         switch (M(s32, v4, 0x164)) {
         case 0:
-            CameraStart(0, 96, v8, func_01701F40);
+            CameraStart(0, 96, v8, BtlMod170CameraShot);
             break;
         case 1:
             CameraStart(0, 96, v8, func_01702018);
             break;
         case 2:
-            CameraStart(0, 96, v8, func_01702100);
+            CameraStart(0, 96, v8, BtlMod170CameraShot2);
             break;
         }
         M(s32, v8, 0x50)++;

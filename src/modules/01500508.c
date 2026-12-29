@@ -8,11 +8,11 @@ extern s32 func_01500200(s32, s32);
 extern s32 func_01500498(s32);
 extern s32 func_01500A80();
 extern s32 func_01500B98();
-extern s32 func_01500C68(s32, s32);
+extern s32 FxMod150Spawn(s32, s32);
 extern s32 func_01500E80(s32);
 extern s32 func_015019E8(s32);
 
-void func_01500508(s32 a0) {
+void FxMod150Update(s32 a0) {
     s32 v4;
     s32 v8;
     s32 vC;
@@ -53,7 +53,7 @@ void func_01500508(s32 a0) {
         while (v8 < 12) {
             if (((struct { u8 pad[100]; struct { s32 a; } e[1]; } *)v4)->e[v8].a > 0) {
                 if (((struct { u8 pad[52]; struct { s32 a; } e[1]; } *)v4)->e[v8].a <= 0) {
-                    func_01500C68(v4, v8);
+                    FxMod150Spawn(v4, v8);
                     ((struct { u8 pad[52]; struct { s32 a; } e[1]; } *)v4)->e[v8].a = 6;
                     ((struct { u8 pad[100]; struct { s32 a; } e[1]; } *)v4)->e[v8].a--;
                 }

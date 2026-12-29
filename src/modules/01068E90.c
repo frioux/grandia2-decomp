@@ -4,7 +4,7 @@
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
 extern u8 D_0106B0A4[];
-extern s32 func_01069260();
+extern s32 BtlMod106CameraShot11();
 
 void func_01068E90(s32 a0, s32 a1, s32 a2, s32 a3) {
     s32 v10;
@@ -13,7 +13,7 @@ void func_01068E90(s32 a0, s32 a1, s32 a2, s32 a3) {
     v14 = M(s32, v10, 0x118);
     if (a1 < 30) {
         if (a1 == 29) {
-            CameraStart(0, 0, v10, func_01069260);
+            CameraStart(0, 0, v10, BtlMod106CameraShot11);
         }
     } else if (a1 < 46) {
         if (a1 == 45) {

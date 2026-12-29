@@ -7,16 +7,16 @@ typedef struct { s32 w[3]; } Block12;
 
 extern u8 btlUnitsPtr[];
 extern u8 btlActingUnitPtr[];
-extern s32 func_018737D0(s32);
-extern s32 func_01873B58(s32);
-extern s32 func_01873C38(s32);
+extern s32 BtlMod187MovePay(s32);
+extern s32 BtlMod187MoveRelease(s32);
+extern s32 BtlMod187MoveFinish(s32);
 extern s32 func_0187ABE0(s32);
 extern s32 func_0187BC70();
 extern s32 func_0187BE70();
 extern s32 func_0187C238();
 extern s32 func_0187C600();
-extern s32 func_0187C800();
-extern s32 func_0187C9A0();
+extern s32 BtlMod187CameraShot4();
+extern s32 BtlMod187CameraShot5();
 
 void func_0187AD30(s32 a0) {
     s32 v4;
@@ -40,10 +40,10 @@ void func_0187AD30(s32 a0) {
                 v10 = M(s32, v4, 0x120);
                 M(s32, v4, 0xc0) = 1;
                 M(f32, v4, 0xc8) = (((f32)(((struct { u8 pad[0x104]; struct { s16 a; u8 p[58]; } e[1]; } *)v10)->e[M(s32, v4, 0x74)].a)) * 0.0001f);
-                func_01873B58(a0);
+                BtlMod187MoveRelease(a0);
                 break;
             }
-            if (!(func_018737D0(a0))) break;
+            if (!(BtlMod187MovePay(a0))) break;
             M(s32, a0, 0x118) = BattleAlloc(12);
             vC = M(s32, a0, 0x118);
             v10 = M(s32, a0, 0x120);
@@ -89,7 +89,7 @@ void func_0187AD30(s32 a0) {
     case 1:
         switch (M(s32, a0, 0x54)) {
         case 0:
-            CameraStart(0, 128, v4, func_0187C800);
+            CameraStart(0, 128, v4, BtlMod187CameraShot4);
             M(s32, a0, 0x4c) = 0;
             M(s32, vC, 0x8) = 1;
             M(s32, a0, 0x54)++;
@@ -149,7 +149,7 @@ void func_0187AD30(s32 a0) {
                 M(f32, a0, 0x108)--;
             }
             if (KeyListFind(a0, 1, 0)) {
-                CameraStart(0, 0, v4, func_0187C9A0);
+                CameraStart(0, 0, v4, BtlMod187CameraShot5);
                 if (M(f32, a0, 0x10c) != 0.0f) {
                     M(s32, v8, 0x60) = ((M(s32, v8, 0x60)) | 4);
                 }
@@ -177,8 +177,8 @@ void func_0187AD30(s32 a0) {
         v14 = M(s32, v4, 0x120);
         M(s32, v4, 0xc0) = 1;
         M(f32, v4, 0xc8) = (((f32)(((struct { u8 pad[0x104]; struct { s16 a; u8 p[58]; } e[1]; } *)v14)->e[M(s32, v4, 0x74)].a)) * 0.0001f);
-        func_01873C38(a0);
-        func_01873B58(a0);
+        BtlMod187MoveFinish(a0);
+        BtlMod187MoveRelease(a0);
         BattleFree(*(s32 *)vC);
         BattleFree(M(s32, vC, 0x4));
         BattleFree(M(s32, a0, 0x118));

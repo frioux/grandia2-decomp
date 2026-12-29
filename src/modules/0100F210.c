@@ -51,7 +51,7 @@ int __fpcmp_parts_d_m100(fp_number_type *a, fp_number_type *b);
 
 
 
-SItype func_0100F210(FLO_type arg_a, FLO_type arg_b) {
+SItype __cmpdf2_m100(FLO_type arg_a, FLO_type arg_b) {
         fp_number_type a;
         fp_number_type b;
         __unpack_d_m100((FLO_union_type *)&arg_a, &a);

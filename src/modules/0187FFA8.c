@@ -8,13 +8,13 @@ typedef struct { s32 w[3]; } Block12;
 extern u8 btlUnitsPtr[];
 extern u8 btlUnitMaskPtr[];
 extern u8 btlActingUnitPtr[];
-extern s32 func_018737D0(s32);
-extern s32 func_01873B58(s32);
-extern s32 func_01873C38(s32);
+extern s32 BtlMod187MovePay(s32);
+extern s32 BtlMod187MoveRelease(s32);
+extern s32 BtlMod187MoveFinish(s32);
 extern s32 func_0187FC48(s32);
 extern s32 func_0187FF08(s32);
 extern s32 func_01880CE8();
-extern s32 func_01880F38(s32);
+extern s32 FxMod188Spawn(s32);
 extern s32 func_01881160(s32);
 
 void func_0187FFA8(s32 a0) {
@@ -35,7 +35,7 @@ void func_0187FFA8(s32 a0) {
     case 0:
         switch (M(s32, a0, 0x54)) {
         case 0:
-            if (!(func_018737D0(a0))) {
+            if (!(BtlMod187MovePay(a0))) {
                 M(Block12, v4, 128) = M(Block12, v4, 140);
                 return;
             }
@@ -141,7 +141,7 @@ void func_0187FFA8(s32 a0) {
                 M(s32, a0, 0x4c) = 0;
             }
             if (M(s32, a0, 0x54) == 2) {
-                func_01880F38(a0);
+                FxMod188Spawn(a0);
             }
             break;
         }
@@ -157,8 +157,8 @@ void func_0187FFA8(s32 a0) {
             v14 = M(s32, v4, 0x120);
             M(s32, v4, 0xc0) = 1;
             M(f32, v4, 0xc8) = (((f32)(((struct { u8 pad[0x104]; struct { s16 a; u8 p[58]; } e[1]; } *)v14)->e[M(s32, v4, 0x74)].a)) * 0.0001f);
-            func_01873C38(a0);
-            func_01873B58(a0);
+            BtlMod187MoveFinish(a0);
+            BtlMod187MoveRelease(a0);
             func_0187FF08(a0);
         }
         M(Block12, v4, 128) = M(Block12, v4, 140);

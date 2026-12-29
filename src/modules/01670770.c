@@ -13,14 +13,14 @@ extern s32 func_01671408();
 extern s32 func_01672288(s32);
 extern s32 func_016729C8(s32);
 extern s32 func_016730D0(s32);
-extern s32 func_01673258();
-extern s32 func_01673408();
-extern s32 func_01673538();
-extern s32 func_01673680();
-extern s32 func_01673948(s32, s32, s32, s32);
+extern s32 BtlMod167CameraShot2();
+extern s32 BtlMod167CameraShot3();
+extern s32 BtlMod167CameraShot4();
+extern s32 BtlMod167CameraShot();
+extern s32 FxMod167Spawn3(s32, s32, s32, s32);
 extern s32 func_01674C18(s32);
 
-void func_01670770(s32 a0) {
+void FxMod167Update(s32 a0) {
     s32 v4;
     s32 pad8;
     s32 padC;
@@ -39,7 +39,7 @@ void func_01670770(s32 a0) {
         M(s32, v4, 0x1c) = M(s32, M(s32, a0, 0x18), 0x58);
         M(s32, a0, 0xc) = 0;
         if (!((*(s32 *)(*(s32 *)gSpecialBattlePtr) != 9) || (*(s32 *)(M(s32, a0, 0x18)) != 4))) {
-            CameraStart(0, 128, M(s32, a0, 0x18), func_01673680);
+            CameraStart(0, 128, M(s32, a0, 0x18), BtlMod167CameraShot);
         } else {
             CameraStart(4, 128, M(s32, a0, 0x18), 0);
         }
@@ -57,7 +57,7 @@ void func_01670770(s32 a0) {
             M(s32, a0, 0x8)++;
             M(s32, a0, 0xc) = 0;
             M(s32, v4, 0x18) = 0;
-            CameraStart(0, 224, M(s32, a0, 0x18), func_01673258);
+            CameraStart(0, 224, M(s32, a0, 0x18), BtlMod167CameraShot2);
             SePlayHeld(0x663, 0);
             SePlayHeld(0x664, 0);
         }
@@ -84,7 +84,7 @@ void func_01670770(s32 a0) {
                 *(Block12 *)((u8 *)v20) = M(Block12, M(s32, a0, 0x18), 128);
                 v20[0] = (v20[0] + (v30[0] * 5e+01f));
                 v20[2] = (v20[2] + (v30[2] * 5e+01f));
-                func_01673948(v4, ((u8 *)v10), ((u8 *)v20), ((u8 *)v30));
+                FxMod167Spawn3(v4, ((u8 *)v10), ((u8 *)v20), ((u8 *)v30));
                 M(s32, v4, 0x18)++;
                 M(s32, a0, 0xc) = 0;
             }
@@ -116,17 +116,17 @@ void func_01670770(s32 a0) {
                 *(Block12 *)((u8 *)v20) = M(Block12, M(s32, a0, 0x18), 128);
                 v20[0] = (v20[0] + (v50[0] * 5e+01f));
                 v20[2] = (v20[2] + (v50[2] * 5e+01f));
-                func_01673948(v4, ((u8 *)v10), ((u8 *)v20), ((u8 *)v50));
+                FxMod167Spawn3(v4, ((u8 *)v10), ((u8 *)v20), ((u8 *)v50));
                 v40 = (v40 + 1);
             }
-            CameraStart(0, 34, M(s32, a0, 0x18), func_01673408);
+            CameraStart(0, 34, M(s32, a0, 0x18), BtlMod167CameraShot3);
             M(s32, a0, 0x8)++;
             M(s32, a0, 0xc) = 0;
         }
         break;
     case 5:
         if (M(s32, a0, 0xc) == 30) {
-            CameraStart(0, 160, M(s32, a0, 0x18), func_01673538);
+            CameraStart(0, 160, M(s32, a0, 0x18), BtlMod167CameraShot4);
         } else if (M(s32, a0, 0xc) == 210) {
             M(s32, a0, 0x8)++;
             M(s32, M(s32, a0, 0x18), 0x50)++;

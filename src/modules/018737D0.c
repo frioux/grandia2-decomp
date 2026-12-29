@@ -4,9 +4,9 @@
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
 extern u8 btlUnitsPtr[];
-extern s32 func_01873B58(s32);
+extern s32 BtlMod187MoveRelease(s32);
 
-s32 func_018737D0(s32 a0) {
+s32 BtlMod187MovePay(s32 a0) {
     s32 v4;
     s32 v8;
     s32 vC;
@@ -50,7 +50,7 @@ s32 func_018737D0(s32 a0) {
     if (!v8) {
         M(s32, v4, 0xc0) = 1;
         M(f32, v4, 0xc8) = (((f32)(M(s16, vC, 0x28))) * 0.0001f);
-        func_01873B58(a0);
+        BtlMod187MoveRelease(a0);
         return 0;
     }
     M(s32, v4, 0x13c) = ((M(s32, v4, 0x13c)) - (M(s16, vC, 0x12)));

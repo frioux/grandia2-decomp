@@ -6,7 +6,7 @@
 typedef struct { s32 w[3]; } Block12;
 
 
-void func_01673948(s32 a0, s32 a1, s32 a2, s32 a3) {
+void FxMod167Spawn3(s32 a0, s32 a1, s32 a2, s32 a3) {
     s32 v10;
     s32 v14;
     v10 = (a0 + 56);

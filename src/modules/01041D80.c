@@ -14,13 +14,13 @@ extern s32 func_01042F80(s32);
 extern s32 func_01043228(s32);
 extern s32 func_01043380(s32);
 extern s32 func_010434F0(s32);
-extern s32 func_01043760(s32);
+extern s32 FxMod104Spawn(s32);
 extern s32 func_01043C10(s32);
-extern s32 func_01043D48();
-extern s32 func_01043E20();
-extern s32 func_01043EF0();
+extern s32 BtlMod104CameraShot2();
+extern s32 BtlMod104CameraShot3();
+extern s32 BtlMod104CameraShot4();
 
-void func_01041D80(s32 a0) {
+void BtlMod103Move166Proc(s32 a0) {
     s32 v4;
     s32 v8;
     s32 vC;
@@ -95,7 +95,7 @@ void func_01041D80(s32 a0) {
                 IpPanelSetMode(12, 0, 2);
                 BtlFadeStart(1, 0xffc0c0c0, 0xc0c0c0, 96);
                 SePlayHeld(0xb5e, 0);
-                CameraStart(0, 0, a0, func_01043D48);
+                CameraStart(0, 0, a0, BtlMod104CameraShot2);
                 BtlCamShakeStart(64, 0.0f, 2.0f, 0.0f, 1.0f, 0);
                 M(s32, a0, 0x28) = *(s32 *)v4;
                 M(s32, a0, 0x2c) = 0;
@@ -111,7 +111,7 @@ void func_01041D80(s32 a0) {
             break;
         case 2:
             if (M(s32, a0, 0x4c) == 1) {
-                CameraStart(0, 104, a0, func_01043E20);
+                CameraStart(0, 104, a0, BtlMod104CameraShot3);
             } else if (M(s32, a0, 0x4c) == 114) {
                 SePlayHeld(0xb63, 0);
             } else if (M(s32, a0, 0x4c) == 160) {
@@ -120,7 +120,7 @@ void func_01041D80(s32 a0) {
                 SePlayHeld(0xb61, 0);
                 SePlayHeld(0xb62, 0);
             } else if (M(s32, a0, 0x4c) == 176) {
-                CameraStart(0, 0, a0, func_01043EF0);
+                CameraStart(0, 0, a0, BtlMod104CameraShot4);
                 SePlayHeld(0xb5f, 0);
                 func_01042F80(a0);
                 func_01043380(a0);
@@ -132,10 +132,10 @@ void func_01041D80(s32 a0) {
             }
             if (M(s32, a0, 0x4c) < 160) {
                 if (((((f32)(syRand())) / 32768.0f) <= (((f32)(M(s32, a0, 0x4c))) / 9.6e+02f))) {
-                    func_01043760(a0);
+                    FxMod104Spawn(a0);
                 }
             } else {
-                func_01043760(a0);
+                FxMod104Spawn(a0);
             }
             break;
         }

@@ -7,7 +7,7 @@ typedef struct { s32 w[3]; } Block12;
 
 extern u8 btlUnitsPtr[];
 
-void func_0187C800(s32 a0, s32 a1) {
+void BtlMod187CameraShot4(s32 a0, s32 a1) {
     s32 v8;
     switch (M(s32, a1, 0x8)) {
     case 0:

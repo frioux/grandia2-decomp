@@ -12,7 +12,7 @@ extern s32 func_01350750(s32);
 extern s32 func_013511D0();
 extern s32 func_013515E8(s32);
 extern s32 func_01351CC8(s32);
-extern s32 func_013522F0();
+extern s32 BtlMod135CameraShot();
 
 void func_013508E0(s32 a0) {
     s32 v4;
@@ -36,7 +36,7 @@ void func_013508E0(s32 a0) {
         switch (M(s32, a0, 0x54)) {
         case 0:
             if (!(BtlEnemyMoveBegin(a0))) return;
-            CameraStart(0, 64, a0, func_013522F0);
+            CameraStart(0, 64, a0, BtlMod135CameraShot);
             M(s32, a0, 0x118) = BattleAlloc(212);
             v4 = M(s32, a0, 0x118);
             M(s32, v4, 0xd0) = 0;

@@ -11,7 +11,7 @@ extern s32 func_01120138(s32);
 extern s32 func_011201F0(s32);
 extern s32 func_01120E08(s32, s32);
 extern s32 func_01121470();
-extern s32 func_01121960();
+extern s32 BtlMod112CameraShot();
 
 void func_011205D8(s32 a0) {
     s32 v4;
@@ -52,7 +52,7 @@ void func_011205D8(s32 a0) {
                     v1C = ((u32)v1C >> 1);
                     v18 = (v18 + 0x254);
                 }
-                CameraStart(0, 128, a0, func_01121960);
+                CameraStart(0, 128, a0, BtlMod112CameraShot);
                 M(s32, a0, 0x54)++;
             }
             break;

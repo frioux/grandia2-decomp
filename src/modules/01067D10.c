@@ -13,9 +13,9 @@ extern u8 D_0106B0A4[];
 extern s32 func_01067940(s32);
 extern s32 func_01067C30(s32);
 extern s32 func_01068E90();
-extern s32 func_01069418();
+extern s32 BtlMod106CameraShot10();
 
-void func_01067D10(s32 a0) {
+void BtlMod106Move88Proc(s32 a0) {
     s32 v4;
     s32 v8;
     s32 vC;
@@ -137,7 +137,7 @@ void func_01067D10(s32 a0) {
             M(s32, a0, 0x54)++;
         case 4:
             if (M(s32, a0, 0x4c) == 1) {
-                CameraStart(0, 0, a0, func_01069418);
+                CameraStart(0, 0, a0, BtlMod106CameraShot10);
                 movSetBlendMode(*(s32 *)(*(s32 *)btlMoviePlayerPtr), 2);
                 movSetDepth(*(s32 *)(*(s32 *)btlMoviePlayerPtr), 3.0f);
             } else if (M(s32, a0, 0x4c) == 2) {

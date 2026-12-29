@@ -5,7 +5,7 @@
 
 extern u8 btlShadowTexListPtr[];
 extern u8 btlFlareTexListPtr[];
-extern s32 func_0100FFB0(f32);
+extern s32 __fixunssfsi_m100(f32);
 
 void func_01008790(s32 a0) {
     s32 v4;
@@ -73,7 +73,7 @@ void func_01008790(s32 a0) {
         njDrawTexture3DExStart(1);
         v3C = v40 = v54 = v70 = 0.0f;
         v58 = v6C = v84 = v88 = 1.0f;
-        v44 = ((func_0100FFB0((M(f32, v4, 0x58) * 3.2212255e+09f))) & (-0x1000000));
+        v44 = ((__fixunssfsi_m100((M(f32, v4, 0x58) * 3.2212255e+09f))) & (-0x1000000));
         v5C = v74 = v8C = v44;
         v34 = v4C = v64 = v7C = 0.02f;
         v20 = (v4 + 108);

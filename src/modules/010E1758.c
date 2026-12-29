@@ -11,7 +11,7 @@ extern u8 gSpecialBattlePtr[];
 extern s32 func_010E1E48(s32);
 extern s32 func_010E2000(s32);
 extern s32 func_010E2080();
-extern s32 func_010E23B8();
+extern s32 BtlMod10ECameraShot();
 
 void func_010E1758(s32 a0) {
     s32 v4;
@@ -33,7 +33,7 @@ void func_010E1758(s32 a0) {
             M(s32, a0, 0x118) = BattleAlloc(12);
             v4 = M(s32, a0, 0x118);
             M(s32, v4, 0x8) = 1;
-            CameraStart(0, 64, a0, func_010E23B8);
+            CameraStart(0, 64, a0, BtlMod10ECameraShot);
             M(s32, a0, 0x54)++;
         case 1:
             func_010E1E48(a0);

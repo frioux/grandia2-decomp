@@ -9,11 +9,11 @@ extern s32 func_01530598(s32);
 extern s32 func_01530698(s32, s32);
 extern s32 func_01530E50(s32, s32);
 extern s32 func_01531CB8();
-extern s32 func_01532B40();
-extern s32 func_01532C50();
-extern s32 func_01532D60();
+extern s32 BtlMod153CameraShot3();
+extern s32 BtlMod153CameraShot();
+extern s32 BtlMod153CameraShot2();
 
-void func_01530930(s32 a0) {
+void FxMod153Update(s32 a0) {
     s32 v4;
     s32 v8;
     f32 vC;
@@ -24,10 +24,10 @@ void func_01530930(s32 a0) {
         M(s32, v4, 0x38) = 1;
         switch (M(s32, v4, 0xac)) {
         case 143:
-            CameraStart(0, 96, v8, func_01532C50);
+            CameraStart(0, 96, v8, BtlMod153CameraShot);
             break;
         default:
-            CameraStart(0, 96, v8, func_01532D60);
+            CameraStart(0, 96, v8, BtlMod153CameraShot2);
             break;
         }
         M(s32, a0, 0xc) = 0;
@@ -55,7 +55,7 @@ void func_01530930(s32 a0) {
         break;
     case 3:
         M(f32, (((M(s32, v8, 0x58)) * 0x254) + (*(s32 *)btlUnitsPtr)), 0x108) = M(f32, v4, 0x9c);
-        CameraStart(0, 120, (((M(s32, v8, 0x58)) * 0x254) + (*(s32 *)btlUnitsPtr)), func_01532B40);
+        CameraStart(0, 120, (((M(s32, v8, 0x58)) * 0x254) + (*(s32 *)btlUnitsPtr)), BtlMod153CameraShot3);
         M(s32, v4, 0x3c) = 0;
         M(s32, v4, 0x38)++;
         M(s32, a0, 0xc) = 0;

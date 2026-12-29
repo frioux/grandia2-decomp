@@ -5,7 +5,7 @@
 
 extern u8 btlUnitsPtr[];
 
-void func_0190B580(s32 a0, s32 a1) {
+void BtlMod190CameraShot4(s32 a0, s32 a1) {
     s32 v8;
     s32 vC;
     if (!M(s32, a1, 0x8)) {

@@ -10,7 +10,7 @@ extern s32 func_01244658(s32);
 extern s32 func_01244710(s32, s32);
 extern s32 func_01244DB8(s32, s32);
 extern s32 func_01245840();
-extern s32 func_01246178();
+extern s32 BtlMod124CameraShot4();
 
 void func_01244810(s32 a0) {
     s32 v4;
@@ -31,7 +31,7 @@ void func_01244810(s32 a0) {
                 M(s32, v4, 0x14c) = M(s32, a0, 0x58);
                 M(f32, v4, 0x150) = ((f32)(M(s16, v8, 0x1f0)));
                 M(s32, v4, 0x154) = 0;
-                CameraStart(0, 64, a0, func_01246178);
+                CameraStart(0, 64, a0, BtlMod124CameraShot4);
                 M(s32, v4, 0x144) = 1;
                 M(s32, a0, 0x54)++;
             }

@@ -17,7 +17,7 @@ extern u8 btlUnitCastBonusPtr[];
 extern s32 func_010715E0(s32);
 extern s32 func_01071960();
 
-void func_01070260(s32 a0) {
+void BtlMod107Move160Proc(s32 a0) {
     s32 v4;
     s32 v8;
     s32 vC;

@@ -11,10 +11,10 @@ extern s32 func_01057198();
 extern s32 func_010574B8(s32);
 extern s32 func_01057738(s32);
 extern s32 func_01057B58(s32);
-extern s32 func_01057CA8();
-extern s32 func_01058028();
+extern s32 BtlMod105CameraShot5();
+extern s32 BtlMod105CameraShot6();
 
-void func_010567F0(s32 a0) {
+void BtlMod105Move82Proc(s32 a0) {
     s32 v4;
     s32 v8;
     s32 vC;
@@ -53,7 +53,7 @@ void func_010567F0(s32 a0) {
             if (!(M(s32, v4, 0xf10) || (M(s32, a0, 0x28) != M(s32, v8, 0x44)))) {
                 M(s32, a0, 0x50)++;
                 M(s32, a0, 0x54) = 0;
-                CameraStart(0, 0, a0, func_01057CA8);
+                CameraStart(0, 0, a0, BtlMod105CameraShot5);
             }
             break;
         }
@@ -90,7 +90,7 @@ void func_010567F0(s32 a0) {
                 SePlayHeld(0x982, 0);
                 SePlayHeld(0x983, 0);
                 func_010574B8(a0);
-                CameraStart(0, 0, a0, func_01058028);
+                CameraStart(0, 0, a0, BtlMod105CameraShot6);
                 BtlUnitsSetSpeed(a0, 2, 1.0f);
                 M(s32, a0, 0x24) = (v8 + 32);
                 M(s32, a0, 0x20) = M(s32, v8, 0x8);

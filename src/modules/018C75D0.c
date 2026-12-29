@@ -12,11 +12,11 @@ extern s32 BtlMod18CMoveFinish(s32);
 extern s32 func_018C7290(s32);
 extern s32 func_018C7530(s32);
 extern s32 func_018C8338();
-extern s32 func_018C8558(s32, s32);
+extern s32 FxMod18CSpawn(s32, s32);
 extern s32 func_018C89F0(s32);
-extern s32 func_018C8DF8();
-extern s32 func_018C8FE0();
-extern s32 func_018C9130();
+extern s32 BtlMod18CCameraShot();
+extern s32 BtlMod18CCameraShot2();
+extern s32 BtlMod18CCameraShot3();
 
 void func_018C75D0(s32 a0) {
     s32 v4;
@@ -35,7 +35,7 @@ void func_018C75D0(s32 a0) {
         switch (M(s32, a0, 0x54)) {
         case 0:
             if (!(BtlMod18CMovePay(a0))) return;
-            CameraStart(0, 64, a0, func_018C8DF8);
+            CameraStart(0, 64, a0, BtlMod18CCameraShot);
             M(s32, a0, 0x118) = BattleAlloc(0x1798);
             v4 = M(s32, a0, 0x118);
             v10 = 0;
@@ -103,10 +103,10 @@ void func_018C75D0(s32 a0) {
         case 1:
             if (M(s32, a0, 0x4c) < 12) {
                 if (M(s32, a0, 0x4c) >= 4) {
-                    func_018C8558(a0, 1);
+                    FxMod18CSpawn(a0, 1);
                 }
             } else if (M(s32, a0, 0x4c) == 14) {
-                func_018C8558(a0, 1);
+                FxMod18CSpawn(a0, 1);
             } else if (M(s32, a0, 0x4c) >= 96) {
                 M(s32, a0, 0x54)++;
             }
@@ -119,12 +119,12 @@ void func_018C75D0(s32 a0) {
             M(f32, a0, 0x44) = (((f32)((u32)(M(s32, M(s32, a0, 0x28), 0x4)))) - 1.0f);
             M(f32, a0, 0x40) = M(f32, a0, 0x44);
             M(s32, a0, 0x34) = 0;
-            CameraStart(0, 32, a0, func_018C8FE0);
+            CameraStart(0, 32, a0, BtlMod18CCameraShot2);
             M(s32, a0, 0x4c) = 0;
             M(s32, a0, 0x54)++;
         case 3:
             if (M(s32, a0, 0x4c) == 40) {
-                CameraStart(0, 64, a0, func_018C9130);
+                CameraStart(0, 64, a0, BtlMod18CCameraShot3);
             }
         case 4:
             if (KeyListFind(a0, 1, 0)) {
@@ -135,9 +135,9 @@ void func_018C75D0(s32 a0) {
                 v10 = 0;
                 while (v10 < 4) {
                     if (((((f32)(syRand())) / 32768.0f) < 0.9f)) {
-                        func_018C8558(a0, 0);
+                        FxMod18CSpawn(a0, 0);
                     } else {
-                        func_018C8558(a0, 1);
+                        FxMod18CSpawn(a0, 1);
                     }
                     v10 = (v10 + 1);
                 }

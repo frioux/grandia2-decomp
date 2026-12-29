@@ -7,7 +7,7 @@ extern u8 btlUnitCallbacksPtr[];
 extern s32 func_010A0A70();
 extern s32 func_010A0DC8();
 
-void func_010A0288(s32 a0) {
+void BtlMod10AInit(s32 a0) {
     s32 v4;
     s32 v8;
     v4 = M(s32, a0, 0x11c) = BattleAlloc(0x1b4);

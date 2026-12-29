@@ -10,8 +10,8 @@ extern s32 func_01230818(s32);
 extern s32 func_01230938(s32, s32);
 extern s32 func_012315D0(s32, s32);
 extern s32 func_01231CA0();
-extern s32 func_01232028();
-extern s32 func_01232218();
+extern s32 BtlMod123CameraShot();
+extern s32 BtlMod123CameraShot2();
 
 void func_01230BC8(s32 a0) {
     s32 v4;
@@ -32,7 +32,7 @@ void func_01230BC8(s32 a0) {
             M(s32, a0, 0x118) = BattleAlloc(0x133c);
             v4 = M(s32, a0, 0x118);
             M(s32, v4, 0x310) = M(s32, a0, 0x58);
-            CameraStart(0, 64, a0, func_01232028);
+            CameraStart(0, 64, a0, BtlMod123CameraShot);
             M(s32, v4, 0x8) = 1;
             M(s32, a0, 0x54)++;
         case 1:
@@ -61,7 +61,7 @@ void func_01230BC8(s32 a0) {
         case 1:
             if (KeyListFind(a0, 3, 0)) {
                 func_01230938(a0, v4);
-                CameraStart(0, 64, a0, func_01232218);
+                CameraStart(0, 64, a0, BtlMod123CameraShot2);
                 M(s32, a0, 0x104) = func_01231CA0;
                 M(s32, a0, 0x54)++;
                 SePlayHeld(0x579, 0);

@@ -13,12 +13,12 @@ extern s32 func_01938968(s32);
 extern s32 func_01939B40();
 extern s32 func_01939DC8(s32);
 extern s32 func_01939EA0(s32);
-extern s32 func_0193A1D0(s32, s32);
+extern s32 FxMod193Spawn(s32, s32);
 extern s32 func_0193A338(s32);
-extern s32 func_0193A4A8();
-extern s32 func_0193A578();
-extern s32 func_0193A5D8();
-extern s32 func_0193A660();
+extern s32 BtlMod193CameraShot2();
+extern s32 BtlMod193CameraShot3();
+extern s32 BtlMod193CameraShot4();
+extern s32 BtlMod193CameraShot5();
 
 void func_01938A68(s32 a0) {
     s32 v4;
@@ -37,7 +37,7 @@ void func_01938A68(s32 a0) {
         switch (M(s32, a0, 0x54)) {
         case 0:
             if (!(BtlMod193MovePay(a0))) return;
-            CameraStart(0, 64, a0, func_0193A4A8);
+            CameraStart(0, 64, a0, BtlMod193CameraShot2);
             M(s32, a0, 0x118) = BattleAlloc(0x798);
             v4 = M(s32, a0, 0x118);
             v10 = 0;
@@ -101,14 +101,14 @@ void func_01938A68(s32 a0) {
                 }
                 M(f32, v4, 0xdc) = ((M(f32, v4, 0xec) * 0.5f) * (((((f32)(syRand())) / 32768.0f) * 0.5f) + 0.5f));
                 if (((((f32)(syRand())) / 32768.0f) < 0.15f)) {
-                    func_0193A1D0(a0, 34);
+                    FxMod193Spawn(a0, 34);
                 }
                 if (((((f32)(syRand())) / 32768.0f) < 0.15f)) {
-                    func_0193A1D0(a0, 54);
+                    FxMod193Spawn(a0, 54);
                 }
             }
             if (KeyListFind(a0, 3, 0)) {
-                CameraStart(0, 48, a0, func_0193A578);
+                CameraStart(0, 48, a0, BtlMod193CameraShot3);
                 M(f32, v4, 0xec) = 1.0f;
                 M(s32, a0, 0x54)++;
             }
@@ -116,8 +116,8 @@ void func_01938A68(s32 a0) {
         case 2:
             M(f32, v4, 0xe8) = (M(f32, v4, 0xe8) + 0.03125f);
             M(f32, v4, 0xdc) = ((M(f32, v4, 0xe8) * 0.5f) * (((((f32)(syRand())) / 32768.0f) * 0.5f) + 0.5f));
-            func_0193A1D0(a0, 34);
-            func_0193A1D0(a0, 54);
+            FxMod193Spawn(a0, 34);
+            FxMod193Spawn(a0, 54);
             if (KeyListFind(a0, 3, 0)) {
                 BtlFadeStart(1, 0xfff0e0ff, 0xc060f0, 24);
                 BtlCamShakeStart(30, 4e+01f, 8.0f, 3e+01f, 8.0f, 0);
@@ -139,11 +139,11 @@ void func_01938A68(s32 a0) {
             }
             if (M(s32, a0, 0x4c) < 17) {
                 if (M(s32, a0, 0x4c) == 15) {
-                    CameraStart(0, 0, a0, func_0193A5D8);
+                    CameraStart(0, 0, a0, BtlMod193CameraShot4);
                     func_01939DC8(a0);
                 } else if (M(s32, a0, 0x4c) == 16) {
                     BtlUnitsSetSpeed(a0, 2, 1.0f);
-                    CameraStart(0, 0x100, a0, func_0193A660);
+                    CameraStart(0, 0x100, a0, BtlMod193CameraShot5);
                 }
             } else {
                 v10 = 0;

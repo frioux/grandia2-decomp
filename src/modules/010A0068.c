@@ -5,7 +5,7 @@
 
 extern u8 btlWorkBufferPtr[];
 
-void func_010A0068(s32 a0) {
+void BtlMod10ALoad(s32 a0) {
     s32 v4;
     s32 v8;
     s32 vC;

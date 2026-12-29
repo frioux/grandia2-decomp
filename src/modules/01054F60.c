@@ -8,9 +8,9 @@ extern u8 btlActingUnitPtr[];
 extern u8 gSpecialBattlePtr[];
 extern s32 func_01054CE0(s32);
 extern s32 func_01054EE0(s32);
-extern s32 func_01055F18();
+extern s32 BtlMod105CameraShot4();
 
-void func_01054F60(s32 a0) {
+void BtlMod105Move81Proc(s32 a0) {
     s32 v4;
     s32 v8;
     s32 vC;
@@ -77,7 +77,7 @@ void func_01054F60(s32 a0) {
             break;
         case 2:
             M(s32, a0, 0xa8) = ((s32)((((double)atan2f((M(f32, vC, 0x80) - M(f32, a0, 0x80)), (M(f32, vC, 0x88) - M(f32, a0, 0x88)))) * 65536.0) / 6.283184));
-            CameraStart(0, 64, a0, func_01055F18);
+            CameraStart(0, 64, a0, BtlMod105CameraShot4);
             M(s32, a0, 0x28) = M(s32, v8, 0x3c);
             M(s32, a0, 0x30) = M(s32, a0, 0x34) = M(s32, v8, 0x74);
             M(f32, a0, 0x38) = M(f32, a0, 0x40) = 0.0f;

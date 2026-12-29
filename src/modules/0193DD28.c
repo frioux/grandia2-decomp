@@ -16,12 +16,12 @@ extern s32 func_0193DBE8(s32);
 extern s32 func_0193F848();
 extern s32 func_0193FF60();
 extern s32 func_01940278();
-extern s32 func_01940400();
-extern s32 func_019404D0();
-extern s32 func_01940628();
-extern s32 func_01940708();
-extern s32 func_019407F0();
-extern s32 func_019408C0();
+extern s32 BtlMod194CameraShot();
+extern s32 BtlMod194CameraShot2();
+extern s32 BtlMod194CameraShot3();
+extern s32 BtlMod194CameraShot4();
+extern s32 BtlMod194CameraShot5();
+extern s32 BtlMod194CameraShot6();
 
 void func_0193DD28(s32 a0) {
     s32 v4;
@@ -42,7 +42,7 @@ void func_0193DD28(s32 a0) {
                 return;
             }
             if (!(BtlMod193MovePay(a0))) return;
-            CameraStart(0, 64, a0, func_01940400);
+            CameraStart(0, 64, a0, BtlMod194CameraShot);
             M(s32, a0, 0x118) = BattleAlloc(60);
             v4 = M(s32, a0, 0x118);
             M(s32, v4, 0x30) = 0;
@@ -96,7 +96,7 @@ void func_0193DD28(s32 a0) {
         case 2:
             BtlUnitMoveDir(a0, M(s32, a0, 0xa8), 2e+01f, 0);
             if (M(s32, a0, 0x4c) >= 9) {
-                CameraStart(0, 0, a0, func_019404D0);
+                CameraStart(0, 0, a0, BtlMod194CameraShot2);
                 M(s32, a0, 0x50)++;
                 M(s32, a0, 0x54) = 0;
             }
@@ -128,7 +128,7 @@ void func_0193DD28(s32 a0) {
         case 2:
             if (KeyListFind(a0, 1, 0)) {
                 UnitHitReaction(vC, (((M(s32, a0, 0xa8)) + 0x8000) & 0xffff), 0.0f, 3);
-                CameraStart(0, 96, a0, func_01940628);
+                CameraStart(0, 96, a0, BtlMod194CameraShot3);
                 M(s32, a0, 0x54)++;
                 M(s32, a0, 0x4c) = 0;
             }
@@ -176,7 +176,7 @@ void func_0193DD28(s32 a0) {
             if (KeyListFind(a0, 1, 0)) {
                 UnitHitReaction(vC, (((M(s32, a0, 0xa8)) + 0x8000) & 0xffff), 0.0f, 2);
                 UnitHitReaction(vC, (((M(s32, a0, 0xa8)) + 0x8000) & 0xffff), 0.0f, 3);
-                CameraStart(0, 96, a0, func_01940708);
+                CameraStart(0, 96, a0, BtlMod194CameraShot4);
                 M(s32, a0, 0x54)++;
                 M(s32, a0, 0x4c) = 0;
             }
@@ -228,7 +228,7 @@ void func_0193DD28(s32 a0) {
                 }
                 M(s32, vC, 0x60) = ((M(s32, vC, 0x60)) & 0xfffffffb);
                 BtlUnitSetReactionHandler(vC, func_0193FF60);
-                CameraStart(0, 48, a0, func_019407F0);
+                CameraStart(0, 48, a0, BtlMod194CameraShot5);
                 M(s32, a0, 0x54)++;
                 M(s32, a0, 0x4c) = 0;
             }
@@ -277,7 +277,7 @@ void func_0193DD28(s32 a0) {
                 UnitHitReaction(vC, (((M(s32, a0, 0xa8)) + 0x8000) & 0xffff), 0.0f, 2);
                 UnitHitReaction(vC, (((M(s32, a0, 0xa8)) + 0x8000) & 0xffff), 0.0f, 3);
                 BtlUnitSetReactionHandler(vC, func_01940278);
-                CameraStart(0, 48, a0, func_019408C0);
+                CameraStart(0, 48, a0, BtlMod194CameraShot6);
                 M(s32, a0, 0x54)++;
                 M(s32, a0, 0x4c) = 0;
             }

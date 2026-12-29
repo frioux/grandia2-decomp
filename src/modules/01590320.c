@@ -10,11 +10,11 @@ extern s32 func_015900A8(s32, s32);
 extern s32 func_015902C0(s32);
 extern s32 func_01590CB8();
 extern s32 func_01591078();
-extern s32 func_015911C0();
+extern s32 BtlMod159CameraShot();
 extern s32 func_01591400(s32, s32, s32);
 extern s32 func_01591690(f32, f32);
 
-void func_01590320(s32 a0) {
+void FxMod159Update(s32 a0) {
     s32 v4;
     s32 v8;
     v4 = M(s32, a0, 0x14);
@@ -112,7 +112,7 @@ void func_01590320(s32 a0) {
             M(s32, v8, 0x54) = 0;
             BtlUnitHitAreaTargets(v8, 0);
             BtlFadeStart(1, 0xffffffff, 0xffffff, 96);
-            CameraStart(0, 0, v8, func_015911C0);
+            CameraStart(0, 0, v8, BtlMod159CameraShot);
             M(s32, a0, 0xc) = 0;
             M(s32, a0, 0x8)++;
         }

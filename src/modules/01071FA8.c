@@ -9,10 +9,10 @@ extern u8 gSpecialBattlePtr[];
 extern s32 func_01071BD8(s32);
 extern s32 func_01071F08(s32);
 extern s32 func_01072B88();
-extern s32 func_01072F80(s32);
+extern s32 FxMod107Spawn(s32);
 extern s32 func_010730F8(s32);
 
-void func_01071FA8(s32 a0) {
+void BtlMod107Move91Proc(s32 a0) {
     s32 v4;
     s32 v8;
     s32 vC;
@@ -106,7 +106,7 @@ void func_01071FA8(s32 a0) {
             }
             if (KeyListFind(a0, 1, 0)) {
                 BtlHitResolve(a0, vC, ((M(s32, a0, 0xa8)) + 0x8000));
-                func_01072F80(a0);
+                FxMod107Spawn(a0);
                 BtlCamShakeStart(20, 3e+01f, 0.0f, 1e+01f, 0.0f, 0);
             }
             if (M(f32, a0, 0x38) == M(f32, a0, 0x40)) {

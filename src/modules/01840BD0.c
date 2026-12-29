@@ -12,9 +12,9 @@ extern s32 func_01840B48(s32);
 extern s32 func_018418F8();
 extern s32 func_01842798(s32, s32);
 extern s32 func_018430A8(s32);
-extern s32 func_01844320(s32);
+extern s32 FxMod184Spawn(s32);
 extern s32 func_01844658(s32);
-extern s32 func_01844870();
+extern s32 BtlMod184CameraShot();
 
 void func_01840BD0(s32 a0) {
     s32 v4;
@@ -109,7 +109,7 @@ void func_01840BD0(s32 a0) {
                 v18 = (v18 + 1);
             }
             M(s32, a0, 0x104) = func_018418F8;
-            CameraStart(0, 224, a0, func_01844870);
+            CameraStart(0, 224, a0, BtlMod184CameraShot);
             M(s32, a0, 0x54)++;
         case 1:
             break;
@@ -128,7 +128,7 @@ void func_01840BD0(s32 a0) {
             if (M(s32, a0, 0x4c) < 13) {
                 v18 = 0;
                 while (v18 < 6) {
-                    func_01844320(a0);
+                    FxMod184Spawn(a0);
                     v18 = (v18 + 1);
                 }
                 M(f32, v4, 0x104) = (((f32)(M(s32, a0, 0x4c))) / 12.0f);

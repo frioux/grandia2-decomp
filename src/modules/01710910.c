@@ -8,13 +8,13 @@ extern s32 func_01710608(s32, s32);
 extern s32 func_017108A0(s32);
 extern s32 func_017110C8();
 extern s32 func_01711200();
-extern s32 func_017112D8(s32, s32);
+extern s32 FxMod171Spawn(s32, s32);
 extern s32 func_017114F0(s32);
 extern s32 func_01712038(s32);
 extern s32 func_01712490(s32);
 extern s32 func_01712F10(s32);
 
-void func_01710910(s32 a0) {
+void FxMod171Update(s32 a0) {
     s32 v4;
     s32 v8;
     s32 vC;
@@ -77,7 +77,7 @@ void func_01710910(s32 a0) {
         while (v8 < 12) {
             if (((struct { u8 pad[120]; struct { s32 a; } e[1]; } *)v4)->e[v8].a > 0) {
                 if (((struct { u8 pad[72]; struct { s32 a; } e[1]; } *)v4)->e[v8].a <= 0) {
-                    func_017112D8(v4, v8);
+                    FxMod171Spawn(v4, v8);
                     ((struct { u8 pad[72]; struct { s32 a; } e[1]; } *)v4)->e[v8].a = 10;
                     ((struct { u8 pad[120]; struct { s32 a; } e[1]; } *)v4)->e[v8].a--;
                 }

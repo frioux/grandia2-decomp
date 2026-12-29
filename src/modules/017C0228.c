@@ -6,7 +6,7 @@
 extern u8 btlUnitsPtr[];
 extern s32 func_017C0058(s32, s32);
 extern s32 func_017C0778();
-extern s32 func_017C0948();
+extern s32 BtlMod17CCameraShot();
 
 void func_017C0228(s32 a0) {
     s32 pad4;
@@ -27,7 +27,7 @@ void func_017C0228(s32 a0) {
     case 2:
         func_017C0058(a0, v8);
         if (M(s32, a0, 0xc) == 64) {
-            CameraStart(0, 120, vC, func_017C0948);
+            CameraStart(0, 120, vC, BtlMod17CCameraShot);
             M(s32, M(s32, a0, 0x18), 0x50)++;
             M(s32, M(s32, a0, 0x18), 0x54) = 0;
         }

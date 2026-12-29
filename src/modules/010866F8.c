@@ -9,14 +9,14 @@ extern u8 gSpecialBattlePtr[];
 extern s32 func_01086328(s32);
 extern s32 func_01086658(s32);
 extern s32 func_01087920();
-extern s32 func_01087C70(s32);
+extern s32 FxMod108Spawn2(s32);
 extern s32 func_01087EB8(s32);
-extern s32 func_010880A0();
-extern s32 func_010884A8();
-extern s32 func_010886F0();
-extern s32 func_01088848();
+extern s32 BtlMod108CameraShot5();
+extern s32 BtlMod108CameraShot6();
+extern s32 BtlMod108CameraShot7();
+extern s32 BtlMod108CameraShot8();
 
-void func_010866F8(s32 a0) {
+void BtlMod108Move99Proc(s32 a0) {
     s32 v4;
     s32 v8;
     s32 vC;
@@ -91,7 +91,7 @@ void func_010866F8(s32 a0) {
             break;
         case 2:
             M(s32, a0, 0xa8) = ((s32)((((double)atan2f((M(f32, vC, 0x80) - M(f32, a0, 0x80)), (M(f32, vC, 0x88) - M(f32, a0, 0x88)))) * 65536.0) / 6.283184));
-            CameraStart(0, 64, a0, func_010880A0);
+            CameraStart(0, 64, a0, BtlMod108CameraShot5);
             EnvStageSetFlags(0);
             EnvSkySetColor(0.0f, 0.0f, 0.0f);
             v14 = 0;
@@ -146,16 +146,16 @@ void func_010866F8(s32 a0) {
             }
             if (KeyListFind(a0, 1, 0)) {
                 UnitHitReaction(vC, (((M(s32, a0, 0xa8)) + 0x8000) & 0xffff), 0.0f, 3);
-                func_01087C70(a0);
+                FxMod108Spawn2(a0);
                 if (M(s32, a0, 0x54) == 2) {
                     SePlayHeld(0x3a5, 0);
                 }
             }
             if (KeyListFind(a0, 3, 0)) {
                 if (M(s32, a0, 0x54) == 1) {
-                    CameraStart(0, 0, a0, func_010884A8);
+                    CameraStart(0, 0, a0, BtlMod108CameraShot6);
                 } else {
-                    CameraStart(0, 0, a0, func_010886F0);
+                    CameraStart(0, 0, a0, BtlMod108CameraShot7);
                 }
                 M(s32, a0, 0x54)++;
             }
@@ -170,15 +170,15 @@ void func_010866F8(s32 a0) {
                     M(s32, (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)btlUnitsPtr))[v14]), 0x8) = ((M(s32, (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)btlUnitsPtr))[v14]), 0x8)) | 4);
                     v14 = (v14 + 1);
                 }
-                func_01087C70(a0);
+                FxMod108Spawn2(a0);
                 M(s32, a0, 0x54)++;
                 M(s32, a0, 0x4c) = 0;
             }
             break;
         case 4:
             if (KeyListFind(a0, 1, 0)) {
-                CameraStart(0, 0, a0, func_01088848);
-                func_01087C70(a0);
+                CameraStart(0, 0, a0, BtlMod108CameraShot8);
+                FxMod108Spawn2(a0);
                 BtlHitResolve(a0, vC, ((M(s32, a0, 0xa8)) + 0x8000));
                 M(s32, a0, 0x54)++;
             }

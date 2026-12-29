@@ -52,7 +52,7 @@ int __fpcmp_parts_d(fp_number_type *a, fp_number_type *b);
 
 
 
-FLO_type func_0100F260(SItype arg_a) {
+FLO_type __floatsidf_m100(SItype arg_a) {
         fp_number_type in;
         in.class = CLASS_NUMBER;
         in.sign = arg_a < 0;

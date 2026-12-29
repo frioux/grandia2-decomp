@@ -11,7 +11,7 @@ extern s32 BtlMod190MoveRelease(s32);
 extern s32 BtlMod190MoveFinish(s32);
 extern s32 func_0190A938(s32);
 extern s32 func_0190AA90(s32);
-extern s32 func_0190B580();
+extern s32 BtlMod190CameraShot4();
 
 void func_0190AB10(s32 a0) {
     s32 v4;
@@ -30,7 +30,7 @@ void func_0190AB10(s32 a0) {
         switch (M(s32, a0, 0x54)) {
         case 0:
             if (!(BtlMod190MovePay(a0))) return;
-            CameraStart(0, 64, a0, func_0190B580);
+            CameraStart(0, 64, a0, BtlMod190CameraShot4);
             M(s32, a0, 0x118) = BattleAlloc(16);
             v4 = M(s32, a0, 0x118);
             M(s32, v4, 0xc) = 1;

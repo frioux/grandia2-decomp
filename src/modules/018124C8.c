@@ -11,7 +11,7 @@ extern s32 func_018123E8(s32);
 extern s32 func_01812B00();
 extern s32 func_01812D18();
 
-void func_018124C8(s32 a0) {
+void FxMod181Update(s32 a0) {
     s32 v4;
     s32 v8;
     s32 vC;

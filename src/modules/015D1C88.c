@@ -5,7 +5,7 @@
 
 extern u8 btlUnitsPtr[];
 extern u8 btlUnitMaskPtr[];
-extern s32 func_015D23F0();
+extern s32 BtlMod15DCameraShot();
 
 void func_015D1C88(s32 a0, s32 a1, s32 a2, s32 a3) {
     s32 v10;
@@ -62,7 +62,7 @@ void func_015D1C88(s32 a0, s32 a1, s32 a2, s32 a3) {
             v20 = ((M(s32, v10, 0x18)) + 0x108);
             *(s32 *)v20 = 116;
             M(f32, v20, 0x4) = 16.0f;
-            CameraStart(0, 0, M(s32, v10, 0x18), func_015D23F0);
+            CameraStart(0, 0, M(s32, v10, 0x18), BtlMod15DCameraShot);
             EnvLightFree(M(s32, v14, 0x2c));
             EnvLightFree(M(s32, v14, 0x30));
             M(s32, v10, 0xc) = 0;

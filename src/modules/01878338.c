@@ -4,9 +4,9 @@
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
 extern u8 btlUnitsPtr[];
-extern s32 func_018737D0(s32);
-extern s32 func_01873B58(s32);
-extern s32 func_01873C38(s32);
+extern s32 BtlMod187MovePay(s32);
+extern s32 BtlMod187MoveRelease(s32);
+extern s32 BtlMod187MoveFinish(s32);
 extern s32 func_01877D70(s32);
 extern s32 func_018781F0(s32);
 extern s32 func_01878BA0();
@@ -16,10 +16,10 @@ extern s32 func_01879260(s32);
 extern s32 func_018793E8(s32);
 extern s32 func_018794D8(s32);
 extern s32 func_01879748(s32);
-extern s32 func_01879908(s32);
+extern s32 FxMod187Spawn(s32);
 extern s32 func_01879E88(s32);
-extern s32 func_0187A010();
-extern s32 func_0187A0C0();
+extern s32 BtlMod187CameraShot2();
+extern s32 BtlMod187CameraShot3();
 
 void func_01878338(s32 a0) {
     s32 v4;
@@ -32,8 +32,8 @@ void func_01878338(s32 a0) {
     case 0:
         switch (M(s32, a0, 0x54)) {
         case 0:
-            if (!(func_018737D0(a0))) return;
-            CameraStart(0, 64, a0, func_0187A010);
+            if (!(BtlMod187MovePay(a0))) return;
+            CameraStart(0, 64, a0, BtlMod187CameraShot2);
             M(s32, a0, 0x118) = BattleAlloc(0x15ec);
             v8 = M(s32, a0, 0x118);
             M(s32, v8, 0x1a4) = 0;
@@ -98,7 +98,7 @@ void func_01878338(s32 a0) {
                 func_01879128(a0);
                 func_018794D8(a0);
                 M(s32, a0, 0x104) = func_01878BA0;
-                CameraStart(0, 32, a0, func_0187A0C0);
+                CameraStart(0, 32, a0, BtlMod187CameraShot3);
                 BtlCamShakeStart(20, 1e+02f, 0.0f, 5e+01f, 0.0f, 0);
                 M(s32, a0, 0x54)++;
                 M(s32, a0, 0x4c) = 0;
@@ -108,7 +108,7 @@ void func_01878338(s32 a0) {
             if (M(s32, a0, 0x4c) < 8) {
                 v10 = 0;
                 while (v10 < 8) {
-                    func_01879908(a0);
+                    FxMod187Spawn(a0);
                     v10 = (v10 + 1);
                 }
             }
@@ -144,8 +144,8 @@ void func_01878338(s32 a0) {
             v10 = M(s32, a0, 0x120);
             M(s32, a0, 0xc0) = 1;
             M(f32, a0, 0xc8) = (((f32)(((struct { u8 pad[0x104]; struct { s16 a; u8 p[58]; } e[1]; } *)v10)->e[M(s32, a0, 0x74)].a)) * 0.0001f);
-            func_01873C38(a0);
-            func_01873B58(a0);
+            BtlMod187MoveFinish(a0);
+            BtlMod187MoveRelease(a0);
             func_018781F0(a0);
         }
         return;

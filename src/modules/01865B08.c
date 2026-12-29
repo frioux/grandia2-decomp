@@ -11,7 +11,7 @@ extern s32 func_01865A80(s32);
 extern s32 func_01866230(s32);
 extern s32 func_018671D0(s32);
 extern s32 func_018672E8();
-extern s32 func_01867BF8();
+extern s32 BtlMod186CameraShot();
 
 void func_01865B08(s32 a0) {
     s32 v4;
@@ -73,7 +73,7 @@ void func_01865B08(s32 a0) {
             M(s32, v8, 0x1c) = 1;
             M(s32, a0, 0x104) = func_018672E8;
             M(s32, a0, 0x108) = 0;
-            CameraStart(0, 128, a0, func_01867BF8);
+            CameraStart(0, 128, a0, BtlMod186CameraShot);
             M(s32, a0, 0x4c) = 0;
             M(s32, a0, 0x54)++;
         case 1:

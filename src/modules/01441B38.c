@@ -7,7 +7,7 @@ typedef struct { s32 w[3]; } Block12;
 
 extern u8 btlUnitsPtr[];
 extern u8 btlCameraShotPtr[];
-extern s32 func_014400B8(s32, s32, s32, s32);
+extern s32 FxMod144Spawn(s32, s32, s32, s32);
 extern s32 func_014407D8(s32);
 extern s32 func_01440A08(s32);
 extern s32 func_01440BE0(s32);
@@ -16,11 +16,11 @@ extern s32 func_01441210(s32);
 extern s32 func_01441480(s32, s32);
 extern s32 func_01441A70(s32);
 extern s32 func_01442E88();
-extern s32 func_014432E0();
-extern s32 func_01443460();
-extern s32 func_014438A0();
+extern s32 BtlMod144CameraShot();
+extern s32 BtlMod144CameraShot3();
+extern s32 BtlMod144CameraShot2();
 
-void func_01441B38(s32 a0) {
+void FxMod144Update(s32 a0) {
     s32 v4;
     s32 v8;
     s32 vC;
@@ -43,7 +43,7 @@ void func_01441B38(s32 a0) {
         *(s32 *)v4 = 1;
         M(s32, a0, 0xc) = 0;
         M(s32, *(s32 *)btlCameraShotPtr, 0x10) = v4;
-        CameraStart(0, 128, v8, func_014432E0);
+        CameraStart(0, 128, v8, BtlMod144CameraShot);
         M(f32, v4, 0x300) = M(f32, v8, 0x80);
         M(f32, v4, 0x304) = (BtlUnitTop(*(s32 *)v8) + 32.0f);
         M(f32, v4, 0x308) = M(f32, v8, 0x88);
@@ -78,15 +78,15 @@ void func_01441B38(s32 a0) {
         SePlayHeld(0x578, (v4 + 0x300));
         M(s32, a0, 0x8)++;
     case 3:
-        func_014400B8(1, 0, 0, a0);
+        FxMod144Spawn(1, 0, 0, a0);
         M(f32, v4, 0x30c) = (M(f32, v4, 0x30c) + 0.015625f);
         EnvShadowSetLightBlend(M(f32, v4, 0x30c));
         if (1.0f <= M(f32, v4, 0x30c)) {
             if ((njSqrt((((M(f32, v8, 0x80) - M(f32, v4, 0x324)) * (M(f32, v8, 0x80) - M(f32, v4, 0x324))) + ((M(f32, v8, 0x88) - M(f32, v4, 0x32c)) * (M(f32, v8, 0x88) - M(f32, v4, 0x32c))))) < 512.0f)) {
-                CameraStart(0, 0, v8, func_014438A0);
+                CameraStart(0, 0, v8, BtlMod144CameraShot2);
             } else {
                 M(s32, *(s32 *)btlCameraShotPtr, 0x10) = v4;
-                CameraStart(0, 0, v8, func_01443460);
+                CameraStart(0, 0, v8, BtlMod144CameraShot3);
             }
             M(s32, M(s32, a0, 0x18), 0x50)++;
             M(s32, M(s32, a0, 0x18), 0x54) = 0;
@@ -96,7 +96,7 @@ void func_01441B38(s32 a0) {
         break;
     case 4:
         M(f32, v4, 0x320) = (((((f32)(syRand())) / 32768.0f) * 0.25f) + 0.75f);
-        func_014400B8(1, 0, 0, a0);
+        FxMod144Spawn(1, 0, 0, a0);
         break;
     case 5:
         M(s32, a0, 0xc) = 0;
@@ -117,11 +117,11 @@ void func_01441B38(s32 a0) {
         M(f32, v4, 0x320) = (((((f32)(syRand())) / 32768.0f) * 0.25f) + 0.75f);
         if (!((M(s32, a0, 0xc)) & 3)) {
             vC = ((M(s32, a0, 0xc)) * 0x400);
-            func_014400B8(2, 0, vC, a0);
+            FxMod144Spawn(2, 0, vC, a0);
             vC = (vC + 0x5555);
-            func_014400B8(2, 0, vC, a0);
+            FxMod144Spawn(2, 0, vC, a0);
             vC = (vC + 0x5555);
-            func_014400B8(2, 0, vC, a0);
+            FxMod144Spawn(2, 0, vC, a0);
         }
         break;
     case 16:
@@ -147,7 +147,7 @@ void func_01441B38(s32 a0) {
         if (M(s32, a0, 0xc) < 64) {
             M(f32, v4, 0x320) = (((((f32)(syRand())) / 32768.0f) * 0.25f) + 0.75f);
             if (!((M(s32, a0, 0xc)) & 3)) {
-                func_014400B8(3, 0, ((s32)((((f32)(syRand())) / 32768.0f) * 65536.0f)), a0);
+                FxMod144Spawn(3, 0, ((s32)((((f32)(syRand())) / 32768.0f) * 65536.0f)), a0);
             }
         } else {
             if (M(s32, a0, 0xc) < 96) {
@@ -194,7 +194,7 @@ void func_01441B38(s32 a0) {
                         v20 = (M(f32, v10, 0x8) + (((((f32)(syRand())) / 32768.0f) - 0.5f) * 64.0f));
                         v24 = (M(f32, v10, 0xc) + 32.0f);
                         v28 = (M(f32, v10, 0x10) + (((((f32)(syRand())) / 32768.0f) - 0.5f) * 64.0f));
-                        func_014400B8(4, ((u8 *)&v20), 0, a0);
+                        FxMod144Spawn(4, ((u8 *)&v20), 0, a0);
                     }
                     break;
                 case 3:
@@ -203,7 +203,7 @@ void func_01441B38(s32 a0) {
                         v30 = (M(f32, v10, 0x8) + (((((f32)(syRand())) / 32768.0f) - 0.5f) * 128.0f));
                         v34 = ((M(f32, v10, 0xc) + M(f32, v10, 0x18)) + (((((f32)(syRand())) / 32768.0f) - 0.5f) * 64.0f));
                         v38 = (M(f32, v10, 0x10) + (((((f32)(syRand())) / 32768.0f) - 0.5f) * 128.0f));
-                        func_014400B8(4, ((u8 *)&v30), 0, a0);
+                        FxMod144Spawn(4, ((u8 *)&v30), 0, a0);
                     }
                     break;
                 case 4:

@@ -10,11 +10,11 @@ extern u8 gSpecialBattlePtr[];
 extern s32 func_01037630(s32);
 extern s32 func_01037960(s32);
 extern s32 func_01038CA0();
-extern s32 func_01039370();
-extern s32 func_01039600();
-extern s32 func_01039B20();
+extern s32 BtlMod103CameraShot3();
+extern s32 BtlMod103CameraShot5();
+extern s32 BtlMod103CameraShot4();
 
-void func_01037A00(s32 a0) {
+void BtlMod103Move74Proc(s32 a0) {
     s32 v4;
     s32 v8;
     s32 vC;
@@ -53,7 +53,7 @@ void func_01037A00(s32 a0) {
                 M(f32, a0, 0x8c) = M(f32, v4, 0x2c) = (M(f32, vC, 0x80) - (njSin(M(s32, v4, 0x38)) * ((M(f32, vC, 0x70) * 0.4f) + 4e+02f)));
                 M(f32, a0, 0x90) = M(f32, v4, 0x30) = 0.0f;
                 M(f32, a0, 0x94) = M(f32, v4, 0x34) = (M(f32, vC, 0x88) - (njCos(M(s32, v4, 0x38)) * ((M(f32, vC, 0x70) * 0.4f) + 4e+02f)));
-                CameraStart(0, 0, a0, func_01039370);
+                CameraStart(0, 0, a0, BtlMod103CameraShot3);
                 M(s32, a0, 0x54)++;
                 M(s32, a0, 0x4c) = 0;
             }
@@ -99,9 +99,9 @@ void func_01037A00(s32 a0) {
             } else {
                 if (M(s32, a0, 0x4c) == 144) {
                     if (*(s32 *)(*(s32 *)gSpecialBattlePtr) == 5) {
-                        CameraStart(0, 64, a0, func_01039B20);
+                        CameraStart(0, 64, a0, BtlMod103CameraShot4);
                     } else {
-                        CameraStart(0, 64, a0, func_01039600);
+                        CameraStart(0, 64, a0, BtlMod103CameraShot5);
                     }
                     M(s32, a0, 0x108) = 0;
                 }

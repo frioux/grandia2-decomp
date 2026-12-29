@@ -8,8 +8,8 @@ extern u8 btlActingUnitPtr[];
 extern u8 gSpecialBattlePtr[];
 extern s32 func_01131E08(s32);
 extern s32 func_01131FC0();
-extern s32 func_011323D8();
-extern s32 func_01132578();
+extern s32 BtlMod113CameraShot();
+extern s32 BtlMod113CameraShot2();
 
 void func_011313A0(s32 a0) {
     s32 v4;
@@ -79,7 +79,7 @@ void func_011313A0(s32 a0) {
             M(f32, a0, 0x44) = (((f32)((u32)(M(s32, M(s32, a0, 0x28), 0x4)))) - 1.0f);
             M(f32, a0, 0x40) = M(f32, a0, 0x44);
             M(s32, a0, 0x34) = 0;
-            CameraStart(0, 0, a0, func_011323D8);
+            CameraStart(0, 0, a0, BtlMod113CameraShot);
             M(s32, a0, 0x54)++;
         case 1:
             if (KeyListFind(a0, 1, 0)) {
@@ -112,7 +112,7 @@ void func_011313A0(s32 a0) {
             break;
         case 3:
             if (!((M(s32, a0, 0x4c) < 8) || !(M(f32, vC, 0x84) == 0.0f))) {
-                CameraStart(0, 0, a0, func_01132578);
+                CameraStart(0, 0, a0, BtlMod113CameraShot2);
                 BtlHitResolve(a0, vC, (((M(s32, a0, 0xa8)) + 0x8000) & 0xffff));
                 M(s32, a0, 0x54)++;
                 M(s32, a0, 0x4c) = 0;

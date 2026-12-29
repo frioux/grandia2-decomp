@@ -58,7 +58,7 @@ int __fpcmp_parts_d(fp_number_type *a, fp_number_type *b);
 
 extern float __make_fp_m100(fp_class_type, unsigned int, int, USItype);
 
-float func_0100F4B8(double arg_a) {
+float __truncdfsf2_m100(double arg_a) {
         fp_number_type in;
         USItype sffraction;
         __unpack_d_m100((FLO_union_type *)&arg_a, &in);

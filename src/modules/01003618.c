@@ -7,9 +7,9 @@ extern u8 btlUnitsPtr[];
 extern s32 func_01004590(s32);
 extern s32 func_01004C70();
 extern s32 func_01004EB0();
-extern s32 func_010059F0();
-extern s32 func_01005D10();
-extern s32 func_01005D88();
+extern s32 BtlMod100CameraShot5();
+extern s32 BtlMod100CameraShot6();
+extern s32 BtlMod100CameraShot7();
 
 void func_01003618(s32 a0) {
     s32 v4;
@@ -36,7 +36,7 @@ void func_01003618(s32 a0) {
     case 2:
         M(f32, v8, 0x8) = (M(f32, v8, 0x8) + (njSin(M(s32, v8, 0x1c)) * M(f32, v8, 0x14)));
         M(f32, v8, 0x10) = (M(f32, v8, 0x10) + (njCos(M(s32, v8, 0x1c)) * M(f32, v8, 0x14)));
-        CameraStart(0, 0, a0, func_010059F0);
+        CameraStart(0, 0, a0, BtlMod100CameraShot5);
         (*(s32 *)v8)++;
         break;
     case 3:
@@ -90,7 +90,7 @@ void func_01003618(s32 a0) {
                     *(s32 *)v8 = 10;
                     M(f32, v8, 0x18) = 1.0f;
                 }
-                CameraStart(0, 128, a0, func_01005D10);
+                CameraStart(0, 128, a0, BtlMod100CameraShot6);
             }
         }
         break;
@@ -112,7 +112,7 @@ void func_01003618(s32 a0) {
         M(f32, v8, 0xc) = (M(f32, v8, 0xc) + M(f32, v8, 0x18));
         M(f32, vC, 0x84) = (M(f32, vC, 0x84) + M(f32, v8, 0x18));
         if (M(s32, v8, 0x4) >= 48) {
-            CameraStart(0, 0, a0, func_01005D88);
+            CameraStart(0, 0, a0, BtlMod100CameraShot7);
             (*(s32 *)v8)++;
         }
         break;

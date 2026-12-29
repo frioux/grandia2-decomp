@@ -9,7 +9,7 @@ extern u8 btlUnitsPtr[];
 extern u8 btlActingUnitPtr[];
 extern u8 gSpecialBattlePtr[];
 extern s32 func_018441A0(s32, s32, s32, s32);
-extern s32 func_01844A00();
+extern s32 BtlMod184CameraShot2();
 
 void func_018430A8(s32 a0) {
     s32 v4;
@@ -109,7 +109,7 @@ void func_018430A8(s32 a0) {
             if (M(s32, vC, 0x4) >= 97) {
                 v14 = 0;
                 while (v14 < M(s32, v4, 0xef4)) {
-                    CameraStart(0, 128, a0, func_01844A00);
+                    CameraStart(0, 128, a0, BtlMod184CameraShot2);
                     ((struct { u8 pad[0xd74]; struct { s32 a; u8 p[92]; } e[1]; } *)v4)->e[v14].a = 7;
                     ((struct { u8 pad[0xd78]; struct { s32 a; u8 p[92]; } e[1]; } *)v4)->e[v14].a = 0;
                     v14 = (v14 + 1);

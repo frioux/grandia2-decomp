@@ -12,7 +12,7 @@ extern u8 btlActingUnitPtr[];
 extern u8 gSpecialBattlePtr[];
 extern s32 func_01030FD8(s32, s32);
 
-void func_01034148(s32 a0) {
+void BtlMod103Move134Proc(s32 a0) {
     s32 v4;
     s32 v8;
     f32 vC;

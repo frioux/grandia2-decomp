@@ -8,7 +8,7 @@ typedef struct { s32 w[3]; } Block12;
 extern s32 func_01041260(s32);
 extern s32 func_010413E0(s32);
 
-void func_01041460(s32 a0) {
+void BtlMod103Move101Proc(s32 a0) {
     s32 v4;
     s32 v8;
     s32 vC;

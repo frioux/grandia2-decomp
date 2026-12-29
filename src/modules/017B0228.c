@@ -8,7 +8,7 @@ extern s32 func_017B0058(s32, s32);
 extern s32 func_017B0780();
 extern s32 func_017B0950();
 
-void func_017B0228(s32 a0) {
+void FxMod17BUpdate(s32 a0) {
     s32 pad4;
     s32 v8;
     s32 vC;

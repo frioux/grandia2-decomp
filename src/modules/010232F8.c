@@ -12,9 +12,9 @@ extern s32 func_01023E10(s32);
 extern s32 func_01024190(s32);
 extern s32 func_01024860(s32);
 extern s32 func_01024D90(s32);
-extern s32 func_01024E70();
+extern s32 BtlMod102CameraShot3();
 
-void func_010232F8(s32 a0) {
+void BtlMod102Move68Proc(s32 a0) {
     s32 v4;
     s32 v8;
     s32 vC;
@@ -36,7 +36,7 @@ void func_010232F8(s32 a0) {
                 vC = (vC + 1);
                 v10 = (v10 + 36);
             }
-            CameraStart(0, 128, a0, func_01024E70);
+            CameraStart(0, 128, a0, BtlMod102CameraShot3);
             M(s32, a0, 0x4c) = 0;
             M(s32, v4, 0x998) = 1;
             M(s32, a0, 0x54)++;

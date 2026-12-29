@@ -17,9 +17,9 @@ extern s32 func_01A01AC0(s32);
 extern s32 func_01A01FE0(s32);
 extern s32 func_01A02030(s32);
 extern s32 func_01A023D0(s32);
-extern s32 func_01A02600();
-extern s32 func_01A02710();
-extern s32 func_01A027E8();
+extern s32 BtlMod19FCameraShot12();
+extern s32 BtlMod19FCameraShot13();
+extern s32 BtlMod19FCameraShot14();
 
 void func_01A00160(s32 a0) {
     s32 v4;
@@ -36,7 +36,7 @@ void func_01A00160(s32 a0) {
         switch (M(s32, a0, 0x54)) {
         case 0:
             if (!(BtlMod19FMovePay(a0))) break;
-            CameraStart(0, 64, a0, func_01A02600);
+            CameraStart(0, 64, a0, BtlMod19FCameraShot12);
             M(s32, a0, 0x118) = BattleAlloc(0x268);
             vC = M(s32, a0, 0x118);
             M(s32, vC, 0x34) = 0;
@@ -85,7 +85,7 @@ void func_01A00160(s32 a0) {
             break;
         case 2:
             if (1.0f <= M(f32, vC, 0x5c)) {
-                CameraStart(0, 0, a0, func_01A02710);
+                CameraStart(0, 0, a0, BtlMod19FCameraShot13);
                 M(s32, a0, 0x54)++;
             }
             break;
@@ -94,7 +94,7 @@ void func_01A00160(s32 a0) {
             M(s32, vC, 0x5c) = 0;
             func_01A018B8(a0);
             BtlUnitHitAreaTargets(v4, 0);
-            CameraStart(0, 64, a0, func_01A027E8);
+            CameraStart(0, 64, a0, BtlMod19FCameraShot14);
             BtlCamShakeStart(20, 4e+01f, 2e+01f, 3e+01f, 15.0f, 0);
             M(s32, a0, 0x54)++;
         case 4:

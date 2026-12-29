@@ -10,9 +10,9 @@ extern s32 func_01240748(s32);
 extern s32 func_01240838(s32, s32);
 extern s32 func_01241258(s32, s32);
 extern s32 func_012426F8();
-extern s32 func_01243F88();
-extern s32 func_01244060();
-extern s32 func_01244130();
+extern s32 BtlMod124CameraShot2();
+extern s32 BtlMod124CameraShot();
+extern s32 BtlMod124CameraShot3();
 
 void func_01240BF8(s32 a0) {
     s32 v4;
@@ -32,7 +32,7 @@ void func_01240BF8(s32 a0) {
                 v4 = M(s32, a0, 0x118);
                 M(s32, v4, 0x174) = M(s32, a0, 0x58);
                 M(f32, v4, 0x178) = 5e+02f;
-                CameraStart(0, 64, a0, func_01244060);
+                CameraStart(0, 64, a0, BtlMod124CameraShot);
                 M(s32, v4, 0x16c) = 1;
                 M(s32, a0, 0x54)++;
             }
@@ -73,9 +73,9 @@ void func_01240BF8(s32 a0) {
             if (M(s32, a0, 0x4c) == 30) {
                 M(s32, a0, 0xa8) = ((M(s32, a0, 0xa8)) & 0xffff);
                 if (!((M(s32, a0, 0xa8) < 0x5556) || (0xaaa9 < M(s32, a0, 0xa8)))) {
-                    CameraStart(0, 64, a0, func_01243F88);
+                    CameraStart(0, 64, a0, BtlMod124CameraShot2);
                 } else {
-                    CameraStart(0, 64, a0, func_01244130);
+                    CameraStart(0, 64, a0, BtlMod124CameraShot3);
                 }
             }
             func_01241258(a0, v4);

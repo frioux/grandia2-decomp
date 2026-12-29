@@ -14,9 +14,9 @@ extern s32 func_01039F48(s32);
 extern s32 func_0103A278(s32);
 extern s32 func_0103B8B0();
 extern s32 func_0103BB20();
-extern s32 func_0103BE10();
+extern s32 BtlMod103CameraShot6();
 
-void func_0103A358(s32 a0) {
+void BtlMod103Move75Proc(s32 a0) {
     s32 v4;
     s32 v8;
     s32 vC;
@@ -37,7 +37,7 @@ void func_0103A358(s32 a0) {
             *(s32 *)D_01046040 = a0;
             M(s32, a0, 0x118) = BattleAlloc(36);
             v4 = M(s32, a0, 0x118);
-            CameraStart(0, 64, a0, func_0103BE10);
+            CameraStart(0, 64, a0, BtlMod103CameraShot6);
             M(s32, v4, 0x20) = 1;
             M(s32, a0, 0x4c) = 0;
             M(s32, a0, 0x54)++;

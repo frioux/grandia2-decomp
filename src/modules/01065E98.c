@@ -9,12 +9,12 @@ extern u8 btlFlareStrengthPtr[];
 extern u8 gSpecialBattlePtr[];
 extern s32 func_01065BD8(s32);
 extern s32 func_01065E00(s32);
-extern s32 func_01067278();
-extern s32 func_01067410();
-extern s32 func_01067560();
-extern s32 func_01067770();
+extern s32 BtlMod106CameraShot6();
+extern s32 BtlMod106CameraShot7();
+extern s32 BtlMod106CameraShot8();
+extern s32 BtlMod106CameraShot9();
 
-void func_01065E98(s32 a0) {
+void BtlMod106Move87Proc(s32 a0) {
     s32 v4;
     s32 v8;
     s32 vC;
@@ -32,7 +32,7 @@ void func_01065E98(s32 a0) {
         switch (M(s32, a0, 0x54)) {
         case 0:
             if (!ActionPartyMoveBegin(a0)) return;
-            CameraStart(0, 64, a0, func_01067278);
+            CameraStart(0, 64, a0, BtlMod106CameraShot6);
             M(s32, a0, 0x118) = BattleAlloc(20);
             v4 = M(s32, a0, 0x118);
             M(s32, v4, 0xc) = 0;
@@ -78,7 +78,7 @@ void func_01065E98(s32 a0) {
                 BtlUnitTurnToTarget(a0);
                 return;
             }
-            CameraStart(0, 160, a0, func_01067410);
+            CameraStart(0, 160, a0, BtlMod106CameraShot7);
             FxAfterimageStart(a0, 36, 3);
             M(s32, a0, 0xa8) = ((s32)((((double)atan2f((M(f32, vC, 0x80) - M(f32, a0, 0x80)), (M(f32, vC, 0x88) - M(f32, a0, 0x88)))) * 65536.0) / 6.283184));
             M(s32, a0, 0x28) = M(s32, v8, 0x3c);
@@ -138,7 +138,7 @@ void func_01065E98(s32 a0) {
         switch (M(s32, a0, 0x54)) {
         case 0:
             if (M(s32, a0, 0x4c) >= 8) {
-                CameraStart(0, 96, a0, func_01067560);
+                CameraStart(0, 96, a0, BtlMod106CameraShot8);
                 FxTraceStopAll(*(s32 *)a0);
                 M(s32, a0, 0x54)++;
             }
@@ -157,7 +157,7 @@ void func_01065E98(s32 a0) {
             if (KeyListFind(a0, 1, 0)) {
                 M(s32, v4, 0xc)++;
                 if (M(s32, v4, 0xc) == 10) {
-                    CameraStart(0, 64, a0, func_01067770);
+                    CameraStart(0, 64, a0, BtlMod106CameraShot9);
                     BtlHitResolve(a0, vC, (((M(s32, a0, 0xa8)) + 0x8000) & 0xffff));
                     M(s32, a0, 0x54)++;
                 } else if (M(s32, v4, 0xc) == 8) {

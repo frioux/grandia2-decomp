@@ -44,7 +44,7 @@ int __fpcmp_parts_d(fp_number_type *a, fp_number_type *b);
 
 
 
-FLO_type func_0100EC28(FLO_type arg_a, FLO_type arg_b) {
+FLO_type __adddf3_m100(FLO_type arg_a, FLO_type arg_b) {
         fp_number_type a;
         fp_number_type b;
         fp_number_type tmp;

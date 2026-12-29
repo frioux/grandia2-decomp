@@ -3,7 +3,7 @@
 
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
-extern s32 func_019A93C8(s32, s32, f32, f32, f32);
+extern s32 FxMod19ASpawn(s32, s32, f32, f32, f32);
 
 void func_019A8988(s32 a0) {
     s32 v4;
@@ -30,7 +30,7 @@ void func_019A8988(s32 a0) {
         M(s32, v4, 0x1c) = (((s32)((((double)(atan2f((M(f32, v4, 0xc) - M(f32, a0, 0x80)), (M(f32, v4, 0x14) - M(f32, a0, 0x88))))) * 65536.0) / 6.283184)) - 0x1800);
         M(f32, v4, 0x20) = 3e+01f;
         if (((((f32)(syRand())) / 32768.0f) < 0.5f)) {
-            func_019A93C8(a0, 1, M(f32, v4, 0xc), M(f32, v4, 0x10), M(f32, v4, 0x14));
+            FxMod19ASpawn(a0, 1, M(f32, v4, 0xc), M(f32, v4, 0x10), M(f32, v4, 0x14));
         }
         v8 = (v8 + 1);
     }

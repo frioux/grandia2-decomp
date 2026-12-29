@@ -182,7 +182,7 @@ static inline fp_number_type *fpdiv_parts(fp_number_type *a, fp_number_type *b) 
         return a;
 }
 
-FLO_type func_0100FBA0(FLO_type arg_a, FLO_type arg_b) {
+FLO_type __divsf3_m100(FLO_type arg_a, FLO_type arg_b) {
         fp_number_type a;
         fp_number_type b;
         __unpack_f_m100((FLO_union_type *)&arg_a, &a);

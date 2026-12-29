@@ -3,10 +3,10 @@
 
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
-extern s32 func_01670770();
+extern s32 FxMod167Update();
 extern s32 func_016738D8(s32);
 
-s32 func_01670000(s32 a0) {
+s32 FxMod167Entry(s32 a0) {
     s32 v4;
     s32 v8;
     s32 vC;
@@ -28,5 +28,5 @@ s32 func_01670000(s32 a0) {
         vC = (vC + 1);
         v8 = (v8 + 44);
     }
-    return func_01670770;
+    return FxMod167Update;
 }

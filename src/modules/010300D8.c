@@ -8,7 +8,7 @@ extern s32 func_01030228();
 extern s32 func_010307F0();
 extern s32 func_01030A00();
 
-void func_010300D8(s32 a0) {
+void BtlMod103Init(s32 a0) {
     s32 v4;
     s32 v8;
     v4 = M(s32, a0, 0x11c) = BattleAlloc(0x320);

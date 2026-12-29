@@ -7,7 +7,7 @@ extern u8 btlUnitsPtr[];
 extern s32 func_01800058(s32, s32);
 extern s32 func_01800228(s32);
 extern s32 func_018007D0();
-extern s32 func_01800A88();
+extern s32 BtlMod180CameraShot();
 
 void func_018002A0(s32 a0) {
     s32 v4;
@@ -32,7 +32,7 @@ void func_018002A0(s32 a0) {
             M(s32, M(s32, a0, 0x18), 0x50)++;
             M(s32, M(s32, a0, 0x18), 0x54) = 0;
         } else if (M(s32, a0, 0xc) == 128) {
-            CameraStart(0, 0x100, M(s32, a0, 0x18), func_01800A88);
+            CameraStart(0, 0x100, M(s32, a0, 0x18), BtlMod180CameraShot);
         }
         if (!((M(s32, a0, 0x8) != 2) || *(s32 *)v8)) {
             M(s32, a0, 0xc) = 0;

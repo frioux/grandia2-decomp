@@ -16,9 +16,9 @@ extern s32 func_019FB968(s32);
 extern s32 func_019FC0E0(s32);
 extern s32 func_019FC1F0(s32);
 extern s32 func_019FC2A8(s32);
-extern s32 func_019FC430();
-extern s32 func_019FC5A8();
-extern s32 func_019FC760();
+extern s32 BtlMod19FCameraShot6();
+extern s32 BtlMod19FCameraShot7();
+extern s32 BtlMod19FCameraShot8();
 
 void func_019FA7B0(s32 a0) {
     s32 v4;
@@ -32,7 +32,7 @@ void func_019FA7B0(s32 a0) {
         switch (M(s32, a0, 0x54)) {
         case 0:
             if (!(BtlMod19FMovePay(a0))) return;
-            CameraStart(0, 64, a0, func_019FC430);
+            CameraStart(0, 64, a0, BtlMod19FCameraShot6);
             M(s32, a0, 0x118) = BattleAlloc(0x39c);
             v4 = M(s32, a0, 0x118);
             M(s32, v4, 0x394) = 0;
@@ -85,13 +85,13 @@ void func_019FA7B0(s32 a0) {
             M(s32, a0, 0x54)++;
         case 1:
             if (KeyListFind(a0, 3, 0)) {
-                CameraStart(0, 32, a0, func_019FC5A8);
+                CameraStart(0, 32, a0, BtlMod19FCameraShot7);
                 M(s32, a0, 0x54)++;
             }
             break;
         case 2:
             if (KeyListFind(a0, 3, 0)) {
-                CameraStart(0, 18, a0, func_019FC760);
+                CameraStart(0, 18, a0, BtlMod19FCameraShot8);
                 M(s32, a0, 0x54)++;
             }
             break;

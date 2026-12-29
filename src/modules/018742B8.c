@@ -9,9 +9,9 @@ extern u8 btlFlareStrengthPtr[];
 extern u8 btlCamMotionPtr[];
 extern u8 D_01882E20[];
 extern u8 D_01882FE0[];
-extern s32 func_018737D0(s32);
-extern s32 func_01873B58(s32);
-extern s32 func_01873C38(s32);
+extern s32 BtlMod187MovePay(s32);
+extern s32 BtlMod187MoveRelease(s32);
+extern s32 BtlMod187MoveFinish(s32);
 extern s32 func_01873E38(s32);
 extern s32 func_018741A8(s32);
 extern s32 func_01875548();
@@ -26,7 +26,7 @@ void func_018742B8(s32 a0) {
     case 0:
         switch (M(s32, a0, 0x54)) {
         case 0:
-            if (!(func_018737D0(a0))) return;
+            if (!(BtlMod187MovePay(a0))) return;
             *(s32 *)D_01882FE0 = a0;
             M(s32, a0, 0x118) = BattleAlloc(40);
             v4 = M(s32, a0, 0x118);
@@ -230,8 +230,8 @@ void func_018742B8(s32 a0) {
             M(f32, a0, 0x44) = (((f32)((u32)(M(s32, M(s32, a0, 0x28), 0x4)))) - 1.0f);
             M(s32, a0, 0xc0) = 1;
             M(f32, a0, 0xc8) = (((f32)(((struct { u8 pad[0x104]; struct { s16 a; u8 p[58]; } e[1]; } *)v8)->e[M(s32, a0, 0x74)].a)) * 0.0001f);
-            func_01873C38(a0);
-            func_01873B58(a0);
+            BtlMod187MoveFinish(a0);
+            BtlMod187MoveRelease(a0);
             func_018741A8(a0);
             break;
         }

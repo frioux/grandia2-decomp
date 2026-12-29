@@ -5,10 +5,10 @@
 
 extern u8 gItemsPtr[];
 extern u8 gPartyMovesPtr[];
-extern s32 func_014C0C70();
+extern s32 FxMod14CUpdate();
 extern s32 func_014C1F48();
 
-s32 func_014C0000(s32 a0) {
+s32 FxMod14CEntry(s32 a0) {
     s32 v4;
     s8 v8;
     u8 pad9;
@@ -33,7 +33,7 @@ s32 func_014C0000(s32 a0) {
         M(s32, v4, 0x4) = 1;
     }
     if (!(M(s32, v4, 0x4))) {
-        return func_014C0C70;
+        return FxMod14CUpdate;
     } else {
         return func_014C1F48;
     }

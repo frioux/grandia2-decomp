@@ -9,9 +9,9 @@ extern u8 D_016A11B8[];
 extern s32 func_016A00D0(s32, s32);
 extern s32 func_016A0370(s32);
 extern s32 func_016A0C98();
-extern s32 func_016A0F48();
+extern s32 BtlMod16ACameraShot();
 
-void func_016A0400(s32 a0) {
+void FxMod16AUpdate(s32 a0) {
     s32 v4;
     s32 v8;
     v4 = M(s32, a0, 0x14);
@@ -30,7 +30,7 @@ void func_016A0400(s32 a0) {
         } else if (!(M(s32, v4, 0x10))) {
             M(s32, a0, 0x8)++;
             M(s32, a0, 0xc) = 0;
-            CameraStart(0, 96, M(s32, a0, 0x18), func_016A0F48);
+            CameraStart(0, 96, M(s32, a0, 0x18), BtlMod16ACameraShot);
         }
         break;
     case 2:

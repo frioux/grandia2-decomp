@@ -5,7 +5,7 @@
 
 extern u8 gSpecialBattlePtr[];
 
-void func_01782C68(s32 a0, s32 a1) {
+void BtlMod178CameraShot(s32 a0, s32 a1) {
     s32 v8;
     if (!M(s32, a1, 0x8)) {
         if (*(s32 *)(*(s32 *)gSpecialBattlePtr) == 10) {

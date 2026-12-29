@@ -8,13 +8,13 @@ extern s32 func_016D0608(s32, s32);
 extern s32 func_016D08A0(s32);
 extern s32 func_016D10C8();
 extern s32 func_016D1200();
-extern s32 func_016D12D8(s32, s32);
+extern s32 FxMod16DSpawn(s32, s32);
 extern s32 func_016D14F0(s32);
 extern s32 func_016D2058(s32);
 extern s32 func_016D24B0(s32);
 extern s32 func_016D2F30(s32);
 
-void func_016D0910(s32 a0) {
+void FxMod16DUpdate(s32 a0) {
     s32 v4;
     s32 v8;
     s32 vC;
@@ -77,7 +77,7 @@ void func_016D0910(s32 a0) {
         while (v8 < 12) {
             if (((struct { u8 pad[120]; struct { s32 a; } e[1]; } *)v4)->e[v8].a > 0) {
                 if (((struct { u8 pad[72]; struct { s32 a; } e[1]; } *)v4)->e[v8].a <= 0) {
-                    func_016D12D8(v4, v8);
+                    FxMod16DSpawn(v4, v8);
                     ((struct { u8 pad[72]; struct { s32 a; } e[1]; } *)v4)->e[v8].a = 6;
                     ((struct { u8 pad[120]; struct { s32 a; } e[1]; } *)v4)->e[v8].a--;
                 }

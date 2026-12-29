@@ -5,7 +5,7 @@
 
 extern u8 btlUnitsPtr[];
 
-void func_01673680(s32 a0, s32 a1) {
+void BtlMod167CameraShot(s32 a0, s32 a1) {
     s32 v8;
     s32 vC;
     v8 = ((((M(s32, M(s32, a1, 0xc), 0x58)) * 0x254) + (*(s32 *)btlUnitsPtr)) + 128);

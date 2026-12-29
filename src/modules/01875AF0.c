@@ -7,9 +7,9 @@ typedef struct { s32 w[3]; } Block12;
 
 extern u8 btlUnitsPtr[];
 extern u8 btlActingUnitPtr[];
-extern s32 func_018737D0(s32);
-extern s32 func_01873B58(s32);
-extern s32 func_01873C38(s32);
+extern s32 BtlMod187MovePay(s32);
+extern s32 BtlMod187MoveRelease(s32);
+extern s32 BtlMod187MoveFinish(s32);
 extern s32 func_01875828(s32);
 extern s32 func_01875A28(s32);
 extern s32 func_01877018();
@@ -17,7 +17,7 @@ extern s32 func_018771A0(s32);
 extern s32 func_018771E8(s32);
 extern s32 func_01877380();
 extern s32 func_018778E0();
-extern s32 func_01877BB0();
+extern s32 BtlMod187CameraShot();
 
 void func_01875AF0(s32 a0) {
     s32 v4;
@@ -73,7 +73,7 @@ void func_01875AF0(s32 a0) {
             if (M(s32, a0, 0x6c) <= 0) {
                 v10 = M(s32, a0, 0x120);
                 FxFailLabelShow(a0, (((f32)(((struct { u8 pad[0x104]; struct { s16 a; u8 p[58]; } e[1]; } *)v10)->e[M(s32, a0, 0x74)].a)) * 0.0001f));
-                func_01873B58(a0);
+                BtlMod187MoveRelease(a0);
             }
             break;
         }
@@ -81,11 +81,11 @@ void func_01875AF0(s32 a0) {
     case 1:
         switch (M(s32, a0, 0x54)) {
         case 0:
-            if (!(func_018737D0(a0))) return;
+            if (!(BtlMod187MovePay(a0))) return;
             M(s32, a0, 0x118) = BattleAlloc(44);
             v8 = M(s32, a0, 0x118);
             M(s32, v8, 0x10) = 0;
-            CameraStart(0, 128, a0, func_01877BB0);
+            CameraStart(0, 128, a0, BtlMod187CameraShot);
             BtlLightFadeStart(0, 1, 32, 0.25f);
             M(s32, a0, 0x8) = ((M(s32, a0, 0x8)) | 16);
             vC = *(s32 *)btlUnitsPtr;
@@ -222,8 +222,8 @@ void func_01875AF0(s32 a0) {
         M(f32, a0, 0x44) = (((f32)((u32)(M(s32, M(s32, a0, 0x28), 0x4)))) - 1.0f);
         M(s32, a0, 0xc0) = 1;
         M(f32, a0, 0xc8) = (((f32)(((struct { u8 pad[0x104]; struct { s16 a; u8 p[58]; } e[1]; } *)v20)->e[M(s32, a0, 0x74)].a)) * 0.0001f);
-        func_01873C38(a0);
-        func_01873B58(a0);
+        BtlMod187MoveFinish(a0);
+        BtlMod187MoveRelease(a0);
         func_01875A28(a0);
         break;
     }

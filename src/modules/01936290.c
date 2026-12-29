@@ -11,7 +11,7 @@ extern s32 func_01936208(s32);
 extern s32 func_01936A00(s32);
 extern s32 func_019379A0(s32);
 extern s32 func_01937AB8();
-extern s32 func_019383C8();
+extern s32 BtlMod193CameraShot();
 
 void func_01936290(s32 a0) {
     s32 v4;
@@ -84,7 +84,7 @@ void func_01936290(s32 a0) {
                     BtlUnitsSetSpeed(a0, 1, 1.0f);
                 }
             } else if (M(s32, a0, 0x4c) == 100) {
-                CameraStart(0, 128, a0, func_019383C8);
+                CameraStart(0, 128, a0, BtlMod193CameraShot);
                 M(s32, v8, 0x1c) = 1;
                 M(s32, a0, 0x104) = func_01937AB8;
                 M(s32, a0, 0x54)++;

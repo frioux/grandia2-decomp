@@ -10,7 +10,7 @@ extern s32 func_01A42038(s32);
 extern s32 func_01A42A18(s32);
 extern s32 func_01A439B8(s32);
 extern s32 func_01A43AD0();
-extern s32 func_01A443E0();
+extern s32 BtlMod1A4CameraShot();
 extern s32 func_01A444D0();
 
 void func_01A420F0(s32 a0) {
@@ -63,7 +63,7 @@ void func_01A420F0(s32 a0) {
                 M(f32, a0, 0x44) = (((f32)((u32)(M(s32, M(s32, a0, 0x28), 0x4)))) - 1.0f);
             }
             if (!((M(s32, a0, 0x4c) < 201) || M(s32, v8, 0x85c))) {
-                CameraStart(0, 80, a0, func_01A443E0);
+                CameraStart(0, 80, a0, BtlMod1A4CameraShot);
                 M(s32, a0, 0x54)++;
                 M(s32, a0, 0x4c) = 0;
                 M(s32, a0, 0x28) = *(s32 *)v8;

@@ -4,7 +4,7 @@
 struct F { u8 p[12]; f32 m; };
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
-extern s32 func_01A43640(s32);
+extern s32 FxMod1A4Spawn(s32);
 
 void func_01A42A18(s32 a0) {
     s32 v4;
@@ -132,6 +132,6 @@ void func_01A42A18(s32 a0) {
         M(f32, v4, 0x20) = (M(f32, v4, 0x20) + 0.0009765625f);
     }
     if ((((f32)syRand()) / 32768.0f) < (M(f32, v4, 0x20) * M(f32, v8, 0x10))) {
-        func_01A43640(a0);
+        FxMod1A4Spawn(a0);
     }
 }

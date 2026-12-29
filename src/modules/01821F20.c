@@ -7,7 +7,7 @@ extern u8 btlUnitsPtr[];
 extern u8 btlPartyLeftPtr[];
 extern u8 btlActingUnitPtr[];
 extern u8 gSpecialBattlePtr[];
-extern s32 func_01820998(s32, s32);
+extern s32 FxMod182Spawn(s32, s32);
 
 void func_01821F20(s32 a0) {
     s32 v4;
@@ -102,7 +102,7 @@ void func_01821F20(s32 a0) {
                 M(s32, a0, 0x108) = 0;
             }
             if (KeyListFind(a0, 3, 0)) {
-                func_01820998(a0, 0);
+                FxMod182Spawn(a0, 0);
                 M(s32, a0, 0x60) = ((M(s32, a0, 0x60)) & 0xfffffffe);
                 M(s32, a0, 0x248)--;
                 if (M(s32, a0, 0x248) <= 0) {

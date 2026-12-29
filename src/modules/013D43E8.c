@@ -10,7 +10,7 @@ extern s32 func_013D3798(s32);
 extern s32 func_013D3D68(s32);
 extern s32 func_013D4B50(s32, s32);
 extern s32 func_013D50B8();
-extern s32 func_013D58B0();
+extern s32 BtlMod13DCameraShot();
 
 void func_013D43E8(s32 a0) {
     s32 v4;
@@ -38,7 +38,7 @@ void func_013D43E8(s32 a0) {
             func_013D3D68(a0);
             BtlUnitTurnToTarget(a0);
             if (!((M(s32, a0, 0x4c) < 65) || M(s32, v4, 0x64))) {
-                CameraStart(0, 160, a0, func_013D58B0);
+                CameraStart(0, 160, a0, BtlMod13DCameraShot);
                 M(s32, a0, 0x50)++;
                 M(s32, a0, 0x54) = 0;
             }

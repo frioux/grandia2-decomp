@@ -9,7 +9,7 @@ extern u8 btlUnitsPtr[];
 extern s32 func_01140BC0(s32);
 extern s32 func_01140E28();
 
-void func_011401A0(s32 a0) {
+void BtlMod114Move1Proc(s32 a0) {
     s32 v4;
     s32 v8;
     s32 vC;

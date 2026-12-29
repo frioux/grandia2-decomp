@@ -11,8 +11,8 @@ extern s32 func_019D6578(s32);
 extern s32 func_019D6628(s32);
 extern s32 func_019D6840(s32);
 extern s32 func_019D6B90(s32);
-extern s32 func_019D6DB8();
-extern s32 func_019D6E50();
+extern s32 BtlMod19DCameraShot();
+extern s32 BtlMod19DCameraShot2();
 
 void func_019D51B0(s32 a0) {
     s32 v4;
@@ -30,7 +30,7 @@ void func_019D51B0(s32 a0) {
         switch (M(s32, a0, 0x54)) {
         case 0:
             if (!(BtlEnemyMoveBegin(a0))) return;
-            CameraStart(0, 64, a0, func_019D6DB8);
+            CameraStart(0, 64, a0, BtlMod19DCameraShot);
             M(s32, a0, 0x118) = BattleAlloc(176);
             v4 = M(s32, a0, 0x118);
             M(s32, v4, 0x24) = 0;
@@ -98,7 +98,7 @@ void func_019D51B0(s32 a0) {
         switch (M(s32, a0, 0x54)) {
         case 0:
             if (M(s32, a0, 0x4c) == 32) {
-                CameraStart(0, 64, a0, func_019D6E50);
+                CameraStart(0, 64, a0, BtlMod19DCameraShot2);
                 M(f32, a0, 0x3c) = 0.5f;
             }
             if (KeyListFind(a0, 3, 0)) {

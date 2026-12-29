@@ -15,7 +15,7 @@ extern s32 func_0190B988(s32);
 extern s32 func_0190C6B0();
 extern s32 func_0190CB50(s32);
 extern s32 func_0190CE10(s32);
-extern s32 func_0190D318();
+extern s32 BtlMod190CameraShot5();
 
 void func_0190BA50(s32 a0) {
     s32 v4;
@@ -36,7 +36,7 @@ void func_0190BA50(s32 a0) {
                 M(Block12, v4, 128) = M(Block12, v4, 140);
                 return;
             }
-            CameraStart(0, 64, v4, func_0190D318);
+            CameraStart(0, 64, v4, BtlMod190CameraShot5);
             M(s32, a0, 0x118) = BattleAlloc(0x530);
             vC = M(s32, a0, 0x118);
             BtlLightFadeStart(0, 1, 32, 0.25f);

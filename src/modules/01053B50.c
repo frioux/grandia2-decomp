@@ -5,8 +5,8 @@
 
 extern u8 btlUnitsPtr[];
 extern u8 btlUnitMaskPtr[];
-extern s32 func_01054248(s32);
-extern s32 func_010548E8();
+extern s32 FxMod105Spawn(s32);
+extern s32 BtlMod105CameraShot3();
 extern s32 func_010549A8();
 
 void func_01053B50(s32 a0) {
@@ -33,7 +33,7 @@ void func_01053B50(s32 a0) {
         M(f32, v8, 0x1c) = (M(f32, v8, 0x1c) - 1.0f);
         if (!((*(s32 *)v8 != 3) || !(M(f32, v8, 0x1c) <= 0.0f))) {
             SePlayHeld(0x375, (v8 + 8));
-            CameraStart(0, 128, a0, func_010548E8);
+            CameraStart(0, 128, a0, BtlMod105CameraShot3);
             (*(s32 *)v8)++;
         }
         break;
@@ -78,7 +78,7 @@ void func_01053B50(s32 a0) {
             M(s32, v8, 0x28) = 0;
             v14 = 0;
             while (v14 < 32) {
-                func_01054248(a0);
+                FxMod105Spawn(a0);
                 v14 = (v14 + 1);
             }
             (*(s32 *)v8)++;
@@ -91,7 +91,7 @@ void func_01053B50(s32 a0) {
             (*(s32 *)v8)++;
             M(s32, v8, 0x4) = 0;
         }
-        func_01054248(a0);
+        FxMod105Spawn(a0);
         break;
     case 8:
         if (M(s32, v8, 0x4) >= 129) {
@@ -101,7 +101,7 @@ void func_01053B50(s32 a0) {
                 *(s32 *)v8 = 0;
             }
         } else {
-            func_01054248(a0);
+            FxMod105Spawn(a0);
         }
         break;
     }

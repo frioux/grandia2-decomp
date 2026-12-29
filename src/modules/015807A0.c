@@ -10,7 +10,7 @@ extern u8 btlCameraShotPtr[];
 extern s32 func_01580080(s32, s32);
 extern s32 func_015815E0(s32);
 extern s32 func_015816E8();
-extern s32 func_015818E8();
+extern s32 BtlMod158CameraShot();
 extern s32 func_01582DA0(s32, s32, s32, s32);
 extern s32 func_01583050(s32, s32, s32, s32);
 extern s32 func_01583338(s32, s32, s32, s32);
@@ -27,7 +27,7 @@ extern f32 func_015841F0(s32, s32);
 extern f32 func_015842F0(s32, s32);
 extern f32 func_01584560(s32, s32);
 
-void func_015807A0(s32 a0) {
+void FxMod158Update(s32 a0) {
     s32 pad4;
     s32 v8;
     s32 vC;
@@ -58,7 +58,7 @@ void func_015807A0(s32 a0) {
             M(s32, v8, 0x35c) = (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)btlUnitsPtr))[M(s32, M(s32, a0, 0x18), 0x58)]);
             v10 = ((M(s32, v8, 0x35c)) + 0x108);
             *(s32 *)v10 = a0;
-            CameraStart(0, 0, M(s32, v8, 0x35c), func_015818E8);
+            CameraStart(0, 0, M(s32, v8, 0x35c), BtlMod158CameraShot);
             SePlayHeld(0x5fa, ((M(s32, v8, 0x35c)) + 128));
             M(s32, a0, 0x24) = func_015816E8;
             M(s32, a0, 0xc) = 0;

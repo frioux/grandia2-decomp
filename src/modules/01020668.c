@@ -12,10 +12,10 @@ extern s32 func_01020F38();
 extern s32 func_01021DA0(s32);
 extern s32 func_010224B8(s32);
 extern s32 func_01022720(s32);
-extern s32 func_01022BC8();
-extern s32 func_01022DA8();
+extern s32 BtlMod102CameraShot();
+extern s32 BtlMod102CameraShot2();
 
-void func_01020668(s32 a0) {
+void BtlMod102Move67Proc(s32 a0) {
     s32 v4;
     s32 v8;
     v4 = M(s32, a0, 0x118);
@@ -25,7 +25,7 @@ void func_01020668(s32 a0) {
         switch (M(s32, a0, 0x54)) {
         case 0:
             if (!(ActionPartyMoveBegin(a0))) return;
-            CameraStart(0, 64, a0, func_01022BC8);
+            CameraStart(0, 64, a0, BtlMod102CameraShot);
             M(s32, a0, 0x118) = BattleAlloc(0x124);
             v4 = M(s32, a0, 0x118);
             M(s32, v4, 0x2c) = 0;
@@ -83,7 +83,7 @@ void func_01020668(s32 a0) {
             break;
         case 3:
             if (M(s32, a0, 0x4c) == 32) {
-                CameraStart(0, 64, a0, func_01022DA8);
+                CameraStart(0, 64, a0, BtlMod102CameraShot2);
             } else if (M(s32, a0, 0x4c) == 128) {
                 M(s32, v4, 0x2c)++;
                 M(s32, a0, 0x54)++;

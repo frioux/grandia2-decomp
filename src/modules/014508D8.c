@@ -7,14 +7,14 @@ extern u8 btlUnitsPtr[];
 extern s32 func_01450108(s32);
 extern s32 func_014507C8(s32);
 extern s32 func_01451520();
-extern s32 func_01451EA8(s32);
+extern s32 FxMod145Spawn(s32);
 extern s32 func_01452130(s32);
 extern s32 func_01452330(s32);
-extern s32 func_014525F0(s32, s32);
+extern s32 FxMod145Spawn2(s32, s32);
 extern s32 func_014526F8(s32);
-extern s32 func_01452B30();
+extern s32 BtlMod145CameraShot();
 
-void func_014508D8(s32 a0) {
+void FxMod145Update(s32 a0) {
     s32 v4;
     s32 v8;
     s32 vC;
@@ -28,7 +28,7 @@ void func_014508D8(s32 a0) {
         M(s32, a0, 0xc) = 0;
         M(s32, v4, 0x478) = -1;
         M(f32, v4, 0x480) = M(f32, v4, 0x484) = 0.0f;
-        CameraStart(0, 0x200, M(s32, a0, 0x18), func_01452B30);
+        CameraStart(0, 0x200, M(s32, a0, 0x18), BtlMod145CameraShot);
         M(s32, a0, 0x8)++;
     case 1:
         func_01450108(v4);
@@ -113,12 +113,12 @@ void func_014508D8(s32 a0) {
             EnvShadowSetLightBlend(M(f32, v4, 0x284));
         } else {
             if (!((M(s32, a0, 0xc)) & 1)) {
-                func_01451EA8(v4);
+                FxMod145Spawn(v4);
             }
             v10 = (((((((f32)(syRand())) / 32768.0f) - 0.5f) * 175.0f) * 2.0f) + M(f32, M(s32, v4, 0x4), 0x8));
             v14 = (((((f32)(syRand())) / 32768.0f) * 512.0f) * 2.0f);
             v18 = (((((((f32)(syRand())) / 32768.0f) - 0.5f) * 175.0f) * 2.0f) + M(f32, M(s32, v4, 0x4), 0x10));
-            func_014525F0(((u8 *)&v10), v4);
+            FxMod145Spawn2(((u8 *)&v10), v4);
             if (M(s32, a0, 0xc) == 128) {
                 M(s32, M(s32, a0, 0x18), 0x50)++;
                 M(s32, M(s32, a0, 0x18), 0x54) = 0;

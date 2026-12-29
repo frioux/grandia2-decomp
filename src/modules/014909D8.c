@@ -8,18 +8,18 @@ extern u8 btlCameraShotPtr[];
 extern s32 func_014903A0(s32, s32);
 extern s32 func_014908F8(s32);
 extern s32 func_01491AA8();
-extern s32 func_01492098(s32);
+extern s32 FxMod149Spawn(s32);
 extern s32 func_01492358(s32);
-extern s32 func_01492880(s32, s32, s32, f32);
+extern s32 FxMod149Spawn2(s32, s32, s32, f32);
 extern s32 func_014929E8(s32);
 extern s32 func_01492EA8(s32);
-extern s32 func_014931E8(s32, s32);
+extern s32 FxMod149Spawn4(s32, s32);
 extern s32 func_014935B8(s32);
 extern s32 func_014938E8(s32, s32);
-extern s32 func_01493DC8();
-extern s32 func_01493EE0();
+extern s32 BtlMod149CameraShot();
+extern s32 BtlMod149CameraShot2();
 
-void func_014909D8(s32 a0) {
+void FxMod149Update(s32 a0) {
     s32 v4;
     s32 v8;
     s32 vC;
@@ -29,7 +29,7 @@ void func_014909D8(s32 a0) {
     v8 = M(s32, a0, 0x18);
     switch (M(s32, a0, 0x8)) {
     case 0:
-        CameraStart(0, 64, v8, func_01493DC8);
+        CameraStart(0, 64, v8, BtlMod149CameraShot);
         M(s32, v4, 0x28) = 0;
         vC = (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)btlUnitsPtr))[M(s32, v8, 0x58)]);
         M(s32, v4, 0x20) = ((s32)((((double)(atan2f((M(f32, vC, 0x80) - M(f32, v8, 0x80)), (M(f32, vC, 0x88) - M(f32, v8, 0x88))))) * 65536.0) / 6.283184));
@@ -81,7 +81,7 @@ void func_014909D8(s32 a0) {
             if (!((M(s32, a0, 0xc)) & 3)) {
                 v14 = M(f32, v4, 0x28);
                 while (0.0f < v14) {
-                    func_01492880(v4, (v4 + 4), ((s32)((((f32)(syRand())) / 32768.0f) * 65536.0f)), (((((f32)(syRand())) / 32768.0f) * 8.0f) + 16.0f));
+                    FxMod149Spawn2(v4, (v4 + 4), ((s32)((((f32)(syRand())) / 32768.0f) * 65536.0f)), (((((f32)(syRand())) / 32768.0f) * 8.0f) + 16.0f));
                     v14 = (v14 - 0.125f);
                 }
             }
@@ -91,7 +91,7 @@ void func_014909D8(s32 a0) {
         break;
     case 4:
         M(s32, *(s32 *)btlCameraShotPtr, 0x10) = v4;
-        CameraStart(0, 0, v8, func_01493EE0);
+        CameraStart(0, 0, v8, BtlMod149CameraShot2);
         M(s32, a0, 0xc) = 0;
         SePlayHeld(0x59a, (v4 + 4));
         SePlayHeld(0x5ad, (v4 + 4));
@@ -163,20 +163,20 @@ void func_014909D8(s32 a0) {
     }
     if (M(s32, a0, 0x8) < 7) {
         if (!(!((M(s32, a0, 0xc)) & 1) || (M(s32, a0, 0x8) < 2))) {
-            func_01492098(v4);
+            FxMod149Spawn(v4);
         }
         if (!(((M(s32, a0, 0xc)) & 3) || (M(s32, a0, 0x8) < 3))) {
-            func_01492880(v4, (v4 + 4), ((s32)((((f32)(syRand())) / 32768.0f) * 65536.0f)), (((((f32)(syRand())) / 32768.0f) * 8.0f) + 16.0f));
-            func_01492880(v4, (v4 + 4), ((s32)((((f32)(syRand())) / 32768.0f) * 65536.0f)), (((((f32)(syRand())) / 32768.0f) * 8.0f) + 16.0f));
-            func_01492880(v4, (v4 + 4), ((s32)((((f32)(syRand())) / 32768.0f) * 65536.0f)), (((((f32)(syRand())) / 32768.0f) * 8.0f) + 16.0f));
-            func_01492880(v4, (v4 + 4), ((s32)((((f32)(syRand())) / 32768.0f) * 65536.0f)), (((((f32)(syRand())) / 32768.0f) * 8.0f) + 16.0f));
-            func_01492880(v4, (v4 + 4), ((s32)((((f32)(syRand())) / 32768.0f) * 65536.0f)), (((((f32)(syRand())) / 32768.0f) * 8.0f) + 16.0f));
-            func_01492880(v4, (v4 + 4), ((s32)((((f32)(syRand())) / 32768.0f) * 65536.0f)), (((((f32)(syRand())) / 32768.0f) * 8.0f) + 16.0f));
-            func_01492880(v4, (v4 + 4), ((s32)((((f32)(syRand())) / 32768.0f) * 65536.0f)), (((((f32)(syRand())) / 32768.0f) * 8.0f) + 16.0f));
-            func_01492880(v4, (v4 + 4), ((s32)((((f32)(syRand())) / 32768.0f) * 65536.0f)), (((((f32)(syRand())) / 32768.0f) * 8.0f) + 16.0f));
+            FxMod149Spawn2(v4, (v4 + 4), ((s32)((((f32)(syRand())) / 32768.0f) * 65536.0f)), (((((f32)(syRand())) / 32768.0f) * 8.0f) + 16.0f));
+            FxMod149Spawn2(v4, (v4 + 4), ((s32)((((f32)(syRand())) / 32768.0f) * 65536.0f)), (((((f32)(syRand())) / 32768.0f) * 8.0f) + 16.0f));
+            FxMod149Spawn2(v4, (v4 + 4), ((s32)((((f32)(syRand())) / 32768.0f) * 65536.0f)), (((((f32)(syRand())) / 32768.0f) * 8.0f) + 16.0f));
+            FxMod149Spawn2(v4, (v4 + 4), ((s32)((((f32)(syRand())) / 32768.0f) * 65536.0f)), (((((f32)(syRand())) / 32768.0f) * 8.0f) + 16.0f));
+            FxMod149Spawn2(v4, (v4 + 4), ((s32)((((f32)(syRand())) / 32768.0f) * 65536.0f)), (((((f32)(syRand())) / 32768.0f) * 8.0f) + 16.0f));
+            FxMod149Spawn2(v4, (v4 + 4), ((s32)((((f32)(syRand())) / 32768.0f) * 65536.0f)), (((((f32)(syRand())) / 32768.0f) * 8.0f) + 16.0f));
+            FxMod149Spawn2(v4, (v4 + 4), ((s32)((((f32)(syRand())) / 32768.0f) * 65536.0f)), (((((f32)(syRand())) / 32768.0f) * 8.0f) + 16.0f));
+            FxMod149Spawn2(v4, (v4 + 4), ((s32)((((f32)(syRand())) / 32768.0f) * 65536.0f)), (((((f32)(syRand())) / 32768.0f) * 8.0f) + 16.0f));
         }
         if (!(!((M(s32, a0, 0xc)) & 1) || (M(s32, a0, 0x8) < 3))) {
-            func_014931E8(v4, (v4 + 4));
+            FxMod149Spawn4(v4, (v4 + 4));
         }
     }
     if (M(s32, a0, 0x8) >= 5) {

@@ -15,13 +15,13 @@ extern s32 func_01084190(s32);
 extern s32 func_010843B8(s32);
 extern s32 func_01084AC0(s32);
 extern s32 func_01084CD8(s32);
-extern s32 func_01084D48(s32, s32, s32, s32);
+extern s32 FxMod108Spawn(s32, s32, s32, s32);
 extern s32 func_01085D30(s32);
-extern s32 func_01085DF0();
-extern s32 func_010860E0();
-extern s32 func_010862C8();
+extern s32 BtlMod108CameraShot();
+extern s32 BtlMod108CameraShot2();
+extern s32 BtlMod108CameraShot3();
 
-void func_01082958(s32 a0) {
+void BtlMod108Move98Proc(s32 a0) {
     s32 v4;
     s32 v8;
     s32 vC;
@@ -89,7 +89,7 @@ void func_01082958(s32 a0) {
         case 1:
             if (KeyListFind(a0, 3, 0)) {
                 SePlayHeld(0x3b0, 0);
-                CameraStart(0, 32, a0, func_01085DF0);
+                CameraStart(0, 32, a0, BtlMod108CameraShot);
                 M(s32, a0, 0x54)++;
                 M(s32, a0, 0x4c) = 0;
                 M(s32, v4, 0x18) = 8;
@@ -119,7 +119,7 @@ void func_01082958(s32 a0) {
                     *(Block12 *)((u8 *)v30) = M(Block12, a0, 128);
                     v30[0] = (v30[0] + (v40[0] * 5e+01f));
                     v30[2] = (v30[2] + (v40[2] * 5e+01f));
-                    func_01084D48(v4, ((u8 *)v20), ((u8 *)v30), ((u8 *)v40));
+                    FxMod108Spawn(v4, ((u8 *)v20), ((u8 *)v30), ((u8 *)v40));
                     M(s32, v4, 0x14)++;
                     M(s32, v4, 0x18) = 0;
                 }
@@ -141,7 +141,7 @@ void func_01082958(s32 a0) {
     case 2:
         switch (M(s32, a0, 0x54)) {
         case 0:
-            CameraStart(0, 0, a0, func_010860E0);
+            CameraStart(0, 0, a0, BtlMod108CameraShot2);
             M(s32, a0, 0x28) = M(s32, v8, 0x3c);
             M(s32, a0, 0x30) = M(s32, a0, 0x34) = M(s32, v8, 0x74);
             M(f32, a0, 0x38) = M(f32, a0, 0x40) = 0.0f;
@@ -177,7 +177,7 @@ void func_01082958(s32 a0) {
                 BtlHitResolve(a0, vC, ((s32)((((double)atan2f((M(f32, a0, 0x80) - M(f32, vC, 0x80)), (M(f32, a0, 0x88) - M(f32, vC, 0x88)))) * 65536.0) / 6.283184)));
                 M(s32, v4, 0x1c) = 0;
                 func_010843B8(a0);
-                CameraStart(0, 32, a0, func_010862C8);
+                CameraStart(0, 32, a0, BtlMod108CameraShot3);
                 M(s32, a0, 0x50)++;
                 M(s32, a0, 0x54) = 0;
             }

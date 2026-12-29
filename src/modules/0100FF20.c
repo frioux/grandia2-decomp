@@ -186,7 +186,7 @@ static inline fp_number_type *fpdiv_parts(fp_number_type *a, fp_number_type *b) 
 
 
 
-SItype func_0100FF20(FLO_type arg_a) {
+SItype __fixsfsi_m100(FLO_type arg_a) {
         fp_number_type a;
         SItype tmp;
         __unpack_f_m100((FLO_union_type *)&arg_a, &a);

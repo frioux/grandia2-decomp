@@ -7,9 +7,9 @@ extern u8 gItemsPtr[];
 extern u8 gPartyMovesPtr[];
 extern u8 btlUnitsPtr[];
 extern u8 btlUnitMaskPtr[];
-extern s32 func_01790538();
+extern s32 FxMod179Update();
 
-s32 func_01790000(s32 a0) {
+s32 FxMod179Entry(s32 a0) {
     s32 v4;
     s32 pad8;
     s32 padC;
@@ -39,5 +39,5 @@ s32 func_01790000(s32 a0) {
         v10 = (v10 + 1);
         v14 = (v14 << 1);
     }
-    return func_01790538;
+    return FxMod179Update;
 }

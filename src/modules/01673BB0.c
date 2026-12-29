@@ -3,9 +3,9 @@
 
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
-extern s32 func_01671CD8(s32, f32, f32, f32);
+extern s32 FxMod167Spawn(s32, f32, f32, f32);
 extern s32 func_01672868(s32, f32, f32, f32);
-extern s32 func_01672C28(s32, f32, f32, f32, s32);
+extern s32 FxMod167Spawn2(s32, f32, f32, f32, s32);
 
 void func_01673BB0(s32 a0, s32 a1) {
     s32 pad8;
@@ -124,7 +124,7 @@ void func_01673BB0(s32 a0, s32 a1) {
             }
         } else if ((njDistanceP2P((a1 + 24), (a1 + 36)) <= 25.0f)) {
             if (*(s32 *)a1 == 1) {
-                func_01671CD8(a0, M(f32, a1, 0x18), M(f32, a1, 0x1c), M(f32, a1, 0x20));
+                FxMod167Spawn(a0, M(f32, a1, 0x18), M(f32, a1, 0x1c), M(f32, a1, 0x20));
             } else {
                 func_01672868(a0, M(f32, a1, 0x18), M(f32, a1, 0x1c), M(f32, a1, 0x20));
             }
@@ -132,7 +132,7 @@ void func_01673BB0(s32 a0, s32 a1) {
             M(s32, a1, 0x8) = 0;
         }
         if (((((f32)(syRand())) / 32768.0f) < 0.15f)) {
-            func_01672C28(a0, (M(f32, a1, 0x18) + (((((f32)(syRand())) / 32768.0f) - 0.5f) * 3e+01f)), (M(f32, a1, 0x1c) + (((((f32)(syRand())) / 32768.0f) - 0.5f) * 3e+01f)), (M(f32, a1, 0x20) + (((((f32)(syRand())) / 32768.0f) - 0.5f) * 3e+01f)), 0);
+            FxMod167Spawn2(a0, (M(f32, a1, 0x18) + (((((f32)(syRand())) / 32768.0f) - 0.5f) * 3e+01f)), (M(f32, a1, 0x1c) + (((((f32)(syRand())) / 32768.0f) - 0.5f) * 3e+01f)), (M(f32, a1, 0x20) + (((((f32)(syRand())) / 32768.0f) - 0.5f) * 3e+01f)), 0);
         }
     } else if (M(s32, a1, 0x4) == 2) {
         M(s32, a1, 0x8)++;
@@ -141,7 +141,7 @@ void func_01673BB0(s32 a0, s32 a1) {
             *(s32 *)a1 = 0;
         }
         if (((((f32)(syRand())) / 32768.0f) < 0.2f)) {
-            func_01672C28(a0, M(f32, a1, 0x18), 0.0f, M(f32, a1, 0x20), 2);
+            FxMod167Spawn2(a0, M(f32, a1, 0x18), 0.0f, M(f32, a1, 0x20), 2);
         }
     }
 }

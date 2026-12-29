@@ -11,7 +11,7 @@ extern u8 gSpecialBattlePtr[];
 extern s32 func_01000200(s32);
 extern s32 func_01000468(s32);
 
-void func_01000500(s32 a0) {
+void BtlMod100Move61Proc(s32 a0) {
     s32 v4;
     s32 v8;
     s32 vC;

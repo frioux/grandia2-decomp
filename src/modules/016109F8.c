@@ -10,10 +10,10 @@ extern s32 func_01610448(s32, s32);
 extern s32 func_01610938(s32);
 extern s32 func_01611D00();
 extern s32 func_01612090(s32, s32, s32, s32);
-extern s32 func_016126C8();
-extern s32 func_01612850();
+extern s32 BtlMod161CameraShot();
+extern s32 BtlMod161CameraShot2();
 
-void func_016109F8(s32 a0) {
+void FxMod161Update(s32 a0) {
     s32 v4;
     s32 v8;
     s32 vC;
@@ -40,7 +40,7 @@ void func_016109F8(s32 a0) {
             M(s32, a0, 0x8)++;
             M(s32, a0, 0xc) = 0;
             M(s32, a0, 0x24) = func_01611D00;
-            CameraStart(0, 96, v4, func_016126C8);
+            CameraStart(0, 96, v4, BtlMod161CameraShot);
             M(s32, v8, 0x40) = 1;
         }
         break;
@@ -133,7 +133,7 @@ void func_016109F8(s32 a0) {
         case 2:
             BtlUnitsSetSpeed(M(s32, a0, 0x18), 1, 1.0f);
             BtlUnitsSetSpeed(M(s32, a0, 0x18), 2, 0.0f);
-            CameraStart(0, 0, v4, func_016126C8);
+            CameraStart(0, 0, v4, BtlMod161CameraShot);
             M(s32, vC, 0x84)++;
             M(s32, M(s32, a0, 0x18), 0x50)++;
             M(s32, M(s32, a0, 0x18), 0x54) = 0;
@@ -141,7 +141,7 @@ void func_016109F8(s32 a0) {
         case 40:
             switch (M(s32, v8, 0xec)) {
             case 143:
-                CameraStart(0, 60, v4, func_01612850);
+                CameraStart(0, 60, v4, BtlMod161CameraShot2);
                 break;
             }
             break;

@@ -9,7 +9,7 @@ extern u8 btlReadBufferPtr[];
 extern s32 func_01044230(s32);
 extern s32 func_01044328(s32);
 
-void func_01043FF0(s32 a0) {
+void BtlMod103Move167Proc(s32 a0) {
     s32 v4;
     s32 v8;
     v4 = M(s32, a0, 0x118);
