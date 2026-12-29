@@ -8,7 +8,7 @@ typedef struct {
 } Unk16D828;
 extern Unk16D828 btlAttackAreaMarks[];
 
-void TimedPointPush(f32 x, f32 y, f32 z) {
+void AreaMarkPush(f32 x, f32 y, f32 z) {
     Unk16D828 *e = btlAttackAreaMarks;
     s32 slot = 0;
     u32 oldest = 0xFFFFFFFF;

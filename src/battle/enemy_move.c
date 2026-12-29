@@ -62,7 +62,7 @@ extern void SoundSetVolume(s32 handle, s32 volume, s32 time);
 extern void BtlSchedActFinish(s32 actor);
 extern Actor btlUnits[];
 extern s32 gSpecialBattle;
-extern s32 BtlUnitApproachTarget(Actor *);
+extern s32 BtlUnitMoveToTarget(Actor *);
 extern void FxFailLabelShow(Actor *, f32);
 extern s32 BtlMotionEventFind(Actor *, s32, s32 *);
 extern s32 BtlUnitAttackReaches(Actor *);
@@ -202,7 +202,7 @@ void ActionEnemyMeleeMove(Actor *actor) {
             SET_MOTION_SHAPE(actor, data->motions[1], data->shapes[1], data->events[1], 0.0f);
             actor->step++;
         case 1:
-            if (BtlUnitApproachTarget(actor)) {
+            if (BtlUnitMoveToTarget(actor)) {
                 actor->step++;
             }
             if (--actor->timer <= 0) {

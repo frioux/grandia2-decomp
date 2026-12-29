@@ -262,7 +262,7 @@ extern u8 *btlChrRecords;
 extern u8 *gLevelTables;
 extern u8 *btlSkillLevels;
 extern u8 *gSkills;
-extern Save164F50 btlOptions;
+extern Save164F50 btlSaveStatus;
 extern Texture D_170450[];
 extern Texture D_1708B0[];
 extern BtlTexList D_1708F0;
@@ -279,7 +279,7 @@ extern u8 btlParty[];
 extern u8 btlEnemies[];
 extern ModuleInit ModuleEntry(void *);
 extern void BtlFormationLoad(void *);
-extern void EffectTexturesLoad(void);
+extern void BtlDropItemModelsLoad(void);
 extern s16 *btlMoveVoices;
 extern BtlTexList btlFxTexList;
 extern BtlTexList btlShadowTexList;
@@ -325,8 +325,8 @@ void BattleLoad(void) {
             (gSkills = ArchiveRead(2, 9, 0)) == 0 || (gItems = ArchiveRead(2, 6, 0)) == 0) {
             return;
         }
-        if (btlOptions.moves[0] == 1) {
-            s8 *move = btlOptions.moves;
+        if (btlSaveStatus.moves[0] == 1) {
+            s8 *move = btlSaveStatus.moves;
             Item *item = gItems;
             s32 k;
 
@@ -388,7 +388,7 @@ void BattleLoad(void) {
         gItems = ((Global161804 *)btlHandoff)->unk1F0;
         btlMenuTextures = ((Global161804 *)btlHandoff)->unk1D8;
     }
-    EffectTexturesLoad();
+    BtlDropItemModelsLoad();
     if (btlAbortStatus < 0) {
         return;
     }

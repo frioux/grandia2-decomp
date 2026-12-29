@@ -129,8 +129,8 @@ void BtlCmdMenuOpen(Actor *actor) {
         IpGaugeSetActor(actor->index);
         btlTargetMenu->view = 2;
         SePlay(0x10, 0);
-        if (btlOptions.tactics & 0xF) {
-            btlOptions.tactics &= 0xEF;
+        if (btlSaveStatus.tactics & 0xF) {
+            btlSaveStatus.tactics &= 0xEF;
         }
         BtlCamViewInput();
     }

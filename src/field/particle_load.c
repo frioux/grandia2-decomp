@@ -108,8 +108,8 @@ Holder *PartyGetMemberById(s32);
 void *ChrModelFindPart(void *, s32);
 Ring *PartTexFind(void *);
 Ring *PartTexFindFree(void);
-extern void ParticleSetCount(s32);
-extern void *ParticleGet(s32);
+extern void ParticleWindSetCount(s32);
+extern void *ParticleWindGet(s32);
 
 /* Sets up the particle emitters from a map's descriptions of them. */
 void ParticleEmitterLoad(Desc *descs, s32 n) {
@@ -202,17 +202,17 @@ void ParticleEmitterLoad(Desc *descs, s32 n) {
     }
 }
 
-void ParticleLoad(void *arg0, s32 arg1) {
+void ParticleWindLoad(void *arg0, s32 arg1) {
     f32 temp_f0;
     s32 var_s1;
     void *temp_v0;
     void *var_s0;
     var_s0 = arg0;
-    ParticleSetCount(arg1);
+    ParticleWindSetCount(arg1);
     var_s1 = 0;
     if (arg1 > 0) {
         do {
-            temp_v0 = ParticleGet(var_s1);
+            temp_v0 = ParticleWindGet(var_s1);
             var_s1 += 1;
             *((f32 *) (((u8 *) temp_v0) + 0xC)) = (f32) (*((f32 *) (((u8 *) var_s0) + 8)));
             *((u16 *) (((u8 *) temp_v0) + 2)) = (u16) (*((u16 *) (((u8 *) var_s0) + 0)));

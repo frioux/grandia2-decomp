@@ -83,7 +83,7 @@ extern f32 gFldMoveCmdGatherZ;
 Chr *PartyMemberGet(s32);
 Chr *PartyGetMemberById(s32);
 void EvtSystemFlagSet(s32, s32, s32);
-void GuestFlyOffStep(f32 *, Model *, s32);
+void GuestLandStep(f32 *, Model *, s32);
 s32 FieldCamGetZoomMode(void);
 u8 *PartyGetState(void);
 void CamLockSet(s32, s32);
@@ -249,7 +249,7 @@ void FldMoveCmdUpdateParty(FldMoveCmd *o) {
         } else {
             c = PartyMemberGet(0);
             h = PartyGetMemberById(9);
-            GuestFlyOffStep(c->model->pos, h->model, o->u.i.a);
+            GuestLandStep(c->model->pos, h->model, o->u.i.a);
         }
         o->u.i.a--;
         break;
@@ -348,7 +348,7 @@ void FldMoveCmdUpdateParty(FldMoveCmd *o) {
 }
 
 /* One frame of moving the light towards a place, or of pulsing its colour. */
-void FldMoveCmdUpdateLight(FldMoveCmd *cmd) {
+void FldMoveCmdUpdateCamera(FldMoveCmd *cmd) {
     Light *l;
     f32 x, y, z;
 
@@ -489,7 +489,7 @@ void FldMoveCmdGlobalUpdate(void) {
             break;
         case 3:
             if (gFieldMenuOpen == 0) {
-                FldMoveCmdUpdateLight(cmd);
+                FldMoveCmdUpdateCamera(cmd);
             }
             break;
         case 4:
@@ -715,7 +715,7 @@ s16 FldMoveCmdGatherParty(void) {
     return cmd->id;
 }
 
-s16 FldMoveCmdLightMove(f32 *v, f32 speed) {
+s16 FldMoveCmdCameraMove(f32 *v, f32 speed) {
     FldMoveCmd *cmd = FldMoveCmdAlloc();
 
     cmd->kind = 3;
@@ -731,7 +731,7 @@ s16 FldMoveCmdLightMove(f32 *v, f32 speed) {
 }
 
 /* A zero vector cancels the commands of this kind instead. */
-s16 FldMoveCmdLightPulse(f32 *v, f32 speed, f32 speed2) {
+s16 FldMoveCmdCameraShake(f32 *v, f32 speed, f32 speed2) {
     FldMoveCmd *cmd;
     FldMoveCmdMove *p;
 

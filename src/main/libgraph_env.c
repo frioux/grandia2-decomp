@@ -39,8 +39,8 @@ s32 sceGsPutDrawEnv(sceGifTag *);
 s32 printf(const char *, ...);
 u64 GsGetIMR(void);
 extern const u128 _sceGsMskPath3Clear;
-extern char D_003FFCD0[];
-extern char D_003FFD08[];
+extern char _sceGsDefDispEnvOmodeFmt[];
+extern char _sceGsPutDrawEnvStr[];
 extern char _sceGsStoreImageDmaTimeoutStr[];
 extern char _sceGsStoreImageGsTimeoutStr[];
 extern char _sceGsStoreImageRecvTimeoutStr[];
@@ -281,7 +281,7 @@ void sceGsDefDispEnv(sceGsDispEnv *disp, s16 psm, s16 w, s16 h, s16 dx, s16 dy) 
             disp->display = ((u64) (MAGH(w) - 1) << 23) | ((u64) (h - 1) << 44) | (((u64) (dx * MAGH(w)) + 0x290) & 0xFFF) | ((u64) ((dy + 36) & 0xFFF) << 12) | ((u64) (MAGH(w) * w - 1) << 32);
         }
     } else {
-        printf(D_003FFCD0, gp->omode);
+        printf(_sceGsDefDispEnvOmodeFmt, gp->omode);
     }
     disp->bgcolor = 0;
 }
@@ -375,7 +375,7 @@ s32 sceGsPutDrawEnv(sceGifTag *sp) {
     count = 0;
     while (D2_CHCR & 0x100) {
         if (count++ > 0x1000000) {
-            printf(D_003FFD08);
+            printf(_sceGsPutDrawEnvStr);
             return -1;
         }
     }

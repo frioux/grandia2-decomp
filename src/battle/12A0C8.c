@@ -16,7 +16,7 @@ typedef struct {
 extern s32 btlUnitTurnRate[];
 extern f32 btlUnitDustDistance[];
 extern void PtclBtlDustSpawn(s32, Actor0012A0C8 *, f32, f32);
-extern void ActorPushApart(Actor0012A0C8 *, f32 *, f32 *);
+extern void BtlUnitPushApart(Actor0012A0C8 *, f32 *, f32 *);
 extern void BtlUnitMoveClamped(Actor0012A0C8 *, f32, f32);
 
 extern s32 BtlPathAvoidHeading(Actor0012A0C8 *unit, f32 *target, f32 reach, s32 mode);
@@ -77,7 +77,7 @@ s32 BtlUnitMoveToward(Actor0012A0C8 *actor, f32 *target, s32 flags, f32 speed, f
     }
     push[0] = push[1] = 0.0f;
     if (flags & 2) {
-        ActorPushApart(actor, &push[0], &push[1]);
+        BtlUnitPushApart(actor, &push[0], &push[1]);
     }
     if (flags & 1) {
         BtlUnitMoveClamped(actor, (speed * njSin(actor->angle)) + push[0], (speed * njCos(actor->angle)) + push[1]);

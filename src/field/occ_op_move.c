@@ -40,9 +40,9 @@ extern f32 gCamEntryYawOffset;
 FldCamConfig *FldCamConfigGet(void);
 FldBg *FldBgFindById(s16);
 s32 FieldBattleTransitionTick(void);
-void GuestPerchStep(s32);
+void GuestTakeOffStep(s32);
 void GuestAttachStep(s32);
-void GuestPerchEnd(void);
+void GuestTakeOffEnd(void);
 void GuestAttachEnd(void);
 void FldRainFree(void);
 void FieldMapRequest(s32, s32);
@@ -206,7 +206,7 @@ void OccMapJumpForward(OccEntry *o) {
             break;
         }
         if (s->guestPerched) {
-            GuestPerchStep(s->frame);
+            GuestTakeOffStep(s->frame);
         }
         if (s->guestAttached) {
             GuestAttachStep(s->frame);
@@ -224,7 +224,7 @@ void OccMapJumpForward(OccEntry *o) {
         o->state = OCC_STATE_ASLEEP;
         o->flags &= ~(OCC_FLAG_RUNNING | OCC_FLAG_STOPPING);
         if (s->guestPerched) {
-            GuestPerchEnd();
+            GuestTakeOffEnd();
         }
         if (s->guestAttached) {
             GuestAttachEnd();
