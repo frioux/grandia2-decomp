@@ -389,6 +389,10 @@ only then look at what is left.
 | two instructions swapped far from the end of the function | `NO_TAIL_CALL()` at the end can cause it: drop it if the last call is not turned into a jump anyway (`func_001F8DF8`) |
 | an `else` block, or the last arm of a chain of tests, placed after the function's `return` or after the loop | the block left a loop: put the chain in `do { ... } while (0);`, with the test the way round that makes that block the first arm; and for the arm after a loop, end it with its own copy of the tail and `break` (`FieldMonsterContact`, 1950 to 60) |
 | `lbu $a3; daddu $v0, $a3` on the disc, the load straight into `$v0` and the copy the other way round in ours | the compiler turns a copy round when it directly follows the set of its source; another statement between them (`c = *text; lines = 0; ch = c;`) keeps it (`SaveTextLinesDraw`, 120 to 0) |
+| a loaded value takes one register further than on the disc (`a0` for `v1`) in two separate places | one variable, declared outside, set in both: a variable of one block is given a register away from those just freed, one set in several blocks is not (`count` in `FieldStateBattle`) |
+| `lui`, `li` or a small temporary in `v1` for `v0` (or the other way) just after a call | the callee's return type: `s32` keeps `v0` busy. Try each prototype of the function alone (`FieldStateBattle`: six of them) |
+| short by a multiple of 8, `nop`s missing before labels | a `do { } while (0)` around the statements of the block before the label (`FieldStateBattle`) |
+| `li a1, 1; jal f; andi a0, a0, 0xffff` where ours has the `andi` first | two calls, one in each arm, `f((u16) (flag + N), 1)`, joined by the compiler (`FieldStateBattle`, `ChrTenantOpHide`) |
 | an init `x = 0.0f` copied through registers (`mtc1 $f3; mov $f22, $f3; mov $f21, $f22`) | a variable the loop sets again starts the chain, with other statements between: `x = 0.0f; hits = 0; lastx = x; lastz = lastx;` (`MapBorderSlide`) |
 
 The word-at-a-time string routines (`strlen`, `strcpy`, `memchr`, `memcpy`,

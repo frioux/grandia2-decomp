@@ -25,7 +25,7 @@ typedef struct Chr {
     u16 time;
 } Chr;
 
-extern volatile s32 D_00246DA8;
+extern s32 D_00246DA8;
 
 void FieldPolarOffset(f32 *, f32, f32, f32);
 s32 ChrTenantMoveToward(Chr *, f32 *, s32, s32);
@@ -38,9 +38,11 @@ s32 func_001D9200(s32 unused, Chr *c, s32 mode, s32 n) {
     f32 at[3];
     f32 speed;
     s32 angle;
-    s32 on = 8;
-    s32 height = 16;
-    double new_var;
+s32 flip;
+s32 on = 8;
+s32 height = 16;
+s32 frames = 16;
+s32 step = 6;
     at[0] = c->model->pos[0];
     at[1] = c->model->pos[1];
     at[2] = c->model->pos[2];
@@ -59,18 +61,26 @@ s32 func_001D9200(s32 unused, Chr *c, s32 mode, s32 n) {
                 c->time--;
                 if (mode == 3) {
                     s32 d;
-                    if ((c->time & 4) && on) {
+flip = c->time & 4;
+if (on == 0) {
+flip = 0;
+}
+if (flip) {
                         D_00246DA8 = -1;
                     } else {
                         D_00246DA8 = 1;
                     }
-                    d = D_00246DA8;
-                    at[0] += d;
-                    at[2] += d;
-                    at[1] = c->model->pos[1] + (d * height);
+d = D_00246DA8;
+at[0] += d;
+at[1] = c->model->pos[1] + (height * d);
+at[2] += d;
                 } else
                     if (mode == 4) {
-                    if ((c->time & 2) && on) {
+flip = c->time & 2;
+if (on == 0) {
+flip = 0;
+}
+if (flip) {
                         D_00246DA8 = -1;
                     } else {
                         D_00246DA8 = 1;
@@ -114,7 +124,7 @@ s32 func_001D9200(s32 unused, Chr *c, s32 mode, s32 n) {
                 if (c->flags & 0x8000) {
                     c->flags = (c->flags & 0x7FFF) | 4;
                 }
-                if (c->flags2) {
+                if (c->flags2 & 4) {
                     c->flags2 &= ~4;
                     c->flags |= 0x800;
                 }
@@ -124,7 +134,7 @@ s32 func_001D9200(s32 unused, Chr *c, s32 mode, s32 n) {
         } else {
             c->state = 0x15;
             c->flags &= ~0x80;
-            c->time = (n * height) + 2;
+c->time = (frames * n) + 2;
             if (c->flags & 4) {
                 c->flags = (c->flags & (~0x84)) | 0x8000;
             }
@@ -140,13 +150,10 @@ s32 func_001D9200(s32 unused, Chr *c, s32 mode, s32 n) {
                 at[1] = c->model->pos[1] + height;
             } else
                 if (mode == 4) {
-                new_var = 360.0;
-                speed = 6;
-                angle = 270 - ((s32) ((((double) c->model->turn) * new_var) / 65536.0));
+speed = step;
+                angle = 270 - ((s32) ((((double) c->model->turn) * 360.0) / 65536.0));
                 if (angle < (-360)) {
-                    if (1) {
-                        angle += 360;
-                    }
+                    angle += 360;
                 }
                 if (angle > 360) {
                     angle -= 360;
@@ -173,5 +180,4 @@ s32 func_001D9200(s32 unused, Chr *c, s32 mode, s32 n) {
         }
             return 1;
     }
-    return 0;
 }
