@@ -84,6 +84,14 @@ extern void func_0010AC08(void);
 /* One frame of the battle: runs the logic once for each display frame that has
  * passed, then draws, then handles leaving and pausing. Returns -1 once the
  * battle is over. */
+/* Spins until a display frame has gone by (matching quirk, the test is written twice). */
+static inline void WaitVsync(void) {
+    if (D_0016C31C <= 0) {
+        do {
+        } while (D_0016C31C <= 0);
+    }
+}
+
 s32 func_00109038(void) {
     ((void (*)(void)) *(s32 *)sdUpdateSlot)();
     if (D_00161894 != 0) {
@@ -231,16 +239,10 @@ s32 func_00109038(void) {
     }
     if (D_00161894 == 0) {
         if (btlFlags & 0x200000) {
-            if (D_0016C31C <= 0) {
-                do {
-                } while (D_0016C31C <= 0);
-            }
+            WaitVsync();
         }
     } else {
-        if (D_0016C31C <= 0) {
-                do {
-                } while (D_0016C31C <= 0);
-            }
+        WaitVsync();
     }
     if (btlFlags & 0x20000) {
         return ((s32 (*)(void)) *(s32 *)func_0025E1F0_2Slot)();
