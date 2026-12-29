@@ -166,7 +166,7 @@ void BattleLoad(void) {
             font.unk8 = 0;
             font.unkA = 0x100;
             (*(void (**)(s32))njSetPaletteModeSlot)(6);
-            ((s32 (*)(s32, s16, void *)) * (s32 *)njSetPaletteDataCurrentModeSlot)(0, font.unkA, font.data);
+            ((s32 (*)(s32, s16, void *)) * (s32 *)njSetPaletteDataSlot)(0, font.unkA, font.data);
             {
                 Image *image = images;
                 Texture *texture = D_1708B0;

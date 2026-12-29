@@ -3672,7 +3672,7 @@ all D_002E7B30 pvrUnswizzle4BlockTable code: table of pvrUnswizzle4Block
 all D_002E7730 pvrSwizzle4BlockTable code: table of pvrSwizzle4Block
 all D_002E8480 thTexManCount code: entries in the manager table
 all D_002E8488 thTexCodebooks code: 0x800 bytes per texture slot
-all D_003E84A0 thPaletteData code: written by njSetPaletteData
+all D_003E84A0 thPaletteData code: written by thSetPaletteData
 all D_003E94A0 thPaletteUploadBuffer code: converted palette sent to GS
 all D_003E98A0 thTexClutGsAddr code: four GS areas returned by thTex_Get_ClutPt
 all D_003E98B0 thPaletteBankMode code: palette format per 16-color bank
@@ -5251,7 +5251,7 @@ all func_0025DBF0 thSetPolygonSortEnabled slot setter of thPolygonSortEnabled
 all func_0025CC88 thSetFadeColor slot setter of the word the fade draw uses as colour beside thFadeAlpha
 all D_002E717C thFadeColor colour the fade draw uses beside thFadeAlpha
 all D_002E6C10 njVertexBufferSize second argument of njInit3D, after the vertex buffer
-all func_0025CFF0 njSetPaletteDataCurrentMode slot entry between njSetPaletteBankNumG and njSetPaletteMode, calls njSetPaletteData with njPaletteMode
+all func_0025CFF0 njSetPaletteData slot entry between njSetPaletteBankNumG and njSetPaletteMode, calls thSetPaletteData with njPaletteMode
 all func_00258588 thProjectDepth depth of a point through thViewScreenMatrix, z over w
 all func_0025DA60 njVersion slot entry that returns the version constant 0x01610000, between njUserClipping and njWaitVSync
 all func_0025EF10 syCalloc slot entry calling calloc, alphabetically between syCacheFlushRange and syCblCheckBroadcast
@@ -7583,3 +7583,6 @@ battle D_00164ECC btlAreaKind the kind of area of the action being aimed, stored
 battle func_0010BD78 BtlDrawNumber draws a number digit by digit from a ten digit font, flush left or right
 battle func_00117270 TextGlyphTextureLoad draws one character into a texture and returns its width
 battle D_00166318 btlPowersOfTen the limits a number is compared with to see whether it has too many digits
+all D_00100A88 njTranslateExSlot the slot of the main executable's tables that calls njTranslateEx
+all D_001006DC njGetPlaneNormalSlot the slot of the main executable's tables that calls njGetPlaneNormal
+all D_00100930 njRoundOffSlot the slot of the main executable's tables that calls njRoundOff

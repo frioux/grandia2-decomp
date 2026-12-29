@@ -10,7 +10,7 @@ extern void scePrintf(char *, ...);
 extern void njMemCopy2(void *, void *, s32);
 extern void njMemCopy4(void *, void *, s32);
 
-void njSetPaletteData(s32 mode, s32 offset, s32 count, void *data) {
+void thSetPaletteData(s32 mode, s32 offset, s32 count, void *data) {
     s32 i;
     u32 *entries;
     switch (mode & 0xFF) {

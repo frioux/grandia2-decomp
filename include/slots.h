@@ -809,7 +809,7 @@
 #define njSetPaletteBankNumSlot 0x1009DC
 #define njSetPaletteBankNumGSlot 0x1009E0
 #define njSetPaletteBankNumG (*(void (**)(u32, s32))njSetPaletteBankNumGSlot)
-#define njSetPaletteDataCurrentModeSlot 0x1009E4
+#define njSetPaletteDataSlot 0x1009E4
 #define njSetPaletteModeSlot 0x1009E8
 #define func_0025D020Slot 0x1009EC
 #define njSetPvmTextureListSlot 0x1009F0
