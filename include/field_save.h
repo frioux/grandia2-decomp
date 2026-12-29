@@ -34,8 +34,8 @@ typedef struct {
     u8 flags64C[0x10];
     f32 unk65C;
     s32 screenX, screenY; /* the picture's offset */
-    u8 unk668;
-    s8 radarGroup;
+    u8 radarArea; /* the compass lists the places of this area */
+    s8 radarGroup; /* and points at this one of them */
 } SaveStatus;
 
 extern SaveStatus *gSaveData;
