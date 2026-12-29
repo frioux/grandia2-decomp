@@ -1336,7 +1336,6 @@ segments:
       - [0x0CC960, .rodata, 2047A8]
       - [0x0CCA10, rodata, rodata_CCA10]
       - [0x0CCA30, .rodata, save]
-      - [0x0CCAD8, rodata, rodata_CCAD8]
       - [0x0CCB08, .rodata, field_ini]
       - [0x0CCBD8, rodata, rodata_CCBD8]
       - [0x0CCD60, .rodata, field_vars]

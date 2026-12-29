@@ -253,13 +253,13 @@ void CardReadSlotSummary(s32 unused, s32 slot) {
                 s->levels[i] = gCardSaveContents->party[i].level;
             }
         } else {
-            s->state = -0xBF;
+            s->state = CARD_ERR_OTHER_GAME;
         }
             break;
-        case -255:
+        case CARD_ERR_NO_CARD:
             CardDrawRow(slot + 0x1000, 0);
             break;
-        case -253:
+        case CARD_ERR_DISCONNECTED:
             CardDrawRow(slot + 0x2000, 0);
             break;
     }
@@ -306,12 +306,6 @@ s32 CardLoadSlot(s32 port, s32 file) {
     gCardState = CARD_LOADING;
     return 0;
 }
-
-/* the card library's answer to mcAnalyzeSaveImage */
-typedef struct {
-    u8 pad0[0x58];
-    s32 contents;
-} SaveImageInfo;
 
 s32 CardAnalyzeSaveSize(void) {
     SaveImageInfo info;

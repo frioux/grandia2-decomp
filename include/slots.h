@@ -144,7 +144,7 @@
 #define func_00254E78Slot 0x1001F8
 #define func_00254E80Slot 0x1001FC
 #define mcAnalyzeSaveImageSlot 0x100200
-#define mcAnalyzeSaveImage (*(s32 (**)(Info *, s32))mcAnalyzeSaveImageSlot)
+#define mcAnalyzeSaveImage (*(s32 (**)(SaveImageInfo *, void *))mcAnalyzeSaveImageSlot)
 #define buCalcBackupFileSizeSlot 0x100204
 #define func_002529E8_2Slot 0x100208
 #define func_002529F0_2Slot 0x10020C
@@ -186,7 +186,7 @@
 #define func_00253528_2Slot 0x100278
 #define func_00253530_2Slot 0x10027C
 #define func_00253538Slot 0x100280
-#define func_00253538 (*(s32 (**)(s32, char *, s32, s32, Color *, u32))func_00253538Slot)
+#define func_00253538 (*(s32 (**)(s32, char *, s32, s32, CardDate *, u32))func_00253538Slot)
 #define mcSaveStartSlot 0x100284
 #define mcSaveStart (*(s32 (**)(s32, s32, s32, s32, Stamp *, u32))mcSaveStartSlot)
 #define func_002544A8_2Slot 0x100288
@@ -1537,7 +1537,7 @@
 #define syRtcFinishSlot 0x1017D0
 #define syRtcFinish (*(void (**)(void))syRtcFinishSlot)
 #define syRtcGetDateSlot 0x1017D4
-#define syRtcGetDate (*(void (**)(Color *))syRtcGetDateSlot)
+#define syRtcGetDate (*(void (**)(CardDate *))syRtcGetDateSlot)
 #define func_0025F508_2Slot 0x1017D8
 #define func_0025F510_2Slot 0x1017DC
 #define func_0025F518_2Slot 0x1017E0
