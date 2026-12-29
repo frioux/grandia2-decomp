@@ -10,6 +10,7 @@ extern s32 gMenuCardTopRow;
 
 void SaveRowTextDraw(s32 id, s32 slot);
 
+/* draws the six rows of the save list that are on screen */
 void MenuCardRowsDraw(void) {
     Record *record;
     s32 slot;

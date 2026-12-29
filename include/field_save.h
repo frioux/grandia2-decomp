@@ -1,6 +1,6 @@
 /*
- * The start of the save data, as the debug menu's status pages label it; the
- * item counts follow.
+ * The save data: the totals the debug menu's status pages label, the item
+ * counts, and a few settings further on.
  */
 #ifndef FIELD_SAVE_H
 #define FIELD_SAVE_H
@@ -18,9 +18,12 @@ typedef struct {
     s32 escapes;
     s32 defeats;
     s32 continues;
-    u8 pad20[3];
-    s8 ai;
+    u16 options; /* a bit for each of the options page's choices */
+    u8 pad22;
+    s8 ai; /* the tactic when the whole party is set at once */
     s8 itemCount[SAVE_ITEM_COUNT];
+    u8 pad344[0x660 - 0x344];
+    s32 screenX, screenY; /* the picture's offset */
 } SaveStatus;
 
 extern SaveStatus *gSaveData;

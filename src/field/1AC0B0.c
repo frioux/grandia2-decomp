@@ -1,15 +1,6 @@
 #include "common.h"
 #include "field_menu_state.h"
-
-typedef struct {
-    s8 unk0;
-    u8 pad1;
-    u16 unk2;
-} Slot;
-
-typedef struct {
-    Slot slots[6];
-} Row;
+#include "field_skill.h"
 
 extern s32 gMenuMembers[];
 extern s32 gMenuUpgradeScreenNameText;
@@ -19,7 +10,6 @@ extern s32 gMenuUpgradeTexts[];
 extern u8 gMenuTextTexList[];
 extern u8 gMenuHeadingTexList[];
 extern u16 gMenuPage;
-extern Row *gMemberSkillTable;
 extern s32 gMenuListedItemIds[];
 extern s32 gOwnedSetSkillIds[];
 extern s32 gMenuListedItemCount; /* entries in gMenuListedItemIds */
@@ -31,7 +21,7 @@ void MenuDrawItemName(s32 member, s32 row);
 void MenuDrawItemHelp(s32 member, s32 row);
 void MenuDrawSlotSkillHelp(s32 member, s32 index);
 void MenuDrawSlotColumn(s32 member, s32 page, s32 count, s32 arg);
-void MenuDrawSkillName(s8 arg0, u16 arg1);
+void MenuDrawSkillName(s8 skill, u16 unlock);
 void MenuDrawSkills(s32 member, s32 row);
 void MenuDrawSetSkillName(s32 member, s32 index);
 void MenuDrawSetSkillColumn(s32 member, s32 arg1, s32 arg2);
@@ -43,7 +33,7 @@ void MenuUpgradeSetupText(void) {
     s32 index = gMenuState.upgrade.skill;
     s32 second = gMenuState.upgrade.item;
     s32 member = gMenuMembers[gMenuState.upgrade.member];
-    Row *row = gMemberSkillTable;
+    MemberSkillSet *row = gMemberSkillTable;
     s32 i;
 
     row += member + 1;
@@ -57,7 +47,7 @@ void MenuUpgradeSetupText(void) {
         TextDrawSjisProportional(gMenuUpgradeTexts[0], gMenuTextTexList, 1, 0x100);
         TextDrawSjisProportional(gMenuSkillBookTexts[0], gMenuTextTexList, 0xF, 0x80);
         MenuDrawSkills(member, 4);
-        MenuDrawSkillName(row->slots[slot].unk0, row->slots[slot].unk2);
+        MenuDrawSkillName(row->skill[slot].skill, row->skill[slot].unlock);
         break;
     case 0x4100:
         TextDrawSjisProportional(gMenuUpgradeScreenNameText, gMenuTextTexList, 0, 0x100);

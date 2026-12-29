@@ -1,15 +1,5 @@
 #include "common.h"
-
-typedef struct {
-    s8 who;
-    s8 count;
-    s8 limit;
-    s8 unk3;
-} Skill;
-
-typedef struct {
-    Skill skill[6];
-} Set;
+#include "field_skill.h"
 
 typedef struct {
     u8 pad0[0x1A];
@@ -40,7 +30,6 @@ typedef struct {
 
 extern Item *gItemTable;
 extern Entry *gSetSkillTable;
-extern Set *gSetSkillBookTable;
 extern s32 gMenuNoHelpText;
 extern s32 gMenuLockedSkillHelpText;
 extern s32 gMenuHeadingTexList;
@@ -52,7 +41,7 @@ void TextDrawSjisProportional(s32 file, void *slot, s32 offset, s32 size);
  * `index` when `id` is -1), or a placeholder while the set's points are short. */
 void MenuDrawSetSkillName(s32 id, s32 index) {
     Item *item = gItemTable;
-    Set *set = gSetSkillBookTable;
+    BookSkillSet *set = gSetSkillBookTable;
     Entry *entry = gSetSkillTable;
     u8 *base = (u8 *) item;
     s32 total;
@@ -66,9 +55,9 @@ void MenuDrawSetSkillName(s32 id, s32 index) {
         set += ((Link *) (base + item->link))->set;
         total = 0;
         for (i = 0; i < 6; i++) {
-            total += set->skill[i].count;
+            total += set->skill[i].rank;
         }
-        entry += set->skill[index].who;
+        entry += set->skill[index].skill;
     } else {
         if (index == id) {
             return;

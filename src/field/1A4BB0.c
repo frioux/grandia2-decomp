@@ -3,16 +3,7 @@
 #include "field_item.h"
 #include "field_save.h"
 #include "field_text.h"
-
-typedef struct {
-    s8 entry;
-    s8 rank;
-    s16 limit;
-} Skill;
-
-typedef struct {
-    Skill skill[18];
-} Set;
+#include "field_skill.h"
 
 typedef struct {
     u8 pad0[2];
@@ -25,7 +16,6 @@ typedef struct {
 
 extern ItemRecord *gItemTable;
 extern Entry *gSkillTable;
-extern Set *gSkillBookTable;
 extern u16 gMenuPage;
 extern u8 gMsgTextColor;
 extern s32 gMenuEmptySkillTexts[];
@@ -36,7 +26,7 @@ void TextDrawSjisProportional(s32 file, void *slot, s32 offset, s32 size);
 void MenuDrawSlotEntry(s32 id, s32 index, s32 line, s32 member) {
     SaveStatus *save = gSaveData;
     SaveMember *m = gMembers;
-    Set *set = gSkillBookTable;
+    SkillBook *set = gSkillBookTable;
     Entry *entry = gSkillTable;
     ItemRecord *item = gItemTable;
     u8 *base = (u8 *) gItemTable;
@@ -52,7 +42,7 @@ void MenuDrawSlotEntry(s32 id, s32 index, s32 line, s32 member) {
             return;
         }
         set += ((ItemEquipData *) ((u8 *) base + item->equip))->effect;
-        entry += set->skill[index].entry;
+        entry += set->skill[index].skill;
         total = 0;
         for (i = 0; i < 18; i++) {
             total += set->skill[i].rank;
@@ -119,7 +109,7 @@ extern s32 gMenuHeadingTexList;
 void MenuDrawSlotSkillHelp(s32 id, s32 index)
 {
   ItemRecord *item = gItemTable;
-  Set *set = gSkillBookTable;
+  SkillBook *set = gSkillBookTable;
   Entry *entry = gSkillTable;
   u8 *base = (u8 *) item;
   ItemEquipData *next;
@@ -139,7 +129,7 @@ void MenuDrawSlotSkillHelp(s32 id, s32 index)
       total += set->skill[i].rank;
     }
 
-    entry += set->skill[index].entry;
+    entry += set->skill[index].skill;
   }
   else
     if (index != id)

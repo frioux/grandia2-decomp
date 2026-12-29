@@ -2,17 +2,7 @@
 #include "field_text.h"
 #include "field_item.h"
 #include "field_save.h"
-
-typedef struct {
-    s8 entry;
-    s8 rank;
-    s8 limit;
-    u8 unk3;
-} Skill;
-
-typedef struct {
-    Skill skill[6];
-} Set;
+#include "field_skill.h"
 
 typedef struct {
     u8 name[0x12];
@@ -23,7 +13,6 @@ typedef struct {
 
 extern ItemRecord *gItemTable;
 extern Entry *gSetSkillTable;
-extern Set *gSetSkillBookTable;
 extern u16 gMenuPage;
 extern u8 gMsgTextColor;
 extern s32 gMenuEmptySkillTexts[];
@@ -35,7 +24,7 @@ void TextDrawSjisProportional(s32 file, void *slot, s32 offset, s32 size);
 void MenuDrawSetSkill(s32 id, s32 index, s32 line) {
     SaveStatus *save = gSaveData;
     ItemRecord *item = gItemTable;
-    Set *set = gSetSkillBookTable;
+    BookSkillSet *set = gSetSkillBookTable;
     Entry *entry = gSetSkillTable;
     s32 total;
     s32 i;
@@ -50,7 +39,7 @@ void MenuDrawSetSkill(s32 id, s32 index, s32 line) {
         for (i = 0; i < 6; i++) {
             total += set->skill[i].rank;
         }
-        entry += set->skill[index].entry;
+        entry += set->skill[index].skill;
     } else if (index != id) {
         entry += index;
     }

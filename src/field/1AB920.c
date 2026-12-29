@@ -1,21 +1,12 @@
 #include "common.h"
 #include "field_menu_state.h"
+#include "field_skill.h"
 
 typedef struct {
     u8 pad0[0x40];
     s16 item[6]; /* equipment */
     u8 pad4C[0x20];
 } Member;
-
-typedef struct {
-    s8 unk0;
-    u8 pad1;
-    u16 unk2;
-} Slot;
-
-typedef struct {
-    Slot slots[6];
-} Row;
 
 extern s32 gMenuMembers[];
 extern s32 gMenuSkillScreenNameText;
@@ -31,7 +22,6 @@ extern u8 gMsgTextColor; /* text colour */
 extern u8 gMenuTextTexList[];
 extern u16 gMenuPage;
 extern Member *gMembers;
-extern Row *gMemberSkillTable;
 
 void TextDrawSjisProportional(s32 text, u8 *window, s32 line, s32 flags);
 void TextDrawSjis(s32 text, u8 *window, s32 line, s32 flags);
@@ -45,14 +35,14 @@ void MenuDrawItemName(s32 id, s32 arg);
 void MenuDrawSlotEntry(s16 id, s32 index, s32 arg, s32 member);
 void MenuDrawSlotSkillHelp(s16 id, s32 index);
 void MenuDrawSlotColumn(s16 id, s32 page, s32 count, s32 member);
-void MenuDrawSkillName(s8 arg0, u16 arg1);
+void MenuDrawSkillName(s8 skill, u16 unlock);
 void MenuDrawSkills(s32 member, s32 row);
 
 void MenuSkillSetupText(void) {
     s32 index = gMenuState.skill.index;
     s32 member = gMenuMembers[gMenuState.skill.member];
     Member *m = gMembers;
-    Row *row = gMemberSkillTable;
+    MemberSkillSet *row = gMemberSkillTable;
 
     m += member;
     row += member + 1;
@@ -68,7 +58,7 @@ void MenuSkillSetupText(void) {
             MenuDrawSlotSkillHelp(m->item[5], index - 6);
         } else {
             MenuDrawSkills(member, 3);
-            MenuDrawSkillName(row->slots[index].unk0, row->slots[index].unk2);
+            MenuDrawSkillName(row->skill[index].skill, row->skill[index].unlock);
         }
         TextDrawSjisProportional(gMenuSkillBookTexts, gMenuTextTexList, 1, 0x100);
         MenuDrawItemName(m->item[5], 2);

@@ -2,6 +2,12 @@
 #include "field_debug.h"
 #include "slots.h"
 #include "field_menu_state.h"
+#include "field_save.h"
+
+/* the options, by the row of the page */
+#define OPTION_SOUND 2 /* 0 stereo, 1 mono */
+#define OPTION_SCREEN 3
+#define OPTION_COUNT 4
 
 typedef struct {
     f32 x;
@@ -33,10 +39,10 @@ void MenuDrawScreenAdjustGrid(void) {
         if (((i == 5) || (i == 10)) || (i == 15)) {
             v[0].colour = (v[1].colour = (v[2].colour = (v[3].colour = 0xFFC0C0C0)));
             v[1].x = (v[3].x = v[0].x + 2.0f);
-            ((void (*)(Corner *, s32, s32)) (*((s32 *) 0x1005E4)))(v, 4, 0);
+            ((void (*)(Corner *, s32, s32)) (*((s32 *) njDrawPolygonSlot)))(v, 4, 0);
             v[0].colour = (v[1].colour = (v[2].colour = (v[3].colour = 0xFF006000)));
         } else {
-            ((void (*)(Corner *, s32, s32)) (*((s32 *) 0x1005E4)))(v, 4, 0);
+            ((void (*)(Corner *, s32, s32)) (*((s32 *) njDrawPolygonSlot)))(v, 4, 0);
         }
     }
     v[0].x = (v[1].x = 0.0f);
@@ -54,25 +60,16 @@ void MenuDrawScreenAdjustGrid(void) {
         if ((i == 5) || (i == 10)) {
             v[0].colour = (v[1].colour = (v[2].colour = (v[3].colour = 0xFFC0C0C0)));
             v[1].y = (v[3].y = v[0].y + 2.0f);
-            ((void (*)(Corner *, s32, s32)) (*((s32 *) 0x1005E4)))(v, 4, 0);
+            ((void (*)(Corner *, s32, s32)) (*((s32 *) njDrawPolygonSlot)))(v, 4, 0);
             x = (v[1].colour = (v[2].colour = (v[3].colour = 0xFF006000)));
             v[0].colour = x;
         } else {
-            ((void (*)(Corner *, s32, s32)) (*((s32 *) 0x1005E4)))(v, 4, 0);
+            ((void (*)(Corner *, s32, s32)) (*((s32 *) njDrawPolygonSlot)))(v, 4, 0);
         }
     }
 }
 
-typedef struct {
-    u8 pad0[0x20];
-    u16 unk20;
-    u8 pad22[0x660 - 0x22];
-    s32 unk660;
-    s32 unk664;
-} SaveOptions;
-
 extern u16 gMenuPage;
-extern SaveOptions *gSaveData;
 extern u8 *gFieldWorkBuffer;
 extern s32 gMenuScreenAdjusting;
 extern s32 gMenuOptionValues[8];
@@ -83,6 +80,7 @@ void MenuDrawOptionHelp(s32 row);
 void MenuOptionSet(s32 row, s32 value);
 void MenuDrawScreenAdjustGrid(void);
 
+/* cursor handling of the options page; leaving it applies and saves the options */
 void MenuOptionsPageInput(void) {
     s32 cursor = gMenuState.options.cursor;
     s32 value = gMenuState.options.value;
@@ -90,28 +88,28 @@ void MenuOptionsPageInput(void) {
 
     if (gMenuScreenAdjusting) {
         if (gFieldPad->pressed & PAD_RIGHT) {
-            gSaveData->unk660++;
+            gSaveData->screenX++;
         }
         if (gFieldPad->pressed & PAD_LEFT) {
-            gSaveData->unk660--;
+            gSaveData->screenX--;
         }
         if (gFieldPad->pressed & PAD_DOWN) {
-            gSaveData->unk664++;
+            gSaveData->screenY++;
         }
         if (gFieldPad->pressed & PAD_UP) {
-            gSaveData->unk664--;
+            gSaveData->screenY--;
         }
-        if (gSaveData->unk660 < -0xF) {
-            gSaveData->unk660 = -0xF;
+        if (gSaveData->screenX < -0xF) {
+            gSaveData->screenX = -0xF;
         }
-        if (gSaveData->unk660 > 0xF) {
-            gSaveData->unk660 = 0xF;
+        if (gSaveData->screenX > 0xF) {
+            gSaveData->screenX = 0xF;
         }
-        if (gSaveData->unk664 < -0xF) {
-            gSaveData->unk664 = -0xF;
+        if (gSaveData->screenY < -0xF) {
+            gSaveData->screenY = -0xF;
         }
-        if (gSaveData->unk664 > 0xF) {
-            gSaveData->unk664 = 0xF;
+        if (gSaveData->screenY > 0xF) {
+            gSaveData->screenY = 0xF;
         }
         if (gFieldPad->pressed & PAD_A) {
             gMenuScreenAdjusting = 0;
@@ -132,9 +130,9 @@ void MenuOptionsPageInput(void) {
         value = 0;
     }
     if (cursor < 0) {
-        cursor = 3;
+        cursor = OPTION_COUNT - 1;
     }
-    if (cursor >= 4) {
+    if (cursor >= OPTION_COUNT) {
         cursor = 0;
     }
     if (gFieldPad->pressed & (PAD_UP | PAD_DOWN)) {
@@ -146,22 +144,22 @@ void MenuOptionsPageInput(void) {
         MsgPlaySound(1);
         MenuOptionSet(cursor, value);
     }
-    if ((gFieldPad->pressed & PAD_A) && cursor == 3) {
+    if ((gFieldPad->pressed & PAD_A) && cursor == OPTION_SCREEN) {
         if (value == 1) {
             gMenuScreenAdjusting = value;
         }
         if (value == 0) {
-            gSaveData->unk660 = 0;
-            gSaveData->unk664 = 0;
+            gSaveData->screenX = 0;
+            gSaveData->screenY = 0;
         }
     }
     if (gFieldPad->pressed & PAD_B) {
         MsgPlaySound(3);
         gMenuPage = 0xFFFF;
-        if (gMenuOptionOldSoundMode != gMenuOptionValues[2]) {
+        if (gMenuOptionOldSoundMode != gMenuOptionValues[OPTION_SOUND]) {
             (*(void (**)(u8 *, s32, s32))memsetSlot)(gFieldWorkBuffer, 0, 0x4000);
             syCfgInit(gFieldWorkBuffer);
-            if (gMenuOptionValues[2] == 0) {
+            if (gMenuOptionValues[OPTION_SOUND] == 0) {
                 syCfgSetSoundMode(0);
                 func_0025F630(0x4F525453);
             } else {
@@ -174,9 +172,9 @@ void MenuOptionsPageInput(void) {
         **(s32 **)0x10400C |= gMenuOptionValues[1];
         for (i = 0; i < 8; i++) {
             if (gMenuOptionValues[i] != 0) {
-                gSaveData->unk20 |= 1 << i;
+                gSaveData->options |= 1 << i;
             } else {
-                gSaveData->unk20 &= ~(1 << i);
+                gSaveData->options &= ~(1 << i);
             }
         }
     }

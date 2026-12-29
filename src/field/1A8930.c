@@ -1,23 +1,12 @@
 #include "common.h"
 #include "field_pad.h"
 #include "field_menu_state.h"
-
-typedef struct {
-    u8 pad0[0x68];
-    s8 unk68; /* set on the 0x6110 screen */
-    u8 pad69[3];
-} Member;
-
-typedef struct {
-    u8 pad0[0x23];
-    s8 unk23; /* set on the 0x6200 screen */
-} Save;
+#include "field_member.h"
+#include "field_save.h"
 
 extern s32 gMenuMembers[];
 extern s32 gMenuMemberCount;
 extern u16 gMenuPage;
-extern Member *gMembers;
-extern Save *gSaveData;
 
 void MsgPlaySound(s32 sound);
 void MenuDrawTacticHelp(s32 index);
@@ -31,8 +20,8 @@ void MenuTacticsPageInput(void) {
     s32 who = gMenuState.tactics.who;
     s32 slot = gMenuState.tactics.slot;
     s32 row = gMenuState.tactics.row;
-    Member *m = gMembers;
-    Save *save = gSaveData;
+    SaveMember *m = gMembers;
+    SaveStatus *save = gSaveData;
     m += gMenuMembers[who - 1];
     switch (gMenuPage) {
     case 0x6000:
@@ -74,9 +63,7 @@ void MenuTacticsPageInput(void) {
     case 0x6100:
         if (gFieldPad->pressed & PAD_A) {
             MsgPlaySound(2);
-            
-gMenuPage += 0x10;
-
+            gMenuPage += 0x10;
         } else if (!(gFieldPad->pressed & PAD_B)) {
             if (gFieldPad->pressed & PAD_DOWN) {
                 slot ^= 2;
@@ -100,7 +87,7 @@ gMenuPage += 0x10;
                     }
                 }
                 m = gMembers;
-                MenuDrawTacticHelp(m->unk68);
+                MenuDrawTacticHelp(m->ai);
             }
         } else {
             goto back;
@@ -111,15 +98,15 @@ gMenuPage += 0x10;
         if (gFieldPad->pressed & PAD_A) {
             MsgPlaySound(2);
             if (gMenuPage == 0x6110) {
-                m->unk68 = row & 0xF;
-                if (save->unk23 == 0) {
-                    save->unk23 = 0x10;
+                m->ai = row & 0xF;
+                if (save->ai == 0) {
+                    save->ai = 0x10;
                 }
             }
             if (gMenuPage == 0x6200) {
-                save->unk23 = (row & 0xF) + 0x10;
+                save->ai = (row & 0xF) + 0x10;
                 if (row == 0) {
-                    save->unk23 &= 0x2F;
+                    save->ai &= 0x2F;
                 }
             }
             goto done;
