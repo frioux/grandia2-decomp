@@ -6,89 +6,35 @@
 #include "field_chr.h"
 #include "field_party.h"
 #include "field_tenant.h"
+#include "field_member.h"
+#include "field_evtarea.h"
 
-typedef struct {
-    u8 unk0[0x1C];
-    s16 max;
-    s16 hp;
-    u8 unk20[0x3E];
-    u8 resist;
-    u8 unk5F[0x8];
-    u8 status;
-    u8 unk68[0x4];
-} TrapStat;
-
-typedef struct {
-    s16 id;
-    s16 part;
-    s16 last;
-    s16 occ;
-    f32 min;
-    f32 max;
-    f32 min2;
-    f32 max2;
-    s32 unk18;
-    s16 state;
-} OccVis;
-
-typedef struct {
-    s32 unk0;
-    u32 flags;
-    s32 unk8;
-    f32 pos[3];
-    s32 rot[3];
-    f32 scale[3];
-    u8 unk30[0x2];
-    u16 drawFlags;
-    u8 unk34[0x2];
-    u16 unk36;
-    u16 attr;
-    u16 gsFlags;
-    f32 color[3];
-    f32 ambient[3];
-    f32 cullSphere[4];
-} GphPart;
-
-typedef struct {
-    s32 unk0;
-    s32 flags;
-    f32 pos[3];
-    s32 rot[3];
-    f32 scale[3];
-    u16 partCount;
-    u8 unk2E[0x4];
-    u16 drawFlags;
-    void *parts;
-    u8 unk38[0x1C];
-    f32 cullSphere[4];
-    s32 motionMode;
-    f32 blend;
-} GphModel;
+/* the save flag of bank 1 that says the guest is on the perch */
+#define FLAG_GUEST_PERCHED 0xCE
 
 void OccEnd(OccEntry *);
 extern s32 ScriptFlagTestBit(s32, s32, s32);
-extern TrapStat *gMembers;
-void MemberRecalcStats(TrapStat *, s32, s32, s32, s32);
-void MemberEquip(TrapStat *, s32, s32, s32);
+void MemberRecalcStats(SaveMember *, s32, s32, s32, s32);
+void MemberEquip(SaveMember *, s32, s32, s32);
 void FldMoveCmdGlobalAdd22(s32, s32);
 s32 SndAlloc(s32);
 void SndPlay(s32, s32);
 void FldObjMoveVelocityDirect(void *, f32 *, s32, f32);
 extern s32 gCamAnglePitch;
 extern s32 gCamAngleYaw;
-GphModel *FldObjGet(s32);
-GphPart *ChrModelFindPart(GphModel *, s32);
+FieldActorModel *FldObjGet(s32);
+FieldModelPart *ChrModelFindPart(FieldActorModel *, s32);
 s32 EvtAreaGetResult(s32);
 s32 CamScrStart(s32);
 extern f32 occObjParamSlots[];
-void ChrModelSetPartsHidden(GphModel *, s32);
+void ChrModelSetPartsHidden(FieldActorModel *, s32);
 TenantChr *ChrTenantGet(s32);
 FieldActor *PartyGetMemberById(s32);
 void ChrTenantAiSetMode(TenantChr *, s32);
 void FieldBattleStart(TenantChr *);
 void ChrTenantSlotsReload(TenantChr *);
-extern void ChrLadderStart(void *, f32);
-void *EvtAreaGet(s32);
+extern void ChrLadderStart(f32 *, f32);
+EvtArea *EvtAreaGet(s32);
 s32 EvtFlagGetByType(s32, s32);
 s32 EvtFlagSetByType(s16, s16, s32);
 void ChrObjSetFlagsOccOp(void *, s32, s32);
@@ -99,6 +45,7 @@ void FldObjMoveVelocity(void *, f32 *, s32, f32);
 void VecRotateY(f32 *, s32);
 void GuestPerchStep(s32);
 
+/* no traps while the script flag says so */
 void OccTrapForwardStart(OccEntry *o) {
     if (ScriptFlagTestBit(0x19, 0, 1) != 0) {
         OccEnd(o);
@@ -107,8 +54,9 @@ void OccTrapForwardStart(OccEntry *o) {
     o->timer = 1;
 }
 
+/* hurts and poisons the party members inside, and throws the leader */
 void OccTrapForward(OccEntry *o) {
-    OccTrap *s = (OccTrap *)o->params.raw;
+    OccTrap *s = &o->params.trap;
     s32 hit[4];
     s32 i;
     FieldActor *c;
@@ -118,12 +66,16 @@ void OccTrapForward(OccEntry *o) {
         if ((s->mask >> i) & 1) {
             c = PartyMemberGet(i);
             if (c != 0 && !(c->attr & 0x1000)) {
-                TrapStat st;
-                TrapStat *p;
+                SaveMember st;
+                SaveMember *p;
                 f32 rate;
                 hit[i] = 1;
-                p = (TrapStat *)((u8 *)gMembers + (c->chrNo - 1) * 0x6C);
-                (*(void *(**)(void *, void *, s32))memcpySlot)(&st, p, 0x6C);
+                {
+                    s32 no = c->chrNo - 1;
+
+                    p = &gMembers[no];
+                }
+                (*(void *(**)(void *, void *, s32))memcpySlot)(&st, p, sizeof(SaveMember));
                 MemberRecalcStats(&st, 0, 0, 0, 3);
                 MemberEquip(&st, -1, 0, 3);
                 if (p->hp > 0) {
@@ -144,19 +96,19 @@ void OccTrapForward(OccEntry *o) {
                         rate = 0.0f;
                         break;
                     }
-                    p->hp -= (s32)(st.max * rate);
+                    p->hp -= (s32)(st.maxHp * rate);
                     if (p->hp <= 0) {
                         p->hp = 1;
                     }
                 }
-                if (o->flags & 0x100) {
-                    if (!(st.resist & 1)) {
+                if (o->flags & OCC_OPTION_1) {
+                    if (!(st.resistStatus & 1)) {
                         p->status |= 1;
                         hit[i] = 2;
                     }
                 }
-                if (o->flags & 0x200) {
-                    if (!(st.resist & 0x20)) {
+                if (o->flags & OCC_OPTION_2) {
+                    if (!(st.resistStatus & 0x20)) {
                         p->status |= 0x20;
                         hit[i] = 2;
                     }
@@ -197,7 +149,7 @@ void OccTrapForward(OccEntry *o) {
                 spd = 8.0f;
                 break;
             }
-            if (o->flags & 0x400) {
+            if (o->flags & OCC_OPTION_3) {
                 v[2] = -s->depth;
             }
             switch (s->knock) {
@@ -250,8 +202,9 @@ void OccTrapForward(OccEntry *o) {
     }
 }
 
+/* hides the object, or its parts, while the camera looks from the given angles */
 void OccCamAngleHideForward(OccEntry *o) {
-    OccVis *s = (OccVis *)o->params.raw;
+    OccCamHide *s = &o->params.camHide;
     f32 ang;
     f32 lo;
     f32 hi;
@@ -259,15 +212,19 @@ void OccCamAngleHideForward(OccEntry *o) {
     s32 i;
 
     show = 1;
-    if (s->occ >= 0) {
-        if (EvtAreaGetResult(s->occ) & 1) {
+    if (s->area >= 0) {
+        if (EvtAreaGetResult(s->area) & 1) {
             show = 0;
         }
     }
-    if ((o->flags & 0x200) && show == 1) {
+    /* A range whose start is above its end goes round through 180 degrees.
+       matching quirk: the two upper-bound tests are one in the game's code;
+       written twice the compiler merges more than that, so it is one, reached
+       by goto */
+    if ((o->flags & OCC_OPTION_2) && show == 1) {
         ang = gCamAnglePitch * 360.0 / 65536.0;
-        lo = s->min;
-        hi = s->max;
+        lo = s->pitch[0];
+        hi = s->pitch[1];
         if (lo > hi) {
             if (0.0f <= ang) {
                 if (lo <= ang) {
@@ -283,10 +240,10 @@ void OccCamAngleHideForward(OccEntry *o) {
             }
         }
     }
-    if ((o->flags & 0x400) && show == 1) {
+    if ((o->flags & OCC_OPTION_3) && show == 1) {
         ang = gCamAngleYaw * 360.0 / 65536.0;
-        lo = s->min2;
-        hi = s->max2;
+        lo = s->yaw[0];
+        hi = s->yaw[1];
         if (lo > hi) {
             if (0.0f <= ang) {
                 if (lo <= ang) {
@@ -302,30 +259,30 @@ void OccCamAngleHideForward(OccEntry *o) {
             }
         }
     }
-    if (s->state != show) {
-        s->state = show;
-        if (o->flags & 0x100) {
-            GphModel *m = FldObjGet(s->id);
+    if (s->shown != show) {
+        s->shown = show;
+        if (o->flags & OCC_OPTION_1) {
+            FieldActorModel *m = FldObjGet(s->id);
             if (m != 0) {
                 for (i = s->part; i <= s->last; i++) {
-                    GphPart *p = ChrModelFindPart(m, i);
+                    FieldModelPart *p = ChrModelFindPart(m, i);
                     if (p != 0) {
                         if (show == 0) {
-                            p->flags |= 8;
+                            p->flags |= MODEL_HIDDEN;
                         } else {
-                            p->flags &= ~8;
+                            p->flags &= ~MODEL_HIDDEN;
                         }
                     }
                 }
             }
         } else {
             for (i = 0; i <= s->last; i++) {
-                GphModel *m = FldObjGet(s->id + i);
+                FieldActorModel *m = FldObjGet(s->id + i);
                 if (m != 0) {
                     if (show == 0) {
-                        m->flags |= 8;
+                        m->flags |= MODEL_HIDDEN;
                     } else {
-                        m->flags &= ~8;
+                        m->flags &= ~MODEL_HIDDEN;
                     }
                 }
             }
@@ -333,48 +290,42 @@ void OccCamAngleHideForward(OccEntry *o) {
     }
 }
 
+/* starts a camera script */
 void OccCamScriptForward(OccEntry *o) {
-    OccCamScript *s = (( OccCamScript *)((u8 *)(o) + 0x20));
+    OccCamScript *s = &o->params.camScript;
     if (s->mode == 0) {
         CamScrStart(s->script);
     }
 }
 
-static inline s32 MaxOf(s32 a, s32 b) {
-    return a < b ? b : a;
-}
-
-static inline s32 MaxOf2(s32 a, s32 b) {
-    return a > b ? a : b;
-}
-
+/* notes the angles an object or part shakes about, and how the swing dies down */
 void OccShakeForwardStart(OccEntry *o) {
-    OccShake *s = (( OccShake *)((u8 *)(o) + 0x20));
-    GphModel *e;
+    OccShake *s = &o->params.shake;
+    FieldActorModel *e;
     s32 i;
     s32 m;
     s32 t;
 
-    e = FldObjGet((( OccShake *)((u8 *)(o) + 0x20))->id);
-    if (e == ((void *)0)) {
+    e = FldObjGet(o->params.shake.id);
+    if (e == NULL) {
         OccEnd(o);
         return;
     }
     if (s->part != 0) {
-        GphPart *n = ChrModelFindPart(e, s->part);
-        s->base[0] = n->rot[0];
-        s->base[1] = n->rot[1];
-        s->base[2] = n->rot[2];
-        s->rot[0] = n->rot[0];
-        s->rot[1] = n->rot[1];
-        s->rot[2] = n->rot[2];
+        FieldModelPart *n = ChrModelFindPart(e, s->part);
+        s->base[0] = n->ang[0];
+        s->base[1] = n->ang[1];
+        s->base[2] = n->ang[2];
+        s->rot[0] = n->ang[0];
+        s->rot[1] = n->ang[1];
+        s->rot[2] = n->ang[2];
     } else {
-        s->base[0] = e->rot[0];
-        s->base[1] = e->rot[1];
-        s->base[2] = e->rot[2];
-        s->rot[0] = e->rot[0];
-        s->rot[1] = e->rot[1];
-        s->rot[2] = e->rot[2];
+        s->base[0] = e->ang[0];
+        s->base[1] = e->ang[1];
+        s->base[2] = e->ang[2];
+        s->rot[0] = e->ang[0];
+        s->rot[1] = e->ang[1];
+        s->rot[2] = e->ang[2];
     }
     o->timer = 1;
     m = 0;
@@ -417,20 +368,21 @@ void OccShakeForwardStart(OccEntry *o) {
     }
 }
 
+/* a frame of the shaking */
 void OccShakeForward(OccEntry *o) {
-    OccShake *s = (( OccShake *)((u8 *)(o) + 0x20));
-    GphModel *e;
-    GphPart *n;
+    OccShake *s = &o->params.shake;
+    FieldActorModel *e;
+    FieldModelPart *n;
     s32 i;
     s32 t;
     s32 d;
     s32 r;
 
-    e = FldObjGet((( OccShake *)((u8 *)(o) + 0x20))->id);
+    e = FldObjGet(o->params.shake.id);
     if (s->part != 0) {
         n = ChrModelFindPart(e, s->part);
     } else {
-        n = ((void *)0);
+        n = NULL;
     }
     for (i = 0; i < 3; i++) {
         if (s->wait[i] != 0) {
@@ -442,10 +394,10 @@ void OccShakeForward(OccEntry *o) {
         }
         t = s->rot[i] + s->speed[i];
         s->rot[i] = t;
-        if (n != ((void *)0)) {
-            n->rot[i] = t;
+        if (n != NULL) {
+            n->ang[i] = t;
         } else {
-            e->rot[i] = t;
+            e->ang[i] = t;
         }
         if (s->dir[i] > 0) {
             t = s->speed[i];
@@ -494,27 +446,29 @@ void OccShakeForward(OccEntry *o) {
     }
 }
 
+/* plays a sound effect */
 void OccSoundForward(OccEntry *o) {
-    s16 *sound = (s16 *)o->params.raw;
+    s16 *se = &o->params.playSe.se;
 
-    SndPlay(SndAlloc(*sound), *sound);
+    SndPlay(SndAlloc(*se), *se);
 }
 
+/* for a timed change of radius, keeps the old one */
 void OccObjParamForwardStart(OccEntry *o) {
-    OccObjParam *s = (( OccObjParam *)((u8 *)(o) + 0x20));
-    GphModel *e;
+    OccObjParam *s = &o->params.objParam;
+    FieldActorModel *e;
 
     switch (s->type) {
     case 0:
         switch (s->op) {
         case 1:
-            e = FldObjGet((( OccObjParam *)((u8 *)(o) + 0x20))->id);
-            if (e == ((void *)0)) {
+            e = FldObjGet(o->params.objParam.id);
+            if (e == NULL) {
                 OccEnd(o);
                 return;
             }
-            s->saved = *(f32 *)((u8 *)e + 0x60);
-            *(f32 *)((u8 *)e + 0x60) = s->value;
+            s->saved = e->radius;
+            e->radius = s->value;
             o->timer = s->time;
             break;
         case 0:
@@ -531,9 +485,10 @@ void OccObjParamForwardStart(OccEntry *o) {
     }
 }
 
+/* sets objects' draw radius, or hides their parts, or sets a drawing attribute */
 void OccObjParamForward(OccEntry *o) {
-    OccObjParam *s = (( OccObjParam *)((u8 *)(o) + 0x20));
-    GphModel *m;
+    OccObjParam *s = &o->params.objParam;
+    FieldActorModel *m;
     s32 i;
     s32 j;
 
@@ -542,28 +497,28 @@ void OccObjParamForward(OccEntry *o) {
         switch (s->op) {
         case 0:
             for (i = 0; i <= s->last; i++) {
-                GphModel *e = FldObjGet(s->id + i);
-                if (e != ((void *)0)) {
-                    e->cullSphere[3] = s->value;
+                FieldActorModel *e = FldObjGet(s->id + i);
+                if (e != NULL) {
+                    e->radius = s->value;
                 }
             }
             break;
         case 1: {
-            GphModel *e = FldObjGet((( OccObjParam *)((u8 *)(o) + 0x20))->id);
+            FieldActorModel *e = FldObjGet(o->params.objParam.id);
             if (o->timer == 0) {
-                e->cullSphere[3] = s->saved;
+                e->radius = s->saved;
             }
             break;
         }
         case 2: {
-            GphModel *e = FldObjGet((( OccObjParam *)((u8 *)(o) + 0x20))->id);
-            occObjParamSlots[s->slot] = e->cullSphere[3];
-            e->cullSphere[3] = s->value;
+            FieldActorModel *e = FldObjGet(o->params.objParam.id);
+            occObjParamSlots[s->slot] = e->radius;
+            e->radius = s->value;
             break;
         }
         case 3: {
-            GphModel *e = FldObjGet((( OccObjParam *)((u8 *)(o) + 0x20))->id);
-            e->cullSphere[3] = occObjParamSlots[s->slot];
+            FieldActorModel *e = FldObjGet(o->params.objParam.id);
+            e->radius = occObjParamSlots[s->slot];
             break;
         }
         }
@@ -572,17 +527,17 @@ void OccObjParamForward(OccEntry *o) {
         if (s->part == 0) {
             for (j = 0; j <= s->last; j++) {
                 m = FldObjGet(s->id + j);
-                if (m != ((void *)0)) {
-                    ChrModelSetPartsHidden(m, s->unk14);
+                if (m != NULL) {
+                    ChrModelSetPartsHidden(m, s->on);
                 }
             }
         } else {
-            m = FldObjGet((( OccObjParam *)((u8 *)(o) + 0x20))->id);
-            if (m != ((void *)0)) {
+            m = FldObjGet(o->params.objParam.id);
+            if (m != NULL) {
                 for (j = 0; j <= s->last; j++) {
-                    GphPart *n = ChrModelFindPart(m, s->part + j);
-                    if (n != ((void *)0)) {
-                        if (s->unk14 == 0) {
+                    FieldModelPart *n = ChrModelFindPart(m, s->part + j);
+                    if (n != NULL) {
+                        if (s->on == 0) {
                             n->gsFlags = (s16)n->gsFlags & ~1;
                         } else {
                             n->gsFlags |= 1;
@@ -594,12 +549,12 @@ void OccObjParamForward(OccEntry *o) {
         break;
     case 2:
         for (j = 0; j <= s->last; j++) {
-            GphModel *e = FldObjGet(s->id + j);
-            if (e != ((void *)0)) {
-                if (s->unk14 == 0) {
-                    e->drawFlags &= ~2;
+            FieldActorModel *e = FldObjGet(s->id + j);
+            if (e != NULL) {
+                if (s->on == 0) {
+                    e->attr &= ~2;
                 } else {
-                    e->drawFlags |= 2;
+                    e->attr |= 2;
                 }
             }
         }
@@ -607,21 +562,22 @@ void OccObjParamForward(OccEntry *o) {
     }
 }
 
+/* one change to a tenant or party member (OCC_CHR_OP_*) */
 void OccChrFlagForward(OccEntry *o) {
-    OccChrFlag *s = (OccChrFlag *)((u8 *)(o) + 0x20);
+    OccChrFlag *s = &o->params.chrFlag;
 
-    switch (((OccChrFlag *)((u8 *)(o) + 0x20))->target) {
+    switch (o->params.chrFlag.target) {
     case 0: {
         TenantChr *e = ChrTenantGet(s->id);
         if (e == 0) {
             break;
         }
         switch (s->op) {
-        case 0:
+        case OCC_CHR_OP_BATTLE:
             FieldBattleStart(e);
             NO_TAIL_CALL();
             break;
-        case 1:
+        case OCC_CHR_OP_AI_MODE:
             ChrTenantAiSetMode(e, s->aiMode);
             NO_TAIL_CALL();
             break;
@@ -698,7 +654,7 @@ void OccChrFlagForward(OccEntry *o) {
                 e->flags2 |= 2;
             }
             break;
-        case 12:
+        case OCC_CHR_OP_RELOAD:
             ChrTenantSlotsReload(e);
             NO_TAIL_CALL();
             break;
@@ -718,7 +674,7 @@ void OccChrFlagForward(OccEntry *o) {
             break;
         }
         switch (s->op) {
-        case 0:
+        case OCC_CHR_OP_BATTLE:
             break;
         case 3:
             if (s->clear == 0) {
@@ -768,52 +724,37 @@ void OccChrFlagForward(OccEntry *o) {
     }
 }
 
-void OccPlayerLadderForward(s32 arg0) {
-    s32 var_s0;
-    s32 var_s1;
-    void *temp_s2;
-    u8 *new_var3;
-    short new_var4;
-    u8 *new_var2;
-    void *temp_v0;
-    int new_var;
-    temp_s2 = arg0 + 0x20;
-    var_s1 = 0;
-    var_s0 = 0;
-    do {
-    }
-    while (0);
-    new_var3 = (u8 *) temp_s2;
-    do {
-        new_var = 1;
-        temp_v0 = PartyMemberGet(var_s0);
-        if (temp_v0 != 0) {
-            new_var2 = (u8 *) temp_v0;
-            new_var4 = *((s16 *) (new_var2 + 6));
-            var_s1 = ((new_var4 ^ 2) == 0) ? (var_s1 + new_var) : (var_s1);
+/* puts the party on a ladder, unless someone is on one */
+void OccPlayerLadderForward(OccEntry *o) {
+    OccLadder *ladder = &o->params.ladder;
+    s32 climbing = 0;
+    s32 i;
+
+    for (i = 0; i < 4; i++) {
+        FieldActor *c = PartyMemberGet(i);
+
+        if (c != 0 && c->mode == 2) {
+            climbing++;
         }
-        var_s0 += new_var;
     }
-    while (var_s0 < 4);
-    if (var_s1 == 0) {
-        ChrLadderStart(temp_s2, *((f32 *) (new_var3 + 0x18)));
-        if (1) {
-        }
+    if (climbing == 0) {
+        ChrLadderStart(ladder->end0, ladder->angle);
     }
 }
 
+/* sends characters somewhere (OCC_MOVE_*), at once, by speed or in a given time */
 void OccChrMoveForwardStart(OccEntry *o) {
-    OccChrMove *a = (OccChrMove *)o->params.raw;
+    OccChrMove *a = &o->params.chrMove;
     s32 fl;
     s32 i;
     f32 f;
-    s32 unused[4]; /* the original frame has room for it */
+    s32 unused[4]; /* matching quirk: the original frame has room for it */
 
     fl = 0;
-    if (o->flags & 0x100) {
+    if (o->flags & OCC_OPTION_1) {
         fl = 1;
     }
-    if (o->flags & 0x200) {
+    if (o->flags & OCC_OPTION_2) {
         fl |= 2;
     }
     if (a->speed > 0.0f) {
@@ -822,13 +763,13 @@ void OccChrMoveForwardStart(OccEntry *o) {
         o->timer = 0;
     }
     switch (a->target) {
-    case 0: {
+    case OCC_MOVE_TENANT: {
         TenantChr *c = ChrTenantGet(a->id);
         FieldActorModel *m;
         if (c == 0 || (m = c->model) == 0) {
             break;
         }
-        if (a->mode == 1) {
+        if (a->mode == OCC_MOVE_IN_TIME) {
             o->timer = a->time;
             if (a->time == 0) {
                 a->speed = 0.0f;
@@ -841,7 +782,7 @@ void OccChrMoveForwardStart(OccEntry *o) {
             }
         }
         if (a->speed > 0.0f) {
-            if (a->mode != 0) {
+            if (a->mode != OCC_MOVE_BY_SPEED) {
                 return;
             }
             FldObjMoveTo(c, a->pos, fl, a->speed);
@@ -851,16 +792,16 @@ void OccChrMoveForwardStart(OccEntry *o) {
         m->pos[0] = a->pos[0];
         m->pos[1] = a->pos[1];
         m->pos[2] = a->pos[2];
-        if (o->flags & 0x400) {
+        if (o->flags & OCC_OPTION_3) {
             c->dir = (s32)((double)a->yaw * 65536.0 / 360.0);
         }
         return;
     }
-    case 1:
-    case 5: {
+    case OCC_MOVE_MEMBER:
+    case OCC_MOVE_PLACE: {
         FieldActor *c;
         FieldActorModel *m;
-        if (a->target == 1) {
+        if (a->target == OCC_MOVE_MEMBER) {
             c = PartyGetMemberById(a->id);
         } else {
             c = PartyMemberGet(a->id);
@@ -868,7 +809,7 @@ void OccChrMoveForwardStart(OccEntry *o) {
         if (c == 0 || (m = c->model) == 0) {
             break;
         }
-        if (a->mode == 1) {
+        if (a->mode == OCC_MOVE_IN_TIME) {
             o->timer = a->time;
             if (a->time == 0) {
                 a->speed = 0.0f;
@@ -881,7 +822,7 @@ void OccChrMoveForwardStart(OccEntry *o) {
             }
         }
         if (a->speed > 0.0f) {
-            if (a->mode != 0) {
+            if (a->mode != OCC_MOVE_BY_SPEED) {
                 return;
             }
             FldObjMoveToDirect(c, a->pos, fl, a->speed);
@@ -891,15 +832,15 @@ void OccChrMoveForwardStart(OccEntry *o) {
         m->pos[0] = a->pos[0];
         m->pos[1] = a->pos[1];
         m->pos[2] = a->pos[2];
-        if (o->flags & 0x400) {
+        if (o->flags & OCC_OPTION_3) {
             c->direction = (s32)((double)a->yaw * 65536.0 / 360.0);
         }
-        if (o->flags & 0x800) {
-            c->onTarget = EvtAreaGet(a->area);
+        if (o->flags & OCC_OPTION_4) {
+            c->onTarget = (s32)EvtAreaGet(a->area);
         }
         return;
     }
-    case 2: {
+    case OCC_MOVE_FOLLOWERS: {
         FieldActor *lead = PartyMemberGet(0);
         for (i = 1; i < 4; i++) {
             FieldActor *q = PartyMemberGet(i);
@@ -912,7 +853,7 @@ void OccChrMoveForwardStart(OccEntry *o) {
                     to->pos[0] = from->pos[0];
                     to->pos[1] = from->pos[1];
                     to->pos[2] = from->pos[2];
-                    if (o->flags & 0x400) {
+                    if (o->flags & OCC_OPTION_3) {
                         q->direction = lead->direction;
                     }
                 }
@@ -920,14 +861,14 @@ void OccChrMoveForwardStart(OccEntry *o) {
         }
         return;
     }
-    case 3: {
+    case OCC_MOVE_GUEST_TO_PERCH: {
         FieldActor *c = PartyGetMemberById(9);
-        if (EvtFlagGetByType(1, 0xCE) == 0) {
+        if (EvtFlagGetByType(1, FLAG_GUEST_PERCHED) == 0) {
             if (a->speed > 0.0f) {
                 c->attr |= 0x40;
                 ChrObjSetFlagsOccOp(c->model, 0x1C00, 1);
                 ChrObjSetFlagsOccOp(c->model, 0x300, 0);
-                if (o->flags & 0x100) {
+                if (o->flags & OCC_OPTION_1) {
                     ChrObjSetMotionNumberOccOp(c->model, 4);
                     NO_TAIL_CALL();
                 } else {
@@ -936,21 +877,21 @@ void OccChrMoveForwardStart(OccEntry *o) {
                 }
             } else {
                 c->attr &= ~0x40;
-                EvtFlagSetByType(1, 0xCE, 1);
+                EvtFlagSetByType(1, FLAG_GUEST_PERCHED, 1);
                 NO_TAIL_CALL();
             }
             return;
         }
         break;
     }
-    case 4:
-        if (EvtFlagGetByType(1, 0xCE) != 0) {
-            EvtFlagSetByType(1, 0xCE, 0);
+    case OCC_MOVE_GUEST_ON_PERCH:
+        if (EvtFlagGetByType(1, FLAG_GUEST_PERCHED) != 0) {
+            EvtFlagSetByType(1, FLAG_GUEST_PERCHED, 0);
             o->timer = 0x5A;
             return;
         }
         break;
-    case 6: {
+    case OCC_MOVE_TENANT_TO_LEADER: {
         FieldActor *lead = PartyMemberGet(0);
         TenantChr *c = ChrTenantGet(a->id);
         if (c != 0) {
@@ -968,80 +909,81 @@ void OccChrMoveForwardStart(OccEntry *o) {
     o->timer = 0;
 }
 
+/* waits for them to arrive and turns them */
 void OccChrMoveForward(OccEntry *o) {
-    OccChrMove *a = (OccChrMove *)o->params.raw;
+    OccChrMove *a = &o->params.chrMove;
     s32 i;
     s32 n;
 
-    switch (((OccChrMove *)o->params.raw)->target) {
-    case 0: {
+    switch (o->params.chrMove.target) {
+    case OCC_MOVE_TENANT: {
         TenantChr *c = ChrTenantGet(a->id);
         switch (a->mode) {
-        case 0:
+        case OCC_MOVE_BY_SPEED:
             if (c->moves != 0) {
                 break;
             }
-            if (o->flags & 0x400) {
+            if (o->flags & OCC_OPTION_3) {
                 c->dir = (s32)((double)a->yaw * 65536.0 / 360.0);
             }
             return;
-        case 1:
+        case OCC_MOVE_IN_TIME:
             if (o->timer > 0) {
-                FldObjMoveVelocity(c, a->vel, (o->flags & 0x200) ? 2 : 0, 1.0f);
+                FldObjMoveVelocity(c, a->vel, (o->flags & OCC_OPTION_2) ? 2 : 0, 1.0f);
                 return;
             }
             c->model->pos[0] = a->pos[0];
             c->model->pos[1] = a->pos[1];
             c->model->pos[2] = a->pos[2];
-            if (o->flags & 0x400) {
+            if (o->flags & OCC_OPTION_3) {
                 c->dir = (s32)((double)a->yaw * 65536.0 / 360.0);
             }
             return;
         }
         break;
     }
-    case 1:
-    case 5: {
+    case OCC_MOVE_MEMBER:
+    case OCC_MOVE_PLACE: {
         FieldActor *c;
-        if (a->target == 1) {
+        if (a->target == OCC_MOVE_MEMBER) {
             c = PartyGetMemberById(a->id);
-        } else if (a->target == 5) {
+        } else if (a->target == OCC_MOVE_PLACE) {
             c = PartyMemberGet(a->id);
         } else {
             return;
         }
         switch (a->mode) {
-        case 0:
+        case OCC_MOVE_BY_SPEED:
             if (c->moves != 0) {
                 break;
             }
-            if (o->flags & 0x400) {
+            if (o->flags & OCC_OPTION_3) {
                 c->direction = (s32)((double)a->yaw * 65536.0 / 360.0);
             }
             return;
-        case 1:
+        case OCC_MOVE_IN_TIME:
             if (o->timer > 0) {
-                FldObjMoveVelocityDirect(c, a->vel, (o->flags & 0x200) ? 2 : 0, 1.0f);
+                FldObjMoveVelocityDirect(c, a->vel, (o->flags & OCC_OPTION_2) ? 2 : 0, 1.0f);
                 return;
             }
             c->model->pos[0] = a->pos[0];
             c->model->pos[1] = a->pos[1];
             c->model->pos[2] = a->pos[2];
-            if (o->flags & 0x400) {
+            if (o->flags & OCC_OPTION_3) {
                 c->direction = (s32)((double)a->yaw * 65536.0 / 360.0);
             }
             return;
         }
         break;
     }
-    case 2: {
+    case OCC_MOVE_FOLLOWERS: {
         FieldActor *lead = PartyMemberGet(0);
         n = 0;
         for (i = 0; i < 4; i++) {
             FieldActor *q = PartyMemberGet(i);
             if (q != 0) {
                 if (q->moves == 0) {
-                    if (o->flags & 0x400) {
+                    if (o->flags & OCC_OPTION_3) {
                         q->direction = lead->direction;
                     }
                 } else {
@@ -1054,7 +996,7 @@ void OccChrMoveForward(OccEntry *o) {
         }
         return;
     }
-    case 3: {
+    case OCC_MOVE_GUEST_TO_PERCH: {
         FieldActor *lead = PartyMemberGet(0);
         FieldActor *c = PartyGetMemberById(9);
         f32 v[3];
@@ -1069,7 +1011,7 @@ void OccChrMoveForward(OccEntry *o) {
         d = sqrtf(v[0] * v[0] + v[1] * v[1] + v[2] * v[2]);
         if (d < a->speed) {
             c->attr &= ~0x40;
-            EvtFlagSetByType(1, 0xCE, 1);
+            EvtFlagSetByType(1, FLAG_GUEST_PERCHED, 1);
             NO_TAIL_CALL();
             return;
         }
@@ -1080,7 +1022,7 @@ void OccChrMoveForward(OccEntry *o) {
         FldObjMoveVelocityDirect(c, v, 0, 1.0f);
         break;
     }
-    case 4:
+    case OCC_MOVE_GUEST_ON_PERCH:
         GuestPerchStep(0x59 - o->timer);
         NO_TAIL_CALL();
         return;

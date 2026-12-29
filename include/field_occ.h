@@ -183,13 +183,29 @@ typedef struct OccPartPair {
 #define OCC_PAIR_SCALE 2
 
 typedef struct OccTrap {
-    s16 damage;
-    s16 knock;
-    s16 dir;
-    s16 size;
-    f32 depth;
-    s16 mask;
+    s16 damage;         /* 1 to 3: 5, 10 or 15 percent of the maximum HP */
+    s16 knock;          /* 1 pushed back, 2 thrown; else stays */
+    s16 dir;            /* 0 away from where it faces, 1 to 8 by eighths */
+    s16 size;           /* of the throw */
+    f32 depth;          /* with OCC_OPTION_3 */
+    s16 mask;           /* who is inside */
 } OccTrap;
+
+/* hides an object while the camera looks from the given angles */
+typedef struct OccCamHide {
+    s16 id;
+    s16 part;
+    s16 last;
+    s16 area;           /* shown while the leader is in this area; < 0: none */
+    f32 pitch[2];       /* degrees, with OCC_OPTION_2 */
+    f32 yaw[2];         /* with OCC_OPTION_3 */
+    u8 pad18[4];
+    s16 shown;
+} OccCamHide;
+
+typedef struct OccPlaySe {
+    s16 se;
+} OccPlaySe;
 
 typedef struct OccCamScript {
     s16 mode;
@@ -231,16 +247,21 @@ typedef struct OccObjParam {
     u8 padA[2];
     f32 value;
     u16 time;
-    s16 slot;
-    s16 unk14;
+    s16 slot;           /* where the old radius is kept */
+    s16 on;             /* of types 1 and 2 */
     u8 pad16[2];
     f32 saved;
 } OccObjParam;
 
+/* OccChrFlag.op that is not one of a flag */
+#define OCC_CHR_OP_BATTLE 0
+#define OCC_CHR_OP_AI_MODE 1
+#define OCC_CHR_OP_RELOAD 12        /* a tenant's battle slots */
+
 typedef struct OccChrFlag {
-    s16 target;
+    s16 target;         /* 0 a tenant, 1 a party member */
     s16 id;
-    s16 op;
+    s16 op;             /* OCC_CHR_OP_*, else which flag */
     s16 clear;
     u16 aiMode;
 } OccChrFlag;
@@ -248,8 +269,21 @@ typedef struct OccChrFlag {
 typedef struct OccLadder {
     f32 end0[3];
     f32 end1[3];
-    f32 unk18;
+    f32 angle;
 } OccLadder;
+
+/* OccChrMove.target */
+#define OCC_MOVE_TENANT 0
+#define OCC_MOVE_MEMBER 1           /* by character */
+#define OCC_MOVE_FOLLOWERS 2        /* to the leader */
+#define OCC_MOVE_GUEST_TO_PERCH 3
+#define OCC_MOVE_GUEST_ON_PERCH 4
+#define OCC_MOVE_PLACE 5            /* a party member by place */
+#define OCC_MOVE_TENANT_TO_LEADER 6
+
+/* OccChrMove.mode */
+#define OCC_MOVE_BY_SPEED 0
+#define OCC_MOVE_IN_TIME 1
 
 typedef struct OccChrMove {
     s16 target;
@@ -594,6 +628,8 @@ typedef union OccParams {
     OccCamScript camScript;
     OccShake shake;
     OccSound sound;
+    OccPlaySe playSe;
+    OccCamHide camHide;
     OccObjParam objParam;
     OccChrFlag chrFlag;
     OccLadder ladder;
