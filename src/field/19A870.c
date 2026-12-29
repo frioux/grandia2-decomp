@@ -45,6 +45,7 @@ Party *func_001FCDD8();
 Effect *func_0020DDB8(u8 index);
 Object *func_0020D248(s32);
 s32 func_002075C0(s32, s32, s32);
+void PartyPickReset(void);
 void func_00207688(s32, s32);
 
 void PartyPickOpen(Screen *screen) {
@@ -92,4 +93,39 @@ void PartyPickOpen(Screen *screen) {
         }
     }
     func_00207688(0, 1);
+}
+
+static inline void ActorClearFlags(Actor *actor, s32 flags) {
+    actor->flags &= ~flags;
+}
+
+/* Shows the members again, without the flags PartyPickOpen gave them. */
+void PartyPickClose(Screen *screen) {
+    u32 i;
+    Party *party = func_001FCDD8();
+
+    for (i = 0; i < 4; i++) {
+        s32 who = screen->member[i];
+
+        screen->pose[i] = NULL;
+        if (who != 0xFF && screen->mode == 0) {
+            u8 *slot = D_00237128 + who;
+            Actor *actor = func_001D5238(party->member[*slot].index);
+
+            if (actor != NULL) {
+                Effect *effect;
+
+                ActorClearFlags(actor, 1);
+                ActorClearFlags(actor, 2);
+                ActorClearFlags(actor, 0x40);
+                actor->attr |= 1;
+                effect = func_0020DDB8(party->member[*slot].index);
+                if (effect != NULL) {
+                    effect->flags |= 8;
+                }
+            }
+        }
+    }
+    PartyPickReset();
+    func_00207688(1, 0);
 }

@@ -691,3 +691,5 @@ gDebugMemoryHeads = 0x0023DA50; // the column heads
 
 MenuDrawWheel = 0x001AD340; // the wheel of menu pages and the title of the chosen one
 gMenuWheelPages = 0x002425C8; // the page each place of the wheel stands for
+
+PartyPickClose = 0x0019A9F8; // undoes PartyPickOpen and resets the choice

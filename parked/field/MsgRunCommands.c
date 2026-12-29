@@ -276,7 +276,7 @@ void MsgPageEnd(void);
 void MsgTextClear(s32 arg);
 void MsgSkipPage(s32 arg);
 void PartyPickOpen(MsgShopArgs *args);
-void func_0019A9F8(MsgShopArgs *args);
+void PartyPickClose(MsgShopArgs *args);
 void SndSetBankVolume(u8 a, u8 b, u8 c);
 void SndSetLoop(u8 a, s32 b);
 void TextClear(s32 arg);
@@ -443,7 +443,7 @@ void MsgRunCommands(void) {
                     PartyPickOpen(&D_00237168);
                     return;
                 case 4:
-                    func_0019A9F8(&D_00237168);
+                    PartyPickClose(&D_00237168);
                     D_00236E24 += 4;
                     return;
                 case 5:
