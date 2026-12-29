@@ -1,55 +1,51 @@
-/* score 1408 - 7 instructions fewer than the disc, so the shape of the code differs */
 #include "common.h"
 
 typedef struct {
-    u8 pad0[0x10];
-    void *tex;
-} S21C0E8Part;
-
-typedef struct {
     u8 pad0[0xC];
-    S21C0E8Part unused;
-} S21C0E8Pad;
+    void *model;
+} ChrPart;
 
 typedef struct {
-    u8 pad0[0x1C];
-    void *unk1C;
-    u8 pad20[0x34];
+    u8 pad0[0x10];
+    ChrPart parts[4];
+    u8 pad50[4];
     s32 split;
-} S21C0E8Data;
+} ChrPartData;
 
 typedef struct {
     u8 pad0[8];
     s16 flags;
-    u8 pad0A[2];
+    u8 padA[2];
     void *model;
     u8 pad10[0x3C];
-    S21C0E8Data *data;
+    ChrPartData *data;
     u8 pad50[0x60];
     f32 time;
-} S21C0E8Actor;
+} ChrActor;
 
 extern u8 D_0023980B;
 extern u8 D_0023980C;
 extern s32 ChrTenantGetCount(void);
-extern S21C0E8Actor *ChrTenantGet(s32);
+extern ChrActor *ChrTenantGet(s32);
 extern void func_0021B808(void *, f32);
 
 void func_0021C0E8(void) {
-    s32 mask;
+    s16 mask;
     s32 count;
     s32 i;
     s32 j;
-    S21C0E8Actor *actor;
+    ChrActor *actor;
+    s16 flags;
 
     if (D_0023980C & 2) {
-        mask = (s8)D_0023980B >> 1;
+        mask = (s8) D_0023980B >> 1;
         if (mask != 0) {
             count = ChrTenantGetCount();
             for (i = 0; i < count; i++) {
                 actor = ChrTenantGet(i);
-                if ((actor->flags & 0x1000) && (actor->flags & 1) && (actor->flags & 8)) {
-                    if (*(u16 *)&actor->flags & 0x10) {
+                flags = actor->flags;
+                if ((flags & 0x1000) && (flags & 1) && (flags & 8)) {
+                    if (actor->flags & 0x10) {
                         if (!(mask & 2)) {
                             continue;
                         }
@@ -59,12 +55,12 @@ void func_0021C0E8(void) {
                         }
                     }
                     func_0021B808(actor->model, actor->time);
-                    if (actor->data != 0 && actor->data->split != 0) {
+                    if (actor->data != NULL && actor->data->split != 0) {
                         for (j = 1; j < 4; j++) {
-                            void *p = *(void **)((u8 *)actor->data + j * 16 + 0x1C);
+                            void *model = actor->data->parts[j].model;
 
-                            if (p != 0) {
-                                func_0021B808(p, actor->time);
+                            if (model != NULL) {
+                                func_0021B808(model, actor->time);
                             }
                         }
                     }

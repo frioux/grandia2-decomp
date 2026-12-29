@@ -1,33 +1,32 @@
-/* score 390 - register allocation around the part table (the code and offsets match) */
 #include "common.h"
 #include "slots.h"
 
-typedef struct  {
+typedef struct {
     u32 tag;
     void *data;
     s32 unk8;
 } S20BCE8Chunk;
-typedef struct  {
+typedef struct {
     s32 count;
     S20BCE8Chunk chunks[1];
 } S20BCE8File;
-typedef struct  {
+typedef struct {
     s32 id;
     void *model;
     void *unk8;
     void *unkC;
 } S20BCE8Part;
-typedef struct  {
+typedef struct {
     u8 pad0[0xC];
     S20BCE8Part *parts;
     void *unk10;
     s16 *motion;
     void *texture;
 } S20BCE8Object;
-typedef struct  {
+typedef struct {
     u8 pad0[0x1C];
 } S248584;
-typedef struct  {
+typedef struct {
     u8 pad0[0x48];
 } S239F20;
 extern S248584 D_00248584[];
@@ -52,18 +51,18 @@ S20BCE8Object *func_0020BCE8(s32 noTexture, s32 unused, s32 index) {
     S20BCE8Chunk *next;
     S20BCE8Object *object;
     S20BCE8Part *part;
-    S20BCE8Part *parts;
     void *texture;
     s32 handle;
     s32 i;
+    s32 count;
     file = FieldAfsOpenRetry(0x82, 2);
-    sectors = (*((s32 (**)(s32)) afsGetSectorsSlot))(file);
+    sectors = afsGetSectors(file);
     buffer = func_00208910(&D_00248584[index], sectors << 11);
     FieldAfsReadStart(file, sectors, buffer);
     while (FieldAfsGetState(file) != 3) {
     }
-    (*((void (**)(s32)) afsCloseSlot))(file);
-    file = 0;
+    afsClose(file);
+    count = 0;
     MdlPoolSelect(&D_00239F20[index]);
     FileChunkParse(buffer, sectors << 11, D_00248130);
     handle = 0;
@@ -96,10 +95,8 @@ S20BCE8Object *func_0020BCE8(s32 noTexture, s32 unused, s32 index) {
             chunk = next++;
         }
         if (chunk->tag == 0x4D444D4E) {
-            parts = object->parts;
-            part = parts;
-            part += file;
-            part->id = file + 1;
+            part = &object->parts[count];
+            part->id = count + 1;
             part->model = chunk->data;
             chunk = next++;
             if (chunk->tag == 0x4D53534E) {
@@ -111,20 +108,20 @@ S20BCE8Object *func_0020BCE8(s32 noTexture, s32 unused, s32 index) {
                 chunk = next++;
             }
             part++;
-            file++;
+            count++;
             part->id = 0;
             part->model = 0;
             part->unk8 = 0;
         }
     }
-    parts = object->parts;
-    for (i = file; i < 16; i++) {
-        parts[i].id = 0xFF;
-        parts[i].model = 0;
-        parts[i].unk8 = 0;
-        parts[i].unkC = 0;
+    for (i = count; i < 16; i++) {
+        part = &object->parts[i];
+        part->id = 0xFF;
+        part->model = 0;
+        part->unk8 = 0;
+        part->unkC = 0;
     }
-    part = parts + 16;
+    part = &object->parts[16];
     part->id = 0;
     part->model = 0;
     part->unk8 = 0;
