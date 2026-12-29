@@ -840,7 +840,7 @@
 #define njSetTextureInfo (*(void (**)(void *, s32, s32, s32, s32))njSetTextureInfoSlot)
 #define func_0025D260Slot 0x100A1C
 #define njSetTextureNameSlot 0x100A20
-#define njSetTextureName (*(void (**)(Entry *, void *, s32, s32))njSetTextureNameSlot)
+#define njSetTextureName (*(void (**)(void *, void *, s32, s32))njSetTextureNameSlot)
 #define njSetTextureNumSlot 0x100A24
 #define njSetTextureNum (*(s32 (**)(s32))njSetTextureNumSlot)
 #define njSetTextureNumGSlot 0x100A28
