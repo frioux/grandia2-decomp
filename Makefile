@@ -94,7 +94,8 @@ $(BUILD)/assets/tail.o: assets/tail.bin
 $(BUILD)/%.elf: linker_scripts/%.ld tools/c_syms.py
 	python3 tools/c_syms.py $(BUILD)/$*.syms.ld $(BUILD)/src/$* $(BUILD)/asm/$*
 	$(LD) $(LDFLAGS) -Map $(@:.elf=.map) -o $@ -T $< -T $(BUILD)/$*.syms.ld \
-		-T linker_scripts/$*.undefined_syms.txt -T linker_scripts/$*.undefined_funcs.txt
+		-T linker_scripts/$*.undefined_syms.txt -T linker_scripts/$*.undefined_funcs.txt \
+		|| { python3 tools/check.py --pieces $*; exit 1; }
 
 # the flat images: main is the ELF's loadable segment
 $(BUILD)/main.rom: $(BUILD)/main.elf
