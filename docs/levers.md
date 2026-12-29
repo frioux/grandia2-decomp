@@ -292,11 +292,15 @@ of these more often than anything near the first difference:
 | a block of the disc is behind the code that follows it | macro style, `do { ... break; ... } while (0)`: a block that ends in `break` is moved out behind the next barrier (`DebugMapJumpPage`) |
 | extra `nop`s before a label, in a draft of m2c or the permuter | a leftover `do { } while (0)`. Take them all out before anything else |
 | ours joins a test with the one that set the flag | a statement between: `more = ++i < total; bits <<= 1; if (!more) { break; }` |
+| a loop's fields through two pointers in odd pairs (x and w at -12 and 0 of one, y and z at 0 and 4 of the other) | a walk with a step for each field, `*q++ = x; *q++ = y; *q++ = z; *q++ = w;`. Indexing in any spelling, and one `v->` with one `v++`, give a single pointer (`DebugSoundEmittersDraw`, 3320 to 45 with a walk in each loop) |
+| `nop`s missing before a branch back over a short distance, nothing else | `#pragma oldas`: the 1999 assembler pads it (`DebugObjectPage`, 445 to 0). Try it before looking for a loop |
 | `nor; andi 1; andi 0xFE; or` | a toggle of one bit of an `s8`: `x = (x & ~1) \| (~x & 1);` |
 | `lui; ori` of a mask where ours has `addiu -3` | the global is `u32`, not `s32` |
 
 `%hi` hoisted by gcse to every way into a test, where the disc has it at the
-test: gcse does this when any path to the test has a loop in it.
+test: gcse does this when any path to the test has a loop in it. loop.c leaves
+every loop alone that contains a `switch` with a table, so nothing is hoisted
+out of an interpreter's main loop by it.
 
 A parked draft can also be wrong in what it does: an argument left out
 (`&at` in `SePlay`), a count or an index off by one, rows of a table paired
