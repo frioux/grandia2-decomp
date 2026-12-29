@@ -5,6 +5,7 @@
 
 #include "common.h"
 #include "btl_actor.h"
+#include "btl_options.h"
 #include "btl_panel.h"
 
 typedef struct {
@@ -101,19 +102,10 @@ typedef struct {
     ListSpell spells[18];
 } EggSpells;
 
-/* btlOptions, as far as the window reads it */
-typedef struct {
-    u8 unk0[0x24];
-    s8 counts[0x400];       /* +0x24: how many of each item are held */
-    u8 unk424[8];
-    u8 points[2];           /* +0x42C */
-} PartyStock;
-
 extern ListItem *gItems;
 extern PartyMove *gPartyMoves;
 extern SkillSet *btlChrSkills;
 extern EggSpells *btlEggSpells;
-extern PartyStock btlOptions;
 
 extern ListWindow *btlUnitInfo;
 extern ListMemory btlSelectMenuMemory;

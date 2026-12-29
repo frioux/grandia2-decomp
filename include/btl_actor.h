@@ -90,7 +90,7 @@ typedef struct Actor {
     u8 unk178[0x48];
     s32 status;             /* +0x1C0 */
     u8 unk1C4[0x24];
-    s32 aiOnly;             /* +0x1E8: takes no orders from the player */
+    s32 tactics;            /* +0x1E8: how it fights on its own; 0: takes orders */
     u8 unk1EC[0x14];
     s32 patience;           /* +0x200 */
     u8 unk204[4];

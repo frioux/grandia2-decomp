@@ -1,5 +1,6 @@
 /* The choice of a target: loading its marks, opening and closing the menu, the list of targets (include/btl_cmd_menu.h). */
 #include "common.h"
+#include "btl_options.h"
 #include "btl_cmd_menu.h"
 #include "slots.h"
 
@@ -8,11 +9,6 @@ typedef struct {
     u8 unk0[0xA9];
     s8 escape;
 } EnemyEscape;
-
-typedef struct {
-    u8 unk0[0x23];
-    u8 options;
-} Flags;
 
 extern Actor btlUnits[];
 extern s32 btlUnitMask;
@@ -26,7 +22,6 @@ extern u32 *btlTargetEnemyModel;
 extern void *btlTargetEnemyTextures;
 extern u32 *D_001703B8;
 extern Actor btlEnemyUnits[];
-extern Flags btlOptions;
 extern s32 btlEnemyRemapped;
 extern CmdMenu *BattleAlloc(s32);
 extern void BtlCaptionShow(Actor *, s32);
@@ -133,8 +128,8 @@ void BtlCmdMenuOpen(Actor *actor) {
         IpGaugeSetActor(actor->index);
         btlTargetMenu->view = 2;
         SePlay(0x10, 0);
-        if (btlOptions.options & 0xF) {
-            btlOptions.options &= 0xEF;
+        if (btlOptions.tactics & 0xF) {
+            btlOptions.tactics &= 0xEF;
         }
         BtlCamViewInput();
     }

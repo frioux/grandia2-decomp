@@ -1,5 +1,6 @@
 /* The command menu's input and per-frame update, and the camera that shows a move's goal. */
 #include "common.h"
+#include "btl_options.h"
 #include "ninja.h"
 #include "btl_cmd_menu.h"
 #include "slots.h"
@@ -35,11 +36,6 @@ typedef struct {
     s32 released;
 } Pad;
 
-typedef struct {
-    u8 unk0[0x23];
-    s8 options;
-} Flags;
-
 extern Pad btlPads;
 extern u32 btlPadPressed;
 extern Stat *btlChrParams;
@@ -65,7 +61,6 @@ extern s32 btlActingUnit;
 extern Actor btlUnits[];
 extern NJS_OBJECT *btlTargetAllyModel;
 extern NJS_OBJECT *btlTargetEnemyModel;
-extern Flags btlOptions;
 extern void BtlCamViewInput(void);
 extern void BtlCmdMenuPointCamCb(void);
 extern void CameraStart(s32, s32, s32, void (*)(void));
@@ -359,7 +354,7 @@ void BtlCmdMenuInput(void) {
             BtlTargetMenuSetState(0x10);
             break;
         case 1:
-            if ((btlOptionFlags & 0xF) || btlTargetMenu->actor->aiOnly != 0) {
+            if ((btlOptionFlags & 0xF) || btlTargetMenu->actor->tactics != 0) {
                 AiPartyChooseCommand(btlTargetMenu->actor);
                 BtlTargetMenuSetState(0);
             } else {
@@ -500,25 +495,25 @@ void BtlCmdMenuUpdate(void) {
             return;
         }
         if (btlPads.held & 0x200) {
-            if (btlOptions.options == 0x11) {
-                btlOptions.options &= 0xEF;
+            if (btlOptions.tactics == 0x11) {
+                btlOptions.tactics &= 0xEF;
                 BtlCamViewInput();
             } else {
-                btlOptions.options = 0x11;
+                btlOptions.tactics = 0x11;
             }
         }
-        if (btlOptions.options & 0x10) {
+        if (btlOptions.tactics & 0x10) {
             Actor *actor = btlUnits;
 
             if (btlPads.held & 2) {
-                btlOptions.options &= 0xEF;
+                btlOptions.tactics &= 0xEF;
             }
             for (i = 0; i < 4; i++, actor++) {
-                if (actor->life >= 0x40 && actor->aiOnly == 0) {
+                if (actor->life >= 0x40 && actor->tactics == 0) {
                     break;
                 }
             }
-            if (i < 4 && !(btlOptions.options & 0xF)) {
+            if (i < 4 && !(btlOptions.tactics & 0xF)) {
                 return;
             }
             BtlCamViewInput();
