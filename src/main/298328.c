@@ -20,7 +20,7 @@ extern s32 _sceMcCmdNo;
 extern sceSifClientData _sceMcClient;
 extern McName _sceMcCmdName;
 extern McRecv _sceMcRecvBuf;
-extern McDir D_01147B80;
+extern McDir _sceMcFileInfoBuf;
 char *strncpy(char *, const char *, u32);
 s32 sceSifCallRpc(sceSifClientData *, s32, s32, void *, s32, void *, s32, void *, void *);
 void FlushCache(s32);
@@ -39,9 +39,9 @@ s32 sceMcRename(s32 port, s32 slot, const char *name, const char *newname) {
     _sceMcCmdName.flags = 0x10;
     strncpy(_sceMcCmdName.name, name, 0x3FF);
     _sceMcCmdName.name[0x3FF] = 0;
-    strncpy(D_01147B80.name, newname, 0x20);
-    D_01147B80.name[0x1F] = 0;
-    _sceMcCmdName.table = &D_01147B80;
+    strncpy(_sceMcFileInfoBuf.name, newname, 0x20);
+    _sceMcFileInfoBuf.name[0x1F] = 0;
+    _sceMcCmdName.table = &_sceMcFileInfoBuf;
     FlushCache(0);
     ret = sceSifCallRpc(&_sceMcClient, 0xE, 1, &_sceMcCmdName, 0x414, &_sceMcRecvBuf, 4, NULL, NULL);
     if (ret == 0) {

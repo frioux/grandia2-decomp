@@ -13,13 +13,13 @@ typedef struct {
     f32 unk8;
 } S21DD88_arg1;
 
-void func_0021DD88(S21DD88_arg0 *arg0, S21DD88_arg1 *arg1) {
+void ObjScaleByPartTex(S21DD88_arg0 *arg0, S21DD88_arg1 *arg1) {
     arg0->unk20 = (f32) (arg0->unk20 * arg1->unk0);
     arg0->unk24 = (f32) (arg0->unk24 * arg1->unk4);
     arg0->unk28 = (f32) (arg0->unk28 * arg1->unk8);
 }
 
-void func_0021DDC0(S21DD88_arg0 *arg0, f32 fparg0, f32 fparg1, f32 fparg2) {
+void ObjScaleByXYZPartTex(S21DD88_arg0 *arg0, f32 fparg0, f32 fparg1, f32 fparg2) {
     arg0->unk20 = (f32) (arg0->unk20 * fparg0);
     arg0->unk24 = (f32) (arg0->unk24 * fparg1);
     arg0->unk28 = (f32) (arg0->unk28 * fparg2);

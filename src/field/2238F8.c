@@ -1,7 +1,7 @@
 #include "common.h"
 
-extern s32 D_0023B184;
-extern s32 D_0023B188;
+extern s32 gFldRainDrops;
+extern s32 gFldRainDropFlags;
 
 typedef struct {
     f32 unk0;
@@ -19,8 +19,8 @@ typedef struct {
 void FldRainDropKill(s32 arg0) {
     S2238F8_temp_v0 *temp_v0;
     S2238F8_temp_v1 *temp_v1;
-    *((u8 *) ((arg0 * 8) + D_0023B188)) = 0;
-    temp_v0 = D_0023B184 + (arg0 * 0x18);
+    *((u8 *) ((arg0 * 8) + gFldRainDropFlags)) = 0;
+    temp_v0 = gFldRainDrops + (arg0 * 0x18);
     temp_v0->unkC = -8000.0f;
     temp_v1 = (u8 *) temp_v0 + 0xC;
     temp_v1->unk8 = -8000.0f;
@@ -53,14 +53,14 @@ typedef struct {
     f32 z;
 } Vec223958;
 
-extern S23B18C *D_0023B18C;
+extern S23B18C *gFldRainSplashes;
 extern f32 D_0023B1AC;
 extern S223830Cam *CamGet(void);
 extern f32 OccRandSpread(f32);
 extern s32 func_00224278(Vec223958 *, f32 *);
 
 void FldRainSplashSpawn(s32 i) {
-    S23B18C *e = &D_0023B18C[i];
+    S23B18C *e = &gFldRainSplashes[i];
     S223830Cam *cam;
     Vec223958 pos;
     f32 ground[4];

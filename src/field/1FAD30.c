@@ -19,7 +19,7 @@ void LightOffState(FieldLight *light) {
     light->flags &= ~1;
 }
 
-void func_001FAD70(void) {
+void FieldBattleParamsAlloc(void) {
     D_0023A238 = 0;
     gBattleParams = FieldStaticAlloc32(0x228);
 }

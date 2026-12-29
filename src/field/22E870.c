@@ -11,7 +11,7 @@ typedef struct {
     f32 unk50;
 } S22E870_arg0;
 
-void func_0022E870(S22E870_arg0 *arg0, f32 fparg0, f32 fparg1, f32 fparg2) {
+void ObjMoveToXYZMiniGameDraw(S22E870_arg0 *arg0, f32 fparg0, f32 fparg1, f32 fparg2) {
     f32 temp_f1;
     f32 new_var; /* matching quirk */
     f32 temp_f2;

@@ -13,7 +13,7 @@ typedef struct {
     s32 unk8;
 } S21E220_arg1;
 
-void func_0021E220(S21E220_arg0 *arg0, S21E220_arg1 *arg1) {
+void ChrObjGetAnglePartTex(S21E220_arg0 *arg0, S21E220_arg1 *arg1) {
     arg1->unk0 = arg0->unk18;
     arg1->unk4 = arg0->unk1C;
     arg1->unk8 = arg0->unk20;
@@ -32,13 +32,13 @@ typedef struct {
     f32 unk8;
 } S21E240_arg1;
 
-void func_0021E240(S21E240_arg0 *arg0, S21E240_arg1 *arg1) {
+void ChrObjGetScalePartTex(S21E240_arg0 *arg0, S21E240_arg1 *arg1) {
     arg1->unk0 = arg0->unk24;
     arg1->unk4 = arg0->unk28;
     arg1->unk8 = arg0->unk2C;
 }
 
-void func_0021E260(S21E240_arg0 *arg0, f32 *arg1, f32 *arg2, f32 *arg3) {
+void ChrObjGetScaleXYZPartTex(S21E240_arg0 *arg0, f32 *arg1, f32 *arg2, f32 *arg3) {
     *arg1 = arg0->unk24;
     *arg2 = arg0->unk28;
     *arg3 = arg0->unk2C;
@@ -51,13 +51,13 @@ typedef struct {
     f32 unk14;
 } S21E280_arg0;
 
-void func_0021E280(S21E280_arg0 *arg0, S21E240_arg1 *arg1) {
+void ChrObjTranslatePartTex(S21E280_arg0 *arg0, S21E240_arg1 *arg1) {
     arg0->unkC = (f32) (arg0->unkC + arg1->unk0);
     arg0->unk10 = (f32) (arg0->unk10 + arg1->unk4);
     arg0->unk14 = (f32) (arg0->unk14 + arg1->unk8);
 }
 
-void func_0021E2B8(S21E280_arg0 *arg0, f32 fparg0, f32 fparg1, f32 fparg2) {
+void ChrObjTranslateXYZPartTex(S21E280_arg0 *arg0, f32 fparg0, f32 fparg1, f32 fparg2) {
     arg0->unkC = (f32) (arg0->unkC + fparg0);
     arg0->unk10 = (f32) (arg0->unk10 + fparg1);
     arg0->unk14 = (f32) (arg0->unk14 + fparg2);

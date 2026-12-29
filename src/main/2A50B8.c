@@ -1,7 +1,7 @@
 /* Sony PS2 SDK library code: see THIRD_PARTY.md. */
 #include "common.h"
 
-extern u8 *D_003FA72C;
+extern u8 *_sbrkBreak;
 
 u8 *EndOfHeap(void);
 s32 *__errno(void);
@@ -19,7 +19,7 @@ void *sbrk(s32 increment) {
             __asm__ volatile("mfc0 %0, $12" : "=r"(status));
         } while (status & 0x10000);
     }
-    new = D_003FA72C + increment;
+    new = _sbrkBreak + increment;
     if (EndOfHeap() < new) {
         *__errno() = 12;
         if (enabled) {
@@ -27,8 +27,8 @@ void *sbrk(s32 increment) {
         }
         return (void *) -1;
     }
-    old = D_003FA72C;
-    D_003FA72C = new;
+    old = _sbrkBreak;
+    _sbrkBreak = new;
     if (enabled) {
         __asm__ volatile("ei");
     }

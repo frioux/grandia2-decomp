@@ -56,7 +56,7 @@ extern void MtxTransformFull(f32 *v, f32 *out);
 extern void func_001CA488(u8 *pos, f32 *v);
 extern void func_00216848(Model1CBF68 *model, s32 arg1, s32 frame, s32 *out, f32 time);
 extern void MdlPoolSelect(u8 *arg0);
-extern s32 func_00209700(void);
+extern s32 MdlPoolResetData(void);
 extern s32 func_00234278(s32 data);
 
 void PartyDrawPass(Args1CBF68 *args) {
@@ -155,7 +155,7 @@ void PartyDrawPass(Args1CBF68 *args) {
     if (o->flags & 1) {
         if (o->model->handle == 0) {
             MdlPoolSelect(D_0023A118);
-            func_00209700();
+            MdlPoolResetData();
             work = o->model->work;
             work->loaded = func_00234278(work->data);
             o->model->handle = work->loaded;

@@ -48,15 +48,15 @@ void MsgFrameUpdate(void);
 void MsgFrameDraw(void);
 
 extern void *FieldHeapAlloc(s32);
-extern void *D_00239890;
+extern void *gFieldTexList;
 
 void TexSystemInit(s32 arg0) {
     void *new_var3; /* matching quirk */
     void (*new_var2)(void *, s32); /* matching quirk */
     void (*new_var)(s32, s32); /* matching quirk */
-    D_00239890 = (new_var3 = FieldHeapAlloc(0x8800));
+    gFieldTexList = (new_var3 = FieldHeapAlloc(0x8800));
     new_var2 = *((void (**)(void *, s32)) njInitTextureSlot);
-    new_var2(D_00239890, 0x200);
+    new_var2(gFieldTexList, 0x200);
     new_var = *((void (**)(s32, s32)) njInitTextureBufferSlot);
     new_var(arg0, 0x1000);
 }

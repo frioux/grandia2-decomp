@@ -46,7 +46,7 @@ extern PageData gMenuState;
 extern void *D_00236E38;
 extern void *gMenuEntryLists;
 extern void *gMovingWindows;
-extern void *D_002395B8;
+extern void *gSaveFileBuffer;
 extern void *D_002395BC;
 extern void *D_002395C0;
 extern u16 gMenuPage;
@@ -120,7 +120,7 @@ s32 MenuOpenStep(void) {
 
                 D_0023A390 = p;
                 p += 0x568;
-                D_002395B8 = p;
+                gSaveFileBuffer = p;
                 p += 0x2404;
                 D_002395BC = p;
                 p += 0xE88;

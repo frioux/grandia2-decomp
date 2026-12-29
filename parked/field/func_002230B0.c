@@ -2,12 +2,12 @@
 #include "common.h"
 #include "slots.h"
 
-extern s32 D_0023B188;
-extern s32 D_0023B18C;
+extern s32 gFldRainDropFlags;
+extern s32 gFldRainSplashes;
 extern s32 D_249738;
 extern s32 D_0023B198;
 extern s32 D_0023B19C;
-extern s32 D_0023B1A0;
+extern s32 gFldRainDropCount;
 extern s32 D_0023B1C8;
 extern s32 D_0023B1D4;
 extern s32 D_0023B1D8;
@@ -88,33 +88,33 @@ void func_002230B0(void) {
     u8 *temp_v0;
     u8 *temp_v0_5;
     u8 *temp_v0_6;
-    if ((D_0023B1A0 > 0) && ((temp_s3 = D_0023B1E0 * 0x10101, temp_s0 = D_0023B1E4 * 0x10101, temp_v0 = FieldHeapAlloc(D_0023B1A0 * 8), temp_v0 != 0))) {
+    if ((gFldRainDropCount > 0) && ((temp_s3 = D_0023B1E0 * 0x10101, temp_s0 = D_0023B1E4 * 0x10101, temp_v0 = FieldHeapAlloc(gFldRainDropCount * 8), temp_v0 != 0))) {
         var_s1 = 0;
-        if (D_0023B1A0 > 0) {
+        if (gFldRainDropCount > 0) {
             var_s7 = (s32 *) 0x240000;
             do {
                 temp_a0 = var_s1 * 8;
-                temp_f1 = *((f32 *) (((u8 *) (temp_a0 + D_0023B188)) + 4));
+                temp_f1 = *((f32 *) (((u8 *) (temp_a0 + gFldRainDropFlags)) + 4));
                 temp_a0_2 = temp_v0;
                 temp_a0_2 += temp_a0;
                 var_s1 += 1;
                 *((s32 *) (((u8 *) temp_a0_2) + 4)) = (s32) (temp_s0 + (((s32) (((f32) D_0023B1DC) * temp_f1)) << 0x18));
                 *((s32 *) (((u8 *) temp_a0_2) + 0)) = (s32) (temp_s3 + (((s32) (((f32) D_0023B1D8) * temp_f1)) << 0x18));
             }
-            while (var_s1 < D_0023B1A0);
+            while (var_s1 < gFldRainDropCount);
         } else {
             var_s7 = &D_0023B1F0;
         }
         if (D_0023B1D4 == 0) {
             (*((s32 (**)()) njColorBlendingModeSlot))(0, 8);
             (*((s32 (**)()) njColorBlendingModeSlot))(1, 6);
-            (*((s32 (**)()) njDrawLine3DSlot))(sp, D_0023B1A0, 0x40);
+            (*((s32 (**)()) njDrawLine3DSlot))(sp, gFldRainDropCount, 0x40);
             if (D_0023B1F4 == 1) {
                 FldRainDraw();
             }
         } else {
             (*((s32 (**)()) njColorBlendingModeSlot))(1, 0xA);
-            (*((s32 (**)()) njDrawLine3DSlot))(sp, D_0023B1A0, 0x40);
+            (*((s32 (**)()) njDrawLine3DSlot))(sp, gFldRainDropCount, 0x40);
             if (D_0023B1F4 == 1) {
                 FldRainDraw();
             }
@@ -132,7 +132,7 @@ void func_002230B0(void) {
             var_s1_2 = 0;
             (*((s32 (**)()) njDrawTexture3DExStartSlot))(1);
             if (D_0023B1C8 > 0) {
-                temp_v0_2 = D_0023B18C;
+                temp_v0_2 = gFldRainSplashes;
                 do {
                     temp_s0_2 = temp_v0_2 + (var_s1_2 * 0x10);
                     temp_v0_3 = D_0023B1C8;

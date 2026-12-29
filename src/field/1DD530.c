@@ -33,8 +33,8 @@ extern u8 *gFieldWorkBuffer;
 void VecCopyColl(VuVec4 *, VuVec4 *);
 void VecScale3Coll(VuVec4 *, f32);
 void VecAddColl(VuVec4 *, VuVec4 *, VuVec4 *);
-s32 func_001DCD40(VuVec4 *, f32);
-s32 func_001DC7C0(VuVec4 *, f32);
+s32 MapWallSlide(VuVec4 *, f32);
+s32 MapCollCellAt(VuVec4 *, f32);
 s32 MapPolyHitTest(VuVec4 *, VuVec4 *, f32, Entry *);
 f32 MapPolyHeightAt(VuVec4 *, Entry *);
 
@@ -76,9 +76,9 @@ f32 MapPolyGroundHeight(VuVec4 *pos) {
     mapBorderHitList = (NearList *)(gFieldWorkBuffer + 0x14000);
     D_00238EF0 = (Line *)(gFieldWorkBuffer + 0x24000);
     mapBorderHitList->count = 0;
-    func_001DCD40(&half, r);
+    MapWallSlide(&half, r);
     gMapPolyList->count = 0;
-    func_001DC7C0(&half, r);
+    MapCollCellAt(&half, r);
     n = gMapPolyList->count;
     for (i = 0; i < n; i++) {
         Entry *t = &gMapPolyList->items[i];

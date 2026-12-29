@@ -43,8 +43,8 @@ void func_00204C08(s32 page);
 void McUpdate(s32 page, s32 row);
 void func_00205468(s32 value);
 void SaveSlotRead(s32 page, s32 row);
-void func_00206568(s32 page, s32 row);
-void func_002065E8(void);
+void SaveFileRead(s32 page, s32 row);
+void SaveFileAnalyze(void);
 s32 PartyAddMember(s32 id);
 s32 FieldPartyRemove(s32 id);
 
@@ -162,10 +162,10 @@ void MenuCardListInput(void) {
                         for (i = 0; i < gMenuMemberCount; i++) {
                             FieldPartyRemove(gMenuMembers[i]);
                         }
-                        func_00206568(page, row);
+                        SaveFileRead(page, row);
                         while (mcStat(page) != 0) {
                         }
-                        func_002065E8();
+                        SaveFileAnalyze();
                         func_00205468(D_0023A38C);
                         D_00237298 = 1;
                         func_00204C08(page);

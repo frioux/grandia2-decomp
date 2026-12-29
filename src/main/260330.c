@@ -7,7 +7,7 @@ s32 vblankCount(void) {
 
 extern s32 vifSendingIndex;
 extern s32 vifLastSentIndex;
-extern s32 D_002E70C4;
+extern s32 vifDmaTimerCount;
 extern s32 vifBufferState[];
 
 /* Interrupts off, retried until the CPU's status register agrees. */
@@ -27,7 +27,7 @@ s32 vifDmaHandler(void) {
     disable();
     slot = vifSendingIndex;
     if (slot != -1) {
-        D_002E70C4 = *(volatile s32 *)0x10000800;
+        vifDmaTimerCount = *(volatile s32 *)0x10000800;
         vifBufferState[slot] = 4;
         vifLastSentIndex = slot;
         vifSendingIndex = -1;

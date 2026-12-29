@@ -1,9 +1,9 @@
 #include "common.h"
 
-extern volatile s32 D_002E70C8;
+extern volatile s32 gsSwapBothFields;
 
 void func_0025FB98(void) {
-    D_002E70C8 = 0x1C;
+    gsSwapBothFields = 0x1C;
 }
 
 extern void func_0025FCF8(void);
@@ -18,7 +18,7 @@ extern s32 EnableIntc(s32);
 extern void WakeupThread(s32);
 extern void printf(const char *, ...);
 extern volatile s32 gsVblankSinceSwap;
-extern s32 D_002E70C0;
+extern s32 gsSwapTimerCount;
 extern s32 gsFrameCount;
 extern s32 gsSwapThreadId;
 extern char D_003FD5E0[];
@@ -33,7 +33,7 @@ void gsSwapBuffers(void) {
     vifCloseDmaTag();
     vifPacketEnd();
     EnableIntc(2);
-    D_002E70C0 = *((volatile s32 *) 0x10000000);
+    gsSwapTimerCount = *((volatile s32 *) 0x10000000);
     while (gsVblankSinceSwap == 0) {
         for (i = 0; i < 10; i++) {
             if (gsVblankSinceSwap != 0) {

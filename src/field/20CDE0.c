@@ -55,7 +55,7 @@ extern s32 D_00248724;
 extern s32 D_00248728;
 extern void MdlPoolSelect(Area *);
 extern s32 func_0020BB40(s32);
-extern void func_0020CBE0(void);
+extern void FieldPartyModelsRelease(void);
 extern s32 PartyAddMember(s32);
 extern void FieldPartyRemove(s32);
 extern Slot *PartyGetMemberById(s32);
@@ -81,7 +81,7 @@ s32 PartySwapMember(s32 from, s32 to) {
         y = model->y;
         z = model->z;
         FieldPartyRemove(from);
-        func_0020CBE0();
+        FieldPartyModelsRelease();
         PartyAddMember(to);
         TexChunksLoadFree(D_00248724, D_00248728);
         slot = PartyGetMemberById(to);

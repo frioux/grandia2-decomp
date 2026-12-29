@@ -4070,3 +4070,418 @@ field func_001F7710 FldObjMoveCmdAppendDirect appends to the list at 0x2C withou
 field func_001F78D0 FldObjMoveToDirect move command, by the kind and type it sets
 field func_001F7988 FldObjMoveVelocityDirect move command, by the kind and type it sets
 field OccFogForward OccFogFadeForward its slot in the OCC kind tables, which follow the donor tree's kind order
+field FogGet ScreenFadeGetRecord correction, the records at B270 and B280 are screen colour overlays with a level, not fog
+field func_00221DB0 ScreenDimGet returns the record the idle timer fades up
+field func_00221EC8 ScreenSaverUpdate counts idle frames and raises the dim level after 9000
+field func_001F3AE8 FldTreasureAlloc allocates the list FldTreasurePlace fills
+field func_001F3B18 FldTreasureClear zeroes its count
+field func_001F3B50 FldTreasureSetCount stores its count
+field func_001F3B60 FldTreasureFindById entry by id
+field func_001F3BD0 FldTreasureGet entry by index
+field D_002471A8 gFldTreasureList the list
+field func_001FA328 FieldSoftResetRequested checked before every FieldSoftReset call, always 0 in this build
+field func_001F8C88 FieldGdFsLoadDirRetry retries gdFsLoadDir until it succeeds
+field D_0023AE64 gCamScrPc pointer to the next camera script word
+field func_002094E0 MdlPoolLayout carves the pool's tables out of a block by its counts
+field func_00209700 MdlPoolResetData rewinds one cursor of the current pool
+field func_00209718 MdlPoolReset rewinds the current pool and zeroes its counts
+field func_0020B758 FieldPartyShownAlloc first unused party model slot
+field func_0021B7B8 ShadowUpdateAngles derives the shadow angles from point light 1
+field func_0020CBE0 FieldPartyModelsRelease releases the textures of models not kept
+field func_00231718 DbgDrawTwoDigits draws tens and ones of a value
+field func_00231788 DbgDrawDigit draws one digit quad from a font sheet
+field func_001FB0E8 FieldBattleStart sets the battle state and fills the parameters for an encounter
+field func_001DC7C0 MapCollCellAt returns the grid cell of a position, rejecting beyond 9000
+field func_001DCD40 MapWallSlide walks the walls and resolves each by type against a radius
+field func_0020A828 ObjSetAngleRoster per-file accessor, same body as the named copies
+field func_0020F5D0 ObjSetAngleCam per-file accessor, same body as the named copies
+field func_002158C8 ObjSetAngleDraw per-file accessor, same body as the named copies
+field func_0021D868 ObjSetAnglePartTex per-file accessor, same body as the named copies
+field func_00226BF0 ObjSetAngleGuest per-file accessor, same body as the named copies
+field func_0022B178 ObjSetAngleMiniGame per-file accessor, same body as the named copies
+field func_0022EA50 ObjSetAngleMiniGameDraw per-file accessor, same body as the named copies
+field func_0020A848 ObjSetScaleRoster per-file accessor, same body as the named copies
+field func_0020F5F0 ObjSetScaleCam per-file accessor, same body as the named copies
+field func_002158E8 ObjSetScaleDraw per-file accessor, same body as the named copies
+field func_0021D888 ObjSetScalePartTex per-file accessor, same body as the named copies
+field func_00226C10 ObjSetScaleGuest per-file accessor, same body as the named copies
+field func_0022B198 ObjSetScaleMiniGame per-file accessor, same body as the named copies
+field func_0022EA70 ObjSetScaleMiniGameDraw per-file accessor, same body as the named copies
+field func_0020A868 ObjSetScaleXYZRoster per-file accessor, same body as the named copies
+field func_0020F610 ObjSetScaleXYZCam per-file accessor, same body as the named copies
+field func_00215908 ObjSetScaleXYZDraw per-file accessor, same body as the named copies
+field func_0021D8A8 ObjSetScaleXYZPartTex per-file accessor, same body as the named copies
+field func_00226C30 ObjSetScaleXYZGuest per-file accessor, same body as the named copies
+field func_0022B1B8 ObjSetScaleXYZMiniGame per-file accessor, same body as the named copies
+field func_0022EA90 ObjSetScaleXYZMiniGameDraw per-file accessor, same body as the named copies
+field func_0020A878 ObjGetPositionRoster per-file accessor, same body as the named copies
+field func_0020F620 ObjGetPositionCam per-file accessor, same body as the named copies
+field func_00215918 ObjGetPositionDraw per-file accessor, same body as the named copies
+field func_0021D8B8 ObjGetPositionPartTex per-file accessor, same body as the named copies
+field func_00226C40 ObjGetPositionGuest per-file accessor, same body as the named copies
+field func_0022B1C8 ObjGetPositionMiniGame per-file accessor, same body as the named copies
+field func_0022EAA0 ObjGetPositionMiniGameDraw per-file accessor, same body as the named copies
+field func_0020A898 ObjGetPositionXYZRoster per-file accessor, same body as the named copies
+field func_0020F640 ObjGetPositionXYZCam per-file accessor, same body as the named copies
+field func_00215938 ObjGetPositionXYZDraw per-file accessor, same body as the named copies
+field func_0021D8D8 ObjGetPositionXYZPartTex per-file accessor, same body as the named copies
+field func_00226C60 ObjGetPositionXYZGuest per-file accessor, same body as the named copies
+field func_0022B1E8 ObjGetPositionXYZMiniGame per-file accessor, same body as the named copies
+field func_0022EAC0 ObjGetPositionXYZMiniGameDraw per-file accessor, same body as the named copies
+field func_0020AA70 ObjGetAngleRoster per-file accessor, same body as the named copies
+field func_0020F818 ObjGetAngleCam per-file accessor, same body as the named copies
+field func_00215B10 ObjGetAngleDraw per-file accessor, same body as the named copies
+field func_0021DAB0 ObjGetAnglePartTex per-file accessor, same body as the named copies
+field func_00226E38 ObjGetAngleGuest per-file accessor, same body as the named copies
+field func_0022B3C0 ObjGetAngleMiniGame per-file accessor, same body as the named copies
+field func_0022EC98 ObjGetAngleMiniGameDraw per-file accessor, same body as the named copies
+field func_0020AA90 ObjGetScaleRoster per-file accessor, same body as the named copies
+field func_0020F838 ObjGetScaleCam per-file accessor, same body as the named copies
+field func_00215B30 ObjGetScaleDraw per-file accessor, same body as the named copies
+field func_0021DAD0 ObjGetScalePartTex per-file accessor, same body as the named copies
+field func_00226E58 ObjGetScaleGuest per-file accessor, same body as the named copies
+field func_0022B3E0 ObjGetScaleMiniGame per-file accessor, same body as the named copies
+field func_0022ECB8 ObjGetScaleMiniGameDraw per-file accessor, same body as the named copies
+field func_0020AAB0 ObjGetScaleXYZRoster per-file accessor, same body as the named copies
+field func_0020F858 ObjGetScaleXYZCam per-file accessor, same body as the named copies
+field func_00215B50 ObjGetScaleXYZDraw per-file accessor, same body as the named copies
+field func_0021DAF0 ObjGetScaleXYZPartTex per-file accessor, same body as the named copies
+field func_00226E78 ObjGetScaleXYZGuest per-file accessor, same body as the named copies
+field func_0022B400 ObjGetScaleXYZMiniGame per-file accessor, same body as the named copies
+field func_0022ECD8 ObjGetScaleXYZMiniGameDraw per-file accessor, same body as the named copies
+field func_0020AAD0 ObjTranslateRoster per-file accessor, same body as the named copies
+field func_0020F878 ObjTranslateCam per-file accessor, same body as the named copies
+field func_00215B70 ObjTranslateDraw per-file accessor, same body as the named copies
+field func_0021DB10 ObjTranslatePartTex per-file accessor, same body as the named copies
+field func_00226E98 ObjTranslateGuest per-file accessor, same body as the named copies
+field func_0022B420 ObjTranslateMiniGame per-file accessor, same body as the named copies
+field func_0022ECF8 ObjTranslateMiniGameDraw per-file accessor, same body as the named copies
+field func_0020AB08 ObjTranslateXYZRoster per-file accessor, same body as the named copies
+field func_0020F8B0 ObjTranslateXYZCam per-file accessor, same body as the named copies
+field func_00215BA8 ObjTranslateXYZDraw per-file accessor, same body as the named copies
+field func_0021DB48 ObjTranslateXYZPartTex per-file accessor, same body as the named copies
+field func_00226ED0 ObjTranslateXYZGuest per-file accessor, same body as the named copies
+field func_0022B458 ObjTranslateXYZMiniGame per-file accessor, same body as the named copies
+field func_0022ED30 ObjTranslateXYZMiniGameDraw per-file accessor, same body as the named copies
+field func_0020AD48 ObjScaleByRoster per-file accessor, same body as the named copies
+field func_0020FAF0 ObjScaleByCam per-file accessor, same body as the named copies
+field func_00215DE8 ObjScaleByDraw per-file accessor, same body as the named copies
+field func_0021DD88 ObjScaleByPartTex per-file accessor, same body as the named copies
+field func_00227110 ObjScaleByGuest per-file accessor, same body as the named copies
+field func_0022B698 ObjScaleByMiniGame per-file accessor, same body as the named copies
+field func_0022EF70 ObjScaleByMiniGameDraw per-file accessor, same body as the named copies
+field func_0020AD80 ObjScaleByXYZRoster per-file accessor, same body as the named copies
+field func_0020FB28 ObjScaleByXYZCam per-file accessor, same body as the named copies
+field func_00215E20 ObjScaleByXYZDraw per-file accessor, same body as the named copies
+field func_0021DDC0 ObjScaleByXYZPartTex per-file accessor, same body as the named copies
+field func_00227148 ObjScaleByXYZGuest per-file accessor, same body as the named copies
+field func_0022B6D0 ObjScaleByXYZMiniGame per-file accessor, same body as the named copies
+field func_0022EFA8 ObjScaleByXYZMiniGameDraw per-file accessor, same body as the named copies
+field func_0020ADC0 ChrObjSetPositionRoster per-file accessor, same body as the named copies
+field func_0020FB68 ChrObjSetPositionCam per-file accessor, same body as the named copies
+field func_00215E60 ChrObjSetPositionDraw per-file accessor, same body as the named copies
+field func_0021DE00 ChrObjSetPositionPartTex per-file accessor, same body as the named copies
+field func_00227188 ChrObjSetPositionGuest per-file accessor, same body as the named copies
+field func_0022B710 ChrObjSetPositionMiniGame per-file accessor, same body as the named copies
+field func_0022EFE8 ChrObjSetPositionMiniGameDraw per-file accessor, same body as the named copies
+field func_0020ADE0 ChrObjSetPositionXYZRoster per-file accessor, same body as the named copies
+field func_0020FB88 ChrObjSetPositionXYZCam per-file accessor, same body as the named copies
+field func_00215E80 ChrObjSetPositionXYZDraw per-file accessor, same body as the named copies
+field func_0021DE20 ChrObjSetPositionXYZPartTex per-file accessor, same body as the named copies
+field func_002271A8 ChrObjSetPositionXYZGuest per-file accessor, same body as the named copies
+field func_0022B730 ChrObjSetPositionXYZMiniGame per-file accessor, same body as the named copies
+field func_0022F008 ChrObjSetPositionXYZMiniGameDraw per-file accessor, same body as the named copies
+field func_0020AF98 ChrObjSetAngleRoster per-file accessor, same body as the named copies
+field func_0020FD40 ChrObjSetAngleCam per-file accessor, same body as the named copies
+field func_00216038 ChrObjSetAngleDraw per-file accessor, same body as the named copies
+field func_0021DFD8 ChrObjSetAnglePartTex per-file accessor, same body as the named copies
+field func_00227360 ChrObjSetAngleGuest per-file accessor, same body as the named copies
+field func_0022B8E8 ChrObjSetAngleMiniGame per-file accessor, same body as the named copies
+field func_0022F1C0 ChrObjSetAngleMiniGameDraw per-file accessor, same body as the named copies
+field func_0020AFB8 ChrObjSetScaleRoster per-file accessor, same body as the named copies
+field func_0020FD60 ChrObjSetScaleCam per-file accessor, same body as the named copies
+field func_00216058 ChrObjSetScaleDraw per-file accessor, same body as the named copies
+field func_0021DFF8 ChrObjSetScalePartTex per-file accessor, same body as the named copies
+field func_00227380 ChrObjSetScaleGuest per-file accessor, same body as the named copies
+field func_0022B908 ChrObjSetScaleMiniGame per-file accessor, same body as the named copies
+field func_0022F1E0 ChrObjSetScaleMiniGameDraw per-file accessor, same body as the named copies
+field func_0020AFD8 ChrObjSetScaleXYZRoster per-file accessor, same body as the named copies
+field func_0020FD80 ChrObjSetScaleXYZCam per-file accessor, same body as the named copies
+field func_00216078 ChrObjSetScaleXYZDraw per-file accessor, same body as the named copies
+field func_0021E018 ChrObjSetScaleXYZPartTex per-file accessor, same body as the named copies
+field func_002273A0 ChrObjSetScaleXYZGuest per-file accessor, same body as the named copies
+field func_0022B928 ChrObjSetScaleXYZMiniGame per-file accessor, same body as the named copies
+field func_0022F200 ChrObjSetScaleXYZMiniGameDraw per-file accessor, same body as the named copies
+field func_0020AFE8 ChrObjGetPositionRoster per-file accessor, same body as the named copies
+field func_0020FD90 ChrObjGetPositionCam per-file accessor, same body as the named copies
+field func_00216088 ChrObjGetPositionDraw per-file accessor, same body as the named copies
+field func_0021E028 ChrObjGetPositionPartTex per-file accessor, same body as the named copies
+field func_002273B0 ChrObjGetPositionGuest per-file accessor, same body as the named copies
+field func_0022B938 ChrObjGetPositionMiniGame per-file accessor, same body as the named copies
+field func_0022F210 ChrObjGetPositionMiniGameDraw per-file accessor, same body as the named copies
+field func_0020B008 ChrObjGetPositionXYZParty per-file accessor, same body as the named copies
+field func_0020FDB0 ChrObjGetPositionXYZCam per-file accessor, same body as the named copies
+field func_002160A8 ChrObjGetPositionXYZDraw per-file accessor, same body as the named copies
+field func_0021E048 ChrObjGetPositionXYZPartTex per-file accessor, same body as the named copies
+field func_002273D0 ChrObjGetPositionXYZGuest per-file accessor, same body as the named copies
+field func_0022B958 ChrObjGetPositionXYZMiniGame per-file accessor, same body as the named copies
+field func_0022F230 ChrObjGetPositionXYZMiniGameDraw per-file accessor, same body as the named copies
+field func_0020B1E0 ChrObjGetAngleParty per-file accessor, same body as the named copies
+field func_0020FF88 ChrObjGetAngleCam per-file accessor, same body as the named copies
+field func_00216280 ChrObjGetAngleDraw per-file accessor, same body as the named copies
+field func_0021E220 ChrObjGetAnglePartTex per-file accessor, same body as the named copies
+field func_002275A8 ChrObjGetAngleGuest per-file accessor, same body as the named copies
+field func_0022BB30 ChrObjGetAngleMiniGame per-file accessor, same body as the named copies
+field func_0022F408 ChrObjGetAngleMiniGameDraw per-file accessor, same body as the named copies
+field func_0020B200 ChrObjGetScaleParty per-file accessor, same body as the named copies
+field func_0020FFA8 ChrObjGetScaleCam per-file accessor, same body as the named copies
+field func_002162A0 ChrObjGetScaleDraw per-file accessor, same body as the named copies
+field func_0021E240 ChrObjGetScalePartTex per-file accessor, same body as the named copies
+field func_002275C8 ChrObjGetScaleGuest per-file accessor, same body as the named copies
+field func_0022BB50 ChrObjGetScaleMiniGame per-file accessor, same body as the named copies
+field func_0022F428 ChrObjGetScaleMiniGameDraw per-file accessor, same body as the named copies
+field func_0020B220 ChrObjGetScaleXYZParty per-file accessor, same body as the named copies
+field func_0020FFC8 ChrObjGetScaleXYZCam per-file accessor, same body as the named copies
+field func_002162C0 ChrObjGetScaleXYZDraw per-file accessor, same body as the named copies
+field func_0021E260 ChrObjGetScaleXYZPartTex per-file accessor, same body as the named copies
+field func_002275E8 ChrObjGetScaleXYZGuest per-file accessor, same body as the named copies
+field func_0022BB70 ChrObjGetScaleXYZMiniGame per-file accessor, same body as the named copies
+field func_0022F448 ChrObjGetScaleXYZMiniGameDraw per-file accessor, same body as the named copies
+field func_0020B240 ChrObjTranslateParty per-file accessor, same body as the named copies
+field func_0020FFE8 ChrObjTranslateCam per-file accessor, same body as the named copies
+field func_002162E0 ChrObjTranslateDraw per-file accessor, same body as the named copies
+field func_0021E280 ChrObjTranslatePartTex per-file accessor, same body as the named copies
+field func_00227608 ChrObjTranslateGuest per-file accessor, same body as the named copies
+field func_0022BB90 ChrObjTranslateMiniGame per-file accessor, same body as the named copies
+field func_0022F468 ChrObjTranslateMiniGameDraw per-file accessor, same body as the named copies
+field func_0020B278 ChrObjTranslateXYZParty per-file accessor, same body as the named copies
+field func_00210020 ChrObjTranslateXYZCam per-file accessor, same body as the named copies
+field func_00216318 ChrObjTranslateXYZDraw per-file accessor, same body as the named copies
+field func_0021E2B8 ChrObjTranslateXYZPartTex per-file accessor, same body as the named copies
+field func_00227640 ChrObjTranslateXYZGuest per-file accessor, same body as the named copies
+field func_0022BBC8 ChrObjTranslateXYZMiniGame per-file accessor, same body as the named copies
+field func_0022F4A0 ChrObjTranslateXYZMiniGameDraw per-file accessor, same body as the named copies
+field func_0020B4B8 ChrObjScaleByParty per-file accessor, same body as the named copies
+field func_00210260 ChrObjScaleByCam per-file accessor, same body as the named copies
+field func_00216558 ChrObjScaleByDraw per-file accessor, same body as the named copies
+field func_0021E4F8 ChrObjScaleByPartTex per-file accessor, same body as the named copies
+field func_00227880 ChrObjScaleByGuest per-file accessor, same body as the named copies
+field func_0022BE08 ChrObjScaleByMiniGame per-file accessor, same body as the named copies
+field func_0022F6E0 ChrObjScaleByMiniGameDraw per-file accessor, same body as the named copies
+field func_0020B4F0 ChrObjScaleByXYZParty per-file accessor, same body as the named copies
+field func_00210298 ChrObjScaleByXYZCam per-file accessor, same body as the named copies
+field func_00216590 ChrObjScaleByXYZDraw per-file accessor, same body as the named copies
+field func_0021E530 ChrObjScaleByXYZPartTex per-file accessor, same body as the named copies
+field func_002278B8 ChrObjScaleByXYZGuest per-file accessor, same body as the named copies
+field func_0022BE40 ChrObjScaleByXYZMiniGame per-file accessor, same body as the named copies
+field func_0022F718 ChrObjScaleByXYZMiniGameDraw per-file accessor, same body as the named copies
+field func_0020B518 ChrObjSetMotionParty per-file accessor, same body as the named copies
+field func_002102C0 ChrObjSetMotionCam per-file accessor, same body as the named copies
+field func_002165B8 ChrObjSetMotionDraw per-file accessor, same body as the named copies
+field func_0021E558 ChrObjSetMotionPartTex per-file accessor, same body as the named copies
+field func_002278E0 ChrObjSetMotionGuest per-file accessor, same body as the named copies
+field func_0022BE68 ChrObjSetMotionMiniGame per-file accessor, same body as the named copies
+field func_0022F740 ChrObjSetMotionMiniGameDraw per-file accessor, same body as the named copies
+field func_0020B708 ChrObjSetFlagsParty per-file accessor, same body as the named copies
+field func_002104B0 ChrObjSetFlagsCam per-file accessor, same body as the named copies
+field func_002167A8 ChrObjSetFlagsDraw per-file accessor, same body as the named copies
+field func_0021E748 ChrObjSetFlagsPartTex per-file accessor, same body as the named copies
+field func_00227AD0 ChrObjSetFlagsGuest per-file accessor, same body as the named copies
+field func_0022C058 ChrObjSetFlagsMiniGame per-file accessor, same body as the named copies
+field func_0022F930 ChrObjSetFlagsMiniGameDraw per-file accessor, same body as the named copies
+field func_0020B730 ChrObjSetFlags2Party per-file accessor, same body as the named copies
+field func_002104D8 ChrObjSetFlags2Cam per-file accessor, same body as the named copies
+field func_002167D0 ChrObjSetFlags2Draw per-file accessor, same body as the named copies
+field func_0021E770 ChrObjSetFlags2PartTex per-file accessor, same body as the named copies
+field func_00227AF8 ChrObjSetFlags2Guest per-file accessor, same body as the named copies
+field func_0022C080 ChrObjSetFlags2MiniGame per-file accessor, same body as the named copies
+field func_0022F958 ChrObjSetFlags2MiniGameDraw per-file accessor, same body as the named copies
+field func_0020A648 ObjMoveToXYZRoster per-file accessor, same body as the named copies
+field func_0020F3F0 ObjMoveToXYZCam per-file accessor, same body as the named copies
+field func_0021D688 ObjMoveToXYZPartTex per-file accessor, same body as the named copies
+field func_00226A10 ObjMoveToXYZGuest per-file accessor, same body as the named copies
+field func_0022AF98 ObjMoveToXYZMiniGame per-file accessor, same body as the named copies
+field func_0022E870 ObjMoveToXYZMiniGameDraw per-file accessor, same body as the named copies
+field func_001E7918 LightSetDirectionOccOp light accessor, same offsets and order as the named copies
+field func_001E7938 LightGetDirectionOccOp light accessor, same offsets and order as the named copies
+field func_001E7958 LightSetDirectionXYZOccOp light accessor, same offsets and order as the named copies
+field func_001E7968 LightGetDirectionXYZOccOp light accessor, same offsets and order as the named copies
+field func_001E7988 LightSetIntensityOccOp light accessor, same offsets and order as the named copies
+field func_001E7998 LightGetIntensityOccOp light accessor, same offsets and order as the named copies
+field func_001E79C0 LightSetRangeOccOp light accessor, same offsets and order as the named copies
+field func_001FAC28 LightSetDirectionState light accessor, same offsets and order as the named copies
+field func_001FAC48 LightGetDirectionState light accessor, same offsets and order as the named copies
+field func_001FAC68 LightSetDirectionXYZState light accessor, same offsets and order as the named copies
+field func_001FAC78 LightGetDirectionXYZState light accessor, same offsets and order as the named copies
+field func_001FAC98 LightSetIntensityState light accessor, same offsets and order as the named copies
+field func_001FACA8 LightGetIntensityState light accessor, same offsets and order as the named copies
+field func_001FACD0 LightSetRangeState light accessor, same offsets and order as the named copies
+field func_00217BA8 LightSetColorDraw light accessor, same offsets and order as the named copies
+field func_00217BC0 LightSetDirectionDraw light accessor, same offsets and order as the named copies
+field func_00217BE0 LightGetDirectionDraw light accessor, same offsets and order as the named copies
+field func_00217C00 LightSetDirectionXYZDraw light accessor, same offsets and order as the named copies
+field func_00217C10 LightGetDirectionXYZDraw light accessor, same offsets and order as the named copies
+field func_00217C30 LightSetIntensityDraw light accessor, same offsets and order as the named copies
+field func_00217C40 LightGetIntensityDraw light accessor, same offsets and order as the named copies
+field func_00217C68 LightSetRangeDraw light accessor, same offsets and order as the named copies
+field func_00217C78 LightSetPositionDraw light accessor, same offsets and order as the named copies
+field func_00217C98 LightGetPositionDraw light accessor, same offsets and order as the named copies
+field func_00217CB8 LightSetPositionXYZDraw light accessor, same offsets and order as the named copies
+field func_00217CC8 LightGetPositionXYZDraw light accessor, same offsets and order as the named copies
+field func_00217CE8 LightOnDraw light accessor, same offsets and order as the named copies
+field func_00217CF8 LightOffDraw light accessor, same offsets and order as the named copies
+field func_0022F980 LightSetColorMiniGameDraw light accessor, same offsets and order as the named copies
+field func_0022F998 LightSetDirectionMiniGameDraw light accessor, same offsets and order as the named copies
+field func_0022F9B8 LightGetDirectionMiniGameDraw light accessor, same offsets and order as the named copies
+field func_0022F9D8 LightSetDirectionXYZMiniGameDraw light accessor, same offsets and order as the named copies
+field func_0022F9E8 LightGetDirectionXYZMiniGameDraw light accessor, same offsets and order as the named copies
+field func_0022FA08 LightSetIntensityMiniGameDraw light accessor, same offsets and order as the named copies
+field func_0022FA18 LightGetIntensityMiniGameDraw light accessor, same offsets and order as the named copies
+field func_0022FA40 LightSetRangeMiniGameDraw light accessor, same offsets and order as the named copies
+field func_0022FA50 LightSetPositionMiniGameDraw light accessor, same offsets and order as the named copies
+field func_0022FA70 LightGetPositionMiniGameDraw light accessor, same offsets and order as the named copies
+field func_0022FA90 LightSetPositionXYZMiniGameDraw light accessor, same offsets and order as the named copies
+field func_0022FAA0 LightGetPositionXYZMiniGameDraw light accessor, same offsets and order as the named copies
+field func_0022FAC0 LightOnMiniGameDraw light accessor, same offsets and order as the named copies
+field func_0022FAD0 LightOffMiniGameDraw light accessor, same offsets and order as the named copies
+field func_001F2AE0 OccsInit sets up occsTable and its buffers in a block
+field func_001F2BD8 OccsGetCount returns the count of occsTable
+field func_001F8000 SndCueListPlay walks a cue list and plays each sound
+field func_001FAD70 FieldBattleParamsAlloc allocates gBattleParams
+field func_001FADA8 FieldBattleParamsFree frees them
+field func_00208510 FieldVecTurnQuarterDir same body as VecRotateQuarterDir in the other units
+field func_00208538 FieldVecScaleXYZ same body as VecScale in the other units
+field func_002085C0 FieldVecAddXYZ same body as VecAdd in the other units
+field func_00208600 FieldVecSubXYZ same body as VecSub in the other units
+field func_00208640 FieldVecMulXYZ same body as VecMul in the other units
+field func_00208680 FieldVecScale3 same body as VecScale3 in the other units
+field func_002086B0 FieldVecCopyXYZ same body as VecCopy in the other units
+field func_002086D8 FieldVecTurnQuarterXZ same body as VecRotateQuarter in the other units
+field func_002086F0 FieldVecNormalizeXYZ same body as VecNormalize in the other units
+field func_002043E0 McSaveStartDated reads the clock and calls mcSaveStart
+field func_00204490 McDelete wrapper of mcDeleteFile
+field func_00206518 SaveFileDelete builds the file name, deletes it and sets gMcOperation
+field func_00206568 SaveFileRead builds the file name and reads it through McRead
+field func_002065E8 SaveFileAnalyze runs mcAnalyzeSaveImage on the read buffer
+field func_00206628 SaveFileWrite stamps the clock and writes, sets gMcOperation
+field func_0021A460 FldPointLightGetCount count at the head of the point light table
+field func_0021A470 FldPointLightSetCount stores it
+field func_0021A508 FldPointLightAdd appends an entry with an id to that table
+field D_0024945C gFldPointLights the point light table FldPointLightGet and the model lighting read
+field func_00208958 FieldArenaAlloc4 bump allocation aligned to 4 with an end check
+field D_0023B2C0 gParticleEmitterList count and array of the 0xC0-byte emitters
+field D_0023B2C4 gParticleList count and array of the 0x30-byte particles
+field D_0023A8EC gFieldPartyModels count and slots of the shown party models
+field D_0023B140 gPartTexTable the table PartTexAlloc carves
+field D_0023A1F0 gFldTreasurePool model pool the treasure functions select
+field D_00239ED8 gFldModelPool model pool of the field objects
+field D_0023B1F8 gFldLensFlareMask set by FldLensFlareSetMask
+field D_0023B1FA gFldLensFlareOn set by FldLensFlareSetOn
+field D_0023B1FC gFldLensFlareLevel the clamped level
+field D_0023B218 gFldLensFlareColors the 8 colour entries
+field D_0023B260 gScreenDim overlay record the idle timer fades
+field D_0023B270 gScreenFade overlay record ScreenFadeSet writes
+field D_0023B258 gScreenIdleFrames idle frame counter of ScreenSaverUpdate
+field D_0023B184 gFldRainDrops drop positions
+field D_0023B188 gFldRainDropFlags per-drop active records
+field D_0023B18C gFldRainSplashes splash records
+field D_0023B1A0 gFldRainDropCount loop bound of the drops
+field D_002395B8 gSaveFileBuffer buffer the save file is read into
+field D_00239890 gFieldTexList texture list passed to njInitTexture
+field func_0020ED18 FldTreasureModelFindById looks a model up by id in the treasure pool
+all D_002AF3A8 sysTexList texture list loaded by the start-up texture loader
+all D_002B3550 sysTexName name entry set up for that texture list
+all D_002B3560 sysTexMem texture memory records given to njInitTexture at start-up
+all D_002B35A4 sysTexBuffer texture work buffer handed to njInitTextureBuffer
+all D_002B5830 pdPeripheralWork first work area given to pdInitPeripheral
+all D_002C1850 pdPeripheralWork2 second work area given to pdInitPeripheral
+all D_002CD870 sysCacheWorkRaw unaligned storage, rounded up to 32 bytes by sysSystemInit
+all D_002CEEA8 sysStackWorkRaw unaligned storage, rounded down to 32 bytes by sysSystemInit
+all D_002E4F24 padRepeatLast padRepeatSet resets it to all ones before new timing
+all D_002E4F28 padRepeatDelay first argument of padRepeatSet
+all D_002E4F2C padRepeatInterval second argument of padRepeatSet
+all D_002E653C mcCardInfo per port record of type, free and format filled by sceMcGetInfo
+all D_002E66D8 mcResult padded result code stored by the card info step when the card call fails
+all D_002E70C0 gsSwapTimerCount EE timer 0 count read when the buffers are swapped
+all D_002E70C4 vifDmaTimerCount EE timer 1 count read in the VIF DMA handler
+all D_002E70C8 gsSwapBothFields when set the swap thread puts field 0 of both buffers
+all D_002E70CC gsSwapFrame frame count at the last swap
+all D_002E750C thPolygonSortEnabled set to 1 by thDrawFrame and by a setter, used by the polygon sort
+all D_002E75B0 njCnkGaMultiLightAlphaTable per light value written by njCnkSetGaMultiLightAlpha
+all D_002E7658 njCnkGaMultiSpotLightSwitchTable per light value written by njCnkSetGaMultiSpotLightSwitch
+all D_002E71B0 njCnkShapeMotionArg second argument of njCnkSetShapeMotion
+all D_003E9A00 slotTable100000 copied to 0x100000 for the overlays
+all D_003E9B28 slotTable100200 copied to 0x100200
+all D_003E9BD4 slotTable100300 copied to 0x100300
+all D_003E9C88 slotTable100400 copied to 0x100400
+all D_003EA348 slotTable101400 copied to 0x101400
+all D_003EA434 slotTable101500 copied to 0x101500
+all D_003EA530 slotTable101600 copied to 0x101600
+all D_003EA5F4 slotTable101900 copied to 0x101900
+all D_003EA6C4 slotTable101700 copied to 0x101700
+all D_003EA820 slotTable102000 copied to 0x102000
+all D_003EA920 slotTable103300 copied to 0x103300
+all D_003EA9E0 slotTable102200 copied to 0x102200
+all D_003EAA40 slotTable104000 copied to 0x104000
+all D_003EAA60 slotTable103E00 copied to 0x103E00
+all D_002AF4F0 sysSoundBankHeader file read by sysSoundInit and passed to SndDriverInit
+all D_003FA72C _sbrkBreak current program break moved by sbrk
+all D_003FA750 _sceSifIopHeapBindState negative until sceSifInitIopHeap has bound the server
+all D_0040A6D0 movPlayerWork storage movPlayerHandle is pointed at
+all D_0040D61C pdPeripheralPort1 record returned by pdGetPeripheral
+all D_0040D650 pdPeripheralPort2 record returned by pdGetPeripheral
+all D_0040D684 pdPeripheralNone record returned by pdGetPeripheral
+all D_0040FC00 gsClearColorReg 64 bit value set by gsSetClearColor
+all D_00820B7C vifPacketBufferEnd end of the range invalidated after sending a packet buffer
+all D_00BBB310 gsMemListHead set by gsMemInit to the first block of the GS allocator
+all D_00BBB314 gsMemListTail set by gsMemInit together with the list head
+all D_003F8AA0 sceGsResetPackets two quadwords written to the VIF1 FIFO by sceGsResetPath
+all D_003F9620 sceVpu0ResetPacket quadwords written to the VIF0 FIFO by sceVpu0Reset
+all D_003F9F88 _sceCdStreamMode 1 after sceCdStStart or resume, 0 after init, stop or pause
+all D_003F9F98 _sceCdStRMode read mode block passed by the stream control calls
+all func_00258FA8 thSetFadeAlpha setter of thFadeAlpha
+all func_00259678 thSetTexAutoGbix setter of thTexAutoGbix
+all func_0025CC48 thSetDrawFrameCallback setter of thDrawFrameCallback
+all func_0025EE90 syCacheInvalidateData FlushCache mode 1, data cache invalidate
+all func_0025EEA8 syCacheWriteBackRange SyncDCache of a start and length
+all func_0025EEB0 syCacheFlushRange writes the whole data cache back then syncs the range
+all func_0025FA10 gsPacketAddAdTag appends a GIF tag for address and data register writes
+all func_002A4DF0 _print kernel stub of system call 0x75, the print call in the public EE table
+all D_01147948 _sceCdInitClient paired by position in a matching function of the donor tree
+all D_01147B80 _sceMcFileInfoBuf paired by position in a matching function of the donor tree
+all D_01149E94 _sceSifCmdDmacHandlerId paired by position in a matching function of the donor tree
+all D_01149E98 _sceSifCmdData paired by position in a matching function of the donor tree
+all D_0114B880 _sceFsSendBuf argument block of every file RPC
+all D_0114C4C0 _sceFsRecvBuf reply block of every file RPC
+all D_0114C590 _sceFsFdTable the 16 file slots of the file calls
+all D_0114C690 _sceFsClient RPC client bound to service 0x80000001
+battle func_001104F8 SoundListenerFromCamera calls sdSetListener_3 with the camera eye and view direction
+battle func_0012AF08 EffectTableFind looks up a record of the table at 0x1020BC by id, else counts a miss and returns a free one (id 0x1000)
+battle func_0012E2A0 PhaseAnimStep steps a 113 frame counter and picks phase 0-3 every 8 frames
+battle func_001296B8 TimedPointPush takes the oldest of 12 timed positions and writes x y z there
+battle func_00131490 EffectTexturesLoad loads archive 2 file 14 into the effect texture table
+battle func_0012D040 UnitEffectsReset clears the per unit effect tables
+battle func_0010F648 RelocateByPof0 decodes a pointer offset list (2 bit length prefixes) and adds the base to each word
+battle func_00118848 DrawModelTree draws a node tree, calling back at marked nodes
+battle func_001189D8 DrawModelTreeMulti the same with the multi texture draw
+battle func_0010D640 SwapTreeNode walks a model tree and exchanges the node at a given index with a held one, keeping pose and siblings
+main D_00401804 movIsRunning movVblank returns at once while it is clear; the movie start and stop code sets and clears it
+main D_00401808 movVblankCount counted once per call of movVblank
+main D_00401810 movOddField set from movVblank's argument's low bit, which picks the field step
+main D_00401818 movUnderflowCount counted when no decoded picture is ready, cleared when one is
+main D_00401894 movPictureCount counted for each picture consumed by movVblank
+main func_00260828 vifCloseUnpack fills in the open VIF UNPACK code from the address, count and format once the packet is written
+main D_00820B90 vifUnpackCode the VIF UNPACK code func_00260828 patches
+main D_00820B94 vifUnpackCount goes into the NUM field of that code and advances the VU address
+main D_00820B98 vifUnpackAddress the VU memory address of that code, fails past 0x100
+title func_00182008 TitleDrawMarkers two animated sprites
+title func_00178F70 TitleMenuUpdate the title screen's state machine
+title func_00179CA0 FadeSet color and alpha of the screen fade
+title func_00179CB8 FadeGet the same, read
+title func_00179CD8 FadeBegin mode 0 fades in, 1 fades out
+title func_00179D40 FadeDraw draws the full screen quad
+title D_00187C20 gTitleState state of the menu, high nibble F while fading out
+title D_00187C1C gTitleCursor selected menu entry
+title D_00187C18 gTitleFading -1 while leaving a state
+title D_00187C24 gTitleResult what the program returns
+title func_00178068 VecAdd3Dir adds and clears w (vector helpers of 178040.c, likewise Sub, Scale, Copy)

@@ -78,7 +78,7 @@ typedef struct {
 extern s32 EvtScnrFlagGet(u16);
 extern Actor *PartyMemberGet(s32);
 extern u8 *FldCamConfigGet(void);
-extern Model *func_0020ED18(s32);
+extern Model *FldTreasureModelFindById(s32);
 extern Model *ChrModelFindMotion(Actor *, s32);
 extern s32 func_00225B00(void);
 extern BattleParams *gBattleParams;
@@ -147,9 +147,9 @@ void FieldBattleParamsFill(Encounter *encounter) {
         }
     }
     gBattleParams->groupCount = groups;
-    gBattleParams->unkB8 = func_0020ED18(1)->unk8;
+    gBattleParams->unkB8 = FldTreasureModelFindById(1)->unk8;
     for (i = 0; i < 0x46; i++) {
-        Model *sound = func_0020ED18(i);
+        Model *sound = FldTreasureModelFindById(i);
 
         if (sound == 0) {
             gBattleParams->sounds[i] = 0;

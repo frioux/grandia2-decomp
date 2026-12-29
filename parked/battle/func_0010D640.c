@@ -117,7 +117,7 @@ typedef struct  {
     s32 target;
 } Walk0010D640;
 
-void func_0010D640(Walk0010D640 *walk, Node0010D640 **slot) {
+void SwapTreeNode(Walk0010D640 *walk, Node0010D640 **slot) {
     if (walk->index == walk->target) {
         Node0010D640 *old = *slot;
         Node0010D640 *node;
@@ -156,10 +156,10 @@ void func_0010D640(Walk0010D640 *walk, Node0010D640 **slot) {
     }
     if ((++walk->index) <= walk->target) {
         if ((*slot)->child != ((void *) 0)) {
-            func_0010D640(walk, &(*slot)->child);
+            SwapTreeNode(walk, &(*slot)->child);
         }
         if ((walk->index <= walk->target) && ((*slot)->sibling != ((void *) 0))) {
-            func_0010D640(walk, &(*slot)->sibling);
+            SwapTreeNode(walk, &(*slot)->sibling);
         }
     }
 }

@@ -19,7 +19,7 @@ typedef struct {
     Cue cues[1];
 } CueList;
 
-void func_001F8000(CueList *list) {
+void SndCueListPlay(CueList *list) {
     s32 i;
     Cue *cue;
 

@@ -2,13 +2,13 @@
 #include "common.h"
 #include "sce_cd.h"
 
-extern s32 D_003F9F88;
-extern sceCdRMode D_003F9F98;
+extern s32 _sceCdStreamMode;
+extern sceCdRMode _sceCdStRMode;
 s32 sceCdStream(u32, u32, void *, s32, sceCdRMode *);
 
 s32 sceCdStStop(void) {
-    D_003F9F88 = 0;
-    return sceCdStream(0, 0, NULL, 3, &D_003F9F98);
+    _sceCdStreamMode = 0;
+    return sceCdStream(0, 0, NULL, 3, &_sceCdStRMode);
 }
 
 extern s32 _sceCdDebug;
@@ -34,7 +34,7 @@ s32 sceCdStRead(u32 sectors, void *buf, u32 mode, s32 *error) {
     do {
         got = 0;
     } while (0);
-    if (D_003F9F88 == 0) {
+    if (_sceCdStreamMode == 0) {
         return 0;
     }
     done = 0;
@@ -42,7 +42,7 @@ s32 sceCdStRead(u32 sectors, void *buf, u32 mode, s32 *error) {
     sceSifWriteBackDCache(buf, size);
     if (mode != 0) {
         do {
-            ret = sceCdStream(0, sectors - done, (u8 *)buf + done * 0x800, 2, &D_003F9F98);
+            ret = sceCdStream(0, sectors - done, (u8 *)buf + done * 0x800, 2, &_sceCdStRMode);
             n = ret & 0xFFFF;
             mode = (u32)ret >> 16;
             done += n;
@@ -58,7 +58,7 @@ s32 sceCdStRead(u32 sectors, void *buf, u32 mode, s32 *error) {
         }
         *error = got;
     } else {
-        ret = sceCdStream(0, sectors, buf, 2, &D_003F9F98);
+        ret = sceCdStream(0, sectors, buf, 2, &_sceCdStRMode);
         mode = (u32)ret >> 16;
         done = ret & 0xFFFF;
         *error = mode;

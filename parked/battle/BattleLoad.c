@@ -113,7 +113,7 @@ extern ModuleInit ModuleEntry(void *);
 extern u8 *PackEntry(void *, s32);
 extern void *func_0010F410(s32);
 extern void func_00119F30(void *);
-extern void func_00131490(void);
+extern void EffectTexturesLoad(void);
 extern void func_00145D78(void *);
 extern void func_00146338(void *);
 
@@ -200,7 +200,7 @@ void BattleLoad(void) {
         gItems = D_00161804->unk1F0;
         D_00161AD4 = D_00161804->unk1D8;
     }
-    func_00131490();
+    EffectTexturesLoad();
     if (D_00161884 < 0) {
         return;
     }

@@ -8,7 +8,7 @@ typedef struct {
 } RpcClient;
 
 extern RpcClient D_114C700;
-extern s32 D_003FA750;
+extern s32 _sceSifIopHeapBindState;
 s32 sceSifBindRpc(RpcClient *, u32, s32);
 
 s32 func_002A8E80(void) {
@@ -25,6 +25,6 @@ s32 func_002A8E80(void) {
         while (--i != -1) {
         }
     }
-    D_003FA750 = 0;
+    _sceSifIopHeapBindState = 0;
     return 0;
 }

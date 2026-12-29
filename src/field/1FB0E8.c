@@ -7,7 +7,7 @@ extern void FieldBattleParamsFill(s32);
 extern void FieldSetState(s32);
 extern s32 gBattleEncounter;
 
-void func_001FB0E8(s32 arg0) {
+void FieldBattleStart(s32 arg0) {
     FieldSetState(3);
     FieldBattleParamsFill(arg0);
     gBattleEncounter = arg0;

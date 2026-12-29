@@ -13,7 +13,7 @@ typedef struct {
     s32 unk8;
 } S22BB30_arg1;
 
-void func_0022BB30(S22BB30_arg0 *arg0, S22BB30_arg1 *arg1) {
+void ChrObjGetAngleMiniGame(S22BB30_arg0 *arg0, S22BB30_arg1 *arg1) {
     arg1->unk0 = arg0->unk18;
     arg1->unk4 = arg0->unk1C;
     arg1->unk8 = arg0->unk20;
@@ -32,13 +32,13 @@ typedef struct {
     f32 unk8;
 } S22BB50_arg1;
 
-void func_0022BB50(S22BB50_arg0 *arg0, S22BB50_arg1 *arg1) {
+void ChrObjGetScaleMiniGame(S22BB50_arg0 *arg0, S22BB50_arg1 *arg1) {
     arg1->unk0 = arg0->unk24;
     arg1->unk4 = arg0->unk28;
     arg1->unk8 = arg0->unk2C;
 }
 
-void func_0022BB70(S22BB50_arg0 *arg0, f32 *arg1, f32 *arg2, f32 *arg3) {
+void ChrObjGetScaleXYZMiniGame(S22BB50_arg0 *arg0, f32 *arg1, f32 *arg2, f32 *arg3) {
     *arg1 = arg0->unk24;
     *arg2 = arg0->unk28;
     *arg3 = arg0->unk2C;
@@ -51,13 +51,13 @@ typedef struct {
     f32 unk14;
 } S22BB90_arg0;
 
-void func_0022BB90(S22BB90_arg0 *arg0, S22BB50_arg1 *arg1) {
+void ChrObjTranslateMiniGame(S22BB90_arg0 *arg0, S22BB50_arg1 *arg1) {
     arg0->unkC = (f32) (arg0->unkC + arg1->unk0);
     arg0->unk10 = (f32) (arg0->unk10 + arg1->unk4);
     arg0->unk14 = (f32) (arg0->unk14 + arg1->unk8);
 }
 
-void func_0022BBC8(S22BB90_arg0 *arg0, f32 fparg0, f32 fparg1, f32 fparg2) {
+void ChrObjTranslateXYZMiniGame(S22BB90_arg0 *arg0, f32 fparg0, f32 fparg1, f32 fparg2) {
     arg0->unkC = (f32) (arg0->unkC + fparg0);
     arg0->unk10 = (f32) (arg0->unk10 + fparg1);
     arg0->unk14 = (f32) (arg0->unk14 + fparg2);

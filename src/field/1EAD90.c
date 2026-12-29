@@ -89,7 +89,7 @@ SwFlare *FldBgFindById(s16);
 SwObj *ParticleGet(s32);
 SwObj *ParticleEmitterGet(s32);
 void func_00228980(s32, s32);
-SwItem *func_001F3BD0(s16);
+SwItem *FldTreasureGet(s16);
 void FldLensFlareGet(s16 *, s16 *, f32 *, f32 *);
 void FldLensFlareSetMask(s16);
 
@@ -264,7 +264,7 @@ void OccSwitchForward(OccEntry *o) {
             break;
         case 14:
             for (i = 0; i <= s->last; i++) {
-                SwItem *t = func_001F3BD0(s->id + i);
+                SwItem *t = FldTreasureGet(s->id + i);
                 if (t != 0) {
                     if (t->type == 3) {
                         t->flags = (s16)t->flags & ~3;
@@ -438,7 +438,7 @@ void OccSwitchForward(OccEntry *o) {
             break;
         case 14:
             for (i = 0; i <= s->last; i++) {
-                SwItem *t = func_001F3BD0(s->id + i);
+                SwItem *t = FldTreasureGet(s->id + i);
                 if (t != 0) {
                     if (t->type == 3) {
                         t->flags |= 1;
@@ -625,7 +625,7 @@ void OccSwitchForward(OccEntry *o) {
             break;
         case 14:
             for (i = 0; i <= s->last; i++) {
-                SwItem *t = func_001F3BD0(s->id + i);
+                SwItem *t = FldTreasureGet(s->id + i);
                 if (t != 0) {
                     if (t->type == 3) {
                         t->flags ^= 1;

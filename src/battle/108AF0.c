@@ -63,7 +63,7 @@ extern void func_00117828(void);
 extern void func_00118230(void);
 extern void TutorialLoad(void);
 extern void func_00131708(void);
-extern void func_0012D040(void);
+extern void UnitEffectsReset(void);
 extern void func_00147D20(void);
 
 void func_00108AF0(void) {
@@ -184,7 +184,7 @@ void func_00108AF0(void) {
         return;
     }
     func_00131708();
-    func_0012D040();
+    UnitEffectsReset();
     func_00147D20();
     D_00161888 = 0;
     D_0016188C = 0;

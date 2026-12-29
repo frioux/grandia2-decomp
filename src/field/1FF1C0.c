@@ -11,7 +11,7 @@ extern s32 D_0023958C;
 extern s32 D_00239594;
 extern s32 gFieldWorkBuffer;
 extern s32 D_00247308;
-extern s32 D_00239ED8;
+extern s32 gFldModelPool;
 extern s32 D_0023A1A8;
 extern void *FieldHeapAlloc(s32 size);
 extern void FieldHeapFree(void *block);
@@ -57,7 +57,7 @@ s32 func_001FF1C0(void) {
             D_00239508 = buffer;
             D_00247308 = gFieldWorkBuffer;
             FileChunkParse(buffer, D_00239594, D_00247308);
-            MdlPoolSelect(&D_00239ED8);
+            MdlPoolSelect(&gFldModelPool);
         }
         FieldReadFree(handle);
         D_0023952C++;

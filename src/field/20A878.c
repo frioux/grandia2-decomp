@@ -13,13 +13,13 @@ typedef struct {
     f32 unk8;
 } S20A878_arg1;
 
-void func_0020A878(S20A878_arg0 *arg0, S20A878_arg1 *arg1) {
+void ObjGetPositionRoster(S20A878_arg0 *arg0, S20A878_arg1 *arg1) {
     arg1->unk0 = arg0->unk8;
     arg1->unk4 = arg0->unkC;
     arg1->unk8 = arg0->unk10;
 }
 
-void func_0020A898(S20A878_arg0 *arg0, f32 *arg1, f32 *arg2, f32 *arg3) {
+void ObjGetPositionXYZRoster(S20A878_arg0 *arg0, f32 *arg1, f32 *arg2, f32 *arg3) {
     *arg1 = arg0->unk8;
     *arg2 = arg0->unkC;
     *arg3 = arg0->unk10;

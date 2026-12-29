@@ -1,7 +1,7 @@
 #include "common.h"
 
-extern s32 mcScreenStep, mcScreenState, D_002E66D8;
-extern u8 D_002E653C[];
+extern s32 mcScreenStep, mcScreenState, mcResult;
+extern u8 mcCardInfo[];
 typedef struct {
     s32 port;
     char path[0x20];
@@ -22,7 +22,7 @@ s32 mcSaveGetCardInfo(s32 port) {
     switch (mcScreenStep) {
     case 0:
         mcWork.result = 0;
-        r = sceMcGetInfo(port, 0, D_002E653C + port * 0x20, D_002E653C + port * 0x20 + 4, D_002E653C + port * 0x20 + 8);
+        r = sceMcGetInfo(port, 0, mcCardInfo + port * 0x20, mcCardInfo + port * 0x20 + 4, mcCardInfo + port * 0x20 + 8);
         if (r == 0) {
             mcScreenStep++;
         }
@@ -43,7 +43,7 @@ s32 mcSaveGetCardInfo(s32 port) {
             mcScreenStep = 0;
             mcScreenState++;
             if (result == -2) {
-                D_002E66D8 = -0xFD;
+                mcResult = -0xFD;
                 return -0xFD;
             }
         }

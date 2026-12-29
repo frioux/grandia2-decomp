@@ -34,7 +34,7 @@ typedef struct  {
     u32 end;
 } Arena;
 
-u32 func_00208958(Arena *arena, s32 size) {
+u32 FieldArenaAlloc4(Arena *arena, s32 size) {
     u32 from = arena->next;
     u32 result;
     u32 new_var; /* matching quirk */

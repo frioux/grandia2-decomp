@@ -45,7 +45,7 @@ extern void ChrTenantSetCount(s32);
 extern void ChrTenantMoveCmdClearAll(void);
 extern void MapWallClear(void);
 extern void MapPolyGridClear(void);
-extern void func_001F3B18(void);
+extern void FldTreasureClear(void);
 extern void FldMoveCmdGlobalFreeAll(void);
 extern void FieldArenaReset(void);
 extern void FieldMapFreeKeptFiles(void);
@@ -119,7 +119,7 @@ s32 FieldMapUnload(void) {
     func_00228760();
     FldObjReset();
     func_001D3CF8();
-    func_001F3B18();
+    FldTreasureClear();
     func_00225AC0();
     if (gFieldMapReload == 0) {
         return 0;

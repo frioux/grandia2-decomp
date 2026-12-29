@@ -59,8 +59,8 @@ void func_00218330(f32 r, f32 g, f32 b);
 void func_00218348(f32 *r, f32 *g, f32 *b);
 void func_00218380(f32 r, f32 g, f32 b);
 void func_00218398(f32 *r, f32 *g, f32 *b);
-s32 func_0021A460(void);
-void func_0021A470(s32 count);
+s32 FldPointLightGetCount(void);
+void FldPointLightSetCount(s32 count);
 DebugLight *FldPointLightGet(s32 index);
 f32 fabsf(f32 x);
 
@@ -74,8 +74,8 @@ void DebugLightPage(void) {
 
     func_00218398(&D_00236698, &D_0023669C, &D_002366A0);
     func_00218348(&D_002366A4, &D_002366A8, &D_002366AC);
-    if (D_00236694 >= func_0021A460()) {
-        D_00236694 = func_0021A460();
+    if (D_00236694 >= FldPointLightGetCount()) {
+        D_00236694 = FldPointLightGetCount();
     }
     gDebugLight = FldPointLightGet(D_00236694);
     {
@@ -119,18 +119,18 @@ void DebugLightPage(void) {
         switch (D_00236690) {
         case 0:
             {
-                s32 count = func_0021A460();
+                s32 count = FldPointLightGetCount();
 
                 if (gFieldPad->pressed & 0x40) {
                     if (count == 3) {
-                        func_0021A470(3);
+                        FldPointLightSetCount(3);
                     }
                     if (count >= 4) {
-                        func_0021A470(--count);
+                        FldPointLightSetCount(--count);
                     }
                 }
                 if (gFieldPad->pressed & 0x80) {
-                    func_0021A470(++count);
+                    FldPointLightSetCount(++count);
                 }
                 if (D_00236694 >= count) {
                     D_00236694 = count - 1;
@@ -145,8 +145,8 @@ void DebugLightPage(void) {
             }
             if (gFieldPad->pressed & 0x80) {
                 D_00236694++;
-                if (D_00236694 >= func_0021A460()) {
-                    D_00236694 = func_0021A460() - 1;
+                if (D_00236694 >= FldPointLightGetCount()) {
+                    D_00236694 = FldPointLightGetCount() - 1;
                 }
             }
             {
@@ -449,7 +449,7 @@ void DebugLightPage(void) {
         DebugPuts((D_00236690 - 0x10) | 0x160000, STR_0023CF60);
     }
     DebugPuts(0xA0002, STR_0023CF68);
-    DebugPrintf(0x20004, STR_0023CF70, func_0021A460());
+    DebugPrintf(0x20004, STR_0023CF70, FldPointLightGetCount());
     DebugPrintf(0x20005, STR_0023CF80, D_00236694);
     DebugPrintf(0xF0005, STR_0023CF90, gDebugLight->number);
     for (i = 0; i < 8; i++) {

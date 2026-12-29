@@ -30,7 +30,7 @@ typedef struct  {
     S219AF8Part parts[1];
 } S219AF8Model;
 extern S219AF8Camera *D_00249458;
-extern u8 *D_0024945C;
+extern u8 *gFldPointLights;
 extern s8 D_0023AF16;
 extern s16 D_0023AF1E;
 extern f32 D_0023AF34;
@@ -57,8 +57,8 @@ void func_00219698(void) {
     S219698Source *src;
     S219AF8Item *item;
     scale = D_0023AF34 * ((4 - D_0023AF16) * 0.25f);
-    src = (S219698Source *) (D_0024945C + 0x50);
-    dir = (f32 *) D_0024945C;
+    src = (S219698Source *) (gFldPointLights + 0x50);
+    dir = (f32 *) gFldPointLights;
     visible = ((u8 *) dir)[0x53] & 1;
     njCnkSetEasyLightIntensity(scale, D_0023AF38);
     njCnkSetEasyLightColor(dir[30], dir[31], dir[32]);
@@ -85,7 +85,7 @@ void func_00219698(void) {
         item = D_0023AF5C;
         if (item != 0) {
             do {
-                S219AF8Part *part = &((S219AF8Model *) D_0024945C)->parts[item->part];
+                S219AF8Part *part = &((S219AF8Model *) gFldPointLights)->parts[item->part];
                 count++;
                 njCnkSetEasyMultiLightPoint(matrix, item->x, item->y, item->z);
                 njCnkSetEasyMultiLightRange(matrix, part->ry, part->rx);
@@ -110,7 +110,7 @@ void func_00219698(void) {
         item = D_0023AF5C;
         if (item != 0) {
             do {
-                S219AF8Part *part = &((S219AF8Model *) D_0024945C)->parts[item->part];
+                S219AF8Part *part = &((S219AF8Model *) gFldPointLights)->parts[item->part];
                 njCnkSetGaMultiLightPoint(matrix, item->x, item->y, item->z);
                 njCnkSetGaMultiLightRange(matrix, part->ry, part->rx);
                 angle = item->angle;

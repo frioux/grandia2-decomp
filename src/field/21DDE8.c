@@ -26,13 +26,13 @@ typedef struct {
     f32 unk8;
 } S21DE00_arg1;
 
-void func_0021DE00(S21DE00_arg0 *arg0, S21DE00_arg1 *arg1) {
+void ChrObjSetPositionPartTex(S21DE00_arg0 *arg0, S21DE00_arg1 *arg1) {
     arg0->unkC = arg1->unk0;
     arg0->unk10 = arg1->unk4;
     arg0->unk14 = arg1->unk8;
 }
 
-void func_0021DE20(S21DE00_arg0 *arg0, f32 fparg0, f32 fparg1, f32 fparg2) {
+void ChrObjSetPositionXYZPartTex(S21DE00_arg0 *arg0, f32 fparg0, f32 fparg1, f32 fparg2) {
     arg0->unkC = fparg0;
     arg0->unk10 = fparg1;
     arg0->unk14 = fparg2;

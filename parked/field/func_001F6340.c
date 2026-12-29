@@ -48,7 +48,7 @@ extern s32 D_002397F4;
 Chr *PartyMemberGet(s32);
 s32 EvtAreaGetCount(void);
 Area *EvtAreaGet(s32);
-Item *func_001F3BD0(s16);
+Item *FldTreasureGet(s16);
 void VecSubDirMoveCmd(Vec4 *, f32 *, u8 *);
 Model *FldObjGet(s32);
 f32 VuVecDot(Vec4 *, Vec4 *);
@@ -64,7 +64,7 @@ void func_001F6340(void) {
     s32 i;
     Item *item;
 
-    for (i = 0; (item = func_001F3BD0(i)) != 0; i++) {
+    for (i = 0; (item = FldTreasureGet(i)) != 0; i++) {
         Vec4 d;
         f32 dist, range;
 

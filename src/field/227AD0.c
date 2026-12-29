@@ -5,7 +5,7 @@ typedef struct {
     u16 unk32;
 } S227AD0_arg0;
 
-void func_00227AD0(S227AD0_arg0 *arg0, s32 arg1, s32 arg2) {
+void ChrObjSetFlagsGuest(S227AD0_arg0 *arg0, s32 arg1, s32 arg2) {
     if (arg2 != 0) {
         arg0->unk32 = (u16) ((arg0->unk32) | arg1);
         return;
@@ -18,7 +18,7 @@ typedef struct {
     u16 unk38;
 } S227AF8_arg0;
 
-void func_00227AF8(S227AF8_arg0 *arg0, s32 arg1, s32 arg2) {
+void ChrObjSetFlags2Guest(S227AF8_arg0 *arg0, s32 arg1, s32 arg2) {
     if (arg2 != 0) {
         arg0->unk38 = (u16) ((arg0->unk38) | arg1);
         return;

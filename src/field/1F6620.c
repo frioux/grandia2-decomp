@@ -45,7 +45,7 @@ extern Item *D_002471B0;
 s32 func_001F4120(Item *, s32);
 s32 MsgBlocksPlay(void);
 Chr *PartyMemberGet(s32);
-Item *func_001F3BD0(s16);
+Item *FldTreasureGet(s16);
 void VecSubDirMoveCmd(Vec4 *, f32 *, u8 *);
 f32 VuVecDot(Vec4 *, Vec4 *);
 void SaveCountAdd(s32);
@@ -94,7 +94,7 @@ void func_001F6620(void) {
     best = -1.0f;
     leader = PartyMemberGet(0);
     found = 0;
-    for (i = 0; (item = func_001F3BD0(i)) != 0; i++) {
+    for (i = 0; (item = FldTreasureGet(i)) != 0; i++) {
         Vec4 d;
         f32 radius, dist;
 

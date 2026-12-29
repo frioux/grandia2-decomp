@@ -33,7 +33,7 @@ extern u8 *D_00246D60;
 extern Obj1CBD20 *PartyGetMemberById(s32 id);
 extern Obj1CBD20 *PartyMemberGet(s32 index);
 extern s32 func_0021A4C0(s32 kind);
-extern Node1CBD20 *func_0021A508(s32 kind);
+extern Node1CBD20 *FldPointLightAdd(s32 kind);
 extern void func_002183D0(Node1CBD20 *node, Model1CBD20 *model, s32 arg2);
 extern void LightSetRangeParty(Node1CBD20 *node, f32 x, f32 y);
 extern void LightSetPositionXYZParty(Node1CBD20 *node, f32 x, f32 y, f32 z);
@@ -79,7 +79,7 @@ void PartyModelsSetup(void) {
     found = func_0021A4C0(0xFF);
     node = (Node1CBD20 *)found;
     if (found == 0) {
-        node = func_0021A508(0xFF);
+        node = FldPointLightAdd(0xFF);
         func_002183D0(node, m, 1);
         LightSetRangeParty(node, 100.0f, 500.0f);
         LightSetPositionXYZParty(node, 0.0f, 0.0f, 0.0f);

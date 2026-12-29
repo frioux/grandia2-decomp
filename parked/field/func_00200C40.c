@@ -7,7 +7,7 @@ typedef struct {
     u8 data[0x3E];
 } ActorRecord;
 
-extern void func_0021A470(s32);
+extern void FldPointLightSetCount(s32);
 extern s32 FldPointLightGet(s32);
 extern void FldPointLightAddRecord(s32, ActorRecord *);
 
@@ -18,7 +18,7 @@ void FldPointLightLoad(ActorRecord *records, s32 count) {
     s32 slot;
     s32 i;
 
-    func_0021A470(limit + 3);
+    FldPointLightSetCount(limit + 3);
     slot = 3;
     if (records != NULL) {
         for (i = 0; i < limit; i++) {

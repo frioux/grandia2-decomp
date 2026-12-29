@@ -30,7 +30,7 @@ typedef struct Haze {
 void FadeSet(s32, f32);
 void FogSetColor(s32);
 void FogSetRange(f32, f32, f32, f32);
-Haze *FogGet(s32);
+Haze *ScreenFadeGetRecord(s32);
 
 void OccFogFadeForward(OccEntry *o) {
     OccFog *s = (OccFog *)o->params.raw;
@@ -69,7 +69,7 @@ void OccFogFadeForward(OccEntry *o) {
         }
         break;
     case 2:
-        h = FogGet(1);
+        h = ScreenFadeGetRecord(1);
         if (s->count == s->time) {
             h->color = s->color;
             h->unk4 = s->range[0];

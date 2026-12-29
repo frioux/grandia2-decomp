@@ -109,7 +109,7 @@ typedef struct  {
 } View1104F8;
 extern View1104F8 D_001104F8_view asm("btlCameraShot");
 
-void func_001104F8(void) {
+void SoundListenerFromCamera(void) {
     Vec3f direction;
     f32 facing[4];
     s32 temp_new;

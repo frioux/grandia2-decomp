@@ -146,7 +146,7 @@ typedef struct ChrEnemy {
 Chr *ChrTenantGet(s16);
 ChrEnemy *PartyGetMemberById(s16);
 void ChrTenantAiSetMode(Chr *, s32);
-void func_001FB0E8(Chr *);
+void FieldBattleStart(Chr *);
 void func_001D56C0(Chr *);
 void OccChrFlagForward(OccEntry *o) {
     OccChrFlag *s = (OccChrFlag *)((u8 *)(o) + 0x20);
@@ -159,7 +159,7 @@ void OccChrFlagForward(OccEntry *o) {
         }
         switch (s->op) {
         case 0:
-            func_001FB0E8(e);
+            FieldBattleStart(e);
             NO_TAIL_CALL();
             break;
         case 1:

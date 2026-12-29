@@ -3,8 +3,8 @@
 
 extern void func_00228A68(s32);
 extern void func_00229428(s32, s32);
-extern void *D_0023B2C0;
-extern s32 *D_0023B2C4;
+extern void *gParticleEmitterList;
+extern s32 *gParticleList;
 extern s32 ParticleEmitterGet();
 extern s32 ParticleGet(s16);
 extern void func_002290D8(s32, s32);
@@ -19,26 +19,26 @@ void ParticleDrawAll(void) {
     s32 var_s0;
     s32 var_s0_2;
     s32 var_s2;
-    temp_s1_2 = *((s32 *) (((u8 *) D_0023B2C0) + 0));
+    temp_s1_2 = *((s32 *) (((u8 *) gParticleEmitterList) + 0));
     var_s0 = 0;
     if (temp_s1_2 > 0) {
         do {
             (*((s32 (**)()) njPushMatrixExSlot))();
             temp_a0 = var_s0 * 0xC0;
             var_s0 += 1;
-            func_00228A68((*((s32 *) (((u8 *) D_0023B2C0) + 4))) + temp_a0);
+            func_00228A68((*((s32 *) (((u8 *) gParticleEmitterList) + 4))) + temp_a0);
             (*((s32 (**)()) njPopMatrixExSlot))();
         }
         while (var_s0 < temp_s1_2);
     }
-    temp_s1_2 = *((s32 *) (((u8 *) D_0023B2C4) + 0));
+    temp_s1_2 = *((s32 *) (((u8 *) gParticleList) + 0));
     var_s0_2 = 0;
     if (temp_s1_2 > 0) {
         var_s2 = 0;
         do {
             temp_a0_2 = var_s0_2;
             var_s0_2 += 1;
-            func_00229428(temp_a0_2, (*((s32 *) (((u8 *) D_0023B2C4) + 4))) + var_s2);
+            func_00229428(temp_a0_2, (*((s32 *) (((u8 *) gParticleList) + 4))) + var_s2);
             var_s2 += 0x30;
         }
         while (var_s0_2 < temp_s1_2);
@@ -62,7 +62,7 @@ void func_00228980(s32 arg0, s32 arg1) {
         if (arg1 > new_var2) {
             do {
                 func_00228A68(temp_v0);
-                temp_s4 = *D_0023B2C4;
+                temp_s4 = *gParticleList;
                 var_s2 = temp_v0 + 0x12;
                 var_s1 = new_var2;
                 new_var3 = 0;

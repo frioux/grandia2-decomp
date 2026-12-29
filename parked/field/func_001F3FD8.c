@@ -24,7 +24,7 @@ typedef struct Gimmicks {
     Gimmick items[1];
 } Gimmicks;
 
-extern Gimmicks *D_002471A8;
+extern Gimmicks *gFldTreasureList;
 
 s32 SaveFlagTest(s32);
 Part *func_0021C850(void *, s32);
@@ -37,8 +37,8 @@ static inline void Shut(Part *p) {
 void func_001F3FD8(void) {
     s32 i;
 
-    for (i = 0; i < D_002471A8->count; i++) {
-        Gimmick *g = &D_002471A8->items[i];
+    for (i = 0; i < gFldTreasureList->count; i++) {
+        Gimmick *g = &gFldTreasureList->items[i];
 
         if (g->kind >= 2) {
             g->state = 3;

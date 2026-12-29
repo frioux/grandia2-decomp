@@ -16,7 +16,7 @@ void sceSifRpcLoop(void *queue) {
     }
 }
 
-extern s32 D_0114C590[];
+extern s32 _sceFsFdTable[];
 
 s32 *func_002A8168(void) {
     s32 *packet;
@@ -27,7 +27,7 @@ s32 *func_002A8168(void) {
         __asm__ volatile("sync.p");
         __asm__ volatile("mfc0 %0, $12" : "=r"(status));
     } while (status & 0x10000);
-    for (packet = D_0114C590; packet < D_0114C590 + 0x40; packet += 4) {
+    for (packet = _sceFsFdTable; packet < _sceFsFdTable + 0x40; packet += 4) {
         if (packet[1] == 0) {
             packet[1] = 0x10000000;
             __asm__ volatile("ei");

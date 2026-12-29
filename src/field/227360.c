@@ -13,7 +13,7 @@ typedef struct {
     s32 unk8;
 } S227360_arg1;
 
-void func_00227360(S227360_arg0 *arg0, S227360_arg1 *arg1) {
+void ChrObjSetAngleGuest(S227360_arg0 *arg0, S227360_arg1 *arg1) {
     arg0->unk18 = (s32) arg1->unk0;
     arg0->unk1C = (s32) arg1->unk4;
     arg0->unk20 = (s32) arg1->unk8;
@@ -32,13 +32,13 @@ typedef struct {
     f32 unk8;
 } S227380_arg1;
 
-void func_00227380(S227380_arg0 *arg0, S227380_arg1 *arg1) {
+void ChrObjSetScaleGuest(S227380_arg0 *arg0, S227380_arg1 *arg1) {
     arg0->unk24 = (f32) arg1->unk0;
     arg0->unk28 = (f32) arg1->unk4;
     arg0->unk2C = (f32) arg1->unk8;
 }
 
-void func_002273A0(S227380_arg0 *arg0, f32 fparg0, f32 fparg1, f32 fparg2) {
+void ChrObjSetScaleXYZGuest(S227380_arg0 *arg0, f32 fparg0, f32 fparg1, f32 fparg2) {
     arg0->unk24 = fparg0;
     arg0->unk28 = fparg1;
     arg0->unk2C = fparg2;

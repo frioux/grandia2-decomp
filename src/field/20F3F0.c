@@ -11,7 +11,7 @@ typedef struct {
     f32 unk50;
 } S20F3F0_arg0;
 
-void func_0020F3F0(S20F3F0_arg0 *arg0, f32 fparg0, f32 fparg1, f32 fparg2) {
+void ObjMoveToXYZCam(S20F3F0_arg0 *arg0, f32 fparg0, f32 fparg1, f32 fparg2) {
     f32 temp_f1;
     f32 new_var; /* matching quirk */
     f32 temp_f2;

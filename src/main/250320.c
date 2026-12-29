@@ -12,7 +12,7 @@ extern s32 syCfgExit(void);
 extern void sdControl(s32, void *);
 extern char D_003FA8B0[];
 extern char D_003FA8B8[];
-extern void *D_002AF4F0;
+extern void *sysSoundBankHeader;
 
 typedef struct  {
     void *mem0;
@@ -35,8 +35,8 @@ s32 sysSoundInit(void) {
         return -1;
     }
     gdFsGetFileSctSize(f, &s.sectors);
-    D_002AF4F0 = memAlloc(s.sectors << 11);
-    sysFileRead(f, s.sectors, D_002AF4F0);
+    sysSoundBankHeader = memAlloc(s.sectors << 11);
+    sysFileRead(f, s.sectors, sysSoundBankHeader);
     gdFsClose(f);
     f = sysFileOpen(D_003FA8B8, 0);
     if (f == 0) {
@@ -46,7 +46,7 @@ s32 sysSoundInit(void) {
     m = memAlloc(s.sectors << 11);
     sysFileRead(f, s.sectors, m);
     gdFsClose(f);
-    s.mem0 = D_002AF4F0;
+    s.mem0 = sysSoundBankHeader;
     s.mem1 = m;
     s.size = s.sectors << 11;
     if (SndDriverInit(&s) < 0) {

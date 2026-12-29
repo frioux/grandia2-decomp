@@ -16,7 +16,7 @@ s32 func_00108670(void) {
             D_0010ACA8 = 0.0f;
             D_0010ACA0 = 0;
         }
-        func_00258FA8(D_0010ACA8);
+        thSetFadeAlpha(D_0010ACA8);
         break;
     case 2:
         state = 2;
@@ -25,7 +25,7 @@ s32 func_00108670(void) {
             D_0010ACA8 = 1.0f;
             D_0010ACA0 = 0;
         }
-        func_00258FA8(D_0010ACA8);
+        thSetFadeAlpha(D_0010ACA8);
         break;
     }
     return state;

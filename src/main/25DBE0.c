@@ -2,7 +2,7 @@
 
 extern char D_003FD1F8[];
 extern void scePrintf(char *);
-extern s32 D_002E750C;
+extern s32 thPolygonSortEnabled;
 extern void thCnkLightSet(s32);
 extern void thCnkDrawModel(s32, s32);
 extern void njCnkStartMotion(s32, f32);
@@ -13,7 +13,7 @@ void njYawCameraInterest(void) {
 }
 
 void func_0025DBF0(s32 value) {
-    D_002E750C = value;
+    thPolygonSortEnabled = value;
 }
 
 void njCnkGaMultiDrawModel(s32 arg0) {

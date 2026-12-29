@@ -36,7 +36,7 @@ void func_0025EE80(void) {
 void func_0025EE88(void) {
 }
 
-void func_0025EE90(void) {
+void syCacheInvalidateData(void) {
     FlushCache(1);
 }
 
@@ -47,6 +47,6 @@ void func_0025EEA0(void) {
 }
 
 extern void SyncDCache(u8 *, u8 *);
-void func_0025EEA8(u8 *p, s32 n) {
+void syCacheWriteBackRange(u8 *p, s32 n) {
     SyncDCache(p, p + n);
 }

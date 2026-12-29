@@ -34,7 +34,7 @@ typedef struct  {
     s32 ids[1];
 } S23A918;
 extern S23A918 D_0023A918;
-extern s32 D_0023A1F0[];
+extern s32 gFldTreasurePool[];
 extern s32 D_0023AD20;
 extern s32 TexEntryLoad(void *);
 extern void MdlPoolSelect(void *);
@@ -65,7 +65,7 @@ void func_0020E758(u8 *data, s32 size) {
         }
         data = (data + chunk->size) + 8;
     }
-    MdlPoolSelect(D_0023A1F0);
+    MdlPoolSelect(gFldTreasurePool);
     D_0023AD20 = func_00234278(&D_0023A918);
 }
 

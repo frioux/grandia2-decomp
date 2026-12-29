@@ -1,14 +1,14 @@
 #include "common.h"
 
-extern u8 *D_0023B18C;
+extern u8 *gFldRainSplashes;
 
 void FldRainSplashKill(s32 arg0) {
     s32 temp_new;
     temp_new = arg0 * 0x10;
-    *(D_0023B18C + temp_new) = 0;
+    *(gFldRainSplashes + temp_new) = 0;
 }
 
-extern s32 D_0023B1A0;
+extern s32 gFldRainDropCount;
 extern f32 D_0023B1A4;
 extern f32 D_0023B1A8;
 extern f32 D_0023B1AC;
@@ -25,7 +25,7 @@ extern f32 D_0023B1CC;
 extern s32 D_0023B19C;
 
 void FldRainGetSetup(f32 *out, f32 *out2) {
-    out[0] = D_0023B1A0;
+    out[0] = gFldRainDropCount;
     out[1] = D_0023B1A4;
     out[2] = D_0023B1A8;
     out[3] = D_0023B1AC;

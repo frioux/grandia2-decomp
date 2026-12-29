@@ -13,8 +13,8 @@ typedef struct Node {
 extern Node gsMemNodes[];
 extern Node *gsMemSpareList; /* head of the unused entries */
 extern Node *gsMemList; /* head of the block list */
-extern Node *D_00BBB310;
-extern Node *D_00BBB314;
+extern Node *gsMemListHead;
+extern Node *gsMemListTail;
 extern s32 gsMemFreeUnits; /* free units */
 extern void printf(char *);
 
@@ -40,7 +40,7 @@ void gsMemInit(void) {
 
     gsMemFreeUnits = 0x1440;
     gsMemList = gsMemNodes;
-    D_00BBB310 = D_00BBB314 = gsMemNodes + 1;
+    gsMemListHead = gsMemListTail = gsMemNodes + 1;
     gsMemSpareList = gsMemNodes + 2;
     for (i = 3; i < 511; i++) {
         gsMemNodes[i].next = &gsMemNodes[i + 1];

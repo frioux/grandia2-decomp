@@ -3,7 +3,7 @@
 #include "slots.h"
 
 extern void func_00179B70();
-extern void func_00179CD8(s32, s32 *, s8 *);
+extern void FadeBegin(s32, s32 *, s8 *);
 extern void *CardGetPort(s32, s32);
 extern void CardStartMount(s32);
 extern void CardClosePort();
@@ -25,8 +25,8 @@ extern s32 gCardPortShown;
 extern s32 D_00187B60;
 extern s32 D_00187B64;
 extern s32 D_00187B6C;
-extern s8 D_00187C18;
-extern s32 D_00187C24;
+extern s8 gTitleFading;
+extern s32 gTitleResult;
 extern s32 D_00187C28;
 extern s32 D_00187C50;
 extern void *titlePad;
@@ -174,9 +174,9 @@ block_27:
                 } else {
                     CardSetSaveData(D_0018BA84, &D_00187C50);
                     D_00187CB8 = 1;
-                    D_00187C18 = -1;
-                    D_00187C24 = 0x10000;
-                    func_00179CD8(1, &D_00187C24, &D_00187C18);
+                    gTitleFading = -1;
+                    gTitleResult = 0x10000;
+                    FadeBegin(1, &gTitleResult, &gTitleFading);
                     func_0017B300();
                 }
             } else {
