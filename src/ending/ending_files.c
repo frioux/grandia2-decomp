@@ -1,22 +1,16 @@
+/* The ending's background texture, fonts and message data, from its archive. */
 #include "common.h"
 #include "slots.h"
+#include "title_menu.h"
 #pragma oldas
 
-typedef struct  {
-    u8 unk0[0xC];
-} Item178FA8;
-typedef struct  {
-    u8 unk0[0x2C];
-} Tex178FA8;
-typedef struct  {
-    Item178FA8 *items;
-    s32 count;
-} List178FA8;
+#define ENDING_ARCHIVE 0xA0 /* the partition of the program's files */
+
 extern u8 *gArchiveDirectory[];
 extern s32 gArchiveNextPartition;
 extern s32 gArchiveDirectorySize;
-extern List178FA8 endingTexList;
-extern Item178FA8 D_001826D8[];
+extern struct NJS_TEXLIST endingTexList;
+extern NJS_TEXNAME D_001826D8[];
 extern u8 *D_00182864;
 extern u8 *gFontGlyphs;
 extern u8 *gFontCodeTable;
@@ -35,12 +29,12 @@ extern void MsgSetMapData();
 void EndingLoadResources(void) {
     u8 unused[0x20];
     u8 *buf[2];
-    Tex178FA8 tex[2];
+    NJS_TEXINFO tex[2];
     long i;
     s32 file;
     s64 sectors;
     gArchiveDirectory[0] = EndingHeapAlloc(0xD4);
-    gArchiveNextPartition = 0xA0;
+    gArchiveNextPartition = ENDING_ARCHIVE;
     gArchiveDirectorySize = 0;
     ((s32 (*)(char *)) (*((s32 *) 0x100300)))(D_00182F00);
     gdFsChangeDir(STR_00182FA8);
@@ -51,7 +45,7 @@ void EndingLoadResources(void) {
         s16 w;
         s16 h;
 
-        file = EndingAfsOpenRetry(0xA0, i + 4);
+        file = EndingAfsOpenRetry(ENDING_ARCHIVE, i + 4);
         sectors = (*((s64 (**)(s32)) afsGetSectorsSlot))(file);
         buf[i] = EndingHeapAlloc(sectors * 2048);
         EndingAfsReadStart(file, sectors, buf[i]);
@@ -66,19 +60,19 @@ void EndingLoadResources(void) {
         p += 2;
         h = *((s16 *) p);
         p += 2;
-        (*((void (**)(Tex178FA8 *, u8 *, s32, s32, s32)) njSetTextureInfoSlot))(&tex[i], p, flags | 0x8000, w, h);
-        (*((void (**)(Item178FA8 *, Tex178FA8 *, s32, u32)) njSetTextureNameSlot))(&D_001826D8[i], &tex[i], 0x88000000 + i, 0x40800000);
+        (*((void (**)(NJS_TEXINFO *, u8 *, s32, s32, s32)) njSetTextureInfoSlot))(&tex[i], p, flags | 0x8000, w, h);
+        (*((void (**)(NJS_TEXNAME *, NJS_TEXINFO *, s32, u32)) njSetTextureNameSlot))(&D_001826D8[i], &tex[i], 0x88000000 + i, TEXATTR_MEMORY);
     }
-    endingTexList.items = D_001826D8;
-    endingTexList.count = i;
+    endingTexList.textures = D_001826D8;
+    endingTexList.nbTexture = i;
     EndingLoadTexture(&endingTexList);
-    (*((s32 (**)(List178FA8 *)) njSetTextureSlot))(&endingTexList);
+    (*((s32 (**)(struct NJS_TEXLIST *)) njSetTextureSlot))(&endingTexList);
     njSetTextureNum(0);
     for (i = 0; i < 1; i++) {
         EndingHeapFree(buf[i]);
     }
     for (i = 0; i < 4; i++) {
-        file = EndingAfsOpenRetry(0xA0, (s32) i);
+        file = EndingAfsOpenRetry(ENDING_ARCHIVE, (s32) i);
         sectors = (*((s64 (**)(s32)) afsGetSectorsSlot))(file);
         switch (i) {
             case 0:

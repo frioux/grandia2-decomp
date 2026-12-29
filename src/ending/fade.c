@@ -1,16 +1,32 @@
+/* The full-screen fade to and from black. */
 #include "common.h"
 #include "slots.h"
 
 typedef struct {
     s32 active;
     f32 alpha;
-    s32 unk8;
-    s32 unkC;
+    f32 depth;
+    u32 color;
     f32 target;
     f32 step;
 } ScreenFade;
 
 extern ScreenFade endingFade;
+
+/* never asked for */
+s32 EndingSoftResetRequested(void) {
+    return 0;
+}
+
+void FadeSet(s32 color, f32 alpha) {
+    endingFade.color = color;
+    endingFade.alpha = alpha;
+}
+
+void FadeGet(s32 *color, f32 *alpha) {
+    *color = endingFade.color;
+    *alpha = endingFade.alpha;
+}
 
 void FadeBegin(s32 mode) {
     switch (mode) {
@@ -45,6 +61,7 @@ typedef struct {
 } FlashPacket;
 extern FlashPacket *gEndingWorkBuffer;
 
+/* steps the fade and draws it over everything */
 void FadeDraw(Flash *f) {
     FlashPacket *p;
     FlashVertex *v;
