@@ -132,11 +132,11 @@ void BtlPartyCreate(Formation *formation) {
                 actor->unkF8 = 0;
                 actor->unkFC = 0;
                 actor->queued = 0x80;
-                actor->unkE0 = 0;
+                actor->nextStep = 0;
                 actor->unkAC = 0;
                 actor->unkA4 = 0;
                 actor->angle = 0;
-                actor->unkB0 = 0;
+                actor->turning = 0;
                 actor->scale[0] = actor->scale[1] = actor->scale[2] = 1.0f;
                 actor->offset.x = actor->offset.y = actor->offset.z = actor->unk1C = 0.0f;
                 actor->fade = 1.0f;

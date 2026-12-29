@@ -6,7 +6,7 @@ extern void BtlUnitTurnToTarget(Actor *);
 extern void BtlUnitSetState(void *object, s32 command);
 
 void ActionEnemyChargeMove(Actor *actor) {
-    MemberData *data = actor->data;
+    EnemyData *data = actor->data;
     Skill *skill;
 
     switch (actor->step) {

@@ -53,7 +53,7 @@ typedef struct Actor {
     s32 unkA4;
     s32 angle;              /* +0xA8 */
     s32 unkAC;
-    s32 unkB0;
+    s32 turning;            /* +0xB0 */
     f32 scale[3];           /* +0xB4 */
     s32 unkC0;
     f32 unkC4;
@@ -63,7 +63,7 @@ typedef struct Actor {
     f32 unkD4;
     s32 halted;             /* +0xD8 */
     s32 queued;             /* +0xDC: the state it goes to next */
-    s32 unkE0;
+    s32 nextStep;           /* +0xE0 */
     f32 resume;             /* +0xE4 */
     s32 unkE8;
     s32 unkEC;
@@ -129,16 +129,19 @@ typedef struct Actor {
     s32 unk250;
 } Actor;
 
-/* a party member's skill */
+/* an enemy's skill */
 typedef struct {
     u8 unk0[0x12];
     s16 cost;               /* +0x12: of Actor.points */
     s16 cost2;              /* of Actor.points2 */
     s8 targets;             /* +0x16 */
-    u8 unk17[7];
-    u8 kind;                /* +0x1E */
+    s8 area;                /* +0x17 */
+    u8 unk18[6];
+    s8 kind;                /* +0x1E: of the enemy skill, the shape of the area it covers */
     s8 keep;                /* +0x1F */
-    u8 unk20[6];
+    s16 reach;              /* +0x20 */
+    s16 radius;
+    s16 range;              /* +0x24 */
     s16 time;               /* +0x26 */
     s16 wait;               /* +0x28 */
     u8 unk2A[8];
@@ -147,27 +150,25 @@ typedef struct {
     u8 unk34[8];
 } Skill;
 
-/* `data` of a party member: its motions are stand, run, call, act, end */
+/* `data` of an enemy (unit 4 and up): its motions are stand, run, call, act, end */
 typedef struct {
-    s32 character;
-    u8 unk4[0xC];
-    s32 sheetKind;          /* +0x10: for ActorCalcPartySheet */
-    u8 unk14[0x14];
+    s32 kind;
+    u8 unk4[0x24];
     Motion *motions[5];     /* +0x28 */
     Motion *shapes[5];
     void *events[5];        /* +0x50 */
     u8 unk64[0x78];
     Skill skills[1];        /* +0xDC */
-} MemberData;
+} EnemyData;
 
-/* `data` of an enemy */
+/* `data` of a party member (units 0 to 3) */
 typedef struct {
-    s32 kind;
+    s32 character;          /* 1 and up */
     u8 unk4[0xC];
-    s32 level;              /* +0x10 */
+    s32 sheetKind;          /* +0x10: for ActorCalcPartySheet */
     u8 unk14[0x24];
     Motion *motions[14];    /* +0x38 */
     void *events[14];       /* +0x70 */
-} EnemyData;
+} MemberData;
 
 #endif

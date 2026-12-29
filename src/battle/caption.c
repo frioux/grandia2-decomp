@@ -289,7 +289,7 @@ void BtlCaptionUpdate(void) {
                 } else if (popup->hidden != 0) {
                     TextRender(D_001694D4, 1, 0x12);
                 } else {
-                    TextRender((u8 *)&((MemberData *)actor->data)->skills[actor->skill], 1, 0x12);
+                    TextRender((u8 *)&((EnemyData *)actor->data)->skills[actor->skill], 1, 0x12);
                 }
             }
             popup->state = 0x10;
