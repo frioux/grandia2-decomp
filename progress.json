@@ -172,17 +172,17 @@
     "matched_code": 33060
    },
    "libraries": {
-    "libgcc": {
-     "functions": 31,
-     "matched_functions": 31,
-     "code": 6392,
-     "matched_code": 6392
-    },
     "libgcc startup": {
      "functions": 6,
      "matched_functions": 6,
      "code": 316,
      "matched_code": 316
+    },
+    "libgcc": {
+     "functions": 31,
+     "matched_functions": 31,
+     "code": 6392,
+     "matched_code": 6392
     }
    }
   },
