@@ -8,6 +8,7 @@ extern s32 gMenuRandomMember; /* the one drawn */
 s32 EvtScnrFlagGet(s32 flag);
 
 
+/* draws one of the members, or the extra ones the script flags add */
 s32 MenuPickRandomMember(void) {
     s32 n;
 
@@ -37,7 +38,7 @@ typedef struct {
 
 typedef struct {
     u8 pad0[0xC8];
-    s32 unkC8;
+    s32 cardPort; /* what SaveCardOpen takes */
 } PageData;
 
 extern s8 gMenuOpenStep;
@@ -82,6 +83,7 @@ void SaveCardOpen(s32 value);
 void SaveMessageDraw(s32 value);
 void FadeGet(f32 *sin, f32 *cos);
 
+/* one frame of opening the menu (or the save card screen); 1 when it is open */
 s32 MenuOpenStep(void) {
     f32 sin;
     f32 cos;
@@ -130,7 +132,7 @@ s32 MenuOpenStep(void) {
                 p += 0x5004;
                 gMcMountArea = p;
             }
-            SaveCardOpen(gMenuState.unkC8);
+            SaveCardOpen(gMenuState.cardPort);
             gMenuPartyChanges = 0;
         }
         (*(s32 (**)(void *, s32, s32))memsetSlot)(&gMenuState, 0, 0xC0);

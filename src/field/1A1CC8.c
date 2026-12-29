@@ -19,6 +19,7 @@ s32 EvtScnrFlagGet(s32 flag);
 void MenuFreeTextures(s32 arg);
 void MenuSetupStatusLabels(void);
 
+/* one frame of closing the menu; 1 when it is closed */
 s32 MenuCloseStep(void) {
     s32 done;
     switch (gMenuCloseStep) {
