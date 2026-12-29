@@ -6,5 +6,6 @@
   {"name": "Decompile tooling: function check, m2c drafts, progress report", "done": true},
   {"name": "Battle modules: every function matched", "done": true},
   {"name": "Title, movie, ending and logo programs matched (all but their start-up code)", "done": true},
+  {"name": "BATTLE.BIN matched (all but its start-up code)", "done": true},
   {"name": "Decompiling game functions", "done": false}
 ]
