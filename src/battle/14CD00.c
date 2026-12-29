@@ -1,6 +1,10 @@
-/* Parked: score 290. Loads a special battle's textures and gives each enemy its tables; the store order around the texture calls differs. */
 #include "common.h"
 #include "slots.h"
+
+#undef memFree
+#define memFree ((void (*)(void *)) * (s32 *)memFreeSlot)
+#undef njLoadPvrHeader
+#define njLoadPvrHeader ((u32 * (*)(void *, s32 *, s32)) * (s32 *)njLoadPvrHeaderSlot)
 
 typedef struct {
     s32 name;
@@ -88,34 +92,42 @@ void TutorialLoad(void) {
 
     gTutorial = 0;
     if (gSpecialBattle >= 0x65) {
-        (*(void (**)(s32))func_0029BA28_2Slot)(0);
+        ((void (*)(s32)) * (s32 *)func_0029BA28_2Slot)(0);
         tutorial = func_0010F410(0xE8);
         gTutorial = tutorial;
         if (ArchiveRead(2, 0xF, D_00161878) != 0) {
             tutorial->script = PackEntryCopy(D_00161878, gSpecialBattle - 0x65);
-            pixels = (*(s32 *(**)(s32))memAllocSlot)(0x8000);
+            pixels = ((s32 * (*)(s32)) * (s32 *)memAllocSlot)(0x8000);
             *pixels = 0;
-            (*(void (**)(void *, void *, s32, s32, s32))njSetTextureInfoSlot)(&images[0], pixels, 0x8902, 0x200, 0x20);
+            ((void (*)(void *, void *, s32, s32, s32)) * (s32 *)njSetTextureInfoSlot)(
+                &images[0], pixels, 0x8902, 0x200, 0x20);
             tutorial->count = 5;
             tutorial->list = tutorial->textures;
-            (*(s32 (**)(void *, void *, s32, s32))njSetTextureNameSlot)(tutorial->list, &images[0], 0xF6, 0x40800000);
-            (*(void (**)(void *, void *, s32, s32))njSetTextureNameSlot)(&tutorial->textures[1], &images[0], 0xF7, 0x40800000);
-            (*(void (**)(void *, void *, s32, s32))njSetTextureNameSlot)(&tutorial->textures[2], &images[0], 0xF8, 0x40800000);
-            (*(void (**)(void *, void *, s32, s32, s32))njSetTextureInfoSlot)(&images[1], PackEntry(D_00161878, 5), 0, 0, 0);
+            ((s32 (*)(void *, void *, s32, s32)) * (s32 *)njSetTextureNameSlot)(
+                tutorial->list, &images[0], 0xF6, 0x40800000);
+            ((void (*)(void *, void *, s32, s32)) * (s32 *)njSetTextureNameSlot)(
+                &tutorial->textures[1], &images[0], 0xF7, 0x40800000);
+            ((void (*)(void *, void *, s32, s32)) * (s32 *)njSetTextureNameSlot)(
+                &tutorial->textures[2], &images[0], 0xF8, 0x40800000);
+            ((void (*)(void *, void *, s32, s32, s32)) * (s32 *)njSetTextureInfoSlot)(
+                &images[1], PackEntry(D_00161878, 5), 0, 0, 0);
             flags = njLoadPvrHeader(&header1, &magic1, images[1].name);
             if (flags != 0) {
                 flags -= 2;
                 *flags |= 0x8000;
             }
-            (*(void (**)(void *, void *, s32, s32))njSetTextureNameSlot)(&tutorial->textures[3], &images[1], 0, 0x40000000);
-            (*(void (**)(void *, void *, s32, s32, s32))njSetTextureInfoSlot)(&images[2], PackEntry(D_00161878, 6), 0, 0, 0);
+            ((void (*)(void *, void *, s32, s32)) * (s32 *)njSetTextureNameSlot)(
+                &tutorial->textures[3], &images[1], 0, 0x40000000);
+            ((void (*)(void *, void *, s32, s32, s32)) * (s32 *)njSetTextureInfoSlot)(
+                &images[2], PackEntry(D_00161878, 6), 0, 0, 0);
             flags = njLoadPvrHeader(&header2, &magic2, images[1].name);
             if (flags != 0) {
                 flags -= 2;
                 *flags |= 0x8000;
             }
-            (*(void (**)(void *, void *, s32, s32))njSetTextureNameSlot)(&tutorial->textures[4], &images[2], 0, 0x40000000);
-            (*(s32 (**)(void *))njLoadTextureSlot)(&tutorial->list);
+            ((void (*)(void *, void *, s32, s32)) * (s32 *)njSetTextureNameSlot)(
+                &tutorial->textures[4], &images[2], 0, 0x40000000);
+            ((s32 (*)(void *)) * (s32 *)njLoadTextureSlot)(&tutorial->list);
             memFree(pixels);
             enemy = btlEnemies;
             for (i = 0; i < 8; i++, enemy++) {
@@ -140,8 +152,9 @@ void TutorialLoad(void) {
             }
             tutorial->unk0 = 0;
             tutorial->unk24 = 0;
+            tutorial->unkA8 = 0;
+            tutorial->unkD8 = 0;
             tutorial->unk34 = 0;
-            tutorial->unkA8 = tutorial->unkD8 = 0;
         }
     }
 }

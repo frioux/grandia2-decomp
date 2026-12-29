@@ -1,17 +1,16 @@
-/* Parked: score 585. Draws the rising numbers and their words; a few registers and the order of two stores differ. */
 #include "common.h"
 #include "slots.h"
 
-typedef struct  {
+typedef struct {
     f32 x;
     f32 y;
     f32 z;
 } Vec;
-typedef struct  {
+typedef struct {
     f32 x;
     f32 y;
 } Point;
-typedef struct  {
+typedef struct {
     s32 kind;
     s32 time;
     s32 value;
@@ -21,14 +20,14 @@ typedef struct  {
     Point screen;
     Point push;
 } Popup;
-typedef struct  {
+typedef struct {
     f32 width;
     f32 height;
     s32 unk8;
     s32 unkC;
     u8 unk10[0x10];
 } Glyph;
-typedef struct  {
+typedef struct {
     u8 unk0[0x20];
 } Sprite;
 extern Popup btlHudDamageNums[];
@@ -65,16 +64,17 @@ void func_00137A90(void) {
             color = 0xFFE0C000;
         }
         if (popup->time >= 0x21) {
-            color = (color & 0xFFFFFF) | (((s32) (((64.0f - popup->time) * 0.03125f) * 255.0f)) << 24);
+            color &= 0xFFFFFF;
+            color |= (((s32)(((64.0f - popup->time) * 0.03125f) * 255.0f)) << 24);
         }
         njSetQuadTexture(0, color);
         if (popup->kind & 0x2000) {
             if (popup->time < 0x20) {
                 glyph.width = 1.3f;
+                glyph.height = popup->scale;
             } else {
-                glyph.height = (glyph.width = popup->scale + 0.3f);
+                glyph.width = glyph.height = popup->scale + 0.3f;
             }
-            glyph.height = popup->scale;
             y = popup->screen.y + popup->rise;
         } else {
             glyph.width = (glyph.height = popup->scale);
@@ -82,18 +82,19 @@ void func_00137A90(void) {
         }
         n = func_0010BAF0(popup->value, digits);
         x = popup->screen.x - ((((8 - n) * 15.0f) * glyph.width) * 0.5f);
-        color |= 0xFF;
         for (; n < 8; n++) {
-            func_00118B08(&glyph, &D_001684E0[digits[n]], x + popup->push.x, y + popup->push.y, 0.45454545f);
+            func_00118B08(&glyph, &D_001684E0[digits[n]], x + popup->push.x, y + popup->push.y, 1.0f / 2.2f);
             x += glyph.width * 15.0f;
         }
-        (*((void (**)(u32)) njSetQuadTextureColorSlot))(color | 0xFFFF00);
+        color |= 0xFF;
+        (*((void (**)(u32))njSetQuadTextureColorSlot))(color | 0xFFFF00);
         kind = popup->kind & 0xF;
-        if (((u32) (kind - 2)) < 2) {
-            func_00118B08(&glyph, &D_001685E0[kind], x - ((glyph.width * 15.0f) * 0.33f), y + ((glyph.height * 24.0f) * 0.5f), 0.45869565f);
-        } else
-            if (popup->kind & 0x4000) {
-            func_00118B08(&glyph, &D_00168620, x - ((glyph.width * 15.0f) * 0.33f), y + ((glyph.height * 24.0f) * 0.5f), 0.45869565f);
+        if (((u32)(kind - 2)) < 2) {
+            func_00118B08(&glyph, &D_001685E0[kind], x - ((glyph.width * 15.0f) * 0.33f),
+                y + ((glyph.height * 24.0f) * 0.5f), 1.0f / 2.18f);
+        } else if (popup->kind & 0x4000) {
+            func_00118B08(&glyph, &D_00168620, x - ((glyph.width * 15.0f) * 0.33f), y + ((glyph.height * 24.0f) * 0.5f),
+                1.0f / 2.18f);
         }
         if (popup->kind & 0x200) {
             if (popup->time < 10) {
@@ -104,7 +105,7 @@ void func_00137A90(void) {
                 glyph.height = 1.0f;
                 glyph.width = 1.0f;
             }
-            func_00118B08(&glyph, &D_00168320, popup->screen.x, popup->screen.y - 48.0f, 0.45454545f);
+            func_00118B08(&glyph, &D_00168320, popup->screen.x, popup->screen.y - 48.0f, 1.0f / 2.2f);
         }
         if ((popup->kind & 0x100) && (popup->time >= 5)) {
             if (popup->time < 0x18) {
@@ -115,16 +116,16 @@ void func_00137A90(void) {
                 glyph.height = 1.0f;
                 glyph.width = 1.0f;
             }
-            func_00118B08(&glyph, &D_00168340, popup->screen.x, popup->screen.y, 0.45454545f);
-        } else
-            if (popup->kind & 0x800) {
+            func_00118B08(&glyph, &D_00168340, popup->screen.x, popup->screen.y, 1.0f / 2.2f);
+        } else if (popup->kind & 0x800) {
             if (popup->time < 48.0f) {
-                u32 fade = 0xFFFFFFFF;
+                s32 fade = -1;
                 f32 top;
                 if (popup->time >= 0x21) {
-                    fade = (((s32) (((48.0f - popup->time) * 0.0625f) * 255.0f)) << 24) | 0xFFFFFF;
+                    fade &= 0xFFFFFF;
+                    fade |= ((s32)(((48.0f - popup->time) * 0.0625f) * 255.0f)) << 24;
                 }
-                (*((void (**)(u32)) njSetQuadTextureColorSlot))(fade);
+                (*((void (**)(u32))njSetQuadTextureColorSlot))(fade);
                 glyph.height = 1.0f;
                 glyph.width = 1.0f;
                 top = popup->screen.y;
@@ -135,7 +136,7 @@ void func_00137A90(void) {
                         top -= ((24.0f - (popup->time & 0xFC)) / 24.0f) * 32.0f;
                     }
                 }
-                func_00118B08(&glyph, &D_00168360, popup->screen.x, top, 0.45454545f);
+                func_00118B08(&glyph, &D_00168360, popup->screen.x, top, 1.0f / 2.2f);
             }
         }
     }

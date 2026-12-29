@@ -1,4 +1,3 @@
-/* Parked: score 315. The tutorial script interpreter; a few loads of the camera blend and two jumps differ. */
 #include "common.h"
 #include "slots.h"
 
@@ -138,7 +137,7 @@ void TutorialStep(void) {
             break;
         case 0x16:
             t->script += 4;
-            switch (t->script[-2] + (t->script[-1] << 8)) {
+            switch (*(t->script - 2) + (*(t->script - 1) << 8)) {
             case 0:
                 t->pose = Word(t->script);
                 break;
@@ -173,15 +172,15 @@ void TutorialStep(void) {
                 blend = (njCos(camera->time << 11) + 1.0f) * 0.5f;
                 camera->position[0] = (camera->goal[0] - camera->position[0]) * blend + camera->position[0];
                 camera->position[1] = (camera->goal[1] - camera->position[1]) * blend + camera->position[1];
-                camera->position[3] = (camera->goal[3] - camera->position[3]) * blend + camera->position[3];
                 camera->position[2] = (camera->goal[2] - camera->position[2]) * blend + camera->position[2];
+                camera->position[3] = (camera->goal[3] - camera->position[3]) * blend + camera->position[3];
                 switch (Word(t->script)) {
                 case 0:
-                    camera->time = 0x10;
                     camera->kind = 1;
-                    camera->goal[3] = camera->position[3] * 2.0f;
+                    camera->time = 0x10;
                     camera->goal[2] = camera->position[2] * 2.0f;
                     camera->blend = 0.0f;
+                    camera->goal[3] = camera->position[3] * 2.0f;
                     t->script += 8;
                     break;
                 case 1:
@@ -227,7 +226,9 @@ void TutorialStep(void) {
             s32 character;
 
             if (t->script[1] >= 0xF0) {
-                character = ReadWord(t);
+                character = t->script[1];
+                character = t->script[0] | (character <<= 8); /* matching quirk */
+                t->script += 2;
             } else {
                 character = *t->script++;
             }

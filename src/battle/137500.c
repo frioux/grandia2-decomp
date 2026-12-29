@@ -1,17 +1,16 @@
-/* Parked: score 630. The rising numbers over units; float registers of the sums and a few loads differ. */
 #include "common.h"
 #include "slots.h"
 
-typedef struct  {
+typedef struct {
     f32 x;
     f32 y;
     f32 z;
 } Vec;
-typedef struct  {
+typedef struct {
     f32 x;
     f32 y;
 } Point;
-typedef struct  {
+typedef struct {
     s32 kind;
     s32 time;
     s32 value;
@@ -23,7 +22,7 @@ typedef struct  {
 } Popup;
 extern Popup btlHudDamageNums[];
 extern s32 btlActingUnit;
-extern void UtilWorldToScreen();
+extern void UtilWorldToScreen(s32, Vec *, Point *);
 
 inline static f32 Abs(f32 value) {
     return __builtin_fabsf(value);
@@ -54,13 +53,13 @@ void func_00137500(void) {
             if (popup->time >= 0x21) {
                 popup->scale = ((popup->time - 0x20) * 0.015625f) + 2.0f;
             }
-        } else
-            if (popup->kind & 0x2000) {
+        } else if (popup->kind & 0x2000) {
             if (popup->time < 0x20) {
                 f32 sine = njSin(popup->time << 9);
-                f32 rest = 1.0f - sine;
-                popup->rise = (sine * (-48.0f)) - 48.0f;
-                popup->scale = njCos((s32) (((1.0f - (rest * rest)) * 163840.0f) + 32768.0f));
+
+                popup->rise = -48.0f - sine * 48.0f;
+                sine = 1.0f - (1.0f - sine) * (1.0f - sine);
+                popup->scale = njCos((s32)(sine * 163840.0f + 32768.0f));
             } else {
                 popup->scale = 1.0f - ((popup->time - 32.0f) * 0.0078125f);
             }
@@ -79,22 +78,15 @@ void func_00137500(void) {
             f32 count;
             f32 sumX;
             f32 sumY;
-            sumY = 0.0f;
-            do {
-                UtilWorldToScreen(0, &popup->world, &popup->screen, 0);
-            }
-            while (0);
-            sumX = sumY;
-            count = sumY;
+            UtilWorldToScreen(0, &popup->world, &popup->screen);
+            sumX = count = sumY = 0.0f;
             size = Abs(popup->value);
             popup->screen.y += 64.0f;
             if (size >= 1000.0f) {
                 width = (popup->scale * 12.0f) * 4.0f;
-            } else
-                if (size >= 100.0f) {
+            } else if (size >= 100.0f) {
                 width = (popup->scale * 12.0f) * 3.0f;
-            } else
-                if (size >= 10.0f) {
+            } else if (size >= 10.0f) {
                 width = 2.0f * (popup->scale * 12.0f);
             } else {
                 width = popup->scale * 12.0f;
@@ -113,12 +105,15 @@ void func_00137500(void) {
                 }
             }
             if (count > 0.0f) {
-                f32 dy = (((popup->screen.y + popup->push.y) + popup->rise) - (sumY / count)) * ((popup->scale * 24.0f) / width);
-                f32 dx = (popup->screen.x + popup->push.x) - (sumX / count);
-                f32 length = njSqrt((dx * dx) + (dy * dy));
+                f32 length;
+
+                sumY = (((popup->screen.y + popup->push.y) + popup->rise) - (sumY / count)) *
+                       ((popup->scale * 24.0f) / width);
+                sumX = (popup->screen.x + popup->push.x) - (sumX / count);
+                length = njSqrt((sumX * sumX) + (sumY * sumY));
                 if (length > 1.0f) {
-                    popup->push.x += 2.0f * (dx / length);
-                    popup->push.y += 2.0f * (dy / length);
+                    popup->push.x += 2.0f * (sumX / length);
+                    popup->push.y += 2.0f * (sumY / length);
                 } else {
                     popup->push.y -= 2.0f;
                 }
