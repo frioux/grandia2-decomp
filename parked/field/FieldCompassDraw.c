@@ -1,6 +1,5 @@
-/* Score 1145: the compass, which points at the chosen one of the map's
- * places. Same size; data and control flow are worked out, registers and the
- * order of a few operands differ. */
+/* Score 275: the compass, which points at the chosen one of the map's places. The registers which hold the address of
+ * gSaveData in the loop that finds the next place differ. */
 #include "common.h"
 #include "field_draw.h"
 
@@ -82,7 +81,6 @@ extern void MsgBuildFromString(u8 *text, s32 length);
 extern Actor *PartyMemberGet(s32 index);
 
 s32 FieldCompassDraw(void) {
-    f32 k_0_2f = 0.2f;
     NJS_POINT3 way;
     Place *place = D_0023A394;
     Anims anims = D_00240BE0;
@@ -94,7 +92,6 @@ s32 FieldCompassDraw(void) {
     f32 len;
     f32 dx;
     f32 dz;
-    f32 size;
     s32 turn;
     s32 i;
     Actor *actor;
@@ -192,28 +189,22 @@ s32 FieldCompassDraw(void) {
     }
     if (FieldCamGetZoomMode() >= 2) {
         if (D_002373EC <= 1000.0f) {
-            gFieldCompassSprites[2].sx = (gFieldCompassSprites[2].sy = 0.0f);
-        } else
-            if (D_002373EC <= 12000.0f) {
-            size = (((D_002373EC - 1000.0f) / 11000.0f) * 0.7f) + 0.3;
-            gFieldCompassSprites[2].sx = (gFieldCompassSprites[2].sy = size);
+            gFieldCompassSprites[2].sx = gFieldCompassSprites[2].sy = 0.0f;
+        } else if (D_002373EC <= 12000.0f) {
+            gFieldCompassSprites[2].sx = gFieldCompassSprites[2].sy = (D_002373EC - 1000.0f) / 11000.0f * 0.7f + 0.3;
         } else {
-            gFieldCompassSprites[2].sx = (gFieldCompassSprites[2].sy = 1.0f);
+            gFieldCompassSprites[2].sx = gFieldCompassSprites[2].sy = 1.0f;
         }
     } else {
         if (D_002373EC <= 7500.0f) {
-            do {
-            }
-            while (0);
             if (D_002373EC <= 1600.0f) {
-                size = (D_002373EC / 1600.0f) * 0.8f;
+                gFieldCompassSprites[2].sx = gFieldCompassSprites[2].sy = D_002373EC / 1600.0f * 0.8f;
             } else {
-                size = (((D_002373EC - 1600.0f) / 5900.0f) * k_0_2f) + 0.8f;
+                gFieldCompassSprites[2].sx = gFieldCompassSprites[2].sy = (D_002373EC - 1600.0f) / 5900.0f * 0.2f + 0.8f;
             }
         } else {
-            size = 1.0f;
+            gFieldCompassSprites[2].sx = gFieldCompassSprites[2].sy = 1.0f;
         }
-        gFieldCompassSprites[2].sx = (gFieldCompassSprites[2].sy = size);
     }
     gFieldCompassDistance = D_002373EC;
     ((void (*)(NJS_SPRITE *, s32, f32, u32)) (*((s32 *) 0x100614)))(&gFieldCompassSprites[0], 1, -16.0f, 0x21);

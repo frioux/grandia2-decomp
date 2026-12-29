@@ -1,6 +1,4 @@
-/* Score 1480: 9 instructions shorter than the disc. */
 #include "common.h"
-/* G: 8 */
 
 typedef struct  {
     u8 pad0[0x4C];
@@ -30,82 +28,88 @@ typedef struct  {
 typedef struct  {
     s32 v[8];
 } Stats1C8E60;
-extern Item1C8E60 *gItemTable[];
+extern Item1C8E60 *gItemTable;
 extern Row1C8E60 *gSetSkillBookTable;
 extern Skill1C8E60 *gSetSkillTable;
 
+/* adds what the skills of the worn set books give to the elements, kept to 0..9 */
 void MemberAddSetSkillBonus(Who1C8E60 *who, Stats1C8E60 *stats) {
+    Item1C8E60 *item = gItemTable;
+    Row1C8E60 *row = gSetSkillBookTable;
+    Skill1C8E60 *skill = gSetSkillTable;
+    Data1C8E60 *data;
+    s32 id;
     s32 i;
     s32 j;
     f32 rate;
-    Skill1C8E60 *skill;
-    s32 id;
-    Data1C8E60 *data;
-    Row1C8E60 *row;
+
     for (i = 0; i < who->count; i++) {
         id = who->ids[i];
         if (id == 0) {
             continue;
         }
-        data = (Data1C8E60 *) (((u8 *) gItemTable[0]) + gItemTable[0][id].data);
-        row = &gSetSkillBookTable[data->kind];
+        item = gItemTable;
+        item += id;
+        data = (Data1C8E60 *) ((u8 *) gItemTable + item->data);
+        row = gSetSkillBookTable;
+        row += data->kind;
         skill = gSetSkillTable;
         skill += row->entry[who->levels[i]][0];
         rate = 100.0f;
-        for (j = 0; j < (row->entry[who->levels[i]][1] - 1); j++) {
+        for (j = 0; j < row->entry[who->levels[i]][1] - 1; j++) {
             rate += skill->step;
         }
         rate /= 100.0f;
-        stats->v[0] = stats->v[0] + (skill->grow[0] * rate);
+        stats->v[0] += skill->grow[0] * rate;
         if (stats->v[0] < 0) {
             stats->v[0] = 0;
         }
         if (stats->v[0] >= 10) {
             stats->v[0] = 9;
         }
-        stats->v[1] = stats->v[1] + (skill->grow[1] * rate);
+        stats->v[1] += skill->grow[1] * rate;
         if (stats->v[1] < 0) {
             stats->v[1] = 0;
         }
         if (stats->v[1] >= 10) {
             stats->v[1] = 9;
         }
-        stats->v[2] = stats->v[2] + (skill->grow[2] * rate);
+        stats->v[2] += skill->grow[2] * rate;
         if (stats->v[2] < 0) {
             stats->v[2] = 0;
         }
         if (stats->v[2] >= 10) {
             stats->v[2] = 9;
         }
-        stats->v[3] = stats->v[3] + (skill->grow[3] * rate);
+        stats->v[3] += skill->grow[3] * rate;
         if (stats->v[3] < 0) {
             stats->v[3] = 0;
         }
         if (stats->v[3] >= 10) {
             stats->v[3] = 9;
         }
-        stats->v[4] = stats->v[4] + (skill->grow[4] * rate);
+        stats->v[4] += skill->grow[4] * rate;
         if (stats->v[4] < 0) {
             stats->v[4] = 0;
         }
         if (stats->v[4] >= 10) {
             stats->v[4] = 9;
         }
-        stats->v[5] = stats->v[5] + (skill->grow[5] * rate);
+        stats->v[5] += skill->grow[5] * rate;
         if (stats->v[5] < 0) {
             stats->v[5] = 0;
         }
         if (stats->v[5] >= 10) {
             stats->v[5] = 9;
         }
-        stats->v[6] = stats->v[6] + (skill->grow[6] * rate);
+        stats->v[6] += skill->grow[6] * rate;
         if (stats->v[6] < 0) {
             stats->v[6] = 0;
         }
         if (stats->v[6] >= 10) {
             stats->v[6] = 9;
         }
-        stats->v[7] = stats->v[7] + (skill->grow[7] * rate);
+        stats->v[7] += skill->grow[7] * rate;
         if (stats->v[7] < 0) {
             stats->v[7] = 0;
         }

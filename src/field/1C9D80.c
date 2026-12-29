@@ -1,4 +1,3 @@
-/* Score 1235: the disc keeps the shared return of -1 in the middle, after the last check. */
 #include "common.h"
 
 typedef struct {
@@ -25,7 +24,7 @@ typedef struct {
 
 typedef struct {
     u8 pad0[0x12];
-    u8 currency;
+    s8 currency;
     u8 pad13[0x21];
     s16 cost[0x1A];
 } Skill1C9D80;
@@ -51,8 +50,6 @@ s32 SkillBookLearnMagic(s16 id, s16 slot) {
     s32 cost;
     s32 total;
     s32 i;
-    s32 level;
-    u8 currency;
 
     item = &items[id];
     cost = item->book;
@@ -67,27 +64,24 @@ s32 SkillBookLearnMagic(s16 id, s16 slot) {
     for (i = 0; i < 6; i++) {
         total += sets->slot[i].level;
     }
-    level = sets->slot[slot].level;
-    if (level < 5) {
-        currency = skills->currency;
-        if ((s8) currency == 1 && pack->points8 < skills->cost[level]) {
-            return -1;
-        }
-        if ((s8) currency == 2 && pack->pointsC < skills->cost[sets->slot[slot].level]) {
-            return -1;
-        }
-        if (total < sets->slot[slot].need) {
-            return -1;
-        }
-        if ((s8) currency == 1) {
-            pack->points8 -= skills->cost[sets->slot[slot].level];
-            currency = skills->currency;
-        }
-        if ((s8) currency == 2) {
-            pack->pointsC -= skills->cost[sets->slot[slot].level];
-        }
-        sets->slot[slot].level++;
-        return 1;
+    if (sets->slot[slot].level >= 5) {
+        return -1;
     }
-    return -1;
+    if (skills->currency == 1 && pack->points8 < skills->cost[sets->slot[slot].level]) {
+        return -1;
+    }
+    if (skills->currency == 2 && pack->pointsC < skills->cost[sets->slot[slot].level]) {
+        return -1;
+    }
+    if (total < sets->slot[slot].need) {
+        return -1;
+    }
+    if (skills->currency == 1) {
+        pack->points8 -= skills->cost[sets->slot[slot].level];
+    }
+    if (skills->currency == 2) {
+        pack->pointsC -= skills->cost[sets->slot[slot].level];
+    }
+    sets->slot[slot].level++;
+    return 1;
 }

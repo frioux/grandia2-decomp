@@ -1,4 +1,5 @@
-/* Score 1280: right length; registers, operands or order differ. */
+/* Score 900: the picture's address and the frame counter's hold swapped registers. With memcpySlot's address used
+   directly the copies match, but the next card's address takes the register of the frame counter's. */
 #include "common.h"
 #include "field_draw.h"
 
@@ -66,7 +67,7 @@ void ShopDrawMemberCards(void) {
     MemberSlot *slot = gShopCards;
     s32 i;
     s32 k;
-    s32 index;
+    s32 index; s32 sel; s32 cat;
     s32 member;
     s32 before;
     s32 after;
@@ -75,7 +76,7 @@ void ShopDrawMemberCards(void) {
     sprite.sy = 1.0f;
     sprite.p.z = 0.0f;
     ShopCardsStep();
-    for (i = 0; i < gMenuMemberCount; i++, slot++) {
+    for (i = 0; i < gMenuMemberCount; slot++, i++) {
         sprite.p.x = slot->x;
         member = gMenuMembers[i];
         sprite.tlist = &msgFaceTexList;
@@ -87,12 +88,11 @@ void ShopDrawMemberCards(void) {
             sprite.tlist = &gMenuTexList;
             sprite.tanim = gMenuDigitAnim;
             if ((gShopScreen & 0xF00) == 0x100) {
-                index = gShopCursor.selected;
-                index += gShopCursor.category << 8;
+                cat = gShopCursor.category; sel = gShopCursor.selected;
             } else {
-                index = gShopCursor.sellSelected;
-                index += gShopCursor.sellCategory << 8;
+                cat = gShopCursor.sellCategory; sel = gShopCursor.sellSelected;
             }
+            index = (cat << 8) + sel;
             if (ItemCanMemberUse(member, gMenuItemLists[index]) != 0) {
                 Chara *source = &gMembers[member];
                 ((s32 (*)(void *, void *, s32)) D_001019A0)(&chara[0], source, 0x6C);
