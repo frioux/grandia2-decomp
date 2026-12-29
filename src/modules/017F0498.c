@@ -8,7 +8,7 @@ typedef struct { s32 w[3]; } Block12;
 extern u8 btlUnitsPtr[];
 extern s32 func_017F0078(s32);
 extern s32 func_017F03C0(s32);
-extern s32 func_017F0CE8();
+extern s32 FxMod17FDraw();
 extern s32 BtlMod17FCameraShot();
 extern s32 func_017F35C0(s32, s32, s32, s32);
 extern s32 func_017F4088(s32);
@@ -31,7 +31,7 @@ void FxMod17FUpdate(s32 a0) {
     case 0:
         M(s32, v8, 0x1c) = 1;
         *(s32 *)v8 = 0;
-        M(s32, a0, 0x24) = func_017F0CE8;
+        M(s32, a0, 0x24) = FxMod17FDraw;
         M(s32, a0, 0xc) = 0;
         CameraStart(4, 128, M(s32, a0, 0x18), 0);
         M(s32, a0, 0x8)++;

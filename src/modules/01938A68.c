@@ -10,7 +10,7 @@ extern s32 BtlMod193MoveRelease(s32);
 extern s32 BtlMod193MoveFinish(s32);
 extern s32 func_019385D8(s32);
 extern s32 func_01938968(s32);
-extern s32 func_01939B40();
+extern s32 BtlMod193Unit4Attack1Draw();
 extern s32 func_01939DC8(s32);
 extern s32 func_01939EA0(s32);
 extern s32 FxMod193Spawn(s32, s32);
@@ -81,7 +81,7 @@ void func_01938A68(s32 a0) {
             M(s32, a0, 0x34) = 0;
             M(f32, v4, 0xe8) = 1.0f;
             M(s32, v4, 0xec) = 0;
-            M(s32, a0, 0x104) = func_01939B40;
+            M(s32, a0, 0x104) = BtlMod193Unit4Attack1Draw;
             M(s32, v4, 0xe0) = EnvLightAlloc(0x30000);
             M(s32, v4, 0xe4) = EnvLightAlloc(0x30000);
             EnvLightSetColor(M(s32, v4, 0xe0), 1.0f, -0.4f, -0.9f, 0.6f);
@@ -107,7 +107,7 @@ void func_01938A68(s32 a0) {
                     FxMod193Spawn(a0, 54);
                 }
             }
-            if (KeyListFind(a0, 3, 0)) {
+            if (BtlMotionEventFind(a0, 3, 0)) {
                 CameraStart(0, 48, a0, BtlMod193CameraShot3);
                 M(f32, v4, 0xec) = 1.0f;
                 M(s32, a0, 0x54)++;
@@ -118,7 +118,7 @@ void func_01938A68(s32 a0) {
             M(f32, v4, 0xdc) = ((M(f32, v4, 0xe8) * 0.5f) * (((((f32)(syRand())) / 32768.0f) * 0.5f) + 0.5f));
             FxMod193Spawn(a0, 34);
             FxMod193Spawn(a0, 54);
-            if (KeyListFind(a0, 3, 0)) {
+            if (BtlMotionEventFind(a0, 3, 0)) {
                 BtlFadeStart(1, 0xfff0e0ff, 0xc060f0, 24);
                 BtlCamShakeStart(30, 4e+01f, 8.0f, 3e+01f, 8.0f, 0);
                 M(s32, a0, 0x54)++;

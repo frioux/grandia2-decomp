@@ -10,7 +10,7 @@ extern u8 D_019780A0[];
 extern u8 D_019780F0[];
 extern s32 func_01975398(s32);
 extern s32 func_01975658(s32);
-extern s32 func_01976428();
+extern s32 BtlMod197MovieCallback();
 
 void func_01975720(s32 a0) {
     s32 v4;
@@ -65,7 +65,7 @@ void func_01975720(s32 a0) {
         case 1:
             if (M(s32, a0, 0x4c) == 8) {
                 BtlMoviePlay(D_019780A0, 4);
-                movSetSizeCallback(*(s32 *)(*(s32 *)btlMoviePlayerPtr), func_01976428, *(s32 *)(*(s32 *)btlMoviePlayerPtr));
+                movSetSizeCallback(*(s32 *)(*(s32 *)btlMoviePlayerPtr), BtlMod197MovieCallback, *(s32 *)(*(s32 *)btlMoviePlayerPtr));
                 M(s32, a0, 0x54)++;
             } else if (M(s32, a0, 0x4c) >= 16) {
                 v10 = ((s32 (*)(s32))(M(s32, *(s32 *)(*(s32 *)(*(s32 *)btlMoviePlayerPtr)), 0x20)))(*(s32 *)(*(s32 *)btlMoviePlayerPtr));

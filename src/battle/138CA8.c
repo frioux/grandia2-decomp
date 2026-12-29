@@ -29,7 +29,7 @@ typedef struct {
 } Vec2f;
 
 extern Popup *btlHudMissMarkers[];
-extern u8 D_00168980[];
+extern u8 btlHudMissSprite[];
 extern void UtilWorldToScreen(s32, Vec3f *, Vec2f *);
 extern void BtlSpriteDraw(Style *, u8 *, f32, f32, f32);
 
@@ -58,7 +58,7 @@ void BtlHudMissMarkersDraw(void) {
                 SLOT(void (*)(s32, u32), 0x1009F4)(5, ((s32)(t * 255.0f) << 24) | 0xFFFFFF);
                 t = 1.0f - t;
                 t = t * t * 70.0f;
-                BtlSpriteDraw(&style, D_00168980, screen.x, screen.y - t, 0.43103445f);
+                BtlSpriteDraw(&style, btlHudMissSprite, screen.x, screen.y - t, 0.43103445f);
                 break;
             }
             case 2:
@@ -67,7 +67,7 @@ void BtlHudMissMarkersDraw(void) {
                 } else {
                     SLOT(void (*)(s32, u32), 0x1009F4)(5, ((s32)((0x40 - popup->timer) * 0xFF * 0.03125f) << 24) | 0xFFFFFF);
                 }
-                BtlSpriteDraw(&style, D_00168980, screen.x, screen.y, 0.43103445f);
+                BtlSpriteDraw(&style, btlHudMissSprite, screen.x, screen.y, 0.43103445f);
                 break;
             }
         }

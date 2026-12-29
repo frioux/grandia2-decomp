@@ -136,7 +136,7 @@ void BtlMod103Move134Proc(s32 a0) {
             if (M(f32, a0, 0x108) < 0.0f) {
                 M(s32, a0, 0x108) = 0;
             }
-            if (KeyListFind(a0, 3, 0)) {
+            if (BtlMotionEventFind(a0, 3, 0)) {
                 SePlay(0x268, (a0 + 128));
                 SePlay(0x27e, (a0 + 128));
                 func_01030FD8(a0, 0);

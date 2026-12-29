@@ -83,7 +83,7 @@ typedef struct  {
     u8 pad0[2];
     s16 count;
 } S239840;
-extern u8 D_0023980B;
+extern u8 gFieldShadowFlags;
 extern S239840 gParty;
 extern s32 gShadowMode;
 extern S21BF10Member *PartyMemberGet(s32);
@@ -93,7 +93,7 @@ void ShadowDrawParty(void) {
     S21BF10Member *member;
     S239E58Model *model;
     s32 i;
-    if (!(D_0023980B & 1)) {
+    if (!(gFieldShadowFlags & 1)) {
         return;
     }
     for (i = 0; i < gParty.count; i++) {

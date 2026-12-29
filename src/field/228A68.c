@@ -53,8 +53,8 @@ typedef struct {
 } Emitter;
 
 extern NJS_MATRIX gFieldInvViewMatrix;
-extern f32 D_002497A0[4];
-extern f32 D_002497B0[4];
+extern f32 gParticlePoint[4];
+extern f32 gParticleDirection[4];
 extern s32 MtxLoad(NJS_MATRIX *);
 extern void MtxTransformFull(f32 *, f32 *);
 extern void AnglesToVec(f32 *, s32, s32);
@@ -81,20 +81,20 @@ void ParticleEmitterUpdate(Emitter *emitter) {
     if (parent != NULL) {
         MtxLoad(&gFieldInvViewMatrix);
         (*(void (**)(NJS_MATRIX *, NJS_MATRIX *)) njMultiMatrixSlot)(NULL, &parent->matrix);
-        v = D_002497A0;
+        v = gParticlePoint;
         *v++ = emitter->pos.x;
         *v++ = emitter->pos.y;
         *v++ = emitter->pos.z;
         *v = 1.0f;
-        v = D_002497A0;
+        v = gParticlePoint;
         MtxTransformFull(v, v);
     } else {
-        v = D_002497A0;
+        v = gParticlePoint;
         *v++ = emitter->pos.x;
         *v++ = emitter->pos.y;
         *v = emitter->pos.z;
     }
-    v = D_002497A0;
+    v = gParticlePoint;
     emitter->worldPos.x = *v++;
     emitter->worldPos.y = *v++;
     emitter->worldPos.z = *v;
@@ -154,19 +154,19 @@ void ParticleEmitterUpdate(Emitter *emitter) {
             range = emitter->lifeRange;
             value = value + RAND * range - range * 0.5f;
             p->life = value;
-            v = D_002497A0;
+            v = gParticlePoint;
             *v++ = emitter->pos.x;
             *v++ = emitter->pos.y;
             *v++ = emitter->pos.z;
             *v = 1.0f;
-            v = D_002497A0;
+            v = gParticlePoint;
             *v += x;
             v += 2;
             *v += z;
             if (emitter->parent != NULL) {
-                MtxTransformFull(D_002497A0, D_002497A0);
+                MtxTransformFull(gParticlePoint, gParticlePoint);
             }
-            v = D_002497A0;
+            v = gParticlePoint;
             p->pos.x = *v++;
             p->pos.y = *v++;
             p->pos.z = *v;
@@ -181,12 +181,12 @@ void ParticleEmitterUpdate(Emitter *emitter) {
             turn = emitter->yawRange;
             yaw = yaw + RAND * 2.0f * turn - turn;
             if (emitter->parent != NULL) {
-                AnglesToVec(D_002497B0, pitch, yaw);
-                D_002497B0[3] = 0.0f;
-                MtxTransformFull(D_002497B0, D_002497B0);
-                p->speed.x = D_002497B0[0] * -speed;
-                p->speed.y = D_002497B0[1] * -speed;
-                p->speed.z = D_002497B0[2] * -speed;
+                AnglesToVec(gParticleDirection, pitch, yaw);
+                gParticleDirection[3] = 0.0f;
+                MtxTransformFull(gParticleDirection, gParticleDirection);
+                p->speed.x = gParticleDirection[0] * -speed;
+                p->speed.y = gParticleDirection[1] * -speed;
+                p->speed.z = gParticleDirection[2] * -speed;
             } else {
                 AnglesToVec(&dir->x, pitch, yaw);
                 p->speed.x *= -speed;

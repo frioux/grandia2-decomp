@@ -23,7 +23,7 @@ typedef struct {
     Work *work;
 } Object;
 
-void func_0014FC00(Object *object) {
+void VictoryTossedDraw(Object *object) {
     Shape *shape = object->work->shape;
 
     njPushMatrixEx();

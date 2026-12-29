@@ -47,7 +47,7 @@ void func_010A0420(s32 a0) {
             M(s32, a0, 0x54)++;
         default:
             BtlUnitTurnToTarget(a0);
-            if (KeyListFind(a0, 3, 0)) {
+            if (BtlMotionEventFind(a0, 3, 0)) {
                 M(s32, a0, 0x54)++;
                 if (M(s32, a0, 0x54) >= 5) {
                     vC = ((struct { u8 pad[252]; struct { s16 a; u8 p[58]; } e[1]; } *)v4)->e[M(s32, a0, 0x74)].a;

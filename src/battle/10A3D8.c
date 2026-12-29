@@ -7,7 +7,7 @@ typedef struct {
 } Slot0010A3D8;
 
 extern Slot0010A3D8 btlParty[4];
-extern u8 D_001655D8[4];
+extern u8 btlSetupParty[4];
 extern s32 btlRageDisabled;
 
 /* Gives each character of the party a slot of its own. */
@@ -18,7 +18,7 @@ void BtlPartyRecordsInit(void) {
     s32 j;
 
     slot = btlParty;
-    code = D_001655D8;
+    code = btlSetupParty;
     for (i = 0; i < 4; i++, slot++) {
         slot->index = i;
         slot->code = 0;

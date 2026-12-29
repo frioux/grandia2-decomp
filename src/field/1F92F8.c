@@ -9,8 +9,8 @@ extern void FieldCompassSpritesInit(void);
 extern void MsgTileGridInit(void);
 extern s32 MenuLoadResourcesStep(void);
 extern s32 FieldStartupPartySetup(void);
-extern void func_001F9090(void);
-extern void func_001FD000(void);
+extern void FieldAfsPartitionsLoad(void);
+extern void FieldMapListRead(void);
 extern void McInit(void);
 extern s32 FieldIniStartMapGet(void);
 extern s32 FieldIniStartPointGet(void);
@@ -34,7 +34,7 @@ void FieldStateBoot(void) {
     switch (gFieldBootStep) {
     case 0:
         SndInit();
-        func_001F9090();
+        FieldAfsPartitionsLoad();
         gFieldBootStep++;
         break;
     case 1:
@@ -72,7 +72,7 @@ void FieldStateBoot(void) {
         FieldPartyArrange();
         MsgTileGridInit();
         FieldCompassSpritesInit();
-        func_001FD000();
+        FieldMapListRead();
         ScriptFlagsSet(0x1A, 7, 3);
         gFieldBootStep++;
         break;

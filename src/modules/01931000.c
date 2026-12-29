@@ -8,7 +8,7 @@ typedef struct { u8 b[60]; } Block60;
 extern u8 btlUnitsPtr[];
 extern u8 dbgAiSkillPtr[];
 extern u8 btlPhasePtr[];
-extern u8 D_0010837C[];
+extern u8 btlEnemyAltSetPtr[];
 
 void func_01931000(s32 a0) {
     s32 v4;
@@ -21,7 +21,7 @@ void func_01931000(s32 a0) {
     v8 = M(s32, a0, 0x11c);
     switch (*(s32 *)(*(s32 *)btlPhasePtr)) {
     case 128:
-        if (*(s32 *)(*(s32 *)D_0010837C)) {
+        if (*(s32 *)(*(s32 *)btlEnemyAltSetPtr)) {
             if (!(M(s32, v8, 0x14) || (M(s32, *(s32 *)btlUnitsPtr, 0x134) > ((M(s32, *(s32 *)btlUnitsPtr, 0x130)) / 2)))) {
                 M(s32, v8, 0x14) = 1;
             }

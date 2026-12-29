@@ -35,7 +35,7 @@ extern volatile s32 _sceCdNCmdSema;
 extern volatile s32 _sceCdNCmdBusy;
 extern volatile s32 _sceCdCbCmd;
 extern sceSifClientData _sceCdNCmdClient;
-extern u32 D_01146940[];
+extern u32 _sceCdReadChainData[];
 extern s32 _sceCdReadPos;
 
 s32 _sceCdCheckNCmd(s32);
@@ -69,16 +69,16 @@ s32 sceCdReadChain(sceCdRChain *tag, sceCdRMode *mode) {
         if (tag->lsn == 0xFFFFFFFF) {
             break;
         }
-        D_01146940[i] = tag->lsn;
+        _sceCdReadChainData[i] = tag->lsn;
     }
     n = i / 3 * 3;
-    D_01146940[n] = 0xFFFFFFFF;
-    D_01146940[n + 1] = 0xFFFFFFFF;
-    D_01146940[n + 2] = 0xFFFFFFFF;
-    ((u8 *) D_01146940)[0x30C] = mode->trycount;
-    ((u8 *) D_01146940)[0x30D] = mode->spindlctrl;
-    ((u8 *) D_01146940)[0x30E] = mode->datapattern;
-    D_01146940[0xC4] = (u32) &_sceCdReadPos;
+    _sceCdReadChainData[n] = 0xFFFFFFFF;
+    _sceCdReadChainData[n + 1] = 0xFFFFFFFF;
+    _sceCdReadChainData[n + 2] = 0xFFFFFFFF;
+    ((u8 *) _sceCdReadChainData)[0x30C] = mode->trycount;
+    ((u8 *) _sceCdReadChainData)[0x30D] = mode->spindlctrl;
+    ((u8 *) _sceCdReadChainData)[0x30E] = mode->datapattern;
+    _sceCdReadChainData[0xC4] = (u32) &_sceCdReadPos;
     switch (mode->datapattern) {
     case 0:
         size = 0x800;
@@ -98,21 +98,21 @@ s32 sceCdReadChain(sceCdRChain *tag, sceCdRMode *mode) {
         printf(D_00400320);
     }
     for (i = 1; i < n; i += 3) {
-        if (!(D_01146940[i + 1] & 1)) {
+        if (!(_sceCdReadChainData[i + 1] & 1)) {
             if (_sceCdDebug > 0) {
-                printf(D_00400338, D_01146940[i + 1], D_01146940[i] * size);
+                printf(D_00400338, _sceCdReadChainData[i + 1], _sceCdReadChainData[i] * size);
             }
-            sceSifWriteBackDCache((void *) D_01146940[i + 1], D_01146940[i] * size);
+            sceSifWriteBackDCache((void *) _sceCdReadChainData[i + 1], _sceCdReadChainData[i] * size);
         }
     }
-    sceSifWriteBackDCache(D_01146940, 0x18);
+    sceSifWriteBackDCache(_sceCdReadChainData, 0x18);
     sceSifWriteBackDCache(&_sceCdReadPos, 4);
     if (_sceCdDebug > 0) {
         printf(D_00400368);
     }
     _sceCdCbCmd = 1;
     _sceCdNCmdBusy = 1;
-    if (sceSifCallRpc(&_sceCdNCmdClient, 0xF, 1, D_01146940, 0x314, 0, 0, _sceCdGenericCallback, &_sceCdCbCmd) < 0) {
+    if (sceSifCallRpc(&_sceCdNCmdClient, 0xF, 1, _sceCdReadChainData, 0x314, 0, 0, _sceCdGenericCallback, &_sceCdCbCmd) < 0) {
         _sceCdCbCmd = 0;
         _sceCdNCmdBusy = 0;
         SignalSema(_sceCdNCmdSema);

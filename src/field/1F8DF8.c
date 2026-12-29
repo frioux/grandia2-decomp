@@ -13,7 +13,7 @@ extern s32 D_00239818;
 extern s32 gFieldHeapFreeAtStart;
 extern s32 gFieldHeapBlockAtStart;
 extern s32 gCamMatrixStack;
-extern s32 D_00239418;
+extern s32 gFieldBufferBlock;
 extern u8 *gFieldWorkBuffer;
 extern u8 *gFieldNodeShapeBuffer;
 extern s32 gLibVersion;
@@ -21,7 +21,7 @@ extern s32 gLibVersion;
 void FieldMemLayoutInit(void);
 
 /* Sets the screen up for the video mode in use. */
-void func_001F8DF8(void) {
+void FieldNinjaInit(void) {
     s32 mode;
     f32 scale;
 
@@ -51,7 +51,7 @@ void func_001F8DF8(void) {
     syMallocStat(&gFieldHeapFreeAtStart, &gFieldHeapBlockAtStart);
     FieldMemLayoutInit();
     njInitMatrix(gCamMatrixStack, 0x40, 1);
-    D_00239418 = (s32)gFieldWorkBuffer;
+    gFieldBufferBlock = (s32)gFieldWorkBuffer;
     (*(void (**)(u8 *, s32))njInit3DSlot)(gFieldWorkBuffer, 0x800);
     gFieldNodeShapeBuffer = gFieldWorkBuffer + 0x21000;
     (*(void (**)(u8 *))func_002595A0Slot)(gFieldNodeShapeBuffer);

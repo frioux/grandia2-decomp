@@ -5,7 +5,7 @@
 
 extern u8 D_01046040[];
 
-void func_0103BB20(s32 a0, s32 a1, s32 a2, s32 a3) {
+void BtlMod103Move75MovieFrame(s32 a0, s32 a1, s32 a2, s32 a3) {
     s32 v10;
     s32 v14;
     v10 = *(s32 *)D_01046040;

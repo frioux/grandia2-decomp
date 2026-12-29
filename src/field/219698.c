@@ -53,7 +53,7 @@ extern f32 gFldLightDiffuseIntensity;
 extern f32 gFldLightAmbientIntensity;
 extern LightItem *gModelLightList;
 
-void func_00219698(void) {
+void FldPointLightApplyChr(void) {
     f32 intensity;
     f32 scale;
     s32 count;

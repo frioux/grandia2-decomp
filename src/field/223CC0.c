@@ -1,11 +1,11 @@
 #include "common.h"
 
-extern s32 D_0023B1D0;
-extern s32 D_0023B1D4;
-extern s32 D_0023B1D8;
-extern s32 D_0023B1DC;
-extern s32 D_0023B1E0;
-extern s32 D_0023B1E4;
+extern s32 gFldRainCameraMode;
+extern s32 gFldRainAdditive;
+extern s32 gFldRainHeadAlpha;
+extern s32 gFldRainTailAlpha;
+extern s32 gFldRainHeadShade;
+extern s32 gFldRainTailShade;
 
 typedef struct {
     s32 unk0;
@@ -21,21 +21,21 @@ typedef struct {
 
 void FldRainSetFlags(S223CC0_arg0 *arg0, s32 arg1) {
     if (arg1 & 1) {
-        D_0023B1D0 = arg0->unk0 & 1;
+        gFldRainCameraMode = arg0->unk0 & 1;
     }
     if (arg1 & 2) {
-        D_0023B1D4 = arg0->unk4 & 1;
+        gFldRainAdditive = arg0->unk4 & 1;
     }
     if (arg1 & 4) {
-        D_0023B1D8 = (s32) arg0->unk8;
+        gFldRainHeadAlpha = (s32) arg0->unk8;
     }
     if (arg1 & 8) {
-        D_0023B1DC = (s32) arg0->unkC;
+        gFldRainTailAlpha = (s32) arg0->unkC;
     }
     if (arg1 & 0x10) {
-        D_0023B1E0 = (s32) arg0->unk10;
+        gFldRainHeadShade = (s32) arg0->unk10;
     }
     if (arg1 & 0x20) {
-        D_0023B1E4 = (s32) arg0->unk14;
+        gFldRainTailShade = (s32) arg0->unk14;
     }
 }

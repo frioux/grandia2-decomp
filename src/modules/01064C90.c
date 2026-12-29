@@ -5,7 +5,7 @@
 
 extern u8 D_0106B0A0[];
 
-void func_01064C90(s32 a0, s32 a1, s32 a2, s32 a3) {
+void BtlMod106Move86MovieFrame(s32 a0, s32 a1, s32 a2, s32 a3) {
     s32 v10;
     s32 v14;
     v10 = *(s32 *)D_0106B0A0;

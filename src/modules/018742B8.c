@@ -14,7 +14,7 @@ extern s32 BtlMod187MoveRelease(s32);
 extern s32 BtlMod187MoveFinish(s32);
 extern s32 func_01873E38(s32);
 extern s32 func_018741A8(s32);
-extern s32 func_01875548();
+extern s32 BtlMod187MovieCallback();
 
 void func_018742B8(s32 a0) {
     s32 v4;
@@ -69,7 +69,7 @@ void func_018742B8(s32 a0) {
                 M(f32, a0, 0x40) = M(f32, a0, 0x44);
                 M(s32, a0, 0x34) = 0;
                 BtlMoviePlay(D_01882E20, 4);
-                movSetSizeCallback(*(s32 *)(*(s32 *)btlMoviePlayerPtr), func_01875548, *(s32 *)(*(s32 *)btlMoviePlayerPtr));
+                movSetSizeCallback(*(s32 *)(*(s32 *)btlMoviePlayerPtr), BtlMod187MovieCallback, *(s32 *)(*(s32 *)btlMoviePlayerPtr));
                 M(s32, a0, 0x54)++;
             }
             break;

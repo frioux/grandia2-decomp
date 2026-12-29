@@ -13,8 +13,8 @@ extern s32 BtlMod187MoveRelease(s32);
 extern s32 BtlMod187MoveFinish(s32);
 extern s32 func_0187FC48(s32);
 extern s32 func_0187FF08(s32);
-extern s32 func_01880CE8();
-extern s32 FxMod188Spawn(s32);
+extern s32 BtlMod187Unit5Attack1Draw();
+extern s32 FxMod187Spawn2(s32);
 extern s32 func_01881160(s32);
 
 void func_0187FFA8(s32 a0) {
@@ -114,15 +114,15 @@ void func_0187FFA8(s32 a0) {
             M(f32, a0, 0x44) = (((f32)((u32)(M(s32, M(s32, a0, 0x28), 0x4)))) - 1.0f);
             M(f32, a0, 0x40) = M(f32, a0, 0x44);
             M(s32, a0, 0x34) = 0;
-            M(s32, a0, 0x104) = func_01880CE8;
+            M(s32, a0, 0x104) = BtlMod187Unit5Attack1Draw;
             M(s32, a0, 0x54)++;
         case 1:
         case 2:
         case 3:
-            if (KeyListFind(a0, 3, 0)) {
+            if (BtlMotionEventFind(a0, 3, 0)) {
                 M(s32, a0, 0x54)++;
             }
-            if (KeyListFind(a0, 1, 0)) {
+            if (BtlMotionEventFind(a0, 1, 0)) {
                 v10 = *(s32 *)btlUnitsPtr;
                 v14 = 1;
                 while ((u32)v14 < 0x1000) {
@@ -141,7 +141,7 @@ void func_0187FFA8(s32 a0) {
                 M(s32, a0, 0x4c) = 0;
             }
             if (M(s32, a0, 0x54) == 2) {
-                FxMod188Spawn(a0);
+                FxMod187Spawn2(a0);
             }
             break;
         }

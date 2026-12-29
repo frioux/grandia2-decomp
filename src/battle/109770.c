@@ -7,8 +7,8 @@ extern void *btlWorkBuffer;
 extern void *btlTextureMemory;
 extern void *btlEggSpells;
 extern void *btlChrSkills;
-extern void *D_0016C314;
-extern void *D_0016C310;
+extern void *btl3dWork;
+extern void *btlMatrixStack;
 extern void *D_0016C318;
 extern void BtlMovieExit(void);
 extern void SoundStopAll(void);
@@ -22,14 +22,14 @@ void BtlFreeMemory(void) {
         BattlePoolFreeAll();
     }
     if (btlStartMode == 0) {
-        memFree(D_0016C314);
+        memFree(btl3dWork);
         memFree(btlTextureMemory);
         func_0025E1F8();
         func_00258FB8();
         memFree(btlChrSkills);
         memFree(btlEggSpells);
     }
-    memFree(D_0016C310);
+    memFree(btlMatrixStack);
     memFree(D_0016C318);
     if (btlWorkBuffer != 0) {
         memFree(btlWorkBuffer);

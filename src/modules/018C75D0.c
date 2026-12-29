@@ -11,7 +11,7 @@ extern s32 BtlMod18CMoveRelease(s32);
 extern s32 BtlMod18CMoveFinish(s32);
 extern s32 func_018C7290(s32);
 extern s32 func_018C7530(s32);
-extern s32 func_018C8338();
+extern s32 BtlMod18CUnit4Attack1Draw();
 extern s32 FxMod18CSpawn(s32, s32);
 extern s32 func_018C89F0(s32);
 extern s32 BtlMod18CCameraShot();
@@ -64,7 +64,7 @@ void func_018C75D0(s32 a0) {
             M(s32, a0, 0x30) = M(s32, a0, 0x34) = M(s32, v8, 0x54);
             M(f32, a0, 0x38) = M(f32, a0, 0x40) = 0.0f;
             M(f32, a0, 0x44) = (((f32)((u32)(M(s32, M(s32, a0, 0x28), 0x4)))) - 1.0f);
-            M(s32, a0, 0x104) = func_018C8338;
+            M(s32, a0, 0x104) = BtlMod18CUnit4Attack1Draw;
             if ((njSqrt((((M(f32, a0, 0x80) - M(f32, vC, 0x80)) * (M(f32, a0, 0x80) - M(f32, vC, 0x80))) + ((M(f32, a0, 0x88) - M(f32, vC, 0x88)) * (M(f32, a0, 0x88) - M(f32, vC, 0x88))))) < 6.5e+02f)) {
                 M(s32, a0, 0x54) = 10;
                 return;
@@ -127,7 +127,7 @@ void func_018C75D0(s32 a0) {
                 CameraStart(0, 64, a0, BtlMod18CCameraShot3);
             }
         case 4:
-            if (KeyListFind(a0, 1, 0)) {
+            if (BtlMotionEventFind(a0, 1, 0)) {
                 M(s32, a0, 0x54)++;
                 M(s32, a0, 0x4c) = 0;
             }

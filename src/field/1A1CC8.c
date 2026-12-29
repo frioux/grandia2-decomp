@@ -3,7 +3,7 @@
 extern s8 gMenuCloseStep;
 extern u16 gMenuPage;
 extern u8 *gSaveMenuSetPtr;
-extern s32 D_00237388;
+extern s32 gSaveCardPort;
 extern s32 gMenuCardTopRow;
 extern s32 gMenuWorkBlock;
 extern s32 gMenuCardWorkBlock;
@@ -41,7 +41,7 @@ s32 MenuCloseStep(void) {
             EvtScnrFlagSet(0x8D0, 0);
             (*(s32 **)0x104010)[0] = 0;
             EvtScnrFlagSet(0x8D0, 0);
-            SaveCardClose(D_00237388);
+            SaveCardClose(gSaveCardPort);
             if (gMenuPage & 1) {
                 if (gMenuCardTopRow >= 5) {
                     gMenuCardTopRow = 4;

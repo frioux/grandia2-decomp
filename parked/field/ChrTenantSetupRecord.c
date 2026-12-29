@@ -86,8 +86,8 @@ void ChrTenantSetupModels(s32, Obj *, Desc *);
 void ChrTrailFill(s32, f32 *, u16);
 Place *ChrTenantAreaGet(s32);
 void *ChrTenantTrackGet(s32);
-Set *func_001D52B8(void);
-Model *func_00202A00(s16);
+Set *ChrTenantModelSetAlloc(void);
+Model *ChrTenantModelCreate(s16);
 void ChrObjSetMotionMapLoad(Model *, f32, s32);
 
 /* Sets up an enemy from its description in the map. */
@@ -124,13 +124,13 @@ void ChrTenantSetupRecord(Obj *o, Desc *d) {
         }
     }
     if (o->flags & 0x10) {
-        Set *made = func_001D52B8();
+        Set *made = ChrTenantModelSetAlloc();
 
         o->set = made;
         ChrTenantSetupModels(0, o, d);
         m = made->model;
     } else {
-        m = func_00202A00(d->model);
+        m = ChrTenantModelCreate(d->model);
     }
     if (m != 0) {
         f32 *q;

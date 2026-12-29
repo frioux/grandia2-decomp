@@ -20,10 +20,10 @@ s32 FogIsOn(void) {
 extern f32 gFogFar;
 extern s32 gFogColor;
 
-void func_002220E8(void) {
-    s32 v = func_002590B0(-gFogFar);
+void FogApply(void) {
+    s32 v = thFogDensityFromDepth(-gFogFar);
 
-    func_0025CCC0(v);
+    njSetFogDensity(v);
     njSetFogColor(gFogColor);
     gFogDirty = 1;
 }

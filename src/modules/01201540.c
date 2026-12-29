@@ -8,7 +8,7 @@ typedef struct { s32 w[3]; } Block12;
 extern u8 btlUnitsPtr[];
 extern s32 func_01201CE0(s32);
 
-void func_01201540(s32 a0) {
+void BtlMod120OtherMoveProc(s32 a0) {
     s32 v4;
     s32 v8;
     s32 vC;
@@ -65,7 +65,7 @@ void func_01201540(s32 a0) {
             }
             M(s32, a0, 0x54)++;
         case 1:
-            if (KeyListFind(a0, 3, 0)) {
+            if (BtlMotionEventFind(a0, 3, 0)) {
                 EffectAdvanceStep();
                 M(s32, a0, 0x54)++;
             }

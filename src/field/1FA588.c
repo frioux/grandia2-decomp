@@ -8,7 +8,7 @@ extern void OccUpdate();
 extern void OccsUpdate();
 extern void FldMoveCmdGlobalUpdate();
 extern s32 gFieldPlayFrames;
-extern u8 D_002397E8;
+extern u8 gFieldAreaMapOpen;
 extern u8 gFieldShopOpen;
 
 void FieldStateMap1000(void) {
@@ -17,7 +17,7 @@ void FieldStateMap1000(void) {
     OccsUpdate();
     OccUpdate();
     SndUpdateEmitters();
-    if ((gFieldShopOpen == 0) && (D_002397E8 != 2)) {
+    if ((gFieldShopOpen == 0) && (gFieldAreaMapOpen != 2)) {
         MsgTick(2);
     }
     gFieldPlayFrames += 1;
@@ -34,10 +34,10 @@ extern void MsgClose(void);
 extern void MsgPlaySound(s32);
 extern s32 EvtScnrFlagGet(s32);
 extern void PartyPickTick(u8 *);
-extern void func_001A3E50(s32);
+extern void MenuScreenFade(s32);
 extern void MenuUpdate(void);
 extern void ShopUpdate(void);
-extern void func_001DA7D0(void);
+extern void FieldHeadIconsDraw(void);
 extern void FieldPlayFrame(void);
 extern void FieldDebugStepFrame(void);
 extern void FieldDraw(void);
@@ -54,7 +54,7 @@ extern u8 gFieldMenuOpen;
 extern u16 gMenuPage;
 extern u32 gFieldInputLock;
 extern s8 gDebugEnabled;
-extern u8 D_0023980B;
+extern u8 gFieldShadowFlags;
 extern s32 gFieldDrawTime;
 extern s32 gFieldUpdateTime;
 extern s32 gPerfMenuTicks;
@@ -68,8 +68,8 @@ s32 FieldStatePlay(void) {
     s32 before;
 
     start = syTmrGetCount();
-    D_0023980B = 0;
-    D_0023980B |= (~ScriptFlagsGet(0x18, 0xC0) >> 5) & 6;
+    gFieldShadowFlags = 0;
+    gFieldShadowFlags |= (~ScriptFlagsGet(0x18, 0xC0) >> 5) & 6;
     if (gFieldMenuOpen == 0) {
         /* the loop matches the disc's padding after the branch */
         do {
@@ -117,7 +117,7 @@ s32 FieldStatePlay(void) {
                     } else {
                         gFieldMenuOpen = 1;
                         gMenuPage = 0xFFFF;
-                        func_001A3E50(1);
+                        MenuScreenFade(1);
                         MsgPlaySound(2);
                     }
                 }
@@ -138,7 +138,7 @@ open:
     if (gFieldMenuOpen < 2 && gFieldShopOpen < 2) {
         FieldDraw();
     }
-    func_001DA7D0();
+    FieldHeadIconsDraw();
     gFieldDrawTime = syTmrDiffCount(before, syTmrGetCount());
     return 0;
 }

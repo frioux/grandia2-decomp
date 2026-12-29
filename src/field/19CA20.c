@@ -9,7 +9,7 @@ typedef struct {
 } Entry;
 
 extern s32 D_00237230;
-extern s32 D_00246738;
+extern s32 gSndSoundControl;
 extern s32 gSndEmittersEnabled;
 
 Entry *FldCamConfigGet(void);
@@ -23,8 +23,8 @@ s32 SndApplyMapSettings(void) {
     gSndEmittersEnabled = 1;
     entry = FldCamConfigGet();
     value = entry->soundControl;
-    D_00246738 = value;
-    sdControl(1, &D_00246738);
+    gSndSoundControl = value;
+    sdControl(1, &gSndSoundControl);
     D_00237230 = 0;
     handle = SndGetStreamHandle();
     if (handle >= 0) {

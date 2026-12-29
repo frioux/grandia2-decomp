@@ -18,8 +18,8 @@ s32 EndingLoadTexture(s32 list) {
     DriveStatus *status;
     s32 result;
 
-    (*(s32 (**)(u8 *, s32))func_002590A8Slot)(gEndingTexMemList, 0x80);
-    status = (*(DriveStatus *(**)(void))func_00259440Slot)();
+    (*(s32 (**)(u8 *, s32))njGarbageTextureSlot)(gEndingTexMemList, 0x80);
+    status = (*(DriveStatus *(**)(void))njGetTextureLoadStatusSlot)();
     do {
         result = njLoadTexture(list);
         if (status->unk8 != 0) {

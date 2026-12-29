@@ -4,7 +4,7 @@
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
 
-void func_010549A8(s32 a0) {
+void BtlMod105Move80Reaction(s32 a0) {
     s32 v4;
     switch (M(s32, a0, 0x50)) {
     case 0:

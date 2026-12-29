@@ -5,7 +5,7 @@
 
 extern u8 btlUnitsPtr[];
 
-void func_0187C238(s32 a0) {
+void BtlMod187Unit7Attack0Reaction3(s32 a0) {
     s32 v4;
     s32 v8;
     switch (M(s32, a0, 0x50)) {
@@ -32,7 +32,7 @@ void func_0187C238(s32 a0) {
             M(f32, a0, 0x84) = (M(f32, a0, 0x84) + M(f32, a0, 0x10c));
             M(f32, a0, 0x88) = (M(f32, a0, 0x88) + M(f32, a0, 0x110));
             M(f32, a0, 0x10c) = (M(f32, a0, 0x10c) - 1.0f);
-            if (KeyListFind(a0, 2, 0)) {
+            if (BtlMotionEventFind(a0, 2, 0)) {
                 M(s32, a0, 0x3c) = 0;
             }
         }

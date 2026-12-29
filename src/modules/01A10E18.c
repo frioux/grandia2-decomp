@@ -11,9 +11,9 @@ extern u8 btlUnitsPtr[];
 extern u8 btlEnemiesLeftPtr[];
 extern u8 btlActingUnitPtr[];
 extern u8 btlRewardPtr[];
-extern s32 func_01A10D80(s32);
-extern s32 func_01A10DC8(s32);
-extern s32 func_01A11698();
+extern s32 BtlMod1A1StateDieInit(s32);
+extern s32 BtlMod1A1StateDieFree(s32);
+extern s32 BtlMod1A1DrawExtra();
 
 void func_01A10E18(s32 a0) {
     s32 v4;
@@ -37,7 +37,7 @@ void func_01A10E18(s32 a0) {
             CameraStart(2, 64, a0, 0);
             M(s32, a0, 0x54)++;
         case 1:
-            func_01A10D80(a0);
+            BtlMod1A1StateDieInit(a0);
             if (((M(s32, a0, 0x4c) >= 33) && !(M(s32, v8, 0x50)))) {
                 M(s32, a0, 0x50)++;
                 M(s32, a0, 0x54) = 0;
@@ -70,7 +70,7 @@ void func_01A10E18(s32 a0) {
             M(f32, v8, 0x44) = 15.0f;
             M(s32, v8, 0x18) = M(s32, ((*(s32 *)btlUnitsPtr) + 0x950), 0xa8);
             M(f32, v8, 0x4c) = 1.0f;
-            M(s32, a0, 0x100) = func_01A11698;
+            M(s32, a0, 0x100) = BtlMod1A1DrawExtra;
             M(s32, a0, 0x4c) = 0;
             M(s32, a0, 0x54)++;
         case 1:
@@ -104,7 +104,7 @@ void func_01A10E18(s32 a0) {
                     CameraStart(1, 128, 0, 0);
                 }
                 BtlUnitSetState(a0, 1);
-                func_01A10DC8(a0);
+                BtlMod1A1StateDieFree(a0);
                 return;
             }
             break;

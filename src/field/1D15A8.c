@@ -2,7 +2,7 @@
 #include "field_evtarea.h"
 #include "slots.h"
 
-extern f32 D_00238AA8[6][4];
+extern f32 gEvtAreaBoxNormals[6][4];
 extern void MtxTranslateVec(f32 *v);
 extern void MtxRotateVec(s32 *rot);
 extern void MtxTransformFull(f32 *v, f32 *out);
@@ -62,7 +62,7 @@ f32 AreaTriggerBoxDistance(f32 *at, EvtArea *area, f32 reach) {
         ex = area->shapeData.box[0] * 0.5f * sx;
         ey = area->shapeData.box[1] * 0.5f * sy;
         ez = area->shapeData.box[2] * 0.5f * sz;
-        p = D_00238AA8[i];
+        p = gEvtAreaBoxNormals[i];
         nx = *p++;
         ny = *p++;
         nz = *p++;

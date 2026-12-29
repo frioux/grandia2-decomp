@@ -34,9 +34,9 @@ typedef struct {
 
 extern Popup *btlHudStatChanges[];
 extern Unit btlUnits[];
-extern Sprite D_001687C0[];
-extern Sprite D_00168840;
-extern Sprite D_00168680[];
+extern Sprite btlHudStatChangeSprites[];
+extern Sprite btlHudStatDownSprite;
+extern Sprite btlHudStatAmountSprites[];
 extern void *UnitPartPosition(s32, s32);
 extern void UtilWorldToScreen(s32, void *, Vec2f *);
 extern void BtlSpriteDraw(Style *, Sprite *, f32, f32, f32);
@@ -59,7 +59,7 @@ void BtlHudStatChangesDraw(void) {
             screen.x += 32.0f;
             screen.y += 16.0f;
             SLOT(void (*)(s32, u32), 0x1009F4)(0, 0xFFFFFFFF);
-            BtlSpriteDraw(&style, &D_001687C0[popup->stat], screen.x, screen.y, 0.41666666f);
+            BtlSpriteDraw(&style, &btlHudStatChangeSprites[popup->stat], screen.x, screen.y, 0.41666666f);
             switch (popup->stat) {
             case 0:
                 value = btlUnits[i].stats[0];
@@ -77,9 +77,9 @@ void BtlHudStatChangesDraw(void) {
             if (value < 0) {
                 SLOT(void (*)(s32, u32), 0x1009F4)(0, 0xFFC00020);
                 value = -value;
-                BtlSpriteDraw(&style, &D_00168840, screen.x, screen.y + 8.0f, 0.4237288f);
+                BtlSpriteDraw(&style, &btlHudStatDownSprite, screen.x, screen.y + 8.0f, 0.4237288f);
             }
-            BtlSpriteDraw(&style, &D_00168680[value], screen.x, screen.y + 8.0f, 0.42016804f);
+            BtlSpriteDraw(&style, &btlHudStatAmountSprites[value], screen.x, screen.y + 8.0f, 0.42016804f);
         }
     }
 }

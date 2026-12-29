@@ -12,11 +12,11 @@ extern s32 BtlMod187MoveRelease(s32);
 extern s32 BtlMod187MoveFinish(s32);
 extern s32 func_01875828(s32);
 extern s32 func_01875A28(s32);
-extern s32 func_01877018();
+extern s32 BtlMod187Unit4Attack2Draw();
 extern s32 func_018771A0(s32);
 extern s32 func_018771E8(s32);
-extern s32 func_01877380();
-extern s32 func_018778E0();
+extern s32 BtlMod187Unit4Attack2Reaction();
+extern s32 BtlMod187Unit4Attack2Reaction2();
 extern s32 BtlMod187CameraShot();
 
 void func_01875AF0(s32 a0) {
@@ -127,7 +127,7 @@ void func_01875AF0(s32 a0) {
             M(f32, a0, 0x40) = M(f32, a0, 0x44);
             M(s32, a0, 0x34) = 0;
             func_018771A0(a0);
-            M(s32, a0, 0x104) = func_01877018;
+            M(s32, a0, 0x104) = BtlMod187Unit4Attack2Draw;
             M(s32, a0, 0x4c) = -16;
             M(s32, a0, 0x54)++;
         case 1:
@@ -140,7 +140,7 @@ void func_01875AF0(s32 a0) {
                     v1C = njSqrt((((M(f32, ((struct { u8 pad[28]; struct { s32 a; } e[1]; } *)v8)->e[v20].a, 0x80) - M(f32, a0, 0x80)) * (M(f32, ((struct { u8 pad[28]; struct { s32 a; } e[1]; } *)v8)->e[v20].a, 0x80) - M(f32, a0, 0x80))) + ((M(f32, ((struct { u8 pad[28]; struct { s32 a; } e[1]; } *)v8)->e[v20].a, 0x88) - M(f32, a0, 0x88)) * (M(f32, ((struct { u8 pad[28]; struct { s32 a; } e[1]; } *)v8)->e[v20].a, 0x88) - M(f32, a0, 0x88)))));
                     if ((v1C * 0.08f) < ((f32)(M(s32, a0, 0x4c)))) {
                         UnitHitReaction(((struct { u8 pad[28]; struct { s32 a; } e[1]; } *)v8)->e[v20].a, M(s32, ((struct { u8 pad[28]; struct { s32 a; } e[1]; } *)v8)->e[v20].a, 0xa8), 0.0f, 0);
-                        BtlUnitSetReactionHandler(((struct { u8 pad[28]; struct { s32 a; } e[1]; } *)v8)->e[v20].a, func_01877380);
+                        BtlUnitSetReactionHandler(((struct { u8 pad[28]; struct { s32 a; } e[1]; } *)v8)->e[v20].a, BtlMod187Unit4Attack2Reaction);
                         ((struct { u8 pad[28]; struct { s32 a; } e[1]; } *)v8)->e[v20].a = 0;
                     }
                 }
@@ -169,7 +169,7 @@ void func_01875AF0(s32 a0) {
             }
             break;
         case 3:
-            if (KeyListFind(a0, 3, 0)) {
+            if (BtlMotionEventFind(a0, 3, 0)) {
                 v10 = *(s32 *)btlUnitsPtr;
                 vC = UnitPartPosition(4, 57);
                 v20 = 0;
@@ -178,7 +178,7 @@ void func_01875AF0(s32 a0) {
                         M(Block12, v10, 128) = *(Block12 *)vC;
                         M(f32, v10, 0xc) = 1.0f;
                         UnitHitReaction(v10, (((s32)(((f32)((M(s32, a0, 0xa8)) + 0x8000)) + (((((f32)syRand()) / 32768.0f) - 0.5f) * 16384.0f))) & 0xffff), 0.0f, 0);
-                        BtlUnitSetReactionHandler(v10, func_018778E0);
+                        BtlUnitSetReactionHandler(v10, BtlMod187Unit4Attack2Reaction2);
                         ((struct { u8 pad[28]; struct { s32 a; } e[1]; } *)v8)->e[v20].a = v10;
                     } else {
                         ((struct { u8 pad[28]; struct { s32 a; } e[1]; } *)v8)->e[v20].a = 0;

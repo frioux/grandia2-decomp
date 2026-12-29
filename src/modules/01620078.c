@@ -5,8 +5,8 @@
 
 extern s32 func_01620440(s32, s32);
 extern s32 func_016209D0(s32);
-extern s32 func_01620A88();
-extern s32 func_01621230();
+extern s32 FxMod162Draw();
+extern s32 BtlMod162CameraShot();
 extern s32 func_01621570(s32, s32);
 extern s32 func_016218C0(s32);
 
@@ -28,7 +28,7 @@ void FxMod162Update(s32 a0) {
             M(s32, v8, 0x118) = SePlayHeld(0x645, 0);
         }
         if (M(s32, a0, 0xc) == 64) {
-            CameraStart(0, 120, M(s32, a0, 0x18), func_01621230);
+            CameraStart(0, 120, M(s32, a0, 0x18), BtlMod162CameraShot);
             M(s32, M(s32, a0, 0x18), 0x50)++;
             M(s32, M(s32, a0, 0x18), 0x54) = 0;
         }
@@ -38,7 +38,7 @@ void FxMod162Update(s32 a0) {
         }
         break;
     case 3:
-        M(s32, a0, 0x24) = func_01620A88;
+        M(s32, a0, 0x24) = FxMod162Draw;
         SePlayHeld(0x646, 0);
         M(s32, a0, 0xc) = 0;
         M(s32, a0, 0x8)++;

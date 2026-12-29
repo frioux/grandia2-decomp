@@ -4,7 +4,7 @@
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
 extern u8 btlUnitsPtr[];
-extern u8 D_0010837C[];
+extern u8 btlEnemyAltSetPtr[];
 extern s32 func_018C0C88(s32);
 extern s32 func_018C1750();
 extern s32 func_018C1E60();
@@ -63,7 +63,7 @@ void func_018C1370(s32 a0, s32 a1) {
             L161:;
             switch (M(s32, v8, 0x74)) {
             case 0:
-                if (!(*(s32 *)(*(s32 *)D_0010837C))) {
+                if (!(*(s32 *)(*(s32 *)btlEnemyAltSetPtr))) {
                     M(s32, a0, 0xe8) = func_018C6250;
                 } else {
                     M(s32, a0, 0xe8) = func_018C2348;

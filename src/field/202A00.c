@@ -4,7 +4,7 @@ extern void *ChrModelCreate(s32);
 extern s32 MdlPoolGetModel();
 extern void ModelCalcBounds();
 
-void *func_00202A00(void) {
+void *ChrTenantModelCreate(void) {
     s32 temp_v0_2;
     void *temp_v0;
     temp_v0_2 = MdlPoolGetModel();

@@ -5,7 +5,7 @@
 
 extern u8 btlActingUnitPtr[];
 
-void func_011B0E78(s32 a0) {
+void BtlMod11BCommand65Proc(s32 a0) {
     s32 v4;
     v4 = M(s32, a0, 0x120);
     switch (M(s32, a0, 0x50)) {
@@ -31,7 +31,7 @@ void func_011B0E78(s32 a0) {
         case 2:
         case 3:
             if (M(s32, a0, 0x54) == 2) {
-                if (KeyListFind(a0, 2, 0)) {
+                if (BtlMotionEventFind(a0, 2, 0)) {
                     M(s32, a0, 0x3c) = 0;
                     M(s32, a0, 0x4c) = 0;
                     M(s32, a0, 0x54)++;

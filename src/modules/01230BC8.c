@@ -9,7 +9,7 @@ extern s32 func_01230108(s32);
 extern s32 func_01230818(s32);
 extern s32 func_01230938(s32, s32);
 extern s32 func_012315D0(s32, s32);
-extern s32 func_01231CA0();
+extern s32 BtlMod123Draw();
 extern s32 BtlMod123CameraShot();
 extern s32 BtlMod123CameraShot2();
 
@@ -59,10 +59,10 @@ void func_01230BC8(s32 a0) {
             M(s32, a0, 0x34) = 0;
             M(s32, a0, 0x54)++;
         case 1:
-            if (KeyListFind(a0, 3, 0)) {
+            if (BtlMotionEventFind(a0, 3, 0)) {
                 func_01230938(a0, v4);
                 CameraStart(0, 64, a0, BtlMod123CameraShot2);
-                M(s32, a0, 0x104) = func_01231CA0;
+                M(s32, a0, 0x104) = BtlMod123Draw;
                 M(s32, a0, 0x54)++;
                 SePlayHeld(0x579, 0);
             }

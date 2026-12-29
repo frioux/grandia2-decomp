@@ -10,7 +10,7 @@ extern u8 gSpecialBattlePtr[];
 extern s32 func_012F0138(s32);
 extern s32 func_012F01F0(s32);
 extern s32 func_012F0E08(s32, s32);
-extern s32 func_012F14D8();
+extern s32 BtlMod12FDraw();
 extern s32 BtlMod12FCameraShot();
 
 void func_012F05D8(s32 a0) {
@@ -92,11 +92,11 @@ void func_012F05D8(s32 a0) {
             M(f32, a0, 0x44) = (((f32)((u32)(M(s32, M(s32, a0, 0x28), 0x4)))) - 1.0f);
             M(f32, a0, 0x40) = M(f32, a0, 0x44);
             M(s32, a0, 0x34) = 0;
-            M(s32, a0, 0x104) = func_012F14D8;
+            M(s32, a0, 0x104) = BtlMod12FDraw;
             M(s32, a0, 0x54)++;
         case 1:
         case 2:
-            if (KeyListFind(a0, 3, 0)) {
+            if (BtlMotionEventFind(a0, 3, 0)) {
                 if (M(s32, a0, 0x54) == 1) {
                     SePlayHeld(0x57a, 0);
                 }

@@ -5,7 +5,7 @@
 #include "slots.h"
 #include "snd_manager.h"
 
-extern f32 D_00239DBC[3]; /* where the sounds are heard from */
+extern f32 gCamFieldEye[3]; /* where the sounds are heard from */
 
 /* The point of a track nearest the listener, relative to `position`. */
 void SndEmitterTrackPosition(SndEmitter *emitter, f32 *position) {
@@ -29,7 +29,7 @@ void SndEmitterTrackPosition(SndEmitter *emitter, f32 *position) {
     bx += position[0];
     by += position[1];
     bz += position[2];
-    p = D_00239DBC;
+    p = gCamFieldEye;
     ex = *p++;
     ey = *p++;
     ez = *p;

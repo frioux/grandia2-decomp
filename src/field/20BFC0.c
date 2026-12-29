@@ -9,7 +9,7 @@ extern void *ChrModelCreate();
 extern s32 FieldPartyTexLoad();
 extern s32 FieldPartyModelDataLoad();
 extern s32 PartyHasMember();
-extern s32 D_0023A34C;
+extern s32 gFieldDataDir;
 extern s32 gFieldPartyFileNames;
 extern s32 gFieldPartyModelSlots;
 extern s32 D_248700;
@@ -27,7 +27,7 @@ void FieldPartyModelLoad(s32 arg0, s32 arg1, s32 arg2) {
     *((s8 *) (((u8 *) ((arg2 * 0x1C) + temp_v0)) + 3)) = 1;
     strcpy(sp, *temp_a2);
     (*((s32 (**)(void *, s32 *)) strcatSlot))(sp, STR_00244E88);
-    gdFsSetDir(D_0023A34C);
+    gdFsSetDir(gFieldDataDir);
     FieldAfsLoadPartitionRetry(0x82, sp, &D_248700, 3);
     if (((arg1 == 3) && (PartyHasMember(2) != 0)) && (ScriptFlagTestBit(0x19, 3, 1) != 0)) {
         SndLoadFieldBank();

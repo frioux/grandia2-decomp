@@ -27,7 +27,7 @@ typedef struct {
 
 extern Mark0012E6E8 fxStoredDamageMarks[];
 extern s32 btlFxTexList;
-extern s32 D_00167E48;
+extern s32 fxStoredDamageMarkSprite;
 extern u32 __fixunssfsi(f32);
 extern f32 *UnitPartPosition(s32, s32);
 extern void BtlSpriteDraw3d(Sprite0012E6E8 *, void *, f32, f32, f32, f32);
@@ -64,7 +64,7 @@ void FxStoredDamageMarkDraw(Unit0012E6E8 *unit) {
             } else {
                 TEXTURE(mark->texture[i] + 0xF, ALPHA(unit->alpha * 4278190080.0f * mark->alpha * mark->time[i]));
             }
-            BtlSpriteDraw3d(&sprite, &D_00167E48, pos[0], pos[1], pos[2], 0.29585797f);
+            BtlSpriteDraw3d(&sprite, &fxStoredDamageMarkSprite, pos[0], pos[1], pos[2], 0.29585797f);
         }
     }
     njQuadTextureEnd();
@@ -86,7 +86,7 @@ void FxStoredDamageMarkDraw(Unit0012E6E8 *unit) {
             flash.width = flash.height = unit->size * 0.01f + (1.0f - mark->burst) * 0.5f;
             TEXTURE(0xE, ALPHA(unit->alpha * 4278190080.0f * mark->alpha * mark->burst));
         }
-        BtlSpriteDraw3d(&flash, &D_00167E48, at[0], at[1], at[2], 0.29411763f);
+        BtlSpriteDraw3d(&flash, &fxStoredDamageMarkSprite, at[0], at[1], at[2], 0.29411763f);
         njQuadTextureEnd();
     }
 }

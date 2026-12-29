@@ -36,7 +36,7 @@ typedef struct  {
     u8 unk37;
 } Info;
 extern Card mcPortStatus[];
-extern s32 D_002E658C;
+extern s32 mcGetDiskInfoBusy;
 extern s32 sceMcGetInfo(s32, s32, s32 *, s32 *, s32 *);
 extern s32 sceMcSync(s32, s32 *, s32 *);
 extern s32 mcPortOfDrive(s32);
@@ -75,8 +75,8 @@ s32 mcGetDiskInfo(s32 slot, Info *info) {
     s32 r;
     s32 ret;
     s32 space;
-    if (D_002E658C == 0) {
-        D_002E658C = 1;
+    if (mcGetDiskInfoBusy == 0) {
+        mcGetDiskInfoBusy = 1;
         port = mcPortOfDrive(slot);
         changed = 0;
         memset(info, 0, 0x38);
@@ -90,14 +90,14 @@ s32 mcGetDiskInfo(s32 slot, Info *info) {
             while (1) {
                 r = sceMcGetInfo(port, 0, &type, &free, &format);
                 if (r == (-1)) {
-                    D_002E658C = 0;
+                    mcGetDiskInfoBusy = 0;
                     return -0xFF;
                 }
                 if (r == 0) {
                     break;
                 }
                 if (r > 0) {
-                    D_002E658C = 0;
+                    mcGetDiskInfoBusy = 0;
                     return -1;
                 }
             }
@@ -169,7 +169,7 @@ s32 mcGetDiskInfo(s32 slot, Info *info) {
         } else {
             ret = -0xFF;
         }
-        D_002E658C = 0;
+        mcGetDiskInfoBusy = 0;
         return ret;
     }
     {

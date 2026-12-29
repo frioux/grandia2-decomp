@@ -6,7 +6,7 @@
 extern u8 btlUnitsPtr[];
 extern u8 gSpecialBattlePtr[];
 
-void func_011B12A8(s32 a0) {
+void BtlMod11BMove0Proc(s32 a0) {
     s32 v4;
     s32 v8;
     s32 padC;
@@ -30,7 +30,7 @@ void func_011B12A8(s32 a0) {
             M(f32, a0, 0x44) = (((f32)((u32)(M(s32, M(s32, a0, 0x28), 0x4)))) - 1.0f);
             M(s32, a0, 0x54)++;
         case 1:
-            if (KeyListFind(a0, 3, 0)) {
+            if (BtlMotionEventFind(a0, 3, 0)) {
                 v10[0] = v10[1] = v10[2] = 0.0f;
                 *(s32 *)&v10[3] = 21;
                 BtlUnitCalcModelPoints(a0, ((u8 *)v10), 1);
@@ -67,7 +67,7 @@ void func_011B12A8(s32 a0) {
             M(s32, a0, 0x54)++;
         case 5:
             BtlUnitTurnToTarget(a0);
-            if (KeyListFind(a0, 1, 0)) {
+            if (BtlMotionEventFind(a0, 1, 0)) {
                 if (BtlUnitAttackReaches(a0)) {
                     BtlHitResolve(a0, v8, ((s32)((((double)(atan2f((M(f32, a0, 0x80) - M(f32, v8, 0x80)), (M(f32, a0, 0x88) - M(f32, v8, 0x88))))) * 65536.0) / 6.283184)));
                 }

@@ -8,7 +8,7 @@ extern u8 btlActingUnitPtr[];
 extern u8 gSpecialBattlePtr[];
 extern s32 func_01071BD8(s32);
 extern s32 func_01071F08(s32);
-extern s32 func_01072B88();
+extern s32 BtlMod107Move91Draw();
 extern s32 FxMod107Spawn(s32);
 extern s32 func_010730F8(s32);
 
@@ -81,7 +81,7 @@ void BtlMod107Move91Proc(s32 a0) {
     case 2:
         switch (M(s32, a0, 0x54)) {
         case 0:
-            M(s32, a0, 0x104) = func_01072B88;
+            M(s32, a0, 0x104) = BtlMod107Move91Draw;
             M(s32, a0, 0x28) = *(s32 *)v4;
             M(s32, a0, 0x2c) = 0;
             M(s32, a0, 0x30) = M(s32, a0, 0x34) = M(s32, v4, 0x4);
@@ -104,7 +104,7 @@ void BtlMod107Move91Proc(s32 a0) {
                 BtlUnitMoveToward(a0, (vC + 128), M(f32, a0, 0x108), 0.0f, 0);
                 M(f32, a0, 0x108) = (M(f32, a0, 0x108) - (((((f32)(M(s32, a0, 0x15c))) * 9.6f) * (*(s32 *)(*(s32 *)btlActingUnitPtr) == 12 ? M(f32, a0, 0x24c) : 0.01f)) / 2e+01f));
             }
-            if (KeyListFind(a0, 1, 0)) {
+            if (BtlMotionEventFind(a0, 1, 0)) {
                 BtlHitResolve(a0, vC, ((M(s32, a0, 0xa8)) + 0x8000));
                 FxMod107Spawn(a0);
                 BtlCamShakeStart(20, 3e+01f, 0.0f, 1e+01f, 0.0f, 0);

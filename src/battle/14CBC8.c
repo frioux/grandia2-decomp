@@ -22,7 +22,7 @@ typedef struct {
 
 extern void BtlPartyCreate(Point *points);
 extern void BtlEnemiesCreate(Point *points);
-extern void func_0014C908(void);
+extern void BtlUnitsFaceNearest(void);
 
 void BtlPlaceUnits(Owner *owner) {
     Point points[8];
@@ -57,5 +57,5 @@ void BtlPlaceUnits(Owner *owner) {
     }
     BtlPartyCreate(points);
     BtlEnemiesCreate(points);
-    func_0014C908();
+    BtlUnitsFaceNearest();
 }

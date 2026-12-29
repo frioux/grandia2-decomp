@@ -2,7 +2,7 @@
 
 extern s8 gFieldCollisionMode;
 
-void *func_001DDB48(f32 *pos, f32 *move, f32 r);
+void *MapSphereMoveByHeight(f32 *pos, f32 *move, f32 r);
 void *MapCollMove(f32 *pos, f32 *move, f32 r);
 
 /* Moves a sphere the way the current mode asks. */
@@ -13,7 +13,7 @@ void *MapSphereMove(f32 *pos, f32 *move, f32 r) {
     case 0:
         return buf;
     case 1:
-        return func_001DDB48(pos, move, r);
+        return MapSphereMoveByHeight(pos, move, r);
     case 2:
         return MapCollMove(pos, move, r);
     }

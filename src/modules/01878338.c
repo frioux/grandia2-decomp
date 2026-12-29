@@ -9,7 +9,7 @@ extern s32 BtlMod187MoveRelease(s32);
 extern s32 BtlMod187MoveFinish(s32);
 extern s32 func_01877D70(s32);
 extern s32 func_018781F0(s32);
-extern s32 func_01878BA0();
+extern s32 BtlMod187Unit4Attack3Draw();
 extern s32 func_01879128(s32);
 extern s32 func_018791A0(s32);
 extern s32 func_01879260(s32);
@@ -81,7 +81,7 @@ void func_01878338(s32 a0) {
             M(s32, a0, 0x34) = 0;
             M(s32, a0, 0x54)++;
         case 1:
-            if (KeyListFind(a0, 3, 0)) {
+            if (BtlMotionEventFind(a0, 3, 0)) {
                 M(s32, a0, 0x3c) = 0;
                 M(s32, a0, 0x4c) = 0;
                 M(s32, a0, 0x54)++;
@@ -94,10 +94,10 @@ void func_01878338(s32 a0) {
             }
             break;
         case 3:
-            if (KeyListFind(a0, 3, 0)) {
+            if (BtlMotionEventFind(a0, 3, 0)) {
                 func_01879128(a0);
                 func_018794D8(a0);
-                M(s32, a0, 0x104) = func_01878BA0;
+                M(s32, a0, 0x104) = BtlMod187Unit4Attack3Draw;
                 CameraStart(0, 32, a0, BtlMod187CameraShot3);
                 BtlCamShakeStart(20, 1e+02f, 0.0f, 5e+01f, 0.0f, 0);
                 M(s32, a0, 0x54)++;
@@ -112,7 +112,7 @@ void func_01878338(s32 a0) {
                     v10 = (v10 + 1);
                 }
             }
-            if (KeyListFind(a0, 3, 0)) {
+            if (BtlMotionEventFind(a0, 3, 0)) {
                 func_01879260(a0);
                 BtlCamShakeStart(10, 8e+01f, 3e+01f, 3e+01f, 3e+01f, 0);
                 BtlUnitHitAreaTargets(a0, 0);

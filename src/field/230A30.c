@@ -25,12 +25,12 @@ typedef struct {
     f32 backRange;
 } S23B970;
 
-extern S2498B8 D_002498B8[3];
-extern S2498F8 *D_002498F8[3];
-extern S249908 *D_00249908[3];
+extern S2498B8 gLaneGameTargets[3];
+extern S2498F8 *gLaneGameTargetModels[3];
+extern S249908 *gLaneGameItemModels[3];
 extern s16 gLaneGameLevel;
-extern S23B970 D_0023B8F0[];
-extern S23B970 D_0023B970[];
+extern S23B970 gLaneGameTargetSpeeds[];
+extern S23B970 gLaneGameTargetWaits[];
 extern f32 RandSpreadMiniGameDraw(f32);
 extern f32 RandScaleMiniGameDraw(f32);
 extern void *FldPointLightFindById(s32);
@@ -52,43 +52,43 @@ void LaneGameTargetsUpdate(void) {
         rank = 2;
     }
     for (i = 0; i < 3; i++) {
-        if (D_002498B8[i].x < D_002498B8[i].target) {
-            D_002498B8[i].x += D_002498B8[i].speed;
-            if (D_002498B8[i].x > D_002498B8[i].target) {
-                D_002498B8[i].x = D_002498B8[i].target;
+        if (gLaneGameTargets[i].x < gLaneGameTargets[i].target) {
+            gLaneGameTargets[i].x += gLaneGameTargets[i].speed;
+            if (gLaneGameTargets[i].x > gLaneGameTargets[i].target) {
+                gLaneGameTargets[i].x = gLaneGameTargets[i].target;
             }
-        } else if (D_002498B8[i].x > D_002498B8[i].target) {
-            D_002498B8[i].x -= D_002498B8[i].speed;
-            if (D_002498B8[i].x < D_002498B8[i].target) {
-                D_002498B8[i].x = D_002498B8[i].target;
+        } else if (gLaneGameTargets[i].x > gLaneGameTargets[i].target) {
+            gLaneGameTargets[i].x -= gLaneGameTargets[i].speed;
+            if (gLaneGameTargets[i].x < gLaneGameTargets[i].target) {
+                gLaneGameTargets[i].x = gLaneGameTargets[i].target;
             }
-        } else if (D_002498B8[i].wait > 0) {
-            D_002498B8[i].wait--;
-        } else if (D_002498B8[i].x == -700.0f) {
-            D_002498B8[i].flags |= 1;
-            D_00249908[i]->flags &= ~8;
-            D_002498B8[i].target = 0.0f - RandSpreadMiniGameDraw(120.0f);
-            D_002498B8[i].speed =
-                D_0023B8F0[gLaneGameLevel].back + RandScaleMiniGameDraw(D_0023B8F0[gLaneGameLevel].backRange);
-            D_002498B8[i].wait = D_0023B970[rank].back + RandScaleMiniGameDraw(D_0023B970[rank].backRange);
-        } else if (D_002498B8[i].flags & 1) {
-            D_002498B8[i].target = 0.0f - RandSpreadMiniGameDraw(120.0f);
-            D_002498B8[i].speed = D_0023B8F0[gLaneGameLevel].out + RandScaleMiniGameDraw(D_0023B8F0[gLaneGameLevel].outRange);
-            D_002498B8[i].wait = D_0023B970[rank].out + RandScaleMiniGameDraw(D_0023B970[rank].outRange);
+        } else if (gLaneGameTargets[i].wait > 0) {
+            gLaneGameTargets[i].wait--;
+        } else if (gLaneGameTargets[i].x == -700.0f) {
+            gLaneGameTargets[i].flags |= 1;
+            gLaneGameItemModels[i]->flags &= ~8;
+            gLaneGameTargets[i].target = 0.0f - RandSpreadMiniGameDraw(120.0f);
+            gLaneGameTargets[i].speed =
+                gLaneGameTargetSpeeds[gLaneGameLevel].back + RandScaleMiniGameDraw(gLaneGameTargetSpeeds[gLaneGameLevel].backRange);
+            gLaneGameTargets[i].wait = gLaneGameTargetWaits[rank].back + RandScaleMiniGameDraw(gLaneGameTargetWaits[rank].backRange);
+        } else if (gLaneGameTargets[i].flags & 1) {
+            gLaneGameTargets[i].target = 0.0f - RandSpreadMiniGameDraw(120.0f);
+            gLaneGameTargets[i].speed = gLaneGameTargetSpeeds[gLaneGameLevel].out + RandScaleMiniGameDraw(gLaneGameTargetSpeeds[gLaneGameLevel].outRange);
+            gLaneGameTargets[i].wait = gLaneGameTargetWaits[rank].out + RandScaleMiniGameDraw(gLaneGameTargetWaits[rank].outRange);
         } else {
-            D_002498B8[i].target = -700.0f;
-            D_002498B8[i].speed =
-                D_0023B8F0[gLaneGameLevel].back + RandScaleMiniGameDraw(D_0023B8F0[gLaneGameLevel].backRange);
-            D_002498B8[i].wait = D_0023B970[rank].back + RandScaleMiniGameDraw(D_0023B970[rank].backRange);
+            gLaneGameTargets[i].target = -700.0f;
+            gLaneGameTargets[i].speed =
+                gLaneGameTargetSpeeds[gLaneGameLevel].back + RandScaleMiniGameDraw(gLaneGameTargetSpeeds[gLaneGameLevel].backRange);
+            gLaneGameTargets[i].wait = gLaneGameTargetWaits[rank].back + RandScaleMiniGameDraw(gLaneGameTargetWaits[rank].backRange);
         }
-        D_002498F8[i]->x = D_002498B8[i].x + -1050.0f;
+        gLaneGameTargetModels[i]->x = gLaneGameTargets[i].x + -1050.0f;
     }
     for (i = 0; i < 3 && (p = FldPointLightFindById(i + 4)) != NULL; i++) {
         v[0] = 4500.0f;
-        v[1] = D_002498B8[i].x + 130.0f;
+        v[1] = gLaneGameTargets[i].x + 130.0f;
         v[2] = 1000.0f - i * 350.0f;
         LightSetPositionMiniGameDraw(p, v);
-        if (D_002498B8[i].flags & 1) {
+        if (gLaneGameTargets[i].flags & 1) {
             LightOnMiniGameDraw(p);
         } else {
             LightOffMiniGameDraw(p);

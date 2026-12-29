@@ -3,9 +3,9 @@
 
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
-extern u8 D_01942420[];
+extern u8 gFxMod193Sprite3[];
 
-void func_0193BC38(s32 a0) {
+void BtlMod193Unit4Attack1ProcBDraw(s32 a0) {
     s32 v4;
     f32 v8;
     s32 vC;
@@ -54,7 +54,7 @@ void func_0193BC38(s32 a0) {
         v30.w = 0xffffffff;
         v30.sb[3] = ((s32)(M(f32, vC, 0x4) * 255.0f));
         njSetQuadTexture(M(s32, vC, 0x1c), v30.w);
-        BtlSpriteDraw3d(((u8 *)v10), D_01942420, M(f32, vC, 0x10), M(f32, vC, 0x14), M(f32, vC, 0x18), v8);
+        BtlSpriteDraw3d(((u8 *)v10), gFxMod193Sprite3, M(f32, vC, 0x10), M(f32, vC, 0x14), M(f32, vC, 0x18), v8);
         njQuadTextureEnd();
         njColorBlendingMode(0, 8);
         njColorBlendingMode(1, 6);

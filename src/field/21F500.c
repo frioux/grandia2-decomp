@@ -4,7 +4,7 @@ extern s32 gFldBgHeapBlock;
 extern u32 gFldBgList;
 
 /* starts the background list at `table`; returns the address after it, 32-byte aligned */
-u32 func_0021F500(s32 *table) {
+u32 FldBgMemInit(s32 *table) {
     u32 next = 0;
     u32 end = (u32) table;
 

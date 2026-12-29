@@ -18,7 +18,7 @@ extern SaveData *gSaveData;
 extern ItemRecord *gItemTable;
 extern s32 gMenuListedItemCount;
 extern s32 gMenuListedItemIds[LIST_ITEMS];
-extern s32 D_002468E0[LIST_ITEMS]; /* who has each of them on; -1: nobody */
+extern s32 gMenuListedItemMembers[LIST_ITEMS]; /* who has each of them on; -1: nobody */
 extern s32 gOwnedSetSkillCount;
 extern s32 gOwnedSetSkillIds[LIST_SKILLS];
 extern s32 gMenuSetSkillMarks[LIST_SKILLS][8]; /* by set skill and slot: the member that has it there */
@@ -47,7 +47,7 @@ void MenuBuildOwnedSetSkills(void) {
     item = gItemTable;
     member = gMembers;
     sysMemset(gMenuListedItemIds, 0, sizeof(gMenuListedItemIds));
-    sysMemset(D_002468E0, -1, sizeof(D_002468E0));
+    sysMemset(gMenuListedItemMembers, -1, sizeof(gMenuListedItemMembers));
     sysMemset(gOwnedSetSkillIds, 0, sizeof(gOwnedSetSkillIds));
     sysMemset(gMenuSetSkillMarks, -1, sizeof(gMenuSetSkillMarks));
     for (i = 0; i < 800; i++, item++) {
@@ -91,7 +91,7 @@ void MenuBuildOwnedSetSkills(void) {
         if (member->equip[5] != 0) {
             for (j = 0; j < gMenuListedItemCount; j++) {
                 if (gMenuListedItemIds[j] == member->equip[5]) {
-                    D_002468E0[j] = gMenuMembers[n];
+                    gMenuListedItemMembers[j] = gMenuMembers[n];
                 }
             }
         }

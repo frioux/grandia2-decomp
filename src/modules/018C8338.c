@@ -3,10 +3,10 @@
 
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
-extern u8 D_018CBB50[];
-extern s32 func_018CB918(f32);
+extern u8 gFxMod18CSprite[];
+extern s32 __fixunssfsi_m18C(f32);
 
-void func_018C8338(s32 a0) {
+void BtlMod18CUnit4Attack1Draw(s32 a0) {
     s32 v4;
     s32 v8;
     s32 vC;
@@ -32,8 +32,8 @@ void func_018C8338(s32 a0) {
     for (; v8 < 128; v8 = (v8 + 1), vC = (vC + 44)) {
         if (*(s32 *)vC <= 0) continue;
         v10 = v14 = M(f32, vC, 0x8);
-        njSetQuadTexture(M(s32, vC, 0xc), (((func_018CB918((M(f32, vC, 0x4) * 4.27819e+09f))) & (-0x1000000)) + 0xffffff));
-        BtlSpriteDraw3d(((u8 *)&v10), D_018CBB50, M(f32, vC, 0x14), M(f32, vC, 0x18), M(f32, vC, 0x1c), 0.0f);
+        njSetQuadTexture(M(s32, vC, 0xc), (((__fixunssfsi_m18C((M(f32, vC, 0x4) * 4.27819e+09f))) & (-0x1000000)) + 0xffffff));
+        BtlSpriteDraw3d(((u8 *)&v10), gFxMod18CSprite, M(f32, vC, 0x14), M(f32, vC, 0x18), M(f32, vC, 0x1c), 0.0f);
     }
     njQuadTextureEnd();
     njColorBlendingMode(0, 8);

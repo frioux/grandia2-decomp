@@ -12,8 +12,8 @@ extern u8 D_01045EB0[];
 extern u8 D_01046040[];
 extern s32 func_01039F48(s32);
 extern s32 func_0103A278(s32);
-extern s32 func_0103B8B0();
-extern s32 func_0103BB20();
+extern s32 BtlMod103Move75Draw();
+extern s32 BtlMod103Move75MovieFrame();
 extern s32 BtlMod103CameraShot6();
 
 void BtlMod103Move75Proc(s32 a0) {
@@ -66,7 +66,7 @@ void BtlMod103Move75Proc(s32 a0) {
         case 0:
             if (M(s32, a0, 0x4c) == 32) {
                 BtlMoviePlay(D_01045EB0, 4);
-                movSetSizeCallback(*(s32 *)(*(s32 *)btlMoviePlayerPtr), func_0103BB20, *(s32 *)(*(s32 *)btlMoviePlayerPtr));
+                movSetSizeCallback(*(s32 *)(*(s32 *)btlMoviePlayerPtr), BtlMod103Move75MovieFrame, *(s32 *)(*(s32 *)btlMoviePlayerPtr));
                 M(s32, a0, 0x54)++;
             }
             break;
@@ -136,7 +136,7 @@ void BtlMod103Move75Proc(s32 a0) {
             M(f32, a0, 0x44) = (((f32)((u32)(M(s32, M(s32, a0, 0x28), 0x4)))) - 1.0f);
             M(f32, a0, 0x40) = M(f32, a0, 0x44);
             M(s32, a0, 0x34) = 0;
-            M(s32, a0, 0x104) = func_0103B8B0;
+            M(s32, a0, 0x104) = BtlMod103Move75Draw;
             M(f32, a0, 0x3c) = 0.32f;
             M(s32, a0, 0x54)++;
         case 6:
@@ -146,7 +146,7 @@ void BtlMod103Move75Proc(s32 a0) {
                 EnvLightSetIntensity(M(s32, v4, 0x1c), ((v10 * 0.7f) + 0.3f));
                 EnvLightBlendIntensity(((1.0f - v10) * 0.2f), 1.0f);
             }
-            if (KeyListFind(a0, 3, 0)) {
+            if (BtlMotionEventFind(a0, 3, 0)) {
                 M(f32, a0, 0x108) = 1e+01f;
             }
             if (0.0f < M(f32, a0, 0x108)) {

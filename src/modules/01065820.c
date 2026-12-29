@@ -4,7 +4,7 @@
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
 
-void func_01065820(s32 a0) {
+void BtlMod106Move86Reaction2(s32 a0) {
     s32 v4;
     s32 pad8;
     s32 padC;
@@ -50,7 +50,7 @@ void func_01065820(s32 a0) {
         }
         break;
     }
-    if (KeyListFind(a0, 2, 0)) {
+    if (BtlMotionEventFind(a0, 2, 0)) {
         M(s32, a0, 0x3c) = 0;
     }
 }

@@ -10,9 +10,9 @@ extern s32 func_014C0600(s32);
 extern s32 func_014C0718(s32, s32);
 extern s32 func_014C10E8(s32, s32);
 extern s32 func_014C13C8(s32, s32);
-extern s32 func_014C2938();
-extern s32 func_014C3398();
-extern s32 func_014C34A0();
+extern s32 FxMod14CDraw();
+extern s32 BtlMod14CCameraShot();
+extern s32 BtlMod14CCameraShot2();
 
 void FxMod14CUpdate(s32 a0) {
     s32 v4;
@@ -37,8 +37,8 @@ void FxMod14CUpdate(s32 a0) {
             M(s32, v8, 0x50)++;
             M(s32, v8, 0x54) = 0;
             M(s32, *(s32 *)btlCameraShotPtr, 0x10) = a0;
-            CameraStart(0, 120, (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)btlUnitsPtr))[M(s32, v8, 0x58)]), func_014C3398);
-            M(s32, a0, 0x24) = func_014C2938;
+            CameraStart(0, 120, (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)btlUnitsPtr))[M(s32, v8, 0x58)]), BtlMod14CCameraShot);
+            M(s32, a0, 0x24) = FxMod14CDraw;
             M(s32, v4, 0x250)++;
             M(s32, a0, 0xc) = 0;
             M(s32, a0, 0x8)++;
@@ -54,7 +54,7 @@ void FxMod14CUpdate(s32 a0) {
             (((struct { u8 pad[92]; struct { s32 a; u8 p[28]; } e[1]; } *)v4)->e[func_014C13C8(a0, v4)].a)++;
             if (M(s32, v4, 0x44) >= 2) {
                 M(s32, *(s32 *)btlCameraShotPtr, 0x10) = a0;
-                CameraStart(0, ((M(s32, v4, 0x44)) * 70), (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)btlUnitsPtr))[M(s32, v8, 0x58)]), func_014C34A0);
+                CameraStart(0, ((M(s32, v4, 0x44)) * 70), (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)btlUnitsPtr))[M(s32, v8, 0x58)]), BtlMod14CCameraShot2);
             }
             M(s32, a0, 0xc) = 0;
             M(s32, a0, 0x8)++;

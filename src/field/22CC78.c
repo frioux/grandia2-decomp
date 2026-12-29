@@ -16,17 +16,17 @@ typedef struct {
     void *model;
 } MiniActor;
 
-extern f32 D_0023B7F8[];
+extern f32 gMiniGameRecoveryByLevel[];
 extern s16 gMiniGameLevel;
 extern s16 gMiniGameBoostTimer;
 extern f32 gMiniGameArm;
-extern f32 D_00249818;
-extern s16 D_0024982A;
-extern Puller D_00249830[2];
+extern f32 gMiniGameArmBoost;
+extern s16 gMiniGameScriptedDelay;
+extern Puller gMiniGamePullers[2];
 extern Puller *gMiniGamePlayer;
 extern Puller *gMiniGameRival;
-extern MiniActor *D_00249868;
-extern MiniActor *D_0024986C;
+extern MiniActor *gMiniGamePlayerActor;
+extern MiniActor *gMiniGameRivalActor;
 
 extern u32 ScriptVarRead(s32, s32);
 extern void ScriptVarWrite(s32, s32, s32);
@@ -43,7 +43,7 @@ void MiniGamePullUpdate(void) {
 
     if (gMiniGamePlayer->bonus > 0) {
         gMiniGamePlayer->bonus--;
-        gMiniGamePlayer->stamina += D_0023B7F8[gMiniGameLevel];
+        gMiniGamePlayer->stamina += gMiniGameRecoveryByLevel[gMiniGameLevel];
         if (gMiniGamePlayer->stamina > 65535.0f) {
             gMiniGamePlayer->stamina = 65535.0f;
             gMiniGameBoostTimer = 0;
@@ -51,8 +51,8 @@ void MiniGamePullUpdate(void) {
         }
     }
     for (i = 0; i < 2; i++) {
-        if (D_00249830[i].power != D_00249830[i].goal) {
-            value = fabsf(D_00249830[i].power - D_00249830[i].goal);
+        if (gMiniGamePullers[i].power != gMiniGamePullers[i].goal) {
+            value = fabsf(gMiniGamePullers[i].power - gMiniGamePullers[i].goal);
             if (value < 3.0f) {
                 value = 1.0f;
             } else if (value < 8.0f) {
@@ -72,19 +72,19 @@ void MiniGamePullUpdate(void) {
             } else {
                 value = 30.0f;
             }
-            if (D_00249830[i].power < D_00249830[i].goal) {
-                D_00249830[i].power += value;
-                if (D_00249830[i].power > D_00249830[i].goal) {
-                    D_00249830[i].power = D_00249830[i].goal;
+            if (gMiniGamePullers[i].power < gMiniGamePullers[i].goal) {
+                gMiniGamePullers[i].power += value;
+                if (gMiniGamePullers[i].power > gMiniGamePullers[i].goal) {
+                    gMiniGamePullers[i].power = gMiniGamePullers[i].goal;
                 }
             } else {
-                D_00249830[i].power -= value;
-                if (D_00249830[i].power < D_00249830[i].goal) {
-                    D_00249830[i].power = D_00249830[i].goal;
+                gMiniGamePullers[i].power -= value;
+                if (gMiniGamePullers[i].power < gMiniGamePullers[i].goal) {
+                    gMiniGamePullers[i].power = gMiniGamePullers[i].goal;
                 }
             }
         }
-        value = D_00249830[i].power;
+        value = gMiniGamePullers[i].power;
         if (value >= 255.0f) {
             scale = 4.0f;
         } else if (value > 250.0f) {
@@ -114,7 +114,7 @@ void MiniGamePullUpdate(void) {
         } else {
             scale = 0.0f;
         }
-        value = D_00249830[i].stamina;
+        value = gMiniGamePullers[i].stamina;
         if (value < 3000.0f) {
             scale *= 0.7f;
         } else if (value < 6000.0f) {
@@ -122,9 +122,9 @@ void MiniGamePullUpdate(void) {
         } else if (value < 10000.0f) {
             scale *= 0.9f;
         }
-        D_00249830[i].stamina -= D_00249830[i].power * D_00249830[i].drain * scale;
-        if (D_00249830[i].stamina < 0.0f) {
-            D_00249830[i].stamina = 0.0f;
+        gMiniGamePullers[i].stamina -= gMiniGamePullers[i].power * gMiniGamePullers[i].drain * scale;
+        if (gMiniGamePullers[i].stamina < 0.0f) {
+            gMiniGamePullers[i].stamina = 0.0f;
         }
     }
     pull[0] = gMiniGamePlayer->power * gMiniGamePlayer->grip;
@@ -142,11 +142,11 @@ void MiniGamePullUpdate(void) {
         } else {
             value = 1.6f;
         }
-        value *= D_00249818;
-        if (D_00249818 > 1.0f) {
-            D_00249818 -= 0.1f;
-            if (D_00249818 < 1.0f) {
-                D_00249818 = 1.0f;
+        value *= gMiniGameArmBoost;
+        if (gMiniGameArmBoost > 1.0f) {
+            gMiniGameArmBoost -= 0.1f;
+            if (gMiniGameArmBoost < 1.0f) {
+                gMiniGameArmBoost = 1.0f;
             }
         }
         if (pull[0] > pull[1]) {
@@ -163,8 +163,8 @@ void MiniGamePullUpdate(void) {
     if (gMiniGameLevel == 0) {
         state = ScriptVarRead(0, 0x13C);
         if (state == 2) {
-            if (D_0024982A > 0) {
-                D_0024982A--;
+            if (gMiniGameScriptedDelay > 0) {
+                gMiniGameScriptedDelay--;
             } else {
                 gMiniGameArm -= 10.0f;
                 if (gMiniGameArm < -250.0f) {
@@ -195,17 +195,17 @@ void MiniGamePullUpdate(void) {
         }
     }
     if (gMiniGameArm >= 0.0f) {
-        ChrObjSetMotionNumberMiniGame(D_00249868->model, 0x81);
-        ChrObjSetMotionNumberMiniGame(D_0024986C->chr, 0x82);
+        ChrObjSetMotionNumberMiniGame(gMiniGamePlayerActor->model, 0x81);
+        ChrObjSetMotionNumberMiniGame(gMiniGameRivalActor->chr, 0x82);
         scale = gMiniGameArm * 0.1;
     } else {
-        ChrObjSetMotionNumberMiniGame(D_00249868->model, 0x82);
-        ChrObjSetMotionNumberMiniGame(D_0024986C->chr, 0x81);
+        ChrObjSetMotionNumberMiniGame(gMiniGamePlayerActor->model, 0x82);
+        ChrObjSetMotionNumberMiniGame(gMiniGameRivalActor->chr, 0x81);
         scale = gMiniGameArm * -0.1;
     }
     if (scale > 30.0f) {
         scale = 30.0f;
     }
-    ChrObjSetMotionFrameMiniGame(D_00249868->model, scale);
-    ChrObjSetMotionFrameMiniGame(D_0024986C->chr, scale);
+    ChrObjSetMotionFrameMiniGame(gMiniGamePlayerActor->model, scale);
+    ChrObjSetMotionFrameMiniGame(gMiniGameRivalActor->chr, scale);
 }

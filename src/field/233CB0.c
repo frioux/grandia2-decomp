@@ -94,7 +94,7 @@ s32 TexEntryLoad(void *data) {
         *tag |= 0x8000;
         info[0] |= 0x8000;
     }
-    if (func_00259410(slot, info) == (-1)) {
+    if (thTexSlotSetFormat(slot, info) == (-1)) {
         NoteLogAdd(0xA0000, 0);
         TexEntryClear(slot);
         return 0;
@@ -104,7 +104,7 @@ s32 TexEntryLoad(void *data) {
         TexEntryClear(slot);
         return 0;
     }
-    while (func_0025A098() != 1) {
+    while (thTexLoadIsDone() != 1) {
     }
     func_0025D3F8(slot);
     {

@@ -9,7 +9,7 @@ typedef struct {
 extern Arena gFieldStaticArena;
 extern u8 *FieldHeapAlloc(s32);
 
-void func_00208A78(void) {
+void FieldStaticArenaInit(void) {
     u8 *block = FieldHeapAlloc(0x210000);
     u32 i;
     u32 count;

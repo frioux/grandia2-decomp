@@ -11,7 +11,7 @@ typedef struct {
     ModelNode *root;
 } Model;
 
-extern ModelNode *D_002480E0[];
+extern ModelNode *gModelNodeStack[];
 
 /* the node at `index` of the tree, counted depth first */
 ModelNode *ModelNodeByIndex(Model *model, s32 index) {
@@ -30,12 +30,12 @@ ModelNode *ModelNodeByIndex(Model *model, s32 index) {
             if (node->child != NULL) {
                 depth++;
                 depth--; /* matching quirk */
-                D_002480E0[depth++] = node;
+                gModelNodeStack[depth++] = node;
                 node = node->child;
                 i++;
             } else {
                 while (node->next == NULL && depth > 0) {
-                    node = D_002480E0[--depth];
+                    node = gModelNodeStack[--depth];
                 }
                 if (node->next == NULL) {
                     return NULL;

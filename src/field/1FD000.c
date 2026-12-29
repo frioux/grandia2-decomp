@@ -21,7 +21,7 @@ extern DirList *gFieldMapDir;
 extern MapList *gFieldMapList;
 
 /* Lists the maps found in the directory: files with names of four hex digits. */
-void func_001FD000(void) {
+void FieldMapListRead(void) {
     DirList *dir = gFieldMapDir;
     DirName *entries = dir->entries;
     s32 found = 0;

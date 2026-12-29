@@ -19,7 +19,7 @@ extern void BtlSortListFree(Quad *);
 extern void BtlDrawTriangle2D(Quad *, s32, s32, f32);
 extern void DbgBtlDrawUnitMap(f32, f32, f32);
 
-void IpPanelDraw(void) {
+void BtlRadarDraw(void) {
     Quad quad;
     s32 i;
 

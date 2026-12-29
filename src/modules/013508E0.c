@@ -9,7 +9,7 @@ extern u8 btlUnitsPtr[];
 extern u8 gSpecialBattlePtr[];
 extern s32 func_01350180(s32);
 extern s32 func_01350750(s32);
-extern s32 func_013511D0();
+extern s32 BtlMod135MoveDraw();
 extern s32 func_013515E8(s32);
 extern s32 func_01351CC8(s32);
 extern s32 BtlMod135CameraShot();
@@ -95,7 +95,7 @@ void func_013508E0(s32 a0) {
             M(f32, v4, 0xcc) = ((M(f32, vC, 0x88) - M(f32, v4, 0xbc)) / v30);
             M(s32, v4, 0xa8) = FxTrailCreate((v4 + 180), (v4 + 208), 16, 8, (M(f32, M(s32, M(s32, v4, 0x8), 0x4), 0x14) * 0.5f), 0.0f);
             PointTrailSetColors(M(s32, v4, 0xa8), 0xff806000, 0x806000);
-            M(s32, a0, 0x104) = func_013511D0;
+            M(s32, a0, 0x104) = BtlMod135MoveDraw;
             M(s32, a0, 0x4c) = 0;
             M(s32, a0, 0x54)++;
         case 1:

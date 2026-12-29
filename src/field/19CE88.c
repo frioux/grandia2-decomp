@@ -2,7 +2,7 @@
 #include "slots.h"
 #include "snd_manager.h"
 
-extern f32 D_00239DBC[3]; /* where the sounds are heard from */
+extern f32 gCamFieldEye[3]; /* where the sounds are heard from */
 
 f32 InvSqrt(f32);
 
@@ -19,7 +19,7 @@ void SndEmitterCylinderPosition(SndEmitter *emitter, f32 *position) {
     x = *p++;
     y = *p++;
     z = *p;
-    p = D_00239DBC;
+    p = gCamFieldEye;
     dx = *p++;
     dy = *p++;
     dz = *p;

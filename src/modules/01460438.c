@@ -11,8 +11,8 @@ extern u8 D_01461AD8[];
 extern s32 func_01460108(s32, s32);
 extern s32 func_014603A8(s32);
 extern s32 func_01460F50(s32, s32);
-extern s32 func_01461528();
-extern s32 func_01461558();
+extern s32 FxMod146Draw();
+extern s32 FxMod146MovieFrame();
 
 void FxMod146Update(s32 a0) {
     s32 v4;
@@ -25,7 +25,7 @@ void FxMod146Update(s32 a0) {
     case 0:
         IpPanelSetMode(4, 18, 1);
         IpGaugeSetShown(0);
-        M(s32, a0, 0x24) = func_01461528;
+        M(s32, a0, 0x24) = FxMod146Draw;
         M(s32, v4, 0x10) = 1;
         M(s32, a0, 0xc) = 0;
         M(s32, a0, 0x8)++;
@@ -61,7 +61,7 @@ void FxMod146Update(s32 a0) {
             BtlMovieInit();
         } else if (M(s32, a0, 0xc) == 80) {
             BtlMoviePlay(D_01461AD8, 2);
-            movSetSizeCallback(*(s32 *)(*(s32 *)btlMoviePlayerPtr), func_01461558, a0);
+            movSetSizeCallback(*(s32 *)(*(s32 *)btlMoviePlayerPtr), FxMod146MovieFrame, a0);
             M(s32, a0, 0x8)++;
         }
         break;

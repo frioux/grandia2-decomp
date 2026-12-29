@@ -31,12 +31,12 @@ typedef struct {
     u8 unk0[0x20];
 } Sprite;
 extern Popup btlHudDamageNums[];
-extern Sprite D_00168320;
-extern Sprite D_00168340;
-extern Sprite D_00168360;
-extern Sprite D_001684E0[];
-extern Sprite D_001685E0[];
-extern Sprite D_00168620;
+extern Sprite btlHudCriticalSprite;
+extern Sprite btlHudCancelSprite;
+extern Sprite btlHudCancelResistSprite;
+extern Sprite btlHudDamageDigitSprites[];
+extern Sprite btlHudSuffixSpritesByKind[];
+extern Sprite btlHudMpSuffixSprite;
 extern void UtilWorldToScreen(s32, Vec *, Point *);
 extern s32 UtilSplitDigits(s32, s32 *);
 extern void BtlSpriteDraw(Glyph *, Sprite *, f32, f32, f32);
@@ -83,17 +83,17 @@ void BtlHudDamageNumsDraw(void) {
         n = UtilSplitDigits(popup->value, digits);
         x = popup->screen.x - ((((8 - n) * 15.0f) * glyph.width) * 0.5f);
         for (; n < 8; n++) {
-            BtlSpriteDraw(&glyph, &D_001684E0[digits[n]], x + popup->push.x, y + popup->push.y, 1.0f / 2.2f);
+            BtlSpriteDraw(&glyph, &btlHudDamageDigitSprites[digits[n]], x + popup->push.x, y + popup->push.y, 1.0f / 2.2f);
             x += glyph.width * 15.0f;
         }
         color |= 0xFF;
         (*((void (**)(u32))njSetQuadTextureColorSlot))(color | 0xFFFF00);
         kind = popup->kind & 0xF;
         if (((u32)(kind - 2)) < 2) {
-            BtlSpriteDraw(&glyph, &D_001685E0[kind], x - ((glyph.width * 15.0f) * 0.33f),
+            BtlSpriteDraw(&glyph, &btlHudSuffixSpritesByKind[kind], x - ((glyph.width * 15.0f) * 0.33f),
                 y + ((glyph.height * 24.0f) * 0.5f), 1.0f / 2.18f);
         } else if (popup->kind & 0x4000) {
-            BtlSpriteDraw(&glyph, &D_00168620, x - ((glyph.width * 15.0f) * 0.33f), y + ((glyph.height * 24.0f) * 0.5f),
+            BtlSpriteDraw(&glyph, &btlHudMpSuffixSprite, x - ((glyph.width * 15.0f) * 0.33f), y + ((glyph.height * 24.0f) * 0.5f),
                 1.0f / 2.18f);
         }
         if (popup->kind & 0x200) {
@@ -105,7 +105,7 @@ void BtlHudDamageNumsDraw(void) {
                 glyph.height = 1.0f;
                 glyph.width = 1.0f;
             }
-            BtlSpriteDraw(&glyph, &D_00168320, popup->screen.x, popup->screen.y - 48.0f, 1.0f / 2.2f);
+            BtlSpriteDraw(&glyph, &btlHudCriticalSprite, popup->screen.x, popup->screen.y - 48.0f, 1.0f / 2.2f);
         }
         if ((popup->kind & 0x100) && (popup->time >= 5)) {
             if (popup->time < 0x18) {
@@ -116,7 +116,7 @@ void BtlHudDamageNumsDraw(void) {
                 glyph.height = 1.0f;
                 glyph.width = 1.0f;
             }
-            BtlSpriteDraw(&glyph, &D_00168340, popup->screen.x, popup->screen.y, 1.0f / 2.2f);
+            BtlSpriteDraw(&glyph, &btlHudCancelSprite, popup->screen.x, popup->screen.y, 1.0f / 2.2f);
         } else if (popup->kind & 0x800) {
             if (popup->time < 48.0f) {
                 s32 fade = -1;
@@ -136,7 +136,7 @@ void BtlHudDamageNumsDraw(void) {
                         top -= ((24.0f - (popup->time & 0xFC)) / 24.0f) * 32.0f;
                     }
                 }
-                BtlSpriteDraw(&glyph, &D_00168360, popup->screen.x, top, 1.0f / 2.2f);
+                BtlSpriteDraw(&glyph, &btlHudCancelResistSprite, popup->screen.x, top, 1.0f / 2.2f);
             }
         }
     }

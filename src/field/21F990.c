@@ -30,13 +30,13 @@ typedef struct {
     s32 count;
 } BgList;
 
-extern s32 D_002395A8;
-extern FileChunkList *D_00249504;
+extern s32 gFldBgFileSize;
+extern FileChunkList *gFldBgChunkList;
 extern s32 gFldBgHeapBlock;
 extern BgList *gFldBgList;
 extern FileChunkList *gFieldWorkBuffer;
 extern s32 gFldBgDrawOn;
-extern u8 D_0023B150[];
+extern u8 gFldBgKindFrameCounts[];
 extern void FileChunkParse(s32, s32, FileChunkList *);
 extern BgSprite *FldBgGet(s32);
 
@@ -55,10 +55,10 @@ void FldBgLoadData(s32 base) {
 
     gFldBgDrawOn = 1;
     gFldBgHeapBlock = base;
-    D_00249504 = gFieldWorkBuffer;
-    FileChunkParse(base, D_002395A8, D_00249504);
-    chunk = D_00249504->chunks;
-    chunks = D_00249504->count;
+    gFldBgChunkList = gFieldWorkBuffer;
+    FileChunkParse(base, gFldBgFileSize, gFldBgChunkList);
+    chunk = gFldBgChunkList->chunks;
+    chunks = gFldBgChunkList->count;
     while (chunks > 0) {
         if (chunk->tag == 0x44444742) {
             data = chunk->data;
@@ -72,7 +72,7 @@ void FldBgLoadData(s32 base) {
                 at = *data + base;
                 at = ALIGN4(at);
                 data++;
-                total = D_0023B150[sprite->kind];
+                total = gFldBgKindFrameCounts[sprite->kind];
                 for (j = 0; j < total;) {
                     sprite->frames[j] = at;
                     sprite->durations[j] = *data++;

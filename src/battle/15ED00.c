@@ -59,7 +59,7 @@ typedef struct {
 } TexturePart;
 
 extern u8 btlFxTexList[];
-extern TexturePart D_0016C1A0;
+extern TexturePart btlMagicCircleSparkSprite;
 extern Object *btlMagicCircleModel;
 extern void *btlMagicCircleTextures;
 extern Object *btlMagicCircleOuterModel;
@@ -112,7 +112,7 @@ void MagicCircleDraw(Effect *effect, Actor *target) {
             } else {
                 glyph.width = glyph.height = 1.0f;
             }
-            BtlSpriteDraw3d(&glyph, &D_0016C1A0, point->x, point->y, point->z, 0.0f);
+            BtlSpriteDraw3d(&glyph, &btlMagicCircleSparkSprite, point->x, point->y, point->z, 0.0f);
         }
     }
     njQuadTextureEnd();

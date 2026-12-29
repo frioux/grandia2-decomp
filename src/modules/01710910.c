@@ -5,9 +5,9 @@
 
 extern u8 btlCameraShotPtr[];
 extern s32 func_01710608(s32, s32);
-extern s32 func_017108A0(s32);
-extern s32 func_017110C8();
-extern s32 func_01711200();
+extern s32 FxMod171Free(s32);
+extern s32 FxMod171Draw();
+extern s32 BtlMod171CameraShot();
 extern s32 FxMod171Spawn(s32, s32);
 extern s32 func_017114F0(s32);
 extern s32 func_01712038(s32);
@@ -22,7 +22,7 @@ void FxMod171Update(s32 a0) {
     switch (M(s32, a0, 0x8)) {
     case 0:
         M(s32, *(s32 *)btlCameraShotPtr, 0x10) = a0;
-        CameraStart(0, 120, 0, func_01711200);
+        CameraStart(0, 120, 0, BtlMod171CameraShot);
         *(s32 *)v4 = 1;
         M(s32, a0, 0xc) = 0;
         M(s32, a0, 0x8)++;
@@ -32,7 +32,7 @@ void FxMod171Update(s32 a0) {
             BtlUnitsSetSpeed(0, 7, (1.0f - (((f32)(M(s32, a0, 0xc))) / 32.0f)));
             BtlUnitsSetSpeed(M(s32, a0, 0x18), 3, 1.0f);
         } else if (!(*(s32 *)v4)) {
-            M(s32, a0, 0x24) = func_017110C8;
+            M(s32, a0, 0x24) = FxMod171Draw;
             func_01712490(v4);
             M(s32, a0, 0x8) = 16;
             if (!(M(s32, v4, 0x14))) {
@@ -117,7 +117,7 @@ void FxMod171Update(s32 a0) {
             M(s32, M(s32, a0, 0x18), 0x50)++;
             M(s32, M(s32, a0, 0x18), 0x54) = 0;
             CameraStart(1, 64, 0, 0);
-            func_017108A0(a0);
+            FxMod171Free(a0);
             return;
         }
         break;

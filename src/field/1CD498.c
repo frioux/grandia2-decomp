@@ -29,7 +29,7 @@ extern void PartyMemberSelectMotion(Obj1CD498 *o, f32 speed);
 extern void PartyMemberFaceVelocity(Obj1CD498 *o);
 extern void ObjMotionHoldEndPartyModel(Model1CD498 *model);
 
-void func_001CD498(Obj1CD498 *o) {
+void PartyGuestPhysics(Obj1CD498 *o) {
     f32 x;
     f32 y;
     f32 z;

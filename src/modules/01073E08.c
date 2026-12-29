@@ -7,7 +7,7 @@ typedef struct { s32 w[3]; } Block12;
 
 extern s32 func_010734C8(s32);
 extern s32 func_01073BD0(s32);
-extern s32 func_01074828();
+extern s32 BtlMod107Move92Draw();
 extern s32 func_01074D68(s32);
 extern s32 func_010752D8(s32);
 extern s32 BtlMod107CameraShot();
@@ -75,10 +75,10 @@ void BtlMod107Move92Proc(s32 a0) {
         case 1:
         case 2:
         case 3:
-            if (KeyListFind(a0, 3, 0)) {
+            if (BtlMotionEventFind(a0, 3, 0)) {
                 if (M(s32, a0, 0x54) == 1) {
                     M(s32, v4, 0xc8) = 1;
-                    M(s32, a0, 0x104) = func_01074828;
+                    M(s32, a0, 0x104) = BtlMod107Move92Draw;
                 } else if (M(s32, a0, 0x54) == 2) {
                     M(s32, v4, 0xc8) = 2;
                 } else if (M(s32, a0, 0x54) == 3) {
@@ -92,7 +92,7 @@ void BtlMod107Move92Proc(s32 a0) {
             if (M(s32, a0, 0x4c) < 33) {
                 BtlUnitsSetSpeed(a0, 2, (((f32)(M(s32, a0, 0x4c))) / 32.0f));
             }
-            if (KeyListFind(a0, 3, 0)) {
+            if (BtlMotionEventFind(a0, 3, 0)) {
                 func_01074D68(a0);
                 CameraStart(0, 128, a0, BtlMod107CameraShot3);
                 BtlCamShakeStart(20, 5e+01f, 15.0f, 4e+01f, 1e+01f, 0);
@@ -100,7 +100,7 @@ void BtlMod107Move92Proc(s32 a0) {
             }
             break;
         case 5:
-            if (KeyListFind(a0, 3, 0)) {
+            if (BtlMotionEventFind(a0, 3, 0)) {
                 M(s32, a0, 0x3c) = 0;
                 M(s32, a0, 0x54)++;
                 M(s32, a0, 0x4c) = 0;
@@ -114,7 +114,7 @@ void BtlMod107Move92Proc(s32 a0) {
             }
             break;
         case 7:
-            if (KeyListFind(a0, 3, 0)) {
+            if (BtlMotionEventFind(a0, 3, 0)) {
                 M(s32, v4, 0xc8) = 0;
                 M(s32, a0, 0x50)++;
                 M(s32, a0, 0x54) = 0;

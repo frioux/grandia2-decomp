@@ -26,7 +26,7 @@ typedef struct {
 } S2177A0;
 
 extern s8 gModelMotionInterp;
-extern u8 D_249418[];
+extern u8 gChrPartQuat[];
 extern void MtxTranslateVec();
 extern void MtxRotateVec();
 extern void MtxScaleV();
@@ -54,8 +54,8 @@ void ModelNodeApplyTransform(S2177A0 *obj, s32 mask, s32 *args) {
     }
     if (mask & 0x2000) {
         if (*args++ != 0) {
-            njGetCnkMotionQuaternion(D_249418, 0);
-            njQuaternion(D_249418);
+            njGetCnkMotionQuaternion(gChrPartQuat, 0);
+            njQuaternion(gChrPartQuat);
         } else {
             MtxRotateVec(obj->unk18);
         }

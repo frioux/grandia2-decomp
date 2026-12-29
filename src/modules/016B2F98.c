@@ -23,7 +23,7 @@ typedef struct {
     EffectWork *work;
 } Effect;
 
-void func_016B2F98(Effect *effect) {
+void FxMod16BDraw(Effect *effect) {
     EffectWork *work;
     Quad *quad;
     Quad *end;

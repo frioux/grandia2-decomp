@@ -26,7 +26,7 @@ extern void ParticleDrawAll();
 extern void MiniGameUpdate();
 extern void LaneGameUpdate();
 extern s32 gFieldPlayFrames;
-extern u8 D_002397E8;
+extern u8 gFieldAreaMapOpen;
 extern u8 gFieldShopOpen;
 extern s8 gParty;
 extern u8 gFieldPlayFramesThisTick;
@@ -56,7 +56,7 @@ void FieldPlayFrame(void) {
         }
         CamUpdate();
         FieldMonsterContact();
-        if ((gFieldShopOpen == 0) && (D_002397E8 != 2)) {
+        if ((gFieldShopOpen == 0) && (gFieldAreaMapOpen != 2)) {
             MsgTick(2);
         }
         if (MsgBlocksPlay() != 0) {
@@ -122,7 +122,7 @@ extern s32 FieldCompassCollectPlaces(void);
 extern void PartyModelsSetup(void);
 extern void ChrTenantLightsSetup(void);
 extern void MapPathClearSlots(void);
-extern s32 func_001F3FD8(void);
+extern s32 FldTreasureRestoreOpened(void);
 extern void FldMoveCmdPoolClear(void);
 extern void FldMoveCmdGlobalAdd21(s32);
 extern void FldMoveCmdGlobalAdd24(void);
@@ -137,7 +137,7 @@ extern void FldPointLightApplyTime(void);
 extern s32 FldBgReset(void);
 extern s32 FldBgReadFile(void);
 extern void FogApplyPreset(void);
-extern s32 func_00225B28(void);
+extern s32 FldSkyLoadStep(void);
 extern u8 *gSaveMenuSetPtr;
 extern u32 gFieldMapChangeStep;
 extern s32 gFieldMapChangeUnloaded;
@@ -195,7 +195,7 @@ s32 FieldStateMapChange(void) {
         }
         gFieldMapChangeStep++;
     case 5:
-        if (func_00225B28() == 0) {
+        if (FldSkyLoadStep() == 0) {
             break;
         }
         gFieldMapChangeStep++;
@@ -211,7 +211,7 @@ s32 FieldStateMapChange(void) {
         gFieldMapChangeStep++;
     case 8:
         MsgRequest(0x1001, 0);
-        func_001F3FD8();
+        FldTreasureRestoreOpened();
         gFieldMapChangeStep++;
         break;
     case 9:

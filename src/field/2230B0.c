@@ -54,15 +54,15 @@ extern s32 gFldRainVertexCount;
 extern s32 gFldRainTriCount;
 extern s32 gFldRainDropCount;
 extern s32 gFldRainSplashCount;
-extern s32 D_0023B1D4;
-extern s32 D_0023B1D8;
-extern s32 D_0023B1DC;
-extern s32 D_0023B1E0;
-extern s32 D_0023B1E4;
-extern s32 D_0023B1EC;
-extern s32 D_0023B1F0;
-extern s32 D_0023B1F4;
-extern NJS_VECTOR D_00249738[4];
+extern s32 gFldRainAdditive;
+extern s32 gFldRainHeadAlpha;
+extern s32 gFldRainTailAlpha;
+extern s32 gFldRainHeadShade;
+extern s32 gFldRainTailShade;
+extern s32 gFldRainShowRoofs;
+extern s32 gFldRainSplashMode;
+extern s32 gFldRainQuadsOn;
+extern NJS_VECTOR gFldRainSplashCorners[4];
 extern NJS_VECTOR *gFldRainVerts;
 extern RoofTriangle *gFldRainTris;
 extern void *FieldHeapAlloc(s32);
@@ -96,16 +96,16 @@ void FldRainDrawAll(void) {
     if (gFldRainDropCount <= 0) {
         return;
     }
-    head = (D_0023B1E0 << 16) + (D_0023B1E0 << 8) + D_0023B1E0;
-    tail = (D_0023B1E4 << 16) + (D_0023B1E4 << 8) + D_0023B1E4;
+    head = (gFldRainHeadShade << 16) + (gFldRainHeadShade << 8) + gFldRainHeadShade;
+    tail = (gFldRainTailShade << 16) + (gFldRainTailShade << 8) + gFldRainTailShade;
     colors = FieldHeapAlloc(gFldRainDropCount * 8);
     if (colors == NULL) {
         return;
     }
     for (i = 0; i < gFldRainDropCount; i++) {
         pair = &colors[i];
-        headColor = head + ((s32) (D_0023B1D8 * gFldRainDropFlags[i].alpha) << 24);
-        tailColor = tail + ((s32) (D_0023B1DC * gFldRainDropFlags[i].alpha) << 24);
+        headColor = head + ((s32) (gFldRainHeadAlpha * gFldRainDropFlags[i].alpha) << 24);
+        tailColor = tail + ((s32) (gFldRainTailAlpha * gFldRainDropFlags[i].alpha) << 24);
         pair->head = headColor;
         pair->tail = tailColor;
     }
@@ -113,30 +113,30 @@ void FldRainDrawAll(void) {
     lines.colors = (s32 *) colors;
     lines.uv = NULL;
     lines.count = gFldRainDropCount * 2;
-    if (D_0023B1D4 == 0) {
+    if (gFldRainAdditive == 0) {
         njColorBlendingMode(0, 8);
         njColorBlendingMode(1, 6);
         DrawLines(&lines, gFldRainDropCount, 0x40);
-        if (D_0023B1F4 == 1) {
+        if (gFldRainQuadsOn == 1) {
             FldRainDraw();
         }
     } else {
         njColorBlendingMode(1, 10);
         DrawLines(&lines, gFldRainDropCount, 0x40);
-        if (D_0023B1F4 == 1) {
+        if (gFldRainQuadsOn == 1) {
             FldRainDraw();
         }
         njColorBlendingMode(0, 8);
         njColorBlendingMode(1, 6);
     }
     FieldHeapFree(colors);
-    if (D_0023B1F0 == 0) {
+    if (gFldRainSplashMode == 0) {
         return;
     }
     if ((*(s32(**)(s32)) njSetTextureNumGSlot)(0x2001) != 1) {
         (*(s32(**)(s32)) njSetTextureNumGSlot)(0x1000);
     }
-    if (D_0023B1F0 & 2) {
+    if (gFldRainSplashMode & 2) {
         FldRainDropQuadBuild();
     }
     (*(void (**)(s32)) njDrawTexture3DExStartSlot)(1);
@@ -157,7 +157,7 @@ void FldRainDrawAll(void) {
             q[1].color = color;
             q[2].color = color;
             q[3].color = color;
-            if (D_0023B1F0 & 1) {
+            if (gFldRainSplashMode & 1) {
                 q[0].x = splash->pos.x - 32.0f;
                 q[0].y = splash->pos.y;
                 q[0].z = splash->pos.z - 32.0f;
@@ -176,29 +176,29 @@ void FldRainDrawAll(void) {
                 q[3].v = v + 0.75f;
                 DrawSplash(q);
             }
-            if (D_0023B1F0 & 2) {
-                q[0].x = splash->pos.x + D_00249738[0].x;
-                q[0].y = splash->pos.y + D_00249738[0].y;
-                q[0].z = splash->pos.z + D_00249738[0].z;
+            if (gFldRainSplashMode & 2) {
+                q[0].x = splash->pos.x + gFldRainSplashCorners[0].x;
+                q[0].y = splash->pos.y + gFldRainSplashCorners[0].y;
+                q[0].z = splash->pos.z + gFldRainSplashCorners[0].z;
                 q[0].v = v;
-                q[1].x = splash->pos.x + D_00249738[1].x;
-                q[1].y = splash->pos.y + D_00249738[1].y;
-                q[1].z = splash->pos.z + D_00249738[1].z;
+                q[1].x = splash->pos.x + gFldRainSplashCorners[1].x;
+                q[1].y = splash->pos.y + gFldRainSplashCorners[1].y;
+                q[1].z = splash->pos.z + gFldRainSplashCorners[1].z;
                 q[1].v = v + 0.25f;
-                q[2].x = splash->pos.x + D_00249738[2].x;
-                q[2].y = splash->pos.y + D_00249738[2].y;
-                q[2].z = splash->pos.z + D_00249738[2].z;
+                q[2].x = splash->pos.x + gFldRainSplashCorners[2].x;
+                q[2].y = splash->pos.y + gFldRainSplashCorners[2].y;
+                q[2].z = splash->pos.z + gFldRainSplashCorners[2].z;
                 q[2].v = v;
-                q[3].x = splash->pos.x + D_00249738[3].x;
-                q[3].y = splash->pos.y + D_00249738[3].y;
-                q[3].z = splash->pos.z + D_00249738[3].z;
+                q[3].x = splash->pos.x + gFldRainSplashCorners[3].x;
+                q[3].y = splash->pos.y + gFldRainSplashCorners[3].y;
+                q[3].z = splash->pos.z + gFldRainSplashCorners[3].z;
                 q[3].v = v + 0.25f;
                 DrawSplash(q);
             }
         }
     }
     (*(void (**)(void)) njDrawTexture3DExEndSlot)();
-    if (D_0023B1EC == 0) {
+    if (gFldRainShowRoofs == 0) {
         return;
     }
     points = FieldHeapAlloc(4 * sizeof(NJS_VECTOR));

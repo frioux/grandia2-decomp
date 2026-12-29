@@ -93,8 +93,8 @@ extern Pad btlPads;
 extern u32 btlPadPressed;
 extern Stat *btlChrParams;
 extern Unit btlUnitPositions[];
-extern u8 D_00164F73;
-extern u8 D_0016548D;
+extern u8 btlOptionFlags;
+extern u8 btlDebugFlags;
 extern f32 btlChar3Gauge[];
 extern Move *gPartyMoves;
 extern Item *gItems;
@@ -106,7 +106,7 @@ extern void BtlTargetMenuSetState(u32);
 extern void BtlUnitSetState(Actor *, s32);
 extern s32 ListWindowUpdate(void);
 extern s32 MenuTacticsUpdate(void);
-extern s32 func_0014DBA0(s32);
+extern s32 TutorialAllowChoice(s32);
 extern void AiPartyChooseCommand(Actor *);
 
 void BtlCmdMenuInput(void) {
@@ -262,7 +262,7 @@ void BtlCmdMenuInput(void) {
         }
         btlTargetMenu->choice &= 7;
         if (btlPads.pressed & 4) {
-            if (gSpecialBattle < 101 || func_0014DBA0(btlTargetMenu->choice) != 0) {
+            if (gSpecialBattle < 101 || TutorialAllowChoice(btlTargetMenu->choice) != 0) {
                 if (btlTargetMenu->choice == 7 && btlTargetMenu->noEscape == 0) {
                     SePlay(8, 0);
                 } else {
@@ -326,7 +326,7 @@ void BtlCmdMenuInput(void) {
                 }
             }
         }
-        if ((btlPads.pressed & 0x20000) && (D_0016548D & 0x80)) {
+        if ((btlPads.pressed & 0x20000) && (btlDebugFlags & 0x80)) {
             Actor *actor;
 
             actor = btlTargetMenu->actor;
@@ -398,7 +398,7 @@ void BtlCmdMenuInput(void) {
             BtlTargetMenuSetState(0x10);
             break;
         case 1:
-            if ((D_00164F73 & 0xF) || btlTargetMenu->actor->charged != 0) {
+            if ((btlOptionFlags & 0xF) || btlTargetMenu->actor->charged != 0) {
                 AiPartyChooseCommand(btlTargetMenu->actor);
                 BtlTargetMenuSetState(0);
             } else {

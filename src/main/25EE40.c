@@ -2,22 +2,22 @@
 
 extern void FlushCache(s32);
 
-s32 func_0025EE40(void) {
+s32 sysBiosFontLock(void) {
     return 0;
 }
 
-void func_0025EE48(void) {
+void sysBiosFontUnlock(void) {
 }
 
-s32 func_0025EE50(void) {
+s32 sysBiosFontGetData(void) {
     return 0;
 }
 
-s32 func_0025EE58(void) {
+s32 sysBiosFontGetCharOffset(void) {
     return 0;
 }
 
-void func_0025EE60(void) {
+void sysBiosFontGetCharSize(void) {
 }
 
 s32 func_0025EE68(void) {

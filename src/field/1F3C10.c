@@ -36,8 +36,8 @@ typedef struct Items {
     Item items[1];
 } Items;
 
-extern s32 D_00239350;
-extern s32 D_00239354;
+extern s32 gFldTreasurePulseTimer;
+extern s32 gFldTreasurePulseShrink;
 extern u8 gDebugDispFlags;
 extern s32 gFieldInputLock;
 extern Items *gFldTreasureList;
@@ -52,10 +52,10 @@ void FldTreasureUpdate(void) {
     s32 i, frame;
     f32 s;
 
-    D_00239350++;
-    if (D_00239350 >= 15) {
-        D_00239350 = 0;
-        D_00239354 ^= 1;
+    gFldTreasurePulseTimer++;
+    if (gFldTreasurePulseTimer >= 15) {
+        gFldTreasurePulseTimer = 0;
+        gFldTreasurePulseShrink ^= 1;
     }
     if (!(gDebugDispFlags & 8)) {
         return;
@@ -89,7 +89,7 @@ void FldTreasureUpdate(void) {
             part->flags &= ~4;
             part->rx = (part->rx - 0x51E) & 0xFFFF;
             s = part->scale[0];
-            if (D_00239354 == 0) {
+            if (gFldTreasurePulseShrink == 0) {
                 s += 0.006f;
             } else {
                 s -= 0.006f;

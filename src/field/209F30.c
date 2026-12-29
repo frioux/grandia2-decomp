@@ -30,7 +30,7 @@ typedef struct {
     Arena arena;
 } Arenas;
 
-u32 func_00209F68(s32 count) {
+u32 MdlPoolAllocTexSlots(s32 count) {
     Arena *arena = &((Arenas *) gMdlPool)->arena;
     u32 block = arena->top;
     u32 next = block + count * 12;
@@ -42,7 +42,7 @@ u32 func_00209F68(s32 count) {
     return block;
 }
 
-u32 func_00209FA8(void) {
+u32 MdlPoolAllocTexSet(void) {
     Arena *arena = &((Arenas *) gMdlPool)->arena;
     u32 block = arena->top;
     u32 next = block + 8;

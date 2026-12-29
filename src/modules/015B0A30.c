@@ -12,7 +12,7 @@ extern f32 func_015B2B50(s32, s32);
 extern f32 func_015B2D60(s32, s32);
 extern f32 func_015B2EE0(s32, s32);
 
-void func_015B0A30(s32 a0) {
+void FxMod15BDraw(s32 a0) {
     s32 v4;
     s32 v8;
     s32 padC;

@@ -50,12 +50,12 @@ typedef struct {
 
 extern ChunkList *gFieldWorkBuffer;
 extern ChunkList *gFieldPartyChunks;
-extern ModelPool D_0023A118[2];
-extern FileIds D_0023A8B0[2];
-extern s32 D_0023A34C;
+extern ModelPool gFieldPartyExtraModelPools[2];
+extern FileIds gFieldPartyExtraFileIds[2];
+extern s32 gFieldDataDir;
 extern Member D_00248698[2];
-extern void *D_00248730[2];
-extern s32 D_00248738[2];
+extern void *gFieldPartyExtraTexDataList[2];
+extern s32 gFieldPartyExtraTexSizes[2];
 extern s32 MdlPoolSelect(ModelPool *);
 extern void *FieldStaticAlloc32(s32);
 extern s32 MdlPoolLayout(void *, void *);
@@ -90,7 +90,7 @@ void FieldPartyExtraModelsLoad(void) {
 
     gFieldPartyChunks = gFieldWorkBuffer;
     for (i = 0; i < 2; i++) {
-        pool = &D_0023A118[i];
+        pool = &gFieldPartyExtraModelPools[i];
         MdlPoolSelect(pool);
         pool->unk0 = 2;
         pool->unk4 = 4;
@@ -101,17 +101,17 @@ void FieldPartyExtraModelsLoad(void) {
         heap = FieldStaticAlloc32(0x2000);
         MdlPoolLayout(heap, (u8 *) heap + 0x2000);
         if (i == 1) {
-            file = FieldGdFsOpen(D_0023A8B0[1].textures, D_0023A34C);
+            file = FieldGdFsOpen(gFieldPartyExtraFileIds[1].textures, gFieldDataDir);
             gdFsGetFileSctSize(file, &sectors);
             (*(s32(**)(s32, s32 *)) gdFsGetFileSizeSlot)(file, &size);
-            D_00248730[1] = data = FieldStaticAlloc32(sectors * 2048);
-            D_00248738[1] = size;
+            gFieldPartyExtraTexDataList[1] = data = FieldStaticAlloc32(sectors * 2048);
+            gFieldPartyExtraTexSizes[1] = size;
             while (FieldGdFsRead(file, sectors, data) != 0) {
             }
             gdFsClose(file);
             TexChunksLoadFree(data, size);
         }
-        file = FieldGdFsOpen(D_0023A8B0[i].model, D_0023A34C);
+        file = FieldGdFsOpen(gFieldPartyExtraFileIds[i].model, gFieldDataDir);
         gdFsGetFileSctSize(file, &sectors);
         (*(s32(**)(s32, s32 *)) gdFsGetFileSizeSlot)(file, &size);
         data = FieldHeapAlloc(sectors * 2048);

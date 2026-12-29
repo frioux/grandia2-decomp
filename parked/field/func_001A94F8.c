@@ -29,7 +29,7 @@ extern s32 D_002372AC;
 extern s32 D_002372B0;
 extern s32 D_002372B4;
 extern s32 gMenuState[];
-extern u8 D_002373E0;
+extern u8 gMenuCardGaugeState;
 extern s32 gMenuCardText[];
 extern s32 D_0023875C;
 extern u8 gMenuTextTexList[];
@@ -45,10 +45,10 @@ extern s32 gMenuCardTopRow;
 
 void MsgPlaySound(s32 sound);
 void TextDrawSjisProportional(s32 text, void *window, s32 line, s32 flags);
-void func_001A3E50(s32 flag);
+void MenuScreenFade(s32 flag);
 void MenuCardRowsDraw();
 void MenuDrawCardMessage(s32 index);
-void func_001B51A8(s32 lit);
+void MenuCardBeepSet(s32 lit);
 CardInfo *McGetWork(s32 port);
 void SaveCardOpen(s32 port);
 void SaveCardSwitchOut(s32 port);
@@ -57,7 +57,7 @@ void SaveMessageDraw(s32 value);
 void SaveSlotRead(s32 port, s32 row);
 void SaveStatusDraw(s32 which);
 s32 SaveCardFormat(s32 port);
-s32 func_00206218(s32 port, s32 row);
+s32 SaveFileWriteStart(s32 port, s32 row);
 s32 SaveFileRead(s32 port, s32 row);
 s32 SaveFileAnalyze(void);
 s32 McGetOperation(void);
@@ -251,7 +251,7 @@ void MenuCardPageUpdate(void) {
             gMenuCardStep = 1;
         } else {
             D_00246808 = 6;
-            D_002373E0 = 0;
+            gMenuCardGaugeState = 0;
             info = McGetWork(port);
             data = (CardData *) (((u8 *) info) + 0x14);
             if (((((u32) (slots->result - 1)) < 2) || (slots->result == 4)) || (slots->result == 3)) {
@@ -369,9 +369,9 @@ void MenuCardPageUpdate(void) {
                     if (gFieldPad->pressed & 2) {
                         do {
                             MsgPlaySound(2);
-                            func_001B51A8(0);
+                            MenuCardBeepSet(0);
                             *(*((s32 **) 0x104010)) = 0;
-                            func_001A3E50(1);
+                            MenuScreenFade(1);
                             gFieldMenuOpen = 3;
                             gFieldPad->pressed = 0;
                             gFieldPad->held = 0;
@@ -413,9 +413,9 @@ void MenuCardPageUpdate(void) {
                     if (gFieldPad->pressed & 4) {
                     MsgPlaySound(2);
                     if (sub == 0) {
-                        if (func_00206218(port, row) == 0) {
+                        if (SaveFileWriteStart(port, row) == 0) {
                             SaveMessageDraw(1);
-                            D_002373E0 = 1;
+                            gMenuCardGaugeState = 1;
                             D_00246808 = 2;
                             gMenuCardStep = 6;
                         } else {
@@ -444,7 +444,7 @@ void MenuCardPageUpdate(void) {
                     if (sub == 0) {
                         if (SaveCardFormat(port) == 0) {
                             SaveMessageDraw(3);
-                            D_002373E0 = 1;
+                            gMenuCardGaugeState = 1;
                             D_00246808 = 7;
                             gMenuCardStep = 7;
                         } else {
@@ -464,9 +464,9 @@ void MenuCardPageUpdate(void) {
                     if (gFieldPad->pressed & 2) {
                     do {
                         MsgPlaySound(2);
-                        func_001B51A8(0);
+                        MenuCardBeepSet(0);
                         *(*((s32 **) 0x104010)) = 0;
-                        func_001A3E50(1);
+                        MenuScreenFade(1);
                         gFieldMenuOpen = 3;
                         gFieldPad->pressed = 0;
                         gFieldPad->held = 0;

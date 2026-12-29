@@ -28,7 +28,7 @@ typedef struct {
 } ChrModel;
 
 extern s8 gModelMotionInterp;
-extern f32 D_00249418[4];
+extern f32 gChrPartQuat[4];
 extern CnkMotion *ChrModelGetMotion(ChrModel *, s32);
 #define fabsf __builtin_fabsf
 #define NJM_RAD_TO_ANG(n) ((n) * 65536.0 / (2.0 * 3.141592))
@@ -83,11 +83,11 @@ s32 ChrModelGetPartXform(ChrModel *model, s32 joint, s32 id, JointPose *pose, f3
     }
     if (flags & 0x2000) {
         if (*data != 0) {
-            (*(void (**)(f32 *, s32)) njGetCnkMotionQuaternionSlot)(D_00249418, 0);
-            length = acosf(D_00249418[0]);
-            x = D_00249418[1] / sinf(length);
-            y = D_00249418[2] / sinf(length);
-            z = D_00249418[3] / sinf(length);
+            (*(void (**)(f32 *, s32)) njGetCnkMotionQuaternionSlot)(gChrPartQuat, 0);
+            length = acosf(gChrPartQuat[0]);
+            x = gChrPartQuat[1] / sinf(length);
+            y = gChrPartQuat[2] / sinf(length);
+            z = gChrPartQuat[3] / sinf(length);
             length += length;
             do {
                 if (fabsf(x) >= 0.99f) {

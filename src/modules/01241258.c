@@ -10,7 +10,7 @@ void func_01241258(s32 a0, s32 a1) {
     M(s32, a1, 0x170)++;
     switch (M(s32, a1, 0x16c)) {
     case 0:
-        if (KeyListFind(a0, 3, 0)) {
+        if (BtlMotionEventFind(a0, 3, 0)) {
             M(s32, a1, 0x2230) = 0;
             M(s32, a1, 0x4280) = 0;
             M(s32, a1, 0x170) = 0;

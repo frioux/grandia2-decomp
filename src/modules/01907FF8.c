@@ -3,9 +3,9 @@
 
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
-extern u8 D_0190EED0[];
+extern u8 gFxMod190Sprite[];
 
-void func_01907FF8(s32 a0) {
+void BtlMod190Unit4Attack1Draw(s32 a0) {
     s32 v4;
     s32 v8;
     f32 vC;
@@ -51,7 +51,7 @@ void func_01907FF8(s32 a0) {
         v40[2] = -155.96f;
         *(s32 *)&v40[3] = 4;
         BtlUnitCalcModelPoints(a0, ((u8 *)v40), 1);
-        BtlSpriteDraw3d(((u8 *)v10), D_0190EED0, v40[0], v40[1], v40[2], vC);
+        BtlSpriteDraw3d(((u8 *)v10), gFxMod190Sprite, v40[0], v40[1], v40[2], vC);
         njQuadTextureEnd();
         njColorBlendingMode(0, 8);
         njColorBlendingMode(1, 6);

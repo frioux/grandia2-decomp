@@ -19,7 +19,7 @@ typedef struct {
     f32 angle;
 } S224BE8;
 
-extern f32 D_0023B200;
+extern f32 gFldLensFlareScale;
 extern f32 gFldLensFlareDefaultDistance;
 extern f32 gFldLensFlareDistance;
 extern f32 gFldLensFlareAngle;
@@ -31,7 +31,7 @@ void FldLensFlareSet(S224BE8 *in) {
     f32 zero;
 
     if (0.0f < in->x) {
-        D_0023B200 = in->x;
+        gFldLensFlareScale = in->x;
     }
     if (0.0f < in->z) {
         gFldLensFlareDefaultDistance = in->z;

@@ -4,7 +4,7 @@
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
 extern u8 btlUnitsPtr[];
-extern s32 func_01731DA8(s32, s32);
+extern s32 FxMod173SparksSpawn(s32, s32);
 
 void func_017314E8(s32 a0) {
     s32 v4;
@@ -67,7 +67,7 @@ void func_017314E8(s32 a0) {
                         M(s32, vC, 0x20) = ((s32)((((f32)(syRand())) / 32768.0f) * 65535.0f));
                         M(s32, vC, 0x24) = ((s32)(((((f32)(syRand())) / 32768.0f) - 0.5f) * 4096.0f));
                         M(f32, vC, 0x1c) = 4.0f;
-                        func_01731DA8(a0, vC);
+                        FxMod173SparksSpawn(a0, vC);
                         v18 = (((f32)(syRand())) / 32768.0f);
                         if (v18 < 0.33f) {
                             SePlayHeld(0x7ae, (vC + 16));

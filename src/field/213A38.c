@@ -10,11 +10,11 @@ typedef struct {
 } S249298;
 
 extern S249298 gCamScaledScreen;
-extern f32 D_00239E14;
+extern f32 gCamZoom;
 
 void CamSetScreenScaled(S249298 *src, f32 scale) {
     gCamScaledScreen = *src;
-    D_00239E14 = scale;
+    gCamZoom = scale;
     gCamScaledScreen.unk4 *= scale;
     (*(void (**)(S249298 *))njSetScreenSlot)(&gCamScaledScreen);
 }

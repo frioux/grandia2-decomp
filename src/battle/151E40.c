@@ -19,7 +19,7 @@ typedef struct {
     s32 *target;
 } DrifterState;
 
-void func_00151E40(Drifter *obj, DrifterState *state) {
+void BtlCamProcGameOver(Drifter *obj, DrifterState *state) {
     s32 x;
 
     UnitPartPosition(*state->target, 1);
@@ -60,7 +60,7 @@ extern void BtlUnitMoveClamped(Actor *, f32, f32);
 extern s32 BtlUnitMoveDir(Actor *, s32, s32, f32);
 extern void PtclBtlDustSpawn(s32, s32, f32, f32);
 extern void BtlHudLabelMarkShow(Actor *);
-extern s32 KeyListFind(Actor *, s32, s32);
+extern s32 BtlMotionEventFind(Actor *, s32, s32);
 extern s32 SePlay(s32, ActorVec *);
 
 #define SIN(a) (((f32 (*)(s32)) * (s32 *)njSinSlot)(a))
@@ -140,7 +140,7 @@ void BtlChrStateEvade(Actor *actor) {
                 }
             }
             if (actor->motion != data->motions[3]) {
-                if (KeyListFind(actor, 1, 0) || KeyListFind(actor, 3, 0)) {
+                if (BtlMotionEventFind(actor, 1, 0) || BtlMotionEventFind(actor, 3, 0)) {
                     old = actor->life;
                     actor->life = 0x85;
                     actor->target = actor->unk5C;
@@ -158,7 +158,7 @@ void BtlChrStateEvade(Actor *actor) {
             }
             break;
         case 2:
-            if (actor->frame == actor->last || KeyListFind(actor, 4, 0)) {
+            if (actor->frame == actor->last || BtlMotionEventFind(actor, 4, 0)) {
                 BtlUnitStateResume(actor);
             }
             break;
@@ -224,7 +224,7 @@ void BtlChrStateEvade(Actor *actor) {
             break;
         case 4:
             actor->angle = FACE(actor, actor->unk5C);
-            if (KeyListFind(actor, 1, 0) || KeyListFind(actor, 3, 0)) {
+            if (BtlMotionEventFind(actor, 1, 0) || BtlMotionEventFind(actor, 3, 0)) {
                 old = actor->life;
                 actor->life = 0x86;
                 actor->target = actor->unk5C;

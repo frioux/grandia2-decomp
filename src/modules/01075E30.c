@@ -9,7 +9,7 @@ extern u8 btlActingUnitPtr[];
 extern u8 gSpecialBattlePtr[];
 extern s32 func_01075A00(s32);
 extern s32 func_01075D38(s32);
-extern s32 func_01076E60();
+extern s32 BtlMod107Move93Draw();
 extern s32 func_01077240(s32);
 extern s32 func_010772F0(s32);
 extern s32 func_01077A00(s32);
@@ -151,14 +151,14 @@ void BtlMod107Move93Proc(s32 a0) {
                     }
                 }
             }
-            if (KeyListFind(a0, 1, 0)) {
+            if (BtlMotionEventFind(a0, 1, 0)) {
                 M(s32, a0, 0x54)++;
                 func_01077240(a0);
                 if (M(s32, a0, 0x54) == 3) {
                     BtlUnitHitAreaTargets(a0, 0);
                     BtlCamShakeStart(40, 6e+01f, 0.0f, 4e+01f, 0.0f, 0);
                 } else {
-                    M(s32, a0, 0x104) = func_01076E60;
+                    M(s32, a0, 0x104) = BtlMod107Move93Draw;
                     UnitHitReaction((s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)btlUnitsPtr))[M(s32, a0, 0x58)]), (((M(s32, a0, 0xa8)) + 0x8000) & 0xffff), 1.5e+02f, 3);
                     BtlCamShakeStart(26, 15.0f, 0.0f, 1e+01f, 0.0f, 0);
                 }

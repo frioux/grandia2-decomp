@@ -17,7 +17,7 @@ void sySetImask(void) {
 void func_0025F628(void) {
 }
 
-void func_0025F630(void) {
+void sdSetOutputMode(void) {
 }
 
 s32 syRand(void) {
@@ -91,13 +91,13 @@ void sysInitHardware(void) {
 
 #pragma cc 991111-01
 
-extern u8 D_0040FF70[];
+extern u8 dbgUiPacket[];
 extern s32 syMallocFreeSize;
 extern u32 gsSwapTimerCount;
 extern u32 vifDmaTimerCount;
-extern s32 D_002E7090;
+extern s32 sysShowFrameStats;
 extern s32 gsFrameCount;
-extern s32 D_002E70DC;
+extern s32 vifPacketWords;
 extern s32 thTexManCount;
 extern s32 thTexBufferCount;
 extern char D_003FD560[];
@@ -117,7 +117,7 @@ extern void njPrintFlush(void);
 
 /* Send the debug text overlay, with the frame's timing figures. */
 void videoPktPost(void) {
-    s32 size = dbgUiUpdate(D_0040FF70, 0);
+    s32 size = dbgUiUpdate(dbgUiPacket, 0);
     f32 cpu;
     f32 gpu;
 
@@ -126,14 +126,14 @@ void videoPktPost(void) {
     }
     vifAddFlusha();
     vifDirectBegin();
-    vifDirectAddQwords(D_0040FF70, size);
+    vifDirectAddQwords(dbgUiPacket, size);
     vifDirectEnd();
     cpu = gsSwapTimerCount * 100.0f / 9765.625f;
     gpu = vifDmaTimerCount * 100.0f / 9765.625f;
-    if (D_002E7090 != 0) {
+    if (sysShowFrameStats != 0) {
         njPrint(0x240002, D_003FD590, gsFrameCount, syMallocFreeSize / 1024, gsMemGetFree());
         njPrint(0x480002, D_003FD5B0, thTexManCount);
-        njPrint(0x240003, D_003FD5B8, cpu, gpu, (0x80000 - D_002E70DC) / 256);
+        njPrint(0x240003, D_003FD5B8, cpu, gpu, (0x80000 - vifPacketWords) / 256);
         njPrint(0x470003, D_003FD5D8, thTexBufferCount);
     }
     njPrintFlush();

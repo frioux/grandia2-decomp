@@ -37,21 +37,21 @@ extern RainModelTable *fldModelTable;
 extern RainDrop *gFldRainDrops;
 extern RainDropState *gFldRainDropFlags;
 extern RainSplash *gFldRainSplashes;
-extern f32 D_0023B190;
-extern f32 D_0023B194;
+extern f32 gFldRainDropAccum;
+extern f32 gFldRainSplashAccum;
 extern s32 gFldRainVertexCount;
 extern s32 gFldRainTriCount;
 extern s32 gFldRainDropCount;
-extern f32 D_0023B1A8;
-extern f32 D_0023B1B0;
-extern NJS_VECTOR D_0023B1B8;
-extern f32 D_0023B1C4;
+extern f32 gFldRainFloorHeight;
+extern f32 gFldRainDropRate;
+extern NJS_VECTOR gFldRainVelocity;
+extern f32 gFldRainStreakLength;
 extern s32 gFldRainSplashCount;
-extern f32 D_0023B1CC;
-extern s32 D_0023B1D0;
-extern s32 D_0023B1F0;
-extern NJS_VECTOR D_00249768;
-extern f32 D_00249774;
+extern f32 gFldRainSplashRate;
+extern s32 gFldRainCameraMode;
+extern s32 gFldRainSplashMode;
+extern NJS_VECTOR gFldRainPrevLookAt;
+extern f32 gFldRainCameraYaw;
 extern void *gFldRainVerts;
 extern void *gFldRainTris;
 extern void *FieldHeapAlloc(s32);
@@ -84,11 +84,11 @@ void FldRainUpdate(void) {
         return;
     }
     camera = CamGet();
-    ground = camField.lookAt[1] + D_0023B1A8;
-    moveX = D_00249768.x - camera->lookAt[0];
-    moveY = D_00249768.y - camera->lookAt[1];
-    moveZ = D_00249768.z - camera->lookAt[2];
-    if (D_0023B1D0 == 0) {
+    ground = camField.lookAt[1] + gFldRainFloorHeight;
+    moveX = gFldRainPrevLookAt.x - camera->lookAt[0];
+    moveY = gFldRainPrevLookAt.y - camera->lookAt[1];
+    moveZ = gFldRainPrevLookAt.z - camera->lookAt[2];
+    if (gFldRainCameraMode == 0) {
         windX = moveX * 0.2f;
         windY = moveY * 0.2f;
         windZ = moveZ * 0.2f;
@@ -102,10 +102,10 @@ void FldRainUpdate(void) {
         if (gFldRainDropFlags[i].active) {
             drop = &gFldRainDrops[i];
             tail = &drop->tail;
-            tail->x += D_0023B1B8.x;
-            tail->y += D_0023B1B8.y;
-            tail->z += D_0023B1B8.z;
-            if (D_0023B1D0 == 1) {
+            tail->x += gFldRainVelocity.x;
+            tail->y += gFldRainVelocity.y;
+            tail->z += gFldRainVelocity.z;
+            if (gFldRainCameraMode == 1) {
                 tail->x -= moveX;
                 tail->y -= moveY;
                 tail->z -= moveZ;
@@ -125,24 +125,24 @@ void FldRainUpdate(void) {
                 length = camField.dist / length;
                 gFldRainDropFlags[i].alpha = length;
             }
-            v.x = D_0023B1B8.x;
-            v.y = D_0023B1B8.y;
-            v.z = D_0023B1B8.z;
-            scale = D_0023B1C4;
+            v.x = gFldRainVelocity.x;
+            v.y = gFldRainVelocity.y;
+            v.z = gFldRainVelocity.z;
+            scale = gFldRainStreakLength;
             scale /= VectorLength(&v);
-            drop->head.x = tail->x - D_0023B1B8.x * scale * length - windX * scale * length;
-            drop->head.y = tail->y - D_0023B1B8.y * scale * length - windY * scale * length;
-            drop->head.z = tail->z - D_0023B1B8.z * scale * length - windZ * scale * length;
+            drop->head.x = tail->x - gFldRainVelocity.x * scale * length - windX * scale * length;
+            drop->head.y = tail->y - gFldRainVelocity.y * scale * length - windY * scale * length;
+            drop->head.z = tail->z - gFldRainVelocity.z * scale * length - windZ * scale * length;
             if (drop->head.y < ground) {
                 FldRainDropKill(i);
             }
         }
     }
-    D_0023B190 += D_0023B1B0;
-    if (D_0023B190 >= 1.0f) {
-        whole = floorf(D_0023B190);
+    gFldRainDropAccum += gFldRainDropRate;
+    if (gFldRainDropAccum >= 1.0f) {
+        whole = floorf(gFldRainDropAccum);
         count = whole;
-        D_0023B190 -= whole;
+        gFldRainDropAccum -= whole;
     } else {
         count = 0;
     }
@@ -152,11 +152,11 @@ void FldRainUpdate(void) {
             count--;
         }
     }
-    D_00249768.x = camera->lookAt[0];
-    D_00249768.y = camera->lookAt[1];
-    D_00249768.z = camera->lookAt[2];
-    D_00249774 = camera->yaw * 360.0 / 65536.0;
-    if (D_0023B1F0 == 0) {
+    gFldRainPrevLookAt.x = camera->lookAt[0];
+    gFldRainPrevLookAt.y = camera->lookAt[1];
+    gFldRainPrevLookAt.z = camera->lookAt[2];
+    gFldRainCameraYaw = camera->yaw * 360.0 / 65536.0;
+    if (gFldRainSplashMode == 0) {
         return;
     }
     for (i = 0; i < gFldRainSplashCount; i++) {
@@ -170,11 +170,11 @@ void FldRainUpdate(void) {
             }
         }
     }
-    D_0023B194 += D_0023B1CC;
-    if (D_0023B194 >= 1.0f) {
-        whole = floorf(D_0023B194);
+    gFldRainSplashAccum += gFldRainSplashRate;
+    if (gFldRainSplashAccum >= 1.0f) {
+        whole = floorf(gFldRainSplashAccum);
         count = whole;
-        D_0023B194 -= whole;
+        gFldRainSplashAccum -= whole;
     } else {
         count = 0;
     }
