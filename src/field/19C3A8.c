@@ -21,8 +21,8 @@ void SndUpdateSlots(void) {
         slot->state = status.state;
         slot->bank = status.bank;
         slot->position = 0;
-        if (status.position > 0) {
-            slot->position = (status.position >> 8) - 1;
+        if (status.volume > 0) {
+            slot->position = (status.volume >> 8) - 1;
         }
     }
 }

@@ -1,4 +1,5 @@
 #include "common.h"
+#include "btl_motion.h"
 #pragma oldas
 #include "battle.h"
 #include "slots.h"
@@ -97,25 +98,21 @@ typedef struct  {
     f32 z;
 } Vec;
 typedef struct  {
-    s32 unk0;
-    u32 frames;
-} Motion;
-typedef struct  {
     u8 unk0[0x3C];
     Motion *charge;
     Motion *start;
     Motion *wait;
     u8 unk48[0x2C];
-    s32 chargeArg;
-    s32 startArg;
-    s32 waitArg;
+    void *chargeArg;
+    void *startArg;
+    void *waitArg;
 } CastData;
 typedef struct  {
     u8 unk0[0x28];
     Motion *motion;
-    s32 unk2C;
-    s32 unk30;
-    s32 unk34;
+    Motion *shape;
+    void *events;
+    void *nextEvents;
     f32 frame;
     f32 speed;
     f32 last;
@@ -144,19 +141,6 @@ extern void BtlUnitSetState(Caster *, s32);
 extern void FxCastAuraStart(Caster *);
 extern void BtlUnitTurnToTarget(Caster *);
 
-static inline void SetMotion(Caster *actor, Motion *motion, s32 flags, f32 start) {
-    u32 frames = motion->frames;
-    if (start < 0.0f) {
-        start = 0.0f;
-    }
-    actor->unk34 = flags;
-    actor->unk30 = flags;
-    actor->last = start;
-    actor->frame = start;
-    actor->motion = motion;
-    actor->end = ((f32) frames) - 1.0f;
-}
-
 void BtlChrStateSpecialCast(Caster *actor) {
     CastData *data = actor->data;
     if (btlEnemiesLeft <= 0) {
@@ -183,12 +167,12 @@ void BtlChrStateSpecialCast(Caster *actor) {
                 actor->rate = 1.0f / move->time;
                 break;
         }
-        SetMotion(actor, data->start, data->startArg, 0.0f);
+        SET_MOTION(actor, data->start, data->startArg, 0.0f);
         FxCastAuraStart(actor);
         actor->step++;
     } else
         if ((actor->frame == actor->last) && (actor->motion == data->start)) {
-        SetMotion(actor, data->wait, data->waitArg, 0.0f);
+        SET_MOTION(actor, data->wait, data->waitArg, 0.0f);
     }
     BtlUnitTurnToTarget(actor);
     if (actor->charge <= 0.0f) {
@@ -214,20 +198,20 @@ typedef struct {
     Motion *ready;
     Motion *act;
     u8 unk48[0x30];
-    void *readyMotion;
+    void *readyEvents;
 } MemberData;
 
 typedef struct {
     s32 actor;
     u8 unk4[0x24];
-    Motion *animation;
-    s32 unk2C;
-    void *motion;
-    void *motion2;
+    Motion *motion;
+    Motion *shape;
+    void *events;
+    void *nextEvents;
     f32 frame;
-    f32 unk3C;
-    f32 frame2;
-    f32 lastFrame;
+    f32 speed;
+    f32 last;
+    f32 end;
     u8 unk48[0x30];
     s32 move;
     u8 unk7C[4];
@@ -252,20 +236,6 @@ extern void BtlLightFadeStart(PartyObject *object, s32 b, s32 c, f32 d);
 extern void BtlSchedActStart(PartyObject *object);
 extern void MessageShow(u8 *text, s32 length, s32 frames);
 extern void SoundSetVolume(s32 handle, s32 volume, s32 time);
-
-static inline void SetReady(PartyObject *object, Motion *animation, void *motion, f32 start) {
-    u32 frames = animation->frames;
-
-    if (start < 0.0f) {
-        start = 0.0f;
-    }
-    object->motion2 = motion;
-    object->frame2 = start;
-    object->motion = motion;
-    object->frame = start;
-    object->animation = animation;
-    object->lastFrame = (f32)frames - 1.0f;
-}
 
 /* Starts a party move that the member's module performs: pays for it and calls
  * out its name. */
@@ -294,8 +264,8 @@ s32 ActionPartyMoveBegin(PartyObject *object) {
     MessageShow(move->name, 0x12, 0xB4);
     BtlLightFadeStart(object, 1, 0x20, 0.25f);
     SoundSetVolume(0x7E, 0xE0, 0xF5);
-    if (object->animation != object->data->ready && object->animation != object->data->act) {
-        SetReady(object, object->data->ready, object->data->readyMotion, 0.0f);
+    if (object->motion != object->data->ready && object->motion != object->data->act) {
+        SET_MOTION(object, object->data->ready, object->data->readyEvents, 0.0f);
     }
     return 1;
 }

@@ -1,20 +1,21 @@
-/* score 977: the disc keeps fewer saved registers in the walk over the heap. */
+/* score 120: the registers of the first loop (block address, index, last). */
 #include "common.h"
 
 typedef struct {
     u32 data;
     s32 size;
 } Block;
+#define T u32
 
 extern Block syMallocBlocks[];
 extern s32 syMallocUsedSize;
 extern s32 syMallocFreeSize;
-extern u32 malloc(s32);
-extern s32 scePrintf(const char *, ...);
+extern T malloc(s32);
+extern void scePrintf(const char *, ...);
 
 /* Allocate from the heap and remember the block; on failure print the heap and stop. */
 void *memAlloc(s32 size) {
-    u32 data;
+    T data;
     s32 i;
 
     data = malloc(size);
@@ -35,14 +36,17 @@ void *memAlloc(s32 size) {
     } else {
         s32 total = 0;
         s32 next = 0x400;
-        u32 prev = 0;
+        T prev = 0;
 
         scePrintf(STR_003FD4C0, size, syMallocUsedSize, syMallocFreeSize);
         while (1) {
-            s32 last = next;
-            u32 lowest = 0xFFFFFFFF;
+            s32 last;
+            T lowest;
+            u32 gap;
 
+            last = next;
             next = 0x400;
+            lowest = (T) 0xFFFFFFFF;
             for (i = 0; i < 0x400; i++) {
                 if (syMallocBlocks[i].data != 0 && syMallocBlocks[i].data < lowest && prev < syMallocBlocks[i].data) {
                     lowest = syMallocBlocks[i].data;
@@ -52,20 +56,14 @@ void *memAlloc(s32 size) {
             if (next == 0x400) {
                 break;
             }
-            {
-                s32 *size_ = &syMallocBlocks[next].size;
-                u32 gap = lowest - prev;
-
-                if (last != 0x400) {
-                    gap -= syMallocBlocks[last].size;
-                }
-                scePrintf(STR_003FD4E8, syMallocBlocks[next].data, *size_, gap, total);
-                prev = lowest;
-                total += *size_;
-            }
+            scePrintf(STR_003FD4E8, syMallocBlocks[next].data, syMallocBlocks[next].size,
+                      last != 0x400 ? lowest - prev - syMallocBlocks[last].size : lowest - prev, total);
+            total += syMallocBlocks[next].size;
+            prev = lowest;
         }
         for (;;) {
         }
     }
     return (void *) data;
+#undef i
 }

@@ -144,7 +144,7 @@ extern Uv D_0016A0D8[];
 extern Glyph D_0016B098[];
 extern Item *gItems;
 extern Move *gPartyMoves;
-extern void func_0013D898(Box *);
+extern void WindowDraw(Box *);
 extern void func_0010BD78(s32, s32, Rect *, Uv *, f32);
 extern void BtlSpriteDraw(Scale *, Glyph *, f32, f32, f32);
 extern void BtlMenuDrawCursorFrame(f32, f32, f32, f32, f32, f32);
@@ -190,9 +190,9 @@ void BtlUnitInfoDraw(void) {
     }
     sel = &btlSelectMenuMemory;
     if (w->entries[sel->pick[sel->who]] > 0) {
-        func_0013D898(&w->name);
+        WindowDraw(&w->name);
     }
-    func_0013D898(&btlUnitInfo->list);
+    WindowDraw(&btlUnitInfo->list);
     w = btlUnitInfo;
     color = ((s32)(w->name.alpha * 255.0f) << 24) | 0xFFFFFF;
     njQuadTextureStart(1);

@@ -62,7 +62,7 @@ extern void BtlScreenFxInit(void);
 extern void BtlFadeInit(void);
 extern void UnitPartsInit(void);
 extern void TutorialLoad(void);
-extern void func_00131708(void);
+extern void BtlSpoilsRoll(void);
 extern void FxUnitInit(void);
 extern void BtlResultInit(void);
 
@@ -183,7 +183,7 @@ void BtlLoad(void) {
     if (btlAbortStatus < 0) {
         return;
     }
-    func_00131708();
+    BtlSpoilsRoll();
     FxUnitInit();
     BtlResultInit();
     btlSlowSkip = 0;

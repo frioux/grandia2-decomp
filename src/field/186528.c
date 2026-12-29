@@ -3,11 +3,11 @@
 #include "snd_manager.h"
 
 extern s32 gDebugSoMgrFirst;
-extern SoundWork *SndGetManager(void);
+extern SndManager *SndGetManager(void);
 
 /* the sound manager page: 32 of the 64 sound slots */
 void DebugSoMgrPage(void) {
-    SoundWork *work;
+    SndManager *work;
     s32 i;
 
     if (gFieldPad->held & PAD_Y) {
@@ -26,7 +26,7 @@ void DebugSoMgrPage(void) {
     DebugPuts(0x20002, STR_0023DEF0);
     for (; i < 32; i++) {
         s32 n;
-        SoundSlot *slot;
+        SndSlot *slot;
 
         if (gDebugSoMgrFirst + i >= 64) {
             break;

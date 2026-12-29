@@ -105,6 +105,11 @@ class Object:
         if not found:
             return None, 0
         base, count = found.most_common(1)[0]
+        # constants before a jump table: 8 lower than what is after it means the
+        # piece starts 8 past a 16-byte boundary and the table needs its padding
+        if base % 16 == 0 and base - 8 in found:
+            base -= 8
+            count = found[base]
         return base, sum(found.values()) - count
 
     def relocate(self, text_base, rodata_base, value_of):

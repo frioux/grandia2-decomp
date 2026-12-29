@@ -119,3 +119,46 @@ s32 vtxpool_list(s32 size) {
     }
     return index;
 }
+
+extern s32 thHeapFindBlockAt(char *);
+extern void thHeapNodeClear(HeapNode *);
+
+void thHeapFree(s32 n) {
+    HeapNode *block = &sysHeapNodes[n];
+    s32 other;
+
+    block->extra = 0;
+    block->kind &= ~5;
+    thHeapUsedCount--;
+    while (1) {
+        other = thHeapFindBlockAt(block->data + block->size);
+        if (other != -1 && !(sysHeapNodes[other].kind & 1)) {
+            block->size += sysHeapNodes[other].size;
+            thHeapNodeClear(&sysHeapNodes[other]);
+        } else {
+            break;
+        }
+    }
+    while (1) {
+        other = thHeapFindBlockBefore((u32) block->data);
+        if (other != -1) {
+            if (sysHeapNodes[other].kind & 1) {
+                if (sysHeapNodes[other].kind & 4) {
+                    if (sysHeapNodes[other].size - sysHeapNodes[other].extra >= 0x200) {
+                        block->size += sysHeapNodes[other].extra;
+                        block->data -= sysHeapNodes[other].extra;
+                        sysHeapNodes[other].size -= sysHeapNodes[other].extra;
+                        sysHeapNodes[other].extra = 0;
+                        sysHeapNodes[other].kind &= ~4;
+                    }
+                }
+                break;
+            }
+            sysHeapNodes[other].size += block->size;
+            thHeapNodeClear(block);
+            block = &sysHeapNodes[other];
+        } else {
+            break;
+        }
+    }
+}

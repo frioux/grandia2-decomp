@@ -4,60 +4,18 @@
 
 #include "common.h"
 #include "slots.h"
+#include "sd_client.h"
 
 /* Calls into the main executable go through its tables (docs/binaries.md);
  * each name is the function the slot points to. */
 /* likely njReleaseTexture: main names are in alphabetical order */
 #define mReleaseTexture (((s32 (**)(void *))njReleaseTextureSlot)[0])
-#define mSdPlay (((s32 (**)(void *))sdPlaySlot)[0])
-#define mSdPlayAt (((s32 (**)(void *))sdPlayAt_3Slot)[0])
-#define mSdStop (((s32 (**)(s32))sdStopSlot)[0])
-#define mSdGetStatus (((s32 (**)(s32, void *))sdGetStatusSlot)[0])
-#define mSdPlayStream (((s32 (**)(void *))sdPrepare_3Slot)[0])
-#define mSdLoadBank (((s32 (**)(void *))sdLoadBankSlot)[0])
-#define mSdFlush (((s32 (**)(void))sdFlushSlot)[0])
-#define mSdLoading (((s32 (**)(void))sdLoading_2Slot)[0])
 #define mDebugPrint (((s32 (**)(s32, const char *, ...))njPrintSlot)[0])
 #define mSystemSync (((s32 (**)(void))njWaitVSyncSlot)[0])
 #define mMemCopy4 (((s32 (**)(void *, void *, s32))njMemCopy4Slot)[0])
 #define mMemCopy32 (((s32 (**)(void *, void *, s32))njMemCopy32Slot)[0])
 #define mAlloc (((void *(**)(s32))memAllocSlot)[0])
 #define mAllocFree (((s32 (**)(void *))memFreeSlot)[0])
-
-/* Requests of the main executable's sound driver (docs/voice-hooks.md). */
-typedef struct {
-    s32 handle;
-    s32 sound;
-    s32 unk8;
-    s32 unkC;
-    s32 unk10;
-} SdPlayRequest;
-
-typedef struct {
-    s32 handle;
-    s32 sound;
-    f32 position[3];
-} SdPlayAtRequest;
-
-typedef struct {
-    s32 handle;
-    s32 volume;
-    s32 time;
-} SdVolumeRequest;
-
-typedef struct {
-    s32 handle;
-    s32 sound;
-    s32 unk8;
-    s32 unkC;
-} SdStreamRequest;
-
-typedef struct {
-    s32 unk0;
-    s32 bank;
-    void *data;
-    void *unkC;
-} SdBankRequest;
 
 #define SOUND_HANDLE_STREAM_A 0x7E
 #define SOUND_HANDLE_STREAM_B 0x7D

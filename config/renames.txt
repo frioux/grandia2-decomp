@@ -7502,3 +7502,80 @@ field func_001F8B28 FieldMemLayoutInit gives each field work area its place, one
 field func_001FFF00 MdlFileLoadTracks reads the motion tracks and their lines from the chunks of a model file
 field func_00200348 MdlFileLoadTables reads one map's models from chunks into the tables they belong to
 field func_001F6340 FldTreasureSwitchTick blinks the switches the leader is near and turns off those an area owns
+battle func_0012CA30 PtclBtlDustDraw draws what PtclBtlDustSpawn makes: puffs, then marks on the ground
+battle func_00131708 BtlSpoilsRoll decides what each beaten enemy drops: item, or purse
+battle func_0010A8F0 BtlPartyLevelUp adds the experience and raises levels, stats from the level table, to 99
+battle btlFogColor btlFogRgb DebugEnvPage (parked, 180) closes with this name beside btlFogNear and btlFogFar: gcse hashes the names, and this one gives the disc's register order
+field func_001BA488 MenuDrawMemberSkillRow [body] a member's skill at a row, name, icon, level, cost and next level's cost, from gMemberSkillTable; the same shape as MenuDrawSetSkillRow
+field func_001BAE50 MenuDrawBookSkillRow [body] a skill of a skill book (gSkillBookTable) at a row, the same shape as MenuDrawSetSkillRow
+field func_001BC248 MenuDrawGradientBox [copy] title's DrawGradientBox, a rectangle with a colour in each corner
+title D_0018C9A0 gSoundDistanceScale set and read by func_00183628/38, scales distance in the positional sound
+title D_0018C9A4 gSoundDepthScale set and read by func_00183648/58
+title D_0018C9A8 gSoundStreamDucked flag around lowering the stream's volume
+title D_0018F078 gSoundEmittersRunning set by func_00183668, gates the emitter update
+title D_0018F108 gSoundDuckedVolume the volume restored after ducking
+title func_00183628 SoundSetDistanceScale stores the distance scale
+title func_00183638 SoundGetDistanceScale returns it
+title func_00183648 SoundSetDepthScale stores the depth scale
+title func_00183658 SoundGetDepthScale returns it
+title func_00183668 SoundSetEmittersRunning stores the running flag
+ending D_0017FBB0 gSoundDistanceScale as title's
+ending D_0017FBB4 gSoundDepthScale as title's
+ending D_0017FBB8 gSoundStreamDucked as title's
+ending D_001831A0 gSoundEmittersRunning as title's
+ending D_00183230 gSoundDuckedVolume as title's
+ending func_0017BAC8 SoundGetManager returns the sound manager
+ending func_0017BAD8 SoundSetDistanceScale as title's
+ending func_0017BAE8 SoundGetDistanceScale as title's
+ending func_0017BAF8 SoundSetDepthScale as title's
+ending func_0017BB08 SoundGetDepthScale as title's
+ending func_0017BB18 SoundSetEmittersRunning as title's
+ending gSavedStreamPosition gSavedStreamVolume the saved value is the stream's volume (SndStatus.volume)
+title gSavedStreamPosition gSavedStreamVolume the saved value is the stream's volume (SndStatus.volume)
+title func_00185F88 MtxStubA empty function among the matrix functions
+title func_00185F90 MtxStubB empty function among the matrix functions
+movie func_001097D8 MovieFrameStub empty, called once a frame by MovieUpdate
+title func_00182AB8 MenuDrawPortIcon draws the icons of the card port row
+title func_0017FD70 MenuTableAdd takes a free one of four entries at D_00187B78 and fills it
+title D_00187B60 gCardLoadDelay frames counted down before the chosen save is loaded
+title D_00187B64 gCardMode holds CARD_MODE_BROWSE or CARD_MODE_CONFIRM
+title D_00187B6C gCardReadIndex the save file being read, from 1
+title D_00187C70 gCardCursor line, yes/no and port of the card screen
+title D_0018EF94 gCardLastState the card state the screen last saw
+title D_0018EF98 gCardLoadStarted the chosen file has been read for loading
+title D_0018EF88 gCardInitResult what mcInit returned
+title D_0018CA59 gTitleDebugDisplay the settings file's debug display switch
+title D_0018BA94 gTextSecondPage second page of the text bitmap
+title D_0018EFA4 gTextWorkEnd end of the text renderer's working memory
+title D_0018CDC0 gCardFaceRanks each character's place in the line-up, sorted by
+ending D_0017FA00 gEndingFrames counts the frames of the roll
+ending D_0017FA04 gEndingEmptyLines lines since the text ran out, drives the fade
+ending D_0017FC34 gEndingIsPal set for broadcast type 2
+ending D_0017FC4C gEndingPad the controller read each frame
+ending D_00182894 gRollBackdropColor the backdrop's colour, stepped up
+ending D_00182898 gRollBackdropTarget what it is clamped to
+battle func_0013E598 ListWindowCount counts the entries of each page of the list window
+battle func_0013F218 ListWindowUpdate per frame input of the list window, returns the choice
+battle func_00139648 TargetListBuild lists the units a command may be aimed at from the left and picks the first choice
+battle func_0013D898 WindowDraw draws a window: shaded back, four corners, four edges
+battle func_0013C110 TargetCircleDraw draws the circle of light round the target of btlTargetMenu
+battle func_0013CB10 TargetLaneDraw draws the lane of light from the acting unit to the target
+battle func_0014B378 PartySheetInit fills a party member's sheet from the save's record and level table
+field func_00204EA8 SaveGameBuild fills the 0xE84-byte save image from gSaveData, the members, items and camera, the reverse of SaveGameApply
+field func_00209D90 ModelNodeByIndex walks a node tree with a stack of parents and returns the node of the given index
+field func_00219428 FldPointLightCollect gathers the lights near a point, sorted by distance
+field func_0021B090 ModelChunkTriCount sums the strip lengths of a chunk list into a triangle count
+field func_002212E0 GphWipeDrawStripB draws the full screen picture as a strip of scaled vertices during a wipe
+field func_00221550 GphWipeDrawStripA draws the full screen picture as a strip of scaled vertices during a wipe
+field func_00223D48 FldRainTrisGather collects the ground triangles of the map's models into gFldRainVerts and gFldRainTris
+field func_002230B0 FldRainDrawAll draws the drops as lines, the splashes as quads and, when switched on, the ground triangles' edges
+field func_00225E80 FldSkyDraw draws the sky dome's strips by the camera's pitch and turn
+field func_0022A298 GphWipeShatterDraw draws the wipe in which the screen breaks into shards
+field func_0022A258 GphWipeShardSet sets the corners of one shard of the shatter wipe
+field func_00229518 ParticleDrawQuads projects every live particle and draws it as a coloured quad
+field func_0022CC78 MiniGamePullUpdate moves both pullers' power and stamina and the arm's position, which ends the game at +-300
+field func_00230180 LaneGamePlayerUpdate state machine of the player over a global state
+field func_00230A30 LaneGameTargetsUpdate steps every target of the game
+field D_00249814 gMiniGameArm the arm's position: won at 300, lost at -300, and picks the motion frame of both actors
+field D_00249824 gMiniGameTimer counts down one a frame, the states of MiniGameUpdate wait for 0
+field D_00249810 gMiniGameWins rounds won by each side, two end the match

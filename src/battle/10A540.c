@@ -93,7 +93,7 @@ extern Gauge0010A540 btlChar3Gauge;
 extern s32 btlRageDisabled;
 extern Save0010A540 btlOptions;
 
-extern void func_0010A8F0(void);
+extern void BtlPartyLevelUp(void);
 
 /* Writes the party back to the save data after a battle: health, items won,
    the experience gauge. */
@@ -166,6 +166,6 @@ void BtlResultsStore(void) {
     }
     *btlHandoff->save = btlOptions;
     if (btlPhase == 2) {
-        func_0010A8F0();
+        BtlPartyLevelUp();
     }
 }

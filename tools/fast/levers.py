@@ -986,6 +986,59 @@ def volatile(unit):
             d.type.quals = old
 
 
+def words_of(unit):
+    """(name, declaration) of every 4-byte field and scalar global the file declares."""
+    for e in unit.ast.ext[:unit.index]:
+        for node, _, _ in walk(e):
+            if isinstance(node, (A.Struct, A.Union)):
+                for d in node.decls or []:
+                    if isinstance(d, A.Decl):
+                        yield f"{node.name or getattr(e, 'name', None) or 'struct'}.{d.name}", d
+    for d in externs(unit):
+        yield d.name, d
+
+
+def word_type(unit):
+    """a field or global as a pointer, an integer or a float: which loads and stores may pass each other"""
+    def word(d):
+        t = d.type.type if isinstance(d.type, A.ArrayDecl) else d.type
+        if isinstance(t, A.PtrDecl):
+            return "pointer"
+        if isinstance(t, A.TypeDecl) and isinstance(t.type, A.IdentifierType) and t.type.names[0] in ("s32", "u32", "f32"):
+            return t.type.names[0]
+        return None
+
+    for name, d in words_of(unit):
+        kind = word(d)
+        if not kind:
+            continue
+        owner = d.type if isinstance(d.type, A.ArrayDecl) else d
+        old = owner.type
+        declname = d.name
+        for new in ("s32", "pointer", "f32"):
+            if new == kind or (kind == "u32" and new == "s32"):
+                continue
+            owner.type = A.TypeDecl(declname, [], None, A.IdentifierType(["void" if new == "pointer" else new]))
+            if new == "pointer":
+                owner.type = A.PtrDecl([], owner.type)
+            yield f"{name}: {kind} -> {new}" + (MAY if "f32" in (new, kind) else "")
+        owner.type = old
+
+
+def const_data(unit):
+    """extern const: a load from it does not wait for stores"""
+    for d in externs(unit):
+        t = d.type
+        while isinstance(t, A.ArrayDecl):
+            t = t.type
+        old = t.quals
+        if "const" in old:
+            continue
+        t.quals = old + ["const"]
+        yield f"const {d.name}"
+        t.quals = old
+
+
 def switch_form(unit):
     """an if/else-if chain on one value as a switch"""
     for node, parent, slot in list(walk(unit.func.body)):
@@ -1177,7 +1230,7 @@ def constant_value(node):
 
 LEVERS = [advance_pointer, call_through_word, tail_return, no_tail_call, byte_offsets, missing_params, fixed_address, deref_int, call_types, decl_order, register, local_type, param_type, global_type, pointer_param, return_type, operand_order,
           compare_form, if_else, early_exit, loop_form, statement_order, inline_temp, add_temp, casts, increments,
-          global_array, switch_form, volatile, call_arguments, statement_move, init_place, empty_loop,
+          global_array, word_type, const_data, switch_form, volatile, call_arguments, statement_move, init_place, empty_loop,
           float_constants, float_casts, load_temps]
 
 UNSAFE = {byte_offsets, missing_params, deref_int, local_type, param_type, global_type, pointer_param, inline_temp,

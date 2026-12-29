@@ -60,7 +60,7 @@ extern void BtlDraw(void);
 extern void FxTraceDraw(void);
 extern void ScreenEffectDraw(void);
 extern void EnvStageDraw(void);
-extern void func_0012CA30(void);
+extern void PtclBtlDustDraw(void);
 extern void BtlDropObjsDraw(void);
 extern void FxHitDraw(void);
 extern void BtlSparksDraw(void);
@@ -166,7 +166,7 @@ s32 BtlMainLoop(void) {
     FxTraceDraw();
     ScreenEffectDraw();
     EnvStageDraw();
-    func_0012CA30();
+    PtclBtlDustDraw();
     BtlDropObjsDraw();
     ((void (*)(void)) *(s32 *)njFogDisableSlot)();
     FxHitDraw();

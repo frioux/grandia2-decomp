@@ -346,7 +346,7 @@ def cmd_remove(args):
     sources = {}
     for item in args.funcs:
         source = source_of(args.binary, item)
-        sources.setdefault(source, set()).update(defined_in(source.read_text()) if item.endswith(".c") else [item])
+        sources.setdefault(source, set()).update(defined_in(source.read_text()) if is_file(source, item) else [item])
     for source, names in sorted(sources.items()):
         remove(args.binary, source, names)
         print(f"removed {', '.join(sorted(names))} from {source.relative_to(ROOT)}"
@@ -361,13 +361,21 @@ def cmd_add(args):
 
 
 def source_of(binary, item):
-    """The C file that is `item` (a path) or that defines the function `item`."""
+    """The C file that is `item` (a path, or a file's name without .c) or that
+    defines the function `item`."""
     if item.endswith(".c"):
         return ROOT / item
     for path in sorted((ROOT / f"src/{binary}").glob("*.c")):
         if item in defined_in(path.read_text()):
             return path
-    sys.exit(f"{item}: no definition in src/{binary}/")
+    if (path := ROOT / f"src/{binary}/{item}.c").exists():
+        return path
+    sys.exit(f"{item}: no definition in src/{binary}/, and no such file")
+
+
+def is_file(source, item):
+    """Whether `item`, which source_of took to `source`, means the whole file."""
+    return item.endswith(".c") or (item == source.stem and item not in defined_in(source.read_text()))
 
 
 def shape(word):
@@ -521,8 +529,8 @@ def cmd_diff(args):
     with tempfile.TemporaryDirectory() as workdir:
         sources = {}    # source -> functions asked for (none: all of the file's)
         for item in args.funcs:
-            sources.setdefault(source_of(args.binary, item), set()).update(
-                [] if item.endswith(".c") else [item])
+            source = source_of(args.binary, item)
+            sources.setdefault(source, set()).update([] if is_file(source, item) else [item])
         for source, wanted in sources.items():
             c = Comparison(args.binary, source, workdir)
             for name, address, disc, ours, unknown, notes in c.functions():

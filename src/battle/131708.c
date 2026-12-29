@@ -64,7 +64,7 @@ extern s32 gSpecialBattle;
 
 /* Decides what each beaten enemy drops: one of its two items, or a purse by
    its money, and how good a find it is. */
-void func_00131708(void) {
+void BtlSpoilsRoll(void) {
     f32 rate[2];
     Unit00131708 *unit;
     Stats00131708 *stats;

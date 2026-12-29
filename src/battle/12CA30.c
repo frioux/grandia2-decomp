@@ -40,7 +40,7 @@ extern Dust0012CA30 ptclBtlDustPool[];
 extern View0012CA30 envStageParam;
 
 /* Draws the dust: the puffs as sprites, then the marks as quads on the ground. */
-void func_0012CA30(void) {
+void PtclBtlDustDraw(void) {
     Sprite0012CA30 sprite;
     Vertex0012CA30 quad[4];
     Dust0012CA30 *dust;
