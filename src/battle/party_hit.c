@@ -122,43 +122,38 @@ extern s32 BtlUnitTurnToTarget(Actor *);
 
 void BtlCamProcGameOver(Drifter *obj, DrifterState *state);
 
-void BtlChrStateHitRecover(void *arg0) {
-    s32 *temp_a2;
-    s32 temp_a0;
-    s32 temp_a1;
-    s32 temp_v1;
-    if ((*((s32 *) (((u8 *) arg0) + 0x50))) == 0) {
-        temp_v1 = *((s32 *) (((u8 *) arg0) + 0x54));
-        switch (temp_v1) {
-            case 0:
-                *((f32 *) (((u8 *) arg0) + 0x3C)) = 0.5f;
-                if ((*((s32 *) (((u8 *) arg0) + 0x1C0))) & 6) {
+void BtlChrStateHitRecover(Actor *actor) {
+    s32 *delay;
+
+    if (actor->state == 0) {
+        switch (actor->step) {
+        case 0:
+            actor->speed = 0.5f;
+            if (actor->status & 6) {
                 if (btlActingUnit < 0xC) {
-                    *((s32 *) (((u8 *) arg0) + 0x60)) = (s32) ((*((s32 *) (((u8 *) arg0) + 0x60))) | 8);
+                    actor->flags |= 8;
                 }
-                BtlUnitSetState(arg0, 0x42);
+                BtlUnitSetState(actor, 0x42);
                 return;
             }
-                *((s32 *) (((u8 *) arg0) + 0x54)) = 1;
-                *((s32 *) (((u8 *) arg0) + 0x60)) = (s32) ((*((s32 *) (((u8 *) arg0) + 0x60))) & 0xFFFFFFF7);
-            case 1:
-                temp_a2 = &btlUnitCryDelay[*((s32 *) (((u8 *) arg0) + 0))];
-                temp_a1 = *temp_a2;
-                if ((temp_a1 > 0) && (btlActingUnit == 0xC)) {
-                *temp_a2 = temp_a1 - 1;
-                if (btlUnitCryDelay[*((s32 *) (((u8 *) arg0) + 0))] <= 0) {
-                    SePlay((*(*((s32 **) (((u8 *) arg0) + 0x120)))) + 0x25E, arg0 + 0x80);
+            actor->step = 1;
+            actor->flags &= ~8;
+        case 1:
+            delay = &btlUnitCryDelay[actor->index];
+            if (*delay > 0 && btlActingUnit == 0xC) {
+                (*delay)--;
+                if (btlUnitCryDelay[actor->index] <= 0) {
+                    SePlay(((MemberData *)actor->data)->character + 0x25E, &actor->position);
                 }
             }
-                if ((*((f32 *) (((u8 *) arg0) + 0x38))) == (*((f32 *) (((u8 *) arg0) + 0x40)))) {
-                temp_a0 = *((s32 *) (((*((s32 *) (((u8 *) arg0) + 0))) * 4) + ((u8 *) (&btlHitStoredDamage))));
-                if (temp_a0 > 0) {
-                    BtlUnitChangeHp(arg0, (s32) (((((f32) (*((s32 (**)()) syRandSlot))()) * 0.000030517578f) * 5.0f) + 5.5f), 7);
+            if (actor->frame == actor->last) {
+                if ((&btlHitStoredDamage)[actor->index] > 0) {
+                    BtlUnitChangeHp(actor, (s32)((f32)((s32(**)(void))syRandSlot)[0]() * 0.000030517578f * 5.0f + 5.5f), 7);
                     return;
                 }
-                BtlUnitStateResume(arg0);
+                BtlUnitStateResume(actor);
             }
-                break;
+            break;
         }
     }
 }
