@@ -32,7 +32,7 @@ typedef struct {
     s32 number;
     ChrMotion *motion;
     ChrMotion *shape; /* moves the vertices: the faces */
-    void *unkC;       /* a "GAMT" chunk */
+    void *gamt;       /* a "GAMT" chunk, which only the debug menu shows */
 } ChrMotionEntry;
 
 /* what a loaded model says of one of its nodes */

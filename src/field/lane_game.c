@@ -6,6 +6,8 @@
 #include "common.h"
 #include "field_parts.h"
 #include "field_msg.h"
+#include "field_quad.h"
+#include "ninja.h"
 #include "slots.h"
 #include "field_obj.h"
 #include "field_gph.h"
@@ -34,44 +36,6 @@ typedef struct {
     f32 back;
     f32 backRange;
 } LaneRange;
-
-typedef struct  {
-    f32 x;
-    f32 y;
-    f32 z;
-    f32 u;
-    f32 v;
-    s32 color;
-} QuadVert;
-
-typedef struct  {
-    f32 x;
-    f32 y;
-    f32 z;
-    f32 w;
-    f32 h;
-    f32 u0;
-    f32 v0;
-    f32 u1;
-    f32 v1;
-    s32 color;
-} QuadDesc;
-
-typedef struct  {
-    f32 x;
-    f32 y;
-    f32 z;
-    f32 s;
-    f32 t;
-    u32 colour;
-} DigitVert;
-
-typedef struct  {
-    f32 x;
-    f32 y;
-    f32 z;
-    u32 color;
-} SquareVert;
 
 /* the steps of the game, gLaneGameState */
 enum {
@@ -136,8 +100,8 @@ extern s32 ScriptVarRead(s32, s32);
 extern s16 gLaneGameState;
 extern s16 gLaneGameLevel;
 extern s16 gLaneGameGoalByLevel[];
-extern QuadDesc gLaneGameStartQuad[];
-extern QuadDesc gLaneGameFinishQuad[];
+extern FieldQuad gLaneGameStartQuad[];
+extern FieldQuad gLaneGameFinishQuad[];
 extern s8 gCamTiltEnabled;
 extern s16 gLaneGameResult;
 extern NJS_VECTOR gLaneGameSavedPosition;
@@ -170,7 +134,7 @@ extern s16 gLaneGameHazardDelay;
 extern ChrModel *gLaneGameHazard;
 extern f32 gLaneGameHazardVelocity[3];
 extern s16 gLaneGameDropWaits[];
-extern QuadDesc gLaneGameQuads[]; /* the frames of the score */
+extern FieldQuad gLaneGameQuads[]; /* the frames of the score */
 extern ChrModel *FldObjFindById(s32);
 
 void LaneGamePlayerUpdate(void);
@@ -183,7 +147,7 @@ void LaneGameSetup(void);
 f32 RandSpreadMiniGameDraw(f32 range);
 f32 RandScaleMiniGameDraw(f32 range);
 s32 LaneGameTryCatch(void);
-void LaneGameQuadDraw(QuadDesc *q);
+void LaneGameQuadDraw(FieldQuad *q);
 void DbgDrawTwoDigits(s32 x, s32 y, s32 number, s32 mode);
 void DbgDrawDigit(s32 x, s32 y, s32 digit, s32 mode);
 
@@ -871,8 +835,8 @@ s32 LaneGameTryCatch(void) {
     return result;
 }
 
-void LaneGameQuadDraw(QuadDesc *q) {
-    QuadVert v[4];
+void LaneGameQuadDraw(FieldQuad *q) {
+    NJS_TEXTURE_VTX v[4];
     f32 x = q->x;
     f32 y = q->y;
     f32 y1 = y + q->h;
@@ -888,25 +852,25 @@ void LaneGameQuadDraw(QuadDesc *q) {
     v[0].z = z;
     v[0].u = u0;
     v[0].v = v0;
-    v[0].color = color;
+    v[0].color.color = color;
     v[1].x = x;
     v[1].y = y1;
     v[1].z = z;
     v[1].u = u0;
     v[1].v = v1;
-    v[1].color = color;
+    v[1].color.color = color;
     v[2].x = x + q->w;
     v[2].y = y;
     v[2].z = z;
     v[2].u = u1;
     v[2].v = v0;
-    v[2].color = color;
+    v[2].color.color = color;
     v[3].x = x + q->w;
     v[3].y = y1;
     v[3].z = z;
     v[3].u = u1;
     v[3].v = v1;
-    v[3].color = color;
+    v[3].color.color = color;
     njDrawTexture(v, 4, 0x64, 1);
 }
 
@@ -918,20 +882,20 @@ void DbgDrawTwoDigits(s32 x, s32 y, s32 number, s32 mode) {
 }
 
 void DbgDrawDigit(s32 x, s32 y, s32 digit, s32 mode) {
-    DigitVert quad[4];
+    NJS_TEXTURE_VTX quad[4];
     s32 size;
     if (digit < 8) {
-        quad[0].t = 0.0f;
-        quad[3].t = 0.125f;
+        quad[0].v = 0.0f;
+        quad[3].v = 0.125f;
     } else {
-        quad[0].t = 0.25f;
-        quad[3].t = 0.375f;
+        quad[0].v = 0.25f;
+        quad[3].v = 0.375f;
     }
     if (digit >= 8) {
         digit -= 8;
     }
-    quad[0].s = digit * 0.125;
-    quad[3].s = (digit * 0.125) + 0.125;
+    quad[0].u = digit * 0.125;
+    quad[3].u = (digit * 0.125) + 0.125;
     switch (mode) {
         case 0:
             size = 0x20;
@@ -939,44 +903,44 @@ void DbgDrawDigit(s32 x, s32 y, s32 digit, s32 mode) {
         case 1:
             size = 0x40;
             y += 4;
-            quad[0].t = quad[0].t + 0.5;
-            quad[3].t = quad[3].t + 0.625;
+            quad[0].v = quad[0].v + 0.5;
+            quad[3].v = quad[3].v + 0.625;
             break;
         case 2:
             size = 0x20;
-            quad[0].t = quad[0].t + 0.5;
-            quad[3].t = quad[3].t + 0.625;
+            quad[0].v = quad[0].v + 0.5;
+            quad[3].v = quad[3].v + 0.625;
             break;
     }
     quad[0].x = x;
     quad[0].y = y;
     quad[0].z = 0.5f;
-    quad[0].colour = 0xFFFFFFFF;
+    quad[0].color.color = 0xFFFFFFFF;
     quad[1].x = x;
     quad[1].y = y + size;
     quad[1].z = 0.5f;
-    quad[1].s = quad[0].s;
-    quad[1].t = quad[3].t;
-    quad[1].colour = 0xFFFFFFFF;
+    quad[1].u = quad[0].u;
+    quad[1].v = quad[3].v;
+    quad[1].color.color = 0xFFFFFFFF;
     quad[2].x = x + 27;
     quad[2].y = y;
     quad[2].z = 0.5f;
-    quad[2].s = quad[3].s;
-    quad[2].t = quad[0].t;
-    quad[2].colour = 0xFFFFFFFF;
+    quad[2].u = quad[3].u;
+    quad[2].v = quad[0].v;
+    quad[2].color.color = 0xFFFFFFFF;
     quad[3].x = x + 27;
     quad[3].y = y + size;
     quad[3].z = 0.5f;
-    quad[3].colour = 0xFFFFFFFF;
+    quad[3].color.color = 0xFFFFFFFF;
     SLOT_AS_INT(njDrawTexture)(quad, 4, 0x64, 1);
 }
 
 void LaneGameDrawSquare(f32 x, f32 y, f32 z) {
-    SquareVert v[4];
-    v[0].color = -1;
-    v[1].color = -1;
-    v[2].color = -1;
-    v[3].color = -1;
+    NJS_POLYGON_VTX v[4];
+    v[0].col = -1;
+    v[1].col = -1;
+    v[2].col = -1;
+    v[3].col = -1;
     v[0].x = x;
     v[0].y = y + 25.0f;
     v[0].z = z + 25.0f;
@@ -989,5 +953,5 @@ void LaneGameDrawSquare(f32 x, f32 y, f32 z) {
     v[3].x = x;
     v[3].y = y - 25.0f;
     v[3].z = z - 25.0f;
-    ((void (*)(SquareVert *, s32, s32)) *(s32 *) njDrawPolygon3DExSlot)(v, 4, 0);
+    ((void (*)(NJS_POLYGON_VTX *, s32, s32)) *(s32 *) njDrawPolygon3DExSlot)(v, 4, 0);
 }

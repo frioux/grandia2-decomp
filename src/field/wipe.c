@@ -5,16 +5,10 @@
 #include "common.h"
 #include "field_heap.h"
 #include "field_wipe.h"
+#include "ninja.h"
 #include "slots.h"
 
 #define JITTER (syRand() * (1.0f / 32768.0f) * 20.0f - 10.0f)
-
-typedef struct {
-    f32 x;
-    f32 y;
-    f32 z;
-    s32 color;
-} WipeVert;
 
 /* where a slide starts and which way it goes */
 typedef struct {
@@ -121,7 +115,7 @@ void WipeUpdate(void) {
 }
 
 void WipeDrawSlide(GphWipe *wipe) {
-    WipeVert *p;
+    NJS_POLYGON_VTX *p;
     f32 amount = wipe->step;
     f32 width = amount * 20.0f;
     s32 row = ((wipe->in << 1) & 2) + (wipe->dir & 1);
@@ -140,10 +134,10 @@ void WipeDrawSlide(GphWipe *wipe) {
     } else {
         left = base;
     }
-    p[0].color = 0;
-    p[1].color = 0;
-    p[2].color = 0;
-    p[3].color = 0;
+    p[0].col = 0;
+    p[1].col = 0;
+    p[2].col = 0;
+    p[3].col = 0;
     p[0].x = left;
     p[0].y = top;
     p[0].z = 0.75f;
@@ -160,7 +154,7 @@ void WipeDrawSlide(GphWipe *wipe) {
 }
 
 void WipeDrawDiagonal(GphWipe *wipe) {
-    WipeVert *v;
+    NJS_POLYGON_VTX *v;
     f32 amount = wipe->step;
     f32 width = amount * 20.0f;
     s32 row = ((wipe->in * 4) & 4) + (wipe->dir & 3);
@@ -184,11 +178,11 @@ void WipeDrawDiagonal(GphWipe *wipe) {
         left = startX + (width * speedX);
         top = startY + ((width * speedY) * 0.75f);
     }
-    v[0].color = 0;
-    v[1].color = 0;
+    v[0].col = 0;
+    v[1].col = 0;
     bottom = top + 480.0f;
-    v[2].color = 0;
-    v[3].color = 0;
+    v[2].col = 0;
+    v[3].col = 0;
     v[0].x = left;
     v[0].y = top;
     v[0].z = 0.75f;
@@ -204,11 +198,11 @@ void WipeDrawDiagonal(GphWipe *wipe) {
     SLOT_AS_INT(njDrawPolygon)(v, 4, 0);
 }
 
-inline static void StripY(WipeVert *v, f32 y, s32 *draw) {
-    v[0].color = 0;
-    v[1].color = 0;
-    v[2].color = 0;
-    v[3].color = 0;
+inline static void StripY(NJS_POLYGON_VTX *v, f32 y, s32 *draw) {
+    v[0].col = 0;
+    v[1].col = 0;
+    v[2].col = 0;
+    v[3].col = 0;
     v[0].x = 0.0f;
     v[0].y = y;
     v[0].z = 0.75f;
@@ -225,7 +219,7 @@ inline static void StripY(WipeVert *v, f32 y, s32 *draw) {
 }
 
 void WipeDrawBars(GphWipe *wipe) {
-    WipeVert *v;
+    NJS_POLYGON_VTX *v;
     s32 *draw;
     f32 amount = wipe->step;
     f32 width = amount * 20.0f;
@@ -262,11 +256,11 @@ void WipeDrawBars(GphWipe *wipe) {
     StripY(v, bottom, draw);
 }
 
-inline static void StripX(WipeVert *v, f32 x, s32 color, s32 *draw) {
-    v[0].color = color;
-    v[1].color = color;
-    v[2].color = color;
-    v[3].color = color;
+inline static void StripX(NJS_POLYGON_VTX *v, f32 x, s32 color, s32 *draw) {
+    v[0].col = color;
+    v[1].col = color;
+    v[2].col = color;
+    v[3].col = color;
     v[0].x = x;
     v[0].y = 0.0f;
     v[0].z = 0.75f;
@@ -283,7 +277,7 @@ inline static void StripX(WipeVert *v, f32 x, s32 color, s32 *draw) {
 }
 
 void WipeDrawSides(GphWipe *wipe) {
-    WipeVert *v;
+    NJS_POLYGON_VTX *v;
     s32 *draw;
     f32 width;
     f32 amount;
@@ -343,7 +337,7 @@ void GphWipeShardSet(Shard *shard, Point *a, Point *b, Point *c) {
 void GphWipeShatterDraw(GphWipe *wipe) {
     f32 *p;
     Shard *shard;
-    WipeVert *v;
+    NJS_POLYGON_VTX *v;
     Point (*points)[SHARD_COLUMNS + 1];
     f32 x, y;
     f32 time;
@@ -448,9 +442,9 @@ void GphWipeShatterDraw(GphWipe *wipe) {
             shard++;
             continue;
         }
-        v[0].color = 0xFF000000;
-        v[1].color = 0xFF000000;
-        v[2].color = 0xFF000000;
+        v[0].col = 0xFF000000;
+        v[1].col = 0xFF000000;
+        v[2].col = 0xFF000000;
         v[0].x = shard->corners[0].x;
         v[0].y = shard->corners[0].y;
         v[0].z = 0.75f;
@@ -466,7 +460,7 @@ void GphWipeShatterDraw(GphWipe *wipe) {
 }
 
 void WipeDrawSlideFast(GphWipe *wipe) {
-    WipeVert *p;
+    NJS_POLYGON_VTX *p;
     f32 amount = wipe->step;
     f32 width = amount * 40.0f;
     s32 row = ((wipe->in << 1) & 2) + (wipe->dir & 1);
@@ -485,10 +479,10 @@ void WipeDrawSlideFast(GphWipe *wipe) {
     } else {
         left = base;
     }
-    p[0].color = 0;
-    p[1].color = 0;
-    p[2].color = 0;
-    p[3].color = 0;
+    p[0].col = 0;
+    p[1].col = 0;
+    p[2].col = 0;
+    p[3].col = 0;
     p[0].x = left;
     p[0].y = top;
     p[0].z = 0.75f;

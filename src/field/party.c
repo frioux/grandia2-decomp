@@ -22,7 +22,7 @@
 
 #define SECTOR_SIZE_SHIFT 11
 
-#define PARTY_ID_EXTRA    8 /* the first of the two who are not the player's */
+#define PARTY_ID_EXTRA    PARTY_ID_LAMP /* the first of the two who are not the player's */
 #define PARTY_ID_END      10
 
 #define PARTY_MODEL_MOTIONS 16 /* what a model has room for, and one to end the list */
@@ -157,12 +157,12 @@ void FieldPartyMotionsReset(void) {
             entry->number = 0;
             entry->motion = NULL;
             entry->shape = NULL;
-            entry->unkC = NULL;
+            entry->gamt = NULL;
             entry = source->motions2;
             entry->number = 0;
             entry->motion = NULL;
             entry->shape = NULL;
-            entry->unkC = NULL;
+            entry->gamt = NULL;
         }
     }
 }
@@ -383,7 +383,7 @@ PoolModel *FieldPartyModelDataLoad(s32 defer, s32 id, s32 index) {
                 chunk = next++;
             }
             if (chunk->id == FILE_CHUNK_GAMT) {
-                entry->unkC = chunk->data;
+                entry->gamt = chunk->data;
                 chunk = next++;
             }
             entry++;
@@ -398,13 +398,13 @@ PoolModel *FieldPartyModelDataLoad(s32 defer, s32 id, s32 index) {
         entry->number = 0xFF;
         entry->motion = NULL;
         entry->shape = NULL;
-        entry->unkC = NULL;
+        entry->gamt = NULL;
     }
     entry = &model->motions[PARTY_MODEL_MOTIONS];
     entry->number = 0;
     entry->motion = NULL;
     entry->shape = NULL;
-    entry->unkC = NULL;
+    entry->gamt = NULL;
     return model;
 }
 
@@ -528,13 +528,13 @@ void FieldPartyExtraModelsLoad(void) {
             entry->number = 0xFF;
             entry->motion = NULL;
             entry->shape = NULL;
-            entry->unkC = NULL;
+            entry->gamt = NULL;
         }
         entry = &source->motions[PARTY_MODEL_MOTIONS];
         entry->number = 0;
         entry->motion = NULL;
         entry->shape = NULL;
-        entry->unkC = NULL;
+        entry->gamt = NULL;
         model = ChrModelCreate(source);
         member = &D_00248698[i];
         PartyMemberInit(member, model);

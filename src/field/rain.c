@@ -58,18 +58,6 @@ typedef struct {
 #define RAIN_VERTS_MAX 0x400
 #define RAIN_TRIS_MAX  0x400
 
-/* a chunk of vertices, as the Ninja library has them */
-typedef struct {
-    s16 type;     /* VERTEX_* */
-    s16 size;
-    s16 offset;
-    s16 count;
-    f32 data[1];
-} VertexChunk;
-
-#define VERTEX_NORMAL       0x29 /* 6 words a vertex */
-#define VERTEX_NORMAL_COLOR 0x2A /* 7 */
-
 /* a point seen from above */
 typedef struct {
     f32 x;
@@ -715,7 +703,7 @@ void FldRainTrisGather(FieldNode *node) {
     }
     type = ((VertexChunk *) data)->type;
     count = ((VertexChunk *) data)->count;
-    if (type != VERTEX_NORMAL && type != VERTEX_NORMAL_COLOR) {
+    if (type != NJD_CV_VN && type != NJD_CV_VN_D8) {
         return;
     }
     dx = fabsf(model->centre[0] - camera->lookAt[0]);
@@ -737,7 +725,7 @@ void FldRainTrisGather(FieldNode *node) {
         if (gFldRainVertexCount >= RAIN_VERTS_MAX) {
             break;
         }
-        if (type == VERTEX_NORMAL) {
+        if (type == NJD_CV_VN) {
             data += 4;
         } else {
             data += 5;
@@ -760,14 +748,14 @@ void FldRainTrisGather(FieldNode *node) {
         case 5:
             p++;
             break;
-        case 8:
+        case NJD_CT_TID:
             p += 2;
             break;
-        case 0x40:
-        case 0x41:
-        case 0x42:
+        case NJD_CS:
+        case NJD_CS_UVN:
+        case NJD_CS_UVH:
             tri = &gFldRainTris[gFldRainTriCount];
-            texture = code == 0x40 ? 0 : 2;
+            texture = code == NJD_CS ? 0 : 2;
             p += 3;
             switch (mode) {
             case 0:
@@ -805,7 +793,7 @@ void FldRainTrisGather(FieldNode *node) {
                 }
             }
             break;
-        case 0xFF:
+        case NJD_ENDOFF:
             done = 1;
             break;
         default:

@@ -1,6 +1,7 @@
 /*
- * A mini game in which the player and a rival pull against each other, with
- * its gauges and sounds.
+ * The arm wrestling mini game: the player, whose strength is how far the right
+ * trigger is pulled, against a rival, the best of three rounds, with its gauges
+ * and sounds.
  */
 
 #include "common.h"
@@ -11,104 +12,47 @@
 #include "field_gph.h"
 #include "field_pad.h"
 #include "field_camera.h"
+#include "field_party.h"
+#include "field_quad.h"
+#include "field_tenant.h"
 #include "field_wipe.h"
+#include "ninja.h"
+
+enum {
+    MINI_GAME_OFF = 0,
+    MINI_GAME_STARTED,
+    MINI_GAME_START_WAIT,
+    MINI_GAME_START_WAIT_2,
+    MINI_GAME_SETUP = 5,
+    MINI_GAME_ROUND = 10,
+    MINI_GAME_WIPE_IN,
+    MINI_GAME_WIPE_IN_WAIT,
+    MINI_GAME_ROUND_NUMBER,     /* shows which round it is */
+    MINI_GAME_ROUND_NUMBER_WAIT,
+    MINI_GAME_READY,            /* the bars run together; the nearer the trigger to their meeting, */
+    MINI_GAME_READY_WAIT,       /* the better the player's grip */
+    MINI_GAME_LATE,             /* they have met and the trigger is not pulled yet */
+    MINI_GAME_GRIP,
+    MINI_GAME_PULL,
+    MINI_GAME_WON,              /* by one or the other */
+    MINI_GAME_WON_WAIT,
+    MINI_GAME_WIPE_OUT_WAIT,
+    MINI_GAME_END = 30,
+    MINI_GAME_END_WAIT,
+    MINI_GAME_RESTORE,          /* puts everybody back */
+    MINI_GAME_RESTORE_WAIT,
+    MINI_GAME_RESULT,
+    MINI_GAME_SCRIPT = 50       /* level 0: waits for the script */
+};
 
 typedef struct {
-    u8 pad0[8];
-    f32 x, y, z;
-    u8 pad14[0x34];
-    f32 dx, dy, dz;
-} Mover;
-
-typedef struct {
-    u8 pad0[0x8];
-    f32 unk8;
-    f32 unkC;
-    f32 unk10;
-    u8 pad14[0x34];
-    f32 unk48;
-    f32 unk4C;
-    f32 unk50;
-} S22AF98_arg0;
-
-typedef struct {
-    s32 unk0;
-    u32 frames;
-} Motion;
-
-typedef struct {
-    u8 pad0[8];
-    f32 pos[3];
-} MiniModel;
-
-typedef struct {
-    u8 pad0[8];
-    u16 flags;
-    u8 padA[0x16];
-    s32 angle;
-    MiniModel *model;
-} MiniActor;
-
-typedef struct {
-    u8 pad0[8];
-    u16 flags;
-    u8 padA[2];
-    MiniModel *model;
-    u8 pad10[0x14];
-    s32 angle;
-} MiniObject;
-
-typedef struct {
-    f32 x;
-    f32 y;
-    f32 z;
-    f32 w;
-    f32 h;
-    f32 u0;
-    f32 v0;
-    f32 u1;
-    f32 v1;
-    s32 color;
-} QuadDesc;
-
-typedef struct {
-    u8 pad0[0x18];
-    u16 unk18;
-} S22C9F0Info;
-
-typedef struct {
-    f32 stamina;
+    f32 stamina; /* up to 65535 */
     f32 power;
-    f32 drain;
-    f32 grip;
-    s32 bonus;
-    f32 goal;
+    f32 drain;   /* stamina that a unit of power takes */
+    f32 grip;    /* 0.5 to 1, by who was ready first; grows back */
+    s32 bonus;   /* frames of recovery the player has earned by tapping */
+    f32 goal;    /* what the power moves towards */
 } Puller;
-
-typedef struct {
-    f32 x;
-    f32 y;
-    f32 z;
-    s32 color;
-    f32 u;
-    f32 v;
-} TexVertex;
-
-typedef struct {
-    f32 x;
-    f32 y;
-    f32 z;
-    s32 color;
-} GaugeVertex;
-
-typedef struct  {
-    f32 x;
-    f32 y;
-    f32 z;
-    f32 u;
-    f32 v;
-    s32 color;
-} QuadVert;
 
 /* how far the arms lean: positive towards the player's win */
 typedef struct {
@@ -120,7 +64,7 @@ extern s16 gMiniGameState;
 extern s16 gMiniGameLevel;
 extern s16 gMiniGameSoundCount;
 extern s32 gMiniGameSound;
-extern QuadDesc gMiniGameQuads[];
+extern FieldQuad gMiniGameQuads[];
 extern s16 gMiniGameResult;
 extern f32 gMiniGameSavedPositions[2][3];
 extern s32 gMiniGameSavedAngles[2];
@@ -135,14 +79,12 @@ extern s16 gMiniGameTimer;
 extern s16 gFieldBarSlideFrame;
 extern s16 gMiniGameGoTimer;
 extern s16 gMiniGameScriptedDelay;
-extern MiniActor *gMiniGamePlayerActor;
-extern MiniObject *gMiniGameRivalActor;
+extern FieldActor *gMiniGamePlayerActor;
+extern TenantChr *gMiniGameRivalActor;
 extern void ScriptVarWrite(s32, s32, s32);
 extern s32 SndAlloc(s32);
 extern void SndFree(s32);
 extern s32 SndPlay(s32, s32);
-extern MiniActor *PartyMemberGet(s32);
-extern MiniActor *PartyGetMemberById(s32);
 extern Puller *gMiniGamePlayer;
 extern s16 gMiniGameBoostTimer;
 extern Puller *gMiniGameRival;
@@ -154,18 +96,18 @@ extern f32 gMiniGameRecoveryByLevel[];
 extern f32 gMiniGameArmBoost;
 extern Puller gMiniGamePullers[2];
 extern f32 gMiniGameGaugeFrameTops[];
-extern TexVertex gMiniGameGaugeFrameVerts[];
-extern GaugeVertex gFieldBarSlideVerts[];
+extern NJS_TEXTURE_VTX gMiniGameGaugeFrameVerts[];
+extern NJS_POLYGON_VTX gFieldBarSlideVerts[];
 extern s32 __fixunssfsi(f32);
 extern s16 gMiniGameSoundDelay;
 extern s16 gMiniGameFallSoundDone;
 extern s16 gMiniGameEmptySoundDone;
 extern s16 gMiniGameSoundTimer;
-extern MiniActor *gMiniGameBystander;
+extern FieldActor *gMiniGameBystander;
 extern f32 gMiniGamePlayerDrainByLevel[];
 extern f32 gMiniGameRivalDrainByLevel[];
 extern void FieldMapKeptTablesLoad(s32);
-extern MiniObject *ChrTenantFindById(s32);
+extern TenantChr *ChrTenantFindById(s32);
 
 void MiniGamePlayerUpdate(void);
 void MiniGameRivalUpdate(void);
@@ -175,8 +117,8 @@ void MiniGameGaugesDraw(void);
 void FieldBarSlideDraw(void);
 void MiniGameRoundReset(void);
 void MiniGameSetup(void);
-f32 RandSpreadMiniGame(f32 fparg0);
-void MiniGameQuadDraw(QuadDesc *q);
+f32 RandSpreadMiniGame(f32 range);
+void MiniGameQuadDraw(FieldQuad *q);
 void MiniGameSetScales(void);
 void MiniGameSoundUpdate(void);
 
@@ -187,35 +129,35 @@ void MiniGameSoundUpdate(void);
 #include "field_obj_funcs.h"
 
 void MiniGameStart(void) {
-    if (gMiniGameState == 0) {
-        gMiniGameState = 1;
+    if (gMiniGameState == MINI_GAME_OFF) {
+        gMiniGameState = MINI_GAME_STARTED;
         gMiniGameLevel = ScriptVarRead(0, 0x13) & 7;
     }
 }
 
 /* runs the arm wrestling, and says who won */
 s32 MiniGameUpdate(void) {
-    MiniActor *member;
+    FieldActor *member;
     f32 u;
     s32 i;
     s32 mask;
 
     switch (gMiniGameState) {
-    case 0:
+    case MINI_GAME_OFF:
         return;
-    case 1:
-        gMiniGameState = 2;
+    case MINI_GAME_STARTED:
+        gMiniGameState = MINI_GAME_START_WAIT;
         break;
-    case 2:
+    case MINI_GAME_START_WAIT:
         gMiniGameTimer = 0;
-        gMiniGameState = 3;
+        gMiniGameState = MINI_GAME_START_WAIT_2;
         break;
-    case 3:
+    case MINI_GAME_START_WAIT_2:
         if (gMiniGameTimer == 0) {
-            gMiniGameState = 5;
+            gMiniGameState = MINI_GAME_SETUP;
         }
         break;
-    case 5:
+    case MINI_GAME_SETUP:
         MiniGameSetup();
         CamLockSet(0, 1);
         CamLockSet(1, 1);
@@ -225,71 +167,71 @@ s32 MiniGameUpdate(void) {
         camField.pitch = 0x71C;
         camField.yaw = 0x4000;
         camField.zoom = 1.55f;
-        gMiniGameState = 10;
-    case 10:
+        gMiniGameState = MINI_GAME_ROUND;
+    case MINI_GAME_ROUND:
         MiniGameRoundReset();
-        gMiniGameState = 11;
-    case 11:
+        gMiniGameState = MINI_GAME_WIPE_IN;
+    case MINI_GAME_WIPE_IN:
         GphWipeStart(WIPE_BARS, 0, 1);
         gMiniGameTimer = 30;
-        gMiniGameState = 12;
+        gMiniGameState = MINI_GAME_WIPE_IN_WAIT;
         break;
-    case 12:
+    case MINI_GAME_WIPE_IN_WAIT:
         if (gMiniGameTimer == 0) {
             if (gMiniGameLevel == 0) {
                 ScriptVarWrite(0, 0x13C, 1);
-                gMiniGameState = 50;
+                gMiniGameState = MINI_GAME_SCRIPT;
             } else {
-                gMiniGameState = 13;
+                gMiniGameState = MINI_GAME_ROUND_NUMBER;
             }
         }
         break;
-    case 13:
+    case MINI_GAME_ROUND_NUMBER:
         gMiniGameTimer = 60;
-        gMiniGameState = 14;
-    case 14:
+        gMiniGameState = MINI_GAME_ROUND_NUMBER_WAIT;
+    case MINI_GAME_ROUND_NUMBER_WAIT:
         u = gMiniGameRound * 0.125;
         gMiniGameQuads[6].u0 = u + 0.5;
         gMiniGameQuads[6].u1 = u + 0.625;
         MiniGameQuadDraw(&gMiniGameQuads[5]);
         MiniGameQuadDraw(&gMiniGameQuads[6]);
         if (gMiniGameTimer == 0) {
-            gMiniGameState = 15;
+            gMiniGameState = MINI_GAME_READY;
         }
         break;
-    case 15:
+    case MINI_GAME_READY:
         gFieldBarSlideFrame = 30;
-        gMiniGameState = 16;
-    case 16:
+        gMiniGameState = MINI_GAME_READY_WAIT;
+    case MINI_GAME_READY_WAIT:
         gMiniGameQuads[8].u0 = 0.0f;
         gMiniGameQuads[8].u1 = 0.5f;
         MiniGameQuadDraw(&gMiniGameQuads[8]);
         FieldBarSlideDraw();
         if (gFieldBarSlideFrame == 0) {
             gMiniGameTimer = 15;
-            gMiniGameState = 17;
+            gMiniGameState = MINI_GAME_LATE;
         }
-        if (gFieldPad->held & 0x10000 && gFieldBarSlideFrame < 15) {
+        if (gFieldPad->held & PAD_TRIGGER_R && gFieldBarSlideFrame < 15) {
             gMiniGameStartTiming = -gFieldBarSlideFrame;
-            gMiniGameState = 18;
+            gMiniGameState = MINI_GAME_GRIP;
         }
         break;
-    case 17:
+    case MINI_GAME_LATE:
         gMiniGameStartTiming = 15 - gMiniGameTimer;
         MiniGameSetScales();
-        if (gMiniGameTimer == 0 || gFieldPad->held & 0x10000) {
-            gMiniGameState = 18;
+        if (gMiniGameTimer == 0 || gFieldPad->held & PAD_TRIGGER_R) {
+            gMiniGameState = MINI_GAME_GRIP;
         }
         MiniGameRivalUpdate();
         MiniGamePullUpdate();
         break;
-    case 18:
+    case MINI_GAME_GRIP:
         MiniGameSetScales();
         if (gMiniGameStartTiming == 0) {
             SndPlay(SndAlloc(0xDC0), 0xDC0);
         }
-        gMiniGameState = 19;
-    case 19:
+        gMiniGameState = MINI_GAME_PULL;
+    case MINI_GAME_PULL:
         MiniGamePlayerUpdate();
         MiniGameRivalUpdate();
         MiniGamePullUpdate();
@@ -308,18 +250,18 @@ s32 MiniGameUpdate(void) {
             } else {
                 gMiniGameWins[0]++;
             }
-            gMiniGameState = 20;
+            gMiniGameState = MINI_GAME_WON;
         } else if (gMiniGameArm.lean <= -300.0f) {
             gMiniGameWins[1]++;
-            gMiniGameState = 20;
+            gMiniGameState = MINI_GAME_WON;
         }
         break;
-    case 20:
+    case MINI_GAME_WON:
         gMiniGameSoundCount = 5;
         SndFree(gMiniGameSound);
         gMiniGameTimer = 90;
-        gMiniGameState = 21;
-    case 21:
+        gMiniGameState = MINI_GAME_WON_WAIT;
+    case MINI_GAME_WON_WAIT:
         if (gMiniGameArm.lean >= 300.0f) {
             gMiniGameQuads[7].u0 = 0.0f;
             gMiniGameQuads[7].u1 = 0.5f;
@@ -329,65 +271,65 @@ s32 MiniGameUpdate(void) {
         }
         MiniGameQuadDraw(&gMiniGameQuads[7]);
         if (gMiniGameWins[0] < 2 && gMiniGameWins[1] < 2) {
-            if (gMiniGameTimer == 0 || gFieldPad->pressed & 2) {
+            if (gMiniGameTimer == 0 || gFieldPad->pressed & PAD_B) {
                 gMiniGameRound++;
                 GphWipeStart(WIPE_BARS, 0, 0);
                 gMiniGameTimer = 30;
-                gMiniGameState = 22;
+                gMiniGameState = MINI_GAME_WIPE_OUT_WAIT;
             }
-        } else if (gMiniGameTimer == 0 || gFieldPad->pressed & 2) {
-            gMiniGameState = 30;
+        } else if (gMiniGameTimer == 0 || gFieldPad->pressed & PAD_B) {
+            gMiniGameState = MINI_GAME_END;
         }
         break;
-    case 22:
+    case MINI_GAME_WIPE_OUT_WAIT:
         if (gMiniGameTimer == 0) {
-            gMiniGameState = 10;
+            gMiniGameState = MINI_GAME_ROUND;
         }
         break;
-    case 30:
+    case MINI_GAME_END:
         GphWipeStart(WIPE_BARS, 0, 0);
         gMiniGameTimer = 30;
-        gMiniGameState = 31;
+        gMiniGameState = MINI_GAME_END_WAIT;
         break;
-    case 31:
+    case MINI_GAME_END_WAIT:
         if (gMiniGameTimer == 0) {
-            gMiniGameState = 32;
+            gMiniGameState = MINI_GAME_RESTORE;
         }
         break;
-    case 32:
-        mask = ~0x40;
-        gMiniGamePlayerActor->flags &= mask;
+    case MINI_GAME_RESTORE:
+        mask = ~ACTOR_SCRIPTED;
+        gMiniGamePlayerActor->attr &= mask;
         ChrObjSetMotionNumber(gMiniGamePlayerActor->model, 1);
-        ChrObjSetFlags(gMiniGamePlayerActor->model, 0x1000, 1);
+        ChrObjSetFlags(gMiniGamePlayerActor->model, CHR_MODEL_PLAYING, 1);
         gMiniGameRivalActor->flags &= mask;
         ChrObjSetMotionNumber(gMiniGameRivalActor->model, 1);
-        ChrObjSetFlags(gMiniGameRivalActor->model, 0x1000, 1);
+        ChrObjSetFlags(gMiniGameRivalActor->model, CHR_MODEL_PLAYING, 1);
         for (i = 0; i < 3; i++) {
             gMiniGamePlayerActor->model->pos[i] = gMiniGameSavedPositions[0][i];
             gMiniGameRivalActor->model->pos[i] = gMiniGameSavedPositions[1][i];
         }
-        gMiniGamePlayerActor->angle = gMiniGameSavedAngles[0];
-        gMiniGameRivalActor->angle = gMiniGameSavedAngles[1];
+        gMiniGamePlayerActor->direction = gMiniGameSavedAngles[0];
+        gMiniGameRivalActor->dir = gMiniGameSavedAngles[1];
         if (gMiniGameLevel != 0) {
             for (i = 1; i < 4; i++) {
                 member = PartyMemberGet(i);
                 if (member != NULL) {
-                    member->flags |= 1;
+                    member->attr |= 1;
                 }
             }
         }
-        member = PartyGetMemberById(9);
+        member = PartyGetMemberById(PARTY_ID_BIRD);
         if (member != NULL) {
-            member->flags |= 1;
+            member->attr |= 1;
         }
         SndFree(gMiniGameSound);
-        gMiniGameState = 33;
+        gMiniGameState = MINI_GAME_RESTORE_WAIT;
         break;
-    case 33:
-        gMiniGameState = 34;
+    case MINI_GAME_RESTORE_WAIT:
+        gMiniGameState = MINI_GAME_RESULT;
         break;
-    case 34:
-        gMiniGameState = 0;
+    case MINI_GAME_RESULT:
+        gMiniGameState = MINI_GAME_OFF;
         CamLockSet(0, 0);
         CamLockSet(1, 0);
         camField.pitch = 0xCCC;
@@ -400,10 +342,10 @@ s32 MiniGameUpdate(void) {
             gMiniGameResult = 0;
         }
         break;
-    case 50:
+    case MINI_GAME_SCRIPT:
         if (ScriptVarRead(0, 0x13C) == 2) {
             gMiniGameScriptedDelay = 600;
-            gMiniGameState = 15;
+            gMiniGameState = MINI_GAME_READY;
         }
         break;
     }
@@ -425,7 +367,7 @@ s32 MiniGameUpdate(void) {
             SndSetVolume(gMiniGameSound, 0xF5, 0x64);
         }
     }
-    if ((gMiniGameState >= 10 && gMiniGameState < 30) || gMiniGameState == 50) {
+    if ((gMiniGameState >= MINI_GAME_ROUND && gMiniGameState < MINI_GAME_END) || gMiniGameState == MINI_GAME_SCRIPT) {
         MiniGameDrawMarks();
         MiniGameGaugesDraw();
         MiniGameSoundUpdate();
@@ -433,10 +375,11 @@ s32 MiniGameUpdate(void) {
     return gMiniGameResult;
 }
 
+/* the player's power: the trigger, and stamina won back by tapping A */
 void MiniGamePlayerUpdate(void) {
-    S22C9F0Info *info = (*(S22C9F0Info *(**)(s32))pdGetPeripheralSlot)(0);
+    FieldPad *pad = pdGetPeripheral(0);
 
-    if ((gFieldPad->pressed & 4) && gMiniGamePlayer->stamina < 65535.0f) {
+    if ((gFieldPad->pressed & PAD_A) && gMiniGamePlayer->stamina < 65535.0f) {
         gMiniGameBoostTimer = 6;
         gMiniGamePlayer->bonus += 6;
         if (gMiniGamePlayer->bonus > 100) {
@@ -447,10 +390,11 @@ void MiniGamePlayerUpdate(void) {
         gMiniGameBoostTimer--;
         gMiniGamePlayer->goal = 0.0f;
     } else {
-        gMiniGamePlayer->goal = info->unk18;
+        gMiniGamePlayer->goal = pad->triggerR;
     }
 }
 
+/* the rival's power: one of four strengths of its level, changed now and then */
 void MiniGameRivalUpdate(void) {
     f32 v;
     f32 r;
@@ -478,6 +422,7 @@ void MiniGameRivalUpdate(void) {
     gMiniGameRival->goal = gMiniGameRivalPhaseValues[gMiniGameLevel][gMiniGameRivalPhase] + v;
 }
 
+/* moves both to their goals, tires them and leans the arms by the difference */
 void MiniGamePullUpdate(void) {
     f32 pull[2];
     f32 value;
@@ -639,12 +584,12 @@ void MiniGamePullUpdate(void) {
         }
     }
     if (gMiniGameArm.lean >= 0.0f) {
-        ChrObjSetMotionNumber(gMiniGamePlayerActor->model, 0x81);
-        ChrObjSetMotionNumber(gMiniGameRivalActor->model, 0x82);
+        ChrObjSetMotionNumber(gMiniGamePlayerActor->model, CHR_MOTION_SECOND | 1);
+        ChrObjSetMotionNumber(gMiniGameRivalActor->model, CHR_MOTION_SECOND | 2);
         scale = gMiniGameArm.lean * 0.1;
     } else {
-        ChrObjSetMotionNumber(gMiniGamePlayerActor->model, 0x82);
-        ChrObjSetMotionNumber(gMiniGameRivalActor->model, 0x81);
+        ChrObjSetMotionNumber(gMiniGamePlayerActor->model, CHR_MOTION_SECOND | 2);
+        ChrObjSetMotionNumber(gMiniGameRivalActor->model, CHR_MOTION_SECOND | 1);
         scale = gMiniGameArm.lean * -0.1;
     }
     if (scale > 30.0f) {
@@ -654,6 +599,7 @@ void MiniGamePullUpdate(void) {
     ChrObjSetMotionFrame(gMiniGameRivalActor->model, scale);
 }
 
+/* the names, and a mark for each round won */
 void MiniGameDrawMarks(void) {
     s32 i;
 
@@ -682,9 +628,10 @@ void MiniGameDrawMarks(void) {
     }
 }
 
+/* the frames, and the player's power, stamina and the rival's power */
 void MiniGameGaugesDraw(void) {
-    TexVertex *quad;
-    TexVertex *quads;
+    NJS_TEXTURE_VTX *quad;
+    NJS_TEXTURE_VTX *quads;
     u32 i;
     f32 width;
 
@@ -696,26 +643,27 @@ void MiniGameGaugesDraw(void) {
         do {
             quad[0].y = quad[2].y = *y;
             quad[3].y = quad[1].y = *y + 32.0f;
-            (*(void (**)(TexVertex *, s32, s32, s32)) njDrawTextureSlot)(quad, 4, 100, 1);
+            njDrawTexture(quad, 4, 100, 1);
             quad += 4;
         } while (quad < &quads[12]);
     }
     width = gMiniGamePlayer->power * gMiniGamePlayer->grip * 2.2745099f;
     gFieldBarSlideVerts[6].x = width + 30.0f;
     gFieldBarSlideVerts[7].x = width + 30.0f;
-    (*(void (**)(GaugeVertex *, s32, s32)) njDrawPolygonSlot)(&gFieldBarSlideVerts[4], 4, 1);
+    njDrawPolygon(&gFieldBarSlideVerts[4], 4, 1);
     width = gMiniGamePlayer->stamina * 0.0088502327f;
     gFieldBarSlideVerts[10].x = width + 30.0f;
     gFieldBarSlideVerts[11].x = width + 30.0f;
-    (*(void (**)(GaugeVertex *, s32, s32)) njDrawPolygonSlot)(&gFieldBarSlideVerts[8], 4, 1);
+    njDrawPolygon(&gFieldBarSlideVerts[8], 4, 1);
     width = gMiniGameRival->power * gMiniGameRival->grip * 2.2745099f;
     gFieldBarSlideVerts[14].x = width + 30.0f;
     gFieldBarSlideVerts[15].x = width + 30.0f;
-    (*(void (**)(GaugeVertex *, s32, s32)) njDrawPolygonSlot)(&gFieldBarSlideVerts[12], 4, 1);
+    njDrawPolygon(&gFieldBarSlideVerts[12], 4, 1);
 }
 
+/* the two bars that run together as a round begins */
 void FieldBarSlideDraw(void) {
-    GaugeVertex *v;
+    NJS_POLYGON_VTX *v;
     f32 t;
     f32 x;
     s32 alpha;
@@ -736,8 +684,8 @@ void FieldBarSlideDraw(void) {
         color -= alpha << 8;
         offset = t * (-10.0f);
         color -= alpha << 16;
-        v[2].color = color;
-        v[3].color = color;
+        v[2].col = color;
+        v[3].col = color;
         x = 319.0f - offset;
         v[22].x = x;
         v[23].x = x;
@@ -748,13 +696,14 @@ void FieldBarSlideDraw(void) {
         color = 0x7FFFFFFF;
         color -= alpha;
         color -= alpha << 8;
-        v[22].color = color;
-        v[23].color = color;
-        ((void (*)(GaugeVertex *, s32, s32)) (*((s32 *) 0x1005E4)))(v, 4, 1);
-        ((void (*)(GaugeVertex *, s32, s32)) (*((s32 *) 0x1005E4)))(&v[20], 4, 1);
+        v[22].col = color;
+        v[23].col = color;
+        SLOT_AS_INT(njDrawPolygon)(v, 4, 1);
+        SLOT_AS_INT(njDrawPolygon)(&v[20], 4, 1);
     }
 }
 
+/* both rested, the arms upright */
 void MiniGameRoundReset(void) {
     f32 frame;
 
@@ -786,8 +735,9 @@ void MiniGameRoundReset(void) {
     gMiniGameSound = SndAlloc(0x6C2);
 }
 
+/* takes the two from the field and sits them down */
 void MiniGameSetup(void) {
-    MiniActor *actor;
+    FieldActor *actor;
     s32 i;
 
     gMiniGamePlayer = &gMiniGamePullers[0];
@@ -802,62 +752,63 @@ void MiniGameSetup(void) {
     FieldMapKeptTablesLoad(1);
 
     gMiniGamePlayerActor = PartyGetMemberById(1);
-    gMiniGamePlayerActor->flags |= 0x40;
-    ChrObjSetMotionNumber(gMiniGamePlayerActor->model, 0x81);
-    ChrObjSetFlags(gMiniGamePlayerActor->model, 0x400, 1);
-    ChrObjSetFlags(gMiniGamePlayerActor->model, 0x1000, 0);
+    gMiniGamePlayerActor->attr |= ACTOR_SCRIPTED;
+    ChrObjSetMotionNumber(gMiniGamePlayerActor->model, CHR_MOTION_SECOND | 1);
+    ChrObjSetFlags(gMiniGamePlayerActor->model, CHR_MODEL_MOTION, 1);
+    ChrObjSetFlags(gMiniGamePlayerActor->model, CHR_MODEL_PLAYING, 0);
     ChrObjSetMotionFrame(gMiniGamePlayerActor->model, 0.0f);
     gMiniGameBystander = PartyGetMemberById(2);
     gMiniGameRivalActor = ChrTenantFindById(0x65);
-    gMiniGameRivalActor->flags |= 0x40;
-    ChrObjSetMotionNumber(gMiniGameRivalActor->model, 0x81);
-    ChrObjSetFlags(gMiniGameRivalActor->model, 0x400, 1);
-    ChrObjSetFlags(gMiniGameRivalActor->model, 0x1000, 0);
+    gMiniGameRivalActor->flags |= ACTOR_SCRIPTED;
+    ChrObjSetMotionNumber(gMiniGameRivalActor->model, CHR_MOTION_SECOND | 1);
+    ChrObjSetFlags(gMiniGameRivalActor->model, CHR_MODEL_MOTION, 1);
+    ChrObjSetFlags(gMiniGameRivalActor->model, CHR_MODEL_PLAYING, 0);
     ChrObjSetMotionFrame(gMiniGameRivalActor->model, 0.0f);
     for (i = 0; i < 3; i++) {
         gMiniGameSavedPositions[0][i] = gMiniGamePlayerActor->model->pos[i];
         gMiniGameSavedPositions[1][i] = gMiniGameRivalActor->model->pos[i];
     }
-    gMiniGameSavedAngles[0] = gMiniGamePlayerActor->angle;
-    gMiniGameSavedAngles[1] = gMiniGameRivalActor->angle;
+    gMiniGameSavedAngles[0] = gMiniGamePlayerActor->direction;
+    gMiniGameSavedAngles[1] = gMiniGameRivalActor->dir;
     if (gMiniGameLevel != 0) {
         for (i = 1; i < 4; i++) {
             actor = PartyMemberGet(i);
             if (actor != NULL) {
-                actor->flags ^= 1;
+                actor->attr ^= 1;
             }
         }
     }
     gMiniGamePlayerActor->model->pos[0] = 0.0f;
     gMiniGamePlayerActor->model->pos[1] = 0.0f;
     gMiniGamePlayerActor->model->pos[2] = 60.0f;
-    gMiniGamePlayerActor->angle = 0;
+    gMiniGamePlayerActor->direction = 0;
     gMiniGameRivalActor->model->pos[0] = 0.0f;
     gMiniGameRivalActor->model->pos[1] = 0.0f;
     gMiniGameRivalActor->model->pos[2] = -60.0f;
-    gMiniGameRivalActor->angle = 0x8000;
+    gMiniGameRivalActor->dir = 0x8000;
     if (gMiniGameLevel == 0) {
         gMiniGameBystander->model->pos[0] = -190.0f;
         gMiniGameBystander->model->pos[1] = 0.0f;
         gMiniGameBystander->model->pos[2] = 130.0f;
-        gMiniGameBystander->angle = -0x2AAA;
+        gMiniGameBystander->direction = -0x2AAA;
     }
-    actor = PartyGetMemberById(9);
+    actor = PartyGetMemberById(PARTY_ID_BIRD);
     if (actor != NULL) {
-        actor->flags &= ~1;
+        actor->attr &= ~1;
     }
 }
 
-f32 RandSpreadMiniGame(f32 fparg0) {
-    return (((f32) (*(s32 (**)())syRandSlot)() * 0.000030517578f) - 0.5f) * (2.0f * fparg0);
+/* a random number up to range either way */
+f32 RandSpreadMiniGame(f32 range) {
+    return (syRand() * (1.0f / 32768.0f) - 0.5f) * (2.0f * range);
 }
 
-f32 RandScaleMiniGame(f32 fparg0) {
-    return (f32) (*(s32 (**)())syRandSlot)() * 0.000030517578f * fparg0;
+f32 RandScaleMiniGame(f32 range) {
+    return syRand() * (1.0f / 32768.0f) * range;
 }
 
-void MiniGameQuadDraw(QuadDesc *q) {
-    QuadVert v[4];
+void MiniGameQuadDraw(FieldQuad *q) {
+    NJS_TEXTURE_VTX v[4];
     f32 x = q->x;
     f32 y = q->y;
     f32 y1 = y + q->h;
@@ -870,31 +821,32 @@ void MiniGameQuadDraw(QuadDesc *q) {
     f32 u1 = q->u1;
     v[0].x = x;
     v[0].y = y;
-    (v + 0)->z = z;
+    v[0].z = z;
     v[0].u = u0;
     v[0].v = v0;
-    v[0].color = color;
+    v[0].color.color = color;
     v[1].x = x;
     v[1].y = y1;
     v[1].z = z;
     v[1].u = u0;
     v[1].v = v1;
-    v[1].color = color;
+    v[1].color.color = color;
     v[2].x = x + q->w;
     v[2].y = y;
     v[2].z = z;
     v[2].u = u1;
     v[2].v = v0;
-    v[2].color = color;
+    v[2].color.color = color;
     v[3].x = x + q->w;
     v[3].y = y1;
     v[3].z = z;
     v[3].u = u1;
     v[3].v = v1;
-    v[3].color = color;
+    v[3].color.color = color;
     njDrawTexture(v, 4, 0x64, 1);
 }
 
+/* each one's grip, by how many frames from the bars' meeting the trigger was pulled */
 void MiniGameSetScales(void) {
     s32 step = abs(gMiniGameStartTiming - 2);
 
@@ -935,6 +887,7 @@ void MiniGameSetScales(void) {
     }
 }
 
+/* the cheers: at a round's start and end, when the player is about to lose, is worn out or pulls hard */
 void MiniGameSoundUpdate(void) {
     if (gMiniGameSoundCount > 0) {
         if (gMiniGameSoundDelay == 0) {
@@ -946,7 +899,7 @@ void MiniGameSoundUpdate(void) {
             gMiniGameSoundDelay--;
         }
     }
-    if (gMiniGameState == 0x13) {
+    if (gMiniGameState == MINI_GAME_PULL) {
         if (gMiniGameFallSoundDone == 0 && gMiniGameArm.lean < -200.0f) {
             SndPlay(SndAlloc(0xDC1), 0xDC1);
             gMiniGameFallSoundDone = 1;

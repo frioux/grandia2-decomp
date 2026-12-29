@@ -5,26 +5,12 @@
 
 #include "common.h"
 #include "field_matrix.h"
+#include "field_node.h"
+#include "field_screen.h"
+#include "ninja.h"
 #include "slots.h"
 
 #pragma cc 991111-01
-
-typedef struct {
-    u16 *type;
-    s32 unk4;
-    f32 position[3];
-    f32 radius;
-} DrawObject;
-
-typedef struct {
-    u8 pad0[0x6];
-    s16 unk6;
-} S21AE70_temp_a0;
-
-typedef struct {
-    s32 unk0;
-    s16 *code;
-} S234540;
 
 extern s32 gProfileOn;
 extern u8 *gFieldWorkBuffer;
@@ -47,19 +33,18 @@ extern f32 gModelOverrideColorR;
 extern f32 gModelOverrideColorG;
 extern f32 gModelOverrideColorB;
 extern s32 gModelLightingOn;
-extern void (*gFldDrawModelFuncPtr)(DrawObject *);
+extern void (*gFldDrawModelFuncPtr)(FieldNodeModel *);
 extern s32 FldPointLightCollect(f32 *, f32);
 extern void FldPointLightApplyToModel(s32, s32);
 extern f32 gFldLightColorR;
 extern f32 gFldLightColorG;
 extern f32 gFldLightColorB;
-extern s32 FogIsOn(void);
 extern f32 gModelBillboardPos[4];
 extern s32 gCamAnglePitch;
-extern u8 *gFieldNodeCurrent;
+extern FieldNode *gFieldNodeCurrent;
 
-void ModelDrawModeEnd(s32 arg0, s32 arg1);
-void ModelDrawModeBegin(void *obj, s32 keep);
+void ModelDrawModeEnd(FieldNodeModel *model, s32 keep);
+void ModelDrawModeBegin(FieldNodeModel *model, s32 keep);
 void ModelApplyBillboard(s32 flat);
 
 void ProfileSetOn(s32 value) {
@@ -70,6 +55,7 @@ s32 ProfileIsOn(void) {
     return gProfileOn;
 }
 
+/* the library's function for each light kind; bit 0 of the kind: with point lights */
 void FieldModelDrawFuncsInit(void) {
     gFieldModelDrawFuncs[0] = *(s32 *)njCnkEasyDrawModelSlot;
     D_00249490 = gFieldWorkBuffer;
@@ -81,12 +67,13 @@ void FieldModelDrawFuncsInit(void) {
     gFieldModelDrawFuncs[7] = gFieldModelDrawFuncs[6] = *(s32 *)njCnkDrawModelSlot;
 }
 
-void ModelDrawChunks(DrawObject *obj) {
+/* draws a node's model, lit as its model, its node and the point lights near it say */
+void ModelDrawChunks(FieldNodeModel *model) {
     s32 type;
     s32 keep;
 
-    type = (obj->type != NULL) ? *obj->type : 0;
-    do { /* matching quirk */
+    type = (model->vlist != NULL) ? *(u16 *) model->vlist : 0;
+    do { /* matching quirk: this one and the next give the registers; none of 576 shapes with if and else did */
         gModelDrawLightMode = gModelLightMode;
         keep = 0;
         gModelLightingOn = 0;
@@ -102,7 +89,7 @@ void ModelDrawChunks(DrawObject *obj) {
             if (gModelLightList != NULL) {
                 gModelLightKind = 1;
             }
-            if (type == 0x2A) {
+            if (type == NJD_CV_VN_D8) {
                 gModelLightKind = 4;
                 gModelDrawLightMode = 2;
                 keep = 1;
@@ -116,13 +103,13 @@ void ModelDrawChunks(DrawObject *obj) {
         }
     } while (0);
 out:
-    if (gFieldNodeDrawMode & 2) {
-        ModelDrawModeBegin(obj, keep);
+    if (gFieldNodeDrawMode & NODE_MODE_ON) {
+        ModelDrawModeBegin(model, keep);
     }
-    do { /* matching quirk */
+    do { /* matching quirk: see above */
         if (gModelLightingOn != 0) {
             if (gModelDrawLightMode != 0) {
-                gModelPointLightResult = FldPointLightCollect(obj->position, obj->radius);
+                gModelPointLightResult = FldPointLightCollect(model->centre, model->radius);
                 FldPointLightApplyToModel(gModelLightKind, gModelDrawLightMode);
                 gModelPointLightsApplied = 1;
             } else if (gModelPointLightsApplied != 0) {
@@ -136,7 +123,7 @@ out:
             }
         }
         gFldDrawModelFuncPtr = gFieldModelDrawFuncs[gModelLightKind];
-        gFldDrawModelFuncPtr(obj);
+        gFldDrawModelFuncPtr(model);
     } while (0);
     if (gModelLightingOn == 0) {
         gModelPointLightsApplied = 1;
@@ -146,44 +133,42 @@ out:
         gModelPointLightsApplied = 1;
     }
 
-    if (gFieldNodeDrawMode & 2) {
-        ModelDrawModeEnd(obj, keep);
+    if (gFieldNodeDrawMode & NODE_MODE_ON) {
+        ModelDrawModeEnd(model, keep);
     }
 }
 
-void ModelDrawModeEnd(s32 arg0, s32 arg1) {
+void ModelDrawModeEnd(FieldNodeModel *model, s32 keep) {
     s32 flags = gFieldNodeDrawMode;
 
-    if (flags & 8) {
+    if (flags & NODE_MODE_BILLBOARD) {
         njPopMatrixEx();
     }
-    if (flags & 0x20) {
+    if (flags & NODE_MODE_UNLIT) {
         if (FogIsOn() != 0) {
             njFogEnable();
         }
-        if (arg1 != 0) {
+        if (keep != 0) {
             njCnkSetGaMultiAmbient(gFldLightAmbientIntensity * gFldLightColorR, gFldLightAmbientIntensity * gFldLightColorG, gFldLightAmbientIntensity * gFldLightColorB);
         }
     }
 }
 
-void ModelDrawModeBegin(void *obj, s32 keep) {
-    s32 flags = (s16)*(u16 *)&gFieldNodeDrawMode;
+void ModelDrawModeBegin(FieldNodeModel *model, s32 keep) {
+    s32 flags = gFieldNodeDrawMode;
 
-    if (flags & 8) {
-        {
-            u32 flat = flags & 0x10;
+    if (flags & NODE_MODE_BILLBOARD) {
+        u32 flat = flags & NODE_MODE_CAMERA_PITCH;
 
-            ModelApplyBillboard(flat > 0);
-        }
+        ModelApplyBillboard(flat > 0);
     }
-    if (flags & 4) {
+    if (flags & NODE_MODE_4) {
         func_0025DD50(0);
     }
     if (flags & 0x300) {
-        gModelLightKind = (((flags >> 8) & 3) - 1) << 1;
+        gModelLightKind = (NODE_MODE_LIGHT(flags) - 1) << 1;
     }
-    if (flags & 0x20) {
+    if (flags & NODE_MODE_UNLIT) {
         switch (gModelLightKind >> 1) {
         case 0:
             njCnkSetEasyLightIntensity(0.0f, 1.0f);
@@ -203,7 +188,7 @@ void ModelDrawModeBegin(void *obj, s32 keep) {
         gModelLightKind &= 6;
         njFogDisable();
         gModelLightingOn = 0;
-    } else if (flags & 0x40) {
+    } else if (flags & NODE_MODE_FLAT_LIGHT) {
         if (keep != 0) {
             njCnkSetGaMultiLightSwitch(0, 0);
             njCnkSetGaMultiSpotLightSwitch(0, 0);
@@ -215,7 +200,7 @@ void ModelDrawModeBegin(void *obj, s32 keep) {
         }
         gModelLightingOn = 0;
     } else {
-        if (flags & 0xC00) {
+        if (flags & NODE_MODE_POINT_LIGHTS) {
             s32 mode = (flags >> 10) & 2;
 
             gModelDrawLightMode = mode;
@@ -224,15 +209,16 @@ void ModelDrawModeBegin(void *obj, s32 keep) {
             }
         }
         if (flags & 0x3000) {
-            gModelSpecularLevel = (flags >> 12) & 3;
+            gModelSpecularLevel = NODE_MODE_SPECULAR_LEVEL(flags);
             gModelPointLightsApplied = 1;
         }
         if (flags & 0xC000) {
-            gModelSpecularMode = (flags >> 14) & 3;
+            gModelSpecularMode = NODE_MODE_SPECULAR_MODE(flags);
         }
     }
 }
 
+/* turns the current matrix to the camera; flat: only about the upright axis, tilted as the camera is */
 void ModelApplyBillboard(s32 flat) {
     f32 *v = gModelBillboardPos;
     f32 x;
@@ -263,16 +249,17 @@ void ModelApplyBillboard(s32 flat) {
         MtxRotate(-pitch, 0, 0);
         MtxRotate(0, yaw, 0);
     }
-    MtxScaleV(gFieldNodeCurrent + 0x24);
+    MtxScaleV(gFieldNodeCurrent->scale);
 }
 
-s16 func_0021AE70(void **arg0) {
-    S21AE70_temp_a0 *temp_a0;
+/* how many vertices a model has; nothing calls it */
+s16 func_0021AE70(FieldNodeModel *model) {
+    VertexChunk *vertices;
 
-    if ((arg0 == 0) || (temp_a0 = *arg0, (temp_a0 == 0))) {
+    if (model == NULL || (vertices = (VertexChunk *) model->vlist) == NULL) {
         return 0;
     }
-    return temp_a0->unk6;
+    return vertices->count;
 }
 
 /* moves the texture coordinates of a chunk list by (dx, dy) */
@@ -291,28 +278,28 @@ void ModelUvScroll(s16 *p, f32 dx, f32 dy) {
     if (p == NULL) {
         return;
     }
-    while ((code = *p++) != 0xFF) {
+    while ((code = *p++) != NJD_ENDOFF) {
         code &= 0xFF;
-        if (code < 8) {
+        if (code < NJD_TINYOFF) {
             continue;
         }
-        if (code < 0x10) {
+        if (code < NJD_MATOFF) {
             p++;
             continue;
         }
-        if (code < 0x40) {
+        if (code < NJD_STRIPOFF) {
             p += *p + 1;
             continue;
         }
         do {
-            if (code == 0x40)
+            if (code == NJD_CS)
                 return;
-            if (code == 0x41) {
+            if (code == NJD_CS_UVN) {
                 scale = 0x100;
                 break;
             }
-            if (code == 0x42) {
-                large = 0x400; /* matching quirk */
+            if (code == NJD_CS_UVH) {
+                large = 0x400; /* matching quirk: a variable of its own, or it changes registers with 0x42 */
                 scale = large;
             }
         } while (0);
@@ -362,7 +349,7 @@ void ModelUvScroll(s16 *p, f32 dx, f32 dy) {
 }
 
 /* how many triangles the strips of a chunk list make */
-s32 ModelChunkTriCount(S234540 *model) {
+s32 ModelChunkTriCount(FieldNodeModel *model) {
     s16 *p;
     s32 total;
     s32 code;
@@ -376,28 +363,28 @@ s32 ModelChunkTriCount(S234540 *model) {
     if (model == NULL) {
         return 0;
     }
-    p = model->code;
+    p = model->plist;
     if (p == NULL) {
         return 0;
     }
     total = 0;
-    while ((code = *p++) != 0xFF) {
+    while ((code = *p++) != NJD_ENDOFF) {
         code &= 0xFF;
-        if (code < 8) {
+        if (code < NJD_TINYOFF) {
             continue;
         }
-        if (code < 0x10) {
+        if (code < NJD_MATOFF) {
             p++;
             continue;
         }
-        if (code < 0x40) {
+        if (code < NJD_STRIPOFF) {
             p += *p + 1;
             continue;
         }
-        if (code == 0x40) {
+        if (code == NJD_CS) {
             type = 1;
         }
-        if (code == 0x41 || code == 0x42) {
+        if (code == NJD_CS_UVN || code == NJD_CS_UVH) {
             type = 3;
         }
         p++;
