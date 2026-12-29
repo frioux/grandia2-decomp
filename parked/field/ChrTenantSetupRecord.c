@@ -1,5 +1,5 @@
-/* score 295. The model is a union (its stores keep their order). The disc counts j up
- * with a signed compare; a signed j is reversed here, an unsigned one is not. */
+/* score 60: only registers: j (s0 on the disc) is allocated after the two
+ * pointers of the loop over the links, as if it were mentioned twice more. */
 #include "common.h"
 
 typedef union Point {

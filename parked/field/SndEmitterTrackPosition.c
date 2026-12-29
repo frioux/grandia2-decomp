@@ -1,3 +1,6 @@
+/* score 265: only registers. p is given a register as if it were used in more
+ * than one block (a1 on the disc), and ax, ay and bz are allocated in another
+ * order. */
 #include "common.h"
 #include "slots.h"
 #include "snd_manager.h"
