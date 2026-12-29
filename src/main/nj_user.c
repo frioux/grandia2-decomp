@@ -1,15 +1,7 @@
 /* User clipping and other calls of the library's caller. */
-#include "common.h"
+#include "ninja.h"
 
-typedef struct {
-    f32 x;
-    f32 y;
-    f32 z;
-} Vec;
-
-extern char D_003FD1A0[];
 extern void scePrintf(const char *format, ...);
-extern char D_003FD1B8[];
 extern f32 njSqrt(f32);
 extern s16 njUserClipLeft, njUserClipRight, njUserClipTop, njUserClipBottom;
 extern s32 njPrintQueueLength;
@@ -20,27 +12,25 @@ extern s8 *dbgPrintToPacket(s8 *, s8 *, s32, s32, s32);
 extern s8 *dbgPacketEnd(s8 *);
 extern void vifDirectAddQwords(s8 *, s32);
 extern s32 strlen(s8 *);
-extern char D_003FD1D0[];
 extern void gdFsExecServer();
 extern void pdExecServer();
 extern void gsSwapBuffers();
 extern void thDrawFrame();
-extern char D_003FD1F8[];
 extern s32 thPolygonSortEnabled;
 extern void thCnkLightSet(s32);
-extern void thCnkDrawModel(s32, s32);
-extern void njCnkStartMotion(s32, f32);
-extern void thCnkDrawMotionTree(s32, s32);
+extern void thCnkDrawModel(void *model, s32 flags);
+extern void njCnkStartMotion(void *motion, f32 frame);
+extern void thCnkDrawMotionTree(NJS_OBJECT *object, void *shape);
 
 void njUnitRotPortion(void) {
-    scePrintf(D_003FD1A0);
+    scePrintf(STR_003FD1A0);
 }
 
 void njUnitTransPortion(void) {
-    scePrintf(D_003FD1B8);
+    scePrintf(STR_003FD1B8);
 }
 
-f32 njUnitVector(Vec *v) {
+f32 njUnitVector(NJS_VECTOR *v) {
     f32 x = v->x;
     f32 y = v->y;
     f32 z = v->z;
@@ -53,17 +43,18 @@ f32 njUnitVector(Vec *v) {
     return length;
 }
 
-void njUserClipping(s32 on, f32 *r) {
-    if (on == 0) {
+/* the screen, or the rectangle from p[0] to p[1] in tiles of 32 */
+void njUserClipping(s32 flag, NJS_POINT2 *p) {
+    if (flag == 0) {
         njUserClipLeft = 0;
         njUserClipTop = 0;
-        njUserClipRight = 0x280;
-        njUserClipBottom = 0x1E0;
+        njUserClipRight = 640;
+        njUserClipBottom = 480;
     } else {
-        njUserClipLeft = r[0] * 32.0f;
-        njUserClipTop = r[1] * 32.0f;
-        njUserClipRight = r[2] * 32.0f + 31.0f;
-        njUserClipBottom = r[3] * 32.0f + 31.0f;
+        njUserClipLeft = p[0].x * 32.0f;
+        njUserClipTop = p[0].y * 32.0f;
+        njUserClipRight = p[1].x * 32.0f + 31.0f;
+        njUserClipBottom = p[1].y * 32.0f + 31.0f;
     }
 }
 
@@ -71,6 +62,7 @@ s32 njVersion(void) {
     return 0x01610000;
 }
 
+/* draws the queue: for each string, x, y and the characters */
 void njPrintFlush(void) {
     s32 i;
     s8 *end = njPrintPacket;
@@ -92,7 +84,7 @@ void njPrintFlush(void) {
         end = dbgPacketEnd(njPrintPacket);
         n = (end - njPrintPacket) >> 4;
         if (n >= 0x100) {
-            scePrintf(D_003FD1D0);
+            scePrintf(STR_003FD1D0);
         }
         vifDirectAddQwords(njPrintPacket, n);
         vifDirectEnd();
@@ -108,20 +100,20 @@ void njWaitVSync(void) {
 }
 
 void njYawCameraInterest(void) {
-    scePrintf(D_003FD1F8);
+    scePrintf(STR_003FD1F8);
 }
 
 void thSetPolygonSortEnabled(s32 value) {
     thPolygonSortEnabled = value;
 }
 
-void njCnkGaMultiDrawModel(s32 arg0) {
+void njCnkGaMultiDrawModel(void *model) {
     thCnkLightSet(0x18);
-    thCnkDrawModel(arg0, 0);
+    thCnkDrawModel(model, 0);
 }
 
-void njCnkGaMultiDrawObject(s32 a) {
+void njCnkGaMultiDrawObject(NJS_OBJECT *object) {
     njCnkStartMotion(0, 0.0f);
     thCnkLightSet(24);
-    thCnkDrawMotionTree(a, 0);
+    thCnkDrawMotionTree(object, 0);
 }

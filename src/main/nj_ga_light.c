@@ -1,8 +1,7 @@
 /* Ninja GA: parallel and point lights. */
 #include "common.h"
 
-extern char D_003FD210[];
-extern void scePrintf(char *);
+extern void scePrintf(const char *format, ...);
 extern f32 njCnkGaMultiAmbientR;
 extern f32 njCnkGaMultiAmbientG;
 extern f32 njCnkGaMultiAmbientB;
@@ -83,47 +82,48 @@ s32 func_0025DCE8(void) {
 }
 
 void njCnkGaMultiVertexVN(void) {
-    scePrintf(D_003FD210);
+    scePrintf(STR_003FD210);
 }
 
-void njCnkSetGaMultiAmbient(f32 fparg0, f32 fparg1, f32 fparg2) {
-    njCnkGaMultiAmbientR = fparg0;
-    njCnkGaMultiAmbientG = fparg1;
-    njCnkGaMultiAmbientB = fparg2;
+void njCnkSetGaMultiAmbient(f32 r, f32 g, f32 b) {
+    njCnkGaMultiAmbientR = r;
+    njCnkGaMultiAmbientG = g;
+    njCnkGaMultiAmbientB = b;
 }
 
-void njCnkSetGaMultiExtraColorSwitch(s32 value) {
-    njCnkGaMultiExtraColorSwitch = value;
+void njCnkSetGaMultiExtraColorSwitch(s32 flag) {
+    njCnkGaMultiExtraColorSwitch = flag;
 }
 
-void njCnkSetGaMultiExtraColor(f32 fparg0, f32 fparg1, f32 fparg2) {
-    njCnkGaMultiExtraColorR = fparg0;
-    njCnkGaMultiExtraColorG = fparg1;
-    njCnkGaMultiExtraColorB = fparg2;
+void njCnkSetGaMultiExtraColor(f32 r, f32 g, f32 b) {
+    njCnkGaMultiExtraColorR = r;
+    njCnkGaMultiExtraColorG = g;
+    njCnkGaMultiExtraColorB = b;
 }
 
 void func_0025DD50(s32 value) {
     thCnkForceDoubleSide = value;
 }
 
-void SpecSetExponent(u32 arg0) {
-    SpecExponent = arg0 % 5U;
+void SpecSetExponent(u32 exponent) {
+    SpecExponent = exponent % 5U;
 }
 
 void LightSetCalcThreshold(f32 value) {
     LightCalcThreshold = value;
 }
 
-void njCnkSetGaMultiLightNum(s32 value) {
-    njCnkGaMultiLightNum = value;
+/* the GA lights are numbered from 1 */
+void njCnkSetGaMultiLightNum(s32 num) {
+    njCnkGaMultiLightNum = num;
 }
 
-void njCnkSetGaMultiLightAlpha(s32 index, f32 value) {
-    njCnkGaMultiLightAlphaTable[index - 1] = value;
+void njCnkSetGaMultiLightAlpha(s32 n, f32 alpha) {
+    njCnkGaMultiLightAlphaTable[n - 1] = alpha;
 }
 
-void njCnkSetGaMultiLightColor(s32 index, f32 x, f32 y, f32 z) {
-    njCnkGaMultiLightColorR[index - 1] = x;
-    njCnkGaMultiLightColorG[index - 1] = y;
-    njCnkGaMultiLightColorB[index - 1] = z;
+void njCnkSetGaMultiLightColor(s32 n, f32 r, f32 g, f32 b) {
+    njCnkGaMultiLightColorR[n - 1] = r;
+    njCnkGaMultiLightColorG[n - 1] = g;
+    njCnkGaMultiLightColorB[n - 1] = b;
 }

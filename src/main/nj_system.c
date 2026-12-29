@@ -1,20 +1,13 @@
 /* Ninja's system calls: memory and shutting down. */
-#include "common.h"
+#include "ninja.h"
 
 extern f32 thFadeAlpha;
-extern char D_003FC418[];
 extern void scePrintf(const char *format, ...);
-extern void njReleaseTexture(s32);
-extern s32 njCurrentTexList;
+extern s32 njReleaseTexture(NJS_TEXLIST *texlist);
+extern NJS_TEXLIST *njCurrentTexList;
 extern s32 njFadeEnabled;
-extern char D_003FC428[];
 extern s32 njFogEnabled;
-extern char D_003FC440[];
-extern char D_003FC460[];
-extern void memFree(s32);
-extern s32 D_003FC478;
-extern char D_003FC480[];
-extern char D_003FC498[];
+extern void memFree(void *p);
 
 void thSetFadeAlpha(f32 value) {
     thFadeAlpha = value;
@@ -24,7 +17,7 @@ void func_00258FB8(void) {
 }
 
 void njExitSystem(void) {
-    scePrintf(D_003FC418);
+    scePrintf(STR_003FC418);
 }
 
 void njExitTexture(void) {
@@ -42,7 +35,7 @@ void njFadeEnable(void) {
 }
 
 void njFlipFrameBuffer(void) {
-    scePrintf(D_003FC428);
+    scePrintf(STR_003FC428);
 }
 
 void njFogDisable(void) {
@@ -54,7 +47,7 @@ void njFogEnable(void) {
 }
 
 void njForwardCameraPosition(void) {
-    scePrintf(D_003FC440);
+    scePrintf(STR_003FC440);
 }
 
 f32 njFraction(f32 x) {
@@ -62,12 +55,12 @@ f32 njFraction(f32 x) {
 }
 
 void njFrameBufferBmp(void) {
-    scePrintf(D_003FC460);
+    scePrintf(STR_003FC460);
 }
 
-void njFree(s32 arg0) {
-    scePrintf(&D_003FC478);
-    memFree(arg0);
+void njFree(void *p) {
+    scePrintf(STR_003FC478);
+    memFree(p);
 }
 
 void njGarbageTexture(void) {
@@ -78,15 +71,15 @@ s32 thFogDensityFromDepth(void) {
 }
 
 void njGenerateFogTable(void) {
-    scePrintf(D_003FC480);
+    scePrintf(STR_003FC480);
 }
 
 void njGenerateFogTable2(void) {
-    scePrintf(D_003FC498);
+    scePrintf(STR_003FC498);
 }
 
-void njGenerateFogTable3(void *arg0) {
-    *((f32 *) (((u8 *) arg0) + 0)) = 0.2f;
-    *((f32 *) (((u8 *) arg0) + 4)) = 0.3f;
-    *((f32 *) (((u8 *) arg0) + 8)) = 0.5f;
+void njGenerateFogTable3(f32 *table) {
+    table[0] = 0.2f;
+    table[1] = 0.3f;
+    table[2] = 0.5f;
 }

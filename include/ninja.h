@@ -36,9 +36,8 @@ typedef struct {
     Angle roll;
     Angle ang;      /* of view */
     f32 nclip, fclip;
-    f32 unk28;
-    NJS_VECTOR unk2C;
-    f32 unk38, unk3C;
+    NJS_VECTOR side; /* this port: the camera's own axes, that the */
+    NJS_VECTOR up;   /* roll and interest calls turn */
 } NJS_CAMERA;
 
 /* njGetSystemAttr's and njSetSystemAttr's copy of the drawing state */

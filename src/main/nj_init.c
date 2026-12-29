@@ -34,10 +34,10 @@ void njInitCamera(NJS_CAMERA *camera) {
     camera->ang = 0x2AAA;
     camera->nclip = -1.0f;
     camera->fclip = -60000.0f;
-    camera->unk28 = 1.0f;
-    camera->unk2C.z = camera->unk2C.y = camera->unk2C.x = 0.0f;
-    camera->unk38 = 1.0f;
-    camera->unk3C = 0.0f;
+    camera->side.x = 1.0f;
+    camera->up.x = camera->side.z = camera->side.y = 0.0f;
+    camera->up.y = 1.0f;
+    camera->up.z = 0.0f;
 }
 
 /* the matrix stack of n matrices; v: njCalcVector makes unit vectors.  The
