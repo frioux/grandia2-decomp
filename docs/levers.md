@@ -438,6 +438,18 @@ matched at the first try after that.
 | a store kept in front of a loop that ours drops, or a pointer hoisted though the disc sets it in the loop | a pointer that walks over two things in turn, or is set twice in the loop, has no known base |
 | a delay slot filled in one build of the compiler and not in the other | `#pragma cc 991111-01` (`MemberRecalcStats`) |
 | two `lui` or two globals swapped, all else right | the order in which the symbols are hashed: a label, `extern T x[] __asm__("x");`, moves one. The name itself matters, so a rename can break or make such a match |
+| a body moved out of line, just past an earlier jump, with its test at the bottom | an `if (...) break;` out of a `while (cond) { ...; break; }` or a `do { } while (0)`; or one `for (;;)` round a `switch` where the draft has two nested loops (`ChrTenantStepMove`) |
+| a `nop` before a label in the middle of the code | the start of a loop, a `do { } while (0)` included, 8-aligns the next label after it, whichever that is. So the `nop` says where a loop starts, and a label at 4 mod 8 rules a wrapper out just before it |
+| a saved register given to another variable, all else right | one variable used for unrelated things: a counter also as a length, the same pointer set again in several cases (`AreaTriggerUpdate`, `ChrTenantMoveUpdate`) |
+| the registers of two long-lived values swapped in a big `switch` | pointers set at their declaration and set again or stepped in the cases: `Member *member = gMembers;` at the top, `member = gMembers; member += id;` in a case. The first load is dead and disappears, but the variable counts as longer lived. All the globals as initialisers, in the order of the loads, took `MenuUpgradeDrawPage` from 3486 to 5 |
+| two spill slots swapped | the slots follow the order in which the variables are declared: declare one earlier and leave its assignment where it is |
+| `counter++` in every arm of a `switch` | written once after it (the `for`'s step); the compiler copies it into the arms (`PartyUpdate`) |
+| a global's address in a saved register though it is used once or twice | the tail that uses it is written out in every branch and merged after allocation, so its uses count several times (`AreaTriggerUpdate`) |
+| a constant that will not stay below a point where the disc has no label | both arms end in the same sum, written twice: the last jump pass merges them, but the scheduler still saw the block boundary (`PartyMemberUpdateModel`) |
+| a default loaded after the compare and not before it | both arms set the variable, and through a copy: `if (v >= 20.0f) { a = b = 150.0f; } else { a = b = 100.0f; }` (`PartyUpdate`) |
+| `row + field offset + index` where ours adds the index first | the row is a struct with the array in it (`book->magic[i].need`), not a pointer to an array |
+| `i * 2 + 4 + j` with the operands or registers off | every order of the sum: `j + 4 + i * 2` is not `j + (i * 2 + 4)` |
+| `lh; li -65; and; sh` on a flag | through an `s32`: `s32 flags = m->flags; flags &= ~0x40; m->flags = flags;` |
 
 ### By reading the disc's code, FIELD from 0x204A00 up
 

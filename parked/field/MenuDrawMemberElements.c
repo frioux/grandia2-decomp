@@ -1,6 +1,10 @@
 /* Score 355: right but for the second loop, where the disc keeps the store of
- * p.x in the delay slot of the test. The do-while blocks only keep the
- * scheduler from moving code between the arms; the real reason is not known. */
+ * p.x in the delay slot of the test. The absolute value is one abssi2 instruction.
+ * The first scheduling pass moves nothing between the blocks of the disc's second
+ * loop (it does in the first) and i * 48 stays a multiplication, so that loop was
+ * larger until the last jump pass, over the limit of 10 blocks or 100 instructions.
+ * In plain C, drawing the icon and moving p.x in two equal arms (resist > 0 or not)
+ * gives 465 without any do-while; which arms were really doubled is not known. */
 #include "common.h"
 #include "field_draw.h"
 
