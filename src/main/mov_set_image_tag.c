@@ -1,4 +1,3 @@
-/* score 4: two spilled values (x + 1 and &from) have each other's stack slot. */
 #include "common.h"
 /* G: 8 */
 
@@ -32,6 +31,7 @@ void movSetImageTag(u32 packet, u8 *image, s32 width, s32 height) {
     u32 work = movTextureBase;
     s32 columns = width >> 4;
     u32 *p;
+    u32 **new_var;
     s32 x;
     s32 strip;
     s32 row;
@@ -48,8 +48,9 @@ void movSetImageTag(u32 packet, u8 *image, s32 width, s32 height) {
             for (row = 0; row < (height >> 6); row++) {
                 p = gsDmaTag(p, 0, 0, 0, 1, 0, 4);
                 p = gsGifTag(p, 0xE, 1, 0, 0, 0, 0, 2);
+                new_var = &p;
                 p = gsSetTrxpos(p, 0, 0, row * 16);
-                p = gsSetTrxdir(p, 0);
+                p = gsSetTrxdir(*new_var, 0);
                 p = gsGifTag(p, 0, 0, 2, 0, 0, 0, 0x40);
                 p = gsDmaTag(p, 0, ((u32) image) & 0x0FFFFFFF, 0, 3, 0, 0x40);
                 image += 0x400;
@@ -64,7 +65,7 @@ void movSetImageTag(u32 packet, u8 *image, s32 width, s32 height) {
             left = ((2048.0f - movHalfWidth) + movPosX) + (x * 16);
             top = (2048.0f - movHalfHeight) + movPosY;
             to.x = gsFloatToFixed4(left);
-            to.y = gsFloatToFixed4(top + strip * tall);
+            to.y = gsFloatToFixed4(top + (strip * tall));
             to.w = gsFloatToFixed4(16.0f);
             to.h = gsFloatToFixed4((height >> 6) * 16);
             from.x = 8;

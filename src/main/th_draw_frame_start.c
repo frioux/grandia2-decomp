@@ -1,7 +1,6 @@
-/* score 10: the quotient is in $f1 on the disc (where 1.0 was), in $f0 here. */
 #include "common.h"
 
-typedef union {
+typedef union  {
     s32 i;
     f32 f;
 } Word;
@@ -26,11 +25,12 @@ void thDrawFrameStart(void) {
     Word *p = thPacketBuffer;
     f32 zNear;
     f32 zFar;
+    float new_var;
     f32 scale;
-
     zFar = thFogTableEnd;
     zNear = thFogTableStart;
-    scale = zFar - zNear;
+    new_var = zFar - zNear;
+    scale = new_var;
     scale = 1.0f / scale;
     ((f32 *) p)[4] = zNear;
     ((f32 *) p)[5] = zFar;
@@ -41,6 +41,7 @@ void thDrawFrameStart(void) {
     thCurrentScreenPacket = 0;
     thCurrentEasyLightPacket = 0;
     thCurrentLightPacket = 0;
+    ((f32 *) p)[6] = scale;
     D_00845C6C = 2;
     D_00845C70 = 2;
     D_00845C74 = 2;
