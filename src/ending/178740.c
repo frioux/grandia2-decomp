@@ -1,17 +1,7 @@
-// Parked: score 280.
 #include "common.h"
+#include "field_draw.h"
 #include "slots.h"
 
-typedef struct  {
-    s32 unk0;
-    s32 unk4;
-    s32 unk8;
-    f32 unkC;
-    f32 unk10;
-    s32 unk14;
-    u8 *unk18;
-    u8 *unk1C;
-} Draw17FA40;
 typedef struct  {
     s32 unk0;
     s32 unk4;
@@ -28,8 +18,8 @@ typedef struct  {
     f32 step;
 } Fade17FAB0;
 extern s32 D_0017FA08;
-extern u8 D_0017FA18[];
-extern volatile Draw17FA40 D_0017FA40;
+extern NJS_TEXANIM D_0017FA18;
+extern NJS_SPRITE D_0017FA40;
 extern s32 D_0017FA6C;
 extern s32 D_0017FA70;
 extern s32 D_0017FA74;
@@ -39,7 +29,7 @@ extern Sound17FA98 D_0017FA98;
 extern Fade17FAB0 endingFade;
 extern void *D_0017FAC8;
 extern s32 D_0017FC34;
-extern u8 D_0017FC38[];
+extern NJS_TEXLIST D_0017FC38;
 extern u8 D_0017FC98[];
 extern void *D_0018285C;
 
@@ -85,12 +75,11 @@ void func_00178740(void) {
     (*((void (**)(u8 *, s32)) njInitTextureSlot))(D_0017FC98, 0x80);
     (*((void (**)(void (*)(void))) njSetVSyncFunctionSlot))(func_00178CC8);
     func_001797E0();
-    D_0017FA40.unk14 = 0;
-    D_0017FA40.unk18 = D_0017FC38;
-    D_0017FA40.unkC = 1.0f;
-    D_0017FA40.unk10 = 1.0f;
-    D_0017FA40.unk1C = D_0017FA18;
-    D_0018285C = (*((s32 *(**)(s32)) memAllocSlot))(0x4000);
+    D_0017FA40.ang = 0;
+    D_0017FA40.tlist = &D_0017FC38;
+    D_0017FA40.sy = D_0017FA40.sx = 1.0f;
+    D_0017FA40.tanim = &D_0017FA18;
+    D_0018285C = ((s32 (*)(s32)) *(s32 *) memAllocSlot)(0x4000);
     D_0017FA98.unkC = -1;
     D_0017FA98.unk0 = -1;
     D_0017FA98.unk10 = -1;
@@ -103,11 +92,8 @@ void func_00178740(void) {
     endingFade.alpha = 1.0f;
     endingFade.depth = -1.0f;
     endingFade.step = -0.15f;
-    endingFade.color = 0;
-    do {
-    }
-    while (0);
     endingFade.target = 0.0f;
+    endingFade.color = 0;
     func_0017D1D0();
     njFadeDisable();
 }
