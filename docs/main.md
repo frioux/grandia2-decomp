@@ -78,6 +78,15 @@ are still named by their address.
 | 00256350 | `mov_api.c` | the movie player's method table (`include/movie_api.h`) |
 | 00256BB8 | `nj_*.c` | the Ninja library: cameras, chunk models and their lights, maths, drawing, start-up, loading, motions, matrices, textures, state, lights |
 | 0025E348 | `pd_peripheral.c` | the controllers (`include/pd_pad.h`) |
+| 0025EC90 | `sy_*.c` | the Dreamcast system library's calls on the PS2: stubs, cache, cable and settings, start-up, heap, clock, timers |
+| 0025F608 | `sys_hardware.c` | interrupts, sound output, random numbers, hardware start-up |
+| 0025FA10 | `gs_display.c` | double buffers, the swap thread, the zoom transition |
+| 00260330 | `vif_packet.c`, `dma.c` | the VIF packet a frame is built in; DMA channels |
+| 00261308 | `nj_cnk_material.c`, `nj_cnk_shape.c` | chunk materials, modifier volumes, shape motion |
+| 00262A18 | `th_*.c` | the renderer: chunk lists, motion keys, the queue of draw entries and its sorting, vertex packets, sprites and polygons, matrices, heaps, frame drawing |
+| 0026D498 | `pvr_convert.c`, `pvr_swizzle.c` | Dreamcast texture formats to the GS's |
+| 002707E8 | `gs_mem.c`, `gs_mem_free.c` | GS memory (`include/gs_mem.h`) |
+| 00270E90 | `th_vec4.c`, `th_tex_man.c` | dot products; the record of loaded textures |
 
 Calls go down this list: `sys_main.c` runs the boot checks, then the main loop,
 which serves the file system (`gdfs.c`), reads the controllers
@@ -85,5 +94,4 @@ which serves the file system (`gdfs.c`), reads the controllers
 state and queue geometry for the renderer (the `th*` files that follow them).
 
 Files left alone beside the Ninja modules need a marker of their own
-(`#pragma cc` for `259678.c`, `25A9C0.c`, `25C5D0.c`; `#pragma oldas` for
-`25D840.c`; `/* G: 8 */` for `25B2F8.c`).
+(`#pragma oldas` for `25D840.c`; `/* G: 8 */` for `25B2F8.c`).
