@@ -1,21 +1,13 @@
 #include "common.h"
 
-void func_0017DAC0(f32 *arg0) {
-    f32 *var_a0;
-    f32 *var_v0;
-    f32 temp_f0;
-    s32 var_v1;
+/* loads the current matrix */
+void func_0017DAC0(f32 *in) {
+    f32 *current = **(f32 ***)0x10200C;
+    s32 i;
 
-    var_a0 = arg0;
-    var_v1 = 0xF;
-    var_v0 = **(f32 ***)0x10200C;
-    do {
-        temp_f0 = *var_a0;
-        var_v1 -= 1;
-        var_a0 += 1;
-        *var_v0 = temp_f0;
-        var_v0 += 1;
-    } while (var_v1 >= 0);
+    for (i = 0; i < 16; i++) {
+        *current++ = *in++;
+    }
 }
 
 /* Transforms a point by the current matrix into its translation row (VU0). */
