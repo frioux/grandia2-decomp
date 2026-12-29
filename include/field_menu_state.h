@@ -19,7 +19,8 @@ typedef struct {
     struct {
         s32 member;
         s32 index;
-        s32 pad[4];
+        s32 other; /* who a skill is used on */
+        s32 pad[3];
     } skill;
     struct {
         s32 who;
