@@ -1,5 +1,4 @@
 /* The victory camera, alone for its compiler (cc 991111). */
-#pragma cc 991111-01
 #include "common.h"
 #include "btl_actor.h"
 #include "slots.h"

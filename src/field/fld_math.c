@@ -1,5 +1,4 @@
 /* Small angle and vector maths: turning about Y, yaw towards a point, rotation and direction. */
-#pragma cc 991111-01
 #pragma oldas
 #include "common.h"
 #include "slots.h"

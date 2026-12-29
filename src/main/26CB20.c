@@ -1,5 +1,4 @@
 #include "common.h"
-#pragma cc 991111-01
 
 typedef f32 Matrix[4][4];
 

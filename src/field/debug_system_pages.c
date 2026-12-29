@@ -2,7 +2,6 @@
  * Debug pages for the disc, effects, the party, errors and the Ninja
  * library's own menu, and the frame time printout.
  */
-#pragma cc 991111-01
 
 #include "common.h"
 #include "field_debug.h"

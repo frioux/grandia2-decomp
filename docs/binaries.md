@@ -393,7 +393,7 @@ So the pointer in slot `s` of the table at `t` copied from `f` is the word at
 
 ## Compiler and libraries
 
-- Game code: Sony's **ee-gcc 2.9-ee-991111**, `-O2 -G0`, assembled by the
+- Game code: Sony's **ee-gcc 2.9-ee-991111-01**, `-O2 -G0`, assembled by the
   `ee-as` shipped with ee-gcc 2.96 (see the README). Evidence: scheduling
   and register use match this compiler and not 2.96; float code has no hazard
   `nop`s, unlike current GNU `as`; tail calls are turned into `j`.

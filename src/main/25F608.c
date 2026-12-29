@@ -89,8 +89,6 @@ void sysInitHardware(void) {
     syMallocSetFreeSize((char *) work);
 }
 
-#pragma cc 991111-01
-
 extern u8 dbgUiPacket[];
 extern s32 syMallocFreeSize;
 extern u32 gsSwapTimerCount;

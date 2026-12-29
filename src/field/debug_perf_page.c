@@ -1,7 +1,6 @@
 /*
  * The debug performance page.
  */
-#pragma cc 991111-01
 
 #include "common.h"
 #include "field_debug.h"
