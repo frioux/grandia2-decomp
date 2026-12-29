@@ -80,7 +80,7 @@ extern void BtlSchedActFinish(s32 index);
 extern s32 ArchiveReadAsync(s32 archive, s32 entry, void *buffer);
 extern void *PackEntryCopy(s32 *pack, s32 i);
 
-void BtlCamProcUseItem(void *arg0, void *arg1);
+void BtlCamProcUseItem(BattleCamera *camera, CameraShot *shot);
 void PartyItemMotionLoad(Actor *object);
 void PartyItemWeaponLoad(Actor *object);
 
@@ -234,18 +234,19 @@ void PartyItemWeaponLoad(Actor *object) {
     }
 }
 
-void BtlCamProcUseItem(void *arg0, void *arg1) {
-    f32 new_var;
-    void *temp_v1;
-    if ((*((s32 *) (((u8 *) arg1) + 8))) == 0) {
-        temp_v1 = *((void **) (((u8 *) arg1) + 0xC));
-        *((s32 *) (((u8 *) arg0) + 0x4C)) = 0x3C00;
-        *((s32 *) (((u8 *) arg0) + 0x54)) = 0;
-        *((f32 *) (((u8 *) arg0) + 0x34)) = (f32) (*((f32 *) (((u8 *) temp_v1) + 0x80)));
-        *((f32 *) (((u8 *) arg0) + 0x38)) = 80.0f;
-        new_var = (f32) (*((f32 *) (((u8 *) temp_v1) + 0x88)));
-        *((s32 *) (((u8 *) arg1) + 8)) = (s32) ((*((s32 *) (((u8 *) arg1) + 8))) + 1);
-        *((f32 *) (((u8 *) arg0) + 0x58)) = 180.0f;
-        *((f32 *) (((u8 *) arg0) + 0x3C)) = new_var;
+void BtlCamProcUseItem(BattleCamera *camera, CameraShot *shot) {
+    BattleUnit *unit;
+    f32 z;
+
+    if (shot->step == 0) {
+        unit = shot->actor;
+        camera->pitch = 0x3C00;
+        camera->roll = 0;
+        camera->x = unit->position[0];
+        camera->y = 80.0f;
+        z = unit->position[2];
+        shot->step++;
+        camera->distance = 180.0f;
+        camera->z = z;
     }
 }

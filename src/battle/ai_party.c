@@ -52,7 +52,7 @@ extern void AiTacticOffense(Actor *);
 extern void AiTacticBasic(Actor *);
 extern Move *gPartyMoves;
 extern Actor btlUnits[];
-extern s32 btlEnemyUnits;
+extern Actor btlEnemyUnits[];
 extern Choice *btlEggSpells;
 extern f32 btlUnitMpCostRate[];
 extern Choice (*btlChrSkills)[6];
@@ -374,41 +374,34 @@ s32 AiBuffShortfall(s32 which, s32 limit) {
     return short_of;
 }
 
-f32 AiMeanParamChange(s32 arg0) {
-    f32 var_f1;
-    s32 *var_v1;
-    s32 var_a1;
-    s32 var_a2;
-    var_f1 = 0.0f;
-    var_v1 = &btlEnemyUnits;
-    var_a2 = 0;
-    var_a1 = 0xB;
-    do {
-        if ((*((s32 *) (((u8 *) var_v1) + 0x48))) >= 0x40) {
-            var_a2 += 1;
-            if (arg0 & 1) {
-                var_f1 += (f32) (*((s32 *) (((u8 *) var_v1) + 0x208)));
+/* The mean of the stat changes, those in `mask`, over the enemies still up. */
+f32 AiMeanParamChange(s32 mask) {
+    f32 total = 0.0f;
+    Actor *enemy = btlEnemyUnits;
+    s32 count = 0;
+    s32 i;
+
+    for (i = 0; i < 12; i++, enemy++) {
+        if (enemy->life >= 0x40) {
+            count++;
+            if (mask & 1) {
+                total += enemy->boosts[0];
             }
-            if (arg0 & 2) {
-                var_f1 += (f32) (*((s32 *) (((u8 *) var_v1) + 0x20C)));
+            if (mask & 2) {
+                total += enemy->boosts[1];
             }
-            if (arg0 & 4) {
-                var_f1 += (f32) (*((s32 *) (((u8 *) var_v1) + 0x210)));
+            if (mask & 4) {
+                total += enemy->boosts[2];
             }
-            var_a1 -= 1;
-            if (arg0 & 8) {
-                var_f1 += (f32) (*((s32 *) (((u8 *) var_v1) + 0x214)));
+            if (mask & 8) {
+                total += enemy->boosts[3];
             }
-        } else {
-            var_a1 -= 1;
         }
-        var_v1 += 149;
     }
-    while (var_a1 >= 0);
-    if (var_a2 == 0) {
+    if (count == 0) {
         return 0.0f;
     }
-    return var_f1 / ((f32) var_a2);
+    return total / (f32)count;
 }
 
 s32 AiPickHealSpell(Actor *actor, s32 type) {

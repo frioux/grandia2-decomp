@@ -21,7 +21,7 @@ typedef struct {
 
 extern Actor btlUnits[];
 extern f32 btlUnitTargetDraw[];
-extern s32 btlEnemyUnits;
+extern Actor btlEnemyUnits[];
 
 void AiPickNearestTwo(Pick *pick, s32 from, s32 to);
 void TurnGaugeFindRearmost(Pick *pick, s32 from, s32 to);
@@ -474,20 +474,15 @@ void AiPickByParam(Choice *choice, s32 i, s32 end, s32 flags) {
     }
 }
 
-s32 AiAnyEnemyOutranks(void *arg0) {
-    s32 *var_a0;
-    s32 var_v1;
+/* Whether some enemy's level is at least this unit's. */
+s32 AiAnyEnemyOutranks(Actor *actor) {
+    Actor *enemy = btlEnemyUnits;
+    s32 i;
 
-    var_a0 = &btlEnemyUnits;
-    var_v1 = 0;
-loop_1:
-    var_v1 += 1;
-    if (*(s32 *)((u8 *)(var_a0) + 0x128) >= *(s32 *)((u8 *)(arg0) + 0x128)) {
-        return 1;
+    for (i = 0; i < 8; i++, enemy++) {
+        if (enemy->unk128 >= actor->unk128) {
+            return 1;
+        }
     }
-    var_a0 += 149;
-    if (var_v1 >= 8) {
-        return 0;
-    }
-    goto loop_1;
+    return 0;
 }
