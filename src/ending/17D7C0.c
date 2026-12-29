@@ -1,5 +1,3 @@
-/* Parked: score 140. The constants 31 and 23 get each other's registers. */
-/* score 175: same size as the disc, different instructions. */
 #include "common.h"
 #include "slots.h"
 
@@ -21,7 +19,7 @@ s32 EvtMsgGetLine(s32 page, char *out) {
         length = 1;
         text = start;
         for (;;) {
-            if ((current == page) && ((*text) < 0x20)) {
+            if ((current == page) && *text >= 0x20) {
                 lines++;
             }
             if ((*text) == 0x1F) {

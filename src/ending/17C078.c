@@ -1,4 +1,3 @@
-// Parked: score 1655. The voice update; some registers and the debug branch differ.
 #include "common.h"
 #include "slots.h"
 
@@ -7,18 +6,18 @@ typedef struct  {
     s32 sound;
     s32 unk8;
     s32 unkC;
-} Stream183BC8;
+} Stream17C078;
 typedef struct  {
     s32 handle;
     s32 sound;
     f32 position[3];
-} PlayAt183BC8;
+} PlayAt17C078;
 typedef struct  {
     s8 state;
     s8 pad[7];
     s32 position;
     s8 pad2[4];
-} Status183BC8;
+} Status17C078;
 typedef struct  {
     s16 unk0;
     s16 sound;
@@ -39,39 +38,42 @@ typedef struct  {
     f32 position[3];
     f32 offset[3];
     s32 delay;
-} Voice183BC8;
+} Voice17C078;
 typedef struct  {
     s8 used;
     u8 unk1;
     s16 sound;
     u8 unk4[4];
-} Slot183BC8;
+} Slot17C078;
 typedef struct  {
     s32 count;
-    Voice183BC8 *voices;
+    Voice17C078 *voices;
     s32 slotCount;
-    Slot183BC8 *slots;
-} Work183BC8;
+    Slot17C078 *slots;
+} Work17C078;
 extern f32 D_0017FBB0;
 extern f32 D_0017FBB4[];
+extern s32 D_001831A0;
+extern s32 D_00183230;
 extern s32 D_0017FBB8;
-extern Work183BC8 endingSndManager;
+extern Work17C078 endingSndManager;
 extern s32 SoundAllocSlot();
-extern void func_0017C898();
+extern void func_0017C898(s32, s32, s32);
 extern s32 SoundGetStreamSlot(void);
-extern void MtxTransformFull();
+extern void MtxTransformFull(f32 *, f32 *);
 
 void func_0017C078(void) {
-    Stream183BC8 request;
-    PlayAt183BC8 at;
-    Status183BC8 status;
-    s32 origin[3];
-    s32 up[3];
+    Stream17C078 request;
+    PlayAt17C078 at;
+    Status17C078 status;
+    f32 origin[3];
+    f32 up[3];
     f32 point[4];
     f32 moved[4];
-    Status183BC8 query;
-    Voice183BC8 *voice;
-    f32 zero = 0.0f;
+    Status17C078 query;
+    Voice17C078 *voice;
+    PlayAt17C078 *play;
+    f32 zero;
     f32 x;
     f32 y;
     f32 z;
@@ -79,16 +81,17 @@ void func_0017C078(void) {
     s32 handle;
     s32 i;
     s32 j;
-    s32 off = 1;
-    *((f32 *) (&up[2])) = 1.0f;
+    s32 near = 0;
+    up[2] = 1.0f;
     origin[0] = 0;
     origin[1] = 0;
     origin[2] = 0;
     up[0] = 0;
     up[1] = 0;
-    (*((void (**)(s32 *, s32 *)) sdSetListener_3Slot))(origin, up);
+    (*((void (**)(f32 *, f32 *)) sdSetListener_3Slot))(origin, up);
+    zero = 0.0f;
     (*((s32 (**)(f32)) func_0027A8B0_3Slot))(D_0017FBB0);
-    if ((*((s32 *) 0x18F078)) == 0) {
+    if (D_001831A0 == 0) {
         return;
     }
     for (i = 0; i < count; i++) {
@@ -97,8 +100,9 @@ void func_0017C078(void) {
             continue;
         }
         if (voice->state == 0) {
-            handle = voice->handle;
-            if (handle == (-1)) {
+            if (voice->handle != -1) {
+                handle = voice->handle;
+            } else {
                 handle = SoundAllocSlot();
                 voice->handle = handle;
             }
@@ -106,17 +110,17 @@ void func_0017C078(void) {
             request.sound = voice->sound;
             request.unk8 = 0;
             request.unkC = 0;
-            if (((s32 (*)(Stream183BC8 *)) (*((s32 *) 0x102220)))(&request) != 0) {
+            if (((s32 (*)(Stream17C078 *))*(s32 *)sdPrepare_3Slot)(&request) != 0) {
                 continue;
             }
             func_0017C898(voice->handle, voice->volume, 0);
             endingSndManager.slots[handle].used = 1;
-            endingSndManager.slots[handle].unk1 = 1;
             endingSndManager.slots[handle].sound = voice->sound;
+            endingSndManager.slots[handle].unk1 = 1;
             voice->state = 1;
             voice->time = 0;
         }
-        (*((s32 (**)(s32, Status183BC8 *)) sdGetStatusSlot))(voice->handle, &status);
+        (*((s32 (**)(s32, Status17C078 *)) sdGetStatusSlot))(voice->handle, &status);
         if (voice->state >= 2) {
             voice->time++;
             if (((s16) voice->time) >= (voice->period + voice->delay)) {
@@ -136,8 +140,8 @@ void func_0017C078(void) {
         voice->state = 2;
         if (voice->flags & 8) {
             if (((s16) voice->time) == 0) {
-                for (j = 2; j >= 0; j--) {
-                    voice->offset[2 - j] = ((((f32) (*((s32 (**)()) syRandSlot))(at)) * 0.000030517578f) - 0.5f) * (2.0f * ((f32) voice->jitter));
+                for (j = 0; j < 3; j++) {
+                    voice->offset[j] = ((((f32) syRand()) * 0.000030517578f) - 0.5f) * (2.0f * ((f32) voice->jitter));
                 }
             }
             if (voice->flags & 8) {
@@ -147,7 +151,7 @@ void func_0017C078(void) {
             }
         }
         point[3] = 1.0f;
-        MtxTransformFull(point, moved, at);
+        MtxTransformFull(point, moved);
         moved[3] = 0.0f;
         at.handle = voice->handle;
         x = moved[0];
@@ -160,6 +164,7 @@ void func_0017C078(void) {
         voice->position[0] = x;
         voice->position[1] = y;
         voice->position[2] = z;
+        play = &at;
         if (voice->rolloff > 0) {
             f32 scale = 1.0f / (*((f32 (**)(f32, f32)) powfSlot))(2.0f, voice->rolloff);
             x *= scale;
@@ -170,20 +175,19 @@ void func_0017C078(void) {
         at.position[1] = y;
         at.position[2] = z;
         if ((((s16) voice->time) <= 0) || (!(voice->flags & 4))) {
-            if ((*((s32 (**)(PlayAt183BC8 *)) sdPlayAt_3Slot))(&at) != 0) {
+            if ((*((s32 (**)(PlayAt17C078 *)) sdPlayAt_3Slot))(play) != 0) {
                 sdStop(voice->handle);
             }
         }
     }
-    asm volatile("li %0, 1" : "=r"(off));
-    if ((!off) && (D_0017FBB8 == 0)) {
-        handle = SoundGetStreamSlot();
-        (*((s32 (**)(s32, Status183BC8 *)) sdGetStatusSlot))(handle, &query);
-        *((s32 *) 0x18F108) = (query.position >> 8) - 1;
+    if (near == 1 && D_0017FBB8 == 0) {
+        s32 handle = SoundGetStreamSlot();
+
+        (*((s32 (**)(s32, Status17C078 *)) sdGetStatusSlot))(handle, &query);
+        D_00183230 = (query.position >> 8) - 1;
         func_0017C898(handle, 0xE6, 0xF5);
-    } else
-        if (D_0017FBB8 == 1) {
-        func_0017C898(SoundGetStreamSlot(), *((s32 *) 0x18F108));
+    } else if (near == 0 && D_0017FBB8 == 1) {
+        func_0017C898(SoundGetStreamSlot(), D_00183230, 0xF5);
     }
-    D_0017FBB8 = 0;
+    D_0017FBB8 = near;
 }

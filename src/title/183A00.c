@@ -1,4 +1,3 @@
-// Parked: score 461. The fields of the transfer request and the pointers of the last loop are set up in another order.
 #include "common.h"
 #include "slots.h"
 
@@ -50,12 +49,12 @@ s32 func_00183A00(void) {
         s32 data;
         (*((void (**)(File183A00 *, s32 *)) gdFsGetFileSizeSlot))(file, &size);
         (*((void (**)(File183A00 *, s32 *)) gdFsGetFileSctSizeSlot))(file, &data);
+        (*((s32 (**)(File183A00 *, s32)) gdFsReqDrvReadSlot))(file, data);
         dma.kind = 0;
-        dma.data = data;
-        dma.size = file->size;
         dma.addr = -1;
-        (*((s32 (**)()) gdFsReqDrvReadSlot))(file);
-        (*((s32 (**)(Dma183A00 *)) sdPrepare_3Slot))(&dma);
+        dma.size = file->size;
+        dma.data = data;
+        ((s32 (*)(Dma183A00 *)) *(s32 *) sdPrepare_3Slot)(&dma);
         (*((void (**)(File183A00 *)) gdFsCloseSlot))(file);
         for (i = 0; i < 0x14; i++) {
             njWaitVSync();
@@ -67,20 +66,19 @@ s32 func_00183A00(void) {
     titleSndManager.volume = 0x40;
     for (j = 0; j < 0x100; j++) {
         Voice183A00 *voice = &titleSndManager.voices[j];
-        voice->g = 0;
         voice->a = 0;
         voice->b = 0;
         voice->c = 0;
-        voice->f = 0;
         voice->e = 0;
+        voice->f = 0;
+        voice->g = 0;
     }
     titleSndManager.count = 0x10;
     {
-        s16 *p = &titleSndManager.requests[0].id;
-        s16 *q = &titleSndManager.requests[0].time;
-        for (j = 0; j < 0x10; j++, p += 2, q += 2) {
-            *p = -1;
-            *q = 0;
+        Sound183A00 *p = &titleSndManager;
+        for (j = 0; j < 0x10; j++) {
+            p->requests[j].id = -1;
+            p->requests[j].time = 0;
         }
     }
     return 0;
