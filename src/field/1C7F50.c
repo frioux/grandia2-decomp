@@ -1,4 +1,3 @@
-/* Score 1716: right length; registers, operands or order differ, jump table differs. */
 #include "common.h"
 #include "slots.h"
 
@@ -48,6 +47,7 @@ extern s32 gMenuMemberCount;
 extern s32 gMenuMembers[];
 extern s32 MemberRecalcStats(Member1C7F50 *member, s32 slot, s32 item, s32 column, s32 mode);
 
+/* whether using an item would change anything */
 s32 ItemEffectCanApply(Effect1C7F50 *e, s32 who) {
     s32 targets[4];
     Member1C7F50 now;
@@ -56,41 +56,34 @@ s32 ItemEffectCanApply(Effect1C7F50 *e, s32 who) {
     Gain1C7F50 *gain;
     s32 count;
     s32 i;
-    do {
-    }
-    while (0);
+
     if (e->scope == 1) {
         targets[0] = who;
         count = 1;
-    } else
-        if (e->scope == 3) {
+    } else if (e->scope == 3) {
         count = gMenuMemberCount;
         for (i = 0; i < count; i++) {
             targets[i] = gMenuMembers[i];
         }
-    } else
-        if (e->kind == 0xF) {
+    } else if (e->kind == 0xF) {
         switch (e->sub) {
             case 0x3D:
-                if ((pack->coin + gMenuPartyChanges->coin) > 99998) {
-                return 0;
-            }
+                if (pack->coin + gMenuPartyChanges->coin > 99998) {
+                    break;
+                }
                 return 1;
             case 0x3E:
-                if ((pack->point + gMenuPartyChanges->point) > 99998) {
-                return 0;
-            }
-                return 1;
-            case 0x4A: {
-                s32 sum = gMenuPartyChanges->coin + pack->coin;
-                if (sum <= 99998) {
-                    return 1;
+                if (pack->point + gMenuPartyChanges->point > 99998) {
+                    break;
                 }
-                return 0;
-            }
-            default:
-                return 0;
+                return 1;
+            case 0x4A:
+                if (pack->coin + gMenuPartyChanges->coin > 99998) {
+                    break;
+                }
+                return 1;
         }
+        return 0;
     } else {
         return 0;
     }
@@ -103,70 +96,78 @@ s32 ItemEffectCanApply(Effect1C7F50 *e, s32 who) {
         if (member->status & e->cures) {
             return 1;
         }
-        if ((e->kind == 1) && ((now.pool[0].cur + gain->v[3]) < now.pool[0].max)) {
+        if (e->kind == 1 && now.pool[0].cur + gain->v[3] < now.pool[0].max) {
             return 1;
         }
-        if ((e->kind == 2) && ((now.pool[1].cur + gain->v[4]) < now.pool[1].max)) {
+        if (e->kind == 2 && now.pool[1].cur + gain->v[4] < now.pool[1].max) {
             return 1;
         }
-        if ((e->kind == 3) && ((now.pool[2].cur + gain->v[5]) < now.pool[2].max)) {
+        if (e->kind == 3 && now.pool[2].cur + gain->v[5] < now.pool[2].max) {
             return 1;
         }
         if (e->kind == 0xF) {
             switch (e->sub) {
                 case 0x3F:
-                    if ((now.pool[0].max + gain->v[0]) < 9999) {
-                    return 1;
-                }
+                    if (now.pool[0].max + gain->v[0] < 9999) {
+                        return 1;
+                    }
                     break;
                 case 0x40:
-                    if ((now.pool[1].max + gain->v[1]) < 999) {
-                    return 1;
-                }
+                    if (now.pool[1].max + gain->v[1] < 999) {
+                        return 1;
+                    }
                     break;
                 case 0x41:
-                    if ((now.pool[0x4].max + gain->v[2]) < 999) {
-                    return 1;
-                }
+                    if (now.pool[2].max + gain->v[2] < 999) {
+                        return 1;
+                    }
                     break;
                 case 0x42:
-                    if ((now.stat[0] + gain->v[6]) < 999) {
-                    return 1;
-                }
+                    if (now.stat[0] + gain->v[6] < 999) {
+                        return 1;
+                    }
                     break;
                 case 0x43:
-                    if ((now.stat[1] + gain->v[7]) < 999) {
-                    return 1;
-                }
+                    if (now.stat[1] + gain->v[7] < 999) {
+                        return 1;
+                    }
                     break;
                 case 0x44:
-                    if ((now.stat[2] + gain->v[8]) < 999) {
-                    return 1;
-                }
+                    if (now.stat[2] + gain->v[8] < 999) {
+                        return 1;
+                    }
                     break;
                 case 0x45:
-                    if ((now.stat[3] + gain->v[9]) < 999) {
-                    return 1;
-                }
+                    if (now.stat[3] + gain->v[9] < 999) {
+                        return 1;
+                    }
                     break;
                 case 0x46:
-                    if ((now.stat[4] + gain->v[10]) < 999) {
-                    return 1;
-                }
+                    if (now.stat[4] + gain->v[10] < 999) {
+                        return 1;
+                    }
+                    break;
+                case 0x47:
+                    if (now.stat[5] + gain->v[11] < 999) {
+                        return 1;
+                    }
                     break;
                 case 0x48:
-                    if ((((now.pool[0].max + gain->v[0]) < 9999) || ((now.pool[1].max + gain->v[1]) < 999)) || ((now.pool[2].max + gain->v[2]) < 999)) {
-                    return 1;
-                }
+                    if (now.pool[0].max + gain->v[0] < 9999
+                        || now.pool[1].max + gain->v[1] < 999
+                        || now.pool[2].max + gain->v[2] < 999) {
+                        return 1;
+                    }
                     break;
                 case 0x49:
-                    if ((((((now.stat[0] + gain->v[6]) < 999) || ((now.stat[1] + gain->v[7]) < 999)) || ((now.stat[2] + gain->v[8]) < 999)) || ((now.stat[3] + gain->v[9]) < 999)) || ((now.stat[4] + gain->v[10]) < 999)) {
-                    return 1;
-                }
-                case 0x47:
-                    if ((now.stat[5] + gain->v[11]) < 999) {
-                    return 1;
-                }
+                    if (now.stat[0] + gain->v[6] < 999
+                        || now.stat[1] + gain->v[7] < 999
+                        || now.stat[2] + gain->v[8] < 999
+                        || now.stat[3] + gain->v[9] < 999
+                        || now.stat[4] + gain->v[10] < 999
+                        || now.stat[5] + gain->v[11] < 999) {
+                        return 1;
+                    }
                     break;
             }
         }

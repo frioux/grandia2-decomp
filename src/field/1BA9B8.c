@@ -1,4 +1,3 @@
-/* Score 2873: 5 instructions shorter than the disc. */
 #include "common.h"
 #include "field_draw.h"
 
@@ -42,7 +41,7 @@ typedef struct {
 
 typedef struct {
     u8 unk0[0x44];
-    s32 tree;
+    u32 tree;
     u8 unk48[8];
 } Item;
 
@@ -59,62 +58,50 @@ extern NJS_TEXLIST gMenuTexList;
 extern NJS_TEXLIST gMenuTextTexList;
 extern void MenuDrawNumberEx(NJS_SPRITE *sprite, Number *number);
 
+/* one skill of a set book: name, icon, rank and what the next rank costs */
 void MenuDrawSetSkillRow(SkillPlace *place, s32 id, s32 level) {
     NJS_SPRITE sprite;
     Number number;
-    Item *items;
-    Item *item;
-    SkillTree *tree;
-    Skill *skill;
-    NJS_TEXANIM bar;
+    Item *item = gItemTable;
+    SkillTree *tree = gSetSkillBookTable;
+    Skill *skill = gSetSkillTable;
     s32 total;
     s32 i;
-    number.wide = 1;
-    item = &items[id];
-    items = gItemTable;
-    number.padding = 1;
-    number.suffix = 0;
-    skill = gSetSkillTable;
+
     number.pri = -16.0f;
-    tree = gSetSkillBookTable;
-    if (item->tree != (-1)) {
-        tree = &gSetSkillBookTable[(((u8 *) items) + item->tree)[0x1A]];
-        do {
-        }
-        while (0);
+    number.padding = 1;
+    number.wide = 1;
+    number.suffix = 0;
+    item += id;
+    if (item->tree != 0xFFFFFFFF) {
+        tree += ((u8 *) gItemTable + item->tree)[0x1A];
         total = 0;
         for (i = 0; i < 6; i++) {
             total += tree->step[i].rank;
         }
-        skill = &gSetSkillTable[tree->step[level].skill];
+        skill += tree->step[level].skill;
     }
-    gMenuItemNameAnim[1].texid = place->name;
-    sprite.p.y = place->y;
-    sprite.sy = 1.0f;
-    sprite.p.x = place->x + 24.0f;
-    sprite.tlist = &gMenuTextTexList;
-    sprite.p.z = 0.0f;
-    sprite.sx = 1.0f;
     sprite.ang = 0;
+    sprite.sy = sprite.sx = 1.0f;
+    sprite.p.z = 0.0f;
+    sprite.tlist = &gMenuTextTexList;
+    sprite.p.x = place->x + 24.0f;
     sprite.tanim = gMenuItemNameAnim;
+    sprite.p.y = place->y;
+    gMenuItemNameAnim[1].texid = place->name;
     DrawSprite2D(&sprite, 1, -16.0f, 0x22);
-    do {
-        if (item->tree == (-1)) {
-            return;
-        }
+    if (item->tree == 0xFFFFFFFF) {
+        return;
     }
-    while (0);
     sprite.tlist = &gMenuTexList;
     if (total < tree->step[level].need) {
         if (place->mode == 2) {
-            sprite.p.x = place->x + 216.0f;
-            sprite.p.y = place->y + 24.0f;
-            bar = D_00240E40;
-            do {
-            }
-            while (0);
+            NJS_TEXANIM bar = D_00240E40;
+
             sprite.tlist = &gMsgTexList;
             sprite.tanim = &bar;
+            sprite.p.x = place->x + 216.0f;
+            sprite.p.y = place->y + 24.0f;
             for (i = 0; i < 4; i++) {
                 DrawSprite2D(&sprite, 0, -16.0f, 0x22);
                 sprite.p.x += 12.0f;
