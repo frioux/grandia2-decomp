@@ -72,8 +72,8 @@ typedef struct Actor {
     s32 *unk11C;
     void *data;             /* +0x120 */
     s32 name;               /* +0x124: the sheet of numbers begins here */
-    s32 unk128;
-    s32 unk12C;
+    s32 unk128;             /* a member's level */
+    s32 unk12C;             /* a member's experience */
     s32 maxHealth;          /* +0x130 */
     s32 health;
     s32 maxPoints;          /* +0x138 */

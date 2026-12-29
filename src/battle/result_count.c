@@ -1,3 +1,5 @@
+/* How much of a total the result screen counts out in a frame; alone, the one
+ * function here built without the first scheduling pass. */
 #include "common.h"
 #pragma nosched
 
