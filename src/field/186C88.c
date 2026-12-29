@@ -1,30 +1,8 @@
 #include "common.h"
 #include "field_debug.h"
 #include "field_draw.h"
+#include "field_save.h"
 
-#define ITEM_COUNT 800
-
-typedef struct {
-    u32 playFrames;
-    u32 gold;
-    u32 skillPoints;
-    u32 magicPoints;
-    u32 encounters;
-    u32 escapes;
-    u32 defeats;
-    u32 continues;
-    u8 pad20[3];
-    s8 ai;
-    s8 itemCount[ITEM_COUNT];
-} SaveStatus;
-
-typedef struct {
-    s32 line;
-    s32 column;
-} Cursor;
-
-extern SaveStatus *gSaveData;
-extern Cursor gDebugCursor;
 extern s32 PlayTimeSessionSeconds(void); /* seconds since the save was loaded */
 
 /* prints the save data's counters and play time, with the edit cursor */
@@ -174,9 +152,9 @@ void DebugItemCountsInput(void) {
         }
     }
     if (gDebugItem < 0) {
-        gDebugItem = ITEM_COUNT - 1;
+        gDebugItem = SAVE_ITEM_COUNT - 1;
     }
-    if (gDebugItem >= ITEM_COUNT) {
+    if (gDebugItem >= SAVE_ITEM_COUNT) {
         gDebugItem = 0;
     }
     if (gFieldPad->pressed & (PAD_LEFT | PAD_RIGHT | PAD_TRIGGER_R)) {
