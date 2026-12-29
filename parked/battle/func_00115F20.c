@@ -1,4 +1,4 @@
-/* Parked: score 1840. The vertex pointers are volatile only to force the reloads the disc has. */
+/* Parked: score 375. The first constants are loaded later than on the disc. */
 #include "common.h"
 
 typedef struct  {
@@ -6,13 +6,13 @@ typedef struct  {
     f32 y;
 } Vec00115F20;
 typedef struct  {
-    s16 u;
-    s16 v;
+    s32 u : 16;
+    s32 v : 16;
 } Uv00115F20;
 typedef struct  {
-    Vec00115F20 *volatile pos;
-    u32 *volatile color;
-    Uv00115F20 *volatile uv;
+    s32 pos;
+    s32 color;
+    s32 uv;
     s32 count;
 } Sprite00115F20;
 typedef struct  {
@@ -32,7 +32,7 @@ void func_00115F20(void) {
     Unk16CBF0 *state;
     state = &D_16CBF0;
     func_0010B0B0(&sprite, 4);
-    pos = sprite.pos;
+    pos = (Vec00115F20 *) sprite.pos;
     pos[0].x = 0.0f;
     pos[0].y = 0.0f;
     pos[1].x = 640.0f;
@@ -41,19 +41,21 @@ void func_00115F20(void) {
     pos[2].y = 480.0f;
     pos[3].x = 640.0f;
     pos[3].y = 480.0f;
-    sprite.uv[0].u = 0;
-    sprite.uv[0].v = 0;
-    sprite.uv[1].u = 160;
-    sprite.uv[1].v = 0;
-    sprite.uv[2].u = 0;
-    sprite.uv[2].v = 240;
-    sprite.uv[3].u = 160;
-    sprite.uv[3].v = 240;
+    do {
+    } while (0);
+    ((Uv00115F20 *) sprite.uv)[0].u = 0;
+    ((Uv00115F20 *) sprite.uv)[0].v = 0;
+    ((Uv00115F20 *) sprite.uv)[1].u = 160;
+    ((Uv00115F20 *) sprite.uv)[1].v = 0;
+    ((Uv00115F20 *) sprite.uv)[2].u = 0;
+    ((Uv00115F20 *) sprite.uv)[2].v = 240;
+    ((Uv00115F20 *) sprite.uv)[3].u = 160;
+    ((Uv00115F20 *) sprite.uv)[3].v = 240;
     ((void (*)(void *)) (*((s32 *) 0x100A14)))(D_16CBE8);
     ((void (*)(s32)) (*((s32 *) 0x100A24)))(0);
     if (state->started != 0) {
         for (i = 0; i < 4; i++) {
-            sprite.color[i] = 0x80FFFFFF;
+            ((u32 *) sprite.color)[i] = 0x80FFFFFF;
         }
         func_0010DEB8(&sprite, 2, 0x80000062, -3.0f);
     } else {
@@ -61,9 +63,9 @@ void func_00115F20(void) {
     }
     ((void (*)(s32)) (*((s32 *) 0x1008E4)))(0);
     for (i = 0; i < 4; i++) {
-        sprite.color[i] = 0xFFFFFFFF;
+        ((u32 *) sprite.color)[i] = 0xFFFFFFFF;
     }
-    pos = sprite.pos;
+    pos = (Vec00115F20 *) sprite.pos;
     pos[0].x = 0.0f;
     pos[0].y = 0.0f;
     pos[1].x = 640.0f;
