@@ -42,7 +42,6 @@ void BtlTargetMenuSelectInput(void) {
     Chooser *chooser;
     Unit *unit;
     u32 bit;
-    s32 i;
 
     if (++btlTargetMenu->blink >= 0x20) {
         btlTargetMenu->blink = 0;

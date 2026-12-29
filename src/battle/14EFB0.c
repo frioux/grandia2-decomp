@@ -1,4 +1,5 @@
 #include "common.h"
+#include "btl_motion.h"
 
 typedef struct {
     f32 x;
@@ -6,17 +7,13 @@ typedef struct {
     f32 z;
 } Vec;
 typedef struct {
-    s32 unk0;
-    u32 frames;
-} Motion;
-typedef struct {
     s32 record;
     u8 unk4[0x34];
     Motion *start;
     Motion *charge;
     u8 unk40[0x30];
-    s32 startArg;
-    s32 chargeArg;
+    void *startArg;
+    void *chargeArg;
 } ActorData;
 typedef struct {
     s32 index;
@@ -24,9 +21,9 @@ typedef struct {
     f32 alpha;
     u8 unk10[0x18];
     Motion *motion;
-    s32 unk2C;
-    s32 unk30;
-    s32 unk34;
+    Motion *shape;
+    void *events;
+    void *nextEvents;
     f32 frame;
     f32 speed;
     f32 last;
@@ -58,20 +55,6 @@ extern s32 btlCameraFacingYaw;
 extern void FxTraceStopAll(s32);
 extern s32 BtlUnitMoveToward(Actor *, Vec *, s32, f32, f32);
 extern void BtlUnitMoveDir(Actor *, s32, s32, f32);
-static inline void SetMotion(Actor *actor, Motion *motion, s32 flags, f32 start) {
-    u32 frames = motion->frames;
-
-    if (start < 0.0f) {
-        start = 0.0f;
-    }
-    actor->unk34 = flags;
-    actor->unk30 = flags;
-    actor->last = start;
-    actor->frame = start;
-    actor->motion = motion;
-    actor->end = (f32)frames - 1.0f;
-}
-
 void func_0014EFB0(Actor *actor) {
     ActorData *data = actor->data;
 
@@ -86,7 +69,7 @@ void func_0014EFB0(Actor *actor) {
             }
             target = &btlUnits[actor->target];
             actor->goal = target->position;
-            SetMotion(actor, data->charge, data->chargeArg, 0.0f);
+            SET_MOTION(actor, data->charge, data->chargeArg, 0.0f);
             actor->alpha = 1.0f;
             FxTraceStopAll(actor->index);
             actor->timer = 0;
@@ -103,7 +86,7 @@ void func_0014EFB0(Actor *actor) {
     case 1:
         switch (actor->step) {
         case 0:
-            SetMotion(actor, data->start, data->startArg, 0.0f);
+            SET_MOTION(actor, data->start, data->startArg, 0.0f);
             actor->step++;
             actor->angle = (btlCameraFacingYaw + 0x6000) & 0xFFFF;
         case 1:
