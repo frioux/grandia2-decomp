@@ -1,46 +1,40 @@
 /* The renderer: drawing a frame. */
-#include "common.h"
+#include "th_render.h"
 
-typedef struct {
-    f32 x;
-    f32 y;
-    f32 z;
-    f32 u;
-    f32 v;
-    u32 color;
-} Corner;
-
+/* a texture's record, with what thTexWidth and thTexHeight read */
 typedef struct {
     u8 unk0[0x18];
-    u32 image[1];
-} Sheet;
+    u32 surface[1];
+} TexRecord;
 
-extern void thDrawFrameStart();
-extern void thOpaqueEntriesDraw();
-extern void thModifierEntriesDraw();
-extern void thTransEntriesSort();
-extern void thPolygonEntriesDraw(s32 *, s32);
-extern void thTransDraw(s32 *, s32, s32 *, s32);
-extern void thPolygonEntriesSort(s32 *, s32);
-extern void thDrawListsReset();
-extern void thModelCacheUpdate();
-extern void thDrawFade();
-extern void gsMemUpdate();
-extern void thTexResetBound();
-extern s32 njFadeEnabled;
+extern void thDrawFrameStart(void);
+extern void thOpaqueEntriesDraw(void);
+extern void thModifierEntriesDraw(void);
+extern void thTransEntriesSort(void);
+extern void thPolygonEntriesDraw(ThPolygonEntry **polygons, s32 count);
+extern void thTransDraw(ThDrawEntry **entries, s32 entryCount, ThPolygonEntry **polygons, s32 polygonCount);
+extern void thPolygonEntriesSort(ThPolygonEntry **polygons, s32 count);
+extern void thDrawListsReset(void);
+extern void thModelCacheUpdate(void);
+extern void thDrawFade(void);
+extern void gsMemUpdate(void);
+extern void thTexResetBound(void);
+extern void thDrawInit(void);
+extern void thTexInit(void);
+extern u32 thTexWidth(u32 *surface);
+extern u32 thTexHeight(u32 *surface);
+extern void (*thDrawFrameCallback)(void);
 extern s32 thPolygonSortEnabled;
-extern s32 (*thDrawFrameCallback)();
 extern s32 thPolygonEntrySeq;
-extern s32 thOpaquePolygonList;
-extern s32 thTransPolygonList;
-extern s32 thFrontPolygonList;
-extern s32 thTransEntries;
+extern ThPolygonEntry *thOpaquePolygonList[];
+extern ThPolygonEntry *thTransPolygonList[];
+extern ThPolygonEntry *thFrontPolygonList[];
+extern ThDrawEntry *thTransEntries[];
 extern s32 thOpaquePolygonCount;
 extern s32 thTransPolygonCount;
 extern s32 thTransEntryCount;
 extern s32 thFrontPolygonCount;
-extern void thDrawInit(void);
-extern void thTexInit(void);
+extern s32 njFadeEnabled;
 extern f32 thFadeAlpha;
 extern s32 D_002E7158;
 extern s32 njPolygonCullingMode;
@@ -48,22 +42,19 @@ extern s32 njCheapShadowSet;
 extern s32 njFogEnabled;
 extern s32 njDisplayOffsetX;
 extern s32 njDisplayOffsetY;
-extern u32 thTexWidth(u32 *);
-extern u32 thTexHeight(u32 *);
 
+/* Draw everything queued, then empty the queues. */
 void thDrawFrame(void) {
-    s32 temp_a1;
     thDrawFrameStart();
     thOpaqueEntriesDraw();
-    temp_a1 = thOpaquePolygonCount;
-    if (temp_a1 != 0) {
-        thPolygonEntriesDraw(&thOpaquePolygonList, temp_a1);
+    if (thOpaquePolygonCount != 0) {
+        thPolygonEntriesDraw(thOpaquePolygonList, thOpaquePolygonCount);
     }
     thModifierEntriesDraw();
     thTransEntriesSort();
-    thPolygonEntriesSort(&thTransPolygonList, thTransPolygonCount);
-    thTransDraw(&thTransEntries, thTransEntryCount, &thTransPolygonList, thTransPolygonCount);
-    thPolygonEntriesDraw(&thFrontPolygonList, thFrontPolygonCount);
+    thPolygonEntriesSort(thTransPolygonList, thTransPolygonCount);
+    thTransDraw(thTransEntries, thTransEntryCount, thTransPolygonList, thTransPolygonCount);
+    thPolygonEntriesDraw(thFrontPolygonList, thFrontPolygonCount);
     if (njFadeEnabled != 0) {
         thDrawFade();
     }
@@ -78,6 +69,7 @@ void thDrawFrame(void) {
     thDrawListsReset();
 }
 
+/* Reset the drawing settings and set up the pools and textures. */
 void thDrawSystemInit(void) {
     thDrawInit();
     D_002E7158 = 0;
@@ -92,14 +84,14 @@ void thDrawSystemInit(void) {
 }
 
 /* Pull a polygon's outermost texture coordinates half a texel inwards. */
-void thPolygonInsetUV(Sheet *sheet, Corner *corners, s32 count) {
+void thPolygonInsetUV(TexRecord *texture, NJS_TEXTURE_VTX *corners, s32 count) {
     f32 umin, umax, vmin, vmax;
     f32 du, dv;
     f32 width;
     f32 height;
     s32 i;
 
-    if (sheet != 0) {
+    if (texture != 0) {
         umin = 1.0f;
         vmin = 1.0f;
         umax = 0.0f;
@@ -116,8 +108,8 @@ void thPolygonInsetUV(Sheet *sheet, Corner *corners, s32 count) {
                 vmax = corners[i].v;
             }
         }
-        width = thTexWidth(sheet->image);
-        height = thTexHeight(sheet->image);
+        width = thTexWidth(texture->surface);
+        height = thTexHeight(texture->surface);
         du = 0.5f / width;
         dv = 0.5f / height;
         for (i = 0; i < count; i++) {

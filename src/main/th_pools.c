@@ -1,6 +1,6 @@
 /* The renderer: clearing its pools. */
-#include "common.h"
 #include "draw_heap.h"
+#include "th_render.h"
 
 extern s32 thHeapUsedCount;
 extern char thHeapArea[];
@@ -10,56 +10,55 @@ extern s32 thDrawEntryCount;
 extern s32 thOpaqueEntryCount;
 extern s32 thTransEntryCount;
 extern s32 thModifierEntryCount;
-extern s32 thDrawEntries;
+extern ThDrawEntry thDrawEntries[0x640];
 extern s32 thModelCacheCount;
-extern s32 thModelCache;
+extern ThModelCache thModelCache[500];
 extern s32 thModifierVolumeSet;
 extern s32 thStripNodeCount;
-extern s32 thStripNodeFreeHint;
+extern ThStripNode *thStripNodeFreeHint;
 extern s32 thStripNodeOverflow;
-extern s32 thStripNodes;
-extern s32 thModifierVolumeNode;
+extern ThStripNode thStripNodes[0x708];
+extern ThStripNode thModifierVolumeNode;
 
-void thModelCacheClear(s32 *self) {
-    self[0] = 0;
-    self[2] = 0;
-    self[1] = 0;
-    self[3] = 0;
-    self[4] = 0;
-    self[5] = 0;
+void thModelCacheClear(ThModelCache *cache) {
+    cache->model = 0;
+    cache->nodes = 0;
+    cache->nodeCount = 0;
+    cache->flags = 0;
+    cache->draws = 0;
+    cache->age = 0;
 }
 
-void thDrawEntryClear(s32 *self) {
-    self[0] = 0;
-    self[26] = 0;
+void thDrawEntryClear(ThDrawEntry *entry) {
+    entry->flags = 0;
+    entry->node = 0;
 }
 
-void thStripNodeClear(s32 *self) {
-    self[12] = 0;
-    self[6] = 0;
-    self[11] = 0;
-    self[9] = -1;
+void thStripNodeClear(ThStripNode *node) {
+    node->data = 0;
+    node->flags = 0;
+    node->next = 0;
+    node->heapBlock = -1;
 }
 
-void thHeapNodeClear(s32 *self) {
-    self[0] = 0;
-    self[1] = 0;
-    self[2] = 0;
-    self[3] = 0;
+void thHeapNodeClear(HeapNode *node) {
+    node->data = 0;
+    node->size = 0;
+    node->kind = 0;
+    node->extra = 0;
 }
 
+/* Empty the heap: one free block covering all of it. */
 void thHeapInit(void) {
     s32 i;
-    HeapNode *node;
+    HeapNode *node = sysHeapNodes;
 
-    node = sysHeapNodes;
-    for (i = 0; i < 0x578; i++) {
-        thHeapNodeClear((s32 *)node);
-        node++;
+    for (i = 0; i < 0x578; i++, node++) {
+        thHeapNodeClear(node);
     }
     node = sysHeapNodes;
     thHeapUsedCount = 0;
-    sysHeapNodes[0].data = thHeapArea;
+    node->data = thHeapArea;
     node->kind = 2;
     node->size = 0x2DCAA8;
     node->extra = 0;
@@ -67,50 +66,39 @@ void thHeapInit(void) {
 }
 
 void thDrawEntryInit(void) {
-    s32 *var_s1;
-    s32 var_s0;
+    ThDrawEntry *entry = thDrawEntries;
+    s32 i;
 
-    var_s1 = &thDrawEntries;
     thDrawEntryCount = 0;
-    var_s0 = 0x63F;
     thOpaqueEntryCount = 0;
     thTransEntryCount = 0;
     thModifierEntryCount = 0;
-    do {
-        var_s0 -= 1;
-        thDrawEntryClear(var_s1);
-        var_s1 += 27;
-    } while (var_s0 >= 0);
+    for (i = 0; i < 0x640; i++, entry++) {
+        thDrawEntryClear(entry);
+    }
 }
 
 void thModelCacheInit(void) {
-    s32 *var_s1;
-    s32 var_s0;
+    ThModelCache *cache = thModelCache;
+    s32 i;
 
-    var_s1 = &thModelCache;
-    var_s0 = 0x1F3;
     thModelCacheCount = 0;
-    do {
-        var_s0 -= 1;
-        thModelCacheClear(var_s1);
-        var_s1 += 6;
-    } while (var_s0 >= 0);
+    for (i = 0; i < 500; i++, cache++) {
+        thModelCacheClear(cache);
+    }
 }
 
 void thStripNodeInit(void) {
-    s32 *var_s1;
-    s32 var_s0;
+    ThStripNode *node;
+    s32 i;
 
     thStripNodeCount = 0;
-    var_s1 = &thStripNodes;
-    var_s0 = 0x707;
+    node = thStripNodes;
     thStripNodeFreeHint = 0;
     thStripNodeOverflow = 0;
-    do {
-        var_s0 -= 1;
-        thStripNodeClear(var_s1);
-        var_s1 += 13;
-    } while (var_s0 >= 0);
+    for (i = 0; i < 0x708; i++, node++) {
+        thStripNodeClear(node);
+    }
     thModifierVolumeSet = 0;
     thStripNodeClear(&thModifierVolumeNode);
 }
