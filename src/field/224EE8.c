@@ -7,14 +7,14 @@ typedef struct {
     u16 unk6;
 } S23B218;
 
-extern S23B218 D_0023B218[8];
+extern S23B218 gFldLensFlareColors[8];
 
 void FldLensFlareGetColor(s32 arg0, u16 *arg1) {
     arg0 &= 7;
-    arg1[0] = D_0023B218[arg0].unk0;
-    arg1[1] = D_0023B218[arg0].unk2;
-    arg1[2] = D_0023B218[arg0].unk4;
-    arg1[3] = D_0023B218[arg0].unk6;
+    arg1[0] = gFldLensFlareColors[arg0].unk0;
+    arg1[1] = gFldLensFlareColors[arg0].unk2;
+    arg1[2] = gFldLensFlareColors[arg0].unk4;
+    arg1[3] = gFldLensFlareColors[arg0].unk6;
 }
 
 typedef struct {
@@ -27,15 +27,15 @@ typedef struct {
 void FldLensFlareSetColor(s32 arg0, S224F30 *arg1) {
     arg0 &= 7;
     if (arg1->x > 0) {
-        D_0023B218[arg0].unk0 = arg1->x;
+        gFldLensFlareColors[arg0].unk0 = arg1->x;
     }
-    D_0023B218[arg0].unk2 = arg1->y;
+    gFldLensFlareColors[arg0].unk2 = arg1->y;
     if (arg1->z < 0) {
-        D_0023B218[arg0].unk4 = 0;
+        gFldLensFlareColors[arg0].unk4 = 0;
     } else if (arg1->z >= 0x100) {
-        D_0023B218[arg0].unk4 = 0xFF;
+        gFldLensFlareColors[arg0].unk4 = 0xFF;
     } else {
-        D_0023B218[arg0].unk4 = arg1->z;
+        gFldLensFlareColors[arg0].unk4 = arg1->z;
     }
-    D_0023B218[arg0].unk6 = arg1->w & 1;
+    gFldLensFlareColors[arg0].unk6 = arg1->w & 1;
 }

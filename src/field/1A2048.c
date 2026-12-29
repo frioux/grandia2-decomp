@@ -8,7 +8,7 @@ typedef struct {
     s32 unk10;
 } Status;
 
-extern s32 D_00239890;
+extern s32 gFieldTexList;
 
 s32 MenuLoadTexture(s32 arg) {
     Status *status = (*(Status * (**)(void))func_00259440Slot)();
@@ -31,6 +31,6 @@ s32 MenuLoadTexture(s32 arg) {
             break;
         }
     }
-    func_002590A8(D_00239890, 0x200);
+    func_002590A8(gFieldTexList, 0x200);
     return result;
 }

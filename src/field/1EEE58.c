@@ -3,7 +3,7 @@
 extern void ChrLadderStart(void *, f32);
 extern void *PartyMemberGet(s32);
 
-void func_001EEE58(s32 arg0) {
+void OccPlayerLadderForward(s32 arg0) {
     s32 var_s0;
     s32 var_s1;
     void *temp_s2;

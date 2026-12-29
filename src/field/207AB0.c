@@ -17,7 +17,7 @@ void FieldAfsReadStart(s32 a, s32 b, s32 c) {
 extern s32 D_0023A3DC;
 extern void FieldSoftReset(void);
 extern s32 FieldWaitSecond(void);
-extern s32 func_001FA328(void);
+extern s32 FieldSoftResetRequested(void);
 
 /* the state of a disc read, restarting it on an error */
 s32 FieldAfsGetState(s32 file) {
@@ -27,7 +27,7 @@ s32 FieldAfsGetState(s32 file) {
         func_00250730(1, file);
     }
     state = (*(s32 (**)(s32)) afsGetStateSlot)(file);
-    if (func_001FA328() == 1) {
+    if (FieldSoftResetRequested() == 1) {
         FieldSoftReset();
     }
     if (state == 1 || state == 4) {

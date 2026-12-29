@@ -303,7 +303,7 @@ s8 *OccsFindById(s32 id);
 void OccsWakeById(s16 id);
 void FldMoveCmdGlobalAdd11(s32 a, s32 b);
 void FldMoveCmdGlobalAdd12(s32 a, f32 b);
-s32 func_001FB0E8(s32 arg);
+s32 FieldBattleStart(s32 arg);
 void func_00204B60(s32 arg);
 void func_00204BB8(s32 arg);
 void CamScrStart(s32 arg);
@@ -451,7 +451,7 @@ void MsgRunCommands(void) {
                     b[1] = *(gMsgCursor++);
                     b[2] = *(gMsgCursor++);
                     ScriptVarWrite(0, 0x120, b[1]);
-                    func_001FB0E8(ChrTenantFindById(b[2]));
+                    FieldBattleStart(ChrTenantFindById(b[2]));
                     gMsgCursor += 2;
                     return;
                 case 6:

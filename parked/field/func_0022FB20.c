@@ -9,7 +9,7 @@ s32 FldMoveCmdGlobalAdd11();
 s32 FldMoveCmdGlobalAdd12();
 s32 CamLockSet();
 s32 ChrObjSetMotionNumberMiniGameDraw();
-s32 func_0022F930();
+s32 ChrObjSetFlagsMiniGameDraw();
 s32 func_00230180();
 s32 func_002306B0();
 s32 func_00230A30();
@@ -117,7 +117,7 @@ block_42:
             goto block_43;
         case 0x14:
             func_00231650(&D_0023BA28);
-            func_0022F930((*(s32 *)((u8 *)((*(void **)0x2498A4)) + 0x24)), 0x1000, 0);
+            ChrObjSetFlagsMiniGameDraw((*(s32 *)((u8 *)((*(void **)0x2498A4)) + 0x24)), 0x1000, 0);
             if ((*(s32 *)0x24989E == 0) || ((*(s32 *)((u8 *)(gFieldPad) + 0x10)) & 2)) {
                 FldMoveCmdGlobalAdd12(0x1E, (void *)0x3F800000);
                 var_v1 = 0x1E;
@@ -135,7 +135,7 @@ block_42:
         case 0x16:
             temp_v1 = *(s32 *)0x2498A4;
             (*(s32 *)((u8 *)(temp_v1) + 0x8)) = (u16) ((*(s32 *)((u8 *)(temp_v1) + 0x8)) & 0xFFBF);
-            func_0022F930((*(s32 *)((u8 *)(temp_v1) + 0x24)), 0x1000, 1);
+            ChrObjSetFlagsMiniGameDraw((*(s32 *)((u8 *)(temp_v1) + 0x24)), 0x1000, 1);
             ChrObjSetMotionNumberMiniGameDraw((*(s32 *)((u8 *)((*(s32 *)0x2498A4)) + 0x24)), 0);
             temp_a3 = *(s32 *)0x2498A4;
             temp_a0_2 = (*(s32 *)((u8 *)(temp_a3) + 0x24));

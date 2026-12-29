@@ -1,7 +1,6 @@
 #include "common.h"
-
-extern s32 *mapWallList;
+#include "field_mapwall.h"
 
 s32 MapWallGetCount(void) {
-    return *mapWallList;
+    return mapWallList->count;
 }

@@ -18,8 +18,8 @@ typedef struct {
 extern MarkStack001189D8 D_00164ED0;
 extern s32 D_0016CC90;
 
-/* func_00118848 for multi-texture models. */
-void func_001189D8(Node001189D8 *node) {
+/* DrawModelTree for multi-texture models. */
+void DrawModelTreeMulti(Node001189D8 *node) {
     if (D_00164ED0.top >= 0 && D_00164ED0.marks[D_00164ED0.top] == ++D_0016CC90) {
         D_00164ED0.callback(node, D_0016CC90 + 0x1000);
         while (D_00164ED0.marks[--D_00164ED0.top] == D_0016CC90) {
@@ -31,10 +31,10 @@ void func_001189D8(Node001189D8 *node) {
         (*(void (**)(void *))njCnkEasyMultiDrawModelSlot)(node->model);
     }
     if (node->child != NULL) {
-        func_001189D8(node->child);
+        DrawModelTreeMulti(node->child);
     }
     njPopMatrixEx();
     if (node->next != NULL) {
-        func_001189D8(node->next);
+        DrawModelTreeMulti(node->next);
     }
 }

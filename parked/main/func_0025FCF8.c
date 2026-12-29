@@ -5,7 +5,7 @@ typedef struct  {
     u64 data;
     u64 reg;
 } Tag;
-extern volatile s32 D_002E70C8;
+extern volatile s32 gsSwapBothFields;
 extern Tag D_00420180[];
 
 u64 func_0025FF88();
@@ -17,14 +17,14 @@ void func_0025FCF8(void) {
     Tag *p;
     s32 count;
     s32 temp_new;
-    if (D_002E70C8 == 0) {
+    if (gsSwapBothFields == 0) {
         return;
     }
     p = D_00420180;
     p->data = 0x1000000000000008;
     p->reg = 0xE;
     p++;
-    D_002E70C8--;
+    gsSwapBothFields--;
     p->reg = 0x3F;
     do {
     }
@@ -55,7 +55,7 @@ void func_0025FCF8(void) {
     p->data = 0x50AB400000000001;
     p->reg = 0x41343;
     p++;
-    ((s32 *) p)[0] = D_002E70C8 << 4;
+    ((s32 *) p)[0] = gsSwapBothFields << 4;
     ((s32 *) p)[1] = 0;
     ((s32 *) p)[2] = 0;
     ((s32 *) p)[3] = 0;
@@ -65,8 +65,8 @@ void func_0025FCF8(void) {
     ((s32 *) p)[2] = 0;
     ((s32 *) p)[3] = 0;
     p++;
-    ((s32 *) p)[0] = (D_002E70C8 + 0x264) << 4;
-    ((s32 *) p)[1] = (D_002E70C8 + 0x1A4) << 4;
+    ((s32 *) p)[0] = (gsSwapBothFields + 0x264) << 4;
+    ((s32 *) p)[1] = (gsSwapBothFields + 0x1A4) << 4;
     ((s32 *) p)[2] = 0;
     ((s32 *) p)[3] = 0;
     p++;

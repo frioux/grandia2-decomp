@@ -5,7 +5,7 @@ typedef struct {
     u16 unk32;
 } S22C058_arg0;
 
-void func_0022C058(S22C058_arg0 *arg0, s32 arg1, s32 arg2) {
+void ChrObjSetFlagsMiniGame(S22C058_arg0 *arg0, s32 arg1, s32 arg2) {
     if (arg2 != 0) {
         arg0->unk32 = (u16) ((arg0->unk32) | arg1);
         return;
@@ -18,7 +18,7 @@ typedef struct {
     u16 unk38;
 } S22C080_arg0;
 
-void func_0022C080(S22C080_arg0 *arg0, s32 arg1, s32 arg2) {
+void ChrObjSetFlags2MiniGame(S22C080_arg0 *arg0, s32 arg1, s32 arg2) {
     if (arg2 != 0) {
         arg0->unk38 = (u16) ((arg0->unk38) | arg1);
         return;

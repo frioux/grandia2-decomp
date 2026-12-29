@@ -1,36 +1,36 @@
 #include "common.h"
 
 extern void njMemCopy32(s32, s32 *, s32);
-extern s32 D_003E9A00;
-extern s32 D_003E9B28;
-extern s32 D_003E9BD4;
-extern s32 D_003E9C88;
-extern s32 D_003EA348;
-extern s32 D_003EA434;
-extern s32 D_003EA530;
-extern s32 D_003EA5F4;
-extern s32 D_003EA6C4;
-extern s32 D_003EA820;
-extern s32 D_003EA920;
-extern s32 D_003EA9E0;
-extern s32 D_003EAA40;
-extern s32 D_003EAA60;
+extern s32 slotTable100000;
+extern s32 slotTable100200;
+extern s32 slotTable100300;
+extern s32 slotTable100400;
+extern s32 slotTable101400;
+extern s32 slotTable101500;
+extern s32 slotTable101600;
+extern s32 slotTable101900;
+extern s32 slotTable101700;
+extern s32 slotTable102000;
+extern s32 slotTable103300;
+extern s32 slotTable102200;
+extern s32 slotTable104000;
+extern s32 slotTable103E00;
 
 void sysInitSlotTables(void) {
-    njMemCopy32(0x100000, &D_003E9A00, 0x10);
-    njMemCopy32(0x100200, &D_003E9B28, 8);
-    njMemCopy32(0x100300, &D_003E9BD4, 8);
-    njMemCopy32(0x100400, &D_003E9C88, 0x80);
-    njMemCopy32(0x101400, &D_003EA348, 8);
-    njMemCopy32(0x101500, &D_003EA434, 8);
-    njMemCopy32(0x101600, &D_003EA530, 8);
-    njMemCopy32(0x101700, &D_003EA6C4, 0x10);
-    njMemCopy32(0x101900, &D_003EA5F4, 8);
-    njMemCopy32(0x102000, &D_003EA820, 0x10);
-    njMemCopy32(0x103300, &D_003EA920, 0x58);
-    njMemCopy32(0x102200, &D_003EA9E0, 8);
-    njMemCopy32(0x103E00, &D_003EAA60, 0x10);
-    njMemCopy32(0x104000, &D_003EAA40, 0x10);
+    njMemCopy32(0x100000, &slotTable100000, 0x10);
+    njMemCopy32(0x100200, &slotTable100200, 8);
+    njMemCopy32(0x100300, &slotTable100300, 8);
+    njMemCopy32(0x100400, &slotTable100400, 0x80);
+    njMemCopy32(0x101400, &slotTable101400, 8);
+    njMemCopy32(0x101500, &slotTable101500, 8);
+    njMemCopy32(0x101600, &slotTable101600, 8);
+    njMemCopy32(0x101700, &slotTable101700, 0x10);
+    njMemCopy32(0x101900, &slotTable101900, 8);
+    njMemCopy32(0x102000, &slotTable102000, 0x10);
+    njMemCopy32(0x103300, &slotTable103300, 0x58);
+    njMemCopy32(0x102200, &slotTable102200, 8);
+    njMemCopy32(0x103E00, &slotTable103E00, 0x10);
+    njMemCopy32(0x104000, &slotTable104000, 0x10);
 }
 
 typedef s32 (*Entry)(s32 argument, void *context);

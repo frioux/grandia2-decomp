@@ -13,7 +13,7 @@ typedef struct {
     s32 unk8;
 } S22B178_arg1;
 
-void func_0022B178(S22B178_arg0 *arg0, S22B178_arg1 *arg1) {
+void ObjSetAngleMiniGame(S22B178_arg0 *arg0, S22B178_arg1 *arg1) {
     arg0->unk14 = (s32) arg1->unk0;
     arg0->unk18 = (s32) arg1->unk4;
     arg0->unk1C = (s32) arg1->unk8;
@@ -32,13 +32,13 @@ typedef struct {
     f32 unk8;
 } S22B198_arg1;
 
-void func_0022B198(S22B198_arg0 *arg0, S22B198_arg1 *arg1) {
+void ObjSetScaleMiniGame(S22B198_arg0 *arg0, S22B198_arg1 *arg1) {
     arg0->unk20 = (f32) arg1->unk0;
     arg0->unk24 = (f32) arg1->unk4;
     arg0->unk28 = (f32) arg1->unk8;
 }
 
-void func_0022B1B8(S22B198_arg0 *arg0, f32 fparg0, f32 fparg1, f32 fparg2) {
+void ObjSetScaleXYZMiniGame(S22B198_arg0 *arg0, f32 fparg0, f32 fparg1, f32 fparg2) {
     arg0->unk20 = fparg0;
     arg0->unk24 = fparg1;
     arg0->unk28 = fparg2;

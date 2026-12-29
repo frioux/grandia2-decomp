@@ -3,10 +3,10 @@
 
 extern void func_00178780();
 extern s32 func_00178B78();
-extern s32 func_00178F70();
+extern s32 TitleMenuUpdate();
 extern s32 func_001860A0();
 extern s32 D_00187A80;
-extern s32 D_00187C24;
+extern s32 gTitleResult;
 extern volatile s32 D_00187C2C;
 extern s32 D_0018BA78;
 
@@ -18,13 +18,13 @@ s32 func_00178668(s32 a, s32 b) {
     
     (*(s32 (**)(s32))njSetBorderColorSlot)(0);
 
-    D_00187C24 = a;
+    gTitleResult = a;
     D_0018BA78 = b;
     func_00178780();
     D_00187A80 = 0;
     do {
         D_00187C2C = 0;
-        done = func_00178F70();
+        done = TitleMenuUpdate();
         sdUpdate();
         if (D_00187C2C == 0 && D_00187C2C == 0) {
             do {
@@ -34,5 +34,5 @@ s32 func_00178668(s32 a, s32 b) {
         njWaitVSync();
     } while (done == 0);
     func_00178B78();
-    return D_00187C24;
+    return gTitleResult;
 }

@@ -13,13 +13,13 @@ typedef struct {
     f32 unk8;
 } S21E4F8_arg1;
 
-void func_0021E4F8(S21E4F8_arg0 *arg0, S21E4F8_arg1 *arg1) {
+void ChrObjScaleByPartTex(S21E4F8_arg0 *arg0, S21E4F8_arg1 *arg1) {
     arg0->unk24 = (f32) (arg0->unk24 * arg1->unk0);
     arg0->unk28 = (f32) (arg0->unk28 * arg1->unk4);
     arg0->unk2C = (f32) (arg0->unk2C * arg1->unk8);
 }
 
-void func_0021E530(S21E4F8_arg0 *arg0, f32 fparg0, f32 fparg1, f32 fparg2) {
+void ChrObjScaleByXYZPartTex(S21E4F8_arg0 *arg0, f32 fparg0, f32 fparg1, f32 fparg2) {
     arg0->unk24 = (f32) (arg0->unk24 * fparg0);
     arg0->unk28 = (f32) (arg0->unk28 * fparg1);
     arg0->unk2C = (f32) (arg0->unk2C * fparg2);
@@ -32,7 +32,7 @@ typedef struct {
     f32 unk40;
 } S21E558_arg0;
 
-void func_0021E558(S21E558_arg0 *arg0, s16 arg1, f32 fparg0) {
+void ChrObjSetMotionPartTex(S21E558_arg0 *arg0, s16 arg1, f32 fparg0) {
     arg0->unk38 = arg1;
     arg0->unk40 = fparg0;
 }

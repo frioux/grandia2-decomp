@@ -1,12 +1,14 @@
 #include "common.h"
+#include "field_light.h"
 
-void func_001E7968(void *arg0, f32 *arg1) {
-    *arg1 = *(f32 *)((u8 *)(arg0) + 0x10);
-    *arg1 = *(f32 *)((u8 *)(arg0) + 0x14);
-    *arg1 = *(f32 *)((u8 *)(arg0) + 0x18);
+/* Writes all three to the same place. */
+void LightGetDirectionXYZOccOp(FieldLight *light, f32 *out) {
+    *out = light->unk10[0];
+    *out = light->unk10[1];
+    *out = light->unk10[2];
 }
 
-void func_001E7988(void *arg0, f32 fparg0, f32 fparg1) {
-    *((f32 *) (((u8 *) arg0) + 0x3C)) = fparg0;
-    *((f32 *) (((u8 *) arg0) + 0x40)) = fparg1;
+void LightSetIntensityOccOp(FieldLight *light, f32 x, f32 y) {
+    light->unk3C[0] = x;
+    light->unk3C[1] = y;
 }

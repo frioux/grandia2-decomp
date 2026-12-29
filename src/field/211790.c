@@ -13,7 +13,7 @@ typedef struct {
 } Actor;
 
 extern Actor *PartyMemberGet(s32);
-extern void func_0020F620(void *, Vec *);
+extern void ObjGetPositionCam(void *, Vec *);
 
 /* Sets up one axis of a scripted move of the look-at point. */
 void CamScrMoveInterpStart(CamScrInterp *tween, s32 axis, CamScrInterpCmd *cmd, FieldCamera *camera) {
@@ -35,7 +35,7 @@ void CamScrMoveInterpStart(CamScrInterp *tween, s32 axis, CamScrInterpCmd *cmd, 
         tween->start = CamScrArgFloat(cmd->from);
     }
     if (cmd->to == CAM_SCR_PLAYER) {
-        func_0020F620(PartyMemberGet(0)->object, &other);
+        ObjGetPositionCam(PartyMemberGet(0)->object, &other);
         switch (axis) {
         case 0:
             tween->end = other.x;

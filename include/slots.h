@@ -500,8 +500,8 @@
 #define njDrawTriangle2DSlot 0x100648
 #define njDrawTriangle2D (*(void (**)(Shape *, s32, s32))njDrawTriangle2DSlot)
 #define njDrawTriangle3DSlot 0x10064C
-#define func_00258FA8Slot 0x100650
-#define func_00258FA8 (*(void (**)(f32))func_00258FA8Slot)
+#define thSetFadeAlphaSlot 0x100650
+#define thSetFadeAlpha (*(void (**)(f32))thSetFadeAlphaSlot)
 #define func_00258FB8Slot 0x100654
 #define func_00258FB8 (*(void (**)(void))func_00258FB8Slot)
 #define njExitSystemSlot 0x100658
@@ -580,7 +580,7 @@
 #define njInitTexture (*(void (**)(s32, s32))njInitTextureSlot)
 #define njInitTextureBufferSlot 0x100724
 #define njInitTextureBuffer (*(void (**)(void *, s32))njInitTextureBufferSlot)
-#define func_00259678Slot 0x100728
+#define thSetTexAutoGbixSlot 0x100728
 #define njInitVertexBufferSlot 0x10072C
 #define njInitVertexBuffer (*(void (**)(s32, s32, s32, s32, s32))njInitVertexBufferSlot)
 #define njInnerProductSlot 0x100730
@@ -784,8 +784,8 @@
 #define njSetEasyLightColorSlot 0x100990
 #define njSetEasyLightIntensitySlot 0x100994
 #define njSetEORCallBackFunctionSlot 0x100998
-#define func_0025CC48Slot 0x10099C
-#define func_0025CC48 (*(void (**)(s32))func_0025CC48Slot)
+#define thSetDrawFrameCallbackSlot 0x10099C
+#define thSetDrawFrameCallback (*(void (**)(s32))thSetDrawFrameCallbackSlot)
 #define func_0025CC88Slot 0x1009A0
 #define func_0025CC88 (*(s32 (**)(s32))func_0025CC88Slot)
 #define njSetFogColorSlot 0x1009A4
@@ -1118,11 +1118,11 @@
 #define func_0025EE78Slot 0x100E64
 #define func_0025EE80Slot 0x100E68
 #define func_0025EE88Slot 0x100E6C
-#define func_0025EE90Slot 0x100E70
+#define syCacheInvalidateDataSlot 0x100E70
 #define func_0025EE98Slot 0x100E74
 #define func_0025EEA0Slot 0x100E78
-#define func_0025EEA8Slot 0x100E7C
-#define func_0025EEB0Slot 0x100E80
+#define syCacheWriteBackRangeSlot 0x100E7C
+#define syCacheFlushRangeSlot 0x100E80
 #define func_0025EEF0Slot 0x100E84
 #define func_0025EEF8Slot 0x100E88
 #define func_0025EF00Slot 0x100E8C

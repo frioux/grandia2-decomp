@@ -14,7 +14,7 @@ extern FileSlot *D_002397C8;
 extern FileSlot *gMenuTexList;
 extern FileSlot *gMenuTextTexList;
 extern FileSlot *gMenuHeadingTexList;
-extern s32 D_00239890;
+extern s32 gFieldTexList;
 
 s32 FieldGetState(void);
 
@@ -49,6 +49,6 @@ void MenuFreeTextures(s32 mask) {
         FREE(D_002397C8)
     }
     if (FieldGetState() == 2) {
-        func_002590A8(D_00239890, 0x200);
+        func_002590A8(gFieldTexList, 0x200);
     }
 }

@@ -1,4 +1,3 @@
-/* Score 70: right length; registers, operands or order differ. */
 #include "common.h"
 
 typedef struct {
@@ -28,24 +27,29 @@ extern s32 ScriptVarCompare(s32 a, s32 b, s32 value, s32 op);
 
 /* raise the level of a member's skill */
 s32 MemberSkillLevelUp(s16 member, s16 slot) {
-    Set1C9F40 *set = &D_0023A380[member + 1];
-    Skill1C9F40 *skill = &D_0023A37C[set->slot[slot].skill];
+    Set1C9F40 *sets = D_0023A380;
+    Skill1C9F40 *skills = D_0023A37C;
     Pack1C9F40 *pack = gSaveData;
-    s32 level = set->slot[slot].level;
+    s32 level;
+
+    sets = &sets[member + 1];
+    skills = &skills[sets->slot[slot].skill];
+    level = sets->slot[slot].level;
     if (level >= 5) {
         return -1;
     }
-    ;
-    if (pack->points < skill->cost[level]) {
+    if (pack->points < skills->cost[level]) {
         return -1;
     }
-    if (ScriptVarCompare(1, 8, (u16)set->slot[slot].need, 4) != 0) {
+    if (ScriptVarCompare(1, 8, (u16)sets->slot[slot].need, 4) != 0) {
         return -1;
     }
-    pack->points -= skill->cost[set->slot[slot].level];
-    set->slot[slot].level++;
+    pack->points -= skills->cost[sets->slot[slot].level];
+    sets->slot[slot].level++;
     if (member == 3) {
-        D_0023A380[7].slot[slot].level++;
+        sets = D_0023A380;
+        sets += 7;
+        sets->slot[slot].level++;
     }
     return 1;
 }

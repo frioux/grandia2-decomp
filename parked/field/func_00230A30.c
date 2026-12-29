@@ -31,9 +31,9 @@ extern S23B970 D_0023B970[];
 extern f32 RandSpreadMiniGameDraw(f32);
 extern f32 func_00231540();
 extern void *func_0021A4C0(s32);
-extern void func_0022FA50(void *, f32 *);
-extern void func_0022FAC0(void *);
-extern void func_0022FAD0(void *);
+extern void LightSetPositionMiniGameDraw(void *, f32 *);
+extern void LightOnMiniGameDraw(void *);
+extern void LightOffMiniGameDraw(void *);
 
 void func_00230A30(void) {
     S23B970 *range;
@@ -103,11 +103,11 @@ void func_00230A30(void) {
         v[0] = 4500.0f;
         v[1] = slot->x + 130.0f;
         v[2] = 1000.0f - (i * 350.0f);
-        func_0022FA50(p, v);
+        LightSetPositionMiniGameDraw(p, v);
         if (slot->flags & 1) {
-            func_0022FAC0(p);
+            LightOnMiniGameDraw(p);
         } else {
-            func_0022FAD0(p);
+            LightOffMiniGameDraw(p);
         }
     }
 }

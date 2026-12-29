@@ -35,9 +35,9 @@ typedef struct _sif_serve_data {
 } sceSifServeData;
 extern sceSifRpcCtrl _sceSifRpcData;
 extern volatile s32 _sceSifRpcInitDone;
-extern u8 D_114A040[];
-extern u8 D_114A840[];
-extern u8 D_114B040[];
+extern u8 _sceSifRpcPktTable[];
+extern u8 _sceSifRpcRdataTable[];
+extern u8 _sceSifRpcClientTable[];
 
 void _request_end(void *);
 void _request_bind(void *, s32);
@@ -70,14 +70,14 @@ void sceSifInitRpc(s32 mode) {
     __asm__ volatile("ei");
     sceSifInitCmd();
     disable();
-    table = D_114A040;
+    table = _sceSifRpcPktTable;
     _sceSifRpcData.pkt_table = (void *) (((u32) table) | 0x20000000);
     _sceSifRpcData.pkt_table_len = 0x20;
     _sceSifRpcData.unused1 = 0;
     _sceSifRpcData.unused2 = 0;
-    _sceSifRpcData.rdata_table = (void *) (((u32) D_114A840) | 0x20000000);
+    _sceSifRpcData.rdata_table = (void *) (((u32) _sceSifRpcRdataTable) | 0x20000000);
     _sceSifRpcData.rdata_table_len = 0x20;
-    _sceSifRpcData.client_table = (void *) (((u32) D_114B040) | 0x20000000);
+    _sceSifRpcData.client_table = (void *) (((u32) _sceSifRpcClientTable) | 0x20000000);
     _sceSifRpcData.client_table_len = 0x20;
     _sceSifRpcData.rdata_table_idx = 0;
     _sceSifRpcData.pid = 1;

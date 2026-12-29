@@ -13,7 +13,7 @@ typedef struct {
     s32 unk8;
 } S2158C8_arg1;
 
-void func_002158C8(S2158C8_arg0 *arg0, S2158C8_arg1 *arg1) {
+void ObjSetAngleDraw(S2158C8_arg0 *arg0, S2158C8_arg1 *arg1) {
     arg0->unk14 = (s32) arg1->unk0;
     arg0->unk18 = (s32) arg1->unk4;
     arg0->unk1C = (s32) arg1->unk8;
@@ -32,13 +32,13 @@ typedef struct {
     f32 unk8;
 } S2158E8_arg1;
 
-void func_002158E8(S2158E8_arg0 *arg0, S2158E8_arg1 *arg1) {
+void ObjSetScaleDraw(S2158E8_arg0 *arg0, S2158E8_arg1 *arg1) {
     arg0->unk20 = (f32) arg1->unk0;
     arg0->unk24 = (f32) arg1->unk4;
     arg0->unk28 = (f32) arg1->unk8;
 }
 
-void func_00215908(S2158E8_arg0 *arg0, f32 fparg0, f32 fparg1, f32 fparg2) {
+void ObjSetScaleXYZDraw(S2158E8_arg0 *arg0, f32 fparg0, f32 fparg1, f32 fparg2) {
     arg0->unk20 = fparg0;
     arg0->unk24 = fparg1;
     arg0->unk28 = fparg2;

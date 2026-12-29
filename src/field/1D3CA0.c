@@ -17,15 +17,31 @@ void ChrTenantAlloc(s32 arg0) {
     }
 }
 
+typedef struct {
+    s32 count;
+} ListHeader;
+
 extern struct { u8 *base; u8 *next; } vuMtxPool;
 extern u8 D_0023A1A8[];
-extern s32 *D_00246D90;
+extern ListHeader *D_00246D90;
+extern ListHeader *fldModelTable;
 extern s32 MdlPoolSelect(void *p);
-extern s32 func_00209718(void);
+extern s32 MdlPoolReset(void);
+extern void func_0020D460(void);
+extern void func_00209678(void);
 
 void func_001D3CF8(void) {
     MdlPoolSelect(D_0023A1A8);
-    func_00209718();
+    MdlPoolReset();
     vuMtxPool.next = vuMtxPool.base;
-    *D_00246D90 = 0;
+    D_00246D90->count = 0;
+}
+
+void FrameListsReset(void) {
+    MdlPoolSelect(D_0023A1A8);
+    func_0020D460();
+    func_00209678();
+    fldModelTable->count = 0;
+    vuMtxPool.next = vuMtxPool.base;
+    D_00246D90->count = 0;
 }

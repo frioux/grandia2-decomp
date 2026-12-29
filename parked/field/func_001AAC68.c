@@ -21,7 +21,7 @@ extern u32 gMenuRedrawFlags;
 extern f32 D_0023796C;
 extern u16 gMenuPage;
 extern s8 gDebugEnabled;
-extern s32 D_00239890;
+extern s32 gFieldTexList;
 extern u8 gFieldMenuOpen;
 extern s8 D_00246810;
 
@@ -63,7 +63,7 @@ s32 MenuWindowsSetup(void);
 void MenuWindowSlide(s32 a, s32 b, s32 c);
 s32 MenuWheelUpdate(void);
 void MenuApplyPartyChanges(s32 a);
-void func_001F7510(void);
+void FldMoveCmdGlobalUpdate(void);
 void func_00204B60(s32 a);
 void func_00221FF0(void);
 s32 FogIsOn(void);
@@ -79,7 +79,7 @@ void MenuUpdate(void) {
     (*((void (**)(s32)) njTextureFilterModeSlot))(0);
     njColorBlendingMode(0, 8);
     njColorBlendingMode(1, 6);
-    func_001F7510();
+    FldMoveCmdGlobalUpdate();
     func_00221FF0();
     FadeGet(&time, &fade);
     if (FogIsOn() != 0) {
@@ -100,7 +100,7 @@ void MenuUpdate(void) {
         if (open == 3) {
         if (fade == 1.0f) {
             if (MenuCloseStep() != 0) {
-                func_002590A8(D_00239890, 0x200);
+                func_002590A8(gFieldTexList, 0x200);
                 func_001A3E50(0);
                 gFieldMenuOpen = 0;
                 gMenuPage = 0xFFFF;

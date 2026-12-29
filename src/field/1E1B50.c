@@ -1,26 +1,12 @@
 #include "common.h"
+#include "field_evtarea.h"
 
-typedef struct {
-    u16 pad0;
-    s16 id;
-    u8 pad4[0x6c];
-} Entry98;
-
-typedef struct {
-    s32 count;
-    Entry98 *entries;
-} EntryTable;
-
-extern EntryTable *evtAreas;
-
-/* the entry at an index, and the one with an id */
-
-Entry98 *EvtAreaFindById(s32 id) {
+EvtArea *EvtAreaFindById(s32 id) {
     s32 i;
 
     for (i = 0; i < evtAreas->count; i++) {
-        if (evtAreas->entries[i].id == id) {
-            return &evtAreas->entries[i];
+        if (evtAreas->areas[i].id == id) {
+            return &evtAreas->areas[i];
         }
     }
     return NULL;

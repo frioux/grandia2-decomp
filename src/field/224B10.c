@@ -1,7 +1,7 @@
 #include "common.h"
 
-extern u16 D_0023B1F8;
-extern u16 D_0023B1FA;
+extern u16 gFldLensFlareMask;
+extern u16 gFldLensFlareOn;
 extern f32 D_0023B200;
 extern f32 D_0023B204;
 extern f32 D_0023B208;
@@ -16,8 +16,8 @@ typedef struct {
 void FldLensFlareGet(u16 *arg0, u16 *arg1, void *arg2, S224B10_arg3 *arg3) {
     f32 temp_f_0;
     f32 temp_f_2;
-    *arg0 = D_0023B1F8;
-    *arg1 = D_0023B1FA;
+    *arg0 = gFldLensFlareMask;
+    *arg1 = gFldLensFlareOn;
     *((f32 *) (((u8 *) arg2) + 0)) = (f32) D_0023B200;
     temp_f_0 = D_0023B204;
     temp_f_2 = D_0023B208;

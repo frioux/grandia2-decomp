@@ -33,7 +33,7 @@ typedef struct {
 
 extern S20EA40File *D_00248F68;
 extern s32 *gFieldWorkBuffer;
-extern s32 D_0023A1F0;
+extern s32 gFldTreasurePool;
 extern S20EA40Ids *D_0023AD1C;
 extern s32 D_0023AD20;
 extern u32 *D_0023AD4C;
@@ -55,7 +55,7 @@ void func_0020EA40(void) {
     pos = 0;
     n = 0;
     FileChunkParse();
-    MdlPoolSelect(&D_0023A1F0);
+    MdlPoolSelect(&gFldTreasurePool);
     for (i = 0; i < D_00248F68->count; i++) {
         if (D_00248F68->chunks[pos].tag == 0x594D4D44) {
             pos++;

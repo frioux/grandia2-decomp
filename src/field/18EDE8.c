@@ -41,7 +41,7 @@ extern Move D_00236C78;
 extern char D_0023F390[];
 extern Character *ChrTenantFindById(s32);
 extern s32 FldObjMoveTo(Character *, f32 *, s32, f32);
-extern s32 func_001F78D0(Object *, f32 *, s32, f32);
+extern s32 FldObjMoveToDirect(Object *, f32 *, s32, f32);
 extern s32 FieldGetState(void);
 extern Object *PartyGetMemberById(s32);
 
@@ -207,7 +207,7 @@ void DebugCharacterMovePage(void) {
                             object->model->position[1] = pos[1];
                             object->model->position[2] = pos[2];
                         } else {
-                            func_001F78D0(object, pos, 0, frames);
+                            FldObjMoveToDirect(object, pos, 0, frames);
                         }
                     }
                 }

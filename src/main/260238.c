@@ -15,7 +15,7 @@ typedef struct {
 extern volatile s32 gsVblankCount, gsVblankSinceSwap, gsDisplayField;
 extern s32 gsSwapThreadId;
 extern s32 gsFrameCount;
-extern volatile s32 D_002E70C8;
+extern volatile s32 gsSwapBothFields;
 extern u8 gsSwapThreadStack[];
 extern u8 threadGp[];
 extern void gsInitDisplay(void), gsSwapThread(void);
@@ -37,7 +37,7 @@ void gsSwapThreadInit(void) {
     gsVblankSinceSwap = 0;
     gsDisplayField = 0;
     gsFrameCount = 0;
-    D_002E70C8 = 0;
+    gsSwapBothFields = 0;
     gsInitDisplay();
     p.entry = gsSwapThread;
     p.stack = gsSwapThreadStack;

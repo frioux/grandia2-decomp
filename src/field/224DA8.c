@@ -6,7 +6,7 @@ typedef struct  {
     f32 x;
     f32 z;
 } S23B210;
-extern u16 D_0023B1FA;
+extern u16 gFldLensFlareOn;
 extern S23B210 D_0023B210;
 extern f32 D_0023B208;
 extern f32 D_0023B20C;
@@ -16,7 +16,7 @@ void FldLensFlareSetOffset(S23B210 *in) {
     f32 z;
     f32 length;
     f32 angle;
-    if (D_0023B1FA & 1) {
+    if (gFldLensFlareOn & 1) {
         x = in->x;
         z = -in->z;
         D_0023B210.x = x;

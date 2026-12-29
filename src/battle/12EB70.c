@@ -16,7 +16,7 @@ extern s32 btlPhase;
 extern void func_0012D250(Unk12EB70 *);
 extern void func_0012D820(Unk12EB70 *);
 extern void func_0012DDF0(Unk12EB70 *);
-extern void func_0012E2A0(Unk12EB70 *);
+extern void PhaseAnimStep(Unk12EB70 *);
 extern void func_0012E4C8(Unk12EB70 *);
 
 void func_0012EB70(Unk12EB70 *p) {
@@ -31,6 +31,6 @@ void func_0012EB70(Unk12EB70 *p) {
         }
     }
     func_0012DDF0(p);
-    func_0012E2A0(p);
+    PhaseAnimStep(p);
     func_0012E4C8(p);
 }

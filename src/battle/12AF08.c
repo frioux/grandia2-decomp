@@ -6,7 +6,7 @@ typedef struct  {
 } Unk1020BC;
 extern s32 D_00165D48;
 
-Unk1020BC *func_0012AF08(s32 id) {
+Unk1020BC *EffectTableFind(s32 id) {
     s32 n = **(s32 **)0x1020C0;
     Unk1020BC *p = **(Unk1020BC ***)0x1020BC;
 

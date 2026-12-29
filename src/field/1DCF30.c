@@ -1,4 +1,5 @@
 #include "common.h"
+#include "field_evtarea.h"
 #include "slots.h"
 
 typedef struct Vec4 {
@@ -103,4 +104,94 @@ void MapPolyAddBox(Box *o) {
     MapPolyAddTriangle(o, 6, 7, 4);
     MapPolyAddTriangle(o, 5, 4, 7);
     njPopMatrixEx();
+}
+
+typedef struct EvtAreaList {
+    s32 count;
+    EvtArea *items[1];
+} EvtAreaList;
+
+extern EvtAreaList *D_00238EF0;
+
+/* Lists the areas of target 2 whose sphere reaches `pos`. */
+void EvtAreaGatherNear(f32 *pos, f32 r) {
+    Vec4 at, ofs;
+    f32 x, y, z, dx, dy, dz, d, radius;
+    f32 scale;
+    s32 i;
+    s32 k;
+    s32 n;
+
+    n = EvtAreaGetCount();
+    (*(void (**)(void))njPushMatrixExSlot)();
+    for (i = 0; i < n; i++) {
+        EvtArea *a = EvtAreaGet(i);
+
+        if (a->target == 2 && (a->flags & 1)) {
+            x = a->pos[0];
+            y = a->pos[1];
+            z = a->pos[2];
+            /* matching quirk: both arms are the same; the test of n keeps it
+               in its register */
+            if (a->link != 0) {
+                if (pos || n) {
+                    x += a->link->pos[0];
+                    y += a->link->pos[1];
+                    z += a->link->pos[2];
+                } else {
+                    x += a->link->pos[0];
+                    y += a->link->pos[1];
+                    z += a->link->pos[2];
+                }
+            }
+            if (a->flags & 4) {
+                at.x = x;
+                at.y = y;
+                at.z = z;
+                {
+                    f32 *from;
+
+                    ofs.x = (from = a->ofs)[0];
+                    ofs.y = a->ofs[1];
+                    ofs.z = a->ofs[2];
+                }
+                ofs.w = 1.0f;
+                njUnitMatrix(0);
+                MtxSetTranslationVec(&at.x);
+                MtxRotateXYZ(a->rot[0], a->rot[1], a->rot[2]);
+                MtxTransformFull(&ofs, &ofs);
+                x = ofs.x;
+                y = ofs.y;
+                z = ofs.z;
+            }
+            dx = pos[0] - x;
+            dy = pos[1] - y;
+            dz = pos[2] - z;
+            d = sqrtf(dx * dx + dy * dy + dz * dz);
+            radius = a->radius;
+            if (a->flags & 8) {
+                f32 *p = a->scale;
+
+                scale = 0.0f;
+                for (k = 0; k < 3; k++) {
+                    f32 v = *p++;
+
+                    if (scale < v) {
+                        scale = v;
+                    }
+                }
+                radius *= scale;
+            }
+            if (d < r + radius) {
+                EvtAreaList *l = D_00238EF0;
+                s32 c = l->count;
+
+                k = c;
+                l->count = k + 1;
+                l->items[k] = a;
+            }
+        }
+    }
+    njPopMatrixEx();
+    NO_TAIL_CALL();
 }

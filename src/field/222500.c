@@ -7,9 +7,9 @@ typedef struct {
     s32 color;
 } Fade;
 
-extern Fade D_0023B270;
+extern Fade gScreenFade;
 
 void FadeSet(s32 color, f32 rate) {
-    D_0023B270.color = color;
-    D_0023B270.rate = rate;
+    gScreenFade.color = color;
+    gScreenFade.rate = rate;
 }

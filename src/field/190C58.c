@@ -67,7 +67,7 @@ typedef struct {
 extern s32 D_00236CA8;
 extern s32 D_00236CB0;
 extern s32 D_00236CB4;
-extern Icon *func_001F3BD0(s16);
+extern Icon *FldTreasureGet(s16);
 
 void DebugIconPage(void) {
     Icon *icon;
@@ -88,7 +88,7 @@ void DebugIconPage(void) {
     njPrint(0xA0002, STR_0023FB00);
     njPrintC((D_00236CB0 + 5) | 0x10000, STR_0023FB08);
     njPrint(0xA0003, STR_0023FB10, D_00236CB4);
-    icon = func_001F3BD0(D_00236CB4);
+    icon = FldTreasureGet(D_00236CB4);
     if (icon == 0) {
         D_00236CB4 -= 1;
     } else {

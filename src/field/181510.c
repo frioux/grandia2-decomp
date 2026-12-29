@@ -81,7 +81,7 @@ extern u32 D_00236AB4;
 extern s32 D_00239420;
 extern s8 D_00239806;
 extern s8 D_0023980E;
-extern s32 D_00239890;
+extern s32 gFieldTexList;
 extern u8 camField[];
 extern DebugDisplay D_00239E28;
 extern s32 D_002459E0;
@@ -254,7 +254,7 @@ void DebugDisplayModePage(void) {
                 screen.f[4] = D_00236828[i].screen.f[4];
                 njSetScreen(&screen);
                 (*(void (**)(s32, s32))njInitTextureBufferSlot)(D_00239420, 0x30000);
-                njInitTexture(D_00239890, 0x200);
+                njInitTexture(gFieldTexList, 0x200);
                 njInitPrint(0, 0, 0);
                 (*(void (**)(char *))gdFsChangeDirSlot)(STR_0023D500);
                 for (i = 0; i < 10; i++) {

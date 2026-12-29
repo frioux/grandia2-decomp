@@ -21,7 +21,7 @@ typedef struct {
 } S205FC0Save;
 extern S23A390 *D_0023A390;
 extern u8 *D_0023A38C;
-extern s32 D_002395B8;
+extern s32 gSaveFileBuffer;
 extern s32 SaveNameDiffers(u8 *);
 extern void SaveRowTextDraw(s32, s32);
 
@@ -53,5 +53,5 @@ void SaveSlotRead(void *unused, s32 slot) {
             SaveRowTextDraw(slot + 0x2000, 0);
             break;
     }
-    (*((void (**)(s32, s32, s32)) memsetSlot))(D_002395B8, 0, 0x2400);
+    (*((void (**)(s32, s32, s32)) memsetSlot))(gSaveFileBuffer, 0, 0x2400);
 }

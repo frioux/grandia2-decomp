@@ -5,7 +5,7 @@ typedef struct {
     u8 entries[20][0x4C];
 } S23B140;
 
-extern S23B140 *D_0023B140;
+extern S23B140 *gPartTexTable;
 extern void PartTexInit(S23B140 *);
 
 void *PartTexAlloc(u32 memory) {
@@ -14,7 +14,7 @@ void *PartTexAlloc(u32 memory) {
 
     p = (p & 0x1F) ? (p & ~0x1F) + 0x20 : p;
     t = (S23B140 *) p;
-    D_0023B140 = t;
+    gPartTexTable = t;
     p += sizeof(S23B140);
     t->count = 20;
     PartTexInit(t);

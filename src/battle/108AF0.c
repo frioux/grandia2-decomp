@@ -50,7 +50,7 @@ extern void func_001215C0(void);
 extern void func_00124B08(void);
 extern void func_00125068(void);
 extern void func_0011A088(void);
-extern void func_0012F148(void);
+extern void FxTraceColoursInit(void);
 extern void func_0015DF58(void);
 extern void func_001392C0(void);
 extern void func_0011F670(void);
@@ -63,7 +63,7 @@ extern void func_00117828(void);
 extern void func_00118230(void);
 extern void TutorialLoad(void);
 extern void func_00131708(void);
-extern void func_0012D040(void);
+extern void UnitEffectsReset(void);
 extern void func_00147D20(void);
 
 void func_00108AF0(void) {
@@ -165,7 +165,7 @@ void func_00108AF0(void) {
     if (D_00161884 < 0) {
         return;
     }
-    func_0012F148();
+    FxTraceColoursInit();
     func_0015DF58();
     func_001392C0();
     func_0011F670();
@@ -184,7 +184,7 @@ void func_00108AF0(void) {
         return;
     }
     func_00131708();
-    func_0012D040();
+    UnitEffectsReset();
     func_00147D20();
     D_00161888 = 0;
     D_0016188C = 0;

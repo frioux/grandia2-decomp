@@ -11,7 +11,7 @@ typedef struct {
 
 extern Unk16F098 D_0016F098[];
 
-void func_0012E2A0(Unk12E2A0 *p) {
+void PhaseAnimStep(Unk12E2A0 *p) {
     Unk16F098 *s = &D_0016F098[p->id];
     s32 step = s->step;
 

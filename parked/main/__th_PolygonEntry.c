@@ -19,7 +19,7 @@ s32 thScrollMapVertices(void *, s32 *, void *);
 s32 scePrintf();
 extern s32 njBlendSrcMode;
 extern s32 njBlendDstMode;
-extern s32 D_002E750C;
+extern s32 thPolygonSortEnabled;
 extern s32 thPolygonEntrySeq;
 extern s32 njTexClamp;
 extern s32 thPolygonEntries;
@@ -175,7 +175,7 @@ void __th_PolygonEntry(void *arg0, s32 arg1, void *arg2, s32 arg3) {
             var_v0 = temp_fp | 0x1C00;
             goto block_10;
     }
-    if (D_002E750C == 0) {
+    if (thPolygonSortEnabled == 0) {
         var_a1 = &thPolygonEntrySeq;
         *((s32 *) (((s8 *) ((&thPolygonEntries) + (thPolygonEntryCount << 5))) + 0x18)) = (s32) thPolygonEntrySeq;
         thPolygonEntrySeq += 1;

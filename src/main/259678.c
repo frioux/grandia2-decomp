@@ -2,7 +2,7 @@
 
 extern s32 thTexAutoGbix;
 
-void func_00259678(s32 value) {
+void thSetTexAutoGbix(s32 value) {
     thTexAutoGbix = value;
 }
 

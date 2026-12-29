@@ -32,7 +32,7 @@ void FadeSet(u32, f32);
 void FadeGet(Color *, f32 *);
 
 /* One frame of changing the light's colour or strength over some frames. */
-void func_001F6B40(Task *o) {
+void FldMoveCmdUpdateGlobal1(Task *o) {
     Fade *d = &o->fade;
     Color cur;
     f32 level;

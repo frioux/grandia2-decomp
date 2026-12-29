@@ -1,32 +1,8 @@
 #include "common.h"
+#include "field_occ.h"
 
 typedef f32 Vec4[4] __attribute__((aligned(16)));
 
-typedef struct OccEntry {
-    s16 timer;
-    s16 state;
-    u8 pad4[0x12];
-    u16 flags;
-    u8 pad18[8];
-} OccEntry;
-
-typedef struct OccMove {
-    s16 target;
-    s16 ease;
-    s16 id;
-    s16 part;
-    s16 last;
-    s16 time;
-    f32 to[3];
-    s16 interval;
-    u8 pad1A[2];
-    f32 accel;
-    s16 sound;
-    u8 pad22[2];
-    f32 from[3];
-    f32 delta[3];
-    s16 count;
-} OccMove;
 
 typedef struct MovePos {
     u8 pad0[8];
@@ -56,7 +32,7 @@ void *FldPointLightGet(s32);
 void LightGetPositionOccOp(void *, f32 *);
 void LightSetPositionOccOp(void *, f32 *);
 MoveFlare *FldBgFindById(s16);
-MoveArea *func_001F3BD0(s16);
+MoveArea *FldTreasureGet(s16);
 void FldLensFlareSetOn(s32);
 void FldLensFlareGet(s16 *, s16 *, f32 *, f32 *);
 void FldLensFlareSet(f32 *);
@@ -70,8 +46,8 @@ typedef union VecU {
     s16 h[6];
 } VecU;
 
-void func_001E8A68(OccEntry *o) {
-    OccMove *s = (OccMove *)((u8 *)(o) + 0x20);
+void OccMoveBackward(OccEntry *o) {
+    OccMove *s = (OccMove *)o->params.raw;
     Vec4 v;
     Vec4 eye1;
     Vec4 at1;
@@ -113,8 +89,8 @@ void func_001E8A68(OccEntry *o) {
                     if (p != 0) {
                         ChrObjGetPositionOccOp(p, v);
                         for (k = 0; k < 3; k++) {
-                            if (((OccMove *)((u8 *)(o) + 0x20))->delta[k] != 0.0f) {
-                                v[k] -= ((OccMove *)((u8 *)(o) + 0x20))->delta[k];
+                            if (((OccMove *)o->params.raw)->delta[k] != 0.0f) {
+                                v[k] -= ((OccMove *)o->params.raw)->delta[k];
                             }
                         }
                         ChrObjSetPositionOccOp(p, v);
@@ -126,8 +102,8 @@ void func_001E8A68(OccEntry *o) {
                     if (m != 0) {
                         ObjGetPositionOccOp(m, v);
                         for (k = 0; k < 3; k++) {
-                            if (((OccMove *)((u8 *)(o) + 0x20))->delta[k] != 0.0f) {
-                                v[k] -= ((OccMove *)((u8 *)(o) + 0x20))->delta[k];
+                            if (((OccMove *)o->params.raw)->delta[k] != 0.0f) {
+                                v[k] -= ((OccMove *)o->params.raw)->delta[k];
                             }
                         }
                         ObjMoveToOccOp(m, v);
@@ -141,8 +117,8 @@ void func_001E8A68(OccEntry *o) {
                 if (m != 0) {
                     EvtAreaGetPosOccOp(m, v);
                     for (k = 0; k < 3; k++) {
-                        if (((OccMove *)((u8 *)(o) + 0x20))->delta[k] != 0.0f) {
-                            v[k] -= ((OccMove *)((u8 *)(o) + 0x20))->delta[k];
+                        if (((OccMove *)o->params.raw)->delta[k] != 0.0f) {
+                            v[k] -= ((OccMove *)o->params.raw)->delta[k];
                         }
                     }
                     EvtAreaSetPosOccOp(m, v);
@@ -155,8 +131,8 @@ void func_001E8A68(OccEntry *o) {
                 if (m != 0) {
                     LightGetPositionOccOp(m, v);
                     for (k = 0; k < 3; k++) {
-                        if (((OccMove *)((u8 *)(o) + 0x20))->delta[k] != 0.0f) {
-                            v[k] -= ((OccMove *)((u8 *)(o) + 0x20))->delta[k];
+                        if (((OccMove *)o->params.raw)->delta[k] != 0.0f) {
+                            v[k] -= ((OccMove *)o->params.raw)->delta[k];
                         }
                     }
                     LightSetPositionOccOp(m, v);
@@ -166,12 +142,12 @@ void func_001E8A68(OccEntry *o) {
         case 4:
             f = FldBgFindById(s->id);
             for (k = 0; k < 2; k++) {
-                f->pos[k] -= ((OccMove *)((u8 *)(o) + 0x20))->delta[k];
+                f->pos[k] -= ((OccMove *)o->params.raw)->delta[k];
             }
             break;
         case 5:
             for (i = 0; i <= s->last; i++) {
-                MoveArea *area = func_001F3BD0(s->id + i);
+                MoveArea *area = FldTreasureGet(s->id + i);
                 if (area != 0) {
                     a = area->model;
                     a->pos[0] -= s->delta[0];
@@ -209,7 +185,7 @@ void func_001E8A68(OccEntry *o) {
     case 3:
     case 4:
         OccInterpVec(o, v);
-        switch (((OccMove *)((u8 *)(o) + 0x20))->target) {
+        switch (((OccMove *)o->params.raw)->target) {
         case 0:
         {
             void *h = FldObjGet(s->id);
@@ -235,7 +211,7 @@ void func_001E8A68(OccEntry *o) {
             break;
         case 5:
         {
-            MoveArea *ar = func_001F3BD0(s->id);
+            MoveArea *ar = FldTreasureGet(s->id);
             ar->model->pos[0] = v[0];
             ar->model->pos[1] = v[1];
             ar->model->pos[2] = v[2];

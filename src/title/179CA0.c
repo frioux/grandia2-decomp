@@ -12,17 +12,17 @@ typedef struct {
 
 extern Unk00187B08 titleFade;
 
-void func_00179CA0(s32 a, f32 b) {
+void FadeSet(s32 a, f32 b) {
     titleFade.unkC = a;
     titleFade.unk4 = b;
 }
 
-void func_00179CB8(s32 *a, f32 *b) {
+void FadeGet(s32 *a, f32 *b) {
     *a = titleFade.unkC;
     *b = titleFade.unk4;
 }
 
-void func_00179CD8(s32 mode) {
+void FadeBegin(s32 mode) {
     switch (mode) {
     case 0:
         titleFade.unk0 = 1;
@@ -54,7 +54,7 @@ typedef struct {
 extern u8 *D_0018BA7C;
 
 
-void func_00179D40(FadeParam *p) {
+void FadeDraw(FadeParam *p) {
     f32 f;
     s32 a;
     Vertex *v;

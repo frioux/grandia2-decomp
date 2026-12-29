@@ -26,12 +26,12 @@ typedef struct Task {
 } Task;
 
 f32 InvSqrt(f32);
-Light *CamGet(void);
+Light *func_00212DB8(void);
 
 #define SINE(x) (*sine)(x)
 
 /* One frame of moving the light towards a place, or of pulsing its colour. */
-void func_001F70A0(Task *o) {
+void FldMoveCmdUpdateGlobal3(Task *o) {
     f32 x, y, z;
 
     Pulse *p;
@@ -39,7 +39,7 @@ void func_001F70A0(Task *o) {
 
     switch (kind) {
     case 1: {
-        Light *l = CamGet();
+        Light *l = func_00212DB8();
         f32 len2, inv, speed, k;
 
         p = &o->pulse;
@@ -72,7 +72,7 @@ void func_001F70A0(Task *o) {
         f32 a;
 
         p = &o->pulse;
-        l = CamGet();
+        l = func_00212DB8();
 
         if (o->state == 0) {
             o->state++;

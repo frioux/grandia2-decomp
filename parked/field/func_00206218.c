@@ -16,7 +16,7 @@ typedef struct  {
 } S206218Request;
 extern u8 *D_0023A38C;
 extern s32 D_0023A3AC;
-extern s32 D_002395B8;
+extern s32 gSaveFileBuffer;
 extern u8 *D_002395BC;
 extern s32 D_002395C0;
 extern s32 gMcOperation;
@@ -26,7 +26,7 @@ extern void SaveFileName(u8, char *);
 extern s32 MenuPickRandomMember(void);
 extern void func_00204EA8(u8 *);
 extern void FontCodeFromChar(u16 *, u16 *);
-extern s32 func_002043E0(s32, char *, char *, s32);
+extern s32 McSaveStartDated(s32, char *, char *, s32);
 
 s32 func_00206218(s32 port, s32 file) {
     S206218Request request;
@@ -94,9 +94,9 @@ s32 func_00206218(s32 port, s32 file) {
     request.unk4E = 0x0;
     request.unk54 = 0;
     if ((*((s32 (**)(s32, s32, s32, s32)) func_002529D8_2Slot))(1, 0, 0xE84, 1) != (-0x100)) {
-        result = (*((s32 (**)(s32, void *)) OccLoad_2Slot))(D_002395B8, &request);
+        result = (*((s32 (**)(s32, void *)) OccLoad_2Slot))(gSaveFileBuffer, &request);
         if (result >= 0) {
-            result = func_002043E0(port, name2, (char *) D_002395B8, result);
+            result = McSaveStartDated(port, name2, (char *) gSaveFileBuffer, result);
             do {
                 if (result == 0) {
                     gMcOperation = 2;

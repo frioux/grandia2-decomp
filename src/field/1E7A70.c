@@ -1,12 +1,5 @@
 #include "common.h"
-
-typedef struct OccEntry {
-    s16 timer;
-    s16 state;
-    u8 pad4[0x12];
-    u16 flags;
-    u8 pad18[8];
-} OccEntry;
+#include "field_occ.h"
 
 typedef struct OccMsg {
     u16 msg;
@@ -31,8 +24,8 @@ void MsgRequest(u16, s32);
 MsgChr *PartyMemberGet(s32);
 f32 FldCalcYaw(f32 *, f32 *);
 
-void func_001E7A70(OccEntry *o) {
-    OccMsg *s = (OccMsg *)((u8 *)(o) + 0x20);
+void OccScriptForward(OccEntry *o) {
+    OccMsg *s = (OccMsg *)o->params.raw;
     MsgChr *e;
     s32 unused[4];
 

@@ -29,7 +29,7 @@ extern Grid *D_00238ED8;
 void func_001DC430(Figure *, f32 *, f32);
 
 /* Tries a sphere against the figures filed around its place. */
-s32 func_001DC7C0(f32 *pos, f32 r) {
+s32 MapCollCellAt(f32 *pos, f32 r) {
     f32 x = pos[0];
     f32 y = pos[1];
     f32 z = pos[2];

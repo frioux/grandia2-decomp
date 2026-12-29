@@ -1,7 +1,7 @@
 #include "common.h"
 
 extern s32 MdlPoolSelect(s32 *);
-extern s32 func_00209718();
+extern s32 MdlPoolReset();
 typedef struct {
     s32 count;
     void *items[1];
@@ -9,20 +9,20 @@ typedef struct {
 
 extern ItemList *fldModelTable;
 extern void FldObjSetupNodes(void *);
-extern s32 D_00239ED8;
+extern s32 gFldModelPool;
 extern s32 D_00248B58;
 extern s32 func_00209678();
 extern s32 FldObjFreeTextures();
 
 void FldObjReset(void) {
-    MdlPoolSelect(&D_00239ED8);
-    func_00209718();
+    MdlPoolSelect(&gFldModelPool);
+    MdlPoolReset();
     D_00248B58 = 0;
     fldModelTable->count = 0;
 }
 
 void FldObjFree(void) {
-    MdlPoolSelect(&D_00239ED8);
+    MdlPoolSelect(&gFldModelPool);
     FldObjFreeTextures();
     func_00209678();
     D_00248B58 = 0;

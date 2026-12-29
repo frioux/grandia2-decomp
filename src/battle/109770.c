@@ -35,7 +35,7 @@ void func_00109770(void) {
         memFree(D_00161878);
     }
     njSetVSyncFunction(0);
-    func_0025CC48(0);
+    thSetDrawFrameCallback(0);
     NO_TAIL_CALL();
 }
 

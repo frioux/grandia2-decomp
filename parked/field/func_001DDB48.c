@@ -26,7 +26,7 @@ extern s32 mapPolyHitFlags;
 void VecCopyColl(VuVec4 *, VuVec4 *);
 void VecScale3Coll(VuVec4 *, f32);
 void VecAddColl(VuVec4 *, VuVec4 *, VuVec4 *);
-s32 func_001DC7C0(VuVec4 *, f32);
+s32 MapCollCellAt(VuVec4 *, f32);
 s32 MapPolyHitTest(VuVec4 *, VuVec4 *, f32, Entry *);
 f32 MapPolyHeightAt(VuVec4 *, Entry *);
 
@@ -63,7 +63,7 @@ s32 func_001DDB48(VuVec4 *pos, VuVec4 *v) {
     step.w = 0.0f;
     gMapPolyList = (EntryList *)(gFieldWorkBuffer + 0x4000);
     *(volatile s32 *)gMapPolyList = 0;
-    func_001DC7C0(&half, 100.0f);
+    MapCollCellAt(&half, 100.0f);
     mapPolyHitFlags = 0;
     if (D_00239E84 & 1) {
         n = gMapPolyList->count;

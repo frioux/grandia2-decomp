@@ -14,7 +14,7 @@ typedef struct {
     s32 unk8;
 } S20F818_arg1;
 
-void func_0020F818(S20F818_arg0 *arg0, S20F818_arg1 *arg1) {
+void ObjGetAngleCam(S20F818_arg0 *arg0, S20F818_arg1 *arg1) {
     arg1->unk0 = arg0->unk14;
     arg1->unk4 = arg0->unk18;
     arg1->unk8 = arg0->unk1C;
@@ -33,13 +33,13 @@ typedef struct {
     f32 unk8;
 } S20F838_arg1;
 
-void func_0020F838(S20F838_arg0 *arg0, S20F838_arg1 *arg1) {
+void ObjGetScaleCam(S20F838_arg0 *arg0, S20F838_arg1 *arg1) {
     arg1->unk0 = arg0->unk20;
     arg1->unk4 = arg0->unk24;
     arg1->unk8 = arg0->unk28;
 }
 
-void func_0020F858(S20F838_arg0 *arg0, f32 *arg1, f32 *arg2, f32 *arg3) {
+void ObjGetScaleXYZCam(S20F838_arg0 *arg0, f32 *arg1, f32 *arg2, f32 *arg3) {
     *arg1 = arg0->unk20;
     *arg2 = arg0->unk24;
     *arg3 = arg0->unk28;
@@ -52,13 +52,13 @@ typedef struct {
     f32 unk10;
 } S20F878_arg0;
 
-void func_0020F878(S20F878_arg0 *arg0, S20F838_arg1 *arg1) {
+void ObjTranslateCam(S20F878_arg0 *arg0, S20F838_arg1 *arg1) {
     arg0->unk8 = (f32) (arg0->unk8 + arg1->unk0);
     arg0->unkC = (f32) (arg0->unkC + arg1->unk4);
     arg0->unk10 = (f32) (arg0->unk10 + arg1->unk8);
 }
 
-void func_0020F8B0(S20F878_arg0 *arg0, f32 fparg0, f32 fparg1, f32 fparg2) {
+void ObjTranslateXYZCam(S20F878_arg0 *arg0, f32 fparg0, f32 fparg1, f32 fparg2) {
     arg0->unk8 = (f32) (arg0->unk8 + fparg0);
     arg0->unkC = (f32) (arg0->unkC + fparg1);
     arg0->unk10 = (f32) (arg0->unk10 + fparg2);

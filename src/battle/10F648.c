@@ -2,7 +2,7 @@
 
 /* Turns the offsets a pointer list names into addresses (the Ninja POF0 format).
  * Returns the end of the list, or 0 when it is broken. */
-u8 *func_0010F648(u32 *base, u8 *list) {
+u8 *RelocateByPof0(u32 *base, u8 *list) {
     u32 *p;
     s32 count;
     u8 code;

@@ -2,16 +2,15 @@
 #include "slots.h"
 
 extern void FieldSoftReset();
-extern s32 func_001FA328();
+extern s32 FieldSoftResetRequested();
 
-void func_001F8C88(s32 arg0, s32 arg1) {
-    int new_var;
-    new_var = 1;
-    loop_1:
-    if (0 != (*((s32 (**)(s32, s32)) gdFsLoadDirSlot))(arg0, arg1)) {
-        if (func_001FA328() == new_var) {
+void FieldGdFsLoadDirRetry(s32 arg0, s32 arg1) {
+    while (1) {
+        if ((*(s32 (**)(s32, s32))gdFsLoadDirSlot)(arg0, arg1) == 0) {
+            return;
+        }
+        if (FieldSoftResetRequested() == 1) {
             FieldSoftReset();
         }
-        goto loop_1;
     }
 }

@@ -33,7 +33,7 @@ extern s32 D_002395A4;
 extern s32 D_002395A8;
 extern s32 gFieldWorkBuffer;
 extern void *D_0023A350;
-extern s32 D_00239ED8;
+extern s32 gFldModelPool;
 extern s32 D_0023A1A8;
 extern s32 gFieldMap;
 
@@ -156,7 +156,7 @@ s32 FieldMapLoad(s32 map) {
                 FieldHeapFree(D_00247300);
                 D_00247308 = gFieldWorkBuffer;
                 FileChunk8List(D_00239504, D_00239590, D_00247308);
-                func_001FFDA0(&D_00239ED8, D_00247308);
+                func_001FFDA0(&gFldModelPool, D_00247308);
                 gFieldCacheMap = gFieldMap;
                 gFieldMapStep++;
                 break;
@@ -183,7 +183,7 @@ s32 FieldMapLoad(s32 map) {
                 D_00239504 = buffer;
                 D_00247308 = gFieldWorkBuffer;
                 FileChunkParse(buffer, D_00239590, D_00247308);
-                func_001FFDA0(&D_00239ED8, D_00247308);
+                func_001FFDA0(&gFldModelPool, D_00247308);
             }
             FieldReadFree(handle);
             gFieldMapStep++;
@@ -234,7 +234,7 @@ s32 FieldMapLoad(s32 map) {
                 D_00239508 = buffer;
                 D_00247308 = gFieldWorkBuffer;
                 FileChunkParse(buffer, D_00239594, D_00247308);
-                MdlPoolSelect(&D_00239ED8);
+                MdlPoolSelect(&gFldModelPool);
                 FieldMapChunksSetup(D_00247308);
             }
             FieldReadFree(handle);

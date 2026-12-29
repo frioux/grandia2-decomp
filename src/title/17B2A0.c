@@ -19,20 +19,20 @@ void func_0017B2A0(void) {
     CardStartMount(D_00187C78);
 }
 
-extern s8 D_00187C18;
-extern s32 D_00187C1C;
-extern u8 D_00187C20;
+extern s8 gTitleFading;
+extern s32 gTitleCursor;
+extern u8 gTitleState;
 extern void CardClosePort(s32 x);
-extern s32 func_00179CD8(s32 mode);
+extern s32 FadeBegin(s32 mode);
 
 void func_0017B300(void) {
     CardClosePort(D_00187C78);
-    if (D_00187C18 != -1) {
-        D_00187C1C = 1;
+    if (gTitleFading != -1) {
+        gTitleCursor = 1;
         D_00187CB8 = 0;
-        D_00187C20 = 6;
-        func_00179CD8(1);
+        gTitleState = 6;
+        FadeBegin(1);
     } else {
-        D_00187C20 |= 0xF0;
+        gTitleState |= 0xF0;
     }
 }

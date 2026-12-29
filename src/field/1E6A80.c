@@ -2,8 +2,8 @@
 #include "field_obj.h"
 
 /* The same into three values. */
-void ObjGetRotationXYZOccOp(FieldObj *in, f32 *x, f32 *y, f32 *z) {
-    *x = in->ang[0] * 360.0 / 65536.0;
-    *y = in->ang[1] * 360.0 / 65536.0;
-    *z = in->ang[2] * 360.0 / 65536.0;
+void ObjGetRotationXYZOccOp(FieldObj *node, f32 *x, f32 *y, f32 *z) {
+    *x = node->ang[0] * 360.0 / 65536.0;
+    *y = node->ang[1] * 360.0 / 65536.0;
+    *z = node->ang[2] * 360.0 / 65536.0;
 }

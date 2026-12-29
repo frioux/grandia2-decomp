@@ -18,7 +18,7 @@ typedef struct {
 } S218E68Source;
 
 extern u8 *D_00249458;
-extern u8 *D_0024945C;
+extern u8 *gFldPointLights;
 extern f32 D_00249460[3];
 extern f32 D_00249470[3];
 extern f32 D_0023AF34;
@@ -36,7 +36,7 @@ void func_00218E68(void) {
     f32 z;
     f32 *camera;
 
-    src = (S218E68Source *)(D_0024945C + 0x50);
+    src = (S218E68Source *)(gFldPointLights + 0x50);
     v.x = src->position[0];
     v.y = src->position[1];
     v.z = src->position[2];
@@ -60,7 +60,7 @@ void func_00218E68(void) {
     (*(void (**)(f32, f32, f32))njCnkSetGaMultiLightVectorSlot)(src->position[0], src->position[1], src->position[2]);
     njCnkSetGaMultiLightColor(1, src->scale[0] * D_0023AF34, src->scale[1] * D_0023AF34,
                                                src->scale[2] * D_0023AF34);
-    src = (S218E68Source *)(D_0024945C + 0x98);
+    src = (S218E68Source *)(gFldPointLights + 0x98);
     if (src->flags & 1) {
         njCnkSetGaMultiExtraColorSwitch(1);
     } else {

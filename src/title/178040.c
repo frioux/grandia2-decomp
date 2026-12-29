@@ -15,7 +15,7 @@ s32 func_00178040(s16 *type) {
     return 0x18;
 }
 
-void func_00178068(f32 *dst, f32 *a, f32 *b) {
+void VecAdd3Dir(f32 *dst, f32 *a, f32 *b) {
     *dst++ = *a++ + *b++;
     *dst++ = *a++ + *b++;
     dst[0] = a[0] + b[0];

@@ -26,7 +26,7 @@ static inline u32 Align32(u32 n) {
     return (n & 0x1F) ? (n & ~0x1F) + 0x20 : n;
 }
 
-u32 *func_002094E0(u32 *p) {
+u32 *MdlPoolLayout(u32 *p) {
     S23A878 *a = gMdlPool;
     u32 n;
 

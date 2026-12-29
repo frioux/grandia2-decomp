@@ -11,7 +11,7 @@ typedef struct {
     f32 unk50;
 } S21D688_arg0;
 
-void func_0021D688(S21D688_arg0 *arg0, f32 fparg0, f32 fparg1, f32 fparg2) {
+void ObjMoveToXYZPartTex(S21D688_arg0 *arg0, f32 fparg0, f32 fparg1, f32 fparg2) {
     f32 temp_f1;
     f32 new_var; /* matching quirk */
     f32 temp_f2;

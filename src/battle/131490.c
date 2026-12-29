@@ -17,7 +17,7 @@ extern u32 *func_0010F748();
 extern void func_0010F878(void *, u32 *);
 
 /* Loads the effect textures (archive 2, file 14), or takes the copies already in memory. */
-void func_00131490(void) {
+void EffectTexturesLoad(void) {
     void *entry;
     u32 *list;
     u32 *shared;

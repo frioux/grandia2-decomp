@@ -14,7 +14,7 @@ typedef struct {
 extern s32 gMcOperation;
 extern s32 McGetWork();
 
-s32 func_00206628(s32 arg0, s32 x, s32 y) {
+s32 SaveFileWrite(s32 arg0, s32 x, s32 y) {
     Color to;
     Color from;
 

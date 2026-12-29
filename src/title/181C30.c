@@ -15,17 +15,17 @@ typedef struct {
 
 extern Pad *titlePad;
 extern u32 D_00187A90;
-extern s32 D_00187C1C;
-extern s8 D_00187C18;
-extern s32 D_00187C24;
+extern s32 gTitleCursor;
+extern s8 gTitleFading;
+extern s32 gTitleResult;
 extern s32 D_00187C28;
-extern u8 D_00187C20;
+extern u8 gTitleState;
 extern s32 func_00179B70(s16 arg0);
 extern Unk00187B28 *CardGetPort(s32 index);
 extern void func_0017DE50(s32 player, u32 *mask);
-extern s32 func_00179CD8(s32 mode);
+extern s32 FadeBegin(s32 mode);
 
-void func_00181C30(void) {
+void TitlePressStartUpdate(void) {
     s32 i;
 
     if (titlePad->pressed & 8) {
@@ -38,7 +38,7 @@ void func_00181C30(void) {
                 break;
             }
         }
-        D_00187C20 = 1;
-        D_00187C1C = 1;
+        gTitleState = 1;
+        gTitleCursor = 1;
     }
 }

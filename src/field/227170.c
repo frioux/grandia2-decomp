@@ -26,13 +26,13 @@ typedef struct {
     f32 unk8;
 } S227188_arg1;
 
-void func_00227188(S227188_arg0 *arg0, S227188_arg1 *arg1) {
+void ChrObjSetPositionGuest(S227188_arg0 *arg0, S227188_arg1 *arg1) {
     arg0->unkC = arg1->unk0;
     arg0->unk10 = arg1->unk4;
     arg0->unk14 = arg1->unk8;
 }
 
-void func_002271A8(S227188_arg0 *arg0, f32 fparg0, f32 fparg1, f32 fparg2) {
+void ChrObjSetPositionXYZGuest(S227188_arg0 *arg0, f32 fparg0, f32 fparg1, f32 fparg2) {
     arg0->unkC = fparg0;
     arg0->unk10 = fparg1;
     arg0->unk14 = fparg2;

@@ -14,7 +14,7 @@ typedef struct {
 extern CameraShot btlCameraShot;
 
 /* Puts the 3D sound listener at the camera, facing what it looks at. */
-void func_001104F8(void) {
+void SoundListenerFromCamera(void) {
     Vec3f eye;
     f32 facing[4];
     Vec3f direction;

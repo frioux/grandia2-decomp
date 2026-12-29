@@ -16,7 +16,7 @@ typedef struct {
 extern TrailColours D_16F328;
 
 /* Clears the effect slots and builds their colour table. */
-void func_0012F148(void) {
+void FxTraceColoursInit(void) {
     s32 i;
     s32 j;
 

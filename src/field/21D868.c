@@ -13,7 +13,7 @@ typedef struct {
     s32 unk8;
 } S21D868_arg1;
 
-void func_0021D868(S21D868_arg0 *arg0, S21D868_arg1 *arg1) {
+void ObjSetAnglePartTex(S21D868_arg0 *arg0, S21D868_arg1 *arg1) {
     arg0->unk14 = (s32) arg1->unk0;
     arg0->unk18 = (s32) arg1->unk4;
     arg0->unk1C = (s32) arg1->unk8;
@@ -32,13 +32,13 @@ typedef struct {
     f32 unk8;
 } S21D888_arg1;
 
-void func_0021D888(S21D888_arg0 *arg0, S21D888_arg1 *arg1) {
+void ObjSetScalePartTex(S21D888_arg0 *arg0, S21D888_arg1 *arg1) {
     arg0->unk20 = (f32) arg1->unk0;
     arg0->unk24 = (f32) arg1->unk4;
     arg0->unk28 = (f32) arg1->unk8;
 }
 
-void func_0021D8A8(S21D888_arg0 *arg0, f32 fparg0, f32 fparg1, f32 fparg2) {
+void ObjSetScaleXYZPartTex(S21D888_arg0 *arg0, f32 fparg0, f32 fparg1, f32 fparg2) {
     arg0->unk20 = fparg0;
     arg0->unk24 = fparg1;
     arg0->unk28 = fparg2;

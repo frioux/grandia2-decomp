@@ -19,7 +19,7 @@ extern MarkStack00118848 D_00164ED0;
 extern s32 D_0016CC90;
 
 /* Draws a model tree, calling back before nodes the mark stack names. */
-void func_00118848(Node00118848 *node) {
+void DrawModelTree(Node00118848 *node) {
     if (D_00164ED0.top >= 0 && D_00164ED0.marks[D_00164ED0.top] == ++D_0016CC90) {
         D_00164ED0.callback(node, D_0016CC90);
         while (D_00164ED0.marks[--D_00164ED0.top] == D_0016CC90) {
@@ -31,10 +31,10 @@ void func_00118848(Node00118848 *node) {
         (*(void (**)(void *))njCnkEasyDrawModelSlot)(node->model);
     }
     if (node->child != NULL) {
-        func_00118848(node->child);
+        DrawModelTree(node->child);
     }
     njPopMatrixEx();
     if (node->next != NULL) {
-        func_00118848(node->next);
+        DrawModelTree(node->next);
     }
 }

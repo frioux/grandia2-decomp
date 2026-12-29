@@ -29,7 +29,7 @@ typedef struct  {
     S219428Body bodies[1];
 } S219428Bodies;
 extern S219428Nodes *D_00249458;
-extern S219428Bodies *D_0024945C;
+extern S219428Bodies *gFldPointLights;
 extern S219428Node *D_0023AF5C;
 extern void MtxTransformFull(f32 *, f32 *);
 extern f32 InvSqrt(f32);
@@ -46,7 +46,7 @@ s32 func_00219428(f32 *at, f32 extra) {
     center[0] = *(at++);
     D_0023AF5C = 0;
     found = 0;
-    temp_new = D_0024945C->count;
+    temp_new = gFldPointLights->count;
     count = temp_new;
     center[1] = at[0];
     center[3] = 1.0f;
@@ -54,7 +54,7 @@ s32 func_00219428(f32 *at, f32 extra) {
     MtxTransformFull(center, center);
     for (i = 3; i < count; i++) {
         node = &D_00249458->nodes[i];
-        body = &D_0024945C->bodies[i];
+        body = &gFldPointLights->bodies[i];
         do {
             if (node->active != 0) {
                 f32 dx = center[0] - node->pos[0];

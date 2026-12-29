@@ -1,12 +1,5 @@
 #include "common.h"
-
-typedef struct OccEntry {
-    s16 timer;
-    s16 state;
-    u8 pad4[0x12];
-    u16 flags;
-    u8 pad18[8];
-} OccEntry;
+#include "field_occ.h"
 
 typedef struct OccFog {
     s32 color;
@@ -37,10 +30,10 @@ typedef struct Haze {
 void FadeSet(s32, f32);
 void FogSetColor(s32);
 void FogSetRange(f32, f32, f32, f32);
-Haze *FogGet(s32);
+Haze *ScreenFadeGetRecord(s32);
 
-void OccFogForward(OccEntry *o) {
-    OccFog *s = (OccFog *)((u8 *)(o) + 0x20);
+void OccFogFadeForward(OccEntry *o) {
+    OccFog *s = (OccFog *)o->params.raw;
     s32 color;
     f32 r;
     s32 cr, cg, cb;
@@ -76,7 +69,7 @@ void OccFogForward(OccEntry *o) {
         }
         break;
     case 2:
-        h = FogGet(1);
+        h = ScreenFadeGetRecord(1);
         if (s->count == s->time) {
             h->color = s->color;
             h->unk4 = s->range[0];

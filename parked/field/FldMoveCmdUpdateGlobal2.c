@@ -37,12 +37,12 @@ void EvtSystemFlagSet(s32, s32, s32);
 void func_00227B20(f32 *, Model *, s32);
 s32 FieldCamGetZoomMode(void);
 u8 *PartyGetState(void);
-void CamLockSet(s32, s32);
+void func_00212DC8(s32, s32);
 void FadeGet(f32 *, f32 *);
 void FldInputLockSet(s32, s32);
 
 /* One frame of a script's effect on the party. */
-void func_001F6CD0(Task *o) {
+void FldMoveCmdUpdateGlobal2(Task *o) {
     f32 v[2];
     s32 i, n;
     Chr *c, *h;
@@ -109,7 +109,7 @@ void func_001F6CD0(Task *o) {
                     D_002471B4 = x;
                     D_002471B8 = y;
                     D_002471BC = z;
-                    CamLockSet(0, 1);
+                    func_00212DC8(0, 1);
                     c = PartyGetMemberById(9);
                     c->flags &= ~1;
                     o->flags |= 0x10;

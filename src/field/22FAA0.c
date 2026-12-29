@@ -11,7 +11,7 @@ typedef struct {
     f32 unkC;
 } S22FAA0_arg0;
 
-void func_0022FAA0(S22FAA0_arg0 *arg0, f32 *arg1, f32 *arg2, f32 *arg3) {
+void LightGetPositionXYZMiniGameDraw(S22FAA0_arg0 *arg0, f32 *arg1, f32 *arg2, f32 *arg3) {
     *arg1 = arg0->unk4;
     *arg2 = arg0->unk8;
     *arg3 = arg0->unkC;
@@ -22,11 +22,11 @@ typedef struct {
     u8 unk3;
 } S22FAC0_arg0;
 
-void func_0022FAC0(S22FAC0_arg0 *arg0) {
+void LightOnMiniGameDraw(S22FAC0_arg0 *arg0) {
     arg0->unk3 = (u8) (arg0->unk3 | 1);
 }
 
-void func_0022FAD0(S22FAC0_arg0 *arg0) {
+void LightOffMiniGameDraw(S22FAC0_arg0 *arg0) {
     arg0->unk3 = (u8) (arg0->unk3 & 0xFE);
 }
 

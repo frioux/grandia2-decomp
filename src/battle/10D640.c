@@ -27,7 +27,7 @@ typedef struct  {
 
 /* Walks a model tree counting nodes, and at the target one puts the held node in
  * its place, keeping the pose and siblings where they were. */
-void func_0010D640(Walk0010D640 *walk, Node0010D640 **slot) {
+void SwapTreeNode(Walk0010D640 *walk, Node0010D640 **slot) {
     if (walk->index == walk->target) {
         Node0010D640 *old = *slot;
         Node0010D640 *node;
@@ -62,10 +62,10 @@ void func_0010D640(Walk0010D640 *walk, Node0010D640 **slot) {
     }
     if (++walk->index <= walk->target) {
         if ((*slot)->child != NULL) {
-            func_0010D640(walk, &(*slot)->child);
+            SwapTreeNode(walk, &(*slot)->child);
         }
         if (walk->index <= walk->target && (*slot)->sibling != NULL) {
-            func_0010D640(walk, &(*slot)->sibling);
+            SwapTreeNode(walk, &(*slot)->sibling);
         }
     }
 }

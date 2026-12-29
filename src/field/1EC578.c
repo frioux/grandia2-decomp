@@ -1,4 +1,5 @@
 #include "common.h"
+#include "field_occ.h"
 
 typedef struct MotModel {
     u8 pad0[0x32];
@@ -19,14 +20,6 @@ typedef struct MotChr {
     u8 pad10[0x14];
     MotModel *model2;
 } MotChr;
-
-typedef struct OccEntry {
-    s16 timer;
-    s16 state;
-    u8 pad4[0x12];
-    u16 flags;
-    u8 pad18[8];
-} OccEntry;
 
 typedef struct OccMot {
     s16 target;
@@ -52,11 +45,11 @@ f32 ChrMotGetLastFrame(MotModel *);
 void ChrObjSetMotionFrameOccOp(MotModel *, f32);
 
 void OccMotionForwardStart(OccEntry *o) {
-    OccMot *s = (OccMot *)((u8 *)(o) + 0x20);
+    OccMot *s = (OccMot *)o->params.raw;
     MotModel *m;
     MotChr *e;
 
-    switch (((OccMot *)((u8 *)(o) + 0x20))->target) {
+    switch (((OccMot *)o->params.raw)->target) {
     case 0:
         m = FldObjGet(s->id);
         if (m == 0) {

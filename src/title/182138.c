@@ -15,26 +15,26 @@ extern Pad *titlePad;
 extern s32 D_00187A84;
 extern s32 D_00187A88;
 extern u32 D_00187A94;
-extern s8 D_00187C18;
-extern s32 D_00187C1C;
-extern u8 D_00187C20;
-extern s32 D_00187C24;
+extern s8 gTitleFading;
+extern s32 gTitleCursor;
+extern u8 gTitleState;
+extern s32 gTitleResult;
 extern s32 D_00187C28;
 extern s32 *D_0018BA78;
 extern char D_0018D010[];
 extern char D_0018D020[];
 extern char D_0018D030[];
 extern char D_0018D040[];
-extern void func_00182008(NJS_SPRITE *sprite);
+extern void TitleDrawMarkers(NJS_SPRITE *sprite);
 extern s32 func_00179B70(s16 arg0);
-extern s32 func_00179CD8(s32 mode);
+extern s32 FadeBegin(s32 mode);
 
 #define Draw (*(s32 (**)(NJS_SPRITE *, s32, f32, u32))njDrawSprite2DSlot)
 #define SetColor (*(void (**)(s32))njPrintColorSlot)
 #define Print (*(void (**)(s32, char *))njPrintCSlot)
 #define Format (*(void (**)(char *, char *, s32))sprintfSlot)
 
-void func_00182138(void) {
+void TitleDrawMenuItems(void) {
     NJS_SPRITE sprite;
     s32 unused[4];
 
@@ -51,56 +51,56 @@ void func_00182138(void) {
         sprite.p.x = 248.0f;
         sprite.p.y = 324.0f;
     }
-    if (D_00187C1C != 0) {
+    if (gTitleCursor != 0) {
         Draw(&sprite, 2, -16.0f, 0x21);
     } else {
         Draw(&sprite, 6, -16.0f, 0x21);
-        func_00182008(&sprite);
+        TitleDrawMarkers(&sprite);
     }
     sprite.p.y += 24.0f;
-    if (D_00187C1C != 1) {
+    if (gTitleCursor != 1) {
         Draw(&sprite, 3, -16.0f, 0x21);
     } else {
         Draw(&sprite, 7, -16.0f, 0x21);
-        func_00182008(&sprite);
+        TitleDrawMarkers(&sprite);
     }
     if (D_00187C28 == 1) {
         sprite.p.y += 24.0f;
-        if (D_00187C1C != 2) {
+        if (gTitleCursor != 2) {
             Draw(&sprite, 4, -16.0f, 0x21);
         } else {
             Draw(&sprite, 8, -16.0f, 0x21);
-            func_00182008(&sprite);
+            TitleDrawMarkers(&sprite);
         }
     }
 }
 
-void func_00182318(void) {
+void TitleDebugMenuUpdate(void) {
     if (titlePad->pressed & 4) {
         func_00179B70(2);
-        if (D_00187C1C == 0) {
-            D_00187C24 = 0;
-            D_00187C18 = -1;
-            func_00179CD8(1);
+        if (gTitleCursor == 0) {
+            gTitleResult = 0;
+            gTitleFading = -1;
+            FadeBegin(1);
         }
-        if (D_00187C1C == 1) {
-            D_00187C24 = D_00187C1C;
-            D_00187C18 = -1;
-            func_00179CD8(1);
+        if (gTitleCursor == 1) {
+            gTitleResult = gTitleCursor;
+            gTitleFading = -1;
+            FadeBegin(1);
         }
-        if (D_00187C1C == 2) {
-            D_00187C24 = (D_00187A94 << 16) + 4;
+        if (gTitleCursor == 2) {
+            gTitleResult = (D_00187A94 << 16) + 4;
             *D_0018BA78 = D_00187A94 & 0x7F;
-            D_00187C18 = -1;
-            func_00179CD8(1);
+            gTitleFading = -1;
+            FadeBegin(1);
         }
     }
     if (titlePad->pressed & 2) {
         func_00179B70(3);
-        D_00187C20 = 1;
-        D_00187C1C = 2;
+        gTitleState = 1;
+        gTitleCursor = 2;
     }
-    if (D_00187C1C == 2) {
+    if (gTitleCursor == 2) {
         if ((titlePad->pressed & 0x40) && (titlePad->held & 0x200)) {
             func_00179B70(1);
             if (D_00187A94 != 0) {
@@ -116,27 +116,27 @@ void func_00182318(void) {
     }
 }
 
-void func_001824D8(void) {
+void TitleDrawDebugMenu(void) {
     char text[0x100];
 
     SetColor(D_00187A84);
-    if (D_00187C1C == 0) {
+    if (gTitleCursor == 0) {
         SetColor(D_00187A88);
     }
     Print(0xD0016, D_0018D010);
     SetColor(D_00187A84);
-    if (D_00187C1C == 1) {
+    if (gTitleCursor == 1) {
         SetColor(D_00187A88);
     }
     Print(0xD0017, D_0018D020);
     Format(text, D_0018D030, D_00187A94);
     SetColor(D_00187A84);
-    if (D_00187C1C == 2) {
+    if (gTitleCursor == 2) {
         SetColor(D_00187A88);
     }
     Print(0xD0018, text);
     SetColor(D_00187A84);
-    if (D_00187C1C == 3) {
+    if (gTitleCursor == 3) {
         SetColor(D_00187A88);
     }
     Print(0xD0019, D_0018D040);

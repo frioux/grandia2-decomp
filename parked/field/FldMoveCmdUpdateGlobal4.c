@@ -43,7 +43,7 @@ inline static void SetColor(Part *p, s32 c, f32 a) {
     p->r = b;
 }
 
-void func_001F7310(Gimmick *g) {
+void FldMoveCmdUpdateGlobal4(Gimmick *g) {
     switch (g->kind) {
         case 1: {
             Anim *a = &g->anim;

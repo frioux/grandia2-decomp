@@ -1,67 +1,63 @@
-/* score 2155 */
-/* score in the low thousands: the scan pointer is coalesced with the argument (a1 on the disc). */
 /* Third-party library code (newlib): see THIRD_PARTY.md. */
+/* score 1465: the structure is right; the mask of ones is kept in another register, which moves
+   the other constants. */
 #include "common.h"
 
-typedef unsigned int u128;
+typedef unsigned int u128 __attribute__((mode(TI)));
+
+#define LBLOCKMASK 0x0101010101010101UL
+#define HBLOCKMASK 0x8080808080808080UL
+#define DETECTNULL(x) (((x) - lows) & ~(x) & HBLOCKMASK)
+
+#define PCPYLD(d, s, t) __asm__("pcpyld %0, %1, %2" : "=r"(d) : "r"(s), "r"(t))
+#define PCPYUD(d, s, t) __asm__("pcpyud %0, %1, %2" : "=r"(d) : "r"(s), "r"(t))
+#define PSUBB(d, s, t) __asm__("psubb %0, %1, %2" : "=r"(d) : "r"(s), "r"(t))
+#define PAND(d, s, t) __asm__("pand %0, %1, %2" : "=r"(d) : "r"(s), "r"(t))
+#define PNOR(d, s) __asm__("pnor %0, $0, %1" : "=r"(d) : "r"(s))
+#define POR64(d, s, t) __asm__("or %0, %1, %2" : "=r"(d) : "r"(s), "r"(t))
+
+/* nonzero if one of the sixteen bytes of x is zero */
+#define DETECTNULL128(found, x, other) ({ \
+    u128 _t, _n; u64 _hi; \
+    PSUBB(_t, x, ones); \
+    PNOR(_n, x); \
+    PAND(_t, _t, _n); \
+    PAND(_t, _t, highs); \
+    PCPYUD(_hi, _t, other); \
+    POR64(found, _hi, _t); \
+    found; })
 
 u32 strlen(const char *str) {
     const char *start = str;
-    u64 mask01;
-    u64 mask80;
-    s16 temp_new;
-    temp_new = ((u32) str) & 15;
-    if ((((u32) str) & 7) == 0) {
-        const u8 *a;
-        mask01 = 0x0101010101010101ULL;
-        a = (const u8 *) str;
-        if (temp_new == 0) {
+
+    if (((long)str & 7) == 0) {
+        unsigned long lows;
+        s32 quadoff = (long)str & 15;
+
+        lows = LBLOCKMASK;
+        if (quadoff == 0) {
+            u128 *quad = (u128 *)str;
             u128 ones;
             u128 highs;
-            u128 word;
-            u128 t;
-            u64 hi;
             u64 found;
-            asm("pcpyld %0, %1, %1" : "=r"(ones) : "r"(mask01));
-            do {
+
+            PCPYLD(ones, lows, lows);
+            PCPYLD(highs, HBLOCKMASK, HBLOCKMASK);
+            if (!DETECTNULL128(found, *quad, ones)) {
+                do {
+                    quad++;
+                } while (!DETECTNULL128(found, *quad, found));
             }
-            while (0);
-            word = *((const u128 *) a);
-            mask80 = 0x8080808080808080ULL;
-            asm("or %0, %1, %2" : "=r"(found) : "r"(hi), "r"(t));
-            asm("psubb %0, %1, %2" : "=r"(t) : "r"(word), "r"(ones));
-            asm("pnor %0, $0, %1" : "=r"(word) : "r"(word));
-            asm("pcpyld %0, %1, %1" : "=r"(highs) : "r"(mask80));
-            asm("pand %0, %1, %2" : "=r"(t) : "r"(t), "r"(word));
-            asm("pand %0, %1, %2" : "=r"(t) : "r"(t), "r"(highs));
-            asm("pcpyud %0, %1, %2" : "=r"(hi) : "r"(t), "r"(ones));
-            if (found == 0) {
-                a += 16;
-                word = *((const u128 *) a);
-                asm("psubb %0, %1, %2" : "=r"(word) : "r"(word), "r"(ones));
-                asm("pand %0, %1, %2" : "=r"(t) : "r"(word), "r"(highs));
-                asm("pnor %0, $0, %1" : "=r"(t) : "r"(word));
-                asm("pcpyud %0, %1, %2" : "=r"(hi) : "r"(t), "r"(found));
-                asm("pand %0, %1, %2" : "=r"(word) : "r"(word), "r"(t));
-                asm("or %0, %1, %2" : "=r"(hi) : "r"(hi), "r"(t));
-                while (hi == 0) {
-                    a += 16;
-                    word = *((const u128 *) a);
-                    asm("pnor %0, $0, %1" : "=r"(t) : "r"(word));
-                    asm("psubb %0, %1, %2" : "=r"(word) : "r"(word), "r"(ones));
-                    asm("pand %0, %1, %2" : "=r"(word) : "r"(word), "r"(t));
-                    asm("pand %0, %1, %2" : "=r"(t) : "r"(word), "r"(highs));
-                    asm("pcpyud %0, %1, %2" : "=r"(hi) : "r"(t), "r"(found));
-                    asm("or %0, %1, %2" : "=r"(hi) : "r"(hi), "r"(t));
-                }
-            }
-            str = (const char *) a;
+            str = (const char *)quad;
         } else {
-            mask80 = 0x8080808080808080ULL;
-            while (!((((*((const u64 *) a)) - 0x0101010101010101ULL) & (~(*((const u64 *) a)))) & mask80)) {
-                a += 8;
+            unsigned long *aligned = (unsigned long *)str;
+
+            if (!DETECTNULL(*aligned)) {
+                do {
+                    aligned++;
+                } while (!DETECTNULL(*aligned));
             }
-            str = (const char *) a;
+            str = (const char *)aligned;
         }
     }
     while (*str) {

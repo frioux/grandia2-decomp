@@ -1,7 +1,7 @@
 #include "common.h"
 #include "slots.h"
 
-s32 func_001FA328(void) {
+s32 FieldSoftResetRequested(void) {
     return 0;
 }
 
@@ -32,7 +32,7 @@ void FieldDebugToggle(void) {
 extern void SndUpdateSlots(void);
 extern void MenuApplyScreenOffset(void);
 extern void FieldDebugMenu(void);
-extern void func_001F7510(void);
+extern void FldMoveCmdGlobalUpdate(void);
 extern void FieldSoftReset(void);
 extern void FieldStateBoot(void);
 extern s32 FieldStateMapChange(void);
@@ -60,7 +60,7 @@ s32 FieldFrameTick(void) {
     state = FieldGetState();
     gFieldPad2 = pad = (*(Pad *(**)(s32)) pdGetPeripheralSlot)(6);
     FieldDebugToggle();
-    if (func_001FA328() == 1) {
+    if (FieldSoftResetRequested() == 1) {
         FieldSoftReset();
     }
     if (FieldErrorGet() != 0) {
@@ -90,7 +90,7 @@ s32 FieldFrameTick(void) {
         break;
     case 3:
         FieldStateBattle();
-        func_001F7510();
+        FldMoveCmdGlobalUpdate();
         break;
     case 4:
         break;

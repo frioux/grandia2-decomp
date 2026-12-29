@@ -13,7 +13,7 @@ typedef struct {
     s32 unk8;
 } S21DAB0_arg1;
 
-void func_0021DAB0(S21DAB0_arg0 *arg0, S21DAB0_arg1 *arg1) {
+void ObjGetAnglePartTex(S21DAB0_arg0 *arg0, S21DAB0_arg1 *arg1) {
     arg1->unk0 = arg0->unk14;
     arg1->unk4 = arg0->unk18;
     arg1->unk8 = arg0->unk1C;
@@ -32,13 +32,13 @@ typedef struct {
     f32 unk8;
 } S21DAD0_arg1;
 
-void func_0021DAD0(S21DAD0_arg0 *arg0, S21DAD0_arg1 *arg1) {
+void ObjGetScalePartTex(S21DAD0_arg0 *arg0, S21DAD0_arg1 *arg1) {
     arg1->unk0 = arg0->unk20;
     arg1->unk4 = arg0->unk24;
     arg1->unk8 = arg0->unk28;
 }
 
-void func_0021DAF0(S21DAD0_arg0 *arg0, f32 *arg1, f32 *arg2, f32 *arg3) {
+void ObjGetScaleXYZPartTex(S21DAD0_arg0 *arg0, f32 *arg1, f32 *arg2, f32 *arg3) {
     *arg1 = arg0->unk20;
     *arg2 = arg0->unk24;
     *arg3 = arg0->unk28;
@@ -51,13 +51,13 @@ typedef struct {
     f32 unk10;
 } S21DB10_arg0;
 
-void func_0021DB10(S21DB10_arg0 *arg0, S21DAD0_arg1 *arg1) {
+void ObjTranslatePartTex(S21DB10_arg0 *arg0, S21DAD0_arg1 *arg1) {
     arg0->unk8 = (f32) (arg0->unk8 + arg1->unk0);
     arg0->unkC = (f32) (arg0->unkC + arg1->unk4);
     arg0->unk10 = (f32) (arg0->unk10 + arg1->unk8);
 }
 
-void func_0021DB48(S21DB10_arg0 *arg0, f32 fparg0, f32 fparg1, f32 fparg2) {
+void ObjTranslateXYZPartTex(S21DB10_arg0 *arg0, f32 fparg0, f32 fparg1, f32 fparg2) {
     arg0->unk8 = (f32) (arg0->unk8 + fparg0);
     arg0->unkC = (f32) (arg0->unkC + fparg1);
     arg0->unk10 = (f32) (arg0->unk10 + fparg2);

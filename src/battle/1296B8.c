@@ -8,7 +8,7 @@ typedef struct  {
 } Unk16D828;
 extern Unk16D828 D_0016D828[];
 
-void func_001296B8(f32 x, f32 y, f32 z) {
+void TimedPointPush(f32 x, f32 y, f32 z) {
     Unk16D828 *e = D_0016D828;
     s32 slot = 0;
     u32 oldest = 0xFFFFFFFF;

@@ -37,7 +37,7 @@ typedef struct  {
 extern S248580 D_00248580[];
 extern S239F20 D_00239F20[];
 extern S239840 gParty;
-extern S23A8EC *D_0023A8EC;
+extern S23A8EC *gFieldPartyModels;
 extern u8 *D_00238AA0;
 extern u8 *D_00248570;
 extern u8 *D_00248578;
@@ -45,7 +45,7 @@ extern u8 *D_00248724;
 extern void *FieldStaticAlloc32();
 extern s32 ChrTrailReset();
 extern s32 MdlPoolSelect(S239F20 *);
-extern s32 func_002094E0(u8 *, u8 *);
+extern s32 MdlPoolLayout(u8 *, u8 *);
 
 void func_0020B870(void) {
     S23A8EC *table;
@@ -53,7 +53,7 @@ void func_0020B870(void) {
     u8 *buf;
     s32 i;
     table = FieldStaticAlloc32(0x800);
-    D_0023A8EC = table;
+    gFieldPartyModels = table;
     table->count = 16;
     for (i = 0; i < 16; i++) {
         table->slots[i].unk0 = -0x1;
@@ -111,7 +111,7 @@ void func_0020B870(void) {
         D_00239F20[i].unk14 = 0xA;
         MdlPoolSelect(&D_00239F20[i]);
         e = &D_00248580[i];
-        func_002094E0(e->unk10, e->unk18);
+        MdlPoolLayout(e->unk10, e->unk18);
     }
     D_00248724 = FieldStaticAlloc32(0x22000);
 }

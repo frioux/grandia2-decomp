@@ -1,29 +1,26 @@
 #include "common.h"
 
-s32 FieldMapName(s32 arg0, s8 *arg1) {
-    s32 temp_v0;
-    s32 var_a2;
-    s32 var_a3;
-    s8 *var_a1;
-    var_a1 = arg1;
-    var_a3 = 0xC;
-    var_a2 = 3;
+/* Writes the map's number as four hex digits. */
+s32 FieldMapName(s32 map, s8 *name) {
+    s32 shift = 12;
+    s32 i = 3;
+
     do {
-        temp_v0 = (arg0 >> var_a3) & 0xF;
-        if (temp_v0 >= 0xA) {
-            temp_v0 = temp_v0 + 0x37;
+        s32 digit = (map >> shift) & 0xF;
+
+        if (digit >= 10) {
+            digit += 'A' - 10;
         } else {
-            temp_v0 = temp_v0 + 0x30;
+            digit += '0';
         }
-        *var_a1 = temp_v0;
+        *name = digit;
+        /* matching quirk: the block */
         do {
-            var_a1 += 1;
-            var_a2 -= 1;
-            var_a3 -= 4;
-        }
-        while (0);
-    }
-    while (var_a2 >= 0);
-    *var_a1 = 0;
+            name++;
+            i--;
+            shift -= 4;
+        } while (0);
+    } while (i >= 0);
+    *name = 0;
     return 1;
 }

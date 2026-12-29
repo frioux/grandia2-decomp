@@ -21,9 +21,9 @@ extern s32 FrameListsInit(s32);
 extern s32 MapWallInit(s32);
 extern s32 func_001DBF30(s32);
 extern s32 MapPathInit(s32);
-extern void func_001F3AE8(void);
+extern void FldTreasureAlloc(void);
 extern void FldMoveCmdPoolInit(void);
-extern void func_001FAD70(void);
+extern void FieldBattleParamsAlloc(void);
 extern s32 FieldArenaInit(s32);
 extern s32 FieldScratchInit(s32);
 extern void FieldReadInit(void);
@@ -67,8 +67,8 @@ void func_001F8B28(void) {
     next = FldObjInit(next);
     next = FieldArenaInit(next);
     next = PartTexAlloc(next);
-    func_001F3AE8();
-    func_001FAD70();
+    FldTreasureAlloc();
+    FieldBattleParamsAlloc();
     if (next & 0x1F) {
         next = (next & ~0x1F) + 0x20;
     }

@@ -1,22 +1,20 @@
 #include "common.h"
+#include "field_occ.h"
 
-extern s32 occEndTable;
-extern s32 occForwardStartTable;
+void OccEnd(OccEntry *o) {
+    OccFunc func = occEndTable[o->kind];
 
-void OccEnd(void *arg0) {
-    s32 (*temp_v0)();
-    temp_v0 = *((s32 *) (((*((s16 *) (((u8 *) arg0) + 0x18))) * 4) + ((u8 *) (&occEndTable))));
-    if (temp_v0 != 0) {
-        temp_v0();
+    if (func != NULL) {
+        func(o);
     }
-    *((s16 *) (((u8 *) arg0) + 2)) = 0;
-    *((u16 *) (((u8 *) arg0) + 0x16)) = (u16) ((*((u16 *) (((u8 *) arg0) + 0x16))) & 0xFFCF);
+    o->state = 0;
+    o->flags &= 0xFFCF;
 }
 
-void OccCallForwardStart(void *arg0) {
-    s32 (*temp_v0)();
-    temp_v0 = *((s32 *) (((*((s16 *) (((u8 *) arg0) + 0x18))) * 4) + ((u8 *) (&occForwardStartTable))));
-    if (temp_v0 != 0) {
-        temp_v0(arg0);
+void OccCallForwardStart(OccEntry *o) {
+    OccFunc func = occForwardStartTable[o->kind];
+
+    if (func != NULL) {
+        func(o);
     }
 }
