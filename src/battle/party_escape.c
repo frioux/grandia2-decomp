@@ -6,6 +6,7 @@
 #include "btl_sound.h"
 #include "btl_fx.h"
 #include "btl_move.h"
+#include "btl_ip.h"
 
 typedef struct {
     f32 x;
@@ -39,7 +40,6 @@ extern s32 BtlUnitTurnToTarget(Actor *);
 extern void CameraStart(s32, s32, Actor *, void (*)());
 extern void MessageShow(u8 *, s32, s32);
 extern void MessageClose(void);
-extern void IpGaugeSetShown(s32);
 extern void BtlFadeStart(s32, s32, s32, s32);
 
 void BtlCamProcHold(void);

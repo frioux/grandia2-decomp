@@ -33,7 +33,7 @@ typedef struct {
     f32 scaleX, scaleY;
     s32 angle;              /* +0x8 */
     u32 flags;              /* +0xC: SPRITE_... */
-    s32 color;              /* +0x10: these two for a strip only */
+    u32 color;              /* +0x10: these two for a strip only */
     s32 specular;
 } SpriteStyle;
 
@@ -43,6 +43,12 @@ typedef struct {
     f32 originX, originY;   /* +0x8 */
     f32 u0, v0, u1, v1;     /* +0x10 */
 } SpriteFrame;
+
+/* A rectangle on the screen and in the texture, as njDrawQuadTexture takes it */
+typedef struct {
+    f32 x0, y0, x1, y1;
+    f32 u0, v0, u1, v1;     /* +0x10 */
+} ScreenQuad;
 
 /* Ninja's sprite */
 typedef struct {

@@ -76,7 +76,7 @@ typedef struct {
     s32 comboLength;        /* +0x120: blows of a combo */
     s32 comboLeft;
     f32 paceScale;          /* +0x128: by the boost of movement */
-    s32 unk12C;
+    s32 drop;               /* +0x12C: an enemy's: an item or purse, and how good a find */
 } UnitSheet; /* 0x130 */
 
 /* Actor.life, set by BtlUnitSetState: what the unit is doing */

@@ -8,6 +8,7 @@
 #include "btl_hit.h"
 #include "btl_unit.h"
 #include "btl_draw.h"
+#include "btl_ip.h"
 
 #define Alpha (*(void (**)(s32))njSetQuadTextureColorSlot)
 
@@ -35,7 +36,6 @@ typedef struct {
 
 extern Pad btlPads;
 extern void BattleFree(void *);
-extern Screen btlIpGauge;
 extern s32 btlCameraShotView;
 extern u8 btlFxTexList[];
 extern void *btlMenuTexList;

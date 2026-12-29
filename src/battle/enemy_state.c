@@ -8,6 +8,8 @@
 #include "btl_sound.h"
 #include "btl_fx.h"
 #include "btl_move.h"
+#include "btl_ip.h"
+#include "btl_drop.h"
 
 #undef ANGLE
 #define ANGLE(x, z) ((s32)((double)atan2f(x, z) * 65536.0 / 6.283184))
@@ -24,14 +26,6 @@ typedef struct {
     u32 frames;
 } LocalMotion;
 
-typedef struct {
-    u8 unk0[0xAC];
-    s32 experience;
-    s32 coins;
-    s32 gold;
-    s32 bonus;
-} ActorData;
-
 extern s32 AiPickTarget(Actor *, s32, s32);
 extern void BtlMotionSetTime(Actor *, f32);
 extern f32 BtlMotionKeyTime(Actor *, s32, s32);
@@ -46,8 +40,6 @@ extern f32 btlUnitCounterChance[];
 extern s32 BtlMotionEventFind(Actor *, s32, s32 *);
 extern s32 btlCameraShot;
 extern void CameraStart(s32, s32, Actor *, s32);
-extern void IpGaugeSetShown(s32);
-extern void BtlEnemyDrop(u16, f32 *);
 extern void BtlHudLabelMarkShow(Actor *);
 extern void BtlFindOpenSpots(ActorVec *, s32);
 
@@ -323,7 +315,7 @@ void BtlEnemyStateHit(Actor *actor) {
 }
 
 void BtlEnemyStateDie(Actor *actor) {
-    ActorData *data = ((ActorData *)actor->data);
+    EnemyData *data = actor->data;
 
     if (actor->state == 0) {
         switch (actor->step) {
@@ -375,18 +367,14 @@ void BtlEnemyStateDie(Actor *actor) {
                     CameraStart(1, 0x80, 0, 0);
                 }
                 BtlUnitSetState(actor, 1);
-                BtlEnemyDrop(actor->sheet.unk12C, &actor->position.x);
-                {
-                    s32 voice = (u16)actor->sheet.unk12C;
-
-                    if (voice < 3) {
-                        btlReward.money += data->bonus;
-                    }
-                }
-                actor->sheet.unk12C = 3;
-                btlReward.experience += data->experience;
-                btlReward.skill += data->coins;
-                btlReward.magic += data->gold;
+                BtlEnemyDrop(actor->sheet.drop & 0xFFFF, &actor->position);
+                if ((actor->sheet.drop & 0xFFFF) < DROP_NOTHING) {
+                        btlReward.money += data->template.money;
+ }
+                actor->sheet.drop = DROP_NOTHING;
+                btlReward.experience += data->template.experience;
+                btlReward.skill += data->template.skill;
+                btlReward.magic += data->template.magic;
             }
             break;
         }

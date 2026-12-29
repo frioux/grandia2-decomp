@@ -5,15 +5,11 @@
 #include "btl_actor.h"
 #include "btl_pad.h"
 #include "btl_dbg.h"
+#include "btl_ip.h"
 
 #define mPrint (*(void (**)(s32, u8 *))njPrintSlot)
 
-extern void IpGaugeUpdate();
-extern void IpPanelFrameUpdate();
 extern void BtlHudDmgUpdate();
-extern s32 BtlRadarDraw();
-extern s32 IpTurnBarDraw();
-extern s32 IpStatusPanelsDraw();
 extern s32 BtlHudDmgDraw();
 extern u8 D_001682F0[];
 extern u8 D_00168300[];

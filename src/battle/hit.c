@@ -6,6 +6,7 @@
 #include "btl_camera.h"
 #include "btl_tables.h"
 #include "btl_fx.h"
+#include "btl_ip.h"
 
 #define CEIL (*(f32 (**)(f32))ceilf_3Slot)
 
@@ -50,7 +51,6 @@
         }                                                                                                              \
     }
 
-extern s32 btlIpPanelShake[];
 extern s32 btlVictoryVariant;
 extern s32 btlSlowSkip;
 extern s32 btlSlowTimer;

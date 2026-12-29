@@ -413,7 +413,7 @@ void DbgBtlCharParamPage(void) {
                 DBG_STEP(step)
                 switch (btlDebugCursor) {
                 case 1:
-                    stats->unk12C += (s32)step;
+                    stats->drop += (s32)step;
                     break;
                 case 2:
                     if (step < 0.0f) {
@@ -444,7 +444,7 @@ void DbgBtlCharParamPage(void) {
             } else {
                 DbgBtlPrintCursor(1, btlDebugCursor + 10);
             }
-            njPrint(AT(3, 11), STR_00166F20, stats->unk12C);
+            njPrint(AT(3, 11), STR_00166F20, stats->drop);
             if (dbgAiActionSet < 4) {
                 njPrint(AT(3, 12), STR_00166F30, dbgAiActionSet, btlUnits[btlDebugUnit].level);
             } else {

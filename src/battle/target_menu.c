@@ -9,6 +9,7 @@
 #include "btl_camera.h"
 #include "btl_pad.h"
 #include "btl_unit.h"
+#include "btl_ip.h"
 
 /* an enemy that may be escaped from */
 typedef struct {
@@ -25,15 +26,11 @@ extern u32 *D_001703B8;
 extern Actor btlEnemyUnits[];
 extern s32 btlEnemyRemapped;
 extern void BtlCaptionShow(Actor *, s32);
-extern void IpGaugeSetActor(s32);
 extern s32 AiPickTarget(Actor *actor, s32 kind, s32 flags);
-extern void IpGaugeSetTargets(void);
-extern void IpPanelSetMode(s32, s32, s32);
 extern void BtlUnitInfoOpen(s32, Actor *);
 extern void BtlCaptionClose(void);
 extern void MenuTacticsOpen(void);
 extern void BtlFindOpenSpots(f32 *, s32);
-extern void IpGaugeClearActor(void);
 extern void BattleFree(void *);
 
 void BtlTargetMenuLoad(s32 *pack) {

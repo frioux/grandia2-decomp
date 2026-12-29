@@ -50,6 +50,8 @@ modules (`BTL_*`), which is something else.
 | 12D040–12ECA0 | `fx_unit` | what is shown at each unit: rings and motes of its preparation, icons of ailments, the label of a failed move, the mark of damage to come |
 | 12ECA0–12F148 | `fx_afterimage` | the images that trail behind a unit |
 | 12F148–131490 | `fx_trace` | the traces of weapons and the trails of points, and the debug page for their colours |
+| 131490–1330D0 | `item_drop` | what beaten enemies drop: the choice, and the coins and items that fall |
+| 1330D0–1361E8 | `ip_gauge` | the turn gauge, the members' panels, the light of the rage gauge, the radar |
 
 ### How they call each other
 

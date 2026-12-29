@@ -11,6 +11,7 @@
 #include "btl_tables.h"
 #include "btl_sound.h"
 #include "btl_env.h"
+#include "btl_drop.h"
 
 typedef struct {
     s32 name;
@@ -268,7 +269,6 @@ extern s32 btlLoadUnit;
 extern s32 btlPictureStage;
 extern s32 btlPictureStep;
 extern ModuleInit ModuleEntry(void *);
-extern void EffectTexturesLoad(void);
 extern s16 *btlMoveVoices;
 extern BtlTexList btlFxTexList;
 extern BtlTexList btlShadowTexList;
@@ -281,7 +281,6 @@ extern s32 btlPictureIndex;
 extern void BtlTargetMenuLoad(s32 *pack);
 extern void FxHitLoad(s32 *pack);
 extern void UnitEffectAssetsLoad(s32 *pack);
-extern void BtlDropModelsLoad(s32 *pack);
 extern void BtlChunkUnpack(u8 **, void *);
 extern void ModelTexIdAdd(void *, u32);
 extern void ModelSwapNode(void *a, void *b, void *c);

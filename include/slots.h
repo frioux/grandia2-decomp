@@ -344,7 +344,7 @@
 #define njCnkEasyDrawMotion ((void (*)(void *, s32, f32))*(s32 *)njCnkEasyDrawMotionSlot)
 #define njCnkEasyDrawMotionLinkSlot 0x100474
 #define njCnkEasyDrawObjectSlot 0x100478
-#define njCnkEasyDrawObject ((s32 (*)(void *))*(s32 *)njCnkEasyDrawObjectSlot)
+#define njCnkEasyDrawObject ((void (*)(void *))*(s32 *)njCnkEasyDrawObjectSlot)
 #define njCnkEasyDrawShapeMotionSlot 0x10047C
 #define njCnkEasyDrawShapeMotionLinkSlot 0x100480
 #define njCnkEasyMultiDrawModelSlot 0x100484
@@ -827,6 +827,7 @@
 #define njSetQuadTextureSlot 0x1009F4
 #define njSetQuadTexture ((void (*)(s32, u32))*(s32 *)njSetQuadTextureSlot)
 #define njSetQuadTextureColorSlot 0x1009F8
+#define njSetQuadTextureColor ((void (*)(u32))*(s32 *)njSetQuadTextureColorSlot)
 #define njSetQuadTextureGSlot 0x1009FC
 #define func_0025D158Slot 0x100A00
 #define njSetScreenSlot 0x100A04

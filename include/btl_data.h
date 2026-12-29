@@ -195,7 +195,14 @@ typedef struct {
     s16 radius;             /* +0x40 */
     u8 unk42[2];
     u8 ability;             /* +0x44 */
-    u8 unk45[0x1B];
+    u8 unk45[3];
+    s32 experience;         /* +0x48: what it is worth */
+    s32 skill;
+    s32 magic;              /* +0x50 */
+    s32 money;              /* +0x54 */
+    s16 items[2];           /* +0x58: it may drop */
+    s8 itemRates[2];        /* +0x5C: in percent; above 120, tenths more */
+    u8 unk5E[2];
     ActionSet patterns[4];  /* +0x60 */
 } EnemyTemplate; /* 0x78 */
 

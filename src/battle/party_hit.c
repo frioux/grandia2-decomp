@@ -9,6 +9,7 @@
 #include "btl_sound.h"
 #include "btl_camera.h"
 #include "btl_move.h"
+#include "btl_ip.h"
 
 #define SIN(a) (njSin(a))
 #define COS(a) (njCos(a))
@@ -85,9 +86,7 @@ extern void FxHitSpawn(s32, s32, f32 *, s32);
 extern void ActorCalcPartySheet(Actor *, s32 *, s32);
 extern f32 BtlMotionKeyTime(Actor *, s32, s32);
 extern void BtlMotionSetTime(Actor *, f32);
-extern void IpGaugeSetShown(s32);
 extern void BtlFadeStart(s32, s32, s32, s32);
-extern void IpPanelSetMode(s32, s32, s32);
 extern ChrParam *btlChrParams;
 extern f32 btlUnitEvadeCounterChance[];
 extern s32 BtlUnitAttackReaches(Actor *);

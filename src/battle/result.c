@@ -6,6 +6,7 @@
 #include "slots.h"
 #include "btl_list.h"
 #include "btl_unit.h"
+#include "btl_ip.h"
 
 
 typedef struct {
@@ -14,7 +15,6 @@ typedef struct {
 } Level;
 
 extern Level *gLevelTables;
-extern void IpPanelSetMode(s32, s32, s32);
 extern u8 D_0016AB40[5][0x12];
 extern void TextRender(void *, s32, s32);
 extern void *btlVictoryPropTexList;

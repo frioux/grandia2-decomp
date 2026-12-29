@@ -470,13 +470,13 @@ void BtlCaptionDraw(void) {
     if (actor->index < 4) {
         njSetQuadTexture(2, color);
         BtlSpriteDraw(&scale, &btlCaptionPortraitSprites[((MemberData *)actor->data)->character], box->x + w->slide, 268.0f, SCALE);
-    } else if (sheet->unk12C > 0xFFFF) {
+    } else if (sheet->drop > 0xFFFF) {
         njSetTextureFn(btlFxTexList);
         njSetQuadTexture(1, color);
         BtlSpriteDraw(&scale, btlCaptionDropStarSprite, box->x + 164.0f, box->y + 60.0f, SCALE);
-        if (sheet->unk12C > 0x1FFFF) {
+        if (sheet->drop > 0x1FFFF) {
             BtlSpriteDraw(&scale, btlCaptionDropStarSprite, box->x + 164.0f + 28.0f, box->y + 60.0f, SCALE);
-            if (sheet->unk12C > 0x2FFFF) {
+            if (sheet->drop > 0x2FFFF) {
                 BtlSpriteDraw(&scale, btlCaptionDropStarSprite, box->x + 164.0f + 56.0f, box->y + 60.0f, SCALE);
             }
         }

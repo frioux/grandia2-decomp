@@ -10,6 +10,8 @@
 #include "btl_unit.h"
 #include "btl_sound.h"
 #include "btl_draw.h"
+#include "btl_ip.h"
+#include "btl_drop.h"
 
 
 #define ADD_CLAMP(total, amount, max) \
@@ -63,15 +65,12 @@ extern u8 btlResultPortraitTexList[];
 extern char D_0016ABA0[];
 extern char D_0016ABC8[];
 extern char D_0016ABF0[];
-extern void BtlHudSetVisible(s32);
 extern void BtlFadeStart(s32, s32, u32, s32);
 extern void MessageShow(char *, s32, s32);
 extern void MessageClose(void);
 extern u8 btlFxTexList[];
 extern void *btlMenuTexList;
 extern void *btlMenuTextures;
-extern s32 btlDropPurseCount;
-extern s32 btlDropPurses[];
 extern const Uv btlResultDigitUv[];
 extern const Glyph btlHudDamageDigitSprites[];
 extern const Glyph D_0016AE18[];
