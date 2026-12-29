@@ -1,5 +1,3 @@
-#pragma nosched
-/* score 845. */
 #include "common.h"
 
 typedef struct {
@@ -16,36 +14,34 @@ typedef struct {
 } In;
 
 void ChrTenantSetFlagsFromDef(Out *out, In *in) {
-    s32 options = in->flags;
-    s32 base;
-    s32 second;
-    s32 third;
-    s32 flags;
+    s16 f;
+    u16 a, b, c, d;
 
+    f = in->flags;
     out->more = 0;
-    base = ~(options & 1) & 0xCAF;
-    second = !(options & 2) ? base : base & 0xC8F;
-    third = !(options & 4) ? second : second & 0xCAD;
-    flags = !(options & 0x20) ? third : third & 0xCAB;
-    out->flags = flags;
-    flags |= in->kind << 4;
-    out->flags = flags;
-    flags = (in->flags & 0x80) ? flags & 0xFDFF : flags | 0x200;
-    out->flags = flags;
-    if (in->flags & 8) {
-        out->flags &= 0xFFF7;
+    a = 0xCAF & ~(f & 1);
+    b = a & 0xC8F;
+    if (!(f & 2)) b = a;
+    c = b & 0xCAD;
+    if (!(f & 4)) c = b;
+    d = c & 0xCAB;
+    if (!(f & 0x20)) d = c;
+    out->flags = d;
+    out->flags |= in->kind << 4;
+    if (in->flags & 0x80) {
+        out->flags &= ~0x200;
+    } else {
+        out->flags |= 0x200;
     }
-    if (in->flags & 4) {
-        out->flags &= 0xFBFF;
+    if (in->flags & 8) out->flags &= ~8;
+    if (in->flags & 4) out->flags &= ~0x400;
+    if (in->flags & 0x40) out->flags &= ~0x800;
+    if (in->flags & 0x100) out->more |= 2;
+    if (out->flags & 1) {
+        out->flags |= 2;
+    } else {
+        out->flags &= ~2;
     }
-    if (in->flags & 0x40) {
-        out->flags &= 0xF7FF;
-    }
-    if (in->flags & 0x100) {
-        out->more |= 2;
-    }
-    flags = out->flags;
-    out->flags = (flags & 1) ? flags | 2 : flags & 0xFFFD;
     out->flags |= 0x1000;
     out->more |= 1;
 }
