@@ -55,9 +55,10 @@ extern void ObjMotionHoldEndTenantModel();
 extern f32 InvSqrt(f32 x);
 
 void ChrTenantMoveUpdate(Obj1D4518 *o) {
+    f32 k_0_0f = 0.0f;
     f32 next[4];
     Model1D4518 *m = o->model;
-    Model1D4518 *to;
+    Model1D4518 *to_2;
     Floor1D4518 *floor;
     Lead1D4518 *lead;
     f32 *v;
@@ -74,6 +75,7 @@ void ChrTenantMoveUpdate(Obj1D4518 *o) {
     }
     floor = o->floor;
     if (((floor != 0) && (floor->kind == 0x10)) && (floor->flags & 1)) {
+        Model1D4518 *to;
         to = o->model;
         to->pos[0] += floor->move[0];
         to->pos[1] += floor->move[1];
@@ -85,9 +87,9 @@ void ChrTenantMoveUpdate(Obj1D4518 *o) {
     v = o->vel;
     if (o->flags & 4) {
         if ((o->floor != 0) && (slide < 0.01f)) {
-            o->vel[1] = 0.0f;
+            o->vel[1] = k_0_0f;
         } else {
-            o->vel[1] -= (o->vel[1] == 0.0f) ? (8.166667f) : (16.333334f);
+            o->vel[1] -= (o->vel[1] == k_0_0f) ? (8.166667f) : (16.333334f);
             if (o->vel[1] < (-200.0f)) {
                 o->vel[1] = -200.0f;
             }
@@ -109,13 +111,14 @@ void ChrTenantMoveUpdate(Obj1D4518 *o) {
             o->floor = func_001DE748(o->model->pos, o->vel, o->radius);
             o->touched = mapPolyHitFlags;
             if (mapPolyHitFlags & 4) {
-                o->vel[0] = 0.0f;
-                o->vel[1] = 0.0f;
-                o->vel[2] = 0.0f;
+                o->vel[0] = k_0_0f;
+                o->vel[1] = k_0_0f;
+                o->vel[2] = k_0_0f;
             }
         }
     }
     if (o->flags & 0x10) {
+        Model1D4518 *to;
         o->lead->flags &= 0xF;
         lead = o->lead;
         if (lead->trail != 0) {
@@ -127,16 +130,16 @@ void ChrTenantMoveUpdate(Obj1D4518 *o) {
             }
         }
     }
-    to = o->model;
+    to_2 = o->model;
     x = o->vel[0];
     y = o->vel[1];
     z = o->vel[2];
-    next[0] = to->pos[0] + x;
-    next[1] = to->pos[1] + y;
-    next[2] = to->pos[2] + z;
-    to->pos[0] = next[0];
-    to->pos[1] = next[1];
-    to->pos[2] = next[2];
+    next[0] = to_2->pos[0] + x;
+    next[1] = to_2->pos[1] + y;
+    next[2] = to_2->pos[2] + z;
+    to_2->pos[0] = next[0];
+    to_2->pos[1] = next[1];
+    to_2->pos[2] = next[2];
     o->speed = sqrtf(((x * x) + (y * y)) + (z * z));
     do {
     }
@@ -171,7 +174,7 @@ void ChrTenantMoveUpdate(Obj1D4518 *o) {
             if (z < (-1.0f)) {
                 z = -1.0f;
             }
-            if (0.0f < x) {
+            if (k_0_0f < x) {
                 heading = -((s32) ((acosf(-z) * 65536.0) / 6.283184));
             } else {
                 heading = (acosf(-z) * 65536.0) / 6.283184;
@@ -190,7 +193,7 @@ void ChrTenantMoveUpdate(Obj1D4518 *o) {
             o->vel[0] *= 0.5f;
             o->vel[2] *= 0.5f;
         } else {
-            o->vel[0] = (o->vel[2] = 0.0f);
+            o->vel[0] = (o->vel[2] = k_0_0f);
         }
     }
 }

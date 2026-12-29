@@ -64,18 +64,18 @@ void ChrTenantStepMove(Act1D4088 *o, Step1D4088 *step) {
                 f32 rise;
                 f32 k;
 
-                v[0] = step->to[0] - m->x;
                 v[1] = to[1] - m->y;
                 v[3] = 0.0f;
+                v[0] = step->to[0] - m->x;
                 v[2] = to[2] - m->z;
                 len = VuVecDot(v, v);
                 frames = sqrtf(len) / speed;
                 rise = frames * 8.166667f + (to[1] - o->model->y) / frames;
                 k = InvSqrt(len) * speed;
+                o->velX = v[0] * k;
                 o->speed = speed;
                 o->velY = rise;
                 o->velZ = v[2] * k;
-                o->velX = v[0] * k;
                 ObjSetMotionTenantModel(o->model, 4);
                 if (!(step->flags & 0x20)) {
                     v[1] = 0.0f;
@@ -103,18 +103,18 @@ void ChrTenantStepMove(Act1D4088 *o, Step1D4088 *step) {
 
                 v[0] = step->to[0] - m->x;
                 v[1] = to[1] - m->y;
-                v[3] = 0.0f;
                 v[2] = to[2] - m->z;
+                v[3] = 0.0f;
                 len = VuVecDot(v, v);
                 inv = InvSqrt(len);
                 dist = sqrtf(len);
                 if (speed < dist) {
                     f32 k = inv * speed;
 
+                    o->velX = v[0] * k;
                     o->speed = speed;
                     o->velY = v[1] * k;
                     o->velZ = v[2] * k;
-                    o->velX = v[0] * k;
                     if (o->flags & 4) {
                         if (__builtin_fabsf(v[0]) < 0.5f && __builtin_fabsf(v[2]) < 0.5f) {
                             o->speed = dist;
@@ -146,11 +146,11 @@ void ChrTenantStepMove(Act1D4088 *o, Step1D4088 *step) {
                 o->flags &= 0xFF7F;
             }
             if (step->speed <= 0.0f) {
-                o->speed = 0;
                 o->flags |= 0x80;
                 o->velX = 0;
                 o->velY = 0;
                 o->velZ = 0;
+                o->speed = 0;
                 step->state = 3;
             } else {
                 o->speed = sqrtf(VecDotTenant(v, v));

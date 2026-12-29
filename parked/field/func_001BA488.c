@@ -113,8 +113,8 @@ void func_001BA488(RowPos *pos, s32 member, s32 slot) {
     sprite.p.y = pos->y;
     DrawSprite2D(&sprite, 1, -16.0f, 0x22);
     sprite.tlist = &gMenuTexList;
-    sprite.p.x = pos->x;
     sprite.tanim = D_00241FA8;
+    sprite.p.x = pos->x;
     sprite.p.y = pos->y;
     DrawSprite2D(&sprite, info->icon, -16.0f, 0x22);
     sprite.tanim = D_002414A8;

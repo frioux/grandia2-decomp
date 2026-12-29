@@ -69,9 +69,9 @@ s32 func_001D1DF0(f32 *at, Box1D1B78 *box) {
     y = box->y;
     z = box->z;
     if (box->parent != 0) {
-        z += box->parent->z;
         x += box->parent->x;
         y += box->parent->y;
+        z += box->parent->z;
     }
     p = at;
     x += *p++;
@@ -87,8 +87,8 @@ s32 func_001D1DF0(f32 *at, Box1D1B78 *box) {
         v[3] = 1.0f;
         p = D_00238B90[i];
         v[0] = *p++;
-        v[1] = p[0];
         v[2] = p[1];
+        v[1] = p[0];
         v[0] *= sx;
         v[1] *= sy;
         v[2] *= sz;

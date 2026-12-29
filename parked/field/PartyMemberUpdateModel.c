@@ -132,8 +132,8 @@ void PartyMemberUpdateModel(Member *m, s32 order) {
             }
             p = &chrLadderWork[which];
             at.x = p->x + (angle * s);
-            at.y = p->y;
             at.z = p->z + (angle * c);
+            at.y = p->y;
             ObjSetMotionNumberPartyModel(m->model, 2);
             func_001F78D0(m, &at, 0, 10.0f);
         }

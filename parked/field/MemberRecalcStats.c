@@ -50,10 +50,11 @@ typedef struct {
 } Member;
 
 extern u8 *mapModelTable;
-extern SkillTable *D_0023A378;
+extern SkillTable *const D_0023A378;
 extern Effect *D_0023A384[];
 
 Member *MemberRecalcStats(Member *m, s16 slot, s16 item, s16 level, s16 mode) {
+    SkillTable *table = D_0023A378;
     s16 hp = m->maxHp;
     s16 sp = m->maxSp;
     s16 mp = m->maxMp;
@@ -65,7 +66,8 @@ Member *MemberRecalcStats(Member *m, s16 slot, s16 item, s16 level, s16 mode) {
         Item *items = (Item *) mapModelTable;
         Item *it = &items[item];
         Skill *skill = (Skill *) (((u8 *) items) + it->skill);
-        SkillTable *table = &D_0023A378[skill->table];
+        table = D_0023A378;
+        table += skill->table;
         if (table->level[level][1] == 0) {
             level = 0;
             item = 0;

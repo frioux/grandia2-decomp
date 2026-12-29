@@ -52,7 +52,7 @@ s32 ItemEffectCanApply(Effect1C7F50 *e, s32 who) {
     s32 targets[4];
     Member1C7F50 now;
     Pack1C7F50 *pack = gSaveData;
-    Member1C7F50 *member;
+    Member1C7F50 *member = gMembers;
     Gain1C7F50 *gain;
     s32 count;
     s32 i;
@@ -95,7 +95,8 @@ s32 ItemEffectCanApply(Effect1C7F50 *e, s32 who) {
         return 0;
     }
     for (i = 0; i < count; i++) {
-        member = &gMembers[targets[i]];
+        member = gMembers;
+        member += targets[i];
         gain = &gMenuPartyChanges->gain[targets[i]];
         (*(s32 (**)(Member1C7F50 *, Member1C7F50 *, s32))memcpySlot)(&now, member, sizeof(Member1C7F50));
         MemberRecalcStats(&now, 0, 0, 0, 3);

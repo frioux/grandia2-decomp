@@ -68,24 +68,24 @@ s32 AreaTriggerBoxTestSphere(void *arg0, Box1D1B78 *box) {
     y = box->y;
     z = box->z;
     if (box->parent != 0) {
-        z += box->parent->z;
         x += box->parent->x;
         y += box->parent->y;
+        z += box->parent->z;
     }
     MtxTranslate(x, y, z);
     if (turned) {
         MtxRotateVec(box->rot);
     }
     MtxScaleV(box->angle);
-    sx = box->size[0] * 0.5f - 20.0f;
     sy = box->size[1] * 0.5f - 20.0f;
     sz = box->size[2] * 0.5f - 20.0f;
+    sx = box->size[0] * 0.5f - 20.0f;
     for (i = 0; i < 8; i++) {
         v[3] = 1.0f;
         p = D_00238B10[i];
         v[0] = *p++;
-        v[1] = p[0];
         v[2] = p[1];
+        v[1] = p[0];
         v[0] *= sx;
         v[1] *= sy;
         v[2] *= sz;

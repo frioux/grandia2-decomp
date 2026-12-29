@@ -1,4 +1,3 @@
-/* Score 1145: right length; registers, operands or order differ. */
 #include "common.h"
 #include "field_draw.h"
 
@@ -35,9 +34,9 @@ extern MenuState gMenuState;
 extern Party *gSaveData;
 extern Chara *gMembers;
 extern s32 gMenuMemberCount;
-extern const s32 gMenuMembers[];
+extern s32 gMenuMembers[];
 extern u16 gMenuPage;
-extern void MenuDrawHighlightBar(s32 width, s32 height, f32 x, f32 y);
+extern void MenuDrawHighlightBar(f32 x, f32 y, s32 width, s32 height);
 extern void MenuTacticsDrawChoices(s32 chosen);
 
 void MenuTacticsDrawWindows(void) {
@@ -49,8 +48,9 @@ void MenuTacticsDrawWindows(void) {
     Party *party;
     s32 cursor;
     s32 member;
-    Chara *chara;
+    Chara *chara = gMembers;
     s32 i;
+
     cursor = gMenuState.cursor;
     party = gSaveData;
     window = gMovingWindows;
@@ -62,7 +62,7 @@ void MenuTacticsDrawWindows(void) {
     sprite.sy = 1.0f;
     sprite.ang = 0;
     if (window->window.unk0 != 0) {
-        MenuDrawHighlightBar(128, 32, window->window.x + 96.0f, window->window.y + (cursor * 40));
+        MenuDrawHighlightBar(window->window.x + 96.0f, window->window.y + (cursor * 40), 128, 32);
         if (gMenuPage == 0x6000) {
             for (i = 0; i < 5; i++) {
                 pri[i] = -16.0f;
@@ -85,16 +85,14 @@ void MenuTacticsDrawWindows(void) {
         sprite.p.y = window->window.y + 0.0f;
         DrawSprite2D(&sprite, (party->style & 0xF) + 2, pri[0], 0x22);
         for (i = 0; i < gMenuMemberCount; i++) {
+            member = gMenuMembers[i];
+            chara = gMembers;
+            chara += member;
+            sprite.tanim = faces.anim;
             sprite.p.x = window->window.x;
             sprite.p.y = window->window.y + ((i + 1) * 40);
-            member = gMenuMembers[i];
-            chara = &gMembers[member];
             sprite.tlist = &msgFaceTexList;
-            sprite.tanim = faces.anim;
-            do {
-                faces.anim[member].texid = i;
-            }
-            while (0);
+            faces.anim[member].texid = i;
             DrawSprite2D(&sprite, member, pri[i + 1], 0x22);
             sprite.p.x = window->window.x + 96.0f;
             sprite.tlist = &gMenuTexList;

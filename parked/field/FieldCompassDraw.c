@@ -82,6 +82,7 @@ extern void MsgBuildFromString(u8 *text, s32 length);
 extern Actor *PartyMemberGet(s32 index);
 
 s32 FieldCompassDraw(void) {
+    f32 k_0_2f = 0.2f;
     NJS_POINT3 way;
     Place *place = D_0023A394;
     Anims anims = D_00240BE0;
@@ -207,7 +208,7 @@ s32 FieldCompassDraw(void) {
             if (D_002373EC <= 1600.0f) {
                 size = (D_002373EC / 1600.0f) * 0.8f;
             } else {
-                size = (((D_002373EC - 1600.0f) / 5900.0f) * 0.2f) + 0.8f;
+                size = (((D_002373EC - 1600.0f) / 5900.0f) * k_0_2f) + 0.8f;
             }
         } else {
             size = 1.0f;

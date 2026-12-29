@@ -70,16 +70,16 @@ void func_001BAE50(SpellPlace *place, s32 id, s32 level, s32 member) {
     Number number;
     Item *items;
     Item *item = &items[id];
-    SpellTree *tree;
-    Spell *spell;
+    SpellTree *tree = D_0023A374;
+    Spell *spell = D_0023A37C;
     Bars bars;
     s32 total;
     s32 i;
     items = mapModelTable;
+    number.color = 0;
     number.padding = 1;
     number.wide = 1;
     tree = D_0023A374;
-    number.color = 0;
     number.suffix = 0;
     spell = D_0023A37C;
     number.pri = -16.0f;
@@ -97,14 +97,14 @@ void func_001BAE50(SpellPlace *place, s32 id, s32 level, s32 member) {
         do {
         }
         while (0);
-        spell = &D_0023A37C[tree->step[level].spell];
+        spell += tree->step[level].spell;
         sprite.p.y = place->y;
-        sprite.sy = 1.0f;
-        sprite.p.x = place->x + 24.0f;
-        sprite.p.z = 0.0f;
-        sprite.sx = 1.0f;
-        sprite.ang = 0;
         sprite.tanim = D_00237A60;
+        sprite.sx = 1.0f;
+        sprite.sy = 1.0f;
+        sprite.p.z = 0.0f;
+        sprite.p.x = place->x + 24.0f;
+        sprite.ang = 0;
         DrawSprite2D(&sprite, 1, -16.0f, 0x22);
         sprite.tlist = &gMenuTexList;
         if (total < tree->step[level].need) {

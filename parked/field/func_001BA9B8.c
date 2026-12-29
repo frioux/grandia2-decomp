@@ -69,10 +69,10 @@ void func_001BA9B8(SkillPlace *place, s32 id, s32 level) {
     NJS_TEXANIM bar;
     s32 total;
     s32 i;
+    number.wide = 1;
     item = &items[id];
     items = mapModelTable;
     number.padding = 1;
-    number.wide = 1;
     number.suffix = 0;
     skill = D_0023A384;
     number.pri = -16.0f;
@@ -89,13 +89,13 @@ void func_001BA9B8(SkillPlace *place, s32 id, s32 level) {
         skill = &D_0023A384[tree->step[level].skill];
     }
     D_00237A60[1].texid = place->name;
+    sprite.p.y = place->y;
     sprite.sy = 1.0f;
     sprite.p.x = place->x + 24.0f;
-    sprite.p.y = place->y;
+    sprite.tlist = &gMenuTextTexList;
     sprite.p.z = 0.0f;
     sprite.sx = 1.0f;
     sprite.ang = 0;
-    sprite.tlist = &gMenuTextTexList;
     sprite.tanim = D_00237A60;
     DrawSprite2D(&sprite, 1, -16.0f, 0x22);
     do {
@@ -107,8 +107,8 @@ void func_001BA9B8(SkillPlace *place, s32 id, s32 level) {
     sprite.tlist = &gMenuTexList;
     if (total < tree->step[level].need) {
         if (place->mode == 2) {
-            sprite.p.y = place->y + 24.0f;
             sprite.p.x = place->x + 216.0f;
+            sprite.p.y = place->y + 24.0f;
             bar = D_00240E40;
             do {
             }
@@ -122,9 +122,9 @@ void func_001BA9B8(SkillPlace *place, s32 id, s32 level) {
         }
         return;
     }
+    sprite.tanim = D_00242178;
     sprite.p.x = place->x;
     sprite.p.y = place->y;
-    sprite.tanim = D_00242178;
     DrawSprite2D(&sprite, skill->icon, -16.0f, 0x22);
     sprite.tanim = D_002414A8;
     if (tree->step[level].rank != 0) {

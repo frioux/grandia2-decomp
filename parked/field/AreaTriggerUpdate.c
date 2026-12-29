@@ -72,7 +72,8 @@ void AreaTriggerUpdate(Obj1D1020 *o) {
     Thing1D1020 *t;
     Thing1D1020 *found;
     Model1D1020 *m;
-    s32 i;
+    Model1D1020 *m_2;
+    u32 i;
     switch (D_00238B08) {
         case 0:
             best = 50.0f;
@@ -112,10 +113,10 @@ void AreaTriggerUpdate(Obj1D1020 *o) {
         }
             D_00246D70 = FldDirXZToAngle(D_00246D74[0], D_00246D7C);
             o->heading = D_00246D70;
+            p[2] = D_00246D7C * 10.0f;
             D_00246D84 = found;
             p[0] = D_00246D74[0] * 10.0f;
             p[1] = 0.0f;
-            p[2] = D_00246D7C * 10.0f;
             if (func_001D1DF0(p, found) != 0) {
             break;
         }
@@ -177,9 +178,9 @@ void AreaTriggerUpdate(Obj1D1020 *o) {
                     o->vel[2] = D_00246D7C * len;
                     m = D_00246D68;
                     m->moveZ = o->vel[2];
-                    m->moveX = o->vel[0];
                     m->pos[0] += o->vel[0];
                     m->pos[2] += o->vel[2];
+                    m->moveX = o->vel[0];
                     D_00246D6C += d;
                     if (D_00246D80 > D_00246D6C) {
                         break;
@@ -202,15 +203,15 @@ void AreaTriggerUpdate(Obj1D1020 *o) {
             break;
         case 3:
             if (D_00246D64 == 0) {
-            m = o->model;
-            m->anim = 0xD;
-            m->bits &= 0xF7FF;
-            *((s32 *) (&m->time)) = 0;
+            m_2 = o->model;
+            m_2->anim = 0xD;
+            m_2->bits &= 0xF7FF;
+            *((s32 *) (&m_2->time)) = 0;
         }
+            o->heading = D_00246D70;
             o->vel[0] = 0.0f;
             o->vel[1] = 0.0f;
             o->vel[2] = 0.0f;
-            o->heading = D_00246D70;
             if (ChrMotIsEnd(o->model) != 0) {
             o->flags |= 0x80;
             D_00238B08 = 0;

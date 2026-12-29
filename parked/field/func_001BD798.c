@@ -1,4 +1,3 @@
-/* Score 3145: 6 instructions shorter than the disc. */
 #include "common.h"
 #include "field_draw.h"
 #include "slots.h"
@@ -69,27 +68,35 @@ extern volatile s32 gMenuFrame;
 extern s32 EvtScnrFlagGet(s32 flag);
 extern u32 ColorFromHue(f32 hue);
 extern void func_001BC248(Gradient *gradient);
-extern void MenuDrawNumber(s32 value, NJS_SPRITE *sprite, s32 arg2, f32 pri, u8 digits);
+extern void MenuDrawNumber(s32 value, NJS_SPRITE *sprite, f32 pri, s32 arg2, u8 digits);
 extern void MemberRecalcStats(Chara *chara, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 
 void func_001BD798(void) {
     Chara chara;
     NJS_SPRITE sprite;
-    NJS_TEXANIM anim = D_00240F80;
-    NJS_POINT2 points[4];
-    s32 tex[4];
+    NJS_TEXANIM anim;
     NJS_POINT2COL poly;
+    NJS_POINT2 points[4];
     u32 colors[4];
+    s32 tex[4];
     Gradient gradient;
     Argb material;
     Panel *panel;
     s32 i;
     s32 index;
+    f32 pri = -16.0f;
+    s32 num;
     s32 member;
     Record *record;
-    InitPoly(&poly, points, colors, tex);
+    num = 4;
+    poly.tex = tex;
+    anim = D_00240F80;
+    poly.col = colors;
+    poly.p = points;
+    poly.num = num;
     panel = D_00237978;
-    material.b = (material.g = (material.r = (material.a = 1.0f)));
+    material.a = 1.0f;
+    material.r = (material.g = (material.b = 1.0f));
     (*(void (**)(Argb *))njSetConstantMaterialSlot)(&material);
     sprite.tlist = &gMenuTexList;
     sprite.ang = 0;
@@ -109,16 +116,16 @@ void func_001BD798(void) {
         } else {
             anim.texid = index;
         }
-        DrawSprite2D(&sprite, 0, -16.0f, 0x22);
-        record = gMenuPartyChanges->records;
-        record += member;
+        DrawSprite2D(&sprite, 0, pri, 0x22);
+        record = &gMenuPartyChanges->records[member];
         if ((gMenuPartyChanges->flags >> member) & 1) {
             record->flash = 15;
         }
         if (record->flash > 0) {
             gradient.x = sprite.p.x;
             gradient.y = sprite.p.y;
-            gradient.width = (gradient.height = 64.0f);
+            gradient.width = 64.0f;
+            gradient.height = 64.0f;
             gradient.color[0] = ColorFromHue((((gMenuFrame + (0 * 0x20)) % 2) * 0.5f) * 65536.0f) & 0x80FFFFFF;
             gradient.color[1] = ColorFromHue((((gMenuFrame + (1 * 0x20)) % 2) * 0.5f) * 65536.0f) & 0x80FFFFFF;
             gradient.color[2] = ColorFromHue((((gMenuFrame + (2 * 0x20)) % 2) * 0.5f) * 65536.0f) & 0x80FFFFFF;
@@ -130,43 +137,40 @@ void func_001BD798(void) {
         sprite.p.y = panel->y + 0.0f;
         sprite.tanim = gMenuDigitAnim;
         sprite.tlist = &gMenuTexList;
-        DrawSprite2D(&sprite, 13, -16.0f, 0x22);
+        DrawSprite2D(&sprite, 13, pri, 0x22);
         sprite.p.x += 32.0f;
-        MenuDrawNumber(chara.hp, &sprite, 1, -16.0f, 4);
+        MenuDrawNumber(chara.hp, &sprite, pri, 1, 4);
         sprite.p.x = panel->x + 64.0f;
         sprite.p.y = panel->y + 24.0f;
-        DrawSprite2D(&sprite, 14, -16.0f, 0x22);
+        DrawSprite2D(&sprite, 14, pri, 0x22);
         sprite.p.x += 32.0f;
-        MenuDrawNumber(chara.mp, &sprite, 1, -16.0f, 4);
+        MenuDrawNumber(chara.mp, &sprite, pri, 1, 4);
         sprite.p.x = panel->x + 64.0f;
         sprite.p.y = panel->y + 48.0f;
-        DrawSprite2D(&sprite, 15, -16.0f, 0x22);
+        DrawSprite2D(&sprite, 15, pri, 0x22);
         sprite.p.x += 32.0f;
-        MenuDrawNumber(chara.sp, &sprite, 1, -16.0f, 4);
+        MenuDrawNumber(chara.sp, &sprite, pri, 1, 4);
         sprite.p.x = panel->x + 4.0f;
         sprite.p.y = panel->y + 72.0f;
         sprite.tlist = &gMenuTexList;
         sprite.tanim = D_00241E68;
         if (chara.status & 0x80) {
             sprite.p.x += 24.0f;
-            DrawSprite2D(&sprite, 7, -16.0f, 0x22);
+            DrawSprite2D(&sprite, 7, pri, 0x22);
         } else {
-            do {
-            }
-            while (0);
             if (chara.status & 0x10) {
-                DrawSprite2D(&sprite, 4, -16.0f, 0x22);
+                DrawSprite2D(&sprite, 4, pri, 0x22);
             } else
                 if (chara.status & 1) {
-                DrawSprite2D(&sprite, 0, -16.0f, 0x22);
+                DrawSprite2D(&sprite, 0, pri, 0x22);
             }
             sprite.p.x += 24.0f;
             if (chara.status & 0x20) {
-                DrawSprite2D(&sprite, 5, -16.0f, 0x22);
+                DrawSprite2D(&sprite, 5, pri, 0x22);
             }
             sprite.p.x += 24.0f;
             if (chara.status & 0x40) {
-                DrawSprite2D(&sprite, 6, -16.0f, 0x22);
+                DrawSprite2D(&sprite, 6, pri, 0x22);
             }
         }
     }

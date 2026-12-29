@@ -47,7 +47,7 @@ s32 func_001D2078(f32 *at, Box1D2078 *box) {
     Vec1D2078 *points = gFieldWorkBuffer;
     s32 flag = box->flags;
     f32 *out = points[0];
-    s32 turned;
+    s32 turned = 0;
     f32 *p;
     f32 x;
     f32 y;
@@ -55,7 +55,7 @@ s32 func_001D2078(f32 *at, Box1D2078 *box) {
     f32 sx;
     f32 sy;
     f32 sz;
-    s32 i;
+    s32 i = 0;
     s32 j;
     s32 n;
     s32 inside;
@@ -71,9 +71,9 @@ s32 func_001D2078(f32 *at, Box1D2078 *box) {
     y = box->y;
     z = box->z;
     if (box->parent != 0) {
-        z += box->parent->z;
         x += box->parent->x;
         y += box->parent->y;
+        z += box->parent->z;
     }
     p = at;
     MtxTranslate(x + *p++, y + p[0], z + p[1]);
@@ -82,8 +82,8 @@ s32 func_001D2078(f32 *at, Box1D2078 *box) {
     }
     MtxScaleV(box->angle);
     sx = box->size[0] * 0.5f;
-    sy = box->size[1] * 0.5f;
     sz = box->size[2] * 0.5f;
+    sy = box->size[1] * 0.5f;
     for (i = 0; i < 8; i++) {
         v[3] = 1.0f;
         p = D_00238C10[i];

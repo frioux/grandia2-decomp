@@ -33,12 +33,15 @@ extern Icons D_002406C0;
 extern MenuState gMenuState;
 extern s32 gMenuMembers[];
 extern MovingWindow *gMovingWindows;
-extern s8 *D_0023A380;
+typedef struct {
+    Skill slot[6];
+} SkillRow;
+extern SkillRow *D_0023A380;
 extern SkillInfo *D_0023A37C;
 extern NJS_TEXLIST gMenuTexList;
 extern NJS_TEXANIM D_00237D18[];
 extern u16 gMenuPage;
-extern volatile s32 D_00246814;
+extern s32 D_00246814;
 extern s32 ScriptVarCompare(u8 width, u16 offset, u32 value, u8 op);
 extern void func_001BBBC8(s32 n, f32 x, f32 y);
 extern void MenuDrawTextCell(NJS_TEXANIM *tanim, s32 n, f32 x, f32 y);
@@ -51,34 +54,27 @@ void MenuUpgradeDrawWindows(void) {
     Layout layout = D_002405F8;
     NJS_SPRITE sprite;
     MovingWindow moving;
-    Icons icons;
-    MovingWindow *windows;
-    s8 *set;
-    SkillInfo *info;
+    MovingWindow *windows = gMovingWindows;
+    SkillRow *set = D_0023A380;
+    SkillInfo *info = D_0023A37C;
+    s32 line = gMenuState.line;
+    Icons icons = D_002406C0;
     s32 member;
-    s32 line;
     s32 i;
+
+    member = gMenuMembers[gMenuState.page];
+    sprite.tlist = &gMenuTexList;
+    sprite.tanim = D_00237D18;
+    sprite.ang = 0;
     sprite.sx = 1.0f;
     sprite.sy = 1.0f;
-    sprite.ang = 0;
     sprite.p.z = 0.0f;
-    sprite.tanim = D_00237D18;
-    set = D_0023A380;
-    sprite.tlist = &gMenuTexList;
-    line = gMenuState.line;
-    windows = gMovingWindows;
-    member = gMenuMembers[gMenuState.page];
-    info = D_0023A37C;
-    icons = D_002406C0;
-    if ((gMenuPage != 0x4000) || (D_00246814 != gMenuPage)) {
+    if ((gMenuPage != 0x4000) || (D_00246814 != 0x4000)) {
         MenuDrawScreenIcon(4, 32.0f, 40.0f);
         MenuDrawTextCell(D_00237D18, 1, 70.0f, 44.0f);
-        sprite.tlist = &gMenuTexList;
     }
-    do {
-    }
-    while (0);
     D_00246814 = gMenuPage;
+    sprite.tlist = &gMenuTexList;
     if ((gMenuPage & 0xF0) == 0) {
         sprite.tanim = D_00237D18;
         sprite.p.x = 70.0f;
@@ -90,17 +86,13 @@ void MenuUpgradeDrawWindows(void) {
     }
     switch (gMenuPage) {
         case 0x4010: {
-            Skill *skill;
-            set += (member * 24) + 0x18;
-            skill = ((Skill *) set) + line;
-            info += skill->kind;
-            if (ScriptVarCompare(1, 8, skill->flag, 3) != 0) {
+            set += member + 1;
+            info += set->slot[line].kind;
+            if (ScriptVarCompare(1, 8, set->slot[line].flag, 3) != 0) {
                 func_001BBBC8(info->help, 40.0f, 408.0f);
             }
             ((s32 (*)(void *, void *, s32)) (*((s32 *) 0x1019A0)))(&moving, &windows[1], sizeof(MovingWindow));
-            do {
-            }
-            while (0);
+
             moving.window.y += 40.0f;
             moving.window.height = 0;
             MenuMovingWindowDrawDivider(&moving, 0);

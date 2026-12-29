@@ -27,9 +27,9 @@ void func_001B9E58(Fighter *fighter, f32 x, f32 y) {
     s32 i;
 
     sprite.tlist = &gMenuTexList;
-    sprite.tanim = D_00241E68;
     sprite.sx = 1.0f;
     sprite.sy = 1.0f;
+    sprite.tanim = D_00241E68;
     sprite.ang = 0;
     sprite.p.z = 0.0f;
     for (i = 0; i < 7; i++) {
