@@ -12,7 +12,6 @@
 #include "field_read.h"
 #include "field_heap.h"
 
-#pragma cc 991111-01
 #define ANG_DEG(a) ((a) * 360.0 / 65536.0)
 
 /* a chunk of the sky's file: the settings of its tiles, one for each time of the day */

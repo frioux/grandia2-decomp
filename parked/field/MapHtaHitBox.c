@@ -2,7 +2,6 @@
  * and px stands for a temporary in the slide (f7, the disc has f1).
  * The plain s = (bd - h) / bv gives f1, but then px and pz tie and swap registers (50): both follow if
  * the first scheduling pass had px's load before pz's. Forms of the loads, do-while weights: no. */
-#pragma cc 991111-01
 #include "common.h"
 #include "slots.h"
 

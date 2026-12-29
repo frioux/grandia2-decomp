@@ -1,5 +1,4 @@
 /* The lens flares. */
-#pragma cc 991111-01
 #include "common.h"
 #include "battle.h"
 #include "slots.h"

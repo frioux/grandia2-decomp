@@ -1,7 +1,6 @@
 /* Third-party library code (newlib, fdlibm-derived): see THIRD_PARTY.md. */
 #include "common.h"
 #include "fdlibm.h"
-#pragma cc 991111-01
 
 extern const f32 __ieee754_expf_halF[];
 extern const f32 __ieee754_expf_ln2HI[];

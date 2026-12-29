@@ -2,7 +2,6 @@
 #include "common.h"
 #include "fdlibm.h"
 #pragma nobuiltin
-#pragma cc 991111-01
 
 f32 __ieee754_asinf(f32);
 f32 __ieee754_sqrtf(f32);

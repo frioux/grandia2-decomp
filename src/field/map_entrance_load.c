@@ -1,5 +1,4 @@
 /* Loading the map's entrances; its own file for the pragma. */
-#pragma cc 991111-01
 #include "common.h"
 #include "slots.h"
 
