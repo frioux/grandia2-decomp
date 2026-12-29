@@ -57,7 +57,7 @@ void SaveMessageDraw(s32 value);
 void SaveSlotRead(s32 port, s32 row);
 void SaveStatusDraw(s32 which);
 s32 SaveCardFormat(s32 port);
-s32 func_00206218(s32 port, s32 row);
+s32 SaveFileWriteStart(s32 port, s32 row);
 s32 SaveFileRead(s32 port, s32 row);
 s32 SaveFileAnalyze(void);
 s32 McGetOperation(void);
@@ -413,7 +413,7 @@ void MenuCardPageUpdate(void) {
                     if (gFieldPad->pressed & 4) {
                     MsgPlaySound(2);
                     if (sub == 0) {
-                        if (func_00206218(port, row) == 0) {
+                        if (SaveFileWriteStart(port, row) == 0) {
                             SaveMessageDraw(1);
                             gMenuCardGaugeState = 1;
                             D_00246808 = 2;

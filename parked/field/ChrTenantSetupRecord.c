@@ -1,18 +1,23 @@
-/* score 295. The model is a union (its stores keep their order). The disc counts j up
- * with a signed compare; a signed j is reversed here, an unsigned one is not. */
+/* score 60: only registers: j (s0 on the disc) is allocated after the two
+ * pointers of the loop over the links, as if it were mentioned twice more. */
 #include "common.h"
 
-typedef union Model {
+typedef union Point {
     struct {
+        f32 x, y, z;
+    } p;
+    f32 v[3];
+} Point;
+
+typedef struct Model {
     s16 kind;
     s16 id;
     u8 pad4[4];
-    f32 pos[3];
+    Point pos;
     u8 pad14[4];
     s32 heading;
     u8 pad1C[0x44];
     f32 height;
-    } u;
 } Model;
 
 typedef struct Part {
@@ -90,7 +95,7 @@ void ChrTenantSetupRecord(Obj *o, Desc *d) {
     Slot *slots = d->slots;
     Model *m;
     s32 i;
-    u32 j;
+    s32 j;
 
     o->kind = 0x15;
     o->id = d->id;
@@ -111,7 +116,10 @@ void ChrTenantSetupRecord(Obj *o, Desc *d) {
         o->places[i] = ChrTenantAreaGet(slots[i].place);
     }
     for (i = 0; i < 4; i++) {
-        for (j = 0; j < 5; j++) {
+        for (j = 0;; j++) {
+            if (j >= 5) {
+                break;
+            }
             o->links[i][j] = ChrTenantTrackGet(slots[i].link[j]);
         }
     }
@@ -128,33 +136,35 @@ void ChrTenantSetupRecord(Obj *o, Desc *d) {
         f32 *q;
         Set *set;
 
-        m->u.heading = o->heading + 0x8000;
+        m->heading = o->heading + 0x8000;
         o->model = m;
-        m->u.kind = 0;
-        m->u.id = d->id + 1000;
-        m->u.heading = o->heading + 0x8000;
-        if (o->unkA & 2) {
-            ChrObjSetMotionMapLoad(m, 0.0f, 4);
-        } else {
-            ChrObjSetMotionMapLoad(m, 0.0f, 1);
-        }
-        set = o->set;
-        q = o->places[0]->pos;
-        m->u.pos[0] = q[0];
-        m->u.pos[1] = q[1];
-        m->u.pos[2] = q[2];
+        do {
+            m->kind = 0;
+            m->id = d->id + 1000;
+            m->heading = o->heading + 0x8000;
+            if (o->unkA & 2) {
+                ChrObjSetMotionMapLoad(m, 0.0f, 4);
+            } else {
+                ChrObjSetMotionMapLoad(m, 0.0f, 1);
+            }
+            set = o->set;
+            q = o->places[0]->pos;
+            m->pos.v[0] = q[0];
+            m->pos.v[1] = q[1];
+            m->pos.v[2] = q[2];
+        } while (0);
         if (set != 0) {
             for (i = 0; i < 3; i++) {
                 Model *part = set->parts[i].model;
 
                 if (part != 0) {
-                    part->u.pos[0] = m->u.pos[0];
-                    part->u.pos[1] = m->u.pos[1];
-                    part->u.pos[2] = m->u.pos[2];
+                    part->pos.v[0] = m->pos.v[0];
+                    part->pos.v[1] = m->pos.v[1];
+                    part->pos.v[2] = m->pos.v[2];
                 }
             }
             if (set->shadow != 0) {
-                ChrTrailFill(set->shadow, m->u.pos, o->time);
+                ChrTrailFill(set->shadow, m->pos.v, o->time);
             }
         }
     }
@@ -163,7 +173,7 @@ void ChrTenantSetupRecord(Obj *o, Desc *d) {
     o->unk46 = 0;
     o->unk48 = 0;
     if (o->flags & 0x10) {
-        f32 reach = m->u.height * 0.5f;
+        f32 reach = m->height * 0.5f;
 
         o->reach = reach;
         if (100.0f < reach) {
