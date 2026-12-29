@@ -34,22 +34,22 @@ typedef struct {
 
 extern Windows D_00240B50;
 extern Table D_00240BC0;
-extern s32 D_002372C0[];
+extern s32 gMenuState[];
 extern s32 D_00237298;
 extern s32 D_0023739C;
 extern s32 D_002373A0[];
 extern s32 D_002378C0;
-extern Party *D_0023A358;
-extern Member *D_0023A360;
+extern Party *gSaveData;
+extern Member *gMembers;
 extern Save *D_0023A390;
 extern s32 D_0024683C;
-extern u16 D_002397EC;
+extern u16 gMenuPage;
 extern NJS_TEXANIM D_00237EA8[];
 extern NJS_TEXANIM D_002410E0[];
 extern NJS_TEXANIM D_00241DF0[];
-extern NJS_TEXLIST D_002397D0;
-extern NJS_TEXLIST D_002397D8;
-extern NJS_TEXLIST D_002397E0;
+extern NJS_TEXLIST gMenuTexList;
+extern NJS_TEXLIST gMenuTextTexList;
+extern NJS_TEXLIST gMenuHeadingTexList;
 extern s32 func_001BEDE0(void);
 extern void func_001A14E8(s32 x, s32 y);
 extern void func_001A4718(s32 count, s32 *list);
@@ -75,16 +75,16 @@ void func_001B5D18(void) {
     s32 j;
     s32 who;
     s32 level;
-    party = D_0023A358;
+    party = gSaveData;
     table = D_00240BC0;
-    sprite.tlist = &D_002397D0;
+    sprite.tlist = &gMenuTexList;
     sprite.tanim = D_00237EA8;
     sprite.ang = 0;
     sprite.sx = 1.0f;
     sprite.sy = 1.0f;
     sprite.p.z = 0.0f;
-    member = D_002372C0[0xC0 / 4];
-    if ((D_002397EC == 0xE800) || (D_002397EC == 0xE810)) {
+    member = gMenuState[0xC0 / 4];
+    if ((gMenuPage == 0xE800) || (gMenuPage == 0xE810)) {
         save = &D_0023A390[member];
         time = save->time / 30;
         D_0023739C = 0;
@@ -96,7 +96,7 @@ void func_001B5D18(void) {
     } else {
         time = (party->time / 30) + func_001BEDE0();
     }
-    sprite.tlist = &D_002397E0;
+    sprite.tlist = &gMenuHeadingTexList;
     sprite.tanim = D_00237EA8;
     sprite.p.x = (windows.window[0].x + 24.0f) + 12.0f;
     sprite.p.y = windows.window[0].y + 216.0f;
@@ -105,12 +105,12 @@ void func_001B5D18(void) {
         func_001B4E10(time, (windows.window[0].x + 456.0f) + 12.0f, windows.window[0].y + 216.0f);
     }
     for (i = 0; i < D_0023739C; i++) {
-        if ((D_002397EC == 0xE800) || (D_002397EC == 0xE810)) {
+        if ((gMenuPage == 0xE800) || (gMenuPage == 0xE810)) {
             who = D_002373A0[i];
             level = D_0023A390[member].level[who];
         } else {
             who = D_002373A0[i];
-            level = D_0023A360[who].level;
+            level = gMembers[who].level;
         }
         do {
         }
@@ -119,7 +119,7 @@ void func_001B5D18(void) {
         pos.y = windows.window[0].y + 240.0f;
         func_001B4FD0(pos, i, who, level);
     }
-    sprite.tlist = &D_002397D8;
+    sprite.tlist = &gMenuTextTexList;
     sprite.tanim = D_00237EA8;
     D_00237EA8[8].texid = 0;
     if (D_00237298 != 0) {
@@ -138,10 +138,10 @@ void func_001B5D18(void) {
             func_001A14E8(windows.window[0].x + 72.0f, (windows.window[0].y + 48.0f) + 12.0f);
         } else {
             for (i = 0; i < 6; i++) {
-                sprite.tlist = &D_002397D0;
+                sprite.tlist = &gMenuTexList;
                 sprite.tanim = D_002410E0;
                 sprite.p.x = windows.window[0].x;
-                if (D_002397EC & 1) {
+                if (gMenuPage & 1) {
                     sprite.p.y = (windows.window[0].y + 48.0f) + (i * 72);
                 } else {
                     do {
@@ -156,7 +156,7 @@ void func_001B5D18(void) {
                 do {
                     if (save->state == 0) {
                         time = save->time / 30;
-                        if (D_002397EC & 1) {
+                        if (gMenuPage & 1) {
                             do {
                                 sprite.p.y = (windows.window[0].y + 48.0f) + (i * 72);
                             }
@@ -168,7 +168,7 @@ void func_001B5D18(void) {
                     }
                 }
                 while (0);
-                if (D_002397EC & 1) {
+                if (gMenuPage & 1) {
                     save = &D_0023A390[D_0024683C + i];
                     do {
                     }
@@ -192,7 +192,7 @@ void func_001B5D18(void) {
                 }
                 D_00237EA8[8].texid++;
             }
-            if (D_002397EC & 1) {
+            if (gMenuPage & 1) {
                 func_001BBEA8(0x240, 0x48, windows.window[0].x, (windows.window[0].y + 48.0f) + ((member - D_0024683C) * 72));
             } else {
                 func_001BBEA8(0x240, 0x18, windows.window[0].x, (windows.window[0].y + 48.0f) + ((member - D_0024683C) * 24));

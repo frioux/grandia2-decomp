@@ -1,5 +1,6 @@
 /* Score 550: right length; registers, operands or order differ. */
 #include "common.h"
+#include "slots.h"
 
 typedef struct {
     u8 id;
@@ -54,9 +55,9 @@ typedef struct {
 } Stats1C84F8;
 
 extern Set1C84F8 *D_0023A374;
-extern Member1C84F8 *D_0023A360;
+extern Member1C84F8 *gMembers;
 extern Skill1C84F8 *D_0023A37C;
-extern u16 D_002397EC;
+extern u16 gMenuPage;
 extern f32 func_001CA070(s32 member, s32 magic);
 extern void func_001C8E60(Member1C84F8 *member, Stats1C84F8 *stats);
 extern s32 func_001C7F50(Use1C84F8 *use, s32 target);
@@ -66,8 +67,8 @@ s32 func_001C84F8(s16 who, s16 book, s16 slot, s32 target) {
     Use1C84F8 use;
     Stats1C84F8 stats;
     Set1C84F8 *set = D_0023A374;
-    Member1C84F8 *member = &D_0023A360[who];
-    Member1C84F8 *other = &D_0023A360[target];
+    Member1C84F8 *member = &gMembers[who];
+    Member1C84F8 *other = &gMembers[target];
     Skill1C84F8 *skill = D_0023A37C;
     s16 cost;
     set += book;
@@ -76,8 +77,8 @@ s32 func_001C84F8(s16 who, s16 book, s16 slot, s32 target) {
         return -1;
     }
     if (slot < 0x3D) {
-        if ((D_002397EC & 0xF000) != 0x4000) {
-            cost = (s32) (*(f32 (**)(f32))0x10193C)((skill->cost * func_001CA070(who, 0)) + 0.001f);
+        if ((gMenuPage & 0xF000) != 0x4000) {
+            cost = (s32) floorf((skill->cost * func_001CA070(who, 0)) + 0.001f);
         } else {
             cost = skill->cost;
         }
@@ -92,7 +93,7 @@ s32 func_001C84F8(s16 who, s16 book, s16 slot, s32 target) {
                 use.unk4 = skill->unk1A;
                 use.unk6 = skill->unk30;
                 use.unk7 = skill->unk36;
-                (*(s32 (**)(Stats1C84F8 *, s32, s32))0x10199C)(&stats, 0, sizeof(Stats1C84F8));
+                (*(s32 (**)(Stats1C84F8 *, s32, s32))memsetSlot)(&stats, 0, sizeof(Stats1C84F8));
                 func_001C8E60(member, &stats);
                 book = set->slot[slot].skill;
                 if (book < 5) {
@@ -133,8 +134,8 @@ s32 func_001C84F8(s16 who, s16 book, s16 slot, s32 target) {
         }
         while (0);
     } else {
-        if ((D_002397EC & 0xF000) != 0x4000) {
-            cost = (s32) (*(f32 (**)(f32))0x10193C)((skill->cost * func_001CA070(who, 1)) + 0.001f);
+        if ((gMenuPage & 0xF000) != 0x4000) {
+            cost = (s32) floorf((skill->cost * func_001CA070(who, 1)) + 0.001f);
         } else {
             cost = skill->cost;
         }

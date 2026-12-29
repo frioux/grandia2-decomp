@@ -63,7 +63,7 @@ typedef struct {
 
 extern Wheel D_00237938;
 extern Surface D_00239E28;
-extern NJS_TEXLIST D_002397D0;
+extern NJS_TEXLIST gMenuTexList;
 extern NJS_TEXANIM D_00241000[];
 extern NJS_TEXANIM D_002410B8[];
 extern Marker D_002381D0[8];
@@ -71,7 +71,7 @@ extern s8 D_002425C8[];
 extern Offsets D_002425D0;
 extern s32 D_002378C0;
 extern void *D_00238264;
-extern s32 func_00192360(s32 flag);
+extern s32 EvtScnrFlagGet(s32 flag);
 extern s32 DrawQuadTexture(Quad *quad);
 extern void DrawSpriteScaled(NJS_SPRITE *sprite, s32 n, f32 pri, u32 attr);
 
@@ -103,7 +103,7 @@ void func_001C0A18(void) {
         ((void (*)(Matrix *, s32)) (*((s32 *) 0x1008F0)))(&matrix, 0x8000);
     }
     ((void (*)(Matrix *)) (*((s32 *) 0x10095C)))(&matrix);
-    sprite.tlist = &D_002397D0;
+    sprite.tlist = &gMenuTexList;
     sprite.tanim = D_00241000;
     sprite.ang = 0;
     if (((D_00237938.unk1C == 0) && (D_00237938.unk24 == 0)) && (0.0f <= D_00237938.pulse)) {
@@ -147,7 +147,7 @@ void func_001C0A18(void) {
             D_00237938.at.y = pos.y;
         }
     }
-    if (func_00192360(0x8DF)) {
+    if (EvtScnrFlagGet(0x8DF)) {
         sprite.sx = (sprite.sy = 1.0f);
         for (n = 0; n < 8; n++) {
             s32 angle;
@@ -156,7 +156,7 @@ void func_001C0A18(void) {
                 continue;
             }
             sprite.tanim = D_002410B8;
-            sprite.tlist = &D_002397D0;
+            sprite.tlist = &gMenuTexList;
             angle = (D_002381D0[n].place & 3) << 14;
             sprite.p.x = ((f32 (*)(s32)) (*((s32 *) 0x100A44)))(angle) * 3.5f;
             sprite.p.z = ((f32 (*)(s32)) (*((s32 *) 0x100598)))(angle) * 3.5f;

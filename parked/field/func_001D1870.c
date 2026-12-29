@@ -1,5 +1,6 @@
 /* Score 685: right length; registers, operands or order differ. */
 #include "common.h"
+#include "slots.h"
 
 typedef struct {
     u8 pad0[8];
@@ -26,9 +27,9 @@ typedef struct {
 } Box1D15A8;
 
 extern f32 D_00238AA8[6][4];
-extern void func_00214658(f32 *v);
-extern void func_00214698(u8 *rot);
-extern void func_002148A8(f32 *v, f32 *out);
+extern void MtxTranslateVec(f32 *v);
+extern void MtxRotateVec(u8 *rot);
+extern void MtxTransformFull(f32 *v, f32 *out);
 extern f32 D_00246D74;
 extern f32 D_00246D78;
 extern f32 D_00246D7C;
@@ -62,7 +63,7 @@ s32 func_001D1870(f32 *at, Box1D15A8 *box, f32 reach) {
     if (!(flags & 4)) {
         turned = 0;
     }
-    (*(s32 (**)())0x10087C)(at);
+    (*(s32 (**)())njPushMatrixExSlot)(at);
     x = box->x;
     y = box->y;
     z = box->z;
@@ -105,11 +106,11 @@ s32 func_001D1870(f32 *at, Box1D15A8 *box, f32 reach) {
             c[2] = z;
             c[3] = 1.0f;
             v[3] = 0;
-            (*(void (**)())0x100A98)(0, flags);
-            func_00214658(c);
-            func_00214698(box->rot);
-            func_002148A8(v, v);
-            func_002148A8(w, w);
+            (*(void (**)())njUnitMatrixSlot)(0, flags);
+            MtxTranslateVec(c);
+            MtxRotateVec(box->rot);
+            MtxTransformFull(v, v);
+            MtxTransformFull(w, w);
             px = w[0];
             do {
                 py = w[1];
@@ -145,6 +146,6 @@ s32 func_001D1870(f32 *at, Box1D15A8 *box, f32 reach) {
         D_00246D7C = -nz;
         D_00246D80 = box->size[i >> 1];
     }
-    (*(void (**)(void))0x10080C)();
+    njPopMatrixEx();
     return r;
 }

@@ -1,6 +1,7 @@
 /* Score 210: right length; which registers hold the looked-up object and its
  * model, and one loop-bound instruction. */
 #include "common.h"
+#include "slots.h"
 
 typedef struct {
     u8 pad0[8];
@@ -55,7 +56,7 @@ void func_001CF6F8(void) {
             end = place + k;
             dx = to[0] - from[0];
             dz = to[1] - from[1];
-            step = (*(f32 (**)(f32))0x101994)((((dx / 5.0f) * (dx / 5.0f)) + ((dz / 5.0f) * (dz / 5.0f))) + ((dz / 5.0f) * (dz / 5.0f)));
+            step = sqrtf((((dx / 5.0f) * (dx / 5.0f)) + ((dz / 5.0f) * (dz / 5.0f))) + ((dz / 5.0f) * (dz / 5.0f)));
             do {
             }
             while (0);

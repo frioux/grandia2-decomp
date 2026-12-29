@@ -1,5 +1,6 @@
 #include "common.h"
 #include "field_draw.h"
+#include "slots.h"
 
 /* the status screen: a member's figures, resistances, elements or skills,
  * and experience */
@@ -39,20 +40,20 @@ typedef struct {
 } SkillPlace;
 
 extern Windows D_002404B8;
-extern s32 D_002372C0[];
+extern s32 gMenuState[];
 extern s32 D_0023739C;
 extern s32 D_002373A0[];
 extern s32 D_002373C0[];
 extern s32 D_002378C0;
-extern Member *D_0023A360;
-extern Screen *D_0023848C;
-extern u16 D_002397EC;
+extern Member *gMembers;
+extern Screen *gMovingWindows;
+extern u16 gMenuPage;
 extern NJS_TEXANIM D_00237C88[];
 extern NJS_TEXANIM D_00237FC0[];
 extern NJS_TEXANIM D_002410E0[];
 extern NJS_TEXANIM D_00241D60[];
 extern NJS_TEXANIM D_00241DF0[];
-extern NJS_TEXLIST D_002397D0;
+extern NJS_TEXLIST gMenuTexList;
 extern void func_001B9518(SkillPlace *place, s32 state, s32 member, s32 level);
 extern void func_001B97F0(s32 member, f32 x, f32 y);
 extern void func_001B9CB8(Member *member, f32 x, f32 y);
@@ -82,20 +83,20 @@ void func_001B0750(void) {
     f32 x;
     s32 i;
     s32 j;
-    who = D_002372C0[0x48 / 4];
-    m = D_0023A360;
-    page = D_002372C0[0x4C / 4];
-    screen = D_0023848C;
+    who = gMenuState[0x48 / 4];
+    m = gMembers;
+    page = gMenuState[0x4C / 4];
+    screen = gMovingWindows;
     id = D_002373A0[who];
     state = D_002373C0[who];
     m += id;
-    sprite.tlist = &D_002397D0;
+    sprite.tlist = &gMenuTexList;
     sprite.tanim = D_00237C88;
     sprite.ang = 0;
     sprite.sx = 1.0f;
     sprite.sy = 1.0f;
     sprite.p.z = 0.0f;
-    if (D_002397EC == 0x3000) {
+    if (gMenuPage == 0x3000) {
         func_001BBD20(3, windows.window[7].x, windows.window[7].y - 56.0f);
         func_001BBC70(D_00237C88, 1, windows.window[7].x + 48.0f, (windows.window[7].y - 48.0f) - 4.0f);
         func_001BBC70(D_00237C88, 3, windows.window[7].x + 24.0f, windows.window[7].y);
@@ -117,7 +118,7 @@ void func_001B0750(void) {
             func_001BBCC8(D_00241DF0, 0, (screen->skills.window.x - 24.0f) - __builtin_fabsf((D_002378C0 % 24) - 12.0f), screen->skills.window.y - 56.0f);
             func_001BBCC8(D_00241DF0, 1, (screen->skills.window.x + 96.0f) + __builtin_fabsf((D_002378C0 % 24) - 12.0f), screen->skills.window.y - 56.0f);
         }
-        (*(void (**)(void *, void *, s32))0x1019A0)(&copy, m, sizeof(Member));
+        memcpy(&copy, m, sizeof(Member));
         func_001C9288(&copy, 0, 0, 0, 3);
         func_001C8998(&copy, -1, 0, 3);
         func_001B97F0(id, screen->skills.window.x + 120.0f, windows.window[0].y);
@@ -126,7 +127,7 @@ void func_001B0750(void) {
         for (i = 0; i < 2; i++) {
             for (j = 0; j < 3; j++) {
                 func_001BBC70(D_00237C88, 2, (screen->skills.window.x + (i * 144.0f)) + 12.0f, ((screen->skills.window.y + 144.0f) + (j * 24.0f)) - 4.0f);
-                sprite.tlist = &D_002397D0;
+                sprite.tlist = &gMenuTexList;
                 D_00237C88[2].texid++;
                 sprite.tanim = D_002410E0;
 sprite.p.x = (screen->skills.window.x + (i * 144.0f)) + 12.0f;
@@ -181,7 +182,7 @@ sprite.p.x += 60.0f;
             for (i = 0; i < 2; i++) {
                 for (j = 0; j < 2; j++) {
                     func_001BBC70(D_00237C88, 2, (windows.window[1].x + (j * 144.0f)) + 12.0f, ((windows.window[1].y + 216.0f) + (i * 24.0f)) - 4.0f);
-                    sprite.tlist = &D_002397D0;
+                    sprite.tlist = &gMenuTexList;
                     D_00237C88[2].texid++;
                     sprite.tanim = D_002410E0;
                     sprite.p.x = ((windows.window[1].x + (j * 144.0f)) + 12.0f) + 60.0f;
@@ -217,14 +218,14 @@ sprite.p.x += 60.0f;
         func_001BBC70(D_00237C88, 3, windows.window[2].x + 36.0f, windows.window[2].y);
         sprite.p.x = (windows.window[2].x + 120.0f) + 12.0f;
         sprite.p.y = windows.window[2].y;
-        sprite.tlist = &D_002397D0;
+        sprite.tlist = &gMenuTexList;
         sprite.tanim = D_002410E0;
         func_001BE7E0(m->exp, &sprite, -16.0f, 1, 7);
         func_001BBCC8(D_002410E0, 17, (windows.window[2].x + 216.0f) + 12.0f, windows.window[2].y);
         func_001BBC70(D_00237C88, 4, windows.window[2].x + 24.0f, windows.window[2].y + 24.0f);
         sprite.p.x = (windows.window[2].x + 120.0f) + 12.0f;
         sprite.p.y = windows.window[2].y + 24.0f;
-        sprite.tlist = &D_002397D0;
+        sprite.tlist = &gMenuTexList;
         sprite.tanim = D_002410E0;
         func_001BE7E0(m->next, &sprite, -16.0f, 1, 7);
         func_001BBCC8(D_002410E0, 17, (windows.window[2].x + 216.0f) + 12.0f, windows.window[2].y + 24.0f);

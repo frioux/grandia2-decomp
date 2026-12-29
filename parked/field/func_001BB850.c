@@ -1,6 +1,7 @@
 /* Score 1518: one saved float register and the quad setup order differ. */
 #include "common.h"
 #include "field_draw.h"
+#include "slots.h"
 
 typedef struct {
     s32 state;
@@ -60,21 +61,21 @@ void func_001BB850(Spotlight *light) {
             }
         }
     }
-    (*(void (**)(s32))0x100A68)(1);
-    (*(void (**)(s32))0x100884)(1);
+    (*(void (**)(s32))njTextureFilterModeSlot)(1);
+    njQuadTextureStart(1);
     color = 0xA0FFFFFF;
     if (light->frames > 0) {
         color = (((s32) ((((light->toShade - light->fromShade) * (light->frames * 0.0625f)) + light->fromShade) * 160.0f)) << 24) | 0xFFFFFF;
     }
-    (*(void (**)(NJS_TEXLIST *))0x100A14)(&D_002397C0);
-    (*(void (**)(s32, u32))0x1009F4)(3, color);
+    (*(void (**)(NJS_TEXLIST *))njSetTextureSlot)(&D_002397C0);
+    njSetQuadTexture(3, color);
     if (light->frames <= 0) {
         halfHeight = light->halfHeight;
         y = light->y;
         x = light->x;
         halfWidth = light->halfWidth;
     } else {
-        rate = ((*(f32 (**)(s32))0x100598)(light->frames << 11) + 1.0f) * 0.5f;
+        rate = (njCos(light->frames << 11) + 1.0f) * 0.5f;
         halfHeight = ((light->halfHeight - light->fromHalfHeight) * rate) + light->fromHalfHeight;
         y = ((light->y - light->fromY) * rate) + light->fromY;
         halfWidth = ((light->halfWidth - light->fromHalfWidth) * rate) + light->fromHalfWidth;
@@ -92,18 +93,18 @@ void func_001BB850(Spotlight *light) {
     quad.u2 = 0.1875f;
     quad.v1 = 0.0625f;
     quad.v2 = 0.1875f;
-    (*(void (**)(Quad *, f32))0x100600)(&quad, 1.0f / 1.22f);
+    (*(void (**)(Quad *, f32))njDrawQuadTextureSlot)(&quad, 1.0f / 1.22f);
     quad.y1 = bottom;
     quad.y2 = 480.0f;
-    (*(void (**)(Quad *, f32))0x100600)(&quad, 1.0f / 1.22f);
+    (*(void (**)(Quad *, f32))njDrawQuadTextureSlot)(&quad, 1.0f / 1.22f);
     quad.x1 = 0.0f;
     quad.x2 = left;
     quad.y1 = top;
     quad.y2 = bottom;
-    (*(void (**)(Quad *, f32))0x100600)(&quad, 1.0f / 1.22f);
+    (*(void (**)(Quad *, f32))njDrawQuadTextureSlot)(&quad, 1.0f / 1.22f);
     quad.x2 = 640.0f;
     quad.x1 = right;
-    (*(void (**)(Quad *, f32))0x100600)(&quad, 1.0f / 1.22f);
+    (*(void (**)(Quad *, f32))njDrawQuadTextureSlot)(&quad, 1.0f / 1.22f);
     quad.x1 = left;
     quad.x2 = x;
     quad.y2 = y;
@@ -112,13 +113,13 @@ void func_001BB850(Spotlight *light) {
     quad.u2 = 0.984375f;
     quad.v1 = 0.25f;
     quad.v2 = 0.984375f;
-    (*(void (**)(Quad *, f32))0x100600)(&quad, 1.0f / 1.22f);
+    (*(void (**)(Quad *, f32))njDrawQuadTextureSlot)(&quad, 1.0f / 1.22f);
     quad.y1 = bottom;
-    (*(void (**)(Quad *, f32))0x100600)(&quad, 1.0f / 1.22f);
+    (*(void (**)(Quad *, f32))njDrawQuadTextureSlot)(&quad, 1.0f / 1.22f);
     quad.x1 = right;
-    (*(void (**)(Quad *, f32))0x100600)(&quad, 1.0f / 1.22f);
+    (*(void (**)(Quad *, f32))njDrawQuadTextureSlot)(&quad, 1.0f / 1.22f);
     quad.y1 = top;
-    (*(void (**)(Quad *, f32))0x100600)(&quad, 1.0f / 1.22f);
-    (*(void (**)(void))0x100880)();
-    (*(void (**)(s32))0x100A68)(0);
+    (*(void (**)(Quad *, f32))njDrawQuadTextureSlot)(&quad, 1.0f / 1.22f);
+    njQuadTextureEnd();
+    (*(void (**)(s32))njTextureFilterModeSlot)(0);
 }

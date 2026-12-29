@@ -1,4 +1,5 @@
 #include "common.h"
+#include "slots.h"
 
 /* use an item on a member; one with a chance of lasting may not be used up */
 
@@ -40,22 +41,22 @@ typedef struct {
     s8 count[0x654];
 } Pack1C8360;
 
-extern Pack1C8360 *D_0023A358;
-extern Item1C8360 *D_0023A368;
-extern Member1C8360 *D_0023A360;
+extern Pack1C8360 *gSaveData;
+extern Item1C8360 *mapModelTable;
+extern Member1C8360 *gMembers;
 extern s32 func_001C7F50(Use1C8360 *use, s32 member);
 extern void func_001C6DE8(Use1C8360 *use, s32 member);
 
 s32 func_001C8360(s16 id, s32 member) {
     Use1C8360 use;
-    Pack1C8360 *pack = D_0023A358;
-    Item1C8360 *item = &D_0023A368[id];
-    Member1C8360 *m = D_0023A360;
+    Pack1C8360 *pack = gSaveData;
+    Item1C8360 *item = &mapModelTable[id];
+    Member1C8360 *m = gMembers;
     Effect1C8360 *effect;
     s32 rate;
     m += member;
     if ((pack->count[id] != 0) && (item->effect != 0xFFFFFFFF)) {
-        effect = (Effect1C8360 *) (((u8 *) D_0023A368) + item->effect);
+        effect = (Effect1C8360 *) (((u8 *) mapModelTable) + item->effect);
         if ((effect->kind == 1) && (m->status & 0x80)) {
             if (!(effect->unk16 & 0x80)) {
                 return -1;
@@ -80,7 +81,7 @@ done:
         return 1;
     }
     if (rate != 100) {
-        if (rate > (*(s32 (**)(void))0x101970)() * 0.000030517578f * 100.0f) {
+        if (rate > syRand() * 0.000030517578f * 100.0f) {
             return 1;
         }
     }

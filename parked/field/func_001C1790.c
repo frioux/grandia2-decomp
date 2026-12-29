@@ -33,9 +33,9 @@ extern s32 D_00238970;
 extern s32 D_00238974;
 extern s32 D_0023739C;
 extern s32 D_002373A0[];
-extern u8 D_002397D8[];
+extern u8 gMenuTextTexList[];
 extern s32 D_00239830;
-extern Member *D_0023A360;
+extern Member *gMembers;
 extern Pad *gFieldPad;
 extern u8 gFieldShopOpen;
 extern void func_0019FA00(s32 text, void *window, s32 line, s32 flags);
@@ -71,7 +71,7 @@ void func_001C1790(void) {
     asked = D_00246BC8.asked;
     who = D_00246BC8.who;
     id = D_002373A0[D_00246BC8.who];
-    member = D_0023A360;
+    member = gMembers;
     member += id;
     group = D_00246BC8.group;
     item = D_00246BC8.item;
@@ -295,7 +295,7 @@ void func_001C1790(void) {
                 }
             }
             if (asked != 0) {
-                func_0019FA00(D_00238970, D_002397D8, 0xA, 0x100);
+                func_0019FA00(D_00238970, gMenuTextTexList, 0xA, 0x100);
             }
         } else
             if (gFieldPad->press & 2) {
@@ -329,12 +329,12 @@ void func_001C1790(void) {
                     MsgPlaySound(0xB);
                     func_001C3DC0(D_00238268, group);
                     func_001C8998(member, -1, *((s16 *) (&D_00246C0C[(group << 8) + item])), 1);
-                    func_0019FA00(D_00238970, D_002397D8, 0xA, 0x100);
+                    func_0019FA00(D_00238970, gMenuTextTexList, 0xA, 0x100);
                 } else {
                     MsgPlaySound(4);
                 }
             } else {
-                func_0019FA00(D_00238974, D_002397D8, 0xA, 0x100);
+                func_0019FA00(D_00238974, gMenuTextTexList, 0xA, 0x100);
                 asked = 2;
                 MsgPlaySound(4);
             }
@@ -509,7 +509,7 @@ sellItem = D_00246BF8[sellGroup] - 6;
                 r = func_001C57C0(D_00246C0C[(sellGroup << 8) + sellItem], 0, 1);
             }
             if (r != (-1)) {
-                func_0019FA00(D_00238970, D_002397D8, 0xA, 0x100);
+                func_0019FA00(D_00238970, gMenuTextTexList, 0xA, 0x100);
                 asked = 1;
                 func_001C2A88();
                 MsgPlaySound(0xB);

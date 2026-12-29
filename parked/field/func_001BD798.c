@@ -1,6 +1,7 @@
 /* Score 3145: 6 instructions shorter than the disc. */
 #include "common.h"
 #include "field_draw.h"
+#include "slots.h"
 
 typedef struct {
     u8 unk0[0x1E];
@@ -57,15 +58,15 @@ inline static void InitPoly(NJS_POINT2COL *poly, void *p, void *col, void *tex) 
 extern NJS_TEXANIM D_00240F80;
 extern Panel D_00237978[];
 extern NJS_TEXLIST D_002397B8;
-extern NJS_TEXLIST D_002397D0;
+extern NJS_TEXLIST gMenuTexList;
 extern NJS_TEXANIM D_002410E0[];
 extern NJS_TEXANIM D_00241E68[];
 extern s32 D_0023739C;
 extern s32 D_002373A0[];
-extern Chara *D_0023A360;
+extern Chara *gMembers;
 extern Party *D_0023A3A8;
 extern volatile s32 D_002378C0;
-extern s32 func_00192360(s32 flag);
+extern s32 EvtScnrFlagGet(s32 flag);
 extern u32 func_001BEC90(f32 hue);
 extern void func_001BC248(Gradient *gradient);
 extern void func_001BE7E0(s32 value, f32 pri, NJS_SPRITE *sprite, s32 arg2, u8 digits);
@@ -89,21 +90,21 @@ void func_001BD798(void) {
     InitPoly(&poly, points, colors, tex);
     panel = D_00237978;
     material.b = (material.g = (material.r = (material.a = 1.0f)));
-    (*(void (**)(Argb *))0x100980)(&material);
-    sprite.tlist = &D_002397D0;
+    (*(void (**)(Argb *))njSetConstantMaterialSlot)(&material);
+    sprite.tlist = &gMenuTexList;
     sprite.ang = 0;
     sprite.sx = 1.0f;
     sprite.sy = 1.0f;
     sprite.p.z = 0.0f;
     for (i = 0, index = 0; i < D_0023739C; i++, index++, panel++) {
         member = D_002373A0[index];
-        ((s32 (*)(void *, void *, s32)) (*((s32 *) 0x1019A0)))(&chara, &D_0023A360[member], 0x6C);
+        ((s32 (*)(void *, void *, s32)) (*((s32 *) 0x1019A0)))(&chara, &gMembers[member], 0x6C);
         func_001C9288(&chara, 0, 0, 0, 3);
         sprite.tlist = &D_002397B8;
         sprite.tanim = &anim;
         sprite.p.x = panel->x + 0.0f;
         sprite.p.y = panel->y + 4.0f;
-        if (func_00192360(0x8DF) != 0) {
+        if (EvtScnrFlagGet(0x8DF) != 0) {
             anim.texid = 0;
         } else {
             anim.texid = index;
@@ -128,7 +129,7 @@ void func_001BD798(void) {
         sprite.p.x = panel->x + 64.0f;
         sprite.p.y = panel->y + 0.0f;
         sprite.tanim = D_002410E0;
-        sprite.tlist = &D_002397D0;
+        sprite.tlist = &gMenuTexList;
         DrawSprite2D(&sprite, 13, -16.0f, 0x22);
         sprite.p.x += 32.0f;
         func_001BE7E0(chara.hp, -16.0f, &sprite, 1, 4);
@@ -144,7 +145,7 @@ void func_001BD798(void) {
         func_001BE7E0(chara.sp, -16.0f, &sprite, 1, 4);
         sprite.p.x = panel->x + 4.0f;
         sprite.p.y = panel->y + 72.0f;
-        sprite.tlist = &D_002397D0;
+        sprite.tlist = &gMenuTexList;
         sprite.tanim = D_00241E68;
         if (chara.status & 0x80) {
             sprite.p.x += 24.0f;

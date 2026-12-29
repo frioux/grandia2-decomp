@@ -43,12 +43,12 @@ typedef struct {
     s8 count[1];
 } Pack1C8998;
 
-extern Item1C8998 *D_0023A368;
-extern Pack1C8998 *D_0023A358;
+extern Item1C8998 *mapModelTable;
+extern Pack1C8998 *gSaveData;
 
 Member1C8998 *func_001C8998(Member1C8998 *m, s8 slot, s16 item, s8 mode) {
-    Item1C8998 *it = D_0023A368;
-    Pack1C8998 *pack = D_0023A358;
+    Item1C8998 *it = mapModelTable;
+    Pack1C8998 *pack = gSaveData;
     Gear1C8998 *gear;
     s32 old;
     s32 id;
@@ -174,7 +174,7 @@ Member1C8998 *func_001C8998(Member1C8998 *m, s8 slot, s16 item, s8 mode) {
                 break;
         }
         if (id != 0) {
-            gear = (Gear1C8998 *) (((u8 *) D_0023A368) + D_0023A368[id].data);
+            gear = (Gear1C8998 *) (((u8 *) mapModelTable) + mapModelTable[id].data);
             hp += gear->hp;
             do {
             }

@@ -1,5 +1,6 @@
 /* Score 2530: 5 instructions longer than the disc. */
 #include "common.h"
+#include "slots.h"
 
 typedef struct {
     u8 pad0[8];
@@ -55,7 +56,7 @@ extern s32 func_001D1870(f32 *at, Thing1D1020 *box, f32 reach);
 extern s32 func_001D1DF0(f32 *at, Thing1D1020 *box);
 extern s32 func_001D2078(f32 *at, Thing1D1020 *box);
 extern s32 func_001D1B78(f32 *at, Thing1D1020 *box);
-extern s32 func_001CEC80(f32 x, f32 z);
+extern s32 FldDirXZToAngle(f32 x, f32 z);
 extern s32 func_001F7810(Obj1D1020 *o, f32 *v, s32 arg2, f32 arg3);
 extern s32 func_00216D88(Model1D1020 *model);
 extern s32 SndAlloc(s32 id);
@@ -109,7 +110,7 @@ void func_001D1020(Obj1D1020 *o) {
             if (func_001D1870(p, found, 50.0f) == 0) {
             break;
         }
-            D_00246D70 = func_001CEC80(D_00246D74[0], D_00246D7C);
+            D_00246D70 = FldDirXZToAngle(D_00246D74[0], D_00246D7C);
             o->heading = D_00246D70;
             D_00246D84 = found;
             p[0] = D_00246D74[0] * 10.0f;
@@ -171,7 +172,7 @@ void func_001D1020(Obj1D1020 *o) {
             if (func_001D2078(p, D_00246D84) != 0) {
                 func_001D1B78(p, D_00246D84);
                 if (0.001f < (__builtin_fabsf(p[0]) + __builtin_fabsf(p[2]))) {
-                    len = (*(f32 (**)(f32))0x101994)((p[0] * p[0]) + (p[2] * p[2]));
+                    len = sqrtf((p[0] * p[0]) + (p[2] * p[2]));
                     o->vel[0] = D_00246D74[0] * len;
                     o->vel[2] = D_00246D7C * len;
                     m = D_00246D68;

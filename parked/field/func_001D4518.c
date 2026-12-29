@@ -1,5 +1,6 @@
 /* Score 2645: register allocation and the order of the float work. */
 #include "common.h"
+#include "slots.h"
 
 typedef struct {
     u8 pad0[8];
@@ -48,14 +49,14 @@ typedef struct {
 } Obj1D4518;
 
 extern s32 D_00239E84;
-extern s32 D_00239E88;
+extern s32 mapPolyHitFlags;
 extern void func_001D4088(s32 script);
 extern Floor1D4518 *func_001DE748(f32 *pos, f32 *vel, f32 radius);
 extern void func_001CF5F0(void *trail, f32 *pos, s32 frame);
 extern void func_001D4B08(Obj1D4518 *o);
 extern void func_001D3998(Model1D4518 *m, s32 motion);
 extern void func_001D39B0();
-extern f32 func_00214870(f32 x);
+extern f32 InvSqrt(f32 x);
 
 void func_001D4518(Obj1D4518 *o) {
     f32 next[4];
@@ -87,7 +88,7 @@ void func_001D4518(Obj1D4518 *o) {
     while (0);
     x = o->vel[0];
     z = o->vel[2];
-    slide = (*(f32 (**)(f32))0x101994)((x * x) + (z * z));
+    slide = sqrtf((x * x) + (z * z));
     v = o->vel;
     do {
     }
@@ -105,7 +106,7 @@ void func_001D4518(Obj1D4518 *o) {
     x = *(v++);
     y = v[0];
     z = v[1];
-    len = (*(f32 (**)(f32))0x101994)(((x * x) + (y * y)) + (z * z));
+    len = sqrtf(((x * x) + (y * y)) + (z * z));
     if (!(len < 0.01f)) {
         touch = (o->flags >> 10) & 3;
         if (!(o->flags & 0x10)) {
@@ -116,8 +117,8 @@ void func_001D4518(Obj1D4518 *o) {
         if (touch != 0) {
             D_00239E84 = touch;
             o->floor = func_001DE748(o->model->pos, o->vel, o->radius);
-            o->touched = D_00239E88;
-            if (D_00239E88 & 4) {
+            o->touched = mapPolyHitFlags;
+            if (mapPolyHitFlags & 4) {
                 o->vel[0] = 0.0f;
                 o->vel[1] = 0.0f;
                 o->vel[2] = 0.0f;
@@ -149,14 +150,14 @@ void func_001D4518(Obj1D4518 *o) {
     to->pos[0] = next[0];
     to->pos[1] = next[1];
     to->pos[2] = next[2];
-    o->speed = (*(f32 (**)(f32))0x101994)(((x * x) + (y * y)) + (z * z));
+    o->speed = sqrtf(((x * x) + (y * y)) + (z * z));
     do {
     }
     while (0);
     do {
         if (!(o->flags & 0x40)) {
             m->bits |= 0xC00;
-            len = (*(f32 (**)(f32))0x101994)((z * z) + (x * x));
+            len = sqrtf((z * z) + (x * x));
             if (o->unkA & 2) {
                 do {
                 }
@@ -185,8 +186,8 @@ void func_001D4518(Obj1D4518 *o) {
     while (0);
     if (o->flags & 0x80) {
         len = (z * z) + (x * x);
-        if (!((*(f32 (**)(f32))0x101994)(len) < 0.1f)) {
-            inv = func_00214870(len);
+        if (!(sqrtf(len) < 0.1f)) {
+            inv = InvSqrt(len);
             z *= inv;
             x *= inv;
             if (1.0f < z) {
@@ -197,9 +198,9 @@ void func_001D4518(Obj1D4518 *o) {
             }
             do {
                 if (0.0f < x) {
-                    heading = -((s32) (((*(f32 (**)(f32))0x101904)(-z) * 65536.0) / 6.283184));
+                    heading = -((s32) ((acosf(-z) * 65536.0) / 6.283184));
                 } else {
-                    heading = ((*(f32 (**)(f32))0x101904)(-z) * 65536.0) / 6.283184;
+                    heading = (acosf(-z) * 65536.0) / 6.283184;
                 }
             }
             while (0);
@@ -216,7 +217,7 @@ void func_001D4518(Obj1D4518 *o) {
     o->model->angle = (o->heading - 0x8000) & 0xFFFF;
     func_001D39B0(m, touch);
     if ((o->floor != 0) && (o->script == 0)) {
-        if (0.5f < (*(f32 (**)(f32))0x101994)((x * x) + (z * z))) {
+        if (0.5f < sqrtf((x * x) + (z * z))) {
             o->vel[0] *= 0.5f;
             o->vel[2] *= 0.5f;
         } else {

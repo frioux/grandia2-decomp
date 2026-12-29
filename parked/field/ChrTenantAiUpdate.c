@@ -1,5 +1,6 @@
 /* Score 735: 2 instructions shorter than the disc. */
 #include "common.h"
+#include "slots.h"
 
 typedef struct {
     s16 op;
@@ -46,9 +47,9 @@ typedef s32 (*Command1D72C8Fn)(Script1D72C8 *script, Act1D72C8 *o, s32 arg2, s32
 extern s16 D_00238D18[];
 extern Command1D72C8Fn D_00238CA0[];
 extern void func_001D6F60(s32 sound, f32 *pos);
-extern void func_001D71E0(Act1D72C8 *o, s32 state);
-extern s32 func_001DB398(Act1D72C8 *o);
-extern s32 func_001D6FD0(Act1D72C8 *o, Script1D72C8 *script);
+extern void ChrTenantAiSetMode(Act1D72C8 *o, s32 state);
+extern s32 ChrTenantCanSeeLeader(Act1D72C8 *o);
+extern s32 ChrTenantCheckLeaveArea(Act1D72C8 *o, Script1D72C8 *script);
 extern void func_001D5650(Act1D72C8 *o);
 extern void func_001D55A8(Act1D72C8 *o, s32 arg1, s32 arg2, f32 arg3, f32 arg4);
 
@@ -56,11 +57,11 @@ inline static void Rearm(Act1D72C8 *o) {
     Sub1D72C8 *p = o->sub;
     if (p != 0) {
         s32 base = p->base;
-        p->timer = (p->range == 0) ? (base) : (base + ((*(s32 (**)(void))0x101970)() % o->sub->range));
+        p->timer = (p->range == 0) ? (base) : (base + (syRand() % o->sub->range));
     }
 }
 
-void func_001D72C8(Act1D72C8 *o, Script1D72C8 *script) {
+void ChrTenantAiUpdate(Act1D72C8 *o, Script1D72C8 *script) {
     f32 unused[4];
     int new_var;
     if (o->sub != 0) {
@@ -81,14 +82,14 @@ void func_001D72C8(Act1D72C8 *o, Script1D72C8 *script) {
     }
     if (o->mode != 0) {
         if (o->flags & 2) {
-            func_001D71E0(o, 3);
+            ChrTenantAiSetMode(o, 3);
             script = o->table[o->area][3];
         }
     }
     if (o->mode == 1) {
         if (o->sub != 0) {
-            if (func_001DB398(o) != 0) {
-                func_001D71E0(o, 2);
+            if (ChrTenantCanSeeLeader(o) != 0) {
+                ChrTenantAiSetMode(o, 2);
                 script = o->table[o->area][2];
             }
         }
@@ -168,7 +169,7 @@ void func_001D72C8(Act1D72C8 *o, Script1D72C8 *script) {
             }
         }
         running = D_00238CA0[op](script, o, arg2, arg3);
-        if (func_001D6FD0(o, script) != 0) {
+        if (ChrTenantCheckLeaveArea(o, script) != 0) {
             return;
         }
         if (o->state == 0) {

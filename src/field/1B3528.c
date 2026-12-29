@@ -35,16 +35,16 @@ typedef struct {
 } Mark;
 
 extern Windows D_00240798;
-extern s32 D_002372C0[];
+extern s32 gMenuState[];
 extern s32 D_0023739C;
 extern s32 D_002373A0[];
 extern s32 D_002373C0[];
 extern u32 D_002373E4;
 extern volatile s32 D_002378C0;
 extern s32 D_002388E4;
-extern Member *D_0023A360;
-extern Screen *D_0023848C;
-extern u16 D_002397EC;
+extern Member *gMembers;
+extern Screen *gMovingWindows;
+extern u16 gMenuPage;
 extern s32 D_00246908[];
 extern Mark D_00246930[][8];
 extern s32 D_00246A70;
@@ -53,9 +53,9 @@ extern NJS_TEXANIM D_00237FC0[];
 extern NJS_TEXANIM D_002410E0[];
 extern NJS_TEXANIM D_00241D60[];
 extern NJS_TEXANIM D_00241DF0[];
-extern NJS_TEXLIST D_002397D0;
-extern NJS_TEXLIST D_002397D8;
-extern NJS_TEXLIST D_002397E0;
+extern NJS_TEXLIST gMenuTexList;
+extern NJS_TEXLIST gMenuTextTexList;
+extern NJS_TEXLIST gMenuHeadingTexList;
 extern void func_0019FA00(s32 text, void *window, s32 line, s32 flags);
 extern void func_001A5618(s32 member, s32 index);
 extern void func_001A5780(s32 member, s32 row, s32 count);
@@ -80,25 +80,25 @@ void func_001B3528(void) {
     s32 page;
     s32 id;
     s32 state;
-    Member *m = D_0023A360;
+    Member *m = gMembers;
     Screen *screen;
     s32 i;
-    who = D_002372C0[0x78 / 4];
-    screen = D_0023848C;
-    slot = D_002372C0[0x7C / 4];
-    entry = D_002372C0[0x80 / 4];
-    level = D_002372C0[0x84 / 4];
-    page = D_002372C0[0x88 / 4];
+    who = gMenuState[0x78 / 4];
+    screen = gMovingWindows;
+    slot = gMenuState[0x7C / 4];
+    entry = gMenuState[0x80 / 4];
+    level = gMenuState[0x84 / 4];
+    page = gMenuState[0x88 / 4];
     id = D_002373A0[who];
     m += id;
     state = D_002373C0[who];
-    sprite.tlist = &D_002397D0;
+    sprite.tlist = &gMenuTexList;
     sprite.tanim = D_00237E08;
     sprite.ang = 0;
     sprite.sx = 1.0f;
     sprite.sy = 1.0f;
     sprite.p.z = 0.0f;
-    switch (D_002397EC) {
+    switch (gMenuPage) {
         case 0x5000:
             func_001BBD20(5, windows.window[0].x, windows.window[0].y - 56.0f);
             func_001BBC70(D_00237E08, 1, windows.window[0].x + 32.0f, (windows.window[0].y - 48.0f) - 4.0f);
@@ -133,8 +133,8 @@ void func_001B3528(void) {
             break;
         case 0x5100:
         case 0x5200:
-            sprite.tlist = &D_002397D0;
-            if (D_002397EC == 0x5100) {
+            sprite.tlist = &gMenuTexList;
+            if (gMenuPage == 0x5100) {
             sprite.tanim = D_00241DF0;
             if (D_0023739C > 1) {
                 sprite.p.x = (screen->skills.window.x - 24.0f) - __builtin_fabsf((D_002378C0 % 24) - 12.0f);
@@ -146,8 +146,8 @@ void func_001B3528(void) {
             }
         }
             sprite.tanim = D_00237E08;
-            if (D_002397EC == 0x5100) {
-            sprite.tlist = &D_002397D8;
+            if (gMenuPage == 0x5100) {
+            sprite.tlist = &gMenuTextTexList;
             sprite.p.x = screen->list.window.x + 48.0f;
             sprite.p.y = screen->list.window.y;
             DrawSprite2D(&sprite, 3, -16.0f, 0x22);
@@ -174,7 +174,7 @@ void func_001B3528(void) {
             }
             func_001BBEA8(0x108, 0x28, screen->list.window.x, (screen->list.window.y + 48.0f) + (slot * 40.0f));
         } else {
-            sprite.tlist = &D_002397D0;
+            sprite.tlist = &gMenuTexList;
             sprite.tanim = D_002410E0;
             sprite.p.x = screen->list.window.x + 216.0f;
             sprite.p.y = screen->list.window.y;
@@ -203,7 +203,7 @@ void func_001B3528(void) {
             }
             if (D_00246A70 > 1) {
                 sprite.tanim = D_00241DF0;
-                sprite.tlist = &D_002397D0;
+                sprite.tlist = &gMenuTexList;
                 sprite.p.x = (screen->list.window.x - 12.0f) - __builtin_fabsf((D_002378C0 % 24) - 12.0f);
                 sprite.p.y = screen->list.window.y + (screen->list.window.height / 2);
                 DrawSprite2D(&sprite, 4, -15.0f, 0x22);
@@ -215,14 +215,14 @@ void func_001B3528(void) {
             func_001B8C08();
             if (D_002373E4 & 0x40) {
             D_002373E4 &= ~0x40;
-            if (D_002397EC == 0x5100) {
+            if (gMenuPage == 0x5100) {
                 if (m->equipped[slot] != 0) {
                     func_001A5618(m->equipped[slot], m->slot[slot]);
                 } else {
-                    func_0019FA00(D_002388E4, &D_002397E0, 0, 0x200);
+                    func_0019FA00(D_002388E4, &gMenuHeadingTexList, 0, 0x200);
                 }
             } else
-                if (D_002397EC == 0x5200) {
+                if (gMenuPage == 0x5200) {
                 func_001A5618(D_00246908[entry], level);
             }
         } else

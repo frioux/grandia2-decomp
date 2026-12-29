@@ -1,5 +1,6 @@
 /* Score 1335: the collision loops; register use differs. */
 #include "common.h"
+#include "slots.h"
 
 typedef struct {
     u8 pad0[8];
@@ -32,12 +33,12 @@ typedef struct {
 typedef f32 Vec1D2078[4];
 extern Vec1D2078 *D_0023A3D4;
 extern Vec1D2078 D_00238C10[8];
-extern void func_00214660(f32 x, f32 y, f32 z);
-extern void func_00214698(u8 *rot);
-extern void func_002146B8(u8 *angle);
-extern void func_002148A8(f32 *v, f32 *out);
+extern void MtxTranslate(f32 x, f32 y, f32 z);
+extern void MtxRotateVec(u8 *rot);
+extern void MtxScaleV(u8 *angle);
+extern void MtxTransformFull(f32 *v, f32 *out);
 extern Thing1D2078 *D_00246D84;
-extern s32 func_001E0B60(void);
+extern s32 EvtAreaGetCount(void);
 extern Thing1D2078 *func_001E1B18(s32 index);
 extern s32 func_001E1200(f32 *point, Thing1D2078 *thing, f32 radius);
 
@@ -59,8 +60,8 @@ s32 func_001D2078(f32 *at, Box1D2078 *box) {
     s32 n;
     s32 inside;
     Thing1D2078 *t;
-    (*(void (**)(void))0x10087C)();
-    (*(s32 (**)(s32))0x100A98)(0);
+    (*(void (**)(void))njPushMatrixExSlot)();
+    (*(s32 (**)(s32))njUnitMatrixSlot)(0);
     turned = 0;
     if (flag & 4) {
         turned = 1;
@@ -77,11 +78,11 @@ s32 func_001D2078(f32 *at, Box1D2078 *box) {
     }
     while (0);
     p = at;
-    func_00214660(x + (*(p++)), y + p[0], z + p[1]);
+    MtxTranslate(x + (*(p++)), y + p[0], z + p[1]);
     if (turned) {
-        func_00214698(box->rot);
+        MtxRotateVec(box->rot);
     }
-    func_002146B8(box->angle);
+    MtxScaleV(box->angle);
     sx = box->size[0] * 0.5f;
     sz = box->size[2] * 0.5f;
     sy = box->size[1] * 0.5f;
@@ -102,9 +103,9 @@ s32 func_001D2078(f32 *at, Box1D2078 *box) {
             while (0);
             v[2] += box->offset[2];
         }
-        func_002148A8(v, points[i]);
+        MtxTransformFull(v, points[i]);
     }
-    n = func_001E0B60();
+    n = EvtAreaGetCount();
     inside = 0;
     out = points[0];
     for (i = 0; i < 8; i++) {
@@ -119,7 +120,7 @@ s32 func_001D2078(f32 *at, Box1D2078 *box) {
         }
         out += 4;
     }
-    (*(void (**)(void))0x10080C)();
+    njPopMatrixEx();
     do {
     }
     while (0);
