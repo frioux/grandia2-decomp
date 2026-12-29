@@ -36,6 +36,7 @@ segments:
     subalign: null
     subsegments:
       - [0x000000, asm, 108000]
+      - [0x000040, c, 108040]
       - [0x000730, c, 108730]
       - [0x000770, c, 108770]
       - [0x000798, c, 108798]
@@ -54,6 +55,7 @@ segments:
       - [0x0031E0, c, 10B1E0]
       - [0x003240, data, data]
       - [0x004500, rodata, rodata]
+      - [0x004810, .rodata, 108040]
       - [0x004840, .rodata, 108A38]
       - [0x004890, rodata, rodata_4890]
       - [0x004970, .rodata, 109478]
