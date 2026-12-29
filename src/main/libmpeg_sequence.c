@@ -68,10 +68,6 @@ extern s32 color_primaries;
 extern s32 transfer_characteristics;
 extern s32 display_horizontal_size;
 extern s32 display_vertical_size;
-extern char D_003FFEA8[];
-extern char D_003FFED8[];
-extern char D_003FFEF0[];
-extern char D_003FFF28[];
 void sceIpuStopDMA(void *);
 void sceIpuRestartDMA(void *);
 
@@ -251,19 +247,19 @@ void _sequenceDisplayExtension(void) {
 }
 
 void _sequenceScalableExtension(void) {
-    _sceMpegError(D_003FFEA8);
+    _sceMpegError(STR_003FFEA8);
 }
 
 void _unknownExtension(void) {
-    _sceMpegError(D_003FFED8);
+    _sceMpegError(STR_003FFED8);
 }
 
 void _pictureSpatialScalableExtension(void) {
-    _sceMpegError(D_003FFEF0);
+    _sceMpegError(STR_003FFEF0);
 }
 
 void _pictureTemporalScalableExtension(void) {
-    _sceMpegError(D_003FFF28);
+    _sceMpegError(STR_003FFF28);
 }
 
 void _sceMpegDefaultStopDMA(sceMpeg *mp) {

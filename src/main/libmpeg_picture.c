@@ -41,7 +41,6 @@ extern SceMpegCscState _sceMpegCscState;
 /* keep: D_003F9580 */
 /* the colour conversion state, seen as another type */
 extern Transfer D_003F9580;
-extern char D_004001F8[];
 s32 AddDmacHandler(s32, void *, s32);
 s32 EnableDmac(s32);
 s32 DisableDmac(s32);
@@ -472,7 +471,7 @@ void _sceMpegCscMulti(u8 *data, s32 size) {
     while (D_003F9580.count < 2) {
     }
     if (_sceMpegCscError != 0) {
-        _sceMpegError(D_004001F8);
+        _sceMpegError(STR_004001F8);
     }
     while ((*((volatile s32 *) 0x10002010)) < 0) {
     }
