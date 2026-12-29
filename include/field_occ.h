@@ -2,6 +2,7 @@
 #define FIELD_OCC_H
 
 #include "common.h"
+#include "field_party.h"
 
 /* The field's OCC objects: doors, switches, moving floors, traps and so on.
  * Each has a kind, which picks its handlers from tables indexed by kind, and
@@ -57,6 +58,20 @@ typedef struct OccTween {
     s16 count;
 } OccTween;
 
+/* OccTween.target of the turning and scaling handlers */
+#define OCC_TURN_OBJECT 0       /* and, with OCC_OPTION_1, its parts */
+#define OCC_TURN_AREA 1
+#define OCC_TURN_TENANT 2
+#define OCC_TURN_CHARACTER 3    /* a party member by character */
+#define OCC_TURN_PARTY_PLACE 4
+#define OCC_TURN_BG 5
+#define OCC_TURN_LENS_FLARE 6
+
+/* and of the scaling handlers */
+#define OCC_SCALE_OBJECT 0
+#define OCC_SCALE_AREA 1
+#define OCC_SCALE_BG 2
+
 typedef struct OccSwitch {
     s16 target;
     s16 mode;
@@ -72,33 +87,40 @@ typedef struct OccSwitch {
 } OccSwitch;
 
 typedef struct OccMotion {
-    s16 target;
+    s16 target;     /* OCC_WHO_*, 3 a party member by place */
     s16 id;
-    s16 unk4;
+    s16 secondSet;  /* the number gets 0x80 */
     s16 mot;
-    s16 loops;
+    s16 loops;      /* 0: forever */
     s16 blend;
-    f32 length;
-    s32 model;
+    f32 length;     /* the motion's last frame */
+    FieldActorModel *model;
     f32 frame;
-    s16 loop;
+    s16 loop;       /* the run under way */
 } OccMotion;
 
 typedef struct OccMotionCtrl {
-    s16 skip;
+    s16 action;     /* 0 control a motion, 1 load a table's motions */
     s16 target;
     s16 id;
-    s16 op;
-    f32 value;
-    s16 unkC;
+    s16 op;         /* OCC_MOTION_* */
+    f32 speed;
+    s16 table;
 } OccMotionCtrl;
+
+#define OCC_MOTION_STOP 0
+#define OCC_MOTION_PAUSE 1
+#define OCC_MOTION_RESUME 2
+#define OCC_MOTION_END 3
+#define OCC_MOTION_SPEED 4
+#define OCC_MOTION_STEP 5       /* move by the root's offset, then stop */
 
 typedef struct OccPartFlip {
     s16 id;
     s16 first;
     s16 last;
-    s16 period;
-    s32 model;
+    s16 period;     /* frames each part is shown */
+    FieldActorModel *model;
     s16 wait;
     s16 cur;
 } OccPartFlip;
@@ -129,6 +151,11 @@ typedef struct OccPartPair {
     s16 done[2];
     s16 wait[2];
 } OccPartPair;
+
+/* what OccPartPair moves */
+#define OCC_PAIR_ANGLE 0
+#define OCC_PAIR_POSITION 1
+#define OCC_PAIR_SCALE 2
 
 typedef struct OccTrap {
     s16 damage;
@@ -263,18 +290,51 @@ typedef struct OccPartTexAttach {
 #define OCC_ATTACH_OFF 1
 
 typedef struct OccStateSet {
-    s16 op;
-    s16 value;
-    s16 unk4;
-    u8 unk6;
-    u8 pad7;
-    u16 type;
-    s16 id;
+    s16 action;         /* OCC_SET_* */
+    s16 on;
+    s16 time;           /* of the fog's change */
+    s16 flagType;
+    s16 flagId;
+    u8 padA[2];
+    f32 colorStep[3];
+    f32 rangeStep[2];
+    f32 zStep[2];
+    f32 rangeFrom[2];
+    f32 zFrom[2];
+    s16 colorFrom[3];
+    s16 count;
 } OccStateSet;
 
+#define OCC_SET_FLAG 0
+#define OCC_SET_INPUT_LOCK 1
+#define OCC_SET_FOLLOWERS_STOP 2
+#define OCC_SET_MAP_FOG 3       /* fade back to the map's fog */
+#define OCC_SET_MINI_GAME 4
+#define OCC_SET_LANE_GAME 5
+#define OCC_SET_PARTY_STATE 6
+
 typedef struct OccMovie {
-    u8 movie;
+    s16 movie;
 } OccMovie;
+
+/* a background picture of the map */
+typedef struct FldBg {
+    u8 unk0[8];
+    f32 scale[2];
+    f32 angle;
+    f32 x;
+    f32 y;
+} FldBg;
+
+typedef struct OccBg {
+    s16 id;
+    s16 release;        /* take its textures away, don't show it */
+    s16 x;
+    s16 y;
+    f32 scaleY;
+    f32 scaleX;
+    f32 angle;
+} OccBg;
 
 typedef struct OccAlphaPulse {
     s16 ease;
@@ -514,6 +574,7 @@ typedef union OccParams {
     OccUvScroll uvScroll;
     OccPartTexAttach attach;
     OccStateSet stateSet;
+    OccBg bg;
     OccMovie movie;
     OccAlphaPulse alphaPulse;
     OccPartCollapse partCollapse;

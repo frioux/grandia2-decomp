@@ -8,66 +8,14 @@
 
 typedef f32 Vec4[4] __attribute__((aligned(16)));
 
-typedef struct {
-    s32 unk0;
-    u32 flags;
-    s32 unk8;
-    f32 pos[3];
-    s32 rot[3];
-    f32 scale[3];
-    u8 unk30[0x2];
-    u16 drawFlags;
-    u8 unk34[0x2];
-    u16 unk36;
-    u16 attr;
-    u16 gsFlags;
-    f32 color[3];
-    f32 ambient[3];
-    f32 cullSphere[4];
-} GphPart;
-
-typedef struct {
-    s32 unk0;
-    s32 flags;
-    f32 pos[3];
-    s32 rot[3];
-    f32 scale[3];
-    u16 partCount;
-    u8 unk2E[0x4];
-    u16 drawFlags;
-    void *parts;
-    u8 unk38[0x1C];
-    f32 cullSphere[4];
-    s32 motionMode;
-    f32 blend;
-} GphModel;
-
-struct OccCond;
-
-struct OccEntry;
-
-typedef f32 FMATRIX[4][4] __attribute__((aligned(16)));
-
-/* the part of a background an occasion turns or scales */
-typedef struct {
-    u8 unk0[0xC];
-    f32 scale;
-    f32 angle;
-} OccBg;
-
-typedef union VecU {
-    f32 f[3];
-    s16 h[6];
-} VecU;
-
-GphModel *FldObjGet(s32);
-GphPart *ChrModelFindPart(GphModel *, s32);
+FieldActorModel *FldObjGet(s32);
+FieldModelPart *ChrModelFindPart(FieldActorModel *, s32);
 void ChrObjGetRotationOccOp(void *, f32 *);
 void ObjGetRotationOccOp(void *, f32 *);
 EvtArea *EvtAreaGet(s32);
 TenantChr *ChrTenantGet(s32);
 FieldActor *PartyGetMemberById(s16);
-OccBg *FldBgFindById(s16);
+FldBg *FldBgFindById(s16);
 void FldLensFlareSetOn(s32);
 void FldLensFlareGet(s16 *, s16 *, f32 *, f32 *);
 void OccWrapDegrees3(f32 *);
@@ -85,20 +33,21 @@ void ObjGetScaleOccOp(void *, f32 *);
 void ChrObjSetScaleOccOp(void *, f32 *);
 void ObjSetScaleOccOp(void *, f32 *);
 
+/* notes where a turn starts, in degrees, and how far it goes */
 void OccRotateForwardStart(OccEntry *o) {
-    OccTween *s = (OccTween *)o->params.raw;
+    OccTween *s = &o->params.tween;
     f32 *from;
 
     o->timer = s->time;
     switch (s->ease) {
     case 0:
         {
-            s32 a = *(s32 *)&s->to.f[0];
-            s32 b = *(s32 *)&s->to.f[1];
-            s32 c = *(s32 *)&s->to.f[2];
-            *(s32 *)&s->delta.f[0] = a;
-            *(s32 *)&s->delta.f[1] = b;
-            *(s32 *)&s->delta.f[2] = c;
+            s32 a = s->to.i[0];
+            s32 b = s->to.i[1];
+            s32 c = s->to.i[2];
+            s->delta.i[0] = a;
+            s->delta.i[1] = b;
+            s->delta.i[2] = c;
         }
         s->count = s->interval;
         break;
@@ -106,13 +55,13 @@ void OccRotateForwardStart(OccEntry *o) {
     case 2:
     case 3:
     case 4:
-        switch (((OccTween *)o->params.raw)->target) {
-        case 0: {
+        switch (o->params.tween.target) {
+        case OCC_TURN_OBJECT: {
             void *m = FldObjGet(s->id);
             if (m == 0) {
                 goto fail;
             }
-            if (o->flags & 0x100) {
+            if (o->flags & OCC_OPTION_1) {
                 void *p = ChrModelFindPart(m, s->part);
                 if (p == 0) {
                     goto fail;
@@ -125,7 +74,7 @@ void OccRotateForwardStart(OccEntry *o) {
             }
             break;
         }
-        case 1: {
+        case OCC_TURN_AREA: {
             EvtArea *a = EvtAreaGet(s->id);
             if (a == 0) {
                 goto fail;
@@ -136,7 +85,7 @@ void OccRotateForwardStart(OccEntry *o) {
             s->from[2] = a->rot[2];
             break;
         }
-        case 2: {
+        case OCC_TURN_TENANT: {
             TenantChr *c = ChrTenantGet(s->id);
             if (c == 0) {
                 goto fail;
@@ -147,10 +96,10 @@ void OccRotateForwardStart(OccEntry *o) {
             s->from[2] = (double)c->model->ang[2] * 360.0 * (1.0 / 65536.0);
             break;
         }
-        case 3:
-        case 4: {
+        case OCC_TURN_CHARACTER:
+        case OCC_TURN_PARTY_PLACE: {
             FieldActor *e;
-            if (s->target == 3) {
+            if (s->target == OCC_TURN_CHARACTER) {
                 e = PartyGetMemberById(s->id);
             } else {
                 e = PartyMemberGet(s->id);
@@ -164,8 +113,8 @@ void OccRotateForwardStart(OccEntry *o) {
             s->from[2] = (double)e->model->ang[2] * 360.0 * (1.0 / 65536.0);
             break;
         }
-        case 5: {
-            OccBg *f = FldBgFindById(s->id);
+        case OCC_TURN_BG: {
+            FldBg *f = FldBgFindById(s->id);
             if (f == 0) {
         fail:
                 OccEnd(o);
@@ -177,7 +126,7 @@ void OccRotateForwardStart(OccEntry *o) {
             s->from[2] = f->angle;
             break;
         }
-        case 6: {
+        case OCC_TURN_LENS_FLARE: {
             f32 v[4];
             f32 w[4];
             s16 cam[2];
@@ -206,9 +155,10 @@ static inline s32 DegToAng(f32 x) {
     return (s32)((double)x * 65536.0 / 360.0);
 }
 
+/* a frame of the turn: a step every interval (ease 0) or along the eased curve */
 void OccRotateForward(OccEntry *o) {
     TenantChr *c;
-    OccTween *s = (OccTween *)o->params.raw;
+    OccTween *s = &o->params.tween;
     Vec4 v;
     Vec4 eye1;
     Vec4 at1;
@@ -216,7 +166,7 @@ void OccRotateForward(OccEntry *o) {
     Vec4 at2;
     s16 cam2[2];
     void *model;
-    OccBg *f;
+    FldBg *f;
     FieldActorModel *m2;
     EvtArea *a;
     f32 ang;
@@ -230,9 +180,9 @@ void OccRotateForward(OccEntry *o) {
             o->timer++;
             break;
         }
-        switch (((OccTween *)o->params.raw)->target) {
-        case 0:
-            if (o->flags & 0x100) {
+        switch (o->params.tween.target) {
+        case OCC_TURN_OBJECT:
+            if (o->flags & OCC_OPTION_1) {
                 model = FldObjGet(s->id);
                 if (model == 0) {
                     return;
@@ -264,7 +214,7 @@ void OccRotateForward(OccEntry *o) {
                 }
             }
             break;
-        case 1:
+        case OCC_TURN_AREA:
             for (i = 0; i < s->last + 1; i++) {
                 a = EvtAreaGet(s->id + i);
                 if (a != 0) {
@@ -276,7 +226,7 @@ void OccRotateForward(OccEntry *o) {
                 }
             }
             break;
-        case 2:
+        case OCC_TURN_TENANT:
             for (i = 0; i < s->last + 1; i++) {
                 TenantChr *c = ChrTenantGet(s->id + i);
                 FieldActorModel *m = c->model;
@@ -285,11 +235,11 @@ void OccRotateForward(OccEntry *o) {
                 m->ang[2] += s->delta.i[2];
             }
             break;
-        case 3:
-        case 4: {
+        case OCC_TURN_CHARACTER:
+        case OCC_TURN_PARTY_PLACE: {
             FieldActor *e;
             FieldActorModel *m;
-            if (s->target == 3) {
+            if (s->target == OCC_TURN_CHARACTER) {
                 e = PartyGetMemberById(s->id);
             } else {
                 e = PartyMemberGet(s->id);
@@ -303,17 +253,17 @@ void OccRotateForward(OccEntry *o) {
             m->ang[2] += s->delta.i[2];
             break;
         }
-        case 5:
+        case OCC_TURN_BG:
             f = FldBgFindById(s->id);
             if (f == 0) {
                 goto fail;
             }
             f->angle = (f32)((double)f->angle + (double)s->delta.i[2] * 360.0 * (1.0 / 65536.0));
             break;
-        case 6:
+        case OCC_TURN_LENS_FLARE:
             FldLensFlareSetOn(0);
             FldLensFlareGet(&cam1[0], &cam1[1], eye1, at1);
-            ang = (double)*(s32 *)&s->to.f[2] * 360.0 * (1.0 / 65536.0);
+            ang = (double)s->to.i[2] * 360.0 * (1.0 / 65536.0);
             if (__builtin_fabsf(ang) >= 0.1) {
                 eye1[3] += ang;
             }
@@ -327,17 +277,17 @@ void OccRotateForward(OccEntry *o) {
     case 3:
     case 4:
         OccInterpVec(o, v);
-        switch (((OccTween *)o->params.raw)->target) {
-        case 0: {
+        switch (o->params.tween.target) {
+        case OCC_TURN_OBJECT: {
             void *h = FldObjGet(s->id);
-            if (o->flags & 0x100) {
+            if (o->flags & OCC_OPTION_1) {
                 ChrObjSetRotationOccOp(ChrModelFindPart(h, s->part), v);
             } else {
                 ObjSetRotationOccOp(h, v);
             }
             break;
         }
-        case 1: {
+        case OCC_TURN_AREA: {
             s32 *r;
             f32 *src;
             r = EvtAreaGet(s->id)->rot;
@@ -347,7 +297,7 @@ void OccRotateForward(OccEntry *o) {
             }
             break;
         }
-case 2: {
+        case OCC_TURN_TENANT: {
             TenantChr *c = ChrTenantGet(s->id);
             FieldActorModel *m = c->model;
             m->ang[0] = (s32)((double)v[0] * 65536.0 / 360.0);
@@ -355,11 +305,11 @@ case 2: {
             c->model->ang[2] = (s32)((double)v[2] * 65536.0 / 360.0);
             break;
         }
-        case 3:
-        case 4: {
+        case OCC_TURN_CHARACTER:
+        case OCC_TURN_PARTY_PLACE: {
             FieldActor *e;
             FieldActorModel *m;
-            if (s->target == 3) {
+            if (s->target == OCC_TURN_CHARACTER) {
                 e = PartyGetMemberById(s->id);
             } else {
                 e = PartyMemberGet(s->id);
@@ -370,8 +320,8 @@ case 2: {
             e->model->ang[2] = (s32)((double)v[2] * 65536.0 / 360.0);
             break;
         }
-        case 5: {
-            OccBg *g = FldBgFindById(s->id);
+        case OCC_TURN_BG: {
+            FldBg *g = FldBgFindById(s->id);
             if (g == 0) {
         fail:
                 OccEnd(o);
@@ -380,7 +330,7 @@ case 2: {
             g->angle += v[2];
             break;
         }
-        case 6:
+        case OCC_TURN_LENS_FLARE:
             FldLensFlareGet(&cam2[0], &cam2[1], eye1, at2);
             if (__builtin_fabsf(s->to.f[2]) >= 0.1) {
                 eye1[3] = v[2];
@@ -392,6 +342,7 @@ case 2: {
     }
 }
 
+/* the same turn back */
 void OccRotateBackwardStart(OccEntry *o) {
     OccTween *p = &o->params.tween;
 
@@ -401,9 +352,10 @@ void OccRotateBackwardStart(OccEntry *o) {
     }
 }
 
+/* a frame of the turn back */
 void OccRotateBackward(OccEntry *o) {
     TenantChr *c;
-    OccTween *s = (OccTween *)o->params.raw;
+    OccTween *s = &o->params.tween;
     Vec4 v;
     Vec4 eye1;
     Vec4 at1;
@@ -411,7 +363,7 @@ void OccRotateBackward(OccEntry *o) {
     Vec4 at2;
     s16 cam2[2];
     void *model;
-    OccBg *f;
+    FldBg *f;
     FieldActorModel *m2;
     EvtArea *a;
     f32 ang;
@@ -425,9 +377,9 @@ void OccRotateBackward(OccEntry *o) {
             o->timer++;
             break;
         }
-        switch (((OccTween *)o->params.raw)->target) {
-        case 0:
-            if (o->flags & 0x100) {
+        switch (o->params.tween.target) {
+        case OCC_TURN_OBJECT:
+            if (o->flags & OCC_OPTION_1) {
                 model = FldObjGet(s->id);
                 if (model == 0) {
                     return;
@@ -459,7 +411,7 @@ void OccRotateBackward(OccEntry *o) {
                 }
             }
             break;
-        case 1:
+        case OCC_TURN_AREA:
             for (i = 0; i < s->last + 1; i++) {
                 a = EvtAreaGet(s->id + i);
                 if (a != 0) {
@@ -471,7 +423,7 @@ void OccRotateBackward(OccEntry *o) {
                 }
             }
             break;
-        case 2:
+        case OCC_TURN_TENANT:
             for (i = 0; i < s->last + 1; i++) {
                 TenantChr *c = ChrTenantGet(s->id + i);
                 FieldActorModel *m = c->model;
@@ -480,11 +432,11 @@ void OccRotateBackward(OccEntry *o) {
                 m->ang[2] -= s->delta.i[2];
             }
             break;
-        case 3:
-        case 4: {
+        case OCC_TURN_CHARACTER:
+        case OCC_TURN_PARTY_PLACE: {
             FieldActor *e;
             FieldActorModel *m;
-            if (s->target == 3) {
+            if (s->target == OCC_TURN_CHARACTER) {
                 e = PartyGetMemberById(s->id);
             } else {
                 e = PartyMemberGet(s->id);
@@ -495,16 +447,16 @@ void OccRotateBackward(OccEntry *o) {
             m->ang[2] -= s->delta.i[2];
             break;
         }
-        case 5:
+        case OCC_TURN_BG:
             f = FldBgFindById(s->id);
             if (f == 0) {
                 goto fail;
             }
             f->angle = (f32)((double)f->angle + (double)s->delta.i[2] * 360.0 * (1.0 / 65536.0));
             break;
-        case 6:
+        case OCC_TURN_LENS_FLARE:
             FldLensFlareGet(&cam1[0], &cam1[1], eye1, at1);
-            ang = (double)*(s32 *)&s->to.f[2] * 360.0 * (1.0 / 65536.0);
+            ang = (double)s->to.i[2] * 360.0 * (1.0 / 65536.0);
             if (__builtin_fabsf(ang) >= 0.1) {
                 eye1[3] -= ang;
             }
@@ -518,17 +470,17 @@ void OccRotateBackward(OccEntry *o) {
     case 3:
     case 4:
         OccInterpVec(o, v);
-        switch (((OccTween *)o->params.raw)->target) {
-        case 0: {
+        switch (o->params.tween.target) {
+        case OCC_TURN_OBJECT: {
             void *h = FldObjGet(s->id);
-            if (o->flags & 0x100) {
+            if (o->flags & OCC_OPTION_1) {
                 ChrObjSetRotationOccOp(ChrModelFindPart(h, s->part), v);
             } else {
                 ObjSetRotationOccOp(h, v);
             }
             break;
         }
-        case 1: {
+        case OCC_TURN_AREA: {
             s32 *r;
             f32 *src;
             r = EvtAreaGet(s->id)->rot;
@@ -538,7 +490,7 @@ void OccRotateBackward(OccEntry *o) {
             }
             break;
         }
-case 2: {
+        case OCC_TURN_TENANT: {
             TenantChr *c = ChrTenantGet(s->id);
             FieldActorModel *m = c->model;
             m->ang[0] = (s32)((double)v[0] * 65536.0 / 360.0);
@@ -546,11 +498,11 @@ case 2: {
             c->model->ang[2] = (s32)((double)v[2] * 65536.0 / 360.0);
             break;
         }
-        case 3:
-        case 4: {
+        case OCC_TURN_CHARACTER:
+        case OCC_TURN_PARTY_PLACE: {
             FieldActor *e;
             FieldActorModel *m;
-            if (s->target == 3) {
+            if (s->target == OCC_TURN_CHARACTER) {
                 e = PartyGetMemberById(s->id);
             } else {
                 e = PartyMemberGet(s->id);
@@ -561,8 +513,8 @@ case 2: {
             e->model->ang[2] = (s32)((double)v[2] * 65536.0 / 360.0);
             break;
         }
-        case 5: {
-            OccBg *g = FldBgFindById(s->id);
+        case OCC_TURN_BG: {
+            FldBg *g = FldBgFindById(s->id);
             if (g == 0) {
         fail:
                 OccEnd(o);
@@ -571,7 +523,7 @@ case 2: {
             g->angle += v[2];
             break;
         }
-        case 6:
+        case OCC_TURN_LENS_FLARE:
             FldLensFlareGet(&cam2[0], &cam2[1], eye1, at2);
             if (__builtin_fabsf(s->to.f[2]) >= 0.1) {
                 eye1[3] = v[2];
@@ -583,12 +535,13 @@ case 2: {
     }
 }
 
+/* notes where a scaling starts and how far it goes */
 void OccScaleForwardStart(OccEntry *obj) {
     OccTween *s = (OccTween *)((u8 *)(obj) + 0x20);
-    GphModel *e;
-    GphPart *e2;
+    FieldActorModel *e;
+    FieldModelPart *e2;
     EvtArea *e3;
-    OccBg *e4;
+    FldBg *e4;
 
     obj->timer = s->time;
     switch (s->ease) {
@@ -603,13 +556,13 @@ void OccScaleForwardStart(OccEntry *obj) {
     case 3:
     case 4:
         switch (((OccTween *)((u8 *)(obj) + 0x20))->target) {
-        case 0:
+        case OCC_SCALE_OBJECT:
             e = FldObjGet(s->id);
             if (e == 0) {
                 OccEnd(obj);
                 return;
             }
-            if (obj->flags & 0x100) {
+            if (obj->flags & OCC_OPTION_1) {
                 e2 = ChrModelFindPart(e, s->part);
                 if (e2 == 0) {
                     OccEnd(obj);
@@ -620,7 +573,7 @@ void OccScaleForwardStart(OccEntry *obj) {
                 ObjGetScaleOccOp(e, s->from);
             }
             break;
-        case 1:
+        case OCC_SCALE_AREA:
             e3 = EvtAreaGet(s->id);
             if (e3 == 0) {
                 OccEnd(obj);
@@ -630,13 +583,13 @@ void OccScaleForwardStart(OccEntry *obj) {
             s->from[1] = e3->scale[1];
             s->from[2] = e3->scale[2];
             break;
-        case 2:
+        case OCC_SCALE_BG:
             e4 = FldBgFindById(s->id);
             if (e4 == 0) {
                 OccEnd(obj);
                 return;
             }
-            s->from[0] = e4->scale;
+            s->from[0] = e4->scale[1];
             s->from[1] = 0;
             s->from[2] = 0;
             break;
@@ -649,12 +602,13 @@ void OccScaleForwardStart(OccEntry *obj) {
     }
 }
 
+/* a frame of the scaling */
 void OccScaleForward(OccEntry *o) {
-    OccTween *s = (OccTween *)o->params.raw;
+    OccTween *s = &o->params.tween;
     Vec4 v;
     void *model;
     EvtArea *a;
-    OccBg *f;
+    FldBg *f;
     s32 i;
     s32 k;
 
@@ -665,9 +619,9 @@ void OccScaleForward(OccEntry *o) {
             o->timer++;
             break;
         }
-        switch (((OccTween *)o->params.raw)->target) {
-        case 0:
-            if (o->flags & 0x100) {
+        switch (o->params.tween.target) {
+        case OCC_SCALE_OBJECT:
+            if (o->flags & OCC_OPTION_1) {
                 model = FldObjGet(s->id);
                 if (model == 0) {
                     return;
@@ -699,7 +653,7 @@ void OccScaleForward(OccEntry *o) {
                 }
             }
             break;
-        case 1:
+        case OCC_SCALE_AREA:
             for (i = 0; i < s->last + 1; i++) {
                 a = EvtAreaGet(s->id + i);
                 if (a != 0) {
@@ -709,15 +663,14 @@ void OccScaleForward(OccEntry *o) {
                 }
             }
             /* no break, as in the original */
-        case 2:
+        case OCC_SCALE_BG:
             f = FldBgFindById(s->id);
-            f->scale += s->delta.f[0];
+            f->scale[1] += s->delta.f[0];
             break;
         }
         for (k = 0; k < 3; k++) {
-            VecU *d = (VecU *)&s->delta;
-            if (d->f[k] != 0.0f) {
-                d->f[k] += s->accel;
+            if (s->delta.f[k] != 0.0f) {
+                s->delta.f[k] += s->accel;
             }
         }
         s->count = s->interval;
@@ -727,17 +680,17 @@ void OccScaleForward(OccEntry *o) {
     case 3:
     case 4:
         OccInterpVec(o, v);
-        switch (((OccTween *)o->params.raw)->target) {
-        case 0: {
+        switch (o->params.tween.target) {
+        case OCC_SCALE_OBJECT: {
             void *h = FldObjGet(s->id);
-            if (o->flags & 0x100) {
+            if (o->flags & OCC_OPTION_1) {
                 ChrObjSetScaleOccOp(ChrModelFindPart(h, s->part), v);
             } else {
                 ObjSetScaleOccOp(h, v);
             }
             break;
         }
-        case 1:
+        case OCC_SCALE_AREA:
             {
                 f32 *d = EvtAreaGet(s->id)->scale;
                 f32 *src = v;
@@ -746,15 +699,16 @@ void OccScaleForward(OccEntry *o) {
                 *d++ = *src++;
             }
             break;
-        case 2:
+        case OCC_SCALE_BG:
             f = FldBgFindById(s->id);
-            f->scale = v[0];
+            f->scale[1] = v[0];
             break;
         }
         break;
     }
 }
 
+/* the same scaling back */
 void OccScaleBackwardStart(OccEntry *o) {
     OccTween *p = &o->params.tween;
 
@@ -769,12 +723,13 @@ void OccScaleBackwardStart(OccEntry *o) {
     }
 }
 
+/* a frame of the scaling back */
 void OccScaleBackward(OccEntry *o) {
-    OccTween *s = (OccTween *)o->params.raw;
+    OccTween *s = &o->params.tween;
     Vec4 v;
     void *model;
     EvtArea *a;
-    OccBg *f;
+    FldBg *f;
     s32 i;
     s32 k;
 
@@ -786,14 +741,13 @@ void OccScaleBackward(OccEntry *o) {
             break;
         }
         for (k = 0; k < 3; k++) {
-            VecU *d = (VecU *)&s->delta;
-            if (d->f[k] != 0.0f) {
-                d->f[k] -= s->accel;
+            if (s->delta.f[k] != 0.0f) {
+                s->delta.f[k] -= s->accel;
             }
         }
         switch (s->target) {
-        case 0:
-            if (o->flags & 0x100) {
+        case OCC_SCALE_OBJECT:
+            if (o->flags & OCC_OPTION_1) {
                 model = FldObjGet(s->id);
                 if (model == 0) {
                     return;
@@ -826,7 +780,7 @@ void OccScaleBackward(OccEntry *o) {
                 }
             }
             break;
-        case 1:
+        case OCC_SCALE_AREA:
             for (i = 0; i < s->last + 1; i++) {
                 a = EvtAreaGet(s->id + i);
                 if (a != 0) {
@@ -836,9 +790,9 @@ void OccScaleBackward(OccEntry *o) {
                 }
             }
             /* no break, as in the original */
-        case 2:
+        case OCC_SCALE_BG:
             f = FldBgFindById(s->id);
-            f->scale -= s->delta.f[0];
+            f->scale[1] -= s->delta.f[0];
             break;
         }
         s->count = s->interval;
@@ -848,17 +802,17 @@ void OccScaleBackward(OccEntry *o) {
     case 3:
     case 4:
         OccInterpVec(o, v);
-        switch (((OccTween *)o->params.raw)->target) {
-        case 0: {
+        switch (o->params.tween.target) {
+        case OCC_SCALE_OBJECT: {
             void *h = FldObjGet(s->id);
-            if (o->flags & 0x100) {
+            if (o->flags & OCC_OPTION_1) {
                 ChrObjSetScaleOccOp(ChrModelFindPart(h, s->part), v);
             } else {
                 ObjSetScaleOccOp(h, v);
             }
             break;
         }
-        case 1:
+        case OCC_SCALE_AREA:
             {
                 f32 *d = EvtAreaGet(s->id)->scale;
                 f32 *src = v;
@@ -867,9 +821,9 @@ void OccScaleBackward(OccEntry *o) {
                 *d++ = *src++;
             }
             break;
-        case 2:
+        case OCC_SCALE_BG:
             f = FldBgFindById(s->id);
-            f->scale = v[0];
+            f->scale[1] = v[0];
             break;
         }
         break;

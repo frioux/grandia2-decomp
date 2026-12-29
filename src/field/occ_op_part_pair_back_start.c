@@ -5,6 +5,7 @@
 extern s32 SndAlloc(s32);
 extern void SndPlay(s32, s32);
 
+/* sets up the pair's counts for the run back and plays their sound */
 void OccPartPairBackwardStart(OccEntry *o) {
     OccPartPair *s = &o->params.partPair;
     s32 n;

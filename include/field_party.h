@@ -31,6 +31,10 @@ typedef struct FieldActorModel {
     s32 texList; /* +0x64 */
 } FieldActorModel;
 
+/* bits of FieldActorModel.attr that the motion code tests */
+#define MODEL_ATTR_PAUSED 0x100         /* the motion does not advance */
+#define MODEL_ATTR_HOLD_END 0x200
+
 typedef struct FieldActor {
     u8 pad0[2];
     s16 chrNo;

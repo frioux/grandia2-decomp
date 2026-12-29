@@ -20,6 +20,12 @@ typedef struct {
 
 typedef s32 IVECTOR[3];
 
+/* the flags of a model and of its parts, Ninja's evaluation flags */
+#define MODEL_UNIT_POS 1        /* the position is not applied */
+#define MODEL_UNIT_ANG 2        /* nor the angle */
+#define MODEL_UNIT_SCL 4        /* nor the scale */
+#define MODEL_HIDDEN 8
+
 /* A part of a model, as ChrModelFindPart and ChrModelGetPartByIndex give it. */
 typedef struct FieldModelPart {
     s32 unk0;
