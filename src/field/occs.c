@@ -258,12 +258,12 @@ void EvtAreaClearMoveOccs(EvtArea *area) {
     area->move[2] = 0.0f;
 }
 
-s32 OccsInit(s32 arg0) {
-    gOccsBufferBase = arg0;
-    occsTable = arg0;
-    gOccsBufferTop = arg0;
-    gOccsBufferEnd = arg0 + 0x9800;
-    return arg0 + 0x9800;
+s32 OccsInit(s32 base) {
+    gOccsBufferBase = base;
+    occsTable = base;
+    gOccsBufferTop = base;
+    gOccsBufferEnd = base + 0x9800;
+    return base + 0x9800;
 }
 
 void OccsAlloc(s32 count) {
@@ -508,7 +508,7 @@ s32 OccCondCheck(OccCond *condition) {
         }
         return 0;
     }
-    return *gSaveTimeOfDayPtr == (u8) (*(u8 *) &condition->op - 5);
+    return *gSaveTimeOfDayPtr == (u8)(condition->op - 5);
 }
 
 /* an event flag from one of the arrays of script variables */

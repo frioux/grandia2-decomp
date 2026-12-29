@@ -17,7 +17,7 @@ typedef struct {
 } Vec4;
 
 typedef struct {
-    s32 unk0;
+    s32 pad0;
     u32 frames;
 } Motion;
 

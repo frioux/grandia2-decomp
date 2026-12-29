@@ -537,7 +537,7 @@ void OccRotateBackward(OccEntry *o) {
 
 /* notes where a scaling starts and how far it goes */
 void OccScaleForwardStart(OccEntry *obj) {
-    OccTween *s = (OccTween *)((u8 *)(obj) + 0x20);
+    OccTween *s = &obj->params.tween;
     FieldActorModel *e;
     FieldModelPart *e2;
     EvtArea *e3;
@@ -555,7 +555,7 @@ void OccScaleForwardStart(OccEntry *obj) {
     case 2:
     case 3:
     case 4:
-        switch (((OccTween *)((u8 *)(obj) + 0x20))->target) {
+        switch ((&obj->params.tween)->target) {
         case OCC_SCALE_OBJECT:
             e = FldObjGet(s->id);
             if (e == 0) {

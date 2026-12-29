@@ -18,7 +18,7 @@ typedef struct {
 } Vec4;
 
 typedef struct {
-    s32 unk0;
+    s32 pad0;
     u32 frames;
 } Motion;
 
@@ -672,8 +672,8 @@ void OccClearCount(void) {
     occTable->count = 0;
 }
 
-void OccSetCount(s32 arg0) {
-    occTable->count = arg0;
+void OccSetCount(s32 count) {
+    occTable->count = count;
 }
 
 OccEntry *OccGet(s32 index) {

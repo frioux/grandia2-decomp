@@ -8,18 +8,15 @@ extern void SndPlay(s32, s32);
 /* sets up the pair's counts for the run back and plays their sound */
 void OccPartPairBackwardStart(OccEntry *o) {
     OccPartPair *s = &o->params.partPair;
-    s32 n;
-    u16 a;
 
     o->timer = s->count;
     s->done[0] = 0;
-    a = s->delay;
-    n = s->se;
     s->done[1] = 0;
-    s->wait[0] = a;
-    s->wait[1] = a + s->lag;
-    if (n > 0) {
-        s32 id = n * 2 + 0x405;
+    s->wait[0] = s->delay;
+    s->wait[1] = s->delay + s->lag;
+    if (s->se > 0) {
+        s32 id = s->se * 2 + 0x405;
+
         SndPlay(SndAlloc(id), id);
     }
 }

@@ -74,8 +74,8 @@ void OccAlphaPulseForwardStart(OccEntry *obj) {
 }
 
 /* the pulse's steps: fade in (0), hold (1, 2), fade out (3), done (4) */
-void OccAlphaPulseForward(OccEntry *arg0) {
-    OccAlphaPulse *a = &arg0->params.alphaPulse;
+void OccAlphaPulseForward(OccEntry *o) {
+    OccAlphaPulse *a = &o->params.alphaPulse;
     f32 t;
     s32 i;
     FieldActorModel *m;
@@ -184,8 +184,8 @@ void OccPartCollapseForwardStart(OccEntry *obj) {
 }
 
 /* scales the parts' places by the eased time, with a random shake on each axis */
-void OccPartCollapseForward(OccEntry *arg0) {
-    OccPartCollapse *a = &arg0->params.partCollapse;
+void OccPartCollapseForward(OccEntry *o) {
+    OccPartCollapse *a = &o->params.partCollapse;
     f32 v[3];
     FieldActorModel *m;
     s32 st;
