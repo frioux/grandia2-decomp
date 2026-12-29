@@ -16,7 +16,7 @@ extern s32 D_00187C28;
 extern s32 func_00179B70(s16 arg0);
 extern s32 FadeBegin(s32 mode);
 
-void func_00181E58(void) {
+void TitleMenuSelectUpdate(void) {
     switch (titlePad->pressed) {
     case 4:
     case 8:

@@ -34,7 +34,7 @@ extern s32 FadeBegin(s32 mode);
 #define Print (*(void (**)(s32, char *))njPrintCSlot)
 #define Format (*(void (**)(char *, char *, s32))sprintfSlot)
 
-void func_00182138(void) {
+void TitleDrawMenuItems(void) {
     NJS_SPRITE sprite;
     s32 unused[4];
 
@@ -75,7 +75,7 @@ void func_00182138(void) {
     }
 }
 
-void func_00182318(void) {
+void TitleDebugMenuUpdate(void) {
     if (titlePad->pressed & 4) {
         func_00179B70(2);
         if (gTitleCursor == 0) {
@@ -116,7 +116,7 @@ void func_00182318(void) {
     }
 }
 
-void func_001824D8(void) {
+void TitleDrawDebugMenu(void) {
     char text[0x100];
 
     SetColor(D_00187A84);

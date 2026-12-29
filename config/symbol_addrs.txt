@@ -2701,3 +2701,7 @@ _sceFsSendBuf = 0x0114B880; // type:u32 argument block of every file RPC
 _sceFsRecvBuf = 0x0114C4C0; // type:u32 reply block of every file RPC
 _sceFsFdTable = 0x0114C590; // type:u32 the 16 file slots of the file calls
 _sceFsClient = 0x0114C690; // type:u32 RPC client bound to service 0x80000001
+_sceSifRpcPktTable = 0x0114A040; // type:u32 paired by position in a matching function of the donor tree
+_sceSifRpcRdataTable = 0x0114A840; // type:u32 paired by position in a matching function of the donor tree
+_sceSifRpcClientTable = 0x0114B040; // type:u32 paired by position in a matching function of the donor tree
+_sceSifResetCmd = 0x0114CB40; // type:u32 paired by position in a matching function of the donor tree

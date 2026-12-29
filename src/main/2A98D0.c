@@ -74,7 +74,7 @@ typedef struct sceSifResetPkt {
       char name[0x50];
 } sceSifResetPkt;
 u32 SifSetDma(sceSifDmaData *sdd, s32 len);
-extern sceSifResetPkt D_114CB40;
+extern sceSifResetPkt _sceSifResetCmd;
 void sceSifStopDma(void);
 s32 SifGetReg(u32);
 void sceSifWriteBackDCache(void *, s32);
@@ -85,20 +85,20 @@ s32 sceSifResetIop(char *arg0, s32 arg1) {
     s32 i;
     sceSifStopDma();
     addr = SifGetReg(0x80000000);
-    D_114CB40.arg = arg1;
+    _sceSifResetCmd.arg = arg1;
     for (i = 0; arg0[i] != 0; i++) {
-        D_114CB40.name[i] = arg0[i];
+        _sceSifResetCmd.name[i] = arg0[i];
     }
-    D_114CB40.dest = ((void *)0);
-    D_114CB40.size = i;
-    D_114CB40.fcode = 0x80000003;
-    D_114CB40.dsize = 0;
-    D_114CB40.psize = 0x68;
-    dma.data = (u32)&D_114CB40;
+    _sceSifResetCmd.dest = ((void *)0);
+    _sceSifResetCmd.size = i;
+    _sceSifResetCmd.fcode = 0x80000003;
+    _sceSifResetCmd.dsize = 0;
+    _sceSifResetCmd.psize = 0x68;
+    dma.data = (u32)&_sceSifResetCmd;
     dma.addr = addr;
     dma.size = 0x68;
     dma.mode = 0x44;
-    sceSifWriteBackDCache(&D_114CB40, 0x68);
+    sceSifWriteBackDCache(&_sceSifResetCmd, 0x68);
     if (SifSetDma(&dma, 1) != 0) {
         SifSetReg(4, 0x10000);
         SifSetReg(4, 0x20000);

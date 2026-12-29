@@ -4485,3 +4485,12 @@ title D_00187C1C gTitleCursor selected menu entry
 title D_00187C18 gTitleFading -1 while leaving a state
 title D_00187C24 gTitleResult what the program returns
 title func_00178068 VecAdd3Dir adds and clears w (vector helpers of 178040.c, likewise Sub, Scale, Copy)
+all D_0114A040 _sceSifRpcPktTable paired by position in a matching function of the donor tree
+all D_0114A840 _sceSifRpcRdataTable paired by position in a matching function of the donor tree
+all D_0114B040 _sceSifRpcClientTable paired by position in a matching function of the donor tree
+all D_0114CB40 _sceSifResetCmd paired by position in a matching function of the donor tree
+title func_00181C30 TitlePressStartUpdate named by the title menu lane from its behaviour
+title func_00181E58 TitleMenuSelectUpdate named by the title menu lane from its behaviour
+title func_00182138 TitleDrawMenuItems named by the title menu lane from its behaviour
+title func_00182318 TitleDebugMenuUpdate named by the title menu lane from its behaviour
+title func_001824D8 TitleDrawDebugMenu named by the title menu lane from its behaviour

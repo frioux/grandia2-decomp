@@ -43,12 +43,12 @@ extern void func_0017CE88(void);
 extern void func_0017DE50(s32 player, u32 *mask);
 extern void func_0017E098(s32 which);
 extern void func_0017E230(s32 which);
-extern void func_00181C30(void);
+extern void TitlePressStartUpdate(void);
 extern void TitleDrawPrompt(void);
-extern void func_00181E58(void);
-extern void func_00182138(void);
-extern void func_00182318(void);
-extern void func_001824D8(void);
+extern void TitleMenuSelectUpdate(void);
+extern void TitleDrawMenuItems(void);
+extern void TitleDebugMenuUpdate(void);
+extern void TitleDrawDebugMenu(void);
 extern void func_00182658(void);
 extern void func_001828E0(void);
 extern void func_00183760(void);
@@ -93,24 +93,24 @@ s32 TitleMenuUpdate(void) {
     switch (gTitleState) {
     case 0x0:
         if (fade == 0.0f) {
-            func_00181C30();
+            TitlePressStartUpdate();
         }
     case 0xF0:
         TitleDrawPrompt();
         break;
     case 0x1:
         if (fade == 0.0f) {
-            func_00181E58();
+            TitleMenuSelectUpdate();
         }
     case 0xF1:
-        func_00182138();
+        TitleDrawMenuItems();
         break;
     case 0x2:
         if (fade == 0.0f) {
             func_00182658();
-            func_00182318();
+            TitleDebugMenuUpdate();
         }
-        func_001824D8();
+        TitleDrawDebugMenu();
         break;
     case 0x3:
         if (fade == 0.0f) {
@@ -128,7 +128,7 @@ s32 TitleMenuUpdate(void) {
             D_0018EF80++;
         } else {
             D_0018EF80 = 0;
-            func_00182138();
+            TitleDrawMenuItems();
         }
         if (D_0018EF80 >= 4) {
             func_0017B2A0();

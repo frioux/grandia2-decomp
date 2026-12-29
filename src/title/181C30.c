@@ -25,7 +25,7 @@ extern Unk00187B28 *CardGetPort(s32 index);
 extern void func_0017DE50(s32 player, u32 *mask);
 extern s32 FadeBegin(s32 mode);
 
-void func_00181C30(void) {
+void TitlePressStartUpdate(void) {
     s32 i;
 
     if (titlePad->pressed & 8) {
