@@ -9,7 +9,7 @@ extern u8 D_00239840[];
 extern u8 D_00239DB8[];
 extern u8 D_0023A2C8[];
 extern u8 D_0023A308[];
-extern void func_0018BCE8(void);
+extern void DebugDrawBorders(void);
 extern void func_001B71D8(void);
 extern void func_001CBF68(u8 *);
 extern void func_001D3E98(void);
@@ -59,6 +59,6 @@ void func_001FA970(void) {
         if (D_00239809 == 1) {
             func_001E2060(1);
         }
-        func_0018BCE8();
+        DebugDrawBorders();
     }
 }

@@ -1,13 +1,12 @@
 #include "common.h"
+#include "field_border.h"
 #include "field_debug.h"
 
 extern s32 D_00236BC8;
-extern void func_0018B8E8(s32 *, s32, f32);
-extern void func_0018BB60(void *, s32, f32);
 extern s32 func_001DB870(void);
 extern s32 func_001DB880(s32);
 
-void func_0018BCE8(void) {
+void DebugDrawBorders(void) {
     s32 count;
     s32 i;
 
@@ -17,9 +16,9 @@ void func_0018BCE8(void) {
             s32 *entry = (s32 *)func_001DB880(i);
 
             if (entry[0] == 1) {
-                func_0018B8E8(entry + 1, 0x88404040, 200.0f);
+                DebugDrawBorderFence((BorderLine *)(entry + 1), 0x88404040, 200.0f);
             } else if (entry[0] == 2) {
-                func_0018BB60(entry + 1, 0x88404040, 200.0f);
+                DebugDrawBorderCylinder((BorderCircle *)(entry + 1), 0x88404040, 200.0f);
             }
         }
     }

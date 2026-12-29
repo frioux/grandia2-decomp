@@ -677,3 +677,9 @@ TextDrawTwoColumns = 0x001A00D8; // the same, continuing at x 240 after the last
 ModelShowPart = 0x0019AFC8; // clears or sets the hidden flag of a part of a model
 MotionPlayPartEvents = 0x0019BB28; // shows and hides parts at the frames its list gives
 TextDrawNextTwo = 0x0019F308; // draws up to two characters at the message window cursor
+
+DebugDrawBorderLine = 0x0018B820; // a line through the border points
+DebugDrawBorderFence = 0x0018B8E8; // the same as a wall around the height of the leader
+DebugDrawBorderCircle = 0x0018BA20; // a circular border as a line
+DebugDrawBorderCylinder = 0x0018BB60; // a circular border as a wall
+DebugDrawBorders = 0x0018BCE8; // the borders of the map while the border page has them on
