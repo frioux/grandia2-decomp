@@ -1,8 +1,9 @@
 /* unpadded rodata */
 #include "common.h"
 #include "movie_player.h"
+#include "slots.h"
 
-/* the staff roll drawn over the movie numbered gStaffRollMovie */
+/* The staff roll drawn over the movie numbered gStaffRollMovie. */
 
 extern StaffRollLine gStaffRollLines[];
 extern NJS_TEXANIM gStaffRollTexAnims[];
@@ -18,6 +19,7 @@ static inline void setLineSprite(f32 x, f32 y, f32 texture) {
     gStaffRollSprite.tanim = &gStaffRollTexAnims[(u16)texture];
 }
 
+/* steps each line's fade by the movie's clock and draws the visible ones */
 void StaffRollDraw(void) {
     s32 samples;
     s32 rate;
@@ -71,13 +73,13 @@ void StaffRollDraw(void) {
             if (draw) {
                 setLineSprite(gStaffRollLines[i].x, gStaffRollLines[i].y, gStaffRollLines[i].texture);
                 /* matching quirk: the slots read through an s32 keep the addresses in registers */
-                ((void (*)(s32))(*((s32 *)0x100594)))(4);
-                ((void (*)(u32, s32))(*((s32 *)0x10097C)))(0xFFFFFFFFu, 0x100000);
+                ((void (*)(s32))(*((s32 *)njControl3DSlot)))(4);
+                ((void (*)(u32, s32))(*((s32 *)njSetConstantAttrSlot)))(0xFFFFFFFFu, 0x100000);
                 gStaffRollColor.a = gStaffRollLines[i].alpha;
                 gStaffRollColor.r = gStaffRollColor.g = gStaffRollColor.b = 1.0f;
-                ((void (*)(StaffRollArgb *))(*((s32 *)0x100980)))(&gStaffRollColor);
-                ((void (*)(NJS_SPRITE *, f32, s32, s32))(*((s32 *)0x100614)))(&gStaffRollSprite, 0.0f, 0, 0x22);
-                ((void (*)(s32))(*((s32 *)0x100594)))(0);
+                ((void (*)(StaffRollArgb *))(*((s32 *)njSetConstantMaterialSlot)))(&gStaffRollColor);
+                ((void (*)(NJS_SPRITE *, f32, s32, s32))(*((s32 *)njDrawSprite2DSlot)))(&gStaffRollSprite, 0.0f, 0, 0x22);
+                ((void (*)(s32))(*((s32 *)njControl3DSlot)))(0);
             }
         }
     }
