@@ -328,6 +328,10 @@ static int rodata_base(const struct object *ob, char **funcs, int nfunc, uint32_
     int best = -1;
     for (int k = 0; k < n; k++)
         if (best < 0 || votes[k] > votes[best]) best = k;
+    /* constants before a jump table: 8 lower than what is after it means the
+     * piece starts 8 past a 16-byte boundary and the table needs its padding */
+    for (int k = 0; best >= 0 && k < n; k++)
+        if (found[k] % 16 == 8 && found[best] == found[k] + 8) best = k;
     if (best >= 0) *base = found[best];
     return best >= 0;
 }
