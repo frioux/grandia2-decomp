@@ -355,8 +355,8 @@ void ObjScaleByXYZOccOp(FieldObj *node, f32 x, f32 y, f32 z) {
     node->scl[2] *= z;
 }
 
-void ChrObjSetAlphaOccOp(u8 *p, s8 value) {
-    *(s8 *)(p + 0x36) = value;
+void ChrObjSetAlphaOccOp(FieldObj2 *node, s8 value) {
+    node->alpha = value;
 }
 
 void ChrObjGetAlphaOccOp(FieldObj2 *node, s32 *value) {
@@ -501,16 +501,16 @@ void ChrObjSetMotionOccOp(FieldObj2 *node, s16 motion, f32 frame) {
     node->frame = frame;
 }
 
-void ChrObjSetMotionNumberOccOp(u8 *p, s16 value) {
-    *(s16 *)(p + 0x38) = value;
+void ChrObjSetMotionNumberOccOp(FieldObj2 *node, s16 value) {
+    node->motion = value;
 }
 
-f32 ChrObjGetMotionFrameOccOp(u8 *p) {
-    return *(f32 *)(p + 0x40);
+f32 ChrObjGetMotionFrameOccOp(FieldObj2 *node) {
+    return node->frame;
 }
 
-void ChrObjSetMotionFrameOccOp(u8 *p, f32 value) {
-    *(f32 *)(p + 0x40) = value;
+void ChrObjSetMotionFrameOccOp(FieldObj2 *node, f32 value) {
+    node->frame = value;
 }
 
 /* holds the motion on its last frame */

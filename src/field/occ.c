@@ -22,14 +22,17 @@ typedef struct {
     u32 frames;
 } Motion;
 
+/* bank 1: the occasions stand still while it is set */
+#define FLAG_OCC_PAUSED 0xC4
+
 void MtxPushMatrix(s32 matrix);
 void MtxTransformFull(Vec4 *out, Vec4 *in);
 extern Motion *ChrModelGetMotion(Animated *, s16);
 extern MapPathWork *mapPathWork;
-extern u8 *mapSplineSecondDeriv[];
-extern u8 *mapSplineTriUpper;
-extern u8 *mapSplineTriDiag;
-extern u8 *mapSplineStepLengths;
+extern f32 *mapSplineSecondDeriv[3];
+extern f32 *mapSplineTriUpper;
+extern f32 *mapSplineTriDiag;
+extern f32 *mapSplineStepLengths;
 extern void *FldMemAlloc(s32 size);
 s32 EvtAreaGetResult(s32);
 s32 EvtFlagGetByType(s32, s32);
@@ -376,8 +379,8 @@ void ObjScaleByXYZOcc(FieldObj *node, f32 x, f32 y, f32 z) {
     node->scl[2] *= z;
 }
 
-void ChrObjSetAlphaOcc(u8 *p, s8 value) {
-    *(s8 *)(p + 0x36) = value;
+void ChrObjSetAlphaOcc(FieldObj2 *node, s8 value) {
+    node->alpha = value;
 }
 
 void ChrObjGetAlphaOcc(FieldObj2 *node, s32 *value) {
@@ -522,16 +525,16 @@ void ChrObjSetMotionOcc(FieldObj2 *node, s16 motion, f32 frame) {
     node->frame = frame;
 }
 
-void ChrObjSetMotionNumberOcc(u8 *p, s16 value) {
-    *(s16 *)(p + 0x38) = value;
+void ChrObjSetMotionNumberOcc(FieldObj2 *node, s16 value) {
+    node->motion = value;
 }
 
-f32 ChrObjGetMotionFrameOcc(u8 *p) {
-    return *(f32 *)(p + 0x40);
+f32 ChrObjGetMotionFrameOcc(FieldObj2 *node) {
+    return node->frame;
 }
 
-void ChrObjSetMotionFrameOcc(u8 *p, f32 value) {
-    *(f32 *)(p + 0x40) = value;
+void ChrObjSetMotionFrameOcc(FieldObj2 *node, f32 value) {
+    node->frame = value;
 }
 
 /* holds the motion on its last frame */
@@ -619,25 +622,28 @@ void EvtAreaClearMove(EvtArea *area) {
     area->move[2] = 0.0f;
 }
 
+/* Lays the path work and the splines' five arrays out from base and gives back
+ * the end of the block. */
 u8 *MapPathInit(u8 *base) {
-    u8 *p = base + 0xFF30;
+    f32 *p = (f32 *)(base + sizeof(MapPathWork));
 
     mapSplineSecondDeriv[0] = p;
-    p += 0x54;
+    p += 21;
     mapSplineSecondDeriv[1] = p;
-    p += 0x54;
+    p += 21;
     mapSplineSecondDeriv[2] = p;
-    p += 0x54;
+    p += 21;
     mapSplineTriUpper = p;
-    p += 0x54;
+    p += 21;
     mapSplineTriDiag = p;
-    p += 0x54;
+    p += 21;
     mapPathWork = (MapPathWork *)base;
     mapSplineStepLengths = p;
     occTable->count = 0;
     return base + 0x1AAD4;
 }
 
+/* the list of occasions, from the field's heap */
 void OccAlloc(s32 count) {
     OccEntry *items;
 
@@ -691,6 +697,7 @@ s32 OccGetCount(void) {
     return occTable->count;
 }
 
+/* steps the running occasions through their states and wakes those whose condition or area says so; the kinds are done in two passes */
 void OccUpdate(void) {
     s32 pass;
     s32 i;
@@ -698,7 +705,7 @@ void OccUpdate(void) {
     s32 r;
     s32 r2;
 
-    if (EvtFlagGetByType(1, 0xC4)) {
+    if (EvtFlagGetByType(1, FLAG_OCC_PAUSED)) {
         return;
     }
     for (pass = 0; pass < 2; pass++) {
@@ -732,8 +739,7 @@ void OccUpdate(void) {
                         break;
                     }
                 case OCC_STATE_DELAY:
-
-                state3:
+                delay:
                     if (e->timer > 0) {
                         e->timer--;
                         break;
@@ -762,17 +768,17 @@ void OccUpdate(void) {
                         }
                         e->state = OCC_STATE_BACK_DELAY;
                         e->timer = e->backDelay;
-                        goto state5;
+                        goto backDelay;
                     }
                     if ((e->flags & OCC_FLAG_LOOPS) && !(e->flags & OCC_FLAG_STOPPING)) {
                         e->state = OCC_STATE_DELAY;
                         e->timer = e->delay;
-                        goto state3;
+                        goto delay;
                     }
                     OccEnd(e);
                     break;
                 case OCC_STATE_BACK_DELAY:
-                state5:
+                backDelay:
                     if (e->timer > 0) {
                         e->timer--;
                         break;
@@ -788,7 +794,7 @@ void OccUpdate(void) {
                     if ((e->flags & OCC_FLAG_LOOPS) && !(e->flags & OCC_FLAG_STOPPING)) {
                         e->state = OCC_STATE_DELAY;
                         e->timer = e->delay;
-                        goto state3;
+                        goto delay;
                     }
                     OccEnd(e);
                     break;
@@ -798,14 +804,15 @@ void OccUpdate(void) {
                     break;
                 }
             } else {
-
+                /* matching quirk: the two bits are tested through a view of the
+                   entry that starts on a word boundary */
                 if (((OccStartView *)e)->condition && !((OccStartView *)e)->seen
                     && OccCondCheck(&e->cond) == 1) {
                     e->flags |= OCC_FLAG_SEEN;
                     OccWake(i);
                 }
                 r = EvtAreaGetResult(e->areaId);
-                if (e->kind == 12) {
+                if (e->kind == OCC_KIND_TRAP) {
                     if (r & 0xF0) {
                         e->params.trap.mask = r >> 4; /* who is in it */
                         OccWake(i);
@@ -832,6 +839,7 @@ void OccUpdate(void) {
     }
 }
 
+/* the kind's preparation, when the first delay starts */
 void OccCallBegin(OccEntry *o) {
     OccFunc func = occBeginTable[o->kind];
 
@@ -840,13 +848,14 @@ void OccCallBegin(OccEntry *o) {
     }
 }
 
+/* the kind's clean-up, and back to sleep */
 void OccEnd(OccEntry *o) {
     OccFunc func = occEndTable[o->kind];
 
     if (func != NULL) {
         func(o);
     }
-    o->state = 0;
+    o->state = OCC_STATE_ASLEEP;
     o->flags &= ~(OCC_FLAG_RUNNING | OCC_FLAG_STOPPING);
 }
 
@@ -879,13 +888,14 @@ void OccCallBackward(OccEntry *o) {
     OccFunc func = occBackwardTable[o->kind];
 
     if (func == NULL) {
-        o->state = 0;
+        o->state = OCC_STATE_ASLEEP;
         o->flags &= ~(OCC_FLAG_RUNNING | OCC_FLAG_STOPPING);
         return;
     }
     func(o);
 }
 
+/* starts an occasion that sleeps */
 void OccWake(s16 index) {
     if (index >= 0 && index < occTable->count) {
         if (occTable->items[index].state == OCC_STATE_ASLEEP) {
@@ -895,6 +905,7 @@ void OccWake(s16 index) {
     }
 }
 
+/* lets a looping occasion finish this run */
 void OccStopLoop(s16 index) {
     u16 flags;
 
@@ -906,6 +917,7 @@ void OccStopLoop(s16 index) {
     }
 }
 
+/* stops a running occasion */
 void OccSleep(s16 index) {
     u16 flags;
 
@@ -956,6 +968,7 @@ void OccWakeById(s16 id) {
     }
 }
 
+/* goes to another map, through the map jump occasion id if there is one, for its fade */
 s32 OccMapJumpRequest(s32 id, s32 mapNo, s32 entrance) {
     OccEntry *o;
     OccMapJump *args;
@@ -965,16 +978,18 @@ s32 OccMapJumpRequest(s32 id, s32 mapNo, s32 entrance) {
         return -1;
     }
     o = OccFindById(id);
-    if (o->kind != 1) {
+    if (o->kind != OCC_KIND_MAP_JUMP) {
         return -1;
     }
     args = &o->params.mapJump;
     args->entrance = entrance;
     args->map = mapNo;
+    /* matching quirk: the entry is passed along as a second argument */
     ((void (*)(s16, OccEntry *))OccWakeById)(id, o);
     return 0;
 }
 
+/* lets the moved parts or objects have a position */
 void OccMoveBegin(OccEntry *obj) {
     OccTween *s = &obj->params.tween;
     FieldActorModel *e;
@@ -989,7 +1004,7 @@ void OccMoveBegin(OccEntry *obj) {
                 for (i = s->part; i <= s->last; i++) {
                     part = ChrModelFindPart(e, i);
                     if (part != NULL) {
-                        part->flags &= ~1;
+                        part->flags &= ~MODEL_UNIT_POS;
                     }
                 }
             }
@@ -997,13 +1012,14 @@ void OccMoveBegin(OccEntry *obj) {
             for (i = 0; i < s->last + 1; i++) {
                 e2 = FldObjGet(s->id + i);
                 if (e2 != NULL) {
-                    e2->flags &= ~1;
+                    e2->flags &= ~MODEL_UNIT_POS;
                 }
             }
         }
     }
 }
 
+/* the areas moved are no longer moving */
 void OccMoveEnd(OccEntry *o) {
     OccMove *p = &o->params.move;
     s32 i;
@@ -1019,6 +1035,7 @@ void OccMoveEnd(OccEntry *o) {
     }
 }
 
+/* lets the turned parts or objects have an angle */
 void OccRotateBegin(OccEntry *obj) {
     OccTween *s = &obj->params.tween;
     FieldActorModel *e;
@@ -1033,7 +1050,7 @@ void OccRotateBegin(OccEntry *obj) {
                 for (i = s->part; i <= s->last; i++) {
                     part = ChrModelFindPart(e, i);
                     if (part != NULL) {
-                        part->flags &= ~2;
+                        part->flags &= ~MODEL_UNIT_ANG;
                     }
                 }
             }
@@ -1041,13 +1058,14 @@ void OccRotateBegin(OccEntry *obj) {
             for (i = 0; i < s->last + 1; i++) {
                 e2 = FldObjGet(s->id + i);
                 if (e2 != NULL) {
-                    e2->flags &= ~2;
+                    e2->flags &= ~MODEL_UNIT_ANG;
                 }
             }
         }
     }
 }
 
+/* lets the scaled parts or objects have a scale */
 void OccScaleBegin(OccEntry *obj) {
     OccTween *s = &obj->params.tween;
     FieldActorModel *e;
@@ -1062,7 +1080,7 @@ void OccScaleBegin(OccEntry *obj) {
                 for (i = s->part; i <= s->last; i++) {
                     part = ChrModelFindPart(e, i);
                     if (part != NULL) {
-                        part->flags &= ~4;
+                        part->flags &= ~MODEL_UNIT_SCL;
                     }
                 }
             }
@@ -1070,13 +1088,14 @@ void OccScaleBegin(OccEntry *obj) {
             for (i = 0; i < s->last + 1; i++) {
                 e2 = FldObjGet(s->id + i);
                 if (e2 != NULL) {
-                    e2->flags &= ~4;
+                    e2->flags &= ~MODEL_UNIT_SCL;
                 }
             }
         }
     }
 }
 
+/* the area that ran the path is no longer moving */
 void OccPathEnd(OccEntry *o) {
     OccPath *p = &o->params.path;
 
@@ -1089,6 +1108,7 @@ void OccPathEnd(OccEntry *o) {
     }
 }
 
+/* lets the pair of parts have the value the occasion changes */
 void OccPartPairBegin(OccEntry *obj) {
     OccPartPair *s = &obj->params.partPair;
     FieldModelPart *list[2];
@@ -1103,14 +1123,14 @@ void OccPartPairBegin(OccEntry *obj) {
                 e2 = list[i] = ChrModelFindPart(e, s->part[i]);
                 if (e2 != NULL) {
                     switch (s->mode) {
-                    case 0:
-                        e2->flags &= ~2;
+                    case OCC_PAIR_ANGLE:
+                        e2->flags &= ~MODEL_UNIT_ANG;
                         break;
-                    case 1:
-                        e2->flags &= ~1;
+                    case OCC_PAIR_POSITION:
+                        e2->flags &= ~MODEL_UNIT_POS;
                         break;
-                    case 2:
-                        e2->flags &= ~4;
+                    case OCC_PAIR_SCALE:
+                        e2->flags &= ~MODEL_UNIT_SCL;
                         break;
                     }
                 }
@@ -1119,6 +1139,7 @@ void OccPartPairBegin(OccEntry *obj) {
     }
 }
 
+/* lets the shaken part have an angle */
 void OccShakeBegin(OccEntry *o) {
     OccShake *p = &o->params.shake;
     FieldActorModel *model = FldObjGet(p->id);
@@ -1126,6 +1147,6 @@ void OccShakeBegin(OccEntry *o) {
     if (model != NULL && p->part != 0) {
         FieldModelPart *part = ChrModelFindPart(model, p->part);
 
-        part->flags &= ~2;
+        part->flags &= ~MODEL_UNIT_ANG;
     }
 }

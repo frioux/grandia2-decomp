@@ -707,6 +707,10 @@ typedef union OccParams {
 #define OCC_OPTION_4 0x800
 
 /* an occasion's states, in the order it goes through them */
+/* OccEntry.kind: the handler; the ones the code singles out */
+#define OCC_KIND_MAP_JUMP 1
+#define OCC_KIND_TRAP 12
+
 #define OCC_STATE_ASLEEP 0
 #define OCC_STATE_WOKEN 1       /* its condition is still to be checked */
 #define OCC_STATE_STARTING 2
