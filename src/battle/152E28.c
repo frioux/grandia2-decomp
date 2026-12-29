@@ -12,14 +12,8 @@ typedef struct {
     u8 unk58[0x30];
     void *events;
 } ActorData;
-typedef struct {
-    u8 unk0[0x20];
-    s16 time;
-    u8 unk22[0x2E];
-} Record;
-
 extern Actor btlUnits[];
-extern Record *btlChrParams;
+extern ChrParam *btlChrParams;
 extern f32 btlAverageSpeed;
 extern s32 btlPartyLeft;
 extern s32 btlPhase;
@@ -35,7 +29,7 @@ void BtlChrStateDefend(Actor *actor) {
     switch (actor->state) {
     case 0:
         actor->unkC0 = 1;
-        actor->charge = btlChrParams[data->record - 1].time * 0.0001f;
+        actor->charge = btlChrParams[data->record - 1].defendRecovery * 0.0001f;
         actor->rate = actor->agility / btlAverageSpeed / (btlPartyLeft * 60.0f + 240.0f);
         if (actor->target < 4 || btlUnits[actor->target].life < 0x40) {
             actor->target = AiPickTarget(actor, 0, 0x1004);

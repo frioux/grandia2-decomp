@@ -38,14 +38,8 @@ void BtlCamProcGameOver(Drifter *obj, DrifterState *state) {
     obj->current[1] += 8;
 }
 
-typedef struct {
-    u8 unk0[0x40];
-    s16 reach;
-    u8 unk42[0xE];
-} Creature;
-
 extern Actor btlUnits[];
-extern Creature *btlChrParams;
+extern ChrParam *btlChrParams;
 extern f32 btlUnitEvadeCounterChance[];
 extern f32 btlUnitBlend[];
 extern s32 gSpecialBattle;
@@ -179,7 +173,7 @@ void BtlChrStateEvade(Actor *actor) {
                 actor->angle = FACE(actor, actor->unk5C);
                 reach = SQRT((TARGET.position.x - actor->position.x) * (TARGET.position.x - actor->position.x) +
                              (TARGET.position.z - actor->position.z) * (TARGET.position.z - actor->position.z));
-                reach += btlChrParams[data->character - 1].reach + actor->radius + TARGET.radius;
+                reach += btlChrParams[data->character - 1].comboReach + actor->radius + TARGET.radius;
                 njPushMatrixEx();
                 reach *= 0.05f;
                 for (i = 0; i < 20; i++) {

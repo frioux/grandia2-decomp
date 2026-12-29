@@ -1,4 +1,6 @@
 #include "common.h"
+#include "btl_actor.h"
+
 #include "btl_motion.h"
 #include "slots.h"
 
@@ -30,6 +32,8 @@ typedef struct {
     f32 z;
 } Vec3;
 
+/* this function's view of a unit: through Actor's `keep` union the wait is not
+ * loaded before the flags are stored, so it stays a plain member here */
 typedef struct {
     s32 index;
     u8 unk4[8];
@@ -83,57 +87,47 @@ typedef struct {
     s32 repeat;
     f32 scale;
     u8 unk250[4];
-} Actor;
-
-typedef struct {
-    u8 unk0[0x14];
-    s16 speed;
-    u8 unk16[0x14];
-    u8 gain;
-    u8 unk2B[0x15];
-    s16 reach;
-    u8 unk42[0xE];
-} Creature;
+} ComboActor;
 
 typedef struct {
     f32 x;
     f32 z;
 } Vec2;
 
-extern Actor btlUnits[];
-extern Creature *btlChrParams;
+extern ComboActor btlUnits[];
+extern ChrParam *btlChrParams;
 extern s32 btlEnemiesLeft;
 extern s32 btlActingUnit;
 extern s32 btlUnitSpAttackBonus[];
 extern s32 gSpecialBattle;
-extern f32 BtlMotionKeyTime(Actor *, s32, s32);
-extern void BtlMotionSetTime(Actor *, f32);
+extern f32 BtlMotionKeyTime(ComboActor *, s32, s32);
+extern void BtlMotionSetTime(ComboActor *, f32);
 extern void FxTraceStopAll(s32);
-extern void BtlUnitTurnToTarget(Actor *);
-extern s32 BtlUnitAttackReaches(Actor *);
+extern void BtlUnitTurnToTarget(ComboActor *);
+extern s32 BtlUnitAttackReaches(ComboActor *);
 extern void BtlFindOpenSpots(Vec2 *, s32);
-extern void BtlUnitSetState(Actor *, s32);
-extern void BtlHitResolve(Actor *, Actor *, s32);
-extern void FxAfterimageSnapshot(Actor *, s32, f32, f32, f32);
-extern void BtlUnitMoveClamped(Actor *, f32, f32);
-extern s32 BtlUnitApproachTarget(Actor *);
-extern void BtlUnitMoveDir(Actor *, s32, s32, f32);
-extern void FxFailLabelShow(Actor *, f32);
-extern s32 BtlMotionEventFind(Actor *, s32, s32);
+extern void BtlUnitSetState(ComboActor *, s32);
+extern void BtlHitResolve(ComboActor *, ComboActor *, s32);
+extern void FxAfterimageSnapshot(ComboActor *, s32, f32, f32, f32);
+extern void BtlUnitMoveClamped(ComboActor *, f32, f32);
+extern s32 BtlUnitApproachTarget(ComboActor *);
+extern void BtlUnitMoveDir(ComboActor *, s32, s32, f32);
+extern void FxFailLabelShow(ComboActor *, f32);
+extern s32 BtlMotionEventFind(ComboActor *, s32, s32);
 extern void SePlay(s32, Vec3 *);
 
 #define ANGLE(x, z) ((s32)((double)atan2f(x, z) * 65536.0 / 6.283184))
 
 #define SQRT(x) ((f32 (*)(f32)) * (s32 *)njSqrtSlot)(x)
 
-static inline f32 Distance(Actor *a, Actor *b) {
+static inline f32 Distance(ComboActor *a, ComboActor *b) {
     return SQRT((a->position.x - b->position.x) * (a->position.x - b->position.x) +
                 (a->position.z - b->position.z) * (a->position.z - b->position.z));
 }
 
-void ActionPartyCombo(Actor *actor) {
+void ActionPartyCombo(ComboActor *actor) {
     Data *data = actor->data;
-    Actor *target = &btlUnits[actor->target];
+    ComboActor *target = &btlUnits[actor->target];
     Vec2 home;
     f32 step;
     s32 i;
@@ -165,7 +159,7 @@ void ActionPartyCombo(Actor *actor) {
             if (actor->wait <= 0.0f) {
                 if (actor->target < 4 && !(actor->status & 8)) {
                     actor->unkC0 = 1;
-                    actor->wait = btlChrParams[data->kind - 1].speed * 0.0001f;
+                    actor->wait = btlChrParams[data->kind - 1].comboRecovery * 0.0001f;
                     BtlUnitSetState(actor, 0x80);
                     actor->previous = actor->position;
                 } else {
@@ -182,7 +176,7 @@ void ActionPartyCombo(Actor *actor) {
         case 0:
             actor->time = 0x100;
             if (actor->options & 0x200) {
-                if (Distance(target, actor) > actor->radius + target->radius + btlChrParams[data->kind - 1].reach) {
+                if (Distance(target, actor) > actor->radius + target->radius + btlChrParams[data->kind - 1].comboReach) {
                     FxAfterimageSnapshot(actor, 0, 1.0f, 1.0f, 1.0f);
                     SePlay(0x1B, &actor->position);
                     actor->fade = 0.0f;
@@ -198,7 +192,7 @@ void ActionPartyCombo(Actor *actor) {
                     actor->angle =
                         ANGLE(target->position.x - actor->position.x, target->position.z - actor->position.z);
                     step =
-                        Distance(target, actor) - (actor->radius + target->radius + btlChrParams[data->kind - 1].reach);
+                        Distance(target, actor) - (actor->radius + target->radius + btlChrParams[data->kind - 1].comboReach);
                     njPushMatrixEx();
                     step *= 0.1f;
                     for (i = 9; i >= 0; i--) {
@@ -213,7 +207,7 @@ void ActionPartyCombo(Actor *actor) {
                     actor->step++;
                 }
                 if (--actor->timer <= 0) {
-                    FxFailLabelShow(actor, btlChrParams[data->kind - 1].speed * 0.0001f);
+                    FxFailLabelShow(actor, btlChrParams[data->kind - 1].comboRecovery * 0.0001f);
                 }
             }
             break;
@@ -261,7 +255,7 @@ void ActionPartyCombo(Actor *actor) {
                 if (BtlUnitAttackReaches(actor)) {
                     BtlHitResolve(actor, target,
                         ANGLE(actor->position.x - target->position.x, actor->position.z - target->position.z));
-                    actor->points += btlChrParams[data->kind - 1].gain + btlUnitSpAttackBonus[actor->index];
+                    actor->points += btlChrParams[data->kind - 1].comboGain + btlUnitSpAttackBonus[actor->index];
                     if (actor->points < 0) {
                         actor->points = 0;
                     } else if (actor->points > actor->maxPoints) {
@@ -270,7 +264,7 @@ void ActionPartyCombo(Actor *actor) {
                 }
                 if (actor->repeat <= 0) {
                     actor->unkC0 = 1;
-                    actor->wait = btlChrParams[data->kind - 1].speed * 0.0001f;
+                    actor->wait = btlChrParams[data->kind - 1].comboRecovery * 0.0001f;
                 } else {
                     actor->resume = BtlMotionKeyTime(actor, 4, 0);
                 }

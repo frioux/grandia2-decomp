@@ -34,12 +34,6 @@ typedef struct {
 } Item;
 
 typedef struct {
-    u8 unk0[0x1C];
-    s16 speed;
-    u8 unk1E[0x32];
-} Creature;
-
-typedef struct {
     void *motion;
     void *events;
     s32 running;
@@ -74,7 +68,7 @@ typedef struct {
 } Move;
 
 extern Item *gItems;
-extern Creature *btlChrParams;
+extern ChrParam *btlChrParams;
 extern Save btlOptions;
 extern s32 btlEnemiesLeft;
 extern s32 btlUnitHeldItem[];
@@ -107,7 +101,7 @@ void PartyCastMotionLoad(Actor *object);
 
 static inline void Return(Actor *actor, MemberData *data) {
     actor->unkC0 = 1;
-    actor->charge = btlChrParams[data->character - 1].speed * 0.0001f - btlUnitItemRecoveryCut[actor->index];
+    actor->charge = btlChrParams[data->character - 1].magicRecovery * 0.0001f - btlUnitItemRecoveryCut[actor->index];
     actor->goal = actor->position;
     BtlUnitSetState(actor, 0x80);
 }
@@ -152,7 +146,7 @@ void BtlChrStateItem(Actor *actor) {
                     btlUnitHeldItem[actor->index] = 0;
                     SET_MOTION(actor, data->motions[0], data->events[0], 0.0f);
                     actor->unkC0 = 1;
-                    actor->charge = btlChrParams[data->character - 1].speed * 0.0001f - btlUnitItemRecoveryCut[actor->index];
+                    actor->charge = btlChrParams[data->character - 1].magicRecovery * 0.0001f - btlUnitItemRecoveryCut[actor->index];
                     actor->goal = actor->position;
                     BtlUnitSetState(actor, 0x80);
                     return;
@@ -232,7 +226,7 @@ void BtlChrStateItem(Actor *actor) {
         }
         SET_MOTION(actor, data->motions[0], data->events[0], 0.0f);
         actor->unkC0 = 1;
-        actor->charge = btlChrParams[data->character - 1].speed * 0.0001f - btlUnitItemRecoveryCut[actor->index];
+        actor->charge = btlChrParams[data->character - 1].magicRecovery * 0.0001f - btlUnitItemRecoveryCut[actor->index];
         actor->goal = actor->position;
         BtlUnitSetState(actor, 0x80);
         BtlSchedActFinish(actor->index);

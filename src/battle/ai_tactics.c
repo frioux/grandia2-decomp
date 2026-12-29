@@ -7,12 +7,6 @@
 #define Random() (SLOT(s32 (*)(void), 0x101970)() * 0.000030517578f)
 
 typedef struct {
-    u8 unk0[0x22];
-    s16 time;
-    u8 unk24[0x2C];
-} Record;
-
-typedef struct {
     u8 unk0[0x17];
     s8 kind;
     u8 unk18[0x54];
@@ -48,7 +42,7 @@ extern s32 AiPickBuffTarget(s32);
 extern s32 AiTrySkill(Actor *, s32, s32);
 extern s32 AiTryRandomSkill();
 extern s32 AiUseSupportSpell(Actor *, s32);
-extern Record *btlChrParams;
+extern ChrParam *btlChrParams;
 extern s32 gSpecialBattle;
 extern s32 AiFindAilingAlly(s32);
 extern s32 AiFindWoundedAlly(f32);
@@ -276,7 +270,7 @@ void AiTacticHealer(Actor *actor) {
             actor->goal.z = spot[1];
         }
         actor->unkC0 = 1;
-        actor->charge = btlChrParams[*((s32 *)actor->data) - 1].time * 0.0001f;
+        actor->charge = btlChrParams[*((s32 *)actor->data) - 1].moveRecovery * 0.0001f;
         actor->flags |= 0x10;
         BtlUnitSetState(actor, 0x80);
         return;
@@ -335,7 +329,7 @@ void AiTacticOffense(Actor *actor) {
             actor->goal.z = spot[1];
         }
         actor->unkC0 = 1;
-        actor->charge = btlChrParams[*((s32 *)actor->data) - 1].time * 0.0001f;
+        actor->charge = btlChrParams[*((s32 *)actor->data) - 1].moveRecovery * 0.0001f;
         actor->flags |= 0x10;
         BtlUnitSetState(actor, 0x80);
         return;
@@ -423,7 +417,7 @@ void AiTacticOffense(Actor *actor) {
                 actor->goal.z = spot[1];
             }
             actor->unkC0 = 1;
-            actor->charge = btlChrParams[*((s32 *)actor->data) - 1].time * 0.0001f;
+            actor->charge = btlChrParams[*((s32 *)actor->data) - 1].moveRecovery * 0.0001f;
             actor->flags |= 0x10;
             BtlUnitSetState(actor, 0x80);
         }
@@ -450,7 +444,7 @@ void AiTacticSaving(Actor *actor) {
         actor->goal.z = spot[1];
     }
     actor->unkC0 = 1;
-    actor->charge = btlChrParams[*((s32 *)actor->data) - 1].time * 0.0001f;
+    actor->charge = btlChrParams[*((s32 *)actor->data) - 1].moveRecovery * 0.0001f;
     actor->flags |= 0x10;
     BtlUnitSetState(actor, 0x80);
 }

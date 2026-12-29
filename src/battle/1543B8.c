@@ -26,22 +26,12 @@ typedef struct {
 } Vec3;
 
 typedef struct {
-    u8 unk0[0x1A];
-    s16 speed;
-    u8 unk1C[0xF];
-    u8 gain;
-    u8 unk2C[0x18];
-    s16 reach;
-    u8 unk46[0xA];
-} Creature;
-
-typedef struct {
     f32 x;
     f32 z;
 } Vec2;
 
 extern Actor btlUnits[];
-extern Creature *btlChrParams;
+extern ChrParam *btlChrParams;
 extern s32 btlEnemiesLeft;
 extern s32 btlActingUnit;
 extern s32 btlUnitSpAttackBonus[];
@@ -97,7 +87,7 @@ void ActionPartyCritical(Actor *actor) {
             if (actor->charge <= 0.0f) {
                 if (actor->target < 4 && !(actor->status & 8)) {
                     actor->unkC0 = 1;
-                    actor->charge = btlChrParams[data->kind - 1].speed * 0.0001f;
+                    actor->charge = btlChrParams[data->kind - 1].criticalRecovery * 0.0001f;
                     BtlUnitSetState(actor, 0x80);
                     actor->goal = actor->position;
                 } else {
@@ -114,7 +104,7 @@ void ActionPartyCritical(Actor *actor) {
         case 0:
             actor->time = 0x100;
             if (actor->options & 0x200) {
-                if (Distance(target, actor) > actor->radius + target->radius + btlChrParams[data->kind - 1].reach) {
+                if (Distance(target, actor) > actor->radius + target->radius + btlChrParams[data->kind - 1].criticalReach) {
                     FxAfterimageSnapshot(actor, 0, 1.0f, 1.0f, 1.0f);
                     SePlay(0x1B, &actor->position);
                     actor->fade = 0.0f;
@@ -129,7 +119,7 @@ void ActionPartyCritical(Actor *actor) {
                     actor->angle =
                         ANGLE(target->position.x - actor->position.x, target->position.z - actor->position.z);
                     step =
-                        Distance(target, actor) - (actor->radius + target->radius + btlChrParams[data->kind - 1].reach);
+                        Distance(target, actor) - (actor->radius + target->radius + btlChrParams[data->kind - 1].criticalReach);
                     njPushMatrixEx();
                     step *= 0.1f;
                     for (i = 9; i >= 0; i--) {
@@ -144,7 +134,7 @@ void ActionPartyCritical(Actor *actor) {
                     actor->step++;
                 }
                 if (--actor->timer <= 0) {
-                    FxFailLabelShow(actor, btlChrParams[data->kind - 1].speed * 0.0001f);
+                    FxFailLabelShow(actor, btlChrParams[data->kind - 1].criticalRecovery * 0.0001f);
                 }
             }
             break;
@@ -177,7 +167,7 @@ void ActionPartyCritical(Actor *actor) {
                 if (BtlUnitAttackReaches(actor)) {
                     BtlHitResolve(actor, target,
                         ANGLE(actor->position.x - target->position.x, actor->position.z - target->position.z));
-                    actor->points2 += btlChrParams[data->kind - 1].gain + btlUnitSpAttackBonus[actor->index];
+                    actor->points2 += btlChrParams[data->kind - 1].criticalGain + btlUnitSpAttackBonus[actor->index];
                     if (actor->points2 < 0) {
                         actor->points2 = 0;
                     } else if (actor->points2 > actor->maxPoints2) {
@@ -188,7 +178,7 @@ void ActionPartyCritical(Actor *actor) {
                 actor->step = 0;
                 actor->state++;
                 actor->unkC0 = 1;
-                actor->charge = btlChrParams[data->kind - 1].speed * 0.0001f;
+                actor->charge = btlChrParams[data->kind - 1].criticalRecovery * 0.0001f;
                 actor->step = 1;
             }
             break;

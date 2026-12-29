@@ -46,12 +46,6 @@ typedef struct {
 } Item;
 
 typedef struct {
-    u8 unk0[0x1E];
-    s16 weight;
-    u8 unk20[0x30];
-} CharacterStats;
-
-typedef struct {
     void *unk0;
     void *unk4;
     s32 unk8;
@@ -67,7 +61,7 @@ typedef struct {
 } LoadWork_153748;
 
 extern Item *gItems;
-extern CharacterStats *btlChrParams;
+extern ChrParam *btlChrParams;
 extern s32 *btlReadBuffer;
 extern void BtlSchedActStart(Actor *actor);
 extern void MessageShow(u8 *text, s32 length, s32 frames);
@@ -192,7 +186,7 @@ void ActionPartyUseItem(Actor *actor) {
             if (actor->frame == actor->last) {
                 SET_MOTION(actor, data->motion, data->events, 0.0f);
                 actor->unkC0 = 1;
-                actor->charge = btlChrParams[data->character - 1].weight * 0.0001f;
+                actor->charge = btlChrParams[data->character - 1].itemRecovery * 0.0001f;
                 actor->goal = actor->position;
                 BtlUnitSetState(actor, 0x80);
                 BtlSchedActFinish(actor->index);

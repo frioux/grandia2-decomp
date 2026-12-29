@@ -179,4 +179,27 @@ typedef struct {
     void *events[14];       /* +0x70 */
 } MemberData;
 
+/* a character's fixed figures, btlChrParams[character - 1]; a recovery is the
+ * wait after that action, in ten-thousandths of a charge */
+typedef struct {
+    s32 experience;         /* +0x00 */
+    s16 gains[6];           /* +0x04 */
+    u8 unk10[4];
+    s16 comboRecovery;      /* +0x14 */
+    u8 unk16[4];
+    s16 criticalRecovery;   /* +0x1A */
+    s16 magicRecovery;      /* +0x1C */
+    s16 itemRecovery;       /* +0x1E */
+    s16 defendRecovery;     /* +0x20 */
+    s16 moveRecovery;       /* +0x22 */
+    u8 unk24[6];
+    u8 comboGain;           /* +0x2A: points a combo's hit earns */
+    u8 criticalGain;        /* +0x2B */
+    u8 unk2C[0x14];
+    s16 comboReach;         /* +0x40 */
+    u8 unk42[2];
+    s16 criticalReach;      /* +0x44 */
+    u8 unk46[0xA];
+} ChrParam;
+
 #endif
