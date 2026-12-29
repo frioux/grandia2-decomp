@@ -1,4 +1,3 @@
-/* Parked: score 375. Draws the result screen; only one constant of the second count's block is loaded too early. */
 #include "common.h"
 #include "slots.h"
 
@@ -106,21 +105,21 @@ extern void *btlMenuTextures;
 extern u8 btlResultPortraitTexList[];
 extern s32 btlDropPurseCount;
 extern s32 btlDropPurses[];
-extern Uv btlResultDigitUv[];
-extern Glyph btlHudDamageDigitSprites[];
-extern Glyph D_0016AE18[];
-extern Glyph D_0016AE78[];
-extern Glyph D_0016AEB8[];
-extern Glyph D_0016AED8[];
-extern Glyph D_0016AEF8[];
-extern Glyph D_0016AF18[];
-extern Glyph btlCaptionPortraitSprites[];
-extern Glyph btlItemIconGlyph[];
+extern const Uv btlResultDigitUv[];
+extern const Glyph btlHudDamageDigitSprites[];
+extern const Glyph D_0016AE18[];
+extern const Glyph D_0016AE78[];
+extern const Glyph D_0016AEB8[];
+extern const Glyph D_0016AED8[];
+extern const Glyph D_0016AEF8[];
+extern const Glyph D_0016AF18[];
+extern const Glyph btlCaptionPortraitSprites[];
+extern const Glyph btlItemIconGlyph[];
 extern Item *gItems;
 extern void WindowDraw(Box *);
-extern void BtlDrawNumber(s32, s32, Rect *, Uv *, f32);
+extern void BtlDrawNumber(s32, s32, Rect *, const Uv *, f32);
 extern s32 UtilSplitDigits(s32, s32 *);
-extern void BtlSpriteDraw(Scale *, Glyph *, f32, f32, f32);
+extern void BtlSpriteDraw(Scale *, const Glyph *, f32, f32, f32);
 
 #define Alpha (*(void (**)(u32))njSetQuadTextureColorSlot)
 #define DrawRect (*(void (**)(Rect *, f32))njDrawQuadTextureSlot)
@@ -272,7 +271,7 @@ void BtlResultDraw(void) {
             }
             if (btlReward.list[i * 2].count >= 2) {
                 f32 at;
-                Uv *uv = &btlResultDigitUv[25];
+                const Uv *uv = &btlResultDigitUv[25];
 
                 small.uv = *uv;
                 at = x + 32.0f + 196.0f;
@@ -289,7 +288,7 @@ void BtlResultDraw(void) {
             }
             if (btlReward.list[i * 2 + 1].count >= 2) {
                 f32 at;
-                Uv *uv = &btlResultDigitUv[25];
+                const Uv *uv = &btlResultDigitUv[25];
 
                 small.uv = *uv;
                 at = x + 32.0f + 196.0f + 272.0f;

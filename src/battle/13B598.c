@@ -1,7 +1,7 @@
-/* Parked: score 485. Draws the command wheel: the shapes on the ground, the eight icons, the label's triangle; only the schedule of the triangle's last stores differs (the glyph's width is loaded, and the third colour stored, a little earlier). */
 #include "common.h"
 #include "ninja.h"
 #include "slots.h"
+
 #undef func_0025E0B8Fn
 #define func_0025E0B8Fn ((void (*)(s32)) * (s32 *)func_0025E0B8Slot)
 #undef njCnkSetEasyLightFn
@@ -25,7 +25,8 @@
 #undef njCnkSetGaMultiLightSpecularFn
 #define njCnkSetGaMultiLightSpecularFn ((void (*)(s32, s32)) * (s32 *)njCnkSetGaMultiLightSpecularSlot)
 #undef njCnkSetGaMultiLightSpecularIntensityFn
-#define njCnkSetGaMultiLightSpecularIntensityFn ((void (*)(s32, f32)) * (s32 *)njCnkSetGaMultiLightSpecularIntensitySlot)
+#define njCnkSetGaMultiLightSpecularIntensityFn                                                                        \
+    ((void (*)(s32, f32)) * (s32 *)njCnkSetGaMultiLightSpecularIntensitySlot)
 #undef njColorBlendingModeFn
 #define njColorBlendingModeFn ((void (*)(s32, s32)) * (s32 *)njColorBlendingModeSlot)
 #undef njPopMatrixExFn
@@ -164,7 +165,7 @@ extern Unit btlUnits[];
 extern u8 btlFxTexList[];
 extern void *btlMenuTextures;
 extern u8 D_001689A0[];
-extern Glyph btlWheelLabelGlyph[];
+extern const Glyph btlWheelLabelGlyph[];
 extern u8 btlCameraView[];
 extern f32 BtlUnitTop(s32);
 extern void DrawViewSet(s32);
@@ -172,7 +173,7 @@ extern void TargetCircleDraw(void);
 extern void TargetLaneDraw(void);
 extern void BtlSetScreen(View *);
 extern void BtlDrawSprite2D(Sprite *, s32, s32, f32);
-extern void BtlSpriteDraw(Scale *, Glyph *, f32, f32, f32);
+extern void BtlSpriteDraw(Scale *, const Glyph *, f32, f32, f32);
 
 #define DrawModel ((void (*)(Model *)) * (s32 *)njCnkEasyDrawObjectSlot)
 #define SetBank ((void (*)(s32)) * (s32 *)njTextureFilterModeSlot)
@@ -403,8 +404,8 @@ void CommandWheelDraw(void) {
         quad[2].y = quad[1].y = y;
         quad[0].color = 0xFFA0A0C0;
         quad[1].color = quad[2].color = 0xFF000070;
-        ((s32 (*)(Vertex *, s32, s32)) * (s32 *)njDrawPolygonSlot)(quad, 3, 1);
-        ((s32 (*)(s32, s32)) * (s32 *)njColorBlendingModeSlot)(0, 8);
+        ((void (*)(Vertex *, s32, s32)) * (s32 *)njDrawPolygonSlot)(quad, 3, 1);
+        njColorBlendingModeFn(0, 8);
         njColorBlendingModeFn(1, 6);
     }
 }
