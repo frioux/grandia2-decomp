@@ -301,8 +301,8 @@ void OccWakeById(s16 id);
 void OccMapJumpRequest(s32 id, u16 a, u16 b);
 s8 *OccsFindById(s32 id);
 void OccsWakeById(s16 id);
-void FldMoveCmdGlobalAdd11(s32 a, s32 b);
-void FldMoveCmdGlobalAdd12(s32 a, f32 b);
+void FldMoveCmdFadeColor(s32 a, s32 b);
+void FldMoveCmdFadeLevel(s32 a, f32 b);
 s32 FieldBattleStart(s32 arg);
 void SaveScreenOpen(s32 arg);
 void SaveScreenOpenWithCard(s32 arg);
@@ -524,12 +524,12 @@ void MsgRunCommands(void) {
                 FieldCompassSetPlace(b[1]);
             } else
                 if (b[0] == 4) {
-                FldMoveCmdGlobalAdd11(0, 0);
-                FldMoveCmdGlobalAdd12(30, 0.0f);
+                FldMoveCmdFadeColor(0, 0);
+                FldMoveCmdFadeLevel(30, 0.0f);
             } else
                 if (b[0] == 5) {
-                FldMoveCmdGlobalAdd11(0, 0);
-                FldMoveCmdGlobalAdd12(30, 1.0f);
+                FldMoveCmdFadeColor(0, 0);
+                FldMoveCmdFadeLevel(30, 1.0f);
             } else
                 if (b[0] == 6) {
                 FieldPlaceToScriptVar();

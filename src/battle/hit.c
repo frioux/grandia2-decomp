@@ -65,7 +65,7 @@ extern void BtlHudDamageNumSpawn(s32, NJS_VECTOR *, s32);
 extern f32 btlSpeedStageRates[];
 extern void BtlHudStatChangeShow(Actor *, s32);
 extern s32 btlAreaTargetKind;
-extern f32 D_00167630[];
+extern f32 btlPowerStageRates[];
 
 /* Takes health, and when none is left ends the unit's part in the fight. Otherwise
  * the blow pushes it back on the turn gauge: `ipCancel` where it stops an action
@@ -394,7 +394,7 @@ void BtlUnitHitReact(Actor *unit, s32 angle, f32 power, s32 state) {
     if (btlActingUnit < NO_UNIT) {
         unit->flags |= UNIT_ACTIVE;
     }
-    FxTraceStopAll(unit->index);
+    FxTraceStop(unit->index);
     unit->flags &= ~UNIT_OPEN;
     unit->fade = 1.0f;
     if (unit->index < 4) {
@@ -972,7 +972,7 @@ void BtlHitCalc(Hit *hit) {
             ChrParam *move;
 
             hit->flags = HIT_WEAPON;
-            guard = (f32)defence->defense * D_00167630[defence->boosts[1] + 5];
+            guard = (f32)defence->defense * btlPowerStageRates[defence->boosts[1] + 5];
             if (offence->equip[0] > 0) {
                 ItemEquipData *gear = ITEM_EQUIP(offence->equip[0]);
 
@@ -1012,7 +1012,7 @@ void BtlHitCalc(Hit *hit) {
                 hit->flags |= HIT_WEAK;
             }
             damage =
-                ((f32)offence->level * 5.0f + (f32)offence->attack * D_00167630[offence->boosts[0] + 5] - guard) *
+                ((f32)offence->level * 5.0f + (f32)offence->attack * btlPowerStageRates[offence->boosts[0] + 5] - guard) *
                 ((100.0f - damage) * 0.01f);
             hit->boosts[0] = -btlUnitHitAttackDown[hit->attacker->index];
             hit->boosts[1] = -btlUnitHitDefenseDown[hit->attacker->index];
@@ -1051,7 +1051,7 @@ void BtlHitCalc(Hit *hit) {
             hit->flags = use->type;
             switch (use->type) {
             case HIT_WEAPON:
-                damage = ((f32)use->power - (f32)defence->defense * D_00167630[defence->boosts[1] + 5] * counted) *
+                damage = ((f32)use->power - (f32)defence->defense * btlPowerStageRates[defence->boosts[1] + 5] * counted) *
                          ((f32)(100 - use->attackPower * defence->resist[use->attackType]) * 0.01f);
                 break;
             case HIT_MAGIC:
@@ -1123,8 +1123,8 @@ void BtlHitCalc(Hit *hit) {
                 break;
             case HIT_WEAPON:
                 damage = ((f32)offence->level * 5.0f +
-                             (f32)(offence->attack + skill->power + bonus) * D_00167630[offence->boosts[0] + 5] -
-                             (f32)defence->defense * D_00167630[defence->boosts[1] + 5] * counted) *
+                             (f32)(offence->attack + skill->power + bonus) * btlPowerStageRates[offence->boosts[0] + 5] -
+                             (f32)defence->defense * btlPowerStageRates[defence->boosts[1] + 5] * counted) *
                          rate * ((f32)(100 - skill->attackPower * defence->resist[skill->attackType]) * 0.01f);
                 break;
             case HIT_MAGIC:
@@ -1171,8 +1171,8 @@ void BtlHitCalc(Hit *hit) {
             damage = attack->base;
             break;
         case HIT_WEAPON:
-            damage = ((f32)attack->power + (f32)attack->base * D_00167630[offence->boosts[0] + 5] -
-                         (f32)defence->defense * D_00167630[defence->boosts[1] + 5]) *
+            damage = ((f32)attack->power + (f32)attack->base * btlPowerStageRates[offence->boosts[0] + 5] -
+                         (f32)defence->defense * btlPowerStageRates[defence->boosts[1] + 5]) *
                      ((f32)(100 - attack->attackPower * hit->target->sheet.resist[attack->attackType]) * 0.01f) *
                      ((f32)attack->rate * 0.01f);
             break;

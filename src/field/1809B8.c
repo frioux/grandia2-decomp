@@ -265,7 +265,7 @@ void DebugSoundPage(void) {
                     gDebugSoundResults.play = ((s32 (*)(DebugSoundRequest *))*(s32 *)sdPlaySlot)(&request);
                     break;
                 case 2:
-                    gDebugSoundResults.stop = (*(s32 (**)(s32))sdStopSlot)(gDebugSoundHandles[gDebugSoundHandleIndex]);
+                    gDebugSoundResults.stop = sdStop(gDebugSoundHandles[gDebugSoundHandleIndex]);
                     break;
                 }
             }

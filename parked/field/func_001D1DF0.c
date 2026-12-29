@@ -5,7 +5,7 @@
 
 typedef f32 Vec4[4];
 extern Vec4 *gFieldWorkBuffer;
-extern Vec4 D_00238B90[8];
+extern Vec4 gAreaTriggerBoxCorners[8];
 extern void MtxTranslate(f32 x, f32 y, f32 z);
 extern void MtxRotateVec(s32 *rot);
 extern void MtxScaleV(f32 *scale);
@@ -32,7 +32,7 @@ s32 AreaBoxCornersHit(f32 *at, EvtArea *area) {
     s32 hit;
 
     flag = (s8) area->flags;
-    ((s32 (*)(void))*(s32 *)njPushMatrixExSlot)();
+    njPushMatrixEx();
     njUnitMatrix(0);
     turned = 0;
     if (flag & 4) {
@@ -57,7 +57,7 @@ s32 AreaBoxCornersHit(f32 *at, EvtArea *area) {
     sy = area->shapeData.box[1] * 0.5f - 20.0f;
     sz = area->shapeData.box[2] * 0.5f - 20.0f;
     for (i = 0; i < 8; i++) {
-        q = D_00238B90[i];
+        q = gAreaTriggerBoxCorners[i];
         v[0] = *q++;
         v[1] = *q++;
         v[2] = *q++;

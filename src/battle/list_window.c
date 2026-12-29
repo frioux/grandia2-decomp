@@ -53,16 +53,16 @@ typedef struct {
 } Pad;
 
 extern s8 btlItemCounts[];
-extern u8 D_00169260[][20];
-extern u8 D_001692B0[][20];
-extern u8 D_001692BB[];
+extern u8 btlListMoveTitles[][20];
+extern u8 btlListItemTitles[][20];
+extern u8 btlListMarkText[];
 extern void TextRender(u8 *, s32, s32);
 extern s32 TextWidth(u8 *, s32);
-extern s8 D_00164FD9[];
-extern s8 D_0016503D[];
-extern s8 D_001650A1[];
-extern s8 D_00165231[];
-extern u8 D_00169318[];
+extern s8 btlItemCounts101[];
+extern s8 btlItemCounts201[];
+extern s8 btlItemCounts301[];
+extern s8 btlItemCounts701[];
+extern u8 btlListEmptyRowText[];
 extern s32 btlCmdListTextLong;
 extern s32 TextLineFit(u8 *text, s32 length, s32 width);
 extern Pad btlPads;
@@ -187,13 +187,13 @@ void BtlUnitInfoOpen(s32 kind, Actor *actor) {
     ((s32 (*)(TexList *)) * (s32 *)njSetTextureSlot)(&menu->nameList);
     menu->unk14 = 0;
     if (btlSelectMenuMemory.kind == 0) {
-        TextRender(D_001692B0[btlSelectMenuMemory.page], 0, 20);
-        menu->titleWidth = TextWidth(D_001692B0[btlSelectMenuMemory.page], 12);
+        TextRender(btlListItemTitles[btlSelectMenuMemory.page], 0, 20);
+        menu->titleWidth = TextWidth(btlListItemTitles[btlSelectMenuMemory.page], 12);
     } else {
-        TextRender(D_00169260[btlSelectMenuMemory.page], 0, 20);
-        menu->titleWidth = TextWidth(D_00169260[btlSelectMenuMemory.page], 12);
+        TextRender(btlListMoveTitles[btlSelectMenuMemory.page], 0, 20);
+        menu->titleWidth = TextWidth(btlListMoveTitles[btlSelectMenuMemory.page], 12);
     }
-    menu->markWidth = TextWidth(D_001692BB, 9) - TextWidth(D_001692BB, 1) - 3;
+    menu->markWidth = TextWidth(btlListMarkText, 9) - TextWidth(btlListMarkText, 1) - 3;
 }
 
 void ListWindowCount(void) {
@@ -217,7 +217,7 @@ void ListWindowCount(void) {
             }
         }
         {
-            s8 *list = D_00164FD9;
+            s8 *list = btlItemCounts101;
 
             for (k = 99; k >= 0; k--) {
                 if (*list++ > 0) {
@@ -226,7 +226,7 @@ void ListWindowCount(void) {
             }
         }
         {
-            s8 *list = D_0016503D;
+            s8 *list = btlItemCounts201;
 
             for (k = 99; k >= 0; k--) {
                 if (*list++ > 0) {
@@ -236,7 +236,7 @@ void ListWindowCount(void) {
         }
         {
             s32 n;
-            s8 *list = D_001650A1;
+            s8 *list = btlItemCounts301;
 
             for (n = 0; n < 200; n++) {
                 if (*list++ > 0 && ((((u8 *)gItems)[gItems[n + 301].equip] >> (((MemberData *)menu->actor->data)->character - 1)) & 1)) {
@@ -247,7 +247,7 @@ void ListWindowCount(void) {
         menu->counts[3] = 0;
         {
             s32 n;
-            s8 *list = D_00165231;
+            s8 *list = btlItemCounts701;
 
             for (n = 0; n < 100; n++) {
                 if (*list++ > 0 && ((((u8 *)gItems)[gItems[n + 701].equip] >> (((MemberData *)menu->actor->data)->character - 1)) & 1)) {
@@ -474,7 +474,7 @@ void BtlCmdListTextRender(void) {
     } else {
         for (; i < end; i++, list++) {
             if (*list == 0) {
-                TextRender(D_00169318, i, 0x14);
+                TextRender(btlListEmptyRowText, i, 0x14);
             } else {
                 TextRender(gPartyMoves[*list].name, i, 0x112);
             }
@@ -616,11 +616,11 @@ s32 ListWindowUpdate(void) {
             njSetTexture(&menu->nameList);
             menu->unk14 ^= 1;
             if (btlSelectMenuMemory.kind == 0) {
-                TextRender(D_001692B0[btlSelectMenuMemory.page], menu->unk14, 0x14);
-                menu->titleWidth = TextWidth(D_001692B0[btlSelectMenuMemory.page], 0xC);
+                TextRender(btlListItemTitles[btlSelectMenuMemory.page], menu->unk14, 0x14);
+                menu->titleWidth = TextWidth(btlListItemTitles[btlSelectMenuMemory.page], 0xC);
             } else {
-                TextRender(D_00169260[btlSelectMenuMemory.page], menu->unk14, 0x14);
-                menu->titleWidth = TextWidth(D_00169260[btlSelectMenuMemory.page], 0xC);
+                TextRender(btlListMoveTitles[btlSelectMenuMemory.page], menu->unk14, 0x14);
+                menu->titleWidth = TextWidth(btlListMoveTitles[btlSelectMenuMemory.page], 0xC);
             }
             return 0;
         }

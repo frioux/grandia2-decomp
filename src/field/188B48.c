@@ -27,7 +27,7 @@ void DebugStatusEditInput(void) {
 
 extern u16 gMenuPage;
 
-s32 func_00188BF8(void) {
+s32 DebugStatusEditPageCheck(void) {
     s32 last = 0x130;
     u16 key = gMenuPage;
 

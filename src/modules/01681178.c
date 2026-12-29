@@ -23,7 +23,7 @@ void BtlMod168MovieCallback(s32 a0, s32 a1, s32 a2, s32 a3) {
         break;
     case 1:
         if (a1 >= 79) {
-            BtlUnitsSetSpeed(0, 7, 0.0f);
+            BtlUnitsSetFade(0, 7, 0.0f);
             BtlCamMotionStart(M(s32, v14, 0x8), M(s32, v14, 0xc), 0);
             M(s32, v14, 0x28)++;
         }
@@ -31,7 +31,7 @@ void BtlMod168MovieCallback(s32 a0, s32 a1, s32 a2, s32 a3) {
     case 2:
         if (a1 >= 137) {
             EnvSkySetColor(1.0f, 1.0f, 1.0f);
-            BtlUnitsSetSpeed(M(s32, v10, 0x18), 2, 1.0f);
+            BtlUnitsSetFade(M(s32, v10, 0x18), 2, 1.0f);
             BtlCamMotionStart(M(s32, v14, 0x10), M(s32, v14, 0x14), 0);
             M(f32, *(s32 *)btlCamMotionPtr, 0x10) = M(f32, v14, 0x1c);
             M(f32, *(s32 *)btlCamMotionPtr, 0x18) = M(f32, v14, 0x20);

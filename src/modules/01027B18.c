@@ -18,7 +18,7 @@ void BtlMod102Move70MovieFrame(s32 a0, s32 a1, s32 a2, s32 a3) {
     } else if (a1 == 90) {
         movSetVisible(*(s32 *)(*(s32 *)btlMoviePlayerPtr), 0);
         CameraStart(4, 0, v10, 0);
-        BtlUnitsSetSpeed(v10, 1, 1.0f);
+        BtlUnitsSetFade(v10, 1, 1.0f);
         M(s32, v10, 0x54)++;
     } else if (a1 == 143) {
         movSetBlendMode(a0, 1);

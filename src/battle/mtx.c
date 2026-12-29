@@ -5,9 +5,9 @@
 #include "btl_actor.h"
 
 /* what the routines that do nothing print */
-extern s32 D_0016C1D8;
-extern s32 D_0016C1E8;
-extern s32 D_0016C1F8;
+extern s32 btlMtxTransScaleMessage;
+extern s32 btlMtxScaleMessage;
+extern s32 btlMtxPushMatrixMessage;
 
 void MtxTransform(f32 *in, f32 *out, s32 full) {
     f32 v[4];
@@ -94,7 +94,7 @@ void MtxRotateXYZ(s32 x, s32 y, s32 z) {
 }
 
 void MtxTransScale(f32 x, f32 y, f32 z) {
-    scePrintf(&D_0016C1D8);
+    scePrintf(&btlMtxTransScaleMessage);
 }
 
 void MtxTranslateVec(f32 *v) {
@@ -124,12 +124,12 @@ void MtxScaleV(void) {
 }
 
 void MtxScale(f32 x, f32 y, f32 z) {
-    scePrintf(&D_0016C1E8);
+    scePrintf(&btlMtxScaleMessage);
     MtxTransScale(x, y, z);
 }
 
 void MtxPushMatrix(void) {
-    scePrintf(&D_0016C1F8);
+    scePrintf(&btlMtxPushMatrixMessage);
 }
 
 f32 MtxDot4(f32 *a, f32 *b) {
@@ -151,8 +151,8 @@ void MtxTransformFull(f32 *in, f32 *out) {
     MtxTransform(in, out, 1);
 }
 
-void func_0015F8B8(void) {
+void BtlMtxApplyStub(void) {
 }
 
-void func_0015F8C0(void) {
+void BtlMtxStub(void) {
 }

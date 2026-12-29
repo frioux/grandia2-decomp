@@ -45,8 +45,8 @@ void func_018C6250(s32 a0) {
             BtlUnitTurnToTargetAt(a0, 32, 0x100);
             func_018C5E88(a0);
             if (M(s32, a0, 0x4c) < 33) {
-                BtlUnitsSetSpeed(a0, 7, (1.0f - (((f32)(M(s32, a0, 0x4c))) / 32.0f)));
-                BtlUnitsSetSpeed(a0, 1, 1.0f);
+                BtlUnitsSetFade(a0, 7, (1.0f - (((f32)(M(s32, a0, 0x4c))) / 32.0f)));
+                BtlUnitsSetFade(a0, 1, 1.0f);
                 *(f32 *)(*(s32 *)btlFlareStrengthPtr) = (1.0f - (((f32)(M(s32, a0, 0x4c))) / 32.0f));
             } else if (!(M(s32, v4, 0x18))) {
                 BtlCamMotionStart(M(s32, v4, 0x8), M(s32, v4, 0xc), 64);
@@ -155,8 +155,8 @@ void func_018C6250(s32 a0) {
             } else if (M(s32, a0, 0x4c) == 2) {
                 IpPanelSetMode(4, 16, 1);
                 IpGaugeSetShown(1);
-                BtlUnitsSetSpeed(a0, 7, 0.0f);
-                BtlUnitsSetSpeed(a0, 2, 1.0f);
+                BtlUnitsSetFade(a0, 7, 0.0f);
+                BtlUnitsSetFade(a0, 2, 1.0f);
             } else if (M(s32, a0, 0x4c) >= 33) {
                 BtlUnitHitAreaTargets(a0, 0);
                 CameraStart(1, 64, 0, 0);
@@ -166,11 +166,11 @@ void func_018C6250(s32 a0) {
             break;
         case 3:
             if (M(s32, a0, 0x4c) < 32) {
-                BtlUnitsSetSpeed(a0, 7, (((f32)(M(s32, a0, 0x4c))) / 32.0f));
-                BtlUnitsSetSpeed(a0, 2, 1.0f);
+                BtlUnitsSetFade(a0, 7, (((f32)(M(s32, a0, 0x4c))) / 32.0f));
+                BtlUnitsSetFade(a0, 2, 1.0f);
                 *(f32 *)(*(s32 *)btlFlareStrengthPtr) = (((f32)(M(s32, a0, 0x4c))) / 32.0f);
             } else {
-                BtlUnitsSetSpeed(0, 7, 1.0f);
+                BtlUnitsSetFade(0, 7, 1.0f);
                 *(f32 *)(*(s32 *)btlFlareStrengthPtr) = 1.0f;
                 M(s32, a0, 0x50)++;
                 M(s32, a0, 0x54) = 0;

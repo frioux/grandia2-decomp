@@ -118,7 +118,7 @@ void ActionPartyCombo(Actor *actor) {
                 }
             }
             SET_MOTION(actor, data->charge, data->chargeEvents, 0.0f);
-            FxTraceStopAll(actor->index);
+            FxTraceStop(actor->index);
             actor->step++;
         case 1:
             if (actor->time < 0x10) {

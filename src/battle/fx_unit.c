@@ -53,13 +53,13 @@ typedef struct {
 } DamageMark;
 
 extern CastAura fxCastAuras[BATTLE_UNITS];
-extern StatusIcon D_0016EA98[BATTLE_UNITS][STATUS_ICONS];
+extern StatusIcon fxCastAuraRows[BATTLE_UNITS][STATUS_ICONS];
 extern f32 fxStatusIconAlpha[BATTLE_UNITS];
 extern FailLabel fxFailLabels[BATTLE_UNITS];
 extern DamageMark fxStoredDamageMarks[BATTLE_UNITS];
 
 extern void *btlMenuTextures;
-extern SpriteFrame D_00165D50; /* a streak of the ring */
+extern SpriteFrame fxCastAuraFrame; /* a streak of the ring */
 extern SpriteFrame fxCastMoteSprite[];
 extern SpriteFrame btlStatusIconSprites[];
 extern SpriteFrame fxFailLabelSprites[];
@@ -80,7 +80,7 @@ void FxUnitInit(void) {
         fxCastAuras[i].kind = 0;
         fxCastAuras[i].motes = NULL;
     }
-    for (j = 0, icon = D_0016EA98[0]; j < BATTLE_UNITS; j++) {
+    for (j = 0, icon = fxCastAuraRows[0]; j < BATTLE_UNITS; j++) {
         (icon++)->state = 0;
         (icon++)->state = 0;
         (icon++)->state = 0;
@@ -189,11 +189,11 @@ void FxCastAuraDraw(Actor *unit) {
     style.flags = 0;
     style.scaleX = style.scaleY = 1.0f;
     if (unit->index < PARTY_UNITS) {
-        D_00165D50.u0 = 0.0f;
-        D_00165D50.u1 = 127.0f / 256.0f;
+        fxCastAuraFrame.u0 = 0.0f;
+        fxCastAuraFrame.u1 = 127.0f / 256.0f;
     } else {
-        D_00165D50.u0 = 0.5f;
-        D_00165D50.u1 = 255.0f / 256.0f;
+        fxCastAuraFrame.u0 = 0.5f;
+        fxCastAuraFrame.u1 = 255.0f / 256.0f;
     }
     time = aura->time;
     if (time < 0.9f) {
@@ -203,22 +203,22 @@ void FxCastAuraDraw(Actor *unit) {
         inner = (1.0f - njSin((s32)((time - 0.9f) * 10.0f * 16384.0f))) * 20.0f;
     }
     if (aura->time < 0.85f) {
-        D_00165D50.height = unit->radius * 0.5f + 150.0f + 20.0f - inner;
+        fxCastAuraFrame.height = unit->radius * 0.5f + 150.0f + 20.0f - inner;
     } else {
-        D_00165D50.height =
+        fxCastAuraFrame.height =
             (unit->radius * 0.5f + 150.0f + 20.0f - inner) * njCos((s32)((aura->time - 0.85f) * 2.0f * 16384.0f));
     }
     style.angle = 0;
-    D_00165D50.originY = D_00165D50.height + inner + unit->radius * 0.2f;
+    fxCastAuraFrame.originY = fxCastAuraFrame.height + inner + unit->radius * 0.2f;
     for (i = 0; i < 7; i++) {
-        BtlSpriteDraw3d(&style, &D_00165D50, center->p.x, center->p.y, center->p.z, 0.0f);
+        BtlSpriteDraw3d(&style, &fxCastAuraFrame, center->p.x, center->p.y, center->p.z, 0.0f);
         style.angle += 0x10000 / 7;
     }
     style.angle = 0x10000 / 14;
-    D_00165D50.height *= 0.7f;
-    D_00165D50.originY = D_00165D50.height + inner + unit->radius * 0.2f;
+    fxCastAuraFrame.height *= 0.7f;
+    fxCastAuraFrame.originY = fxCastAuraFrame.height + inner + unit->radius * 0.2f;
     for (i = 0; i < 7; i++) {
-        BtlSpriteDraw3d(&style, &D_00165D50, center->p.x, center->p.y, center->p.z, 0.0f);
+        BtlSpriteDraw3d(&style, &fxCastAuraFrame, center->p.x, center->p.y, center->p.z, 0.0f);
         style.angle += 0x10000 / 7;
     }
     njQuadTextureEnd();
@@ -356,33 +356,33 @@ void FxStatusIconsUpdate(Actor *unit) {
     s32 status = unit->sheet.status;
     f32 height = 0.0f;
 
-    FxStatusIconSetActive(&D_0016EA98[unit->index][1], status & AIL_POISON);
-    FxStatusIconSetActive(&D_0016EA98[unit->index][2], status & AIL_PLAGUE);
-    FxStatusIconSetActive(&D_0016EA98[unit->index][3], status & AIL_SLEEP);
-    FxStatusIconSetActive(&D_0016EA98[unit->index][4], status & AIL_PARALYSIS);
-    FxStatusIconSetActive(&D_0016EA98[unit->index][5], status & AIL_CONFUSION);
-    FxStatusIconSetActive(&D_0016EA98[unit->index][6], status & AIL_MAGIC_BLOCK);
-    FxStatusIconSetActive(&D_0016EA98[unit->index][7], status & AIL_SKILL_BLOCK);
-    FxStatusIconMove(&D_0016EA98[unit->index][1], height);
-    FxStatusIconMove(&D_0016EA98[unit->index][2], height);
-    if (D_0016EA98[unit->index][1].state > 0 || D_0016EA98[unit->index][2].state > 0) {
+    FxStatusIconSetActive(&fxCastAuraRows[unit->index][1], status & AIL_POISON);
+    FxStatusIconSetActive(&fxCastAuraRows[unit->index][2], status & AIL_PLAGUE);
+    FxStatusIconSetActive(&fxCastAuraRows[unit->index][3], status & AIL_SLEEP);
+    FxStatusIconSetActive(&fxCastAuraRows[unit->index][4], status & AIL_PARALYSIS);
+    FxStatusIconSetActive(&fxCastAuraRows[unit->index][5], status & AIL_CONFUSION);
+    FxStatusIconSetActive(&fxCastAuraRows[unit->index][6], status & AIL_MAGIC_BLOCK);
+    FxStatusIconSetActive(&fxCastAuraRows[unit->index][7], status & AIL_SKILL_BLOCK);
+    FxStatusIconMove(&fxCastAuraRows[unit->index][1], height);
+    FxStatusIconMove(&fxCastAuraRows[unit->index][2], height);
+    if (fxCastAuraRows[unit->index][1].state > 0 || fxCastAuraRows[unit->index][2].state > 0) {
         height = 40.0f;
     }
-    FxStatusIconMove(&D_0016EA98[unit->index][3], height);
-    FxStatusIconMove(&D_0016EA98[unit->index][4], height);
-    if (D_0016EA98[unit->index][3].state > 0 || D_0016EA98[unit->index][4].state > 0) {
+    FxStatusIconMove(&fxCastAuraRows[unit->index][3], height);
+    FxStatusIconMove(&fxCastAuraRows[unit->index][4], height);
+    if (fxCastAuraRows[unit->index][3].state > 0 || fxCastAuraRows[unit->index][4].state > 0) {
         height += 40.0f;
     }
-    FxStatusIconMove(&D_0016EA98[unit->index][5], height);
-    if (D_0016EA98[unit->index][5].state > 0) {
+    FxStatusIconMove(&fxCastAuraRows[unit->index][5], height);
+    if (fxCastAuraRows[unit->index][5].state > 0) {
         height += 40.0f;
     }
-    FxStatusIconMove(&D_0016EA98[unit->index][6], height);
-    if (D_0016EA98[unit->index][6].state > 0) {
+    FxStatusIconMove(&fxCastAuraRows[unit->index][6], height);
+    if (fxCastAuraRows[unit->index][6].state > 0) {
         height += 40.0f;
     }
-    FxStatusIconMove(&D_0016EA98[unit->index][7], height);
-    if (D_0016EA98[unit->index][7].state > 0) {
+    FxStatusIconMove(&fxCastAuraRows[unit->index][7], height);
+    if (fxCastAuraRows[unit->index][7].state > 0) {
         height += 40.0f;
     }
 }
@@ -404,7 +404,7 @@ void FxStatusIconsDraw(Actor *unit) {
     njSetQuadTexture(1, 0xFFFFFFFF);
     style.angle = 0;
     style.flags = 0;
-    icon = &D_0016EA98[unit->index][1];
+    icon = &fxCastAuraRows[unit->index][1];
     top = BtlUnitTop(unit->index);
     for (i = 1; i < STATUS_ICONS; i++, icon++) {
         if (icon->state != 0) {

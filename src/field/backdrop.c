@@ -193,8 +193,8 @@ void FldBgDraw640x1536(BgPicture2 *bg, void *unused);
 void FldBgDraw1024x1024(BgPicture3 *bg, void *unused);
 void FldBgDraw1024x512(BgPicture *bg, void *unused);
 void FldBgDraw640x1024(BgPicture2 *bg, void *unused);
-void GphWipeDrawStripB(Wipe *wipe, void *unused);
-void GphWipeDrawStripA(Wipe *wipe, void *unused);
+void FldBgDraw1024x512Single(Wipe *wipe, void *unused);
+void FldBgDraw1024x1024Single(Wipe *wipe, void *unused);
 
 s32 BgTypeSize(s16 *type) {
     s16 t = *type;
@@ -636,10 +636,10 @@ void FldBgDraw(void) {
                             FldBgDraw640x1024(temp_v0, temp_v0);
                             break;
                         case 6:
-                            GphWipeDrawStripB(temp_v0, temp_v0);
+                            FldBgDraw1024x512Single(temp_v0, temp_v0);
                             break;
                         case 7:
-                            GphWipeDrawStripA(temp_v0, temp_v0);
+                            FldBgDraw1024x1024Single(temp_v0, temp_v0);
                             break;
                     }
                 }
@@ -1380,7 +1380,7 @@ void FldBgDraw640x1024(BgPicture2 *bg, void *unused) {
     (*(void (**)(s32)) njTextureClampSlot)(0);
 }
 
-void GphWipeDrawStripB(Wipe *wipe, void *unused) {
+void FldBgDraw1024x512Single(Wipe *wipe, void *unused) {
     f32 cx = 320.0f;
     f32 cy = 240.0f;
     f32 x, y, px, py, nx, ny;
@@ -1453,7 +1453,7 @@ void GphWipeDrawStripB(Wipe *wipe, void *unused) {
     (*(void (**)(s32)) njTextureClampSlot)(0);
 }
 
-void GphWipeDrawStripA(Wipe *wipe, void *unused) {
+void FldBgDraw1024x1024Single(Wipe *wipe, void *unused) {
     f32 cx = 320.0f;
     f32 cy = 240.0f;
     f32 x, y, px, py, nx, ny;

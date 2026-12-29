@@ -28,7 +28,7 @@ s32 ShopUpdate(void) {
     f32 a;
     f32 b;
 
-    ((void (**)(s32))njTextureFilterModeSlot)[0](0);
+    njTextureFilterMode(0);
     njColorBlendingMode(0, 8);
     njColorBlendingMode(1, 6);
     gMenuFrame++;

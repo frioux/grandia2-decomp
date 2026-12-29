@@ -23,14 +23,14 @@ extern u16 gMenuPage;
 extern s8 gDebugEnabled;
 extern s32 gFieldTexList;
 extern u8 gFieldMenuOpen;
-extern s8 D_00246810;
+extern s8 gMenuRedrawPage;
 
 void MsgPlaySound(s32 sound);
 void MsgTick(void);
 s32 ScriptVarRead(s32 width, s32 var);
 s32 DebugGetMode(void);
 void DebugStatusEditInput(void);
-void func_00188BF8(void);
+void DebugStatusEditPageCheck(void);
 void DebugStatusEditDraw(void);
 s32 EvtScnrFlagGet(s32 flag);
 void SndRestoreEmitters(void);
@@ -76,7 +76,7 @@ void MenuUpdate(void) {
     f32 time;
     f32 fade;
     u8 open;
-    (*((void (**)(s32)) njTextureFilterModeSlot))(0);
+    njTextureFilterMode(0);
     njColorBlendingMode(0, 8);
     njColorBlendingMode(1, 6);
     FldMoveCmdGlobalUpdate();
@@ -91,7 +91,7 @@ void MenuUpdate(void) {
         if ((fade == 1.0f) && (r == open)) {
             MenuScreenFade(0);
             gFieldMenuOpen = 2;
-            D_00246810 = 0;
+            gMenuRedrawPage = 0;
         }
         if (FogIsOn() != 0) {
             njFogEnable();
@@ -134,8 +134,8 @@ void MenuUpdate(void) {
         if (gMsgTransition != 0) {
             DrawSpotlightQuad(&gMsgTransition);
         }
-        if (D_00246810 != 0) {
-            D_00246810 = 0;
+        if (gMenuRedrawPage != 0) {
+            gMenuRedrawPage = 0;
             MenuSetupPageText();
             MenuDrawPageWindows();
             MenuBackgroundDraw();
@@ -163,7 +163,7 @@ void MenuUpdate(void) {
             if ((DebugGetMode() != 0) && (gDebugWindowSwitch != 0)) {
                 DebugStatusEditInput();
                 DebugStatusEditDraw();
-                func_00188BF8();
+                DebugStatusEditPageCheck();
                 MenuBackgroundDraw();
             } else {
                 if ((gMenuPage & 0xF000) != 0xE000) {
@@ -278,7 +278,7 @@ void MenuUpdate(void) {
                 if (gMenuPage != state) {
                     MenuDrawPageWindows();
                     MenuBackgroundDraw();
-                    D_00246810 = 1;
+                    gMenuRedrawPage = 1;
                     gMenuRedrawFlags = 0;
                     if ((gMenuPage & 0xF000) == 0xE000) {
                         MenuDrawPage();

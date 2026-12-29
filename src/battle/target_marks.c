@@ -6,9 +6,7 @@
 #include "btl_unit.h"
 
 #define Begin (*(void (**)(void))njPushMatrixExSlot)
-#define SetDepth (*(void (**)(s32))njDrawPolygon3DExStartSlot)
 #define Draw ((void (*)(Vertex *, s32)) * (s32 *)njDrawPolygon3DExSetDataSlot)
-#define EndBlend (*(void (**)(void))njDrawPolygon3DExEndSlot)
 #define COLOR(k) (((u32)(ring->alpha * (k) * (glow * 0.5f + 0.5f)) & 0xFF000000) + 0x7F0900)
 #define ALL_COLORS(c)                                                                                                  \
     v[0].color = v[1].color = v[2].color = v[3].color = v[4].color = v[5].color = v[6].color = v[7].color =            \
@@ -78,7 +76,7 @@ void TargetCircleDraw(void) {
     glow = (njSin((btlFrameCount & 0x3F) << 10) + 1.0f) * 0.5f;
     njColorBlendingMode(0, 8);
     njColorBlendingMode(1, 10);
-    SetDepth(1);
+    njDrawPolygon3DExStart(1);
     v[1].x = v[3].x = v[5].x = v[7].x = v[9].x = 0.0f;
     v[1].z = v[9].z = radius - 4.0f;
     v[5].z = radius + 4.0f;
@@ -139,10 +137,10 @@ void TargetCircleDraw(void) {
         v[6].z = v[7].z = z - 4.0f;
         Draw(v, 10);
     }
-    EndBlend();
+    njDrawPolygon3DExEnd();
     njColorBlendingMode(0, 8);
     njColorBlendingMode(1, 6);
-    SetDepth(1);
+    njDrawPolygon3DExStart(1);
     for (i = 0; i < 33; i++) {
         s32 angle;
 
@@ -158,7 +156,7 @@ void TargetCircleDraw(void) {
         disc[i * 2].y = disc[i * 2 + 1].y = 0.0f;
     }
     Draw(disc, 66);
-    EndBlend();
+    njDrawPolygon3DExEnd();
     njPopMatrixEx();
 }
 
@@ -219,7 +217,7 @@ void TargetLaneDraw(void) {
     }
     njColorBlendingMode(0, 8);
     njColorBlendingMode(1, 10);
-    SetDepth(1);
+    njDrawPolygon3DExStart(1);
     v[0].y = v[1].y = v[8].y = v[9].y = 8.0f;
     v[4].y = v[5].y = 0.0f;
     v[2].y = v[3].y = v[6].y = v[7].y = 4.0f;
@@ -304,10 +302,10 @@ void TargetLaneDraw(void) {
         v[4].x = v[5].x = -v[5].x;
         Draw(v, 10);
     }
-    EndBlend();
+    njDrawPolygon3DExEnd();
     njColorBlendingMode(0, 8);
     njColorBlendingMode(1, 6);
-    SetDepth(1);
+    njDrawPolygon3DExStart(1);
     quad[0].x = quad[2].x = (f32)ring->radius * ring->zoom;
     quad[1].x = quad[3].x = (f32)-ring->radius * ring->zoom;
     quad[0].z = quad[1].z = 0.0f;
@@ -322,7 +320,7 @@ void TargetLaneDraw(void) {
     quad[0].color = quad[1].color = color;
     quad[2].color = quad[3].color = 0x40E0;
     Draw(quad, 4);
-    EndBlend();
+    njDrawPolygon3DExEnd();
     njPopMatrixEx();
 }
 

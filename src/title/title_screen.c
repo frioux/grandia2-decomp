@@ -27,10 +27,10 @@ extern s32 gTitleDebugColor;
 extern s32 gTitleDebugSelectColor;
 extern u32 gTitleDebugNumber;
 extern s32 *gTitleSaveData;
-extern char D_0018D010[];
-extern char D_0018D020[];
-extern char D_0018D030[];
-extern char D_0018D040[];
+extern char gTitleDebugItem0Text[];
+extern char gTitleDebugItem1Text[];
+extern char gTitleDebugItem2Format[];
+extern char gTitleDebugItem3Text[];
 extern s32 SoundPlayEffect(s16 sound);
 extern CardPort *CardGetPort(s32 port);
 extern void CardCheckPorts(s32 port, u32 *flags);
@@ -76,7 +76,7 @@ void TitleDrawPrompt(void) {
         sprite.sy = 1.0f;
         sprite.p.z = 0;
         /* matching quirk: this slot read through an s32 */
-        ((void (*)(s32)) (*((s32 *) njControl3DSlot)))(4);
+        njControl3D(4);
         njSetConstantAttr(0xFFFFFFFF, 0x100000);
         gPromptAngle += 4;
         if (gPromptAngle % 360 < 180) {
@@ -255,13 +255,13 @@ void TitleDrawDebugMenu(void) {
     if (gTitleCursor == 0) {
         SetColor(gTitleDebugSelectColor);
     }
-    Print(0xD0016, D_0018D010);
+    Print(0xD0016, gTitleDebugItem0Text);
     SetColor(gTitleDebugColor);
     if (gTitleCursor == 1) {
         SetColor(gTitleDebugSelectColor);
     }
-    Print(0xD0017, D_0018D020);
-    Format(text, D_0018D030, gTitleDebugNumber);
+    Print(0xD0017, gTitleDebugItem1Text);
+    Format(text, gTitleDebugItem2Format, gTitleDebugNumber);
     SetColor(gTitleDebugColor);
     if (gTitleCursor == 2) {
         SetColor(gTitleDebugSelectColor);
@@ -271,7 +271,7 @@ void TitleDrawDebugMenu(void) {
     if (gTitleCursor == 3) {
         SetColor(gTitleDebugSelectColor);
     }
-    Print(0xD0019, D_0018D040);
+    Print(0xD0019, gTitleDebugItem3Text);
 }
 
 void TitleDebugMenuCursor(void) {

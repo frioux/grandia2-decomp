@@ -141,40 +141,40 @@ extern s32 EvtScnrFlagGet(s32);
 extern S23A390 *gMenuSaveList;
 extern u8 gMenuTextTexList[];
 extern s32 gMenuCardText[];
-extern s32 D_00238708;
+extern s32 gMenuCardFooterText;
 extern s32 gMenuCardRowText;
-extern s32 D_0023873C;
-extern s32 D_00238740;
-extern s32 D_00238744;
-extern s32 D_00238748;
-extern s32 D_0023874C;
-extern s32 D_00238750;
-extern s32 D_00238754;
-extern s32 D_00238758;
-extern s32 D_00238760;
+extern s32 gMenuCardRowText2000;
+extern s32 gMenuCardRowText3000;
+extern s32 gMenuCardRowText4000;
+extern s32 gMenuCardRowText5000;
+extern s32 gMenuCardRowText6000;
+extern s32 gMenuCardRowText7000;
+extern s32 gMenuCardRowText8000;
+extern s32 gMenuCardRowText9000;
+extern s32 gMenuCardRowTextA000;
 extern s32 SaveTextLinesDraw(s32);
 extern void TextDrawSjisProportional(s32, void *, s32, s32);
 extern void TextRenderSjisString(S205BD0 *, s32);
-extern s32 D_002386FC;
+extern s32 gMenuCardMessage0Text;
 extern s32 gMenuCardSaveEmpty;
-extern s32 D_00238718;
-extern s32 D_00238700;
-extern s32 D_00238704;
-extern s32 D_00238710;
+extern s32 gMenuCardMessage1EmptyText;
+extern s32 gMenuCardMessage1Text;
+extern s32 gMenuCardMessage2Text;
+extern s32 gMenuCardMessage3Text;
 extern u8 *gSaveImageData;
 extern s32 gSaveFileBuffer;
 extern void McFormat(s32);
 extern u8 *gMenuCardIcons;
 extern u8 *gSaveNewImage;
 extern u8 *gSaveVisual;
-extern char D_00244AD8[];
-extern char D_00244AE8[];
+extern char gSaveBootCommentText[];
+extern char gSaveVmsCommentText[];
 extern s32 MenuPickRandomMember(void);
 extern void FontCodeFromChar(u16 *, u16 *);
 extern s32 McSaveStartDated(s32, char *, s32, s32);
 extern void McDelete(s32, char *);
 extern s32 McRead(s32, char *, s32);
-extern char D_00244AF8[]; /* a string not in this file's .rodata run */
+extern char gSaveFileName[]; /* a string not in this file's .rodata run */
 
 void SaveFileName(u8 value, char *out);
 void SaveSlotsClear(void);
@@ -197,10 +197,10 @@ void SaveCardSwitchOut(s32 slot) {
     McUnmount(slot);
 }
 
-void func_00204B50(void) {
+void SaveCardOpenStub(void) {
 }
 
-void func_00204B58(void) {
+void SaveCardCloseStub(void) {
 }
 
 void SaveScreenOpen(void) {
@@ -215,12 +215,12 @@ void SaveScreenOpenWithCard(s32 arg0) {
     gFieldMenuOpen = 1;
     gMenuCardStep = 1;
     gMenuPage = 0xE800;
-    func_00204B50();
+    SaveCardOpenStub();
     SaveCardOpen(arg0);
 }
 
 void SaveCardClose(s32 arg0) {
-    func_00204B58();
+    SaveCardCloseStub();
     McUnmount(arg0);
 }
 
@@ -496,35 +496,35 @@ void SaveRowTextDraw(s32 id, s32 slot) {
             SaveTextLinesDraw(gMenuCardRowText);
             break;
         case 0x2000:
-            SaveTextLinesDraw(D_0023873C);
+            SaveTextLinesDraw(gMenuCardRowText2000);
             break;
         case 0x3000:
-            TextDrawSjisProportional(D_00238740, gMenuTextTexList, page, 0x200);
+            TextDrawSjisProportional(gMenuCardRowText3000, gMenuTextTexList, page, 0x200);
             break;
         case 0x4000:
-            TextDrawSjisProportional(D_00238744, gMenuTextTexList, page, 0x200);
+            TextDrawSjisProportional(gMenuCardRowText4000, gMenuTextTexList, page, 0x200);
             break;
         case 0x5000:
-            TextDrawSjisProportional(D_00238748, gMenuTextTexList, page, 0x200);
+            TextDrawSjisProportional(gMenuCardRowText5000, gMenuTextTexList, page, 0x200);
             break;
         case 0x6000:
-            SaveTextLinesDraw(D_0023874C);
-            TextDrawSjisProportional(D_00238708, gMenuTextTexList, 0xB, 0x80);
+            SaveTextLinesDraw(gMenuCardRowText6000);
+            TextDrawSjisProportional(gMenuCardFooterText, gMenuTextTexList, 0xB, 0x80);
             break;
         case 0x7000:
-            SaveTextLinesDraw(D_00238750);
-            TextDrawSjisProportional(D_00238708, gMenuTextTexList, 0xB, 0x80);
+            SaveTextLinesDraw(gMenuCardRowText7000);
+            TextDrawSjisProportional(gMenuCardFooterText, gMenuTextTexList, 0xB, 0x80);
             break;
         case 0x8000:
-            SaveTextLinesDraw(D_00238754);
+            SaveTextLinesDraw(gMenuCardRowText8000);
             break;
         case 0x9000:
-            TextDrawSjisProportional(D_00238758, gMenuTextTexList, page, 0x200);
-            TextDrawSjisProportional(D_00238708, gMenuTextTexList, 0xB, 0x80);
+            TextDrawSjisProportional(gMenuCardRowText9000, gMenuTextTexList, page, 0x200);
+            TextDrawSjisProportional(gMenuCardFooterText, gMenuTextTexList, 0xB, 0x80);
             break;
         case 0xA000:
-            SaveTextLinesDraw(D_00238760);
-            TextDrawSjisProportional(D_00238708, gMenuTextTexList, 0xB, 0x80);
+            SaveTextLinesDraw(gMenuCardRowTextA000);
+            TextDrawSjisProportional(gMenuCardFooterText, gMenuTextTexList, 0xB, 0x80);
             break;
         case 0xB000:
             SaveTextLinesDraw(gMenuCardText[14]);
@@ -549,20 +549,20 @@ void SaveMessageDraw(s32 kind) {
     window.unk14 = 0;
     switch (kind) {
         case 0:
-            SaveTextLinesDraw(D_002386FC);
+            SaveTextLinesDraw(gMenuCardMessage0Text);
             break;
         case 1:
             if (gMenuCardSaveEmpty != 0) {
-            SaveTextLinesDraw(D_00238718);
+            SaveTextLinesDraw(gMenuCardMessage1EmptyText);
         } else {
-            SaveTextLinesDraw(D_00238700);
+            SaveTextLinesDraw(gMenuCardMessage1Text);
         }
             break;
         case 2:
-            SaveTextLinesDraw(D_00238704);
+            SaveTextLinesDraw(gMenuCardMessage2Text);
             break;
         case 3:
-            SaveTextLinesDraw(D_00238710);
+            SaveTextLinesDraw(gMenuCardMessage3Text);
             break;
         case 4:
             SaveTextLinesDraw(gMenuCardText[27]);
@@ -690,7 +690,7 @@ u32 SaveFileWriteStart(s32 port, s32 file) {
     SaveGameBuild(gSaveImageData);
     gSaveImageData[0xE71] = member;
     text = gSaveImageData + 0x14;
-    (*(s32(**)(void *, char *)) strcpySlot)(name, D_00244AD8);
+    (*(s32(**)(void *, char *)) strcpySlot)(name, gSaveBootCommentText);
     do {
         if (text[1] >= 0xF0) {
             code = text[1];
@@ -712,7 +712,7 @@ u32 SaveFileWriteStart(s32 port, s32 file) {
         if (length >= 0x20)
             break;
     } while (text[0] >= 0x20);
-    (*(void (**)(void *, char *)) strcpySlot)(header.vmsComment, D_00244AE8);
+    (*(void (**)(void *, char *)) strcpySlot)(header.vmsComment, gSaveVmsCommentText);
     (*(s32(**)(void *, char *)) strcpySlot)(header.bootComment, name);
     (*(s32(**)(void *, void *, s32)) memcpySlot)(header.gameId, title, 0x10);
     header.iconPalette = palette;
@@ -786,7 +786,7 @@ s32 SaveFileWrite(s32 arg0, s32 x, s32 y) {
     to.b5 = from.b5;
     to.b6 = from.b6;
     to.b7 = from.b7;
-    if (func_00253538(arg0, D_00244AF8, x, y, &to,
+    if (func_00253538(arg0, gSaveFileName, x, y, &to,
                                                                0x800000FF) != 0) {
         return -1;
     }

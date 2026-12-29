@@ -156,7 +156,7 @@ void BtlUnitSetState(Actor *unit, s32 state) {
         BtlUnitPartDispClear(unit->index);
     }
     unit->flags &= ~2;
-    FxTraceStopAll(unit->index);
+    FxTraceStop(unit->index);
 }
 
 /* The unit acts: the others stand still, but for those that fall. */
@@ -250,7 +250,7 @@ s32 UnitMotionEventsRun(Actor *unit, s32 n) {
                 case 0x404:
                     switch (cmd[2]) {
                     case 0:
-                        FxTraceStopAll(unit->index);
+                        FxTraceStop(unit->index);
                         break;
                     case 1:
                         point[0].node = cmd[4];

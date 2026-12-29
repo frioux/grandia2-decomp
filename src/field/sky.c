@@ -49,7 +49,7 @@ typedef struct {
 s32 FogIsOn(void);
 extern s32 gFldSkyOn;
 extern s32 gFldSkyTexId;
-extern s32 D_0023B2A8;
+extern s32 gFldSkyParams;
 extern void FieldReadFree(s32);
 extern s32 FieldReadState(s32);
 extern s32 FieldReadData(s32);
@@ -262,7 +262,7 @@ void FldSkyFree(void) {
 
 s32 *FldSkyParamsGet(void) {
     if (gFldSkyOn == 1) {
-        return &D_0023B2A8;
+        return &gFldSkyParams;
     }
     return 0;
 }

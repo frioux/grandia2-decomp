@@ -67,7 +67,7 @@ void BtlUnitMoveStateInit(void) {
 }
 
 /* nothing calls it */
-s32 func_00129050(void) {
+s32 BtlReturnZeroStub(void) {
     return 0;
 }
 
@@ -118,7 +118,7 @@ void BtlPathDebugDraw(void) {
     s32 k;
     s32 m;
 
-    BtlSortListAlloc12(&wall, 4);
+    Point3ColAlloc(&wall, 4);
     for (i = 0; i < 4; i++) {
         wall.col[i].color = 0x40F00000;
     }
@@ -133,8 +133,8 @@ void BtlPathDebugDraw(void) {
     }
     unit = btlUnits;
     sides = 16;
-    BtlSortListFree12(&wall);
-    BtlSortListAlloc12(&circle, 34);
+    Point3ColFree(&wall);
+    Point3ColAlloc(&circle, 34);
     for (k = 0; k < (sides + 1) * 2; k++) {
         circle.col[k].color = 0x4000C000;
     }
@@ -153,7 +153,7 @@ void BtlPathDebugDraw(void) {
         }
     }
     mark = btlAttackAreaMarks;
-    BtlSortListFree12(&circle);
+    Point3ColFree(&circle);
     for (k = 0; k < 17; k++) {
         ring[k * 2].y = 0.0f;
         ring[k * 2 + 1].y = 200.0f;
@@ -537,7 +537,7 @@ void DbgBtlDrawUnitMap(f32 x, f32 y, f32 scale) {
     Actor *unit;
     s32 i;
 
-    BtlSortListAlloc(&square, 4);
+    Point2ColAlloc(&square, 4);
     for (i = 0, unit = btlUnits; i < BATTLE_UNITS; i++, unit++) {
         if (unit->life >= UNIT_DOWN) {
             if (i < PARTY_UNITS) {
@@ -554,5 +554,5 @@ void DbgBtlDrawUnitMap(f32 x, f32 y, f32 scale) {
             BtlDrawTriangle2D(&square, 2, -2.8f, 0x62);
         }
     }
-    BtlSortListFree(&square);
+    Point2ColFree(&square);
 }

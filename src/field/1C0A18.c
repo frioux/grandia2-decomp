@@ -176,8 +176,8 @@ void MenuTutorialDraw(void) {
     njCnkSetGaMultiExtraColorSwitch(0);
     func_0025E0B8(0);
     njCnkSetGaMultiLightMatrices();
-    ((void (*)(void *)) (*(s32 *)njCnkGaMultiDrawObjectSlot))(gMenuPackModelChunk);
-    ((void (*)(s32)) (*(s32 *)njTextureFilterModeSlot))(0);
+    njCnkGaMultiDrawObject(gMenuPackModelChunk);
+    njTextureFilterMode(0);
     window.unk0 = gFieldDisplay.unk4;
     window.x1 = gFieldDisplay.x1;
     window.y1 = gFieldDisplay.y1;

@@ -114,7 +114,7 @@ void ActionPartyEscape(Actor *actor) {
                         other->fade = 1.0f;
                         other->nextEvents = 0;
                         other->events = 0;
-                        FxTraceStopAll(other->index);
+                        FxTraceStop(other->index);
                     }
                     other++;
                 }

@@ -50,8 +50,8 @@ void func_01907160(s32 a0) {
             BtlUnitTurnToTargetAt(a0, 32, 0x100);
             func_01906D30(a0);
             if (M(s32, a0, 0x4c) < 33) {
-                BtlUnitsSetSpeed(0, 7, (1.0f - (((f32)(M(s32, a0, 0x4c))) / 32.0f)));
-                BtlUnitsSetSpeed(a0, 3, 1.0f);
+                BtlUnitsSetFade(0, 7, (1.0f - (((f32)(M(s32, a0, 0x4c))) / 32.0f)));
+                BtlUnitsSetFade(a0, 3, 1.0f);
             } else if (!(M(s32, v4, 0x3c))) {
                 M(s32, a0, 0x50)++;
                 M(s32, a0, 0x54) = 0;
@@ -182,10 +182,10 @@ void func_01907160(s32 a0) {
         break;
     case 3:
         if (M(s32, a0, 0x4c) < 32) {
-            BtlUnitsSetSpeed(0, 7, (((f32)(M(s32, a0, 0x4c))) / 32.0f));
-            BtlUnitsSetSpeed(a0, 3, 1.0f);
+            BtlUnitsSetFade(0, 7, (((f32)(M(s32, a0, 0x4c))) / 32.0f));
+            BtlUnitsSetFade(a0, 3, 1.0f);
         } else {
-            BtlUnitsSetSpeed(0, 7, 1.0f);
+            BtlUnitsSetFade(0, 7, 1.0f);
             M(s32, a0, 0x50)++;
             M(s32, a0, 0x54) = 0;
             M(s32, a0, 0x4c) = 0;

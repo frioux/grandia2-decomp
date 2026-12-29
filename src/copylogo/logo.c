@@ -27,7 +27,7 @@ extern s16 gLogoTimer;
 extern s8 gLogoDrawArg;
 extern s8 gLogoFading; /* what FadeUpdate last returned */
 extern FieldPad *gLogoPad;
-extern u32 D_0010AC98;
+extern u32 gLogoFrames;
 extern void *gLogoTexBuffer;
 extern u8 gLogoTexMemList[];
 extern u8 gLogoTexName[];
@@ -100,7 +100,7 @@ void LogoLoad(void) {
         (*(void (**)(void *, char *, s32, s32))njSetTextureNameSlot)(gLogoTexName, STR_0010AD30, 0, NJD_TEXATTR_GLOBALINDEX);
         break;
     }
-    if ((*(s32 (**)(void *))njLoadTextureSlot)(gLogoTexList) == -1) {
+    if (njLoadTexture(gLogoTexList) == -1) {
         memFree(gLogoTexBuffer);
         IpPanelUpdate();
         syBtExit();
@@ -123,7 +123,7 @@ s32 LogoUpdate(void) {
 
     gLogoPad = (*(FieldPad *(**)(s32))padGetPeripheralSlot)(0);
     gLogoFading = fade = FadeUpdate();
-    if ((gLogoPad->pressed & PAD_START) && D_0010AC98 >= 0xF0) {
+    if ((gLogoPad->pressed & PAD_START) && gLogoFrames >= 0xF0) {
         gLogoTimer = 0;
         if ((s8)fade == FADE_IN) {
             gLogoFading = 0;

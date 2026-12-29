@@ -67,15 +67,15 @@ typedef struct {
     u8 unk0[0x40];
 } Object;
 
-extern void *D_001703A4;
+extern void *btlTargetWheelObject;
 extern void *btlTargetAllyTextures;
 extern void *btlTargetEnemyTextures;
 extern NJS_OBJECT *btlTargetAllyModel;
 extern NJS_OBJECT *btlTargetEnemyModel;
-extern NJS_OBJECT *D_001703B8;
+extern NJS_OBJECT *btlTargetSpotObject;
 extern u8 btlFxTexList[];
 extern void *btlMenuTextures;
-extern u8 D_001689A0[];
+extern u8 cmdWheelFrames[];
 extern const Glyph btlWheelLabelGlyph[];
 extern u8 btlCameraView[];
 extern f32 BtlUnitTop(s32);
@@ -109,21 +109,21 @@ void CommandWheelDraw(void) {
         njCnkSetEasyLightColor(1.0f, 1.0f, 1.0f);
         njCnkSetEasyLightIntensity(0.0f, 1.0f);
         njCnkSetEasyLight(1.0f, 0.0f, 0.0f);
-        D_001703B8->pos.y = 0.0f;
-        D_001703B8->pos.x = btlTargetMenu->spots[btlTargetMenu->spot].x;
-        D_001703B8->pos.z = btlTargetMenu->spots[btlTargetMenu->spot].z;
-        D_001703B8->ang[1] = btlTargetMenu->time * 0x555;
-        D_001703B8->scl.y = njSin(D_001703B8->ang[1]) * 0.1f + 1.0f;
-        D_001703B8->scl.x = D_001703B8->scl.z = -njSin(D_001703B8->ang[1]) * 0.05f + 1.0f;
-        DrawModel(D_001703B8);
-        D_001703B8->ang[1] = 0;
-        D_001703B8->scl.x = D_001703B8->scl.y = D_001703B8->scl.z = 1.0f;
+        btlTargetSpotObject->pos.y = 0.0f;
+        btlTargetSpotObject->pos.x = btlTargetMenu->spots[btlTargetMenu->spot].x;
+        btlTargetSpotObject->pos.z = btlTargetMenu->spots[btlTargetMenu->spot].z;
+        btlTargetSpotObject->ang[1] = btlTargetMenu->time * 0x555;
+        btlTargetSpotObject->scl.y = njSin(btlTargetSpotObject->ang[1]) * 0.1f + 1.0f;
+        btlTargetSpotObject->scl.x = btlTargetSpotObject->scl.z = -njSin(btlTargetSpotObject->ang[1]) * 0.05f + 1.0f;
+        DrawModel(btlTargetSpotObject);
+        btlTargetSpotObject->ang[1] = 0;
+        btlTargetSpotObject->scl.x = btlTargetSpotObject->scl.y = btlTargetSpotObject->scl.z = 1.0f;
         njCnkSetEasyLightIntensity(0.0f, 0.0f);
         for (i = 0; i < 5; i++) {
             if (i != btlTargetMenu->spot) {
-                D_001703B8->pos.x = btlTargetMenu->spots[i].x;
-                D_001703B8->pos.z = btlTargetMenu->spots[i].z;
-                DrawModel(D_001703B8);
+                btlTargetSpotObject->pos.x = btlTargetMenu->spots[i].x;
+                btlTargetSpotObject->pos.z = btlTargetMenu->spots[i].z;
+                DrawModel(btlTargetSpotObject);
             }
         }
         DrawViewSet(0);
@@ -194,7 +194,7 @@ void CommandWheelDraw(void) {
     }
     ((void (*)(Object *)) * (s32 *)njSetCameraSlot)(&object);
     sprite.texture = btlMenuTextures;
-    sprite.frames = D_001689A0;
+    sprite.frames = cmdWheelFrames;
     sprite.unk14 = 0;
     sprite.sy = sprite.sx = 1.0f;
     sprite.y = 3.0f;
@@ -272,7 +272,7 @@ void CommandWheelDraw(void) {
     njCnkSetGaMultiExtraColorSwitch(0);
     func_0025E0B8(0);
     njCnkSetGaMultiLightMatrices();
-    ((void (*)(void *)) * (s32 *)njCnkGaMultiDrawObjectSlot)(D_001703A4);
+    njCnkGaMultiDrawObject(btlTargetWheelObject);
     njTextureFilterMode(0);
     full.distance = 500.0f;
     full.width = 640.0f;

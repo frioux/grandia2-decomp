@@ -21,10 +21,10 @@ void BtlFileInit(void) {
     btlReadRetryWait = 0;
 }
 
-void func_00144880(void) {
+void BtlFileReadBeginStub(void) {
 }
 
-void func_00144888(void) {
+void BtlFileReadWaitStub(void) {
 }
 
 /* reads a whole file, trying again until it works; allocates without a buffer */
@@ -33,7 +33,7 @@ void *BtlFileLoad(s32 *name, void *buffer) {
     s32 status;
     btlReadFile = 0;
     do {
-        func_00144880();
+        BtlFileReadBeginStub();
         if (btlAbortStatus < 0) {
             return 0;
         }
@@ -51,7 +51,7 @@ void *BtlFileLoad(s32 *name, void *buffer) {
         afsRead(btlReadFile, sectors, buffer);
         do {
             status = afsGetState(btlReadFile);
-            func_00144888();
+            BtlFileReadWaitStub();
             if (btlAbortStatus < 0) {
                 return 0;
             }
@@ -59,7 +59,7 @@ void *BtlFileLoad(s32 *name, void *buffer) {
                 if (status == 3) {
                     break;
                 }
-                func_00144880();
+                BtlFileReadBeginStub();
                 if (btlAbortStatus < 0) {
                     return 0;
                 }
@@ -92,7 +92,7 @@ void *ArchiveRead(s32 archive, s32 entry, void *buffer) {
     s32 status;
     btlReadFile = 0;
     do {
-        func_00144880();
+        BtlFileReadBeginStub();
         if (btlAbortStatus < 0) {
             return 0;
         }
@@ -110,7 +110,7 @@ void *ArchiveRead(s32 archive, s32 entry, void *buffer) {
         afsRead(btlReadFile, sectors, buffer);
         do {
             status = afsGetState(btlReadFile);
-            func_00144888();
+            BtlFileReadWaitStub();
             if (btlAbortStatus < 0) {
                 return 0;
             }
@@ -118,7 +118,7 @@ void *ArchiveRead(s32 archive, s32 entry, void *buffer) {
                 if (status == 3) {
                     break;
                 }
-                func_00144880();
+                BtlFileReadBeginStub();
                 if (btlAbortStatus < 0) {
                     return 0;
                 }
@@ -175,7 +175,7 @@ void *ArchiveReadAsync(s32 archive, s32 entry, void *buffer) {
                     btlReadFile = 0;
                     return buffer;
                 }
-                func_00144880();
+                BtlFileReadBeginStub();
                 if (btlAbortStatus >= 0) {
                     afsRead(btlReadFile, btlReadSectors, buffer);
                     btlReadRetryWait = 10;

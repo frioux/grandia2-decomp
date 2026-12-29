@@ -8,7 +8,7 @@
 #include "btl_env.h"
 
 extern s32 btlCameraViewLens;
-extern void *D_0016D770;
+extern void *btlCameraProc;
 
 #define STICK_ANGLE ((s32)(atan2f(btlPads[1].stickY, btlPads[1].stickX) * 65536.0 / 6.283184))
 #define STICK_LENGTH njSqrt(btlPads[1].stickY * btlPads[1].stickY + btlPads[1].stickX * btlPads[1].stickX)
@@ -175,7 +175,7 @@ void DbgBtlCameraPage(void) {
         njPrintColor(0xFFC0C0C0);
         njPrint(AT(23, 12), STR_00167B10, btlCameraShot.roll & 0xFFFFF);
         njPrint(AT(23, 14), STR_00167B20, btlCameraShot.fov);
-        if (D_0016D770 == BtlCamProcMotion) {
+        if (btlCameraProc == BtlCamProcMotion) {
             njPrint(AT(3, 16), STR_00167B30);
             njPrint(AT(3, 17), STR_00167B40, (*(f32 **)0x1020A4)[0], (*(f32 **)0x1020A4)[1],
                     (*(f32 **)0x1020A4)[2]);

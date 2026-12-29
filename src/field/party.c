@@ -404,7 +404,7 @@ extern s32 D_248700;
 extern ChunkList *gFieldWorkBuffer;
 extern ModelPool gFieldPartyExtraModelPools[2];
 extern FileIds gFieldPartyExtraFileIds[2];
-extern Member D_00248698[2];
+extern Member gFieldPartyExtraActors[2];
 extern void *gFieldPartyExtraTexDataList[2];
 extern s32 gFieldPartyExtraTexSizes[2];
 extern s32 FieldGdFsOpen(s32, s32);
@@ -417,7 +417,7 @@ extern s32 gFieldPartyLoadIndex;
 extern s32 gFieldPartyLoadPhase;
 extern void *gShadowModel;
 extern s32 gShadowMode;
-extern char D_00244E90[];
+extern char gFieldPartyExtraArchiveName[];
 extern void TexChunksLoad(s32, s32);
 extern S20C830Data D_248438[6];
 extern S20C830Image D_248138[6];
@@ -625,7 +625,7 @@ static inline void MoveTo(Mover *mover, f32 x, f32 y, f32 z) {
     mover->position.z = z;
 }
 
-void ObjMoveToVecParty(Mover *mover, Vec *to) {
+void ObjMoveToRoster(Mover *mover, Vec *to) {
     MoveTo(mover, to->x, to->y, to->z);
 }
 
@@ -645,13 +645,13 @@ void ObjMoveToXYZRoster(S20A648_arg0 *arg0, f32 fparg0, f32 fparg1, f32 fparg2) 
 }
 
 /* Sets the node's angles from degrees. */
-void ObjSetRotationVecParty(FieldObj *object, f32 *degrees) {
+void ObjSetRotationRoster(FieldObj *object, f32 *degrees) {
     object->ang[0] = degrees[0] * 65536.0 / 360.0;
     object->ang[1] = degrees[1] * 65536.0 / 360.0;
     object->ang[2] = degrees[2] * 65536.0 / 360.0;
 }
 
-void ObjSetRotationXYZVecParty(FieldObj *object, f32 x, f32 y, f32 z) {
+void ObjSetRotationXYZRoster(FieldObj *object, f32 x, f32 y, f32 z) {
     object->ang[0] = x * 65536.0 / 360.0;
     object->ang[1] = y * 65536.0 / 360.0;
     object->ang[2] = z * 65536.0 / 360.0;
@@ -688,13 +688,13 @@ void ObjGetPositionXYZRoster(FieldObj *object, f32 *x, f32 *y, f32 *z) {
 }
 
 /* The node's angles in degrees. */
-void ObjGetRotationVecParty(FieldObj *object, f32 *degrees) {
+void ObjGetRotationRoster(FieldObj *object, f32 *degrees) {
     degrees[0] = object->ang[0] * 360.0 / 65536.0;
     degrees[1] = object->ang[1] * 360.0 / 65536.0;
     degrees[2] = object->ang[2] * 360.0 / 65536.0;
 }
 
-void ObjGetRotationXYZVecParty(FieldObj *object, f32 *x, f32 *y, f32 *z) {
+void ObjGetRotationXYZRoster(FieldObj *object, f32 *x, f32 *y, f32 *z) {
     *x = object->ang[0] * 360.0 / 65536.0;
     *y = object->ang[1] * 360.0 / 65536.0;
     *z = object->ang[2] * 360.0 / 65536.0;
@@ -731,7 +731,7 @@ void ObjTranslateXYZRoster(FieldObj *object, f32 x, f32 y, f32 z) {
 }
 
 /* Turns the node's position about `center` and gives it the same angles. */
-void ObjOrbitVecParty(FieldObj *object, f32 *center, f32 *degrees) {
+void ObjOrbitRoster(FieldObj *object, f32 *center, f32 *degrees) {
     FieldVec4 offset;
 
     offset.x = object->pos[0] - center[0];
@@ -763,11 +763,11 @@ void ObjScaleByXYZRoster(FieldObj *object, f32 x, f32 y, f32 z) {
     object->scl[2] *= z;
 }
 
-void ChrObjSetAlphaParty(FieldObj2 *object, s8 alpha) {
+void ChrObjSetAlphaRoster(FieldObj2 *object, s8 alpha) {
     object->alpha = alpha;
 }
 
-void ChrObjGetAlphaParty(FieldObj2 *object, s32 *alpha) {
+void ChrObjGetAlphaRoster(FieldObj2 *object, s32 *alpha) {
     *alpha = object->alpha;
 }
 
@@ -784,13 +784,13 @@ void ChrObjSetPositionXYZRoster(FieldObj2 *object, f32 x, f32 y, f32 z) {
 }
 
 /* Sets the node's angles from degrees. */
-void ChrObjSetRotationVecParty(FieldObj2 *object, f32 *degrees) {
+void ChrObjSetRotationRoster(FieldObj2 *object, f32 *degrees) {
     object->ang[0] = degrees[0] * 65536.0 / 360.0;
     object->ang[1] = degrees[1] * 65536.0 / 360.0;
     object->ang[2] = degrees[2] * 65536.0 / 360.0;
 }
 
-void ChrObjSetRotationXYZVecParty(FieldObj2 *object, f32 x, f32 y, f32 z) {
+void ChrObjSetRotationXYZRoster(FieldObj2 *object, f32 x, f32 y, f32 z) {
     object->ang[0] = x * 65536.0 / 360.0;
     object->ang[1] = y * 65536.0 / 360.0;
     object->ang[2] = z * 65536.0 / 360.0;
@@ -820,57 +820,57 @@ void ChrObjGetPositionRoster(FieldObj2 *object, f32 *pos) {
     pos[2] = object->pos[2];
 }
 
-void ChrObjGetPositionXYZParty(FieldObj2 *object, f32 *x, f32 *y, f32 *z) {
+void ChrObjGetPositionXYZRoster(FieldObj2 *object, f32 *x, f32 *y, f32 *z) {
     *x = object->pos[0];
     *y = object->pos[1];
     *z = object->pos[2];
 }
 
 /* The node's angles in degrees. */
-void ChrObjGetRotationVecParty(FieldObj2 *object, f32 *degrees) {
+void ChrObjGetRotationRoster(FieldObj2 *object, f32 *degrees) {
     degrees[0] = object->ang[0] * 360.0 / 65536.0;
     degrees[1] = object->ang[1] * 360.0 / 65536.0;
     degrees[2] = object->ang[2] * 360.0 / 65536.0;
 }
 
-void ChrObjGetRotationXYZVecParty(FieldObj2 *object, f32 *x, f32 *y, f32 *z) {
+void ChrObjGetRotationXYZRoster(FieldObj2 *object, f32 *x, f32 *y, f32 *z) {
     *x = object->ang[0] * 360.0 / 65536.0;
     *y = object->ang[1] * 360.0 / 65536.0;
     *z = object->ang[2] * 360.0 / 65536.0;
 }
 
-void ChrObjGetAngleParty(FieldObj2 *object, s32 *angle) {
+void ChrObjGetAngleRoster(FieldObj2 *object, s32 *angle) {
     angle[0] = object->ang[0];
     angle[1] = object->ang[1];
     angle[2] = object->ang[2];
 }
 
-void ChrObjGetScaleParty(FieldObj2 *object, f32 *scale) {
+void ChrObjGetScaleRoster(FieldObj2 *object, f32 *scale) {
     scale[0] = object->scl[0];
     scale[1] = object->scl[1];
     scale[2] = object->scl[2];
 }
 
-void ChrObjGetScaleXYZParty(FieldObj2 *object, f32 *x, f32 *y, f32 *z) {
+void ChrObjGetScaleXYZRoster(FieldObj2 *object, f32 *x, f32 *y, f32 *z) {
     *x = object->scl[0];
     *y = object->scl[1];
     *z = object->scl[2];
 }
 
-void ChrObjTranslateParty(FieldObj2 *object, f32 *by) {
+void ChrObjTranslateRoster(FieldObj2 *object, f32 *by) {
     object->pos[0] += by[0];
     object->pos[1] += by[1];
     object->pos[2] += by[2];
 }
 
-void ChrObjTranslateXYZParty(FieldObj2 *object, f32 x, f32 y, f32 z) {
+void ChrObjTranslateXYZRoster(FieldObj2 *object, f32 x, f32 y, f32 z) {
     object->pos[0] += x;
     object->pos[1] += y;
     object->pos[2] += z;
 }
 
 /* Turns the node's position about `center` and gives it the same angles. */
-void ChrObjOrbitVecParty(FieldObj2 *object, f32 *center, f32 *degrees) {
+void ChrObjOrbitRoster(FieldObj2 *object, f32 *center, f32 *degrees) {
     FieldVec4 offset;
 
     offset.x = object->pos[0] - center[0];
@@ -890,37 +890,37 @@ void ChrObjOrbitVecParty(FieldObj2 *object, f32 *center, f32 *degrees) {
     object->ang[2] = degrees[2] * 65536.0 / 360.0;
 }
 
-void ChrObjScaleByParty(FieldObj2 *object, f32 *by) {
+void ChrObjScaleByRoster(FieldObj2 *object, f32 *by) {
     object->scl[0] *= by[0];
     object->scl[1] *= by[1];
     object->scl[2] *= by[2];
 }
 
-void ChrObjScaleByXYZParty(FieldObj2 *object, f32 x, f32 y, f32 z) {
+void ChrObjScaleByXYZRoster(FieldObj2 *object, f32 x, f32 y, f32 z) {
     object->scl[0] *= x;
     object->scl[1] *= y;
     object->scl[2] *= z;
 }
 
-void ChrObjSetMotionParty(FieldObj2 *object, s16 motion, f32 frame) {
+void ChrObjSetMotionRoster(FieldObj2 *object, s16 motion, f32 frame) {
     object->motion = motion;
     object->frame = frame;
 }
 
-void ChrObjSetMotionNumberParty(FieldObj2 *object, s16 motion) {
+void ChrObjSetMotionNumberRoster(FieldObj2 *object, s16 motion) {
     object->motion = motion;
 }
 
-f32 ChrObjGetMotionFrameParty(FieldObj2 *object) {
+f32 ChrObjGetMotionFrameRoster(FieldObj2 *object) {
     return object->frame;
 }
 
-void ChrObjSetMotionFrameParty(FieldObj2 *object, f32 frame) {
+void ChrObjSetMotionFrameRoster(FieldObj2 *object, f32 frame) {
     object->frame = frame;
 }
 
 /* holds the motion on its last frame */
-void ChrObjMotionHoldEndParty(FieldObj2 *object) {
+void ChrObjMotionHoldEndRoster(FieldObj2 *object) {
     ChrMotion *motion = ChrModelGetMotion(object, object->motion);
 
     if (motion != NULL) {
@@ -936,7 +936,7 @@ void ChrObjMotionHoldEndParty(FieldObj2 *object) {
     }
 }
 
-f32 ChrObjMotionLastFrameVecParty(FieldObj2 *object) {
+f32 ChrObjMotionLastFrameRoster(FieldObj2 *object) {
     ChrMotion *motion = ChrModelGetMotion(object, object->motion);
 
     if (motion == NULL) {
@@ -945,7 +945,7 @@ f32 ChrObjMotionLastFrameVecParty(FieldObj2 *object) {
     return motion->frames - 2;
 }
 
-void ChrObjSetFlagsParty(FieldObj2 *object, s32 flags, s32 on) {
+void ChrObjSetFlagsRoster(FieldObj2 *object, s32 flags, s32 on) {
     if (on != 0) {
         object->flags |= flags;
     } else {
@@ -953,7 +953,7 @@ void ChrObjSetFlagsParty(FieldObj2 *object, s32 flags, s32 on) {
     }
 }
 
-void ChrObjSetFlags2Party(FieldObj2 *object, s32 flags, s32 on) {
+void ChrObjSetFlags2Roster(FieldObj2 *object, s32 flags, s32 on) {
     if (on != 0) {
         object->motion |= flags;
     } else {
@@ -1135,7 +1135,7 @@ s32 FieldPartyModelSlotChoose(s32 kind) {
 }
 
 /* not this file's string: it lies past others that stay with the disc */
-extern char D_00244E88[];
+extern char gFieldPartyFileSuffix[];
 
 void FieldPartyTexLoad(s32 keep, s32 unused1, s32 unused2) {
     s32 unused[4];
@@ -1269,7 +1269,7 @@ s32 FieldPartyModelLoad(s32 arg0, s32 arg1, s32 arg2) {
     *((s8 *) (((u8 *) ((arg2 * 0x1C) + temp_v0)) + 0)) = arg1;
     *((s8 *) (((u8 *) ((arg2 * 0x1C) + temp_v0)) + 3)) = 1;
     strcpy(sp, *temp_a2);
-    (*((s32 (**)(void *, s32 *)) strcatSlot))(sp, D_00244E88);
+    (*((s32 (**)(void *, s32 *)) strcatSlot))(sp, gFieldPartyFileSuffix);
     gdFsSetDir(gFieldDataDir);
     ((s32 (*)()) FieldAfsLoadPartitionRetry)(0x82, sp, &D_248700, 3);
     if (((arg1 == 3) && (PartyHasMember(2) != 0)) && (ScriptFlagTestBit(0x19, 3, 1) != 0)) {
@@ -1384,7 +1384,7 @@ void FieldPartyExtraModelsLoad(void) {
         slot->unk8 = 0;
         slot->unkC = 0;
         done = ChrModelCreate(model);
-        member = &D_00248698[i];
+        member = &gFieldPartyExtraActors[i];
         PartyMemberInit(member, done);
         done->unk54 = 0;
         done->unk58 = 0;
@@ -1434,7 +1434,7 @@ s32 FieldPartyLoad(void) {
         break;
     case 2:
         gdFsSetDir(gFieldDataDir);
-        FieldAfsLoadPartitionRetry(0x82, D_00244E90, ((u8 *) &D_248700), 4);
+        FieldAfsLoadPartitionRetry(0x82, gFieldPartyExtraArchiveName, ((u8 *) &D_248700), 4);
         file = FieldAfsOpenRetry(0x82, 0);
         size = (*(s32 (**)(s32))afsGetSectorsSlot)(file);
         data = memAlloc(size << 11);

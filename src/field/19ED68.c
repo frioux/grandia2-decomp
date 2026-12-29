@@ -50,7 +50,6 @@ extern u16 gTextFlags;
 
 s32 EvtScnrFlagGet(s32 flag);
 
-#define njSetTextureFn ((s32 (*)(void *))*(s32 *)njSetTextureSlot)
 #define texLoadPart ((s32 (*)(s32, s32, s32, Transfer *))*(s32 *)njReLoadRectangleTexturePartNumSlot)
 
 /* Copies a part of the text bitmap, its width rounded up to 32 where the bitmap
@@ -76,7 +75,7 @@ void TextUploadRect(TextRect *rect) {
     t.srcY = rect->y;
     t.dstY = rect->y;
     t.bufWidth = rect->stride;
-    njSetTextureFn(rect->texture);
+    njSetTexture(rect->texture);
     if (gTextFlags & 2) {
         texLoadPart(rect->page, gTextLineBitmap, NJD_TEXATTR_TYPE_MEMORY, &t);
     } else {

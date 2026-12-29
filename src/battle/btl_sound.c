@@ -32,7 +32,7 @@ extern s32 btlFrameSeList[];
 extern s32 btlBankLoadState;
 extern s32 btlMusicStream;
 extern s32 btlVoiceStream;
-extern void func_00144880(void);
+extern void BtlFileReadBeginStub(void);
 
 /* The debug menu, the memory pool, unpacking, this file and the first pages of
  * the debug menu seem to have been one file (docs/battle.md). */
@@ -108,7 +108,7 @@ void SoundLoadPackBank(void *pack) {
 
 void SoundShutdownPrepare(void) {
     if (btlExitBank == 0) {
-        func_00144880();
+        BtlFileReadBeginStub();
         if (btlAbortStatus >= 0) {
             gdFsChangeDir(STR_00166518);
             btlExitBank = BtlFileLoad(STR_00166538, 0);

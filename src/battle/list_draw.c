@@ -77,15 +77,15 @@ extern void BtlCmdListTextRender(void);
 extern u8 btlFxTexList[];
 extern void *btlMenuTextures;
 extern s32 btlCmdListTextLong;
-extern Glyph D_001680B0[];
-extern Glyph D_001680D0[];
+extern Glyph btlMoveOtherPageGlyph[];
+extern Glyph btlMoveFirstPageGlyph[];
 extern Glyph btlListPageGlyph[];
 extern Glyph btlListLessGlyph[];
 extern Glyph btlListMoreGlyph[];
 extern Glyph btlMoveLevelGlyph[];
-extern Glyph D_00168EA0[];
+extern Glyph btlAreaGlyphs[];
 extern Glyph btlMoveTypeGlyph[];
-extern s32 D_00169220[];
+extern s32 btlAreaGlyphIndex[];
 extern const Uv btlListDigitUv[];
 extern Glyph btlItemIconGlyph[];
 extern void WindowDraw(Panel *);
@@ -362,7 +362,7 @@ void BtlUnitInfoDraw(void) {
         }
         if (SEL.kind == 0) {
             if (gItems[w->PICKED].use != 0xFFFFFFFF) {
-                BtlSpriteDraw(&scale, &D_00168EA0[D_00169220[((s8 *)gItems + gItems[w->PICKED].use)[1]]],
+                BtlSpriteDraw(&scale, &btlAreaGlyphs[btlAreaGlyphIndex[((s8 *)gItems + gItems[w->PICKED].use)[1]]],
                     name->x + 176.0f, name->y + 4.0f, NAME_SCALE);
             }
             if (w->PICKED >= 0x2BD && w->PICKED < 0x2C7) {
@@ -376,12 +376,12 @@ void BtlUnitInfoDraw(void) {
             f32 z;
             s32 i;
 
-            BtlSpriteDraw(&scale, &D_00168EA0[D_00169220[gPartyMoves[w->PICKED].area]], name->x + 176.0f,
+            BtlSpriteDraw(&scale, &btlAreaGlyphs[btlAreaGlyphIndex[gPartyMoves[w->PICKED].area]], name->x + 176.0f,
                 name->y + 4.0f, NAME_SCALE);
             if (SEL.page == 0) {
-                BtlSpriteDraw(&scale, D_001680D0, name->x + 96.0f, name->y + 12.0f, NAME_SCALE);
+                BtlSpriteDraw(&scale, btlMoveFirstPageGlyph, name->x + 96.0f, name->y + 12.0f, NAME_SCALE);
             } else {
-                BtlSpriteDraw(&scale, D_001680B0, name->x + 96.0f, name->y + 12.0f, NAME_SCALE);
+                BtlSpriteDraw(&scale, btlMoveOtherPageGlyph, name->x + 96.0f, name->y + 12.0f, NAME_SCALE);
             }
             njSetTexture(btlFxTexList);
             z = -1.9f;

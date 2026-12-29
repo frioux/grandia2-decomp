@@ -40,7 +40,7 @@ typedef struct {
 extern s8 gLadderDownStartFrames[];
 extern s8 gLadderUpStartFrames[];
 extern s32 gLadderDirection;
-extern void *D_00239884;
+extern void *gPartyTrail;
 extern f32 gMemberPartPosition[];
 extern Vec chrLadderWork[];
 extern s32 gChrLadderAngle;
@@ -52,7 +52,7 @@ extern void ChrLadderMotionDelta(Model *model, s32 from, f32 fromArg, f32 toArg,
 extern void *ChrTrailGet(void *trail, s32 back);
 extern void FldObjMoveToDirect(Member *m, void *to, s32 flags, f32 time);
 extern void FldObjMoveVelocityDirect(Member *m, void *to, s32 flags, f32 time);
-extern void FldMoveCmdGlobalAdd31(Vec *position, f32 time);
+extern void FldMoveCmdLightMove(Vec *position, f32 time);
 extern void FldInputLockSet(s32 arg0, s32 arg1);
 extern s32 CamGet(void);
 extern void CamLockSet(s32 arg0, s32 arg1);
@@ -168,7 +168,7 @@ void PartyMemberUpdateModel(Member *m, s32 order) {
                     at.y = model->pos.y + 180.0f;
                     at.z = model->pos.z;
                     CamLockSet(0, 1);
-                    FldMoveCmdGlobalAdd31(&at, 5.0f);
+                    FldMoveCmdLightMove(&at, 5.0f);
                 }
             } else {
                 ObjSetMotionNumberPartyModel(model, 5);
@@ -226,7 +226,7 @@ void PartyMemberUpdateModel(Member *m, s32 order) {
                     at.y += model->pos.y + 180.0f;
                     at.z += model->pos.z;
                     CamLockSet(0, 1);
-                    FldMoveCmdGlobalAdd31(&at, 5.0f);
+                    FldMoveCmdLightMove(&at, 5.0f);
                 }
                 break;
             }
@@ -282,7 +282,7 @@ void PartyMemberUpdateModel(Member *m, s32 order) {
                 FldObjMoveVelocityDirect(m, &at, 0, 20.0f);
             } else {
                 m->flags |= 0x484;
-                to = ChrTrailGet(D_00239884, order * 5);
+                to = ChrTrailGet(gPartyTrail, order * 5);
                 ObjSetMotionPartyModel(m->model, 2, 0.0f);
                 FldObjMoveToDirect(m, to, 0, 10.0f);
             }

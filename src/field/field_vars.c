@@ -26,7 +26,7 @@ extern s32 gFldInputLock;
 extern s32 gNoteLogCount;
 extern s32 gFieldError;
 extern char **gNoteLogNameTables[];
-extern s32 D_00244D58;
+extern s32 gNoteLogEmptyText;
 extern char gNoteLogEntries[][32];
 extern s32 gNoteLogHead;
 
@@ -63,7 +63,7 @@ s32 MsgBlocksPlay(void) {
     return (gMsgState & 0xF000) != 0xE000;
 }
 
-s32 func_00207510(void) {
+s32 MsgNonSystemRunning(void) {
     u16 value = gMsgState;
     s32 kind;
 
@@ -193,7 +193,7 @@ void NoteLogClear(void) {
     do {
         temp_a0 = var_s1;
         var_s1 += 8;
-        (*((s32 (**)(s32 *, s32 *)) strcpySlot))(temp_a0, &D_00244D58);
+        (*((s32 (**)(s32 *, s32 *)) strcpySlot))(temp_a0, &gNoteLogEmptyText);
   do { var_s0 -= 1; } while (0); /* matching quirk */
     }
     while (var_s0 >= 0);

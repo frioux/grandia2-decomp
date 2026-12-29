@@ -8,7 +8,7 @@ extern struct NJS_TEXLIST titleTextTexList;
 extern NJS_TEXINFO titleTextTexInfos[];
 extern s32 titleTextWork;
 extern char *gTitleCardWarningLines[]; /* two warnings of four lines, and a fifth line */
-extern NJS_TEXANIM D_0018CE78;         /* one line */
+extern NJS_TEXANIM gCardWarningAnimInit;         /* one line */
 extern s32 TitleLoadTexture();
 extern void TextDrawSjisProportional();
 extern s32 TextFill();
@@ -35,7 +35,7 @@ void TitleSetupCardWarning(s32 which) {
 
 void TitleDrawCardWarning(void) {
     NJS_SPRITE sprite;
-    NJS_TEXANIM anim = D_0018CE78;
+    NJS_TEXANIM anim = gCardWarningAnimInit;
     s32 i;
 
     (*(void (**)(NJS_TEXLIST *))njSetTextureSlot)(&titleTextTexList);

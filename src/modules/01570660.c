@@ -33,8 +33,8 @@ void FxMod157Update(s32 a0) {
     case 1:
         func_01570070(a0, v4);
         if (M(s32, a0, 0xc) < 33) {
-            BtlUnitsSetSpeed(0, 7, (1.0f - (((f32)(M(s32, a0, 0xc))) / 32.0f)));
-            BtlUnitsSetSpeed(v8, 1, 1.0f);
+            BtlUnitsSetFade(0, 7, (1.0f - (((f32)(M(s32, a0, 0xc))) / 32.0f)));
+            BtlUnitsSetFade(v8, 1, 1.0f);
         } else if (!(M(s32, v4, 0x64))) {
             BtlMovieInit();
             UnitEffectSetState(*(s32 *)v8, 5);
@@ -84,8 +84,8 @@ void FxMod157Update(s32 a0) {
             movSetVertexColor(*(s32 *)(*(s32 *)btlMoviePlayerPtr), 2, 1.0f, 1.0f, 1.0f, 1.0f);
             movSetVertexColor(*(s32 *)(*(s32 *)btlMoviePlayerPtr), 3, 1.0f, 1.0f, 1.0f, 1.0f);
             movSetVisible(*(s32 *)(*(s32 *)btlMoviePlayerPtr), 1);
-            BtlUnitsSetSpeed(v8, 2, 1.0f);
-            BtlUnitsSetSpeed(v8, 5, 0.0f);
+            BtlUnitsSetFade(v8, 2, 1.0f);
+            BtlUnitsSetFade(v8, 5, 0.0f);
             M(s32, a0, 0xc) = 0;
             M(s32, v4, 0x68)++;
             break;
@@ -119,10 +119,10 @@ void FxMod157Update(s32 a0) {
         break;
     case 7:
         if (M(s32, a0, 0xc) < 32) {
-            BtlUnitsSetSpeed(0, 7, (((f32)(M(s32, a0, 0xc))) / 32.0f));
-            BtlUnitsSetSpeed(v8, 2, 1.0f);
+            BtlUnitsSetFade(0, 7, (((f32)(M(s32, a0, 0xc))) / 32.0f));
+            BtlUnitsSetFade(v8, 2, 1.0f);
         } else {
-            BtlUnitsSetSpeed(0, 7, 1.0f);
+            BtlUnitsSetFade(0, 7, 1.0f);
             M(s32, a0, 0x8)++;
         }
         break;

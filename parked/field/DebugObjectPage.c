@@ -59,17 +59,17 @@ typedef struct  {
     u8 pad30[8];
     u16 unk38;
 } DebugPart;
-extern s32 D_00236AC0;
-extern s32 D_00236AC4;
-extern s32 D_00236AC8;
-extern s32 D_00236ACC;
-extern s32 D_00236AD0;
-extern s32 D_00236AD4;
-extern s32 D_00236AD8;
+extern s32 gDebugObjectCursor;
+extern s32 gDebugObjectKind;
+extern s32 gDebugObjectNumber;
+extern s32 gDebugObjectPart;
+extern s32 gDebugObjectCursorLine;
+extern s32 gDebugObjectShown;
+extern s32 gDebugObjectPartShown;
 extern s32 D_00236ADC;
 extern s32 D_00236AE0;
-extern char *D_00236AE8[];
-extern char *D_00236AF8[];
+extern char *gDebugObjectKindNames[];
+extern char *gDebugObjectShownNames[];
 extern s8 D_00239802;
 extern s8 D_00239803;
 
@@ -87,14 +87,14 @@ void DebugObjectPage(void) {
     D_00236ADC = D_00239802;
     D_00236AE0 = D_00239803;
     njPrint(0xA0002, STR_0023D710);
-    object = DebugFindModel(D_00236AC4, D_00236AC8);
+    object = DebugFindModel(gDebugObjectKind, gDebugObjectNumber);
     if (object != ((void *) 0)) {
-        part = ChrModelGetPartByIndex(object, D_00236ACC);
-        D_00236AD8 = 0;
+        part = ChrModelGetPartByIndex(object, gDebugObjectPart);
+        gDebugObjectPartShown = 0;
         if (part != ((void *) 0)) {
-            D_00236AD8 = 1;
+            gDebugObjectPartShown = 1;
             if (part->flags & 8) {
-                D_00236AD8 = 0;
+                gDebugObjectPartShown = 0;
             }
         }
     }
@@ -106,22 +106,22 @@ void DebugObjectPage(void) {
             }
             while (0);
             if (object->flags & 8) {
-                D_00236AD4 = 0;
+                gDebugObjectShown = 0;
             } else {
                 do {
                 }
                 while (0);
-                D_00236AD4 = 1;
+                gDebugObjectShown = 1;
             }
             do {
             }
             while (0);
-            part = ChrModelGetPartByIndex(object, D_00236ACC);
+            part = ChrModelGetPartByIndex(object, gDebugObjectPart);
             if (part != ((void *) 0)) {
                 if (part->flags & 8) {
-                    D_00236AD8 = 0;
+                    gDebugObjectPartShown = 0;
                 } else {
-                    D_00236AD8 = 1;
+                    gDebugObjectPartShown = 1;
                 }
             }
         }
@@ -135,27 +135,27 @@ void DebugObjectPage(void) {
             do {
             }
             while (0);
-            D_00236AC0--;
+            gDebugObjectCursor--;
         }
         if (gFieldPad->pressed & 0x20) {
-            D_00236AC0++;
+            gDebugObjectCursor++;
         }
-        if (D_00236AC0 >= 9) {
-            D_00236AC0 = 0;
+        if (gDebugObjectCursor >= 9) {
+            gDebugObjectCursor = 0;
         }
-        if (D_00236AC0 < 0) {
-            D_00236AC0 = 8;
+        if (gDebugObjectCursor < 0) {
+            gDebugObjectCursor = 8;
         }
-        if ((D_00236AC0 >= 4) && (part == ((void *) 0))) {
-            D_00236AC0 = 3;
+        if ((gDebugObjectCursor >= 4) && (part == ((void *) 0))) {
+            gDebugObjectCursor = 3;
         }
-        if ((D_00236AC0 >= 2) && (object == ((void *) 0))) {
-            D_00236AC0 = 1;
+        if ((gDebugObjectCursor >= 2) && (object == ((void *) 0))) {
+            gDebugObjectCursor = 1;
         }
-        switch (D_00236AC0) {
+        switch (gDebugObjectCursor) {
             case 0: {
                 u32 pressed;
-                D_00236AD0 = 0;
+                gDebugObjectCursorLine = 0;
                 pressed = gFieldPad->pressed;
                 if (pressed & 0x40) {
                     reset = 1;
@@ -163,72 +163,72 @@ void DebugObjectPage(void) {
                         resetPart = 1;
                     }
                     while (0);
-                    D_00236AC4--;
+                    gDebugObjectKind--;
                 }
                 if (pressed & 0x80) {
                     reset = 1;
                     resetPart = 1;
-                    D_00236AC4++;
+                    gDebugObjectKind++;
                 }
-                if (D_00236AC4 < 0) {
-                    D_00236AC4 = 0;
+                if (gDebugObjectKind < 0) {
+                    gDebugObjectKind = 0;
                 }
-                if (D_00236AC4 >= 4) {
-                    D_00236AC4 = 3;
+                if (gDebugObjectKind >= 4) {
+                    gDebugObjectKind = 3;
                 }
                 break;
             }
             case 1: {
                 u32 pressed = gFieldPad->pressed;
-                D_00236AD0 = 1;
+                gDebugObjectCursorLine = 1;
                 if (pressed & 0x40) {
                     reset = 1;
                     resetPart = 1;
-                    D_00236AC8--;
+                    gDebugObjectNumber--;
                 }
                 if (pressed & 0x80) {
                     reset = 1;
                     resetPart = 1;
-                    D_00236AC8++;
+                    gDebugObjectNumber++;
                 }
-                if (D_00236AC8 < 0) {
-                    D_00236AC8 = 0;
+                if (gDebugObjectNumber < 0) {
+                    gDebugObjectNumber = 0;
                 }
                 break;
             }
             case 2:
-                D_00236AD0 = 2;
+                gDebugObjectCursorLine = 2;
                 if ((object != ((void *) 0)) && (gFieldPad->pressed & 0xC0)) {
-                D_00236AD4 = (~D_00236AD4) & 1;
+                gDebugObjectShown = (~gDebugObjectShown) & 1;
             }
                 break;
             case 3:
-                D_00236AD0 = 7;
+                gDebugObjectCursorLine = 7;
                 if (gFieldPad->pressed & 0x40) {
                 resetPart = 1;
-                D_00236ACC--;
+                gDebugObjectPart--;
             }
                 if (gFieldPad->pressed & 0x80) {
                 if (part != ((void *) 0)) {
                     resetPart = 1;
-                    D_00236ACC++;
+                    gDebugObjectPart++;
                 }
             }
-                if (D_00236ACC < 0) {
-                D_00236ACC = 0;
+                if (gDebugObjectPart < 0) {
+                gDebugObjectPart = 0;
             }
                 break;
             case 4:
-                D_00236AD0 = 8;
+                gDebugObjectCursorLine = 8;
                 if ((part != ((void *) 0)) && (gFieldPad->pressed & 0xC0)) {
-                D_00236AD8 = (~D_00236AD8) & 1;
+                gDebugObjectPartShown = (~gDebugObjectPartShown) & 1;
             }
                 break;
         }
     }
-    object = DebugFindModel(D_00236AC4, D_00236AC8);
+    object = DebugFindModel(gDebugObjectKind, gDebugObjectNumber);
     if (object != ((void *) 0)) {
-        part = ChrModelGetPartByIndex(object, D_00236ACC);
+        part = ChrModelGetPartByIndex(object, gDebugObjectPart);
     } else {
         part = (void *) 0;
     }
@@ -236,29 +236,29 @@ void DebugObjectPage(void) {
     }
     while (0);
     if (reset && (object != ((void *) 0))) {
-        D_00236AD4 = 1;
+        gDebugObjectShown = 1;
         if (object->flags & 8) {
-            D_00236AD4 = 0;
+            gDebugObjectShown = 0;
         }
     }
     if (resetPart && (part != ((void *) 0))) {
-        D_00236AD8 = 1;
+        gDebugObjectPartShown = 1;
         if (part->flags & 8) {
-            D_00236AD8 = 0;
+            gDebugObjectPartShown = 0;
         }
     }
-    njPrintC((D_00236AD0 + 4) | 0x10000, STR_0023D720);
-    njPrint(0x20004, STR_0023D728, D_00236AE8[D_00236AC4]);
-    njPrint(0x20005, STR_0023D738, D_00236AC8);
+    njPrintC((gDebugObjectCursorLine + 4) | 0x10000, STR_0023D720);
+    njPrint(0x20004, STR_0023D728, gDebugObjectKindNames[gDebugObjectKind]);
+    njPrint(0x20005, STR_0023D738, gDebugObjectNumber);
     if (object != ((void *) 0)) {
-        if (D_00236AD4 != 0) {
+        if (gDebugObjectShown != 0) {
             object->flags &= ~8;
         } else {
             object->flags |= 8;
         }
-        njPrint(0x20006, STR_0023D748, D_00236AF8[D_00236AD4]);
+        njPrint(0x20006, STR_0023D748, gDebugObjectShownNames[gDebugObjectShown]);
         njPrint(0x20007, STR_0023D758, object->unk30);
-        if (D_00236AC0 < 3) {
+        if (gDebugObjectCursor < 3) {
             njPrint(0x140005, STR_0023D768, object->unk2);
             njPrint(0x140006, STR_0023D778, object->pos.x, object->pos.y, object->pos.z);
             njPrint(0x140007, STR_0023D798, (object->rot.x * 360.0) / 65536.0, (object->rot.y * 360.0) / 65536.0, (object->rot.z * 360.0) / 65536.0);
@@ -271,17 +271,17 @@ void DebugObjectPage(void) {
             njPrint(0x14000E, STR_0023D828, object->unk60);
             njPrint(0x14000F, STR_0023D838, object->unk36);
         }
-        njPrint(0x2000B, STR_0023D848, D_00236ACC);
+        njPrint(0x2000B, STR_0023D848, gDebugObjectPart);
         if (part != ((void *) 0)) {
             Vec3 size;
             Angle3 offset;
-            if (D_00236AD8 != 0) {
+            if (gDebugObjectPartShown != 0) {
                 part->flags &= 0xFFFFFFF7;
             } else {
                 part->flags |= 8;
             }
-            njPrint(0x2000C, STR_0023D748, D_00236AF8[D_00236AD8]);
-            if (D_00236AC0 >= 3) {
+            njPrint(0x2000C, STR_0023D748, gDebugObjectShownNames[gDebugObjectPartShown]);
+            if (gDebugObjectCursor >= 3) {
                 njPrint(0x140005, STR_0023D768, part->unk2);
                 njPrint(0x140006, STR_0023D858, part->pos.x, part->pos.y, part->pos.z);
                 njPrint(0x140007, STR_0023D878, (part->rot.x * 360.0) / 65536.0, (part->rot.y * 360.0) / 65536.0, (part->rot.z * 360.0) / 65536.0);

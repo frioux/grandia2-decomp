@@ -18,7 +18,7 @@ typedef struct {
     Slots001D55A8 *slots;
 } Obj001D55A8;
 
-extern s32 FldMoveCmdGlobalAdd42(s32 handle, f32 x, f32 y, s32 arg1, s32 arg2);
+extern s32 FldMoveCmdModelGlow(s32 handle, f32 x, f32 y, s32 arg1, s32 arg2);
 
 void ChrTenantSlotsMoveAdd42(Obj001D55A8 *o, s32 a, s32 b, f32 x, f32 y) {
     s32 i;
@@ -27,7 +27,7 @@ void ChrTenantSlotsMoveAdd42(Obj001D55A8 *o, s32 a, s32 b, f32 x, f32 y) {
         Slots001D55A8 *s = o->slots;
         for (i = 0; i < 4; i++) {
             if (s->e[i].active != 0) {
-                s->e[i].handle = FldMoveCmdGlobalAdd42(s->e[i].active, x, y, a, b);
+                s->e[i].handle = FldMoveCmdModelGlow(s->e[i].active, x, y, a, b);
             }
         }
     }

@@ -9,7 +9,7 @@ extern Word thPacketBuffer[];
 extern f32 D_002E7170;
 extern f32 D_002E7174;
 extern u32 thPacketTexId;
-extern u32 D_008459D8;
+extern u32 thPacketClutId;
 extern s32 D_00845C74;
 extern s32 thCurrentScreenPacket;
 extern s32 thCurrentEasyLightPacket;
@@ -38,7 +38,7 @@ void thDrawFrameStart(void) {
     ((f32 *) p)[6] = scale;
     ((f32 *) p)[7] = 0;
     thPacketTexId = 0xFFFFFFFE;
-    D_008459D8 = 0xFFFFFFFF;
+    thPacketClutId = 0xFFFFFFFF;
     thCurrentScreenPacket = 0;
     thCurrentEasyLightPacket = 0;
     thCurrentLightPacket = 0;

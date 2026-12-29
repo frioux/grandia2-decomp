@@ -111,7 +111,7 @@ void BtlMovieErrorCallback(MoviePlayer **player, char *message) {
 }
 
 /* Nothing calls it: gives the memory back after two of the library's errors. */
-void func_00114FC8(s32 unused, s32 error) {
+void BtlMovieFreeCallback(s32 unused, s32 error) {
     if (error == -0x17 || error == -0x21) {
         BtlFreeMemory();
     }

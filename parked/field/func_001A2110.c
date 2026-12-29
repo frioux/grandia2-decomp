@@ -19,8 +19,8 @@ typedef struct {
 extern u8 *gSaveData;
 extern Menu gMsgTexList;
 extern Menu gMenuTexList;
-extern Sprite D_00239900[];
-extern Sprite D_00239A50[];
+extern Sprite gMsgTexNames[];
+extern Sprite gMenuTexNames[];
 
 void *FieldHeapAlloc(s32 size);
 void FieldHeapFree(void *p);
@@ -59,9 +59,9 @@ void MenuLoadItemTextures(void) {
             p += 2;
             (*((s32 (**)()) njSetTextureInfoSlot))(&texture[i], p, format | 0x8000, width);
         }
-        (*((void (**)(Sprite *, Texture *, s32, s32)) njSetTextureNameSlot))(&D_00239900[i], &texture[i], 0x88000000 + i, 0x40800000);
+        (*((void (**)(Sprite *, Texture *, s32, s32)) njSetTextureNameSlot))(&gMsgTexNames[i], &texture[i], 0x88000000 + i, 0x40800000);
     }
-    gMsgTexList.entries = D_00239900;
+    gMsgTexList.entries = gMsgTexNames;
     gMsgTexList.count = 4;
     MenuLoadTexture(&gMsgTexList);
     for (i = 0; i < 4; i++) {
@@ -89,9 +89,9 @@ void MenuLoadItemTextures(void) {
                 p += 2;
                 (*((void (**)(Texture *, void *, s32, s32, s32)) njSetTextureInfoSlot))(&texture[i], p, format | 0x8000, width, height);
             }
-            (*((void (**)(Sprite *, Texture *, s32, s32)) njSetTextureNameSlot))(&D_00239A50[i], &texture[i], 0x89000000 + i, 0x40800000);
+            (*((void (**)(Sprite *, Texture *, s32, s32)) njSetTextureNameSlot))(&gMenuTexNames[i], &texture[i], 0x89000000 + i, 0x40800000);
         }
-        gMenuTexList.entries = D_00239A50;
+        gMenuTexList.entries = gMenuTexNames;
         gMenuTexList.count = 5;
         MenuLoadTexture(&gMenuTexList);
         for (i = 0; i < 5; i++) {

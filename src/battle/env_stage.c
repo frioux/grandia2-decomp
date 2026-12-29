@@ -22,7 +22,7 @@
 
 extern void ModelCalcBounds(NJS_OBJECT *model, f32 *min, f32 *max);
 extern u8 btlDebugFlags;
-extern char D_00167BF8[];
+extern char dbgEnvStageDrawEffectTableMissesText[];
 
 /* matching quirk: njUnitVector with its slot read as a number, which orders the
  * read after the stores before it */
@@ -418,7 +418,7 @@ void EnvStageDraw(void) {
         }
         DrawViewSet(0);
         if (effectTableMisses > 0 && (btlDebugFlags & 0x40)) {
-            njPrint(0x1E0007, D_00167BF8, effectTableMisses);
+            njPrint(0x1E0007, dbgEnvStageDrawEffectTableMissesText, effectTableMisses);
         }
     }
 }

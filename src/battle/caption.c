@@ -84,10 +84,10 @@ typedef struct {
     u32 color;
 } Vertex;
 
-extern u8 D_001694C2[];
-extern u8 D_001694D4[];
-extern u8 D_00169420[];
-extern u8 D_00168B20[][0x12];
+extern u8 btlCaptionDownText[];
+extern u8 btlCaptionHiddenText[];
+extern u8 btlCaptionUnknownSkillText[];
+extern u8 btlCaptionActionNames[][0x12];
 extern void TextRender(u8 *, s32, s32);
 extern void BattleFree(void *);
 extern u8 btlFxTexList[];
@@ -236,15 +236,15 @@ void BtlCaptionUpdate(void) {
                 } else if (action == 0xA3) {
                     TextRender(gItems[actor->command].name, 1, 0x12);
                 } else if (actor->sheet.hp <= 0) {
-                    TextRender(D_001694C2, 1, 0x12);
+                    TextRender(btlCaptionDownText, 1, 0x12);
                 } else {
-                    TextRender(D_00168B20[action], 1, 0x12);
+                    TextRender(btlCaptionActionNames[action], 1, 0x12);
                 }
             } else {
                 if (actor->skill >= 5) {
-                    TextRender(D_00169420, 1, 0x12);
+                    TextRender(btlCaptionUnknownSkillText, 1, 0x12);
                 } else if (popup->hidden != 0) {
-                    TextRender(D_001694D4, 1, 0x12);
+                    TextRender(btlCaptionHiddenText, 1, 0x12);
                 } else {
                     TextRender((u8 *)&((EnemyData *)actor->data)->skills[actor->skill], 1, 0x12);
                 }

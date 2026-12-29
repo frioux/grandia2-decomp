@@ -2,7 +2,6 @@
 #include "field_draw.h"
 #include "slots.h"
 
-#define njTextureShading (((void (**)(s32))njTextureFilterModeSlot)[0])
 
 extern u16 *evtMsgTileGrid;
 extern NJS_TEXLIST gMsgTexList;
@@ -17,7 +16,7 @@ void MsgTileGridDraw(void) {
     s32 n;
     s32 k;
 
-    njTextureShading(0);
+    njTextureFilterMode(0);
     njColorBlendingMode(0, 8);
     njColorBlendingMode(1, 6);
     sprite.tlist = &gMsgTexList;

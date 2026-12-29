@@ -8,8 +8,8 @@ extern u8 *gFontGlyphData;
 extern u16 *gTextWork;
 extern u16 *gTextSideBitmap;
 extern u16 *gTextLineBitmap;
-extern u16 D_0023728C;
-extern u16 D_0023728E;
+extern u16 gFontDrawColor;
+extern u16 gTextDrawColor;
 extern u8 gTextEdgeStyle;
 extern u16 gTextFlags;
 extern s32 gTextMapUseSide;
@@ -46,34 +46,34 @@ void FontDrawGlyph(s32 code, s32 pitch, s32 x, s32 y) {
         width = 0x18;
         total = 0x240;
     }
-    D_0023728C = 0;
+    gFontDrawColor = 0;
     switch (gMsgTextColor & 0xF) {
         case 0:
-            D_0023728C = 6;
+            gFontDrawColor = 6;
             break;
         case 1:
-            D_0023728C = 0xF00A;
+            gFontDrawColor = 0xF00A;
             break;
         case 2:
-            D_0023728C = 0xF000;
+            gFontDrawColor = 0xF000;
             break;
         case 3:
-            D_0023728C = 0x800A;
+            gFontDrawColor = 0x800A;
             break;
         case 10:
-            D_0023728C = 0xFCC0;
+            gFontDrawColor = 0xFCC0;
             break;
         case 11:
-            D_0023728C = 0xFB55;
+            gFontDrawColor = 0xFB55;
             break;
         case 12:
-            D_0023728C = 0xF4AC;
+            gFontDrawColor = 0xF4AC;
             break;
         case 13:
-            D_0023728C = 0xF8CA;
+            gFontDrawColor = 0xF8CA;
             break;
         case 14:
-            D_0023728C = 0xF666;
+            gFontDrawColor = 0xF666;
             break;
         case 4:
         case 5:
@@ -82,37 +82,37 @@ void FontDrawGlyph(s32 code, s32 pitch, s32 x, s32 y) {
         case 8:
         case 9:
         case 15:
-            D_0023728C = 0xFCCC;
+            gFontDrawColor = 0xFCCC;
             break;
     }
-    D_0023728E = 0;
+    gTextDrawColor = 0;
     switch (gMsgTextColor & 0xF0) {
         case 0x00:
-            D_0023728E = 6;
+            gTextDrawColor = 6;
             break;
         case 0x10:
-            D_0023728E = 0xF00A;
+            gTextDrawColor = 0xF00A;
             break;
         case 0x20:
-            D_0023728E = 0xF000;
+            gTextDrawColor = 0xF000;
             break;
         case 0x30:
-            D_0023728E = 0x800A;
+            gTextDrawColor = 0x800A;
             break;
         case 0xA0:
-            D_0023728E = 0xFCC0;
+            gTextDrawColor = 0xFCC0;
             break;
         case 0xB0:
-            D_0023728E = 0xFB55;
+            gTextDrawColor = 0xFB55;
             break;
         case 0xC0:
-            D_0023728E = 0xF4AC;
+            gTextDrawColor = 0xF4AC;
             break;
         case 0xD0:
-            D_0023728E = 0xF8CA;
+            gTextDrawColor = 0xF8CA;
             break;
         case 0xE0:
-            D_0023728E = 0xF666;
+            gTextDrawColor = 0xF666;
             break;
         case 0x40:
         case 0x50:
@@ -121,7 +121,7 @@ void FontDrawGlyph(s32 code, s32 pitch, s32 x, s32 y) {
         case 0x80:
         case 0x90:
         case 0xF0:
-            D_0023728E = 0xFCCC;
+            gTextDrawColor = 0xFCCC;
             break;
     }
     if (c >= 0x100) {
@@ -172,22 +172,22 @@ void FontDrawGlyph(s32 code, s32 pitch, s32 x, s32 y) {
         for (j = 0; j < 8; j++) {
             if (bits & 0x80) {
                 if ((p >= base) && (p < end)) {
-                    *p = D_0023728C;
+                    *p = gFontDrawColor;
                 }
                 switch (gTextEdgeStyle) {
                     case 1:
                         if ((under >= gTextWork) && (under < gTextLineBitmapEnd)) {
                         *under = 0xF000;
-                        if ((*(p - 1)) != D_0023728C) {
+                        if ((*(p - 1)) != gFontDrawColor) {
                             *(p - 1) = 0xF000;
                         }
-                        if ((*(p + 1)) != D_0023728C) {
+                        if ((*(p + 1)) != gFontDrawColor) {
                             *(p + 1) = 0xF000;
                         }
-                        if ((*(p - pitch)) != D_0023728C) {
+                        if ((*(p - pitch)) != gFontDrawColor) {
                             *(p - pitch) = 0xF000;
                         }
-                        if ((*(p + pitch)) != D_0023728C) {
+                        if ((*(p + pitch)) != gFontDrawColor) {
                             *(p + pitch) = 0xF000;
                         }
                     }
@@ -202,7 +202,7 @@ void FontDrawGlyph(s32 code, s32 pitch, s32 x, s32 y) {
                 do {
                     if ((c == 0x20) || ((*p) == 0)) {
                         do {
-                            *p = D_0023728E;
+                            *p = gTextDrawColor;
                         }
                         while (0);
                     }

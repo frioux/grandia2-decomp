@@ -158,7 +158,7 @@ void BtlHudDamageNumsDraw(void) {
             x += glyph.scaleX * 15.0f;
         }
         color |= 0xFF;
-        (*((void (**)(u32))njSetQuadTextureColorSlot))(color | 0xFFFF00);
+        njSetQuadTextureColor(color | 0xFFFF00);
         kind = popup->kind & 0xF;
         if (((u32)(kind - 2)) < 2) {
             BtlSpriteDraw(&glyph, &btlHudSuffixSpritesByKind[kind], x - ((glyph.scaleX * 15.0f) * 0.33f),
@@ -196,7 +196,7 @@ void BtlHudDamageNumsDraw(void) {
                     fade &= 0xFFFFFF;
                     fade |= ((s32)(((48.0f - popup->time) * 0.0625f) * 255.0f)) << 24;
                 }
-                (*((void (**)(u32))njSetQuadTextureColorSlot))(fade);
+                njSetQuadTextureColor(fade);
                 glyph.scaleY = 1.0f;
                 glyph.scaleX = 1.0f;
                 top = popup->screen.y;

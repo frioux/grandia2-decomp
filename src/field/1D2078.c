@@ -31,7 +31,7 @@ s32 AreaTriggerBoxInsideAreas(f32 *at, EvtArea *area) {
     s32 n;
     s32 inside;
 
-    ((s32 (*)(void))*(s32 *)njPushMatrixExSlot)();
+    njPushMatrixEx();
     njUnitMatrix(0);
     turned = 0;
     if (flag & 4) {

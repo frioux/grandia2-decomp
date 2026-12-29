@@ -118,7 +118,7 @@ void FrameEffectBlurDraw(void) {
         if (blur->color > 0xFF606060) {
             blur->color -= 0x020202;
         }
-        BtlKeyListAlloc8(&quad, 4);
+        Point2ColTexAlloc(&quad, 4);
         SCREEN_POINT(quad.p, 0, 0.0f, 0.0f);
         SCREEN_POINT(quad.p, 1, 640.0f, 0.0f);
         SCREEN_POINT(quad.p, 2, 0.0f, 480.0f);
@@ -131,7 +131,7 @@ void FrameEffectBlurDraw(void) {
             quad.col[i].color = blur->color;
         }
         BtlDrawTriangle2D(&quad, 2, -3.0f, DRAW_OPAQUE);
-        BtlKeyListFree8(&quad);
+        Point2ColTexFree(&quad);
         break;
     }
     njTextureFilterMode(1);
@@ -199,7 +199,7 @@ void FrameEffectTestBlurDraw(void) {
     s32 i;
     ScreenTest *test = &btlScreenFxKind;
 
-    BtlKeyListAlloc8(&quad, 4);
+    Point2ColTexAlloc(&quad, 4);
     SCREEN_POINT(quad.p, 0, 0.0f, 0.0f);
     SCREEN_POINT(quad.p, 1, 640.0f, 0.0f);
     SCREEN_POINT(quad.p, 2, 0.0f, 480.0f);
@@ -227,7 +227,7 @@ void FrameEffectTestBlurDraw(void) {
     SCREEN_POINT(quad.p, 2, 0.0f, 480.0f);
     SCREEN_POINT(quad.p, 3, 640.0f, 480.0f);
     BtlDrawTriangle2D(&quad, 2, -3.0f, DRAW_OPAQUE);
-    BtlKeyListFree8(&quad);
+    Point2ColTexFree(&quad);
 }
 
 /* Draws the picture as a waving strip of seventeen rows. */
@@ -245,7 +245,7 @@ void BtlScreenFxDrawWave(void) {
     njSetTexture(&btlScreenFxTexList);
     njSetTextureNum(0);
     njRenderTextureNum(0);
-    BtlKeyListAlloc8(&strip, 34);
+    Point2ColTexAlloc(&strip, 34);
     for (i = 0; i < 17; i++) {
         strip.p[i * 2].x = 0.0f;
         strip.p[i * 2 + 1].x = 640.0f;
@@ -261,7 +261,7 @@ void BtlScreenFxDrawWave(void) {
         strip.tex[i * 2].tex.v = strip.tex[i * 2 + 1].tex.v = i * 15;
     }
     BtlDrawTriangle2D(&strip, 32, -3.0f, DRAW_OPAQUE);
-    BtlKeyListFree8(&strip);
+    Point2ColTexFree(&strip);
 }
 
 /* The two halves of the picture slide apart, along a slanting edge, and fade. */
@@ -281,7 +281,7 @@ void FrameEffectSlideDraw(void) {
         test->dy = 0.0f;
         test->state++;
     case 1:
-        BtlKeyListAlloc8(&quad, 4);
+        Point2ColTexAlloc(&quad, 4);
         SCREEN_POINT(quad.p, 0, 0.0f, 0.0f);
         SCREEN_POINT(quad.p, 1, 640.0f, 0.0f);
         SCREEN_POINT(quad.p, 2, 0.0f, 480.0f);
@@ -294,7 +294,7 @@ void FrameEffectSlideDraw(void) {
             quad.col[i].color = 0xFFFFFFFF;
         }
         BtlDrawTriangle2D(&quad, 2, -3.0f, DRAW_OPAQUE);
-        BtlKeyListFree8(&quad);
+        Point2ColTexFree(&quad);
         test->time = 0;
         test->state++;
         break;
@@ -303,7 +303,7 @@ void FrameEffectSlideDraw(void) {
         test->dy += test->time * 0.25f;
         njSetTexture(&btlScreenFxTexList);
         njSetTextureNum(0);
-        BtlKeyListAlloc8(&half, 5);
+        Point2ColTexAlloc(&half, 5);
         for (i = 0; i < 5; i++) {
             half.col[i].color = ~(test->time << 26);
         }
@@ -337,7 +337,7 @@ void FrameEffectSlideDraw(void) {
         SCREEN_TEX(half.tex, 3, SCREEN_U, 0);
         SCREEN_TEX(half.tex, 4, SCREEN_U, SCREEN_V);
         BtlDrawTriangle2D(&half, 3, -3.0f, DRAW_BLENDED);
-        BtlKeyListFree8(&half);
+        Point2ColTexFree(&half);
         if (++test->time >= 0x40) {
             test->state = 0;
         }

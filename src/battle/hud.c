@@ -11,11 +11,11 @@
 
 extern void BtlHudDmgUpdate();
 extern s32 BtlHudDmgDraw();
-extern u8 D_001682F0[];
-extern u8 D_00168300[];
-extern u8 D_00168308[];
-extern u8 D_00168310[];
-extern u8 D_00168318[];
+extern u8 dbgDisplayPageTitleText[];
+extern u8 dbgDisplayPageLine1Text[];
+extern u8 dbgDisplayPageLine2Text[];
+extern u8 dbgDisplayPageLine3Text[];
+extern u8 dbgDisplayPageLine4Text[];
 
 void BtlHudUpdate(void) {
     IpPanelFrameUpdate();
@@ -53,12 +53,12 @@ void DebugDisplayPage(void) {
     } else if (btlDebugPadPressed & 0xC0) {
         btlHudHideFlags ^= 1 << btlDebugCursor;
     }
-    mPrint(0x10007, D_001682F0);
+    mPrint(0x10007, dbgDisplayPageTitleText);
     DbgBtlPrintCursor(2, btlDebugCursor + 9);
-    mPrint(0x40009, D_00168300);
-    mPrint(0x4000A, D_00168308);
-    mPrint(0x4000B, D_00168310);
-    mPrint(0x4000C, D_00168318);
+    mPrint(0x40009, dbgDisplayPageLine1Text);
+    mPrint(0x4000A, dbgDisplayPageLine2Text);
+    mPrint(0x4000B, dbgDisplayPageLine3Text);
+    mPrint(0x4000C, dbgDisplayPageLine4Text);
     DbgBtlPrintOnOff(0xB, 9, btlHudHideFlags & 1);
     DbgBtlPrintOnOff(0xB, 0xA, btlHudHideFlags & 2);
     DbgBtlPrintOnOff(0xB, 0xB, btlHudHideFlags & 4);

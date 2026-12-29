@@ -37,7 +37,7 @@ typedef struct {
 } Shape;
 
 f32 InvSqrt(f32);
-extern f32 D_00246E28[3];
+extern f32 gMapCollEndPoint[3];
 s32 MapCollPushCircle(f32 *, f32, f32 *, f32 *, f32);
 
 /* Keeps a circle moving by v from pos out of an upright cylinder. */
@@ -193,18 +193,18 @@ s32 MapHtaHitCapsule(f32 *pos, f32 *v, Shape *o, f32 r) {
     }
     s = mx * dx + mz * dz;
     if (len < s) {
-        p = D_00246E28;
+        p = gMapCollEndPoint;
         *p++ = o->pos[0] + w->b[0];
         *p++ = 0.0f;
         *p = o->pos[2] + w->b[2];
-        return MapCollPushCircle(D_00246E28, 0.0f, v, pos, r);
+        return MapCollPushCircle(gMapCollEndPoint, 0.0f, v, pos, r);
     }
     if (s < 0.0f) {
-        p = D_00246E28;
+        p = gMapCollEndPoint;
         *p++ = o->pos[0] + w->a[0];
         *p++ = 0.0f;
         *p = o->pos[2] + w->a[2];
-        return MapCollPushCircle(D_00246E28, 0.0f, v, pos, r);
+        return MapCollPushCircle(gMapCollEndPoint, 0.0f, v, pos, r);
     }
     rx = x - ax;
     ry = y - ay;

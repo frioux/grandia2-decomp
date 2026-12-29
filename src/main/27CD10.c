@@ -2,9 +2,9 @@
 #include "common.h"
 
 extern void printf(s32 *);
-extern s32 D_003FEA90;
+extern s32 _sceDmaCallbackStr;
 
 s32 sceDmaCallback(void) {
-    printf(&D_003FEA90);
+    printf(&_sceDmaCallbackStr);
     return 0;
 }

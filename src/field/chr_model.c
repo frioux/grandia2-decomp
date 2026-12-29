@@ -315,7 +315,7 @@ extern f32 gModelOverrideColorB;
 extern s32 gFieldNodeShapeActive;
 extern s32 gDrawObjects;
 extern s32 (*gFieldNodeCullFuncs[2])(f32 *, f32);
-extern void func_002148B0(void *);
+extern void MtxApplyStub(void *);
 extern void MtxLoad();
 extern void MtxTranslateVec();
 extern void MtxRotateVec();
@@ -1144,7 +1144,7 @@ void ChrModelDraw(S217190 *obj) {
     }
     {
         ChrModelAlphaSet((S2170A0 *) obj);
-        func_002148B0(obj->matrix);
+        MtxApplyStub(obj->matrix);
         flags = obj->flags;
         njPushMatrixEx();
         gModelLightDimStep = obj->alpha;
@@ -1193,7 +1193,7 @@ void ChrModelDraw(S217190 *obj) {
                 }
                 gModelPointLightResult = FldPointLightCollect(obj->vec, obj->time);
                 FldPointLightApplyChr();
-                func_002148B0(obj->matrix);
+                MtxApplyStub(obj->matrix);
                 if (!found) {
                     FieldNodeDraw(obj->matrix);
                     goto out;
@@ -1202,7 +1202,7 @@ void ChrModelDraw(S217190 *obj) {
                 gModelMotionType = motion->flags;
                 gModelMotionElements = motion->info & 0xF;
                 gModelMotionInterp = (motion->info >> 6) & 3;
-                (*(void (**)(void *, f32)) njSetCnkMotionSlot)(motion, obj->frame);
+                njSetCnkMotion(motion, obj->frame);
                 gFieldNodeShapeActive = 0;
                 if (shape != NULL) {
                     gFieldNodeShapeActive = 1;
@@ -1236,7 +1236,7 @@ void FieldNodeDraw(FieldNode *node) {
             FieldNodeDrawCulled(node);
             break;
         }
-        func_002148B0((u8 *) node->pos + 4);
+        MtxApplyStub((u8 *) node->pos + 4);
         pushed = 0;
         gFieldNodeCurrent = node;
         njPushMatrixEx();
@@ -1348,7 +1348,7 @@ void ModelDrawNode(s32 arg) {
             ModelDrawNodeChecked((S217490 *) node);
             return;
         }
-        func_002148B0(&node->pos[1]);
+        MtxApplyStub(&node->pos[1]);
         (*((void (**)(void)) njPushMatrixExSlot))();
         mask = node->state;
         gFieldNodeCurrent = node;
@@ -1423,7 +1423,7 @@ void LightSetColorDraw(S217BA8_arg0 *arg0, f32 fparg0, f32 fparg1, f32 fparg2) {
     arg0->unk30 = fparg2;
 }
 
-void func_00217BB8(void) {
+void LightStubDraw(void) {
 }
 
 void LightSetDirectionDraw(S217BC0_arg0 *arg0, void *arg1) {
@@ -1466,7 +1466,7 @@ void LightGetIntensityDraw(S217C40_arg0 *arg0, f32 *arg1, f32 *arg2) {
     *arg2 = arg0->unk40;
 }
 
-void LightSetAngleDraw(S217C58_arg0 *arg0, f32 fparg0, f32 fparg1) {
+void LightSetSpotAnglesDraw(S217C58_arg0 *arg0, f32 fparg0, f32 fparg1) {
     arg0->unk34 = fparg0;
     arg0->unk38 = fparg1;
 }

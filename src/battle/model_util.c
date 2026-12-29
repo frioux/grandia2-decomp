@@ -33,7 +33,7 @@ void UtilVecNormalize(f32 *v) {
 
 /* How solid the units are drawn. mode: 1 the unit itself, 2 its opponents,
  * 4 its side; 7 everybody. */
-void BtlUnitsSetSpeed(Actor *unit, s32 mode, f32 fade) {
+void BtlUnitsSetFade(Actor *unit, s32 mode, f32 fade) {
     s32 i;
     Actor *other;
     u32 bit;

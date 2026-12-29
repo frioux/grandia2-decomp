@@ -11,8 +11,8 @@
 extern f32 btlCameraShotDistance;
 
 /* the names of the characters and of the enemies, by number */
-extern char *D_001657F8[];
-extern char *D_00165820[];
+extern char *dbgPartyNames[];
+extern char *dbgEnemyNames[];
 
 /* The literals are numbered from the start of the original file, which held
  * more than this module (docs/battle.md), and their names decide
@@ -185,7 +185,7 @@ s32 DebugEncountPage(void) {
                 } else {
                     *value -= 1;
                 }
-            } while (D_00165820[*value] == 0);
+            } while (dbgEnemyNames[*value] == 0);
         } else if (btlDebugCursor < 12) {
             do {
                 if (*value == 0) {
@@ -193,7 +193,7 @@ s32 DebugEncountPage(void) {
                 } else {
                     *value -= 1;
                 }
-            } while (D_001657F8[*value] == 0);
+            } while (dbgPartyNames[*value] == 0);
         } else if (btlDebugCursor == 12) {
             if (btlStageSetup.advantage <= 0) {
                 btlStageSetup.advantage = 2;
@@ -223,7 +223,7 @@ s32 DebugEncountPage(void) {
                 } else {
                     *value += 1;
                 }
-            } while (D_00165820[*value] == 0);
+            } while (dbgEnemyNames[*value] == 0);
         } else if (btlDebugCursor < 12) {
             do {
                 if (*value == 9) {
@@ -231,7 +231,7 @@ s32 DebugEncountPage(void) {
                 } else {
                     *value += 1;
                 }
-            } while (D_001657F8[*value] == 0);
+            } while (dbgPartyNames[*value] == 0);
         } else if (btlDebugCursor == 12) {
             if (btlStageSetup.advantage >= 2) {
                 btlStageSetup.advantage = 0;
@@ -267,11 +267,11 @@ s32 DebugEncountPage(void) {
     }
     value = btlStageSetup.enemies;
     for (i = 0; i < 8; i++) {
-        njPrint(AT(3, i + 10), STR_00166A90, i, D_00165820[*value++]);
+        njPrint(AT(3, i + 10), STR_00166A90, i, dbgEnemyNames[*value++]);
     }
     value = btlStageSetup.party;
     for (i = 0; i < 4; i++) {
-        njPrint(AT(15, i + 10), STR_00166A90, i, D_001657F8[*value++]);
+        njPrint(AT(15, i + 10), STR_00166A90, i, dbgPartyNames[*value++]);
     }
     njPrint(AT(15, 15), STR_00166A98);
     switch (btlStageSetup.advantage) {

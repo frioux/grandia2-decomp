@@ -9,11 +9,11 @@ typedef struct {
 } SaveData;
 
 extern SaveData *gSaveData;
-extern s32 D_00236B28;
-extern s32 D_00236B2C;
-extern s32 D_00236B30;
-extern s32 D_00246554;
-extern s32 D_00246558;
+extern s32 gDebugScenarioFlagBase;
+extern s32 gDebugScenarioDigit;
+extern s32 gDebugScenarioFlagCursor;
+extern s32 gDebugScenarioUpRepeat;
+extern s32 gDebugScenarioDownRepeat;
 extern s32 gDebugScenarioPage;
 
 
@@ -35,46 +35,46 @@ void DebugFlagsTestPage(u8 mode) {
         case 1:
             if (gFieldPad->held & 0x200) {
             if (gFieldPad->pressed & 0x40) {
-                D_00236B2C--;
+                gDebugScenarioDigit--;
             }
             if (gFieldPad->pressed & 0x80) {
-                D_00236B2C++;
+                gDebugScenarioDigit++;
             }
-            if (D_00236B2C >= 3) {
-                D_00236B2C = 0;
+            if (gDebugScenarioDigit >= 3) {
+                gDebugScenarioDigit = 0;
             }
-            if (D_00236B2C < 0) {
-                D_00236B2C = 2;
+            if (gDebugScenarioDigit < 0) {
+                gDebugScenarioDigit = 2;
             }
             step = 0;
             if (gFieldPad->held & 0x10) {
                 if (gFieldPad->pressed & 0x10) {
                     step = 1;
-                    D_00246554 = 0;
+                    gDebugScenarioUpRepeat = 0;
                 } else
-                    if (D_00246554 >= 5) {
-                    D_00246554 = 0;
+                    if (gDebugScenarioUpRepeat >= 5) {
+                    gDebugScenarioUpRepeat = 0;
                     step = 1;
                 }
-                D_00246554++;
+                gDebugScenarioUpRepeat++;
             }
             if (gFieldPad->held & 0x20) {
                 if (gFieldPad->pressed & 0x20) {
                     step = -1;
-                    D_00246558 = 0;
+                    gDebugScenarioDownRepeat = 0;
                 } else
-                    if (D_00246558 >= 5) {
-                    D_00246558 = 0;
+                    if (gDebugScenarioDownRepeat >= 5) {
+                    gDebugScenarioDownRepeat = 0;
                     step = -1;
                 }
-                D_00246558++;
+                gDebugScenarioDownRepeat++;
             }
             if (gFieldPad->held & 0x30) {
-                s32 unit = 0x10 << ((2 - D_00236B2C) * 4);
-                if ((D_00236B28 + (step * unit)) < 0) {
+                s32 unit = 0x10 << ((2 - gDebugScenarioDigit) * 4);
+                if ((gDebugScenarioFlagBase + (step * unit)) < 0) {
                     step = 0;
                 }
-                D_00236B28 += unit * step;
+                gDebugScenarioFlagBase += unit * step;
             }
             if (gFieldPad->pressed & 0x20000) {
                 gDebugScenarioPage = 0;
@@ -88,34 +88,34 @@ void DebugFlagsTestPage(u8 mode) {
             if (gFieldPad->held & 0x200) {
             if (!(gFieldPad->held & 2)) {
                 if (gFieldPad->pressed & 0x10) {
-                    D_00236B30 -= 0x10;
+                    gDebugScenarioFlagCursor -= 0x10;
                 }
                 if (gFieldPad->pressed & 0x20) {
-                    D_00236B30 += 0x10;
+                    gDebugScenarioFlagCursor += 0x10;
                 }
                 if (gFieldPad->pressed & 0x40) {
-                    D_00236B30--;
+                    gDebugScenarioFlagCursor--;
                 }
                 if (gFieldPad->pressed & 0x80) {
-                    D_00236B30++;
+                    gDebugScenarioFlagCursor++;
                 }
                 do {
                 }
                 while (0);
-                if (D_00236B30 >= 0x161) {
-                    D_00236B30 = 0x15F;
+                if (gDebugScenarioFlagCursor >= 0x161) {
+                    gDebugScenarioFlagCursor = 0x15F;
                 }
-                if (D_00236B30 < 0) {
-                    D_00236B30 = 0;
+                if (gDebugScenarioFlagCursor < 0) {
+                    gDebugScenarioFlagCursor = 0;
                 }
             } else {
                 p = save->flags;
-                p += D_00236B28 + (D_00236B30 >> 1);
+                p += gDebugScenarioFlagBase + (gDebugScenarioFlagCursor >> 1);
                 if (gFieldPad->pressed & 0x10) {
-                    *p += (D_00236B30 & 1) ? (1) : (0x10);
+                    *p += (gDebugScenarioFlagCursor & 1) ? (1) : (0x10);
                 }
                 if (gFieldPad->pressed & 0x20) {
-                    *p -= (D_00236B30 & 1) ? (1) : (0x10);
+                    *p -= (gDebugScenarioFlagCursor & 1) ? (1) : (0x10);
                 }
             }
             if (gFieldPad->pressed & 0x20000) {
@@ -127,32 +127,32 @@ void DebugFlagsTestPage(u8 mode) {
             if (gFieldPad->held & 0x200) {
             if (!(gFieldPad->held & 2)) {
                 if (gFieldPad->pressed & 0x10) {
-                    D_00236B30 -= 0x20;
+                    gDebugScenarioFlagCursor -= 0x20;
                 }
                 if (gFieldPad->pressed & 0x20) {
-                    D_00236B30 += 0x20;
+                    gDebugScenarioFlagCursor += 0x20;
                 }
                 if (gFieldPad->pressed & 0x40) {
-                    D_00236B30--;
+                    gDebugScenarioFlagCursor--;
                 }
                 if (gFieldPad->pressed & 0x80) {
-                    D_00236B30++;
+                    gDebugScenarioFlagCursor++;
                 }
-                if (D_00236B30 >= 0x2C1) {
-                    D_00236B30 = 0x2BF;
+                if (gDebugScenarioFlagCursor >= 0x2C1) {
+                    gDebugScenarioFlagCursor = 0x2BF;
                 }
-                if (D_00236B30 < 0) {
-                    D_00236B30 = 0;
+                if (gDebugScenarioFlagCursor < 0) {
+                    gDebugScenarioFlagCursor = 0;
                 }
             } else {
                 flags = save->flags;
                 p = flags;
-                p += D_00236B28 + (D_00236B30 >> 3);
+                p += gDebugScenarioFlagBase + (gDebugScenarioFlagCursor >> 3);
                 if (gFieldPad->pressed & 0x10) {
-                    *p |= 0x80 >> (D_00236B30 & 7);
+                    *p |= 0x80 >> (gDebugScenarioFlagCursor & 7);
                 }
                 if (gFieldPad->pressed & 0x20) {
-                    *p &= ~(0x80 >> (D_00236B30 & 7));
+                    *p &= ~(0x80 >> (gDebugScenarioFlagCursor & 7));
                 }
             }
             if (gFieldPad->pressed & 0x20000) {
@@ -162,7 +162,7 @@ void DebugFlagsTestPage(u8 mode) {
             break;
     }
     flags = save->flags;
-    p = flags + D_00236B28;
+    p = flags + gDebugScenarioFlagBase;
     if (!(mode & 1)) {
         s32 i;
             s32 j;
@@ -184,7 +184,7 @@ void DebugFlagsTestPage(u8 mode) {
                 *(s++) = *(p++);
             }
             *s = 0;
-            njPrint((i + 9) | 0x10000, STR_0023DDC8, D_00236B28 + (i * 8), lines[i]);
+            njPrint((i + 9) | 0x10000, STR_0023DDC8, gDebugScenarioFlagBase + (i * 8), lines[i]);
         }
         (*((void (**)()) njPrintCSlot))(0x10007, hexHeader, k);
     } else {
@@ -209,22 +209,22 @@ void DebugFlagsTestPage(u8 mode) {
                 p++;
             }
             *s = 0;
-            njPrint((i + 9) | 0x10000, STR_0023DDC8, D_00236B28 + (i * 4), lines[i]);
+            njPrint((i + 9) | 0x10000, STR_0023DDC8, gDebugScenarioFlagBase + (i * 4), lines[i]);
         }
         njPrintC(0x10007, bitHeader);
     }
-    njPrint(0x20006, STR_0023DDD0, D_00236B28);
+    njPrint(0x20006, STR_0023DDD0, gDebugScenarioFlagBase);
     njPrintColor(0xFFFFFF00);
     switch (mode) {
         case 0:
         case 1:
-            njPrintC(((D_00236B2C + 0xD) << 16) | 5, STR_0023DDE0);
+            njPrintC(((gDebugScenarioDigit + 0xD) << 16) | 5, STR_0023DDE0);
             break;
         case 2:
-            njPrintC((((((D_00236B30 & 0xE) >> 1) + 9) + (D_00236B30 & 0xF)) << 16) | ((((u32) D_00236B30) >> 4) + 8), STR_0023DDE0);
+            njPrintC((((((gDebugScenarioFlagCursor & 0xE) >> 1) + 9) + (gDebugScenarioFlagCursor & 0xF)) << 16) | ((((u32) gDebugScenarioFlagCursor) >> 4) + 8), STR_0023DDE0);
             break;
         case 3:
-            njPrintC((((((D_00236B30 & 0x18) >> 3) + 9) + (D_00236B30 & 0x1F)) << 16) | ((((u32) D_00236B30) >> 5) + 8), STR_0023DDE0);
+            njPrintC((((((gDebugScenarioFlagCursor & 0x18) >> 3) + 9) + (gDebugScenarioFlagCursor & 0x1F)) << 16) | ((((u32) gDebugScenarioFlagCursor) >> 5) + 8), STR_0023DDE0);
             break;
     }
     njPrintColor(0xFFC0C0C0);

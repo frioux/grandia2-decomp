@@ -17,7 +17,7 @@ extern u32 njBlendSrcMode;
 extern s32 njBlendDstMode;
 extern s32 thPacketBuffer;
 extern void *thPacketTexId;
-extern s32 D_008459D8;
+extern s32 thPacketClutId;
 
 void __th_MakePolygonPacket(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     u8 sp[0x400];
@@ -86,7 +86,7 @@ void __th_MakePolygonPacket(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     if (arg0 != ((void *) 0)) {
         if (arg0 != thPacketTexId) {
             thPacketTexId = arg0;
-            D_008459D8 = temp_s1;
+            thPacketClutId = temp_s1;
             var_a2 = 0;
         } else
             if ((*((s32 *) (((s8 *) arg0) + 0x34))) != 0) {
@@ -94,9 +94,9 @@ void __th_MakePolygonPacket(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
         } else {
             var_a2 = 1;
             if (temp_s1 != 0xFFFFFFFF) {
-                var_a2 = ((D_008459D8 ^ temp_s1) != 0) ? (0x4) : (1);
+                var_a2 = ((thPacketClutId ^ temp_s1) != 0) ? (0x4) : (1);
             }
-            D_008459D8 = temp_s1;
+            thPacketClutId = temp_s1;
         }
         if (var_a2 != (-1)) {
             thTexBindFlags(temp_s3, temp_a3, var_a2, temp_a3);

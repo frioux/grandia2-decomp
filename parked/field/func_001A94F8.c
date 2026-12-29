@@ -23,24 +23,24 @@ typedef struct  {
     u8 pad4[0x38];
 } Slot;
 extern s32 gMenuCardStep;
-extern s32 D_002372A4;
+extern s32 gMenuCardPort;
 extern s32 gMenuCardSaveEmpty;
-extern s32 D_002372AC;
-extern s32 D_002372B0;
-extern s32 D_002372B4;
+extern s32 gMenuCardMessageTimer;
+extern s32 gMenuCardMessage;
+extern s32 gMenuCardMessageDelay;
 extern s32 gMenuState[];
 extern u8 gMenuCardGaugeState;
 extern s32 gMenuCardText[];
-extern s32 D_0023875C;
+extern s32 gMenuCardTimeoutText;
 extern u8 gMenuTextTexList[];
 extern u16 gMenuPage;
 extern s8 gDebugEnabled;
 extern Slot *gMenuSaveList;
 extern u8 gFieldMenuOpen;
 extern Pad *gFieldPad;
-extern s32 D_00246804;
-extern s32 D_00246808;
-extern s32 D_0024680C;
+extern s32 gMenuCardReadIndex;
+extern s32 gMenuCardOperation;
+extern s32 gMenuCardWaitFrames;
 extern s32 gMenuCardTopRow;
 
 void MsgPlaySound(s32 sound);
@@ -84,15 +84,15 @@ void MenuCardPageUpdate(void) {
     lines = (gMenuPage & 0xF) ? (2) : (6);
     slots = gMenuSaveList;
     sub = gMenuState[0x31];
-    D_002372A4 = port;
+    gMenuCardPort = port;
     row = gMenuState[0x30];
     info = McGetWork(port);
-    if (D_0024680C >= 0xA8C) {
+    if (gMenuCardWaitFrames >= 0xA8C) {
         SaveStatusDraw(3);
-        TextDrawSjisProportional(D_0023875C, gMenuTextTexList, 6, 0x200);
+        TextDrawSjisProportional(gMenuCardTimeoutText, gMenuTextTexList, 6, 0x200);
         slots->result = 3;
         gMenuCardStep = 5;
-        D_0024680C = 0;
+        gMenuCardWaitFrames = 0;
         SaveCardSwitchOut(port);
         asm("");
     } else
@@ -108,12 +108,12 @@ void MenuCardPageUpdate(void) {
         while (0);
         McUpdate(port, row);
         if (McGetOperation() == 6) {
-            D_0024680C = 0;
+            gMenuCardWaitFrames = 0;
         } else {
-            D_0024680C++;
+            gMenuCardWaitFrames++;
         }
     } else {
-        if (D_00246808 == 7) {
+        if (gMenuCardOperation == 7) {
             SaveCardSwitchOut(port);
             SaveCardOpen(port);
             if ((info->unk4C != 1) || (info->unk4 != 0)) {
@@ -122,12 +122,12 @@ void MenuCardPageUpdate(void) {
                 slots = gMenuSaveList;
                 gMenuCardStep = 5;
             } else {
-                D_002372AC = 0x78;
-                D_002372B0 = 6;
+                gMenuCardMessageTimer = 0x78;
+                gMenuCardMessage = 6;
             }
-            D_00246808 = 0;
+            gMenuCardOperation = 0;
         }
-        if (D_00246808 == 2) {
+        if (gMenuCardOperation == 2) {
             if ((info->unk4C != 1) || (info->unk4 != 0)) {
                 slots->result = 1;
                 SaveStatusDraw(1);
@@ -135,48 +135,48 @@ void MenuCardPageUpdate(void) {
                 gMenuCardStep = 5;
             } else {
                 if (gMenuCardSaveEmpty != 0) {
-                    D_002372B0 = 5;
+                    gMenuCardMessage = 5;
                 } else {
-                    D_002372B0 = 4;
+                    gMenuCardMessage = 4;
                 }
-                D_002372AC = 0x78;
+                gMenuCardMessageTimer = 0x78;
             }
-            D_00246808 = 0;
+            gMenuCardOperation = 0;
         }
         if (gMenuCardStep == 1) {
-            D_00246804 = 0;
-            if ((D_00246808 == 2) && (info->unk4C != 1)) {
+            gMenuCardReadIndex = 0;
+            if ((gMenuCardOperation == 2) && (info->unk4C != 1)) {
                 slots->result = 1;
                 SaveStatusDraw(1);
                 gMenuCardStep = 5;
             } else
-                if ((D_00246808 == 7) && (info->unk4C != 1)) {
+                if ((gMenuCardOperation == 7) && (info->unk4C != 1)) {
                 slots->result = 1;
                 SaveStatusDraw(1);
                 gMenuCardStep = 5;
             } else {
                 s32 r = McGetOperation();
                 if (r != 6) {
-                    D_00246808 = r;
+                    gMenuCardOperation = r;
                 }
             }
         } else
             if (gMenuCardStep == 2) {
-            if (D_00246808 == 2) {
-                if (D_00246804 < 2) {
+            if (gMenuCardOperation == 2) {
+                if (gMenuCardReadIndex < 2) {
                     do {
                         if (McGetOperation() == 6) {
                             slots += row;
-                            if (D_00246804 != 0) {
+                            if (gMenuCardReadIndex != 0) {
                                 if (slots->result == 0) {
                                     slots->result = SaveFileAnalyze();
                                 }
                                 SaveSlotRead(port, row);
                             }
-                            if (D_00246804 == 0) {
+                            if (gMenuCardReadIndex == 0) {
                                 slots->result = SaveFileRead(port, row);
                             }
-                            D_00246804++;
+                            gMenuCardReadIndex++;
                         }
                     }
                     while (0);
@@ -190,33 +190,33 @@ void MenuCardPageUpdate(void) {
                     gMenuCardStep = 3;
                 }
             } else {
-                if (D_00246804 == 0) {
-                    if (D_002372B0 > 0) {
-                        SaveMessageDraw(D_002372B0);
-                        D_002372B0 = 0;
-                        D_002372B4 = 0x3C;
+                if (gMenuCardReadIndex == 0) {
+                    if (gMenuCardMessage > 0) {
+                        SaveMessageDraw(gMenuCardMessage);
+                        gMenuCardMessage = 0;
+                        gMenuCardMessageDelay = 0x3C;
                     } else {
                         SaveMessageDraw(0);
                     }
                     (*((void (**)(void *, s32, s32)) memsetSlot))(gMenuSaveList, 0, count * 0x3C);
                 }
-                if (D_002372B4 != 0) {
-                    D_002372B4--;
+                if (gMenuCardMessageDelay != 0) {
+                    gMenuCardMessageDelay--;
                 }
-                if ((count >= D_00246804) || (D_002372B4 != 0)) {
+                if ((count >= gMenuCardReadIndex) || (gMenuCardMessageDelay != 0)) {
                     if (McGetOperation() == 6) {
-                        if (D_00246804 != 0) {
-                            slots += D_00246804 - 1;
+                        if (gMenuCardReadIndex != 0) {
+                            slots += gMenuCardReadIndex - 1;
                             if (slots->result == 0) {
                                 slots->result = SaveFileAnalyze();
                             }
-                            SaveSlotRead(port, D_00246804 - 1);
+                            SaveSlotRead(port, gMenuCardReadIndex - 1);
                             slots++;
                         }
-                        if (D_00246804 < count) {
-                            slots->result = SaveFileRead(port, D_00246804);
+                        if (gMenuCardReadIndex < count) {
+                            slots->result = SaveFileRead(port, gMenuCardReadIndex);
                         }
-                        D_00246804++;
+                        gMenuCardReadIndex++;
                     }
                     if ((slots->result == 0xFFFFFF01) || (slots->result == 0xFFFFFF03)) {
                         u32 r = slots->result;
@@ -230,7 +230,7 @@ void MenuCardPageUpdate(void) {
             }
         } else
             if (gMenuCardStep == 3) {
-            D_00246808 = 6;
+            gMenuCardOperation = 6;
             gMenuCardStep = 4;
         } else
             if (gMenuCardStep == 4) {
@@ -250,7 +250,7 @@ void MenuCardPageUpdate(void) {
             if (gMenuCardStep == 7) {
             gMenuCardStep = 1;
         } else {
-            D_00246808 = 6;
+            gMenuCardOperation = 6;
             gMenuCardGaugeState = 0;
             info = McGetWork(port);
             data = (CardData *) (((u8 *) info) + 0x14);
@@ -298,12 +298,12 @@ void MenuCardPageUpdate(void) {
                     gMenuPage = 0xE020;
                 } else
                     if ((slots->result != 0xFFFFFF01) && (slots->result != 0xFFFFFF03)) {
-                    if (D_002372AC != 0) {
-                        if ((D_002372AC == 1) || (gFieldPad->pressed != 0)) {
+                    if (gMenuCardMessageTimer != 0) {
+                        if ((gMenuCardMessageTimer == 1) || (gFieldPad->pressed != 0)) {
                             TextDrawSjisProportional(gMenuCardText[4], gMenuTextTexList, 6, 0x200);
-                            D_002372AC = 0;
+                            gMenuCardMessageTimer = 0;
                         } else {
-                            D_002372AC--;
+                            gMenuCardMessageTimer--;
                         }
                     }
                     if (gFieldPad->pressed & 0x20) {
@@ -391,7 +391,7 @@ void MenuCardPageUpdate(void) {
                 if (port >= 2) {
                     port = 0;
                 }
-                D_002372A4 = port;
+                gMenuCardPort = port;
                 if (gFieldPad->pressed & 0x30000) {
                     MsgPlaySound(1);
                     SaveCardSwitchOut(oldPort);
@@ -416,7 +416,7 @@ void MenuCardPageUpdate(void) {
                         if (SaveFileWriteStart(port, row) == 0) {
                             SaveMessageDraw(1);
                             gMenuCardGaugeState = 1;
-                            D_00246808 = 2;
+                            gMenuCardOperation = 2;
                             gMenuCardStep = 6;
                         } else {
                             SaveStatusDraw(1);
@@ -445,7 +445,7 @@ void MenuCardPageUpdate(void) {
                         if (SaveCardFormat(port) == 0) {
                             SaveMessageDraw(3);
                             gMenuCardGaugeState = 1;
-                            D_00246808 = 7;
+                            gMenuCardOperation = 7;
                             gMenuCardStep = 7;
                         } else {
                             SaveStatusDraw(1);
@@ -485,7 +485,7 @@ void MenuCardPageUpdate(void) {
                 if (port >= 2) {
                     port = 0;
                 }
-                D_002372A4 = port;
+                gMenuCardPort = port;
                 if (gFieldPad->pressed & 0x30000) {
                     MsgPlaySound(1);
                     SaveCardSwitchOut(oldPort);
@@ -502,9 +502,9 @@ void MenuCardPageUpdate(void) {
         gMenuState[0x32] = port;
         McUpdate(port, row);
         if (McGetOperation() == 6) {
-            D_0024680C = 0;
+            gMenuCardWaitFrames = 0;
         } else {
-            D_0024680C++;
+            gMenuCardWaitFrames++;
         }
         if (gMenuCardStep != 0) {
             if ((*(*((u32 **) 0x104010))) == 0) {

@@ -86,10 +86,10 @@ s32 MovieMain(s32 argument) {
                 (*(void  (**)(void *, s32))njInitTextureSlot)(gMovieTexMemList, 0x10);
                 njInitTextureBuffer(gMovieTexBuffer, 0x100800);
             }
-            (*(void  (**)(void *, void *, s32, s32, s32))njSetTextureInfoSlot)(gMovieTexInfo, gMovieBlankTexture, 0x101, 8, 8);
+            njSetTextureInfo(gMovieTexInfo, gMovieBlankTexture, 0x101, 8, 8);
             (*(void  (**)(void *, void *, s32, s32))njSetTextureNameSlot)(gMovieTexNames, gMovieTexInfo, 0, TEXATTR_MEMORY);
             (*(void  (**)(void *, char *, s32, s32))njSetTextureNameSlot)(gMovieTexNames + 0xC, STR_0010C830, 1, NJD_TEXATTR_GLOBALINDEX);
-            gMovieTexLoadResult = (*(s32  (**)(void *))njLoadTextureSlot)(gMovieTexList);
+            gMovieTexLoadResult = njLoadTexture(gMovieTexList);
             if (gMovieTexLoadResult == (-1)) {
                 memFree(gMovieTexBuffer);
                 syBtExit();
@@ -105,10 +105,10 @@ s32 MovieMain(s32 argument) {
                 (*(void  (**)(void *, s32))njInitTextureSlot)(gMovieTexMemList, 0x10);
                 njInitTextureBuffer(gMovieTexBuffer, 0x1000);
             }
-            (*(void  (**)(void *, void *, s32, s32, s32))njSetTextureInfoSlot)(gMovieTexInfo, gMovieBlankTexture, 0x101, 8, 8);
+            njSetTextureInfo(gMovieTexInfo, gMovieBlankTexture, 0x101, 8, 8);
             (*(void  (**)(void *, void *, s32, s32))njSetTextureNameSlot)(gMovieTexNames, gMovieTexInfo, 0, TEXATTR_MEMORY);
             (*(void  (**)(void *, void *, s32, s32))njSetTextureNameSlot)(gMovieTexNames + 0xC, gMovieTexInfo, 1, TEXATTR_MEMORY);
-            gMovieTexLoadResult = (*(s32  (**)(void *))njLoadTextureSlot)(gMovieTexList);
+            gMovieTexLoadResult = njLoadTexture(gMovieTexList);
             if (gMovieTexLoadResult == (-1)) {
                 memFree(gMovieTexBuffer);
                 syBtExit();
@@ -154,13 +154,13 @@ s32 MovieMain(s32 argument) {
     ((volatile s32 *) D_0010BC84)[2] = 0xF1F;
     ((volatile s32 *) D_0010BC84)[3] = 0xF0F;
     /* matching quirk: this slot read through an s32 */
-    ((void (*)(void)) (*((s32 *) movDestroySlot)))();
+    movDestroy();
     if (gMovieTable.movies[gMovieIndex].id == gStaffRollMovie) {
         memFree(gMovieTexBuffer);
-        (*(s32  (**)(void *))njReleaseTextureSlot)(gMovieTexList);
+        njReleaseTexture(gMovieTexList);
     } else {
         memFree(gMovieTexBuffer);
-        (*(s32  (**)(void *))njReleaseTextureSlot)(gMovieTexList);
+        njReleaseTexture(gMovieTexList);
     }
     if (gMovieKeepDisplay == 0) {
         MovieShutdownDisplay();

@@ -181,7 +181,7 @@ void FxTraceStart(Actor *unit, s32 weapon, TracePoint *points, s32 length, s32 s
     }
 }
 
-void FxTraceStopAll(s32 unit) {
+void FxTraceStop(s32 unit) {
     UnitTrace *trace = fxUnitTraces[unit];
 
     if (trace != NULL) {
@@ -503,7 +503,7 @@ void PointTrailSetColors(s32 index, u32 from, u32 to) {
 #define SAMPLES(trail) (*(TrailSample *volatile *)&(trail)->samples)
 
 /* Takes one more sample of each trail. */
-void FxTrailUpdate(void) {
+void PointTrailsUpdate(void) {
     PointTrail *trail;
     NJS_VECTOR *direction;
     f32 *from;
@@ -551,7 +551,7 @@ void FxTrailUpdate(void) {
 
 /* Draws the trails: a tube through each one's samples, thinning and fading with
  * age. */
-void FxTrailDraw(void) {
+void PointTrailsDraw(void) {
     NJS_VECTOR first;
     NJS_VECTOR ring;
     s32 yaw;
@@ -667,7 +667,7 @@ void FxTraceUpdate(void) {
             FxTraceUnitUpdate(*trace, unit);
         }
     }
-    FxTrailUpdate();
+    PointTrailsUpdate();
 }
 
 void FxTraceDraw(void) {
@@ -691,7 +691,7 @@ void FxTraceDraw(void) {
     njColorBlendingMode(0, 8);
     njColorBlendingMode(1, 10);
     njDrawPolygon3DExStart(1);
-    FxTrailDraw();
+    PointTrailsDraw();
     njDrawPolygon3DExEnd();
     njColorBlendingMode(0, 8);
     njColorBlendingMode(1, 6);

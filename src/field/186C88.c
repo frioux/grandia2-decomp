@@ -44,7 +44,7 @@ typedef struct {
 
 extern s32 gDebugItem; /* the item shown */
 extern ItemView gDebugItemView;
-extern s8 D_00246600;
+extern s8 gDebugItemViewOpen;
 extern u8 *gItemTable; /* the item file */
 extern NJS_TEXLIST gMenuTextTexList;
 
@@ -78,7 +78,7 @@ void DebugItemCountsInput(void) {
     }
     if (gFieldPad->held & PAD_Y) {
         if (gFieldPad->pressed & PAD_TRIGGER_L) {
-            D_00246600 = 0;
+            gDebugItemViewOpen = 0;
         }
     } else {
         if (gFieldPad->pressed & PAD_TRIGGER_R) {

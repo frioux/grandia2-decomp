@@ -33,8 +33,8 @@ extern SpriteFrame btlEnemyNameSprites[];
 extern SpriteFrame btlCaptionGaugeLabels[]; /* the last is the frame of a bar */
 extern SpriteFrame btlStatusIconSprites[];
 extern SpriteFrame menuTacticsSprites[];
-extern u8 D_0016A2D8[];     /* the digits of a panel's numbers */
-extern const f32 D_00168210[4][9]; /* the rim: x and y of its inner edge, then of its outer */
+extern u8 ipPanelHpDigits[];     /* the digits of a panel's numbers */
+extern const f32 ipAuraEdgeKeys[4][9]; /* the rim: x and y of its inner edge, then of its outer */
 
 extern void BtlHudDmgInit(void);
 extern s32 BtlAreaTargetMask(Actor *unit);
@@ -94,7 +94,7 @@ void BtlRadarDraw(void) {
     NJS_POINT2COL square;
     s32 i;
 
-    BtlSortListAlloc(&square, 4);
+    Point2ColAlloc(&square, 4);
     for (i = 0; i < 4; i++) {
         square.col[i].color = 0x40C0C0C0;
     }
@@ -103,7 +103,7 @@ void BtlRadarDraw(void) {
     SCREEN_POINT(square.p, 2, 574.5f, 65.5f);
     SCREEN_POINT(square.p, 3, 574.5f, 190.5f);
     BtlDrawTriangle2D(&square, 2, -2.8f, 0x62);
-    BtlSortListFree(&square);
+    Point2ColFree(&square);
     DbgBtlDrawUnitMap(512.0f, 128.0f, 1.0f / 16.0f);
 }
 
@@ -690,7 +690,7 @@ void IpStatusPanelsDraw(void) {
             }
             quad.x0 = panel->p.x + panel->shakeX + 140.0f;
             quad.y0 = (f32)(panel->p.y + panel->shakeY) + 0.0;
-            BtlDrawNumber(unit->sheet.hp, -4, &quad, D_0016A2D8, 0.4f);
+            BtlDrawNumber(unit->sheet.hp, -4, &quad, ipPanelHpDigits, 0.4f);
             njSetQuadTexture(6, 0xC0FFFFFF);
             u = (f32)((btlFrameCount << 2) & 0x1FF) * (1.0f / 256.0f);
 
@@ -900,7 +900,7 @@ void IpStatusPanelsDraw(void) {
 }
 
 /* a coordinate of the rim, between two of its nine corners */
-#define RIM(row) ((D_00168210[row][i] - D_00168210[row][i - 1]) * place + D_00168210[row][i - 1])
+#define RIM(row) ((ipAuraEdgeKeys[row][i] - ipAuraEdgeKeys[row][i - 1]) * place + ipAuraEdgeKeys[row][i - 1])
 
 /* Sets two corners on the rim of a panel: one on it, the other out from there
  * by `stretch`. */

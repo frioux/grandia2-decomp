@@ -370,10 +370,10 @@ extern unsigned char BtlChrStateSetHandlerSlot[];
 #define BtlChrStateSetHandler (*(s32 (**)(s32, s32))BtlChrStateSetHandlerSlot)
 extern unsigned char ActionPartyMoveBeginSlot[];
 #define ActionPartyMoveBegin (*(s32 (**)(s32))ActionPartyMoveBeginSlot)
-extern unsigned char BtlKeyListAlloc12Slot[];
-#define BtlKeyListAlloc12 (*(s32 (**)(s32, s32))BtlKeyListAlloc12Slot)
-extern unsigned char BtlKeyListFree12Slot[];
-#define BtlKeyListFree12 (*(s32 (**)(s32))BtlKeyListFree12Slot)
+extern unsigned char Point3ColTexAllocSlot[];
+#define Point3ColTexAlloc (*(s32 (**)(s32, s32))Point3ColTexAllocSlot)
+extern unsigned char Point3ColTexFreeSlot[];
+#define Point3ColTexFree (*(s32 (**)(s32))Point3ColTexFreeSlot)
 extern unsigned char BtlCircleSegIntersectSlot[];
 #define BtlCircleSegIntersect (*(s32 (**)(s32, s32, s32))BtlCircleSegIntersectSlot)
 extern unsigned char UtilFillWordsSlot[];
@@ -394,8 +394,8 @@ extern unsigned char AiPickTargetSlot[];
 #define AiPickTarget (*(s32 (**)(s32, s32, s32))AiPickTargetSlot)
 extern unsigned char BtlUnitTurnToTargetAtSlot[];
 #define BtlUnitTurnToTargetAt (*(s32 (**)(s32, s32, s32))BtlUnitTurnToTargetAtSlot)
-extern unsigned char BtlUnitsSetSpeedSlot[];
-#define BtlUnitsSetSpeed (*(s32 (**)(s32, s32, f32))BtlUnitsSetSpeedSlot)
+extern unsigned char BtlUnitsSetFadeSlot[];
+#define BtlUnitsSetFade (*(s32 (**)(s32, s32, f32))BtlUnitsSetFadeSlot)
 extern unsigned char BtlUnitCalcModelPointsSlot[];
 #define BtlUnitCalcModelPoints (*(s32 (**)(s32, s32, s32))BtlUnitCalcModelPointsSlot)
 extern unsigned char ModelSwapNodeSlot[];
@@ -406,8 +406,8 @@ extern unsigned char ShakeOffsetSlot[];
 #define ShakeOffset (*(s32 (**)(s32, f32, f32, f32))ShakeOffsetSlot)
 extern unsigned char FxTraceStartSlot[];
 #define FxTraceStart (*(s32 (**)(s32, s32, s32, s32, s32))FxTraceStartSlot)
-extern unsigned char FxTraceStopAllSlot[];
-#define FxTraceStopAll (*(s32 (**)(s32))FxTraceStopAllSlot)
+extern unsigned char FxTraceStopSlot[];
+#define FxTraceStop (*(s32 (**)(s32))FxTraceStopSlot)
 extern unsigned char FxTrailCreateSlot[];
 #define FxTrailCreate (*(s32 (**)(s32, s32, s32, s32, f32, f32))FxTrailCreateSlot)
 extern unsigned char PointTrailFreeSlot[];

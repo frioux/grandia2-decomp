@@ -12,8 +12,8 @@
 extern Actor btlEnemyUnits[];
 extern s32 btlStartAdvantage;
 extern s32 btlPhaseStep;
-extern u8 D_0016AB08[];
-extern u8 D_0016AB1C[];
+extern u8 btlStartPartyAdvantageText[];
+extern u8 btlStartEnemyAdvantageText[];
 extern s32 btlStartTimer;
 extern void MessageShow(u8 *, s32, s32);
 extern void TutorialStart(void);
@@ -70,9 +70,9 @@ void BtlStartUpdate(void) {
     case 1:
         if (++*timer == 2) {
             if (btlStartAdvantage == 1) {
-                MessageShow(D_0016AB08, 0x14, 0xB4);
+                MessageShow(btlStartPartyAdvantageText, 0x14, 0xB4);
             } else if (btlStartAdvantage == 2) {
-                MessageShow(D_0016AB1C, 0x14, 0xB4);
+                MessageShow(btlStartEnemyAdvantageText, 0x14, 0xB4);
             }
         }
         if (*timer >= 0x80) {
@@ -115,7 +115,7 @@ void BtlStartDraw(void) {
     s32 *time = &btlStartTimer;
 
     if (btlPhase == 1 && btlPhaseStep == 1) {
-        BtlSortListAlloc(&bar, 4);
+        Point2ColAlloc(&bar, 4);
         for (i = 0; i < 4; i++) {
             bar.col[i].color = 0xFF000000;
         }
@@ -133,7 +133,7 @@ void BtlStartDraw(void) {
         p[0].y = p[1].y = 480.0f;
         p[2].y = p[3].y = *time * 240.0f * (1.0f / 128.0f) + 240.0f;
         BtlDrawTriangle2D(&bar, 2, -1.27f, 0x62);
-        BtlSortListFree(&bar);
+        Point2ColFree(&bar);
     }
 }
 

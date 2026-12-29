@@ -13,7 +13,7 @@ typedef struct {
 extern void *btlPoolBlocks[];
 extern s32 btlPoolFirstFree;
 extern s32 D_0016C32C;
-extern char D_00166498[];
+extern char dbgBattleFreeTitleText[];
 
 void BattlePoolInit(void) {
     s32 i;
@@ -87,7 +87,7 @@ void BattleFree(void *data) {
         if (block != btlPoolBlocks[index]) {
             while (1) {
                 if (btlOptions.SAVE_DEBUG & SAVE_DEBUG_ALLOWED) {
-                    PRINT(0x10007, D_00166498);
+                    PRINT(0x10007, dbgBattleFreeTitleText);
                 }
                 njWaitVSync();
             }

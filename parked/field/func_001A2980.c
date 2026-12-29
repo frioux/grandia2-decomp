@@ -19,7 +19,7 @@ extern s32 gMenuMembers[];
 extern s32 gMenuMemberStates[];
 extern u8 *gMsgFaceData;
 extern Sheet msgFaceTexList;
-extern Texlist D_002398A0[];
+extern Texlist gMsgFaceTexNames[];
 
 void MenuBuildPartyOrder(void);
 void MenuFreeTextures(s32 arg0);
@@ -74,7 +74,7 @@ void MenuLoadFaceTextures(s32 kind) {
                 height = *((s16 *) p);
                 p += 2;
                 (*((void (**)(Texture *, void *, s32, s32, s32)) njSetTextureInfoSlot))(&textures[used], p, attr | 0x8000, width, height);
-                (*((void (**)(Texlist *, Texture *, s32, s32)) njSetTextureNameSlot))(&D_002398A0[used], &textures[used], 0x8B000000 + used, 0x40800000);
+                (*((void (**)(Texlist *, Texture *, s32, s32)) njSetTextureNameSlot))(&gMsgFaceTexNames[used], &textures[used], 0x8B000000 + used, 0x40800000);
                 p += size - 8;
                 if (kind == (-0x1)) {
                     p += 8;
@@ -88,7 +88,7 @@ void MenuLoadFaceTextures(s32 kind) {
                     p += 2;
                     (*((void (**)(Texture *, void *, s32, s32, s32)) njSetTextureInfoSlot))(&textures[used + 4], p, attr | 0x8000, width, height);
                     p += size - 8;
-                    (*((void (**)(Texlist *, Texture *, s32, s32)) njSetTextureNameSlot))(&D_002398A0[used + 4], &textures[used + 4], 0x8B000004 + used, 0x40800000);
+                    (*((void (**)(Texlist *, Texture *, s32, s32)) njSetTextureNameSlot))(&gMsgFaceTexNames[used + 4], &textures[used + 4], 0x8B000004 + used, 0x40800000);
                 }
                 row++;
                 used++;
@@ -134,12 +134,12 @@ void MenuLoadFaceTextures(s32 kind) {
             height = *((s16 *) p);
             p += 2;
             (*((void (**)(Texture *, void *, s32, s32, s32)) njSetTextureInfoSlot))(&textures[used], p, attr | 0x8000, width, height);
-            (*((void (**)(Texlist *, Texture *, s32, s32)) njSetTextureNameSlot))(&D_002398A0[used], &textures[used], 0x8B000000 + used, 0x40800000);
+            (*((void (**)(Texlist *, Texture *, s32, s32)) njSetTextureNameSlot))(&gMsgFaceTexNames[used], &textures[used], 0x8B000000 + used, 0x40800000);
             used++;
             p += size - 8;
         }
     }
-    msgFaceTexList.lists = D_002398A0;
+    msgFaceTexList.lists = gMsgFaceTexNames;
     msgFaceTexList.count = count;
     MenuLoadTexture(&msgFaceTexList);
 }

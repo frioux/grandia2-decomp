@@ -18,7 +18,7 @@ extern HudSprite btlHudHitDigitSprites[];
 extern HudSprite btlHudHitsSprite;
 extern HudSprite btlHudDamageDigitSprites[];
 extern HudSprite btlHudDamageLabelSprite;
-extern HudSprite D_001695D8[];
+extern HudSprite btlHudComboNameGlyphs[];
 extern HudSprite btlEnemyNameSprites[];
 extern s32 UtilSplitDigits(s32, s32 *);
 
@@ -123,7 +123,7 @@ void BtlHudComboPopupsDraw(HudCombo *popups) {
             if (popups->time < 0x10) {
                 x = (1.0f - njSin(popups->time << 10)) * popups->slide + 620.0f;
             }
-            BtlSpriteDraw(&sprite, &D_001695D8[popups->name], x - 24.0f, popups->y - 12.0f, 0.41666666f);
+            BtlSpriteDraw(&sprite, &btlHudComboNameGlyphs[popups->name], x - 24.0f, popups->y - 12.0f, 0.41666666f);
             njSetTexture(btlFxTexList);
         }
         njSetQuadTexture(0, 0xFFFFFFFF);

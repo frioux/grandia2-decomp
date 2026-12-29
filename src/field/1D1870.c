@@ -46,7 +46,7 @@ s32 AreaTriggerBoxFacing(f32 *at, EvtArea *area, f32 reach) {
     } else {
         turned = 0;
     }
-    ((s32 (*)(void))*(s32 *)njPushMatrixExSlot)();
+    njPushMatrixEx();
     x = area->pos[0];
     y = area->pos[1];
     z = area->pos[2];

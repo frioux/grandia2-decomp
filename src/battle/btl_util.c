@@ -6,51 +6,51 @@
 #include "btl_draw.h"
 #include "btl_util.h"
 
-void BtlSortListAlloc12(NJS_POINT3COL *list, s32 num) {
+void Point3ColAlloc(NJS_POINT3COL *list, s32 num) {
     list->p = (NJS_VECTOR *)memAlloc(num * sizeof(NJS_VECTOR));
     list->col = (NJS_COLOR *)memAlloc(num * sizeof(NJS_COLOR));
     list->tex = NULL;
     list->num = num;
 }
 
-void BtlSortListFree12(NJS_POINT3COL *list) {
+void Point3ColFree(NJS_POINT3COL *list) {
     memFree(list->p);
     memFree(list->col);
 }
 
-void BtlSortListAlloc(NJS_POINT2COL *list, s32 num) {
+void Point2ColAlloc(NJS_POINT2COL *list, s32 num) {
     list->p = (NJS_POINT2 *)memAlloc(num * sizeof(NJS_POINT2));
     list->col = (NJS_COLOR *)memAlloc(num * sizeof(NJS_COLOR));
     list->num = num;
     list->tex = NULL;
 }
 
-void BtlSortListFree(NJS_POINT2COL *list) {
+void Point2ColFree(NJS_POINT2COL *list) {
     memFree(list->p);
     memFree(list->col);
 }
 
-void BtlKeyListAlloc12(NJS_POINT3COL *list, s32 num) {
+void Point3ColTexAlloc(NJS_POINT3COL *list, s32 num) {
     list->p = (NJS_VECTOR *)memAlloc(num * sizeof(NJS_VECTOR));
     list->col = (NJS_COLOR *)memAlloc(num * sizeof(NJS_COLOR));
     list->tex = (NJS_COLOR *)memAlloc(num * sizeof(NJS_COLOR));
     list->num = num;
 }
 
-void BtlKeyListFree12(NJS_POINT3COL *list) {
+void Point3ColTexFree(NJS_POINT3COL *list) {
     memFree(list->p);
     memFree(list->col);
     memFree(list->tex);
 }
 
-void BtlKeyListAlloc8(NJS_POINT2COL *list, s32 num) {
+void Point2ColTexAlloc(NJS_POINT2COL *list, s32 num) {
     list->p = (NJS_POINT2 *)memAlloc(num * sizeof(NJS_POINT2));
     list->col = (NJS_COLOR *)memAlloc(num * sizeof(NJS_COLOR));
     list->tex = (NJS_COLOR *)memAlloc(num * sizeof(NJS_COLOR));
     list->num = num;
 }
 
-void BtlKeyListFree8(NJS_POINT2COL *list) {
+void Point2ColTexFree(NJS_POINT2COL *list) {
     memFree(list->p);
     memFree(list->col);
     memFree(list->tex);

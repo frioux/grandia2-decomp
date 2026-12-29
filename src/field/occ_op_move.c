@@ -74,11 +74,11 @@ f32 FldCalcYaw(f32 *, f32 *);
 extern s32 gFieldPlayFrames;
 void OccEnd(OccEntry *);
 s32 EvtFlagSetByType(s16, s16, s32);
-void FldMoveCmdGlobalAdd23(void);
+void FldMoveCmdGatherParty(void);
 s32 ScriptFlagTestBit(s32, s32, s32);
 void PartyGetMemberById(s32);
-void FldMoveCmdGlobalAdd11(s32, s32);
-void FldMoveCmdGlobalAdd12(s32, f32);
+void FldMoveCmdFadeColor(s32, s32);
+void FldMoveCmdFadeLevel(s32, f32);
 s32 SndAlloc(s32);
 void SndPlay(s32, s32);
 void FldInputLockSet(s32, s32);
@@ -147,7 +147,7 @@ void OccMapJumpForwardStart(OccEntry *o) {
     }
     e = PartyMemberGet(0);
     EvtFlagSetByType(1, 0xC5, 1);
-    FldMoveCmdGlobalAdd23();
+    FldMoveCmdGatherParty();
     s->snd1 = 0;
     s->snd2 = 0;
     if (o->flags & 0x400) {
@@ -178,12 +178,12 @@ void OccMapJumpForwardStart(OccEntry *o) {
     case 0:
         break;
     case 1:
-        FldMoveCmdGlobalAdd11(0, 0);
-        FldMoveCmdGlobalAdd12(time, 1.0f);
+        FldMoveCmdFadeColor(0, 0);
+        FldMoveCmdFadeLevel(time, 1.0f);
         break;
     case 2:
-        FldMoveCmdGlobalAdd11(0xFFFFFF, 0);
-        FldMoveCmdGlobalAdd12(time, 1.0f);
+        FldMoveCmdFadeColor(0xFFFFFF, 0);
+        FldMoveCmdFadeLevel(time, 1.0f);
         break;
     case 3:
         s->wait = 2;

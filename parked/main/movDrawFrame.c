@@ -23,7 +23,7 @@ extern f32 movDepth;
 extern s32 movVisible;
 extern s32 movHalfWidth;
 extern s32 movHalfHeight;
-extern s32 D_40A760;
+extern s32 movDrawPacket;
 extern s32 movDrawColor;
 
 void movDrawFrame(s32 arg0, s32 arg1, s32 arg2) {
@@ -113,10 +113,10 @@ void movDrawFrame(s32 arg0, s32 arg1, s32 arg2) {
         sp20 = ((s64) movTextureBase) << 0x20;
         sp10 = temp_v0;
         temp_a0 = temp_v0 >> 0x20;
-        *((s64 *) (((s8 *) (&D_40A760)) + 0)) = (s64) ((0x10000000 << 0x20) | 8);
-        *((s64 *) (((s8 *) (&D_40A760)) + 8)) = 0xE;
-        temp_s1 = (s32 *) (((u8 *) (&D_40A760)) + 0x10);
-        *((s64 *) (((s8 *) (&D_40A760)) + 0x10)) = (s64) (((temp_a0 << 0x10) | sp20) | (temp_a0 << 0x30));
+        *((s64 *) (((s8 *) (&movDrawPacket)) + 0)) = (s64) ((0x10000000 << 0x20) | 8);
+        *((s64 *) (((s8 *) (&movDrawPacket)) + 8)) = 0xE;
+        temp_s1 = (s32 *) (((u8 *) (&movDrawPacket)) + 0x10);
+        *((s64 *) (((s8 *) (&movDrawPacket)) + 0x10)) = (s64) (((temp_a0 << 0x10) | sp20) | (temp_a0 << 0x30));
         *((s64 *) (((s8 *) temp_s1) + 8)) = 0x50;
         temp_s1_2 = temp_s1 + 0x10;
         *((s64 *) (((s8 *) temp_s1_2) + 8)) = 0x52;
@@ -199,10 +199,10 @@ void movDrawFrame(s32 arg0, s32 arg1, s32 arg2) {
                     var_s3 = var_v0_3 * 0x10;
                     sp3C = var_v0_3 + 1;
                     do {
-                        *((s64 *) (((s8 *) (&D_40A760)) + (-0x58A0))) = (s64) ((0x10000000 << 0x20) | 2);
-                        *((s64 *) (((s8 *) (&D_40A760)) + 8)) = 0xE;
-                        temp_s1_8 = (&D_40A760) + 0x10;
-                        *((s64 *) (((s8 *) (&D_40A760)) + 0x10)) = (s64) ((var_s0 * 0x10) << 0x30);
+                        *((s64 *) (((s8 *) (&movDrawPacket)) + (-0x58A0))) = (s64) ((0x10000000 << 0x20) | 2);
+                        *((s64 *) (((s8 *) (&movDrawPacket)) + 8)) = 0xE;
+                        temp_s1_8 = (&movDrawPacket) + 0x10;
+                        *((s64 *) (((s8 *) (&movDrawPacket)) + 0x10)) = (s64) ((var_s0 * 0x10) << 0x30);
                         *((s64 *) (((s8 *) temp_s1_8) + 8)) = 0x51;
                         temp_s1_9 = temp_s1_8 + 0x10;
                         *((s64 *) (((s8 *) temp_s1_9) + 8)) = 0x53;
@@ -227,13 +227,13 @@ void movDrawFrame(s32 arg0, s32 arg1, s32 arg2) {
                     var_s3 = var_v0_3 * 0x10;
                     sp3C = var_v0_3 + 1;
                 }
-                *((s64 *) (((s8 *) (&D_40A760)) + (-0x58A0))) = (s64) ((0x10000000 << 0x20) | 2);
-                *((s64 *) (((s8 *) (&D_40A760)) + 8)) = 0xE;
+                *((s64 *) (((s8 *) (&movDrawPacket)) + (-0x58A0))) = (s64) ((0x10000000 << 0x20) | 2);
+                *((s64 *) (((s8 *) (&movDrawPacket)) + 8)) = 0xE;
                 *((s64 *) (((s8 *) temp_s1_11) + 8)) = 0x3F;
-                *((s64 *) (((s8 *) (&D_40A760)) + 0x10)) = 0;
+                *((s64 *) (((s8 *) (&movDrawPacket)) + 0x10)) = 0;
                 temp_s1_12 = temp_s1_11 + 0x10;
                 temp_s1_13 = temp_s1_12 + 0x10;
-                temp_s1_11 = (&D_40A760) + 0x10;
+                temp_s1_11 = (&movDrawPacket) + 0x10;
                 *((s64 *) (((s8 *) temp_s1_11) + 0x10)) = (s64) ((sp28 | (sp30 | ((sp10 >> 0x20) << 0xE))) | (0x8500 << 0x13));
                 *((s64 *) (((s8 *) temp_s1_12) + 0x10)) = (s64) ((0xC0AE4000 << 0x20) | 1);
                 *((s64 *) (((s8 *) temp_s1_12) + 8)) = 6;
@@ -343,12 +343,12 @@ void movDrawFrame(s32 arg0, s32 arg1, s32 arg2) {
             }
             while (var_a2 < sp4);
         }
-        *((s64 *) (((s8 *) (&D_40A760)) + (-0x58A0))) = (s64) ((0x10000000 << 0x20) | 0x8001);
-        *((s64 *) (((s8 *) (&D_40A760)) + 8)) = 0xE;
-        temp_s1_26 = (&D_40A760) + 0x10;
-        *((s64 *) (((s8 *) (&D_40A760)) + 0x10)) = 0;
+        *((s64 *) (((s8 *) (&movDrawPacket)) + (-0x58A0))) = (s64) ((0x10000000 << 0x20) | 0x8001);
+        *((s64 *) (((s8 *) (&movDrawPacket)) + 8)) = 0xE;
+        temp_s1_26 = (&movDrawPacket) + 0x10;
+        *((s64 *) (((s8 *) (&movDrawPacket)) + 0x10)) = 0;
         *((s64 *) (((s8 *) temp_s1_26) + 8)) = 0x7F;
-        vifDirectBegin(&D_40A760);
+        vifDirectBegin(&movDrawPacket);
         ;
         vifDirectEnd();
     }
