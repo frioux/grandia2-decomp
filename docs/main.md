@@ -33,3 +33,35 @@ The libm wrappers (`w_`, `wf_`) check the arguments, call the `__ieee754_`
 function (`e_`, `ef_`) and report errors through `matherr`; `sin`, `cos` and
 `tan` reduce the angle (`e_rem_pio2.c`, `k_rem_pio2.c`) and call the kernels
 (`k_`, `kf_`).
+
+## The game's engine
+
+0x250000 up to the libraries. Files named for a module are grouped; the rest
+are still named by their address.
+
+| Address | File | What it is |
+| --- | --- | --- |
+| 002500B8 | `crt_exit.c` | the exit stub between the start-up's assembly pieces |
+| 002500C8 | `sys_main.c` | start-up and the main loop |
+| 00250750 | `boot_card_check.c` | the memory card check at boot |
+| 00250C98 | `sys_system.c` | system set-up, soft reset |
+| 00251060 | `pad.c` | the game's controller layer, the VMS screen |
+| 00251608 | `sys_warning.c` | the "no memory card" and "disc is out" screen |
+| 00251AA0 | `boot_text.c` | text drawn before the game's fonts are up |
+| 00251E58 | `sys_file.c` | file calls that retry on a disc error |
+| 00251F68 | `afs.c` | archives (`include/afs.h`) |
+| 002526D0 | `mc_file.c`, `mc_save.c`, `mc_status.c` | memory card files, saves, watching the ports (`include/mc.h`) |
+| 00254CB8 | `gdfs.c` | the Dreamcast-style file system (`include/gdfs_work.h`) |
+| 00255878 | `movie_color.c` | movie colour adjustment |
+| 00256350 | `mov_api.c` | the movie player's method table (`include/movie_api.h`) |
+| 00256BB8 | `nj_*.c` | the Ninja library: cameras, chunk models and their lights, maths, drawing, start-up, loading, motions, matrices, textures, state, lights |
+| 0025E348 | `pd_peripheral.c` | the controllers (`include/pd_pad.h`) |
+
+Calls go down this list: `sys_main.c` runs the boot checks, then the main loop,
+which serves the file system (`gdfs.c`), reads the controllers
+(`pd_peripheral.c`) and draws through the Ninja calls. The `nj_*.c` calls set
+state and queue geometry for the renderer (the `th*` files that follow them).
+
+Files left alone beside the Ninja modules need a marker of their own
+(`#pragma cc` for `259678.c`, `25A9C0.c`, `25C5D0.c`; `#pragma oldas` for
+`25D840.c`; `/* G: 8 */` for `25B2F8.c`).

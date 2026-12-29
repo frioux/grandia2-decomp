@@ -6,6 +6,7 @@
 
 #include "common.h"
 #include "field_draw.h"
+#include "movie_api.h"
 
 /* one of the 128 movies the program knows */
 typedef struct {
@@ -27,36 +28,6 @@ typedef struct {
     s32 unk0;
     MovieEntry movies[128];
 } MovieTable;
-
-typedef struct MoviePlayerVtbl MoviePlayerVtbl;
-
-typedef struct {
-    MoviePlayerVtbl *vtbl;
-} MoviePlayer;
-
-struct MoviePlayerVtbl {
-    u8 pad0[0x14];
-    void (*destroy)(MoviePlayer *);
-    void (*start)(MoviePlayer *, s32 name);
-    void (*stop)(MoviePlayer *);
-    s32 (*getStatus)(MoviePlayer *);
-    void (*getTime)(MoviePlayer *, s32 *samples, s32 *rate);
-    void (*pause)(MoviePlayer *, s32);
-    void (*setVolume)(MoviePlayer *, s32);
-};
-
-/* what the player is created from */
-typedef struct {
-    s32 type;
-    s32 maxBitsPerSecond;
-    s32 width;
-    s32 height;
-    s32 frameBuffers;
-    void *work;
-    s32 workSize;
-    s32 unk1C;
-    s32 unk20;
-} MoviePlayerParams;
 
 /* a line of the staff roll, faded in and out over its stretch of the movie */
 typedef struct {
