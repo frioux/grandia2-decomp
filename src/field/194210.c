@@ -1,5 +1,6 @@
 #include "common.h"
 #include "field_msg.h"
+#include "field_text.h"
 
 extern u8 gMsgTextColor; /* text color */
 
@@ -11,14 +12,6 @@ void MsgChoiceColor(void) {
         gMsgTextColor = 0xF;
     }
 }
-
-/* What the font functions take. */
-typedef struct {
-    u8 *surface;
-    s32 layer;
-    s32 unk8[5];
-    u8 *text;
-} TextDraw;
 
 extern u8 gMsgBoxKind;    /* kind of the open box */
 extern u8 *gMsgCursor;   /* the byte being read */
@@ -32,8 +25,8 @@ extern u8 gTextTexList[];
 s32 MsgReadChar(u16 *c, u16 *next);
 void MsgBoxTextClear();
 void MsgPageCode(u8 code, u16 next);
-u8 *TextDrawBoxLine(TextDraw *draw);
-u8 *TextDrawPage(TextDraw *draw, s32 small);
+u8 *TextDrawBoxLine(TextRender *draw);
+u8 *TextDrawPage(TextRender *draw, s32 small);
 
 /*
  * Lays out page text from gMsgCursor until the step is over: one character
@@ -41,7 +34,7 @@ u8 *TextDrawPage(TextDraw *draw, s32 small);
  * event boxes. Codes below 0x20 go to MsgPageCode.
  */
 void MsgLayout(void) {
-    TextDraw draw;
+    TextRender draw;
     u16 c;
     u16 next;
     s32 layer;
@@ -71,8 +64,8 @@ void MsgLayout(void) {
             u8 color = gMsgTextColor;
 
             gTextFlags |= 1;
-            draw.surface = gTextTexList;
-            draw.layer = layer;
+            draw.texture = gTextTexList;
+            draw.page = layer;
             if (gMsgFastForward || (gWin.flags & 0x3000)) {
                 gMsgCursor -= length;
                 draw.text = gMsgCursor;
@@ -80,9 +73,9 @@ void MsgLayout(void) {
             } else if ((gWin.flags & WIN_CHOICE) || (gWin.flags & WIN_EVENT)) {
                 if (gWin.flags & WIN_EVENT) {
                     if (gMsgTextPage) {
-                        draw.layer = 2;
+                        draw.page = 2;
                     } else {
-                        draw.layer = 3;
+                        draw.page = 3;
                     }
                 }
                 gWin.flags &= ~WIN_PAGE_DONE;

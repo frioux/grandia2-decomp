@@ -1,5 +1,6 @@
 #include "common.h"
 #include "field_msg.h"
+#include "field_text.h"
 #include "slots.h"
 
 extern u8 *gMsgCursor; /* command or character being read */
@@ -24,14 +25,6 @@ s32 MsgReadChar(u16 *out) {
  * (docs/voice-hooks.md, "Page codes"). gMsgCursor is the byte after the code.
  */
 
-/* What the font functions take. */
-typedef struct {
-    u8 *surface;
-    s32 layer;
-    s32 unk8[5];
-    u16 *text;
-} DigitDraw;
-
 /* A transition of four values (code 0x0D). */
 typedef struct {
     s32 mode;
@@ -49,9 +42,9 @@ typedef struct {
 
 typedef struct {
     u8 pad0[7];
-    s8 unk7;
+    s8 state; /* 0: shown, -1: hidden */
     u8 pad8[10];
-} PortraitRecord;
+} TutorialArrow;
 
 extern u8 gMsgTextColor;    /* text color */
 extern u8 gMsgBoxKind;    /* kind of the open box */
@@ -66,7 +59,7 @@ extern u16 gMsgCharDelay;   /* text speed, frames a step */
 extern u16 gTextFlags;
 extern u8 gTextTexList[];
 extern MsgFade gMsgTransition;
-extern PortraitRecord gMenuTutorialArrows[];
+extern TutorialArrow gMenuTutorialArrows[];
 
 u8 *EvtScnrReadU16(u8 *p, u16 *value);
 u8 *EvtScnrReadU32(u8 *p, s32 *value);
@@ -88,7 +81,7 @@ u8 *MsgEventBoxBegin(u8 *p);
 void MsgPageEnd(void);
 void SndSetBankVolume(u8, u8, u8);
 void SndSetLoop(u8, u8);
-void TextDrawAtCursor(DigitDraw *draw);
+void TextDrawAtCursor(TextRender *draw);
 void TextFill(s32, s32, s32);
 s32 FldIntToDigits(s32 value, u8 *digits, s32 size);
 ActorAnim *OccFindById(s32 actor);
@@ -102,7 +95,7 @@ void MsgPageCode(u8 code, u16 next) {
     u16 value[8];
     s32 number[4];
     u8 digits[16];
-    DigitDraw draw;
+    TextRender draw;
     SdStatus status;
     u8 unused[0x120]; /* frame space nothing here touches */
     u16 digit[8];
@@ -216,15 +209,15 @@ void MsgPageCode(u8 code, u16 next) {
 
             number[0] = ScriptVarRead(2, 0x120);
             FldIntToDigits(number[0], digits, 7);
-            draw.surface = gTextTexList;
+            draw.texture = gTextTexList;
             for (i = 0; digits[i] != 0; i++) {
                 if (gBoxes[0].kind != 0xFF) {
-                    draw.layer = 0;
+                    draw.page = 0;
                     digit[0] = digits[i] + 0x30;
                     draw.text = digit;
                     TextDrawAtCursor(&draw);
                 } else if (gBoxes[1].kind != 0xFF) {
-                    draw.layer = 1;
+                    draw.page = 1;
                     digit[0] = digits[i] + 0x30;
                     draw.text = digit;
                     TextDrawAtCursor(&draw);
@@ -311,13 +304,13 @@ void MsgPageCode(u8 code, u16 next) {
         case 0x11:
             arg[1] = *p++;
             if (arg[1] < 8) {
-                (arg[1] + gMenuTutorialArrows)->unk7 = 0;
+                (arg[1] + gMenuTutorialArrows)->state = 0;
             }
             break;
         case 0x12:
             arg[1] = *p++;
             if (arg[1] < 8) {
-                (arg[1] + gMenuTutorialArrows)->unk7 = -1;
+                (arg[1] + gMenuTutorialArrows)->state = -1;
             }
             break;
         }
