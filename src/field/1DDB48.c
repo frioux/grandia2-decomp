@@ -1,4 +1,3 @@
-/* score 30. The offset of the list is added at another place. */
 #include "common.h"
 #include "slots.h"
 
@@ -30,17 +29,13 @@ s32 MapCollCellAt(VuVec4 *, f32);
 s32 MapPolyHitTest(VuVec4 *, VuVec4 *, f32, Entry *);
 f32 MapPolyHeightAt(VuVec4 *, Entry *);
 
-static inline void Take(EntryList *list) {
-    list->count = 0;
-    gMapPolyList = list;
-}
-
 #define ABS(x) __builtin_fabsf(x)
 
 /* Fits a move by v from pos to the floor under it. */
 s32 func_001DDB48(VuVec4 *pos, VuVec4 *v) {
     VuVec4 half, from, to, step;
     s32 i, n;
+    u8 *work;
     s32 unused[8]; /* the frame has room for it */
 
     sqrtf(v->x * v->x + v->y * v->y + v->z * v->z);
@@ -61,8 +56,10 @@ s32 func_001DDB48(VuVec4 *pos, VuVec4 *v) {
     to.w = 1.0f;
     VecCopyColl(&step, v);
     step.w = 0.0f;
-    gMapPolyList = (EntryList *)(gFieldWorkBuffer + 0x4000);
-    *(volatile s32 *)gMapPolyList = 0;
+    work = gFieldWorkBuffer;
+    work += 0x4000;
+    gMapPolyList = (EntryList *)work;
+    gMapPolyList->count = 0;
     MapCollCellAt(&half, 100.0f);
     mapPolyHitFlags = 0;
     if (D_00239E84 & 1) {

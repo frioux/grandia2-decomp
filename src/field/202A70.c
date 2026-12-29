@@ -1,4 +1,3 @@
-/* score 135. The new time goes through another register. */
 #include "common.h"
 #include "slots.h"
 
@@ -70,6 +69,8 @@ void func_00202A70(s32 kind, Obj *o, Src *src) {
     Set *set = o->set;
     LayerSrc *h = &src->layers[0];
     s32 wait;
+    s32 flag;
+    s32 time;
     s32 n;
     s32 i;
 
@@ -88,8 +89,14 @@ void func_00202A70(s32 kind, Obj *o, Src *src) {
     } else {
         wait = syRand() % h->range0;
     }
-    set->time = h->range1 != 0 ? wait + syRand() % h->range1 : wait;
-    if (set->flagId < 1000 && EvtScnrFlagGet(set->flagId + 0xF80, 1) != 0) {
+    if (h->range1 == 0) {
+        time = wait;
+    } else {
+        time = wait + syRand() % h->range1;
+    }
+    set->time = time;
+    flag = set->flagId;
+    if (flag < 1000 && EvtScnrFlagGet(flag + 0xF80, 1) != 0) {
         o->flags &= ~0x1000;
     }
     n = 0;

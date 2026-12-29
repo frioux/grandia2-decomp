@@ -87,17 +87,6 @@ void ChrTenantOpWalkToLeaderLocal(s32, Chr *, s32, s32);
 s32 ChrTurnToPlayer(Chr *);
 s32 func_001D6F60(s16, f32 *);
 
-static inline void forget(s32 *slot, Voices *v) {
-    s32 h = *slot;
-
-    if (h != -1 && v->voices[h].state != 3) {
-        *slot = -1;
-    }
-}
-
-/* score 80. The two checks of the sound slots hold the slot in v0 where the
- * disc has v1. */
-
 /* Moves the companion that follows the leader and plays its sounds. */
 void func_001DAAB8(Chr *c, s32 motion) {
     Vec4 d;
@@ -105,6 +94,7 @@ void func_001DAAB8(Chr *c, s32 motion) {
     Game *g = gSaveData;
     Leader *p;
     Voices *v;
+    Voice *voice;
     Model *m;
     f32 len;
     s32 k = c->no - 0xF0;
@@ -112,8 +102,18 @@ void func_001DAAB8(Chr *c, s32 motion) {
     s32 mood;
 
     v = SndGetManager();
-    forget(&D_00238D58[k], v);
-    forget(&D_00238D98[k], v);
+    if (D_00238D58[k] != -1) {
+        voice = &v->voices[D_00238D58[k]];
+        if (voice->state != 3) {
+            D_00238D58[k] = -1;
+        }
+    }
+    if (D_00238D98[k] != -1) {
+        voice = &v->voices[D_00238D98[k]];
+        if (voice->state != 3) {
+            D_00238D98[k] = -1;
+        }
+    }
     if ((c->state != 0 && (c->flags2 & 2)) || ChrTenantCheckLeaveArea(c, motion)) {
         c->step = 0;
         c->turn = -1;

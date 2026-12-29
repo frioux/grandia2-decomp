@@ -1,4 +1,3 @@
-/* score 30. The store of one depth is made earlier on the disc. */
 #include "common.h"
 #include "slots.h"
 
@@ -98,29 +97,33 @@ void func_001FC290(s32 mode) {
     } else {
         for (i = 0; i < 15; i++) {
             for (j = 0; j < 20; j++) {
+                f32 u0 = j * 0.05f;
+                f32 v0 = i * (1.0f / 15.0f);
+                f32 u1 = (j + 1) * 0.05f;
+                f32 v1 = (i + 1) * (1.0f / 15.0f);
                 q[0].x = (f32)(j * 32) + gFieldTransitionGrid->at[i][j].x;
                 q[0].y = (f32)(i * 32) + gFieldTransitionGrid->at[i][j].y;
-                q[0].u = j * 0.05f;
-                q[0].v = i * (1.0f / 15.0f);
                 q[0].z = 0.5f;
+                q[0].u = u0;
+                q[0].v = v0;
                 q[0].color = 0xFFFFFFFF;
                 q[1].x = (f32)(j * 32) + gFieldTransitionGrid->at[i][j].x;
                 q[1].y = (f32)(i * 32) + 32.0f + gFieldTransitionGrid->at[i][j].y;
-                q[1].u = j * 0.05f;
                 q[1].z = 0.5f;
-                q[1].v = (i + 1) * (1.0f / 15.0f);
+                q[1].u = u0;
+                q[1].v = v1;
                 q[1].color = 0xFFFFFFFF;
                 q[2].x = (f32)(j * 32) + 32.0f + gFieldTransitionGrid->at[i][j].x;
                 q[2].y = (f32)(i * 32) + gFieldTransitionGrid->at[i][j].y;
                 q[2].z = 0.5f;
-                q[2].u = (j + 1) * 0.05f;
-                q[2].v = i * (1.0f / 15.0f);
+                q[2].u = u1;
+                q[2].v = v0;
                 q[2].color = 0xFFFFFFFF;
                 q[3].x = (f32)(j * 32) + 32.0f + gFieldTransitionGrid->at[i][j].x;
                 q[3].y = (f32)(i * 32) + 32.0f + gFieldTransitionGrid->at[i][j].y;
-                q[3].u = (j + 1) * 0.05f;
                 q[3].z = 0.5f;
-                q[3].v = (i + 1) * (1.0f / 15.0f);
+                q[3].u = u1;
+                q[3].v = v1;
                 q[3].color = 0xFFFFFFFF;
             }
         }

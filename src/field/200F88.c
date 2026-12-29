@@ -1,12 +1,12 @@
-#pragma cc 991111-01
-/* score 70. */
-/* near: the 0.0f is loaded inside the loop on the disc, and gcc puts div.s in the
- * delay slot of the jalr (the original never puts a divide in a slot). */
 #include "common.h"
+#pragma cc 991111-01
 #include "slots.h"
 
 typedef struct {
-    u16 id;
+    union {
+        u16 id;
+        u8 bytes[2];        /* aliases the stores: they stay behind the read */
+    } head;
     u16 pad2;
     f32 x;
     f32 y;
@@ -42,12 +42,11 @@ void MapEntranceLoad(MapRecord20 *records, s32 count) {
 
     for (i = 0; i < count; i++) {
         MapRecord20 *from = &records[i];
-        f32 zero = 0.0f;
         Slot *to = MapEntranceGet(i);
         f32 angle;
 
+        to->id = from->head.id;
         to->x = from->x;
-        to->id = from->id;
         to->y = from->y;
         to->unk2 = from->flags & 1;
         to->z = from->z;
@@ -58,15 +57,14 @@ void MapEntranceLoad(MapRecord20 *records, s32 count) {
         angle = from->angle;
         to->unk18 = from->unk1C;
         angle -= floorf(angle / 360.0f) * 360.0f;
-        if (angle < zero) {
+        if (angle < 0.0f) {
             angle += 360.0f;
         }
         if (angle >= 180.0f) {
             angle = -(360.0f - angle);
         }
-        to->dirX = -sinf(angle * 3.14159265358979 / 180.0) * 10.0f;
-        to->dirY = zero;
-        zero = angle;
-        to->dirZ = -cosf(zero * 3.14159265358979 / 180.0) * 10.0f;
+        to->dirX = -sinf(angle * 3.141592 / 180.0) * 10.0f;
+        to->dirY = 0.0f;
+        to->dirZ = -cosf(angle * 3.141592 / 180.0) * 10.0f;
     }
 }

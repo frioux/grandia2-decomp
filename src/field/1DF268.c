@@ -1,4 +1,3 @@
-/* score 85. The cross product is loaded and multiplied in another order. */
 #include "common.h"
 
 typedef struct Plane {
@@ -19,12 +18,22 @@ s32 func_001DF268(f32 *v, Plane *t, f32 d) {
     f32 nz;
     f32 s;
     f32 dot;
-    x = v[0] - t->p[0];
-    y = v[1] - t->p[1];
-    z = v[2] - t->p[2];
-    ny = (t->a[2] * t->b[0]) - (t->a[0] * t->b[2]);
-    nz = (t->b[1] * t->a[0]) - (t->b[0] * t->a[1]);
-    nx = (t->a[1] * t->b[2]) - (t->a[2] * t->b[1]);
+    f32 ax, ay, az, bx, by, bz;
+    x = v[0];
+    y = v[1];
+    z = v[2];
+    x -= t->p[0];
+    y -= t->p[1];
+    z -= t->p[2];
+    ax = t->a[0];
+    ay = t->a[1];
+    az = t->a[2];
+    bx = t->b[0];
+    by = t->b[1];
+    bz = t->b[2];
+    nx = ay * bz - az * by;
+    ny = az * bx - ax * bz;
+    nz = ax * by - ay * bx;
     s = InvSqrt(((nx * nx) + (ny * ny)) + (nz * nz));
     nx *= s;
     ny *= s;

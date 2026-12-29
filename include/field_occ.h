@@ -451,7 +451,9 @@ typedef struct OccMove {
 typedef struct OccFrameAnim {
     s16 id;
     u16 delay;
-    u8 pad4[0xC];
+    s32 texture;            /* the texture swapped; its frames follow it */
+    s32 count;
+    s32 start;
     s32 loop;               /* the frame it goes back to */
     s32 end;
     s32 frame;
