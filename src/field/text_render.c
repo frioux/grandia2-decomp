@@ -1,3 +1,6 @@
+/*
+ * Rendering strings into a text box: Shift-JIS, fixed pitch and proportional.
+ */
 #include "common.h"
 #include "field_msg.h"
 #include "field_text.h"
@@ -69,7 +72,6 @@ void TextDrawSjisProportional(u8 *text, void *texture, s32 page, s32 width) {
 /* The three take the text and target of the request and at most `length`
  * columns, a two-byte character being two. Leading spaces are dropped; 0xD 7
  * is a line break. */
-
 /* Fixed pitch. */
 void TextRenderString(TextRender *render, s32 length) {
     u8 *p = render->text;
