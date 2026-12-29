@@ -2,15 +2,15 @@
  "binaries": [
   {
    "name": "SLUS_201.94",
-   "functions": 2352,
-   "matched_functions": 2330,
-   "code": 370992,
-   "matched_code": 344312,
+   "functions": 2351,
+   "matched_functions": 2331,
+   "code": 370988,
+   "matched_code": 344840,
    "game": {
     "functions": 1530,
-    "matched_functions": 1512,
+    "matched_functions": 1513,
     "code": 196224,
-    "matched_code": 171212
+    "matched_code": 171740
    },
    "libraries": {
     "libkernl, SIF and fileio": {
@@ -50,9 +50,9 @@
      "matched_code": 11572
     },
     "libgcc int64": {
-     "functions": 9,
+     "functions": 8,
      "matched_functions": 8,
-     "code": 6876,
+     "code": 6872,
      "matched_code": 6872
     },
     "libgcc soft double": {
@@ -107,10 +107,10 @@
   },
   {
    "name": "FIELD.BIN",
-   "functions": 3459,
-   "matched_functions": 3444,
-   "code": 772696,
-   "matched_code": 751392,
+   "functions": 3458,
+   "matched_functions": 3445,
+   "code": 772692,
+   "matched_code": 751444,
    "game": {
     "functions": 3423,
     "matched_functions": 3410,
@@ -131,19 +131,19 @@
      "matched_code": 292
     },
     "crt0": {
-     "functions": 2,
-     "matched_functions": 0,
-     "code": 56,
-     "matched_code": 0
+     "functions": 1,
+     "matched_functions": 1,
+     "code": 52,
+     "matched_code": 52
     }
    }
   },
   {
    "name": "BATTLE.BIN",
-   "functions": 672,
-   "matched_functions": 670,
-   "code": 364152,
-   "matched_code": 364096,
+   "functions": 671,
+   "matched_functions": 671,
+   "code": 364148,
+   "matched_code": 364148,
    "game": {
     "functions": 635,
     "matched_functions": 635,
@@ -164,19 +164,19 @@
      "matched_code": 6392
     },
     "crt0": {
-     "functions": 2,
-     "matched_functions": 0,
-     "code": 56,
-     "matched_code": 0
+     "functions": 1,
+     "matched_functions": 1,
+     "code": 52,
+     "matched_code": 52
     }
    }
   },
   {
    "name": "GR2TITLE.BIN",
    "functions": 288,
-   "matched_functions": 287,
+   "matched_functions": 288,
    "code": 63432,
-   "matched_code": 63380,
+   "matched_code": 63432,
    "game": {
     "functions": 250,
     "matched_functions": 250,
@@ -198,18 +198,18 @@
     },
     "crt0": {
      "functions": 1,
-     "matched_functions": 0,
+     "matched_functions": 1,
      "code": 52,
-     "matched_code": 0
+     "matched_code": 52
     }
    }
   },
   {
    "name": "GR2MOVIE.BIN",
    "functions": 47,
-   "matched_functions": 46,
+   "matched_functions": 47,
    "code": 12760,
-   "matched_code": 12708,
+   "matched_code": 12760,
    "game": {
     "functions": 11,
     "matched_functions": 11,
@@ -231,18 +231,18 @@
     },
     "crt0": {
      "functions": 1,
-     "matched_functions": 0,
+     "matched_functions": 1,
      "code": 52,
-     "matched_code": 0
+     "matched_code": 52
     }
    }
   },
   {
    "name": "ENDING.BIN",
    "functions": 182,
-   "matched_functions": 181,
+   "matched_functions": 182,
    "code": 30832,
-   "matched_code": 30780,
+   "matched_code": 30832,
    "game": {
     "functions": 144,
     "matched_functions": 144,
@@ -264,18 +264,18 @@
     },
     "crt0": {
      "functions": 1,
-     "matched_functions": 0,
+     "matched_functions": 1,
      "code": 52,
-     "matched_code": 0
+     "matched_code": 52
     }
    }
   },
   {
    "name": "COPYLOGO.BIN",
    "functions": 12,
-   "matched_functions": 11,
+   "matched_functions": 12,
    "code": 2136,
-   "matched_code": 2084,
+   "matched_code": 2136,
    "game": {
     "functions": 8,
     "matched_functions": 8,
@@ -291,9 +291,9 @@
     },
     "crt0": {
      "functions": 1,
-     "matched_functions": 0,
+     "matched_functions": 1,
      "code": 52,
-     "matched_code": 0
+     "matched_code": 52
     }
    }
   }
