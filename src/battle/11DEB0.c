@@ -23,7 +23,7 @@ typedef struct {
 
 extern Unit0011DEB0 btlUnits[];
 extern s32 btlActingUnit;
-extern s32 btlAreaKind;
+extern s32 btlAreaTargetKind;
 extern u32 btlUnitMask;
 extern void BtlHitResolve(Move0011DEB0 *, Unit0011DEB0 *, s32);
 extern void BtlUnitSetReactionHandler(Unit0011DEB0 *, s32);
@@ -37,9 +37,9 @@ void BtlUnitHitAreaTargets(Move0011DEB0 *move, s32 value) {
     s32 target;
 
     if (btlActingUnit == 12) {
-        btlAreaKind = 0;
+        btlAreaTargetKind = 0;
     }
-    switch (btlAreaKind) {
+    switch (btlAreaTargetKind) {
     case 3:
     case 6:
     case 15:

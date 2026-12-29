@@ -1,8 +1,7 @@
-/* Parked: score 355. The order of the stores that reset the menu's state. */
 #include "common.h"
 #include "slots.h"
 
-typedef struct  {
+typedef struct {
     u32 unk0[2];
     u32 held;
     u32 unkC;
@@ -15,7 +14,7 @@ extern u8 btlOptions[];
 extern s32 btlDebugItem;
 extern s32 btlDebugCursor;
 extern s32 btlDebugUnit;
-extern f32 btlDebugColumn[];
+extern s32 btlDebugColumn[];
 extern char D_001663C0[];
 extern char D_001663D0[];
 extern char D_001663D8[];
@@ -33,8 +32,16 @@ extern void DebugEtcMenu(void);
 extern void DbgBtlSwitchMenu(void);
 extern void DbgBtlCameraPage(void);
 
+#define PRINT ((s32 (*)(s32, const char *, ...))*(s32 *)njPrintSlot)
+
+/* Puts the menus' selections back to their first entries. */
+static inline void DbgBtlMenuReset(void) {
+    btlDebugItem = btlDebugCursor = btlDebugUnit = btlDebugColumn[0] = btlDebugColumn[1] = btlDebugColumn[2] =
+        btlDebugColumn[3] = 0;
+}
+
 void DbgBtlMenuUpdate(void) {
-    s32 heap[2];
+    s32 total, free;
     s32 mode;
     s32 shift;
     if (((btlOptions[0x53D] & 0x40) && ((btlPads[1].held & 0x202) == 0x202)) && (btlPads[1].pressed & 8)) {
@@ -46,13 +53,7 @@ void DbgBtlMenuUpdate(void) {
     if (!(btlFlags & 0xFFFF)) {
         if (btlPads[1].pressed & 0x400) {
             btlFlags |= 0x1000;
-            btlDebugColumn[3] = 0;
-            btlDebugCursor = 0;
-            btlDebugColumn[0] = 0;
-            btlDebugColumn[2] = 0;
-            btlDebugColumn[1] = 0;
-            btlDebugUnit = 0;
-            btlDebugItem = 0;
+            DbgBtlMenuReset();
         }
         return;
     }
@@ -64,18 +65,11 @@ void DbgBtlMenuUpdate(void) {
                     mode >>= 4;
                 }
                 mode &= 0xFFFFFFF0;
-                btlDebugColumn[3] = 0;
-                btlDebugColumn[2] = 0;
-                btlDebugColumn[1] = 0;
-                btlDebugColumn[0] = 0;
-                btlDebugUnit = 0;
                 btlFlags = mode << shift;
-                btlDebugCursor = 0;
-                btlDebugItem = 0;
+                DbgBtlMenuReset();
             }
         }
-    } else
-        if (btlPads[1].pressed & 0x400) {
+    } else if (btlPads[1].pressed & 0x400) {
         btlFlags ^= 0x10000;
     }
     if (btlFlags & 0x10000) {
@@ -84,42 +78,34 @@ void DbgBtlMenuUpdate(void) {
     }
     if ((btlFlags & 0xFFFF) == 0x1000) {
         if (btlPads[1].pressed & 0x10) {
-            if ((--btlDebugCursor) < 0) {
+            if (--btlDebugCursor < 0) {
                 btlDebugCursor = 3;
             }
-        } else
-            if (btlPads[1].pressed & 0x20) {
-            if ((++btlDebugCursor) >= 4) {
+        } else if (btlPads[1].pressed & 0x20) {
+            if (++btlDebugCursor >= 4) {
                 btlDebugCursor = 0;
             }
         }
         if (btlPads[1].pressed & 4) {
             btlFlags += (btlDebugCursor + 1) << 8;
-            btlDebugColumn[3] = 0;
-            btlDebugColumn[0] = 0;
-            btlDebugColumn[2] = 0;
-            btlDebugCursor = 0;
-            btlDebugItem = 0;
-            btlDebugUnit = 0;
-            btlDebugColumn[1] = 0;
+            DbgBtlMenuReset();
         }
-        ((s32 (*)(s32, const char *, ...)) (*((s32 *) 0x100810)))(0x10007, D_001663C0);
+        PRINT(0x10007, D_001663C0);
         DbgBtlPrintCursor(1, btlDebugCursor + 9);
-        ((s32 (*)(s32, const char *, ...)) (*((s32 *) 0x100810)))(0x30009, D_001663D0);
-        ((s32 (*)(s32, const char *, ...)) (*((s32 *) 0x100810)))(0x3000A, D_001663D8);
-        ((s32 (*)(s32, const char *, ...)) (*((s32 *) 0x100810)))(0x3000B, D_001663E8);
-        ((s32 (*)(s32, const char *, ...)) (*((s32 *) 0x100810)))(0x3000C, D_001663F8);
-        ((s32 (*)(s32, const char *, ...)) (*((s32 *) 0x100810)))(0x100007, D_00166408);
-        ((void (*)(s32, const char *, ...)) (*((s32 *) 0x100810)))(0x100008, D_00166420);
-        syMallocStat(&heap[0], &heap[1]);
-        ((s32 (*)(s32, const char *, ...)) (*((s32 *) 0x100810)))(0x16000A, D_00166438, heap[0]);
-        ((s32 (*)(s32, const char *, ...)) (*((s32 *) 0x100810)))(0x16000B, D_00166448, heap[1]);
-        ((s32 (*)(s32, const char *, ...)) (*((s32 *) 0x100810)))(0x16000C, D_00166458, njCalcTexture(0));
-        asm("");
-        ((s32 (*)(s32, const char *, ...)) (*((s32 *) 0x100810)))(0x16000D, D_00166448, njCalcTexture(1));
+        PRINT(0x30009, D_001663D0);
+        PRINT(0x3000A, D_001663D8);
+        PRINT(0x3000B, D_001663E8);
+        PRINT(0x3000C, D_001663F8);
+        PRINT(0x100007, D_00166408);
+        ((void (*)(s32, const char *, ...))*(s32 *)njPrintSlot)(0x100008, D_00166420);
+        syMallocStat(&total, &free);
+        PRINT(0x16000A, D_00166438, total);
+        PRINT(0x16000B, D_00166448, free);
+        PRINT(0x16000C, D_00166458, njCalcTexture(0));
+        PRINT(0x16000D, D_00166448, njCalcTexture(1));
         return;
     }
-    switch (((s32) btlFlags) & 0xFF00) {
+    switch ((s32) btlFlags & 0xFF00) {
         case 0x1100:
             DbgBtlEnvMenu();
             break;

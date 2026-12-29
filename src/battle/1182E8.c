@@ -1,4 +1,3 @@
-/* Parked: score 10. The root is loaded into a2 on the disc, into a1 here. */
 #include "common.h"
 #include "slots.h"
 
@@ -65,6 +64,7 @@ void UnitPartsUpdate(Unit001182E8 *unit) {
         end += 4;
         *trail++ = unit->y;
         *trail++ = unit->z;
+        unit->root->child = unit->root->child; /* matching quirk */
         *trail = 0.0f;
         end = ModelTreeCalcSpheres(unit->root->child, end);
         end[3] = -1.0f;

@@ -8485,3 +8485,4 @@ battle D_00168E60 btlListMoreGlyph drawn when rows follow the last shown one (Bt
 battle D_00168E80 btlMoveLevelGlyph drawn once per level of the chosen move (its flags & 0xF) in BtlUnitInfoDraw
 battle D_00168A58 btlWheelLabelGlyph indexed by the wheel's selected command; its size also places the label's triangle (func_0013B598)
 battle func_0013B598 CommandWheelDraw draws the target's marks and, for kind 0x10, the wheel's eight icons and the selected one's label
+battle btlAreaKind btlAreaTargetKind the kind of area the move being aimed covers, stored by BtlAreaTargetMask and switched on by BtlUnitHitAreaTargets

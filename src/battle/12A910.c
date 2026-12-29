@@ -1,5 +1,3 @@
-/* Parked: score 130. At the end of the loop over the chunks the disc loads the next header into one register and
-   copies it to the other. */
 #include "common.h"
 #include "slots.h"
 
@@ -11,7 +9,7 @@ typedef struct {
 } Chunk0012A910;
 typedef struct {
     s32 unk0;
-    u32 **model;
+    s32 **model;
     f32 x;
     f32 y;
     f32 z;
@@ -24,9 +22,8 @@ typedef struct {
 
 void EnvStageZoneInit(Object0012A910 *object, Light0012A910 *light) {
     f32 direction[4];
-    u8 *chunk;
+    s32 *chunk;
     u8 *point;
-    s32 header;
     s32 facing;
     s32 delta;
     s32 low;
@@ -41,22 +38,24 @@ void EnvStageZoneInit(Object0012A910 *object, Light0012A910 *light) {
     }
     low = 0x10000;
     top = 0.0f;
-    chunk = (u8 *)(*object->model);
+    chunk = *object->model;
     high = 0;
     if (chunk != 0) {
-        for (header = *(u32 *)chunk; (u16)header != 0xFF; header = *(u32 *)chunk) {
-            switch (header & 0xFFFF) {
+        for (;;) {
+            if ((*chunk & 0xFFFF) == 0xFF) {
+                break;
+            }
+            switch (*chunk & 0xFFFF) {
             case 0x29: case 0x2A: n = ((Chunk0012A910 *)chunk)->count;
-                point = chunk + 8;
+                point = (u8 *)(chunk + 2);
                 for (; n > 0; n--) {
                     delta = (s32)((((f32 (*)(f32, f32))*(s32 *)atan2fSlot)(((f32 *)point)[0] + object->x, ((f32 *)point)[2] + object->z) * 65536.0) / 6.283184);
                     if (((f32 *)point)[1] > top) {
                         top = ((f32 *)point)[1];
                     }
-                    header = *(u32 *)chunk;
                     delta = (delta - facing) & 0xFFFF;
                     point += 0x18;
-                    if ((header & 0xFFFF) == 0x2A) {
+                    if ((*chunk & 0xFFFF) == 0x2A) {
                         point += 4;
                     }
                     if (delta > 0x8000) {
@@ -69,7 +68,7 @@ void EnvStageZoneInit(Object0012A910 *object, Light0012A910 *light) {
                 }
                 break;
             }
-            chunk += (((s32)header >> 16) << 2) + 4;
+            chunk += (*chunk >> 16) + 1;
         }
     }
     light->spread = ((high - low) & 0xFFFF) + 0x2000;

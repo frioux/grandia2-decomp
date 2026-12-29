@@ -1,4 +1,3 @@
-/* Parked: score 140. The order in which the two fade products are built. */
 #include "common.h"
 #include "slots.h"
 
@@ -33,12 +32,11 @@ typedef struct {
 extern Mark0012D358 fxCastAuras[];
 extern Frame0012D358 D_00165D50;
 extern s32 btlFxTexList;
-extern u32 __fixunssfsi(f32);
 extern f32 *UnitPartPosition(s32, s32);
 extern void BtlSpriteDraw3d(Sprite0012D358 *, Frame0012D358 *, f32, f32, f32, f32);
 
 #define BLEND(a, b) njColorBlendingMode(a, b)
-#define COLOUR(a) njSetQuadTexture(0x11, (__fixunssfsi(a) & 0xFF000000) | 0xFFFFFF)
+#define COLOUR(a) njSetQuadTexture(0x11, ((u32)(a) & 0xFF000000) | 0xFFFFFF)
 
 void FxCastAuraDraw(Unit0012D358 *unit) {
     Mark0012D358 *mark = &fxCastAuras[unit->id];
@@ -64,7 +62,7 @@ void FxCastAuraDraw(Unit0012D358 *unit) {
     if (t < 0.4f) {
         COLOUR(((t - 0.2f) * 5.0f) * (unit->alpha * 4278190080.0f));
     } else if (t > 0.8f) {
-        COLOUR(unit->alpha * 4278190080.0f * ((1.0f - t) * 5.0f));
+        COLOUR((unit->alpha * 4278190080.0f) * ((1.0f - t) * 5.0f));
     } else {
         COLOUR(unit->alpha * 4278190080.0f);
     }
