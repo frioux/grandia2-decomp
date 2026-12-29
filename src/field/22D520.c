@@ -12,7 +12,7 @@ typedef struct {
 } S249810;
 
 extern S23B398 gMiniGameQuads[];
-extern S249810 D_249810;
+extern S249810 gMiniGameWins;
 extern s16 gMiniGameLevel;
 extern void MiniGameQuadDraw(S23B398 *);
 
@@ -23,22 +23,22 @@ void MiniGameDrawMarks(void) {
         MiniGameQuadDraw(&gMiniGameQuads[i]);
     }
     if (gMiniGameLevel != 0) {
-        if (D_249810.first > 0) {
+        if (gMiniGameWins.first > 0) {
             gMiniGameQuads[9].x = 177.0f;
             gMiniGameQuads[9].y = 340.0f;
             MiniGameQuadDraw(&gMiniGameQuads[9]);
         }
-        if (D_249810.first >= 2) {
+        if (gMiniGameWins.first >= 2) {
             gMiniGameQuads[9].x = 209.0f;
             MiniGameQuadDraw(&gMiniGameQuads[9]);
         }
     }
-    if (D_249810.second > 0) {
+    if (gMiniGameWins.second > 0) {
         gMiniGameQuads[9].x = 177.0f;
         gMiniGameQuads[9].y = 40.0f;
         MiniGameQuadDraw(&gMiniGameQuads[9]);
     }
-    if (D_249810.second >= 2) {
+    if (gMiniGameWins.second >= 2) {
         gMiniGameQuads[9].x = 209.0f;
         MiniGameQuadDraw(&gMiniGameQuads[9]);
     }

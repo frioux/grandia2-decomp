@@ -193,7 +193,7 @@ void MenuDrawArrowScaled(s32 n, f32 x, f32 y, f32 scale) {
 }
 
 /* draws icon n of the port row, the higher numbers a little behind */
-void func_00182AB8(s32 n, f32 x, f32 y) {
+void MenuDrawPortIcon(s32 n, f32 x, f32 y) {
     NJS_SPRITE sprite;
 
     sprite.ang = 0;

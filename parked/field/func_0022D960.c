@@ -23,7 +23,7 @@ extern S249860 *gMiniGamePlayer;
 extern S249860 *gMiniGameRival;
 extern S249868 *D_00249868;
 extern S24986C *D_0024986C;
-extern f32 D_00249814;
+extern f32 gMiniGameArm;
 extern f32 D_00249818;
 extern s16 gFieldBarSlideFrame;
 extern s16 D_00249828;
@@ -42,7 +42,7 @@ extern void ChrObjSetMotionFrameMiniGame(void *, f32);
 extern s32 SndAlloc(s32);
 
 void func_0022D960(void) {
-    D_00249814 = 0.0f;
+    gMiniGameArm = 0.0f;
     D_00249818 = 6.0f;
     gMiniGamePlayer->unk0 = 65535.0f;
     gMiniGamePlayer->unk14 = 0.0f;
@@ -60,11 +60,11 @@ void func_0022D960(void) {
     D_0024981E = 0;
     D_00249820 = 0;
     D_00249822 = 0;
-    ChrObjSetMotionFrameMiniGame(D_00249868->obj, D_00249814);
+    ChrObjSetMotionFrameMiniGame(D_00249868->obj, gMiniGameArm);
     gMiniGameRival->unk0 = 65535.0f;
-    gMiniGameRival->unk14 = D_00249814;
-    gMiniGameRival->unk4 = D_00249814;
+    gMiniGameRival->unk14 = gMiniGameArm;
+    gMiniGameRival->unk4 = gMiniGameArm;
     gMiniGameRival->unk10 = 0;
-    ChrObjSetMotionFrameMiniGame(D_0024986C->obj, D_00249814);
+    ChrObjSetMotionFrameMiniGame(D_0024986C->obj, gMiniGameArm);
     D_0023B390 = SndAlloc(0x6C2);
 }

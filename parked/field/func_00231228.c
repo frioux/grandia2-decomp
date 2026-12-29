@@ -54,7 +54,7 @@ extern void ChrObjSetMotionNumberMiniGameDraw(S231228Model *, s32);
 extern void ChrObjSetMotionFrameMiniGameDraw(S231228Model *, f32);
 extern S231228Effect *FldObjFindById(s32);
 extern S231228Effect *ChrModelFindPart(S231228Effect *, s32);
-extern void func_00230A30(void);
+extern void LaneGameTargetsUpdate(void);
 extern void RandScaleMiniGameDraw(f32);
 
 void func_00231228(void) {
@@ -106,7 +106,7 @@ void func_00231228(void) {
         D_002498B8[i].unkC = 0;
         D_002498B8[i].unk10 = 0;
     }
-    func_00230A30();
+    LaneGameTargetsUpdate();
     effect = FldObjFindById(2);
     D_00249914 = effect;
     do {

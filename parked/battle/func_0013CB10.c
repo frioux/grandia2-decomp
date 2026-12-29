@@ -58,7 +58,7 @@ extern double D_00168DF0;
 #define ALL_COLORS(c) \
     v[1].color = v[2].color = v[3].color = v[4].color = v[5].color = v[6].color = v[7].color = v[8].color = v[9].color = v[0].color = (c)
 
-void func_0013CB10(void) {
+void TargetLaneDraw(void) {
     Vertex v[10];
     Vertex quad[4];
     Ring *ring;

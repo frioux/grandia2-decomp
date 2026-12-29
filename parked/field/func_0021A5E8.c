@@ -28,7 +28,7 @@ extern void (*gFldDrawModelFuncPtr)(S21A5E8 *);
 extern void (*gFieldModelDrawFuncs[])(S21A5E8 *);
 extern void ModelDrawModeBegin(S21A5E8 *, s32);
 extern void ModelDrawModeEnd(S21A5E8 *, s32);
-extern s32 func_00219428(f32 *, f32);
+extern s32 FldPointLightCollect(f32 *, f32);
 extern void FldPointLightApplyToModel(s32, s32);
 
 unsigned int ModelDrawChunks(S21A5E8 *obj) {
@@ -73,7 +73,7 @@ unsigned int ModelDrawChunks(S21A5E8 *obj) {
     while (0);
     if (D_0023AFE8 != 0) {
         if (D_0023AF18 != 0) {
-            D_0023AF14 = func_00219428(obj->at, obj->extra);
+            D_0023AF14 = FldPointLightCollect(obj->at, obj->extra);
             FldPointLightApplyToModel(gModelLightKind, D_0023AF18);
             D_0023AF17 = 1;
         } else

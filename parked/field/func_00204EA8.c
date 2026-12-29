@@ -18,7 +18,7 @@ extern s32 gMemberSkillTable;
 extern s32 gSaveGameName;
 extern u16 gFieldMap;
 
-void func_00204EA8(u8 *arg0) {
+void SaveGameBuild(u8 *arg0) {
     s32 sp40;
     u8 *sp44;
     s32 sp48;

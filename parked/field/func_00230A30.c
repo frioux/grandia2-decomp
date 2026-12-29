@@ -35,7 +35,7 @@ extern void LightSetPositionMiniGameDraw(void *, f32 *);
 extern void LightOnMiniGameDraw(void *);
 extern void LightOffMiniGameDraw(void *);
 
-void func_00230A30(void) {
+void LaneGameTargetsUpdate(void) {
     S23B970 *range;
     S2498B8 *slot;
     s32 i;

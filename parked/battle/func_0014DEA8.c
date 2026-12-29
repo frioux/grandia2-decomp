@@ -41,7 +41,7 @@ extern u8 *btlMenuTextures;
 extern s32 btlFrameCount;
 extern void TutorialSpotlightDraw(s32 *);
 extern void TutorialArrowDraw(s32 *);
-extern void func_0013D898(Box *);
+extern void WindowDraw(Box *);
 
 inline float inline_fn(Box *arg0, Tutorial *arg1) {
     return arg0->x + arg1->column;
@@ -73,7 +73,7 @@ void TutorialDraw(void) {
     }
     (&tutorial->box)->x = tutorial->x + (((640.0f - (&tutorial->box)->width) * 0.5f) - 60.0f);
     (&tutorial->box)->y = tutorial->y;
-    func_0013D898(box);
+    WindowDraw(box);
     if (tutorial->state == 2) {
         return;
     }

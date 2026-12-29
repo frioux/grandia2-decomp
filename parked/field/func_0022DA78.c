@@ -41,7 +41,7 @@ extern f32 D_002497E8[6];
 extern s32 D_00249800;
 extern s32 D_00249804;
 extern s16 D_00249808;
-extern s16 D_00249810[2];
+extern s16 gMiniGameWins[2];
 extern S22DA78Entry D_00249830[2];
 extern S22DA78Entry *gMiniGamePlayer;
 extern S22DA78Entry *gMiniGameRival;
@@ -75,7 +75,7 @@ void func_0022DA78(void) {
     first = &D_00249830[0];
     second = &D_00249830[1];
     first->value = D_0023B7D8[gMiniGameLevel];
-    D_00249810[0] = 0;
+    gMiniGameWins[0] = 0;
     D_002497E0 = -1;
     second->value = D_0023B818[gMiniGameLevel];
     gMiniGameRivalPhase = 2;
@@ -83,7 +83,7 @@ void func_0022DA78(void) {
     gMiniGamePlayer = first;
     gMiniGameRival = second;
     D_00249808 = 0;
-    ((s16 *)&D_00249810)[1] = 0;
+    ((s16 *)&gMiniGameWins)[1] = 0;
     func_002002A0(1);
     zero = 0.0f;
     actor = PartyGetMemberById(1);

@@ -63,7 +63,7 @@ extern s8 D_00165231[];
 extern Menu *btlUnitInfo;
 extern s32 btlSelectMenuMemory;
 
-void func_0013E598(void) {
+void ListWindowCount(void) {
     Menu *m;
     Item *item;
     Spell *spell;

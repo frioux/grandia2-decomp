@@ -22,7 +22,7 @@ extern void FieldHeapFree();
 extern void FldRainDropQuadBuild();
 extern void FldRainDraw();
 
-void func_002230B0(void) {
+void FldRainDrawAll(void) {
     u8 sp[128];
     f32 sp10;
     f32 sp14;

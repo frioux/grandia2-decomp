@@ -106,7 +106,7 @@ extern void ActorCalcPartySheet(Member *, Sheet *, s32);
         sheet->slot = item;                                   \
     }
 
-s32 func_0013F218(void) {
+s32 ListWindowUpdate(void) {
     Select *menu = btlUnitInfo;
     Member *actor;
     Sheet *sheet;

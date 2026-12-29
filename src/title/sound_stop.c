@@ -18,7 +18,7 @@ extern SndManager titleSndManager;
 
 extern s32 gSavedStream;       /* sound number of the background sound; 0: none */
 extern s32 gSavedStreamSlot;   /* its handle */
-extern s32 gSavedStreamPosition; /* its volume, despite the name */
+extern s32 gSavedStreamVolume; /* its volume, despite the name */
 
 extern s32 TitleGdFsChangeDirRetry();
 extern void TitleHeapFree(void *);
@@ -103,7 +103,7 @@ void SoundSuspend(void) {
                         found = 1;
                         gSavedStreamSlot = i;
                         gSavedStream = slot->sound;
-                        gSavedStreamPosition = (status.volume >> 8) - 1;
+                        gSavedStreamVolume = (status.volume >> 8) - 1;
                     }
                 } else if (!(titleSndManager.slots[i].flags & 1)) {
                     slot->used = 0;
@@ -259,7 +259,7 @@ void SoundSaveAmbientAndStop(void) {
                         gSavedStreamSlot = i;
                         found = 1;
                         gSavedStream = slot->sound;
-                        gSavedStreamPosition = (status.volume >> 8) - 1;
+                        gSavedStreamVolume = (status.volume >> 8) - 1;
                     }
                 } else {
                     if (!(titleSndManager.slots[i].flags & 1)) {

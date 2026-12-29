@@ -76,7 +76,7 @@ extern Sprite D_0016A738[];
 extern Sprite D_0016A758[];
 extern Sprite D_0016A858[];
 extern void BtlSpriteDraw(Scale *, Sprite *, f32, f32, f32);
-extern void func_0013D898(Box *);
+extern void WindowDraw(Box *);
 extern void BtlMenuDrawCursorFrame(f32, f32, f32, f32, f32, f32);
 
 #define Alpha (*(void (**)(s32))njSetQuadTextureColorSlot)
@@ -127,7 +127,7 @@ void MenuTacticsDraw(void) {
     }
     if (menu != 0 && menu->state < 0x20) {
         box = &menu->box;
-        func_0013D898(box);
+        WindowDraw(box);
         njQuadTextureStart(1);
         njSetTexture(btlMenuTextures);
         color = 0xFFFFFF | ((s32)(box->alpha * 255.0f) << 24);
@@ -170,7 +170,7 @@ void MenuTacticsDraw(void) {
             }
         } else {
             box = &menu->list;
-            func_0013D898(box);
+            WindowDraw(box);
             njSetTexture(btlMenuTextures);
             njQuadTextureStart(1);
             njSetQuadTexture(2, 0xFFFFFF | ((s32)(menuTactics->list.alpha * 255.0f) << 24));

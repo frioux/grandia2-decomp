@@ -34,7 +34,7 @@ extern void FldRainDropSpawn();
 extern void FldRainDropKill();
 extern void FldRainSplashSpawn();
 extern void FldRainSplashKill();
-extern void func_00223D48();
+extern void FldRainTrisGather();
 extern void FldRainTrisInit();
 
 void FldRainUpdate(void) {
@@ -216,7 +216,7 @@ loop_23:
                         do {
                             temp_v0_9 = (*(void **)((u8 *)(&temp_a0[var_s0]) + 4));
                             if ((*(u16 *)((u8 *)(temp_v0_9) + 0x32)) & 1) {
-                                func_00223D48((*(void **)((u8 *)(temp_v0_9) + 0x2C)));
+                                FldRainTrisGather((*(void **)((u8 *)(temp_v0_9) + 0x2C)));
                             }
                             var_s0 += 1;
                         } while (var_s0 < *temp_a0);

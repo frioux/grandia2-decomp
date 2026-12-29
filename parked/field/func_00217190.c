@@ -60,7 +60,7 @@ extern void MtxScaleV();
 extern S216FB0 *ChrModelFindMotion(S217190 *, s32);
 extern void FieldNodeDraw(void *);
 extern void ModelDrawNode();
-extern u8 func_00219428(f32 *, f32);
+extern u8 FldPointLightCollect(f32 *, f32);
 extern void func_00219698(void);
 
 void ChrModelDraw(S217190 *obj) {
@@ -129,7 +129,7 @@ void ChrModelDraw(S217190 *obj) {
                     if (mode == 2) {
                         gFieldNodeCullEnabled = 0;
                     }
-                    D_0023AF14 = func_00219428(obj->vec, obj->time);
+                    D_0023AF14 = FldPointLightCollect(obj->vec, obj->time);
                     func_00219698();
                     func_002148B0(obj->matrix);
                     if (!found) {

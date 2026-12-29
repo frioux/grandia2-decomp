@@ -118,7 +118,7 @@ extern Glyph D_0016AF18[];
 extern Glyph D_0016AF98[];
 extern Glyph D_0016B098[];
 extern Item *gItems;
-extern void func_0013D898(Box *);
+extern void WindowDraw(Box *);
 extern void func_0010BD78(s32, s32, Rect *, Uv *, f32);
 extern s32 UtilSplitDigits(s32, s32 *);
 extern s32 BtlSpriteDraw(Scale *, Glyph *, f32, f32, f32);
@@ -150,9 +150,9 @@ void BtlResultDraw(void) {
     if (w == 0 || w->state < 2 || w->state >= 0x10) {
         return;
     }
-    func_0013D898(&w->party);
-    func_0013D898(&w->spoils);
-    func_0013D898(&w->members);
+    WindowDraw(&w->party);
+    WindowDraw(&w->spoils);
+    WindowDraw(&w->members);
     njQuadTextureStart(1);
     njSetTexture(w->texture);
     rect.uv.u1 = 0.84375f;

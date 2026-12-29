@@ -15,12 +15,12 @@ extern f32 RandSpreadMiniGame();
 extern void *gMiniGamePlayer[];
 extern void *gMiniGameRival[];
 extern f32 D_00249818[];
-extern f32 D_00249814[];
+extern f32 gMiniGameArm[];
 extern s16 D_0024982A[];
 extern void *D_00249868[];
 extern void *D_0024986C[];
 
-void func_0022CC78(void) {
+void MiniGamePullUpdate(void) {
     f32 sp0;
     f32 sp4;
     f32 *var_a0;
@@ -232,18 +232,18 @@ void func_0022CC78(void) {
                 D_00249818[0] = 1.0f;
             }
         }
-        temp_f0_7 = D_00249814[0];
+        temp_f0_7 = gMiniGameArm[0];
         if (sp4 < sp0) {
             var_f0_2 = temp_f0_7 + temp_f2_6;
         } else {
             var_f0_2 = temp_f0_7 - temp_f2_6;
         }
-        D_00249814[0] = var_f0_2;
+        gMiniGameArm[0] = var_f0_2;
     }
-    temp_f0_8 = D_00249814[0];
+    temp_f0_8 = gMiniGameArm[0];
     var_f1 = 300.0f;
     if ((temp_f0_8 >= 300.0f) || ((var_f1 = -300.0f, temp_f0_8 <= (-300.0f)))) {
-        D_00249814[0] = var_f1;
+        gMiniGameArm[0] = var_f1;
     }
     if (gMiniGameLevel == 0) {
         temp_v0_2 = ScriptVarRead(0U, 0x13CU, (u32) (&D_249830));
@@ -251,28 +251,28 @@ void func_0022CC78(void) {
             if (D_0024982A[0] > 0) {
                 D_0024982A[0] = ((u16) D_0024982A[0]) - 1;
             } else {
-                temp_f0_9 = D_00249814[0] - 10.0f;
-                D_00249814[0] = temp_f0_9;
+                temp_f0_9 = gMiniGameArm[0] - 10.0f;
+                gMiniGameArm[0] = temp_f0_9;
                 if (temp_f0_9 < (-250.0f)) {
                     ScriptVarWrite(0U, 0x13CU, 3U);
                 }
             }
-            temp_f0_10 = D_00249814[0];
+            temp_f0_10 = gMiniGameArm[0];
             if (temp_f0_10 >= 250.0f) {
-                D_00249814[0] = 250.0f;
+                gMiniGameArm[0] = 250.0f;
             } else
                 if (temp_f0_10 <= (-250.0f)) {
-                D_00249814[0] = -250.0f;
+                gMiniGameArm[0] = -250.0f;
             }
         } else {
-            var_f0_3 = D_00249814[0];
+            var_f0_3 = gMiniGameArm[0];
             if (temp_v0_2 < 6) {
                 var_f0_3 = RandSpreadMiniGame(10.0f);
                 var_f1_2 = -250.0f;
             } else {
                 var_f1_2 = 10.0f;
             }
-            D_00249814[0] = var_f0_3 + var_f1_2;
+            gMiniGameArm[0] = var_f0_3 + var_f1_2;
         }
     }
     temp_f1_7 = *((f32 *) (((u8 *) gMiniGamePlayer[0]) + 0xC));
@@ -293,15 +293,15 @@ void func_0022CC78(void) {
         }
     }
     temp_v0_3 = D_00249868[0];
-    if (D_00249814[0] >= 0.0f) {
+    if (gMiniGameArm[0] >= 0.0f) {
         ChrObjSetMotionNumberMiniGame(*((u8 **) (((u8 *) temp_v0_3) + 0x24)), 0x81);
         ChrObjSetMotionNumberMiniGame(*((u8 **) (((u8 *) D_0024986C[0]) + 0xC)), 0x82);
-        var_v0 = (double) D_00249814[0];
+        var_v0 = (double) gMiniGameArm[0];
         var_a1_2 = D_00245470;
     } else {
         ChrObjSetMotionNumberMiniGame(*((u8 **) (((u8 *) temp_v0_3) + 0x24)), 0x82);
         ChrObjSetMotionNumberMiniGame(*((u8 **) (((u8 *) D_0024986C[0]) + 0xC)), 0x81);
-        var_v0 = (double) D_00249814[0];
+        var_v0 = (double) gMiniGameArm[0];
         var_a1_2 = D_00245478;
     }
     var_f20_2 = (f32) (var_v0 * ((s32) var_a1_2));

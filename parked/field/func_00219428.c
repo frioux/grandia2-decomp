@@ -34,7 +34,7 @@ extern S219428Node *gModelLightList;
 extern void MtxTransformFull(f32 *, f32 *);
 extern f32 InvSqrt(f32);
 
-s32 func_00219428(f32 *at, f32 extra) {
+s32 FldPointLightCollect(f32 *at, f32 extra) {
     f32 center[0x8];
     S219428Node *node;
     S219428Node *other;

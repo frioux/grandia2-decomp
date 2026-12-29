@@ -34,7 +34,7 @@ inline static u32 Fade(u32 color, f32 alpha) {
     return (color & 0xFFFFFF) | (((s32) (((s32) (color >> 24)) * alpha)) << 24);
 }
 
-void func_0013D898(Window *window) {
+void WindowDraw(Window *window) {
     Vertex vertex[4];
     Quad quad;
     f32 z;

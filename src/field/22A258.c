@@ -15,7 +15,7 @@ typedef struct {
     f32 unk4;
 } S22A258_arg1;
 
-void func_0022A258(S22A258_arg0 *arg0, S22A258_arg1 *arg1, S22A258_arg1 *arg2, S22A258_arg1 *arg3) {
+void GphWipeShardSet(S22A258_arg0 *arg0, S22A258_arg1 *arg1, S22A258_arg1 *arg2, S22A258_arg1 *arg3) {
     arg0->unk0 = 1;
     arg0->unk4 = (f32) arg1->unk0;
     arg0->unk8 = arg1->unk4;

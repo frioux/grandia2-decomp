@@ -99,11 +99,11 @@ extern Move *gPartyMoves;
 extern Item *gItems;
 extern s32 gSpecialBattle;
 extern s32 SePlay(s32, f32 *);
-extern void func_00139648(s32, s32);
+extern void TargetListBuild(s32, s32);
 extern void BtlTargetMenuSelectInput(void);
 extern void BtlTargetMenuSetState(u32);
 extern void BtlUnitSetState(Actor *, s32);
-extern s32 func_0013F218(void);
+extern s32 ListWindowUpdate(void);
 extern s32 MenuTacticsUpdate(void);
 extern s32 func_0014DBA0(s32);
 extern void AiPartyChooseCommand(Actor *);
@@ -258,11 +258,11 @@ void BtlCmdMenuInput(void) {
                 btlTargetMenu->slide = 0;
                 switch (btlTargetMenu->choice) {
                 case 0:
-                    func_00139648(4, 0);
+                    TargetListBuild(4, 0);
                     BtlTargetMenuSetState(0x40);
                     break;
                 case 1:
-                    func_00139648(4, 0);
+                    TargetListBuild(4, 0);
                     BtlTargetMenuSetState(0x41);
                     break;
                 case 2:
@@ -303,7 +303,7 @@ void BtlCmdMenuInput(void) {
         break;
     case 0x22:
     case 0x23:
-        result = func_0013F218();
+        result = ListWindowUpdate();
         switch (result) {
         case -1:
             BtlTargetMenuSetState(0x10);
@@ -319,9 +319,9 @@ void BtlCmdMenuInput(void) {
                 btlTargetMenu->cost = gPartyMoves[btlTargetMenu->actor->move].cost;
                 move = &gPartyMoves[btlTargetMenu->actor->move];
                 if ((move->flags & 0x80) && (move->target < 5 || move->target == 8)) {
-                    func_00139648(range, 1);
+                    TargetListBuild(range, 1);
                 } else {
-                    func_00139648(range, 0);
+                    TargetListBuild(range, 0);
                 }
                 BtlTargetMenuSetState(0x43);
             } else {
@@ -330,9 +330,9 @@ void BtlCmdMenuInput(void) {
                 range = *(s8 *)(data + 1);
                 data = (u8 *)gItems + gItems[btlTargetMenu->actor->move].data;
                 if ((*(s8 *)(data + 0x16) & 0x80) && (*(s8 *)data < 5 || *(s8 *)data == 8)) {
-                    func_00139648(range, 1);
+                    TargetListBuild(range, 1);
                 } else {
-                    func_00139648(range, 0);
+                    TargetListBuild(range, 0);
                 }
                 BtlTargetMenuSetState(0x42);
             }

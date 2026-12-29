@@ -71,7 +71,7 @@ extern S209950 *MdlPoolAllocModel(void);
 extern S209950Node *func_00209740(void *);
 extern s32 ChrModelCountParts(S209950Node *);
 extern S209950Entry *MdlPoolAllocWords(s32);
-extern S209950Node *func_00209D90(S209950 *, s32);
+extern S209950Node *ModelNodeByIndex(S209950 *, s32);
 
 S209950 *ChrModelCreate(S209950Src *src) {
     S209950 *obj;
@@ -140,7 +140,7 @@ S209950 *ChrModelCreate(S209950Src *src) {
             u16 flags;
             s32 value;
 
-            node = func_00209D90(obj, i);
+            node = ModelNodeByIndex(obj, i);
             if (node != 0) {
                 offset = (u32)((u8 *)node - (u8 *)root) / 0x44;
                 flags = keys->keys[i].flags;

@@ -6,7 +6,7 @@ typedef struct {
     s16 *code;
 } S234540;
 
-s32 func_0021B090(S234540 *arg0) {
+s32 ModelChunkTriCount(S234540 *arg0) {
     s16 *p;
     s32 total = 0;
     s32 op;

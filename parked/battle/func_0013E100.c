@@ -61,7 +61,7 @@ extern u8 D_001692B0[][0x14];
 extern u8 D_00169260[][0x14];
 extern u8 D_001692BB[];
 extern Menu *BattleAlloc(s32);
-extern void func_0013E598(void);
+extern void ListWindowCount(void);
 extern void TextRender(u8 *, s32, s32);
 extern s32 TextWidth();
 
@@ -105,7 +105,7 @@ void BtlUnitInfoOpen(s32 mode, void *actor) {
             D_00170004 = -1;
         }
     }
-    func_0013E598();
+    ListWindowCount();
     temp_new = menu->head.counts[D_00170004];
     if (menu->head.unk4 <= 0) {
         menu->head.state = 0xFF;

@@ -65,7 +65,7 @@ extern s32 btlStartMode;
 extern s32 gSpecialBattle;
 extern Sheet *BattleAlloc(s32);
 
-void func_0014B378(Actor *actor, Member *member) {
+void PartySheetInit(Actor *actor, Member *member) {
     Sheet *sheet;
     Level *row;
     int new_var;

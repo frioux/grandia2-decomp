@@ -7,7 +7,7 @@ extern s32 gFldRainTriCount;
 extern f32 gFldRainSpread;
 extern u8 * CamGet();
 
-void func_00223D48(u8 *arg0) {
+void FldRainTrisGather(u8 *arg0) {
     s32 saved_reg_s2;
     f32 temp_f1;
     f32 temp_f2;
@@ -58,11 +58,11 @@ loop_1:
     if ((*(s16 *)((u8 *)(var_s0) + 0)) != 0x1001) {
         temp_a0 = (*(void **)((u8 *)(var_s0) + 0x30));
         if (temp_a0 != 0) {
-            func_00223D48(temp_a0);
+            FldRainTrisGather(temp_a0);
         }
         temp_a0_2 = (*(void **)((u8 *)(var_s0) + 0x34));
         if (temp_a0_2 != 0) {
-            func_00223D48(temp_a0_2);
+            FldRainTrisGather(temp_a0_2);
         }
         if ((*(u16 *)((u8 *)(var_s0) + 0x3A)) & 1) {
             temp_a0_3 = (*(void **)((u8 *)(var_s0) + 8));

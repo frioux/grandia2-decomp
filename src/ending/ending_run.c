@@ -28,8 +28,8 @@ typedef struct {
     s16 count;
 } Roll;
 
-extern s32 D_0017FA00; /* frames */
-extern u32 D_0017FA04; /* empty lines since the text ran out */
+extern s32 gEndingFrames; /* frames */
+extern u32 gEndingEmptyLines; /* empty lines since the text ran out */
 extern s32 D_0017FA08; /* debug print colour */
 extern Roll D_0017FA18;
 extern NJS_SPRITE D_0017FA40; /* the background */
@@ -46,8 +46,8 @@ extern s32 D_0017FA90;
 extern Slots gEndingSoundHandles;
 extern ScreenFade endingFade;
 extern void *gEndingTextureBuffer;
-extern s32 D_0017FC34; /* 1: PAL timing */
-extern u32 D_0017FC4C; /* the controller */
+extern s32 gEndingIsPal; /* 1: PAL timing */
+extern u32 gEndingPad; /* the controller */
 extern struct NJS_TEXLIST endingTexList;
 extern u8 gEndingTexMemList[];
 extern void *gEndingWorkBuffer;
@@ -96,7 +96,7 @@ void EndingInit(void) {
             break;
         case 2:
             scale = 1.09f;
-            D_0017FC34 = 1; /* PAL */
+            gEndingIsPal = 1; /* PAL */
             mode = 0x3A;
             break;
     }
@@ -190,7 +190,7 @@ s32 EndingUpdate(void) {
         SoundPlay(gEndingSoundHandles.unk0, 0x6C1);
         SoundSetVolume(gEndingSoundHandles.unk0, 0xFF, 0);
     }
-    D_0017FC4C = (*((s32 (**)(s32)) padGetPeripheralSlot))(1);
+    gEndingPad = (*((s32 (**)(s32)) padGetPeripheralSlot))(1);
     D_0017FA40.tlist = &endingTexList;
     D_0017FA40.p.x = 0;
     D_0017FA40.p.y = 0;
@@ -198,35 +198,35 @@ s32 EndingUpdate(void) {
     EndingDrawLines();
     FadeDraw(&endingFade);
     SoundUpdateSlots();
-    D_0017FA00++;
-    if (D_0017FC34 == 1) {
-        if (((u32)D_0017FA00 % 20) == 0) {
+    gEndingFrames++;
+    if (gEndingIsPal == 1) {
+        if (((u32)gEndingFrames % 20) == 0) {
             if (D_0017FA18.count >= 0x14) {
                 D_0017FA18.count = 0;
             }
             if (EndingNextLine() == 0) {
-                D_0017FA04++;
+                gEndingEmptyLines++;
             } else {
                 D_0017FA18.count++;
                 gEndingLineNumber++;
             }
         }
     } else {
-        if (((u32)D_0017FA00 % 24) == 0) {
+        if (((u32)gEndingFrames % 24) == 0) {
             if (D_0017FA18.count >= 0x18) {
                 D_0017FA18.count = 0;
             }
             if (EndingNextLine() == 0) {
-                D_0017FA04++;
+                gEndingEmptyLines++;
             } else {
                 D_0017FA18.count++;
                 gEndingLineNumber++;
             }
         }
     }
-    if (D_0017FA04 == 0x2C) {
+    if (gEndingEmptyLines == 0x2C) {
         FadeBegin(1);
-    } else if (D_0017FA04 >= 0x2F) {
+    } else if (gEndingEmptyLines >= 0x2F) {
         gEndingResult = PROGRAM_TITLE;
         SoundStopAll();
         return -1;

@@ -129,8 +129,8 @@ extern Glyph D_00168A58[];
 extern u8 btlCameraView[];
 extern f32 BtlUnitTop(s32);
 extern void DrawViewSet(s32);
-extern void func_0013C110(void);
-extern void func_0013CB10(void);
+extern void TargetCircleDraw(void);
+extern void TargetLaneDraw(void);
 extern void BtlSetScreen(View *);
 extern void BtlDrawSprite2D(Sprite *, s32, s32, f32);
 extern void BtlSpriteDraw(Scale *, Glyph *, f32, f32, f32);
@@ -225,9 +225,9 @@ void func_0013B598(void) {
     SetBank(0);
     if (btlTargetMenu->ring != 0) {
         if (btlTargetMenu->ringKind == 0) {
-            func_0013C110();
+            TargetCircleDraw();
         } else {
-            func_0013CB10();
+            TargetLaneDraw();
         }
     }
     if (btlTargetMenu->kind != 0x10) {

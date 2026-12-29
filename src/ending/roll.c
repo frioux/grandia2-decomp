@@ -25,12 +25,12 @@ typedef struct {
     s32 count;
 } Polygon;
 
-extern u32 D_0017FA04; /* empty lines since the text ran out */
-extern s32 D_0017FC34; /* 1: PAL timing */
+extern u32 gEndingEmptyLines; /* empty lines since the text ran out */
+extern s32 gEndingIsPal; /* 1: PAL timing */
 extern struct NJS_TEXLIST endingTextTexList;
 extern s32 gEndingLineNumber;
-extern u32 D_00182894; /* the backdrop's colour, fading in */
-extern u32 D_00182898; /* and what it fades to */
+extern u32 gRollBackdropColor; /* the backdrop's colour, fading in */
+extern u32 gRollBackdropTarget; /* and what it fades to */
 extern LineQuad gEndingLineQuads[ROLL_LINES];
 extern u8 gTextColor;
 extern s32 EvtMsgGetLine(s32, char *);
@@ -85,11 +85,11 @@ void EndingDrawLines(void) {
     quad.col = col;
     quad.uv = uv;
     quad.count = 4;
-    col[0].color = (col[1].color = (col[2].color = (col[3].color = D_00182894)));
+    col[0].color = (col[1].color = (col[2].color = (col[3].color = gRollBackdropColor)));
     if (((s32) gEndingLineNumber) >= 2) {
-        D_00182894 += 0x02000000;
-        if (D_00182894 >= D_00182898) {
-            D_00182894 = D_00182898;
+        gRollBackdropColor += 0x02000000;
+        if (gRollBackdropColor >= gRollBackdropTarget) {
+            gRollBackdropColor = gRollBackdropTarget;
         }
     }
     uv[0].tex.u = 0; uv[0].tex.v = 0;
@@ -107,8 +107,8 @@ void EndingDrawLines(void) {
         quad.col = gEndingLineQuads[i].col;
         quad.uv = gEndingLineQuads[i].uv;
         quad.count = 4;
-        if ((D_0017FA04 < 0xB) || ((i != ((((s32) gEndingLineNumber) % ROLL_LINES) - 1)) && (i != ((((s32) gEndingLineNumber) % ROLL_LINES) - 2)))) {
-            if (D_0017FC34 == 1) {
+        if ((gEndingEmptyLines < 0xB) || ((i != ((((s32) gEndingLineNumber) % ROLL_LINES) - 1)) && (i != ((((s32) gEndingLineNumber) % ROLL_LINES) - 2)))) {
+            if (gEndingIsPal == 1) {
                 gEndingLineQuads[i].pos[0].y = (gEndingLineQuads[i].pos[1].y = gEndingLineQuads[i].pos[0].y - 1.2f);
             } else {
                 gEndingLineQuads[i].pos[0].y = (gEndingLineQuads[i].pos[1].y = gEndingLineQuads[i].pos[0].y - 1.0f);

@@ -34,7 +34,7 @@ extern void DrawSprite2D(NJS_SPRITE *, s32, f32, u32);
 #define njSetConstantMaterialFn (*(void (**)(Argb *))njSetConstantMaterialSlot)
 
 /* takes a free entry of the four at D_00187B78 and fills it; returns its number */
-s32 func_0017FD70(s32 used, s32 value4, s32 value8, f32 value18) {
+s32 MenuTableAdd(s32 used, s32 value4, s32 value8, f32 value18) {
     TableEntry *entry;
     s32 i;
     s32 found;

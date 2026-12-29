@@ -8,7 +8,7 @@
 #include "text.h"
 
 extern CardPort *gCardPorts;
-extern s32 D_0018EF88; /* what mcInit returned */
+extern s32 gCardInitResult; /* what mcInit returned */
 extern s32 gCardState;
 extern s32 gCardMessageRows;
 extern u8 gCardPortShown;
@@ -37,7 +37,7 @@ void CardInit(void) {
 
     gCardPorts = block = TitleHeapAlloc(CARD_PORTS * sizeof(CardPort));
     (*(void (**)(void *, s32, s32))memsetSlot)(gCardPorts, 0, CARD_PORTS * sizeof(CardPort));
-    D_0018EF88 = (*(s32 (**)(s32, s32, s32, s32 (*)(s32)))mcInitSlot)(0x7A, 0xFF, 0, (s32 (*)(s32))CardSetCallbacks);
+    gCardInitResult = (*(s32 (**)(s32, s32, s32, s32 (*)(s32)))mcInitSlot)(0x7A, 0xFF, 0, (s32 (*)(s32))CardSetCallbacks);
 }
 
 void CardExit(void) {

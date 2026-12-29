@@ -7,8 +7,8 @@ extern void func_00220418(void *, void *);
 extern void func_002208B0(void *, void *);
 extern void func_00220B98(void *, void *);
 extern void func_00220EA0(void *, void *);
-extern void func_002212E0(void *, void *);
-extern void func_00221550(void *, void *);
+extern void GphWipeDrawStripB(void *, void *);
+extern void GphWipeDrawStripA(void *, void *);
 extern s32 gFldBgDrawOn;
 extern s32 *gFldBgList;
 
@@ -53,10 +53,10 @@ void FldBgDraw(void) {
                             func_00220EA0(temp_v0, temp_v0);
                             break;
                         case 6:
-                            func_002212E0(temp_v0, temp_v0);
+                            GphWipeDrawStripB(temp_v0, temp_v0);
                             break;
                         case 7:
-                            func_00221550(temp_v0, temp_v0);
+                            GphWipeDrawStripA(temp_v0, temp_v0);
                             break;
                     }
                 }

@@ -24,7 +24,7 @@ extern u8 D_00244AD8[];
 extern u8 D_00244AE8[];
 extern void SaveFileName(u8, char *);
 extern s32 MenuPickRandomMember(void);
-extern void func_00204EA8(u8 *);
+extern void SaveGameBuild(u8 *);
 extern void FontCodeFromChar(u16 *, u16 *);
 extern s32 McSaveStartDated(s32, char *, char *, s32);
 
@@ -51,7 +51,7 @@ s32 func_00206218(s32 port, s32 file) {
     }
     data = ((u8 *) gMenuCardIcons) + (chapter << 11);
     gSaveImageData = D_002395BC;
-    func_00204EA8(D_002395BC);
+    SaveGameBuild(D_002395BC);
     gSaveImageData[0xE71] = chapter;
     length = 9;
     entry = gSaveImageData + 0x14;

@@ -150,7 +150,7 @@ extern Glyph D_0016A298[];
 extern Glyph D_0016A2B8[];
 extern Uv D_0016A448[];
 extern Glyph D_0016AF98[];
-extern void func_0013D898(Box *);
+extern void WindowDraw(Box *);
 extern void func_0010BD78(s32, s32, Rect *, Uv *, f32);
 extern void BtlSpriteDraw(Scale *, Glyph *, f32, f32, f32);
 
@@ -181,7 +181,7 @@ void BtlCaptionDraw(void) {
     }
     color = 0xFFFFFF;
     box = &w->box;
-    func_0013D898(box);
+    WindowDraw(box);
     actor = w->actor;
     color |= (s32)(box->alpha * 255.0f) << 24;
     njSetTexture(w->texture);

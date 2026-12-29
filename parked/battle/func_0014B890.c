@@ -120,7 +120,7 @@ extern s32 btlPartyLeft;
 extern s32 btlPartyCountAtStart;
 extern s32 btlUnitHeldItem[];
 extern s32 btlUnitCallbacks[];
-extern void func_0014B378(Actor *actor, Record *record);
+extern void PartySheetInit(Actor *actor, Record *record);
 extern void ActorLoadStats(Actor *actor, Record *record);
 
 
@@ -160,7 +160,7 @@ void BtlPartyCreate(Formation *formation) {
             }
             actor->unk8 = 5;
             actor->data = &btlParty[j];
-            func_0014B378(actor, record);
+            PartySheetInit(actor, record);
             {
                 Motion *motion = record->motion;
                 s32 flags = record->motionFlags;

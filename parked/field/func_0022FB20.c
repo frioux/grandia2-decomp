@@ -10,9 +10,9 @@ s32 FldMoveCmdGlobalAdd12();
 s32 CamLockSet();
 s32 ChrObjSetMotionNumberMiniGameDraw();
 s32 ChrObjSetFlagsMiniGameDraw();
-s32 func_00230180();
+s32 LaneGamePlayerUpdate();
 s32 LaneGameRunnerAct();
-s32 func_00230A30();
+s32 LaneGameTargetsUpdate();
 s32 func_00230DE8();
 s32 func_00231188();
 s32 LaneGameDrawScore();
@@ -97,9 +97,9 @@ block_42:
             }
             goto block_45;
         case 0xA:
-            func_00230A30(temp_a0);
+            LaneGameTargetsUpdate(temp_a0);
             func_00230DE8();
-            func_00230180();
+            LaneGamePlayerUpdate();
             LaneGameRunnerAct();
             func_00231188();
             if ((*(s16 *)0x24989A > 0) && (temp_v0 = (u16) *(s16 *)0x24989A - 1, *(s16 *)0x24989A = temp_v0, ((temp_v0 << 0x10) == 0))) {

@@ -10,7 +10,7 @@ extern f32 D_00239E14;
 extern void MtxTransformFull();
 extern s32 FogIsOn();
 
-void func_00229518(void) {
+void ParticleDrawQuads(void) {
     u8 sp[48];
     f32 sp0;
     f32 sp4;

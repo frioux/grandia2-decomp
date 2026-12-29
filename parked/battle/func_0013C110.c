@@ -50,7 +50,7 @@ extern u32 __fixunssfsi(f32);
     v[6].y = v[7].y += ring->scale * (height); \
     Draw(v, 10)
 
-void func_0013C110(void) {
+void TargetCircleDraw(void) {
     Vertex v[10];
     Vertex disc[66];
     Ring *ring;

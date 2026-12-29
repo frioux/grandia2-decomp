@@ -10,7 +10,7 @@
 
 #define CARD_ROWS 6 /* of the list shown at once */
 
-/* D_00187C70 */
+/* gCardCursor */
 typedef struct {
     s32 line; /* of the list */
     s32 no;   /* the answer is No */
@@ -54,7 +54,7 @@ extern void DrawTriangle2DScaled(NJS_POINT2COL *poly, s32 n, s32 attr, f32 pri);
 extern void MenuDrawTextCell(f32 x, f32 y, NJS_TEXANIM *tanim, s32 n);
 extern void MenuDrawCell(f32 x, f32 y, NJS_TEXANIM *tanim, s32 n);
 extern void MenuDrawScreenIcon(s32 n, f32 x, f32 y);
-extern void func_00182AB8(s32 n, f32 x, f32 y);
+extern void MenuDrawPortIcon(s32 n, f32 x, f32 y);
 extern void MenuDrawHighlightBar(s32 width, s32 height, f32 x, f32 y);
 
 void CardRowsDraw(void);
@@ -66,11 +66,11 @@ extern s32 gCardMessageRows;
 extern s8 gTitleFading;
 extern s32 gTitleResult;
 extern Pad *titlePad;
-extern s32 D_00187B60; /* frames until the chosen file is loaded */
-extern s32 D_00187B64;
-extern s32 D_00187B6C; /* the file being read, counted from 1 */
+extern s32 gCardLoadDelay; /* frames until the chosen file is loaded */
+extern s32 gCardMode;
+extern s32 gCardReadIndex; /* the file being read, counted from 1 */
 extern s32 gTitleDebugMenu;
-extern CardCursor D_00187C70;
+extern CardCursor gCardCursor;
 extern s32 gCardScreenPhase;
 extern CardSummary *gCardFileList;
 extern s32 gCardSaveContents;
@@ -78,8 +78,8 @@ extern s32 D_0018C804; /* messages */
 extern s32 D_0018C808;
 extern s32 D_0018C83C;
 extern char D_0018CDE0[];
-extern s32 D_0018EF94; /* the card state the screen last saw */
-extern s32 D_0018EF98; /* the file has been read for loading */
+extern s32 gCardLastState; /* the card state the screen last saw */
+extern s32 gCardLoadStarted; /* the file has been read for loading */
 extern s32 gCardListTop;
 extern volatile s32 gMenuFrame;
 extern Windows D_0018CE08; /* the screen's four windows */
@@ -113,10 +113,10 @@ void CardPageUpdate(void) {
         count = CARD_DEBUG_SAVES;
     }
     record = gCardFileList;
-    line = D_00187C70.line;
-    no = D_00187C70.no;
-    port = D_00187C70.port;
-    mode = D_00187B64;
+    line = gCardCursor.line;
+    no = gCardCursor.no;
+    port = gCardCursor.port;
+    mode = gCardMode;
     gCardPortShown = port;
     card = CardGetPort(port);
     if (mcStat(port) != 0) {
@@ -125,41 +125,41 @@ void CardPageUpdate(void) {
     }
     phase = gCardScreenPhase;
     if (phase == CARD_PHASE_CHECK) {
-        D_00187B6C = 0;
-        if (D_0018EF94 == CARD_LOADING && card->ready != 1) {
+        gCardReadIndex = 0;
+        if (gCardLastState == CARD_LOADING && card->ready != 1) {
             CardDrawKindMessage(2);
             record->state = CARD_MSG_FAILED;
             gCardScreenPhase = CARD_PHASE_SHOWN;
-            D_0018EF98 = 0;
+            gCardLoadStarted = 0;
         } else {
             s32 now = CardGetState();
 
             if (now != CARD_DONE) {
-                D_0018EF94 = now;
+                gCardLastState = now;
             }
         }
     } else if (phase == CARD_PHASE_READ) {
-        if (D_0018EF98 == 0) {
-            if (D_00187B6C == 0) {
+        if (gCardLoadStarted == 0) {
+            if (gCardReadIndex == 0) {
                 CardShowMessage(0);
                 (*(void (**)(void *, s32, s32))memsetSlot)(gCardFileList, 0, count * sizeof(CardSummary));
             }
-            if (D_00187B6C <= count) {
+            if (gCardReadIndex <= count) {
                 if (CardGetState() == CARD_DONE) {
-                    if (D_00187B6C != 0) {
-                        record += D_00187B6C - 1;
+                    if (gCardReadIndex != 0) {
+                        record += gCardReadIndex - 1;
                         if (record->state == 0) {
                             record->state = CardAnalyzeSaveSize();
                         } else {
                             CardAnalyzeSaveSize();
                         }
-                        CardReadSlotSummary(port, D_00187B6C - 1);
+                        CardReadSlotSummary(port, gCardReadIndex - 1);
                         record++;
                     }
-                    if (D_00187B6C < count) {
-                        record->state = CardLoadSlot(port, D_00187B6C);
+                    if (gCardReadIndex < count) {
+                        record->state = CardLoadSlot(port, gCardReadIndex);
                     }
-                    D_00187B6C++;
+                    gCardReadIndex++;
                 }
                 if (record->state == CARD_ERR_NO_CARD || record->state == CARD_ERR_DISCONNECTED) {
                     s32 error = record->state;
@@ -173,12 +173,12 @@ void CardPageUpdate(void) {
                 gCardScreenPhase = CARD_PHASE_LISTED;
             }
         } else if (CardAnalyzeSaveSize() == 0) {
-            if (D_00187B60 < 0) {
+            if (gCardLoadDelay < 0) {
                 TextDrawSjisProportional(D_0018C83C, &titleCardTextTexList, 4, 0x200);
                 gCardMessageRows = 1;
-                D_00187B60 = 60;
-            } else if (D_00187B60 != 0) {
-                D_00187B60--;
+                gCardLoadDelay = 60;
+            } else if (gCardLoadDelay != 0) {
+                gCardLoadDelay--;
             } else {
                 CardSetSaveData(gCardSaveContents);
                 gCardScreenPhase = CARD_PHASE_CHECK;
@@ -193,11 +193,11 @@ void CardPageUpdate(void) {
             record = gCardFileList;
             record->state = CARD_MSG_FAILED;
             gCardScreenPhase = CARD_PHASE_SHOWN;
-            D_0018EF98 = 0;
+            gCardLoadStarted = 0;
             TextDrawSjisProportional(D_0018C804, &titleCardTextTexList, 10, 0x200);
         }
     } else if (phase == CARD_PHASE_LISTED) {
-        D_0018EF94 = CARD_DONE;
+        gCardLastState = CARD_DONE;
         gCardScreenPhase = CARD_PHASE_DRAW;
     } else if (phase == CARD_PHASE_DRAW) {
         if (record->state == CARD_ERR_NO_CARD || record->state == CARD_ERR_DISCONNECTED) {
@@ -212,8 +212,8 @@ void CardPageUpdate(void) {
     } else if (phase == CARD_PHASE_LOAD) {
         CardShowMessage(2);
         if (CardLoadSlot(port, line) == 0) {
-            D_0018EF98 = 1;
-            D_0018EF94 = CARD_LOADING;
+            gCardLoadStarted = 1;
+            gCardLastState = CARD_LOADING;
             gCardScreenPhase = CARD_PHASE_CHECK;
         } else {
             CardDrawKindMessage(2);
@@ -228,7 +228,7 @@ void CardPageUpdate(void) {
         CardClosePort(port);
         CardStartMount(port);
     } else {
-        D_0018EF94 = CARD_DONE;
+        gCardLastState = CARD_DONE;
         if (gTitleDebugMenu == 1 && (titlePad->held & 0x200)) {
             record = gCardFileList;
             record += gCardListTop;
@@ -268,7 +268,7 @@ void CardPageUpdate(void) {
                         TextDrawSjisProportional(D_0018C808, &titleCardTextTexList, 10, 0x200);
                         mode = CARD_MODE_CONFIRM;
                         SoundPlayEffect(2);
-                        D_00187B60 = -1;
+                        gCardLoadDelay = -1;
                     } else {
                         SoundPlayEffect(4);
                     }
@@ -351,10 +351,10 @@ void CardPageUpdate(void) {
             }
         }
     }
-    D_00187C70.line = line;
-    D_00187B64 = mode;
-    D_00187C70.no = no;
-    D_00187C70.port = port;
+    gCardCursor.line = line;
+    gCardMode = mode;
+    gCardCursor.no = no;
+    gCardCursor.port = port;
     gCardPortShown = port;
     CardUpdate(port, line);
     if (gCardScreenPhase != CARD_PHASE_IDLE) {
@@ -474,7 +474,7 @@ void TitleDrawLoadScreen(void) {
     CardDiskInfo *disk;
     s32 mode;
     s32 line;
-    s32 column = D_00187C70.no;
+    s32 column = gCardCursor.no;
     s32 slot;
     u32 time;
     s32 id;
@@ -484,9 +484,9 @@ void TitleDrawLoadScreen(void) {
     s32 value;
     f32 y;
 
-    line = D_00187C70.line;
-    slot = D_00187C70.port;
-    mode = D_00187B64;
+    line = gCardCursor.line;
+    slot = gCardCursor.port;
+    mode = gCardMode;
     gMenuFrame++;
     sprite.tanim = D_0018BF60;
     sprite.tlist = &titleCardTexList;
@@ -531,7 +531,7 @@ void TitleDrawLoadScreen(void) {
         s32 x = (i >> 1) * 0x60 + 0xE4;
         s32 y = (i & 1) * 0x20;
 
-        func_00182AB8(i == 0 ? 7 : 1, y + x - 0x40, 42.0f);
+        MenuDrawPortIcon(i == 0 ? 7 : 1, y + x - 0x40, 42.0f);
     }
     MenuDrawTextCell(windows.w[0].x + 24.0f, windows.w[0].y + 4.0f, D_0018BF60, 3);
     MenuDrawTextCell((windows.w[0].x + 154.0f) + 24.0f, windows.w[0].y + 4.0f, D_0018BF60, 0xA);

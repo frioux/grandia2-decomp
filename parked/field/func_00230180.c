@@ -12,7 +12,7 @@ extern s16 D_002498AC;
 extern s16 gLaneGameRunnerAction;
 extern s16 D_002498AE;
 
-void func_00230180(void) {
+void LaneGamePlayerUpdate(void) {
     f32 var_f0;
     s16 temp_v1;
     s16 var_a0;

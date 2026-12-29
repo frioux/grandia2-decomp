@@ -6,7 +6,7 @@
 extern s32 gTitleDebugMenu;
 extern s32 gTitleIniDirectory;
 extern s8 gTitleDebugMode;
-extern s8 D_0018CA59; /* the file's debug display switch */
+extern s8 gTitleDebugDisplay; /* the file's debug display switch */
 extern s8 gTitleDebugPrintFlags;
 extern s32 TitleGdFsRead();
 extern s32 TitleGdFsOpen();
@@ -145,7 +145,7 @@ void TitleLoadIni(void) {
             if (strncmp(text, STR_0018EE40, 0xF) == 0) {
                 FLAG(gTitleDebugMode, 0xF);
             } else if (strncmp(text, STR_0018EE60, 0xA) == 0) {
-                FLAG(D_0018CA59, 0xA);
+                FLAG(gTitleDebugDisplay, 0xA);
             } else if (strncmp(text, STR_0018EE70, 5) == 0) {
                 FLAG(gTitleDebugMenu, 5);
             } else if (strncmp(text, STR_0018EE78, 9) == 0) {

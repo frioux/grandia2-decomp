@@ -25,7 +25,7 @@ extern S2212E0Vert *gFieldWorkBuffer;
 extern s32 FogIsOn(void);
 extern void MtxSinCos(s32, f32 *, f32 *);
 
-void func_00221550(S2212E0 *wipe) {
+void GphWipeDrawStripA(S2212E0 *wipe) {
     S2212E0Vert *verts;
     S2212E0Vert *v;
     f32 x;

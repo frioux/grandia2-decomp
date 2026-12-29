@@ -19,7 +19,7 @@ s32 ChrObjSetMotionNumberMiniGame();
 s32 ChrObjSetFlagsMiniGame();
 s32 MiniGamePlayerUpdate();
 s32 MiniGameRivalUpdate();
-s32 func_0022CC78();
+s32 MiniGamePullUpdate();
 s32 MiniGameDrawMarks();
 s32 func_0022D658();
 s32 FieldBarSlideDraw();
@@ -38,7 +38,7 @@ extern s32 gMiniGameQuads;
 extern s32 D_0023B4B0;
 extern s32 D_2497E8;
 extern s32 D_249800;
-extern s32 D_249810;
+extern s32 gMiniGameWins;
 extern void *gFieldPad;
 
 s16 MiniGameUpdate(s32 arg1) {
@@ -161,7 +161,7 @@ block_75:
                 (*(s32 *)((u8 *)&gMiniGameState - 0x4C80)) = 0x12;
             }
             MiniGameRivalUpdate(&gFieldPad);
-            func_0022CC78();
+            MiniGamePullUpdate();
             goto block_76;
         case 18:
             MiniGameSetScales(var_a0);
@@ -173,7 +173,7 @@ block_75:
         case 19:
             MiniGamePlayerUpdate();
             MiniGameRivalUpdate();
-            func_0022CC78();
+            MiniGamePullUpdate();
             temp_v1 = *(u16 *)0x249820 + 1;
             *(u16 *)0x249820 = (u16) temp_v1;
             if (temp_v1 == 0x1E) {
@@ -195,7 +195,7 @@ block_75:
                 (*(s32 *)((u8 *)&gMiniGameState - 0x4C80)) = 0x14;
             } else if (temp_f1 <= -300.0f) {
                 (*(s32 *)((u8 *)&gMiniGameState - 0x4C80)) = 0x14;
-                (*(s32 *)((u8 *)(&(D_249810)) + 0x2)) = (u16) ((*(s32 *)((u8 *)(&(D_249810)) + 0x2)) + 1);
+                (*(s32 *)((u8 *)(&(gMiniGameWins)) + 0x2)) = (u16) ((*(s32 *)((u8 *)(&(gMiniGameWins)) + 0x2)) + 1);
             }
             goto block_76;
         case 20:
@@ -213,7 +213,7 @@ block_75:
                 (*(s32 *)((u8 *)(&(gMiniGameQuads)) + 0x134)) = 1.0f;
             }
             MiniGameQuadDraw(&D_0023B4B0);
-            if (((*(s32 *)((u8 *)&D_249810 - 0x67F0)) < 2) && ((s16) (*(s32 *)((u8 *)(&(D_249810)) + 0x2)) < 2)) {
+            if (((*(s32 *)((u8 *)&gMiniGameWins - 0x67F0)) < 2) && ((s16) (*(s32 *)((u8 *)(&(gMiniGameWins)) + 0x2)) < 2)) {
                 if ((*(s32 *)0x249824 == 0) || (var_v0_2 = *(s32 *)0x249824, (((*(s32 *)((u8 *)(gFieldPad) + 0x10)) & 2) != 0))) {
                     *(s32 *)0x249808 = (s16) ((u16) *(s32 *)0x249808 + 1);
                     GphWipeStart(2, 0, 0, 0x250000);
@@ -292,7 +292,7 @@ block_75:
             CamLockSet(1, 0);
             (*(s32 *)((u8 *)(&(camField)) + 0x54)) = 0xCCC;
             (*(s32 *)((u8 *)(&(camField)) + 0x5C)) = 1.0f;
-            if ((s16) (*(s32 *)((u8 *)(&(D_249810)) + 0x2)) < (*(s32 *)((u8 *)&D_249810 - 0x67F0))) {
+            if ((s16) (*(s32 *)((u8 *)(&(gMiniGameWins)) + 0x2)) < (*(s32 *)((u8 *)&gMiniGameWins - 0x67F0))) {
                 ScriptVarWrite(0, 0x12, 2);
                 *(s16 *)0x2497E0 = 1;
             } else {

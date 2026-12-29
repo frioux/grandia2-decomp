@@ -32,7 +32,7 @@ extern f32 (*njSqrtSlot)(f32);
 extern Targets *btlTargetMenu;
 extern f32 (*njSqrtSlot)(f32);
 
-void func_00139648(s32 kind, s32 mode, s32 unused, s32 first, s32 last) {
+void TargetListBuild(s32 kind, s32 mode, s32 unused, s32 first, s32 last) {
     Actor *new_var;
     s32 i;
     s32 i_n2;
