@@ -3,6 +3,7 @@
 #include "field_vec.h"
 #include "slots.h"
 #include "field_mapwall.h"
+#include "field_mappoly.h"
 #include "field_evtarea.h"
 
 #define ABS(x) __builtin_fabsf(x)
@@ -19,17 +20,6 @@ typedef struct {
     f32 y;
     f32 z;
 } Vec3;
-
-typedef struct {
-    s32 kind;
-    Vec3 p0;
-    Vec3 e1;
-    Vec3 e2;
-    Vec3 n;
-    f32 unk34;
-    s32 pad38;
-    s32 attr;
-} Tri;
 
 typedef struct {
     u8 *verts;
@@ -147,7 +137,7 @@ typedef struct {
 /* the polygons of the last search */
 typedef struct {
     s32 count;
-    Tri items[1];
+    MapPoly items[1];
 } TriList;
 
 typedef struct {
@@ -163,9 +153,9 @@ extern s32 gMapPolyGridPoolBase;
 extern u32 gMapPolyGridPoolTop;
 extern u32 gMapPolyGridPoolEnd;
 extern TriList *gMapPolyList;
-extern Tri *gMapPolyBoxTriangle;
-s32 MapPolyBoundsTouchSphere(Vec4 *, Tri *, f32);
-s32 MapPolyPlaneTouchSphere(Vec4 *, Tri *, f32);
+extern MapPoly *gMapPolyBoxTriangle;
+s32 MapPolyBoundsTouchSphere(Vec4 *, MapPoly *, f32);
+s32 MapPolyPlaneTouchSphere(Vec4 *, MapPoly *, f32);
 extern NearList *mapBorderHitList;
 s32 MapWallGetCount(void);
 MapWall *MapWallGet(s32 index);
@@ -179,8 +169,8 @@ extern EvtAreaList *gEvtAreaNearList;
 void DbgDrawSphere(void *, s32, f32);
 void DbgDrawTriangle(Vec3 *, Vec4 *, Vec4 *, u32);
 extern u8 *gFieldWorkBuffer;
-s32 MapPolyHitTest(VuVec4 *, VuVec4 *, f32, Tri *);
-f32 MapPolyHeightAt(VuVec4 *, Tri *);
+s32 MapPolyHitTest(VuVec4 *, VuVec4 *, f32, MapPoly *);
+f32 MapPolyHeightAt(VuVec4 *, MapPoly *);
 extern s32 gMapSphereHitMask;
 extern s32 mapPolyHitFlags;
 void *MapCollSlideChrs(Vec4 *, Vec4 *, f32);
@@ -511,8 +501,8 @@ void MapPolyGridAddModel(Figure *n) {
     } while (n != 0);
 }
 
-void MapPolyAdd(Tri *e) {
-    Tri *d = &gMapPolyList->items[gMapPolyList->count];
+void MapPolyAdd(MapPoly *e) {
+    MapPoly *d = &gMapPolyList->items[gMapPolyList->count];
 
     *d = *e;
     gMapPolyList->count++;
@@ -1010,7 +1000,7 @@ void MapPolyDebugDraw(void *a, f32 la, void *b, void *c, f32 lb) {
     s32 n = gMapPolyList->count;
 
     for (i = 0; i < n; i++) {
-        Tri *t = &gMapPolyList->items[i];
+        MapPoly *t = &gMapPolyList->items[i];
         Vec4 u, v;
 
         u.x = t->p0.x + t->e1.x;
@@ -1069,7 +1059,7 @@ f32 MapPolyGroundHeight(VuVec4 *pos) {
     MapCollCellAt(&half, r);
     n = gMapPolyList->count;
     for (i = 0; i < n; i++) {
-        Tri *t = &gMapPolyList->items[i];
+        MapPoly *t = &gMapPolyList->items[i];
 
         if (MapPolyHitTest(&from, &step, 10.0f, t)) {
             f32 h = MapPolyHeightAt(&to, t);
@@ -1218,7 +1208,7 @@ s32 MapSphereMoveByHeight(VuVec4 *pos, VuVec4 *v) {
     if (gMapSphereHitMask & 1) {
         n = gMapPolyList->count;
         for (i = 0; i < n; i++) {
-            Tri *t = &gMapPolyList->items[i];
+            MapPoly *t = &gMapPolyList->items[i];
 
             if (MapPolyHitTest(&from, &step, 10.0f, t)) {
                 f32 h = MapPolyHeightAt(&to, t);

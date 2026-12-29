@@ -1,32 +1,30 @@
+/* Map collision: pushing a sphere out of the polygons it moved into. */
 #include "common.h"
 #include "slots.h"
 
-typedef struct Tri {
+typedef struct {
     s32 kind;
     f32 v0[3];
     f32 e1[3];
-    u8 pad1C[4];
+    u8 unk1C[0x4];
     f32 e2y;
-    u8 pad24[8];
+    u8 unk24[0x8];
     f32 ny;
-    u8 pad30[0xC];
+    u8 unk30[0xC];
     s32 ground;
 } Tri;
 
-typedef struct Tris {
+typedef struct {
     s32 count;
     Tri tris[1];
 } Tris;
 
 extern Tris *gMapPolyList;
 extern s32 mapPolyHitFlags;
-
 s32 MapPolyHitTest(f32 *, f32 *, f32, Tri *);
 s32 MapPolyWallSlide(f32 *, f32 *, f32, Tri *);
 f32 MapPolyHeightAt(f32 *, Tri *);
 f32 MapPolyNearestVertexHeight(f32 *, Tri *);
-
-#define SQRT(x) sqrtf(x)
 
 /* Changes the move of something at pos for the triangles around it, and
  * returns the kind of the ground it ends on. */
@@ -53,7 +51,7 @@ s32 MapPolyResolve(f32 *vel, f32 *pos, f32 dy) {
     t[0] = pos[0];
     t[1] = pos[1];
     t[2] = pos[2];
-    lim = SQRT(vel[0] * vel[0] + vel[1] * vel[1] + vel[2] * vel[2]);
+    lim = sqrtf(vel[0] * vel[0] + vel[1] * vel[1] + vel[2] * vel[2]);
     if (lim < 50.1f) {
         lim = 50.1f;
     }
