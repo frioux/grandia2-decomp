@@ -1,5 +1,21 @@
 # SLUS_201.94
 
+## Debug interface
+
+The game's own debug UI (0x28FE98 to 0x294610), linked among the libraries:
+windows over a text grid, widgets, menus and a mouse pointer. Shared types are
+in `include/dbg.h`.
+
+| Address | File | What it is |
+| --- | --- | --- |
+| 0028FE98 | `dbg_font.c` | the font image, drawing characters and strings |
+| 00290358 | `dbg_window.c` | the packet, the window list, drawing and input |
+| 00291150 | `dbg_cursor.c` | the pointer's image, reading the mouse |
+| 00291640 | `dbg_widget.c` | drawing widgets, their reaction to pointer and keys (two constructors in assembly follow) |
+| 00292CB0 | `dbg_widget_create.c` | widget constructors, list and text boxes |
+| 00293470 | `dbg_menu.c` | menus: drawing, tracking, measuring (two functions in assembly follow) |
+| 002943A0 | `dbg_menu_popup.c` | creating and popping up menus |
+
 ## Libraries
 
 Sony's SDK and the toolchain's libraries, linked from 0x27C218 to the end
