@@ -56,7 +56,7 @@ typedef struct {
     s32 unk0;
     s32 bank;
     void *data;
-    s32 unkC;
+    void *unkC;
 } SdBankRequest;
 
 #define SOUND_HANDLE_STREAM_A 0x7E
