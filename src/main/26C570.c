@@ -1,4 +1,3 @@
-/* score 520: how the GIF tag of the vertices is put together (the disc joins count and NREG first), and the order of two shifts. */
 #include "common.h"
 
 typedef struct {
@@ -42,9 +41,21 @@ extern s32 thFloatToFixed4(f32);
 extern void vifDirectSend(Qword *, s32);
 extern void scePrintf(char *, ...);
 
-#define PUT(V, A) { u64 *p = (u64 *)&thPacketBuffer[n]; p[0] = (V); p[1] = (A); } n++
-#define PUTX(V) PUTR(V, 0x512)
-#define PUTR(V, A) { u64 *p = (u64 *)&thPacketBuffer[n]; p[1] = (A); p[0] = (V); } n++
+#define PUT(V, A)                              \
+    {                                          \
+        u64 *p = (u64 *)&thPacketBuffer[n];    \
+        p[0] = (V);                            \
+        p[1] = (A);                            \
+    }                                          \
+    n++
+#define PUTR(V, A)                             \
+    {                                          \
+        u64 *p = (u64 *)&thPacketBuffer[n];    \
+        p[1] = (A);                            \
+        p[0] = (V);                            \
+    }                                          \
+    n++
+
 /* Draw count vertices of a polygon in screen space as one GIF packet. */
 void __th_MakePolygonPacket(Tex *tex, void *vertices, s32 count, s32 flags, u32 clut) {
     s32 n;
@@ -54,15 +65,21 @@ void __th_MakePolygonPacket(Tex *tex, void *vertices, s32 count, s32 flags, u32 
     s32 reload;
     s32 i;
     s32 type;
-    s32 primS;
-    u64 q, rl;
-    u64 mask, prim, zbuf, zbp, tag;
+    s32 prim;
+    u64 mask, zbuf, zbp, tag, primTag;
     f32 x, y, z, u, v;
     u32 color;
     s32 r, g, b, a;
 
-    textured = 1; n = 0; blend = 0;
-    trans = flags >> 1; trans &= 1; filter = flags >> 10; filter &= 1; src = (u32)flags >> 28; dst = (flags >> 24) & 0xF;
+    textured = 1;
+    n = 0;
+    blend = 0;
+    trans = flags >> 1;
+    trans &= 1;
+    filter = flags >> 10;
+    filter &= 1;
+    src = (u32)flags >> 28;
+    dst = (flags >> 24) & 0xF;
     if (src != njBlendSrcMode || dst != njBlendDstMode) {
         njBlendSrcMode = src;
         njBlendDstMode = dst;
@@ -110,18 +127,35 @@ void __th_MakePolygonPacket(Tex *tex, void *vertices, s32 count, s32 flags, u32 
     } else {
         mask = 0;
     }
-    { u64 *p = (u64 *)&thPacketBuffer[n]; p[1] = 0x4E; }
+    {
+        u64 *p = (u64 *)&thPacketBuffer[n];
+
+        p[1] = 0x4E;
+    }
     zbp = gsGetZbufPage();
     zbuf = (mask << 32) | 0x3A000000;
-    { u64 *p = (u64 *)&thPacketBuffer[n]; p[0] = zbp | zbuf; }
+    {
+        u64 *p = (u64 *)&thPacketBuffer[n];
+
+        p[0] = zbp | zbuf;
+    }
     n++;
     if (flags & 0x40) {
         PUTR(0, 8);
     } else if (flags & 0x1800) {
         s32 cu, cv;
- if (flags & 0x800) cu = 1; else cu = 0;
- if (flags & 0x1000) cv = 1; else cv = 0;
- PUT(cu | (cv << 2), 8);
+
+        if (flags & 0x800) {
+            cu = 1;
+        } else {
+            cu = 0;
+        }
+        if (flags & 0x1000) {
+            cv = 1;
+        } else {
+            cv = 0;
+        }
+        PUT(cu | (cv << 2), 8);
     }
     if (flags & 1) {
         type = 5;
@@ -136,11 +170,18 @@ void __th_MakePolygonPacket(Tex *tex, void *vertices, s32 count, s32 flags, u32 
     } else {
         type = 4;
     }
-#define PR(x) ((textured << 4) | 8 | (type | (blend << 6)))
-    primS = type | (1 << 3) | (textured << 4) | (blend << 6);
-    q = ((u64)primS << 47) | (1UL << 46);
-    PUTR(q | ((count | 0x8000) | (3UL << 60)), 0x512);
+    prim = type | (1 << 3) | (textured << 4) | (blend << 6);
+    tag = (3UL << 60) | (count | 0x8000);
+    primTag = ((u64)prim << 47) | (1UL << 46);
     i = 0;
+    tag |= primTag;
+    {
+        Qword *p = thPacketBuffer;
+
+        p[n].reg.value = tag;
+        p[n].reg.address = 0x512;
+        n++;
+    }
     for (; i < count; i++) {
         if (textured) {
             x = ((VertexTex *)vertices)[i].x;
@@ -165,8 +206,8 @@ void __th_MakePolygonPacket(Tex *tex, void *vertices, s32 count, s32 flags, u32 
         if (textured) {
             r = (color >> 17) & 0x7F;
             g = (color >> 9) & 0x7F;
-            b = (color >> 1) & 0x7F;
             a = color >> 24;
+            b = (color >> 1) & 0x7F;
             if (a == 0x80) {
                 a = 0x7F;
             } else {
