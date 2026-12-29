@@ -1,4 +1,4 @@
-/* score 705. The face loop allocates its float registers differently. */
+/* score 50. s2 and s3 are swapped: turned (5 refs, 110 insns) must be allocated before the address of c (5 refs, 80 insns). */
 #include "common.h"
 #include "slots.h"
 
@@ -36,95 +36,98 @@ s32 EvtAreaHitBox(f32 *pos, f32 r, Area *a) {
     Vec4 n;
     Vec4 c;
     Vec4 at;
-    f32 x;
-    f32 y;
-    f32 z;
-    f32 sx;
-    f32 sy;
-    f32 sz;
-    f32 cx;
-    f32 cy;
-    f32 cz;
-    f32 nx;
-    f32 ny;
-    f32 nz;
-    f32 dx;
-    f32 dy;
-    f32 dz;
+    f32 ax, ay, az;
+    f32 sx, sy, sz;
+    f32 cx, cy, cz;
+    f32 nx, ny, nz;
+    f32 x, y, z;
+    f32 *p;
     s32 turned;
     s32 hit;
     s32 i;
     s8 flags;
+
     flags = a->flags;
     hit = 1;
-    turned = 1;
-    if (!(flags & 4)) {
-        turned = 0;
+    turned = 0;
+    if (flags & 4) {
+        turned = 1;
     }
     njPushMatrixEx();
-    x = a->pos[0];
-    y = a->pos[1];
-    z = a->pos[2];
+    ax = a->pos[0];
+    ay = a->pos[1];
+    az = a->pos[2];
     if (a->link != 0) {
-        x += a->link->pos[0];
-        y += a->link->pos[1];
-        z += a->link->pos[2];
+        ax += a->link->pos[0];
+        ay += a->link->pos[1];
+        az += a->link->pos[2];
     }
-    sx = 1.0f;
-    sy = 1.0f;
-    sz = 1.0f;
+    sx = sy = sz = 1.0f;
     if (flags & 8) {
         sx = a->scale[0];
         sy = a->scale[1];
         sz = a->scale[2];
     }
     for (i = 0; i < 6; i++) {
-        f32 *f = &D_00238F08[i].x;
-        nx = *(f++);
-        ny = *(f++);
-        nz = *f;
-        cx = ((a->half[0] * 0.5f) * sx) * nx;
-        cy = ((a->half[1] * 0.5f) * sy) * ny;
-        cz = ((a->half[2] * 0.5f) * sz) * nz;
+        p = &D_00238F08[i].x;
+        nx = *p++;
+        ny = *p++;
+        nz = *p;
+        x = a->half[0];
+        y = a->half[1];
+        z = a->half[2];
+        x *= 0.5f;
+        y *= 0.5f;
+        z *= 0.5f;
+        x *= sx;
+        y *= sy;
+        z *= sz;
+        x *= nx;
+        y *= ny;
+        z *= nz;
         if (turned) {
-            cx += a->ofs[0];
-            cy += a->ofs[1];
-            cz += a->ofs[2];
+            cx = a->ofs[0];
+            cy = a->ofs[1];
+            cz = a->ofs[2];
+            x += cx;
+            y += cy;
+            z += cz;
+            c.x = x;
+            c.y = y;
+            c.z = z;
+            c.w = 1.0f;
+            at.x = ax;
+            at.y = ay;
+            at.z = az;
+            at.w = 1.0f;
             n.x = nx;
             n.y = ny;
             n.z = nz;
             n.w = 0.0f;
-            c.x = cx;
-            c.y = cy;
-            c.z = cz;
-            c.w = 1.0f;
-            at.x = x;
-            at.y = y;
-            at.z = z;
-            at.w = 1.0f;
             njUnitMatrix(0);
             MtxTranslateVec(&at);
             MtxRotateVec(a->rot);
             MtxTransformFull(&n, &n);
             MtxTransformFull(&c, &c);
             cx = c.x;
-            do {
-                cy = c.y;
-            }
-            while (0);
+            cy = c.y;
             cz = c.z;
             nx = n.x;
             ny = n.y;
             nz = n.z;
         } else {
-            cx = cx + x;
-            cy = cy + y;
-            cz = cz + z;
+            cx = x + ax;
+            cy = y + ay;
+            cz = z + az;
         }
-        dx = pos[0] - cx;
-        dy = pos[1] - cy;
-        dz = pos[2] - cz;
-        if (r < (((dy * ny) + (dx * nx)) + (dz * nz))) {
+        p = pos;
+        x = *p++;
+        y = *p++;
+        z = *p;
+        x -= cx;
+        y -= cy;
+        z -= cz;
+        if (r < x * nx + y * ny + z * nz) {
             hit = 0;
             break;
         }

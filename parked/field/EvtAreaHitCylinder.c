@@ -51,9 +51,15 @@ s32 EvtAreaHitCylinder(Vec4 *pos, Area *a, f32 r) {
         base.y += a->link->pos[1];
         base.z += a->link->pos[2];
     }
+    if (flags & 4) {
     low.x = base.x + a->ofs[0];
     low.y = base.y + a->ofs[1];
     low.z = base.z + a->ofs[2];
+    } else {
+    low.x = base.x + a->ofs[0];
+    low.y = base.y + a->ofs[1];
+    low.z = base.z + a->ofs[2];
+    }
     if (flags & 8) {
         radius *= a->scale[0];
         height *= a->scale[1];
@@ -79,7 +85,8 @@ s32 EvtAreaHitCylinder(Vec4 *pos, Area *a, f32 r) {
     VecScale3EvtArea(&d, t * len2);
     VecSubEvtArea(&closest, &axis, &d);
     closest.w = 0.0f;
-    if (r * r < VuVecDot(&closest, &closest)) {
+    r *= r;
+    if (r < VuVecDot(&closest, &closest)) {
         return 0;
     }
     return 1;

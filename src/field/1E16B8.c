@@ -1,4 +1,3 @@
-/* score 480. The float registers of the three distance tests are numbered differently. */
 #include "common.h"
 #include "slots.h"
 
@@ -37,20 +36,20 @@ s32 EvtAreaHitCapsule(f32 *pos, f32 r, Area *a) {
     f32 len2;
     f32 inv;
     f32 len;
-    f32 t;
+    f32 x, y, z;
     f32 *va = &a->a.x;
     f32 *vb = &a->b.x;
     p.x = pos[0] - a->pos[0];
     p.y = pos[1] - a->pos[1];
     p.z = pos[2] - a->pos[2];
     if (a->flags & 8) {
-        f32 s = a->scale[0];
-        va[0] *= s;
-        va[1] *= s;
-        va[2] *= s;
-        vb[0] *= s;
-        vb[1] *= s;
-        vb[2] *= s;
+        z = a->scale[0];
+        va[0] *= z;
+        va[1] *= z;
+        va[2] *= z;
+        vb[0] *= z;
+        vb[1] *= z;
+        vb[2] *= z;
     }
     dx = a->b.x - a->a.x;
     dy = a->b.y - a->a.y;
@@ -61,31 +60,37 @@ s32 EvtAreaHitCapsule(f32 *pos, f32 r, Area *a) {
     len2 = ((dx * dx) + (dy * dy)) + (dz * dz);
     inv = InvSqrt(len2);
     len = sqrtf(len2);
-    t = (((dx * ex) + (dy * ey)) + (dz * ez)) * inv;
-    if (len < t) {
-        f32 x = p.x - a->a.x;
-        f32 y = p.y - a->a.y;
-        f32 z = p.z - a->a.z;
-        if (((z * z) + ((x * x) + (y * y))) < (r * r)) {
+    z = (((dx * ex) + (dy * ey)) + (dz * ez)) * inv;
+    if (len < z) {
+        x = p.x;
+        y = p.y;
+        z = p.z;
+        x -= a->a.x;
+        y -= a->a.y;
+        z -= a->a.z;
+        if ((x * x + y * y + z * z) < (r * r)) {
             return 1;
         }
         return 0;
     }
-    if (t < 0.0f) {
-        f32 x = p.x - a->a.x;
-        f32 y = p.y - a->a.y;
-        f32 z = p.z - a->a.z;
-        if (((z * z) + ((x * x) + (y * y))) < (r * r)) {
+    if (z < 0.0f) {
+        x = p.x;
+        y = p.y;
+        z = p.z;
+        x -= a->a.x;
+        y -= a->a.y;
+        z -= a->a.z;
+        if ((x * x + y * y + z * z) < (r * r)) {
             return 1;
         }
         return 0;
     }
-    t *= inv;
+    z *= inv;
     {
-        f32 x = ex - (dx * t);
-        f32 y = ey - (dy * t);
-        f32 z = ez - (dz * t);
-        if ((r * r) < ((z * z) + ((x * x) + (y * y)))) {
+        x = ex - (dx * z);
+        y = ey - (dy * z);
+        z = ez - (dz * z);
+        if ((r * r) < (x * x + y * y + z * z)) {
             return 0;
         }
     }
