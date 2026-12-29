@@ -127,4 +127,7 @@ extern void BtlSpriteDraw3d(SpriteStyle *style, const SpriteFrame *frame, f32 x,
 extern void BtlSpriteDraw3dStrip(SpriteStyle *style, const SpriteFrame *frame, f32 x, f32 y, f32 z, f32 depth);
 extern void UtilWorldToScreen(s32 matrix, NJS_VECTOR *point, f32 *out);
 
+/* the alpha part of a colour, from a value up to 0xFF000000 */
+#define ALPHA(value) ((u32)(value) & 0xFF000000)
+
 #endif

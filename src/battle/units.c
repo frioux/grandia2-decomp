@@ -574,9 +574,9 @@ void UnitDraw(Actor *unit) {
         model->ang[1] = unit->angle;
         model->pos.z = unit->position.z + unit->shake.z;
         model->ang[2] = unit->angleZ;
-        model->scl.x = unit->scale[0];
-        model->scl.y = unit->scale[1];
-        model->scl.z = unit->scale[2];
+        model->scl.x = unit->scale.x;
+        model->scl.y = unit->scale.y;
+        model->scl.z = unit->scale.z;
         if (modelNodeHook.top >= 0) {
             ((void (*)(s32, f32))*(s32 *)njSetCnkMotionSlot)(unit->motion, unit->frame);
             if (!EnvLightPickNearest(&unit->position, unit)) {

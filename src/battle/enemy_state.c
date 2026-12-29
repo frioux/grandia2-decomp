@@ -368,9 +368,9 @@ void BtlEnemyStateDie(Actor *actor) {
                 actor->push -= 1.0f;
             }
             actor->angle += 0x1C00;
-            actor->scale[0] = Random() * SLOT(f32 (*)(s32), 0x100598)(actor->time << 9);
-            actor->scale[1] = Random() * SLOT(f32 (*)(s32), 0x100598)(actor->time << 9);
-            actor->scale[2] = Random() * SLOT(f32 (*)(s32), 0x100598)(actor->time << 9);
+            actor->scale.x = Random() * SLOT(f32 (*)(s32), 0x100598)(actor->time << 9);
+            actor->scale.y = Random() * SLOT(f32 (*)(s32), 0x100598)(actor->time << 9);
+            actor->scale.z = Random() * SLOT(f32 (*)(s32), 0x100598)(actor->time << 9);
             if (actor->time >= 0x20) {
                 if (btlEnemiesLeft > 0 && btlActingUnit == 0xC) {
                     CameraStart(1, 0x80, 0, 0);

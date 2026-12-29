@@ -51,15 +51,11 @@ typedef struct {
 extern AfterimageSnap fxAfterimageSnap;
 extern SpriteFrame btlSparkSprite[];
 extern BtlTexList btlShadowTexList;
-extern u32 __fixunssfsi(f32);
 
 void BtlSparkBurstUpdate(s32 slot);
 void SparkDraw(s32 slot);
 void BtlShardBurstUpdate(s32 slot);
 void BtlShardBurstDraw(s32 slot);
-
-/* the alpha of a colour, from 0 to 1 */
-#define ALPHA(level) (__fixunssfsi((level) * 4278190080.0f) & 0xFF000000)
 
 void BtlSparksInit(void) {
     SparkEffect *effect = btlSparks;
@@ -258,7 +254,7 @@ void SparkDraw(s32 slot) {
     style.flags = 0;
     spark = ((SparkBurst *)btlSparks[slot].work)->sparks;
     for (i = 0; i < BURST_SPARKS; i++, spark++) {
-        njSetQuadTexture(btlSparks[slot].type + 7, ALPHA(spark->life) | 0xFFFFFF);
+        njSetQuadTexture(btlSparks[slot].type + 7, ALPHA(spark->life * 4278190080.0f) | 0xFFFFFF);
         BtlSpriteDraw3d(&style, btlSparkSprite, spark->p.x, spark->p.y, spark->p.z, 0.0f);
     }
     njQuadTextureEnd();
@@ -359,7 +355,7 @@ void BtlShardBurstDraw(s32 slot) {
             }
             color = (((s32)(glow * 8388608.0f) & 0xFF0000) + 0x7F0000) |
                     (((s32)(glow * 40960.0f) & 0xFF00) + 0x5F00) | ((s32)(glow * 255.0f) & 0xFF);
-            color |= ALPHA(shard->life);
+            color |= ALPHA(shard->life * 4278190080.0f);
             corner[1].color = corner[2].color = corner[0].color = color;
             corner[0].x += shard->p.x;
             corner[0].y = y0 + shard->p.y;

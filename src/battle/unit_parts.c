@@ -75,7 +75,7 @@ void UnitPartsUpdate(Actor *unit) {
         njUnitMatrix(0);
         njTranslate(0, unit->position.x, unit->position.y, unit->position.z);
         njRotateXYZ(0, unit->angleX, unit->angle, unit->angleZ);
-        njScale(0, unit->scale[0], unit->scale[1], unit->scale[2]);
+        njScale(0, unit->scale.x, unit->scale.y, unit->scale.z);
         njCnkNextMotionNode();
         trail = (f32 *)btlUnitSpheres[unit->index];
         end = trail;

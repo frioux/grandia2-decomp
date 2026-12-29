@@ -602,7 +602,7 @@ void BtlPartyCreate(Formation *formation) {
                 actor->angleX = 0;
                 actor->angle = 0;
                 actor->turning = 0;
-                actor->scale[0] = actor->scale[1] = actor->scale[2] = 1.0f;
+                actor->scale.x = actor->scale.y = actor->scale.z = 1.0f;
                 actor->light[0] = actor->light[1] = actor->light[2] = actor->light[3] = 0.0f;
                 actor->fade = 1.0f;
                 actor->turnPhase = 0;

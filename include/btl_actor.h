@@ -171,7 +171,7 @@ typedef struct Actor {
     s32 angle;              /* +0xA8: about the vertical */
     s32 angleZ;
     s32 turning;            /* +0xB0 */
-    f32 scale[3];           /* +0xB4 */
+    ActorVec scale;         /* +0xB4 */
     s32 turnPhase;          /* +0xC0: TURN_... */
     f32 gaugePlace;         /* +0xC4: of its mark on the turn gauge */
     f32 charge;             /* +0xC8: the wait for its turn, 1 to 0 */
