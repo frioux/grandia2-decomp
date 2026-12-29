@@ -1,4 +1,3 @@
-/* PARKED at score 2495: register allocation and instruction order differ. */
 #include "common.h"
 #include "field_debug.h"
 #include "slots.h"
@@ -16,7 +15,6 @@ extern s32 D_00246554;
 extern s32 D_00246558;
 extern s32 gDebugScenarioPage;
 
-
 void DebugFlagsTestPage(u8 mode) {
     char lines[32][128];
     char hexHeader[] = STR_0023DD68;
@@ -26,14 +24,18 @@ void DebugFlagsTestPage(u8 mode) {
     u8 *flags;
     char *s;
     s32 step;
+    s32 i;
+    s32 j;
     s32 k;
+    s32 d;
+    s8 c;
     save = gSaveData;
     njPrintColor(0xFFC0C0C0);
     njPrintC(0xA0002, STR_0023DDB8);
     switch (mode) {
-        case 0:
-        case 1:
-            if (gFieldPad->held & 0x200) {
+    case 0:
+    case 1:
+        if (gFieldPad->held & 0x200) {
             if (gFieldPad->pressed & 0x40) {
                 D_00236B2C--;
             }
@@ -51,8 +53,7 @@ void DebugFlagsTestPage(u8 mode) {
                 if (gFieldPad->pressed & 0x10) {
                     step = 1;
                     D_00246554 = 0;
-                } else
-                    if (D_00246554 >= 5) {
+                } else if (D_00246554 >= 5) {
                     D_00246554 = 0;
                     step = 1;
                 }
@@ -62,8 +63,7 @@ void DebugFlagsTestPage(u8 mode) {
                 if (gFieldPad->pressed & 0x20) {
                     step = -1;
                     D_00246558 = 0;
-                } else
-                    if (D_00246558 >= 5) {
+                } else if (D_00246558 >= 5) {
                     D_00246558 = 0;
                     step = -1;
                 }
@@ -83,9 +83,9 @@ void DebugFlagsTestPage(u8 mode) {
                 gDebugScenarioPage += 2;
             }
         }
-            break;
-        case 2:
-            if (gFieldPad->held & 0x200) {
+        break;
+    case 2:
+        if (gFieldPad->held & 0x200) {
             if (!(gFieldPad->held & 2)) {
                 if (gFieldPad->pressed & 0x10) {
                     D_00236B30 -= 0x10;
@@ -99,9 +99,6 @@ void DebugFlagsTestPage(u8 mode) {
                 if (gFieldPad->pressed & 0x80) {
                     D_00236B30++;
                 }
-                do {
-                }
-                while (0);
                 if (D_00236B30 >= 0x161) {
                     D_00236B30 = 0x15F;
                 }
@@ -112,19 +109,27 @@ void DebugFlagsTestPage(u8 mode) {
                 p = save->flags;
                 p += D_00236B28 + (D_00236B30 >> 1);
                 if (gFieldPad->pressed & 0x10) {
-                    *p += (D_00236B30 & 1) ? (1) : (0x10);
+                    if (D_00236B30 & 1) {
+                        *p += 1;
+                    } else {
+                        *p += 0x10;
+                    }
                 }
                 if (gFieldPad->pressed & 0x20) {
-                    *p -= (D_00236B30 & 1) ? (1) : (0x10);
+                    if (D_00236B30 & 1) {
+                        *p -= 1;
+                    } else {
+                        *p -= 0x10;
+                    }
                 }
             }
             if (gFieldPad->pressed & 0x20000) {
                 gDebugScenarioPage -= 2;
             }
         }
-            break;
-        case 3:
-            if (gFieldPad->held & 0x200) {
+        break;
+    case 3:
+        if (gFieldPad->held & 0x200) {
             if (!(gFieldPad->held & 2)) {
                 if (gFieldPad->pressed & 0x10) {
                     D_00236B30 -= 0x20;
@@ -159,49 +164,51 @@ void DebugFlagsTestPage(u8 mode) {
                 gDebugScenarioPage -= 2;
             }
         }
-            break;
+        break;
     }
     flags = save->flags;
     p = flags + D_00236B28;
     if (!(mode & 1)) {
-        s32 i;
-            s32 j;
         for (i = 0; i < 22; i++) {
             s = lines[i];
             for (j = 0; j < 8; j++) {
-                u8 c = p[j];
-                s32 high = c >> 4;
-                s32 low = c & 0xF;
-                *(s++) = ' ';
-                *(s++) = (high >= 10) ? (high + 0x37) : (high + '0');
-                do {
-                    *(s++) = (low >= 10) ? (low + 0x37) : (low + '0');
+                c = p[j];
+                *s++ = ' ';
+                d = (c >> 4) & 0xF;
+                if (d >= 10) {
+                    *s = d + 0x37;
+                } else {
+                    *s = d + 0x30;
                 }
-                while (0);
+                s++;
+                d = c & 0xF;
+                if (d >= 10) {
+                    *s = d + 0x37;
+                } else {
+                    *s = d + 0x30;
+                }
+                s++;
             }
-            *(s++) = ' ';
+            *s++ = ' ';
             for (j = 0; j < 8; j++) {
-                *(s++) = *(p++);
+                *s++ = *p++;
             }
             *s = 0;
-            njPrint((i + 9) | 0x10000, STR_0023DDC8, D_00236B28 + (i * 8), lines[i]);
+            njPrint((i + 9) | 0x10000, STR_0023DDC8, D_00236B28 + i * 8, lines[i]);
         }
-        (*((void (**)()) njPrintCSlot))(0x10007, hexHeader, k);
+        njPrintC(0x10007, hexHeader);
     } else {
-        s32 i;
-            s32 j;
         for (i = 0; i < 22; i++) {
             s = lines[i];
-            do {
-            } while (0);
             for (j = 0; j < 4; j++) {
-                s8 c = p[j];
-                *(s++) = ' ';
+                c = p[j];
+                *s++ = ' ';
                 for (k = 0; k < 8; k++) {
-                    if (((c >> (7 - k)) & 1) != 1) {
-                        *(s++) = '0';
+                    d = (c >> (7 - k)) & 1;
+                    if (d == 1) {
+                        *s++ = '1';
                     } else {
-                        *(s++) = '1';
+                        *s++ = '0';
                     }
                 }
             }
@@ -209,23 +216,25 @@ void DebugFlagsTestPage(u8 mode) {
                 p++;
             }
             *s = 0;
-            njPrint((i + 9) | 0x10000, STR_0023DDC8, D_00236B28 + (i * 4), lines[i]);
+            njPrint((i + 9) | 0x10000, STR_0023DDC8, D_00236B28 + i * 4, lines[i]);
         }
         njPrintC(0x10007, bitHeader);
     }
     njPrint(0x20006, STR_0023DDD0, D_00236B28);
     njPrintColor(0xFFFFFF00);
     switch (mode) {
-        case 0:
-        case 1:
-            njPrintC(((D_00236B2C + 0xD) << 16) | 5, STR_0023DDE0);
-            break;
-        case 2:
-            njPrintC((((((D_00236B30 & 0xE) >> 1) + 9) + (D_00236B30 & 0xF)) << 16) | ((((u32) D_00236B30) >> 4) + 8), STR_0023DDE0);
-            break;
-        case 3:
-            njPrintC((((((D_00236B30 & 0x18) >> 3) + 9) + (D_00236B30 & 0x1F)) << 16) | ((((u32) D_00236B30) >> 5) + 8), STR_0023DDE0);
-            break;
+    case 0:
+    case 1:
+        njPrintC(((D_00236B2C + 0xD) << 16) | 5, STR_0023DDE0);
+        break;
+    case 2: {
+        s32 x = ((D_00236B30 & 0xE) >> 1) + 9;
+        njPrintC(((D_00236B30 & 0xF) + x) << 16 | (((u32) D_00236B30 >> 4) + 8), STR_0023DDE0);
+    } break;
+    case 3: {
+        s32 x = ((D_00236B30 & 0x18) >> 3) + 9;
+        njPrintC(((D_00236B30 & 0x1F) + x) << 16 | (((u32) D_00236B30 >> 5) + 8), STR_0023DDE0);
+    } break;
     }
     njPrintColor(0xFFC0C0C0);
 }

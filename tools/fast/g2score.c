@@ -322,14 +322,19 @@ static int rodata_base(const struct object *ob, char **funcs, int nfunc, uint32_
     return best >= 0;
 }
 
-/* words of .rodata that are not the disc's at `base`, jump tables relocated */
+/* words of .rodata that are not the disc's at `base`, with the jump tables and
+ * the initial values of pointers relocated */
 static int rodata_differs(const struct object *ob, uint32_t base, char **funcs, int nfunc) {
     unsigned char *data = xalloc(NULL, ob->rodatasize);
     memcpy(data, ob->rodata, ob->rodatasize);
     for (size_t i = 0; i < ob->nrorel; i++) {
         uint32_t offset = ob->rorel[i].r_offset, addend = le32(data + offset), value = 0;
-        /* the function the target is in gives .text its address */
-        for (size_t s = 0; s < ob->nsym; s++) {
+        const char *symbol = symbol_name(ob, ELF32_R_SYM(ob->rorel[i].r_info));
+        if (!strcmp(symbol, ".rodata")) value = base + addend;
+        else if (strcmp(symbol, ".text")) {
+            if (resolve(symbol, &value)) value += addend;
+        } else for (size_t s = 0; s < ob->nsym; s++) {
+            /* the function the target is in gives .text its address */
             const Elf32_Sym *fn = &ob->symtab[s];
             uint32_t address;
             if (ELF32_ST_TYPE(fn->st_info) == STT_FUNC && fn->st_shndx && addend >= fn->st_value &&
