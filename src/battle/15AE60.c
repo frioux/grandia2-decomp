@@ -1,9 +1,7 @@
-/* Parked: score 1506. 32 bytes short: the disc keeps more constants in saved registers. */
 #include "common.h"
 #include "slots.h"
-#pragma nosched
 
-typedef struct  {
+typedef struct {
     u8 unk0[0x14];
     s16 cost;
     s8 type;
@@ -12,7 +10,7 @@ typedef struct  {
     u8 status;
     u8 unk31[0x3B];
 } Move;
-typedef struct  {
+typedef struct {
     s32 index;
     u8 unk4[0x44];
     s32 state;
@@ -34,6 +32,7 @@ s32 func_0015AE60(void) {
     s32 i;
     s32 j;
     s32 bit;
+    Actor *actor;
 
     for (i = 0; i < 4; i++) {
         score[i] = 0.0f;
@@ -41,13 +40,12 @@ s32 func_0015AE60(void) {
 
             for (bit = 1; bit < 0x80; bit *= 2) {
                 if (btlUnits[i].status & bit) {
-                    for (j = 0; j < 4; j++) {
-                        Actor *actor = &btlUnits[j];
-
+                    actor = btlUnits;
+                    for (j = 0; j < 4; j++, actor++) {
                         if (actor->state == 0xA0 && actor->target < 4) {
                             Move *move = &gPartyMoves[actor->move];
-
-                            if ((move->type < 5 || move->type == 8) && (move->status & bit) && (actor->target == i || move->kind == 3)) {
+                            if ((move->type < 5 || move->type == 8) && (move->status & bit) &&
+                                (actor->target == i || move->kind == 3)) {
                                 break;
                             }
                         }
@@ -60,7 +58,7 @@ s32 func_0015AE60(void) {
         }
     }
     for (i = 0; i < 4; i++) {
-        score[i] += ((s32 (*)(void))*(s32 *)syRandSlot)() * 0.000030517578f * 0.5f;
+        score[i] += ((s32 (*)(void)) * (s32 *)syRandSlot)() * 0.000030517578f * 0.5f;
     }
     best = 2.0f;
     pick = 4;
