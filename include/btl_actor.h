@@ -85,7 +85,9 @@ typedef struct Actor {
     s32 item;               /* +0x170: worn, an index in gItems */
     u8 unk174[0x4C];
     s32 status;             /* +0x1C0 */
-    u8 unk1C4[0x3C];
+    u8 unk1C4[0x24];
+    s32 aiOnly;             /* +0x1E8: takes no orders from the player */
+    u8 unk1EC[0x14];
     s32 patience;           /* +0x200 */
     u8 unk204[4];
     s32 boosts[4];          /* +0x208: the stat changes shown over it */

@@ -1,4 +1,6 @@
+/* Draws the wheel of commands and the mark on the target. */
 #include "common.h"
+#include "btl_cmd_menu.h"
 #include "ninja.h"
 #include "slots.h"
 
@@ -41,6 +43,8 @@
 #define njSetTextureFn ((s32 (*)(void *)) * (s32 *)njSetTextureSlot)
 #undef njSinFn
 #define njSinFn ((f32 (*)(s32)) * (s32 *)njSinSlot)
+#define DrawModel ((void (*)(NJS_OBJECT *)) * (s32 *)njCnkEasyDrawObjectSlot)
+#define SetBank ((void (*)(s32)) * (s32 *)njTextureFilterModeSlot)
 
 typedef struct {
     f32 x;
@@ -52,63 +56,6 @@ typedef struct {
     f32 y;
     f32 z;
 } Vec;
-
-typedef struct {
-    f32 x;
-    f32 z;
-} Ground;
-
-typedef struct {
-    u8 unk0[0x58];
-    s32 target;
-} Command;
-
-typedef struct {
-    s32 kind;
-    s32 timer;
-    s32 unk8;
-    s32 selected;
-    Point cursor;
-    Command *command;
-    s32 busy;
-    s32 angle;
-    s32 unk24;
-    s32 tilt;
-    f32 pulse;
-    Point window;
-    s32 noEscape;
-    u8 unk3C[0x38];
-    s32 closing;
-    s32 ring;
-    u8 unk7C[0x10];
-    s32 ringKind;
-    Ground spots[5];
-    s32 spot;
-    s32 marked;
-    Point mark;
-} Gate;
-
-typedef struct {
-    u8 unk0[8];
-    f32 x;
-    f32 y;
-    f32 z;
-    u8 unk14[4];
-    s32 angle;
-    u8 unk1C[4];
-    f32 sx;
-    f32 sy;
-    f32 sz;
-} Model;
-
-typedef struct {
-    s32 id;
-    u8 unk4[0x7C];
-    Vec position;
-    u8 unk8C[0xC];
-    Vec offset;
-    u8 unkA4[0x1B0];
-} Unit;
 
 typedef struct {
     f32 x;
@@ -134,7 +81,7 @@ typedef struct {
     f32 sy;
     s32 unk8;
     s32 unkC;
-    u8 pad[0x10];
+    u8 unk10[0x10];
 } Scale;
 
 typedef struct {
@@ -154,14 +101,13 @@ typedef struct {
     u8 unk0[0x40];
 } Object;
 
-extern Gate *btlTargetMenu;
 extern void *D_001703A4;
-extern Model *btlTargetAllyModel;
 extern void *btlTargetAllyTextures;
-extern Model *btlTargetEnemyModel;
 extern void *btlTargetEnemyTextures;
-extern Model *D_001703B8;
-extern Unit btlUnits[];
+extern Actor btlUnits[];
+extern NJS_OBJECT *btlTargetAllyModel;
+extern NJS_OBJECT *btlTargetEnemyModel;
+extern NJS_OBJECT *D_001703B8;
 extern u8 btlFxTexList[];
 extern void *btlMenuTextures;
 extern u8 D_001689A0[];
@@ -175,9 +121,6 @@ extern void BtlSetScreen(View *);
 extern void BtlDrawSprite2D(Sprite *, s32, s32, f32);
 extern void BtlSpriteDraw(Scale *, const Glyph *, f32, f32, f32);
 
-#define DrawModel ((void (*)(Model *)) * (s32 *)njCnkEasyDrawObjectSlot)
-#define SetBank ((void (*)(s32)) * (s32 *)njTextureFilterModeSlot)
-
 void CommandWheelDraw(void) {
     View view;
     Object object;
@@ -188,8 +131,8 @@ void CommandWheelDraw(void) {
     View full;
     Scale scale;
     Vertex quad[3];
-    Model *model;
-    Unit *unit;
+    NJS_OBJECT *model;
+    Actor *unit;
     s32 i;
     s32 n;
     f32 t;
@@ -198,32 +141,32 @@ void CommandWheelDraw(void) {
     if (btlTargetMenu == 0) {
         return;
     }
-    if (btlTargetMenu->kind == 0x45) {
+    if (btlTargetMenu->state == 0x45) {
         njSetTextureFn(btlTargetAllyTextures);
         njCnkSetEasyLightColorFn(1.0f, 1.0f, 1.0f);
         njCnkSetEasyLightIntensityFn(0.0f, 1.0f);
         njCnkSetEasyLightFn(1.0f, 0.0f, 0.0f);
-        D_001703B8->y = 0.0f;
-        D_001703B8->x = btlTargetMenu->spots[btlTargetMenu->spot].x;
-        D_001703B8->z = btlTargetMenu->spots[btlTargetMenu->spot].z;
-        D_001703B8->angle = btlTargetMenu->timer * 0x555;
-        D_001703B8->sy = njSinFn(D_001703B8->angle) * 0.1f + 1.0f;
-        D_001703B8->sx = D_001703B8->sz = -njSinFn(D_001703B8->angle) * 0.05f + 1.0f;
+        D_001703B8->pos.y = 0.0f;
+        D_001703B8->pos.x = btlTargetMenu->spots[btlTargetMenu->spot].x;
+        D_001703B8->pos.z = btlTargetMenu->spots[btlTargetMenu->spot].z;
+        D_001703B8->ang[1] = btlTargetMenu->time * 0x555;
+        D_001703B8->scl.y = njSinFn(D_001703B8->ang[1]) * 0.1f + 1.0f;
+        D_001703B8->scl.x = D_001703B8->scl.z = -njSinFn(D_001703B8->ang[1]) * 0.05f + 1.0f;
         DrawModel(D_001703B8);
-        D_001703B8->angle = 0;
-        D_001703B8->sx = D_001703B8->sy = D_001703B8->sz = 1.0f;
+        D_001703B8->ang[1] = 0;
+        D_001703B8->scl.x = D_001703B8->scl.y = D_001703B8->scl.z = 1.0f;
         njCnkSetEasyLightIntensityFn(0.0f, 0.0f);
         for (i = 0; i < 5; i++) {
             if (i != btlTargetMenu->spot) {
-                D_001703B8->x = btlTargetMenu->spots[i].x;
-                D_001703B8->z = btlTargetMenu->spots[i].z;
+                D_001703B8->pos.x = btlTargetMenu->spots[i].x;
+                D_001703B8->pos.z = btlTargetMenu->spots[i].z;
                 DrawModel(D_001703B8);
             }
         }
         DrawViewSet(0);
-    } else if ((btlTargetMenu->kind & 0x40) && btlTargetMenu->closing < 13) {
-        unit = &btlUnits[btlTargetMenu->command->target];
-        if (unit->id < 4) {
+    } else if ((btlTargetMenu->state & 0x40) && btlTargetMenu->targetCount < 13) {
+        unit = &btlUnits[btlTargetMenu->actor->target];
+        if (unit->index < 4) {
             njSetTextureFn(btlTargetAllyTextures);
             model = btlTargetAllyModel;
         } else {
@@ -233,10 +176,10 @@ void CommandWheelDraw(void) {
         njCnkSetEasyLightColorFn(1.0f, 1.0f, 1.0f);
         njCnkSetEasyLightIntensityFn(0.0f, 1.0f);
         njCnkSetEasyLightFn(1.0f, 0.0f, 0.0f);
-        model->x = unit->position.x + unit->offset.x;
-        model->y = BtlUnitTop(unit->id);
-        model->z = unit->position.z + unit->offset.z;
-        t = btlTargetMenu->timer & 0x1F;
+        model->pos.x = unit->position.x + unit->shake.x;
+        model->pos.y = BtlUnitTop(unit->index);
+        model->pos.z = unit->position.z + unit->shake.z;
+        t = btlTargetMenu->time & 0x1F;
         if (t < 8.0f) {
             f32 v = (8.0f - t) * 0.125f;
 
@@ -254,36 +197,36 @@ void CommandWheelDraw(void) {
 
             wave = v * v * -0.25f + 0.25f;
         }
-        model->sx = model->sz = wave + 1.0f;
-        model->sy = 1.0f - wave;
+        model->scl.x = model->scl.z = wave + 1.0f;
+        model->scl.y = 1.0f - wave;
         DrawModel(model);
         DrawViewSet(0);
     }
     SetBank(0);
-    if (btlTargetMenu->ring != 0) {
-        if (btlTargetMenu->ringKind == 0) {
+    if (btlTargetMenu->ring.phase != 0) {
+        if (btlTargetMenu->areaKind == 0) {
             TargetCircleDraw();
         } else {
             TargetLaneDraw();
         }
     }
-    if (btlTargetMenu->kind != 0x10) {
+    if (btlTargetMenu->state != 0x10) {
         return;
     }
     ((void (*)(void)) * (s32 *)njPushMatrixExSlot)();
     view.distance = 200.0f;
     view.width = 640.0f;
     view.height = 480.0f;
-    view.x = btlTargetMenu->window.x;
-    view.y = btlTargetMenu->window.y;
+    view.x = btlTargetMenu->x;
+    view.y = btlTargetMenu->y;
     BtlSetScreen(&view);
     ((void (*)(Object *)) * (s32 *)njInitCameraSlot)(&object);
     ((void (*)(Object *, s32)) * (s32 *)njSetCameraAngleSlot)(&object, 0x6000);
     ((void (*)(Object *, f32, f32, f32)) * (s32 *)njTranslateCameraPositionSlot)(&object, 0.0f, 0.0f, 16.0f);
-    ((void (*)(Object *, s32)) * (s32 *)njRotateCameraPositionXSlot)(&object, (btlTargetMenu->angle - 0x1010) & 0xFFFF);
-    ((void (*)(Object *, s32)) * (s32 *)njRotateCameraPositionYSlot)(&object, btlTargetMenu->tilt);
+    ((void (*)(Object *, s32)) * (s32 *)njRotateCameraPositionXSlot)(&object, (btlTargetMenu->pageAngle - 0x1010) & 0xFFFF);
+    ((void (*)(Object *, s32)) * (s32 *)njRotateCameraPositionYSlot)(&object, btlTargetMenu->wheelAngle);
     ((void (*)(Object *, f32, f32, f32)) * (s32 *)njPointCameraInterestSlot)(&object, 0.0f, 0.0f, 0.0f);
-    if (((btlTargetMenu->angle - 0x5010) & 0xFFFF) <= 0x8000) {
+    if (((btlTargetMenu->pageAngle - 0x5010) & 0xFFFF) <= 0x8000) {
         ((void (*)(Object *, s32)) * (s32 *)njRollCameraInterestSlot)(&object, 0x8000);
     }
     ((void (*)(Object *)) * (s32 *)njSetCameraSlot)(&object);
@@ -311,17 +254,17 @@ void CommandWheelDraw(void) {
         if (n == 4) {
             sprite.y = -3.0f;
         }
-        if (n == btlTargetMenu->selected && btlTargetMenu->busy == 0 && btlTargetMenu->unk24 == 0 &&
-            btlTargetMenu->pulse >= 0.0f) {
+        if (n == btlTargetMenu->choice && btlTargetMenu->pageTurn == 0 && btlTargetMenu->wheelTurn == 0 &&
+            btlTargetMenu->scroll >= 0.0f) {
             ((void (*)(s32, Sprite *, Vec *)) * (s32 *)njProjectScreenSlot)(0, &sprite, &vector);
-            if (btlTargetMenu->marked == n) {
+            if (btlTargetMenu->cost == n) {
                 btlTargetMenu->mark.x = vector.x;
                 btlTargetMenu->mark.y = vector.y;
             }
             btlTargetMenu->cursor.x = sprite.x = vector.x;
             btlTargetMenu->cursor.y = sprite.y = vector.y;
             sprite.sy = sprite.sx =
-                (btlTargetMenu->pulse < 8.0f ? btlTargetMenu->pulse : 16.0f - btlTargetMenu->pulse) + 16.0f;
+                (btlTargetMenu->scroll < 8.0f ? btlTargetMenu->scroll : 16.0f - btlTargetMenu->scroll) + 16.0f;
             if (n == 7 && btlTargetMenu->noEscape != 0) {
                 BtlDrawSprite2D(&sprite, 8, 0x32, -1.6f);
             } else {
@@ -340,12 +283,12 @@ void CommandWheelDraw(void) {
             } else {
                 ((void (*)(Sprite *, s32, s32)) * (s32 *)njDrawSprite3DSlot)(&sprite, n, 0x12);
             }
-            if (btlTargetMenu->marked == n) {
+            if (btlTargetMenu->cost == n) {
                 ((void (*)(s32, Sprite *, Point *)) * (s32 *)njProjectScreenSlot)(0, &sprite, &second);
                 btlTargetMenu->mark.x = second.x;
                 btlTargetMenu->mark.y = second.y;
             }
-            if (n == btlTargetMenu->selected) {
+            if (n == btlTargetMenu->choice) {
                 ((void (*)(s32, Sprite *, Point *)) * (s32 *)njProjectScreenSlot)(0, &sprite, &third);
                 btlTargetMenu->cursor.x = third.x;
                 btlTargetMenu->cursor.y = third.y;
@@ -376,7 +319,7 @@ void CommandWheelDraw(void) {
     BtlSetScreen(&full);
     njPopMatrixExFn();
     ((void (*)(u8 *)) * (s32 *)njSetCameraSlot)(btlCameraView);
-    if (btlTargetMenu->timer >= 16) {
+    if (btlTargetMenu->time >= 16) {
         f32 x;
         f32 y;
 
@@ -387,19 +330,19 @@ void CommandWheelDraw(void) {
         scale.sx = 1.0f;
         scale.unk8 = 0;
         scale.unkC = 0;
-        BtlSpriteDraw(&scale, &btlWheelLabelGlyph[btlTargetMenu->selected], btlTargetMenu->window.x + 64.0f,
-            btlTargetMenu->window.y + 56.0f, 0.625f);
+        BtlSpriteDraw(&scale, &btlWheelLabelGlyph[btlTargetMenu->choice], btlTargetMenu->x + 64.0f,
+            btlTargetMenu->y + 56.0f, 0.625f);
         njQuadTextureEndFn();
         njColorBlendingModeFn(0, 8);
         njColorBlendingModeFn(1, 10);
         quad[0].x = btlTargetMenu->cursor.x + 20.0f;
         quad[0].y = btlTargetMenu->cursor.y + 20.0f;
-        x = btlTargetMenu->window.x + 64.0f;
+        x = btlTargetMenu->x + 64.0f;
         quad[1].x = x;
-        y = btlTargetMenu->window.y + 56.0f;
+        y = btlTargetMenu->y + 56.0f;
         quad[0].z = quad[1].z = quad[2].z = 1.0f / 1.62f;
-        y += btlWheelLabelGlyph[btlTargetMenu->selected].height;
-        x += btlWheelLabelGlyph[btlTargetMenu->selected].width;
+        y += btlWheelLabelGlyph[btlTargetMenu->choice].height;
+        x += btlWheelLabelGlyph[btlTargetMenu->choice].width;
         quad[2].x = x;
         quad[2].y = quad[1].y = y;
         quad[0].color = 0xFFA0A0C0;
