@@ -19,14 +19,41 @@ typedef struct {
     f32 x, y;
 } NJS_POINT2;
 
+typedef s32 Angle; /* 0x10000 to the turn */
+
 typedef s32 NJS_ANGLE3[3];
 
-/* where the picture is projected to */
+/* a point and a direction */
 typedef struct {
-    f32 dist;
-    f32 w, h;
-    f32 cx, cy;
-} NJS_SCREEN;
+    f32 px, py, pz;
+    f32 vx, vy, vz;
+} NJS_LINE;
+
+/* what njInitCamera fills in */
+typedef struct {
+    NJS_POINT3 pos;
+    NJS_VECTOR vec; /* the way it looks */
+    Angle roll;
+    Angle ang;      /* of view */
+    f32 nclip, fclip;
+    NJS_VECTOR side; /* this port: the camera's own axes, that the */
+    NJS_VECTOR up;   /* roll and interest calls turn */
+} NJS_CAMERA;
+
+/* njGetSystemAttr's and njSetSystemAttr's copy of the drawing state */
+typedef struct {
+    s32 textureFilter;
+    s32 textureClamp;
+    s32 textureFlip;
+    s32 polygonCulling;
+    s32 cheapShadow;
+    u8 mipmapAdjust;
+    u8 superSample;
+    u8 blendSrc;
+    u8 blendDst;
+    u8 unk18;
+    u8 textureShading;
+} NjSystemAttr;
 
 /* Stores through the union are in no alias set of their own, so the compiler
  * keeps them in order with the stores around them. */
@@ -40,6 +67,17 @@ typedef union {
     } tex;
 } NJS_COLOR;
 
+typedef struct {
+    f32 a, r, g, b;
+} NJS_ARGB;
+
+/* the screen njSetScreen takes */
+typedef struct {
+    f32 dist;
+    f32 w, h;
+    f32 cx, cy;
+} NJS_SCREEN;
+
 /* A list of textures, as njSetTexture takes it. */
 typedef struct {
     void *filename; /* or the NJS_TEXINFO, with NJD_TEXATTR_TYPE_MEMORY */
@@ -52,10 +90,43 @@ typedef struct NJS_TEXLIST {
     u32 nbTexture;
 } NJS_TEXLIST;
 
+/* the surface of a texture in memory */
+typedef struct {
+    s32 type;
+    s32 bitDepth;
+    s32 pixelFormat;
+    s32 nWidth;
+    s32 nHeight;
+    s32 textureSize;
+    s32 fSurfaceFlags;
+    s32 pSurface; /* this port: where it is in GS memory */
+    s32 pVirtual;
+    s32 pPhysical;
+} NJS_TEXSURFACE;
+
+/* the start of a PVR file's PVRT chunk, after its length */
+typedef struct {
+    u32 format;
+    u16 width, height;
+} NjPvrtHeader;
+
 /* a texture made from memory, as njSetTextureInfo fills it in */
 typedef struct {
-    u8 data[0x2C];
+    void *texaddr;
+    NJS_TEXSURFACE texsurface;
 } NJS_TEXINFO;
+
+/* one texture in memory, of the array njInitTexture takes */
+typedef struct {
+    u32 globalIndex;
+    u32 bank;
+    s32 tspparambuffer;
+    s32 texparambuffer;
+    s32 texaddr; /* set to 2 by the loader: this port keeps no address here */
+    NJS_TEXINFO texinfo;
+    u16 count;   /* the texture lists that name it */
+    u16 dummy;
+} NJS_TEXMEMLIST;
 
 /* njSetTextureName attributes */
 #define NJD_TEXATTR_GLOBALINDEX 0x00800000
@@ -98,6 +169,18 @@ typedef struct {
     f32 x1, y1, x2, y2;
     f32 u1, v1, u2, v2;
 } NJS_QUAD_TEXTURE;
+
+/* the form njDrawQuadTextureEx takes: a corner and two edges, on the screen
+ * and in the texture */
+typedef struct {
+    f32 x, y, z;
+    f32 vx1, vy1;
+    f32 vx2, vy2;
+    f32 unk1C;
+    f32 tu, tv;
+    f32 tvx1, tvy1;
+    f32 tvx2, tvy2;
+} NJS_QUAD_TEXTURE_EX;
 
 /* a corner for njDrawPolygon */
 typedef struct {

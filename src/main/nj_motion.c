@@ -2,111 +2,92 @@
 #include "common.h"
 #include "ninja.h"
 
+/* a whole matrix, for copying one */
 typedef struct {
-    f32 m[16];
-} Matrix;
-
-typedef struct {
-    f32 x;
-    f32 y;
-    f32 z;
-    f32 dx;
-    f32 dy;
-    f32 dz;
-    s32 roll;
-    u8 unk1C[0xC];
-    f32 m[6];
-} Camera;
+    NJS_MATRIX m;
+} MatrixCopy;
 
 extern void *memcpy(void *, const void *, u32);
 extern s32 njMipmapAdjustValue;
-extern char D_003FC8E0[];
-extern void scePrintf(char *);
-extern char D_003FC8F0[];
-extern char D_003FC908[];
-extern char D_003FC920[];
-extern char D_003FC930[];
-extern char D_003FC948[];
-extern char D_003FC960[];
-extern char D_003FC978[];
-extern char D_003FC990[];
+extern void scePrintf(const char *format, ...);
 extern f32 sqrtf(f32);
-extern char D_003FC9A0[];
-extern char D_003FC9B8[];
 
-void njMemCopy(void *d, void *s, u32 n) {
-    memcpy(d, s, n);
+/* njMemCopyN copies n blocks of N bytes (SQ: 32) */
+void njMemCopy(void *dst, const void *src, s32 n) {
+    memcpy(dst, src, n);
 }
 
-void njMemCopy16(void *d, void *s, s32 n) {
-    memcpy(d, s, n << 4);
+void njMemCopy16(void *dst, const void *src, s32 n) {
+    memcpy(dst, src, n << 4);
 }
 
-void njMemCopy2(void *d, void *s, s32 n) {
-    memcpy(d, s, n << 1);
+void njMemCopy2(void *dst, const void *src, s32 n) {
+    memcpy(dst, src, n << 1);
 }
 
-void njMemCopy32(void *d, void *s, s32 n) {
-    memcpy(d, s, n << 5);
+void njMemCopy32(void *dst, const void *src, s32 n) {
+    memcpy(dst, src, n << 5);
 }
 
-void njMemCopy4(void *d, void *s, s32 n) {
-    memcpy(d, s, n << 2);
+void njMemCopy4(void *dst, const void *src, s32 n) {
+    memcpy(dst, src, n << 2);
 }
 
-void njMemCopy8(void *d, void *s, s32 n) {
-    memcpy(d, s, n << 3);
+void njMemCopy8(void *dst, const void *src, s32 n) {
+    memcpy(dst, src, n << 3);
 }
 
-void njMemCopySQ(void *d, void *s, s32 n) {
-    memcpy(d, s, n << 5);
+void njMemCopySQ(void *dst, const void *src, s32 n) {
+    memcpy(dst, src, n << 5);
 }
 
-void njMipmapAdjust(s32 value) {
-    njMipmapAdjustValue = value;
+void njMipmapAdjust(s32 adjust) {
+    njMipmapAdjustValue = adjust;
 }
 
 void njMirror(void) {
-    scePrintf(D_003FC8E0);
+    scePrintf(STR_003FC8E0);
 }
 
 void njMotionRotateXYZ(void) {
-    scePrintf(D_003FC8F0);
+    scePrintf(STR_003FC8F0);
 }
 
 void njMotionRotateZXY(void) {
-    scePrintf(D_003FC908);
+    scePrintf(STR_003FC908);
 }
 
 void njMotionScale(void) {
-    scePrintf(D_003FC920);
+    scePrintf(STR_003FC920);
 }
 
 void njMotionTransform(void) {
-    scePrintf(D_003FC930);
+    scePrintf(STR_003FC930);
 }
 
 void njMotionTransformZXY(void) {
-    scePrintf(D_003FC948);
+    scePrintf(STR_003FC948);
 }
 
 void njMotionTranslate(void) {
-    scePrintf(D_003FC960);
+    scePrintf(STR_003FC960);
 }
 
 void njMultiLightMatrix(void) {
-    scePrintf(D_003FC978);
+    scePrintf(STR_003FC978);
 }
 
-void njMultiMatrix(f32 *m, f32 *b) {
-    Matrix a;
+/* md = ms * md; md 0 is the current matrix */
+void njMultiMatrix(NJS_MATRIX *md, NJS_MATRIX *ms) {
+    MatrixCopy a;
     f32 *d;
+    f32 *b = (f32 *)ms;
 
-    if (m != 0) {
-        a = *(Matrix *)m;
-        d = m;
+    if (md != 0) {
+        a = *(MatrixCopy *)md;
+        d = (f32 *)md;
     } else {
-        a = *(Matrix *)njCurrentMatrix;
+        a = *(MatrixCopy *)njCurrentMatrix;
         d = njCurrentMatrix;
     }
     d[0] = b[0] * a.m[0] + b[1] * a.m[4] + b[2] * a.m[8] + b[3] * a.m[12];
@@ -128,25 +109,27 @@ void njMultiMatrix(f32 *m, f32 *b) {
 }
 
 void njOpenBinary(void) {
-    scePrintf(D_003FC990);
+    scePrintf(STR_003FC990);
 }
 
-f32 njOuterProduct(f32 *a, f32 *b, f32 *out) {
-    out[0] = a[1] * b[2] - a[2] * b[1];
-    out[1] = a[2] * b[0] - a[0] * b[2];
-    out[2] = a[0] * b[1] - a[1] * b[0];
-    return sqrtf(out[0] * out[0] + out[1] * out[1] + out[2] * out[2]);
+/* the cross product, and its length */
+f32 njOuterProduct(NJS_VECTOR *v1, NJS_VECTOR *v2, NJS_VECTOR *ov) {
+    ov->x = v1->y * v2->z - v1->z * v2->y;
+    ov->y = v1->z * v2->x - v1->x * v2->z;
+    ov->z = v1->x * v2->y - v1->y * v2->x;
+    return sqrtf(ov->x * ov->x + ov->y * ov->y + ov->z * ov->z);
 }
 
 void njOverhauserSpline(void) {
-    scePrintf(D_003FC9A0);
+    scePrintf(STR_003FC9A0);
 }
 
 void njPitchCameraInterest(void) {
-    scePrintf(D_003FC9B8);
+    scePrintf(STR_003FC9B8);
 }
 
-void njPointCameraInterest(Camera *c, f32 tx, f32 ty, f32 tz) {
+/* aims the camera from its position at a point, and finds its axes */
+void njPointCameraInterest(NJS_CAMERA *camera, f32 px, f32 py, f32 pz) {
     f32 flat;
     f32 flatSquare;
     f32 inverse;
@@ -158,31 +141,31 @@ void njPointCameraInterest(Camera *c, f32 tx, f32 ty, f32 tz) {
     f32 cosRoll;
     f32 other;
     f32 x, y, z;
-    x = tx - c->x;
-    y = ty - c->y;
-    z = tz - c->z;
-    c->dx = x;
-    c->dy = y;
-    c->dz = z;
+    x = px - camera->pos.x;
+    y = py - camera->pos.y;
+    z = pz - camera->pos.z;
+    camera->vec.x = x;
+    camera->vec.y = y;
+    camera->vec.z = z;
     inverse = 1.0f / sqrtf(x * x + y * y + z * z);
-    c->dx *= inverse;
-    c->dy *= inverse;
-    c->dz *= inverse;
-    flatSquare = c->dx * c->dx + c->dz * c->dz;
+    camera->vec.x *= inverse;
+    camera->vec.y *= inverse;
+    camera->vec.z *= inverse;
+    flatSquare = camera->vec.x * camera->vec.x + camera->vec.z * camera->vec.z;
     flat = sqrtf(flatSquare);
-    other = 1.0f / sqrtf(c->dy * c->dy + flatSquare);
+    other = 1.0f / sqrtf(camera->vec.y * camera->vec.y + flatSquare);
     cosPitch = flat * other;
-    sinPitch = -c->dy * other;
+    sinPitch = -camera->vec.y * other;
     if (!(flatSquare > 0.000001f)) {
         sinYaw = 0.0f;
         cosYaw = 1.0f;
     }
-    sinRoll = njSin(c->roll);
-    cosRoll = njCos(c->roll);
-    c->m[0] = ((sinYaw * sinPitch) * sinRoll) - (cosYaw * cosRoll);
-    c->m[1] = (-cosPitch) * sinRoll;
-    c->m[2] = (sinYaw * cosRoll) - ((cosYaw * sinPitch) * sinRoll);
-    c->m[3] = (((-sinYaw) * sinPitch) * cosRoll) - (cosYaw * sinRoll);
-    c->m[4] = cosPitch * cosRoll;
-    c->m[5] = ((cosYaw * sinPitch) * cosRoll) + (sinYaw * sinRoll);
+    sinRoll = njSin(camera->roll);
+    cosRoll = njCos(camera->roll);
+    camera->side.x = ((sinYaw * sinPitch) * sinRoll) - (cosYaw * cosRoll);
+    camera->side.y = (-cosPitch) * sinRoll;
+    camera->side.z = (sinYaw * cosRoll) - ((cosYaw * sinPitch) * sinRoll);
+    camera->up.x = (((-sinYaw) * sinPitch) * cosRoll) - (cosYaw * sinRoll);
+    camera->up.y = cosPitch * cosRoll;
+    camera->up.z = ((cosYaw * sinPitch) * cosRoll) + (sinYaw * sinRoll);
 }

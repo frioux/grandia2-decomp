@@ -33,7 +33,7 @@ extern void njSetTextureInfo(NJS_TEXINFO *info, void *image, s32 format, s32 wid
 extern void njReLoadTextureNum(s32 globalIndex, void *image, s32 attr, s32 level);
 extern void njReLoadRectangleTexturePartNum(s32 globalIndex, void *image, s32 attr, void *rect);
 
-extern void njDrawTexture(NJS_TEXTURE_VTX *p, s32 count, s32 number, s32 transparent);
+extern void njDrawTexture(NJS_TEXTURE_VTX *p, s32 n, s32 number, s32 trans);
 extern void njDrawSprite2D(NJS_SPRITE *sprite, s32 n, f32 priority, u32 attr);
 
 #endif

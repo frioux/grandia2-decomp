@@ -1,46 +1,16 @@
 /* Ninja's cameras and scene set-up. */
 #include "common.h"
-
-typedef struct {
-    f32 m[4][4];
-} M;
-
-typedef struct {
-    f32 x;
-    f32 y;
-    f32 z;
-} Vec;
-
-typedef struct {
-    Vec pos;
-    Vec dir;
-    s32 a;
-    s32 b;
-    u8 rest[0x20];
-} C;
-
-typedef struct {
-    u8 d[0x40];
-} __attribute__((packed)) Raw;
+#include "ninja.h"
 
 extern s32 (*njVSyncCallback)();
-extern char D_003FBDB0[];
 extern void scePrintf(char *);
 extern s32 njDisplayOffsetX;
 extern s32 njDisplayOffsetY;
-extern char D_003FBDC0[];
-extern char D_003FBDD0[];
-extern M *njCurrentMatrix;
-extern char D_003FBDE0[];
-extern char D_003FBDF0[];
-extern char D_003FBE00[];
 extern s32 njVectorNormalize;
 extern f32 sqrtf(f32);
-extern char D_003FBE18[];
-extern char D_003FBE28[];
-extern Raw njCameraMotionLast;
-extern void njCnkStartMotion(s32);
-extern s32 thMotionGetValue(s32, void *, s32);
+extern NJS_CAMERA njCameraMotionLast;
+extern void njCnkStartMotion(void *motion);
+extern s32 thMotionGetValue(s32 type, void *value, s32 node);
 
 void func_00256BB8(void) {
 }
@@ -53,48 +23,49 @@ s32 njVSyncHandler(void) {
 }
 
 void njAddMatrix(void) {
-    scePrintf(D_003FBDB0);
+    scePrintf(STR_003FBDB0);
 }
 
-void njAddVector(void *arg0, void *arg1) {
-    *(f32 *)((u8 *)(arg0) + 0) = (f32) (*(f32 *)((u8 *)(arg0) + 0) + *(f32 *)((u8 *)(arg1) + 0));
-    *(f32 *)((u8 *)(arg0) + 4) = (f32) (*(f32 *)((u8 *)(arg0) + 4) + *(f32 *)((u8 *)(arg1) + 4));
-    *(f32 *)((u8 *)(arg0) + 8) = (f32) (*(f32 *)((u8 *)(arg0) + 8) + *(f32 *)((u8 *)(arg1) + 8));
+void njAddVector(NJS_VECTOR *vd, NJS_VECTOR *vs) {
+    vd->x += vs->x;
+    vd->y += vs->y;
+    vd->z += vs->z;
 }
 
-void njAdjustDisplay(s32 arg0, s32 arg1) {
-    njDisplayOffsetX = arg0;
-    njDisplayOffsetY = arg1;
+void njAdjustDisplay(s32 x, s32 y) {
+    njDisplayOffsetX = x;
+    njDisplayOffsetY = y;
 }
 
 void njAlphaMode(void) {
-    scePrintf(D_003FBDC0);
+    scePrintf(STR_003FBDC0);
 }
 
 void njBezierSpline(void) {
-    scePrintf(D_003FBDD0);
+    scePrintf(STR_003FBDD0);
 }
 
-void njCalcPoint(M *m, Vec *in, Vec *out) {
-    Vec v;
+void njCalcPoint(NJS_MATRIX *matrix, NJS_POINT3 *ps, NJS_POINT3 *pd) {
+    f32 *m = (f32 *)matrix;
+    NJS_POINT3 v;
 
     if (m == 0) {
         m = njCurrentMatrix;
     }
-    v.x = m->m[0][0] * in->x + m->m[1][0] * in->y + m->m[2][0] * in->z + m->m[3][0];
-    v.y = m->m[0][1] * in->x + m->m[1][1] * in->y + m->m[2][1] * in->z + m->m[3][1];
-    v.z = m->m[0][2] * in->x + m->m[1][2] * in->y + m->m[2][2] * in->z + m->m[3][2];
-    out->x = v.x;
-    out->y = v.y;
-    out->z = v.z;
+    v.x = m[0] * ps->x + m[4] * ps->y + m[8] * ps->z + m[12];
+    v.y = m[1] * ps->x + m[5] * ps->y + m[9] * ps->z + m[13];
+    v.z = m[2] * ps->x + m[6] * ps->y + m[10] * ps->z + m[14];
+    pd->x = v.x;
+    pd->y = v.y;
+    pd->z = v.z;
 }
 
 void njCalcPoints(void) {
-    scePrintf(D_003FBDE0);
+    scePrintf(STR_003FBDE0);
 }
 
 void njCalcScreen(void) {
-    scePrintf(D_003FBDF0);
+    scePrintf(STR_003FBDF0);
 }
 
 s32 njCalcTexture(void) {
@@ -102,7 +73,7 @@ s32 njCalcTexture(void) {
 }
 
 void njCalcTextureSize(void) {
-    scePrintf(D_003FBE00);
+    scePrintf(STR_003FBE00);
 }
 
 static inline f32 root(f32 x) {
@@ -112,67 +83,70 @@ static inline f32 root(f32 x) {
     return r;
 }
 
-void njCalcVector(M *m, Vec *in, Vec *out) {
-    volatile Vec v;
+/* a direction through the matrix, made a unit one if njInitMatrix asked */
+void njCalcVector(NJS_MATRIX *matrix, NJS_VECTOR *vs, NJS_VECTOR *vd) {
+    f32 *m = (f32 *)matrix;
+    volatile NJS_VECTOR v;
     f32 x, y, z;
 
     if (m == 0) {
         m = njCurrentMatrix;
     }
-    x = in->x * m->m[0][0] + in->y * m->m[1][0] + in->z * m->m[2][0];
+    x = vs->x * m[0] + vs->y * m[4] + vs->z * m[8];
     v.x = x;
-    y = in->x * m->m[0][1] + in->y * m->m[1][1] + in->z * m->m[2][1];
+    y = vs->x * m[1] + vs->y * m[5] + vs->z * m[9];
     v.y = y;
-    z = in->x * m->m[0][2] + in->y * m->m[1][2] + in->z * m->m[2][2];
-    out->x = x;
-    out->y = y;
+    z = vs->x * m[2] + vs->y * m[6] + vs->z * m[10];
+    vd->x = x;
+    vd->y = y;
     v.z = z;
-    out->z = z;
+    vd->z = z;
     if (njVectorNormalize != 0) {
-        f32 length = sqrtf(out->x * out->x + out->y * out->y + out->z * out->z);
+        f32 length = sqrtf(vd->x * vd->x + vd->y * vd->y + vd->z * vd->z);
 
         if (length > 0.0f) {
             f32 scale = 1.0f / length;
 
-            out->x *= scale;
-            out->y *= scale;
-            out->z *= scale;
+            vd->x *= scale;
+            vd->y *= scale;
+            vd->z *= scale;
         }
     }
 }
 
 void njCalcVectors(void) {
-    scePrintf(D_003FBE18);
+    scePrintf(STR_003FBE18);
 }
 
 void njCameraAction(void) {
-    scePrintf(D_003FBE28);
+    scePrintf(STR_003FBE28);
 }
 
-void njCameraMotion(C *c, s32 m) {
-    Vec v;
-    s32 n;
+/* puts the current frame of a camera motion into the camera */
+void njCameraMotion(NJS_CAMERA *camera, void *motion) {
+    NJS_VECTOR v;
+    Angle angle;
 
-    njCnkStartMotion(m);
+    njCnkStartMotion(motion);
     if (thMotionGetValue(1, &v, 0) != 0) {
-        c->pos.x = v.x;
-        c->pos.y = v.y;
-        c->pos.z = v.z;
+        camera->pos.x = v.x;
+        camera->pos.y = v.y;
+        camera->pos.z = v.z;
     }
     if (thMotionGetValue(8, &v, 0) != 0) {
-        c->dir.x = v.x;
-        c->dir.y = v.y;
-        c->dir.z = v.z;
+        camera->vec.x = v.x;
+        camera->vec.y = v.y;
+        camera->vec.z = v.z;
     } else if (thMotionGetValue(0x40, &v, 0) != 0) {
-        c->dir.x = v.x - c->pos.x;
-        c->dir.y = v.y - c->pos.y;
-        c->dir.z = v.z - c->pos.z;
+        camera->vec.x = v.x - camera->pos.x;
+        camera->vec.y = v.y - camera->pos.y;
+        camera->vec.z = v.z - camera->pos.z;
     }
-    if (thMotionGetValue(0x80, &n, 0) != 0) {
-        c->a = n;
+    if (thMotionGetValue(0x80, &angle, 0) != 0) {
+        camera->roll = angle;
     }
-    if (thMotionGetValue(0x100, &n, 0) != 0) {
-        c->b = n;
+    if (thMotionGetValue(0x100, &angle, 0) != 0) {
+        camera->ang = angle;
     }
-    njCameraMotionLast = *(Raw *)c;
+    njCameraMotionLast = *camera;
 }

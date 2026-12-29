@@ -1,167 +1,152 @@
 /* Ninja chunk models: the calls that draw a model or an object tree. */
-#include "common.h"
+#include "ninja.h"
 
-extern char D_003FBE38[];
-extern void scePrintf(char *);
-extern char D_003FBE50[];
-extern char D_003FBE70[];
-extern char D_003FBE80[];
-extern char D_003FBE90[];
-extern char D_003FBEA0[];
+extern void scePrintf(const char *format, ...);
 extern void thCnkLightSet(s32);
-extern void thCnkDrawModel(s32, s32);
-extern char D_003FBEB0[];
-extern char D_003FBEC8[];
-extern char D_003FBEE0[];
-extern char D_003FBEF8[];
-extern char D_003FBF10[];
-extern void njCnkStartMotion(s32, f32);
-extern void thCnkDrawMotionTree(s32, s32);
-extern char D_003FBF30[];
-extern void njCnkSetShapeMotion(s32, s32, f32);
-extern s32 njCnkShapeMotion;
-extern char D_003FBF50[];
-extern char D_003FBF70[];
-extern void thCnkDrawObjectTree(s32);
-extern char D_003FBF90[];
-extern s32 cnkMorphVertices;
-extern char D_003FBFB8[];
+extern void thCnkDrawModel(void *model, s32 flags);
+extern void njCnkStartMotion(void *motion, f32 frame);
+extern void thCnkDrawMotionTree(NJS_OBJECT *object, void *shape);
+extern void njCnkSetShapeMotion(void *motion, void *arg, f32 frame);
+extern void *njCnkShapeMotion;
+extern void thCnkDrawObjectTree(NJS_OBJECT *object);
+extern void *cnkMorphVertices;
 
 void njCardinalSpline(void) {
-    scePrintf(D_003FBE38);
+    scePrintf(STR_003FBE38);
 }
 
 void njChangeSystem(void) {
 }
 
 void njChangeTextureMemorySize(void) {
-    scePrintf(D_003FBE50);
+    scePrintf(STR_003FBE50);
 }
 
 void njClearMatrix(void) {
-    scePrintf(D_003FBE70);
+    scePrintf(STR_003FBE70);
 }
 
 void njClip2D(void) {
-    scePrintf(D_003FBE80);
+    scePrintf(STR_003FBE80);
 }
 
 void njClipZ(void) {
-    scePrintf(D_003FBE90);
+    scePrintf(STR_003FBE90);
 }
 
 void njCloseBinary(void) {
-    scePrintf(D_003FBEA0);
+    scePrintf(STR_003FBEA0);
 }
 
-void njCnkDrawModel(s32 arg0) {
+void njCnkDrawModel(void *model) {
     thCnkLightSet(0x1A);
-    thCnkDrawModel(arg0, 0);
+    thCnkDrawModel(model, 0);
 }
 
 void njCnkDrawMotion(void) {
-    scePrintf(D_003FBEB0);
+    scePrintf(STR_003FBEB0);
 }
 
 void njCnkDrawMotionLink(void) {
-    scePrintf(D_003FBEC8);
+    scePrintf(STR_003FBEC8);
 }
 
 void njCnkDrawObject(void) {
-    scePrintf(D_003FBEE0);
+    scePrintf(STR_003FBEE0);
 }
 
 void njCnkDrawShapeMotion(void) {
-    scePrintf(D_003FBEF8);
+    scePrintf(STR_003FBEF8);
 }
 
 void njCnkDrawShapeMotionLink(void) {
-    scePrintf(D_003FBF10);
+    scePrintf(STR_003FBF10);
 }
 
-void njCnkEasyDrawModel(s32 arg0) {
+void njCnkEasyDrawModel(void *model) {
     thCnkLightSet(0x16);
-    thCnkDrawModel(arg0, 0);
+    thCnkDrawModel(model, 0);
 }
 
-void njCnkEasyDrawMotion(s32 arg0, s32 arg1) {
-    ((void (*)(s32))njCnkStartMotion)(arg1);
+void njCnkEasyDrawMotion(NJS_OBJECT *object, void *motion, f32 frame) {
+    njCnkStartMotion(motion, frame);
     thCnkLightSet(0x16);
-    thCnkDrawMotionTree(arg0, 0);
+    thCnkDrawMotionTree(object, 0);
 }
 
 void njCnkEasyDrawMotionLink(void) {
-    scePrintf(D_003FBF30);
+    scePrintf(STR_003FBF30);
 }
 
-void njCnkEasyDrawObject(s32 a) {
+void njCnkEasyDrawObject(NJS_OBJECT *object) {
     njCnkStartMotion(0, 0.0f);
     thCnkLightSet(22);
-    thCnkDrawMotionTree(a, 0);
+    thCnkDrawMotionTree(object, 0);
 }
 
-void njCnkEasyDrawShapeMotion(s32 a, s32 b, s32 c) {
-    ((void (*)(s32))njCnkStartMotion)(b);
-    njCnkSetShapeMotion(c, 0, 0.0f);
+void njCnkEasyDrawShapeMotion(NJS_OBJECT *object, void *motion, void *shape, f32 frame) {
+    njCnkStartMotion(motion, frame);
+    njCnkSetShapeMotion(shape, 0, 0.0f);
     thCnkLightSet(0x16);
-    thCnkDrawMotionTree(a, c);
+    thCnkDrawMotionTree(object, shape);
     if (njCnkShapeMotion != 0) {
         njCnkShapeMotion = 0;
     }
 }
 
 void njCnkEasyDrawShapeMotionLink(void) {
-    scePrintf(D_003FBF50);
+    scePrintf(STR_003FBF50);
 }
 
-void njCnkEasyMultiDrawModel(s32 arg0) {
+void njCnkEasyMultiDrawModel(void *model) {
     thCnkLightSet(0x20);
-    thCnkDrawModel(arg0, 0);
+    thCnkDrawModel(model, 0);
 }
 
-void njCnkEasyMultiDrawMotion(s32 arg0, s32 arg1) {
-    ((void (*)(s32))njCnkStartMotion)(arg1);
+void njCnkEasyMultiDrawMotion(NJS_OBJECT *object, void *motion, f32 frame) {
+    njCnkStartMotion(motion, frame);
     thCnkLightSet(0x20);
-    thCnkDrawMotionTree(arg0, 0);
+    thCnkDrawMotionTree(object, 0);
 }
 
 void njCnkEasyMultiDrawMotionLink(void) {
-    scePrintf(D_003FBF70);
+    scePrintf(STR_003FBF70);
 }
 
-void njCnkEasyMultiDrawObject(s32 a) {
+void njCnkEasyMultiDrawObject(NJS_OBJECT *object) {
     njCnkStartMotion(0, 0.0f);
     thCnkLightSet(32);
-    thCnkDrawObjectTree(a);
+    thCnkDrawObjectTree(object);
 }
 
-void njCnkEasyMultiDrawShapeMotion(s32 a, s32 b, s32 c) {
-    ((void (*)(s32))njCnkStartMotion)(b);
-    njCnkSetShapeMotion(c, 0, 0.0f);
+void njCnkEasyMultiDrawShapeMotion(NJS_OBJECT *object, void *motion, void *shape, f32 frame) {
+    njCnkStartMotion(motion, frame);
+    njCnkSetShapeMotion(shape, 0, 0.0f);
     thCnkLightSet(0x20);
-    thCnkDrawMotionTree(a, c);
+    thCnkDrawMotionTree(object, shape);
     if (njCnkShapeMotion != 0) {
         njCnkShapeMotion = 0;
     }
 }
 
 void njCnkEasyMultiDrawShapeMotionLink(void) {
-    scePrintf(D_003FBF90);
+    scePrintf(STR_003FBF90);
 }
 
-s32 func_00257398(s32 unused, s32 value) {
-    if (value != 0) {
-        cnkMorphVertices = value;
+/* the vertices a shape motion writes to */
+s32 func_00257398(void *object, void *vertices) {
+    if (vertices != 0) {
+        cnkMorphVertices = vertices;
     }
     return 0;
 }
 
 void njCnkModDrawModel(void) {
-    scePrintf(D_003FBFB8);
+    scePrintf(STR_003FBFB8);
 }
 
-void njCnkModDrawObject(s32 a) {
+void njCnkModDrawObject(NJS_OBJECT *object) {
     njCnkStartMotion(0, 0.0f);
     thCnkLightSet(18);
-    thCnkDrawObjectTree(a);
+    thCnkDrawObjectTree(object);
 }

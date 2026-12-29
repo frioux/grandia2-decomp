@@ -1,14 +1,12 @@
 /* Points and vectors through the current matrix. */
 #include "common.h"
+#include "ninja.h"
 
 extern s32 njTexClamp;
 extern s32 njTexFilterMode;
 extern s32 njTexFlip;
 extern s32 njTexShadingMode;
-extern f32 *njCurrentMatrix;
-extern char D_003FD140[];
 extern void scePrintf(char *);
-extern char D_003FD158[];
 
 void njTextureClamp(s32 value) {
     njTexClamp = value;
@@ -26,42 +24,42 @@ void njTextureShadingMode(s32 value) {
     njTexShadingMode = value;
 }
 
-void njTranslate(void *arg0, f32 fparg0, f32 fparg1, f32 fparg2) {
-    void *var_a0;
+void njTranslate(NJS_MATRIX *matrix, f32 x, f32 y, f32 z) {
+    f32 *m = (f32 *)matrix;
 
-    var_a0 = arg0;
-    if (var_a0 == 0) {
-        var_a0 = njCurrentMatrix;
+    if (m == 0) {
+        m = njCurrentMatrix;
     }
-    *(f32 *)((u8 *)(var_a0) + 0x30) = (f32) (*(f32 *)((u8 *)(var_a0) + 0x30) + ((fparg0 * *(f32 *)((u8 *)(var_a0) + 0)) + (fparg1 * *(f32 *)((u8 *)(var_a0) + 0x10)) + (fparg2 * *(f32 *)((u8 *)(var_a0) + 0x20))));
-    *(f32 *)((u8 *)(var_a0) + 0x34) = (f32) (*(f32 *)((u8 *)(var_a0) + 0x34) + ((fparg0 * *(f32 *)((u8 *)(var_a0) + 4)) + (fparg1 * *(f32 *)((u8 *)(var_a0) + 0x14)) + (fparg2 * *(f32 *)((u8 *)(var_a0) + 0x24))));
-    *(f32 *)((u8 *)(var_a0) + 0x38) = (f32) (*(f32 *)((u8 *)(var_a0) + 0x38) + ((fparg0 * *(f32 *)((u8 *)(var_a0) + 8)) + (fparg1 * *(f32 *)((u8 *)(var_a0) + 0x18)) + (fparg2 * *(f32 *)((u8 *)(var_a0) + 0x28))));
-    *(f32 *)((u8 *)(var_a0) + 0x3C) = (f32) (*(f32 *)((u8 *)(var_a0) + 0x3C) + ((fparg0 * *(f32 *)((u8 *)(var_a0) + 0xC)) + (fparg1 * *(f32 *)((u8 *)(var_a0) + 0x1C)) + (fparg2 * *(f32 *)((u8 *)(var_a0) + 0x2C))));
+    m[12] = m[12] + (x * m[0] + y * m[4] + z * m[8]);
+    m[13] = m[13] + (x * m[1] + y * m[5] + z * m[9]);
+    m[14] = m[14] + (x * m[2] + y * m[6] + z * m[10]);
+    m[15] = m[15] + (x * m[3] + y * m[7] + z * m[11]);
 }
 
-void njTranslateCameraPosition(void *arg0, f32 fparg0, f32 fparg1, f32 fparg2) {
-    *(f32 *)((u8 *)(arg0) + 0) = (f32) (*(f32 *)((u8 *)(arg0) + 0) + fparg0);
-    *(f32 *)((u8 *)(arg0) + 4) = (f32) (*(f32 *)((u8 *)(arg0) + 4) + fparg1);
-    *(f32 *)((u8 *)(arg0) + 8) = (f32) (*(f32 *)((u8 *)(arg0) + 8) + fparg2);
+void njTranslateCameraPosition(NJS_CAMERA *camera, f32 x, f32 y, f32 z) {
+    camera->pos.x += x;
+    camera->pos.y += y;
+    camera->pos.z += z;
 }
 
-void njTranslateV(f32 *v) {
-    njTranslate(0, v[0], v[1], v[2]);
+void njTranslateV(NJS_VECTOR *v) {
+    njTranslate(0, v->x, v->y, v->z);
 }
 
 void njTranslateLight(void) {
-    scePrintf(D_003FD140);
+    scePrintf(STR_003FD140);
 }
 
 void njTranslateLightV(void) {
-    scePrintf(D_003FD158);
+    scePrintf(STR_003FD158);
 }
 
-void njTranslateEx(f32 *m, f32 *v) {
-    njTranslate(m, v[0], v[1], v[2]);
+void njTranslateEx(NJS_MATRIX *m, NJS_VECTOR *v) {
+    njTranslate(m, v->x, v->y, v->z);
 }
 
-void njTransposeMatrix(f32 *m) {
+void njTransposeMatrix(NJS_MATRIX *matrix) {
+    f32 *m = (f32 *)matrix;
     f32 t01, t02, t03, t12, t13, t23;
 
     if (m == 0) {

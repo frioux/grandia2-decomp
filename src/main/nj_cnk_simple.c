@@ -1,27 +1,12 @@
 /* Ninja chunk models: the simple drawing path. */
-#include "common.h"
+#include "ninja.h"
 
-extern char D_003FC0C8[];
-extern void scePrintf(char *);
+extern void scePrintf(const char *format, ...);
 extern void thCnkLightSet(s32);
-extern void thCnkDrawModel(s32, s32);
-extern char D_003FC0E0[];
-extern char D_003FC0F8[];
-extern void njCnkStartMotion(s32, f32);
-extern void thCnkDrawMotionTree(s32, s32);
-extern char D_003FC118[];
-extern char D_003FC138[];
-extern char D_003FC158[];
-extern char D_003FC178[];
-extern void thCnkDrawObjectTree(s32);
-extern char D_003FC198[];
-extern char D_003FC1C0[];
-extern char D_003FC1E8[];
-extern char D_003FC200[];
-extern char D_003FC218[];
-extern char D_003FC230[];
-extern char D_003FC248[];
-extern char D_003FC260[];
+extern void thCnkDrawModel(void *model, s32 flags);
+extern void njCnkStartMotion(void *motion, f32 frame);
+extern void thCnkDrawMotionTree(NJS_OBJECT *object, void *shape);
+extern void thCnkDrawObjectTree(NJS_OBJECT *object);
 extern s32 njBlendSrcMode;
 extern s32 njBlendDstMode;
 
@@ -29,91 +14,92 @@ void func_00257B88(void) {
 }
 
 void njCnkSetUvScroll(void) {
-    scePrintf(D_003FC0C8);
+    scePrintf(STR_003FC0C8);
 }
 
-void njCnkSimpleDrawModel(s32 arg0) {
+void njCnkSimpleDrawModel(void *model) {
     thCnkLightSet(0x1E);
-    thCnkDrawModel(arg0, 0);
+    thCnkDrawModel(model, 0);
 }
 
 void njCnkSimpleDrawMotion(void) {
-    scePrintf(D_003FC0E0);
+    scePrintf(STR_003FC0E0);
 }
 
 void njCnkSimpleDrawMotionLink(void) {
-    scePrintf(D_003FC0F8);
+    scePrintf(STR_003FC0F8);
 }
 
-void njCnkSimpleDrawObject(s32 a) {
+void njCnkSimpleDrawObject(NJS_OBJECT *object) {
     njCnkStartMotion(0, 0.0f);
     thCnkLightSet(30);
-    thCnkDrawMotionTree(a, 0);
+    thCnkDrawMotionTree(object, 0);
 }
 
 void njCnkSimpleDrawShapeMotion(void) {
-    scePrintf(D_003FC118);
+    scePrintf(STR_003FC118);
 }
 
 void njCnkSimpleDrawShapeMotionLink(void) {
-    scePrintf(D_003FC138);
+    scePrintf(STR_003FC138);
 }
 
-void njCnkSimpleMultiDrawModel(s32 arg0) {
+void njCnkSimpleMultiDrawModel(void *model) {
     thCnkLightSet(0x22);
-    thCnkDrawModel(arg0, 0);
+    thCnkDrawModel(model, 0);
 }
 
 void njCnkSimpleMultiDrawMotion(void) {
-    scePrintf(D_003FC158);
+    scePrintf(STR_003FC158);
 }
 
 void njCnkSimpleMultiDrawMotionLink(void) {
-    scePrintf(D_003FC178);
+    scePrintf(STR_003FC178);
 }
 
-void njCnkSimpleMultiDrawObject(s32 a) {
+void njCnkSimpleMultiDrawObject(NJS_OBJECT *object) {
     njCnkStartMotion(0, 0.0f);
     thCnkLightSet(34);
-    thCnkDrawObjectTree(a);
+    thCnkDrawObjectTree(object);
 }
 
 void njCnkSimpleMultiDrawShapeMotion(void) {
-    scePrintf(D_003FC198);
+    scePrintf(STR_003FC198);
 }
 
 void njCnkSimpleMultiDrawShapeMotionLink(void) {
-    scePrintf(D_003FC1C0);
+    scePrintf(STR_003FC1C0);
 }
 
 void njCollisionCheckBB(void) {
-    scePrintf(D_003FC1E8);
+    scePrintf(STR_003FC1E8);
 }
 
 void njCollisionCheckBC(void) {
-    scePrintf(D_003FC200);
+    scePrintf(STR_003FC200);
 }
 
 void njCollisionCheckBS(void) {
-    scePrintf(D_003FC218);
+    scePrintf(STR_003FC218);
 }
 
 void njCollisionCheckCC(void) {
-    scePrintf(D_003FC230);
+    scePrintf(STR_003FC230);
 }
 
 void njCollisionCheckSC(void) {
-    scePrintf(D_003FC248);
+    scePrintf(STR_003FC248);
 }
 
 void njCollisionCheckSS(void) {
-    scePrintf(D_003FC260);
+    scePrintf(STR_003FC260);
 }
 
-void njColorBlendingMode(s32 arg0, s32 arg1) {
-    if (arg0 == 0) {
-        njBlendSrcMode = arg1;
+/* 0 is the source's factor, anything else the destination's */
+void njColorBlendingMode(s32 target, s32 mode) {
+    if (target == 0) {
+        njBlendSrcMode = mode;
         return;
     }
-    njBlendDstMode = arg1;
+    njBlendDstMode = mode;
 }

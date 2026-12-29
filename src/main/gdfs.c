@@ -4,17 +4,15 @@
  * step a call of gdFsGetStat.
  */
 #include "fs.h"
+#include "sce_cd.h"
 #include "system.h"
 
 extern char D_003FBDA8[]; /* the one directory whose file names are built in */
 extern char *gdFsDirFileNames[];
 
 extern char *strchr(const char *s, int c);
-extern char *strcpy(char *destination, const char *source);
 extern char *strcat(char *destination, const char *source);
 extern int strcmp(const char *a, const char *b);
-extern void *memcpy(void *destination, const void *source, unsigned int size);
-extern void *memset(void *memory, s32 value, u32 size);
 extern void FlushCache(s32 mode);
 extern void fsInit();
 extern s32 fsOpen(char *path);
@@ -112,23 +110,23 @@ s32 gdFsGetDrvStat(void) {
     u8 status[32];
     s32 state;
 
-    while ((state = fsDiscStatus((DiscStatus *)status)) == 1) {
+    while ((state = fsDiscStatus((DiscStatus *)status)) == SCECdStatShellOpen) {
         iopBusyWait();
         iopUpdate();
     }
     switch (state) {
-    case 10:
-        return 1;
-    case 18:
-        return 4;
-    case 1:
-        return 6;
-    case 32:
-        return 9;
-    case 0:
-        return 2;
+    case SCECdStatPause:
+        return GDD_DRVSTAT_PAUSE;
+    case SCECdStatSeek:
+        return GDD_DRVSTAT_SEEK;
+    case SCECdStatShellOpen:
+        return GDD_DRVSTAT_OPEN;
+    case SCECdStatEmg:
+        return GDD_DRVSTAT_ERROR;
+    case SCECdStatStop:
+        return GDD_DRVSTAT_STANDBY;
     default:
-        return 0;
+        return GDD_DRVSTAT_BUSY;
     }
 }
 
@@ -210,7 +208,7 @@ s32 gdFsInit(s32 count, GdFsWork *work, s32 entries, GdFsDir *dir) {
 
     slots = (u8 *)dir->entries;
     fsInit(slots + (entries / 2) * sizeof(GdFsDirEntry), scratch, STR_003FAD08);
-    memset(work, 0, count * 0x54 + 0x10F4);
+    memset(work, 0, count * sizeof(GdFsFile) + 0x10F4);
     work->count = count;
     work->unk38 = 1;
     dir->capacity = entries;
@@ -221,19 +219,19 @@ s32 gdFsInit(s32 count, GdFsWork *work, s32 entries, GdFsDir *dir) {
     }
     gdFsReading = 0;
     gdFsChangeDir(STR_003FAD10);
-    while ((state = fsDiscStatus((DiscStatus *)status)) == 1) {
+    while ((state = fsDiscStatus((DiscStatus *)status)) == SCECdStatShellOpen) {
         iopBusyWait();
         iopUpdate();
     }
     switch (state) {
-    case 1:
-        return -0x17;
-    case 32:
+    case SCECdStatShellOpen:
+        return -0x17; /* the library's error codes */
+    case SCECdStatEmg:
     default:
         return -2;
-    case 0:
-    case 10:
-    case 18:
+    case SCECdStatStop:
+    case SCECdStatPause:
+    case SCECdStatSeek:
         return 0;
     }
 }
@@ -244,6 +242,7 @@ void func_00255230(void) {
 void func_00255238(void) {
 }
 
+/* Fills a directory in; only the one built-in directory has names. */
 s32 gdFsLoadDir(const char *path, GdFsDir *dir) {
     s32 i;
 
@@ -301,7 +300,7 @@ GdFsFile *gdFsOpen(const char *name, GdFsDir *dir) {
     gdFsWork->current->position = 0;
     gdFsWork->current->requested = 0;
     gdFsWork->current->done = 0;
-    gdFsWork->current->state = 0;
+    gdFsWork->current->state = GDFS_STAT_IDLE;
     while (fsAvailable(gdFsWork->current->handle, 0) != 0) {
         iopBusyWait();
         iopUpdate();
@@ -313,13 +312,8 @@ void func_00255530(void) {
 }
 
 s32 gdFsReading;
-extern s32 fsRead(s32 handle, s32 sectors);
-extern s32 fsAvailable(s32 handle, void *info);
-extern s32 fsTransfer(s32 handle, u8 *destination, s32 sectors);
-extern void iopBusyWait(void);
-extern void iopUpdate(void);
-extern void FlushCache(s32);
 
+/* Reads the sectors and waits for them. */
 s32 gdFsRead(GdFsFile *file, s32 sectors, void *out) {
     s32 got;
     u8 *at;
@@ -330,7 +324,7 @@ s32 gdFsRead(GdFsFile *file, s32 sectors, void *out) {
     }
     file->requested = sectors;
     file->done = 0;
-    file->state = 4;
+    file->state = GDFS_STAT_SYNC_READ;
     gdFsReading = 1;
     at = out;
     for (got = 0; got < sectors;) {
@@ -349,7 +343,7 @@ s32 gdFsRead(GdFsFile *file, s32 sectors, void *out) {
         }
     }
     gdFsReading = 0;
-    file->state = 0;
+    file->state = GDFS_STAT_IDLE;
     return 0;
 }
 
@@ -359,6 +353,7 @@ void func_00255670(void) {
 void func_00255678(void) {
 }
 
+/* Has the drive read ahead, with nowhere to put it yet. */
 s32 gdFsReqDrvRead(GdFsFile *file, s32 sectors) {
     while (fsRead(file->handle, sectors) != 0) {
         iopBusyWait();
@@ -370,6 +365,7 @@ s32 gdFsReqDrvRead(GdFsFile *file, s32 sectors) {
     return sectors;
 }
 
+/* Starts a read that gdFsGetStat completes. */
 s32 gdFsReqRd32(GdFsFile *file, s32 sectors, void *buffer) {
     while (fsRead(file->handle, sectors) != 0) {
         iopBusyWait();
@@ -382,6 +378,7 @@ s32 gdFsReqRd32(GdFsFile *file, s32 sectors, void *buffer) {
     return sectors;
 }
 
+/* Moves to a sector of the file. */
 s32 gdFsSeek(GdFsFile *file, s32 offset, s32 whence) {
     long size;
     s32 pos;
@@ -390,13 +387,13 @@ s32 gdFsSeek(GdFsFile *file, s32 offset, s32 whence) {
         return -0xA;
     }
     switch (whence) {
-    case 0:
+    case GDD_SEEK_SET:
         pos = offset;
         break;
-    case 1:
+    case GDD_SEEK_CUR:
         pos = file->position + offset;
         break;
-    case 2:
+    case GDD_SEEK_END:
         pos = (file->size - offset) - 1;
         break;
     default:
@@ -420,7 +417,8 @@ void gdFsSetDir(GdFsDir *dir) {
     memcpy(gdFsWork->dir->entries, dir->entries, dir->capacity * sizeof(GdFsDirEntry));
 }
 
-/* declared to return something and does not: its caller is compiled so */
+/* matching quirk: declared to return something and does not; with void,
+ * afsStop orders its store otherwise */
 s32 gdFsStop(GdFsFile *file) {
     file->state = GDFS_STAT_IDLE;
 }

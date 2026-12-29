@@ -1,44 +1,7 @@
 /* Ninja GA: spot lights and the rest of the GA calls. */
-#include "common.h"
+#include "ninja.h"
 
-typedef struct {
-    f32 x;
-    f32 y;
-    f32 z;
-} V3;
-
-typedef struct {
-    s16 state;
-    s16 kind;
-    u16 buttons;
-    s8 rx;
-    s8 ry;
-    s8 lx;
-    s8 ly;
-    u8 press[12];
-    u8 unk16[0x2];
-    s32 connected;
-    u8 unk1C[0x4];
-} P;
-
-typedef struct {
-    u8 unk0[0x8];
-    u32 held;
-    u32 up;
-    u32 pressed;
-    u32 released;
-    u16 lowRumble;
-    u16 highRumble;
-    s16 f1C;
-    s16 f1E;
-    s16 f20;
-    s16 f22;
-    u8 unk24[0x8];
-    u32 previous;
-    u8 unk30[0x4];
-} State;
-
-extern V3 njCnkGaMultiLightPoint[];
+extern NJS_POINT3 njCnkGaMultiLightPoint[];
 extern f32 njCnkGaMultiLightRangeNear[];
 extern f32 njCnkGaMultiLightRangeFar[];
 extern s32 njCnkGaMultiLightSpecular[];
@@ -49,52 +12,36 @@ extern s32 njCnkGaMultiLightSwitch[];
 extern f32 njCnkGaMultiLightVector[3];
 extern s32 D_002E75A4;
 extern s32 njCnkGaMultiSpotLightSwitchTable[];
-extern char D_003FD228[];
-extern void scePrintf(char *);
-extern char D_003FD248[];
-extern char D_003FD268[];
-extern char D_003FD288[];
-extern char D_003FD2A8[];
-extern char D_003FD2D0[];
-extern char D_003FD2F0[];
-extern char D_003FD310[];
-extern char D_003FD340[];
-s32 scePadGetState(s32, s32);
-s32 scePadInfoMode(s32, s32, s32, s32);
-s32 scePadSetMainMode(s32, s32, s32, s32);
-s32 scePadInfoPressMode(s32, s32);
-s32 scePadInfoAct(s32, s32, s32, s32);
-s32 scePadSetActAlign(s32, s32, u8 *);
-s32 scePadEnterPressMode(s32, s32);
-s32 scePadGetReqState(s32, s32);
+extern void scePrintf(const char *format, ...);
 
-void njCnkSetGaMultiLightPoint(s32 index, f32 x, f32 y, f32 z) {
-    njCnkGaMultiLightPoint[index - 2].x = x;
-    njCnkGaMultiLightPoint[index - 2].y = y;
-    njCnkGaMultiLightPoint[index - 2].z = z;
+void njCnkSetGaMultiLightPoint(s32 n, f32 x, f32 y, f32 z) {
+    njCnkGaMultiLightPoint[n - 2].x = x;
+    njCnkGaMultiLightPoint[n - 2].y = y;
+    njCnkGaMultiLightPoint[n - 2].z = z;
 }
 
-void njCnkSetGaMultiLightRange(s32 index, f32 a, f32 b) {
-    njCnkGaMultiLightRangeNear[index - 2] = a;
-    njCnkGaMultiLightRangeFar[index - 2] = b;
+void njCnkSetGaMultiLightRange(s32 n, f32 nrange, f32 frange) {
+    njCnkGaMultiLightRangeNear[n - 2] = nrange;
+    njCnkGaMultiLightRangeFar[n - 2] = frange;
 }
 
-void njCnkSetGaMultiLightSpecular(s32 i, s32 value) {
-    s32 j;
+void njCnkSetGaMultiLightSpecular(s32 n, s32 flag) {
+    s32 i;
 
-    if (i == 0) {
-        for (j = 3; j >= 0; j--) {
-            njCnkGaMultiLightSpecular[j] = value;
+    if (n == 0) {
+        for (i = 3; i >= 0; i--) {
+            njCnkGaMultiLightSpecular[i] = flag;
         }
     } else {
-        njCnkGaMultiLightSpecular[i - 1] = value;
+        njCnkGaMultiLightSpecular[n - 1] = flag;
     }
 }
 
-void njCnkSetGaMultiLightSpecularIntensity(s32 index, f32 value) {
-    njCnkGaMultiLightSpecularIntensity[index - 1] = value;
+void njCnkSetGaMultiLightSpecularIntensity(s32 n, f32 intensity) {
+    njCnkGaMultiLightSpecularIntensity[n - 1] = intensity;
 }
 
+/* these two keep their three values the other way round */
 void SpecSetOffset(f32 x, f32 y, f32 z) {
     SpecOffset[0] = z;
     SpecOffset[1] = y;
@@ -107,15 +54,15 @@ void SpecSetThreshold(f32 x, f32 y, f32 z) {
     SpecThreshold[2] = x;
 }
 
-void njCnkSetGaMultiLightSwitch(s32 i, s32 value) {
-    s32 j;
+void njCnkSetGaMultiLightSwitch(s32 n, s32 flag) {
+    s32 i;
 
-    if (i == 0) {
-        for (j = 3; j >= 0; j--) {
-            njCnkGaMultiLightSwitch[j] = value;
+    if (n == 0) {
+        for (i = 3; i >= 0; i--) {
+            njCnkGaMultiLightSwitch[i] = flag;
         }
     } else {
-        njCnkGaMultiLightSwitch[i - 1] = value;
+        njCnkGaMultiLightSwitch[n - 1] = flag;
     }
 }
 
@@ -129,44 +76,44 @@ void func_0025E0B8(s32 value) {
     D_002E75A4 = value;
 }
 
-void njCnkSetGaMultiSpotLightSwitch(s32 index, s32 value) {
-    njCnkGaMultiSpotLightSwitchTable[index] = value;
+void njCnkSetGaMultiSpotLightSwitch(s32 n, s32 flag) {
+    njCnkGaMultiSpotLightSwitchTable[n] = flag;
 }
 
 void njCnkSetGaMultiSpotLight(void) {
-    scePrintf(D_003FD228);
+    scePrintf(STR_003FD228);
 }
 
 void njCnkSetGaMultiSpotLightAlpha(void) {
-    scePrintf(D_003FD248);
+    scePrintf(STR_003FD248);
 }
 
 void njCnkSetGaMultiSpotLightAngle(void) {
-    scePrintf(D_003FD268);
+    scePrintf(STR_003FD268);
 }
 
 void njCnkSetGaMultiSpotLightColor(void) {
-    scePrintf(D_003FD288);
+    scePrintf(STR_003FD288);
 }
 
 void njCnkSetGaMultiSpotLightMatrices(void) {
-    scePrintf(D_003FD2A8);
+    scePrintf(STR_003FD2A8);
 }
 
 void njCnkSetGaMultiSpotLightPoint(void) {
-    scePrintf(D_003FD2D0);
+    scePrintf(STR_003FD2D0);
 }
 
 void njCnkSetGaMultiSpotLightRange(void) {
-    scePrintf(D_003FD2F0);
+    scePrintf(STR_003FD2F0);
 }
 
 void njCnkSetGaMultiSpotLightSpecularIntensity(void) {
-    scePrintf(D_003FD310);
+    scePrintf(STR_003FD310);
 }
 
 void njCnkSetGaMultiSpotLightVector(void) {
-    scePrintf(D_003FD340);
+    scePrintf(STR_003FD340);
 }
 
 void func_0025E170(void) {

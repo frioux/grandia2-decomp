@@ -1,95 +1,78 @@
 /* Ninja's maths: trigonometry, distances and intersections. */
 #include "common.h"
+#include "ninja.h"
 
+/* njControl3D: with NJD_CONTROL_3D_TOGGLE the low flags are flipped, without
+ * it they replace the others */
+#define NJD_CONTROL_3D_TOGGLE 0x40000000
+#define NJD_CONTROL_3D_TOGGLE_BITS 0x3FF00000
+
+/* what njDrawPrimitive2D hands the renderer */
 typedef struct {
-    f32 x;
-    f32 y;
-    f32 z;
-} Vec;
+    s32 count;
+    f32 priority;
+    u32 attr;
+} Primitive2DEntry;
 
-typedef struct {
-    Vec p;
-    Vec d;
-} Line;
-
-typedef struct {
-    s32 a;
-    f32 b;
-    u32 c;
-} S;
-
-extern char D_003FC278[];
 extern void scePrintf(char *);
-extern char D_003FC290[];
 extern s32 njControl3DFlags;
 extern s32 njControl3DToggleBits;
 extern f32 cosf(f32);
-extern char D_003FC2A8[];
-extern char D_003FC2B8[];
-extern char D_003FC2C0[];
-extern char D_003FC2D0[];
-extern char D_003FC2E8[];
-extern char D_003FC300[];
-extern f32 *njCurrentMatrix;
-extern char D_003FC310[];
-extern char D_003FC320[];
 extern f32 sqrtf(f32);
-extern float sqrtf(float);
-extern char D_003FC330[];
-extern char D_003FC340[];
-extern char D_003FC358[];
 extern s32 njCurrentTextureNum;
 extern s32 thTexListGetNum(s32);
-extern void __th_PolygonEntry(s32, void *, S *, void *, u64);
+extern void __th_PolygonEntry(s32, void *, Primitive2DEntry *, void *, u64);
 
 void njColorClampMode(void) {
-    scePrintf(D_003FC278);
+    scePrintf(STR_003FC278);
 }
 
 void njCombination(void) {
-    scePrintf(D_003FC290);
+    scePrintf(STR_003FC290);
 }
 
-void njControl3D(s32 arg0) {
-    if (arg0 & 0x40000000) {
-        njControl3DToggleBits ^= arg0 & 0x3FF00000;
+void njControl3D(s32 flags) {
+    if (flags & NJD_CONTROL_3D_TOGGLE) {
+        njControl3DToggleBits ^= flags & NJD_CONTROL_3D_TOGGLE_BITS;
         return;
     }
-    njControl3DFlags = arg0;
+    njControl3DFlags = flags;
 }
 
-f32 njCos(s32 x) {
-    return cosf(x * 6.283184 / 65536.0);
+f32 njCos(Angle ang) {
+    return cosf(ang * 6.283184 / 65536.0);
 }
 
 void njCosec(void) {
-    scePrintf(D_003FC2A8);
+    scePrintf(STR_003FC2A8);
 }
 
 void njCot(void) {
-    scePrintf(D_003FC2B8);
+    scePrintf(STR_003FC2B8);
 }
 
 void njCreateLight(void) {
-    scePrintf(D_003FC2C0);
+    scePrintf(STR_003FC2C0);
 }
 
 void njCubicBezierSpline(void) {
-    scePrintf(D_003FC2D0);
+    scePrintf(STR_003FC2D0);
 }
 
 void njDeleteAllLight(void) {
-    scePrintf(D_003FC2E8);
+    scePrintf(STR_003FC2E8);
 }
 
 void njDeleteLight(void) {
-    scePrintf(D_003FC300);
+    scePrintf(STR_003FC300);
 }
 
-f32 njDetMatrix(f32 *m) {
+f32 njDetMatrix(NJS_MATRIX *matrix) {
+    f32 *m = (f32 *)matrix;
     f32 a;
     f32 b;
     f32 c;
+
     if (m == 0) {
         m = njCurrentMatrix;
     }
@@ -100,61 +83,63 @@ f32 njDetMatrix(f32 *m) {
 }
 
 void njDistanceL2L(void) {
-    scePrintf(D_003FC310);
+    scePrintf(STR_003FC310);
 }
 
 void njDistanceL2PL(void) {
-    scePrintf(D_003FC320);
+    scePrintf(STR_003FC320);
 }
 
-f32 njDistanceP2L(Vec *p, Line *l, Vec *out) {
+/* the distance from a point to a line, and the foot of it on the line */
+f32 njDistanceP2L(NJS_POINT3 *p, NJS_LINE *line, NJS_POINT3 *foot) {
     f32 t;
     f32 dx, dy, dz;
 
-    if (out != 0) {
-        t = -(l->d.x * (l->p.x - p->x) + l->d.y * (l->p.y - p->y) + l->d.z * (l->p.z - p->z)) / (l->d.x * l->d.x + l->d.y * l->d.y + l->d.z * l->d.z);
-        out->x = l->p.x + t * l->d.x;
-        out->y = l->p.y + t * l->d.y;
-        out->z = l->p.z + t * l->d.z;
-        dx = out->x - p->x;
-        dy = out->y - p->y;
-        dz = out->z - p->z;
+    if (foot != 0) {
+        t = -(line->vx * (line->px - p->x) + line->vy * (line->py - p->y) + line->vz * (line->pz - p->z)) / (line->vx * line->vx + line->vy * line->vy + line->vz * line->vz);
+        foot->x = line->px + t * line->vx;
+        foot->y = line->py + t * line->vy;
+        foot->z = line->pz + t * line->vz;
+        dx = foot->x - p->x;
+        dy = foot->y - p->y;
+        dz = foot->z - p->z;
         return sqrtf(dx * dx + dy * dy + dz * dz);
     }
 }
 
-f32 njDistanceP2P(f32 *a, f32 *b) {
-    f32 x = a[0] - b[0];
-    f32 y = a[1] - b[1];
-    f32 z = a[2] - b[2];
+f32 njDistanceP2P(NJS_POINT3 *p1, NJS_POINT3 *p2) {
+    f32 x = p1->x - p2->x;
+    f32 y = p1->y - p2->y;
+    f32 z = p1->z - p2->z;
 
     return sqrtf(x * x + y * y + z * z);
 }
 
 void njDistanceP2PL(void) {
-    scePrintf(D_003FC330);
+    scePrintf(STR_003FC330);
 }
 
 void njDistancePL2PL(void) {
-    scePrintf(D_003FC340);
+    scePrintf(STR_003FC340);
 }
 
 void njDrawCircle2D(void) {
-    scePrintf(D_003FC358);
+    scePrintf(STR_003FC358);
 }
 
-void njDrawPrimitive2D(void *a, s32 b, void *c, s32 d, f32 f) {
-    S s;
-    s32 t = 0;
-    if (d < 0) {
-        t = thTexListGetNum(njCurrentTextureNum);
-    }
-    s.a = b;
-    {
-        u8 blend = (d & 0x40) >> 5;
+void njDrawPrimitive2D(void *points, s32 count, void *col, s32 attr, f32 priority) {
+    Primitive2DEntry entry;
+    s32 texture = 0;
 
-        s.b = f;
-        s.c = d;
-        __th_PolygonEntry(t, a, &s, c, blend);
+    if (attr < 0) {
+        texture = thTexListGetNum(njCurrentTextureNum);
+    }
+    entry.count = count;
+    {
+        u8 blend = (attr & 0x40) >> 5;
+
+        entry.priority = priority;
+        entry.attr = attr;
+        __th_PolygonEntry(texture, points, &entry, col, blend);
     }
 }

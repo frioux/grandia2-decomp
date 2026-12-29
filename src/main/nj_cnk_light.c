@@ -1,26 +1,14 @@
 /* Ninja chunk models: their lights (easy, simple and multi), and motion
  * of the nodes. */
-#include "common.h"
 #include "ninja.h"
 
-extern char D_003FBFD0[];
-extern void scePrintf(char *);
-extern char D_003FBFE8[];
-extern char D_003FC000[];
-extern char D_003FC018[];
-extern char D_003FC030[];
-extern void thMotionNodeMatrix(s32);
+extern void scePrintf(const char *format, ...);
+extern void thMotionNodeMatrix(NJS_MATRIX *matrix);
 extern s32 njCnkMotionNode;
-extern char D_003FC048[];
-extern char D_003FC068[];
-extern char D_003FC080[];
-extern char D_003FC098[];
-extern f32 D_002E71B8;
-extern f32 D_002E71BC;
-extern f32 D_002E71C0;
-extern s32 njCnkShapeMotion;
+extern f32 D_002E71B8, D_002E71BC, D_002E71C0;
+extern void *njCnkShapeMotion;
 extern f32 njCnkShapeFrame;
-extern s32 njCnkShapeMotionArg;
+extern void *njCnkShapeMotionArg;
 extern f32 njCnkEasyLightX;
 extern f32 njCnkEasyLightY;
 extern f32 njCnkEasyLightZ;
@@ -36,13 +24,9 @@ extern s32 njCnkEasyMultiLightNum;
 extern NjMultiLight njCnkMultiLights[];
 extern u32 njCnkEasyMultiLightMask;
 extern f32 njCnkEasyMultiLightVecX, njCnkEasyMultiLightVecY, njCnkEasyMultiLightVecZ;
-extern f32 njCnkEasyMultiLightVecZ;
 extern f32 njCnkEasyMultiLightViewVecX, njCnkEasyMultiLightViewVecY, njCnkEasyMultiLightViewVecZ;
-extern void njCalcVector(f32 *, NJS_VECTOR *, NJS_VECTOR *);
-extern void njCalcPoint(f32 *, NJS_VECTOR *, NJS_VECTOR *);
-extern f32 njCnkEasyMultiLightVecX;
-extern f32 njCnkEasyMultiLightVecY;
-extern char D_003FC0B0[];
+extern void njCalcVector(NJS_MATRIX *, NJS_VECTOR *, NJS_VECTOR *);
+extern void njCalcPoint(NJS_MATRIX *, NJS_VECTOR *, NJS_VECTOR *);
 extern f32 njCnkSimpleLightX;
 extern f32 njCnkSimpleLightY;
 extern f32 njCnkSimpleLightZ;
@@ -56,117 +40,112 @@ extern s32 njCnkSimpleMultiLightNum;
 extern NjMultiLight njCnkSimpleMultiLights[];
 extern s32 njCnkSimpleMultiLightMask;
 extern f32 njCnkSimpleMultiLightVecX, njCnkSimpleMultiLightVecY, njCnkSimpleMultiLightVecZ;
-extern f32 njCnkSimpleMultiLightVecZ;
 extern f32 njCnkSimpleMultiLightViewVecX, njCnkSimpleMultiLightViewVecY, njCnkSimpleMultiLightViewVecZ;
-extern f32 njCnkSimpleMultiLightVecX;
-extern f32 njCnkSimpleMultiLightVecY;
 
 s32 func_002573F8(void) {
     return 0;
 }
 
 void njCnkMotionQuaternion(void) {
-    scePrintf(D_003FBFD0);
+    scePrintf(STR_003FBFD0);
 }
 
 void njCnkMotionRotateXYZ(void) {
-    scePrintf(D_003FBFE8);
+    scePrintf(STR_003FBFE8);
 }
 
 void njCnkMotionRotateZXY(void) {
-    scePrintf(D_003FC000);
+    scePrintf(STR_003FC000);
 }
 
 void njCnkMotionScale(void) {
-    scePrintf(D_003FC018);
+    scePrintf(STR_003FC018);
 }
 
 void njCnkMotionTransform(void) {
-    scePrintf(D_003FC030);
+    scePrintf(STR_003FC030);
 }
 
-void njCnkMotionTransformXYZ(s32 arg0) {
-    s32 var_a0;
-
-    var_a0 = arg0;
-    if (var_a0 == 0) {
-        var_a0 = njCurrentMatrix;
+void njCnkMotionTransformXYZ(NJS_MATRIX *matrix) {
+    if (matrix == 0) {
+        matrix = (NJS_MATRIX *)njCurrentMatrix;
     }
-    thMotionNodeMatrix(var_a0);
+    thMotionNodeMatrix(matrix);
     njCnkMotionNode += 1;
 }
 
 void njCnkMotionTransformZXY(void) {
-    scePrintf(D_003FC048);
+    scePrintf(STR_003FC048);
 }
 
 void njCnkMotionTranslate(void) {
-    scePrintf(D_003FC068);
+    scePrintf(STR_003FC068);
 }
 
 void njCnkPreLightModel(void) {
-    scePrintf(D_003FC080);
+    scePrintf(STR_003FC080);
 }
 
 void njCnkPreLightObject(void) {
-    scePrintf(D_003FC098);
+    scePrintf(STR_003FC098);
 }
 
-void func_002574C8(f32 fparg0, f32 fparg1, f32 fparg2) {
-    D_002E71B8 = fparg0;
-    D_002E71BC = fparg1;
-    D_002E71C0 = fparg2;
+void func_002574C8(f32 r, f32 g, f32 b) {
+    D_002E71B8 = r;
+    D_002E71BC = g;
+    D_002E71C0 = b;
 }
 
-void njCnkSetShapeMotion(s32 arg0, s32 arg1, f32 fparg0) {
-    njCnkShapeMotion = arg0;
-    njCnkShapeFrame = fparg0;
-    njCnkShapeMotionArg = arg1;
+void njCnkSetShapeMotion(void *motion, void *arg, f32 frame) {
+    njCnkShapeMotion = motion;
+    njCnkShapeFrame = frame;
+    njCnkShapeMotionArg = arg;
 }
 
-void njCnkSetEasyLight(f32 fparg0, f32 fparg1, f32 fparg2) {
-    njCnkEasyLightX = fparg0;
-    njCnkEasyLightY = fparg1;
-    njCnkEasyLightZ = fparg2;
+void njCnkSetEasyLight(f32 x, f32 y, f32 z) {
+    njCnkEasyLightX = x;
+    njCnkEasyLightY = y;
+    njCnkEasyLightZ = z;
 }
 
-void njCnkSetEasyLightColor(f32 fparg0, f32 fparg1, f32 fparg2) {
-    njCnkEasyLightColorR = fparg0;
-    njCnkEasyLightColorG = fparg1;
-    njCnkEasyLightColorB = fparg2;
+void njCnkSetEasyLightColor(f32 r, f32 g, f32 b) {
+    njCnkEasyLightColorR = r;
+    njCnkEasyLightColorG = g;
+    njCnkEasyLightColorB = b;
 }
 
-void njCnkSetEasyLightIntensity(f32 fparg0, f32 fparg1) {
-    njCnkEasyLightIntensity = fparg0;
-    njCnkEasyLightAmbientIntensity = fparg1;
+void njCnkSetEasyLightIntensity(f32 intensity, f32 ambient) {
+    njCnkEasyLightIntensity = intensity;
+    njCnkEasyLightAmbientIntensity = ambient;
 }
 
-void njCnkSetEasyMultiAmbient(f32 fparg0, f32 fparg1, f32 fparg2) {
-    njCnkEasyMultiAmbientR = fparg0;
-    njCnkEasyMultiAmbientG = fparg1;
-    njCnkEasyMultiAmbientB = fparg2;
+void njCnkSetEasyMultiAmbient(f32 r, f32 g, f32 b) {
+    njCnkEasyMultiAmbientR = r;
+    njCnkEasyMultiAmbientG = g;
+    njCnkEasyMultiAmbientB = b;
 }
 
-void njCnkSetEasyMultiLight(s32 value) {
-    njCnkEasyMultiLightNum = value;
+void njCnkSetEasyMultiLight(s32 num) {
+    njCnkEasyMultiLightNum = num;
 }
 
-void njCnkSetEasyMultiLightColor(s32 i, f32 x, f32 y, f32 z) {
+void njCnkSetEasyMultiLightColor(s32 n, f32 r, f32 g, f32 b) {
     s32 j;
 
-    if (i == 0) {
+    if (n == 0) {
         for (j = 1; j < 7; j++) {
-            njCnkMultiLights[j].color[0] = x;
-            njCnkMultiLights[j].color[1] = y;
-            njCnkMultiLights[j].color[2] = z;
+            njCnkMultiLights[j].color[0] = r;
+            njCnkMultiLights[j].color[1] = g;
+            njCnkMultiLights[j].color[2] = b;
         }
     } else {
-        njCnkMultiLights[i].color[0] = x;
-        njCnkMultiLights[i].color[1] = y;
-        njCnkMultiLights[i].color[2] = z;
+        njCnkMultiLights[n].color[0] = r;
+        njCnkMultiLights[n].color[1] = g;
+        njCnkMultiLights[n].color[2] = b;
     }
 }
 
+/* puts the lights into view space; light 1 is the parallel one */
 void njCnkSetEasyMultiLightMatrices(void) {
     NJS_VECTOR v;
     NJS_VECTOR w;
@@ -204,58 +183,58 @@ void njCnkSetEasyMultiLightMatrices(void) {
     }
 }
 
-void njCnkSetEasyMultiLightPoint(s32 i, f32 x, f32 y, f32 z) {
+void njCnkSetEasyMultiLightPoint(s32 n, f32 x, f32 y, f32 z) {
     s32 j;
 
-    if (i == 0) {
+    if (n == 0) {
         for (j = 2; j < 7; j++) {
             njCnkMultiLights[j].pos.x = x;
             njCnkMultiLights[j].pos.y = y;
             njCnkMultiLights[j].pos.z = z;
         }
     } else {
-        njCnkMultiLights[i].pos.x = x;
-        njCnkMultiLights[i].pos.y = y;
-        njCnkMultiLights[i].pos.z = z;
+        njCnkMultiLights[n].pos.x = x;
+        njCnkMultiLights[n].pos.y = y;
+        njCnkMultiLights[n].pos.z = z;
     }
 }
 
-void njCnkSetEasyMultiLightRange(s32 i, f32 x, f32 y) {
+void njCnkSetEasyMultiLightRange(s32 n, f32 nrange, f32 frange) {
     s32 j;
 
-    if (i == 0) {
+    if (n == 0) {
         for (j = 2; j < 7; j++) {
-            njCnkMultiLights[j].near = x;
-            njCnkMultiLights[j].far = y;
+            njCnkMultiLights[j].near = nrange;
+            njCnkMultiLights[j].far = frange;
         }
     } else {
-        njCnkMultiLights[i].near = x;
-        njCnkMultiLights[i].far = y;
+        njCnkMultiLights[n].near = nrange;
+        njCnkMultiLights[n].far = frange;
     }
 }
 
-void njCnkSetEasyMultiLightSwitch(s32 n, s32 on) {
+void njCnkSetEasyMultiLightSwitch(s32 n, s32 flag) {
     s32 i;
 
     if (n == 0) {
         for (i = 1; i < 7; i++) {
-            if (on == 1) {
+            if (flag == 1) {
                 njCnkMultiLights[i].flags |= 1;
             } else {
                 njCnkMultiLights[i].flags &= ~1;
             }
         }
-    } else if (on == 1) {
+    } else if (flag == 1) {
         njCnkMultiLights[n].flags |= 1;
     } else {
         njCnkMultiLights[n].flags &= ~1;
     }
 }
 
-void njCnkSetEasyMultiLightVector(f32 fparg0, f32 fparg1, f32 fparg2) {
-    njCnkEasyMultiLightVecX = fparg0;
-    njCnkEasyMultiLightVecY = fparg1;
-    njCnkEasyMultiLightVecZ = fparg2;
+void njCnkSetEasyMultiLightVector(f32 x, f32 y, f32 z) {
+    njCnkEasyMultiLightVecX = x;
+    njCnkEasyMultiLightVecY = y;
+    njCnkEasyMultiLightVecZ = z;
 }
 
 void func_002578D0(void) {
@@ -265,40 +244,41 @@ void func_002578D8(void) {
 }
 
 void njCnkSetMotionCallback(void) {
-    scePrintf(D_003FC0B0);
+    scePrintf(STR_003FC0B0);
 }
 
-void njCnkSetSimpleLight(f32 fparg0, f32 fparg1, f32 fparg2) {
-    njCnkSimpleLightX = fparg0;
-    njCnkSimpleLightY = fparg1;
-    njCnkSimpleLightZ = fparg2;
+void njCnkSetSimpleLight(f32 x, f32 y, f32 z) {
+    njCnkSimpleLightX = x;
+    njCnkSimpleLightY = y;
+    njCnkSimpleLightZ = z;
 }
 
-void njCnkSetSimpleLightColor(f32 fparg0, f32 fparg1, f32 fparg2) {
-    njCnkSimpleLightColorR = fparg0;
-    njCnkSimpleLightColorG = fparg1;
-    njCnkSimpleLightColorB = fparg2;
+void njCnkSetSimpleLightColor(f32 r, f32 g, f32 b) {
+    njCnkSimpleLightColorR = r;
+    njCnkSimpleLightColorG = g;
+    njCnkSimpleLightColorB = b;
 }
 
-void njCnkSetSimpleLightIntensity(f32 fparg0, f32 fparg1) {
-    njCnkSimpleLightIntensity = fparg0;
-    njCnkSimpleLightAmbientIntensity = fparg1;
+void njCnkSetSimpleLightIntensity(f32 intensity, f32 ambient) {
+    njCnkSimpleLightIntensity = intensity;
+    njCnkSimpleLightAmbientIntensity = ambient;
 }
 
-void njCnkSetSimpleMultiAmbient(f32 a, f32 unused, f32 b) {
-    njCnkSimpleMultiAmbientR = a;
+/* green is given the blue value, as the disc has it */
+void njCnkSetSimpleMultiAmbient(f32 r, f32 g, f32 b) {
+    njCnkSimpleMultiAmbientR = r;
     njCnkSimpleMultiAmbientG = b;
     njCnkSimpleMultiAmbientB = b;
 }
 
-void njCnkSetSimpleMultiLight(s32 value) {
-    njCnkSimpleMultiLightNum = value;
+void njCnkSetSimpleMultiLight(s32 num) {
+    njCnkSimpleMultiLightNum = num;
 }
 
-void njCnkSetSimpleMultiLightColor(s32 index, f32 x, f32 y, f32 z) {
-    njCnkSimpleMultiLights[index].color[0] = x;
-    njCnkSimpleMultiLights[index].color[1] = y;
-    njCnkSimpleMultiLights[index].color[2] = z;
+void njCnkSetSimpleMultiLightColor(s32 n, f32 r, f32 g, f32 b) {
+    njCnkSimpleMultiLights[n].color[0] = r;
+    njCnkSimpleMultiLights[n].color[1] = g;
+    njCnkSimpleMultiLights[n].color[2] = b;
 }
 
 void njCnkSetSimpleMultiLightMatrices(void) {
@@ -338,23 +318,23 @@ void njCnkSetSimpleMultiLightMatrices(void) {
     }
 }
 
-void njCnkSetSimpleMultiLightPoint(s32 index, f32 x, f32 y, f32 z) {
-    njCnkSimpleMultiLights[index].pos.x = x;
-    njCnkSimpleMultiLights[index].pos.y = y;
-    njCnkSimpleMultiLights[index].pos.z = z;
+void njCnkSetSimpleMultiLightPoint(s32 n, f32 x, f32 y, f32 z) {
+    njCnkSimpleMultiLights[n].pos.x = x;
+    njCnkSimpleMultiLights[n].pos.y = y;
+    njCnkSimpleMultiLights[n].pos.z = z;
 }
 
-void njCnkSetSimpleMultiLightRange(s32 index, f32 a, f32 b) {
-    njCnkSimpleMultiLights[index].near = a;
-    njCnkSimpleMultiLights[index].far = b;
+void njCnkSetSimpleMultiLightRange(s32 n, f32 nrange, f32 frange) {
+    njCnkSimpleMultiLights[n].near = nrange;
+    njCnkSimpleMultiLights[n].far = frange;
 }
 
-void njCnkSetSimpleMultiLightSwitch(s32 index, s32 value) {
-    njCnkSimpleMultiLights[index].flags = value;
+void njCnkSetSimpleMultiLightSwitch(s32 n, s32 flag) {
+    njCnkSimpleMultiLights[n].flags = flag;
 }
 
-void njCnkSetSimpleMultiLightVector(f32 fparg0, f32 fparg1, f32 fparg2) {
-    njCnkSimpleMultiLightVecX = fparg0;
-    njCnkSimpleMultiLightVecY = fparg1;
-    njCnkSimpleMultiLightVecZ = fparg2;
+void njCnkSetSimpleMultiLightVector(f32 x, f32 y, f32 z) {
+    njCnkSimpleMultiLightVecX = x;
+    njCnkSimpleMultiLightVecY = y;
+    njCnkSimpleMultiLightVecZ = z;
 }
