@@ -1,7 +1,5 @@
-/* Parked: score 20. The disc stores unk18 before the -1 in handle. */
 #include "common.h"
 #include "slots.h"
-#pragma nosched
 
 typedef struct {
     f32 x, y, z;
@@ -44,6 +42,6 @@ void FxHitSpawn(s32 type, s32 slot, Vec3 *pos, s32 arg3) {
     e->unk18 = arg3;
     e->unk4 = 0;
     e->work = NULL;
-    e->rand = (s32) ((syRand() * 0.000030517578125f) * 65535.0f);
+    e->rand = (s32) ((((s32 (*)(void))*(s32 *)syRandSlot)() * 0.000030517578125f) * 65535.0f);
     e->pos = *pos;
 }

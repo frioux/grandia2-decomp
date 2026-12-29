@@ -1,8 +1,6 @@
-/* Parked: score 40. */
 #include "common.h"
 #include "slots.h"
 
-#pragma nosched
 typedef struct  {
     s32 width;
     s32 height;
@@ -22,13 +20,13 @@ s32 func_00117270(u16 text, void *tex, s32 width) {
     s32 len;
     s32 size;
     Surface00117270 surface;
-    image = (*((void *(**)(s32)) memAllocSlot))(0x800);
+    image = (*(void *(**)(s32))memAllocSlot)(0x800);
     UtilFillWords(image, 0x200, 0);
-    buffer = (*((void *(**)(s32)) memAllocSlot))(0x240);
+    buffer = (*(void *(**)(s32))memAllocSlot)(0x240);
     len = TextGlyphDecode(text, buffer);
-    size = len + 1;
     TextGlyphBlitShadowed(buffer, image, 0, len, 32.0f);
-    (*((s32 (**)(void *)) memFreeSlot))(buffer);
+    size = len + 1;
+    (*(s32 (**)(void *))memFreeSlot)(buffer);
     surface.height = 0x20;
     surface.width = size;
     if (width & 1) {
@@ -41,7 +39,7 @@ s32 func_00117270(u16 text, void *tex, s32 width) {
     surface.unkC = 0;
     surface.unk18 = 0x20;
     surface.unk14 = 0;
-    (*((void (**)(void *, void *, s32, Surface00117270 *)) njReLoadRectangleTexturePartNumSlot))(tex, image, 0x40000000, &surface);
+    ((s32 (*)(void *, void *, s32, Surface00117270 *)) *(s32 *)njReLoadRectangleTexturePartNumSlot)(tex, image, 0x40000000, &surface);
     memFree(image);
     return size;
 }
