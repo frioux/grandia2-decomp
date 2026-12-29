@@ -2,7 +2,7 @@
 #include "common.h"
 
 extern u8 *btlFontData;
-extern u8 *D_0016CC08;
+extern u8 *btlFontSpans;
 
 s32 TextGlyphDecode(u16 code, u8 *out) {
     u8 *glyph = btlFontData;
@@ -16,8 +16,8 @@ s32 TextGlyphDecode(u16 code, u8 *out) {
     s32 i_b;
     u8 bits;
     if ((u16)c < 0xD0) {
-        width = D_0016CC08[(c * 2) + 1];
-        left = D_0016CC08[c * 2];
+        width = btlFontSpans[(c * 2) + 1];
+        left = btlFontSpans[c * 2];
         glyph += c * 0x48;
         for (y = 0x18; y > 0; y--) {
             for (i_b = 3; i_b > 0; i_b--) {

@@ -54,8 +54,8 @@ extern s32 btlFrameCount;
 extern u8 btlFxTexList;
 extern u8 *btlMenuTextures;
 extern f32 btlUnitBlend[];
-extern Frame00133470 D_00167F30[];
-extern Frame00133470 D_00168070;
+extern Frame00133470 btlIpBarSprites[];
+extern Frame00133470 btlIpIconFrameSprite;
 extern Frame00133470 btlCharNameSprites[];
 extern Frame00133470 btlEnemyNameSprites[];
 extern void BtlSpriteDraw(Style00133470 *, Frame00133470 *, f32, f32, f32);
@@ -122,16 +122,16 @@ void IpTurnBarDraw(void) {
     style.angle = 0;
     style.flags = 0;
     style.colour = 0xFFFFFFFF;
-    BtlSpriteDraw(&style, &D_00167F30[3], 312.0f, btlIpGauge.y + 408.0f, 0.3861004f);
-    BtlSpriteDraw(&style, &D_00167F30[4], 312.0f, btlIpGauge.y + 408.0f, 0.3861004f);
-    BtlSpriteDraw(&style, &D_00167F30[5], 312.0f, btlIpGauge.y + 408.0f, 0.3861004f);
-    BtlSpriteDraw(&style, &D_00167F30[6], 312.0f, btlIpGauge.y + 408.0f, 0.3861004f);
-    BtlSpriteDraw(&style, &D_00167F30[7], 312.0f, btlIpGauge.y + 408.0f, 0.3861004f);
-    BtlSpriteDraw(&style, &D_00167F30[8], 312.0f, btlIpGauge.y + 408.0f, 0.3861004f);
-    BtlSpriteDraw(&style, &D_00167F30[9], 312.0f, btlIpGauge.y + 408.0f, 0.3861004f);
-    BtlSpriteDraw(&style, &D_00167F30[0], 496.0f, btlIpGauge.y + 408.0f, 0.3875969f);
-    BtlSpriteDraw(&style, &D_00167F30[1], 596.0f, btlIpGauge.y + 408.0f, 0.3875969f);
-    BtlSpriteDraw(&style, &D_00167F30[2], 312.0f, btlIpGauge.y + 408.0f, 0.3875969f);
+    BtlSpriteDraw(&style, &btlIpBarSprites[3], 312.0f, btlIpGauge.y + 408.0f, 0.3861004f);
+    BtlSpriteDraw(&style, &btlIpBarSprites[4], 312.0f, btlIpGauge.y + 408.0f, 0.3861004f);
+    BtlSpriteDraw(&style, &btlIpBarSprites[5], 312.0f, btlIpGauge.y + 408.0f, 0.3861004f);
+    BtlSpriteDraw(&style, &btlIpBarSprites[6], 312.0f, btlIpGauge.y + 408.0f, 0.3861004f);
+    BtlSpriteDraw(&style, &btlIpBarSprites[7], 312.0f, btlIpGauge.y + 408.0f, 0.3861004f);
+    BtlSpriteDraw(&style, &btlIpBarSprites[8], 312.0f, btlIpGauge.y + 408.0f, 0.3861004f);
+    BtlSpriteDraw(&style, &btlIpBarSprites[9], 312.0f, btlIpGauge.y + 408.0f, 0.3861004f);
+    BtlSpriteDraw(&style, &btlIpBarSprites[0], 496.0f, btlIpGauge.y + 408.0f, 0.3875969f);
+    BtlSpriteDraw(&style, &btlIpBarSprites[1], 596.0f, btlIpGauge.y + 408.0f, 0.3875969f);
+    BtlSpriteDraw(&style, &btlIpBarSprites[2], 312.0f, btlIpGauge.y + 408.0f, 0.3875969f);
     if (btlIpGauge.flash > 0.0f) {
         njQuadTextureEnd();
         SetBlend(1);
@@ -140,11 +140,11 @@ void IpTurnBarDraw(void) {
         t = btlIpGauge.flash;
         style.scaleX = style.scaleY = t * t * 4.0f + 1.0f;
         SetBlendColour((u32) (t * 3221225472.0f) | 0xFFFFFF);
-        BtlSpriteDraw(&style, &D_00167F30[0], 496.0f, btlIpGauge.y + 408.0f, 0.4166667f);
+        BtlSpriteDraw(&style, &btlIpBarSprites[0], 496.0f, btlIpGauge.y + 408.0f, 0.4166667f);
         t = btlIpGauge.flash;
         style.scaleX = style.scaleY = t * t * 6.0f + 1.0f;
         SetBlendColour((u32) (t * 1610612736.0f) | 0xFFFFFF);
-        BtlSpriteDraw(&style, &D_00167F30[0], 496.0f, btlIpGauge.y + 408.0f, 0.4201681f);
+        BtlSpriteDraw(&style, &btlIpBarSprites[0], 496.0f, btlIpGauge.y + 408.0f, 0.4201681f);
         SetBlendColour(0xFFFFFFFF);
         style.scaleX = style.scaleY = 1.0f;
         njQuadTextureEnd();
@@ -189,7 +189,7 @@ void IpTurnBarDraw(void) {
                         }
                     }
                 }
-                BtlSpriteDraw(&style, &D_00168070, x, btlIpGauge.y + 408.0f, -1.0f / (depth - 0.01f));
+                BtlSpriteDraw(&style, &btlIpIconFrameSprite, x, btlIpGauge.y + 408.0f, -1.0f / (depth - 0.01f));
                 SetTexture(btlMenuTextures);
                 njSetQuadTexture(3, (u32) (alpha * 4278190080.0f) | 0xFFFFFF);
                 if (i == btlIpGauge.current) {
@@ -224,7 +224,7 @@ void IpTurnBarDraw(void) {
                     }
                 }
                 style.flags = 2;
-                BtlSpriteDraw(&style, &D_00168070, x, btlIpGauge.y + 408.0f - 40.0f, -1.0f / (depth - 0.01f));
+                BtlSpriteDraw(&style, &btlIpIconFrameSprite, x, btlIpGauge.y + 408.0f - 40.0f, -1.0f / (depth - 0.01f));
                 style.flags = 0;
                 njSetQuadTexture(1, (u32) (alpha * 4278190080.0f) | 0xFFFFFF);
                 if (btlUnitBlend[i] > 0.0f) {
