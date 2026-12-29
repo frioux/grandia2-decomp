@@ -23,9 +23,9 @@ extern s32 thPolygonSortEnabled;
 extern s32 thPolygonEntrySeq;
 extern s32 njTexClamp;
 extern s32 thPolygonEntries;
-extern s32 D_844E90;
-extern s32 D_844F58;
-extern s32 D_8458B8;
+extern s32 thOpaquePolygonList;
+extern s32 thTransPolygonList;
+extern s32 thFrontPolygonList;
 extern u32 thPolygonEntryCount;
 extern u32 thFrontPolygonCount;
 extern u32 thTransPolygonCount;
@@ -216,7 +216,7 @@ void __th_PolygonEntry(void *arg0, s32 arg1, void *arg2, s32 arg3) {
                 thFrontPolygonCount = temp_v0;
                 var_a1_2 = temp_v0;
             }
-            *((var_a1_2 * 4) + (&D_8458B8)) = (thPolygonEntryCount << 5) + (&thPolygonEntries);
+            *((var_a1_2 * 4) + (&thFrontPolygonList)) = (thPolygonEntryCount << 5) + (&thPolygonEntries);
             thFrontPolygonCount = var_a1_2 + 1;
         } else
             if (temp_fp & 2) {
@@ -226,7 +226,7 @@ void __th_PolygonEntry(void *arg0, s32 arg1, void *arg2, s32 arg3) {
                 scePrintf(STR_003FDF48, temp_a2_2, temp_a2_2, sp18);
                 thTransPolygonCount += 1;
             } else {
-                *((temp_a2_2 * 4) + (&D_844F58)) = temp_a1_2 + (&thPolygonEntries);
+                *((temp_a2_2 * 4) + (&thTransPolygonList)) = temp_a1_2 + (&thPolygonEntries);
                 thTransPolygonCount = temp_a2_2 + 1;
             }
         } else {
@@ -238,7 +238,7 @@ void __th_PolygonEntry(void *arg0, s32 arg1, void *arg2, s32 arg3) {
                 thOpaquePolygonCount = temp_v0_2;
                 var_a1_3 = temp_v0_2;
             }
-            *((var_a1_3 * 4) + (&D_844E90)) = (s32 *) ((thPolygonEntryCount << 5) + ((u8 *) (&thPolygonEntries)));
+            *((var_a1_3 * 4) + (&thOpaquePolygonList)) = (s32 *) ((thPolygonEntryCount << 5) + ((u8 *) (&thPolygonEntries)));
             thOpaquePolygonCount = var_a1_3 + 1;
         }
             temp_a2_3 = thPolygonEntryCount;

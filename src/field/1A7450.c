@@ -12,7 +12,7 @@ extern s32 gMenuMembers[];
 extern s32 gMenuMemberCount;
 extern u32 gMenuRedrawFlags;
 extern u16 gMenuPage;
-extern s32 D_002467FC; /* frames since the last skill was learnt */
+extern s32 gMenuLearnFrames; /* frames since the last skill was learnt */
 extern s32 gMenuListedItemCount;
 extern s32 gMenuListedItemIds[];
 extern s32 gOwnedSetSkillCount;
@@ -96,7 +96,7 @@ void MenuUpgradePageInput(void) {
             if (MemberSkillLevelUp(id, line) == 1) {
                 MsgPlaySound(0xD);
                 MenuDrawSkills(id, 4);
-                D_002467FC = 0;
+                gMenuLearnFrames = 0;
                 gMenuRedrawFlags |= REDRAW_LEARNT;
             } else {
                 MsgPlaySound(4);
@@ -170,8 +170,8 @@ void MenuUpgradePageInput(void) {
                 }
             }
         }
-        D_002467FC++;
-        if ((gMenuRedrawFlags & REDRAW_LEARNT) && D_002467FC >= 0x10) {
+        gMenuLearnFrames++;
+        if ((gMenuRedrawFlags & REDRAW_LEARNT) && gMenuLearnFrames >= 0x10) {
             gMenuRedrawFlags &= ~REDRAW_LEARNT;
         }
         break;
