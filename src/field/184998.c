@@ -1,5 +1,6 @@
 #include "common.h"
 #include "field_debug.h"
+#include "field_save.h"
 
 extern s32 ScriptVarRead(s32, s32);
 extern void ScriptVarWrite(s32, s32, s32);
@@ -10,12 +11,6 @@ extern u16 gMsgActorBank;
 extern u8 *gMsgCursor;
 extern u8 *gSaveMenuSetPtr;
 extern u8 gMenuLoadedSet;
-typedef struct {
-    u8 pad0[0x669];
-    s8 unk669;
-} SaveData;
-
-extern SaveData *gSaveData;
 extern char gDebugScenarioCursorMark[]; /* the cursor mark */
 
 void DebugMessageStatePage(void) {
@@ -53,7 +48,7 @@ void DebugMessageStatePage(void) {
     njPrint(0x20007, STR_0023DCD8, (u16)*gSaveMenuSetPtr);
     njPrint(0x20008, STR_0023DCF0, (u16)gMenuLoadedSet);
     njPrint(0x20009, STR_0023DD08, ScriptVarRead(1, 0x102) & 0xF);
-    njPrint(0x2000A, STR_0023DD20, gSaveData->unk669);
+    njPrint(0x2000A, STR_0023DD20, gSaveData->radarGroup);
     njPrint(0x2000B, STR_0023DD38, (u16)(gMsgActorBank >> 13));
     njPrint(0x2000C, STR_0023DD50, (u16)((gMsgActorBank & 0x1F00) >> 8));
     njPrintColor(0xFFC0C000);

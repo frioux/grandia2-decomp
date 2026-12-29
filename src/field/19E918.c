@@ -1,13 +1,14 @@
 #include "common.h"
 
-extern void FieldHeapFree(s32);
+void FieldHeapFree(s32 buffer);
 extern s32 gFontGlyphData;
 extern u16 *gFontCharCodes; /* character codes by number */
 extern s32 gFontGlyphMargins;
 extern s32 gTextWork;
 
-void TextFree(s32 arg0) {
-    if (arg0 != 0) {
+/* frees the text bitmap, and the font too when `font` is set */
+void TextFree(s32 font) {
+    if (font != 0) {
         FieldHeapFree(gFontGlyphData);
         FieldHeapFree((s32)gFontCharCodes);
         FieldHeapFree(gFontGlyphMargins);

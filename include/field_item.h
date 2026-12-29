@@ -10,7 +10,8 @@
 #define ITEM_NONE 0xFFFFFFFF /* no equipment or use data */
 
 typedef struct {
-    u8 name[0x3A];
+    u8 name[0x12];
+    u8 help[0x28]; /* the line about it */
     s8 type;
     s8 rare;
     u8 icon;

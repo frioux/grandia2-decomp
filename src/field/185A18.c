@@ -50,7 +50,7 @@ void MsgFrameDraw(void);
 
 typedef struct {
     u8 pad0[2];
-    s16 unk2;
+    s16 index;
     s16 id;
     u8 pad6[2];
     s16 frame;
@@ -135,7 +135,7 @@ void DebugMotionPage(void) {
             (*(void (**)(s16, s32 *))sdGetStatusSlot)(motion->id, D_2465F0);
             DebugPrintf(line | 0x20000, STR_0023DE40, gDebugMotionFirst + i);
             DebugPrintf(line | 0xA0000, STR_0023DE50, motion->frame);
-            DebugPrintf(line | 0x140000, STR_0023DE60, motion->unk2);
+            DebugPrintf(line | 0x140000, STR_0023DE60, motion->index);
             DebugPrintf(line | 0x220000, STR_0023DE70, motion->id);
             DebugPrintf((line + 1) | 0x20000, STR_0023DE80, motion->position[0], motion->position[1],
                         motion->position[2]);

@@ -4,10 +4,10 @@
 extern s32 gMenuLabelTexts[];
 extern void *gMenuTextTexList;
 
-void TextDrawSjisProportional(s32 id, void **out, s32 arg2, s32 arg3);
+void TextDrawSjisProportional(s32 text, void **texList, s32 line, s32 flags);
 
-void MenuDrawLabel(s32 index, s32 arg1) {
-    TextDrawSjisProportional(gMenuLabelTexts[index], &gMenuTextTexList, arg1, 0x100);
+void MenuDrawLabel(s32 label, s32 line) {
+    TextDrawSjisProportional(gMenuLabelTexts[label], &gMenuTextTexList, line, 0x100);
 }
 
 extern u8 *gSaveData;

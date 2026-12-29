@@ -24,7 +24,7 @@ void MenuDrawSlotColumn(s32 member, s32 page, s32 count, s32 arg);
 void MenuDrawSkillName(s8 skill, u16 unlock);
 void MenuDrawSkills(s32 member, s32 row);
 void MenuDrawSetSkillName(s32 member, s32 index);
-void MenuDrawSetSkillColumn(s32 member, s32 arg1, s32 arg2);
+void MenuDrawSetSkillColumn(s32 item, s32 group, s32 first);
 
 /* draws the texts of the upgrade screen that is open (0x4000 to 0x4210) */
 void MenuUpgradeSetupText(void) {

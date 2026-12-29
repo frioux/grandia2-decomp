@@ -22,7 +22,7 @@ void DebugMemberStatsInput(void) {
     s32 place;
     s32 digit;
     s32 i;
-    s32 temp_new;
+    s32 column;
     member = members;
     if (gFieldPad->pressed & PAD_A) {
         gDebugMemberCursor[0]++;
@@ -60,8 +60,8 @@ void DebugMemberStatsInput(void) {
     if (gDebugMemberCursor[2] >= 0xD) {
         gDebugMemberCursor[2] = 0;
     }
-    temp_new = gDebugMemberCursor[1] + 1;
-    digit = widths[gDebugMemberCursor[0]] - temp_new;
+    column = gDebugMemberCursor[1] + 1;
+    digit = widths[gDebugMemberCursor[0]] - column;
     place = Pow10(digit);
     member += gDebugMemberCursor[2];
     if (gFieldPad->pressed & PAD_DOWN) {

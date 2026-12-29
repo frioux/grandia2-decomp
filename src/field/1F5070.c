@@ -6,7 +6,7 @@ void ChrObjSetAlphaMoveCmd(u8 *p, s8 value) {
 }
 
 void ChrObjGetAlphaMoveCmd(FieldObj2 *node, s32 *value) {
-    *value = node->unk36;
+    *value = node->alpha;
 }
 
 void ChrObjSetPositionMoveCmd(FieldObj2 *node, f32 *pos) {

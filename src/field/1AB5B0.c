@@ -34,8 +34,8 @@ extern s32 gMenuListTop[];
 void MenuDrawItemName(s32 item, s32 page);
 void MenuDrawItemList(s32 start, s32 count, s32 page, s32 row);
 void MenuDrawItemDescription(s32 row, s32 page);
-void MenuDrawLabel(s32 index, s32 arg1);
-void MenuBuildItemLists(s32 arg0);
+void MenuDrawLabel(s32 label, s32 line);
+void MenuBuildItemLists(s32 flag);
 s32 MenuWindowSlide(s32 a, s32 b, s32 c);
 
 /* Draws the item screen that is open, with the description of the item under

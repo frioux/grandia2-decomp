@@ -22,11 +22,11 @@ void SoundSaveAmbientAndStop(void) {
             sdGetStatus(i, &status);
             if (status.state > 0) {
                 if ((s8)status.type == 4) {
-                    if ((s8)status.unk2 == 0xE && found == 0) {
+                    if ((s8)status.attr == 0xE && found == 0) {
                         gSavedStreamSlot = i;
                         found = 1;
                         gSavedStream = slot->sound;
-                        gSavedStreamPosition = (status.unk4 >> 8) - 1;
+                        gSavedStreamPosition = (status.volume >> 8) - 1;
                     }
                 } else {
                     if (!(titleSndManager.slots[i].flags & 1)) {

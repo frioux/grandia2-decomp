@@ -72,8 +72,8 @@ typedef struct {
 typedef struct {
     s32 handle;
     s32 sound;
-    s32 unk8;
-    s32 unkC;
+    s32 volume;
+    s32 pan;
     s32 unk10;
 } DebugSoundRequest;
 
@@ -259,8 +259,8 @@ void DebugSoundPage(void) {
                 case 1:
                     request.sound = gDebugSoundNumber;
                     request.handle = gDebugSoundHandles[gDebugSoundHandleIndex];
-                    request.unk8 = 0;
-                    request.unkC = 0;
+                    request.volume = 0;
+                    request.pan = 0;
                     request.unk10 = 0;
                     gDebugSoundResults.play = ((s32 (*)(DebugSoundRequest *))*(s32 *)sdPlaySlot)(&request);
                     break;

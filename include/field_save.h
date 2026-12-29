@@ -24,6 +24,8 @@ typedef struct {
     s8 itemCount[SAVE_ITEM_COUNT];
     u8 pad344[0x660 - 0x344];
     s32 screenX, screenY; /* the picture's offset */
+    u8 pad668;
+    s8 radarGroup;
 } SaveStatus;
 
 extern SaveStatus *gSaveData;

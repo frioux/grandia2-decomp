@@ -1,7 +1,7 @@
 #include "common.h"
 
-s32 FontIsHalfWidth(s32 arg0) {
-    return (u32) (arg0 & 0xFFFF) < 0x100U;
+s32 FontIsHalfWidth(s32 code) {
+    return (u32) (code & 0xFFFF) < 0x100U;
 }
 
 extern u8 (*gFontGlyphMargins)[2]; /* two bytes per glyph: blank columns left and right */

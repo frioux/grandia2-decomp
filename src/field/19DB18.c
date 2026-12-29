@@ -11,6 +11,7 @@ extern char gSndPlayErrorText[];
 s32 SndAssign(s32 handle, s32 sound);
 void NoteLogAdd(s32 code, char *note);
 
+/* loads the ambient sound again after it was stopped */
 s32 SndResumeAmbient(void) {
     if (gSndAmbientNumber != 0) {
         SndAssign(gSndAmbientHandle, gSndAmbientNumber);
@@ -51,7 +52,7 @@ s32 SndPlay(s32 handle, s32 sound) {
     struct {
         s32 handle;
         s32 sound;
-        s32 unk8, unkC, unk10;
+        s32 volume, pan, unk10;
     } request;
     s32 error;
     s32 bad;
@@ -69,8 +70,8 @@ s32 SndPlay(s32 handle, s32 sound) {
     }
     request.sound = sound;
     request.handle = handle;
-    request.unk8 = 0;
-    request.unkC = 0;
+    request.volume = 0;
+    request.pan = 0;
     request.unk10 = 0;
     error = sdPlayFn(&request);
     if (error == 0) {

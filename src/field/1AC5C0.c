@@ -20,10 +20,10 @@ void TextDrawSjisProportional(s32 text, u8 *window, s32 line, s32 flags);
 void TextDrawSjis(s32 text, u8 *window, s32 line, s32 flags);
 void MenuDrawHelp(void);
 void MenuDrawItemName(s32 member, s32 row);
-void MenuDrawSetSkill(s8 arg0, s8 arg1, s32 arg2);
+void MenuDrawSetSkill(s8 item, s8 index, s32 line);
 void MenuDrawSetSkillName(s32 member, s32 index);
 void MenuDrawMemberSets(s32 id, s32 line, s32 kind);
-void MenuDrawSetSkillColumn(s32 member, s32 arg1, s32 arg2);
+void MenuDrawSetSkillColumn(s32 item, s32 group, s32 first);
 void MenuDrawTacticHelp(s32 kind);
 
 /* draws the texts of the set skill screen that is open */

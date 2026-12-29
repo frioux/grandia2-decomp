@@ -16,7 +16,7 @@ s32 SoundSetVolume(s32 handle, s32 volume, s32 time) {
     request[2] = time;
     request[1] = volume;
     if (sdGetStatus(handle, &status) != -3) {
-        limit = SoundLimitGet((s8)status.unk2);
+        limit = SoundLimitGet((s8)status.attr);
         if (limit >= 0 && limit < volume) {
             request[1] = limit;
         }

@@ -70,7 +70,7 @@ typedef struct {
 typedef struct {
     u32 flags;
     DebugScreen screen;
-    s32 unk18[5];
+    s32 pad18[5];
     f32 aspect;
 } DebugDisplay;
 

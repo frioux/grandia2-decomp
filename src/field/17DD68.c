@@ -26,8 +26,8 @@ void EvtScnrFlagSet(s32 flag, s32 value);
 void MapCollSetFlags(s32 on);
 void FieldMonsterContactSet(s32 on);
 s32 FieldMonsterContactGet(void);
-void PartyAddMember(s32 arg0);
-void FieldPartyRemove(s32 arg0);
+void PartyAddMember(s32 id);
+void FieldPartyRemove(s32 id);
 
 /* the PARTY page: party size, collision, encounters, joining and leaving */
 void DebugPartyPage(void) {

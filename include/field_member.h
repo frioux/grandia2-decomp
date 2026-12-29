@@ -11,7 +11,7 @@
 #define MEMBER_SKILL_SLOTS 6
 
 typedef struct {
-    u8 pad0[0x12];
+    u8 name[0x12];
     s8 level;
     u8 pad13;
     s32 exp;
