@@ -1,6 +1,6 @@
 #include "common.h"
 
-void func_0012C238(void) {
+void PtclBtlDustRelease(void) {
 }
 
 #pragma oldas

@@ -104,7 +104,7 @@ void EnvShadowInit(void) {
     envShadowLightPosition = 0;
 }
 
-void func_00125080(void) {
+void EnvShadowRelease(void) {
 }
 
 void EnvShadowSetLightSource(s32 value) {

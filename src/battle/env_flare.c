@@ -31,7 +31,7 @@ void EnvFlareInit(void) {
     btlFlareStrength = 1.0f;
 }
 
-void func_00124B20(void) {
+void EnvFlareRelease(void) {
 }
 
 /* Sets up one sprite of the flare of the light: a square of half side `size`
