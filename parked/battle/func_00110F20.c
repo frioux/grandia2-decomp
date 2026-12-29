@@ -1,5 +1,5 @@
 /* Parked: score 180. The address registers of the three fog settings, in the order gcse hashes their names: it matches
-   when btlFogColor is called btlFogRgb. */
+   when btlFogRgb is called btlFogRgb. */
 #include "common.h"
 #include "slots.h"
 
@@ -22,7 +22,7 @@ typedef struct  {
 } View00110F20;
 extern Pad00110F20 btlPads[];
 extern s32 btlDebugCursor;
-extern Color00110F20 btlFogColor;
+extern Color00110F20 btlFogRgb;
 extern f32 btlFogNear;
 extern f32 btlFogFar;
 extern View00110F20 envStageParam;
@@ -69,13 +69,13 @@ void DebugEnvPage(void) {
         }
         switch (btlDebugCursor) {
             case 0:
-                btlFogColor.r += (s32) step;
+                btlFogRgb.r += (s32) step;
                 break;
             case 1:
-                btlFogColor.g += (s32) step;
+                btlFogRgb.g += (s32) step;
                 break;
             case 2:
-                btlFogColor.b += (s32) step;
+                btlFogRgb.b += (s32) step;
                 break;
             case 3:
                 btlFogNear += step * 100.0f;
@@ -119,9 +119,9 @@ void DebugEnvPage(void) {
     ((s32 (*)(s32, const char *, ...)) (*((s32 *) 0x100810)))(0x30009, D_001669B0);
     ((s32 (*)(s32, const char *, ...)) (*((s32 *) 0x100810)))(0x3000A, D_001669C0);
     ((s32 (*)(s32, const char *, ...)) (*((s32 *) 0x100810)))(0x3000B, D_001669D0);
-    ((void (*)(s32, s32, s32)) (*((s32 *) 0x100828)))(0xC0009, btlFogColor.r, 2);
-    ((s32 (*)(s32, s32, s32)) (*((s32 *) 0x100828)))(0xC000A, btlFogColor.g, 2);
-    ((s32 (*)(s32, s32, s32)) (*((s32 *) 0x100828)))(0xC000B, btlFogColor.b, 2);
+    ((void (*)(s32, s32, s32)) (*((s32 *) 0x100828)))(0xC0009, btlFogRgb.r, 2);
+    ((s32 (*)(s32, s32, s32)) (*((s32 *) 0x100828)))(0xC000A, btlFogRgb.g, 2);
+    ((s32 (*)(s32, s32, s32)) (*((s32 *) 0x100828)))(0xC000B, btlFogRgb.b, 2);
     ((s32 (*)(s32, const char *, ...)) (*((s32 *) 0x100810)))(0x3000C, D_001669E0, btlFogNear);
     ((s32 (*)(s32, const char *, ...)) (*((s32 *) 0x100810)))(0x3000D, D_001669F0, btlFogFar);
     ((s32 (*)(s32, const char *, ...)) (*((s32 *) 0x100810)))(0x3000E, D_00166A00, envStageParam.level);

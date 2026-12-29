@@ -65,7 +65,7 @@ extern f32 WornItemCostRate();
 extern void MenuDrawNumber(s32 value, NJS_SPRITE *sprite, f32 pri, s32 arg2, u8 digits);
 extern void MenuDrawNumberEx(NJS_SPRITE *sprite, Number *number);
 
-void func_001BAE50(SpellPlace *place, s32 id, s32 level, s32 member) {
+void MenuDrawBookSkillRow(SpellPlace *place, s32 id, s32 level, s32 member) {
     NJS_SPRITE sprite;
     Number number;
     Item *items;

@@ -47,7 +47,7 @@ extern Level0010A8F0 (*gLevelTables)[99];
 
 
 /* Gives the party its experience and raises the levels it reaches. */
-void func_0010A8F0(void) {
+void BtlPartyLevelUp(void) {
     Member0010A8F0 *member = btlHandoff->members;
     Level0010A8F0 *next;
     s32 i;
