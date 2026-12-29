@@ -35,7 +35,9 @@ segments:
     vram: 0x00108000
     subalign: null
     subsegments:
-      - [0x000000, asm, 108000]
+      - [0x000000, pad]
+      - [0x000008, c, program_start]
+      - [0x000040, asm, 108040]
       - [0x000450, c, btl_main]
       - [0x001770, c, btl_setup]
       - [0x002E68, c, btl_util]

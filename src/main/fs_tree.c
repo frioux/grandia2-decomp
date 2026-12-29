@@ -1,5 +1,3 @@
-/* score 5: the branch on length <= 0 goes to the jump behind the loop in the disc,
- * ours to where that jumps. */
 #include "common.h"
 /* G: 8 */
 typedef struct  {
@@ -150,25 +148,24 @@ s32 fsReadTree(s32 lba, s32 size, FsEntry *out) {
         if (*record > 0) {
             do {
                 length = *record;
-                if (length <= 0) {
-                    break;
+                if (length > 0) {
+                    fsParseRecord(record, entry);
+                    if (count == 0) {
+                        entry->name[0] = '.';
+                        entry->name[1] = 0;
+                    }
+                    if (count == 1) {
+                        entry->name[1] = '.';
+                        entry->name[0] = '.';
+                        entry->name[2] = 0;
+                    }
+                    entry++;
+                    record += length;
+                    entry->name[0] = 0;
+                    count++;
+                    free = entry + 1;
+                    D_004017F8++;
                 }
-                fsParseRecord(record, entry);
-                if (count == 0) {
-                    entry->name[0] = '.';
-                    entry->name[1] = 0;
-                }
-                if (count == 1) {
-                    entry->name[1] = '.';
-                    entry->name[0] = '.';
-                    entry->name[2] = 0;
-                }
-                entry++;
-                record += length;
-                entry->name[0] = 0;
-                count++;
-                free = entry + 1;
-                D_004017F8++;
             } while (*record > 0);
         }
         size--;

@@ -36,7 +36,7 @@ segments:
     subalign: null
     subsegments:
       - [0x000000, pad]
-      - [0x000008, asm, 108008]
+      - [0x000008, c, program_start]
       - [0x000040, c, logo]
       - [0x0005E0, c, fade]
       - [0x000750, c, gcc_dtors]

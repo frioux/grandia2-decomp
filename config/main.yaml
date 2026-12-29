@@ -131,7 +131,7 @@ segments:
       - [0x0245D8, c, th_tex_debug]
       - [0x024B18, c, iop]
       - [0x0252E0, c, fs_file]
-      - [0x026070, asm, 276070]
+      - [0x026070, c, fs_tree]
       - [0x026280, c, fs_read]
       - [0x0265C0, asm, 2765C0]
       - [0x0269C0, c, gs_packet]
@@ -502,7 +502,7 @@ segments:
       - [0x05AD70, c, 2AAD70]
       - [0x05B340, c, 2AB340]
       - [0x05B880, c, 2AB880]
-      - [0x05B918, asm, 2AB918]
+      - [0x05B914, pad]
       # VU microcode (.vutext) and .reginfo
       - [0x05B920, bin, vutext]
       - [0x05F200, data, data]

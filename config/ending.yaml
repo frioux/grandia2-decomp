@@ -36,7 +36,7 @@ segments:
     subalign: null
     subsegments:
       - [0x000000, pad]
-      - [0x000008, asm, 178008]
+      - [0x000008, c, program_start]
       - [0x000040, c, vec]
       - [0x000668, c, ending_main]
       - [0x000740, c, ending_run]
