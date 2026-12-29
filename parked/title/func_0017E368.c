@@ -1,9 +1,9 @@
 /* Parked: score 315. */
-#pragma nosched
 #include "common.h"
 
+#pragma nosched
 extern u8 *D_0018BA8C;
-extern u8 *D_0018BA90;
+extern u32 *D_0018BA90;
 extern u8 *D_0018BA94;
 extern u8 *D_0018EFA4;
 extern u8 D_0018BAA8;
@@ -12,11 +12,15 @@ extern void func_0017F1C0(void *p, s32 c, s32 size);
 
 void func_0017E368(void) {
     u8 *block = func_00185278(0x2A000);
-
+    s32 temp_new;
     D_0018BA90 = block + 0x20000;
     D_0018BA94 = D_0018BA90 + 0x2000;
-    D_0018EFA4 = D_0018BA94 + 0x8000;
+    temp_new = D_0018BA94 + 0x8000;
+    D_0018EFA4 = temp_new;
     D_0018BA8C = block;
+    do {
+    }
+    while (0);
     func_0017F1C0(block, 0, 0x20000);
     func_0017F1C0(D_0018BA90, 0, 0x2000);
     func_0017F1C0(D_0018BA94, 0, 0x8000);
