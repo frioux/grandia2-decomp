@@ -326,6 +326,14 @@ only then look at what is left.
 | a scratch pointer (`p = w; *p++ ...`) folded into offsets of the parameter | one `p` for the whole function, first used in an early block and last used after the last use of what it copies |
 | a compare and the loads before it interleaved, one side only | a `do { ... } while (0)` (a macro) around a part: nothing is scheduled across it, and what is inside weighs more in the allocation |
 | two float registers swapped, one a temporary in a block | reuse a variable of the function for a later intermediate value (`px = bd - h; s = px / bv;`): it changes the allocation order |
+| an address computed first and kept, `daddu` copies of a pointer missing | both vertices are read through one scratch pointer set again for each (`p = t->v0; a[0] = e1x + *p++; ... p = t->v0; ...`) (`MapPolyHitTest`, 1235 to 170) |
+| a difference negated in a copy (`mov`, `neg`) with the operands' registers crossed | the plain difference goes in a variable that is overwritten by the next statement: `inv = e2x - e1x; tz = -inv; inv = InvSqrt(...)` (`MapPolyHitTest`) |
+| a variable's priority too low, no code to show for it | a test whose two arms are the same (`if (a != 0 \|\| turned) { hit = 0; break; } else { hit = 0; break; }`): it disappears after allocation, but its uses counted (`EvtAreaHitBox`) |
+| the operands of `t - fabs(p)` evaluated in the other order, a pointer to an array element computed too early | no inline `fabs`: the steps are statements on two variables (`a = t; b = p; if (b < 0.0) b = 0.0 - b; a = a - b; ...`), and the element is written out with its index each time (`MapPathSplineResample`, 1850 to 0) |
+| two instructions swapped far from the end of the function | `NO_TAIL_CALL()` at the end can cause it: drop it if the last call is not turned into a jump anyway (`func_001F8DF8`) |
+| an `else` block, or the last arm of a chain of tests, placed after the function's `return` or after the loop | the block left a loop: put the chain in `do { ... } while (0);`, with the test the way round that makes that block the first arm; and for the arm after a loop, end it with its own copy of the tail and `break` (`FieldMonsterContact`, 1950 to 60) |
+| `lbu $a3; daddu $v0, $a3` on the disc, the load straight into `$v0` and the copy the other way round in ours | the compiler turns a copy round when it directly follows the set of its source; another statement between them (`c = *text; lines = 0; ch = c;`) keeps it (`SaveTextLinesDraw`, 120 to 0) |
+| an init `x = 0.0f` copied through registers (`mtc1 $f3; mov $f22, $f3; mov $f21, $f22`) | a variable the loop sets again starts the chain, with other statements between: `x = 0.0f; hits = 0; lastx = x; lastz = lastx;` (`MapBorderSlide`) |
 
 The word-at-a-time string routines (`strlen`, `strcpy`, `memchr`, `memcpy`,
 `memset`, `strcmp` and the rest) are probably not output of this compiler: they start on

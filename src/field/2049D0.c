@@ -1,4 +1,3 @@
-/* score 135. Only the first character differs: the disc loads it into c and copies it to ch, here the other way round. */
 #include "common.h"
 
 extern s32 gMenuCellColumnCount;
@@ -9,12 +8,16 @@ extern void TextDrawSjisProportional(s8 *, u8 *, s32, s32);
 /* draws a menu text line by line, putting the chosen number at each "%d" */
 s32 SaveTextLinesDraw(u8 *text) {
     s8 line[0x40];
-    s8 *out = line;
-    s32 lines = 0;
+    s8 *out;
+    s32 lines;
     u8 c;
     u8 ch;
 
-    for (c = ch = *text; ch != 0; ch = c = *text) {
+    c = *text;
+    lines = 0; /* matching quirk: between c and its copy */
+    ch = c;
+    out = line;
+    for (; ch != 0; c = ch = *text) {
         if ((s8)ch == '\n') {
             *out = 0;
             TextDrawSjisProportional(line, gMenuTextTexList, lines, 0x200);
