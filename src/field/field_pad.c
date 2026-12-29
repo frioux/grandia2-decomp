@@ -1,15 +1,14 @@
+/*
+ * Reads the controllers once a frame.
+ */
+
 #include "common.h"
 #include "slots.h"
-
-extern s32 gMcOperation;
-
-s32 McGetOperation(void) {
-    return gMcOperation;
-}
 
 typedef struct  {
     u32 data[13];
 } S247390;
+
 extern S247390 D_247390;
 extern s32 gFieldPadRepeatDelay;
 extern s32 gFieldPadRepeatTimers[32];

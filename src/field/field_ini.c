@@ -1,31 +1,181 @@
+/*
+ * FIELD.INI: the settings file the field reads at start, and what it sets
+ * (start map, party, flags, money, items).
+ */
+
 #include "common.h"
 #include "slots.h"
 
-extern void *FieldHeapAlloc(s32 size);
-extern void FieldHeapFree(void *block);
-extern void FieldMonsterContactSet(s32);
-extern s8 *IniSkipAssign(s8 *text);
-extern s8 *IniReadDecimal(s8 *text, s32 *value);
-extern s8 *IniReadHex(s8 *text, s32 *value);
-extern s8 *IniReadWord(s8 *text, s8 **start);
-extern s8 *IniLineEnd(s8 *text);
-extern void *FieldGdFsOpen(char *name, s32 dir);
-extern s32 FieldGdFsRead(void *file, s32 sectors, void *buffer);
+typedef struct  {
+    u8 pad0[0x524];
+    u8 members;
+} Save;
+
 extern s32 gFieldIniStartMap;
 extern s32 gFieldIniStartPoint;
-extern s8 gFieldIniDevMode;
+extern s8 gFieldIniPartyMembers[];
 extern s32 gFieldIniMainFlag;
 extern s32 gFieldIniExp;
 extern s32 gFieldIniGold;
 extern s32 D_002396E8;
 extern s32 D_002396EC;
 extern s8 gFieldIniAllItems;
+extern s8 gFieldIniDevMode;
 extern s8 gFieldIniMonsterContact;
 extern s8 gDebugEnabled;
 extern s8 D_00239800;
 extern s8 gPerfShow;
+extern Save *gSaveData;
+extern s32 gFieldProgramArg;
+extern void FieldMonsterContactSet(s32);
+extern void EvtSystemFlagSet(s32, s32, s32);
+extern void ProfileSetOn(volatile unsigned short);
+extern void *FieldHeapAlloc(s32 size);
+extern void FieldHeapFree(void *block);
+extern void *FieldGdFsOpen(char *name, s32 dir);
+extern s32 FieldGdFsRead(void *file, s32 sectors, void *buffer);
 extern s32 gFieldProgramDir;
-extern u8 gFieldIniPartyMembers[];
+
+void FieldIniRead(void);
+
+s32 FieldIniStartMapGet(void) {
+    return gFieldIniStartMap;
+}
+
+s32 FieldIniStartPointGet(void) {
+    return gFieldIniStartPoint;
+}
+
+s8 FieldIniPartyMemberGet(s32 arg0) {
+    return gFieldIniPartyMembers[arg0];
+}
+
+s32 FieldIniMainFlagGet(void) {
+    return gFieldIniMainFlag;
+}
+
+s32 FieldIniExpGet(void) {
+    return gFieldIniExp;
+}
+
+s32 FieldIniGoldGet(void) {
+    return gFieldIniGold;
+}
+
+s32 FieldIniCurrency1Get(void) {
+    return D_002396E8;
+}
+
+s32 FieldIniCurrency2Get(void) {
+    return D_002396EC;
+}
+
+s8 FieldIniAllItemsGet(void) {
+    return gFieldIniAllItems;
+}
+
+void FieldIniApply(void) {
+    s32 i;
+    gFieldIniPartyMembers[0] = 1;
+    gFieldIniPartyMembers[1] = 2;
+    gFieldIniPartyMembers[2] = 4;
+    gFieldIniPartyMembers[3] = 6;
+    for (i = 4; i < 10; i++) {
+        gFieldIniPartyMembers[i] = 4;
+    }
+    FieldIniRead();
+    if (gFieldIniDevMode == 0) {
+        D_00239800 = 0;
+        gPerfShow = 0;
+        gFieldIniMonsterContact = 1;
+        gDebugEnabled = 0;
+        ProfileSetOn(0);
+    }
+    if (gFieldProgramArg & 0x10) {
+        gDebugEnabled = 0;
+    }
+    EvtSystemFlagSet(0x19, 6, gFieldIniDevMode);
+    EvtSystemFlagSet(0x19, 7, gDebugEnabled);
+    if (!(gFieldProgramArg & 1)) {
+        if (gFieldProgramArg & 0x10) {
+            gSaveData->members = 0;
+        } else {
+            FieldMonsterContactSet(gFieldIniMonsterContact);
+            for (i = 0; i < 4; i++) {
+                s32 bit = 1 << (8 - gFieldIniPartyMembers[i]);
+                gSaveData->members |= bit;
+            }
+        }
+    }
+}
+
+/* skips blanks, an '=' and the blanks after it */
+s8 *IniSkipAssign(s8 *text) {
+    while (*text == ' ' || *text == '\t') {
+        text++;
+    }
+    if (*text == '=') {
+        text++;
+    }
+    while (*text == ' ' || *text == '\t') {
+        text++;
+    }
+    return text;
+}
+
+/* reads a decimal number */
+s8 *IniReadDecimal(s8 *text, s32 *value) {
+    s32 number = 0;
+    s32 zero = '0';
+
+    while (isdigit(*text) != 0) {
+        number = number * 10;
+        number = (number - zero) + (*(text++));
+    }
+    *value = number;
+    return text;
+}
+
+/* reads a hexadecimal number */
+char *IniReadHex(char *p, s32 *out) {
+    s32 value = 0;
+
+    while (isxdigit(*p) != 0) {
+        if (isdigit(*p) != 0) {
+            value <<= 4;
+            value += *p++ - '0';
+        } else {
+            value <<= 4;
+            value += toupper(*p++) - 0x37;
+        }
+    }
+    *out = value;
+    return p;
+}
+
+/* skips to the first byte of a word, and returns where it ends */
+s8 *IniReadWord(s8 *text, s8 **start) {
+    while (isalpha(*text) == 0) {
+        text++;
+    }
+    *start = text;
+    while (isxdigit(*text) != 0) {
+        text++;
+    }
+    return text;
+}
+
+s8 *IniLineEnd(s8 *arg0) {
+    s8 *var_a0;
+
+    var_a0 = arg0;
+    if (*var_a0 != 0xA) {
+        do {
+            var_a0 += 1;
+        } while (*var_a0 != 0xA);
+    }
+    return var_a0;
+}
 
 /* reads the field's settings file */
 void FieldIniRead(void) {
