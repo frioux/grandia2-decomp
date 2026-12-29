@@ -14,15 +14,15 @@ extern void BtlUnitMoveDir(Actor *, s32, s32, f32);
 extern void BtlUnitSetState(Actor *, s32);
 extern s32 BtlMotionEventFind(Actor *, s32, s32);
 
-/* An enemy knocked down: cry out, shake, slide back, and get up. */
+/* A party member knocked down: cry out, shake, slide back, and get up. */
 void BtlChrStateHitLight(Actor *actor) {
-    EnemyData *data = actor->data;
+    MemberData *data = actor->data;
 
     switch (actor->state) {
     case 0:
         switch (actor->step) {
         case 0:
-            SePlay(btlCharacterCries[data->kind - 1] + 8, &actor->position);
+            SePlay(btlCharacterCries[data->character - 1] + 8, &actor->position);
             if (btlUnitPendingReflect[actor->index] > 0) {
                 if (btlUnitCounterChance[actor->index] > 0.0f) {
                     if (btlUnitCounterChance[actor->index] >= syRand() / 32768.0f && btlActingUnit == 0xC) {
