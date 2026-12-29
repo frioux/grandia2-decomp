@@ -9,7 +9,6 @@
 #include "btl_sound.h"
 #include "btl_unit.h"
 
-
 /* what SoundTest keeps in btlDebugColumn */
 typedef struct {
     s32 digit;              /* being changed */
@@ -400,6 +399,7 @@ void SoundTest(void) {
         SdPlayRequest request;
         SdStatus status;
     } sd;
+
     s32 number;
     s32 weight;
     s32 i;

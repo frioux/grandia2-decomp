@@ -38,6 +38,7 @@ modules (`BTL_*`), which is something else.
 | 124B08–125068 | `env_flare` | lens flares |
 | 125068–1259E8 | `env_shadow` | ground shadows |
 | 1259E8–128328 | `camera` | the camera's shots, the move between views, the shake (`include/btl_camera.h`) |
+| 128328–128FB0 | `dbg_camera` | debug menu: the camera's page |
 | 12A910–12BB50 | `env_stage` | the stage: loading, its textures, what of it the camera sees, drawing it |
 | 12BB50–12C1D8 | `env_sky` | the sky |
 

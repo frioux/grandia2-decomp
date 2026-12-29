@@ -4,6 +4,7 @@
 #include "slots.h"
 #include "btl_camera.h"
 #include "btl_env.h"
+#include "btl_draw.h"
 #include "btl_files.h"
 #include "btl_unit.h"
 
@@ -15,15 +16,6 @@
 #define CHUNK_WORDS(chunk) (*(chunk) >> 16)
 
 /* the textures of the main program */
-typedef struct {
-    s32 id;
-    u8 unk4[0x40];
-} LoadedTexture;
-
-#define LOADED_TEXTURES (**(LoadedTexture ***)0x1020BC)
-#define LOADED_TEXTURE_COUNT (**(s32 **)0x1020C0)
-#define NO_TEXTURE 0x1000
-
 /* a texture as it is before it is loaded (NJS_TEXINFO) */
 typedef struct {
     void *file;
@@ -76,7 +68,8 @@ void EnvStageZoneInit(NJS_OBJECT *part, StageZone *zone) {
                 n = ((s16 *)chunk)[3];
                 point = (u8 *)(chunk + 2);
                 for (; n > 0; n--) {
-                    delta = DIRECTION(((NJS_VECTOR *)point)->x + part->pos.x, ((NJS_VECTOR *)point)->z + part->pos.z);
+                    delta = DIRECTION(((NJS_VECTOR *)point)->x + part->pos.x,
+                                      ((NJS_VECTOR *)point)->z + part->pos.z);
                     if (((NJS_VECTOR *)point)->y > top) {
                         top = ((NJS_VECTOR *)point)->y;
                     }
@@ -156,7 +149,8 @@ void EnvStageBoundsInit(void) {
     }
     if (envStage.zoneCount > 0) {
         zone = envStage.zones;
-        for (j = 0, node = envStage.models[STAGE_REST]->child->child; node != NULL && j < envStage.zoneCount; node = node->sibling) {
+        for (j = 0, node = envStage.models[STAGE_REST]->child->child; node != NULL && j < envStage.zoneCount;
+             node = node->sibling) {
             area = &zone->area;
             ModelCalcBounds(node, low1, high1);
             j++;
@@ -220,6 +214,7 @@ void EnvStageLoad(void) {
         s32 *cursor;
         s32 second[3];
     } work;
+
     u8 *entry;
     TextureInfo *infos;
     TextureInfo *info;
@@ -283,7 +278,8 @@ void EnvStageLoad(void) {
         effectTableMisses = 0;
         for (n = 0; n < 2; n++) {
             for (j = 0; j < envStage.textures[n].count; j++) {
-                envStage.textures[n].names[j].address = (u32)EffectTableFind(envStage.textures[n].names[j].address);
+                envStage.textures[n].names[j].address =
+                    (u32)EffectTableFind(envStage.textures[n].names[j].address);
             }
         }
         EnvStageBoundsInit();
@@ -373,10 +369,12 @@ void EnvStageDrawVisible(NJS_OBJECT *part, StageZone *zone) {
 
     angle = (DIRECTION(btlCameraShot.eye.x, btlCameraShot.eye.z) - zone->yaw) & 0xFFFF;
     if (angle <= zone->spread) {
-        pitch = DIRECTION(njSqrt(btlCameraShot.eye.x * btlCameraShot.eye.x + btlCameraShot.eye.z * btlCameraShot.eye.z),
-                          btlCameraShot.eye.y);
+        pitch = DIRECTION(
+            njSqrt(btlCameraShot.eye.x * btlCameraShot.eye.x + btlCameraShot.eye.z * btlCameraShot.eye.z),
+            btlCameraShot.eye.y);
         if (pitch >= zone->pitch) {
-            yaw = DIRECTION(btlCameraShot.eye.x - btlCameraShot.target.x, btlCameraShot.eye.z - btlCameraShot.target.z);
+            yaw = DIRECTION(btlCameraShot.eye.x - btlCameraShot.target.x,
+                            btlCameraShot.eye.z - btlCameraShot.target.z);
             if (((yaw - (zone->yaw + zone->spread / 2) + 0x2800) & 0xFFFF) <= 0x5000) {
                 goto next;
             }

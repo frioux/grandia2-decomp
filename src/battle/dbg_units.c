@@ -1,3 +1,5 @@
+/* The debug menu's CHAR pages, which move the units about and change their
+ * numbers and the enemies' attacks, and its ETC menu, whose pages are empty. */
 #include "common.h"
 #include "slots.h"
 #include "btl_dbg.h"
@@ -5,33 +7,30 @@
 #include "btl_actor.h"
 #include "btl_unit.h"
 
-#define PRINT ((s32 (*)(s32, const char *, ...))*(s32 *)njPrintSlot)
-#define VPRINT njPrint
-
 void DbgBtlCharMenu(void) {
     switch (btlFlags & 0xFFF0) {
-        case DBG_CHAR_WORK:
-            DbgBtlCharWorkPage();
-            return;
-        case DBG_CHAR_PARAM:
-            DbgBtlCharParamPage();
-            return;
-        case DBG_CHAR_SKILL:
-            DbgBtlParTestPage();
-            return;
+    case DBG_CHAR_WORK:
+        DbgBtlCharWorkPage();
+        return;
+    case DBG_CHAR_PARAM:
+        DbgBtlCharParamPage();
+        return;
+    case DBG_CHAR_SKILL:
+        DbgBtlParTestPage();
+        return;
     }
     DBG_MOVE_CURSOR(3)
     if (btlPads[1].pressed & PAD_A) {
         switch (btlDebugCursor) {
-            case 0:
-                DBG_OPEN_PAGE(DBG_CHAR_WORK);
-                break;
-            case 1:
-                DBG_OPEN_PAGE(DBG_CHAR_PARAM);
-                break;
-            case 2:
-                DBG_OPEN_PAGE(DBG_CHAR_SKILL);
-                break;
+        case 0:
+            DBG_OPEN_PAGE(DBG_CHAR_WORK);
+            break;
+        case 1:
+            DBG_OPEN_PAGE(DBG_CHAR_PARAM);
+            break;
+        case 2:
+            DBG_OPEN_PAGE(DBG_CHAR_SKILL);
+            break;
         }
     }
     njPrint(AT(1, 7), STR_00166B00);
@@ -41,11 +40,10 @@ void DbgBtlCharMenu(void) {
     njPrint(AT(3, 11), STR_00166B30);
 }
 
-
 #define STICK_ANGLE ((s32)(atan2f(btlPads[1].stickY, btlPads[1].stickX) * 65536.0 / 6.283184))
 #define STICK_LENGTH njSqrt(btlPads[1].stickY * btlPads[1].stickY + btlPads[1].stickX * btlPads[1].stickX)
 
-/* The debug menu's page for moving the units about. */
+/* Moves a unit about, with the stick while Y is held. */
 void DbgBtlCharWorkPage(void) {
     Actor *unit;
     f32 step;
@@ -107,10 +105,7 @@ void DbgBtlCharWorkPage(void) {
 extern s32 dbgAiActionSet;
 extern s32 dbgAiSkill;
 
-
-/* Up and down move the cursor over LAST + 1 lines. */
-
-/* The debug menu's pages for a unit's numbers. */
+/* Three pages for a unit's numbers; L and R go to another unit. */
 void DbgBtlCharParamPage(void) {
     UnitSheet *stats;
 
@@ -465,7 +460,8 @@ void DbgBtlCharParamPage(void) {
     }
     if (btlUnits[btlDebugUnit].life > 0) {
         if (btlDebugUnit < 4) {
-            njPrint(AT(1, 8), STR_00166F70, btlDebugUnit, ((MemberData *)btlUnits[btlDebugUnit].data)->character);
+            njPrint(AT(1, 8), STR_00166F70, btlDebugUnit,
+                    ((MemberData *)btlUnits[btlDebugUnit].data)->character);
         } else {
             njPrint(AT(1, 8), STR_00166F70, btlDebugUnit, ((EnemyData *)btlUnits[btlDebugUnit].data)->kind);
         }
@@ -475,7 +471,7 @@ void DbgBtlCharParamPage(void) {
     njPrint(AT(3, 9), STR_00166FA0, btlDebugItem + 1);
 }
 
-/* The debug menu's page for a unit's attacks. */
+/* A page for each of the five attacks of an enemy. */
 void DbgBtlParTestPage(void) {
     EnemySkill *attack;
     f32 step;
@@ -601,7 +597,8 @@ void DbgBtlParTestPage(void) {
     njPrint(AT(23, 18), STR_00167188);
     njPrintB(AT(30, 18), attack->ailments, 8);
     if (btlUnits[btlDebugUnit + 4].life > 0) {
-        njPrint(AT(1, 8), STR_00167190, btlDebugUnit + 4, ((EnemyData *)btlUnits[btlDebugUnit + 4].data)->kind);
+        njPrint(AT(1, 8), STR_00167190, btlDebugUnit + 4,
+                ((EnemyData *)btlUnits[btlDebugUnit + 4].data)->kind);
     } else {
         njPrint(AT(1, 8), STR_001671A8, btlDebugUnit + 4);
     }
@@ -610,29 +607,28 @@ void DbgBtlParTestPage(void) {
 
 void DebugEtcMenu(void) {
     switch (btlFlags & 0xFFF0) {
-        case DBG_ITEM_DATA:
-            DebugItemDataPage();
-            break;
-        case DBG_MAGIC_DATA:
-            DebugMagicDataPage();
-            break;
-        default:
-            DBG_MOVE_CURSOR(2)
-            if (btlPads[1].pressed & PAD_A) {
+    case DBG_ITEM_DATA:
+        DebugItemDataPage();
+        break;
+    case DBG_MAGIC_DATA:
+        DebugMagicDataPage();
+        break;
+    default:
+        DBG_MOVE_CURSOR(2)
+        if (btlPads[1].pressed & PAD_A) {
             switch (btlDebugCursor) {
-                case 0:
-                    DBG_OPEN_PAGE(DBG_ITEM_DATA);
-                    break;
-                case 1:
-                    DBG_OPEN_PAGE(DBG_MAGIC_DATA);
-                    break;
+            case 0:
+                DBG_OPEN_PAGE(DBG_ITEM_DATA);
+                break;
+            case 1:
+                DBG_OPEN_PAGE(DBG_MAGIC_DATA);
+                break;
             }
         }
-            njPrint(AT(1, 7), STR_00167218);
-            DbgBtlPrintCursor(1, btlDebugCursor + 9);
-            njPrint(AT(3, 9), STR_00167228);
-            njPrint(AT(3, 10), STR_00167238);
-            break;
+        njPrint(AT(1, 7), STR_00167218);
+        DbgBtlPrintCursor(1, btlDebugCursor + 9);
+        njPrint(AT(3, 9), STR_00167228);
+        njPrint(AT(3, 10), STR_00167238);
+        break;
     }
 }
-

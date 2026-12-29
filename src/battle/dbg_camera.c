@@ -1,7 +1,10 @@
+/* The debug menu's camera page. With BTL_CAMERA_FREE the menu is hidden and the
+ * pad moves the camera. */
 #include "common.h"
 #include "slots.h"
 #include "btl_dbg.h"
 #include "btl_camera.h"
+#include "btl_unit.h"
 #include "btl_env.h"
 
 extern s32 btlCameraViewLens;
@@ -10,7 +13,6 @@ extern void *D_0016D770;
 #define STICK_ANGLE ((s32)(atan2f(btlPads[1].stickY, btlPads[1].stickX) * 65536.0 / 6.283184))
 #define STICK_LENGTH njSqrt(btlPads[1].stickY * btlPads[1].stickY + btlPads[1].stickX * btlPads[1].stickX)
 
-/* The debug menu's camera page. */
 void DbgBtlCameraPage(void) {
     s32 speed;
     f32 step;
@@ -28,7 +30,7 @@ void DbgBtlCameraPage(void) {
         btlDebugColumn[0] = 2;
         break;
     }
-    speed = (btlFlags & 0x200000) ? 2 : 1;
+    speed = (btlFlags & BTL_WAIT_VBLANK) ? 2 : 1;
     if (btlPads[1].held & PAD_Y) {
         if (btlPads[1].held & PAD_TRIGGER_L) {
             btlCameraShot.pitch += speed << 7;
@@ -54,7 +56,7 @@ void DbgBtlCameraPage(void) {
         btlCameraShot.eye.x -= STICK_LENGTH * speed * c * 0.0625f;
         btlCameraShot.eye.z -= STICK_LENGTH * speed * s * 0.0625f;
     } else if (btlPads[1].held & PAD_A) {
-        if (btlFlags & 0x10000) {
+        if (btlFlags & BTL_CAMERA_FREE) {
             if (btlPads[1].held & PAD_DOWN) {
                 btlCameraShot.fov += speed << 7;
             } else if (btlPads[1].held & PAD_UP) {
@@ -62,7 +64,9 @@ void DbgBtlCameraPage(void) {
             }
             btlCameraViewLens = btlCameraShot.fov;
             btlCameraShot.fovScale = BtlCamFovScale();
-            njGenerateFogTable3(btlFogTable, btlFogNear * BtlCamFovScale(), btlFogFar - btlCameraShot.distance + btlCameraShot.distance * BtlCamFovScale());
+            njGenerateFogTable3(btlFogTable, btlFogNear * BtlCamFovScale(),
+                                btlFogFar - btlCameraShot.distance +
+                                    btlCameraShot.distance * BtlCamFovScale());
             btlFogPending = 1;
         }
     } else {
@@ -71,7 +75,7 @@ void DbgBtlCameraPage(void) {
         } else if (btlPads[1].held & PAD_TRIGGER_R) {
             btlCameraShot.yaw -= speed << 7;
         }
-        if (btlFlags & 0x10000) {
+        if (btlFlags & BTL_CAMERA_FREE) {
             if (btlPads[1].held & PAD_DOWN) {
                 btlCameraShot.distance += speed * 10.0f;
             } else if (btlPads[1].held & PAD_UP) {
@@ -79,7 +83,7 @@ void DbgBtlCameraPage(void) {
             }
         }
     }
-    if (!(btlFlags & 0x10000)) {
+    if (!(btlFlags & BTL_CAMERA_FREE)) {
         DBG_MOVE_CURSOR(12) else if (btlPads[1].pressed & (PAD_LEFT | PAD_RIGHT)) {
             DBG_STEP(step)
             switch (btlDebugCursor) {
@@ -128,7 +132,9 @@ void DbgBtlCameraPage(void) {
                 btlCameraShot.fov += step * 256.0f;
                 btlCameraViewLens = btlCameraShot.fov;
                 btlCameraShot.fovScale = BtlCamFovScale();
-                njGenerateFogTable3(btlFogTable, btlFogNear * BtlCamFovScale(), btlFogFar - btlCameraShot.distance + btlCameraShot.distance * BtlCamFovScale());
+                njGenerateFogTable3(btlFogTable, btlFogNear * BtlCamFovScale(),
+                                    btlFogFar - btlCameraShot.distance +
+                                        btlCameraShot.distance * BtlCamFovScale());
                 btlFogPending = 1;
                 break;
             }
@@ -171,7 +177,8 @@ void DbgBtlCameraPage(void) {
         njPrint(AT(23, 14), STR_00167B20, btlCameraShot.fov);
         if (D_0016D770 == BtlCamProcMotion) {
             njPrint(AT(3, 16), STR_00167B30);
-            njPrint(AT(3, 17), STR_00167B40, (*(f32 **)0x1020A4)[0], (*(f32 **)0x1020A4)[1], (*(f32 **)0x1020A4)[2]);
+            njPrint(AT(3, 17), STR_00167B40, (*(f32 **)0x1020A4)[0], (*(f32 **)0x1020A4)[1],
+                    (*(f32 **)0x1020A4)[2]);
         }
     }
     switch (btlDebugColumn[0]) {
@@ -186,4 +193,3 @@ void DbgBtlCameraPage(void) {
         break;
     }
 }
-

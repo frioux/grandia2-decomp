@@ -3,6 +3,7 @@
 #include "slots.h"
 #include "btl_actor.h"
 #include "btl_dbg.h"
+#include "btl_unit.h"
 #include "btl_options.h"
 
 /* The debug menu's cursor and toggles. */
@@ -29,13 +30,14 @@ void DbgBtlMenuUpdate(void) {
     s32 total, free;
     s32 mode;
     s32 shift;
-    if (((btlOptions.SAVE_DEBUG & SAVE_DEBUG_ALLOWED) && ((btlPads[1].held & (PAD_B | PAD_Y)) == 0x202)) && (btlPads[1].pressed & PAD_START)) {
+    if (((btlOptions.SAVE_DEBUG & SAVE_DEBUG_ALLOWED) && ((btlPads[1].held & (PAD_B | PAD_Y)) == (PAD_B | PAD_Y))) &&
+        (btlPads[1].pressed & PAD_START)) {
         btlOptions.SAVE_DEBUG ^= SAVE_DEBUG_ON;
     }
     if (!(btlOptions.SAVE_DEBUG & SAVE_DEBUG_ON)) {
         return;
     }
-    if (!(btlFlags & 0xFFFF)) {
+    if (!(btlFlags & DBG_PAGE)) {
         if (btlPads[1].pressed & PAD_X) {
             btlFlags |= DBG_MENU;
             DbgBtlMenuReset();
@@ -43,8 +45,8 @@ void DbgBtlMenuUpdate(void) {
         return;
     }
     if (btlPads[1].pressed & PAD_B) {
-        if (btlFlags & 0xFFFF) {
-            if (!(btlFlags & 0x10000)) {
+        if (btlFlags & DBG_PAGE) {
+            if (!(btlFlags & BTL_CAMERA_FREE)) {
                 mode = btlFlags;
                 for (shift = 0; !(mode & 0xF); shift += 4) {
                     mode >>= 4;
@@ -55,13 +57,13 @@ void DbgBtlMenuUpdate(void) {
             }
         }
     } else if (btlPads[1].pressed & PAD_X) {
-        btlFlags ^= 0x10000;
+        btlFlags ^= BTL_CAMERA_FREE;
     }
-    if (btlFlags & 0x10000) {
+    if (btlFlags & BTL_CAMERA_FREE) {
         DbgBtlCameraPage();
         return;
     }
-    if ((btlFlags & 0xFFFF) == 0x1000) {
+    if ((btlFlags & DBG_PAGE) == DBG_MENU) {
         DBG_MOVE_CURSOR(4)
         if (btlPads[1].pressed & PAD_A) {
             btlFlags += (btlDebugCursor + 1) << 8;
@@ -83,18 +85,17 @@ void DbgBtlMenuUpdate(void) {
         return;
     }
     switch (btlFlags & 0xFF00) {
-        case DBG_ENV:
-            DbgBtlEnvMenu();
-            break;
-        case DBG_CHAR:
-            DbgBtlCharMenu();
-            break;
-        case DBG_ETC:
-            DebugEtcMenu();
-            break;
-        case DBG_SWITCH:
-            DbgBtlSwitchMenu();
-            break;
+    case DBG_ENV:
+        DbgBtlEnvMenu();
+        break;
+    case DBG_CHAR:
+        DbgBtlCharMenu();
+        break;
+    case DBG_ETC:
+        DebugEtcMenu();
+        break;
+    case DBG_SWITCH:
+        DbgBtlSwitchMenu();
+        break;
     }
 }
-

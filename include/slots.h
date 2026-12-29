@@ -464,7 +464,7 @@
 #define njDrawPoint2DSlot 0x1005DC
 #define njDrawPoint3DSlot 0x1005E0
 #define njDrawPolygonSlot 0x1005E4
-#define njDrawPolygon ((void (*)(Vertex *, s32, s32))*(s32 *)njDrawPolygonSlot)
+#define njDrawPolygon ((void (*)(void *, s32, s32))*(s32 *)njDrawPolygonSlot)
 #define njDrawPolygon2DSlot 0x1005E8
 #define njDrawPolygon2D ((void (*)(NJS_POINT2COL *, s32, f32, u32))*(s32 *)njDrawPolygon2DSlot)
 #define njDrawPolygon3DSlot 0x1005EC
@@ -485,9 +485,9 @@
 #define njDrawSprite3DSlot 0x100618
 #define njDrawSprite3D ((void (*)(void *, s32, s32))*(s32 *)njDrawSprite3DSlot)
 #define njDrawTextureSlot 0x10061C
-#define njDrawTexture ((void (*)(QuadVert *, s32, s32, s32))*(s32 *)njDrawTextureSlot)
+#define njDrawTexture ((void (*)(void *, s32, s32, s32))*(s32 *)njDrawTextureSlot)
 #define njDrawTexture3DSlot 0x100620
-#define njDrawTexture3D ((void (*)(S2252C8Vert *, s32, s32))*(s32 *)njDrawTexture3DSlot)
+#define njDrawTexture3D ((void (*)(void *, s32, s32))*(s32 *)njDrawTexture3DSlot)
 #define njDrawTexture3DExEndSlot 0x100624
 #define njDrawTexture3DExSetDataSlot 0x100628
 #define njDrawTexture3DExStartSlot 0x10062C

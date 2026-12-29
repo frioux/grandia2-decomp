@@ -49,6 +49,41 @@ typedef struct {
     s32 specular;
 } BtlVertex;
 
+/* what njDrawPolygon and njDrawTexture take */
+typedef struct {
+    f32 x, y, z;
+    u32 color;
+} BtlColorVertex;
+
+typedef struct {
+    f32 x, y, z;
+    f32 u, v;
+    u32 color;
+} BtlTexVertex;
+
+/* A texture in Ninja's memory */
+typedef struct {
+    u8 unk0[0xC];
+    u32 width;
+    u32 height;
+    u8 unk14[0x14];
+} TextureImage;
+
+typedef struct {
+    s32 id;
+    s32 unk4;
+    u8 unk8[8];
+    s32 unk10;
+    s32 unk14;
+    TextureImage image;     /* +0x18 */
+    u16 users;              /* +0x40: 0 free */
+} LoadedTexture;
+
+/* the library's variables, which the main executable's table points to */
+#define LOADED_TEXTURES (**(LoadedTexture ***)0x1020BC)
+#define LOADED_TEXTURE_COUNT (**(u32 **)0x1020C0)
+#define NO_TEXTURE 0x1000
+
 extern void BtlSpriteDraw(SpriteStyle *style, const SpriteFrame *frame, f32 x, f32 y, f32 z);
 extern void BtlSpriteDrawStrip(SpriteStyle *style, const SpriteFrame *frame, f32 x, f32 y, f32 z);
 extern void BtlSpriteDraw3d(SpriteStyle *style, const SpriteFrame *frame, f32 x, f32 y, f32 z, f32 depth);
