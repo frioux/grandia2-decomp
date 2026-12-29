@@ -24,14 +24,12 @@ typedef struct {
 typedef f32 Vec4[4] __attribute__((aligned(16)));
 
 FieldActorModel *FldObjGet(s32);
-ModelTreeNode *ChrModelFindPart(void *, s32);
 void OccPartTreeSetFlags(void *, s32, s32);
 EvtArea *EvtAreaGet(s32);
 void EvtAreaEnable(EvtArea *);
 void EvtAreaDisable(EvtArea *);
 s32 EvtAreaIsEnabled(EvtArea *);
 SndEmitter *SndGetEmitter(s32);
-FieldLight *FldPointLightGet(s32);
 void LightOnOccOp(FieldLight *);
 void LightOffOccOp(FieldLight *);
 void OccStopLoop(s16);
@@ -40,7 +38,6 @@ void OccsWake(s16);
 void OccsStopLoop(s16);
 void OccsSleep(s16);
 TenantChr *ChrTenantGet(s32);
-FieldActor *PartyGetMemberById(s32);
 s32 FogOn();
 s32 FogOff();
 FldBg *FldBgFindById(s16);
@@ -85,7 +82,7 @@ void OccSwitchForward(OccEntry *o) {
     FieldActorModel *c;
     TenantChr *m;
     FieldActor *n;
-    ModelTreeNode *e;
+    FieldNode *e;
     /* The camera cases share their buffers; declaring them here gives the
      * original's stack layout. */
     Vec4 v0;
@@ -108,10 +105,10 @@ void OccSwitchForward(OccEntry *o) {
                     for (i = s->part; i <= s->last; i++) {
                         e = ChrModelFindPart(c, i);
                         if (e != 0) {
-                            e->flags |= MODEL_HIDDEN;
+                            e->state |= FIELD_NODE_NO_DRAW;
                             if (o->flags & OCC_OPTION_2) {
                                 if (e->child != 0) {
-                                    OccPartTreeSetFlags(e->child, MODEL_HIDDEN, 0);
+                                    OccPartTreeSetFlags(e->child, FIELD_NODE_NO_DRAW, 0);
                                 }
                             }
                         }
@@ -121,7 +118,7 @@ void OccSwitchForward(OccEntry *o) {
                 for (i = 0; i <= s->last; i++) {
                 FieldActorModel *c = FldObjGet(s->id + i);
                 if (c != 0) {
-                    c->flags |= MODEL_HIDDEN;
+                    c->flags |= FIELD_NODE_NO_DRAW;
                 }
             }
             }
@@ -171,10 +168,10 @@ void OccSwitchForward(OccEntry *o) {
                     for (i = s->part; i <= s->last; i++) {
                         e = ChrModelFindPart(m->model, i);
                         if (e != 0) {
-                            e->flags |= MODEL_HIDDEN;
+                            e->state |= FIELD_NODE_NO_DRAW;
                             if (o->flags & OCC_OPTION_2) {
                                 if (e->child != 0) {
-                                    OccPartTreeSetFlags(e->child, MODEL_HIDDEN, 0);
+                                    OccPartTreeSetFlags(e->child, FIELD_NODE_NO_DRAW, 0);
                                 }
                             }
                         }
@@ -196,10 +193,10 @@ void OccSwitchForward(OccEntry *o) {
                     for (i = s->part; i <= s->last; i++) {
                         e = ChrModelFindPart(n->model, i);
                         if (e != 0) {
-                            e->flags |= MODEL_HIDDEN;
+                            e->state |= FIELD_NODE_NO_DRAW;
                             if (o->flags & OCC_OPTION_2) {
                                 if (e->child != 0) {
-                                    OccPartTreeSetFlags(e->child, MODEL_HIDDEN, 0);
+                                    OccPartTreeSetFlags(e->child, FIELD_NODE_NO_DRAW, 0);
                                 }
                             }
                         }
@@ -293,10 +290,10 @@ void OccSwitchForward(OccEntry *o) {
                     for (i = s->part; i <= s->last; i++) {
                         e = ChrModelFindPart(c, i);
                         if (e != 0) {
-                            e->flags &= ~MODEL_HIDDEN;
+                            e->state &= ~FIELD_NODE_NO_DRAW;
                             if (o->flags & OCC_OPTION_2) {
                                 if (e->child != 0) {
-                                    OccPartTreeSetFlags(e->child, MODEL_HIDDEN, 1);
+                                    OccPartTreeSetFlags(e->child, FIELD_NODE_NO_DRAW, 1);
                                 }
                             }
                         }
@@ -306,7 +303,7 @@ void OccSwitchForward(OccEntry *o) {
                 for (i = 0; i <= s->last; i++) {
                 FieldActorModel *c = FldObjGet(s->id + i);
                 if (c != 0) {
-                    c->flags &= ~MODEL_HIDDEN;
+                    c->flags &= ~FIELD_NODE_NO_DRAW;
                 }
             }
             }
@@ -352,10 +349,10 @@ void OccSwitchForward(OccEntry *o) {
                     for (i = s->part; i <= s->last; i++) {
                         e = ChrModelFindPart(m->model, i);
                         if (e != 0) {
-                            e->flags &= ~MODEL_HIDDEN;
+                            e->state &= ~FIELD_NODE_NO_DRAW;
                             if (o->flags & OCC_OPTION_2) {
                                 if (e->child != 0) {
-                                    OccPartTreeSetFlags(e->child, MODEL_HIDDEN, 1);
+                                    OccPartTreeSetFlags(e->child, FIELD_NODE_NO_DRAW, 1);
                                 }
                             }
                         }
@@ -377,10 +374,10 @@ void OccSwitchForward(OccEntry *o) {
                     for (i = s->part; i <= s->last; i++) {
                         e = ChrModelFindPart(n->model, i);
                         if (e != 0) {
-                            e->flags &= ~MODEL_HIDDEN;
+                            e->state &= ~FIELD_NODE_NO_DRAW;
                             if (o->flags & OCC_OPTION_2) {
                                 if (e->child != 0) {
-                                    OccPartTreeSetFlags(e->child, MODEL_HIDDEN, 1);
+                                    OccPartTreeSetFlags(e->child, FIELD_NODE_NO_DRAW, 1);
                                 }
                             }
                         }
@@ -487,10 +484,10 @@ void OccSwitchForward(OccEntry *o) {
                     for (i = s->part; i <= s->last; i++) {
                         e = ChrModelFindPart(c, i);
                         if (e != 0) {
-                            e->flags ^= MODEL_HIDDEN;
+                            e->state ^= FIELD_NODE_NO_DRAW;
                             if (o->flags & OCC_OPTION_2) {
                                 if (e->child != 0) {
-                                    OccPartTreeSetFlags(e->child, MODEL_HIDDEN, 2);
+                                    OccPartTreeSetFlags(e->child, FIELD_NODE_NO_DRAW, 2);
                                 }
                             }
                         }
@@ -500,7 +497,7 @@ void OccSwitchForward(OccEntry *o) {
                 for (i = 0; i <= s->last; i++) {
                 FieldActorModel *c = FldObjGet(s->id + i);
                 if (c != 0) {
-                    c->flags ^= MODEL_HIDDEN;
+                    c->flags ^= FIELD_NODE_NO_DRAW;
                 }
             }
             }
@@ -552,10 +549,10 @@ void OccSwitchForward(OccEntry *o) {
                     for (i = s->part; i <= s->last; i++) {
                         e = ChrModelFindPart(m->model, i);
                         if (e != 0) {
-                            e->flags ^= MODEL_HIDDEN;
+                            e->state ^= FIELD_NODE_NO_DRAW;
                             if (o->flags & OCC_OPTION_2) {
                                 if (e->child != 0) {
-                                    OccPartTreeSetFlags(e->child, MODEL_HIDDEN, 2);
+                                    OccPartTreeSetFlags(e->child, FIELD_NODE_NO_DRAW, 2);
                                 }
                             }
                         }
@@ -577,10 +574,10 @@ void OccSwitchForward(OccEntry *o) {
                     for (i = s->part; i <= s->last; i++) {
                         e = ChrModelFindPart(n->model, i);
                         if (e != 0) {
-                            e->flags ^= MODEL_HIDDEN;
+                            e->state ^= FIELD_NODE_NO_DRAW;
                             if (o->flags & OCC_OPTION_2) {
                                 if (e->child != 0) {
-                                    OccPartTreeSetFlags(e->child, MODEL_HIDDEN, 2);
+                                    OccPartTreeSetFlags(e->child, FIELD_NODE_NO_DRAW, 2);
                                 }
                             }
                         }

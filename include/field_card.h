@@ -5,15 +5,23 @@
 #define FIELD_CARD_H
 
 #include "common.h"
+#include "card.h"
 
 #define CARD_PAGE_ROWS 6 /* rows of the list on screen */
 
-typedef struct {
-    u32 state; /* 0: a save; other values say why there is none */
-    u8 pad4[0x38];
-} CardEntry;
+/* gMcOperation */
+enum {
+    MC_IDLE,
+    MC_CONNECTED,
+    MC_SAVING,
+    MC_LOADING,
+    MC_DELETING,
+    MC_MOUNTING,
+    MC_DONE,
+    MC_FORMATTING
+};
 
-extern CardEntry *gMenuSaveList;
+extern CardSummary *gMenuSaveList;
 extern s32 gMenuCardTopRow; /* the first row on screen */
 
 #endif

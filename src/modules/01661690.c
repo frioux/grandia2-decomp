@@ -44,8 +44,8 @@ void func_01661690(s32 a0, s32 a1) {
         break;
     }
     M(s32, a1, 0x3c)++;
-    BtlUnitsSetSpeed(M(s32, a0, 0x18), 7, M(f32, a1, 0x40));
-    BtlUnitsSetSpeed(M(s32, a0, 0x18), 2, 1.0f);
+    BtlUnitsSetFade(M(s32, a0, 0x18), 7, M(f32, a1, 0x40));
+    BtlUnitsSetFade(M(s32, a0, 0x18), 2, 1.0f);
     v8 = (a1 + 68);
     switch (*(s32 *)v8) {
     case 0:

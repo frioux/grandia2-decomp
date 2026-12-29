@@ -10,9 +10,9 @@ extern Pad00161808 btlPads;
 extern s32 btlDebugItem;
 extern s32 btlDebugCursor;
 extern s32 btlDebugUnit;
-extern char D_00167218[];
-extern char D_00167228[];
-extern char D_00167238[];
+extern char dbgEtcMenuTitleText[];
+extern char dbgEtcMenuLine1Text[];
+extern char dbgEtcMenuLine2Text[];
 extern void DebugItemDataPage(void);
 extern void DebugMagicDataPage(void);
 extern void DbgBtlPrintCursor(s32, s32);
@@ -52,10 +52,10 @@ void DebugEtcMenu(void) {
                     break;
             }
         }
-            (*((void (**)(s32, const char *)) njPrintSlot))(0x10007, D_00167218);
+            (*((void (**)(s32, const char *)) njPrintSlot))(0x10007, dbgEtcMenuTitleText);
             DbgBtlPrintCursor(1, btlDebugCursor + 9);
-            (*((void (**)(s32, const char *)) njPrintSlot))(0x30009, D_00167228);
-            (*((void (**)(s32, const char *)) njPrintSlot))(0x3000A, D_00167238);
+            (*((void (**)(s32, const char *)) njPrintSlot))(0x30009, dbgEtcMenuLine1Text);
+            (*((void (**)(s32, const char *)) njPrintSlot))(0x3000A, dbgEtcMenuLine2Text);
             break;
     }
 }

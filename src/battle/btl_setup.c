@@ -72,7 +72,7 @@ extern u8 *btlEggSpells;
 extern u8 *btlChrSkills;
 extern void *btl3dWork;
 extern void *btlMatrixStack;
-extern void *D_0016C318;
+extern void *btlNodeShapeBuffer;
 extern void BtlMovieExit(void);
 extern void SoundStopAll(void);
 extern void BattlePoolFreeAll(void);
@@ -124,7 +124,7 @@ void BtlFreeMemory(void) {
         memFree(btlEggSpells);
     }
     memFree(btlMatrixStack);
-    memFree(D_0016C318);
+    memFree(btlNodeShapeBuffer);
     if (btlWorkBuffer != 0) {
         memFree(btlWorkBuffer);
     }

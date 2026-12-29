@@ -6,7 +6,7 @@
 void DebugMoveLeaderHeight(void) {
     FieldActor *leader;
 
-    if ((gFieldPad->down & PAD_Y) && (gFieldPad->held & PAD_X)) {
+    if ((gFieldPad->off & PAD_Y) && (gFieldPad->held & PAD_X)) {
         leader = PartyMemberGet(0);
         if (gFieldPad->held & PAD_UP) {
             leader->model->pos[1] += 10.0f;

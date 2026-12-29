@@ -9,9 +9,9 @@ extern sceSifClientData _scePadClient[2];
 extern ScePadRpcBuf _scePadRpcBuf;
 extern s32 _scePadDebugPrint;
 extern s32 _scePadInitDone;
-extern char D_003FEAB8[];
-extern char D_003FEB00[];
-extern char D_003FEB28[];
+extern char _scePadDmaErrorStr[];
+extern char _scePadVersionErrorStr[];
+extern char _scePadVersionStr[];
 
 u32 SifSetDma(sceSifDmaData *sdd, s32 len);
 s32 SifDmaStat(u32 id);
@@ -32,7 +32,7 @@ void _scePadSendActDirect(s32 port, s32 slot) {
     buf = &_scePadPortTable[port][slot].actBuf->count;
     if (SifDmaStat(_scePadPortTable[port][slot].dmaId) >= 0) {
         if (_scePadDebugPrint != 0) {
-            printf(D_003FEAB8);
+            printf(_scePadDmaErrorStr);
         }
         return;
     }
@@ -46,7 +46,7 @@ void _scePadSendActDirect(s32 port, s32 slot) {
     id = SifSetDma(dma, 1);
     if (id == 0) {
         if (_scePadDebugPrint != 0) {
-            printf(D_003FEAB8);
+            printf(_scePadDmaErrorStr);
         }
     }
     _scePadPortTable[port][slot].dmaId = id;
@@ -78,8 +78,8 @@ s32 scePadInit(s32 mode) {
     ver = scePadGetPortMax();
     if ((ver >> 8) != 4) {
         if (_scePadDebugPrint != 0) {
-            printf(D_003FEB00);
-            printf(D_003FEB28, 4, 0, ver >> 8, ver & 0xFF);
+            printf(_scePadVersionErrorStr);
+            printf(_scePadVersionStr, 4, 0, ver >> 8, ver & 0xFF);
         }
         return 0;
     }

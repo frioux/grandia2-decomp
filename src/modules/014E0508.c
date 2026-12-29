@@ -77,7 +77,7 @@ void FxMod14EUpdate(s32 a0) {
         }
         break;
     case 36:
-        BtlUnitsSetSpeed(0, 7, 1.0f);
+        BtlUnitsSetFade(0, 7, 1.0f);
         M(s32, a0, 0x24) = 0;
         M(s32, a0, 0x8) = 48;
         M(s32, a0, 0xc) = 0;

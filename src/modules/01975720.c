@@ -129,8 +129,8 @@ void func_01975720(s32 a0) {
                 M(f32, *(s32 *)btlCamMotionPtr, 0x1c) = 8e+02f;
                 M(s32, *(s32 *)btlCamMotionPtr, 0x28) = 0x8000;
             } else if (M(s32, a0, 0x4c) == 2) {
-                BtlUnitsSetSpeed(a0, 2, 1.0f);
-                BtlUnitsSetSpeed(a0, 5, 0.0f);
+                BtlUnitsSetFade(a0, 2, 1.0f);
+                BtlUnitsSetFade(a0, 5, 0.0f);
             }
             break;
         case 3:
@@ -165,11 +165,11 @@ void func_01975720(s32 a0) {
             M(s32, a0, 0x54)++;
         case 1:
             if (M(s32, a0, 0x4c) < 32) {
-                BtlUnitsSetSpeed(a0, 7, (((f32)(M(s32, a0, 0x4c))) / 32.0f));
-                BtlUnitsSetSpeed(a0, 2, 1.0f);
+                BtlUnitsSetFade(a0, 7, (((f32)(M(s32, a0, 0x4c))) / 32.0f));
+                BtlUnitsSetFade(a0, 2, 1.0f);
             } else {
                 CameraStart(1, 64, 0, 0);
-                BtlUnitsSetSpeed(a0, 7, 1.0f);
+                BtlUnitsSetFade(a0, 7, 1.0f);
                 M(s32, a0, 0x50)++;
                 M(s32, a0, 0x54) = 0;
                 M(s32, a0, 0x4c) = 0;

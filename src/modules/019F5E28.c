@@ -69,19 +69,19 @@ void func_019F5E28(s32 a0) {
             M(s32, a0, 0x54)++;
         case 1:
             if (M(s32, a0, 0x4c) < 32) {
-                BtlUnitsSetSpeed(a0, 7, (1.0f - (((f32)(M(s32, a0, 0x4c))) / 32.0f)));
-                BtlUnitsSetSpeed(a0, 1, 1.0f);
+                BtlUnitsSetFade(a0, 7, (1.0f - (((f32)(M(s32, a0, 0x4c))) / 32.0f)));
+                BtlUnitsSetFade(a0, 1, 1.0f);
             } else {
-                BtlUnitsSetSpeed(a0, 7, 0.0f);
-                BtlUnitsSetSpeed(a0, 1, 1.0f);
+                BtlUnitsSetFade(a0, 7, 0.0f);
+                BtlUnitsSetFade(a0, 1, 1.0f);
                 M(s32, a0, 0x54)++;
             }
             break;
         case 2:
             if (!(M(s32, v8, 0x1c))) {
                 CameraStart(7, 0, 0, 0);
-                BtlUnitsSetSpeed(a0, 7, 1.0f);
-                BtlUnitsSetSpeed(a0, 1, 0.0f);
+                BtlUnitsSetFade(a0, 7, 1.0f);
+                BtlUnitsSetFade(a0, 1, 0.0f);
                 M(s32, a0, 0x4c) = 0;
                 M(s32, a0, 0x54)++;
             }

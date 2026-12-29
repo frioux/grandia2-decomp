@@ -46,8 +46,8 @@ void BtlMod103Move76Proc(s32 a0) {
                 M(f32, a0, 0x44) = (((f32)((u32)(M(s32, M(s32, a0, 0x28), 0x4)))) - 1.0f);
             }
             if (M(s32, a0, 0x4c) < 33) {
-                BtlUnitsSetSpeed(0, 7, (1.0f - (((f32)(M(s32, a0, 0x4c))) / 32.0f)));
-                BtlUnitsSetSpeed(a0, 1, 1.0f);
+                BtlUnitsSetFade(0, 7, (1.0f - (((f32)(M(s32, a0, 0x4c))) / 32.0f)));
+                BtlUnitsSetFade(a0, 1, 1.0f);
                 *(f32 *)(*(s32 *)btlFlareStrengthPtr) = (1.0f - (((f32)(M(s32, a0, 0x4c))) / 32.0f));
             } else if (!(M(s32, v4, 0x2c) || (M(s32, a0, 0x28) != M(s32, v8, 0x44)))) {
                 BtlCamMotionStart(M(s32, v4, 0x8), M(s32, v4, 0xc), 64);
@@ -141,8 +141,8 @@ void BtlMod103Move76Proc(s32 a0) {
                 M(f32, *(s32 *)btlCamMotionPtr, 0x1c) = 1.2e+03f;
             } else if (M(s32, a0, 0x4c) == 2) {
                 movSetBlendMode(*(s32 *)(*(s32 *)btlMoviePlayerPtr), 2);
-                BtlUnitsSetSpeed(a0, 7, 0.0f);
-                BtlUnitsSetSpeed(a0, 2, 1.0f);
+                BtlUnitsSetFade(a0, 7, 0.0f);
+                BtlUnitsSetFade(a0, 2, 1.0f);
                 vC = 0;
                 while (vC < 12) {
                     (((struct { s32 h[12]; } *)v10)->h[vC]) = M(s32, (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)btlUnitsPtr))[vC]), 0x134);
@@ -180,8 +180,8 @@ void BtlMod103Move76Proc(s32 a0) {
                 M(f32, *(s32 *)btlCamMotionPtr, 0x1c) = 3e+02f;
                 M(s32, *(s32 *)btlCamMotionPtr, 0x28) = ((M(s32, a0, 0xa8)) + 0x8000);
             } else if (M(s32, a0, 0x4c) == 2) {
-                BtlUnitsSetSpeed(a0, 7, 0.0f);
-                BtlUnitsSetSpeed(a0, 1, 1.0f);
+                BtlUnitsSetFade(a0, 7, 0.0f);
+                BtlUnitsSetFade(a0, 1, 1.0f);
                 EnvSkySetColor(0.0f, 0.0f, 0.0f);
             }
             break;
@@ -217,11 +217,11 @@ void BtlMod103Move76Proc(s32 a0) {
             M(s32, a0, 0x54)++;
         case 1:
             if (M(s32, a0, 0x4c) < 32) {
-                BtlUnitsSetSpeed(0, 7, (((f32)(M(s32, a0, 0x4c))) / 32.0f));
-                BtlUnitsSetSpeed(a0, 1, 1.0f);
+                BtlUnitsSetFade(0, 7, (((f32)(M(s32, a0, 0x4c))) / 32.0f));
+                BtlUnitsSetFade(a0, 1, 1.0f);
                 *(f32 *)(*(s32 *)btlFlareStrengthPtr) = (((f32)(M(s32, a0, 0x4c))) / 32.0f);
             } else {
-                BtlUnitsSetSpeed(0, 7, 1.0f);
+                BtlUnitsSetFade(0, 7, 1.0f);
                 *(f32 *)(*(s32 *)btlFlareStrengthPtr) = 1.0f;
                 M(s32, a0, 0x50)++;
                 M(s32, a0, 0x54) = 0;

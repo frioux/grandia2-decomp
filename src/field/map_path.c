@@ -333,7 +333,9 @@ f32 MapSplineSegIntegral(s32 h, f32 *y, s32 n, f32 *m, s32 x) {
     return h * ((y[k] + y[k - 1]) - hh * (m[k - 1] + m[k]) * 0.0833333333) * 0.5;
 }
 
-/* The length of each step of a spline, for moving along it at a set speed. */
+/* The length of each step of a spline, for moving along it at a set speed.
+ * matching quirk: unused is never read; the one caller passes 0, and the disc
+ * sets that fifth argument register before the call. */
 void MapSplineStepLengths(s32 h, f32 **y, s32 n, f32 **m, s32 unused) {
     f32 px, py, pz;
     f32 x, yy, z;

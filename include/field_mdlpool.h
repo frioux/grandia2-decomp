@@ -1,39 +1,23 @@
 /* The model pool: one block holding the loaded models, the character models
- * copied from them and their nodes. */
+ * made from them and their nodes. There is one each for the map's objects, its
+ * tenants, its treasures and each party member; MdlPoolSelect says which one
+ * the other functions mean. */
 #ifndef FIELD_MDLPOOL_H
 #define FIELD_MDLPOOL_H
 
 #include "common.h"
+#include "field_model.h"
+#include "field_tex.h"
 
-struct ModelNode;
-
-typedef struct {
-    s32 data[0x11];
-} PoolNode;
-
-typedef struct {
-    u8 data[0x80];
-} PoolChr;
-
-typedef struct {
-    s32 count;
-    PoolNode entries[1];
-} PoolNodeList;
-
-typedef struct {
-    s32 count;
-    PoolChr entries[1];
-} PoolChrList;
-
-typedef struct {
-    s16 unk0;
-    s16 id;
-    void *data;
-    s32 textures;
-    void *parts;
-    struct ModelNode *unk10;
-    s16 *motion;
-    void *texlist;
+/* a loaded model */
+typedef struct PoolModel {
+    s32 id;
+    NJS_OBJECT *tree;
+    TexList *textures;
+    ChrMotionEntry *motions;
+    ChrMotionEntry *motions2;   /* those with CHR_MOTION_SECOND in their numbers */
+    ModelPartOptions *parts;
+    TexIds *texIds;             /* what the texture list was made from */
 } PoolModel;
 
 typedef struct {
@@ -42,9 +26,19 @@ typedef struct {
 } PoolModelList;
 
 typedef struct {
-    u8 *start;
-    u8 *top;
-    u8 *end;
+    s32 count;
+    ChrModel models[1];
+} PoolChrList;
+
+typedef struct {
+    s32 count;
+    FieldNode nodes[1];
+} PoolNodeList;
+
+typedef struct {
+    u32 *start;
+    u32 *top;
+    u32 *end;
 } PoolArena;
 
 /* The pool: how many of each thing it holds, where each lies in its one block,
@@ -53,21 +47,36 @@ typedef struct {
     s32 modelCapacity;   /* loaded models */
     s32 chrCapacity;     /* character models made from them */
     s32 nodeCapacity;    /* their tree nodes */
-    s32 wordCapacity;
-    s32 qwordCapacity;
-    s32 texSlotCapacity;
+    s32 wordCapacity;    /* words, for the lists of parts */
+    s32 qwordCapacity;   /* 16 bytes each, for the lists of motions */
+    s32 texSlotCapacity; /* 12 bytes each, for the lists of textures */
     PoolModelList *models;
     PoolChrList *chrs;
     PoolNodeList *nodes;
-    u8 *wordStart;
-    u8 *wordTop;
-    u8 *wordEnd;
-    u8 *qwordStart;
-    u8 *qwordTop;
-    u8 *qwordEnd;
-    PoolArena tex;       /* texture slots */
+    PoolArena words;
+    PoolArena qwords;
+    PoolArena tex;
 } MdlPool;
 
 extern MdlPool *gMdlPool;
+
+/* shares the memory at `p` among the parts of the pool that is selected and
+ * returns where the rest starts; it does not look at the end */
+u32 *MdlPoolLayout(u32 *p, u32 *end);
+/* these return nothing, for all their type */
+s32 MdlPoolResetData(void);
+s32 MdlPoolSelect(MdlPool *pool);
+s32 MdlPoolReset(void);
+s32 MdlPoolClear(void);
+PoolModel *MdlPoolAddModel(NJS_OBJECT *tree, TexList *textures);
+PoolModel *MdlPoolGetModel(s32 index);
+FieldNode *MdlPoolAllocPart(void);
+ChrModel *MdlPoolAllocModel(void);
+void *MdlPoolAllocWords(s32 count);
+void *MdlPoolAllocQwords(s32 count);
+TexSlot *MdlPoolAllocTexSlots(s32 count);
+TexList *MdlPoolAllocTexSet(void);
+ChrModel *ChrModelCreate(PoolModel *source);
+s32 ChrModelCountParts(FieldNode *node);
 
 #endif

@@ -17,8 +17,8 @@ typedef struct {
 extern Actor btlEnemyUnits[];
 extern s32 btlStartAdvantage;
 extern s32 btlPhaseStep;
-extern u8 D_0016AB08[];
-extern u8 D_0016AB1C[];
+extern u8 btlStartPartyAdvantageText[];
+extern u8 btlStartEnemyAdvantageText[];
 extern s32 btlStartTimer;
 extern void MessageShow(u8 *, s32, s32);
 extern void MusicPlayStream(s32);
@@ -28,9 +28,9 @@ extern void BtlFadeStart(s32, s32, s32, s32);
 extern void BtlHudSetVisible(s32);
 extern void IpGaugeSetShown(s32);
 extern s32 BtlLoadAsyncStep(void);
-extern void BtlSortListAlloc(Shape *, s32);
+extern void Point2ColAlloc(Shape *, s32);
 extern void BtlDrawTriangle2D(Shape *, f32, s32, s32);
-extern void BtlSortListFree(Shape *);
+extern void Point2ColFree(Shape *);
 
 void BtlStartCamDefault(BattleCamera *camera, CameraShot *script);
 void BtlStartCamSurprised(BattleCamera *camera, CameraShot *shot);
@@ -82,9 +82,9 @@ void BtlStartUpdate(void) {
     case 1:
         if (++*timer == 2) {
             if (btlStartAdvantage == 1) {
-                MessageShow(D_0016AB08, 0x14, 0xB4);
+                MessageShow(btlStartPartyAdvantageText, 0x14, 0xB4);
             } else if (btlStartAdvantage == 2) {
-                MessageShow(D_0016AB1C, 0x14, 0xB4);
+                MessageShow(btlStartEnemyAdvantageText, 0x14, 0xB4);
             }
         }
         if (*timer >= 0x80) {
@@ -126,7 +126,7 @@ void BtlStartDraw(void) {
     s32 *fade = &btlStartTimer;
 
     if (btlPhase == 1 && btlPhaseStep == 1) {
-        BtlSortListAlloc(&shape, 4);
+        Point2ColAlloc(&shape, 4);
         for (i = 0; i < 4; i++) {
             ((u32 *)*(s32 *)&shape.colours)[i] = 0xFF000000;
         }
@@ -144,7 +144,7 @@ void BtlStartDraw(void) {
         xy[1] = xy[3] = 480.0f;
         xy[5] = xy[7] = *fade * 240.0f * 0.0078125f + 240.0f;
         BtlDrawTriangle2D(&shape, -1.27f, 2, 0x62);
-        BtlSortListFree(&shape);
+        Point2ColFree(&shape);
     }
 }
 

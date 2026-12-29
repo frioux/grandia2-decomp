@@ -45,7 +45,7 @@ void func_01863D08(s32 a0) {
             BtlUnitTurnToTarget(a0);
             func_01863900(a0);
             if (M(s32, a0, 0x4c) < 33) {
-                BtlUnitsSetSpeed(a0, 6, (1.0f - (((f32)(M(s32, a0, 0x4c))) / 32.0f)));
+                BtlUnitsSetFade(a0, 6, (1.0f - (((f32)(M(s32, a0, 0x4c))) / 32.0f)));
             } else if (!(M(s32, v4, 0x20))) {
                 BtlMovieInit();
                 M(s32, a0, 0x4c) = 0;
@@ -154,7 +154,7 @@ void func_01863D08(s32 a0) {
         case 8:
             if (M(s32, a0, 0x4c) == 2) {
                 movSetDepth(*(s32 *)(*(s32 *)btlMoviePlayerPtr), 3.0f);
-                BtlUnitsSetSpeed(0, 7, 0.0f);
+                BtlUnitsSetFade(0, 7, 0.0f);
                 M(s32, a0, 0x50)++;
                 M(s32, a0, 0x54) = 0;
             }
@@ -194,7 +194,7 @@ void func_01863D08(s32 a0) {
             if (M(s32, a0, 0x4c) == 1) {
                 IpPanelSetMode(4, 16, 1);
                 IpGaugeSetShown(1);
-                BtlUnitsSetSpeed(a0, 2, 1.0f);
+                BtlUnitsSetFade(a0, 2, 1.0f);
                 *(f32 *)(*(s32 *)btlFlareStrengthPtr) = 1.0f;
                 movSetPosition(*(s32 *)(*(s32 *)btlMoviePlayerPtr), -13.333313f, -1e+01f);
                 movSetSize(*(s32 *)(*(s32 *)btlMoviePlayerPtr), 666.6666f, 5e+02f);
@@ -223,7 +223,7 @@ void func_01863D08(s32 a0) {
                 CameraStart(1, 64, 0, 0);
                 BtlMovieExit();
                 (*(s32 (**)(s32, s32, s32, s32))BtlFadeStartSlot)(1, -0x1000000, 0, 60);
-                BtlUnitsSetSpeed(0, 7, 1.0f);
+                BtlUnitsSetFade(0, 7, 1.0f);
                 M(s32, a0, 0x4c) = 0;
                 M(s32, a0, 0x54)++;
             }

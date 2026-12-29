@@ -240,7 +240,7 @@ void ModelDrawHooked(Unk1187E0 *p) {
     njPushMatrixEx();
     njCnkMotionTransformXYZ(0, p, 0);
     DrawModelTree(p->unk2C);
-    (*(s32 (**)(void))njPopMatrixExSlot)();
+    njPopMatrixEx();
 }
 
 /* Draws a model tree, calling back before nodes the mark stack names. */
@@ -269,7 +269,7 @@ void ModelMultiDrawHooked(Unk118970 *p) {
     njPushMatrixEx();
     (*(s32 (**)(s32, Unk118970 *, s32))njCnkMotionTransformXYZSlot)(0, p, 0);
     DrawModelTreeMulti(p->unk2C);
-    (*(s32 (**)(void))njPopMatrixExSlot)();
+    njPopMatrixEx();
 }
 
 /* DrawModelTree for multi-texture models. */

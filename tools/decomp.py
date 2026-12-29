@@ -27,7 +27,7 @@ import tempfile
 from pathlib import Path
 
 import layout
-from binaries import BY_NAME
+from binaries import BY_NAME, with_shared_functions
 from compile import compile_c
 from match import Object, resolver, symbol_table, words_of
 
@@ -130,7 +130,7 @@ def address_of(binary, name, names=None):
 
 
 def defined_in(text):
-    text = re.sub(r"/\*.*?\*/|//[^\n]*", "", text, flags=re.S)
+    text = re.sub(r"/\*.*?\*/|//[^\n]*", "", with_shared_functions(text), flags=re.S)
     # inlined into their callers: there is no function of theirs on the disc
     return DEFINITION.findall(re.sub(r"^(?:static (?:inline|__inline__)|(?:inline|__inline__) static) [^;{]*\{.*?^\}", "", text, flags=re.M | re.S))
 

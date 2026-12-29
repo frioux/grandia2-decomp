@@ -53,9 +53,9 @@ extern Panel *gMenuBackground;
 extern s32 gMenuFrame;
 extern struct NJS_TEXLIST titleCardTexList;
 extern struct NJS_TEXLIST titleCardTextTexList;
-extern NJS_TEXANIM D_0018A3D8[]; /* 8 rows of 16 tiles */
-extern NJS_TEXANIM D_0018D050;   /* the screen's icon */
-extern NJS_TEXANIM D_0018D7F8;
+extern NJS_TEXANIM gMenuBackgroundCells[]; /* 8 rows of 16 tiles */
+extern NJS_TEXANIM gMenuScreenIconAnim;   /* the screen's icon */
+extern NJS_TEXANIM gMenuPortIconAnim;
 extern NJS_TEXANIM gMenuArrowAnim;
 extern u32 ColorFromHue(f32 hue);
 extern void DrawSprite2D(NJS_SPRITE *sprite, s32 n, f32 pri, u32 attr);
@@ -75,16 +75,16 @@ void MenuBackgroundAlloc(void) {
     gMenuBackground = block = TitleHeapAlloc(0x74);
     for (i = 0; i < 8; i++) {
         for (j = 0; j < 16; j++) {
-            D_0018A3D8[i * 16 + j].sx = w;
-            D_0018A3D8[i * 16 + j].sy = h;
-            D_0018A3D8[i * 16 + j].cx = 0;
-            D_0018A3D8[i * 16 + j].cy = 0;
-            D_0018A3D8[i * 16 + j].u1 = (j * w) + 1;
-            D_0018A3D8[i * 16 + j].v1 = (h * i) + 1;
-            D_0018A3D8[i * 16 + j].u2 = (j * w) + 16;
-            D_0018A3D8[i * 16 + j].v2 = (i * h) + 16;
-            D_0018A3D8[i * 16 + j].texid = 4;
-            D_0018A3D8[i * 16 + j].attr = 0;
+            gMenuBackgroundCells[i * 16 + j].sx = w;
+            gMenuBackgroundCells[i * 16 + j].sy = h;
+            gMenuBackgroundCells[i * 16 + j].cx = 0;
+            gMenuBackgroundCells[i * 16 + j].cy = 0;
+            gMenuBackgroundCells[i * 16 + j].u1 = (j * w) + 1;
+            gMenuBackgroundCells[i * 16 + j].v1 = (h * i) + 1;
+            gMenuBackgroundCells[i * 16 + j].u2 = (j * w) + 16;
+            gMenuBackgroundCells[i * 16 + j].v2 = (i * h) + 16;
+            gMenuBackgroundCells[i * 16 + j].texid = 4;
+            gMenuBackgroundCells[i * 16 + j].attr = 0;
         }
     }
 }
@@ -169,7 +169,7 @@ void MenuDrawScreenIcon(s32 n, f32 x, f32 y) {
 
     sprite.tlist = &titleCardTexList;
     sprite.ang = 0;
-    sprite.tanim = &D_0018D050;
+    sprite.tanim = &gMenuScreenIconAnim;
     sprite.sx = 1.0f;
     sprite.sy = 1.0f;
     sprite.p.x = x + 16.0f;
@@ -198,7 +198,7 @@ void MenuDrawPortIcon(s32 n, f32 x, f32 y) {
 
     sprite.ang = 0;
     sprite.tlist = &titleCardTexList;
-    sprite.tanim = &D_0018D7F8;
+    sprite.tanim = &gMenuPortIconAnim;
     sprite.sx = 1.0f;
     sprite.sy = 1.0f;
     sprite.p.x = x;

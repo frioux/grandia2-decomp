@@ -16,10 +16,10 @@ extern Pad00111BD8 btlPads[];
 extern s32 btlDebugItem;
 extern s32 btlDebugCursor;
 extern s32 btlDebugUnit;
-extern char D_00166B00[];
-extern char D_00166B10[];
-extern char D_00166B20[];
-extern char D_00166B30[];
+extern char dbgCharMenuTitleText[];
+extern char dbgCharMenuLine1Text[];
+extern char dbgCharMenuLine2Text[];
+extern char dbgCharMenuLine3Text[];
 extern void DbgBtlCharWorkPage(void);
 extern void DbgBtlCharParamPage(void);
 extern void DbgBtlParTestPage(void);
@@ -69,11 +69,11 @@ void DbgBtlCharMenu(void) {
                 break;
         }
     }
-    (*((s32 (**)(s32, const char *, ...)) njPrintSlot))(0x10007, D_00166B00);
+    (*((s32 (**)(s32, const char *, ...)) njPrintSlot))(0x10007, dbgCharMenuTitleText);
     DbgBtlPrintCursor(1, btlDebugCursor + 9);
-    (*((s32 (**)(s32, const char *, ...)) njPrintSlot))(0x30009, D_00166B10);
-    (*((s32 (**)(s32, const char *, ...)) njPrintSlot))(0x3000A, D_00166B20);
-    njPrint(0x3000B, D_00166B30);
+    (*((s32 (**)(s32, const char *, ...)) njPrintSlot))(0x30009, dbgCharMenuLine1Text);
+    (*((s32 (**)(s32, const char *, ...)) njPrintSlot))(0x3000A, dbgCharMenuLine2Text);
+    njPrint(0x3000B, dbgCharMenuLine3Text);
 }
 
 typedef struct {
@@ -109,19 +109,19 @@ typedef struct {
 extern Unit00111DE8 btlUnits[];
 extern Camera00111DE8 btlCameraShot;
 extern s32 btlActingUnit;
-extern char D_00166B40[];
-extern char D_00166B50[];
-extern char D_00166B60[];
-extern char D_00166B70[];
-extern char D_00166B80[];
-extern char D_00166B90[];
-extern char D_00166BA0[];
-extern char D_00166BB0[];
-extern char D_00166BC0[];
-extern char D_00166BD8[];
-extern char D_00166BE8[];
-extern char D_00166C10[];
-extern char D_00166C20[];
+extern char dbgCharWorkPageTitleText[];
+extern char dbgCharWorkPageDebugUnitText[];
+extern char dbgCharWorkPageXText[];
+extern char dbgCharWorkPageYText[];
+extern char dbgCharWorkPageZText[];
+extern char dbgCharWorkPageUnk70Text[];
+extern char dbgCharWorkPageStateText[];
+extern char dbgCharWorkPageUnk74Text[];
+extern char dbgCharWorkPageUnk50Text[];
+extern char dbgCharWorkPageUnk60Text[];
+extern char dbgCharWorkPageUnkC0Text[];
+extern char dbgCharWorkPageUnk58Text[];
+extern char dbgCharWorkPageActingUnitText[];
 
 #define PRINT ((s32 (*)(s32, const char *, ...)) *(s32 *)njPrintSlot)
 #define STICK_ANGLE ((s32)(atan2f(btlPads[1].stickY, btlPads[1].stickX) * 65536.0 / 6.283184))
@@ -184,18 +184,18 @@ void DbgBtlCharWorkPage(void) {
             break;
         }
     }
-    PRINT(0x10007, D_00166B40);
+    PRINT(0x10007, dbgCharWorkPageTitleText);
     DbgBtlPrintCursor(1, btlDebugCursor + 9);
-    PRINT(0x30009, D_00166B50, btlDebugUnit);
-    PRINT(0x3000A, D_00166B60, unit->x);
-    PRINT(0x3000B, D_00166B70, unit->y);
-    PRINT(0x3000C, D_00166B80, unit->z);
-    PRINT(0x3000D, D_00166B90, unit->unk70);
-    PRINT(0x3000F, D_00166BA0, unit->state);
-    PRINT(0x30010, D_00166BB0, unit->unk74);
-    PRINT(0x30011, D_00166BC0, unit->unk50, unit->unk54);
-    PRINT(0x170011, D_00166BD8, unit->unk60);
-    PRINT(0x30012, D_00166BE8, unit->unkC0, unit->unkC8, unit->unkD0, unit->unkD8);
-    ((void (*)(s32, const char *, ...)) *(s32 *)njPrintSlot)(0x30013, D_00166C10, unit->unk58);
-    ((void (*)(s32, const char *, ...)) *(s32 *)njPrintSlot)(0x170013, D_00166C20, btlActingUnit);
+    PRINT(0x30009, dbgCharWorkPageDebugUnitText, btlDebugUnit);
+    PRINT(0x3000A, dbgCharWorkPageXText, unit->x);
+    PRINT(0x3000B, dbgCharWorkPageYText, unit->y);
+    PRINT(0x3000C, dbgCharWorkPageZText, unit->z);
+    PRINT(0x3000D, dbgCharWorkPageUnk70Text, unit->unk70);
+    PRINT(0x3000F, dbgCharWorkPageStateText, unit->state);
+    PRINT(0x30010, dbgCharWorkPageUnk74Text, unit->unk74);
+    PRINT(0x30011, dbgCharWorkPageUnk50Text, unit->unk50, unit->unk54);
+    PRINT(0x170011, dbgCharWorkPageUnk60Text, unit->unk60);
+    PRINT(0x30012, dbgCharWorkPageUnkC0Text, unit->unkC0, unit->unkC8, unit->unkD0, unit->unkD8);
+    ((void (*)(s32, const char *, ...)) *(s32 *)njPrintSlot)(0x30013, dbgCharWorkPageUnk58Text, unit->unk58);
+    ((void (*)(s32, const char *, ...)) *(s32 *)njPrintSlot)(0x170013, dbgCharWorkPageActingUnitText, btlActingUnit);
 }

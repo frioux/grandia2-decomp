@@ -33,8 +33,8 @@ extern s32 gSoundDuckedVolume;   /* the stream's volume before that */
 extern s32 gSavedStream;       /* sound number of the background sound; 0: none */
 extern s32 gSavedStreamSlot;   /* its handle */
 extern s32 gSavedStreamVolume; /* its volume, despite the name */
-extern char D_00183080[]; /* the sound files' directory */
-extern char D_00183088[]; /* and the bank file */
+extern char gEndingSoundDirName[]; /* the sound files' directory */
+extern char gEndingSoundBankName[]; /* and the bank file */
 
 extern s32 EndingGdFsChangeDirRetry();
 extern GdFsFile *EndingGdFsOpen();
@@ -212,8 +212,8 @@ s32 SoundInit(void) {
     s32 i;
     s32 j;
 
-    EndingGdFsChangeDirRetry(D_00183080);
-    file = EndingGdFsOpen(D_00183088, 0);
+    EndingGdFsChangeDirRetry(gEndingSoundDirName);
+    file = EndingGdFsOpen(gEndingSoundBankName, 0);
     if (file != NULL) {
         s32 unused[4];
         SdStreamRequest request;

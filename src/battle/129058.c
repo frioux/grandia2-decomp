@@ -31,15 +31,15 @@ void BtlUnitMoveClamped(Unk129058 *p, f32 dx, f32 dz) {
 extern u32 btlDebugPadPressed;
 extern volatile u32 btlFlags;
 extern s32 btlDebugCursor;
-extern char D_00167B98[], D_00167BA8[], D_00167BB0[], D_00167BB8[];
+extern char dbgFieldPageTitleText[], dbgFieldPageLine1Text[], dbgFieldPageLine2Text[], dbgFieldPageLine3Text[];
 extern void DbgBtlPrintCursor(s32, s32);
 
 void DbgBtlFieldPage(void) {
     if (btlDebugPadPressed & 0xC0) {
         btlFlags ^= 0x80000;
     }
-    (*((void (**)(s32, char *)) njPrintSlot))(0x10007, D_00167B98);
+    (*((void (**)(s32, char *)) njPrintSlot))(0x10007, dbgFieldPageTitleText);
     DbgBtlPrintCursor(2, btlDebugCursor + 9);
-    (*((void (**)(s32, char *)) njPrintSlot))(0x40009, D_00167BA8);
-    (*((s32 (**)(s32, char *)) njPrintSlot))(0x90009, (btlFlags & 0x80000) ? (D_00167BB0) : (D_00167BB8));
+    (*((void (**)(s32, char *)) njPrintSlot))(0x40009, dbgFieldPageLine1Text);
+    (*((s32 (**)(s32, char *)) njPrintSlot))(0x90009, (btlFlags & 0x80000) ? (dbgFieldPageLine2Text) : (dbgFieldPageLine3Text));
 }

@@ -21,17 +21,17 @@ extern s32 btlStartMode;
 extern s32 btlDebugItem;
 extern s32 btlDebugCursor;
 extern s32 btlDebugUnit;
-extern char D_00167250[];
-extern char D_00167260[];
-extern char D_00167270[];
-extern char D_00167280[];
-extern char D_00167290[];
-extern char D_00167298[];
-extern char D_001672A8[];
-extern char D_001672B8[];
-extern char D_001672C8[];
-extern char D_001672E0[];
-extern char D_001672F0[];
+extern char dbgSwitchMenuTitleText[];
+extern char dbgSwitchMenuLine1Text[];
+extern char dbgSwitchMenuLine2Text[];
+extern char dbgSwitchMenuLine3Text[];
+extern char dbgSwitchMenuLine4Text[];
+extern char dbgSwitchMenuLine5Text[];
+extern char dbgSwitchMenuLine6Text[];
+extern char dbgSwitchMenuLine7Text[];
+extern char dbgSwitchMenuLine8Text[];
+extern char dbgSwitchMenuLine9Text[];
+extern char dbgSwitchMenuLine10Text[];
 extern void DebugDisplayPage(void);
 extern void BtlDebugTexturePage(void);
 extern void DbgBtlTestMenu(void);
@@ -127,24 +127,24 @@ void DbgBtlSwitchMenu(void) {
                 break;
         }
     }
-    PRINT(0x10007, D_00167250);
+    PRINT(0x10007, dbgSwitchMenuTitleText);
     DbgBtlPrintCursor(1, btlDebugCursor + 9);
     if (btlFlags & 0x200000) {
-        PRINT(0x30009, D_00167260);
+        PRINT(0x30009, dbgSwitchMenuLine1Text);
     } else {
-        PRINT(0x30009, D_00167270);
+        PRINT(0x30009, dbgSwitchMenuLine2Text);
     }
-    PRINT(0x3000A, D_00167280);
+    PRINT(0x3000A, dbgSwitchMenuLine3Text);
     DbgBtlPrintOnOff(0xC, 0xA, btlFlags & 0x40000);
-    PRINT(0x3000B, D_00167290);
+    PRINT(0x3000B, dbgSwitchMenuLine4Text);
     DbgBtlPrintOnOff(0xB, 0xB, btlFlags & 0x20000);
-    PRINT(0x3000C, D_00167298);
+    PRINT(0x3000C, dbgSwitchMenuLine5Text);
     DbgBtlPrintOnOff(0x11, 0xC, ((s32)btlFlags >> 20 ^ 1) & 1);
-    PRINT(0x3000D, D_001672A8);
+    PRINT(0x3000D, dbgSwitchMenuLine6Text);
     DbgBtlPrintOnOff(0xC, 0xD, btlFlags & 0x400000);
-    PRINT(0x3000E, D_001672B8);
+    PRINT(0x3000E, dbgSwitchMenuLine7Text);
     DbgBtlPrintOnOff(0xC, 0xE, btlFlags & 0x800000);
-    PRINT(0x3000F, D_001672C8);
-    ((void (*)(s32, const char *, ...)) *(s32 *)njPrintSlot)(0x30010, D_001672E0);
-    ((void (*)(s32, const char *, ...)) *(s32 *)njPrintSlot)(0x30011, D_001672F0);
+    PRINT(0x3000F, dbgSwitchMenuLine8Text);
+    ((void (*)(s32, const char *, ...)) *(s32 *)njPrintSlot)(0x30010, dbgSwitchMenuLine9Text);
+    ((void (*)(s32, const char *, ...)) *(s32 *)njPrintSlot)(0x30011, dbgSwitchMenuLine10Text);
 }

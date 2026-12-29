@@ -32,8 +32,8 @@ void FxMod146Update(s32 a0) {
     case 1:
         func_01460108(a0, v4);
         if (M(s32, a0, 0xc) < 33) {
-            BtlUnitsSetSpeed(v8, 7, (1.0f - (((f32)(M(s32, a0, 0xc))) / 32.0f)));
-            BtlUnitsSetSpeed(v8, 1, 1.0f);
+            BtlUnitsSetFade(v8, 7, (1.0f - (((f32)(M(s32, a0, 0xc))) / 32.0f)));
+            BtlUnitsSetFade(v8, 1, 1.0f);
         } else if (!(M(s32, v4, 0x10))) {
             M(s32, a0, 0x8)++;
             M(s32, a0, 0xc) = 0;
@@ -124,7 +124,7 @@ void FxMod146Update(s32 a0) {
             case 2:
                 IpPanelSetMode(4, 16, 1);
                 IpGaugeSetShown(1);
-                BtlUnitsSetSpeed(M(s32, a0, 0x18), 2, 1.0f);
+                BtlUnitsSetFade(M(s32, a0, 0x18), 2, 1.0f);
                 *(f32 *)(*(s32 *)btlFlareStrengthPtr) = 1.0f;
                 break;
             }
@@ -139,15 +139,15 @@ void FxMod146Update(s32 a0) {
         break;
     case 7:
         if (M(s32, a0, 0xc) < 33) {
-            BtlUnitsSetSpeed(v8, 7, (((f32)(M(s32, a0, 0xc))) / 32.0f));
-            BtlUnitsSetSpeed(v8, 2, 1.0f);
+            BtlUnitsSetFade(v8, 7, (((f32)(M(s32, a0, 0xc))) / 32.0f));
+            BtlUnitsSetFade(v8, 2, 1.0f);
         }
         if (M(s32, a0, 0xc) >= 33) {
             *(s32 *)a0 = 0;
             M(s32, v8, 0x50)++;
             M(s32, v8, 0x54) = 0;
             CameraStart(1, 120, 0, 0);
-            BtlUnitsSetSpeed(v8, 7, 1.0f);
+            BtlUnitsSetFade(v8, 7, 1.0f);
             M(s32, a0, 0x24) = 0;
             func_014603A8(v4);
             BattleFree(M(s32, a0, 0x14));

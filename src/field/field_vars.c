@@ -4,104 +4,105 @@
  */
 
 #include "common.h"
+#include "field_msg.h"
+#include "field_save.h"
 #include "slots.h"
 
-typedef struct {
-    u8 pad0[0x524];
-    u8 flags[0x21];
-    u8 pad545[0x614 - 0x545];
-    s8 vars32[32];
-    s8 vars8[8];
-} Script;
+#define FIELD_SCRATCH_SIZE 0x30000
+#define SYSTEM_FLAG_BYTES 0x21 /* one more than there are */
+#define NOTE_LOG_LINES 100
+#define NOTE_LOG_WIDTH 32
 
-extern s32 gFieldScratchBase;
-extern u32 gFieldScratchTop;
-extern u32 gFieldScratchLimit;
+extern u8 *gFieldScratchBase;
+extern u8 *gFieldScratchTop;
+extern u8 *gFieldScratchLimit;
 extern void FieldFatalError();
-extern u16 gMsgState;
-extern Script *gSaveData;
 extern s32 D_002473FC;
 extern s32 gFieldState;
-extern s32 gFldInputLock;
-extern s32 gNoteLogCount;
+extern s32 gFldInputLock; /* a bit for each reason */
 extern s32 gFieldError;
 extern char **gNoteLogNameTables[];
-extern s32 D_00244D58;
-extern char gNoteLogEntries[][32];
+extern char gNoteLogEntries[NOTE_LOG_LINES][NOTE_LOG_WIDTH];
+extern s32 gNoteLogCount;
 extern s32 gNoteLogHead;
 
-s32 FieldScratchInit(s32 arg0) {
-    gFieldScratchBase = arg0;
-    gFieldScratchTop = arg0;
-    gFieldScratchLimit = arg0 + 0x30000;
-    return arg0 + 0x30000;
+/* takes over a block for the allocations that last as long as the map */
+u8 *FieldScratchInit(u8 *block) {
+    gFieldScratchBase = block;
+    gFieldScratchTop = block;
+    gFieldScratchLimit = block + FIELD_SCRATCH_SIZE;
+    return block + FIELD_SCRATCH_SIZE;
 }
 
 void FieldScratchReset(void) {
     gFieldScratchTop = gFieldScratchBase;
 }
 
-u32 FldMemAlloc(u32 arg0) {
-    u32 temp_a0;
-    u32 temp_a1;
-    s32 temp_new;
-    temp_a1 = gFieldScratchTop;
-    temp_new = ((arg0 >> 2) * 4) + 0x10;
-    temp_a0 = temp_a1 + temp_new;
-    if (temp_a0 >= ((u32) gFieldScratchLimit)) {
-        FieldFatalError(0, temp_a1);
-        return 0U;
+/* allocates from that block: whole words, and 16 bytes over */
+/* allocates from that block: whole words, and 16 bytes over */
+void *FldMemAlloc(u32 size) {
+    u8 *block = gFieldScratchTop;
+    u32 bytes = size / 4 * 4 + 16;
+    u8 *top = block + bytes;
+
+    if (top >= gFieldScratchLimit) {
+        FieldFatalError(0, block);
+        return NULL;
     }
-    gFieldScratchTop = temp_a0;
-    return temp_a1;
+    gFieldScratchTop = top;
+    return block;
 }
 
+/* whether a message is running that the game waits for */
 s32 MsgBlocksPlay(void) {
-    if (gMsgState == 0xFFFF) {
+    if (gMsgState.id == MSG_NONE) {
         return 0;
     }
-    return (gMsgState & 0xF000) != 0xE000;
+    return (gMsgState.id & 0xF000) != 0xE000;
 }
 
-s32 func_00207510(void) {
-    u16 value = gMsgState;
+/* the same, leaving out messages 0xF000 and up too */
+s32 MsgNonSystemRunning(void) {
+    u16 id = gMsgState.id;
     s32 kind;
 
-    if (value == 0xFFFF) {
+    if (id == MSG_NONE) {
         return 0;
     }
-    kind = value & 0xF000;
+    kind = id & 0xF000;
     if (kind != 0xE000 && kind != 0xF000) {
         return 1;
     }
     return 0;
 }
 
-void func_00207548(s32 arg0) {
-    D_002473FC = arg0;
+void func_00207548(s32 value) {
+    D_002473FC = value;
 }
 
-void FieldSetState(s32 arg0) {
-    gFieldState = arg0;
+void FieldSetState(s32 state) {
+    gFieldState = state;
 }
 
 s32 FieldGetState(void) {
     return gFieldState;
 }
 
+/* sets a system flag by its byte and bit; script flag 0x800 is byte 0, bit 7 */
 void EvtSystemFlagSet(s32 index, s32 bit, s32 value) {
-    if (index >= 0) {
-        if (index < 0x21) {
-            gSaveData->flags[index] = (gSaveData->flags[index] & ~(1 << bit)) | (value << bit);
-        }
+    if (index < 0) {
+        return;
+    }
+    if (index < SYSTEM_FLAG_BYTES) {
+        gSaveData->systemFlags[index] = (gSaveData->systemFlags[index] & ~(1 << bit)) | (value << bit);
     }
 }
 
-/* whether a script flag has a value */
+/* whether a system flag has a value */
 s32 ScriptFlagTestBit(s32 index, s32 bit, s32 value) {
     if (index >= 0) {
-        if (index < 0x21) {
-            u8 flags = gSaveData->flags[index];
+        if (index < SYSTEM_FLAG_BYTES) {
+            u8 flags = gSaveData->systemFlags[index];
 
             if (value != 0) {
                 if ((flags >> bit) & 1) {
@@ -115,38 +116,38 @@ s32 ScriptFlagTestBit(s32 index, s32 bit, s32 value) {
     }
 }
 
-/* eight flags for each of 33 entries: set those in mask, and test them */
+/* replaces the bits in mask of a byte of system flags */
 void ScriptFlagsSet(s32 index, s32 mask, s32 value) {
     if (index < 0) {
         return;
     }
-    if (index < 0x21) {
-        gSaveData->flags[index] = (gSaveData->flags[index] & ~mask) | value;
+    if (index < SYSTEM_FLAG_BYTES) {
+        gSaveData->systemFlags[index] = (gSaveData->systemFlags[index] & ~mask) | value;
     }
 }
 
 s32 ScriptFlagsGet(s32 index, s32 mask) {
     if (index >= 0) {
-        if (index < 0x21) {
-            return gSaveData->flags[index] & mask;
+        if (index < SYSTEM_FLAG_BYTES) {
+            return gSaveData->systemFlags[index] & mask;
         }
     }
 }
 
-void FldInputLockSet(s32 arg0, s32 arg1) {
-    if (arg1 != 0) {
-        gFldInputLock |= 1 << arg0;
+void FldInputLockSet(s32 reason, s32 on) {
+    if (on != 0) {
+        gFldInputLock |= 1 << reason;
         return;
     }
-    gFldInputLock = (s32) (gFldInputLock & (~(1 << arg0)));
+    gFldInputLock &= ~(1 << reason);
 }
 
-s32 FldInputLockGet(s32 arg0) {
-    return (((s32) gFldInputLock) >> arg0) & 1;
+s32 FldInputLockGet(s32 reason) {
+    return (gFldInputLock >> reason) & 1;
 }
 
 void ScriptVarArea32Clear(void) {
-    s8 *p = gSaveData->vars32;
+    s8 *p = gSaveData->varArea32;
     s32 i;
 
     for (i = 31; i >= 0; i--) {
@@ -155,7 +156,7 @@ void ScriptVarArea32Clear(void) {
 }
 
 void ScriptVarArea8Clear(void) {
-    s8 *p = gSaveData->vars8;
+    s8 *p = gSaveData->varArea8;
     s32 i;
 
     for (i = 7; i >= 0; i--) {
@@ -175,6 +176,7 @@ s32 FieldErrorGet(void) {
     return gFieldError;
 }
 
+/* the name of an id: a table in the upper half, an entry in the lower */
 char *NoteLogNameGet(u32 id) {
     u32 table = id >> 16;
 
@@ -185,34 +187,28 @@ char *NoteLogNameGet(u32 id) {
 }
 
 void NoteLogClear(void) {
-    s32 *temp_a0;
-    s32 *var_s1;
-    s32 var_s0;
-    var_s1 = &gNoteLogEntries;
-    var_s0 = 0x63;
-    do {
-        temp_a0 = var_s1;
-        var_s1 += 8;
-        (*((s32 (**)(s32 *, s32 *)) strcpySlot))(temp_a0, &D_00244D58);
-  do { var_s0 -= 1; } while (0); /* matching quirk */
+    s32 i;
+
+    for (i = 0; i < NOTE_LOG_LINES; i++) {
+        (*(s32 (**)(char *, char *))strcpySlot)(gNoteLogEntries[i], STR_00244D58);
     }
-    while (var_s0 >= 0);
 }
 
-void NoteLogAdd(s32 arg0, char *note) {
+/* adds a line: the name of what it is about, and a text after it */
+void NoteLogAdd(s32 id, char *note) {
     char *name;
 
     gNoteLogCount++;
-    name = NoteLogNameGet(arg0);
+    name = NoteLogNameGet(id);
     if (name == 0) {
         name = STR_00244D60;
     }
-    strncpy(gNoteLogEntries[gNoteLogHead], name, 0x1F);
+    strncpy(gNoteLogEntries[gNoteLogHead], name, NOTE_LOG_WIDTH - 1);
     if (note != 0) {
-        strncat(gNoteLogEntries[gNoteLogHead], note, 0x1F);
+        strncat(gNoteLogEntries[gNoteLogHead], note, NOTE_LOG_WIDTH - 1);
     }
     gNoteLogHead++;
-    if (gNoteLogHead >= 100) {
+    if (gNoteLogHead >= NOTE_LOG_LINES) {
         gNoteLogHead = 0;
     }
 }
@@ -224,13 +220,13 @@ void NoteLogGet(s32 count, char **out) {
 
     index--;
     if (index < 0) {
-        index = 99;
+        index = NOTE_LOG_LINES - 1;
     }
     for (i = 0; i < count; i++) {
         out[i] = gNoteLogEntries[index];
         index--;
         if (index < 0) {
-            index = 99;
+            index = NOTE_LOG_LINES - 1;
         }
     }
 }

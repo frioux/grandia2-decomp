@@ -12,7 +12,6 @@ typedef struct {
 
 FieldActorModel *FldObjGet(s32);
 TenantChr *ChrTenantGet(s32);
-FieldActor *PartyGetMemberById(s16);
 s32 FldLensFlareGetLevel(void);
 void FldLensFlareSetLevel(s16);
 void OccEnd(OccEntry *);
@@ -23,7 +22,6 @@ f32 ChrMotGetLastFrame(FieldActorModel *);
 void ChrObjSetMotionFrameOccOp(FieldActorModel *, f32);
 void ChrModelGetPartOffset(FieldActorModel *, s16, f32, RootStep *);
 void FieldMapKeptTablesLoad(s16);
-FieldModelPart *ChrModelFindPart(FieldActorModel *, s32);
 
 /* fades models, characters or the lens flare to an alpha: notes where it starts */
 void OccAlphaForwardStart(OccEntry *obj) {
@@ -297,7 +295,7 @@ void OccMotionForward(OccEntry *o) {
     }
     o->timer = 1;
     if (s->frame < s->length) {
-        if (!(m->attr & MODEL_ATTR_PAUSED)) {
+        if (!(m->attr & CHR_MODEL_PAUSED)) {
             s->frame += m->motSpeed;
             if (s->frame > s->length) {
                 s->frame = s->length;
@@ -310,7 +308,7 @@ void OccMotionForward(OccEntry *o) {
         s->frame = 0;
     } else if (!(o->flags & 0x100)) {
         o->timer = 0;
-    } else if (!(m->attr & MODEL_ATTR_HOLD_END)) {
+    } else if (!(m->attr & CHR_MODEL_HOLD_END)) {
         o->timer = 0;
     }
     ChrObjSetMotionFrameOccOp(m, s->frame);
@@ -448,7 +446,7 @@ void OccMotionCtrlForward(OccEntry *o) {
 void OccPartFlipStart(OccEntry *o) {
     OccPartFlip *s = &o->params.partFlip;
     s32 i;
-    FieldModelPart *n;
+    FieldNode *n;
     do {
         s->model = FldObjGet(o->params.partFlip.id);
     }
@@ -475,9 +473,9 @@ void OccPartFlipStart(OccEntry *o) {
             break;
         }
         if (s->cur != i) {
-            n->flags |= MODEL_HIDDEN;
+            n->state |= FIELD_NODE_NO_DRAW;
         } else {
-            n->flags &= ~MODEL_HIDDEN;
+            n->state &= ~FIELD_NODE_NO_DRAW;
         }
         i++;
     }
@@ -488,7 +486,7 @@ void OccPartFlipStart(OccEntry *o) {
 void OccPartFlipUpdate(OccEntry *o) {
     OccPartFlip *s = &o->params.partFlip;
     s32 i;
-    FieldModelPart *n;
+    FieldNode *n;
 
     if (s->wait > 0) {
         if (--s->wait != 0 || o->timer != 0) {
@@ -504,9 +502,9 @@ void OccPartFlipUpdate(OccEntry *o) {
         for (i = s->first; i <= s->last; i++) {
             n = ChrModelFindPart(s->model, i);
             if (s->cur != i) {
-                n->flags |= MODEL_HIDDEN;
+                n->state |= FIELD_NODE_NO_DRAW;
             } else {
-                n->flags &= ~MODEL_HIDDEN;
+                n->state &= ~FIELD_NODE_NO_DRAW;
             }
         }
     }

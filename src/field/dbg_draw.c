@@ -7,6 +7,7 @@
 #include "field_parts.h"
 #include "field_msg.h"
 #include "slots.h"
+#include "field_model.h"
 #include "ninja.h"
 
 typedef struct {
@@ -77,8 +78,7 @@ typedef struct {
     s32 unk4;
 } S233030_arg0;
 
-extern u8 gPartOffsetMatrix[];
-extern void ChrModelGetPartXform(s32 *, s32, s32, s32);
+extern f32 gPartOffsetMatrix[16];
 extern void MtxSinCos(s32, f32 *, f32 *);
 extern NJS_COLOR gDbgBoxColors[8];
 extern NJS_VECTOR gDbgBoxCorners[8];
@@ -86,181 +86,8 @@ extern NJS_VECTOR gDbgBoxPoints[8];
 extern PointList gDbgBoxLines;
 extern s32 *gFieldWorkBuffer;
 
-s32 DbgDrawTypeSize(s16 *type) {
-    s16 t = *type;
-
-    if (t == 0x29) {
-        return 0x18;
-    }
-    if (t == 0x2A) {
-        return 0x1C;
-    }
-    return 0x18;
-}
-
-void VecAddDirDbgDraw(f32 *r, f32 *a, f32 *b) {
-    *r++ = *a++ + *b++;
-    *r++ = a[0] + b[0];
-    r[0] = a[1] + b[1];
-    r[1] = 0;
-}
-
-void VecSubDirDbgDraw(f32 *r, f32 *a, f32 *b) {
-    *r++ = *a++ - *b++;
-    *r++ = a[0] - b[0];
-    r[0] = a[1] - b[1];
-    r[1] = 0;
-}
-
-void VecScaleDirDbgDraw(f32 *v, f32 s) {
-    *v++ *= s;
-    *v++ *= s;
-    *v *= s;
-}
-
-void VecCopyDirDbgDraw(f32 *r, f32 *a) {
-    *r++ = *a++;
-    *r++ = a[0];
-    r[0] = a[1];
-    r[1] = 0;
-}
-
-void VecRotateQuarterDirDbgDraw(f32 *v) {
-    f32 z = -v[2];
-
-    v[2] = v[0];
-    v[0] = z;
-}
-
-void VecNormalizeDirDbgDraw(f32 *v) {
-    f32 scale = InvSqrt(VuVecDot(v, v));
-
-    v[0] *= scale;
-    v[1] *= scale;
-    v[2] *= scale;
-}
-
-void VecAddPointDbgDraw(f32 *r, f32 *a, f32 *b) {
-    *r++ = *a++ + *b++;
-    *r++ = a[0] + b[0];
-    r[0] = a[1] + b[1];
-    r[1] = 1.0f;
-}
-
-void VecSubPointDbgDraw(f32 *r, f32 *a, f32 *b) {
-    *r++ = *a++ - *b++;
-    *r++ = a[0] - b[0];
-    r[0] = a[1] - b[1];
-    r[1] = 1.0f;
-}
-
-void VecSwapXWDbgDraw(f32 *v) {
-    f32 x = v[0];
-
-    v[0] = -v[3];
-    v[3] = (s32)x;
-}
-
-void VecScaleDbgDraw(f32 *v, f32 s) {
-    *v++ *= s;
-    *v++ *= s;
-    *v *= s;
-}
-
-void VecMidDbgDraw(f32 *r, f32 *a, f32 *b) {
-    *r++ = (*a++ + *b++) * 0.5f;
-    r[0] = (a[0] + b[0]) * 0.5f;
-    r[1] = (a[1] + b[1]) * 0.5f;
-}
-
-void VecAddDbgDraw(f32 *r, f32 *a, f32 *b) {
-    *r++ = *a++ + *b++;
-    r[0] = a[0] + b[0];
-    r[1] = a[1] + b[1];
-}
-
-void VecSubDbgDraw(f32 *r, f32 *a, f32 *b) {
-    *r++ = *a++ - *b++;
-    r[0] = a[0] - b[0];
-    r[1] = a[1] - b[1];
-}
-
-void VecMulDbgDraw(f32 *r, f32 *a, f32 *b) {
-    *r++ = *a++ * *b++;
-    r[0] = a[0] * b[0];
-    r[1] = a[1] * b[1];
-}
-
-void VecScale3DbgDraw(f32 *v, f32 s) {
-    *v++ *= s;
-    *v++ *= s;
-    *v *= s;
-}
-
-void VecCopyDbgDraw(f32 *r, f32 *a) {
-    *r++ = *a++;
-    r[0] = a[0];
-    r[1] = a[1];
-}
-
-void VecRotateQuarterDbgDraw(f32 *v) {
-    f32 z = -v[2];
-
-    v[2] = v[0];
-    v[0] = z;
-}
-
-void VecNormalizeDbgDraw(f32 *v) {
-    f32 scale = InvSqrt(VuVecDot(v, v));
-
-    v[0] *= scale;
-    v[1] *= scale;
-    v[2] *= scale;
-}
-
-void VecCrossDbgDraw(f32 *r, f32 *a, f32 *b) {
-    r += 2;
-    *r-- = a[0] * b[1] - a[1] * b[0];
-    *r-- = a[2] * b[0] - a[0] * b[2];
-    *r = a[1] * b[2] - a[2] * b[1];
-}
-
-f32 VecDotDbgDraw(f32 *a, f32 *b) {
-    return a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
-}
-
-/* Snaps a direction to whichever of the four axis directions in the ground
- * plane it is nearest; y is kept. */
-void VecSnapToAxisDbgDraw(f32 *in, f32 *out) {
-    f32 x = *in++;
-    f32 y = in[0];
-    f32 z = in[1];
-    f32 lengthSq = x * x + z * z;
-    f32 scale = InvSqrt(lengthSq);
-    f32 angle;
-
-    z *= scale;
-    x *= scale;
-    sqrtf(lengthSq);
-    angle = acosf(-z);
-    if (angle < 0.7853981f) {
-        *out++ = 0;
-        out[0] = y;
-        out[1] = -1.0f;
-    } else if (angle < 2.3561946f) {
-        if (x < 0) {
-            *out++ = -1.0f;
-        } else {
-            *out++ = 1.0f;
-        }
-        out[0] = y;
-        out[1] = 0;
-    } else {
-        *out++ = 0;
-        out[0] = y;
-        out[1] = 1.0f;
-    }
-}
+#define VEC_SUFFIX DbgDraw
+#include "field_vec_funcs.h"
 
 void VecSetDbgDraw(S232050_arg0 *arg0, f32 fparg0, f32 fparg1, f32 fparg2) {
     arg0->unk0 = fparg0;
@@ -302,15 +129,16 @@ void MemZeroDbgDraw(u8 *p, s32 size) {
     }
 }
 
-void func_00232138(void) {
+void DbgDrawMemClear(void) {
     MemZeroDbgDraw(0x8CFFF000, 0x10);
 }
 
-void ChrModelGetPartOffset(s32 *arg0, s32 arg1, s32 arg2) {
-    ChrModelGetPartXform(arg0, 0, arg1, arg2);
-    (*(void (**)(u8 *))njUnitMatrixSlot)(gPartOffsetMatrix);
-    (*(void (**)(u8 *, s32, s32, s32))njRotateXYZSlot)(gPartOffsetMatrix, arg0[5], arg0[6], arg0[7]);
-    (*(void (**)(u8 *, s32, s32))njCalcPointSlot)(gPartOffsetMatrix, arg2, arg2);
+/* the offset of a model's first part at a frame of a motion, as the model is turned */
+void ChrModelGetPartOffset(ChrModel *model, s32 number, f32 frame, NodePose *pose) {
+    ChrModelGetPartXform(model, 0, number, frame, pose);
+    (*(void (**)(f32 *)) njUnitMatrixSlot)(gPartOffsetMatrix);
+    (*(void (**)(f32 *, s32, s32, s32)) njRotateXYZSlot)(gPartOffsetMatrix, model->ang[0], model->ang[1], model->ang[2]);
+    (*(void (**)(f32 *, f32 *, f32 *)) njCalcPointSlot)(gPartOffsetMatrix, pose->pos, pose->pos);
 }
 
 void VecToAngles(S2321D8 *dir, s32 *pitch, s32 *yaw) {
@@ -608,7 +436,7 @@ void DbgDrawTriangle(DbgVec3 *a, DbgVec3 *b, DbgVec3 *c, s32 color) {
     ((void (*)(DbgPoints *, s32, s32)) *(s32 *) njDrawLine3DSlot)(&prim, 3, 2);
 }
 
-void *func_00233030(S233030_arg0 *arg0) {
+void *FileChunkGetPayload(S233030_arg0 *arg0) {
     s32 temp_new;
     temp_new = (u8 *) arg0 + 8;
     return temp_new + ((arg0->unk4) * 4);
