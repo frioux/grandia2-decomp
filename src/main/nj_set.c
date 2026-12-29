@@ -2,55 +2,21 @@
 #include "ninja.h"
 
 typedef struct {
-    u8 unk0[0x20];
-    f32 a;
-    f32 b;
-} S;
-
-typedef struct {
-    f32 x;
-    f32 y;
-    f32 z;
-    f32 w;
-} V;
-
-typedef struct {
     u32 format;
     u16 width;
     u16 height;
 } PvrHeader;
 
+/* a whole matrix, for copying one */
 typedef struct {
-    u32 *texture;
-    u32 attr;
-    u32 gbix;
-} Entry;
+    NJS_MATRIX m;
+} MatrixCopy;
 
-typedef struct {
-    u8 unk0[0x14];
-    u32 *texture;
-    u8 unk18[0x1C];
-    s32 unk34;
-} Slot;
+/* bytes of each NJS_TEXNAME's part of njSetPvmTextureList's buffer */
+#define PVM_NAME_SIZE 0x1C
 
-typedef struct {
-    s32 unk0;
-    s32 unk4;
-    s32 unk8;
-} E;
-
-typedef struct {
-    f32 m[16];
-} Matrix;
-
-typedef struct {
-    NJS_VECTOR pos;
-    NJS_VECTOR vec;
-    s32 roll;
-    s32 ang;
-    f32 cx;
-    f32 cy;
-} Camera;
+/* the fog table has 128 entries over this range of 1/w */
+#define NJD_FOG_STEP 511.9921875f
 
 extern s32 njCheapShadowSet;
 extern s32 njCheapShadowMode;
@@ -61,7 +27,7 @@ extern s32 njCnkMotionNode;
 extern void scePrintf(const char *format, ...);
 extern s32 njConstantAttrAnd;
 extern s32 njConstantAttrOr;
-extern V njConstantMaterial;
+extern NJS_ARGB njConstantMaterial;
 extern u32 njConstantMaterialPacked;
 extern s32 thDrawFrameCallback;
 extern s32 thFadeColor;
@@ -70,16 +36,16 @@ extern f32 njFogTable[];
 extern f32 thFogTableEnd;
 extern f32 thFogTableStart;
 extern void vifDirectSend(void *, s32);
-extern void thMtxCopy(s32);
-extern u32 *thTexListGetNum();
-extern s32 *thTexMemListGet();
+extern void thMtxCopy(NJS_MATRIX *md, NJS_MATRIX *ms);
+extern NJS_TEXMEMLIST *thTexListGetNum();
+extern NJS_TEXMEMLIST *thTexMemListGet();
 extern s32 njPaletteMode;
 extern void thSetPaletteData(s32, s32, s32, s32);
 extern s32 njCurrentTextureNum;
 extern u32 njQuadColor;
 extern u32 njQuadGbix;
 extern s32 D_002E7510;
-extern f32 njScreen[];
+extern NJS_SCREEN njScreen;
 extern void thScreenPacketUpdate(void);
 extern s32 njPolygonCullingMode;
 extern s32 njBlendSrcMode;
@@ -94,9 +60,9 @@ extern s32 njSuperSample;
 extern NJS_TEXLIST *njCurrentTexList;
 extern void thTexSetFormat();
 extern u8 *njLoadPvrHeader(PvrHeader *, u32 *, u8 *);
-extern void thTexInfoCopy(u32 *, u32 **);
+extern void thTexInfoCopy(NJS_TEXINFO *from, NJS_TEXINFO *to);
 extern NJS_TEXLIST njSingleTexList;
-extern E njSingleTexName;
+extern NJS_TEXNAME njSingleTexName;
 extern s32 thTexMemListFind(void);
 extern void (*njVSyncCallback)(void);
 extern s32 njVSyncHandlerId;
@@ -107,26 +73,26 @@ extern s32 njVertexBuffer;
 extern s32 D_002E6C38;
 extern f32 sinf(f32);
 extern f32 sqrtf(f32);
-f32 njTan(s32);
+f32 njTan(Angle);
 extern f32 tanf(f32);
 extern void gsSetClearColor(s32, s32, s32, s32);
-extern Matrix njViewMatrix;
-extern Matrix njCameraMatrix;
-extern Matrix *njMatrixStack;
+extern MatrixCopy njViewMatrix;
+extern MatrixCopy njCameraMatrix;
+extern MatrixCopy *njMatrixStack;
 extern f32 njCameraScreenX;
 extern f32 njCameraScreenY;
 extern f32 njAspectX;
 extern s32 njMatrixStackDepth;
-extern Matrix njIdentityMatrix;
-extern void njMultiMatrix(Matrix *, Matrix *);
-extern void njScale(Matrix *, f32, f32, f32);
+extern MatrixCopy njIdentityMatrix;
+extern void njMultiMatrix(NJS_MATRIX *m, NJS_MATRIX *m2);
+extern void njScale(NJS_MATRIX *m, f32 x, f32 y, f32 z);
 
 void njSetBorderColor(u32 color) {
     gsSetClearColor((color >> 16) & 0xFF, (color >> 8) & 0xFF, color & 0xFF, color >> 24);
 }
 
 /* what Ninja calls njSetCamera: the view matrix from the eye, the direction and the roll */
-void njSetCamera(Camera *c) {
+void njSetCamera(NJS_CAMERA *c) {
     f32 s, co;
     f32 d, h, len;
     f32 sx, cx;
@@ -168,52 +134,53 @@ void njSetCamera(Camera *c) {
     m[14] = -c->pos.x * m[2] + -c->pos.y * m[6] + -c->pos.z * m[10];
     m[15] = 1.0f;
     *njMatrixStack = njIdentityMatrix;
-    njScale(njMatrixStack, -1.0f, -1.0f, 1.0f);
-    njMultiMatrix(njMatrixStack, &njCameraMatrix);
+    njScale((NJS_MATRIX *)njMatrixStack, -1.0f, -1.0f, 1.0f);
+    njMultiMatrix((NJS_MATRIX *)njMatrixStack, (NJS_MATRIX *)&njCameraMatrix);
     njViewMatrix = *njMatrixStack;
-    njScreen[0] = njScreen[1] / njAspectX / (njTan(c->ang / 2) * 2.0f);
-    njCameraScreenX = -c->cx;
-    njCameraScreenY = -c->cy;
+    njScreen.dist = njScreen.w / njAspectX / (njTan(c->ang / 2) * 2.0f);
+    njCameraScreenX = -c->nclip;
+    njCameraScreenY = -c->fclip;
     thScreenPacketUpdate();
 }
 
-void njSetCameraAngle(u8 *p, s32 value) {
-    *(s32 *)(p + 0x1C) = value;
+void njSetCameraAngle(NJS_CAMERA *camera, Angle ang) {
+    camera->ang = ang;
 }
 
-void njSetCameraDepth(S *s, f32 a, f32 b) {
-    s->b = b;
-    s->a = a;
-    if (s->a < -65535.0f) {
-        s->a = -65535.0f;
-    } else if (-1.0f < s->a) {
-        s->a = -1.0f;
+/* both kept in -65535 to -1 */
+void njSetCameraDepth(NJS_CAMERA *camera, f32 nclip, f32 fclip) {
+    camera->fclip = fclip;
+    camera->nclip = nclip;
+    if (camera->nclip < -65535.0f) {
+        camera->nclip = -65535.0f;
+    } else if (-1.0f < camera->nclip) {
+        camera->nclip = -1.0f;
     }
-    if (s->b < -65535.0f) {
-        s->b = -65535.0f;
-    } else if (-1.0f < s->b) {
-        s->b = -1.0f;
+    if (camera->fclip < -65535.0f) {
+        camera->fclip = -65535.0f;
+    } else if (-1.0f < camera->fclip) {
+        camera->fclip = -1.0f;
     }
 }
 
-void njSetCheapShadowMode(s32 arg0) {
+void njSetCheapShadowMode(s32 mode) {
     njCheapShadowSet = 1;
-    njCheapShadowMode = arg0;
+    njCheapShadowMode = mode;
 }
 
 void njSetCnkBlendMode(s32 value) {
     njCnkBlendMode = value;
 }
 
-void njCnkStartMotion(s32 arg0, f32 fparg0) {
-    njCnkMotion = arg0;
-    njCnkMotionFrame = fparg0;
+void njCnkStartMotion(void *motion, f32 frame) {
+    njCnkMotion = (s32)motion;
+    njCnkMotionFrame = frame;
     njCnkMotionNode = 0;
 }
 
-void njSetCnkMotion(s32 arg0, f32 fparg0) {
-    njCnkMotion = arg0;
-    njCnkMotionFrame = fparg0;
+void njSetCnkMotion(void *motion, f32 frame) {
+    njCnkMotion = (s32)motion;
+    njCnkMotionFrame = frame;
     njCnkMotionNode = 0;
 }
 
@@ -225,17 +192,18 @@ void njSetColorClamp(void) {
     scePrintf(STR_003FCE78);
 }
 
-void njSetConstantAttr(s32 arg0, s32 arg1) {
-    njConstantAttrAnd = arg0;
-    njConstantAttrOr = arg1;
+void njSetConstantAttr(s32 and, s32 or) {
+    njConstantAttrAnd = and;
+    njConstantAttrOr = or;
 }
 
-void njSetConstantMaterial(V *v) {
-    njConstantMaterialPacked = ((u8)(v->x * 100.0f) << 24) | ((u8)(v->y * 100.0f) << 16) | ((u8)(v->z * 100.0f) << 8) | (u8)(v->w * 100.0f);
-    njConstantMaterial.x = v->x;
-    njConstantMaterial.y = v->y;
-    njConstantMaterial.z = v->z;
-    njConstantMaterial.w = v->w;
+/* also packed into a word, in hundredths */
+void njSetConstantMaterial(NJS_ARGB *material) {
+    njConstantMaterialPacked = ((u8)(material->a * 100.0f) << 24) | ((u8)(material->r * 100.0f) << 16) | ((u8)(material->g * 100.0f) << 8) | (u8)(material->b * 100.0f);
+    njConstantMaterial.a = material->a;
+    njConstantMaterial.r = material->r;
+    njConstantMaterial.g = material->g;
+    njConstantMaterial.b = material->b;
 }
 
 void njSetCurrentMotion(void) {
@@ -270,13 +238,15 @@ void thSetFadeColor(s32 value) {
     thFadeColor = value;
 }
 
-void njSetFogColor(u32 arg0) {
-    njFogColor = ((arg0 & 0xFF) << 0x10) | (arg0 & 0xFF00) | ((arg0 >> 0x10) & 0xFF);
+/* stored with red and blue exchanged, as the GS wants it */
+void njSetFogColor(u32 c) {
+    njFogColor = ((c & 0xFF) << 0x10) | (c & 0xFF00) | ((c >> 0x10) & 0xFF);
 }
 
 void njSetFogDensity(void) {
 }
 
+/* finds where the fog starts and ends, and gives the GS its colour */
 void njSetFogTable(f32 *table) {
     u64 packet[4];
     s32 start;
@@ -317,8 +287,8 @@ void njSetFogTable(f32 *table) {
         if (njFogTable[end] == 0.0f) {
             end--;
         }
-        thFogTableEnd = end * 511.9921875f;
-        thFogTableStart = start * 511.9921875f;
+        thFogTableEnd = end * NJD_FOG_STEP;
+        thFogTableStart = start * NJD_FOG_STEP;
     }
     packet[0] = 0x1000000000008001UL;
     packet[1] = 0xE;
@@ -359,14 +329,11 @@ void njSetLightRange(void) {
     scePrintf(STR_003FCFC8);
 }
 
-void njSetMatrix(s32 arg0) {
-    s32 var_a0;
-
-    var_a0 = arg0;
-    if (var_a0 == 0) {
-        var_a0 = (s32)njCurrentMatrix;
+void njSetMatrix(NJS_MATRIX *md, NJS_MATRIX *ms) {
+    if (md == 0) {
+        md = (NJS_MATRIX *)njCurrentMatrix;
     }
-    thMtxCopy(var_a0);
+    thMtxCopy(md, ms);
 }
 
 void njSetMotionCallback(void) {
@@ -377,15 +344,15 @@ void njSetNextMotionNode(void) {
     scePrintf(STR_003FCFF8);
 }
 
-void njSetPaletteBankNum(s32 a, s32 value) {
-    *(s32 *)((u8 *)thTexListGetNum(a) + 4) = value;
+void njSetPaletteBankNum(s32 number, s32 bank) {
+    thTexListGetNum(number)->bank = bank;
 }
 
 void njSetPaletteBankNumG(s32 number, s32 bank) {
-    s32 *entry = thTexMemListGet(number);
+    NJS_TEXMEMLIST *entry = thTexMemListGet(number);
 
     if (entry != 0) {
-        entry[1] = bank;
+        entry->bank = bank;
     } else {
         scePrintf(STR_003FD010, number);
         while (1) {
@@ -404,30 +371,23 @@ void njSetPaletteMode(s32 value) {
 void func_0025D020(void) {
 }
 
-void njSetPvmTextureList(void *arg0, void *arg1, s32 arg2, s32 arg3) {
-    s32 var_a2;
-    s32 var_a3;
-    void *var_a1;
-    var_a1 = arg1;
-    var_a2 = arg2;
-    var_a3 = arg3;
-    *((void **) (((u8 *) arg0) + 0)) = var_a1;
-    *((s32 *) (((u8 *) arg0) + 4)) = var_a3;
-    if (var_a3 > 0) {
+void njSetPvmTextureList(NJS_TEXLIST *texlist, NJS_TEXNAME *texname, s32 buffer, s32 num) {
+    texlist->textures = texname;
+    texlist->nbTexture = num;
+    if (num > 0) {
         do {
-            *((s32 *) (((u8 *) var_a1) + 0)) = var_a2;
-            var_a3 -= 1;
-            *((s32 *) (((u8 *) var_a1) + 4)) = 0;
-            var_a2 += 0x1C;
-            *((s32 *) (((u8 *) var_a1) + 8)) = 0;
-            var_a1 += 0xC;
-        }
-        while (var_a3 != 0);
+            texname->filename = (void *)buffer;
+            num--;
+            texname->attr = 0;
+            buffer += PVM_NAME_SIZE;
+            texname->texaddr = 0;
+            texname++;
+        } while (num != 0);
     }
 }
 
 void njSetQuadTexture(s32 tex, u32 color) {
-    u32 *p = thTexListGetNum(tex);
+    NJS_TEXMEMLIST *p = thTexListGetNum(tex);
     s32 first;
 
     njCurrentTextureNum = tex;
@@ -436,33 +396,34 @@ void njSetQuadTexture(s32 tex, u32 color) {
         for (;;) {
         }
     }
-    first = *p;
+    first = p->globalIndex;
     njQuadColor = ((color >> 1) & 0xFF000000) | (color & 0xFFFFFF);
     njQuadGbix = first;
 }
 
-void njSetQuadTextureColor(u32 arg0) {
-    njQuadColor = ((arg0 >> 1) & 0xFF000000) | (arg0 & 0xFFFFFF);
+/* the alpha is halved: the GS has 0x80 for opaque */
+void njSetQuadTextureColor(u32 color) {
+    njQuadColor = ((color >> 1) & 0xFF000000) | (color & 0xFFFFFF);
 }
 
-void njSetQuadTextureG(s32 arg0, u32 arg1) {
-    njQuadGbix = arg0;
-    njQuadColor = ((arg1 >> 1) & 0xFF000000) | (arg1 & 0xFFFFFF);
+void njSetQuadTextureG(s32 globalIndex, u32 color) {
+    njQuadGbix = globalIndex;
+    njQuadColor = ((color >> 1) & 0xFF000000) | (color & 0xFFFFFF);
 }
 
 void func_0025D158(s32 value) {
     D_002E7510 = value;
 }
 
-void njSetScreen(f32 *src) {
-    njScreen[0] = src[0];
-    njScreen[3] = src[3];
-    njScreen[4] = src[4];
+void njSetScreen(NJS_SCREEN *screen) {
+    njScreen.dist = screen->dist;
+    njScreen.cx = screen->cx;
+    njScreen.cy = screen->cy;
     thScreenPacketUpdate();
 }
 
-void njSetScreenDist(f32 a) {
-    njScreen[0] = a;
+void njSetScreenDist(f32 dist) {
+    njScreen.dist = dist;
     thScreenPacketUpdate();
 }
 
@@ -470,63 +431,67 @@ void njSetSizeYUV420(void) {
     scePrintf(STR_003FD080);
 }
 
-void njSetSystemAttr(void *arg0) {
-    njTexFilterMode = *(s32 *)((u8 *)(arg0) + 0);
-    njTexClamp = *(s32 *)((u8 *)(arg0) + 4);
-    njTexFlip = *(s32 *)((u8 *)(arg0) + 8);
-    njPolygonCullingMode = *(s32 *)((u8 *)(arg0) + 0xC);
-    njCheapShadowMode = *(s32 *)((u8 *)(arg0) + 0x10);
-    njMipmapAdjustValue = (s32) *(s8 *)((u8 *)(arg0) + 0x14);
-    njSuperSample = (s32) *(s8 *)((u8 *)(arg0) + 0x15);
-    njBlendSrcMode = (s32) *(s8 *)((u8 *)(arg0) + 0x16);
-    njBlendDstMode = (s32) *(s8 *)((u8 *)(arg0) + 0x17);
-    D_002E8470 = (s32) *(s8 *)((u8 *)(arg0) + 0x18);
-    njTexShadingMode = (s32) *(s8 *)((u8 *)(arg0) + 0x19);
+/* matching quirk: read by byte offset, as njGetSystemAttr writes */
+void njSetSystemAttr(void *attr) {
+    njTexFilterMode = *(s32 *)((u8 *)(attr) + 0);
+    njTexClamp = *(s32 *)((u8 *)(attr) + 4);
+    njTexFlip = *(s32 *)((u8 *)(attr) + 8);
+    njPolygonCullingMode = *(s32 *)((u8 *)(attr) + 0xC);
+    njCheapShadowMode = *(s32 *)((u8 *)(attr) + 0x10);
+    njMipmapAdjustValue = (s32) *(s8 *)((u8 *)(attr) + 0x14);
+    njSuperSample = (s32) *(s8 *)((u8 *)(attr) + 0x15);
+    njBlendSrcMode = (s32) *(s8 *)((u8 *)(attr) + 0x16);
+    njBlendDstMode = (s32) *(s8 *)((u8 *)(attr) + 0x17);
+    D_002E8470 = (s32) *(s8 *)((u8 *)(attr) + 0x18);
+    njTexShadingMode = (s32) *(s8 *)((u8 *)(attr) + 0x19);
 }
 
-void njSetTexture(s32 value) {
-    njCurrentTexList = value;
+void njSetTexture(NJS_TEXLIST *texlist) {
+    njCurrentTexList = texlist;
 }
 
-void njSetTextureInfo(s32 *out, s32 first, s32 b, s32 c, s32 d) {
-    *out = first;
-    thTexSetFormat(out + 1, b, c, d);
+void njSetTextureInfo(NJS_TEXINFO *info, void *texture, s32 type, s32 width, s32 height) {
+    info->texaddr = texture;
+    thTexSetFormat(&info->texsurface, type, width, height);
 }
 
 void func_0025D260(void) {
 }
 
-void njSetTextureName(Entry *entry, u32 *data, u32 gbix, u32 attr) {
+/* A name's file is a texture in memory: an NJS_TEXINFO (attr says so) or a
+ * file's image.  It is loaded at once. */
+void njSetTextureName(NJS_TEXNAME *texname, void *filename, u32 globalIndex, u32 attr) {
     PvrHeader header;
     u32 number[4];
-    u8 *pixels = (u8 *)data;
+    u8 *pixels = filename;
     s32 loaded = 0;
 
-    entry->texture = data;
-    entry->attr = attr;
-    if (attr & 0x40000000) {
-        pixels = njLoadPvrHeader(&header, number, (u8 *)*data);
+    texname->filename = filename;
+    texname->attr = attr;
+    if (attr & NJD_TEXATTR_TYPE_MEMORY) {
+        NJS_TEXINFO *info = filename;
+
+        pixels = njLoadPvrHeader(&header, number, info->texaddr);
         if (pixels != 0) {
             loaded = 1;
-            *data = (u32)pixels;
-            thTexSetFormat(data + 1, header.format, header.width, header.height);
-            entry->gbix = number[0];
+            info->texaddr = pixels;
+            thTexSetFormat(&info->texsurface, header.format, header.width, header.height);
+            texname->texaddr = number[0];
         }
     }
-    if (attr & 0x800000) {
-        entry->gbix = gbix;
+    if (attr & NJD_TEXATTR_GLOBALINDEX) {
+        texname->texaddr = globalIndex;
     }
     if (loaded) {
-        Slot *slot = thTexMemListGet(entry->gbix);
+        NJS_TEXMEMLIST *slot = thTexMemListGet(texname->texaddr);
+        NJS_TEXINFO *info = texname->filename;
 
-        u32 *texture = entry->texture;
-
-        entry->attr |= 0x800000;
+        texname->attr |= NJD_TEXATTR_GLOBALINDEX;
         if (slot != 0) {
-            thTexInfoCopy(texture, &slot->texture);
-            slot->texture = (u32 *)pixels;
-            slot->unk34 = 0;
-            entry->texture = 0;
+            thTexInfoCopy(info, &slot->texinfo);
+            slot->texinfo.texaddr = pixels;
+            slot->texinfo.texsurface.pSurface = 0;
+            texname->filename = 0;
         }
     }
 }
@@ -550,7 +515,7 @@ s32 njSetTextureNumG(void) {
         return -1;
     }
     njSingleTexList.textures = &njSingleTexName;
-    njSingleTexName.unk8 = entry;
+    njSingleTexName.texaddr = entry;
     njSingleTexList.nbTexture = 1;
     njCurrentTextureNum = 0;
     njCurrentTexList = &njSingleTexList;
@@ -608,8 +573,8 @@ void func_0025D518(s32 value) {
     D_002E6C38 = value;
 }
 
-f32 njSin(s32 x) {
-    return sinf(x * 6.283184 / 65536.0);
+f32 njSin(Angle ang) {
+    return sinf(ang * 6.283184 / 65536.0);
 }
 
 void njSpecularMode(void) {
@@ -636,6 +601,6 @@ void njSuperSampleMode(s32 value) {
     njSuperSample = value;
 }
 
-f32 njTan(s32 x) {
-    return tanf(x * 6.283184 / 65536.0);
+f32 njTan(Angle ang) {
+    return tanf(ang * 6.283184 / 65536.0);
 }

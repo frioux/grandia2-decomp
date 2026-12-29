@@ -68,6 +68,17 @@ typedef union {
     } tex;
 } NJS_COLOR;
 
+typedef struct {
+    f32 a, r, g, b;
+} NJS_ARGB;
+
+/* the screen njSetScreen takes */
+typedef struct {
+    f32 dist;
+    f32 w, h;
+    f32 cx, cy;
+} NJS_SCREEN;
+
 /* A list of textures, as njSetTexture takes it. */
 typedef struct {
     void *filename; /* or the NJS_TEXINFO, with NJD_TEXATTR_TYPE_MEMORY */
@@ -83,34 +94,34 @@ typedef struct NJS_TEXLIST {
 /* the surface of a texture in memory */
 typedef struct {
     s32 type;
-    s32 depth;
-    s32 format;
-    s32 width;
-    s32 height;
-    s32 size;
-    s32 flags;
-    s32 surface;
-    s32 palette;
-    s32 pixels;
+    s32 bitDepth;
+    s32 pixelFormat;
+    s32 nWidth;
+    s32 nHeight;
+    s32 textureSize;
+    s32 fSurfaceFlags;
+    s32 pSurface; /* this port: where it is in GS memory */
+    s32 pVirtual;
+    s32 pPhysical;
 } NJS_TEXSURFACE;
-
-/* one texture in memory, of the array njInitTexture takes */
-typedef struct {
-    u32 id;      /* its global index */
-    u32 bank;
-    s32 tspParam;
-    s32 texParam;
-    s32 address; /* set to 2 by the loader: this port keeps no address here */
-    s32 surfaceAddress;
-    NJS_TEXSURFACE surface;
-    u16 refs;    /* the texture lists that name it */
-    u16 dummy;
-} NJS_TEXMEMLIST;
 
 /* a texture made from memory, as njSetTextureInfo fills it in */
 typedef struct {
-    u8 data[0x2C];
+    void *texaddr;
+    NJS_TEXSURFACE texsurface;
 } NJS_TEXINFO;
+
+/* one texture in memory, of the array njInitTexture takes */
+typedef struct {
+    u32 globalIndex;
+    u32 bank;
+    s32 tspparambuffer;
+    s32 texparambuffer;
+    s32 texaddr; /* set to 2 by the loader: this port keeps no address here */
+    NJS_TEXINFO texinfo;
+    u16 count;   /* the texture lists that name it */
+    u16 dummy;
+} NJS_TEXMEMLIST;
 
 /* njSetTextureName attributes */
 #define NJD_TEXATTR_GLOBALINDEX 0x00800000

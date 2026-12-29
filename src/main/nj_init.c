@@ -80,10 +80,10 @@ void njInitTexture(NJS_TEXMEMLIST *list, u32 count) {
         scePrintf(STR_003FC630, count, NJ_TEXTURE_MAX);
     }
     for (i = 0; i < count; i++) {
-        njTexMemList[i].id = -1;
+        njTexMemList[i].globalIndex = -1;
         njTexMemList[i].bank = -1;
-        njTexMemList[i].surface.surface = 0;
-        njTexMemList[i].refs = 0;
+        njTexMemList[i].texinfo.texsurface.pSurface = 0;
+        njTexMemList[i].count = 0;
     }
 }
 
