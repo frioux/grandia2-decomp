@@ -1275,7 +1275,7 @@ segments:
       - [0x07D9D0, c, 1F59D0]
       - [0x07DA88, c, 1F5A88]
       - [0x07DAF0, c, 1F5AF0]
-      - [0x07DB10, asm, 1F5B10]
+      - [0x07DCB0, asm, 1F5CB0]
       - [0x07DF90, c, 1F5F90]
       - [0x07E340, asm, 1F6340]
       - [0x07E620, c, 1F6620]
