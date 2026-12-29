@@ -3,7 +3,7 @@
 extern s32 thTex_Load_TEXNAME(s32, u32);
 extern void *njCurrentTexList;
 
-s32 func_0025A098(void) {
+s32 thTexLoadIsDone(void) {
     return 0x1;
 }
 

@@ -21,7 +21,7 @@ typedef struct {
 } Shared134098;
 
 extern Panel134098 btlIpPanels[];
-extern Shared134098 D_16F940;
+extern Shared134098 btlRageGaugeView;
 
 /* Puts a value on one unit's panel, or on all of them, or on the shared one. */
 void IpPanelSetMode(s32 unit, s32 kind, s32 value) {
@@ -29,12 +29,12 @@ void IpPanelSetMode(s32 unit, s32 kind, s32 value) {
     s32 i;
 
     if (unit == 12) {
-        D_16F940.value = value;
+        btlRageGaugeView.value = value;
         if (value == 1) {
-            D_16F940.timer = 0;
+            btlRageGaugeView.timer = 0;
         } else if (value > 0) {
             if (value < 4) {
-                D_16F940.timer = 1.0f;
+                btlRageGaugeView.timer = 1.0f;
             }
         }
     } else if (unit < 4) {

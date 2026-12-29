@@ -4,7 +4,7 @@
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
 
-void FxMod188Spawn(s32 a0) {
+void FxMod187Spawn2(s32 a0) {
     s32 v4;
     s32 v8;
     v4 = ((M(s32, a0, 0x118)) + 208);

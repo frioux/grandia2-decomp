@@ -8,8 +8,8 @@ extern u8 btlCamMotionPtr[];
 extern u8 D_016129A8[];
 extern s32 func_01610448(s32, s32);
 extern s32 func_01610938(s32);
-extern s32 func_01611D00();
-extern s32 func_01612090(s32, s32, s32, s32);
+extern s32 FxMod161Draw();
+extern s32 FxMod161MovieFrame(s32, s32, s32, s32);
 extern s32 BtlMod161CameraShot();
 extern s32 BtlMod161CameraShot2();
 
@@ -39,7 +39,7 @@ void FxMod161Update(s32 a0) {
         } else if (!(M(s32, v8, 0x38))) {
             M(s32, a0, 0x8)++;
             M(s32, a0, 0xc) = 0;
-            M(s32, a0, 0x24) = func_01611D00;
+            M(s32, a0, 0x24) = FxMod161Draw;
             CameraStart(0, 96, v4, BtlMod161CameraShot);
             M(s32, v8, 0x40) = 1;
         }
@@ -51,7 +51,7 @@ void FxMod161Update(s32 a0) {
         } else if (M(s32, a0, 0xc) == 80) {
             BtlMoviePlay(D_016129A8, 4);
             ((s32 (*)(s32, s32))(M(s32, *(s32 *)(*(s32 *)(*(s32 *)btlMoviePlayerPtr)), 0x28)))(*(s32 *)(*(s32 *)btlMoviePlayerPtr), 1);
-            movSetSizeCallback(*(s32 *)(*(s32 *)btlMoviePlayerPtr), func_01612090, a0);
+            movSetSizeCallback(*(s32 *)(*(s32 *)btlMoviePlayerPtr), FxMod161MovieFrame, a0);
             M(s32, a0, 0x8)++;
         }
         break;
@@ -182,7 +182,7 @@ void FxMod161Update(s32 a0) {
             M(s32, vC, 0x84)++;
         }
         if (!(*(s32 *)(*(s32 *)btlMoviePlayerPtr))) {
-            func_01612090(a0, 0x2710, 0, 0);
+            FxMod161MovieFrame(a0, 0x2710, 0, 0);
         }
         break;
     case 12:

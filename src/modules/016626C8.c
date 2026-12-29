@@ -7,7 +7,7 @@ typedef struct { s32 w[3]; } Block12;
 
 extern s32 func_01663C60(f32);
 
-void func_016626C8(s32 a0) {
+void FxMod166Draw(s32 a0) {
     s32 v4;
     s32 v8;
     s32 padC;

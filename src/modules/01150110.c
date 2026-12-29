@@ -7,7 +7,7 @@ typedef struct { s32 w[3]; } Block12;
 
 extern u8 btlUnitsPtr[];
 extern s32 func_01150908(s32);
-extern s32 func_01150B28();
+extern s32 BtlMod115Draw();
 extern s32 func_01150C38(s32);
 
 void func_01150110(s32 a0) {
@@ -52,7 +52,7 @@ void func_01150110(s32 a0) {
             M(s32, a0, 0x34) = 0;
             M(s32, a0, 0x54)++;
         case 1:
-            if (KeyListFind(a0, 3, 0)) {
+            if (BtlMotionEventFind(a0, 3, 0)) {
                 M(s32, v4, 0x18) = 1;
                 v10[0] = v10[1] = v10[2] = 0.0f;
                 *(s32 *)&v10[3] = 17;
@@ -66,7 +66,7 @@ void func_01150110(s32 a0) {
                 M(f32, v4, 0x3c) = ((M(f32, vC, 0x88) - v10[2]) / v20);
                 M(s32, v4, 0x14) = FxTrailCreate((v4 + 40), 0, 16, 8, 1e+01f, 0.0f);
                 PointTrailSetColors(M(s32, v4, 0x14), 0xff806000, 0x806000);
-                M(s32, a0, 0x104) = func_01150B28;
+                M(s32, a0, 0x104) = BtlMod115Draw;
                 M(s32, a0, 0x50)++;
                 M(s32, a0, 0x54) = 0;
             }
@@ -74,7 +74,7 @@ void func_01150110(s32 a0) {
         }
         break;
     case 2:
-        if (KeyListFind(a0, 3, 0)) {
+        if (BtlMotionEventFind(a0, 3, 0)) {
             M(s32, a0, 0x3c) = 0;
         }
         switch (M(s32, a0, 0x54)) {

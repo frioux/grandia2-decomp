@@ -4,13 +4,13 @@
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
 extern s32 func_016F0068(s32, s32);
-extern s32 func_016F07D0(s32, s32);
+extern s32 FxMod16FFree(s32, s32);
 extern s32 func_016F0868(s32, s32);
 extern s32 func_016F1258(s32, s32, s32);
-extern s32 func_016F1B90();
-extern s32 func_016F2258();
-extern s32 func_016F2338();
-extern s32 func_016F2420();
+extern s32 FxMod16FDraw();
+extern s32 BtlMod16FCameraShot();
+extern s32 BtlMod16FCameraShot2();
+extern s32 BtlMod16FCameraShot3();
 
 void func_016F0C00(s32 a0) {
     s32 v4;
@@ -28,13 +28,13 @@ void func_016F0C00(s32 a0) {
         M(s32, vC, 0x4) = v4;
         switch (M(s32, v4, 0x96f8)) {
         case 0:
-            CameraStart(0, 96, v8, func_016F2258);
+            CameraStart(0, 96, v8, BtlMod16FCameraShot);
             break;
         case 1:
-            CameraStart(0, 96, v8, func_016F2338);
+            CameraStart(0, 96, v8, BtlMod16FCameraShot2);
             break;
         case 2:
-            CameraStart(0, 96, v8, func_016F2420);
+            CameraStart(0, 96, v8, BtlMod16FCameraShot3);
             UnitEffectSetState(*(s32 *)v8, 5);
             break;
         }
@@ -52,7 +52,7 @@ void func_016F0C00(s32 a0) {
             BtlUnitsSetSpeed(v8, 2, 1.0f);
         }
         if (!((*(s32 *)v4 || (M(s32, a0, 0xc) < 65)) || (M(s32, a0, 0x8) != 2))) {
-            M(s32, a0, 0x24) = func_016F1B90;
+            M(s32, a0, 0x24) = FxMod16FDraw;
             M(s32, v8, 0x50)++;
             M(s32, v8, 0x54) = 0;
             M(s32, v4, 0x4) = 0;
@@ -104,7 +104,7 @@ void func_016F0C00(s32 a0) {
             BtlUnitsSetSpeed(v8, 2, 1.0f);
         } else if (M(s32, a0, 0xc) == 64) {
             M(s32, a0, 0x24) = 0;
-            func_016F07D0(a0, v4);
+            FxMod16FFree(a0, v4);
             *(s32 *)a0 = 0;
             M(s32, v8, 0x50)++;
             M(s32, v8, 0x54) = 0;

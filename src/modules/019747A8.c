@@ -6,7 +6,7 @@
 extern u8 btlUnitsPtr[];
 extern s32 func_019744D8(s32);
 extern s32 func_019746E0(s32);
-extern s32 func_01974FE0();
+extern s32 BtlMod197Attack0Draw();
 extern s32 func_019751B8(s32);
 extern s32 func_01975200(s32);
 
@@ -53,7 +53,7 @@ void func_019747A8(s32 a0) {
             M(f32, a0, 0x40) = M(f32, a0, 0x44);
             M(s32, a0, 0x34) = 0;
             func_019751B8(a0);
-            M(s32, a0, 0x104) = func_01974FE0;
+            M(s32, a0, 0x104) = BtlMod197Attack0Draw;
             v10 = 0;
             while (v10 < 4) {
                 ((struct { u8 pad[24]; struct { s32 a; } e[1]; } *)v4)->e[v10].a = 0;
@@ -62,7 +62,7 @@ void func_019747A8(s32 a0) {
             M(s32, a0, 0x54)++;
         case 1:
         case 2:
-            if (KeyListFind(a0, 3, 0)) {
+            if (BtlMotionEventFind(a0, 3, 0)) {
                 M(s32, a0, 0x54)++;
             }
             if (M(s32, a0, 0x54) == 2) {

@@ -10,8 +10,8 @@ typedef struct {
 } Lengths;
 
 extern MenuWindow gMenuOptionsWindowPlace;
-extern PageAnims D_00240AB8;
-extern Lengths D_00240AF8;
+extern PageAnims gMenuOptionsPageAnims;
+extern Lengths gMenuOptionsChoiceLengths;
 extern NJS_TEXANIM gMenuDigitAnim[];
 extern s32 gMenuOptionsCursor;
 extern s32 gMenuOptionValues[4];
@@ -22,8 +22,8 @@ extern void MenuDrawHighlightBar(f32 x, f32 y, s32 width, s32 height);
 
 void MenuOptionsDrawPage(void) {
     MenuWindow window = gMenuOptionsWindowPlace;
-    PageAnims anims = D_00240AB8;
-    Lengths lengths = D_00240AF8;
+    PageAnims anims = gMenuOptionsPageAnims;
+    Lengths lengths = gMenuOptionsChoiceLengths;
     s32 row = gMenuOptionsCursor;
     s32 i;
     MenuDrawCell(gMenuDigitAnim, 32, window.x + 88.0f, window.y + 16.0f);

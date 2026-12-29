@@ -8,7 +8,7 @@ extern s32 func_01242D30(s32, s32);
 extern s32 func_01243728(s32, s32);
 extern s32 func_01243C88(s32, s32);
 
-void func_012426F8(s32 a0) {
+void BtlMod124Draw(s32 a0) {
     s32 v4;
     s32 pad8;
     s32 padC;

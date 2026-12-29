@@ -5,7 +5,7 @@
 
 extern u8 D_0106AEE0[];
 
-void func_01061220(s32 a0) {
+void BtlMod106Move85Draw(s32 a0) {
     s32 v4;
     s32 v8;
     s32 vC;

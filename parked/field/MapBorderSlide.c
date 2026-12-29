@@ -1,5 +1,6 @@
-/* score 230. The disc keeps the first 0.0f in $f1 and copies it (some variable that is
- * also the loop's lastz * z), and has the walls' offset in $s3, pos in $s4. */
+/* score 80. Open: the first 0.0f is in $f1 on the disc (x's $f3 here) and goes to lastz first, then
+ * lastx; and pos ($s4) must be allocated after the walls' offset ($s3): a last
+ * `if (v || pos) return hit; else return hit;` does that (35). */
 #include "common.h"
 
 typedef struct VuVec3 {
@@ -36,18 +37,20 @@ s32 MapBorderSlide(VuVec3 *v, VuVec3 *pos, f32 r) {
     if (n == 0) {
         return 0;
     }
+    x = 0.0f;
     hits = 0;
     backs = 0;
-    lastz = lastx = z = 0.0f;
+    lastx = x;
+    lastz = lastx;
     for (i = 0; i < n; i++) {
         Wall *w = &mapBorderHitList->walls[i];
         switch (w->kind) {
-            case 1:
-                hit = MapBorderSlideWall(w->shape, v, pos, r);
-                break;
-            case 2:
-                hit = MapBorderSlideCircle(w->shape, v, pos, r);
-                break;
+        case 1:
+            hit = MapBorderSlideWall(w->shape, v, pos, r);
+            break;
+        case 2:
+            hit = MapBorderSlideCircle(w->shape, v, pos, r);
+            break;
         }
         if (hit) {
             hits++;

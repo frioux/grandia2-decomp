@@ -21,7 +21,7 @@ void FieldHeapFree(void *p);
 void MsgPlaySound(s32 sound);
 void MenuOpenFlagsClear(void);
 void MenuFreeTextures(s32 value);
-void func_001A3E50(s32 value);
+void MenuScreenFade(s32 value);
 void MenuDrawEntryName(u8 *entry);
 void MenuBuildPartyOrder(void);
 void MenuCardRowsDraw(void);
@@ -131,7 +131,7 @@ void MenuCardListInput(void) {
                     MsgPlaySound(3);
                     SaveCardClose(oldPage);
                     MenuOpenFlagsClear();
-                    func_001A3E50(1);
+                    MenuScreenFade(1);
                     gFieldMenuOpen = 3;
                     gFieldPad->held = 0;
                     gFieldPad->pressed = 0;

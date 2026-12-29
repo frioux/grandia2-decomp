@@ -25,7 +25,7 @@ void func_00254E78(void) {
 void func_00254E80(void) {
 }
 
-void func_00254E88(void) {
+void gdFsEntryErrFunc(void) {
 }
 
 void func_00254E90(void) {

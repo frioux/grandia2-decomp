@@ -47,11 +47,11 @@ extern Vertex *njVertexBuffer;
 extern s32 D_002E6C14;
 extern s32 D_002E706C;
 extern s32 D_002E7070;
-extern u32 D_002E71B4;
+extern u32 cnkMorphVertices;
 extern s32 njCnkMotion;
 extern s32 thCnkDrawType;
 extern ModelCache *thCurrentModelCache;
-extern s32 D_00BB8B04;
+extern s32 cnkMorphParts;
 extern char D_003FD778[];
 extern s32 thCnkVlistHasVertexNF(s16 *);
 extern s32 njCnkShapeGetVertex(Vec *, Vec *, s32);
@@ -111,7 +111,7 @@ s32 thCnkVlistDraw(s16 *list, s32 shape, s32 transform) {
                 if (transform == 0) {
                     thCurrentModelCache->flags |= 0x400;
                 }
-                if (shape != 0 && D_002E71B4 != 0) {
+                if (shape != 0 && cnkMorphVertices != 0) {
                     for (i = 0; i < count; i++) {
                         s32 index;
                         s32 kind;
@@ -127,9 +127,9 @@ s32 thCnkVlistDraw(s16 *list, s32 shape, s32 transform) {
                         index = offset + i;
                         kind = njCnkShapeGetVertex(&pos, &normal, index);
                         if (kind == 3) {
-                            VecNormal *d = (VecNormal *)(index * sizeof(VecNormal) + D_002E71B4);
+                            VecNormal *d = (VecNormal *)(index * sizeof(VecNormal) + cnkMorphVertices);
 
-                            D_00BB8B04 = 2;
+                            cnkMorphParts = 2;
                             d->pos.x = pos.x;
                             d->pos.y = pos.y;
                             d->pos.z = pos.z;
@@ -137,16 +137,16 @@ s32 thCnkVlistDraw(s16 *list, s32 shape, s32 transform) {
                             d->normal.y = normal.y;
                             d->normal.z = normal.z;
                         } else if (kind == 1) {
-                            Vec *d = (Vec *)(index * sizeof(Vec) + D_002E71B4);
+                            Vec *d = (Vec *)(index * sizeof(Vec) + cnkMorphVertices);
 
-                            D_00BB8B04 = 0;
+                            cnkMorphParts = 0;
                             d->x = pos.x;
                             d->y = pos.y;
                             d->z = pos.z;
                         } else if (kind == 2) {
-                            Vec *d = (Vec *)(index * sizeof(Vec) + D_002E71B4);
+                            Vec *d = (Vec *)(index * sizeof(Vec) + cnkMorphVertices);
 
-                            D_00BB8B04 = 1;
+                            cnkMorphParts = 1;
                             d->x = normal.x;
                             d->y = normal.y;
                             d->z = normal.z;

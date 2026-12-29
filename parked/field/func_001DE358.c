@@ -1,4 +1,7 @@
-/* score 940. The test of the flag that enables the push is laid out differently. */
+/* score 815: one difference of layout. On the disc the test of flag 2 (while) is
+ * once, below its body, and reached by a jump; here the compiler copies it to
+ * the front and the jump goes. Not found: what makes jump.c leave it (a label or
+ * a call in the test would, but nothing of either is on the disc). */
 #include "common.h"
 
 typedef struct VuVec3 {
@@ -23,24 +26,19 @@ typedef struct Chr {
 } Chr;
 extern s32 mapPolyHitFlags;
 
-s32 func_001D3E08(void);
+s32 ChrTenantCountGet(void);
 Obj *ChrTenantGetChecked(s32);
 Chr *PartyMemberGet(s32);
 s32 MapCollPushCircle(f32 *, VuVec3 *, VuVec3 *, f32, f32);
 
 s32 MapCollSlideChrs(VuVec3 *v, VuVec3 *pos, f32 r) {
-    s32 n;
-    s32 i;
-    s32 hit;
-    i = 0;
-    hit = 0;
-    n = func_001D3E08();
+    s32 i = 0;
+    s32 hit = 0;
+    s32 n = ChrTenantCountGet();
+
     for (; i < n; i++) {
         Obj *o = ChrTenantGetChecked(i);
         Model *m;
-        f32 dx;
-        f32 dy;
-        f32 dz;
         if (o == 0) {
             continue;
         }
@@ -52,11 +50,17 @@ s32 MapCollSlideChrs(VuVec3 *v, VuVec3 *pos, f32 r) {
         }
         while (o->flags & 2) {
             m = o->model;
-            dy = m->pos[1] - pos->y;
-            dx = m->pos[0] - pos->x;
-            dz = m->pos[2] - pos->z;
-            if (!(200.0f < __builtin_fabsf(dy))) {
-                if (2.0f < __builtin_fabsf((dz * dz) + (dx * dx))) {
+            {
+                f32 dx, dy, dz;
+                dx = m->pos[0];
+                dx -= pos->x;
+                dy = m->pos[1];
+                dy -= pos->y;
+                dz = m->pos[2] - pos->z;
+                if (200.0f < __builtin_fabsf(dy)) {
+                    break;
+                }
+                if (2.0f < __builtin_fabsf(dx * dx + dz * dz)) {
                     hit = MapCollPushCircle(m->pos, v, pos, 40.0f, r);
                     if (hit) {
                         mapPolyHitFlags |= 4;
@@ -68,28 +72,25 @@ s32 MapCollSlideChrs(VuVec3 *v, VuVec3 *pos, f32 r) {
     }
     for (i = 0; i < 1; i++) {
         Model *m = PartyMemberGet(i)->model;
-        f32 dx;
-        f32 dy;
-        f32 dz;
-        dy = m->pos[1] - pos->y;
-        dx = m->pos[0] - pos->x;
-        dz = m->pos[2] - pos->z;
         do {
-        }
-        while (0);
-        do {
-        }
-        while (0);
-        if (200.0f < __builtin_fabsf(dy)) {
-            continue;
-        }
-        if (!(2.0f < __builtin_fabsf((dx * dx) + (dz * dz)))) {
-            break;
-        }
-        hit = MapCollPushCircle(m->pos, v, pos, 40.0f, r);
-        if (hit) {
-            mapPolyHitFlags |= 4;
-        }
+            f32 dx, dy, dz;
+            dx = m->pos[0];
+            dx -= pos->x;
+            dy = m->pos[1];
+            dy -= pos->y;
+            dz = m->pos[2] - pos->z;
+            if (200.0f < __builtin_fabsf(dy)) {
+                break;
+            }
+            if (!(2.0f < __builtin_fabsf(dx * dx + dz * dz))) {
+                goto done;
+            }
+            hit = MapCollPushCircle(m->pos, v, pos, 40.0f, r);
+            if (hit) {
+                mapPolyHitFlags |= 4;
+            }
+        } while (0);
     }
+    done:
     return hit;
 }

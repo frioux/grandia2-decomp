@@ -13,8 +13,8 @@ extern u8 D_01045F10[];
 extern u8 D_01046044[];
 extern s32 func_0103BEC0(s32);
 extern s32 func_0103C300(s32);
-extern s32 func_0103D788();
-extern s32 func_0103D9F8();
+extern s32 BtlMod103Move76Draw();
+extern s32 BtlMod103Move76MovieFrame();
 
 void BtlMod103Move76Proc(s32 a0) {
     s32 v4;
@@ -76,9 +76,9 @@ void BtlMod103Move76Proc(s32 a0) {
                 M(f32, a0, 0x44) = (((f32)((u32)(M(s32, M(s32, a0, 0x28), 0x4)))) - 1.0f);
                 M(f32, a0, 0x40) = M(f32, a0, 0x44);
                 M(s32, a0, 0x34) = 0;
-                M(s32, a0, 0x104) = func_0103D788;
+                M(s32, a0, 0x104) = BtlMod103Move76Draw;
                 BtlMoviePlay(D_01045F10, 4);
-                movSetSizeCallback(*(s32 *)(*(s32 *)btlMoviePlayerPtr), func_0103D9F8, *(s32 *)(*(s32 *)btlMoviePlayerPtr));
+                movSetSizeCallback(*(s32 *)(*(s32 *)btlMoviePlayerPtr), BtlMod103Move76MovieFrame, *(s32 *)(*(s32 *)btlMoviePlayerPtr));
                 M(s32, a0, 0x54)++;
             }
             break;
@@ -90,7 +90,7 @@ void BtlMod103Move76Proc(s32 a0) {
             }
             break;
         case 2:
-            if (KeyListFind(a0, 3, 0)) {
+            if (BtlMotionEventFind(a0, 3, 0)) {
                 ((s32 (*)(s32, s32))(M(s32, *(s32 *)(*(s32 *)(*(s32 *)btlMoviePlayerPtr)), 0x28)))(*(s32 *)(*(s32 *)btlMoviePlayerPtr), 0);
                 movSetBrightness(*(s32 *)(*(s32 *)btlMoviePlayerPtr), 255);
                 movSetDarkness(*(s32 *)(*(s32 *)btlMoviePlayerPtr), 0);

@@ -22,9 +22,19 @@ typedef struct {
     u8 pad22;
     s8 ai; /* the tactic when the whole party is set at once */
     s8 itemCount[SAVE_ITEM_COUNT];
-    u8 pad344[0x660 - 0x344];
+    u8 pad344[0xE0];
+    u8 vars[0x100];
+    u8 flags524[0x20];
+    u8 flags544[0x20];
+    u8 flags564[0x10];
+    u8 flags574[0xA0];
+    u8 flags614[0x20];
+    u8 flags634[8];
+    u8 flags63C[0x10];
+    u8 flags64C[0x10];
+    f32 unk65C;
     s32 screenX, screenY; /* the picture's offset */
-    u8 pad668;
+    u8 unk668;
     s8 radarGroup;
 } SaveStatus;
 

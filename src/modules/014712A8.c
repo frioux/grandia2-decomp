@@ -6,7 +6,7 @@
 extern u8 btlMoviePlayerPtr[];
 extern u8 btlCamMotionPtr[];
 
-void func_014712A8(s32 a0, s32 a1, s32 a2, s32 a3) {
+void FxMod147MovieFrame(s32 a0, s32 a1, s32 a2, s32 a3) {
     s32 v10;
     s32 v14;
     v10 = a0;

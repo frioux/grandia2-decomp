@@ -2,7 +2,7 @@
 
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
-void func_019F38B8(s32 a0) {
+void BtlMod19FUnitTick(s32 a0) {
     s32 v4;
     s32 v8;
     v8 = ((M(s32, a0, 0x11c)) + 0x980);

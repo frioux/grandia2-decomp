@@ -7,7 +7,7 @@ extern s32 func_016C0068(s32, s32);
 extern s32 func_016C07D0(s32, s32);
 extern s32 func_016C0868(s32, s32);
 extern s32 func_016C1258(s32, s32, s32);
-extern s32 func_016C1EF0();
+extern s32 FxMod16CDraw();
 extern s32 BtlMod16CCameraShot();
 extern s32 BtlMod16CCameraShot2();
 extern s32 BtlMod16CCameraShot3();
@@ -52,7 +52,7 @@ void FxMod16CUpdate(s32 a0) {
             BtlUnitsSetSpeed(v8, 2, 1.0f);
         }
         if (!((*(s32 *)v4 || (M(s32, a0, 0xc) < 65)) || (M(s32, a0, 0x8) != 2))) {
-            M(s32, a0, 0x24) = func_016C1EF0;
+            M(s32, a0, 0x24) = FxMod16CDraw;
             M(s32, v8, 0x50)++;
             M(s32, v8, 0x54) = 0;
             M(s32, v4, 0x4) = 0;

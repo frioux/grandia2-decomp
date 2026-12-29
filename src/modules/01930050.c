@@ -5,24 +5,24 @@
 
 typedef struct { u8 b[60]; } Block60;
 
-extern u8 D_0010837C[];
+extern u8 btlEnemyAltSetPtr[];
 extern u8 btlWorkBufferPtr[];
 extern u8 btlUnitCallbacksPtr[];
-extern s32 func_01930908();
-extern s32 func_01930AD8();
-extern s32 func_01930B98();
-extern s32 func_01933680();
-extern s32 func_019337B8();
+extern s32 BtlMod193MotionPre();
+extern s32 BtlMod193MotionPost();
+extern s32 BtlMod193DrawPre();
+extern s32 BtlMod193UnitTick();
+extern s32 BtlMod193DrawPost();
 
 void func_01930050(s32 a0) {
     s32 v4;
     s32 v8;
     s32 vC;
-    M(s32, a0, 0xf0) = func_01930908;
-    M(s32, a0, 0xf4) = func_01930AD8;
-    M(s32, a0, 0xf8) = func_01930B98;
-    *(s32 *)((u8 *)&((struct { u8 b[4]; } *)(*(s32 *)btlUnitCallbacksPtr))[*(s32 *)a0]) = func_01933680;
-    M(s32, a0, 0xfc) = func_019337B8;
+    M(s32, a0, 0xf0) = BtlMod193MotionPre;
+    M(s32, a0, 0xf4) = BtlMod193MotionPost;
+    M(s32, a0, 0xf8) = BtlMod193DrawPre;
+    *(s32 *)((u8 *)&((struct { u8 b[4]; } *)(*(s32 *)btlUnitCallbacksPtr))[*(s32 *)a0]) = BtlMod193UnitTick;
+    M(s32, a0, 0xfc) = BtlMod193DrawPost;
     M(s32, a0, 0x8) = ((M(s32, a0, 0x8)) | 32);
     M(s32, a0, 0x11c) = BattleAlloc(0xae4);
     v4 = M(s32, a0, 0x11c);
@@ -37,7 +37,7 @@ void func_01930050(s32 a0) {
     if (!ArchiveRead(6, 66, *(s32 *)(*(s32 *)btlWorkBufferPtr))) return;
     vC = 0;
     while (vC < 6) {
-        v8 = PackEntry(*(s32 *)(*(s32 *)btlWorkBufferPtr), (vC + (*(s32 *)(*(s32 *)D_0010837C) ? 10 : 0)));
+        v8 = PackEntry(*(s32 *)(*(s32 *)btlWorkBufferPtr), (vC + (*(s32 *)(*(s32 *)btlEnemyAltSetPtr) ? 10 : 0)));
         M(Block60, (({ register s32 b = v4; b; }) + ({ (vC) * 0x12c; })), 32) = *(Block60 *)v8;
         M(Block60, (({ register s32 b = v4; b; }) + ({ (vC) * 0x12c; })), 92) = ((Block60 *)v8)[1];
         M(Block60, (({ register s32 b = v4; b; }) + ({ (vC) * 0x12c; })), 152) = ((Block60 *)v8)[2];
@@ -47,7 +47,7 @@ void func_01930050(s32 a0) {
     }
     vC = 0;
     while (vC < 3) {
-        v8 = PackEntry(*(s32 *)(*(s32 *)btlWorkBufferPtr), (!(*(s32 *)(*(s32 *)D_0010837C)) ? (vC + 6) : (vC + 16)));
+        v8 = PackEntry(*(s32 *)(*(s32 *)btlWorkBufferPtr), (!(*(s32 *)(*(s32 *)btlEnemyAltSetPtr)) ? (vC + 6) : (vC + 16)));
         M(Block60, (({ register s32 b = v4; b; }) + ({ (vC) * 0x12c; })), 0x728) = *(Block60 *)v8;
         M(Block60, (({ register s32 b = v4; b; }) + ({ (vC) * 0x12c; })), 0x764) = ((Block60 *)v8)[1];
         M(Block60, (({ register s32 b = v4; b; }) + ({ (vC) * 0x12c; })), 0x7a0) = ((Block60 *)v8)[2];

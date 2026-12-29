@@ -1,16 +1,11 @@
 #include "common.h"
+#include "ninja.h"
 #pragma nosched
 
-typedef struct Node11BD10 {
-    u8 pad0[0x2C];
-    struct Node11BD10 *child;
-    struct Node11BD10 *next;
-} Node11BD10;
+extern void UnitHiddenNodeSet(s32, NJS_OBJECT *);
 
-extern void UnitHiddenNodeSet(s32, Node11BD10 *);
-
-void ModelTreeApplyAll(s32 arg0, Node11BD10 *node) {
-    Node11BD10 *other;
+void ModelTreeApplyAll(s32 arg0, NJS_OBJECT *node) {
+    NJS_OBJECT *other;
 
     do {
         UnitHiddenNodeSet(arg0, node);
@@ -18,7 +13,7 @@ void ModelTreeApplyAll(s32 arg0, Node11BD10 *node) {
         if (other != 0) {
             ModelTreeApplyAll(arg0, other);
         }
-        other = node->next;
+        other = node->sibling;
         node = other;
     } while (other != 0);
 }

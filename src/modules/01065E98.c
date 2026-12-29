@@ -113,7 +113,7 @@ void BtlMod106Move87Proc(s32 a0) {
             }
             M(s32, a0, 0x54)++;
         case 1:
-            if (KeyListFind(a0, 1, 0)) {
+            if (BtlMotionEventFind(a0, 1, 0)) {
                 M(s32, v4, 0xc)++;
                 UnitHitReaction(vC, (((M(s32, a0, 0xa8)) + 0x8000) & 0xffff), 2e+01f, 3);
                 if (M(s32, v4, 0xc) >= 4) {
@@ -154,7 +154,7 @@ void BtlMod106Move87Proc(s32 a0) {
             M(s32, a0, 0x54)++;
         case 2:
             M(s32, a0, 0xa8) = ((s32)((((double)atan2f((M(f32, vC, 0x80) - M(f32, a0, 0x80)), (M(f32, vC, 0x88) - M(f32, a0, 0x88)))) * 65536.0) / 6.283184));
-            if (KeyListFind(a0, 1, 0)) {
+            if (BtlMotionEventFind(a0, 1, 0)) {
                 M(s32, v4, 0xc)++;
                 if (M(s32, v4, 0xc) == 10) {
                     CameraStart(0, 64, a0, BtlMod106CameraShot9);
@@ -168,7 +168,7 @@ void BtlMod106Move87Proc(s32 a0) {
             }
             break;
         case 3:
-            if (KeyListFind(a0, 3, 0)) {
+            if (BtlMotionEventFind(a0, 3, 0)) {
                 EnvStageSetFlags(1);
                 EnvSkySetColor(1.0f, 1.0f, 1.0f);
                 v10 = 0;

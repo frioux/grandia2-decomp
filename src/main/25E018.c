@@ -1,9 +1,9 @@
 #include "common.h"
 
-extern f32 D_002E7128[3];
+extern f32 SpecOffset[3];
 
 void SpecSetOffset(f32 x, f32 y, f32 z) {
-    D_002E7128[0] = z;
-    D_002E7128[1] = y;
-    D_002E7128[2] = x;
+    SpecOffset[0] = z;
+    SpecOffset[1] = y;
+    SpecOffset[2] = x;
 }

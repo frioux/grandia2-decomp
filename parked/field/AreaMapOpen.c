@@ -80,7 +80,7 @@ extern s32 ScriptVarRead(s32 arg0, s32 var);
 extern s32 MsgTextCopy(u16 id, u8 *out, s32 boxed);
 extern void TextRenderSjisString();
 extern s32 MenuLoadTexture(TexList *list);
-extern s32 func_001A3E50(s32 flag);
+extern s32 MenuScreenFade(s32 flag);
 
 s32 AreaMapOpen(void) {
     u8 before[0x40];
@@ -225,7 +225,7 @@ s32 AreaMapOpen(void) {
     }
     if (D_00238625 == 7) {
         D_00238625 = 0;
-        func_001A3E50(0);
+        MenuScreenFade(0);
         return 1;
     }
     return 0;

@@ -3,8 +3,8 @@
 
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
-extern u8 D_017132A8[];
-extern u8 D_017132C8[];
+extern u8 gFxMod171Sprite[];
+extern u8 gFxMod171Sprite2[];
 
 void func_01711B28(s32 a0) {
     s32 v4;
@@ -33,7 +33,7 @@ void func_01711B28(s32 a0) {
                     v20[0] = v20[1] = 1.0f;
                     *(s32 *)&v20[2] = 0;
                     *(s32 *)&v20[3] = 0;
-                    BtlSpriteDraw3d(((u8 *)v20), D_017132A8, M(f32, vC, 0x10), M(f32, vC, 0x14), M(f32, vC, 0x18), 0.0f);
+                    BtlSpriteDraw3d(((u8 *)v20), gFxMod171Sprite, M(f32, vC, 0x10), M(f32, vC, 0x14), M(f32, vC, 0x18), 0.0f);
                 } else {
                     v10.w = 0xffffffff;
                     v10.sb[3] = ((s32)(M(f32, vC, 0xc) * 96.0f));
@@ -41,7 +41,7 @@ void func_01711B28(s32 a0) {
                     v20[0] = v20[1] = M(f32, vC, 0x8);
                     *(s32 *)&v20[2] = M(s32, vC, 0x20);
                     *(s32 *)&v20[3] = 4;
-                    BtlSpriteDraw3d(((u8 *)v20), D_017132C8, M(f32, vC, 0x10), M(f32, vC, 0x14), M(f32, vC, 0x18), 0.29411763f);
+                    BtlSpriteDraw3d(((u8 *)v20), gFxMod171Sprite2, M(f32, vC, 0x10), M(f32, vC, 0x14), M(f32, vC, 0x18), 0.29411763f);
                 }
                 v8 = (v8 + 1);
                 vC = (vC + 40);

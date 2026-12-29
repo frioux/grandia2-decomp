@@ -7,7 +7,7 @@ typedef struct { s32 w[3]; } Block12;
 
 extern u8 btlUnitsPtr[];
 
-void func_0187C600(s32 a0) {
+void BtlMod187Unit7Attack0Reaction4(s32 a0) {
     s32 v4;
     switch (M(s32, a0, 0x50)) {
     case 0:
@@ -25,7 +25,7 @@ void func_0187C600(s32 a0) {
             M(f32, ((*(s32 *)btlUnitsPtr) + 0x950), 0x38) = (M(f32, ((*(s32 *)btlUnitsPtr) + 0x950), 0x38) + 0.5f);
             M(Block12, a0, 128) = *(Block12 *)(UnitPartPosition(4, 55));
             M(f32, ((*(s32 *)btlUnitsPtr) + 0x950), 0x38) = (M(f32, ((*(s32 *)btlUnitsPtr) + 0x950), 0x38) - 0.5f);
-            if (KeyListFind(a0, 2, 0)) {
+            if (BtlMotionEventFind(a0, 2, 0)) {
                 M(s32, a0, 0x3c) = 0;
             }
         }

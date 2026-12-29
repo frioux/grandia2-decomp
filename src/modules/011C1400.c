@@ -5,7 +5,7 @@
 
 extern s32 func_011C14F8(s32, s32);
 
-void func_011C1400(s32 a0) {
+void BtlMod11CDraw(s32 a0) {
     s32 v4;
     s32 pad8;
     s32 padC;

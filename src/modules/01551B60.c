@@ -5,7 +5,6 @@
 
 typedef struct { s32 w[3]; } Block12;
 
-extern u8 D_001006DC[];
 extern u8 btlCameraShotPtr[];
 
 void func_01551B60(s32 a0, s32 a1, f32 a2, f32 a3) {
@@ -47,13 +46,13 @@ void func_01551B60(s32 a0, s32 a1, f32 a2, f32 a3) {
     njProjectScreen(0, (((u8 *)v30) + 12), (((u8 *)v70) + 12));
     njProjectScreen(0, (((u8 *)v30) + 24), (((u8 *)v70) + 24));
     v70[2] = v84 = v90 = 0.0f;
-    (*(s32 (**)(s32, s32))D_001006DC)(((u8 *)v70), ((u8 *)v20));
+    njGetPlaneNormal(((u8 *)v70), ((u8 *)v20));
     if (0.0f <= v20[2]) {
         v10 = 0;
     } else {
         v10 = 1.0f;
     }
-    (*(s32 (**)(s32, s32))D_001006DC)(((u8 *)v30), ((u8 *)v20));
+    njGetPlaneNormal(((u8 *)v30), ((u8 *)v20));
     njUnitVector(((u8 *)v20));
     njPushMatrixEx();
     njUnitMatrix(0);

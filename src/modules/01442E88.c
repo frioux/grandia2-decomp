@@ -13,7 +13,7 @@ extern s32 func_01440C58(s32, s32);
 extern s32 func_01441090(s32, s32);
 extern s32 func_01441330(s32);
 
-void func_01442E88(s32 a0) {
+void FxMod144Draw(s32 a0) {
     s32 v4;
     s32 pad8;
     s32 padC;

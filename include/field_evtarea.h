@@ -60,6 +60,6 @@ s32 EvtAreaHitTest(f32 *pos, EvtArea *area, f32 radius);
 s32 EvtAreaHitBox(f32 *pos, f32 radius, EvtArea *area);
 s32 EvtAreaHitCapsule(f32 *pos, f32 radius, EvtArea *area);
 s32 EvtAreaHitCylinder(f32 *pos, f32 radius, EvtArea *area);
-void EvtAreaDebugDraw(EvtArea *area);
+s32 EvtAreaDebugDraw(EvtArea *area);
 
 #endif

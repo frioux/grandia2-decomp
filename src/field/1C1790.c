@@ -27,8 +27,8 @@ extern Shop gShopCursor;
 extern s32 gMenuItemListCounts[];
 extern s32 *gMenuItemLists;
 extern s32 gShopListTop;
-extern s32 D_00238970;
-extern s32 D_00238974;
+extern s32 gShopBoughtText;
+extern s32 gShopCannotUseText;
 extern s32 gMenuMemberCount;
 extern s32 gMenuMembers[];
 extern u8 gMenuTextTexList[];
@@ -37,7 +37,7 @@ extern Member *gMembers;
 extern Pad *gFieldPad;
 extern u8 gFieldShopOpen;
 extern void TextDrawSjisProportional(s32 text, void *window, s32 line, s32 flags);
-extern void func_001A3E50(s32 flag);
+extern void MenuScreenFade(s32 flag);
 extern void MenuDrawItemName(s32 item, s32 page);
 extern void MenuDrawItemDescription(s32 item, s32 page);
 extern void MenuTutorialFilterInput(void);
@@ -97,7 +97,7 @@ void ShopInput(void) {
                 case 2:
                     MsgPlaySound(2);
                     gFieldShopOpen = 3;
-                    func_001A3E50(1);
+                    MenuScreenFade(1);
                     ShopCardsPreset(0x11);
                     ShopWindowsPreset(0x11);
                     break;
@@ -109,7 +109,7 @@ void ShopInput(void) {
             if (gFieldPad->press & 2) {
             MsgPlaySound(3);
             gFieldShopOpen = 3;
-            func_001A3E50(1);
+            MenuScreenFade(1);
             ShopCardsPreset(0x11);
             ShopWindowsPreset(0x11);
         } else {
@@ -292,7 +292,7 @@ void ShopInput(void) {
                 }
             }
             if (asked != 0) {
-                TextDrawSjisProportional(D_00238970, gMenuTextTexList, 0xA, 0x100);
+                TextDrawSjisProportional(gShopBoughtText, gMenuTextTexList, 0xA, 0x100);
             }
         } else
             if (gFieldPad->press & 2) {
@@ -326,12 +326,12 @@ void ShopInput(void) {
                     MsgPlaySound(0xB);
                     ShopDrawItemNames(gShopListTop, group);
                     MemberEquip(member, -1, *((s16 *) (&gMenuItemLists[(group << 8) + item])), 1);
-                    TextDrawSjisProportional(D_00238970, gMenuTextTexList, 0xA, 0x100);
+                    TextDrawSjisProportional(gShopBoughtText, gMenuTextTexList, 0xA, 0x100);
                 } else {
                     MsgPlaySound(4);
                 }
             } else {
-                TextDrawSjisProportional(D_00238974, gMenuTextTexList, 0xA, 0x100);
+                TextDrawSjisProportional(gShopCannotUseText, gMenuTextTexList, 0xA, 0x100);
                 asked = 2;
                 MsgPlaySound(4);
             }
@@ -506,7 +506,7 @@ sellItem = gMenuItemListCounts[sellGroup] - 6;
                 r = ShopSell(gMenuItemLists[(sellGroup << 8) + sellItem], 0, 1);
             }
             if (r != (-1)) {
-                TextDrawSjisProportional(D_00238970, gMenuTextTexList, 0xA, 0x100);
+                TextDrawSjisProportional(gShopBoughtText, gMenuTextTexList, 0xA, 0x100);
                 asked = 1;
                 ShopBuildSellLists();
                 MsgPlaySound(0xB);

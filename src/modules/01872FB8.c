@@ -64,7 +64,7 @@ void func_01872FB8(s32 a0) {
             M(s32, a0, 0x34) = 0;
             M(s32, a0, 0x54)++;
         case 1:
-            if (KeyListFind(a0, 3, 0)) {
+            if (BtlMotionEventFind(a0, 3, 0)) {
                 EffectAdvanceStep();
                 M(s32, a0, 0x54)++;
             }

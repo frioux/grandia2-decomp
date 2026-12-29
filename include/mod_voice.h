@@ -63,7 +63,7 @@ typedef struct {
 } PackEntry;
 
 extern u32 sdStzIndex[];  /* STZ.IDX in memory */
-extern s32 D_004018EC;    /* first sector of GR2.STZ */
+extern s32 sdStzSector;    /* first sector of GR2.STZ */
 extern s32 fsFind(char *path, u32 *info);                              /* fsFind */
 extern s32 fsReadPart(char *path, void *to, s32 first, s32 sectors);      /* fsReadPart */
 extern s32 sdFindStream(s32 channel);                                        /* sdFindStream */
@@ -249,14 +249,14 @@ static void start(u32 clip) {
      * less that) from the start of GR2.STZ */
     sdStzIndex[STREAM_SLOT] = (u32)STREAM_KEY << 20;
     sdStzIndex[STREAM_SLOT + 1] = clip >> 20;
-    saved = D_004018EC;
-    D_004018EC = packSector + (clip & 0xFFFFF);
+    saved = sdStzSector;
+    sdStzSector = packSector + (clip & 0xFFFFF);
     request.handle = VOICE_HANDLE;
     request.sound = soundNumber;
     request.volume = 0;
     request.pan = 0;
     result = sdPrepare(&request);
-    D_004018EC = saved;
+    sdStzSector = saved;
     if (result != 0) {
         voiceStatus.error = result;
         return;

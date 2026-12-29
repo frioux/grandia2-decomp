@@ -9,8 +9,8 @@ extern s32 func_01660058(s32, s32);
 extern s32 func_01660BB0(s32, s32);
 extern s32 func_01661690(s32, s32);
 extern s32 func_016625F8(s32);
-extern s32 func_016626C8();
-extern s32 func_01662F68();
+extern s32 FxMod166Draw();
+extern s32 BtlMod166CameraShot();
 
 void FxMod166Update(s32 a0) {
     s32 v4;
@@ -31,7 +31,7 @@ void FxMod166Update(s32 a0) {
             M(s32, v4, 0x10d0) = SePlayHeld(0x65e, 0);
         }
         if (M(s32, a0, 0xc) == 64) {
-            CameraStart(0, 80, (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)btlUnitsPtr))[M(s32, v8, 0x58)]), func_01662F68);
+            CameraStart(0, 80, (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)btlUnitsPtr))[M(s32, v8, 0x58)]), BtlMod166CameraShot);
             M(s32, v8, 0x50)++;
             M(s32, v8, 0x54) = 0;
         }
@@ -42,7 +42,7 @@ void FxMod166Update(s32 a0) {
         }
         break;
     case 3:
-        M(s32, a0, 0x24) = func_016626C8;
+        M(s32, a0, 0x24) = FxMod166Draw;
         M(s32, v8, 0x50)++;
         M(s32, v8, 0x54) = 0;
         M(s32, a0, 0xc) = 0;

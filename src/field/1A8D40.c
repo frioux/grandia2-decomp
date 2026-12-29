@@ -161,10 +161,10 @@ void MenuOptionsPageInput(void) {
             syCfgInit(gFieldWorkBuffer);
             if (gMenuOptionValues[OPTION_SOUND] == 0) {
                 syCfgSetSoundMode(0);
-                func_0025F630(0x4F525453);
+                sdSetOutputMode(0x4F525453);
             } else {
                 syCfgSetSoundMode(1);
-                func_0025F630(0x4F4E4F4D);
+                sdSetOutputMode(0x4F4E4F4D);
             }
             syCfgExit();
         }

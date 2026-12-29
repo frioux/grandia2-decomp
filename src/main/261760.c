@@ -131,8 +131,8 @@ extern u8 njTexClamp;
 extern u8 njTexFlip;
 extern ModelCache *thCurrentModelCache;
 extern HeapNode sysHeapNodes[];
-extern u32 D_002E71B4;
-extern s32 D_00BB8B04;
+extern u32 cnkMorphVertices;
+extern s32 cnkMorphParts;
 extern char D_003FD670[];
 extern char D_003FD688[];
 extern char D_003FD6B0[];
@@ -143,7 +143,7 @@ extern void scePrintf(const char *, ...);
 #define WRAP 5.12f
 #define OUTSIDE(u, v) ((u) >= WRAP || (v) >= WRAP || (u) <= -WRAP || (v) <= -WRAP)
 
-#define AT(T) ((f32 *)(index * sizeof(T) + D_002E71B4))
+#define AT(T) ((f32 *)(index * sizeof(T) + cnkMorphVertices))
 
 /* Copy the strips of a polygon list to a heap block, each corner with all it needs. */
 void thStripGenerate(Node *node, u32 header, f32 scale, s16 *list, s32 clip) {
@@ -406,8 +406,8 @@ void thStripGenerate(Node *node, u32 header, f32 scale, s16 *list, s32 clip) {
                     u = *p++ * scale;
                     v = *p++ * scale;
                 }
-                if (clip && D_002E71B4) {
-                    if (D_00BB8B04 != 0) {
+                if (clip && cnkMorphVertices) {
+                    if (cnkMorphParts != 0) {
                         *w++ = AT(CornerN)[0];
                         *w++ = AT(CornerN)[1];
                         *w++ = AT(CornerN)[2];

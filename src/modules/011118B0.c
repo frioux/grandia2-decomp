@@ -8,7 +8,7 @@ extern u8 btlActingUnitPtr[];
 extern u8 btlPhasePtr[];
 extern s32 FxMod111Spawn(s32);
 
-void func_011118B0(s32 a0) {
+void BtlMod111After(s32 a0) {
     register f32 x, y, z;
     s32 v4;
     f32 v8;

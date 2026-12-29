@@ -5,7 +5,7 @@
 
 extern u8 D_011B6E90[];
 
-void func_011B2930(s32 a0) {
+void BtlMod11BMove1Draw(s32 a0) {
     s32 v4;
     s32 pad8;
     s32 padC;

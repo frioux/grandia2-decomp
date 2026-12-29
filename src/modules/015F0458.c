@@ -11,8 +11,8 @@ extern u8 btlCamMotionPtr[];
 extern u8 D_015F31F8[];
 extern s32 func_015F0070(s32, s32);
 extern s32 func_015F0398(s32);
-extern s32 func_015F12E8();
-extern s32 func_015F1318();
+extern s32 FxMod15FDraw();
+extern s32 FxMod15FMovieFrame();
 
 void FxMod15FUpdate(s32 a0) {
     s32 v4;
@@ -52,7 +52,7 @@ void FxMod15FUpdate(s32 a0) {
         IpGaugeSetShown(0);
         M(s32, a0, 0xc) = 0;
         M(s32, a0, 0x8)++;
-        M(s32, a0, 0x24) = func_015F12E8;
+        M(s32, a0, 0x24) = FxMod15FDraw;
     case 1:
         func_015F0070(a0, v4);
         if (M(s32, a0, 0xc) < 33) {
@@ -76,7 +76,7 @@ void FxMod15FUpdate(s32 a0) {
             BtlMovieInit();
         } else if (M(s32, a0, 0xc) == 80) {
             BtlMoviePlay(D_015F31F8, 2);
-            movSetSizeCallback(*(s32 *)(*(s32 *)btlMoviePlayerPtr), func_015F1318, a0);
+            movSetSizeCallback(*(s32 *)(*(s32 *)btlMoviePlayerPtr), FxMod15FMovieFrame, a0);
             M(s32, a0, 0x8)++;
         }
         break;

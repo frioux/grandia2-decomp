@@ -1,0 +1,646 @@
+/* The second list of occasions (Occs): update, waking, conditions and the event flags by type. */
+#include "common.h"
+#include "field_msg.h"
+#include "field_vec.h"
+#include "slots.h"
+#include "field_evtarea.h"
+#include "field_occs.h"
+#include "field_heap.h"
+
+typedef struct {
+    u8 unk0[0x8];
+    f32 pos[3];
+} ModelPos;
+
+typedef struct {
+    u8 unk0[0x14];
+    s32 vel[3];
+    s32 heading;
+    ModelPos *model;
+} Chr;
+
+/* A condition of kind 1 is its first term alone, 2 both, 3 either, 4 one of
+ * the two; 5 and up compare the current chapter byte; 0 always holds. */
+typedef struct {
+    u16 pad;
+    s16 group;
+    s16 number;
+    u16 expected;
+} FlagAt;
+
+extern s32 gOccsBufferBase;
+extern s32 gOccsBufferTop;
+extern s32 gOccsBufferEnd;
+s32 OccIsActive(s32);
+Chr *PartyMemberGet(s32);
+f32 FldCalcYaw(f32 *, f32 *);
+void NoteLogAdd(s32, s32);
+s32 EvtAreaGetResult(s16);
+extern u8 *gSaveTimeOfDayPtr;
+extern u8 *gScriptVars;
+
+s32 EvtFlagGetByType(s16 type, s16 index);
+
+s32 OccsTypeSize(s16 *type) {
+    s16 t = *type;
+
+    if (t == 0x29) {
+        return 0x18;
+    }
+    if (t == 0x2A) {
+        return 0x1C;
+    }
+    return 0x18;
+}
+
+void VecAddDirOccs(f32 *r, f32 *a, f32 *b) {
+    *r++ = *a++ + *b++;
+    *r++ = a[0] + b[0];
+    r[0] = a[1] + b[1];
+    r[1] = 0;
+}
+
+void VecSubDirOccs(f32 *r, f32 *a, f32 *b) {
+    *r++ = *a++ - *b++;
+    *r++ = a[0] - b[0];
+    r[0] = a[1] - b[1];
+    r[1] = 0;
+}
+
+void VecScaleDirOccs(f32 *v, f32 s) {
+    *v++ *= s;
+    *v++ *= s;
+    *v *= s;
+}
+
+void VecCopyDirOccs(f32 *r, f32 *a) {
+    *r++ = *a++;
+    *r++ = a[0];
+    r[0] = a[1];
+    r[1] = 0;
+}
+
+/* Turns the vector a quarter turn in the ground plane. */
+void VecRotateQuarterDirOccs(f32 *v) {
+    f32 x = -v[2];
+
+    v[2] = v[0];
+    v[0] = x;
+}
+
+void VecNormalizeDirOccs(f32 *v) {
+    f32 scale = InvSqrt(VuVecDot(v, v));
+
+    v[0] *= scale;
+    v[1] *= scale;
+    v[2] *= scale;
+}
+
+/* 1 / sqrt */
+void VecAddPointOccs(f32 *r, f32 *a, f32 *b) {
+    *r++ = *a++ + *b++;
+    *r++ = a[0] + b[0];
+    r[0] = a[1] + b[1];
+    r[1] = 1.0f;
+}
+
+/* 1 / sqrt */
+void VecSubPointOccs(f32 *r, f32 *a, f32 *b) {
+    *r++ = *a++ - *b++;
+    *r++ = a[0] - b[0];
+    r[0] = a[1] - b[1];
+    r[1] = 1.0f;
+}
+
+/* 1 / sqrt */
+void VecSwapXWOccs(f32 *v) {
+    f32 x = v[0];
+
+    v[0] = -v[3];
+    v[3] = (s32)x;
+}
+
+void VecScaleOccs(f32 *v, f32 s) {
+    *v++ *= s;
+    *v++ *= s;
+    *v *= s;
+}
+
+/* 1 / sqrt */
+void VecMidOccs(f32 *r, f32 *a, f32 *b) {
+    *r++ = (*a++ + *b++) * 0.5f;
+    r[0] = (a[0] + b[0]) * 0.5f;
+    r[1] = (a[1] + b[1]) * 0.5f;
+}
+
+/* 1 / sqrt */
+void VecAddOccs(f32 *r, f32 *a, f32 *b) {
+    *r++ = *a++ + *b++;
+    r[0] = a[0] + b[0];
+    r[1] = a[1] + b[1];
+}
+
+/* 1 / sqrt */
+void VecSubOccs(f32 *r, f32 *a, f32 *b) {
+    *r++ = *a++ - *b++;
+    r[0] = a[0] - b[0];
+    r[1] = a[1] - b[1];
+}
+
+/* 1 / sqrt */
+void VecMulOccs(f32 *r, f32 *a, f32 *b) {
+    *r++ = *a++ * *b++;
+    r[0] = a[0] * b[0];
+    r[1] = a[1] * b[1];
+}
+
+void VecScale3Occs(f32 *v, f32 s) {
+    *v++ *= s;
+    *v++ *= s;
+    *v *= s;
+}
+
+/* 1 / sqrt */
+void VecCopyOccs(f32 *r, f32 *a) {
+    *r++ = *a++;
+    r[0] = a[0];
+    r[1] = a[1];
+}
+
+/* Turns the vector a quarter turn in the ground plane. */
+void VecRotateQuarterOccs(f32 *v) {
+    f32 x = -v[2];
+
+    v[2] = v[0];
+    v[0] = x;
+}
+
+void VecNormalizeOccs(f32 *v) {
+    f32 scale = InvSqrt(VuVecDot(v, v));
+
+    v[0] *= scale;
+    v[1] *= scale;
+    v[2] *= scale;
+}
+
+/* 1 / sqrt */
+void VecCrossOccs(f32 *r, f32 *a, f32 *b) {
+    r += 2;
+    *r-- = a[0] * b[1] - a[1] * b[0];
+    *r-- = a[2] * b[0] - a[0] * b[2];
+    *r = a[1] * b[2] - a[2] * b[1];
+}
+
+f32 VecDotOccs(f32 *a, f32 *b) {
+    return a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+}
+
+/* Snaps a direction to whichever of the four axis directions in the ground
+ * plane it is nearest; y is kept. */
+void VecSnapToAxisOccs(f32 *in, f32 *out) {
+    f32 x = *in++;
+    f32 y = in[0];
+    f32 z = in[1];
+    f32 lengthSq = x * x + z * z;
+    f32 scale = InvSqrt(lengthSq);
+    f32 angle;
+
+    z *= scale;
+    x *= scale;
+    sqrtf(lengthSq);
+    angle = acosf(-z);
+    if (angle < 0.7853981f) {
+        *out++ = 0;
+        out[0] = y;
+        out[1] = -1.0f;
+    } else if (angle < 2.3561946f) {
+        if (x < 0) {
+            *out++ = -1.0f;
+        } else {
+            *out++ = 1.0f;
+        }
+        out[0] = y;
+        out[1] = 0;
+    } else {
+        *out++ = 0;
+        out[0] = y;
+        out[1] = 1.0f;
+    }
+}
+
+/* Moves the area there and keeps the step it took. */
+void EvtAreaSetPosOccs(EvtArea *area, f32 *pos) {
+    f32 x = pos[0];
+    f32 y = pos[1];
+    f32 z = pos[2];
+
+    f32 dx = x - area->pos[0];
+    f32 dy = y - area->pos[1];
+    f32 dz = z - area->pos[2];
+
+    area->pos[0] = x;
+    area->pos[1] = y;
+    area->pos[2] = z;
+    area->move[0] = dx;
+    area->move[1] = dy;
+    area->move[2] = dz;
+}
+
+void EvtAreaGetPosOccs(EvtArea *area, f32 *pos) {
+    pos[0] = area->pos[0];
+    pos[1] = area->pos[1];
+    pos[2] = area->pos[2];
+}
+
+void EvtAreaMoveOccs(EvtArea *area, f32 *move) {
+    f32 x = move[0];
+    f32 y = move[1];
+    f32 z = move[2];
+
+    area->move[0] = x;
+    area->move[1] = y;
+    area->pos[0] += x;
+    area->pos[1] += y;
+    area->move[2] = z;
+    area->pos[2] += z;
+}
+
+void EvtAreaClearMoveOccs(EvtArea *area) {
+    area->move[0] = 0.0f;
+    area->move[1] = 0.0f;
+    area->move[2] = 0.0f;
+}
+
+s32 OccsInit(s32 arg0) {
+    gOccsBufferBase = arg0;
+    occsTable = arg0;
+    gOccsBufferTop = arg0;
+    gOccsBufferEnd = arg0 + 0x9800;
+    return arg0 + 0x9800;
+}
+
+void OccsAlloc(s32 count) {
+    occsTable->count = count;
+    if (count != 0) {
+        OccsEntry *items = FldMemAlloc(count * sizeof(OccsEntry));
+
+        if (items != NULL) {
+            occsTable->items = items;
+            return;
+        }
+        occsTable->count = 0;
+        occsTable->items = NULL;
+    }
+}
+
+/* the entry at an index, and the one with an id */
+OccsEntry *OccsGet(s32 index) {
+    return &occsTable->items[index];
+}
+
+OccsEntry *OccsFindById(s32 id) {
+    s32 i;
+
+    for (i = 0; i < occsTable->count; i++) {
+        if (occsTable->items[i].id == id) {
+            return &occsTable->items[i];
+        }
+    }
+    return NULL;
+}
+
+void OccsSetCount(s32 count) {
+    occsTable->count = count;
+}
+
+s32 OccsGetCount(void) {
+    return occsTable->count;
+}
+
+void OccsUpdate(void) {
+    s32 i;
+    s32 j;
+    s32 idx;
+    s32 a;
+    s32 found;
+    OccsEntry *it;
+    Chr *e;
+    EvtArea *o;
+
+    for (i = 0; i < occsTable->count; i++) {
+        it = &occsTable->items[i];
+        if (it->flags & 0x10) {
+            switch (it->state) {
+            case 0:
+                break;
+            case 1:
+                if (OccCondCheck(&it->cond) == 0) {
+                    it->state = 0;
+                    it->flags &= ~0x10;
+                    break;
+                }
+                it->state = 2;
+                it->flags &= ~0x20;
+            case 2:
+                for (idx = it->idx; idx < 32;) {
+                    if (it->cmds[idx].op == 1) {
+                        if (it->cmds[idx].arg < (s16)++it->timer) {
+                            idx++;
+                            it->timer = 0;
+                        }
+                        break;
+                    } else if (it->cmds[idx].op == 2) {
+                        if (OccIsActive(it->cmds[idx].arg) != 0) {
+                            break;
+                        }
+                        idx++;
+                    } else if (it->cmds[idx].op == 3) {
+                        a = it->cmds[idx].arg;
+                        if (it->cmds[a].op != 0x101) {
+                            idx++;
+                        } else {
+                            if (OccIsActive(it->cmds[a].arg) != 0) {
+                                break;
+                            }
+                            idx++;
+                        }
+                    } else if (it->cmds[idx].op == 4) {
+                        e = PartyMemberGet(0);
+                        o = EvtAreaGet(it->areaId);
+                        if (e != 0 && o != 0) {
+                            e->heading = (double)FldCalcYaw(o->pos, e->model->pos) * 65536.0 / 360.0;
+                            e->vel[0] = 0;
+                            e->vel[1] = 0;
+                            e->vel[2] = 0;
+                        }
+                        idx++;
+                    } else if (it->cmds[idx].op == 0x101) {
+                        OccWake(it->cmds[idx++].arg);
+                    } else if (it->cmds[idx].op == 0x102) {
+                        OccsWake(it->cmds[idx++].arg);
+                    } else if (it->cmds[idx].op == 0) {
+                        idx++;
+                    } else {
+                        idx++;
+                        NoteLogAdd(0x50001, 0);
+                    }
+                }
+                if (idx >= 32) {
+                    if ((it->flags & 1) && !(it->flags & 0x20)) {
+                        it->idx = 0;
+                        it->timer = 0;
+                    } else {
+                        it->timer = 0;
+                        it->state = 0;
+                        it->idx = 0;
+                        it->flags &= ~0x10;
+                    }
+                } else {
+                    it->idx = idx;
+                }
+                break;
+            default:
+                NoteLogAdd(0x50000, 0);
+                break;
+            }
+        } else {
+            if ((it->flags & 0x82) == 2 && OccCondCheck(&it->cond) == 1) {
+                it->flags |= 0x80;
+                OccsWake(i);
+            }
+            a = EvtAreaGetResult(it->areaId);
+            found = 0;
+            if (a & 1) {
+                if (it->flags & 4) {
+                    for (j = 0; j < occsTable->count; j++) {
+                        OccsEntry *p = &occsTable->items[j];
+                        if ((p->flags & 0x14) == 0x14 && i != j) {
+                            found = 1;
+                            break;
+                        }
+                    }
+                }
+                if (!found) {
+                    OccsWake(i);
+                } else {
+                    EvtAreaGet(it->areaId)->result &= ~1;
+                }
+            }
+        }
+    }
+}
+
+void OccsWake(s16 index) {
+    if (index < occsTable->count) {
+        if (occsTable->items[index].state == 0) {
+            occsTable->items[index].flags |= 0x10;
+            occsTable->items[index].state = 1;
+            occsTable->items[index].timer = 0;
+            occsTable->items[index].idx = 0;
+        }
+    }
+}
+
+void OccsStopLoop(s16 index) {
+    if (index >= 0 && index < occsTable->count) {
+        if (occsTable->items[index].flags & 0x10) {
+            occsTable->items[index].flags |= 0x20;
+        }
+    }
+}
+
+void OccsSleep(s16 index) {
+    if (index >= 0 && index < occsTable->count) {
+        if (occsTable->items[index].flags & 0x10) {
+            occsTable->items[index].flags &= ~0x10;
+            occsTable->items[index].state = 0;
+        }
+    }
+}
+
+void OccsWakeById(s16 id) {
+    s32 i;
+
+    for (i = 0; i < occsTable->count; i++) {
+        if (occsTable->items[i].id == id) {
+            OccsWake(i);
+            break;
+        }
+    }
+}
+
+s32 OccCondCheck(OccCond *condition) {
+    s32 results[4];
+
+    if (condition->op == 0) {
+        return 1;
+    }
+    if (condition->op < 5) {
+        s32 i;
+
+        for (i = 0; i < 2; i++) {
+            /* matching quirk: the term seen two bytes early, so that its members
+               keep their offsets from the condition */
+            FlagAt *test = (FlagAt *)((u8 *)condition + i * 6);
+            u16 expected = test->expected;
+            s32 value = EvtFlagGetByType(test->group, test->number);
+
+            if (expected != 0) {
+                if (value != 0) {
+                    results[i] = 1;
+                } else {
+                    results[i] = 0;
+                }
+            } else {
+                if (!(value != 0)) {
+                    /* the pair emits nothing; it gives the two walking
+                       pointers the disc's registers */
+                    test->expected++;
+                    test->expected--;
+                    results[i] = 1;
+                } else {
+                    results[i] = 0;
+                }
+            }
+        }
+        switch (condition->op) {
+        case 1:
+            return results[0];
+        case 2:
+            return results[0] & results[1];
+        case 3:
+            return results[0] | results[1];
+        case 4:
+            return results[0] ^ results[1];
+        }
+        return 0;
+    }
+    return *gSaveTimeOfDayPtr == (u8) (*(u8 *) &condition->op - 5);
+}
+
+s32 EvtFlagGetByType(s16 type, s16 index) {
+    u8 *flags;
+    s32 byte;
+    s32 bit;
+
+    byte = index >> 3;
+    bit = index & 7;
+    switch (type) {
+    case 0:
+        flags = gScriptVars + (byte + 0x80);
+        break;
+    case 1:
+        flags = gScriptVars + (byte + 0x100);
+        break;
+    case 2:
+        flags = gScriptVars + (byte + 0x140);
+        break;
+    case 3:
+        flags = gScriptVars + (byte + 0x150);
+        break;
+    case 4:
+        flags = gScriptVars + (byte + 0x1F0);
+        break;
+    case 5:
+        flags = gScriptVars + (byte + 0x210);
+        break;
+    case 6:
+        flags = gScriptVars + (byte + 0x218);
+        break;
+    default:
+        return 0;
+    }
+    switch (bit) {
+    case 0:
+        bit = 7;
+        break;
+    case 1:
+        bit = 6;
+        break;
+    case 2:
+        bit = 5;
+        break;
+    case 3:
+        bit = 4;
+        break;
+    case 4:
+        bit = 3;
+        break;
+    case 5:
+        bit = 2;
+        break;
+    case 6:
+        bit = 1;
+        break;
+    case 7:
+        bit = 0;
+        break;
+    }
+    return (*flags >> bit) & 1;
+}
+
+s32 EvtFlagSetByType(s16 type, s16 id, s32 on) {
+    s32 idx = id >> 3;
+    s32 bit = (u16)id & 7;
+    u8 *p;
+    u8 m;
+
+    switch (type) {
+    case 0:
+        p = &gScriptVars[idx + 0x80];
+        break;
+    case 1:
+        p = &gScriptVars[idx + 0x100];
+        break;
+    case 2:
+        p = &gScriptVars[idx + 0x140];
+        break;
+    case 3:
+        p = &gScriptVars[idx + 0x150];
+        break;
+    case 4:
+        p = &gScriptVars[idx + 0x1F0];
+        break;
+    case 5:
+        p = &gScriptVars[idx + 0x210];
+        break;
+    case 6:
+        p = &gScriptVars[idx + 0x218];
+        break;
+    default:
+        return 0;
+    }
+    switch (bit) {
+    case 0:
+        bit = 7;
+        break;
+    case 1:
+        bit = 6;
+        break;
+    case 2:
+        bit = 5;
+        break;
+    case 3:
+        bit = 4;
+        break;
+    case 4:
+        bit = 3;
+        break;
+    case 5:
+        bit = 2;
+        break;
+    case 6:
+        bit = 1;
+        break;
+    case 7:
+        bit = 0;
+        break;
+    }
+    m = 1 << bit;
+    if (on == 0) {
+        *p &= ~m;
+    } else {
+        *p |= m;
+    }
+    return 1;
+}

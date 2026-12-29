@@ -36,9 +36,9 @@ typedef struct {
     f32 level;
 } Unk16F940;
 extern Unk16F670 btlIpPanels[];
-extern s32 D_00165DE8[];
+extern s32 btlIpPanelShake[];
 extern Unk165DD0 btlIpGauge;
-extern Unk16F940 D_0016F940;
+extern Unk16F940 btlRageGaugeView;
 extern s32 btlHudHideFlags;
 extern void BtlHudDmgInit(void);
 
@@ -67,15 +67,15 @@ void IpInit(void) {
         e->slots[1].unk0 = 0;
         e->slots[0].unk0 = 0;
         e->unkC = 0;
-        D_00165DE8[i] = 0;
+        btlIpPanelShake[i] = 0;
         e++;
     }
     btlIpGauge.width = 128.0f;
     btlIpGauge.index = 4;
     btlIpGauge.opening = 0;
     btlIpGauge.fade = 0.0f;
-    D_0016F940.scroll = 0;
-    D_0016F940.state = 0;
+    btlRageGaugeView.scroll = 0;
+    btlRageGaugeView.state = 0;
     btlIpGauge.count = 0;
     btlIpGauge.unk8 = 0;
 }

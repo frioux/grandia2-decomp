@@ -45,7 +45,7 @@ extern Member *gMembers;
 extern Row *gMemberSkillTable;
 extern Screen *gMovingWindows;
 extern u16 gMenuPage;
-extern NJS_TEXANIM D_00237B80[];
+extern NJS_TEXANIM gMenuSkillTextAnim[];
 extern NJS_TEXANIM gMenuMemberLabelAnim[];
 extern NJS_TEXANIM gMenuDigitAnim[];
 extern NJS_TEXANIM gMenuMemberMarkAnim[];
@@ -91,7 +91,7 @@ void MenuSkillDrawPage(void) {
     m2 += id2;
     state2 = gMenuMemberStates[other];
     sprite.tlist = &gMenuTexList;
-    sprite.tanim = D_00237B80;
+    sprite.tanim = gMenuSkillTextAnim;
     sprite.ang = 0;
     sprite.sx = 1.0f;
     sprite.sy = 1.0f;
@@ -99,8 +99,8 @@ void MenuSkillDrawPage(void) {
     switch (gMenuPage) {
         case 0x1000:
             MenuDrawScreenIcon(windows.window[0].x, windows.window[0].y - 56.0f, 1);
-            MenuDrawTextCell(windows.window[0].x + 48.0f, (windows.window[0].y - 48.0f) - 4.0f, D_00237B80, 1);
-            MenuDrawTextCell(windows.window[0].x + 24.0f, windows.window[0].y, D_00237B80, 2);
+            MenuDrawTextCell(windows.window[0].x + 48.0f, (windows.window[0].y - 48.0f) - 4.0f, gMenuSkillTextAnim, 1);
+            MenuDrawTextCell(windows.window[0].x + 24.0f, windows.window[0].y, gMenuSkillTextAnim, 2);
             MenuDrawCell((who * 148.0f) + 40.0f, 120.0f - __builtin_fabsf((gMenuFrame % 24) - 12.0f), gMenuArrowAnim, 2);
             MenuDrawCell(screen->members.window.x, screen->members.window.y - 48.0f, gMenuMemberMarkAnim, state);
             MenuDrawCell(screen->members.window.x + 32.0f, screen->members.window.y - 48.0f, gMenuMemberLabelAnim, state);
@@ -109,7 +109,7 @@ void MenuSkillDrawPage(void) {
             break;
         case 0x1100:
             MenuDrawScreenIcon(32.0f, 40.0f, 1);
-            MenuDrawTextCell(70.0f, 44.0f, D_00237B80, 1);
+            MenuDrawTextCell(70.0f, 44.0f, gMenuSkillTextAnim, 1);
             if (gMenuMemberCount > 1) {
             MenuDrawCell((screen->skills.window.x - 24.0f) - __builtin_fabsf((gMenuFrame % 24) - 12.0f), screen->skills.window.y - 56.0f, gMenuArrowAnim, 0);
             MenuDrawCell((screen->skills.window.x + 96.0f) + __builtin_fabsf((gMenuFrame % 24) - 12.0f), screen->skills.window.y - 56.0f, gMenuArrowAnim, 1);
@@ -123,7 +123,7 @@ void MenuSkillDrawPage(void) {
             if (row >= 6) {
             MenuDrawItemIconName(screen->list.window.x, screen->list.window.y + 1.0f, m->egg, 2);
         } else {
-            MenuDrawTextCell(screen->list.window.x + 32.0f, screen->list.window.y + 1.0f, D_00237B80, 2);
+            MenuDrawTextCell(screen->list.window.x + 32.0f, screen->list.window.y + 1.0f, gMenuSkillTextAnim, 2);
         }
             if (row >= 6) {
             sprite.p.x = (screen->list.window.x + 216.0f) + 12.0f;
@@ -189,7 +189,7 @@ void MenuSkillDrawPage(void) {
                 }
             }
         } else {
-            MenuDrawTextCell(windows.window[6].x + 24.0f, windows.window[6].y, D_00237B80, 2);
+            MenuDrawTextCell(windows.window[6].x + 24.0f, windows.window[6].y, gMenuSkillTextAnim, 2);
         }
             break;
     }

@@ -5,7 +5,7 @@
 
 extern u8 btlCameraShotPtr[];
 
-void func_01780B80(s32 a0) {
+void FxMod178Draw(s32 a0) {
     s32 v4;
     s32 v8;
     s32 vC;

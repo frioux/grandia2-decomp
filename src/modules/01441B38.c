@@ -15,7 +15,7 @@ extern s32 func_01440E90(s32);
 extern s32 func_01441210(s32);
 extern s32 func_01441480(s32, s32);
 extern s32 func_01441A70(s32);
-extern s32 func_01442E88();
+extern s32 FxMod144Draw();
 extern s32 BtlMod144CameraShot();
 extern s32 BtlMod144CameraShot3();
 extern s32 BtlMod144CameraShot2();
@@ -65,7 +65,7 @@ void FxMod144Update(s32 a0) {
     case 1:
         func_01441480(a0, v4);
         if (!(*(s32 *)v4)) {
-            M(s32, a0, 0x24) = func_01442E88;
+            M(s32, a0, 0x24) = FxMod144Draw;
             M(s32, a0, 0x8)++;
         }
         break;

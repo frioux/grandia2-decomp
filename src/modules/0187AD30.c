@@ -11,10 +11,10 @@ extern s32 BtlMod187MovePay(s32);
 extern s32 BtlMod187MoveRelease(s32);
 extern s32 BtlMod187MoveFinish(s32);
 extern s32 func_0187ABE0(s32);
-extern s32 func_0187BC70();
-extern s32 func_0187BE70();
-extern s32 func_0187C238();
-extern s32 func_0187C600();
+extern s32 BtlMod187Unit7Attack0Reaction();
+extern s32 BtlMod187Unit7Attack0Reaction2();
+extern s32 BtlMod187Unit7Attack0Reaction3();
+extern s32 BtlMod187Unit7Attack0Reaction4();
 extern s32 BtlMod187CameraShot4();
 extern s32 BtlMod187CameraShot5();
 
@@ -116,7 +116,7 @@ void func_0187AD30(s32 a0) {
             M(s32, a0, 0x34) = 0;
             M(s32, a0, 0x54)++;
         case 1:
-            if (KeyListFind(a0, 3, 0)) {
+            if (BtlMotionEventFind(a0, 3, 0)) {
                 if ((M(s32, v8, 0x60)) & 4) {
                     M(f32, a0, 0x10c) = 1.0f;
                 } else {
@@ -124,31 +124,31 @@ void func_0187AD30(s32 a0) {
                 }
                 M(s32, v8, 0x60) = ((M(s32, v8, 0x60)) & 0xfffffffb);
                 UnitHitReaction(v8, (((M(s32, a0, 0xa8)) + 0x8000) & 0xffff), 0.0f, 3);
-                BtlUnitSetReactionHandler(v8, func_0187BC70);
+                BtlUnitSetReactionHandler(v8, BtlMod187Unit7Attack0Reaction);
                 M(f32, a0, 0x108) = 6.0f;
                 M(s32, a0, 0x54)++;
             }
             break;
         case 2:
-            if (KeyListFind(a0, 3, 0)) {
+            if (BtlMotionEventFind(a0, 3, 0)) {
                 if (M(f32, a0, 0x108) == 6.0f) {
                     UnitHitReaction(v8, (((M(s32, a0, 0xa8)) + 0x8000) & 0xffff), 0.0f, 0);
-                    BtlUnitSetReactionHandler(v8, func_0187BE70);
+                    BtlUnitSetReactionHandler(v8, BtlMod187Unit7Attack0Reaction2);
                 } else {
                     UnitHitReaction(v8, (((M(s32, a0, 0xa8)) + 0x8000) & 0xffff), 0.0f, 3);
                     if (1.0f < M(f32, a0, 0x108)) {
                         if (M(f32, a0, 0x108) == 2.0f) {
-                            BtlUnitSetReactionHandler(v8, func_0187BE70);
+                            BtlUnitSetReactionHandler(v8, BtlMod187Unit7Attack0Reaction2);
                         } else {
-                            BtlUnitSetReactionHandler(v8, func_0187C238);
+                            BtlUnitSetReactionHandler(v8, BtlMod187Unit7Attack0Reaction3);
                         }
                     } else {
-                        BtlUnitSetReactionHandler(v8, func_0187C600);
+                        BtlUnitSetReactionHandler(v8, BtlMod187Unit7Attack0Reaction4);
                     }
                 }
                 M(f32, a0, 0x108)--;
             }
-            if (KeyListFind(a0, 1, 0)) {
+            if (BtlMotionEventFind(a0, 1, 0)) {
                 CameraStart(0, 0, v4, BtlMod187CameraShot5);
                 if (M(f32, a0, 0x10c) != 0.0f) {
                     M(s32, v8, 0x60) = ((M(s32, v8, 0x60)) | 4);

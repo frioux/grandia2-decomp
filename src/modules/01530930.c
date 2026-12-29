@@ -8,7 +8,7 @@ extern s32 func_015300A8(s32, s32);
 extern s32 func_01530598(s32);
 extern s32 func_01530698(s32, s32);
 extern s32 func_01530E50(s32, s32);
-extern s32 func_01531CB8();
+extern s32 FxMod153Draw();
 extern s32 BtlMod153CameraShot3();
 extern s32 BtlMod153CameraShot();
 extern s32 BtlMod153CameraShot2();
@@ -36,7 +36,7 @@ void FxMod153Update(s32 a0) {
         func_015300A8(a0, v4);
         if (!(M(s32, v4, 0x38))) {
             func_01530698(a0, v4);
-            M(s32, a0, 0x24) = func_01531CB8;
+            M(s32, a0, 0x24) = FxMod153Draw;
             UnitEffectSetState(*(s32 *)v8, 5);
             M(s32, a0, 0xc) = 0;
             M(s32, a0, 0x8)++;

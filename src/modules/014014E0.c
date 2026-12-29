@@ -6,7 +6,7 @@
 typedef struct { s32 w[3]; } Block12;
 
 
-void func_014014E0(s32 a0) {
+void BtlMod140Draw(s32 a0) {
     s32 v4;
     s32 pad8;
     s32 padC;

@@ -1,6 +1,6 @@
 #include "common.h"
 
-void func_0025CCC0(void) {
+void njSetFogDensity(void) {
 }
 
 extern f32 njFogTable[];

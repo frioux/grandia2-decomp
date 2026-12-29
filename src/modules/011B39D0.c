@@ -9,13 +9,13 @@ extern u8 btlUnitsPtr[];
 extern u8 btlActingUnitPtr[];
 extern s32 func_011B3698(s32);
 extern s32 func_011B3938(s32);
-extern s32 func_011B4638();
+extern s32 BtlMod11BMove2Draw();
 extern s32 FxMod11BSpawn2(s32);
 extern s32 func_011B4EF0(s32);
 extern s32 FxMod11BSpawn3(s32);
 extern s32 func_011B52B8(s32);
 
-void func_011B39D0(s32 a0) {
+void BtlMod11BMove2Proc(s32 a0) {
     s32 v4;
     s32 v8;
     s32 vC;
@@ -69,7 +69,7 @@ void func_011B39D0(s32 a0) {
             M(s32, a0, 0xa8) = ((s32)((((double)atan2f((M(f32, vC, 0x80) - M(f32, a0, 0x80)), (M(f32, vC, 0x88) - M(f32, a0, 0x88)))) * 65536.0) / 6.283184));
             M(s32, a0, 0x54)++;
         case 1:
-            if (KeyListFind(a0, 3, 0)) {
+            if (BtlMotionEventFind(a0, 3, 0)) {
                 M(f32, a0, 0x40) = M(f32, a0, 0x44) = M(f32, a0, 0x38);
                 M(s32, a0, 0x30) = M(s32, a0, 0x34) = 0;
                 M(s32, a0, 0x4c) = 0;
@@ -98,10 +98,10 @@ void func_011B39D0(s32 a0) {
             M(s32, a0, 0x34) = 0;
             M(s32, a0, 0x54)++;
         case 1:
-            if (KeyListFind(a0, 3, 0)) {
+            if (BtlMotionEventFind(a0, 3, 0)) {
                 M(s32, v4, 0xab0) = SePlayHeld(0x5e4, (a0 + 128));
                 BtlCamShakeStart(30, 3e+01f, 0.0f, 2e+01f, 0.0f, 0);
-                M(s32, a0, 0x104) = func_011B4638;
+                M(s32, a0, 0x104) = BtlMod11BMove2Draw;
                 v14 = 0;
                 while (v14 < 32) {
                     FxMod11BSpawn2(a0);
@@ -122,7 +122,7 @@ void func_011B39D0(s32 a0) {
             } else if (M(s32, a0, 0x4c) == 60) {
                 sdStop(M(s32, v4, 0xab0));
             }
-            if (KeyListFind(a0, 1, 0)) {
+            if (BtlMotionEventFind(a0, 1, 0)) {
                 BtlUnitHitAreaTargets(a0, 0);
             }
             if (M(f32, a0, 0x38) == M(f32, a0, 0x40)) {

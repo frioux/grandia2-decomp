@@ -10,8 +10,8 @@ extern u8 btlCamMotionPtr[];
 extern u8 D_015E17E0[];
 extern s32 func_015E0070(s32, s32);
 extern s32 func_015E0398(s32);
-extern s32 func_015E1210();
-extern s32 func_015E16F8();
+extern s32 FxMod15EMovieFrame();
+extern s32 BtlMod15ECameraShot();
 
 void FxMod15EUpdate(s32 a0) {
     s32 v4;
@@ -52,7 +52,7 @@ void FxMod15EUpdate(s32 a0) {
             BtlMovieInit();
         } else if (M(s32, a0, 0xc) == 72) {
             BtlMoviePlay(D_015E17E0, 1);
-            movSetSizeCallback(*(s32 *)(*(s32 *)btlMoviePlayerPtr), func_015E1210, *(s32 *)(*(s32 *)btlMoviePlayerPtr));
+            movSetSizeCallback(*(s32 *)(*(s32 *)btlMoviePlayerPtr), FxMod15EMovieFrame, *(s32 *)(*(s32 *)btlMoviePlayerPtr));
             M(s32, a0, 0x8)++;
         }
         break;
@@ -113,7 +113,7 @@ void FxMod15EUpdate(s32 a0) {
             if (M(s32, a0, 0xc) == 1) {
                 ((s32 (*)(s32, s32))(M(s32, *(s32 *)(*(s32 *)(*(s32 *)btlMoviePlayerPtr)), 0x28)))(*(s32 *)(*(s32 *)btlMoviePlayerPtr), 1);
                 movSetVisible(*(s32 *)(*(s32 *)btlMoviePlayerPtr), 0);
-                CameraStart(0, 0, M(s32, a0, 0x18), func_015E16F8);
+                CameraStart(0, 0, M(s32, a0, 0x18), BtlMod15ECameraShot);
             } else if (M(s32, a0, 0xc) == 2) {
                 *(f32 *)(*(s32 *)btlFlareStrengthPtr) = 1.0f;
                 EnvSkySetColor(1.0f, 1.0f, 1.0f);

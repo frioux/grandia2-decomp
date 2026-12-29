@@ -3,7 +3,7 @@
 
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
-extern u8 D_016D3308[];
+extern u8 gFxMod16DSprite3[];
 
 void func_016D2188(s32 a0) {
     s32 v4;
@@ -25,6 +25,6 @@ void func_016D2188(s32 a0) {
         v10[1] = ((((f32)(syRand())) / 32768.0f) + 2.0f);
         *(s32 *)&v10[2] = ((s32)(-(((((f32)(syRand())) / 32768.0f) * 1024.0f) + 3584.0f)));
         *(s32 *)&v10[3] = 0;
-        BtlSpriteDraw3d(((u8 *)v10), D_016D3308, (M(f32, v8, 0x8) + (((((f32)(syRand())) / 32768.0f) - 0.5f) * 1e+01f)), (M(f32, v8, 0xc) + (((((f32)(syRand())) / 32768.0f) - 0.5f) * 1e+01f)), (M(f32, v8, 0x10) + (((((f32)(syRand())) / 32768.0f) - 0.5f) * 1e+01f)), 0.0f);
+        BtlSpriteDraw3d(((u8 *)v10), gFxMod16DSprite3, (M(f32, v8, 0x8) + (((((f32)(syRand())) / 32768.0f) - 0.5f) * 1e+01f)), (M(f32, v8, 0xc) + (((((f32)(syRand())) / 32768.0f) - 0.5f) * 1e+01f)), (M(f32, v8, 0x10) + (((((f32)(syRand())) / 32768.0f) - 0.5f) * 1e+01f)), 0.0f);
     }
 }

@@ -6,7 +6,7 @@
 extern u8 btlFrameCountPtr[];
 extern s32 func_010A1060(s32);
 
-void func_010A0A70(s32 a0) {
+void BtlMod10AUnitCallback(s32 a0) {
     s32 v4;
     s32 v8;
     s32 vC;

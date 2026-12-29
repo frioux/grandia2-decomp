@@ -7,9 +7,9 @@ extern u8 gItemsPtr[];
 extern u8 gPartyMovesPtr[];
 extern u8 btlUnitsPtr[];
 extern u8 gFxMod157Effect[];
-extern s32 func_01571490();
+extern s32 FxMod157Draw();
 
-void func_01571860(s32 a0, s32 a1, s32 a2, s32 a3) {
+void FxMod157MovieFrame(s32 a0, s32 a1, s32 a2, s32 a3) {
     s32 v10;
     s32 v14;
     s32 v18;
@@ -33,7 +33,7 @@ void func_01571860(s32 a0, s32 a1, s32 a2, s32 a3) {
             M(f32, v14, 0x5c) = ((f32)(M(s16, v18, 0x24)));
         }
         M(f32, v14, 0x5c) = (M(f32, v14, 0x5c) * 1.884862f);
-        M(s32, v10, 0x24) = func_01571490;
+        M(s32, v10, 0x24) = FxMod157Draw;
         SePlayHeld(0x5f3, (((s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)btlUnitsPtr))[M(s32, M(s32, v10, 0x18), 0x58)])) + 128));
     } else if (a1 == 96) {
         M(s32, v14, 0x4c) = 2;

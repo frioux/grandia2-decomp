@@ -7,7 +7,7 @@ extern u8 btlUnitsPtr[];
 extern u8 btlActingUnitPtr[];
 extern u8 gSpecialBattlePtr[];
 
-void func_01090100(s32 a0) {
+void BtlMod109AttackProc(s32 a0) {
     s32 v4;
     s32 v8;
     s32 vC;

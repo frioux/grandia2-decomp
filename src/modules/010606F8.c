@@ -9,7 +9,7 @@ extern u8 btlUnitsPtr[];
 extern u8 btlUnitMaskPtr[];
 extern s32 func_01060208(s32);
 extern s32 func_01060610(s32);
-extern s32 func_01061220();
+extern s32 BtlMod106Move85Draw();
 extern s32 func_010618D0(s32);
 extern s32 func_01061AE0(s32);
 extern s32 func_01062B40(s32);
@@ -85,15 +85,15 @@ void BtlMod106Move85Proc(s32 a0) {
             M(f32, a0, 0x40) = M(f32, a0, 0x44);
             M(s32, a0, 0x34) = 0;
             func_010618D0(a0);
-            M(s32, a0, 0x104) = func_01061220;
+            M(s32, a0, 0x104) = BtlMod106Move85Draw;
             M(s32, a0, 0x54)++;
         case 1:
-            if (KeyListFind(a0, 3, 0)) {
+            if (BtlMotionEventFind(a0, 3, 0)) {
                 M(s32, a0, 0x54)++;
             }
             break;
         case 2:
-            if (KeyListFind(a0, 3, 0)) {
+            if (BtlMotionEventFind(a0, 3, 0)) {
                 M(s32, a0, 0x3c) = 0;
                 M(s32, a0, 0x54)++;
             }
@@ -104,7 +104,7 @@ void BtlMod106Move85Proc(s32 a0) {
             }
             break;
         case 4:
-            if (KeyListFind(a0, 3, 0)) {
+            if (BtlMotionEventFind(a0, 3, 0)) {
                 ModelToggleNodeHidden(M(s32, a0, 0x20), M(s32, v8, 0x28));
                 M(s32, a0, 0x54)++;
             }

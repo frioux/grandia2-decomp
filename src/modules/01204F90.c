@@ -7,7 +7,7 @@ typedef struct { s32 w[3]; } Block12;
 
 extern u8 btlLightPtr[];
 
-void func_01204F90(s32 a0) {
+void BtlMod120Move2Draw(s32 a0) {
     s32 v4;
     s32 v8;
     s32 vC;

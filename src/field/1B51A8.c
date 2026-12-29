@@ -1,13 +1,13 @@
 #include "common.h"
 #include "slots.h"
 
-extern u32 D_00237388;
+extern u32 gSaveCardPort;
 
-void func_001B51A8(s32 lit) {
+void MenuCardBeepSet(s32 lit) {
     u8 color[4];
     u32 mode;
 
-    mode = D_00237388;
+    mode = gSaveCardPort;
     if (lit == 0) {
         color[0] = 0;
         color[1] = 0;

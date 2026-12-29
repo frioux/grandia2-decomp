@@ -6,7 +6,7 @@
 extern u8 btlUnitsPtr[];
 extern s32 func_019D4CB0(s32);
 extern s32 func_019D5070(s32);
-extern s32 func_019D6088();
+extern s32 BtlMod19DAttack2Draw();
 extern s32 func_019D6578(s32);
 extern s32 func_019D6628(s32);
 extern s32 func_019D6840(s32);
@@ -73,11 +73,11 @@ void func_019D51B0(s32 a0) {
             M(s32, a0, 0x34) = 0;
             M(s32, a0, 0x54)++;
         case 1:
-            if (KeyListFind(a0, 3, 0)) {
+            if (BtlMotionEventFind(a0, 3, 0)) {
                 M(s32, a0, 0x3c) = 0;
                 SePlayHeld(0x165, 0);
                 func_019D6840(a0);
-                M(s32, a0, 0x104) = func_019D6088;
+                M(s32, a0, 0x104) = BtlMod19DAttack2Draw;
                 M(s32, a0, 0x54)++;
                 M(s32, a0, 0x4c) = 0;
             }
@@ -101,7 +101,7 @@ void func_019D51B0(s32 a0) {
                 CameraStart(0, 64, a0, BtlMod19DCameraShot2);
                 M(f32, a0, 0x3c) = 0.5f;
             }
-            if (KeyListFind(a0, 3, 0)) {
+            if (BtlMotionEventFind(a0, 3, 0)) {
                 M(s32, a0, 0x54)++;
             }
             break;
@@ -118,7 +118,7 @@ void func_019D51B0(s32 a0) {
             }
             break;
         case 2:
-            if (KeyListFind(a0, 3, 0)) {
+            if (BtlMotionEventFind(a0, 3, 0)) {
                 BtlUnitHitAreaTargets(a0, 0);
                 M(s32, v4, 0x24)++;
                 M(s32, v4, 0x38)++;

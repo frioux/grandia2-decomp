@@ -6,7 +6,7 @@
 extern u8 btlCameraShotPtr[];
 extern s32 func_01510608(s32, s32);
 extern s32 func_015108A0(s32);
-extern s32 func_015110C8();
+extern s32 FxMod151Draw();
 extern s32 BtlMod151CameraShot();
 extern s32 FxMod151Spawn(s32, s32);
 extern s32 func_015114E8(s32);
@@ -32,7 +32,7 @@ void FxMod151Update(s32 a0) {
             BtlUnitsSetSpeed(0, 7, (1.0f - (((f32)(M(s32, a0, 0xc))) / 32.0f)));
             BtlUnitsSetSpeed(M(s32, a0, 0x18), 3, 1.0f);
         } else if (!(*(s32 *)v4)) {
-            M(s32, a0, 0x24) = func_015110C8;
+            M(s32, a0, 0x24) = FxMod151Draw;
             func_01512508(v4);
             M(s32, a0, 0x8) = 16;
             if (!(M(s32, v4, 0x14))) {

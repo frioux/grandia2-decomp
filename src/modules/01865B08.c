@@ -10,7 +10,7 @@ extern s32 func_01865788(s32);
 extern s32 func_01865A80(s32);
 extern s32 func_01866230(s32);
 extern s32 func_018671D0(s32);
-extern s32 func_018672E8();
+extern s32 BtlMod186StateDieDraw();
 extern s32 BtlMod186CameraShot();
 
 void func_01865B08(s32 a0) {
@@ -71,7 +71,7 @@ void func_01865B08(s32 a0) {
             M(s32, *(s32 *)btlRewardPtr, 0x8) = ((M(s32, *(s32 *)btlRewardPtr, 0x8)) + (M(s32, v4, 0xb0)));
             M(s32, *(s32 *)btlRewardPtr, 0xc) = ((M(s32, *(s32 *)btlRewardPtr, 0xc)) + (M(s32, v4, 0xb4)));
             M(s32, v8, 0x1c) = 1;
-            M(s32, a0, 0x104) = func_018672E8;
+            M(s32, a0, 0x104) = BtlMod186StateDieDraw;
             M(s32, a0, 0x108) = 0;
             CameraStart(0, 128, a0, BtlMod186CameraShot);
             M(s32, a0, 0x4c) = 0;
@@ -110,7 +110,7 @@ void func_01865B08(s32 a0) {
         }
         break;
     }
-    if (KeyListFind(a0, 2, 0)) {
+    if (BtlMotionEventFind(a0, 2, 0)) {
         M(s32, a0, 0x3c) = 0;
     }
     if (M(s32, v8, 0x1c) > 0) {

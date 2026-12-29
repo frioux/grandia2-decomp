@@ -1,16 +1,16 @@
 #include "common.h"
 
-extern s32 vuMtxPool;
+extern s32 gChrTrailPool;
 extern s32 *chrTenants;
 extern void MdlPoolSelect(s32 *);
 extern s32 MdlPoolAddModel(s32, s32);
 extern s32 gFieldMapModelPool;
 extern s32 MdlPoolGetModel(s32);
 
-void VuMtxPoolReset(void) {
+void ChrTrailPoolReset(void) {
     s32 *temp_new;
-    temp_new = (s32 *) (((u8 *) (&vuMtxPool)) + 0);
-    *((s32 *) (((u8 *) (&vuMtxPool)) + 4)) = (s32) (*temp_new);
+    temp_new = (s32 *) (((u8 *) (&gChrTrailPool)) + 0);
+    *((s32 *) (((u8 *) (&gChrTrailPool)) + 4)) = (s32) (*temp_new);
 }
 
 s32 ChrTenantSetCount(s32 arg0) {
@@ -22,7 +22,7 @@ s32 ChrTenantGetCount(void) {
     return *chrTenants;
 }
 
-s32 func_001D3E08(void) {
+s32 ChrTenantCountGet(void) {
     return *chrTenants;
 }
 

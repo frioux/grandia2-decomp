@@ -22,12 +22,12 @@ typedef struct {
     s32 word[7];
 } Words28; /* copied to the stack and not used */
 
-extern Words28 D_0023FBC8;
+extern Words28 gMsgPortraitUnused;
 
 /* Loads picture `index` of the chunked block at gMsgFaceData (chunk: tag, size,
  * data) after its first chunk. */
 void MsgPortraitUpload(s32 slot, s32 index) {
-    Words28 unused = D_0023FBC8;
+    Words28 unused = gMsgPortraitUnused;
     u8 *chunk = gMsgFaceData;
     s32 i;
 

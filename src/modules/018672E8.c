@@ -14,7 +14,7 @@
 #define v30 (*(f32 *)((u8 *)&verts + 32))
 #define v730 (*(f32 *)((u8 *)&verts + 1824))
 
-void func_018672E8(s32 a0) {
+void BtlMod186StateDieDraw(s32 a0) {
     s32 v4;
     s32 v8;
     union {

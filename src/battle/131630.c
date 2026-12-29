@@ -1,35 +1,35 @@
 #include "common.h"
 
-typedef struct  {
+typedef struct {
     s32 handle;
     s32 sound;
     s32 unk8;
     s32 unkC;
     s32 unk10;
 } SdPlayRequest;
-typedef struct  {
+typedef struct {
     s32 handle;
     s32 sound;
     f32 position[3];
 } SdPlayAtRequest;
-typedef struct  {
+typedef struct {
     s32 handle;
     s32 volume;
     s32 time;
 } SdVolumeRequest;
-typedef struct  {
+typedef struct {
     s32 handle;
     s32 sound;
     s32 unk8;
     s32 unkC;
 } SdStreamRequest;
-typedef struct  {
+typedef struct {
     s32 unk0;
     s32 bank;
     void *data;
     s32 unkC;
 } SdBankRequest;
-typedef struct  {
+typedef struct {
     u32 id;
     s32 gone;
     u8 pad8[0x40];
@@ -49,7 +49,7 @@ typedef struct  {
 extern BattleUnit btlUnits[];
 extern u32 btlUnitMask;
 
-typedef struct  {
+typedef struct {
     f32 x;
     f32 y;
     f32 z;
@@ -61,11 +61,11 @@ struct BattleCamera {
     s32 duration;
     void (*shot)(BattleCamera *, CameraShot *);
     Vec3f from;
-    Vec3f from_offset;
-    s32 from_pitch;
-    s32 from_yaw;
-    s32 from_roll;
-    f32 from_distance;
+    Vec3f fromEye;
+    s32 fromPitch;
+    s32 fromYaw;
+    s32 fromRoll;
+    f32 fromDistance;
     f32 x;
     f32 y;
     f32 z;
@@ -74,12 +74,12 @@ struct BattleCamera {
     s32 yaw;
     s32 roll;
     f32 distance;
-    Vec3f smooth_offset;
+    Vec3f targetStep;
     u8 pad68[0xC];
-    s32 smooth_pitch;
-    s32 smooth_yaw;
+    s32 pitchStep;
+    s32 yawStep;
     s32 unk7C;
-    f32 smooth_distance;
+    f32 distanceStep;
 };
 struct CameraShot {
     s32 kind;
@@ -96,14 +96,14 @@ struct CameraShot {
     s32 fov;
     f32 unk40;
     s32 view;
-    s32 view_unit;
+    s32 viewUnit;
 };
 extern CameraShot btlCameraShot;
 extern BattleCamera btlCamera;
-extern s32 *D_0016F548;
-extern u32 *D_0016F54C[];
-extern s32 *D_0016F550;
-extern u32 *D_0016F554;
+extern s32 *btlDropCoinModel;
+extern u32 *btlDropCoinTextures[];
+extern s32 *btlDropCoinModelKind1;
+extern u32 *btlDropCoinTexturesKind1;
 extern void *PackEntry(void *, s32);
 extern u32 *BtlChunkUnpackAlloc(void *);
 extern void BtlTexListLoadPack(void *, u32 *);
@@ -111,13 +111,13 @@ extern void BtlTexListLoadPack(void *, u32 *);
 void BtlDropModelsLoad(void *pack) {
     void *entry;
     entry = PackEntry(pack, 7);
-    D_0016F54C[0] = BtlChunkUnpackAlloc(&entry);
-    D_0016F548 = BtlChunkUnpackAlloc(&entry);
-    *D_0016F548 &= 0xFFFFFFF8;
+    btlDropCoinTextures[0] = BtlChunkUnpackAlloc(&entry);
+    btlDropCoinModel = BtlChunkUnpackAlloc(&entry);
+    *btlDropCoinModel &= 0xFFFFFFF8;
     entry = PackEntry(pack, 8);
-    D_0016F554 = BtlChunkUnpackAlloc(&entry);
-    D_0016F550 = BtlChunkUnpackAlloc(&entry);
-    *D_0016F550 &= 0xFFFFFFF8;
-    BtlTexListLoadPack(pack, D_0016F54C[0]);
-    BtlTexListLoadPack(pack, D_0016F554);
+    btlDropCoinTexturesKind1 = BtlChunkUnpackAlloc(&entry);
+    btlDropCoinModelKind1 = BtlChunkUnpackAlloc(&entry);
+    *btlDropCoinModelKind1 &= 0xFFFFFFF8;
+    BtlTexListLoadPack(pack, btlDropCoinTextures[0]);
+    BtlTexListLoadPack(pack, btlDropCoinTexturesKind1);
 }

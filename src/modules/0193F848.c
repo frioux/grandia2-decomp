@@ -6,7 +6,7 @@
 extern u8 btlFlareTexListPtr[];
 extern s32 __fixunssfsi_m193(f32);
 
-void func_0193F848(s32 a0) {
+void BtlMod193Unit4Attack2Draw(s32 a0) {
     s32 v4;
     s32 v8;
     s32 padC;

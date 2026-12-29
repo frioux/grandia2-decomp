@@ -9,7 +9,7 @@ extern s32 func_01244210(s32);
 extern s32 func_01244658(s32);
 extern s32 func_01244710(s32, s32);
 extern s32 func_01244DB8(s32, s32);
-extern s32 func_01245840();
+extern s32 BtlMod124Draw2();
 extern s32 BtlMod124CameraShot4();
 
 void func_01244810(s32 a0) {
@@ -60,7 +60,7 @@ void func_01244810(s32 a0) {
             M(s32, a0, 0x54)++;
         case 1:
             func_01244710(a0, v4);
-            M(s32, a0, 0x104) = func_01245840;
+            M(s32, a0, 0x104) = BtlMod124Draw2;
             M(s32, v4, 0x148) = 0;
             M(s32, v4, 0x144) = 0;
             M(s32, a0, 0x4c) = 0;

@@ -12,7 +12,7 @@ extern f32 func_01622BA8(s32, s32);
 extern f32 func_01622DB8(s32, s32);
 extern f32 func_01622F38(s32, s32);
 
-void func_01620A88(s32 a0) {
+void FxMod162Draw(s32 a0) {
     s32 v4;
     s32 v8;
     s32 padC;

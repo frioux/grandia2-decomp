@@ -18,18 +18,18 @@ typedef struct {
 } Pad;
 
 extern void padRepeatSet(s32, s32);
-extern s32 D_002AF4BC;
+extern s32 padSwapTriggers;
 extern s32 vmsLcdFrame;
 extern u32 D_002E4F38;
 extern Pad *padRepeatLast;
 extern s32 padRepeatDelay;
 extern s32 padRepeatInterval;
 extern s32 padRepeatTimer;
-extern u32 D_002E4F34;
+extern u32 padRepeatHeld;
 
 void padRepeatInit(void) {
     s32 var_v0;
-    D_002AF4BC = 0;
+    padSwapTriggers = 0;
     vmsLcdFrame = 0;
     D_002E4F38 = 0xFFFFFFFF;
     padRepeatSet(0xF, 6);
@@ -45,7 +45,7 @@ void padRepeatSet(s32 arg0, s32 arg1) {
     padRepeatDelay = arg0;
     padRepeatInterval = arg1;
     padRepeatTimer = arg0;
-    D_002E4F34 = 0;
+    padRepeatHeld = 0;
 }
 
 extern Pad padPeripheral;
@@ -106,20 +106,20 @@ Pad *padGetPeripheral(Pad *owner) {
     if (owner != 0) {
         if (padRepeatLast != owner) {
             padRepeatTimer = padRepeatDelay;
-            D_002E4F34 = 0;
+            padRepeatHeld = 0;
         }
-        if ((padPeripheral.pressed != 0) && ((D_002E4F34 & 0xF0) == (padPeripheral.pressed & 0xF0))) {
+        if ((padPeripheral.pressed != 0) && ((padRepeatHeld & 0xF0) == (padPeripheral.pressed & 0xF0))) {
             if ((--padRepeatTimer) == 0) {
-                padPeripheral.repeat = D_002E4F34 & 0xF0;
+                padPeripheral.repeat = padRepeatHeld & 0xF0;
                 padRepeatTimer = padRepeatInterval;
             }
         } else {
             padRepeatTimer = padRepeatDelay;
         }
-        D_002E4F34 = padPeripheral.pressed & 0xF0;
+        padRepeatHeld = padPeripheral.pressed & 0xF0;
     }
     padRepeatLast = owner;
-    if (D_002AF4BC & 1) {
+    if (padSwapTriggers & 1) {
         u16 t = padPeripheral.unk18;
         padPeripheral.unk18 = padPeripheral.unk1A;
         padPeripheral.unk1A = t;

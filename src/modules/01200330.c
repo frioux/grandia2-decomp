@@ -8,7 +8,7 @@ extern u8 btlActingUnitPtr[];
 extern u8 gSpecialBattlePtr[];
 extern s32 func_01200FE8(s32);
 
-void func_01200330(s32 a0) {
+void BtlMod120Move0Proc(s32 a0) {
     s32 v4;
     s32 v8;
     s32 padC;
@@ -48,7 +48,7 @@ void func_01200330(s32 a0) {
             M(s32, a0, 0x54)++;
         case 3:
             BtlUnitTurnToTarget(a0);
-            if (KeyListFind(a0, 3, 0)) {
+            if (BtlMotionEventFind(a0, 3, 0)) {
                 func_01200FE8(a0);
                 M(s32, a0, 0x60) = ((M(s32, a0, 0x60)) & 0xfffffffe);
                 M(s32, a0, 0x50)++;

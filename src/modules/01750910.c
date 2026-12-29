@@ -5,14 +5,14 @@
 
 extern u8 btlCameraShotPtr[];
 extern s32 func_01750608(s32, s32);
-extern s32 func_017508A0(s32);
-extern s32 func_017510C8();
-extern s32 func_01751200();
-extern s32 func_017512D8(s32, s32);
+extern s32 FxMod175Free(s32);
+extern s32 FxMod175Draw();
+extern s32 BtlMod175CameraShot();
+extern s32 FxMod175Spawn(s32, s32);
 extern s32 func_017514E8(s32);
-extern s32 func_01752050(s32);
-extern s32 func_01752508(s32);
-extern s32 func_01752F88(s32);
+extern s32 FxMod175SparksStep(s32);
+extern s32 FxMod175RingsStart(s32);
+extern s32 FxMod175RingSetStep(s32);
 
 void func_01750910(s32 a0) {
     s32 v4;
@@ -22,7 +22,7 @@ void func_01750910(s32 a0) {
     switch (M(s32, a0, 0x8)) {
     case 0:
         M(s32, *(s32 *)btlCameraShotPtr, 0x10) = a0;
-        CameraStart(0, 120, 0, func_01751200);
+        CameraStart(0, 120, 0, BtlMod175CameraShot);
         *(s32 *)v4 = 1;
         M(s32, a0, 0xc) = 0;
         M(s32, a0, 0x8)++;
@@ -32,8 +32,8 @@ void func_01750910(s32 a0) {
             BtlUnitsSetSpeed(0, 7, (1.0f - (((f32)(M(s32, a0, 0xc))) / 32.0f)));
             BtlUnitsSetSpeed(M(s32, a0, 0x18), 3, 1.0f);
         } else if (!(*(s32 *)v4)) {
-            M(s32, a0, 0x24) = func_017510C8;
-            func_01752508(v4);
+            M(s32, a0, 0x24) = FxMod175Draw;
+            FxMod175RingsStart(v4);
             M(s32, a0, 0x8) = 16;
             if (!(M(s32, v4, 0x14))) {
                 SePlayHeld(0x7c0, 0);
@@ -77,7 +77,7 @@ void func_01750910(s32 a0) {
         while (v8 < 12) {
             if (((struct { u8 pad[120]; struct { s32 a; } e[1]; } *)v4)->e[v8].a > 0) {
                 if (((struct { u8 pad[72]; struct { s32 a; } e[1]; } *)v4)->e[v8].a <= 0) {
-                    func_017512D8(v4, v8);
+                    FxMod175Spawn(v4, v8);
                     ((struct { u8 pad[72]; struct { s32 a; } e[1]; } *)v4)->e[v8].a = 8;
                     ((struct { u8 pad[120]; struct { s32 a; } e[1]; } *)v4)->e[v8].a--;
                 }
@@ -117,12 +117,12 @@ void func_01750910(s32 a0) {
             M(s32, M(s32, a0, 0x18), 0x50)++;
             M(s32, M(s32, a0, 0x18), 0x54) = 0;
             CameraStart(1, 64, 0, 0);
-            func_017508A0(a0);
+            FxMod175Free(a0);
             return;
         }
         break;
     }
     func_017514E8(v4);
-    func_01752050(v4);
-    func_01752F88(v4);
+    FxMod175SparksStep(v4);
+    FxMod175RingSetStep(v4);
 }

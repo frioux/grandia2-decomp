@@ -46,7 +46,7 @@ void func_01260140(s32 a0) {
             M(s32, a0, 0x54)++;
         case 3:
             BtlUnitTurnToTarget(a0);
-            if (KeyListFind(a0, 3, 0)) {
+            if (BtlMotionEventFind(a0, 3, 0)) {
                 M(s32, a0, 0x3c) = 0;
                 M(s32, a0, 0x4c) = 0;
                 M(s32, a0, 0x54)++;

@@ -9,7 +9,7 @@ extern u8 btlCameraShotPtr[];
 extern f32 func_01641AC0(s32, s32);
 extern f32 func_01641F40(s32, s32);
 
-void func_016407E8(s32 a0) {
+void FxMod164Draw(s32 a0) {
     s32 v4;
     s32 v8;
     s32 padC;

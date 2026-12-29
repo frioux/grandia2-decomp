@@ -3672,7 +3672,7 @@ all D_002E7B30 pvrUnswizzle4BlockTable code: table of pvrUnswizzle4Block
 all D_002E7730 pvrSwizzle4BlockTable code: table of pvrSwizzle4Block
 all D_002E8480 thTexManCount code: entries in the manager table
 all D_002E8488 thTexCodebooks code: 0x800 bytes per texture slot
-all D_003E84A0 thPaletteData code: written by njSetPaletteData
+all D_003E84A0 thPaletteData code: written by thSetPaletteData
 all D_003E94A0 thPaletteUploadBuffer code: converted palette sent to GS
 all D_003E98A0 thTexClutGsAddr code: four GS areas returned by thTex_Get_ClutPt
 all D_003E98B0 thPaletteBankMode code: palette format per 16-color bank
@@ -5251,7 +5251,7 @@ all func_0025DBF0 thSetPolygonSortEnabled slot setter of thPolygonSortEnabled
 all func_0025CC88 thSetFadeColor slot setter of the word the fade draw uses as colour beside thFadeAlpha
 all D_002E717C thFadeColor colour the fade draw uses beside thFadeAlpha
 all D_002E6C10 njVertexBufferSize second argument of njInit3D, after the vertex buffer
-all func_0025CFF0 njSetPaletteDataCurrentMode slot entry between njSetPaletteBankNumG and njSetPaletteMode, calls njSetPaletteData with njPaletteMode
+all func_0025CFF0 njSetPaletteData slot entry between njSetPaletteBankNumG and njSetPaletteMode, calls thSetPaletteData with njPaletteMode
 all func_00258588 thProjectDepth depth of a point through thViewScreenMatrix, z over w
 all func_0025DA60 njVersion slot entry that returns the version constant 0x01610000, between njUserClipping and njWaitVSync
 all func_0025EF10 syCalloc slot entry calling calloc, alphabetically between syCacheFlushRange and syCblCheckBroadcast
@@ -7579,3 +7579,1015 @@ field func_00230A30 LaneGameTargetsUpdate steps every target of the game
 field D_00249814 gMiniGameArm the arm's position: won at 300, lost at -300, and picks the motion frame of both actors
 field D_00249824 gMiniGameTimer counts down one a frame, the states of MiniGameUpdate wait for 0
 field D_00249810 gMiniGameWins rounds won by each side, two end the match
+battle D_00164ECC btlAreaKind the kind of area of the action being aimed, stored by BtlAreaTargetMask and switched on by BtlUnitHitAreaTargets (checked: 10CD10.c still matches under this name; btlTargetArea and btlTargetShape do not)
+battle func_0010BD78 BtlDrawNumber draws a number digit by digit from a ten digit font, flush left or right
+battle func_00117270 TextGlyphTextureLoad draws one character into a texture and returns its width
+battle D_00166318 btlPowersOfTen the limits a number is compared with to see whether it has too many digits
+all D_00100A88 njTranslateExSlot the slot of the main executable's tables that calls njTranslateEx
+all D_001006DC njGetPlaneNormalSlot the slot of the main executable's tables that calls njGetPlaneNormal
+all D_00100930 njRoundOffSlot the slot of the main executable's tables that calls njRoundOff
+battle KeyListFind BtlMotionEventFind [correct-body] correction, not a generic key list, the only writer of the list at 0x165650 is UnitMotionEventsRun and callers ask for a motion event code (3 releases a thrown object or a skill effect)
+battle KeyListFindSlot BtlMotionEventFindSlot [correct-table] correction, the slot follows its function (ExportTableInit)
+battle D_00165650 btlMotionEvents [body] codes and argument pointers of the motion events UnitMotionEventsRun queues for its caller, BtlMotionSetTime clears it
+battle BtlBgmLoad BtlFormationLoad [correct-body] correction, loads no music, the pack entry picked by advantage or special battle is unpacked and handed to BtlPlaceUnits as the formation tree, then freed
+battle SpellPortraitLoad ResultPortraitLoad [correct-caller] correction, only caller is ActionPartyVictory, loads one portrait per party member and the fifth picture into the list BtlResultExit releases, then plays the victory voice
+battle func_00109A80 BtlSetupLoad [body] fills options, stage setup, party and enemy lists and stats from the hand-off or from the text file at STR_00166218
+battle func_0011FFB8 FxHitSparksSlotDraw [table] FxHitDraw's case for slot states 2 and 4-8, draws the slot's 12 or 16 spark bits, beside FxHitRingSlotDraw and FxHitSparksSlotUpdate
+battle func_001198A0 BtlSpriteDraw3dStrip [body] BtlSpriteDraw3d's projection and scaling with the four cornered strip of BtlSpriteDrawStrip, next slot after it in ExportTableInit
+battle func_001215C0 EnvLightReset [body] resets btlLight from envStageParam, clears the 16 light slots, the fade and the shadow matrix at battle start
+battle func_00128FB0 BtlUnitMoveStateInit [body] resets every unit's dust distance, the 12 records at 0x16D828 and turn rate 0x80 when the stage loads
+battle func_001537E0 PartyItemWeaponLoad [caller] ActionPartyUseItem polls it for the pack entry whose model and texture replace the weapon while an item of a given kind is used
+battle func_00159540 EnemyCastMotionLoad [caller] ActionEnemyCastMove waits on it, loads the move's motion, shape and events from the enemy's pack
+battle func_00151E40 BtlCamProcGameOver [caller] camera proc BtlChrStateKo starts for the last fallen member with the music and fade that end the battle
+battle func_0014C908 BtlUnitsFaceNearest [body] turns every living unit on both sides to its nearest opponent and makes it the target, after BtlPlaceUnits creates them
+battle func_0014DBA0 TutorialAllowChoice [body] BtlCmdMenuInput asks it in tutorial battles, stores the choice and returns 1 only if it is the one the script wants or the script allows any
+battle func_0014EFB0 ActionPartyVictoryFollow [donor] handler 0x82, members walk to the leader and pose facing the victory camera while the leader runs ActionPartyVictory
+battle func_0014FCA0 VictoryMotionLoad [donor] ActionPartyVictory's first state, loads the character's victory motion and events and for character 3 the prop model
+battle func_0014FB58 VictoryPropDraw [donor] draw handler ActionPartyVictory installs for character 3, draws the loaded prop model with its texture list
+battle func_0014FAB8 VictoryThrownDraw [body] draw handler ActionPartyVictory installs for character 1 once the thrown part leaves the body
+battle func_0014FC00 VictoryTossedDraw [body] draw handler ActionPartyVictory installs for character 5 while the tossed part flies and spins
+battle D_001661A8 btlVictoryPropTexList [body] texture list VictoryPropDraw binds, loaded with the prop and released by BtlResultExit
+battle D_00165E40 btlResultPortraitTexList [body] five pictures ResultPortraitLoad registers, BtlResultDraw binds, BtlResultExit releases
+battle D_00165E00 btlResultPortraitTexNames [body] the five texture names of btlResultPortraitTexList
+battle D_00165678 btlVictoryVariant [body] picks victory music 0x296 or 0x297 and the column of the victory voice table
+battle D_001657F0 btlExitBank [body] bank data SoundStopAll loads as bank 0x1D, set from the victory pack or by SoundShutdownPrepare from STR_00166538
+battle D_001657D0 btlCharacterBankFiles [body] file names per character beside btlCharacterBanks, loaded by SoundLoadBanks
+battle D_00161AD8 btlCommonBank [body] bank number SoundLoadBanks gives the file named at btlCommonBankFile, read by the setup from its text file
+battle D_00161AE0 btlCommonBankFile [body] file name buffer the setup reads, loaded by SoundLoadBanks into bank btlCommonBank
+battle D_001656E0 btlEnemyAltSet [body] setup sets it for enemy ids from 0xC9 (less 100), EnemyModelLoad then takes pack entries 8 and 9 instead of 6 and 7, debug encounter page toggles it
+battle D_0010837C btlEnemyAltSetPtr [table] battle table slot holding the address of D_001656E0 (ExportTableInit), modules pick another pack entry with it
+battle D_001082D0 btlExportVarTable [table] start of the variable half of the table ExportTableInit writes
+battle D_001657AC btlEnemyRemapped [body] setup sets it when enemy ids 0x6A-0x6C are replaced, the target menu reads it
+battle D_001657B0 btlFormationOverride [body] formation entry BtlSetupLoad asks for (0x2F with one remapped enemy), BtlFormationLoad takes it when above 0
+battle D_001655D8 btlSetupParty [body] four character ids BtlSetupLoad writes and BtlPartyRecordsInit reads
+battle D_001655DC btlSetupEnemies [body] eight enemy ids BtlSetupLoad writes and BtlEnemyRecordsInit reads
+battle D_001655AC btlChar3GaugeStart [body] value BtlSystemInit starts btlChar3Gauge from unless rage is disabled
+battle D_00161B04 btlChrRecords [body] per character records the hand-off gives, party member sheets point into it by id less 1
+battle D_00161B10 gSkills [body] SYS pack entry 9, records of stat, element and status bonuses with growth and effect indexed by a sheet's skill ids
+battle D_00161B0C btlSkillLevels [body] SYS pack entry 12, per skill (from id 50) and level two bytes ActorLoadStats copies into the unit's lists
+battle D_00161C3C btlUnitSheets [body] btlUnits[0] plus 0x124, the stat sheets indexed by unit with the unit stride
+battle D_00161B78 btlUnitFlags [body] btlUnits[0].flags, indexed by unit with the unit stride
+battle D_00161B60 btlUnit0State [body] btlUnits[0].state, TutorialCondition reads it
+battle D_001624B0 btlUnit4State [body] btlUnits[4].state, the first enemy, TutorialCondition reads it
+battle D_001634B4 btlUnitsLast [body] btlUnits[11], loops walk down the units from it
+battle D_00163268 btlEnemiesByUnit [body] btlEnemies less four records, so that a unit index from 4 finds the enemy record
+battle D_00165F38 btlUnitSpecialPowerBonus [body] abilities 0x38-0x3C add 20 each, BtlHitCalc adds it to the power of moves from 0x29 up
+battle D_00165F68 btlUnitHitAttackDown [body] ability 0x3D counts it, BtlHitCalc takes it from the target's first stat level (attack) on a normal attack
+battle D_00165F98 btlUnitHitDefenseDown [body] ability 0x3E counts it, BtlHitCalc takes it from the target's second stat level (defense) on a normal attack
+battle D_00166178 btlUnitDropBonus [body] skill effect 21 adds twice its level, BtlSpoilsRoll sums it over the party into the drop chances
+battle D_00166188 btlUnitHeavyHitBonus [body] skill effect 22 adds 1000 per level, BtlHitCalc adds it to push and stun of the state 0x86 attack
+battle D_00166198 btlUnitSchool4StunBonus [body] skill effect 23 adds 1000 per level, BtlHitCalc adds it to the stun of spells of school 4
+battle D_00164B5C btlLightDimScale [body] btlLight plus 0xC, the fade's value times 0.6 plus 0.4, reset to 1
+battle D_00165C80 btlFogBrightness [body] the light fade's value BtlFogApply scales the fog colour by
+battle D_00164F73 btlOptionFlags [body] btlOptions plus 0x23, bit 0x10 allows changing the camera view, the low four bits make the party choose by AI
+battle D_0016548D btlDebugFlags [body] bit 0x40 shows the effect table misses and bit 0x80 lets a pad button have the AI choose
+battle D_001655F8 envStageAmbient [body] envStageParam plus 0x10, the value EnvLightBlendIntensity blends the ambient from
+battle D_00165638 envSkyHorizon [body] envStageParam plus 0x50, EnvSkyInit places the sky's vertical positions from it
+battle D_0016563C envSkyArchiveEntry [body] entry of archive 8 loaded as the sky picture, none below 0x80
+battle D_001656F4 btlCameraShotActor [body] btlCameraShot.actor, BtlChrStateKo compares it with its own index
+battle D_00165720 btlCameraShotDistance [body] btlCameraShot.distance, used to scale the far fog plane
+battle D_00165728 btlCameraShotFovScale [body] btlCameraShot plus 0x40, set from BtlCamFovScale, sizes the 3d sprites
+battle D_0016572C btlCameraShotView [body] btlCameraShot.view, indexes the view number sprites
+battle D_00165730 btlCameraShotViewUnit [body] btlCameraShot.view_unit, the unit that view follows
+battle D_00165754 btlCameraViewLens [body] btlCameraView plus 0x1C, a copy of the lens set when the debug camera changes it
+battle D_00165DD4 btlIpGaugeActor [body] btlIpGauge.index, IpGaugeClearActor sets it to 4 for none
+battle D_00165DDC btlIpGaugeShown [body] btlIpGauge plus 0xC, what IpGaugeSetShown writes
+battle D_00165DE8 btlIpPanelShake [body] per member frames of panel jitter, set by damage and counted down by the panel update
+battle D_00165DF8 btlCmdListTextLong [body] set when the chosen entry's second line does not fit 240, its drawing then moves down
+battle D_00165DA8 btlDropPurses [body] kinds (1-3) of the money purses dropped, up to 8, BtlResultDraw shows an icon each
+battle D_00165DC8 btlDropPurseCount [body] how many of btlDropPurses are filled
+battle IpPanelDraw BtlRadarDraw [correct-body] correction, draws a grey square and the unit map (DbgBtlDrawUnitMap) under the flag DebugDisplayPage lists first, no status panel
+battle IpGaugeDraw IpStatusPanelsDraw [correct-body] correction, the body at 0x134C80 draws the four party status panels (hp mp sp icons jitter), not the gauge
+battle func_00133470 IpTurnBarDraw [body] draws the turn order bar from btlIpGauge with every unit's icon at its time, actor and target highlighted
+battle D_0016D7EC btlCamChaseVelX [donor] same body as the chase camera, sideways speed
+battle D_0016D7F0 btlCamChaseVelZ [donor] same body as the chase camera, depth speed
+battle D_0016D7F4 btlCamChaseOfsX [donor] same body as the chase camera, lead that follows dx
+battle D_0016F940 btlRageGaugeView [body] state, scroll and level of the display IpPanelFrameUpdate fills from btlChar3Gauge unless btlRageDisabled
+battle D_0016A618 menuTacticsSprites [body] labels MenuTacticsDraw draws in the tactics window, indexed by row and title
+battle D_0016A758 menuTacticsFaceSprites [body] MenuTacticsDraw draws one per party member by btlUnits data kind
+battle D_0016A858 menuAutoCamSprites [body] MenuTacticsDraw draws the one for btlCameraShot.view under the tactics window
+battle D_0016CB38 btlSeHandle [body] SePlay advances it through handles 0 to 0x3F and returns it
+battle D_0016CB40 btlBankLoadState [body] BankLoadAsync step: 0 idle, the bank number, then -1 while loading
+battle D_0016A298 btlCaptionPlusSprite [body] caption draws it before a positive stat bonus, digits lie at negative offsets from it
+battle D_0016A2B8 btlCaptionMinusSprite [body] caption draws it before a negative stat bonus
+battle D_0016A448 btlCaptionSlashUv [body] caption draws it between current and maximum values, digit uvs 23 entries before
+battle D_0016F548 btlDropCoinModel [body] BtlDropModelsLoad unpacks pack entry 7, BtlDropCoinsDraw draws it for groups of kind not 1
+battle D_0016F54C btlDropCoinTextures [body] textures of entry 7, set before drawing btlDropCoinModel
+battle D_0016F550 btlDropCoinModelKind1 [body] entry 8 model that BtlDropCoinsDraw draws for groups of kind 1
+battle D_0016F554 btlDropCoinTexturesKind1 [body] textures of entry 8, set for groups of kind 1
+battle D_0016F660 btlDropMoneyTiers [body] BtlSpoilsRoll sets low and high money bounds that pick drop 1 or 2
+battle D_0017043C btlArchiveBuffer [body] BattleLoad allocates it, ArchiveOpen loads partition tables into it
+battle D_00170440 btlArchiveCount [body] next partition number ArchiveOpen uses and returns, BattleLoad starts it at 1
+battle D_00170444 btlArchiveBufferUsed [body] offset into the partition table buffer, advanced by each ArchiveOpen
+battle D_00170904 btlSpellPortraitStep [body] step of SpellPortraitLoad's loading switch
+battle D_00170908 btlSpellPortraitIndex [body] portrait texture SpellPortraitLoad is loading, 0 to 4
+battle D_0016B998 btlSpellVoiceStreams [caller] SpellPortraitLoad passes an entry by data record to VoicePlayStream
+battle D_0016C310 btlMatrixStack [body] BtlSystemInit allocates it and passes it to njInitMatrix
+battle D_0016C314 btl3dWork [body] BtlSystemInit allocates it and passes it to njInit3D
+battle D_0016D828 btlAttackAreaMarks [caller] TimedPointPush ring of 12, the attack reach test pushes each reach circle x, z, radius
+battle D_00167660 btlSpeedStageRates [body] factor indexed by speed stage plus 5, gives haste and speed
+battle D_001675C0 btlStunStageRates [body] factor on stun_step indexed by stage 2 plus 5
+battle D_00168320 btlHudCriticalSprite [donor] damage number flag sprite with the same squash animation at y-48 as the critical label
+battle D_00168340 btlHudCancelSprite [donor] damage number sprite after 5 frames with the same widening as the cancel label
+battle D_00168360 btlHudCancelResistSprite [donor] damage number sprite with the same 48 frame shake as the cancel resist label
+battle D_00168620 btlHudMpSuffixSprite [donor] suffix after the damage digits for flag 0x4000, same sprite as kind 2 (MP)
+battle D_001685E0 btlHudSuffixSpritesByKind [body] indexed by damage kind 2 or 3 for the MP or SP suffix
+battle D_001684E0 btlHudDamageDigitSprites [body] digits of damage numbers and combo totals
+battle D_00168380 btlHudHitDigitSprites [body] digits of the unit gauge count and the combo hit count
+battle D_001684C0 btlHudHitsSprite [donor] drawn after the hit count, the hits label
+battle D_00168660 btlHudDamageLabelSprite [donor] drawn after the combo popup's damage total
+battle D_001687C0 btlHudStatChangeSprites [donor] stat change label indexed by stat
+battle D_00168840 btlHudStatDownSprite [body] drawn over a stat change whose value is negative
+battle D_00168680 btlHudStatAmountSprites [body] indexed by the size of the stat change
+battle D_00168860 btlHudStatusIconSprites [body] indexed by status kind in BtlHudStatusIconsDraw
+battle D_00168960 btlHudEvadeSprite [donor] marker drawn as two halves sliding together at height 100, as the evade marker
+battle D_00168980 btlHudMissSprite [donor] marker dropping in at ground level, as the miss marker
+battle D_001696B8 btlEnemyNameSprites [body] caption and combo popup draw an enemy's name by its number
+battle D_001695B8 btlCharNameSprites [body] caption draws a party target's name by character number
+battle D_001694F8 btlCaptionTargetLabel [body] caption draws it before the target's name
+battle D_00168090 btlCaptionGaugeLabels [body] three labels beside the current and maximum values, only the first for enemies
+battle D_00169518 btlCaptionStatLabel0 [body] caption label of stat bonus 0
+battle D_00169538 btlCaptionStatLabel1 [body] caption label of stat bonus 1
+battle D_00169558 btlCaptionStatLabel2 [body] caption label of stat bonus 2
+battle D_00169578 btlCaptionStatLabel3 [body] caption label of stat bonus 3
+battle D_00169598 btlCaptionDropStarSprite [body] caption draws one to three by the quality part of an enemy's drop (offset 0x250)
+battle D_0016AF98 btlCaptionPortraitSprites [body] caption draws a party member's picture by character at the sliding place
+battle D_00168110 btlStatusIconSprites [table] eight 0x20 sprites, FxStatusIconsDraw indexes 1 to 7, entry 0 is status 0x80
+battle D_00168130 btlStatusSprite01 [body] caption draws it for status bit 0x01
+battle D_00168150 btlStatusSprite10 [body] caption draws it for status bit 0x10
+battle D_00168170 btlStatusSprite02 [body] caption draws it for status bit 0x02
+battle D_00168190 btlStatusSprite04 [body] caption draws it for status bit 0x04
+battle D_001681B0 btlStatusSprite08 [body] caption draws it for status bit 0x08
+battle D_001681D0 btlStatusSprite20 [body] caption draws it for status bit 0x20
+battle D_001681F0 btlStatusSprite40 [body] caption draws it for status bit 0x40
+battle D_00167E48 fxStoredDamageMarkSprite [body] sprite FxStoredDamageMarkDraw draws
+battle D_00167E68 fxCastMoteSprite [body] sprite of the motes FxCastMotesDraw draws
+battle D_00167DE8 fxFailLabelSprites [body] 0x20 sprites indexed by frame in FxFailLabelDraw
+battle D_00167C08 ptclBtlDustAnim [body] NJS_TEXANIM of the dust sprites in PtclBtlDustDraw
+battle D_00167750 btlSparkSprite [body] sprite SparkDraw draws for each piece
+battle D_001676F0 btlSparkBitSprite [body] sprite drawn for the bits of a spark record
+battle D_0016C1A0 btlMagicCircleSparkSprite [body] sprite of the sparks in MagicCircleDraw
+battle D_0016D928 envSkyTexName [body] texture name EnvSkyLoad registers for the sky list
+battle D_00170408 gMessageTexName [body] texture name MessageInit registers in gMessageTextures
+battle D_001703AC btlTargetAllyTextures [body] textures of target menu pack entry 1, released by BtlTargetMenuRelease
+battle D_001703A8 btlTargetAllyModel [body] entry 1 model, its uv moves while an ally is the target
+battle D_001703B4 btlTargetEnemyTextures [body] textures of target menu pack entry 2
+battle D_001703B0 btlTargetEnemyModel [body] entry 2 model, its uv moves while an enemy is the target
+field vuMtxPool gChrTrailPool [correct-body] correction: not a matrix pool: FrameListsInit sets base/next/end over 0x17B00 bytes, handed out in 0x1778-byte blocks (8-byte header plus 300 entries of 0x14) that only go to ChrTrailReset
+field VuMtxPoolAlloc ChrTrailPoolAlloc [correct-body] correction: returns the next 0x1778-byte ChrTrail block; its caller ChrTenantSetupModels passes it straight to ChrTrailReset with 300 entries
+field VuMtxPoolReset ChrTrailPoolReset [correct-body] correction: rewinds the ChrTrail block pool to its base, no matrices involved
+field func_001A3E50 MenuScreenFade [body] sets the fade colour to black and queues a 15-frame fade to level 1 or 0; menu and shop open and close
+field func_001DAA18 ChrTenantSoundFree [body] SndFree of the tenant's sound in the first of the two per-tenant sound arrays, used by ChrTenantAiUpdateSpecial
+field func_001DAA68 ChrTenantSoundFreeSecond [body] the same for the second per-tenant sound array
+field func_001B51A8 MenuCardBeepSet [body] sends four bytes (on or zero) to the memory unit of the chosen card slot's port; on at save done, off 15 frames later and at reset
+field func_002002A0 FieldMapKeptTablesLoad [body] MdlFileLoadTables of one set from the kept tenant and object files, after FieldMapKeptFilesLoad
+field func_002076E8 ScriptVarArea32Clear [caller] zeroes 32 bytes at save data 0x614; ScriptVarClear case 3 and a change of area in FieldMapLoadTick
+field func_00207720 ScriptVarArea8Clear [caller] zeroes 8 bytes at save data 0x634 on a change of area
+field func_00233A28 FieldTexListInit [body] initialises gFieldTexList with 0x200 entries, on map unload and after TexMapIdsRelease
+field func_001BBDF8 MenuDrawIcon [body] draws one sprite cell from the menu or message texture list by icon number, used by the card windows
+field func_001D3E08 ChrTenantCountGet [body] second copy of ChrTenantGetCount, returns the tenant count for the talk, contact and collision scans
+field func_001DA7D0 FieldHeadIconsDraw [body] draws icons over members with new status bits and the icon a tenant op asked for, from FieldStatePlay
+field func_001DBF30 MapPolyGridMemInit [body] places gMapPolyGrid and its 0x40000-byte pool at the given address and returns the end
+field func_001DDB48 MapSphereMoveByHeight [body] MapSphereMove's collision mode 1: gathers polygons and corrects the move's y by MapPolyHeightAt
+field func_001F3FD8 FldTreasureRestoreOpened [body] for every treasure whose save flag is set, puts the model in its opened pose, on map change
+field func_001F9090 FieldAfsPartitionsLoad [body] changes directory and loads each partition of a table with FieldAfsLoadPartitionRetry at boot
+field func_001FD000 FieldMapListRead [body] fills gFieldMapList with the hex numbers of the archive names in gFieldMapDir
+field func_00202A00 ChrTenantModelCreate [caller] ChrModelCreate on a pool model with bounds calculated, for tenant setup
+field func_002066E8 McCardSpaceGet [caller] McGetWork of the slot plus 0x14, the card space record MenuCardSetupText reads there
+field func_00206898 FieldIniExpGet [body] getter of the ini value MenuCommitPartyChanges adds to each member's experience in debug
+field func_002068B8 FieldIniCurrency1Get [body] getter of the ini value put in save +8 (skill currency 1), capped at 99999
+field func_002068C8 FieldIniCurrency2Get [body] getter of the ini value put in save +0xC (skill currency 2), capped at 99999
+field func_00208A78 FieldStaticArenaInit [body] takes 0x210000 bytes from the field heap for gFieldStaticArena
+field func_00209F68 MdlPoolAllocTexSlots [caller] count*12 bytes from the current pool's arena, the slot array of TexListCreate
+field func_00209FA8 MdlPoolAllocTexSet [caller] 8 bytes from the current pool's arena, the list header TexListCreate fills
+field func_0020B870 FieldPartyModelsMemInit [body] allocates the party model slots, their pools, the leader trail and texture buffer at memory layout
+field func_002170A0 ChrModelAlphaSet [body] sets the render attributes and constant material from the model's alpha, in ChrModelDraw
+field func_00219698 FldPointLightApplyChr [body] sets the easy and multi lights for the collected lights of the model ChrModelDraw is drawing
+field func_0021F500 FldBgMemInit [body] places gFldBgList at the given address and returns the next 32-byte boundary
+field func_0021FDE8 FldBgDraw640x512 [body] FldBgDraw case 0: two textured quads covering 512+128 by 512, rotated and scaled
+field func_00220100 FldBgDraw1536x512 [body] FldBgDraw case 1: quads of 1024+512 by 512
+field func_00220418 FldBgDraw640x1536 [body] FldBgDraw case 2: quads of 512+128 by 1024+512
+field func_002208B0 FldBgDraw1024x1024 [body] FldBgDraw case 3: two quads of 1024 by 512
+field func_00220B98 FldBgDraw1024x512 [body] FldBgDraw case 4: quads of 512+512 by 512
+field func_00220EA0 FldBgDraw640x1024 [body] FldBgDraw case 5: quads of 512+128 by 512+512
+field func_00225AC0 FldSkyFree [body] releases the sky texture and clears the loaded flag FldSkyDraw tests, on map unload
+field func_00225B00 FldSkyParamsGet [caller] returns the sky record only when a sky is loaded, stored in the battle parameters
+field func_00225B28 FldSkyLoadStep [body] reads the sky file a step a call and passes it to the loader, on map change
+field func_00225C00 FldSkyFileLoad [body] parses the sky file, picks the time of day's setting and texture and sets the flag FldSkyDraw tests
+field func_00227B20 GuestFlyOffStep [body] one frame of party guest 9 moving from the leader's shoulder up and away by the script's step count
+field func_00228740 ParticleEmitterPiecesAlloc [caller] count*0x24 bytes, the pieces of an emitter in ParticleEmitterLoad
+field func_0022D658 MiniGameGaugesDraw [body] draws the scrolling strips and the three gauge bars of the player and rival each frame
+field func_0022D960 MiniGameRoundReset [body] MiniGameUpdate state 10: zeroes the player, rival, arm and sound counters for a round
+field func_0022DA78 MiniGameSetup [body] MiniGameUpdate state 5: seats the two characters face to face and resets the wins
+field func_00230DE8 LaneGameHazardUpdate [body] drops an object down one of three lanes, stops the runner on a hit and throws it off
+field func_00231228 LaneGameSetup [body] LaneGameUpdate's initialisation of the score, runner, lane parts, targets and dropped object
+field func_001F8DF8 FieldNinjaInit [body] picks the video mode, initialises vertex buffers, memory layout, matrices and 3D, from FieldSystemInit
+field func_001CB168 ObjSetAlphaPartyModel [body] writes the byte at 0x36 like ChrObjSetAlphaGuest, the party file's copy
+field func_001CB170 ObjGetAlphaPartyModel [body] reads the byte at 0x36 like ChrObjGetAlphaGuest, the party file's copy
+field func_001CA2F0 LightSetSpotAnglesParty [body] light accessor copy writing the pair at 0x34 like LightSetSpotAngles
+field func_001D23A0 LightSetSpotAnglesTenant [body] light accessor copy writing the pair at 0x34 like LightSetSpotAngles
+field func_001E79B0 LightSetSpotAnglesOccOp [body] light accessor copy writing spotAngle like LightSetSpotAngles
+field func_001FACC0 LightSetSpotAnglesState [body] light accessor copy writing spotAngle like LightSetSpotAngles
+field func_0022FA30 LightSetSpotAnglesMiniGameDraw [body] light accessor copy writing the pair at 0x34 like LightSetSpotAngles
+field func_001CD498 PartyGuestPhysics [caller] PartyUpdate calls it for character 9 only: move command, gravity, sphere collision, motion and facing
+field func_001D2078 AreaTriggerBoxInsideAreas [body] tests that all eight corners of a moved box lie in some event area of target 5
+field func_001D5278 ChrTenantFindByMessage [body] tenant whose message number at 0x4A matches, used by a message command to set its area
+field func_001D52B8 ChrTenantModelSetAlloc [caller] takes the next 0x58-byte model set of the frame list for a layered tenant in setup
+field func_001D9090 ChrTenantOpDisappear [body] counterpart of ChrTenantOpAppear: fades the model slots out over 30 frames and clears the shown flags
+field func_001D9168 ChrTenantOpShowIcon [body] shows the given icon number above the tenant for a time through the flag FieldHeadIconsDraw reads
+field func_001DF0C8 MapPolyBoundsTouchSphere [body] whether a sphere reaches the triangle's centroid-to-vertex radius
+field func_001DF268 MapPolyPlaneTouchSphere [body] whether a point is within the radius of the triangle's plane, storing its normal
+field func_001BF028 MenuWindowAdd [body] fills the first free of the four menu windows and returns its index
+field func_001F7FB0 SndCueListFind [body] the cue list with a given id from a table of lists, beside SndCueListPlay
+field func_001FC290 FieldTransitionGridDraw [body] moves the 15x20 tiles of gFieldTransitionGrid by mode and draws the captured image
+field func_0021C0E8 ShadowDrawTenants [body] draws the shadows of visible tenants and their layered models when the debug shadow bits ask
+field func_002220E8 FogApply [body] uploads the fog table from gFogFar and gFogColor and marks fog dirty
+field D_00236CC2 gMsgStateFlags [body] offset 2 of gMsgState, the MsgState flags byte (include/field_msg.h)
+field D_00236CD1 gMsgBoxFlags [body] offset 1 of gMsgBoxes, the first box's flags (include/field_msg.h)
+field D_00236CEA gMsgWindowFlags [body] offset 2 of gMsgWindow, the MsgWindow flags halfword, tested for WIN_PAGE_DONE by ScreenSaverUpdate
+field D_00236E4C gSaveMembersPtr [body] points at save byte 0x524, the members bits FieldIniApply sets
+field D_00237244 gSndSlots [body] offset 0xC of gSndManager, array of SndSlot indexed by handle in SndSlotIsFree and SndAssign
+field D_00237388 gSaveCardPort [body] argument of SaveCardClose in MenuCloseStep, 0..7 picks a card unit in func_001B51A8
+field D_002373E0 gMenuCardGaugeState [body] 0 off, 1 waiting, 2 drawn state of the percentage gauge in MenuCardDrawWindows
+field D_002378BC gMenuResourceReadStep [body] step counter of MenuLoadResourcesStep
+field D_00237B80 gMenuSkillTextAnim [body] rendered text cells MenuSkillDrawPage draws with MenuDrawTextCell
+field D_00237BE8 gMenuEquipTextAnim [body] rendered text cells of the equipment page (MenuEquipDrawWindows, MenuEquipDrawPage)
+field D_00238970 gShopBoughtText [body] text ShopUpdate code draws after a purchase or sale went through
+field D_00238974 gShopCannotUseText [body] text drawn when ItemCanMemberUse says the chosen member cannot use the item
+field D_00238978 gMemberDefaultNames [body] table of nine-character names copied into each of the 13 members' name field
+field D_00238AA0 gPartyTrailBuffer [body] 0x2600 byte block reset by ChrTrailReset and stored in gParty
+field D_00238AA8 gEvtAreaBoxNormals [body] the six face directions of a box area in AreaTriggerBoxDistance and AreaTriggerBoxFacing
+field D_00238C10 gEvtAreaBoxCorners [body] eight corner sign vectors multiplied by a box area's half extents
+field D_00238CA0 gChrTenantOpFuncs [body] function table indexed by the op of a tenant AI script in ChrTenantAiUpdate
+field D_00238D18 gChrTenantOpRunsAtOnce [body] per op flag, ChrTenantAiUpdate runs the next command in the same frame only when it is 1
+field D_00238D56 gChrTenantIconShown [body] set and cleared by the tenant command func_001D9168, func_001DA7D0 draws the icon while set
+field D_00238D58 gChrTenantSpecialSounds [body] sound handle per companion 0xF0 up in ChrTenantAiUpdateSpecial, freed by func_001DAA18
+field D_00238D98 gChrTenantSpecialSounds2 [body] second sound handle per companion, same function, freed by func_001DAA68
+field D_00238DD8 gChrTenantIcon [body] position copied from the model and icon number in the fourth word, drawn 250 above it with njDrawSprite3D
+field D_00239350 gFldTreasurePulseTimer [body] counts 15 frames in FldTreasureUpdate
+field D_00239354 gFldTreasurePulseShrink [body] flips when that timer wraps, chooses shrinking or growing the treasure's scale
+field D_00239380 gFieldAfsPartitions [body] table of partition number, archive name and file count loaded by func_001F9090
+field D_00239410 gFieldMemBlock [body] the 0x380000 byte block FieldMemLayoutInit allocates and carves up
+field D_00239414 gFieldMemLeft [body] 0x380000 less what FieldMemLayoutInit carved from that block
+field D_00239418 gFieldBufferBlock [body] 0x3800 byte block split into camera matrix stack, texture and node shape buffers
+field D_002394B8 gEvtAreaShapeCodes [table] EvtAreaLoad maps a room file's area type through it into shape
+field D_002394C8 gEvtAreaCheckCodes [table] EvtAreaLoad maps the chk value through it
+field D_002394D8 gEvtAreaAttrCodes [table] EvtAreaLoad maps the attr value through it
+field D_002394E8 gEvtAreaModeCodes [table] EvtAreaLoad maps the mode value through it
+field D_002395A4 gFieldTimeOfDayFileSize [body] size from the map header, given to FileChunkParse by the time of day preset loader func_00225C00
+field D_002395A8 gFldBgFileSize [body] size from the map header, given to FileChunkParse by FldBgLoadData
+field D_002396D8 gFieldIniDevMode [body] ini switch, when off FieldIniApply turns off every other debug setting
+field D_002396E0 gFieldIniExp [caller] ini number added to members' experience when debugging
+field D_002396F1 gFieldIniMonsterContact [body] ini switch passed to FieldMonsterContactSet
+field D_002397E8 gFieldAreaMapOpen [body] beside gFieldMenuOpen, cleared by AreaMapClose, value 2 stops MsgTick like an open shop
+field D_0023980B gFieldShadowFlags [body] bit 0 gates ShadowDrawParty, bits 1 and 2 the tenants' shadows, rebuilt each frame by FieldStatePlay
+field D_0023982C gMsgBuiltinPending [body] value MsgRunBuiltin puts into its built-in message and then resets to -1
+field D_00239DBC gCamFieldEye [body] camField plus 4, FieldCamera eye, returned by CamGetEye
+field D_00239E08 gCamDistance [body] camField plus 0x50, FieldCamera dist, the depth base of positional sound in SndPlayAt
+field D_00239E14 gCamZoom [body] camField plus 0x5C, FieldCamera zoom, set by CamSetScreenScaled and used by ParticleDrawQuads
+field D_00239E30 gCamScreenWidth [body] word 1 of gCamScreen (the njSetScreen record), half of it over tan of half the fov gives the distance
+field D_0023A118 gFieldPartyExtraModelPools [body] two ModelPools FieldPartyExtraModelsLoad sets up, PartyDrawPass selects
+field D_0023A34C gFieldDataDir [body] fourth directory of FieldGdFsDirsLoad, holds the sound banks, common textures and extra party models
+field D_0023B1B8 gFldRainVelocity [body] x/y/z added to every drop's tail each frame (FldRainUpdate), set from the rain setup
+field D_0023B1F0 gFldRainSplashMode [body] 2 bits: 0 no splashes, bit 0 flat quads, bit 1 upright quads (FldRainDrawAll, FldRainSetSetup)
+field D_0023B290 gFldSkyOn [body] 1 once the sky texture is loaded; FldSkyDraw returns when 0, func_00225AC0 releases the texture
+field D_0023AF17 gModelPointLightsApplied [body] set after point lights are applied to a model, cleared when they are reset with mode 0 (ModelDrawChunks)
+field D_0023B1CC gFldRainSplashRate [body] splashes per frame added to an accumulator in FldRainUpdate; sizes the splash array
+field D_0023AF18 gModelDrawLightMode [body] light mode of the model being drawn, copied from the object's mode and overridden by node draw flags
+field D_0023AFE8 gModelLightingOn [body] gates point light collect and apply in ModelDrawChunks, cleared by the self-lit draw flags
+field D_0023B1A8 gFldRainFloorHeight [body] height relative to the camera look-at point below which a drop is killed (FldRainUpdate)
+field D_0023B1B0 gFldRainDropRate [body] drops per frame added to the spawn accumulator (FldRainUpdate)
+field D_0023B1C4 gFldRainStreakLength [body] length the velocity is normalised to for the drawn head of each drop
+field D_0023B1E0 gFldRainHeadShade [body] grey level of the RGB of each line's head vertex (FldRainDrawAll)
+field D_0023B1E4 gFldRainTailShade [body] grey level of the RGB of each line's tail vertex (FldRainDrawAll)
+field D_0023B378 gGphWipeShards [body] shard array of GphWipeShatterDraw, allocated at start and freed at end
+field D_0023AD1C gFldTreasureChunkTexIds [body] texture id list chunk preceding a model, remapped against gFldTreasureTexIds in FldTreasureModelsLoad
+field D_0023AF11 gModelColorOverride [body] set from model flag 0x40, the model is lit by its own colour (ChrModelDraw, ModelDrawChunks)
+field D_0023B190 gFldRainDropAccum [body] fractional drop count carried between frames
+field D_0023B1D0 gFldRainCameraMode [body] 0 streaks lean with camera motion, 1 drops shift with the camera (FldRainUpdate)
+field D_0023B1F4 gFldRainQuadsOn [body] 1 also calls FldRainDraw, which draws each drop as quads (FldRainDrawAll)
+field D_0023B390 gMiniGameSound [body] handle from SndAlloc(0x6C2) in the arm wrestling setup, played and freed by MiniGameUpdate
+field D_0023B8F0 gLaneGameTargetSpeeds [body] per-level out and back speeds with random ranges (LaneGameTargetsUpdate)
+field D_0023B970 gLaneGameTargetWaits [body] per-rank out and back waits with random ranges (LaneGameTargetsUpdate)
+field D_0023B174 gScreenFadeAlpha [body] alpha byte ScreenFadeDraw computes from the fade level
+field D_0023B1D4 gFldRainAdditive [body] nonzero draws the lines with destination blend mode 10 (FldRainDrawAll)
+field D_0023B1D8 gFldRainHeadAlpha [body] scaled by each drop's alpha into the head vertex colour
+field D_0023B1DC gFldRainTailAlpha [body] scaled by each drop's alpha into the tail vertex colour
+field D_0023B1EC gFldRainShowRoofs [body] nonzero draws the edges of the rain triangles (FldRainDrawAll)
+field D_0023B200 gFldLensFlareScale [body] set by FldLensFlareSet, multiplies the flare spacing in FldLensFlareDraw
+field D_0023BA78 gLaneGameRunnerShake [body] +1/-1 side the delayed runner is jittered to, 0 when still (LaneGamePlayerUpdate)
+field D_0023A364 gMemberLevelTable [body] menu file of 99 per-level stat rows per member, read by MenuCommitPartyChanges
+field D_0023A394 gFieldMapCompassPlaces [body] map data array set on map load and walked by FieldCompassCollectPlaces
+field D_0023A39C gFieldMapCompassPlaceCount [body] count of those entries, from the map header
+field D_0023B194 gFldRainSplashAccum [body] fractional splash count carried between frames
+field D_0023B2A0 gFldSkyOffsetV [body] vertical texture coordinate offset of the sky, from the map setting
+field D_0023B2B4 gFldSkyRepeat [body] number of texture repeats around 360 degrees (FldSkyDraw)
+field D_0023A35C gMemberStartTable [body] menu file of each member's starting exp and six equipment ids, read by MenuCommitPartyChanges
+field D_0023AF13 gModelLightMode [body] bits 3-4 of the model flags, taken as the light mode of its draws
+field D_0023AF14 gModelPointLightResult [body] result of FldPointLightCollect for the model being drawn
+field D_0023AF6C gModelOverrideIntensity [body] first of the model's four override colour floats, added to the ambient intensity
+field D_0023AF70 gModelOverrideColorR [body] red given to njCnkSetEasyLightColor when the override is on
+field D_0023AF74 gModelOverrideColorG [body] green given to njCnkSetEasyLightColor when the override is on
+field D_0023AF78 gModelOverrideColorB [body] blue given to njCnkSetEasyLightColor when the override is on
+field D_0023B298 gFldSkyWidth [body] width of one sky quad in FldSkyDraw
+field D_0023B29C gFldSkyHeight [body] height of one sky quad in FldSkyDraw
+field D_0023B2B0 gFldSkyLoadPhase [body] switch state of the loader that reads the sky file and passes it to the sky setup
+field D_0023B9A0 gLaneGameDropWaits [body] per-level frames before the falling object drops again (func_00230DE8, func_00231228)
+field D_0023A8B0 gFieldPartyExtraFileIds [body] texture and model file ids of the two extra party models (FieldPartyExtraModelsLoad)
+field D_0023B2B8 gFieldEntryBackHeading [body] leader heading plus half a turn set on map entry, later rotates an offset in func_00227B20
+field D_0023B2BC gFldGuestFlyStep [body] last step of the scripted guest movement in func_00227B20, 0 runs its setup
+field D_0023B2C8 gParticleHeap [body] pair of start and next pointers, ParticleReset rewinds the second to the first with the particle tables
+field D_0023AD58 gCamScrState16Script [body] built-in script CamScrExec runs for state 16
+field D_0023ADD0 gCamScrState17Script [body] built-in script CamScrExec runs for state 17
+field D_0023B150 gFldBgKindFrameCounts [body] frame count per background sprite kind (FldBgLoadData)
+field D_0023B6A8 gMiniGameGaugeFrameVerts [body] three textured strips drawn behind the three arm wrestling gauges
+field D_0023B7C8 gMiniGameGaugeFrameTops [body] y of each of those three strips
+field D_0023B7D8 gMiniGamePlayerDrainByLevel [body] per-level stamina drain factor of the player, stored at setup
+field D_0023B818 gMiniGameRivalDrainByLevel [body] per-level stamina drain factor of the rival, stored at setup
+field D_0023B7F8 gMiniGameRecoveryByLevel [body] per-level stamina regained each bonus frame (MiniGamePullUpdate)
+field D_0023BA00 gLaneGameStartQuad [body] quad drawn before play begins (LaneGameUpdate state 7)
+field D_0023BA28 gLaneGameFinishQuad [body] quad drawn after the time runs out (LaneGameUpdate state 20)
+field D_00240300 gMenuEquipWindowPlaces [body] window layout MenuEquipDrawWindows and MenuEquipDrawPage copy
+field D_002405F8 gMenuUpgradeWindowPlaces [body] window layout MenuUpgradeDrawWindows copies
+field D_002406C0 gMenuUpgradeIcons [body] three icon numbers MenuUpgradeDrawWindows copies and draws
+field D_002408B8 gMenuTacticsFaceAnims [body] face sprite animations MenuTacticsDrawWindows copies
+field D_00240A38 gMenuTacticsUnused [body] constant MenuTacticsDrawChoices copies to the stack and never reads
+field D_00240AB8 gMenuOptionsPageAnims [body] text cells MenuOptionsDrawPage copies
+field D_00240AF8 gMenuOptionsChoiceLengths [body] widths of the option choices used for the highlight bar
+field D_00240B50 gMenuCardWindowPlaces [body] window layout MenuCardDrawWindows and MenuCardDrawPage copy
+field D_00240BC0 gMenuCardUnused [body] constant MenuCardDrawPage copies to the stack and never reads
+field D_00240E00 gMenuMemberStatAnim [body] label cell MenuDrawMemberStat copies
+field D_00240E40 gMenuSetSkillBarAnim [body] bar cell MenuDrawSetSkillRow copies
+field D_00240E58 gMenuBookSkillBarAnims [body] two bar cells MenuDrawBookSkillRow copies
+field D_00241FA8 gMenuSkillIconAnim [body] sprite table drawn with the skill's icon number in the skill rows
+field D_002417A8 gMenuMiscIconAnim [body] sprite table of the numbered icons drawn by func_001BBDF8
+field D_00242300 gMenuNumberThinAnim [body] first of the two cells MenuDrawNumberEx copies
+field D_00242318 gMenuNumberWideAnim [body] second of the two cells MenuDrawNumberEx copies
+field D_002425D0 gMenuTutorialPointerOffsets [body] per wheel page x offsets of the pointer corners in MenuTutorialDraw
+field D_0023FBC8 gMsgPortraitUnused [body] constant MsgPortraitUpload copies to the stack and never reads
+field D_00242258 gFieldStatusIconAnim [body] sprite table drawn per set status bit above a party member (func_001DA7D0)
+field D_0023B1BC gFldRainVelocityY [body] second float of the velocity vector at 0x23B1B8, set from the rain setup by FldRainSetSetup
+field D_0023B1C0 gFldRainVelocityZ [body] third float of the velocity vector at 0x23B1B8, set from the rain setup by FldRainSetSetup
+field D_00249830 gMiniGamePullers [body] the two puller records (power, stamina, drain, grip) MiniGamePullUpdate steps; gMiniGamePlayer and gMiniGameRival point into it
+field D_00249868 gMiniGamePlayerActor [body] party member 1 posed for the arm wrestling in func_0022DA78
+field D_0024986C gMiniGameRivalActor [body] room character 0x65 posed opposite in func_0022DA78, faces the player
+field D_00249870 gMiniGameBystander [body] party member 2, placed aside at level 0 only
+field D_002497E0 gMiniGameResult [body] -1 at setup, 1 or 0 by wins at the end, returned by MiniGameUpdate
+field D_002497E8 gMiniGameSavedPositions [body] both wrestlers positions saved at setup and restored in state 32
+field D_00249800 gMiniGameSavedAngles [body] both headings saved at setup and restored in state 32
+field D_00249808 gMiniGameRound [body] cleared at setup, incremented before each rematch, picks the round number panel
+field D_00249818 gMiniGameArmBoost [body] factor on the arm movement, starts at 6 and decays to 1
+field D_0024981C gMiniGameClockMinutes [body] incremented when the seconds count reaches 60
+field D_0024981E gMiniGameClockSeconds [body] incremented every 30 frames of the pulling state
+field D_00249820 gMiniGameClockFrames [body] counts pulling frames up to 30
+field D_00249822 gMiniGameStartTiming [body] frames between the press and the go signal, MiniGameSetScales sets both scales from it
+field D_00249828 gMiniGameGoTimer [body] set to 30 when the bars close, a panel is drawn and it counts down
+field D_0024982A gMiniGameScriptedDelay [body] 600 frames at level 0 before the arm starts being forced down
+field D_00249880 gLaneGameRunnerZ [body] runner z kept while the stunned shake moves it, restored after
+field D_00249884 gLaneGameResult [body] -1 at setup, 1 or 0 by score against the goal, returned by LaneGameUpdate
+field D_00249888 gLaneGameSavedPosition [body] runner position saved at setup, restored at the end
+field D_00249894 gLaneGameSavedAngle [body] runner heading saved at setup, restored at the end
+field D_00249898 gLaneGameSecondsLeft [body] starts at 30, drops every 30 frames, game ends at 0 and it is drawn
+field D_0024989A gLaneGameSecondFrames [body] 30 frame divider of gLaneGameSecondsLeft
+field D_0024989E gLaneGameTimer [body] counts down one a frame, states of LaneGameUpdate wait for 0
+field D_002498AC gLaneGameCatchPressTimer [body] a press holds it at 5, the runner starts a catch while positive
+field D_002498AE gLaneGameCatchPause [body] 10 frames the runner waits after a missed catch
+field D_002498B8 gLaneGameTargets [body] the three records LaneGameTargetsUpdate steps and LaneGameTryCatch tests
+field D_002498F8 gLaneGameTargetModels [body] parts 1 to 3 of room object 1, placed from the target records
+field D_00249908 gLaneGameItemModels [body] parts 4 to 6 of the same object, shown per target and hidden again, LaneGameTryCatch sets their flag
+field D_00249914 gLaneGameHazard [body] room object 2 that drops onto a lane and stuns the runner on contact
+field D_00249918 gLaneGameHazardState [body] switch value of the hazard update func_00230DE8
+field D_0024991A gLaneGameHazardDelay [body] frames until the next drop
+field D_00249920 gLaneGameHazardVelocity [body] three floats added to the hazard position, with gravity
+field D_00249418 gChrPartQuat [body] quaternion buffer of ChrModelGetPartXform
+field D_002493F8 gViewScreenScaleX [body] copied from the pointer at 0x102020 by ViewFrustumUpdate, divides the half width
+field D_002493FC gViewScreenScaleY [body] copied from the pointer at 0x102024, divides the half height
+field D_00249460 gLightSpecThreshold [body] LightSetSpecThreshold and LightGetSpecThreshold
+field D_00249464 gLightSpecThresholdY [body] second component in LightGetSpecThreshold
+field D_00249468 gLightSpecThresholdZ [body] third component in LightGetSpecThreshold
+field D_00249470 gLightSpecOffset [body] LightSetSpecOffset and LightGetSpecOffset
+field D_00249474 gLightSpecOffsetY [body] second component in LightGetSpecOffset
+field D_00249478 gLightSpecOffsetZ [body] third component in LightGetSpecOffset
+field D_00249504 gFldBgChunkList [body] chunk list FldBgLoadData parses the background data into
+field D_00249738 gFldRainSplashCorners [body] four corner offsets added to each splash position for its upright quad
+field D_00249768 gFldRainPrevLookAt [body] camera target of the last frame, FldRainUpdate takes the camera motion from it
+field D_00249774 gFldRainCameraYaw [body] camera yaw in degrees stored by FldRainStart and FldRainUpdate
+field D_00249780 gFldSkyRead [body] read handle of the file func_00225C00 loads the sky from
+field D_00249784 gFldSkyChunkList [body] chunk list func_00225C00 parses the sky file into
+field D_00249788 gFldSkyTexId [body] texture id of the sky picture, released by func_00225AC0
+field D_0024978C gFldSkyTexNum [body] texture number FldSkyDraw draws with
+field D_00249790 gFldSkyTexName [body] texture name record whose entry func_00225C00 fills with the sky texture
+field D_002497A0 gParticlePoint [body] scratch point vector of ParticleEmitterUpdate
+field D_002497B0 gParticleDirection [body] scratch direction vector of ParticleEmitterUpdate
+field D_002497D0 gGphWipeShatterPoints [body] the jittered 21 by 16 point grid of GphWipeShatterDraw
+field D_00246A98 gMenuResourceReads [body] eleven read handles of MenuLoadResourcesStep
+field D_00246C80 gWornCostRate [body] result WornItemCostRate builds and returns
+field D_00246814 gMenuUpgradeLastPage [body] MenuUpgradeDrawWindows keeps the previous gMenuPage for the heading test
+field D_0024681C gMenuCardFullFrames [body] MenuCardDrawWindows counts frames with the gauge full
+field D_00246820 gMenuCardDoneFrames [body] cleared when the gauge completes, counted each frame up to the 15 frame cutoff
+field D_00246824 gMenuCardDoneActive [body] set when the gauge completes, cleared after 15 frames with func_001B51A8(0)
+field D_00246738 gSndSoundControl [body] map sound control value SndApplyMapSettings passes to sdControl command 1
+field D_00246D74 gAreaBoxSideNormalX [body] AreaTriggerBoxFacing stores the normal of the nearest side
+field D_00246D78 gAreaBoxSideNormalY [body] AreaTriggerBoxFacing stores the normal of the nearest side
+field D_00246D7C gAreaBoxSideNormalZ [body] AreaTriggerBoxFacing stores the normal of the nearest side
+field D_00246D80 gAreaBoxSideExtent [body] half extent of that side
+field D_00246D84 gAreaTriggerArea [body] the found area of AreaTriggerUpdate (parked), skipped by the corner tests
+field D_00246D90 gChrTenantModelSets [caller] count and 0x58 byte records allocated beside chrTenants, func_001D52B8 hands one to each multi part character
+field D_00246DB0 gPartyStatusSeen [body] member status bits last seen per party slot
+field D_00246DC0 gPartyStatusNew [body] status bits newly set, drawn as icons over the member
+field D_00246DE8 gMapWallEndPoint [body] wall end point MapCollPushCircle is called again with when past the wall
+field D_002471B4 gFldMoveCmdGatherX [body] leader position saved by FldMoveCmdUpdateGlobal2, members vanish on reaching it
+field D_002471B8 gFldMoveCmdGatherY [body] same saved position
+field D_002471BC gFldMoveCmdGatherZ [body] same saved position
+field D_00247268 gFieldTransitionTexList [body] passed to njSetTexture by the screen breaking draw of func_001FC290
+field D_002480E0 gModelNodeStack [body] parent stack of ModelNodeByIndex
+field D_00248570 gFieldPartyModelBuffer [body] the 0xB3C00 byte block split among the party model slots
+field D_00248578 gFieldPartyModelBufferEnd [body] set to the end of that block
+field D_00248584 gFieldPartyModelArenas [body] per index arena FieldPartyModelDataLoad allocates the model file from
+field D_00248730 gFieldPartyExtraTexDataList [body] base of the two entry array FieldPartyExtraModelsLoad fills, entry 1 is gFieldPartyExtraTexData
+field D_00248738 gFieldPartyExtraTexSizes [body] file size stored beside it
+field D_00248FB4 gCamScrStartRoll [body] roll of the camera copy CamScrSaveCamera(0) makes, used for CAM_SCR_SAVESTART
+field D_00248FBC gCamScrStartClipNear [body] clipNear of that copy
+field D_00248FC0 gCamScrStartClipFar [body] clipFar of that copy
+field D_00248FE8 gCamScrStartDist [body] dist of that copy
+field D_00248FEC gCamScrStartPitch [body] pitch of that copy
+field D_00248FF0 gCamScrStartYaw [body] yaw of that copy
+field D_00248FF4 gCamScrStartZoom [body] zoom of that copy
+field D_00249024 gCamScrMapRoll [body] roll of the copy CamScrSaveCamera(1) makes on entering the room, used for CAM_SCR_SAVEMAP
+field D_0024902C gCamScrMapClipNear [body] clipNear of that copy
+field D_00249030 gCamScrMapClipFar [body] clipFar of that copy
+field D_00249058 gCamScrMapDist [body] dist of that copy
+field D_0024905C gCamScrMapPitch [body] pitch of that copy
+field D_00249060 gCamScrMapYaw [body] yaw of that copy
+field D_00249064 gCamScrMapZoom [body] zoom of that copy
+all func_002590D8 njGenerateFogTable3 [table] slot right after njGenerateFogTable2, every caller passes (fog table, near, far)
+all func_002590A8 njGarbageTexture [table] slot between njFree and njGenerateFogTable, callers pass (texture memory list, its count) around texture loading
+all func_0025CCC0 njSetFogDensity [table] stub slot between njSetFogColor and njSetFogTable, fog code passes it a value made from the far distance
+all func_002590B0 thFogDensityFromDepth [caller] takes minus the fog far distance and its result goes straight to the fog density setter
+all func_00254E88 gdFsEntryErrFunc [caller] slot in the gdFs range before gdFsFinish, movie player registers its disc error callback with it and clears it on shutdown
+all func_0025F630 sdSetOutputMode [caller] sd slot, option menu passes four-letter codes for stereo or mono beside syCfgSetSoundMode
+all func_00259440 njGetTextureLoadStatus [caller] returns a static record whose three error words are checked after every njLoadTexture call
+all D_002E6E40 njTextureLoadStatus [body] the static record that getter returns
+all func_00259410 thTexSlotSetFormat [body] calls thTexSetFormat on a texture slot from a PVR header's three fields, between header load and njLoadTexturePartLow
+all func_0025A098 thTexLoadIsDone [caller] returns 1, field loader spins on it until 1 right after njLoadTexturePartLow
+all func_0025B6E0 njReleaseTextureListNum [body] releases a texture by number looked up with thTexListGetNum, sibling of njReleaseTextureNum and njReleaseTextureNumG
+all func_002585F8 thDrawQuadTextureProjected [body] njDrawQuadTexture clipping and submit but second vertex depth from thProjectDepth, field particles pass their projected 1 over z
+all func_0025EE40 sysBiosFontLock [caller] sysDrawFontChar draws only when it returns 0, else prints an error
+all func_0025EE48 sysBiosFontUnlock [caller] called by sysDrawFontChar after reading the glyph bits
+all func_0025EE50 sysBiosFontGetData [caller] its return is stored as the font bitmap pointer in sysWarningTextInit
+all func_0025EE58 sysBiosFontGetCharOffset [caller] result for a character is added to the font bitmap pointer
+all func_0025EE60 sysBiosFontGetCharSize [caller] fills the width and height that sysDrawFontChar loops over
+all func_0025FB98 gsZoomTransitionStart [caller] loads the 28-frame counter of the screen zoom when the field starts its battle transition
+all func_0025FCF8 gsZoomTransitionDraw [body] each swap while the counter runs, counts down and redraws the previous frame enlarged by the count
+all D_002AF4BC padSwapTriggers [body] bit 0 makes padGetPeripheral exchange the two trigger values
+all D_002E4F34 padRepeatHeld [body] direction bits held last call, compared to run the auto-repeat timer
+all D_002E658C mcGetDiskInfoBusy [body] set on entry of mcGetDiskInfo and cleared on exit, a second call takes the cached path
+all D_002E66E0 gdFsDirFileNames [body] table of 256 file name pointers gdFsLoadDir copies into the directory listing
+all D_002E6B20 njViewMatrix [body] njSetCamera saves the finished view matrix from the matrix stack here
+all D_002E6C58 njCameraMotionLast [body] njCameraMotion stores a copy of the camera it just filled here
+all D_0028B420 _sceMpegPixelMax [body] vector the MPEG add-block routine clamps pixel sums to with pminh before pmaxh with zero
+all D_0040D380 pdPadData [body] the four per-port records pdUpdatePad fills and pdExecServer turns into pdPeripherals
+all D_01146940 _sceCdReadChainData [body] send block sceCdReadChain builds from the chain list and read mode and passes to the N command RPC (0x314 bytes)
+all D_0040C250 njPrintPacket [body] njPrintFlush builds each string's packet here and sends it with vifDirectAddQwords
+all D_004018EC sdStzSector [body] first disc sector of GR2.STZ, added to the stream's offset in sdPrepare's IOP command 0x208 (include/mod_voice.h says the same)
+all D_00DBCE5C thTexViewLastIndex [body] thTexDebugView saves thTexViewIndex here before searching and restores it if the search runs off the list
+all D_002E70DC vifPacketWords [body] vifPacketEnd stores the finished packet's length in words; videoPktPost prints what is left of 0x80000
+all D_00820B84 vifPacketEndTag [body] vifPacketEnd stores the DMA tag that closes the packet, next to vifDmaTagPtr
+all D_0040FF70 dbgUiPacket [body] dbgUiUpdate fills it with the debug window packet and videoPktPost sends it through vifDirectAddQwords
+all D_002E7090 sysShowFrameStats [body] videoPktPost prints the frame count, memory and load figures only when it is non-zero
+all D_00420180 gsBothFieldsPacket [body] GIF packet func_0025FCF8 builds and sends while gsSwapBothFields counts down
+all D_0040FB70 gsZbufReg [body] gsDoubleBuffer +0x70, the first draw environment's zbuf register; gsGetZbufPage returns its ZBP field
+all D_002E7128 SpecOffset [caller] the three values SpecSetOffset stores
+all D_002E7138 SpecThreshold [caller] the three values SpecSetThreshold stores
+all D_002E7144 SpecExponent [caller] the value SpecSetExponent stores (modulo 5)
+all D_002E7148 LightCalcThreshold [caller] the value LightSetCalcThreshold stores
+all D_002E7F30 pvrSwizzle4PageOrder [body] pvrSwizzle4Page looks up each source block's number here
+all D_002E7FB0 pvrSwizzle4PageColumn [body] pvrSwizzle4Page: column of that block in the output page (times 0x20 bytes)
+all D_002E8030 pvrSwizzle4PageRow [body] pvrSwizzle4Page: row of that block in the output page (times 0x800 bytes)
+all D_002E80B0 pvrUnswizzle4PageOrder [body] pvrUnswizzle4Page looks up each output block's number here
+all D_002E8130 pvrUnswizzle4PageColumn [body] pvrUnswizzle4Page: column of that block in the source page (times 0x20 bytes)
+all D_002E81B0 pvrUnswizzle4PageRow [body] pvrUnswizzle4Page: row of that block in the source page (times 0x800 bytes)
+all D_003FF068 __ieee754_expf_halF [table] the halF pair of fdlibm's ef_exp, as the file's own define names it
+all D_003FF080 __ieee754_expf_ln2HI [table] the ln2HI pair of fdlibm's ef_exp, as the file's own define names it
+all D_003FF088 __ieee754_expf_ln2LO [table] the ln2LO pair of fdlibm's ef_exp, as the file's own define names it
+all D_003FF740 __kernel_tanf_T [table] the coefficient table T of fdlibm's kf_tan, as the file's own define names it
+modules func_01002F90 BtlMod100Move62Draw [table] stored by its move proc in unit +0x104, body only draws
+modules func_01004C70 BtlMod100Move62Reaction [caller] handed to BtlUnitSetReactionHandler for the units hit
+modules func_01004EB0 BtlMod100Move62Reaction2 [caller] handed to BtlUnitSetReactionHandler for the units hit
+modules func_01004FD8 BtlMod100Move62Reaction3 [caller] handed to BtlUnitSetReactionHandler for the units hit
+modules func_010052C0 BtlMod100Move62Reaction4 [caller] handed to BtlUnitSetReactionHandler for the units hit
+modules func_01008790 BtlMod100Move63Draw [table] stored by its move proc in unit +0x104, body only draws
+modules func_0100C7E0 BtlMod100Move64Draw [table] stored by its move proc in unit +0x104, body only draws
+modules func_01020F38 BtlMod102Move67Draw [table] stored by its move proc in unit +0x104, body only draws
+modules func_01023B78 BtlMod102Move68Draw [table] stored by its move proc in unit +0x104, body only draws
+modules func_010267F0 BtlMod102Move69MovieFrame [caller] given to movSetSizeCallback, acts by the frame number it is passed
+modules func_01027B18 BtlMod102Move70MovieFrame [caller] given to movSetSizeCallback, acts by the frame number it is passed
+modules func_01030228 BtlMod103After [table] hook at unit +0xf4, the hook the unit update runs after the state handler
+modules func_010307F0 BtlMod103UnitCallback [table] stored in btlUnitCallbacks by BtlMod103Init, the per unit function the unit update runs
+modules func_01030A00 BtlMod103Draw [table] hook at unit +0xfc by BtlMod103Init, body draws the module's objects
+modules func_01036020 BtlMod103Move73Draw [table] stored by its move proc in unit +0x104, body only draws
+modules func_01038CA0 BtlMod103Move74Draw [table] stored by its move proc in unit +0x104, body only draws
+modules func_0103B8B0 BtlMod103Move75Draw [table] stored by its move proc in unit +0x104, body only draws
+modules func_0103BB20 BtlMod103Move75MovieFrame [caller] given to movSetSizeCallback, acts by the frame number it is passed
+modules func_0103D788 BtlMod103Move76Draw [table] stored by its move proc in unit +0x104, body only draws
+modules func_0103D9F8 BtlMod103Move76MovieFrame [caller] given to movSetSizeCallback, acts by the frame number it is passed
+modules func_0103F098 BtlMod103Move77Draw [table] stored by its move proc in unit +0x104, body only draws
+modules func_0103F308 BtlMod103Move77MovieFrame [caller] given to movSetSizeCallback, acts by the frame number it is passed
+modules func_01040B38 BtlMod103Move78MovieFrame [caller] given to movSetSizeCallback, acts by the frame number it is passed
+modules func_01040E68 BtlMod103Move78Reaction [caller] handed to BtlUnitSetReactionHandler for the units hit
+modules func_010428A8 BtlMod103Move166Draw [table] stored by its move proc in unit +0x104, body only draws
+modules func_01050F18 BtlMod105Move79Draw [caller] stored by its move proc in unit +0x104, body only draws
+modules func_010534C0 BtlMod105Move80Draw [table] stored by its move proc in unit +0x104, body only draws
+modules func_010549A8 BtlMod105Move80Reaction [caller] handed to BtlUnitSetReactionHandler for the units hit
+modules func_01057198 BtlMod105Move82Draw [table] stored by its move proc in unit +0x104, body only draws
+modules func_01061220 BtlMod106Move85Draw [table] stored by its move proc in unit +0x104, body only draws
+modules func_01064C90 BtlMod106Move86MovieFrame [caller] given to movSetSizeCallback, acts by the frame number it is passed
+modules func_01065040 BtlMod106Move86Reaction [caller] handed to BtlUnitSetReactionHandler for the units hit
+modules func_01065820 BtlMod106Move86Reaction2 [caller] handed to BtlUnitSetReactionHandler for the units hit
+modules func_01068E90 BtlMod106Move88MovieFrame [caller] given to movSetSizeCallback, acts by the frame number it is passed
+modules func_01071960 BtlMod107Move160Draw [table] stored by its move proc in unit +0x104, body only draws
+modules func_01072B88 BtlMod107Move91Draw [table] stored by its move proc in unit +0x104, body only draws
+modules func_01074828 BtlMod107Move92Draw [table] stored by its move proc in unit +0x104, body only draws
+modules func_01076E60 BtlMod107Move93Draw [table] stored by its move proc in unit +0x104, body only draws
+modules func_01078F50 BtlMod107Move94Draw [table] stored by its move proc in unit +0x104, body only draws
+modules func_010791C8 BtlMod107Move94MovieFrame [caller] given to movSetSizeCallback, acts by the frame number it is passed
+modules func_01083CA8 BtlMod108Move98Draw [table] stored by its move proc in unit +0x104, body only draws
+modules func_01087920 BtlMod108Move99Draw [table] stored by its move proc in unit +0x104, body only draws
+modules func_01090100 BtlMod109AttackProc [table] stored in unit +0xe8 by BtlMod109Command, approaches and resolves the hit
+modules func_010A0368 BtlMod10ACommand [table] hook:+0x14 stored by BtlMod10AEntry
+modules func_010A0A70 BtlMod10AUnitCallback [table] stored in btlUnitCallbacks by BtlMod10AInit, advances the 12 pieces
+modules func_010A0DC8 BtlMod10ADraw [table] hook at unit +0xfc by BtlMod10AInit, body draws the pieces
+modules func_010B0048 BtlMod10BCommand [table] does nothing but ActionSetHandler, the fallback of the other command hooks
+modules func_010D0088 BtlMod10DCommand [table] hook:+0x14 stored by BtlMod10DEntry
+modules func_010E0088 BtlMod10ECommand [caller] stores handlers in unit +0xe8 by command number, else ActionSetHandler
+modules func_010E0188 BtlMod10EIdleProc [table] the command hook installs it for command 128; moves about and calls AiEnemyChooseCommand
+modules func_010E0D88 BtlMod10EMove0Proc [table] the command hook installs it for command 165 with move index 0
+modules func_010E1758 BtlMod10EMove1Proc [table] the command hook installs it for command 165 with move index 1
+modules func_010F0048 BtlMod10FCommand [caller] stores handlers in unit +0xe8 by command number, else ActionSetHandler
+modules func_010F0128 BtlMod10FIdleProc [table] the command hook installs it for command 128; moves about and calls AiEnemyChooseCommand
+modules func_010F0B48 BtlMod10FMove0Proc [table] the command hook installs it for command 165 with move index 0
+modules func_01100088 BtlMod110Command [table] hook:+0x14 stored by BtlMod110Entry
+modules func_01110288 BtlMod111Init [table] allocates the unit work and installs the +0xf4 and +0xfc hooks
+modules func_01110430 BtlMod111IdleProc [caller] calls AiPickTarget and AiEnemyChooseCommand while moving about, as the command 128 handlers do
+modules func_011118B0 BtlMod111After [table] hook at unit +0xf4 by the init hook, moves the shot and resolves its hit
+modules func_01111E08 BtlMod111Draw [table] hook at unit +0xfc by the init hook, body draws
+modules func_01120078 BtlMod112Command [caller] stores handlers in unit +0xe8 by command number, else ActionSetHandler
+modules func_011205D8 BtlMod112Move1Proc [table] the command hook installs it for command 165 with move index 1
+modules func_01121470 BtlMod112Move1Draw [table] stored by its move proc in unit +0x104, body only draws
+modules func_01130188 BtlMod113IdleProc [caller] calls AiPickTarget and AiEnemyChooseCommand while moving about, as the command 128 handlers do
+modules func_01131FC0 BtlMod113Reaction [caller] handed to BtlUnitSetReactionHandler for the units hit
+modules func_011400A0 BtlMod114Init [table] hook:+0x1c stored by BtlMod114Entry
+modules func_01140E28 BtlMod114Move1Draw [table] stored by its move proc in unit +0x104, body only draws
+modules func_01150B28 BtlMod115Draw [table] stored by its move proc in unit +0x104, body only draws
+modules func_01160048 BtlMod116Command [caller] stores handlers in unit +0xe8 by command number, else ActionSetHandler
+modules func_01160128 BtlMod116Move1Proc [table] the command hook installs it for command 165 with move index 1
+modules func_01161160 BtlMod116Move2Proc [table] the command hook installs it for command 165 with move index 2
+modules func_01170F18 BtlMod117Draw [table] stored by its move proc in unit +0x104, body only draws
+modules func_011800B8 BtlMod118Command [table] hook:+0x14 stored by BtlMod118Entry
+modules func_01180C30 BtlMod118Draw [table] stored by its move proc in unit +0x104, body only draws
+modules func_011B00D8 BtlMod11BCommand [caller] stores handlers in unit +0xe8 by command number, else ActionSetHandler
+modules func_011B0270 BtlMod11BIdleProc [table] the command hook installs it for command 128; moves about and calls AiEnemyChooseCommand
+modules func_011B0E78 BtlMod11BCommand65Proc [table] stored in unit +0xe8 by the command hook for commands 65 and 66
+modules func_011B12A8 BtlMod11BMove0Proc [table] the command hook installs it for command 165 with move index 0
+modules func_011B1E90 BtlMod11BMove1Proc [table] the command hook installs it for command 165 with move index 1
+modules func_011B2930 BtlMod11BMove1Draw [table] stored by its move proc in unit +0x104, body only draws
+modules func_011B39D0 BtlMod11BMove2Proc [table] the command hook installs it for command 165 with move index 2
+modules func_011B4638 BtlMod11BMove2Draw [table] stored by its move proc in unit +0x104, body only draws
+modules func_011C1400 BtlMod11CDraw [table] stored by its move proc in unit +0x104, body only draws
+modules func_011C3D08 BtlMod11CDraw2 [table] stored by its move proc in unit +0x104, body only draws
+modules func_011E10B0 BtlMod11EDraw [table] stored by its move proc in unit +0x104, body only draws
+modules func_01200198 BtlMod120Init [table] allocates the unit work and installs the +0xf4 and +0xfc hooks
+modules func_01200220 BtlMod120Command [caller] stores handlers in unit +0xe8 by command number, else ActionSetHandler
+modules func_01200330 BtlMod120Move0Proc [table] the command hook installs it for command 165 with move index 0
+modules func_012008A0 BtlMod120After [table] hook at unit +0xf4 by the init hook, moves the shot and resolves its hit
+modules func_01200D90 BtlMod120Draw [table] hook at unit +0xfc by the init hook, body draws
+modules func_01201540 BtlMod120OtherMoveProc [table] the command hook installs it for command 165 with any other move index
+modules func_012024E0 BtlMod120Move1Proc [table] the command hook installs it for command 165 with move index 1
+modules func_01203490 BtlMod120Move1Draw [table] stored by its move proc in unit +0x104, body only draws
+modules func_01204540 BtlMod120Move2Proc [table] the command hook installs it for command 165 with move index 2
+modules func_01204F90 BtlMod120Move2Draw [table] stored by its move proc in unit +0x104, body only draws
+modules func_01220930 BtlMod122Draw [table] stored by its move proc in unit +0x104, body only draws
+modules func_01231CA0 BtlMod123Draw [table] stored by its move proc in unit +0x104, body only draws
+modules func_012426F8 BtlMod124Draw [table] stored by its move proc in unit +0x104, body only draws
+modules func_01245840 BtlMod124Draw2 [table] stored by its move proc in unit +0x104, body only draws
+modules func_01250048 BtlMod125Command [caller] stores handlers in unit +0xe8 by command number, else ActionSetHandler
+modules func_01250160 BtlMod125OtherMoveProc [table] the command hook installs it for command 165 with any other move index
+modules func_01250EB8 BtlMod125Move1Proc [table] the command hook installs it for command 165 with move index 1
+modules func_012520C8 BtlMod125Move1Draw [table] stored by its move proc in unit +0x104, body only draws
+modules func_01252450 BtlMod125Move2Proc [table] the command hook installs it for command 165 with move index 2
+modules func_012F14D8 BtlMod12FDraw [table] stored by its move proc in unit +0x104, body only draws
+modules func_013511D0 BtlMod135MoveDraw [table] stored in unit +0x104 by the move proc, draws its models
+modules func_013D50B8 BtlMod13DDraw [table] stored by its move proc in unit +0x104, body only draws
+modules func_014014E0 BtlMod140Draw [table] stored by its move proc in unit +0x104, body only draws
+modules func_01442E88 FxMod144Draw [table] stored in the effect record +0x24, which ScreenEffectDraw calls
+modules func_01451520 FxMod145Draw [table] stored in the effect record +0x24, which ScreenEffectDraw calls
+modules func_01461528 FxMod146Draw [table] stored in the effect record +0x24, which ScreenEffectDraw calls; does nothing
+modules func_01461558 FxMod146MovieFrame [caller] given to movSetSizeCallback, acts by the frame number it is passed
+modules func_014712A8 FxMod147MovieFrame [caller] given to movSetSizeCallback, acts by the frame number it is passed
+modules func_01482278 FxMod148Draw [table] stored in the effect record +0x24, which ScreenEffectDraw calls
+modules func_01491AA8 FxMod149Draw [table] stored in the effect record +0x24, which ScreenEffectDraw calls
+modules func_014A15A8 FxMod14AMovieFrame [caller] given to movSetSizeCallback, acts by the frame number it is passed
+modules func_014A1808 FxMod14AReaction [caller] handed to BtlUnitSetReactionHandler for the units hit
+modules func_014B0858 FxMod14BDraw [table] stored in the effect record +0x24, which ScreenEffectDraw calls
+modules func_014C2938 FxMod14CDraw [table] stored in the effect record +0x24, which ScreenEffectDraw calls
+modules func_014C3398 BtlMod14CCameraShot [caller] passed to CameraStart as the shot function
+modules func_014C34A0 BtlMod14CCameraShot2 [caller] passed to CameraStart as the shot function
+modules func_014C3618 BtlMod14CCameraShot3 [caller] passed to CameraStart as the shot function
+modules func_014D10D0 FxMod14DMovieFrame [caller] given to movSetSizeCallback, acts by the frame number it is passed
+modules func_014E0A80 FxMod14EDraw [table] stored in the effect record +0x24, which ScreenEffectDraw calls
+modules func_015110C8 FxMod151Draw [table] stored in the effect record +0x24, which ScreenEffectDraw calls
+modules func_01520E78 FxMod152MovieFrame [caller] given to movSetSizeCallback, acts by the frame number it is passed
+modules func_01531CB8 FxMod153Draw [table] stored in the effect record +0x24, which ScreenEffectDraw calls
+modules func_01541788 FxMod154MovieFrame [caller] given to movSetSizeCallback, acts by the frame number it is passed
+modules func_01550948 FxMod155Draw [table] stored in the effect record +0x24, which ScreenEffectDraw calls
+modules func_015609D8 FxMod156Draw [table] stored in the effect record +0x24, which ScreenEffectDraw calls
+modules func_01571490 FxMod157Draw [table] stored in the effect record +0x24, which ScreenEffectDraw calls
+modules func_01571860 FxMod157MovieFrame [caller] given to movSetSizeCallback, acts by the frame number it is passed
+modules func_015816E8 FxMod158Draw [table] stored in the effect record +0x24, which ScreenEffectDraw calls
+modules func_01590CB8 FxMod159MovieFrame [caller] given to movSetSizeCallback, acts by the frame number it is passed
+modules func_015A19F8 FxMod15ADraw [table] stored in the effect record +0x24, which ScreenEffectDraw calls
+modules func_015A1D88 FxMod15AMovieFrame [caller] given to movSetSizeCallback, acts by the frame number it is passed
+modules func_015A2498 BtlMod15ACameraShot2 [caller] passed to CameraStart as the shot function
+modules func_015A25F0 BtlMod15ACameraShot3 [caller] passed to CameraStart as the shot function
+modules func_015B0A30 FxMod15BDraw [table] stored in the effect record +0x24, which ScreenEffectDraw calls
+modules func_015C1DE8 FxMod15CMovieFrame [caller] given to movSetSizeCallback, acts by the frame number it is passed
+modules func_015D1C88 FxMod15DMovieFrame [caller] given to movSetSizeCallback, acts by the frame number it is passed
+modules func_015E1210 FxMod15EMovieFrame [caller] given to movSetSizeCallback, acts by the frame number it is passed
+modules func_015F1318 FxMod15FMovieFrame [caller] given to movSetSizeCallback, acts by the frame number it is passed
+modules func_01601750 FxMod160Draw [table] stored in the effect record +0x24, which ScreenEffectDraw calls
+modules func_01611D00 FxMod161Draw [table] stored in the effect record +0x24, which ScreenEffectDraw calls
+modules func_01612090 FxMod161MovieFrame [caller] given to movSetSizeCallback, acts by the frame number it is passed
+modules func_01620A88 FxMod162Draw [table] stored in the effect record +0x24, which ScreenEffectDraw calls
+modules func_01631580 FxMod163MovieFrame [caller] given to movSetSizeCallback, acts by the frame number it is passed
+modules func_016407E8 FxMod164Draw [table] stored in the effect record +0x24, which ScreenEffectDraw calls
+modules func_016509E8 FxMod165Draw [table] stored in the effect record +0x24, which ScreenEffectDraw calls
+modules func_016626C8 FxMod166Draw [table] stored in the effect record +0x24, which ScreenEffectDraw calls
+modules func_01662F68 BtlMod166CameraShot [caller] passed to CameraStart as the shot function
+modules func_010408C8 BtlMod103Move78Draw [table] the hook at unit +0x104 that the move proc stores
+modules func_01080F00 BtlMod108Move97Draw [table] the hook at unit +0x104 that the move proc stores
+modules func_010897E0 BtlMod108Move100Draw [table] the hook at unit +0x104 that the move proc stores
+modules func_013D3488 BtlMod13DDraw2 [table] the hook at unit +0x104 that the move proc stores
+modules func_0108A2F0 BtlMod108CameraShot9 [caller] passed to CameraStart as the shot function
+modules func_0108A670 BtlMod108CameraShot10 [caller] passed to CameraStart as the shot function
+modules func_01181130 BtlMod118CameraShot [caller] passed to CameraStart as the shot function
+modules func_014E0B98 BtlMod14ECameraShot [caller] passed to CameraStart as the shot function
+modules func_014F0B98 BtlMod14FCameraShot [caller] passed to CameraStart as the shot function
+modules func_01500B98 BtlMod150CameraShot [caller] passed to CameraStart as the shot function
+modules func_01591078 BtlMod159CameraShot2 [caller] passed to CameraStart as the shot function
+modules func_015E16F8 BtlMod15ECameraShot [caller] passed to CameraStart as the shot function
+modules func_01621230 BtlMod162CameraShot [caller] passed to CameraStart as the shot function
+modules func_016513F0 BtlMod165CameraShot [caller] passed to CameraStart as the shot function
+modules func_01471060 FxMod147Draw [table] stored in the effect record +0x24, which ScreenEffectDraw calls
+modules func_014F0A80 FxMod14FDraw [table] stored in the effect record +0x24, which ScreenEffectDraw calls
+modules func_01500A80 FxMod150Draw [table] stored in the effect record +0x24, which ScreenEffectDraw calls
+modules func_01541758 FxMod154Draw [table] stored in the effect record +0x24, which ScreenEffectDraw calls
+modules func_015C1DB8 FxMod15CDraw [table] stored in the effect record +0x24, which ScreenEffectDraw calls
+modules func_015D1C58 FxMod15DDraw [table] stored in the effect record +0x24, which ScreenEffectDraw calls
+modules func_015F12E8 FxMod15FDraw [table] stored in the effect record +0x24, which ScreenEffectDraw calls
+modules func_01631550 FxMod163Draw [table] stored in the effect record +0x24, which ScreenEffectDraw calls
+modules func_014A1FC0 FxMod14AReaction2 [caller] handed to BtlUnitSetReactionHandler by the effect update
+modules BtlMod194CameraShot BtlMod193CameraShot10 [correct-caller] correction: module 193 runs past 0x01940000; its own handler func_0193DD28 uses these
+modules BtlMod194CameraShot2 BtlMod193CameraShot11 [correct-caller] correction: module 193 runs past 0x01940000; its own handler func_0193DD28 uses these
+modules BtlMod194CameraShot3 BtlMod193CameraShot12 [correct-caller] correction: module 193 runs past 0x01940000; its own handler func_0193DD28 uses these
+modules BtlMod194CameraShot4 BtlMod193CameraShot13 [correct-caller] correction: module 193 runs past 0x01940000; its own handler func_0193DD28 uses these
+modules BtlMod194CameraShot5 BtlMod193CameraShot14 [correct-caller] correction: module 193 runs past 0x01940000; its own handler func_0193DD28 uses these
+modules BtlMod194CameraShot6 BtlMod193CameraShot15 [correct-caller] correction: module 193 runs past 0x01940000; its own handler func_0193DD28 uses these
+modules FxMod188Spawn FxMod187Spawn2 [correct-caller] correction: module 187 runs past 0x01880000; func_0187FFA8 of module 187 calls it
+modules func_0187BE70 BtlMod187Unit7Attack0Reaction2 [caller] func_0187AD30 hands it to BtlUnitSetReactionHandler as the reaction handler
+modules func_019AD5D0 __fixunssfsi_m19A [caller] converts alpha times 4.27819e9 to unsigned before masking the top byte, exactly as __fixunssfsi_m193 is used
+modules func_01671408 FxMod167Draw [table] installed at effect+0x24, which ScreenEffectDraw calls as draw, by func_01670770
+modules func_01681178 BtlMod168MovieCallback [caller] func_01680658 passes it to movSetSizeCallback
+modules func_01691CD0 FxMod169Draw [table] installed at effect+0x24, which ScreenEffectDraw calls as draw, by func_01690B28
+modules func_016A0C98 BtlMod16AMovieCallback [caller] func_016A0400 passes it to movSetSizeCallback
+modules func_016B2F98 FxMod16BDraw [table] installed at effect+0x24, which ScreenEffectDraw calls as draw, by func_016B0F90
+modules func_016C1EF0 FxMod16CDraw [table] installed at effect+0x24, which ScreenEffectDraw calls as draw, by func_016C0C00
+modules func_016E1258 FxMod16ETargetStep [table] called at the same point of the same state machine as func_016C1258
+modules func_016F1B90 FxMod16FDraw [table] installed at effect+0x24, which ScreenEffectDraw calls as draw, by func_016F0C00
+modules func_01701CB0 FxMod170Draw [table] installed at effect+0x24, which ScreenEffectDraw calls as draw, by func_01700918
+modules func_017619A0 FxMod176Draw [table] installed at effect+0x24, which ScreenEffectDraw calls as draw, by func_01761038
+modules func_01780B80 FxMod178Draw [table] installed at effect+0x24, which ScreenEffectDraw calls as draw, by func_01780468
+modules func_017909A0 FxMod179Draw [table] installed at effect+0x24, which ScreenEffectDraw calls as draw, by func_01790538
+modules func_017B0780 FxMod17BDraw [table] installed at effect+0x24, which ScreenEffectDraw calls as draw, by func_017B0228
+modules func_017F0CE8 FxMod17FDraw [table] installed at effect+0x24, which ScreenEffectDraw calls as draw, by func_017F0498
+modules func_018007D0 FxMod180Draw [table] installed at effect+0x24, which ScreenEffectDraw calls as draw, by func_018002A0
+modules func_01812B00 FxMod181Draw [table] installed at effect+0x24, which ScreenEffectDraw calls as draw, by func_018124C8
+modules func_018202F0 BtlMod182MotionPost [table] func_01820220 installs it at unit+0xF4, which UnitTurnTick calls after the motion advances
+modules func_01820718 BtlMod182DrawPost [table] func_01820220 installs it at unit+0xFC, which UnitDraw calls after the model is drawn
+modules func_018418F8 BtlMod184Attack1Draw [table] func_01840BD0 installs it at unit+0x104, the hook UnitDraw calls last
+modules func_01865190 BtlMod186Attack1Draw [table] func_01863D08 installs it at unit+0x104, the hook UnitDraw calls last
+modules func_018672E8 BtlMod186StateDieDraw [table] func_01865B08 installs it at unit+0x104, the hook UnitDraw calls last
+modules func_018708A8 BtlMod187MotionPre [table] func_01870050 installs it at unit+0xF0, which UnitTurnTick calls before the motion advances
+modules func_01870A88 BtlMod187MotionPost [table] func_01870050 installs it at unit+0xF4, which UnitTurnTick calls after the motion advances
+modules func_01870BA8 BtlMod187DrawPre [table] func_01870050 installs it at unit+0xF8, which UnitDraw calls before drawing
+modules func_01875548 BtlMod187MovieCallback [caller] func_018742B8 passes it to movSetSizeCallback
+modules func_01877018 BtlMod187Unit4Attack2Draw [table] func_01875AF0 installs it at unit+0x104, the hook UnitDraw calls last
+modules func_01877380 BtlMod187Unit4Attack2Reaction [caller] func_01875AF0 hands it to BtlUnitSetReactionHandler as the reaction handler
+modules func_018778E0 BtlMod187Unit4Attack2Reaction2 [caller] func_01875AF0 hands it to BtlUnitSetReactionHandler as the reaction handler
+modules func_01878BA0 BtlMod187Unit4Attack3Draw [table] func_01878338 installs it at unit+0x104, the hook UnitDraw calls last
+modules func_0187BC70 BtlMod187Unit7Attack0Reaction [caller] func_0187AD30 hands it to BtlUnitSetReactionHandler as the reaction handler
+modules func_0187C238 BtlMod187Unit7Attack0Reaction3 [caller] func_0187AD30 hands it to BtlUnitSetReactionHandler as the reaction handler
+modules func_0187C600 BtlMod187Unit7Attack0Reaction4 [caller] func_0187AD30 hands it to BtlUnitSetReactionHandler as the reaction handler
+modules func_01880CE8 BtlMod187Unit5Attack1Draw [table] func_0187FFA8 installs it at unit+0x104, the hook UnitDraw calls last
+modules func_018916A0 BtlMod189DrawExtra [table] func_01890DF8 installs it at unit+0x100, which UnitDraw calls just before drawing the model
+modules func_018A16A0 BtlMod18ADrawExtra [table] func_018A0DF8 installs it at unit+0x100, which UnitDraw calls just before drawing the model
+modules func_018B3058 BtlMod18BDrawExtra [table] func_018B1078 installs it at unit+0x100, which UnitDraw calls just before drawing the model
+modules func_018C0548 BtlMod18CMotionPre [table] func_018C00A0 installs it at unit+0xF0, which UnitTurnTick calls before the motion advances
+modules func_018C0718 BtlMod18CMotionPost [table] func_018C00A0 installs it at unit+0xF4, which UnitTurnTick calls after the motion advances
+modules func_018C07E8 BtlMod18CDrawPre [table] func_018C00A0 installs it at unit+0xF8, which UnitDraw calls before drawing
+modules func_018C8338 BtlMod18CUnit4Attack1Draw [table] func_018C75D0 installs it at unit+0x104, the hook UnitDraw calls last
+modules func_018D1738 BtlMod18DDrawExtra [table] func_018D0E90 installs it at unit+0x100, which UnitDraw calls just before drawing the model
+modules func_018E1738 BtlMod18EDrawExtra [table] func_018E0E90 installs it at unit+0x100, which UnitDraw calls just before drawing the model
+modules func_019006A8 BtlMod190MotionPost [table] func_01900050 installs it at unit+0xF4, which UnitTurnTick calls after the motion advances
+modules func_01900778 BtlMod190DrawPre [table] func_01900050 installs it at unit+0xF8, which UnitDraw calls before drawing
+modules func_01907FF8 BtlMod190Unit4Attack1Draw [table] func_01907160 installs it at unit+0x104, the hook UnitDraw calls last
+modules func_0190C6B0 BtlMod190Unit5Attack1Draw [table] func_0190BA50 installs it at unit+0x104, the hook UnitDraw calls last
+modules func_019116A0 BtlMod191DrawExtra [table] func_01910DF8 installs it at unit+0x100, which UnitDraw calls just before drawing the model
+modules func_019216A0 BtlMod192DrawExtra [table] func_01920DF8 installs it at unit+0x100, which UnitDraw calls just before drawing the model
+modules func_01930AD8 BtlMod193MotionPost [table] func_01930050 installs it at unit+0xF4, which UnitTurnTick calls after the motion advances
+modules func_01930B98 BtlMod193DrawPre [table] func_01930050 installs it at unit+0xF8, which UnitDraw calls before drawing
+modules func_01933680 BtlMod193UnitTick [table] func_01930050 installs it in btlUnitCallbacks for its unit, run by the unit update
+modules func_019337B8 BtlMod193DrawPost [table] func_01930050 installs it at unit+0xFC, which UnitDraw calls after the model is drawn
+modules func_01939B40 BtlMod193Unit4Attack1Draw [table] func_01938A68 installs it at unit+0x104, the hook UnitDraw calls last
+modules func_0193BC38 BtlMod193Unit4Attack1ProcBDraw [table] func_0193AEC8 installs it at unit+0x104, the hook UnitDraw calls last
+modules func_0193F848 BtlMod193Unit4Attack2Draw [table] func_0193DD28 installs it at unit+0x104, the hook UnitDraw calls last
+modules func_0193FF60 BtlMod193Unit4Attack2Reaction [caller] func_0193DD28 hands it to BtlUnitSetReactionHandler as the reaction handler
+modules func_01940278 BtlMod193Unit4Attack2Reaction2 [caller] func_0193DD28 hands it to BtlUnitSetReactionHandler as the reaction handler
+modules D_01942310 gFxMod193Sprite [caller] the sprite descriptor passed to BtlSpriteDraw3d
+modules func_01951628 BtlMod195DrawExtra [table] func_01950D80 installs it at unit+0x100, which UnitDraw calls just before drawing the model
+modules func_01961828 BtlMod196DrawExtra [table] func_01960F80 installs it at unit+0x100, which UnitDraw calls just before drawing the model
+modules func_01974FE0 BtlMod197Attack0Draw [table] func_019747A8 installs it at unit+0x104, the hook UnitDraw calls last
+modules func_01976428 BtlMod197MovieCallback [caller] func_01975720 passes it to movSetSizeCallback
+modules func_019A0B18 BtlMod19AMotionPost [table] func_019A00F8 installs it at unit+0xF4, which UnitTurnTick calls after the motion advances
+modules func_019A0BE8 BtlMod19ADrawPre [table] func_019A00F8 installs it at unit+0xF8, which UnitDraw calls before drawing
+modules func_019A8568 BtlMod19AUnit4Attack3Draw [table] func_019A7B60 installs it at unit+0x104, the hook UnitDraw calls last
+modules func_019AB6F8 BtlMod19AUnit4Attack1Draw [table] func_019AA158 installs it at unit+0x104, the hook UnitDraw calls last
+modules func_019ABA90 BtlMod19AMovieCallback [caller] func_019AA158 passes it to movSetSizeCallback
+modules func_019D6088 BtlMod19DAttack2Draw [table] func_019D51B0 installs it at unit+0x104, the hook UnitDraw calls last
+modules func_019D7920 BtlMod19DAttack1Draw [table] func_019D7228 installs it at unit+0x104, the hook UnitDraw calls last
+modules func_019E28E0 BtlMod19EDraw [table] func_019E1E70 installs it at unit+0x104, the hook UnitDraw calls last
+modules func_019F0CD8 BtlMod19FMotionPost [table] func_019F0238 installs it at unit+0xF4, which UnitTurnTick calls after the motion advances
+modules func_019F0DE8 BtlMod19FDrawPre [table] func_019F0238 installs it at unit+0xF8, which UnitDraw calls before drawing
+modules func_019F38B8 BtlMod19FUnitTick [table] func_019F0238 installs it in btlUnitCallbacks for its unit, run by the unit update
+modules func_019F3A40 BtlMod19FDrawPost [table] func_019F0238 installs it at unit+0xFC, which UnitDraw calls after the model is drawn
+modules func_019F53B0 BtlMod19FUnit6AttackOtherDraw [table] func_019F4640 installs it at unit+0x104, the hook UnitDraw calls last
+modules func_019F74F0 BtlMod19FStateDieDraw [table] func_019F5E28 installs it at unit+0x104, the hook UnitDraw calls last
+modules func_019F9010 BtlMod19FUnit4Attack1Draw [table] func_019F8880 installs it at unit+0x104, the hook UnitDraw calls last
+modules func_019FB100 BtlMod19FUnit4Attack2Draw [table] func_019FA7B0 installs it at unit+0x104, the hook UnitDraw calls last
+modules func_019FDCF0 BtlMod19FMovieCallback [caller] func_019FCFC8 passes it to movSetSizeCallback
+modules func_01A009C8 BtlMod19FUnit5AttackOtherDraw [table] func_01A00160 installs it at unit+0x104, the hook UnitDraw calls last
+modules func_01A050B0 BtlMod19FMovieCallback4 [caller] func_01A04168 passes it to movSetSizeCallback
+modules func_01A11698 BtlMod1A1DrawExtra [table] func_01A10E18 installs it at unit+0x100, which UnitDraw calls just before drawing the model
+modules func_01A218B0 BtlMod1A2DrawExtra [table] func_01A21030 installs it at unit+0x100, which UnitDraw calls just before drawing the model
+modules func_01A31840 BtlMod1A3DrawExtra [table] func_01A30FC0 installs it at unit+0x100, which UnitDraw calls just before drawing the model
+modules func_01A43AD0 BtlMod1A4StateDieDraw [table] func_01A420F0 installs it at unit+0x104, the hook UnitDraw calls last
+modules D_01676620 gFxMod167Sprite [caller] the sprite descriptor passed to BtlSpriteDraw3d
+modules func_01681148 FxMod168Draw [table] installed at effect+0x24, which ScreenEffectDraw calls as draw, by func_01680658
+modules func_016B31C8 BtlMod16BCameraShot [caller] passed to CameraStart as the shot function by func_016B0F90
+modules func_016D08A0 FxMod16DFree [table] called once in the closing state of the effect state machine, where the other effects release their work
+modules func_016D10C8 FxMod16DDraw [table] installed at effect+0x24, which ScreenEffectDraw calls as draw, by func_016D0910
+modules func_016D1200 BtlMod16DCameraShot [caller] passed to CameraStart as the shot function by func_016D0910
+modules D_016D32C8 gFxMod16DSprite [caller] the sprite descriptor passed to BtlSpriteDraw3d
+modules D_016D32E8 gFxMod16DSprite2 [caller] the sprite descriptor passed to BtlSpriteDraw3d
+modules D_016D3308 gFxMod16DSprite3 [caller] the sprite descriptor passed to BtlSpriteDraw3d
+modules func_016E0068 FxMod16ETargetsInit [table] called at the same point of the same state machine as func_016C0068
+modules func_016E07D0 FxMod16EFree [table] called at the same point of the same state machine as func_016C07D0
+modules func_016E1EF0 FxMod16EDraw [table] installed at effect+0x24, which ScreenEffectDraw calls as draw, by func_016E0C00
+modules func_016E25A0 BtlMod16ECameraShot [caller] passed to CameraStart as the shot function by func_016E0C00
+modules func_016E2680 BtlMod16ECameraShot2 [caller] passed to CameraStart as the shot function by func_016E0C00
+modules func_016E2768 BtlMod16ECameraShot3 [caller] passed to CameraStart as the shot function by func_016E0C00
+modules func_016F07D0 FxMod16FFree [table] called at the same point of the same state machine as func_016C07D0
+modules func_016F2258 BtlMod16FCameraShot [caller] passed to CameraStart as the shot function by func_016F0C00
+modules func_016F2338 BtlMod16FCameraShot2 [caller] passed to CameraStart as the shot function by func_016F0C00
+modules func_016F2420 BtlMod16FCameraShot3 [caller] passed to CameraStart as the shot function by func_016F0C00
+modules func_01702018 BtlMod170CameraShot3 [caller] passed to CameraStart as the shot function by func_01700918
+modules func_017108A0 FxMod171Free [table] called once in the closing state of the effect state machine, where the other effects release their work
+modules func_017110C8 FxMod171Draw [table] installed at effect+0x24, which ScreenEffectDraw calls as draw, by func_01710910
+modules func_01711200 BtlMod171CameraShot [caller] passed to CameraStart as the shot function by func_01710910
+modules D_017132A8 gFxMod171Sprite [caller] the sprite descriptor passed to BtlSpriteDraw3d
+modules D_017132C8 gFxMod171Sprite2 [caller] the sprite descriptor passed to BtlSpriteDraw3d
+modules D_017132E8 gFxMod171Sprite3 [caller] the sprite descriptor passed to BtlSpriteDraw3d
+modules func_017208A0 FxMod172Free [table] called at the same point of the same state machine as func_017108A0
+modules func_017210C8 FxMod172Draw [table] installed at effect+0x24, which ScreenEffectDraw calls as draw, by func_01720910
+modules func_01721200 BtlMod172CameraShot [caller] passed to CameraStart as the shot function by func_01720910
+modules func_017212D8 FxMod172Spawn [table] called at the same point of the same state machine as func_01711200 (FxMod171Spawn position)
+modules func_01721D98 FxMod172SparksSpawn [table] called at the same point of the same state machine as func_01711D98
+modules func_01722038 FxMod172SparksStep [table] called at the same point of the same state machine as func_01712038
+modules func_01722490 FxMod172RingsStart [table] called at the same point of the same state machine as func_01712490
+modules func_01722F10 FxMod172RingSetStep [table] called at the same point of the same state machine as func_01712F10
+modules func_017308A0 FxMod173Free [table] called at the same point of the same state machine as func_017108A0
+modules func_017310C8 FxMod173Draw [table] installed at effect+0x24, which ScreenEffectDraw calls as draw, by func_01730910
+modules func_01731200 BtlMod173CameraShot [caller] passed to CameraStart as the shot function by func_01730910
+modules func_017312D8 FxMod173Spawn [table] called at the same point of the same state machine as func_01711200 (FxMod171Spawn position)
+modules func_01731DA8 FxMod173SparksSpawn [table] called at the same point of the same state machine as func_01711D98
+modules func_01732050 FxMod173SparksStep [table] called at the same point of the same state machine as func_01712038
+modules func_01732508 FxMod173RingsStart [table] called at the same point of the same state machine as func_01712490
+modules func_01732F88 FxMod173RingSetStep [table] called at the same point of the same state machine as func_01712F10
+modules func_017408A0 FxMod174Free [table] called at the same point of the same state machine as func_017108A0
+modules func_017410C8 FxMod174Draw [table] installed at effect+0x24, which ScreenEffectDraw calls as draw, by func_01740910
+modules func_01741200 BtlMod174CameraShot [caller] passed to CameraStart as the shot function by func_01740910
+modules func_017412D8 FxMod174Spawn [table] called at the same point of the same state machine as func_01711200 (FxMod171Spawn position)
+modules func_01741D98 FxMod174SparksSpawn [table] called at the same point of the same state machine as func_01711D98
+modules func_01742038 FxMod174SparksStep [table] called at the same point of the same state machine as func_01712038
+modules func_01742490 FxMod174RingsStart [table] called at the same point of the same state machine as func_01712490
+modules func_01742F10 FxMod174RingSetStep [table] called at the same point of the same state machine as func_01712F10
+modules func_017508A0 FxMod175Free [table] called at the same point of the same state machine as func_017108A0
+modules func_017510C8 FxMod175Draw [table] installed at effect+0x24, which ScreenEffectDraw calls as draw, by func_01750910
+modules func_01751200 BtlMod175CameraShot [caller] passed to CameraStart as the shot function by func_01750910
+modules func_017512D8 FxMod175Spawn [table] called at the same point of the same state machine as func_01711200 (FxMod171Spawn position)
+modules func_01751DA8 FxMod175SparksSpawn [table] called at the same point of the same state machine as func_01711D98
+modules func_01752050 FxMod175SparksStep [table] called at the same point of the same state machine as func_01712038
+modules func_01752508 FxMod175RingsStart [table] called at the same point of the same state machine as func_01712490
+modules func_01752F88 FxMod175RingSetStep [table] called at the same point of the same state machine as func_01712F10
+modules func_017A09C0 BtlMod17ACameraShot2 [caller] passed to CameraStart as the shot function by func_017A0068
+modules func_017B0950 BtlMod17BCameraShot [caller] passed to CameraStart as the shot function by func_017B0228
+modules func_017C0778 FxMod17CDraw [table] installed at effect+0x24, which ScreenEffectDraw calls as draw, by func_017C0228
+modules func_017F41A0 FxMod17FElementsDraw [caller] called by the module draw function with the same element pool that ElementsStep advances
+modules func_01812D18 BtlMod181CameraShot [caller] passed to CameraStart as the shot function by func_018124C8
+modules func_01831EC8 BtlMod183Attack1Draw [table] func_018313C8 installs it at unit+0x104, the hook UnitDraw calls last
+modules D_01846530 gFxMod184Sprite [caller] the sprite descriptor passed to BtlSpriteDraw3d
+modules func_018533A8 BtlMod185Attack1Draw [table] func_01852958 installs it at unit+0x104, the hook UnitDraw calls last
+modules func_01854D88 BtlMod185CameraShot [caller] passed to CameraStart as the shot function by func_01852958
+modules func_01854E40 BtlMod185CameraShot2 [caller] passed to CameraStart as the shot function by func_01853C50
+modules func_01854EF0 BtlMod185CameraShot3 [caller] passed to CameraStart as the shot function by func_01853C50
+modules func_01854FC8 BtlMod185CameraShot4 [caller] passed to CameraStart as the shot function by func_01853C50
+modules func_01856CD0 BtlMod185MovieCallback [caller] func_01855638 passes it to movSetSizeCallback
+modules func_01856FC0 BtlMod185CameraShot5 [caller] passed to CameraStart as the shot function by func_01855638
+modules func_01857080 BtlMod185Attack2Reaction [caller] func_01855638 hands it to BtlUnitSetReactionHandler as the reaction handler
+modules func_01857860 BtlMod185Attack2Reaction2 [caller] func_01855638 hands it to BtlUnitSetReactionHandler as the reaction handler
+modules func_018653E8 BtlMod186MovieCallback [caller] func_01863D08 passes it to movSetSizeCallback
+modules func_018656D8 BtlMod186CameraShot2 [caller] passed to CameraStart as the shot function by func_01863D08
+modules func_01882AD8 __fixunssfsi_m187 [caller] converts alpha times 4.27819e9 to unsigned before masking the top byte, exactly as __fixunssfsi_m193 is used
+modules D_01882EC0 gFxMod187Sprite [caller] the sprite descriptor passed to BtlSpriteDraw3d
+modules D_01882F90 gFxMod187Sprite2 [caller] the sprite descriptor passed to BtlSpriteDraw3d
+modules func_018A0D60 BtlMod18AStateDieInit [table] called at the same point of the same state machine as func_01890D60
+modules func_018A0DA8 BtlMod18AStateDieFree [table] called at the same point of the same state machine as func_01890DA8
+modules func_018B1028 BtlMod18BStateDieFree [table] called at the same point of the same state machine as func_01890DA8
+modules func_018C7070 BtlMod18CMovieCallback [caller] func_018C6250 passes it to movSetSizeCallback
+modules func_018CB918 __fixunssfsi_m18C [caller] converts alpha times 4.27819e9 to unsigned before masking the top byte, exactly as __fixunssfsi_m193 is used
+modules D_018CBB50 gFxMod18CSprite [caller] the sprite descriptor passed to BtlSpriteDraw3d
+modules func_018D0DF8 BtlMod18DStateDieInit [table] called at the same point of the same state machine as func_01890D60
+modules func_018D0E40 BtlMod18DStateDieFree [table] called at the same point of the same state machine as func_01890DA8
+modules func_018E0DF8 BtlMod18EStateDieInit [table] called at the same point of the same state machine as func_01890D60
+modules func_018E0E40 BtlMod18EStateDieFree [table] called at the same point of the same state machine as func_01890DA8
+modules func_019004D8 BtlMod190MotionPre [table] func_01900050 installs it at unit+0xF0, which UnitTurnTick calls before the motion advances
+modules func_0190A210 BtlMod190MovieCallback [caller] func_01909378 passes it to movSetSizeCallback
+modules func_0190A540 BtlMod190Unit4Attack2Reaction [caller] func_01909378 hands it to BtlUnitSetReactionHandler as the reaction handler
+modules D_0190EED0 gFxMod190Sprite [caller] the sprite descriptor passed to BtlSpriteDraw3d
+modules func_01910D60 BtlMod191StateDieInit [table] called at the same point of the same state machine as func_01890D60
+modules func_01910DA8 BtlMod191StateDieFree [table] called at the same point of the same state machine as func_01890DA8
+modules func_01920D60 BtlMod192StateDieInit [table] called at the same point of the same state machine as func_01890D60
+modules func_01920DA8 BtlMod192StateDieFree [table] called at the same point of the same state machine as func_01890DA8
+modules func_01930908 BtlMod193MotionPre [table] func_01930050 installs it at unit+0xF0, which UnitTurnTick calls before the motion advances
+modules func_01937AB8 BtlMod193StateDieDraw [table] func_01936290 installs it at unit+0x104, the hook UnitDraw calls last
+modules D_019423F0 gFxMod193Sprite2 [caller] the sprite descriptor passed to BtlSpriteDraw3d
+modules D_01942420 gFxMod193Sprite3 [caller] the sprite descriptor passed to BtlSpriteDraw3d
+modules func_01960EE8 BtlMod196StateDieInit [table] called at the same point of the same state machine as func_01890D60
+modules func_01960F30 BtlMod196StateDieFree [table] called at the same point of the same state machine as func_01890DA8
+modules func_019A0948 BtlMod19AMotionPre [table] func_019A00F8 installs it at unit+0xF0, which UnitTurnTick calls before the motion advances
+modules D_019AD840 gFxMod19ASprite [caller] the sprite descriptor passed to BtlSpriteDraw3d
+modules D_019AD860 gFxMod19ASprite2 [caller] the sprite descriptor passed to BtlSpriteDraw3d
+modules func_019B10B8 BtlMod19BStateDieFree [table] called at the same point of the same state machine as func_01890DA8
+modules func_019C0F20 BtlMod19CStateDieInit [table] called at the same point of the same state machine as func_01890D60
+modules func_019C0F68 BtlMod19CStateDieFree [table] called at the same point of the same state machine as func_01890DA8
+modules func_019E0048 BtlMod19ECommand [table] BtlMod19EEntry installs it at +0x14, the command hook
+modules func_019E47D8 __fixunssfsi_m19E [caller] converts alpha times 4.27819e9 to unsigned before masking the top byte, exactly as __fixunssfsi_m193 is used
+modules D_019E4A10 gFxMod19ESprite [caller] the sprite descriptor passed to BtlSpriteDraw3d
+modules func_019F0AF8 BtlMod19FMotionPre [table] func_019F0238 installs it at unit+0xF0, which UnitTurnTick calls before the motion advances
+modules func_019FFAE0 BtlMod19FMovieCallback2 [caller] func_019FE7B0 passes it to movSetSizeCallback
+modules func_01A03B88 BtlMod19FMovieCallback3 [caller] func_01A02CD8 passes it to movSetSizeCallback
+modules func_01A05400 BtlMod19FUnit7Attack0Reaction [caller] func_01A04168 hands it to BtlUnitSetReactionHandler as the reaction handler
+modules func_01A05738 BtlMod19FCameraShot15 [caller] passed to CameraStart as the shot function by func_01A050B0
+modules D_01A07890 gFxMod19FSprite [caller] the sprite descriptor passed to BtlSpriteDraw3d
+modules D_01A07970 gFxMod19FSprite2 [caller] the sprite descriptor passed to BtlSpriteDraw3d
+modules func_01A10D80 BtlMod1A1StateDieInit [table] called at the same point of the same state machine as func_01890D60
+modules func_01A10DC8 BtlMod1A1StateDieFree [table] called at the same point of the same state machine as func_01890DA8
+modules func_01A20F98 BtlMod1A2StateDieInit [table] called at the same point of the same state machine as func_01890D60
+modules func_01A20FE0 BtlMod1A2StateDieFree [table] called at the same point of the same state machine as func_01890DA8
+modules func_01A30F28 BtlMod1A3StateDieInit [table] called at the same point of the same state machine as func_01890D60
+modules func_01A30F70 BtlMod1A3StateDieFree [table] called at the same point of the same state machine as func_01890DA8
+modules func_01A444D0 BtlMod1A4CameraShot2 [caller] passed to CameraStart as the shot function by func_01A420F0
+modules BtlMod104CameraShot BtlMod103CameraShot7 [correct-caller] correction: module 103 runs past 0x01040000 (its command hook installs procs there)
+modules BtlMod104CameraShot2 BtlMod103CameraShot8 [correct-caller] correction: module 103 runs past 0x01040000 (its command hook installs procs there)
+modules BtlMod104CameraShot3 BtlMod103CameraShot9 [correct-caller] correction: module 103 runs past 0x01040000 (its command hook installs procs there)
+modules BtlMod104CameraShot4 BtlMod103CameraShot10 [correct-caller] correction: module 103 runs past 0x01040000 (its command hook installs procs there)
+modules FxMod104Spawn FxMod103Spawn [correct-caller] correction: inside module 103, which runs past 0x01040000
+battle func_0010E3F0 DbgBtlMenuUpdate opens and closes the battle's debug menu, prints its first page and calls the pages (DbgBtlEnvMenu, DbgBtlCharMenu...)
+field gBattleDataBuffer gBattleBuffer [body] FieldStateBattle: gcse orders registers by the globals' names; with gBattleDataBuffer the function does not match, with gBattleBuffer (also gBattleData, gBattleWork, gBattleArchive) it does; the file has the address and a keep line until then
+field gEvtAreaCheckCodes gEvtAreaChkCodes EvtAreaLoad maps the chk value through it; this spelling keeps the match
+field gMemberDefaultNames gMemberNameDefaults the members' default names; this spelling keeps MenuCommitPartyChanges matching
+battle D_0016A0D8 btlListDigitUv digits' texture coordinates (24 the sign's size, 25 the sign) passed with every number BtlUnitInfoDraw draws
+battle D_0016AC18 btlResultDigitUv digits' texture coordinates (24 the sign's size, 25 the sign) passed with every number BtlResultDraw draws
+battle D_0016B098 btlItemIconGlyph indexed by an item's icon in BtlUnitInfoDraw and BtlResultDraw
+battle D_00168FE0 btlMoveTypeGlyph indexed by a move's type in BtlUnitInfoDraw, drawn before the move's name
+battle D_00168E00 btlListPageGlyph two marks left and right of the title, only drawn with two or more pages (BtlUnitInfoDraw)
+battle D_00168E40 btlListLessGlyph drawn when the first shown row is above 0 (BtlUnitInfoDraw)
+battle D_00168E60 btlListMoreGlyph drawn when rows follow the last shown one (BtlUnitInfoDraw)
+battle D_00168E80 btlMoveLevelGlyph drawn once per level of the chosen move (its flags & 0xF) in BtlUnitInfoDraw
+battle D_00168A58 btlWheelLabelGlyph indexed by the wheel's selected command; its size also places the label's triangle (func_0013B598)
+battle func_0013B598 CommandWheelDraw draws the target's marks and, for kind 0x10, the wheel's eight icons and the selected one's label
+battle btlAreaKind btlAreaTargetKind the kind of area the move being aimed covers, stored by BtlAreaTargetMask and switched on by BtlUnitHitAreaTargets
+field func_001D1DF0 AreaBoxCornersHit [body] 1 when a corner of the box, moved by at, touches another area of target 2
+field D_00238B08 gBoxPushState the switch in AreaTriggerUpdate over find, start, push, stop
+field D_00246D64 gBoxPushFrame frames spent in the state, set to 0 at each change of gBoxPushState
+field D_00246D68 gBoxPushModel model of the pushed box, moved along with it
+field D_00246D6C gBoxPushMoved distance moved so far, compared with D_00246D80
+field D_00246D70 gBoxPushHeading heading the pusher is held at, the angle of the side's normal
+field D_00238A9C gLadderDirection 0 up, 1 down; picks the motion and the sign of the climb in PartyMemberUpdateModel
+field D_00238A88 gLadderDownStartFrames frame of motion 6 per member, used when gLadderDirection is not 0
+field D_00238A90 gLadderUpStartFrames frame of motion 9 per member, used when gLadderDirection is 0
+field D_00246CB0 gMemberPartPosition part position filled by ChrModelGetPartXform for the climb
+field func_00206218 SaveFileWriteStart builds the save and its Dreamcast backup file header (comments, icon, picture), makes the image and starts the write
+field func_00209740 ModelTreeCopy copies a loaded NJS_OBJECT tree into nodes from MdlPoolAllocPart, children by calling itself
+field D_0023AF00 gCamLastLookAtX CamApply stores the x of the point it looked at here; read to smooth small height changes
+field D_0023AF04 gCamLastLookAtY the same, y
+field D_0023AF08 gCamLastLookAtZ the same, z
+field D_0023BA80 gDbgBoxLines the NJS_POINT3COL that DbgDrawBox hands to njDrawLine3D
+field D_00249930 gDbgBoxCorners the eight corners DbgDrawBox computes
+field D_00249990 gDbgBoxPoints the points of the lines DbgDrawBox draws, copied from the corners
+field D_002499F0 gDbgBoxColors their colours, all one
+field D_002468E0 gMenuListedItemMembers [body] MenuBuildOwnedSetSkills: for each entry of gMenuListedItemIds the member that wears it, -1 for nobody
+battle func_00135F80 IpAuraEdge gives the two edge points of the aura strip round a status panel at a time 0-8, called only by IpStatusPanelsDraw
+battle D_00167F30 btlIpBarSprites the sprites IpTurnBarDraw draws the turn bar from
+battle D_00168070 btlIpIconFrameSprite frame drawn behind each unit's icon in IpTurnBarDraw
+battle D_0016CC08 btlFontSpans first column and width of each narrow character, read by TextGlyphDecode
+field func_001D9200 ChrTenantOpFidget a tenant command that shakes (mode 3), hops aside (4) or spins (5) the character in place
+field D_00246DA8 gChrTenantFidgetSign flips between 1 and -1 and gives the direction of ChrTenantOpFidget's shake
+battle func_001158B8 BtlScreenFxRelease empty; BtlExit calls it with the other release functions; sits in the screen effects after BtlScreenFxInit
+battle func_00124B20 EnvFlareRelease empty; BtlExit's release list; follows EnvFlareInit
+battle func_00125080 EnvShadowRelease empty; BtlExit's release list; follows EnvShadowInit
+battle func_0012C238 PtclBtlDustRelease empty; BtlExit's release list; between PtclBtlDustInit and PtclBtlDustAlloc
+battle func_0012B4E0 EnvStageUpdate empty; the frame loop calls it among the other updates; in the stage's functions
+battle func_001395F8 BtlTargetMenuSetCost writes its argument to the open target menu's cost
+battle func_0015FD38 __do_global_dtors libgcc2's destructor walk, as in the small programs
+battle func_0015F6B8 MtxRotateXYZForward only passes its three angles to MtxRotateXYZ
+all D_002E71B4 cnkMorphVertices njCnkShapeGetVertex's result is stored there per vertex by thCnkVlistDraw (stride 0xC or 0x18), only while a shape motion is drawn
+all D_00BB8B04 cnkMorphParts what the morphed vertices hold: 0 positions, 1 normals, 2 both (thCnkVlistDraw)
+field func_002089A0 FieldArenaAlloc32Copy1 same code as FieldArenaAlloc32 (32-aligned bump allocation from a FieldArena); uncalled in the sources
+field func_002089E8 FieldArenaAlloc32Copy2 same code as FieldArenaAlloc32
+field func_00208A30 FieldArenaAlloc32Copy3 same code as FieldArenaAlloc32
+field func_00213CD0 CamScrTableEntry returns script `index` of the camScrTable offset table, or 0 when out of range
+field D_00245700 gCtorList libgcc, constructor count and pointers, as in the small programs
+field _fpadd_parts_d __fpadd_parts_d libgcc routine built from src/lib, as named in the small programs
+field dpadd __adddf3 libgcc routine built from src/lib, as named in the small programs
+field dpsub __subdf3 libgcc routine built from src/lib, as named in the small programs
+field dpmul __muldf3 libgcc routine built from src/lib, as named in the small programs
+field dpdiv __divdf3 libgcc routine built from src/lib, as named in the small programs
+field dpcmp __cmpdf2 libgcc routine built from src/lib, as named in the small programs
+field litodp __floatsidf libgcc routine built from src/lib, as named in the small programs
+field dptoli __fixdfsi libgcc routine built from src/lib, as named in the small programs
+field dptoul __fixunsdfsi libgcc routine built from src/lib, as named in the small programs
+field dptofp __truncdfsf2 libgcc routine built from src/lib, as named in the small programs
+field _fpadd_parts_f __fpadd_parts_f libgcc routine built from src/lib, as named in the small programs
+field fpadd __addsf3 libgcc routine built from src/lib, as named in the small programs
+field fpsub __subsf3 libgcc routine built from src/lib, as named in the small programs
+field fpmul __mulsf3 libgcc routine built from src/lib, as named in the small programs
+field fpdiv __divsf3 libgcc routine built from src/lib, as named in the small programs
+field fpcmp __cmpsf2 libgcc routine built from src/lib, as named in the small programs
+field sitofp __floatsisf libgcc routine built from src/lib, as named in the small programs
+field fptosi __fixsfsi libgcc routine built from src/lib, as named in the small programs
+field fptoui __fixunssfsi libgcc routine built from src/lib, as named in the small programs
+field fptodp __extendsfdf2 libgcc routine built from src/lib, as named in the small programs
+field func_001E4240 OccStubReturn0 an empty function returning 0 in the occ module
+field func_001E7910 OccOpStub an empty function in the occ_op_object module
+field func_001FAC20 FieldStateStub an empty function in the field_state module
+field func_001FADD8 FieldBattleStub an empty function FieldStateBattle calls
+field NodeSetPosDeltaXYZCond ObjMoveToXYZMoveCmd the XYZ form of ObjMoveToVecMoveCmd: delta to a point, then set it; sits where the other modules have ObjMoveToXYZ
+field ObjMoveToVecMoveCmd ObjMoveToMoveCmd one naming scheme with the other copies (XxxOccOp, XxxOccs): no Vec
+field ObjOrbitVecMoveCmd ObjOrbitMoveCmd same scheme
+field ChrObjSetRotationVecMoveCmd ChrObjSetRotationMoveCmd same scheme
+field ChrObjSetRotationXYZVecMoveCmd ChrObjSetRotationXYZMoveCmd same scheme
+field ChrObjGetRotationVecMoveCmd ChrObjGetRotationMoveCmd same scheme
+field ChrObjGetRotationXYZVecMoveCmd ChrObjGetRotationXYZMoveCmd same scheme
+field ChrObjOrbitVecMoveCmd ChrObjOrbitMoveCmd same scheme
+field ChrObjMotionLastFrameVecMoveCmd ChrObjMotionLastFrameMoveCmd same scheme
+field D_00239360 gFieldBattleStartedByContact set to 1 by FieldMonsterContact as it starts a battle
+field D_00239450 gFieldBattleStep the step of FieldStateBattle's switch
+field D_00239454 gFieldBattleCounter FieldStateBattle's counter in a step: frames, then monsters left
+field D_002471E8 gFieldHeapFreeBeforeBattle syMallocStat before the battle, compared afterwards
+field D_002471EC gFieldHeapLargestBeforeBattle its second value
+field D_002471F0 gFieldHeapFreeAfterBattle syMallocStat after the battle
+field D_002471F4 gFieldHeapLargestAfterBattle its second value
+field D_002471F8 gFieldBattleFadeFrames counts down from 30 while the battle sound fades
+field D_002471FC gFieldBattleStartSound the SndAlloc handle of the battle's starting sound
+field D_00249A18 __thenan_df named by the lane
+field D_00249A30 __thenan_sf named by the lane
+field func_00234A48 __pack_d same shape as the donor tree's libgcc function of this name
+field func_00234B78 __unpack_d same shape as the donor tree's libgcc function of this name
+field func_00235328 __fpcmp_parts_d same shape as the donor tree's libgcc function of this name
+field func_00235740 __pack_f same shape as the donor tree's libgcc function of this name
+field func_00235850 __unpack_f same shape as the donor tree's libgcc function of this name
+field func_00235F30 __fpcmp_parts_f same shape as the donor tree's libgcc function of this name
+field func_002356B8 __make_dp libgcc routine built from src/lib, as named in the small programs
+field func_002362B0 __make_fp libgcc routine built from src/lib, as named in the small programs
+field FieldIniCurrency1Get FieldIniSkillPointsGet FieldIni's two-letter key whose value the new game puts in SaveStatus.skillPoints (1BD1D0.c)
+field FieldIniCurrency2Get FieldIniMagicPointsGet as FieldIniSkillPointsGet, SaveStatus.magicPoints
+field D_002396E8 gFieldIniSkillPoints what FieldIniSkillPointsGet returns
+field D_002396EC gFieldIniMagicPoints what FieldIniMagicPointsGet returns
+field D_00238738 gMenuCardRowText the card list's messages for a row without a save, an array of its own after gMenuCardText (SaveRowTextDraw)
+field D_002395BC gSaveNewImage where SaveFileWriteStart builds the save to be written
+field D_002395C0 gSaveVisual the picture SaveFileWriteStart puts in a card file's header
+field gCamTurnPressureR gCamTurnTriggerL how hard the left shoulder button was last pressed: Ninja's peripheral has r at 0x18 and l at 0x1A, and this is compared with 0x1A
+field gCamTurnPressureL gCamTurnTriggerR as gCamTurnTriggerL, compared with 0x18
+field D_00247390 gFieldPadState FieldPadRead's copy of the controller, with the repeats added
+battle D_0016B920 btlCharacterKoParts [behaviour] per character, the two model parts BtlChrStateKo hides or shows
+battle D_00167630 btlPowerStageRates eleven factors indexed by the attack or defence boost plus 5 in BtlHitCalc's and the move damage functions; the table btlSpeedStageRates for agility and movement follows it

@@ -1,5 +1,6 @@
 #include "common.h"
 #include "battle.h"
+#include "btl_actor.h"
 
 extern u8 *PackEntry(s32 *table, s32 i);
 

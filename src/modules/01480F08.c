@@ -7,7 +7,7 @@ extern s32 func_014800A8(s32, s32);
 extern s32 func_01480320(s32, s32);
 extern s32 func_01480628(s32);
 extern s32 func_01481210(s32, s32);
-extern s32 func_01482278();
+extern s32 FxMod148Draw();
 extern s32 BtlMod148CameraShot();
 
 void FxMod148Update(s32 a0) {
@@ -28,7 +28,7 @@ void FxMod148Update(s32 a0) {
         if (!M(s32, v4, 0x28)) {
             if (!(M(s32, a0, 0xc) < 97) || (M(s32, v4, 0x1a30) == 184)) {
                 func_014800A8(a0, v4);
-                M(s32, a0, 0x24) = func_01482278;
+                M(s32, a0, 0x24) = FxMod148Draw;
                 M(s32, a0, 0xc) = 0;
                 M(s32, a0, 0x8)++;
             }

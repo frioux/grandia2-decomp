@@ -4,7 +4,7 @@
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
 
-void func_01076E60(s32 a0) {
+void BtlMod107Move93Draw(s32 a0) {
     s32 v4;
     s32 v8;
     f32 vC;

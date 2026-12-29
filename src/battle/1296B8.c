@@ -1,15 +1,15 @@
 #include "common.h"
 
-typedef struct  {
+typedef struct {
     u32 time;
     f32 x;
     f32 y;
     f32 z;
 } Unk16D828;
-extern Unk16D828 D_0016D828[];
+extern Unk16D828 btlAttackAreaMarks[];
 
 void TimedPointPush(f32 x, f32 y, f32 z) {
-    Unk16D828 *e = D_0016D828;
+    Unk16D828 *e = btlAttackAreaMarks;
     s32 slot = 0;
     u32 oldest = 0xFFFFFFFF;
     s32 i;
@@ -24,7 +24,7 @@ void TimedPointPush(f32 x, f32 y, f32 z) {
             slot = i;
         }
     }
-    e = &D_0016D828[slot];
+    e = &btlAttackAreaMarks[slot];
     e->time = 0xFFFFFFFF;
     e->x = x;
     e->y = y;

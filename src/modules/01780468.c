@@ -8,7 +8,7 @@ extern u8 btlFlareStrengthPtr[];
 extern u8 gSpecialBattlePtr[];
 extern s32 func_01780068(s32);
 extern s32 func_017803B0(s32);
-extern s32 func_01780B80();
+extern s32 FxMod178Draw();
 extern s32 func_01782078(s32, s32);
 extern s32 func_01782180(s32);
 extern s32 func_01782348(s32, s32);
@@ -65,7 +65,7 @@ void FxMod178Update(s32 a0) {
             vC = (vC + 1);
         }
         func_01782078(a0, UnitPartPosition(*(s32 *)(M(s32, a0, 0x18)), 1));
-        M(s32, a0, 0x24) = func_01780B80;
+        M(s32, a0, 0x24) = FxMod178Draw;
         M(s32, a0, 0xc) = 0;
         M(s32, a0, 0x8)++;
     case 3:

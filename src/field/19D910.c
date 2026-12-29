@@ -4,7 +4,7 @@
 extern SndManager gSndManager;
 
 s32 SndSlotAlloc(void);
-extern SndSlot *D_00237244; /* gSndManager.slots */
+extern SndSlot *gSndSlots; /* gSndManager.slots */
 
 s32 SndEmitterSetVolume(s32 handle, s32 sound);
 void NoteLogAdd(s32 code, char *note);
@@ -46,7 +46,7 @@ s32 SndAlloc(s32 sound) {
 s32 SndAssign(s32 handle, s32 sound) {
     SdStatus status;
     s32 i; /* never set: the copy of SndAlloc this is kept its loop variable */
-    SndSlot *slot = (SndSlot *)((s32)D_00237244 + handle * sizeof(SndSlot));
+    SndSlot *slot = (SndSlot *)((s32)gSndSlots + handle * sizeof(SndSlot));
 
     if (slot->used != 0 && slot->sound == sound) {
         if (slot->flags & 1) {

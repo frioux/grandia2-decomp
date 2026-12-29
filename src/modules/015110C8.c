@@ -7,7 +7,7 @@ extern s32 func_01511B28(s32);
 extern s32 func_015121E0(s32);
 extern s32 func_015131B0(s32);
 
-void func_015110C8(s32 a0) {
+void FxMod151Draw(s32 a0) {
     s32 v4;
     v4 = M(s32, a0, 0x14);
     njColorBlendingMode(0, 8);
