@@ -1,3 +1,4 @@
+/* A party member's critical attack. Alone: see party_combo.c. */
 #include "common.h"
 #include "btl_actor.h"
 #include "btl_motion.h"

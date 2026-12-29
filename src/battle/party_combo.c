@@ -1,6 +1,7 @@
+/* A party member's combo. Alone: it takes BtlUnitMoveDir as returning
+ * nothing, where the critical below needs the value returned to match. */
 #include "common.h"
 #include "btl_actor.h"
-
 #include "btl_motion.h"
 #include "slots.h"
 
