@@ -1,4 +1,3 @@
-/* score 745. The radius and r take each other's registers and one flag test is missing. */
 #include "common.h"
 #include "slots.h"
 
@@ -37,44 +36,49 @@ f32 InvSqrt(f32);
 /* Says whether a sphere at pos touches a cylinder-shaped area. */
 s32 EvtAreaHitCylinder(Vec4 *pos, Area *a, f32 r) {
     Vec4 d, axis, closest, low, top, base;
-    f32 radius, height, len2, len, t, inv;
+    f32 radius, height, inv, t;
     s8 flags;
 
     flags = a->flags;
+    radius = a->radius;
+    height = a->height;
     base.x = a->pos[0];
     base.y = a->pos[1];
     base.z = a->pos[2];
-    radius = a->radius;
-    height = a->height;
     if (a->link != 0) {
         base.x += a->link->pos[0];
         base.y += a->link->pos[1];
         base.z += a->link->pos[2];
     }
+    low.x = base.x + a->ofs[0];
+    low.y = base.y + a->ofs[1];
+    low.z = base.z + a->ofs[2];
+    /* a turned area (4) gets no turning here: both ways are the same */
     if (flags & 4) {
-    low.x = base.x + a->ofs[0];
-    low.y = base.y + a->ofs[1];
-    low.z = base.z + a->ofs[2];
+        if (flags & 8) {
+            radius *= a->scale[0];
+            height *= a->scale[1];
+        }
+        top.x = low.x;
+        top.y = low.y + height;
+        top.z = low.z;
     } else {
-    low.x = base.x + a->ofs[0];
-    low.y = base.y + a->ofs[1];
-    low.z = base.z + a->ofs[2];
+        if (flags & 8) {
+            radius *= a->scale[0];
+            height *= a->scale[1];
+        }
+        top.x = low.x;
+        top.y = low.y + height;
+        top.z = low.z;
     }
-    if (flags & 8) {
-        radius *= a->scale[0];
-        height *= a->scale[1];
-    }
-    top.x = low.x;
-    top.z = low.z;
-    top.y = low.y + height;
     VecSubEvtArea(&axis, pos, &low);
     VecSubEvtArea(&d, &top, &low);
     d.w = 0.0f;
-    len2 = VuVecDot(&d, &d);
-    height = sqrtf(len2);
-    len2 = InvSqrt(len2);
+    inv = VuVecDot(&d, &d);
+    height = sqrtf(inv);
+    inv = InvSqrt(inv);
     axis.w = 0.0f;
-    t = VuVecDot(&d, &axis) * len2;
+    t = VuVecDot(&d, &axis) * inv;
     if (height < t) {
         return 0;
     }
@@ -82,7 +86,7 @@ s32 EvtAreaHitCylinder(Vec4 *pos, Area *a, f32 r) {
         return 0;
     }
     r += radius;
-    VecScale3EvtArea(&d, t * len2);
+    VecScale3EvtArea(&d, t * inv);
     VecSubEvtArea(&closest, &axis, &d);
     closest.w = 0.0f;
     r *= r;
