@@ -1,6 +1,26 @@
+/* The sky. */
+#pragma cc 991111-01
 #include "common.h"
 #include "slots.h"
-#pragma cc 991111-01
+
+#define TEXLIST (*(void (**)()) njSetTextureSlot)
+#define FLOOR ((f32 (*)(f32)) *(s32 *) floorfSlot)
+
+typedef struct {
+    f32 a;
+    f32 r;
+    f32 g;
+    f32 b;
+} Argb0012BD50;
+
+typedef struct {
+    f32 v[8];
+} Frame0012BD50;
+
+typedef struct {
+    s32 textures;
+    s32 count;
+} TexList0012BD50;
 
 typedef struct {
     f32 x, y, z;
@@ -21,19 +41,6 @@ typedef struct {
     u8 pad10[0x10];
 } Sprite0012BD50;
 
-typedef struct {
-    f32 v[8];
-} Frame0012BD50;
-
-typedef struct {
-    s32 textures;
-    s32 count;
-} TexList0012BD50;
-
-typedef struct {
-    f32 a, r, g, b;
-} Argb0012BD50;
-
 typedef union {
     u32 all;
     struct {
@@ -41,17 +48,54 @@ typedef union {
     } c;
 } Colour0012BD50;
 
-extern Shot0012BD50 btlCameraShot;
-extern Frame0012BD50 envSkyFrames[];
-extern TexList0012BD50 envSkyTexList;
+extern f32 envSkyHorizon;
 extern Argb0012BD50 envSkyColor;
 extern s32 envBackdropOverlayTex;
 extern Argb0012BD50 *envBackdropOverlayColor;
+extern Frame0012BD50 envSkyFrames[];
+extern s32 btlStartMode;
+extern s32 gSpecialBattle;
+extern TexList0012BD50 envSkyTexList;
+extern Shot0012BD50 btlCameraShot;
 extern void UtilWorldToScreen(s32, Vec0012BD50 *, Vec0012BD50 *);
 extern void BtlSpriteDraw(Sprite0012BD50 *, Frame0012BD50 *, f32, f32, f32);
 
-#define TEXLIST (*(void (**)()) njSetTextureSlot)
-#define FLOOR ((f32 (*)(f32)) *(s32 *) floorfSlot)
+void EnvSkyInit(void) {
+    f32 v = (1.0f - envSkyHorizon) * 512.0f;
+
+    envSkyColor.a = 1.0f;
+    envSkyColor.b = 1.0f;
+    envSkyColor.g = 1.0f;
+    envSkyColor.r = 1.0f;
+    envBackdropOverlayTex = 0;
+    envBackdropOverlayColor = 0;
+    envSkyFrames[1].v[3] = v;
+    envSkyFrames[2].v[3] = v - 510.0f;
+}
+
+void EnvSkyRelease(void) {
+    if (btlStartMode != 0 && gSpecialBattle < 0x65) {
+        return;
+    }
+    if (envSkyTexList.textures != 0) {
+        (*(s32 (**)(s32 *))njReleaseTextureSlot)((s32 *)&envSkyTexList);
+    }
+}
+
+void EnvSkySetColor(f32 x, f32 y, f32 z) {
+    envSkyColor.r = x;
+    envSkyColor.g = y;
+    envSkyColor.b = z;
+}
+
+void EnvSkySetBrightness(f32 value) {
+    envSkyColor.a = value;
+}
+
+void EnvSkySetOverlay(s32 a, Argb0012BD50 *b) {
+    envBackdropOverlayTex = a;
+    envBackdropOverlayColor = b;
+}
 
 void EnvSkyDraw(void) {
     Vec0012BD50 screen;
