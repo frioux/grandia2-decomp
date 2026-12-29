@@ -1,4 +1,3 @@
-/* Parked: score 80. Moves the pieces of a burst; two loop registers and the store order differ. */
 #include "common.h"
 
 typedef struct  {
@@ -127,23 +126,24 @@ void PtclBtlDustRingUpdate(s32 index) {
     Burst12CD08 *burst = ptclBtlDustGroups[index];
     f32 reach;
     s32 i;
+    s32 j;
     reach = ((f32 (*)(s32)) (*((s32 *) 0x100A44)))((s32) (burst->frame * 682.6667f));
     for (i = 0; i < 8; i++) {
         Piece12CD08 *piece = burst->piece[i];
-        if (piece != ((void *) 0)) {
-            piece->x = (burst->dx[i] * reach) + burst->x;
+        if (piece != (NULL)) {
+            piece->x = burst->x + (burst->dx[i] * reach);
             piece->frame = burst->frame;
             piece->z = burst->z + (burst->dz[i] * reach);
             piece->alpha -= 0.041666668f;
         }
     }
     if ((++burst->frame) >= 0x18) {
-        for (i = 0; i < 8; i++) {
-            if (burst->piece[i] != ((void *) 0)) {
-                burst->piece[i]->alpha = 0.0f;
+        for (j = 0; j < 8; j++) {
+            if (burst->piece[j] != (NULL)) {
+                burst->piece[j]->alpha = 0.0f;
             }
         }
         BattleFree(ptclBtlDustGroups[index]);
-        ptclBtlDustGroups[index] = (void *) 0;
+        ptclBtlDustGroups[index] = NULL;
     }
 }
