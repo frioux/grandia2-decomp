@@ -1,4 +1,4 @@
-/* Parked, score 28142. The command list window drawing as real C. Saved register
+/* Parked, score 28102. The command list window drawing as real C. Saved register
  * and float allocation differ throughout; the disc keeps some list pointers that
  * this code indexes. */
 #include "common.h"

@@ -1,4 +1,4 @@
-/* Parked, score 19754 (5104 bytes, disc 5256). The result screen drawing as real C. Float and saved register
+/* Parked, score 17815 (5104 bytes, disc 5256). The result screen drawing as real C. Float and saved register
  * allocation and the order of the rectangle stores differ. */
 #include "common.h"
 
@@ -57,7 +57,7 @@ typedef struct {
 } Window;
 
 typedef struct {
-    s32 count;
+    f32 count;
     s32 item;
 } Entry;
 

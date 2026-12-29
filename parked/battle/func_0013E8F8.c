@@ -1,4 +1,4 @@
-/* Parked: score 7545. Builds the battle menu's list; the frame is 16 bytes too large (two constants get hoisted). */
+/* Parked: score 7440. Builds the battle menu's list; the frame is 16 bytes too large (two constants get hoisted). */
 #include "common.h"
 
 typedef struct  {

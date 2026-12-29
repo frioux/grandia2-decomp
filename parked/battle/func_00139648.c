@@ -1,4 +1,4 @@
-/* Parked: score 3645. Chooses a command's target; one register more is saved by the disc. */
+/* Parked: score 3615. Chooses a command's target; one register more is saved by the disc. */
 #include "common.h"
 
 typedef struct  {

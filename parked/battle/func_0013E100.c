@@ -1,4 +1,4 @@
-/* Parked: score 7697. Opens the battle command window; register allocation and the member loop differ widely. */
+/* Parked: score 7692. Opens the battle command window; register allocation and the member loop differ widely. */
 #include "common.h"
 
 typedef struct  {
@@ -14,7 +14,7 @@ typedef struct  {
     u32 *sheet;
     s32 sheetCount;
     u32 *icons;
-    s32 iconCount;
+    f32 iconCount;
     u32 *marks;
     s32 markCount;
     u32 sheetItems[2][3];

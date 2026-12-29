@@ -1,4 +1,4 @@
-/* Parked: score 2132, 12 bytes longer. Draws a member's battle status window; real C, registers and a few stack stores differ. */
+/* Parked: score 1999, 12 bytes longer. Draws a member's battle status window; real C, registers and a few stack stores differ. */
 #include "common.h"
 
 typedef struct {
@@ -37,7 +37,7 @@ typedef struct {
     f32 by;
     f32 bx;
     f32 unk1C;
-    f32 cx;
+    s32 cx;
     f32 cy;
     f32 u;
     f32 unk30;

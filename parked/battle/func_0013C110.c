@@ -1,4 +1,4 @@
-/* Parked: score 13054, 36 bytes longer. Draws the gate (rings, beams, disc); real C, registers and store order differ. */
+/* Parked: score 12284, 36 bytes longer. Draws the gate (rings, beams, disc); real C, registers and store order differ. */
 #include "common.h"
 
 typedef struct {
@@ -61,14 +61,14 @@ void func_0013C110(void) {
     f32 radius;
     f32 glow;
     f32 bright;
-    f32 inner;
+    s32 inner;
     f32 outer;
     f32 x;
     f32 z;
     f32 c;
     s32 spin;
     s32 i;
-    s32 angle;
+    s16 angle;
 
     Begin();
     SetOrigin(0, D_001703A0->position->x, 0.1f, D_001703A0->position->z);

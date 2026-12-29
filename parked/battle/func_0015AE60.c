@@ -1,4 +1,4 @@
-/* Parked: score 2171. 32 bytes short: the disc keeps more constants in saved registers. */
+/* Parked: score 1506. 32 bytes short: the disc keeps more constants in saved registers. */
 #include "common.h"
 #pragma nosched
 

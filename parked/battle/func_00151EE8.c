@@ -1,4 +1,4 @@
-/* Parked: score 6753, 80 bytes short. A leap attack state machine; the unit position accesses share addresses differently. */
+/* Parked: score 6378, 80 bytes short. A leap attack state machine; the unit position accesses share addresses differently. */
 #include "common.h"
 
 typedef struct {

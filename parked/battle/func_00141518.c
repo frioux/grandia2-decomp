@@ -1,4 +1,4 @@
-/* Parked: score 2473. Popup set-up; frame and register use still far off. */
+/* Parked: score 2453. Popup set-up; frame and register use still far off. */
 #include "common.h"
 #include "battle.h"
 
@@ -8,7 +8,7 @@ typedef struct {
     s32 arg;
     s32 owner;
     u8 lines[0x18];
-    s32 count;
+    f32 count;
     u8 *cursor;
     f32 x;
     f32 y;

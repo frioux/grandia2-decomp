@@ -1,4 +1,4 @@
-/* Parked: score 6772, 40 bytes short. Draws the battle menu; frame layout and the unit loop differ. */
+/* Parked: score 6632, 40 bytes short. Draws the battle menu; frame layout and the unit loop differ. */
 #include "common.h"
 
 typedef struct {
@@ -91,9 +91,9 @@ void func_00143D80(void) {
     Scale other;
     Scale big;
     s32 color;
-    s32 alpha;
+    s16 alpha;
     s32 i;
-    s32 i_n1;
+    s16 i_n1;
 
     if ((D_00164F50.flags & 0x10) && D_00165640 == 0x80) {
         if (D_00164F50.flags & 0xF) {
