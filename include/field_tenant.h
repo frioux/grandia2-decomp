@@ -70,6 +70,7 @@ typedef struct TenantChr {
     u8 unkA4[0xC];
     f32 radius;
     s32 area;
+    s32 moves;        /* the move commands it is under */
 } TenantChr;
 
 void ChrTenantAreaAlloc(s32 count);

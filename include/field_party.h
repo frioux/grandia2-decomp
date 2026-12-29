@@ -39,6 +39,7 @@ typedef struct FieldActor {
     s32 direction; /* 0x10000 is a turn */
     FieldActorModel *model;
     s32 onTarget;
+    s32 moves;    /* the move commands it is under */
 } FieldActor;
 
 /* A tenant (model at 0xC) or a party member (partyModel at 0x24), for the
