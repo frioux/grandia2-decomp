@@ -49,8 +49,8 @@ extern void FldTreasurePlace(void *, s32);
 extern void FldSndEmitterLoad(void *, s32);
 extern void ParticleEmitterAlloc(s32);
 extern void ParticleEmitterLoad(void *, s32);
-extern void ParticleAlloc(s32);
-extern void ParticleLoad(void *, s32);
+extern void ParticleWindAlloc(s32);
+extern void ParticleWindLoad(void *, s32);
 extern void FieldCamSetZoomMode(s32);
 extern void FldCamConfigLoad(void *);
 
@@ -146,9 +146,9 @@ void FieldMapSetup(void) {
         ParticleEmitterLoad(PTR(gFieldMapData->particles), n);
     }
     n = gFieldMapData->windCount;
-    ParticleAlloc(n);
+    ParticleWindAlloc(n);
     if (n != 0 && gFieldMapVersion >= 0x38F) {
-        ParticleLoad(PTR(gFieldMapData->winds), n);
+        ParticleWindLoad(PTR(gFieldMapData->winds), n);
     }
     if (gFieldMapData->camConfig != 0) {
         D_00239528 = ((s16 *)PTR(gFieldMapData->camConfig))[1];

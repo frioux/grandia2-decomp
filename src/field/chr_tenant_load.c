@@ -17,7 +17,7 @@ extern s32 MdlPoolGetModel();
 extern void ModelCalcBounds();
 s32 EvtScnrFlagGet(s32, s32);
 s32 ChrTrailPoolAlloc(void);
-void ChrTrailReset(s32, s32);
+#include "field_trail.h"
 
 /* reads the map's tenant areas */
 void ChrTenantAreaLoad(ChrTenantArea *records, s32 count) {
@@ -184,7 +184,7 @@ void ChrTenantSetupModels(s32 kind, TenantChr *o, TenantDef *src) {
         if (n >= 2) {
             set->trail = ChrTrailPoolAlloc();
             if (set->trail != 0) {
-                ChrTrailReset(set->trail, 0x12C);
+                ChrTrailReset((ChrTrail *) set->trail, 0x12C);
                 NO_TAIL_CALL();
             }
         }

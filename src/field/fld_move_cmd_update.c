@@ -29,7 +29,7 @@ extern f32 gFldMoveCmdGatherX;
 extern f32 gFldMoveCmdGatherY;
 extern f32 gFldMoveCmdGatherZ;
 void EvtSystemFlagSet(s32, s32, s32);
-void GuestFlyOffStep(f32 *, ChrModel *, s32);
+void GuestLandStep(f32 *, ChrModel *, s32);
 s32 FieldCamGetZoomMode(void);
 Party *PartyGetState(void);
 void CamLockSet(s32, s32);
@@ -198,7 +198,7 @@ void FldMoveCmdUpdateParty(FldMoveCmd *o) {
         } else {
             c = PartyMemberGet(0);
             h = PartyGetMemberById(9);
-            GuestFlyOffStep(c->model->pos, h->model, o->u.party.time);
+            GuestLandStep(c->model->pos, h->model, o->u.party.time);
         }
         o->u.party.time--;
         break;
@@ -298,7 +298,7 @@ void FldMoveCmdUpdateParty(FldMoveCmd *o) {
 
 /* One frame of moving the camera's look-at point towards a place (type 1), or
  * of shaking the view (type 2). */
-void FldMoveCmdUpdateLight(FldMoveCmd *cmd) {
+void FldMoveCmdUpdateCamera(FldMoveCmd *cmd) {
     FieldCamera *camera;
     f32 x, y, z;
 
@@ -440,7 +440,7 @@ void FldMoveCmdGlobalUpdate(void) {
             break;
         case MOVE_CMD_CAMERA:
             if (gFieldMenuOpen == 0) {
-                FldMoveCmdUpdateLight(cmd);
+                FldMoveCmdUpdateCamera(cmd);
             }
             break;
         case MOVE_CMD_MODEL:
@@ -674,7 +674,7 @@ s16 FldMoveCmdGatherParty(void) {
 }
 
 /* moves the camera's look-at point to a place */
-s16 FldMoveCmdLightMove(f32 *v, f32 speed) {
+s16 FldMoveCmdCameraMove(f32 *v, f32 speed) {
     FldMoveCmd *cmd = FldMoveCmdAlloc();
 
     cmd->kind = MOVE_CMD_CAMERA;
@@ -690,7 +690,7 @@ s16 FldMoveCmdLightMove(f32 *v, f32 speed) {
 }
 
 /* A zero vector cancels the commands of this kind instead. */
-s16 FldMoveCmdLightPulse(f32 *v, f32 speed, f32 speed2) {
+s16 FldMoveCmdCameraShake(f32 *v, f32 speed, f32 speed2) {
     FldMoveCmd *cmd;
     FldMoveCmdMove *p;
 

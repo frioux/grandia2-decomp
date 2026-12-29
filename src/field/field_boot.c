@@ -408,7 +408,7 @@ void FieldNinjaInit(void) {
     gFieldBufferBlock = (s32)gFieldWorkBuffer;
     (*(void (**)(u8 *, s32))njInit3DSlot)(gFieldWorkBuffer, 0x800);
     gFieldNodeShapeBuffer = gFieldWorkBuffer + 0x21000;
-    (*(void (**)(u8 *))func_002595A0Slot)(gFieldNodeShapeBuffer);
+    (*(void (**)(u8 *))njCnkSetMorphVerticesSlot)(gFieldNodeShapeBuffer);
     (*(void (**)(s32))njPolygonCullingSlot)(1);
     njControl3D(0);
     CamFollowRequest(0xFF);

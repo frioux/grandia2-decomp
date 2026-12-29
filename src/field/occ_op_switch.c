@@ -41,7 +41,7 @@ TenantChr *ChrTenantGet(s32);
 s32 FogOn();
 s32 FogOff();
 FldBg *FldBgFindById(s16);
-ParticleObj *ParticleGet(s32);
+ParticleObj *ParticleWindGet(s32);
 ParticleObj *ParticleEmitterGet(s32);
 void ParticleEmitterPrewarm(s32, s32);
 FldTreasure *FldTreasureGet(s16);
@@ -231,7 +231,7 @@ void OccSwitchForward(OccEntry *o) {
             break;
         case OCC_SWITCH_PARTICLE:
             for (i = 0; i <= s->last; i++) {
-                ParticleObj *h = ParticleGet(s->id + i);
+                ParticleObj *h = ParticleWindGet(s->id + i);
                 if (h != 0) {
                     h->flags = (s16)h->flags & ~1;
                 }
@@ -402,7 +402,7 @@ void OccSwitchForward(OccEntry *o) {
             break;
         case OCC_SWITCH_PARTICLE:
             for (i = 0; i <= s->last; i++) {
-                ParticleObj *h = ParticleGet(s->id + i);
+                ParticleObj *h = ParticleWindGet(s->id + i);
                 if (h != 0) {
                     h->flags |= 1;
                 }
@@ -592,7 +592,7 @@ void OccSwitchForward(OccEntry *o) {
             break;
         case OCC_SWITCH_PARTICLE:
             for (i = 0; i <= s->last; i++) {
-                ParticleObj *h = ParticleGet(s->id + i);
+                ParticleObj *h = ParticleWindGet(s->id + i);
                 if (h != 0) {
                     h->flags ^= 1;
                 }

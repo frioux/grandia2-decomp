@@ -128,7 +128,7 @@ typedef struct {
 s32 FogIsOn(void);
 extern s32 FldMemAlloc(s32);
 extern ParticleEmitterList *gParticleEmitterList;
-extern WindList *gParticleList;
+extern WindList *gParticleWindList;
 extern u8 *gParticleHeap[2];
 extern NJS_MATRIX gFieldInvViewMatrix;
 extern f32 gParticlePoint[4];
@@ -140,8 +140,8 @@ extern f32 gCamZoom;
 extern NJS_TEXTURE_VTX *gFieldWorkBuffer;
 
 void ParticleEmitterUpdate(Emitter *emitter);
-void ParticleUpdateFromEmitter(Wind *wind, Emitter2 *emitter);
-void ParticleUpdate(s32 id, S229428 *obj);
+void ParticleWindBlow(Wind *wind, Emitter2 *emitter);
+void ParticleWindUpdate(s32 id, S229428 *obj);
 
 #define VEC_SUFFIX Particle
 #include "field_vec_funcs.h"
@@ -161,18 +161,18 @@ void ParticleEmitterAlloc(s32 count) {
     }
 }
 
-void ParticleAlloc(s32 count) {
+void ParticleWindAlloc(s32 count) {
     WindSlot *entries;
 
-    gParticleList->count = count;
+    gParticleWindList->count = count;
     if (count != 0) {
         entries = (WindSlot *) FldMemAlloc(count * 0x30);
         if (entries != NULL) {
-            gParticleList->entries = entries;
+            gParticleWindList->entries = entries;
             return;
         }
-        gParticleList->count = count;
-        gParticleList->entries = NULL;
+        gParticleWindList->count = count;
+        gParticleWindList->entries = NULL;
     }
 }
 
@@ -184,15 +184,15 @@ s32 ParticleEmitterPiecesAlloc(s32 arg0) {
 void ParticleReset(void) {
     gParticleEmitterList->count = 0;
     gParticleHeap[1] = gParticleHeap[0];
-    gParticleList->count = 0;
+    gParticleWindList->count = 0;
 }
 
 void ParticleEmitterSetCount(s32 arg0) {
     gParticleEmitterList->count = arg0;
 }
 
-void ParticleSetCount(s32 arg0) {
-    gParticleList->count = arg0;
+void ParticleWindSetCount(s32 arg0) {
+    gParticleWindList->count = arg0;
 }
 
 s32 ParticleEmitterGet(s32 arg0) {
@@ -214,20 +214,20 @@ Emitter *ParticleEmitterFindById(s32 id) {
     return NULL;
 }
 
-s32 ParticleGet(s32 arg0) {
-    if ((arg0 < 0) || (arg0 >= *(s32 *)((u8 *)(gParticleList) + 0))) {
+s32 ParticleWindGet(s32 arg0) {
+    if ((arg0 < 0) || (arg0 >= *(s32 *)((u8 *)(gParticleWindList) + 0))) {
         return 0;
     }
-    return *(s32 *)((u8 *)(gParticleList) + 4) + (arg0 * 0x30);
+    return *(s32 *)((u8 *)(gParticleWindList) + 4) + (arg0 * 0x30);
 }
 
 /* the entry at an index, and the one with an id */
-WindSlot *ParticleFindById(s32 id) {
+WindSlot *ParticleWindFindById(s32 id) {
     s32 i;
 
-    for (i = 0; i < gParticleList->count; i++) {
-        if (gParticleList->entries[i].id == id) {
-            return &gParticleList->entries[i];
+    for (i = 0; i < gParticleWindList->count; i++) {
+        if (gParticleWindList->entries[i].id == id) {
+            return &gParticleWindList->entries[i];
         }
     }
     return NULL;
@@ -236,7 +236,7 @@ WindSlot *ParticleFindById(s32 id) {
 void ParticleStub(void) {
 }
 
-void ParticleDrawAll(void) {
+void ParticleUpdateAll(void) {
     s32 temp_a0;
     s32 temp_a0_2;
     s32 temp_s1_2;
@@ -255,14 +255,14 @@ void ParticleDrawAll(void) {
         }
         while (var_s0 < temp_s1_2);
     }
-    temp_s1_2 = *((s32 *) (((u8 *) gParticleList) + 0));
+    temp_s1_2 = *((s32 *) (((u8 *) gParticleWindList) + 0));
     var_s0_2 = 0;
     if (temp_s1_2 > 0) {
         var_s2 = 0;
         do {
             temp_a0_2 = var_s0_2;
             var_s0_2 += 1;
-            ParticleUpdate(temp_a0_2, (*((s32 *) (((u8 *) gParticleList) + 4))) + var_s2);
+            ParticleWindUpdate(temp_a0_2, (*((s32 *) (((u8 *) gParticleWindList) + 4))) + var_s2);
             var_s2 += 0x30;
         }
         while (var_s0_2 < temp_s1_2);
@@ -286,7 +286,7 @@ void ParticleEmitterPrewarm(s32 arg0, s32 arg1) {
         if (arg1 > new_var2) {
             do {
                 ParticleEmitterUpdate(temp_v0);
-                temp_s4 = gParticleList->count;
+                temp_s4 = gParticleWindList->count;
                 var_s2 = temp_v0 + 0x12;
                 var_s1 = new_var2;
                 new_var3 = 0;
@@ -295,9 +295,9 @@ void ParticleEmitterPrewarm(s32 arg0, s32 arg1) {
                         temp_a0 = *var_s2;
                         var_s2 += 1;
                         if (temp_a0 != (-1)) {
-                            temp_v0_2 = ParticleGet(temp_a0);
+                            temp_v0_2 = ParticleWindGet(temp_a0);
                             if (temp_v0_2 != 0) {
-                                ParticleUpdateFromEmitter(temp_v0_2, temp_v0);
+                                ParticleWindBlow(temp_v0_2, temp_v0);
                             }
                         }
                         var_s1 += 1;
@@ -467,7 +467,7 @@ static inline f32 AngularSpeed(f32 period) {
 }
 
 /* blows an emitter's particles with a wind that swings in strength and direction */
-void ParticleUpdateFromEmitter(Wind *wind, Emitter2 *emitter) {
+void ParticleWindBlow(Wind *wind, Emitter2 *emitter) {
     Vec dir;
     f32 base, swing;
     s32 count;
@@ -514,7 +514,7 @@ void ParticleUpdateFromEmitter(Wind *wind, Emitter2 *emitter) {
     }
 }
 
-void ParticleUpdate(s32 id, S229428 *obj) {
+void ParticleWindUpdate(s32 id, S229428 *obj) {
     S229428Entry *e;
     s32 n;
     s32 i;
@@ -534,7 +534,7 @@ void ParticleUpdate(s32 id, S229428 *obj) {
                 }
             }
             if (found) {
-                ParticleUpdateFromEmitter(obj, e);
+                ParticleWindBlow(obj, e);
             }
         }
         obj->count++;

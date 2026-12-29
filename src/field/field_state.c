@@ -42,7 +42,7 @@ extern void FldObjClearAllMoves();
 extern void FldObjUpdateMotions();
 extern void CamUpdate();
 extern void FldRainUpdate();
-extern void ParticleDrawAll();
+extern void ParticleUpdateAll();
 extern void MiniGameUpdate();
 extern void LaneGameUpdate();
 extern s32 gFieldPlayFrames;
@@ -362,7 +362,7 @@ void FieldPlayFrame(void) {
         FldTreasureSwitchTick();
         ChrTenantUpdate();
         FldMoveCmdGlobalUpdate();
-        ParticleDrawAll();
+        ParticleUpdateAll();
         if (gFieldPlayFrames != 0) {
             SndUpdateEmitters();
         }

@@ -62,7 +62,7 @@ s32 McRead(s32 slot, s32 name, s32 data) {
 void McSaveStartDated(s32 a, s32 b, s32 c, s32 d) {
     CardDate stamp;
     CardDate copy;
-    (*((void (**)(CardDate *)) syRtcGetDateSlot))(&stamp);
+    syRtcGetDate(&stamp);
     copy.month = stamp.month;
     copy.day = stamp.day;
     copy.hour = stamp.hour;

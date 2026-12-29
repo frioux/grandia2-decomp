@@ -56,7 +56,7 @@ extern s32 btlStartMode;
 extern Given00131708 *btlHandoff;
 extern Tiers00131708 btlDropMoneyTiers;
 extern s32 btlUnitDropBonus[];
-extern u8 btlItemCounts[];
+extern u8 btlSaveItemCounts[];
 extern Item00131708 *gItems;
 extern s32 gSpecialBattle;
 
@@ -119,7 +119,7 @@ void BtlSpoilsRoll(void) {
                         break;
                     }
                 }
-                if (n >= 4 || (s8) btlItemCounts[stats->item[1]] > 0) {
+                if (n >= 4 || (s8) btlSaveItemCounts[stats->item[1]] > 0) {
                     stats->item[1] = 0;
                 } else {
                     for (n = 0; n < 4; n++) {
@@ -140,7 +140,7 @@ void BtlSpoilsRoll(void) {
                         break;
                     }
                 }
-                if (j >= 4 || (s8) btlItemCounts[stats->item[0]] > 0) {
+                if (j >= 4 || (s8) btlSaveItemCounts[stats->item[0]] > 0) {
                     stats->item[0] = 0;
                 } else {
                     for (j = 0; j < 4; j++) {

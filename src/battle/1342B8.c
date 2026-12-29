@@ -53,7 +53,7 @@ extern Panel001342B8 btlIpPanels[];
 extern s32 btlIpPanelShake[];
 extern s32 btlRageDisabled;
 extern f32 btlChar3Gauge;
-extern Shared001342B8 btlRageGaugeView;
+extern Shared001342B8 btlRageLight;
 extern void IpPanelStatusIconSetActive(Fade001342B8 *, s32);
 extern void IpPanelStatusIconMove(Fade001342B8 *, f32);
 extern f32 fabsf(f32);
@@ -239,34 +239,34 @@ void IpPanelFrameUpdate(void) {
         }
     }
     if (btlRageDisabled == 0) {
-        switch (btlRageGaugeView.state) {
+        switch (btlRageLight.state) {
         case 0:
-            btlRageGaugeView.level = btlChar3Gauge * 0.01f;
-            if (0.9f < btlRageGaugeView.level) {
-                btlRageGaugeView.level = 1.0f;
+            btlRageLight.level = btlChar3Gauge * 0.01f;
+            if (0.9f < btlRageLight.level) {
+                btlRageLight.level = 1.0f;
             } else {
-                btlRageGaugeView.level *= 1.1111112f;
+                btlRageLight.level *= 1.1111112f;
             }
-            btlRageGaugeView.scroll += btlRageGaugeView.level * 0.125f + 0.03125f;
-            while (8.0f < btlRageGaugeView.scroll) {
-                btlRageGaugeView.scroll -= 8.0f;
+            btlRageLight.scroll += btlRageLight.level * 0.125f + 0.03125f;
+            while (8.0f < btlRageLight.scroll) {
+                btlRageLight.scroll -= 8.0f;
             }
             break;
         case 1:
-            if (btlRageGaugeView.level < 1.0f) {
-                btlRageGaugeView.level += 0.03125f;
-                if (1.0f < btlRageGaugeView.level) {
-                    btlRageGaugeView.level = 1.0f;
+            if (btlRageLight.level < 1.0f) {
+                btlRageLight.level += 0.03125f;
+                if (1.0f < btlRageLight.level) {
+                    btlRageLight.level = 1.0f;
                 }
             }
             break;
         case 2:
             break;
         case 3:
-            btlRageGaugeView.level -= 0.015625f;
-            if (btlRageGaugeView.level <= 0.0f) {
-                btlRageGaugeView.level = 0.0f;
-                btlRageGaugeView.state = 0;
+            btlRageLight.level -= 0.015625f;
+            if (btlRageLight.level <= 0.0f) {
+                btlRageLight.level = 0.0f;
+                btlRageLight.state = 0;
             }
             break;
         }

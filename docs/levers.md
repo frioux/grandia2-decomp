@@ -654,7 +654,7 @@ the first group before anything else.
 | `daddu a1,v1` after the load of the next chunk's header, or `andi` of the word the loop tested where ours loads it again | no variable for the header: read `*part` at every test, in `for (;;) { if ((*part & 0xFFFF) == 0xFF) { break; } ... part += (*part >> 16) + 1; }` (`ModelVlistJitter`, `EnvStageZoneInit`, `ModelCalcBounds`) |
 | a plain copy where ours has `andi 0xff` | the byte is in an `s16`, copied from an `s32` that holds it (`TextLineFit`) |
 | a constant offset folded into a load that the disc adds first | the whole index is a variable: `glyph = (*text - ' ') * 2 + 1;` (`TextWidth`) |
-| a product computed in both arms of a `?:` | the `?:` is a factor: `(speed * 9.6f) * (cond ? a : b)` (`BtlUnitApproachTarget`) |
+| a product computed in both arms of a `?:` | the `?:` is a factor: `(speed * 9.6f) * (cond ? a : b)` (`BtlUnitMoveToTarget`) |
 | the same `unit << 7` computed twice | a variable in the first part, `walk->unit` read again in the later one (`UnitHiddenNodeSet`) |
 | `sw zero` ahead of a group of float stores | the field is an `f32` cleared with `0.0f`; the struct copied from is `const` (`func_001215C0`) |
 | a scheduling barrier where there is no code, registers of the values used there exchanged | an `if` whose two arms are the same (`if (flags & X) { A } else { A }`, a slip in the source): they are merged, but the block's edge and the doubled use counts stay (`func_001198A0`) |
@@ -681,6 +681,9 @@ the first group before anything else.
 | a loaded byte and the pointer it is stored through swap registers, under `#pragma nosched` | the order of the statements decides whose life is longer: compute the entry's address in parts (base, offset, sum), and store the byte a statement later (`MdlFileLoadTables`) |
 | a loop's registers for the high half of a global's address differ, and a plain `for` has them right but for a test ahead of the loop | the loop is a `do`-`while`, and a statement in it stands in two equal arms (`if (gSaveData != 0) { place++; } else { place++; }`); a counter cleared in the delay slot of the test around the loop is cleared before that test (`FieldCompassDraw`, 275 to 0; the permuter found the arms) |
 | zeros stored to float fields leave in another order than the disc's | store them as integers (`MenuWindowsSetup`, 230 to 60 with a dropped double store) |
+| an inner loop's counter is cleared before the test around the loop, the disc clears it just before the first call in it, next to the outer counter's `i + 1` | the `i + 1` is a variable: `next = i + 1;` at the top of that block, the counter cleared two statements later, and the body using `next - 1` for `i` (`ShopDrawBuyEquipPage`, 125 to 35) |
+| two long-lived registers swapped whose priorities in the global allocation differ in the third digit | a constant used once in the loop, held in an `s64` set at the top of the body (`s64 lower = 2;`): the wider set is still there when the lives are counted (`ShopDrawBuyEquipPage`, 35 to 0; the permuter's, an `s32` does nothing) |
+| a loop counter that needs more counted uses | tests on it with equal arms (`if (j < 0) { n = v; } else { n = v; }`): the test counts and leaves no code when the arms copy a variable that is used afterwards. Arms with stores, or that set something unused, are gone before the count. Tests against other constants than 0 leave the constant behind. Where the arms stand bounds what the first scheduling pass can move (`ChrTenantSetupRecord`, 60 to 10, not kept) |
 
 `tools/fast/check.py` takes many files at once (thousands a run, about 600 a second without `--diff`):
 write every combination to a file of its own in `build/` and sort the scores when `variants.py`, which

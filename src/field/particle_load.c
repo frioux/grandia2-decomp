@@ -61,8 +61,8 @@ Emitter *ParticleEmitterGet(s32);
 Particle *ParticleEmitterPiecesAlloc(s32);
 ChrModel *FldObjGet(s32);
 TenantChr *ChrTenantGetChecked(s32);
-extern void ParticleSetCount(s32);
-extern Wind *ParticleGet(s32);
+extern void ParticleWindSetCount(s32);
+extern Wind *ParticleWindGet(s32);
 
 /* Sets up the particle emitters from a map's descriptions of them. */
 void ParticleEmitterLoad(EmitterRecord *records, s32 n) {
@@ -156,13 +156,13 @@ void ParticleEmitterLoad(EmitterRecord *records, s32 n) {
 }
 
 /* Reads the map's winds. */
-void ParticleLoad(WindRecord *records, s32 count) {
+void ParticleWindLoad(WindRecord *records, s32 count) {
     s32 i;
 
-    ParticleSetCount(count);
+    ParticleWindSetCount(count);
     for (i = 0; i < count; i++) {
         WindRecord *from = &records[i];
-        Wind *to = ParticleGet(i);
+        Wind *to = ParticleWindGet(i);
 
         to->power = from->power;
         to->number = from->number;

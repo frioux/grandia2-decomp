@@ -32,7 +32,7 @@ extern s32 gDebugParticleCursorLine;     /* cursor line */
 extern s32 gDebugParticleEmitterIndex;     /* emitter shown */
 extern s32 gDebugParticleIndex;     /* particle shown */
 extern Emitter *ParticleEmitterGet(s32);
-extern Particle *ParticleGet(s32);
+extern Particle *ParticleWindGet(s32);
 
 
 /* "PARTICLE": shows an emitter and a particle, and switches them on and off */
@@ -93,7 +93,7 @@ void DebugParticlePage(void) {
                 gDebugParticleIndex = 0;
             }
             if (gFieldPad->pressed & (PAD_LEFT | PAD_RIGHT)) {
-                particle = ParticleGet(gDebugParticleIndex);
+                particle = ParticleWindGet(gDebugParticleIndex);
                 if (particle != 0) {
                     particle->flags ^= 1;
                 }
@@ -114,7 +114,7 @@ void DebugParticlePage(void) {
         njPrint(0x20008, STR_0023FAA8, emitter->origin[0], emitter->origin[1], emitter->origin[2]);
         njPrint(0x20009, STR_0023FAC8, emitter->angle44, emitter->angle4C);
     }
-    particle = ParticleGet(gDebugParticleIndex);
+    particle = ParticleWindGet(gDebugParticleIndex);
     if (particle != 0) {
         njPrint(0x2000B, STR_0023FA40, gDebugParticleIndex);
         njPrint(0xC000B, STR_0023FA48, particle->id);
