@@ -8,7 +8,9 @@ typedef struct {
 } __attribute__((aligned(4))) Color;
 
 
-/* hue in BAMS units to a light colour */
+/* The colour of a hue (0x10000 to the turn), light. A file of its own: the
+   callers see another signature than this one (the returned colour is its
+   hidden first argument). */
 Color BtlMenuHueColor(s32 unused, Color color, f32 hue) {
     s32 t;
     s32 again;
