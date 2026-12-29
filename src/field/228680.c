@@ -32,6 +32,6 @@ void ParticleAlloc(s32 arg0) {
     }
 }
 
-s32 func_00228740(s32 arg0) {
+s32 ParticleEmitterPiecesAlloc(s32 arg0) {
     return FldMemAlloc(arg0 * 0x24);
 }

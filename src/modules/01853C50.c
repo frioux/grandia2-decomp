@@ -6,9 +6,9 @@
 extern u8 gPartyMovesPtr[];
 extern u8 btlUnitsPtr[];
 extern s32 func_01854848(s32);
-extern s32 func_01854E40();
-extern s32 func_01854EF0();
-extern s32 func_01854FC8();
+extern s32 BtlMod185CameraShot2();
+extern s32 BtlMod185CameraShot3();
+extern s32 BtlMod185CameraShot4();
 
 void func_01853C50(s32 a0) {
     s32 v4;
@@ -33,8 +33,8 @@ void func_01853C50(s32 a0) {
             M(f32, v4, 0x24) = (M(f32, v4, 0x24) + 1.5625f);
             M(f32, v4, 0x2c) = (M(f32, v4, 0x2c) + 4.0625f);
         }
-        if (KeyListFind(a0, 3, 0)) {
-            CameraStart(0, 64, a0, func_01854E40);
+        if (BtlMotionEventFind(a0, 3, 0)) {
+            CameraStart(0, 64, a0, BtlMod185CameraShot2);
             M(f32, v4, 0x18) = -2.5f;
             (*(s32 *)v4)++;
             M(s32, v4, 0x34) = 0;
@@ -83,7 +83,7 @@ void func_01853C50(s32 a0) {
         M(f32, v4, 0xc) = (M(f32, v4, 0xc) + (njSin(M(s32, v4, 0x1c)) * 15.0f));
         M(f32, v4, 0x14) = (M(f32, v4, 0x14) + (njCos(M(s32, v4, 0x1c)) * 15.0f));
         if (M(s32, v4, 0x4) >= 48) {
-            CameraStart(0, 0, a0, func_01854EF0);
+            CameraStart(0, 0, a0, BtlMod185CameraShot3);
             *(s32 *)v4 = 4;
             M(s32, v4, 0x4) = -1;
         }
@@ -104,7 +104,7 @@ void func_01853C50(s32 a0) {
         if ((njSqrt((((*(f32 *)v10 - M(f32, v4, 0xc)) * (*(f32 *)v10 - M(f32, v4, 0xc))) + ((M(f32, v10, 0x8) - M(f32, v4, 0x14)) * (M(f32, v10, 0x8) - M(f32, v4, 0x14))))) < M(f32, v4, 0x24))) {
             sdStop(M(s32, v4, 0x68));
             SePlayHeld(0x383, (a0 + 128));
-            CameraStart(0, 48, a0, func_01854FC8);
+            CameraStart(0, 48, a0, BtlMod185CameraShot4);
             M(f32, a0, 0x3c) = 0.5f;
             M(s32, v4, 0x4) = 0;
             *(s32 *)v4 = 5;

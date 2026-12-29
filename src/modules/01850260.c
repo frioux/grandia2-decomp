@@ -106,7 +106,7 @@ void func_01850260(s32 a0) {
             if (M(f32, a0, 0x108) < 0.0f) {
                 M(s32, a0, 0x108) = 0;
             }
-            if (KeyListFind(a0, 1, 0)) {
+            if (BtlMotionEventFind(a0, 1, 0)) {
                 M(f32, a0, 0xc) = 1.0f;
                 M(s32, a0, 0x60) = ((M(s32, a0, 0x60)) & 0xfffffffe);
                 M(s32, a0, 0x248)--;

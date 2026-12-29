@@ -14,51 +14,51 @@ typedef struct {
     MiniBody *body;
 } MiniActor;
 
-extern s16 D_0023BA78;
+extern s16 gLaneGameRunnerShake;
 extern s16 gLaneGameRunnerDelay;
 extern MiniActor *gLaneGameRunner;
-extern f32 D_00249880;
-extern s16 D_002498AC;
+extern f32 gLaneGameRunnerZ;
+extern s16 gLaneGameCatchPressTimer;
 extern s16 gLaneGameRunnerAction;
-extern s16 D_002498AE;
+extern s16 gLaneGameCatchPause;
 
 extern void ChrObjSetMotionNumberMiniGameDraw(MiniBody *, s32);
 extern s32 LaneGameTryCatch(void);
 
 void LaneGamePlayerUpdate(void) {
     if (gLaneGameRunnerDelay > 0) {
-        if (D_0023BA78 >= 0) {
-            D_0023BA78 = -1;
+        if (gLaneGameRunnerShake >= 0) {
+            gLaneGameRunnerShake = -1;
             gLaneGameRunner->body->z += 2.0f;
         } else {
-            D_0023BA78 = 1;
+            gLaneGameRunnerShake = 1;
             gLaneGameRunner->body->z -= 2.0f;
         }
         gLaneGameRunner->yaw = -0x4000;
         ChrObjSetMotionNumberMiniGameDraw(gLaneGameRunner->body, 1);
         return;
     }
-    if (D_0023BA78 == 0) {
-        D_00249880 = gLaneGameRunner->body->z;
+    if (gLaneGameRunnerShake == 0) {
+        gLaneGameRunnerZ = gLaneGameRunner->body->z;
     } else {
-        D_0023BA78 = 0;
-        gLaneGameRunner->body->z = D_00249880;
+        gLaneGameRunnerShake = 0;
+        gLaneGameRunner->body->z = gLaneGameRunnerZ;
     }
-    if (D_002498AC > 0) {
-        D_002498AC--;
+    if (gLaneGameCatchPressTimer > 0) {
+        gLaneGameCatchPressTimer--;
     } else if (gFieldPad->pressed & 4) {
-        D_002498AC = 5;
+        gLaneGameCatchPressTimer = 5;
     }
     switch (gLaneGameRunnerAction) {
     case 0:
-        if (D_002498AC > 0) {
+        if (gLaneGameCatchPressTimer > 0) {
             gLaneGameRunnerAction = 7;
         } else if (gFieldPad->held & 0x80) {
             gLaneGameRunnerAction = 3;
         }
         break;
     case 1:
-        if (D_002498AC > 0) {
+        if (gLaneGameCatchPressTimer > 0) {
             gLaneGameRunnerAction = 8;
         } else if (gFieldPad->held & 0x80) {
             gLaneGameRunnerAction = 4;
@@ -67,7 +67,7 @@ void LaneGamePlayerUpdate(void) {
         }
         break;
     case 2:
-        if (D_002498AC > 0) {
+        if (gLaneGameCatchPressTimer > 0) {
             gLaneGameRunnerAction = 9;
         } else if (gFieldPad->held & 0x40) {
             gLaneGameRunnerAction = 5;
@@ -114,7 +114,7 @@ void LaneGamePlayerUpdate(void) {
             if (LaneGameTryCatch()) {
                 gLaneGameRunnerAction = 13;
             } else {
-                D_002498AE = 10;
+                gLaneGameCatchPause = 10;
                 gLaneGameRunnerAction = 10;
             }
         }
@@ -124,7 +124,7 @@ void LaneGamePlayerUpdate(void) {
             if (LaneGameTryCatch()) {
                 gLaneGameRunnerAction = 14;
             } else {
-                D_002498AE = 10;
+                gLaneGameCatchPause = 10;
                 gLaneGameRunnerAction = 11;
             }
         }
@@ -134,28 +134,28 @@ void LaneGamePlayerUpdate(void) {
             if (LaneGameTryCatch()) {
                 gLaneGameRunnerAction = 15;
             } else {
-                D_002498AE = 10;
+                gLaneGameCatchPause = 10;
                 gLaneGameRunnerAction = 12;
             }
         }
         break;
     case 10:
-        if (D_002498AE > 0) {
-            D_002498AE--;
+        if (gLaneGameCatchPause > 0) {
+            gLaneGameCatchPause--;
         } else {
             gLaneGameRunnerAction = 13;
         }
         break;
     case 11:
-        if (D_002498AE > 0) {
-            D_002498AE--;
+        if (gLaneGameCatchPause > 0) {
+            gLaneGameCatchPause--;
         } else {
             gLaneGameRunnerAction = 14;
         }
         break;
     case 12:
-        if (D_002498AE > 0) {
-            D_002498AE--;
+        if (gLaneGameCatchPause > 0) {
+            gLaneGameCatchPause--;
         } else {
             gLaneGameRunnerAction = 15;
         }

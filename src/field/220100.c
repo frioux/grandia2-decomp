@@ -25,7 +25,7 @@ extern BgVertex *gFieldWorkBuffer;
 extern s32 FogIsOn(void);
 extern void MtxSinCos(s32, f32 *, f32 *);
 
-void func_00220100(BgPicture *bg) {
+void FldBgDraw1536x512(BgPicture *bg) {
     f32 cx = 320.0f;
     f32 cy = 240.0f;
     f32 x, y, px, py, nx, ny;

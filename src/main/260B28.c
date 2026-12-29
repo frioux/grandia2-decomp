@@ -26,10 +26,10 @@ typedef union {
     u128_ all;
     u32 word[4];
 } DmaTag;
-extern DmaTag *vifDmaTagPtr, *D_00820B84;
+extern DmaTag *vifDmaTagPtr, *vifPacketEndTag;
 extern s32 vifReadyIndex;
 extern u8 vifPacketData[][0x200000];
-extern s32 D_002E70DC;
+extern s32 vifPacketWords;
 extern char D_003FD658[];
 extern s32 printf(const char *, ...);
 
@@ -42,11 +42,11 @@ s32 vifPacketEnd(void) {
     vifBufferState[vifBuildIndex] = 2;
     used = (u8 *) tag - (u8 *) vifPacketData;
     vifReadyIndex = vifBuildIndex;
-    D_00820B84 = tag;
+    vifPacketEndTag = tag;
     if ((used - (vifBuildIndex << 21)) >> 2 > 0x80000) {
         printf(D_003FD658);
     }
-    D_002E70DC = (used - (vifBuildIndex << 21)) >> 2;
+    vifPacketWords = (used - (vifBuildIndex << 21)) >> 2;
     vifBuildIndex ^= 1;
     return used - (vifBuildIndex << 21);
 }

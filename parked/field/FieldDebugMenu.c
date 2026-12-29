@@ -15,7 +15,7 @@ typedef struct {
 extern s32 gDebugMode;   /* the menu is showing */
 extern s32 gDebugResult; /* the row a list page returns */
 extern s32 D_0023646C;   /* the camera's unk54 while the target is shown */
-extern u8 D_002397E8;
+extern u8 gFieldAreaMapOpen;
 extern s8 gDebugFrameStepOn;
 extern s8 D_00239800;
 extern Camera camField;
@@ -81,7 +81,7 @@ void FieldDebugMenu(void) {
             gDebugMode = 0;
         } else {
             gDebugMode = 1;
-            D_002397E8 = 0;
+            gFieldAreaMapOpen = 0;
         }
     }
     if ((gDebugMode == 0) && ((gFieldPad->held & 0x404) == 0x404)) {

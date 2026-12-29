@@ -8,7 +8,7 @@ extern s32 func_01690068(s32, s32);
 extern s32 func_01690460(s32);
 extern s32 func_01690500(s32, s32);
 extern s32 func_01690FB0(s32, s32);
-extern s32 func_01691CD0();
+extern s32 FxMod169Draw();
 extern s32 BtlMod169CameraShot();
 
 void FxMod169Update(s32 a0) {
@@ -27,7 +27,7 @@ void FxMod169Update(s32 a0) {
         func_01690068(a0, v4);
         if (!(*(s32 *)v4)) {
             func_01690500(a0, v4);
-            M(s32, a0, 0x24) = func_01691CD0;
+            M(s32, a0, 0x24) = FxMod169Draw;
             M(s32, v4, 0x4) = 0;
             (*(s32 *)v4)++;
             M(s32, v4, 0x1764) = SePlayHeld(0x673, ((((M(s32, M(s32, a0, 0x18), 0x58)) * 0x254) + (*(s32 *)btlUnitsPtr)) + 128));

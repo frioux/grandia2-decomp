@@ -26,7 +26,7 @@ extern u8 *gScriptVarBlock32; /* 32 bytes of script variables */
 extern u8 *gScriptVarBlock16; /* 16 bytes of script variables */
 extern s32 gFieldProgramArg;
 
-void func_002076E8(void);
+void ScriptVarArea32Clear(void);
 
 /* Clears one of the blocks of script variables. */
 void ScriptVarClear(s8 which) {
@@ -53,15 +53,15 @@ void ScriptVarClear(s8 which) {
         break;
     case 3:
         if (!(gFieldProgramArg & 1)) {
-            func_002076E8();
+            ScriptVarArea32Clear();
         }
         break;
     }
 }
 
 extern u8 *gMsgCursor; /* command or character being read */
-extern s32 D_00238D58[16];
-extern s32 D_00238D98[16];
+extern s32 gChrTenantSpecialSounds[16];
+extern s32 gChrTenantSpecialSounds2[16];
 extern s32 gFieldProgramArg;
 
 void ScriptVarClear(s8 which);
@@ -75,8 +75,8 @@ void MsgMapReset(void) {
     }
     gMsgCursor = (u8 *)0xFFFFFFFF;
     for (i = 0; i < 16; i++) {
-        D_00238D58[i] = -1;
-        D_00238D98[i] = -1;
+        gChrTenantSpecialSounds[i] = -1;
+        gChrTenantSpecialSounds2[i] = -1;
     }
 }
 
@@ -84,7 +84,7 @@ extern u8 *gScriptVars; /* the script variables */
 extern u8 *gSaveMapNumber;
 extern u8 *gSaveTimeOfDayPtr;
 extern u8 *gSaveMenuSetPtr;
-extern u8 *D_00236E4C;
+extern u8 *gSaveMembersPtr;
 extern u8 *D_00236E50;
 extern u8 *D_00236E54;
 extern u8 *D_00236E58;
@@ -107,7 +107,7 @@ void ScriptVarsBind(void) {
     gSaveTimeOfDayPtr = gSaveData + 0x42A;
     gScriptVarBlock32 = gSaveData + 0x544;
     gScriptVarBlock16 = gSaveData + 0x564;
-    D_00236E4C = gSaveData + 0x524;
+    gSaveMembersPtr = gSaveData + 0x524;
     gSaveMapNumber = gSaveData + 0x428;
     D_00236E50 = gSaveData + 0x526;
     D_00236E54 = gSaveData + 0x528;

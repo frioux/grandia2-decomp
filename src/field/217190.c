@@ -36,23 +36,23 @@ typedef struct {
     void *child;
 } S217190;
 extern u8 gFieldNodeScaleDepth;
-extern u8 D_0023AF11;
+extern u8 gModelColorOverride;
 extern s8 gFieldNodeCullEnabled;
-extern u8 D_0023AF13;
-extern s8 D_0023AF14;
+extern u8 gModelLightMode;
+extern s8 gModelPointLightResult;
 extern u8 gModelLightDimStep;
 extern s8 gModelMotionInterp;
 extern u8 gModelMotionElements;
 extern s32 gModelMotionData;
 extern s32 gModelMotionType;
-extern f32 D_0023AF6C;
-extern f32 D_0023AF70;
-extern f32 D_0023AF74;
-extern f32 D_0023AF78;
+extern f32 gModelOverrideIntensity;
+extern f32 gModelOverrideColorR;
+extern f32 gModelOverrideColorG;
+extern f32 gModelOverrideColorB;
 extern s32 gFieldNodeShapeActive;
 extern s32 gDrawObjects;
 extern s32 (*gFieldNodeCullFuncs[2])(f32 *, f32);
-extern void func_002170A0(void);
+extern void ChrModelAlphaSet(void);
 extern void func_002148B0();
 extern void MtxLoad();
 extern void MtxTranslateVec();
@@ -62,7 +62,7 @@ extern MotionEntry *ChrModelFindMotion(S217190 *, s32);
 extern void FieldNodeDraw(void *);
 extern void ModelDrawNode();
 extern u8 FldPointLightCollect(f32 *, f32);
-extern void func_00219698(void);
+extern void FldPointLightApplyChr(void);
 
 void ChrModelDraw(S217190 *obj) {
     MotionEntry *entry;
@@ -78,19 +78,19 @@ void ChrModelDraw(S217190 *obj) {
         return;
     }
     {
-        func_002170A0();
+        ChrModelAlphaSet();
         func_002148B0(obj->matrix);
         flags = obj->flags;
         njPushMatrixEx();
         gModelLightDimStep = obj->alpha;
-        D_0023AF13 = (obj->flags >> 3) & 3;
-        D_0023AF11 = 0;
+        gModelLightMode = (obj->flags >> 3) & 3;
+        gModelColorOverride = 0;
         if (flags & 0x40) {
-            D_0023AF11 = 1;
-            D_0023AF6C = obj->colour[0];
-            D_0023AF70 = obj->colour[1];
-            D_0023AF74 = obj->colour[2];
-            D_0023AF78 = obj->colour[3];
+            gModelColorOverride = 1;
+            gModelOverrideIntensity = obj->colour[0];
+            gModelOverrideColorR = obj->colour[1];
+            gModelOverrideColorG = obj->colour[2];
+            gModelOverrideColorB = obj->colour[3];
         }
         if (obj->extra != NULL) {
             njSetTexture(obj->extra);
@@ -126,8 +126,8 @@ void ChrModelDraw(S217190 *obj) {
                 if (mode == 2) {
                     gFieldNodeCullEnabled = 0;
                 }
-                D_0023AF14 = FldPointLightCollect(obj->vec, obj->time);
-                func_00219698();
+                gModelPointLightResult = FldPointLightCollect(obj->vec, obj->time);
+                FldPointLightApplyChr();
                 func_002148B0(obj->matrix);
                 if (!found) {
                     FieldNodeDraw(obj->matrix);

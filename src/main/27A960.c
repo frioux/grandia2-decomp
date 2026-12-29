@@ -99,7 +99,7 @@ extern char D_003FE9A0[];
 extern SdIopStatus *sndIopStatus;
 extern s32 sndStrmFetchSlot;
 extern char D_004018D8[];
-extern s32 D_004018EC;
+extern s32 sdStzSector;
 extern void iopUpdate(void);
 extern s32 fsTransfer(s32, void *, s32);
 extern void fsStartTransfer();
@@ -159,7 +159,7 @@ s32 sdPrepare(SdPrepareRequest *request) {
             if (((s8) sound->bank) >= 2) {
                 return -2;
             }
-            if (iopCommand(0x208, (s8) sound->bank, (i & 0xFFFFF) + D_004018EC, value) != 0) {
+            if (iopCommand(0x208, (s8) sound->bank, (i & 0xFFFFF) + sdStzSector, value) != 0) {
                 h->state = 1;
                 h->type = type;
                 h->sample = 0;

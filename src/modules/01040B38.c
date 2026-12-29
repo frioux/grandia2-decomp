@@ -5,9 +5,9 @@
 
 extern u8 btlUnitsPtr[];
 extern u8 D_0104604C[];
-extern s32 BtlMod104CameraShot();
+extern s32 BtlMod103CameraShot7();
 
-void func_01040B38(s32 a0, s32 a1, s32 a2, s32 a3) {
+void BtlMod103Move78MovieFrame(s32 a0, s32 a1, s32 a2, s32 a3) {
     s32 v10;
     s32 v14;
     v10 = *(s32 *)D_0104604C;
@@ -20,7 +20,7 @@ void func_01040B38(s32 a0, s32 a1, s32 a2, s32 a3) {
     } else if (a1 == 70) {
         movSetBlendMode(a0, 1);
         BtlUnitsSetSpeed(0, 7, 0.0f);
-        CameraStart(0, 0, (((M(s32, v10, 0x58)) * 0x254) + (*(s32 *)btlUnitsPtr)), BtlMod104CameraShot);
+        CameraStart(0, 0, (((M(s32, v10, 0x58)) * 0x254) + (*(s32 *)btlUnitsPtr)), BtlMod103CameraShot7);
     } else if (a1 == 220) {
         IpPanelSetMode(4, 16, 1);
         IpGaugeSetShown(1);

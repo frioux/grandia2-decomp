@@ -55,7 +55,7 @@ typedef struct  {
 extern s32 btlStartMode;
 extern s32 *btlWorkBuffer[];
 extern PoseTable *btlHandoff;
-extern Party *D_00161B04;
+extern Party *btlChrRecords;
 extern Item *gItems;
 extern s32 ArchiveRead(s32, s32, void *);
 extern u8 *PackEntry(void *, s32);
@@ -107,7 +107,7 @@ void BtlChrModelLoad(Model *model) {
                 return;
             }
         } else {
-            switch (gItems[D_00161B04->weapon].kind) {
+            switch (gItems[btlChrRecords->weapon].kind) {
                 case 1:
                     if (ArchiveRead(4, 7, btlWorkBuffer[0]) == 0) {
                     return;
@@ -131,7 +131,7 @@ void BtlChrModelLoad(Model *model) {
         BtlChunkUnpack(&third, model->buffer);
     } else
         if (model->id == 7) {
-        if ((btlStartMode != 0) && (gItems[D_00161B04->secondWeapon].kind == 0x12)) {
+        if ((btlStartMode != 0) && (gItems[btlChrRecords->secondWeapon].kind == 0x12)) {
             if (ArchiveRead(4, 0x65, btlWorkBuffer[0]) == 0) {
                 return;
             }

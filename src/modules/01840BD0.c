@@ -9,7 +9,7 @@ extern u8 btlUnitsPtr[];
 extern u8 btlFlareStrengthPtr[];
 extern s32 func_018408D0(s32);
 extern s32 func_01840B48(s32);
-extern s32 func_018418F8();
+extern s32 BtlMod184Attack1Draw();
 extern s32 func_01842798(s32, s32);
 extern s32 func_018430A8(s32);
 extern s32 FxMod184Spawn(s32);
@@ -108,7 +108,7 @@ void func_01840BD0(s32 a0) {
                 M(s32, (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)btlUnitsPtr))[v18]), 0x8) = ((M(s32, (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)btlUnitsPtr))[v18]), 0x8)) & (-5));
                 v18 = (v18 + 1);
             }
-            M(s32, a0, 0x104) = func_018418F8;
+            M(s32, a0, 0x104) = BtlMod184Attack1Draw;
             CameraStart(0, 224, a0, BtlMod184CameraShot);
             M(s32, a0, 0x54)++;
         case 1:

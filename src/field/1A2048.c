@@ -10,7 +10,7 @@ extern s32 gFieldTexList;
 
 /* loads a texture list, trying up to eleven times; -1 on an error */
 s32 MenuLoadTexture(s32 texList) {
-    Status *status = (*(Status * (**)(void))func_00259440Slot)();
+    Status *status = (*(Status * (**)(void))njGetTextureLoadStatusSlot)();
     s32 tries = 0;
     s32 result;
 
@@ -30,6 +30,6 @@ s32 MenuLoadTexture(s32 texList) {
             break;
         }
     }
-    func_002590A8(gFieldTexList, 0x200);
+    njGarbageTexture(gFieldTexList, 0x200);
     return result;
 }

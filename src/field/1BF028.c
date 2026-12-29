@@ -2,7 +2,7 @@
 
 extern s32 D_002378C8;
 
-s32 func_001BF028(s32 arg0, s32 arg1, s32 arg2, f32 fparg0) {
+s32 MenuWindowAdd(s32 arg0, s32 arg1, s32 arg2, f32 fparg0) {
     s32 *var_a3;
     u8 *new_var;
     s32 var_t0;

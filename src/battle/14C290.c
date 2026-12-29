@@ -1,4 +1,3 @@
-/* Parked: score 25. Creates and places the enemies; the shape's and the event list's registers are exchanged where the first motion is set. */
 #include "common.h"
 #include "slots.h"
 
@@ -35,9 +34,9 @@ typedef struct {
     u8 unk18[0x10];
     Motion *motion;
     u8 unk2C[0x10];
-    void *sound;
+    Motion *shape;
     u8 unk40[0x10];
-    void *motionFlags;
+    Motion *motionFlags;
     u8 unk54[0x32];
     s16 weight;
     u8 unk88[0x1C];
@@ -55,9 +54,9 @@ struct Actor {
     void *unk20;
     void *unk24;
     Motion *motion;
-    void *sound;
-    void *unk34;
-    void *unk30;
+    Motion *shape;
+    Motion *unk34;
+    Motion *unk30;
     f32 frame;
     f32 unk3C;
     f32 last;
@@ -154,23 +153,13 @@ void BtlEnemiesCreate(Formation *formation) {
             }
             actor->unk8 = 5;
             actor->data = &btlEnemies[j];
-            {
-                Motion *motion = record->motion;
-                void *flags = record->motionFlags;
-                void *sound = record->sound;
-                void *a = record->unk8;
-                void *b = record->unkC;
-                u32 frames = motion->frames;
-
-                actor->unk20 = a;
-                actor->unk24 = b;
-                actor->sound = sound;
-                actor->unk30 = flags;
-                actor->unk34 = flags;
-                actor->motion = motion;
-                actor->frame = actor->last = 0.0f;
-                actor->end = (f32)frames - 1.0f;
-            }
+            actor->unk20 = record->unk8;
+            actor->unk24 = record->unkC;
+            actor->motion = record->motion;
+            actor->shape = record->shape;
+            actor->unk34 = actor->unk30 = record->motionFlags;
+            actor->frame = actor->last = 0.0f;
+            actor->end = (f32)actor->motion->frames - 1.0f;
             actor->unk3C = 0.5f;
             actor->frame = 0.0f;
             actor->last = 0.0f;

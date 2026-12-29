@@ -8,7 +8,7 @@ extern Actor btlUnits[];
 extern Actor btlEnemyUnits[]; /* btlUnits + 4: the enemies */
 
 /* Turns every unit still in the fight to its nearest opponent. */
-void func_0014C908(void) {
+void BtlUnitsFaceNearest(void) {
     Actor *enemy;
     Actor *member;
     Actor *other;

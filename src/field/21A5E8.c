@@ -8,22 +8,22 @@ typedef struct {
     f32 radius;
 } DrawObject;
 
-extern s8 D_0023AF11;
-extern u8 D_0023AF13;
-extern s8 D_0023AF14;
-extern s8 D_0023AF17;
-extern s8 D_0023AF18;
+extern s8 gModelColorOverride;
+extern u8 gModelLightMode;
+extern s8 gModelPointLightResult;
+extern s8 gModelPointLightsApplied;
+extern s8 gModelDrawLightMode;
 extern s8 gModelLightKind;
 extern s16 gFieldNodeDrawMode;
 extern s16 gModelSpecularLevel;
 extern s16 gModelSpecularMode;
 extern f32 gFldLightAmbientIntensity;
 extern void *gModelLightList;
-extern f32 D_0023AF6C;
-extern f32 D_0023AF70;
-extern f32 D_0023AF74;
-extern f32 D_0023AF78;
-extern s32 D_0023AFE8;
+extern f32 gModelOverrideIntensity;
+extern f32 gModelOverrideColorR;
+extern f32 gModelOverrideColorG;
+extern f32 gModelOverrideColorB;
+extern s32 gModelLightingOn;
 extern void (*gFldDrawModelFuncPtr)(DrawObject *);
 extern void (*gFieldModelDrawFuncs[])(DrawObject *);
 extern void ModelDrawModeBegin(DrawObject *, s32);
@@ -37,30 +37,30 @@ void ModelDrawChunks(DrawObject *obj) {
 
     type = (obj->type != NULL) ? *obj->type : 0;
     do { /* matching quirk */
-        D_0023AF18 = D_0023AF13;
+        gModelDrawLightMode = gModelLightMode;
         keep = 0;
-        D_0023AFE8 = 0;
+        gModelLightingOn = 0;
         gModelSpecularLevel = 0;
         gModelSpecularMode = 0;
-        if (D_0023AF11 == 0) {
-            if (D_0023AF18 == 3) {
+        if (gModelColorOverride == 0) {
+            if (gModelDrawLightMode == 3) {
                 gModelLightKind = 0;
                 goto out;
             }
-            D_0023AFE8 = 1;
+            gModelLightingOn = 1;
             gModelLightKind = 0;
             if (gModelLightList != NULL) {
                 gModelLightKind = 1;
             }
             if (type == 0x2A) {
                 gModelLightKind = 4;
-                D_0023AF18 = 2;
+                gModelDrawLightMode = 2;
                 keep = 1;
                 func_0025DD50(1);
             }
         } else {
-            njCnkSetEasyLightIntensity(0.0f, D_0023AF6C + gFldLightAmbientIntensity);
-            njCnkSetEasyLightColor(D_0023AF70, D_0023AF74, D_0023AF78);
+            njCnkSetEasyLightIntensity(0.0f, gModelOverrideIntensity + gFldLightAmbientIntensity);
+            njCnkSetEasyLightColor(gModelOverrideColorR, gModelOverrideColorG, gModelOverrideColorB);
             gFieldNodeDrawMode = 0;
             gModelLightKind = 0;
         }
@@ -70,14 +70,14 @@ out:
         ModelDrawModeBegin(obj, keep);
     }
     do { /* matching quirk */
-        if (D_0023AFE8 != 0) {
-            if (D_0023AF18 != 0) {
-                D_0023AF14 = FldPointLightCollect(obj->position, obj->radius);
-                FldPointLightApplyToModel(gModelLightKind, D_0023AF18);
-                D_0023AF17 = 1;
-            } else if (D_0023AF17 != 0) {
+        if (gModelLightingOn != 0) {
+            if (gModelDrawLightMode != 0) {
+                gModelPointLightResult = FldPointLightCollect(obj->position, obj->radius);
+                FldPointLightApplyToModel(gModelLightKind, gModelDrawLightMode);
+                gModelPointLightsApplied = 1;
+            } else if (gModelPointLightsApplied != 0) {
                 FldPointLightApplyToModel(gModelLightKind, 0);
-                D_0023AF17 = 0;
+                gModelPointLightsApplied = 0;
             }
             if (gModelLightList != NULL) {
                 gModelLightKind |= 1;
@@ -88,12 +88,12 @@ out:
         gFldDrawModelFuncPtr = gFieldModelDrawFuncs[gModelLightKind];
         gFldDrawModelFuncPtr(obj);
     } while (0);
-    if (D_0023AFE8 == 0) {
-        D_0023AF17 = 1;
+    if (gModelLightingOn == 0) {
+        gModelPointLightsApplied = 1;
     }
 
     if (gModelSpecularLevel != 0) {
-        D_0023AF17 = 1;
+        gModelPointLightsApplied = 1;
     }
 
     if (gFieldNodeDrawMode & 2) {

@@ -6,7 +6,7 @@
 extern u8 btlFlareTexListPtr[];
 extern u8 D_011B6ED0[];
 
-void func_011B4638(s32 a0) {
+void BtlMod11BMove2Draw(s32 a0) {
     s32 v4;
     s32 v8;
     s32 vC;

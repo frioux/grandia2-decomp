@@ -1,5 +1,5 @@
-/* score 200 - the parameter is a register whose base alias analysis has lost */
 #include "common.h"
+
 typedef struct Light {
     s16 active;
     s16 index;
@@ -27,27 +27,13 @@ typedef struct {
     s32 unk4;
     LightBody bodies[1];
 } LightBodies;
-typedef struct {
-    f32 x, y, z;
-} Vec3;
-typedef struct {
-    s32 x, y, z;
-} IVec;
 extern Lights *gFldLightViewList;
-typedef union {
-    s32 count;
-    u8 b[4];
-} HeadCount;
-typedef union {
-    f32 f;
-    s32 i;
-    u32 u;
-} FloatBits;
 extern LightBodies *gFldPointLights;
 extern Light *gModelLightList;
 extern void MtxTransformFull(f32 *, f32 *);
 extern f32 InvSqrt(f32);
 
+/* links the lights that reach a point into gModelLightList, nearest first, and counts them */
 s32 FldPointLightCollect(f32 *at, f32 extra) {
     f32 center[8];
     Light *node;
@@ -59,9 +45,10 @@ s32 FldPointLightCollect(f32 *at, f32 extra) {
     s32 found = 0;
     s32 i;
 
-    center[0] = *at++;
-    center[1] = at[0];
-    center[2] = at[1];
+    p = at;
+    center[0] = *p++;
+    center[1] = *p++;
+    center[2] = *p;
     center[3] = 1.0f;
     gModelLightList = NULL;
     count = gFldPointLights->count;
@@ -71,10 +58,10 @@ s32 FldPointLightCollect(f32 *at, f32 extra) {
         body = &gFldPointLights->bodies[i];
         if (node->active == 0)
             continue;
-        at = center;
-        dx = *at++ - node->pos[0];
-        dy = at[0] - node->pos[1];
-        dz = at[1] - node->pos[2];
+        p = center;
+        dx = p[0] - node->pos[0];
+        dy = p[1] - node->pos[1];
+        dz = p[2] - node->pos[2];
         d2 = dx * dx + dy * dy + dz * dz;
         reach = body->size + extra;
         reach *= reach;

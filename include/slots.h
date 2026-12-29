@@ -145,7 +145,7 @@
 #define func_00254E80Slot 0x1001FC
 #define mcAnalyzeSaveImageSlot 0x100200
 #define mcAnalyzeSaveImage (*(s32 (**)(Info *, s32))mcAnalyzeSaveImageSlot)
-#define func_002529D8_2Slot 0x100204
+#define buCalcBackupFileSizeSlot 0x100204
 #define func_002529E8_2Slot 0x100208
 #define func_002529F0_2Slot 0x10020C
 #define mcDeleteFileSlot 0x100210
@@ -178,7 +178,7 @@
 #define mcReadStartSlot 0x100260
 #define mcReadStart (*(s32 (**)(s32, s32, s32, s32))mcReadStartSlot)
 #define func_00253378_2Slot 0x100264
-#define OccLoad_2Slot 0x100268
+#define buMakeBackupFileImageSlot 0x100268
 #define func_00253470_2Slot 0x10026C
 #define mcMountSlot 0x100270
 #define mcMount (*(s32 (**)(s32, s32, s32))mcMountSlot)
@@ -237,8 +237,8 @@
 #define func_00254E70_3Slot 0x100320
 #define func_00254E78_3Slot 0x100324
 #define func_00254E80_3Slot 0x100328
-#define func_00254E88Slot 0x10032C
-#define func_00254E88 (*(void (**)(s32, s32))func_00254E88Slot)
+#define gdFsEntryErrFuncSlot 0x10032C
+#define gdFsEntryErrFunc (*(void (**)(s32, s32))gdFsEntryErrFuncSlot)
 #define func_00254E90_2Slot 0x100330
 #define func_00254E98_2Slot 0x100334
 #define func_00254EA0_2Slot 0x100338
@@ -522,14 +522,14 @@
 #define njFraction (*(f32 (**)(f32))njFractionSlot)
 #define njFrameBufferBmpSlot 0x10067C
 #define njFreeSlot 0x100680
-#define func_002590A8Slot 0x100684
-#define func_002590A8 (*(void (**)(s32, s32))func_002590A8Slot)
-#define func_002590B0Slot 0x100688
-#define func_002590B0 (*(s32 (**)(f32))func_002590B0Slot)
+#define njGarbageTextureSlot 0x100684
+#define njGarbageTexture (*(void (**)(s32, s32))njGarbageTextureSlot)
+#define thFogDensityFromDepthSlot 0x100688
+#define thFogDensityFromDepth (*(s32 (**)(f32))thFogDensityFromDepthSlot)
 #define njGenerateFogTableSlot 0x10068C
 #define njGenerateFogTable2Slot 0x100690
-#define func_002590D8Slot 0x100694
-#define func_002590D8 (*(void (**)(s32 *, f32, f32))func_002590D8Slot)
+#define njGenerateFogTable3Slot 0x100694
+#define njGenerateFogTable3 (*(void (**)(s32 *, f32, f32))njGenerateFogTable3Slot)
 #define njGetActionSlot 0x100698
 #define njGetCameraActionSlot 0x10069C
 #define njGetCameraMotionSlot 0x1006A0
@@ -557,10 +557,10 @@
 #define njGetSystemAttrSlot 0x1006E4
 #define sysPerfStatsGetSlot 0x1006E8
 #define sysPerfStatsGet (*(void (**)(DmaTimes *))sysPerfStatsGetSlot)
-#define func_00259410Slot 0x1006EC
-#define func_00259410 (*(s32 (**)(S233D00 *, s32 *))func_00259410Slot)
-#define func_00259440Slot 0x1006F0
-#define func_00259440 (*(Status17FC98 * (**)(void))func_00259440Slot)
+#define thTexSlotSetFormatSlot 0x1006EC
+#define thTexSlotSetFormat (*(s32 (**)(S233D00 *, s32 *))thTexSlotSetFormatSlot)
+#define njGetTextureLoadStatusSlot 0x1006F0
+#define njGetTextureLoadStatus (*(Status17FC98 * (**)(void))njGetTextureLoadStatusSlot)
 #define njGetTextureNumSlot 0x1006F4
 #define njGetTextureNum (*(s32 (**)(void))njGetTextureNumSlot)
 #define njGetTranslationSlot 0x1006F8
@@ -607,8 +607,8 @@
 #define njLoadPvrHeader (*(u32 * (**)(void *, s32 *, s32))njLoadPvrHeaderSlot)
 #define njLoadTextureSlot 0x10077C
 #define njLoadTexture (*(s32 (**)(s32))njLoadTextureSlot)
-#define func_0025A098Slot 0x100780
-#define func_0025A098 (*(s32 (**)(void))func_0025A098Slot)
+#define thTexLoadIsDoneSlot 0x100780
+#define thTexLoadIsDone (*(s32 (**)(void))thTexLoadIsDoneSlot)
 #define njLoadTextureNumSlot 0x100784
 #define njLoadTexturePartLowSlot 0x100788
 #define njLoadTexturePartLow (*(s32 (**)(S233D00 *, void *, s32, s32))njLoadTexturePartLowSlot)
@@ -708,7 +708,7 @@
 #define njReleaseTextureAll (*(void (**)(void))njReleaseTextureAllSlot)
 #define njReleaseTextureNumSlot 0x1008B4
 #define njReleaseTextureNum (*(s32 (**)(void *))njReleaseTextureNumSlot)
-#define func_0025B6E0Slot 0x1008B8
+#define njReleaseTextureListNumSlot 0x1008B8
 #define njReleaseTextureNumGSlot 0x1008BC
 #define njReleaseTextureNumG (*(void (**)(void))njReleaseTextureNumGSlot)
 #define njReLoadRectangleTexturePartNumSlot 0x1008C0
@@ -790,8 +790,8 @@
 #define thSetFadeColor (*(s32 (**)(s32))thSetFadeColorSlot)
 #define njSetFogColorSlot 0x1009A4
 #define njSetFogColor (*(void (**)(s32))njSetFogColorSlot)
-#define func_0025CCC0Slot 0x1009A8
-#define func_0025CCC0 (*(void (**)(s32))func_0025CCC0Slot)
+#define njSetFogDensitySlot 0x1009A8
+#define njSetFogDensity (*(void (**)(s32))njSetFogDensitySlot)
 #define njSetFogTableSlot 0x1009AC
 #define njSetFogTable (*(void (**)(s32 *))njSetFogTableSlot)
 #define njSetLightSlot 0x1009B0
@@ -809,7 +809,7 @@
 #define njSetPaletteBankNumSlot 0x1009DC
 #define njSetPaletteBankNumGSlot 0x1009E0
 #define njSetPaletteBankNumG (*(void (**)(u32, s32))njSetPaletteBankNumGSlot)
-#define njSetPaletteDataCurrentModeSlot 0x1009E4
+#define njSetPaletteDataSlot 0x1009E4
 #define njSetPaletteModeSlot 0x1009E8
 #define func_0025D020Slot 0x1009EC
 #define njSetPvmTextureListSlot 0x1009F0
@@ -881,7 +881,7 @@
 #define njWaitVSync (*(void (**)(void))njWaitVSyncSlot)
 #define njYawCameraInterestSlot 0x100AB4
 #define thSetPolygonSortEnabledSlot 0x100AB8
-#define func_002585F8Slot 0x100ABC
+#define thDrawQuadTextureProjectedSlot 0x100ABC
 #define func_0025E170Slot 0x100AC0
 #define func_0025E178Slot 0x100AC4
 #define func_0025E180Slot 0x100AC8
@@ -1108,11 +1108,11 @@
 #define func_0025EE10Slot 0x100E3C
 #define func_0025EE18Slot 0x100E40
 #define func_0025EE20_2Slot 0x100E44
-#define func_0025EE40Slot 0x100E48
-#define func_0025EE48Slot 0x100E4C
-#define func_0025EE50Slot 0x100E50
-#define func_0025EE58Slot 0x100E54
-#define func_0025EE60Slot 0x100E58
+#define sysBiosFontLockSlot 0x100E48
+#define sysBiosFontUnlockSlot 0x100E4C
+#define sysBiosFontGetDataSlot 0x100E50
+#define sysBiosFontGetCharOffsetSlot 0x100E54
+#define sysBiosFontGetCharSizeSlot 0x100E58
 #define func_0025EE68Slot 0x100E5C
 #define func_0025EE70Slot 0x100E60
 #define func_0025EE78Slot 0x100E64
@@ -1636,8 +1636,8 @@
 #define isxdigitSlot 0x1019C4
 #define isxdigit (*(s32 (**)(s32))isxdigitSlot)
 #define strcmp_2Slot 0x1019C8
-#define func_0025FB98Slot 0x1019CC
-#define func_0025FB98 (*(void (**)(void))func_0025FB98Slot)
+#define gsZoomTransitionStartSlot 0x1019CC
+#define gsZoomTransitionStart (*(void (**)(void))gsZoomTransitionStartSlot)
 #define func_0025EE10_3Slot 0x1019D0
 #define func_0025EE18_3Slot 0x1019D4
 #define func_0025EE20_3Slot 0x1019D8
@@ -1738,8 +1738,8 @@
 #define sdPlayAt_3Slot 0x10223C
 #define sdStopSlot 0x102240
 #define sdStop (*(void (**)(s32))sdStopSlot)
-#define func_0025F630Slot 0x102244
-#define func_0025F630 (*(void (**)(s32))func_0025F630Slot)
+#define sdSetOutputModeSlot 0x102244
+#define sdSetOutputMode (*(void (**)(s32))sdSetOutputModeSlot)
 #define sdLoadBankSlot 0x102248
 #define sdLoadBank (*(void (**)(Request *))sdLoadBankSlot)
 #define sdLoading_2Slot 0x10224C

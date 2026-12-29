@@ -24,21 +24,21 @@ typedef struct {
     f32 rate;
 } GaugeState;
 
-extern f32 D_0023B7C8[];
-extern TexVertex D_0023B6A8[];
+extern f32 gMiniGameGaugeFrameTops[];
+extern TexVertex gMiniGameGaugeFrameVerts[];
 extern GaugeVertex gFieldBarSlideVerts[];
 extern GaugeState *gMiniGamePlayer;
 extern GaugeState *gMiniGameRival;
 
-void func_0022D658(void) {
+void MiniGameGaugesDraw(void) {
     TexVertex *quad;
     TexVertex *quads;
     u32 i;
     f32 width;
 
-    quads = D_0023B6A8;
+    quads = gMiniGameGaugeFrameVerts;
     for (i = 0; i < 3; i++) {
-        f32 *y = &D_0023B7C8[i];
+        f32 *y = &gMiniGameGaugeFrameTops[i];
 
         quad = quads;
         do {

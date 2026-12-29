@@ -23,7 +23,7 @@ typedef struct Chr {
 } Chr;
 extern s32 mapPolyHitFlags;
 
-s32 func_001D3E08(void);
+s32 ChrTenantCountGet(void);
 Obj *ChrTenantGetChecked(s32);
 Chr *PartyMemberGet(s32);
 s32 MapCollPushCircle(f32 *, VuVec3 *, VuVec3 *, f32, f32);
@@ -34,7 +34,7 @@ s32 MapCollSlideChrs(VuVec3 *v, VuVec3 *pos, f32 r) {
     s32 hit;
     i = 0;
     hit = 0;
-    n = func_001D3E08();
+    n = ChrTenantCountGet();
     for (; i < n; i++) {
         Obj *o = ChrTenantGetChecked(i);
         Model *m;

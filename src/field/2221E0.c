@@ -56,5 +56,5 @@ void FogSetRange(f32 near, f32 lo, f32 far, f32 hi) {
     for (; i < 128; i++) {
         gFogTable[i] = lo;
     }
-    func_0025CCC0(func_002590B0(-far));
+    njSetFogDensity(thFogDensityFromDepth(-far));
 }

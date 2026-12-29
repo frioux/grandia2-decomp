@@ -1,7 +1,7 @@
 #include "common.h"
 #include "slots.h"
 
-extern s32 D_001657B0;
+extern s32 btlFormationOverride;
 extern s32 btlStartAdvantage;
 extern s32 gSpecialBattle;
 extern s32 PackEntry(void *, s32);
@@ -11,13 +11,13 @@ extern void BattleFree(void *);
 
 /* Loads the music of the battle from the pack: the one asked for, one of the
  * ordinary pairs for the place, or the special battle's own. */
-void BtlBgmLoad(void *pack) {
+void BtlFormationLoad(void *pack) {
     s32 entry;
     s32 id;
     void *data;
 
-    if (D_001657B0 > 0) {
-        id = D_001657B0;
+    if (btlFormationOverride > 0) {
+        id = btlFormationOverride;
     } else if (gSpecialBattle == 0) {
         switch (btlStartAdvantage) {
         case 1:

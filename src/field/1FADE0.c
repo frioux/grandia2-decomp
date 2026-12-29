@@ -1,11 +1,9 @@
-/* score 185. Source and destination of the model pairs have different pointer types
- * (the loads come first). Open: the address copies of members[count]. */
 #include "common.h"
 
 typedef struct {
     s32 pad0;
-    u8 * model;
-    u8 * motion;
+    u8 *model;
+    u8 *motion;
 } Model;
 
 typedef struct {
@@ -22,19 +20,19 @@ typedef struct {
 
 typedef struct {
     s32 id;
-    void * model;
-    void * motion;
+    void *model;
+    const u8 *motion;
 } BattleMember;
 
 typedef struct {
     s32 id;
     s32 count;
-    void * model;
-    void * motion;
-    void * extra1Model;
-    void * extra1Motion;
-    void * extra2Model;
-    void * extra2Motion;
+    void *model;
+    void *motion;
+    void *extra1Model;
+    void *extra1Motion;
+    void *extra2Model;
+    void *extra2Motion;
 } BattleGroup;
 
 typedef struct {
@@ -82,16 +80,16 @@ extern Actor *PartyMemberGet(s32);
 extern u8 *FldCamConfigGet(void);
 extern Model *FldTreasureModelFindById(s32);
 extern Model *ChrModelFindMotion(Body *, s32);
-extern s32 func_00225B00(void);
+extern s32 FldSkyParamsGet(void);
 extern BattleParams *gBattleParams;
 extern s32 gFontGlyphData;
 extern s32 gFontGlyphMargins;
 extern u8 msgFaceTexList[];
 extern u8 gMenuTexList[];
 extern void *gSaveData;
-extern s32 D_0023A35C;
+extern s32 gMemberStartTable;
 extern s32 gMembers;
-extern s32 D_0023A364;
+extern s32 gMemberLevelTable;
 extern s32 gItemTable;
 extern s32 gSkillBookTable;
 extern s32 gSetSkillBookTable;
@@ -162,9 +160,9 @@ void FieldBattleParamsFill(Encounter *encounter) {
 
     gBattleParams->unk1D4 = msgFaceTexList;
     gBattleParams->unk1D8 = gMenuTexList;
-    gBattleParams->data[0] = D_0023A35C;
+    gBattleParams->data[0] = gMemberStartTable;
     gBattleParams->data[1] = gMembers;
-    gBattleParams->data[2] = D_0023A364;
+    gBattleParams->data[2] = gMemberLevelTable;
     gBattleParams->data[3] = gItemTable;
     gBattleParams->data[4] = gSkillBookTable;
     gBattleParams->data[5] = gSetSkillBookTable;
@@ -172,7 +170,7 @@ void FieldBattleParamsFill(Encounter *encounter) {
     gBattleParams->data[7] = gMemberSkillTable;
     gBattleParams->data[8] = gSetSkillTable;
     gBattleParams->save = gSaveData;
-    gBattleParams->unk20C = func_00225B00();
+    gBattleParams->unk20C = FldSkyParamsGet();
     gBattleParams->unk210 = gFontGlyphData;
     {
         s32 *from = (s32 *) (FldCamConfigGet() + 0x34);

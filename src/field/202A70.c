@@ -59,9 +59,9 @@ typedef struct Obj {
     Set *set;
 } Obj;
 
-void *func_00202A00(s16);
+void *ChrTenantModelCreate(s16);
 s32 EvtScnrFlagGet(s32, s32);
-s32 VuMtxPoolAlloc(void);
+s32 ChrTrailPoolAlloc(void);
 void ChrTrailReset(s32, s32);
 
 /* Copies an object's motion layers from the map's description of them. */
@@ -109,7 +109,7 @@ void ChrTenantSetupModels(s32 kind, Obj *o, Src *src) {
             l->motion = ls->motion;
             l->kind1 = l->kind0;
             if (kind == 0) {
-                l->data = func_00202A00(ls->id);
+                l->data = ChrTenantModelCreate(ls->id);
             }
             l->unk5 = 0;
             n++;
@@ -123,7 +123,7 @@ void ChrTenantSetupModels(s32 kind, Obj *o, Src *src) {
     if (kind != 1) {
         set->handle = 0;
         if (n >= 2) {
-            set->handle = VuMtxPoolAlloc();
+            set->handle = ChrTrailPoolAlloc();
             if (set->handle != 0) {
                 ChrTrailReset(set->handle, 0x12C);
                 NO_TAIL_CALL();

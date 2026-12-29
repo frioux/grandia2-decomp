@@ -25,7 +25,7 @@ typedef struct {
     f32 pad1C;
     f32 uv[6];
 } Quad001191E8;
-extern f32 D_00165728;
+extern f32 btlCameraShotFovScale;
 extern f32 btlCameraView[];
 extern f32 MtxDot4(f32 *a, f32 *b);
 extern void UtilVecNormalize(f32 *v);
@@ -71,7 +71,7 @@ void BtlSpriteDraw3d(Sprite001191E8 *sprite, Frame001191E8 *frame, f32 x, f32 y,
     if (sprite->flags & 8) {
         z = 1.0f;
     } else {
-        z = (D_00165728 * 554.2563f) / distance;
+        z = (btlCameraShotFovScale * 554.2563f) / distance;
     }
             if ((sprite->angle & 0xFFFF) == 0) {
                 if (sprite->flags & 3) {

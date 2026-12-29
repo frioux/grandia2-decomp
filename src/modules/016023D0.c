@@ -3,8 +3,6 @@
 
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
-extern u8 D_00100930[];
-extern u8 D_00100A88[];
 
 void func_016023D0(s32 a0) {
     s32 pad4;
@@ -61,15 +59,15 @@ void func_016023D0(s32 a0) {
     v118 = 0;
     while (v118 < 2) {
         njUnitMatrix(((u8 *)v80));
-        (*(s32 (**)(s32, s32))D_00100A88)(((u8 *)v80), (a0 + 4));
+        njTranslateEx(((u8 *)v80), (a0 + 4));
         njRotateXYZ(((u8 *)v80), v11C, v120, 0);
         njRotateY(((u8 *)v80), (s32)((u8 *)&((struct { u8 b[0x4000]; } *)v124)[v118]));
         v70 = ((u8 *)s);
-        M(f32, v70, 0xc) = s[2].u = ((*(f32 (**)(f32))D_00100930)(((((f32)syRand()) / 32768.0f) * 3.0f)) * 0.5f);
+        M(f32, v70, 0xc) = s[2].u = (njRoundOff(((((f32)syRand()) / 32768.0f) * 3.0f)) * 0.5f);
         if ((M(f32, v70, 0xc) < 0.25f) || (0.75f < M(f32, v70, 0xc))) {
             s[1].u = s[3].u = 0.5f;
         } else {
-            s[1].u = s[3].u = (*(f32 (**)(f32))D_00100930)(((((f32)syRand()) / 32768.0f) * 2.0f));
+            s[1].u = s[3].u = njRoundOff(((((f32)syRand()) / 32768.0f) * 2.0f));
         }
         M(f32, v70, 0x10) = s[1].v = (((f32)syRand()) / 32768.0f);
         s[2].v = s[3].v = (M(f32, v70, 0x10) + ((v114 / ((2.0f - M(f32, a0, 0x1c)) * 1024.0f)) * (((((f32)syRand()) / 32768.0f) * 2.0f) + 0.5f)) * (((((f32)syRand()) / 32768.0f) < 0.5f) ? -1.0f : 1.0f));

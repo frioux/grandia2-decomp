@@ -39,7 +39,7 @@ extern s32 btlLightSlotCount;
 
 /* Sets the battle's light up from the stage's, and the matrix that flattens
  * things into their shadows on the ground. */
-void func_001215C0(void) {
+void EnvLightReset(void) {
     const View001215C0 *view = &envStageParam;
     Light001215C0 *light = &btlLight;
     Lamp001215C0 *lamp;

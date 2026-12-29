@@ -7,11 +7,11 @@ extern u8 btlUnitsPtr[];
 extern u8 gSpecialBattlePtr[];
 extern s32 func_011B1A88(s32);
 extern s32 func_011B1DF0(s32);
-extern s32 func_011B2930();
+extern s32 BtlMod11BMove1Draw();
 extern s32 func_011B2B70(s32);
 extern s32 func_011B3090(s32);
 
-void func_011B1E90(s32 a0) {
+void BtlMod11BMove1Proc(s32 a0) {
     s32 v4;
     s32 v8;
     s32 vC;
@@ -66,7 +66,7 @@ void func_011B1E90(s32 a0) {
             M(s32, a0, 0xa8) = ((s32)((((double)(atan2f((M(f32, vC, 0x80) - M(f32, a0, 0x80)), (M(f32, vC, 0x88) - M(f32, a0, 0x88))))) * 65536.0) / 6.283184));
             M(s32, a0, 0x54)++;
         case 1:
-            if (KeyListFind(a0, 3, 0)) {
+            if (BtlMotionEventFind(a0, 3, 0)) {
                 v20[0] = v20[1] = v20[2] = 0.0f;
                 *(s32 *)&v20[3] = 21;
                 BtlUnitCalcModelPoints(a0, ((u8 *)v20), 1);
@@ -102,10 +102,10 @@ void func_011B1E90(s32 a0) {
             M(s32, a0, 0x34) = 0;
             M(s32, a0, 0x54)++;
         case 1:
-            if (KeyListFind(a0, 3, 0)) {
+            if (BtlMotionEventFind(a0, 3, 0)) {
                 SePlayHeld(0x640, (a0 + 128));
                 func_011B3090(a0);
-                M(s32, a0, 0x104) = func_011B2930;
+                M(s32, a0, 0x104) = BtlMod11BMove1Draw;
                 M(s32, a0, 0x54)++;
             }
             break;

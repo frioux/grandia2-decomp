@@ -29,14 +29,14 @@ typedef struct TenantChr {
 } TenantChr;
 
 void ChrTenantSlotsMoveAdd41(TenantChr *, s32, s32, f32, f32);
-extern s8 D_00238D56;
-extern f32 D_00238DD8[4];
+extern s8 gChrTenantIconShown;
+extern f32 gChrTenantIcon[4];
 
 static inline s32 ClearBit(s32 flags, s32 bit) {
     return flags & ~bit;
 }
 
-s32 func_001D9090(void *ctl, TenantChr *c) {
+s32 ChrTenantOpDisappear(void *ctl, TenantChr *c) {
     if (c->wait > 0) {
         c->wait--;
     } else if (c->state == 0x12) {

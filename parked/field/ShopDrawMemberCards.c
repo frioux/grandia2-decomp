@@ -1,5 +1,8 @@
-/* Score 900: the picture's address and the frame counter's hold swapped registers. With memcpySlot's address used
-   directly the copies match, but the next card's address takes the register of the frame counter's. */
+/* Score 900: the picture's address and the frame counter's hold swapped registers. The disc has the
+   constant address of memcpySlot in a register (1490 here when written so): then slot + 1 must be
+   computed before the second memcpy, while source still holds its register, and that needs k = 0
+   to come after it in the first scheduling pass (a block boundary before the loop over k that gcse
+   still sees and the scheduler does not). */
 #include "common.h"
 #include "field_draw.h"
 

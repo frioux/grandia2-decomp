@@ -11,7 +11,7 @@ extern u8 gSpecialBattlePtr[];
 extern u8 fxStatusIconAlphaPtr[];
 extern s32 func_01006380(s32);
 extern s32 func_01006988(s32);
-extern s32 func_01008790();
+extern s32 BtlMod100Move63Draw();
 extern s32 func_010091C0(s32);
 extern s32 func_010092E8(s32);
 extern s32 func_010093F0(s32);
@@ -105,9 +105,9 @@ void BtlMod100Move63Proc(s32 a0) {
             M(s32, a0, 0x4c) = 0;
             M(s32, a0, 0x54)++;
         case 1:
-            if (KeyListFind(a0, 3, 0)) {
+            if (BtlMotionEventFind(a0, 3, 0)) {
                 func_01009DE0(a0);
-                M(s32, a0, 0x104) = func_01008790;
+                M(s32, a0, 0x104) = BtlMod100Move63Draw;
                 M(s32, a0, 0x3c) = 0;
                 EnvStageSetFlags(0);
                 EnvSkySetColor(0.0f, 0.0f, 0.0f);
@@ -117,7 +117,7 @@ void BtlMod100Move63Proc(s32 a0) {
             }
             break;
         case 2:
-            if (KeyListFind(a0, 3, 0)) {
+            if (BtlMotionEventFind(a0, 3, 0)) {
                 M(s32, a0, 0x54)++;
             }
             break;
@@ -131,7 +131,7 @@ void BtlMod100Move63Proc(s32 a0) {
                     M(s32, a0, 0x4c) = 0;
                     M(s32, a0, 0x54)++;
                 }
-            } else if (KeyListFind(a0, 3, 0)) {
+            } else if (BtlMotionEventFind(a0, 3, 0)) {
                 M(s32, a0, 0x3c) = 0;
                 func_010092E8(a0);
                 M(s32, a0, 0x4c) = 0;
@@ -192,10 +192,10 @@ void BtlMod100Move63Proc(s32 a0) {
             M(s32, a0, 0x34) = 0;
             M(s32, a0, 0x54)++;
         case 1:
-            if (KeyListFind(a0, 3, 0)) {
+            if (BtlMotionEventFind(a0, 3, 0)) {
                 CameraStart(0, 32, a0, BtlMod100CameraShot13);
             }
-            if (KeyListFind(a0, 1, 0)) {
+            if (BtlMotionEventFind(a0, 1, 0)) {
                 BtlFadeStart(1, 0xc0ffffff, 0xffffff, 16);
                 if (!(M(s32, v4, 0x54))) {
                     UnitHitReaction(vC, (((M(s32, a0, 0xa8)) + 0x8000) & 0xffff), 0.0f, 3);
@@ -222,10 +222,10 @@ void BtlMod100Move63Proc(s32 a0) {
             M(s32, a0, 0x34) = 0;
             M(s32, a0, 0x54)++;
         case 1:
-            if (KeyListFind(a0, 3, 0)) {
+            if (BtlMotionEventFind(a0, 3, 0)) {
                 CameraStart(0, 64, a0, BtlMod100CameraShot15);
             }
-            if (KeyListFind(a0, 1, 0)) {
+            if (BtlMotionEventFind(a0, 1, 0)) {
                 BtlFadeStart(1, 0xc0ffffff, 0xffffff, 16);
                 if (!(M(s32, v4, 0x54))) {
                     UnitHitReaction(vC, (((M(s32, a0, 0xa8)) + 0x8000) & 0xffff), 0.0f, 3);
@@ -253,7 +253,7 @@ void BtlMod100Move63Proc(s32 a0) {
             M(s32, a0, 0x34) = 0;
             M(s32, a0, 0x54)++;
         case 1:
-            if (KeyListFind(a0, 1, 0)) {
+            if (BtlMotionEventFind(a0, 1, 0)) {
                 BtlFadeStart(1, 0xc0ffffff, 0xffffff, 16);
                 if (!(M(s32, v4, 0x54))) {
                     UnitHitReaction(vC, (((M(s32, a0, 0xa8)) + 0x8000) & 0xffff), 0.0f, 3);
@@ -287,7 +287,7 @@ void BtlMod100Move63Proc(s32 a0) {
                 M(f32, a0, 0x80) = (M(f32, a0, 0x80) + (njSin(M(s32, a0, 0xa8)) * 2.5f));
                 M(f32, a0, 0x88) = (M(f32, a0, 0x88) + (njCos(M(s32, a0, 0xa8)) * 2.5f));
             }
-            if (KeyListFind(a0, 1, 0)) {
+            if (BtlMotionEventFind(a0, 1, 0)) {
                 BtlFadeStart(1, 0xc0ffffff, 0xffffff, 16);
                 if (!(M(s32, v4, 0x54))) {
                     BtlUnitHitAreaTargets(a0, 0);

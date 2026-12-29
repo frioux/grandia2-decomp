@@ -25,9 +25,9 @@ extern void *BtlChunkUnpackAlloc(u8 **stream);
 extern void BattleFree(void *block);
 extern void BtlTexListLoadPack(s32 *pack, TexList *textures);
 extern s32 *btlReadBuffer[];
-extern TexList *D_001661A8;
+extern TexList *btlVictoryPropTexList;
 
-void func_0014FCA0(BattleObject *object) {
+void VictoryMotionLoad(BattleObject *object) {
     LoadWork *work = object->work;
     s32 *record = object->record;
     u8 *stream;
@@ -39,7 +39,7 @@ void func_0014FCA0(BattleObject *object) {
             stream = PackEntry(btlReadBuffer[0], 0);
             work->unk0 = BtlChunkUnpackAlloc(&stream);
             work->unk4 = PackEntryCopy(btlReadBuffer[0], 1);
-            D_001661A8 = 0;
+            btlVictoryPropTexList = 0;
             if (*record == 3) {
                 work->state++;
             } else {
@@ -51,12 +51,12 @@ void func_0014FCA0(BattleObject *object) {
     case 2:
         textures = work->textures;
         next = PackEntry(btlReadBuffer[0], 2);
-        D_001661A8 = BtlChunkUnpackAlloc(&next);
+        btlVictoryPropTexList = BtlChunkUnpackAlloc(&next);
         textures[0] = BtlChunkUnpackAlloc(&next);
         *textures[0] &= ~7;
         next = PackEntry(btlReadBuffer[0], 3);
         textures[1] = BtlChunkUnpackAlloc(&next);
-        BtlTexListLoadPack(btlReadBuffer[0], D_001661A8);
+        BtlTexListLoadPack(btlReadBuffer[0], btlVictoryPropTexList);
         BattleFree(btlReadBuffer[0]);
         work->state = 0;
         break;

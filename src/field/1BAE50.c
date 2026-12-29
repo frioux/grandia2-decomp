@@ -52,8 +52,8 @@ extern Item *gItemTable;
 extern SpellTree *gSkillBookTable;
 extern Spell *gSkillTable;
 extern NJS_TEXANIM gMenuItemNameAnim[];
-extern Bars D_00240E58;
-extern NJS_TEXANIM D_00241FA8[];
+extern Bars gMenuBookSkillBarAnims;
+extern NJS_TEXANIM gMenuSkillIconAnim[];
 extern NJS_TEXANIM gMenuDigitAnim[] __asm__("gMenuDigitAnim"); /* matching quirk: the label */
 extern NJS_TEXANIM gMenuSmallLabelAnim[];
 extern NJS_TEXLIST gMsgTexList;
@@ -98,7 +98,7 @@ void MenuDrawBookSkillRow(SpellPlace *place, s32 id, s32 level, s32 member) {
         DrawSprite2D(&sprite, 1, -16.0f, 0x22);
         sprite.tlist = &gMenuTexList;
         if (total < tree->step[level].need) {
-            Bars bars = D_00240E58;
+            Bars bars = gMenuBookSkillBarAnims;
 
             sprite.p.x = place->x + 240.0f;
             sprite.tlist = &gMsgTexList;
@@ -115,7 +115,7 @@ void MenuDrawBookSkillRow(SpellPlace *place, s32 id, s32 level, s32 member) {
                 sprite.p.x += 12.0f;
             }
         } else {
-            sprite.tanim = D_00241FA8;
+            sprite.tanim = gMenuSkillIconAnim;
             sprite.p.x = place->x;
             sprite.p.y = place->y;
             DrawSprite2D(&sprite, spell->icon, -16.0f, 0x22);

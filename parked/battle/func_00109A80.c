@@ -52,22 +52,22 @@ extern Request00109A80 *btlHandoff;
 extern u8 btlOptions[];
 extern u8 btlItemCounts[];
 extern Setup00109A80 btlStageSetup;
-extern u8 D_001655D8[];
-extern u8 D_001655DC[];
-extern s32 D_001656E0;
-extern s32 D_001657AC;
-extern s32 D_001657B0;
-extern Stats00109A80 D_00161C3C[];
+extern u8 btlSetupParty[];
+extern u8 btlSetupEnemies[];
+extern s32 btlEnemyAltSet;
+extern s32 btlEnemyRemapped;
+extern s32 btlFormationOverride;
+extern Stats00109A80 btlUnitSheets[];
 extern char D_00166218[];
-extern s32 D_00161AD8;
-extern char D_00161AE0[];
+extern s32 btlCommonBank;
+extern char btlCommonBankFile[];
 extern u8 *btlEggSpells;
 extern u8 *btlChrSkills;
 extern s32 BtlFileLoad(char *name, void *buffer);
 extern s32 UtilReadInt();
 extern void UtilReadWord(char **cursor, char *out);
 
-void func_00109A80(void) {
+void BtlSetupLoad(void) {
     char *cursor;
     char *file;
     Stats00109A80 *stats;
@@ -80,9 +80,9 @@ void func_00109A80(void) {
     s32 j_b;
     s32 k;
     s32 n;
-    D_001657AC = 0;
-    D_001656E0 = 0;
-    D_001657B0 = 0;
+    btlEnemyRemapped = 0;
+    btlEnemyAltSet = 0;
+    btlFormationOverride = 0;
     if (btlStartMode != 0) {
         *((Save00109A80 *) btlOptions) = *btlHandoff->save;
         for (i_b = 0; i_b < 4; i_b++) {
@@ -92,31 +92,31 @@ void func_00109A80(void) {
             btlStageSetup.unk14[i] = 0;
         }
         for (i = 0; i < btlHandoff->allyCount; i++) {
-            D_001655D8[i] = btlHandoff->allies[i].id;
+            btlSetupParty[i] = btlHandoff->allies[i].id;
         }
         n = 0;
         for (i = 0; i < btlHandoff->groupCount; i++) {
             for (j_b = 0; j_b < btlHandoff->groups[i].count; j_b++) {
                 if (btlHandoff->groups[i].id >= 0xC9) {
                     btlHandoff->groups[i].id -= 100;
-                    D_001656E0 = 1;
+                    btlEnemyAltSet = 1;
                 }
                 switch (btlHandoff->groups[i].id) {
                     case 0x6A:
                         btlHandoff->groups[i].id = 0x11;
-                        D_001657AC = 1;
-                        D_001657B0 = 0x2F;
+                        btlEnemyRemapped = 1;
+                        btlFormationOverride = 0x2F;
                         break;
                     case 0x6B:
                         btlHandoff->groups[i].id = 0x3A;
-                        D_001657AC = 1;
+                        btlEnemyRemapped = 1;
                         break;
                     case 0x6C:
                         btlHandoff->groups[i].id = 0x1A;
-                        D_001657AC = 1;
+                        btlEnemyRemapped = 1;
                         break;
                 }
-                D_001655DC[n] = btlHandoff->groups[i].id;
+                btlSetupEnemies[n] = btlHandoff->groups[i].id;
                 n++;
             }
         }
@@ -133,8 +133,8 @@ void func_00109A80(void) {
         cursor = file;
         UtilReadInt(&cursor, 1);
         UtilReadInt(&cursor, 1);
-        D_00161AD8 = UtilReadInt(&cursor, 0);
-        UtilReadWord(&cursor, D_00161AE0);
+        btlCommonBank = UtilReadInt(&cursor, 0);
+        UtilReadWord(&cursor, btlCommonBankFile);
         UtilReadInt(&cursor, 1);
         btlStageSetup.count = UtilReadInt(&cursor, 1);
         btlStageSetup.kind = UtilReadInt(&cursor, 1);
@@ -169,7 +169,7 @@ void func_00109A80(void) {
         btlStageSetup.unk10[3] = UtilReadInt(&cursor, 1);
         UtilReadInt(&cursor, 1);
         for (i = 0; i < 4; i++) {
-            stats = &D_00161C3C[i];
+            stats = &btlUnitSheets[i];
             UtilReadInt(&cursor, 1);
             stats->unk8 = UtilReadInt(&cursor, 1);
             stats->unk3C = UtilReadInt(&cursor, 1);

@@ -31,7 +31,7 @@ typedef struct {
 extern s32 gFldRainDropCount;
 extern S23B188 *gFldRainDropFlags;
 extern S23B184 *gFldRainDrops;
-extern S249738 D_249738[4];
+extern S249738 gFldRainSplashCorners[4];
 extern void FldRainDropQuadBuild(void);
 
 void FldRainDraw(void) {
@@ -58,18 +58,18 @@ void FldRainDraw(void) {
     for (; i < gFldRainDropCount; i++) {
         if (gFldRainDropFlags[i].active != 0) {
             pos = (S249738 *)&gFldRainDrops[i].x;
-            v[0].x = pos->x + D_249738[0].x;
-            v[0].y = pos->y + D_249738[0].y;
-            v[0].z = pos->z + D_249738[0].z;
-            v[1].x = pos->x + D_249738[1].x;
-            v[1].y = pos->y + D_249738[1].y;
-            v[1].z = pos->z + D_249738[1].z;
-            v[2].x = pos->x + D_249738[2].x;
-            v[2].y = pos->y + D_249738[2].y;
-            v[2].z = pos->z + D_249738[2].z;
-            v[3].x = pos->x + D_249738[3].x;
-            v[3].y = pos->y + D_249738[3].y;
-            v[3].z = pos->z + D_249738[3].z;
+            v[0].x = pos->x + gFldRainSplashCorners[0].x;
+            v[0].y = pos->y + gFldRainSplashCorners[0].y;
+            v[0].z = pos->z + gFldRainSplashCorners[0].z;
+            v[1].x = pos->x + gFldRainSplashCorners[1].x;
+            v[1].y = pos->y + gFldRainSplashCorners[1].y;
+            v[1].z = pos->z + gFldRainSplashCorners[1].z;
+            v[2].x = pos->x + gFldRainSplashCorners[2].x;
+            v[2].y = pos->y + gFldRainSplashCorners[2].y;
+            v[2].z = pos->z + gFldRainSplashCorners[2].z;
+            v[3].x = pos->x + gFldRainSplashCorners[3].x;
+            v[3].y = pos->y + gFldRainSplashCorners[3].y;
+            v[3].z = pos->z + gFldRainSplashCorners[3].z;
             drawn++;
             njDrawTexture3D(v, 4, 0);
             if (drawn >= 0x11) {

@@ -26,7 +26,7 @@ extern f32 btlFogNear;
 extern f32 btlFogFar;
 extern EnvStage envStageParam;
 extern s32 btlFogTable[];
-extern f32 D_00165720;
+extern f32 btlCameraShotDistance;
 extern s32 btlFogPending;
 extern char D_001669A8[];
 extern char D_001669B0[];
@@ -105,7 +105,7 @@ void DebugEnvPage(void) {
                 break;
         }
         if (btlDebugCursor < 5) {
-            func_002590D8(btlFogTable, btlFogNear * BtlCamFovScale(), (btlFogFar - D_00165720) + (D_00165720 * BtlCamFovScale()));
+            njGenerateFogTable3(btlFogTable, btlFogNear * BtlCamFovScale(), (btlFogFar - btlCameraShotDistance) + (btlCameraShotDistance * BtlCamFovScale()));
             btlFogPending = 1;
         }
     }
@@ -146,7 +146,7 @@ typedef struct {
 
 extern u32 btlDebugPadPressed;
 extern Setup00111550 btlStageSetup;
-extern s32 D_001656E0;
+extern s32 btlEnemyAltSet;
 extern char *D_001657F8[];
 extern char *D_00165820[];
 extern void DbgBtlPrintCursor(s32, s32);
@@ -206,7 +206,7 @@ s32 DebugEncountPage(void) {
                 btlStageSetup.kind -= 1;
             }
         } else {
-            D_001656E0 ^= 1;
+            btlEnemyAltSet ^= 1;
         }
     } else if (btlDebugPadPressed & 0x80) {
         if (btlDebugCursor < 8) {
@@ -244,7 +244,7 @@ s32 DebugEncountPage(void) {
                 btlStageSetup.kind += 1;
             }
         } else {
-            D_001656E0 ^= 1;
+            btlEnemyAltSet ^= 1;
         }
     }
     PRINT(0x10007, STR_00166A68);
@@ -280,5 +280,5 @@ s32 DebugEncountPage(void) {
     }
     PRINT(0xF0011, STR_00166AD0, btlStageSetup.count);
     PRINT(0xF0012, STR_00166AE0, btlStageSetup.kind);
-    VPRINT(0xF0013, STR_00166AE8, D_001656E0);
+    VPRINT(0xF0013, STR_00166AE8, btlEnemyAltSet);
 }

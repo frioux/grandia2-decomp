@@ -5,7 +5,7 @@
 
 extern u8 btlUnitsPtr[];
 extern u8 gSpecialBattlePtr[];
-extern s32 func_01220930();
+extern s32 BtlMod122Draw();
 
 void func_01220328(s32 a0) {
     s32 v4;
@@ -46,11 +46,11 @@ void func_01220328(s32 a0) {
             M(s32, a0, 0x54)++;
         case 3:
             BtlUnitTurnToTarget(a0);
-            if (KeyListFind(a0, 3, 0)) {
+            if (BtlMotionEventFind(a0, 3, 0)) {
                 M(f32, a0, 0x108) = 1.0f;
-                M(s32, a0, 0x104) = func_01220930;
+                M(s32, a0, 0x104) = BtlMod122Draw;
             }
-            if (KeyListFind(a0, 1, 0)) {
+            if (BtlMotionEventFind(a0, 1, 0)) {
                 if (BtlUnitAttackReaches(a0)) {
                     BtlHitResolve(a0, v8, ((s32)((((double)(atan2f((M(f32, a0, 0x80) - M(f32, v8, 0x80)), (M(f32, a0, 0x88) - M(f32, v8, 0x88))))) * 65536.0) / 6.283184)));
                 }

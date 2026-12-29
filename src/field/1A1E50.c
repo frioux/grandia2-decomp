@@ -49,6 +49,6 @@ void MenuFreeTextures(s32 mask) {
         FREE(gTextTexList)
     }
     if (FieldGetState() == 2) {
-        func_002590A8(gFieldTexList, 0x200);
+        njGarbageTexture(gFieldTexList, 0x200);
     }
 }

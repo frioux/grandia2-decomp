@@ -4,15 +4,15 @@ extern struct {
     u32 base;
     u32 next;
     u32 end;
-} vuMtxPool;
+} gChrTrailPool;
 
-u32 VuMtxPoolAlloc(void) {
-    u32 p = vuMtxPool.next;
+u32 ChrTrailPoolAlloc(void) {
+    u32 p = gChrTrailPool.next;
     u32 next = p + 0x1778;
 
-    if (next >= vuMtxPool.end) {
+    if (next >= gChrTrailPool.end) {
         return 0;
     }
-    vuMtxPool.next = next;
+    gChrTrailPool.next = next;
     return p;
 }

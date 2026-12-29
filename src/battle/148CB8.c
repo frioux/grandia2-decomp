@@ -1,4 +1,3 @@
-/* Parked: score 375. Draws the result screen; only one constant of the second count's block is loaded too early. */
 #include "common.h"
 #include "slots.h"
 
@@ -103,24 +102,24 @@ extern Totals btlOptions;
 extern u8 btlFxTexList[];
 extern void *btlMenuTexList;
 extern void *btlMenuTextures;
-extern u8 D_00165E40[];
-extern s32 D_00165DC8;
-extern s32 D_00165DA8[];
-extern Uv D_0016AC18[];
-extern Glyph D_001684E0[];
-extern Glyph D_0016AE18[];
-extern Glyph D_0016AE78[];
-extern Glyph D_0016AEB8[];
-extern Glyph D_0016AED8[];
-extern Glyph D_0016AEF8[];
-extern Glyph D_0016AF18[];
-extern Glyph D_0016AF98[];
-extern Glyph D_0016B098[];
+extern u8 btlResultPortraitTexList[];
+extern s32 btlDropPurseCount;
+extern s32 btlDropPurses[];
+extern const Uv btlResultDigitUv[];
+extern const Glyph btlHudDamageDigitSprites[];
+extern const Glyph D_0016AE18[];
+extern const Glyph D_0016AE78[];
+extern const Glyph D_0016AEB8[];
+extern const Glyph D_0016AED8[];
+extern const Glyph D_0016AEF8[];
+extern const Glyph D_0016AF18[];
+extern const Glyph btlCaptionPortraitSprites[];
+extern const Glyph btlItemIconGlyph[];
 extern Item *gItems;
 extern void WindowDraw(Box *);
-extern void BtlDrawNumber(s32, s32, Rect *, Uv *, f32);
+extern void BtlDrawNumber(s32, s32, Rect *, const Uv *, f32);
 extern s32 UtilSplitDigits(s32, s32 *);
-extern void BtlSpriteDraw(Scale *, Glyph *, f32, f32, f32);
+extern void BtlSpriteDraw(Scale *, const Glyph *, f32, f32, f32);
 
 #define Alpha (*(void (**)(u32))njSetQuadTextureColorSlot)
 #define DrawRect (*(void (**)(Rect *, f32))njDrawQuadTextureSlot)
@@ -249,16 +248,16 @@ void BtlResultDraw(void) {
         y = w->party.y;
         small.x0 = x + 136.0f + 212.0f;
         small.y0 = y + 0.0f;
-        BtlDrawNumber(w->value20, -7, &small, D_0016AC18, SCALE);
+        BtlDrawNumber(w->value20, -7, &small, btlResultDigitUv, SCALE);
         small.x0 = x + 112.0f + 236.0f;
         small.y0 = y + 32.0f;
-        BtlDrawNumber(w->value28, -5, &small, D_0016AC18, SCALE);
+        BtlDrawNumber(w->value28, -5, &small, btlResultDigitUv, SCALE);
         small.x0 = x + 112.0f + 236.0f;
         small.y0 = y + 32.0f + 24.0f;
-        BtlDrawNumber(w->value2C, -5, &small, D_0016AC18, SCALE);
+        BtlDrawNumber(w->value2C, -5, &small, btlResultDigitUv, SCALE);
         small.x0 = x + 136.0f + 212.0f;
         small.y0 = y + 80.0f;
-        BtlDrawNumber(w->value24, -7, &small, D_0016AC18, SCALE);
+        BtlDrawNumber(w->value24, -7, &small, btlResultDigitUv, SCALE);
     }
     {
         f32 x;
@@ -272,34 +271,34 @@ void BtlResultDraw(void) {
             }
             if (btlReward.list[i * 2].count >= 2) {
                 f32 at;
-                Uv *uv = &D_0016AC18[25];
+                const Uv *uv = &btlResultDigitUv[25];
 
                 small.uv = *uv;
                 at = x + 32.0f + 196.0f;
                 small.x0 = at;
-                small.x1 = at + D_0016AC18[24].u0;
-                small.y1 = small.y0 + D_0016AC18[24].v0;
+                small.x1 = at + btlResultDigitUv[24].u0;
+                small.y1 = small.y0 + btlResultDigitUv[24].v0;
                 DrawRect(&small, SCALE);
-                at += D_0016AC18[24].v1;
+                at += btlResultDigitUv[24].v1;
                 small.x0 = at;
-                BtlDrawNumber(btlReward.list[i * 2].count, 2, &small, D_0016AC18, SCALE);
+                BtlDrawNumber(btlReward.list[i * 2].count, 2, &small, btlResultDigitUv, SCALE);
             }
             if (btlReward.list[i * 2 + 1].count == 0) {
                 break;
             }
             if (btlReward.list[i * 2 + 1].count >= 2) {
                 f32 at;
-                Uv *uv = &D_0016AC18[25];
+                const Uv *uv = &btlResultDigitUv[25];
 
                 small.uv = *uv;
                 at = x + 32.0f + 196.0f + 272.0f;
                 small.x0 = at;
-                small.x1 = at + D_0016AC18[24].u0;
-                small.y1 = small.y0 + D_0016AC18[24].v0;
+                small.x1 = at + btlResultDigitUv[24].u0;
+                small.y1 = small.y0 + btlResultDigitUv[24].v0;
                 DrawRect(&small, SCALE);
                 at += 12.0f;
                 small.x0 = at;
-                BtlDrawNumber(btlReward.list[i * 2 + 1].count, 2, &small, D_0016AC18, SCALE);
+                BtlDrawNumber(btlReward.list[i * 2 + 1].count, 2, &small, btlResultDigitUv, SCALE);
                 small.y0 += 32.0f;
             }
         }
@@ -315,24 +314,24 @@ void BtlResultDraw(void) {
         for (i = 0; i < 4; i++) {
             if (btlUnits[i].hp > 0) {
                 small.y0 = y + 124.0f;
-                BtlDrawNumber(btlUnits[i].unk12C, -7, &small, D_0016AC18, SCALE);
+                BtlDrawNumber(btlUnits[i].unk12C, -7, &small, btlResultDigitUv, SCALE);
                 small.y0 = y + 152.0f;
-                BtlDrawNumber(w->counters[i], -7, &small, D_0016AC18, SCALE);
+                BtlDrawNumber(w->counters[i], -7, &small, btlResultDigitUv, SCALE);
                 small.x0 += 112.0f;
             }
         }
     }
     small.x0 = 276.0f;
     small.y0 = w->rowY;
-    BtlDrawNumber(btlOptions.unk8, -5, &small, D_0016AC18, SCALE);
+    BtlDrawNumber(btlOptions.unk8, -5, &small, btlResultDigitUv, SCALE);
     small.x0 = 276.0f;
     small.y0 = w->rowY + 28.0f;
-    BtlDrawNumber(btlOptions.unkC, -5, &small, D_0016AC18, SCALE);
+    BtlDrawNumber(btlOptions.unkC, -5, &small, btlResultDigitUv, SCALE);
     small.x0 = 548.0f;
     small.y0 = w->rowY;
-    BtlDrawNumber(btlOptions.unk4, -7, &small, D_0016AC18, SCALE);
+    BtlDrawNumber(btlOptions.unk4, -7, &small, btlResultDigitUv, SCALE);
 
-    njSetTexture(D_00165E40);
+    njSetTexture(btlResultPortraitTexList);
     scale.unkC = 0;
     scale.unk8 = 0;
     scale.sx = scale.sy = 1.0f;
@@ -362,14 +361,14 @@ void BtlResultDraw(void) {
                 SetQuad(i, 0xFF808080);
             } else {
                 if (w->levels[i] > 0) {
-                    njSetTexture(D_00165E40);
+                    njSetTexture(btlResultPortraitTexList);
                 } else {
                     njSetTexture(btlMenuTexList);
                 }
                 SetQuad(i, 0xFFFFFFFF);
             }
-            BtlSpriteDraw(&scale, D_0016AF98, x + 104.0f + i * 112.0f, y + 24.0f, SCALE);
-            njSetTexture(D_00165E40);
+            BtlSpriteDraw(&scale, btlCaptionPortraitSprites, x + 104.0f + i * 112.0f, y + 24.0f, SCALE);
+            njSetTexture(btlResultPortraitTexList);
             SetQuad(4, 0xFFFFFFFF);
             BtlSpriteDraw(&scale, D_0016AEF8, x + 104.0f + 4.0f + i * 112.0f, y + 24.0f + 80.0f, 0.64935064f);
             if (w->levels[i] > 0) {
@@ -402,7 +401,7 @@ void BtlResultDraw(void) {
             at = x + 104.0f + i * 112.0f + 92.0f - (8 - count) * 14.0f * scale.sx;
             for (; count < 8; count++) {
                 BtlSpriteDraw(
-                    &scale, &D_001684E0[digits[count]], at, y + 24.0f + 72.0f + 24.0f - scale.sy * 12.0f, 0.657894731f);
+                    &scale, &btlHudDamageDigitSprites[digits[count]], at, y + 24.0f + 72.0f + 24.0f - scale.sy * 12.0f, 0.657894731f);
                 at += scale.sx * 14.0f;
             }
             scale.sx = scale.sy = 1.0f;
@@ -415,18 +414,18 @@ void BtlResultDraw(void) {
 
         x = w->party.x;
         y = w->party.y;
-        njSetTexture(D_00165E40);
+        njSetTexture(btlResultPortraitTexList);
         SetQuad(4, 0xFFFFFFFF);
         BtlSpriteDraw(&scale, D_0016AE78, x + 136.0f + 212.0f + 4.0f, y + 0.0f, SCALE);
         BtlSpriteDraw(&scale, &D_0016AE78[1], w->nameX, 52.0f, SCALE);
         njSetTexture(btlFxTexList);
         SetQuad(1, 0xFFFFFFFF);
-        for (i = 0; i < D_00165DC8; i++) {
+        for (i = 0; i < btlDropPurseCount; i++) {
             if (i < 6) {
-                BtlSpriteDraw(&scale, &D_0016AF18[D_00165DA8[i]], x + 136.0f + 212.0f + 4.0f + 36.0f + i * 24.0f,
+                BtlSpriteDraw(&scale, &D_0016AF18[btlDropPurses[i]], x + 136.0f + 212.0f + 4.0f + 36.0f + i * 24.0f,
                     y + 80.0f, SCALE);
             } else {
-                BtlSpriteDraw(&scale, &D_0016AF18[D_00165DA8[i]], x + 136.0f + 212.0f + 4.0f + 36.0f + (i - 6) * 24.0f,
+                BtlSpriteDraw(&scale, &D_0016AF18[btlDropPurses[i]], x + 136.0f + 212.0f + 4.0f + 36.0f + (i - 6) * 24.0f,
                     y + 80.0f - 24.0f, SCALE);
             }
         }
@@ -448,16 +447,16 @@ void BtlResultDraw(void) {
         y = w->spoils.y;
         SetQuad(4, 0xFFFFFFFF);
         for (i = 0; i < 4 && btlReward.list[i * 2].count != 0; i++) {
-            BtlSpriteDraw(&scale, &D_0016B098[gItems[btlReward.list[i * 2].item].icon], x + 32.0f - 24.0f,
+            BtlSpriteDraw(&scale, &btlItemIconGlyph[gItems[btlReward.list[i * 2].item].icon], x + 32.0f - 24.0f,
                 y + 48.0f + i * 32.0f, SCALE);
             if (btlReward.list[i * 2 + 1].count == 0) {
                 break;
             }
-            BtlSpriteDraw(&scale, &D_0016B098[gItems[btlReward.list[i * 2 + 1].item].icon], x + 32.0f - 24.0f + 272.0f,
+            BtlSpriteDraw(&scale, &btlItemIconGlyph[gItems[btlReward.list[i * 2 + 1].item].icon], x + 32.0f - 24.0f + 272.0f,
                 y + 48.0f + i * 32.0f, SCALE);
         }
     }
-    njSetTexture(D_00165E40);
+    njSetTexture(btlResultPortraitTexList);
     SetQuad(4, 0xFFFFFFFF);
     BtlSpriteDraw(&scale, D_0016AEB8, w->totalX, 192.0f, SCALE);
     Flush();

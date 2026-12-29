@@ -49,7 +49,7 @@ extern NJS_TEXLIST gMenuTexList;
 extern NJS_TEXANIM gMenuScreenIconAnim[];
 extern NJS_TEXANIM gMenuPointerAnim[];
 extern Marker gMenuTutorialArrows[8];
-extern Offsets D_002425D0;
+extern Offsets gMenuTutorialPointerOffsets;
 extern volatile s32 gMenuFrame;
 extern void *gMenuPackModelChunk;
 extern s32 EvtScnrFlagGet(s32 flag);
@@ -190,7 +190,7 @@ void MenuTutorialDraw(void) {
         njColorBlendingMode(0, 8);
         njColorBlendingMode(1, 10);
         {
-            Offsets offsets = D_002425D0;
+            Offsets offsets = gMenuTutorialPointerOffsets;
 
             corner[0].x = gMenuWheel.x;
             corner[0].y = gMenuWheel.y - 16.0f;

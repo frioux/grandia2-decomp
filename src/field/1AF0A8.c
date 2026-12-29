@@ -44,7 +44,7 @@ typedef struct {
     s16 unk2;
 } Item;
 
-extern Windows D_00240300;
+extern Windows gMenuEquipWindowPlaces;
 extern s32 gMenuState[];
 extern s32 gMenuMembers[];
 extern s32 gMenuMemberStates[];
@@ -52,7 +52,7 @@ extern Member *gMembers;
 extern Screen *gMovingWindows;
 extern u16 gMenuPage;
 extern Item *gMenuEntryLists;
-extern NJS_TEXANIM D_00237BE8[];
+extern NJS_TEXANIM gMenuEquipTextAnim[];
 extern NJS_TEXANIM gMenuDigitAnim[];
 extern NJS_TEXLIST gMenuTexList;
 extern NJS_TEXLIST gMenuTextTexList;
@@ -69,7 +69,7 @@ extern void MenuDrawMemberElements(Member *member, f32 x, f32 y);
 extern void MenuMovingWindowDrawDivider(MovingWindow *window, s32 style);
 
 void MenuEquipDrawWindows(void) {
-    Windows windows = D_00240300;
+    Windows windows = gMenuEquipWindowPlaces;
     Screen *screen;
     NJS_SPRITE sprite;
     MemberPlace place;
@@ -99,13 +99,13 @@ void MenuEquipDrawWindows(void) {
         case 0x2100:
         case 0x2200:
             sprite.tlist = &gMenuTexList;
-            sprite.tanim = D_00237BE8;
+            sprite.tanim = gMenuEquipTextAnim;
             sprite.ang = 0;
             sprite.sx = 1.0f;
             sprite.sy = 1.0f;
             sprite.p.z = 0.0f;
             MenuDrawScreenIcon(2, 32.0f, 40.0f);
-            MenuDrawTextCell(D_00237BE8, 1, 70.0f, 44.0f);
+            MenuDrawTextCell(gMenuEquipTextAnim, 1, 70.0f, 44.0f);
             place.x = screen->items.window.x;
             place.y = screen->items.window.y;
             place.side = 0;
@@ -118,15 +118,15 @@ void MenuEquipDrawWindows(void) {
                 MemberRecalcStats(&buf[1], 0, 0, 0, 3);
                 MemberEquip(&buf[1], slot, gMenuEntryLists[(slot << 8) + row].id, 0);
             }
-            D_00237BE8[2].texid = 1;
+            gMenuEquipTextAnim[2].texid = 1;
             for (i = 0; i < 4; i++) {
-                MenuDrawTextCell(D_00237BE8, 2, screen->items.window.x + 120.0f, screen->items.window.y + (i * 0x18));
+                MenuDrawTextCell(gMenuEquipTextAnim, 2, screen->items.window.x + 120.0f, screen->items.window.y + (i * 0x18));
                 sprite.p.x = screen->items.window.x + 120.0f;
                 sprite.tlist = &gMenuTexList;
                 sprite.tanim = gMenuDigitAnim;
                 sprite.p.y = screen->items.window.y + (i * 0x18);
                 sprite.p.x += 60.0f;
-                D_00237BE8[2].texid++;
+                gMenuEquipTextAnim[2].texid++;
                 switch (i) {
                     case 0:
                         MenuDrawNumber(buf[0].stat[0], &sprite, -16.0f, 1, 3);
@@ -166,7 +166,7 @@ void MenuEquipDrawWindows(void) {
                     number.digits = 3;
                     if (diff != 0) {
                         sprite.tlist = &gMenuTextTexList;
-                        sprite.tanim = D_00237BE8;
+                        sprite.tanim = gMenuEquipTextAnim;
                         DrawSprite2D(&sprite, 7, -16.0f, 0x22);
                         step = 12.0f;
                         number.color = 0;

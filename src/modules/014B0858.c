@@ -5,7 +5,7 @@
 
 extern s32 func_014B1378(s32, s32);
 
-void func_014B0858(s32 a0) {
+void FxMod14BDraw(s32 a0) {
     s32 v4;
     s32 pad8;
     s32 padC;

@@ -54,7 +54,7 @@ extern void *BattleAlloc();
 extern void *BtlChunkUnpackAlloc(s32 **stream);
 extern s32 EffectTableFind();
 extern void EnvStageBoundsInit(void);
-extern void func_00128FB0(void);
+extern void BtlUnitMoveStateInit(void);
 extern void EnvSkyLoad(void);
 extern void EnvSkyInit(void);
 
@@ -131,7 +131,7 @@ void EnvStageLoad(void) {
             }
         }
         EnvStageBoundsInit();
-        func_00128FB0();
+        BtlUnitMoveStateInit();
         EnvSkyInit();
         envStage.ready = 1;
         btlFogRgb = envStageParam.fogColour;

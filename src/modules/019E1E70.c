@@ -8,7 +8,7 @@ extern u8 btlActingUnitPtr[];
 extern u8 gSpecialBattlePtr[];
 extern s32 func_019E1B28(s32);
 extern s32 func_019E1DD0(s32);
-extern s32 func_019E28E0();
+extern s32 BtlMod19EDraw();
 extern s32 FxMod19ESpawn(s32);
 extern s32 func_019E2E28(s32);
 
@@ -90,7 +90,7 @@ void func_019E1E70(s32 a0) {
         case 2:
             if (M(s32, a0, 0x4c) >= 48) {
                 SePlayHeld(0x162, 0);
-                M(s32, a0, 0x104) = func_019E28E0;
+                M(s32, a0, 0x104) = BtlMod19EDraw;
                 M(s32, a0, 0x54)++;
                 M(s32, a0, 0x4c) = 0;
                 BtlFadeStart(1, 0xfffff0e0, 0xfff0e0, 16);

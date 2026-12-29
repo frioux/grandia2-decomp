@@ -15,10 +15,10 @@ void sysFill32(s32 *arg0, s32 arg1, s32 arg2) {
     }
 }
 
-extern s32 func_0025EE60(void *, s32, u8 *);
-extern s32 func_0025EE58();
-extern s32 func_0025EE40(void);
-extern void func_0025EE48(void);
+extern s32 sysBiosFontGetCharSize(void *, s32, u8 *);
+extern s32 sysBiosFontGetCharOffset();
+extern s32 sysBiosFontLock(void);
+extern void sysBiosFontUnlock(void);
 extern void sysPutPixel16(void *, s32, s32, s32);
 extern void njPrintC(s32, const char *);
 extern void *sysTextImage;
@@ -29,10 +29,10 @@ void sysDrawFontChar(u8 *font, void *text, s16 c, s16 x, s16 y) {
     s32 i;
     s32 col;
     u8 *image;
-    func_0025EE60(text, c, &size[0]);
+    sysBiosFontGetCharSize(text, c, &size[0]);
     image = font;
-    image += func_0025EE58(text, c);
-    if (func_0025EE40() == 0) {
+    image += sysBiosFontGetCharOffset(text, c);
+    if (sysBiosFontLock() == 0) {
         for (i = 0; i < (size[1] * size[0]);) {
             u32 bits = *image++;
             for (col = 0; col < 8; col++) {
@@ -44,7 +44,7 @@ void sysDrawFontChar(u8 *font, void *text, s16 c, s16 x, s16 y) {
                 }
             }
         }
-        func_0025EE48();
+        sysBiosFontUnlock();
     } else {
         njPrintC(0xA0003, D_003FAB00);
     }

@@ -6,7 +6,7 @@ typedef struct  {
     f32 level;
 } S221DB0;
 extern s32 gScreenIdleFrames;
-extern u16 D_00236CEA;
+extern u16 gMsgWindowFlags;
 extern s32 MsgBlocksPlay(void);
 extern S221DB0 *ScreenDimGet(void);
 
@@ -23,7 +23,7 @@ void ScreenSaverUpdate(void) {
             gScreenIdleFrames = 0;
         }
     }
-    if ((MsgBlocksPlay() != 0) && (!(D_00236CEA & 8))) {
+    if ((MsgBlocksPlay() != 0) && (!(gMsgWindowFlags & 8))) {
         gScreenIdleFrames = 0;
     }
     if (gScreenIdleFrames >= 9000) {

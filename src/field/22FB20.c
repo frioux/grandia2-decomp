@@ -37,19 +37,19 @@ typedef struct {
 extern s16 gLaneGameState;
 extern s16 gLaneGameLevel;
 extern s16 gLaneGameGoalByLevel[];
-extern s32 D_0023BA00[];
-extern s32 D_0023BA28[];
+extern s32 gLaneGameStartQuad[];
+extern s32 gLaneGameFinishQuad[];
 extern s8 gCamTiltEnabled;
-extern s16 D_00249884;
-extern Vec D_00249888;
-extern s32 D_00249894;
-extern s16 D_00249898;
-extern s16 D_0024989A;
+extern s16 gLaneGameResult;
+extern Vec gLaneGameSavedPosition;
+extern s32 gLaneGameSavedAngle;
+extern s16 gLaneGameSecondsLeft;
+extern s16 gLaneGameSecondFrames;
 extern s16 gLaneGameScore;
-extern s16 D_0024989E;
+extern s16 gLaneGameTimer;
 extern MiniActor *gLaneGameRunner;
-extern S2498B8 D_002498B8[3];
-extern S2498F8 *D_002498F8[3];
+extern S2498B8 gLaneGameTargets[3];
+extern S2498F8 *gLaneGameTargetModels[3];
 
 extern void FldMoveCmdGlobalAdd11(s32, s32);
 extern s32 FldMoveCmdGlobalAdd12(s32, f32);
@@ -62,10 +62,10 @@ extern void ChrObjSetFlagsMiniGameDraw(MiniBody *, s32, s32);
 extern void LaneGamePlayerUpdate(void);
 extern void LaneGameRunnerAct(void);
 extern void LaneGameTargetsUpdate(void);
-extern void func_00230DE8(void);
+extern void LaneGameHazardUpdate(void);
 extern void func_00231188(void);
 extern void LaneGameDrawScore(void);
-extern void func_00231228(void);
+extern void LaneGameSetup(void);
 extern s32 LaneGameTryCatch(void);
 extern void LaneGameQuadDraw(s32 *);
 
@@ -81,16 +81,16 @@ s32 LaneGameUpdate(void) {
         break;
     case 2:
         FldMoveCmdGlobalAdd11(0, 0);
-        D_0024989E = 0;
+        gLaneGameTimer = 0;
         gLaneGameState = 3;
         break;
     case 3:
-        if (D_0024989E == 0) {
+        if (gLaneGameTimer == 0) {
             gLaneGameState = 4;
         }
         break;
     case 4:
-        func_00231228();
+        LaneGameSetup();
         CamLockSet(0, 1);
         CamLockSet(1, 1);
         gCamTiltEnabled = 0;
@@ -108,48 +108,48 @@ s32 LaneGameUpdate(void) {
         break;
     case 5:
         FldMoveCmdGlobalAdd12(30, 0.0f);
-        D_0024989E = 45;
+        gLaneGameTimer = 45;
         gLaneGameState = 6;
         break;
     case 7:
-        LaneGameQuadDraw(D_0023BA00);
-        if (D_0024989E == 0) {
+        LaneGameQuadDraw(gLaneGameStartQuad);
+        if (gLaneGameTimer == 0) {
             gLaneGameState = 10;
         }
         break;
     case 10:
         LaneGameTargetsUpdate();
-        func_00230DE8();
+        LaneGameHazardUpdate();
         LaneGamePlayerUpdate();
         LaneGameRunnerAct();
         func_00231188();
-        if (D_0024989A > 0) {
-            D_0024989A--;
-            if (D_0024989A == 0) {
-                D_0024989A = 30;
-                D_00249898--;
+        if (gLaneGameSecondFrames > 0) {
+            gLaneGameSecondFrames--;
+            if (gLaneGameSecondFrames == 0) {
+                gLaneGameSecondFrames = 30;
+                gLaneGameSecondsLeft--;
             }
         }
-        if (D_00249898 == 0) {
+        if (gLaneGameSecondsLeft == 0) {
             SndPlay(SndAlloc(0xDBA), 0xDBA);
-            D_0024989E = 150;
+            gLaneGameTimer = 150;
             gLaneGameState = 20;
         }
-        if (D_00249898 < 4 && D_0024989A == 30) {
+        if (gLaneGameSecondsLeft < 4 && gLaneGameSecondFrames == 30) {
             SndPlay(SndAlloc(0xDB9), 0xDB9);
         }
         break;
     case 20:
-        LaneGameQuadDraw(D_0023BA28);
+        LaneGameQuadDraw(gLaneGameFinishQuad);
         ChrObjSetFlagsMiniGameDraw(gLaneGameRunner->body, 0x1000, 0);
-        if (D_0024989E == 0 || gFieldPad->pressed & 2) {
+        if (gLaneGameTimer == 0 || gFieldPad->pressed & 2) {
             FldMoveCmdGlobalAdd12(30, 1.0f);
-            D_0024989E = 30;
+            gLaneGameTimer = 30;
             gLaneGameState = 21;
         }
         break;
     case 21:
-        if (D_0024989E == 0) {
+        if (gLaneGameTimer == 0) {
             gLaneGameState = 22;
         }
         break;
@@ -157,10 +157,10 @@ s32 LaneGameUpdate(void) {
         gLaneGameRunner->flags &= ~0x40;
         ChrObjSetFlagsMiniGameDraw(gLaneGameRunner->body, 0x1000, 1);
         ChrObjSetMotionNumberMiniGameDraw(gLaneGameRunner->body, 0);
-        gLaneGameRunner->body->pos.x = D_00249888.x;
-        gLaneGameRunner->body->pos.y = D_00249888.y;
-        gLaneGameRunner->body->pos.z = D_00249888.z;
-        gLaneGameRunner->yaw = D_00249894;
+        gLaneGameRunner->body->pos.x = gLaneGameSavedPosition.x;
+        gLaneGameRunner->body->pos.y = gLaneGameSavedPosition.y;
+        gLaneGameRunner->body->pos.z = gLaneGameSavedPosition.z;
+        gLaneGameRunner->yaw = gLaneGameSavedAngle;
         gLaneGameState = 23;
         break;
     case 23:
@@ -175,25 +175,25 @@ s32 LaneGameUpdate(void) {
         camField.zoom = 1.0f;
         if (gLaneGameScore >= gLaneGameGoalByLevel[gLaneGameLevel]) {
             ScriptVarWrite(0, 0x12, 2);
-            D_00249884 = 1;
+            gLaneGameResult = 1;
         } else {
             ScriptVarWrite(0, 0x12, 1);
-            D_00249884 = 0;
+            gLaneGameResult = 0;
         }
         break;
     case 50:
-        D_002498B8[0].x = -150.0f;
-        D_002498B8[1].x = -50.0f;
-        D_002498B8[2].x = -250.0f;
-        D_002498F8[0]->x = D_002498B8[0].x + -1050.0f;
-        D_002498F8[1]->x = D_002498B8[1].x + -1050.0f;
-        D_002498F8[2]->x = D_002498B8[2].x + -1050.0f;
+        gLaneGameTargets[0].x = -150.0f;
+        gLaneGameTargets[1].x = -50.0f;
+        gLaneGameTargets[2].x = -250.0f;
+        gLaneGameTargetModels[0]->x = gLaneGameTargets[0].x + -1050.0f;
+        gLaneGameTargetModels[1]->x = gLaneGameTargets[1].x + -1050.0f;
+        gLaneGameTargetModels[2]->x = gLaneGameTargets[2].x + -1050.0f;
         FldMoveCmdGlobalAdd12(30, 0.0f);
-        D_0024989E = 75;
+        gLaneGameTimer = 75;
         gLaneGameState = 51;
         break;
     case 51:
-        if (D_0024989E == 0) {
+        if (gLaneGameTimer == 0) {
             ScriptVarWrite(0, 0x13C, 1);
             gLaneGameState = 52;
         }
@@ -219,21 +219,21 @@ s32 LaneGameUpdate(void) {
             gLaneGameRunner->body->pos.x = 4200.0f;
             ChrObjSetMotionNumberMiniGameDraw(gLaneGameRunner->body, 1);
             gLaneGameRunner->yaw = -0x4000;
-            D_0024989E = 30;
+            gLaneGameTimer = 30;
             gLaneGameState = 55;
         }
         break;
     case 6:
     case 55:
-        if (D_0024989E == 0) {
+        if (gLaneGameTimer == 0) {
             SndPlay(SndAlloc(0xDB8), 0xDB8);
-            D_0024989E = 30;
+            gLaneGameTimer = 30;
             gLaneGameState = 7;
         }
         break;
     }
-    if (D_0024989E > 0) {
-        D_0024989E--;
+    if (gLaneGameTimer > 0) {
+        gLaneGameTimer--;
     }
     if (gLaneGameState >= 5 && gLaneGameState < 22) {
         LaneGameDrawScore();
@@ -241,5 +241,5 @@ s32 LaneGameUpdate(void) {
     if (gLaneGameState >= 50 && gLaneGameState < 56) {
         LaneGameDrawScore();
     }
-    return D_00249884;
+    return gLaneGameResult;
 }

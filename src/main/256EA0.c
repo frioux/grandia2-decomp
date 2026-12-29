@@ -24,7 +24,7 @@ typedef struct {
 typedef struct {
     u8 d[0x40];
 } __attribute__((packed)) Raw;
-extern Raw D_002E6C58;
+extern Raw njCameraMotionLast;
 extern void njCnkStartMotion(s32);
 extern s32 thMotionGetValue(s32, void *, s32);
 
@@ -53,5 +53,5 @@ void njCameraMotion(C *c, s32 m) {
     if (thMotionGetValue(0x100, &n, 0) != 0) {
         c->b = n;
     }
-    D_002E6C58 = *(Raw *)c;
+    njCameraMotionLast = *(Raw *)c;
 }

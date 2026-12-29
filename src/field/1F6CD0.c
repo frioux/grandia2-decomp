@@ -16,14 +16,14 @@ typedef struct Chr {
     Model *model;
 } Chr;
 
-extern f32 D_002471B4;
-extern f32 D_002471B8;
-extern f32 D_002471BC;
+extern f32 gFldMoveCmdGatherX;
+extern f32 gFldMoveCmdGatherY;
+extern f32 gFldMoveCmdGatherZ;
 
 Chr *PartyMemberGet(s32);
 Chr *PartyGetMemberById(s32);
 void EvtSystemFlagSet(s32, s32, s32);
-void func_00227B20(f32 *, Model *, s32);
+void GuestFlyOffStep(f32 *, Model *, s32);
 s32 FieldCamGetZoomMode(void);
 u8 *PartyGetState(void);
 void func_00212DC8(s32, s32);
@@ -45,7 +45,7 @@ void FldMoveCmdUpdateGlobal2(FldMoveCmd *o) {
         } else {
             c = PartyMemberGet(0);
             h = PartyGetMemberById(9);
-            func_00227B20(c->model->pos, h->model, o->u.i.a);
+            GuestFlyOffStep(c->model->pos, h->model, o->u.i.a);
         }
         o->u.i.a--;
         break;
@@ -95,9 +95,9 @@ void FldMoveCmdUpdateGlobal2(FldMoveCmd *o) {
                     f32 z = c->model->pos[2];
 
                     c->flags &= ~1;
-                    D_002471B4 = x;
-                    D_002471B8 = y;
-                    D_002471BC = z;
+                    gFldMoveCmdGatherX = x;
+                    gFldMoveCmdGatherY = y;
+                    gFldMoveCmdGatherZ = z;
                     func_00212DC8(0, 1);
                     c = PartyGetMemberById(9);
                     c->flags &= ~1;
@@ -107,9 +107,9 @@ void FldMoveCmdUpdateGlobal2(FldMoveCmd *o) {
                 for (i = 1; i < 4; i++) {
                     c = PartyMemberGet(i);
                     if (c != 0) {
-                        f32 dx = c->model->pos[0] - D_002471B4;
-                        f32 dy = c->model->pos[1] - D_002471B8;
-                        f32 dz = c->model->pos[2] - D_002471BC;
+                        f32 dx = c->model->pos[0] - gFldMoveCmdGatherX;
+                        f32 dy = c->model->pos[1] - gFldMoveCmdGatherY;
+                        f32 dz = c->model->pos[2] - gFldMoveCmdGatherZ;
 
                         if (sqrtf(dx * dx + dy * dy + dz * dz) < 0.9f
                             || (c->bits & 2)) {

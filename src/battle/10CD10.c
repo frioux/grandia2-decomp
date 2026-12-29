@@ -61,8 +61,8 @@ typedef struct {
 extern Unit0010CD10 D_00161B18_[] asm("btlUnits");
 extern Item0010CD10 *gItems;
 extern Move0010CD10 *gPartyMoves;
-extern s32 btlUnitMask asm("btlUnitMask"); /* the label changes the order in which gcse hashes the two globals */
-extern s32 btlAreaKind;
+extern s32 btlUnitMask;
+extern s32 btlAreaTargetKind;
 
 #define NORMALIZE (*(void (**)(Vec0010CD10 *)) njUnitVectorSlot)
 #define LINE_DISTANCE ((f32 (*)(Vec0010CD10 *, Line0010CD10 *, s32))*(s32 *)njDistanceP2LSlot)
@@ -230,6 +230,6 @@ s32 BtlAreaTargetMask(Unit0010CD10 *unit) {
         break;
     }
     btlUnitMask = mask;
-    btlAreaKind = area;
+    btlAreaTargetKind = area;
     return mask;
 }

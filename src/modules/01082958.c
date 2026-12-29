@@ -10,7 +10,7 @@ extern u8 btlActingUnitPtr[];
 extern u8 gSpecialBattlePtr[];
 extern s32 func_01082568(s32);
 extern s32 func_01082878(s32);
-extern s32 func_01083CA8();
+extern s32 BtlMod108Move98Draw();
 extern s32 func_01084190(s32);
 extern s32 func_010843B8(s32);
 extern s32 func_01084AC0(s32);
@@ -87,14 +87,14 @@ void BtlMod108Move98Proc(s32 a0) {
             M(s32, a0, 0x4c) = 0;
             M(s32, a0, 0x54)++;
         case 1:
-            if (KeyListFind(a0, 3, 0)) {
+            if (BtlMotionEventFind(a0, 3, 0)) {
                 SePlayHeld(0x3b0, 0);
                 CameraStart(0, 32, a0, BtlMod108CameraShot);
                 M(s32, a0, 0x54)++;
                 M(s32, a0, 0x4c) = 0;
                 M(s32, v4, 0x18) = 8;
                 func_01084190(a0);
-                M(s32, a0, 0x104) = func_01083CA8;
+                M(s32, a0, 0x104) = BtlMod108Move98Draw;
             }
             break;
         case 2:
@@ -172,7 +172,7 @@ void BtlMod108Move98Proc(s32 a0) {
                 BtlUnitMoveToward(a0, (vC + 128), M(f32, a0, 0x108), 0.0f, 0);
                 M(f32, a0, 0x108) = (M(f32, a0, 0x108) - (((((f32)(M(s32, a0, 0x15c))) * 9.6f) * (*(s32 *)(*(s32 *)btlActingUnitPtr) == 12 ? M(f32, a0, 0x24c) : 0.01f)) / 2e+01f));
             }
-            if (KeyListFind(a0, 1, 0)) {
+            if (BtlMotionEventFind(a0, 1, 0)) {
                 SePlayHeld(0x3af, (vC + 128));
                 BtlHitResolve(a0, vC, ((s32)((((double)atan2f((M(f32, a0, 0x80) - M(f32, vC, 0x80)), (M(f32, a0, 0x88) - M(f32, vC, 0x88)))) * 65536.0) / 6.283184)));
                 M(s32, v4, 0x1c) = 0;

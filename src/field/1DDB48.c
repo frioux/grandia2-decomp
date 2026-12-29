@@ -32,7 +32,7 @@ f32 MapPolyHeightAt(VuVec4 *, Entry *);
 #define ABS(x) __builtin_fabsf(x)
 
 /* Fits a move by v from pos to the floor under it. */
-s32 func_001DDB48(VuVec4 *pos, VuVec4 *v) {
+s32 MapSphereMoveByHeight(VuVec4 *pos, VuVec4 *v) {
     VuVec4 half, from, to, step;
     s32 i, n;
     u8 *work;

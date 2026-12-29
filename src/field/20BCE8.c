@@ -29,7 +29,7 @@ typedef struct {
 typedef struct {
     u8 pad0[0x48];
 } S239F20;
-extern S248584 D_00248584[];
+extern S248584 gFieldPartyModelArenas[];
 extern S239F20 gFieldPartyModelPools[];
 extern S20BCE8File *gFieldPartyChunks;
 extern s32 FieldAfsOpenRetry(s32, s32);
@@ -57,7 +57,7 @@ S20BCE8Object *FieldPartyModelDataLoad(s32 noTexture, s32 unused, s32 index) {
     s32 count;
     file = FieldAfsOpenRetry(0x82, 2);
     sectors = afsGetSectors(file);
-    buffer = FieldArenaAlloc32(&D_00248584[index], sectors << 11);
+    buffer = FieldArenaAlloc32(&gFieldPartyModelArenas[index], sectors << 11);
     FieldAfsReadStart(file, sectors, buffer);
     while (FieldAfsGetState(file) != 3) {
     }

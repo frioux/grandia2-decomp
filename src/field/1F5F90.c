@@ -49,7 +49,7 @@ typedef struct {
 
 extern Pad *gFieldPad;
 extern u8 *gSaveData;
-extern u8 D_00236CC2;
+extern u8 gMsgStateFlags;
 extern Actor *gFieldTalkActor;
 extern s32 gFieldTalkHeading; /* where the actor was facing */
 extern s32 gFieldTalkTurning; /* still turning to face the leader */
@@ -57,7 +57,7 @@ extern s32 gFieldTalkTurning; /* still turning to face the leader */
 extern s32 ScriptFlagTestBit(s32, s32, s32);
 extern s32 MsgBlocksPlay(void);
 extern Member *PartyMemberGet(s32);
-extern s32 func_001D3E08(void);
+extern s32 ChrTenantCountGet(void);
 extern Actor *ChrTenantGet(s32);
 extern void VecSubDirMoveCmd(Vec4 *, f32 *, f32 *);
 extern f32 VuVecDot(Vec4 *, Vec4 *);
@@ -75,7 +75,7 @@ Actor *FieldFindTalkTarget(void) {
     s32 i;
     u32 present = 2; /* in a variable: the tests stay apart */
     Member *leader = PartyMemberGet(0);
-    s32 count = func_001D3E08();
+    s32 count = ChrTenantCountGet();
     Vec4 delta;
 
     for (i = 0; i < count; i++) {
@@ -164,7 +164,7 @@ void FieldTalk(void) {
             gSaveData[0x22] &= 0xFE;
             PartyMemberGet(0);
         }
-    } else if (gFieldTalkActor != NULL && EvtScnrFlagGet(0x8F0) == 0 && !(D_00236CC2 & 2) && gFieldTalkTurning != 0) {
+    } else if (gFieldTalkActor != NULL && EvtScnrFlagGet(0x8F0) == 0 && !(gMsgStateFlags & 2) && gFieldTalkTurning != 0) {
         gFieldTalkTurning = ChrTalkApproach(gFieldTalkActor->model->position);
     }
 }

@@ -3,7 +3,7 @@
 
 extern s32 FieldStaticAlloc32(s32);
 extern u32 gBattleParams;
-extern s32 gBattleDataBuffer;
+extern s32 gBattleBuffer;
 
 void LightGetPositionXYZState(FieldLight *light, f32 *x, f32 *y, f32 *z) {
     *x = light->pos[0];
@@ -20,6 +20,6 @@ void LightOffState(FieldLight *light) {
 }
 
 s32 FieldBattleParamsAlloc(void) {
-    gBattleDataBuffer = 0;
+    gBattleBuffer = 0;
     return gBattleParams = FieldStaticAlloc32(0x228);
 }

@@ -3,9 +3,9 @@
 
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
-extern u8 D_01882EC0[];
+extern u8 gFxMod187Sprite[];
 
-void func_01878BA0(s32 a0) {
+void BtlMod187Unit4Attack3Draw(s32 a0) {
     s32 v4;
     s32 v8;
     f32 vC;
@@ -82,7 +82,7 @@ void func_01878BA0(s32 a0) {
     for (; v10 < 32; v10 = (v10 + 1), v8 = (v8 + 32)) {
         if (*(s32 *)v8 < 0) continue;
         (*(s32 (**)(s32, u32))njSetQuadTextureSlot)(*(s32 *)v8, 0xffffffff);
-        BtlSpriteDraw3d(((u8 *)&v20), D_01882EC0, M(f32, v8, 0x8), M(f32, v8, 0xc), M(f32, v8, 0x10), 0.0f);
+        BtlSpriteDraw3d(((u8 *)&v20), gFxMod187Sprite, M(f32, v8, 0x8), M(f32, v8, 0xc), M(f32, v8, 0x10), 0.0f);
     }
     njQuadTextureEnd();
 }

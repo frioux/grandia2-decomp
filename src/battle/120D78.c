@@ -3,7 +3,7 @@
 #include "slots.h"
 
 extern u8 btlFxTexList[];
-extern u8 D_00167750[];
+extern u8 btlSparkSprite[];
 extern u32 __fixunssfsi(f32);
 extern void BtlSpriteDraw3d(f32 *, void *, f32, f32, f32, f32);
 
@@ -29,7 +29,7 @@ void SparkDraw(s32 group) {
         s32 type = *kind + 7;
 
         njSetQuadTexture(type, (__fixunssfsi(piece[0] * 4278190080.0f) & 0xFF000000) | 0xFFFFFF);
-        BtlSpriteDraw3d(colour, D_00167750, piece[2], piece[3], piece[4], 0.0f);
+        BtlSpriteDraw3d(colour, btlSparkSprite, piece[2], piece[3], piece[4], 0.0f);
         piece += 8;
     }
     njQuadTextureEnd();

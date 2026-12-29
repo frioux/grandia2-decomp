@@ -29,7 +29,7 @@ void func_019809B8(s32 a0) {
             M(s32, a0, 0x34) = 0;
             M(s32, a0, 0x54)++;
         case 1:
-            if (KeyListFind(a0, 1, 0)) {
+            if (BtlMotionEventFind(a0, 1, 0)) {
                 if (*(s32 *)(*(s32 *)btlPhasePtr) == 128) {
                     v8 = *(s32 *)btlUnitsPtr;
                     vC = 0;

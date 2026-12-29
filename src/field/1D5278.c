@@ -11,7 +11,7 @@ typedef struct OccsTable {
     OccsEntry *items;
 } OccsTable;
 extern OccsTable *chrTenants;
-OccsEntry *func_001D5278(s32 id) {
+OccsEntry *ChrTenantFindByMessage(s32 id) {
     s32 n;
     s32 i;
     OccsEntry *e;

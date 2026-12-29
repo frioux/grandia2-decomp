@@ -5,7 +5,7 @@
 
 extern s32 func_0108BE50(f32);
 
-void func_01087920(s32 a0) {
+void BtlMod108Move99Draw(s32 a0) {
     s32 v4;
     s32 v8;
     s32 vC;

@@ -7,7 +7,7 @@ typedef struct {
 } Slot0010A498;
 
 extern Slot0010A498 btlEnemies[8];
-extern u8 D_001655DC[8];
+extern u8 btlSetupEnemies[8];
 
 /* Gives each kind of enemy in the encounter's list a slot of its own. */
 void BtlEnemyRecordsInit(void) {
@@ -16,7 +16,7 @@ void BtlEnemyRecordsInit(void) {
     s32 i;
     s32 j;
 
-    code = D_001655DC;
+    code = btlSetupEnemies;
     slot = btlEnemies;
     for (i = 0; i < 8; i++, slot++) {
         slot->index = i;

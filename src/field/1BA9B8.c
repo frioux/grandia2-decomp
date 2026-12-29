@@ -49,7 +49,7 @@ extern Item *gItemTable;
 extern SkillTree *gSetSkillBookTable;
 extern Skill *gSetSkillTable;
 extern NJS_TEXANIM gMenuItemNameAnim[];
-extern NJS_TEXANIM D_00240E40;
+extern NJS_TEXANIM gMenuSetSkillBarAnim;
 extern NJS_TEXANIM gMenuMemberMarkAnim[];
 extern NJS_TEXANIM gMenuSetSkillIconAnim[];
 extern NJS_TEXANIM gMenuSmallLabelAnim[];
@@ -96,7 +96,7 @@ void MenuDrawSetSkillRow(SkillPlace *place, s32 id, s32 level) {
     sprite.tlist = &gMenuTexList;
     if (total < tree->step[level].need) {
         if (place->mode == 2) {
-            NJS_TEXANIM bar = D_00240E40;
+            NJS_TEXANIM bar = gMenuSetSkillBarAnim;
 
             sprite.tlist = &gMsgTexList;
             sprite.tanim = &bar;

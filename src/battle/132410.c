@@ -213,10 +213,10 @@ extern Light00132948 btlLight;
 extern View00132948 envStageParam;
 extern u8 btlShadowTexList[];
 extern f32 envShadowMatrix[];
-extern Model00132948 *D_0016F548;
-extern void *D_0016F54C;
-extern Model00132948 *D_0016F550;
-extern void *D_0016F554;
+extern Model00132948 *btlDropCoinModel;
+extern void *btlDropCoinTextures;
+extern Model00132948 *btlDropCoinModelKind1;
+extern void *btlDropCoinTexturesKind1;
 extern void DrawViewSet(s32);
 
 typedef struct {
@@ -247,11 +247,11 @@ void BtlDropCoinsDraw(Group00132948 *group) {
     njCnkSetGaMultiLightMatrices();
     piece = group->pieces;
     if (group->kind == 1) {
-        model = D_0016F550;
-        njSetTexture(D_0016F554);
+        model = btlDropCoinModelKind1;
+        njSetTexture(btlDropCoinTexturesKind1);
     } else {
-        model = D_0016F548;
-        njSetTexture(D_0016F54C);
+        model = btlDropCoinModel;
+        njSetTexture(btlDropCoinTextures);
     }
     count = group->kind == 0 ? 1 : 12;
     for (; count > 0; count--) {
@@ -273,9 +273,9 @@ void BtlDropCoinsDraw(Group00132948 *group) {
     njCnkSetEasyLight(0.0f, 0.5f, 0.5f);
     piece = group->pieces;
     if (group->kind == 1) {
-        model = D_0016F550;
+        model = btlDropCoinModelKind1;
     } else {
-        model = D_0016F548;
+        model = btlDropCoinModel;
     }
     count = group->kind == 0 ? 1 : 12;
     for (; count > 0; count--) {

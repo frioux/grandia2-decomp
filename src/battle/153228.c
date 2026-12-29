@@ -82,8 +82,8 @@ extern void CameraStart(s32 a, s32 b, Actor *actor, void (*f)(void));
 extern void BtlCamProcUseItem(void);
 extern Work *BattleAlloc(s32 size);
 extern void PartyItemMotionLoad(Actor *actor);
-extern void func_001537E0(Actor *actor);
-extern s32 KeyListFind(Actor *actor, s32 key, s32 *value);
+extern void PartyItemWeaponLoad(Actor *actor);
+extern s32 BtlMotionEventFind(Actor *actor, s32 key, s32 *value);
 extern u8 *PackEntry();
 extern void *BtlChunkUnpackAlloc(u8 **stream);
 extern void BattleFree(void *block);
@@ -158,9 +158,9 @@ void ActionPartyUseItem(Actor *actor) {
             actor->step++;
         case 1:
             if (work->sound >= 0) {
-                func_001537E0(actor);
+                PartyItemWeaponLoad(actor);
             }
-            if (KeyListFind(actor, 3, 0)) {
+            if (BtlMotionEventFind(actor, 3, 0)) {
                 actor->unk3C = 0.0f;
             }
             if ((work->busy == 0) && (actor->unk3C == 0.0f)) {

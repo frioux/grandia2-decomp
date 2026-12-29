@@ -48,7 +48,7 @@ typedef struct {
     s32 yaw;
 } S212DB8;
 
-extern S249738 D_249738[4];
+extern S249738 gFldRainSplashCorners[4];
 extern S212DB8 *CamGet(void);
 
 void FldRainDropQuadBuild(void) {
@@ -62,31 +62,31 @@ void FldRainDropQuadBuild(void) {
     f32 cb;
 
     cam = CamGet();
-    D_249738[0].x = -32.0f;
-    D_249738[0].y = 64.0f;
-    D_249738[0].z = 0.0f;
-    D_249738[1].x = -32.0f;
-    D_249738[1].y = 0.0f;
-    D_249738[1].z = 0.0f;
-    D_249738[2].x = 32.0f;
-    D_249738[2].y = 64.0f;
-    D_249738[2].z = 0.0f;
-    D_249738[3].x = 32.0f;
-    D_249738[3].y = 0.0f;
-    D_249738[3].z = 0.0f;
+    gFldRainSplashCorners[0].x = -32.0f;
+    gFldRainSplashCorners[0].y = 64.0f;
+    gFldRainSplashCorners[0].z = 0.0f;
+    gFldRainSplashCorners[1].x = -32.0f;
+    gFldRainSplashCorners[1].y = 0.0f;
+    gFldRainSplashCorners[1].z = 0.0f;
+    gFldRainSplashCorners[2].x = 32.0f;
+    gFldRainSplashCorners[2].y = 64.0f;
+    gFldRainSplashCorners[2].z = 0.0f;
+    gFldRainSplashCorners[3].x = 32.0f;
+    gFldRainSplashCorners[3].y = 0.0f;
+    gFldRainSplashCorners[3].z = 0.0f;
     sa = njCos(-cam->pitch);
     ca = njSin(-cam->pitch);
     sb = njCos(cam->yaw);
     cb = njSin(cam->yaw);
     for (i = 0; i < 4; i++) {
-        a.x = D_249738[i].x;
-        a.y = D_249738[i].y * sa - D_249738[i].z * ca;
-        a.z = D_249738[i].y * ca + D_249738[i].z * sa;
+        a.x = gFldRainSplashCorners[i].x;
+        a.y = gFldRainSplashCorners[i].y * sa - gFldRainSplashCorners[i].z * ca;
+        a.z = gFldRainSplashCorners[i].y * ca + gFldRainSplashCorners[i].z * sa;
         b.x = a.x * sb + a.z * cb;
         b.y = a.y;
         b.z = -(a.x * cb) + a.z * sb;
-        D_249738[i].x = b.x;
-        D_249738[i].y = b.y;
-        D_249738[i].z = b.z;
+        gFldRainSplashCorners[i].x = b.x;
+        gFldRainSplashCorners[i].y = b.y;
+        gFldRainSplashCorners[i].z = b.z;
     }
 }

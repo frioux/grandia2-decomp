@@ -18,7 +18,7 @@ extern char *strcat(char *, const char *);
 extern int strcmp(const char *, const char *);
 extern char D_003FAC70[];
 extern char D_003FBDA8[];
-extern char *D_002E66E0[];
+extern char *gdFsDirFileNames[];
 
 s32 gdFsLoadDir(const char *path, W *w) {
     s32 i;
@@ -32,7 +32,7 @@ s32 gdFsLoadDir(const char *path, W *w) {
     w->count = 1;
     if (strcmp(w->path, D_003FBDA8) == 0) {
         for (i = 0; i < 0x100; i++) {
-            strcpy(w->name[i], D_002E66E0[i]);
+            strcpy(w->name[i], gdFsDirFileNames[i]);
             w->count++;
         }
     }

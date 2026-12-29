@@ -7,7 +7,7 @@ extern u8 btlUnitsPtr[];
 extern u8 btlActingUnitPtr[];
 extern u8 btlPhasePtr[];
 
-void func_018202F0(s32 a0) {
+void BtlMod182MotionPost(s32 a0) {
     register f32 x, y, z;
     s32 v4;
     s32 v8;

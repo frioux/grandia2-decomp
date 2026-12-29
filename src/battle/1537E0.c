@@ -22,7 +22,7 @@ static inline s32 PartyEntry(s32 character, s32 i) {
     return (character - 1) * 16 + i;
 }
 
-void func_001537E0(BattleObject *object) {
+void PartyItemWeaponLoad(BattleObject *object) {
     LoadWork *work = object->work;
     s32 *record = object->record;
 

@@ -86,8 +86,8 @@ void func_01851078(s32 a0) {
             break;
         case 4:
             M(s32, a0, 0xa8) = ((s32)((((double)atan2f((M(f32, (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)btlUnitsPtr))[M(s32, a0, 0x5c)]), 0x80) - M(f32, a0, 0x80)), (M(f32, (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)btlUnitsPtr))[M(s32, a0, 0x5c)]), 0x88) - M(f32, a0, 0x88)))) * 65536.0) / 6.283184));
-            if (!KeyListFind(a0, 1, 0)) {
-                if (!KeyListFind(a0, 3, 0)) goto L734;
+            if (!BtlMotionEventFind(a0, 1, 0)) {
+                if (!BtlMotionEventFind(a0, 3, 0)) goto L734;
             }
             vC = M(s32, a0, 0x48);
             v10 = M(s32, a0, 0x74);

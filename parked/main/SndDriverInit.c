@@ -31,7 +31,7 @@ extern s32 D_004018F0;
 extern s32 D_004018F4;
 extern s32 D_004018F8;
 extern s32 sndInitDone;
-extern s32 D_004018EC;
+extern s32 sdStzSector;
 extern s32 sndLastVblank;
 extern s32 sndVolumeCurve[];
 extern s32 sndFadeInStep[];
@@ -111,7 +111,7 @@ s32 SndDriverInit(Header *header) {
     }
     sndListenerPos[1] = 0.0f;
     sndListenerPos[0] = 0.0f;
-    D_004018EC = info.lsn;
+    sdStzSector = info.lsn;
     sndListenerPos[2] = 0.0f;
     sndListenerDir.b = 0.0f;
     sndListenerDir.a = 0.0f;

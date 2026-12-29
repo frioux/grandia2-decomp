@@ -111,25 +111,25 @@ typedef struct {
 
 extern Unit btlUnits[];
 extern s32 btlPadPressed;
-extern s32 D_00165678;
+extern s32 btlVictoryVariant;
 extern s32 btlCameraFacingYaw;
 extern Arena btlCameraShot;
-extern s32 D_00170904;
+extern s32 btlSpellPortraitStep;
 extern void MusicPlayStream(s32);
 extern void FxTraceStopAll(s32);
 extern void *BattleAlloc(s32);
-extern void func_0014FCA0(Actor *);
-extern void SpellPortraitLoad(Actor *);
+extern void VictoryMotionLoad(Actor *);
+extern void ResultPortraitLoad(Actor *);
 extern f32 BtlMotionKeyTime(Actor *, s32, s32);
 extern void CameraStart(s32, s32, void *, void (*)(void));
 extern void BtlCamProcCircleBehind(void);
-extern void func_0014FB58(void);
-extern void func_0014FAB8(void);
-extern void func_0014FC00(void);
+extern void VictoryPropDraw(void);
+extern void VictoryThrownDraw(void);
+extern void VictoryTossedDraw(void);
 extern void VoicePlayStored(void);
 extern void ResultOpen(s32);
 extern Point *UnitPartPosition(s32, s32);
-extern s32 KeyListFind(Actor *, s32, s32 *);
+extern s32 BtlMotionEventFind(Actor *, s32, s32 *);
 extern Model *ModelNodeGet(void *, s32 *);
 extern void BtlUnitCalcModelPoints(Actor *, Point *, s32);
 extern void BtlUnitPartDispSet(Actor *, s32, s32);
@@ -159,7 +159,7 @@ void ActionPartyVictory(Actor *actor) {
     case 0:
         switch (actor->step) {
         case 0:
-            if (D_00165678 == 0) {
+            if (btlVictoryVariant == 0) {
                 MusicPlayStream(0x296);
             } else {
                 MusicPlayStream(0x297);
@@ -191,7 +191,7 @@ void ActionPartyVictory(Actor *actor) {
             }
             actor->step++;
         case 1:
-            func_0014FCA0(actor);
+            VictoryMotionLoad(actor);
             if (work->running == 0) {
                 actor->step = 0;
                 actor->state++;
@@ -210,17 +210,17 @@ void ActionPartyVictory(Actor *actor) {
             if (data->kind == 1) {
                 *(s32 *)work->object = 1;
             } else if (data->kind == 3) {
-                actor->draw = func_0014FB58;
+                actor->draw = VictoryPropDraw;
             } else if (data->kind == 5) {
                 *(s32 *)work->object = 1;
             }
             CameraStart(0, 0, actor, BtlCamProcCircleBehind);
             work->running = 1;
             actor->time = 0;
-            D_00170904 = 1;
+            btlSpellPortraitStep = 1;
             actor->step++;
         case 1:
-            SpellPortraitLoad(actor);
+            ResultPortraitLoad(actor);
             if (work->running == 0) {
                 VoicePlayStored();
                 actor->step++;
@@ -263,7 +263,7 @@ void ActionPartyVictory(Actor *actor) {
     if (data->kind == 1) {
         Thrown *thrown = work->object;
 
-        if (thrown->state == 1 && KeyListFind(actor, 3, 0)) {
+        if (thrown->state == 1 && BtlMotionEventFind(actor, 3, 0)) {
             key = data->key;
             thrown->model = *ModelNodeGet(actor->keys, &key);
             RESET_MODEL(thrown->model);
@@ -275,14 +275,14 @@ void ActionPartyVictory(Actor *actor) {
             thrown->z = point.z;
             BtlUnitPartDispSet(actor, data->key, 0);
             thrown->state = 2;
-            actor->draw = func_0014FAB8;
+            actor->draw = VictoryThrownDraw;
         }
     } else if (data->kind == 5) {
         Tossed *tossed = work->object;
 
         switch (tossed->state) {
         case 1:
-            if (KeyListFind(actor, 3, 0)) {
+            if (BtlMotionEventFind(actor, 3, 0)) {
                 key2 = data->key;
                 tossed->model = *ModelNodeGet(actor->keys, &key2);
                 RESET_MODEL(tossed->model);
@@ -295,7 +295,7 @@ void ActionPartyVictory(Actor *actor) {
                 tossed->state = 2;
                 tossed->rise = 18.5f;
                 tossed->spin = 0;
-                actor->draw = func_0014FC00;
+                actor->draw = VictoryTossedDraw;
             }
             break;
         case 2:
@@ -304,7 +304,7 @@ void ActionPartyVictory(Actor *actor) {
             tossed->y += tossed->rise;
             tossed->rise -= 0.5f;
             tossed->spin -= 0x900;
-            if (KeyListFind(actor, 3, 0)) {
+            if (BtlMotionEventFind(actor, 3, 0)) {
                 actor->draw = 0;
                 tossed->state = 0;
             }

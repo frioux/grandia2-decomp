@@ -9,8 +9,8 @@ extern s32 func_016B0068(s32, s32);
 extern s32 func_016B0410(s32);
 extern s32 func_016B04D8(s32, s32);
 extern s32 func_016B13D0(s32, s32);
-extern s32 func_016B2F98();
-extern s32 func_016B31C8();
+extern s32 FxMod16BDraw();
+extern s32 BtlMod16BCameraShot();
 
 void FxMod16BUpdate(s32 a0) {
     s32 v4;
@@ -38,8 +38,8 @@ void FxMod16BUpdate(s32 a0) {
             M(s32, v8, 0x50)++;
             M(s32, v8, 0x54) = 0;
             M(s32, *(s32 *)btlCameraShotPtr, 0x10) = a0;
-            CameraStart(0, 120, (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)btlUnitsPtr))[M(s32, v8, 0x58)]), func_016B31C8);
-            M(s32, a0, 0x24) = func_016B2F98;
+            CameraStart(0, 120, (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)btlUnitsPtr))[M(s32, v8, 0x58)]), BtlMod16BCameraShot);
+            M(s32, a0, 0x24) = FxMod16BDraw;
             *(s32 *)v4 = 0;
             M(s32, a0, 0xc) = 0;
             M(s32, a0, 0x8)++;

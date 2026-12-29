@@ -25,7 +25,7 @@ typedef struct {
 extern Stage12BA08 envStage;
 extern u32 btlFlags;
 extern s32 effectTableMisses;
-extern u8 D_0016548D;
+extern u8 btlDebugFlags;
 extern char D_00167BF8[];
 extern void EnvLightSetWhite(void);
 extern void EnvStageGroundDraw(Node12BA08 *, void *);
@@ -56,7 +56,7 @@ void EnvStageDraw(void) {
             BtlPathDebugDraw();
         }
         DrawViewSet(0);
-        if (effectTableMisses > 0 && (D_0016548D & 0x40)) {
+        if (effectTableMisses > 0 && (btlDebugFlags & 0x40)) {
             (*(s32 (**)(s32, const char *, ...))njPrintSlot)(0x1E0007, D_00167BF8, effectTableMisses);
         }
     }
@@ -173,10 +173,10 @@ typedef struct  {
 extern s32 btlStartMode;
 extern s32 gSpecialBattle;
 extern Given12BB50 *btlHandoff;
-extern s32 D_0016563C;
+extern s32 envSkyArchiveEntry;
 extern void *btlWorkBuffer;
 extern Name12BB50 envSkyTexList;
-extern u8 D_0016D928[];
+extern u8 envSkyTexName[];
 extern s32 ArchiveRead(s32, s32, void *);
 
 void EnvSkyLoad(void) {
@@ -188,13 +188,13 @@ void EnvSkyLoad(void) {
         }
         *((s32 *) (&envSkyTexList)) = 0;
     } else
-        if (D_0016563C < 0x80) {
+        if (envSkyArchiveEntry < 0x80) {
         *((s32 *) (&envSkyTexList)) = 0;
     } else
-        if (ArchiveRead(8, D_0016563C, btlWorkBuffer) != 0) {
+        if (ArchiveRead(8, envSkyArchiveEntry, btlWorkBuffer) != 0) {
         ((void (*)(s32 *, void *, s32, s32, s32)) (*((s32 *) 0x100A18)))(header, btlWorkBuffer, 0, 0, 0);
-        ((s32 (*)(u8 *, s32 *, s32, s32)) (*((s32 *) 0x100A20)))(D_0016D928, header, 0, 0x40000000);
-        *((u8 **) (&envSkyTexList)) = D_0016D928;
+        ((s32 (*)(u8 *, s32 *, s32, s32)) (*((s32 *) 0x100A20)))(envSkyTexName, header, 0, 0x40000000);
+        *((u8 **) (&envSkyTexList)) = envSkyTexName;
         ((s32 *) (&envSkyTexList))[1] = 1;
         ((s32 (*)(Name12BB50 *)) (*((s32 *) 0x10077C)))(&envSkyTexList);
     }

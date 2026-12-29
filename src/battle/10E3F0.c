@@ -40,7 +40,7 @@ static inline void DbgBtlMenuReset(void) {
         btlDebugColumn[3] = 0;
 }
 
-void func_0010E3F0(void) {
+void DbgBtlMenuUpdate(void) {
     s32 total, free;
     s32 mode;
     s32 shift;

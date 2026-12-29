@@ -1,12 +1,12 @@
 #include "common.h"
 
-extern f32 D_002E7138[3];
+extern f32 SpecThreshold[3];
 extern s32 njCnkGaMultiLightSwitch[];
 
 void SpecSetThreshold(f32 x, f32 y, f32 z) {
-    D_002E7138[0] = z;
-    D_002E7138[1] = y;
-    D_002E7138[2] = x;
+    SpecThreshold[0] = z;
+    SpecThreshold[1] = y;
+    SpecThreshold[2] = x;
 }
 
 void njCnkSetGaMultiLightSwitch(s32 i, s32 value) {

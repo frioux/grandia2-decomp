@@ -38,7 +38,7 @@ typedef struct  {
 } Work1CBF68;
 extern u8 gDebugDispFlags;
 extern s32 gPartyBlinkMask;
-extern u8 D_0023A118[];
+extern u8 gFieldPartyExtraModelPools[];
 extern u8 gFieldInvViewMatrix[];
 extern f32 gPartyAttachOffset[4];
 extern s32 gPartyMotionNodePos[];
@@ -154,7 +154,7 @@ void PartyDrawPass(Args1CBF68 *args) {
     o = PartyGetMemberById(8);
     if (o->flags & 1) {
         if (o->model->handle == 0) {
-            MdlPoolSelect(D_0023A118);
+            MdlPoolSelect(gFieldPartyExtraModelPools);
             MdlPoolResetData();
             work = o->model->work;
             work->loaded = TexListCreate(work->data);

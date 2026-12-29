@@ -37,7 +37,7 @@ void SndRestoreEmitters(void);
 s32 MenuOpenStep(void);
 s32 MenuCloseStep(void);
 void MenuSetupScreenLabels(void);
-void func_001A3E50(s32 a);
+void MenuScreenFade(s32 a);
 void MenuItemPageInput(void);
 void MenuSkillPageInput(void);
 void MenuEquipPageInput(void);
@@ -89,7 +89,7 @@ void MenuUpdate(void) {
     if (open == 1) {
         s32 r = MenuOpenStep();
         if ((fade == 1.0f) && (r == open)) {
-            func_001A3E50(0);
+            MenuScreenFade(0);
             gFieldMenuOpen = 2;
             D_00246810 = 0;
         }
@@ -100,8 +100,8 @@ void MenuUpdate(void) {
         if (open == 3) {
         if (fade == 1.0f) {
             if (MenuCloseStep() != 0) {
-                func_002590A8(gFieldTexList, 0x200);
-                func_001A3E50(0);
+                njGarbageTexture(gFieldTexList, 0x200);
+                MenuScreenFade(0);
                 gFieldMenuOpen = 0;
                 gMenuPage = 0xFFFF;
                 if (EvtScnrFlagGet(0x8DF) == 0) {
@@ -198,14 +198,14 @@ void MenuUpdate(void) {
                                 }
                                 while (0);
                                 MenuMemberPanelSetState(4, 0x12, 1);
-                                func_001A3E50(1);
+                                MenuScreenFade(1);
                                 MsgPlaySound(3);
                                 gFieldMenuOpen = 3;
                                 gFieldPad->held = 0;
                                 gFieldPad->pressed = 0;
                             }
                             if (((DebugGetMode() != 0) && (gDebugEnabled != 0)) && ((gFieldPad->held & 0x30000) == 0x30000)) {
-                                func_001A3E50(1);
+                                MenuScreenFade(1);
                                 if (gFieldPad->held & 0x200) {
                                     SaveScreenOpen(0);
                                 }

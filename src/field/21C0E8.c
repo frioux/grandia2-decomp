@@ -23,13 +23,13 @@ typedef struct {
     f32 time;
 } ChrActor;
 
-extern u8 D_0023980B;
+extern u8 gFieldShadowFlags;
 extern u8 gDebugDispFlags;
 extern s32 ChrTenantGetCount(void);
 extern ChrActor *ChrTenantGet(s32);
 extern void ShadowDrawModel(void *, f32);
 
-void func_0021C0E8(void) {
+void ShadowDrawTenants(void) {
     s16 mask;
     s32 count;
     s32 i;
@@ -38,7 +38,7 @@ void func_0021C0E8(void) {
     s16 flags;
 
     if (gDebugDispFlags & 2) {
-        mask = (s8) D_0023980B >> 1;
+        mask = (s8) gFieldShadowFlags >> 1;
         if (mask != 0) {
             count = ChrTenantGetCount();
             for (i = 0; i < count; i++) {

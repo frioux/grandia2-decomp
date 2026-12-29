@@ -5,7 +5,7 @@
 
 extern u8 btlUnitsPtr[];
 
-void func_01A11698(s32 a0) {
+void BtlMod1A1DrawExtra(s32 a0) {
     s32 v4;
     s32 pad8;
     s32 padC;

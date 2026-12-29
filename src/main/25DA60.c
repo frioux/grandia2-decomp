@@ -6,7 +6,7 @@ s32 njVersion(void) {
 
 extern s32 njPrintQueueLength;
 extern s8 njPrintQueue[];
-extern s8 D_0040C250[];
+extern s8 njPrintPacket[];
 extern void vifAddFlusha(void), vifDirectBegin(void), vifDirectEnd(void);
 extern s8 *dbgPrintToPacket(s8 *, s8 *, s32, s32, s32);
 extern s8 *dbgPacketEnd(s8 *);
@@ -17,7 +17,7 @@ extern char D_003FD1D0[];
 
 void njPrintFlush(void) {
     s32 i;
-    s8 *end = D_0040C250;
+    s8 *end = njPrintPacket;
     s32 n;
 
     i = 0;
@@ -29,16 +29,16 @@ void njPrintFlush(void) {
             s32 y = njPrintQueue[i++];
             s8 *s = &njPrintQueue[i++];
 
-            end = dbgPrintToPacket(D_0040C250, s, x, y, 7);
-            vifDirectAddQwords(D_0040C250, (end - D_0040C250) >> 4);
+            end = dbgPrintToPacket(njPrintPacket, s, x, y, 7);
+            vifDirectAddQwords(njPrintPacket, (end - njPrintPacket) >> 4);
             i += strlen(s);
         }
-        end = dbgPacketEnd(D_0040C250);
-        n = (end - D_0040C250) >> 4;
+        end = dbgPacketEnd(njPrintPacket);
+        n = (end - njPrintPacket) >> 4;
         if (n >= 0x100) {
             scePrintf(D_003FD1D0);
         }
-        vifDirectAddQwords(D_0040C250, n);
+        vifDirectAddQwords(njPrintPacket, n);
         vifDirectEnd();
     }
 }

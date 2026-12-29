@@ -6,7 +6,7 @@
 extern u8 btlUnitsPtr[];
 extern s32 func_01790240(s32);
 extern s32 func_017904C8(s32);
-extern s32 func_017909A0();
+extern s32 FxMod179Draw();
 extern s32 func_01791508(s32, s32);
 extern s32 func_017915A8(s32);
 extern s32 BtlMod179CameraShot();
@@ -44,7 +44,7 @@ void FxMod179Update(s32 a0) {
         SePlayHeld(0xb69, 0);
         CameraStart(0, 32, M(s32, a0, 0x18), BtlMod179CameraShot2);
         func_01791508(a0, (v8 + 128));
-        M(s32, a0, 0x24) = func_017909A0;
+        M(s32, a0, 0x24) = FxMod179Draw;
         M(s32, a0, 0xc) = 0;
         M(s32, a0, 0x8)++;
     case 4:

@@ -9,9 +9,9 @@ extern s32 func_01A41C88(s32);
 extern s32 func_01A42038(s32);
 extern s32 func_01A42A18(s32);
 extern s32 func_01A439B8(s32);
-extern s32 func_01A43AD0();
+extern s32 BtlMod1A4StateDieDraw();
 extern s32 BtlMod1A4CameraShot();
-extern s32 func_01A444D0();
+extern s32 BtlMod1A4CameraShot2();
 
 void func_01A420F0(s32 a0) {
     s32 v4;
@@ -85,7 +85,7 @@ void func_01A420F0(s32 a0) {
                     BtlUnitsSetSpeed(a0, 1, 1.0f);
                 }
             }
-            if (KeyListFind(a0, 3, 0)) {
+            if (BtlMotionEventFind(a0, 3, 0)) {
                 SePlay(0x74a, 0);
                 M(s32, a0, 0x54)++;
                 M(s32, a0, 0x4c) = 0;
@@ -106,9 +106,9 @@ void func_01A420F0(s32 a0) {
             M(s32, a0, 0x54)++;
         case 1:
             if (M(s32, a0, 0x4c) == 100) {
-                CameraStart(0, 128, a0, func_01A444D0);
+                CameraStart(0, 128, a0, BtlMod1A4CameraShot2);
                 M(s32, v8, 0x24) = 1;
-                M(s32, a0, 0x104) = func_01A43AD0;
+                M(s32, a0, 0x104) = BtlMod1A4StateDieDraw;
                 M(s32, a0, 0x54)++;
                 M(s32, a0, 0x4c) = 0;
             }

@@ -7,7 +7,7 @@ extern u8 btlUnitsPtr[];
 extern u8 D_01010170[];
 extern s32 __fixunssfsi_m100(f32);
 
-void func_01002F90(s32 a0) {
+void BtlMod100Move62Draw(s32 a0) {
     s32 v4;
     s32 v8;
     s32 padC;

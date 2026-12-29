@@ -11,7 +11,7 @@ extern u8 D_010298B0[];
 extern u8 D_01029904[];
 extern s32 func_010269E0(s32);
 extern s32 func_01026CF0(s32);
-extern s32 func_01027B18();
+extern s32 BtlMod102Move70MovieFrame();
 
 void BtlMod102Move70Proc(s32 a0) {
     s32 v4;
@@ -57,7 +57,7 @@ void BtlMod102Move70Proc(s32 a0) {
         switch (M(s32, a0, 0x54)) {
         case 0:
             BtlMoviePlay(D_010298B0, 2);
-            movSetSizeCallback(*(s32 *)(*(s32 *)btlMoviePlayerPtr), func_01027B18, *(s32 *)(*(s32 *)btlMoviePlayerPtr));
+            movSetSizeCallback(*(s32 *)(*(s32 *)btlMoviePlayerPtr), BtlMod102Move70MovieFrame, *(s32 *)(*(s32 *)btlMoviePlayerPtr));
             M(s32, a0, 0x54)++;
             break;
         case 1:

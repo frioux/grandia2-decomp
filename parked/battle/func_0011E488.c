@@ -167,11 +167,11 @@ extern volatile s32 btlFlags;
 extern Move0011E488 *btlChrParams;
 extern s32 btlActingUnit;
 extern f32 btlChar3Gauge;
-extern s32 D_00165F38[];
-extern s32 D_00165F68[];
-extern s32 D_00165F98[];
-extern s32 D_00166188[];
-extern s32 D_00166198[];
+extern s32 btlUnitSpecialPowerBonus[];
+extern s32 btlUnitHitAttackDown[];
+extern s32 btlUnitHitDefenseDown[];
+extern s32 btlUnitHeavyHitBonus[];
+extern s32 btlUnitSchool4StunBonus[];
 extern f32 D_00167630[];
 extern Item0011E488 *gItems;
 extern Skill0011E488 *gPartyMoves;
@@ -270,15 +270,15 @@ void BtlHitCalc(Hit0011E488 *hit) {
             } else if (damage < 0.0f) {
                 hit->flags |= 0x1000;
             }
-            hit->stats[0] = -D_00165F68[attacker->id];
-            hit->stats[1] = -D_00165F98[attacker->id];
+            hit->stats[0] = -btlUnitHitAttackDown[attacker->id];
+            hit->stats[1] = -btlUnitHitDefenseDown[attacker->id];
             damage = ((f32) offence->strength * 5.0f + (f32) offence->weapon * D_00167630[offence->buffs[0] + 5] - guard)
                      * ((100.0f - damage) * 0.01f);
             move = &btlChrParams[attacker->models->id - 1];
             if (attacker->state == 0x86) {
-                hit->push = move->push_big + D_00166188[attacker->id];
+                hit->push = move->push_big + btlUnitHeavyHitBonus[attacker->id];
                 damage *= 1.5f;
-                hit->stun = move->stun_big + D_00166188[attacker->id];
+                hit->stun = move->stun_big + btlUnitHeavyHitBonus[attacker->id];
                 hit->kind = 0x42;
                 hit->force = (f32) move->force_big * defence->weight;
             } else {
@@ -369,7 +369,7 @@ void BtlHitCalc(Hit0011E488 *hit) {
                 }
             } else {
                 rate = (f32) (skill->base + skill->growth * attacker->level) * 0.01f;
-                bonus = D_00165F38[attacker->id];
+                bonus = btlUnitSpecialPowerBonus[attacker->id];
             }
             switch (skill->type) {
             case 5:
@@ -408,7 +408,7 @@ void BtlHitCalc(Hit0011E488 *hit) {
             hit->push = skill->push;
             hit->stun = skill->stun;
             if (attacker->move < 0x29 && skill->school == 4) {
-                hit->stun += D_00166198[attacker->id];
+                hit->stun += btlUnitSchool4StunBonus[attacker->id];
             }
             hit->force = (f32) skill->force * defence->weight;
             hit->action = skill->action;

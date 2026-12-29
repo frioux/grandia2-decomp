@@ -1,4 +1,3 @@
-/* score 1615 - only registers and which address halves are kept */
 #include "common.h"
 #include "ninja.h"
 #include "slots.h"
@@ -28,9 +27,9 @@ typedef struct {
 
 extern FieldScreen gFieldDisplay;
 extern Screen gCamDefaultScreen;
-extern f32 D_0023AF00;
-extern f32 D_0023AF04;
-extern f32 D_0023AF08;
+extern f32 gCamLastLookAtX;
+extern f32 gCamLastLookAtY;
+extern f32 gCamLastLookAtZ;
 extern NJS_MATRIX D_002492B0;
 extern NJS_VECTOR D_002492F0;
 extern NJS_VECTOR D_00249300;
@@ -39,14 +38,16 @@ extern void CamMatrixStackInit(void);
 extern void CamTiltModeClear(void);
 
 #define RAD_TO_ANG(n) ((n) * 65536.0 / (2.0 * 3.141592))
-#define ABS(n) ((n) < 0 ? -(n) : (n))
 
-/* places the camera from where it looks, or turns it to where it looks, and sets it */
+/*
+ * Places the camera from where it looks, or turns it to where it looks, and
+ * sets it. gCamLastLookAtX to 08 is the point it looked at last.
+ */
 void CamApply(FieldCamera *camera) {
     CameraView *view = (CameraView *) camera->eye;
     Screen *screen;
     f32 x, y, z, dist;
-    f32 dx, dy, dz, length, flat, inv, c, c2, move;
+    f32 dx, dy, dz, length, flat, inv, c, c2;
     NJS_MATRIX unused[2];
     s32 pitch, yaw;
 
@@ -64,17 +65,21 @@ void CamApply(FieldCamera *camera) {
     dist = camera->dist;
     pitch = camera->pitch;
     if (camera->flags & 8) {
-        double d = D_0023AF04 - y;
-        if (d < 0)
-            d = -d;
-        move = d;
-        if (move < 50.0f && move > 10.0f) {
-            y = (D_0023AF04 + y) * 0.5f;
-            x = (D_0023AF00 + x) * 0.5f;
-            z = (D_0023AF08 + z) * 0.5f;
-            D_0023AF04 = y;
-            D_0023AF00 = x;
-            D_0023AF08 = z;
+        double change;
+        f32 lastX = gCamLastLookAtX; /* not used, but the disc's code has taken its address */
+        f32 lastY = gCamLastLookAtY;
+        f32 lastZ = gCamLastLookAtZ;
+        change = lastY - y;
+        if (change < 0)
+            change = -change;
+        length = change;
+        if (length < 50.0f && length > 10.0f) {
+            y = (gCamLastLookAtY + y) * 0.5f;
+            x = (gCamLastLookAtX + x) * 0.5f;
+            z = (gCamLastLookAtZ + z) * 0.5f;
+            gCamLastLookAtY = y;
+            gCamLastLookAtX = x;
+            gCamLastLookAtZ = z;
         }
     }
     if (!(camera->flags & 2)) {
@@ -88,6 +93,7 @@ void CamApply(FieldCamera *camera) {
         dz = z - view->eye.z;
         length = sqrtf(dx * dx + dy * dy + dz * dz);
         if (!(fabsf(length - camera->dist) < 0.01f)) {
+
             camera->dist = length;
         }
         inv = 1.0f / length;
@@ -148,9 +154,9 @@ void CamApply(FieldCamera *camera) {
     screen->centreX = gCamDefaultScreen.centreX;
     screen->centreY = gCamDefaultScreen.centreY;
     (*(void (**)(f32)) njSetScreenDistSlot)(screen->dist);
-    D_0023AF00 = x;
-    D_0023AF04 = y;
-    D_0023AF08 = z;
+    gCamLastLookAtX = x;
+    gCamLastLookAtY = y;
+    gCamLastLookAtZ = z;
     CamTiltModeClear();
     NO_TAIL_CALL();
 }

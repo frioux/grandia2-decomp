@@ -37,16 +37,16 @@ extern ModelArena gFieldPartyModelSlots[];
 extern ModelPool gFieldPartyModelPools[];
 extern Party gParty;
 extern TrailTable *gFieldPartyModels;
-extern u8 *D_00238AA0;
-extern u8 *D_00248570;
-extern u8 *D_00248578;
+extern u8 *gPartyTrailBuffer;
+extern u8 *gFieldPartyModelBuffer;
+extern u8 *gFieldPartyModelBufferEnd;
 extern u8 *gFieldPartyTexBuffer;
 extern void *FieldStaticAlloc32(s32);
 extern void ChrTrailReset(void *, s32);
 extern s32 MdlPoolSelect(ModelPool *);
 extern s32 MdlPoolLayout(u8 *, u8 *);
 
-void func_0020B870(void) {
+void FieldPartyModelsMemInit(void) {
     ModelArena *e;
     u8 *buf;
     s32 i;
@@ -56,7 +56,7 @@ void func_0020B870(void) {
         gFieldPartyModels->slots[i].unk0 = 0;
     }
     buf = FieldStaticAlloc32(0xB3C00);
-    D_00248570 = buf;
+    gFieldPartyModelBuffer = buf;
     e = gFieldPartyModelSlots;
     e->unk0 = 0;
     e->unk4 = buf;
@@ -96,10 +96,10 @@ void func_0020B870(void) {
         gFieldPartyModelSlots[i].unk3 = 0;
         gFieldPartyModelSlots[i].unk18 = buf;
     }
-    D_00248578 = D_00248570 + 0xB3C00;
-    D_00238AA0 = FieldStaticAlloc32(0x2600);
-    ChrTrailReset(D_00238AA0, 300);
-    gParty.unk44 = D_00238AA0;
+    gFieldPartyModelBufferEnd = gFieldPartyModelBuffer + 0xB3C00;
+    gPartyTrailBuffer = FieldStaticAlloc32(0x2600);
+    ChrTrailReset(gPartyTrailBuffer, 300);
+    gParty.unk44 = gPartyTrailBuffer;
     for (i = 0; i < 5; i++) {
         ModelArena *e = &gFieldPartyModelSlots[i];
         ModelPool *pool = &gFieldPartyModelPools[i];

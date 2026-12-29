@@ -19,7 +19,7 @@ extern void *PackEntryCopy(void *, s32);
 extern void *BtlChunkUnpackAlloc(void *);
 extern void BattleFree(void *);
 
-void func_00159540(Actor *actor) {
+void EnemyCastMotionLoad(Actor *actor) {
     LoadWork *load = actor->load;
     s32 *id = actor->id;
     void *entry;

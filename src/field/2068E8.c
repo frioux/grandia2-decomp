@@ -4,8 +4,8 @@ typedef struct  {
     u8 pad0[0x524];
     u8 members;
 } Save;
-extern s8 D_002396D8;
-extern s8 D_002396F1;
+extern s8 gFieldIniDevMode;
+extern s8 gFieldIniMonsterContact;
 extern s8 gDebugEnabled;
 extern s8 D_00239800;
 extern s8 gPerfShow;
@@ -27,23 +27,23 @@ void FieldIniApply(void) {
         gFieldIniPartyMembers[i] = 4;
     }
     FieldIniRead();
-    if (D_002396D8 == 0) {
+    if (gFieldIniDevMode == 0) {
         D_00239800 = 0;
         gPerfShow = 0;
-        D_002396F1 = 1;
+        gFieldIniMonsterContact = 1;
         gDebugEnabled = 0;
         ProfileSetOn(0);
     }
     if (gFieldProgramArg & 0x10) {
         gDebugEnabled = 0;
     }
-    EvtSystemFlagSet(0x19, 6, D_002396D8);
+    EvtSystemFlagSet(0x19, 6, gFieldIniDevMode);
     EvtSystemFlagSet(0x19, 7, gDebugEnabled);
     if (!(gFieldProgramArg & 1)) {
         if (gFieldProgramArg & 0x10) {
             gSaveData->members = 0;
         } else {
-            FieldMonsterContactSet(D_002396F1);
+            FieldMonsterContactSet(gFieldIniMonsterContact);
             for (i = 0; i < 4; i++) {
                 s32 bit = 1 << (8 - gFieldIniPartyMembers[i]);
                 gSaveData->members |= bit;

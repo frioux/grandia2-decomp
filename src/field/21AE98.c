@@ -1,19 +1,18 @@
-/* score 260 - which of the constants of the code tests are kept in registers */
 #include "common.h"
 
-/* moves the points of a chunk list by (dx, dy) */
+/* moves the texture coordinates of a chunk list by (dx, dy) */
 void ModelUvScroll(s16 *p, f32 dx, f32 dy) {
     s32 code;
     s32 scale;
     s32 x;
     s32 y;
     s32 n;
-    s32 mode;
+    s8 mode;
     s32 i;
     s32 j;
+    s32 large;
     s32 count;
     u16 head;
-
     if (p == NULL) {
         return;
     }
@@ -31,15 +30,15 @@ void ModelUvScroll(s16 *p, f32 dx, f32 dy) {
             continue;
         }
         do {
-            if (code == 0x40) {
+            if (code == 0x40)
                 return;
-            }
             if (code == 0x41) {
                 scale = 0x100;
                 break;
             }
             if (code == 0x42) {
-                scale = 0x400;
+                large = 0x400; /* matching quirk */
+                scale = large;
             }
         } while (0);
         *(u16 *) (p - 1) |= 0x8000;
@@ -63,8 +62,9 @@ void ModelUvScroll(s16 *p, f32 dx, f32 dy) {
         }
         for (i = 0; i < n; i++) {
             count = -*p;
-            if (*p >= 0)
+            if (*p >= 0) {
                 count = *p;
+            }
             p += 2;
             *(u16 *) p += x;
             p++;

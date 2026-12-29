@@ -28,13 +28,13 @@ typedef struct {
     s32 colour;
     s32 fade;
 } Vertex001198A0;
-extern f32 D_00165728;
+extern f32 btlCameraShotFovScale;
 extern f32 btlCameraView[];
 extern f32 MtxDot4();
 extern void UtilVecNormalize();
 
 /* Draws a sprite that faces the camera at a place in the world, as four corners with colours of their own. */
-void func_001198A0(Sprite001198A0 *sprite, Frame001198A0 *frame, f32 x, f32 y, f32 z, f32 depth) {
+void BtlSpriteDraw3dStrip(Sprite001198A0 *sprite, Frame001198A0 *frame, f32 x, f32 y, f32 z, f32 depth) {
     f32 rect[4];
     f32 uv[4];
     f32 screen[4];
@@ -79,7 +79,7 @@ void func_001198A0(Sprite001198A0 *sprite, Frame001198A0 *frame, f32 x, f32 y, f
     if (flags & 8) {
         z = 1.0f;
     } else {
-        z = (D_00165728 * 554.2563f) / distance;
+        z = (btlCameraShotFovScale * 554.2563f) / distance;
     }
     if (flags & 1) {
         vertex[0].u = vertex[1].u = frame->u1;

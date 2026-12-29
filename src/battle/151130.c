@@ -67,7 +67,7 @@ extern Actor btlUnits[];
 extern void SePlay(s32 sound, Vec3 *position);
 extern void BtlUnitChangeHp(Actor *actor, s32 damage, s32 flags);
 extern void BtlUnitMoveDir(Actor *actor, s32 model, s32 flags, f32 timer);
-extern s32 KeyListFind(Actor *actor, s32 key, s32 *value);
+extern s32 BtlMotionEventFind(Actor *actor, s32 key, s32 *value);
 extern void BtlUnitSetState(Actor *actor, s32 command);
 extern void BtlHudComboPopupAdd(s32 index);
 extern void ShakeOffset(Actor *actor, f32 x, f32 y, f32 z);
@@ -123,7 +123,7 @@ void BtlChrStateHitHeavy(Actor *actor) {
                 }
                 BtlUnitMoveDir(actor, actor->model + 0x8000, 3, actor->timer);
             }
-            if (KeyListFind(actor, 2, 0)) {
+            if (BtlMotionEventFind(actor, 2, 0)) {
                 actor->unk3C = 0;
                 if (actor->status & 6) {
                     actor->step = 0;

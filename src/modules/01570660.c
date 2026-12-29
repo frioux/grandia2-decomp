@@ -10,7 +10,7 @@ extern u8 btlCamMotionPtr[];
 extern u8 D_015734D8[];
 extern s32 func_01570070(s32, s32);
 extern s32 func_01570590(s32);
-extern s32 func_01571860();
+extern s32 FxMod157MovieFrame();
 
 void FxMod157Update(s32 a0) {
     s32 v4;
@@ -45,7 +45,7 @@ void FxMod157Update(s32 a0) {
     case 2:
         if (M(s32, a0, 0xc) == 16) {
             BtlMoviePlay(D_015734D8, 4);
-            movSetSizeCallback(*(s32 *)(*(s32 *)btlMoviePlayerPtr), func_01571860, *(s32 *)(*(s32 *)btlMoviePlayerPtr));
+            movSetSizeCallback(*(s32 *)(*(s32 *)btlMoviePlayerPtr), FxMod157MovieFrame, *(s32 *)(*(s32 *)btlMoviePlayerPtr));
             M(s32, a0, 0x8)++;
         }
         break;

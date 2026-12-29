@@ -9,7 +9,7 @@ extern u8 btlUnitsPtr[];
 extern u8 gSpecialBattlePtr[];
 extern s32 func_01670120(s32);
 extern s32 func_01670670(s32);
-extern s32 func_01671408();
+extern s32 FxMod167Draw();
 extern s32 func_01672288(s32);
 extern s32 func_016729C8(s32);
 extern s32 func_016730D0(s32);
@@ -52,7 +52,7 @@ void FxMod167Update(s32 a0) {
             M(s32, M(s32, a0, 0x18), 0x54) = 0;
         }
         if (!((M(s32, a0, 0x8) != 2) || M(s32, v4, 0x14))) {
-            M(s32, a0, 0x24) = func_01671408;
+            M(s32, a0, 0x24) = FxMod167Draw;
             M(f32, v4, 0x20) = 1.0f;
             M(s32, a0, 0x8)++;
             M(s32, a0, 0xc) = 0;

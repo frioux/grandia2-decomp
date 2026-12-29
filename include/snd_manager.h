@@ -26,9 +26,21 @@ typedef struct {
 
 /* flags of SndEmitter */
 #define SND_EMITTER_ACTIVE 0x01 /* "looping" to the field's switch */
+#define SND_EMITTER_DUCKS 0x02 /* near the leader it turns the background sound down */
 #define SND_EMITTER_REPEAT 0x04 /* plays again every period */
 #define SND_EMITTER_SCATTER 0x08 /* moves a little each time */
 #define SND_EMITTER_RANDOM_PERIOD 0x20
+
+/* the part of a character's model that says where it is */
+typedef struct SndEmitterParent {
+    u8 pad0[8];
+    f32 pos[3];
+} SndEmitterParent;
+
+/* SndEmitter.shape: where along itself the sound is heard */
+#define SND_SHAPE_POINT 0
+#define SND_SHAPE_TRACK 1
+#define SND_SHAPE_CYLINDER 2
 
 /* a sound placed in the map; the manager has 64 */
 typedef struct {
@@ -37,9 +49,11 @@ typedef struct {
     s16 handle; /* < 0: not playing */
     s16 state;  /* 0 not started, 1 started, 2 running */
     u16 time;   /* frames since it started */
-    u16 shape;
+    s16 shape; /* SND_SHAPE_* */
     s16 flags;
-    u8 padE[0x16];
+    struct SndEmitterParent *parent; /* moves with it; 0: does not move */
+    f32 origin[3];
+    u8 pad20[4];
     s32 volume;
     u8 pad28[4];
     s32 period; /* frames */
@@ -47,7 +61,8 @@ typedef struct {
     s16 height;
     s16 scatter;       /* how far it moves */
     s16 periodScatter; /* how much the period varies */
-    u8 pad38[0x18];
+    f32 from[3]; /* the ends of a track, or a cylinder's axis and radius */
+    f32 to[3];
     f32 position[3]; /* as heard */
     f32 offset[3];   /* the scatter in use */
     s32 delay;       /* added to the period */

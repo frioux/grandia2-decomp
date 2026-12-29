@@ -19,7 +19,7 @@ extern const f32 D_00168210[4][9];
 /* The value of row k between its key frames i - 1 and i. */
 #define L(k) ((D_00168210[k][i] - D_00168210[k][i - 1]) * time + D_00168210[k][i - 1])
 
-void func_00135F80(Point00135F80 *out, f32 time, Frame00135F80 *frame, f32 stretch) {
+void IpAuraEdge(Point00135F80 *out, f32 time, Frame00135F80 *frame, f32 stretch) {
     s32 i;
     if (time < 1.0f) {
         i = 1;

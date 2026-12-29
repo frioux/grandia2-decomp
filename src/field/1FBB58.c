@@ -134,7 +134,7 @@ s32 FieldBattleTransitionTick(void) {
         }
     } else {
         if (gFieldBattleTransitionFrame == 0) {
-            func_0025FB98();
+            gsZoomTransitionStart();
             gFieldDrawSuppressed = 1;
             gFieldBattleTransitionFrame++;
             return 0;

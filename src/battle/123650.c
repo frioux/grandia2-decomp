@@ -9,8 +9,8 @@ typedef struct {
 } Fade16D720;
 
 extern Fade16D720 btlLightFade;
-extern f32 D_00164B5C;
-extern f32 D_00165C80;
+extern f32 btlLightDimScale;
+extern f32 btlFogBrightness;
 extern s32 btlFogPending;
 extern void EnvSkySetBrightness(f32);
 
@@ -25,10 +25,10 @@ void EnvLightFadeUpdate(void) {
             btlLightFade.value = btlLightFade.floor;
             btlLightFade.step = 0.0f;
         }
-        D_00164B5C = btlLightFade.value * 0.6f + 0.4f;
+        btlLightDimScale = btlLightFade.value * 0.6f + 0.4f;
         if (!(btlLightFade.flags & 0x10)) {
             EnvSkySetBrightness(btlLightFade.value * 0.65f + 0.35f);
-            D_00165C80 = btlLightFade.value;
+            btlFogBrightness = btlLightFade.value;
             btlFogPending = 2;
         }
     }

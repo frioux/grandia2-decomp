@@ -54,7 +54,7 @@ typedef struct {
 extern s32 btlStartMode;
 extern u8 *btlWorkBuffer;
 extern Party *btlHandoff;
-extern s32 D_001656E0;
+extern s32 btlEnemyAltSet;
 extern s32 ArchiveRead(s32, s32, void *);
 extern u8 *PackEntry(void *, s32);
 extern void *PackEntryCopy(void *, s32);
@@ -83,8 +83,8 @@ void EnemyModelLoad(Fighter *fighter) {
     }
     fighter->unk50 = PackEntryCopy(btlWorkBuffer, 2);
     fighter->unk54 = PackEntryCopy(btlWorkBuffer, 5);
-    fighter->table = *(Table *)PackEntry(btlWorkBuffer, !D_001656E0 ? 6 : 8);
-    anims = (Anim *)PackEntry(btlWorkBuffer, !D_001656E0 ? 7 : 9);
+    fighter->table = *(Table *)PackEntry(btlWorkBuffer, !btlEnemyAltSet ? 6 : 8);
+    anims = (Anim *)PackEntry(btlWorkBuffer, !btlEnemyAltSet ? 7 : 9);
     fighter->anims[0] = anims[0];
     fighter->anims[1] = anims[1];
     fighter->anims[2] = anims[2];

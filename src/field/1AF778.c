@@ -25,7 +25,7 @@ typedef struct {
     u8 pad4C[4];
 } Item;
 
-extern Windows D_00240300;
+extern Windows gMenuEquipWindowPlaces;
 extern s32 gMenuState[];
 extern s32 *gMenuEntryLists;
 extern s32 gMenuMemberCount;
@@ -39,7 +39,7 @@ extern Screen *gMovingWindows;
 extern u16 gMenuPage;
 extern s32 gMenuItemListTop;
 extern s32 gMenuEntryListCounts[];
-extern NJS_TEXANIM D_00237BE8[];
+extern NJS_TEXANIM gMenuEquipTextAnim[];
 extern NJS_TEXANIM gMenuMemberLabelAnim[];
 extern NJS_TEXANIM gMenuDigitAnim[];
 extern NJS_TEXANIM gMenuMemberMarkAnim[];
@@ -60,7 +60,7 @@ extern void MenuDrawNumber(s32 value, NJS_SPRITE *sprite, f32 pri, s32 arg2, u8 
 
 void MenuEquipDrawPage(void) {
     NJS_SPRITE sprite;
-    Windows windows = D_00240300;
+    Windows windows = gMenuEquipWindowPlaces;
     s32 who;
     s32 slot;
     s32 entry;
@@ -81,7 +81,7 @@ void MenuEquipDrawPage(void) {
     state = gMenuMemberStates[who];
     m += id;
     sprite.tlist = &gMenuTexList;
-    sprite.tanim = D_00237BE8;
+    sprite.tanim = gMenuEquipTextAnim;
     sprite.ang = 0;
     sprite.sx = 1.0f;
     sprite.sy = 1.0f;
@@ -94,7 +94,7 @@ void MenuEquipDrawPage(void) {
             sprite.p.y = (windows.window[0].y - 48.0f) - 4.0f;
             sprite.p.x = windows.window[0].x + 48.0f;
             sprite.tlist = &gMenuTextTexList;
-            sprite.tanim = D_00237BE8;
+            sprite.tanim = gMenuEquipTextAnim;
             DrawSprite2D(&sprite, 1, -16.0f, 0x22);
             sprite.p.x = windows.window[0].x + 24.0f;
             sprite.p.y = windows.window[0].y;
@@ -151,19 +151,19 @@ void MenuEquipDrawPage(void) {
             }
             sprite.p.x = screen->list.window.x + 48.0f;
             sprite.tlist = &gMenuTextTexList;
-            sprite.tanim = D_00237BE8;
+            sprite.tanim = gMenuEquipTextAnim;
             sprite.p.y = screen->list.window.y + 1.0f;
             DrawSprite2D(&sprite, 3, -16.0f, 0x22);
             MenuDrawHighlightBar((screen->list.window.x + (page * 84.0f)) + 48.0f, screen->list.window.y + 1.0f, 0x48, 0x18);
             if (!(gMenuRedrawFlags & 0x30)) {
-                D_00237BE8[5].texid = 8;
+                gMenuEquipTextAnim[5].texid = 8;
                 for (i = 0; i < 6; i++) {
                     sprite.p.x = screen->list.window.x;
                     sprite.p.y = ((screen->list.window.y + 24.0f) + (i * 48)) + 16.0f;
                     DrawSprite2D(&sprite, 5, -16.0f, 0x22);
-                    D_00237BE8[5].texid++;
+                    gMenuEquipTextAnim[5].texid++;
                 }
-                D_00237BE8[6].texid = 14;
+                gMenuEquipTextAnim[6].texid = 14;
                 for (i = 0; i < 6; i++) {
                     switch (i) {
                         case 0:
@@ -185,8 +185,8 @@ void MenuEquipDrawPage(void) {
                             value = m->element[5];
                             break;
                     }
-                    MenuDrawEquipRow(screen->list.window.x, ((screen->list.window.y + 48.0f) + (i * 48)) + 16.0f, value, D_00237BE8[6].texid);
-                    D_00237BE8[6].texid++;
+                    MenuDrawEquipRow(screen->list.window.x, ((screen->list.window.y + 48.0f) + (i * 48)) + 16.0f, value, gMenuEquipTextAnim[6].texid);
+                    gMenuEquipTextAnim[6].texid++;
                 }
             } else
                 if (gMenuRedrawFlags & 0x20) {
@@ -199,9 +199,9 @@ void MenuEquipDrawPage(void) {
             MenuDrawHighlightBar(screen->list.window.x, ((screen->list.window.y + 48.0f) + (slot * 48.0f)) + 16.0f, screen->list.window.width, 0x18);
         } else {
             sprite.p.x = screen->items.window.x;
-            D_00237BE8[5].texid = slot + 8;
+            gMenuEquipTextAnim[5].texid = slot + 8;
             sprite.tlist = &gMenuTextTexList;
-            sprite.tanim = D_00237BE8;
+            sprite.tanim = gMenuEquipTextAnim;
             sprite.p.y = screen->items.window.y;
             DrawSprite2D(&sprite, 5, -16.0f, 0x22);
             sprite.p.x = (screen->items.window.x + 168.0f) + 12.0f;

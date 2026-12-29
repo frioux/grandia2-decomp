@@ -13,12 +13,12 @@ typedef struct {
 } SkyVertex;
 
 extern SkyVertex *gFieldWorkBuffer;
-extern s32 D_0023B290;
-extern f32 D_0023B298;
-extern f32 D_0023B29C;
-extern f32 D_0023B2A0;
-extern s8 D_0023B2B4;
-extern s32 D_0024978C;
+extern s32 gFldSkyOn;
+extern f32 gFldSkyWidth;
+extern f32 gFldSkyHeight;
+extern f32 gFldSkyOffsetV;
+extern s8 gFldSkyRepeat;
+extern s32 gFldSkyTexNum;
 extern s32 FogIsOn(void);
 extern void MtxSinCos(s32, f32 *, f32 *);
 
@@ -45,12 +45,12 @@ void FldSkyDraw(void) {
     s32 angle;
     s32 i;
 
-    if (D_0023B290 == 0) {
+    if (gFldSkyOn == 0) {
         return;
     }
     color = -1;
-    wide = D_0023B298;
-    high = D_0023B29C;
+    wide = gFldSkyWidth;
+    high = gFldSkyHeight;
     aspect = wide / high;
     cx = wide * 0.5f;
     cy = high * 0.5f;
@@ -59,10 +59,10 @@ void FldSkyDraw(void) {
     v = ANG_DEG(camField.pitch);
     fov = ANG_DEG(camField.fov);
     scale = camField.zoom;
-    tiles = D_0023B2B4;
+    tiles = gFldSkyRepeat;
     step = 360.0f / tiles;
     dt = fov / step;
-    base = D_0023B2A0;
+    base = gFldSkyOffsetV;
     u = (*(f32(**)(f32, f32 *)) modff_2Slot)(yaw / step, &whole) + 0.5f;
     v = v / (360.0f / (tiles * aspect));
     v += base + 0.5f;
@@ -156,9 +156,9 @@ void FldSkyDraw(void) {
     if (FogIsOn() != 0) {
         njFogDisable();
     }
-    (*(void (**)(SkyVertex *, s32, s32, s32)) njDrawTextureNumSlot)(verts, 8, D_0024978C, 0);
-    (*(void (**)(SkyVertex *, s32, s32, s32)) njDrawTextureNumSlot)(second, 8, D_0024978C, 0);
-    (*(void (**)(SkyVertex *, s32, s32, s32)) njDrawTextureNumSlot)(third, 8, D_0024978C, 0);
+    (*(void (**)(SkyVertex *, s32, s32, s32)) njDrawTextureNumSlot)(verts, 8, gFldSkyTexNum, 0);
+    (*(void (**)(SkyVertex *, s32, s32, s32)) njDrawTextureNumSlot)(second, 8, gFldSkyTexNum, 0);
+    (*(void (**)(SkyVertex *, s32, s32, s32)) njDrawTextureNumSlot)(third, 8, gFldSkyTexNum, 0);
     if (FogIsOn() != 0) {
         njFogEnable();
     }

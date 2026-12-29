@@ -5,7 +5,7 @@ extern void FadeGet(f32 *a, f32 *b);
 extern void FldMoveCmdGlobalUpdate(void);
 extern void ScreenFadeDrawAll(void);
 extern s32 ShopOpenStep(void);
-extern void func_001A3E50(s32 flag);
+extern void MenuScreenFade(s32 flag);
 extern void ShopClose(void);
 extern void MenuApplyPartyChanges(s32 arg);
 extern void ShopInput(void);
@@ -40,7 +40,7 @@ s32 ShopUpdate(void) {
     FadeGet(&a, &b);
     if (gFieldShopOpen == 1) {
         if (b == 1.0f && ShopOpenStep() == 1) {
-            func_001A3E50(0);
+            MenuScreenFade(0);
             gFieldShopOpen = 2;
         }
         return 0;

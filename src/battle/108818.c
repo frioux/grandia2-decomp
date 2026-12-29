@@ -13,8 +13,8 @@ extern s32 btlFogTable[];
 extern Color00108818 btlFogRgb;
 extern f32 btlFogNear;
 extern f32 btlFogFar;
-extern f32 D_00165C80;
-extern f32 D_00165720;
+extern f32 btlFogBrightness;
+extern f32 btlCameraShotDistance;
 extern f32 BtlCamFovScale(void);
 
 void BtlFogApply(void) {
@@ -25,7 +25,7 @@ void BtlFogApply(void) {
 
     if (btlFogPending != 0) {
         if (btlFogPending == 2) {
-            scale = D_00165C80;
+            scale = btlFogBrightness;
             color.a = 0xFF;
             color.b = btlFogRgb.b * scale;
             color.g = btlFogRgb.g * scale;
@@ -37,7 +37,7 @@ void BtlFogApply(void) {
                 buffer = btlFogTable;
                 x = btlFogNear * BtlCamFovScale();
                 scale = BtlCamFovScale();
-                func_002590D8(buffer, x, btlFogFar - D_00165720 + D_00165720 * scale);
+                njGenerateFogTable3(buffer, x, btlFogFar - btlCameraShotDistance + btlCameraShotDistance * scale);
             }
         }
         njSetFogTable(btlFogTable);

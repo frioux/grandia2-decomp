@@ -8,7 +8,7 @@ extern s32 func_01600068(s32, s32);
 extern s32 func_016004A8(s32);
 extern s32 func_01600550(s32, s32);
 extern s32 func_01600A18(s32, s32);
-extern s32 func_01601750();
+extern s32 FxMod160Draw();
 extern s32 BtlMod160CameraShot();
 
 void FxMod160Update(s32 a0) {
@@ -37,7 +37,7 @@ void FxMod160Update(s32 a0) {
         if (((M(s32, a0, 0x8) == 3) && (M(s32, a0, 0xc) >= 31))) {
             M(s32, v4, 0x154) = 0;
             M(s32, v4, 0x150)++;
-            M(s32, a0, 0x24) = func_01601750;
+            M(s32, a0, 0x24) = FxMod160Draw;
             SePlayHeld(0x636, 0);
             M(s32, a0, 0xc) = 0;
             M(s32, a0, 0x8)++;

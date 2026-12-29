@@ -8,7 +8,7 @@ typedef struct {
 
 extern Slot fxHitSlots[];
 extern void FxHitRingSlotDraw(Slot *slot);
-extern void func_0011FFB8(Slot *slot);
+extern void FxHitSparksSlotDraw(Slot *slot);
 extern void FxHitFlashSlotDraw(Slot *slot);
 
 void FxHitDraw(void) {
@@ -27,7 +27,7 @@ void FxHitDraw(void) {
             case 6:
             case 7:
             case 8:
-                func_0011FFB8(slot);
+                FxHitSparksSlotDraw(slot);
                 break;
             case 3:
                 FxHitFlashSlotDraw(slot);

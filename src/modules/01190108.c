@@ -106,13 +106,13 @@ void func_01190108(s32 a0) {
                 M(f32, a0, 0x80) = *(f32 *)v10;
                 M(f32, a0, 0x88) = M(f32, v10, 0x8);
             }
-            if (KeyListFind(a0, 3, 0)) {
+            if (BtlMotionEventFind(a0, 3, 0)) {
                 *(Block12 *)((u8 *)v20) = *(Block12 *)(UnitPartPosition(*(s32 *)a0, 1));
                 v20[1] = (v20[1] - 2e+01f);
                 FxHitSpawn(1, *(s32 *)a0, ((u8 *)v20), 0);
                 UnitHitReaction(vC, ((M(s32, a0, 0xa8)) + 0x8000), 0.0f, 2);
             }
-            if (KeyListFind(a0, 1, 0)) {
+            if (BtlMotionEventFind(a0, 1, 0)) {
                 BtlHitResolve(a0, vC, ((M(s32, a0, 0xa8)) + 0x8000));
             }
             break;
