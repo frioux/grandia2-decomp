@@ -10,13 +10,58 @@ assembly splits its library's file in two.
 
 | Address | File | What it is |
 | --- | --- | --- |
-| 0027C218 | `_sceDmaBzero`, still at the end of `27C1B8.c` | libdma |
-| 0027C250 | `libdma.c` | DMA channels: reset, environment, transfers, waits |
+| 0027C218 | `libdma.c` | DMA channels: reset, environment, transfers, waits |
 | 0027CD38 | `libpad_init.c` | controller library start and end, actuator data |
 | 0027D2B0 | `libpad.c` | controller state, modes, actuators, pressure buttons (`scePadPortOpen`, in assembly, sits before it) |
 | 0027E0E0 | `s_*.c`, `sf_*.c`, `w_*.c`, `wf_*.c`, `e_*.c`, `ef_*.c`, `k_*.c`, `kf_*.c` | libm, newlib's copy of fdlibm; the word-access macros are in `include/fdlibm.h` |
+| 00285600 | `libgraph.c` | GS reset, vertical blank, `syscall` handlers, path 3 and draw waits |
+| 002862D8 | `libgraph_env.c` | image load and store, display and draw environments, double buffers |
+| 00287138 | `libmpeg_demux.c` | the PSS demultiplexer: stream types, pack, system and PES headers |
+| 00287F10 | `libmpeg.c` | the calls a program makes: create, callbacks, get picture, the work area's heap |
+| 00288600 | `libmpeg_decode.c` | decoding the next picture, field pictures, IPU restart, errors |
+| 00288E18 | `libmpeg_sequence.c` | sequence header and extensions, default DMA callbacks |
+| 002896D0 | `libmpeg_mc.c`, `libmpeg_mcput.c` | motion compensation; `_formPrediction` and `_sceMpegPutBlock`, in assembly, follow them |
+| 0028B438 | `libmpeg_slice.c` | slices, macroblocks, motion vectors |
+| 0028C6A8 | `libmpeg_ipu.c` | IPU commands and bit stream, slice header |
+| 0028CE78 | `libmpeg_header.c` | picture, group and extension headers |
+| 0028D7A0 | `libmpeg_picture.c` | picture data, reference buffers, time stamps, colour conversion |
+| 0028E8F8 | `libmpeg_bs.c` | the demultiplexer's bit reader |
+| 0028EB08 | `libipu.c` | stopping and restarting the IPU and its DMA channels |
+| 0028F158 | `libvu0.c`, `libvu0_2.c` | VU0 vector and matrix routines, split by one still in assembly |
 
 The libm wrappers (`w_`, `wf_`) check the arguments, call the `__ieee754_`
 function (`e_`, `ef_`) and report errors through `matherr`; `sin`, `cos` and
 `tan` reduce the angle (`e_rem_pio2.c`, `k_rem_pio2.c`) and call the kernels
 (`k_`, `kf_`).
+
+## The game's engine
+
+0x250000 up to the libraries. Files named for a module are grouped; the rest
+are still named by their address.
+
+| Address | File | What it is |
+| --- | --- | --- |
+| 002500B8 | `crt_exit.c` | the exit stub between the start-up's assembly pieces |
+| 002500C8 | `sys_main.c` | start-up and the main loop |
+| 00250750 | `boot_card_check.c` | the memory card check at boot |
+| 00250C98 | `sys_system.c` | system set-up, soft reset |
+| 00251060 | `pad.c` | the game's controller layer, the VMS screen |
+| 00251608 | `sys_warning.c` | the "no memory card" and "disc is out" screen |
+| 00251AA0 | `boot_text.c` | text drawn before the game's fonts are up |
+| 00251E58 | `sys_file.c` | file calls that retry on a disc error |
+| 00251F68 | `afs.c` | archives (`include/afs.h`) |
+| 002526D0 | `mc_file.c`, `mc_save.c`, `mc_status.c` | memory card files, saves, watching the ports (`include/mc.h`) |
+| 00254CB8 | `gdfs.c` | the Dreamcast-style file system (`include/gdfs_work.h`) |
+| 00255878 | `movie_color.c` | movie colour adjustment |
+| 00256350 | `mov_api.c` | the movie player's method table (`include/movie_api.h`) |
+| 00256BB8 | `nj_*.c` | the Ninja library: cameras, chunk models and their lights, maths, drawing, start-up, loading, motions, matrices, textures, state, lights |
+| 0025E348 | `pd_peripheral.c` | the controllers (`include/pd_pad.h`) |
+
+Calls go down this list: `sys_main.c` runs the boot checks, then the main loop,
+which serves the file system (`gdfs.c`), reads the controllers
+(`pd_peripheral.c`) and draws through the Ninja calls. The `nj_*.c` calls set
+state and queue geometry for the renderer (the `th*` files that follow them).
+
+Files left alone beside the Ninja modules need a marker of their own
+(`#pragma cc` for `259678.c`, `25A9C0.c`, `25C5D0.c`; `#pragma oldas` for
+`25D840.c`; `/* G: 8 */` for `25B2F8.c`).
