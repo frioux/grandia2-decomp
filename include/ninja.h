@@ -67,10 +67,6 @@ typedef union {
     } tex;
 } NJS_COLOR;
 
-typedef struct {
-    f32 a, r, g, b;
-} NJS_ARGB;
-
 /* the screen njSetScreen takes */
 typedef struct {
     f32 dist;
