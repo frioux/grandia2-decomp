@@ -356,3 +356,40 @@ The word-at-a-time string routines (`strlen`, `strcpy`, `memchr`, `memcpy`,
 4-aligned addresses, keep an extra copy of the incoming argument and fill delay
 slots that ours leaves empty. newlib's own source with every pragma we have
 stays at 700 to 2700.
+||||||| base
+
+### By reading the disc's code, FIELD from 0x204A00 up
+
+What closed most of these was to throw the parked draft away. A draft shaped by
+m2c or the permuter carries temporaries and orders the source never had. Write
+the plain source from the disassembly instead (globals read each time, stores
+in their natural order, real structs), then let `variants.py` try the two or
+three orders you doubt.
+
+| Difference | What closed it |
+| --- | --- |
+| two loads or stores exchanged, everything else right | the types of the fields: `s32`, `f32`, pointers and `u16` may pass each other, two of one type may not. The levers `word_type` and `const_data` try it |
+| stores in reverse, or scattered, in one block | write them in field order; the value whose last use comes last in the source comes out first |
+| other nops around `div.s` or `sqrt.s`, or a branch slot that is empty | `#pragma cc 991111-01` (0x2148C0, 0x216848, 0x2170A0, 0x224FC0, 0x225E80) |
+| the temporary after a call is `v1`, ours is `v0` | the callee returns a value that is ignored: declare it `s32` (0x20C108, 0x20EA40, 0x225C00, 0x229518, 0x22C0E8). It also stops two tails from merging |
+| a 1.0 or a sum kept in a second register across several loops | the same expression with a constant operand in each loop (`t0 + 1.0f`, `t0` being 0): partial redundancy elimination joins them, and only later are they folded (the backdrops, 0x21FDE8-0x220EA0) |
+| all of a function's address arguments computed at the top | plain calls: the compiler hoists them itself (0x204EA8). The order of the spill slots depends on the number of instructions, so close the length first |
+| a value computed in both arms of an `if` | write it once after the `if` (0x219428) |
+| float registers permuted through a long function | one variable used for several things in turn. Enumerate which are shared: 8 candidates are 256 files, a second's work (0x228A68, 0x22CC78, 0x2290D8) |
+| an exit test in the middle of a loop, with the top part copied below | `for (j = 0; j < n;) { ...; j++; if (j >= n) break; ...; }` (0x21F990, 0x22A298) |
+| a block that leaves the function sits after the loop, or before the last arm | `do { if (...) { ...; break; } ... } while (0);`, or a `goto` out of one (0x216848, 0x217190, 0x21A5E8) |
+| tails joined where ours has one copy or another number of them | write the tail out in each arm; the compiler joins what it can (0x227B20, 0x228A68, 0x230180) |
+| `and` with -0x41 in a register for two objects, ours has `andi` | the mask in an `s32` variable (0x22C0E8) |
+| `addu` of an index and a base the other way round | compute both values into locals first and then store them through `pair = &array[i]` (0x2230B0); or add to the base as an integer (0x223D48) |
+| three indices tested, in one block of loads | read all of them into locals before the first test (0x2230B0) |
+| a word read twice, or a load that stays between two stores | the global is read through a union, or is the only member of a struct: a member conflicts with stores through struct pointers, a lone scalar does not (0x222538, 0x22D960) |
+| absolute value of an integer with `movz` | `n = -*p; if (*p >= 0) n = *p;` (0x21B090) |
+| 0xFFFFFF00 built with `lui`/`ori` | the function returns `u32` (0x206218) |
+| `lhu` of a field that is elsewhere read as a word | store the `s32` field in the `u16` (0x204EA8): the load is in the word's alias set |
+| vertices written through a pointer that moves | `*p++ = x;`, with the colour as `*(s32 *)p = color; p++;` (0x2212E0, 0x221550) |
+| `mov.s` copies of a value just loaded, and the same difference computed again later | no locals at all: `line->from.x` written out at each use. Redundancy elimination keeps the loads, but not what was computed from them (0x224570) |
+
+Left open, with what is known: `func_0021C850` differs in one priority,
+`func_00209740` in where one compare is scheduled, `func_00205468` in when the
+pointer of a slot is loaded, `func_00213360` only in which addresses get the
+saved registers. Their parked files say more.
