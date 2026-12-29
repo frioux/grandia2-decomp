@@ -78,7 +78,6 @@ extern NJS_TEXANIM gMsgUiPartsAnim;
 extern MenuPointer gMenuTutorialArrows[8];
 extern NJS_TEXANIM gMenuPointerAnim[];
 extern u16 gMenuPage;
-extern s32 gMenuFrame;
 extern volatile s32 gMenuFrame;
 extern NJS_TEXLIST gMsgTexList;
 extern NJS_TEXLIST gMenuTextTexList;
@@ -382,6 +381,7 @@ void MenuDrawIcon(s32 n, f32 x, f32 y) {
     }
 }
 
+/* points a polygon at its four corners, colours and texture places */
 static inline void InitPoly(NJS_POINT2COL *poly, NJS_POINT2 *p, void *col, void *tex) {
     poly->p = p;
     poly->col = col;
