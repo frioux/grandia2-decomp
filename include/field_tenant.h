@@ -40,8 +40,8 @@ typedef struct ChrTenantTrack {
 typedef struct TenantPart {
     u16 motion;
     u8 unk2;
-    u8 type;            /* 0: none */
-    u8 curType;
+    u8 type;            /* 0: none; for a monster, how many came */
+    u8 curType;         /* and how many are left */
     u8 unk5;
     u8 pad6[2];
     FieldActorModel *model;
@@ -50,7 +50,7 @@ typedef struct TenantPart {
 
 /* The rest of a tenant with TENANT_HAS_PARTS. */
 typedef struct TenantRecord {
-    u16 unk0;
+    s16 formation;      /* the battle's, when one starts */
     s16 range;          /* how far it sees */
     s16 fov;            /* and how wide, in degrees */
     u8 unk6;
@@ -119,7 +119,7 @@ typedef struct TenantDef {
     u16 flagId;
     s16 flags;
     f32 turn;           /* degrees */
-    u16 unk10;
+    u16 formation;
     u16 fov;
     u16 range;
     u8 unk16;
