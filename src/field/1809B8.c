@@ -49,20 +49,24 @@ void MsgFrameUpdate(void);
 void MsgFrameDraw(void);
 
 typedef struct {
-    u8 flags;
+    u8 type; /* 0x3F: the sound type, 0x80: loaded */
     s8 attr;
     s8 bank;
     s8 sample;
     u32 key;
 } DebugSound;
 
+/* the main executable's pointer to its sound table and its ADX error count */
+#define gDebugSdTable (**(DebugSound ***)0x104000)
+#define gDebugAdxErrorCount (**(s32 **)0x104004)
+
 typedef struct {
     u8 state;
     s8 type;
-    s8 unk2;
-    s8 unk3;
-    s32 unk4;
-    s32 position;
+    s8 count;
+    s8 error;
+    s32 nv;
+    s32 dv;
 } DebugSoundState;
 
 typedef struct {
@@ -107,9 +111,10 @@ f32 SndGetDepthScale(void);
 #define DebugSprintf (*(void (**)(char *, const char *, ...))sprintfSlot)
 
 static __inline__ s8 DebugSoundBank(void) {
-    return gDebugSoundStatus.unk2;
+    return gDebugSoundStatus.count;
 }
 
+/* the SOUND page: distance and depth scales, and playing sounds from the table by number */
 void DebugSoundPage(void) {
     DebugSoundRequest request;
     DebugSoundLoad load;
@@ -118,7 +123,7 @@ void DebugSoundPage(void) {
     s32 i;
 
     showStep = 0;
-    sound = &(**(DebugSound ***)0x104000)[gDebugSoundNumber];
+    sound = &gDebugSdTable[gDebugSoundNumber];
     if (gFieldPad->held & PAD_Y) {
         if (gFieldPad->down & PAD_TRIGGER_R) {
             if (gFieldPad->pressed & PAD_UP) {
@@ -244,15 +249,12 @@ void DebugSoundPage(void) {
             if (gFieldPad->pressed & PAD_B) {
                 switch (gDebugSoundCommand) {
                 case 0:
-                    if ((sound->flags & 0x3F) == 9) {
+                    if ((sound->type & 0x3F) == 9) {
                         DebugLoadFile(STR_0023D360);
                     }
                     load.sound = gDebugSoundNumber;
                     load.handle = gDebugSoundHandles[gDebugSoundHandleIndex];
-                    gDebugSoundResults.load = 
-
-((s32 (*)(DebugSoundLoad *))*(s32 *)sdPrepare_3Slot)(&load)
-;
+                    gDebugSoundResults.load = ((s32 (*)(DebugSoundLoad *))*(s32 *)sdPrepare_3Slot)(&load);
                     break;
                 case 1:
                     request.sound = gDebugSoundNumber;
@@ -260,15 +262,10 @@ void DebugSoundPage(void) {
                     request.unk8 = 0;
                     request.unkC = 0;
                     request.unk10 = 0;
-                    gDebugSoundResults.play = 
-
-((s32 (*)(DebugSoundRequest *))*(s32 *)sdPlaySlot)(&request)
-;
+                    gDebugSoundResults.play = ((s32 (*)(DebugSoundRequest *))*(s32 *)sdPlaySlot)(&request);
                     break;
                 case 2:
-                    gDebugSoundResults.stop = 
-(*(s32 (**)(s32))sdStopSlot)
-(gDebugSoundHandles[gDebugSoundHandleIndex]);
+                    gDebugSoundResults.stop = (*(s32 (**)(s32))sdStopSlot)(gDebugSoundHandles[gDebugSoundHandleIndex]);
                     break;
                 }
             }
@@ -282,7 +279,7 @@ void DebugSoundPage(void) {
     DebugPuts((gDebugSoundCursorLine + 5) | 0x10000, STR_0023D388);
     DebugPrintf(0x20005, STR_0023D390, SndGetDistanceScale());
     DebugPrintf(0x20006, STR_0023D3A8, SndGetDepthScale());
-    DebugPrintf(0x1C0006, STR_0023D3C0, **(s32 **)0x104004);
+    DebugPrintf(0x1C0006, STR_0023D3C0, gDebugAdxErrorCount);
     if (showStep) {
         s32 digits = 0;
         s32 value = gDebugSoundNumberStep;
@@ -297,9 +294,9 @@ void DebugSoundPage(void) {
     }
     DebugPrintf(0x20007, STR_0023D3E0, gDebugSoundHandleIndex);
     DebugPrintf(0x20008, STR_0023D3F0, gDebugSoundHandles[gDebugSoundHandleIndex]);
-    DebugSprintf(gDebugSoundText, STR_0023D400, gDebugSoundNumber, gDebugSoundNumber, gDebugSoundFlagNames[sound->flags >> 7]);
+    DebugSprintf(gDebugSoundText, STR_0023D400, gDebugSoundNumber, gDebugSoundNumber, gDebugSoundFlagNames[sound->type >> 7]);
     DebugPuts(0x20009, gDebugSoundText);
-    DebugSprintf(gDebugSoundText, STR_0023D418, gDebugSoundTypeNames[sound->flags & 0x3F], sound->attr, sound->bank, sound->sample, sound->key);
+    DebugSprintf(gDebugSoundText, STR_0023D418, gDebugSoundTypeNames[sound->type & 0x3F], sound->attr, sound->bank, sound->sample, sound->key);
     DebugPuts(0x4000A, gDebugSoundText);
     DebugPrintf(0x2000B, gDebugSoundCommandNames[gDebugSoundCommand]);
     DebugPrintf(0x2000C, STR_0023D440);
@@ -310,9 +307,9 @@ void DebugSoundPage(void) {
         DebugSprintf(gDebugSoundText, STR_0023D458, gDebugSoundHandles[i], gDebugSoundHandles[i], ret);
         DebugPuts((i * 3 + 0xF) | 0x20000, gDebugSoundText);
         DebugSprintf(gDebugSoundText, STR_0023D470, gDebugSoundStatus.state, gDebugSoundTypeNames[gDebugSoundStatus.type], DebugSoundBank(),
-                     gDebugSoundStatus.unk3);
+                     gDebugSoundStatus.error);
         DebugPuts((i * 3 + 0x10) | 0x40000, gDebugSoundText);
-        DebugSprintf(gDebugSoundText, STR_0023D490, gDebugSoundStatus.unk4, gDebugSoundStatus.position);
+        DebugSprintf(gDebugSoundText, STR_0023D490, gDebugSoundStatus.nv, gDebugSoundStatus.dv);
         DebugPuts((i * 3 + 0x11) | 0x40000, gDebugSoundText);
     }
     if (gDebugSoundResults.play != 0) {
