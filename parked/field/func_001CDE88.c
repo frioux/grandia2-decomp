@@ -53,8 +53,8 @@ extern void ObjMotionHoldEndPartyModel(Model *model);
 extern s32 PartyGetCount(void);
 extern void func_001CDD18(Model *model, s32 from, s32 to, Vec *out, f32 fromArg, f32 toArg);
 extern void *ChrTrailGet(void *trail, s32 back);
-extern void func_001F78D0(Member *m, void *to, s32 flags, f32 time);
-extern void func_001F7988(Member *m, void *to, s32 flags, f32 time);
+extern void FldObjMoveToDirect(Member *m, void *to, s32 flags, f32 time);
+extern void FldObjMoveVelocityDirect(Member *m, void *to, s32 flags, f32 time);
 extern void FldMoveCmdGlobalAdd31(Vec *position, f32 time);
 extern void FldInputLockSet(s32 arg0, s32 arg1);
 extern s32 CamGet(void);
@@ -135,7 +135,7 @@ void PartyMemberUpdateModel(Member *m, s32 order) {
             at.y = p->y;
             at.z = p->z + (angle * c);
             ObjSetMotionNumberPartyModel(m->model, 2);
-            func_001F78D0(m, &at, 0, 10.0f);
+            FldObjMoveToDirect(m, &at, 0, 10.0f);
         }
             if (m->moving == 0) {
             m->timer = 0;
@@ -290,13 +290,13 @@ void PartyMemberUpdateModel(Member *m, s32 order) {
                 at.y = zero;
                 at.x = (-s) * 10.0f;
                 at.z = (-c) * 10.0f;
-                func_001F7988(m, &at, 0, 20.0f);
+                FldObjMoveVelocityDirect(m, &at, 0, 20.0f);
             } else {
                 void *to;
                 m->flags |= 0x484;
                 to = ChrTrailGet(D_00239884, order * 5);
                 ObjSetMotionPartyModel(m->model, 2, zero);
-                func_001F78D0(m, to, 0, 10.0f);
+                FldObjMoveToDirect(m, to, 0, 10.0f);
             }
             m->unk28 = 0;
             m->timer++;

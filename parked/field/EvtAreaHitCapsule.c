@@ -26,7 +26,7 @@ typedef struct Area {
 } Area;
 f32 InvSqrt(f32);
 
-s32 func_001E16B8(f32 *pos, f32 r, Area *a) {
+s32 EvtAreaHitCapsule(f32 *pos, f32 r, Area *a) {
     Vec4 p;
     f32 dx;
     f32 dy;

@@ -63,7 +63,7 @@ s32 MenuWindowsSetup(void);
 void MenuWindowSlide(s32 a, s32 b, s32 c);
 s32 MenuWheelUpdate(void);
 void MenuApplyPartyChanges(s32 a);
-void func_001F7510(void);
+void FldMoveCmdGlobalUpdate(void);
 void func_00204B60(s32 a);
 void func_00221FF0(void);
 s32 FogIsOn(void);
@@ -79,7 +79,7 @@ void MenuUpdate(void) {
     (*((void (**)(s32)) njTextureFilterModeSlot))(0);
     njColorBlendingMode(0, 8);
     njColorBlendingMode(1, 6);
-    func_001F7510();
+    FldMoveCmdGlobalUpdate();
     func_00221FF0();
     FadeGet(&time, &fade);
     if (FogIsOn() != 0) {

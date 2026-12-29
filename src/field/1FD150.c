@@ -70,7 +70,7 @@ extern void PartySetPositionAll(Vec *);
 extern void FldMoveCmdGlobalAdd12(s32, f32);
 extern EntryPoint *MapEntranceFindById(s32);
 extern Actor *PartyMemberGet(s32);
-extern void func_001F7988(Actor *, void *, s32, f32);
+extern void FldObjMoveVelocityDirect(Actor *, void *, s32, f32);
 extern s32 gFieldAreaChanged;
 extern s32 gFieldEntry;
 extern s32 gFieldLoadStep;
@@ -213,16 +213,16 @@ void FieldPlaceAtEntry(void) {
             FldMoveCmdGlobalAdd12(entry->cameraArg, 0.0f);
         }
         if (entry->cameraFrames > 0) {
-            func_001F7988(actor, entry->cameraData, 0, entry->cameraFrames);
+            FldObjMoveVelocityDirect(actor, entry->cameraData, 0, entry->cameraFrames);
         }
     } else {
         FldMoveCmdGlobalAdd12(0x1E, 0.0f);
         switch (entry->camera) {
         case -1:
-            func_001F7988(actor, entry->cameraData, 0, 20.0f);
+            FldObjMoveVelocityDirect(actor, entry->cameraData, 0, 20.0f);
             break;
         case -3:
-            func_001F7988(actor, entry->cameraData, 0, 40.0f);
+            FldObjMoveVelocityDirect(actor, entry->cameraData, 0, 40.0f);
             break;
         case -2:
             break;

@@ -1,18 +1,7 @@
 #include "common.h"
+#include "field_entrance.h"
 #include "slots.h"
 
-/* the map's entry points (docs/map-loading.md) */
-typedef struct {
-    u16 id;
-    u8 pad2[0x2A];
-} EntryPoint;
-
-typedef struct {
-    u32 count;
-    EntryPoint *entries;
-} EntryTable;
-
-extern EntryTable *mapEntrances;
 extern u8 *gMcWork;
 extern s32 D_00247388;
 extern void McCallbacksInit(void);

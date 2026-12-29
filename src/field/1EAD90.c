@@ -1,27 +1,6 @@
 #include "common.h"
+#include "field_occ.h"
 #include "slots.h"
-
-typedef struct OccEntry {
-    s16 timer;
-    s16 state;
-    u8 pad4[0x12];
-    u16 flags;
-    u8 pad18[8];
-} OccEntry;
-
-typedef struct OccSwitch {
-    s16 target;
-    s16 mode;
-    s16 id;
-    s16 part;
-    s16 last;
-    u8 padA[2];
-    s16 interval;
-    s16 ramp;
-    s16 sound;
-    s16 cur;
-    s16 wait;
-} OccSwitch;
 
 typedef struct SwPart {
     u8 pad0[4];
@@ -115,7 +94,7 @@ void FldLensFlareGet(s16 *, s16 *, f32 *, f32 *);
 void FldLensFlareSetMask(s16);
 
 void OccSwitchForward(OccEntry *o) {
-    OccSwitch *s = (OccSwitch *)((u8 *)(o) + 0x20);
+    OccSwitch *s = (OccSwitch *)o->params.raw;
     s32 i;
     SwModel *c;
     SwChr *m;
@@ -135,7 +114,7 @@ void OccSwitchForward(OccEntry *o) {
 
     switch (s->mode) {
     case 0:
-        switch (((OccSwitch *)((u8 *)(o) + 0x20))->target) {
+        switch (((OccSwitch *)o->params.raw)->target) {
         case 0:
             if (o->flags & 0x100) {
                 c = FldObjGet(s->id);
@@ -320,7 +299,7 @@ void OccSwitchForward(OccEntry *o) {
         }
         break;
     case 1:
-        switch (((OccSwitch *)((u8 *)(o) + 0x20))->target) {
+        switch (((OccSwitch *)o->params.raw)->target) {
         case 0:
             if (o->flags & 0x100) {
                 SwModel *c = FldObjGet(s->id);

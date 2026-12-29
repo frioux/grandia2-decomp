@@ -1,32 +1,8 @@
 #include "common.h"
+#include "field_occ.h"
 
 typedef f32 Vec4[4] __attribute__((aligned(16)));
 
-typedef struct OccEntry {
-    s16 timer;
-    s16 state;
-    u8 pad4[0x12];
-    u16 flags;
-    u8 pad18[8];
-} OccEntry;
-
-typedef struct OccMove {
-    s16 target;
-    s16 ease;
-    s16 id;
-    s16 part;
-    s16 last;
-    s16 time;
-    f32 to[3];
-    s16 interval;
-    u8 pad1A[2];
-    f32 accel;
-    s16 sound;
-    u8 pad22[2];
-    f32 from[3];
-    f32 delta[3];
-    s16 count;
-} OccMove;
 
 typedef struct MovePos {
     u8 pad0[8];
@@ -79,8 +55,8 @@ typedef union VecU {
     s16 h[6];
 } VecU;
 
-void func_001E82A8(OccEntry *o) {
-    OccMove *s = (OccMove *)((u8 *)(o) + 0x20);
+void OccMoveForward(OccEntry *o) {
+    OccMove *s = (OccMove *)o->params.raw;
     Vec4 v;
     Vec4 eye1;
     Vec4 at1;
@@ -104,7 +80,7 @@ void func_001E82A8(OccEntry *o) {
             o->timer++;
             break;
         }
-        switch (((OccMove *)((u8 *)(o) + 0x20))->target) {
+        switch (((OccMove *)o->params.raw)->target) {
         case 0:
             if (o->flags & 0x100) {
                 model = FldObjGet(s->id);
@@ -220,7 +196,7 @@ void *p = ChrModelFindPart(model, i);
     case 3:
     case 4:
         OccInterpVec(o, v);
-        switch (((OccMove *)((u8 *)(o) + 0x20))->target) {
+        switch (((OccMove *)o->params.raw)->target) {
         case 0:
         {
             void *h = FldObjGet(s->id);

@@ -1,20 +1,18 @@
 #include "common.h"
+#include "field_vec.h"
 
-extern f32 VuVecDot();
-extern f32 InvSqrt(f32);
+/* Turns the vector a quarter turn in the ground plane. */
+void VecRotateQuarterOcc(f32 *v) {
+    f32 x = -v[2];
 
-void VecRotateQuarterOcc(void *arg0) {
-    f32 temp_f0;
-
-    temp_f0 = -*(f32 *)((u8 *)(arg0) + 8);
-    *(f32 *)((u8 *)(arg0) + 8) = (f32) *(f32 *)((u8 *)(arg0) + 0);
-    *(f32 *)((u8 *)(arg0) + 0) = temp_f0;
+    v[2] = v[0];
+    v[0] = x;
 }
 
-void VecNormalizeOcc(void *arg0) {
-    f32 temp_f0;
-    temp_f0 = InvSqrt(VuVecDot(arg0, arg0));
-    *((f32 *) (((u8 *) arg0) + 0)) = (f32) ((*((f32 *) (((u8 *) arg0) + 0))) * temp_f0);
-    *((f32 *) (((u8 *) arg0) + 4)) = (f32) ((*((f32 *) (((u8 *) arg0) + 4))) * temp_f0);
-    *((f32 *) (((u8 *) arg0) + 8)) = (f32) ((*((f32 *) (((u8 *) arg0) + 8))) * temp_f0);
+void VecNormalizeOcc(f32 *v) {
+    f32 scale = InvSqrt(VuVecDot(v, v));
+
+    v[0] *= scale;
+    v[1] *= scale;
+    v[2] *= scale;
 }

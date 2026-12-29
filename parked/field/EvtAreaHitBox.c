@@ -32,7 +32,7 @@ void MtxTranslateVec(Vec4 *);
 void MtxRotateVec(s32 *);
 void MtxTransformFull(Vec4 *, Vec4 *);
 
-s32 func_001E1420(f32 *pos, f32 r, Area *a) {
+s32 EvtAreaHitBox(f32 *pos, f32 r, Area *a) {
     Vec4 n;
     Vec4 c;
     Vec4 at;

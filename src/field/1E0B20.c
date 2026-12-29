@@ -1,24 +1,22 @@
 #include "common.h"
-
-extern s32 evtAreaUse;
-extern s32 *evtAreas;
+#include "field_evtarea.h"
 
 s32 EvtAreaGetUse(void) {
     return evtAreaUse;
 }
 
-void EvtAreaSetUse(s32 value) {
-    evtAreaUse = value;
+void EvtAreaSetUse(s32 use) {
+    evtAreaUse = use;
 }
 
 void EvtAreaClearCount(void) {
-    *evtAreas = 0;
+    evtAreas->count = 0;
 }
 
-void EvtAreaSetCount(s32 arg0) {
-    *evtAreas = arg0;
+void EvtAreaSetCount(s32 count) {
+    evtAreas->count = count;
 }
 
 s32 EvtAreaGetCount(void) {
-    return *evtAreas;
+    return evtAreas->count;
 }

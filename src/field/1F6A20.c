@@ -1,41 +1,25 @@
 #include "common.h"
+#include "field_movecmd.h"
 
-/* the list func_001F7510 runs each frame */
-typedef struct Character {
-    s16 id;
-    s8 group;
-    s8 member;
-    s8 state;
-    u8 pad5[0x1F];
-    struct Character *next;
-} Character;
+extern FldMoveCmd *fldMoveCmdGlobalList;
 
-typedef struct {
-    s16 kind;
-    u8 pad2[0x2A];
-    Character *first;
-    u8 pad30[0x88];
-    Character *other;
-} Owner;
+/* Cancels every global command of a kind and type. */
+s32 FldMoveCmdGlobalCancelKind(s32 kind, s32 type) {
+    FldMoveCmd *cmd;
 
-extern Character *fldMoveCmdGlobalList;
-extern void FldMoveCmdFree(Character *);
-
-s32 FldMoveCmdGlobalCancelKind(s32 group, s32 member) {
-    Character *character;
-    for (character = fldMoveCmdGlobalList; character != ((void *) 0); character = character->next) {
-        if ((character->group == group) && (character->member == member)) {
-            character->state = 2;
+    for (cmd = fldMoveCmdGlobalList; cmd != NULL; cmd = cmd->next) {
+        if (cmd->kind == kind && cmd->type == type) {
+            cmd->state = 2;
         }
     }
     return 1;
 }
 
-/* takes the node with `id` out of the owner's list and frees it */
-s32 FldObjMoveCmdRemoveById(Owner *owner, s16 id) {
-    Character **head = owner->kind == 0x14 ? &owner->first : &owner->other;
-    Character *last = *head;
-    Character *node;
+/* Takes the command with `id` out of the owner's list and frees it. */
+s32 FldObjMoveCmdRemoveById(FldMoveCmdOwner *owner, s16 id) {
+    FldMoveCmd **head = owner->type == 0x14 ? &owner->moveCmds : &owner->otherMoveCmds;
+    FldMoveCmd *last = *head;
+    FldMoveCmd *cmd;
 
     if (last == NULL) {
         return 0;
@@ -47,26 +31,26 @@ s32 FldObjMoveCmdRemoveById(Owner *owner, s16 id) {
     /* `last` never advances: an id further down the list is never reached */
     while (last->next != NULL) {
         if (last->next->id == id) {
-            node = last->next;
-            last->next = node->next;
-            FldMoveCmdFree(node);
+            cmd = last->next;
+            last->next = cmd->next;
+            FldMoveCmdFree(cmd);
             return 1;
         }
     }
     return 0;
 }
 
-/* adds to the end of the list */
-void FldMoveCmdGlobalAppend(Character *node) {
-    Character *last = fldMoveCmdGlobalList;
+/* Adds to the end of the global list. */
+void FldMoveCmdGlobalAppend(FldMoveCmd *cmd) {
+    FldMoveCmd *last = fldMoveCmdGlobalList;
 
     if (last == NULL) {
-        fldMoveCmdGlobalList = node;
+        fldMoveCmdGlobalList = cmd;
         return;
     }
     while (last->next != NULL) {
         last = last->next;
     }
-    last->next = node;
-    node->next = NULL;
+    last->next = cmd;
+    cmd->next = NULL;
 }
