@@ -1,4 +1,3 @@
-/* the map list builder: the toupper result is copied to a0 on the disc and name[4] is loaded there too. */
 #include "common.h"
 #include "slots.h"
 
@@ -18,18 +17,10 @@ typedef struct {
     s32 maps[1];
 } MapList;
 
-static inline s32 HexValue(s32 c) {
-    s32 digit = c - '0';
-
-    if (c > '9') {
-        digit = c - ('A' - 10);
-    }
-    return digit;
-}
-
 extern DirList *D_0023A350;
 extern MapList *gFieldMapList;
 
+/* Lists the maps found in the directory: files with names of four hex digits. */
 void func_001FD000(void) {
     DirList *dir = D_0023A350;
     DirName *entries = dir->entries;
@@ -38,17 +29,20 @@ void func_001FD000(void) {
 
     for (i = 0; i < dir->count; i++) {
         s8 *name = entries[i].name;
+        s32 c = name[0];
 
-        if (name[0] != '.' && toupper(name[0]) < 'G' && name[4] == '.') {
+        if (c != '.' && toupper(c) < 'G' && (c = name[4]) == '.') {
             s32 number = 0;
             s32 j;
 
             for (j = 0; j < 4; j++) {
-                s32 c = toupper(name[j]);
-                s32 digit = c - '0';
+                s32 digit;
 
+                c = toupper(name[j]);
                 if (c > '9') {
                     digit = c - ('A' - 10);
+                } else {
+                    digit = c - '0';
                 }
                 number = (number << 4) + digit;
             }

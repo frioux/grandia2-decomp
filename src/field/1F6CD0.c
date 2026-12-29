@@ -1,5 +1,5 @@
-/* score 600. Two saved registers are exchanged and the shared tails differ. */
 #include "common.h"
+#include "field_movecmd.h"
 #include "slots.h"
 
 typedef struct Model {
@@ -16,17 +16,6 @@ typedef struct Chr {
     Model *model;
 } Chr;
 
-typedef struct Task {
-    u8 unk0[3];
-    s8 kind;
-    s8 state;
-    u8 flags;
-    s16 step;
-    u8 pad8[4];
-    s32 time;
-    s32 who;
-} Task;
-
 extern f32 D_002471B4;
 extern f32 D_002471B8;
 extern f32 D_002471BC;
@@ -42,34 +31,34 @@ void FadeGet(f32 *, f32 *);
 void FldInputLockSet(s32, s32);
 
 /* One frame of a script's effect on the party. */
-void FldMoveCmdUpdateGlobal2(Task *o) {
+void FldMoveCmdUpdateGlobal2(FldMoveCmd *o) {
     f32 v[2];
     s32 i, n;
     Chr *c, *h;
     u8 *p;
 
-    switch (o->kind) {
+    switch (o->type) {
     case 1:
-        if (o->time < 0) {
+        if (o->u.i.a < 0) {
             o->state = 3;
             EvtSystemFlagSet(0x19, 1, 1);
         } else {
             c = PartyMemberGet(0);
             h = PartyGetMemberById(9);
-            func_00227B20(c->model->pos, h->model, o->time);
+            func_00227B20(c->model->pos, h->model, o->u.i.a);
         }
-        o->time--;
+        o->u.i.a--;
         break;
     case 2:
-        if (o->time == -1) {
-            c = PartyMemberGet(o->who);
+        if (o->u.i.a == -1) {
+            c = PartyMemberGet(o->u.i.b);
             if (c != 0) {
                 c->flags |= 0x1000;
             }
             o->state = 3;
         } else {
-            c = PartyMemberGet(o->who);
-            if (o->time == 0) {
+            c = PartyMemberGet(o->u.i.b);
+            if (o->u.i.a == 0) {
                 o->state = 3;
                 if (c != 0) {
                     c->flags &= 0xEFFF;
@@ -77,7 +66,7 @@ void FldMoveCmdUpdateGlobal2(Task *o) {
             } else if (c != 0) {
                 c->flags |= 0x1000;
             }
-            o->time--;
+            o->u.i.a--;
         }
         break;
     case 3:
@@ -88,7 +77,7 @@ void FldMoveCmdUpdateGlobal2(Task *o) {
         if (n < 0) {
             goto late;
         }
-        if (o->step == 0) {
+        if (o->frame == 0) {
             p = PartyGetState();
             p[1] |= 1;
             for (i = 1; i < 4; i++) {
@@ -132,16 +121,19 @@ void FldMoveCmdUpdateGlobal2(Task *o) {
         }
         goto count;
     late:
-        if (o->step == 0) {
+        if (o->frame == 0) {
             p = PartyGetState();
             p[1] |= 1;
         }
     count:
-        o->step++;
+        o->frame++;
         break;
     case 4:
         FadeGet(&v[0], &v[1]);
-        if (o->state != 2 && 0.5f < v[1]) {
+        if (o->state == 2) {
+            FldInputLockSet(0, 0);
+            o->state = 3;
+        } else if (0.5f < v[1]) {
             FldInputLockSet(0, 1);
         } else {
             FldInputLockSet(0, 0);
