@@ -3,11 +3,11 @@
 
 
 /* adds to and takes from the party's gold */
-void SaveWordAdd(s32 amount) {
+void SaveGoldAdd(s32 amount) {
     gSaveData->gold += amount;
 }
 
-void SaveWordSub(s32 amount) {
+void SaveGoldSub(s32 amount) {
     gSaveData->gold -= amount;
 }
 

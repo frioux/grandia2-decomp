@@ -7489,3 +7489,7 @@ all D_01149E40 _sceSifCmdRecvBuf the second buffer sceSifInitCmd puts in _sceSif
 all D_01149E80 _sceSifCmdInitPkt the packet sceSifInitCmd sends with commands 0x80000000 and 0x80000002
 all D_01149EC0 _sceSifSysCmdHandlers table of 32 handlers sceSifInitCmd clears and enters in _sceSifCmdData
 all D_01149FC0 _sceSifSregs the 32 words sceSifInitCmd clears and enters in _sceSifCmdData; what _sceSifCmdSetSreg writes
+field SaveWordAdd SaveGoldAdd adds to save +4, the gold of the debug status page
+field SaveWordSub SaveGoldSub takes from save +4, the gold
+field SaveWordToVar SaveGoldToVar copies save +4, the gold, to script variable 0x120
+field SaveCountTest SaveItemTest tests save +0x24, the item counts of the debug item page
