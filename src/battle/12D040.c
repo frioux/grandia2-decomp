@@ -1,4 +1,3 @@
-/* Parked: score 430 (levers). */
 #include "common.h"
 
 typedef struct {
@@ -14,7 +13,9 @@ typedef struct {
 } Unk16EA98Entry;
 
 typedef struct {
-    Unk16EA98Entry e[8];
+    Unk16EA98Entry first;
+    Unk16EA98Entry e[6];
+    Unk16EA98Entry last;
 } Unk16EA98;
 
 typedef struct {
@@ -35,30 +36,37 @@ extern Unk16F0F8 D_0016F0F8[];
 
 void func_0012D040(void) {
     s32 i;
+    s32 j;
+    Unk16EA98 *row;
+    Unk16EA98Entry *entry;
+    Unk16F098 *anim;
+    Unk16F0F8 *slot;
+
     for (i = 0; i < 12; i++) {
         D_0016E9D8[i].state = 0;
-        D_0016E9D8[i].data = (void *) 0;
+        D_0016E9D8[i].data = NULL;
     }
-    for (i = 0; i < 12; i++) {
-        D_0016EA98[i].e[0].unk0 = 0;
-        D_0016EA98[i].e[5].unk0 = 0;
-        D_0016EA98[i].e[1].unk0 = 0;
-        D_0016EA98[i].e[2].unk0 = 0;
-        D_0016EA98[i].e[3].unk0 = 0;
-        D_0016EA98[i].e[4].unk0 = 0;
-        D_0016EA98[i].e[6].unk0 = 0;
-        do {
-            D_0016EA98[i].e[7].unk0 = 0;
-        }
-        while (0);
+    row = D_0016EA98;
+    entry = row->e;
+    for (j = 0; j < 12; j++, row++, entry += 8) {
+        row->first.unk0 = 0;
+        entry[0].unk0 = 0;
+        entry[1].unk0 = 0;
+        entry[2].unk0 = 0;
+        entry[3].unk0 = 0;
+        entry[4].unk0 = 0;
+        entry[5].unk0 = 0;
+        row->last.unk0 = 0;
     }
     for (i = 0; i < 12; i++) {
         D_00165D70[i] = 1.0f;
     }
+    anim = D_0016F098;
     for (i = 0; i < 12; i++) {
-        D_0016F098[i].unk0 = -1;
+        (anim++)->unk0 = -1;
     }
+    slot = D_0016F0F8;
     for (i = 0; i < 12; i++) {
-        D_0016F0F8[i].unk0 = 0;
+        (slot++)->unk0 = 0;
     }
 }
