@@ -1,6 +1,3 @@
-/* Score 1541: a member of the party hops between the two levels of a
- * ladder. Control flow and data are worked out; register allocation of the
- * floats and a few loads differ. */
 #include "common.h"
 #include "slots.h"
 
@@ -63,101 +60,105 @@ extern void ChrModelGetPartXform(Model *model, s32 arg1, s32 frame, f32 *out, f3
 extern f32 ChrModelMotionLastFrame(Model *model, s32 motion);
 extern s32 ChrMotIsEnd(Model *model);
 
+/* a member of the party climbs between the two ends of a ladder */
 void PartyMemberUpdateModel(Member *m, s32 order) {
     Vec at;
-    Vec *p;
     Model *model;
+    void *to;
+    f32 *p;
     f32 angle;
     f32 s;
     f32 c;
     f32 d;
-    f32 dist;
     f32 y;
     f32 low;
     f32 top;
-    f32 zero;
+    f32 z;
+    double toTop;
+    double toLow;
     s32 which;
+    s32 flags;
+
     switch (m->state) {
-        case 0:
-            m->velX = 0;
-            m->velY = 0;
-            m->velZ = 0;
-            m->flags |= 0x40;
-            m->flags &= ~0xC04;
-            ObjSetMotionNumberPartyModel(m->model, 1);
-        {
-            f32 base = m->model->pos.y;
-            f32 upper = chrLadderWork[0].y;
-            f32 lower = chrLadderWork[1].y;
-            double a;
-            double b;
-            d = upper - base;
-            a = d;
-            if (a < 0) {
-                a = -a;
-            }
-            d = lower - base;
-            b = d;
-            if (b < 0) {
-                b = -b;
-            }
-            if (a < b) {
-                D_00238A9C = 1;
-            } else {
-                D_00238A9C = 0;
-            }
+    case 0:
+        m->velX = 0.0f;
+        m->velY = 0.0f;
+        m->velZ = 0.0f;
+        flags = m->flags;
+        flags |= 0x40;
+        flags &= ~0xC04;
+        m->flags = flags;
+        ObjSetMotionNumberPartyModel(m->model, 1);
+        y = m->model->pos.y;
+        top = chrLadderWork[0].y;
+        low = chrLadderWork[1].y;
+        d = top - y;
+        toTop = d;
+        if (toTop < 0) {
+            toTop = -toTop;
         }
-            m->state++;
-            break;
-        case 1:
-            if (m->timer != 0) {
+        d = low - y;
+        toLow = d;
+        if (toLow < 0) {
+            toLow = -toLow;
+        }
+        if (toTop < toLow) {
+            D_00238A9C = 1;
+        } else {
+            D_00238A9C = 0;
+        }
+        m->state++;
+        break;
+    case 1:
+        if (m->timer != 0) {
             m->timer--;
         } else {
             m->timer = 0;
             m->state++;
         }
-            break;
-        case 2:
-            if (m->timer == 0) {
-            angle = (gChrLadderAngle * 6.283184) * 0.0000152587890625;
+        break;
+    case 2:
+        if (m->timer == 0) {
+            angle = gChrLadderAngle * 6.283184 * 0.0000152587890625;
             s = -sinf(angle);
             c = -cosf(angle);
             if (D_00238A9C == 0) {
                 ChrModelGetPartXform(m->model, 1, 8, D_00246CB0, 0.0f);
                 which = 1;
-                angle = D_00246CB0[2] - 40.0f;
+                z = D_00246CB0[2];
+                angle = z - 40.0f;
             } else {
                 angle = -40.0f;
                 which = 0;
             }
-            p = &chrLadderWork[which];
-            at.x = p->x + (angle * s);
-            at.z = p->z + (angle * c);
-            at.y = p->y;
+            p = &chrLadderWork[which].x;
+            at.x = *p++ + angle * s;
+            at.y = *p++;
+            at.z = *p + angle * c;
             ObjSetMotionNumberPartyModel(m->model, 2);
             FldObjMoveToDirect(m, &at, 0, 10.0f);
         }
-            if (m->moving == 0) {
+        if (m->moving == 0) {
             m->timer = 0;
             m->state++;
-            m->velX = 0;
-            m->velY = 0;
-            m->velZ = 0;
+            m->velX = 0.0f;
+            m->velY = 0.0f;
+            m->velZ = 0.0f;
         } else {
             m->timer++;
         }
-            break;
-        case 3:
-            m->flags &= 0xFF7F;
-            m->heading = gChrLadderAngle;
-            m->state++;
-            m->timer = 0;
-        case 4:
-            model = m->model;
-            if (m->timer == 0) {
+        break;
+    case 3:
+        m->flags &= ~0x80;
+        m->heading = gChrLadderAngle;
+        m->timer = 0;
+        m->state++;
+    case 4:
+        model = m->model;
+        if (m->timer == 0) {
             if (D_00238A9C == 0) {
                 ObjSetMotionNumberPartyModel(model, 8);
-                model->time = 0;
+                model->time = 0.0f;
                 ChrLadderMotionDelta(model, 1, model->time, model->time, 8, &at);
                 model->pos.x -= at.x;
                 model->pos.y -= at.y;
@@ -171,11 +172,11 @@ void PartyMemberUpdateModel(Member *m, s32 order) {
                 }
             } else {
                 ObjSetMotionNumberPartyModel(model, 5);
-                model->time = 0;
+                model->time = 0.0f;
             }
-            model->flags &= 0xF7FF;
+            model->flags &= ~0x800;
         }
-            if (ChrMotIsEnd(model)) {
+        if (ChrMotIsEnd(model)) {
             if (order == 0) {
                 CamLockSet(0, 0);
             }
@@ -184,9 +185,9 @@ void PartyMemberUpdateModel(Member *m, s32 order) {
         } else {
             m->timer++;
         }
-            break;
-        case 5:
-            if (m->timer == 0) {
+        break;
+    case 5:
+        if (m->timer == 0) {
             m->unkE = 10;
             if (D_00238A9C == 0) {
                 ObjSetMotionPartyModel(m->model, 9, D_00238A90[m->index]);
@@ -195,113 +196,100 @@ void PartyMemberUpdateModel(Member *m, s32 order) {
             }
             m->model->flags |= 0x800;
         }
-            model = m->model;
-            y = model->pos.y;
-            low = chrLadderWork[1].y;
-            do {
-        }
-        while (0);
-            top = chrLadderWork[0].y;
-            if (D_00238A9C == 0) {
+        y = m->model->pos.y;
+        top = chrLadderWork[0].y;
+        low = chrLadderWork[1].y;
+        if (D_00238A9C == 0) {
             if (y == top) {
                 m->state++;
-                m->velY = 0;
+                m->velY = 0.0f;
                 m->timer = 0;
-                model->pos.y = top;
+                m->model->pos.y = top;
                 break;
             }
-            {
-                d = top - y;
-                if (d < (-10.0f)) {
-                    d = -10.0f;
-                }
-                m->velY = d;
-                m->speed = -d;
+            d = top - y;
+            if (d < -10.0f) {
+                d = -10.0f;
             }
+            m->velY = d;
+            m->speed = -d;
         } else {
+            model = m->model;
             ChrLadderMotionDelta(model, 1, 0.0f, ChrModelMotionLastFrame(model, 7), 7, &at);
-            {
-                d = low - at.y;
-                if (d <= y) {
-                    m->state++;
-                    m->velY = 0.0f;
-                    m->timer = 0;
-                    if (order == 0) {
-                        at.x = at.x + model->pos.x;
-                        at.y = at.y + (model->pos.y + 180.0f);
-                        at.z = at.z + model->pos.z;
-                        CamLockSet(0, 1);
-                        FldMoveCmdGlobalAdd31(&at, 5.0f);
-                    }
-                    break;
+            top = low - at.y;
+            if (y >= top) {
+                m->state++;
+                m->velY = 0.0f;
+                m->timer = 0;
+                if (order == 0) {
+                    at.x += model->pos.x;
+                    at.y += model->pos.y + 180.0f;
+                    at.z += model->pos.z;
+                    CamLockSet(0, 1);
+                    FldMoveCmdGlobalAdd31(&at, 5.0f);
                 }
-                d = d - y;
-                if (d > 10.0f) {
-                    d = 10.0f;
-                }
-                m->speed = d;
-                do {
-                }
-                while (0);
-                m->velY = d;
+                break;
             }
+            d = top - y;
+            if (d > 10.0f) {
+                d = 10.0f;
+            }
+            m->velY = d;
+            m->speed = d;
         }
-            m->timer++;
-            break;
-        case 6:
-            m->model->flags &= 0xF7FF;
-            if (m->timer == 0) {
+        m->timer++;
+        break;
+    case 6:
+        m->model->flags &= ~0x800;
+        if (m->timer == 0) {
             if (D_00238A9C == 0) {
                 ObjSetMotionPartyModel(m->model, 10, 0.0f);
             } else {
                 ObjSetMotionPartyModel(m->model, 7, 0.0f);
             }
         }
-            if (ChrMotIsEnd(m->model)) {
+        if (ChrMotIsEnd(m->model)) {
             m->timer = 0;
             m->state++;
         } else {
             m->timer++;
         }
-            break;
-        case 7:
-            model = m->model;
-            if (m->timer == 0) {
-            s32 heading;
+        break;
+    case 7:
+        model = m->model;
+        if (m->timer == 0) {
             if (D_00238A9C == 0) {
                 m->heading += 0x8000;
-                heading = m->heading;
+                angle = m->heading * 6.283184 * 0.0000152587890625;
             } else {
                 ChrLadderMotionDelta(model, 1, 0.0f, model->time, 7, &at);
                 model->pos.x += at.x;
                 model->pos.y += at.y;
                 model->pos.z += at.z;
                 CamLockSet(0, 0);
-                heading = gChrLadderAngle;
+                angle = gChrLadderAngle * 6.283184 * 0.0000152587890625;
             }
-            angle = (heading * 6.283184) * 0.0000152587890625;
-            zero = 0.0f;
             s = sinf(angle);
             c = cosf(angle);
-            ObjSetMotionPartyModel(m->model, 2, zero);
+            ObjSetMotionPartyModel(m->model, 2, 0.0f);
             m->model->flags |= 0x800;
             if (order == 0) {
                 m->flags |= 0x484;
-                at.y = zero;
-                at.x = (-s) * 10.0f;
-                at.z = (-c) * 10.0f;
+                at.x = -s * 10.0f;
+                at.y = 0.0f;
+                z = -c * 10.0f;
+                at.z = z;
                 FldObjMoveVelocityDirect(m, &at, 0, 20.0f);
             } else {
-                void *to;
                 m->flags |= 0x484;
                 to = ChrTrailGet(D_00239884, order * 5);
-                ObjSetMotionPartyModel(m->model, 2, zero);
+                ObjSetMotionPartyModel(m->model, 2, 0.0f);
                 FldObjMoveToDirect(m, to, 0, 10.0f);
             }
             m->unk28 = 0;
             m->timer++;
         } else {
-            if ((m->timer == 8) && (order == 0)) {
+            if (m->timer == 8 && order == 0) {
                 m->flags |= 0x800;
             }
             if (m->moving == 0) {
@@ -309,22 +297,24 @@ void PartyMemberUpdateModel(Member *m, s32 order) {
                     m->flags |= 0x800;
                 }
                 CamGet();
-                m->velX = 0;
-                m->flags &= ~0x40;
-                m->velY = 0;
-                m->velZ = 0;
+                m->velX = 0.0f;
+                m->velY = 0.0f;
+                m->velZ = 0.0f;
+                flags = m->flags;
+                flags &= ~0x40;
+                m->flags = flags;
                 m->unk6 = 0;
                 m->timer = 0;
                 m->state = 0;
                 m->unkA = 0;
-                if (order == (PartyGetCount() - 1)) {
+                if (order == PartyGetCount() - 1) {
                     FldInputLockSet(0, 0);
                 }
             } else {
                 m->timer++;
             }
         }
-            break;
+        break;
     }
     ObjMotionHoldEndPartyModel(m->model);
 }
