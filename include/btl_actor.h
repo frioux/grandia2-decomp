@@ -50,7 +50,9 @@ typedef struct Actor {
     ActorVec shake;         /* +0x98 */
     s32 unkA4;
     s32 angle;              /* +0xA8 */
-    u8 unkAC[0x14];
+    u8 unkAC[4];
+    s32 turning;            /* +0xB0 */
+    u8 unkB4[0xC];
     s32 unkC0;
     s32 unkC4;
     f32 charge;             /* +0xC8: the wait for its turn */
@@ -103,10 +105,13 @@ typedef struct {
     s16 cost;               /* +0x12: of Actor.points */
     s16 cost2;              /* of Actor.points2 */
     s8 targets;             /* +0x16 */
-    u8 unk17[7];
-    u8 kind;                /* +0x1E */
+    s8 area;                /* +0x17 */
+    u8 unk18[6];
+    s8 kind;                /* +0x1E: of the enemy skill, the shape of the area it covers */
     s8 keep;                /* +0x1F */
-    u8 unk20[6];
+    s16 reach;              /* +0x20 */
+    s16 radius;
+    s16 range;              /* +0x24 */
     s16 time;               /* +0x26 */
     s16 wait;               /* +0x28 */
     u8 unk2A[8];
