@@ -1,13 +1,8 @@
 #include "common.h"
+#include "btl_actor.h"
 #include "battle.h"
 
 /* A battle object as far as its loading routines use it. */
-typedef struct {
-    u8 unk0[0x118];
-    void *work;
-    s32 unk11C;
-    s32 *record; /* the party record: its first word is the character */
-} BattleObject;
 
 typedef struct {
     s32 unk0;
@@ -22,9 +17,9 @@ static inline s32 PartyEntry(s32 character, s32 i) {
     return (character - 1) * 16 + i;
 }
 
-void PartyItemWeaponLoad(BattleObject *object) {
+void PartyItemWeaponLoad(Actor *object) {
     LoadWork *work = object->work;
-    s32 *record = object->record;
+    s32 *record = ((s32 *)object->data);
 
     if (work->state == 1) {
         s32 extra = 5;

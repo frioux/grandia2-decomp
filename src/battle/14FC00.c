@@ -1,4 +1,5 @@
 #include "common.h"
+#include "btl_actor.h"
 #include "slots.h"
 
 typedef struct {
@@ -16,15 +17,8 @@ typedef struct {
     Shape *shape;
 } Work;
 
-typedef struct {
-    u8 unk0[0xA8];
-    s32 angle;
-    u8 unkAC[0x6C];
-    Work *work;
-} Object;
-
-void VictoryTossedDraw(Object *object) {
-    Shape *shape = object->work->shape;
+void VictoryTossedDraw(Actor *object) {
+    Shape *shape = ((Work *)object->work)->shape;
 
     njPushMatrixEx();
     (*(s32 (**)(s32, f32, f32, f32))njTranslateSlot)(0, shape->x, shape->y, shape->z);

@@ -1,14 +1,5 @@
 #include "common.h"
-
-typedef struct {
-    s32 actor;
-    u8 unk4[0x74];
-    s32 line;
-    u8 unk7C[0x44];
-    s32 unkC0;
-    s32 unkC4;
-    f32 unkC8;
-} Object;
+#include "btl_actor.h"
 
 typedef struct {
     u8 unk0[0x22];
@@ -23,13 +14,13 @@ extern void BtlLightFadeStart(s32 a, s32 b, s32 c, f32 d);
 extern void SoundSetVolume(s32 handle, s32 volume, s32 time);
 extern void BtlSchedActFinish(s32 actor);
 
-void BtlChrStartRecovery(Object *object) {
+void BtlChrStartRecovery(Actor *object) {
     BtlUnitSetState(object, 0x80);
     object->unkC0 = 1;
-    object->unkC8 = gPartyMoves[object->line].distance * 0.0001f - btlUnitRecoveryBonus[object->actor];
+    object->charge = gPartyMoves[object->command].distance * 0.0001f - btlUnitRecoveryBonus[object->index];
     BtlLightFadeStart(0, 0x10, 0x20, 0.0f);
     SoundSetVolume(0x7E, 0xFF, 0xF5);
-    BtlSchedActFinish(object->actor);
+    BtlSchedActFinish(object->index);
 }
 
 typedef struct {

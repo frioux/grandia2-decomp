@@ -1,4 +1,5 @@
 #include "common.h"
+#include "btl_actor.h"
 
 typedef struct {
     void *textures;
@@ -12,12 +13,6 @@ typedef struct {
     u32 **textures;
     s32 state;
 } LoadWork;
-typedef struct {
-    u8 unk0[0x118];
-    LoadWork *work;
-    s32 unk11C;
-    s32 *record;
-} BattleObject;
 extern s32 ArchiveReadAsync(s32 archive, s32 entry, void *buffer);
 extern u8 *PackEntry(s32 *pack, s32 i);
 extern void *PackEntryCopy(s32 *pack, s32 i);
@@ -27,9 +22,9 @@ extern void BtlTexListLoadPack(s32 *pack, TexList *textures);
 extern s32 *btlReadBuffer[];
 extern TexList *btlVictoryPropTexList;
 
-void VictoryMotionLoad(BattleObject *object) {
-    LoadWork *work = object->work;
-    s32 *record = object->record;
+void VictoryMotionLoad(Actor *object) {
+    LoadWork *work = ((LoadWork *)object->work);
+    s32 *record = ((s32 *)object->data);
     u8 *stream;
     u8 *next;
     u32 **textures;

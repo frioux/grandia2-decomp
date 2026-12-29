@@ -1,13 +1,8 @@
 #include "common.h"
+#include "btl_actor.h"
 #include "battle.h"
 
 /* A battle object as far as its loading routines use it. */
-typedef struct {
-    u8 unk0[0x118];
-    void *work;
-    s32 unk11C;
-    s32 *record; /* the party record: its first word is the character */
-} BattleObject;
 
 typedef struct {
     void *unk0;
@@ -22,9 +17,9 @@ extern void *BtlChunkUnpackAlloc(u8 **stream);
 extern void BattleFree(void *block);
 extern s32 *btlReadBuffer;
 
-void PartyCastMotionLoad(BattleObject *object) {
+void PartyCastMotionLoad(Actor *object) {
     LoadWork *work = object->work;
-    s32 *record = object->record;
+    s32 *record = ((s32 *)object->data);
     u8 *stream;
 
     if (work->state == 1) {

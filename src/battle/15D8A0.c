@@ -1,23 +1,7 @@
 #include "common.h"
+#include "btl_actor.h"
 #include "battle.h"
 #include "slots.h"
-
-typedef struct {
-    u8 pad0[0x58];
-    s32 target;
-    u8 pad5C[4];
-    u32 flags;
-    u8 pad64[0x28];
-    f32 goal_x;
-    u8 pad90[4];
-    f32 goal_z;
-    u8 pad98[0x28];
-    s32 action_kind;
-    u8 padC4[4];
-    f32 gauge;
-    u8 padCC[0x54];
-    s32 *move;
-} Actor15D8A0;
 
 typedef struct {
     u8 pad0[0x22];
@@ -27,13 +11,13 @@ typedef struct {
 
 extern Record15D8A0 *btlChrParams;
 extern s32 gSpecialBattle;
-extern s32 AiTryRevive(Actor15D8A0 *);
-extern s32 AiPickTarget(Actor15D8A0 *, s32, s32);
-extern void BtlUnitSetState(Actor15D8A0 *, s32);
+extern s32 AiTryRevive(Actor *);
+extern s32 AiPickTarget(Actor *, s32, s32);
+extern void BtlUnitSetState(Actor *, s32);
 extern void BtlFindOpenSpots(f32 *, s32);
 
 /* A creature's choice when its turn comes: guard at random, or start a move. */
-void AiTacticSaving(Actor15D8A0 *actor) {
+void AiTacticSaving(Actor *actor) {
     f32 spot[4];
 
     if (AiTryRevive(actor) != 0) {
@@ -46,11 +30,11 @@ void AiTacticSaving(Actor15D8A0 *actor) {
     }
     if (gSpecialBattle < 101) {
         BtlFindOpenSpots(spot, 1);
-        actor->goal_x = spot[0];
-        actor->goal_z = spot[1];
+        actor->goal.x = spot[0];
+        actor->goal.z = spot[1];
     }
-    actor->action_kind = 1;
-    actor->gauge = btlChrParams[*actor->move - 1].time * 0.0001f;
+    actor->unkC0 = 1;
+    actor->charge = btlChrParams[*((s32 *)actor->data) - 1].time * 0.0001f;
     actor->flags |= 0x10;
     BtlUnitSetState(actor, 0x80);
 }

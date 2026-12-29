@@ -1,4 +1,5 @@
 #include "common.h"
+#include "btl_actor.h"
 
 typedef struct {
     f32 x, y, z;
@@ -20,54 +21,30 @@ typedef struct {
 typedef struct {
     u8 unk0[0xDC];
     EnemyMove moves[1];
-} EnemyData;
+} LocalEnemyData;
 
-typedef struct {
-    s32 actor;
-    u8 unk4[0x54];
-    s32 target;
-    u8 unk5C[0x18];
-    s32 move;
-    u8 unk78[8];
-    Vec home;
-    Vec position;
-    u8 unk98[0x28];
-    s32 unkC0;
-    s32 unkC4;
-    f32 time;
-    u8 unkCC[0x54];
-    EnemyData *data;
-    u8 unk124[0x14];
-    s32 maxSp;
-    s32 sp;
-    s32 maxMp;
-    s32 mp;
-    u8 unk148[0x78];
-    u32 flags;
-} Object;
-
-extern void BtlUnitSetState(Object *object, s32 command);
-extern void BtlLightFadeStart(Object *object, s32 b, s32 c, f32 d);
-extern void BtlSchedActStart(Object *object);
+extern void BtlUnitSetState(Actor *object, s32 command);
+extern void BtlLightFadeStart(Actor *object, s32 b, s32 c, f32 d);
+extern void BtlSchedActStart(Actor *object);
 extern void MessageShow(u8 *text, s32 length, s32 frames);
 extern void SoundSetVolume(s32 handle, s32 volume, s32 time);
 
 /* Starts the enemy's chosen move: pays for it and calls out its name. */
-s32 BtlEnemyMoveBegin(Object *object) {
-    EnemyData *can = object->data;
-    EnemyMove *move = &can->moves[object->move];
+s32 BtlEnemyMoveBegin(Actor *object) {
+    LocalEnemyData *can = ((EnemyData *)object->data);
+    EnemyMove *move = &can->moves[object->skill];
 
-    if (move->cost > 0 && (object->sp < move->cost || (object->flags & 0x20))) {
+    if (move->cost > 0 && (object->points < move->cost || (object->status & 0x20))) {
         goto fail;
     }
-    if (move->cost2 > 0 && (object->mp < move->cost2 || (object->flags & 0x40))) {
+    if (move->cost2 > 0 && (object->points2 < move->cost2 || (object->status & 0x40))) {
     fail:
         can = 0;
     }
-    if (!(object->flags & 8)) {
+    if (!(object->status & 8)) {
         switch ((s8)(move->targets - 1)) {
         case 7:
-            if (object->target != object->actor) {
+            if (object->target != object->index) {
                 can = 0;
             }
             break;
@@ -91,22 +68,22 @@ s32 BtlEnemyMoveBegin(Object *object) {
     }
     if (can == 0) {
         object->unkC0 = 1;
-        object->time = move->recovery * 0.0001f;
-        object->position = object->home;
+        object->charge = move->recovery * 0.0001f;
+        object->goal = object->position;
         BtlUnitSetState(object, 0x80);
         return 0;
     }
-    object->sp -= move->cost;
-    if (object->sp < 0) {
-        object->sp = 0;
-    } else if (object->maxSp < object->sp) {
-        object->sp = object->maxSp;
+    object->points -= move->cost;
+    if (object->points < 0) {
+        object->points = 0;
+    } else if (object->maxPoints < object->points) {
+        object->points = object->maxPoints;
     }
-    object->mp -= move->cost2;
-    if (object->mp < 0) {
-        object->mp = 0;
-    } else if (object->maxMp < object->mp) {
-        object->mp = object->maxMp;
+    object->points2 -= move->cost2;
+    if (object->points2 < 0) {
+        object->points2 = 0;
+    } else if (object->maxPoints2 < object->points2) {
+        object->points2 = object->maxPoints2;
     }
     if (move->unnamed == 0) {
         BtlLightFadeStart(object, 1, 0x20, 0.25f);

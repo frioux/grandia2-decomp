@@ -1,4 +1,5 @@
 #include "common.h"
+#include "btl_actor.h"
 #include "btl_motion.h"
 #pragma oldas
 #include "battle.h"
@@ -9,15 +10,6 @@ typedef struct {
     s32 unk4;
     s32 step;
 } LineWork;
-
-typedef struct {
-    u8 unk0[0x78];
-    s32 move;
-    u8 unk7C[0x9C];
-    LineWork *work;
-    s32 unk11C;
-    s32 *record;
-} Object;
 
 /* Per actor: two lines for each move, one picked at random. */
 typedef struct {
@@ -46,22 +38,22 @@ extern void *PackEntryCopy(s32 *pack, s32 i);
 extern void *BtlChunkUnpackAlloc(u8 **stream);
 extern void BattleFree(void *block);
 
-void BtlChrMoveLoadUpdate(Object *object) {
-    LoadWork *work = (LoadWork *)object->work;
-    s32 *record = object->record;
+void BtlChrMoveLoadUpdate(Actor *object) {
+    LoadWork *work = (LoadWork *)((LineWork *)object->work);
+    s32 *record = ((s32 *)object->data);
     u8 *stream;
     s32 status[4];
 
     switch (work->step) {
     case 1: {
-        s32 move = object->move - 1;
+        s32 move = object->command - 1;
 
         VoicePlayStream(((btlMoveVoices + *record) - 1)->line[move][syRand() * (1.0f / 32768) < 0.5f ? 0 : 1]);
         work->step++;
         break;
     }
     case 2:
-        switch (gPartyMoves[object->move].kind) {
+        switch (gPartyMoves[object->command].kind) {
         case 3:
         case 6:
         case 10:
@@ -199,7 +191,7 @@ typedef struct {
     Motion *act;
     u8 unk48[0x30];
     void *readyEvents;
-} MemberData;
+} LocalMemberData;
 
 typedef struct {
     s32 actor;
@@ -222,7 +214,7 @@ typedef struct {
     s32 unkC4;
     f32 time;
     u8 unkCC[0x54];
-    MemberData *data;
+    LocalMemberData *data;
     u8 unk124[0x1C];
     s32 maxMp;
     s32 mp;
