@@ -63,7 +63,7 @@ are still named by their address.
 
 | Address | File | What it is |
 | --- | --- | --- |
-| 002500B8 | `crt_exit.c` | the exit stub between the start-up's assembly pieces |
+| 00250008 | `crt0.c` | the program's entry, the exit stub and the end of a thread |
 | 002500C8 | `sys_main.c` | start-up and the main loop |
 | 00250750 | `boot_card_check.c` | the memory card check at boot |
 | 00250C98 | `sys_system.c` | system set-up, soft reset |

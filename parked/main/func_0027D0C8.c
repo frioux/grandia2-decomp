@@ -1,5 +1,5 @@
 /* Sony PS2 SDK library code: see THIRD_PARTY.md. */
-/* score 265: the table offset and the address of the buffers sit in each other's register (a2 and a3); order of the last stores. */
+/* score 240: the stores into the port table come in another order; the copies of its address follow. */
 #include "common.h"
 
 typedef struct _sif_rpc_data {
@@ -198,18 +198,13 @@ s32 scePadPortOpen(s32 port, s32 slot, u8 *addr) {
     if (sceSifCallRpc(&_scePadClient, 1, 0, r, 0x80, r, 0x80, 0, 0) < 0) {
         return 0;
     }
-#define T _scePadPortTable[port][slot]
-#define IOP (u8 *)r->port.iopAddr
-#define A0 
-#define A1 
-    A0
+    iop = (u8 *)r->port.iopAddr;
     act = &D_01140880[port][slot];
-    A1
-    act->count = 0;
-    T.open = 1;
-    T.dmaId = 0;
-    T.padArea = (ScePadData *)addr;
-    T.actBuf = act;
-    T.iopAddr = IOP;
+    _scePadPortTable[port][slot].open = 1;
+    _scePadPortTable[port][slot].actBuf = act;
+    *(s32 *)act = 0;
+    _scePadPortTable[port][slot].padArea = (ScePadData *)addr;
+    _scePadPortTable[port][slot].dmaId = 0;
+    _scePadPortTable[port][slot].iopAddr = iop;
     return r->port.result;
 }

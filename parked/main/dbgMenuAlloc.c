@@ -1,4 +1,4 @@
-/* score 950: the disc keeps a separate copy of the entry pointer for each field. */
+/* score 1195: the disc makes one more separate copy of the entry pointer on each side of the size call. */
 #include "common.h"
 
 typedef struct Menu {
@@ -7,7 +7,7 @@ typedef struct Menu {
     s32 *flags;
     s32 count;
     s32 unk10;
-    s32 box;
+    u32 box;
     s32 dx;
     s32 dy;
     u32 w;
@@ -26,9 +26,7 @@ extern void dbgMenuMeasure();
 Menu *dbgMenuAlloc(char *title, char **labels, s32 *flags, s32 count, u32 width, u32 height, s32 type, s32 attr) {
     u32 w;
     u32 h;
-    u32 top;
     s32 i;
-    top = height;
     for (i = 0x7F; (i >= 0) && (dbgMenus[i].box != 0); i--) {
     }
     w = width;
@@ -40,15 +38,12 @@ Menu *dbgMenuAlloc(char *title, char **labels, s32 *flags, s32 count, u32 width,
     dbgMenus[i].count = count;
     dbgMenus[i].unk10 = 0;
     dbgMenus[i].unk30 = 0;
-    dbgMenuMeasure(&w, &h, &top, &dbgMenus[i]);
+    dbgMenuMeasure(&w, &h, &height, &dbgMenus[i]);
     dbgMenus[i].dx = 0;
     dbgMenus[i].dy = 0;
     dbgMenus[i].w = w;
     dbgMenus[i].h = h;
-    do {
-        dbgMenus[i].box = -1;
-    }
-    while (0);
+    dbgMenus[i].box = 0xFFFFFFFF;
     dbgMenus[i].unk28 = 1;
     dbgMenus[i].unk34 = attr;
     dbgMenus[i].unk38 = 0;

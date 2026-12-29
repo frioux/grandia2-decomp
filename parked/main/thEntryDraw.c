@@ -450,7 +450,8 @@ void thEntryDraw(Model *m, s32 clip) {
             while (left > 0) {
                 TAG(2);
                 SEND_STRIP(2, data, n * 2);
-                left += 3 - n; data += (n - 3) * 0x20;
+                left += 3 - n;
+                data += (n - 3) * 0x20;
                 if (left <= 3) {
                     left = 0;
                 }

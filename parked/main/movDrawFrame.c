@@ -1,4 +1,4 @@
-/* score 2870: the disc keeps the address of the packet buffer out of registers in the loops and has three saved registers and two stack slots more; order of the 0x14 packet. */
+/* score 2890: the disc keeps the address of the packet buffer out of registers in the loops and has three saved registers and two stack slots more; order of the 0x14 packet. */
 #include "common.h"
 
 typedef union {

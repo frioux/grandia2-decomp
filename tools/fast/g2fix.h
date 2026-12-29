@@ -215,7 +215,7 @@ static int volatile_slots_marked(const char *code) {
  * divides in a row, a workaround for the R5900's divide unit. A float
  * instruction gcc itself put in a slot goes back in front of its branch (a
  * branch-likely annuls its slot, so those are left alone), and the instruction
- * before it takes the slot of a call if it can. The later compiler
+ * before it (or before another divide, the save of $31 aside) takes the slot of a call if it can. The later compiler
  * (`later`) writes the two nops itself. Returns the new text. */
 static char *slot_rules(char *text, size_t *len, int volatile_slots, int later) {
     static const char open[] = "\t.set\tnoreorder\n\t.set\tnomacro\n";
@@ -227,23 +227,46 @@ static char *slot_rules(char *text, size_t *len, int volatile_slots, int later) 
     const char *end = text + *len;
     int stays = 0, ei = 0; /* the line before must not move into a slot; was an ei */
     const char *before = "";
+    const char *kept = NULL; /* a line that divides and the save of $31 were written behind */
+    size_t kept_at = 0;
     for (const char *line = text; line < end;) {
         const char *next = memchr(line, '\n', end - line);
         next = next ? next + 1 : end;
+        if (is_divide(line) && !kept && independent(before, line)) {
+            kept = before;
+            kept_at = ftell(f) - (line - before);
+        } else if (strncmp(line, "\tsd\t$31,", 8) && strncmp(line, open, sizeof open - 1)) {
+            kept = NULL;
+        }
         if (!strncmp(line, open, sizeof open - 1)) {
             const char *branch = line + sizeof open - 1;
             const char *slot = branch < end ? memchr(branch, '\n', end - branch) : NULL;
             const char *after = slot ? memchr(slot + 1, '\n', end - slot - 1) : NULL;
             if (after && is_branch(branch, 0) && no_slot(slot + 1)) {
                 int call = !strncmp(branch, "\tjal\t", 5) && branch[5] != '$';
+                const char *last = before;
                 size_t moved = call && independent(before, slot + 1) ? line - before : 0;
-                if (moved) fseek(f, -(long)moved, SEEK_CUR);
+                if (moved) {
+                    fseek(f, -(long)moved, SEEK_CUR);
+                } else if (call && kept && independent(kept, slot + 1)) {
+                    /* the one before is a divide and the save of $31 */
+                    moved = strchr(kept, '\n') + 1 - kept;
+                    before = kept;
+                    fflush(f);
+                    memmove(out + kept_at, out + kept_at + moved, size - kept_at - moved);
+                    fseek(f, -(long)moved, SEEK_CUR);
+                }
+                /* gcc took it from in front of the save of $31, which a call's slot cannot have */
+                size_t save = call && !strncmp(last, "\tsd\t$31,", 8) ? line - last : 0;
+                if (save) fseek(f, -(long)save, SEEK_CUR);
                 if (!later && is_divide(slot + 1)) fputs("\tnop\n\tnop\n", f);
                 fwrite(slot + 1, 1, after - slot, f);
+                fwrite(last, 1, save, f);
                 fwrite(line, 1, slot + 1 - line, f);
                 moved ? fwrite(before, 1, moved, f) : fputs("\tnop\n", f);
                 line = after + 1;
                 before = "";
+                kept = NULL;
                 stays = ei = 0;
                 continue;
             }

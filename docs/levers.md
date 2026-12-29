@@ -456,11 +456,16 @@ only then look at what is left.
 | `li a1, 1; jal f; andi a0, a0, 0xffff` where ours has the `andi` first | two calls, one in each arm, `f((u16) (flag + N), 1)`, joined by the compiler (`FieldStateBattle`, `ChrTenantOpHide`) |
 | an init `x = 0.0f` copied through registers (`mtc1 $f3; mov $f22, $f3; mov $f21, $f22`) | a variable the loop sets again starts the chain, with other statements between: `x = 0.0f; hits = 0; lastx = x; lastz = lastx;` (`MapBorderSlide`) |
 
-The word-at-a-time string routines (`strlen`, `strcpy`, `memchr`, `memcpy`,
-`memset`, `strcmp` and the rest) are probably not output of this compiler: they start on
-4-aligned addresses, keep an extra copy of the incoming argument and fill delay
-slots that ours leaves empty. newlib's own source with every pragma we have
-stays at 700 to 2700.
+The string routines that work on quadwords (`memcpy`, `memset`, `strlen`,
+`strcmp` and the rest, 13 of them) never came from C: they are Cygnus's
+assembly, `newlib/libc/machine/r5900/*.S` ("Assembler version of strlen that
+uses quadword instructions", Jeff Johnston, 1999). No newlib release has that
+directory; the PS2 patch for newlib 1.10.0 in the ps2dev toolchain's history
+does. The files here are that text in a top-level `__asm__`, assembled with
+`#pragma oldas` (it writes the `nop`s that pad short loops; the 2.96 one
+refuses such loops). The game's `strcat` and `strchr` differ from the published
+ones in a few registers, which repair two bugs. Before spending time on library code
+that ends on 4-aligned addresses, look for its published assembly.
 
 ### The menus, the shop and the figures, by hand (FIELD 0x1AE000-0x1D8F40)
 

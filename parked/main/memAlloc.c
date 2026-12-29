@@ -1,4 +1,4 @@
-/* score 120: the registers of the first loop (block address, index, last). */
+/* score 70: the offset of the block (a3) and the rounded size (s0) sit in other registers. */
 #include "common.h"
 
 typedef struct {
@@ -20,13 +20,14 @@ void *memAlloc(s32 size) {
 
     data = malloc(size);
     if (data != 0) {
-        for (i = 0; i < 0x400; i++) {
-            if (syMallocBlocks[i].data == 0) {
-                size = (size & 0xFFFFFFF0U) + 0x10;
-                syMallocUsedSize += size;
-                syMallocFreeSize -= size;
+for (i = 0; i < 0x400; i++) {
+ if (syMallocBlocks[i].data == 0) {
+                s32 total = (size & 0xFFFFFFF0U) + 0x10;
+
+                syMallocUsedSize += total;
+                syMallocFreeSize -= total;
                 syMallocBlocks[i].data = data;
-                syMallocBlocks[i].size = size;
+                syMallocBlocks[i].size = total;
                 break;
             }
         }

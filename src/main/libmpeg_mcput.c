@@ -1009,3 +1009,31 @@ s32 _addBlock(u8 *dst, s32 a, s32 b) {
         ".set reorder\n"
         : : );
 }
+
+/* The limit of a pixel is data in the middle of the code. */
+s32 _sceMpegPutBlock(u8 *dst, s32 block) {
+    asm volatile(
+        ".set noreorder\n"
+        "addiu $12, $0, 0x18\n"
+        "lui $10, %%hi(_sceMpegPixelMax)\n"
+        "addiu $10, $10, %%lo(_sceMpegPixelMax)\n"
+        "lq $11, 0x0($10)\n"
+        "1:\n"
+        "lq $8, 0x0($5)\n"
+        "addi $12, $12, -0x1\n"
+        "pminh $8, $8, $11\n"
+        "lq $9, 0x10($5)\n"
+        "pmaxh $8, $8, $0\n"
+        "pminh $9, $9, $11\n"
+        "addiu $5, $5, 0x20\n"
+        "pmaxh $9, $9, $0\n"
+        "addiu $4, $4, 0x10\n"
+        "ppacb $10, $9, $8\n"
+        "bnez $12, 1b\n"
+        "sq $10, -0x10($4)\n"
+        "nop\n"
+        "nop\n"
+        ".word 0x00FF00FF, 0x00FF00FF, 0x00FF00FF, 0x00FF00FF\n" /* _sceMpegPixelMax */
+        ".set reorder\n"
+        : : );
+}
