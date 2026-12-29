@@ -78,7 +78,7 @@ extern FieldCamera D_248F98;
 extern FieldCamera D_249008;
 
 extern f32 CamScrArgFloat(s32 bits);
-extern f32 CamWrapAngle180(f32 degrees);
+extern f32 CamAngleWrap180(f32 degrees);
 extern void CamSetFov(FieldCamera *camera, f32 degrees);
 extern FieldCamera *CamGet(void);
 extern f32 CamFovDistance(s32 fov);

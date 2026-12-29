@@ -27,7 +27,7 @@ typedef struct Vec4 {
     f32 w;
 } __attribute__((aligned(16))) Vec4;
 
-f32 FieldInvSqrt(f32);
+f32 InvSqrt(f32);
 
 #define SQRT(x) sqrtf(x)
 
@@ -93,7 +93,7 @@ s32 func_001DFE78(f32 *pos, f32 *v, Disc *o, f32 r) {
         v[2] = 0;
             return 2;
         }
-        inv = FieldInvSqrt(len2);
+        inv = InvSqrt(len2);
         d = mx * tx + mz * tz;
         if (0.0f < d * inv) {
             inv *= out - d * inv;

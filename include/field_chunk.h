@@ -19,9 +19,9 @@ typedef struct {
 
 /* lists the chunks and turns their offsets into pointers */
 extern s32 FileChunkParse(s32 *file, s32 length, FileChunkTable *table);
-extern s32 FileChunkRelocate(s32 *file, s32 length);
+extern s32 FileChunk8Relocate(s32 *file, s32 length);
 /* lists the chunks only */
-extern s32 FileChunkList(s32 *file, s32 length, FileChunkTable *table);
+extern s32 FileChunk8List(s32 *file, s32 length, FileChunkTable *table);
 extern void FilePof0Apply(s32 *base, u8 *pof0, s32 size);
 
 #endif

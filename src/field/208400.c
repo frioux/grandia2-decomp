@@ -1,7 +1,7 @@
 #include "common.h"
 
-extern f32 FieldVecDot(f32 *a, f32 *b);
-extern f32 FieldInvSqrt(f32 x);
+extern f32 VuVecDot(f32 *a, f32 *b);
+extern f32 InvSqrt(f32 x);
 
 /* turns a vector a quarter of a turn about y */
 void FieldVecTurnQuarter(f32 *v) {
@@ -12,7 +12,7 @@ void FieldVecTurnQuarter(f32 *v) {
 }
 
 void FieldVecNormalize(f32 *v) {
-    f32 scale = FieldInvSqrt(FieldVecDot(v, v));
+    f32 scale = InvSqrt(VuVecDot(v, v));
 
     v[0] *= scale;
     v[1] *= scale;

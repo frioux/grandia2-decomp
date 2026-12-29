@@ -51,7 +51,7 @@ Area *EvtAreaGet(s32);
 Item *func_001F3BD0(s16);
 void func_001F4318(Vec4 *, f32 *, u8 *);
 Model *FldObjGet(s32);
-f32 FieldVecDot(Vec4 *, Vec4 *);
+f32 VuVecDot(Vec4 *, Vec4 *);
 void *SndAlloc(s32);
 void SndPlayAt(void *, s32, u8 *);
 
@@ -81,7 +81,7 @@ void func_001F6340(void) {
         range = radius + item->radius;
         func_001F4318(&d, pos, item->model + 8);
         d.w = 0.0f;
-        dist = sqrtf(FieldVecDot(&d, &d));
+        dist = sqrtf(VuVecDot(&d, &d));
         if (dist < range) {
             if (!(item->state & 2)) {
                 if (!(D_002397F4 & 1)) {

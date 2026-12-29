@@ -1,6 +1,6 @@
 #include "common.h"
 
-f32 CamWrapAngle180(f32 a) {
+f32 CamAngleWrap180(f32 a) {
     if (a > 0.0f) {
         while (a > 180.0f) {
             a -= 360.0f;

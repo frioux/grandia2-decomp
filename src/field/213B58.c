@@ -2,8 +2,8 @@
 #include "field_camera.h"
 
 extern s32 D_0023AED4;
-extern s32 func_00178DD0();
-extern void func_00179D58();
+extern s32 DebugGetMode();
+extern void DebugMoveLeaderHeight();
 extern void func_00212D90();
 extern void func_00212F50(CamPad *, FieldCamera *);
 extern CamPad *gFieldPad;
@@ -19,8 +19,8 @@ void CamPadUpdate(void) {
     func_00212F50(gFieldPad, camera);
     CamPadZoom(gFieldPad, camera);
     CamPadTilt(gFieldPad, camera);
-    func_00179D58();
-    if ((gFieldPad->held & CAM_PAD_STICK) && (func_00178DD0() == 0)) {
+    DebugMoveLeaderHeight();
+    if ((gFieldPad->held & CAM_PAD_STICK) && (DebugGetMode() == 0)) {
         func_00212D90();
     }
 }

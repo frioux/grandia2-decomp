@@ -27,8 +27,8 @@ typedef struct Chr {
     s32 area;
 } Chr;
 
-f32 FieldVecDot(Vec4 *, Vec4 *);
-f32 FieldInvSqrt(f32);
+f32 VuVecDot(Vec4 *, Vec4 *);
+f32 InvSqrt(f32);
 
 #define SQRT(x) sqrtf(x)
 
@@ -53,8 +53,8 @@ s32 ChrTenantMoveToward(Chr *c, f32 *tgt, s32 n, s32 k) {
     d.z = tgt[2] - pos[2];
     d.w = 0.0f;
     if (c->flags & 0x2000) {
-        sq = FieldVecDot(&d, &d);
-        inv = FieldInvSqrt(sq);
+        sq = VuVecDot(&d, &d);
+        inv = InvSqrt(sq);
         len = SQRT(sq);
         if (n < len) {
             s = inv * n;
@@ -100,8 +100,8 @@ s32 ChrTenantMoveToward(Chr *c, f32 *tgt, s32 n, s32 k) {
         c->vel[2] = d.z;
         return 0;
     }
-    sq = FieldVecDot(&d, &d);
-    inv = FieldInvSqrt(sq);
+    sq = VuVecDot(&d, &d);
+    inv = InvSqrt(sq);
     len = SQRT(sq);
     if (!(c->flags & 4)) {
         d.y = tgt[1] - pos[1];

@@ -54,9 +54,9 @@ extern s32 (*D_0023AF28[2])(f32 *, f32);
 extern void func_002170A0(void);
 extern void func_002148B0();
 extern void MtxLoad();
-extern void FieldNodeTranslate();
-extern void FieldNodeRotate();
-extern void FieldNodeScale();
+extern void MtxTranslateVec();
+extern void MtxRotateVec();
+extern void MtxScaleV();
 extern S216FB0 *func_00217028(S217190 *, s32);
 extern void FieldNodeDraw(void *);
 extern void func_002178F0();
@@ -94,14 +94,14 @@ void func_00217190(S217190 *obj) {
             MtxLoad(obj->child);
         }
         if (!(mask & 1)) {
-            FieldNodeTranslate(obj->unk8);
+            MtxTranslateVec(obj->unk8);
         }
         if (!(mask & 2)) {
-            FieldNodeRotate(obj->unk14);
+            MtxRotateVec(obj->unk14);
         }
         if (!(mask & 4)) {
             D_0023AF10 = 1;
-            FieldNodeScale(obj->unk20);
+            MtxScaleV(obj->unk20);
         }
         found = 0;
         if (flags & 0x400) {

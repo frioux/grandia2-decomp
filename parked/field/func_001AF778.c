@@ -48,9 +48,9 @@ extern NJS_TEXANIM D_00241D60[];
 extern NJS_TEXANIM D_00241DF0[];
 extern NJS_TEXLIST gMenuTexList;
 extern NJS_TEXLIST gMenuTextTexList;
-extern void func_001A4190(s32 item, s32 page);
-extern void func_001A4220(s32 bank, s32 index);
-extern void func_001A5040(s32 member, s32 row);
+extern void MenuDrawItemDescription(s32 item, s32 page);
+extern void MenuDrawListedItemDescription(s32 bank, s32 index);
+extern void MenuDrawEquipment(s32 member, s32 row);
 extern void func_001B8C08(void);
 extern void func_001BA118(s32 item, s32 count, f32 x, f32 y);
 extern void func_001BA210(s32 item, s32 value, f32 x, f32 y);
@@ -136,7 +136,7 @@ void func_001AF778(void) {
             D_002373E4 = (D_002373E4 & (~0x20)) | 0x10;
         } else
             if (D_002373E4 & 0x10) {
-            func_001A5040(id, 14);
+            MenuDrawEquipment(id, 14);
             D_002373E4 &= ~0x10;
         }
             func_001BBCC8(D_00241DF0, 2, (who * 148.0f) + 40.0f, 120.0f - __builtin_fabsf((gMenuFrame % 24) - 12.0f));
@@ -197,7 +197,7 @@ void func_001AF778(void) {
                 D_002373E4 = (D_002373E4 & (~0x20)) | 0x10;
             } else
                 if (D_002373E4 & 0x10) {
-                func_001A5040(id, 14);
+                MenuDrawEquipment(id, 14);
                 D_002373E4 &= ~0x10;
             }
             func_001BBEA8(screen->list.window.width, 0x18, screen->list.window.x, ((screen->list.window.y + 48.0f) + (slot * 48.0f)) + 16.0f);
@@ -279,10 +279,10 @@ void func_001AF778(void) {
                         value = m->element[5];
                         break;
                 }
-                func_001A4190(value, 0);
+                MenuDrawItemDescription(value, 0);
             } else
                 if (gMenuPage == 0x2200) {
-                func_001A4220(slot, entry);
+                MenuDrawListedItemDescription(slot, entry);
             }
         } else
             if (D_002373E4 & 0x80) {

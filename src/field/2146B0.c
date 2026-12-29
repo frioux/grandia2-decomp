@@ -1,16 +1,16 @@
 #include "common.h"
 #include "slots.h"
 
-extern void FieldMatrixRotate(void);
+extern void MtxRotateXYZ(void);
 extern void MtxTransScale(f32, f32, f32);
 extern s32 D_002450E0;
 extern s32 D_002450F0;
 
 void func_002146B0(void) {
-    FieldMatrixRotate();
+    MtxRotateXYZ();
 }
 
-void FieldNodeScale(void) {
+void MtxScaleV(void) {
     njScaleV();
 }
 

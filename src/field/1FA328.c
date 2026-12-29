@@ -14,22 +14,22 @@ typedef struct {
 
 extern Pad *gFieldPad2;
 extern s8 D_002397FD;
-extern void ScriptFlagSetBit(s32, s32, s32);
+extern void EvtSystemFlagSet(s32, s32, s32);
 extern s32 ScriptFlagTestBit(s32, s32, s32);
 
 void func_001FA330(void) {
     if ((gFieldPad2->held & 0x202) == 0x202 && (gFieldPad2->pressed & 8)) {
         if (D_002397FD == 1) {
             D_002397FD = 0;
-            ScriptFlagSetBit(0x19, 7, 0);
+            EvtSystemFlagSet(0x19, 7, 0);
         } else if (ScriptFlagTestBit(0x19, 6, 1) != 0) {
             D_002397FD = ~D_002397FD & 1;
-            ScriptFlagSetBit(0x19, 7, D_002397FD);
+            EvtSystemFlagSet(0x19, 7, D_002397FD);
         }
     }
 }
 
-extern void func_0019C3A8(void);
+extern void SndUpdateSlots(void);
 extern void func_001A8CB0(void);
 extern void FieldDebugMenu(void);
 extern void func_001F7510(void);
@@ -101,7 +101,7 @@ s32 FieldFrameTick(void) {
         FieldStateMap1000();
         break;
     }
-    func_0019C3A8();
+    SndUpdateSlots();
     func_00221FF0();
     FieldReadUpdate();
     return 0;

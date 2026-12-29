@@ -39,9 +39,9 @@ typedef struct FieldNode {
     f32 scrollV;
 } FieldNode;
 
-extern void FieldNodeTranslate(f32 *pos);
-extern void FieldNodeRotate(s32 *angle);
-extern void FieldNodeScale(f32 *scale);
+extern void MtxTranslateVec(f32 *pos);
+extern void MtxRotateVec(s32 *angle);
+extern void MtxScaleV(f32 *scale);
 extern void FieldNodeDraw(FieldNode *node);
 
 #endif

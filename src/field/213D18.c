@@ -25,7 +25,7 @@ void *CamScrGet(s32 arg0) {
 
 extern s32 camScrState;
 extern s32 D_00249318;
-extern void ScriptFlagSetBit(s32, s32, s32);
+extern void EvtSystemFlagSet(s32, s32, s32);
 extern s32 ScriptFlagTestBit(s32, s32, s32);
 extern void *CamScrGet(s32);
 extern s32 CamScrExec(s32, u8 *, void *);
@@ -33,16 +33,16 @@ extern s32 CamScrExec(s32, u8 *, void *);
 void CamScrUpdate(void) {
     switch (camScrState) {
     case 0:
-        ScriptFlagSetBit(0x18, 0, 0);
-        ScriptFlagSetBit(0x18, 1, 0);
+        EvtSystemFlagSet(0x18, 0, 0);
+        EvtSystemFlagSet(0x18, 1, 0);
         return;
     case 2:
-        ScriptFlagSetBit(0x18, 1, 0);
+        EvtSystemFlagSet(0x18, 1, 0);
         camScrState = CamScrExec(camScrState, (u8 *)&camField, 0);
         break;
     case 1:
-        ScriptFlagSetBit(0x18, 0, 1);
-        ScriptFlagSetBit(0x18, 1, 0);
+        EvtSystemFlagSet(0x18, 0, 1);
+        EvtSystemFlagSet(0x18, 1, 0);
         {
             void *script = CamScrGet(D_00249318);
 
@@ -61,13 +61,13 @@ void CamScrUpdate(void) {
     }
     switch (camScrState) {
     case 0:
-        ScriptFlagSetBit(0x18, 0, 0);
+        EvtSystemFlagSet(0x18, 0, 0);
         return;
     case 2:
-        ScriptFlagSetBit(0x18, 1, 0);
+        EvtSystemFlagSet(0x18, 1, 0);
         return;
     case 3:
-        ScriptFlagSetBit(0x18, 1, 1);
+        EvtSystemFlagSet(0x18, 1, 1);
         return;
     case 4:
         camScrState = 0;

@@ -60,7 +60,7 @@ extern Member *func_001CEE38(s32);
 extern s32 func_001D3E08(void);
 extern Actor *ChrTenantGet(s32);
 extern void func_001F4318(Vec4 *, f32 *, f32 *);
-extern f32 FieldVecDot(Vec4 *, Vec4 *);
+extern f32 VuVecDot(Vec4 *, Vec4 *);
 extern void func_001F57E0(Model *, s32, f32);
 extern void func_001DA0C0(Actor *);
 extern void MsgRequest(u16, s32);
@@ -91,7 +91,7 @@ Actor *FieldFindTalkTarget(void) {
 
             func_001F4318(&delta, leader->model->position, actor->model->position);
             delta.w = 0;
-            distance = sqrtf(FieldVecDot(&delta, &delta));
+            distance = sqrtf(VuVecDot(&delta, &delta));
             if (distance < reach + other && distance < best) {
                 best = distance;
                 nearest = actor;

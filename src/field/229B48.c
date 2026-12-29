@@ -1,18 +1,5 @@
 #include "common.h"
 
-extern u8 gphWipe[];
-extern s8 D_00239ECC;
-extern void NoteLogAdd(s32, s32);
-extern void func_00229C38(void *);
-extern void func_00229D58(void *);
-extern void func_00229EB0(void *);
-extern void func_0022A068(void *);
-extern void func_0022A810(void *);
-
-u8 *func_00229B48(void) {
-    return gphWipe;
-}
-
 typedef struct {
     s8 active;
     s8 state;
@@ -22,6 +9,17 @@ typedef struct {
 } Sequence;
 
 extern Sequence gphWipe;
+extern s8 D_00239ECC;
+extern void NoteLogAdd(s32, s32);
+extern void func_00229C38(void *);
+extern void func_00229D58(void *);
+extern void func_00229EB0(void *);
+extern void func_0022A068(void *);
+extern void func_0022A810(void *);
+
+u8 *func_00229B48(void) {
+    return (u8 *)&gphWipe;
+}
 
 void func_00229B58(void) {
     s32 state;

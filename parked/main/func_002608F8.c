@@ -7,17 +7,17 @@ extern volatile s32 D_00420B00;
 extern volatile s32 D_00420B10[];
 extern volatile u8 D_00420B80[][0x200000];
 extern volatile s32 D_002E70D8;
-extern void func_002A54E8(s32);
-extern void func_002A5550(void);
+extern void DisableIntc(s32);
+extern void EnableIntc(void);
 
 s32 func_002608F8(void) {
     while (1) {
         if ((D_00420B10[D_00420B00] == 0) || (D_00420B10[D_00420B00] == 4)) {
-            func_002A54E8(2);
+            DisableIntc(2);
             D_00420B10[D_00420B00] = 1;
             D_00820B80 = (u32 *) D_00420B80[D_00420B00];
             gsPacketPtr = D_00820B80;
-            func_002A5550();
+            EnableIntc();
             break;
         }
         if (D_00420B10[D_00420B00] == 1) {

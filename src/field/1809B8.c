@@ -3,16 +3,16 @@
 #include "field_debug.h"
 #include "slots.h"
 
-f32 FieldInvSqrt(f32 x);
+f32 InvSqrt(f32 x);
 
 /* Snaps a direction to whichever of the four axis directions in the ground
  * plane it is nearest; y is kept. */
-void func_001809B8(f32 *in, f32 *out) {
+void VecSnapToAxisD(f32 *in, f32 *out) {
     f32 x = *in++;
     f32 y = in[0];
     f32 z = in[1];
     f32 lengthSq = x * x + z * z;
-    f32 scale = FieldInvSqrt(lengthSq);
+    f32 scale = InvSqrt(lengthSq);
     f32 angle;
 
     z *= scale;
@@ -45,8 +45,8 @@ extern u16 gMsgNotedId; /* that message's id */
 s32 func_002220D8(void);
 void func_00222518(f32 *a, f32 *b);
 void MsgClose(void);
-void func_00191D40(void);
-void func_00191D70(void);
+void MsgFrameUpdate(void);
+void MsgFrameDraw(void);
 
 typedef struct {
     u8 flags;
@@ -120,7 +120,7 @@ void DebugSoundPage(void) {
     showStep = 0;
     sound = &(**(DebugSound ***)0x104000)[D_0023670C];
     if (gFieldPad->held & 0x200) {
-        if (gFieldPad->unkC & 0x10000) {
+        if (gFieldPad->down & 0x10000) {
             if (gFieldPad->pressed & 0x10) {
                 D_002459A4--;
             }

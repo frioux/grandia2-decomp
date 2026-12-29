@@ -38,10 +38,10 @@ extern s32 D_00239830;
 extern Member *gMembers;
 extern Pad *gFieldPad;
 extern u8 gFieldShopOpen;
-extern void func_0019FA00(s32 text, void *window, s32 line, s32 flags);
+extern void TextDrawSjisProportional(s32 text, void *window, s32 line, s32 flags);
 extern void func_001A3E50(s32 flag);
-extern void func_001A3FE0(s32 item, s32 page);
-extern void func_001A4190(s32 item, s32 page);
+extern void MenuDrawItemName(s32 item, s32 page);
+extern void MenuDrawItemDescription(s32 item, s32 page);
 extern void func_001AA908(void);
 extern void func_001C2A88(void);
 extern void func_001C2C08(s32 screen);
@@ -239,8 +239,8 @@ void func_001C1790(void) {
             if (gFieldPad->press & 0xF0) {
             if (item != D_00246BC8.item) {
                 MsgPlaySound(1);
-                func_001A3FE0(gMenuItemLists[(group << 8) + item], 9);
-                func_001A4190(gMenuItemLists[(group << 8) + item], 0);
+                MenuDrawItemName(gMenuItemLists[(group << 8) + item], 9);
+                MenuDrawItemDescription(gMenuItemLists[(group << 8) + item], 0);
             } else {
                 MsgPlaySound(4);
             }
@@ -295,7 +295,7 @@ void func_001C1790(void) {
                 }
             }
             if (asked != 0) {
-                func_0019FA00(D_00238970, gMenuTextTexList, 0xA, 0x100);
+                TextDrawSjisProportional(D_00238970, gMenuTextTexList, 0xA, 0x100);
             }
         } else
             if (gFieldPad->press & 2) {
@@ -329,12 +329,12 @@ void func_001C1790(void) {
                     MsgPlaySound(0xB);
                     func_001C3DC0(D_00238268, group);
                     func_001C8998(member, -1, *((s16 *) (&gMenuItemLists[(group << 8) + item])), 1);
-                    func_0019FA00(D_00238970, gMenuTextTexList, 0xA, 0x100);
+                    TextDrawSjisProportional(D_00238970, gMenuTextTexList, 0xA, 0x100);
                 } else {
                     MsgPlaySound(4);
                 }
             } else {
-                func_0019FA00(D_00238974, gMenuTextTexList, 0xA, 0x100);
+                TextDrawSjisProportional(D_00238974, gMenuTextTexList, 0xA, 0x100);
                 asked = 2;
                 MsgPlaySound(4);
             }
@@ -464,8 +464,8 @@ sellItem = gMenuItemListCounts[sellGroup] - 6;
             if (gFieldPad->press & 0xF0) {
             if (sellItem != D_00246BC8.sellItem) {
                 MsgPlaySound(1);
-                func_001A3FE0(gMenuItemLists[(sellGroup << 8) + sellItem], 9);
-                func_001A4190(gMenuItemLists[(sellGroup << 8) + sellItem], 0);
+                MenuDrawItemName(gMenuItemLists[(sellGroup << 8) + sellItem], 9);
+                MenuDrawItemDescription(gMenuItemLists[(sellGroup << 8) + sellItem], 0);
             } else {
                 MsgPlaySound(4);
             }
@@ -509,7 +509,7 @@ sellItem = gMenuItemListCounts[sellGroup] - 6;
                 r = func_001C57C0(gMenuItemLists[(sellGroup << 8) + sellItem], 0, 1);
             }
             if (r != (-1)) {
-                func_0019FA00(D_00238970, gMenuTextTexList, 0xA, 0x100);
+                TextDrawSjisProportional(D_00238970, gMenuTextTexList, 0xA, 0x100);
                 asked = 1;
                 func_001C2A88();
                 MsgPlaySound(0xB);
@@ -540,8 +540,8 @@ sellItem = gMenuItemListCounts[sellGroup] - 6;
                 func_001C3DC0(D_00238268, sellGroup);
             }
             func_001C3DC0(D_00238268, sellGroup);
-            func_001A3FE0(gMenuItemLists[(sellGroup << 8) + sellItem], 9);
-            func_001A4190(gMenuItemLists[(sellGroup << 8) + sellItem], 0);
+            MenuDrawItemName(gMenuItemLists[(sellGroup << 8) + sellItem], 9);
+            MenuDrawItemDescription(gMenuItemLists[(sellGroup << 8) + sellItem], 0);
         } else
             if (gFieldPad->press & 2) {
             MsgPlaySound(3);

@@ -23,7 +23,7 @@ typedef struct {
     u8 pad1[7];
 } S23B188;
 
-extern void func_00208BF0(void *);
+extern void FieldHeapFree(void *);
 extern S23B184 *D_0023B184;
 extern S23B188 *D_0023B188;
 extern s32 D_0023B18C;
@@ -35,9 +35,9 @@ extern s32 D_0023B1C8;
 
 void func_00223798(void) {
     if (D_0023B1A0 > 0) {
-        func_00208BF0((void *)D_0023B18C);
-        func_00208BF0(D_0023B188);
-        func_00208BF0(D_0023B184);
+        FieldHeapFree((void *)D_0023B18C);
+        FieldHeapFree(D_0023B188);
+        FieldHeapFree(D_0023B184);
         D_0023B18C = 0;
         D_0023B188 = 0;
         D_0023B184 = 0;

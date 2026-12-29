@@ -56,9 +56,9 @@ extern NJS_TEXANIM D_00241DF0[];
 extern NJS_TEXLIST gMenuTexList;
 extern NJS_TEXLIST gMenuTextTexList;
 extern NJS_TEXLIST gMenuHeadingTexList;
-extern void func_0019FA00(s32 text, void *window, s32 line, s32 flags);
-extern void func_001A5618(s32 member, s32 index);
-extern void func_001A5780(s32 member, s32 row, s32 count);
+extern void TextDrawSjisProportional(s32 text, void *window, s32 line, s32 flags);
+extern void MenuDrawSetSkillName(s32 member, s32 index);
+extern void MenuDrawMemberSets(s32 member, s32 row, s32 count);
 extern void func_001B8C08(void);
 extern void func_001BA118(s32 item, s32 count, f32 x, f32 y);
 extern void func_001BA838(SkillPlace *place, s32 member, s32 slot);
@@ -126,7 +126,7 @@ void func_001B3528(void) {
             D_002373E4 = (D_002373E4 & (~0x20)) | 0x10;
         } else
             if (D_002373E4 & 0x10) {
-            func_001A5780(id, 4, m->count);
+            MenuDrawMemberSets(id, 4, m->count);
             D_002373E4 &= ~0x10;
         }
 { s32 t = gMenuFrame; func_001BBCC8(D_00241DF0, 2, (who * 148.0f) + 40.0f, 120.0f - __builtin_fabsf((t % 24) - 12.0f)); }
@@ -169,7 +169,7 @@ void func_001B3528(void) {
                 D_002373E4 = (D_002373E4 & (~0x20)) | 0x10;
             } else
                 if (D_002373E4 & 0x10) {
-                func_001A5780(id, 4, m->count);
+                MenuDrawMemberSets(id, 4, m->count);
                 D_002373E4 &= ~0x10;
             }
             func_001BBEA8(0x108, 0x28, screen->list.window.x, (screen->list.window.y + 48.0f) + (slot * 40.0f));
@@ -217,13 +217,13 @@ void func_001B3528(void) {
             D_002373E4 &= ~0x40;
             if (gMenuPage == 0x5100) {
                 if (m->equipped[slot] != 0) {
-                    func_001A5618(m->equipped[slot], m->slot[slot]);
+                    MenuDrawSetSkillName(m->equipped[slot], m->slot[slot]);
                 } else {
-                    func_0019FA00(D_002388E4, &gMenuHeadingTexList, 0, 0x200);
+                    TextDrawSjisProportional(D_002388E4, &gMenuHeadingTexList, 0, 0x200);
                 }
             } else
                 if (gMenuPage == 0x5200) {
-                func_001A5618(D_00246908[entry], level);
+                MenuDrawSetSkillName(D_00246908[entry], level);
             }
         } else
             if (D_002373E4 & 0x80) {

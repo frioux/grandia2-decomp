@@ -52,7 +52,7 @@ extern s16 func_001FCDE8(void);
 extern void *MapEntranceGetCurrent(void);
 extern void func_00213360(FieldCamera *);
 extern void func_00213F30(void);
-extern void ScriptFlagSetBit(s32, s32, s32);
+extern void EvtSystemFlagSet(s32, s32, s32);
 
 void CamRoomInit(void) {
     S212908Room *room;
@@ -127,8 +127,8 @@ void CamRoomInit(void) {
     func_00213F30();
     CamScrSaveCamera(1);
     camScrState = 0;
-    ScriptFlagSetBit(0x18, 0, 0);
-    ScriptFlagSetBit(0x18, 1, 0);
+    EvtSystemFlagSet(0x18, 0, 0);
+    EvtSystemFlagSet(0x18, 1, 0);
     D_00249368 = 0;
     CamPadTurnReset();
 }

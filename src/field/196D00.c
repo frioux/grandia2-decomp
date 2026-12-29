@@ -4,7 +4,7 @@
 extern u8 D_00236DFD;    /* result of the script's last condition */
 extern u8 *D_00236E34;   /* the map's message data */
 
-u8 *func_00192618(u8 *p, u16 *value); /* reads a little-endian u16 */
+u8 *EvtScnrReadU16(u8 *p, u16 *value); /* reads a little-endian u16 */
 
 /* Script command 3: jumps. The high nibble of the first operand says how. */
 u8 *MsgCommandJump(u8 *p) {
@@ -12,7 +12,7 @@ u8 *MsgCommandJump(u8 *p) {
     u8 op;
 
     op = *p;
-    p = func_00192618(p + 1, &offset);
+    p = EvtScnrReadU16(p + 1, &offset);
     switch (op >> 4) {
     case 0: /* return */
         if (gWin.scriptReturn[1] != (u8 *)-1) {

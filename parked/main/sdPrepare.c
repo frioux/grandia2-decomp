@@ -106,7 +106,7 @@ extern s32 sdFindStream(s32 channel);
 extern s32 sdRelease(SdHandle *h);
 extern s32 sdFindStz(s32 channel, s32 key, s32 *sectors);
 extern void printf(char *, ...);
-extern s32 func_0029C9D0(void *, void *, s32);
+extern s32 strncmp(void *, void *, s32);
 extern void scePrintf(char *, ...);
 
 s32 sdPrepare(SdPrepareRequest *request) {
@@ -207,7 +207,7 @@ s32 sdPrepare(SdPrepareRequest *request) {
         while (0);
             request->sound = header->sound;
             for (i = 0x10; i < 0x1000; i += 0x10) {
-            if (func_0029C9D0(&D_003F4F80[i], D_004018D8, 4) == 0) {
+            if (strncmp(&D_003F4F80[i], D_004018D8, 4) == 0) {
                 goto marked;
             }
         }

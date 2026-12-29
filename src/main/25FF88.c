@@ -55,7 +55,7 @@ extern DBuff gsDoubleBuffer;
 extern DBuff gsDoubleBuffer2;
 extern volatile s32 D_0040FF68;
 void sceGsResetGraph(s16, s16, s16, s16);
-void func_00285788(DBuff *, s16, s16, s16, s16, s16, s16);
+void sceGsSetDefDBuff(DBuff *, s16, s16, s16, s16, s16, s16);
 void func_00277348(s32, s32);
 void func_0025FF40(s32, s32, s32, s32);
 void FlushCache(s32);
@@ -66,8 +66,8 @@ void func_00285A20(DBuff *, s32);
 /* set up the two 640x448 display buffer pairs */
 void func_0025FF98(void) {
     sceGsResetGraph(0, 1, 2, 0);
-    func_00285788(&gsDoubleBuffer, 0, 0x280, 0x1C0, 2, 0x3A, 1);
-    func_00285788(&gsDoubleBuffer2, 0, 0x280, 0x1C0, 2, 0x3A, 0);
+    sceGsSetDefDBuff(&gsDoubleBuffer, 0, 0x280, 0x1C0, 2, 0x3A, 1);
+    sceGsSetDefDBuff(&gsDoubleBuffer2, 0, 0x280, 0x1C0, 2, 0x3A, 0);
     gsDoubleBuffer.disp[0].dispfb.FBP = 0;
     gsDoubleBuffer.disp[1].dispfb.FBP = 0x8C;
     gsDoubleBuffer.draw0.frame.FBP = 0x8C;

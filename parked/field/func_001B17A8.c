@@ -91,10 +91,10 @@ extern NJS_TEXANIM D_00241D60[];
 extern NJS_TEXANIM D_00241DF0[];
 extern NJS_TEXLIST gMenuTexList;
 extern s32 EvtScnrFlagGet(s32 flag);
-extern void func_001A4248(s32 item, s32 value);
+extern void MenuDrawItemHelp(s32 item, s32 value);
 extern void func_001A4E50(s32 item, s32 index);
-extern void func_001A50D0(s8 id, u16 level);
-extern void func_001A5618(s32 item, s32 index);
+extern void MenuDrawSkillName(s8 id, u16 level);
+extern void MenuDrawSetSkillName(s32 item, s32 index);
 extern void func_001B8C08(void);
 extern void func_001B9518(Place *place, s32 state, s32 who, s32 level);
 extern void func_001B97F0(s32 member, f32 x, f32 y);
@@ -218,7 +218,7 @@ void func_001B17A8(void) {
             D_002373E4 &= ~0x40;
             {
                 Cast *cast = D_0023A380[id + 1];
-                func_001A50D0(cast[row].id, cast[row].level);
+                MenuDrawSkillName(cast[row].id, cast[row].level);
             }
         } else
             if (D_002373E4 & 0x80) {
@@ -271,8 +271,8 @@ void func_001B17A8(void) {
             func_001B8C08();
             if (D_002373E4 & 0x40) {
             D_002373E4 &= ~0x40;
-            func_001A4248(D_00246908[entry], 0xE);
-            func_001A5618(D_00246908[entry], slot);
+            MenuDrawItemHelp(D_00246908[entry], 0xE);
+            MenuDrawSetSkillName(D_00246908[entry], slot);
         } else
             if (D_002373E4 & 0x80) {
             D_002373E4 = (D_002373E4 & (~0x80)) | 0x40;
@@ -374,7 +374,7 @@ void func_001B17A8(void) {
             func_001B8C08();
             if (D_002373E4 & 0x40) {
             D_002373E4 &= ~0x40;
-            func_001A4248(D_002468C0[egg], 0xE);
+            MenuDrawItemHelp(D_002468C0[egg], 0xE);
             func_001A4E50(D_002468C0[egg], spell);
         } else
             if (D_002373E4 & 0x80) {

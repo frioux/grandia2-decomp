@@ -21,8 +21,8 @@ typedef struct Vec4 {
     f32 w;
 } __attribute__((aligned(16))) Vec4;
 
-f32 FieldVecDot(Vec4 *, Vec4 *);
-f32 FieldInvSqrt(f32);
+f32 VuVecDot(Vec4 *, Vec4 *);
+f32 InvSqrt(f32);
 
 /* Sets the velocity towards a place on the ground, at most n a frame; says
  * whether it is still further off than that. */
@@ -34,8 +34,8 @@ s32 func_001D9DC8(Mover *o, f32 *tgt, s32 n, s32 k) {
     d.y = 0.0f;
     d.z = tgt[2] - o->model->pos[2];
     d.w = 0.0f;
-    inv = FieldInvSqrt(FieldVecDot(&d, &d));
-    len = sqrtf(FieldVecDot(&d, &d));
+    inv = InvSqrt(VuVecDot(&d, &d));
+    len = sqrtf(VuVecDot(&d, &d));
     if ((f32)n < len) {
         o->speed = n;
         o->vel[0] = d.x * inv * n * k;

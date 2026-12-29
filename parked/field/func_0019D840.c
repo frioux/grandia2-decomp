@@ -15,8 +15,8 @@ extern char D_0023FFE0[];
 extern f32 D_00239E08;
 extern f32 D_0023722C;
 
-s32 func_0019C318(void);
-s32 func_0019C5A0(s32 type);
+s32 SndSlotAlloc(void);
+s32 SndLimitGet(s32 type);
 void NoteLogAdd(s32 code, char *note);
 void MtxTransformFull(f32 *out, f32 *in);
 

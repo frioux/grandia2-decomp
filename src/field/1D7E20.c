@@ -50,8 +50,8 @@ typedef struct {
 extern void func_001CF6A8(void *trail, f32 *pos, s32 value);
 extern s32 ChrTenantFindAreaPoint(Act001D7E20 *o, f32 *pos, s32 arg2);
 extern void ChrTenantAreaGetPoint(Act001D7E20 *o, s32 motion, f32 *pos);
-extern f32 FieldVecDot(f32 *a, f32 *b);
-extern f32 FieldInvSqrt(f32 x);
+extern f32 VuVecDot(f32 *a, f32 *b);
+extern f32 InvSqrt(f32 x);
 
 s32 func_001D7E20(void *arg0, Act001D7E20 *o, s32 mode, s32 frames) {
     f32 pos[3];
@@ -112,8 +112,8 @@ s32 func_001D7E20(void *arg0, Act001D7E20 *o, s32 mode, s32 frames) {
         d[1] = o->pos[1] - m->pos[1];
         d[2] = o->pos[2] - m->pos[2];
         d[3] = 0;
-        FieldInvSqrt(FieldVecDot(d, d));
-        o->unk14 = sqrtf(FieldVecDot(d, d));
+        InvSqrt(VuVecDot(d, d));
+        o->unk14 = sqrtf(VuVecDot(d, d));
         o->unk18 = d[0];
         o->unk1C = d[1];
         o->unk20 = d[2];

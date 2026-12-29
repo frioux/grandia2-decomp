@@ -25,8 +25,8 @@ typedef struct  {
     f32 size[3];
 } Box1D15A8;
 extern f32 D_00238AA8[6][4];
-extern void FieldNodeTranslate(f32 *v);
-extern void FieldNodeRotate(u8 *rot);
+extern void MtxTranslateVec(f32 *v);
+extern void MtxRotateVec(u8 *rot);
 extern void MtxTransformFull(f32 *v, f32 *out);
 extern f32 D_00246D74;
 extern f32 D_00246D78;
@@ -106,8 +106,8 @@ s32 func_001D1870(f32 *at, Box1D15A8 *box, f32 reach) {
             c[3] = 1.0f;
             v[3] = 0;
             (*((void (**)()) njUnitMatrixSlot))(0, flags);
-            FieldNodeTranslate(c);
-            FieldNodeRotate(box->rot);
+            MtxTranslateVec(c);
+            MtxRotateVec(box->rot);
             MtxTransformFull(v, v);
             MtxTransformFull(w, w);
             px = w[0];

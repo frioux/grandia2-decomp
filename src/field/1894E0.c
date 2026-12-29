@@ -2,16 +2,16 @@
 #include "field_msg.h"
 #include "slots.h"
 
-f32 FieldInvSqrt(f32 x);
+f32 InvSqrt(f32 x);
 
 /* Snaps a direction to whichever of the four axis directions in the ground
  * plane it is nearest; y is kept. */
-void func_001894E0(f32 *in, f32 *out) {
+void VecSnapToAxisG(f32 *in, f32 *out) {
     f32 x = *in++;
     f32 y = in[0];
     f32 z = in[1];
     f32 lengthSq = x * x + z * z;
-    f32 scale = FieldInvSqrt(lengthSq);
+    f32 scale = InvSqrt(lengthSq);
     f32 angle;
 
     z *= scale;
@@ -44,8 +44,8 @@ extern u16 gMsgNotedId; /* that message's id */
 s32 func_002220D8(void);
 void func_00222518(f32 *a, f32 *b);
 void MsgClose(void);
-void func_00191D40(void);
-void func_00191D70(void);
+void MsgFrameUpdate(void);
+void MsgFrameDraw(void);
 
 typedef struct {
     f32 x, y, z;
@@ -58,7 +58,7 @@ typedef struct {
     Point moved;
 } Tracked;
 
-void func_00189608(Tracked *t, Point *to) {
+void ObjMoveToC(Tracked *t, Point *to) {
     f32 x, y, z;
 
     z = to->z;

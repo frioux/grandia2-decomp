@@ -27,7 +27,7 @@ extern s32 printf(const char *, ...);
 extern char D_003FD5F8[];
 extern void D_0025FB68(void);
 extern void func_002A4740(s32, void (*)(void), s32);
-extern void func_002A5550(s32);
+extern void EnableIntc(s32);
 
 void func_00260238(void) {
     ThreadParam p;
@@ -55,5 +55,5 @@ void func_00260238(void) {
     }
     func_00260A40();
     func_002A4740(2, D_0025FB68, 0);
-    func_002A5550(2);
+    EnableIntc(2);
 }

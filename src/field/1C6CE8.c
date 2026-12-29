@@ -1,8 +1,8 @@
 #include "common.h"
 #include "slots.h"
 
-extern f32 FieldVecDot(f32 *a, f32 *b);
-extern f32 FieldInvSqrt(f32 x);
+extern f32 VuVecDot(f32 *a, f32 *b);
+extern f32 InvSqrt(f32 x);
 
 /* step a point on the ground toward another; 1 when it is there */
 s32 func_001C6CE8(f32 *pos, f32 *to, s32 step) {
@@ -13,8 +13,8 @@ s32 func_001C6CE8(f32 *pos, f32 *to, s32 step) {
     v[1] = 0;
     v[3] = 0;
     v[2] = to[1] - pos[1];
-    n = FieldInvSqrt(FieldVecDot(v, v));
-    if (sqrtf(FieldVecDot(v, v)) > step) {
+    n = InvSqrt(VuVecDot(v, v));
+    if (sqrtf(VuVecDot(v, v)) > step) {
         pos[0] += v[0] * n * step;
         pos[1] += v[2] * n * step;
         return 0;

@@ -41,8 +41,8 @@ extern AreaList *D_00238EF0;
 
 s32 EvtAreaGetCount(void);
 Area *EvtAreaGet(s32);
-void FieldMatrixTranslate(Vec4 *);
-void FieldMatrixRotate(s32, s32, s32);
+void MtxSetTranslationVec(Vec4 *);
+void MtxRotateXYZ(s32, s32, s32);
 void MtxTransformFull(Vec4 *, Vec4 *);
 
 /* Lists the solid areas near a sphere. */
@@ -77,8 +77,8 @@ void func_001DD1B0(f32 *pos, f32 r) {
                 ofs.z = a->ofs[2];
                 ofs.w = 1.0f;
                 njUnitMatrix(0);
-                FieldMatrixTranslate(&at);
-                FieldMatrixRotate(a->rot[0], a->rot[1], a->rot[2]);
+                MtxSetTranslationVec(&at);
+                MtxRotateXYZ(a->rot[0], a->rot[1], a->rot[2]);
                 MtxTransformFull(&ofs, &ofs);
                 x = ofs.x;
                 y = ofs.y;

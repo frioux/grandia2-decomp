@@ -33,7 +33,7 @@ extern f32 D_002471BC;
 
 Chr *func_001CEE38(s32);
 Chr *func_0020D248(s32);
-void ScriptFlagSetBit(s32, s32, s32);
+void EvtSystemFlagSet(s32, s32, s32);
 void func_00227B20(f32 *, Model *, s32);
 s32 func_001FCDE8(void);
 u8 *func_001CBB48(void);
@@ -52,7 +52,7 @@ void func_001F6CD0(Task *o) {
     case 1:
         if (o->time < 0) {
             o->state = 3;
-            ScriptFlagSetBit(0x19, 1, 1);
+            EvtSystemFlagSet(0x19, 1, 1);
         } else {
             c = func_001CEE38(0);
             h = func_0020D248(9);

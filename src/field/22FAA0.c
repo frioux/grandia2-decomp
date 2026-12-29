@@ -1,6 +1,6 @@
 #include "common.h"
 
-extern s32 func_00191E68(s32, s32);
+extern s32 ScriptVarRead(s32, s32);
 extern s16 D_0023B8D8;
 extern s16 D_0023B8DA;
 
@@ -33,6 +33,6 @@ void func_0022FAD0(S22FAC0_arg0 *arg0) {
 void func_0022FAE0(void) {
     if (D_0023B8D8 == 0) {
         D_0023B8D8 = 1;
-        D_0023B8DA = func_00191E68(0, 0x13) & 7;
+        D_0023B8DA = ScriptVarRead(0, 0x13) & 7;
     }
 }

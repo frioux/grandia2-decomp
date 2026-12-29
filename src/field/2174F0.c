@@ -30,15 +30,15 @@ void FieldNodeDraw(FieldNode *node) {
         skip = node->state;
         D_0023AF1C = node->command;
         if (!(skip & 1)) {
-            FieldNodeTranslate(node->pos);
+            MtxTranslateVec(node->pos);
         }
         if (!(skip & 2)) {
-            FieldNodeRotate(node->angle);
+            MtxRotateVec(node->angle);
         }
         if (!(skip & 4)) {
             D_0023AF10++;
             pushed = 1;
-            FieldNodeScale(node->scale);
+            MtxScaleV(node->scale);
         }
         {
             f32 u = node->scrollU;

@@ -7,7 +7,7 @@ struct _reent {
 extern struct _reent *_impure_ptr;
 extern char D_003FE1C8[];
 
-void func_0029A2A8(void *, const char *, ...);
+void fprintf(void *, const char *, ...);
 void *memset(void *, int, u32);
 void *memcpy(void *, const void *, u32);
 s32 func_0026FE68(s32, s32, u8 *, u8 *);
@@ -45,7 +45,7 @@ s32 func_00270290(s32 width, s32 height, u8 *src, u8 *dst) {
     }
     if (y == 11) {
         bad:
-        func_0029A2A8(_impure_ptr->errors, D_003FE1C8);
+        fprintf(_impure_ptr->errors, D_003FE1C8);
         return -1;
     }
     nx = ((width - 1) / 128) + 1;

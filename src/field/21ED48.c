@@ -21,13 +21,13 @@ retry:
         state = node->state;
         if (state & 0x40) {
             if (!(state & 1)) {
-                FieldNodeTranslate(node->pos);
+                MtxTranslateVec(node->pos);
             }
             if (!(state & 2)) {
-                FieldNodeRotate(node->angle);
+                MtxRotateVec(node->angle);
             }
             if (!(state & 4)) {
-                FieldNodeScale(node->scale);
+                MtxScaleV(node->scale);
             }
         } else {
             func_002177A0(node, D_0023AF58, D_0023AF54);

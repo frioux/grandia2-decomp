@@ -52,7 +52,7 @@ extern NJS_TEXLIST gMenuTextTexList;
 extern NJS_TEXLIST gMenuHeadingTexList;
 extern s32 func_001BEDE0(void);
 extern void func_001A14E8(s32 x, s32 y);
-extern void func_001A4718(s32 count, s32 *list);
+extern void MenuSortByRank(s32 count, s32 *list);
 extern void func_001B4E10(s32 time, f32 x, f32 y);
 extern void func_001B4FD0(NJS_POINT2 pos, s32 unused, s32 icon, s32 value);
 extern void func_001BBC70(NJS_TEXANIM *tanim, s32 n, f32 x, f32 y);
@@ -179,7 +179,7 @@ void func_001B5D18(void) {
                             list[count++] = j;
                         }
                     }
-                    func_001A4718(count, list);
+                    MenuSortByRank(count, list);
                     for (j = 0; j < count; j++) {
                         who = list[j];
                         pos.x = (windows.window[0].x + 48.0f) + (j * 132.0f);

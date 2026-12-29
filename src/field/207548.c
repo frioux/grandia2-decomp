@@ -22,7 +22,7 @@ s32 FieldGetState(void) {
     return gFieldState;
 }
 
-void ScriptFlagSetBit(s32 index, s32 bit, s32 value) {
+void EvtSystemFlagSet(s32 index, s32 bit, s32 value) {
     if (index >= 0) {
         if (index < 0x21) {
             gSaveData->flags[index] = (gSaveData->flags[index] & ~(1 << bit)) | (value << bit);

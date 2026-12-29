@@ -19,7 +19,7 @@ void CamScrTurnInterpStart(CamScrInterp *tween, s32 axis, CamScrInterpCmd *cmd, 
         case 1:
             tween->start = camera->yaw * 360.0 / 65536.0;
             v = tween->start;
-            tween->start = CamWrapAngle180(v);
+            tween->start = CamAngleWrap180(v);
             break;
         case 2:
             tween->start = camera->roll * 360.0 / 65536.0;
@@ -28,7 +28,7 @@ void CamScrTurnInterpStart(CamScrInterp *tween, s32 axis, CamScrInterpCmd *cmd, 
     } else {
         tween->start = CamScrArgFloat(cmd->from);
         if (axis == 1) {
-            tween->start = CamWrapAngle180(tween->start);
+            tween->start = CamAngleWrap180(tween->start);
         }
     }
     if (cmd->to == CAM_SCR_SAVESTART) {
@@ -59,7 +59,7 @@ void CamScrTurnInterpStart(CamScrInterp *tween, s32 axis, CamScrInterpCmd *cmd, 
         v = CamScrArgFloat(cmd->to);
         tween->end = v;
         if (axis == 1) {
-            tween->end = CamWrapAngle180(v);
+            tween->end = CamAngleWrap180(v);
         }
     }
     tween->total = cmd->total;

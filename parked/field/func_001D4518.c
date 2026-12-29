@@ -52,7 +52,7 @@ extern void func_001CF5F0(void *trail, f32 *pos, s32 frame);
 extern void func_001D4B08(Obj1D4518 *o);
 extern void func_001D3998(Model1D4518 *m, s32 motion);
 extern void func_001D39B0();
-extern f32 FieldInvSqrt(f32 x);
+extern f32 InvSqrt(f32 x);
 
 void func_001D4518(Obj1D4518 *o) {
     f32 next[4];
@@ -162,7 +162,7 @@ void func_001D4518(Obj1D4518 *o) {
     if (o->flags & 0x80) {
         len = (x * x) + (z * z);
         if (!(sqrtf(len) < 0.1f)) {
-            inv = FieldInvSqrt(len);
+            inv = InvSqrt(len);
             z *= inv;
             x *= inv;
             if (1.0f < z) {

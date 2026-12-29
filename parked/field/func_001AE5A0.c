@@ -54,7 +54,7 @@ extern NJS_TEXANIM D_00241D60[];
 extern NJS_TEXANIM D_00241DF0[];
 extern NJS_TEXLIST gMenuTexList;
 extern void func_001A4E50(s16 id, s32 index);
-extern void func_001A50D0(s8 arg0, u16 arg1);
+extern void MenuDrawSkillName(s8 arg0, u16 arg1);
 extern void func_001B8C08(void);
 extern void func_001B9518(SpellPlace *place, s32 state, s32 member, s32 level);
 extern void func_001B97F0(s32 member, f32 x, f32 y);
@@ -173,7 +173,7 @@ void func_001AE5A0(void) {
             if (row >= 6) {
                 func_001A4E50(m->egg, row - 6);
             } else {
-                func_001A50D0(entry->slots[row].unk0, entry->slots[row].unk2);
+                MenuDrawSkillName(entry->slots[row].unk0, entry->slots[row].unk2);
             }
         } else
             if (D_002373E4 & 0x80) {

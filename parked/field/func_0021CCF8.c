@@ -19,9 +19,9 @@ typedef struct S21CCF8 {
     struct S21CCF8 *child;
     struct S21CCF8 *next;
 } S21CCF8;
-extern void FieldNodeTranslate(u8 *);
-extern void FieldNodeRotate(u8 *);
-extern void FieldNodeScale(u8 *);
+extern void MtxTranslateVec(u8 *);
+extern void MtxRotateVec(u8 *);
+extern void MtxScaleV(u8 *);
 extern void MtxTransformFull(f32 *, f32 *);
 extern void func_0021CBD8(f32 *, f32 *, f32 *, f32);
 
@@ -45,13 +45,13 @@ void func_0021CCF8(S21CCF8 *node, f32 *center, f32 *radius) {
         njUnitMatrix(0);
         state = node->state;
         if (!(state & 1)) {
-            FieldNodeTranslate(node->unkC);
+            MtxTranslateVec(node->unkC);
         }
         if (!(state & 2)) {
-            FieldNodeRotate(node->unk18);
+            MtxRotateVec(node->unk18);
         }
         if (!(state & 4)) {
-            FieldNodeScale(node->unk24);
+            MtxScaleV(node->unk24);
         }
         if (node->child != 0) {
             func_0021CCF8(node->child, c, &r);

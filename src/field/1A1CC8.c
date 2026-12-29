@@ -11,7 +11,7 @@ extern s32 D_00246A78;
 s32 func_001A2980(s32 arg);
 s32 MenuLoadResources(u8 arg);
 void func_001C72D0(s32 arg);
-void func_00208BF0(s32 buffer);
+void FieldHeapFree(s32 buffer);
 void EvtScnrFlagSet(s32 flag, s32 value);
 void func_00204C08(s32 arg);
 void func_00188CE8(void);
@@ -35,7 +35,7 @@ s32 func_001A1CC8(void) {
         case 1:
             if ((gMenuPage & 0xF000) != 0xE000) {
             func_001C72D0(1);
-            func_00208BF0(D_00246A74);
+            FieldHeapFree(D_00246A74);
         } else {
             EvtScnrFlagSet(0x8D0, 0);
             (*(s32 **)0x104010)[0] = 0;
@@ -46,7 +46,7 @@ s32 func_001A1CC8(void) {
                     D_0024683C = 4;
                 }
             }
-            func_00208BF0(D_00246A78);
+            FieldHeapFree(D_00246A78);
             func_00188CE8();
         }
             if (EvtScnrFlagGet(0x8DF)) {

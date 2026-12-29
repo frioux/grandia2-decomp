@@ -44,7 +44,7 @@ extern s32 D_0024680C;
 extern s32 D_0024683C;
 
 void MsgPlaySound(s32 sound);
-void func_0019FA00(s32 text, void *window, s32 line, s32 flags);
+void TextDrawSjisProportional(s32 text, void *window, s32 line, s32 flags);
 void func_001A3E50(s32 flag);
 void func_001A93E8();
 void func_001ACB18(s32 index);
@@ -89,7 +89,7 @@ void func_001A94F8(void) {
     info = func_00204360(port);
     if (D_0024680C >= 0xA8C) {
         func_00206148(3);
-        func_0019FA00(D_0023875C, gMenuTextTexList, 6, 0x200);
+        TextDrawSjisProportional(D_0023875C, gMenuTextTexList, 6, 0x200);
         slots->result = 3;
         D_00237298 = 5;
         D_0024680C = 0;
@@ -266,8 +266,8 @@ void func_001A94F8(void) {
                     while (0);
                     D_00237298 = 1;
                     SaveMessageDraw(0);
-                    func_0019FA00(D_002386C0[4], gMenuTextTexList, 6, 0x200);
-                    func_0019FA00((gMenuPage != 0xE000) ? (D_002386C0[13]) : (D_002386C0[12]), gMenuTextTexList, 0xB, 0x80);
+                    TextDrawSjisProportional(D_002386C0[4], gMenuTextTexList, 6, 0x200);
+                    TextDrawSjisProportional((gMenuPage != 0xE000) ? (D_002386C0[13]) : (D_002386C0[12]), gMenuTextTexList, 0xB, 0x80);
                 }
             } else
                 if ((slots->result != 0xFFFFFF01) && (info->unk4C != 1)) {
@@ -276,7 +276,7 @@ void func_001A94F8(void) {
                 D_00237298 = 1;
                 gMenuPage &= 0xFFCD;
                 SaveMessageDraw(0);
-                func_0019FA00(D_002386C0[4], gMenuTextTexList, 6, 0x200);
+                TextDrawSjisProportional(D_002386C0[4], gMenuTextTexList, 6, 0x200);
             } else
                 if ((slots->result == 0xFFFFFF01) && (info->unk4C == 1)) {
                 func_00204B48(port);
@@ -284,7 +284,7 @@ void func_001A94F8(void) {
                 D_00237298 = 1;
                 gMenuPage &= 0xFFCD;
                 SaveMessageDraw(0);
-                func_0019FA00(D_002386C0[4], gMenuTextTexList, 6, 0x200);
+                TextDrawSjisProportional(D_002386C0[4], gMenuTextTexList, 6, 0x200);
             } else
                 if (gMenuPage & 2) {
                 if (gFieldPad->pressed & 6) {
@@ -300,7 +300,7 @@ void func_001A94F8(void) {
                     if ((slots->result != 0xFFFFFF01) && (slots->result != 0xFFFFFF03)) {
                     if (D_002372AC != 0) {
                         if ((D_002372AC == 1) || (gFieldPad->pressed != 0)) {
-                            func_0019FA00(D_002386C0[4], gMenuTextTexList, 6, 0x200);
+                            TextDrawSjisProportional(D_002386C0[4], gMenuTextTexList, 6, 0x200);
                             D_002372AC = 0;
                         } else {
                             D_002372AC--;

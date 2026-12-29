@@ -17,13 +17,13 @@ s32 FieldNodeGetMatrix(FieldNode *node, FieldNode *target, void *arg) {
 
         (*((void (**)(void)) njPushMatrixExSlot))();
         if (!(state & 1)) {
-            FieldNodeTranslate(node->pos);
+            MtxTranslateVec(node->pos);
         }
         if (!(state & 2)) {
-            FieldNodeRotate(node->angle);
+            MtxRotateVec(node->angle);
         }
         if (!(state & 4)) {
-            FieldNodeScale(node->scale);
+            MtxScaleV(node->scale);
         }
         if (node == target) {
             ((void (*)(void *)) *(s32 *) njGetMatrixSlot)(arg);

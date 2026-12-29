@@ -50,7 +50,7 @@ extern s32 FieldReadFree(s32 read);
 extern void *FieldArenaAlloc(s32 size);
 extern void FieldClearWords(void *dst, s32 size);
 extern void func_00234088(void *, s32);
-extern void FileChunkList(void *, s32, s32);
+extern void FileChunk8List(void *, s32, s32);
 extern void FileChunkParse(void *, s32, s32);
 extern void func_001FFDA0(void *, s32);
 extern void func_002093F8(void *);
@@ -155,7 +155,7 @@ s32 FieldMapLoad(s32 map) {
                 D_0023959C = D_00247304;
                 FieldHeapFree(D_00247300);
                 D_00247308 = gFieldWorkBuffer;
-                FileChunkList(D_00239504, D_00239590, D_00247308);
+                FileChunk8List(D_00239504, D_00239590, D_00247308);
                 func_001FFDA0(&D_00239ED8, D_00247308);
                 gFieldCacheMap = gFieldMap;
                 gFieldMapStep++;

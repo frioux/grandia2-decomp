@@ -1,7 +1,7 @@
 #include "common.h"
 
-extern void FieldMatrixTranslate(void);
+extern void MtxSetTranslationVec(void);
 
-void FieldNodeTranslate(void) {
-    FieldMatrixTranslate();
+void MtxTranslateVec(void) {
+    MtxSetTranslationVec();
 }

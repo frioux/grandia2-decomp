@@ -1,7 +1,7 @@
 #include "common.h"
 
-extern f32 FieldVecDot();
-extern f32 FieldInvSqrt(f32);
+extern f32 VuVecDot();
+extern f32 InvSqrt(f32);
 
 void func_001CA4B8(void *arg0) {
     f32 temp_f0;
@@ -13,7 +13,7 @@ void func_001CA4B8(void *arg0) {
 
 void func_001CA4D0(void *arg0) {
     f32 temp_f0;
-    temp_f0 = FieldInvSqrt(FieldVecDot(arg0, arg0));
+    temp_f0 = InvSqrt(VuVecDot(arg0, arg0));
     *((f32 *) (((u8 *) arg0) + 0)) = (f32) ((*((f32 *) (((u8 *) arg0) + 0))) * temp_f0);
     *((f32 *) (((u8 *) arg0) + 4)) = (f32) ((*((f32 *) (((u8 *) arg0) + 4))) * temp_f0);
     *((f32 *) (((u8 *) arg0) + 8)) = (f32) ((*((f32 *) (((u8 *) arg0) + 8))) * temp_f0);

@@ -1,7 +1,7 @@
 #include "common.h"
 #include "field_chunk.h"
 
-s32 FileChunkList(s32 *p, s32 size, FileChunkTable *d) {
+s32 FileChunk8List(s32 *p, s32 size, FileChunkTable *d) {
     s32 *end = (s32 *)((u8 *)p + size);
     s32 n = 0;
     while (p < end) {

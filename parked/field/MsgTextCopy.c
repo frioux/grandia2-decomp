@@ -4,7 +4,7 @@
 #include "slots.h"
 
 u8 *MsgFind(u16 id);
-u8 *func_001932F0(u8 *script);
+u8 *MsgSkipPrelude(u8 *script);
 
 s32 MsgTextCopy(u16 id, char *out, s32 boxed)
 {
@@ -19,7 +19,7 @@ s32 MsgTextCopy(u16 id, char *out, s32 boxed)
   if (message != start)
   {
     gMsgWindow.flags &= ~0x0008;
-    script = func_001932F0(message);
+    script = MsgSkipPrelude(message);
     if ((*script) < 3)
     {
       out[0] = 0;

@@ -28,8 +28,8 @@ typedef struct Area {
 } Area;
 extern Vec4 D_00238F08[];
 
-void FieldNodeTranslate(Vec4 *);
-void FieldNodeRotate(s32 *);
+void MtxTranslateVec(Vec4 *);
+void MtxRotateVec(s32 *);
 void MtxTransformFull(Vec4 *, Vec4 *);
 
 s32 func_001E1420(f32 *pos, f32 r, Area *a) {
@@ -103,8 +103,8 @@ s32 func_001E1420(f32 *pos, f32 r, Area *a) {
             at.z = z;
             at.w = 1.0f;
             njUnitMatrix(0);
-            FieldNodeTranslate(&at);
-            FieldNodeRotate(a->rot);
+            MtxTranslateVec(&at);
+            MtxRotateVec(a->rot);
             MtxTransformFull(&n, &n);
             MtxTransformFull(&c, &c);
             cx = c.x;

@@ -37,7 +37,7 @@ u32 func_00273D48(Texture *);
 void sceGsSetDefStoreImage(void *, s16, s16, s16, s16, s16, s16, s16);
 void sceGsExecStoreImage(void *, void *);
 void FlushCache(s32);
-void func_00285B18(s32, s32);
+void sceGsSyncPath(s32, s32);
 s32 func_00270580(s32, s32, u8 *, u8 *);
 
 static inline void disable(void) {
@@ -90,7 +90,7 @@ u8 *thTex_Get_Image(Handle *handle) {
             }
             disable();
             sceGsExecStoreImage(D_00BBB380, out);
-            func_00285B18(0, 0);
+            sceGsSyncPath(0, 0);
             __asm__ volatile("ei");
             w = func_00273CF8(t);
             h = func_00273D48(t);
@@ -101,7 +101,7 @@ u8 *thTex_Get_Image(Handle *handle) {
             FlushCache(0);
             disable();
             sceGsExecStoreImage(D_00BBB380, D_00BBB500);
-            func_00285B18(0, 0);
+            sceGsSyncPath(0, 0);
             __asm__ volatile("ei");
         }
     }

@@ -43,10 +43,10 @@ typedef struct {
     Shape shape;
 } Hud;
 
-extern Hud *D_00170900;
+extern Hud *gTutorial;
 
 void TutorialStart(void) {
-    Hud *hud = D_00170900;
+    Hud *hud = gTutorial;
     Gauge *gauge;
     Shape *shape;
     f32 top;

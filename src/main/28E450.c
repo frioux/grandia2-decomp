@@ -130,12 +130,12 @@ typedef struct  {
     u32 limit;
 } Transfer;
 extern Transfer D_003F9580;
-extern s32 D_003F9578;
+extern s32 _sceMpegCscError;
 extern char D_004001F8[];
 
 s32 AddDmacHandler(s32, void *, s32);
-s32 func_002A5620(s32);
-s32 func_002A55B8(s32);
+s32 EnableDmac(s32);
+s32 DisableDmac(s32);
 s32 RemoveDmacHandler(s32, s32);
 s32 _sceMpegError(char *);
 
@@ -146,7 +146,7 @@ void _sceMpegCscMulti(u8 *data, s32 size) {
     s32 event[6];
     rest = size - 0x3FF;
     new_var = 0x3FF;
-    D_003F9580.count = (D_003F9578 = 0);
+    D_003F9580.count = (_sceMpegCscError = 0);
     D_003F9580.addr = ((u32) (data + (64 * (16 * (size - new_var))))) & 0xFFFFFFF;
     D_003F9580.size = 0xFFC0;
     D_003F9580.limit = new_var;
@@ -154,7 +154,7 @@ void _sceMpegCscMulti(u8 *data, s32 size) {
     }
     id = AddDmacHandler(3, _sceMpegCscFromHandler, 0);
     *((volatile u32 *) 0x1000E010) = 8;
-    func_002A5620(3);
+    EnableDmac(3);
     *((volatile u32 *) 0x1000B010) = ((u32) data) & 0xFFFFFFF;
     *((volatile u32 *) 0x1000B020) = rest << 6;
     *((volatile u32 *) 0x1000B000) = 0x100;
@@ -163,11 +163,11 @@ void _sceMpegCscMulti(u8 *data, s32 size) {
     _sceMpegDoCallback(_sceMpegCurMp, event);
     while (D_003F9580.count < 2) {
     }
-    if (D_003F9578 != 0) {
+    if (_sceMpegCscError != 0) {
         _sceMpegError(D_004001F8);
     }
     while ((*((volatile s32 *) 0x10002010)) < 0) {
     }
-    func_002A55B8(3);
+    DisableDmac(3);
     RemoveDmacHandler(3, id);
 }

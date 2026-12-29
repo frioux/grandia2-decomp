@@ -32,8 +32,8 @@ typedef f32 Vec1D1B78[4];
 extern Vec1D1B78 *gFieldWorkBuffer;
 extern Vec1D1B78 D_00238B90[8];
 extern void MtxTranslate(f32 x, f32 y, f32 z);
-extern void FieldNodeRotate(u8 *rot);
-extern void FieldNodeScale(u8 *angle);
+extern void MtxRotateVec(u8 *rot);
+extern void MtxScaleV(u8 *angle);
 extern void MtxTransformFull(f32 *v, f32 *out);
 extern Thing1D1B78 *D_00246D84;
 extern s32 EvtAreaGetCount(void);
@@ -77,9 +77,9 @@ s32 func_001D1DF0(f32 *at, Box1D1B78 *box) {
     x += *p++;
     MtxTranslate(x, y + p[0], z + p[1]);
     if (turned) {
-        FieldNodeRotate(box->rot);
+        MtxRotateVec(box->rot);
     }
-    FieldNodeScale(box->angle);
+    MtxScaleV(box->angle);
     sx = box->size[0] * 0.5f - 20.0f;
     sy = box->size[1] * 0.5f - 20.0f;
     sz = box->size[2] * 0.5f - 20.0f;

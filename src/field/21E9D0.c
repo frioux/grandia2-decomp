@@ -100,9 +100,9 @@ extern s32 D_0023AF54;
 extern s32 D_0023AF58;
 extern s8 D_0023AF4C;
 extern void MtxLoad(void *);
-extern void FieldNodeTranslate(void *);
-extern void FieldNodeRotate(void *);
-extern void FieldNodeScale(void *);
+extern void MtxTranslateVec(void *);
+extern void MtxRotateVec(void *);
+extern void MtxScaleV(void *);
 extern S21EAC8Motion *func_00216FB0(S21EAC8Obj *, s16);
 extern s32 FieldNodeGetMatrix(void *, void *, void *);
 extern void FieldNodeGetMotionMatrix(void *, void *, void *);
@@ -121,13 +121,13 @@ void func_0021EAC8(S21EAC8 *node) {
     njPushMatrixEx();
     mask = ~mask;
     if (mask & 1) {
-        FieldNodeTranslate(obj->unk8);
+        MtxTranslateVec(obj->unk8);
     }
     if (mask & 2) {
-        FieldNodeRotate(obj->unk14);
+        MtxRotateVec(obj->unk14);
     }
     if (mask & 4) {
-        FieldNodeScale(obj->unk20);
+        MtxScaleV(obj->unk20);
     }
     found = 0;
     if (obj->flags & 0x400) {

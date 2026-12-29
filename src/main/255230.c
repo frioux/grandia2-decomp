@@ -12,7 +12,7 @@ typedef struct {
     char path[0x2C];
     char name[0x100][0x2C];
 } W;
-extern char *func_0029C2FC(const char *, int);
+extern char *strchr(const char *, int);
 extern char *strcpy(char *, const char *);
 extern char *func_0029C1D0(char *, const char *);
 extern int strcmp(const char *, const char *);
@@ -23,8 +23,8 @@ extern char *D_002E66E0[];
 s32 func_00255240(const char *path, W *w) {
     s32 i;
 
-    if (func_0029C2FC(path, '\\') != 0) {
-        strcpy(w->path, func_0029C2FC(path, '\\') + 1);
+    if (strchr(path, '\\') != 0) {
+        strcpy(w->path, strchr(path, '\\') + 1);
     } else {
         strcpy(w->path, path);
     }

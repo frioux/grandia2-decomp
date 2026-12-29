@@ -1,7 +1,7 @@
 #include "common.h"
 #include "field_chunk.h"
 
-s32 FileChunkRelocate(s32 *p, s32 len) {
+s32 FileChunk8Relocate(s32 *p, s32 len) {
     s32 *end;
     s32 tag;
     s32 size;

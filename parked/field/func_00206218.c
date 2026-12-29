@@ -25,7 +25,7 @@ extern u8 D_00244AE8[];
 extern void SaveFileName(u8, char *);
 extern s32 func_001A17C0(void);
 extern void func_00204EA8(u8 *);
-extern void func_0019E960(u16 *, u16 *);
+extern void FontCodeFromChar(u16 *, u16 *);
 extern s32 func_002043E0(s32, char *, char *, s32);
 
 s32 func_00206218(s32 port, s32 file) {
@@ -65,7 +65,7 @@ s32 func_00206218(s32 port, s32 file) {
             next = entry[0];
             entry++;
         }
-        func_0019E960(&wide, &next);
+        FontCodeFromChar(&wide, &next);
         if (next < 0x20) {
             break;
         }

@@ -31,7 +31,7 @@ extern char D_003FE980[];
 extern IopStatus *sndIopStatus;
 extern void FlushCache(s32);
 extern void *memcpy(void *, const void *, u32);
-extern s32 func_0029C9D0(const u8 *, const char *, s32);
+extern s32 strncmp(const u8 *, const char *, s32);
 extern void scePrintf(char *, ...);
 extern void iopUpdate(void);
 extern void iopCommand(s32, s32, s32, s32);
@@ -54,7 +54,7 @@ s32 sdLoadBank(Request *request) {
     sndStrmFetchSlot = -0x10;
     D_00401A54 = (s32 *) D_003F4F80;
     for (offset = 0x10; offset < 0x1000; offset += 0x10) {
-        if (func_0029C9D0(D_00401A4C + offset, D_004018D8, 4) == 0) {
+        if (strncmp(D_00401A4C + offset, D_004018D8, 4) == 0) {
             scePrintf(D_003FE980, *D_00401A54);
             return 0;
         }

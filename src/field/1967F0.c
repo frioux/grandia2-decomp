@@ -1,9 +1,9 @@
 #include "common.h"
 
-f32 FieldVecDot(f32 *a, f32 *b); /* dot product */
-f32 FieldInvSqrt(f32 x);  /* 1 / sqrt */
+f32 VuVecDot(f32 *a, f32 *b); /* dot product */
+f32 InvSqrt(f32 x);  /* 1 / sqrt */
 
-void func_001967F0(void *arg0) {
+void VecRotateQuarterDirB(void *arg0) {
     f32 temp_f0;
 
     temp_f0 = -*(f32 *)((u8 *)(arg0) + 8);
@@ -14,7 +14,7 @@ void func_001967F0(void *arg0) {
 void VecNormalizeDirB(f32 *v) {
     f32 s;
 
-    s = FieldInvSqrt(FieldVecDot(v, v));
+    s = InvSqrt(VuVecDot(v, v));
     v[0] *= s;
     v[1] *= s;
     v[2] *= s;

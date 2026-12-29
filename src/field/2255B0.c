@@ -1,7 +1,7 @@
 #include "common.h"
 
-extern f32 FieldVecDot();
-extern f32 FieldInvSqrt(f32);
+extern f32 VuVecDot();
+extern f32 InvSqrt(f32);
 
 typedef struct {
     f32 unk0;
@@ -25,7 +25,7 @@ typedef struct {
 
 void func_002255C8(S2255C8_arg0 *arg0) {
     f32 temp_f0;
-    temp_f0 = FieldInvSqrt(FieldVecDot(arg0, arg0));
+    temp_f0 = InvSqrt(VuVecDot(arg0, arg0));
     arg0->unk0 = (f32) ((arg0->unk0) * temp_f0);
     arg0->unk4 = (f32) ((arg0->unk4) * temp_f0);
     arg0->unk8 = (f32) ((arg0->unk8) * temp_f0);

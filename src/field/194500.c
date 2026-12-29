@@ -82,10 +82,10 @@ void MsgNextSpeaker();
 void MsgArrowShow(u16 kind, u16 where);
 void SaveWordAdd(s32 value);
 void SaveWordSub(s32 value);
-void func_00193978(void);
-void func_001952A0(void);
-u8 *func_001953A0(u8 *p);
-void func_00195518(void);
+void MsgBoxTextClear(void);
+void MsgChoiceBegin(void);
+u8 *MsgEventBoxBegin(u8 *p);
+void MsgPageEnd(void);
 void SndSetBankVolume(u8, u8, u8);
 void SndSetLoop(u8, u8);
 void TextDrawAtCursor(DigitDraw *draw);
@@ -114,7 +114,7 @@ void MsgPageCode(u8 code, u16 next) {
     case 0x00:
     case 0x01:
     case 0x02:
-        func_00195518();
+        MsgPageEnd();
         gWin.flags |= WIN_CLOSING;
         break;
 
@@ -330,7 +330,7 @@ void MsgPageCode(u8 code, u16 next) {
             if (!(gWin.flags & WIN_CHOICE)) {
                 gWin.x = 0;
                 gWin.line += 2;
-                func_00193978();
+                MsgBoxTextClear();
             }
         }
         if (arg[0] != 0x20 && arg[0] != 0) {
@@ -338,11 +338,11 @@ void MsgPageCode(u8 code, u16 next) {
             TextFill(D_00236E7C, 0, 0x2000);
         }
         if (arg[0] == 0) {
-            func_00195518();
+            MsgPageEnd();
         } else if (arg[0] == 0x20) {
-            p = func_001953A0(p);
+            p = MsgEventBoxBegin(p);
         } else if (arg[0] == 0x40) {
-            func_001952A0();
+            MsgChoiceBegin();
         } else if (arg[0] == 0x80) {
             MsgSystemBox();
         } else if (gMsgBoxKind != 0xFF) {

@@ -2,7 +2,7 @@
 #include "common.h"
 
 void _iEnableDmac(void);
-void func_002A57A0(void) {
+void iEnableDmac(void) {
     _iEnableDmac();
     __asm__ volatile("sync");
 }
