@@ -1,4 +1,4 @@
-/* Score 1370: the collision loops; register use differs. */
+/* Score 40: only the float registers of the loop differ, the 1.0 of v[3] should rank above sx, sy and sz. */
 #include "common.h"
 #include "field_evtarea.h"
 #include "slots.h"
@@ -19,6 +19,7 @@ s32 func_001D1DF0(f32 *at, EvtArea *area) {
     f32 *out = points[0];
     s32 turned;
     f32 *p;
+    f32 *q;
     f32 x;
     f32 y;
     f32 z;
@@ -31,8 +32,8 @@ s32 func_001D1DF0(f32 *at, EvtArea *area) {
     s32 hit;
 
     flag = (s8) area->flags;
-    (*(void (**)(void))njPushMatrixExSlot)();
-    njUnitMatrix(0);
+    ((s32 (*)(void))*(s32 *)njPushMatrixExSlot)();
+    (*(void (**)(s32))njUnitMatrixSlot)(0);
     turned = 0;
     if (flag & 4) {
         turned = 1;
@@ -56,38 +57,37 @@ s32 func_001D1DF0(f32 *at, EvtArea *area) {
     sy = area->shapeData.box[1] * 0.5f - 20.0f;
     sz = area->shapeData.box[2] * 0.5f - 20.0f;
     for (i = 0; i < 8; i++) {
+        q = D_00238B90[i];
+        v[0] = *q++;
+        v[1] = *q++;
+        v[2] = *q++;
         v[3] = 1.0f;
-        p = D_00238B90[i];
-        v[0] = *p++;
-        v[2] = p[1];
-        v[1] = p[0];
         v[0] *= sx;
         v[1] *= sy;
         v[2] *= sz;
         if (turned) {
-            v[0] += area->ofs[0];
-            do {
-                v[1] += area->ofs[1];
-            } while (0);
-            v[2] += area->ofs[2];
+            q = area->ofs;
+            v[0] += *q++;
+            v[1] += *q++;
+            v[2] += *q++;
         }
         MtxTransformFull(v, out);
         out += 4;
     }
     n = EvtAreaGetCount();
     hit = 0;
-    out = points[0];
+    p = points[0];
     for (i = 0; i < 8; i++) {
         for (j = 0; j < n; j++) {
-            EvtArea *t = EvtAreaGet(j);
-                if (t->target == 2 && t != D_00246D84) {
-                    if (EvtAreaHitTest(out, t, 18.0f) != 0) {
+            area = EvtAreaGet(j);
+                if (area->target == 2 && area != D_00246D84) {
+                    if (EvtAreaHitTest(p, area, 18.0f) != 0) {
                         hit = 1;
                         break;
                     }
                 }
         }
-        out += 4;
+        p += 4;
     }
     njPopMatrixEx();
     return hit;
