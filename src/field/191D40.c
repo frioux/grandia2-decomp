@@ -1,6 +1,6 @@
 #include "common.h"
 
-extern void MsgPageDismiss();
+extern void MsgWinUpdate();
 extern void MsgSoundState();
 extern void MsgUpdate();
 extern void MsgScriptTick();
@@ -12,7 +12,7 @@ extern s32 gMsgBuiltBuffer;
 void MsgFrameUpdate(void) {
     MsgScriptTick();
     MsgUpdate();
-    MsgPageDismiss();
+    MsgWinUpdate();
     MsgSoundState();
 }
 

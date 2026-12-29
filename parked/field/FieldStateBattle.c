@@ -62,19 +62,19 @@ extern void SndResumeAmbient(void);
 extern s32 SndAmbientTick(void);
 extern s32 SndGetStreamHandle(void);
 extern void SndSaveAmbientAndStop(void);
-extern void func_001A15B8(void);
-extern void func_001A1E50(s32);
-extern void func_001A2980(s32);
+extern void MenuTextReset(void);
+extern void MenuFreeTextures(s32);
+extern void MenuLoadFaceTextures(s32);
 extern void FldMoveCmdGlobalAdd12(s32, f32);
 extern void FldMoveCmdGlobalAdd22(s32, s32);
-extern void func_001F8B00(void);
+extern void FieldVSyncInstall(void);
 extern void func_001FADD8(void);
-extern void func_001FB120(void);
+extern void FieldBattleProgramLoad(void);
 extern void FieldBattleRun(void);
 extern void FieldBattleLoadTick(void);
 extern s32 FieldBattleTransitionTick(void);
-extern void func_001FF118(void);
-extern void func_001FF168(void);
+extern void FieldMapCacheFree(void);
+extern void FieldMapFreeKeptFiles(void);
 extern s32 func_001FF1C0(void);
 extern void FieldSetState(s32);
 extern s32 ScriptFlagTestBit(s32, s32, s32);
@@ -82,12 +82,12 @@ extern void ScriptFlagsSet(s32, s32, s32);
 extern void func_0020D2D8(void);
 extern void func_0020D320(void);
 extern void func_00213330(void);
-extern void func_0021F540(void);
-extern s32 func_0021FC10(void);
+extern void FldBgReset(void);
+extern s32 FldBgReadFile(void);
 extern void func_002220E8(void);
 extern void func_00233A28(void);
-extern void func_00234790(void);
-extern void func_002347F0(void);
+extern void TexEntriesPin(void);
+extern void TexEntriesUnpin(void);
 extern s32 D_00237234;
 extern s8 D_00238D56;
 extern BattleParams *gBattleParams;
@@ -117,15 +117,15 @@ void FieldStateBattle(void) {
         SndSetVolume(SndGetStreamHandle(), 0, 10);
         D_0023944C = 0;
         ScriptFlagsSet(0x1A, 7, 1);
-        func_001FB120();
+        FieldBattleProgramLoad();
         func_0025F2C8(&D_002471E8, &D_002471EC);
-        func_0021F540();
+        FldBgReset();
         if (++gSaveData->battles > 9999998) {
             gSaveData->battles = 9999999;
         }
-        func_001A1E50(6);
-        func_001FF168();
-        func_001FF118();
+        MenuFreeTextures(6);
+        FieldMapFreeKeptFiles();
+        FieldMapCacheFree();
         func_0020D2D8();
         func_0025F2C8(&D_002471E8, &D_002471EC);
         D_0023A238 = (*(void *(**)(s32)) memAllocSlot)(0x200000);
@@ -167,7 +167,7 @@ void FieldStateBattle(void) {
         D_00239454 = 0;
         D_00239450++;
     case 3:
-        func_00234790();
+        TexEntriesPin();
         func_00233A28();
         func_0025F2C8(&D_002471F0, &D_002471F4);
         {
@@ -187,8 +187,8 @@ void FieldStateBattle(void) {
         FieldBattleRun();
         func_00213330();
         SndLoadGroupBank(D_00237234);
-        func_002347F0();
-        func_001F8B00();
+        TexEntriesUnpin();
+        FieldVSyncInstall();
         D_0023A238 = 0;
         {
             s32 result = gBattleParams->result;
@@ -201,7 +201,7 @@ void FieldStateBattle(void) {
                 gFieldExit = 1;
                 gFieldNextProgram = 3;
                 for (i = 9; i >= 0; i--) {
-                    func_00250720();
+                    vmsLcdUpdateBoot();
                 }
                 return;
             }
@@ -225,9 +225,9 @@ void FieldStateBattle(void) {
         (*(void (**)(s32, s32)) func_002510C0_4Slot)(0xF, 6);
         SndResumeAmbient();
         func_00233A28();
-        func_001A15B8();
-        func_001A2980(0);
-        (*(void (**)(s32)) func_00255838Slot)(D_0023A350);
+        MenuTextReset();
+        MenuLoadFaceTextures(0);
+        (*(void (**)(s32)) gdFsSetDirSlot)(D_0023A350);
         enemy = 0;
         group = gBattleEncounter->group;
         D_00239454 = 0;
@@ -269,7 +269,7 @@ void FieldStateBattle(void) {
         }
         D_00239450++;
     case 6:
-        if (func_0021FC10() == 0) {
+        if (FldBgReadFile() == 0) {
             break;
         }
         D_00239450++;

@@ -24,12 +24,12 @@ typedef struct  {
     u8 pad0[0x24];
     Model *model;
 } Slot;
-extern Slot *func_0020D248(s32);
+extern Slot *PartyGetMemberById(s32);
 
 void func_0020B7F8(void) {
     s32 i;
     for (i = 1; i < 10; i++) {
-        Slot *slot = func_0020D248(i);
+        Slot *slot = PartyGetMemberById(i);
         if (slot != 0) {
             Animation *animation = slot->model->animation;
             Vector *extra = &animation->block->extra;

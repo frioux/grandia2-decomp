@@ -21,12 +21,12 @@ typedef struct {
 
 extern Entry D_00248580[];
 extern Party gParty;
-extern s32 func_001CBB58(void);
-extern Member *func_001CEE38(s32);
+extern s32 PartyGetCount(void);
+extern Member *PartyMemberGet(s32);
 extern s32 func_0020BB40(s32);
 
 /* takes the party member `id` out of the list */
-s32 func_0020D130(s32 id) {
+s32 FieldPartyRemove(s32 id) {
     s32 index = func_0020BB40(id);
 
     if (index != -1) {
@@ -36,9 +36,9 @@ s32 func_0020D130(s32 id) {
         Entry *entry = &D_00248580[index];
 
         entry->count = 0;
-        count = func_001CBB58();
+        count = PartyGetCount();
         for (i = 0; i < count; i++) {
-            Member *member = func_001CEE38(i);
+            Member *member = PartyMemberGet(i);
 
             if (member == 0) {
                 break;

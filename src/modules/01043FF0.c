@@ -28,7 +28,7 @@ void func_01043FF0(s32 a0) {
             func_01044230(a0);
             if (!(*(s32 *)v4)) {
                 njSetTexture(*(s32 *)(*(s32 *)D_00108380));
-                func_0025B510(((*(s32 *)a0) + 4), ((PackEntry(*(s32 *)(*(s32 *)btlReadBufferPtr), 0)) + 32), 0x40000000, 0);
+                njReLoadTextureNum(((*(s32 *)a0) + 4), ((PackEntry(*(s32 *)(*(s32 *)btlReadBufferPtr), 0)) + 32), 0x40000000, 0);
                 M(s32, a0, 0x50)++;
                 M(s32, a0, 0x54) = 0;
                 M(s32, a0, 0x4c) = 0;

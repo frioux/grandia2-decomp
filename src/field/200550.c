@@ -22,55 +22,55 @@ extern void *D_00239544;
 extern s32 fldPathCount;
 extern s32 D_00239528;
 extern s32 gFieldMapVersion;
-extern void *D_0023A388;
+extern void *gShopData;
 extern void *D_0023A394;
 extern s32 D_0023A39C;
 
-extern void func_00200D30(void *, s32);
+extern void MapModelPlace(void *, s32);
 extern void MapEntranceSetCount(s32);
-extern void func_00200F88(void *, s32);
-extern void ChrTenantAreaSetCount(s32);
-extern void func_002026D0(void *, s32);
+extern void MapEntranceLoad(void *, s32);
+extern void ChrTenantAreaAlloc(s32);
+extern void ChrTenantAreaLoad(void *, s32);
 extern void ChrTenantTrackAlloc(s32);
 extern void ChrTenantTrackLoad(void *, s32);
-extern void func_001D3CA0(s32);
-extern void func_002030B8(void *, s32);
-extern void func_00200C40(void *, s32);
-extern void func_001E39F0(s32);
+extern void ChrTenantAlloc(s32);
+extern void ChrTenantSetupAll(void *, s32);
+extern void FldPointLightLoad(void *, s32);
+extern void OccAlloc(s32);
 extern void OccConvertRecords(void *, s32);
 extern void OccsAlloc(s32);
 extern void OccsLoad(void *, s32);
-extern void func_001E0AC8(s32);
+extern void EvtAreaAlloc(s32);
 extern void EvtAreaLoad(void *, s32);
-extern void func_00203138(void *, void *, s32);
+extern void MapWallBuildChains(void *, void *, s32);
 extern void MapWallBuildCylinders(void *, s32);
 extern void MsgSetMapData(void *);
 extern void CamScrSetTable(void *);
-extern void func_00203418(void *, s32);
+extern void FldTreasurePlace(void *, s32);
 extern void FldSndEmitterLoad(void *, s32);
-extern void func_00228680(s32);
+extern void ParticleEmitterAlloc(s32);
 extern void func_00203AD8(void *, s32);
-extern void func_002286E0(s32);
+extern void ParticleAlloc(s32);
 extern void func_00203E88(void *, s32);
-extern void func_001FCDF8(s32);
-extern void func_00203F50(void *);
+extern void FieldCamSetZoomMode(s32);
+extern void FldCamConfigLoad(void *);
 
 void FieldMapSetup(void) {
     s32 n;
 
     n = gFieldMapData->count18;
     D_00239548 = PTR(gFieldMapData->ofs1C);
-    func_00200D30(D_00239548, n);
+    MapModelPlace(D_00239548, n);
 
     n = gFieldMapData->count08;
     MapEntranceSetCount(n);
     D_00239550 = PTR(gFieldMapData->ofs0C);
-    func_00200F88(D_00239550, n);
+    MapEntranceLoad(D_00239550, n);
 
     n = gFieldMapData->count38;
-    ChrTenantAreaSetCount(n);
+    ChrTenantAreaAlloc(n);
     D_00239560 = PTR(gFieldMapData->ofs3C);
-    func_002026D0(D_00239560, n);
+    ChrTenantAreaLoad(D_00239560, n);
 
     n = gFieldMapData->count40;
     ChrTenantTrackAlloc(n);
@@ -78,20 +78,20 @@ void FieldMapSetup(void) {
     ChrTenantTrackLoad(D_00239564, n);
 
     n = gFieldMapData->count48;
-    func_001D3CA0(n);
+    ChrTenantAlloc(n);
     if (n > 0) {
         D_00239568 = PTR(gFieldMapData->ofs4C);
-        func_002030B8(D_00239568, n);
+        ChrTenantSetupAll(D_00239568, n);
     }
 
     if (gFieldMapData->ofs74 != 0) {
-        func_00200C40(PTR(gFieldMapData->ofs74), gFieldMapData->count70);
+        FldPointLightLoad(PTR(gFieldMapData->ofs74), gFieldMapData->count70);
     } else {
-        func_00200C40(NULL, 0);
+        FldPointLightLoad(NULL, 0);
     }
 
     n = gFieldMapData->count28;
-    func_001E39F0(n);
+    OccAlloc(n);
     D_00239554 = PTR(gFieldMapData->ofs2C);
     OccConvertRecords(D_00239554, n);
 
@@ -101,13 +101,13 @@ void FieldMapSetup(void) {
     OccsLoad(D_00239558, n);
 
     n = gFieldMapData->count20;
-    func_001E0AC8(n);
+    EvtAreaAlloc(n);
     D_0023955C = PTR(gFieldMapData->ofs24);
     EvtAreaLoad(D_0023955C, n);
 
     n = gFieldMapData->count60;
     D_00239570 = PTR(gFieldMapData->ofs64);
-    func_00203138(D_00239570, PTR(gFieldMapData->ofs5C), n);
+    MapWallBuildChains(D_00239570, PTR(gFieldMapData->ofs5C), n);
     n = gFieldMapData->count68;
     D_00239574 = PTR(gFieldMapData->ofs6C);
     MapWallBuildCylinders(D_00239574, n);
@@ -130,23 +130,23 @@ void FieldMapSetup(void) {
         D_0023A394 = NULL;
     }
     if (gFieldMapData->ofsAC != 0) {
-        D_0023A388 = PTR(gFieldMapData->ofsAC);
+        gShopData = PTR(gFieldMapData->ofsAC);
     } else {
-        D_0023A388 = NULL;
+        gShopData = NULL;
     }
     if (gFieldMapData->ofs9C != 0) {
-        func_00203418(PTR(gFieldMapData->ofs9C), gFieldMapData->count98);
+        FldTreasurePlace(PTR(gFieldMapData->ofs9C), gFieldMapData->count98);
     }
     if (gFieldMapData->count50 != 0 && gFieldMapVersion >= 0x38F) {
         FldSndEmitterLoad(PTR(gFieldMapData->ofs54), gFieldMapData->count50);
     }
     n = gFieldMapData->countE0;
-    func_00228680(n);
+    ParticleEmitterAlloc(n);
     if (n != 0 && gFieldMapVersion >= 0x38F) {
         func_00203AD8(PTR(gFieldMapData->ofsE4), n);
     }
     n = gFieldMapData->countD8;
-    func_002286E0(n);
+    ParticleAlloc(n);
     if (n != 0 && gFieldMapVersion >= 0x38F) {
         func_00203E88(PTR(gFieldMapData->ofsDC), n);
     }
@@ -164,9 +164,9 @@ void FieldMapSetup(void) {
             s16 kind = *p;
 
             D_00239578 = p;
-            func_001FCDF8(kind);
+            FieldCamSetZoomMode(kind);
         }
-        func_00203F50(D_00239578);
+        FldCamConfigLoad(D_00239578);
     }
     fldPathCount = gFieldMapData->unk80;
     fldPathTable = PTR(gFieldMapData->ofs84);

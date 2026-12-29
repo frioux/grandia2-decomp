@@ -31,7 +31,7 @@ typedef struct Image {
 } Image;
 extern s32 strlen(const char *);
 
-void func_00292A78(u32 *w, u32 *h, Widget *item) {
+void dbgWidgetMeasure(u32 *w, u32 *h, Widget *item) {
     u32 rows = 0;
     u32 columns = 0;
     if (item->text != 0) {

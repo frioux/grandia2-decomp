@@ -16,7 +16,7 @@ extern s32 D_0018BA84;
 
 s32 CardAnalyzeSaveSize(void) {
     Info info;
-    s32 result = func_00252918(&info, D_00187B2C);
+    s32 result = mcAnalyzeSaveImage(&info, D_00187B2C);
 
     if (result == 0) {
         D_0018BA84 = info.size;

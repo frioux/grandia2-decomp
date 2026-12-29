@@ -21,9 +21,9 @@ typedef struct Menu {
     s32 unk3C[3];
 } Menu;
 extern Menu dbgMenus[];
-extern void func_00293EB8();
+extern void dbgMenuMeasure();
 
-Menu *func_00294258(char *title, char **labels, s32 *flags, s32 count, u32 width, u32 height, s32 type, s32 attr) {
+Menu *dbgMenuAlloc(char *title, char **labels, s32 *flags, s32 count, u32 width, u32 height, s32 type, s32 attr) {
     u32 w;
     u32 h;
     u32 top;
@@ -40,7 +40,7 @@ Menu *func_00294258(char *title, char **labels, s32 *flags, s32 count, u32 width
     dbgMenus[i].count = count;
     dbgMenus[i].unk10 = 0;
     dbgMenus[i].unk30 = 0;
-    func_00293EB8(&w, &h, &top, &dbgMenus[i], 0);
+    dbgMenuMeasure(&w, &h, &top, &dbgMenus[i], 0);
     dbgMenus[i].dx = 0;
     dbgMenus[i].dy = 0;
     dbgMenus[i].w = w;

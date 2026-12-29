@@ -153,7 +153,7 @@ typedef struct OccEntry {
     OccParams params;
 } OccEntry;
 
-void func_001E6EB8(GphPart *, VuVec3 *);
+void ChrObjSetPositionOccOp(GphPart *, VuVec3 *);
 void OccPartCollapseBackward(s16 *arg0) {
     OccEntry *obj = (OccEntry *)arg0;
     OccPartCollapse *a = (( OccPartCollapse *)((u8 *)(obj) + 0x20));
@@ -176,7 +176,7 @@ void OccPartCollapseBackward(s16 *arg0) {
                 v.y = 0.0f;
                 v.z = 0.0f;
             }
-            func_001E6EB8(ChrModelFindPart(m, i), &v);
+            ChrObjSetPositionOccOp(ChrModelFindPart(m, i), &v);
         }
     }
 }

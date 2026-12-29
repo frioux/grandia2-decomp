@@ -54,7 +54,7 @@ extern s32 D_00170438;
 inline static void Upload(Texture *texture, Image *image, u8 *data, void *rect, s32 *width) {
     s32 *header;
     (*((void (**)(Image *, u8 *, s32, s32, s32)) njSetTextureInfoSlot))(image, data, 0, 0, 0);
-    header = (*((s32 *(**)(void *, s32 *, s32)) func_00259FA8Slot))(rect, width, *((s32 *) image));
+    header = (*((s32 *(**)(void *, s32 *, s32)) njLoadPvrHeaderSlot))(rect, width, *((s32 *) image));
     if (header != ((void *) 0)) {
         header--;
         header--;

@@ -17,7 +17,7 @@ extern Entry D_00239930[];
 extern Entry D_00239948[];
 
 void TextFill(s32 a, s32 b, s32 c);
-void func_001A2048(Menu *menu);
+void MenuLoadTexture(Menu *menu);
 
 static inline s32 button_offset(s32 i) {
     return (i + 2) * 0x2C;
@@ -38,6 +38,6 @@ void MenuSetupShopLabels(void) {
     do { /* matching quirk */
         D_002397C8.entries = D_00239930;
         D_002397C8.count = 4;
-        func_001A2048(&D_002397C8);
+        MenuLoadTexture(&D_002397C8);
     } while (0);
 }

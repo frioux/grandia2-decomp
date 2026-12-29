@@ -20,7 +20,7 @@ typedef union {
     f32 f;
 } S232BD8Color;
 
-void func_00232BD8(S232BD8Vec *a, S232BD8Vec *b, s32 color) {
+void DbgDrawLine(S232BD8Vec *a, S232BD8Vec *b, s32 color) {
     S232BD8 prim;
     s32 *colors = gFieldWorkBuffer;
     S232BD8Vec *verts = (S232BD8Vec *)(colors + 0x10);

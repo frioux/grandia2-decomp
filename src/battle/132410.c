@@ -233,18 +233,18 @@ void func_00132948(Group00132948 *group) {
     s32 i;
 
     (*(s32 (**)(f32, f32, f32))njCnkSetGaMultiAmbientSlot)(0.2f, 0.2f, 0.2f);
-    func_0025DD90(1);
+    njCnkSetGaMultiLightNum(1);
     light = &btlLight;
     direction = *(Vec00132948 *)&light->direction;
     ((void (*)(Vec00132948 *)) *(s32 *)njUnitVectorSlot)(&direction);
-    func_0025E0A0(direction.x, direction.y, direction.z);
-    func_0025DDC0(1, 1.0f, 1.0f, 1.0f);
-    func_0025DFA0(1, 1);
-    func_0025DFF8(1, 0.5f);
-    func_0025DDA0(1, 0.0f);
-    func_0025DD20(0);
+    njCnkSetGaMultiLightVector(direction.x, direction.y, direction.z);
+    njCnkSetGaMultiLightColor(1, 1.0f, 1.0f, 1.0f);
+    njCnkSetGaMultiLightSpecular(1, 1);
+    njCnkSetGaMultiLightSpecularIntensity(1, 0.5f);
+    njCnkSetGaMultiLightAlpha(1, 0.0f);
+    njCnkSetGaMultiExtraColorSwitch(0);
     func_0025E0B8(0);
-    func_0025DE00();
+    njCnkSetGaMultiLightMatrices();
     piece = group->pieces;
     if (group->kind == 1) {
         model = D_0016F550;

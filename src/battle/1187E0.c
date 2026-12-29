@@ -12,7 +12,7 @@ typedef struct {
 void func_001187E0(Unk1187E0 *p) {
     D_0016CC90 = 0;
     njPushMatrixEx();
-    func_00257450(0, p, 0);
+    njCnkMotionTransformXYZ(0, p, 0);
     func_00118848(p->unk2C);
     (*(s32 (**)(void))njPopMatrixExSlot)();
 }

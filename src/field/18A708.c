@@ -91,8 +91,8 @@ extern s32 D_00246644;
 s32 OccGetCount(void);
 Occasion *OccGet(s32 index);
 void OccWake(s16 index);
-void func_001E40D8(s16 index);
-void func_001E4128(s16 index);
+void OccStopLoop(s16 index);
+void OccSleep(s16 index);
 s32 FldObjGet(s16 id);
 s32 ChrModelFindPart(s32 model, s16 bone);
 void ObjGetPositionC(s32 model, Vector *out);
@@ -149,14 +149,14 @@ void DebugOccPage(void) {
             if (gFieldPad->held & 0x82) {
                 OccWake(D_00236BBC);
             } else if (gFieldPad->held & 0x40) {
-                func_001E4128(D_00236BBC);
+                OccSleep(D_00236BBC);
             }
             D_00246640 = 1;
             D_00246644 = 5;
             break;
         case 2:
             if (gFieldPad->held & 2) {
-                func_001E40D8(D_00236BBC);
+                OccStopLoop(D_00236BBC);
             }
             D_00246640 = 1;
             D_00246644 = 6;

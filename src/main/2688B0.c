@@ -4,7 +4,7 @@ extern void njUnitMatrix(f32 *);
 extern f32 cosf(f32);
 extern f32 sinf(f32);
 
-void func_002688B0(f32 *m, s32 angle) {
+void thMtxMakeRotX(f32 *m, s32 angle) {
     f32 a = angle * 6.283184 / 65536.0;
 
     njUnitMatrix(m);
@@ -14,7 +14,7 @@ void func_002688B0(f32 *m, s32 angle) {
     m[10] = cosf(a);
 }
 
-void func_00268948(f32 *m, s32 angle) {
+void thMtxMakeRotY(f32 *m, s32 angle) {
     f32 a = angle * 6.283184 / 65536.0;
 
     njUnitMatrix(m);
@@ -24,7 +24,7 @@ void func_00268948(f32 *m, s32 angle) {
     m[10] = cosf(a);
 }
 
-void func_002689E0(f32 *m, s32 angle) {
+void thMtxMakeRotZ(f32 *m, s32 angle) {
     f32 a = angle * 6.283184 / 65536.0;
 
     njUnitMatrix(m);
@@ -50,7 +50,7 @@ extern s64 sqrt(s64);
 extern f32 dptofp(s64);
 static __inline__ f32 sqrtf_(f32 v) { __extendsfdf2(v); return dptofp(sqrt(__extendsfdf2(v))); }
 
-void func_00268A78(M *m, Quat *q) {
+void thMtxFromQuat(M *m, Quat *q) {
     f32 w;
     f32 x;
     f32 y;

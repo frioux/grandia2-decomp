@@ -20,14 +20,14 @@ extern Member *gMembers;
 extern Save *gSaveData;
 
 void MsgPlaySound(s32 sound);
-void func_001A5888(s32 index);
-void func_001BFDD0(void);
-void func_001C0000(s32 a, s32 b, s32 c);
+void MenuDrawTacticHelp(s32 index);
+void MenuMovingWindowsClear(void);
+void MenuWindowSlide(s32 a, s32 b, s32 c);
 
 /* Cursor handling of the 0x6000 screens: picking a member, then one of the
  * party places (0x6100) or one of eight entries (0x6110, 0x6200) and storing
  * it. */
-void func_001A8930(void) {
+void MenuTacticsPageInput(void) {
     s32 who = gMenuState[0x90 / 4];
     s32 slot = gMenuState[0x94 / 4];
     s32 row = gMenuState[0x98 / 4];
@@ -51,9 +51,9 @@ void func_001A8930(void) {
         if (gFieldPad->pressed & 0x30) {
             MsgPlaySound(1);
             if (who == 0) {
-                func_001A5888(9);
+                MenuDrawTacticHelp(9);
             } else {
-                func_001A5888(8);
+                MenuDrawTacticHelp(8);
             }
         }
         if (gFieldPad->pressed & 4) {
@@ -63,12 +63,12 @@ void func_001A8930(void) {
             } else {
                 gMenuPage += 0x200;
             }
-            func_001C0000(1, 3, 1);
+            MenuWindowSlide(1, 3, 1);
         }
         if (gFieldPad->pressed & 2) {
             MsgPlaySound(3);
             gMenuPage = 0xFFFF;
-            func_001BFDD0();
+            MenuMovingWindowsClear();
         }
         break;
     case 0x6100:
@@ -100,7 +100,7 @@ gMenuPage += 0x10;
                     }
                 }
                 m = gMembers;
-                func_001A5888(m->unk68);
+                MenuDrawTacticHelp(m->unk68);
             }
         } else {
             goto back;
@@ -128,7 +128,7 @@ gMenuPage += 0x10;
             MsgPlaySound(3);
         done:
             gMenuPage &= 0xF000;
-            func_001C0000(1, 2, 2);
+            MenuWindowSlide(1, 2, 2);
         } else {
             if (gFieldPad->pressed & 0x20) {
                 row++;
@@ -145,7 +145,7 @@ gMenuPage += 0x10;
             row &= 7;
             if (gFieldPad->pressed & 0xF0) {
                 MsgPlaySound(1);
-                func_001A5888(row);
+                MenuDrawTacticHelp(row);
             }
         }
         break;

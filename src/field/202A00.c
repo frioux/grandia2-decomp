@@ -1,13 +1,13 @@
 #include "common.h"
 
 extern void *func_00209950(s32);
-extern s32 func_00209F30();
+extern s32 MdlPoolGetModel();
 extern void func_0021CCF8();
 
 void *func_00202A00(void) {
     s32 temp_v0_2;
     void *temp_v0;
-    temp_v0_2 = func_00209F30();
+    temp_v0_2 = MdlPoolGetModel();
     if (temp_v0_2 == 0) {
         return 0;
     }

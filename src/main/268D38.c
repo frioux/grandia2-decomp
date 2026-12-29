@@ -21,43 +21,43 @@ typedef struct  {
     f32 z;
     f32 w;
 } V4;
-extern s32 D_002E719C;
-extern s32 func_00268EE8(s32, void *, s32);
+extern s32 njCnkMotion;
+extern s32 thMotionGetValue(s32, void *, s32);
 extern void njTranslate(M *, f32, f32, f32);
-extern void func_00268A78(M *, void *);
+extern void thMtxFromQuat(M *, void *);
 extern void njMultiMatrix(M *, M *);
-extern void func_00268BE0(M *, s32, s32, s32);
+extern void thMtxRotateXYZ(M *, s32, s32, s32);
 extern void njRotateX(M *, s32);
 extern void njRotateY(M *, s32);
 extern void njRotateZ(M *, s32);
 extern void njScale(M *, f32, f32, f32);
 
-s32 func_00268D38(M *m, O *o, s32 frame) {
+s32 thMotionNodeMatrix(M *m, O *o, s32 frame) {
     V4 v;
     V4 w;
     M rot;
     s32 flags = o->flags;
 
-    if ((D_002E719C == 0) || (flags & 0x40)) {
+    if ((njCnkMotion == 0) || (flags & 0x40)) {
         return 0;
     }
     {
-        if (func_00268EE8(1, &v, frame) != 0) {
+        if (thMotionGetValue(1, &v, frame) != 0) {
             njTranslate(m, v.x, v.y, v.z);
         } else {
             njTranslate(m, o->pos.x, o->pos.y, o->pos.z);
         }
-        if (func_00268EE8(0x2000, &v, frame) != 0) {
-            func_00268A78(&rot, &v);
+        if (thMotionGetValue(0x2000, &v, frame) != 0) {
+            thMtxFromQuat(&rot, &v);
             njMultiMatrix(m, &rot);
-        } else if (func_00268EE8(2, &w, frame) != 0) {
-            func_00268BE0(m, *((s32 *) (&w.x)), *((s32 *) (&w.y)), *((s32 *) (&w.z)));
+        } else if (thMotionGetValue(2, &w, frame) != 0) {
+            thMtxRotateXYZ(m, *((s32 *) (&w.x)), *((s32 *) (&w.y)), *((s32 *) (&w.z)));
         } else {
             njRotateX(m, o->ang[0]);
             njRotateY(m, o->ang[1]);
             njRotateZ(m, o->ang[2]);
         }
-        if (func_00268EE8(4, &v, frame) != 0) {
+        if (thMotionGetValue(4, &v, frame) != 0) {
             if (v.x < (-10000.0f)) {
                 v.x = o->scl.x;
                 v.y = o->scl.y;

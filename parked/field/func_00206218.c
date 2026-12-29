@@ -19,11 +19,11 @@ extern s32 D_0023A3AC;
 extern s32 D_002395B8;
 extern u8 *D_002395BC;
 extern s32 D_002395C0;
-extern s32 D_002395C4;
+extern s32 gMcOperation;
 extern u8 D_00244AD8[];
 extern u8 D_00244AE8[];
 extern void SaveFileName(u8, char *);
-extern s32 func_001A17C0(void);
+extern s32 MenuPickRandomMember(void);
 extern void func_00204EA8(u8 *);
 extern void FontCodeFromChar(u16 *, u16 *);
 extern s32 func_002043E0(s32, char *, char *, s32);
@@ -45,7 +45,7 @@ s32 func_00206218(s32 port, s32 file) {
     (*((void (**)(void *, s32, s32)) memsetSlot))(&request, 0, 0x60);
     (*((void (**)(void *, s32, s32)) memsetSlot))(name, 0, 0x22);
     SaveFileName(file, name2);
-    chapter = func_001A17C0();
+    chapter = MenuPickRandomMember();
     if (chapter >= 9) {
         chapter = 0;
     }
@@ -99,7 +99,7 @@ s32 func_00206218(s32 port, s32 file) {
             result = func_002043E0(port, name2, (char *) D_002395B8, result);
             do {
                 if (result == 0) {
-                    D_002395C4 = 2;
+                    gMcOperation = 2;
                 }
             }
             while (0);

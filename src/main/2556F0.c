@@ -11,12 +11,12 @@ typedef struct {
     s16 state;
 } S;
 extern s32 fsRead(void *, s32);
-extern void func_00279E00(void);
+extern void iopBusyWait(void);
 extern void iopUpdate(void);
 
-s32 func_002556F0(S *s, s32 sectors, s32 arg) {
+s32 gdFsReqRd32(S *s, s32 sectors, s32 arg) {
     while (fsRead(s->file, sectors) != 0) {
-        func_00279E00();
+        iopBusyWait();
         iopUpdate();
     }
     s->unk20 = arg;

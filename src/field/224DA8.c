@@ -11,7 +11,7 @@ extern S23B210 D_0023B210;
 extern f32 D_0023B208;
 extern f32 D_0023B20C;
 
-void func_00224DA8(S23B210 *in) {
+void FldLensFlareSetOffset(S23B210 *in) {
     f32 x;
     f32 z;
     f32 length;

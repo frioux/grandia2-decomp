@@ -1,19 +1,19 @@
 #include "common.h"
 
 extern s32 sceDmaGetChan();
-extern s32 D_820BB0;
+extern s32 dmaChannels;
 
-void func_00260F60(s32 arg0) {
-    *((s32 *) ((arg0 * 4) + ((u8 *) (&D_820BB0)))) = sceDmaGetChan();
+void dmaOpenChannel(s32 arg0) {
+    *((s32 *) ((arg0 * 4) + ((u8 *) (&dmaChannels)))) = sceDmaGetChan();
 }
 
-extern volatile u32 *D_002E70E0[];
+extern volatile u32 *dmaChcrRegs[];
 
-s32 func_00260F98(s32 channel, s32 wait) {
+s32 dmaSync(s32 channel, s32 wait) {
     s32 i;
 
     if (wait != 0) {
-        volatile u32 *reg = D_002E70E0[channel];
+        volatile u32 *reg = dmaChcrRegs[channel];
 
         if (*reg & 0x100) {
             do {
@@ -22,7 +22,7 @@ s32 func_00260F98(s32 channel, s32 wait) {
             } while (*reg & 0x100);
         }
     } else {
-        return *D_002E70E0[channel] & 0x100;
+        return *dmaChcrRegs[channel] & 0x100;
     }
     return 0;
 }

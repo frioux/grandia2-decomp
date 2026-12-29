@@ -18,14 +18,14 @@ extern s32 gMenuMemberCount;
 extern s32 gMenuMembers[];
 extern s32 gMenuMemberStates[];
 extern u8 *D_0023A398;
-extern Sheet D_002397B8;
+extern Sheet msgFaceTexList;
 extern Texlist D_002398A0[];
 
 void MenuBuildPartyOrder(void);
-void func_001A1E50(s32 arg0);
-void func_001A2048(Sheet *sheet);
+void MenuFreeTextures(s32 arg0);
+void MenuLoadTexture(Sheet *sheet);
 
-void func_001A2980(s32 kind) {
+void MenuLoadFaceTextures(s32 kind) {
     s32 size;
     Texture textures[8];
     s32 count;
@@ -49,7 +49,7 @@ void func_001A2980(s32 kind) {
         gMenuMemberStates[i] = (*(volatile __typeof__(gMenuMemberStates[i - 1]) *) &(gMenuMemberStates[i - 1])) + 1;
     }
     used = 0;
-    func_001A1E50(4);
+    MenuFreeTextures(4);
     do {
     }
     while (0);
@@ -139,7 +139,7 @@ void func_001A2980(s32 kind) {
             p += size - 8;
         }
     }
-    D_002397B8.lists = D_002398A0;
-    D_002397B8.count = count;
-    func_001A2048(&D_002397B8);
+    msgFaceTexList.lists = D_002398A0;
+    msgFaceTexList.count = count;
+    MenuLoadTexture(&msgFaceTexList);
 }

@@ -167,7 +167,7 @@ extern MsgState gMsgState;
 extern MsgWindow gMsgWindow;
 extern MsgChannel D_00236D28[11];
 extern MsgBox D_00236CD0[2];
-extern MsgPortrait D_00236D10[3];
+extern MsgPortrait gMsgPortraits[3];
 
 s32 EvtScnrFlagGet(s32 flag);
 SndManager *SndGetManager(void);
@@ -188,7 +188,7 @@ inline static s32 One(s32 page, s32 other, s32 one) {
     return (page != 1) ? (other) : (one);
 }
 
-void func_001C0248(void) {
+void MenuTutorialInput(void) {
     s32 c;
     if (D_00237938.unk34 < 160.0f) {
         return;

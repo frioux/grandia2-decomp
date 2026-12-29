@@ -3,7 +3,7 @@
 extern s32 FldMemAlloc(s32);
 extern void *evtAreas[];
 
-void func_001E0AC8(s32 arg0) {
+void EvtAreaAlloc(s32 arg0) {
     s32 temp_v0;
     *((s32 *) (((u8 *) evtAreas[0]) + 0)) = arg0;
     if (arg0 != 0) {

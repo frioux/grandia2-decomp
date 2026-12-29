@@ -92,7 +92,7 @@ void func_00118B08(Style00118B08 *style, Frame00118B08 *frame, f32 x, f32 y, f32
         turned.ay = frame->width * style->scaleX * njCos(style->angle + 0x4000);
         turned.bx = frame->height * style->scaleY * njSin(style->angle);
         turned.by = frame->height * style->scaleY * njCos(style->angle);
-        func_00258810(&turned);
+        njDrawQuadTextureEx(&turned);
     }
 }
 

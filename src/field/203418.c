@@ -55,12 +55,12 @@ void func_001F3B50(s32);
 Item *func_001F3BD0(s16);
 s32 func_002033F8(s16);
 void *func_0020ED18(s32);
-s32 func_002093F8(void *);
+s32 MdlPoolSelect(void *);
 Fig *func_00209950(void *);
 void func_0021CCF8(Turns *, u8 *, f32 *);
 
 /* Sets up what lies on the floor of a map from its descriptions. */
-void func_00203418(Desc *descs, s32 n) {
+void FldTreasurePlace(Desc *descs, s32 n) {
     s32 i;
     s32 j;
     void *model;
@@ -156,7 +156,7 @@ void func_00203418(Desc *descs, s32 n) {
             item->model = 0;
             continue;
         }
-        func_002093F8(D_0023A1F0);
+        MdlPoolSelect(D_0023A1F0);
         item->state = 3;
         fig = func_00209950(model);
         fig->pos[0] = d->pos[0];

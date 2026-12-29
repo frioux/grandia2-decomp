@@ -77,7 +77,7 @@ void func_01A009C8(s32 a0) {
     njSetTexture((v4 + 8));
     if (0.0f < M(f32, v4, 0x34)) {
         njSetTextureNum(0);
-        func_00258EB0(1);
+        njDrawTexture3DHExStart(1);
         njPushMatrixEx();
         v8 = UnitPartPosition(*(s32 *)a0, 30);
         njTranslate(0, *(f32 *)v8, M(f32, v8, 0x4), M(f32, v8, 0x8));
@@ -123,7 +123,7 @@ void func_01A009C8(s32 a0) {
             verts.v[((v8 * 2) + 1)].a[2].f = 4e+02f;
             v8 = (v8 + 1);
         }
-        func_00258E60(((u8 *)v10), 66);
+        njDrawTexture3DHExSetData(((u8 *)v10), 66);
         v8 = 0;
         while (v8 < 33) {
             verts.p[v8].a[6].w = 0;
@@ -136,9 +136,9 @@ void func_01A009C8(s32 a0) {
             verts.v[((v8 * 2) + 1)].a[2].f = 3e+03f;
             v8 = (v8 + 1);
         }
-        func_00258E60(((u8 *)v10), 66);
+        njDrawTexture3DHExSetData(((u8 *)v10), 66);
         njPopMatrixEx();
-        func_00258E40();
+        njDrawTexture3DHExEnd();
     }
     if (0.0f < M(f32, v4, 0x5c)) {
         njProjectScreen(0, UnitPartPosition(*(s32 *)a0, 30), ((u8 *)v7A0));

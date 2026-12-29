@@ -20,14 +20,14 @@ extern s32 D_0023662C;
 extern s32 D_0023981C;
 extern char D_0023C168[];
 
-DebugEffect *func_00229B48(void);
-void func_002220B0(void);
-void func_002220C8(void);
-s32 func_002220D8(void);
-void func_00222148(s32 color);
-void func_00222178(u8 *color);
+DebugEffect *WipeGet(void);
+void FogOn(void);
+void FogOff(void);
+s32 FogIsOn(void);
+void FogSetColor(s32 color);
+void FogGetColor(u8 *color);
 void func_002221E0(f32 a, f32 b, f32 c, f32 d);
-void func_00222400(f32 *a, f32 *b, f32 *c, f32 *d);
+void FogGetRange(f32 *a, f32 *b, f32 *c, f32 *d);
 void func_00222500(s32 color, f32 rate);
 void func_00222518(u8 *color, f32 *rate);
 f32 fabsf(f32 x);
@@ -53,10 +53,10 @@ void DebugEffectPage(void) {
     s32 on;
 
     njPrint(0xA0002, STR_0023CA98);
-    effect = func_00229B48();
+    effect = WipeGet();
     func_00222518((u8 *)&color, &rate);
-    func_00222400(&unk8, &unkC, &unk10, &unk14);
-    func_00222178((u8 *)&color2);
+    FogGetRange(&unk8, &unkC, &unk10, &unk14);
+    FogGetColor((u8 *)&color2);
     r2 = (color2 >> 16) & 0xFF;
     clearB = D_0023981C & 0xFF;
     g2 = (color2 >> 8) & 0xFF;
@@ -66,7 +66,7 @@ void DebugEffectPage(void) {
     r = (color >> 16) & 0xFF;
     g = (color >> 8) & 0xFF;
     b = color & 0xFF;
-    on = func_002220D8();
+    on = FogIsOn();
     if (gFieldPad->held & 0x200) {
         if (gFieldPad->pressed & 0x10) {
             D_00236628--;
@@ -210,11 +210,11 @@ void DebugEffectPage(void) {
         case 7:
             D_0023662C = 9;
             if (gFieldPad->pressed & 0xC0) {
-                if (func_002220D8()) {
-                    func_002220C8();
+                if (FogIsOn()) {
+                    FogOff();
                     on = 0;
                 } else {
-                    func_002220B0();
+                    FogOn();
                     on = 1;
                 }
             }
@@ -375,7 +375,7 @@ void DebugEffectPage(void) {
     color2 = (r2 << 16) | (g2 << 8) | b2;
     func_00222500(color, rate);
     func_002221E0(unk8, unkC, unk10, unk14);
-    func_00222148(color2);
+    FogSetColor(color2);
     njPrintC((D_0023662C + 5) | 0x10000, D_0023C168);
     njPrintC(0x20005, STR_0023CAA0);
     njPrint(0x20006, STR_0023CAB0, r / 255.0f);

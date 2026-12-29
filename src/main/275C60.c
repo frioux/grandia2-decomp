@@ -26,7 +26,7 @@ extern s32 fsFetch(u8 *source, u8 *destination, s32 size);
 extern s32 fsTransferDone(void);
 extern s32 fsPumpWrite(void);
 
-s32 func_00275C60(void) {
+s32 fsUnused3(void) {
     return -0x2;
 }
 

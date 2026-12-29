@@ -24,7 +24,7 @@ void TextDrawSjis(s32 text, u8 *window, s32 line, s32 flags);
 void MenuDrawEquipment(s32 id, s32 line);
 void MenuDrawMemberSets(s32 id, s32 line, s32 kind);
 
-void func_001ABEF0(void) {
+void MenuStatusSetupText(void) {
     s32 id = gMenuMembers[gMenuState[0x12]];
     s32 other = gMenuState[0x13];
     Skill *skill = gMembers;

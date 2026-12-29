@@ -19,7 +19,7 @@ typedef struct {
 } Owner;
 
 extern Character *fldMoveCmdGlobalList;
-extern void func_001F69B0(Character *);
+extern void FldMoveCmdFree(Character *);
 
 s32 FldMoveCmdGlobalCancelKind(s32 group, s32 member) {
     Character *character;
@@ -49,7 +49,7 @@ s32 FldObjMoveCmdRemoveById(Owner *owner, s16 id) {
         if (last->next->id == id) {
             node = last->next;
             last->next = node->next;
-            func_001F69B0(node);
+            FldMoveCmdFree(node);
             return 1;
         }
     }

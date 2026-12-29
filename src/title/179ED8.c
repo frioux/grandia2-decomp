@@ -17,5 +17,5 @@ void CardInit(void) {
 
     gCardPorts = block = func_00185278(0xB8);
     (*(void (**)(void *, s32, s32))memsetSlot)(gCardPorts, 0, 0xB8);
-    D_0018EF88 = (*(s32 (**)(s32, s32, s32, s32 (*)(s32)))func_002530E0Slot)(0x7A, 0xFF, 0, CardSetCallbacks);
+    D_0018EF88 = (*(s32 (**)(s32, s32, s32, s32 (*)(s32)))mcInitSlot)(0x7A, 0xFF, 0, CardSetCallbacks);
 }

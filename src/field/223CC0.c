@@ -19,7 +19,7 @@ typedef struct {
     u8 unk14;
 } S223CC0_arg0;
 
-void func_00223CC0(S223CC0_arg0 *arg0, s32 arg1) {
+void FldRainSetFlags(S223CC0_arg0 *arg0, s32 arg1) {
     if (arg1 & 1) {
         D_0023B1D0 = arg0->unk0 & 1;
     }

@@ -20,17 +20,17 @@ extern u32 *gsSetTest(u32 *, u32, u32, u32, u32, u32, u32, u32, u32);
 extern u32 *gsSetTex1(u32 *, u32, u32, u32, u32, u32, u32, u32);
 extern u32 *gsSetTex0(u32 *, u32, u32, u32, u32, u32, u32, u32, u32, u32, u32, u32, u32);
 extern u32 *gsNop(u32 *);
-extern u32 func_00276540(f32);
-extern u32 *func_002769C0();
-extern u32 D_00401870;
-extern f32 D_00401874;
-extern f32 D_00401878;
-extern s32 D_0040188C;
-extern s32 D_00401890;
+extern u32 gsFloatToFixed4(f32);
+extern u32 *gsSpriteTex();
+extern u32 movTextureBase;
+extern f32 movPosX;
+extern f32 movPosY;
+extern s32 movHalfWidth;
+extern s32 movHalfHeight;
 
-void func_002765C0(u32 packet, u8 *image, s32 width, s32 height) {
+void movSetImageTag(u32 packet, u8 *image, s32 width, s32 height) {
     s32 rows = height >> 6;
-    u32 work = D_00401870;
+    u32 work = movTextureBase;
     s32 columns = width >> 4;
     u32 *p;
     s32 x;
@@ -63,17 +63,17 @@ void func_002765C0(u32 packet, u8 *image, s32 width, s32 height) {
             p = gsSetTest(p, 0, 0, 0, 0, 0, 0, 0, 0);
             p = gsSetTex1(p, 0, 0, 0, 0, 0, 0, 0);
             p = gsSetTex0(p, work, 1, 0, 0xA, 0xA, 0, 1, 0, 0, 0, 0, 0);
-            left = ((2048.0f - D_0040188C) + D_00401874) + (x * 16);
-            top = (2048.0f - D_00401890) + D_00401878;
-            to.x = func_00276540(left);
-            to.y = func_00276540(top + (strip * (rows * 16)));
-            to.w = func_00276540(16.0f);
-            to.h = func_00276540(rows * 16);
+            left = ((2048.0f - movHalfWidth) + movPosX) + (x * 16);
+            top = (2048.0f - movHalfHeight) + movPosY;
+            to.x = gsFloatToFixed4(left);
+            to.y = gsFloatToFixed4(top + (strip * (rows * 16)));
+            to.w = gsFloatToFixed4(16.0f);
+            to.h = gsFloatToFixed4(rows * 16);
             from.x = 8;
             from.y = 8;
             from.w = 0x100;
             from.h = temp_new;
-            p = func_002769C0(p, &to, &from, rows);
+            p = gsSpriteTex(p, &to, &from, rows);
         }
     }
     p = gsDmaTag(p, 0, 0, 0, 7, 0, 2);

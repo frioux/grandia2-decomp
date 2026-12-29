@@ -11,7 +11,7 @@ typedef struct {
 } SoundStatus;
 extern SoundWork endingSndManager;
 
-s32 func_0017CE20(void) {
+s32 SoundGetStreamSound(void) {
     s32 i;
     SoundStatus status;
 
@@ -24,7 +24,7 @@ s32 func_0017CE20(void) {
     }
 }
 
-s32 func_0017CEE0(void) {
+s32 SoundGetStreamSlot(void) {
     s32 i;
     SoundStatus status;
 

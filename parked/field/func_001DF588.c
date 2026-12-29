@@ -2,7 +2,7 @@
 #include "common.h"
 #include "slots.h"
 
-extern s32 D_00246E34;
+extern s32 gMapCollFlags;
 
 f32 InvSqrt(f32);
 void func_00232C68(f32 *, u32, f32);
@@ -66,7 +66,7 @@ s32 func_001DF588(f32 *c, f32 *v, f32 *pos, f32 radius, f32 r) {
         v[0] += vx;
         v[2] += vz;
     }
-    if (D_00246E34 != 0) {
+    if (gMapCollFlags != 0) {
         func_00232C68(c, 0xFFC0C000, r);
     }
     return 1;

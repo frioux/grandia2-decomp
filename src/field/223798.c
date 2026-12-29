@@ -33,7 +33,7 @@ extern s32 D_0023B19C;
 extern s32 D_0023B1A0;
 extern s32 D_0023B1C8;
 
-void func_00223798(void) {
+void FldRainFree(void) {
     if (D_0023B1A0 > 0) {
         FieldHeapFree((void *)D_0023B18C);
         FieldHeapFree(D_0023B188);
@@ -54,7 +54,7 @@ extern f32 D_0023B1A4;
 extern S223830Cam *CamGet(void);
 extern f32 OccRandSpread(f32);
 
-void func_00223830(s32 i) {
+void FldRainDropSpawn(s32 i) {
     S223830Cam *cam = CamGet();
     S23B184 *e;
     Vec223830 *pos;

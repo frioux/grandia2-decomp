@@ -25,9 +25,9 @@ extern s32 D_00239E84;
 extern u8 mapPolyHitFlags;
 extern void FldObjMoveCmdUpdate(Obj1CD498 *o, s32 extra);
 extern s32 func_001DE748(f32 *pos, f32 *vel, f32 radius);
-extern void func_001CCBE0(Obj1CD498 *o, f32 speed);
-extern void func_001CCDA0(Obj1CD498 *o);
-extern void func_001CB900(Model1CD498 *model);
+extern void PartyMemberSelectMotion(Obj1CD498 *o, f32 speed);
+extern void PartyMemberFaceVelocity(Obj1CD498 *o);
+extern void ObjMotionHoldEndPartyModel(Model1CD498 *model);
 
 void func_001CD498(Obj1CD498 *o) {
     f32 x;
@@ -76,10 +76,10 @@ void func_001CD498(Obj1CD498 *o) {
     m->pos[1] += o->velY;
     m->pos[2] += o->velZ;
     if (o->mode != 2) {
-        func_001CCBE0(o, len);
+        PartyMemberSelectMotion(o, len);
         sqrtf((x * x) + (z * z));
-        func_001CCDA0(o);
-        func_001CB900(o->model);
+        PartyMemberFaceVelocity(o);
+        ObjMotionHoldEndPartyModel(o->model);
     } else {
         m->angle = (o->heading - 0x8000) & 0xFFFF;
     }

@@ -102,14 +102,14 @@ void TutorialLoad(void) {
             (*(void (**)(void *, void *, s32, s32))njSetTextureNameSlot)(&tutorial->textures[1], &images[0], 0xF7, 0x40800000);
             (*(void (**)(void *, void *, s32, s32))njSetTextureNameSlot)(&tutorial->textures[2], &images[0], 0xF8, 0x40800000);
             (*(void (**)(void *, void *, s32, s32, s32))njSetTextureInfoSlot)(&images[1], PackEntry(D_00161878, 5), 0, 0, 0);
-            flags = func_00259FA8(&header1, &magic1, images[1].name);
+            flags = njLoadPvrHeader(&header1, &magic1, images[1].name);
             if (flags != 0) {
                 flags -= 2;
                 *flags |= 0x8000;
             }
             (*(void (**)(void *, void *, s32, s32))njSetTextureNameSlot)(&tutorial->textures[3], &images[1], 0, 0x40000000);
             (*(void (**)(void *, void *, s32, s32, s32))njSetTextureInfoSlot)(&images[2], PackEntry(D_00161878, 6), 0, 0, 0);
-            flags = func_00259FA8(&header2, &magic2, images[1].name);
+            flags = njLoadPvrHeader(&header2, &magic2, images[1].name);
             if (flags != 0) {
                 flags -= 2;
                 *flags |= 0x8000;

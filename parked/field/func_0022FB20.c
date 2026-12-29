@@ -8,7 +8,7 @@ s32 SndPlay();
 s32 FldMoveCmdGlobalAdd11();
 s32 FldMoveCmdGlobalAdd12();
 s32 CamLockSet();
-s32 func_0022F750();
+s32 ChrObjSetMotionNumberMiniGameDraw();
 s32 func_0022F930();
 s32 func_00230180();
 s32 func_002306B0();
@@ -136,7 +136,7 @@ block_42:
             temp_v1 = *(s32 *)0x2498A4;
             (*(s32 *)((u8 *)(temp_v1) + 0x8)) = (u16) ((*(s32 *)((u8 *)(temp_v1) + 0x8)) & 0xFFBF);
             func_0022F930((*(s32 *)((u8 *)(temp_v1) + 0x24)), 0x1000, 1);
-            func_0022F750((*(s32 *)((u8 *)((*(s32 *)0x2498A4)) + 0x24)), 0);
+            ChrObjSetMotionNumberMiniGameDraw((*(s32 *)((u8 *)((*(s32 *)0x2498A4)) + 0x24)), 0);
             temp_a3 = *(s32 *)0x2498A4;
             temp_a0_2 = (*(s32 *)((u8 *)(temp_a3) + 0x24));
             (*(s32 *)((u8 *)(temp_a0_2) + 0x8)) = (f32) (*(s32 *)((u8 *)&D_249888 - 0x6778));
@@ -185,7 +185,7 @@ block_42:
             goto block_45;
         case 0x34:
             if (ScriptVarRead(0, 0x13C) == 2) {
-                func_0022F750((*(s32 *)((u8 *)((*(s32 *)0x2498A4)) + 0x24)), 3);
+                ChrObjSetMotionNumberMiniGameDraw((*(s32 *)((u8 *)((*(s32 *)0x2498A4)) + 0x24)), 3);
                 (*(s32 *)((u8 *)((*(s32 *)0x2498A4)) + 0x20)) = -0x4000;
                 (*(s32 *)((u8 *)&D_0023B8D8 - 0x4728)) = 0x35;
             }
@@ -206,7 +206,7 @@ block_42:
             (*(s32 *)((u8 *)(temp_a0_3) + 0x8)) = temp_f0_2;
             if (temp_f0_2 <= 4200.0f) {
                 (*(s32 *)((u8 *)(temp_a0_3) + 0x8)) = 4200.0f;
-                func_0022F750(temp_a0_3, 1);
+                ChrObjSetMotionNumberMiniGameDraw(temp_a0_3, 1);
                 (*(s32 *)((u8 *)((*(s32 *)0x2498A4)) + 0x20)) = -0x4000;
                 (*(s32 *)((u8 *)&D_0023B8D8 - 0x4728)) = 0x37;
                 *(s32 *)0x24989E = 0x1E;

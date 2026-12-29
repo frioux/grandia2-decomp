@@ -1,6 +1,6 @@
 /* Not matching yet: score 770 (1136 bytes, as the disc; an unused 80-byte local gives the frame). Differences left:
  * register allocation (which constant and address are kept in s6/s8) and the
- * temporaries of the width sum, as in func_0019FE38. */
+ * temporaries of the width sum, as in TextRenderSjisString. */
 #include "common.h"
 #include "field_text.h"
 
@@ -15,7 +15,7 @@ s32 FontIsHalfWidth(u16 code);
 void FontGlyphMargins(u16 *code, s32 *left, s32 *right);
 void TextUploadRect(TextRender *render);
 
-void func_001A00D8(TextRender *render, s32 length) {
+void TextRenderProportionalString(TextRender *render, s32 length) {
     u8 unused[80];
     u16 code;
     s32 left;

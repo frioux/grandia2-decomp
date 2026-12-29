@@ -1,7 +1,7 @@
 #include "common.h"
 
 extern void ChrLadderStart(void *, f32);
-extern void *func_001CEE38(s32);
+extern void *PartyMemberGet(s32);
 
 void func_001EEE58(s32 arg0) {
     s32 var_s0;
@@ -21,7 +21,7 @@ void func_001EEE58(s32 arg0) {
     new_var3 = (u8 *) temp_s2;
     do {
         new_var = 1;
-        temp_v0 = func_001CEE38(var_s0);
+        temp_v0 = PartyMemberGet(var_s0);
         if (temp_v0 != 0) {
             new_var2 = (u8 *) temp_v0;
             new_var4 = *((s16 *) (new_var2 + 6));

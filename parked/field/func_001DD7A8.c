@@ -9,20 +9,20 @@ typedef struct Vec4 {
     f32 w;
 } __attribute__((aligned(16))) Vec4;
 extern u8 *gFieldWorkBuffer;
-extern s32 *D_00238EE8;
+extern s32 *gMapPolyList;
 extern s32 *mapBorderHitList;
 extern s32 *D_00238EF0;
 extern s32 D_00239E84;
 extern s32 mapPolyHitFlags;
-extern s32 D_00246E34;
+extern s32 gMapCollFlags;
 
-s32 func_001DBCC0(Vec4 *, f32 *);
-s32 func_001DBC90(Vec4 *, f32);
-s32 func_001DBBD0(Vec4 *, Vec4 *, f32 *);
+s32 VecCopyColl(Vec4 *, f32 *);
+s32 VecScale3Coll(Vec4 *, f32);
+s32 VecAddColl(Vec4 *, Vec4 *, f32 *);
 s32 func_001DCD40(Vec4 *, f32);
 s32 func_001DC7C0(Vec4 *, f32);
-s32 func_001DD1B0(Vec4 *, f32);
-s32 func_001DD3D0(Vec4 *, Vec4 *, Vec4 *, f32, f32);
+s32 EvtAreaGatherNear(Vec4 *, f32);
+s32 MapPolyDebugDraw(Vec4 *, Vec4 *, Vec4 *, f32, f32);
 void *func_001DE358(Vec4 *, Vec4 *, f32);
 s32 MapBorderSlide(Vec4 *, Vec4 *, f32);
 void *func_001DE580(Vec4 *, Vec4 *, f32);
@@ -49,34 +49,34 @@ void *func_001DD7A8(f32 *pos, f32 *move, f32 r) {
     if (((__builtin_fabsf(pos[0]) > 18000.0f) || (__builtin_fabsf(pos[1]) > 18000.0f)) || (__builtin_fabsf(pos[2]) > 18000.0f)) {
         return 0;
     }
-    func_001DBCC0(&from, pos);
+    VecCopyColl(&from, pos);
     from.w = 0;
-    func_001DBCC0(&mid, move);
-    func_001DBC90(&mid, 0.5f);
-    func_001DBBD0(&mid, &mid, pos);
+    VecCopyColl(&mid, move);
+    VecScale3Coll(&mid, 0.5f);
+    VecAddColl(&mid, &mid, pos);
     mid.w = 0;
-    func_001DBCC0(&to, pos);
-    func_001DBBD0(&to, &to, move);
+    VecCopyColl(&to, pos);
+    VecAddColl(&to, &to, move);
     to.w = 1.0f;
-    func_001DBCC0(&step, move);
+    VecCopyColl(&step, move);
     step.w = 0;
     p = move;
     sx = *(p++);
     sy = p[0];
     sz = p[1];
     reach = (sqrtf(((sx * sx) + (sy * sy)) + (sz * sz)) * 0.5f) + r;
-    D_00238EE8 = (s32 *) (gFieldWorkBuffer + 0x4000);
+    gMapPolyList = (s32 *) (gFieldWorkBuffer + 0x4000);
     mapBorderHitList = (s32 *) (gFieldWorkBuffer + 0x14000);
     D_00238EF0 = (s32 *) (gFieldWorkBuffer + 0x24000);
     *mapBorderHitList = 0;
     func_001DCD40(&mid, reach);
-    *D_00238EE8 = 0;
+    *gMapPolyList = 0;
     func_001DC7C0(&mid, reach);
     *D_00238EF0 = 0;
-    func_001DD1B0(&mid, reach);
+    EvtAreaGatherNear(&mid, reach);
     mapPolyHitFlags = 0;
-    if (D_00246E34 != 0) {
-        func_001DD3D0(&mid, &from, &to, reach, r);
+    if (gMapCollFlags != 0) {
+        MapPolyDebugDraw(&mid, &from, &to, reach, r);
     }
     done = 0;
     count = 0;

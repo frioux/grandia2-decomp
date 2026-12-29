@@ -60,7 +60,7 @@ static inline s32 Pow10(s32 n) {
     return p;
 }
 
-void func_00186738(void) {
+void DebugSaveTotalsInput(void) {
     DigitCounts counts = {STR_0023DF88};
     SaveTotals *save;
     s32 step;

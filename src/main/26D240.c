@@ -1,10 +1,10 @@
 #include "common.h"
 
 extern s32 __th_get_pkt_screen_idx();
-extern s32 D_00845C68;
+extern s32 thCurrentScreenPacket;
 
-void func_0026D240(void) {
-    D_00845C68 = __th_get_pkt_screen_idx();
+void thScreenPacketUpdate(void) {
+    thCurrentScreenPacket = __th_get_pkt_screen_idx();
 }
 
 typedef struct {
@@ -17,19 +17,19 @@ typedef struct {
     f32 cy;
 } View;
 
-extern s32 D_002E7184;
-extern s32 D_002E7188;
-extern f32 D_002E7668[];
-extern f32 D_002E76A8[];
-extern f32 D_002E76E8[];
-extern void func_0026CB20(f32 *, f32 *, f32 *, f32, f32, f32, f32, f32, f32, f32, f32, f32);
-extern void func_002605A0(void);
+extern s32 njDisplayOffsetX;
+extern s32 njDisplayOffsetY;
+extern f32 thViewScreenMatrix[];
+extern f32 thClipMatrix[];
+extern f32 thWindowMatrix[];
+extern void thMakeViewMatrices(f32 *, f32 *, f32 *, f32, f32, f32, f32, f32, f32, f32, f32, f32);
+extern void vifUnpackBegin(void);
 extern void njTransposeMatrix(f32 *);
-extern void func_002605C8(void *, s32);
-extern void func_00260828(s32);
+extern void vifUnpackAddQwords(void *, s32);
+extern void vifUnpackEnd(s32);
 
 /* Clamp the view's settings and send its three matrices. */
-void func_0026D268(View *v) {
+void thScreenPacketSend(View *v) {
     if (v->fov == 2.0f) {
         v->fov = 350.0f;
     }
@@ -43,15 +43,15 @@ void func_0026D268(View *v) {
     } else if (v->fov > 400.0f) {
         v->fov = 400.0f;
     }
-    func_0026CB20(D_002E7668, D_002E76A8, D_002E76E8, v->zoom, v->x, v->y,
-                  D_002E7184 + 2048.0f - 320.0f + v->cx, D_002E7188 + 2048.0f - 240.0f + v->cy,
+    thMakeViewMatrices(thViewScreenMatrix, thClipMatrix, thWindowMatrix, v->zoom, v->x, v->y,
+                  njDisplayOffsetX + 2048.0f - 320.0f + v->cx, njDisplayOffsetY + 2048.0f - 240.0f + v->cy,
                   1.0f, 65500.0f, v->fov, v->far);
-    func_002605A0();
-    njTransposeMatrix(D_002E7668);
-    func_002605C8(D_002E7668, 4);
-    njTransposeMatrix(D_002E76A8);
-    func_002605C8(D_002E76A8, 4);
-    njTransposeMatrix(D_002E76E8);
-    func_002605C8(D_002E76E8, 4);
-    func_00260828(0x6C);
+    vifUnpackBegin();
+    njTransposeMatrix(thViewScreenMatrix);
+    vifUnpackAddQwords(thViewScreenMatrix, 4);
+    njTransposeMatrix(thClipMatrix);
+    vifUnpackAddQwords(thClipMatrix, 4);
+    njTransposeMatrix(thWindowMatrix);
+    vifUnpackAddQwords(thWindowMatrix, 4);
+    vifUnpackEnd(0x6C);
 }

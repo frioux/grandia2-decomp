@@ -12,7 +12,7 @@ extern void func_001189D8(s32);
 void func_00118970(Unk118970 *p) {
     D_0016CC90 = 0;
     njPushMatrixEx();
-    (*(s32 (**)(s32, Unk118970 *, s32))func_00257450Slot)(0, p, 0);
+    (*(s32 (**)(s32, Unk118970 *, s32))njCnkMotionTransformXYZSlot)(0, p, 0);
     func_001189D8(p->unk2C);
     (*(s32 (**)(void))njPopMatrixExSlot)();
 }

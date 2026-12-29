@@ -5,7 +5,7 @@
 extern IopStatus *sndIopStatus;
 extern s32 sdRelease(SdHandle *handle);
 
-s32 func_0027A6A0(void) {
+s32 sdUnused0(void) {
     return 0;
 }
 

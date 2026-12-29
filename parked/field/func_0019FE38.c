@@ -15,7 +15,7 @@ s32 FontIsHalfWidth(u16 code);
 void FontGlyphMargins(u16 *code, s32 *left, s32 *right);
 void TextUploadRect(TextRender *render);
 
-void func_0019FE38(TextRender *render, s32 length) {
+void TextRenderSjisString(TextRender *render, s32 length) {
     u16 code;
     s32 left;
     s32 right;

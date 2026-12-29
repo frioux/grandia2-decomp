@@ -31,12 +31,12 @@ extern s32 D_00239E84;
 extern u8 mapPolyHitFlags;
 extern void FldObjMoveCmdUpdate(Obj1CD188 *o, s32 extra);
 extern Floor1CD188 *func_001DE748(f32 *pos, f32 *vel, f32 radius);
-extern void func_001CCBE0(Obj1CD188 *o, f32 speed);
-extern void func_001CCDA0(Obj1CD188 *o);
-extern void func_001CCCA8(Obj1CD188 *o);
-extern void func_001CB900(Model1CD188 *model);
+extern void PartyMemberSelectMotion(Obj1CD188 *o, f32 speed);
+extern void PartyMemberFaceVelocity(Obj1CD188 *o);
+extern void PartyMemberStepSound(Obj1CD188 *o);
+extern void ObjMotionHoldEndPartyModel(Model1CD188 *model);
 
-void func_001CD188(Obj1CD188 *o) {
+void PartyMemberPhysics(Obj1CD188 *o) {
     f32 x;
     f32 y;
     f32 z;
@@ -102,11 +102,11 @@ void func_001CD188(Obj1CD188 *o) {
     o->model->pos[2] += o->velZ;
     o->speed = sqrtf(((x * x) + (y * y)) + (z * z));
     len = sqrtf((x * x) + (z * z));
-    func_001CCBE0(o, len);
-    func_001CCDA0(o);
-    func_001CB900(o->model);
+    PartyMemberSelectMotion(o, len);
+    PartyMemberFaceVelocity(o);
+    ObjMotionHoldEndPartyModel(o->model);
     if (o->mode == 1) {
-        func_001CCCA8(o);
+        PartyMemberStepSound(o);
     }
     if ((o->floor != 0) && (o->extra == 0)) {
         if (len > 0.5f) {

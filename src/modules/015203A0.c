@@ -45,7 +45,7 @@ void func_015203A0(s32 a0) {
             func_00114D80();
         } else if (M(s32, a0, 0xc) == 32) {
             func_00114FF0(D_01521130, 2);
-            func_00256758(*(s32 *)(*(s32 *)btlMoviePlayerPtr), func_01520E78, *(s32 *)(*(s32 *)btlMoviePlayerPtr));
+            movSetSizeCallback(*(s32 *)(*(s32 *)btlMoviePlayerPtr), func_01520E78, *(s32 *)(*(s32 *)btlMoviePlayerPtr));
             M(s32, a0, 0x8)++;
         }
         break;
@@ -66,16 +66,16 @@ void func_015203A0(s32 a0) {
         SePlayHeld(0x5cd, 0);
         SePlayHeld(0x5ce, 0);
         ((s32 (*)(s32, s32))(M(s32, *(s32 *)(*(s32 *)(*(s32 *)btlMoviePlayerPtr)), 0x28)))(*(s32 *)(*(s32 *)btlMoviePlayerPtr), 0);
-        func_00256AE8(*(s32 *)(*(s32 *)btlMoviePlayerPtr), 2);
-        func_00256A90(*(s32 *)(*(s32 *)btlMoviePlayerPtr), 255);
-        func_00256AB8(*(s32 *)(*(s32 *)btlMoviePlayerPtr), 0);
-        func_00256B00(*(s32 *)(*(s32 *)btlMoviePlayerPtr), 0.0f, 0.0f);
-        func_00256B08(*(s32 *)(*(s32 *)btlMoviePlayerPtr), 6.4e+02f, 4.8e+02f);
-        func_00256B10(*(s32 *)(*(s32 *)btlMoviePlayerPtr), 3.0f);
-        func_00256B38(*(s32 *)(*(s32 *)btlMoviePlayerPtr), 0, 1.0f, 1.0f, 1.0f, 1.0f);
-        func_00256B38(*(s32 *)(*(s32 *)btlMoviePlayerPtr), 1, 1.0f, 1.0f, 1.0f, 1.0f);
-        func_00256B38(*(s32 *)(*(s32 *)btlMoviePlayerPtr), 2, 1.0f, 1.0f, 1.0f, 1.0f);
-        func_00256B38(*(s32 *)(*(s32 *)btlMoviePlayerPtr), 3, 1.0f, 1.0f, 1.0f, 1.0f);
+        movSetBlendMode(*(s32 *)(*(s32 *)btlMoviePlayerPtr), 2);
+        movSetBrightness(*(s32 *)(*(s32 *)btlMoviePlayerPtr), 255);
+        movSetDarkness(*(s32 *)(*(s32 *)btlMoviePlayerPtr), 0);
+        movSetPosition(*(s32 *)(*(s32 *)btlMoviePlayerPtr), 0.0f, 0.0f);
+        movSetSize(*(s32 *)(*(s32 *)btlMoviePlayerPtr), 6.4e+02f, 4.8e+02f);
+        movSetDepth(*(s32 *)(*(s32 *)btlMoviePlayerPtr), 3.0f);
+        movSetVertexColor(*(s32 *)(*(s32 *)btlMoviePlayerPtr), 0, 1.0f, 1.0f, 1.0f, 1.0f);
+        movSetVertexColor(*(s32 *)(*(s32 *)btlMoviePlayerPtr), 1, 1.0f, 1.0f, 1.0f, 1.0f);
+        movSetVertexColor(*(s32 *)(*(s32 *)btlMoviePlayerPtr), 2, 1.0f, 1.0f, 1.0f, 1.0f);
+        movSetVertexColor(*(s32 *)(*(s32 *)btlMoviePlayerPtr), 3, 1.0f, 1.0f, 1.0f, 1.0f);
         func_00256BB0(*(s32 *)(*(s32 *)btlMoviePlayerPtr), 1);
         M(s32, v4, 0x18) = 0;
         M(s32, a0, 0x8)++;
@@ -121,10 +121,10 @@ void func_015203A0(s32 a0) {
             M(s32, a0, 0xc) = 0;
             M(s32, a0, 0x8)++;
         } else {
-            func_00256B38(*(s32 *)(*(s32 *)btlMoviePlayerPtr), 0, v10, 1.0f, 1.0f, 1.0f);
-            func_00256B38(*(s32 *)(*(s32 *)btlMoviePlayerPtr), 1, v10, 1.0f, 1.0f, 1.0f);
-            func_00256B38(*(s32 *)(*(s32 *)btlMoviePlayerPtr), 2, v10, 1.0f, 1.0f, 1.0f);
-            func_00256B38(*(s32 *)(*(s32 *)btlMoviePlayerPtr), 3, v10, 1.0f, 1.0f, 1.0f);
+            movSetVertexColor(*(s32 *)(*(s32 *)btlMoviePlayerPtr), 0, v10, 1.0f, 1.0f, 1.0f);
+            movSetVertexColor(*(s32 *)(*(s32 *)btlMoviePlayerPtr), 1, v10, 1.0f, 1.0f, 1.0f);
+            movSetVertexColor(*(s32 *)(*(s32 *)btlMoviePlayerPtr), 2, v10, 1.0f, 1.0f, 1.0f);
+            movSetVertexColor(*(s32 *)(*(s32 *)btlMoviePlayerPtr), 3, v10, 1.0f, 1.0f, 1.0f);
             func_0010D370(0, 7, (1.0f - v10));
             func_0010D370(v8, 2, 1.0f);
         }

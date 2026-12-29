@@ -50,7 +50,7 @@ void func_016F1B90(s32 a0) {
     *(s32 *)&v10[3] = 0;
     njSetTexture((v4 + 24));
     njSetTextureNum(0);
-    func_0025CAE8(0x2100);
+    njSetCnkBlendMode(0x2100);
     v8 = (v4 + 52);
     vC = (s32)((u8 *)&((struct { u8 pad[52]; struct { u8 b[0xc8c]; } e[1]; } *)v4)->e[M(s32, v4, 0x96f4)]);
     while ((u32)v8 < vC) {
@@ -65,8 +65,8 @@ void func_016F1B90(s32 a0) {
         func_00117C88(M(s32, v4, 0x8), 0, ((s16)((((M(s32, v8, 0x1c)) - (M(s32, v4, 0x9700))) & 0xffff) >> 8)));
         M(s32, v4, 0x9700) = M(s32, v8, 0x1c);
         njCnkSetGaMultiAmbient(0.5f, 0.5f, 0.5f);
-        func_0025DD90(0);
-        func_0025DE00();
+        njCnkSetGaMultiLightNum(0);
+        njCnkSetGaMultiLightMatrices();
         njCnkGaMultiDrawObject(M(s32, v4, 0x8));
         v8 = (v8 + 0xc8c);
     }

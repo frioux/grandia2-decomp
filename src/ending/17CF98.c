@@ -25,7 +25,7 @@ typedef struct {
 } VoiceWork;
 extern VoiceWork endingSndManager;
 
-s32 func_0017CF98(s32 id, s32 keep) {
+s32 SoundSetVoiceKeep(s32 id, s32 keep) {
     s32 i;
     SoundStatus status;
     Voice *voice;

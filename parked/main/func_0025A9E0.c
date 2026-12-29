@@ -16,7 +16,7 @@ extern f32 sqrtf(f32);
 extern f32 njSin(s32);
 extern f32 njCos(s32);
 
-void func_0025A9E0(Camera *c, f32 tx, f32 ty, f32 tz) {
+void njPointCameraInterest(Camera *c, f32 tx, f32 ty, f32 tz) {
     f32 flat;
     f32 flatSquare;
     f32 inverse;

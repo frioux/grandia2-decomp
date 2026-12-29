@@ -45,11 +45,11 @@ typedef struct OccWalk {
 } OccWalk;
 
 MotChr *ChrTenantGet(s16);
-MotEnemy *func_0020D248(s16);
-MotEnemy *func_001CEE38(s16);
-void func_001E7620(MotModel *, s32);
-void func_001E7630(MotModel *, f32);
-void func_001E7800(MotModel *, s32, s32);
+MotEnemy *PartyGetMemberById(s16);
+MotEnemy *PartyMemberGet(s16);
+void ChrObjSetMotionNumberOccOp(MotModel *, s32);
+void ChrObjSetMotionFrameOccOp(MotModel *, f32);
+void ChrObjSetFlagsOccOp(MotModel *, s32, s32);
 
 void func_001F1820(OccEntry *o) {
     OccWalk *s = (OccWalk *)((u8 *)(o) + 0x20);
@@ -65,9 +65,9 @@ void func_001F1820(OccEntry *o) {
     case 2:
     case 3:
         if (s->kind == 2) {
-            f = func_0020D248(s->id);
+            f = PartyGetMemberById(s->id);
         } else {
-            f = func_001CEE38(s->id);
+            f = PartyMemberGet(s->id);
         }
         break;
     }
@@ -99,12 +99,12 @@ void func_001F1820(OccEntry *o) {
                 f->flags &= ~0x40;
             }
         }
-        func_001E7620(m, n);
-        func_001E7630(m, 0.0f);
-        func_001E7800(m, 0x1000, 1);
+        ChrObjSetMotionNumberOccOp(m, n);
+        ChrObjSetMotionFrameOccOp(m, 0.0f);
+        ChrObjSetFlagsOccOp(m, 0x1000, 1);
         o->timer = 0;
     } else {
-        func_001E7630(m, s->frame);
+        ChrObjSetMotionFrameOccOp(m, s->frame);
         if (s->turning != 0) {
             if (e != 0) {
                 e->angle += (s32)(s->turnStep * 65536.0 / 360.0);

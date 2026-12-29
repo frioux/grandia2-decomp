@@ -43,8 +43,8 @@ extern u8 *D_00248570;
 extern u8 *D_00248578;
 extern u8 *D_00248724;
 extern void *FieldStaticAlloc32();
-extern s32 func_001CF490();
-extern s32 func_002093F8(S239F20 *);
+extern s32 ChrTrailReset();
+extern s32 MdlPoolSelect(S239F20 *);
 extern s32 func_002094E0(u8 *, u8 *);
 
 void func_0020B870(void) {
@@ -101,7 +101,7 @@ void func_0020B870(void) {
     }
     D_00248578 = D_00248570 + 0xB3C00;
     D_00238AA0 = FieldStaticAlloc32(0x2600, buf);
-    gParty.unk44 = func_001CF490(D_00238AA0);
+    gParty.unk44 = ChrTrailReset(D_00238AA0);
     for (i = 0; i < 5; i++) {
         D_00239F20[i].unk0 = 2;
         D_00239F20[i].unk4 = 4;
@@ -109,7 +109,7 @@ void func_0020B870(void) {
         D_00239F20[i].unkC = 0x50;
         D_00239F20[i].unk10 = 0x64;
         D_00239F20[i].unk14 = 0xA;
-        func_002093F8(&D_00239F20[i]);
+        MdlPoolSelect(&D_00239F20[i]);
         e = &D_00248580[i];
         func_002094E0(e->unk10, e->unk18);
     }

@@ -10,7 +10,7 @@ extern void *FieldReadData(s32);
 extern void FieldReadFree(s32);
 extern void func_0021F990(void *);
 
-s32 func_0021FC10(void) {
+s32 FldBgReadFile(void) {
     switch (D_0023B158) {
     case 0:
         D_00249500 = FieldReadStart(0x81, 8, FieldHeapAlloc);

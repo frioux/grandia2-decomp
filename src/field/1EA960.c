@@ -43,12 +43,12 @@ typedef struct ScaleFlare {
 
 void *FldObjGet(s32);
 void *ChrModelFindPart(void *, s32);
-void func_001E72F8(void *, f32 *);
-void func_001E70B0(void *, f32 *);
-void func_001E6B88(void *, f32 *);
-void func_001E6940(void *, f32 *);
+void ChrObjGetScaleOccOp(void *, f32 *);
+void ChrObjSetScaleOccOp(void *, f32 *);
+void ObjGetScaleOccOp(void *, f32 *);
+void ObjSetScaleOccOp(void *, f32 *);
 ScaleArea *EvtAreaGet(s32);
-ScaleFlare *func_0021F738(s16);
+ScaleFlare *FldBgFindById(s16);
 void OccInterpVec(OccEntry *, f32 *);
 
 typedef f32 Vec4[4] __attribute__((aligned(16)));
@@ -85,13 +85,13 @@ void func_001EA960(OccEntry *o) {
                 for (i = s->part; i <= s->last; i++) {
                     void *p = ChrModelFindPart(model, i);
                     if (p != 0) {
-                        func_001E72F8(p, v);
+                        ChrObjGetScaleOccOp(p, v);
                         for (k = 0; k < 3; k++) {
                             if (s->delta[k] != 0.0f) {
                                 v[k] -= s->delta[k];
                             }
                         }
-                        func_001E70B0(p, v);
+                        ChrObjSetScaleOccOp(p, v);
                     }
                 }
             } else {
@@ -100,13 +100,13 @@ void func_001EA960(OccEntry *o) {
                     if (n == 0) {
                         return;
                     }
-                    func_001E6B88(n, v);
+                    ObjGetScaleOccOp(n, v);
                     for (k = 0; k < 3; k++) {
                         if (s->delta[k] != 0.0f) {
                             v[k] -= s->delta[k];
                         }
                     }
-                    func_001E6940(n, v);
+                    ObjSetScaleOccOp(n, v);
                 }
             }
             break;
@@ -121,7 +121,7 @@ void func_001EA960(OccEntry *o) {
             }
             /* no break, as in the original */
         case 2:
-            f = func_0021F738(s->id);
+            f = FldBgFindById(s->id);
             f->scale -= s->delta[0];
             break;
         }
@@ -136,9 +136,9 @@ void func_001EA960(OccEntry *o) {
         case 0: {
             void *h = FldObjGet(s->id);
             if (o->flags & 0x100) {
-                func_001E70B0(ChrModelFindPart(h, s->part), v);
+                ChrObjSetScaleOccOp(ChrModelFindPart(h, s->part), v);
             } else {
-                func_001E6940(h, v);
+                ObjSetScaleOccOp(h, v);
             }
             break;
         }
@@ -152,7 +152,7 @@ void func_001EA960(OccEntry *o) {
             }
             break;
         case 2:
-            f = func_0021F738(s->id);
+            f = FldBgFindById(s->id);
             f->scale = v[0];
             break;
         }

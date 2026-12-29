@@ -47,12 +47,12 @@ typedef struct {
     Motion001D80C0 *motions[4];
 } Act001D80C0;
 
-extern Chr001D80C0 *func_001CEE38(s32 index);
+extern Chr001D80C0 *PartyMemberGet(s32 index);
 extern s16 D_00239842;
 extern void func_001DA4A8(f32 *out, f32 dist, f32 pitch, f32 yaw);
 extern s32 ChrTenantMoveToward(Act001D80C0 *o, f32 *pos, s32 arg2, s32 arg3);
 
-s32 func_001D80C0(void *arg0, Act001D80C0 *o, s32 mode, s32 arg3) {
+s32 ChrTenantOpChaseLeader(void *arg0, Act001D80C0 *o, s32 mode, s32 arg3) {
     f32 unused[2][4];
     f32 v[4];
     Chr001D80C0 *t;
@@ -63,9 +63,9 @@ s32 func_001D80C0(void *arg0, Act001D80C0 *o, s32 mode, s32 arg3) {
     if (o->state != 6) {
         o->state = 6;
         if (mode == 1) {
-            t = func_001CEE38(D_00239842 - 1);
+            t = PartyMemberGet(D_00239842 - 1);
         } else {
-            t = func_001CEE38(0);
+            t = PartyMemberGet(0);
         }
         switch (mode) {
         case 0:

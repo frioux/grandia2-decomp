@@ -4,7 +4,7 @@
 extern s32 SndLoadCommonBank();
 extern s32 SndLoadFieldBank();
 extern s32 ScriptFlagTestBit();
-extern s32 func_00207950();
+extern s32 FieldAfsLoadPartitionRetry();
 extern void *func_00209950();
 extern s32 func_0020BBF0();
 extern s32 func_0020BCE8();
@@ -27,8 +27,8 @@ void func_0020BFC0(s32 arg0, s32 arg1, s32 arg2) {
     *((s8 *) (((u8 *) ((arg2 * 0x1C) + temp_v0)) + 3)) = 1;
     strcpy(sp, *temp_a2);
     (*((s32 (**)(void *, s32 *)) func_0029C1D0Slot))(sp, STR_00244E88);
-    func_00255838(D_0023A34C);
-    func_00207950(0x82, sp, &D_248700, 3);
+    gdFsSetDir(D_0023A34C);
+    FieldAfsLoadPartitionRetry(0x82, sp, &D_248700, 3);
     if (((arg1 == 3) && (PartyHasMember(2) != 0)) && (ScriptFlagTestBit(0x19, 3, 1) != 0)) {
         SndLoadFieldBank();
     } else {

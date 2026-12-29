@@ -25,7 +25,7 @@ extern VoiceWork endingSndManager;
 extern void func_0017C898(s32, s32, s32);
 extern void func_0017BD30(s32, s32);
 
-void func_0017C908(s32 bank, s32 volume, s32 time) {
+void SoundSetBankVolume(s32 bank, s32 volume, s32 time) {
     s32 i;
     SoundStatus status;
     Voice *voice;

@@ -13,7 +13,7 @@ typedef struct {
 
 extern TexList *njCurrentTexList;
 
-u32 *func_002733B0(u32 id) {
+u32 *thTexListFind(u32 id) {
     u32 i;
 
     if (njCurrentTexList == 0) {

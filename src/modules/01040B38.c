@@ -18,7 +18,7 @@ void func_01040B38(s32 a0, s32 a1, s32 a2, s32 a3) {
     } else if (a1 == 38) {
         M(s32, v10, 0x54)++;
     } else if (a1 == 70) {
-        func_00256AE8(a0, 1);
+        movSetBlendMode(a0, 1);
         func_0010D370(0, 7, 0.0f);
         CameraStart(0, 0, (((M(s32, v10, 0x58)) * 0x254) + (*(s32 *)btlUnitsPtr)), func_010411A0);
     } else if (a1 == 220) {

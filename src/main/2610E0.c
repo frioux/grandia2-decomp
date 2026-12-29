@@ -1,26 +1,26 @@
 #include "common.h"
 
 extern void sceDmaReset(s32);
-extern void func_00260408();
-extern void func_002604D8();
-extern void func_00260530(s32, s32);
-extern void func_00260808();
+extern void vifAddFlusha();
+extern void vifDirectBegin();
+extern void vifDirectAddQwords(s32, s32);
+extern void vifDirectEnd();
 
-void func_002610E0(void) {
+void dmaReset(void) {
     sceDmaReset(1);
 }
 
-void func_002610E8(s32 arg0, s32 arg1) {
-    func_00260408();
-    func_002604D8();
-    func_00260530(arg0, arg1);
-    func_00260808();
+void vifDirectSend(s32 arg0, s32 arg1) {
+    vifAddFlusha();
+    vifDirectBegin();
+    vifDirectAddQwords(arg0, arg1);
+    vifDirectEnd();
 }
 
 extern s32 njBlendSrcMode;
 extern s32 njBlendDstMode;
 
-void func_00261130(u16 format) {
+void njSetBlendFromAttr(u16 format) {
     switch (format & 0x3800) {
     case 0x0:
         njBlendSrcMode = 11;

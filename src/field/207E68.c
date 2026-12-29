@@ -11,7 +11,7 @@ extern s32 D_0023A3E4;
 extern s32 D_0023A3E8;
 extern s32 D_0023A3EC;
 extern FieldReadSlot *D_002480CC;
-extern void func_001F8380(s32);
+extern void FieldFatalError(s32);
 
 void FieldReadUpdate(void) {
     FieldReadSlot **next;
@@ -51,7 +51,7 @@ void FieldReadUpdate(void) {
             (*(void (**)(s32))afsCloseSlot)(file);
             D_002480CC->state = 2;
             D_0023A3E0 = 0;
-            func_001F8380(0x15);
+            FieldFatalError(0x15);
             break;
         }
         D_002480CC->buffer = data;

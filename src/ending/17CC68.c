@@ -11,7 +11,7 @@ typedef struct {
 } SoundStatus;
 extern SoundWork endingSndManager;
 
-void func_0017CC68(void) {
+void SoundPauseAll(void) {
     s32 i;
     SoundStatus status;
 

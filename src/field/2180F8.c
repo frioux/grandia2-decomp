@@ -9,7 +9,7 @@ typedef struct {
     f32 unk8;
 } S2180F8_arg0;
 
-void func_002180F8(S2180F8_arg0 *arg0) {
+void VecRotateQuarterLight(S2180F8_arg0 *arg0) {
     f32 temp_f0;
 
     temp_f0 = -arg0->unk8;
@@ -23,7 +23,7 @@ typedef struct {
     f32 unk8;
 } S218110_arg0;
 
-void func_00218110(S218110_arg0 *arg0) {
+void VecNormalizeLight(S218110_arg0 *arg0) {
     f32 temp_f0;
     temp_f0 = InvSqrt(VuVecDot(arg0, arg0));
     arg0->unk0 = (f32) ((arg0->unk0) * temp_f0);

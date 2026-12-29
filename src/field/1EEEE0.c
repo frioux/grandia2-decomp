@@ -42,17 +42,17 @@ typedef struct OccFoe {
 } OccFoe;
 
 OccChr *ChrTenantGet(s32);
-OccFoe *func_0020D248(s32);
-OccFoe *func_001CEE38(s32);
+OccFoe *PartyGetMemberById(s32);
+OccFoe *PartyMemberGet(s32);
 void *EvtAreaGet(s32);
-s32 func_001F32C8(s32, s32);
-s32 func_001F33D8(s16, s16, s32);
-void func_001E7800(void *, s32, s32);
-void func_001E7620(void *, s32);
+s32 EvtFlagGetByType(s32, s32);
+s32 EvtFlagSetByType(s16, s16, s32);
+void ChrObjSetFlagsOccOp(void *, s32, s32);
+void ChrObjSetMotionNumberOccOp(void *, s32);
 void FldObjMoveTo(void *, f32 *, s32, f32);
 void func_001F78D0(void *, f32 *, s32, f32);
 
-void func_001EEEE0(OccEntry *o) {
+void OccChrMoveForwardStart(OccEntry *o) {
     OccChrMove *a = (OccChrMove *)((u8 *)(o) + 0x20);
     s32 fl;
     s32 i;
@@ -111,9 +111,9 @@ void func_001EEEE0(OccEntry *o) {
         OccFoe *c;
         OccModel *m;
         if (a->target == 1) {
-            c = func_0020D248(a->id);
+            c = PartyGetMemberById(a->id);
         } else {
-            c = func_001CEE38(a->id);
+            c = PartyMemberGet(a->id);
         }
         if (c == 0 || (m = c->model) == 0) {
             break;
@@ -150,9 +150,9 @@ void func_001EEEE0(OccEntry *o) {
         return;
     }
     case 2: {
-        OccFoe *lead = func_001CEE38(0);
+        OccFoe *lead = PartyMemberGet(0);
         for (i = 1; i < 4; i++) {
-            OccFoe *q = func_001CEE38(i);
+            OccFoe *q = PartyMemberGet(i);
             if (q != 0) {
                 if (a->speed > 0.0f) {
                     func_001F78D0(q, lead->model->pos, fl, a->speed);
@@ -171,22 +171,22 @@ void func_001EEEE0(OccEntry *o) {
         return;
     }
     case 3: {
-        OccFoe *c = func_0020D248(9);
-        if (func_001F32C8(1, 0xCE) == 0) {
+        OccFoe *c = PartyGetMemberById(9);
+        if (EvtFlagGetByType(1, 0xCE) == 0) {
             if (a->speed > 0.0f) {
                 c->flags |= 0x40;
-                func_001E7800(c->model, 0x1C00, 1);
-                func_001E7800(c->model, 0x300, 0);
+                ChrObjSetFlagsOccOp(c->model, 0x1C00, 1);
+                ChrObjSetFlagsOccOp(c->model, 0x300, 0);
                 if (o->flags & 0x100) {
-                    func_001E7620(c->model, 4);
+                    ChrObjSetMotionNumberOccOp(c->model, 4);
                     NO_TAIL_CALL();
                 } else {
-                    func_001E7620(c->model, 2);
+                    ChrObjSetMotionNumberOccOp(c->model, 2);
                     NO_TAIL_CALL();
                 }
             } else {
                 c->flags &= ~0x40;
-                func_001F33D8(1, 0xCE, 1);
+                EvtFlagSetByType(1, 0xCE, 1);
                 NO_TAIL_CALL();
             }
             return;
@@ -194,14 +194,14 @@ void func_001EEEE0(OccEntry *o) {
         break;
     }
     case 4:
-        if (func_001F32C8(1, 0xCE) != 0) {
-            func_001F33D8(1, 0xCE, 0);
+        if (EvtFlagGetByType(1, 0xCE) != 0) {
+            EvtFlagSetByType(1, 0xCE, 0);
             o->timer = 0x5A;
             return;
         }
         break;
     case 6: {
-        OccFoe *lead = func_001CEE38(0);
+        OccFoe *lead = PartyMemberGet(0);
         OccChr *c = ChrTenantGet(a->id);
         if (c != 0) {
             if (lead != 0) {

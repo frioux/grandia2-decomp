@@ -1,10 +1,10 @@
 #include "common.h"
 
 extern void *FldMoveCmdAlloc();
-extern void func_001F76B0(s32, void *);
+extern void FldObjMoveCmdAppend(s32, void *);
 extern void func_001F7710(s32, void *);
 
-s16 func_001F7810(s32 arg0, void *arg1, s32 arg2, f32 fparg0) {
+s16 FldObjMoveVelocity(s32 arg0, void *arg1, s32 arg2, f32 fparg0) {
     void *temp_v0;
 
     temp_v0 = FldMoveCmdAlloc();
@@ -22,7 +22,7 @@ s16 func_001F7810(s32 arg0, void *arg1, s32 arg2, f32 fparg0) {
         *(u8 *)((u8 *)(temp_v0) + 5) = (u8) (*(u8 *)((u8 *)(temp_v0) + 5) | 0x20);
     }
     *(f32 *)((u8 *)(temp_v0) + 0x18) = fparg0;
-    func_001F76B0(arg0, temp_v0);
+    FldObjMoveCmdAppend(arg0, temp_v0);
     return *(s16 *)((u8 *)(temp_v0) + 0);
 }
 

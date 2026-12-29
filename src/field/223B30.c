@@ -32,7 +32,7 @@ typedef struct {
     f32 unk38;
 } S223B30_arg0;
 
-void func_00223B30(S223B30_arg0 *arg0, s32 arg1) {
+void FldRainSetSetup(S223B30_arg0 *arg0, s32 arg1) {
     if (arg1 & 2) {
         D_0023B1A4 = (arg0->unk4);
     }
@@ -81,7 +81,7 @@ extern s32 D_0023B1DC;
 extern s32 D_0023B1E0;
 extern s32 D_0023B1E4;
 
-void func_00223C70(s32 *out) {
+void FldRainGetFlags(s32 *out) {
     out[0] = D_0023B1D0;
     out[1] = D_0023B1D4;
     out[2] = D_0023B1D8;

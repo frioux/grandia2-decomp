@@ -3,7 +3,7 @@
 
 extern MovingWindow *gMovingWindows;
 
-void func_001C00E0(s32 index, s32 side, s32 style) {
+void MenuWindowPlaceOffside(s32 index, s32 side, s32 style) {
     MovingWindow *moving = gMovingWindows;
     moving += index;
 

@@ -39,9 +39,9 @@ typedef struct  {
     u32 time;
     u8 pad[4];
 } K8;
-extern s32 D_002E71A4;
-extern s32 D_00BB8B00;
-extern s32 func_002637E0(Motion *, s32);
+extern s32 njCnkMotionNode;
+extern s32 thShapeNodeIndex;
+extern s32 thMotionKeyIndex(Motion *, s32);
 extern void scePrintf(const char *, ...);
 extern char D_003FD7B8[];
 extern char D_003FD7F8[];
@@ -50,15 +50,15 @@ extern char D_003FD828[];
 s32 __th_getkeypt_main(Motion *m, s32 type, f32 t, void **prev, void **next) {
     s32 count = 0;
     void *keys = 0;
-    s32 node = D_002E71A4;
+    s32 node = njCnkMotionNode;
     s32 idx;
     s32 n;
     s32 i;
     if (m != 0) {
         n = m->flags & 0xF;
-        idx = func_002637E0(m, type);
+        idx = thMotionKeyIndex(m, type);
         if ((type == 0x10) || (type == 0x20)) {
-            node = D_00BB8B00;
+            node = thShapeNodeIndex;
         }
         do {
             if ((idx >= 0) && (idx < n)) {

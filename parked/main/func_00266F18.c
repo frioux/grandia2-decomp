@@ -1,25 +1,25 @@
 /* score 31261: a compiling draft from the disc's code, not yet worked on. */
 #include "common.h"
 
-extern s32 func_00266E48();
+extern s32 thPolygon3DSetVertex();
 
 void *__th_get_poly3dpool_buffer(s32, void *, s32, u8 *);
 s32 njCalcPoint(s32, void *, void *, void *);
-s32 func_00266E48();
+s32 thPolygon3DSetVertex();
 void *__th_drawentry_opaque();
 void *__th_drawentry_trans();
 void *entry_strip_header(s32);
 s32 scePrintf(s32 *, void *, void *, s32);
 extern void *njCurrentMatrix;
-extern s32 D_002E6BD8;
-extern s32 D_002E7154;
+extern s32 njControl3DFlags;
+extern s32 njConstantMaterialPacked;
 extern s32 njBlendSrcMode;
 extern s32 njBlendDstMode;
-extern s32 D_002E7194;
-extern u8 D_002E8468;
-extern u8 D_002E846C;
+extern s32 njCnkBlendMode;
+extern u8 njTexClamp;
+extern u8 njTexFlip;
 
-void func_00266F18(s32 arg0, void *arg1, s32 arg2, s32 arg3) {
+void thPolygon3DAdd(s32 arg0, void *arg1, s32 arg2, s32 arg3) {
     s32 sp0;
     s32 sp4;
     s32 sp8;
@@ -89,9 +89,9 @@ void func_00266F18(s32 arg0, void *arg1, s32 arg2, s32 arg3) {
     var_s3 = temp_t1 | 8;
     *((s32 *) (((s8 *) sp14) + 0x10)) = arg0;
     *((s32 *) (((s8 *) sp14) + 0x1C)) = (s32) ((njBlendSrcMode * 0x10) | njBlendDstMode);
-    *((u8 *) (((s8 *) sp14) + 0x16)) = (u8) D_002E8468;
+    *((u8 *) (((s8 *) sp14) + 0x16)) = (u8) njTexClamp;
     *((s32 *) (((s8 *) sp14) + 0x18)) = (s32) (temp_t0 | 0x80);
-    *((u8 *) (((s8 *) sp14) + 0x17)) = (u8) D_002E846C;
+    *((u8 *) (((s8 *) sp14) + 0x17)) = (u8) njTexFlip;
     if (arg0 != 0) {
         var_s3 = temp_t1 | 0x18;
         *((s32 *) (((s8 *) sp14) + 0x18)) = (s32) (temp_t0 | 0x82);
@@ -131,7 +131,7 @@ void func_00266F18(s32 arg0, void *arg1, s32 arg2, s32 arg3) {
     spC = 0;
     temp_v1 = (((s32) sp18) * 2) + ((((s32) var_s2) * 2) + var_s2);
     *((void **) (((s8 *) sp14) + 0xC)) = temp_v1;
-    var_s1 = __th_get_poly3dpool_buffer((s32) temp_v1, sp14, (s32) var_a2, &D_002E8468);
+    var_s1 = __th_get_poly3dpool_buffer((s32) temp_v1, sp14, (s32) var_a2, &njTexClamp);
     *((void **) (((s8 *) sp14) + 0x30)) = var_s1;
     if (((s32) sp18) > 0) {
         sp20 = var_s3;
@@ -241,12 +241,12 @@ void func_00266F18(s32 arg0, void *arg1, s32 arg2, s32 arg3) {
                     }
                         var_v0 = var_s7 < ((s32) temp_fp);
                         if (var_s7 == 0) {
-                        func_00266E48(temp_s1_2, temp_s4, 0, 0x1A);
+                        thPolygon3DSetVertex(temp_s1_2, temp_s4, 0, 0x1A);
                         var_s7 = 2;
-                        func_00266E48(temp_s1_2 + 0x30, temp_s4, 1);
-                        func_00266E48(temp_s1_2 + 0x60, temp_s4, 1);
+                        thPolygon3DSetVertex(temp_s1_2 + 0x30, temp_s4, 1);
+                        thPolygon3DSetVertex(temp_s1_2 + 0x60, temp_s4, 1);
                         var_s0 = temp_s1_2 + 0xC0;
-                        func_00266E48(temp_s1_2 + 0x90, temp_s4, 2);
+                        thPolygon3DSetVertex(temp_s1_2 + 0x90, temp_s4, 2);
                         var_v0 = ((s32) temp_fp) > 2;
                     }
                         var_s1_2 = var_s2 - temp_s3;
@@ -255,14 +255,14 @@ void func_00266F18(s32 arg0, void *arg1, s32 arg2, s32 arg3) {
                         var_a0 = var_s0;
                         do {
                             temp_s0 = var_s0 + 0x30;
-                            func_00266E48(var_a0, temp_s4, 0);
+                            thPolygon3DSetVertex(var_a0, temp_s4, 0);
                             temp_s0_2 = temp_s0 + 0x30;
-                            func_00266E48(temp_s0, temp_s4, var_s7);
+                            thPolygon3DSetVertex(temp_s0, temp_s4, var_s7);
                             temp_s0_3 = temp_s0_2 + 0x30;
-                            func_00266E48(temp_s0_2, temp_s4, var_s7);
+                            thPolygon3DSetVertex(temp_s0_2, temp_s4, var_s7);
                             var_s7 += 1;
                             var_s0 = temp_s0_3 + 0x30;
-                            func_00266E48(temp_s0_3, temp_s4, var_s7);
+                            thPolygon3DSetVertex(temp_s0_3, temp_s4, var_s7);
                             var_a0 = var_s0;
                         }
                         while (var_s7 < ((s32) temp_fp));
@@ -272,10 +272,10 @@ void func_00266F18(s32 arg0, void *arg1, s32 arg2, s32 arg3) {
                         var_s2 = var_s1_2;
                         if (var_s7 == var_s2_2) {
                         temp_s0_4 = var_s0 + 0x30;
-                        func_00266E48(var_s0, temp_s4, 0);
+                        thPolygon3DSetVertex(var_s0, temp_s4, 0);
                         temp_a0_3 = temp_s0_4;
                         var_s0 = temp_s0_4 + 0x30;
-                        func_00266E48(temp_a0_3, temp_s4, var_s7);
+                        thPolygon3DSetVertex(temp_a0_3, temp_s4, var_s7);
                         goto block_58;
                     }
                         break;
@@ -346,15 +346,15 @@ void func_00266F18(s32 arg0, void *arg1, s32 arg2, s32 arg3) {
     }
     temp_a1_3 = *((s32 *) (((s8 *) var_v0_2) + 0));
     *((s32 *) (((s8 *) var_v0_2) + 0)) = (s32) (temp_a1_3 | 8);
-    if (D_002E6BD8 & 0x10) {
+    if (njControl3DFlags & 0x10) {
         *((s32 *) (((s8 *) var_v0_2) + 0)) = (s32) (temp_a1_3 | 0x18);
     }
-    if (D_002E6BD8 & 0x20) {
+    if (njControl3DFlags & 0x20) {
         *((s32 *) (((s8 *) var_v0_2) + 0)) = (s32) ((*((s32 *) (((s8 *) var_v0_2) + 0))) | 0x20);
     }
-    if (D_002E6BD8 & 0x8000) {
+    if (njControl3DFlags & 0x8000) {
         *((s32 *) (((s8 *) var_v0_2) + 0)) = (s32) ((*((s32 *) (((s8 *) var_v0_2) + 0))) | 0x40);
-        *((s32 *) (((s8 *) var_v0_2) + 0x4C)) = (s32) D_002E7194;
+        *((s32 *) (((s8 *) var_v0_2) + 0x4C)) = (s32) njCnkBlendMode;
     }
     *((void **) (((s8 *) var_v0_2) + 0x64)) = sp18;
     *((void **) (((s8 *) var_v0_2) + 0x68)) = sp14;
@@ -368,7 +368,7 @@ void func_00266F18(s32 arg0, void *arg1, s32 arg2, s32 arg3) {
     *((s64 *) (((s8 *) var_v0_2) + 0x3C)) = (s64) (*((s64 *) (((s8 *) njCurrentMatrix) + 0x38)));
     *((s32 *) (((s8 *) var_v0_2) + 0x44)) = (s32) (*((s32 *) 0x845C68));
     *((s32 *) (((s8 *) var_v0_2) + 0x50)) = 0x1A;
-    *((s32 *) (((s8 *) var_v0_2) + 0x48)) = (s32) D_002E7154;
+    *((s32 *) (((s8 *) var_v0_2) + 0x48)) = (s32) njConstantMaterialPacked;
     if (sp0 != 0) {
         temp_a1_4 = var_v0_2 + 0x58;
         temp_v1_4 = *((void **) 0x8459D0);

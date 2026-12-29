@@ -12,7 +12,7 @@ extern u8 dbgWindows[];
 
 #define LAYER(i) (&((Layer *) dbgWindows)[i])
 
-void func_00290C30(Layer *w, s32 priority) {
+void dbgWindowSetLayer(Layer *w, s32 priority) {
     u32 size = sizeof(Layer);
     u32 id;
     s32 i;

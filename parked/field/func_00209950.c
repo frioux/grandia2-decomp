@@ -69,7 +69,7 @@ typedef struct {
 
 extern S209950 *func_00209478(void);
 extern S209950Node *func_00209740(void *);
-extern s32 func_00216C30(S209950Node *);
+extern s32 ChrModelCountParts(S209950Node *);
 extern S209950Entry *func_00209E40(s32);
 extern S209950Node *func_00209D90(S209950 *, s32);
 
@@ -102,7 +102,7 @@ S209950 *func_00209950(S209950Src *src) {
     obj->z = 1.0f;
     obj->kind = 7;
     obj->root = root;
-    obj->unk30 = func_00216C30(root);
+    obj->unk30 = ChrModelCountParts(root);
     obj->unk37 = 0;
     obj->unk36 = 0xFF;
     obj->unk64 = unk8;

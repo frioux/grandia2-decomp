@@ -21,8 +21,8 @@ extern SdIopStatus *sndIopStatus;
 extern s32 sndSeVoiceVol[24]; /* loudness of each voice */
 extern s32 sndSeVoiceTimer[24];
 extern s8 sndSeVoiceState[24];
-extern s32 D_003F4DD8[24];
-extern SdHandle *D_003F4E38[24];
+extern s32 sndSeVoiceType[24];
+extern SdHandle *sndSeVoiceHandle[24];
 extern s32 iopCommand(s32, s32, s32, s32);
 extern s32 sdAllocVoice(s32 loudness);
 extern s32 sdRelease(SdHandle *h);
@@ -140,9 +140,9 @@ s32 sdPlay(SdPlayRequest *request) {
             h->right = right;
             h->position = 0;
             h->voice = voice;
-            D_003F4E38[voice] = h;
+            sndSeVoiceHandle[voice] = h;
             sndSeVoiceVol[voice] = left + right;
-            D_003F4DD8[voice] = h->type;
+            sndSeVoiceType[voice] = h->type;
             sndSeVoiceTimer[voice] = h->duration = sound->u.s.duration;
             sndSeVoiceState[voice] = 1;
             h->state = 3;

@@ -43,10 +43,10 @@ typedef struct {
 
 extern u8 *gFieldWorkBuffer;
 
-Member *func_001CEE38(s32 index);
+Member *PartyMemberGet(s32 index);
 void MtxSinCos(s32 angle, f32 *s, f32 *c);
 
-void func_0018BB60(f32 *circle, s32 color, f32 height)
+void DebugDrawWallCylinder(f32 *circle, s32 color, f32 height)
 {
   Strip strip;
   f32 s;
@@ -63,7 +63,7 @@ void func_0018BB60(f32 *circle, s32 color, f32 height)
   s32 i;
   edges = (Edge *) (gFieldWorkBuffer + 0x80);
   colors = (EdgeColor *) gFieldWorkBuffer;
-  y = func_001CEE38(0)->model->pos.y;
+  y = PartyMemberGet(0)->model->pos.y;
   top = y + height;
   bottom = y - height;
   new_var = circle[3];

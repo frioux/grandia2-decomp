@@ -20,13 +20,13 @@ typedef struct {
 } Circle;
 
 extern u8 *gFieldWorkBuffer; /* drawing work memory */
-extern Character *func_001CEE38(s32);
+extern Character *PartyMemberGet(s32);
 extern void MtxSinCos(s32, f32 *, f32 *);
 
 /* parked: the two output addresses of the sine call are not kept in saved
  * registers */
 /* a grey circle around a point, at the leader's height above it */
-void func_0018BA20(Circle *circle) {
+void DebugDrawWallCircle(Circle *circle) {
     Lines lines;
     f32 sine;
     f32 cosine;
@@ -45,7 +45,7 @@ void func_0018BA20(Circle *circle) {
     lines.colors = color;
     lines.points = point;
     lines.unk8 = 0;
-    height = *(f32 *)(func_001CEE38(0)->model + 0xC);
+    height = *(f32 *)(PartyMemberGet(0)->model + 0xC);
     for (i = 8; i >= 0; i--) {
         MtxSinCos(angle, &sine, &cosine);
         angle += step;

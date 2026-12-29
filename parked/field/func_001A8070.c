@@ -17,18 +17,18 @@ extern s32 gMenuMembers[];
 extern u16 gMenuPage;
 extern Row *D_0023A380;
 extern s32 D_002468C0[];
-extern s32 D_00246908[];
+extern s32 gOwnedSetSkillIds[];
 
 void MenuDrawItemName(s32 member, s32 arg);
 void MenuDrawItemHelp();
-void func_001A4E50(s32 member, s32 index);
+void MenuDrawSlotSkillHelp(s32 member, s32 index);
 void MenuDrawSlotColumn(s32 member, s32 page, s32 count, s32 arg);
 void MenuDrawSkillName(s8 arg0, u16 arg1);
 void MenuDrawSkills(s32 member, s32 row);
 void MenuDrawSetSkillName(s32 member, s32 index);
-void func_001A5818(s32 member, s32 arg1, s32 arg2);
+void MenuDrawSetSkillColumn(s32 member, s32 arg1, s32 arg2);
 
-void func_001A8070(void) {
+void MenuSetSkillSetupHelp(void) {
     s32 offset = gMenuState[0x74 / 4];
     s32 row2 = gMenuState[0x68 / 4];
     s32 index = gMenuState[0x6C / 4];
@@ -43,16 +43,16 @@ void func_001A8070(void) {
             MenuDrawSkillName(row->slots[slot].unk0, row->slots[slot].unk2);
             break;
         case 0x4110:
-            MenuDrawItemName(D_00246908[row2], 2);
-            func_001A5818(D_00246908[row2], 0, 4);
-            MenuDrawItemHelp(D_00246908[row2], 0xE);
-            MenuDrawSetSkillName(D_00246908[row2], index);
+            MenuDrawItemName(gOwnedSetSkillIds[row2], 2);
+            MenuDrawSetSkillColumn(gOwnedSetSkillIds[row2], 0, 4);
+            MenuDrawItemHelp(gOwnedSetSkillIds[row2], 0xE);
+            MenuDrawSetSkillName(gOwnedSetSkillIds[row2], index);
             break;
         case 0x4210:
             MenuDrawItemName(D_002468C0[row3], 2);
             MenuDrawSlotColumn(D_002468C0[row3], offset / 6, 4, -1);
             MenuDrawItemHelp(D_002468C0[row3], 0xE, row2);
-            func_001A4E50(D_002468C0[row3], offset);
+            MenuDrawSlotSkillHelp(D_002468C0[row3], offset);
             break;
     }
 }

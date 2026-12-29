@@ -1,17 +1,17 @@
 /* score 2445: register allocation of the clamps and the packet addresses. */
 #include "common.h"
 
-extern u64 D_00820F80[];
+extern u64 thPacketBuffer[];
 extern u16 D_0084598C;
 extern u16 D_0084598E;
 extern u16 D_00845990;
 extern u16 D_00845992;
-extern void func_002610E8();
+extern void vifDirectSend();
 
-void func_00269A60(u16 x0, u16 x1, u16 y0, u16 y1) {
+void thSetScissor(u16 x0, u16 x1, u16 y0, u16 y1) {
     s32 top = y0 - 0x10;
     s32 bottom = y1 - 0x10;
-    s16 *packet = D_00820F80;
+    s16 *packet = thPacketBuffer;
     u32 *rect = (u32 *) (packet + 2);
     u32 left;
     u32 right;
@@ -30,5 +30,5 @@ void func_00269A60(u16 x0, u16 x1, u16 y0, u16 y1) {
     D_00845990 = x1;
     rect[0] = left | (right << 16);
     packet[3] = 0x40;
-    func_002610E8(packet, 2, bottom);
+    vifDirectSend(packet, 2, bottom);
 }

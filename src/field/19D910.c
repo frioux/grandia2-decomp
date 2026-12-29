@@ -6,7 +6,7 @@ extern SndManager gSndManager;
 s32 SndSlotAlloc(void);
 extern SndSlot *D_00237244; /* gSndManager.slots */
 
-s32 func_0019D840(s32 handle, s32 sound);
+s32 SndEmitterSetVolume(s32 handle, s32 sound);
 void NoteLogAdd(s32 code, char *note);
 
 /* A handle with `sound` on it or being loaded: one that has it already, else a
@@ -23,7 +23,7 @@ s32 SndAlloc(s32 sound) {
         if (slot->used != 0 && slot->sound == sound) {
             if (slot->flags & 1) {
                 if (sdGetStatus(i, &status) == -3) {
-                    func_0019D840(i, sound);
+                    SndEmitterSetVolume(i, sound);
                 }
                 return i;
             }
@@ -38,7 +38,7 @@ s32 SndAlloc(s32 sound) {
         NoteLogAdd(0x70000, 0);
         return -1;
     }
-    return func_0019D840(free, sound);
+    return SndEmitterSetVolume(free, sound);
 }
 
 
@@ -51,7 +51,7 @@ s32 SndAssign(s32 handle, s32 sound) {
     if (slot->used != 0 && slot->sound == sound) {
         if (slot->flags & 1) {
             if (sdGetStatus(i, &status) == -3) {
-                func_0019D840(i, sound);
+                SndEmitterSetVolume(i, sound);
             }
             return i;
         }
@@ -63,5 +63,5 @@ s32 SndAssign(s32 handle, s32 sound) {
             }
         } while (0);
     }
-    return func_0019D840(handle, sound);
+    return SndEmitterSetVolume(handle, sound);
 }

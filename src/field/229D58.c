@@ -22,7 +22,7 @@ typedef struct  {
 extern S23B2F8 D_0023B2F8[];
 extern S22A810Vert *gFieldWorkBuffer;
 
-void func_00229D58(S22A810 *gauge) {
+void WipeDrawDiagonal(S22A810 *gauge) {
     S22A810Vert *v;
     f32 amount = gauge->amount;
     f32 width = amount * 20.0f;

@@ -10,7 +10,7 @@ typedef struct Menu {
 } Menu;
 extern u32 strlen(const char *);
 
-void func_00293EB8(u32 *w, u32 *h, u32 *top, Menu *m) {
+void dbgMenuMeasure(u32 *w, u32 *h, u32 *top, Menu *m) {
     char *title;
     u32 width;
     u32 length;

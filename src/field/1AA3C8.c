@@ -22,7 +22,7 @@ extern void *gMenuEntryLists;
 extern s32 gMenuMemberCount;
 extern s32 gMenuMembers[];
 extern u16 gMenuPage;
-extern s8 D_002397FD;
+extern s8 gDebugEnabled;
 extern s32 D_0023A38C;
 extern CardEntry *D_0023A390;
 extern s8 gFieldMenuOpen;
@@ -31,12 +31,12 @@ extern s32 D_0024683C;
 void FieldHeapFree(void *p);
 void MsgPlaySound(s32 sound);
 void func_00188CE8(void);
-void func_001A1E50(s32 value);
+void MenuFreeTextures(s32 value);
 void func_001A3E50(s32 value);
 void MenuDrawEntryName(u8 *entry);
 void MenuBuildPartyOrder(void);
-void func_001A93E8(void);
-CardInfo *func_00204360(s32 page);
+void MenuCardRowsDraw(void);
+CardInfo *McGetWork(s32 page);
 void func_00204AE0(s32 page);
 void func_00204B48(s32 page);
 void func_00204C08(s32 page);
@@ -46,17 +46,17 @@ void SaveSlotRead(s32 page, s32 row);
 void func_00206568(s32 page, s32 row);
 void func_002065E8(void);
 s32 PartyAddMember(s32 id);
-s32 func_0020D130(s32 id);
+s32 FieldPartyRemove(s32 id);
 
-void func_001AA3C8(void) {
+void MenuCardListInput(void) {
     s32 unused[4];
     s32 page = gMenuState.page;
-    s32 count = D_002397FD ? 0x17 : 0xA;
+    s32 count = gDebugEnabled ? 0x17 : 0xA;
     CardEntry *entry = D_0023A390;
     s32 answer = gMenuState.answer;
     s32 row = gMenuState.row;
     s32 oldPage = page;
-    CardInfo *info = func_00204360(page);
+    CardInfo *info = McGetWork(page);
     s32 i;
     void *heap;
 
@@ -74,7 +74,7 @@ void func_001AA3C8(void) {
                 }
                 entry++;
             }
-            func_001A93E8();
+            MenuCardRowsDraw();
             MenuDrawEntryName((u8 *)&D_0023A390[row]);
             D_00237298 = 0;
             break;
@@ -98,12 +98,12 @@ void func_001AA3C8(void) {
                 if (row < 0) {
                     D_0024683C = count - 6;
                     row = count - 1;
-                    func_001A93E8();
+                    MenuCardRowsDraw();
                 }
                 if (row >= count) {
                     row = 0;
                     D_0024683C = 0;
-                    func_001A93E8();
+                    MenuCardRowsDraw();
                 }
                 if (page < 0) {
                     page = 1;
@@ -113,11 +113,11 @@ void func_001AA3C8(void) {
                 }
                 if (row >= (D_0024683C + 6)) {
                     D_0024683C++;
-                    func_001A93E8();
+                    MenuCardRowsDraw();
                 }
                 if (row < D_0024683C) {
                     D_0024683C--;
-                    func_001A93E8();
+                    MenuCardRowsDraw();
                 }
                 if (gFieldPad->pressed & 0x30) {
                     MsgPlaySound(1);
@@ -160,17 +160,17 @@ void func_001AA3C8(void) {
                     if (answer == 0) {
                         MenuBuildPartyOrder();
                         for (i = 0; i < gMenuMemberCount; i++) {
-                            func_0020D130(gMenuMembers[i]);
+                            FieldPartyRemove(gMenuMembers[i]);
                         }
                         func_00206568(page, row);
-                        while (func_002544E8(page) != 0) {
+                        while (mcStat(page) != 0) {
                         }
                         func_002065E8();
                         func_00205468(D_0023A38C);
                         D_00237298 = 1;
                         func_00204C08(page);
                         func_00188CE8();
-                        func_001A1E50(1);
+                        MenuFreeTextures(1);
                         heap = gMenuEntryLists;
                         gFieldMenuOpen = 0;
                         FieldHeapFree(heap);

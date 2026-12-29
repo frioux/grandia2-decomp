@@ -16,7 +16,7 @@ typedef struct {
     f32 unk8;
 } S2238F8_temp_v1;
 
-void func_002238F8(s32 arg0) {
+void FldRainDropKill(s32 arg0) {
     S2238F8_temp_v0 *temp_v0;
     S2238F8_temp_v1 *temp_v1;
     *((u8 *) ((arg0 * 8) + D_0023B188)) = 0;
@@ -59,7 +59,7 @@ extern S223830Cam *CamGet(void);
 extern f32 OccRandSpread(f32);
 extern s32 func_00224278(Vec223958 *, f32 *);
 
-void func_00223958(s32 i) {
+void FldRainSplashSpawn(s32 i) {
     S23B18C *e = &D_0023B18C[i];
     S223830Cam *cam;
     Vec223958 pos;

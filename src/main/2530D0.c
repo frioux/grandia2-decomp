@@ -20,38 +20,38 @@ typedef struct  {
     s32 unk38;
     s32 unk3C;
 } C;
-extern s32 D_002E6590;
-extern C D_002E6530;
+extern s32 mcInitialized;
+extern C mcPortStatus;
 extern void *memset(void *, s32, u32);
 extern s32 sceMcInit(void);
-extern s32 func_00252AD8(s32, void *);
+extern s32 mcGetDiskInfo(s32, void *);
 
-s32 func_002530E0(s32 a, s32 b, s32 c, void (*idle)(void)) {
+s32 mcInit(s32 a, s32 b, s32 c, void (*idle)(void)) {
     u8 info[0x40];
-    if (D_002E6590 == 0) {
-        memset(&D_002E6530, 0, 0x40);
+    if (mcInitialized == 0) {
+        memset(&mcPortStatus, 0, 0x40);
         if (sceMcInit() != 0) {
             return -0x100;
         }
         if (idle != 0) {
             idle();
         }
-        func_00252AD8(0, info);
-        func_00252AD8(1, info);
-        D_002E6590 = 1;
+        mcGetDiskInfo(0, info);
+        mcGetDiskInfo(1, info);
+        mcInitialized = 1;
         return 0;
     }
     if (idle != 0) {
         idle();
     }
-    D_002E6530.status = -1;
-    D_002E6530.unk18 = D_002E6530.unkC;
-    func_00252AD8(0, info);
-    D_002E6530.status1 = -1;
-    D_002E6530.unk38 = D_002E6530.unk2C;
-    D_002E6530.status = 0;
-    func_00252AD8(1, info);
-    D_002E6530.status1 = 0;
+    mcPortStatus.status = -1;
+    mcPortStatus.unk18 = mcPortStatus.unkC;
+    mcGetDiskInfo(0, info);
+    mcPortStatus.status1 = -1;
+    mcPortStatus.unk38 = mcPortStatus.unk2C;
+    mcPortStatus.status = 0;
+    mcGetDiskInfo(1, info);
+    mcPortStatus.status1 = 0;
     return 0;
 }
 
@@ -59,7 +59,7 @@ extern char D_40A240[];
 extern s32 sceMcGetDir(s32, s32, s32, s32, s32, char *);
 extern s32 sceMcSync(s32, s32 *, s32 *);
 
-s32 func_002531C8(s32 a, s32 b) {
+s32 mcFindFile(s32 a, s32 b) {
     s32 r;
     s32 cmd;
     s32 result;

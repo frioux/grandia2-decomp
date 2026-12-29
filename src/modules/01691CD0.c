@@ -116,17 +116,17 @@ void func_01691CD0(s32 a0) {
             M(s32, M(s32, v4, 0xc), 0x18) = M(s32, v64, 0x14);
             M(s32, M(s32, v4, 0xc), 0x1c) = M(s32, v64, 0x18);
             njCnkSetGaMultiAmbient(0.5f, 0.5f, 0.5f);
-            func_0025DD90(1);
+            njCnkSetGaMultiLightNum(1);
             *(Block12 *)((u8 *)&vA0) = M(Block12, *(s32 *)btlLightPtr, 60);
             njUnitVector(((u8 *)&vA0));
-            func_0025E0A0(vA0, vA4, vA8);
-            func_0025DDC0(1, 1.1f, 1.1f, 1.1f);
-            func_0025DFA0(1, 1);
-            func_0025DFF8(1, 1.1f);
-            func_0025DDA0(1, 1.0f);
-            func_0025DD20(0);
+            njCnkSetGaMultiLightVector(vA0, vA4, vA8);
+            njCnkSetGaMultiLightColor(1, 1.1f, 1.1f, 1.1f);
+            njCnkSetGaMultiLightSpecular(1, 1);
+            njCnkSetGaMultiLightSpecularIntensity(1, 1.1f);
+            njCnkSetGaMultiLightAlpha(1, 1.0f);
+            njCnkSetGaMultiExtraColorSwitch(0);
             func_0025E0B8(0);
-            func_0025DE00();
+            njCnkSetGaMultiLightMatrices();
             njCnkGaMultiDrawObject(M(s32, v4, 0xc));
         }
         v64 = (v64 + 32);

@@ -1,48 +1,48 @@
 #include "common.h"
 
-extern s32 D_00820B88;
-extern s32 D_00820B8C;
+extern s32 vifRecordEndPtr;
+extern s32 vifRecordStart;
 
-s32 func_00260CE8(void) {
-    return D_00820B88 - D_00820B8C;
+s32 vifRecordGetSize(void) {
+    return vifRecordEndPtr - vifRecordStart;
 }
 
 extern void DisableIntc(s32);
 extern void EnableIntc(s32);
 extern void InvalidDCache(void *, void *);
-extern void func_00260F98(s32, s32);
-extern void func_00261020(s32, void *);
-extern s32 D_00420B04;
-extern s32 D_00420B08;
-extern volatile s32 D_00420B10[];
-extern u8 D_00420B80[][0x200000];
-extern s32 D_00820B9C;
+extern void dmaSync(s32, s32);
+extern void dmaSend(s32, void *);
+extern s32 vifReadyIndex;
+extern s32 vifLastSentIndex;
+extern volatile s32 vifBufferState[];
+extern u8 vifPacketData[][0x200000];
+extern s32 vifSendingIndex;
 extern u8 D_00820B7C[];
 
-s32 func_00260D00(void) {
+s32 vifPacketSend(void) {
     s32 n;
 
-    if (D_00420B04 == -1 && D_00420B08 == D_00420B04) {
+    if (vifReadyIndex == -1 && vifLastSentIndex == vifReadyIndex) {
         return;
     }
-    n = D_00420B04 == -1 ? D_00420B08 : D_00420B04;
-    if (D_00420B10[n] != 2 && D_00420B10[n] != 4) {
+    n = vifReadyIndex == -1 ? vifLastSentIndex : vifReadyIndex;
+    if (vifBufferState[n] != 2 && vifBufferState[n] != 4) {
         return;
     }
-    while (D_00820B9C != -1) {
-        func_00260F98(1, 1);
+    while (vifSendingIndex != -1) {
+        dmaSync(1, 1);
     }
     DisableIntc(2);
-    D_00820B9C = n;
-    D_00420B10[n] = 3;
-    if (D_00420B04 != -1) {
-        D_00420B04 = -1;
+    vifSendingIndex = n;
+    vifBufferState[n] = 3;
+    if (vifReadyIndex != -1) {
+        vifReadyIndex = -1;
     } else {
-        D_00420B08 = D_00420B04;
+        vifLastSentIndex = vifReadyIndex;
     }
     *(volatile s32 *)0x10000800 = 0;
-    InvalidDCache(D_00420B80[D_00820B9C], D_00820B7C);
-    func_00261020(1, D_00420B80[D_00820B9C]);
+    InvalidDCache(vifPacketData[vifSendingIndex], D_00820B7C);
+    dmaSend(1, vifPacketData[vifSendingIndex]);
     EnableIntc(2);
-    return D_00820B9C;
+    return vifSendingIndex;
 }

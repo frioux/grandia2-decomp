@@ -35,11 +35,11 @@ typedef struct  {
     f32 y;
 } Point;
 extern Vertex *__th_get_polyvtx_buff_pt(s32);
-extern void func_0026B088();
-extern s32 D_002E7184;
-extern s32 D_002E7188;
+extern void thScrollTransformPoint();
+extern s32 njDisplayOffsetX;
+extern s32 njDisplayOffsetY;
 
-void func_0026B128(Poly *poly, s32 *count, Map *map) {
+void thScrollMapVertices(Poly *poly, s32 *count, Map *map) {
     s32 nx;
     s32 ny;
     s32 yoff;
@@ -79,8 +79,8 @@ void func_0026B128(Poly *poly, s32 *count, Map *map) {
     buf = __th_get_polyvtx_buff_pt(temp_new);
     poly->buffer = buf;
     tile = map->tile;
-    xoff = ((f32) (((s32) map->x) % (map->cols * map->tile))) - D_002E7184;
-    yoff = ((f32) (((s32) map->y) % (map->rows * map->tile))) - D_002E7188;
+    xoff = ((f32) (((s32) map->x) % (map->cols * map->tile))) - njDisplayOffsetX;
+    yoff = ((f32) (((s32) map->y) % (map->rows * map->tile))) - njDisplayOffsetY;
     for (j = 0; j < ny; j++) {
         s32 px = xoff;
         for (i = 0; i < nx; i++) {
@@ -115,14 +115,14 @@ void func_0026B128(Poly *poly, s32 *count, Map *map) {
                         }
                         while (0);
                         p.y = y;
-                        func_0026B088(map, &p.x, &p.y);
+                        thScrollTransformPoint(map, &p.x, &p.y);
                         x += tile;
                         out[0].x = p.x;
                         out[0].y = p.y;
                         out[0].u = off + u0;
                         out[0].v = off + v0;
                         p.y = y + tile;
-                        func_0026B088(map, &p.x, &p.y, 0);
+                        thScrollTransformPoint(map, &p.x, &p.y, 0);
                         out[1].x = p.x;
                         p.x = x;
                         out[1].y = p.y;

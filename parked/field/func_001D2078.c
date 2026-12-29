@@ -38,7 +38,7 @@ extern void MtxTransformFull(f32 *v, f32 *out);
 extern Thing1D2078 *D_00246D84;
 extern s32 EvtAreaGetCount(void);
 extern Thing1D2078 *EvtAreaGet(s32 index);
-extern s32 func_001E1200(f32 *point, Thing1D2078 *thing, f32 radius);
+extern s32 EvtAreaHitTest(f32 *point, Thing1D2078 *thing, f32 radius);
 
 s32 func_001D2078(f32 *at, Box1D2078 *box) {
     f32 v[4];
@@ -108,7 +108,7 @@ s32 func_001D2078(f32 *at, Box1D2078 *box) {
             t = EvtAreaGet(j);
 
             if (t->kind == 5 && t != D_00246D84) {
-                if (func_001E1200(out, t, 0.0f) != 0) {
+                if (EvtAreaHitTest(out, t, 0.0f) != 0) {
                     inside++;
                     break;
                 }

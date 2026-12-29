@@ -15,7 +15,7 @@ s32 FieldHeapFree(void *buffer);
 
 
 /* Loads the nine parts of file 0xA4; returns 1 when done. */
-s32 func_001A1658(void) {
+s32 MenuCardLoadIcons(void) {
     s32 i;
 
     switch (D_002372B8) {

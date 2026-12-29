@@ -29,7 +29,7 @@ void func_01612090(s32 a0, s32 a1, s32 a2, s32 a3) {
             M(s32, v14, 0x40)++;
             func_0012BD10(1.0f, 1.0f, 1.0f);
             func_0010D370(M(s32, v10, 0x18), 2, 1.0f);
-            func_00256AE8(*(s32 *)(*(s32 *)btlMoviePlayerPtr), 4);
+            movSetBlendMode(*(s32 *)(*(s32 *)btlMoviePlayerPtr), 4);
             v18 = 0;
             while (v18 < 8) {
                 v20[v18] = 0;
@@ -46,10 +46,10 @@ void func_01612090(s32 a0, s32 a1, s32 a2, s32 a3) {
                 v18 = (v18 + 1);
             }
             func_00256A78(*(s32 *)(*(s32 *)btlMoviePlayerPtr), 0, ((u8 *)v20));
-            func_00256B38(*(s32 *)(*(s32 *)btlMoviePlayerPtr), 0, 0.0f, 1.0f, 1.0f, 1.0f);
-            func_00256B38(*(s32 *)(*(s32 *)btlMoviePlayerPtr), 1, 0.0f, 1.0f, 1.0f, 1.0f);
-            func_00256B38(*(s32 *)(*(s32 *)btlMoviePlayerPtr), 2, 0.0f, 1.0f, 1.0f, 1.0f);
-            func_00256B38(*(s32 *)(*(s32 *)btlMoviePlayerPtr), 3, 0.0f, 1.0f, 1.0f, 1.0f);
+            movSetVertexColor(*(s32 *)(*(s32 *)btlMoviePlayerPtr), 0, 0.0f, 1.0f, 1.0f, 1.0f);
+            movSetVertexColor(*(s32 *)(*(s32 *)btlMoviePlayerPtr), 1, 0.0f, 1.0f, 1.0f, 1.0f);
+            movSetVertexColor(*(s32 *)(*(s32 *)btlMoviePlayerPtr), 2, 0.0f, 1.0f, 1.0f, 1.0f);
+            movSetVertexColor(*(s32 *)(*(s32 *)btlMoviePlayerPtr), 3, 0.0f, 1.0f, 1.0f, 1.0f);
         }
         break;
     case 4:

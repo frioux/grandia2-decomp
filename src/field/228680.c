@@ -4,7 +4,7 @@ extern s32 FldMemAlloc(s32);
 extern void *D_0023B2C0[];
 extern void *D_0023B2C4[];
 
-void func_00228680(s32 arg0) {
+void ParticleEmitterAlloc(s32 arg0) {
     s32 temp_v0;
     *((s32 *) (((u8 *) D_0023B2C0[0]) + 0)) = arg0;
     if (arg0 != 0) {
@@ -18,7 +18,7 @@ void func_00228680(s32 arg0) {
     }
 }
 
-void func_002286E0(s32 arg0) {
+void ParticleAlloc(s32 arg0) {
     s32 temp_v0;
     *((s32 *) (((u8 *) D_0023B2C4[0]) + 0)) = arg0;
     if (arg0 != 0) {

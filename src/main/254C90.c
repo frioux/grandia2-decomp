@@ -1,19 +1,19 @@
 #include "common.h"
 
-extern s32 D_002E6528;
+extern s32 mcPollPort;
 typedef struct {
     u8 pad0[0x10];
     s32 unk10;
 } Streams;
-extern Streams *D_002E6AE0;
+extern Streams *gdFsWork;
 
-s32 func_00254C90(void) {
-    if (++D_002E6528 >= 2) {
-        D_002E6528 = 0;
+s32 mcNextPollPort(void) {
+    if (++mcPollPort >= 2) {
+        mcPollPort = 0;
     }
-    return D_002E6528;
+    return mcPollPort;
 }
 
-s32 func_00254CB8(void) {
-    return D_002E6AE0->unk10 + 0x1A;
+s32 gdFsGetCurrentDir(void) {
+    return gdFsWork->unk10 + 0x1A;
 }

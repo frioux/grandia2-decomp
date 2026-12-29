@@ -40,8 +40,8 @@ void func_00185548(void) {
         if (file == 0) {
             return;
         }
-        (*(s32 (**)(s32, s32 *))func_00254F70Slot)(file, &size);
-        func_00254F60(file, &sectors);
+        (*(s32 (**)(s32, s32 *))gdFsGetFileSizeSlot)(file, &size);
+        gdFsGetFileSctSize(file, &sectors);
         if (buf == NULL) {
             buf = func_00185278(sectors << 11);
         }

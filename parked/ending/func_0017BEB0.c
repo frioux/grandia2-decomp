@@ -74,9 +74,9 @@ s32 func_0017BEB0(void) {
     func_0017B438(D_00183080);
     file = func_0017B410(D_00183088, 0);
     if (file != 0) {
-        (*((void (**)(FileInfo *, s32 *)) func_00254F70Slot))(file, &sector);
-        (*((void (**)(FileInfo *, s32 *)) func_00254F60Slot))(file, &size);
-        (*((s32 (**)(FileInfo *, s32)) func_00255680Slot))(file, size);
+        (*((void (**)(FileInfo *, s32 *)) gdFsGetFileSizeSlot))(file, &sector);
+        (*((void (**)(FileInfo *, s32 *)) gdFsGetFileSctSizeSlot))(file, &size);
+        (*((s32 (**)(FileInfo *, s32)) gdFsReqDrvReadSlot))(file, size);
         request.unk0 = 0;
         request.bank = -1;
         request.data = (void *) file->unk4;

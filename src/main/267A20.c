@@ -3,15 +3,15 @@
 typedef struct {
     f32 x, y, z;
 } V;
-extern V *D_008459D0;
-extern void func_00266F18(s32, V *, s32, s32, s32, s32);
+extern V *thPolygon3DSortPos;
+extern void thPolygon3DAdd(s32, V *, s32, s32, s32, s32);
 
-void func_00267A20(s32 a, s32 b, V *src, s32 d) {
+void thPolygon3DTextureHEntry(s32 a, s32 b, V *src, s32 d) {
     V t;
 
     t.x = src->x;
     t.y = src->y;
     t.z = src->z;
-    D_008459D0 = &t;
-    func_00266F18(a, src, b, d, 4, 1);
+    thPolygon3DSortPos = &t;
+    thPolygon3DAdd(a, src, b, d, 4, 1);
 }

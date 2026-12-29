@@ -40,9 +40,9 @@ extern char D_0023FFA8[];
 extern s32 D_0023A34C;
 
 void SndLoadCommonBank(s16);
-void *func_001CEE38(s32);
-s32 func_00207BD8(s32 file, s32 sectors, void *buffer);
-s32 func_00207D00(char *name, s32 disc);
+void *PartyMemberGet(s32);
+s32 FieldGdFsRead(s32 file, s32 sectors, void *buffer);
+s32 FieldGdFsOpen(char *name, s32 disc);
 void *FieldStaticAlloc32(s32 size);
 
 s32 SndInit(void) {
@@ -50,14 +50,14 @@ s32 SndInit(void) {
     s32 size;
     s32 sectors;
     s32 i;
-    s32 file = func_00207D00(D_0023FFA8, D_0023A34C);
+    s32 file = FieldGdFsOpen(D_0023FFA8, D_0023A34C);
     if (file != 0) {
         s16 *data;
         Request r;
-        func_00254F70(file, &size);
-        func_00254F60(file, &sectors);
+        gdFsGetFileSize(file, &size);
+        gdFsGetFileSctSize(file, &sectors);
         data = (*((s16 *(**)(s32)) memAllocSlot))(sectors << 11);
-        func_00207BD8(file, sectors, data);
+        FieldGdFsRead(file, sectors, data);
         gdFsClose(file);
         r.sound = *data;
         r.unk0 = 0;
@@ -68,7 +68,7 @@ s32 SndInit(void) {
         (*((void (**)(s16 *)) memFreeSlot))(data);
     }
     for (i = 0; i < 4; i++) {
-        u8 *member = func_001CEE38(i);
+        u8 *member = PartyMemberGet(i);
         if (member != 0) {
             SndLoadCommonBank(*((s16 *) (member + 2)));
         }

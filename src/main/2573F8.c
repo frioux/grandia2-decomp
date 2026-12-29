@@ -6,9 +6,9 @@ extern char D_003FBFE8[];
 extern char D_003FC000[];
 extern char D_003FC018[];
 extern char D_003FC030[];
-extern void func_00268D38(s32);
+extern void thMotionNodeMatrix(s32);
 extern s32 njCurrentMatrix;
-extern s32 D_002E71A4;
+extern s32 njCnkMotionNode;
 
 s32 func_002573F8(void) {
     return 0;
@@ -34,13 +34,13 @@ void njCnkMotionTransform(void) {
     scePrintf(D_003FC030);
 }
 
-void func_00257450(s32 arg0) {
+void njCnkMotionTransformXYZ(s32 arg0) {
     s32 var_a0;
 
     var_a0 = arg0;
     if (var_a0 == 0) {
         var_a0 = njCurrentMatrix;
     }
-    func_00268D38(var_a0);
-    D_002E71A4 += 1;
+    thMotionNodeMatrix(var_a0);
+    njCnkMotionNode += 1;
 }

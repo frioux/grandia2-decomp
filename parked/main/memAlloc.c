@@ -6,9 +6,9 @@ typedef struct {
     s32 size;
 } Block;
 
-extern Block D_0040DAD0[];
-extern s32 D_002E6AFC;
-extern s32 D_002E6B00;
+extern Block syMallocBlocks[];
+extern s32 syMallocUsedSize;
+extern s32 syMallocFreeSize;
 extern u32 func_0029A3E8(s32);
 extern s32 scePrintf(const char *, ...);
 
@@ -20,12 +20,12 @@ void *memAlloc(s32 size) {
     data = func_0029A3E8(size);
     if (data != 0) {
         for (i = 0; i < 0x400; i++) {
-            if (D_0040DAD0[i].data == 0) {
+            if (syMallocBlocks[i].data == 0) {
                 size = (size & 0xFFFFFFF0U) + 0x10;
-                D_002E6AFC += size;
-                D_002E6B00 -= size;
-                D_0040DAD0[i].data = data;
-                D_0040DAD0[i].size = size;
+                syMallocUsedSize += size;
+                syMallocFreeSize -= size;
+                syMallocBlocks[i].data = data;
+                syMallocBlocks[i].size = size;
                 break;
             }
         }
@@ -37,15 +37,15 @@ void *memAlloc(s32 size) {
         s32 next = 0x400;
         u32 prev = 0;
 
-        scePrintf(STR_003FD4C0, size, D_002E6AFC, D_002E6B00);
+        scePrintf(STR_003FD4C0, size, syMallocUsedSize, syMallocFreeSize);
         while (1) {
             s32 last = next;
             u32 lowest = 0xFFFFFFFF;
 
             next = 0x400;
             for (i = 0; i < 0x400; i++) {
-                if (D_0040DAD0[i].data != 0 && D_0040DAD0[i].data < lowest && prev < D_0040DAD0[i].data) {
-                    lowest = D_0040DAD0[i].data;
+                if (syMallocBlocks[i].data != 0 && syMallocBlocks[i].data < lowest && prev < syMallocBlocks[i].data) {
+                    lowest = syMallocBlocks[i].data;
                     next = i;
                 }
             }
@@ -53,13 +53,13 @@ void *memAlloc(s32 size) {
                 break;
             }
             {
-                s32 *size_ = &D_0040DAD0[next].size;
+                s32 *size_ = &syMallocBlocks[next].size;
                 u32 gap = lowest - prev;
 
                 if (last != 0x400) {
-                    gap -= D_0040DAD0[last].size;
+                    gap -= syMallocBlocks[last].size;
                 }
-                scePrintf(STR_003FD4E8, D_0040DAD0[next].data, *size_, gap, total);
+                scePrintf(STR_003FD4E8, syMallocBlocks[next].data, *size_, gap, total);
                 prev = lowest;
                 total += *size_;
             }

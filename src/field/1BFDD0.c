@@ -2,7 +2,7 @@
 
 extern s32 *gMovingWindows;
 
-void func_001BFDD0(void) {
+void MenuMovingWindowsClear(void) {
     s32 *var_v0;
     s32 var_v1;
 

@@ -47,12 +47,12 @@ typedef struct {
 } Member;
 
 extern s32 EvtScnrFlagGet(s32);
-extern Member *func_001CEE38(s32);
+extern Member *PartyMemberGet(s32);
 extern s32 func_001D3E08(void);
 extern Monster *ChrTenantGet(s32);
 extern s32 FieldModelTouchesParty(Model *);
 extern void func_001FB0E8(Monster *);
-extern s32 func_002074E8(void);
+extern s32 MsgBlocksPlay(void);
 extern s32 ScriptFlagTestBit(s32, s32, s32);
 extern void ScriptFlagsSet(s32, s32, s32);
 extern s32 D_00239358;
@@ -67,7 +67,7 @@ void FieldMonsterContact(void) {
     s32 i;
     s32 j;
 
-    if (D_00239358 == 0 || ScriptFlagTestBit(0x19, 0, 1) != 0 || EvtScnrFlagGet(0x8F0) == 1 || func_002074E8() == 1) {
+    if (D_00239358 == 0 || ScriptFlagTestBit(0x19, 0, 1) != 0 || EvtScnrFlagGet(0x8F0) == 1 || MsgBlocksPlay() == 1) {
         return;
     }
     count = func_001D3E08();
@@ -89,7 +89,7 @@ void FieldMonsterContact(void) {
                     if (!(touch & 0x10)) {
                         ScriptFlagsSet(0x1A, 0x30, 0x20);
                     } else if (monster->state == 2) {
-                        Member *leader = func_001CEE38(0);
+                        Member *leader = PartyMemberGet(0);
 
                         if ((monster->model->position[0] - leader->body->position[0]) * leader->facing[0] +
                                 (monster->model->position[2] - leader->body->position[2]) * leader->facing[2] <

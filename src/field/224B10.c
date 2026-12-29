@@ -13,7 +13,7 @@ typedef struct {
     f32 unk4;
 } S224B10_arg3;
 
-void func_00224B10(u16 *arg0, u16 *arg1, void *arg2, S224B10_arg3 *arg3) {
+void FldLensFlareGet(u16 *arg0, u16 *arg1, void *arg2, S224B10_arg3 *arg3) {
     f32 temp_f_0;
     f32 temp_f_2;
     *arg0 = D_0023B1F8;

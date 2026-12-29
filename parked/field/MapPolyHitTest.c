@@ -8,7 +8,7 @@ typedef struct Tri {
     f32 e2[3];
     f32 n[3];
 } Tri;
-extern s32 D_00246E34;
+extern s32 gMapCollFlags;
 
 f32 InvSqrt(f32);
 void func_00232F68(f32 *, f32 *, f32 *, u32);
@@ -130,7 +130,7 @@ s32 MapPolyHitTest(f32 *pos, f32 *move, f32 r, Tri *t) {
             return 0;
         }
     }
-    if (D_00246E34 != 0) {
+    if (gMapCollFlags != 0) {
         a[0] = e1x + t->v0[0];
         a[1] = e1y + t->v0[1];
         a[2] = e1z + t->v0[2];

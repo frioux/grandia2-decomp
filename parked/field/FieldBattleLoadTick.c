@@ -23,13 +23,13 @@ void FieldBattleLoadTick(void) {
     s32 step = D_0023944C;
 
     if (step == 0) {
-        s32 state = func_00254F88(D_002471DC);
+        s32 state = gdFsGetStat(D_002471DC);
 
         if (state == 1) {
             D_0023944C = state;
             gdFsClose(D_002471DC);
         } else if (state != 2) {
-            func_002556F0(D_002471DC, D_002471E4, 0x108000);
+            gdFsReqRd32(D_002471DC, D_002471E4, 0x108000);
         }
     } else if (step == 1) {
         s32 file = *(s32 *) (gBattleParams + 0x1DC);
@@ -41,7 +41,7 @@ void FieldBattleLoadTick(void) {
             s32 sectors = FieldReadSectors(D_002471D8);
             void *data = FieldReadData(D_002471D8);
 
-            (*(void (**)(s32, void *, u32)) func_0025A348Slot)(D_0023A238, data, (u32) (sectors << 11) >> 5);
+            (*(void (**)(s32, void *, u32)) njMemCopySQSlot)(D_0023A238, data, (u32) (sectors << 11) >> 5);
             FieldHeapFree(data);
             FieldReadFree(D_002471D8);
             D_0023944C++;

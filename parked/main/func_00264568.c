@@ -1,29 +1,29 @@
 /* score 61401: a compiling draft from the disc's code, not yet worked on. */
 #include "common.h"
 
-extern s32 func_002605A0();
+extern s32 vifUnpackBegin();
 
-s32 func_002603B8();
-s32 func_00260408();
-s32 func_002605A0();
-s32 func_002605C8();
-s32 func_00260828(s32);
-s32 func_00261130(u16);
-s32 func_002640D0(void *, void *, s32);
-s32 func_00264210(s32, s32, s32, s32 *);
-s32 func_00264228(void *, s32);
-s32 func_0026D268(s32);
-s32 func_00273E40(s32 *, s32 *, void *, s32);
+s32 vifAddMscnt();
+s32 vifAddFlusha();
+s32 vifUnpackBegin();
+s32 vifUnpackAddQwords();
+s32 vifUnpackEnd(s32);
+s32 njSetBlendFromAttr(u16);
+s32 thEntrySendGsState(void *, void *, s32);
+s32 thTexBindFlags(s32, s32, s32, s32 *);
+s32 thEntryDrawPrimitive(void *, s32);
+s32 thScreenPacketSend(s32);
+s32 thTexBind(s32 *, s32 *, void *, s32);
 s32 scePrintf();
 extern s32 njBlendSrcMode;
 extern s32 njBlendDstMode;
-extern s32 D_002E8468;
-extern s32 D_002E846C;
+extern s32 njTexClamp;
+extern s32 njTexFlip;
 extern s32 D_820E40;
-extern s32 D_820F80;
+extern s32 thPacketBuffer;
 extern s32 sysHeapNodes;
 
-void func_00264568(void *arg0, s32 arg1, s64 arg2, void *arg3) {
+void thEntryDraw(void *arg0, s32 arg1, s64 arg2, void *arg3) {
     u8 sp[0x400];
     s32 sp0;
     s32 sp4;
@@ -183,7 +183,7 @@ void func_00264568(void *arg0, s32 arg1, s64 arg2, void *arg3) {
     } else {
         temp_v1 = *((s32 *) (((s8 *) arg0) + 0));
         if (temp_v1 & 0x1) {
-            func_00264228(arg0, arg1);
+            thEntryDrawPrimitive(arg0, arg1);
         } else {
             temp_a0 = *((s32 *) (((s8 *) arg0) + 0x50));
             if (temp_a0 != 0x12) {
@@ -272,7 +272,7 @@ void func_00264568(void *arg0, s32 arg1, s64 arg2, void *arg3) {
                                 }
                                 while (var_fp < (*((s32 *) (((s8 *) (*((void **) 0x8554F8))) + 0))));
                             }
-                            func_002605A0((u32) var_a0, (s64) var_a1, var_a2_2, (s64) var_a3_2);
+                            vifUnpackBegin((u32) var_a0, (s64) var_a1, var_a2_2, (s64) var_a3_2);
                             var_a1_2 = sp0;
                             var_a0_2 = (s32 *) 0x820000;
                             goto block_30;
@@ -352,7 +352,7 @@ void func_00264568(void *arg0, s32 arg1, s64 arg2, void *arg3) {
                                 }
                                 while (var_fp_2 < (*((s32 *) (((s8 *) (*((s32 *) 0x8554F8))) + 0))));
                             }
-                            func_002605A0((u32) var_a0_3, (s64) var_a1_3, (u32) var_a2_3, 0x850000);
+                            vifUnpackBegin((u32) var_a0_3, (s64) var_a1_3, (u32) var_a2_3, 0x850000);
                             var_a1_2 = (u32) sp0;
                             var_a0_2 = &D_820E40;
                             goto block_30;
@@ -386,14 +386,14 @@ void func_00264568(void *arg0, s32 arg1, s64 arg2, void *arg3) {
                         *((s32 *) 0x820020) = var_a0_4;
                         *((s32 *) 0x820028) = var_a1_4;
                         block_29:
-                        func_002605A0((u32) var_a0_4, var_a1_4, (u32) var_a2, (s64) var_a3);
+                        vifUnpackBegin((u32) var_a0_4, var_a1_4, (u32) var_a2, (s64) var_a3);
                         var_a0_2 = (s32 *) 0x820000;
                         var_a1_2 = 3;
                         block_30:
-                        func_002605C8(var_a0_2, (s32) var_a1_2);
-                        func_00260828(0x6C);
-                        func_00260408();
-                        func_002603B8();
+                        vifUnpackAddQwords(var_a0_2, (s32) var_a1_2);
+                        vifUnpackEnd(0x6C);
+                        vifAddFlusha();
+                        vifAddMscnt();
                     }
                 }
             }
@@ -423,14 +423,14 @@ void func_00264568(void *arg0, s32 arg1, s64 arg2, void *arg3) {
                 *((s32 *) 0x820004) = 0;
                 var_s0 = 0;
             }
-            func_002605A0(0x820000U, temp_a1, 0x820000U, temp_a3);
-            func_002605C8(&D_820E40, sp0, &D_820E40);
-            func_00260828(0x6C);
+            vifUnpackBegin(0x820000U, temp_a1, 0x820000U, temp_a3);
+            vifUnpackAddQwords(&D_820E40, sp0, &D_820E40);
+            vifUnpackEnd(0x6C);
             if (var_s0 != 0) {
-                func_0026D268(*((s32 *) 0x845C68));
+                thScreenPacketSend(*((s32 *) 0x845C68));
             }
-            func_00260408();
-            func_002603B8();
+            vifAddFlusha();
+            vifAddMscnt();
             temp_s4 = *((void **) (((s8 *) arg0) + 0x68));
             if (temp_s4 != ((void *) 0)) {
                 if (!((*((s32 *) (((s8 *) arg0) + 0))) & 0x40)) {
@@ -438,7 +438,7 @@ void func_00264568(void *arg0, s32 arg1, s64 arg2, void *arg3) {
                     njBlendDstMode = temp_v1_10 & 0xF;
                     njBlendSrcMode = (temp_v1_10 >> 4) & 0xF;
                 } else {
-                    func_00261130(*((u16 *) (((s8 *) arg0) + 0x4C)));
+                    njSetBlendFromAttr(*((u16 *) (((s8 *) arg0) + 0x4C)));
                 }
                 temp_v1_11 = *((s32 *) (((s8 *) temp_s4) + 0x18));
                 if (((temp_v1_11 >> 2) & 1) != arg1) {
@@ -480,11 +480,11 @@ void func_00264568(void *arg0, s32 arg1, s64 arg2, void *arg3) {
                 *((s32 *) 0x820040) = temp_f12;
                 *((s32 *) 0x820044) = temp_f13;
                 *((s32 *) 0x820048) = temp_f14;
-                func_002605A0(temp_a0_2, temp_a1_3, temp_a2, (s64) temp_a3_2, temp_f12, temp_f13, temp_f14, temp_f15, temp_f16, 0x3C23D70A, 0x3C000000);
-                func_002605C8((s32 *) 0x820000, 5);
-                func_00260828(0x6C);
-                func_00260408();
-                func_002603B8();
+                vifUnpackBegin(temp_a0_2, temp_a1_3, temp_a2, (s64) temp_a3_2, temp_f12, temp_f13, temp_f14, temp_f15, temp_f16, 0x3C23D70A, 0x3C000000);
+                vifUnpackAddQwords((s32 *) 0x820000, 5);
+                vifUnpackEnd(0x6C);
+                vifAddFlusha();
+                vifAddMscnt();
                 temp_t0_3 = *((s32 *) (((s8 *) temp_s4) + 0x18));
                 if (temp_t0_3 & 2) {
                     temp_a1_4 = *((s32 **) (((s8 *) temp_s4) + 0x10));
@@ -492,15 +492,15 @@ void func_00264568(void *arg0, s32 arg1, s64 arg2, void *arg3) {
                         if (temp_a1_4 != (*((s32 **) 0x8459D4))) {
                             sp0 = 0;
                             *((s32 **) 0x8459D4) = temp_a1_4;
-                            D_002E8468 = (s32) (*((u8 *) (((s8 *) temp_s4) + 0x16)));
-                            D_002E846C = (s32) (*((u8 *) (((s8 *) temp_s4) + 0x17)));
-                            func_00264210(temp_t0_3 & 4, ((u32) ((*temp_a1_4) + 0xFFFDD7EC)) > 1U, 0, &D_002E846C);
-                            func_00273E40(*((s32 **) 0x8459D4), &D_820F80, sp, 0);
+                            njTexClamp = (s32) (*((u8 *) (((s8 *) temp_s4) + 0x16)));
+                            njTexFlip = (s32) (*((u8 *) (((s8 *) temp_s4) + 0x17)));
+                            thTexBindFlags(temp_t0_3 & 4, ((u32) ((*temp_a1_4) + 0xFFFDD7EC)) > 1U, 0, &njTexFlip);
+                            thTexBind(*((s32 **) 0x8459D4), &thPacketBuffer, sp, 0);
                         }
                     }
                 }
                 var_fp_3 = 0;
-                func_002640D0(arg0, temp_s4, arg1);
+                thEntrySendGsState(arg0, temp_s4, arg1);
                 temp_t0_4 = *((s32 *) (((s8 *) temp_s4) + 0xC));
                 sp4 = temp_t0_4;
                 var_s5 = *(((*((s32 *) (((s8 *) temp_s4) + 0x24))) * 0x10) + (&sysHeapNodes));
@@ -545,12 +545,12 @@ void func_00264568(void *arg0, s32 arg1, s64 arg2, void *arg3) {
                                         var_v0_2 = temp_a2_3 << 0x2F;
                                     }
                                     *((s64 *) (((s8 *) (&D_820E40)) + 0x20)) = (s64) ((temp_a3_3 | var_v0_2) | (0xC000 << 0x2E));
-                                    func_002605A0(temp_a0_3, temp_a1_6, (u32) temp_a2_3, temp_a3_3);
-                                    func_002605C8(&D_820E40, 3);
-                                    func_002605C8(var_s2, temp_s0 * 3);
-                                    func_00260828(0x6C);
-                                    func_00260408();
-                                    func_002603B8();
+                                    vifUnpackBegin(temp_a0_3, temp_a1_6, (u32) temp_a2_3, temp_a3_3);
+                                    vifUnpackAddQwords(&D_820E40, 3);
+                                    vifUnpackAddQwords(var_s2, temp_s0 * 3);
+                                    vifUnpackEnd(0x6C);
+                                    vifAddFlusha();
+                                    vifAddMscnt();
                                     temp_s1 = (var_s1 + 3) - temp_s0;
                                     var_s1 = (temp_s1 <= 3) ? (0) : (temp_s1);
                                     var_s2 += (temp_s0 * 0x30) - 0x90;
@@ -589,12 +589,12 @@ void func_00264568(void *arg0, s32 arg1, s64 arg2, void *arg3) {
                                         var_v0_3 = temp_a2_5 << 0x2F;
                                     }
                                     *((s64 *) (((s8 *) (&D_820E40)) + 0x10)) = (s64) ((temp_a3_4 | var_v0_3) | (0xC000 << 0x2E));
-                                    func_002605A0(temp_a0_4, temp_a1_8, (u32) temp_a2_5, temp_a3_4);
-                                    func_002605C8(&D_820E40, 2);
-                                    func_002605C8(var_s2_2, temp_s0_2 * 3);
-                                    func_00260828(0x6C);
-                                    func_00260408();
-                                    func_002603B8();
+                                    vifUnpackBegin(temp_a0_4, temp_a1_8, (u32) temp_a2_5, temp_a3_4);
+                                    vifUnpackAddQwords(&D_820E40, 2);
+                                    vifUnpackAddQwords(var_s2_2, temp_s0_2 * 3);
+                                    vifUnpackEnd(0x6C);
+                                    vifAddFlusha();
+                                    vifAddMscnt();
                                     temp_s1_2 = (var_s1_2 + 3) - temp_s0_2;
                                     var_s1_2 = (temp_s1_2 <= 3) ? (0) : (temp_s1_2);
                                     var_s2_2 += (temp_s0_2 * 0x30) - 0x90;
@@ -631,12 +631,12 @@ void func_00264568(void *arg0, s32 arg1, s64 arg2, void *arg3) {
                                         var_v0_4 = temp_a2_7 << 0x2F;
                                     }
                                     *((s64 *) (((s8 *) (&D_820E40)) + 0x10)) = (s64) ((temp_a3_5 | var_v0_4) | (0xC000 << 0x2E));
-                                    func_002605A0(temp_a0_5, temp_a1_10, (u32) temp_a2_7, temp_a3_5);
-                                    func_002605C8(&D_820E40, 2);
-                                    func_002605C8(var_s3, temp_s0_3 * 2);
-                                    func_00260828(0x6C);
-                                    func_00260408();
-                                    func_002603B8();
+                                    vifUnpackBegin(temp_a0_5, temp_a1_10, (u32) temp_a2_7, temp_a3_5);
+                                    vifUnpackAddQwords(&D_820E40, 2);
+                                    vifUnpackAddQwords(var_s3, temp_s0_3 * 2);
+                                    vifUnpackEnd(0x6C);
+                                    vifAddFlusha();
+                                    vifAddMscnt();
                                     temp_s1_3 = (var_s1_3 + 3) - temp_s0_3;
                                     var_s1_3 = (temp_s1_3 <= 3) ? (0) : (temp_s1_3);
                                     var_s3 += (temp_s0_3 - 3) << 5;
@@ -659,13 +659,13 @@ void func_00264568(void *arg0, s32 arg1, s64 arg2, void *arg3) {
                                 *((s64 *) (((s8 *) (&D_820E40)) + 0x10)) = temp_s6_2;
                                 loop_96:
                                 var_s0_2 -= 1;
-                                func_002605A0();
-                                func_002605C8(&D_820E40, 2);
-                                func_002605C8(var_s1_4, 9);
+                                vifUnpackBegin();
+                                vifUnpackAddQwords(&D_820E40, 2);
+                                vifUnpackAddQwords(var_s1_4, 9);
                                 var_s1_4 += 0x90;
-                                func_00260828(0x6C);
-                                func_00260408();
-                                func_002603B8();
+                                vifUnpackEnd(0x6C);
+                                vifAddFlusha();
+                                vifAddMscnt();
                                 if (var_s0_2 != 0) {
                                     *((s64 *) (((s8 *) (&D_820E40)) + 0x10)) = temp_s6_2;
                                     goto loop_96;

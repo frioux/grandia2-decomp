@@ -1,7 +1,7 @@
 #include "common.h"
 #include "field_camera.h"
 
-extern void *func_001CCAD0();
+extern void *PartyLeaderGetPosition();
 extern s32 D_00249368;
 
 void func_00212E10(void) {
@@ -10,7 +10,7 @@ void func_00212E10(void) {
 
     camera = CamGet();
     if (!(D_00249368 & 1)) {
-        angles = func_001CCAD0();
+        angles = PartyLeaderGetPosition();
         camera->lookAt[0] = angles[0];
         camera->lookAt[1] = angles[1] + 180.0f;
         camera->lookAt[2] = angles[2];

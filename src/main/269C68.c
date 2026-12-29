@@ -1,6 +1,6 @@
 #include "draw_heap.h"
 
-s32 func_00269C68(u32 a) {
+s32 thHeapFindBlockBefore(u32 a) {
     s32 i;
 
     for (i = 0; i < 0x578; i++) {
@@ -11,7 +11,7 @@ s32 func_00269C68(u32 a) {
     return -1;
 }
 
-s32 func_00269CB8(s32 size, s32 *total, HeapNode **best, HeapNode **empty) {
+s32 thHeapFindFit(s32 size, s32 *total, HeapNode **best, HeapNode **empty) {
     s32 i;
     HeapNode *fit = 0;
     HeapNode *first = 0;

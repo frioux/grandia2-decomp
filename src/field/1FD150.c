@@ -33,32 +33,32 @@ typedef struct {
 } SavedPlace;
 
 extern s32 MsgMapReset(void); /* the result is not used */
-extern s32 func_001FD7D8(s32);
+extern s32 FieldMapListHas(s32);
 extern s32 FieldMapLoad(s32);
 extern void SndManagerReset(void);
 extern void SndLoadGroupBank(s32);
-extern void func_001C6040(void);
-extern void func_001CBC70(void);
+extern void AreaMapClose(void);
+extern void PartyStopMoves(void);
 extern void func_001D3CF8(void);
 extern void FrameListsReset(void);
-extern void func_001D3DE0(s32);
-extern void func_001D5458(void);
-extern void func_001DB810(void);
-extern void func_001DBF68(void);
+extern void ChrTenantSetCount(s32);
+extern void ChrTenantMoveCmdClearAll(void);
+extern void MapWallClear(void);
+extern void MapPolyGridClear(void);
 extern void func_001F3B18(void);
 extern void FldMoveCmdGlobalFreeAll(void);
-extern void func_001FCF30(void);
-extern void func_001FF168(void);
+extern void FieldArenaReset(void);
+extern void FieldMapFreeKeptFiles(void);
 extern void func_001FFD98(void);
-extern void func_00204238(void);
+extern void MapEntranceClearCount(void);
 extern void FieldScratchReset(void);
 extern void FieldSetState(s32);
 extern void func_002076E8(void);
 extern void func_00207720(void);
 extern void func_0020B7F8(void);
-extern void func_0020DB90(void);
-extern void func_0020DBD0(void);
-extern void func_0021E7F8(void);
+extern void FldObjReset(void);
+extern void FldObjFree(void);
+extern void PartTexInit(void);
 extern void func_00225AC0(void);
 extern void func_00228760(void);
 extern void func_00233A28(void);
@@ -66,10 +66,10 @@ extern void func_00233AB0(void);
 extern s32 D_0023A3A4;
 extern SavedPlace *D_0023A3A0;
 extern s32 D_0023B2B8;
-extern void func_001CCB18(Vec *);
+extern void PartySetPositionAll(Vec *);
 extern void FldMoveCmdGlobalAdd12(s32, f32);
 extern EntryPoint *MapEntranceFindById(s32);
-extern Actor *func_001CEE38(s32);
+extern Actor *PartyMemberGet(s32);
 extern void func_001F7988(Actor *, void *, s32, f32);
 extern s32 gFieldAreaChanged;
 extern s32 gFieldEntry;
@@ -83,7 +83,7 @@ extern s32 gFieldMapRequest;
 s32 FieldMapRequest(s32 map, s32 entry) {
     gFieldMapReload = 0;
     if (map != gFieldMap) {
-        if (func_001FD7D8(map) == 0) {
+        if (FieldMapListHas(map) == 0) {
             return 0;
         }
         gFieldMapReload = 1;
@@ -103,34 +103,34 @@ s32 FieldMapRequest(s32 map, s32 entry) {
 
 /* Tears the current map down, before FieldMapLoadTick reads the next one. */
 s32 FieldMapUnload(void) {
-    if (func_001FD7D8(gFieldMapRequest) == 0) {
+    if (FieldMapListHas(gFieldMapRequest) == 0) {
         return 0;
     }
     FieldScratchReset();
-    func_00204238();
-    func_001DB810();
-    func_001DBF68();
-    func_0021E7F8();
+    MapEntranceClearCount();
+    MapWallClear();
+    MapPolyGridClear();
+    PartTexInit();
     SndManagerReset();
-    func_001D3DE0(0);
-    func_001D5458();
-    func_001CBC70();
+    ChrTenantSetCount(0);
+    ChrTenantMoveCmdClearAll();
+    PartyStopMoves();
     FldMoveCmdGlobalFreeAll();
     func_00228760();
-    func_0020DB90();
+    FldObjReset();
     func_001D3CF8();
     func_001F3B18();
     func_00225AC0();
     if (gFieldMapReload == 0) {
         return 0;
     }
-    func_001FCF30();
+    FieldArenaReset();
     func_0020B7F8();
-    func_0020DBD0();
+    FldObjFree();
     FrameListsReset();
     func_00233AB0();
     func_00233A28();
-    func_001FF168();
+    FieldMapFreeKeptFiles();
     return 0;
 }
 
@@ -139,7 +139,7 @@ s32 FieldMapLoadTick(void) {
     switch (gFieldLoadStep) {
     case 0:
         if ((gFieldMap & 0xF000) == 0x1000) {
-            func_001C6040();
+            AreaMapClose();
         }
         gFieldLoadStep++;
     case 1:
@@ -186,7 +186,7 @@ void FieldPlaceAtEntry(void) {
             position.x = D_0023A3A0->position.x;
             position.y = D_0023A3A0->position.y;
             position.z = D_0023A3A0->position.z;
-            func_001CCB18(&position);
+            PartySetPositionAll(&position);
         }
         FldMoveCmdGlobalAdd12(0x1E, 0.0f);
         return;
@@ -196,18 +196,18 @@ void FieldPlaceAtEntry(void) {
         position.x = 0;
         position.y = 0;
         position.z = 0;
-        func_001CCB18(&position);
+        PartySetPositionAll(&position);
         return;
     }
-    func_001CCB18(&entry->position);
+    PartySetPositionAll(&entry->position);
     for (i = 0; i < 4; i++) {
-        Actor *member = func_001CEE38(i);
+        Actor *member = PartyMemberGet(i);
 
         if (member != NULL) {
             member->heading = entry->angle * 65536.0 / 360.0;
         }
     }
-    actor = func_001CEE38(0);
+    actor = PartyMemberGet(0);
     if (entry->camera >= 0) {
         if (entry->camera == 1) {
             FldMoveCmdGlobalAdd12(entry->cameraArg, 0.0f);

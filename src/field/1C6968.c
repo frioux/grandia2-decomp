@@ -3,11 +3,11 @@
 
 typedef f32 Spot1C6968[8][2];
 
-extern s8 D_002397FD;
+extern s8 gDebugEnabled;
 extern s32 D_00239424;
 extern f32 D_00238614;
 extern u8 *D_00238628;
-extern f32 D_00238630[];
+extern f32 gAreaMapCursor[];
 extern u8 D_00238624;
 extern s32 D_00238610;
 extern Spot1C6968 D_00238490[];
@@ -23,7 +23,7 @@ extern void MsgRequest(u16 id, s32 arg1);
 extern s32 ScriptVarRead(s32 arg0, s32 var);
 
 /* moves the cursor around a picture of places */
-s32 func_001C6968(void) {
+s32 AreaMapInput(void) {
     f32 unused[24];
     s32 last = D_00246C2C;
     u32 pressed;
@@ -38,7 +38,7 @@ s32 func_001C6968(void) {
     s32 next;
 
     if (D_00246C48 != 1) {
-        if (D_002397FD == 1) {
+        if (gDebugEnabled == 1) {
             if (gFieldPad->held & 0x200) {
                 return 1;
             }
@@ -108,8 +108,8 @@ s32 func_001C6968(void) {
                 MsgPlaySound(4);
                 return 1;
             }
-            D_00238630[0x20] = D_00238490[ScriptVarRead(1, 0x102) & 0xF][D_00246C2C][0] - gMenuScroll[0] - 0.0f + off;
-            D_00238630[0x21] = D_00238490[ScriptVarRead(1, 0x102) & 0xF][D_00246C2C][1] - gMenuScroll[1] - 80.0f;
+            gAreaMapCursor[0x20] = D_00238490[ScriptVarRead(1, 0x102) & 0xF][D_00246C2C][0] - gMenuScroll[0] - 0.0f + off;
+            gAreaMapCursor[0x21] = D_00238490[ScriptVarRead(1, 0x102) & 0xF][D_00246C2C][1] - gMenuScroll[1] - 80.0f;
             MsgPlaySound(1);
             D_00238624 = 0;
             D_00238610 = 0;

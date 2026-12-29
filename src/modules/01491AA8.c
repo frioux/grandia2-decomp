@@ -23,7 +23,7 @@ void func_01491AA8(s32 a0) {
     njColorBlendingMode(1, 10);
     njFogDisable();
     if (0.0f < M(f32, v4, 0x28)) {
-        func_00257580(3);
+        njCnkSetEasyMultiLight(3);
         njCnkSetEasyMultiLightSwitch(1, 0);
         njCnkSetEasyMultiAmbient(0.0f, 0.0f, 0.0f);
         v10 = njSin(((M(s32, v4, 0x20)) + 0x4000));

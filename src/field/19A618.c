@@ -29,11 +29,11 @@ typedef struct {
     u32 size;
 } Found;
 
-Found *func_00216FB0(void *item, s16 key);
+Found *ChrModelGetMotion(void *item, s16 key);
 
 /* Keeps the animation frame inside its motion. */
 void ObjMotionHoldEnd(Item *item) {
-    Found *f = func_00216FB0(item, item->key);
+    Found *f = ChrModelGetMotion(item, item->key);
     f32 end;
 
     if (f != 0) {

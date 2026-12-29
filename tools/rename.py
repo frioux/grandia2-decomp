@@ -31,6 +31,7 @@ SCOPES = ("all", "main", "field", "battle", "title", "movie", "ending", "copylog
 OVERLAYS = SCOPES[2:]
 ADDRESS = re.compile(r"(?:func|D)_([0-9A-F]{8})$")
 # `extern type name;` or `extern type name[];` on a line of its own
+KEEP = re.compile(r"/\* keep: ((?:D|func)_[0-9A-F]{8}) \*/")
 EXTERN = re.compile(r"^(?P<declaration>extern [\w \t*]*?\b(?P<name>[A-Za-z_]\w*)(?:\[\w]*\])*);[^\n]*\n", re.M)
 
 
@@ -111,15 +112,22 @@ def replace(paths, renames, write=True):
     # NameSlot, the pointer table's slot of Name (include/slots.h), follows Name
     words = re.compile(rf"\b((?:D|func)_[0-9A-F]{{6,8}}{others})(Slot)?\b")
 
+    kept = set()
+
     def new_name(match):
         word, slot = match.group(1), match.group(2) or ""
         # some files write an address without its leading zeros
         kind, _, digits = word.partition("_")
         old = word if word in renames else f"{kind}_{digits:0>8}"
+        if old in kept:
+            return match.group(0)
         return renames[old][0] + slot if old in renames else match.group(0)
     changed = 0
     for path in paths:
         text = path.read_text(errors="surrogateescape")
+        # a file that uses one global as two types keeps the address name for
+        # the second: `/* keep: D_XXXXXXXX */` on a line of its own
+        kept = set(KEEP.findall(text))
         new = words.sub(new_name, text)
         if new != text:
             if write:

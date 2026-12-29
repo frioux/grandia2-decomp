@@ -1,14 +1,14 @@
 #include "common.h"
 /* G: 8 */
 
-extern s32 D_004018FC;
-extern s32 D_00401900;
+extern s32 dbgFontTbp;
+extern s32 dbgFontCbp;
 
-u64 *func_00290850(u64 *p) {
+u64 *dbgBoxSetup(u64 *p) {
     u64 lo, hi;
 
-    lo = D_004018FC | 0x29320000 | ((u64)1 << 62);
-    hi = ((u64)D_00401900 << 37) | ((u64)0xD << 31);
+    lo = dbgFontTbp | 0x29320000 | ((u64)1 << 62);
+    hi = ((u64)dbgFontCbp << 37) | ((u64)0xD << 31);
     p[0] = 0x1000000000000002;
     p[1] = 0xE;
     p[2] = 0;
@@ -20,12 +20,12 @@ u64 *func_00290850(u64 *p) {
 
 /* G: 8 */
 
-extern s32 D_00401908;
-extern s32 D_0040190C;
+extern s32 dbgScreenWidth;
+extern s32 dbgScreenHeight;
 
-u64 *func_002908C8(u64 *packet, s32 x, s32 y, s32 w, s32 h, u8 r, u8 g, u8 b) {
-    s32 x1 = x + (0x800 - (D_00401908 >> 1));
-    s32 y1 = (y >> 1) + (0x800 - (D_0040190C >> 2));
+u64 *dbgDrawBox(u64 *packet, s32 x, s32 y, s32 w, s32 h, u8 r, u8 g, u8 b) {
+    s32 x1 = x + (0x800 - (dbgScreenWidth >> 1));
+    s32 y1 = (y >> 1) + (0x800 - (dbgScreenHeight >> 2));
     s32 x2 = (x1 + w) << 4;
     s32 y2 = (y1 + (h >> 1)) << 4;
     packet[0] = 0x1000000000000003UL;

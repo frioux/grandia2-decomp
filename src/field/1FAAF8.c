@@ -12,7 +12,7 @@ typedef struct {
 extern TexVertex *gFieldWorkBuffer;
 
 /* Draws the 256 by 32 picture near the bottom of the screen. */
-void func_001FAAF8(void) {
+void FieldDrawLoadingSign(void) {
     f32 right;
     TexVertex *v = gFieldWorkBuffer;
 

@@ -56,7 +56,7 @@ void func_00178780(void) {
     s32 i;
     s32 j;
 
-    switch ((*(s32 (**)(void))func_0025EF30Slot)()) {
+    switch ((*(s32 (**)(void))syCblCheckBroadcastSlot)()) {
     case 1:
         scale = 1.0f;
         mode = 1;
@@ -70,16 +70,16 @@ void func_00178780(void) {
         scale = 1.09f;
         break;
     }
-    func_00257068(mode, 0, scale);
+    njChangeSystem(mode, 0, scale);
     (*(void (**)(s32, s32))func_002510C0_4Slot)(0xF, 6);
-    func_00256C38(0, 0);
+    njAdjustDisplay(0, 0);
     njSetBackColor(0, 0, 0);
     njInitVertexBuffer(0x27100, 0, 0x27100, 0, 0);
     func_0025F2C8(&D_00187AC4, &D_00187AC8);
-    D_00187ACC = func_00256D48(0);
-    D_00187AD4 = func_00256D48(2);
-    D_00187AD0 = func_00256D48(1);
-    func_00259598(0, 0, 0);
+    D_00187ACC = njCalcTexture(0);
+    D_00187AD4 = njCalcTexture(2);
+    D_00187AD0 = njCalcTexture(1);
+    njInitPrint(0, 0, 0);
     (*(void (**)(s32))njPrintSizeSlot)(0x10);
     (*(void (**)(s32))njPrintColorSlot)(D_00187A84);
     D_00187B20 = (*(void *(**)(s32))memAllocSlot)(0x5000);

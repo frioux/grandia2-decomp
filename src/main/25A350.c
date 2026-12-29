@@ -1,6 +1,6 @@
 #include "common.h"
 
-extern s32 D_002E8478;
+extern s32 njMipmapAdjustValue;
 extern char D_003FC8E0[];
 extern void scePrintf(char *);
 extern char D_003FC8F0[];
@@ -11,8 +11,8 @@ extern char D_003FC948[];
 extern char D_003FC960[];
 extern char D_003FC978[];
 
-void func_0025A350(s32 value) {
-    D_002E8478 = value;
+void njMipmapAdjust(s32 value) {
+    njMipmapAdjustValue = value;
 }
 
 void njMirror(void) {

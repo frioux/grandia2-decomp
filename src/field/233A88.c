@@ -3,7 +3,7 @@
 
 extern s32 mcReqQueue;
 extern void func_00233A28(volatile unsigned long long);
-extern void func_00233CB0(void *);
+extern void TexEntryClear(void *);
 extern s32 D_0023BAD4;
 
 void func_00233A88(s32 arg0) {
@@ -44,7 +44,7 @@ void func_00233AB0(void) {
                     temp_s0 = var_v0_2 + temp_s6;
                     if (((temp_s0->unk0) == temp_s3) && ((temp_s0->unk40) == 0)) {
                         njReleaseTextureNum(temp_s0);
-                        func_00233CB0(temp_s0);
+                        TexEntryClear(temp_s0);
                     }
                     var_s1 += 1;
                 }

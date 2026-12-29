@@ -9,7 +9,7 @@ typedef struct {
     f32 unk8;
 } S22AA48_arg0;
 
-void func_0022AA48(S22AA48_arg0 *arg0) {
+void VecRotateQuarterDirMiniGame(S22AA48_arg0 *arg0) {
     f32 temp_f0;
 
     temp_f0 = -arg0->unk8;
@@ -23,7 +23,7 @@ typedef struct {
     f32 unk8;
 } S22AA60_arg0;
 
-void func_0022AA60(S22AA60_arg0 *arg0) {
+void VecNormalizeDirMiniGame(S22AA60_arg0 *arg0) {
     f32 temp_f0;
     temp_f0 = InvSqrt(VuVecDot(arg0, arg0));
     arg0->unk0 = (f32) ((arg0->unk0) * temp_f0);

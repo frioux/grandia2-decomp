@@ -1,15 +1,15 @@
 #include "common.h"
 #include "field_gph.h"
 
-void func_001F57F0(u8 *p, s16 value) {
+void ChrObjSetMotionNumberMoveCmd(u8 *p, s16 value) {
     *(s16 *)(p + 0x38) = value;
 }
 
-f32 func_001F57F8(u8 *p) {
+f32 ChrObjGetMotionFrameMoveCmd(u8 *p) {
     return *(f32 *)(p + 0x40);
 }
 
-void func_001F5800(u8 *p, f32 value) {
+void ChrObjSetMotionFrameMoveCmd(u8 *p, f32 value) {
     *(f32 *)(p + 0x40) = value;
 }
 
@@ -18,11 +18,11 @@ typedef struct {
     u32 frames;
 } Motion;
 
-extern Motion *func_00216FB0(Animated *, s16);
+extern Motion *ChrModelGetMotion(Animated *, s16);
 
 /* holds the motion on its last frame */
-void func_001F5808(Animated *object) {
-    Motion *motion = func_00216FB0(object, object->motion);
+void ChrObjMotionHoldEndMoveCmd(Animated *object) {
+    Motion *motion = ChrModelGetMotion(object, object->motion);
 
     if (motion != NULL) {
         if (object->flags & 0x800) {
@@ -37,8 +37,8 @@ void func_001F5808(Animated *object) {
     }
 }
 
-f32 func_001F5968(Animated *object) {
-    Motion *motion = func_00216FB0(object, object->motion);
+f32 ChrObjMotionLastFrameVecMoveCmd(Animated *object) {
+    Motion *motion = ChrModelGetMotion(object, object->motion);
 
     if (motion == NULL) {
         return -1.0f;

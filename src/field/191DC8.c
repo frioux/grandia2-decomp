@@ -8,7 +8,7 @@ extern u8 *gMsgCursor; /* command or character being read */
 void MsgTextClear(s32 arg0);
 void MsgBoxesClose(void);
 void MsgPortraitsInit(void);
-void MsgPageDismiss(void);
+void MsgWinUpdate(void);
 void MsgCloseHook(void);
 
 void MsgCloseHook(void) {
@@ -24,7 +24,7 @@ void MsgClose(void) {
     if ((gBoxes[0].flags & BOX_CLOSING) || (gBoxes[1].flags & BOX_CLOSING)) {
         MsgBoxesClose();
         MsgPortraitsInit();
-        MsgPageDismiss();
+        MsgWinUpdate();
     }
     MsgCloseHook();
 }

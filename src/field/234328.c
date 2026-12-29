@@ -6,7 +6,7 @@ typedef struct  {
 } S1020BC;
 extern void NoteLogAdd(s32, s32);
 
-S1020BC *func_00234328(s32 arg0) {
+S1020BC *TexEntryFindOrFree(s32 arg0) {
     s32 n = *(*((s32 **) 0x1020C0));
     s32 i;
     S1020BC *table = *(*((S1020BC ***) 0x1020BC));

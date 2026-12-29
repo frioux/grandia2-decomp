@@ -7,7 +7,7 @@ extern s32 gFieldCache;
 extern s32 D_00239500;
 extern s32 D_00239508;
 
-void func_001FF118(void) {
+void FieldMapCacheFree(void) {
     if (gFieldCacheState != 0) {
         FieldHeapFree(gFieldCache);
         gFieldCacheMap = 0xFFFF;
@@ -16,7 +16,7 @@ void func_001FF118(void) {
     }
 }
 
-void func_001FF168(void) {
+void FieldMapFreeKeptFiles(void) {
     if (D_00239508 != 0) {
         FieldHeapFree(D_00239508);
         D_00239508 = 0;

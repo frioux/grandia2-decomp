@@ -10,7 +10,7 @@ typedef struct {
 
 extern s32 D_00239890;
 
-s32 func_001A2048(s32 arg) {
+s32 MenuLoadTexture(s32 arg) {
     Status *status = (*(Status * (**)(void))func_00259440Slot)();
     s32 tries = 0;
     s32 result;

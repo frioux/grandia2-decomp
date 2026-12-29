@@ -81,7 +81,7 @@ void func_0017BFE0(void) {
     gCardPortShown = var_s3;
     sp18 = D_00187B64;
     temp_s7 = CardGetPort(var_s3, D_00187B64);
-    if (func_002544E8(var_s3) != 0) {
+    if (mcStat(var_s3) != 0) {
         CardUpdate(var_s3, var_s6);
     } else {
         temp_s0 = D_00187CB8;

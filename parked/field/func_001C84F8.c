@@ -59,11 +59,11 @@ extern Member1C84F8 *gMembers;
 extern Skill1C84F8 *D_0023A37C;
 extern u16 gMenuPage;
 extern f32 WornItemCostRate(s32 member, s32 magic);
-extern void func_001C8E60(Member1C84F8 *member, Stats1C84F8 *stats);
-extern s32 func_001C7F50(Use1C84F8 *use, s32 target);
-extern void func_001C6DE8(Use1C84F8 *use, s32 target);
+extern void MemberAddSetSkillBonus(Member1C84F8 *member, Stats1C84F8 *stats);
+extern s32 ItemEffectCanApply(Use1C84F8 *use, s32 target);
+extern void ItemEffectApply(Use1C84F8 *use, s32 target);
 
-s32 func_001C84F8(s16 who, s16 book, s16 slot, s32 target) {
+s32 MemberUseSkill(s16 who, s16 book, s16 slot, s32 target) {
     Use1C84F8 use;
     Stats1C84F8 stats;
     Set1C84F8 *set = D_0023A374;
@@ -94,7 +94,7 @@ s32 func_001C84F8(s16 who, s16 book, s16 slot, s32 target) {
                 use.unk6 = skill->unk30;
                 use.unk7 = skill->unk36;
                 (*(s32 (**)(Stats1C84F8 *, s32, s32))memsetSlot)(&stats, 0, sizeof(Stats1C84F8));
-                func_001C8E60(member, &stats);
+                MemberAddSetSkillBonus(member, &stats);
                 book = set->slot[slot].skill;
                 if (book < 5) {
                     use.unk8 = skill->power * stats.v[0];
@@ -124,11 +124,11 @@ s32 func_001C84F8(s16 who, s16 book, s16 slot, s32 target) {
                         return -1;
                     }
                 }
-                if (func_001C7F50(&use, target) == 0) {
+                if (ItemEffectCanApply(&use, target) == 0) {
                     return -1;
                 }
                 member->mp -= cost;
-                func_001C6DE8(&use, target);
+                ItemEffectApply(&use, target);
                 return 0;
             }
         }

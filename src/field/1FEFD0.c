@@ -5,7 +5,7 @@ extern u8 *gFieldMapData;
 extern char D_002472D0[];
 extern s32 fptodp(f32);
 
-char *func_001FEFD0(void) {
+char *FieldMapVersionString(void) {
     if (gFieldMapData == 0) {
         return 0;
     }

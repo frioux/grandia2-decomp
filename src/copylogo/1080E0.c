@@ -14,7 +14,7 @@ void func_001080E0(void) {
 
     njSetBorderColor(0xFF000000);
     njSetBackColor(0, 0, 0);
-    switch (func_0025EF30()) {
+    switch (syCblCheckBroadcast()) {
     case 1:
         scale = 1.0f;
         height = 1;
@@ -28,10 +28,10 @@ void func_001080E0(void) {
         break;
     }
     njSetAspect(1.0f, scale);
-    func_00257068(height, 0, 1);
+    njChangeSystem(height, 0, 1);
     njInitVertexBuffer(0x27100, 0, 0x27100, 0, 0);
-    (*(void (**)(char *))func_00254CD0Slot)(STR_0010AD00);
-    func_00254CD0(STR_0010AD08);
+    (*(void (**)(char *))gdFsChangeDirSlot)(STR_0010AD00);
+    gdFsChangeDir(STR_0010AD08);
     (*(void (**)(void *, s32))njInitTextureSlot)(D_00108978, 0x80);
     D_00108970 = (*(void *(**)(s32))memAllocSlot)(0x100020);
     njInitTextureBuffer(D_00108970, 0x100020);
@@ -49,7 +49,7 @@ void func_001080E0(void) {
     if ((*(s32 (**)(void *))njLoadTextureSlot)(D_00108900) == -1) {
         memFree(D_00108970);
         IpPanelUpdate();
-        func_0025EE20();
+        syBtExit();
     }
     memFree(D_00108970);
     njSetTexture(D_00108900);

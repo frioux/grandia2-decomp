@@ -90,7 +90,7 @@ extern u8 *D_00236E58;
 extern u8 *D_00236E5C;
 extern u8 *D_00236E60;
 extern u8 *gSaveData; /* the saved game's state */
-extern s8 D_002397FD;
+extern s8 gDebugEnabled;
 extern s32 D_0023A3A4;
 
 s32 func_00206888(void);
@@ -111,7 +111,7 @@ void ScriptVarsBind(void) {
     D_00236E54 = gSaveData + 0x528;
     D_00236E58 = gSaveData + 0x52A;
     D_00236E48 = gSaveData + 0x42B;
-    if (D_002397FD == 1 && !(D_0023A3A4 & 0x11)) {
+    if (gDebugEnabled == 1 && !(D_0023A3A4 & 0x11)) {
         ScriptVarWrite(1, 8, func_00206888());
     }
     for (i = 0; i < MSG_CHANNELS; i++) {

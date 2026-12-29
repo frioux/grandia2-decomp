@@ -43,7 +43,7 @@ extern Character *ChrTenantFindById(s32);
 extern s32 FldObjMoveTo(Character *, f32 *, s32, f32);
 extern s32 func_001F78D0(Object *, f32 *, s32, f32);
 extern s32 FieldGetState(void);
-extern Object *func_0020D248(s32);
+extern Object *PartyGetMemberById(s32);
 
 void DebugCharacterMovePage(void) {
     Object *object;
@@ -62,7 +62,7 @@ void DebugCharacterMovePage(void) {
     } else {
         move = &D_00236C78;
         ((s32 (*)()) (*((s32 *) 0x100810)))(0x30005, STR_0023F620);
-        object = func_0020D248(move->id);
+        object = PartyGetMemberById(move->id);
         found = object != ((void *) 0);
     }
     ((s32 (*)(s32, const char *, ...)) (*((s32 *) 0x100810)))(0x30006, STR_0023F638, move->id);

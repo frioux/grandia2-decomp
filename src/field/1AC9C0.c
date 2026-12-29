@@ -11,9 +11,9 @@ extern s32 D_00246888[];
 
 void TextDrawSjisProportional(s32 file, void *slot, s32 offset, s32 size);
 void TextDrawSjis(s32 file, void *slot, s32 offset, s32 size);
-void func_001A58B0(s32 who);
+void MenuDrawOptionHelp(s32 who);
 
-void func_001AC9C0(void) {
+void MenuOptionsSetupText(void) {
     s32 who = D_00237368;
     s32 i;
     s32 line;
@@ -24,7 +24,7 @@ void func_001AC9C0(void) {
         TextDrawSjisProportional(D_002388B0[i * 3 + 1], &gMenuTextTexList, line + 1, 0x100);
         TextDrawSjis(D_002388B0[i * 3 + 2], &gMenuTextTexList, line + 2, 0x100);
     }
-    func_001A58B0(who);
+    MenuDrawOptionHelp(who);
     for (i = 0; i < 4; i++) {
         if (i != 2) {
             D_00246868[i] = (*(u16 *)(gSaveData + 0x20) & (1 << i)) >> i;

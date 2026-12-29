@@ -42,7 +42,7 @@ extern u8 gFieldMenuOpen;
 extern u16 gMsgNotedTimer; /* frames until the noted message is closed */
 extern u16 gMsgNotedId; /* that message's id */
 
-s32 func_002220D8(void);
+s32 FogIsOn(void);
 void func_00222518(f32 *a, f32 *b);
 void MsgClose(void);
 void MsgFrameUpdate(void);
@@ -69,10 +69,10 @@ extern s32 D_00236B10;
 extern char *D_00236B00[];
 extern s8 D_00239809;
 extern Hta *D_00245A18;
-extern s32 func_001E0B20(void);
-extern void func_001E0B30(s32);
+extern s32 EvtAreaGetUse(void);
+extern void EvtAreaSetUse(s32);
 extern Hta *EvtAreaGet(s32);
-extern void func_001E1C48(Hta *);
+extern void EvtAreaDebugDraw(Hta *);
 
 void DebugHtaPage(void) {
     s32 i;
@@ -104,10 +104,10 @@ void DebugHtaPage(void) {
         case 1:
             D_00236B0C = D_00236B08;
             if (gFieldPad->pressed & 0xC0) {
-                if (func_001E0B20() != 0) {
-                    func_001E0B30(0);
+                if (EvtAreaGetUse() != 0) {
+                    EvtAreaSetUse(0);
                 } else {
-                    func_001E0B30(1);
+                    EvtAreaSetUse(1);
                 }
             }
             break;
@@ -127,7 +127,7 @@ void DebugHtaPage(void) {
     }
     DebugPuts((D_00236B0C + 5) | 0x10000, STR_0023D958);
     DebugPrintf(0x20005, STR_0023D960, D_00236B00[D_00239809]);
-    DebugPrintf(0x20006, STR_0023D970, D_00236B00[func_001E0B20()]);
+    DebugPrintf(0x20006, STR_0023D970, D_00236B00[EvtAreaGetUse()]);
     DebugPrintf(0x20007, STR_0023D980, D_00236B10);
     for (i = 0; i < 3; i++) {
         D_00245A18 = EvtAreaGet(D_00236B10 + i);
@@ -152,7 +152,7 @@ void DebugHtaPage(void) {
             DebugPrintf(column | 0x14, STR_0023DA30, y);
             DebugPrintf(column | 0x15, STR_0023DA40, z);
             if (i == 0) {
-                func_001E1C48(D_00245A18);
+                EvtAreaDebugDraw(D_00245A18);
             }
         }
     }

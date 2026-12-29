@@ -98,10 +98,10 @@ extern u8 gMenuTextTexList[];
 extern Items D_0023E0E0;
 extern Help D_0023E0F8;
 extern void DrawSprite2D(List *, s32, s32, f32);
-extern void func_001BF0A0(Help *, s32);
+extern void MenuDrawWindow(Help *, s32);
 
 /* prints one skill's data */
-void func_001870B0(void) {
+void DebugItemCountsDraw(void) {
     List list;
     Items items = D_0023E0E0;
     Help help = D_0023E0F8;
@@ -193,5 +193,5 @@ void func_001870B0(void) {
     list.x = 128.0f;
     list.y = 408.0f;
     DrawSprite2D(&list, 0, 0x22, -16.0f);
-    func_001BF0A0(&help, 0);
+    MenuDrawWindow(&help, 0);
 }

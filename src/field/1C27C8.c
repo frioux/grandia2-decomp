@@ -4,27 +4,27 @@
 extern void func_00222518(f32 *a, f32 *b);
 extern void func_001F7510(void);
 extern void func_00221FF0(void);
-extern s32 func_001C13A8(void);
+extern s32 ShopOpenStep(void);
 extern void func_001A3E50(s32 flag);
-extern void func_001C1738(void);
-extern void func_001C72D0(s32 arg);
-extern void func_001C1790(void);
-extern void func_001C2C08(s32 screen);
-extern void func_001C3698(u32 preset);
-extern void func_001C3388(u32 preset);
-extern void func_001C48C8(void);
-extern void func_001C4CD8(s32 arg0);
-extern void func_001C4D40(void);
-extern void func_001C4DA8(void);
-extern void func_001C55C8(s32 arg0);
-extern void func_001C5630(void);
-extern void func_001B8AF0(void);
+extern void ShopClose(void);
+extern void MenuApplyPartyChanges(s32 arg);
+extern void ShopInput(void);
+extern void ShopSetupText(s32 screen);
+extern void ShopCardsPreset(u32 preset);
+extern void ShopWindowsPreset(u32 preset);
+extern void ShopDrawTopPage(void);
+extern void ShopDrawBuyPage(s32 arg0);
+extern void ShopDrawBuyAmountPage(void);
+extern void ShopDrawBuyEquipPage(void);
+extern void ShopDrawSellPage(s32 arg0);
+extern void ShopDrawSellConfirmPage(void);
+extern void MenuBackgroundDraw(void);
 extern volatile s32 gMenuFrame;
 extern u8 gFieldShopOpen;
-extern s32 D_00239830;
+extern s32 gShopScreen;
 
 /* one frame of the shop: the steps of opening it, then the screen it is on */
-s32 func_001C27C8(void) {
+s32 ShopUpdate(void) {
     f32 a;
     f32 b;
 
@@ -39,56 +39,56 @@ s32 func_001C27C8(void) {
     }
     func_00222518(&a, &b);
     if (gFieldShopOpen == 1) {
-        if (b == 1.0f && func_001C13A8() == 1) {
+        if (b == 1.0f && ShopOpenStep() == 1) {
             func_001A3E50(0);
             gFieldShopOpen = 2;
         }
         return 0;
     }
     if (gFieldShopOpen == 3 && b == 1.0f) {
-        func_001C1738();
+        ShopClose();
         return 1;
     }
     if (gFieldShopOpen == 2) {
-        if (D_00239830 != -1) {
-            func_001C72D0(0);
+        if (gShopScreen != -1) {
+            MenuApplyPartyChanges(0);
         }
         if (b == 0.0f) {
-            func_001C1790();
+            ShopInput();
         }
     }
-    switch (D_00239830) {
+    switch (gShopScreen) {
     case -1:
-        D_00239830 = 0xA000;
-        func_001C2C08(0xA000);
-        func_001C3698(0x10);
-        func_001C3388(0x10);
+        gShopScreen = 0xA000;
+        ShopSetupText(0xA000);
+        ShopCardsPreset(0x10);
+        ShopWindowsPreset(0x10);
         return 1;
     case 0xA000:
-        func_001C48C8();
+        ShopDrawTopPage();
         break;
     case 0xA100:
-        func_001C4CD8(0);
+        ShopDrawBuyPage(0);
         break;
     case 0xA110:
-        func_001C4CD8(1);
+        ShopDrawBuyPage(1);
         break;
     case 0xA120:
-        func_001C4D40();
+        ShopDrawBuyAmountPage();
         break;
     case 0xA130:
-        func_001C4DA8();
+        ShopDrawBuyEquipPage();
         break;
     case 0xA200:
-        func_001C55C8(0);
+        ShopDrawSellPage(0);
         break;
     case 0xA210:
-        func_001C55C8(1);
+        ShopDrawSellPage(1);
         break;
     case 0xA220:
-        func_001C5630();
+        ShopDrawSellConfirmPage();
         break;
     }
-    func_001B8AF0();
+    MenuBackgroundDraw();
     return 1;
 }

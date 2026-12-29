@@ -6,7 +6,7 @@ extern s32 D_00247218;
 extern s32 D_0024721C;
 extern s32 D_00247220;
 
-void func_001FC6D0(u8 x, u8 y) {
+void FieldImageReadPixel(u8 x, u8 y) {
     u16 pixel = D_00247210[x + (y << 8)];
 
     D_00247218 = pixel & 0xF800;
@@ -14,7 +14,7 @@ void func_001FC6D0(u8 x, u8 y) {
     D_00247220 = pixel & 0x1F;
 }
 
-void func_001FC720(u8 x, u8 y) {
+void FieldImageAddPixel(u8 x, u8 y) {
     u16 pixel = D_00247210[x + (y << 8)];
 
     D_00247218 += pixel & 0xF800;

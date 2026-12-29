@@ -28,7 +28,7 @@ typedef struct  {
     f32 a;
 } D;
 
-void func_00266E48(D *d, S *s, s32 i) {
+void thPolygon3DSetVertex(D *d, S *s, s32 i) {
 
     f32 alpha;
     d->pos.x = s->pos[i].x;

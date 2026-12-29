@@ -14,10 +14,10 @@ typedef struct {
 
 extern Place D_00240178;
 
-void func_001B9070(void);
+void MenuDrawHelpWindow(void);
 
-void func_001AD2E0(void) {
+void MenuTopDrawWindows(void) {
     Place place = D_00240178;
 
-    func_001B9070();
+    MenuDrawHelpWindow();
 }

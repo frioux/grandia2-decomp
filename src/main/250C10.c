@@ -1,9 +1,9 @@
 #include "common.h"
 
-extern void func_00258FD0(void);
+extern void njExitTexture(void);
 
-void func_00250C10(void) {
-    func_00258FD0();
+void exitAlert(void) {
+    njExitTexture();
 }
 
 void func_00250C18(void) {
@@ -22,18 +22,18 @@ typedef struct {
     void *list;
     Tex *tex;
 } Sprite;
-extern Tex D_002AF468[];
-extern u8 D_002AF460[];
-extern Sprite D_002B3608;
+extern Tex sysAlertSpriteAnims[];
+extern u8 sysAlertTexlist[];
+extern Sprite sysAlertSprite;
 extern void njDrawSprite2D(Sprite *, s32, s32, f32);
 
-void func_00250C20(s32 index) {
-    D_002B3608.x = 64.0f;
-    D_002B3608.y = 24.0f;
-    D_002B3608.sx = 1.0f;
-    D_002B3608.sy = 1.0f;
-    D_002B3608.list = D_002AF460;
-    D_002B3608.tex = &D_002AF468[index];
-    D_002B3608.flags = 0;
-    njDrawSprite2D(&D_002B3608, 0, 1, -1500.0f);
+void drawAlert(s32 index) {
+    sysAlertSprite.x = 64.0f;
+    sysAlertSprite.y = 24.0f;
+    sysAlertSprite.sx = 1.0f;
+    sysAlertSprite.sy = 1.0f;
+    sysAlertSprite.list = sysAlertTexlist;
+    sysAlertSprite.tex = &sysAlertSpriteAnims[index];
+    sysAlertSprite.flags = 0;
+    njDrawSprite2D(&sysAlertSprite, 0, 1, -1500.0f);
 }

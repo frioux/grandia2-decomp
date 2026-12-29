@@ -11,8 +11,8 @@ extern u8 D_00237050[];
 extern u8 D_00237098[];
 
 void ObjSetMotion(Model *model, s32 motion, f32 blend);
-void func_0019BB28(u8 *events, Model *model, s32 other, f32 frame);
-s32 func_00216D88(Model *model);
+void MotionPartEventsRun(u8 *events, Model *model, s32 other, f32 frame);
+s32 ChrMotIsEnd(Model *model);
 void func_00222518(f32 *a, f32 *b);
 
 void PartyPickMotionD(s32 step, Model *model, s32 other) {
@@ -38,8 +38,8 @@ void PartyPickMotionD(s32 step, Model *model, s32 other) {
         if (D_00237158 == 0) {
             ObjSetMotion(model, 2, 0.0f);
         }
-        func_0019BB28(D_00237050, model, other, model->frame);
-        if (!func_00216D88(model)) {
+        MotionPartEventsRun(D_00237050, model, other, model->frame);
+        if (!ChrMotIsEnd(model)) {
             D_00237158++;
             break;
         }
@@ -49,8 +49,8 @@ void PartyPickMotionD(s32 step, Model *model, s32 other) {
         if (D_00237158 == 0) {
             ObjSetMotion(model, 3, 0.0f);
         }
-        func_0019BB28(D_00237098, model, other, model->frame);
-        if (!func_00216D88(model)) {
+        MotionPartEventsRun(D_00237098, model, other, model->frame);
+        if (!ChrMotIsEnd(model)) {
             D_00237158++;
         } else {
             D_00237158 = 0;

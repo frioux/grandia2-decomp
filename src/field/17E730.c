@@ -60,7 +60,7 @@ extern DmaTimes D_0023A240;
 extern s32 DebugGetMode(void);
 
 /* prints the frame times in milliseconds, colored by how bad they are */
-void func_0017E898(void) {
+void DebugPerfPrint(void) {
     f32 frame;
     f32 cpu;
     f32 vu;
@@ -69,13 +69,13 @@ void func_0017E898(void) {
     s32 color;
     s32 x;
     s16 y;
-    frame = (((f32) func_0025F548(D_00239E90)) / 333.33f) + 4.0f;
-    cpu = ((f32) func_0025F548(D_00239E98)) / 333.33f;
-    vu = ((f32) func_0025F548(D_00239E94)) / 333.33f;
+    frame = (((f32) syTmrCountToMicro(D_00239E90)) / 333.33f) + 4.0f;
+    cpu = ((f32) syTmrCountToMicro(D_00239E98)) / 333.33f;
+    vu = ((f32) syTmrCountToMicro(D_00239E94)) / 333.33f;
     func_00259408(&D_0023A240);
-    gs = ((f32) func_0025F548(D_0023A240.unk38)) / 333.33f;
+    gs = ((f32) syTmrCountToMicro(D_0023A240.unk38)) / 333.33f;
     gs += ((f32)
-func_0025F548((&D_0023A240)->unk34)
+syTmrCountToMicro((&D_0023A240)->unk34)
 ) / 333.33f;
     if (DebugGetMode() == 1) {
         x = 0x1B;

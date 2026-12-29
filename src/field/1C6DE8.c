@@ -31,13 +31,13 @@ typedef struct  {
     s16 steps[0x1A];
 } Skill1C6DE8;
 extern s8 *D_0023A380;
-extern Purse1C6DE8 *D_0023A3A8;
+extern Purse1C6DE8 *gMenuPartyChanges;
 extern Skill1C6DE8 *D_0023A37C;
 extern s32 gMenuMemberCount;
 extern s32 gMenuMembers[];
-extern void func_001C7DE8(s32 who, Gain1C6DE8 *gain);
+extern void ItemEffectAddToMember(s32 who, Gain1C6DE8 *gain);
 
-void func_001C6DE8(Effect1C6DE8 *e, s32 who) {
+void ItemEffectApply(Effect1C6DE8 *e, s32 who) {
     Gain1C6DE8 gain;
     s8 *set;
     Skill1C6DE8 *list;
@@ -61,12 +61,12 @@ void func_001C6DE8(Effect1C6DE8 *e, s32 who) {
         if (e->kind == 0xF) {
         switch (e->sub) {
             case 0x3D:
-                D_0023A3A8->unk8 += e->power;
-                D_0023A3A8->flags |= 0x80;
+                gMenuPartyChanges->unk8 += e->power;
+                gMenuPartyChanges->flags |= 0x80;
                 break;
             case 0x3E:
-                D_0023A3A8->unkC += e->power;
-                D_0023A3A8->flags |= 0x80;
+                gMenuPartyChanges->unkC += e->power;
+                gMenuPartyChanges->flags |= 0x80;
                 break;
             case 0x3F:
                 gain.v[0] += e->power;
@@ -116,32 +116,32 @@ void func_001C6DE8(Effect1C6DE8 *e, s32 who) {
                 break;
             case 0x4A:
                 set += 0x90;
-                D_0023A3A8->unk8 = 0;
+                gMenuPartyChanges->unk8 = 0;
                 for (i = 0; i < 4; i++) {
                     Pair1C6DE8 *pair = &((Pair1C6DE8 *)set)[i];
 
                     list = D_0023A37C;
                     list += pair->who;
                     for (j = 0; j < pair->count; j++) {
-                        D_0023A3A8->unk8 += list->steps[j];
+                        gMenuPartyChanges->unk8 += list->steps[j];
                     }
                 }
-                D_0023A3A8->flags |= 0x80;
+                gMenuPartyChanges->flags |= 0x80;
                 break;
         }
     }
     switch (e->scope) {
         case 1:
-            func_001C7DE8(who, &gain);
+            ItemEffectAddToMember(who, &gain);
             if (who == 3) {
-            func_001C7DE8(6, &gain);
+            ItemEffectAddToMember(6, &gain);
         }
             break;
         case 3:
             for (i = 0; i < gMenuMemberCount; i++) {
-            func_001C7DE8(gMenuMembers[i], &gain);
+            ItemEffectAddToMember(gMenuMembers[i], &gain);
             if (gMenuMembers[i] == 3) {
-                func_001C7DE8(6, &gain);
+                ItemEffectAddToMember(6, &gain);
             }
         }
             break;

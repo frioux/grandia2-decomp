@@ -24,9 +24,9 @@ extern u16 gMsgState;
 extern s32 EvtScnrFlagGet(s32 flag);
 extern void func_001DAAB8(Obj1D4E18 *o, void *script);
 extern void ChrTenantAiUpdate(Obj1D4E18 *o, void *script);
-extern void func_001D4518(Obj1D4E18 *o);
+extern void ChrTenantMoveUpdate(Obj1D4E18 *o);
 
-void func_001D4E18(void) {
+void ChrTenantUpdate(void) {
     s32 i;
     if (!(D_0023980C & 2)) {
         return;
@@ -68,7 +68,7 @@ void func_001D4E18(void) {
             }
         }
         if (o->flags & 0x20) {
-            func_001D4518(o);
+            ChrTenantMoveUpdate(o);
         }
     }
 }

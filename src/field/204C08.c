@@ -23,10 +23,10 @@ typedef struct  {
     u8 pad50[0xC];
 } S204C30Slot;
 extern s32 D_00237298;
-extern S204C30Slot *D_002395B4;
-extern s32 D_002395C4;
+extern S204C30Slot *gMcWork;
+extern s32 gMcOperation;
 extern s32 D_0024738C;
-extern S204C30Info *func_00204360();
+extern S204C30Info *McGetWork();
 extern void EvtScnrFlagSet(s32, s32);
 extern void SaveFileName(u8, char *);
 
@@ -34,9 +34,9 @@ void McUpdate(s32 slot, s32 file) {
     char name[0x20];
     S204C30Info *info;
     D_0024738C++;
-    info = func_00204360(slot);
+    info = McGetWork(slot);
     EvtScnrFlagSet(0x8D0, 0);
-    switch (D_002395C4) {
+    switch (gMcOperation) {
         case 2:
             EvtScnrFlagSet(0x8D0, 1);
             break;
@@ -55,7 +55,7 @@ void McUpdate(s32 slot, s32 file) {
             EvtScnrFlagSet(0x8D0, 1);
             break;
     }
-    switch (D_002395C4) {
+    switch (gMcOperation) {
         case 2:
         case 3:
         case 4:
@@ -63,7 +63,7 @@ void McUpdate(s32 slot, s32 file) {
         case 7:
             *(*((volatile s32 **) 0x104010)) = 3;
             do {
-            if (func_002544E8(slot) == 0) {
+            if (mcStat(slot) == 0) {
                 if (info->unk4 == 0) {
                     *(*((s32 **) 0x104010)) = 2;
                 } else {
@@ -77,7 +77,7 @@ void McUpdate(s32 slot, s32 file) {
         case 1:
         case 6:
             if ((*(*((s32 **) 0x104010))) != 0) {
-            if ((D_002395B4[slot].unk4C != 1) || (D_002395B4[slot].unk2 != 1)) {
+            if ((gMcWork[slot].unk4C != 1) || (gMcWork[slot].unk2 != 1)) {
                 *(*((s32 **) 0x104010)) = 0;
             }
         }
@@ -92,11 +92,11 @@ void McUpdate(s32 slot, s32 file) {
             }
         }
     }
-    switch (D_002395C4) {
+    switch (gMcOperation) {
         case 0:
             do {
             if (info->unk4C != 0) {
-                D_002395C4 = 1;
+                gMcOperation = 1;
             }
         }
         while (0); /* matching quirk */
@@ -104,7 +104,7 @@ void McUpdate(s32 slot, s32 file) {
         case 1:
             SaveFileName(file, name);
             if (info->unk4C == 0) {
-            D_002395C4 = 0;
+            gMcOperation = 0;
         }
             break;
         case 2:
@@ -112,8 +112,8 @@ void McUpdate(s32 slot, s32 file) {
         case 4:
         case 5:
         case 7:
-            if (func_002544E8(slot) == 0) {
-            D_002395C4 = 6;
+            if (mcStat(slot) == 0) {
+            gMcOperation = 6;
         }
             break;
         case 6:

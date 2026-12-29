@@ -6,7 +6,7 @@ typedef struct  {
 } Save;
 extern s8 D_002396D8;
 extern s8 D_002396F1;
-extern s8 D_002397FD;
+extern s8 gDebugEnabled;
 extern s8 D_00239800;
 extern s8 D_00239808;
 extern Save *gSaveData;
@@ -31,14 +31,14 @@ void func_002068E8(void) {
         D_00239800 = 0;
         D_00239808 = 0;
         D_002396F1 = 1;
-        D_002397FD = 0;
+        gDebugEnabled = 0;
         func_0021A548(0);
     }
     if (D_0023A3A4 & 0x10) {
-        D_002397FD = 0;
+        gDebugEnabled = 0;
     }
     EvtSystemFlagSet(0x19, 6, D_002396D8);
-    EvtSystemFlagSet(0x19, 7, D_002397FD);
+    EvtSystemFlagSet(0x19, 7, gDebugEnabled);
     if (!(D_0023A3A4 & 1)) {
         if (D_0023A3A4 & 0x10) {
             gSaveData->members = 0;

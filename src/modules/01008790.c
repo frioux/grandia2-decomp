@@ -92,7 +92,7 @@ void func_01008790(s32 a0) {
         njControl3D(0x8920);
         njSetConstantAttr(0xffffffff, 0x800);
         njFogDisable();
-        func_0025CAE8(0x2100);
+        njSetCnkBlendMode(0x2100);
         v10 = -0.6f;
         v14 = v18 = v1C = 0.0f;
         njSetConstantMaterial(((u8 *)&v10));
@@ -124,13 +124,13 @@ void func_01008790(s32 a0) {
         njSetTexture(M(s32, v4, 0x30));
         v90 = M(f32, v20, 0x4);
         njCnkSetGaMultiAmbient(v90, v90, v90);
-        func_0025DD90(0);
-        func_0025DE00();
+        njCnkSetGaMultiLightNum(0);
+        njCnkSetGaMultiLightMatrices();
         njCnkGaMultiDrawObject(M(s32, v4, 0x34));
         v90 = (M(f32, v20, 0x8) * 0.5f);
         njCnkSetGaMultiAmbient(v90, v90, v90);
-        func_0025DD90(0);
-        func_0025DE00();
+        njCnkSetGaMultiLightNum(0);
+        njCnkSetGaMultiLightMatrices();
         njCnkGaMultiDrawObject(M(s32, v4, 0x3c));
         njColorBlendingMode(0, 8);
         njColorBlendingMode(1, 6);

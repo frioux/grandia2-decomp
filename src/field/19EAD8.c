@@ -14,10 +14,10 @@ void TextClear(void) {
 
 void TextUpload(s32 arg0) {
     (*(s32 (**)(s32 *))njSetTextureSlot)(&D_002397C8);
-    (*(s32 (**)(s32, s32, s32, s32))func_0025B510Slot)(arg0, gTextWork, 0x40000000, 0);
+    (*(s32 (**)(s32, s32, s32, s32))njReLoadTextureNumSlot)(arg0, gTextWork, 0x40000000, 0);
     if (EvtScnrFlagGet(0x8DF) != 0) {
-        func_0025B510(arg0 + 2, D_00236E7C, 0x40000000, 0);
+        njReLoadTextureNum(arg0 + 2, D_00236E7C, 0x40000000, 0);
         return;
     }
-    func_0025B510(arg0 + 6, D_00236E7C, 0x40000000, 0);
+    njReLoadTextureNum(arg0 + 6, D_00236E7C, 0x40000000, 0);
 }

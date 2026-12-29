@@ -1,6 +1,6 @@
 #include "fs.h"
 
-void func_00255088(void) {
+void gdFsGetSysHn(void) {
 }
 
 void func_00255090(void) {
@@ -24,7 +24,7 @@ struct W {
     u8 pad4[0xC];
     void *unk10;
     u8 pad14[0x8];
-    volatile s32 unk1C; /* read by func_002550A0 */
+    volatile s32 unk1C; /* read by gdFsGetReadingFile */
     u8 pad20[0x18];
     s16 unk38;
     u8 pad3A[0x1080 - 0x3A];
@@ -39,25 +39,25 @@ typedef struct {
     s32 pad[2];
     X x[1];
 } H;
-extern W *D_002E6AE0;
-extern s32 D_0040A6CC;
+extern W *gdFsWork;
+extern s32 gdFsReading;
 extern char D_003FAD08[];
 extern char D_003FAD10[];
 extern s32 fsInit();
 extern void *memset(void *, s32, u32);
-extern s32 func_00254CD0(char *);
+extern s32 gdFsChangeDir(char *);
 extern s32 fsDiscStatus(u8 *);
-extern void func_00279E00(void);
+extern void iopBusyWait(void);
 extern void iopUpdate(void);
 
-s32 func_002550A0(void) {
-    if (D_0040A6CC != 0) {
-        return D_002E6AE0->unk1C;
+s32 gdFsGetReadingFile(void) {
+    if (gdFsReading != 0) {
+        return gdFsWork->unk1C;
     }
     return 0;
 }
 
-s32 func_002550C8(s32 count, W *w, s32 entries, H *h) {
+s32 gdFsInit(s32 count, W *w, s32 entries, H *h) {
     u8 status[0x20];
     u8 scratch[0xC000];
     s32 i;
@@ -72,14 +72,14 @@ s32 func_002550C8(s32 count, W *w, s32 entries, H *h) {
     w->unk38 = 1;
     h->count = entries;
     w->unk10 = h;
-    D_002E6AE0 = w;
+    gdFsWork = w;
     for (i = 0; i < count; i++) {
-        D_002E6AE0->file[i].owner = D_002E6AE0;
+        gdFsWork->file[i].owner = gdFsWork;
     }
-    D_0040A6CC = 0;
-    func_00254CD0(D_003FAD10);
+    gdFsReading = 0;
+    gdFsChangeDir(D_003FAD10);
     while ((state = fsDiscStatus(status)) == 1) {
-        func_00279E00();
+        iopBusyWait();
         iopUpdate();
     }
     switch (state) {

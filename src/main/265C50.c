@@ -1,6 +1,6 @@
 #include "common.h"
 
-u16 func_00265C50(f32 x) {
+u16 thFloatToFixed4(f32 x) {
     u16 i = (s32)x;
 
     u16 high = i << 4;
@@ -18,12 +18,12 @@ typedef struct {
     u32 color;
     Vec pos;
 } L;
-extern s32 D_00845C78;
-extern L D_00845C80[];
-extern f32 D_002E7538[], D_002E7548[], D_002E7568[];
-extern s32 D_002E7558[];
-extern f32 D_002E75C0[], D_002E75D0[], D_002E75E0[];
-extern Vec D_002E7620[];
+extern s32 thLightPacketCount;
+extern L thLightPackets[];
+extern f32 njCnkGaMultiLightRangeNear[], njCnkGaMultiLightRangeFar[], njCnkGaMultiLightSpecularIntensity[];
+extern s32 njCnkGaMultiLightSpecular[];
+extern f32 njCnkGaMultiLightColorR[], njCnkGaMultiLightColorG[], njCnkGaMultiLightColorB[];
+extern Vec thGaLightPos[];
 extern char D_003FD910[];
 extern void scePrintf(const char *, s32);
 extern u32 __th_get_pkt_rgb_pt(f32, f32, f32);
@@ -31,21 +31,21 @@ extern u32 __th_get_pkt_rgb_pt(f32, f32, f32);
 L *__th_get_gamultilight_pt(s32 n) {
     L *l;
 
-    if (D_00845C78 >= 0x4B0) {
+    if (thLightPacketCount >= 0x4B0) {
         scePrintf(D_003FD910, 0x4B0);
-        return D_00845C80;
+        return thLightPackets;
     }
-    l = &D_00845C80[D_00845C78++];
-    l->unk0 = D_002E7538[n];
-    l->unk4 = D_002E7548[n];
-    if (D_002E7558[n + 1] != 0) {
-        l->unk8 = D_002E7568[n + 1];
+    l = &thLightPackets[thLightPacketCount++];
+    l->unk0 = njCnkGaMultiLightRangeNear[n];
+    l->unk4 = njCnkGaMultiLightRangeFar[n];
+    if (njCnkGaMultiLightSpecular[n + 1] != 0) {
+        l->unk8 = njCnkGaMultiLightSpecularIntensity[n + 1];
     } else {
         l->unk8 = 0;
     }
-    l->color = __th_get_pkt_rgb_pt(D_002E75C0[n + 1], D_002E75D0[n + 1], D_002E75E0[n + 1]);
-    l->pos.x = D_002E7620[n].x;
-    l->pos.y = D_002E7620[n].y;
-    l->pos.z = D_002E7620[n].z;
+    l->color = __th_get_pkt_rgb_pt(njCnkGaMultiLightColorR[n + 1], njCnkGaMultiLightColorG[n + 1], njCnkGaMultiLightColorB[n + 1]);
+    l->pos.x = thGaLightPos[n].x;
+    l->pos.y = thGaLightPos[n].y;
+    l->pos.z = thGaLightPos[n].z;
     return l;
 }

@@ -19,13 +19,13 @@ extern s32 D_00237944;
 extern s8 D_002425C8[];
 extern Cursor D_00237A88;
 
-s32 func_001C0A18(void);
-s32 func_001BBC70(Cursor *cursor, s32 arg, f32 x, f32 y);
+s32 MenuTutorialDraw(void);
+s32 MenuDrawTextCell(Cursor *cursor, s32 arg, f32 x, f32 y);
 
-void func_001AD340(void) {
+void MenuTopDrawPage(void) {
     Place place = D_00240178;
     s32 index = D_002425C8[D_00237944];
-    func_001C0A18();
+    MenuTutorialDraw();
     if (index < 0) {
         index = 0;
     }
@@ -33,5 +33,5 @@ void func_001AD340(void) {
         index = 0;
     }
     D_00237A88.unk10 = index;
-    func_001BBC70(&D_00237A88, 0, place.x, place.y);
+    MenuDrawTextCell(&D_00237A88, 0, place.x, place.y);
 }

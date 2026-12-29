@@ -23,13 +23,13 @@ typedef struct {
     s32 angle[3];
 } Turned;
 
-void func_001F4948(Turned *object, f32 *degrees) {
+void ObjSetRotationVecMoveCmd(Turned *object, f32 *degrees) {
     object->angle[0] = degrees[0] * 65536.0 / 360.0;
     object->angle[1] = degrees[1] * 65536.0 / 360.0;
     object->angle[2] = degrees[2] * 65536.0 / 360.0;
 }
 
-void func_001F4A18(Turned *object, f32 x, f32 y, f32 z) {
+void ObjSetRotationXYZVecMoveCmd(Turned *object, f32 x, f32 y, f32 z) {
     object->angle[0] = x * 65536.0 / 360.0;
     object->angle[1] = y * 65536.0 / 360.0;
     object->angle[2] = z * 65536.0 / 360.0;

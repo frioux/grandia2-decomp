@@ -12,14 +12,14 @@ typedef struct {
     u8 pad5;
 } MotionEvent;
 
-void func_0019AFC8(s32 target, u8 sound, s32 on);
+void ChrModelSetPartVisible(s32 target, u8 sound, s32 on);
 
-void func_0019BB28(MotionEvent *event, s32 left, s32 right, f32 frame) {
+void MotionPartEventsRun(MotionEvent *event, s32 left, s32 right, f32 frame) {
     for (; event->frame != 0xFFFF; event++) {
         u8 side = event->side;
 
         if ((fabsf(((s16) event->frame) - frame) < 0.01f) && (!(event->flags & 0xFE))) {
-            func_0019AFC8((side == 0) ? (left) : (right), event->sound, (~event->flags) & 1);
+            ChrModelSetPartVisible((side == 0) ? (left) : (right), event->sound, (~event->flags) & 1);
         }
         if ((frame + 1.0f) < ((s16) event->frame)) {
             break;

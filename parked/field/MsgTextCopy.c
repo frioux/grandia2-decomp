@@ -3,8 +3,8 @@
 #include "field_msg.h"
 #include "slots.h"
 
-u8 *MsgFind(u16 id);
-u8 *MsgSkipPrelude(u8 *script);
+u8 *EvtScnrFind(u16 id);
+u8 *MsgSkipLeadOps(u8 *script);
 
 s32 MsgTextCopy(u16 id, char *out, s32 boxed)
 {
@@ -14,12 +14,12 @@ s32 MsgTextCopy(u16 id, char *out, s32 boxed)
   u8 *script;
   u8 *start;
   u8 code;
-  message = MsgFind(id);
+  message = EvtScnrFind(id);
   start = (u8 *) (-1);
   if (message != start)
   {
     gMsgWindow.flags &= ~0x0008;
-    script = MsgSkipPrelude(message);
+    script = MsgSkipLeadOps(message);
     if ((*script) < 3)
     {
       out[0] = 0;

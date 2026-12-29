@@ -1,10 +1,10 @@
 #include "common.h"
 #include "slots.h"
 
-extern s32 D_002395C4;
+extern s32 gMcOperation;
 
-s32 func_00206708(void) {
-    return D_002395C4;
+s32 McGetOperation(void) {
+    return gMcOperation;
 }
 
 typedef struct  {
@@ -19,7 +19,7 @@ S247390 *FieldPadRead(void) {
     s32 now;
     s32 i;
     s32 held;
-    S247390 *src = (*((S247390 *(**)(void)) func_0025EAD0Slot))();
+    S247390 *src = (*((S247390 *(**)(void)) pdGetPeripheralSlot))();
     D_247390 = *src;
     now = D_002395C8;
     for (i = 0; i < 32; i++) {

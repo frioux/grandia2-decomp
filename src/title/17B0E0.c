@@ -18,7 +18,7 @@ s32 CardFormat(s32 arg0, s32 x, s32 y) {
     Color to;
     Color from;
 
-    func_0025F480(&from);
+    syRtcGetDate(&from);
     to.w = from.w;
     to.b2 = from.b2;
     to.b3 = from.b3;

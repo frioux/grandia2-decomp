@@ -42,7 +42,7 @@ extern s32 gMenuState[];
 extern s32 D_00237298;
 extern u8 D_002373E0;
 extern NJS_TEXANIM D_00237EA8[];
-extern NJS_TEXANIM D_002410E0[];
+extern NJS_TEXANIM gMenuDigitAnim[];
 extern NJS_TEXLIST gMenuTexList;
 extern u16 gMenuPage;
 extern s32 *D_0023A390;
@@ -51,20 +51,20 @@ extern s32 D_00246820;
 extern s32 D_00246824;
 extern void MsgPlaySound(s32 sound);
 extern void func_001B51A8(s32 lit);
-extern void func_001BBC70(NJS_TEXANIM *tanim, s32 n, f32 x, f32 y);
-extern void func_001BBCC8(NJS_TEXANIM *tanim, s32 n, f32 x, f32 y);
-extern void func_001BBD20(s32 n, f32 x, f32 y);
+extern void MenuDrawTextCell(NJS_TEXANIM *tanim, s32 n, f32 x, f32 y);
+extern void MenuDrawCell(NJS_TEXANIM *tanim, s32 n, f32 x, f32 y);
+extern void MenuDrawScreenIcon(s32 n, f32 x, f32 y);
 extern void func_001BBDF8(s32 n, f32 x, f32 y);
-extern void func_001BBEA8(s32 width, s32 height, f32 x, f32 y);
+extern void MenuDrawHighlightBar(s32 width, s32 height, f32 x, f32 y);
 extern void func_001BC248(Gradient *gradient);
-extern void func_001BE0B8(NJS_POINT2COL *poly, s32 n, f32 pri, u32 attr);
-extern void func_001BE7E0(s32 value, NJS_SPRITE *sprite, f32 pri, s32 arg2, u8 digits);
-extern void func_001BF0A0(MenuWindow *window, s32 style);
-extern void func_001BF8F8(MenuWindow *window, s32 style);
-extern Info *func_00204360(s32 member);
+extern void DrawTriangle2DScaled(NJS_POINT2COL *poly, s32 n, f32 pri, u32 attr);
+extern void MenuDrawNumber(s32 value, NJS_SPRITE *sprite, f32 pri, s32 arg2, u8 digits);
+extern void MenuDrawWindow(MenuWindow *window, s32 style);
+extern void MenuDrawWindowDivider(MenuWindow *window, s32 style);
+extern Info *McGetWork(s32 member);
 extern Record *func_002066E8(s32 member);
 
-void func_001B52A0(void) {
+void MenuCardDrawWindows(void) {
     NJS_SPRITE sprite;
     Windows windows = D_00240B50;
     NJS_POINT2COL poly;
@@ -88,15 +88,15 @@ void func_001B52A0(void) {
         func_001B51A8(0);
         D_00246824 = 0;
     }
-    info = func_00204360(member);
+    info = McGetWork(member);
     sprite.tlist = &gMenuTexList;
     sprite.tanim = D_00237EA8;
     sprite.ang = 0;
     sprite.sx = 1.0f;
     sprite.sy = 1.0f;
     sprite.p.z = 0.0f;
-    func_001BBD20(8, 32.0f, 40.0f);
-    func_001BBC70(D_00237EA8, 1, 70.0f, 44.0f);
+    MenuDrawScreenIcon(8, 32.0f, 40.0f);
+    MenuDrawTextCell(D_00237EA8, 1, 70.0f, 44.0f);
     poly.p = points;
     poly.col = colors;
     poly.tex = uv;
@@ -115,47 +115,47 @@ void func_001B52A0(void) {
             poly.p[0].y = poly.p[1].y = 42.0f;
             poly.p[1].x = poly.p[3].x = poly.p[0].x + 21.0f;
             poly.p[2].y = poly.p[3].y = 66.0f;
-            func_001BE0B8(&poly, 2, -15.9f, 0x62);
+            DrawTriangle2DScaled(&poly, 2, -15.9f, 0x62);
         }
     }
     for (i = 0; i < 2; i++) {
         x = (i >> 1) * 96 + 228;
         func_001BBDF8(i == 0 ? 7 : 1, (i & 1) * 32 + x - 64, 42.0f);
     }
-    func_001BBC70(D_00237EA8, 3, windows.window[0].x + 24.0f, windows.window[0].y + 4.0f);
-    func_001BBC70(D_00237EA8, 10, windows.window[0].x + 154.0f + 24.0f, windows.window[0].y + 4.0f);
-    func_001BBC70(D_00237EA8, 4, windows.window[0].x + 336.0f, windows.window[0].y + 4.0f);
-    func_001BBC70(D_00237EA8, 13, windows.window[0].x + 336.0f + 70.0f + 48.0f - 8.0f, windows.window[0].y + 6.0f);
-    func_001BBC70(D_00237EA8, 13, windows.window[0].x + 336.0f + 98.0f + 108.0f - 8.0f, windows.window[0].y + 6.0f);
+    MenuDrawTextCell(D_00237EA8, 3, windows.window[0].x + 24.0f, windows.window[0].y + 4.0f);
+    MenuDrawTextCell(D_00237EA8, 10, windows.window[0].x + 154.0f + 24.0f, windows.window[0].y + 4.0f);
+    MenuDrawTextCell(D_00237EA8, 4, windows.window[0].x + 336.0f, windows.window[0].y + 4.0f);
+    MenuDrawTextCell(D_00237EA8, 13, windows.window[0].x + 336.0f + 70.0f + 48.0f - 8.0f, windows.window[0].y + 6.0f);
+    MenuDrawTextCell(D_00237EA8, 13, windows.window[0].x + 336.0f + 98.0f + 108.0f - 8.0f, windows.window[0].y + 6.0f);
     sprite.p.x = windows.window[0].x + 336.0f + 132.0f - 72.0f;
     sprite.p.y = windows.window[0].y + 4.0f;
     record = func_002066E8(member);
     sprite.tlist = &gMenuTexList;
-    sprite.tanim = D_002410E0;
-    func_001BE7E0(record->unk26 >> 1, &sprite, -16.0f, 2, 4);
+    sprite.tanim = gMenuDigitAnim;
+    MenuDrawNumber(record->unk26 >> 1, &sprite, -16.0f, 2, 4);
     sprite.p.x += 28.0f;
     DrawSprite2D(&sprite, 12, -16.0f, 0x22);
     sprite.p.x += 12.0f;
-    func_001BE7E0(record->unk22 >> 1, &sprite, -16.0f, 2, 4);
+    MenuDrawNumber(record->unk22 >> 1, &sprite, -16.0f, 2, 4);
     if ((gMenuPage & 0xF0) == 0x10 || (gMenuPage & 0xF0) == 0x20) {
-        func_001BBC70(D_00237EA8, 9, windows.window[0].x, windows.window[0].y + 312.0f - 4.0f);
+        MenuDrawTextCell(D_00237EA8, 9, windows.window[0].x, windows.window[0].y + 312.0f - 4.0f);
         if (gMenuPage == 0xE810) {
             offset = 432.0f;
         } else {
             offset = 384.0f;
         }
-        func_001BBC70(D_00237EA8, 6, windows.window[0].x + offset, windows.window[0].y + 312.0f - 4.0f);
-        func_001BBEA8(choice ? 0x18 : 0x24, 0x18, windows.window[0].x + offset + choice * 48,
+        MenuDrawTextCell(D_00237EA8, 6, windows.window[0].x + offset, windows.window[0].y + 312.0f - 4.0f);
+        MenuDrawHighlightBar(choice ? 0x18 : 0x24, 0x18, windows.window[0].x + offset + choice * 48,
                       windows.window[0].y + 312.0f - 4.0f);
     } else if (D_00237298 == 0) {
         if (*D_0023A390 != 1 && *D_0023A390 != 2 && *D_0023A390 != 4 && *D_0023A390 != 3) {
-            func_001BBC70(D_00237EA8, 9, windows.window[0].x, windows.window[0].y + 312.0f - 4.0f);
+            MenuDrawTextCell(D_00237EA8, 9, windows.window[0].x, windows.window[0].y + 312.0f - 4.0f);
             if (!(gMenuPage & 2)) {
-                func_001BBCC8(D_002410E0, 30, windows.window[0].x + 480.0f, windows.window[0].y + 312.0f - 4.0f);
-                func_001BBC70(D_00237EA8, 12, windows.window[0].x + 432.0f, windows.window[0].y + 312.0f - 4.0f);
+                MenuDrawCell(gMenuDigitAnim, 30, windows.window[0].x + 480.0f, windows.window[0].y + 312.0f - 4.0f);
+                MenuDrawTextCell(D_00237EA8, 12, windows.window[0].x + 432.0f, windows.window[0].y + 312.0f - 4.0f);
             }
         } else if (*D_0023A390 == 3) {
-            func_001BBC70(D_00237EA8, 9, windows.window[0].x, windows.window[0].y + 312.0f - 4.0f);
+            MenuDrawTextCell(D_00237EA8, 9, windows.window[0].x, windows.window[0].y + 312.0f - 4.0f);
         }
     } else if (D_002373E0 != 0 && D_00237298 != 6 && D_00237298 != 7 && *D_0023A390 != 4 && *D_0023A390 != 1) {
         info->exp = info->next < info->exp ? info->next : info->exp;
@@ -180,11 +180,11 @@ void func_001B52A0(void) {
             sprite.p.x = windows.window[0].x + 336.0f + 144.0f;
             sprite.p.y = windows.window[0].y + 312.0f - 4.0f;
             sprite.tlist = &gMenuTexList;
-            sprite.tanim = D_002410E0;
-            func_001BE7E0(ratio * 100.0f, &sprite, -16.0f, 1, 3);
+            sprite.tanim = gMenuDigitAnim;
+            MenuDrawNumber(ratio * 100.0f, &sprite, -16.0f, 1, 3);
             DrawSprite2D(&sprite, 12, -16.0f, 0x22);
             sprite.p.x += 12.0f;
-            func_001BE7E0(100, &sprite, -16.0f, 1, 3);
+            MenuDrawNumber(100, &sprite, -16.0f, 1, 3);
             if (ratio == 1.0) {
                 D_0024681C++;
             }
@@ -197,8 +197,8 @@ void func_001B52A0(void) {
             }
         }
     }
-    func_001BF0A0(&windows.window[0], 0);
-    func_001BF8F8(&windows.window[1], 0);
-    func_001BF8F8(&windows.window[2], 0);
-    func_001BF8F8(&windows.window[3], 0);
+    MenuDrawWindow(&windows.window[0], 0);
+    MenuDrawWindowDivider(&windows.window[1], 0);
+    MenuDrawWindowDivider(&windows.window[2], 0);
+    MenuDrawWindowDivider(&windows.window[3], 0);
 }

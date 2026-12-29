@@ -43,10 +43,10 @@ extern s32 D_002471AC;
 extern Item *D_002471B0;
 
 s32 func_001F4120(Item *, s32);
-s32 func_002074E8(void);
-Chr *func_001CEE38(s32);
+s32 MsgBlocksPlay(void);
+Chr *PartyMemberGet(s32);
 Item *func_001F3BD0(s16);
-void func_001F4318(Vec4 *, f32 *, u8 *);
+void VecSubDirMoveCmd(Vec4 *, f32 *, u8 *);
 f32 VuVecDot(Vec4 *, Vec4 *);
 void SaveCountAdd(s32);
 void MsgItemChoice(s16, s16, s16);
@@ -88,11 +88,11 @@ void func_001F6620(void) {
     if (!(gFieldPad->pressed & 4)) {
         return;
     }
-    if (func_002074E8() == 1) {
+    if (MsgBlocksPlay() == 1) {
         return;
     }
     best = -1.0f;
-    leader = func_001CEE38(0);
+    leader = PartyMemberGet(0);
     found = 0;
     for (i = 0; (item = func_001F3BD0(i)) != 0; i++) {
         Vec4 d;
@@ -107,7 +107,7 @@ void func_001F6620(void) {
         radius = item->radius;
         reach = 40.0f;
         reach = 40.0f;
-        func_001F4318(&d, leader->model->pos, item->model + 8);
+        VecSubDirMoveCmd(&d, leader->model->pos, item->model + 8);
         d.w = 0.0f;
         if (90.0f < __builtin_fabsf(d.y + 60.0f)) {
             continue;

@@ -57,9 +57,9 @@ extern void MtxLoad();
 extern void MtxTranslateVec();
 extern void MtxRotateVec();
 extern void MtxScaleV();
-extern S216FB0 *func_00217028(S217190 *, s32);
+extern S216FB0 *ChrModelFindMotion(S217190 *, s32);
 extern void FieldNodeDraw(void *);
-extern void func_002178F0();
+extern void ModelDrawNode();
 extern u8 func_00219428(f32 *, f32);
 extern void func_00219698(void);
 
@@ -105,7 +105,7 @@ void func_00217190(S217190 *obj) {
         }
         found = 0;
         if (flags & 0x400) {
-            motion = func_00217028(obj, obj->motion);
+            motion = ChrModelFindMotion(obj, obj->motion);
             if (motion != 0) {
                 frames = (s32 *) motion->unk4;
                 found = 1;
@@ -139,16 +139,16 @@ void func_00217190(S217190 *obj) {
                         D_0023AF58 = ((S216FB0 *) frames)->unk8;
                         D_0023AF4C = ((S216FB0 *) frames)->unkA.byte & 0xF;
                         D_0023AF1A = (((S216FB0 *) frames)->unkA.half >> 6) & 3;
-                        (*((void (**)(void *, f32)) func_0025CB18Slot))(frames, obj->frame);
+                        (*((void (**)(void *, f32)) njSetCnkMotionSlot))(frames, obj->frame);
                         D_0023AFE0 = 0;
                         if (table != 0) {
                             D_0023AFE0 = 1;
-                            (*((void (**)(s32, f32, s32)) func_002574E8Slot))(table, obj->frame, 0x29);
+                            (*((void (**)(s32, f32, s32)) njCnkSetShapeMotionSlot))(table, obj->frame, 0x29);
                         }
                         do {
                         }
                         while (0);
-                        func_002178F0(obj->matrix);
+                        ModelDrawNode(obj->matrix);
                     }
                 }
             }

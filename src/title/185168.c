@@ -17,7 +17,7 @@ s32 func_00185190(char *name) {
         if (func_00179BA8() == 1) {
             func_00178E28();
         }
-        result = func_00254CD0(name);
+        result = gdFsChangeDir(name);
         switch (result) {
         case 0:
             return 0;

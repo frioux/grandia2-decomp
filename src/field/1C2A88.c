@@ -21,7 +21,7 @@ extern Item *mapModelTable;
 extern s32 (*gMenuItemLists)[0x100];
 
 /* sorts the items held into the five lists of the screen */
-void func_001C2A88(void) {
+void ShopBuildSellLists(void) {
     SaveItems *save;
     Item *item;
     s8 *count;

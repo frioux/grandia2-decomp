@@ -16,7 +16,7 @@ extern s32 D_0023A348;
 extern s32 D_002471DC;
 extern s32 D_002471E0;
 extern s32 D_002471E4;
-extern s32 func_00207D00(char *, s32);
+extern s32 FieldGdFsOpen(char *, s32);
 
 static inline void ClearTo(s32 *word, s32 *end) {
     while (word < end) {
@@ -25,16 +25,16 @@ static inline void ClearTo(s32 *word, s32 *end) {
 }
 
 /* reads a whole file to 0x108000 and clears the rest of the area */
-void func_001FB120(void) {
-    s32 file = func_00207D00(D_00244630, D_0023A348);
+void FieldBattleProgramLoad(void) {
+    s32 file = FieldGdFsOpen(D_00244630, D_0023A348);
 
     D_002471DC = file;
     if (file != 0) {
         s32 *word;
 
-        func_00254F70(file, &D_002471E0);
-        (*(void (**)(s32, s32 *)) func_00254F60Slot)(D_002471DC, &D_002471E4);
-        func_002556F0(D_002471DC, D_002471E4, 0x108000);
+        gdFsGetFileSize(file, &D_002471E0);
+        (*(void (**)(s32, s32 *)) gdFsGetFileSctSizeSlot)(D_002471DC, &D_002471E4);
+        gdFsReqRd32(D_002471DC, D_002471E4, 0x108000);
         ClearTo((s32 *) ((D_002471E4 << 11) + 0x108000), (s32 *) 0x178000);
     }
 }

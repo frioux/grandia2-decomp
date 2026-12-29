@@ -53,7 +53,7 @@ extern DebugView D_00239E28;
 DebugCamera *CamGet(void);
 void CamLockSet(s32 a, s32 b);
 void CamRoomInit(void);
-void func_001FCDF8(s32 index);
+void FieldCamSetZoomMode(s32 index);
 f32 fabsf(f32 x);
 
 void DebugCameraPage(void) {
@@ -323,7 +323,7 @@ void DebugCameraPage(void) {
                 D_002364A8 = 4;
             }
                 if (gFieldPad->held & 2) {
-                func_001FCDF8(D_002364A8);
+                FieldCamSetZoomMode(D_002364A8);
                 CamRoomInit();
             }
                 break;

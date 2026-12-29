@@ -61,8 +61,8 @@ void DebugFileModePage(void) {
     s32 count;
     if (D_00236B20 != 1) {
         D_00245A30 = (*((void *(**)(void *, s32)) func_00254E40Slot))(D_245A40, 0x40);
-        func_00255240(STR_0023DAC0, D_00245A30);
-        (*((s32 (**)(void *)) func_00255838Slot))(D_00245A30);
+        gdFsLoadDir(STR_0023DAC0, D_00245A30);
+        (*((s32 (**)(void *)) gdFsSetDirSlot))(D_00245A30);
         UseListing();
         D_00236B20 = 1;
         D_00236B1C = 1;
@@ -84,14 +84,14 @@ void DebugFileModePage(void) {
         if (gFieldPad->pressed & 0x80) {
             D_00245A3C = D_00236B18;
             if ((count >= D_00236B18) && (D_00245A38[D_00236B18].kind != 0)) {
-                func_00255240(D_00245A38[D_00236B18].name, D_00245A30);
-                (*((s32 (**)(void *)) func_00255838Slot))(D_00245A30);
+                gdFsLoadDir(D_00245A38[D_00236B18].name, D_00245A30);
+                (*((s32 (**)(void *)) gdFsSetDirSlot))(D_00245A30);
                 UseListing();
             }
         }
         if ((gFieldPad->held & 0x200) && (gFieldPad->pressed & 0x40)) {
-            func_00255240(STR_0023DAC8, D_00245A30);
-            (*((s32 (**)(void *)) func_00255838Slot))(D_00245A30);
+            gdFsLoadDir(STR_0023DAC8, D_00245A30);
+            (*((s32 (**)(void *)) gdFsSetDirSlot))(D_00245A30);
             UseListing();
         }
     }

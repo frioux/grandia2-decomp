@@ -8,18 +8,18 @@ typedef struct {
 } Pad;
 
 extern Pad *gFieldPad;
-extern void func_001F8288(void);
+extern void FieldSoftReset(void);
 extern s32 ScriptFlagTestBit(s32, s32, s32);
 
 /* the hang screen: prints where the program stopped, forever */
-void func_001F8380(s32 code) {
+void FieldFatalError(s32 code) {
     for (;;) {
         s32 first;
         s32 second;
-        Pad *pad = gFieldPad = (*(Pad * (**)(s32)) func_0025EAD0Slot)(0);
+        Pad *pad = gFieldPad = (*(Pad * (**)(s32)) pdGetPeripheralSlot)(0);
 
         if (!(pad->held & 0x606) && (pad->pressed & 8)) {
-            func_001F8288();
+            FieldSoftReset();
         }
         func_0025F2C8(&first, &second);
         if (ScriptFlagTestBit(0x19, 6, 1) != 0) {

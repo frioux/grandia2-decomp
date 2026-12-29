@@ -1,7 +1,7 @@
 #include "common.h"
 #include "slots.h"
 
-extern s8 D_002397FD;
+extern s8 gDebugEnabled;
 extern s32 D_0023A390;
 
 void SaveSlotsClear(void) {
@@ -11,7 +11,7 @@ void SaveSlotsClear(void) {
     s32 new_var4; /* matching quirk */
     new_var = &(*((s32 (**)(s32, s32, s32)) memsetSlot));
     new_var4 = D_0023A390;
-    if (D_002397FD != 0) {
+    if (gDebugEnabled != 0) {
         (*new_var)(new_var4, 0, 0x564);
         return;
     }

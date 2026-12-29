@@ -28,12 +28,12 @@ typedef struct  {
     u8 pad58[0x1C];
 } S2189B8Setting;
 extern u8 *D_00236E44;
-extern u8 *func_001FCDD8(void);
+extern u8 *FldCamConfigGet(void);
 extern S2189B8Light *FldPointLightGet(s32);
 extern void func_00218330(f32, f32, f32);
 extern void func_00218380(f32, f32, f32);
 
-void func_002189B8(void) {
+void FldPointLightApplyTime(void) {
     S2189B8Setting *setting;
     S2189B8Setting *base;
     S2189B8Light *light;
@@ -45,7 +45,7 @@ void func_002189B8(void) {
     f32 z;
     short new_var; /* matching quirk */
     index = *D_00236E44;
-    base = *((S2189B8Setting **) (func_001FCDD8() + 0x4C));
+    base = *((S2189B8Setting **) (FldCamConfigGet() + 0x4C));
     if (base == 0) {
         return;
     }

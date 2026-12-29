@@ -28,16 +28,16 @@ void func_0193BC38(s32 a0) {
         njSetTexture(M(s32, v4, 0x8));
         v8 = (M(f32, v4, 0x78) * 0.5f);
         njCnkSetGaMultiAmbient(v8, v8, v8);
-        func_0025DD90(0);
-        func_0025DE00();
+        njCnkSetGaMultiLightNum(0);
+        njCnkSetGaMultiLightMatrices();
         njCnkGaMultiDrawObject(M(s32, v4, 0xc));
     }
     if (0.0f < M(f32, v4, 0xec)) {
         njSetTexture(M(s32, v4, 0x3c));
         v8 = M(f32, v4, 0xec);
         njCnkSetGaMultiAmbient(v8, v8, v8);
-        func_0025DD90(0);
-        func_0025DE00();
+        njCnkSetGaMultiLightNum(0);
+        njCnkSetGaMultiLightMatrices();
         M(f32, M(s32, v4, 0x40), 0x20) = M(f32, M(s32, v4, 0x40), 0x24) = M(f32, M(s32, v4, 0x40), 0x28) = M(f32, v4, 0xf0);
         njCnkGaMultiDrawObject(M(s32, v4, 0x40));
     }
@@ -92,8 +92,8 @@ void func_0193BC38(s32 a0) {
         v60[1] = v60[2] = v60[3] = 0.0f;
         njSetConstantMaterial(((u8 *)v60));
         njCnkSetGaMultiAmbient(0.5f, 0.5f, 0.5f);
-        func_0025DD90(0);
-        func_0025DE00();
+        njCnkSetGaMultiLightNum(0);
+        njCnkSetGaMultiLightMatrices();
         njCnkGaMultiDrawObject(((struct { u8 pad[20]; struct { s32 a; } e[1]; } *)v4)->e[vC].a);
     }
     v70[0] = v70[1] = v70[2] = v70[3] = 1.0f;

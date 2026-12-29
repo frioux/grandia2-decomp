@@ -1,7 +1,7 @@
 #include "common.h"
 
-extern void func_002287A0(s32);
-extern void *func_00228828(s32);
+extern void ParticleSetCount(s32);
+extern void *ParticleGet(s32);
 
 void func_00203E88(void *arg0, s32 arg1) {
     f32 temp_f0;
@@ -9,11 +9,11 @@ void func_00203E88(void *arg0, s32 arg1) {
     void *temp_v0;
     void *var_s0;
     var_s0 = arg0;
-    func_002287A0(arg1);
+    ParticleSetCount(arg1);
     var_s1 = 0;
     if (arg1 > 0) {
         do {
-            temp_v0 = func_00228828(var_s1);
+            temp_v0 = ParticleGet(var_s1);
             var_s1 += 1;
             *((f32 *) (((u8 *) temp_v0) + 0xC)) = (f32) (*((f32 *) (((u8 *) var_s0) + 8)));
             *((u16 *) (((u8 *) temp_v0) + 2)) = (u16) (*((u16 *) (((u8 *) var_s0) + 0)));

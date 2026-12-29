@@ -31,20 +31,20 @@ typedef struct S {
     s32 unk34;
     u16 id;
 } S;
-extern void func_00293EB8();
-extern s32 func_00290550(s32, s32, s32, s32, s32, s32);
+extern void dbgMenuMeasure();
+extern s32 dbgWindowOpen(s32, s32, s32, s32, s32, s32);
 
-void func_00294100(s32 window, s32 x, s32 y, s32 w, s32 z, S *m, s32 mode) {
+void dbgMenuAttach(s32 window, s32 x, s32 y, s32 w, s32 z, S *m, s32 mode) {
     s32 size[3];
     s32 i;
     size[0] = w;
     size[1] = z;
     size[2] = z;
     m->mode = mode;
-    func_00293EB8(&size[0], &size[1], &size[2], m, z);
+    dbgMenuMeasure(&size[0], &size[1], &size[2], m, z);
     {
         s32 a = size[1];
-        m->box = func_00290550(x, y, size[0], a, 4, 0);
+        m->box = dbgWindowOpen(x, y, size[0], a, 4, 0);
     }
     m->x = x;
     m->y = y;
@@ -55,7 +55,7 @@ void func_00294100(s32 window, s32 x, s32 y, s32 w, s32 z, S *m, s32 mode) {
     m->id = 0;
     for (i = 0; i < m->count; i++) {
         if (m->items[i] & 0x10) {
-            func_00294100(m->box, size[0] - 1, (size[2] + i) + (size[2] != 0), 0, 0, m->sub[i], 2);
+            dbgMenuAttach(m->box, size[0] - 1, (size[2] + i) + (size[2] != 0), 0, 0, m->sub[i], 2);
             m->sub[i]->id = ((m->id & 0xF) + (i << 8)) + 1;
         }
     }

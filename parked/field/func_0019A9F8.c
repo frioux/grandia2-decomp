@@ -32,15 +32,15 @@ typedef struct {
 
 extern u8 D_00237128[]; /* slot of each member */
 
-Field *func_001FCDD8(void);
+Field *FldCamConfigGet(void);
 Model *ChrTenantFindById(u8 id);
-Effect *func_0020DDB8(u8 id);
+Effect *FldObjFindById(u8 id);
 void PartyPickReset(void);
 s32 FldInputLockSet(s32 a, s32 b);
 
 void func_0019A9F8(Party *party)
 {
-  Field *info = func_001FCDD8();
+  Field *info = FldCamConfigGet();
   s32 new_var;
   int new_var2;
   u32 i;
@@ -72,7 +72,7 @@ void func_0019A9F8(Party *party)
         model->dirty = 1;
         } while (0);
         model->bit6 = new_var2;
-        effect = func_0020DDB8(info->model[*slot][new_var2]);
+        effect = FldObjFindById(info->model[*slot][new_var2]);
         if (effect != new_var2)
         {
           (((union { __typeof__((*(volatile __typeof__(effect->flags) *) &(effect->flags))) v; char b; } *) &(effect->flags))->v) |= 8;

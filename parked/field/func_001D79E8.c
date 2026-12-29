@@ -38,7 +38,7 @@ typedef struct {
     } *motions[4];
 } Act001D79E8;
 
-extern Chr001D79E8 *func_001CEE38(s32 index);
+extern Chr001D79E8 *PartyMemberGet(s32 index);
 extern void func_001DA4A8(f32 *out, f32 dist, f32 pitch, f32 yaw);
 extern s32 ChrTenantMoveToward(Act001D79E8 *o, f32 *pos, s32 arg2, s32 arg3);
 
@@ -53,7 +53,7 @@ extern void ChrTenantAreaGetPoint(Act001D79E8 *o, s32 motion, f32 *pos);
     }
 #define DIFF(a, b) ((b) >= 0 ? ((a) >= 0 ? (a) - (b) : -(__builtin_fabsf(a) + (b))) : ((a) >= 0 ? (a) + __builtin_fabsf(b) : (a) - (b)))
 
-s32 func_001D79E8(void *arg0, Act001D79E8 *o, s32 mode, s32 arg3) {
+s32 ChrTenantOpWalkAway(void *arg0, Act001D79E8 *o, s32 mode, s32 arg3) {
     f32 d[4];
     f32 v[4];
     f32 unused[4];

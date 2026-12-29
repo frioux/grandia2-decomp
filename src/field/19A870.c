@@ -41,9 +41,9 @@ extern s8 D_0023718D;
 extern u8 D_0023718F;
 
 Actor *ChrTenantFindById(u8 index);
-Party *func_001FCDD8();
-Effect *func_0020DDB8(u8 index);
-Object *func_0020D248(s32);
+Party *FldCamConfigGet();
+Effect *FldObjFindById(u8 index);
+Object *PartyGetMemberById(s32);
 s32 ScriptFlagTestBit(s32, s32, s32);
 void FldInputLockSet(s32, s32);
 
@@ -56,7 +56,7 @@ void PartyPickOpen(Screen *screen) {
     D_0023718C = 0;
     value = 0;
     D_0023718F = value;
-    party = func_001FCDD8();
+    party = FldCamConfigGet();
     screen->mode = ScriptFlagTestBit(0x1E, 1, 1);
     for (i = 0; i < 4; i++) {
         s32 who = screen->member[i];
@@ -75,14 +75,14 @@ void PartyPickOpen(Screen *screen) {
                     actor->attr &= 0xFFFE;
                     actor->flags |= 0x1043;
                     screen->pose[i] = actor->pose;
-                    effect = func_0020DDB8(((u8 *) party + (offset = *slot * 2))[0x41]);
+                    effect = FldObjFindById(((u8 *) party + (offset = *slot * 2))[0x41]);
                     if (effect != 0) {
                         value = ~8;
                         effect->flags &= value;
                     }
                 }
             } else {
-                Object *object = func_0020D248(who);
+                Object *object = PartyGetMemberById(who);
 
                 if (object != 0) {
                     screen->pose[i] = object->pose;

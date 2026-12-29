@@ -5,14 +5,14 @@ extern void func_00228A68(s32);
 extern void func_00229428(s32, s32);
 extern void *D_0023B2C0;
 extern s32 *D_0023B2C4;
-extern s32 func_002287B0();
-extern s32 func_00228828(s16);
+extern s32 ParticleEmitterGet();
+extern s32 ParticleGet(s16);
 extern void func_002290D8(s32, s32);
 
 void func_002288A0(void) {
 }
 
-void func_002288A8(void) {
+void ParticleDrawAll(void) {
     s32 temp_a0;
     s32 temp_a0_2;
     s32 temp_s1_2;
@@ -55,7 +55,7 @@ void func_00228980(s32 arg0, s32 arg1) {
     s32 var_s0;
     int new_var3; /* matching quirk */
     s32 var_s1;
-    temp_v0 = func_002287B0();
+    temp_v0 = ParticleEmitterGet();
     if ((temp_v0 != 0)) {
         var_s0 = 0;
         new_var2 = 0;
@@ -71,7 +71,7 @@ void func_00228980(s32 arg0, s32 arg1) {
                         temp_a0 = *var_s2;
                         var_s2 += 1;
                         if (temp_a0 != (-1)) {
-                            temp_v0_2 = func_00228828(temp_a0);
+                            temp_v0_2 = ParticleGet(temp_a0);
                             if (temp_v0_2 != 0) {
                                 func_002290D8(temp_v0_2, temp_v0);
                             }

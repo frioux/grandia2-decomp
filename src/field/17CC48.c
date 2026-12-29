@@ -25,7 +25,7 @@ void DebugDiscStatusPage(void) {
     s32 file;
     char *name;
     njPrint(0xA0002, STR_0023CA08);
-    status = func_00254EB8();
+    status = gdFsGetDrvStat();
     if (D_002458D8[0] != status) {
         for (D_00245930 = 3; D_00245930 >= 0; D_00245930--) {
             D_002458D8[D_00245930 + 1] = D_002458D8[D_00245930];
@@ -40,7 +40,7 @@ void DebugDiscStatusPage(void) {
             njPrintC((((D_00245930 * 8) + 5) << 16) | 6, text);
         }
     }
-    D_0024591C = func_00254F88(func_00255088());
+    D_0024591C = gdFsGetStat(gdFsGetSysHn());
     if (D_002458F0[0] != D_0024591C) {
         for (D_00245930 = 3; D_00245930 >= 0; D_00245930--) {
             D_002458F0[D_00245930 + 1] = D_002458F0[D_00245930];
@@ -55,10 +55,10 @@ void DebugDiscStatusPage(void) {
             njPrintC((((D_00245930 * 10) + 5) << 16) | 8, text);
         }
     }
-    file = func_002550A0();
+    file = gdFsGetReadingFile();
     njPrintC(0x20009, STR_0023CA38);
     if (file != 0) {
-        D_00245920 = func_00254F88(file);
+        D_00245920 = gdFsGetStat(file);
         name = func_00179D28(D_00245920, D_002365E8, 4);
         if (name != 0) {
             njPrintC(0x140009, name);
@@ -66,9 +66,9 @@ void DebugDiscStatusPage(void) {
             njPrintD(0x140009, D_00245920, 4);
         }
         D_00245924 = func_00255098(file);
-        D_00245928 = func_00254F80(file);
-        func_00254F70(file, &D_0024592C);
-        D_00245928 = func_00254F80(file);
+        D_00245928 = gdFsGetNumRd(file);
+        gdFsGetFileSize(file, &D_0024592C);
+        D_00245928 = gdFsGetNumRd(file);
     } else {
         njPrintC(0x140009, STR_0023CA50);
     }

@@ -46,7 +46,7 @@ void MtxRotateXYZ(s32, s32, s32);
 void MtxTransformFull(Vec4 *, Vec4 *);
 
 /* Lists the solid areas near a sphere. */
-void func_001DD1B0(f32 *pos, f32 r) {
+void EvtAreaGatherNear(f32 *pos, f32 r) {
     Vec4 at, ofs;
     f32 x, y, z, dx, dy, dz, d, radius;
     f32 scale;

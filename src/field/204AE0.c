@@ -1,9 +1,9 @@
 #include "common.h"
 
-extern void *func_00204360();
+extern void *McGetWork();
 extern void func_002044B8(s32);
 extern void SaveSlotsClear();
-extern s32 D_002395C4;
+extern s32 gMcOperation;
 
 typedef struct {
     u8 pad0[0x4C];
@@ -15,7 +15,7 @@ typedef struct {
 
 void func_00204AE0(s32 arg0) {
     S204AE0_temp_v0 *temp_v0;
-    temp_v0 = func_00204360();
+    temp_v0 = McGetWork();
     if (((u32) (temp_v0->unk54)) > 0xDFFFU) {
         temp_v0->unk4C = 0;
         temp_v0->unk54 = 0U;
@@ -24,5 +24,5 @@ void func_00204AE0(s32 arg0) {
     }
     func_002044B8(arg0);
     SaveSlotsClear();
-    D_002395C4 = 5;
+    gMcOperation = 5;
 }

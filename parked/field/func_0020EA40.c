@@ -39,8 +39,8 @@ extern s32 D_0023AD20;
 extern u32 *D_0023AD4C;
 extern S23A918 D_0023A918;
 extern void FileChunkParse(void);
-extern void func_002093F8(s32 *);
-extern void func_00234420(void *, u32 *, u32);
+extern void MdlPoolSelect(s32 *);
+extern void ChrModelRemapTextureIds(void *, u32 *, u32);
 extern S20EA40Entry *func_0020ECD0(void *, s32);
 
 void func_0020EA40(void) {
@@ -55,7 +55,7 @@ void func_0020EA40(void) {
     pos = 0;
     n = 0;
     FileChunkParse();
-    func_002093F8(&D_0023A1F0);
+    MdlPoolSelect(&D_0023A1F0);
     for (i = 0; i < D_00248F68->count; i++) {
         if (D_00248F68->chunks[pos].tag == 0x594D4D44) {
             pos++;
@@ -79,7 +79,7 @@ void func_0020EA40(void) {
                     }
                 }
                 *D_0023AD4C = D_0023AD1C->count;
-                func_00234420(data, D_0023AD4C, D_0023AD1C->count);
+                ChrModelRemapTextureIds(data, D_0023AD4C, D_0023AD1C->count);
             }
             D_0023AD1C = 0;
             entry = func_0020ECD0(data, D_0023AD20);

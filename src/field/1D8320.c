@@ -37,12 +37,12 @@ typedef struct {
     } *motions[4];
 } Act001D8320;
 
-extern Chr001D8320 *func_001CEE38(s32 index);
+extern Chr001D8320 *PartyMemberGet(s32 index);
 extern void func_001DA4A8(f32 dist, f32 pitch, f32 yaw, f32 *out);
 extern s32 ChrTenantMoveToward(Act001D8320 *o, f32 *pos, s32 arg2, s32 arg3);
 
 
-s32 func_001D8320(void *arg0, Act001D8320 *o, s32 range, s32 frames) {
+s32 ChrTenantOpWalkByLeaderAngle(void *arg0, Act001D8320 *o, s32 range, s32 frames) {
     f32 v[4];
     f32 unused[4];
     f32 dist;
@@ -61,7 +61,7 @@ s32 func_001D8320(void *arg0, Act001D8320 *o, s32 range, s32 frames) {
     } else {
         Chr001D8320 *t;
 
-        t = func_001CEE38(0);
+        t = PartyMemberGet(0);
         o->state = 7;
         m = o->model;
         o->timer = frames;

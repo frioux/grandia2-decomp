@@ -31,7 +31,7 @@ extern s8 D_0023980D;
 extern CamPad *gFieldPad;
 
 extern void func_00212D90(void);
-extern void func_00213F30(void);
+extern void CamScrApplyLimits(void);
 
 void CamUpdate(void) {
     FieldCamera *cam = CamGet();
@@ -49,6 +49,6 @@ void CamUpdate(void) {
     CamZoomStep(cam);
     CamScrUpdate();
     if (D_0023980D != 0 && !(D_00249368 & 2)) {
-        func_00213F30();
+        CamScrApplyLimits();
     }
 }

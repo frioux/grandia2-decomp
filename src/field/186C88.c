@@ -22,14 +22,14 @@ typedef struct {
 extern SaveStatus *gSaveData;
 extern Cursor gDebugCursor;
 extern char D_0023E0D8[]; /* cursor mark */
-extern s32 func_001BEDE0(void); /* seconds since the save was loaded */
+extern s32 PlayTimeSessionSeconds(void); /* seconds since the save was loaded */
 
 /* prints the save data's counters and play time, with the edit cursor */
-void func_00186C88(void) {
+void DebugSaveTotalsDraw(void) {
     SaveStatus *status = gSaveData;
     u32 seconds;
 
-    seconds = status->playFrames + func_001BEDE0() * 30;
+    seconds = status->playFrames + PlayTimeSessionSeconds() * 30;
     if (seconds > 0x66FF2E2) {
         seconds = 0x66FF2E2;
     }

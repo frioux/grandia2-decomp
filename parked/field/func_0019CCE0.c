@@ -14,7 +14,7 @@ typedef struct  {
 } Track;
 extern Vec D_00239DBC;
 
-void func_0019CCE0(Track *track, Vec *origin) {
+void SndEmitterTrackPosition(Track *track, Vec *origin) {
     f32 ay;
     f32 ax;
     f32 az;

@@ -9,7 +9,7 @@ typedef struct  {
     f32 unk20[4];
 } Vertex;
 
-s32 func_002617E8(Vertex *v) {
+s32 njCnkWrapTexCoord(Vertex *v) {
     f32 x = v->x;
     f32 u = v[-1].x;
     f32 dx = u - x;

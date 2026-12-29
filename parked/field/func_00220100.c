@@ -23,7 +23,7 @@ typedef struct  {
 } S2208B0;
 extern S2208B0Vertex *gFieldWorkBuffer;
 extern void MtxSinCos();
-extern s32 func_002220D8(void);
+extern s32 FogIsOn(void);
 
 void func_00220100(S2208B0 *obj) {
     S2208B0Vertex *verts;
@@ -100,12 +100,12 @@ void func_00220100(S2208B0 *obj) {
         }
         while (0);
     }
-    if (func_002220D8() != 0) {
+    if (FogIsOn() != 0) {
         njFogDisable();
     }
     (*((void (**)(S2208B0Vertex *, s32, s32, s32)) njDrawTextureSlot))(verts, 4, obj->texture0, 0);
     (*((void (**)(S2208B0Vertex *, s32, s32, s32)) njDrawTextureSlot))(second, 4, obj->texture1, 0);
-    if (func_002220D8() != 0) {
+    if (FogIsOn() != 0) {
         njFogEnable();
     }
     (*((void (**)(s32)) njTextureClampSlot))(0);

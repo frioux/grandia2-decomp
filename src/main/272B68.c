@@ -7,14 +7,14 @@ typedef struct {
     u8 pad38[8];
     u16 refs;
 } T;
-extern s32 func_00272AB8(u32);
-extern void func_00272820(s32);
-extern void func_00270AE0(s32);
-extern u32 *func_00271F90(u32);
-extern void func_00272000(u32 *);
-extern void func_00272B10(u32);
+extern s32 thTexBufferFindIndex(u32);
+extern void thTexBufferRemove(s32);
+extern void gsMemFree(s32);
+extern u32 *thTexMan_Find(u32);
+extern void thTexMan_Delete(u32 *);
+extern void thTexMemListDelete(u32);
 
-s32 func_00272B68(T *t, s32 force) {
+s32 thTexRelease(T *t, s32 force) {
     s32 i;
     u32 *e;
 
@@ -25,18 +25,18 @@ s32 func_00272B68(T *t, s32 force) {
         return 1;
     }
     if (t->vram == 0) {
-        i = func_00272AB8(t->id);
+        i = thTexBufferFindIndex(t->id);
         if (i != -1) {
-            func_00272820(i);
+            thTexBufferRemove(i);
         }
     } else {
-        func_00270AE0(t->vram);
+        gsMemFree(t->vram);
     }
-    e = func_00271F90(t->id);
+    e = thTexMan_Find(t->id);
     if (e != 0) {
-        func_00272000(e);
+        thTexMan_Delete(e);
     }
-    func_00272B10(t->id);
+    thTexMemListDelete(t->id);
     return 1;
 }
 
@@ -50,10 +50,10 @@ typedef struct {
     s32 bits;
 } Texture;
 
-extern u32 func_002730E8(Texture *);
+extern u32 thTexDataSize(Texture *);
 
 /* Describe a texture from its format code. */
-void func_00272C20(Texture *t, u32 format, s32 width, s32 height) {
+void thTexSetFormat(Texture *t, u32 format, s32 width, s32 height) {
     s32 type;
     u32 mode;
     s32 bits;
@@ -147,5 +147,5 @@ void func_00272C20(Texture *t, u32 format, s32 width, s32 height) {
     t->unk4 = type;
     t->wrap = mode;
     t->bits = bits;
-    t->size = func_002730E8(t);
+    t->size = thTexDataSize(t);
 }

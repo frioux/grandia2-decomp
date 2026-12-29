@@ -31,12 +31,12 @@ extern f32 D_002471B4;
 extern f32 D_002471B8;
 extern f32 D_002471BC;
 
-Chr *func_001CEE38(s32);
-Chr *func_0020D248(s32);
+Chr *PartyMemberGet(s32);
+Chr *PartyGetMemberById(s32);
 void EvtSystemFlagSet(s32, s32, s32);
 void func_00227B20(f32 *, Model *, s32);
-s32 func_001FCDE8(void);
-u8 *func_001CBB48(void);
+s32 FieldCamGetZoomMode(void);
+u8 *PartyGetState(void);
 void CamLockSet(s32, s32);
 void func_00222518(f32 *, f32 *);
 void FldInputLockSet(s32, s32);
@@ -54,21 +54,21 @@ void func_001F6CD0(Task *o) {
             o->state = 3;
             EvtSystemFlagSet(0x19, 1, 1);
         } else {
-            c = func_001CEE38(0);
-            h = func_0020D248(9);
+            c = PartyMemberGet(0);
+            h = PartyGetMemberById(9);
             func_00227B20(c->model->pos, h->model, o->time);
         }
         o->time--;
         break;
     case 2:
         if (o->time == -1) {
-            c = func_001CEE38(o->who);
+            c = PartyMemberGet(o->who);
             if (c != 0) {
                 c->flags |= 0x1000;
             }
             o->state = 3;
         } else {
-            c = func_001CEE38(o->who);
+            c = PartyMemberGet(o->who);
             if (o->time == 0) {
                 o->state = 3;
                 if (c != 0) {
@@ -81,7 +81,7 @@ void func_001F6CD0(Task *o) {
         }
         break;
     case 3:
-        n = func_001FCDE8();
+        n = FieldCamGetZoomMode();
         if (n >= 2) {
             goto late;
         }
@@ -89,16 +89,16 @@ void func_001F6CD0(Task *o) {
             goto late;
         }
         if (o->step == 0) {
-            p = func_001CBB48();
+            p = PartyGetState();
             p[1] |= 1;
             for (i = 1; i < 4; i++) {
-                c = func_001CEE38(i);
+                c = PartyMemberGet(i);
                 if (c != 0) {
                     c->flags |= 0x800;
                 }
             }
         } else {
-            c = func_001CEE38(0);
+            c = PartyMemberGet(0);
             if (!(o->flags & 0x10)) {
                 if (c->bits & 2) {
                     f32 x = c->model->pos[0];
@@ -110,13 +110,13 @@ void func_001F6CD0(Task *o) {
                     D_002471B8 = y;
                     D_002471BC = z;
                     CamLockSet(0, 1);
-                    c = func_0020D248(9);
+                    c = PartyGetMemberById(9);
                     c->flags &= ~1;
                     o->flags |= 0x10;
                 }
             } else {
                 for (i = 1; i < 4; i++) {
-                    c = func_001CEE38(i);
+                    c = PartyMemberGet(i);
                     if (c != 0) {
                         f32 dx = c->model->pos[0] - D_002471B4;
                         f32 dy = c->model->pos[1] - D_002471B8;
@@ -133,7 +133,7 @@ void func_001F6CD0(Task *o) {
         goto count;
     late:
         if (o->step == 0) {
-            p = func_001CBB48();
+            p = PartyGetState();
             p[1] |= 1;
         }
     count:

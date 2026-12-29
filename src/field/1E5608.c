@@ -1,7 +1,7 @@
 #include "common.h"
 
 /* The slope of a cubic spline at x. */
-f32 func_001E5608(s32 h, f32 *y, s32 n, f32 *m, s32 x) {
+f32 MapSplineEvalDeriv(s32 h, f32 *y, s32 n, f32 *m, s32 x) {
     s32 k = (x + h) / h;
     f32 hh = h * h;
     s32 a = k * h - x;

@@ -28,9 +28,9 @@ extern char D_00401970[4];
 extern char D_00401978[16];
 extern char D_00401980[16];
 extern u32 strlen(const char *);
-extern void func_00290318();
+extern void dbgWindowPrint();
 
-void func_002934A8(Menu *m) {
+void dbgMenuDraw(Menu *m) {
     char line[0x60];
     char blank[0x60];
     s32 column = 1;
@@ -63,34 +63,34 @@ void func_002934A8(Menu *m) {
     blank[i] = 0;
     if ((m->flags & 3) == 1) {
         u32 length = strlen(m->title) + 2;
-        func_00290318(m->box, ((m->width - length) >> 1) + 1, half, m->title, 7);
-        func_00290318(m->box, 0, m->top, line, 7);
+        dbgWindowPrint(m->box, ((m->width - length) >> 1) + 1, half, m->title, 7);
+        dbgWindowPrint(m->box, 0, m->top, line, 7);
     } else {
         strlen(m->labels[0]);
     }
     indent = (m->flags & 3) != 2;
     for (i = 0; i < m->count; i++) {
         if (m->labels[i][0] == 1) {
-            func_00290318(m->box, 0, m->top + i, line, 7);
+            dbgWindowPrint(m->box, 0, m->top + i, line, 7);
         } else
             if (m->items[i] & 2) {
             do {
             }
             while (0);
-            func_00290318(m->box, column, (m->top + indent) + i, m->labels[i] + (column != 1), 1);
+            dbgWindowPrint(m->box, column, (m->top + indent) + i, m->labels[i] + (column != 1), 1);
             if (m->items[i] & 0x10) {
-                func_00290318(m->box, m->width - 2, (m->top + indent) + i, D_00401968, 1);
+                dbgWindowPrint(m->box, m->width - 2, (m->top + indent) + i, D_00401968, 1);
             }
         } else {
             if (m->items[i] & 1) {
-                func_00290318(m->box, 0, (m->top + indent) + i, blank, 0xC);
+                dbgWindowPrint(m->box, 0, (m->top + indent) + i, blank, 0xC);
             }
-            func_00290318(m->box, column, (m->top + indent) + i, m->labels[i] + (column != 1), 7, box);
+            dbgWindowPrint(m->box, column, (m->top + indent) + i, m->labels[i] + (column != 1), 7, box);
             if (m->items[i] & 0x10) {
-                func_00290318(m->box, m->width - 2, (m->top + indent) + i, D_00401968, 7);
+                dbgWindowPrint(m->box, m->width - 2, (m->top + indent) + i, D_00401968, 7);
             }
             if (m->items[i] & 4) {
-                func_00290318(m->box, 1, (m->top + indent) + i, D_00401970, 7);
+                dbgWindowPrint(m->box, 1, (m->top + indent) + i, D_00401970, 7);
             }
             if (m->items[i] & 0xC0) {
                 char *mark = D_00401978;
@@ -100,7 +100,7 @@ void func_002934A8(Menu *m) {
                     }
                 }
                 while (0);
-                func_00290318(m->box, m->width - 4, (m->top + indent) + i, mark, 7);
+                dbgWindowPrint(m->box, m->width - 4, (m->top + indent) + i, mark, 7);
             }
         }
     }

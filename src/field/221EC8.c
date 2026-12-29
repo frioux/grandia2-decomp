@@ -7,7 +7,7 @@ typedef struct  {
 } S221DB0;
 extern s32 D_0023B258;
 extern u16 D_00236CEA;
-extern s32 func_002074E8(void);
+extern s32 MsgBlocksPlay(void);
 extern S221DB0 *func_00221DB0(void);
 
 void func_00221EC8(void) {
@@ -23,7 +23,7 @@ void func_00221EC8(void) {
             D_0023B258 = 0;
         }
     }
-    if ((func_002074E8() != 0) && (!(D_00236CEA & 8))) {
+    if ((MsgBlocksPlay() != 0) && (!(D_00236CEA & 8))) {
         D_0023B258 = 0;
     }
     if (D_0023B258 >= 9000) {

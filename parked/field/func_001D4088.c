@@ -36,12 +36,12 @@ typedef struct {
 
 extern f32 VuVecDot(f32 *a, f32 *b);
 extern f32 InvSqrt(f32 x);
-extern void func_001D3988(Model1D4088 *model, s32 motion);
-extern f32 func_001D2920(f32 *a, f32 *b);
+extern void ObjSetMotionTenantModel(Model1D4088 *model, s32 motion);
+extern f32 VecDotTenant(f32 *a, f32 *b);
 extern void func_001D52E0(Act1D4088 *o, Step1D4088 *step);
 
 /* walk a figure through the steps of a path */
-void func_001D4088(Act1D4088 *o, Step1D4088 *step) {
+void ChrTenantStepMove(Act1D4088 *o, Step1D4088 *step) {
     f32 v[4];
     f32 unused[4];
     Model1D4088 *m;
@@ -76,7 +76,7 @@ void func_001D4088(Act1D4088 *o, Step1D4088 *step) {
                 o->velY = rise;
                 o->velZ = v[2] * k;
                 o->velX = v[0] * k;
-                func_001D3988(o->model, 4);
+                ObjSetMotionTenantModel(o->model, 4);
                 if (!(step->flags & 0x20)) {
                     v[1] = 0.0f;
                     (*(void (**)(f32 *, f32 *))njUnitVectorSlot)(v, v);
@@ -153,7 +153,7 @@ void func_001D4088(Act1D4088 *o, Step1D4088 *step) {
                 o->velZ = 0;
                 step->state = 3;
             } else {
-                o->speed = sqrtf(func_001D2920(v, v));
+                o->speed = sqrtf(VecDotTenant(v, v));
                 o->velX = step->to[0];
                 o->velY = step->to[1];
                 o->velZ = step->to[2];

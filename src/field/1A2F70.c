@@ -21,9 +21,9 @@ extern Entry gMenuHeadingTexNames[];
 extern s32 D_00238768[];
 
 void TextFill(s32 texture, s32 value, s32 size);
-void func_001A2048(Menu *menu);
+void MenuLoadTexture(Menu *menu);
 void TextDrawSjisProportional(s32 text, Menu *window, s32 line, s32 flags);
-void func_001B89F8(s32 arg);
+void MenuBackgroundInit(s32 arg);
 
 void MenuSetupCommandLabels(void) {
     TextFill(gTextWork, 0, 0x20000);
@@ -37,11 +37,11 @@ void MenuSetupCommandLabels(void) {
     njSetTextureName(&gMenuHeadingTexNames[1], gTextTexInfo + 1, 0x89180001, 0x40800000);
     gMenuHeadingTexList.entries = gMenuHeadingTexNames;
     gMenuHeadingTexList.count = 4;
-    func_001A2048(&gMenuHeadingTexList);
+    MenuLoadTexture(&gMenuHeadingTexList);
     TextDrawSjisProportional(D_00238768[0], &gMenuHeadingTexList, 1, 0x80);
     TextDrawSjisProportional(D_00238768[1], &gMenuHeadingTexList, 2, 0x100);
     TextDrawSjisProportional(D_00238768[2], &gMenuHeadingTexList, 3, 0x100);
-    func_001B89F8(0);
+    MenuBackgroundInit(0);
 }
 
 extern u16 gMenuPage;
@@ -49,13 +49,13 @@ extern Menu gMenuTextTexList;
 extern Entry gMenuTextTexNames[];
 
 
-void func_001A1E50(s32 a);
+void MenuFreeTextures(s32 a);
 
 void MenuSetupScreenLabels(void) {
     s32 i;
 
     TextFill(gTextWork, 0, 0x20000);
-    func_001A1E50(0x81);
+    MenuFreeTextures(0x81);
     gMenuTextTexList.entries = gMenuTextTexNames;
     switch (gMenuPage) {
     case 0xFFFF:
@@ -248,6 +248,6 @@ void MenuSetupScreenLabels(void) {
         break;
     }
     do { /* matching quirk */
-        func_001A2048(&gMenuTextTexList);
+        MenuLoadTexture(&gMenuTextTexList);
     } while (0);
 }

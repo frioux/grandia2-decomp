@@ -24,7 +24,7 @@ struct GphPart *ChrModelFindPart(struct GphModel *, s32);
 struct OccCond;
 struct OccEntry;
 struct GphModel *FldObjGet(s32);
-void func_001E45C0(struct OccEntry *);
+void OccScaleBegin(struct OccEntry *);
 
 typedef f32 FVECTOR[3];
 typedef f32 FMATRIX[4][4] __attribute__((aligned(16)));
@@ -128,7 +128,7 @@ typedef struct OccEntry {
     u16 unk1E;
     OccParams params;
 } OccEntry;
-void func_001E45C0(OccEntry *obj) {
+void OccScaleBegin(OccEntry *obj) {
     OccTween *s = &obj->params.tween;
     GphModel *e;
     GphPart *part;

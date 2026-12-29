@@ -12,7 +12,7 @@ typedef struct {
 } Trail1CF4E8;
 
 /* the entry `back` places from the head of the ring */
-Entry1CF4E8 *func_001CF4E8(Trail1CF4E8 *trail, s32 back) {
+Entry1CF4E8 *ChrTrailGet(Trail1CF4E8 *trail, s32 back) {
     u32 i = trail->head + back;
 
     if (i >= trail->count) {
@@ -28,7 +28,7 @@ typedef struct {
 } Trail1CF528;
 
 /* the length of the trail between two places counted from its head */
-f32 func_001CF528(Trail1CF528 *trail, s32 from, s32 to) {
+f32 ChrTrailSumDist(Trail1CF528 *trail, s32 from, s32 to) {
     s32 i = from;
     s32 end;
     f32 sum;
@@ -69,7 +69,7 @@ typedef struct {
     Entry1CF5F0 entries[1];
 } Trail1CF5F0;
 
-void func_001CF5F0(Trail1CF5F0 *trail, Vec1CF5F0 *pos, s32 value) {
+void ChrTrailPush(Trail1CF5F0 *trail, Vec1CF5F0 *pos, s32 value) {
     s32 next = trail->head;
     s32 head = next;
     Entry1CF5F0 *e;

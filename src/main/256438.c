@@ -1,30 +1,30 @@
 #include "common.h"
 
-extern void func_00277338(void);
-extern s32 movCurrentMovie;
+extern void movRequestAbort(void);
+extern s32 movPlayerStatus;
 
-void func_00256438(void) {
-    func_00277338();
+void movRequestStop(void) {
+    movRequestAbort();
 }
 
-s32 func_00256440(void) {
-    return (u32) (movCurrentMovie - 1) < 2U;
+s32 movIsActive(void) {
+    return (u32) (movPlayerStatus - 1) < 2U;
 }
 
-s32 func_00256458(void) {
-    return movCurrentMovie == 2;
+s32 movIsPlaying(void) {
+    return movPlayerStatus == 2;
 }
 
-s32 func_00256470(void) {
-    return movCurrentMovie;
+s32 movGetStatus(void) {
+    return movPlayerStatus;
 }
 
-extern void func_00277430(s32 *, s32 *);
-void func_00256480(s32 unused, s32 *a, s32 *b) {
-    func_00277430(a, b);
+extern void movPlayerGetTime(s32 *, s32 *);
+void movGetTime(s32 unused, s32 *a, s32 *b) {
+    movPlayerGetTime(a, b);
 }
 
-extern void func_002773A8(s32);
-void func_00256490(s32 unused, s32 a) {
-    func_002773A8(a);
+extern void movSetPause(s32);
+void movPause(s32 unused, s32 a) {
+    movSetPause(a);
 }

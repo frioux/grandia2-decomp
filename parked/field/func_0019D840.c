@@ -21,7 +21,7 @@ void NoteLogAdd(s32 code, char *note);
 void MtxTransformFull(f32 *out, f32 *in);
 
 /* Prepares `sound` on slot `handle`. */
-s32 func_0019D840(s32 handle, s32 sound) {
+s32 SndEmitterSetVolume(s32 handle, s32 sound) {
     struct  {
         s32 handle;
         s32 sound;

@@ -9,7 +9,7 @@ typedef struct {
     f32 unk8;
 } S225888_arg0;
 
-void func_00225888(S225888_arg0 *arg0) {
+void VecRotateQuarterWeather(S225888_arg0 *arg0) {
     f32 temp_f0;
 
     temp_f0 = -arg0->unk8;
@@ -23,7 +23,7 @@ typedef struct {
     f32 unk8;
 } S2258A0_arg0;
 
-void func_002258A0(S2258A0_arg0 *arg0) {
+void VecNormalizeWeather(S2258A0_arg0 *arg0) {
     f32 temp_f0;
     temp_f0 = InvSqrt(VuVecDot(arg0, arg0));
     arg0->unk0 = (f32) ((arg0->unk0) * temp_f0);

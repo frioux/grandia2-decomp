@@ -9,17 +9,17 @@ extern void *D_00239E58;
 extern s32 D_00239E5C;
 extern char D_00244E90[];
 extern u8 D_248700[];
-extern s32 func_0020C518(void);
+extern s32 FieldPartyLoadStep(void);
 extern void func_0020C108(void);
-extern void func_00207950(s32, char *, u8 *, s32);
-extern s32 func_00207A38(s32, s32);
-extern void func_00207AB0(s32, s32, s32);
-extern s32 func_00207AF8(s32);
-extern void func_00234188(s32, s32);
+extern void FieldAfsLoadPartitionRetry(s32, char *, u8 *, s32);
+extern s32 FieldAfsOpenRetry(s32, s32);
+extern void FieldAfsReadStart(s32, s32, s32);
+extern s32 FieldAfsGetState(s32);
+extern void TexChunksLoad(s32, s32);
 extern void FileChunkParse(s32, s32, s32);
 extern s32 FieldHeapAlloc(s32);
 
-s32 func_0020C5F0(void) {
+s32 FieldPartyLoad(void) {
     s32 file;
     s32 size;
     s32 data;
@@ -27,7 +27,7 @@ s32 func_0020C5F0(void) {
     D_00248130 = gFieldWorkBuffer;
     switch (D_0023A8E8) {
     case 0:
-        if (func_0020C518() == 0) {
+        if (FieldPartyLoadStep() == 0) {
             break;
         }
         D_0023A8E8++;
@@ -36,25 +36,25 @@ s32 func_0020C5F0(void) {
         D_0023A8E8++;
         break;
     case 2:
-        func_00255838(D_0023A34C);
-        func_00207950(0x82, D_00244E90, D_248700, 4);
-        file = func_00207A38(0x82, 0);
+        gdFsSetDir(D_0023A34C);
+        FieldAfsLoadPartitionRetry(0x82, D_00244E90, D_248700, 4);
+        file = FieldAfsOpenRetry(0x82, 0);
         size = (*(s32 (**)(s32))afsGetSectorsSlot)(file);
         data = memAlloc(size << 11);
-        func_00207AB0(file, size, data);
-        while (func_00207AF8(file) != 3) {
+        FieldAfsReadStart(file, size, data);
+        while (FieldAfsGetState(file) != 3) {
         }
         (*(void (**)(s32))afsCloseSlot)(file);
-        func_00234188(data, size << 11);
+        TexChunksLoad(data, size << 11);
         (*(void (**)(s32))memFreeSlot)(data);
         D_0023A8E8++;
         break;
     case 3:
-        file = func_00207A38(0x82, 1);
+        file = FieldAfsOpenRetry(0x82, 1);
         size = (*(s32 (**)(s32))afsGetSectorsSlot)(file);
         data = FieldHeapAlloc(size << 11);
-        func_00207AB0(file, size, data);
-        while (func_00207AF8(file) != 3) {
+        FieldAfsReadStart(file, size, data);
+        while (FieldAfsGetState(file) != 3) {
         }
         (*(void (**)(s32))afsCloseSlot)(file);
         FileChunkParse(data, size << 11, D_00248130);

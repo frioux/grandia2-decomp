@@ -9,25 +9,25 @@ typedef struct  {
     f32 y;
     f32 z;
 } Vec;
-extern s32 D_002E7578[4];
-extern Vec D_002E7588;
-extern Vec D_002E7598;
+extern s32 njCnkGaMultiLightSwitch[4];
+extern Vec njCnkGaMultiLightVector;
+extern Vec njCnkGaMultiLightViewVector;
 extern Vec D_002E75E4[4];
 extern Vec D_002E7614[4];
 extern void njCalcVector(M *, Vec *, Vec *);
 extern void njCalcPoint(M *, Vec *, Vec *);
 
-void func_0025DE00(void) {
+void njCnkSetGaMultiLightMatrices(void) {
     s32 i;
-    if (D_002E7578[0] != 0) {
-        njCalcVector(0, &D_002E7588, &D_002E7598);
+    if (njCnkGaMultiLightSwitch[0] != 0) {
+        njCalcVector(0, &njCnkGaMultiLightVector, &njCnkGaMultiLightViewVector);
     } else {
-        D_002E7598.y = D_002E7588.y;
-        D_002E7598.x = D_002E7588.x;
-        D_002E7598.z = D_002E7588.z;
+        njCnkGaMultiLightViewVector.y = njCnkGaMultiLightVector.y;
+        njCnkGaMultiLightViewVector.x = njCnkGaMultiLightVector.x;
+        njCnkGaMultiLightViewVector.z = njCnkGaMultiLightVector.z;
     }
     for (i = 0; i < 3; i++) {
-        if (D_002E7578[i + 0x2] != 0) {
+        if (njCnkGaMultiLightSwitch[i + 0x2] != 0) {
             njCalcPoint(0, &D_002E75E4[i + 0x1], &D_002E7614[i + 0x2]);
         } else {
             D_002E7614[i + 0x2].x = D_002E75E4[i + 0x2].x;

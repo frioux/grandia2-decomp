@@ -9,7 +9,7 @@ typedef struct {
 } E;
 extern E dbgWidgets[];
 
-s32 func_00292F48(void) {
+s32 dbgWidgetsBusy(void) {
     s32 i;
 
     for (i = 0; i < 0x80; i++) {

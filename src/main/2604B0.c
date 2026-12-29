@@ -1,32 +1,32 @@
 #include "common.h"
 
-extern void func_002603B8();
-extern void func_00260408();
-extern void func_00260468(s32);
+extern void vifAddMscnt();
+extern void vifAddFlusha();
+extern void vifUnpackWord(s32);
 
-void func_002604B0(void) {
-    func_00260468(0);
-    func_00260408();
-    func_002603B8();
+void vifRunZero(void) {
+    vifUnpackWord(0);
+    vifAddFlusha();
+    vifAddMscnt();
 }
 
 extern u32 *gsPacketPtr;
-extern u32 *D_00820BA0;
-extern s32 D_00820BA4;
-extern void func_00260428(void);
+extern u32 *vifDirectCodePtr;
+extern s32 vifDirectCount;
+extern void vifAlignQword(void);
 
-void func_002604D8(void) {
+void vifDirectBegin(void) {
     if (!((u32)gsPacketPtr & 0xF)) {
         *gsPacketPtr++ = 0;
     }
-    func_00260428();
-    D_00820BA0 = gsPacketPtr - 1;
-    D_00820BA4 = 0;
+    vifAlignQword();
+    vifDirectCodePtr = gsPacketPtr - 1;
+    vifDirectCount = 0;
     gsPacketPtr += 0; /* forces the registers of the two stores above */
 }
 
 /* hand-written: append quadwords to the packet at gsPacketPtr */
-void func_00260530(void *src, s32 count) {
+void vifDirectAddQwords(void *src, s32 count) {
     asm volatile(
         ".set noreorder\n"
         "lui $7, 0x82\n"

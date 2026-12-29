@@ -11,7 +11,7 @@ typedef struct {
 } Request;
 
 /* Hands a bank already in memory to the sound driver. */
-void func_0019CAB0(s16 *bank) {
+void SndBankFlush(s16 *bank) {
     Request r;
     r.unk0 = 0;
     r.sound = *bank;

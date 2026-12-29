@@ -6,9 +6,9 @@ extern s32 D_00239508;
 extern s32 D_00247278;
 extern u32 D_00247270;
 extern u32 D_00247274;
-extern void func_00207768(void);
+extern void FieldErrorSet(void);
 
-void func_001FCF30(void) {
+void FieldArenaReset(void) {
     s32 temp_a1;
     temp_a1 = D_00247278;
     D_00247274 = temp_a1;
@@ -31,7 +31,7 @@ u32 FieldArenaAlloc(u32 size) {
     u32 next = Align32(D_00247274 + size);
 
     if (next >= D_00247270) {
-        func_00207768();
+        FieldErrorSet();
         return 0;
     }
     D_00247274 = next;

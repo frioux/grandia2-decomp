@@ -39,7 +39,7 @@ s32 func_001E16B8(f32 *, f32, Area *);
 s32 func_001E1940(f32 *, f32, Area *);
 
 /* Says whether a sphere touches an area: first roughly, then by its shape. */
-s32 func_001E1200(f32 *pos, Area *a, f32 r) {
+s32 EvtAreaHitTest(f32 *pos, Area *a, f32 r) {
     Vec4 at, ofs;
     f32 *p;
     f32 x, y, z, dx, dy, dz, d, radius;

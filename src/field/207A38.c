@@ -1,19 +1,19 @@
 #include "common.h"
 #include "slots.h"
 
-extern void func_001F8288();
-extern void func_001F8490();
+extern void FieldSoftReset();
+extern void FieldWaitSecond();
 extern s32 func_001FA328();
 
-void func_00207A38(s32 partition, s32 file) {
+void FieldAfsOpenRetry(s32 partition, s32 file) {
     s32 one = 1;
 
 retry:                      /* matching quirk: a loop statement is compiled differently */
     if (afsOpen(partition, file) == 0) {
         if (func_001FA328() == one) {
-            func_001F8288();
+            FieldSoftReset();
         }
-        func_001F8490();
+        FieldWaitSecond();
         goto retry;
     }
 }

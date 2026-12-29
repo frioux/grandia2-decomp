@@ -33,15 +33,15 @@ typedef struct {
 } Actor;
 
 extern u8 *gFieldWorkBuffer;
-extern Actor *func_001CEE38(s32);
+extern Actor *PartyMemberGet(s32);
 
 /* draws a fence along the points, from `height` above to `height` below the player */
-void func_0018B8E8(Line *line, s32 color, f32 height) {
+void DebugDrawWallStrip(Line *line, s32 color, f32 height) {
     Strip strip;
     u8 *scratch = gFieldWorkBuffer;
     u32 *tint = (u32 *) scratch;
     Point *out = (Point *) (scratch + (line->count * 8));
-    f32 y = func_001CEE38(0)->at->pos.y;
+    f32 y = PartyMemberGet(0)->at->pos.y;
     s32 i;
     strip.point = out;
     strip.color = tint;

@@ -28,7 +28,7 @@ void FontGlyphMargins(u16 *code, s32 *left, s32 *right);
 void TextUploadRect(Box *box);
 void FontDrawGlyph(u16 code, s32 stride, s32 x, s32 y);
 
-u8 *func_0019F308(Box *box) {
+u8 *TextDrawBoxLine(Box *box) {
     u16 code;
     s32 left;
     s32 right;

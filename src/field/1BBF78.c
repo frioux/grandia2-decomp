@@ -12,13 +12,13 @@ typedef union {
 } Argb8;
 
 extern volatile s32 gMenuFrame; /* the frame count */
-extern s32 func_001BEC90(f32 hue);
-extern void func_001BE3C0();
+extern s32 ColorFromHue(f32 hue);
+extern void DrawPolygon2DScaled();
 
 #define Hue(i) (((gMenuFrame + (i) * 0x20) % 128) * (1.0f / 128.0f) * 65536.0f)
 
 /* a swaying, colour-cycling frame around a chosen thing */
-void func_001BBF78(s32 width, s32 height, f32 x, f32 y) {
+void MenuDrawRainbowCursor(s32 width, s32 height, f32 x, f32 y) {
     NJS_POINT2COL poly;
     NJS_POINT2 points[4];
     Argb8 colors[4];
@@ -33,10 +33,10 @@ void func_001BBF78(s32 width, s32 height, f32 x, f32 y) {
     poly.col = colors;
     poly.tex = uv;
     poly.num = 4;
-    ((Argb8 *)poly.col)[0].all = func_001BEC90(Hue(0));
-    ((Argb8 *)poly.col)[1].all = func_001BEC90(Hue(1));
-    ((Argb8 *)poly.col)[2].all = func_001BEC90(Hue(2));
-    ((Argb8 *)poly.col)[3].all = func_001BEC90(Hue(3));
+    ((Argb8 *)poly.col)[0].all = ColorFromHue(Hue(0));
+    ((Argb8 *)poly.col)[1].all = ColorFromHue(Hue(1));
+    ((Argb8 *)poly.col)[2].all = ColorFromHue(Hue(2));
+    ((Argb8 *)poly.col)[3].all = ColorFromHue(Hue(3));
     colored = poly.col;
     colored[3].c.a = 0xFF;
     colored[2].c.a = 0xFF;
@@ -50,5 +50,5 @@ void func_001BBF78(s32 width, s32 height, f32 x, f32 y) {
     poly.p[1].x = poly.p[2].x = right;
     poly.p[0].x = poly.p[3].x = left;
     poly.p[2].y = poly.p[3].y = bottom;
-    func_001BE3C0(&poly, 4, -6.0, 0x40);
+    DrawPolygon2DScaled(&poly, 4, -6.0, 0x40);
 }

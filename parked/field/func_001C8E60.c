@@ -34,7 +34,7 @@ extern Item1C8E60 *mapModelTable[];
 extern Row1C8E60 *D_0023A378;
 extern Skill1C8E60 *D_0023A384;
 
-void func_001C8E60(Who1C8E60 *who, Stats1C8E60 *stats) {
+void MemberAddSetSkillBonus(Who1C8E60 *who, Stats1C8E60 *stats) {
     s32 i;
     s32 j;
     f32 rate;

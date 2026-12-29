@@ -10,7 +10,7 @@ typedef struct {
     void *model;
 } S2112C0Obj;
 
-extern S2112C0Obj *func_001CEE38(s32);
+extern S2112C0Obj *PartyMemberGet(s32);
 extern void func_0020F620(void *, f32 *);
 
 void CamScrSetMove(FieldCamera *camera, s32 axis, s32 value) {
@@ -21,7 +21,7 @@ void CamScrSetMove(FieldCamera *camera, s32 axis, s32 value) {
         return;
     }
     if (value == CAM_SCR_PLAYER) {
-        func_0020F620(func_001CEE38(0)->model, pos);
+        func_0020F620(PartyMemberGet(0)->model, pos);
         switch (axis) {
         case 0:
             camera->lookAt[0] = pos[0];

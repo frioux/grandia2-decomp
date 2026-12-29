@@ -6,12 +6,12 @@ typedef struct {
     u32 frames;
 } Motion;
 
-extern Motion *func_00216FB0(Animated *, s16);
+extern Motion *ChrModelGetMotion(Animated *, s16);
 
 /* holds the motion on its last frame */
 
-f32 func_00210448(Animated *object) {
-    Motion *motion = func_00216FB0(object, object->motion);
+f32 ChrObjMotionLastFrameVecCam(Animated *object) {
+    Motion *motion = ChrModelGetMotion(object, object->motion);
 
     if (motion == NULL) {
         return -1.0f;

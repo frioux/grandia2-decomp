@@ -32,7 +32,7 @@ extern Pad *titlePad;
 extern u8 titleTextTexList[];
 extern s32 D_0018EF80;
 
-extern void func_00178E58(void);
+extern void TitlePrintDebugInfo(void);
 extern void func_00179CB8(s32 *a, f32 *b);
 extern void func_00179CD8(s32 mode);
 extern void func_00179D40(Fade178F70 *p);
@@ -44,7 +44,7 @@ extern void func_0017DE50(s32 player, u32 *mask);
 extern void func_0017E098(s32 which);
 extern void func_0017E230(s32 which);
 extern void func_00181C30(void);
-extern void func_00181CE0(void);
+extern void TitleDrawPrompt(void);
 extern void func_00181E58(void);
 extern void func_00182138(void);
 extern void func_00182318(void);
@@ -71,16 +71,16 @@ s32 func_00178F70(void) {
     njColorBlendingMode(0, 8);
     njColorBlendingMode(1, 6);
     if (func_001852E8() != 0) {
-        func_00178E58();
+        TitlePrintDebugInfo();
     }
     (*(void (**)(s32, Status178F70 *))sdGetStatusSlot)(D_00187AF0, &status);
     if (status.state == 2) {
         func_001843A0(D_00187AF0, 0x6BC);
         func_00184410(D_00187AF0, 0xFF, 0);
     }
-    titlePad = func_002510F8(1);
+    titlePad = padGetPeripheral(1);
     if (func_001852E8() != 0) {
-        pad = func_0025EAD0(6);
+        pad = pdGetPeripheral(6);
     }
     if (func_001852E8() != 0 && (pad->held & 0x202) && (pad->pressed & 8)) {
         D_00187C28 = ~D_00187C28 & 1;
@@ -96,7 +96,7 @@ s32 func_00178F70(void) {
             func_00181C30();
         }
     case 0xF0:
-        func_00181CE0();
+        TitleDrawPrompt();
         break;
     case 0x1:
         if (fade == 0.0f) {

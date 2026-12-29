@@ -3,22 +3,22 @@
 
 extern void func_00217190(s32);
 extern u8 D_0023980C;
-extern s32 *evtAreaTable;
+extern s32 *fldModelTable;
 
 typedef struct {
     u8 pad0[0x4];
     s32 unk4;
 } S20DE08_new_var;
 
-void func_0020DE08(void) {
+void FldObjDrawAll(void) {
         s32 temp_s0;
         s32 var_s1;
         S20DE08_new_var *new_var; /* matching quirk */
         if (D_0023980C & 4) {
                 var_s1 = 0;
                 {
-                        while (var_s1 < (*evtAreaTable)) {
-                                new_var = &evtAreaTable[var_s1];
+                        while (var_s1 < (*fldModelTable)) {
+                                new_var = &fldModelTable[var_s1];
                                 temp_s0 = new_var->unk4;
                                 if (temp_s0 != 0) {
                                         (*((s32 (**)(s32)) njControl3DSlot))(0x40100000);

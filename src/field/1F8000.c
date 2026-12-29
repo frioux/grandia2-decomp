@@ -46,11 +46,11 @@ void func_001F8000(CueList *list) {
 
 extern void func_001B51A8(s32);
 extern void func_001F91E8(void);
-extern s32 func_001F94E8(void);
+extern s32 FieldShutdown(void);
 extern s32 FieldFrameTick(void);
 extern void func_00234A28(void);
 extern s32 D_0023936C;
-extern volatile s32 D_00239810;
+extern volatile s32 gFieldVSyncCount;
 extern s8 gFieldExit;
 extern s8 D_00239807;
 extern s32 D_00239E90;
@@ -73,28 +73,28 @@ s32 FieldMain(s32 arg0, s32 arg1) {
     func_001F91E8();
     D_0023936C = 1;
     for (;;) {
-        D_00239810 = 0;
-        start = func_0025F5F8();
-        gFieldPad = (*(s32 (**)(s32)) func_002510F8Slot)(1);
+        gFieldVSyncCount = 0;
+        start = syTmrGetCount();
+        gFieldPad = (*(s32 (**)(s32)) padGetPeripheralSlot)(1);
         if (FieldFrameTick() < 0) {
             break;
         }
-        D_00239E90 = func_0025F5A0(start, func_0025F5F8());
+        D_00239E90 = syTmrDiffCount(start, syTmrGetCount());
         if (gFieldExit == 1) {
             break;
         }
         if (D_00239807 == 1) {
-            while (D_00239810 == 0) {
+            while (gFieldVSyncCount == 0) {
                 /* emits nothing; keeps the address in the register the disc has */
                 if (gFieldExit) {
                 }
             }
         }
-        func_00250720();
+        vmsLcdUpdateBoot();
         njWaitVSync();
     }
     njSetVSyncFunction(0);
-    func_001F94E8();
+    FieldShutdown();
     **(s32 **) 0x104010 = 0;
     func_001B51A8(0);
     (*(void (**)(char *, s32)) scePrintfSlot)(D_00244478, gFieldNextProgram | 0x10000);

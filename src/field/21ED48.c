@@ -6,7 +6,7 @@
 extern s32 D_0023AF58;
 extern s32 D_0023AF54;
 extern s8 D_0023AF4C;
-extern s32 func_002177A0(FieldNode *, s32, s32);
+extern s32 ModelNodeApplyTransform(FieldNode *, s32, s32);
 
 s32 FieldNodeGetMotionMatrix(FieldNode *node, FieldNode *target, void *arg) {
     s32 state;
@@ -30,8 +30,8 @@ retry:
                 MtxScaleV(node->scale);
             }
         } else {
-            func_002177A0(node, D_0023AF58, D_0023AF54);
-            func_0025CB38();
+            ModelNodeApplyTransform(node, D_0023AF58, D_0023AF54);
+            njCnkNextMotionNode();
             D_0023AF54 += D_0023AF4C * 8;
         }
         if (node == target) {

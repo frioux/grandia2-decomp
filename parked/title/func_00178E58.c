@@ -10,7 +10,7 @@ typedef struct {
 extern Entry178E58 *CardGetPort(s32);
 extern s32 func_001852C8();
 
-void func_00178E58(void) {
+void TitlePrintDebugInfo(void) {
     s32 x;
     s32 y;
     s32 i;

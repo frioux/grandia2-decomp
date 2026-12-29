@@ -36,11 +36,11 @@ extern PerfStats D_0023A240;
 extern s32 D_00245888;
 extern s32 D_0024588C;
 
-char *func_001FEFD0(void);
+char *FieldMapVersionString(void);
 void func_0021A548(s32 value);
 s32 func_0021A558(void);
 
-#define PerfCounter (*(u32 (**)(s32))func_00256D48Slot)
+#define PerfCounter (*(u32 (**)(s32))njCalcTextureSlot)
 
 void DebugPerformancePage(void) {
     s32 a;
@@ -121,7 +121,7 @@ void DebugPerformancePage(void) {
     njPrint(0x1A0004, STR_0023C4A8, D_00239E8C);
     njPrint(0x1A0005, STR_0023C4B8, STR_0023C4C8);
     njPrint(0x1A0006, STR_0023C4D8, STR_0023C4E8);
-    njPrint(0x1A0007, STR_0023C4F8, func_001FEFD0());
+    njPrint(0x1A0007, STR_0023C4F8, FieldMapVersionString());
     (*((s32 (**)(s32, const char *)) njPrintCSlot))((D_0024588C + 4) | 0x10000, STR_0023C508);
     njPrint(0x20004, STR_0023C510, D_00236490[D_00239808 & 1]);
     njPrintC(0x20005, STR_0023C520);
@@ -142,9 +142,9 @@ void DebugPerformancePage(void) {
     njPrintC(0x180009, STR_0023C5C0);
     njPrint(0x18000A, STR_0023C5D0, a);
     njPrint(0x18000B, STR_0023C5E0, b);
-    busy = (*((u32 (**)(s32)) func_00256D48Slot))(0);
-    total = (*((u32 (**)(s32)) func_00256D48Slot))(2);
-    other = (*((u32 (**)(s32)) func_00256D48Slot))(1);
+    busy = (*((u32 (**)(s32)) njCalcTextureSlot))(0);
+    total = (*((u32 (**)(s32)) njCalcTextureSlot))(2);
+    other = (*((u32 (**)(s32)) njCalcTextureSlot))(1);
     njPrintC(0x18000D, STR_0023C5F0);
     njPrint(0x18000E, STR_0023C600, busy, total);
     njPrint(0x18000F, STR_0023C618, other);

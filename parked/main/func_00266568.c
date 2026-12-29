@@ -41,7 +41,7 @@ typedef struct  {
 extern double sin(double);
 extern double cos(double);
 
-void func_00266568(Object *obj, Point *pos, s32 index, Corner *out, u32 color) {
+void thSpriteCalcCorners(Object *obj, Point *pos, s32 index, Corner *out, u32 color) {
     Sprite *sprite = obj->sprite;
     Frame *f = &sprite->frames[index];
     f32 w = f->w * sprite->sx;

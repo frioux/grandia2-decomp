@@ -1,6 +1,6 @@
 #include "common.h"
 
-void func_002152D0(f32 *v, f32 s) {
+void VecScaleDraw(f32 *v, f32 s) {
     *v++ *= s;
     *v++ *= s;
     *v *= s;

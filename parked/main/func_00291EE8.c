@@ -44,7 +44,7 @@ inline static s32 Scale(s32 at, s32 lo, s32 hi, u32 range) {
     return ((s32) ((t >= 0.0f) ? (t + 0.5f) : (t - 0.5f))) + lo;
 }
 
-void func_00291EE8(Slider *s) {
+void dbgSliderDrag(Slider *s) {
     s32 old;
     if (!(dbgPointer.held & 1)) {
         s->flags = (s->flags & (~0x80)) ^ 2;

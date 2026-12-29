@@ -7,7 +7,7 @@ extern void func_00178E28(void);
 s32 func_001850A8(s32 a, s32 b, s32 c) {
     s32 result;
 
-    while (func_002550A0() != 0) {
+    while (gdFsGetReadingFile() != 0) {
         if (func_00179BA8() == 1) {
             func_00178E28();
         }

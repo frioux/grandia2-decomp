@@ -1,17 +1,17 @@
 /* score 36705: a compiling draft from the disc's code, not yet worked on. */
 #include "common.h"
 
-s32 func_00261760(void *, s64, s32, s64);
-s32 func_00262DF8();
-s32 func_00267AC0(f32 *, s32);
+s32 njCnkShapeGetVertex(void *, s64, s32, s64);
+s32 thCnkVlistHasVertexNF();
+s32 thTransformVertexNormal(f32 *, s32);
 s32 scePrintf(s32 *, s16 *, s16 *, s32);
-extern s32 D_002E6C0C;
+extern s32 njVertexBuffer;
 extern s32 D_002E6C14;
 extern s32 D_002E706C;
 extern s32 D_002E7070;
 extern s32 D_002E71B4;
 
-s32 func_00262E48(s16 *arg0, s32 arg1, s32 arg2) {
+s32 thCnkVlistDraw(s16 *arg0, s32 arg1, s32 arg2) {
     s32 sp18;
     s32 sp14;
     s32 sp8;
@@ -109,11 +109,11 @@ s32 func_00262E48(s16 *arg0, s32 arg1, s32 arg2) {
     void *temp_v1_4;
     void *var_v1;
     sp64 = arg2;
-    sp6C = D_002E6C0C;
+    sp6C = njVertexBuffer;
     sp70 = arg0;
     sp60 = arg1;
     if (arg2 == 0) {
-        var_v0 = func_00262DF8();
+        var_v0 = thCnkVlistHasVertexNF();
     } else {
         var_v0 = 1;
     }
@@ -202,7 +202,7 @@ s32 func_00262E48(s16 *arg0, s32 arg1, s32 arg2) {
                                     var_s0_2 = ((s16 *) (((u8 *) temp_s0_5) + 4)) + 4;
                                     *((f32 *) (((s8 *) temp_s1) + 0x14)) = (f32) (*((f32 *) (((s8 *) temp_s0_5) + 4)));
                                     spB0 = var_t3;
-                                    var_t3 += func_00267AC0(temp_s1, 0);
+                                    var_t3 += thTransformVertexNormal(temp_s1, 0);
                                     *((f32 *) (((s8 *) temp_s1) + 0)) *= temp_f20;
                                     *((f32 *) (((s8 *) temp_s1) + 4)) = (f32) ((*((f32 *) (((s8 *) temp_s1) + 4))) * temp_f20);
                                     *((f32 *) (((s8 *) temp_s1) + 8)) = (f32) ((*((f32 *) (((s8 *) temp_s1) + 8))) * temp_f20);
@@ -220,7 +220,7 @@ s32 func_00262E48(s16 *arg0, s32 arg1, s32 arg2) {
                                     var_s0_2 = ((s16 *) (((u8 *) temp_s0_9) + 4)) + 4;
                                     sp34 = *((f32 *) (((s8 *) temp_s0_9) + 4));
                                     spB0 = var_t3;
-                                    var_t3 = spB0 + func_00267AC0(&sp20, 0);
+                                    var_t3 = spB0 + thTransformVertexNormal(&sp20, 0);
                                     *((f32 *) (((s8 *) temp_s1) + 0)) += sp20 * temp_f20;
                                     *((f32 *) (((s8 *) temp_s1) + 4)) = (f32) ((*((f32 *) (((s8 *) temp_s1) + 4))) + (sp24 * temp_f20));
                                     *((f32 *) (((s8 *) temp_s1) + 8)) = (f32) ((*((f32 *) (((s8 *) temp_s1) + 8))) + (sp28 * temp_f20));
@@ -302,7 +302,7 @@ s32 func_00262E48(s16 *arg0, s32 arg1, s32 arg2) {
                                 sp90 = (s64) var_t0;
                                 spA0 = (s64) var_t1;
                                 spB0 = var_t3;
-                                temp_v1_3 = func_00261760(sp, (s64) var_t0, temp_s2_2, (s64) var_a3);
+                                temp_v1_3 = njCnkShapeGetVertex(sp, (s64) var_t0, temp_s2_2, (s64) var_a3);
                                 switch (temp_v1_3) {
                                     case 3:
                                         *((s32 *) 0xBB8B04) = 2;
@@ -393,7 +393,7 @@ s32 func_00262E48(s16 *arg0, s32 arg1, s32 arg2) {
                                 *((f32 *) (((s8 *) var_s1) + 0x14)) = (f32) (*((f32 *) (((s8 *) temp_s0_26) + 4)));
                                 spB0 = var_t3;
                                 var_s1 += 0x10;
-                                var_t3 += func_00267AC0(temp_a0_3, 0);
+                                var_t3 += thTransformVertexNormal(temp_a0_3, 0);
                             }
                             while (var_s4_6 < temp_s7);
                         } else {

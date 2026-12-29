@@ -3,8 +3,8 @@
 extern char D_003FC278[];
 extern void scePrintf(char *);
 extern char D_003FC290[];
-extern s32 D_002E6BD8;
-extern s32 D_002E7150;
+extern s32 njControl3DFlags;
+extern s32 njControl3DToggleBits;
 extern f32 cosf(f32);
 
 void njColorClampMode(void) {
@@ -17,10 +17,10 @@ void njCombination(void) {
 
 void njControl3D(s32 arg0) {
     if (arg0 & 0x40000000) {
-        D_002E7150 ^= arg0 & 0x3FF00000;
+        njControl3DToggleBits ^= arg0 & 0x3FF00000;
         return;
     }
-    D_002E6BD8 = arg0;
+    njControl3DFlags = arg0;
 }
 
 f32 njCos(s32 x) {

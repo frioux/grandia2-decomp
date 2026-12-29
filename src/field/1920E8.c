@@ -31,7 +31,7 @@ s32 ScriptVarCompare(u8 width, u16 offset, u32 value, u8 op);
 /* A script's variable command: a u16 of operation (top 3 bits) and offset,
  * then an operand of `width`'s size. 0 writes, 1 is ScriptVarAdd, the rest
  * compare and are skipped once the condition is false. */
-u8 *MsgVarCommand(u8 *p, s8 width) {
+u8 *EvtScnrOpVar(u8 *p, s8 width) {
     u16 word;
     u16 half;
     u32 value;

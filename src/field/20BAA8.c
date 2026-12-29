@@ -1,7 +1,7 @@
 #include "common.h"
 #include "slots.h"
 
-extern void *func_0020D248();
+extern void *PartyGetMemberById();
 extern s8 D_248580;
 
 typedef struct {
@@ -12,7 +12,7 @@ typedef struct {
 void func_0020BAA8(s32 arg0) {
     s32 *var_a0;
     S20BAA8_temp_v0 *temp_v0;
-    temp_v0 = func_0020D248();
+    temp_v0 = PartyGetMemberById();
     if (temp_v0 != 0) {
         njReleaseTexture(*((s32 *) (((u8 *) (temp_v0->unk24)) + 0x64)));
         var_a0 = &D_248580;

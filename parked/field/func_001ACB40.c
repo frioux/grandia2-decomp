@@ -28,13 +28,13 @@ void TextDrawSjis(s32 text, u8 *window, s32 line, s32 flags);
 void TextDrawSjisProportional(s32 text, u8 *window, s32 line, s32 flags);
 void MenuDrawHelp(void);
 void MenuDrawEntryName(Record *record, Entry *entry);
-void func_001ACB18(s32 id);
-u8 *func_00204360(s32 id);
+void MenuDrawCardMessage(s32 id);
+u8 *McGetWork(s32 id);
 
-void func_001ACB40(void) {
+void MenuCardSetupText(void) {
     s32 id = gMenuState[0xC8 / 4];
     s32 row = gMenuState[0xC0 / 4];
-    Entry *entry = (Entry *)(func_00204360(id) + 0x14);
+    Entry *entry = (Entry *)(McGetWork(id) + 0x14);
 
     switch (gMenuPage) {
     case 0xE000:
@@ -45,7 +45,7 @@ void func_001ACB40(void) {
         TextDrawSjisProportional(D_002386C0[0x0 / 4], gMenuTextTexList, 0xe, 0x100);
         TextDrawSjis(D_002386C0[0x1c / 4], gMenuTextTexList, 0xf, 0x100);
         MenuDrawHelp();
-        func_001ACB18(id);
+        MenuDrawCardMessage(id);
     case 0xE001:
         TextDrawSjisProportional(D_002386C0[0x10 / 4], gMenuTextTexList, 0x6, 0x200);
         if (gMenuPage == 0xE000) {
@@ -77,7 +77,7 @@ void func_001ACB40(void) {
         TextDrawSjis(D_002386C0[0x2c / 4], gMenuTextTexList, 0xf, 0x100);
         TextDrawSjisProportional(D_002386C0[0x24 / 4], gMenuTextTexList, 0x6, 0x200);
         TextDrawSjisProportional(D_002386C0[0x30 / 4], gMenuTextTexList, 0xb, 0x80);
-        func_001ACB18(id);
+        MenuDrawCardMessage(id);
         break;
     case 0xE810:
         TextDrawSjisProportional(D_002386E8, gMenuTextTexList, 6, 0x200);

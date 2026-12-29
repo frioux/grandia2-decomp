@@ -10,8 +10,8 @@ extern s32 IniReadDecimal();
 extern s32 IniReadHex();
 extern s32 IniReadWord();
 extern s8 *IniLineEnd();
-extern s32 func_00207BD8();
-extern s32 func_00207D00();
+extern s32 FieldGdFsRead();
+extern s32 FieldGdFsOpen();
 extern s32 D_002396D0;
 extern s32 D_002396D4;
 extern s8 D_002396D8;
@@ -22,7 +22,7 @@ extern u8 D_002396E8;
 extern u8 D_002396EC;
 extern s8 D_002396F0;
 extern s8 D_002396F1;
-extern s8 D_002397FD;
+extern s8 gDebugEnabled;
 extern s8 D_00239800;
 extern s8 D_00239808;
 extern s32 D_0023A348;
@@ -63,14 +63,14 @@ void func_00206CA8(void) {
     var_s5 = 0;
     temp_a1 = D_0023A348;
 loop_1:
-    temp_v0 = func_00207D00(STR_00244B08, temp_a1);
+    temp_v0 = FieldGdFsOpen(STR_00244B08, temp_a1);
     if (temp_v0 != 0) {
-        (*(s32 (**)())func_00254F70Slot)(temp_v0, sp);
-        (*(s32 (**)())func_00254F60Slot)(temp_v0, &sp4);
+        (*(s32 (**)())gdFsGetFileSizeSlot)(temp_v0, sp);
+        (*(s32 (**)())gdFsGetFileSctSizeSlot)(temp_v0, &sp4);
         if (var_s5 == 0) {
             var_s5 = FieldHeapAlloc(sp4 << 0xB, sp4);
         }
-        temp_s0 = func_00207BD8(temp_v0, sp4, var_s5);
+        temp_s0 = FieldGdFsRead(temp_v0, sp4, var_s5);
         (*(s32 (**)())gdFsCloseSlot)(temp_v0);
         if (temp_s0 == 0) {
             temp_s6 = var_s5 + (*(s32 *)(sp + 0x0));
@@ -151,11 +151,11 @@ loop_24:
                     if ((*(s32 (**)())strncmpSlot)(var_s1, STR_00244B80, 5) == 0) {
                         temp_s1_3 = IniReadWord(IniSkipAssign(var_s1 + 5, STR_00244B88), &spC);
                         if ((*(s32 (**)())strncmpSlot)((u32) spC, &D_00244B60, 2) == 0) {
-                            D_002397FD = 1;
+                            gDebugEnabled = 1;
                         }
                         var_a0_2 = temp_s1_3;
                         if ((*(s32 (**)())strncmpSlot)((u32) spC, &D_00244B68, 3) == 0) {
-                            D_002397FD = 0;
+                            gDebugEnabled = 0;
                         }
                         goto block_84;
                     }

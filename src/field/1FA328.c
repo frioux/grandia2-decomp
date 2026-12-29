@@ -13,40 +13,40 @@ typedef struct {
 } Pad;
 
 extern Pad *gFieldPad2;
-extern s8 D_002397FD;
+extern s8 gDebugEnabled;
 extern void EvtSystemFlagSet(s32, s32, s32);
 extern s32 ScriptFlagTestBit(s32, s32, s32);
 
-void func_001FA330(void) {
+void FieldDebugToggle(void) {
     if ((gFieldPad2->held & 0x202) == 0x202 && (gFieldPad2->pressed & 8)) {
-        if (D_002397FD == 1) {
-            D_002397FD = 0;
+        if (gDebugEnabled == 1) {
+            gDebugEnabled = 0;
             EvtSystemFlagSet(0x19, 7, 0);
         } else if (ScriptFlagTestBit(0x19, 6, 1) != 0) {
-            D_002397FD = ~D_002397FD & 1;
-            EvtSystemFlagSet(0x19, 7, D_002397FD);
+            gDebugEnabled = ~gDebugEnabled & 1;
+            EvtSystemFlagSet(0x19, 7, gDebugEnabled);
         }
     }
 }
 
 extern void SndUpdateSlots(void);
-extern void func_001A8CB0(void);
+extern void MenuApplyScreenOffset(void);
 extern void FieldDebugMenu(void);
 extern void func_001F7510(void);
-extern void func_001F8288(void);
+extern void FieldSoftReset(void);
 extern void FieldStateBoot(void);
 extern s32 FieldStateMapChange(void);
 extern s32 FieldStateMapChange1000(void);
 extern void FieldStateMap1000(void);
 extern s32 FieldStatePlay(void);
-extern void func_001FAAF8(void);
-extern void func_001FABC0(void);
+extern void FieldDrawLoadingSign(void);
+extern void FieldFreeLoadingSign(void);
 extern void FieldStateBattle(void);
 extern s32 FieldGetState(void);
-extern s32 func_00207778(void);
+extern s32 FieldErrorGet(void);
 extern void FieldReadUpdate(void);
 extern void func_00221FF0(void);
-extern void func_00222188(void);
+extern void FogRestore(void);
 extern s32 D_00239440;
 
 /* One frame of the field: docs/binaries.md. */
@@ -55,35 +55,35 @@ s32 FieldFrameTick(void) {
     Pad *pad;
 
     (*(s32 (**)(void)) sdUpdateSlot)();
-    func_00222188();
-    func_001A8CB0();
+    FogRestore();
+    MenuApplyScreenOffset();
     state = FieldGetState();
-    gFieldPad2 = pad = (*(Pad *(**)(s32)) func_0025EAD0Slot)(6);
-    func_001FA330();
+    gFieldPad2 = pad = (*(Pad *(**)(s32)) pdGetPeripheralSlot)(6);
+    FieldDebugToggle();
     if (func_001FA328() == 1) {
-        func_001F8288();
+        FieldSoftReset();
     }
-    if (func_00207778() != 0) {
+    if (FieldErrorGet() != 0) {
         (*(void (**)(s32, char *)) njPrintCSlot)(0xF000A, STR_002445F8);
         return 0;
     }
-    if (D_002397FD == 1) {
+    if (gDebugEnabled == 1) {
         FieldDebugMenu();
     }
     switch (state) {
     case 0:
         FieldStateBoot();
-        func_001FAAF8();
+        FieldDrawLoadingSign();
         break;
     case 1:
         FieldStateMapChange();
         if (D_00239440 == 0) {
-            func_001FAAF8();
+            FieldDrawLoadingSign();
         }
         break;
     case 2:
         if (D_00239440 == 0) {
-            func_001FABC0();
+            FieldFreeLoadingSign();
         }
         D_00239440 = 1;
         FieldStatePlay();

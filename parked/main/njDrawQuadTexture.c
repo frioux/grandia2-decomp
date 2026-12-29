@@ -33,13 +33,13 @@ typedef struct  {
     f32 v1;
     u32 color1;
 } Pair;
-extern s32 D_002E7184;
-extern s32 D_002E7188;
+extern s32 njDisplayOffsetX;
+extern s32 njDisplayOffsetY;
 extern s32 njDrawFlags;
 extern u32 njQuadGbix;
 extern u32 njQuadColor;
-extern f32 func_0026A9B8(void);
-extern s32 func_00273410(s32);
+extern f32 thInvDepth2D(void);
+extern s32 thTexMemListFind(s32);
 extern void __th_PolygonEntry(s32, s32, void *, s32, s32);
 
 inline static void Fill(Pair *pair, f32 *r, f32 z, u32 color) {
@@ -59,13 +59,13 @@ inline static void Fill(Pair *pair, f32 *r, f32 z, u32 color) {
 
 void njDrawQuadTexture(f32 *r) {
     s32 entry = 0;
-    f32 ox = ((f32) D_002E7184) + 2048.0f;
+    f32 ox = ((f32) njDisplayOffsetX) + 2048.0f;
     f32 oy;
     Pair pair;
     if (((r[0] + ox) < 0.0f) || ((r[2] + ox) > 4095.9375f)) {
         return;
     }
-    oy = ((f32) D_002E7188) + 2048.0f;
+    oy = ((f32) njDisplayOffsetY) + 2048.0f;
     if (((r[1] + oy) < 0.0f) || ((r[3] + oy) > 4095.9375f)) {
         return;
     }
@@ -84,9 +84,9 @@ void njDrawQuadTexture(f32 *r) {
     if ((r[1] > 480.0f) && (r[3] > 480.0f)) {
         return;
     }
-    Fill(&pair, r, func_0026A9B8(), njQuadColor);
+    Fill(&pair, r, thInvDepth2D(), njQuadColor);
     if (njQuadGbix != 0xFFFFFFFF) {
-        entry = func_00273410(njQuadGbix);
+        entry = thTexMemListFind(njQuadGbix);
     }
     {
         s32 blend = njDrawFlags & 2;

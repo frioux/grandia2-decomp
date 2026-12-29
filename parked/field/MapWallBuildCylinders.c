@@ -23,7 +23,7 @@ typedef struct {
 } Position;
 
 extern Node *MapWallAllocCylinder(void);
-extern void func_001DB830(Node *);
+extern void MapWallAdd(Node *);
 
 void MapWallBuildCylinders(PointRecord *record, s32 count) {
     PointRecord *copy;
@@ -44,7 +44,7 @@ void MapWallBuildCylinders(PointRecord *record, s32 count) {
         position->pad4 = 0;
         position->y = (*through)->y;
         record++;
-        func_001DB830(node);
+        MapWallAdd(node);
         } while (count != 0);
     }
 }

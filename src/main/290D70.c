@@ -2,6 +2,6 @@
 
 extern u8 dbgWindows[];
 
-u8 *func_00290D70(void) {
+u8 *dbgWindowGetRoot(void) {
     return dbgWindows;
 }

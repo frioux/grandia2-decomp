@@ -33,7 +33,7 @@ extern f32 D_00246D78;
 extern f32 D_00246D7C;
 extern f32 D_00246D80;
 
-s32 func_001D1870(f32 *at, Box1D15A8 *box, f32 reach) {
+s32 AreaTriggerBoxFacing(f32 *at, Box1D15A8 *box, f32 reach) {
     f32 v[4];
     f32 w[4];
     f32 c[4];

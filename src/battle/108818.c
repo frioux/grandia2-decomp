@@ -40,7 +40,7 @@ void func_00108818(void) {
                 func_002590D8(buffer, x, D_00161AA8 - D_00165720 + D_00165720 * scale);
             }
         }
-        func_0025CCC8(D_001618A0);
+        njSetFogTable(D_001618A0);
         D_0016189C = 0;
     }
 }

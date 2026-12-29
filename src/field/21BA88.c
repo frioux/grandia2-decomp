@@ -38,7 +38,7 @@ extern void func_00216848(S21B808 *, s32, s32, f32, S23B040 *);
 extern void MtxTransformFull(f32 *, f32 *);
 extern S21B808Part *func_0021C850(S21B808 *, s32);
 extern s32 func_00214B68(f32 *, f32);
-extern f32 func_001DD530(f32 *);
+extern f32 MapPolyGroundHeight(f32 *);
 
 void func_0021BA88(S21B808 *obj, s32 useGround, f32 radius) {
     float new_var; /* matching quirk */
@@ -95,7 +95,7 @@ void func_0021BA88(S21B808 *obj, s32 useGround, f32 radius) {
     half *= 0.5f;
     model->scale[index] = (model->scale[0] = half);
     if (useGround) {
-        f32 ground = func_001DD530(obj->from);
+        f32 ground = MapPolyGroundHeight(obj->from);
         model->position[1] -= obj->from[1] - ground;
     }
     visible = func_00214B68(model->position, radius);

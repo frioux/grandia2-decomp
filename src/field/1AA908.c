@@ -27,7 +27,7 @@ void EvtScnrFlagSet(s32 flag, s32 value);
 
 /* Removes from this frame's buttons those that the running script does not
  * allow, and forgets the script's marks once the allowed one is used. */
-void func_001AA908(void) {
+void MenuTutorialFilterInput(void) {
     u32 buttons = gFieldPad->pressed;
     s32 i;
 

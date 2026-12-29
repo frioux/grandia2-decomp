@@ -103,8 +103,8 @@ typedef struct OccEntry {
 struct OccCond;
 struct OccEntry;
 s32 CamScrStart(s32);
-void func_001EE298(struct OccEntry *);
-void func_001EE298(OccEntry *o) {
+void OccCamScriptForward(struct OccEntry *);
+void OccCamScriptForward(OccEntry *o) {
     OccCamScript *s = (( OccCamScript *)((u8 *)(o) + 0x20));
     if (s->mode == 0) {
         CamScrStart(s->script);

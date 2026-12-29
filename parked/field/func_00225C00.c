@@ -29,8 +29,8 @@ extern s32 D_0024978C;
 extern s32 D_00249790[4];
 extern void FileChunkParse(s32, s32, s32);
 extern void func_00233A88(s32);
-extern void func_00233D00(void *);
-extern u8 *func_00234328(s32);
+extern void TexEntryLoad(void *);
+extern u8 *TexEntryFindOrFree(s32);
 
 void func_00225C00(s32 arg0) {
     S225C00Chunk *chunk;
@@ -74,7 +74,7 @@ void func_00225C00(s32 arg0) {
                 data = chunk->data;
                 D_00249788 = *((s32 *) data);
                 func_00233A88(D_00249788);
-                func_00233D00(data - 8);
+                TexEntryLoad(data - 8);
                 loaded = 1;
                 break;
             }
@@ -85,10 +85,10 @@ void func_00225C00(s32 arg0) {
             if (found == index) {
                 data = chunk->data;
                 bank = (*((u8 *(**)(s32)) memAllocSlot))(*((s32 *) data));
-                (*((void (**)(u8 *, u8 *)) func_00251D88Slot))(bank, data + 4);
+                (*((void (**)(u8 *, u8 *)) sysLzExpandSlot))(bank, data + 4);
                 D_00249788 = *temp_new;
                 func_00233A88(D_00249788);
-                func_00233D00(bank);
+                TexEntryLoad(bank);
                 (*((void (**)(u8 *)) memFreeSlot))(bank);
                 loaded = 1;
                 break;
@@ -103,7 +103,7 @@ void func_00225C00(s32 arg0) {
     if (loaded) {
         u8 *info;
         D_0023B290 = 1;
-        info = func_00234328(D_00249788);
+        info = TexEntryFindOrFree(D_00249788);
         do {
         }
         while (0);

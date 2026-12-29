@@ -3,7 +3,7 @@
 extern void *FldMoveCmdAlloc();
 extern void FldMoveCmdGlobalAppend(void *);
 
-s16 func_001F7B20(s32 arg0) {
+s16 FldMoveCmdGlobalAdd21(s32 arg0) {
     void *temp_v0;
 
     temp_v0 = FldMoveCmdAlloc();

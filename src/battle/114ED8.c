@@ -25,7 +25,7 @@ void func_00114ED8(void) {
 
     if (D_00161894 != 0) {
         func_00256BB8();
-        func_00256810();
+        movUpdate();
         if (btlMoviePlayer != 0) {
             status = btlMoviePlayer->funcs->getStatus(btlMoviePlayer);
             if ((u32)(status - 3) < 2) {

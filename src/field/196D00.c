@@ -7,7 +7,7 @@ extern u8 *D_00236E34;   /* the map's message data */
 u8 *EvtScnrReadU16(u8 *p, u16 *value); /* reads a little-endian u16 */
 
 /* Script command 3: jumps. The high nibble of the first operand says how. */
-u8 *MsgCommandJump(u8 *p) {
+u8 *EvtScnrOpJump(u8 *p) {
     u16 offset;
     u8 op;
 

@@ -66,7 +66,7 @@ extern u16 gMsgCharDelay;   /* text speed, frames a step */
 extern u16 D_00237292;
 extern u8 D_002397C8[];
 extern MsgFade D_00236DC8;
-extern PortraitRecord D_002381D0[];
+extern PortraitRecord gMenuTutorialArrows[];
 
 u8 *EvtScnrReadU16(u8 *p, u16 *value);
 u8 *EvtScnrReadU32(u8 *p, s32 *value);
@@ -77,7 +77,7 @@ void MsgPlayChannelSound(u8 channel, s16 sound, u8 volume);
 void MsgPortraitSet(u8 face, u8 side);
 void MsgPageBreak(void);
 void MsgNewLine(void);
-void MsgSystemBox(void);
+void MsgCodeWinNotice(void);
 void MsgNextSpeaker();
 void MsgArrowShow(u16 kind, u16 where);
 void SaveWordAdd(s32 value);
@@ -311,13 +311,13 @@ void MsgPageCode(u8 code, u16 next) {
         case 0x11:
             arg[1] = *p++;
             if (arg[1] < 8) {
-                (arg[1] + D_002381D0)->unk7 = 0;
+                (arg[1] + gMenuTutorialArrows)->unk7 = 0;
             }
             break;
         case 0x12:
             arg[1] = *p++;
             if (arg[1] < 8) {
-                (arg[1] + D_002381D0)->unk7 = -1;
+                (arg[1] + gMenuTutorialArrows)->unk7 = -1;
             }
             break;
         }
@@ -344,7 +344,7 @@ void MsgPageCode(u8 code, u16 next) {
         } else if (arg[0] == 0x40) {
             MsgChoiceBegin();
         } else if (arg[0] == 0x80) {
-            MsgSystemBox();
+            MsgCodeWinNotice();
         } else if (gMsgBoxKind != 0xFF) {
             MsgNextSpeaker(arg[0]);
         }

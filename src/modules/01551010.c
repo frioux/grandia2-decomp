@@ -44,7 +44,7 @@ void func_01551010(s32 a0) {
     njSetTextureNum(1);
     njColorBlendingMode(0, 8);
     njColorBlendingMode(1, 10);
-    func_00258EB0(1);
+    njDrawTexture3DHExStart(1);
     v8 = (a0 + 4);
     v4 = 0;
     while (v4 < 17) {
@@ -76,7 +76,7 @@ void func_01551010(s32 a0) {
                 v3D0.w = (v3D0.w + 1);
             }
             v3B0 = v30;
-            func_00258E60(((u8 *)v10), 34);
+            njDrawTexture3DHExSetData(((u8 *)v10), 34);
         }
         v4 = (v4 + 1);
         v8 = (v8 + 64);
@@ -101,16 +101,16 @@ void func_01551010(s32 a0) {
                 v3D4.w = (v3D4.w + 1);
             }
             v3B0 = v30;
-            func_00258E60(((u8 *)v10), 34);
+            njDrawTexture3DHExSetData(((u8 *)v10), 34);
         }
         v4 = (v4 + 1);
         v8 = (v8 + 64);
     }
-    func_00258E40();
+    njDrawTexture3DHExEnd();
     njColorBlendingMode(0, 8);
     njColorBlendingMode(1, 6);
     njSetTextureNum(0);
-    func_00258EB0(1);
+    njDrawTexture3DHExStart(1);
     v3D0.w = (a0 + 4);
     v440[0] = 0.25f;
     v440[1] = -1.0f;
@@ -144,5 +144,5 @@ void func_01551010(s32 a0) {
         v3D4.w = (v3D4.w + 1);
         v3D0.w = (v3D0.w + 64);
     }
-    func_00258E40();
+    njDrawTexture3DHExEnd();
 }

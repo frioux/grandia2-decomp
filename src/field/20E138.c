@@ -9,7 +9,7 @@ typedef struct {
     f32 unk8;
 } S20E138_arg0;
 
-void func_0020E138(S20E138_arg0 *arg0) {
+void VecRotateQuarterDirObjRes(S20E138_arg0 *arg0) {
     f32 temp_f0;
 
     temp_f0 = -arg0->unk8;
@@ -23,7 +23,7 @@ typedef struct {
     f32 unk8;
 } S20E150_arg0;
 
-void func_0020E150(S20E150_arg0 *arg0) {
+void VecNormalizeDirObjRes(S20E150_arg0 *arg0) {
     f32 temp_f0;
     temp_f0 = InvSqrt(VuVecDot(arg0, arg0));
     arg0->unk0 = (f32) ((arg0->unk0) * temp_f0);

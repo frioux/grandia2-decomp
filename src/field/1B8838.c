@@ -5,11 +5,11 @@
 #define njTextureShading (((void (**)(s32))njTextureFilterModeSlot)[0])
 
 extern u16 *evtMsgTileGrid;
-extern NJS_TEXLIST D_002397C0;
+extern NJS_TEXLIST gMsgTexList;
 extern NJS_TEXANIM *D_00239894;
 
 /* draws the grid of background tiles, a run of equal tiles as one wide sprite */
-void func_001B8838(void) {
+void MsgTileGridDraw(void) {
     NJS_SPRITE sprite;
     u16 *tiles = evtMsgTileGrid;
     u8 x;
@@ -20,7 +20,7 @@ void func_001B8838(void) {
     njTextureShading(0);
     njColorBlendingMode(0, 8);
     njColorBlendingMode(1, 6);
-    sprite.tlist = &D_002397C0;
+    sprite.tlist = &gMsgTexList;
     sprite.tanim = D_00239894;
     sprite.sy = 1.0f;
     sprite.p.z = 0.0f;

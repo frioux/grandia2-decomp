@@ -6,10 +6,10 @@ extern char D_003FBEC8[];
 extern char D_003FBEE0[];
 extern char D_003FBEF8[];
 extern char D_003FBF10[];
-extern void _cleanup(s32);
-extern void func_00268540(s32, s32);
-extern void func_0025CAF8(s32);
-extern void func_00268700(s32, s32);
+extern void thCnkLightSet(s32);
+extern void thCnkDrawModel(s32, s32);
+extern void njCnkStartMotion(s32);
+extern void thCnkDrawMotionTree(s32, s32);
 
 void njCnkDrawMotion(void) {
     scePrintf(D_003FBEB0);
@@ -32,12 +32,12 @@ void njCnkDrawShapeMotionLink(void) {
 }
 
 void njCnkEasyDrawModel(s32 arg0) {
-    _cleanup(0x16);
-    func_00268540(arg0, 0);
+    thCnkLightSet(0x16);
+    thCnkDrawModel(arg0, 0);
 }
 
 void njCnkEasyDrawMotion(s32 arg0, s32 arg1) {
-    func_0025CAF8(arg1);
-    _cleanup(0x16);
-    func_00268700(arg0, 0);
+    njCnkStartMotion(arg1);
+    thCnkLightSet(0x16);
+    thCnkDrawMotionTree(arg0, 0);
 }

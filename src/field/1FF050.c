@@ -11,18 +11,18 @@ extern s32 D_00239590;
 extern s32 D_0023959C;
 extern s32 gFieldMap;
 
-s32 func_001FF050(void) {
+s32 FieldMapGetData(void) {
     return gFieldMapData;
 }
 
-void func_001FF060(void) {
+void FieldMapCacheSave(void) {
     if (gFieldCache == 0) {
         gFieldCacheState = 1;
         gFieldCacheMap = 0xFFFF;
         gFieldCache = FieldHeapAlloc(0x100000);
     }
     if (D_00239590 > 0) {
-        (*((s32 (**)(s32, s32, u32)) func_0025A348Slot))(gFieldCache, D_00239504, ((u32) (((((s32) (D_00239590 - 1)) >> 0xB) + 1) << 0xB)) >> 5);
+        (*((s32 (**)(s32, s32, u32)) njMemCopySQSlot))(gFieldCache, D_00239504, ((u32) (((((s32) (D_00239590 - 1)) >> 0xB) + 1) << 0xB)) >> 5);
         D_0023959C = D_00239590;
         gFieldCacheState |= 1;
         gFieldCacheMap = gFieldMap;

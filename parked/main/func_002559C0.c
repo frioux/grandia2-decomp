@@ -2,31 +2,31 @@
 #include "common.h"
 
 extern s32 func_00255940();
-extern s32 func_002604D8();
+extern s32 vifDirectBegin();
 
 s32 func_00255940();
 s32 func_0025FF88(s32, s32);
-s32 func_00260408(s64);
-s32 func_002604D8();
-s32 func_00260530(s32 *, s32);
-s32 func_00260590(s32);
-s32 func_00260808();
-s32 func_00260A08(s32, s32);
-s32 func_00260A40();
-s32 func_00260A80();
-extern s32 D_00401870;
-extern f32 D_00401874;
-extern f32 D_00401878;
+s32 vifAddFlusha(s64);
+s32 vifDirectBegin();
+s32 vifDirectAddQwords(s32 *, s32);
+s32 vifDirectSetCount(s32);
+s32 vifDirectEnd();
+s32 vifAddRefTag(s32, s32);
+s32 vifAddCntTag();
+s32 vifCloseDmaTag();
+extern s32 movTextureBase;
+extern f32 movPosX;
+extern f32 movPosY;
 extern f32 D_0040187C;
 extern f32 D_00401880;
-extern f32 D_00401884;
+extern f32 movDepth;
 extern s32 D_00401888;
-extern s32 D_0040188C;
-extern s32 D_00401890;
+extern s32 movHalfWidth;
+extern s32 movHalfHeight;
 extern s32 D_40A760;
-extern s32 D_40B7E0;
+extern s32 movDrawColor;
 
-void func_002559C0(s32 arg0, s32 arg1, s32 arg2) {
+void movDrawFrame(s32 arg0, s32 arg1, s32 arg2) {
     s32 sp0;
     s32 sp4;
     s32 sp8;
@@ -102,7 +102,7 @@ void func_002559C0(s32 arg0, s32 arg1, s32 arg2) {
     sp8 = arg2 >> 4;
     sp0 = arg0;
     if (D_00401888 != 0) {
-        temp_f1 = 65536.0f - D_00401884;
+        temp_f1 = 65536.0f - movDepth;
         if (temp_f1 >= 0.0f) {
             var_f0 = temp_f1 + 0.5f;
         } else {
@@ -110,7 +110,7 @@ void func_002559C0(s32 arg0, s32 arg1, s32 arg2) {
         }
         temp_f1_2 = (s32) var_f0;
         temp_v0 = 1 << 0x20;
-        sp20 = ((s64) D_00401870) << 0x20;
+        sp20 = ((s64) movTextureBase) << 0x20;
         sp10 = temp_v0;
         temp_a0 = temp_v0 >> 0x20;
         *((s64 *) (((s8 *) (&D_40A760)) + 0)) = (s64) ((0x10000000 << 0x20) | 8);
@@ -175,13 +175,13 @@ void func_002559C0(s32 arg0, s32 arg1, s32 arg2) {
         temp_s1_7 = temp_s1_6 + 0x10;
         *((s64 *) (((s8 *) temp_s1_7) + 8)) = 0x14;
         *((s64 *) (((s8 *) temp_s1_6) + 0x10)) = 0x60;
-        func_00260408(var_a0);
-        func_002604D8();
+        vifAddFlusha(var_a0);
+        vifDirectBegin();
         ;
-        func_00260808();
+        vifDirectEnd();
         var_a2 = 0;
-        temp_f28 = (2048.0f - ((f32) D_0040188C)) + D_00401874;
-        temp_f27 = (2048.0f - ((f32) D_00401890)) + D_00401878;
+        temp_f28 = (2048.0f - ((f32) movHalfWidth)) + movPosX;
+        temp_f27 = (2048.0f - ((f32) movHalfHeight)) + movPosY;
         temp_f22 = D_0040187C / ((f32) arg1);
         temp_f23 = D_00401880 / ((f32) arg2);
         if (sp4 > 0) {
@@ -211,16 +211,16 @@ void func_002559C0(s32 arg0, s32 arg1, s32 arg2) {
                         temp_s1_10 = temp_s1_9 + 0x10;
                         *((s64 *) (((s8 *) temp_s1_9) + 0x10)) = (s64) ((0x08000000 << 0x20) | 0x40);
                         *((s64 *) (((s8 *) temp_s1_10) + 8)) = 0;
-                        func_002604D8((s32 *) sp8);
+                        vifDirectBegin((s32 *) sp8);
                         ;
-                        func_00260808();
-                        func_002604D8();
-                        func_00260590(0x40);
-                        func_00260808();
-                        func_00260A80();
-                        func_00260A08(sp0 & 0x0FFFFFFF, 0x40);
+                        vifDirectEnd();
+                        vifDirectBegin();
+                        vifDirectSetCount(0x40);
+                        vifDirectEnd();
+                        vifCloseDmaTag();
+                        vifAddRefTag(sp0 & 0x0FFFFFFF, 0x40);
                         sp0 += 0x400;
-                        func_00260A40();
+                        vifAddCntTag();
                     }
                     while (var_s0 < sp8);
                 } else {
@@ -244,9 +244,9 @@ void func_002559C0(s32 arg0, s32 arg1, s32 arg2) {
                 *((s32 *) (((s8 *) temp_s1_14) + 8)) = 0;
                 *((s32 *) (((s8 *) temp_s1_14) + 0xC)) = 0;
                 temp_s1_15 = temp_s1_14 + 0x10;
-                *((s32 *) (((s8 *) temp_s1_15) + 4)) = (s32) (*((s32 *) (((s8 *) (&D_40B7E0)) + 4)));
-                *((s32 *) (((s8 *) temp_s1_15) + 8)) = (s32) (*((s32 *) (((s8 *) (&D_40B7E0)) + 8)));
-                *((s32 *) (((s8 *) temp_s1_15) + 0xC)) = (s32) (*((s32 *) (((s8 *) (&D_40B7E0)) + 0xC)));
+                *((s32 *) (((s8 *) temp_s1_15) + 4)) = (s32) (*((s32 *) (((s8 *) (&movDrawColor)) + 4)));
+                *((s32 *) (((s8 *) temp_s1_15) + 8)) = (s32) (*((s32 *) (((s8 *) (&movDrawColor)) + 8)));
+                *((s32 *) (((s8 *) temp_s1_15) + 0xC)) = (s32) (*((s32 *) (((s8 *) (&movDrawColor)) + 0xC)));
                 *((s32 *) (((s8 *) temp_s1_14) + 0x10)) = (s32) (*((s32 *) 0x40B7E0));
                 temp_s1_16 = temp_s1_15 + 0x10;
                 *((s32 *) (((s8 *) temp_s1_15) + 0x10)) = func_00255940((s64) (temp_f28 + ((temp_f26 * 16.0f) * temp_f22)));
@@ -273,10 +273,10 @@ void func_002559C0(s32 arg0, s32 arg1, s32 arg2) {
                 *((s32 *) (((s8 *) temp_s1_17) + 8)) = 0;
                 *((s32 *) (((s8 *) temp_s1_17) + 0xC)) = 0;
                 temp_s1_18 = temp_s1_17 + 0x10;
-                *((s32 *) (((s8 *) temp_s1_17) + 0x10)) = (s32) (*((s32 *) (((s8 *) (&D_40B7E0)) + 0x10)));
-                *((s32 *) (((s8 *) temp_s1_18) + 4)) = (s32) (*((s32 *) (((s8 *) (&D_40B7E0)) + 0x14)));
-                *((s32 *) (((s8 *) temp_s1_18) + 8)) = (s32) (*((s32 *) (((s8 *) (&D_40B7E0)) + 0x28)));
-                *((s32 *) (((s8 *) temp_s1_18) + 0xC)) = (s32) (*((s32 *) (((s8 *) (&D_40B7E0)) + 0x1C)));
+                *((s32 *) (((s8 *) temp_s1_17) + 0x10)) = (s32) (*((s32 *) (((s8 *) (&movDrawColor)) + 0x10)));
+                *((s32 *) (((s8 *) temp_s1_18) + 4)) = (s32) (*((s32 *) (((s8 *) (&movDrawColor)) + 0x14)));
+                *((s32 *) (((s8 *) temp_s1_18) + 8)) = (s32) (*((s32 *) (((s8 *) (&movDrawColor)) + 0x28)));
+                *((s32 *) (((s8 *) temp_s1_18) + 0xC)) = (s32) (*((s32 *) (((s8 *) (&movDrawColor)) + 0x1C)));
                 temp_s1_19 = temp_s1_18 + 0x10;
                 *((s32 *) (((s8 *) temp_s1_18) + 0x10)) = func_00255940((s64) (temp_f21 + (temp_f22 * 16.0f)));
                 temp_f21 = temp_f28 + ((temp_f26 * 16.0f) * temp_f22);
@@ -291,10 +291,10 @@ void func_002559C0(s32 arg0, s32 arg1, s32 arg2) {
                 *((s32 *) (((s8 *) temp_s1_20) + 4)) = sp40;
                 *((s32 *) (((s8 *) temp_s1_20) + 0xC)) = 0;
                 temp_s1_21 = temp_s1_20 + 0x10;
-                *((s32 *) (((s8 *) temp_s1_20) + 0x10)) = (s32) (*((s32 *) (((s8 *) (&D_40B7E0)) + 0x20)));
-                *((s32 *) (((s8 *) temp_s1_21) + 4)) = (s32) (*((s32 *) (((s8 *) (&D_40B7E0)) + 0x24)));
-                *((s32 *) (((s8 *) temp_s1_21) + 8)) = (s32) (*((s32 *) (((s8 *) (&D_40B7E0)) + 0x28)));
-                *((s32 *) (((s8 *) temp_s1_21) + 0xC)) = (s32) (*((s32 *) (((s8 *) (&D_40B7E0)) + 0x2C)));
+                *((s32 *) (((s8 *) temp_s1_20) + 0x10)) = (s32) (*((s32 *) (((s8 *) (&movDrawColor)) + 0x20)));
+                *((s32 *) (((s8 *) temp_s1_21) + 4)) = (s32) (*((s32 *) (((s8 *) (&movDrawColor)) + 0x24)));
+                *((s32 *) (((s8 *) temp_s1_21) + 8)) = (s32) (*((s32 *) (((s8 *) (&movDrawColor)) + 0x28)));
+                *((s32 *) (((s8 *) temp_s1_21) + 0xC)) = (s32) (*((s32 *) (((s8 *) (&movDrawColor)) + 0x2C)));
                 temp_s1_22 = temp_s1_21 + 0x10;
                 *((s32 *) (((s8 *) temp_s1_21) + 0x10)) = func_00255940((s64) temp_f21);
                 temp_s0 = func_00255940((s64) temp_f20);
@@ -321,10 +321,10 @@ void func_002559C0(s32 arg0, s32 arg1, s32 arg2) {
                 *((s32 *) (((s8 *) temp_s1_23) + 8)) = 0;
                 *((s32 *) (((s8 *) temp_s1_23) + 0xC)) = 0;
                 temp_s1_24 = temp_s1_23 + 0x10;
-                *((s32 *) (((s8 *) temp_s1_23) + 0x10)) = (s32) (*((s32 *) (((s8 *) (&D_40B7E0)) + 0x30)));
-                *((s32 *) (((s8 *) temp_s1_24) + 4)) = (s32) (*((s32 *) (((s8 *) (&D_40B7E0)) + 0x34)));
-                *((s32 *) (((s8 *) temp_s1_24) + 8)) = (s32) (*((s32 *) (((s8 *) (&D_40B7E0)) + 0x38)));
-                *((s32 *) (((s8 *) temp_s1_24) + 0xC)) = (s32) (*((s32 *) (((s8 *) (&D_40B7E0)) + 0x3C)));
+                *((s32 *) (((s8 *) temp_s1_23) + 0x10)) = (s32) (*((s32 *) (((s8 *) (&movDrawColor)) + 0x30)));
+                *((s32 *) (((s8 *) temp_s1_24) + 4)) = (s32) (*((s32 *) (((s8 *) (&movDrawColor)) + 0x34)));
+                *((s32 *) (((s8 *) temp_s1_24) + 8)) = (s32) (*((s32 *) (((s8 *) (&movDrawColor)) + 0x38)));
+                *((s32 *) (((s8 *) temp_s1_24) + 0xC)) = (s32) (*((s32 *) (((s8 *) (&movDrawColor)) + 0x3C)));
                 temp_s1_25 = temp_s1_24 + 0x10;
                 *((s32 *) (((s8 *) temp_s1_24) + 0x10)) = func_00255940((s64) ((temp_f28 + ((temp_f26 * 16.0f) * temp_f22)) + (temp_f22 * 16.0f)));
                 temp_s0_2 = func_00255940((s64) (temp_f27 + ((((f32) var_s3) * temp_f23) * temp_f29)));
@@ -332,9 +332,9 @@ void func_002559C0(s32 arg0, s32 arg1, s32 arg2) {
                 *((s32 *) (((s8 *) temp_s1_25) + 8)) = temp_s4;
                 *((s32 *) (((s8 *) temp_s1_25) + 4)) = temp_s0_3;
                 *((s32 *) (((s8 *) temp_s1_25) + 0xC)) = 0;
-                func_002604D8();
+                vifDirectBegin();
                 ;
-                func_00260808();
+                vifDirectEnd();
                 var_v0_3 = sp3C;
                 if (var_v0_3 <= 0) {
                     goto loop_19;
@@ -348,8 +348,8 @@ void func_002559C0(s32 arg0, s32 arg1, s32 arg2) {
         temp_s1_26 = (&D_40A760) + 0x10;
         *((s64 *) (((s8 *) (&D_40A760)) + 0x10)) = 0;
         *((s64 *) (((s8 *) temp_s1_26) + 8)) = 0x7F;
-        func_002604D8(&D_40A760);
+        vifDirectBegin(&D_40A760);
         ;
-        func_00260808();
+        vifDirectEnd();
     }
 }

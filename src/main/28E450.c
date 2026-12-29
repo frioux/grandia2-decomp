@@ -129,6 +129,7 @@ typedef struct  {
     u32 size;
     u32 limit;
 } Transfer;
+/* keep: D_003F9580 */ /* the colour conversion state, seen as another type */
 extern Transfer D_003F9580;
 extern s32 _sceMpegCscError;
 extern char D_004001F8[];

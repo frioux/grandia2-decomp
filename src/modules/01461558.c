@@ -21,7 +21,7 @@ void func_01461558(s32 a0, s32 a1, s32 a2, s32 a3) {
             M(s32, v14, 0x20) = 0;
             func_0010D370(M(s32, v10, 0x18), 7, 0.0f);
             *(s32 *)(*(s32 *)D_00108354) = 0;
-            func_00256AE8(*(s32 *)(*(s32 *)btlMoviePlayerPtr), 0);
+            movSetBlendMode(*(s32 *)(*(s32 *)btlMoviePlayerPtr), 0);
         }
         break;
     case 2:

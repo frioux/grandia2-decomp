@@ -9,14 +9,14 @@ extern NJS_TEXANIM *D_00239894;
 extern u8 *D_002378B0;
 extern u8 *evtMsgTileGrid;
 extern u8 *D_002378B8;
-extern void func_001A15B8(void);
+extern void MenuTextReset(void);
 
 void func_001B7E70(void) {
     ScriptVarWrite(2, 0x120, gSaveData[0x668] + 1);
 }
 
 /* the 16x16 cells of the menu's tile sheet, 16 to a row */
-void func_001B7E90(void) {
+void MsgTileGridInit(void) {
     NJS_TEXANIM *cell;
     u8 *p;
     s32 row;
@@ -50,5 +50,5 @@ void func_001B7E90(void) {
             cell++;
         }
     }
-    func_001A15B8();
+    MenuTextReset();
 }

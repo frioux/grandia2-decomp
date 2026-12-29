@@ -31,8 +31,8 @@ extern s32 D_00236C98;     /* row */
 extern s32 D_00236C9C;     /* cursor line */
 extern s32 D_00236CA0;     /* emitter shown */
 extern s32 D_00236CA4;     /* particle shown */
-extern Emitter *func_002287B0(s32);
-extern Particle *func_00228828(s32);
+extern Emitter *ParticleEmitterGet(s32);
+extern Particle *ParticleGet(s32);
 
 
 /* "PARTICLE": shows an emitter and a particle, and switches them on and off */
@@ -69,7 +69,7 @@ void DebugParticlePage(void) {
         case 1:
             D_00236C9C = D_00236C98;
             if (gFieldPad->pressed & 0xC0) {
-                emitter = func_002287B0(D_00236CA0);
+                emitter = ParticleEmitterGet(D_00236CA0);
                 if (emitter != 0) {
                     emitter->flags ^= 1;
                 }
@@ -93,7 +93,7 @@ void DebugParticlePage(void) {
                 D_00236CA4 = 0;
             }
             if (gFieldPad->pressed & 0xC0) {
-                particle = func_00228828(D_00236CA4);
+                particle = ParticleGet(D_00236CA4);
                 if (particle != 0) {
                     particle->flags ^= 1;
                 }
@@ -102,7 +102,7 @@ void DebugParticlePage(void) {
         }
     }
     njPrintC((D_00236C9C + 5) | 0x10000, STR_0023FA38);
-    emitter = func_002287B0(D_00236CA0);
+    emitter = ParticleEmitterGet(D_00236CA0);
     if (emitter != 0) {
         njPrint(0x20005, STR_0023FA40, D_00236CA0);
         njPrint(0xC0005, STR_0023FA48, emitter->id);
@@ -114,7 +114,7 @@ void DebugParticlePage(void) {
         njPrint(0x20008, STR_0023FAA8, emitter->origin[0], emitter->origin[1], emitter->origin[2]);
         njPrint(0x20009, STR_0023FAC8, emitter->angle44, emitter->angle4C);
     }
-    particle = func_00228828(D_00236CA4);
+    particle = ParticleGet(D_00236CA4);
     if (particle != 0) {
         njPrint(0x2000B, STR_0023FA40, D_00236CA4);
         njPrint(0xC000B, STR_0023FA48, particle->id);

@@ -20,14 +20,14 @@ typedef struct  {
     u8 *data40;
     u8 *data44;
 } S23A878;
-extern S23A878 *D_0023A878;
+extern S23A878 *gMdlPool;
 
 static inline u32 Align32(u32 n) {
     return (n & 0x1F) ? (n & ~0x1F) + 0x20 : n;
 }
 
 u32 *func_002094E0(u32 *p) {
-    S23A878 *a = D_0023A878;
+    S23A878 *a = gMdlPool;
     u32 n;
 
     *p = 0;
@@ -51,7 +51,7 @@ u32 *func_002094E0(u32 *p) {
     a->data34 = (u8 *) p;
     n = a->count4 * 0x10;
     p += Align32(n) >> 2;
-    D_0023A878->data38 = (u8 *) p;
+    gMdlPool->data38 = (u8 *) p;
     a->data3C = (u8 *) p;
     a->data40 = (u8 *) p;
     n = a->count5 * 0xC;

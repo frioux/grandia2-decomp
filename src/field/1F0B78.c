@@ -51,7 +51,7 @@ struct FldHpGauge;
 struct FldMoveCmd;
 struct OccCond;
 struct OccEntry;
-struct ChrObj *func_0020D248(s32);
+struct ChrObj *PartyGetMemberById(s32);
 struct ChrObj *ChrTenantGet(u32);
 struct GphModel *FldObjGet(s32);
 void OccAlphaPulseForwardStart(s16 *);
@@ -244,7 +244,7 @@ void OccAlphaPulseForwardStart(s16 *arg0) {
             m = *(GphModel **)((u8 *)ChrTenantGet(a->id + i) + 0xC);
             break;
         case 2:
-            m = *(GphModel **)((u8 *)func_0020D248(a->id + i) + 0x24);
+            m = *(GphModel **)((u8 *)PartyGetMemberById(a->id + i) + 0x24);
             break;
         }
         if (m == ((void *)0)) {

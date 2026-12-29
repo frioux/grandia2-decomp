@@ -9,15 +9,15 @@ typedef struct Block {
     s32 size;
     s32 frames;
 } Block;
-extern Block **D_00BBB30C;
-extern Block *D_00BBB308;
-extern s32 D_00BBB318;
+extern Block **gsMemList;
+extern Block *gsMemSpareList;
+extern s32 gsMemFreeUnits;
 
-void func_00270B40(void) {
-    s32 available = D_00BBB318;
-    Block *b = *D_00BBB30C;
+void gsMemUpdate(void) {
+    s32 available = gsMemFreeUnits;
+    Block *b = *gsMemList;
     Block *new_var;
-    Block *spare = D_00BBB308;
+    Block *spare = gsMemSpareList;
     Block *next;
     Block *prev;
     s16 temp_new;
@@ -67,9 +67,9 @@ void func_00270B40(void) {
     while (b != 0);
     do {
         if (b || prev) {
-            D_00BBB318 = available;
+            gsMemFreeUnits = available;
         } else {
-            D_00BBB318 = available;
+            gsMemFreeUnits = available;
         }
     }
     while (0);

@@ -137,7 +137,7 @@ extern MsgState gMsgState;
 extern MsgWindow gMsgWindow;
 extern MsgChannel D_00236D28[11];
 extern MsgBox D_00236CD0[2];
-extern MsgPortrait D_00236D10[3];
+extern MsgPortrait gMsgPortraits[3];
 
 s32 EvtScnrFlagGet(s32 flag);
 SndManager *SndGetManager(void);
@@ -177,7 +177,7 @@ extern u8 D_00236E8D;
 extern u8 gFieldShopOpen;
 extern u8 D_002397C8[];
 
-void func_001A0548(void) {
+void MsgBoxDrawPrompts(void) {
     MsgBox *box;
     Icons icons = D_0023FFF0;
     struct  {

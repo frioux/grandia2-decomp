@@ -143,7 +143,7 @@ extern MsgState gMsgState;
 extern MsgWindow gMsgWindow;
 extern MsgChannel D_00236D28[11];
 extern MsgBox D_00236CD0[2];
-extern MsgPortrait D_00236D10[3];
+extern MsgPortrait gMsgPortraits[3];
 
 s32 EvtScnrFlagGet(s32 flag);
 SndManager *SndGetManager(void);
@@ -161,7 +161,7 @@ void MsgBufferAlloc(s32 size);
 s32 FontIsHalfWidth(u16 code);
 void FontGlyphMargins(u16 *code, s32 *left, s32 *right);
 
-void func_00196190(u8 *text, s32 length) {
+void MsgBuildFromString(u8 *text, s32 length) {
     u16 code;
     u16 head = 0x8017;
     s16 size;

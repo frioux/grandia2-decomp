@@ -1,6 +1,6 @@
 #include "common.h"
 
-void func_0020EDF8(f32 *r, f32 *a, f32 *b) {
+void VecSubDirCam(f32 *r, f32 *a, f32 *b) {
     *r++ = *a++ - *b++;
     *r++ = a[0] - b[0];
     r[0] = a[1] - b[1];

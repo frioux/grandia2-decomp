@@ -43,22 +43,22 @@ void NoteLogGet(s32 count, char **out) {
 }
 
 extern s32 D_0023A3D8;
-extern void func_001F8288(void);
-extern s32 func_001F8490(void);
+extern void FieldSoftReset(void);
+extern s32 FieldWaitSecond(void);
 extern s32 func_001FA328(void);
 
-s32 func_00207950(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+s32 FieldAfsLoadPartitionRetry(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     for (;;) {
         if (func_001FA328() == 1) {
-            func_001F8288();
+            FieldSoftReset();
         }
         if (afsLoadPartition(arg0, arg1, arg2, arg3) == 0) {
             break;
         }
         if (func_001FA328() == 1) {
-            func_001F8288();
+            FieldSoftReset();
         }
-        func_001F8490();
+        FieldWaitSecond();
         if (++D_0023A3D8 >= 0x15) {
             func_00250730(1, arg0);
         }

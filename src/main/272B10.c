@@ -9,7 +9,7 @@ typedef struct {
 extern E *njTexMemList;
 extern u32 njTexMemCount;
 
-s32 func_00272B10(u32 id) {
+s32 thTexMemListDelete(u32 id) {
     E *e = njTexMemList;
     E *found;
     u32 i;

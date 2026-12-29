@@ -10,7 +10,7 @@ extern s32 D_0024683C;
 
 void SaveRowTextDraw(s32 id, s32 slot);
 
-void func_001A93E8(void) {
+void MenuCardRowsDraw(void) {
     Record *record;
     s32 slot;
     s32 i;

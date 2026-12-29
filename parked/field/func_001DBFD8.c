@@ -28,7 +28,7 @@ typedef Cell *Row[18];
 
 extern Row (*D_00238ED8)[18];
 
-Cell *func_001DBFA8(void);
+Cell *MapPolyGridAlloc(void);
 f32 VuVecDot(Vec4 *, Vec4 *);
 
 /* Files the nodes of a tree under the cells of the map's grid that their
@@ -94,7 +94,7 @@ void func_001DBFD8(Node *n) {
                         }
                         cell = &D_00238ED8[i][j][k];
                         if (*cell == 0) {
-                            c = *cell = func_001DBFA8();
+                            c = *cell = MapPolyGridAlloc();
                         } else {
                             c = *cell;
                             while (c->next != 0) {
@@ -104,7 +104,7 @@ void func_001DBFD8(Node *n) {
                                 c->items[c->count++] = n;
                                 continue;
                             }
-                            c = c->next = func_001DBFA8();
+                            c = c->next = MapPolyGridAlloc();
                         }
                         if (c == 0) {
                             return;

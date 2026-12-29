@@ -1,17 +1,17 @@
 /* score 73968: a compiling draft from the disc's code, not yet worked on. */
 #include "common.h"
 
-s32 func_0026D498(u16, void *, u8 *, u8 *);
-s32 func_0026D618();
-s32 func_0026D688(u32, s32 *, s64, s64);
-s64 func_00273DF0(s32);
+s32 pvrUnpackColor16(u16, void *, u8 *, u8 *);
+s32 pvrTwiddleToLinear();
+s32 pvrLog2(u32, s32 *, s64, s64);
+s64 thTexTypeToPsm(s32);
 s32 scePrintf(s32 *, u32, s32, u32);
 extern s32 D_003FE090;
 extern s32 D_003FE0C0;
 extern s32 D_003FE0F0;
 extern s32 D_003FE120;
 
-s32 func_0026E6C8(void *arg0, s32 arg1, u8 *arg2, s32 arg3) {
+s32 pvrConvTextureFullSize(void *arg0, s32 arg1, u8 *arg2, s32 arg3) {
     u8 sp[0x400];
     s32 saved_reg_s6;
     s32 saved_reg_s1;
@@ -148,7 +148,7 @@ s32 func_0026E6C8(void *arg0, s32 arg1, u8 *arg2, s32 arg3) {
     spF0 = 0;
     sp130 = temp_t6;
     sp140 = 0;
-    var_t4 = func_00273DF0(*((s32 *) (((s8 *) arg0) + 8)));
+    var_t4 = thTexTypeToPsm(*((s32 *) (((s8 *) arg0) + 8)));
     var_t5 = 0;
     sp78 = (s32) (*((u16 *) (((s8 *) arg0) + 6)));
     temp_v1 = *((u32 *) (((s8 *) arg0) + 0x10));
@@ -191,7 +191,7 @@ s32 func_0026E6C8(void *arg0, s32 arg1, u8 *arg2, s32 arg3) {
                         sp120 = var_t5;
                         sp130 = var_t6;
                         sp140 = 2;
-                        func_0026D498(*((u16 *) (((s8 *) var_s2) + 0)), sp, &sp1, &sp2);
+                        pvrUnpackColor16(*((u16 *) (((s8 *) var_s2) + 0)), sp, &sp1, &sp2);
                         var_t7_2 = sp140;
                         var_t6 = sp130;
                         var_t5 = sp120;
@@ -295,7 +295,7 @@ s32 func_0026E6C8(void *arg0, s32 arg1, u8 *arg2, s32 arg3) {
                                             spD0 = var_a3;
                                             spE0 = var_t0;
                                             sp120 = var_t5;
-                                            var_s6 = func_0026D618(var_s4_2, var_s3, var_a2_2, var_a3);
+                                            var_s6 = pvrTwiddleToLinear(var_s4_2, var_s3, var_a2_2, var_a3);
                                         }
                                         if (var_s0_2 != var_t0) {
                                             if (var_s0_2 < 2) {
@@ -374,7 +374,7 @@ s32 func_0026E6C8(void *arg0, s32 arg1, u8 *arg2, s32 arg3) {
                 sp120 = 0;
                 sp140 = var_t7;
                 var_t5 = 0;
-                temp_s2 = arg2 + (*((&sp10) + (func_0026D688(*((u32 *) (((s8 *) arg0) + 0x10)), &D_003FE090, *((s64 *) (((s8 *) (&D_003FE090)) + 0x18)), *((s64 *) (((s8 *) (&D_003FE090)) + 0x20))) * 4)));
+                temp_s2 = arg2 + (*((&sp10) + (pvrLog2(*((u32 *) (((s8 *) arg0) + 0x10)), &D_003FE090, *((s64 *) (((s8 *) (&D_003FE090)) + 0x18)), *((s64 *) (((s8 *) (&D_003FE090)) + 0x20))) * 4)));
                 var_s2 = ((sp84 ^ 0x1200) == 0) ? (temp_s2 + 4) : (temp_s2);
             case 0x900:
             case 0xD00:
@@ -400,7 +400,7 @@ s32 func_0026E6C8(void *arg0, s32 arg1, u8 *arg2, s32 arg3) {
                                         sp120 = var_t5;
                                         sp130 = var_t6_2;
                                         sp140 = 2;
-                                        func_0026D498(*((u16 *) (((s8 *) var_s2) + 0)), sp, &sp1, &sp2);
+                                        pvrUnpackColor16(*((u16 *) (((s8 *) var_s2) + 0)), sp, &sp1, &sp2);
                                         var_t7 = sp140;
                                         var_t6_2 = sp130;
                                         var_t5 = sp120;
@@ -448,7 +448,7 @@ s32 func_0026E6C8(void *arg0, s32 arg1, u8 *arg2, s32 arg3) {
                                                                 sp130 = var_t6_2;
                                                                 sp140 = var_t7;
                                                                 var_t2 = var_s7;
-                                                                var_t2 += func_0026D618(var_v0_2 + var_s4_3, var_a1) * 2;
+                                                                var_t2 += pvrTwiddleToLinear(var_v0_2 + var_s4_3, var_a1) * 2;
                                                                 temp_v1_6 = (((sp2 << 7) & 0x7C00) | ((sp1 * 4) & 0x3E0)) | (sp0 >> 3);
                                                                 ;
                                                                 goto block_116;
@@ -487,7 +487,7 @@ s32 func_0026E6C8(void *arg0, s32 arg1, u8 *arg2, s32 arg3) {
                                                             sp120 = var_t5;
                                                             sp130 = var_t6_2;
                                                             sp140 = var_t7;
-                                                            var_s1 = var_s7 + (func_0026D618((var_s0_3 * var_s3) + var_s4_3, var_s3) * 4);
+                                                            var_s1 = var_s7 + (pvrTwiddleToLinear((var_s0_3 * var_s3) + var_s4_3, var_s3) * 4);
                                                             *((u8 *) (((s8 *) var_s1) + 0)) = sp0;
                                                             *((u8 *) (((s8 *) var_s1) + 1)) = sp1;
                                                             *((u8 *) (((s8 *) var_s1) + 2)) = sp2;
@@ -564,7 +564,7 @@ s32 func_0026E6C8(void *arg0, s32 arg1, u8 *arg2, s32 arg3) {
                                                             sp120 = var_t5;
                                                             sp130 = var_t6_2;
                                                             sp140 = var_t7;
-                                                            var_s1 = var_s7 + (func_0026D618((var_s0_3 * var_s3) + var_s4_3, *((u32 *) (((s8 *) arg0) + 0x10))) * 4);
+                                                            var_s1 = var_s7 + (pvrTwiddleToLinear((var_s0_3 * var_s3) + var_s4_3, *((u32 *) (((s8 *) arg0) + 0x10))) * 4);
                                                             *((u8 *) (((s8 *) var_s1) + 0)) = sp0;
                                                             *((u8 *) (((s8 *) var_s1) + 1)) = sp1;
                                                             *((u8 *) (((s8 *) var_s1) + 2)) = sp2;
@@ -647,7 +647,7 @@ s32 func_0026E6C8(void *arg0, s32 arg1, u8 *arg2, s32 arg3) {
                 sp110 = var_t4;
                 sp120 = 0;
                 var_t5 = 0;
-                var_s2 = arg2 + (*((&sp40) + (func_0026D688(*((u32 *) (((s8 *) arg0) + 0x10)), &D_003FE0C0, *((s64 *) (((s8 *) (&D_003FE0C0)) + 0x18)), *((s64 *) (((s8 *) (&D_003FE0C0)) + 0x20))) * 4)));
+                var_s2 = arg2 + (*((&sp40) + (pvrLog2(*((u32 *) (((s8 *) arg0) + 0x10)), &D_003FE0C0, *((s64 *) (((s8 *) (&D_003FE0C0)) + 0x18)), *((s64 *) (((s8 *) (&D_003FE0C0)) + 0x20))) * 4)));
             case 0x1000:
                 block_147:
             var_s0_4 = 0;
@@ -677,7 +677,7 @@ s32 func_0026E6C8(void *arg0, s32 arg1, u8 *arg2, s32 arg3) {
                                     case 0:
                                         switch (var_s6_3) {
                                         case 0:
-                                            var_s1 = var_s7 + (func_0026D618(sp8C + var_s4_4, var_s3, 2) * 4);
+                                            var_s1 = var_s7 + (pvrTwiddleToLinear(sp8C + var_s4_4, var_s3, 2) * 4);
                                             *((u8 *) (((s8 *) var_s1) + 0)) = sp0;
                                             *((u8 *) (((s8 *) var_s1) + 1)) = sp1;
                                             *((u8 *) (((s8 *) var_s1) + 2)) = sp2;
@@ -717,7 +717,7 @@ s32 func_0026E6C8(void *arg0, s32 arg1, u8 *arg2, s32 arg3) {
                                         }
                                             break;
                                         case 0:
-                                            var_t2 = var_s7 + (func_0026D618(sp8C + var_s4_4, var_s3, 1) * 2);
+                                            var_t2 = var_s7 + (pvrTwiddleToLinear(sp8C + var_s4_4, var_s3, 1) * 2);
                                             temp_v1_14 = (((sp2 << 7) & 0x7C00) | ((sp1 * 4) & 0x3E0)) | (sp0 >> 3);
                                             ;
                                             break;
@@ -790,7 +790,7 @@ s32 func_0026E6C8(void *arg0, s32 arg1, u8 *arg2, s32 arg3) {
                             spD0 = var_a3_2;
                             spE0 = var_t0_2;
                             sp120 = var_t5;
-                            var_s6 = func_0026D618(var_s4_5, var_s3, var_a2_3, var_a3_2);
+                            var_s6 = pvrTwiddleToLinear(var_s4_5, var_s3, var_a2_3, var_a3_2);
                             ;
                         } else
                             if (var_s0_5 != var_t0_2) {

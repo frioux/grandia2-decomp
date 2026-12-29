@@ -39,7 +39,7 @@ extern void func_00217190(s32 model);
 extern void func_0021BA88(s32 model, u32 flag, f32 alpha);
 
 /* draw the objects' models, blinking every other frame */
-void func_001D3E98(void) {
+void ChrTenantDrawPass(void) {
     s32 frame;
     s32 i;
     s32 n;

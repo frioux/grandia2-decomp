@@ -11,12 +11,12 @@ extern u32 D_002E7F30[];
 extern u32 D_002E7FB0[];
 extern u32 D_002E8030[];
 extern void *memset(void *, s32, u32);
-extern s32 func_0026FC50();
+extern s32 pvrSwizzle4Block();
 
 inline s32 readBlock(u8 *block, u8 *src, s32 x, s32 y, s32 pitch);
 inline s32 writeBlock(u8 *block, u8 *dst, u32 cell, s32 pitch);
 
-s32 func_0026FE68(s32 width, s32 height, u8 *src, u8 *dst) {
+s32 pvrSwizzle4Page(s32 width, s32 height, u8 *src, u8 *dst) {
     u8 in[0x100];
     u8 out[0x100];
     s32 columns = width / 32;
@@ -35,7 +35,7 @@ s32 func_0026FE68(s32 width, s32 height, u8 *src, u8 *dst) {
             do {
             }
             while (0);
-            func_0026FC50(in, out, columns);
+            pvrSwizzle4Block(in, out, columns);
             writeBlock(out, dst, cell, 0x100);
         }
     }

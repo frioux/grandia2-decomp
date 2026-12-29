@@ -87,7 +87,7 @@ extern void MtxPushMatrix(s32);
 extern void MtxTransformFull(Vec4 *, Vec4 *);
 
 /* turns the object about a point, and gives it the same angles */
-void func_00210048(Object18 *object, Vec *center, f32 *degrees) {
+void ChrObjOrbitVecCam(Object18 *object, Vec *center, f32 *degrees) {
     Vec4 offset;
 
     offset.x = object->position.x - center->x;

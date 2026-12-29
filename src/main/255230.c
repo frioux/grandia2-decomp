@@ -20,7 +20,7 @@ extern char D_003FAC70[];
 extern char D_003FBDA8[];
 extern char *D_002E66E0[];
 
-s32 func_00255240(const char *path, W *w) {
+s32 gdFsLoadDir(const char *path, W *w) {
     s32 i;
 
     if (strchr(path, '\\') != 0) {

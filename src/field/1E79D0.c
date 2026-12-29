@@ -1,6 +1,6 @@
 #include "common.h"
 
-void func_001E79D0(void *arg0, void *arg1) {
+void LightSetPositionOccOp(void *arg0, void *arg1) {
     void **new_var;
     u8 *new_var2;
     int temp_new;

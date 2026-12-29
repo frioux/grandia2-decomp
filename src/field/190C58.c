@@ -42,7 +42,7 @@ extern u8 gFieldMenuOpen;
 extern u16 gMsgNotedTimer; /* frames until the noted message is closed */
 extern u16 gMsgNotedId; /* that message's id */
 
-s32 func_002220D8(void);
+s32 FogIsOn(void);
 void func_00222518(f32 *a, f32 *b);
 void MsgClose(void);
 void MsgFrameUpdate(void);
@@ -117,7 +117,7 @@ s32 FileLoadByName(char *name, s32 mode, void *to) {
     file = (*(s32 (**)(char *, s32))gdFsOpenSlot)(name, mode);
     result = -1;
     if (file != 0) {
-        (*(s32 (**)(s32, s32 *))func_00254F70Slot)(file, info.words);
+        (*(s32 (**)(s32, s32 *))gdFsGetFileSizeSlot)(file, info.words);
         info.words[0] = (info.words[0] + 0x7FF) >> 11;
         failed = (*(s32 (**)(s32, s32, void *))gdFsReadSlot)(file, info.words[0], to);
         (*(s32 (**)(s32))gdFsCloseSlot)(file);

@@ -47,7 +47,7 @@ extern s32 D_00238758;
 extern s32 D_00238760;
 extern s32 func_002049D0(s32);
 extern void TextDrawSjisProportional(s32, void *, s32, s32);
-extern void func_0019FE38(S205BD0 *, s32);
+extern void TextRenderSjisString(S205BD0 *, s32);
 
 void SaveRowTextDraw(s32 id, s32 slot) {
     S205BD0 r;
@@ -103,7 +103,7 @@ void SaveRowTextDraw(s32 id, s32 slot) {
         default:
             r.width = 0x1B0;
             r.unk1C = name + 0xC;
-            func_0019FE38(&r, 0x20);
+            TextRenderSjisString(&r, 0x20);
             break;
     }
 }

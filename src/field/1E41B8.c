@@ -105,7 +105,7 @@ typedef struct OccTable {
     OccEntry *items;
 } OccTable;
 extern OccTable *occTable;
-s32 func_001E41B8(s16 i) {
+s32 OccIsActive(s16 i) {
     if (i < occTable->count) {
         if (occTable->items[i].flags & 0x10) {
             return 1;

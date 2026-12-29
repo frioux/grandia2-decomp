@@ -28,24 +28,24 @@ typedef struct  {
     u8 dir[0x3C];
     Arc *arc;
 } File;
-extern H D_00401B20[];
-extern File sndBgmChannels[];
+extern H gAfsHandles[];
+extern File gAfsPartitions[];
 extern s32 gdFsOpen(char *, u8 *);
 extern void gdFsClose(s32);
-extern s32 func_00255768();
+extern s32 gdFsSeek();
 
 H *afsOpen(s32 n, s32 item) {
     H *h;
     s32 i;
-    if ((sndBgmChannels[n].arc != 0) && (item < sndBgmChannels[n].arc->count)) {
-        s32 f = gdFsOpen(sndBgmChannels[n].name, sndBgmChannels[n].dir);
-        sndBgmChannels[n].handle = f;
+    if ((gAfsPartitions[n].arc != 0) && (item < gAfsPartitions[n].arc->count)) {
+        s32 f = gdFsOpen(gAfsPartitions[n].name, gAfsPartitions[n].dir);
+        gAfsPartitions[n].handle = f;
         if (f != 0) {
-            if (func_00255768(f, (sndBgmChannels[n].arc->items[item].offset + 0x7FF) >> 11, 0) != 0) {
-                gdFsClose(sndBgmChannels[n].handle);
+            if (gdFsSeek(f, (gAfsPartitions[n].arc->items[item].offset + 0x7FF) >> 11, 0) != 0) {
+                gdFsClose(gAfsPartitions[n].handle);
                 return 0;
             }
-            for (i = 0, h = D_00401B20; i < 0x10; i++, h++) {
+            for (i = 0, h = gAfsHandles; i < 0x10; i++, h++) {
                 if (!h->used) {
                     break;
                 }
@@ -56,9 +56,9 @@ H *afsOpen(s32 n, s32 item) {
             }
             h->used = 1;
             h->unk1 = 0;
-            h->size = sndBgmChannels[n].arc->items[item].size;
+            h->size = gAfsPartitions[n].arc->items[item].size;
             h->index = n;
-            h->handle = sndBgmChannels[n].handle;
+            h->handle = gAfsPartitions[n].handle;
             h->sectors = (h->size + 0x7FF) >> 11;
             h->pos = 0;
             return h;

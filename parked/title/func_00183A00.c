@@ -48,13 +48,13 @@ s32 func_00183A00(void) {
         Dma183A00 dma;
         s32 size;
         s32 data;
-        (*((void (**)(File183A00 *, s32 *)) func_00254F70Slot))(file, &size);
-        (*((void (**)(File183A00 *, s32 *)) func_00254F60Slot))(file, &data);
+        (*((void (**)(File183A00 *, s32 *)) gdFsGetFileSizeSlot))(file, &size);
+        (*((void (**)(File183A00 *, s32 *)) gdFsGetFileSctSizeSlot))(file, &data);
         dma.kind = 0;
         dma.data = data;
         dma.size = file->size;
         dma.addr = -1;
-        (*((s32 (**)(File183A00 *, s32)) func_00255680Slot))(file, data);
+        (*((s32 (**)(File183A00 *, s32)) gdFsReqDrvReadSlot))(file, data);
         (*((void (**)(Dma183A00 *)) sdPrepare_3Slot))(&dma);
         (*((void (**)(File183A00 *)) gdFsCloseSlot))(file);
         for (i = 0; i < 0x14; i++) {

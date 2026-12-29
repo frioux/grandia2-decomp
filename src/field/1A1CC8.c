@@ -8,23 +8,23 @@ extern s32 D_0024683C;
 extern s32 D_00246A74;
 extern s32 D_00246A78;
 
-s32 func_001A2980(s32 arg);
+s32 MenuLoadFaceTextures(s32 arg);
 s32 MenuLoadResources(u8 arg);
-void func_001C72D0(s32 arg);
+void MenuApplyPartyChanges(s32 arg);
 void FieldHeapFree(s32 buffer);
 void EvtScnrFlagSet(s32 flag, s32 value);
 void func_00204C08(s32 arg);
 void func_00188CE8(void);
 s32 EvtScnrFlagGet(s32 flag);
-void func_001A1E50(s32 arg);
+void MenuFreeTextures(s32 arg);
 void MenuSetupStatusLabels(void);
 
-s32 func_001A1CC8(void) {
+s32 MenuCloseStep(void) {
     s32 done;
     switch (D_002372BB) {
         case 0:
             if ((gMenuPage & 0xF000) != 0xE000) {
-            func_001A2980(0);
+            MenuLoadFaceTextures(0);
         } else {
             done = MenuLoadResources(*D_00236E48);
         }
@@ -34,7 +34,7 @@ s32 func_001A1CC8(void) {
             break;
         case 1:
             if ((gMenuPage & 0xF000) != 0xE000) {
-            func_001C72D0(1);
+            MenuApplyPartyChanges(1);
             FieldHeapFree(D_00246A74);
         } else {
             EvtScnrFlagSet(0x8D0, 0);
@@ -50,9 +50,9 @@ s32 func_001A1CC8(void) {
             func_00188CE8();
         }
             if (EvtScnrFlagGet(0x8DF)) {
-            func_001A1E50(0x11);
+            MenuFreeTextures(0x11);
         } else {
-            func_001A1E50(1);
+            MenuFreeTextures(1);
         }
             MenuSetupStatusLabels();
             D_002372BB++;

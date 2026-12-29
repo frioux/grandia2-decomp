@@ -17,7 +17,7 @@ void MapPathClearSlots(void) {
     } while (var_v0 >= 0);
 }
 
-void func_001E3A88(void) {
+void OccClearCount(void) {
     *occTable = 0;
 }
 

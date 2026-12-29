@@ -32,43 +32,43 @@ void func_0021A170(void) {
     f32 scale;
     s32 lit;
     s32 i;
-    func_0025E048(0, 0);
+    njCnkSetGaMultiLightSwitch(0, 0);
     scene = D_0024945C;
     lit = scene[0x53] & 1;
     scale = D_0023AF34 * ((4 - D_0023AF16) * 0.25f);
-    func_0025DDC0(1, scale * (*((f32 *) (scene + 0x78))), scale * (*((f32 *) (scene + 0x7C))), scale * (*((f32 *) (scene + 0x7C))));
+    njCnkSetGaMultiLightColor(1, scale * (*((f32 *) (scene + 0x78))), scale * (*((f32 *) (scene + 0x7C))), scale * (*((f32 *) (scene + 0x7C))));
     if (D_0023AF1E != 0) {
-        func_0025DFA0(1, 1);
-        func_0025DFF8(1, D_0023AF1E * 0.333f);
-        func_0025DDA0(1, 1.0f);
+        njCnkSetGaMultiLightSpecular(1, 1);
+        njCnkSetGaMultiLightSpecularIntensity(1, D_0023AF1E * 0.333f);
+        njCnkSetGaMultiLightAlpha(1, 1.0f);
         func_0025DD60(D_0023AF20);
     } else {
-        func_0025DFA0(1, 0);
+        njCnkSetGaMultiLightSpecular(1, 0);
     }
     if (D_0023AF5C != 0) {
         node = D_0023AF5C;
                 for (i = 2; i < 5 && node != 0; i++) {
             body = ((S21A170Body *) (D_0024945C + 8)) + node->index;
-            func_0025E048(i, 1);
-            func_0025DF40(i, node->pos[0], node->pos[1], node->pos[2]);
-            func_0025DF70(i, body->radius, body->size);
-            func_0025DDC0(i, node->strength * node->offset[0], node->strength * node->offset[1], node->strength * node->offset[2]);
+            njCnkSetGaMultiLightSwitch(i, 1);
+            njCnkSetGaMultiLightPoint(i, node->pos[0], node->pos[1], node->pos[2]);
+            njCnkSetGaMultiLightRange(i, body->radius, body->size);
+            njCnkSetGaMultiLightColor(i, node->strength * node->offset[0], node->strength * node->offset[1], node->strength * node->offset[2]);
             if (D_0023AF1E != 0) {
-                func_0025DFA0(i, 1);
-                func_0025DFF8(i, D_0023AF1E * 0.333f);
+                njCnkSetGaMultiLightSpecular(i, 1);
+                njCnkSetGaMultiLightSpecularIntensity(i, D_0023AF1E * 0.333f);
                 func_0025DD60(D_0023AF20);
             } else {
-                func_0025DFA0(i, 0);
+                njCnkSetGaMultiLightSpecular(i, 0);
             }
             node = node->next;
         }
     }
     njPushMatrixEx();
     njUnitMatrix(0);
-    func_0025E048(1, 0);
-    func_0025DE00();
+    njCnkSetGaMultiLightSwitch(1, 0);
+    njCnkSetGaMultiLightMatrices();
     (*((s32 (**)(void)) njPopMatrixExSlot))();
     if (lit != 0) {
-        func_0025E048(1, 1);
+        njCnkSetGaMultiLightSwitch(1, 1);
     }
 }

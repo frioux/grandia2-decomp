@@ -17,7 +17,7 @@ typedef struct  {
 extern void func_0025F618();
 extern f32 *func_0025DCA8(Vertex *, Vertex *, Vertex *, f32 *, f32, f32, f32, f32);
 
-f32 *func_00270EA0(s16 *list, Vertex *verts, s32 count, f32 *out, f32 du, f32 red, f32 green, f32 blue) {
+f32 *thStripEmitCulled(s16 *list, Vertex *verts, s32 count, f32 *out, f32 du, f32 red, f32 green, f32 blue) {
     do {
         Vertex *a;
         Vertex *b;

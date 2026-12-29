@@ -1,10 +1,10 @@
 #include "common.h"
 /* G: 8 */
 
-extern s32 D_002E7198[];
-extern s8 D_003E98B0[];
-extern s32 D_003E98F0[];
-extern u32 D_003E84A0[];
+extern s32 njPaletteMode[];
+extern s8 thPaletteBankMode[];
+extern s32 thPaletteBankLoaded[];
+extern u32 thPaletteData[];
 extern char D_003FE718[];
 extern void scePrintf(char *, ...);
 extern void njMemCopy2(void *, void *, s32);
@@ -24,15 +24,15 @@ void njSetPaletteData(s32 mode, s32 offset, s32 count, void *data) {
     case 6:
         break;
     default:
-        scePrintf(D_003FE718, D_002E7198[0]);
+        scePrintf(D_003FE718, njPaletteMode[0]);
         for (;;) {
         }
     }
     for (i = offset / 16; i < (((offset + count) + 15) / 16); i++) {
-        D_003E98B0[i] = D_002E7198[0];
-        D_003E98F0[i] = 0;
+        thPaletteBankMode[i] = njPaletteMode[0];
+        thPaletteBankLoaded[i] = 0;
     }
-    entries = D_003E84A0 + offset;
+    entries = thPaletteData + offset;
     if (mode != 6) {
         njMemCopy2(entries, data, count);
     } else {

@@ -6,45 +6,45 @@ void func_002515F8(s32 value) {
     D_002AF3A0 = value;
 }
 
-extern void func_00250720(void);
-extern void func_00251760(void);
-extern void func_00251808(void);
-extern s32 func_002518A0(void);
-extern void func_00251918(void);
-extern void func_002519F8(void);
-extern void func_00251C40(void *, s32, s32);
-extern s32 func_00254EB8(void);
+extern void vmsLcdUpdateBoot(void);
+extern void sysWarningInit(void);
+extern void sysWarningExit(void);
+extern s32 sysWarningStep(void);
+extern void sysWarningTextInit(void);
+extern void sysWarningTextFree(void);
+extern void sysDrawFontString(void *, s32, s32);
+extern s32 gdFsGetDrvStat(void);
 extern void func_00255678(void);
 extern void njWaitVSync(void);
-extern void func_0025EE20(void);
-extern s32 D_002E6190;
+extern void syBtExit(void);
+extern s32 sysWarningMode;
 extern char D_003FAA68[], D_003FAA90[], D_003FAAB8[], D_003FAAD8[];
 
-s32 func_00251608(s32 mode) {
+s32 sysWarningScreen(s32 mode) {
     s32 choice;
 
-    D_002E6190 = mode;
-    func_00251760();
-    func_00251918();
+    sysWarningMode = mode;
+    sysWarningInit();
+    sysWarningTextInit();
     if (mode == 0) {
-        func_00251C40(D_003FAA68, 0x80, 0x80);
-        func_00251C40(D_003FAA90, 0x80, 0xA0);
-        func_00251C40(D_003FAAB8, 0x80, 0xE0);
+        sysDrawFontString(D_003FAA68, 0x80, 0x80);
+        sysDrawFontString(D_003FAA90, 0x80, 0xA0);
+        sysDrawFontString(D_003FAAB8, 0x80, 0xE0);
     } else {
-        func_00251C40(D_003FAAD8, 0x80, 0x80);
-        func_00251C40(D_003FAAB8, 0x80, 0xE0);
+        sysDrawFontString(D_003FAAD8, 0x80, 0x80);
+        sysDrawFontString(D_003FAAB8, 0x80, 0xE0);
     }
     while (1) {
-        choice = func_002518A0();
+        choice = sysWarningStep();
         njWaitVSync();
-        func_00250720();
+        vmsLcdUpdateBoot();
         if (choice == -1) {
             break;
         }
         if (choice == -2) {
             break;
         }
-        choice = func_00254EB8();
+        choice = gdFsGetDrvStat();
         if (choice == 6 || choice == 0) {
             func_00255678();
         }
@@ -54,13 +54,13 @@ s32 func_00251608(s32 mode) {
         }
         choice = -2;
     }
-    func_002519F8();
+    sysWarningTextFree();
     if (choice == -1) {
         choice = 0;
     }
-    func_00251808();
-    if (D_002E6190 == 1) {
-        func_0025EE20();
+    sysWarningExit();
+    if (sysWarningMode == 1) {
+        syBtExit();
     }
     return choice;
 }

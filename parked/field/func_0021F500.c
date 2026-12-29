@@ -2,13 +2,13 @@
 #include "common.h"
 
 extern s32 D_00249508;
-extern u32 D_0024950C;
+extern u32 gFldBgList;
 
 u32 func_0021F500(u32 table) {
     u32 end = table;
     u32 aligned;
 
-    D_0024950C = end;
+    gFldBgList = end;
     end += 0x25C;
     *(s32 *) table = 0;
     if (end & 0x1F) {

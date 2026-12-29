@@ -41,11 +41,11 @@ extern f32 D_0023B1CC;
 extern s32 D_0023B1F0;
 extern void *FieldHeapAlloc(s32);
 extern void FieldHeapFree();
-extern void func_002238F8(s32);
-extern void func_00223A28(s32);
+extern void FldRainDropKill(s32);
+extern void FldRainSplashKill(s32);
 extern S2226B0Camera *CamGet(void);
 
-void func_002226B0(S2226B0 *obj) {
+void FldRainStart(S2226B0 *obj) {
     s32 count;
     s32 drops;
     f32 value;
@@ -81,10 +81,10 @@ void func_002226B0(S2226B0 *obj) {
         return;
     }
     for (i = 0; i < count; i++) {
-        func_002238F8(i);
+        FldRainDropKill(i);
     }
     for (i = 0; i < drops; i++) {
-        func_00223A28(i);
+        FldRainSplashKill(i);
     }
     D_0023B1A0 = count;
     D_0023B1B8[0] = obj->x;

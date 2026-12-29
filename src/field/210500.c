@@ -26,9 +26,9 @@ extern CamScrInterp D_249208;
 extern CamScrInterp D_249230;
 extern CamScrPath D_249258;
 extern CamScrPath D_249278;
-extern u8 *func_001FCDD8(void);
-extern s16 func_001FCDE8(void);
-extern s32 func_001F33D8(s16, s16, s32);
+extern u8 *FldCamConfigGet(void);
+extern s16 FieldCamGetZoomMode(void);
+extern s32 EvtFlagSetByType(s16, s16, s32);
 extern s32 FldMoveCmdGlobalAdd32(s32 *, f32, f32);
 
 static inline s32 TurnAngle(CamScrInterp *interp) {
@@ -86,8 +86,8 @@ u32 CamScrExec(u32 state, FieldCamera *camera, s32 *script) {
 
     while (D_0023AD50 == 0) {
         if (*D_0023AE64 == 0x1FFFF) {
-            s16 kind = func_001FCDE8();
-            s32 flags = *(s32 *) (func_001FCDD8() + 4);
+            s16 kind = FieldCamGetZoomMode();
+            s32 flags = *(s32 *) (FldCamConfigGet() + 4);
 
             if (flags & 1) {
                 if (flags & 8) {
@@ -145,7 +145,7 @@ u32 CamScrExec(u32 state, FieldCamera *camera, s32 *script) {
             }
             D_0023AE64 += 2;
         } else if (*D_0023AE64 == 0x10022) {
-            func_001F33D8(1, 0xF0, D_0023AE64[1]);
+            EvtFlagSetByType(1, 0xF0, D_0023AE64[1]);
             D_0023AE64 += 2;
         } else if (*D_0023AE64 == 0x10023) {
             FldMoveCmdGlobalAdd32(D_0023AE64 + 1, D_0023AE64[5], D_0023AE64[4]);
@@ -216,7 +216,7 @@ u32 CamScrExec(u32 state, FieldCamera *camera, s32 *script) {
             D_0023AE64 += 2;
         } else if (*D_0023AE64 == 0x10048) {
             f32 height = CamScrArgFloat(D_0023AE64[1]);
-            u8 *room = func_001FCDD8();
+            u8 *room = FldCamConfigGet();
 
             *(f32 *) (room + 0x10) = height;
             *(f32 *) (room + 0x14) = height;

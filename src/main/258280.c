@@ -1,7 +1,7 @@
 #include "common.h"
 
-extern void func_002581D8(s32, f32, s32, s32, s32);
+extern void njDrawPrimitive2D(s32, f32, s32, s32, s32);
 
 void njDrawLine3D(s32 a, s32 b, s32 c) {
-    func_002581D8(7, 0.0f, a, b, c);
+    njDrawPrimitive2D(7, 0.0f, a, b, c);
 }

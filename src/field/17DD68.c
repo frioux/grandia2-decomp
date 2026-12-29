@@ -53,12 +53,12 @@ extern char D_0023C108[];
 extern char D_0023C168[];
 
 void EvtScnrFlagSet(s32 flag, s32 value);
-PartyMember *func_001CEE38(s32 index);
-void func_001DBF20(s32 on);
+PartyMember *PartyMemberGet(s32 index);
+void MapCollSetFlags(s32 on);
 void func_001F5AF0(s32 on);
 s32 func_001F5B00(void);
 void PartyAddMember(s32 arg0);
-void func_0020D130(s32 arg0);
+void FieldPartyRemove(s32 arg0);
 
 void DebugPartyPage(void) {
     char *names[3] = {D_0023C0F8, STR_0023CC60, STR_0023CC68};
@@ -137,7 +137,7 @@ void DebugPartyPage(void) {
                 }
             }
             if (changed) {
-                member = func_001CEE38(0);
+                member = PartyMemberGet(0);
                 if (level == 0) {
                     member->flags &= ~4;
                 } else {
@@ -150,7 +150,7 @@ void DebugPartyPage(void) {
             D_0023663C = 5;
             if (gFieldPad->pressed & 0xC0) {
                 D_00236634 = ~D_00236634 & 1;
-                func_001DBF20(D_00236634);
+                MapCollSetFlags(D_00236634);
             }
             break;
         case 4:
@@ -197,7 +197,7 @@ void DebugPartyPage(void) {
                     PartyAddMember(D_00236644);
                     EvtScnrFlagSet((u16)(D_00236644 + 0x7FF), 1);
                 } else {
-                    func_0020D130(D_00236644);
+                    FieldPartyRemove(D_00236644);
                     EvtScnrFlagSet((u16)(D_00236644 + 0x7FF), 0);
                 }
             }
@@ -208,9 +208,9 @@ void DebugPartyPage(void) {
             break;
         }
     }
-    member = func_001CEE38(D_00236640);
+    member = PartyMemberGet(D_00236640);
     while (member == NULL) {
-        member = func_001CEE38(--D_00236640);
+        member = PartyMemberGet(--D_00236640);
     }
     DebugPrintf(0xA0002, STR_0023CC88);
     DebugPuts((D_0023663C + 5) | 0x10000, D_0023C168);

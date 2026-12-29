@@ -6,7 +6,7 @@ typedef struct {
     f32 unkC;
 } S231C50_arg0;
 
-void func_00231C50(S231C50_arg0 *arg0) {
+void VecSwapXWDbgDraw(S231C50_arg0 *arg0) {
     f32 temp_f1;
     temp_f1 = (f32) (s32) (arg0->unk0);
     (arg0->unk0) = (f32) -(arg0->unkC);

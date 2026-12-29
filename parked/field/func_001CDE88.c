@@ -47,12 +47,12 @@ extern void *D_00239884;
 extern f32 D_00246CB0[];
 extern Vec chrLadderWork[];
 extern s32 D_00246D08;
-extern void func_001CB8D8(Model *model, s32 motion, f32 time);
-extern void func_001CB8E8(Model *model, s32 motion);
-extern void func_001CB900(Model *model);
-extern s32 func_001CBB58(void);
+extern void ObjSetMotionPartyModel(Model *model, s32 motion, f32 time);
+extern void ObjSetMotionNumberPartyModel(Model *model, s32 motion);
+extern void ObjMotionHoldEndPartyModel(Model *model);
+extern s32 PartyGetCount(void);
 extern void func_001CDD18(Model *model, s32 from, s32 to, Vec *out, f32 fromArg, f32 toArg);
-extern void *func_001CF4E8(void *trail, s32 back);
+extern void *ChrTrailGet(void *trail, s32 back);
 extern void func_001F78D0(Member *m, void *to, s32 flags, f32 time);
 extern void func_001F7988(Member *m, void *to, s32 flags, f32 time);
 extern void FldMoveCmdGlobalAdd31(Vec *position, f32 time);
@@ -60,10 +60,10 @@ extern void FldInputLockSet(s32 arg0, s32 arg1);
 extern s32 CamGet(void);
 extern void CamLockSet(s32 arg0, s32 arg1);
 extern void func_00216848(Model *model, s32 arg1, s32 frame, f32 *out, f32 time);
-extern f32 func_00216CF0(Model *model, s32 motion);
-extern s32 func_00216D88(Model *model);
+extern f32 ChrModelMotionLastFrame(Model *model, s32 motion);
+extern s32 ChrMotIsEnd(Model *model);
 
-void func_001CDE88(Member *m, s32 order) {
+void PartyMemberUpdateModel(Member *m, s32 order) {
     Vec at;
     Vec *p;
     Model *model;
@@ -84,7 +84,7 @@ void func_001CDE88(Member *m, s32 order) {
             m->velZ = 0;
             m->flags |= 0x40;
             m->flags &= ~0xC04;
-            func_001CB8E8(m->model, 1);
+            ObjSetMotionNumberPartyModel(m->model, 1);
         {
             f32 base = m->model->pos.y;
             f32 upper = chrLadderWork[0].y;
@@ -134,7 +134,7 @@ void func_001CDE88(Member *m, s32 order) {
             at.x = p->x + (angle * s);
             at.y = p->y;
             at.z = p->z + (angle * c);
-            func_001CB8E8(m->model, 2);
+            ObjSetMotionNumberPartyModel(m->model, 2);
             func_001F78D0(m, &at, 0, 10.0f);
         }
             if (m->moving == 0) {
@@ -156,7 +156,7 @@ void func_001CDE88(Member *m, s32 order) {
             model = m->model;
             if (m->timer == 0) {
             if (D_00238A9C == 0) {
-                func_001CB8E8(model, 8);
+                ObjSetMotionNumberPartyModel(model, 8);
                 model->time = 0;
                 func_001CDD18(model, 1, 8, &at, model->time, model->time);
                 model->pos.x -= at.x;
@@ -170,12 +170,12 @@ void func_001CDE88(Member *m, s32 order) {
                     FldMoveCmdGlobalAdd31(&at, 5.0f);
                 }
             } else {
-                func_001CB8E8(model, 5);
+                ObjSetMotionNumberPartyModel(model, 5);
                 model->time = 0;
             }
             model->flags &= 0xF7FF;
         }
-            if (func_00216D88(model)) {
+            if (ChrMotIsEnd(model)) {
             if (order == 0) {
                 CamLockSet(0, 0);
             }
@@ -189,9 +189,9 @@ void func_001CDE88(Member *m, s32 order) {
             if (m->timer == 0) {
             m->unkE = 10;
             if (D_00238A9C == 0) {
-                func_001CB8D8(m->model, 9, D_00238A90[m->index]);
+                ObjSetMotionPartyModel(m->model, 9, D_00238A90[m->index]);
             } else {
-                func_001CB8D8(m->model, 6, D_00238A88[m->index]);
+                ObjSetMotionPartyModel(m->model, 6, D_00238A88[m->index]);
             }
             m->model->flags |= 0x800;
         }
@@ -219,7 +219,7 @@ void func_001CDE88(Member *m, s32 order) {
                 m->speed = -d;
             }
         } else {
-            func_001CDD18(model, 1, 7, &at, 0.0f, func_00216CF0(model, 7));
+            func_001CDD18(model, 1, 7, &at, 0.0f, ChrModelMotionLastFrame(model, 7));
             {
                 d = low - at.y;
                 if (d <= y) {
@@ -252,12 +252,12 @@ void func_001CDE88(Member *m, s32 order) {
             m->model->flags &= 0xF7FF;
             if (m->timer == 0) {
             if (D_00238A9C == 0) {
-                func_001CB8D8(m->model, 10, 0.0f);
+                ObjSetMotionPartyModel(m->model, 10, 0.0f);
             } else {
-                func_001CB8D8(m->model, 7, 0.0f);
+                ObjSetMotionPartyModel(m->model, 7, 0.0f);
             }
         }
-            if (func_00216D88(m->model)) {
+            if (ChrMotIsEnd(m->model)) {
             m->timer = 0;
             m->state++;
         } else {
@@ -283,7 +283,7 @@ void func_001CDE88(Member *m, s32 order) {
             zero = 0.0f;
             s = sinf(angle);
             c = cosf(angle);
-            func_001CB8D8(m->model, 2, zero);
+            ObjSetMotionPartyModel(m->model, 2, zero);
             m->model->flags |= 0x800;
             if (order == 0) {
                 m->flags |= 0x484;
@@ -294,8 +294,8 @@ void func_001CDE88(Member *m, s32 order) {
             } else {
                 void *to;
                 m->flags |= 0x484;
-                to = func_001CF4E8(D_00239884, order * 5);
-                func_001CB8D8(m->model, 2, zero);
+                to = ChrTrailGet(D_00239884, order * 5);
+                ObjSetMotionPartyModel(m->model, 2, zero);
                 func_001F78D0(m, to, 0, 10.0f);
             }
             m->unk28 = 0;
@@ -317,7 +317,7 @@ void func_001CDE88(Member *m, s32 order) {
                 m->timer = 0;
                 m->state = 0;
                 m->unkA = 0;
-                if (order == (func_001CBB58() - 1)) {
+                if (order == (PartyGetCount() - 1)) {
                     FldInputLockSet(0, 0);
                 }
             } else {
@@ -326,5 +326,5 @@ void func_001CDE88(Member *m, s32 order) {
         }
             break;
     }
-    func_001CB900(m->model);
+    ObjMotionHoldEndPartyModel(m->model);
 }

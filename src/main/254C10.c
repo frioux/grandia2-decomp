@@ -1,26 +1,26 @@
 #include "common.h"
 
-extern s32 (*D_0040A300)();
-extern s32 (*D_0040A304)();
+extern s32 (*mcCompleteCallback)();
+extern s32 (*mcProgressCallback)();
 
-s32 func_00254C10(void) {
+s32 mcUnmount(void) {
     return 0;
 }
 
 void func_00254C18(void) {
 }
 
-s32 func_00254C20(void) {
-    if (D_0040A300 != 0) {
-        D_0040A300();
+s32 mcNotifyComplete(void) {
+    if (mcCompleteCallback != 0) {
+        mcCompleteCallback();
         return 0;
     }
     return 1;
 }
 
-s32 func_00254C58(void) {
-    if (D_0040A304 != 0) {
-        D_0040A304();
+s32 mcNotifyProgress(void) {
+    if (mcProgressCallback != 0) {
+        mcProgressCallback();
         return 0;
     }
     return 1;

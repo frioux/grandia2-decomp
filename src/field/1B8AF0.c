@@ -9,39 +9,39 @@ typedef struct {
 } Sprite;
 
 extern Sprite *D_002378B8;
-extern void func_001BF0A0(MenuWindow *window, s32 style);
+extern void MenuDrawWindow(MenuWindow *window, s32 style);
 extern const MenuWindow D_00240CC0;
-extern void func_001B8C08(void);
+extern void MenuDrawDescriptionText(void);
 extern const NJS_TEXANIM D_00240CE0;
 extern NJS_TEXLIST gMenuHeadingTexList;
-extern s32 D_002373E4;
+extern s32 gMenuRedrawFlags;
 
-void func_001B8AF0(void) {
+void MenuBackgroundDraw(void) {
     D_002378B8->x -= 1.0f;
     D_002378B8->y -= 1.0f;
     njDrawScroll(D_002378B8);
 }
 
-void func_001B8B40(void) {
+void MenuDrawDescriptionFrame(void) {
     MenuWindow window = D_00240CC0;
 
-    func_001BF0A0(&window, 0);
+    MenuDrawWindow(&window, 0);
 }
 
-void func_001B8BA0(void) {
+void MenuDrawDescriptionWindow(void) {
     NJS_SPRITE unused;
     MenuWindow window = D_00240CC0;
 
-    func_001BF0A0(&window, 0);
-    func_001B8C08();
+    MenuDrawWindow(&window, 0);
+    MenuDrawDescriptionText();
 }
 
-void func_001B8C08(void) {
+void MenuDrawDescriptionText(void) {
     NJS_SPRITE sprite;
     MenuWindow window = D_00240CC0;
     NJS_TEXANIM tanim = D_00240CE0;
 
-    if (!(D_002373E4 & 0xC0)) {
+    if (!(gMenuRedrawFlags & 0xC0)) {
         sprite.tlist = &gMenuHeadingTexList;
         sprite.tanim = &tanim;
         sprite.p.x = window.x + 96.0f - 8.0f;

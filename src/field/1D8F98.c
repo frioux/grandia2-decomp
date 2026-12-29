@@ -16,7 +16,7 @@ typedef struct TenantChr {
     ChrAnimBits *anim;
 } TenantChr;
 
-s32 func_001D8F98(void *ctl, TenantChr *c) {
+s32 ChrTenantOpSightOff(void *ctl, TenantChr *c) {
     if (c->anim != 0) {
         c->anim->flags &= ~4;
         return 0;

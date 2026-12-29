@@ -59,7 +59,7 @@ typedef struct {
 extern ScreenScale gScreenScale[];
 extern s32 gScreenScaleIndex;
 
-/* a window of the field menu, drawn by func_001BF0A0 */
+/* a window of the field menu, drawn by MenuDrawWindow */
 typedef struct {
     s32 unk0;
     s32 width;

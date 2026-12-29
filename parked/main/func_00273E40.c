@@ -21,28 +21,28 @@ typedef struct  {
     } lo;
     u64 reg;
 } Qword;
-extern u32 D_00DBCE54;
-extern s32 D_00DBCE58;
+extern u32 thTexBoundId;
+extern s32 thTexWorkGsAddr;
 extern volatile u32 D_002E8460;
-extern s32 D_002E8468;
-extern s32 D_002E8474;
-extern s32 func_00273DF0();
-extern Image *func_00272A68(u32);
-extern s32 func_00273CF8(void *);
-extern s32 func_00273D48(void *);
-extern u32 func_00272678(Tex *);
-extern void func_002610E8(Qword *, s32);
-extern void func_002604D8(void);
-extern void func_00260590(s32);
-extern void func_00260808(void);
-extern void func_00260A80(void);
-extern void func_00260A08(void *, s32);
-extern void func_00260A40(void);
+extern s32 njTexClamp;
+extern s32 njTexShadingMode;
+extern s32 thTexTypeToPsm();
+extern Image *thTexBufferFind(u32);
+extern s32 thTexWidth(void *);
+extern s32 thTexHeight(void *);
+extern u32 thTexRowsByteSize(Tex *);
+extern void vifDirectSend(Qword *, s32);
+extern void vifDirectBegin(void);
+extern void vifDirectSetCount(s32);
+extern void vifDirectEnd(void);
+extern void vifCloseDmaTag(void);
+extern void vifAddRefTag(void *, s32);
+extern void vifAddCntTag(void);
 extern s32 thTex_Get_ClutPt(s32, s32);
-extern void func_00273A88(s32, s32);
+extern void thPaletteUpload(s32, s32);
 extern void th_alphablend(Qword *);
 
-s32 func_00273E40(Tex *t, Qword *pkt, s32 *pos, u32 clut, s32 flags) {
+s32 thTexBind(Tex *t, Qword *pkt, s32 *pos, u32 clut, s32 flags) {
     Image *img;
     s32 psm;
     s32 tw;
@@ -57,16 +57,16 @@ s32 func_00273E40(Tex *t, Qword *pkt, s32 *pos, u32 clut, s32 flags) {
     s32 i;
     s32 paletted;
     n = *pos;
-    psm = func_00273DF0(*((s32 *) (&t->pad1C[0])), 0);
+    psm = thTexTypeToPsm(*((s32 *) (&t->pad1C[0])), 0);
     tfx = 0;
     csa = 0;
     if (t->loaded == 0) {
-        img = func_00272A68(t->id);
+        img = thTexBufferFind(t->id);
         if (img == 0) {
             return 0;
         }
     }
-    if (D_00DBCE54 == t->id) {
+    if (thTexBoundId == t->id) {
         if (clut == (-1)) {
             return 1;
         }
@@ -75,12 +75,12 @@ s32 func_00273E40(Tex *t, Qword *pkt, s32 *pos, u32 clut, s32 flags) {
         }
         D_002E8460 = clut;
     } else {
-        D_00DBCE54 = t->id;
+        thTexBoundId = t->id;
         D_002E8460 = clut;
     }
     tw = 0;
-    w = func_00273CF8(&t->gbix);
-    h = func_00273D48(&t->gbix);
+    w = thTexWidth(&t->gbix);
+    h = thTexHeight(&t->gbix);
     for (i = 1; i < w; i *= 2) {
         tw++;
     }
@@ -96,7 +96,7 @@ s32 func_00273E40(Tex *t, Qword *pkt, s32 *pos, u32 clut, s32 flags) {
         s32 rows = h / ((qwc + 0x7FFE) / 0x7FFF);
         u8 *data = img->data;
         s32 left = h;
-        dbp = D_00DBCE58;
+        dbp = thTexWorkGsAddr;
         while (qwc > 0) {
             s32 len;
             pkt[n].lo.d = 0x1000000000000004;
@@ -113,21 +113,21 @@ s32 func_00273E40(Tex *t, Qword *pkt, s32 *pos, u32 clut, s32 flags) {
             pkt[n].reg = 0x52;
             n++;
             pkt[n].reg = 0x53;
-            len = (func_00272678(t) + 0xF) >> 4;
+            len = (thTexRowsByteSize(t) + 0xF) >> 4;
             n++;
             y += rows;
             pkt[n].reg = 0;
             pkt[n].lo.d = (len | 0x8000) | (((u64) 0x8000) << 44);
-            func_002610E8(pkt, n + 1);
-            func_002604D8();
+            vifDirectSend(pkt, n + 1);
+            vifDirectBegin();
             n = 0;
             qwc -= len;
             left -= rows;
-            func_00260590(len);
-            func_00260808();
-            func_00260A80();
-            func_00260A08(data, len);
-            func_00260A40();
+            vifDirectSetCount(len);
+            vifDirectEnd();
+            vifCloseDmaTag();
+            vifAddRefTag(data, len);
+            vifAddCntTag();
             data += len * 16;
         }
         if (flags & 4) {
@@ -152,7 +152,7 @@ s32 func_00273E40(Tex *t, Qword *pkt, s32 *pos, u32 clut, s32 flags) {
             clut = 0;
         }
         c = thTex_Get_ClutPt(psm, clut);
-        func_00273A88(psm, clut);
+        thPaletteUpload(psm, clut);
         csa = ((c << 5) | 0x20000000) | (0 << 24);
     }
     {
@@ -171,7 +171,7 @@ s32 func_00273E40(Tex *t, Qword *pkt, s32 *pos, u32 clut, s32 flags) {
     }
     th_alphablend(&pkt[n]);
     n++;
-    switch (D_002E8474) {
+    switch (njTexShadingMode) {
         case 1:
         case 3:
             tfx = 1;
@@ -205,15 +205,15 @@ s32 func_00273E40(Tex *t, Qword *pkt, s32 *pos, u32 clut, s32 flags) {
     {
         s32 wms;
         s32 wmt;
-        if (D_002E8468 == 3) {
+        if (njTexClamp == 3) {
             wms = 1;
             wmt = 1;
         } else
-            if (D_002E8468 == 2) {
+            if (njTexClamp == 2) {
             wmt = 0;
             wms = 1;
         } else
-            if (D_002E8468 == 1) {
+            if (njTexClamp == 1) {
             wms = 0;
             wmt = 1;
         } else {
@@ -224,7 +224,7 @@ s32 func_00273E40(Tex *t, Qword *pkt, s32 *pos, u32 clut, s32 flags) {
         pkt[n].reg = 8;
         pkt[n].lo.w[1] = 0;
     }
-    func_002610E8(pkt, n + 1);
+    vifDirectSend(pkt, n + 1);
     *pos = 0;
     return 1;
 }

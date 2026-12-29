@@ -45,8 +45,8 @@ typedef struct  {
 extern s32 vtxpool_list();
 extern s32 njBlendSrcMode;
 extern s32 njBlendDstMode;
-extern Point *D_002E6C0C;
-extern Draw D_B891B8;
+extern Point *njVertexBuffer;
+extern Draw thModifierVolumeNode;
 extern MeshSlot sysHeapNodes[];
 
 void func_00261460(s16 *indices) {
@@ -60,18 +60,18 @@ void func_00261460(s16 *indices) {
     int flags = *indices;
     count = flags & 0x3FFF;
     extra = (flags & 0xC000) >> 14;
-    points = D_002E6C0C;
-    D_B891B8.unk1C = (njBlendSrcMode << 4) | njBlendDstMode;
-    D_B891B8.unk20 = 0x1000;
-    D_B891B8.unk18 = 5;
-    D_B891B8.unk28 = 3;
-    D_B891B8.unk10 = 0;
-    D_B891B8.unk2C = 0;
+    points = njVertexBuffer;
+    thModifierVolumeNode.unk1C = (njBlendSrcMode << 4) | njBlendDstMode;
+    thModifierVolumeNode.unk20 = 0x1000;
+    thModifierVolumeNode.unk18 = 5;
+    thModifierVolumeNode.unk28 = 3;
+    thModifierVolumeNode.unk10 = 0;
+    thModifierVolumeNode.unk2C = 0;
     indices++;
-    D_B891B8.unk24 = vtxpool_list((count * 0x90) + 0x10, flags);
-    mesh = sysHeapNodes[D_B891B8.unk24].mesh;
+    thModifierVolumeNode.unk24 = vtxpool_list((count * 0x90) + 0x10, flags);
+    mesh = sysHeapNodes[thModifierVolumeNode.unk24].mesh;
     mesh->type = 1;
-    D_B891B8.unkC = 1;
+    thModifierVolumeNode.unkC = 1;
     mesh->tag = 0x56545848;
     mesh->count = count;
     v = (Vert *) (mesh + 1);

@@ -14,7 +14,7 @@ extern s8 D_00246600;
 extern s32 D_00246610;
 extern void MenuDrawItemName(s32, s32);
 
-void func_00186F10(void)
+void DebugItemCountsInput(void)
 {
   FieldPad *new_var;
   int new_var2;

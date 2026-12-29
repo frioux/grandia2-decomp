@@ -37,9 +37,9 @@ extern void MtxTransformFull(f32 *v, f32 *out);
 extern Thing1D1B78 *D_00246D84;
 extern s32 EvtAreaGetCount(void);
 extern Thing1D1B78 *EvtAreaGet(s32 index);
-extern void func_001DF7C8(f32 *point, void *arg1, Thing1D1B78 *thing, f32 radius);
+extern void MapHtaHitArea(f32 *point, void *arg1, Thing1D1B78 *thing, f32 radius);
 
-s32 func_001D1B78(void *arg0, Box1D1B78 *box) {
+s32 AreaTriggerBoxTestSphere(void *arg0, Box1D1B78 *box) {
     f32 v[4];
     Vec1D1B78 *points = gFieldWorkBuffer;
     s32 flag = box->flags;
@@ -102,7 +102,7 @@ s32 func_001D1B78(void *arg0, Box1D1B78 *box) {
         for (j = 0; j < n; j++) {
             Thing1D1B78 *t = EvtAreaGet(j);
                 if (t->kind == 2 && t != D_00246D84) {
-                    func_001DF7C8(out, arg0, t, 18.0f);
+                    MapHtaHitArea(out, arg0, t, 18.0f);
                 }
         }
         out += 4;

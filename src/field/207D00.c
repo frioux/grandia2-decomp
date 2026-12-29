@@ -2,23 +2,23 @@
 #include "field_read.h"
 #include "slots.h"
 
-extern short func_001F8288();
-extern void func_001F8490();
+extern short FieldSoftReset();
+extern void FieldWaitSecond();
 extern s32 func_001FA328();
 
-void func_00207D00(void) {
+void FieldGdFsOpen(void) {
     gdFsOpen();
 }
 
-s32 func_00207D28(s32 file) {
+s32 FieldGdFsCloseRetry(s32 file) {
     s32 one = 1;
 
 retry:                      /* matching quirk: a loop statement is compiled differently */
-    if ((*(s32 (**)(s32)) func_00254CD0Slot)(file) != 0) {
+    if ((*(s32 (**)(s32)) gdFsChangeDirSlot)(file) != 0) {
         if (func_001FA328() == one) {
-            func_001F8288();
+            FieldSoftReset();
         }
-        func_001F8490();
+        FieldWaitSecond();
         goto retry;
     }
     return 0;

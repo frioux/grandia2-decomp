@@ -8,7 +8,7 @@ extern u8 gFieldMenuOpen;
 extern u8 *mapModelTable;
 
 void MenuDrawItemDescription(s32 arg0, s32 arg1);
-void func_001A00D8(TextRender *render, s32 length);
+void TextRenderProportionalString(TextRender *render, s32 length);
 
 void MenuDrawListedItemDescription(s32 bank, s32 index) {
     MenuDrawItemDescription(gMenuEntryLists[bank * 256 + index], 0);
@@ -31,5 +31,5 @@ void MenuDrawItemHelp(s32 row, s32 page) {
     r.y = 0;
     r.stride = 0x200;
     r.text = entry + 0x12;
-    func_001A00D8(&r, 0x28);
+    TextRenderProportionalString(&r, 0x28);
 }

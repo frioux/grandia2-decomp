@@ -6,7 +6,7 @@ typedef struct {
     s32 angle[3];
 } Turned;
 
-void func_001FDEF8(Turned *object, f32 *degrees) {
+void ObjSetRotationVecMapLoad(Turned *object, f32 *degrees) {
     object->angle[0] = degrees[0] * 65536.0 / 360.0;
     object->angle[1] = degrees[1] * 65536.0 / 360.0;
     object->angle[2] = degrees[2] * 65536.0 / 360.0;

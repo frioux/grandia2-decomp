@@ -51,13 +51,13 @@ void func_001182E8(Unit001182E8 *unit) {
         p[4] = -1.0f;
         *p = 0.0f;
     } else {
-        ((void (*)(s32, f32)) *(s32 *)func_0025CB18Slot)(motion, unit->frame);
+        ((void (*)(s32, f32)) *(s32 *)njSetCnkMotionSlot)(motion, unit->frame);
         ((s32 (*)(void)) *(s32 *)njPushMatrixExSlot)();
         ((void (*)(s32)) *(s32 *)njUnitMatrixSlot)(0);
         ((void (*)(s32, f32, f32, f32)) *(s32 *)njTranslateSlot)(0, unit->x, unit->y, unit->z);
         ((void (*)(s32, s32, s32, s32)) *(s32 *)njRotateXYZSlot)(0, unit->rx, unit->ry, unit->rz);
         ((void (*)(s32, f32, f32, f32)) *(s32 *)njScaleSlot)(0, unit->sx, unit->sy, unit->sz);
-        ((void (*)(void)) *(s32 *)func_0025CB38Slot)();
+        ((void (*)(void)) *(s32 *)njCnkNextMotionNodeSlot)();
         p = D_16CC60[unit->id];
         end = p;
         *p++ = unit->x;

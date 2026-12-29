@@ -3,25 +3,25 @@
 typedef struct {
     f32 r, g, b;
 } C;
-extern s32 D_008459DC;
-extern C D_008459E0[];
+extern s32 thColorPacketCount;
+extern C thColorPackets[];
 extern char D_003FD968[];
 extern void scePrintf(char *, ...);
 
 C *__th_get_pkt_rgb_pt(f32 r, f32 g, f32 b) {
     s32 i;
-    C *c = D_008459E0;
+    C *c = thColorPackets;
 
-    for (i = 0; i < D_008459DC; i++, c++) {
+    for (i = 0; i < thColorPacketCount; i++, c++) {
         if (c->r == r && c->g == g && c->b == b) {
             return c;
         }
     }
-    if (D_008459DC >= 0x1E) {
+    if (thColorPacketCount >= 0x1E) {
         scePrintf(D_003FD968, 0x1E);
-        return D_008459E0;
+        return thColorPackets;
     }
-    c = &D_008459E0[D_008459DC++];
+    c = &thColorPackets[thColorPacketCount++];
     c->r = r;
     c->g = g;
     c->b = b;
@@ -42,20 +42,20 @@ typedef struct {
     void *extra;
 } Packet;
 
-extern s32 D_0084DFC0;
-extern Packet D_0084DFC8[];
-extern s32 D_002E75A8;
-extern s32 D_002E7578[];
-extern f32 D_002E7518;
-extern f32 D_002E751C;
-extern f32 D_002E7520;
-extern s32 D_002E7524;
-extern f32 D_002E7528;
-extern f32 D_002E752C;
-extern f32 D_002E7530;
-extern f32 D_002E75C0[], D_002E75D0[], D_002E75E0[];
-extern Vec D_002E7598;
-extern u8 D_002E7108[];
+extern s32 thLightSetPacketCount;
+extern Packet thLightSetPackets[];
+extern s32 njCnkGaMultiLightNum;
+extern s32 njCnkGaMultiLightSwitch[];
+extern f32 njCnkGaMultiAmbientR;
+extern f32 njCnkGaMultiAmbientG;
+extern f32 njCnkGaMultiAmbientB;
+extern s32 njCnkGaMultiExtraColorSwitch;
+extern f32 njCnkGaMultiExtraColorR;
+extern f32 njCnkGaMultiExtraColorG;
+extern f32 njCnkGaMultiExtraColorB;
+extern f32 njCnkGaMultiLightColorR[], njCnkGaMultiLightColorG[], njCnkGaMultiLightColorB[];
+extern Vec njCnkGaMultiLightViewVector;
+extern u8 thZeroColor[];
 extern char D_003FD9A0[];
 void *__th_get_gamultilight_pt(s32);
 
@@ -63,36 +63,36 @@ Packet *__th_get_pkt_light_ga_pt(void) {
     Packet *packet;
     s32 i;
 
-    if (D_0084DFC0 >= 0x1F5) {
+    if (thLightSetPacketCount >= 0x1F5) {
         scePrintf(D_003FD9A0, 0x1F4);
-        return D_0084DFC8;
+        return thLightSetPackets;
     }
-    packet = &D_0084DFC8[D_0084DFC0++];
+    packet = &thLightSetPackets[thLightSetPacketCount++];
     packet->count = 0;
-    for (i = 1; i < D_002E75A8; i++) {
-        if (D_002E7578[i] != 0) {
+    for (i = 1; i < njCnkGaMultiLightNum; i++) {
+        if (njCnkGaMultiLightSwitch[i] != 0) {
             void *light = __th_get_gamultilight_pt(i - 1);
             packet->lights[packet->count++] = light;
         }
     }
-    packet->color = (void *)__th_get_pkt_rgb_pt(D_002E7518, D_002E751C, D_002E7520);
-    if (D_002E7578[0] != 0) {
-        packet->ambient = (void *)__th_get_pkt_rgb_pt(D_002E75C0[0], D_002E75D0[0], D_002E75E0[0]);
-        packet->direction.x = D_002E7598.x;
-        packet->direction.y = D_002E7598.y;
-        packet->direction.z = D_002E7598.z;
+    packet->color = (void *)__th_get_pkt_rgb_pt(njCnkGaMultiAmbientR, njCnkGaMultiAmbientG, njCnkGaMultiAmbientB);
+    if (njCnkGaMultiLightSwitch[0] != 0) {
+        packet->ambient = (void *)__th_get_pkt_rgb_pt(njCnkGaMultiLightColorR[0], njCnkGaMultiLightColorG[0], njCnkGaMultiLightColorB[0]);
+        packet->direction.x = njCnkGaMultiLightViewVector.x;
+        packet->direction.y = njCnkGaMultiLightViewVector.y;
+        packet->direction.z = njCnkGaMultiLightViewVector.z;
         packet->scale = 0.65f;
     } else {
         packet->direction.x = 0.0f;
         packet->direction.y = 0.0f;
-        packet->ambient = D_002E7108;
+        packet->ambient = thZeroColor;
         packet->direction.z = 0.0f;
         packet->scale = 0.0f;
     }
-    if (D_002E7524 != 0) {
-        packet->extra = (void *)__th_get_pkt_rgb_pt(D_002E7528, D_002E752C, D_002E7530);
+    if (njCnkGaMultiExtraColorSwitch != 0) {
+        packet->extra = (void *)__th_get_pkt_rgb_pt(njCnkGaMultiExtraColorR, njCnkGaMultiExtraColorG, njCnkGaMultiExtraColorB);
     } else {
-        packet->extra = D_002E7108;
+        packet->extra = thZeroColor;
     }
     return packet;
 }

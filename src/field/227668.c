@@ -11,7 +11,7 @@ void MtxTransformFull(Vec4 *out, Vec4 *in);
 
 
 /* Turns the node's position about `center` and gives it the same angles. */
-void func_00227668(FieldObj2 *obj, f32 *center, f32 *deg) {
+void ChrObjOrbitGuest(FieldObj2 *obj, f32 *center, f32 *deg) {
     Vec4 v;
 
     v.x = obj->pos[0] - center[0];

@@ -22,7 +22,7 @@ void TextUploadRect(TextRender *render);
 void TextFill(s32 texture, s32 value, s32 size);
 void FontDrawGlyph(s32 code, s32 stride, s32 x, s32 y);
 
-void func_0019FBF8(TextRender *render, s32 length) {
+void TextRenderString(TextRender *render, s32 length) {
     s32 newlines = 0;
     s32 count = 0;
     u8 *p = render->text;

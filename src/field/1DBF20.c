@@ -1,7 +1,7 @@
 #include "common.h"
 
-extern s32 D_00246E34;
+extern s32 gMapCollFlags;
 
-void func_001DBF20(s32 arg0) {
-    D_00246E34 = arg0;
+void MapCollSetFlags(s32 arg0) {
+    gMapCollFlags = arg0;
 }

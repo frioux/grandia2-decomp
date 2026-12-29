@@ -59,31 +59,31 @@ typedef struct {
 extern s32 mcScreenState;
 extern s32 mcScreenStep;
 extern SaveWork mcWork;
-extern Colors D_002E65A0;
-extern Lights D_002E65E0;
-extern Lights D_002E6610;
-extern Ambient D_002E6640;
-extern char D_002E6650[];
-extern IconSys D_0040A308;
-extern s32 D_0040A294;
-extern void func_00252888(void);
-extern s32 func_002528F0(s32);
+extern Colors mcIconSysBackground;
+extern Lights mcIconSysLightDirection;
+extern Lights mcIconSysLightColor;
+extern Ambient mcIconSysAmbient;
+extern char mcIconFileName[];
+extern IconSys mcIconSys;
+extern s32 mcSaveProgress;
+extern void mcSyncWait(void);
+extern s32 mcPortOfDrive(s32);
 extern char *strcpy(char *, const char *);
 extern void *memcpy(void *, const void *, u32);
 extern void *memset(void *, s32, u32);
 extern s32 sprintf(char *, const char *, ...);
 
 /* Start saving: fill in the work area and the icon description. */
-s32 func_00253540(s32 port, const char *name, void *data, s32 sectors, Stamp *stamp, s32 unk) {
+s32 mcSaveStart(s32 port, const char *name, void *data, s32 sectors, Stamp *stamp, s32 unk) {
     s32 slot;
 
-    func_00252888();
+    mcSyncWait();
     if (mcScreenState != 0) {
         return -1;
     }
     mcScreenState = 1;
     mcScreenStep = 0;
-    mcWork.port = func_002528F0(port);
+    mcWork.port = mcPortOfDrive(port);
     mcWork.data = data;
     mcWork.size = sectors << 9;
     mcWork.stamp = *stamp;
@@ -92,26 +92,26 @@ s32 func_00253540(s32 port, const char *name, void *data, s32 sectors, Stamp *st
     strcpy(mcWork.name, name);
     mcWork.path[0] = '/';
     strcpy(mcWork.path + 1, name);
-    D_0040A294 = 0;
+    mcSaveProgress = 0;
     {
         char first[4] = STR_003FABA0;
         char second[4] = STR_003FABA0;
 
         slot = name[14] + (name[13] - '0') * 10 - 0x2F;
-        memset(&D_0040A308, 0, 0x3C4);
-        strcpy(D_0040A308.magic, STR_003FABA8);
+        memset(&mcIconSys, 0, 0x3C4);
+        strcpy(mcIconSys.magic, STR_003FABA8);
         first[1] += slot % 10;
         second[1] += slot / 10;
-        sprintf(D_0040A308.title, STR_003FABB0, second, first);
+        sprintf(mcIconSys.title, STR_003FABB0, second, first);
     }
-    D_0040A308.titleBreak = 0x20;
-    D_0040A308.translucency = 0x60;
-    *(Colors *)D_0040A308.background = D_002E65A0;
-    *(Lights *)D_0040A308.lightDirection = D_002E65E0;
-    *(Lights *)D_0040A308.lightColor = D_002E6610;
-    *(Ambient *)D_0040A308.ambient = D_002E6640;
-    strcpy(D_0040A308.listIcon, D_002E6650);
-    strcpy(D_0040A308.copyIcon, D_002E6650);
-    strcpy(D_0040A308.deleteIcon, D_002E6650);
+    mcIconSys.titleBreak = 0x20;
+    mcIconSys.translucency = 0x60;
+    *(Colors *)mcIconSys.background = mcIconSysBackground;
+    *(Lights *)mcIconSys.lightDirection = mcIconSysLightDirection;
+    *(Lights *)mcIconSys.lightColor = mcIconSysLightColor;
+    *(Ambient *)mcIconSys.ambient = mcIconSysAmbient;
+    strcpy(mcIconSys.listIcon, mcIconFileName);
+    strcpy(mcIconSys.copyIcon, mcIconFileName);
+    strcpy(mcIconSys.deleteIcon, mcIconFileName);
     return 0;
 }

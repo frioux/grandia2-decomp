@@ -47,11 +47,11 @@ extern s32 camScrState;
 extern s32 D_00249368;
 extern f32 D_0023AF0C;
 extern f32 D_00239E2C;
-extern S212908Room *func_001FCDD8(void);
-extern s16 func_001FCDE8(void);
+extern S212908Room *FldCamConfigGet(void);
+extern s16 FieldCamGetZoomMode(void);
 extern void *MapEntranceGetCurrent(void);
 extern void func_00213360(FieldCamera *);
-extern void func_00213F30(void);
+extern void CamScrApplyLimits(void);
 extern void EvtSystemFlagSet(s32, s32, s32);
 
 void CamRoomInit(void) {
@@ -63,7 +63,7 @@ void CamRoomInit(void) {
     u32 kind;
     u8 *extra;
     save = D_0023A3A0;
-    room = func_001FCDD8();
+    room = FldCamConfigGet();
     if (D_0023A3A4 & 1) {
         saved[0] = *((s32 *) (save + 0x6C));
         saved[1] = *((s32 *) (save + 0x70));
@@ -72,7 +72,7 @@ void CamRoomInit(void) {
     camera = CamGet();
     target = (s32 *) camera->eye;
     njInitCamera(target);
-    kind = func_001FCDE8();
+    kind = FieldCamGetZoomMode();
     if (kind < 5) {
         S212908Preset *preset = (S212908Preset *) (&D_0023AE70[kind * 5]);
         camera->dist = preset->unk0;
@@ -124,7 +124,7 @@ void CamRoomInit(void) {
         camera->yaw = saved[1];
         camera->roll = saved[2];
     }
-    func_00213F30();
+    CamScrApplyLimits();
     CamScrSaveCamera(1);
     camScrState = 0;
     EvtSystemFlagSet(0x18, 0, 0);

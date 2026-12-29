@@ -18,7 +18,7 @@ typedef struct {
 extern SaveData *gSaveData;
 extern char D_0023DB30[]; /* the cursor mark */
 
-void func_00184998(void) {
+void DebugMessageStatePage(void) {
     njPrint(0x10003, STR_0023DC88);
     if (gFieldPad->held & 0x200) {
         if (gFieldPad->pressed & 0x10) {

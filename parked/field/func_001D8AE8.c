@@ -51,7 +51,7 @@ typedef struct {
 extern void func_001DA4A8(f32 dist, f32 pitch, f32 yaw, f32 *out);
 extern s32 ChrTenantMoveToward(Act001D8AE8 *o, f32 *pos, s32 arg2, s32 arg3);
 
-s32 func_001D8AE8(void *arg0, Act001D8AE8 *o, s32 range, s32 arg3) {
+s32 ChrTenantOpWalkRandomNear(void *arg0, Act001D8AE8 *o, s32 range, s32 arg3) {
     f32 v[4];
     f32 unused[4];
     f32 dist = range;

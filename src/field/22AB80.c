@@ -1,6 +1,6 @@
 #include "common.h"
 
-void func_0022AB80(f32 *v, f32 s) {
+void VecScaleMiniGame(f32 *v, f32 s) {
     *v++ *= s;
     *v++ *= s;
     *v *= s;

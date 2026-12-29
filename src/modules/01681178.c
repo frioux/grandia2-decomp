@@ -37,8 +37,8 @@ void func_01681178(s32 a0, s32 a1, s32 a2, s32 a3) {
             M(f32, *(s32 *)D_00108364, 0x18) = M(f32, v14, 0x20);
             M(s32, *(s32 *)D_00108364, 0x28) = M(s32, v14, 0x24);
             M(f32, *(s32 *)D_00108364, 0x8) = 0.25f;
-            func_00256B00(*(s32 *)(*(s32 *)btlMoviePlayerPtr), -21.333344f, -16.0f);
-            func_00256B08(*(s32 *)(*(s32 *)btlMoviePlayerPtr), 682.6667f, 512.0f);
+            movSetPosition(*(s32 *)(*(s32 *)btlMoviePlayerPtr), -21.333344f, -16.0f);
+            movSetSize(*(s32 *)(*(s32 *)btlMoviePlayerPtr), 682.6667f, 512.0f);
             *(f32 *)(*(s32 *)D_00108354) = 1.0f;
             M(s32, v14, 0x28)++;
         }

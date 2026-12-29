@@ -6,7 +6,7 @@ typedef struct  {
     s16 *plist;
 } Model;
 
-s32 func_00268280(Model *model) {
+s32 thCnkPlistHasStripFlag80(Model *model) {
     s16 *p = model->plist;
     u16 head;
     s32 type;

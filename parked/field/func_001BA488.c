@@ -51,12 +51,12 @@ extern NJS_TEXLIST gMenuTexList;
 extern NJS_TEXLIST gMenuTextTexList;
 extern NJS_TEXANIM D_00241FA8[];
 extern NJS_TEXANIM D_002414A8[];
-extern NJS_TEXANIM D_002410E0[];
+extern NJS_TEXANIM gMenuDigitAnim[];
 extern u16 gMenuPage;
 extern s32 ScriptVarCompare(u8 width, u16 offset, u32 value, u8 op);
 extern f32 WornItemCostRate(s32 member, s32 arg);
-extern s32 func_001BE7E0(s32 value, f32 pri, NJS_SPRITE *sprite, s32 arg2, u8 digits);
-extern void func_001BE838(NJS_SPRITE *sprite, Number *number);
+extern s32 MenuDrawNumber(s32 value, f32 pri, NJS_SPRITE *sprite, s32 arg2, u8 digits);
+extern void MenuDrawNumberEx(NJS_SPRITE *sprite, Number *number);
 
 inline static void SetSprite(NJS_SPRITE *sprite, NJS_TEXLIST *tlist, NJS_TEXANIM *tanim, f32 x, f32 y) {
     sprite->p.x = x;
@@ -133,13 +133,13 @@ void func_001BA488(RowPos *pos, s32 member, s32 slot) {
             DrawSprite2D(&sprite, 2, -16.0f, 0x22);
         }
     }
-    sprite.tanim = D_002410E0;
+    sprite.tanim = gMenuDigitAnim;
     sprite.p.x = pos->x + 240.0f;
     sprite.p.y = pos->y;
     if ((gMenuPage & 0xF000) == 0x4000) {
-        func_001BE7E0((s32) floorf((info->cost * WornItemCostRate(member, 1)) + 0.001f), -16.0f, &sprite, 1, 2);
+        MenuDrawNumber((s32) floorf((info->cost * WornItemCostRate(member, 1)) + 0.001f), -16.0f, &sprite, 1, 2);
     } else {
-        func_001BE7E0(info->cost, -16.0f, &sprite, 1, 2);
+        MenuDrawNumber(info->cost, -16.0f, &sprite, 1, 2);
     }
     if (set[slot].level != 5) {
         sprite.p.x = pos->x + 216.0f;
@@ -147,6 +147,6 @@ void func_001BA488(RowPos *pos, s32 member, s32 slot) {
         number.value = info->amount[set[slot].level];
         number.digits = 4;
         number.color = 1;
-        func_001BE838(&sprite, &number);
+        MenuDrawNumberEx(&sprite, &number);
     }
 }

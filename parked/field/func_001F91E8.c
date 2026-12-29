@@ -12,13 +12,13 @@ typedef struct {
     u8 unk8;
 } RtcDate;
 
-extern void func_001F8B00(void);
+extern void FieldVSyncInstall(void);
 extern void func_001F8CF8(void);
 extern void func_001F8DF8(void);
-extern void func_001F9010(void);
+extern void FieldDrawInit(void);
 extern void func_001F9128(void);
 extern void FieldSetState(s32);
-extern void func_002339C8(s32);
+extern void TexSystemInit(s32);
 extern s32 D_00239370;
 extern s32 D_00239420;
 extern u8 D_0023980E;
@@ -30,8 +30,8 @@ void func_001F91E8(void) {
 
     D_00239370 = 1;
     func_001F8DF8();
-    func_001F8B00();
-    (*(void (**)(RtcDate *)) func_0025F480Slot)(&date);
+    FieldVSyncInstall();
+    (*(void (**)(RtcDate *)) syRtcGetDateSlot)(&date);
 //{
     seed = date.year + date.unk8 + (date.hour + date.second) + ((date.month + date.day) + (date.minute + date.unk7));
 //|
@@ -163,10 +163,10 @@ void func_001F91E8(void) {
 //}
     (*(void (**)(s32)) func_0029BA28_2Slot)(seed);
     (*(void (**)(s32)) func_0029BA28_2Slot)(seed);
-    func_001F9010();
+    FieldDrawInit();
     FieldSetState(0);
-    func_002339C8(D_00239420);
-    func_00259598(0, 0, 0);
+    TexSystemInit(D_00239420);
+    njInitPrint(0, 0, 0);
     njPrintSize((s8) D_0023980E);
     func_001F8CF8();
     func_001F9128();
