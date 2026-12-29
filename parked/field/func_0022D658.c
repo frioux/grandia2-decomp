@@ -1,4 +1,4 @@
-/* score 50 - only float register choices in the gauge widths differ */
+/* score 35 - near miss, registers or instruction order differ */
 #include "common.h"
 
 typedef struct  {
@@ -39,7 +39,7 @@ void func_0022D658(void) {
         q = base;
         do {
             q[0].y = (q[2].y = *new_var);
-            q[3].y = q[1].y = (*new_var) + 32.0f;
+            q[3].y = (q[1].y = (*new_var) + 32.0f);
             (*((void (**)(S23B6A8 *, s32, s32, s32)) 0x10061C))(q, 4, 0x64, 1);
             q += 4;
         }
@@ -47,9 +47,9 @@ void func_0022D658(void) {
     }
     w = D_00249860->unk4;
     w = w * D_00249860->unkC;
-    w = (w * 2.2745099f) + 30.0f;
-    D_0023B528[6].x = w;
-    D_0023B528[7].x = w;
+    ;
+    D_0023B528[6].x = (w * 2.2745099f) + 30.0f;
+    D_0023B528[7].x = (w * 2.2745099f) + 30.0f;
     (*((void (**)(S23B528 *, s32, s32)) 0x1005E4))(&D_0023B528[4], 4, 1);
     w = (D_0023B528[10].x = (D_00249860->unk0 * 0.0088502327f) + 30.0f);
     D_0023B528[11].x = w;
