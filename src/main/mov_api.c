@@ -62,6 +62,7 @@ s32 movIsActive(void);
 s32 movIsPlaying(void);
 void movResetColors(void);
 
+/* the empty functions are the methods and library calls that do nothing here */
 void func_00256350(void) {
 }
 
@@ -184,7 +185,8 @@ MovieMethods **movCreate(MoviePlayerParams *config) {
     movConfig = *config;
     {
         s32 flag;
-        /* stored here and again below, to match the order the disc stores in */
+        /* matching quirk: stored twice and assigned through movPlayerStatus,
+         * for the order the disc stores in */
         movPlayerStatus = 0;
         flag = movConfig.unk20;
         table = *movPlayerHandlePtr;

@@ -11,4 +11,11 @@ typedef struct {
     u8 pad;
 } sceCdRMode;
 
+/* sceCdStatus */
+#define SCECdStatStop 0x00
+#define SCECdStatShellOpen 0x01
+#define SCECdStatPause 0x0A
+#define SCECdStatSeek 0x12
+#define SCECdStatEmg 0x20
+
 #endif

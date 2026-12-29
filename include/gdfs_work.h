@@ -30,11 +30,21 @@ typedef struct GdFsFile {
 #define GDFS_STAT_IDLE 0
 #define GDFS_STAT_DONE 1
 #define GDFS_STAT_READING 2
+#define GDFS_STAT_SYNC_READ 4 /* while gdFsRead runs */
 #define GDFS_STAT_ERROR 5
 
-/* gdFsGetDrvStat's answers that the game tests for */
+/* gdFsGetDrvStat's answers */
 #define GDD_DRVSTAT_BUSY 0
+#define GDD_DRVSTAT_PAUSE 1
+#define GDD_DRVSTAT_STANDBY 2
+#define GDD_DRVSTAT_SEEK 4
 #define GDD_DRVSTAT_OPEN 6 /* the tray */
+#define GDD_DRVSTAT_ERROR 9
+
+/* gdFsSeek's origins */
+#define GDD_SEEK_SET 0
+#define GDD_SEEK_CUR 1
+#define GDD_SEEK_END 2
 
 typedef struct {
     u8 unk0[0xA];
