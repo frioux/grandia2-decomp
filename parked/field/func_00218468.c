@@ -109,8 +109,8 @@ void FldPointLightInit(void) {
     njCnkSetGaMultiLightNum(4);
     njCnkSetGaMultiExtraColorSwitch(1);
     func_0025E0B8(0);
-    func_0025E018(1.0f, 1.0f, 1.0f);
-    func_0025DD60(0);
-    func_0025E030(1.0f, 1.0f, 1.0f);
-    func_0025DD80(100.0f);
+    SpecSetOffset(1.0f, 1.0f, 1.0f);
+    SpecSetExponent(0);
+    SpecSetThreshold(1.0f, 1.0f, 1.0f);
+    LightSetCalcThreshold(100.0f);
 }

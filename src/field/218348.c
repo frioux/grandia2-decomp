@@ -4,7 +4,7 @@ extern f32 D_00249460;
 extern f32 D_00249464;
 extern f32 D_00249468;
 
-void func_00218348(f32 *arg0, f32 *arg1, f32 *arg2) {
+void LightGetSpecThreshold(f32 *arg0, f32 *arg1, f32 *arg2) {
     if (arg0 != 0) {
         *arg0 = D_00249460;
     }

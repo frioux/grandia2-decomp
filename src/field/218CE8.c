@@ -48,11 +48,11 @@ void FldPointLightSetupRender(void) {
     func_0025E0B8(0);
     q = &D_00249470.x;
     q++;
-    func_0025E018(D_00249470.x, *(q++), *q);
-    func_0025DD60(0);
+    SpecSetOffset(D_00249470.x, *(q++), *q);
+    SpecSetExponent(0);
     q = &D_00249460.x;
     q++;
-    func_0025E030(D_00249460.x, *(q++), *q);
+    SpecSetThreshold(D_00249460.x, *(q++), *q);
     light = (S218CE8Light *) (((u8 *) gFldPointLights) + 8);
     D_0023AF3C = 0.0f;
     {

@@ -7467,3 +7467,25 @@ modules func_01A02710 BtlMod19FCameraShot13 passed to CameraStart as the shot fu
 modules func_01A027E8 BtlMod19FCameraShot14 passed to CameraStart as the shot function
 modules func_01A43640 FxMod1A4Spawn takes the first free slot of a pool of 64 and fills it in
 modules func_01A443E0 BtlMod1A4CameraShot passed to CameraStart as the shot function
+field D_00236698 gDebugSpecOffsetR debug LIGHT page shows and edits it as specular offset red
+field D_0023669C gDebugSpecOffsetG debug LIGHT page, specular offset green
+field D_002366A0 gDebugSpecOffsetB debug LIGHT page, specular offset blue
+field D_002366A4 gDebugSpecThresholdR debug LIGHT page, specular threshold red
+field D_002366A8 gDebugSpecThresholdG debug LIGHT page, specular threshold green
+field D_002366AC gDebugSpecThresholdB debug LIGHT page, specular threshold blue
+field D_002366B0 gDebugSpecExponent debug LIGHT page, specular exponent
+field D_002366B4 gDebugLightCalcThreshold debug LIGHT page label of the calculation threshold
+field func_00218330 LightSetSpecThreshold takes the three thresholds of the debug LIGHT page
+field func_00218348 LightGetSpecThreshold returns the three thresholds of the debug LIGHT page
+field func_00218380 LightSetSpecOffset takes the three offsets of the debug LIGHT page
+field func_00218398 LightGetSpecOffset returns the three offsets of the debug LIGHT page
+all func_0025E018 SpecSetOffset the debug LIGHT page passes it the specular offsets each frame
+all func_0025DD60 SpecSetExponent the debug LIGHT page passes it the specular exponent
+all func_0025E030 SpecSetThreshold the debug LIGHT page passes it the specular thresholds
+all func_0025DD80 LightSetCalcThreshold the debug LIGHT page passes it the calculation threshold
+field D_00237248 gSndLimits table of sound type and most volume, set by SndLimitSet and read by SndLimitGet
+all D_01149DC0 _sceSifCmdPktBuf the packet buffer sceSifInitCmd puts first in _sceSifCmdData (matching library function)
+all D_01149E40 _sceSifCmdRecvBuf the second buffer sceSifInitCmd puts in _sceSifCmdData (matching library function)
+all D_01149E80 _sceSifCmdInitPkt the packet sceSifInitCmd sends with commands 0x80000000 and 0x80000002
+all D_01149EC0 _sceSifSysCmdHandlers table of 32 handlers sceSifInitCmd clears and enters in _sceSifCmdData
+all D_01149FC0 _sceSifSregs the 32 words sceSifInitCmd clears and enters in _sceSifCmdData; what _sceSifCmdSetSreg writes
