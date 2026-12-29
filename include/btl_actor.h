@@ -57,7 +57,9 @@ typedef struct Actor {
     f32 rate;
     s32 unkD0;
     f32 unkD4;
-    u8 unkD8[0xC];
+    u8 unkD8[4];
+    s32 nextState;          /* +0xDC: taken when the reaction is over */
+    s32 nextStep;           /* +0xE0 */
     f32 resume;             /* +0xE4 */
     u8 unkE8[0x1C];
     void (*draw)();         /* +0x104 */

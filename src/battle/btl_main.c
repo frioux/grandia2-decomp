@@ -1,15 +1,8 @@
 /* The battle program's main loop, set up and loading, and exit. */
 #include "common.h"
 #include "slots.h"
+#include "btl_handoff.h"
 
-
-/* what the program that started the battle passes and gets back */
-typedef struct {
-    u8 unk0[0x1E0];
-    s32 result;             /* +0x1E0 */
-    u8 unk1E4[0x3C];
-    void *buffer;           /* +0x220: its work buffer */
-} BtlHandoff;
 
 typedef struct {
     u8 r;
