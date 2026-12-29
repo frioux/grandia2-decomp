@@ -37,7 +37,7 @@ all func_00295010 _sceCdCheckNCmd paired with the donor tree's function of this 
 all func_00295DA8 sceCdSync paired with the donor tree's function of this name (same code, 3 pairings)
 all func_00295E48 sceCdSyncS paired with the donor tree's function of this name (same code, 4 pairings)
 all func_00295EB8 _sceCdCheckSCmd paired with the donor tree's function of this name (same code, 5 pairings)
-all func_00296508 sceCdGetReadPos paired with the donor tree's function of this name (same code, 1 pairing)
+all func_00296508 sceCdBreak S command 0x16, sets _sceCdCbCmd to 8 (break)
 all func_00297BF0 _sceMcGetInfoApdx paired with the donor tree's function of this name (same code, 2 pairings)
 all func_00297E68 _sceMcChdirApdx paired with the donor tree's function of this name (same code, 1 pairing)
 all func_002985C8 __do_global_ctors paired with the donor tree's function of this name (same code, 2 pairings)
@@ -4581,3 +4581,4 @@ title func_0017B2A0 CardScreenOpen named by the second library lane from its beh
 title func_0017B300 CardScreenClose named by the second library lane from its behaviour
 ending D_0018322C gSavedStreamPosition named by the second library lane from its behaviour
 title D_0018F074 gMarkerTimer named by the second library lane from its behaviour
+all func_00295218 sceCdGetReadPos returns the uncached read position while the command in flight is a read

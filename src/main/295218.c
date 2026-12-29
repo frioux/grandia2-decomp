@@ -4,7 +4,7 @@
 extern s32 _sceCdCbCmd;
 extern s32 D_1146C80;
 
-s32 func_00295218(void) {
+s32 sceCdGetReadPos(void) {
     s32 *new_var;
     if (_sceCdCbCmd == 1) {
         new_var = (u8 *) (((s32) (new_var = &D_1146C80)) | 0x20000000);
