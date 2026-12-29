@@ -9,7 +9,7 @@ extern u8 btlUnitsPtr[];
 extern u8 gSpecialBattlePtr[];
 extern s32 func_01037630(s32);
 extern s32 func_01037960(s32);
-extern s32 func_01038CA0();
+extern s32 BtlMod103Move74Draw();
 extern s32 BtlMod103CameraShot3();
 extern s32 BtlMod103CameraShot5();
 extern s32 BtlMod103CameraShot4();
@@ -73,7 +73,7 @@ void BtlMod103Move74Proc(s32 a0) {
                 M(f32, v4, 0x40) = 1.0f;
                 M(s32, v4, 0x44) = 0;
                 M(s32, v4, 0x48) = 0;
-                M(s32, a0, 0x104) = func_01038CA0;
+                M(s32, a0, 0x104) = BtlMod103Move74Draw;
                 M(s32, v4, 0x3c) = EnvLightAlloc(((0xffff - (1 << (*(s32 *)a0))) | 0x10000));
                 EnvLightSetColor(M(s32, v4, 0x3c), 1.0f, 1.5f, 1.5f, 1.5f);
                 EnvLightSetRange(M(s32, v4, 0x3c), 128.0f, 512.0f);
@@ -134,7 +134,7 @@ void BtlMod103Move74Proc(s32 a0) {
             }
             break;
         case 2:
-            if (KeyListFind(a0, 1, 0)) {
+            if (BtlMotionEventFind(a0, 1, 0)) {
                 M(s32, v4, 0x28)++;
                 if (M(s32, v4, 0x28) < 3) {
                     UnitHitReaction(vC, (((M(s32, a0, 0xa8)) + 0x8000) & 0xffff), 0.0f, 3);
@@ -160,7 +160,7 @@ void BtlMod103Move74Proc(s32 a0) {
             }
             break;
         case 1:
-            if (KeyListFind(a0, 3, 0)) {
+            if (BtlMotionEventFind(a0, 3, 0)) {
                 M(s32, a0, 0x3c) = 0;
             }
             M(f32, a0, 0x80) = (M(f32, a0, 0x80) - (njSin(M(s32, v4, 0x38)) * 6.0f));

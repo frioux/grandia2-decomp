@@ -70,7 +70,7 @@ typedef struct  {
     s16 stats[6];
     u8 unk34[0x38];
 } Member;
-extern NJS_TEXANIM D_00240E00;
+extern NJS_TEXANIM gMenuMemberStatAnim;
 extern Member *gMembers;
 extern NJS_TEXLIST gMenuTexList;
 extern NJS_TEXLIST gMenuTextTexList;
@@ -82,7 +82,7 @@ void MenuDrawMemberStat(s32 index, s32 label, f32 x, f32 y) {
     Member member;
     Member *source;
     NJS_SPRITE sprite;
-    NJS_TEXANIM anim = D_00240E00;
+    NJS_TEXANIM anim = gMenuMemberStatAnim;
     s32 column;
     s32 row;
     sprite.ang = 0;

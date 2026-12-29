@@ -12,10 +12,10 @@ extern u8 D_0106AF90[];
 extern u8 D_0106B0A0[];
 extern s32 func_01062FC8(s32);
 extern s32 func_010633E8(s32);
-extern s32 func_01064C90();
+extern s32 BtlMod106Move86MovieFrame();
 extern s32 BtlMod106CameraShot5();
-extern s32 func_01065040();
-extern s32 func_01065820();
+extern s32 BtlMod106Move86Reaction();
+extern s32 BtlMod106Move86Reaction2();
 
 void BtlMod106Move86Proc(s32 a0) {
     s32 v4;
@@ -71,7 +71,7 @@ void BtlMod106Move86Proc(s32 a0) {
         case 0:
             if (M(s32, a0, 0x4c) == 64) {
                 BtlMoviePlay(D_0106AF90, 2);
-                movSetSizeCallback(*(s32 *)(*(s32 *)btlMoviePlayerPtr), func_01064C90, *(s32 *)(*(s32 *)btlMoviePlayerPtr));
+                movSetSizeCallback(*(s32 *)(*(s32 *)btlMoviePlayerPtr), BtlMod106Move86MovieFrame, *(s32 *)(*(s32 *)btlMoviePlayerPtr));
                 M(s32, a0, 0x54)++;
             }
             break;
@@ -111,7 +111,7 @@ void BtlMod106Move86Proc(s32 a0) {
         }
         break;
     case 2:
-        if (KeyListFind(a0, 3, 0)) {
+        if (BtlMotionEventFind(a0, 3, 0)) {
             M(s32, a0, 0x3c) = 0;
         }
         switch (M(s32, a0, 0x54)) {
@@ -143,7 +143,7 @@ void BtlMod106Move86Proc(s32 a0) {
                     if (!(((M(s32, (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)btlUnitsPtr))[vC]), 0x48) < 64) || (vC == *(s32 *)a0)) || M(s32, (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)btlUnitsPtr))[vC]), 0x4))) {
                         UnitHitReaction((s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)btlUnitsPtr))[vC]), M(s32, (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)btlUnitsPtr))[vC]), 0xa8), 0.0f, 0);
                         if (!((M(s32, (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)btlUnitsPtr))[vC]), 0x64)) & 2)) {
-                            BtlUnitSetReactionHandler((s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)btlUnitsPtr))[vC]), func_01065040);
+                            BtlUnitSetReactionHandler((s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)btlUnitsPtr))[vC]), BtlMod106Move86Reaction);
                         }
                     }
                     vC = (vC + 1);
@@ -231,7 +231,7 @@ void BtlMod106Move86Proc(s32 a0) {
                         } else {
                             ((struct { u8 pad[40]; struct { s32 a; } e[1]; } *)v4)->e[vC].a = 1;
                             UnitHitReaction(v10, M(s32, v10, 0xa8), 0.0f, 0);
-                            BtlUnitSetReactionHandler(v10, func_01065820);
+                            BtlUnitSetReactionHandler(v10, BtlMod106Move86Reaction2);
                             M(f32, v10, 0x80) = (((((f32)(syRand())) / 32768.0f) - 0.5f) * 1e+03f);
                             M(f32, v10, 0x88) = (((((f32)(syRand())) / 32768.0f) - 0.5f) * 1e+03f);
                         }

@@ -3,14 +3,14 @@
 
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
-extern s32 func_016E0068(s32, s32);
-extern s32 func_016E07D0(s32, s32);
+extern s32 FxMod16ETargetsInit(s32, s32);
+extern s32 FxMod16EFree(s32, s32);
 extern s32 func_016E0868(s32, s32);
-extern s32 func_016E1258(s32, s32, s32);
-extern s32 func_016E1EF0();
-extern s32 func_016E25A0();
-extern s32 func_016E2680();
-extern s32 func_016E2768();
+extern s32 FxMod16ETargetStep(s32, s32, s32);
+extern s32 FxMod16EDraw();
+extern s32 BtlMod16ECameraShot();
+extern s32 BtlMod16ECameraShot2();
+extern s32 BtlMod16ECameraShot3();
 
 void FxMod16EUpdate(s32 a0) {
     s32 v4;
@@ -22,19 +22,19 @@ void FxMod16EUpdate(s32 a0) {
     v8 = M(s32, a0, 0x18);
     switch (M(s32, a0, 0x8)) {
     case 0:
-        func_016E0068(a0, v4);
+        FxMod16ETargetsInit(a0, v4);
         vC = (v8 + 0x108);
         *(s32 *)vC = a0;
         M(s32, vC, 0x4) = v4;
         switch (M(s32, v4, 0x96f8)) {
         case 0:
-            CameraStart(0, 96, v8, func_016E25A0);
+            CameraStart(0, 96, v8, BtlMod16ECameraShot);
             break;
         case 1:
-            CameraStart(0, 96, v8, func_016E2680);
+            CameraStart(0, 96, v8, BtlMod16ECameraShot2);
             break;
         case 2:
-            CameraStart(0, 96, v8, func_016E2768);
+            CameraStart(0, 96, v8, BtlMod16ECameraShot3);
             UnitEffectSetState(*(s32 *)v8, 5);
             break;
         }
@@ -52,7 +52,7 @@ void FxMod16EUpdate(s32 a0) {
             BtlUnitsSetSpeed(v8, 2, 1.0f);
         }
         if (!((*(s32 *)v4 || (M(s32, a0, 0xc) < 65)) || (M(s32, a0, 0x8) != 2))) {
-            M(s32, a0, 0x24) = func_016E1EF0;
+            M(s32, a0, 0x24) = FxMod16EDraw;
             M(s32, v8, 0x50)++;
             M(s32, v8, 0x54) = 0;
             M(s32, v4, 0x4) = 0;
@@ -80,10 +80,10 @@ void FxMod16EUpdate(s32 a0) {
                 }
                 break;
             case 2:
-                func_016E1258(M(s32, a0, 0x18), vC, 0);
+                FxMod16ETargetStep(M(s32, a0, 0x18), vC, 0);
                 break;
             case 3:
-                func_016E1258(M(s32, a0, 0x18), vC, 1);
+                FxMod16ETargetStep(M(s32, a0, 0x18), vC, 1);
                 break;
             }
             vC = (vC + 0xc8c);
@@ -104,7 +104,7 @@ void FxMod16EUpdate(s32 a0) {
             BtlUnitsSetSpeed(v8, 2, 1.0f);
         } else if (M(s32, a0, 0xc) == 64) {
             M(s32, a0, 0x24) = 0;
-            func_016E07D0(a0, v4);
+            FxMod16EFree(a0, v4);
             *(s32 *)a0 = 0;
             M(s32, v8, 0x50)++;
             M(s32, v8, 0x54) = 0;

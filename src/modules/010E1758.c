@@ -13,7 +13,7 @@ extern s32 func_010E2000(s32);
 extern s32 func_010E2080();
 extern s32 BtlMod10ECameraShot();
 
-void func_010E1758(s32 a0) {
+void BtlMod10EMove1Proc(s32 a0) {
     s32 v4;
     s32 v8;
     s32 vC;
@@ -76,7 +76,7 @@ void func_010E1758(s32 a0) {
             M(s32, a0, 0x34) = 0;
             M(s32, a0, 0x54)++;
         case 1:
-            if (KeyListFind(a0, 1, 0)) {
+            if (BtlMotionEventFind(a0, 1, 0)) {
                 BtlUnitHitAreaTargets(a0, func_010E2080);
                 PtclBtlDustSpawn(128, M(f32, a0, 0x80), M(f32, a0, 0x88), 0);
             }

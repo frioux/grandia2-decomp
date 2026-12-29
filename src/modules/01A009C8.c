@@ -53,7 +53,7 @@ extern u8 btlCameraShotPtr[];
 #define v868 (*(f32 *)((u8 *)quad2 + 88))
 #define v86C (*(s32 *)((u8 *)quad2 + 92))
 
-void func_01A009C8(s32 a0) {
+void BtlMod19FUnit5AttackOtherDraw(s32 a0) {
     s32 v4;
     s32 v8;
     union { u32 w; u8 b[4]; s8 sb[4]; u16 h[2]; s16 sh[2]; } vC;

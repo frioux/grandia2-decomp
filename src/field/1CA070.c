@@ -19,7 +19,7 @@ typedef struct {
 
 extern Member *gMembers;
 extern Item *gItemTable;
-extern f32 D_00246C80;
+extern f32 gWornCostRate;
 
 /* the rate the worn things leave of a cost */
 f32 WornItemCostRate(s32 index, s32 magic) {
@@ -29,7 +29,7 @@ f32 WornItemCostRate(s32 index, s32 magic) {
     s32 worn;
     s32 i;
 
-    D_00246C80 = 1.0f;
+    gWornCostRate = 1.0f;
     member += index;
     for (i = 0; i < 6; i++) {
         switch (i) {
@@ -59,41 +59,41 @@ f32 WornItemCostRate(s32 index, s32 magic) {
             if (magic == 0) {
                 switch (book->kind) {
                     case 0x6A:
-                        D_00246C80 -= 0.05f;
+                        gWornCostRate -= 0.05f;
                         break;
                     case 0x6B:
-                        D_00246C80 -= 0.1f;
+                        gWornCostRate -= 0.1f;
                         break;
                     case 0x6C:
-                        D_00246C80 -= 0.15f;
+                        gWornCostRate -= 0.15f;
                         break;
                     case 0x6D:
-                        D_00246C80 -= 0.2f;
+                        gWornCostRate -= 0.2f;
                         break;
                     case 0x6E:
-                        D_00246C80 -= 0.25f;
+                        gWornCostRate -= 0.25f;
                         break;
                 }
             } else {
                 switch (book->kind) {
                     case 0x65:
-                        D_00246C80 -= 0.05f;
+                        gWornCostRate -= 0.05f;
                         break;
                     case 0x66:
-                        D_00246C80 -= 0.1f;
+                        gWornCostRate -= 0.1f;
                         break;
                     case 0x67:
-                        D_00246C80 -= 0.15f;
+                        gWornCostRate -= 0.15f;
                         break;
                     case 0x68:
-                        D_00246C80 -= 0.2f;
+                        gWornCostRate -= 0.2f;
                         break;
                     case 0x69:
-                        D_00246C80 -= 0.25f;
+                        gWornCostRate -= 0.25f;
                         break;
                 }
             }
         }
     }
-    return D_00246C80;
+    return gWornCostRate;
 }

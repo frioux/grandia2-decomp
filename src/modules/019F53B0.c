@@ -3,10 +3,10 @@
 
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
-extern u8 D_01A07970[];
+extern u8 gFxMod19FSprite2[];
 extern s32 __fixunssfsi_m19F(f32);
 
-void func_019F53B0(s32 a0) {
+void BtlMod19FUnit6AttackOtherDraw(s32 a0) {
     s32 v4;
     s32 pad8;
     s32 padC;
@@ -43,7 +43,7 @@ void func_019F53B0(s32 a0) {
             v30 = UnitPartPosition(*(s32 *)a0, 35);
             break;
         }
-        BtlSpriteDraw3d(((u8 *)&v10), D_01A07970, *(f32 *)v30, M(f32, v30, 0x4), M(f32, v30, 0x8), 0.0f);
+        BtlSpriteDraw3d(((u8 *)&v10), gFxMod19FSprite2, *(f32 *)v30, M(f32, v30, 0x4), M(f32, v30, 0x8), 0.0f);
         njQuadTextureEnd();
         njColorBlendingMode(0, 8);
         njColorBlendingMode(1, 6);

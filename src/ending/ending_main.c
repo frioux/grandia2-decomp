@@ -2,7 +2,7 @@
 #include "common.h"
 #include "slots.h"
 
-extern s32 D_0017FA00;
+extern s32 gEndingFrames;
 extern s32 gEndingResult;
 extern volatile s32 gEndingVsyncCount;
 
@@ -18,7 +18,7 @@ s32 EndingMain(void) {
     func_0017E078();
     njSetBorderColor(0);
     EndingInit();
-    D_0017FA00 = 0;
+    gEndingFrames = 0;
     do {
         gEndingVsyncCount = 0;
         done = EndingUpdate();

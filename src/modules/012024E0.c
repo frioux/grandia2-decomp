@@ -8,9 +8,9 @@ extern u8 gSpecialBattlePtr[];
 extern s32 func_01201EC0(s32);
 extern s32 func_01202018(s32);
 extern s32 func_01202C38(s32, s32);
-extern s32 func_01203490();
+extern s32 BtlMod120Move1Draw();
 
-void func_012024E0(s32 a0) {
+void BtlMod120Move1Proc(s32 a0) {
     s32 v4;
     s32 v8;
     s32 padC;
@@ -61,7 +61,7 @@ void func_012024E0(s32 a0) {
     case 2:
         switch (M(s32, a0, 0x54)) {
         case 0:
-            M(s32, a0, 0x104) = func_01203490;
+            M(s32, a0, 0x104) = BtlMod120Move1Draw;
             M(f32, M(s32, v8, 0x8), 0x8) = M(f32, M(s32, v8, 0x10), 0x8) = M(f32, a0, 0x80);
             M(f32, M(s32, v8, 0x8), 0xc) = M(f32, M(s32, v8, 0x10), 0xc) = (M(f32, a0, 0x84) + -45.0f);
             M(f32, M(s32, v8, 0x8), 0x10) = M(f32, M(s32, v8, 0x10), 0x10) = M(f32, a0, 0x88);

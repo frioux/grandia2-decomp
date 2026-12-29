@@ -98,7 +98,7 @@ typedef struct Holder {
 
 void ParticleEmitterSetCount(s32);
 Emitter *ParticleEmitterGet(s32);
-Piece *func_00228740(s32);
+Piece *ParticleEmitterPiecesAlloc(s32);
 void *FldObjGet(s32);
 Holder *ChrTenantGetChecked(s32);
 Holder *PartyGetMemberById(s32);
@@ -153,7 +153,7 @@ void ParticleEmitterLoad(Desc *descs, s32 n) {
         e->turn[1] = TURNS(d->turn[1]);
         e->turn[2] = TURNS(d->turn[2]);
         e->turn[3] = TURNS(d->turn[3]);
-        e->pieces = func_00228740(e->count);
+        e->pieces = ParticleEmitterPiecesAlloc(e->count);
         if (e->pieces == 0) {
             e->count = 0;
         }

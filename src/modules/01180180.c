@@ -8,9 +8,9 @@ typedef struct { s32 w[3]; } Block12;
 extern u8 btlUnitsPtr[];
 extern u8 gSpecialBattlePtr[];
 extern s32 func_011809D0(s32);
-extern s32 func_01180C30();
+extern s32 BtlMod118Draw();
 extern s32 func_01180DE0(s32);
-extern s32 func_01181130();
+extern s32 BtlMod118CameraShot();
 
 void func_01180180(s32 a0) {
     s32 v4;
@@ -30,7 +30,7 @@ void func_01180180(s32 a0) {
         switch (M(s32, a0, 0x54)) {
         case 0:
             if (!(BtlEnemyMoveBegin(a0))) return;
-            CameraStart(0, 64, a0, func_01181130);
+            CameraStart(0, 64, a0, BtlMod118CameraShot);
             M(s32, a0, 0x118) = BattleAlloc(56);
             v4 = M(s32, a0, 0x118);
             M(s32, v4, 0x10) = 1;
@@ -81,7 +81,7 @@ void func_01180180(s32 a0) {
             M(f32, v4, 0x30) = ((M(f32, vC, 0x88) - M(f32, v4, 0x20)) / v20);
             M(s32, v4, 0x14) = FxTrailCreate((v4 + 24), (v4 + 52), 16, 8, (M(f32, M(s32, M(s32, v4, 0x8), 0x4), 0x14) * 0.5f), 0.0f);
             PointTrailSetColors(M(s32, v4, 0x14), 0xff806000, 0x806000);
-            M(s32, a0, 0x104) = func_01180C30;
+            M(s32, a0, 0x104) = BtlMod118Draw;
             M(s32, a0, 0x4c) = 0;
             M(s32, a0, 0x54)++;
         case 1:

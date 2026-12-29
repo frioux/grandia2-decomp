@@ -9,7 +9,7 @@ typedef struct Plane {
 } Plane;
 f32 InvSqrt(f32);
 
-s32 func_001DF268(f32 *v, Plane *t, f32 d) {
+s32 MapPolyPlaneTouchSphere(f32 *v, Plane *t, f32 d) {
     f32 x;
     f32 y;
     f32 z;

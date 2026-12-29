@@ -64,7 +64,7 @@ void func_011D0148(s32 a0) {
             M(s32, a0, 0x34) = 0;
             M(s32, a0, 0x54)++;
         case 1:
-            if (KeyListFind(a0, 1, 0)) {
+            if (BtlMotionEventFind(a0, 1, 0)) {
                 BtlHitResolve(a0, v4, ((s32)((((double)(atan2f((M(f32, a0, 0x80) - M(f32, v4, 0x80)), (M(f32, a0, 0x88) - M(f32, v4, 0x88))))) * 65536.0) / 6.283184)));
             }
             if (M(f32, a0, 0x38) == M(f32, a0, 0x40)) {

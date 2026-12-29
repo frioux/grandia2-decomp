@@ -7,7 +7,7 @@ extern u8 btlUnitsPtr[];
 extern u8 btlCameraShotPtr[];
 extern u8 btlUnitMaskPtr[];
 
-void func_01531CB8(s32 a0) {
+void FxMod153Draw(s32 a0) {
     s32 v4;
     s32 pad8;
     s32 padC;

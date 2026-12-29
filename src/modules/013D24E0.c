@@ -8,7 +8,7 @@ extern u8 gSpecialBattlePtr[];
 extern s32 func_013D1EC0(s32);
 extern s32 func_013D2018(s32);
 extern s32 func_013D2C30(s32, s32);
-extern s32 func_013D3488();
+extern s32 BtlMod13DDraw2();
 
 void func_013D24E0(s32 a0) {
     s32 v4;
@@ -61,7 +61,7 @@ void func_013D24E0(s32 a0) {
     case 2:
         switch (M(s32, a0, 0x54)) {
         case 0:
-            M(s32, a0, 0x104) = func_013D3488;
+            M(s32, a0, 0x104) = BtlMod13DDraw2;
             M(f32, M(s32, v8, 0x8), 0x8) = M(f32, M(s32, v8, 0x10), 0x8) = M(f32, a0, 0x80);
             M(f32, M(s32, v8, 0x8), 0xc) = M(f32, M(s32, v8, 0x10), 0xc) = (M(f32, a0, 0x84) + -45.0f);
             M(f32, M(s32, v8, 0x8), 0x10) = M(f32, M(s32, v8, 0x10), 0x10) = M(f32, a0, 0x88);

@@ -10,7 +10,7 @@ extern s32 gFieldObjKeptFileSize;
 extern s32 gFldModelPool;
 extern s32 gFieldMapModelPool;
 
-void func_002002A0(s32 arg0) {
+void FieldMapKeptTablesLoad(s32 arg0) {
     s32 temp_s0;
     s32 temp_s0_2;
     s32 temp_s1;

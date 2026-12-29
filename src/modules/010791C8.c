@@ -5,7 +5,7 @@
 
 extern u8 D_0107AE10[];
 
-void func_010791C8(s32 a0, s32 a1, s32 a2, s32 a3) {
+void BtlMod107Move94MovieFrame(s32 a0, s32 a1, s32 a2, s32 a3) {
     s32 v10;
     v10 = *(s32 *)D_0107AE10;
     if (a1 == 68) {

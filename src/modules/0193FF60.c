@@ -4,7 +4,7 @@
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
 
-void func_0193FF60(s32 a0) {
+void BtlMod193Unit4Attack2Reaction(s32 a0) {
     s32 v4;
     switch (M(s32, a0, 0x50)) {
     case 0:
@@ -36,7 +36,7 @@ void func_0193FF60(s32 a0) {
                 M(s32, a0, 0xa8) = ((M(s32, a0, 0xa8)) + 0x1c00);
             }
             M(s32, a0, 0xa8) = ((M(s32, a0, 0xa8)) & 0xffff);
-            if (KeyListFind(a0, 2, 0)) {
+            if (BtlMotionEventFind(a0, 2, 0)) {
                 M(s32, a0, 0x3c) = 0;
             }
             M(f32, a0, 0x84) = (M(f32, a0, 0x84) + M(f32, a0, 0x10c));

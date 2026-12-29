@@ -24,15 +24,15 @@
 extern SndManager titleSndManager;
 extern SndLimitTable gSoundLimits; /* titleSndManager.limits */
 
-extern f32 D_0018C9A0; /* the distance scale in use */
-extern f32 D_0018C9A4[]; /* the depth scale in use */
-extern s32 D_0018C9A8;   /* the stream is turned down for a near sound */
-extern s32 D_0018F078;   /* the emitters are running */
-extern s32 D_0018F108;   /* the stream's volume before that */
+extern f32 gSoundDistanceScale; /* the distance scale in use */
+extern f32 gSoundDepthScale[]; /* the depth scale in use */
+extern s32 gSoundStreamDucked;   /* the stream is turned down for a near sound */
+extern s32 gSoundEmittersRunning;   /* the emitters are running */
+extern s32 gSoundDuckedVolume;   /* the stream's volume before that */
 
 extern s32 gSavedStream;       /* sound number of the background sound; 0: none */
 extern s32 gSavedStreamSlot;   /* its handle */
-extern s32 gSavedStreamPosition; /* its volume, despite the name */
+extern s32 gSavedStreamVolume; /* its volume, despite the name */
 
 extern s32 TitleGdFsChangeDirRetry();
 extern GdFsFile *TitleGdFsOpen();
@@ -54,28 +54,28 @@ SndManager *SoundGetManager(void) {
 }
 
 /* sets the scale of distance in the positional sound */
-void func_00183628(f32 scale) {
-    D_0018C9A0 = scale;
+void SoundSetDistanceScale(f32 scale) {
+    gSoundDistanceScale = scale;
 }
 
 /* the distance scale */
-f32 func_00183638(void) {
-    return D_0018C9A0;
+f32 SoundGetDistanceScale(void) {
+    return gSoundDistanceScale;
 }
 
 /* sets the depth scale */
-void func_00183648(f32 scale) {
-    D_0018C9A4[0] = scale;
+void SoundSetDepthScale(f32 scale) {
+    gSoundDepthScale[0] = scale;
 }
 
 /* the depth scale */
-f32 func_00183658(void) {
-    return D_0018C9A4[0];
+f32 SoundGetDepthScale(void) {
+    return gSoundDepthScale[0];
 }
 
 /* says whether the emitters run */
-void func_00183668(s32 unused, s32 running) {
-    D_0018F078 = running;
+void SoundSetEmittersRunning(s32 unused, s32 running) {
+    gSoundEmittersRunning = running;
 }
 
 SndEmitter *SoundGetEmitter(s32 index) {
@@ -293,8 +293,8 @@ void SoundUpdateEmitters(void) {
     up[1] = 0;
     sdSetListener(origin, up);
     zero = 0.0f;
-    sdSetDistanceScale(D_0018C9A0);
-    if (D_0018F078 == 0) {
+    sdSetDistanceScale(gSoundDistanceScale);
+    if (gSoundEmittersRunning == 0) {
         return;
     }
     for (i = 0; i < count; i++) {
@@ -360,7 +360,7 @@ void SoundUpdateEmitters(void) {
         x = moved[0];
         y = -moved[1];
         at.sound = emitter->sound;
-        z = moved[2] - (zero * (1.0f - D_0018C9A4[0]));
+        z = moved[2] - (zero * (1.0f - gSoundDepthScale[0]));
         at.position[0] = x;
         at.position[1] = y;
         at.position[2] = z;
@@ -385,16 +385,16 @@ void SoundUpdateEmitters(void) {
         }
     }
     /* turn the background stream down while a near sound plays (nothing sets `near` here) */
-    if (near == 1 && D_0018C9A8 == 0) {
+    if (near == 1 && gSoundStreamDucked == 0) {
         s32 handle = SoundGetStreamSlot();
 
         sdGetStatus(handle, &stream);
-        D_0018F108 = (stream.userVolume >> 8) - 1;
+        gSoundDuckedVolume = (stream.userVolume >> 8) - 1;
         SoundSetVolume(handle, 0xE6, 0xF5);
-    } else if (near == 0 && D_0018C9A8 == 1) {
-        SoundSetVolume(SoundGetStreamSlot(), D_0018F108, 0xF5);
+    } else if (near == 0 && gSoundStreamDucked == 1) {
+        SoundSetVolume(SoundGetStreamSlot(), gSoundDuckedVolume, 0xF5);
     }
-    D_0018C9A8 = near;
+    gSoundStreamDucked = near;
 }
 
 /* plays `sound` as a stream on `handle`; returns the handle, or the driver's error */
@@ -443,7 +443,7 @@ s32 SoundPlayOnce(s32 sound) {
 s32 SoundRestartSaved(void) {
     if (gSavedStream != 0) {
         gSavedStreamSlot = SoundPlayOnce(gSavedStream);
-        SoundSetVolume(gSavedStreamSlot, gSavedStreamPosition, 0);
+        SoundSetVolume(gSavedStreamSlot, gSavedStreamVolume, 0);
     } else {
         return 0;
     }

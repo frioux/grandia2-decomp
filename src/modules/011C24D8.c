@@ -10,7 +10,7 @@ extern s32 func_011C1970(s32);
 extern s32 func_011C1F58(s32);
 extern s32 func_011C20A0(s32, s32);
 extern s32 func_011C2BC8(s32, s32);
-extern s32 func_011C3D08();
+extern s32 BtlMod11CDraw2();
 extern s32 BtlMod11CCameraShot();
 extern s32 BtlMod11CCameraShot2();
 
@@ -64,9 +64,9 @@ void func_011C24D8(s32 a0) {
             M(s32, a0, 0x34) = 0;
             M(s32, a0, 0x54)++;
         case 1:
-            if (KeyListFind(a0, 3, 0)) {
+            if (BtlMotionEventFind(a0, 3, 0)) {
                 func_011C20A0(a0, v4);
-                M(s32, a0, 0x104) = func_011C3D08;
+                M(s32, a0, 0x104) = BtlMod11CDraw2;
                 CameraStart(0, 64, a0, BtlMod11CCameraShot2);
                 M(s32, v4, 0x160)++;
                 M(s32, v4, 0x158) = SePlayHeld(0x7cb, (v4 + 0x168));
@@ -75,7 +75,7 @@ void func_011C24D8(s32 a0) {
             }
             break;
         case 2:
-            if (KeyListFind(a0, 3, 0)) {
+            if (BtlMotionEventFind(a0, 3, 0)) {
                 M(s32, a0, 0x3c) = 0;
                 M(s32, v4, 0x164) = 0;
                 M(s32, v4, 0x160)++;

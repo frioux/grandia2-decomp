@@ -2,13 +2,13 @@
 #include "field_debug.h"
 
 extern s8 D_00236B7D;
-extern s8 D_002397E8;
+extern s8 gFieldAreaMapOpen;
 extern s8 gFieldMenuOpen;
 extern s8 D_00246600;
 
 void MenuOpenFlagsClear(void) {
     D_00246600 = 0;
-    D_002397E8 = 0;
+    gFieldAreaMapOpen = 0;
     gFieldMenuOpen = 0;
     D_00236B7D = 0;
 }

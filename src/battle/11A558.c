@@ -37,7 +37,7 @@ typedef struct {
     s32 values[1];
 } Map0011A558;
 
-extern Map0011A558 D_00165650;
+extern Map0011A558 btlMotionEvents;
 extern s32 btlPhase;
 extern s32 btlActingUnit;
 extern u8 *gItems;
@@ -53,7 +53,7 @@ extern void FxTraceSetColorKind(s32, s32, s32);
 extern void FxTraceSetPoint(s32, Point0011A558 *);
 
 /* Runs the events of a unit's motion up to its frame; the ones for the caller
-   are listed at D_00165650. Returns their number. */
+   are listed at btlMotionEvents. Returns their number. */
 s32 UnitMotionEventsRun(Unit0011A558 *unit, s32 n) {
     Point0011A558 point[2];
     s16 *cmd = unit->events;
@@ -160,8 +160,8 @@ s32 UnitMotionEventsRun(Unit0011A558 *unit, s32 n) {
                 cmd++;
             } else {
                 cmd++;
-                D_00165650.values[n] = (s32) cmd;
-                D_00165650.keys[n] = code;
+                btlMotionEvents.values[n] = (s32) cmd;
+                btlMotionEvents.keys[n] = code;
                 n++;
             }
             cmd += *cmd + 1;
@@ -170,6 +170,6 @@ s32 UnitMotionEventsRun(Unit0011A558 *unit, s32 n) {
             break;
         }
     }
-    D_00165650.keys[n] = 0;
+    btlMotionEvents.keys[n] = 0;
     return n;
 }

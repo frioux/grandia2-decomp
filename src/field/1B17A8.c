@@ -72,7 +72,7 @@ typedef struct {
 } Columns;
 
 extern Windows D_002406D0;
-extern Columns D_002406C0;
+extern Columns gMenuUpgradeIcons;
 extern s32 gMenuState[];
 extern s32 gMenuMemberCount;
 extern s32 gMenuMembers[];
@@ -87,7 +87,7 @@ extern Casts *gMemberSkillTable;
 extern Screen *gMovingWindows;
 extern u16 gMenuPage;
 extern s32 gMenuListedItemIds[];
-extern s32 D_002468E0[];
+extern s32 gMenuListedItemMembers[];
 extern s32 gMenuListedItemCount;
 extern s32 gOwnedSetSkillIds[];
 extern Mark gMenuSetSkillMarks[][8];
@@ -141,7 +141,7 @@ void MenuUpgradeDrawPage(void) {
     s32 page = spell / 6;
     s32 id = gMenuMembers[caster];
     Screen *screen = gMovingWindows;
-    Columns columns = D_002406C0;
+    Columns columns = gMenuUpgradeIcons;
     s32 i;
     s32 j;
     s32 total;
@@ -312,7 +312,7 @@ void MenuUpgradeDrawPage(void) {
         sprite.p.x = screen->list.window.x + 168.0f;
         sprite.p.y = screen->list.window.y + 24.0f;
         MenuDrawNumber(SkillBookLevelTotal(gMenuListedItemIds[egg]), &sprite, -16.0f, 1, 2);
-        element = D_002468E0[egg];
+        element = gMenuListedItemMembers[egg];
         if (element != -1) {
             if (element >= 7) {
                 MenuDrawCell(screen->list.window.x + 216.0f, screen->list.window.y + 24.0f, gMenuMemberMarkAnim, 0);

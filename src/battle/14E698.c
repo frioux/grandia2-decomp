@@ -3,7 +3,7 @@
 extern void BtlChrStateNone(void);
 extern void ActionApproach(void);
 extern void BtlChrStateCommand(void);
-extern void func_0014EFB0(void);
+extern void ActionPartyVictoryFollow(void);
 extern void ActionPartyVictory(void);
 extern void ActionPartyEscape(void);
 extern void ActionPartyEscapeFollow(void);
@@ -62,7 +62,7 @@ void BtlChrStateSetHandler(ScriptedObject *object, s32 command) {
         object->routine = BtlChrStateCommand;
         return;
     case 0x82:
-        object->routine = func_0014EFB0;
+        object->routine = ActionPartyVictoryFollow;
         return;
     case 0x83:
         object->routine = ActionPartyVictory;

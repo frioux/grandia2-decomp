@@ -9,7 +9,7 @@ extern u8 D_01045CE0[];
 extern u8 D_01045D00[];
 extern s32 func_01045B30(f32);
 
-void func_01030A00(s32 a0) {
+void BtlMod103Draw(s32 a0) {
     s32 v4;
     s32 v8;
     s32 vC;

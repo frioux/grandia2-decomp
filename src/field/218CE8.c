@@ -24,15 +24,15 @@ typedef struct  {
     f32 intensity;
 } S218CE8;
 extern S218CE8 *gFldPointLights;
-extern S249470 D_00249470;
-extern S249470 D_00249460;
+extern S249470 gLightSpecOffset;
+extern S249470 gLightSpecThreshold;
 extern f32 gFldLightColorB;
 extern f32 gFldLightColorR;
 extern f32 gFldLightColorG;
 extern f32 D_0023AF3C;
 extern f32 gFldLightAmbientIntensity;
 extern f32 gFldLightDiffuseIntensity;
-extern u8 D_0023AF17;
+extern u8 gModelPointLightsApplied;
 extern void FldPointLightBuildViewList(void);
 extern void FldPointLightApplyGlobal(void);
 
@@ -46,13 +46,13 @@ void FldPointLightSetupRender(void) {
     njCnkSetGaMultiLightNum(4);
     njCnkSetGaMultiExtraColorSwitch(1);
     func_0025E0B8(0);
-    q = &D_00249470.x;
+    q = &gLightSpecOffset.x;
     q++;
-    SpecSetOffset(D_00249470.x, *(q++), *q);
+    SpecSetOffset(gLightSpecOffset.x, *(q++), *q);
     SpecSetExponent(0);
-    q = &D_00249460.x;
+    q = &gLightSpecThreshold.x;
     q++;
-    SpecSetThreshold(D_00249460.x, *(q++), *q);
+    SpecSetThreshold(gLightSpecThreshold.x, *(q++), *q);
     light = (S218CE8Light *) (((u8 *) gFldPointLights) + 8);
     D_0023AF3C = 0.0f;
     {
@@ -71,7 +71,7 @@ void FldPointLightSetupRender(void) {
     if (light->flags & 1) {
         gFldLightDiffuseIntensity = light->unk3C;
     }
-    D_0023AF17 = 0;
+    gModelPointLightsApplied = 0;
     FldPointLightBuildViewList();
     FldPointLightApplyGlobal();
 }

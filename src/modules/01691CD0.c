@@ -8,7 +8,7 @@ typedef struct { s32 w[3]; } Block12;
 extern u8 btlUnitsPtr[];
 extern u8 btlLightPtr[];
 
-void func_01691CD0(s32 a0) {
+void FxMod169Draw(s32 a0) {
     s32 v4;
     s32 pad8;
     s32 padC;

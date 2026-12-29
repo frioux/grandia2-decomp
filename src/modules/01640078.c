@@ -6,7 +6,7 @@
 extern u8 btlUnitsPtr[];
 extern s32 func_01640470(s32, s32);
 extern s32 func_01640778(s32);
-extern s32 func_016407E8();
+extern s32 FxMod164Draw();
 extern s32 BtlMod164CameraShot();
 extern s32 func_01640F48(s32, s32);
 extern s32 func_016411D8(s32);
@@ -40,7 +40,7 @@ void FxMod164Update(s32 a0) {
         }
         break;
     case 3:
-        M(s32, a0, 0x24) = func_016407E8;
+        M(s32, a0, 0x24) = FxMod164Draw;
         M(s32, a0, 0xc) = 0;
         M(s32, a0, 0x8)++;
         M(s32, v8, 0xc80) = SePlayHeld(0x655, 0);

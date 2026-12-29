@@ -7,8 +7,8 @@ extern u8 btlUnitsPtr[];
 extern u8 btlEnemiesLeftPtr[];
 extern u8 btlActingUnitPtr[];
 extern u8 btlRewardPtr[];
-extern s32 func_019C0F20(s32);
-extern s32 func_019C0F68(s32);
+extern s32 BtlMod19CStateDieInit(s32);
+extern s32 BtlMod19CStateDieFree(s32);
 
 void func_019C0FB8(s32 a0) {
     s32 v4;
@@ -31,7 +31,7 @@ void func_019C0FB8(s32 a0) {
             CameraStart(2, 64, a0, 0);
             M(s32, a0, 0x54)++;
         case 1:
-            func_019C0F20(a0);
+            BtlMod19CStateDieInit(a0);
             if (!((M(s32, a0, 0x4c) < 33) || *(s32 *)v8)) {
                 M(s32, a0, 0x50)++;
                 M(s32, a0, 0x54) = 0;
@@ -68,7 +68,7 @@ void func_019C0FB8(s32 a0) {
                     CameraStart(1, 128, 0, 0);
                 }
                 BtlUnitSetState(a0, 1);
-                func_019C0F68(a0);
+                BtlMod19CStateDieFree(a0);
                 return;
             }
             break;

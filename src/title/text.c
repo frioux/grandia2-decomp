@@ -8,8 +8,8 @@
 
 extern u16 *titleTextWork; /* the bitmap, the start of the working memory */
 extern u16 *gTextTileMap;  /* its side bitmap */
-extern u16 *D_0018BA94;    /* the second page */
-extern u16 *D_0018EFA4;    /* end of the working memory */
+extern u16 *gTextSecondPage;    /* the second page */
+extern u16 *gTextWorkEnd;    /* end of the working memory */
 extern s32 gTextMapSelect; /* 1: TextMapSet and FontDrawGlyph use the side bitmap */
 extern u8 gTextColor;      /* low nibble: ink, high nibble: paper */
 extern u8 gTextHalfWidth;  /* the last character drawn was half width */
@@ -36,11 +36,11 @@ void TextMapSet(s32 x, s32 y, s32 stride, u16 color);
 /* divides the working memory into its bitmaps and clears them */
 static inline void TextLayOut(void) {
     gTextTileMap = titleTextWork + 0x10000;
-    D_0018BA94 = gTextTileMap + 0x1000;
-    D_0018EFA4 = D_0018BA94 + 0x4000;
+    gTextSecondPage = gTextTileMap + 0x1000;
+    gTextWorkEnd = gTextSecondPage + 0x4000;
     TextFill(titleTextWork, 0, 0x20000);
     TextFill(gTextTileMap, 0, 0x2000);
-    TextFill(D_0018BA94, 0, 0x8000);
+    TextFill(gTextSecondPage, 0, 0x8000);
     gTextColor = 0xF;
 }
 
@@ -207,7 +207,7 @@ void TextUploadRect(TextRect *rect) {
     upload.stride = rect->stride;
     ((s32 (*)(void *))*(s32 *)njSetTextureSlot)(rect->texture);
     if (D_00187B76 & TEXT_SECOND_PAGE) {
-        (*(s32 (**)(s32, u16 *, s32, TextUpload *))njReLoadRectangleTexturePartNumSlot)(rect->page, D_0018BA94, 0x40000000, &upload);
+        (*(s32 (**)(s32, u16 *, s32, TextUpload *))njReLoadRectangleTexturePartNumSlot)(rect->page, gTextSecondPage, 0x40000000, &upload);
     } else {
         (*(s32 (**)(s32, u16 *, s32, TextUpload *))njReLoadRectangleTexturePartNumSlot)(rect->page, titleTextWork, 0x40000000, &upload);
     }
@@ -313,7 +313,7 @@ void TextRenderString(TextRender *render, s32 n) {
     u8 hi;
 
     if (D_00187B76 & TEXT_SECOND_PAGE) {
-        TextFill(D_0018BA94, 0, render->stride * 0x30);
+        TextFill(gTextSecondPage, 0, render->stride * 0x30);
     } else {
         TextFill(titleTextWork, 0, render->stride * 0x30);
     }
@@ -386,7 +386,7 @@ void TextRenderSjisString(TextRender *render, s32 n) {
     u8 *p = render->text;
 
     if (D_00187B76 & TEXT_SECOND_PAGE) {
-        TextFill(D_0018BA94, 0, render->stride * 0x30);
+        TextFill(gTextSecondPage, 0, render->stride * 0x30);
     } else {
         TextFill(titleTextWork, 0, render->stride * 0x30);
     }
@@ -609,13 +609,13 @@ void FontDrawGlyph(u16 code, s32 stride, s32 x, s32 y) {
     y *= stride;
 
     if (D_00187B76 & TEXT_SECOND_PAGE) {
-        dst = D_0018BA94 + y + x;
-        base = D_0018BA94;
-        limit = D_0018EFA4;
+        dst = gTextSecondPage + y + x;
+        base = gTextSecondPage;
+        limit = gTextWorkEnd;
     } else if (gTextMapSelect == 1) {
         dst = gTextTileMap + y + x;
         base = gTextTileMap;
-        limit = D_0018BA94;
+        limit = gTextSecondPage;
     } else {
         dst = titleTextWork + y + x;
         base = titleTextWork;
@@ -644,7 +644,7 @@ void FontDrawGlyph(u16 code, s32 stride, s32 x, s32 y) {
                 }
                 switch (D_00187B74) {
                 case 1:
-                    if (under >= titleTextWork && under < D_0018EFA4) {
+                    if (under >= titleTextWork && under < gTextWorkEnd) {
                         *under = 0xF000;
                         if (*(dst - 1) != D_00187B70) {
                             *(dst - 1) = 0xF000;
@@ -661,7 +661,7 @@ void FontDrawGlyph(u16 code, s32 stride, s32 x, s32 y) {
                     }
                     /* fall through */
                 case 0:
-                    if (shade >= titleTextWork && shade < D_0018EFA4) {
+                    if (shade >= titleTextWork && shade < gTextWorkEnd) {
                         *shade = 0xF000;
                     }
                     break;
@@ -838,13 +838,13 @@ void FontDrawGlyphSecond(u16 code, s32 stride, s32 x, s32 y) {
     y *= stride;
 
     if (D_00187B76 & TEXT_SECOND_PAGE) {
-        dst = D_0018BA94 + y + x;
-        base = D_0018BA94;
-        limit = D_0018EFA4;
+        dst = gTextSecondPage + y + x;
+        base = gTextSecondPage;
+        limit = gTextWorkEnd;
     } else if (gTextMapSelect == 1) {
         dst = gTextTileMap + y + x;
         base = gTextTileMap;
-        limit = D_0018BA94;
+        limit = gTextSecondPage;
     } else {
         dst = titleTextWork + y + x;
         base = titleTextWork;
@@ -873,7 +873,7 @@ void FontDrawGlyphSecond(u16 code, s32 stride, s32 x, s32 y) {
                 }
                 switch (D_00187B74) {
                 case 1:
-                    if (under >= titleTextWork && under < D_0018EFA4) {
+                    if (under >= titleTextWork && under < gTextWorkEnd) {
                         *under = 0xF000;
                         if (*(dst - 1) != D_00187B70) {
                             *(dst - 1) = 0xF000;
@@ -890,7 +890,7 @@ void FontDrawGlyphSecond(u16 code, s32 stride, s32 x, s32 y) {
                     }
                     /* fall through */
                 case 0:
-                    if (shade >= titleTextWork && shade < D_0018EFA4) {
+                    if (shade >= titleTextWork && shade < gTextWorkEnd) {
                         *shade = 0xF000;
                     }
                     break;

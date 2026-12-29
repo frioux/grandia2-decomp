@@ -14,8 +14,8 @@ extern s32 BtlMod19AMoveRelease(s32);
 extern s32 BtlMod19AMoveFinish(s32);
 extern s32 func_019A9A08(s32);
 extern s32 func_019AA028(s32);
-extern s32 func_019AB6F8();
-extern s32 func_019ABA90();
+extern s32 BtlMod19AUnit4Attack1Draw();
+extern s32 BtlMod19AMovieCallback();
 extern s32 BtlMod19ACameraShot2();
 
 void func_019AA158(s32 a0) {
@@ -321,12 +321,12 @@ void func_019AA158(s32 a0) {
         M(s32, *(s32 *)btlCamMotionPtr, 0xc) = 0;
         switch (M(s32, a0, 0x54)) {
         case 0:
-            if (KeyListFind(a0, 3, 0)) {
+            if (BtlMotionEventFind(a0, 3, 0)) {
                 M(s32, v4, 0x38) = 0;
                 M(s32, v4, 0x3c) = 0;
                 M(s32, v4, 0x44) = 0;
                 M(s32, v4, 0x40) = 0;
-                M(s32, a0, 0x104) = func_019AB6F8;
+                M(s32, a0, 0x104) = BtlMod19AUnit4Attack1Draw;
                 M(s32, v4, 0x34) = SePlayHeld(0xb2a, 0);
                 M(s32, a0, 0x54)++;
             }
@@ -354,7 +354,7 @@ void func_019AA158(s32 a0) {
         case 3:
             if (M(s32, a0, 0x4c) == 8) {
                 BtlMoviePlay(D_019AD8C0, 4);
-                movSetSizeCallback(*(s32 *)(*(s32 *)btlMoviePlayerPtr), func_019ABA90, *(s32 *)(*(s32 *)btlMoviePlayerPtr));
+                movSetSizeCallback(*(s32 *)(*(s32 *)btlMoviePlayerPtr), BtlMod19AMovieCallback, *(s32 *)(*(s32 *)btlMoviePlayerPtr));
             } else if (M(s32, a0, 0x4c) >= 16) {
                 v10 = ((s32 (*)(s32))(M(s32, *(s32 *)(*(s32 *)(*(s32 *)btlMoviePlayerPtr)), 0x20)))(*(s32 *)(*(s32 *)btlMoviePlayerPtr));
                 if (v10 == 2) {

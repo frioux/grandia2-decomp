@@ -987,8 +987,8 @@ s32 _addBlock(u8 *dst, s32 a, s32 b) {
     asm volatile(
         ".set noreorder\n"
         "addiu $12, $0, 0x18\n"
-        "lui $10, %%hi(D_0028B420)\n"
-        "addiu $10, $10, %%lo(D_0028B420)\n"
+        "lui $10, %%hi(_sceMpegPixelMax)\n"
+        "addiu $10, $10, %%lo(_sceMpegPixelMax)\n"
         "lq $11, 0x0($10)\n"
         "1:\n"
         "lq $8, 0x0($5)\n"

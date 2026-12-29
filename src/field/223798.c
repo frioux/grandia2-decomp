@@ -27,7 +27,7 @@ extern void FieldHeapFree(void *);
 extern S23B184 *gFldRainDrops;
 extern S23B188 *gFldRainDropFlags;
 extern s32 gFldRainSplashes;
-extern s32 D_0023B190;
+extern s32 gFldRainDropAccum;
 extern s32 gFldRainVertexCount;
 extern s32 gFldRainTriCount;
 extern s32 gFldRainDropCount;
@@ -41,7 +41,7 @@ void FldRainFree(void) {
         gFldRainSplashes = 0;
         gFldRainDropFlags = 0;
         gFldRainDrops = 0;
-        D_0023B190 = 0;
+        gFldRainDropAccum = 0;
         gFldRainDropCount = 0;
         gFldRainSplashCount = 0;
         gFldRainVertexCount = 0;

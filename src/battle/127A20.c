@@ -38,7 +38,7 @@ void BtlCamProcUnitPair(void *arg0, void *arg1) {
     *((f32 *) (((u8 *) arg0) + 0x3C)) = (f32) (((*((f32 *) (((u8 *) temp_s0) + 8))) + (*((f32 *) (((u8 *) temp_s1) + 8)))) * 0.5f);
 }
 
-extern BattleUnit D_001634B4[]; /* btlUnits[11] */
+extern BattleUnit btlUnitsLast[]; /* btlUnits[11] */
 extern f32 BtlUnitTop(u32);
 
 /* Frames every unit in the fight. */
@@ -62,7 +62,7 @@ void BtlCamProcTargets(BattleCamera *camera, CameraShot *shot) {
         max_x = -99999.9f;
         max_z = -99999.9f;
         height = 0.0f;
-        for (unit = D_001634B4, bit = 0x800; bit != 0; unit--, bit >>= 1) {
+        for (unit = btlUnitsLast, bit = 0x800; bit != 0; unit--, bit >>= 1) {
             if (btlUnitMask & bit) {
                 if (unit->position[0] < min_x) {
                     min_x = unit->position[0];
@@ -103,7 +103,7 @@ void BtlCamProcTargets(BattleCamera *camera, CameraShot *shot) {
         camera->z = (min_z + max_z) * 0.5f;
         far = 0.0f;
         
-        for (other = D_001634B4, mask = 0x800; mask != 0; other--, mask >>= 1) {
+        for (other = btlUnitsLast, mask = 0x800; mask != 0; other--, mask >>= 1) {
             if (btlUnitMask & mask) {
                 f32 dx = other->position[0] - camera->x;
                 f32 dz = other->position[2] - camera->z;

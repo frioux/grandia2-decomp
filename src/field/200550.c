@@ -23,8 +23,8 @@ extern s32 fldPathCount;
 extern s32 D_00239528;
 extern s32 gFieldMapVersion;
 extern void *gShopData;
-extern void *D_0023A394;
-extern s32 D_0023A39C;
+extern void *gFieldMapCompassPlaces;
+extern s32 gFieldMapCompassPlaceCount;
 
 extern void MapModelPlace(void *, s32);
 extern void MapEntranceSetCount(s32);
@@ -123,11 +123,11 @@ void FieldMapSetup(void) {
         CamScrSetTable(NULL);
     }
     if (gFieldMapData->ofsBC != 0) {
-        D_0023A39C = gFieldMapData->countB8;
-        D_0023A394 = PTR(gFieldMapData->ofsBC);
+        gFieldMapCompassPlaceCount = gFieldMapData->countB8;
+        gFieldMapCompassPlaces = PTR(gFieldMapData->ofsBC);
     } else {
-        D_0023A39C = 0;
-        D_0023A394 = NULL;
+        gFieldMapCompassPlaceCount = 0;
+        gFieldMapCompassPlaces = NULL;
     }
     if (gFieldMapData->ofsAC != 0) {
         gShopData = PTR(gFieldMapData->ofsAC);

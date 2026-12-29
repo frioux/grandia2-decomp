@@ -3,7 +3,7 @@
 
 extern u8 *gTutorial;
 
-s32 func_0014DBA0(s32 value) {
+s32 TutorialAllowChoice(s32 value) {
     u8 *p = gTutorial;
     s32 current = *(s32 *)(p + 0x1C);
 

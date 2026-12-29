@@ -10,7 +10,7 @@ extern u8 btlPartyLeftPtr[];
 extern u8 btlAverageSpeedPtr[];
 extern u8 btlActingUnitPtr[];
 
-void func_010E0188(s32 a0) {
+void BtlMod10EIdleProc(s32 a0) {
     s32 v4;
     s32 v8;
     s32 vC;

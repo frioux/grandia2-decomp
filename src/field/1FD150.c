@@ -53,19 +53,19 @@ extern void FieldMapResetup(void);
 extern void MapEntranceClearCount(void);
 extern void FieldScratchReset(void);
 extern void FieldSetState(s32);
-extern void func_002076E8(void);
-extern void func_00207720(void);
+extern void ScriptVarArea32Clear(void);
+extern void ScriptVarArea8Clear(void);
 extern void FieldPartyMotionsReset(void);
 extern void FldObjReset(void);
 extern void FldObjFree(void);
 extern void PartTexInit(void);
-extern void func_00225AC0(void);
+extern void FldSkyFree(void);
 extern void ParticleReset(void);
-extern void func_00233A28(void);
+extern void FieldTexListInit(void);
 extern void TexMapIdsRelease(void);
 extern s32 gFieldProgramArg;
 extern SavedPlace *gFieldArgData;
-extern s32 D_0023B2B8;
+extern s32 gFieldEntryBackHeading;
 extern void PartySetPositionAll(Vec *);
 extern void FldMoveCmdGlobalAdd12(s32, f32);
 extern EntryPoint *MapEntranceFindById(s32);
@@ -120,7 +120,7 @@ s32 FieldMapUnload(void) {
     FldObjReset();
     ChrTenantPoolReset();
     FldTreasureClear();
-    func_00225AC0();
+    FldSkyFree();
     if (gFieldMapReload == 0) {
         return 0;
     }
@@ -129,7 +129,7 @@ s32 FieldMapUnload(void) {
     FldObjFree();
     FrameListsReset();
     TexMapIdsRelease();
-    func_00233A28();
+    FieldTexListInit();
     FieldMapFreeKeptFiles();
     return 0;
 }
@@ -159,8 +159,8 @@ s32 FieldMapLoadTick(void) {
             SndLoadGroupBank(gFieldMapRequest & 0xFF00);
             gFieldAreaChanged = 0;
             if (!(gFieldProgramArg & 1)) {
-                func_00207720();
-                func_002076E8();
+                ScriptVarArea8Clear();
+                ScriptVarArea32Clear();
             }
         }
         gFieldLoadStep++;
@@ -228,5 +228,5 @@ void FieldPlaceAtEntry(void) {
             break;
         }
     }
-    D_0023B2B8 = actor->heading + 0x8000;
+    gFieldEntryBackHeading = actor->heading + 0x8000;
 }

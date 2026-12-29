@@ -6,26 +6,26 @@ extern s32 FieldReadData(s32);
 extern s32 FieldReadSectors(s32);
 extern u8 FieldReadStart(s32, s32, s32 *);
 extern void FieldHeapFree(s32);
-extern void func_00225C00(s32);
-extern s32 D_0023B2B0;
+extern void FldSkyFileLoad(s32);
+extern s32 gFldSkyLoadPhase;
 extern s32 FieldHeapAlloc;
-extern u32 D_00249780;
+extern u32 gFldSkyRead;
 
-s32 func_00225B28(void) {
+s32 FldSkyLoadStep(void) {
     s32 temp_v0;
-    switch (D_0023B2B0) {
+    switch (gFldSkyLoadPhase) {
         case 0:
-  do { D_00249780 = FieldReadStart(0x81, 7, &FieldHeapAlloc); D_0023B2B0 += 1; } while (0); /* matching quirk */
+  do { gFldSkyRead = FieldReadStart(0x81, 7, &FieldHeapAlloc); gFldSkyLoadPhase += 1; } while (0); /* matching quirk */
             return 0;
         case 1:
-            if (FieldReadState(D_00249780) == 2) {
-            if (FieldReadSectors(D_00249780) != 0) {
-                temp_v0 = FieldReadData(D_00249780);
-                func_00225C00(temp_v0);
+            if (FieldReadState(gFldSkyRead) == 2) {
+            if (FieldReadSectors(gFldSkyRead) != 0) {
+                temp_v0 = FieldReadData(gFldSkyRead);
+                FldSkyFileLoad(temp_v0);
                 FieldHeapFree(temp_v0);
             }
-            D_0023B2B0 = 0;
-            FieldReadFree(D_00249780);
+            gFldSkyLoadPhase = 0;
+            FieldReadFree(gFldSkyRead);
             return 1;
         }
             return 0;

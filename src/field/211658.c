@@ -1,10 +1,10 @@
 #include "common.h"
 #include "field_camera.h"
 
-extern f32 D_00248FBC;
-extern f32 D_00248FC0;
-extern f32 D_0024902C;
-extern f32 D_00249030;
+extern f32 gCamScrStartClipNear;
+extern f32 gCamScrStartClipFar;
+extern f32 gCamScrMapClipNear;
+extern f32 gCamScrMapClipFar;
 
 void CamScrSetClip(FieldCamera *camera, s32 axis, s32 value) {
     f32 v = CamScrArgFloat(value);
@@ -15,19 +15,19 @@ void CamScrSetClip(FieldCamera *camera, s32 axis, s32 value) {
     if (value == CAM_SCR_SAVESTART) {
         switch (axis) {
         case 1:
-            camera->clipNear = D_00248FBC;
+            camera->clipNear = gCamScrStartClipNear;
             break;
         case 2:
-            camera->clipFar = D_00248FC0;
+            camera->clipFar = gCamScrStartClipFar;
             break;
         }
     } else if (value == CAM_SCR_SAVEMAP) {
         switch (axis) {
         case 1:
-            camera->clipNear = D_0024902C;
+            camera->clipNear = gCamScrMapClipNear;
             break;
         case 2:
-            camera->clipFar = D_00249030;
+            camera->clipFar = gCamScrMapClipFar;
             break;
         }
     } else {

@@ -6,19 +6,19 @@
 typedef struct { u8 b[60]; } Block60;
 
 extern u8 btlUnitTurnRatePtr[];
-extern u8 D_0010837C[];
+extern u8 btlEnemyAltSetPtr[];
 extern u8 btlWorkBufferPtr[];
-extern s32 func_018C0548();
-extern s32 func_018C0718();
-extern s32 func_018C07E8();
+extern s32 BtlMod18CMotionPre();
+extern s32 BtlMod18CMotionPost();
+extern s32 BtlMod18CDrawPre();
 
 void func_018C00A0(s32 a0) {
     s32 v4;
     s32 v8;
     s32 vC;
-    M(s32, a0, 0xf0) = func_018C0548;
-    M(s32, a0, 0xf4) = func_018C0718;
-    M(s32, a0, 0xf8) = func_018C07E8;
+    M(s32, a0, 0xf0) = BtlMod18CMotionPre;
+    M(s32, a0, 0xf4) = BtlMod18CMotionPost;
+    M(s32, a0, 0xf8) = BtlMod18CDrawPre;
     M(s32, a0, 0x64) = ((M(s32, a0, 0x64)) | 2);
     M(s32, a0, 0x8) = ((M(s32, a0, 0x8)) | 32);
     *(s32 *)((u8 *)&((struct { u8 b[4]; } *)(*(s32 *)btlUnitTurnRatePtr))[*(s32 *)a0]) = 32;
@@ -30,7 +30,7 @@ void func_018C00A0(s32 a0) {
     if (!ArchiveRead(6, 28, *(s32 *)(*(s32 *)btlWorkBufferPtr))) return;
     vC = 0;
     while (vC < 4) {
-        v8 = PackEntry(*(s32 *)(*(s32 *)btlWorkBufferPtr), (vC + (*(s32 *)(*(s32 *)D_0010837C) ? 10 : 0)));
+        v8 = PackEntry(*(s32 *)(*(s32 *)btlWorkBufferPtr), (vC + (*(s32 *)(*(s32 *)btlEnemyAltSetPtr) ? 10 : 0)));
         M(Block60, (({ register s32 b = v4; b; }) + ({ (vC) * 0x12c; })), 20) = *(Block60 *)v8;
         M(Block60, (({ register s32 b = v4; b; }) + ({ (vC) * 0x12c; })), 80) = ((Block60 *)v8)[1];
         M(Block60, (({ register s32 b = v4; b; }) + ({ (vC) * 0x12c; })), 140) = ((Block60 *)v8)[2];

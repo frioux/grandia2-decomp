@@ -12,7 +12,7 @@ extern void MtxTranslate(f32 x, f32 y, f32 z);
 extern void MtxRotateVec(s32 *rot);
 extern void MtxScaleV(f32 *scale);
 extern void MtxTransformFull(f32 *v, f32 *out);
-extern EvtArea *D_00246D84;
+extern EvtArea *gAreaTriggerArea;
 extern void MapHtaHitArea(f32 *point, void *arg1, EvtArea *thing, f32 radius);
 
 s32 AreaTriggerBoxTestSphere(void *arg0, EvtArea *area) {
@@ -78,7 +78,7 @@ s32 AreaTriggerBoxTestSphere(void *arg0, EvtArea *area) {
     for (i = 0; i < 8; i++) {
         for (j = 0; j < n; j++) {
             area = EvtAreaGet(j);
-            if (area->target == 2 && area != D_00246D84) {
+            if (area->target == 2 && area != gAreaTriggerArea) {
                 MapHtaHitArea(out, arg0, area, 18.0f);
             }
         }

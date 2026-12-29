@@ -1,14 +1,14 @@
 #include "common.h"
 
 extern void *FldBgGet(s32);
-extern void func_0021FDE8(void *, void *);
-extern void func_00220100(void *, void *);
-extern void func_00220418(void *, void *);
-extern void func_002208B0(void *, void *);
-extern void func_00220B98(void *, void *);
-extern void func_00220EA0(void *, void *);
-extern void func_002212E0(void *, void *);
-extern void func_00221550(void *, void *);
+extern void FldBgDraw640x512(void *, void *);
+extern void FldBgDraw1536x512(void *, void *);
+extern void FldBgDraw640x1536(void *, void *);
+extern void FldBgDraw1024x1024(void *, void *);
+extern void FldBgDraw1024x512(void *, void *);
+extern void FldBgDraw640x1024(void *, void *);
+extern void GphWipeDrawStripB(void *, void *);
+extern void GphWipeDrawStripA(void *, void *);
 extern s32 gFldBgDrawOn;
 extern s32 *gFldBgList;
 
@@ -35,28 +35,28 @@ void FldBgDraw(void) {
                     temp_v1_2 = temp_v0->unk4;
                     switch (temp_v1_2) {
                         case 0:
-                            func_0021FDE8(temp_v0, temp_v0);
+                            FldBgDraw640x512(temp_v0, temp_v0);
                             break;
                         case 1:
-                            func_00220100(temp_v0, temp_v0);
+                            FldBgDraw1536x512(temp_v0, temp_v0);
                             break;
                         case 2:
-                            func_00220418(temp_v0, temp_v0);
+                            FldBgDraw640x1536(temp_v0, temp_v0);
                             break;
                         case 3:
-                            func_002208B0(temp_v0, temp_v0);
+                            FldBgDraw1024x1024(temp_v0, temp_v0);
                             break;
                         case 4:
-                            func_00220B98(temp_v0, temp_v0);
+                            FldBgDraw1024x512(temp_v0, temp_v0);
                             break;
                         case 5:
-                            func_00220EA0(temp_v0, temp_v0);
+                            FldBgDraw640x1024(temp_v0, temp_v0);
                             break;
                         case 6:
-                            func_002212E0(temp_v0, temp_v0);
+                            GphWipeDrawStripB(temp_v0, temp_v0);
                             break;
                         case 7:
-                            func_00221550(temp_v0, temp_v0);
+                            GphWipeDrawStripA(temp_v0, temp_v0);
                             break;
                     }
                 }

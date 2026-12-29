@@ -70,14 +70,14 @@ typedef struct Game {
     s8 mood[1];
 } Game;
 
-extern s32 D_00238D58[];
-extern s32 D_00238D98[];
+extern s32 gChrTenantSpecialSounds[];
+extern s32 gChrTenantSpecialSounds2[];
 extern Game *gSaveData;
 
 Voices *SndGetManager(void);
 s32 ChrTenantCheckLeaveArea(Chr *, s32);
-void func_001DAA18(s32);
-void func_001DAA68(s32);
+void ChrTenantSoundFree(s32);
+void ChrTenantSoundFreeSecond(s32);
 s32 ChrTenantAiUpdate(Chr *, s32);
 s32 ObjSetMotionNumberTenantAiModel(Model *, s16);
 s32 ChrMotIsEnd(Model *);
@@ -102,16 +102,16 @@ void ChrTenantAiUpdateSpecial(Chr *c, s32 motion) {
     s32 mood;
 
     v = SndGetManager();
-    if (D_00238D58[k] != -1) {
-        voice = &v->voices[D_00238D58[k]];
+    if (gChrTenantSpecialSounds[k] != -1) {
+        voice = &v->voices[gChrTenantSpecialSounds[k]];
         if (voice->state != 3) {
-            D_00238D58[k] = -1;
+            gChrTenantSpecialSounds[k] = -1;
         }
     }
-    if (D_00238D98[k] != -1) {
-        voice = &v->voices[D_00238D98[k]];
+    if (gChrTenantSpecialSounds2[k] != -1) {
+        voice = &v->voices[gChrTenantSpecialSounds2[k]];
         if (voice->state != 3) {
-            D_00238D98[k] = -1;
+            gChrTenantSpecialSounds2[k] = -1;
         }
     }
     if ((c->state != 0 && (c->flags2 & 2)) || ChrTenantCheckLeaveArea(c, motion)) {
@@ -120,7 +120,7 @@ void ChrTenantAiUpdateSpecial(Chr *c, s32 motion) {
         c->wait = 0;
         c->state = 3;
         motion = c->set[c->style].motion[3];
-        func_001DAA18(k);
+        ChrTenantSoundFree(k);
         c->speed = 0;
         c->vel[0] = 0;
         c->vel[1] = 0;
@@ -209,8 +209,8 @@ void ChrTenantAiUpdateSpecial(Chr *c, s32 motion) {
                     c->wait = 0;
                     c->state = 2;
                     ChrTenantOpWalkToLeaderLocal(motion, c, 0x14, 0x1E);
-                    func_001DAA18(k);
-                    D_00238D58[k] = ChrTenantSoundPlayAt(0x3BB, c->model->pos);
+                    ChrTenantSoundFree(k);
+                    gChrTenantSpecialSounds[k] = ChrTenantSoundPlayAt(0x3BB, c->model->pos);
                 }
             } else if (p->state == 3) {
                 c->step = 0;
@@ -219,8 +219,8 @@ void ChrTenantAiUpdateSpecial(Chr *c, s32 motion) {
                 c->wait = 0;
                 c->state = 2;
                 ChrTenantOpFleeLeader(motion, c, 0x14, 0x1E);
-                func_001DAA18(k);
-                D_00238D58[k] = ChrTenantSoundPlayAt(0x3B9, c->model->pos);
+                ChrTenantSoundFree(k);
+                gChrTenantSpecialSounds[k] = ChrTenantSoundPlayAt(0x3B9, c->model->pos);
             } else if (c->model->motion != 0xA) {
                 ChrTurnToPlayer(c);
                 c->model->heading = (c->heading - 0x8000) & 0xFFFF;
@@ -238,45 +238,45 @@ void ChrTenantAiUpdateSpecial(Chr *c, s32 motion) {
         switch (c->model->motion) {
         case 5:
             if (c->model->frame == 0.0f) {
-                func_001DAA18(k);
-                D_00238D58[k] = ChrTenantSoundPlayAt(0x3BA, c->model->pos);
+                ChrTenantSoundFree(k);
+                gChrTenantSpecialSounds[k] = ChrTenantSoundPlayAt(0x3BA, c->model->pos);
             } else if (c->model->frame == 15.0f || c->model->frame == 33.0f || c->model->frame == 43.0f
                        || c->model->frame == 62.0f) {
-                func_001DAA68(k);
-                D_00238D98[k] = ChrTenantSoundPlayAt(0x3C0, c->model->pos);
+                ChrTenantSoundFreeSecond(k);
+                gChrTenantSpecialSounds2[k] = ChrTenantSoundPlayAt(0x3C0, c->model->pos);
             }
             break;
         case 8:
             if (c->model->frame == 0.0f) {
-                func_001DAA18(k);
-                D_00238D58[k] = ChrTenantSoundPlayAt(0x3B7, c->model->pos);
+                ChrTenantSoundFree(k);
+                gChrTenantSpecialSounds[k] = ChrTenantSoundPlayAt(0x3B7, c->model->pos);
             } else if (c->model->frame == 20.0f) {
-                func_001DAA68(k);
-                D_00238D98[k] = ChrTenantSoundPlayAt(0x3C1, c->model->pos);
+                ChrTenantSoundFreeSecond(k);
+                gChrTenantSpecialSounds2[k] = ChrTenantSoundPlayAt(0x3C1, c->model->pos);
             } else if (c->model->frame == 45.0f) {
-                func_001DAA18(k);
-                D_00238D58[k] = ChrTenantSoundPlayAt(0x3B8, c->model->pos);
+                ChrTenantSoundFree(k);
+                gChrTenantSpecialSounds[k] = ChrTenantSoundPlayAt(0x3B8, c->model->pos);
             }
             break;
         case 9:
             if (c->model->frame == 0.0f) {
-                func_001DAA18(k);
-                D_00238D58[k] = ChrTenantSoundPlayAt(0x3B7, c->model->pos);
+                ChrTenantSoundFree(k);
+                gChrTenantSpecialSounds[k] = ChrTenantSoundPlayAt(0x3B7, c->model->pos);
             } else if (c->model->frame == 20.0f || c->model->frame == 35.0f) {
-                func_001DAA68(k);
-                D_00238D98[k] = ChrTenantSoundPlayAt(0x3C1, c->model->pos);
+                ChrTenantSoundFreeSecond(k);
+                gChrTenantSpecialSounds2[k] = ChrTenantSoundPlayAt(0x3C1, c->model->pos);
             } else if (c->model->frame == 62.0f) {
-                func_001DAA18(k);
-                D_00238D58[k] = ChrTenantSoundPlayAt(0x3B8, c->model->pos);
+                ChrTenantSoundFree(k);
+                gChrTenantSpecialSounds[k] = ChrTenantSoundPlayAt(0x3B8, c->model->pos);
             }
             break;
         case 0xA:
             if (c->model->frame == 0.0f) {
-                func_001DAA18(k);
-                D_00238D58[k] = ChrTenantSoundPlayAt(0x3BC, c->model->pos);
+                ChrTenantSoundFree(k);
+                gChrTenantSpecialSounds[k] = ChrTenantSoundPlayAt(0x3BC, c->model->pos);
             } else if (c->model->frame == 50.0f || c->model->frame == 66.0f || c->model->frame == 76.0f) {
-                func_001DAA68(k);
-                D_00238D98[k] = ChrTenantSoundPlayAt(0x3BE, c->model->pos);
+                ChrTenantSoundFreeSecond(k);
+                gChrTenantSpecialSounds2[k] = ChrTenantSoundPlayAt(0x3BE, c->model->pos);
             }
             break;
         }
@@ -285,9 +285,9 @@ void ChrTenantAiUpdateSpecial(Chr *c, s32 motion) {
         case 3:
         case 4:
             if (frame % 18 == 0) {
-                func_001DAA18(k);
-                func_001DAA68(k);
-                D_00238D98[k] = ChrTenantSoundPlayAt(0x3BD, c->model->pos);
+                ChrTenantSoundFree(k);
+                ChrTenantSoundFreeSecond(k);
+                gChrTenantSpecialSounds2[k] = ChrTenantSoundPlayAt(0x3BD, c->model->pos);
             }
             break;
         }

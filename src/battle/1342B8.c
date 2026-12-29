@@ -48,12 +48,12 @@ typedef struct {
 } Shared001342B8;
 
 extern Unit001342B8 D_00161B18_[] asm("btlUnits");
-extern Vital001342B8 D_00161C3C[];
+extern Vital001342B8 btlUnitSheets[];
 extern Panel001342B8 btlIpPanels[];
-extern s32 D_00165DE8[];
+extern s32 btlIpPanelShake[];
 extern s32 btlRageDisabled;
 extern f32 btlChar3Gauge;
-extern Shared001342B8 D_0016F940;
+extern Shared001342B8 btlRageGaugeView;
 extern void IpPanelStatusIconSetActive(Fade001342B8 *, s32);
 extern void IpPanelStatusIconMove(Fade001342B8 *, f32);
 extern f32 fabsf(f32);
@@ -172,7 +172,7 @@ void IpPanelFrameUpdate(void) {
                 panel->count++;
                 break;
             }
-            vital = &D_00161C3C[i];
+            vital = &btlUnitSheets[i];
             BAR(panel->hp, vital->hp, vital->hp_max)
                 BAR(panel->mp, vital->mp, vital->mp_max)
                 BAR(panel->sp, vital->sp, vital->sp_max)
@@ -223,50 +223,50 @@ void IpPanelFrameUpdate(void) {
                 at += step;
             }
             IpPanelStatusIconMove(&panel->icons[7], at);
-            if (D_00165DE8[i] > 0) {
-                if (!(D_00165DE8[i] & 1)) {
-                    panel->jitter_x = ((f32)syRand() * 0.000030517578125f - 0.5f) * (f32)D_00165DE8[i] * 0.625f;
-                    if (D_00165DE8[i] & 2) {
-                        panel->jitter_y = (f32)-D_00165DE8[i] * 0.25f;
+            if (btlIpPanelShake[i] > 0) {
+                if (!(btlIpPanelShake[i] & 1)) {
+                    panel->jitter_x = ((f32)syRand() * 0.000030517578125f - 0.5f) * (f32)btlIpPanelShake[i] * 0.625f;
+                    if (btlIpPanelShake[i] & 2) {
+                        panel->jitter_y = (f32)-btlIpPanelShake[i] * 0.25f;
                     } else {
-                        panel->jitter_y = (f32)D_00165DE8[i] * 0.25f;
+                        panel->jitter_y = (f32)btlIpPanelShake[i] * 0.25f;
                     }
                 }
-                if (--D_00165DE8[i] <= 0) {
+                if (--btlIpPanelShake[i] <= 0) {
                     panel->jitter_x = panel->jitter_y = 0.0f;
                 }
             }
         }
     }
     if (btlRageDisabled == 0) {
-        switch (D_0016F940.state) {
+        switch (btlRageGaugeView.state) {
         case 0:
-            D_0016F940.level = btlChar3Gauge * 0.01f;
-            if (0.9f < D_0016F940.level) {
-                D_0016F940.level = 1.0f;
+            btlRageGaugeView.level = btlChar3Gauge * 0.01f;
+            if (0.9f < btlRageGaugeView.level) {
+                btlRageGaugeView.level = 1.0f;
             } else {
-                D_0016F940.level *= 1.1111112f;
+                btlRageGaugeView.level *= 1.1111112f;
             }
-            D_0016F940.scroll += D_0016F940.level * 0.125f + 0.03125f;
-            while (8.0f < D_0016F940.scroll) {
-                D_0016F940.scroll -= 8.0f;
+            btlRageGaugeView.scroll += btlRageGaugeView.level * 0.125f + 0.03125f;
+            while (8.0f < btlRageGaugeView.scroll) {
+                btlRageGaugeView.scroll -= 8.0f;
             }
             break;
         case 1:
-            if (D_0016F940.level < 1.0f) {
-                D_0016F940.level += 0.03125f;
-                if (1.0f < D_0016F940.level) {
-                    D_0016F940.level = 1.0f;
+            if (btlRageGaugeView.level < 1.0f) {
+                btlRageGaugeView.level += 0.03125f;
+                if (1.0f < btlRageGaugeView.level) {
+                    btlRageGaugeView.level = 1.0f;
                 }
             }
             break;
         case 2:
             break;
         case 3:
-            D_0016F940.level -= 0.015625f;
-            if (D_0016F940.level <= 0.0f) {
-                D_0016F940.level = 0.0f;
-                D_0016F940.state = 0;
+            btlRageGaugeView.level -= 0.015625f;
+            if (btlRageGaugeView.level <= 0.0f) {
+                btlRageGaugeView.level = 0.0f;
+                btlRageGaugeView.state = 0;
             }
             break;
         }

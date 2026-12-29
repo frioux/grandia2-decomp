@@ -30,8 +30,8 @@ typedef struct {
     u8 pad13[0x59];
 } Member;
 
-extern Windows D_00240B50;
-extern Table D_00240BC0;
+extern Windows gMenuCardWindowPlaces;
+extern Table gMenuCardUnused;
 extern s32 gMenuState[];
 extern s32 gMenuCardStep;
 extern s32 gMenuMemberCount;
@@ -60,13 +60,13 @@ extern void MenuDrawNumber(s32 value, NJS_SPRITE *sprite, f32 pri, s32 arg2, u8 
 
 void MenuCardDrawPage(void) {
     NJS_SPRITE sprite;
-    Windows windows = D_00240B50;
+    Windows windows = gMenuCardWindowPlaces;
     s32 list[8];
     NJS_POINT2 pos;
     Party *party = gSaveData;
     Member *m = gMembers;
     s32 member = gMenuState[0xC0 / 4];
-    Table table = D_00240BC0;
+    Table table = gMenuCardUnused;
     s32 time;
     s32 count;
     s32 i;

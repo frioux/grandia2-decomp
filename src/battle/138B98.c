@@ -12,7 +12,7 @@ typedef struct {
     u8 unk4[0x250];
 } Unk161B78;
 
-extern Unk161B78 D_00161B78[12];
+extern Unk161B78 btlUnitFlags[12];
 extern Unk1702E0 *btlHudMissMarkers[12];
 extern void BattleFree(void *block);
 
@@ -26,7 +26,7 @@ void BtlHudMissMarkersUpdate(void) {
             switch (p->state) {
             case 0:
                 if (p->timer == 2) {
-                    if (D_00161B78[i].flags & 1) {
+                    if (btlUnitFlags[i].flags & 1) {
                         BattleFree(p);
                         btlHudMissMarkers[i] = 0;
                         continue;

@@ -22,7 +22,7 @@ extern u8 D_0018CDB8[];  /* the line shown for a file without a name */
 extern char *gCardPortLabels[];
 extern char *gCardMessages[];
 extern s32 gCardPort;
-extern s32 D_00187B64;
+extern s32 gCardMode;
 
 extern s32 TitleLoadTexture();
 extern s32 TitleAfsOpenRetry();
@@ -137,7 +137,7 @@ void CardSetupText(s32 skip) {
     s32 unused[8];
 
     if (skip == 0) {
-        D_00187B64 = CARD_MODE_BROWSE;
+        gCardMode = CARD_MODE_BROWSE;
         TextDrawSjisProportional(gCardMessages[8], &titleCardTextTexList, 0xC, 0x80);
         TextDrawSjisProportional(gCardMessages[2], &titleCardTextTexList, 0x10, 0x40);
         TextDrawSjisProportional(gCardMessages[1], &titleCardTextTexList, 0xD, 0x80);
@@ -160,11 +160,11 @@ typedef struct {
     s32 v[8];
 } Ranks; /* one for each character */
 
-extern Ranks D_0018CDC0; /* each character's place in the line-up */
+extern Ranks gCardFaceRanks; /* each character's place in the line-up */
 
 /* Bubble sorts `order` by the rank of each value. */
 void CardSortByRank(s32 count, s32 *order) {
-    Ranks rank = D_0018CDC0;
+    Ranks rank = gCardFaceRanks;
     s32 n = count - 1;
     s32 last = -1;
     s32 i;

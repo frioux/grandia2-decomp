@@ -10,7 +10,7 @@ extern u8 btlPartyLeftPtr[];
 extern u8 btlAverageSpeedPtr[];
 extern u8 btlActingUnitPtr[];
 
-void func_011B0270(s32 a0) {
+void BtlMod11BIdleProc(s32 a0) {
     s32 v4;
     s32 v8;
     s32 padC;
@@ -41,7 +41,7 @@ void func_011B0270(s32 a0) {
             M(s32, a0, 0xa8) = ((s32)((((double)(atan2f((M(f32, a0, 0x8c) - M(f32, a0, 0x80)), (M(f32, a0, 0x94) - M(f32, a0, 0x88))))) * 65536.0) / 6.283184));
             M(s32, a0, 0x54)++;
         case 1:
-            if (KeyListFind(a0, 3, 0)) {
+            if (BtlMotionEventFind(a0, 3, 0)) {
                 v10[0] = v10[1] = v10[2] = 0.0f;
                 *(s32 *)&v10[3] = 21;
                 BtlUnitCalcModelPoints(a0, ((u8 *)v10), 1);

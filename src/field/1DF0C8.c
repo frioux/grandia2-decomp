@@ -13,7 +13,7 @@ typedef struct Tri {
     Vec3 b;
 } Tri;
 /* Whether a sphere touches the one around a triangle. */
-s32 func_001DF0C8(f32 *pos, Tri *t, f32 r) {
+s32 MapPolyBoundsTouchSphere(f32 *pos, Tri *t, f32 r) {
     f32 cx, cy, cz;
     f32 x, y, z;
     f32 d;

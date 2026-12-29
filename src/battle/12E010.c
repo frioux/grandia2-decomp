@@ -30,7 +30,7 @@ extern f32 fxStatusIconAlpha[];
 extern void *btlMenuTextures;
 extern s32 btlFrameCount;
 extern Puff0012E010 fxStatusIcons[][8];
-extern u8 D_00168110[];
+extern u8 btlStatusIconSprites[];
 extern f32 BtlUnitTop(s32);
 extern void BtlSpriteDraw3d(Sprite0012E010 *, void *, f32, f32, f32, f32);
 
@@ -58,7 +58,7 @@ void FxStatusIconsDraw(Unit0012E010 *unit) {
             if (puff->used != 0) {
                 sprite.width = sprite.height = puff->size + puff->size;
                 njSetQuadTexture(1, (__fixunssfsi(puff->alpha * 4278190080.0f * unit->fade * fxStatusIconAlpha[unit->id]) & 0xFF000000) | 0xFFFFFF);
-                BtlSpriteDraw3d(&sprite, D_00168110 + i * 0x20, unit->x,
+                BtlSpriteDraw3d(&sprite, btlStatusIconSprites + i * 0x20, unit->x,
                               top + puff->rise + njSin((btlFrameCount << 10) - i * 0x3000) * 8.0f,
                               unit->z, 0.0f);
             }

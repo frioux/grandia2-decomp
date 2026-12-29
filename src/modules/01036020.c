@@ -5,7 +5,7 @@
 
 extern u8 D_01045E20[];
 
-void func_01036020(s32 a0) {
+void BtlMod103Move73Draw(s32 a0) {
     s32 v4;
     s32 v8;
     s32 vC;

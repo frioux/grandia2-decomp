@@ -80,8 +80,8 @@ extern s32 btlHitStoredDamage[];
 extern f32 btlAverageSpeed;
 extern s32 btlPartyLeft;
 extern s32 btlRageTimer;
-extern f32 D_001675C0[];
-extern f32 D_00167660[];
+extern f32 btlStunStageRates[];
+extern f32 btlSpeedStageRates[];
 extern f32 btlUnitHpRegen[];
 extern f32 btlUnitMpRegen[];
 extern void (*btlUnitCallbacks[])(Unit0011AA18 *);
@@ -140,7 +140,7 @@ void UnitTurnTick(Unit0011AA18 *unit) {
                 } else if (unit->vital.status & 9) {
                     k *= 0.75f;
                 }
-                unit->stun -= unit->stun_step * D_001675C0[unit->vital.stage[2] + 5] * k;
+                unit->stun -= unit->stun_step * btlStunStageRates[unit->vital.stage[2] + 5] * k;
             }
             if (unit->stun <= 0.0f) {
                 unit->stun = 0.0f;
@@ -181,7 +181,7 @@ void UnitTurnTick(Unit0011AA18 *unit) {
                             break;
                         case 8:
                             Stage0011AA18(vital, 3);
-                            vital->haste = D_00167660[vital->stage[3] + 5];
+                            vital->haste = btlSpeedStageRates[vital->stage[3] + 5];
                             BtlHudStatChangeShow(unit);
                             break;
                         default:

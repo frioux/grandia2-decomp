@@ -16,11 +16,11 @@ typedef struct {
     Vec to;
 } Track;
 
-extern Vec D_00239DBC;
+extern Vec gCamFieldEye;
 
 
 void SndEmitterTrackPosition(Track *track, Vec *origin) {
-    f32 *eye = &D_00239DBC.x;
+    f32 *eye = &gCamFieldEye.x;
     f32 ex, ey, ez;
     f32 ax, ay, az;
     f32 bx, by, bz;

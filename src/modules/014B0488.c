@@ -4,7 +4,7 @@
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
 extern s32 func_014B0178(s32, s32);
-extern s32 func_014B0858();
+extern s32 FxMod14BDraw();
 extern s32 func_014B09F8(s32, s32);
 extern s32 func_014B1038(s32, s32);
 extern s32 BtlMod14BCameraShot();
@@ -46,7 +46,7 @@ void FxMod14BUpdate(s32 a0) {
         break;
     case 3:
         M(s32, a0, 0xc) = 0;
-        M(s32, a0, 0x24) = func_014B0858;
+        M(s32, a0, 0x24) = FxMod14BDraw;
         M(s32, a0, 0x8)++;
     case 4:
         v8 = 0;

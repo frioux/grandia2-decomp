@@ -7,7 +7,7 @@ typedef struct { s32 w[3]; } Block12;
 
 extern u8 btlUnitsPtr[];
 
-void func_018C0718(s32 a0) {
+void BtlMod18CMotionPost(s32 a0) {
     s32 v4;
     s32 v8;
     v4 = M(s32, a0, 0x11c);

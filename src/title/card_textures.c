@@ -44,14 +44,14 @@ void CardLoadPalettes(void) {
         image.entries = *(u16 *)p;
         p += 2;
         image.clut = (u32 *)p;
-        (*(void (**)(s32, s32, u32 *))njSetPaletteDataCurrentModeSlot)(i << 8, (s16)image.entries, image.clut);
+        (*(void (**)(s32, s32, u32 *))njSetPaletteDataSlot)(i << 8, (s16)image.entries, image.clut);
     }
     for (i = 0; i < 0x100; i++) {
         u32 c = image.clut[i];
 
         image.clut[i] = ((c & 0xFF000000) | (((c & 0xFF0000) >> 2) & 0xFF0000)) + ((c >> 2) & 0x3F00) + ((c & 0xFF) >> 2);
     }
-    (*(void (**)(s32, s32, u32 *))njSetPaletteDataCurrentModeSlot)(0x200, (s16)image.entries, image.clut);
+    (*(void (**)(s32, s32, u32 *))njSetPaletteDataSlot)(0x200, (s16)image.entries, image.clut);
     (*(void (**)(s32, s32))njSetPaletteBankNumGSlot)(0x89000001, 0);
     (*(void (**)(s32, s32))njSetPaletteBankNumGSlot)(0x89000002, 0);
     (*(void (**)(s32, s32))njSetPaletteBankNumGSlot)(0x89000003, 0);

@@ -7,7 +7,7 @@ extern u8 btlMoviePlayerPtr[];
 extern u8 btlFlareStrengthPtr[];
 extern u8 btlCamMotionPtr[];
 
-void func_01681178(s32 a0, s32 a1, s32 a2, s32 a3) {
+void BtlMod168MovieCallback(s32 a0, s32 a1, s32 a2, s32 a3) {
     s32 v10;
     s32 v14;
     v10 = a0;

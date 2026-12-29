@@ -40,7 +40,7 @@ extern Slots gTitleSoundHandles;
 extern ScreenFade titleFade;
 extern void *gTitleTextureBuffer;
 extern struct NJS_TEXLIST titleScreenTexList;
-extern s32 D_00187C70[4][3]; /* the card screen's cursor, and what follows it */
+extern s32 gCardCursor[4][3]; /* the card screen's cursor, and what follows it */
 extern u8 gTitleTexMemList[];
 extern void *gTitleWorkBuffer;
 extern s32 gTitleDirectoryBuffer;
@@ -161,7 +161,7 @@ void TitleInit(void) {
     ((s32 (*)(void *, s32, s32)) (*((s32 *) 0x10199C)))(gTitleSaveData, 0, CARD_SAVE_DATA_SIZE);
     for (i = 0; i < 4; i++) {
         for (j = 0; j < 3; j++) {
-            D_00187C70[i][j] = 0;
+            gCardCursor[i][j] = 0;
         }
     }
     titleFade.active = 1;

@@ -7,7 +7,7 @@ typedef struct { s32 w[3]; } Block12;
 
 extern s32 func_010562D0(s32);
 extern s32 func_010566F0(s32);
-extern s32 func_01057198();
+extern s32 BtlMod105Move82Draw();
 extern s32 func_010574B8(s32);
 extern s32 func_01057738(s32);
 extern s32 func_01057B58(s32);
@@ -81,7 +81,7 @@ void BtlMod105Move82Proc(s32 a0) {
             }
             break;
         case 2:
-            M(s32, a0, 0x104) = func_01057198;
+            M(s32, a0, 0x104) = BtlMod105Move82Draw;
             CameraStart(8, 0, a0, 0);
             M(s32, a0, 0x4c) = 0;
             M(s32, a0, 0x54)++;

@@ -7,7 +7,7 @@ extern u8 btlUnitsPtr[];
 extern u8 btlActingUnitPtr[];
 extern u8 btlPhasePtr[];
 
-void func_012008A0(s32 a0) {
+void BtlMod120After(s32 a0) {
     s32 v4;
     f32 v8;
     f32 *vC;

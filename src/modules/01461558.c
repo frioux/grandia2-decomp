@@ -7,7 +7,7 @@ extern u8 btlUnitsPtr[];
 extern u8 btlMoviePlayerPtr[];
 extern u8 btlFlareStrengthPtr[];
 
-void func_01461558(s32 a0, s32 a1, s32 a2, s32 a3) {
+void FxMod146MovieFrame(s32 a0, s32 a1, s32 a2, s32 a3) {
     s32 v10;
     s32 v14;
     v10 = a0;

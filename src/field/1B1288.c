@@ -36,8 +36,8 @@ typedef struct {
     s32 line;
 } MenuState;
 
-extern Layout D_002405F8;
-extern Icons D_002406C0;
+extern Layout gMenuUpgradeWindowPlaces;
+extern Icons gMenuUpgradeIcons;
 extern MenuState gMenuState;
 extern s32 gMenuMembers[];
 extern MovingWindow *gMovingWindows;
@@ -46,7 +46,7 @@ extern SkillInfo *gSkillTable;
 extern NJS_TEXLIST gMenuTexList;
 extern NJS_TEXANIM gMenuUpgradeTextAnim[];
 extern u16 gMenuPage;
-extern s32 D_00246814;
+extern s32 gMenuUpgradeLastPage;
 extern s32 ScriptVarCompare(u8 width, u16 offset, u32 value, u8 op);
 extern void MenuDrawSkillKindIcon(s32 n, f32 x, f32 y);
 extern void MenuDrawTextCell(NJS_TEXANIM *tanim, s32 n, f32 x, f32 y);
@@ -56,14 +56,14 @@ extern void MenuDrawWindowDivider(MenuWindow *window, s32 style);
 extern void MenuMovingWindowDrawDivider(MovingWindow *window, s32 style);
 
 void MenuUpgradeDrawWindows(void) {
-    Layout layout = D_002405F8;
+    Layout layout = gMenuUpgradeWindowPlaces;
     NJS_SPRITE sprite;
     MovingWindow moving;
     MovingWindow *windows = gMovingWindows;
     SkillRow *set = gMemberSkillTable;
     SkillInfo *info = gSkillTable;
     s32 line = gMenuState.line;
-    Icons icons = D_002406C0;
+    Icons icons = gMenuUpgradeIcons;
     s32 member;
     s32 i;
 
@@ -74,11 +74,11 @@ void MenuUpgradeDrawWindows(void) {
     sprite.sx = 1.0f;
     sprite.sy = 1.0f;
     sprite.p.z = 0.0f;
-    if ((gMenuPage != 0x4000) || (D_00246814 != 0x4000)) {
+    if ((gMenuPage != 0x4000) || (gMenuUpgradeLastPage != 0x4000)) {
         MenuDrawScreenIcon(4, 32.0f, 40.0f);
         MenuDrawTextCell(gMenuUpgradeTextAnim, 1, 70.0f, 44.0f);
     }
-    D_00246814 = gMenuPage;
+    gMenuUpgradeLastPage = gMenuPage;
     sprite.tlist = &gMenuTexList;
     if ((gMenuPage & 0xF0) == 0) {
         sprite.tanim = gMenuUpgradeTextAnim;

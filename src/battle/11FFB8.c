@@ -25,10 +25,10 @@ typedef struct {
     s32 unk10[4];
 } Sprite0011FFB8;
 extern u8 btlFxTexList[];
-extern u8 D_001676F0[];
+extern u8 btlSparkBitSprite[];
 extern void BtlSpriteDraw3d(Sprite0011FFB8 *, void *, f32, f32, f32, f32);
 
-void func_0011FFB8(Spark0011FFB8 *spark) {
+void FxHitSparksSlotDraw(Spark0011FFB8 *spark) {
     Sprite0011FFB8 sprite;
     Bit0011FFB8 *bit;
     s32 color;
@@ -64,7 +64,7 @@ void func_0011FFB8(Spark0011FFB8 *spark) {
     for (bit = spark->bits; count > 0; count--, bit++) {
         sprite.width = (sprite.height = bit->size);
         sprite.color = bit->color;
-        BtlSpriteDraw3d(&sprite, D_001676F0, bit->x, bit->y, bit->z, 0.29411763f);
+        BtlSpriteDraw3d(&sprite, btlSparkBitSprite, bit->x, bit->y, bit->z, 0.29411763f);
     }
     ((void (*)(void))*(s32 *)njQuadTextureEndSlot)();
 }

@@ -30,7 +30,7 @@ typedef struct {
 
 extern Cloud0012DA98 fxCastAuras[];
 extern u8 btlFxTexList[];
-extern u8 D_00167E68[];
+extern u8 fxCastMoteSprite[];
 extern void BtlSpriteDraw3d(Sprite0012DA98 *, void *, f32, f32, f32, f32);
 
 /* Draws the thirty-two motes rising around a unit. */
@@ -59,7 +59,7 @@ void FxCastMotesDraw(Unit0012DA98 *unit) {
             } else {
                 sprite.width = sprite.height = mote->size;
             }
-            BtlSpriteDraw3d(&sprite, D_00167E68, mote->x, mote->y + mote->rise, mote->z, 0.0f);
+            BtlSpriteDraw3d(&sprite, fxCastMoteSprite, mote->x, mote->y + mote->rise, mote->z, 0.0f);
     }
     njQuadTextureEnd();
     njColorBlendingMode(0, 8);

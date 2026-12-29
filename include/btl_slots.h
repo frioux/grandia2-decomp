@@ -102,6 +102,8 @@ extern unsigned char njFogEnableSlot[];
 #define njFogEnable (*(s32 (**)(void))njFogEnableSlot)
 extern unsigned char njGetMatrixSlot[];
 #define njGetMatrix (*(s32 (**)(s32))njGetMatrixSlot)
+extern unsigned char njGetPlaneNormalSlot[];
+#define njGetPlaneNormal (*(s32 (**)(s32, s32))njGetPlaneNormalSlot)
 extern unsigned char njGetTextureNumSlot[];
 #define njGetTextureNum (*(s32 (**)(void))njGetTextureNumSlot)
 extern unsigned char njInnerProductSlot[];
@@ -136,6 +138,8 @@ extern unsigned char njRotateYSlot[];
 #define njRotateY (*(s32 (**)(s32, s32))njRotateYSlot)
 extern unsigned char njRotateZSlot[];
 #define njRotateZ (*(s32 (**)(s32, s32))njRotateZSlot)
+extern unsigned char njRoundOffSlot[];
+#define njRoundOff (*(f32 (**)(f32))njRoundOffSlot)
 extern unsigned char njScaleSlot[];
 #define njScale (*(s32 (**)(s32, f32, f32, f32))njScaleSlot)
 extern unsigned char njScalorSlot[];
@@ -164,6 +168,8 @@ extern unsigned char njSqrtSlot[];
 #define njSqrt (*(f32 (**)(f32))njSqrtSlot)
 extern unsigned char njTranslateSlot[];
 #define njTranslate (*(s32 (**)(s32, f32, f32, f32))njTranslateSlot)
+extern unsigned char njTranslateExSlot[];
+#define njTranslateEx (*(s32 (**)(s32, s32))njTranslateExSlot)
 extern unsigned char njUnitMatrixSlot[];
 #define njUnitMatrix (*(s32 (**)(s32))njUnitMatrixSlot)
 extern unsigned char njUnitVectorSlot[];
@@ -372,8 +378,8 @@ extern unsigned char BtlCircleSegIntersectSlot[];
 #define BtlCircleSegIntersect (*(s32 (**)(s32, s32, s32))BtlCircleSegIntersectSlot)
 extern unsigned char UtilFillWordsSlot[];
 #define UtilFillWords (*(s32 (**)(s32, s32, s32))UtilFillWordsSlot)
-extern unsigned char KeyListFindSlot[];
-#define KeyListFind (*(s32 (**)(s32, s32, s32))KeyListFindSlot)
+extern unsigned char BtlMotionEventFindSlot[];
+#define BtlMotionEventFind (*(s32 (**)(s32, s32, s32))BtlMotionEventFindSlot)
 extern unsigned char BtlUnitTurnToTargetSlot[];
 #define BtlUnitTurnToTarget (*(s32 (**)(s32))BtlUnitTurnToTargetSlot)
 extern unsigned char BtlUnitAttackReachesSlot[];

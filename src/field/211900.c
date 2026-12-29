@@ -1,12 +1,12 @@
 #include "common.h"
 #include "field_camera.h"
 
-extern s32 D_00248FEC;
-extern s32 D_00248FF0;
-extern s32 D_00248FB4;
-extern s32 D_0024905C;
-extern s32 D_00249060;
-extern s32 D_00249024;
+extern s32 gCamScrStartPitch;
+extern s32 gCamScrStartYaw;
+extern s32 gCamScrStartRoll;
+extern s32 gCamScrMapPitch;
+extern s32 gCamScrMapYaw;
+extern s32 gCamScrMapRoll;
 
 void CamScrTurnInterpStart(CamScrInterp *tween, s32 axis, CamScrInterpCmd *cmd, FieldCamera *camera) {
     f32 v;
@@ -34,25 +34,25 @@ void CamScrTurnInterpStart(CamScrInterp *tween, s32 axis, CamScrInterpCmd *cmd, 
     if (cmd->to == CAM_SCR_SAVESTART) {
         switch (axis) {
         case 0:
-            tween->end = D_00248FEC * 360.0 / 65536.0;
+            tween->end = gCamScrStartPitch * 360.0 / 65536.0;
             break;
         case 1:
-            tween->end = D_00248FF0 * 360.0 / 65536.0;
+            tween->end = gCamScrStartYaw * 360.0 / 65536.0;
             break;
         case 2:
-            tween->end = D_00248FB4 * 360.0 / 65536.0;
+            tween->end = gCamScrStartRoll * 360.0 / 65536.0;
             break;
         }
     } else if (cmd->to == CAM_SCR_SAVEMAP) {
         switch (axis) {
         case 0:
-            tween->end = D_0024905C * 360.0 / 65536.0;
+            tween->end = gCamScrMapPitch * 360.0 / 65536.0;
             break;
         case 1:
-            tween->end = D_00249060 * 360.0 / 65536.0;
+            tween->end = gCamScrMapYaw * 360.0 / 65536.0;
             break;
         case 2:
-            tween->end = D_00249024 * 360.0 / 65536.0;
+            tween->end = gCamScrMapRoll * 360.0 / 65536.0;
             break;
         }
     } else {

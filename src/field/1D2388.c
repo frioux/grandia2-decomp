@@ -5,7 +5,7 @@ void LightGetIntensityTenant(void *arg0, f32 *arg1, f32 *arg2) {
     *arg2 = *(f32 *)((u8 *)(arg0) + 0x40);
 }
 
-void func_001D23A0(void *arg0, f32 fparg0, f32 fparg1) {
+void LightSetSpotAnglesTenant(void *arg0, f32 fparg0, f32 fparg1) {
     *((f32 *) (((u8 *) arg0) + 0x34)) = fparg0;
     *((f32 *) (((u8 *) arg0) + 0x38)) = fparg1;
 }

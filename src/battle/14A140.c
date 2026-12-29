@@ -21,9 +21,9 @@ extern s32 btlUnitSpTakeBonus[];
 extern f32 btlUnitHpDrainRate[];
 extern f32 btlUnitMpDrainRate[];
 extern s32 btlUnitSpAttackBonus[];
-extern s32 D_00165F38[];
-extern s32 D_00165F68[];
-extern s32 D_00165F98[];
+extern s32 btlUnitSpecialPowerBonus[];
+extern s32 btlUnitHitAttackDown[];
+extern s32 btlUnitHitDefenseDown[];
 extern s32 btlUnitDamageIgnore[];
 extern f32 btlUnitHpRegen[];
 extern f32 btlUnitSpCostRate[];
@@ -42,14 +42,14 @@ void BtlUnitAbilityApply(Actor *actor, Sheet *sheet, s32 ability) {
     } else if (ability < 0x38) {
         btlUnitSpAttackBonus[actor->index] += ability - 0x32;
     } else if (ability < 0x3D) {
-        D_00165F38[actor->index] += (ability - 0x37) * 20;
+        btlUnitSpecialPowerBonus[actor->index] += (ability - 0x37) * 20;
     } else if (ability < 0x47) {
         switch (ability) {
         case 0x3D:
-            D_00165F68[actor->index]++;
+            btlUnitHitAttackDown[actor->index]++;
             break;
         case 0x3E:
-            D_00165F98[actor->index]++;
+            btlUnitHitDefenseDown[actor->index]++;
             break;
         }
     } else if (ability < 0x4C) {

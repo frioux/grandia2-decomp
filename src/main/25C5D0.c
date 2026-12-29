@@ -23,7 +23,7 @@ typedef struct {
 
 extern f32 sqrtf(f32);
 extern f32 njScreen[];
-extern Matrix D_002E6B20;
+extern Matrix njViewMatrix;
 extern Matrix njCameraMatrix;
 extern Matrix *njMatrixStack;
 extern f32 njCameraScreenX;
@@ -81,7 +81,7 @@ void njSetCamera(Camera *c) {
     *njMatrixStack = njIdentityMatrix;
     njScale(njMatrixStack, -1.0f, -1.0f, 1.0f);
     njMultiMatrix(njMatrixStack, &njCameraMatrix);
-    D_002E6B20 = *njMatrixStack;
+    njViewMatrix = *njMatrixStack;
     njScreen[0] = njScreen[1] / njAspectX / (njTan(c->ang / 2) * 2.0f);
     njCameraScreenX = -c->cx;
     njCameraScreenY = -c->cy;

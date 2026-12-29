@@ -15,7 +15,7 @@ extern s32 gMovieShowInfo;
 extern s16 gMovieVolume;
 extern s32 D_0010CBA0;
 extern s32 D_0010CBB8;
-extern void func_001097D8(void);
+extern void MovieFrameStub(void);
 extern void StaffRollDraw(void);
 
 /* creates the player for a picture of the given format and starts the file */
@@ -261,7 +261,7 @@ s32 MovieUpdate(void) {
         (*(void (**)(s32, char *))njPrintCSlot)(0x20009, gMovieDebugText);
     }
     StaffRollDraw();
-    func_001097D8();
+    MovieFrameStub();
     movUpdate();
     return stop ? -1 : 0;
 }

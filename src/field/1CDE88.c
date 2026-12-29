@@ -37,11 +37,11 @@ typedef struct {
     s32 moving;
 } Member;
 
-extern s8 D_00238A88[];
-extern s8 D_00238A90[];
-extern s32 D_00238A9C;
+extern s8 gLadderDownStartFrames[];
+extern s8 gLadderUpStartFrames[];
+extern s32 gLadderDirection;
 extern void *D_00239884;
-extern f32 D_00246CB0[];
+extern f32 gMemberPartPosition[];
 extern Vec chrLadderWork[];
 extern s32 gChrLadderAngle;
 extern void ObjSetMotionPartyModel(Model *model, s32 motion, f32 time);
@@ -103,9 +103,9 @@ void PartyMemberUpdateModel(Member *m, s32 order) {
             toLow = -toLow;
         }
         if (toTop < toLow) {
-            D_00238A9C = 1;
+            gLadderDirection = 1;
         } else {
-            D_00238A9C = 0;
+            gLadderDirection = 0;
         }
         m->state++;
         break;
@@ -122,10 +122,10 @@ void PartyMemberUpdateModel(Member *m, s32 order) {
             angle = gChrLadderAngle * 6.283184 * 0.0000152587890625;
             s = -sinf(angle);
             c = -cosf(angle);
-            if (D_00238A9C == 0) {
-                ChrModelGetPartXform(m->model, 1, 8, D_00246CB0, 0.0f);
+            if (gLadderDirection == 0) {
+                ChrModelGetPartXform(m->model, 1, 8, gMemberPartPosition, 0.0f);
                 which = 1;
-                z = D_00246CB0[2];
+                z = gMemberPartPosition[2];
                 angle = z - 40.0f;
             } else {
                 angle = -40.0f;
@@ -156,7 +156,7 @@ void PartyMemberUpdateModel(Member *m, s32 order) {
     case 4:
         model = m->model;
         if (m->timer == 0) {
-            if (D_00238A9C == 0) {
+            if (gLadderDirection == 0) {
                 ObjSetMotionNumberPartyModel(model, 8);
                 model->time = 0.0f;
                 ChrLadderMotionDelta(model, 1, model->time, model->time, 8, &at);
@@ -189,17 +189,17 @@ void PartyMemberUpdateModel(Member *m, s32 order) {
     case 5:
         if (m->timer == 0) {
             m->unkE = 10;
-            if (D_00238A9C == 0) {
-                ObjSetMotionPartyModel(m->model, 9, D_00238A90[m->index]);
+            if (gLadderDirection == 0) {
+                ObjSetMotionPartyModel(m->model, 9, gLadderUpStartFrames[m->index]);
             } else {
-                ObjSetMotionPartyModel(m->model, 6, D_00238A88[m->index]);
+                ObjSetMotionPartyModel(m->model, 6, gLadderDownStartFrames[m->index]);
             }
             m->model->flags |= 0x800;
         }
         y = m->model->pos.y;
         top = chrLadderWork[0].y;
         low = chrLadderWork[1].y;
-        if (D_00238A9C == 0) {
+        if (gLadderDirection == 0) {
             if (y == top) {
                 m->state++;
                 m->velY = 0.0f;
@@ -242,7 +242,7 @@ void PartyMemberUpdateModel(Member *m, s32 order) {
     case 6:
         m->model->flags &= ~0x800;
         if (m->timer == 0) {
-            if (D_00238A9C == 0) {
+            if (gLadderDirection == 0) {
                 ObjSetMotionPartyModel(m->model, 10, 0.0f);
             } else {
                 ObjSetMotionPartyModel(m->model, 7, 0.0f);
@@ -258,7 +258,7 @@ void PartyMemberUpdateModel(Member *m, s32 order) {
     case 7:
         model = m->model;
         if (m->timer == 0) {
-            if (D_00238A9C == 0) {
+            if (gLadderDirection == 0) {
                 m->heading += 0x8000;
                 angle = m->heading * 6.283184 * 0.0000152587890625;
             } else {

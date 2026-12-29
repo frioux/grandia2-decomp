@@ -17,7 +17,7 @@ typedef struct {
     f32 unk38;
 } S22FA30_arg0;
 
-void func_0022FA30(S22FA30_arg0 *arg0, f32 fparg0, f32 fparg1) {
+void LightSetSpotAnglesMiniGameDraw(S22FA30_arg0 *arg0, f32 fparg0, f32 fparg1) {
     arg0->unk34 = fparg0;
     arg0->unk38 = fparg1;
 }

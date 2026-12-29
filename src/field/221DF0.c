@@ -17,7 +17,7 @@ extern s8 gDebugEnabled;
 
 void FogInit(void) {
     njSetFogColor(gFogColor);
-    (*((void (**)(u8 *, f32, f32)) func_002590D8Slot))(gFogTable, gFogNear, gFogFar);
+    (*((void (**)(u8 *, f32, f32)) njGenerateFogTable3Slot))(gFogTable, gFogNear, gFogFar);
     (*((void (**)(u8 *)) njSetFogTableSlot))(gFogTable);
     njFogEnable();
     gScreenFade.on = 1;

@@ -163,9 +163,9 @@ void MtxTransformFull(f32 *in, f32 *out) {
 }
 
 /* empty */
-void func_00185F88(void) {
+void MtxStubA(void) {
 }
 
 /* empty */
-void func_00185F90(void) {
+void MtxStubB(void) {
 }

@@ -153,7 +153,7 @@ void BtlMod103Move133Proc(s32 a0) {
             if (M(f32, a0, 0x108) < 0.0f) {
                 M(s32, a0, 0x108) = 0;
             }
-            if (KeyListFind(a0, 3, 0)) {
+            if (BtlMotionEventFind(a0, 3, 0)) {
                 func_01030FD8(a0, 0);
                 M(s32, a0, 0x60) = ((M(s32, a0, 0x60)) & 0xfffffffe);
                 M(s32, a0, 0x248)--;

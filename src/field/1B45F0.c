@@ -17,7 +17,7 @@ typedef struct {
 
 
 extern MenuAnims gMenuTacticsChoiceAnims;
-extern Unused D_00240A38;
+extern Unused gMenuTacticsUnused;
 extern NJS_TEXLIST gMenuTexList;
 extern MovingWindow *gMovingWindows;
 extern MenuState gMenuState;
@@ -29,7 +29,7 @@ extern void MenuDrawScreenIcon(s32 n, f32 x, f32 y);
 /* the title and the eight choices of one of the menu's screens */
 void MenuTacticsDrawChoices(s32 chosen) {
     NJS_SPRITE sprite;
-    Unused unused = D_00240A38;
+    Unused unused = gMenuTacticsUnused;
     MenuAnims anims = gMenuTacticsChoiceAnims;
     s32 current = gMenuState.current;
     MovingWindow *window = gMovingWindows;

@@ -11,7 +11,7 @@ extern s32 BtlMod19FMoveRelease(s32);
 extern s32 BtlMod19FMoveFinish(s32);
 extern s32 func_019FFDC0(s32);
 extern s32 func_01A000C0(s32);
-extern s32 func_01A009C8();
+extern s32 BtlMod19FUnit5AttackOtherDraw();
 extern s32 func_01A018B8(s32);
 extern s32 func_01A01AC0(s32);
 extern s32 func_01A01FE0(s32);
@@ -76,8 +76,8 @@ void func_01A00160(s32 a0) {
             M(s32, a0, 0x34) = 0;
             M(s32, a0, 0x54)++;
         case 1:
-            if (KeyListFind(a0, 3, 0)) {
-                M(s32, a0, 0x104) = func_01A009C8;
+            if (BtlMotionEventFind(a0, 3, 0)) {
+                M(s32, a0, 0x104) = BtlMod19FUnit5AttackOtherDraw;
                 func_01A01FE0(a0);
                 M(s32, a0, 0x3c) = 0;
                 M(s32, a0, 0x54)++;

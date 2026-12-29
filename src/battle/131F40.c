@@ -38,8 +38,8 @@ typedef struct {
 
 extern void *BattleAlloc(s32);
 extern Spoils00131F40 btlReward;
-extern s32 D_00165DA8[];
-extern s32 D_00165DC8;
+extern s32 btlDropPurses[];
+extern s32 btlDropPurseCount;
 extern Effect00131F40 *btlDropObjs[];
 extern u8 *gItems;
 #define Rand() ((s32 (*)(void)) *(s32 *) syRandSlot)()
@@ -72,8 +72,8 @@ void BtlEnemyDrop(s32 type, Vec00131F40 *position) {
         effect->position = *position;
         effect->particles = NULL;
         if (type < 3) {
-            if (D_00165DC8 < 8) {
-                D_00165DA8[D_00165DC8++] = type + 1;
+            if (btlDropPurseCount < 8) {
+                btlDropPurses[btlDropPurseCount++] = type + 1;
             }
             effect->kind = type;
             if (type == 0) {

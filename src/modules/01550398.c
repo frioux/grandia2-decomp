@@ -7,7 +7,7 @@ extern u8 btlUnitsPtr[];
 extern u8 btlUnitMaskPtr[];
 extern s32 func_015500B8(s32, s32);
 extern s32 func_01550350(s32);
-extern s32 func_01550948();
+extern s32 FxMod155Draw();
 extern s32 func_015509D0(s32, s32, s32);
 extern s32 func_01550B78(s32);
 
@@ -26,7 +26,7 @@ void FxMod155Update(s32 a0) {
     case 1:
         func_015500B8(a0, v4);
         if (!(*(s32 *)v4)) {
-            M(s32, a0, 0x24) = func_01550948;
+            M(s32, a0, 0x24) = FxMod155Draw;
             M(s32, M(s32, a0, 0x18), 0x50)++;
             M(s32, M(s32, a0, 0x18), 0x54) = 0;
             M(s32, a0, 0x8)++;

@@ -14,7 +14,7 @@ typedef struct {
 
 extern void FieldVSyncInstall(void);
 extern void FieldGdFsDirsLoad(void);
-extern void func_001F8DF8(void);
+extern void FieldNinjaInit(void);
 extern void FieldDrawInit(void);
 extern void FieldCommonTexLoad(void);
 extern void FieldSetState(s32);
@@ -29,7 +29,7 @@ void FieldSystemInit(void) {
     s32 seed;
 
     D_00239370 = 1;
-    func_001F8DF8();
+    FieldNinjaInit();
     FieldVSyncInstall();
     (*(void (**)(RtcDate *)) syRtcGetDateSlot)(&date);
     seed = date.year + date.month + date.day + date.hour + date.minute + date.second + date.unk7 +

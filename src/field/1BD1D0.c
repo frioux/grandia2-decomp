@@ -6,8 +6,8 @@ extern void MenuCommitPartyChanges();
 extern void DebugGiveAllItems();
 extern void SaveGameApply(s32);
 extern s32 FieldIniGoldGet(s32);
-extern s32 func_002068B8();
-extern s32 func_002068C8();
+extern s32 FieldIniCurrency1Get();
+extern s32 FieldIniCurrency2Get();
 extern u8 gMenuLoadedSet;
 extern s8 gDebugEnabled;
 extern void *gSaveData[];
@@ -53,12 +53,12 @@ void FieldStartupPartySetup(void) {
             if (temp_v0_2 > 0x98967E) {
                 *((s32 *) (((u8 *) gSaveData[0]) + 4)) = 0x98967F;
             }
-            temp_v0_3 = func_002068B8();
+            temp_v0_3 = FieldIniCurrency1Get();
             *((s32 *) (((u8 *) gSaveData[0]) + 8)) = temp_v0_3;
             if (temp_v0_3 > 0x1869E) {
                 *((s32 *) (((u8 *) gSaveData[0]) + 8)) = 0x1869F;
             }
-            temp_v0_4 = func_002068C8();
+            temp_v0_4 = FieldIniCurrency2Get();
             *((s32 *) (((u8 *) gSaveData[0]) + 0xC)) = temp_v0_4;
             if (temp_v0_4 > 0x1869E) {
                 *((s32 *) (((u8 *) gSaveData[0]) + 0xC)) = 0x1869F;

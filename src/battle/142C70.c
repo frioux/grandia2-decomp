@@ -14,7 +14,7 @@ typedef struct {
 } TexList;
 
 extern void *gMessage;
-extern u8 D_00170408[];
+extern u8 gMessageTexName[];
 extern TexList gMessageTextures;
 
 void MessageInit(void) {
@@ -27,7 +27,7 @@ void MessageInit(void) {
     ((void (*)(void *, s32 *, s32, s32, s32)) *(s32 *)njSetTextureInfoSlot)(param, image, 0x8902, 0x100, 0x20);
     list = &gMessageTextures;
     list->count = 1;
-    list->texture = D_00170408;
+    list->texture = gMessageTexName;
     ((void (*)(void *, void *, s32, s32)) *(s32 *)njSetTextureNameSlot)(list->texture, param, 0xFD, 0x40800000);
     ((void (*)(void *)) *(s32 *)njLoadTextureSlot)(list);
     ((void (*)(s32 *)) *(s32 *)memFreeSlot)(image);
