@@ -106,3 +106,46 @@ void gsSendChain(u32 tags) {
     *(volatile u32 *)0x1000A020 = 0;
     *(volatile u32 *)0x1000A000 = 0x105;
 }
+/* a decoded picture's tag */
+typedef struct {
+    s32 status; /* 2: ready, 1: first field shown, 0: free */
+} VoTag;
+
+extern volatile s32 D_00401804, D_00401808, D_00401810, D_00401818, D_0040180C, D_00401894;
+extern s32 D_00401830;
+extern char movVoBuf[];
+extern VoTag *voBufGetTag(const char *, u8 **);
+
+/* at each vertical blank: the address of the picture to show in this field, or 0 */
+s32 movVblank(s32 field) {
+    u8 *picture;
+    VoTag *tag;
+
+    D_00401810 = field & 1;
+    if (D_00401804 == 0) {
+        return 0;
+    }
+    D_00401808++;
+    tag = voBufGetTag(movVoBuf, &picture);
+    if (tag == 0) {
+        D_00401818++;
+        return 0;
+    }
+    if (D_00401830 != 0) {
+        return (s32)picture;
+    }
+    if (D_00401810 == 0 && tag->status == 2) {
+        tag->status = 1;
+        return (s32)picture;
+    }
+    if (D_00401810 != 0 && tag->status == 1) {
+        if (D_00401830 == 0) {
+            D_00401894++;
+        }
+        tag->status = 0;
+        D_0040180C = 1;
+        return (s32)picture;
+    }
+    D_00401818 = 0;
+    return 0;
+}
