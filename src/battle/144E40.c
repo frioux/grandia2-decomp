@@ -1,17 +1,17 @@
 #include "common.h"
 #include "slots.h"
 
-extern s32 D_0017043C;
-extern s32 D_00170440;
-extern s32 D_00170444;
+extern s32 btlArchiveBuffer;
+extern s32 btlArchiveCount;
+extern s32 btlArchiveBufferUsed;
 
 s32 ArchiveOpen(s32 arg0, s32 arg1) {
     s32 temp_a1;
     s32 temp_v1;
-    afsLoadPartition(D_00170440, arg0, D_0017043C + D_00170444, arg1);
-    temp_v1 = D_00170444 + afsGetPartitionState(D_00170440);
-    temp_a1 = D_00170440;
-    D_00170440 = temp_a1 + 1;
-    D_00170444 = temp_v1;
+    afsLoadPartition(btlArchiveCount, arg0, btlArchiveBuffer + btlArchiveBufferUsed, arg1);
+    temp_v1 = btlArchiveBufferUsed + afsGetPartitionState(btlArchiveCount);
+    temp_a1 = btlArchiveCount;
+    btlArchiveCount = temp_a1 + 1;
+    btlArchiveBufferUsed = temp_v1;
     return temp_a1;
 }

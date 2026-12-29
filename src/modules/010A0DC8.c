@@ -5,7 +5,7 @@
 
 extern u8 D_010A2BD0[];
 
-void func_010A0DC8(s32 a0) {
+void BtlMod10ADraw(s32 a0) {
     union {
         s32 w;
         u8 b[4];

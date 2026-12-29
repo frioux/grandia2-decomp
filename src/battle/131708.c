@@ -50,12 +50,12 @@ typedef struct {
 extern Unit00131708 D_00161B18_[] asm("btlUnits");
 extern void *btlDropObjs[] ;
 extern Spoils00131708 btlReward;
-extern s32 D_00165DA8[];
-extern s32 D_00165DC8;
+extern s32 btlDropPurses[];
+extern s32 btlDropPurseCount;
 extern s32 btlStartMode;
 extern Given00131708 *btlHandoff;
-extern Tiers00131708 D_0016F660;
-extern s32 D_00166178[];
+extern Tiers00131708 btlDropMoneyTiers;
+extern s32 btlUnitDropBonus[];
 extern u8 btlItemCounts[];
 extern Item00131708 *gItems;
 extern s32 gSpecialBattle;
@@ -87,24 +87,24 @@ void BtlSpoilsRoll(void) {
     }
     for (m = 0; m < 8; m++) {
         btlReward.items[m].item = 0;
-        D_00165DA8[m] = 0;
+        btlDropPurses[m] = 0;
     }
     btlReward.gold = 0;
-    D_00165DC8 = 0;
+    btlDropPurseCount = 0;
     btlReward.exp = 0;
     btlReward.unk8 = 0;
     btlReward.unkC = 0;
     if (btlStartMode == 0) {
-        D_0016F660.low = 100;
-        D_0016F660.high = 500;
+        btlDropMoneyTiers.low = 100;
+        btlDropMoneyTiers.high = 500;
     } else {
-        D_0016F660.low = btlHandoff->low;
-        D_0016F660.high = btlHandoff->high;
+        btlDropMoneyTiers.low = btlHandoff->low;
+        btlDropMoneyTiers.high = btlHandoff->high;
     }
     bonus = 0;
     for (i = 0, unit = D_00161B18_; i < 4; i++, unit++) {
         if (unit->state >= 0x40) {
-            bonus += D_00166178[i];
+            bonus += btlUnitDropBonus[i];
         }
     }
     unit = &D_00161B18_[4];
@@ -170,9 +170,9 @@ void BtlSpoilsRoll(void) {
             } else if (stats->item[0] != 0 && RandF() * 99.9f < rate[0]) {
                 unit->drop = stats->item[0];
             } else {
-                if (stats->money >= D_0016F660.high) {
+                if (stats->money >= btlDropMoneyTiers.high) {
                     unit->drop = 2;
-                } else if (stats->money >= D_0016F660.low) {
+                } else if (stats->money >= btlDropMoneyTiers.low) {
                     unit->drop = 1;
                 }
                 if (stats->money > 0) {

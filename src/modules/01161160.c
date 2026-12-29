@@ -9,7 +9,7 @@ extern u8 gSpecialBattlePtr[];
 extern s32 func_01161888(s32);
 extern s32 func_01161A40(s32);
 
-void func_01161160(s32 a0) {
+void BtlMod116Move2Proc(s32 a0) {
     s32 v4;
     s32 v8;
     s32 vC;
@@ -72,7 +72,7 @@ void func_01161160(s32 a0) {
             M(s32, v4, 0x8) = 0;
             M(s32, a0, 0x54)++;
         case 1:
-            if (KeyListFind(a0, 1, 0)) {
+            if (BtlMotionEventFind(a0, 1, 0)) {
                 M(s32, v4, 0x8)++;
                 if (M(s32, v4, 0x8) < 3) {
                     v10 = (s32)((u8 *)&((struct { u8 pad[220]; struct { u8 b[60]; } e[1]; } *)(M(s32, a0, 0x120)))->e[M(s32, a0, 0x74)]);

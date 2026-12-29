@@ -7,7 +7,7 @@ extern u8 btlUnitsPtr[];
 extern u8 btlCameraShotPtr[];
 extern s32 func_014903A0(s32, s32);
 extern s32 func_014908F8(s32);
-extern s32 func_01491AA8();
+extern s32 FxMod149Draw();
 extern s32 FxMod149Spawn(s32);
 extern s32 func_01492358(s32);
 extern s32 FxMod149Spawn2(s32, s32, s32, f32);
@@ -58,7 +58,7 @@ void FxMod149Update(s32 a0) {
     case 1:
         func_014903A0(a0, v4);
         if (!(*(s32 *)v4)) {
-            M(s32, a0, 0x24) = func_01491AA8;
+            M(s32, a0, 0x24) = FxMod149Draw;
             M(s32, a0, 0x8)++;
             M(s32, a0, 0xc) = 0;
             SePlayHeld(0x597, (v4 + 4));

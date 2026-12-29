@@ -9,7 +9,7 @@ typedef struct {
 
 extern Mark12E358 fxFailLabels[];
 extern u8 btlFxTexList[];
-extern u8 D_00167DE8[];
+extern u8 fxFailLabelSprites[];
 extern u32 __fixunssfsi(f32);
 extern f32 BtlUnitTop(s32);
 extern f32 *UnitPartPosition(s32, s32);
@@ -32,7 +32,7 @@ void FxFailLabelDraw(BattleUnit *unit) {
     colour[1] = 1.0f;
     colour[0] = 1.0f;
     njSetQuadTexture(4, (__fixunssfsi(unit->unkC * 4278190080.0f) & 0xFF000000) | 0xFFFFFF);
-    shape = D_00167DE8 + mark->frame * 0x20;
+    shape = fxFailLabelSprites + mark->frame * 0x20;
     height = BtlUnitTop(unit->id);
     height += UnitPartPosition(unit->id, 1)[1];
     BtlSpriteDraw3d(colour, shape, unit->position[0], height * 0.5f, unit->position[2], 0.29411762952804565f);

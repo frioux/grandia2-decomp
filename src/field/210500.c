@@ -5,13 +5,13 @@
 
 extern s32 gCamScrWait;          /* frames the script waits */
 extern s32 gCamScrAbortScript[];
-extern s32 D_0023AD58[];
-extern s32 D_0023ADD0[];
+extern s32 gCamScrState16Script[];
+extern s32 gCamScrState17Script[];
 extern s32 *gCamScrPc;         /* the next script word */
 extern s32 gCamScrFlags;          /* script flags */
 extern s8 gCamTiltEnabled;
-extern s32 D_00248FF4;
-extern s32 D_00249064;
+extern s32 gCamScrStartZoom;
+extern s32 gCamScrMapZoom;
 extern CamScrInterp D_249078[3];
 extern CamScrInterp D_2490A0;
 extern CamScrInterp D_2490C8;
@@ -67,11 +67,11 @@ u32 CamScrExec(u32 state, FieldCamera *camera, s32 *script) {
     case 4:
         return state;
     case 16:
-        gCamScrPc = D_0023AD58;
+        gCamScrPc = gCamScrState16Script;
         CamScrReset(camera);
         break;
     case 17:
-        gCamScrPc = D_0023ADD0;
+        gCamScrPc = gCamScrState17Script;
         CamScrReset(camera);
         break;
     case 2:
@@ -131,9 +131,9 @@ u32 CamScrExec(u32 state, FieldCamera *camera, s32 *script) {
         } else if (*gCamScrPc == 0x10015) {
             v = gCamScrPc[1];
             if (v == CAM_SCR_SAVESTART) {
-                camera->zoom = *(f32 *) &D_00248FF4;
+                camera->zoom = *(f32 *) &gCamScrStartZoom;
             } else if (v == CAM_SCR_SAVEMAP) {
-                camera->zoom = *(f32 *) &D_00249064;
+                camera->zoom = *(f32 *) &gCamScrMapZoom;
             } else {
                 camera->zoom = CamScrArgFloat(v);
             }

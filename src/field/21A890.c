@@ -26,10 +26,10 @@ void ModelDrawModeEnd(s32 arg0, s32 arg1) {
 
 extern s16 gModelSpecularLevel;
 extern s16 gModelSpecularMode;
-extern s8 D_0023AF17;
-extern s8 D_0023AF18;
+extern s8 gModelPointLightsApplied;
+extern s8 gModelDrawLightMode;
 extern s8 gModelLightKind;
-extern s32 D_0023AFE8;
+extern s32 gModelLightingOn;
 extern void ModelApplyBillboard(s32);
 
 void ModelDrawModeBegin(void *obj, s32 keep) {
@@ -67,7 +67,7 @@ void ModelDrawModeBegin(void *obj, s32 keep) {
         }
         gModelLightKind &= 6;
         njFogDisable();
-        D_0023AFE8 = 0;
+        gModelLightingOn = 0;
     } else if (flags & 0x40) {
         if (keep != 0) {
             njCnkSetGaMultiLightSwitch(0, 0);
@@ -78,19 +78,19 @@ void ModelDrawModeBegin(void *obj, s32 keep) {
             njCnkSetEasyLightColor(gFldLightColorR, gFldLightColorG, gFldLightColorB);
             gModelLightKind = 0;
         }
-        D_0023AFE8 = 0;
+        gModelLightingOn = 0;
     } else {
         if (flags & 0xC00) {
             s32 mode = (flags >> 10) & 2;
 
-            D_0023AF18 = mode;
+            gModelDrawLightMode = mode;
             if (mode != 0) {
                 gModelLightKind |= 1;
             }
         }
         if (flags & 0x3000) {
             gModelSpecularLevel = (flags >> 12) & 3;
-            D_0023AF17 = 1;
+            gModelPointLightsApplied = 1;
         }
         if (flags & 0xC000) {
             gModelSpecularMode = (flags >> 14) & 3;

@@ -6,7 +6,7 @@
 typedef struct { s32 w[3]; } Block12;
 
 
-void func_01877380(s32 a0) {
+void BtlMod187Unit4Attack2Reaction(s32 a0) {
     s32 v4;
     s32 pad8;
     s32 padC;
@@ -67,7 +67,7 @@ void func_01877380(s32 a0) {
         M(s32, a0, 0xc) = 0;
         M(s32, a0, 0x50) = 1;
     }
-    if (KeyListFind(a0, 2, 0)) {
+    if (BtlMotionEventFind(a0, 2, 0)) {
         M(s32, a0, 0x3c) = 0;
     }
 }

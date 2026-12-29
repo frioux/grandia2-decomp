@@ -113,7 +113,7 @@ extern void BtlUnitTurnToTarget(Actor *);
 extern f32 BtlMotionKeyTime(Actor *, s32, s32);
 extern void PartyCastMotionLoad(Actor *);
 extern void EffectAdvanceStep(void);
-extern s32 KeyListFind(Actor *, s32, s32);
+extern s32 BtlMotionEventFind(Actor *, s32, s32);
 extern void EffectLoad(s32, Actor *, f32);
 extern void MessageShow(u8 *, s32, s32);
 extern void SoundSetVolume(s32, s32, s32);
@@ -225,7 +225,7 @@ void BtlChrStateItem(Actor *actor) {
             actor->last = actor->end;
             actor->step++;
         case 1:
-            if (KeyListFind(actor, 3, 0)) {
+            if (BtlMotionEventFind(actor, 3, 0)) {
                 EffectAdvanceStep();
                 actor->step++;
             }

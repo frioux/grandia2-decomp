@@ -33,7 +33,7 @@ typedef struct {
 
 extern List1D3E98 *chrTenants;
 extern u8 gDebugDispFlags;
-extern u8 D_0023AF11;
+extern u8 gModelColorOverride;
 extern s32 ScriptFlagsGet(s32 a, s32 b);
 extern void ChrModelDraw(s32 model);
 extern void ShadowDrawModelOnGround(s32 model, u32 flag, f32 alpha);
@@ -91,5 +91,5 @@ void ChrTenantDrawPass(void) {
             }
         }
     }
-    D_0023AF11 = 0;
+    gModelColorOverride = 0;
 }

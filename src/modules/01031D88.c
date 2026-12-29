@@ -88,7 +88,7 @@ void BtlMod103Move68Proc(s32 a0) {
                 }
             }
             if (M(s32, a0, 0x28) != M(s32, v4, 0x44)) {
-                if (KeyListFind(a0, 1, 0) || KeyListFind(a0, 3, 0)) {
+                if (BtlMotionEventFind(a0, 1, 0) || BtlMotionEventFind(a0, 3, 0)) {
                 v30 = M(s32, a0, 0x48);
                 M(s32, a0, 0x48) = 133;
                 M(s32, a0, 0x58) = M(s32, a0, 0x5c);
@@ -101,7 +101,7 @@ void BtlMod103Move68Proc(s32 a0) {
             }
             break;
         case 2:
-            if (KeyListFind(a0, 4, 0)) {
+            if (BtlMotionEventFind(a0, 4, 0)) {
                 BtlUnitStateResume(a0);
             }
             break;
@@ -175,8 +175,8 @@ void BtlMod103Move68Proc(s32 a0) {
             break;
         case 4:
             M(s32, a0, 0xa8) = ((s32)((((double)atan2f((M(f32, (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)btlUnitsPtr))[M(s32, a0, 0x5c)]), 0x80) - M(f32, a0, 0x80)), (M(f32, (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)btlUnitsPtr))[M(s32, a0, 0x5c)]), 0x88) - M(f32, a0, 0x88)))) * 65536.0) / 6.283184));
-            if (!KeyListFind(a0, 1, 0)) {
-                if (!KeyListFind(a0, 3, 0)) goto L1206;
+            if (!BtlMotionEventFind(a0, 1, 0)) {
+                if (!BtlMotionEventFind(a0, 3, 0)) goto L1206;
             }
             v34 = M(s32, a0, 0x48);
             M(s32, a0, 0x48) = 134;

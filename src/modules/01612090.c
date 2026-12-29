@@ -5,7 +5,7 @@
 
 extern u8 btlMoviePlayerPtr[];
 
-void func_01612090(s32 a0, s32 a1, s32 a2, s32 a3) {
+void FxMod161MovieFrame(s32 a0, s32 a1, s32 a2, s32 a3) {
     s32 v10;
     s32 v14;
     s32 v18;

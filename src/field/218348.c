@@ -1,17 +1,17 @@
 #include "common.h"
 
-extern f32 D_00249460;
-extern f32 D_00249464;
-extern f32 D_00249468;
+extern f32 gLightSpecThreshold;
+extern f32 gLightSpecThresholdY;
+extern f32 gLightSpecThresholdZ;
 
 void LightGetSpecThreshold(f32 *arg0, f32 *arg1, f32 *arg2) {
     if (arg0 != 0) {
-        *arg0 = D_00249460;
+        *arg0 = gLightSpecThreshold;
     }
     if (arg1 != 0) {
-        *arg1 = D_00249464;
+        *arg1 = gLightSpecThresholdY;
     }
     if (arg2 != 0) {
-        *arg2 = D_00249468;
+        *arg2 = gLightSpecThresholdZ;
     }
 }

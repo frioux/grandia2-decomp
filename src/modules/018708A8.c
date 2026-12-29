@@ -5,7 +5,7 @@
 
 extern u8 btlUnitsPtr[];
 
-void func_018708A8(s32 a0) {
+void BtlMod187MotionPre(s32 a0) {
     s32 v4;
     s32 v8;
     s32 vC;

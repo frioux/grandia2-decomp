@@ -75,13 +75,13 @@ typedef struct {
     u8 unk4[0x14];
 } Unk1B73A8;
 
-extern Unk1B73A8 *D_0023A394;
-extern s32 D_0023A39C;
+extern Unk1B73A8 *gFieldMapCompassPlaces;
+extern s32 gFieldMapCompassPlaceCount;
 extern u8 *gSaveData;
 extern void EvtScnrFlagSet(u16 flag, s32 value);
 
 void FieldCompassCollectPlaces(void) {
-    Unk1B73A8 *entry = D_0023A394;
+    Unk1B73A8 *entry = gFieldMapCompassPlaces;
     s32 i;
 
     EvtScnrFlagSet(0x8F7, 0);
@@ -91,7 +91,7 @@ void FieldCompassCollectPlaces(void) {
         EvtScnrFlagSet(0x860 + i, 0);
         gFieldCompassPlaces.list[i] = 0;
     }
-    for (i = 0; i < D_0023A39C; i++) {
+    for (i = 0; i < gFieldMapCompassPlaceCount; i++) {
         if (entry->unk2 == 0) {
             do {
             } while (0);

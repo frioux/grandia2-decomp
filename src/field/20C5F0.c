@@ -3,7 +3,7 @@
 
 extern s32 gFieldWorkBuffer;
 extern s32 gFieldPartyLoadPhase;
-extern s32 D_0023A34C;
+extern s32 gFieldDataDir;
 extern s32 gFieldPartyChunks;
 extern void *gShadowModel;
 extern s32 gShadowMode;
@@ -36,7 +36,7 @@ s32 FieldPartyLoad(void) {
         gFieldPartyLoadPhase++;
         break;
     case 2:
-        gdFsSetDir(D_0023A34C);
+        gdFsSetDir(gFieldDataDir);
         FieldAfsLoadPartitionRetry(0x82, D_00244E90, D_248700, 4);
         file = FieldAfsOpenRetry(0x82, 0);
         size = (*(s32 (**)(s32))afsGetSectorsSlot)(file);

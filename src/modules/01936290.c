@@ -10,7 +10,7 @@ extern s32 func_01935F10(s32);
 extern s32 func_01936208(s32);
 extern s32 func_01936A00(s32);
 extern s32 func_019379A0(s32);
-extern s32 func_01937AB8();
+extern s32 BtlMod193StateDieDraw();
 extern s32 BtlMod193CameraShot();
 
 void func_01936290(s32 a0) {
@@ -86,7 +86,7 @@ void func_01936290(s32 a0) {
             } else if (M(s32, a0, 0x4c) == 100) {
                 CameraStart(0, 128, a0, BtlMod193CameraShot);
                 M(s32, v8, 0x1c) = 1;
-                M(s32, a0, 0x104) = func_01937AB8;
+                M(s32, a0, 0x104) = BtlMod193StateDieDraw;
                 M(s32, a0, 0x54)++;
             }
             break;
@@ -114,7 +114,7 @@ void func_01936290(s32 a0) {
         }
         break;
     }
-    if (KeyListFind(a0, 2, 0)) {
+    if (BtlMotionEventFind(a0, 2, 0)) {
         M(s32, a0, 0x3c) = 0;
     }
     if (M(s32, v8, 0x1c) > 0) {

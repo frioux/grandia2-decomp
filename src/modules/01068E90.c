@@ -6,7 +6,7 @@
 extern u8 D_0106B0A4[];
 extern s32 BtlMod106CameraShot11();
 
-void func_01068E90(s32 a0, s32 a1, s32 a2, s32 a3) {
+void BtlMod106Move88MovieFrame(s32 a0, s32 a1, s32 a2, s32 a3) {
     s32 v10;
     s32 v14;
     v10 = *(s32 *)D_0106B0A4;

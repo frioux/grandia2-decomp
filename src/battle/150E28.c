@@ -12,7 +12,7 @@ extern void BtlUnitChangeHp(Actor *, s32, s32);
 extern void ShakeOffset(Actor *, f32, f32, f32);
 extern void BtlUnitMoveDir(Actor *, s32, s32, f32);
 extern void BtlUnitSetState(Actor *, s32);
-extern s32 KeyListFind(Actor *, s32, s32);
+extern s32 BtlMotionEventFind(Actor *, s32, s32);
 
 /* An enemy knocked down: cry out, shake, slide back, and get up. */
 void BtlChrStateHitLight(Actor *actor) {
@@ -50,7 +50,7 @@ void BtlChrStateHitLight(Actor *actor) {
                 BtlUnitMoveDir(actor, actor->angle + 0x8000, 3, actor->push);
                 actor->push -= 1.0f;
             }
-            if (KeyListFind(actor, 2, 0)) {
+            if (BtlMotionEventFind(actor, 2, 0)) {
                 BtlUnitSetState(actor, 0x40);
                 actor->speed = 0.0f;
             }

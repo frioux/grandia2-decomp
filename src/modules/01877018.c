@@ -4,7 +4,7 @@
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
 
-void func_01877018(s32 a0) {
+void BtlMod187Unit4Attack2Draw(s32 a0) {
     s32 v4;
     s32 v8;
     f32 vC;

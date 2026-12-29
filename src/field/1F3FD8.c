@@ -29,7 +29,7 @@ s32 SaveFlagTest(s32);
 Part *ChrModelGetPartByIndex(void *, s32);
 
 
-void func_001F3FD8(void) {
+void FldTreasureRestoreOpened(void) {
     s32 i;
     Part *p;
 

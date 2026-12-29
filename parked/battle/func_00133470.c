@@ -56,8 +56,8 @@ extern u8 *btlMenuTextures;
 extern f32 btlUnitBlend[];
 extern Frame00133470 D_00167F30[];
 extern Frame00133470 D_00168070;
-extern Frame00133470 D_001695B8[];
-extern Frame00133470 D_001696B8[];
+extern Frame00133470 btlCharNameSprites[];
+extern Frame00133470 btlEnemyNameSprites[];
 extern void BtlSpriteDraw(Style00133470 *, Frame00133470 *, f32, f32, f32);
 extern void BtlSpriteDrawStrip(Style00133470 *, Frame00133470 *, f32, f32, f32);
 extern f32 fabsf(f32);
@@ -78,7 +78,7 @@ static inline void SetQuad(Quad00133470 *q, f32 x0, f32 y0, f32 x1, f32 y1, f32 
     q->v1 = v1;
 }
 
-void func_00133470(void) {
+void IpTurnBarDraw(void) {
     Quad00133470 quad;
     Style00133470 style;
     Unit00133470 *unit;
@@ -206,10 +206,10 @@ void func_00133470(void) {
                     style.specular[2] = v;
                 lit:
                     njQuadTextureEnd();
-                    BtlSpriteDrawStrip(&style, &D_001695B8[unit->info->id], x - 26.0f, btlIpGauge.y + 408.0f + 16.0f, -1.0f / depth);
+                    BtlSpriteDrawStrip(&style, &btlCharNameSprites[unit->info->id], x - 26.0f, btlIpGauge.y + 408.0f + 16.0f, -1.0f / depth);
                     njQuadTextureStart(1);
                 } else {
-                    BtlSpriteDraw(&style, &D_001695B8[unit->info->id], x - 26.0f, btlIpGauge.y + 408.0f + 16.0f, -1.0f / depth);
+                    BtlSpriteDraw(&style, &btlCharNameSprites[unit->info->id], x - 26.0f, btlIpGauge.y + 408.0f + 16.0f, -1.0f / depth);
                 }
                 style.scaleX = style.scaleY = 1.0f;
                 SetTexture(&btlFxTexList);
@@ -231,10 +231,10 @@ void func_00133470(void) {
                     v = btlUnitBlend[i] * 255.0f;
                     style.specular[0] = style.specular[1] = style.specular[2] = v;
                     njQuadTextureEnd();
-                    BtlSpriteDrawStrip(&style, &D_001696B8[unit->info->kind], x - 26.0f, btlIpGauge.y + 408.0f - 40.0f, -1.0f / depth);
+                    BtlSpriteDrawStrip(&style, &btlEnemyNameSprites[unit->info->kind], x - 26.0f, btlIpGauge.y + 408.0f - 40.0f, -1.0f / depth);
                     njQuadTextureStart(1);
                 } else {
-                    BtlSpriteDraw(&style, &D_001696B8[unit->info->kind], x - 26.0f, btlIpGauge.y + 408.0f - 40.0f, -1.0f / depth);
+                    BtlSpriteDraw(&style, &btlEnemyNameSprites[unit->info->kind], x - 26.0f, btlIpGauge.y + 408.0f - 40.0f, -1.0f / depth);
                 }
             }
         }

@@ -9,10 +9,10 @@ extern u8 btlUnitsPtr[];
 extern s32 func_012037A0(s32);
 extern s32 func_01204008(s32);
 extern s32 func_01204CA0(s32, s32);
-extern s32 func_01204F90();
+extern s32 BtlMod120Move2Draw();
 extern s32 BtlMod120CameraShot();
 
-void func_01204540(s32 a0) {
+void BtlMod120Move2Proc(s32 a0) {
     s32 v4;
     s32 v8;
     s32 vC;
@@ -58,9 +58,9 @@ void func_01204540(s32 a0) {
             M(s32, a0, 0x34) = 0;
             M(s32, a0, 0x54)++;
         case 1:
-            if (KeyListFind(a0, 3, 0)) {
+            if (BtlMotionEventFind(a0, 3, 0)) {
                 func_012037A0(a0);
-                M(s32, a0, 0x104) = func_01204F90;
+                M(s32, a0, 0x104) = BtlMod120Move2Draw;
                 M(s32, a0, 0x50)++;
                 M(s32, a0, 0x54) = 0;
             }

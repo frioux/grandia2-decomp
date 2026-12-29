@@ -104,7 +104,7 @@ void func_0187A150(s32 a0) {
             case 4:
                 BtlUnitTurnToTargetAt(v4, 32, 0x100);
                 M(s32, a0, 0xa8) = M(s32, v4, 0xa8);
-                if (KeyListFind(a0, 1, 0)) {
+                if (BtlMotionEventFind(a0, 1, 0)) {
                 if (BtlUnitAttackReaches(v4)) {
                     BtlHitResolve(v4, v8, (s32) ((((double) atan2f(M(f32, a0, 0x80) - M(f32, v8, 0x80), M(f32, a0, 0x88) - M(f32, v8, 0x88))) * 65536.0) / 6.283184));
                 }

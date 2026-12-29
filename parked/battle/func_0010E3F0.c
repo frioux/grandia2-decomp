@@ -33,7 +33,7 @@ extern void DebugEtcMenu(void);
 extern void DbgBtlSwitchMenu(void);
 extern void DbgBtlCameraPage(void);
 
-void func_0010E3F0(void) {
+void DbgBtlMenuUpdate(void) {
     s32 heap[2];
     s32 mode;
     s32 shift;

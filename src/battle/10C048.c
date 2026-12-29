@@ -46,11 +46,11 @@ typedef struct {
     s32 values[1];
 } Map165650;
 
-extern Map165650 D_00165650;
+extern Map165650 btlMotionEvents;
 
 /* Looks a key up in the zero-terminated list, giving its value too if asked. */
-s32 KeyListFind(s32 unused, s32 key, s32 *value) {
-    s32 *keys = D_00165650.keys;
+s32 BtlMotionEventFind(s32 unused, s32 key, s32 *value) {
+    s32 *keys = btlMotionEvents.keys;
     s32 *values = keys + 5;
 
     while (*keys != 0) {

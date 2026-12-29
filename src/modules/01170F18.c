@@ -9,7 +9,7 @@ typedef signed long s64;
 typedef unsigned long u64;
 typedef float f32;
 typedef int s128;
-void func_01170F18(s32 a0)
+void BtlMod117Draw(s32 a0)
 {
   s32 v4;
   s32 pad8;

@@ -5,7 +5,7 @@ extern NJS_TEXLIST gMsgTexList;
 extern NJS_TEXLIST gMenuTexList;
 extern NJS_TEXLIST gMenuTextTexList;
 extern NJS_TEXANIM gMenuScreenIconAnim;
-extern NJS_TEXANIM D_002417A8;
+extern NJS_TEXANIM gMenuMiscIconAnim;
 extern NJS_TEXANIM gMenuSkillKindIconAnim;
 extern NJS_TEXANIM gMenuArrowAnim;
 
@@ -85,7 +85,7 @@ void MenuDrawArrowScaled(s32 n, f32 x, f32 y, f32 scale) {
     DrawSprite2D(&sprite, n, -16.0f, 0x22);
 }
 
-void func_001BBDF8(s32 n, f32 x, f32 y) {
+void MenuDrawIcon(s32 n, f32 x, f32 y) {
     NJS_SPRITE sprite;
 
     if (n < 2 || n == 7) {
@@ -93,7 +93,7 @@ void func_001BBDF8(s32 n, f32 x, f32 y) {
     } else {
         sprite.tlist = &gMsgTexList;
     }
-    sprite.tanim = &D_002417A8;
+    sprite.tanim = &gMenuMiscIconAnim;
     sprite.p.x = x;
     sprite.ang = 0;
     sprite.sx = 1.0f;

@@ -7,7 +7,7 @@ extern s32 btlUnitPendingReflect[];
 extern f32 btlUnitCounterChance[];
 extern s32 btlActingUnit;
 extern void BtlUnitMoveDir(Actor *, s32, s32, f32);
-extern s32 KeyListFind(Actor *, s32, s32);
+extern s32 BtlMotionEventFind(Actor *, s32, s32);
 extern void BtlUnitSetState(Actor *, s32);
 extern void BtlUnitChangeHp(Actor *, s32, s32);
 extern void ShakeOffset(Actor *, f32, f32, f32);
@@ -50,7 +50,7 @@ void BtlEnemyStateHit(Actor *actor) {
                 actor->push -= 1.0f;
             }
             if (actor->step == 2) {
-                if (KeyListFind(actor, 2, 0)) {
+                if (BtlMotionEventFind(actor, 2, 0)) {
                     actor->speed = 0.0f;
                     actor->time = 0;
                     actor->step++;

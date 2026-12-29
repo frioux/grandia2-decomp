@@ -6,7 +6,7 @@
 extern u8 btlUnitsPtr[];
 extern s32 func_01800058(s32, s32);
 extern s32 func_01800228(s32);
-extern s32 func_018007D0();
+extern s32 FxMod180Draw();
 extern s32 BtlMod180CameraShot();
 
 void func_018002A0(s32 a0) {
@@ -21,7 +21,7 @@ void func_018002A0(s32 a0) {
     case 0:
         *(s32 *)v8 = 1;
         M(s32, v8, 0x4) = 0;
-        M(s32, a0, 0x24) = func_018007D0;
+        M(s32, a0, 0x24) = FxMod180Draw;
         M(s32, a0, 0xc) = 0;
         CameraStart(4, 128, M(s32, a0, 0x18), 0);
         M(s32, a0, 0x8)++;

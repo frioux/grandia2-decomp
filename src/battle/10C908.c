@@ -9,7 +9,7 @@ typedef struct {
     f32 time;
 } Anim0010C908;
 
-extern s32 D_00165650;
+extern s32 btlMotionEvents;
 
 void BtlMotionSetTime(Anim0010C908 *anim, f32 time) {
     s16 *key = anim->key;
@@ -29,7 +29,7 @@ void BtlMotionSetTime(Anim0010C908 *anim, f32 time) {
             }
         } while (key != 0);
     }
-    D_00165650 = 0;
+    btlMotionEvents = 0;
 }
 
 typedef struct  {

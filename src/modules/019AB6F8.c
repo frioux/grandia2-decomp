@@ -3,9 +3,9 @@
 
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
-extern s32 func_019AD5D0(f32);
+extern s32 __fixunssfsi_m19A(f32);
 
-void func_019AB6F8(s32 a0) {
+void BtlMod19AUnit4Attack1Draw(s32 a0) {
     s32 v4;
     s32 pad8;
     s32 padC;
@@ -42,7 +42,7 @@ void func_019AB6F8(s32 a0) {
         njDrawTexture3DExStart(1);
         v1C = v20 = v34 = v50 = 0.0f;
         v38 = v4C = v64 = v68 = 1.0f;
-        v24 = v3C = v54 = v6C = (((func_019AD5D0((M(f32, v4, 0x3c) * 4.27819e+09f))) & (-0x1000000)) + 0xffffff);
+        v24 = v3C = v54 = v6C = (((__fixunssfsi_m19A((M(f32, v4, 0x3c) * 4.27819e+09f))) & (-0x1000000)) + 0xffffff);
         v70 = M(f32, a0, 0x80);
         v74 = M(f32, a0, 0x88);
         v10 = (v70 + (njSin(M(s32, v4, 0x44)) * (M(f32, v4, 0x40) * 7e+02f)));

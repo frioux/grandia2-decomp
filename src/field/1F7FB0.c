@@ -9,7 +9,7 @@ typedef struct {
     Item *items[1];
 } ItemList;
 
-Item *func_001F7FB0(ItemList *list, s32 id) {
+Item *SndCueListFind(ItemList *list, s32 id) {
     s32 i;
 
     for (i = 0; i < list->count; i++) {

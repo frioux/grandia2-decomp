@@ -17,9 +17,9 @@ typedef struct  {
     u8 allies[8];
 } Test00111550;
 extern Test00111550 btlStartAdvantage;
-extern u8 D_001655DC[];
-extern u8 D_001655D8[];
-extern s32 D_001656E0;
+extern u8 btlSetupEnemies[];
+extern u8 btlSetupParty[];
+extern s32 btlEnemyAltSet;
 extern char *D_001657F8[];
 extern char *D_00165820[];
 extern char D_00166A68[];
@@ -37,7 +37,7 @@ extern void DbgBtlPrintCursor(s32, s32);
 s32 DebugEncountPage(void) {
     u8 *value;
     s32 i;
-    value = (btlDebugCursor < 8) ? (&D_001655DC[btlDebugCursor]) : (((u8 *) (&btlStartAdvantage)) + btlDebugCursor);
+    value = (btlDebugCursor < 8) ? (&btlSetupEnemies[btlDebugCursor]) : (((u8 *) (&btlStartAdvantage)) + btlDebugCursor);
     if (btlDebugPadPressed & 0x10) {
         if ((--btlDebugCursor) < 0) {
             btlDebugCursor = 15;
@@ -93,7 +93,7 @@ s32 DebugEncountPage(void) {
                 btlStageSetup.kind -= 1;
             }
         } else {
-            D_001656E0 ^= 1;
+            btlEnemyAltSet ^= 1;
         }
     } else
         if (btlDebugPadPressed & 0x80) {
@@ -138,7 +138,7 @@ s32 DebugEncountPage(void) {
                 btlStageSetup.kind += 1;
             }
         } else {
-            D_001656E0 ^= 1;
+            btlEnemyAltSet ^= 1;
         }
     }
     ((s32 (*)(s32, const char *, ...)) (*((s32 *) 0x100810)))(0x10007, D_00166A68);
@@ -154,11 +154,11 @@ s32 DebugEncountPage(void) {
     } else {
         DbgBtlPrintCursor(13, btlDebugCursor + 4);
     }
-    value = D_001655DC;
+    value = btlSetupEnemies;
     for (i = 0; i < 8; i++) {
         ((void (*)(s32, const char *, ...)) (*((s32 *) 0x100810)))((i + 10) | 0x30000, D_00166A90, i, D_00165820[*(value++)]);
     }
-    value = D_001655DC - 4;
+    value = btlSetupEnemies - 4;
     for (i = 0; i < 4; i++) {
         ((void (*)(s32, const char *, ...)) (*((s32 *) 0x100810)))((i + 10) | 0xF0000, D_00166A90, i, D_001657F8[*(value++)]);
     }
@@ -176,5 +176,5 @@ s32 DebugEncountPage(void) {
     }
     ((s32 (*)(s32, const char *, ...)) (*((s32 *) 0x100810)))(0xF0011, D_00166AD0, btlStageSetup.count);
     ((s32 (*)(s32, const char *, ...)) (*((s32 *) 0x100810)))(0xF0012, D_00166AE0, btlStageSetup.kind);
-    return ((s32 (*)(s32, const char *, ...)) (*((s32 *) 0x100810)))(0xF0013, D_00166AE8, D_001656E0);
+    return ((s32 (*)(s32, const char *, ...)) (*((s32 *) 0x100810)))(0xF0013, D_00166AE8, btlEnemyAltSet);
 }

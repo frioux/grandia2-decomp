@@ -10,7 +10,7 @@ extern s32 BtlMod19FMovePay(s32);
 extern s32 BtlMod19FMoveRelease(s32);
 extern s32 func_019F4FD0(s32);
 extern s32 func_019F5330(s32);
-extern s32 func_019F53B0();
+extern s32 BtlMod19FUnit6AttackOtherDraw();
 extern s32 BtlMod19FCameraShot();
 
 void func_019F4640(s32 a0) {
@@ -65,10 +65,10 @@ void func_019F4640(s32 a0) {
             M(f32, a0, 0x44) = (((f32)((u32)(M(s32, M(s32, a0, 0x28), 0x4)))) - 1.0f);
             M(f32, a0, 0x40) = M(f32, a0, 0x44);
             M(s32, a0, 0x34) = 0;
-            M(s32, a0, 0x104) = func_019F53B0;
+            M(s32, a0, 0x104) = BtlMod19FUnit6AttackOtherDraw;
             M(s32, a0, 0x54)++;
         case 1:
-            if (KeyListFind(a0, 3, 0)) {
+            if (BtlMotionEventFind(a0, 3, 0)) {
                 VoicePlayStored();
                 EffectLoad(M(s32, v8, 0x78), v8, 1e+01f);
                 if (!((M(s32, v8, 0x58) == *(s32 *)v8) || (M(s32, v8, 0x58) == *(s32 *)a0))) {

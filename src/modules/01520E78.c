@@ -7,7 +7,7 @@ extern u8 btlUnitsPtr[];
 extern u8 btlMoviePlayerPtr[];
 extern u8 gFxMod152Effect[];
 
-void func_01520E78(s32 a0, s32 a1, s32 a2, s32 a3) {
+void FxMod152MovieFrame(s32 a0, s32 a1, s32 a2, s32 a3) {
     s32 v10;
     s32 v14;
     v10 = *(s32 *)gFxMod152Effect;

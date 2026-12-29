@@ -1,13 +1,13 @@
 #include "common.h"
 
-extern f32 D_00165638;
+extern f32 envSkyHorizon;
 extern f32 envSkyColor[];
 extern s32 envBackdropOverlayTex;
 extern s32 envBackdropOverlayColor;
 extern f32 envSkyFrames[];
 
 void EnvSkyInit(void) {
-    f32 v = (1.0f - D_00165638) * 512.0f;
+    f32 v = (1.0f - envSkyHorizon) * 512.0f;
 
     envSkyColor[0] = 1.0f;
     envSkyColor[3] = 1.0f;

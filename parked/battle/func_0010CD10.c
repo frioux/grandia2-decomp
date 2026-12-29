@@ -1,4 +1,4 @@
-/* Parked: score 40. The registers holding the high halves of btlUnitMask and D_00164ECC are each other's. */
+/* Parked: score 40. The registers holding the high halves of btlUnitMask and btlAreaKind are each other's. */
 #include "common.h"
 #include "slots.h"
 
@@ -65,7 +65,7 @@ extern Unit0010CD10 D_00161B18_[] asm("btlUnits");
 extern Item0010CD10 *gItems;
 extern Move0010CD10 *gPartyMoves;
 extern s32 btlUnitMask;
-extern s32 D_00164ECC;
+extern s32 btlAreaKind;
 
 #define NORMALIZE (*(void (**)(Vec0010CD10 *)) njUnitVectorSlot)
 #define LINE_DISTANCE ((f32 (*)(Vec0010CD10 *, Line0010CD10 *, s32))*(s32 *)njDistanceP2LSlot)
@@ -212,7 +212,7 @@ if (area == 10) { other = unit->id >= 4 ? D_00161B18_ : &D_00161B18_[4]; i = uni
         }
         break;
     }
-    D_00164ECC = area;
+    btlAreaKind = area;
     btlUnitMask = mask;
     return mask;
 }

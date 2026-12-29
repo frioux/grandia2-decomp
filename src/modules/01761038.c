@@ -7,7 +7,7 @@ extern s32 func_01760058(s32, s32);
 extern s32 func_01760D20(s32, s32);
 extern s32 func_01760FB0(s32);
 extern s32 func_01761450(s32, s32);
-extern s32 func_017619A0();
+extern s32 FxMod176Draw();
 extern s32 BtlMod176CameraShot();
 extern s32 BtlMod176CameraShot2();
 extern s32 BtlMod176CameraShot3();
@@ -49,7 +49,7 @@ void FxMod176Update(s32 a0) {
             BtlUnitsSetSpeed(v8, 2, 1.0f);
         }
         if (!(M(s32, v4, 0x3e8)) && (M(s32, a0, 0xc) >= 65) && (M(s32, a0, 0x8) == 2)) {
-            M(s32, a0, 0x24) = func_017619A0;
+            M(s32, a0, 0x24) = FxMod176Draw;
             M(s32, v4, 0x3ec) = 0;
             M(s32, a0, 0xc) = 0;
             M(s32, a0, 0x8)++;

@@ -84,12 +84,12 @@ extern void FieldPartyExtraTexReload(void);
 extern void CamMatrixStackInit(void);
 extern void FldBgReset(void);
 extern s32 FldBgReadFile(void);
-extern void func_002220E8(void);
-extern void func_00233A28(void);
+extern void FogApply(void);
+extern void FieldTexListInit(void);
 extern void TexEntriesPin(void);
 extern void TexEntriesUnpin(void);
 extern s32 gSndGroupBankId;
-extern s8 D_00238D56;
+extern s8 gChrTenantIconShown;
 extern BattleParams *gBattleParams;
 extern Encounter *gBattleEncounter;
 extern s32 gBattleLoadStep;
@@ -97,7 +97,7 @@ extern u32 D_00239450;
 extern s32 D_00239454;
 extern s8 gFieldExit;
 extern s8 gFieldNextProgram;
-extern void *gBattleDataBuffer;
+extern void *gBattleBuffer;
 extern s32 gFieldMapDir;
 extern SaveData *gSaveData;
 extern s32 D_002471E8;
@@ -128,7 +128,7 @@ void FieldStateBattle(void) {
         FieldMapCacheFree();
         FieldPartyExtraTexRelease();
         syMallocStat(&D_002471E8, &D_002471EC);
-        gBattleDataBuffer = (*(void *(**)(s32)) memAllocSlot)(0x200000);
+        gBattleBuffer = (*(void *(**)(s32)) memAllocSlot)(0x200000);
         syMallocStat(&D_002471E8, &D_002471EC);
         if (D_002471E8 != D_002471EC) {
             func_001FADD8();
@@ -161,14 +161,14 @@ void FieldStateBattle(void) {
             break;
         }
         SndFree(SndGetStreamHandle());
-        D_00238D56 = 0;
-        gBattleParams->files = gBattleDataBuffer;
+        gChrTenantIconShown = 0;
+        gBattleParams->files = gBattleBuffer;
         gBattleLoadStep = 0;
         D_00239454 = 0;
         D_00239450++;
     case 3:
         TexEntriesPin();
-        func_00233A28();
+        FieldTexListInit();
         syMallocStat(&D_002471F0, &D_002471F4);
         {
             s32 changed = 0;
@@ -189,7 +189,7 @@ void FieldStateBattle(void) {
         SndLoadGroupBank(gSndGroupBankId);
         TexEntriesUnpin();
         FieldVSyncInstall();
-        gBattleDataBuffer = 0;
+        gBattleBuffer = 0;
         {
             s32 result = gBattleParams->result;
 
@@ -213,7 +213,7 @@ void FieldStateBattle(void) {
             FldMoveCmdGlobalAdd22(3, 0x3C);
             FldMoveCmdGlobalAdd12(0x1E, 0.0f);
         }
-        func_002220E8();
+        FogApply();
         ScriptFlagsSet(0x1A, 7, 2);
         D_00239450++;
         break;
@@ -224,7 +224,7 @@ void FieldStateBattle(void) {
         i = 0;
         (*(void (**)(s32, s32)) func_002510C0_4Slot)(0xF, 6);
         SndResumeAmbient();
-        func_00233A28();
+        FieldTexListInit();
         MenuTextReset();
         MenuLoadFaceTextures(0);
         (*(void (**)(s32)) gdFsSetDirSlot)(gFieldMapDir);

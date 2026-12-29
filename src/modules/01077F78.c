@@ -13,8 +13,8 @@ extern u8 D_0107ADD0[];
 extern u8 D_0107AE10[];
 extern s32 func_01077B88(s32);
 extern s32 func_01077E98(s32);
-extern s32 func_01078F50();
-extern s32 func_010791C8();
+extern s32 BtlMod107Move94Draw();
+extern s32 BtlMod107Move94MovieFrame();
 
 void BtlMod107Move94Proc(s32 a0) {
     s32 v4;
@@ -70,7 +70,7 @@ void BtlMod107Move94Proc(s32 a0) {
         case 0:
             if (M(s32, a0, 0x4c) == 50) {
                 BtlMoviePlay(D_0107ADD0, 2);
-                movSetSizeCallback(*(s32 *)(*(s32 *)btlMoviePlayerPtr), func_010791C8, *(s32 *)(*(s32 *)btlMoviePlayerPtr));
+                movSetSizeCallback(*(s32 *)(*(s32 *)btlMoviePlayerPtr), BtlMod107Move94MovieFrame, *(s32 *)(*(s32 *)btlMoviePlayerPtr));
                 M(s32, a0, 0x54)++;
             }
             break;
@@ -116,7 +116,7 @@ void BtlMod107Move94Proc(s32 a0) {
             }
             break;
         case 1:
-            if (KeyListFind(a0, 1, 0)) {
+            if (BtlMotionEventFind(a0, 1, 0)) {
                 vC = M(s32, a0, 0x120);
                 v10[0] = M(s32, vC, 0x28);
                 M(Block52, v4, 24) = *(Block52 *)(ModelNodeGet(M(s32, a0, 0x20), ((u8 *)v10)));
@@ -130,9 +130,9 @@ void BtlMod107Move94Proc(s32 a0) {
                 M(s32, v4, 0x5c) = ((M(s32, a0, 0xa8)) + 0x4000);
                 M(s32, v4, 0x60) = 0x900;
                 M(s32, v4, 0x58) = 0x7a00;
-                M(s32, a0, 0x104) = func_01078F50;
+                M(s32, a0, 0x104) = BtlMod107Move94Draw;
             }
-            if (KeyListFind(a0, 3, 0)) {
+            if (BtlMotionEventFind(a0, 3, 0)) {
                 M(s32, a0, 0x3c) = 0;
             }
             break;
@@ -202,7 +202,7 @@ void BtlMod107Move94Proc(s32 a0) {
         break;
     }
     if (M(s32, v4, 0x64)) {
-        if (KeyListFind(a0, 1, 0)) {
+        if (BtlMotionEventFind(a0, 1, 0)) {
             M(s32, a0, 0x104) = 0;
             M(s32, v4, 0x64) = 0;
         }

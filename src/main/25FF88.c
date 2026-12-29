@@ -1,9 +1,9 @@
 #include "common.h"
 
-extern u64 D_0040FB70;
+extern u64 gsZbufReg;
 
 u64 gsGetZbufPage(void) {
-    return D_0040FB70 & 0x1FF;
+    return gsZbufReg & 0x1FF;
 }
 
 typedef struct {

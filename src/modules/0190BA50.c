@@ -12,7 +12,7 @@ extern s32 BtlMod190MoveRelease(s32);
 extern s32 BtlMod190MoveFinish(s32);
 extern s32 func_0190B760(s32);
 extern s32 func_0190B988(s32);
-extern s32 func_0190C6B0();
+extern s32 BtlMod190Unit5Attack1Draw();
 extern s32 func_0190CB50(s32);
 extern s32 func_0190CE10(s32);
 extern s32 BtlMod190CameraShot5();
@@ -117,11 +117,11 @@ void func_0190BA50(s32 a0) {
             M(s32, a0, 0x34) = 0;
             M(s32, a0, 0x54)++;
         case 1:
-            if (KeyListFind(a0, 3, 0)) {
+            if (BtlMotionEventFind(a0, 3, 0)) {
                 M(s32, vC, 0x10) = 0;
                 func_0190CB50(a0);
                 func_0190CB50(a0);
-                M(s32, a0, 0x104) = func_0190C6B0;
+                M(s32, a0, 0x104) = BtlMod190Unit5Attack1Draw;
                 M(s32, a0, 0x54)++;
                 M(s32, a0, 0x4c) = 0;
             }

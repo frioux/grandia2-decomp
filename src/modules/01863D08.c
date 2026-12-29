@@ -12,9 +12,9 @@ extern u8 D_01869820[];
 extern u8 D_01869880[];
 extern s32 func_01863900(s32);
 extern s32 func_01863C28(s32);
-extern s32 func_01865190();
-extern s32 func_018653E8();
-extern s32 func_018656D8();
+extern s32 BtlMod186Attack1Draw();
+extern s32 BtlMod186MovieCallback();
+extern s32 BtlMod186CameraShot2();
 
 void func_01863D08(s32 a0) {
     s32 v4;
@@ -37,7 +37,7 @@ void func_01863D08(s32 a0) {
             *(s32 *)D_01869880 = a0;
             M(s32, a0, 0x118) = BattleAlloc(36);
             v4 = M(s32, a0, 0x118);
-            CameraStart(0, 64, a0, func_018656D8);
+            CameraStart(0, 64, a0, BtlMod186CameraShot2);
             M(s32, v4, 0x20) = 1;
             M(s32, a0, 0x4c) = 0;
             M(s32, a0, 0x54)++;
@@ -60,7 +60,7 @@ void func_01863D08(s32 a0) {
         case 0:
             if (M(s32, a0, 0x4c) == 32) {
                 BtlMoviePlay(D_01869820, 4);
-                movSetSizeCallback(*(s32 *)(*(s32 *)btlMoviePlayerPtr), func_018653E8, *(s32 *)(*(s32 *)btlMoviePlayerPtr));
+                movSetSizeCallback(*(s32 *)(*(s32 *)btlMoviePlayerPtr), BtlMod186MovieCallback, *(s32 *)(*(s32 *)btlMoviePlayerPtr));
                 M(s32, a0, 0x54)++;
             }
             break;
@@ -130,7 +130,7 @@ void func_01863D08(s32 a0) {
             M(f32, a0, 0x44) = (((f32)((u32)(M(s32, M(s32, a0, 0x28), 0x4)))) - 1.0f);
             M(f32, a0, 0x40) = M(f32, a0, 0x44);
             M(s32, a0, 0x34) = 0;
-            M(s32, a0, 0x104) = func_01865190;
+            M(s32, a0, 0x104) = BtlMod186Attack1Draw;
             M(f32, a0, 0x3c) = 0.32f;
             M(s32, a0, 0x54)++;
         case 6:
@@ -140,7 +140,7 @@ void func_01863D08(s32 a0) {
                 EnvLightSetIntensity(M(s32, v4, 0x1c), ((v10 * 0.7f) + 0.3f));
                 EnvLightBlendIntensity(((1.0f - v10) * 0.2f), 1.0f);
             }
-            if (KeyListFind(a0, 3, 0)) {
+            if (BtlMotionEventFind(a0, 3, 0)) {
                 M(f32, a0, 0x108) = 1e+01f;
             }
             if (0.0f < M(f32, a0, 0x108)) {

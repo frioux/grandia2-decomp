@@ -8,7 +8,7 @@ extern u8 btlEnemiesLeftPtr[];
 extern u8 btlActingUnitPtr[];
 extern u8 btlRewardPtr[];
 extern s32 func_019B1070(s32);
-extern s32 func_019B10B8(s32);
+extern s32 BtlMod19BStateDieFree(s32);
 
 void func_019B1108(s32 a0) {
     s32 v4;
@@ -68,7 +68,7 @@ void func_019B1108(s32 a0) {
                     CameraStart(1, 128, 0, 0);
                 }
                 BtlUnitSetState(a0, 1);
-                func_019B10B8(a0);
+                BtlMod19BStateDieFree(a0);
                 return;
             }
             break;

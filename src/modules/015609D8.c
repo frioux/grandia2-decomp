@@ -5,7 +5,7 @@
 
 extern s32 func_015616D0(s32);
 
-void func_015609D8(s32 a0) {
+void FxMod156Draw(s32 a0) {
     s32 v4;
     v4 = M(s32, a0, 0x14);
     njFogDisable();

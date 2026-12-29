@@ -1,12 +1,12 @@
 #include "common.h"
 #include "slots.h"
 
-extern s32 D_001703AC;
-extern s32 D_001703B4;
+extern s32 btlTargetAllyTextures;
+extern s32 btlTargetEnemyTextures;
 
 void BtlTargetMenuRelease(void) {
-    njReleaseTexture(D_001703AC);
-    njReleaseTexture(D_001703B4);
+    njReleaseTexture(btlTargetAllyTextures);
+    njReleaseTexture(btlTargetEnemyTextures);
 }
 
 typedef struct  {
@@ -53,7 +53,7 @@ typedef struct  {
 extern Actor btlUnits[];
 extern Actor btlEnemyUnits[];
 extern Flags btlOptions;
-extern s32 D_001657AC;
+extern s32 btlEnemyRemapped;
 extern Window *BattleAlloc(s32);
 extern void BtlCaptionShow(Actor *, s32);
 extern void IpGaugeSetActor(s32);
@@ -85,7 +85,7 @@ void BtlCmdMenuOpen(Actor *actor) {
         w->unk20 = 0;
         w->unk24 = 0;
         w->unk28 = 0;
-        if (D_001657AC != 0) {
+        if (btlEnemyRemapped != 0) {
             w->quiet = 0;
         } else {
             for (j = 0, enemy = btlEnemyUnits; j < 8; j++, enemy++) {

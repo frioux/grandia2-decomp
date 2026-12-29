@@ -12,7 +12,7 @@ void njGenerateFogTable2(void) {
     scePrintf(D_003FC498);
 }
 
-void func_002590D8(void *arg0) {
+void njGenerateFogTable3(void *arg0) {
     *((f32 *) (((u8 *) arg0) + 0)) = 0.2f;
     *((f32 *) (((u8 *) arg0) + 4)) = 0.3f;
     *((f32 *) (((u8 *) arg0) + 8)) = 0.5f;

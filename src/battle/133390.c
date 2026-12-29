@@ -1,7 +1,7 @@
 #include "common.h"
 
-extern s32 D_00165DD4;
+extern s32 btlIpGaugeActor;
 
 void IpGaugeClearActor(void) {
-    D_00165DD4 = 4;
+    btlIpGaugeActor = 4;
 }

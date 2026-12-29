@@ -4,9 +4,9 @@
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
 extern u8 btlFrameCountPtr[];
-extern s32 func_017F41A0(s32);
+extern s32 FxMod17FElementsDraw(s32);
 
-void func_017F0CE8(s32 a0) {
+void FxMod17FDraw(s32 a0) {
     s32 pad4;
     s32 pad8;
     s32 padC;
@@ -60,6 +60,6 @@ void func_017F0CE8(s32 a0) {
         njSetConstantMaterial(((u8 *)&v10));
         njControl3D(0x100);
     }
-    func_017F41A0((v20 + 32));
+    FxMod17FElementsDraw((v20 + 32));
     DrawViewSet(0);
 }

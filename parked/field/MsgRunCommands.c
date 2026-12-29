@@ -215,7 +215,7 @@ extern f32 gMsgScriptWait;
 extern MsgCamera gMsgTransition;
 extern MsgMarks gMenuTutorialAllowed;
 extern MsgShopArgs gPartyPickState;
-extern s32 D_00237388;
+extern s32 gSaveCardPort;
 extern MsgPicture gMenuTutorialArrows[8];
 extern u8 gFieldMenuOpen;
 extern u8 gFieldShopOpen;
@@ -285,7 +285,7 @@ void TextUpload(s32 arg);
 void TextFill(s32 a, s32 b, s32 c);
 void MenuFreeTextures(s32 arg);
 void MenuSetupStatusLabels(void);
-void func_001A3E50(s32 a);
+void MenuScreenFade(s32 a);
 void FieldCompassSetPlace(s32 arg);
 void FieldPlaceToScriptVar(void);
 void EvtMsgTileGridClear(void);
@@ -295,7 +295,7 @@ void MemberEquip(Member *m, s32 a, u16 b, s32 c);
 void MemberRecalcStats(Member *m, s32 a, s32 b, s32 c, s32 d);
 void ChrTenantSetArea(s32 a, u8 b);
 s32 ChrTenantFindById(u8 a);
-s32 func_001D5278(u16 a, u8 b);
+s32 ChrTenantFindByMessage(u16 a, u8 b);
 u8 *OccFindById(s32 id);
 void OccWakeById(s16 id);
 void OccMapJumpRequest(s32 id, u16 a, u16 b);
@@ -410,7 +410,7 @@ void MsgRunCommands(void) {
                 {
                     u8 c = *(gMsgCursor++);
                     b[0] = c;
-                    found = func_001D5278(w[0], c);
+                    found = ChrTenantFindByMessage(w[0], c);
                 }
                 if (found != 0) {
                     ChrTenantSetArea(found, b[0]);
@@ -421,12 +421,12 @@ void MsgRunCommands(void) {
                 b[0] = *(gMsgCursor++);
                 switch (b[0]) {
                 case 0:
-                    SaveScreenOpen(D_00237388);
+                    SaveScreenOpen(gSaveCardPort);
                     gMsgCursor += 4;
                     MsgClose();
                     return;
                 case 1:
-                    SaveScreenOpenWithCard(D_00237388);
+                    SaveScreenOpenWithCard(gSaveCardPort);
                     gMsgCursor += 4;
                     MsgClose();
                     return;
@@ -434,7 +434,7 @@ void MsgRunCommands(void) {
                     gFieldShopOpen = 1;
                     gShopScreen = -1;
                     gMsgCursor += 4;
-                    func_001A3E50(1);
+                    MenuScreenFade(1);
                     return;
                 case 3:
                     gPartyPickState.unk4 = *(gMsgCursor++);
@@ -794,7 +794,7 @@ void MsgRunCommands(void) {
                     gMenuPage = w[0];
                     if (gFieldMenuOpen == 0) {
                     gFieldMenuOpen = 1;
-                    func_001A3E50(1);
+                    MenuScreenFade(1);
                 }
                     for (i = 0; i < 8; i++) {
                     gMenuTutorialArrows[i].id = 0xFFFF;
@@ -828,7 +828,7 @@ void MsgRunCommands(void) {
                     break;
                 }
                 case 0x03:
-                    func_001A3E50(1);
+                    MenuScreenFade(1);
                     gFieldMenuOpen = 3;
                     gFieldPad->held = 0;
                     gFieldPad->pressed = 0;

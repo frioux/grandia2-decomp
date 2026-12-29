@@ -7,17 +7,17 @@ typedef struct { u8 b[60]; } Block60;
 
 extern u8 btlUnitTurnRatePtr[];
 extern u8 btlWorkBufferPtr[];
-extern s32 func_019004D8();
-extern s32 func_019006A8();
-extern s32 func_01900778();
+extern s32 BtlMod190MotionPre();
+extern s32 BtlMod190MotionPost();
+extern s32 BtlMod190DrawPre();
 
 void func_01900050(s32 a0) {
     s32 v4;
     s32 v8;
     s32 vC;
-    M(s32, a0, 0xf0) = func_019004D8;
-    M(s32, a0, 0xf4) = func_019006A8;
-    M(s32, a0, 0xf8) = func_01900778;
+    M(s32, a0, 0xf0) = BtlMod190MotionPre;
+    M(s32, a0, 0xf4) = BtlMod190MotionPost;
+    M(s32, a0, 0xf8) = BtlMod190DrawPre;
     M(s32, a0, 0x64) = ((M(s32, a0, 0x64)) | 2);
     M(s32, a0, 0x8) = ((M(s32, a0, 0x8)) | 32);
     *(s32 *)((u8 *)&((struct { u8 b[4]; } *)(*(s32 *)btlUnitTurnRatePtr))[*(s32 *)a0]) = 32;

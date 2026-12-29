@@ -5,7 +5,7 @@
 
 extern u8 gFxMod14AEffect[];
 
-void func_014A15A8(s32 a0, s32 a1, s32 a2, s32 a3) {
+void FxMod14AMovieFrame(s32 a0, s32 a1, s32 a2, s32 a3) {
     s32 v10;
     s32 v14;
     v10 = *(s32 *)gFxMod14AEffect;

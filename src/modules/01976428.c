@@ -6,7 +6,7 @@
 extern u8 btlUnitsPtr[];
 extern u8 D_019780F0[];
 
-void func_01976428(s32 a0, s32 a1, s32 a2, s32 a3) {
+void BtlMod197MovieCallback(s32 a0, s32 a1, s32 a2, s32 a3) {
     s32 v10;
     s32 v14;
     v10 = *(s32 *)D_019780F0;

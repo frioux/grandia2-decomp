@@ -29,7 +29,7 @@ extern s32 btlAbortStatus;
 extern s32 btlStartMode;
 extern Global *btlHandoff;
 extern s32 btlPadPressed;
-extern s32 *D_001656F4;
+extern s32 *btlCameraShotActor;
 extern s32 btlCharacterCries[];
 extern s32 D_0016B920[][2];
 extern void BtlSchedActStart(Actor *);
@@ -43,8 +43,8 @@ extern void BtlMotionSetTime(Actor *, f32);
 extern void BtlUnitPartDispSet(Actor *, s32, s32);
 extern void IpGaugeSetShown(s32);
 extern void BtlFadeStart(s32, s32, s32, s32);
-extern void func_00151E40(void);
-extern s32 KeyListFind(Actor *, s32, s32);
+extern void BtlCamProcGameOver(void);
+extern s32 BtlMotionEventFind(Actor *, s32, s32);
 extern void ShakeOffset(Actor *, f32, f32, f32);
 extern f32 *UnitPartPosition(s32, s32);
 extern void SoundSetVolume(s32, s32, s32);
@@ -160,7 +160,7 @@ void BtlChrStateKo(Actor *actor) {
             }
             break;
         }
-        if (KeyListFind(actor, 2, 0)) {
+        if (BtlMotionEventFind(actor, 2, 0)) {
             actor->speed = 0.0f;
         }
         break;
@@ -187,11 +187,11 @@ void BtlChrStateKo(Actor *actor) {
         }
         break;
     case 3:
-        if (*D_001656F4 == actor->index) {
+        if (*btlCameraShotActor == actor->index) {
             switch (actor->step) {
             case 0:
                 MusicPlayStream(0x298);
-                CameraStart(0, 0, actor, func_00151E40);
+                CameraStart(0, 0, actor, BtlCamProcGameOver);
                 VoicePlayStream(data->kind + 0x690);
                 IpPanelSetMode(4, 0x12, 1);
                 IpGaugeSetShown(0);

@@ -37,7 +37,7 @@ typedef struct  {
     u8 pad8C[0x1C8];
 } Unit00129240;
 extern Unit00129240 btlUnits[];
-extern Ring00129240 D_0016D828[];
+extern Ring00129240 btlAttackAreaMarks[];
 extern void BtlSortListAlloc12();
 extern void BtlSortListFree12();
 
@@ -109,7 +109,7 @@ void BtlPathDebugDraw(void) {
         ring[i * 2 + 1].y = 200.0f;
     }
     ((s32 (*)(s32))*(s32 *)njDrawPolygon3DExStartSlot)(1);
-    for (k = 0, mark = D_0016D828; k < 12; k++, mark++) {
+    for (k = 0, mark = btlAttackAreaMarks; k < 12; k++, mark++) {
         if (mark->colour > 0xFFFFFF) {
             mark->colour -= 0x2000000;
             if (mark->colour == 0xF7FFFFFF) {

@@ -70,7 +70,7 @@ void func_01A059D0(s32 a0) {
             }
             break;
         case 1:
-            if (KeyListFind(a0, 3, 0)) {
+            if (BtlMotionEventFind(a0, 3, 0)) {
                 EffectAdvanceStep();
                 M(s32, a0, 0x54)++;
             }

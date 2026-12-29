@@ -12,7 +12,7 @@ typedef int s128;
 extern u8 btlUnitsPtr[];
 extern u8 btlMoviePlayerPtr[];
 extern u8 D_017A0B80[];
-extern s32 func_017A09C0();
+extern s32 BtlMod17ACameraShot2();
 extern s32 BtlMod17ACameraShot();
 void FxMod17AUpdate(s32 a0)
 {
@@ -38,7 +38,7 @@ void FxMod17AUpdate(s32 a0)
   } *) a0)->v)
   {
     case 0:
-      CameraStart(0, 120, v8, func_017A09C0);
+      CameraStart(0, 120, v8, BtlMod17ACameraShot2);
       UnitEffectSetState(*((s32 *) v8), 5);
       ((struct 
     {

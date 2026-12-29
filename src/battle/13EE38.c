@@ -31,7 +31,7 @@ extern Selection btlSelectMenuMemory;
 extern Item *gItems;
 extern Move *gPartyMoves;
 extern u8 D_00169318[];
-extern s32 D_00165DF8;
+extern s32 btlCmdListTextLong;
 extern void TextRender(u8 *text, s32 line, s32 flags);
 extern s32 TextLineFit(u8 *text, s32 length, s32 width);
 extern Menu *btlUnitInfo;
@@ -78,9 +78,9 @@ void BtlCmdListTextRender(void) {
         length = 40 - trim;
         length -= split;
         if (TextLineFit(&item->text[split], length, 240) < length) {
-            D_00165DF8 = 1;
+            btlCmdListTextLong = 1;
         } else {
-            D_00165DF8 = 0;
+            btlCmdListTextLong = 0;
         }
     } else {
         s32 index = menu->list[btlSelectMenuMemory.cursor[btlSelectMenuMemory.character]];
@@ -98,9 +98,9 @@ void BtlCmdListTextRender(void) {
             length = 40 - trim;
             length -= split;
             if (TextLineFit(&move->text[split], length, 240) < length) {
-                D_00165DF8 = 1;
+                btlCmdListTextLong = 1;
             } else {
-                D_00165DF8 = 0;
+                btlCmdListTextLong = 0;
             }
         }
     }

@@ -20,7 +20,7 @@ typedef struct {
     Work *work;
 } Object;
 
-void func_0014FAB8(Object *object) {
+void VictoryThrownDraw(Object *object) {
     Shape *shape = object->work->shape;
 
     njPushMatrixEx();
@@ -68,13 +68,13 @@ typedef struct {
     SpriteWork *work;
 } SpriteObject;
 
-extern void *D_001661A8;
+extern void *btlVictoryPropTexList;
 
-void func_0014FB58(SpriteObject *object) {
+void VictoryPropDraw(SpriteObject *object) {
     SpriteShape *shape = object->work->shape;
     Sprite *sprite;
     s32 arg;
-    ((s32 (*)(void *)) *(s32 *)njSetTextureSlot)(D_001661A8);
+    ((s32 (*)(void *)) *(s32 *)njSetTextureSlot)(btlVictoryPropTexList);
     sprite = shape->sprite;
     arg = shape->unk4;
     sprite->x = object->x + object->offsetX;

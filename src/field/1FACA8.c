@@ -6,7 +6,7 @@ void LightGetIntensityState(FieldLight *light, f32 *x, f32 *y) {
     *y = light->intensity[1];
 }
 
-void func_001FACC0(FieldLight *light, f32 x, f32 y) {
+void LightSetSpotAnglesState(FieldLight *light, f32 x, f32 y) {
     light->spotAngle[0] = x;
     light->spotAngle[1] = y;
 }

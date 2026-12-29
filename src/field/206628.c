@@ -33,7 +33,7 @@ s32 SaveFileWrite(s32 arg0, s32 x, s32 y) {
     return gMcOperation = 2;
 }
 
-s32 func_002066E8(void) {
+s32 McCardSpaceGet(void) {
     volatile unsigned int new_var; /* matching quirk */
     ;
     return (long long) (McGetWork() + 0x14);

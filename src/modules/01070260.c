@@ -15,7 +15,7 @@ extern u8 btlEnemiesLeftPtr[];
 extern u8 btlUnitMpCostRatePtr[];
 extern u8 btlUnitCastBonusPtr[];
 extern s32 func_010715E0(s32);
-extern s32 func_01071960();
+extern s32 BtlMod107Move160Draw();
 
 void BtlMod107Move160Proc(s32 a0) {
     s32 v4;
@@ -183,7 +183,7 @@ void BtlMod107Move160Proc(s32 a0) {
                 M(s32, a0, 0x34) = 0;
                 M(s32, a0, 0x54)++;
             case 1:
-                if (KeyListFind(a0, 1, 0)) {
+                if (BtlMotionEventFind(a0, 1, 0)) {
                 v10 = M(s32, a0, 0x120);
                 v18 = M(s32, v10, 0x28);
                 M(Block52, v4, 8) = *((Block52 *) ModelNodeGet(M(s32, a0, 0x20), (u8 *) (&v18)));
@@ -197,15 +197,15 @@ void BtlMod107Move160Proc(s32 a0) {
                 M(s32, v4, 0x4c) = M(s32, a0, 0xa8) + 0x4000;
                 M(s32, v4, 0x50) = 0x900;
                 M(s32, v4, 0x48) = 0x7a00;
-                M(s32, a0, 0x104) = func_01071960;
+                M(s32, a0, 0x104) = BtlMod107Move160Draw;
             }
-                if (KeyListFind(a0, 3, 0)) {
+                if (BtlMotionEventFind(a0, 3, 0)) {
                 EffectAdvanceStep();
                 M(s32, a0, 0x54)++;
             }
                 break;
             case 2:
-                if (KeyListFind(a0, 1, 0)) {
+                if (BtlMotionEventFind(a0, 1, 0)) {
                 M(s32, a0, 0x104) = 0;
             }
                 break;
@@ -217,7 +217,7 @@ void BtlMod107Move160Proc(s32 a0) {
                 UnitEffectSetState(*((s32 *) a0), 4);
                 M(s32, a0, 0x54)++;
             case 1:
-                if (KeyListFind(a0, 1, 0)) {
+                if (BtlMotionEventFind(a0, 1, 0)) {
                 M(s32, a0, 0x104) = 0;
             }
                 break;

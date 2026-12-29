@@ -9,7 +9,7 @@ extern u8 D_014D1508[];
 extern s32 func_014D00D0(s32, s32);
 extern s32 func_014D0370(s32);
 extern s32 func_014D0EE0(s32);
-extern s32 func_014D10D0();
+extern s32 FxMod14DMovieFrame();
 extern s32 func_014D1258(s32, s32, s32, s32);
 
 void FxMod14DUpdate(s32 a0) {
@@ -70,7 +70,7 @@ void FxMod14DUpdate(s32 a0) {
         } else if (M(s32, a0, 0xc) == 56) {
             BtlMoviePlay(D_014D1508, 2);
             ((s32 (*)(s32, s32))(M(s32, *(s32 *)(*(s32 *)(*(s32 *)btlMoviePlayerPtr)), 0x28)))(*(s32 *)(*(s32 *)btlMoviePlayerPtr), 1);
-            movSetSizeCallback(*(s32 *)(*(s32 *)btlMoviePlayerPtr), func_014D10D0, a0);
+            movSetSizeCallback(*(s32 *)(*(s32 *)btlMoviePlayerPtr), FxMod14DMovieFrame, a0);
             M(s32, a0, 0x8)++;
         }
         break;

@@ -7,7 +7,7 @@ extern u8 btlUnitsPtr[];
 extern u8 gSpecialBattlePtr[];
 extern s32 func_0100B1A8(s32);
 extern s32 func_0100B788(s32);
-extern s32 func_0100C7E0();
+extern s32 BtlMod100Move64Draw();
 extern s32 func_0100D000(s32);
 extern s32 func_0100D1C0(s32);
 extern s32 func_0100D778(s32);
@@ -95,10 +95,10 @@ void BtlMod100Move64Proc(s32 a0) {
             }
             break;
         case 1:
-            if (KeyListFind(a0, 3, 0)) {
+            if (BtlMotionEventFind(a0, 3, 0)) {
                 SePlayHeld(0x1fb, 0);
                 func_0100D778(a0);
-                M(s32, a0, 0x104) = func_0100C7E0;
+                M(s32, a0, 0x104) = BtlMod100Move64Draw;
                 BtlUnitPartDispSet(a0, M(s32, v8, 0x28), 0);
                 CameraStart(0, 48, a0, BtlMod100CameraShot22);
                 M(s32, a0, 0x54)++;
@@ -106,7 +106,7 @@ void BtlMod100Move64Proc(s32 a0) {
             }
             break;
         case 2:
-            if (KeyListFind(a0, 3, 0)) {
+            if (BtlMotionEventFind(a0, 3, 0)) {
                 M(s32, a0, 0x3c) = 0;
             }
             if (M(s32, a0, 0x4c) >= 121) {
@@ -128,13 +128,13 @@ void BtlMod100Move64Proc(s32 a0) {
             M(s32, v4, 0x78)++;
             M(s32, a0, 0x54)++;
         case 1:
-            if (KeyListFind(a0, 3, 0)) {
+            if (BtlMotionEventFind(a0, 3, 0)) {
                 CameraStart(0, 6, a0, BtlMod100CameraShot25);
                 M(s32, a0, 0x54)++;
             }
             break;
         case 2:
-            if (KeyListFind(a0, 3, 0)) {
+            if (BtlMotionEventFind(a0, 3, 0)) {
                 M(s32, v4, 0x78)++;
                 M(s32, a0, 0x54)++;
                 M(s32, a0, 0x4c) = 0;
@@ -144,7 +144,7 @@ void BtlMod100Move64Proc(s32 a0) {
             if (M(s32, a0, 0x4c) == 16) {
                 CameraStart(0, 20, a0, BtlMod100CameraShot26);
             }
-            if (KeyListFind(a0, 3, 0)) {
+            if (BtlMotionEventFind(a0, 3, 0)) {
                 M(s32, v4, 0x78)++;
                 func_0100D000(a0);
                 BtlCamShakeStart(20, 4e+01f, 0.0f, 3e+01f, 0.0f, 0);
@@ -187,7 +187,7 @@ void BtlMod100Move64Proc(s32 a0) {
             }
             break;
         case 6:
-            if (KeyListFind(a0, 3, 0)) {
+            if (BtlMotionEventFind(a0, 3, 0)) {
                 BtlUnitPartDispSet(a0, M(s32, v8, 0x28), 1);
                 M(s32, v4, 0x78) = 0;
             }

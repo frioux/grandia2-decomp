@@ -16,7 +16,7 @@ extern s32 btlLoadUnit;
 extern s32 btlPictureStage;
 extern void *btlWorkBuffer;
 extern Party btlParty[];
-extern Enemy D_00163268[];
+extern Enemy btlEnemiesByUnit[];
 extern s32 BtlChrMotionsLoadAsync(Party *member);
 extern s32 BtlEnemyMotionsLoadAsync(Enemy *enemy);
 extern void BtlLoadCommonPictures(void);
@@ -32,8 +32,8 @@ s32 BtlLoadAsyncStep(void) {
             btlLoadUnit++;
         }
     } else if (btlLoadUnit < 12) {
-        if (D_00163268[btlLoadUnit].kind != 0) {
-            if (BtlEnemyMotionsLoadAsync(&D_00163268[btlLoadUnit]) != 0) {
+        if (btlEnemiesByUnit[btlLoadUnit].kind != 0) {
+            if (BtlEnemyMotionsLoadAsync(&btlEnemiesByUnit[btlLoadUnit]) != 0) {
                 btlLoadUnit++;
             }
         } else {

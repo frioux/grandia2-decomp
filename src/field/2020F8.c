@@ -63,10 +63,10 @@ typedef struct AreaSrc {
     f32 h;
 } AreaSrc;
 
-extern s32 D_002394B8[];
-extern s32 D_002394C8[];
-extern s32 D_002394D8[];
-extern s32 D_002394E8[];
+extern s32 gEvtAreaShapeCodes[];
+extern s32 gEvtAreaChkCodes[];
+extern s32 gEvtAreaAttrCodes[];
+extern s32 gEvtAreaModeCodes[];
 
 AreaChr *ChrTenantGet(s32);
 Area *EvtAreaGet(s32);
@@ -105,13 +105,13 @@ void EvtAreaLoad(AreaSrc *src, s32 n) {
                 break;
             }
         }
-        o->shape = D_002394B8[s->type];
+        o->shape = gEvtAreaShapeCodes[s->type];
         if (o->shape != 0) {
             o->flags &= ~4;
         }
-        o->chk = D_002394C8[s->chk];
-        o->attr = D_002394D8[s->attr];
-        o->mode = D_002394E8[s->mode];
+        o->chk = gEvtAreaChkCodes[s->chk];
+        o->attr = gEvtAreaAttrCodes[s->attr];
+        o->mode = gEvtAreaModeCodes[s->mode];
         o->scale[0] = 1.0f;
         o->scale[1] = 1.0f;
         o->scale[2] = 1.0f;

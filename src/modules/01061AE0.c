@@ -34,7 +34,7 @@ void func_01061AE0(s32 a0) {
             M(f32, v4, 0x24) = (M(f32, v4, 0x24) + 1.5625f);
             M(f32, v4, 0x2c) = (M(f32, v4, 0x2c) + 4.0625f);
         }
-        if (KeyListFind(a0, 3, 0)) {
+        if (BtlMotionEventFind(a0, 3, 0)) {
             CameraStart(0, 64, a0, BtlMod106CameraShot2);
             M(f32, v4, 0x18) = -2.5f;
             (*(s32 *)v4)++;

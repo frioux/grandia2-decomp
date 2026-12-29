@@ -7,7 +7,7 @@ extern s32 func_011C3E20(s32, s32);
 extern s32 func_011C4488(s32, s32);
 extern s32 func_011C4910(s32, s32);
 
-void func_011C3D08(s32 a0) {
+void BtlMod11CDraw2(s32 a0) {
     s32 v4;
     s32 pad8;
     s32 padC;

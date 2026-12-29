@@ -2,12 +2,12 @@
 #include "field_camera.h"
 #include "slots.h"
 
-extern u8 D_00239DBC[];
+extern u8 gCamFieldEye[];
 extern u8 D_00239DC8[];
-extern f32 D_00239E30;
+extern f32 gCamScreenWidth;
 
 u8 *CamGetEye(void) {
-    return D_00239DBC;
+    return gCamFieldEye;
 }
 
 u8 *func_00212E88(void) {
@@ -35,6 +35,6 @@ void CamPadZoom(CamPad *pad, FieldCamera *camera) {
 f32 CamFovDistance(s32 arg0) {
     f32 temp_f20;
 
-    temp_f20 = D_00239E30 * 0.5f;
+    temp_f20 = gCamScreenWidth * 0.5f;
     return temp_f20 * njTan(0x4000 - (arg0 >> 1));
 }

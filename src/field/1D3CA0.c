@@ -21,9 +21,9 @@ typedef struct {
     s32 count;
 } ListHeader;
 
-extern struct { u8 *base; u8 *next; } vuMtxPool;
+extern struct { u8 *base; u8 *next; } gChrTrailPool;
 extern u8 gFieldMapModelPool[];
-extern ListHeader *D_00246D90;
+extern ListHeader *gChrTenantModelSets;
 extern ListHeader *fldModelTable;
 extern s32 MdlPoolSelect(void *p);
 extern s32 MdlPoolReset(void);
@@ -33,8 +33,8 @@ extern void MdlPoolClear(void);
 void ChrTenantPoolReset(void) {
     MdlPoolSelect(gFieldMapModelPool);
     MdlPoolReset();
-    vuMtxPool.next = vuMtxPool.base;
-    D_00246D90->count = 0;
+    gChrTrailPool.next = gChrTrailPool.base;
+    gChrTenantModelSets->count = 0;
 }
 
 void FrameListsReset(void) {
@@ -42,6 +42,6 @@ void FrameListsReset(void) {
     MapModelFreeTextures();
     MdlPoolClear();
     fldModelTable->count = 0;
-    vuMtxPool.next = vuMtxPool.base;
-    D_00246D90->count = 0;
+    gChrTrailPool.next = gChrTrailPool.base;
+    gChrTenantModelSets->count = 0;
 }

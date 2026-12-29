@@ -8,7 +8,7 @@ extern u8 gSpecialBattlePtr[];
 extern s32 func_01252BB8(s32);
 extern s32 func_01252D70(s32);
 
-void func_01252450(s32 a0) {
+void BtlMod125Move2Proc(s32 a0) {
     s32 v4;
     s32 v8;
     s32 vC;
@@ -72,7 +72,7 @@ void func_01252450(s32 a0) {
         case 1:
         case 2:
         case 3:
-            if (KeyListFind(a0, 1, 0)) {
+            if (BtlMotionEventFind(a0, 1, 0)) {
                 vC = (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)btlUnitsPtr))[M(s32, a0, 0x58)]);
                 v10 = (s32)((u8 *)&((struct { u8 pad[220]; struct { u8 b[60]; } e[1]; } *)(M(s32, a0, 0x120)))->e[M(s32, a0, 0x74)]);
                 v14 = (M(s8, v10, 0x33) > 0 ? ((((M(s8, v10, 0x32)) + 1) << 8) + 3) : 3);
@@ -81,7 +81,7 @@ void func_01252450(s32 a0) {
             }
             break;
         case 4:
-            if (KeyListFind(a0, 1, 0)) {
+            if (BtlMotionEventFind(a0, 1, 0)) {
                 BtlUnitHitAreaTargets(a0, 0);
             }
             if (2.4e+02f < ((f32)(M(s32, a0, 0x4c)))) {

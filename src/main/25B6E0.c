@@ -4,7 +4,7 @@ extern s32 thTexRelease(s32, s32);
 extern s32 thTexListGetNum();
 extern s32 thTexMemListGet();
 
-s32 func_0025B6E0(void) {
+s32 njReleaseTextureListNum(void) {
     return (thTexRelease(thTexListGetNum(), 0) != 0) ? (1) : (-1);
 }
 

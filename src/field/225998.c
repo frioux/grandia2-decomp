@@ -47,12 +47,12 @@ void MsgClose(void);
 void MsgFrameUpdate(void);
 void MsgFrameDraw(void);
 
-extern s32 D_0023B290;
-extern s32 D_00249788;
+extern s32 gFldSkyOn;
+extern s32 gFldSkyTexId;
 
-void func_00225AC0(void) {
-    if (D_0023B290 != 0) {
-        (*(s32 (**)(s32))njReleaseTextureNumGSlot)(D_00249788);
-        D_0023B290 = 0;
+void FldSkyFree(void) {
+    if (gFldSkyOn != 0) {
+        (*(s32 (**)(s32))njReleaseTextureNumGSlot)(gFldSkyTexId);
+        gFldSkyOn = 0;
     }
 }

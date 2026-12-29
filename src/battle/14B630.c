@@ -114,7 +114,7 @@ typedef struct {
 } Skill;
 
 extern Kind *btlChrParams;
-extern Skill *D_00161B0C;
+extern Skill *btlSkillLevels;
 extern s32 btlStartMode;
 extern s32 gSpecialBattle;
 extern void ActorCalcPartySheet(Unit *, Stats *, Data *);
@@ -144,7 +144,7 @@ void ActorLoadStats(Unit *unit, Source *source, s32 unused) {
         for (i = 0; i < 6; i++) {
             if (data->skills[i] != 0) {
                 s32 skill = data->skills[i];
-                Step *step = &D_00161B0C[skill - 50].steps[data->levels[i]];
+                Step *step = &btlSkillLevels[skill - 50].steps[data->levels[i]];
 
                 stats->first[i] = step->first;
                 stats->second[i] = step->second;

@@ -7,7 +7,7 @@ typedef struct { s32 w[3]; } Block12;
 
 extern u8 btlUnitsPtr[];
 extern s32 func_01140BC0(s32);
-extern s32 func_01140E28();
+extern s32 BtlMod114Move1Draw();
 
 void BtlMod114Move1Proc(s32 a0) {
     s32 v4;
@@ -74,7 +74,7 @@ void BtlMod114Move1Proc(s32 a0) {
             M(f32, vC, 0x14) = ((v10[0] - M(f32, *(s32 *)vC, 0x8)) / M(f32, vC, 0x20));
             M(f32, vC, 0x18) = (((v10[1] - M(f32, *(s32 *)vC, 0xc)) / M(f32, vC, 0x20)) - ((M(f32, vC, 0x20) / 2.0f) * -2.0f));
             M(f32, vC, 0x1c) = ((v10[2] - M(f32, *(s32 *)vC, 0x10)) / M(f32, vC, 0x20));
-            M(s32, a0, 0x104) = func_01140E28;
+            M(s32, a0, 0x104) = BtlMod114Move1Draw;
             M(f32, vC, 0x20) = (M(f32, vC, 0x20) - 2.0f);
             M(s32, vC, 0x24) = FxTrailCreate(((*(s32 *)vC) + 8), 0, 16, 8, (M(f32, M(s32, *(s32 *)vC, 0x4), 0x14) * 0.5f), 0.0f);
             PointTrailSetColors(M(s32, vC, 0x24), 0xff606080, 0x606080);

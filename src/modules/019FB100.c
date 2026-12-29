@@ -5,7 +5,7 @@
 
 extern s32 __fixunssfsi_m19F(f32);
 
-void func_019FB100(s32 a0) {
+void BtlMod19FUnit4Attack2Draw(s32 a0) {
     s32 v4;
     s32 v8;
     s32 vC;

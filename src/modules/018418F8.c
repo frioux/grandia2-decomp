@@ -4,9 +4,9 @@
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
 extern u8 btlFrameCountPtr[];
-extern u8 D_01846530[];
+extern u8 gFxMod184Sprite[];
 
-void func_018418F8(s32 a0) {
+void BtlMod184Attack1Draw(s32 a0) {
     s32 v4;
     s32 v8;
     s32 vC;
@@ -155,7 +155,7 @@ void func_018418F8(s32 a0) {
         if (*(s32 *)v8 <= 0) continue;
         vB0[0] = vB0[1] = M(f32, v8, 0x8);
         njSetQuadTexture(M(s32, v8, 0xc), ((((u32)(M(f32, v8, 0x4) * 4.27819e+09f)) & (-0x1000000)) + 0xffffff));
-        BtlSpriteDraw3d(((u8 *)vB0), D_01846530, M(f32, v8, 0x14), M(f32, v8, 0x18), M(f32, v8, 0x1c), 0.0f);
+        BtlSpriteDraw3d(((u8 *)vB0), gFxMod184Sprite, M(f32, v8, 0x14), M(f32, v8, 0x18), M(f32, v8, 0x1c), 0.0f);
     }
     njQuadTextureEnd();
     njColorBlendingMode(0, 8);

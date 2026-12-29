@@ -1,6 +1,6 @@
 #include "common.h"
 
-extern s32 D_00165DDC;
+extern s32 btlIpGaugeShown;
 
 typedef struct {
     u8 unk0[0x58];
@@ -20,10 +20,10 @@ extern s32 BtlAreaTargetMask();
 
 void IpGaugeSetShown(s32 arg0) {
     if (arg0 == 0) {
-        D_00165DDC = 0;
+        btlIpGaugeShown = 0;
         return;
     }
-    D_00165DDC = 1;
+    btlIpGaugeShown = 1;
 }
 
 void IpGaugeSetActor(s32 arg0) {

@@ -1,4 +1,4 @@
-/* score 2135: the order of the stores, and 12 bytes of addresses. */
+/* score 1105: the order of the first 26 stores, and where njCnkDiffuseColor is stored. */
 #include "common.h"
 
 extern s32 njControl3DFlags[];
@@ -6,16 +6,16 @@ extern s32 njControl3DToggleBits[];
 extern s32 njVertexBuffer[];
 extern f32 njConstantMaterial[];
 extern f32 njScreen[];
-extern s32 thTexAutoGbix[];
+extern u32 thTexAutoGbix[];
 extern f32 njCameraScreenY[];
-extern s32 njCurrentTextureNum[];
-extern s32 D_002E6E40[];
-extern s16 njMatrixStackSize[];
-extern s16 njMatrixStackDepth[];
+extern u32 njCurrentTextureNum[];
+extern u32 njTextureLoadStatus[];
+extern s32 njMatrixStackSize[];
+extern s32 njMatrixStackDepth[];
 extern f32 njAspectX[];
 extern f32 njAspectY[];
 extern f32 njCameraScreenX[];
-extern s16 njTexMemList[];
+extern s32 njTexMemList[];
 extern s32 njCurrentTexList[];
 extern s32 njMatrixStack[];
 extern s32 njCurrentMatrix[];
@@ -79,32 +79,32 @@ void thDrawInit(void) {
     thModelCacheInit();
     thDrawEntryInit();
     thStripNodeInit();
+    njMatrixStackSize[0] = 0;
+    njConstantMaterial[0] = 0.5f;
+    njTextureLoadStatus[2] = 0;
+    njScreen[1] = 640.0f;
+    njCurrentTextureNum[0] = 0xFFFFFFFF;
+    thTexAutoGbix[0] = 0xFFFFFFEF;
+    njScreen[2] = 480.0f;
+    njTextureLoadStatus[3] = 0;
+    njConstantMaterial[1] = 0.5f;
+    njConstantMaterial[2] = 0.5f;
     njConstantMaterial[3] = 0.5f;
     njScreen[0] = 500.0f;
-    thTexAutoGbix[0] = -17;
-    njCameraScreenY[0] = 60000.0f;
-    njConstantMaterial[0] = 0.5f;
-    njCurrentTextureNum[0] = -1;
-    njScreen[1] = 640.0f;
-    njScreen[2] = 480.0f;
+    njTextureLoadStatus[0] = 0xFFFFFFFF;
     njScreen[3] = 320.0f;
-    D_002E6E40[0] = -1;
-    D_002E6E40[1] = -1;
+    njTextureLoadStatus[1] = 0xFFFFFFFF;
+    njTextureLoadStatus[4] = 0;
+    njMatrixStackDepth[0] = 0;
     njScreen[4] = 240.0f;
-    D_002E6E40[4] = 0;
-    njMatrixStackSize[0] = 0;
+    njAspectX[0] = 1.0f;
     njAspectY[0] = 1.0f;
     njCameraScreenX[0] = 1.0f;
     njTexMemList[0] = 0;
-    njMatrixStackDepth[0] = 0;
-    njAspectX[0] = 1.0f;
     njCurrentTexList[0] = 0;
     njMatrixStack[0] = 0;
+    njCameraScreenY[0] = 60000.0f;
     njCurrentMatrix[0] = 0;
-    D_002E6E40[2] = 0;
-    D_002E6E40[3] = 0;
-    njConstantMaterial[1] = 0.5f;
-    njConstantMaterial[2] = 0.5f;
     for (i = 0; i < 16; i++) {
         if ((((i == 0) || (i == 5)) || (i == 10)) || (i == 15)) {
             njIdentityMatrix[i] = 1.0f;
@@ -121,9 +121,10 @@ void thDrawInit(void) {
     D_00845990 = 640;
     D_00845992 = 480;
     thPolygonSortEnabled[0] = 1;
-    njCnkAmbientColor = -1;
+    njCnkAmbientColor = 0xFFFFFFFF;
     njCnkSpecularColor = 0xFFFFFF;
     thOpaquePolygonCount = 0;
+    thTransPolygonCount = 0;
     thFrontPolygonCount = 0;
     njCnkEasyMultiLightNum[0] = 0;
     njCnkSimpleMultiLightNum[0] = 0;
@@ -132,7 +133,7 @@ void thDrawInit(void) {
     njCnkMotionFrame[0] = 0;
     njCnkMotionNode[0] = 0;
     njCnkShapeMotion[0] = 0;
-    thTransPolygonCount = 0;
+    njCnkShapeFrame[0] = 0;
     njCnkShapeMotionArg[0] = 0;
     D_002E71B4[0] = 0;
     D_002E71B8[0] = 1.0f;
@@ -142,8 +143,7 @@ void thDrawInit(void) {
     D_0084598C = 0;
     D_0084598E = 0;
     thPolygonEntrySeq[0] = 0;
-    njCnkDiffuseColor = -1;
-    njCnkShapeFrame[0] = 0;
+    njCnkDiffuseColor = 0xFFFFFFFF;
     njCnkDiffuseAlpha = 1.0f;
     njCnkDiffuseR = 1.0f;
     njCnkDiffuseG = 1.0f;
@@ -153,8 +153,8 @@ void thDrawInit(void) {
     njCnkAmbientB = 1.0f;
     njCnkSpecularR = 1.0f;
     njCnkSpecularG = 1.0f;
+    njCnkSpecularB = 1.0f;
     D_002E7510[0] = 0;
     thDrawFrameCallback[0] = 0;
-    njCnkSpecularB = 1.0f;
     thDrawListsReset();
 }

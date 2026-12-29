@@ -15,7 +15,7 @@ extern s32 BtlEnemyMoveBegin(Actor *);
 extern s32 BtlUnitApproachTarget(Actor *);
 extern void FxFailLabelShow(Actor *, f32);
 extern void BtlUnitTurnToTarget(Actor *);
-extern s32 KeyListFind(Actor *, s32, s32);
+extern s32 BtlMotionEventFind(Actor *, s32, s32);
 extern s32 BtlUnitAttackReaches(Actor *);
 extern void UnitHitReaction(Actor *, s32, s32, f32);
 extern void BtlHitResolve(Actor *, Actor *, s32);
@@ -53,7 +53,7 @@ void ActionEnemyMeleeMove(Actor *actor) {
             actor->step++;
         case 3:
             BtlUnitTurnToTarget(actor);
-            if (KeyListFind(actor, 3, 0) && BtlUnitAttackReaches(actor)) {
+            if (BtlMotionEventFind(actor, 3, 0) && BtlUnitAttackReaches(actor)) {
                 Skill *skill = &data->skills[actor->skill];
                 s32 angle = ANGLE(actor->position.x - target->position.x, actor->position.z - target->position.z);
 
@@ -63,7 +63,7 @@ void ActionEnemyMeleeMove(Actor *actor) {
                     UnitHitReaction(target, angle, 3, 0.0f);
                 }
             }
-            if (KeyListFind(actor, 1, 0)) {
+            if (BtlMotionEventFind(actor, 1, 0)) {
                 if (BtlUnitAttackReaches(actor)) {
                     BtlHitResolve(actor, target,
                         ANGLE(actor->position.x - target->position.x, actor->position.z - target->position.z));

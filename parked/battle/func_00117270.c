@@ -16,7 +16,7 @@ extern void UtilFillWords(void *, s32, s32);
 extern s32 TextGlyphDecode(s32, void *);
 extern void TextGlyphBlitShadowed(void *, void *, s32, s32, f32);
 
-s32 func_00117270(u16 text, void *tex, s32 width) {
+s32 TextGlyphTextureLoad(u16 text, void *tex, s32 width) {
     void *image;
     void *buffer;
     s32 len;

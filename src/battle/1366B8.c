@@ -23,12 +23,12 @@ typedef struct {
 
 extern u8 btlFxTexList[];
 extern u8 *btlMenuTextures;
-extern u8 D_00168380[][0x20];
-extern u8 D_001684C0[];
-extern u8 D_001684E0[][0x20];
-extern u8 D_00168660[];
+extern u8 btlHudHitDigitSprites[][0x20];
+extern u8 btlHudHitsSprite[];
+extern u8 btlHudDamageDigitSprites[][0x20];
+extern u8 btlHudDamageLabelSprite[];
 extern u8 D_001695D8[][0x20];
-extern u8 D_001696B8[][0x20];
+extern u8 btlEnemyNameSprites[][0x20];
 extern s32 UtilSplitDigits(s32, s32 *);
 extern void BtlSpriteDraw(Sprite *, u8 *, f32, f32, f32);
 
@@ -54,7 +54,7 @@ void BtlHudComboPopupsDraw(Popup *popups) {
             if (popups->timer < 0x10) {
                 x = (1.0f - SLOT(f32 (*)(s32), 0x100A44)(popups->timer << 10)) * popups->slide + 20.0f;
             }
-            BtlSpriteDraw(&sprite, D_001696B8[popups->name], x, popups->y - 12.0f, 0.41666666f);
+            BtlSpriteDraw(&sprite, btlEnemyNameSprites[popups->name], x, popups->y - 12.0f, 0.41666666f);
         } else {
             x = 620.0f;
             SLOT(void (*)(u8 *), 0x100A14)(btlMenuTextures);
@@ -69,17 +69,17 @@ void BtlHudComboPopupsDraw(Popup *popups) {
         x += popups->width;
         if (popups->count >= 2) {
             for (k = UtilSplitDigits(popups->count, digits); k < 8; k++) {
-                BtlSpriteDraw(&sprite, D_00168380[digits[k]], x, popups->y, 0.42016804f);
+                BtlSpriteDraw(&sprite, btlHudHitDigitSprites[digits[k]], x, popups->y, 0.42016804f);
                 x += 16.0f;
             }
             x += 8.0f;
-            BtlSpriteDraw(&sprite, D_001684C0, x, popups->y, 0.42016804f);
+            BtlSpriteDraw(&sprite, btlHudHitsSprite, x, popups->y, 0.42016804f);
             x += 32.0f;
         }
         for (j = UtilSplitDigits(popups->bonus, others); j < 8; j++) {
-            BtlSpriteDraw(&sprite, D_001684E0[others[j]], x, popups->y, 0.42016804f);
+            BtlSpriteDraw(&sprite, btlHudDamageDigitSprites[others[j]], x, popups->y, 0.42016804f);
             x += 15.0f;
         }
-        BtlSpriteDraw(&sprite, D_00168660, x + 4.0f, popups->y, 0.42016804f);
+        BtlSpriteDraw(&sprite, btlHudDamageLabelSprite, x + 4.0f, popups->y, 0.42016804f);
     }
 }

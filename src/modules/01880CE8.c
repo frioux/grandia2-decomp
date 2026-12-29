@@ -3,10 +3,10 @@
 
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
-extern u8 D_01882F90[];
-extern s32 func_01882AD8(f32);
+extern u8 gFxMod187Sprite2[];
+extern s32 __fixunssfsi_m187(f32);
 
-void func_01880CE8(s32 a0) {
+void BtlMod187Unit5Attack1Draw(s32 a0) {
     s32 v4;
     s32 v8;
     s32 vC;
@@ -34,8 +34,8 @@ void func_01880CE8(s32 a0) {
     for (; v8 < 32; v8 = (v8 + 1), vC = (vC + 36)) {
         if (*(s32 *)vC < 0) continue;
         v10 = v14 = M(f32, vC, 0x14);
-        njSetQuadTexture(*(s32 *)vC, (((func_01882AD8((M(f32, vC, 0x20) * 4.27819e+09f))) & (-0x1000000)) + 0xffffff));
-        BtlSpriteDraw3d(((u8 *)&v10), D_01882F90, M(f32, vC, 0x8), M(f32, vC, 0xc), M(f32, vC, 0x10), 0.0f);
+        njSetQuadTexture(*(s32 *)vC, (((__fixunssfsi_m187((M(f32, vC, 0x20) * 4.27819e+09f))) & (-0x1000000)) + 0xffffff));
+        BtlSpriteDraw3d(((u8 *)&v10), gFxMod187Sprite2, M(f32, vC, 0x8), M(f32, vC, 0xc), M(f32, vC, 0x10), 0.0f);
     }
     njQuadTextureEnd();
     if (*(s32 *)(M(s32, a0, 0x11c)) == 5) {

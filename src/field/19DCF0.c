@@ -4,7 +4,7 @@
 
 extern SndManager gSndManager;
 extern char gSndPlayErrorText[];
-extern f32 D_00239E08;
+extern f32 gCamDistance;
 extern f32 gSndDepthScale;
 
 s32 SndLimitGet(s32 type);
@@ -44,7 +44,7 @@ s32 SndPlayAt(s32 handle, s32 sound, f32 *position) {
         f32 y = position[1];
         f32 x = position[0];
         v.w = 1.0f;
-        base = D_00239E08;
+        base = gCamDistance;
         v.x = x;
         v.y = y;
         v.z = z;

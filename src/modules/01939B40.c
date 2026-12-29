@@ -3,10 +3,10 @@
 
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
-extern u8 D_019423F0[];
+extern u8 gFxMod193Sprite2[];
 extern s32 __fixunssfsi_m193(f32);
 
-void func_01939B40(s32 a0) {
+void BtlMod193Unit4Attack1Draw(s32 a0) {
     s32 v4;
     s32 v8;
     s32 vC;
@@ -40,7 +40,7 @@ void func_01939B40(s32 a0) {
     for (; vC < 64; vC = (vC + 1), v8 = (v8 + 24)) {
         if (*(s32 *)v8 <= 0) continue;
         njSetQuadTexture(M(s32, v8, 0x8), (((__fixunssfsi_m193(((M(f32, v8, 0x4) * 4.27819e+09f) * M(f32, v4, 0xec)))) & (-0x1000000)) + 0xffffff));
-        BtlSpriteDraw3d(((u8 *)&v10), D_019423F0, M(f32, v8, 0xc), M(f32, v8, 0x10), M(f32, v8, 0x14), 0.0f);
+        BtlSpriteDraw3d(((u8 *)&v10), gFxMod193Sprite2, M(f32, v8, 0xc), M(f32, v8, 0x10), M(f32, v8, 0x14), 0.0f);
     }
     njQuadTextureEnd();
 }

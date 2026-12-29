@@ -7,7 +7,6 @@ typedef struct { s32 w[3]; } Block12;
 
 typedef struct { s32 w[4]; } Block16;
 
-extern u8 D_00100A88[];
 
 void func_01412D30(s32 a0, s32 a1) {
     s32 pad8;
@@ -73,7 +72,7 @@ void func_01412D30(s32 a0, s32 a1) {
         v180[2] = ((M(f32, v1A0, 0x1c) + (M(f32, v1A0, 0x28) * M(f32, v1A0, 0x34))) - M(f32, v1A0, 0x10));
         v1B8 = (*(f32 (**)(s32))njUnitVectorSlot)(((u8 *)v180));
         njUnitMatrix(((u8 *)v130));
-        (*(s32 (**)(s32, s32))D_00100A88)(((u8 *)v130), (v1A0 + 8));
+        njTranslateEx(((u8 *)v130), (v1A0 + 8));
         njRotateXYZ(((u8 *)v130), ((s32)((((double)acosf(v180[1])) * 65536.0) / 6.283184)), ((s32)((((double)atan2f(v180[0], v180[2])) * 65536.0) / 6.283184)), 0);
         v1A8 = 0;
         while (v1A8 < 14) {

@@ -9,7 +9,7 @@ extern u8 btlUnitsPtr[];
 extern s32 func_013D3798(s32);
 extern s32 func_013D3D68(s32);
 extern s32 func_013D4B50(s32, s32);
-extern s32 func_013D50B8();
+extern s32 BtlMod13DDraw();
 extern s32 BtlMod13DCameraShot();
 
 void func_013D43E8(s32 a0) {
@@ -58,9 +58,9 @@ void func_013D43E8(s32 a0) {
             M(s32, a0, 0x34) = 0;
             M(s32, a0, 0x54)++;
         case 1:
-            if (KeyListFind(a0, 3, 0)) {
+            if (BtlMotionEventFind(a0, 3, 0)) {
                 func_013D3798(a0);
-                M(s32, a0, 0x104) = func_013D50B8;
+                M(s32, a0, 0x104) = BtlMod13DDraw;
                 M(s32, a0, 0x50)++;
                 M(s32, a0, 0x54) = 0;
             }

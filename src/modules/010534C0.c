@@ -6,7 +6,7 @@
 extern u8 btlLightPtr[];
 extern u8 D_010599F0[];
 
-void func_010534C0(s32 a0) {
+void BtlMod105Move80Draw(s32 a0) {
     s32 v4;
     s32 v8;
     s32 padC;

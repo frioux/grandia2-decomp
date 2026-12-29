@@ -2,7 +2,7 @@
 #include "slots.h"
 
 extern s32 gTexMapIdCount;
-extern void func_00233A28(volatile unsigned long long);
+extern void FieldTexListInit(volatile unsigned long long);
 extern void TexEntryClear(void *);
 extern s32 gTexMapIds;
 
@@ -59,7 +59,7 @@ void TexMapIdsRelease(void) {
         while (var_a0 < temp_s5);
     }
     gTexMapIdCount = 0;
-    func_00233A28(var_a0);
+    FieldTexListInit(var_a0);
 }
 
 typedef struct  {

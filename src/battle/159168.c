@@ -13,10 +13,10 @@ extern Actor btlUnits[];
 extern s32 BtlEnemyMoveBegin(Actor *);
 extern void *BattleAlloc(s32);
 extern void BtlUnitTurnToTarget(Actor *);
-extern void func_00159540(Actor *);
+extern void EnemyCastMotionLoad(Actor *);
 extern f32 BtlMotionKeyTime(Actor *, s32, s32);
 extern void EffectLoad(s32, Actor *, f32);
-extern s32 KeyListFind(Actor *, s32, s32 *);
+extern s32 BtlMotionEventFind(Actor *, s32, s32 *);
 extern void EffectAdvanceStep(void);
 extern void BattleFree(void *);
 extern void BtlUnitSetState(Actor *, s32);
@@ -42,7 +42,7 @@ void ActionEnemyCastMove(Actor *actor) {
             actor->step++;
         case 1:
             BtlUnitTurnToTarget(actor);
-            func_00159540(actor);
+            EnemyCastMotionLoad(actor);
             if (work->pending == 0) {
                 actor->state++;
                 actor->step = 0;
@@ -78,7 +78,7 @@ void ActionEnemyCastMove(Actor *actor) {
             }
             actor->step++;
         case 1:
-            if (KeyListFind(actor, 3, 0)) {
+            if (BtlMotionEventFind(actor, 3, 0)) {
                 EffectAdvanceStep();
                 actor->step++;
             }

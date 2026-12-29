@@ -46,8 +46,8 @@ typedef struct  {
 } Sprite;
 extern Gauge btlHudUnitGauges[];
 extern Actor btlUnits[];
-extern Sprite D_00168380[];
-extern Sprite D_001684C0;
+extern Sprite btlHudHitDigitSprites[];
+extern Sprite btlHudHitsSprite;
 extern s32 *UnitPartPosition(s32, s32);
 extern s32 UtilSplitDigits(s32, s32 *);
 extern void UtilWorldToScreen(s32, s32 *, Point *);
@@ -110,11 +110,11 @@ void DamageGaugesDraw(void) {
                 n = UtilSplitDigits(gauge->amount, digits);
                 x = screen.x - ((((8 - n) * 16.0f) * glyph.width) * 0.5f);
                 for (; n < 8; n++) {
-                    BtlSpriteDraw(&glyph, &D_00168380[digits[n]], x, screen.y - 12.0f, 0.41666666f);
+                    BtlSpriteDraw(&glyph, &btlHudHitDigitSprites[digits[n]], x, screen.y - 12.0f, 0.41666666f);
                     x += glyph.width * 16.0f;
                 }
                 glyph.height = gauge->pop;
-                BtlSpriteDraw(&glyph, &D_001684C0, x + 8.0f, screen.y - 12.0f, 0.41666666f);
+                BtlSpriteDraw(&glyph, &btlHudHitsSprite, x + 8.0f, screen.y - 12.0f, 0.41666666f);
             }
         }
     }

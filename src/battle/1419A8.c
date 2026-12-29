@@ -141,29 +141,29 @@ extern Unit btlUnits[];
 extern u8 btlFxTexList[];
 extern void *btlMenuTexList;
 extern void *btlMenuTextures;
-extern Glyph D_00168090[];
-extern Glyph D_00168110[];
-extern Glyph D_00168130[];
-extern Glyph D_00168150[];
-extern Glyph D_00168170[];
-extern Glyph D_00168190[];
-extern Glyph D_001681B0[];
-extern Glyph D_001681D0[];
-extern Glyph D_001681F0[];
-extern Glyph D_001694F8[];
-extern Glyph D_00169518[];
-extern Glyph D_00169538[];
-extern Glyph D_00169558[];
-extern Glyph D_00169578[];
-extern Glyph D_00169598[];
-extern Glyph D_001695B8[];
-extern Glyph D_001696B8[];
-extern Glyph D_0016A298[];
-extern Glyph D_0016A2B8[];
-extern Uv D_0016A448[];
-extern Glyph D_0016AF98[];
+extern Glyph btlCaptionGaugeLabels[];
+extern Glyph btlStatusIconSprites[];
+extern Glyph btlStatusSprite01[];
+extern Glyph btlStatusSprite10[];
+extern Glyph btlStatusSprite02[];
+extern Glyph btlStatusSprite04[];
+extern Glyph btlStatusSprite08[];
+extern Glyph btlStatusSprite20[];
+extern Glyph btlStatusSprite40[];
+extern Glyph btlCaptionTargetLabel[];
+extern Glyph btlCaptionStatLabel0[];
+extern Glyph btlCaptionStatLabel1[];
+extern Glyph btlCaptionStatLabel2[];
+extern Glyph btlCaptionStatLabel3[];
+extern Glyph btlCaptionDropStarSprite[];
+extern Glyph btlCharNameSprites[];
+extern Glyph btlEnemyNameSprites[];
+extern Glyph btlCaptionPlusSprite[];
+extern Glyph btlCaptionMinusSprite[];
+extern Uv btlCaptionSlashUv[];
+extern Glyph btlCaptionPortraitSprites[];
 extern void WindowDraw(Box *);
-extern void func_0010BD78(s32, s32, Rect *, Uv *, f32);
+extern void BtlDrawNumber(s32, s32, Rect *, Uv *, f32);
 extern void BtlSpriteDraw(Scale *, Glyph *, f32, f32, f32);
 
 #define DrawBanner ((void (*)(Banner *)) * (s32 *)njDrawQuadTextureExSlot)
@@ -221,7 +221,7 @@ void BtlCaptionDraw(void) {
     DrawRect(&rect, SCALE);
     njSetTextureFn(btlFxTexList);
     njSetQuadTextureFn(4, color);
-    uv = D_0016A448;
+    uv = btlCaptionSlashUv;
     rect.uv = *uv;
     rect.x0 = box->x + 84.0f;
     rect.y0 = box->y + 0.0f;
@@ -237,135 +237,135 @@ void BtlCaptionDraw(void) {
         DrawRect(&rect, 5.0f / 7.0f);
         rect.x0 = box->x + 84.0f;
         rect.y0 = box->y + 0.0f + 24.0f;
-        func_0010BD78(sheet->unk18, -4, &rect, uv - 23, 5.0f / 7.0f);
+        BtlDrawNumber(sheet->unk18, -4, &rect, uv - 23, 5.0f / 7.0f);
         rect.x0 += 12.0f;
-        func_0010BD78(sheet->unk14, 4, &rect, uv - 23, 5.0f / 7.0f);
+        BtlDrawNumber(sheet->unk14, 4, &rect, uv - 23, 5.0f / 7.0f);
         rect.x0 = box->x + 84.0f;
         rect.y0 = box->y + 0.0f + 48.0f;
-        func_0010BD78(sheet->unk20, -4, &rect, uv - 23, 5.0f / 7.0f);
+        BtlDrawNumber(sheet->unk20, -4, &rect, uv - 23, 5.0f / 7.0f);
         rect.x0 += 12.0f;
-        func_0010BD78(sheet->unk1C, 4, &rect, uv - 23, 5.0f / 7.0f);
+        BtlDrawNumber(sheet->unk1C, 4, &rect, uv - 23, 5.0f / 7.0f);
     }
     rect.x0 = box->x + 84.0f;
     rect.y0 = box->y + 0.0f;
-    func_0010BD78(sheet->unk10, -4, &rect, uv - 23, 5.0f / 7.0f);
+    BtlDrawNumber(sheet->unk10, -4, &rect, uv - 23, 5.0f / 7.0f);
     rect.x0 += 12.0f;
-    func_0010BD78(sheet->unkC, 4, &rect, uv - 23, 5.0f / 7.0f);
+    BtlDrawNumber(sheet->unkC, 4, &rect, uv - 23, 5.0f / 7.0f);
     scale.unk8 = 0;
     scale.unkC = 0;
     scale.sx = 1.0f;
     scale.sy = 1.0f;
     njSetQuadTextureFn(3, color);
-    BtlSpriteDraw(&scale, D_001694F8, box->x + 224.0f - 80.0f, box->y + 104.0f - 16.0f, SCALE);
+    BtlSpriteDraw(&scale, btlCaptionTargetLabel, box->x + 224.0f - 80.0f, box->y + 104.0f - 16.0f, SCALE);
     if (btlUnits[actor->target].id < 4) {
         njSetTextureFn(btlMenuTextures);
         njSetQuadTextureFn(3, color);
-        BtlSpriteDraw(&scale, &D_001695B8[btlUnits[actor->target].data->kind], box->x + 224.0f, box->y + 104.0f, SCALE);
+        BtlSpriteDraw(&scale, &btlCharNameSprites[btlUnits[actor->target].data->kind], box->x + 224.0f, box->y + 104.0f, SCALE);
     } else {
         njSetQuadTextureFn(1, color);
-        BtlSpriteDraw(&scale, &D_001696B8[btlUnits[actor->target].data->foe], box->x + 224.0f, box->y + 104.0f, SCALE);
+        BtlSpriteDraw(&scale, &btlEnemyNameSprites[btlUnits[actor->target].data->foe], box->x + 224.0f, box->y + 104.0f, SCALE);
     }
     njSetTextureFn(btlMenuTextures);
     njSetQuadTextureFn(3, color);
-    BtlSpriteDraw(&scale, D_00168090, box->x + 4.0f, box->y + 8.0f, SCALE);
+    BtlSpriteDraw(&scale, btlCaptionGaugeLabels, box->x + 4.0f, box->y + 8.0f, SCALE);
     if (actor->id < 4) {
-        BtlSpriteDraw(&scale, &D_00168090[1], box->x + 4.0f, box->y + 8.0f + 24.0f, SCALE);
-        BtlSpriteDraw(&scale, &D_00168090[2], box->x + 4.0f, box->y + 8.0f + 48.0f, SCALE);
+        BtlSpriteDraw(&scale, &btlCaptionGaugeLabels[1], box->x + 4.0f, box->y + 8.0f + 24.0f, SCALE);
+        BtlSpriteDraw(&scale, &btlCaptionGaugeLabels[2], box->x + 4.0f, box->y + 8.0f + 48.0f, SCALE);
     }
     if (sheet->bonusE4 != 0) {
         njSetQuadTextureFn(1, color);
-        BtlSpriteDraw(&scale, D_00169518, box->x + 152.0f, box->y + 0.0f, SCALE);
+        BtlSpriteDraw(&scale, btlCaptionStatLabel0, box->x + 152.0f, box->y + 0.0f, SCALE);
         njSetQuadTextureFn(3, color);
         if (sheet->bonusE4 >= 0) {
-            BtlSpriteDraw(&scale, D_0016A298, box->x + 152.0f + 36.0f, box->y + 0.0f, SCALE);
-            BtlSpriteDraw(&scale, D_0016A298 - 14 + sheet->bonusE4, box->x + 152.0f + 48.0f, box->y + 0.0f, SCALE);
+            BtlSpriteDraw(&scale, btlCaptionPlusSprite, box->x + 152.0f + 36.0f, box->y + 0.0f, SCALE);
+            BtlSpriteDraw(&scale, btlCaptionPlusSprite - 14 + sheet->bonusE4, box->x + 152.0f + 48.0f, box->y + 0.0f, SCALE);
         } else {
-            BtlSpriteDraw(&scale, D_0016A2B8, box->x + 152.0f + 36.0f, box->y + 0.0f, SCALE);
-            BtlSpriteDraw(&scale, D_0016A2B8 - 15 - sheet->bonusE4, box->x + 152.0f + 48.0f, box->y + 0.0f, SCALE);
+            BtlSpriteDraw(&scale, btlCaptionMinusSprite, box->x + 152.0f + 36.0f, box->y + 0.0f, SCALE);
+            BtlSpriteDraw(&scale, btlCaptionMinusSprite - 15 - sheet->bonusE4, box->x + 152.0f + 48.0f, box->y + 0.0f, SCALE);
         }
     }
     if (sheet->bonusE8 != 0) {
         njSetQuadTextureFn(1, color);
-        BtlSpriteDraw(&scale, D_00169538, box->x + 152.0f + 56.0f, box->y + 0.0f, SCALE);
+        BtlSpriteDraw(&scale, btlCaptionStatLabel1, box->x + 152.0f + 56.0f, box->y + 0.0f, SCALE);
         njSetQuadTextureFn(3, color);
         if (sheet->bonusE8 >= 0) {
-            BtlSpriteDraw(&scale, D_0016A298, box->x + 152.0f + 92.0f, box->y + 0.0f, SCALE);
-            BtlSpriteDraw(&scale, D_0016A298 - 14 + sheet->bonusE8, box->x + 152.0f + 104.0f, box->y + 0.0f, SCALE);
+            BtlSpriteDraw(&scale, btlCaptionPlusSprite, box->x + 152.0f + 92.0f, box->y + 0.0f, SCALE);
+            BtlSpriteDraw(&scale, btlCaptionPlusSprite - 14 + sheet->bonusE8, box->x + 152.0f + 104.0f, box->y + 0.0f, SCALE);
         } else {
-            BtlSpriteDraw(&scale, D_0016A2B8, box->x + 152.0f + 92.0f, box->y + 0.0f, SCALE);
-            BtlSpriteDraw(&scale, D_0016A2B8 - 15 - sheet->bonusE8, box->x + 152.0f + 104.0f, box->y + 0.0f, SCALE);
+            BtlSpriteDraw(&scale, btlCaptionMinusSprite, box->x + 152.0f + 92.0f, box->y + 0.0f, SCALE);
+            BtlSpriteDraw(&scale, btlCaptionMinusSprite - 15 - sheet->bonusE8, box->x + 152.0f + 104.0f, box->y + 0.0f, SCALE);
         }
     }
     if (sheet->bonusEC != 0) {
         njSetQuadTextureFn(1, color);
-        BtlSpriteDraw(&scale, D_00169558, box->x + 152.0f, box->y + 0.0f + 32.0f, SCALE);
+        BtlSpriteDraw(&scale, btlCaptionStatLabel2, box->x + 152.0f, box->y + 0.0f + 32.0f, SCALE);
         njSetQuadTextureFn(3, color);
         if (sheet->bonusEC >= 0) {
-            BtlSpriteDraw(&scale, D_0016A298, box->x + 152.0f + 36.0f, box->y + 0.0f + 32.0f, SCALE);
+            BtlSpriteDraw(&scale, btlCaptionPlusSprite, box->x + 152.0f + 36.0f, box->y + 0.0f + 32.0f, SCALE);
             BtlSpriteDraw(
-                &scale, D_0016A298 - 14 + sheet->bonusEC, box->x + 152.0f + 48.0f, box->y + 0.0f + 32.0f, SCALE);
+                &scale, btlCaptionPlusSprite - 14 + sheet->bonusEC, box->x + 152.0f + 48.0f, box->y + 0.0f + 32.0f, SCALE);
         } else {
-            BtlSpriteDraw(&scale, D_0016A2B8, box->x + 152.0f + 36.0f, box->y + 0.0f + 32.0f, SCALE);
+            BtlSpriteDraw(&scale, btlCaptionMinusSprite, box->x + 152.0f + 36.0f, box->y + 0.0f + 32.0f, SCALE);
             BtlSpriteDraw(
-                &scale, D_0016A2B8 - 15 - sheet->bonusEC, box->x + 152.0f + 48.0f, box->y + 0.0f + 32.0f, SCALE);
+                &scale, btlCaptionMinusSprite - 15 - sheet->bonusEC, box->x + 152.0f + 48.0f, box->y + 0.0f + 32.0f, SCALE);
         }
     }
     if (sheet->bonusF0 != 0) {
         njSetQuadTextureFn(1, color);
-        BtlSpriteDraw(&scale, D_00169578, box->x + 152.0f + 56.0f, box->y + 0.0f + 32.0f, SCALE);
+        BtlSpriteDraw(&scale, btlCaptionStatLabel3, box->x + 152.0f + 56.0f, box->y + 0.0f + 32.0f, SCALE);
         njSetQuadTextureFn(3, color);
         if (sheet->bonusF0 >= 0) {
-            BtlSpriteDraw(&scale, D_0016A298, box->x + 152.0f + 92.0f, box->y + 0.0f + 32.0f, SCALE);
+            BtlSpriteDraw(&scale, btlCaptionPlusSprite, box->x + 152.0f + 92.0f, box->y + 0.0f + 32.0f, SCALE);
             BtlSpriteDraw(
-                &scale, D_0016A298 - 14 + sheet->bonusF0, box->x + 152.0f + 104.0f, box->y + 0.0f + 32.0f, SCALE);
+                &scale, btlCaptionPlusSprite - 14 + sheet->bonusF0, box->x + 152.0f + 104.0f, box->y + 0.0f + 32.0f, SCALE);
         } else {
-            BtlSpriteDraw(&scale, D_0016A2B8, box->x + 152.0f + 92.0f, box->y + 0.0f + 32.0f, SCALE);
+            BtlSpriteDraw(&scale, btlCaptionMinusSprite, box->x + 152.0f + 92.0f, box->y + 0.0f + 32.0f, SCALE);
             BtlSpriteDraw(
-                &scale, D_0016A2B8 - 15 - sheet->bonusF0, box->x + 152.0f + 104.0f, box->y + 0.0f + 32.0f, SCALE);
+                &scale, btlCaptionMinusSprite - 15 - sheet->bonusF0, box->x + 152.0f + 104.0f, box->y + 0.0f + 32.0f, SCALE);
         }
     }
     njSetQuadTextureFn(1, color);
     off = 0.0f;
     if (sheet->status & 0x91) {
         if (sheet->status & 0x80) {
-            BtlSpriteDraw(&scale, D_00168110, box->x + 4.0f + 12.0f + off, box->y + 76.0f + 24.0f, SCALE);
+            BtlSpriteDraw(&scale, btlStatusIconSprites, box->x + 4.0f + 12.0f + off, box->y + 76.0f + 24.0f, SCALE);
         } else if (sheet->status & 0x10) {
-            BtlSpriteDraw(&scale, D_00168150, box->x + 4.0f + 12.0f + off, box->y + 76.0f + 24.0f, SCALE);
+            BtlSpriteDraw(&scale, btlStatusSprite10, box->x + 4.0f + 12.0f + off, box->y + 76.0f + 24.0f, SCALE);
         } else if (sheet->status & 1) {
-            BtlSpriteDraw(&scale, D_00168130, box->x + 4.0f + 12.0f + off, box->y + 76.0f + 24.0f, SCALE);
+            BtlSpriteDraw(&scale, btlStatusSprite01, box->x + 4.0f + 12.0f + off, box->y + 76.0f + 24.0f, SCALE);
         }
         off += 24.0f;
     }
     if (sheet->status & 6) {
         if (sheet->status & 4) {
-            BtlSpriteDraw(&scale, D_00168190, box->x + 4.0f + 12.0f + off, box->y + 76.0f + 24.0f, SCALE);
+            BtlSpriteDraw(&scale, btlStatusSprite04, box->x + 4.0f + 12.0f + off, box->y + 76.0f + 24.0f, SCALE);
         } else if (sheet->status & 2) {
-            BtlSpriteDraw(&scale, D_00168170, box->x + 4.0f + 12.0f + off, box->y + 76.0f + 24.0f, SCALE);
+            BtlSpriteDraw(&scale, btlStatusSprite02, box->x + 4.0f + 12.0f + off, box->y + 76.0f + 24.0f, SCALE);
         }
         off += 24.0f;
     }
     if (sheet->status & 8) {
-        BtlSpriteDraw(&scale, D_001681B0, box->x + 4.0f + 12.0f + off, box->y + 76.0f + 24.0f, SCALE);
+        BtlSpriteDraw(&scale, btlStatusSprite08, box->x + 4.0f + 12.0f + off, box->y + 76.0f + 24.0f, SCALE);
         off += 24.0f;
     }
     if (sheet->status & 0x20) {
-        BtlSpriteDraw(&scale, D_001681D0, box->x + 4.0f + 12.0f + off, box->y + 76.0f + 24.0f, SCALE);
+        BtlSpriteDraw(&scale, btlStatusSprite20, box->x + 4.0f + 12.0f + off, box->y + 76.0f + 24.0f, SCALE);
         off += 24.0f;
     }
     if (sheet->status & 0x40) {
-        BtlSpriteDraw(&scale, D_001681F0, box->x + 4.0f + 12.0f + off, box->y + 76.0f + 24.0f, SCALE);
+        BtlSpriteDraw(&scale, btlStatusSprite40, box->x + 4.0f + 12.0f + off, box->y + 76.0f + 24.0f, SCALE);
     }
     if (actor->id < 4) {
         njSetQuadTextureFn(2, color);
-        BtlSpriteDraw(&scale, &D_0016AF98[actor->data->kind], box->x + w->slide, 268.0f, SCALE);
+        BtlSpriteDraw(&scale, &btlCaptionPortraitSprites[actor->data->kind], box->x + w->slide, 268.0f, SCALE);
     } else if (sheet->charge > 0xFFFF) {
         njSetTextureFn(btlFxTexList);
         njSetQuadTextureFn(1, color);
-        BtlSpriteDraw(&scale, D_00169598, box->x + 164.0f, box->y + 60.0f, SCALE);
+        BtlSpriteDraw(&scale, btlCaptionDropStarSprite, box->x + 164.0f, box->y + 60.0f, SCALE);
         if (sheet->charge > 0x1FFFF) {
-            BtlSpriteDraw(&scale, D_00169598, box->x + 164.0f + 28.0f, box->y + 60.0f, SCALE);
+            BtlSpriteDraw(&scale, btlCaptionDropStarSprite, box->x + 164.0f + 28.0f, box->y + 60.0f, SCALE);
             if (sheet->charge > 0x2FFFF) {
-                BtlSpriteDraw(&scale, D_00169598, box->x + 164.0f + 56.0f, box->y + 60.0f, SCALE);
+                BtlSpriteDraw(&scale, btlCaptionDropStarSprite, box->x + 164.0f + 56.0f, box->y + 60.0f, SCALE);
             }
         }
     }

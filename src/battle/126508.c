@@ -3,13 +3,13 @@
 
 extern void CameraStart(s32, s32, BattleUnit *, void (*)(BattleCamera *, CameraShot *));
 
-extern u8 D_00164F73;
+extern u8 btlOptionFlags;
 extern u32 btlPadPressed; /* pad buttons pressed */
 
 /* Changes the camera's view while the party chooses commands: one button goes
  * round the four views, two others round the party. */
 void BtlCamViewInput(void) {
-    if (!(D_00164F73 & 0x10)) {
+    if (!(btlOptionFlags & 0x10)) {
         btlCameraShot.view = 0;
         if ((btlCameraShot.kind & 0xFFF) == 1) {
             CameraStart(1, 0x40, NULL, NULL);

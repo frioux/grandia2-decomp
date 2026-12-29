@@ -6,7 +6,7 @@
 extern u8 D_01010340[];
 extern s32 __fixunssfsi_m100(f32);
 
-void func_0100C7E0(s32 a0) {
+void BtlMod100Move64Draw(s32 a0) {
     s32 v4;
     s32 v8;
     f32 vC;
