@@ -1,4 +1,3 @@
-/* Parked: score 2500, same size. The command menu input; real C, registers of the choice and menu pointer differ. */
 #include "common.h"
 #include "slots.h"
 
@@ -12,7 +11,9 @@ typedef struct {
 } Data;
 
 typedef struct {
-    u8 unk0[0x60];
+    u8 unk0[0x58];
+    s32 unit;
+    s32 unk5C;
     s32 flags;
     u8 unk64[0x14];
     s32 move;
@@ -57,8 +58,8 @@ typedef struct {
     s32 targeting;
     Unit *target;
     s32 cost;
-    s32 unk88;
-    s32 unk84;
+    Actor *aimed;
+    Actor *aimedAlly;
     s32 ally;
     Ground spots[5];
     s32 spot;
@@ -108,13 +109,10 @@ extern s32 func_00143570(void);
 extern s32 func_0014DBA0(s32);
 extern void func_0015A8C0(Actor *);
 
-
 void func_0013A110(void) {
-    Actor *actor;
     Move *move;
     u8 *data;
     s32 range;
-    s32 next;
     s32 result;
 
     switch (btlTargetMenu->kind) {
@@ -123,42 +121,60 @@ void func_0013A110(void) {
             SePlay(1, 0);
             if (btlPads.pressed & 0x40) {
                 if (btlTargetMenu->choice < 4) {
-                    next = btlTargetMenu->choice + 1;
-                    if (btlTargetMenu->page <= 1) {
-                        next = btlTargetMenu->choice - 1;
+                    {
+                        s32 next = btlTargetMenu->choice + 1;
+
+                        if (btlTargetMenu->page <= 1) {
+                            next = btlTargetMenu->choice - 1;
+                        }
+                        btlTargetMenu->choice = next & 3;
                     }
-                    btlTargetMenu->choice = next & 3;
                 } else {
-                    next = btlTargetMenu->choice + 1;
-                    if (btlTargetMenu->page <= 1) {
-                        next = btlTargetMenu->choice - 1;
+                    {
+                        s32 next = btlTargetMenu->choice + 1;
+
+                        if (btlTargetMenu->page <= 1) {
+                            next = btlTargetMenu->choice - 1;
+                        }
+                        btlTargetMenu->choice = next | 4;
                     }
-                    btlTargetMenu->choice = next | 4;
                 }
-                next = btlTargetMenu->angle + 0x4000;
-                if (btlTargetMenu->page <= 1) {
-                    next = btlTargetMenu->angle - 0x4000;
+                {
+                    s32 next = btlTargetMenu->angle + 0x4000;
+
+                    if (btlTargetMenu->page <= 1) {
+                        next = btlTargetMenu->angle - 0x4000;
+                    }
+                    btlTargetMenu->angle = next;
                 }
-                btlTargetMenu->angle = next;
             } else {
                 if (btlTargetMenu->choice < 4) {
-                    next = btlTargetMenu->choice - 1;
-                    if (btlTargetMenu->page <= 1) {
-                        next = btlTargetMenu->choice + 1;
+                    {
+                        s32 next = btlTargetMenu->choice - 1;
+
+                        if (btlTargetMenu->page <= 1) {
+                            next = btlTargetMenu->choice + 1;
+                        }
+                        btlTargetMenu->choice = next & 3;
                     }
-                    btlTargetMenu->choice = next & 3;
                 } else {
-                    next = btlTargetMenu->choice - 1;
-                    if (btlTargetMenu->page <= 1) {
-                        next = btlTargetMenu->choice + 1;
+                    {
+                        s32 next = btlTargetMenu->choice - 1;
+
+                        if (btlTargetMenu->page <= 1) {
+                            next = btlTargetMenu->choice + 1;
+                        }
+                        btlTargetMenu->choice = next | 4;
                     }
-                    btlTargetMenu->choice = next | 4;
                 }
-                next = btlTargetMenu->angle - 0x4000;
-                if (btlTargetMenu->page <= 1) {
-                    next = btlTargetMenu->angle + 0x4000;
+                {
+                    s32 next = btlTargetMenu->angle - 0x4000;
+
+                    if (btlTargetMenu->page <= 1) {
+                        next = btlTargetMenu->angle + 0x4000;
+                    }
+                    btlTargetMenu->angle = next;
                 }
-                btlTargetMenu->angle = next;
             }
             if (btlTargetMenu->angle < -0x10000) {
                 btlTargetMenu->angle += 0x10000;
@@ -169,26 +185,35 @@ void func_0013A110(void) {
             SePlay(1, 0);
             if (!(btlTargetMenu->page & 1)) {
                 if (btlPads.pressed & 0x20) {
-                    next = btlTargetMenu->choice - 4;
-                    if (btlTargetMenu->page == 0) {
-                        next = btlTargetMenu->choice + 4;
+                    {
+                        s32 next = btlTargetMenu->choice - 4;
+
+                        if (btlTargetMenu->page == 0) {
+                            next = btlTargetMenu->choice + 4;
+                        }
+                        btlTargetMenu->choice = next;
                     }
-                    btlTargetMenu->choice = next;
                     btlTargetMenu->page++;
                     btlTargetMenu->slide += 8224.0f;
                 } else {
                     if (btlTargetMenu->choice < 4) {
-                        next = btlTargetMenu->choice - 2;
-                        if (btlTargetMenu->page == 0) {
-                            next = btlTargetMenu->choice + 2;
+                        {
+                            s32 next = btlTargetMenu->choice - 2;
+
+                            if (btlTargetMenu->page == 0) {
+                                next = btlTargetMenu->choice + 2;
+                            }
+                            btlTargetMenu->choice = next & 3;
                         }
-                        btlTargetMenu->choice = next & 3;
                     } else {
-                        next = btlTargetMenu->choice - 2;
-                        if (btlTargetMenu->page == 0) {
-                            next = btlTargetMenu->choice + 2;
+                        {
+                            s32 next = btlTargetMenu->choice - 2;
+
+                            if (btlTargetMenu->page == 0) {
+                                next = btlTargetMenu->choice + 2;
+                            }
+                            btlTargetMenu->choice = next | 4;
                         }
-                        btlTargetMenu->choice = next | 4;
                     }
                     btlTargetMenu->page--;
                     btlTargetMenu->slide += -24544.0f;
@@ -196,26 +221,35 @@ void func_0013A110(void) {
             } else {
                 if (btlPads.pressed & 0x20) {
                     if (btlTargetMenu->choice < 4) {
-                        next = btlTargetMenu->choice - 2;
-                        if (btlTargetMenu->page == 1) {
-                            next = btlTargetMenu->choice + 2;
+                        {
+                            s32 next = btlTargetMenu->choice - 2;
+
+                            if (btlTargetMenu->page == 1) {
+                                next = btlTargetMenu->choice + 2;
+                            }
+                            btlTargetMenu->choice = next & 3;
                         }
-                        btlTargetMenu->choice = next & 3;
                     } else {
-                        next = btlTargetMenu->choice - 2;
-                        if (btlTargetMenu->page == 1) {
-                            next = btlTargetMenu->choice + 2;
+                        {
+                            s32 next = btlTargetMenu->choice - 2;
+
+                            if (btlTargetMenu->page == 1) {
+                                next = btlTargetMenu->choice + 2;
+                            }
+                            btlTargetMenu->choice = next | 4;
                         }
-                        btlTargetMenu->choice = next | 4;
                     }
                     btlTargetMenu->page++;
                     btlTargetMenu->slide += 24544.0f;
                 } else {
-                    next = btlTargetMenu->choice + 4;
-                    if (btlTargetMenu->page == 1) {
-                        next = btlTargetMenu->choice - 4;
+                    {
+                        s32 next = btlTargetMenu->choice + 4;
+
+                        if (btlTargetMenu->page == 1) {
+                            next = btlTargetMenu->choice - 4;
+                        }
+                        btlTargetMenu->choice = next;
                     }
-                    btlTargetMenu->choice = next;
                     btlTargetMenu->page--;
                     btlTargetMenu->slide += -8224.0f;
                 }
@@ -294,6 +328,8 @@ void func_0013A110(void) {
             }
         }
         if ((btlPads.pressed & 0x20000) && (D_0016548D & 0x80)) {
+            Actor *actor;
+
             actor = btlTargetMenu->actor;
             actor->orderType = 1;
             actor->speed = 1.0f;
@@ -325,11 +361,11 @@ void func_0013A110(void) {
                 }
                 func_00139E18(0x43);
             } else {
-                data = (u8 *)gItems + gItems[btlTargetMenu->actor->move].data;
-                btlTargetMenu->cost = *(s16 *)(data + 4);
-                range = *(s8 *)(data + 1);
-                data = (u8 *)gItems + gItems[btlTargetMenu->actor->move].data;
-                if ((*(s8 *)(data + 0x16) & 0x80) && (*(s8 *)data < 5 || *(s8 *)data == 8)) {
+                range = *(s8 *)(((u8 *)gItems + gItems[btlTargetMenu->actor->move].data) + 1);
+                btlTargetMenu->cost = *(s16 *)(((u8 *)gItems + gItems[btlTargetMenu->actor->move].data) + 4);
+                if ((*(s8 *)(((u8 *)gItems + gItems[btlTargetMenu->actor->move].data) + 0x16) & 0x80) &&
+                    (*(s8 *)((u8 *)gItems + gItems[btlTargetMenu->actor->move].data) < 5 ||
+                        *(s8 *)((u8 *)gItems + gItems[btlTargetMenu->actor->move].data) == 8)) {
                     func_00139648(range, 1);
                 } else {
                     func_00139648(range, 0);
@@ -344,9 +380,9 @@ void func_0013A110(void) {
             case 12:
             case 13:
                 btlTargetMenu->targeting = 1;
-                btlTargetMenu->unk84 = 0;
-                btlTargetMenu->unk88 = 0;
-                btlTargetMenu->target = &D_00161B98[*(s32 *)((u8 *)btlTargetMenu->actor + 0x58)];
+                btlTargetMenu->aimed = 0;
+                btlTargetMenu->aimedAlly = 0;
+                btlTargetMenu->target = &D_00161B98[btlTargetMenu->actor->unit];
                 if (range == 7) {
                     btlTargetMenu->ally = 1;
                 } else {
@@ -440,13 +476,15 @@ void func_0013A110(void) {
             SePlay(3, 0);
             func_00139E18(0x10);
         } else if (btlPads.pressed & 4) {
+            Actor *actor;
+
             SePlay(2, 0);
             actor = btlTargetMenu->actor;
-            actor->orderType = 1;
             actor->x = btlTargetMenu->spots[btlTargetMenu->spot].x;
             actor->z = btlTargetMenu->spots[btlTargetMenu->spot].z;
-            actor->flags |= 0x10;
+            actor->orderType = 1;
             actor->speed = D_00161B00[actor->data->kind - 1].speed * 0.0001f;
+            actor->flags |= 0x10;
             func_0011A2C8(actor, 0x80);
             func_00139E18(0);
         }
