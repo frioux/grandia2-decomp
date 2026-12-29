@@ -1,4 +1,4 @@
-/* Score 1680: the currency code is sign-extended at each use in the disc. */
+/* Score 1235: the disc keeps the shared return of -1 in the middle, after the last check. */
 #include "common.h"
 
 typedef struct {
@@ -41,62 +41,53 @@ extern Pack1C9D80 *gSaveData;
 extern Set1C9D80 *D_0023A378;
 extern Skill1C9D80 *D_0023A384;
 
+/* learn a skill's next level, paid in the skill's currency */
 s32 func_001C9D80(s16 id, s16 slot) {
     Item1C9D80 *items = mapModelTable;
-    Pack1C9D80 *pack;
-    Set1C9D80 *sets = D_0023A378;
+    Pack1C9D80 *pack = gSaveData;
+    Set1C9D80 *sets;
     Skill1C9D80 *skills;
-    Set1C9D80 *set;
-    Skill1C9D80 *skill;
+    Item1C9D80 *item;
+    s32 cost;
     s32 total;
     s32 i;
     s32 level;
     u8 currency;
-    pack = gSaveData;
+
+    item = &items[id];
+    cost = item->book;
+    sets = D_0023A378;
     skills = D_0023A384;
-    if (items[id].book == 0xFFFFFFFF) {
-        goto fail;
-    }
-    set = &sets[((Book1C9D80 *) (((u8 *) items) + items[id].book))->index];
-    skill = &skills[set->slot[slot].skill];
-    total = 0;
-    for (i = 0; i < 6; i++) {
-        total += set->slot[i].level;
-    }
-    do {
-        do {
-            level = set->slot[slot].level;
-        }
-        while (0);
-    }
-    while (0);
-    if (level >= 5) {
-        goto fail;
-    }
-    do {
-        currency = skill->currency;
-    }
-    while (0);
-    do {
-        if ((((s8) currency) == 1) && (pack->points8 < skill->cost[level])) {
-            goto fail;
-        }
-    }
-    while (0);
-    if ((((s8) currency) == 2) && (pack->pointsC < skill->cost[set->slot[slot].level])) {
-        goto fail;
-    }
-    if (total < set->slot[slot].need) {
-        fail:
+    if (cost == 0xFFFFFFFF) {
         return -1;
     }
-    if (((s8) currency) == 1) {
-        pack->points8 -= skill->cost[set->slot[slot].level];
-        currency = skill->currency;
+    sets = &sets[((Book1C9D80 *) ((u8 *) items + cost))->index];
+    skills = &skills[sets->slot[slot].skill];
+    total = 0;
+    for (i = 0; i < 6; i++) {
+        total += sets->slot[i].level;
     }
-    if (((s8) currency) == 2) {
-        pack->pointsC -= skill->cost[set->slot[slot].level];
+    level = sets->slot[slot].level;
+    if (level < 5) {
+        currency = skills->currency;
+        if ((s8) currency == 1 && pack->points8 < skills->cost[level]) {
+            return -1;
+        }
+        if ((s8) currency == 2 && pack->pointsC < skills->cost[sets->slot[slot].level]) {
+            return -1;
+        }
+        if (total < sets->slot[slot].need) {
+            return -1;
+        }
+        if ((s8) currency == 1) {
+            pack->points8 -= skills->cost[sets->slot[slot].level];
+            currency = skills->currency;
+        }
+        if ((s8) currency == 2) {
+            pack->pointsC -= skills->cost[sets->slot[slot].level];
+        }
+        sets->slot[slot].level++;
+        return 1;
     }
-    set->slot[slot].level++;
-    return 1;
+    return -1;
 }
