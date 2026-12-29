@@ -24,7 +24,7 @@ typedef struct {
 typedef f32 Vec4[4] __attribute__((aligned(16)));
 
 FieldActorModel *FldObjGet(s32);
-ModelNode *ChrModelFindPart(void *, s32);
+ModelTreeNode *ChrModelFindPart(void *, s32);
 void OccPartTreeSetFlags(void *, s32, s32);
 EvtArea *EvtAreaGet(s32);
 void EvtAreaEnable(EvtArea *);
@@ -85,7 +85,7 @@ void OccSwitchForward(OccEntry *o) {
     FieldActorModel *c;
     TenantChr *m;
     FieldActor *n;
-    ModelNode *e;
+    ModelTreeNode *e;
     /* The camera cases share their buffers; declaring them here gives the
      * original's stack layout. */
     Vec4 v0;

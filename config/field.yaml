@@ -932,7 +932,7 @@ segments:
       - [0x083F90, c, field_transition]
       - [0x0847B0, c, field_map]
       - [0x085858, c, map_load]
-      - [0x088348, c, 200348]
+      - [0x088348, c, mdl_file_load]
       - [0x088550, c, map_setup]
       - [0x088968, c, light_load]
       - [0x088D30, c, map_model_place]

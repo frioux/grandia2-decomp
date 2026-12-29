@@ -52,14 +52,14 @@ typedef struct FieldModelPart {
 } FieldModelPart;
 
 /* A node of a model's tree; one of kind 0x1001 has a single child. */
-typedef struct ModelNode {
+typedef struct ModelTreeNode {
     s16 kind;
     u8 pad2[0x2];
     u32 flags;              /* MODEL_* */
-    struct ModelNode *only;
+    struct ModelTreeNode *only;
     u8 padC[0x24];
-    struct ModelNode *child;
-    struct ModelNode *sibling;
-} ModelNode;
+    struct ModelTreeNode *child;
+    struct ModelTreeNode *sibling;
+} ModelTreeNode;
 
 #endif

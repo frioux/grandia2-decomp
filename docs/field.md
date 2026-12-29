@@ -89,6 +89,7 @@ reverse, `...BackwardStart`, `...Backward`.
 | Module | Addresses | What it does |
 | --- | --- | --- |
 | `map_load` | 1FD858-200348 | reading a map's files (kept and cached ones too), filling the model pools and tracks from their chunks |
+| `mdl_file_load` | 200348-200550 | taking a map file's models into the tables they belong to |
 | `map_setup` | 200550-200968 | setting up everything a loaded map holds |
 | `light_load` | 200968-200D30 | the point lights, from their records, attached to a character or object part |
 | `map_model_place` | 200D30-200F88 | the map's models, added to the objects and the polygon grid |
@@ -105,8 +106,7 @@ reverse, `...BackwardStart`, `...Backward`.
 | `cam_config_load` | 203F50-2041E0 | camera settings, sound distance and footstep sounds |
 | `map_entrance` | 2041E0-2042E0 | the list of entrances and finding one |
 
-`MdlFileLoadTables` (200348) and `ChrTenantSetupRecord` (202C58) are still
-assembly.
+`ChrTenantSetupRecord` (202C58) is still assembly.
 
 ## The memory card
 
