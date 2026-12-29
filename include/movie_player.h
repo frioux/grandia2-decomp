@@ -9,19 +9,24 @@
 
 /* one of the 128 movies the program knows */
 typedef struct {
-    u16 volume; /* of the movie before this one in the table, see MovieUpdate */
-    u16 unk2;
     s32 name;       /* the file's name */
     u8 id;          /* the number the movie is asked for by */
     u8 monoFormat;  /* 0: one channel */
-    u8 unkA;
-    u8 unkB;
-    u8 inBtlDir; /* the file is in \BTL, not \LOGO */
-    u8 format;   /* picture size, see MovieStart */
+    u8 unk6;
+    u8 unk7;
+    u8 inBtlDir;    /* the file is in \BTL, not \LOGO */
+    u8 format;      /* picture size, see MovieStart */
     u16 endResult;  /* what MovieMain returns when the movie ends */
     u16 skipResult; /* and when it is skipped */
-    u8 pad12[2];
+    u16 unkE;
+    u16 volume;
+    u16 unk12;
 } MovieEntry;
+
+typedef struct {
+    s32 unk0;
+    MovieEntry movies[128];
+} MovieTable;
 
 typedef struct MoviePlayerVtbl MoviePlayerVtbl;
 
@@ -71,7 +76,7 @@ typedef struct {
     f32 a, r, g, b;
 } StaffRollArgb;
 
-extern MovieEntry gMovieTable[];
+extern MovieTable gMovieTable;
 extern MoviePlayer *gMoviePlayer;
 extern MoviePlayerParams gMoviePlayerParams;
 extern s32 gMovieIndex;

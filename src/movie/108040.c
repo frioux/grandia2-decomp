@@ -29,7 +29,7 @@ s32 MovieMain(s32 arg0) {
     gMovieIndex = arg0 & 0x7FFF;
     gMovieKeepDisplay = arg0 & 0x8000;
     for (i = 0; i < 128; i++) {
-        if (gMovieTable[i].id == gMovieIndex) {
+        if (gMovieTable.movies[i].id == gMovieIndex) {
             gMovieIndex = i;
             break;
         }
@@ -40,7 +40,7 @@ s32 MovieMain(s32 arg0) {
     for (i = 0; i < 128; i++) {
         gMovieBlankTexture[i] = 0;
     }
-    if (gMovieTable[gMovieIndex].inBtlDir == 0) {
+    if (gMovieTable.movies[gMovieIndex].inBtlDir == 0) {
         (*(void  (**)(char *))gdFsChangeDirSlot)(STR_0010C820);
     } else {
         (*(void  (**)(char *))gdFsChangeDirSlot)(STR_0010C828);
@@ -54,7 +54,7 @@ s32 MovieMain(s32 arg0) {
     } else {
         gStaffRollMovie = 0xB;
     }
-    if (gMovieTable[gMovieIndex].id == gStaffRollMovie) {
+    if (gMovieTable.movies[gMovieIndex].id == gStaffRollMovie) {
         gMovieTexBuffer = (*(void *(**)(s32))memAllocSlot)(0x100800);
         if (gMovieTexBuffer != NULL) {
             if (gMovieKeepDisplay == 0) {
@@ -93,7 +93,7 @@ s32 MovieMain(s32 arg0) {
             syBtExit();
         }
     }
-    if (gMovieTable[gMovieIndex].monoFormat == 0) {
+    if (gMovieTable.movies[gMovieIndex].monoFormat == 0) {
         for (i = 0; i < 6; i++) {
             D_0010CBA0[i] = D_0010BC84[i];
         }
@@ -130,7 +130,7 @@ s32 MovieMain(s32 arg0) {
     ((volatile s32 *) D_0010BC84)[3] = 0xF0F;
     /* matching quirk: this slot read through an s32 */
     ((void (*)(void)) (*((s32 *) 0x101538)))();
-    if (gMovieTable[gMovieIndex].id == gStaffRollMovie) {
+    if (gMovieTable.movies[gMovieIndex].id == gStaffRollMovie) {
         memFree(gMovieTexBuffer);
         (*(s32  (**)(void *))njReleaseTextureSlot)(gMovieTexList);
     } else {

@@ -1,50 +1,6 @@
-// Parked: score 20.
 #include "common.h"
+#include "movie_player.h"
 #include "slots.h"
-
-typedef struct {
-    u16 volume;
-    u16 unk2;
-    s32 name;
-    u8 id;
-    u8 unk9;
-    u8 unkA;
-    u8 unkB;
-    u8 unkC;
-    u8 unkD;
-    u16 endResult;
-    u16 skipResult;
-    u8 pad12[2];
-} Movie;
-
-typedef struct PlayerVtbl PlayerVtbl;
-
-typedef struct {
-    PlayerVtbl *vtbl;
-} Player;
-
-struct PlayerVtbl {
-    u8 pad0[0x14];
-    void (*destroy)(Player *);
-    void (*open)(Player *, s32);
-    void (*stop)(Player *);
-    s32 (*getStatus)(Player *);
-    void (*getTime)(Player *, s32 *, s32 *);
-    void (*pause)(Player *, s32);
-    void (*setVolume)(Player *, s32);
-};
-
-typedef struct {
-    s32 type;
-    s32 unk4;
-    s32 width;
-    s32 height;
-    s32 unk10;
-    void *buffer;
-    s32 bufferSize;
-    s32 unk1C;
-    s32 unk20;
-} PlayerParams;
 
 typedef struct {
     u8 pad0[8];
@@ -53,25 +9,21 @@ typedef struct {
     s32 pressed;
 } Pad;
 
-extern Movie gMovieTable[];
-extern Player *gMoviePlayer;
 extern s32 gMoviePaused;
 extern s32 gMovieHeapStats;
 extern s32 *gMovieHeapFree;
 extern char gMovieDebugText[];
-extern s32 gMovieIndex;
 extern u16 gMovieKeepDisplay;
 extern s32 gMovieResult;
 extern s32 gMovieShowInfo;
 extern s16 gMovieVolume;
 extern s32 D_0010CBA0;
 extern s32 D_0010CBB8;
-extern PlayerParams gMoviePlayerParams;
 extern void func_001097D8(void);
 extern void MovieStart(s32 name, s32 arg1, u8 stereo, u8 mode);
-extern void MovieSplitTime(s32, s32, s32 *, s32 *, s32 *, s32 *);
 extern void StaffRollDraw(void);
 
+/* a frame of the player: the pads, the end of the movie, the debug lines; -1 when it is over */
 s32 MovieUpdate(void) {
     s32 samples;
     s32 rate;
@@ -93,9 +45,9 @@ s32 MovieUpdate(void) {
     if (**(s32 **)0x104014 > 0) {
         if (pad0->pressed & 8) {
             if (gMoviePlayer != NULL) {
-                (*(void (**)(Player *, s32))movSetBrightnessSlot)(gMoviePlayer, 0);
+                (*(void (**)(MoviePlayer *, s32))movSetBrightnessSlot)(gMoviePlayer, 0);
             }
-            gMovieResult = gMovieTable[gMovieIndex].skipResult;
+            gMovieResult = gMovieTable.movies[gMovieIndex].skipResult;
             stop = 1;
         }
         if (pad0->pressed & 0x400) {
@@ -103,7 +55,7 @@ s32 MovieUpdate(void) {
         }
         if (pad0->pressed & 0x200) {
             if (gMoviePlayer != NULL) {
-                (*(void (**)(Player *, s32))movSetBrightnessSlot)(gMoviePlayer, 0);
+                (*(void (**)(MoviePlayer *, s32))movSetBrightnessSlot)(gMoviePlayer, 0);
             }
             gMovieResult = 0;
             stop = 1;
@@ -119,11 +71,13 @@ s32 MovieUpdate(void) {
         }
     }
     if (gMoviePlayer == NULL) {
-        Movie *movie = &gMovieTable[gMovieIndex];
-        s32 arg = movie->unkB;
+        s32 name = gMovieTable.movies[gMovieIndex].name;
+        s32 arg = gMovieTable.movies[gMovieIndex].unk7;
+        s32 stereo = gMovieTable.movies[gMovieIndex].monoFormat;
+        s32 format = gMovieTable.movies[gMovieIndex].format;
 
-        gMovieVolume = movie[1].volume;
-        MovieStart(gMovieTable[gMovieIndex].name, arg, movie->unk9, movie->unkD);
+        gMovieVolume = gMovieTable.movies[gMovieIndex].volume;
+        MovieStart(name, arg, stereo, format);
     }
     if (**(s32 **)0x104014 > 0 && (pad0->pressed & 4) && gMoviePlayer != NULL) {
         gMoviePaused = gMoviePaused != 1;
@@ -131,17 +85,17 @@ s32 MovieUpdate(void) {
     }
     if (stop == 0 && (pad1->pressed & 8) && gMovieKeepDisplay == 0) {
         if (gMoviePlayer != NULL) {
-            (*(void (**)(Player *, s32))movSetBrightnessSlot)(gMoviePlayer, 0);
+            (*(void (**)(MoviePlayer *, s32))movSetBrightnessSlot)(gMoviePlayer, 0);
         }
-        gMovieResult = gMovieTable[gMovieIndex].skipResult;
+        gMovieResult = gMovieTable.movies[gMovieIndex].skipResult;
         stop = 1;
     }
     if (gMoviePlayer != NULL) {
         status = gMoviePlayer->vtbl->getStatus(gMoviePlayer);
         if ((u32)(status - 3) < 2) {
-            (*(void (**)(Player *, s32))movSetBrightnessSlot)(gMoviePlayer, 0);
+            (*(void (**)(MoviePlayer *, s32))movSetBrightnessSlot)(gMoviePlayer, 0);
             stop = 1;
-            gMovieResult = gMovieTable[gMovieIndex].endResult;
+            gMovieResult = gMovieTable.movies[gMovieIndex].endResult;
         }
         gMoviePlayer->vtbl->setVolume(gMoviePlayer, (s16)gMovieVolume);
     }
@@ -150,14 +104,14 @@ s32 MovieUpdate(void) {
             gMoviePlayer->vtbl->getTime(gMoviePlayer, &samples, &rate);
             MovieSplitTime(rate, samples, &hours, &minutes, &seconds, &centis);
             frames = minutes * 6000 + seconds * 100 + centis;
-            extra = (*(s32 (**)(Player *))func_002569A8_2Slot)(gMoviePlayer);
+            extra = (*(s32 (**)(MoviePlayer *))func_002569A8_2Slot)(gMoviePlayer);
         }
         (*(void (**)(s32, s32 *))func_0025F2C8Slot)(gMovieHeapStats, gMovieHeapFree);
         (*(void (**)(char *, char *, s32))sprintfSlot)(gMovieDebugText, STR_0010C890, **(s32 **)0x104018);
         (*(void (**)(s32, char *))njPrintCSlot)(0x20001, gMovieDebugText);
         (*(void (**)(char *, char *, s32, s32))sprintfSlot)(gMovieDebugText, STR_0010C8A8, D_0010CBA0, D_0010CBB8);
         (*(void (**)(s32, char *))njPrintCSlot)(0x20002, gMovieDebugText);
-        (*(void (**)(char *, char *, s32, s32))sprintfSlot)(gMovieDebugText, STR_0010C8C8, gMoviePlayerParams.bufferSize, *gMovieHeapFree);
+        (*(void (**)(char *, char *, s32, s32))sprintfSlot)(gMovieDebugText, STR_0010C8C8, gMoviePlayerParams.workSize, *gMovieHeapFree);
         (*(void (**)(s32, char *))njPrintCSlot)(0x20003, gMovieDebugText);
         (*(void (**)(char *, char *, s32))sprintfSlot)(gMovieDebugText, STR_0010C8E0, status);
         (*(void (**)(s32, char *))njPrintCSlot)(0x20004, gMovieDebugText);

@@ -7,7 +7,7 @@ void MovieShutdownDisplay(void) {
     njSetVSyncFunction(0);
     func_00254E88(0, 0);
     /* matching quirk: the disc tests which movie this is, then does the same either way */
-    if (gMovieTable[gMovieIndex].id == gStaffRollMovie) {
+    if (gMovieTable.movies[gMovieIndex].id == gStaffRollMovie) {
         IpPanelUpdate();
     } else {
         IpPanelUpdate();
