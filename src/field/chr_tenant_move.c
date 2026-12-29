@@ -152,9 +152,9 @@ s32 ChrTenantFindAreaPoint(TenantChr *o, f32 *out, s8 far) {
     for (i = 0; i < 6; i++) {
         f32 dx, dy, dz, dist;
 
-        v[0] = o->places->p[i].x;
-        v[1] = o->places->p[i].y;
-        v[2] = o->places->p[i].z;
+        v[0] = o->places[0]->p[i].x;
+        v[1] = o->places[0]->p[i].y;
+        v[2] = o->places[0]->p[i].z;
         if (v[0] == 0.0f && v[1] == 0.0f && v[2] == 0.0f) {
             continue;
         }
@@ -173,9 +173,9 @@ s32 ChrTenantFindAreaPoint(TenantChr *o, f32 *out, s8 far) {
         }
     }
     if (found != -1) {
-        out[0] = o->places->p[found].x;
-        out[1] = o->places->p[found].y;
-        out[2] = o->places->p[found].z;
+        out[0] = o->places[0]->p[found].x;
+        out[1] = o->places[0]->p[found].y;
+        out[2] = o->places[0]->p[found].z;
         return found + 1;
     }
     ChrTenantAreaGetPoint(o, 0, out);
