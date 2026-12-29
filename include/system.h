@@ -14,6 +14,12 @@ extern s32 gdFsRead(GdFsFile *file, s32 sectors, void *destination);
 extern void gdFsClose(GdFsFile *file);
 extern s32 gdFsGetFileSize(GdFsFile *file, s32 *size);
 extern s32 gdFsGetFileSctSize(GdFsFile *file, s32 *sectors);
+extern s32 gdFsGetStat(GdFsFile *file);
+extern s32 gdFsSeek(GdFsFile *file, s32 sectors, s32 origin);
+extern s32 gdFsStop(GdFsFile *file);
+extern s32 gdFsReqDrvRead(GdFsFile *file, s32 sectors);
+extern s32 gdFsReqRd32(GdFsFile *file, s32 sectors, void *buffer);
+extern char *gdFsGetCurrentDir(void);
 
 /* sys_file.c: the same, retried until they succeed */
 extern void sysChangeDir(const char *directory);

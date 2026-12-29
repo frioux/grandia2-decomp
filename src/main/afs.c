@@ -6,11 +6,6 @@ extern s32 gAfsNeedsReset;
 extern void *memset(void *memory, s32 value, u32 size);
 extern void *memcpy(void *destination, const void *source, u32 size);
 extern char *strcpy(char *destination, const char *source);
-extern s32 gdFsGetStat(GdFsFile *file);
-extern s32 gdFsSeek(GdFsFile *file, s32 sectors, s32 origin);
-extern s32 gdFsStop(GdFsFile *file);
-extern s32 gdFsReqDrvRead(GdFsFile *file);
-extern s32 gdFsReqRd32(GdFsFile *file);
 
 void func_00251F68(void) {
 }
@@ -188,11 +183,11 @@ AfsStream *afsOpen(s32 partition, s32 entry) {
 void afsRead(AfsStream *stream, s32 sectors, s32 pieces) {
     stream->state = 2;
     if (pieces != 0) {
-        gdFsReqRd32(gAfsPartitions[stream->partition].file);
+        ((s32 (*)(GdFsFile *))gdFsReqRd32)(gAfsPartitions[stream->partition].file);
         NO_TAIL_CALL();
         return;
     }
-    gdFsReqDrvRead(gAfsPartitions[stream->partition].file);
+    ((s32 (*)(GdFsFile *))gdFsReqDrvRead)(gAfsPartitions[stream->partition].file);
     NO_TAIL_CALL();
 }
 

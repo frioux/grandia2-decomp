@@ -1,19 +1,11 @@
+/* The colour the movie's picture is drawn with. */
 #include "common.h"
 
 extern f32 movBrightness, movDarknessScale;
 extern f32 movVertexColor[4][4], movVertexColorScale[4][4];
 extern s32 movDrawColor[4][4];
 
-void gdFsStop(u8 *p) {
-    *(s16 *)(p + 0x50) = 0;
-}
-
-void func_00255868(void) {
-}
-
-void func_00255870(void) {
-}
-
+/* Brightness, darkness and the two sets of corner colours into the GS's 0-128. */
 void movUpdateColors(void) {
     f32 scale = movBrightness * movDarknessScale;
     s32 i;
@@ -26,6 +18,7 @@ void movUpdateColors(void) {
     }
 }
 
+/* A coordinate in the GS's 12.4 fixed point, rounded. */
 u32 movFloatToFixed4(f32 v) {
     s32 whole;
     u16 low;

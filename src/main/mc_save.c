@@ -60,8 +60,6 @@ extern char *strcpy(char *destination, const char *source);
 extern void *memcpy(void *destination, const void *source, u32 size);
 extern void *memset(void *memory, s32 value, u32 size);
 extern s32 sprintf(char *buffer, const char *format, ...);
-extern s32 gdFsGetStat(GdFsFile *file);
-extern s32 gdFsReqRd32(GdFsFile *file, s32 sectors, void *buffer);
 
 s32 mcSaveMakeDir(void);
 s32 mcSaveCheckFile(const char *name, s32 size);
