@@ -1,12 +1,11 @@
-/* Parked: score 380 (permuter). Same size; the order of the constant stores and two register choices differ. */
 #include "common.h"
 
-typedef struct  {
+typedef struct {
     u8 unk0[0x30];
     u8 status;
     u8 unk31[0x3B];
 } Move;
-typedef struct  {
+typedef struct {
     s32 index;
     u8 unk4[0x44];
     s32 state;
@@ -36,7 +35,8 @@ extern void func_0011A2C8(Actor *, s32);
 s32 func_0015BFF8(Actor *actor, s32 category) {
     f32 roll;
     s32 count;
-    Actor *new_var;
+    Actor *target;
+    Move *move;
     s32 i;
     if (((actor->status & 0x20) || (actor->kind < 700)) || (actor->flags & 0x800)) {
         return 0;
@@ -46,45 +46,45 @@ s32 func_0015BFF8(Actor *actor, s32 category) {
         f32 weight[8];
         f32 total;
         switch (category) {
-            case 1:
-                ids[0] = 0x1E;
-                weight[0] = 3.0f;
-                ids[1] = 0x20;
-                weight[1] = 4.0f;
-                ids[2] = 9;
-                weight[2] = 2.0f;
-                ids[3] = 0x28;
-                weight[3] = 2.0f;
-                ids[4] = 2;
-                weight[4] = 1.0f;
-                ids[5] = 5;
-                weight[5] = 1.0f;
-                ids[6] = 0x10;
-                weight[6] = 1.0f;
-                count = 6;
-                break;
-            case 2:
-                ids[0] = 0x1D;
-                weight[0] = 1.0f;
-                ids[1] = 0x13;
-                weight[1] = 2.0f;
-                ids[2] = 0x26;
-                weight[2] = 1.0f;
-                ids[3] = 0x27;
-                weight[3] = 2.0f;
-                count = 3;
-                break;
-            default:
-                ids[0] = 0x18;
-                weight[0] = 3.0f;
-                ids[1] = 0x12;
-                weight[1] = 3.0f;
-                ids[2] = 0x1F;
-                weight[2] = 1.0f;
-                ids[3] = 8;
-                weight[3] = 2.0f;
-                count = 3;
-                break;
+        case 1:
+            ids[0] = 0x1E;
+            weight[0] = 3.0f;
+            ids[1] = 0x20;
+            weight[1] = 4.0f;
+            ids[2] = 9;
+            weight[2] = 2.0f;
+            ids[3] = 0x28;
+            weight[3] = 2.0f;
+            ids[4] = 2;
+            weight[4] = 1.0f;
+            ids[5] = 5;
+            weight[5] = 1.0f;
+            ids[6] = 0x10;
+            weight[6] = 1.0f;
+            count = 6;
+            break;
+        case 2:
+            ids[0] = 0x1D;
+            weight[0] = 1.0f;
+            ids[1] = 0x13;
+            weight[1] = 2.0f;
+            ids[2] = 0x26;
+            weight[2] = 1.0f;
+            ids[3] = 0x27;
+            weight[3] = 2.0f;
+            count = 3;
+            break;
+        default:
+            ids[0] = 0x18;
+            weight[0] = 3.0f;
+            ids[1] = 0x12;
+            weight[1] = 3.0f;
+            ids[2] = 0x1F;
+            weight[2] = 1.0f;
+            ids[3] = 8;
+            weight[3] = 2.0f;
+            count = 3;
+            break;
         }
         total = 0.0f;
         for (i = count; i >= 0; i--) {
@@ -97,7 +97,7 @@ s32 func_0015BFF8(Actor *actor, s32 category) {
         if (total <= 0.0f) {
             return 0;
         }
-        total *= ((s32 (*)(void)) (*((s32 *) 0x101970)))() * 0.000030517578f;
+        total *= ((s32 (*)(void))(*((s32 *)0x101970)))() * 0.000030517578f;
         for (i = count; i > 0; i--) {
             total -= weight[i];
             if (total <= 0.0f) {
@@ -109,55 +109,45 @@ s32 func_0015BFF8(Actor *actor, s32 category) {
         }
     }
     switch (category) {
-        case 1: {
-            s32 blocked;
-            actor->target = func_00159610(actor, 0, 7);
-            new_var = &btlUnits[actor->target];
-            blocked = gPartyMoves[actor->move].status & (*new_var).ailments;
-            if (blocked != 0) {
-                return blocked;
+    case 1: {
+        actor->target = func_00159610(actor, 0, 7);
+        if (gPartyMoves[actor->move].status & btlUnits[actor->target].ailments) {
+            return;
+        }
+        break;
+    }
+    case 2:
+        actor->target = func_00159610(actor, 0, 4);
+        switch (actor->move) {
+        case 0x1D:
+            if (btlUnits[actor->target].stats[0] < (-4)) {
+                return 0;
             }
-            do {
+            break;
+        case 0x13:
+            if (btlUnits[actor->target].stats[1] < (-4)) {
+                return 0;
             }
-            while (0);
+            break;
+        case 0x26:
+            if (btlUnits[actor->target].stats[2] < (-4)) {
+                return 0;
+            }
+            break;
+        case 0x27:
+            if (btlUnits[actor->target].stats[3] < (-4)) {
+                return 0;
+            }
             break;
         }
-            do {
-        }
-        while (0);
-        case 2:
-            actor->target = func_00159610(actor, 0, 4);
-            switch (actor->move) {
-            case 0x1D:
-                if (btlUnits[actor->target].stats[0] < (-4)) {
-                return 0;
-            }
-                break;
-            case 0x13:
-                if (btlUnits[actor->target].stats[1] < (-4)) {
-                return 0;
-            }
-                break;
-            case 0x26:
-                if (btlUnits[actor->target].stats[2] < (-4)) {
-                return 0;
-            }
-                break;
-            case 0x27:
-                if (btlUnits[actor->target].stats[3] < (-4)) {
-                return 0;
-            }
-                break;
-        }
-            break;
-        default:
-            if (actor->move == 0x12) {
+        break;
+    default:
+        if (actor->move == 0x12) {
             if (btlUnits[actor->index].stats[1] >= 5) {
                 return 0;
             }
             actor->target = actor->index;
-        } else
-            if (actor->move == 8) {
+        } else if (actor->move == 8) {
             if (btlUnits[actor->index].stats[3] >= 5) {
                 return 0;
             }
@@ -190,7 +180,7 @@ s32 func_0015BFF8(Actor *actor, s32 category) {
                     chance[*btlUnits[j].record] = 0.0f;
                 }
             }
-            roll *= ((s32 (*)(void)) (*((s32 *) 0x101970)))() * 0.000030517578f;
+            roll *= ((s32 (*)(void))(*((s32 *)0x101970)))() * 0.000030517578f;
             for (j = 3; j > 0; j--) {
                 roll -= chance[*btlUnits[j].record];
                 if (roll <= 0.0f) {
@@ -202,12 +192,11 @@ s32 func_0015BFF8(Actor *actor, s32 category) {
                 if (btlUnits[j].stats[0] >= 5) {
                     return 0;
                 }
-            } else
-                if (btlUnits[j].stats[2] >= 5) {
+            } else if (btlUnits[j].stats[2] >= 5) {
                 return 0;
             }
         }
-            break;
+        break;
     }
     func_0011A2C8(actor, 0xA0);
     return 1;
