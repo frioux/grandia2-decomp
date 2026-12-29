@@ -1,5 +1,4 @@
-/* Parked: score 180. The address registers of the three fog settings, in the order gcse hashes their names: it matches
-   when btlFogRgb is called btlFogRgb. */
+/* The ENV page of the battle's debug menu: fog and light. */
 #include "common.h"
 #include "slots.h"
 
@@ -12,20 +11,20 @@ typedef struct  {
 } Pad00110F20;
 typedef struct  {
     u8 b : 8, g : 8, r : 8, a : 8;
-} Color00110F20;
+} FogColor;
 typedef struct  {
     u8 pad0[0x2C];
     f32 level;
     u8 pad30[0xC];
     u32 colour[3];
     u32 unk48;
-} View00110F20;
+} EnvStage;
 extern Pad00110F20 btlPads[];
 extern s32 btlDebugCursor;
-extern Color00110F20 btlFogRgb;
+extern FogColor btlFogRgb;
 extern f32 btlFogNear;
 extern f32 btlFogFar;
-extern View00110F20 envStageParam;
+extern EnvStage envStageParam;
 extern s32 btlFogTable[];
 extern f32 D_00165720;
 extern s32 btlFogPending;
@@ -110,28 +109,28 @@ void DebugEnvPage(void) {
             btlFogPending = 1;
         }
     }
-    ((s32 (*)(s32, const char *, ...)) (*((s32 *) 0x100810)))(0x10007, D_001669A8);
+    ((s32 (*)(s32, const char *, ...)) *(s32 *)njPrintSlot)(0x10007, D_001669A8);
     if (btlDebugCursor < 6) {
         DbgBtlPrintCursor(1, btlDebugCursor + 9);
     } else {
         DbgBtlPrintCursor(0x15, btlDebugCursor + 4);
     }
-    ((s32 (*)(s32, const char *, ...)) (*((s32 *) 0x100810)))(0x30009, D_001669B0);
-    ((s32 (*)(s32, const char *, ...)) (*((s32 *) 0x100810)))(0x3000A, D_001669C0);
-    ((s32 (*)(s32, const char *, ...)) (*((s32 *) 0x100810)))(0x3000B, D_001669D0);
-    ((void (*)(s32, s32, s32)) (*((s32 *) 0x100828)))(0xC0009, btlFogRgb.r, 2);
-    ((s32 (*)(s32, s32, s32)) (*((s32 *) 0x100828)))(0xC000A, btlFogRgb.g, 2);
-    ((s32 (*)(s32, s32, s32)) (*((s32 *) 0x100828)))(0xC000B, btlFogRgb.b, 2);
-    ((s32 (*)(s32, const char *, ...)) (*((s32 *) 0x100810)))(0x3000C, D_001669E0, btlFogNear);
-    ((s32 (*)(s32, const char *, ...)) (*((s32 *) 0x100810)))(0x3000D, D_001669F0, btlFogFar);
-    ((s32 (*)(s32, const char *, ...)) (*((s32 *) 0x100810)))(0x3000E, D_00166A00, envStageParam.level);
-    ((s32 (*)(s32, const char *, ...)) (*((s32 *) 0x100810)))(0x170009, D_00166A10);
-    ((s32 (*)(s32, const char *, ...)) (*((s32 *) 0x100810)))(0x17000A, D_00166A18);
-    ((s32 (*)(s32, const char *, ...)) (*((s32 *) 0x100810)))(0x17000B, D_00166A20);
-    ((s32 (*)(s32, const char *, ...)) (*((s32 *) 0x100810)))(0x17000C, D_00166A28);
-    ((void (*)(s32, const char *, ...)) (*((s32 *) 0x100810)))(0x17000D, D_00166A30);
-    ((s32 (*)(s32, s32, s32)) (*((s32 *) 0x100828)))(0x20000A, envStageParam.colour[0] >> 24, 2);
-    ((void (*)(s32, s32, s32)) (*((s32 *) 0x100828)))(0x20000B, envStageParam.colour[1] >> 16, 2);
-    ((s32 (*)(s32, s32, s32)) (*((s32 *) 0x100828)))(0x20000C, envStageParam.colour[2] >> 8, 2);
-    ((void (*)(s32, s32, s32)) (*((s32 *) 0x100828)))(0x20000D, envStageParam.unk48, 2);
+    ((s32 (*)(s32, const char *, ...)) *(s32 *)njPrintSlot)(0x30009, D_001669B0);
+    ((s32 (*)(s32, const char *, ...)) *(s32 *)njPrintSlot)(0x3000A, D_001669C0);
+    ((s32 (*)(s32, const char *, ...)) *(s32 *)njPrintSlot)(0x3000B, D_001669D0);
+    ((void (*)(s32, s32, s32)) *(s32 *)njPrintHSlot)(0xC0009, btlFogRgb.r, 2);
+    ((s32 (*)(s32, s32, s32)) *(s32 *)njPrintHSlot)(0xC000A, btlFogRgb.g, 2);
+    ((s32 (*)(s32, s32, s32)) *(s32 *)njPrintHSlot)(0xC000B, btlFogRgb.b, 2);
+    ((s32 (*)(s32, const char *, ...)) *(s32 *)njPrintSlot)(0x3000C, D_001669E0, btlFogNear);
+    ((s32 (*)(s32, const char *, ...)) *(s32 *)njPrintSlot)(0x3000D, D_001669F0, btlFogFar);
+    ((s32 (*)(s32, const char *, ...)) *(s32 *)njPrintSlot)(0x3000E, D_00166A00, envStageParam.level);
+    ((s32 (*)(s32, const char *, ...)) *(s32 *)njPrintSlot)(0x170009, D_00166A10);
+    ((s32 (*)(s32, const char *, ...)) *(s32 *)njPrintSlot)(0x17000A, D_00166A18);
+    ((s32 (*)(s32, const char *, ...)) *(s32 *)njPrintSlot)(0x17000B, D_00166A20);
+    ((s32 (*)(s32, const char *, ...)) *(s32 *)njPrintSlot)(0x17000C, D_00166A28);
+    ((void (*)(s32, const char *, ...)) *(s32 *)njPrintSlot)(0x17000D, D_00166A30);
+    ((s32 (*)(s32, s32, s32)) *(s32 *)njPrintHSlot)(0x20000A, envStageParam.colour[0] >> 24, 2);
+    ((void (*)(s32, s32, s32)) *(s32 *)njPrintHSlot)(0x20000B, envStageParam.colour[1] >> 16, 2);
+    ((s32 (*)(s32, s32, s32)) *(s32 *)njPrintHSlot)(0x20000C, envStageParam.colour[2] >> 8, 2);
+    ((void (*)(s32, s32, s32)) *(s32 *)njPrintHSlot)(0x20000D, envStageParam.unk48, 2);
 }
