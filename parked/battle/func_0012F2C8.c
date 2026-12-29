@@ -1,5 +1,5 @@
-/* Parked: score 205. The colours of the table address and two stores are in
- * other registers and order. */
+/* Parked: score 15. The high half of the address of fxTraceColors is in a2 on the
+ * disc, in v1 here (it would need to be formed while the table address is live). */
 #include "common.h"
 #pragma nosched
 
@@ -26,6 +26,7 @@ extern void *BattleAlloc(s32 size);
 s32 FxTraceStripAlloc(s32 size) {
     s32 i;
     Trail *trail;
+    s32 n;
 
     for (i = 0; i < 16 && fxTraceStrips[i] != 0; i++) {
     }
@@ -35,12 +36,13 @@ s32 FxTraceStripAlloc(s32 size) {
     trail = BattleAlloc(0x20);
     trail->size = size;
     fxTraceStrips[i] = trail;
+    n = 0x18;
     trail->unk10 = 0;
     trail->unk14 = 0;
     trail->unk0 = 0;
     trail->unk18 = 0;
     trail->unk8 = fxTraceColors.x;
     trail->unkC = fxTraceColors.y;
-    trail->samples = BattleAlloc(size * 0x18);
+    trail->samples = BattleAlloc(size * n);
     return i;
 }

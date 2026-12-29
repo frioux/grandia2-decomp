@@ -57,7 +57,7 @@ void *SndAlloc(s32);
 void SndPlayAt(void *, s32, u8 *);
 
 /* One frame of the switches the leader can step near. */
-void func_001F6340(void) {
+void FldTreasureSwitchTick(void) {
     Model *leader = PartyMemberGet(0)->model;
     f32 radius = leader->radius;
     f32 *pos = leader->pos;

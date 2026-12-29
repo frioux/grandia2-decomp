@@ -1,7 +1,7 @@
-/* levers best, score 2070. */
+/* score 5: the branch on length <= 0 goes to the jump behind the loop in the disc,
+ * ours to where that jumps. */
 #include "common.h"
 /* G: 8 */
-
 typedef struct  {
     s16 sequence;
     s16 command;
@@ -105,7 +105,6 @@ extern s32 fsTransfer(s32 handle, u8 *destination, s32 sectors);
 extern s32 fsClose(s32 handle);
 extern s32 fsReadSectors(void *destination, s32 lba, s32 sectors);
 extern s32 fsReadTree(s32 lba, s32 size, FsEntry *out);
-
 s32 fsReadPart(char *path, u8 *destination, s32 first, s32 sectors);
 s32 fsFind(char *path, FsInfo *info);
 typedef struct  {
@@ -122,7 +121,7 @@ extern volatile s32 sndStrmUploadSlot;
 extern volatile s32 sndStrmUploadCount;
 extern volatile s32 sndStrmUploadRemain;
 extern volatile s32 sndStrmUploadLastOfs;
-extern volatile s32 D_004017D8;
+extern s32 D_004017D8;
 extern u8 *sndStrmUploadSrc2;
 extern volatile s32 D_004017F8;
 extern SifDmaTransfer sndStrmUploadDmaDesc;
@@ -130,31 +129,31 @@ extern s32 fsStartTransfer(u32 handle, u8 *destination, s32 sectors);
 extern s32 fsPumpTransfer(u32 handle);
 extern s32 fsPumpWrite(void);
 extern void fsParseRecord();
-
 s32 fsReadTree(s32 lba, s32 size, FsEntry *out) {
-    u8 *buffer;
-    u8 *sector;
-    u8 *record;
+    s8 *sector;
+    s8 *record;
     FsEntry *entry;
     FsEntry *free;
-    s32 sectors;
+    FsEntry *p;
     s32 count;
     s32 length;
-    s32 children;
-    buffer = (u8 *) ((((((u32) sndFsDirBuf) + D_004017D8) + 0x7F) & 0x7FFFF80) | 0x20000000);
-    sector = buffer;
-    D_004017D8 = size + (D_004017D8 + 0x100);
-    sectors = (size >> 11) + ((size & 0x7FF) != 0);
+    sector = (void *) ((((u32) sndFsDirBuf + D_004017D8 + 0x7F) & 0x7FFFF80) | 0x20000000);
+    D_004017D8 += 0x100 + size;
+    size = (size >> 11) + ((size & 0x7FF) != 0);
     count = 0;
-    entry = out;
-    while (fsReadSectors(buffer, lba, sectors) < 0) {
+    p = out;
+    entry = p;
+    while (fsReadSectors(sector, lba, size) < 0) {
     }
-    while (sectors > 0) {
+    while (size > 0) {
         record = sector;
-        if (((s8) (*sector)) > 0) {
-            sectors--;
-            while ((length = (s16) (*record)) > 0) {
-                fsParseRecord(record, entry, size, size, size);
+        if (*record > 0) {
+            do {
+                length = *record;
+                if (length <= 0) {
+                    break;
+                }
+                fsParseRecord(record, entry);
                 if (count == 0) {
                     entry->name[0] = '.';
                     entry->name[1] = 0;
@@ -168,25 +167,21 @@ s32 fsReadTree(s32 lba, s32 size, FsEntry *out) {
                 record += length;
                 entry->name[0] = 0;
                 count++;
+                free = entry + 1;
                 D_004017F8++;
-            }
-            do {
-            }
-            while (0);
-            sector += 0x800;
-        } else {
-            sectors--;
-            sector += 0x800;
+            } while (*record > 0);
         }
+        size--;
+        sector += 0x800;
     }
     free = entry + 1;
     entry->lba = -1;
-    for (entry = out; entry->name[0] != 0; entry++) {
-        if ((entry->type == 2) && (entry->name[0] != '.')) {
-            entry->children = free;
-            children = fsReadTree(entry->lba, entry->size, free);
-            free += children;
-            count += children + 1;
+    for (; p->name[0] != 0; p++) {
+        if (p->type == 2 && p->name[0] != '.') {
+            p->children = free;
+            length = fsReadTree(p->lba, p->size, free);
+            free += length;
+            count += length + 1;
             free->name[0] = 0;
             free->lba = -1;
             free++;

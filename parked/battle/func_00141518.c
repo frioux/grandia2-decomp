@@ -1,59 +1,74 @@
-/* Parked: score 2453. Popup set-up; frame and register use still far off. */
+/* Parked: score 678. Opens a popup; the order of the first stores and so a saved register differ. */
 #include "common.h"
-#include "battle.h"
+#include "btl_panel.h"
 #include "slots.h"
 
 typedef struct {
-    s32 time;
-    u8 pad4[8];
+    void *file;
+    u32 attr;
+    u32 address;
+} TexName;
+
+typedef struct {
+    TexName *names;
+    u32 count;
+} TexList;
+
+typedef struct {
+    u8 data[0x30];
+} TexInfo;
+
+typedef struct {
+    s32 state;
+    s32 unk4;
+    s32 unk8;
     s32 arg;
     s32 owner;
-    u8 lines[0x18];
-    f32 count;
-    u8 *cursor;
-    f32 x;
-    f32 y;
-    u8 pad3C[8];
-    f32 unk44;
-    f32 unk48;
-    u8 pad4C[0x14];
-} Popup141518;
+    TexName names[2];
+    TexList list;
+    Panel panel;
+} Popup;
 
-extern Popup141518 *btlCaption;
+extern Popup *btlCaption;
 extern void *BattleAlloc(s32);
-
-#define mAlloc (*(void *(**)(s32))memAllocSlot)
 
 /* Makes the popup of an owner, or restarts it for a new one. */
 void BtlCaptionShow(s32 owner, s32 arg) {
-    s32 header[16];
-    u8 *line;
-    void *image;
-    s32 i;
+    Popup *popup = btlCaption;
 
-    if (btlCaption == NULL) {
+    if (popup == 0) {
+        TexInfo info;
+        TexName *name;
+        Panel *panel;
+        u32 *pixels;
+        s32 i;
+
         btlCaption = BattleAlloc(0x60);
-        btlCaption->time = 0;
-        btlCaption->arg = arg;
-        btlCaption->x = 256.0f;
-        btlCaption->owner = owner;
-        btlCaption->y = 128.0f;
-        btlCaption->unk48 = -2.0f;
-        btlCaption->unk44 = 0.0f;
-        image = mAlloc(0x4000);
-        *(s32 *)image = 0;
-        (*(s32 (**)(s32 *, void *, s32, s32, s32))njSetTextureInfoSlot)(header, image, 0x8902, 0x100, 0x20);
-        btlCaption->cursor = btlCaption->lines;
-        btlCaption->count = 2;
-        line = btlCaption->lines;
-        for (i = 2; i > 0; i--, line += 0xC) {
-            (*(void (**)(u8 *, s32 *, s32, f32))njSetTextureNameSlot)(line, header, i + 0x120, 4.0f);
-    }
-        (*(void (**)(u8 **))njLoadTextureSlot)(&btlCaption->cursor);
-        mAllocFree(image);
-    } else if (btlCaption->owner != owner) {
-        btlCaption->arg = arg;
-        btlCaption->owner = owner;
-        btlCaption->time = 0;
+        popup = btlCaption;
+        panel = &popup->panel;
+        panel->width = 256.0f;
+        panel->height = 128.0f;
+        panel->z = -2.0f;
+        panel->kind = 0;
+        panel->alpha = 0.0f;
+        popup->state = 0;
+        popup->arg = arg;
+        popup->owner = owner;
+        pixels = ((u32 * (*)(s32)) * (s32 *)memAllocSlot)(0x4000);
+        *pixels = 0;
+        ((void (*)(TexInfo *, u32 *, s32, s32, s32)) * (s32 *)njSetTextureInfoSlot)(&info, pixels, 0x8902, 0x100, 0x20);
+        name = popup->names;
+        popup->list.names = name;
+        popup->list.count = 2;
+        for (i = 2; i > 0; i--, name++) {
+            ((void (*)(TexName *, TexInfo *, s32, s32)) * (s32 *)njSetTextureNameSlot)(
+                name, &info, i + 0x120, 0x40800000);
+        }
+        ((s32 (*)(TexList *)) * (s32 *)njLoadTextureSlot)(&popup->list);
+        ((void (*)(void *)) * (s32 *)memFreeSlot)(pixels);
+    } else if (popup->owner != owner) {
+        popup->arg = arg;
+        popup->owner = owner;
+        popup->state = 0;
     }
 }

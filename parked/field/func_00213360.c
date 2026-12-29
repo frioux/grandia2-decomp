@@ -1,195 +1,156 @@
-/* score 14694 - near miss, registers or instruction order differ */
-#pragma nosched
+/* score 1615 - only registers and which address halves are kept */
 #include "common.h"
+#include "ninja.h"
+#include "slots.h"
+#include "field_camera.h"
 
-extern s32 gFieldDisplay;
-extern s32 gCamDefaultScreen;
+typedef struct {
+    f32 dist;
+    f32 width;
+    f32 height;
+    f32 centreX;
+    f32 centreY;
+} Screen;
+
+typedef struct {
+    f32 unk0;
+    Screen base;
+    Screen zoomed;
+    f32 aspect;
+} FieldScreen;
+
+/* what njSetCamera takes: FieldCamera's fields from eye on */
+typedef struct {
+    NJS_VECTOR eye;
+    NJS_VECTOR dir;
+    s32 rest[10];
+} CameraView;
+
+extern FieldScreen gFieldDisplay;
+extern Screen gCamDefaultScreen;
 extern f32 D_0023AF00;
 extern f32 D_0023AF04;
 extern f32 D_0023AF08;
-extern s64 D_00245060;
-extern s64 D_00245068;
-extern s64 D_00245070;
-extern s64 D_00245078;
-extern s32 D_2492B0;
-extern s32 D_2492F0;
-extern s32 D_249300;
-extern s32 D_249328;
-extern void CamMatrixStackInit();
-extern void CamTiltModeClear();
-extern s32 (*njUnitMatrixSlot[])(s32 *);
-extern s32 (*njRotateYSlot[])(s32 *, s32);
-extern s32 (*njCalcVectorSlot[])(s32 *, s32 *, s32 *);
-extern f32 (*njCosSlot[])(s32);
-extern f32 (*njSinSlot[])(s32);
-extern f32 (*D_00101994[])(f32);
-extern f32 (*acosfSlot[])(f32);
-extern s32 (*D_00101900[])(s32);
-extern s32 (*D_0010095C[])(s32 *, s32, s64, s64);
-extern s32 (*D_00100A04[])(s32 *, s64, s64, s32);
-extern s32 (*D_00100950[])(f32, f32);
-extern s32 (*D_00100A08[])(f32);
+extern NJS_MATRIX D_002492B0;
+extern NJS_VECTOR D_002492F0;
+extern NJS_VECTOR D_00249300;
+extern CameraView D_00249328;
+extern void CamMatrixStackInit(void);
+extern void CamTiltModeClear(void);
 
-void CamApply(u8 *arg0) {
-    s32 (*temp_a1)(s32 *, s32, s64, s64);
-    f32 temp_f0;
-    f32 temp_f0_2;
-    f32 temp_f0_3;
-    f32 temp_f0_4;
-    f32 temp_f12;
-    f32 temp_f20;
-    f32 temp_f20_2;
-    f32 temp_f21;
-    f32 temp_f21_2;
-    f32 temp_f23;
-    f32 temp_f24;
-    f32 temp_f25;
-    f32 temp_f26;
-    f32 temp_f3;
-    f32 var_f0;
-    f32 var_f12;
-    f32 var_f27;
-    f32 var_f28;
-    f32 var_f29;
-    f32 var_f2;
-    s32 temp_s2;
-    double var_s0;
-    s32 var_s0_2;
-    s32 var_s2;
-    s32 var_v0;
-    s32 var_v0_2;
-    s64 temp_a2;
-    s64 temp_a3;
-    u16 temp_s1;
-    u8 *temp_s1_2;
-    u8 *temp_s4;
-    temp_s4 = arg0 + 4;
+#define RAD_TO_ANG(n) ((n) * 65536.0 / (2.0 * 3.141592))
+#define ABS(n) ((n) < 0 ? -(n) : (n))
+
+/* places the camera from where it looks, or turns it to where it looks, and sets it */
+void CamApply(FieldCamera *camera) {
+    CameraView *view = (CameraView *) camera->eye;
+    Screen *screen;
+    f32 x, y, z, dist;
+    f32 dx, dy, dz, length, flat, inv, c, c2, move;
+    NJS_MATRIX unused[2];
+    s32 pitch, yaw;
+
     CamMatrixStackInit();
-    *((s32 *) (((u8 *) (&D_2492F0)) + 4)) = 0;
-    *((s32 *) (((u8 *) (&D_2492F0)) + (-0x6D10))) = 0;
-    *((f32 *) (((u8 *) (&D_2492F0)) + 8)) = 1.0f;
-    njUnitMatrixSlot[0](&D_2492B0);
-    njRotateYSlot[0](&D_2492B0, *((s32 *) (((u8 *) arg0) + 0x58)));
-    njCalcVectorSlot[0](&D_2492B0, &D_2492F0, &D_249300);
-    temp_s1 = *((u16 *) (((u8 *) arg0) + 0));
-    temp_f21 = *((f32 *) (((u8 *) arg0) + 0x50));
-    var_f28 = *((f32 *) (((u8 *) arg0) + 0x44));
-    var_f27 = *((f32 *) (((u8 *) arg0) + 0x48));
-    var_f29 = *((f32 *) (((u8 *) arg0) + 0x4C));
-    temp_s2 = *((s32 *) (((u8 *) arg0) + 0x54));
-    if (temp_s1 & 8) {
-        temp_f20 = D_0023AF04;
-        var_s0 = (double) (temp_f20 - var_f27);
-        if (var_s0 < 0.0) {
-            var_s0 = 0.0 - var_s0;
+    D_002492F0.x = 0.0f;
+    D_002492F0.y = 0.0f;
+    D_002492F0.z = 1.0f;
+    (*(void (**)(NJS_MATRIX *)) njUnitMatrixSlot)(&D_002492B0);
+    (*(void (**)(NJS_MATRIX *, s32)) njRotateYSlot)(&D_002492B0, camera->yaw);
+    (*(void (**)(NJS_MATRIX *, NJS_VECTOR *, NJS_VECTOR *)) njCalcVectorSlot)(&D_002492B0, &D_002492F0,
+                                                                              &D_00249300);
+    x = camera->lookAt[0];
+    y = camera->lookAt[1];
+    z = camera->lookAt[2];
+    dist = camera->dist;
+    pitch = camera->pitch;
+    if (camera->flags & 8) {
+        double d = D_0023AF04 - y;
+        if (d < 0)
+            d = -d;
+        move = d;
+        if (move < 50.0f && move > 10.0f) {
+            y = (D_0023AF04 + y) * 0.5f;
+            x = (D_0023AF00 + x) * 0.5f;
+            z = (D_0023AF08 + z) * 0.5f;
+            D_0023AF04 = y;
+            D_0023AF00 = x;
+            D_0023AF08 = z;
         }
-        temp_f0 = (f32) var_s0;
-        var_v0 = temp_s1 & 2;
-        if ((temp_f0 < 50.0f) && (temp_f0 > 10.0f)) {
-            var_f27 = (temp_f20 + var_f27) * 0.5f;
-            var_f28 = (D_0023AF00 + var_f28) * 0.5f;
-            var_f29 = (D_0023AF08 + var_f29) * 0.5f;
-            D_0023AF04 = var_f27;
-            D_0023AF00 = var_f28;
-            D_0023AF08 = var_f29;
-        }
-    } else {
-        var_v0 = temp_s1 & 2;
     }
-    var_v0_2 = temp_s1 & 4;
-    if (var_v0 == 0) {
-        *((f32 *) (((u8 *) arg0) + 4)) = (f32) ((((*((f32 *) (((u8 *) (&D_249300)) + (-0x6D00)))) * njCosSlot[0](temp_s2 & 0xFFFF)) * temp_f21) + var_f28);
-        *((f32 *) (((u8 *) temp_s4) + 4)) = (f32) ((njSinSlot[0](temp_s2) * temp_f21) + var_f27);
-        *((f32 *) (((u8 *) temp_s4) + 8)) = (f32) ((((*((f32 *) (((u8 *) (&D_249300)) + 8))) * njCosSlot[0](temp_s2)) * temp_f21) + var_f29);
-        var_v0_2 = (*((u16 *) (((u8 *) arg0) + 0))) & 4;
+    if (!(camera->flags & 2)) {
+        view->eye.x = D_00249300.x * njCos(pitch & 0xFFFF) * dist + x;
+        view->eye.y = njSin(pitch) * dist + y;
+        view->eye.z = D_00249300.z * njCos(pitch) * dist + z;
     }
-    if (var_v0_2 == 0) {
-        temp_f21_2 = var_f28 - (*((f32 *) (((u8 *) arg0) + 4)));
-        temp_f26 = var_f27 - (*((f32 *) (((u8 *) temp_s4) + 4)));
-        temp_f20_2 = var_f29 - (*((f32 *) (((u8 *) temp_s4) + 8)));
-        temp_f25 = temp_f21_2 * temp_f21_2;
-        temp_f24 = temp_f20_2 * temp_f20_2;
-        temp_f0_2 = D_00101994[0]((temp_f25 + (temp_f26 * temp_f26)) + temp_f24);
-        if (!(fabsf(temp_f0_2 - (*((f32 *) (((u8 *) arg0) + 0x50)))) < 0.01f)) {
-            *((f32 *) (((u8 *) arg0) + 0x50)) = temp_f0_2;
+    if (!(camera->flags & 4)) {
+        dx = x - view->eye.x;
+        dy = y - view->eye.y;
+        dz = z - view->eye.z;
+        length = sqrtf(dx * dx + dy * dy + dz * dz);
+        if (!(fabsf(length - camera->dist) < 0.01f)) {
+            camera->dist = length;
         }
-        temp_f23 = 1.0f / temp_f0_2;
-        temp_f0_3 = temp_f26 * temp_f23;
-        temp_f3 = fabsf(temp_f0_3);
-        *((f32 *) (((u8 *) temp_s4) + 0x10)) = temp_f0_3;
-        *((f32 *) (((u8 *) temp_s4) + 0xC)) = (f32) (temp_f21_2 * temp_f23);
-        *((f32 *) (((u8 *) temp_s4) + 0x14)) = (f32) (temp_f20_2 * temp_f23);
-        if (temp_f3 < 0.99f) {
-            temp_f0_4 = D_00101994[0](temp_f25 + temp_f24);
-            var_f2 = temp_f20_2 / temp_f0_4;
-            if (var_f2 > 1.0f) {
-                var_f2 = 1.0f;
+        inv = 1.0f / length;
+        view->dir.x = dx * inv;
+        view->dir.y = dy * inv;
+        view->dir.z = dz * inv;
+        if (fabsf(view->dir.y) < 0.99f) {
+            flat = sqrtf(dx * dx + dz * dz);
+            c = dz / flat;
+            if (c > 1.0f) {
+                c = 1.0f;
             }
-            if (var_f2 < (-1.0f)) {
-                var_f2 = -1.0f;
+            if (c < -1.0f) {
+                c = -1.0f;
             }
-            if (temp_f21_2 > 0.0f) {
-                var_s0_2 = -((s32) ((((double) acosfSlot[0](-var_f2)) * ((s32) (0x81E0 << 0x2F))) / ((s32) D_00245060)));
+            if (dx > 0.0f) {
+                yaw = -(s32) RAD_TO_ANG(acosf(-c));
             } else {
-                var_s0_2 = (s32) ((((double) acosfSlot[0](-var_f2)) * ((s32) (0x81E0 << 0x2F))) / ((s32) D_00245068));
+                yaw = RAD_TO_ANG(acosf(-c));
             }
-            if (D_00101900[0]((*((s32 *) (((u8 *) arg0) + 0x58))) - var_s0_2) >= 6) {
-                *((s32 *) (((u8 *) arg0) + 0x58)) = var_s0_2;
+            if (abs(camera->yaw - yaw) >= 6) {
+                camera->yaw = yaw;
             }
-            var_f12 = temp_f0_4 * temp_f23;
-            if (var_f12 > 1.0f) {
-                var_f12 = 1.0f;
+            c2 = flat * inv;
+            if (c2 > 1.0f) {
+                c2 = 1.0f;
             }
-            if (var_f12 < (-1.0f)) {
-                var_f12 = -1.0f;
+            if (c2 < -1.0f) {
+                c2 = -1.0f;
             }
-            if (temp_f26 >= 0.0f) {
-                var_s2 = -((s32) ((((double) acosfSlot[0](var_f12)) * ((s32) (0x81E0 << 0x2F))) / ((s32) D_00245070)));
+            if (dy >= 0.0f) {
+                pitch = -(s32) RAD_TO_ANG(acosf(c2));
             } else {
-                var_s2 = (s32) ((((double) acosfSlot[0](var_f12)) * ((s32) (0x81E0 << 0x2F))) / ((s32) D_00245078));
+                pitch = RAD_TO_ANG(acosf(c2));
             }
-            if (D_00101900[0]((*((s32 *) (((u8 *) arg0) + 0x54))) - var_s2) >= 5) {
-                *((s32 *) (((u8 *) arg0) + 0x54)) = var_s2;
+            if (abs(camera->pitch - pitch) >= 5) {
+                camera->pitch = pitch;
             }
         }
     }
-    temp_a1 = D_0010095C[0];
-    *((s64 *) (((u8 *) (&D_249328)) + 0)) = (s64) (*((f32 *) (((u8 *) arg0) + 4)));
-    *((s64 *) (((u8 *) (&D_249328)) + 8)) = (s64) (*((f32 *) (((u8 *) temp_s4) + 8)));
-    *((s64 *) (((u8 *) (&D_249328)) + 0x10)) = (s64) (*((f32 *) (((u8 *) temp_s4) + 0x10)));
-    *((s64 *) (((u8 *) (&D_249328)) + 0x18)) = (s64) (*((s64 *) (((u8 *) temp_s4) + 0x18)));
-    *((s64 *) (((u8 *) (&D_249328)) + 0x20)) = (s64) (*((s64 *) (((u8 *) temp_s4) + 0x20)));
-    *((s64 *) (((u8 *) (&D_249328)) + 0x28)) = (s64) (*((s64 *) (((u8 *) temp_s4) + 0x28)));
-    temp_a2 = *((s64 *) (((u8 *) temp_s4) + 0x30));
-    temp_a3 = *((s64 *) (((u8 *) temp_s4) + 0x38));
-    *((s64 *) (((u8 *) (&D_249328)) + 0x30)) = temp_a2;
-    *((s64 *) (((u8 *) (&D_249328)) + 0x38)) = temp_a3;
-    *((f32 *) (((u8 *) (&D_249328)) + (-0x6CD8))) = (f32) ((*((f32 *) (((u8 *) (&D_249328)) + (-0x6CD8)))) + (*((f32 *) (((u8 *) arg0) + 0x60))));
-    *((f32 *) (((u8 *) (&D_249328)) + 4)) = (f32) ((*((f32 *) (((u8 *) (&D_249328)) + 4))) + (*((f32 *) (((u8 *) arg0) + 0x64))));
-    *((s64 *) (((u8 *) (&D_249328)) + 8)) = (f32) (((f32) (*((s64 *) (((u8 *) (&D_249328)) + 8)))) + (*((f32 *) (((u8 *) arg0) + 0x68))));
-    temp_a1(&D_249328, temp_a1, temp_a2, temp_a3);
-    *((s64 *) (((u8 *) (&gCamDefaultScreen)) + 0)) = (s64) (*((s64 *) (((u8 *) (&gFieldDisplay)) + 4)));
-    *((s64 *) (((u8 *) (&gCamDefaultScreen)) + 8)) = (s64) (*((s64 *) (((u8 *) (&gFieldDisplay)) + 0xC)));
-    *((s32 *) (((u8 *) (&gCamDefaultScreen)) + 0x10)) = (s32) (*((s32 *) (((u8 *) (&gFieldDisplay)) + 0x14)));
-    temp_s1_2 = (&gFieldDisplay) + 0x18;
-    D_00100A04[0](&gCamDefaultScreen, *((s64 *) (((u8 *) (&gFieldDisplay)) + 4)), *((s64 *) (((u8 *) (&gFieldDisplay)) + 0xC)), *((s32 *) (((u8 *) (&gFieldDisplay)) + 0x14)));
-    if ((*((u16 *) (((u8 *) arg0) + 0))) & 0x10) {
-        temp_f12 = *((f32 *) (((u8 *) arg0) + 0x5C));
-        D_00100950[0](temp_f12, temp_f12 * (*((f32 *) (((u8 *) (&gFieldDisplay)) + 0x2C))));
-        var_f0 = (f32) (*((s64 *) (((u8 *) (&gFieldDisplay)) + 4)));
+    D_00249328 = *view;
+    D_00249328.eye.x += *(f32 *) &camera->unk60;
+    D_00249328.eye.y += *(f32 *) &camera->unk64;
+    D_00249328.eye.z += *(f32 *) &camera->unk68;
+    (*(void (**)(CameraView *)) njSetCameraSlot)(&D_00249328);
+    gCamDefaultScreen = gFieldDisplay.base;
+    (*(void (**)(Screen *)) njSetScreenSlot)(&gCamDefaultScreen);
+    screen = &gFieldDisplay.zoomed;
+    if (camera->flags & 0x10) {
+        njSetAspect(camera->zoom, camera->zoom * gFieldDisplay.aspect);
+        gFieldDisplay.zoomed.dist = gFieldDisplay.base.dist;
     } else {
-        D_00100950[0](1.0f, *((f32 *) (((u8 *) (&gFieldDisplay)) + 0x2C)));
-        var_f0 = (*((f32 *) (((u8 *) arg0) + 0x5C))) * ((f32) (*((s64 *) (((u8 *) (&gFieldDisplay)) + 4))));
+        njSetAspect(1.0f, gFieldDisplay.aspect);
+        gFieldDisplay.zoomed.dist = camera->zoom * gFieldDisplay.base.dist;
     }
-    *((f32 *) (((u8 *) (&gFieldDisplay)) + 0x18)) = var_f0;
-    *((f32 *) (((u8 *) temp_s1_2) + 4)) = (f32) (*((f32 *) (((u8 *) (&gCamDefaultScreen)) + 4)));
-    *((f32 *) (((u8 *) temp_s1_2) + 8)) = (f32) (*((s64 *) (((u8 *) (&gCamDefaultScreen)) + 8)));
-    *((f32 *) (((u8 *) temp_s1_2) + 0xC)) = (f32) (*((f32 *) (((u8 *) (&gCamDefaultScreen)) + 0xC)));
-    *((s32 *) (((u8 *) temp_s1_2) + 0x10)) = (s32) (*((s32 *) (((u8 *) (&gCamDefaultScreen)) + 0x10)));
-    D_00100A08[0](*((f32 *) (((u8 *) (&gFieldDisplay)) + 0x18)));
-    D_0023AF00 = var_f28;
-    D_0023AF04 = var_f27;
-    D_0023AF08 = var_f29;
+    screen->width = gCamDefaultScreen.width;
+    screen->height = gCamDefaultScreen.height;
+    screen->centreX = gCamDefaultScreen.centreX;
+    screen->centreY = gCamDefaultScreen.centreY;
+    (*(void (**)(f32)) njSetScreenDistSlot)(screen->dist);
+    D_0023AF00 = x;
+    D_0023AF04 = y;
+    D_0023AF08 = z;
     CamTiltModeClear();
     NO_TAIL_CALL();
 }

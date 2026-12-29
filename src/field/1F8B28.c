@@ -36,7 +36,7 @@ extern s32 PartTexAlloc(s32);
 extern s32 func_0021F500(s32);
 
 /* lays out the field's memory: each subsystem takes its share of one arena */
-void func_001F8B28(void) {
+void FieldMemLayoutInit(void) {
     s32 next;
 
     func_00208A78();

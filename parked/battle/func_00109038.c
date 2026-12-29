@@ -1,4 +1,4 @@
-/* Parked: score 125. The battle frame loop; one wait loop keeps its pointer in another register. */
+/* Parked: score 75. The battle frame loop; the first wait loop is not aligned as on the disc. */
 #include "common.h"
 #include "slots.h"
 
@@ -60,7 +60,7 @@ extern void BtlDraw(void);
 extern void FxTraceDraw(void);
 extern void ScreenEffectDraw(void);
 extern void EnvStageDraw(void);
-extern void func_0012CA30(void);
+extern void PtclBtlDustDraw(void);
 extern void BtlDropObjsDraw(void);
 extern void FxHitDraw(void);
 extern void BtlSparksDraw(void);
@@ -166,7 +166,7 @@ s32 BtlMainLoop(void) {
     FxTraceDraw();
     ScreenEffectDraw();
     EnvStageDraw();
-    func_0012CA30();
+    PtclBtlDustDraw();
     BtlDropObjsDraw();
     ((void (*)(void)) *(s32 *)njFogDisableSlot)();
     FxHitDraw();
@@ -239,7 +239,12 @@ s32 BtlMainLoop(void) {
     }
     if (btlMovieReady == 0) {
         if (btlFlags & 0x200000) {
-            WaitVsync();
+            if (btlElapsedVblanks <= 0) {
+            wait:
+                if (btlElapsedVblanks <= 0) {
+                    goto wait;
+                }
+            }
         }
     } else {
         WaitVsync();

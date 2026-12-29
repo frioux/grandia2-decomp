@@ -149,6 +149,17 @@ static int no_slot(const char *line) {
            !strncmp(line, "\ttrunc.w.s\t", 11);
 }
 
+/* Whether `line`, which follows `before`, stores the float register that `before`
+ * converted to an integer: the pair is one to the original assembler, which
+ * never puts the store into a slot. */
+static int stores_converted(const char *before, const char *line) {
+    if (strncmp(before, "\tcvt.w.s ", 9) && strncmp(before, "\tcvt.w.s\t", 9) && strncmp(before, "\ttrunc.w.s\t", 11)) return 0;
+    const char *reg = strchr(before, '$');
+    const char *comma = reg ? strchr(reg, ',') : NULL;
+    if (!comma || (strncmp(line, "\ts.s\t", 5) && strncmp(line, "\tswc1\t", 6))) return 0;
+    return !strncmp(strchr(line, '$') ? strchr(line, '$') : line, reg, comma + 1 - reg);
+}
+
 /* A jump or branch line; with `likely` false, not one that annuls its slot. */
 static int is_branch(const char *line, int likely) {
     static const char *const annuls[] = {"bc1fl", "bc1tl", "beql", "bnel", "blezl", "bgtzl", "bltzl", "bgezl"};
@@ -161,6 +172,25 @@ static int is_branch(const char *line, int likely) {
                                (n == 4 && !strncmp(line + 2, "alr", 3));
     for (size_t i = 0; !likely && i < sizeof annuls / sizeof *annuls; i++)
         if (strlen(annuls[i]) == n && !strncmp(line + 1, annuls[i], n)) return 0;
+    return 1;
+}
+
+/* Whether two instructions, plain ones on registers, can change places: neither
+ * writes a register that the other names. A store or a comparison is not plain. */
+static int independent(const char *a, const char *b) {
+    static const char *const plain[] = {"add.s", "sub.s", "mul.s", "mov.s", "neg.s", "abs.s", "addu", "subu", "and", "or", "xor", "move", "sll", "srl", "sra"};
+    size_t n = a[0] == '\t' ? strcspn(a + 1, "\t\n") : 0;
+    int found = 0;
+    for (size_t i = 0; i < sizeof plain / sizeof *plain; i++) found |= strlen(plain[i]) == n && !strncmp(a + 1, plain[i], n);
+    if (!found) return 0;
+    const char *lines[] = {a, b};
+    for (int i = 0; i < 2; i++) {
+        const char *reg = strchr(lines[i], '$'), *other = lines[!i], *stop = strchr(other, '\n');
+        size_t len = reg ? strcspn(reg, ",\n") : 0;
+        if (!len || !stop) return 0;
+        for (const char *at = other; (at = memchr(at, '$', stop - at)); at++)
+            if (!strncmp(at, reg, len) && strcspn(at, ",)\n") == len) return 0;
+    }
     return 1;
 }
 
@@ -184,7 +214,8 @@ static int volatile_slots_marked(const char *code) {
  * and square root: every one on the disc (all seven files) has them, even two
  * divides in a row, a workaround for the R5900's divide unit. A float
  * instruction gcc itself put in a slot goes back in front of its branch (a
- * branch-likely annuls its slot, so those are left alone). The later compiler
+ * branch-likely annuls its slot, so those are left alone), and the instruction
+ * before it takes the slot of a call if it can. The later compiler
  * (`later`) writes the two nops itself. Returns the new text. */
 static char *slot_rules(char *text, size_t *len, int volatile_slots, int later) {
     static const char open[] = "\t.set\tnoreorder\n\t.set\tnomacro\n";
@@ -195,6 +226,7 @@ static char *slot_rules(char *text, size_t *len, int volatile_slots, int later) 
     if (!f) return text;
     const char *end = text + *len;
     int stays = 0, ei = 0; /* the line before must not move into a slot; was an ei */
+    const char *before = "";
     for (const char *line = text; line < end;) {
         const char *next = memchr(line, '\n', end - line);
         next = next ? next + 1 : end;
@@ -203,11 +235,15 @@ static char *slot_rules(char *text, size_t *len, int volatile_slots, int later) 
             const char *slot = branch < end ? memchr(branch, '\n', end - branch) : NULL;
             const char *after = slot ? memchr(slot + 1, '\n', end - slot - 1) : NULL;
             if (after && is_branch(branch, 0) && no_slot(slot + 1)) {
+                int call = !strncmp(branch, "\tjal\t", 5) && branch[5] != '$';
+                size_t moved = call && independent(before, slot + 1) ? line - before : 0;
+                if (moved) fseek(f, -(long)moved, SEEK_CUR);
                 if (!later && is_divide(slot + 1)) fputs("\tnop\n\tnop\n", f);
                 fwrite(slot + 1, 1, after - slot, f);
                 fwrite(line, 1, slot + 1 - line, f);
-                fputs("\tnop\n", f);
+                moved ? fwrite(before, 1, moved, f) : fputs("\tnop\n", f);
                 line = after + 1;
+                before = "";
                 stays = ei = 0;
                 continue;
             }
@@ -220,9 +256,10 @@ static char *slot_rules(char *text, size_t *len, int volatile_slots, int later) 
         } else {
             fwrite(line, 1, next - line, f);
         }
-        stays = no_slot(line) || (!volatile_slots && !strncmp(line, unmark, sizeof unmark - 1)) ||
+        stays = no_slot(line) || stores_converted(before, line) || (!volatile_slots && !strncmp(line, unmark, sizeof unmark - 1)) ||
                 (!volatile_slots && ei && !strncmp(line + strspn(line, " \t"), "#NO_APP\n", 8));
         ei = !strncmp(line, "\tei\n", 4);
+        before = line;
         line = next;
     }
     fclose(f);
@@ -267,9 +304,37 @@ static char *return_after_mtc1(char *text, size_t *len) {
     return out;
 }
 
+/* Takes out the strings of NUMBER_STRINGS (include/common.h), which are there
+ * to be counted, not to be stored. Changes `text` in place. */
+static char *drop_counted_strings(char *text, size_t *len) {
+    static const char align[] = "\t.align\t3\n$LC", string[] = ":\n\t.ascii\t\"@before ";
+    if (!strstr(text, string)) return text;
+    char *at = text;
+    for (const char *line = text, *stop = text + *len; line < stop;) {
+        if (!strncmp(line, align, sizeof align - 1)) {
+            const char *colon = line + sizeof align - 1;
+            while (isdigit((unsigned char)*colon)) colon++;
+            if (!strncmp(colon, string, sizeof string - 1)) {
+                line = strchr(colon + sizeof string - 1, '\n') + 1;
+                continue;
+            }
+        }
+        const char *end = memchr(line, '\n', stop - line);
+        end = end ? end + 1 : stop;
+        size_t n = end - line;
+        memmove(at, line, n);
+        at += n;
+        line = end;
+    }
+    *at = 0;
+    *len = at - text;
+    return text;
+}
+
 /* Everything done to the compiler's assembly before it is assembled, but the
  * jump tables. */
 static char *fixups(char *text, size_t *len, int volatile_slots, int later) {
+    text = drop_counted_strings(text, len);
     text = hazard_nops(text, len);
     text = slot_rules(text, len, volatile_slots, later);
     text = return_after_mtc1(text, len);

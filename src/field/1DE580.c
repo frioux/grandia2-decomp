@@ -14,7 +14,7 @@ extern s32 mapPolyHitFlags;
 
 s32 MapHtaHitArea(Vec3 *, Vec3 *, void *, f32);
 
-void *func_001DE580(f32 *v, Vec3 *pos, f32 r) {
+void *MapCollSlideHtas(f32 *v, Vec3 *pos, f32 r) {
     Vec3 cur;
     s32 hits, i, n, hit;
     void *floor, *poly;

@@ -15,15 +15,15 @@ s32 SndSetLoop(s32 sound, s32 on) {
         for (i = 0; i < gSndManager.emitterCount; i++) {
             SndEmitter *e = &gSndManager.emitters[i];
 
-            if (e->sound == sound) {
+            if (e->id == sound) {
                 if (on != 0) {
                     if (e->flags & 1) {
                         return 1;
                     }
-                    e->unk6 = 0;
+                    e->state = 0;
                     e->flags |= 1;
                 } else {
-                    e->unk6 = 0;
+                    e->state = 0;
                     {
                         s32 mask = ~1;
                         e->flags &= mask;
