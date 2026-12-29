@@ -130,7 +130,7 @@ void BtlChrStateKo(Actor *actor) {
                 MemberData *own = actor->data;
 
                 actor->item = 0;
-                ActorCalcPartySheet(actor, &actor->name, own->level);
+                ActorCalcPartySheet(actor, &actor->name, own->sheetKind);
                 FxHitSpawn(2, actor->index, UnitPartPosition(actor->index, 1), 0);
                 actor->step = 0;
                 actor->state++;

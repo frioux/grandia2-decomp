@@ -32,7 +32,10 @@ typedef struct {
     s32 state;          /* +0x48 0x40 and up while on the field */
     u8 pad4C[0xC];
     u32 target;         /* +0x58 index of the unit aimed at */
-    u8 pad5C[0x24];
+    u8 pad5C[0x14];
+    f32 height;         /* +0x70 */
+    s32 skill;          /* +0x74 an enemy's */
+    u8 pad78[8];
     f32 position[3];    /* +0x80 */
     u8 pad8C[0x1C];
     s32 facing;         /* +0xA8 an angle, 0x10000 to the turn */

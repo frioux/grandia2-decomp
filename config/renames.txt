@@ -8510,3 +8510,5 @@ battle func_00135F80 IpAuraEdge gives the two edge points of the aura strip roun
 battle D_00167F30 btlIpBarSprites the sprites IpTurnBarDraw draws the turn bar from
 battle D_00168070 btlIpIconFrameSprite frame drawn behind each unit's icon in IpTurnBarDraw
 battle D_0016CC08 btlFontSpans first column and width of each narrow character, read by TextGlyphDecode
+field func_001D9200 ChrTenantOpFidget a tenant command that shakes (mode 3), hops aside (4) or spins (5) the character in place
+field D_00246DA8 gChrTenantFidgetSign flips between 1 and -1 and gives the direction of ChrTenantOpFidget's shake

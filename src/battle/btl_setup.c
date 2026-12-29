@@ -591,7 +591,7 @@ void BtlForceVictory(void) {
             {
                 s32 id = unit->index;
 
-                unit->nextState = 0x80;
+                unit->queued = 0x80;
                 unit->nextStep = 1;
                 BtlHudComboPopupAdd(id);
             }
@@ -620,7 +620,7 @@ void BtlForceVictory(void) {
                 if (unit->life >= 0x80) {
                     BtlUnitSetState(unit, 0x82);
                 } else {
-                    unit->nextState = 0x82;
+                    unit->queued = 0x82;
                     unit->nextStep = 0;
                 }
                 unit->target = first;

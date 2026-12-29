@@ -18,7 +18,8 @@ typedef struct {
 /* btlUnits: 4 members, 8 enemies. `data` depends on which it is. */
 typedef struct Actor {
     s32 index;              /* +0x0 */
-    u8 unk4[8];
+    u8 unk4[4];
+    s32 visible;            /* +0x8: bit 0 */
     f32 fade;               /* +0xC */
     u8 unk10[0x10];
     void *keys;             /* +0x20 */
@@ -59,8 +60,8 @@ typedef struct Actor {
     f32 rate;
     s32 unkD0;
     f32 unkD4;
-    u8 unkD8[4];
-    s32 nextState;          /* +0xDC: taken when the reaction is over */
+    s32 halted;             /* +0xD8 */
+    s32 queued;             /* +0xDC: the state it goes to next */
     s32 nextStep;           /* +0xE0 */
     f32 resume;             /* +0xE4 */
     u8 unkE8[0x1C];
@@ -73,8 +74,8 @@ typedef struct Actor {
     s32 *unk11C;
     void *data;             /* +0x120 */
     s32 name;               /* +0x124: the sheet of numbers begins here */
-    s32 unk128;
-    s32 unk12C;
+    s32 unk128;             /* a member's level */
+    s32 unk12C;             /* a member's experience */
     s32 maxHealth;          /* +0x130 */
     s32 health;
     s32 maxPoints;          /* +0x138 */
@@ -84,13 +85,18 @@ typedef struct Actor {
     u8 unk148[0x10];
     s32 agility;            /* +0x158 */
     s32 moveSpeed;
-    u8 unk160[0x10];
+    s32 held[4];            /* +0x160: items carried into the fight; the six
+                             * from here on are what is equipped */
     s32 item;               /* +0x170: worn, an index in gItems */
-    u8 unk174[0x4C];
+    s32 egg;                /* +0x174: from 700, the egg whose spells it casts */
+    u8 unk178[0x48];
     s32 status;             /* +0x1C0 */
-    u8 unk1C4[0x3C];
+    u8 unk1C4[0x24];
+    s32 tactics;            /* +0x1E8: how it fights on its own; 0: takes orders */
+    u8 unk1EC[0x14];
     s32 patience;           /* +0x200 */
-    u8 unk204[0x14];
+    u8 unk204[4];
+    s32 boosts[4];          /* +0x208: the stat changes shown over it */
     s32 turns;              /* +0x218: left of a bad status */
     u8 unk21C[0x28];
     s32 combo;              /* +0x244 */
@@ -135,7 +141,7 @@ typedef struct {
 typedef struct {
     s32 character;          /* 1 and up */
     u8 unk4[0xC];
-    s32 level;              /* +0x10 */
+    s32 sheetKind;          /* +0x10: for ActorCalcPartySheet */
     u8 unk14[0x24];
     Motion *motions[14];    /* +0x38 */
     void *events[14];       /* +0x70 */
