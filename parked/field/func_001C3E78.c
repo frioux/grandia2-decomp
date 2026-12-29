@@ -1,5 +1,5 @@
-/* Score 75: two saved registers swapped (the save data and the selling flag) and the order of the two argument
-   set-ups before the first call. The if with two identical arms is there for register allocation. */
+/* Score 50: the order of the two argument set-ups before the first call (a sine and cosine).
+   The if with two identical arms is a matching quirk for register allocation. */
 #include "common.h"
 
 typedef struct  {
@@ -88,13 +88,15 @@ void ShopDrawTotals(void) {
     f32 a;
     f32 b;
     SaveItems *save;
-    s32 selling = D_00246BCC;
-    MovingWindow *window = gMovingWindows;
+    s32 selling;
+    MovingWindow *window;
     s32 i;
 
     sprite.tanim = D_00238370;
+    window = gMovingWindows;
     save = gSaveData;
     sprite.tlist = &gMenuTexList;
+    selling = D_00246BCC;
     sprite.ang = 0;
     sprite.sx = 1.0f;
     sprite.sy = 1.0f;

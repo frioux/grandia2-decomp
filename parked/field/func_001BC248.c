@@ -1,4 +1,5 @@
-/* Score 597: 2 instructions shorter than the disc. */
+/* Score 687: the disc reads the corner pointer before the second and third floats; the vertex stores
+   are ordered differently. */
 #include "common.h"
 #include "field_draw.h"
 
@@ -14,28 +15,6 @@ typedef struct {
 
 extern void DrawTriangle2DScaled(NJS_POINT2COL *poly, s32 n, f32 pri, u32 attr);
 
-static inline void InitPoly(NJS_POINT2COL *poly, void *p, void *col, void *tex) {
-    poly->p = p;
-    poly->col = col;
-    poly->tex = tex;
-    poly->num = 4;
-}
-
-static inline void SetColors(NJS_POINT2COL *poly, u32 a, u32 b, u32 c, u32 d) {
-    ((u32 *)poly->col)[0] = a;
-    ((u32 *)poly->col)[1] = b;
-    ((u32 *)poly->col)[2] = c;
-    ((u32 *)poly->col)[3] = d;
-}
-
-static inline void CopyColors(u32 *dst, u32 *src) {
-    s32 i;
-
-    for (i = 0; i < 4; i++) {
-        dst[i] = src[i];
-    }
-}
-
 void func_001BC248(Gradient *gradient) {
     Gradient g = *gradient;
     NJS_POINT2COL poly;
@@ -46,16 +25,16 @@ void func_001BC248(Gradient *gradient) {
     f32 y;
     f32 r;
     f32 b;
-    s32 temp_new;
+    u32 temp;
     poly.col = col;
     poly.p = p;
     poly.tex = tex;
     poly.num = 4;
     ((Argb8 *) poly.col)[0].all = g.color[0];
     ((Argb8 *) poly.col)[1].all = g.color[1];
-    temp_new = g.color[3];
+    temp = g.color[3];
     ((Argb8 *) poly.col)[2].all = g.color[2];
-    ((Argb8 *) poly.col)[3].all = temp_new;
+    ((Argb8 *) poly.col)[3].all = temp;
     ((u8 *) poly.col)[3] *= 1.0;
     ((u8 *) poly.col)[7] *= 1.0;
     ((u8 *) poly.col)[11] *= 1.0;
@@ -64,12 +43,9 @@ void func_001BC248(Gradient *gradient) {
     y = g.y;
     r = g.width + x;
     b = y + g.height;
-    do {
-    }
-    while (0);
-    poly.p[0].y = (poly.p[1].y = y);
-    poly.p[1].x = (poly.p[3].x = r);
-    poly.p[2].y = (poly.p[3].y = b);
-    poly.p[0x2].x = (poly.p[2].x = x);
+    poly.p[0].y = poly.p[1].y = y;
+    poly.p[1].x = poly.p[3].x = r;
+    poly.p[2].y = poly.p[3].y = b;
+    poly.p[0].x = poly.p[2].x = x;
     DrawTriangle2DScaled(&poly, 2, -15.9f, 0x62);
 }

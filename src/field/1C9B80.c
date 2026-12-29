@@ -50,3 +50,65 @@ s32 func_001C9B80(s32 member) {
     }
     return total;
 }
+
+typedef struct {
+    s8 skill;
+    s8 level;
+    s16 need;
+} SkillSlot001C9C00;
+
+typedef struct {
+    SkillSlot001C9C00 slot[18];
+} SkillBook001C9C00;
+
+typedef struct {
+    u8 pad0[0x38];
+    s16 cost[0x1A];
+} Skill001C9C00;
+
+typedef struct {
+    u8 pad0[0xC];
+    s32 points;
+} SaveData001C9C00;
+
+extern SaveData001C9C00 *gSaveData;
+extern Skill001C9C00 *D_0023A37C;
+
+/* raise the level of a skill in a skill book, paid for with skill points */
+s32 SkillBookLevelUp(s16 id, s16 slot) {
+    Member001C9B80 *items = mapModelTable;
+    SaveData001C9C00 *save = gSaveData;
+    SkillBook001C9C00 *books = (SkillBook001C9C00 *) D_0023A374;
+    Skill001C9C00 *skills = D_0023A37C;
+    Member001C9B80 *item;
+    s32 total;
+    s32 i;
+    s32 level;
+    s32 cost;
+
+    item = &items[id];
+    cost = item->item;
+    if (cost == 0xFFFFFFFF) {
+        return -1;
+    }
+    books = &books[((Item001C9B80 *) ((u8 *) items + cost))->kind];
+    skills = &skills[books->slot[slot].skill];
+    total = 0;
+    for (i = 0; i < 18; i++) {
+        total += books->slot[i].level;
+    }
+    level = books->slot[slot].level;
+    if (level >= 5) {
+        return -1;
+    }
+    cost = skills->cost[level];
+    if (save->points < cost) {
+        return -1;
+    }
+    if (total < books->slot[slot].need) {
+        return -1;
+    }
+    save->points -= cost;
+    books->slot[slot].level++;
+    return 1;
+}
