@@ -2,14 +2,8 @@
 #pragma oldas
 #include "common.h"
 #include "field_occ.h"
+#include "field_model.h"
 #include "slots.h"
-
-typedef struct {
-    u8 unk0[0x4];
-    u32 flags;
-    u8 unk8[0x28];
-    void *child;
-} SwPart;
 
 typedef struct {
     u8 unk0[0x4];
@@ -67,7 +61,6 @@ typedef struct {
 typedef f32 Vec4[4] __attribute__((aligned(16)));
 
 SwModel *FldObjGet(s32);
-SwPart *ChrModelFindPart(void *, s32);
 void OccPartTreeSetFlags(void *, s32, s32);
 void *EvtAreaGet(s32);
 void EvtAreaEnable(void *);
@@ -126,7 +119,7 @@ void OccSwitchForward(OccEntry *o) {
     SwModel *c;
     SwChr *m;
     SwEnemy *n;
-    SwPart *e;
+    FieldNode *e;
     /* The camera cases share their buffers; declaring them here gives the
      * original's stack layout. */
     Vec4 v0;
@@ -149,7 +142,7 @@ void OccSwitchForward(OccEntry *o) {
                     for (i = s->part; i <= s->last; i++) {
                         e = ChrModelFindPart(c, i);
                         if (e != 0) {
-                            e->flags |= 8;
+                            e->state |= 8;
                             if (o->flags & 0x200) {
                                 if (e->child != 0) {
                                     OccPartTreeSetFlags(e->child, 8, 0);
@@ -212,7 +205,7 @@ void OccSwitchForward(OccEntry *o) {
                     for (i = s->part; i <= s->last; i++) {
                         e = ChrModelFindPart(m->model, i);
                         if (e != 0) {
-                            e->flags |= 8;
+                            e->state |= 8;
                             if (o->flags & 0x200) {
                                 if (e->child != 0) {
                                     OccPartTreeSetFlags(e->child, 8, 0);
@@ -237,7 +230,7 @@ void OccSwitchForward(OccEntry *o) {
                     for (i = s->part; i <= s->last; i++) {
                         e = ChrModelFindPart(n->model, i);
                         if (e != 0) {
-                            e->flags |= 8;
+                            e->state |= 8;
                             if (o->flags & 0x200) {
                                 if (e->child != 0) {
                                     OccPartTreeSetFlags(e->child, 8, 0);
@@ -334,7 +327,7 @@ void OccSwitchForward(OccEntry *o) {
                     for (i = s->part; i <= s->last; i++) {
                         e = ChrModelFindPart(c, i);
                         if (e != 0) {
-                            e->flags &= ~8;
+                            e->state &= ~8;
                             if (o->flags & 0x200) {
                                 if (e->child != 0) {
                                     OccPartTreeSetFlags(e->child, 8, 1);
@@ -393,7 +386,7 @@ void OccSwitchForward(OccEntry *o) {
                     for (i = s->part; i <= s->last; i++) {
                         e = ChrModelFindPart(m->model, i);
                         if (e != 0) {
-                            e->flags &= ~8;
+                            e->state &= ~8;
                             if (o->flags & 0x200) {
                                 if (e->child != 0) {
                                     OccPartTreeSetFlags(e->child, 8, 1);
@@ -418,7 +411,7 @@ void OccSwitchForward(OccEntry *o) {
                     for (i = s->part; i <= s->last; i++) {
                         e = ChrModelFindPart(n->model, i);
                         if (e != 0) {
-                            e->flags &= ~8;
+                            e->state &= ~8;
                             if (o->flags & 0x200) {
                                 if (e->child != 0) {
                                     OccPartTreeSetFlags(e->child, 8, 1);
@@ -528,7 +521,7 @@ void OccSwitchForward(OccEntry *o) {
                     for (i = s->part; i <= s->last; i++) {
                         e = ChrModelFindPart(c, i);
                         if (e != 0) {
-                            e->flags ^= 8;
+                            e->state ^= 8;
                             if (o->flags & 0x200) {
                                 if (e->child != 0) {
                                     OccPartTreeSetFlags(e->child, 8, 2);
@@ -593,7 +586,7 @@ void OccSwitchForward(OccEntry *o) {
                     for (i = s->part; i <= s->last; i++) {
                         e = ChrModelFindPart(m->model, i);
                         if (e != 0) {
-                            e->flags ^= 8;
+                            e->state ^= 8;
                             if (o->flags & 0x200) {
                                 if (e->child != 0) {
                                     OccPartTreeSetFlags(e->child, 8, 2);
@@ -618,7 +611,7 @@ void OccSwitchForward(OccEntry *o) {
                     for (i = s->part; i <= s->last; i++) {
                         e = ChrModelFindPart(n->model, i);
                         if (e != 0) {
-                            e->flags ^= 8;
+                            e->state ^= 8;
                             if (o->flags & 0x200) {
                                 if (e->child != 0) {
                                     OccPartTreeSetFlags(e->child, 8, 2);

@@ -2,11 +2,6 @@
 #include "field_debug.h"
 #include "field_party.h"
 
-typedef struct {
-    u8 pad0[2];
-    s16 count;
-} Party;
-
 extern char *gDebugOffOn[];
 extern s32 gDebugPartyCursor;
 extern s32 gDebugPartyMapColl;
@@ -16,7 +11,6 @@ extern s32 gDebugPartyMemberId;
 extern s32 gDebugPartyAddMode;
 extern s8 gFieldCollisionMode;
 extern u8 gDebugDispFlags;
-extern Party gParty;
 extern char gDebugCollisionNoneText[];
 extern char gDebugPartyAddText[];
 extern char gDebugPartyRemoveText[];

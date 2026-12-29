@@ -8,40 +8,6 @@
 
 typedef f32 Vec4[4] __attribute__((aligned(16)));
 
-typedef struct {
-    s32 unk0;
-    u32 flags;
-    s32 unk8;
-    f32 pos[3];
-    s32 rot[3];
-    f32 scale[3];
-    u8 unk30[0x2];
-    u16 drawFlags;
-    u8 unk34[0x2];
-    u16 unk36;
-    u16 attr;
-    u16 gsFlags;
-    f32 color[3];
-    f32 ambient[3];
-    f32 cullSphere[4];
-} GphPart;
-
-typedef struct {
-    s32 unk0;
-    s32 flags;
-    f32 pos[3];
-    s32 rot[3];
-    f32 scale[3];
-    u16 partCount;
-    u8 unk2E[0x4];
-    u16 drawFlags;
-    void *parts;
-    u8 unk38[0x1C];
-    f32 cullSphere[4];
-    s32 motionMode;
-    f32 blend;
-} GphModel;
-
 struct OccCond;
 
 struct OccEntry;
@@ -60,13 +26,11 @@ typedef union VecU {
     s16 h[6];
 } VecU;
 
-GphModel *FldObjGet(s32);
-GphPart *ChrModelFindPart(GphModel *, s32);
+ChrModel *FldObjGet(s32);
 void ChrObjGetRotationOccOp(void *, f32 *);
 void ObjGetRotationOccOp(void *, f32 *);
 EvtArea *EvtAreaGet(s32);
 TenantChr *ChrTenantGet(s32);
-FieldActor *PartyGetMemberById(s16);
 OccBg *FldBgFindById(s16);
 void FldLensFlareSetOn(s32);
 void FldLensFlareGet(s16 *, s16 *, f32 *, f32 *);
@@ -585,8 +549,8 @@ case 2: {
 
 void OccScaleForwardStart(OccEntry *obj) {
     OccTween *s = (OccTween *)((u8 *)(obj) + 0x20);
-    GphModel *e;
-    GphPart *e2;
+    ChrModel *e;
+    FieldNode *e2;
     EvtArea *e3;
     OccBg *e4;
 

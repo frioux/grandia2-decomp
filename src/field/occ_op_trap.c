@@ -31,40 +31,6 @@ typedef struct {
     s16 state;
 } OccVis;
 
-typedef struct {
-    s32 unk0;
-    u32 flags;
-    s32 unk8;
-    f32 pos[3];
-    s32 rot[3];
-    f32 scale[3];
-    u8 unk30[0x2];
-    u16 drawFlags;
-    u8 unk34[0x2];
-    u16 unk36;
-    u16 attr;
-    u16 gsFlags;
-    f32 color[3];
-    f32 ambient[3];
-    f32 cullSphere[4];
-} GphPart;
-
-typedef struct {
-    s32 unk0;
-    s32 flags;
-    f32 pos[3];
-    s32 rot[3];
-    f32 scale[3];
-    u16 partCount;
-    u8 unk2E[0x4];
-    u16 drawFlags;
-    void *parts;
-    u8 unk38[0x1C];
-    f32 cullSphere[4];
-    s32 motionMode;
-    f32 blend;
-} GphModel;
-
 void OccEnd(OccEntry *);
 extern s32 ScriptFlagTestBit(s32, s32, s32);
 extern TrapStat *gMembers;
@@ -76,12 +42,11 @@ void SndPlay(s32, s32);
 void FldObjMoveVelocityDirect(void *, f32 *, s32, f32);
 extern s32 gCamAnglePitch;
 extern s32 gCamAngleYaw;
-GphModel *FldObjGet(s32);
-GphPart *ChrModelFindPart(GphModel *, s32);
+ChrModel *FldObjGet(s32);
 s32 EvtAreaGetResult(s32);
 s32 CamScrStart(s32);
 extern f32 occObjParamSlots[];
-void ChrModelSetPartsHidden(GphModel *, s32);
+void ChrModelSetPartsHidden(ChrModel *, s32);
 TenantChr *ChrTenantGet(s32);
 FieldActor *PartyGetMemberById(s32);
 void ChrTenantAiSetMode(TenantChr *, s32);
@@ -305,22 +270,22 @@ void OccCamAngleHideForward(OccEntry *o) {
     if (s->state != show) {
         s->state = show;
         if (o->flags & 0x100) {
-            GphModel *m = FldObjGet(s->id);
+            ChrModel *m = FldObjGet(s->id);
             if (m != 0) {
                 for (i = s->part; i <= s->last; i++) {
-                    GphPart *p = ChrModelFindPart(m, i);
+                    FieldNode *p = ChrModelFindPart(m, i);
                     if (p != 0) {
                         if (show == 0) {
-                            p->flags |= 8;
+                            p->state |= 8;
                         } else {
-                            p->flags &= ~8;
+                            p->state &= ~8;
                         }
                     }
                 }
             }
         } else {
             for (i = 0; i <= s->last; i++) {
-                GphModel *m = FldObjGet(s->id + i);
+                ChrModel *m = FldObjGet(s->id + i);
                 if (m != 0) {
                     if (show == 0) {
                         m->flags |= 8;
@@ -350,7 +315,7 @@ static inline s32 MaxOf2(s32 a, s32 b) {
 
 void OccShakeForwardStart(OccEntry *o) {
     OccShake *s = (( OccShake *)((u8 *)(o) + 0x20));
-    GphModel *e;
+    ChrModel *e;
     s32 i;
     s32 m;
     s32 t;
@@ -361,20 +326,20 @@ void OccShakeForwardStart(OccEntry *o) {
         return;
     }
     if (s->part != 0) {
-        GphPart *n = ChrModelFindPart(e, s->part);
-        s->base[0] = n->rot[0];
-        s->base[1] = n->rot[1];
-        s->base[2] = n->rot[2];
-        s->rot[0] = n->rot[0];
-        s->rot[1] = n->rot[1];
-        s->rot[2] = n->rot[2];
+        FieldNode *n = ChrModelFindPart(e, s->part);
+        s->base[0] = n->angle[0];
+        s->base[1] = n->angle[1];
+        s->base[2] = n->angle[2];
+        s->rot[0] = n->angle[0];
+        s->rot[1] = n->angle[1];
+        s->rot[2] = n->angle[2];
     } else {
-        s->base[0] = e->rot[0];
-        s->base[1] = e->rot[1];
-        s->base[2] = e->rot[2];
-        s->rot[0] = e->rot[0];
-        s->rot[1] = e->rot[1];
-        s->rot[2] = e->rot[2];
+        s->base[0] = e->ang[0];
+        s->base[1] = e->ang[1];
+        s->base[2] = e->ang[2];
+        s->rot[0] = e->ang[0];
+        s->rot[1] = e->ang[1];
+        s->rot[2] = e->ang[2];
     }
     o->timer = 1;
     m = 0;
@@ -419,8 +384,8 @@ void OccShakeForwardStart(OccEntry *o) {
 
 void OccShakeForward(OccEntry *o) {
     OccShake *s = (( OccShake *)((u8 *)(o) + 0x20));
-    GphModel *e;
-    GphPart *n;
+    ChrModel *e;
+    FieldNode *n;
     s32 i;
     s32 t;
     s32 d;
@@ -443,9 +408,9 @@ void OccShakeForward(OccEntry *o) {
         t = s->rot[i] + s->speed[i];
         s->rot[i] = t;
         if (n != ((void *)0)) {
-            n->rot[i] = t;
+            n->angle[i] = t;
         } else {
-            e->rot[i] = t;
+            e->ang[i] = t;
         }
         if (s->dir[i] > 0) {
             t = s->speed[i];
@@ -502,7 +467,7 @@ void OccSoundForward(OccEntry *o) {
 
 void OccObjParamForwardStart(OccEntry *o) {
     OccObjParam *s = (( OccObjParam *)((u8 *)(o) + 0x20));
-    GphModel *e;
+    ChrModel *e;
 
     switch (s->type) {
     case 0:
@@ -533,7 +498,7 @@ void OccObjParamForwardStart(OccEntry *o) {
 
 void OccObjParamForward(OccEntry *o) {
     OccObjParam *s = (( OccObjParam *)((u8 *)(o) + 0x20));
-    GphModel *m;
+    ChrModel *m;
     s32 i;
     s32 j;
 
@@ -542,28 +507,28 @@ void OccObjParamForward(OccEntry *o) {
         switch (s->op) {
         case 0:
             for (i = 0; i <= s->last; i++) {
-                GphModel *e = FldObjGet(s->id + i);
+                ChrModel *e = FldObjGet(s->id + i);
                 if (e != ((void *)0)) {
-                    e->cullSphere[3] = s->value;
+                    e->radius = s->value;
                 }
             }
             break;
         case 1: {
-            GphModel *e = FldObjGet((( OccObjParam *)((u8 *)(o) + 0x20))->id);
+            ChrModel *e = FldObjGet((( OccObjParam *)((u8 *)(o) + 0x20))->id);
             if (o->timer == 0) {
-                e->cullSphere[3] = s->saved;
+                e->radius = s->saved;
             }
             break;
         }
         case 2: {
-            GphModel *e = FldObjGet((( OccObjParam *)((u8 *)(o) + 0x20))->id);
-            occObjParamSlots[s->slot] = e->cullSphere[3];
-            e->cullSphere[3] = s->value;
+            ChrModel *e = FldObjGet((( OccObjParam *)((u8 *)(o) + 0x20))->id);
+            occObjParamSlots[s->slot] = e->radius;
+            e->radius = s->value;
             break;
         }
         case 3: {
-            GphModel *e = FldObjGet((( OccObjParam *)((u8 *)(o) + 0x20))->id);
-            e->cullSphere[3] = occObjParamSlots[s->slot];
+            ChrModel *e = FldObjGet((( OccObjParam *)((u8 *)(o) + 0x20))->id);
+            e->radius = occObjParamSlots[s->slot];
             break;
         }
         }
@@ -580,12 +545,12 @@ void OccObjParamForward(OccEntry *o) {
             m = FldObjGet((( OccObjParam *)((u8 *)(o) + 0x20))->id);
             if (m != ((void *)0)) {
                 for (j = 0; j <= s->last; j++) {
-                    GphPart *n = ChrModelFindPart(m, s->part + j);
+                    FieldNode *n = ChrModelFindPart(m, s->part + j);
                     if (n != ((void *)0)) {
                         if (s->unk14 == 0) {
-                            n->gsFlags = (s16)n->gsFlags & ~1;
+                            n->hidden = n->hidden & ~1;
                         } else {
-                            n->gsFlags |= 1;
+                            n->hidden |= 1;
                         }
                     }
                 }
@@ -594,12 +559,12 @@ void OccObjParamForward(OccEntry *o) {
         break;
     case 2:
         for (j = 0; j <= s->last; j++) {
-            GphModel *e = FldObjGet(s->id + j);
+            ChrModel *e = FldObjGet(s->id + j);
             if (e != ((void *)0)) {
                 if (s->unk14 == 0) {
-                    e->drawFlags &= ~2;
+                    e->attr &= ~2;
                 } else {
-                    e->drawFlags |= 2;
+                    e->attr |= 2;
                 }
             }
         }

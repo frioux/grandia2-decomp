@@ -6,28 +6,13 @@
 #define FIELD_PARTY_H
 
 #include "common.h"
+#include "field_model.h"
+#include "ninja.h"
 
-/* the part of a party member's model that says where it is and how it moves */
-typedef struct FieldActorModel {
-    u8 pad0[4];
-    u32 flags;   /* 8: not there */
-    f32 pos[3];
-    s32 ang[3];  /* 0x10000 is a turn */
-    u8 pad20[0x12];
-    u16 attr;    /* +0x32 */
-    u16 blend;
-    u8 alpha;
-    u8 pressed;  /* counts up while an area of kind 4 is over it */
-    s16 motion;  /* +0x38 */
-    u8 pad3A[6];
-    f32 frame;   /* +0x40 */
-    f32 motSpeed;
-    u8 pad48[0x10];
-    f32 yaw;
-    u8 pad5C[4];
-    f32 radius;
-    s32 texList; /* +0x64 */
-} FieldActorModel;
+#define PARTY_MAX 4
+
+/* its model; the name is of before the type was shared */
+typedef ChrModel FieldActorModel;
 
 typedef struct FieldActor {
     u8 pad0[2];
@@ -44,7 +29,32 @@ typedef struct FieldActor {
     FieldActorModel *model;
     s32 onTarget;
     s32 moves;    /* the move commands it is under */
-} FieldActor;
+    NJS_OBJECT *shadow;
+} FieldActor; /* size 0x34 */
+
+/* where the leader has been, the newest at `head` */
+typedef struct {
+    s32 head;
+    u32 count;
+    struct {
+        f32 pos[3];
+        s32 flags;
+        f32 length; /* from the one before */
+    } entries[1];
+} PartyTrail;
+
+/* the party: those in it, the leader first */
+typedef struct {
+    s8 stopped;   /* 1: the pad does not move it */
+    u8 flags;
+    s16 count;
+    FieldActor *members[PARTY_MAX];
+    FieldActor *ghosts[6]; /* copies of the leader, or of the next one when there is one */
+    s32 unk2C[6];
+    PartyTrail *trail;
+} Party;
+
+extern Party gParty;
 
 /* A tenant (model at 0xC) or a party member (partyModel at 0x24), for the
  * occasion handlers that treat both alike. */
@@ -58,5 +68,6 @@ typedef struct OccWho {
 } OccWho;
 
 FieldActor *PartyMemberGet(s32 index);
+FieldActor *PartyGetMemberById(s32 id);
 
 #endif

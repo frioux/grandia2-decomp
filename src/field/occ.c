@@ -7,6 +7,7 @@
 #include "field_gph.h"
 #include "field_evtarea.h"
 #include "field_occ.h"
+#include "field_model.h"
 #include "field_mappath.h"
 
 typedef struct {
@@ -25,27 +26,8 @@ struct OccCond;
 
 struct OccEntry;
 
-typedef struct {
-    s32 unk0;
-    u32 flags;
-    s32 unk8;
-    f32 pos[3];
-    s32 rot[3];
-    f32 scale[3];
-} GphPart;
-
-typedef struct {
-    s32 unk0;
-    s32 flags;
-    f32 pos[3];
-    s32 rot[3];
-    f32 scale[3];
-    u16 partCount;
-} GphModel;
-
 void MtxPushMatrix(s32 matrix);
 void MtxTransformFull(Vec4 *out, Vec4 *in);
-extern Motion *ChrModelGetMotion(Animated *, s16);
 extern MapPathWork *mapPathWork;
 extern u8 *mapSplineSecondDeriv[];
 extern u8 *mapSplineTriUpper;
@@ -57,8 +39,7 @@ s32 EvtFlagGetByType(s32, s32);
 s32 OccCondCheck(struct OccCond *);
 extern s16 gOccKindPassTable[];
 void FieldMapRequest(s32, s32);
-GphPart *ChrModelFindPart(GphModel *, s32);
-GphModel *FldObjGet(s32);
+ChrModel *FldObjGet(s32);
 
 void OccCallBackward(OccEntry *o);
 void OccCallBackwardStart(OccEntry *o);
@@ -998,9 +979,9 @@ s32 OccMapJumpRequest(s32 id, s32 mapNo, s32 entrance) {
 
 void OccMoveBegin(OccEntry *obj) {
     OccTween *s = &obj->params.tween;
-    GphModel *e;
-    GphPart *part;
-    GphModel *e2;
+    ChrModel *e;
+    FieldNode *part;
+    ChrModel *e2;
     s32 i;
 
     if (s->target == 0) {
@@ -1010,7 +991,7 @@ void OccMoveBegin(OccEntry *obj) {
                 for (i = s->part; i <= s->last; i++) {
                     part = ChrModelFindPart(e, i);
                     if (part != ((void *)0)) {
-                        part->flags &= ~1;
+                        part->state &= ~1;
                     }
                 }
             }
@@ -1042,9 +1023,9 @@ void OccMoveEnd(OccEntry *o) {
 
 void OccRotateBegin(OccEntry *obj) {
     OccTween *s = &obj->params.tween;
-    GphModel *e;
-    GphPart *part;
-    GphModel *e2;
+    ChrModel *e;
+    FieldNode *part;
+    ChrModel *e2;
     s32 i;
 
     if (s->target == 0) {
@@ -1054,7 +1035,7 @@ void OccRotateBegin(OccEntry *obj) {
                 for (i = s->part; i <= s->last; i++) {
                     part = ChrModelFindPart(e, i);
                     if (part != ((void *)0)) {
-                        part->flags &= ~2;
+                        part->state &= ~2;
                     }
                 }
             }
@@ -1071,9 +1052,9 @@ void OccRotateBegin(OccEntry *obj) {
 
 void OccScaleBegin(OccEntry *obj) {
     OccTween *s = &obj->params.tween;
-    GphModel *e;
-    GphPart *part;
-    GphModel *e2;
+    ChrModel *e;
+    FieldNode *part;
+    ChrModel *e2;
     s32 i;
 
     if (s->target == 0) {
@@ -1083,7 +1064,7 @@ void OccScaleBegin(OccEntry *obj) {
                 for (i = s->part; i <= s->last; i++) {
                     part = ChrModelFindPart(e, i);
                     if (part != ((void *)0)) {
-                        part->flags &= ~4;
+                        part->state &= ~4;
                     }
                 }
             }
@@ -1112,9 +1093,9 @@ void OccPathEnd(OccEntry *o) {
 
 void OccPartPairBegin(OccEntry *obj) {
     OccPartPair *s = &obj->params.partPair;
-    GphPart *list[2];
-    GphModel *e;
-    GphPart *e2;
+    FieldNode *list[2];
+    ChrModel *e;
+    FieldNode *e2;
     s32 i;
 
     e = FldObjGet(s->id);
@@ -1125,13 +1106,13 @@ void OccPartPairBegin(OccEntry *obj) {
                 if (e2 != ((void *)0)) {
                     switch (s->mode) {
                     case 0:
-                        e2->flags &= ~2;
+                        e2->state &= ~2;
                         break;
                     case 1:
-                        e2->flags &= ~1;
+                        e2->state &= ~1;
                         break;
                     case 2:
-                        e2->flags &= ~4;
+                        e2->state &= ~4;
                         break;
                     }
                 }

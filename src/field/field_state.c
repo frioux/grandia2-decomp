@@ -170,8 +170,6 @@ extern void FldLensFlareDraw(void);
 extern void FldSkyDraw(void);
 extern void ParticleDrawQuads(void);
 extern TexVertex *gFieldWorkBuffer;
-extern void TexEntryClear(s32);
-extern s32 TexEntryFind(s32);
 extern s32 FieldStaticAlloc32(s32);
 extern u32 gBattleParams;
 extern s32 gBattleBuffer;
@@ -429,7 +427,7 @@ void FieldDebugStepFrame(void) {
         }
     }
     if (gDebugFrameStepOn == 0) {
-        if (gFieldPad->down & 0x200) {
+        if (gFieldPad->off & 0x200) {
             FieldPlayFrame();
             return;
         }
@@ -847,11 +845,11 @@ void FieldDrawLoadingSign(void) {
 }
 
 void FieldFreeLoadingSign(void) {
-    s32 handle = TexEntryFind(0x1002);
+    TexEntry *entry = TexEntryFind(0x1002);
 
-    if (handle != 0) {
-        (*(s32 (**)(s32))njReleaseTextureNumSlot)(handle);
-        TexEntryClear(handle);
+    if (entry != NULL) {
+        (*(s32 (**)(TexEntry *))njReleaseTextureNumSlot)(entry);
+        TexEntryClear(entry);
     }
 }
 

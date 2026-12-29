@@ -8,94 +8,26 @@
 #include "field_msg.h"
 #include "slots.h"
 #include "ninja.h"
+#include "field_light.h"
+#include "field_map.h"
 
-
-typedef struct {
-    u8 pad0[3];
-    u8 unk3;
-    u8 pad4[0x40];
-    u8 *unk44;
-} S2183D0;
-
-typedef struct {
-    s32 used;
-    s32 unk4;
-    u8 *key;
-    u8 data[1];
-} S2183D0Entry;
-
-typedef struct  {
-    u8 pad0[2];
-    u16 flags;
-    f32 range0;
-    f32 colour0[3];
-    f32 pitch;
-    f32 yaw;
-    f32 range1;
-    f32 falloff1;
-    f32 colour1[3];
-    f32 colour2[4];
-    f32 ambient[3];
-    f32 fog[3];
-    u8 pad58[0x1C];
-} S2189B8Setting;
-
-typedef struct {
-    f32 x;
-    f32 y;
-    f32 z;
-} Vec;
-
-typedef struct {
-    f32 x;
-    f32 y;
-    f32 z;
-    f32 w;
-} LightVec4;
-
-/* what a light follows: a model or a model part */
-typedef struct {
-    u8 pad0[8];
-    f32 offset[3];
-    u8 pad14[0x1E];
-    u16 flags;
-    u8 pad34[0x48];
-    void *matrix;
-} LightTarget;
-
-/* one light of the map; enabled: 1 on, 2 position is in the target's space */
-typedef struct {
-    s16 id;
-    u8 type;
-    u8 enabled;
-    Vec position;
-    Vec direction;
-    f32 near;
-    f32 far;
-    f32 unk24;
-    Vec color;
-    u8 pad34[8];
-    f32 intensity;
-    f32 falloff;
-    LightTarget *target;
-} PointLight;
 
 typedef struct {
     s32 count;
     s32 capacity;
-    PointLight lights[1];
+    FieldLight lights[1];
 } PointLightSet;
 
 /* a light as the view sees it, linked into the list of those reaching a model */
 typedef struct LightView {
     s16 active;
     s16 light;
-    Vec position;
-    Vec offset;
+    f32 pos[3];
+    f32 direction[3]; /* from it to the model, of length 1 */
     f32 intensity;
-    f32 distance;
-    f32 reach;
-    Vec color;
+    f32 distance;     /* squared, as is range */
+    f32 range;
+    f32 color[3];
     struct LightView *prev;
     struct LightView *next;
 } LightView;
@@ -106,26 +38,22 @@ typedef struct {
     LightView views[32];
 } LightViewList;
 
-extern Vec gLightSpecThreshold;
+extern f32 gLightSpecThreshold[3];
 extern f32 gLightSpecThresholdY;
 extern f32 gLightSpecThresholdZ;
-extern Vec gLightSpecOffset;
+extern f32 gLightSpecOffset[3];
 extern f32 gLightSpecOffsetY;
 extern f32 gLightSpecOffsetZ;
-extern u8 *ChrModelFindPart(s32, s32);
-extern S2183D0Entry *PartTexFind(u8 *);
-extern S2183D0Entry *PartTexFindFree(void);
 extern PointLightSet *gFldPointLights;
 extern LightViewList *gFldLightViewList;
 extern void *FieldStaticAlloc32(s32);
-extern void LightSetColorDraw(PointLight *, f32, f32, f32);
-extern void LightSetDirectionDraw(PointLight *, NJS_VECTOR *);
-extern void LightSetDirectionXYZDraw(PointLight *, f32, f32, f32);
-extern void LightSetAngleDraw(PointLight *, f32, f32);
-extern void LightSetRangeDraw(PointLight *, f32, f32);
-extern void LightSetPositionXYZDraw(PointLight *, f32, f32, f32);
+extern void LightSetColorDraw(FieldLight *, f32, f32, f32);
+extern void LightSetDirectionDraw(FieldLight *, f32 *);
+extern void LightSetDirectionXYZDraw(FieldLight *, f32, f32, f32);
+extern void LightSetAngleDraw(FieldLight *, f32, f32);
+extern void LightSetRangeDraw(FieldLight *, f32, f32);
+extern void LightSetPositionXYZDraw(FieldLight *, f32, f32, f32);
 extern u8 *gSaveTimeOfDayPtr;
-extern u8 *FldCamConfigGet(void);
 extern f32 gFldLightColorB;
 extern f32 gFldLightColorR;
 extern f32 gFldLightColorG;
@@ -144,246 +72,73 @@ void FldPointLightBuildViewList(void);
 void FldPointLightApplyEasy(s32 unused);
 void FldPointLightApplySimple(s32 mode);
 void FldPointLightApplyGa(s32 unused);
-void *FldPointLightGet(s32 index);
 
-s32 LightTypeSize(s16 *type) {
-    s16 t = *type;
-
-    if (t == 0x29) {
-        return 0x18;
-    }
-    if (t == 0x2A) {
-        return 0x1C;
-    }
-    return 0x18;
-}
-
-void VecAddDirLight(f32 *r, f32 *a, f32 *b) {
-    *r++ = *a++ + *b++;
-    *r++ = a[0] + b[0];
-    r[0] = a[1] + b[1];
-    r[1] = 0;
-}
-
-void VecSubDirLight(f32 *r, f32 *a, f32 *b) {
-    *r++ = *a++ - *b++;
-    *r++ = a[0] - b[0];
-    r[0] = a[1] - b[1];
-    r[1] = 0;
-}
-
-void VecScaleDirLight(f32 *v, f32 s) {
-    *v++ *= s;
-    *v++ *= s;
-    *v *= s;
-}
-
-void VecCopyDirLight(f32 *r, f32 *a) {
-    *r++ = *a++;
-    *r++ = a[0];
-    r[0] = a[1];
-    r[1] = 0;
-}
-
-void VecRotateQuarterDirLight(f32 *v) {
-    f32 z = -v[2];
-
-    v[2] = v[0];
-    v[0] = z;
-}
-
-void VecNormalizeDirLight(f32 *v) {
-    f32 scale = InvSqrt(VuVecDot(v, v));
-
-    v[0] *= scale;
-    v[1] *= scale;
-    v[2] *= scale;
-}
-
-void VecAddPointLight(f32 *r, f32 *a, f32 *b) {
-    *r++ = *a++ + *b++;
-    *r++ = a[0] + b[0];
-    r[0] = a[1] + b[1];
-    r[1] = 1.0f;
-}
-
-void VecSubPointLight(f32 *r, f32 *a, f32 *b) {
-    *r++ = *a++ - *b++;
-    *r++ = a[0] - b[0];
-    r[0] = a[1] - b[1];
-    r[1] = 1.0f;
-}
-
-void VecSwapXWLight(f32 *v) {
-    f32 x = v[0];
-
-    v[0] = -v[3];
-    v[3] = (s32)x;
-}
-
-void VecScaleLight(f32 *v, f32 s) {
-    *v++ *= s;
-    *v++ *= s;
-    *v *= s;
-}
-
-void VecMidLight(f32 *r, f32 *a, f32 *b) {
-    *r++ = (*a++ + *b++) * 0.5f;
-    r[0] = (a[0] + b[0]) * 0.5f;
-    r[1] = (a[1] + b[1]) * 0.5f;
-}
-
-void VecAddLight(f32 *r, f32 *a, f32 *b) {
-    *r++ = *a++ + *b++;
-    r[0] = a[0] + b[0];
-    r[1] = a[1] + b[1];
-}
-
-void VecSubLight(f32 *r, f32 *a, f32 *b) {
-    *r++ = *a++ - *b++;
-    r[0] = a[0] - b[0];
-    r[1] = a[1] - b[1];
-}
-
-void VecMulLight(f32 *r, f32 *a, f32 *b) {
-    *r++ = *a++ * *b++;
-    r[0] = a[0] * b[0];
-    r[1] = a[1] * b[1];
-}
-
-void VecScale3Light(f32 *v, f32 s) {
-    *v++ *= s;
-    *v++ *= s;
-    *v *= s;
-}
-
-void VecCopyLight(f32 *r, f32 *a) {
-    *r++ = *a++;
-    r[0] = a[0];
-    r[1] = a[1];
-}
-
-void VecRotateQuarterLight(f32 *v) {
-    f32 z = -v[2];
-
-    v[2] = v[0];
-    v[0] = z;
-}
-
-void VecNormalizeLight(f32 *v) {
-    f32 scale = InvSqrt(VuVecDot(v, v));
-
-    v[0] *= scale;
-    v[1] *= scale;
-    v[2] *= scale;
-}
-
-void VecCrossLight(f32 *r, f32 *a, f32 *b) {
-    r += 2;
-    *r-- = a[0] * b[1] - a[1] * b[0];
-    *r-- = a[2] * b[0] - a[0] * b[2];
-    *r = a[1] * b[2] - a[2] * b[1];
-}
-
-f32 VecDotLight(f32 *a, f32 *b) {
-    return a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
-}
-
-/* Snaps a direction to whichever of the four axis directions in the ground
- * plane it is nearest; y is kept. */
-void VecSnapToAxisLight(f32 *in, f32 *out) {
-    f32 x = *in++;
-    f32 y = in[0];
-    f32 z = in[1];
-    f32 lengthSq = x * x + z * z;
-    f32 scale = InvSqrt(lengthSq);
-    f32 angle;
-
-    z *= scale;
-    x *= scale;
-    sqrtf(lengthSq);
-    angle = acosf(-z);
-    if (angle < 0.7853981f) {
-        *out++ = 0;
-        out[0] = y;
-        out[1] = -1.0f;
-    } else if (angle < 2.3561946f) {
-        if (x < 0) {
-            *out++ = -1.0f;
-        } else {
-            *out++ = 1.0f;
-        }
-        out[0] = y;
-        out[1] = 0;
-    } else {
-        *out++ = 0;
-        out[0] = y;
-        out[1] = 1.0f;
-    }
-}
+#define VEC_SUFFIX Light
+#include "field_vec_funcs.h"
 
 void LightSetSpecThreshold(f32 x, f32 y, f32 z) {
-    gLightSpecThreshold.x = x;
-    gLightSpecThreshold.y = y;
-    gLightSpecThreshold.z = z;
+    gLightSpecThreshold[0] = x;
+    gLightSpecThreshold[1] = y;
+    gLightSpecThreshold[2] = z;
 }
 
-void LightGetSpecThreshold(f32 *arg0, f32 *arg1, f32 *arg2) {
-    if (arg0 != 0) {
-        *arg0 = gLightSpecThreshold.x;
+void LightGetSpecThreshold(f32 *x, f32 *y, f32 *z) {
+    if (x != NULL) {
+        *x = gLightSpecThreshold[0];
     }
-    if (arg1 != 0) {
-        *arg1 = gLightSpecThresholdY;
+    if (y != NULL) {
+        *y = gLightSpecThresholdY;
     }
-    if (arg2 != 0) {
-        *arg2 = gLightSpecThresholdZ;
+    if (z != NULL) {
+        *z = gLightSpecThresholdZ;
     }
 }
 
 void LightSetSpecOffset(f32 x, f32 y, f32 z) {
-    gLightSpecOffset.x = x;
-    gLightSpecOffset.y = y;
-    gLightSpecOffset.z = z;
+    gLightSpecOffset[0] = x;
+    gLightSpecOffset[1] = y;
+    gLightSpecOffset[2] = z;
 }
 
-void LightGetSpecOffset(f32 *arg0, f32 *arg1, f32 *arg2) {
-    if (arg0 != 0) {
-        *arg0 = gLightSpecOffset.x;
+void LightGetSpecOffset(f32 *x, f32 *y, f32 *z) {
+    if (x != NULL) {
+        *x = gLightSpecOffset[0];
     }
-    if (arg1 != 0) {
-        *arg1 = gLightSpecOffsetY;
+    if (y != NULL) {
+        *y = gLightSpecOffsetY;
     }
-    if (arg2 != 0) {
-        *arg2 = gLightSpecOffsetZ;
+    if (z != NULL) {
+        *z = gLightSpecOffsetZ;
     }
 }
 
-void FldPointLightAttachPart(S2183D0 *arg0, s32 arg1, s32 arg2) {
-    u8 *key;
-    S2183D0Entry *e;
+/* hangs a light on a part of a model */
+void FldPointLightAttachPart(FieldLight *light, ChrModel *model, s32 id) {
+    FieldNode *part;
+    PartTex *entry;
 
-    if (arg1 != 0) {
-        arg0->unk3 |= 2;
-        key = ChrModelFindPart(arg1, arg2);
-        if (key != 0) {
-            e = PartTexFind(key);
-            if (e == 0) {
-                e = PartTexFindFree();
-                e->unk4 = arg1;
-                e->key = key;
-                e->used++;
+    if (model != NULL) {
+        light->flags |= FIELD_LIGHT_PART;
+        part = ChrModelFindPart(model, id);
+        if (part != NULL) {
+            entry = PartTexFind(part);
+            if (entry == NULL) {
+                entry = PartTexFindFree();
+                entry->owner = model;
+                entry->part = part;
+                entry->uses++;
             }
-            arg0->unk44 = e->data;
+            light->target = entry->matrix;
         }
     }
 }
 
 void FldPointLightInit(void) {
-    NJS_VECTOR direction;
+    f32 direction[3];
     f32 x;
     f32 y;
     f32 z;
-    PointLight *light;
+    FieldLight *light;
     s32 i;
 
     gFldPointLights = FieldStaticAlloc32(0x1200);
@@ -391,70 +146,70 @@ void FldPointLightInit(void) {
     gFldPointLights->count = 7;
     gFldPointLights->capacity = 0x40;
     light = FldPointLightGet(0);
-    light->id = 1;
-    light->type = 0;
-    light->enabled = 1;
+    light->number = 1;
+    light->kind = 0;
+    light->flags = 1;
     light->target = NULL;
     LightSetColorDraw(light, 1.0f, 1.0f, 1.0f);
-    light->intensity = 0.4f;
+    light->intensity[0] = 0.4f;
     LightSetDirectionXYZDraw(light, 0.0f, -1.0f, 0.0f);
     LightSetPositionXYZDraw(light, 0.0f, 300.0f, 0.0f);
-    light->unk24 = 0.0f;
+    light->ambient = 0.0f;
     LightSetColorDraw(light, 1.0f, 1.0f, 1.0f);
     LightSetRangeDraw(light, 400.0f, 1000.0f);
     LightSetAngleDraw(light, 10.0f, 30.0f);
     light = FldPointLightGet(1);
     light->target = NULL;
-    light->enabled = 1;
-    light->id = 2;
-    light->type = 2;
+    light->flags = 1;
+    light->number = 2;
+    light->kind = 2;
     LightSetColorDraw(light, 1.0f, 1.0f, 1.0f);
-    light->intensity = 0.7f;
-    light->unk24 = 0.0f;
+    light->intensity[0] = 0.7f;
+    light->ambient = 0.0f;
     LightSetPositionXYZDraw(light, 0.0f, 300.0f, 0.0f);
     LightSetRangeDraw(light, 400.0f, 1000.0f);
     LightSetAngleDraw(light, 10.0f, 30.0f);
     x = njSin(-0x6000);
     x *= njCos(0x2000);
-    direction.x = x;
+    direction[0] = x;
     z = njCos(-0x6000);
     z *= njCos(0x2000);
-    direction.z = z;
+    direction[2] = z;
     y = njTan(0x2000);
-    direction.y = -y * sqrtf(direction.x * direction.x + direction.z * direction.z);
-    LightSetDirectionDraw(light, &direction);
+    direction[1] = -y * sqrtf(direction[0] * direction[0] + direction[2] * direction[2]);
+    LightSetDirectionDraw(light, direction);
     light->target = NULL;
     LightSetRangeDraw(light, 400.0f, 5000.0f);
     LightSetAngleDraw(light, 10.0f, 30.0f);
     light = FldPointLightGet(2);
-    light->id = 3;
-    light->type = 1;
-    light->enabled = 1;
+    light->number = 3;
+    light->kind = 1;
+    light->flags = 1;
     LightSetColorDraw(light, -0.1f, -0.1f, 0.1f);
-    light->intensity = 1.0f;
+    light->intensity[0] = 1.0f;
     LightSetDirectionXYZDraw(light, 0.0f, -1.0f, 0.0f);
     LightSetPositionXYZDraw(light, 0.0f, 300.0f, 0.0f);
     LightSetRangeDraw(light, 400.0f, 5000.0f);
     LightSetAngleDraw(light, 10.0f, 30.0f);
     LightSetColorDraw(light, 1.0f, 1.0f, 1.0f);
-    light->unk24 = 0.0f;
+    light->ambient = 0.0f;
     gFldPointLights->count = 0x40;
     for (i = 3; i < gFldPointLights->count; i++) {
         light = FldPointLightGet(i);
-        light->id = i + 1;
-        light->enabled = 0;
+        light->number = i + 1;
+        light->flags = 0;
         light->target = NULL;
-        light->type = 3;
+        light->kind = 3;
         LightSetDirectionXYZDraw(light, 0.0f, -1.0f, 0.0f);
         LightSetPositionXYZDraw(light, 0.0f, 300.0f, 0.0f);
         LightSetColorDraw(light, 1.0f, 1.0f, 1.0f);
         LightSetRangeDraw(light, 400.0f, 5000.0f);
         LightSetAngleDraw(light, 10.0f, 30.0f);
-        light->intensity = 0.7f;
+        light->intensity[0] = 0.7f;
     }
     gFldPointLights->count = 7;
-    gFldPointLights->lights[1].enabled = 1;
-    ((void (*)(s32)) * (s32 *) njCnkSetEasyMultiLightSlot)(4);
+    gFldPointLights->lights[1].flags = FIELD_LIGHT_ON;
+    ((void (*)(s32)) *(s32 *) njCnkSetEasyMultiLightSlot)(4);
     njCnkSetSimpleMultiLight(4);
     func_0025DC70();
     njCnkSetGaMultiLightNum(4);
@@ -466,97 +221,102 @@ void FldPointLightInit(void) {
     LightSetCalcThreshold(100.0f);
 }
 
+/* sets the first three lights as the map has them at this time of the day */
 void FldPointLightApplyTime(void) {
-    S2189B8Setting *setting;
-    S2189B8Setting *base;
-    PointLight *light;
-    s32 index;
+    MapTimeSetting *setting;
+    MapTimeSetting *times;
+    s32 time;
+    FieldLight *light;
     f32 pitch;
     f32 yaw;
     f32 x;
     f32 y;
     f32 z;
-    short new_var; /* matching quirk */
-    index = *gSaveTimeOfDayPtr;
-    base = *((S2189B8Setting **) (FldCamConfigGet() + 0x4C));
-    if (base == 0) {
+
+    time = *gSaveTimeOfDayPtr;
+    times = FldCamConfigGet()->times;
+    if (times == NULL) {
         return;
     }
     light = FldPointLightGet(0);
-    setting = &base[index];
-    light->enabled = setting->flags & 1;
-    light->intensity = setting->range0;
-    light->color.x = setting->colour0[0];
-    light->color.y = setting->colour0[1];
-    light->color.z = setting->colour0[2];
-    pitch = setting->pitch;
-    yaw = setting->yaw;
+    setting = &times[time];
+    light->flags = setting->flags & MAP_TIME_AMBIENT;
+    light->intensity[0] = setting->ambient;
+    light->color[0] = setting->ambientColor[0];
+    light->color[1] = setting->ambientColor[1];
+    light->color[2] = setting->ambientColor[2];
+    pitch = setting->sunPitch;
+    yaw = setting->sunYaw;
     light = FldPointLightGet(1);
     {
-        u64 bits = setting->flags;
-        light->enabled = (bits & 2) >> 1;
+        u64 flags = setting->flags;
+
+        light->flags = (flags & MAP_TIME_SUN) >> 1;
     }
-    x = njSin((s32) ((yaw * 65536.0) / 360.0));
-    x = x * njCos((s32) ((pitch * 65536.0) / 360.0));
-    z = njCos((s32) ((yaw * 65536.0) / 360.0));
-    z = z * njCos((s32) ((pitch * 65536.0) / 360.0));
-    y = -njTan((s32) ((pitch * 65536.0) / 360.0)) * sqrtf((x * x) + (z * z));
-    light->direction.x = x;
-    light->direction.z = z;
-    light->direction.y = y;
-    light->intensity = setting->range1;
-    light->falloff = setting->falloff1;
-    light->color.x = setting->colour1[0];
-    light->color.y = setting->colour1[1];
-    light->color.z = setting->colour1[2];
+    x = njSin((s32) (yaw * 65536.0 / 360.0));
+    x = x * njCos((s32) (pitch * 65536.0 / 360.0));
+    z = njCos((s32) (yaw * 65536.0 / 360.0));
+    z = z * njCos((s32) (pitch * 65536.0 / 360.0));
+    y = -njTan((s32) (pitch * 65536.0 / 360.0)) * sqrtf(x * x + z * z);
+    light->direction[0] = x;
+    light->direction[2] = z;
+    light->direction[1] = y;
+    light->intensity[0] = setting->sunDiffuse;
+    light->intensity[1] = setting->sunSpecular;
+    light->color[0] = setting->sunColor[0];
+    light->color[1] = setting->sunColor[1];
+    light->color[2] = setting->sunColor[2];
     light = FldPointLightGet(2);
-    new_var = (unsigned long) setting->flags;
-    light->enabled = (new_var >> 2) & 1;
-    light->intensity = setting->colour2[0];
-    light->color.x = setting->colour2[1];
-    light->color.y = setting->colour2[2];
-    light->color.z = setting->colour2[3];
-    SpecSetOffset(setting->fog[0], setting->fog[1], setting->fog[2]);
-    LightSetSpecOffset(setting->fog[0], setting->fog[1], setting->fog[2]);
+    {
+        u64 flags = setting->flags;
+
+        light->flags = (flags & MAP_TIME_EXTRA) >> 2;
+    }
+    light->intensity[0] = setting->extra;
+    light->color[0] = setting->extraColor[0];
+    light->color[1] = setting->extraColor[1];
+    light->color[2] = setting->extraColor[2];
+    SpecSetOffset(setting->specOffset[0], setting->specOffset[1], setting->specOffset[2]);
+    LightSetSpecOffset(setting->specOffset[0], setting->specOffset[1], setting->specOffset[2]);
     SpecSetExponent(0);
-    SpecSetThreshold(setting->ambient[0], setting->ambient[1], setting->ambient[2]);
-    LightSetSpecThreshold(setting->ambient[0], setting->ambient[1], setting->ambient[2]);
+    SpecSetThreshold(setting->specThreshold[0], setting->specThreshold[1], setting->specThreshold[2]);
+    LightSetSpecThreshold(setting->specThreshold[0], setting->specThreshold[1], setting->specThreshold[2]);
 }
 
 void FldPointLightSetupRender(void) {
-    PointLight *light;
+    FieldLight *light;
     f32 *q;
-    func_002574C8(gFldPointLights->lights[0].color.x * gFldPointLights->lights[0].intensity, gFldPointLights->lights[0].color.y * gFldPointLights->lights[0].intensity, gFldPointLights->lights[0].color.z * gFldPointLights->lights[0].intensity);
+    func_002574C8(gFldPointLights->lights[0].color[0] * gFldPointLights->lights[0].intensity[0], gFldPointLights->lights[0].color[1] * gFldPointLights->lights[0].intensity[0], gFldPointLights->lights[0].color[2] * gFldPointLights->lights[0].intensity[0]);
     njCnkSetEasyMultiLight(4);
     njCnkSetSimpleMultiLight(4);
     func_0025DC70();
     njCnkSetGaMultiLightNum(4);
     njCnkSetGaMultiExtraColorSwitch(1);
     func_0025E0B8(0);
-    q = &gLightSpecOffset.x;
+    q = &gLightSpecOffset[0];
     q++;
-    SpecSetOffset(gLightSpecOffset.x, *(q++), *q);
+    SpecSetOffset(gLightSpecOffset[0], *(q++), *q);
     SpecSetExponent(0);
-    q = &gLightSpecThreshold.x;
+    q = &gLightSpecThreshold[0];
     q++;
-    SpecSetThreshold(gLightSpecThreshold.x, *(q++), *q);
+    SpecSetThreshold(gLightSpecThreshold[0], *(q++), *q);
     light = &gFldPointLights->lights[0];
     D_0023AF3C = 0.0f;
     {
-        f32 g = light->color.x;
+        f32 g = light->color[0];
         gFldLightColorR = g;
         gFldLightColorG = g;
         gFldLightColorB = g;
     }
     gFldLightAmbientIntensity = 0.0f;
     gFldLightDiffuseIntensity = 0.0f;
-    if (light->enabled & 1) {
-        gFldLightAmbientIntensity = (D_0023AF3C = light->intensity);
-        D_0023AF3C = light->intensity;
+    if (light->flags & 1) {
+        gFldLightAmbientIntensity = (D_0023AF3C = light->intensity[0]);
+        D_0023AF3C = light->intensity[0];
     }
     light = &gFldPointLights->lights[1];
-    if (light->enabled & 1) {
-        gFldLightDiffuseIntensity = light->intensity;
+    if (light->flags & 1) {
+        gFldLightDiffuseIntensity = light->intensity[0];
     }
     gModelPointLightsApplied = 0;
     FldPointLightBuildViewList();
@@ -564,22 +324,22 @@ void FldPointLightSetupRender(void) {
 }
 
 void FldPointLightApplyGlobal(void) {
-    LightVec4 v;
-    PointLight *src;
+    f32 v[4];
+    FieldLight *src;
     f32 x;
     f32 y;
     f32 z;
     LightView *sun;
 
     src = &gFldPointLights->lights[1];
-    v.x = src->direction.x;
-    v.y = src->direction.y;
-    v.z = src->direction.z;
-    v.w = 0.0f;
-    MtxTransformFull(&v, &v);
-    y = v.y;
-    z = v.z;
-    njCnkSetEasyLight(v.x, y, z);
+    v[0] = src->direction[0];
+    v[1] = src->direction[1];
+    v[2] = src->direction[2];
+    v[3] = 0.0f;
+    MtxTransformFull(v, v);
+    y = v[1];
+    z = v[2];
+    njCnkSetEasyLight(v[0], y, z);
     njCnkSetEasyLightIntensity(gFldLightDiffuseIntensity, gFldLightAmbientIntensity);
     njCnkSetEasyLightColor(gFldLightColorR, gFldLightColorG, gFldLightColorB);
     x = gFldLightColorR * gFldLightAmbientIntensity;
@@ -589,110 +349,110 @@ void FldPointLightApplyGlobal(void) {
     njCnkSetSimpleMultiAmbient(x, y, z);
     njCnkSetGaMultiAmbient(x, y, z);
     sun = &gFldLightViewList->views[1];
-    njCnkSetEasyMultiLightVector(sun->position.x, sun->position.y, sun->position.z);
-    njCnkSetEasyMultiLightColor(1, src->color.x * gFldLightDiffuseIntensity, src->color.y * gFldLightDiffuseIntensity,
-                                               src->color.z * gFldLightDiffuseIntensity);
-    (*(void (**)(f32, f32, f32))njCnkSetGaMultiLightVectorSlot)(src->direction.x, src->direction.y, src->direction.z);
-    njCnkSetGaMultiLightColor(1, src->color.x * gFldLightDiffuseIntensity, src->color.y * gFldLightDiffuseIntensity,
-                                               src->color.z * gFldLightDiffuseIntensity);
+    njCnkSetEasyMultiLightVector(sun->pos[0], sun->pos[1], sun->pos[2]);
+    njCnkSetEasyMultiLightColor(1, src->color[0] * gFldLightDiffuseIntensity, src->color[1] * gFldLightDiffuseIntensity,
+                                               src->color[2] * gFldLightDiffuseIntensity);
+    njCnkSetGaMultiLightVector(src->direction[0], src->direction[1], src->direction[2]);
+    njCnkSetGaMultiLightColor(1, src->color[0] * gFldLightDiffuseIntensity, src->color[1] * gFldLightDiffuseIntensity,
+                                               src->color[2] * gFldLightDiffuseIntensity);
     src = &gFldPointLights->lights[2];
-    if (src->enabled & 1) {
+    if (src->flags & 1) {
         njCnkSetGaMultiExtraColorSwitch(1);
     } else {
         njCnkSetGaMultiExtraColorSwitch(0);
     }
-    njCnkSetGaMultiExtraColor(src->color.x, src->color.y, src->color.z);
+    njCnkSetGaMultiExtraColor(src->color[0], src->color[1], src->color[2]);
     njCnkSetEasyMultiLightMatrices();
     njCnkSetSimpleMultiLightMatrices();
-    SpecSetOffset(gLightSpecOffset.x, gLightSpecOffset.y, gLightSpecOffset.z);
-    SpecSetThreshold(gLightSpecThreshold.x, gLightSpecThreshold.y, gLightSpecThreshold.z);
+    SpecSetOffset(gLightSpecOffset[0], gLightSpecOffset[1], gLightSpecOffset[2]);
+    SpecSetThreshold(gLightSpecThreshold[0], gLightSpecThreshold[1], gLightSpecThreshold[2]);
     njCnkSetGaMultiLightMatrices();
 }
 
 /* fills the view list: the sun and each enabled light, where it is as the view sees it */
 void FldPointLightBuildViewList(void) {
-    LightVec4 v;
+    f32 v[4];
     s32 count;
     s32 i;
-    PointLight *src;
+    FieldLight *src;
     LightView *view;
-    PointLight *first;
+    FieldLight *first;
     LightViewList *list;
-    LightTarget *target;
+    ChrModel *target;
 
     first = &gFldPointLights->lights[1];
     count = gFldPointLights->count;
-    v.x = gFldPointLights->lights[1].direction.x;
+    v[0] = gFldPointLights->lights[1].direction[0];
     list = gFldLightViewList;
-    v.y = gFldPointLights->lights[1].direction.y;
-    v.z = gFldPointLights->lights[1].direction.z;
-    v.w = 0.0f;
-    MtxTransformFull(&v, &v);
+    v[1] = gFldPointLights->lights[1].direction[1];
+    v[2] = gFldPointLights->lights[1].direction[2];
+    v[3] = 0.0f;
+    MtxTransformFull(v, v);
     list->views[1].active = 1;
     view = &list->views[1];
-    list->views[1].position.x = v.x;
+    list->views[1].pos[0] = v[0];
     view->next = NULL;
     view->prev = NULL;
-    list->views[1].position.y = v.y;
-    list->views[1].position.z = v.z;
-    list->views[1].offset.x = v.x;
-    list->views[1].offset.y = v.y;
-    list->views[1].offset.z = v.z;
-    view->intensity = first->intensity;
-    view->color.x = first->color.x;
-    view->color.y = first->color.y;
-    view->color.z = first->color.z;
+    list->views[1].pos[1] = v[1];
+    list->views[1].pos[2] = v[2];
+    list->views[1].direction[0] = v[0];
+    list->views[1].direction[1] = v[1];
+    list->views[1].direction[2] = v[2];
+    view->intensity = first->intensity[0];
+    view->color[0] = first->color[0];
+    view->color[1] = first->color[1];
+    view->color[2] = first->color[2];
     for (i = 3; i < count; i++) {
         src = &gFldPointLights->lights[i];
         view = &gFldLightViewList->views[i];
-        if (!(src->enabled & 1)) {
+        if (!(src->flags & 1)) {
             view->active = 0;
             continue;
         }
         target = src->target;
         if (target == 0) {
-            v.x = src->position.x;
-            v.y = src->position.y;
-            v.z = src->position.z;
-            v.w = 1.0f;
-            MtxTransformFull(&v, &v);
+            v[0] = src->pos[0];
+            v[1] = src->pos[1];
+            v[2] = src->pos[2];
+            v[3] = 1.0f;
+            MtxTransformFull(v, v);
         } else {
-            if (src->enabled & 2) {
-                v.x = src->position.x;
-                v.y = src->position.y;
-                v.z = src->position.z;
-                v.w = 1.0f;
-                (*(void (**)(void))njPushMatrixExSlot)();
+            if (src->flags & FIELD_LIGHT_PART) {
+                v[0] = src->pos[0];
+                v[1] = src->pos[1];
+                v[2] = src->pos[2];
+                v[3] = 1.0f;
+                njPushMatrixEx();
                 MtxLoad(src->target);
-                MtxTransformFull(&v, &v);
+                MtxTransformFull(v, v);
                 njPopMatrixEx();
-            } else if (target->flags & 0x80) {
-                (*(void (**)(void))njPushMatrixExSlot)();
-                MtxLoad(target->matrix);
-                v.x = src->position.x + target->offset[0];
-                v.y = src->position.y + target->offset[1];
-                v.z = src->position.z + target->offset[2];
-                v.w = 1.0f;
-                MtxTransformFull(&v, &v);
+            } else if (target->attr & CHR_MODEL_ATTACHED) {
+                njPushMatrixEx();
+                MtxLoad(target->attached);
+                v[0] = src->pos[0] + target->pos[0];
+                v[1] = src->pos[1] + target->pos[1];
+                v[2] = src->pos[2] + target->pos[2];
+                v[3] = 1.0f;
+                MtxTransformFull(v, v);
                 njPopMatrixEx();
             } else {
-                v.x = src->position.x + target->offset[0];
-                v.y = src->position.y + target->offset[1];
-                v.z = src->position.z + target->offset[2];
-                v.w = 1.0f;
-                MtxTransformFull(&v, &v);
+                v[0] = src->pos[0] + target->pos[0];
+                v[1] = src->pos[1] + target->pos[1];
+                v[2] = src->pos[2] + target->pos[2];
+                v[3] = 1.0f;
+                MtxTransformFull(v, v);
             }
         }
         view->active = 1;
-        view->position.x = v.x;
+        view->pos[0] = v[0];
         view->next = NULL;
         view->prev = NULL;
-        view->position.y = v.y;
-        view->position.z = v.z;
-        view->intensity = src->intensity;
-        view->color.x = src->color.x;
-        view->color.y = src->color.y;
-        view->color.z = src->color.z;
+        view->pos[1] = v[1];
+        view->pos[2] = v[2];
+        view->intensity = src->intensity[0];
+        view->color[0] = src->color[0];
+        view->color[1] = src->color[1];
+        view->color[2] = src->color[2];
     }
     gModelLightList = NULL;
 }
@@ -703,7 +463,7 @@ s32 FldPointLightCollect(f32 *at, f32 extra) {
     LightView *node;
     LightView *other;
     f32 *p;
-    PointLight *body;
+    FieldLight *body;
     f32 dx, dy, dz, len, d2, reach, radius;
     s32 count;
     s32 found = 0;
@@ -723,11 +483,11 @@ s32 FldPointLightCollect(f32 *at, f32 extra) {
         if (node->active == 0)
             continue;
         p = center;
-        dx = p[0] - node->position.x;
-        dy = p[1] - node->position.y;
-        dz = p[2] - node->position.z;
+        dx = p[0] - node->pos[0];
+        dy = p[1] - node->pos[1];
+        dz = p[2] - node->pos[2];
         d2 = dx * dx + dy * dy + dz * dz;
-        reach = body->far + extra;
+        reach = body->range[1] + extra;
         reach *= reach;
         len = InvSqrt(d2);
         if (d2 > reach)
@@ -763,13 +523,13 @@ s32 FldPointLightCollect(f32 *at, f32 extra) {
             } while (other != NULL);
         }
         found++;
-        radius = body->near;
+        radius = body->range[0];
         node->light = i;
         node->distance = d2;
-        node->reach = radius * radius;
-        node->offset.x = dx * len;
-        node->offset.y = dy * len;
-        node->offset.z = dz * len;
+        node->range = radius * radius;
+        node->direction[0] = dx * len;
+        node->direction[1] = dy * len;
+        node->direction[2] = dz * len;
     }
     return found;
 }
@@ -784,19 +544,19 @@ void FldPointLightApplyChr(void) {
     f32 g;
     f32 b;
     LightView *item;
-    PointLight *light;
+    FieldLight *light;
     PointLightSet *set;
     LightViewList *camera;
 
     scale = gFldLightDiffuseIntensity * ((4 - gModelLightDimStep) * 0.25f);
     set = gFldPointLights;
     light = &set->lights[1];
-    visible = set->lights[1].enabled & 1;
+    visible = set->lights[1].flags & 1;
     njCnkSetEasyLightIntensity(scale, gFldLightAmbientIntensity);
-    njCnkSetEasyLightColor(set->lights[1].color.x, set->lights[1].color.y, set->lights[1].color.z);
-    r = light->color.x * scale;
-    g = light->color.y * scale;
-    b = light->color.z * scale;
+    njCnkSetEasyLightColor(set->lights[1].color[0], set->lights[1].color[1], set->lights[1].color[2]);
+    r = light->color[0] * scale;
+    g = light->color[1] * scale;
+    b = light->color[2] * scale;
     njCnkSetEasyMultiLightColor(1, r, g, b);
     njCnkSetGaMultiLightColor(1, r, g, b);
     if (gModelLightList != NULL) {
@@ -805,23 +565,23 @@ void FldPointLightApplyChr(void) {
         slot = 2;
         njUnitMatrix(0);
         camera = gFldLightViewList;
-        r = camera->views[1].color.x;
-        g = camera->views[1].color.y;
-        b = camera->views[1].color.z;
+        r = camera->views[1].color[0];
+        g = camera->views[1].color[1];
+        b = camera->views[1].color[2];
         njCnkSetEasyMultiLightColor(1, r * scale, g * scale, b * scale);
-        njCnkSetEasyMultiLightVector(camera->views[1].position.x, camera->views[1].position.y, camera->views[1].position.z);
+        njCnkSetEasyMultiLightVector(camera->views[1].pos[0], camera->views[1].pos[1], camera->views[1].pos[2]);
         njCnkSetEasyMultiLightSwitch(1, 1);
         item = gModelLightList;
         if (item != NULL) {
             do {
                 light = &gFldPointLights->lights[item->light];
                 count++;
-                njCnkSetEasyMultiLightPoint(slot, item->position.x, item->position.y, item->position.z);
-                njCnkSetEasyMultiLightRange(slot, light->near, light->far);
+                njCnkSetEasyMultiLightPoint(slot, item->pos[0], item->pos[1], item->pos[2]);
+                njCnkSetEasyMultiLightRange(slot, light->range[0], light->range[1]);
                 intensity = item->intensity;
-                r = item->color.x;
-                g = item->color.y;
-                b = item->color.z;
+                r = item->color[0];
+                g = item->color[1];
+                b = item->color[2];
                 njCnkSetEasyMultiLightColor(slot, r * intensity, g * intensity, b * intensity);
                 njCnkSetEasyMultiLightSwitch(slot, 1);
                 slot++;
@@ -839,12 +599,12 @@ void FldPointLightApplyChr(void) {
         if (item != NULL) {
             do {
                 light = &gFldPointLights->lights[item->light];
-                njCnkSetGaMultiLightPoint(slot, item->position.x, item->position.y, item->position.z);
-                njCnkSetGaMultiLightRange(slot, light->near, light->far);
+                njCnkSetGaMultiLightPoint(slot, item->pos[0], item->pos[1], item->pos[2]);
+                njCnkSetGaMultiLightRange(slot, light->range[0], light->range[1]);
                 intensity = item->intensity;
-                r = item->color.x;
-                g = item->color.y;
-                b = item->color.z;
+                r = item->color[0];
+                g = item->color[1];
+                b = item->color[2];
                 njCnkSetGaMultiLightColor(slot, r * intensity, g * intensity, b * intensity);
                 njCnkSetGaMultiLightSwitch(slot, 1);
                 slot++;
@@ -855,13 +615,13 @@ void FldPointLightApplyChr(void) {
             } while (item != NULL);
         }
     } else {
-        njCnkSetEasyLight(gFldLightViewList->views[1].position.x, gFldLightViewList->views[1].position.y, gFldLightViewList->views[1].position.z);
+        njCnkSetEasyLight(gFldLightViewList->views[1].pos[0], gFldLightViewList->views[1].pos[1], gFldLightViewList->views[1].pos[2]);
     }
     njPushMatrixEx();
     njUnitMatrix(0);
     njCnkSetGaMultiLightSwitch(1, 0);
     njCnkSetGaMultiLightMatrices();
-    (*(s32(**)(void)) njPopMatrixExSlot)();
+    njPopMatrixEx();
     if (visible) {
         njCnkSetGaMultiLightSwitch(1, 1);
     }
@@ -891,11 +651,11 @@ void FldPointLightApplyEasy(s32 unused) {
     if (gModelLightList == 0) {
         f32 *v;
         njCnkSetEasyLightIntensity(scale + (gModelSpecularLevel * 0.333f), gFldLightAmbientIntensity);
-        njCnkSetEasyLight(gFldLightViewList->views[1].position.x, gFldLightViewList->views[1].position.y, gFldLightViewList->views[1].position.z);
+        njCnkSetEasyLight(gFldLightViewList->views[1].pos[0], gFldLightViewList->views[1].pos[1], gFldLightViewList->views[1].pos[2]);
         if (0.0f < gFldLightDiffuseIntensity) {
-            v = &gFldPointLights->lights[1].color.x;
+            v = &gFldPointLights->lights[1].color[0];
         } else {
-            v = &gFldPointLights->lights[0].color.x;
+            v = &gFldPointLights->lights[0].color[0];
         }
         {
             f32 x = *(v++);
@@ -910,19 +670,19 @@ void FldPointLightApplyEasy(s32 unused) {
     {
         LightViewList *camera;
         camera = gFldLightViewList;
-        njCnkSetEasyMultiLightColor(1, scale * gFldPointLights->lights[1].color.x, scale * gFldPointLights->lights[1].color.y, scale * gFldPointLights->lights[1].color.z);
-        njCnkSetEasyMultiLightVector(camera->views[1].position.x, camera->views[1].position.y, camera->views[1].position.z);
+        njCnkSetEasyMultiLightColor(1, scale * gFldPointLights->lights[1].color[0], scale * gFldPointLights->lights[1].color[1], scale * gFldPointLights->lights[1].color[2]);
+        njCnkSetEasyMultiLightVector(camera->views[1].pos[0], camera->views[1].pos[1], camera->views[1].pos[2]);
     }
     njCnkSetEasyMultiLightSwitch(1, 1);
     if (gModelLightList != 0) {
         item = gModelLightList;
         matrix = 2;
         do {
-            PointLight *light = &gFldPointLights->lights[item->light];
+            FieldLight *light = &gFldPointLights->lights[item->light];
             count++;
-            njCnkSetEasyMultiLightPoint(matrix, item->position.x, item->position.y, item->position.z);
-            njCnkSetEasyMultiLightRange(matrix, light->near, light->far);
-            njCnkSetEasyMultiLightColor(matrix, item->color.x * item->intensity, item->color.y * item->intensity, item->color.z * item->intensity);
+            njCnkSetEasyMultiLightPoint(matrix, item->pos[0], item->pos[1], item->pos[2]);
+            njCnkSetEasyMultiLightRange(matrix, light->range[0], light->range[1]);
+            njCnkSetEasyMultiLightColor(matrix, item->color[0] * item->intensity, item->color[1] * item->intensity, item->color[2] * item->intensity);
             njCnkSetEasyMultiLightSwitch(matrix, 1);
             item = item->next;
             matrix++;
@@ -945,7 +705,7 @@ void FldPointLightApplySimple(s32 mode) {
     f32 value;
     s32 slot;
     LightView *item;
-    PointLight *light;
+    FieldLight *light;
 
     scale = gFldLightDiffuseIntensity * ((4 - gModelLightDimStep) * 0.25f);
     if (mode != 2) {
@@ -954,13 +714,13 @@ void FldPointLightApplySimple(s32 mode) {
         if (item == NULL) {
             njCnkSetSimpleLightIntensity(scale + gModelSpecularLevel * 0.333f, gFldLightAmbientIntensity);
             item = &gFldLightViewList->views[1];
-            njCnkSetSimpleLight(item->position.x, item->position.y, item->position.z);
-            njCnkSetSimpleLightColor(gFldPointLights->lights[1].color.x, gFldPointLights->lights[1].color.y,
-                                     gFldPointLights->lights[1].color.z);
+            njCnkSetSimpleLight(item->pos[0], item->pos[1], item->pos[2]);
+            njCnkSetSimpleLightColor(gFldPointLights->lights[1].color[0], gFldPointLights->lights[1].color[1],
+                                     gFldPointLights->lights[1].color[2]);
         } else {
             near = item->distance;
-            far = item->reach;
-            njCnkSetSimpleLight(item->offset.x, item->offset.y, item->offset.z);
+            far = item->range;
+            njCnkSetSimpleLight(item->direction[0], item->direction[1], item->direction[2]);
             if (near <= far) {
                 value = item->intensity;
             } else {
@@ -973,7 +733,7 @@ void FldPointLightApplySimple(s32 mode) {
                 value += gModelSpecularLevel * 0.333f;
             }
             njCnkSetSimpleLightIntensity(value, gFldLightAmbientIntensity);
-            njCnkSetSimpleLightColor(item->color.x, item->color.y, item->color.z);
+            njCnkSetSimpleLightColor(item->color[0], item->color[1], item->color[2]);
             if (gModelLightList != NULL) {
                 slot = 2;
                 do {
@@ -981,12 +741,12 @@ void FldPointLightApplySimple(s32 mode) {
                         break;
                     }
                     light = &gFldPointLights->lights[item->light];
-                    njCnkSetEasyMultiLightPoint(slot, light->position.x, light->position.y,
-                                                light->position.z);
-                    njCnkSetEasyMultiLightRange(slot, light->near, light->far);
-                    njCnkSetEasyMultiLightColor(slot, light->intensity * light->unk24,
-                                                light->intensity * light->color.x,
-                                                light->intensity * light->color.y);
+                    njCnkSetEasyMultiLightPoint(slot, light->pos[0], light->pos[1],
+                                                light->pos[2]);
+                    njCnkSetEasyMultiLightRange(slot, light->range[0], light->range[1]);
+                    njCnkSetEasyMultiLightColor(slot, light->intensity[0] * light->ambient,
+                                                light->intensity[0] * light->color[0],
+                                                light->intensity[0] * light->color[1]);
                     slot++;
                     item = item->next;
                 } while (slot < 5);
@@ -995,51 +755,48 @@ void FldPointLightApplySimple(s32 mode) {
     } else {
         sun = gFldLightViewList->views;
         sun++;
-        (*(void (**)(s32, f32, f32, f32)) njCnkSetSimpleMultiLightColorSlot)(
-            1, scale * gFldPointLights->lights[1].color.x, scale * gFldPointLights->lights[1].color.y,
-            scale * gFldPointLights->lights[1].color.z);
-        (*(void (**)(f32, f32, f32)) njCnkSetSimpleMultiLightVectorSlot)(sun->position.x, sun->position.y,
-                                                                         sun->position.z);
-        (*(void (**)(s32, s32)) njCnkSetSimpleMultiLightSwitchSlot)(1, 1);
+        njCnkSetSimpleMultiLightColor(1, scale * gFldPointLights->lights[1].color[0], scale * gFldPointLights->lights[1].color[1],
+            scale * gFldPointLights->lights[1].color[2]);
+        njCnkSetSimpleMultiLightVector(sun->pos[0], sun->pos[1],
+                                                                         sun->pos[2]);
+        njCnkSetSimpleMultiLightSwitch(1, 1);
         if (gModelLightList != NULL) {
             slot = 2;
             item = gModelLightList;
             do {
                 light = &gFldPointLights->lights[item->light];
-                (*(void (**)(s32, f32, f32, f32)) njCnkSetSimpleMultiLightPointSlot)(
-                    slot, item->position.x, item->position.y, item->position.z);
-                (*(void (**)(s32, f32, f32)) njCnkSetSimpleMultiLightRangeSlot)(slot, light->near,
-                                                                                light->far);
-                (*(void (**)(s32, f32, f32, f32)) njCnkSetSimpleMultiLightColorSlot)(
-                    slot, item->intensity * item->color.x, item->intensity * item->color.y,
-                    item->intensity * item->color.z);
+                njCnkSetSimpleMultiLightPoint(slot, item->pos[0], item->pos[1], item->pos[2]);
+                njCnkSetSimpleMultiLightRange(slot, light->range[0],
+                                                                                light->range[1]);
+                njCnkSetSimpleMultiLightColor(slot, item->intensity * item->color[0], item->intensity * item->color[1],
+                    item->intensity * item->color[2]);
                 item = item->next;
-                (*(void (**)(s32, s32)) njCnkSetSimpleMultiLightSwitchSlot)(slot, 1);
+                njCnkSetSimpleMultiLightSwitch(slot, 1);
                 slot++;
                 if (slot >= 5) {
                     break;
                 }
             } while (item != NULL);
         }
-        (*(void (**)(void)) njPushMatrixExSlot)();
+        njPushMatrixEx();
         njUnitMatrix(0);
         njCnkSetSimpleMultiLightMatrices();
-        (*(s32(**)(void)) njPopMatrixExSlot)();
+        njPopMatrixEx();
     }
 }
 
 void FldPointLightApplyGa(s32 unused) {
     LightView *node;
     PointLightSet *set;
-    PointLight *light;
+    FieldLight *light;
     f32 scale;
     s32 sunOn;
     s32 i;
     njCnkSetGaMultiLightSwitch(0, 0);
     set = gFldPointLights;
-    sunOn = set->lights[1].enabled & 1;
+    sunOn = set->lights[1].flags & 1;
     scale = gFldLightDiffuseIntensity * ((4 - gModelLightDimStep) * 0.25f);
-    njCnkSetGaMultiLightColor(1, scale * set->lights[1].color.x, scale * set->lights[1].color.y, scale * set->lights[1].color.y);
+    njCnkSetGaMultiLightColor(1, scale * set->lights[1].color[0], scale * set->lights[1].color[1], scale * set->lights[1].color[1]);
     if (gModelSpecularLevel != 0) {
         njCnkSetGaMultiLightSpecular(1, 1);
         njCnkSetGaMultiLightSpecularIntensity(1, gModelSpecularLevel * 0.333f);
@@ -1053,9 +810,9 @@ void FldPointLightApplyGa(s32 unused) {
         for (i = 2; i < 5 && node != 0; i++) {
             light = &gFldPointLights->lights[node->light];
             njCnkSetGaMultiLightSwitch(i, 1);
-            njCnkSetGaMultiLightPoint(i, node->position.x, node->position.y, node->position.z);
-            njCnkSetGaMultiLightRange(i, light->near, light->far);
-            njCnkSetGaMultiLightColor(i, node->intensity * node->color.x, node->intensity * node->color.y, node->intensity * node->color.z);
+            njCnkSetGaMultiLightPoint(i, node->pos[0], node->pos[1], node->pos[2]);
+            njCnkSetGaMultiLightRange(i, light->range[0], light->range[1]);
+            njCnkSetGaMultiLightColor(i, node->intensity * node->color[0], node->intensity * node->color[1], node->intensity * node->color[2]);
             if (gModelSpecularLevel != 0) {
                 njCnkSetGaMultiLightSpecular(i, 1);
                 njCnkSetGaMultiLightSpecularIntensity(i, gModelSpecularLevel * 0.333f);
@@ -1070,7 +827,7 @@ void FldPointLightApplyGa(s32 unused) {
     njUnitMatrix(0);
     njCnkSetGaMultiLightSwitch(1, 0);
     njCnkSetGaMultiLightMatrices();
-    (*((s32 (**)(void)) njPopMatrixExSlot))();
+    njPopMatrixEx();
     if (sunOn != 0) {
         njCnkSetGaMultiLightSwitch(1, 1);
     }
@@ -1085,31 +842,31 @@ s32 FldPointLightSetCount(s32 count) {
     return count;
 }
 
-void *FldPointLightGet(s32 index) {
+FieldLight *FldPointLightGet(s32 index) {
     if ((index >= gFldPointLights->count) || (index < 0)) {
         return NULL;
     }
     return &gFldPointLights->lights[index];
 }
 
-PointLight *FldPointLightFindById(s32 id) {
+FieldLight *FldPointLightFindById(s32 id) {
     s32 i;
 
     for (i = 0; i < gFldPointLights->count; i++) {
-        if (gFldPointLights->lights[i].id == id) {
+        if (gFldPointLights->lights[i].number == id) {
             return &gFldPointLights->lights[i];
         }
     }
     return NULL;
 }
 
-PointLight *FldPointLightAdd(s16 id) {
+FieldLight *FldPointLightAdd(s16 id) {
     PointLightSet *set = gFldPointLights;
     s32 n = set->count++;
-    PointLight *light = &set->lights[n];
+    FieldLight *light = &set->lights[n];
 
-    light->id = id;
-    light->enabled = 0;
-    light->intensity = 0.0f;
+    light->number = id;
+    light->flags = 0;
+    light->intensity[0] = 0.0f;
     return light;
 }

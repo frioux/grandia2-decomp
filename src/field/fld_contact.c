@@ -145,7 +145,7 @@ s32 FieldModelTouchesParty(FieldActorModel *model) {
             height = delta.y;
             delta.w = 0;
             distance = sqrtf(dx * dx + delta.z * delta.z);
-            if (!(radius + reach < fabsf(height + model->yaw - 90.0f)) && distance < radius + 40.0f) {
+            if (!(radius + reach < fabsf(height + model->centre[1] - 90.0f)) && distance < radius + 40.0f) {
                 mask |= 1 | (1 << (i + 4));
             }
         }

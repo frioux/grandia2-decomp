@@ -93,7 +93,7 @@ void FieldFatalError(s32 code) {
         s32 second;
         FieldPad *pad = gFieldPad = (*(FieldPad * (**)(s32)) pdGetPeripheralSlot)(0);
 
-        if (!(pad->down & 0x606) && (pad->pressed & PAD_START)) {
+        if (!(pad->off & 0x606) && (pad->pressed & PAD_START)) {
             FieldSoftReset();
         }
         syMallocStat(&first, &second);

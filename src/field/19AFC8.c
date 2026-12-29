@@ -2,29 +2,20 @@
 #include "field_motion.h"
 #include "field_party.h"
 
-typedef struct {
-    s32 unk0;
-    u32 flags;
-} ModelPart;
-
-#define PART_HIDDEN 8
-
-ModelPart *ChrModelFindPart(void *model, s32 part);
-
 /* Shows or hides a part of a model. */
 void ChrModelSetPartVisible(void *model, s32 part, s32 show) {
-    ModelPart *found;
+    FieldNode *found;
 
     if (model != NULL) {
         if (show != 0) {
             found = ChrModelFindPart(model, part);
             if (found != NULL) {
-                found->flags &= ~PART_HIDDEN;
+                found->state &= ~FIELD_NODE_NO_DRAW;
             }
         } else {
             found = ChrModelFindPart(model, part);
             if (found != NULL) {
-                found->flags |= PART_HIDDEN;
+                found->state |= FIELD_NODE_NO_DRAW;
             }
         }
     }

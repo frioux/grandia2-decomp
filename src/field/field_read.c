@@ -6,127 +6,126 @@
 #include "common.h"
 #include "slots.h"
 #include "field_read.h"
+#include "field_heap.h"
 
-extern s32 gFieldAfsLoadRetryCount;
+#define FIELD_DISC_RETRIES 20
+
+/* asks whether the player pressed the reset buttons, and resets if so */
+#define CheckSoftReset() \
+    if (FieldSoftResetRequested() == 1) { \
+        FieldSoftReset(); \
+    }
+
 extern void FieldSoftReset(void);
-extern s32 FieldWaitSecond(void);
 extern s32 FieldSoftResetRequested(void);
-extern s32 gFieldAfsReadHandle;
-extern s32 gFieldAfsReadBuffer;
+extern s32 FieldWaitSecond(void);
+extern void FieldFatalError(s32 code);
+
+/* the read FieldAfsReadStart began, to start again */
+extern void *gFieldAfsReadHandle;
 extern s32 gFieldAfsReadSectors;
+extern void *gFieldAfsReadBuffer;
+extern s32 gFieldAfsLoadRetryCount;
 extern s32 gFieldAfsErrorCount;
-extern FieldReadTable *FieldStaticAlloc32(s32);
+
+/* the background reads */
 extern FieldReadSlot *gFieldReadPopped;
+extern FieldReadSlot *gFieldReadCurrent;
 extern s32 gFieldReadStep;
 extern s32 gFieldReadRetrying;
-extern s32 gFieldReadErrorCount;
 extern s32 gFieldReadRetryWait;
-extern FieldReadSlot *gFieldReadCurrent;
-extern void FieldFatalError(s32);
+extern s32 gFieldReadErrorCount;
 extern s32 gFieldReadNextId; /* the next request's id */
 
-s32 FieldAfsLoadPartitionRetry(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+/* loads an archive's table of `count` files, until it works */
+s32 FieldAfsLoadPartitionRetry(s32 partition, char *name, s32 *table, s32 count) {
     for (;;) {
-        if (FieldSoftResetRequested() == 1) {
-            FieldSoftReset();
-        }
-        if (afsLoadPartition(arg0, arg1, arg2, arg3) == 0) {
+        CheckSoftReset();
+        if (afsLoadPartition(partition, name, table, count) == 0) {
             break;
         }
-        if (FieldSoftResetRequested() == 1) {
-            FieldSoftReset();
-        }
+        CheckSoftReset();
         FieldWaitSecond();
-        if (++gFieldAfsLoadRetryCount >= 0x15) {
-            sysDiscErrorStub(1, arg0);
+        if (++gFieldAfsLoadRetryCount > FIELD_DISC_RETRIES) {
+            sysDiscErrorStub(1, partition);
         }
     }
     gFieldAfsLoadRetryCount = 0;
     return 0;
 }
 
-void FieldAfsOpenRetry(s32 partition, s32 file) {
-    s32 one = 1;
+/* opens a file of an archive, until it works */
+void *FieldAfsOpenRetry(s32 partition, s32 file) {
+    for (;;) {
+        void *handle = afsOpen(partition, file);
 
-retry:                      /* matching quirk: a loop statement is compiled differently */
-    if (afsOpen(partition, file) == 0) {
-        if (FieldSoftResetRequested() == one) {
-            FieldSoftReset();
+        if (handle != NULL) {
+            return handle;
         }
+        CheckSoftReset();
         FieldWaitSecond();
-        goto retry;
     }
 }
 
-void FieldAfsReadStart(s32 a, s32 b, s32 c) {
-    gFieldAfsReadHandle = a;
-    gFieldAfsReadSectors = b;
-    gFieldAfsReadBuffer = c;
-    (*(s32 (**)(s32, s32, s32))afsReadSlot)(gFieldAfsReadHandle, gFieldAfsReadSectors, gFieldAfsReadBuffer);
+void FieldAfsReadStart(void *file, s32 sectors, void *buffer) {
+    gFieldAfsReadHandle = file;
+    gFieldAfsReadSectors = sectors;
+    gFieldAfsReadBuffer = buffer;
+    (*(s32 (**)(void *, s32, void *))afsReadSlot)(gFieldAfsReadHandle, gFieldAfsReadSectors, gFieldAfsReadBuffer);
 }
 
 /* the state of a disc read, restarting it on an error */
-s32 FieldAfsGetState(s32 file) {
+s32 FieldAfsGetState(void *file) {
     s32 state;
 
-    if (gFieldAfsErrorCount >= 0x15) {
+    if (gFieldAfsErrorCount > FIELD_DISC_RETRIES) {
         sysDiscErrorStub(1, file);
     }
-    state = (*(s32 (**)(s32)) afsGetStateSlot)(file);
-    if (FieldSoftResetRequested() == 1) {
-        FieldSoftReset();
-    }
-    if (state == 1 || state == 4) {
+    state = afsGetState(file);
+    CheckSoftReset();
+    if (state == AFS_STOPPED || state == AFS_ERROR) {
         FieldWaitSecond();
         gFieldAfsErrorCount++;
-        (*(void (**)(s32, s32, s32)) afsReadSlot)(file, gFieldAfsReadSectors, gFieldAfsReadBuffer);
-        return 2;
+        afsRead(file, gFieldAfsReadSectors, gFieldAfsReadBuffer);
+        return AFS_READING;
     }
     gFieldAfsErrorCount = 0;
     return state;
 }
 
-s32 FieldGdFsRead(s32 a, s32 b, s32 c) {
+/* reads from a file of the disc's directories, after any other read; 0 when it worked */
+s32 FieldGdFsRead(s32 file, s32 sectors, void *buffer) {
     s32 result;
 
     while (gdFsGetReadingFile() != 0) {
-        if (FieldSoftResetRequested() == 1) {
-            FieldSoftReset();
-        }
+        CheckSoftReset();
     }
-    result = gdFsRead(a, b, c);
+    result = (*(s32 (**)(s32, s32, void *))gdFsReadSlot)(file, sectors, buffer);
     if (result != 0) {
-        if (FieldSoftResetRequested() == 1) {
-            FieldSoftReset();
-        }
+        CheckSoftReset();
         return result;
     }
     return 0;
 }
 
-void FieldGdFsReqRead(s32 arg0, s32 arg1, s32 arg2) {
-    if (FieldSoftResetRequested() == 1) {
-        FieldSoftReset();
-    }
-    (*(s32 (**)(s32, s32, s32))gdFsReqRd32Slot)(arg0, arg1, arg2);
+void FieldGdFsReqRead(s32 file, s32 sectors, void *buffer) {
+    CheckSoftReset();
+    (*(s32 (**)(s32, s32, void *))gdFsReqRd32Slot)(file, sectors, buffer);
 }
 
-void FieldGdFsOpen(void) {
-    gdFsOpen();
+/* passes the name and the directory on, and the handle back */
+s32 FieldGdFsOpen(char *name, s32 dir) {
+    return (*(s32 (**)(char *, s32)) gdFsOpenSlot)(name, dir);
 }
 
-s32 FieldGdFsChangeDirRetry(s32 file) {
-    s32 one = 1;
-
-retry:                      /* matching quirk: a loop statement is compiled differently */
-    if ((*(s32 (**)(s32)) gdFsChangeDirSlot)(file) != 0) {
-        if (FieldSoftResetRequested() == one) {
-            FieldSoftReset();
+s32 FieldGdFsChangeDirRetry(char *name) {
+    for (;;) {
+        if (gdFsChangeDir(name) == 0) {
+            return 0;
         }
+        CheckSoftReset();
         FieldWaitSecond();
-        goto retry;
     }
-    return 0;
 }
 
 /* allocates the table of archive reads */
@@ -134,9 +133,9 @@ void FieldReadInit(void) {
     FieldReadTable *table;
     s32 i;
 
-    gFieldReadTable = table = FieldStaticAlloc32(0x224);
-    table->unk0 = 0x10;
-    for (i = 0; i < 0x10; i++) {
+    gFieldReadTable = table = FieldStaticAlloc32(sizeof(s32) + FIELD_READ_SLOTS * sizeof(FieldReadSlot) + 0x20);
+    table->count = FIELD_READ_SLOTS;
+    for (i = 0; i < FIELD_READ_SLOTS; i++) {
         gFieldReadTable->slots[i].used = 0;
         gFieldReadTable->slots[i].id = 0;
     }
@@ -162,59 +161,60 @@ FieldReadSlot **FieldReadQueuePop(void) {
 
 void FieldReadQueuePush(FieldReadSlot *slot) {
     gFieldReadQueue.items[gFieldReadQueue.count] = slot;
-    gFieldReadQueue.count += 1;
+    gFieldReadQueue.count++;
 }
 
+/* works on the background reads, one after another; once a frame */
 void FieldReadUpdate(void) {
     FieldReadSlot **next;
-    s32 group;
+    s32 partition;
     s32 id;
-    s32 file;
-    s32 size;
-    s32 data;
+    void *file;
+    s32 sectors;
+    void *buffer;
     s32 state;
 
     switch (gFieldReadStep) {
     case 0:
         next = FieldReadQueuePop();
-        if (next == 0) {
+        if (next == NULL) {
             break;
         }
         gFieldReadCurrent = *next;
         gFieldReadStep++;
     case 1:
-        group = gFieldReadCurrent->partition;
+        partition = gFieldReadCurrent->partition;
         id = gFieldReadCurrent->file;
-        file = afsOpen(group, id);
-        if (file == 0) {
+        file = (void *)afsOpen(partition, id);
+        if (file == NULL) {
             break;
         }
-        *(s32 *) gFieldReadCurrent->pad4 = file;
-        size = (*(s32 (**)(s32))afsGetSectorsSlot)(file);
-        gFieldReadCurrent->sectors = size;
-        if (size == 0) {
-            (*(void (**)(s32))afsCloseSlot)(file);
+        gFieldReadCurrent->handle = file;
+        sectors = afsGetSectors(file);
+        gFieldReadCurrent->sectors = sectors;
+        if (sectors == 0) {
+            afsClose(file);
             gFieldReadStep = 0;
-            gFieldReadCurrent->state = 2;
+            gFieldReadCurrent->state = FIELD_READ_DONE;
             break;
         }
-        data = gFieldReadCurrent->alloc(size << 11);
-        if (data == 0) {
-            (*(void (**)(s32))afsCloseSlot)(file);
-            gFieldReadCurrent->state = 2;
+        buffer = gFieldReadCurrent->alloc(sectors << SECTOR_SHIFT);
+        if (buffer == NULL) {
+            afsClose(file);
+            gFieldReadCurrent->state = FIELD_READ_DONE;
             gFieldReadStep = 0;
             FieldFatalError(0x15);
             break;
         }
-        gFieldReadCurrent->buffer = data;
-        (*(s32 (**)(s32, s32))afsReadSlot)(file, size);
-        gFieldReadCurrent->state = 1;
+        gFieldReadCurrent->buffer = buffer;
+        (*(s32 (**)(void *, s32))afsReadSlot)(file, sectors);
+        gFieldReadCurrent->state = FIELD_READ_READING;
         gFieldReadStep++;
         break;
     case 2:
-        file = *(s32 *) gFieldReadCurrent->pad4;
-        state = (*(s32 (**)(s32))afsGetStateSlot)(file);
-        if (state == 4) {
+        file = gFieldReadCurrent->handle;
+        state = afsGetState(file);
+        if (state == AFS_ERROR) {
             if (gFieldReadRetrying == 0) {
                 gFieldReadRetryWait = 30;
                 gFieldReadRetrying = 1;
@@ -224,18 +224,18 @@ void FieldReadUpdate(void) {
                 gFieldReadRetryWait--;
                 break;
             }
-            (*(s32 (**)(s32, s32, s32))afsReadSlot)(file, gFieldReadCurrent->sectors, gFieldReadCurrent->buffer);
+            (*(s32 (**)(void *, s32, void *))afsReadSlot)(file, gFieldReadCurrent->sectors, gFieldReadCurrent->buffer);
             gFieldReadRetrying = 0;
-        } else if (state == 3) {
+        } else if (state == AFS_DONE) {
             gFieldReadErrorCount = 0;
-            (*(void (**)(s32))afsCloseSlot)(file);
-            gFieldReadCurrent->state = 2;
+            afsClose(file);
+            gFieldReadCurrent->state = FIELD_READ_DONE;
             gFieldReadStep = 0;
         }
         break;
     }
     if (gFieldReadErrorCount > 20u) {
-        sysDiscErrorStub(1, (group << 16) + id);
+        sysDiscErrorStub(1, (partition << 16) + id);
     }
 }
 
@@ -256,7 +256,7 @@ FieldReadSlot *FieldReadSlotNew(void) {
 FieldReadSlot *FieldReadSlotFind(s32 id) {
     s32 i;
 
-    for (i = 0; i < 16; i++) {
+    for (i = 0; i < FIELD_READ_SLOTS; i++) {
         FieldReadSlot *slot = &gFieldReadTable->slots[i];
 
         if (slot->used != 0 && slot->id == id) {
@@ -266,7 +266,7 @@ FieldReadSlot *FieldReadSlotFind(s32 id) {
     return NULL;
 }
 
-void FieldReadFree(s32 id) {
+s32 FieldReadFree(s32 id) {
     FieldReadSlotFind(id)->used = 0;
 }
 

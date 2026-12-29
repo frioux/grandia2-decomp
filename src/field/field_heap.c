@@ -9,18 +9,9 @@
 #include "slots.h"
 #include "field_heap.h"
 
-typedef struct {
-    u32 base;
-    u32 next;
-    u32 end;
-    u32 padC;
-    u32 used; /* FieldStaticAlloc counts from here */
-} FieldArena;
-
-extern FieldArena gFieldStaticArena;
+/* what is never given back: 32-aligned, and as it comes */
+extern FieldArena gFieldStaticArena[2];
 extern void FieldFatalError(s32);
-
-void *FieldHeapAlloc(s32 size);
 
 s32 FieldTypeSize(s16 *type) {
     s16 t = *type;
@@ -200,113 +191,86 @@ void FieldVecSnapAxis(f32 *in, f32 *out) {
     }
 }
 
-u32 FieldArenaAlloc32(FieldArena *arg0, s32 arg1) {
-    u32 temp_v1;
-    u32 temp_v1_2;
-    u32 var_v0;
-    u32 var_a2;
-    temp_v1 = arg0->next;
-    var_a2 = temp_v1;
-    if (temp_v1 & 0x1F) {
-        temp_v1_2 = temp_v1 & 0xFFFFFFE0;
-  do { var_a2 = temp_v1_2 + 0x20; } while (0); /* matching quirk */
+static inline u32 Align32(u32 at) {
+    u32 up = at;
+
+    if (at & 0x1F) {
+        up = (at & ~0x1F) + 0x20;
     }
-    temp_v1 = var_a2 + arg1;
-    temp_v1_2 = temp_v1;
-    var_v0 = temp_v1_2 < ((u32) (arg0->end));
-    if (var_v0 != 0) {
-        arg0->next = temp_v1_2;
-        var_v0 = var_a2;
-    }
-    temp_v1 = (double) temp_v1;
-    return var_v0;
+    return up;
 }
 
-u32 FieldArenaAlloc4(FieldArena *arena, s32 size) {
-    u32 from = arena->next;
+/* the next `size` bytes of an arena, 32-aligned; NULL when it is full */
+void *FieldArenaAlloc32(FieldArena *arena, s32 size) {
+    u32 next = arena->next;
+    u32 at = (next & 0x1F) ? (next & ~0x1F) + 0x20 : next;
     u32 result;
-    u32 new_var; /* matching quirk */
-    new_var = from;
-    if (new_var & 3) {
-        from = (from & (~3)) + 4;
+
+    next = at + size;
+    result = next < arena->end;
+    if (result) {
+        arena->next = next;
+        result = at;
     }
-    new_var = from + size;
-    {
-        u32 to = new_var;
-        result = to < arena->end;
-        if (result != 0) {
-            arena->next = to;
-            new_var = from;
-            result = new_var;
-        }
-    }
-    return result;
+    return (void *) result;
 }
 
-u32 func_002089A0(FieldArena *arg0, s32 arg1) {
-    u32 temp_v1;
-    u32 temp_v1_2;
-    u32 var_v0;
-    u32 var_a2;
-    temp_v1 = arg0->next;
-    var_a2 = temp_v1;
-    if (temp_v1 & 0x1F) {
-        temp_v1_2 = temp_v1 & 0xFFFFFFE0;
-  do { var_a2 = temp_v1_2 + 0x20; } while (0); /* matching quirk */
+/* the same, 4-aligned */
+void *FieldArenaAlloc4(FieldArena *arena, s32 size) {
+    u32 next = arena->next;
+    u32 at = next;
+    u32 result;
+
+    at = (at & 3) ? (at & ~3) + 4 : at;
+    next = at + size;
+    result = next < arena->end;
+    if (result) {
+        arena->next = next;
+        result = at;
     }
-    temp_v1 = var_a2 + arg1;
-    temp_v1_2 = temp_v1;
-    var_v0 = temp_v1_2 < ((u32) (arg0->end));
-    if (var_v0 != 0) {
-        arg0->next = temp_v1_2;
-        var_v0 = var_a2;
-    }
-    temp_v1 = (double) temp_v1;
-    return var_v0;
+    return (void *) result;
 }
 
-u32 func_002089E8(FieldArena *arg0, s32 arg1) {
-    u32 temp_v1;
-    u32 temp_v1_2;
-    u32 var_v0;
-    u32 var_a2;
-    temp_v1 = arg0->next;
-    var_a2 = temp_v1;
-    if (temp_v1 & 0x1F) {
-        temp_v1_2 = temp_v1 & 0xFFFFFFE0;
-  do { var_a2 = temp_v1_2 + 0x20; } while (0); /* matching quirk */
+u32 func_002089A0(FieldArena *arena, s32 size) {
+    u32 next = arena->next;
+    u32 at = (next & 0x1F) ? (next & ~0x1F) + 0x20 : next;
+    u32 result;
+
+    next = at + size;
+    result = next < arena->end;
+    if (result) {
+        arena->next = next;
+        result = at;
     }
-    temp_v1 = var_a2 + arg1;
-    temp_v1_2 = temp_v1;
-    var_v0 = temp_v1_2 < ((u32) (arg0->end));
-    if (var_v0 != 0) {
-        arg0->next = temp_v1_2;
-        var_v0 = var_a2;
-    }
-    temp_v1 = (double) temp_v1;
-    return var_v0;
+    return (void *) result;
 }
 
-u32 func_00208A30(FieldArena *arg0, s32 arg1) {
-    u32 temp_v1;
-    u32 temp_v1_2;
-    u32 var_v0;
-    u32 var_a2;
-    temp_v1 = arg0->next;
-    var_a2 = temp_v1;
-    if (temp_v1 & 0x1F) {
-        temp_v1_2 = temp_v1 & 0xFFFFFFE0;
-  do { var_a2 = temp_v1_2 + 0x20; } while (0); /* matching quirk */
+u32 func_002089E8(FieldArena *arena, s32 size) {
+    u32 next = arena->next;
+    u32 at = (next & 0x1F) ? (next & ~0x1F) + 0x20 : next;
+    u32 result;
+
+    next = at + size;
+    result = next < arena->end;
+    if (result) {
+        arena->next = next;
+        result = at;
     }
-    temp_v1 = var_a2 + arg1;
-    temp_v1_2 = temp_v1;
-    var_v0 = temp_v1_2 < ((u32) (arg0->end));
-    if (var_v0 != 0) {
-        arg0->next = temp_v1_2;
-        var_v0 = var_a2;
+    return (void *) result;
+}
+
+u32 func_00208A30(FieldArena *arena, s32 size) {
+    u32 next = arena->next;
+    u32 at = (next & 0x1F) ? (next & ~0x1F) + 0x20 : next;
+    u32 result;
+
+    next = at + size;
+    result = next < arena->end;
+    if (result) {
+        arena->next = next;
+        result = at;
     }
-    temp_v1 = (double) temp_v1;
-    return var_v0;
+    return (void *) result;
 }
 
 void FieldStaticArenaInit(void) {
@@ -314,30 +278,31 @@ void FieldStaticArenaInit(void) {
     u32 i;
     u32 count;
 
-    gFieldStaticArena.base = block;
-    gFieldStaticArena.next = block;
+    gFieldStaticArena[0].base = block;
+    gFieldStaticArena[0].next = block;
     block += 0x210000;
     count = 0x210000 / 16;
     /* what the loop did to each 16 bytes is gone */
     for (i = 0; i < count; i++) {
     }
-    gFieldStaticArena.end = block;
+    gFieldStaticArena[0].end = block;
 }
 
-u32 FieldStaticAlloc32(s32 size) {
-    u32 from = gFieldStaticArena.next;
+/* the next `size` bytes for good, 32-aligned */
+void *FieldStaticAlloc32(s32 size) {
+    u32 from = gFieldStaticArena[0].next;
 
     from = (from & 0x1F) ? (from & ~0x1F) + 0x20 : from;
-    gFieldStaticArena.next = from + size;
-    return from;
+    gFieldStaticArena[0].next = from + size;
+    return (void *) from;
 }
 
-/* Takes size bytes from the arena and returns where they start. */
-u32 FieldStaticAlloc(u32 size) {
-    u32 old = gFieldStaticArena.used;
+/* the same, as it comes; the two count from places of their own */
+void *FieldStaticAlloc(u32 size) {
+    u32 old = gFieldStaticArena[1].next;
 
-    gFieldStaticArena.used = old + size;
-    return old;
+    gFieldStaticArena[1].next = old + size;
+    return (void *) old;
 }
 
 /* syMalloc, with the block recorded */

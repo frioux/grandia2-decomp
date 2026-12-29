@@ -46,27 +46,8 @@ typedef struct {
     s32 rot[3];
 } RootStep;
 
-typedef struct {
-    s32 unk0;
-    u32 flags;
-    s32 unk8;
-    f32 pos[3];
-    s32 rot[3];
-    f32 scale[3];
-} GphPart;
-
-typedef struct {
-    s32 unk0;
-    u32 flags;
-    f32 pos[3];
-    s32 rot[3];
-    f32 scale[3];
-    u16 partCount;
-} GphModel;
-
 FieldActorModel *FldObjGet(s32);
 OccWho *ChrTenantGet(s32);
-OccWho *PartyGetMemberById(s16);
 s32 FldLensFlareGetLevel(void);
 void FldLensFlareSetLevel(s16);
 void OccEnd(OccEntry *);
@@ -77,7 +58,6 @@ f32 ChrMotGetLastFrame(FieldActorModel *);
 void ChrObjSetMotionFrameOccOp(FieldActorModel *, f32);
 void ChrModelGetPartOffset(FieldActorModel *, s16, f32, RootStep *);
 void FieldMapKeptTablesLoad(s16);
-struct GphPart *ChrModelFindPart(struct GphModel *, s32);
 
 void OccAlphaForwardStart(OccEntry *obj) {
     OccAlpha *s = (OccAlpha *)obj->params.raw;
@@ -102,7 +82,7 @@ void OccAlphaForwardStart(OccEntry *obj) {
         }
         break;
     case 2:
-        e = PartyGetMemberById(s->id);
+        e = (OccWho *) PartyGetMemberById(s->id);
         if (e != 0) {
             h = e->partyModel;
             if (h != 0) {
@@ -173,7 +153,7 @@ void OccAlphaUpdate(OccEntry *obj) {
             }
             break;
         case 2: {
-            OccWho *e = PartyGetMemberById(a->id);
+            OccWho *e = (OccWho *) PartyGetMemberById(a->id);
             if (e != 0) {
                 e->partyModel->alpha = e->partyModel->alpha + v[0];
             }
@@ -197,7 +177,7 @@ void OccAlphaUpdate(OccEntry *obj) {
             ChrTenantGet(a->id)->model->alpha = v[0];
             break;
         case 2:
-            PartyGetMemberById(a->id)->partyModel->alpha = v[0];
+            PartyGetMemberById(a->id)->model->alpha = v[0];
             break;
         case 3:
             FldLensFlareSetLevel(v[0]);
@@ -239,7 +219,7 @@ void OccMotionForwardStart(OccEntry *o) {
     case 2:
     case 3:
         if (s->target == 2) {
-            e = PartyGetMemberById(s->id);
+            e = (OccWho *) PartyGetMemberById(s->id);
         } else {
             e = PartyMemberGet(s->id);
         }
@@ -376,7 +356,7 @@ void OccMotionForward(OccEntry *o) {
     case 2:
     case 3:
         if (s->target == 2) {
-            e = PartyGetMemberById(s->id);
+            e = (OccWho *) PartyGetMemberById(s->id);
         } else {
             e = PartyMemberGet(s->id);
         }
@@ -428,7 +408,7 @@ void OccMotionCtrlForward(OccEntry *o) {
         case 2:
         case 3:
             if (s->target == 2) {
-                f = PartyGetMemberById(s->id);
+                f = (OccWho *) PartyGetMemberById(s->id);
             } else {
                 f = PartyMemberGet(s->id);
             }
@@ -493,7 +473,7 @@ void OccMotionCtrlForward(OccEntry *o) {
 void OccPartFlipStart(OccEntry *o) {
     OccPartFlip *s = (OccPartFlip *) (((u8 *) o) + 0x20);
     s32 i;
-    GphPart *n;
+    FieldNode *n;
     do {
         s->model = FldObjGet(((OccPartFlip *) (((u8 *) o) + 0x20))->id);
     }
@@ -520,9 +500,9 @@ void OccPartFlipStart(OccEntry *o) {
             break;
         }
         if (s->cur != i) {
-            n->flags |= 8;
+            n->state |= 8;
         } else {
-            n->flags &= ~8;
+            n->state &= ~8;
         }
         i++;
     }
@@ -532,7 +512,7 @@ void OccPartFlipStart(OccEntry *o) {
 void OccPartFlipUpdate(OccEntry *o) {
     OccPartFlip *s = (( OccPartFlip *)((u8 *)(o) + 0x20));
     s32 i;
-    GphPart *n;
+    FieldNode *n;
 
     if (s->wait > 0) {
         if (--s->wait != 0 || o->timer != 0) {
@@ -548,9 +528,9 @@ void OccPartFlipUpdate(OccEntry *o) {
         for (i = s->first; i <= s->last; i++) {
             n = ChrModelFindPart(s->model, i);
             if (s->cur != i) {
-                n->flags |= 8;
+                n->state |= 8;
             } else {
-                n->flags &= ~8;
+                n->state &= ~8;
             }
         }
     }

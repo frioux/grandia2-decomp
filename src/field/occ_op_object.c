@@ -16,14 +16,8 @@ typedef struct {
     f32 w;
 } Vec4;
 
-typedef struct {
-    s32 unk0;
-    u32 frames;
-} Motion;
-
 void MtxPushMatrix(s32 matrix);
 void MtxTransformFull(Vec4 *out, Vec4 *in);
-extern Motion *ChrModelGetMotion(Animated *, s16);
 
 s32 OccOpTypeSize(s16 *type) {
     s16 t = *type;
@@ -514,11 +508,11 @@ void ChrObjSetMotionFrameOccOp(u8 *p, f32 value) {
 }
 
 /* holds the motion on its last frame */
-void ChrObjMotionHoldEndOccOp(Animated *object) {
-    Motion *motion = ChrModelGetMotion(object, object->motion);
+void ChrObjMotionHoldEndOccOp(ChrModel *object) {
+    ChrMotion *motion = ChrModelGetMotion(object, object->motion);
 
     if (motion != NULL) {
-        if (object->flags & 0x800) {
+        if (object->attr & CHR_MODEL_LOOP) {
             if (object->frame + 2.0f >= motion->frames) {
                 object->frame = motion->frames - 2.0f;
             }
@@ -530,8 +524,8 @@ void ChrObjMotionHoldEndOccOp(Animated *object) {
     }
 }
 
-f32 ChrMotGetLastFrame(Animated *item) {
-    Motion *f = ChrModelGetMotion(item, item->motion);
+f32 ChrMotGetLastFrame(ChrModel *item) {
+    ChrMotion *f = ChrModelGetMotion(item, item->motion);
 
     if (f == 0) {
         return -1.0f;

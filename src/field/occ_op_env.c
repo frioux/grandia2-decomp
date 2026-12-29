@@ -67,14 +67,6 @@ typedef struct {
 } Change;
 
 typedef struct {
-    u8 unk0[0x38];
-    u16 flags;
-    u16 pad3A;
-    f32 u;
-    f32 v;
-} UvPart;
-
-typedef struct {
     s16 id;
     s16 part;
     s16 last;
@@ -117,13 +109,9 @@ extern void OccRotToVecStub(VuVec3 *, VuVec3 *);
 extern Mark occLightSaveSlots[];
 extern void OccInterpVec(Command *, VuVec3 *);
 extern void OccVecToRotStub(VuVec3 *, VuVec3 *);
-UvPart *ChrModelGetPartByIndex(void *, s32);
-UvPart *ChrModelFindPart(void *, s32);
-void ChrObjSetFlags2OccOp(UvPart *, s32, s32);
+void ChrObjSetFlags2OccOp(FieldNode *, s32, s32);
 extern TenantChr *ChrTenantGet(s32);
 extern FieldActor *PartyGetMemberById(s32);
-extern void PartTexAttach(void *, s32, FieldActorModel *);
-extern void PartTexDetach(void *, s32, FieldActorModel *);
 
 void OccFogFadeForwardStart(OccEntry *o) {
     OccFogFade *s = &o->params.fogFade;
@@ -469,7 +457,7 @@ void OccUvScrollForward(u8 *arg0) {
     OccUv *a = (OccUv *)(arg0 + 0x20);
     void *m;
     s32 i;
-    UvPart *o;
+    FieldNode *o;
 
     m = FldObjGet(((OccUv *)(arg0 + 0x20))->id);
     if (m == 0) {
@@ -480,13 +468,13 @@ void OccUvScrollForward(u8 *arg0) {
         for (i = 0; o != 0;) {
             if (a->u != 0.0f || a->v != 0.0f) {
                 ChrObjSetFlags2OccOp(o, 0x82, 1);
-                o->u = a->u;
-                o->v = a->v;
+                o->scrollU = a->u;
+                o->scrollV = a->v;
             } else {
                 ChrObjSetFlags2OccOp(o, 0x80, 0);
-                o->u = 0;
-                o->v = 0;
-                if (!(o->flags >> 2)) {
+                o->scrollU = 0;
+                o->scrollV = 0;
+                if (!(o->command >> 2)) {
                     ChrObjSetFlags2OccOp(o, 2, 0);
                 }
             }
@@ -499,13 +487,13 @@ void OccUvScrollForward(u8 *arg0) {
             if (o != 0) {
                 if (a->u != 0.0f || a->v != 0.0f) {
                     ChrObjSetFlags2OccOp(o, 0x82, 1);
-                    o->u = a->u;
-                    o->v = a->v;
+                    o->scrollU = a->u;
+                    o->scrollV = a->v;
                 } else {
                     ChrObjSetFlags2OccOp(o, 0x80, 0);
-                    o->u = 0;
-                    o->v = 0;
-                    if (!(o->flags >> 2)) {
+                    o->scrollU = 0;
+                    o->scrollV = 0;
+                    if (!(o->command >> 2)) {
                         ChrObjSetFlags2OccOp(o, 2, 0);
                     }
                 }
@@ -553,11 +541,11 @@ void OccPartTexAttachForward(Command *command) {
     if (prop != 0) {
         switch (args->attach) {
         case 0:
-            prop->attr |= 2;
+            prop->attr |= CHR_MODEL_NO_CULL;
             PartTexAttach(model, args->bone, prop);
             break;
         case 1:
-            prop->attr &= 0xFFFD;
+            prop->attr &= ~CHR_MODEL_NO_CULL;
             PartTexDetach(model, args->bone, prop);
             break;
         }

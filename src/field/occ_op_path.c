@@ -1,43 +1,10 @@
 /* Occasion handlers: following a path, and starting a pair of parts. */
 #include "common.h"
 #include "field_occ.h"
+#include "field_model.h"
 #include "field_chr.h"
 #include "field_mappath.h"
 #include "field_gph.h"
-
-typedef struct {
-    s32 unk0;
-    u32 flags;
-    s32 unk8;
-    f32 pos[3];
-    s32 rot[3];
-    f32 scale[3];
-    u8 unk30[0x2];
-    u16 drawFlags;
-    u8 unk34[0x2];
-    u16 unk36;
-    u16 attr;
-    u16 gsFlags;
-    f32 color[3];
-    f32 ambient[3];
-    f32 cullSphere[4];
-} GphPart;
-
-typedef struct {
-    s32 unk0;
-    s32 flags;
-    f32 pos[3];
-    s32 rot[3];
-    f32 scale[3];
-    u16 partCount;
-    u8 unk2E[0x4];
-    u16 drawFlags;
-    void *parts;
-    u8 unk38[0x1C];
-    f32 cullSphere[4];
-    s32 motionMode;
-    f32 blend;
-} GphModel;
 
 typedef struct {
     s16 frame;
@@ -51,9 +18,9 @@ void OccEnd(struct OccEntry *);
 extern FldPath *fldPathTable;
 extern MapPathWork *mapPathWork;
 s32 MapPathBuild(FldPath *);
-struct GphModel *FldObjGet(s32);
+ChrModel *FldObjGet(s32);
 extern PathEvent *fldPathEventData;
-void ObjMoveToOccOp(GphModel *, f32 *);
+void ObjMoveToOccOp(ChrModel *, f32 *);
 void EvtAreaSetPosOccOp(void *, f32 *);
 void *FldPointLightGet(s16);
 void LightSetPositionOccOp(void *, f32 *);
@@ -63,7 +30,6 @@ void *PartyMemberGet(s16);
 void FldObjMoveTo(void *, f32 *, s32, f32);
 void FldObjMoveToDirect(void *, f32 *, s32, f32);
 void OccsWake(s16);
-struct GphPart *ChrModelFindPart(struct GphModel *, s32);
 void SndPlay(s32, s32);
 s32 SndAlloc(s32);
 
@@ -95,7 +61,7 @@ void OccPathForward(OccEntry *o) {
     OccPath *s = &o->params.path;
     f32 v[3];
     void *t;
-    GphModel *c;
+    ChrModel *c;
     FldPath *q;
     PathEvent *ev;
     PathEvent *base;
@@ -112,7 +78,7 @@ void OccPathForward(OccEntry *o) {
     }
     switch (s->target) {
     case 0: {
-        GphModel *m = FldObjGet(s->id);
+        ChrModel *m = FldObjGet(s->id);
         if (m != 0) {
             ObjMoveToOccOp(m, v);
         }
@@ -136,7 +102,7 @@ void OccPathForward(OccEntry *o) {
     }
     case 4:
         t = ChrTenantGet(s->id);
-        if (t != 0 && (c = *(GphModel **)((u8 *)t + 0xC)) != 0) {
+        if (t != 0 && (c = *(ChrModel **)((u8 *)t + 0xC)) != 0) {
             if (o->flags & 0x800) {
                 c->pos[0] = v[0];
                 c->pos[1] = v[1];
@@ -155,7 +121,7 @@ void OccPathForward(OccEntry *o) {
         } else {
             return;
         }
-        if (t != 0 && (c = *(GphModel **)((u8 *)t + 0x24)) != 0) {
+        if (t != 0 && (c = *(ChrModel **)((u8 *)t + 0x24)) != 0) {
             if (o->flags & 0x800) {
                 c->pos[0] = v[0];
                 c->pos[1] = v[1];
@@ -203,7 +169,7 @@ void OccPathForward(OccEntry *o) {
     }
 }
 
-static inline GphPart *OccFindPart(GphModel *m, s32 id) {
+static inline FieldNode *OccFindPart(ChrModel *m, s32 id) {
     if (id == 0) {
         return 0;
     }
@@ -213,7 +179,7 @@ static inline GphPart *OccFindPart(GphModel *m, s32 id) {
 void OccPartPairForwardStart(OccEntry *o) {
     OccPartPair *s = &o->params.partPair;
     s32 unused[4];
-    GphModel *r;
+    ChrModel *r;
     u16 a;
     s32 n;
 
