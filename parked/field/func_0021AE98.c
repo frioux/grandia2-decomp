@@ -1,7 +1,7 @@
 /* score 3260 - 9 instructions more than the disc, so the shape of the code differs */
 #include "common.h"
 
-void func_0021AE98(s16 *p, f32 dx, f32 dy) {
+void ModelUvScroll(s16 *p, f32 dx, f32 dy) {
     s32 code;
     s32 op;
     s32 scale;

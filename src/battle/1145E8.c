@@ -9,7 +9,7 @@ typedef struct  {
 
 /* Draws the grid. The colour passes through `x` in the second loop: nothing
  * reads it, and the disc's code needs it. */
-void func_001145E8(void) {
+void DbgBtlDrawGrid(void) {
     Corner v[4];
     s32 i;
     f32 x;

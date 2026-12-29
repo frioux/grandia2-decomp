@@ -3,7 +3,7 @@
 #include "slots.h"
 
 extern s32 gMenuHeadingTexList;
-extern s32 D_002388E4;
+extern s32 gMenuNoHelpText;
 
 s32 MsgTextCopy(u16 id, u8 *out, s32 boxed);
 void TextDrawLine(TextRender *render);
@@ -28,6 +28,6 @@ void MenuDrawHelp(void) {
     if (text[0] != 0) {
         TextDrawLine(&r);
     } else {
-        TextDrawSjisProportional(D_002388E4, &gMenuHeadingTexList, 0, 0x200);
+        TextDrawSjisProportional(gMenuNoHelpText, &gMenuHeadingTexList, 0, 0x200);
     }
 }

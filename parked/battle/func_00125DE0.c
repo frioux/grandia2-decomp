@@ -46,7 +46,7 @@ typedef struct {
     f32 scale;                  /* +0x40 */
 } View00125DE0;
 
-extern Follow00125DE0 D_00165778;
+extern Follow00125DE0 btlCamMotion;
 extern View00125DE0 D_001656E8_ asm("btlCameraShot");
 extern f32 fabsf(f32);
 
@@ -54,7 +54,7 @@ extern f32 fabsf(f32);
 #define LENGTH (*(f32 (**)(Vec3f *, Vec3f *)) njDistanceP2PSlot)
 #define ANGLE(x) ((s32) ((x) * 65536.0 / 6.283184))
 
-void func_00125DE0(Shot00125DE0 *shot) {
+void BtlCamProcMotion(Shot00125DE0 *shot) {
     Vec3f zero;
     Vec3f pos;
     Vec3f at;
@@ -62,35 +62,35 @@ void func_00125DE0(Shot00125DE0 *shot) {
     f32 c;
     s32 around;
 
-    if (D_00165778.frame >= (f32) (u32) (D_00165778.clip->frames - 1)) {
-        D_00165778.frame = (u32) (D_00165778.clip->frames - 1);
+    if (btlCamMotion.frame >= (f32) (u32) (btlCamMotion.clip->frames - 1)) {
+        btlCamMotion.frame = (u32) (btlCamMotion.clip->frames - 1);
     }
-    (*(void (**)(s32, Clip00125DE0 *, f32)) func_00256EC0_2Slot)(D_00165778.model, D_00165778.clip, D_00165778.frame);
-    if (D_00165778.mode == 0) {
+    (*(void (**)(s32, Clip00125DE0 *, f32)) func_00256EC0_2Slot)(btlCamMotion.model, btlCamMotion.clip, btlCamMotion.frame);
+    if (btlCamMotion.mode == 0) {
         D_001656E8_.kind = 0x1000;
         shot->target.y = POSE->pos.y;
-        shot->target.y += D_00165778.height * -POSE->dir.y + D_00165778.offset.y;
+        shot->target.y += btlCamMotion.height * -POSE->dir.y + btlCamMotion.offset.y;
         shot->pitch = ANGLE(acosf(-POSE->dir.y));
-        shot->roll = (POSE->roll + D_00165778.roll) & 0xFFFF;
+        shot->roll = (POSE->roll + btlCamMotion.roll) & 0xFFFF;
         reach = njSqrt(POSE->pos.x * POSE->pos.x + POSE->pos.z * POSE->pos.z);
-        around = ANGLE(atan2f(POSE->pos.x, POSE->pos.z)) + D_00165778.yaw + 0x8000;
-        reach += D_00165778.height * njSqrt(1.0f - POSE->dir.y * POSE->dir.y);
-        shot->target.x = njSin(around) * reach + D_00165778.offset.x;
-        shot->target.z = njCos(around) * reach + D_00165778.offset.z;
-        shot->yaw = (ANGLE(atan2f(POSE->dir.x, POSE->dir.z)) + D_00165778.yaw + 0x8000) & 0xFFFF;
+        around = ANGLE(atan2f(POSE->pos.x, POSE->pos.z)) + btlCamMotion.yaw + 0x8000;
+        reach += btlCamMotion.height * njSqrt(1.0f - POSE->dir.y * POSE->dir.y);
+        shot->target.x = njSin(around) * reach + btlCamMotion.offset.x;
+        shot->target.z = njCos(around) * reach + btlCamMotion.offset.z;
+        shot->yaw = (ANGLE(atan2f(POSE->dir.x, POSE->dir.z)) + btlCamMotion.yaw + 0x8000) & 0xFFFF;
         c = fabsf(njSin(shot->pitch));
         if (c < 0.01f) {
             shot->distance = shot->target.y / D_001656E8_.scale;
         } else {
             shot->distance = reach / c / D_001656E8_.scale;
         }
-    } else if (D_00165778.mode == 1) {
+    } else if (btlCamMotion.mode == 1) {
         D_001656E8_.kind = 0;
-        shot->pitch = (ANGLE(acosf(-POSE->dir.y)) + D_00165778.pitch) & 0xFFFF;
-        shot->yaw = (ANGLE(atan2f(-POSE->dir.x, -POSE->dir.z)) + D_00165778.yaw) & 0xFFFF;
-        shot->roll = (POSE->roll + D_00165778.roll) & 0xFFFF;
-        if (D_00165778.distance > 0.0f) {
-            reach = D_00165778.distance;
+        shot->pitch = (ANGLE(acosf(-POSE->dir.y)) + btlCamMotion.pitch) & 0xFFFF;
+        shot->yaw = (ANGLE(atan2f(-POSE->dir.x, -POSE->dir.z)) + btlCamMotion.yaw) & 0xFFFF;
+        shot->roll = (POSE->roll + btlCamMotion.roll) & 0xFFFF;
+        if (btlCamMotion.distance > 0.0f) {
+            reach = btlCamMotion.distance;
         } else {
             zero.x = zero.y = zero.z = 0.0f;
             pos.x = POSE->pos.x;
@@ -108,20 +108,20 @@ void func_00125DE0(Shot00125DE0 *shot) {
             (*(void (**)(s32, Vec3f *, Vec3f *)) njCalcPointSlot)(0, &at, &shot->look);
             njPopMatrixEx();
         }
-        shot->look.x += D_00165778.offset.x;
-        shot->look.y += D_00165778.offset.y;
-        shot->look.z += D_00165778.offset.z;
-        shot->distance = reach / D_001656E8_.scale + D_00165778.height;
+        shot->look.x += btlCamMotion.offset.x;
+        shot->look.y += btlCamMotion.offset.y;
+        shot->look.z += btlCamMotion.offset.z;
+        shot->distance = reach / D_001656E8_.scale + btlCamMotion.height;
     } else {
         D_001656E8_.kind = 0x1000;
-        shot->target.x = POSE->pos.x + D_00165778.offset.x;
-        shot->target.y = POSE->pos.y + D_00165778.offset.y;
-        shot->target.z = POSE->pos.z + D_00165778.offset.z;
-        shot->pitch = (ANGLE(acosf(POSE->dir.y)) + D_00165778.pitch) & 0xFFFF;
-        shot->yaw = (ANGLE(atan2f(POSE->dir.x, POSE->dir.z)) + D_00165778.yaw) & 0xFFFF;
-        shot->roll = (POSE->roll + D_00165778.roll) & 0xFFFF;
-        if (D_00165778.distance > 0.0f) {
-            shot->distance = D_00165778.distance;
+        shot->target.x = POSE->pos.x + btlCamMotion.offset.x;
+        shot->target.y = POSE->pos.y + btlCamMotion.offset.y;
+        shot->target.z = POSE->pos.z + btlCamMotion.offset.z;
+        shot->pitch = (ANGLE(acosf(POSE->dir.y)) + btlCamMotion.pitch) & 0xFFFF;
+        shot->yaw = (ANGLE(atan2f(POSE->dir.x, POSE->dir.z)) + btlCamMotion.yaw) & 0xFFFF;
+        shot->roll = (POSE->roll + btlCamMotion.roll) & 0xFFFF;
+        if (btlCamMotion.distance > 0.0f) {
+            shot->distance = btlCamMotion.distance;
         } else {
             zero.x = zero.y = zero.z = 0.0f;
             pos.x = POSE->pos.x;
@@ -130,5 +130,5 @@ void func_00125DE0(Shot00125DE0 *shot) {
             shot->distance = LENGTH(&zero, &pos);
         }
     }
-    D_00165778.frame += D_00165778.speed;
+    btlCamMotion.frame += btlCamMotion.speed;
 }

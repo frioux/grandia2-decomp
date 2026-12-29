@@ -1,15 +1,15 @@
 #include "common.h"
 #include "battle.h"
 
-extern s32 D_0016C330[];
-extern s32 D_0016C328;
+extern s32 btlPoolBlocks[];
+extern s32 btlPoolFirstFree;
 
-void func_0010F378(void) {
+void BattlePoolInit(void) {
     s32 i;
-    s32 *p = D_0016C330;
+    s32 *p = btlPoolBlocks;
 
     for (i = 0x1FF; i >= 0; i--) {
         *p++ = 0;
     }
-    D_0016C328 = 0;
+    btlPoolFirstFree = 0;
 }

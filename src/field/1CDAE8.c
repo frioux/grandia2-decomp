@@ -22,7 +22,7 @@ typedef struct {
 
 extern Obj1CDAE8 *PartyMemberGet(s32 index);
 extern Vec1CDAE8 chrLadderWork[];
-extern s32 D_00246D08;
+extern s32 gChrLadderAngle;
 extern void FldInputLockSet(s32 arg0, s32 arg1);
 
 /* start a climb between two points */
@@ -55,7 +55,7 @@ void ChrLadderStart(Vec1CDAE8 *ends, f32 angle) {
             chrLadderWork[i].z = ends[i].z;
         }
     }
-    D_00246D08 = (angle * 65536.0) / 360.0;
+    gChrLadderAngle = (angle * 65536.0) / 360.0;
     h = m->height;
     new_var = chrLadderWork[0].y - h;
     top = chrLadderWork[1].y;

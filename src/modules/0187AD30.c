@@ -44,7 +44,7 @@ void func_0187AD30(s32 a0) {
                 break;
             }
             if (!(func_018737D0(a0))) break;
-            M(s32, a0, 0x118) = func_0010F410(12);
+            M(s32, a0, 0x118) = BattleAlloc(12);
             vC = M(s32, a0, 0x118);
             v10 = M(s32, a0, 0x120);
             v14 = ((s32)((((double)atan2f((M(f32, v8, 0x80) - M(f32, a0, 0x80)), (M(f32, v8, 0x88) - M(f32, a0, 0x88)))) * 65536.0) / 6.283184));
@@ -73,12 +73,12 @@ void func_0187AD30(s32 a0) {
                 v18 = (M(f32, v8, 0x80) - (M(f32, v8, 0x80) * (6e+02f / v20)));
                 v1C = (M(f32, v8, 0x88) - (M(f32, v8, 0x88) * (6e+02f / v20)));
             }
-            func_0012A5B0(a0, ((s32)((((double)atan2f((v18 - M(f32, a0, 0x80)), (v1C - M(f32, a0, 0x88)))) * 65536.0) / 6.283184)), ((((f32)(M(s32, a0, 0x15c))) * 9.6f) * (*(s32 *)(*(s32 *)btlActingUnitPtr) == 12 ? M(f32, a0, 0x24c) : 0.01f)), 0);
+            BtlUnitMoveDir(a0, ((s32)((((double)atan2f((v18 - M(f32, a0, 0x80)), (v1C - M(f32, a0, 0x88)))) * 65536.0) / 6.283184)), ((((f32)(M(s32, a0, 0x15c))) * 9.6f) * (*(s32 *)(*(s32 *)btlActingUnitPtr) == 12 ? M(f32, a0, 0x24c) : 0.01f)), 0);
             if (njSqrt((((v18 - M(f32, a0, 0x80)) * (v18 - M(f32, a0, 0x80))) + ((v1C - M(f32, a0, 0x88)) * (v1C - M(f32, a0, 0x88))))) <= 5e+01f) {
                 M(s32, a0, 0x54)++;
             }
         case 2:
-            if (!(!(__builtin_fabsf(((f32)func_0010C460(v4, 32, 0x100))) < 4096.0f) || (M(s32, a0, 0x54) != 2))) {
+            if (!(!(__builtin_fabsf(((f32)BtlUnitTurnToTargetAt(v4, 32, 0x100))) < 4096.0f) || (M(s32, a0, 0x54) != 2))) {
                 M(s32, a0, 0x50)++;
                 M(s32, a0, 0x54) = 0;
             }
@@ -95,7 +95,7 @@ void func_0187AD30(s32 a0) {
             M(s32, a0, 0x54)++;
         case 1:
             func_0187ABE0(a0);
-            func_0010C460(v4, 32, 0x100);
+            BtlUnitTurnToTargetAt(v4, 32, 0x100);
             M(s32, a0, 0xa8) = M(s32, v4, 0xa8);
             if (!(M(s32, vC, 0x8))) {
                 M(s32, a0, 0x50)++;
@@ -124,7 +124,7 @@ void func_0187AD30(s32 a0) {
                 }
                 M(s32, v8, 0x60) = ((M(s32, v8, 0x60)) & 0xfffffffb);
                 UnitHitReaction(v8, (((M(s32, a0, 0xa8)) + 0x8000) & 0xffff), 0.0f, 3);
-                func_0011E0F0(v8, func_0187BC70);
+                BtlUnitSetReactionHandler(v8, func_0187BC70);
                 M(f32, a0, 0x108) = 6.0f;
                 M(s32, a0, 0x54)++;
             }
@@ -133,17 +133,17 @@ void func_0187AD30(s32 a0) {
             if (KeyListFind(a0, 3, 0)) {
                 if (M(f32, a0, 0x108) == 6.0f) {
                     UnitHitReaction(v8, (((M(s32, a0, 0xa8)) + 0x8000) & 0xffff), 0.0f, 0);
-                    func_0011E0F0(v8, func_0187BE70);
+                    BtlUnitSetReactionHandler(v8, func_0187BE70);
                 } else {
                     UnitHitReaction(v8, (((M(s32, a0, 0xa8)) + 0x8000) & 0xffff), 0.0f, 3);
                     if (1.0f < M(f32, a0, 0x108)) {
                         if (M(f32, a0, 0x108) == 2.0f) {
-                            func_0011E0F0(v8, func_0187BE70);
+                            BtlUnitSetReactionHandler(v8, func_0187BE70);
                         } else {
-                            func_0011E0F0(v8, func_0187C238);
+                            BtlUnitSetReactionHandler(v8, func_0187C238);
                         }
                     } else {
-                        func_0011E0F0(v8, func_0187C600);
+                        BtlUnitSetReactionHandler(v8, func_0187C600);
                     }
                 }
                 M(f32, a0, 0x108)--;
@@ -153,8 +153,8 @@ void func_0187AD30(s32 a0) {
                 if (M(f32, a0, 0x10c) != 0.0f) {
                     M(s32, v8, 0x60) = ((M(s32, v8, 0x60)) | 4);
                 }
-                func_0011A2C8(v8, 64);
-                func_0011CE28(v4, v8, (((M(s32, a0, 0xa8)) + 0x8000) & 0xffff));
+                BtlUnitSetState(v8, 64);
+                BtlHitResolve(v4, v8, (((M(s32, a0, 0xa8)) + 0x8000) & 0xffff));
                 M(s32, a0, 0x54)++;
             }
             break;

@@ -4,21 +4,21 @@
 #define PTR(ofs) ((void *) ((u8 *) gFieldMapData + (ofs)))
 
 extern MapHeader *gFieldMapData;
-extern void *D_00239548;
-extern void *D_00239550;
-extern void *D_00239554;
-extern void *D_00239558;
-extern void *D_0023955C;
-extern void *D_00239560;
-extern void *D_00239564;
-extern void *D_00239568;
-extern void *D_00239570;
-extern void *D_00239574;
-extern s16 *D_00239578;
-extern void *D_00239584;
+extern void *gMapModelRecords;
+extern void *gMapEntranceRecords;
+extern void *gOccRecords;
+extern void *gOccsRecords;
+extern void *gEvtAreaRecords;
+extern void *gChrTenantAreaRecords;
+extern void *gChrTenantTrackRecords;
+extern void *gChrTenantRecords;
+extern void *gMapWallChainRecords;
+extern void *gMapWallCylinderRecords;
+extern s16 *gFieldCamConfigData;
+extern void *gFieldLightPresetData;
 extern void *fldPathTable;
 extern void *fldPathNodeData;
-extern void *D_00239544;
+extern void *fldPathEventData;
 extern s32 fldPathCount;
 extern s32 D_00239528;
 extern s32 gFieldMapVersion;
@@ -49,9 +49,9 @@ extern void CamScrSetTable(void *);
 extern void FldTreasurePlace(void *, s32);
 extern void FldSndEmitterLoad(void *, s32);
 extern void ParticleEmitterAlloc(s32);
-extern void func_00203AD8(void *, s32);
+extern void ParticleEmitterLoad(void *, s32);
 extern void ParticleAlloc(s32);
-extern void func_00203E88(void *, s32);
+extern void ParticleLoad(void *, s32);
 extern void FieldCamSetZoomMode(s32);
 extern void FldCamConfigLoad(void *);
 
@@ -59,29 +59,29 @@ void FieldMapSetup(void) {
     s32 n;
 
     n = gFieldMapData->count18;
-    D_00239548 = PTR(gFieldMapData->ofs1C);
-    MapModelPlace(D_00239548, n);
+    gMapModelRecords = PTR(gFieldMapData->ofs1C);
+    MapModelPlace(gMapModelRecords, n);
 
     n = gFieldMapData->count08;
     MapEntranceSetCount(n);
-    D_00239550 = PTR(gFieldMapData->ofs0C);
-    MapEntranceLoad(D_00239550, n);
+    gMapEntranceRecords = PTR(gFieldMapData->ofs0C);
+    MapEntranceLoad(gMapEntranceRecords, n);
 
     n = gFieldMapData->count38;
     ChrTenantAreaAlloc(n);
-    D_00239560 = PTR(gFieldMapData->ofs3C);
-    ChrTenantAreaLoad(D_00239560, n);
+    gChrTenantAreaRecords = PTR(gFieldMapData->ofs3C);
+    ChrTenantAreaLoad(gChrTenantAreaRecords, n);
 
     n = gFieldMapData->count40;
     ChrTenantTrackAlloc(n);
-    D_00239564 = PTR(gFieldMapData->ofs44);
-    ChrTenantTrackLoad(D_00239564, n);
+    gChrTenantTrackRecords = PTR(gFieldMapData->ofs44);
+    ChrTenantTrackLoad(gChrTenantTrackRecords, n);
 
     n = gFieldMapData->count48;
     ChrTenantAlloc(n);
     if (n > 0) {
-        D_00239568 = PTR(gFieldMapData->ofs4C);
-        ChrTenantSetupAll(D_00239568, n);
+        gChrTenantRecords = PTR(gFieldMapData->ofs4C);
+        ChrTenantSetupAll(gChrTenantRecords, n);
     }
 
     if (gFieldMapData->ofs74 != 0) {
@@ -92,25 +92,25 @@ void FieldMapSetup(void) {
 
     n = gFieldMapData->count28;
     OccAlloc(n);
-    D_00239554 = PTR(gFieldMapData->ofs2C);
-    OccConvertRecords(D_00239554, n);
+    gOccRecords = PTR(gFieldMapData->ofs2C);
+    OccConvertRecords(gOccRecords, n);
 
     n = gFieldMapData->count30;
     OccsAlloc(n);
-    D_00239558 = PTR(gFieldMapData->ofs34);
-    OccsLoad(D_00239558, n);
+    gOccsRecords = PTR(gFieldMapData->ofs34);
+    OccsLoad(gOccsRecords, n);
 
     n = gFieldMapData->count20;
     EvtAreaAlloc(n);
-    D_0023955C = PTR(gFieldMapData->ofs24);
-    EvtAreaLoad(D_0023955C, n);
+    gEvtAreaRecords = PTR(gFieldMapData->ofs24);
+    EvtAreaLoad(gEvtAreaRecords, n);
 
     n = gFieldMapData->count60;
-    D_00239570 = PTR(gFieldMapData->ofs64);
-    MapWallBuildChains(D_00239570, PTR(gFieldMapData->ofs5C), n);
+    gMapWallChainRecords = PTR(gFieldMapData->ofs64);
+    MapWallBuildChains(gMapWallChainRecords, PTR(gFieldMapData->ofs5C), n);
     n = gFieldMapData->count68;
-    D_00239574 = PTR(gFieldMapData->ofs6C);
-    MapWallBuildCylinders(D_00239574, n);
+    gMapWallCylinderRecords = PTR(gFieldMapData->ofs6C);
+    MapWallBuildCylinders(gMapWallCylinderRecords, n);
 
     if (gFieldMapData->messages != 0) {
         MsgSetMapData(PTR(gFieldMapData->messages));
@@ -143,33 +143,33 @@ void FieldMapSetup(void) {
     n = gFieldMapData->countE0;
     ParticleEmitterAlloc(n);
     if (n != 0 && gFieldMapVersion >= 0x38F) {
-        func_00203AD8(PTR(gFieldMapData->ofsE4), n);
+        ParticleEmitterLoad(PTR(gFieldMapData->ofsE4), n);
     }
     n = gFieldMapData->countD8;
     ParticleAlloc(n);
     if (n != 0 && gFieldMapVersion >= 0x38F) {
-        func_00203E88(PTR(gFieldMapData->ofsDC), n);
+        ParticleLoad(PTR(gFieldMapData->ofsDC), n);
     }
     if (gFieldMapData->ofsC4 != 0) {
         D_00239528 = *(s16 *) ((u8 *) PTR(gFieldMapData->ofsC4) + 2);
     }
     if (gFieldMapData->flagC8 != 0) {
-        D_00239584 = PTR(gFieldMapData->ofsCC);
+        gFieldLightPresetData = PTR(gFieldMapData->ofsCC);
     } else {
-        D_00239584 = NULL;
+        gFieldLightPresetData = NULL;
     }
     if (gFieldMapData->ofsC4 != 0) {
         {
             s16 *p = PTR(gFieldMapData->ofsC4);
             s16 kind = *p;
 
-            D_00239578 = p;
+            gFieldCamConfigData = p;
             FieldCamSetZoomMode(kind);
         }
-        FldCamConfigLoad(D_00239578);
+        FldCamConfigLoad(gFieldCamConfigData);
     }
     fldPathCount = gFieldMapData->unk80;
     fldPathTable = PTR(gFieldMapData->ofs84);
     fldPathNodeData = PTR(gFieldMapData->ofs8C);
-    D_00239544 = PTR(gFieldMapData->ofs94);
+    fldPathEventData = PTR(gFieldMapData->ofs94);
 }

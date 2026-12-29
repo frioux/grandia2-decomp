@@ -7,9 +7,9 @@ extern u8 btlUnitsPtr[];
 extern u8 btlUnitMaskPtr[];
 extern u8 btlActingUnitPtr[];
 extern u8 gSpecialBattlePtr[];
-extern s32 func_01902FE8(s32);
-extern s32 func_01903370(s32);
-extern s32 func_01903450(s32);
+extern s32 BtlMod190MovePay(s32);
+extern s32 BtlMod190MoveRelease(s32);
+extern s32 BtlMod190MoveFinish(s32);
 extern s32 func_01906D30(s32);
 extern s32 func_01907078(s32);
 extern s32 func_01907FF8();
@@ -37,9 +37,9 @@ void func_01907160(s32 a0) {
     case 0:
         switch (M(s32, a0, 0x54)) {
         case 0:
-            if (!(func_01902FE8(a0))) return;
+            if (!(BtlMod190MovePay(a0))) return;
             CameraStart(0, 64, a0, func_01908B90);
-            M(s32, a0, 0x118) = func_0010F410(64);
+            M(s32, a0, 0x118) = BattleAlloc(64);
             v4 = M(s32, a0, 0x118);
             M(s32, v4, 0x24) = 0;
             M(s32, v4, 0x30) = 0;
@@ -47,11 +47,11 @@ void func_01907160(s32 a0) {
             M(s32, a0, 0x4c) = 0;
             M(s32, a0, 0x54)++;
         case 1:
-            func_0010C460(a0, 32, 0x100);
+            BtlUnitTurnToTargetAt(a0, 32, 0x100);
             func_01906D30(a0);
             if (M(s32, a0, 0x4c) < 33) {
-                func_0010D370(0, 7, (1.0f - (((f32)(M(s32, a0, 0x4c))) / 32.0f)));
-                func_0010D370(a0, 3, 1.0f);
+                BtlUnitsSetSpeed(0, 7, (1.0f - (((f32)(M(s32, a0, 0x4c))) / 32.0f)));
+                BtlUnitsSetSpeed(a0, 3, 1.0f);
             } else if (!(M(s32, v4, 0x3c))) {
                 M(s32, a0, 0x50)++;
                 M(s32, a0, 0x54) = 0;
@@ -81,8 +81,8 @@ void func_01907160(s32 a0) {
             }
             break;
         case 10:
-            func_0010C460(a0, 32, 0x100);
-            func_0012A5B0(a0, ((s32)((((double)(atan2f((M(f32, a0, 0x80) - M(f32, vC, 0x80)), (M(f32, a0, 0x88) - M(f32, vC, 0x88))))) * 65536.0) / 6.283184)), ((((f32)(M(s32, a0, 0x15c))) * 9.6f) * (*(s32 *)(*(s32 *)btlActingUnitPtr) == 12 ? M(f32, a0, 0x24c) : 0.01f)), 0);
+            BtlUnitTurnToTargetAt(a0, 32, 0x100);
+            BtlUnitMoveDir(a0, ((s32)((((double)(atan2f((M(f32, a0, 0x80) - M(f32, vC, 0x80)), (M(f32, a0, 0x88) - M(f32, vC, 0x88))))) * 65536.0) / 6.283184)), ((((f32)(M(s32, a0, 0x15c))) * 9.6f) * (*(s32 *)(*(s32 *)btlActingUnitPtr) == 12 ? M(f32, a0, 0x24c) : 0.01f)), 0);
             if (8e+02f <= njSqrt((((M(f32, a0, 0x80) - M(f32, vC, 0x80)) * (M(f32, a0, 0x80) - M(f32, vC, 0x80))) + ((M(f32, a0, 0x88) - M(f32, vC, 0x88)) * (M(f32, a0, 0x88) - M(f32, vC, 0x88)))))) {
                 M(s32, a0, 0x50)++;
                 M(s32, a0, 0x54) = 0;
@@ -142,7 +142,7 @@ void func_01907160(s32 a0) {
                 v10 = 1;
                 while (((u32)v10 < 0x1000)) {
                     if (((*(s32 *)(*(s32 *)btlUnitMaskPtr)) & v10)) {
-                        func_0011CE28(a0, v14, ((s32)((((double)(atan2f((M(f32, a0, 0x80) - M(f32, v14, 0x80)), (M(f32, a0, 0x88) - M(f32, v14, 0x88))))) * 65536.0) / 6.283184)));
+                        BtlHitResolve(a0, v14, ((s32)((((double)(atan2f((M(f32, a0, 0x80) - M(f32, v14, 0x80)), (M(f32, a0, 0x88) - M(f32, v14, 0x88))))) * 65536.0) / 6.283184)));
                     }
                     v10 = (v10 << 1);
                     v14 = (v14 + 0x254);
@@ -182,10 +182,10 @@ void func_01907160(s32 a0) {
         break;
     case 3:
         if (M(s32, a0, 0x4c) < 32) {
-            func_0010D370(0, 7, (((f32)(M(s32, a0, 0x4c))) / 32.0f));
-            func_0010D370(a0, 3, 1.0f);
+            BtlUnitsSetSpeed(0, 7, (((f32)(M(s32, a0, 0x4c))) / 32.0f));
+            BtlUnitsSetSpeed(a0, 3, 1.0f);
         } else {
-            func_0010D370(0, 7, 1.0f);
+            BtlUnitsSetSpeed(0, 7, 1.0f);
             M(s32, a0, 0x50)++;
             M(s32, a0, 0x54) = 0;
             M(s32, a0, 0x4c) = 0;
@@ -194,14 +194,14 @@ void func_01907160(s32 a0) {
     case 4:
         if (M(s32, a0, 0x4c) >= 4) {
             if (*(s32 *)(*(s32 *)gSpecialBattlePtr) < 101) {
-                func_0010C988(((u8 *)v20), 1);
+                BtlFindOpenSpots(((u8 *)v20), 1);
                 M(f32, a0, 0x8c) = v20[0];
                 M(f32, a0, 0x94) = v20[1];
             }
             M(s32, a0, 0xc0) = 1;
             M(f32, a0, 0xc8) = (((f32)(((struct { u8 pad[0x104]; struct { s16 a; u8 p[58]; } e[1]; } *)v8)->e[M(s32, a0, 0x74)].a)) * 0.0001f);
-            func_01903450(a0);
-            func_01903370(a0);
+            BtlMod190MoveFinish(a0);
+            BtlMod190MoveRelease(a0);
             func_01907078(a0);
         }
         break;

@@ -26,11 +26,11 @@ typedef struct  {
     f32 ambient[3];
 } Nearest00121D60;
 extern Light00121D60 btlLight;
-extern Lamp00121D60 D_00164B98[];
-extern Nearest00121D60 D_16D730;
-extern f32 D_0016D724;
+extern Lamp00121D60 btlLightSlots[];
+extern Nearest00121D60 btlLightPicked;
+extern f32 envDimCur;
 
-void func_00121D60(s32 mode, f32 amount) {
+void EnvLightApplyForObject(s32 mode, f32 amount) {
     Light00121D60 *light;
     Lamp00121D60 *lamp;
     f32 r;
@@ -39,13 +39,13 @@ void func_00121D60(s32 mode, f32 amount) {
     s32 i;
     s32 k;
     s32 slot;
-    if (D_16D730.index[2] != 16) {
+    if (btlLightPicked.index[2] != 16) {
         njCnkSetEasyMultiLight(4);
     } else
-        if (D_16D730.index[1] != D_16D730.index[2]) {
+        if (btlLightPicked.index[1] != btlLightPicked.index[2]) {
         njCnkSetEasyMultiLight(3);
     } else
-        if (D_16D730.index[0] != D_16D730.index[1]) {
+        if (btlLightPicked.index[0] != btlLightPicked.index[1]) {
         njCnkSetEasyMultiLight(2);
     } else {
         njCnkSetEasyMultiLight(1);
@@ -53,35 +53,35 @@ void func_00121D60(s32 mode, f32 amount) {
     light = &btlLight;
     if ((light->level > 0.0f) && (light->sunScale > 0.0f)) {
         if (mode == 1) {
-            njCnkSetEasyMultiLightColor(1, ((light->sun[0] * light->sunScale) * light->level) * (1.0f - D_16D730.fade), ((light->sun[1] * light->sunScale) * light->level) * (1.0f - D_16D730.fade), ((light->sun[2] * light->sunScale) * light->level) * (1.0f - D_16D730.fade));
+            njCnkSetEasyMultiLightColor(1, ((light->sun[0] * light->sunScale) * light->level) * (1.0f - btlLightPicked.fade), ((light->sun[1] * light->sunScale) * light->level) * (1.0f - btlLightPicked.fade), ((light->sun[2] * light->sunScale) * light->level) * (1.0f - btlLightPicked.fade));
         } else {
-            njCnkSetEasyMultiLightColor(1, (((light->sun[0] * light->sunScale) * light->level) * (1.0f - D_16D730.fade)) * D_0016D724, (((light->sun[1] * light->sunScale) * light->level) * (1.0f - D_16D730.fade)) * D_0016D724, (((light->sun[2] * light->sunScale) * light->level) * (1.0f - D_16D730.fade)) * D_0016D724);
+            njCnkSetEasyMultiLightColor(1, (((light->sun[0] * light->sunScale) * light->level) * (1.0f - btlLightPicked.fade)) * envDimCur, (((light->sun[1] * light->sunScale) * light->level) * (1.0f - btlLightPicked.fade)) * envDimCur, (((light->sun[2] * light->sunScale) * light->level) * (1.0f - btlLightPicked.fade)) * envDimCur);
         }
         njCnkSetEasyMultiLightVector(light->aim[0], light->aim[1], light->aim[2]);
         njCnkSetEasyMultiLightSwitch(1, 1);
     } else {
         njCnkSetEasyMultiLightSwitch(1, 0);
     }
-    r = ((light->sun[0] * light->ambientScale) * (1.0f - (&D_16D730)->fade)) + ((&D_16D730)->ambient[0] * (&D_16D730)->fade);
-    g = ((light->sun[1] * light->ambientScale) * (1.0f - (&D_16D730)->fade)) + ((&D_16D730)->ambient[1] * (&D_16D730)->fade);
-    b = ((light->sun[2] * light->ambientScale) * (1.0f - (&D_16D730)->fade)) + ((&D_16D730)->ambient[2] * (&D_16D730)->fade);
+    r = ((light->sun[0] * light->ambientScale) * (1.0f - (&btlLightPicked)->fade)) + ((&btlLightPicked)->ambient[0] * (&btlLightPicked)->fade);
+    g = ((light->sun[1] * light->ambientScale) * (1.0f - (&btlLightPicked)->fade)) + ((&btlLightPicked)->ambient[1] * (&btlLightPicked)->fade);
+    b = ((light->sun[2] * light->ambientScale) * (1.0f - (&btlLightPicked)->fade)) + ((&btlLightPicked)->ambient[2] * (&btlLightPicked)->fade);
     njCnkSetEasyMultiAmbient(((2.0f - r) * amount) + r, ((2.0f - g) * amount) + g, ((2.0f - b) * amount) + b);
     for (i = 0; i < 3; i++) {
         if (i == 0) {
-            k = (&D_16D730)->index[0];
+            k = (&btlLightPicked)->index[0];
             if (k == 16) {
                 break;
             }
             slot = 2;
         } else
             if (i == 1) {
-            k = (&D_16D730)->index[1];
+            k = (&btlLightPicked)->index[1];
             if (k == 16) {
                 break;
             }
             slot = 3;
         } else {
-            k = (&D_16D730)->index[2];
+            k = (&btlLightPicked)->index[2];
             do {
                 if (k == 16) {
                     break;
@@ -91,10 +91,10 @@ void func_00121D60(s32 mode, f32 amount) {
             slot = 4;
         }
         do {
-            lamp = &D_00164B98[k];
+            lamp = &btlLightSlots[k];
         }
         while (0);
-        njCnkSetEasyMultiLightColor(slot, ((lamp->colour[0] * lamp->fade) * lamp->level) * (1.0f - (&D_16D730)->fade), ((lamp->colour[1] * lamp->fade) * lamp->level) * (1.0f - (&D_16D730)->fade), ((lamp->colour[2] * lamp->fade) * lamp->level) * (1.0f - (&D_16D730)->fade));
+        njCnkSetEasyMultiLightColor(slot, ((lamp->colour[0] * lamp->fade) * lamp->level) * (1.0f - (&btlLightPicked)->fade), ((lamp->colour[1] * lamp->fade) * lamp->level) * (1.0f - (&btlLightPicked)->fade), ((lamp->colour[2] * lamp->fade) * lamp->level) * (1.0f - (&btlLightPicked)->fade));
         njCnkSetEasyMultiLightPoint(slot, lamp->place[0], lamp->place[1], lamp->place[2]);
         njCnkSetEasyMultiLightRange(slot, lamp->aim[0], lamp->aim[1]);
         njCnkSetEasyMultiLightSwitch(slot, 1);

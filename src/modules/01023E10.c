@@ -17,11 +17,11 @@ void func_01023E10(s32 a0) {
     vC = (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)btlUnitsPtr))[M(s32, a0, 0x58)]);
     *(s32 *)v4 = 1;
     v10[0] = M(s32, v8, 0x28);
-    M(Block52, v4, 48) = *(Block52 *)(func_0010DB10(M(s32, a0, 0x20), ((u8 *)v10)));
+    M(Block52, v4, 48) = *(Block52 *)(ModelNodeGet(M(s32, a0, 0x20), ((u8 *)v10)));
     M(s32, v4, 0x60) = 0;
     M(s32, v4, 0x30) = ((M(s32, v4, 0x30)) & 0xfffffff8);
     M(s32, v4, 0x44) = M(s32, v4, 0x48) = M(s32, v4, 0x4c) = 0;
-    func_0010D790(M(s32, a0, 0x20), M(s32, v8, 0x28));
+    ModelToggleNodeHidden(M(s32, a0, 0x20), M(s32, v8, 0x28));
     v10[1] = UnitPartPosition(*(s32 *)a0, M(s32, v8, 0x28));
     M(f32, v4, 0x8) = *(f32 *)v10[1];
     M(f32, v4, 0xc) = M(f32, v10[1], 0x4);

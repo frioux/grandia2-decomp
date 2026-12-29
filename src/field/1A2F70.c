@@ -18,7 +18,7 @@ extern s32 gTextWork; /* texture of the menu parts */
 extern Part *gTextTexInfo;
 extern Menu gMenuHeadingTexList;
 extern Entry gMenuHeadingTexNames[];
-extern s32 D_00238768[];
+extern s32 gMenuHeadingTexts[];
 
 void TextFill(s32 texture, s32 value, s32 size);
 void MenuLoadTexture(Menu *menu);
@@ -38,9 +38,9 @@ void MenuSetupCommandLabels(void) {
     gMenuHeadingTexList.entries = gMenuHeadingTexNames;
     gMenuHeadingTexList.count = 4;
     MenuLoadTexture(&gMenuHeadingTexList);
-    TextDrawSjisProportional(D_00238768[0], &gMenuHeadingTexList, 1, 0x80);
-    TextDrawSjisProportional(D_00238768[1], &gMenuHeadingTexList, 2, 0x100);
-    TextDrawSjisProportional(D_00238768[2], &gMenuHeadingTexList, 3, 0x100);
+    TextDrawSjisProportional(gMenuHeadingTexts[0], &gMenuHeadingTexList, 1, 0x80);
+    TextDrawSjisProportional(gMenuHeadingTexts[1], &gMenuHeadingTexList, 2, 0x100);
+    TextDrawSjisProportional(gMenuHeadingTexts[2], &gMenuHeadingTexList, 3, 0x100);
     MenuBackgroundInit(0);
 }
 

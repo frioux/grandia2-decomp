@@ -3,9 +3,9 @@
 #include "slots.h"
 
 extern SndManager gSndManager;
-extern char D_0023FFE0[];
+extern char gSndPlayErrorText[];
 extern f32 D_00239E08;
-extern f32 D_0023722C;
+extern f32 gSndDepthScale;
 
 s32 SndLimitGet(s32 type);
 void NoteLogAdd(s32 code, char *note);
@@ -36,7 +36,7 @@ s32 SndPlayAt(s32 handle, s32 sound, f32 *position) {
         bad++;
     }
     if (bad) {
-        NoteLogAdd(0x70002, D_0023FFE0);
+        NoteLogAdd(0x70002, gSndPlayErrorText);
         return -1;
     }
     {
@@ -52,7 +52,7 @@ s32 SndPlayAt(s32 handle, s32 sound, f32 *position) {
     MtxTransformFull((f32 *)&v, (f32 *)&v);
     request.x = v.x;
     request.y = -v.y;
-    request.z = v.z - base * (1.0f - D_0023722C);
+    request.z = v.z - base * (1.0f - gSndDepthScale);
     request.sound = sound;
     request.handle = handle;
     error = sdPlayAtRequest(&request);

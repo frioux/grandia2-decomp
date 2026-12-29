@@ -15,7 +15,7 @@ typedef struct {
     Manager *entry;
 } ManagerList;
 
-extern s32 D_00236B5C;
+extern s32 gDebugSoMgrFirst;
 extern ManagerList *SndGetManager(void);
 
 void DebugSoMgrPage(void) {
@@ -24,13 +24,13 @@ void DebugSoMgrPage(void) {
 
     if (gFieldPad->held & 0x200) {
         if (gFieldPad->pressed & 0x10) {
-            D_00236B5C -= 1;
+            gDebugSoMgrFirst -= 1;
         }
         if (gFieldPad->pressed & 0x20) {
-            D_00236B5C += 1;
+            gDebugSoMgrFirst += 1;
         }
-        if (D_00236B5C < 0) {
-            D_00236B5C = 0;
+        if (gDebugSoMgrFirst < 0) {
+            gDebugSoMgrFirst = 0;
         }
     }
     i = 0;
@@ -40,10 +40,10 @@ void DebugSoMgrPage(void) {
         s32 n;
         Manager *entry;
 
-        if (D_00236B5C + i >= 64) {
+        if (gDebugSoMgrFirst + i >= 64) {
             break;
         }
-        n = D_00236B5C + i;
+        n = gDebugSoMgrFirst + i;
         entry = &list->entry[n];
         DebugPrintf((i + 3) | 0x20000, STR_0023DF18, n, list->entry[n].unk0, entry->unk1, list->entry[n].unk2,
                     entry->unk4, entry->unk6, entry->unk5);

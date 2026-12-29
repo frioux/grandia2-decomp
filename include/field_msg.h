@@ -193,16 +193,16 @@ static inline void SndSendBank(s16 *bank) {
 
 extern MsgState gMsgState;
 extern MsgWindow gMsgWindow;
-extern MsgChannel D_00236D28[MSG_CHANNELS];
+extern MsgChannel gMsgChannels[MSG_CHANNELS];
 
-extern MsgBox D_00236CD0[2];
+extern MsgBox gMsgBoxes[2];
 extern MsgPortrait gMsgPortraits[MSG_PORTRAITS];
 
 #define gMsg gMsgState
-#define gBoxes D_00236CD0
+#define gBoxes gMsgBoxes
 #define gPortraits gMsgPortraits
 #define gWin gMsgWindow
-#define gChannels D_00236D28
+#define gChannels gMsgChannels
 
 s32 EvtScnrFlagGet(s32 flag);
 SndManager *SndGetManager(void);

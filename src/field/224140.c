@@ -14,11 +14,11 @@ typedef struct {
     f32 z;
 } S224140Vec;
 
-extern s32 D_0023B19C;
-extern S224140Tri *D_0024977C;
-extern S224140Vec *D_00249778;
+extern s32 gFldRainTriCount;
+extern S224140Tri *gFldRainTris;
+extern S224140Vec *gFldRainVerts;
 
-void func_00224140(void) {
+void FldRainTrisInit(void) {
     S224140Vec p[3];
     S224140Tri *tri;
     f32 cx;
@@ -28,10 +28,10 @@ void func_00224140(void) {
     s32 i;
     s32 j;
 
-    for (i = 0; i < D_0023B19C; i++) {
-        tri = &D_0024977C[i];
+    for (i = 0; i < gFldRainTriCount; i++) {
+        tri = &gFldRainTris[i];
         for (j = 0; j < 3; j++) {
-            S224140Vec *v = &D_00249778[tri->v[j]];
+            S224140Vec *v = &gFldRainVerts[tri->v[j]];
 
             p[j].x = v->x;
             p[j].y = v->y;
@@ -51,11 +51,11 @@ void func_00224140(void) {
     }
 }
 
-extern s32 D_0023B1E8;
-extern s32 func_00224458(S224140Vec *, S224140Vec *);
-extern s32 func_00224838(S224140Vec *, S224140Vec *, f32 *);
+extern s32 gFldRainTriCull;
+extern s32 FldRainTriContains(S224140Vec *, S224140Vec *);
+extern s32 FldRainTriHeight(S224140Vec *, S224140Vec *, f32 *);
 
-s32 func_00224278(S224140Vec *at, f32 *height) {
+s32 FldRainGroundHeight(S224140Vec *at, f32 *height) {
     S224140Vec p[3];
     f32 y;
     S224140Tri *tri;
@@ -66,16 +66,16 @@ s32 func_00224278(S224140Vec *at, f32 *height) {
     s32 i;
     s32 j;
 
-    for (i = 0; i < D_0023B19C; i++) {
-        tri = &D_0024977C[i];
+    for (i = 0; i < gFldRainTriCount; i++) {
+        tri = &gFldRainTris[i];
         for (j = 0; j < 3; j++) {
-            S224140Vec *v = &D_00249778[tri->v[j]];
+            S224140Vec *v = &gFldRainVerts[tri->v[j]];
 
             p[j].x = v->x;
             p[j].y = v->y;
             p[j].z = v->z;
         }
-        if (D_0023B1E8 == 1) {
+        if (gFldRainTriCull == 1) {
             dx = __builtin_fabsf(tri->cx - at->x);
             dz = __builtin_fabsf(tri->cz - at->z);
             if (dz < dx) {
@@ -87,7 +87,7 @@ s32 func_00224278(S224140Vec *at, f32 *height) {
                 continue;
             }
         }
-        if (func_00224458(p, at) != 0 && func_00224838(p, at, &y) != 0) {
+        if (FldRainTriContains(p, at) != 0 && FldRainTriHeight(p, at, &y) != 0) {
             if (found != 0) {
                 if (*height < y) {
                     *height = y;

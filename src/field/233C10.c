@@ -14,7 +14,7 @@ typedef struct  {
     S233C10Entry *entries;
     s32 count;
 } S233C10;
-extern void func_00233BC8(s32);
+extern void TexMapIdRemove(s32);
 extern void TexEntryClear(S233C10Tex *);
 
 void TexListRelease(S233C10 *arg0) {
@@ -29,7 +29,7 @@ void TexListRelease(S233C10 *arg0) {
         if (tex->refs >= 2) {
             tex->refs--;
         } else {
-            func_00233BC8(tex->id);
+            TexMapIdRemove(tex->id);
             (*((void (**)(S233C10Tex *)) njReleaseTextureNumSlot))(tex);
             TexEntryClear(tex);
         }

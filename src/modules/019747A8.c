@@ -26,9 +26,9 @@ void func_019747A8(s32 a0) {
     case 0:
         switch (M(s32, a0, 0x54)) {
         case 0:
-            if (!(func_00158A78(a0))) return;
+            if (!(BtlEnemyMoveBegin(a0))) return;
             CameraStart(5, 64, a0, 0);
-            M(s32, a0, 0x118) = func_0010F410(44);
+            M(s32, a0, 0x118) = BattleAlloc(44);
             v4 = M(s32, a0, 0x118);
             M(s32, v4, 0x10) = 0;
             M(s32, v4, 0x28) = 1;
@@ -84,7 +84,7 @@ void func_019747A8(s32 a0) {
                                 ((struct { u8 pad[24]; struct { s32 a; } e[1]; } *)v4)->e[v10].a = 0;
                             }
                         }
-                        func_0012A5B0(v14, ((s32)((((double)(atan2f((v18 - M(f32, v14, 0x80)), (v1C - M(f32, v14, 0x88))))) * 65536.0) / 6.283184)), ((struct { u8 pad[24]; struct { f32 a; } e[1]; } *)v4)->e[v10].a, 3);
+                        BtlUnitMoveDir(v14, ((s32)((((double)(atan2f((v18 - M(f32, v14, 0x80)), (v1C - M(f32, v14, 0x88))))) * 65536.0) / 6.283184)), ((struct { u8 pad[24]; struct { f32 a; } e[1]; } *)v4)->e[v10].a, 3);
                     }
                     v10 = (v10 + 1);
                     v14 = (v14 + 0x254);
@@ -111,7 +111,7 @@ void func_019747A8(s32 a0) {
     case 2:
         if (M(s32, a0, 0x4c) >= 4) {
             CameraStart(1, 64, 0, 0);
-            func_00158C98(a0);
+            BtlEnemyStartRecovery(a0);
             func_019746E0(a0);
         }
         break;

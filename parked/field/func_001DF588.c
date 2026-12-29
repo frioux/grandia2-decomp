@@ -5,10 +5,10 @@
 extern s32 gMapCollFlags;
 
 f32 InvSqrt(f32);
-void func_00232C68(f32 *, u32, f32);
+void DbgDrawSphere(f32 *, u32, f32);
 
 /* Keeps a circle of radius r moving by v from pos out of another circle. */
-s32 func_001DF588(f32 *c, f32 *v, f32 *pos, f32 radius, f32 r) {
+s32 MapCollPushCircle(f32 *c, f32 *v, f32 *pos, f32 radius, f32 r) {
     f32 ox, oz, x, z, d, sum, gap, vx, vz, vy, s, k, tx, tz;
 
     ox = pos[0];
@@ -67,7 +67,7 @@ s32 func_001DF588(f32 *c, f32 *v, f32 *pos, f32 radius, f32 r) {
         v[2] += vz;
     }
     if (gMapCollFlags != 0) {
-        func_00232C68(c, 0xFFC0C000, r);
+        DbgDrawSphere(c, 0xFFC0C000, r);
     }
     return 1;
 }

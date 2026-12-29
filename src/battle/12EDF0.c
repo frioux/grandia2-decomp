@@ -31,11 +31,11 @@ typedef struct {
     u8 unkB0[4];
     Vec rotation;
 } Object;
-extern Trail *D_00165DA0[];
+extern Trail *fxAfterimage[];
 
 /* Records where an object is now in the trail behind it. */
-void func_0012EDF0(Object *object) {
-    Trail *trail = D_00165DA0[0];
+void FxAfterimageUpdate(Object *object) {
+    Trail *trail = fxAfterimage[0];
     Sample *sample;
 
     if (++trail->head >= trail->size) {

@@ -6,7 +6,7 @@ typedef struct {
     s32 **data;
 } Model0010D470;
 
-void func_0010D470(Model0010D470 *model, f32 *min, f32 *max) {
+void ModelCalcBounds(Model0010D470 *model, f32 *min, f32 *max) {
     s32 *cmd;
     s32 word;
     u16 op;

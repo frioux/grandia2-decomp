@@ -27,9 +27,9 @@ typedef struct  {
     f32 h;
     Color colors[4];
 } Box182E68;
-extern void func_001815E0(Shape *, s32, f32, u32);
+extern void DrawTriangle2DScaled(Shape *, s32, f32, u32);
 
-void func_00182E68(Box182E68 *src) {
+void DrawGradientBox(Box182E68 *src) {
     Box182E68 box = *src;
     Shape shape;
     Point points[4];
@@ -63,5 +63,5 @@ void func_00182E68(Box182E68 *src) {
     shape.points[2].y = b;
     shape.points[3].x = r;
     shape.points[3].y = b;
-    func_001815E0(&shape, 2, -15.9f, 0x62);
+    DrawTriangle2DScaled(&shape, 2, -15.9f, 0x62);
 }

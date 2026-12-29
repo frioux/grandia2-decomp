@@ -108,14 +108,14 @@ typedef struct {
     u8 ids[8];
 } Encounter;
 
-extern Encounter D_001655C8;
-extern Actor D_00162468[];
+extern Encounter btlStageSetup;
+extern Actor btlEnemyUnits[];
 extern Record btlEnemies[];
-extern s32 D_00164ACC;
-extern s32 D_00164AD4;
-extern s32 D_00164AF8[];
+extern s32 btlEnemiesLeft;
+extern s32 btlEnemyCountAtStart;
+extern s32 btlUnitCallbacks[];
 extern s32 gSpecialBattle;
-extern void func_0014BF38(Actor *actor, Record *record);
+extern void ActorLoadEnemyStats(Actor *actor, Record *record);
 
 
 static inline void SetMotion(Actor *actor, Motion *motion, s32 flags, f32 start) {
@@ -133,7 +133,7 @@ static inline void SetMotion(Actor *actor, Motion *motion, s32 flags, f32 start)
 }
 
 /* Creates the enemies of an encounter, places them and orders their turns. */
-void func_0014C290(Point *places) {
+void BtlEnemiesCreate(Point *places) {
     s32 order[8];
     f32 weight[8];
     f32 base;
@@ -150,13 +150,13 @@ void func_0014C290(Point *places) {
 
     count = 0;
     for (i = 0; i < 8; i++) {
-        if (D_001655C8.ids[i]) {
-            Actor *actor = &D_00162468[count];
+        if (btlStageSetup.ids[i]) {
+            Actor *actor = &btlEnemyUnits[count];
             Record *record;
 
             record = btlEnemies;
             for (j = 0; j < 8; j++, record++) {
-                if (record->id == D_001655C8.ids[i]) {
+                if (record->id == btlStageSetup.ids[i]) {
                     break;
                 }
             }
@@ -196,7 +196,7 @@ void func_0014C290(Point *places) {
             actor->speed = record->speed;
             actor->unkEC = 0;
             actor->state = 1;
-            D_00164AF8[actor->index] = 0;
+            btlUnitCallbacks[actor->index] = 0;
             actor->unkF0 = 0;
             actor->unkF4 = 0;
             actor->unkF8 = 0;
@@ -218,15 +218,15 @@ void func_0014C290(Point *places) {
             actor->unk64 = 0;
             actor->timer = 0;
             actor->unk74 = 5;
-            func_0014BF38(actor, record);
+            ActorLoadEnemyStats(actor, record);
             count++;
         }
     }
-    D_00164AD4 = count;
-    D_00164ACC = count;
+    btlEnemyCountAtStart = count;
+    btlEnemiesLeft = count;
     if (gSpecialBattle) {
         for (i_n2 = 0; i_n2 < count; i_n2++) {
-            Actor *actor = &D_00162468[i_n2];
+            Actor *actor = &btlEnemyUnits[i_n2];
 
             actor->position.y = actor->goal.y = 0.0f;
             actor->goal.x = actor->position.x = places[i_n2].x;
@@ -236,8 +236,8 @@ void func_0014C290(Point *places) {
         for (i = 0; i < count; i++) {
             order[i] = i;
         }
-        for (i = 0; i < D_00164ACC; i++) {
-            for (j_n5 = i + 1; j_n5 < D_00164ACC; j_n5++) {
+        for (i = 0; i < btlEnemiesLeft; i++) {
+            for (j_n5 = i + 1; j_n5 < btlEnemiesLeft; j_n5++) {
                 if (syRand() * (1.0f / 32768.0f) < 0.5f) {
                     s32 swap = order[j_n5];
 
@@ -246,8 +246,8 @@ void func_0014C290(Point *places) {
                 }
             }
         }
-        for (i_n6 = 0; i_n6 < D_00164ACC; i_n6++) {
-            Actor *actor = &D_00162468[i_n6];
+        for (i_n6 = 0; i_n6 < btlEnemiesLeft; i_n6++) {
+            Actor *actor = &btlEnemyUnits[i_n6];
 
             actor->position.x = actor->goal.x = places[order[i_n6]].x;
             actor->position.y = actor->goal.y = 0.0f;
@@ -255,15 +255,15 @@ void func_0014C290(Point *places) {
         }
     }
     total = 0;
-    for (i = 0; i < D_00164ACC; i++) {
-        total += D_00162468[i].data->weight;
+    for (i = 0; i < btlEnemiesLeft; i++) {
+        total += btlEnemyUnits[i].data->weight;
         order[i] = i;
     }
-    for (i_n8 = 0; i_n8 < D_00164ACC; i_n8++) {
-        weight[i_n8] = (f32)D_00162468[i_n8].data->weight / (f32)total * (syRand() * (1.0f / 32768.0f));
+    for (i_n8 = 0; i_n8 < btlEnemiesLeft; i_n8++) {
+        weight[i_n8] = (f32)btlEnemyUnits[i_n8].data->weight / (f32)total * (syRand() * (1.0f / 32768.0f));
     }
-    for (i_n9 = 0; i_n9 < D_00164ACC - 1; i_n9++) {
-        for (j_n10 = i_n9 + 1; j_n10 < D_00164ACC; j_n10++) {
+    for (i_n9 = 0; i_n9 < btlEnemiesLeft - 1; i_n9++) {
+        for (j_n10 = i_n9 + 1; j_n10 < btlEnemiesLeft; j_n10++) {
             if (weight[order[i_n9]] < weight[order[j_n10]]) {
                 s32 first = order[i_n9];
                 s32 second = order[j_n10];
@@ -273,7 +273,7 @@ void func_0014C290(Point *places) {
             }
         }
     }
-    switch (D_001655C8.rank) {
+    switch (btlStageSetup.rank) {
     case 0:
         base = 0.3f;
         break;
@@ -284,10 +284,10 @@ void func_0014C290(Point *places) {
         base = 0.1f;
         break;
     }
-    for (i = 0; i < D_00164ACC; i++) {
-        Actor *actor = &D_00162468[order[i]];
+    for (i = 0; i < btlEnemiesLeft; i++) {
+        Actor *actor = &btlEnemyUnits[order[i]];
 
-        actor->unkC8 = 0.5f / D_00164ACC * i + base;
+        actor->unkC8 = 0.5f / btlEnemiesLeft * i + base;
         actor->unkC4 = 200.0f - actor->unkC8 * 200.0f;
     }
 }

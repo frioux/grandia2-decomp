@@ -27,10 +27,10 @@ void func_011E04F8(s32 a0) {
     case 0:
         switch (M(s32, a0, 0x54)) {
         case 0:
-            if (!func_00158A78(a0)) return;
-            M(s32, a0, 0x118) = func_0010F410(0x28c);
+            if (!BtlEnemyMoveBegin(a0)) return;
+            M(s32, a0, 0x118) = BattleAlloc(0x28c);
             v4 = M(s32, a0, 0x118);
-            func_00123488(0, 1, 32, 0.25f);
+            BtlLightFadeStart(0, 1, 32, 0.25f);
             v10 = 0;
             while (v10 < 12) {
                 ((struct { u8 pad[24]; struct { s32 a; } e[1]; } *)v4)->e[v10].a = 0;
@@ -57,7 +57,7 @@ void func_011E04F8(s32 a0) {
             M(s32, a0, 0x4c) = 0;
             M(s32, a0, 0x54)++;
         case 1:
-            func_0010C1B0(a0);
+            BtlUnitTurnToTarget(a0);
             func_011E0148(a0);
             if (!(M(s32, v4, 0x10))) {
                 M(s32, a0, 0x50)++;
@@ -152,11 +152,11 @@ void func_011E04F8(s32 a0) {
             M(f32, a0, 0x38) = M(f32, a0, 0x40) = 0.0f;
             M(f32, a0, 0x44) = (((f32)((u32)(M(s32, M(s32, a0, 0x28), 0x4)))) - 1.0f);
             if (*(s32 *)(*(s32 *)gSpecialBattlePtr) < 101) {
-                func_0010C988(((u8 *)v30), 1);
+                BtlFindOpenSpots(((u8 *)v30), 1);
                 M(f32, a0, 0x8c) = v30[0];
                 M(f32, a0, 0x94) = v30[1];
             }
-            func_00158C98(a0);
+            BtlEnemyStartRecovery(a0);
             func_011E0430(a0);
         }
         break;

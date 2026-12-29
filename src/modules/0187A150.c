@@ -68,19 +68,19 @@ void func_0187A150(s32 a0) {
                 v14 = M(f32, v8, 0x80) - (M(f32, v8, 0x80) * (v20 / v1C));
                 v18 = M(f32, v8, 0x88) - (M(f32, v8, 0x88) * (v20 / v1C));
             }
-                func_0012A5B0(a0, (s32) ((((double) atan2f(v14 - M(f32, a0, 0x80), v18 - M(f32, a0, 0x88))) * 65536.0) / 6.283184), (((f32) M(s32, a0, 0x15c)) * 9.6f) * (((*((s32 *) (*((s32 *) btlActingUnitPtr)))) == 12) ? (M(f32, a0, 0x24c)) : (0.01f)), 1);
+                BtlUnitMoveDir(a0, (s32) ((((double) atan2f(v14 - M(f32, a0, 0x80), v18 - M(f32, a0, 0x88))) * 65536.0) / 6.283184), (((f32) M(s32, a0, 0x15c)) * 9.6f) * (((*((s32 *) (*((s32 *) btlActingUnitPtr)))) == 12) ? (M(f32, a0, 0x24c)) : (0.01f)), 1);
                 if (njSqrt(((v14 - M(f32, a0, 0x80)) * (v14 - M(f32, a0, 0x80))) + ((v18 - M(f32, a0, 0x88)) * (v18 - M(f32, a0, 0x88)))) <= 5e+01f) {
                 M(s32, a0, 0x54)++;
             }
             case 2:
-                if (!((!(__builtin_fabsf((f32) func_0010C460(v4, 32, 0x100)) < 4096.0f)) || (M(s32, a0, 0x54) != 2))) {
+                if (!((!(__builtin_fabsf((f32) BtlUnitTurnToTargetAt(v4, 32, 0x100)) < 4096.0f)) || (M(s32, a0, 0x54) != 2))) {
                 M(s32, a0, 0x54)++;
             }
                 M(s32, a0, 0xa8) = M(s32, v4, 0xa8);
                 M(s32, v4, 0x6c)--;
                 if (M(s32, v4, 0x6c) <= 0) {
                 v10 = M(s32, v4, 0x120);
-                func_0012E220(v4, ((f32) ((struct {
+                FxFailLabelShow(v4, ((f32) ((struct {
                     u8 pad[0x104];
                     struct {
                         s16 a;
@@ -102,11 +102,11 @@ void func_0187A150(s32 a0) {
                 M(s32, a0, 0x34) = 0;
                 M(s32, a0, 0x54)++;
             case 4:
-                func_0010C460(v4, 32, 0x100);
+                BtlUnitTurnToTargetAt(v4, 32, 0x100);
                 M(s32, a0, 0xa8) = M(s32, v4, 0xa8);
                 if (KeyListFind(a0, 1, 0)) {
-                if (func_0010C748(v4)) {
-                    func_0011CE28(v4, v8, (s32) ((((double) atan2f(M(f32, a0, 0x80) - M(f32, v8, 0x80), M(f32, a0, 0x88) - M(f32, v8, 0x88))) * 65536.0) / 6.283184));
+                if (BtlUnitAttackReaches(v4)) {
+                    BtlHitResolve(v4, v8, (s32) ((((double) atan2f(M(f32, a0, 0x80) - M(f32, v8, 0x80), M(f32, a0, 0x88) - M(f32, v8, 0x88))) * 65536.0) / 6.283184));
                 }
                 M(s32, v4, 0x60) = M(s32, v4, 0x60) & 0xfffffffe;
                 M(s32, a0, 0x50)++;

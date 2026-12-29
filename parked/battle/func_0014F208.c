@@ -115,29 +115,29 @@ typedef struct {
 } Arena;
 
 extern Unit btlUnits[];
-extern s32 D_00161818;
+extern s32 btlPadPressed;
 extern s32 D_00165678;
-extern s32 D_001661AC;
+extern s32 btlCameraFacingYaw;
 extern Arena btlCameraShot;
 extern s32 D_00170904;
 extern void MusicPlayStream(s32);
-extern void func_0012F5B8(s32);
-extern void *func_0010F410(s32);
+extern void FxTraceStopAll(s32);
+extern void *BattleAlloc(s32);
 extern void func_0014FCA0(Actor *);
-extern void func_0014FE08(Actor *);
-extern f32 func_0010C130(Actor *, s32, s32);
+extern void SpellPortraitLoad(Actor *);
+extern f32 BtlMotionKeyTime(Actor *, s32, s32);
 extern void CameraStart(s32, s32, void *, void (*)(void));
-extern void func_00150140(void);
+extern void BtlCamProcCircleBehind(void);
 extern void func_0014FB58(void);
 extern void func_0014FAB8(void);
 extern void func_0014FC00(void);
 extern void VoicePlayStored(void);
-extern void func_00147D30(s32);
+extern void ResultOpen(s32);
 extern Point *UnitPartPosition(s32, s32);
 extern s32 KeyListFind(Actor *, s32, s32 *);
-extern Model *func_0010DB10(void *, s32 *);
-extern void func_0010D8F0(Actor *, Point *, s32);
-extern void func_0011BA80(Actor *, s32, s32);
+extern Model *ModelNodeGet(void *, s32 *);
+extern void BtlUnitCalcModelPoints(Actor *, Point *, s32);
+extern void BtlUnitPartDispSet(Actor *, s32, s32);
 
 #define ANGLE(x, z) ((s32)((double)atan2f(x, z) * 65536.0 / 6.283185307179586))
 
@@ -163,7 +163,7 @@ static inline void SetMotion(Actor *actor, Motion *motion, s32 flags, f32 start)
     model.unk8 = model.unkC = model.unk10 = 0.0f; \
     model.unk30 = 0
 
-void func_0014F208(Actor *actor) {
+void ActionPartyVictory(Actor *actor) {
     Data *data = actor->data;
     Work *work = actor->work;
     Point point;
@@ -191,22 +191,22 @@ void func_0014F208(Actor *actor) {
                         SetMotion(actor, m, flags, 0.0f);
                     }
                     actor->alpha = 1.0f;
-                    actor->angle = (D_001661AC + 0x6000) & 0xFFFF;
-                    func_0012F5B8(actor->index);
+                    actor->angle = (btlCameraFacingYaw + 0x6000) & 0xFFFF;
+                    FxTraceStopAll(actor->index);
                     {
-                        Work *made = func_0010F410(0x14);
+                        Work *made = BattleAlloc(0x14);
 
                         actor->work = made;
                         work = made;
                         if (data->kind == 1) {
-                            Thrown *thrown = func_0010F410(0x44);
+                            Thrown *thrown = BattleAlloc(0x44);
 
                             thrown->state = 0;
                             work->object = thrown;
                         } else if (data->kind == 3) {
-                            work->object = func_0010F410(8);
+                            work->object = BattleAlloc(8);
                         } else if (data->kind == 5) {
-                            Tossed *tossed = func_0010F410(0x4C);
+                            Tossed *tossed = BattleAlloc(0x4C);
 
                             tossed->state = 0;
                             work->object = tossed;
@@ -235,7 +235,7 @@ void func_0014F208(Actor *actor) {
                     actor->unk34 = 0;
                     actor->unk2C = 0;
                     actor->last = actor->end;
-                    work->frames = (s32)func_0010C130(actor, 1, 0);
+                    work->frames = (s32)BtlMotionKeyTime(actor, 1, 0);
                     if (data->kind == 1) {
                         *(s32 *)work->object = 1;
                     } else if (data->kind == 3) {
@@ -243,21 +243,21 @@ void func_0014F208(Actor *actor) {
                     } else if (data->kind == 5) {
                         *(s32 *)work->object = 1;
                     }
-                    CameraStart(0, 0, actor, func_00150140);
+                    CameraStart(0, 0, actor, BtlCamProcCircleBehind);
                     work->running = 1;
                     actor->time = 0;
                     D_00170904 = 1;
                     actor->step++;
                 case 1:
-                    func_0014FE08(actor);
+                    SpellPortraitLoad(actor);
                     if (work->running == 0) {
                         VoicePlayStored();
                         actor->step++;
                     }
                     break;
                 case 2:
-                    if ((actor->time >= 9 && (D_00161818 & 4)) || (f32)work->frames <= actor->frame) {
-                        func_00147D30(actor->index);
+                    if ((actor->time >= 9 && (btlPadPressed & 4)) || (f32)work->frames <= actor->frame) {
+                        ResultOpen(actor->index);
                         actor->step = 0;
                         actor->state++;
                     }
@@ -292,15 +292,15 @@ void func_0014F208(Actor *actor) {
 
         if (thrown->state == 1 && KeyListFind(actor, 3, 0)) {
             key = data->key;
-            thrown->model = *func_0010DB10(actor->keys, &key);
+            thrown->model = *ModelNodeGet(actor->keys, &key);
             RESET_MODEL(thrown->model);
             point.x = point.y = point.z = 0.0f;
             point.key = data->key;
-            func_0010D8F0(actor, &point, 1);
+            BtlUnitCalcModelPoints(actor, &point, 1);
             thrown->x = point.x;
             thrown->y = point.y;
             thrown->z = point.z;
-            func_0011BA80(actor, data->key, 0);
+            BtlUnitPartDispSet(actor, data->key, 0);
             thrown->state = 2;
             actor->draw = func_0014FAB8;
         }
@@ -311,11 +311,11 @@ void func_0014F208(Actor *actor) {
             case 1:
             if (KeyListFind(actor, 3, 0)) {
                 key2 = data->key;
-                tossed->model = *func_0010DB10(actor->keys, &key2);
+                tossed->model = *ModelNodeGet(actor->keys, &key2);
                 RESET_MODEL(tossed->model);
                 point.x = point.y = point.z = 0.0f;
                 point.key = data->key;
-                func_0010D8F0(actor, &point, 1);
+                BtlUnitCalcModelPoints(actor, &point, 1);
                 tossed->x = point.x;
                 tossed->y = point.y + 50.0f;
                 tossed->z = point.z;

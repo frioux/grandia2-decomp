@@ -27,11 +27,11 @@ static inline s32 HexValue(s32 c) {
     return digit;
 }
 
-extern DirList *D_0023A350;
+extern DirList *gFieldMapDir;
 extern MapList *gFieldMapList;
 
 void func_001FD000(void) {
-    DirList *dir = D_0023A350;
+    DirList *dir = gFieldMapDir;
     DirName *entries = dir->entries;
     s32 found = 0;
     s32 i;

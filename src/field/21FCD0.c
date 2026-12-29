@@ -9,7 +9,7 @@ extern void func_00220B98(void *, void *);
 extern void func_00220EA0(void *, void *);
 extern void func_002212E0(void *, void *);
 extern void func_00221550(void *, void *);
-extern s32 D_0023B148;
+extern s32 gFldBgDrawOn;
 extern s32 *gFldBgList;
 
 typedef struct {
@@ -25,7 +25,7 @@ void FldBgDraw(void) {
     u8 temp_v1;
     S21FCD0_temp_v0 *temp_v0;
     temp_s1 = *gFldBgList;
-    if (D_0023B148 != 0) {
+    if (gFldBgDrawOn != 0) {
         var_s0 = 0;
         if (temp_s1 > 0) {
             do {

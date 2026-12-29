@@ -66,7 +66,7 @@ void func_018418F8(s32 a0) {
         M(f32, M(s32, a0, 0x20), 0x10) = M(f32, vC, 0x10);
         M(s32, M(s32, a0, 0x20), 0x18) = M(s32, vC, 0x3c);
         M(s32, M(s32, a0, 0x20), 0x14) = M(s32, vC, 0x48);
-        if (!func_00122150((vC + 8), a0)) {
+        if (!EnvLightPickNearest((vC + 8), a0)) {
             njCnkEasyDrawMotion(M(s32, a0, 0x20), M(s32, vC, 0x54), M(f32, vC, 0x58));
         } else {
             njCnkEasyMultiDrawMotion(M(s32, a0, 0x20), M(s32, vC, 0x54), M(f32, vC, 0x58));
@@ -155,7 +155,7 @@ void func_018418F8(s32 a0) {
         if (*(s32 *)v8 <= 0) continue;
         vB0[0] = vB0[1] = M(f32, v8, 0x8);
         njSetQuadTexture(M(s32, v8, 0xc), ((((u32)(M(f32, v8, 0x4) * 4.27819e+09f)) & (-0x1000000)) + 0xffffff));
-        func_001191E8(((u8 *)vB0), D_01846530, M(f32, v8, 0x14), M(f32, v8, 0x18), M(f32, v8, 0x1c), 0.0f);
+        BtlSpriteDraw3d(((u8 *)vB0), D_01846530, M(f32, v8, 0x14), M(f32, v8, 0x18), M(f32, v8, 0x1c), 0.0f);
     }
     njQuadTextureEnd();
     njColorBlendingMode(0, 8);

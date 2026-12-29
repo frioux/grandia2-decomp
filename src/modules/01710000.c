@@ -20,7 +20,7 @@ s32 func_01710000(s32 a0) {
     f32 v20;
     f32 v24;
     f32 v28;
-    M(s32, a0, 0x14) = func_0010F410(0x2100);
+    M(s32, a0, 0x14) = BattleAlloc(0x2100);
     v4 = M(s32, a0, 0x14);
     v8 = 0;
     while (v8 < 12) {
@@ -85,7 +85,7 @@ s32 func_01710000(s32 a0) {
             if (v20 < M(f32, v10, 0x88)) {
                 v20 = M(f32, v10, 0x88);
             }
-            v28 = func_00118688(vC);
+            v28 = BtlUnitTop(vC);
             if (v24 < v28) {
                 v24 = v28;
             }

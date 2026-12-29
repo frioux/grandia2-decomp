@@ -11,7 +11,7 @@ s32 func_014F0000(s32 a0) {
     s32 v8;
     s32 vC;
     s32 v10;
-    M(s32, a0, 0x14) = func_0010F410(0x19c0);
+    M(s32, a0, 0x14) = BattleAlloc(0x19c0);
     v4 = M(s32, a0, 0x14);
     v8 = 0;
     while (v8 < 12) {

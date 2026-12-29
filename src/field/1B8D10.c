@@ -16,8 +16,8 @@ typedef struct {
     NJS_TEXANIM anim[3];
 } Anims;
 
-extern Windows D_00240CF8;
-extern Anims D_00240D30;
+extern Windows gMenuTotalsWindowPlaces;
+extern Anims gMenuTotalsAnims;
 extern SaveTotals *gSaveData;
 extern NJS_TEXANIM gMenuDigitAnim[];
 extern NJS_TEXLIST gMenuTexList;
@@ -28,9 +28,9 @@ extern void MenuDrawWindow(MenuWindow *window, s32 style);
 /* the party's window of one screen: the figures, three totals and the frame */
 void MenuDrawTotalsWindow(s32 which) {
     NJS_SPRITE sprite;
-    Windows windows = D_00240CF8;
+    Windows windows = gMenuTotalsWindowPlaces;
     SaveTotals *save = gSaveData;
-    Anims anims = D_00240D30;
+    Anims anims = gMenuTotalsAnims;
     s32 i;
 
     sprite.tanim = anims.anim;

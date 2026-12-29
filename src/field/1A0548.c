@@ -135,8 +135,8 @@ typedef struct  {
 } FieldPad;
 extern MsgState gMsgState;
 extern MsgWindow gMsgWindow;
-extern MsgChannel D_00236D28[11];
-extern MsgBox D_00236CD0[2];
+extern MsgChannel gMsgChannels[11];
+extern MsgBox gMsgBoxes[2];
 extern MsgPortrait gMsgPortraits[3];
 
 s32 EvtScnrFlagGet(s32 flag);
@@ -172,14 +172,14 @@ typedef struct  {
     s16 *uvs;
     s32 count;
 } Quad;
-extern Icons D_0023FFF0;
-extern u8 D_00236E8D;
+extern Icons gMsgPromptIcons;
+extern u8 gMsgTextPageShown;
 extern u8 gFieldShopOpen;
-extern u8 D_002397C8[];
+extern u8 gTextTexList[];
 
 void MsgBoxDrawPrompts(void) {
     MsgBox *box;
-    Icons icons = D_0023FFF0;
+    Icons icons = gMsgPromptIcons;
     struct  {
         Point pos;
         Quad quad;
@@ -199,18 +199,18 @@ void MsgBoxDrawPrompts(void) {
     njColorBlendingMode(0, 8);
     njColorBlendingMode(1, 6);
     draw.quad.unkC.value = 0;
-    draw.quad.texture = D_002397C8;
+    draw.quad.texture = gTextTexList;
     draw.quad.icons = icons.icon;
     draw.quad.scaleX = 1.0f;
     draw.quad.scaleY = 1.0f;
     draw.quad.unk0 = 0;
-    (*((s32 (**)(u8 *)) njSetTextureSlot))(D_002397C8);
+    (*((s32 (**)(u8 *)) njSetTextureSlot))(gTextTexList);
     draw.quad.verts = v;
     draw.quad.colors = colors;
     draw.quad.uvs = uvs;
     draw.quad.count = 4;
     colors[0] = -1;
-    box = D_00236CD0;
+    box = gMsgBoxes;
     colors[1] = -1;
     colors[2] = -1;
     colors[3] = -1;
@@ -239,7 +239,7 @@ void MsgBoxDrawPrompts(void) {
         flags = box->flags;
         if ((flags & bit) && (!(flags & 0x80))) {
             frame = (i == 0) ? (0) : (2);
-            if (D_00236E8D == 0) {
+            if (gMsgTextPageShown == 0) {
                 frame++;
             }
             draw.pos.x = v[0].x;

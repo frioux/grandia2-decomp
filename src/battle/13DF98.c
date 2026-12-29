@@ -9,7 +9,7 @@ typedef struct {
 
 
 /* hue in BAMS units to a light colour */
-Color func_0013DF98(s32 unused, Color color, f32 hue) {
+Color BtlMenuHueColor(s32 unused, Color color, f32 hue) {
     s32 t;
     s32 again;
 

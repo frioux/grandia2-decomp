@@ -24,20 +24,20 @@ typedef struct {
 } EffectObject;
 
 extern Effect170910 btlEffects;
-extern EffectObject *D_00170938[];
+extern EffectObject *unitEffects[];
 extern void *btlReadBuffer;
 extern s32 ArchiveReadAsync(s32, s32, void *);
-extern void func_00123488(s32, s32, s32, f32);
+extern void BtlLightFadeStart(s32, s32, s32, f32);
 extern s32 (*ModuleEntry(void *))(void *);
 extern void BattleFree(void *);
-extern void func_0015E500(EffectObject *, BattleUnit *);
-extern void func_00121848(s32);
-extern void func_0015ED00(EffectObject *, BattleUnit *);
+extern void UnitEffectUpdate(EffectObject *, BattleUnit *);
+extern void EnvLightFree(s32);
+extern void MagicCircleDraw(EffectObject *, BattleUnit *);
 extern void DrawViewSet(s32);
 
 
 /* Runs the screen-wide effect once it has loaded, then the units' own effects. */
-void func_0015E070(void) {
+void EffectUpdate(void) {
     Effect170910 *effect = &btlEffects;
     BattleUnit *unit;
     s32 i;
@@ -49,7 +49,7 @@ void func_0015E070(void) {
                 s32 (*run)(void *);
 
                 effect->module = btlReadBuffer;
-                func_00123488(effect->effect, 1, 0x20, 0.0f);
+                BtlLightFadeStart(effect->effect, 1, 0x20, 0.0f);
                 FlushCache(0);
                 FlushCache(0);
                 FlushCache(2);
@@ -66,16 +66,16 @@ void func_0015E070(void) {
             effect->frames++;
         }
         if (effect->state == 0) {
-            func_00123488(0, 0, 0x20, 0.0f);
+            BtlLightFadeStart(0, 0, 0x20, 0.0f);
             BattleFree(effect->module);
         }
     }
-    slot = D_00170938;
+    slot = unitEffects;
     for (i = 0; i < 12; i++, slot++) {
         if (*slot != NULL) {
-            func_0015E500(*slot, &btlUnits[i]);
+            UnitEffectUpdate(*slot, &btlUnits[i]);
             if ((*slot)->unk0 == 0) {
-                func_00121848((*slot)->handle);
+                EnvLightFree((*slot)->handle);
                 BattleFree(*slot);
                 *slot = NULL;
             }
@@ -93,14 +93,14 @@ void ScreenEffectDraw(void) {
     }
     (*((s32 (**)(void)) njFogDisableSlot))();
     for (i = 0; i < 12; i++) {
-        if (D_00170938[i] != 0) {
+        if (unitEffects[i] != 0) {
             EffectObject *object;
             /* matching quirk */
             do {
             } while (0);
-            object = D_00170938[i];
+            object = unitEffects[i];
             if ((btlUnits[i].flags & 1) && (btlUnits[i].unkC > 0.0f) && (btlUnits[i].position[1] <= 0.0f)) {
-                func_0015ED00(object, &btlUnits[i]);
+                MagicCircleDraw(object, &btlUnits[i]);
             }
         }
     }

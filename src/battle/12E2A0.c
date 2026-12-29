@@ -9,10 +9,10 @@ typedef struct {
     s32 phase;
 } Unk16F098;
 
-extern Unk16F098 D_0016F098[];
+extern Unk16F098 fxFailLabels[];
 
-void PhaseAnimStep(Unk12E2A0 *p) {
-    Unk16F098 *s = &D_0016F098[p->id];
+void FxFailLabelUpdate(Unk12E2A0 *p) {
+    Unk16F098 *s = &fxFailLabels[p->id];
     s32 step = s->step;
 
     if (step < 0) {

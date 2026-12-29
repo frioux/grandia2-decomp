@@ -15,7 +15,7 @@ s32 func_01790000(s32 a0) {
     s32 padC;
     s32 v10;
     s32 v14;
-    M(s32, a0, 0x14) = func_0010F410(108);
+    M(s32, a0, 0x14) = BattleAlloc(108);
     v4 = M(s32, a0, 0x14);
     v10 = (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)btlUnitsPtr))[M(s32, M(s32, a0, 0x18), 0x58)]);
     if (*(s32 *)(M(s32, a0, 0x18)) < 4) {

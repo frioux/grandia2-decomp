@@ -7,7 +7,7 @@ typedef unsigned int u128 __attribute__((mode(TI)));
 
 extern u128 sceGsResetPackets[];
 
-void func_00285720(void) {
+void sceGsResetPath(void) {
     register u32 t __asm__("$4");
 
     *(volatile u32 *)0x10003C10 = 1;

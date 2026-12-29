@@ -17,7 +17,7 @@ void func_01A42A18(s32 a0) {
         M(s32, v8, 0x8) = 0;
         M(s32, v8, 0xc) = 0;
         M(f32, v4, 0x20) = -0.1171875f;
-        func_00117848(1, 0xffffffff, 0xffffff, 32);
+        BtlFadeStart(1, 0xffffffff, 0xffffff, 32);
         SePlayHeld(0x762, 0);
         M(s32, v4, 0x854) = -1;
         M(s32, v4, 0x858) = SePlayHeld(0x768, 0);
@@ -26,7 +26,7 @@ void func_01A42A18(s32 a0) {
     case 2:
         M(f32, v8, 0x10) = (M(f32, v8, 0x10) + 0.0027777778f);
         if (1.0f <= M(f32, v8, 0x10)) {
-            func_00117848(1, 0xffffffff, 0xffffff, 48);
+            BtlFadeStart(1, 0xffffffff, 0xffffff, 48);
             SePlayHeld(0x763, 0);
             if ((((f32)syRand()) / 32768.0f) < 0.67f) {
                 if ((((f32)syRand()) / 32768.0f) < 0.5f) {
@@ -42,7 +42,7 @@ void func_01A42A18(s32 a0) {
             (*(s32 *)v8)++;
             M(s32, v8, 0x4) = -64;
         } else if ((((f32)syRand()) / 32768.0f) < (M(f32, v8, 0x10) * 0.015f)) {
-            func_00117848(1, 0xffffffff, 0xffffff, 32);
+            BtlFadeStart(1, 0xffffffff, 0xffffff, 32);
             SePlayHeld(0x763, 0);
             if ((((f32)syRand()) / 32768.0f) < 0.67f) {
                 if ((((f32)syRand()) / 32768.0f) < 0.5f) {
@@ -68,7 +68,7 @@ void func_01A42A18(s32 a0) {
         if (M(s32, v8, 0x4) > 0) {
             if (M(s32, v8, 0x4) < 0x201) {
                 M(f32, a0, 0x84) = (M(f32, a0, 0x84) - 0.4f);
-                func_0010D370(a0, 1, (1.0f - (((f32)(M(s32, v8, 0x4))) / 512.0f)));
+                BtlUnitsSetSpeed(a0, 1, (1.0f - (((f32)(M(s32, v8, 0x4))) / 512.0f)));
                 M(f32, a0, 0x10) = (1.0f - (M(f32, a0, 0xc) * M(f32, a0, 0xc)));
                 if (!((M(s32, v8, 0x4) != 0x200) || (M(s32, v4, 0x858) < 0))) {
                     sdStop(M(s32, v4, 0x858));
@@ -82,18 +82,18 @@ void func_01A42A18(s32 a0) {
                 if (M(f32, v8, 0x10) <= 0.0f) {
                     *(s32 *)v8 = 0;
                     M(s32, a0, 0x104) = 0;
-                    func_0010D370(a0, 1, 0.0f);
+                    BtlUnitsSetSpeed(a0, 1, 0.0f);
                     return;
                 }
                 M(f32, v8, 0xc) = (M(f32, v8, 0x10) * 8.0f);
                 if (M(s32, v8, 0x4) == 0x1f0) {
-                    (*(s32 (**)(s32, s32, u32, s32))func_00117848Slot)(1, 0xc0c0c0, 0xffc0c0c0, 128);
+                    (*(s32 (**)(s32, s32, u32, s32))BtlFadeStartSlot)(1, 0xc0c0c0, 0xffc0c0c0, 128);
                 }
                 if (!((M(s32, v8, 0x4) != 0x270) || (M(s32, v4, 0x854) < 0))) {
                     sdStop(M(s32, v4, 0x854));
                 }
             } else if ((((f32)syRand()) / 32768.0f) < (M(f32, v8, 0x10) * 0.015f)) {
-                func_00117848(1, 0xffffffff, 0xffffff, 32);
+                BtlFadeStart(1, 0xffffffff, 0xffffff, 32);
                 SePlayHeld(0x763, 0);
                 if ((((f32)syRand()) / 32768.0f) < 0.67f) {
                     if ((((f32)syRand()) / 32768.0f) < 0.5f) {
@@ -105,7 +105,7 @@ void func_01A42A18(s32 a0) {
             }
             M(f32, v8, 0x20) = M(f32, v8, 0x10);
         } else if ((((f32)syRand()) / 32768.0f) < (M(f32, v8, 0x10) * 0.015f)) {
-            func_00117848(1, 0xffffffff, 0xffffff, 32);
+            BtlFadeStart(1, 0xffffffff, 0xffffff, 32);
             SePlayHeld(0x763, 0);
             if ((((f32)syRand()) / 32768.0f) < 0.67f) {
                 if ((((f32)syRand()) / 32768.0f) < 0.5f) {

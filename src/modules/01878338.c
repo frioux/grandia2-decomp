@@ -34,7 +34,7 @@ void func_01878338(s32 a0) {
         case 0:
             if (!(func_018737D0(a0))) return;
             CameraStart(0, 64, a0, func_0187A010);
-            M(s32, a0, 0x118) = func_0010F410(0x15ec);
+            M(s32, a0, 0x118) = BattleAlloc(0x15ec);
             v8 = M(s32, a0, 0x118);
             M(s32, v8, 0x1a4) = 0;
             M(s32, v8, 0xc) = 0;
@@ -60,7 +60,7 @@ void func_01878338(s32 a0) {
             M(s32, v8, 0x15e8) = 1;
             M(s32, a0, 0x54)++;
         case 1:
-            func_0010C460(a0, 32, 0x100);
+            BtlUnitTurnToTargetAt(a0, 32, 0x100);
             func_01877D70(a0);
             if (!(M(s32, v8, 0x15e8))) {
                 M(s32, a0, 0x50)++;
@@ -99,7 +99,7 @@ void func_01878338(s32 a0) {
                 func_018794D8(a0);
                 M(s32, a0, 0x104) = func_01878BA0;
                 CameraStart(0, 32, a0, func_0187A0C0);
-                func_00126978(20, 1e+02f, 0.0f, 5e+01f, 0.0f, 0);
+                BtlCamShakeStart(20, 1e+02f, 0.0f, 5e+01f, 0.0f, 0);
                 M(s32, a0, 0x54)++;
                 M(s32, a0, 0x4c) = 0;
             }
@@ -114,15 +114,15 @@ void func_01878338(s32 a0) {
             }
             if (KeyListFind(a0, 3, 0)) {
                 func_01879260(a0);
-                func_00126978(10, 8e+01f, 3e+01f, 3e+01f, 3e+01f, 0);
-                func_0011DEB0(a0, 0);
+                BtlCamShakeStart(10, 8e+01f, 3e+01f, 3e+01f, 3e+01f, 0);
+                BtlUnitHitAreaTargets(a0, 0);
                 M(s32, a0, 0x54)++;
                 M(s32, a0, 0x4c) = 0;
             }
             break;
         case 5:
             if (M(s32, a0, 0x4c) == 40) {
-                func_00126978(50, 3e+01f, 0.0f, 3e+01f, 0.0f, 0);
+                BtlCamShakeStart(50, 3e+01f, 0.0f, 3e+01f, 0.0f, 0);
             } else if (M(s32, a0, 0x4c) >= 128) {
                 v10 = M(s32, a0, 0x120);
                 M(s32, a0, 0x28) = M(s32, v10, 0x28);

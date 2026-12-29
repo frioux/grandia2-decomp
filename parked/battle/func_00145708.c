@@ -29,12 +29,12 @@ typedef struct  {
     CharacterData *data;
     u8 unk124[0x130];
 } Actor;
-extern s32 *D_00161878;
+extern s32 *btlWorkBuffer;
 extern s16 *btlMoveVoices;
 extern Actor btlUnits[];
-extern TextureList D_00161AC0;
-extern TextureList D_00161AC8;
-extern TextureList *D_00161AD0;
+extern TextureList btlFxTexList;
+extern TextureList btlShadowTexList;
+extern TextureList *btlMenuTexList;
 extern Texture D_170658[];
 extern Texture D_170788[];
 extern Texture D_170848[];
@@ -42,14 +42,14 @@ extern TextureList D_1708A8;
 extern s32 ArchiveReadAsync(s32 archive, s32 file, s32 *buffer);
 extern u8 *PackEntry(s32 *pack, s32 index);
 extern s32 *PackEntryCopy(s32 *pack, s32 index);
-extern void func_00139190(s32 *pack);
-extern void func_0011F588(s32 *pack);
-extern void func_0015DEA8(s32 *pack);
-extern void func_00131630(s32 *pack);
-extern void func_0010FCD0(s32 *pack);
-extern s32 D_00170430;
-extern s32 D_00170434;
-extern s32 D_00170438;
+extern void BtlTargetMenuLoad(s32 *pack);
+extern void FxHitLoad(s32 *pack);
+extern void UnitEffectAssetsLoad(s32 *pack);
+extern void BtlDropModelsLoad(s32 *pack);
+extern void SoundLoadPackBank(s32 *pack);
+extern s32 btlPictureStage;
+extern s32 btlPictureStep;
+extern s32 btlPictureIndex;
 
 inline static void Upload(Texture *texture, Image *image, u8 *data, void *rect, s32 *width) {
     s32 *header;
@@ -63,7 +63,7 @@ inline static void Upload(Texture *texture, Image *image, u8 *data, void *rect, 
     (*((void (**)(Texture *, Image *, s32, s32)) njSetTextureNameSlot))(texture, image, 0, 0x40000000);
 }
 
-void func_00145708(void) {
+void BtlLoadCommonPictures(void) {
     Image small[25];
     Rect first;
     Request request;
@@ -78,55 +78,55 @@ void func_00145708(void) {
     s32 width3;
     s32 width4;
     u32 i;
-    switch (D_00170430) {
+    switch (btlPictureStage) {
         case 1:
-            switch (D_00170434) {
+            switch (btlPictureStep) {
             case 1:
-                if (ArchiveReadAsync(2, 1, D_00161878)) {
-                D_00170434++;
+                if (ArchiveReadAsync(2, 1, btlWorkBuffer)) {
+                btlPictureStep++;
             }
                 break;
             case 2:
                 for (i = 0; i < 25; i++) {
-                Upload(&D_170658[i], &small[i], PackEntry(D_00161878, i + 0x28), &first, &width1);
+                Upload(&D_170658[i], &small[i], PackEntry(btlWorkBuffer, i + 0x28), &first, &width1);
             }
-                D_00161AC0.count = 25;
-                D_00161AC0.textures = D_170658;
-                D_00170434++;
-                D_00170438 = 0;
+                btlFxTexList.count = 25;
+                btlFxTexList.textures = D_170658;
+                btlPictureStep++;
+                btlPictureIndex = 0;
                 break;
             case 3:
-                if (D_00170438 < 25) {
+                if (btlPictureIndex < 25) {
                 request.wait = 1;
-                request.texture = &D_170658[D_00170438];
+                request.texture = &D_170658[btlPictureIndex];
                 ((void (*)(Request *)) (*((s32 *) 0x10077C)))(&request);
-                D_00170438++;
+                btlPictureIndex++;
             } else {
-                D_00170434 = 1;
-                D_00170430++;
+                btlPictureStep = 1;
+                btlPictureStage++;
             }
                 break;
         }
             break;
         case 2:
-            switch (D_00170434) {
+            switch (btlPictureStep) {
             case 1:
                 for (i = 0; i < 16; i++) {
-                Upload(&D_170788[i], &large[i], PackEntry(D_00161878, 0x27), &request, &width2);
+                Upload(&D_170788[i], &large[i], PackEntry(btlWorkBuffer, 0x27), &request, &width2);
             }
-                D_00161AC8.count = 16;
-                D_00161AC8.textures = D_170788;
-                D_00170434++;
-                D_00170438 = 0;
+                btlShadowTexList.count = 16;
+                btlShadowTexList.textures = D_170788;
+                btlPictureStep++;
+                btlPictureIndex = 0;
                 break;
             case 2:
-                if (D_00170438 < 16) {
+                if (btlPictureIndex < 16) {
                 second.wait = 1;
-                second.texture = &D_170788[D_00170438];
+                second.texture = &D_170788[btlPictureIndex];
                 ((void (*)(Request *)) (*((s32 *) 0x10077C)))(&second);
-                D_00170438++;
+                btlPictureIndex++;
             } else {
-                D_00170434 = 3;
+                btlPictureStep = 3;
             }
                 break;
             case 3: {
@@ -134,59 +134,59 @@ void func_00145708(void) {
                 Image *image = faces;
                 for (i = 0; i < 4; i++) {
                     s32 character = (btlUnits[i].kind) ? (btlUnits[i].data->character - 1) : (0);
-                    Upload(texture++, image++, PackEntry(D_00161878, character + 0x20), &third, &width3);
+                    Upload(texture++, image++, PackEntry(btlWorkBuffer, character + 0x20), &third, &width3);
                 }
                 for (i = 0; i < 4; i++) {
                     s32 character = (btlUnits[i].kind) ? (btlUnits[i].data->character - 1) : (0);
-                    Upload(texture++, image++, PackEntry(D_00161878, character + 0x19), &fourth, &width4);
+                    Upload(texture++, image++, PackEntry(btlWorkBuffer, character + 0x19), &fourth, &width4);
                 }
                 D_1708A8.textures = D_170848;
                 D_1708A8.count = 8;
-                D_00170434++;
-                D_00170438 = 0;
+                btlPictureStep++;
+                btlPictureIndex = 0;
                 break;
             }
             case 4:
-                if (D_00170438 < 8) {
+                if (btlPictureIndex < 8) {
                 last.wait = 1;
-                last.texture = &D_170848[D_00170438];
+                last.texture = &D_170848[btlPictureIndex];
                 ((void (*)(Request *)) (*((s32 *) 0x10077C)))(&last);
-                D_00170438++;
+                btlPictureIndex++;
             } else {
-                D_00161AD0 = &D_1708A8;
-                D_00170434 = 1;
-                D_00170430++;
+                btlMenuTexList = &D_1708A8;
+                btlPictureStep = 1;
+                btlPictureStage++;
             }
                 break;
         }
             break;
         case 3:
-            func_00139190(D_00161878);
-            D_00170430++;
+            BtlTargetMenuLoad(btlWorkBuffer);
+            btlPictureStage++;
             break;
         case 4:
-            func_0011F588(D_00161878);
-            D_00170430++;
+            FxHitLoad(btlWorkBuffer);
+            btlPictureStage++;
             break;
         case 5:
-            func_0015DEA8(D_00161878);
-            D_00170430++;
+            UnitEffectAssetsLoad(btlWorkBuffer);
+            btlPictureStage++;
             break;
         case 6:
-            func_00131630(D_00161878);
-            D_00170430++;
+            BtlDropModelsLoad(btlWorkBuffer);
+            btlPictureStage++;
             break;
         case 7:
-            btlMoveVoices = PackEntryCopy(D_00161878, 9);
-            D_00170430++;
+            btlMoveVoices = PackEntryCopy(btlWorkBuffer, 9);
+            btlPictureStage++;
             break;
         case 8:
-            func_0010FCD0(D_00161878);
-            D_00170430++;
+            SoundLoadPackBank(btlWorkBuffer);
+            btlPictureStage++;
             break;
         case 9:
             if (!((s32 (*)(void)) (*((s32 *) 0x10224C)))()) {
-            D_00170430 = 0;
+            btlPictureStage = 0;
         }
             break;
     }

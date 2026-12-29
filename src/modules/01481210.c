@@ -35,8 +35,8 @@ void func_01481210(s32 a0, s32 a1) {
             M(s32, a1, 0x30)++;
             break;
         case 1:
-            func_0010D370(M(s32, a0, 0x18), 7, 0.0f);
-            func_0010D370(M(s32, a0, 0x18), 1, 1.0f);
+            BtlUnitsSetSpeed(M(s32, a0, 0x18), 7, 0.0f);
+            BtlUnitsSetSpeed(M(s32, a0, 0x18), 1, 1.0f);
             M(s32, M(s32, a0, 0x18), 0x50)++;
             M(s32, M(s32, a0, 0x18), 0x54) = 0;
             M(s32, a1, 0x30)++;
@@ -63,8 +63,8 @@ void func_01481210(s32 a0, s32 a1) {
             M(s32, a1, 0x30)++;
             break;
         case 1:
-            func_0010D370(M(s32, a0, 0x18), 7, 0.0f);
-            func_0010D370(M(s32, a0, 0x18), 2, 1.0f);
+            BtlUnitsSetSpeed(M(s32, a0, 0x18), 7, 0.0f);
+            BtlUnitsSetSpeed(M(s32, a0, 0x18), 2, 1.0f);
             M(s32, M(s32, a0, 0x18), 0x50)++;
             M(s32, M(s32, a0, 0x18), 0x54) = 0;
             M(s32, a1, 0x2c) = 0;
@@ -107,7 +107,7 @@ void func_01481210(s32 a0, s32 a1) {
         if (M(s32, a1, 0x34) > 0) {
             func_014820E0(a1);
         } else {
-            func_0011DEB0(M(s32, a0, 0x18), 0);
+            BtlUnitHitAreaTargets(M(s32, a0, 0x18), 0);
             CameraStart(1, 128, 0, 0);
             M(s32, a0, 0x8)++;
             M(s32, a1, 0x28)++;

@@ -34,9 +34,9 @@ typedef struct  {
     s32 light[3];
 } View0012CA30;
 extern u8 D_00167C08[];
-extern u8 D_00161AB8[];
+extern u8 btlFlareTexList[];
 extern Splash0012CA30 ptclBtlDustPool[];
-extern View0012CA30 D_001655E8;
+extern View0012CA30 envStageParam;
 extern u32 __fixunssfsi(f32);
 
 void func_0012CA30(void) {
@@ -48,7 +48,7 @@ void func_0012CA30(void) {
     f32 x;
     f32 z;
     f32 w;
-    ground.texture = D_00161AB8;
+    ground.texture = btlFlareTexList;
     ground.uv = D_00167C08;
     ground.unk14 = 0;
     for (i_b = 0x7F, splash = ptclBtlDustPool; i_b >= 0; i_b--, splash++) {
@@ -59,10 +59,10 @@ void func_0012CA30(void) {
         ground.at = splash->at;
         ((void (*)()) (*((s32 *) 0x100618)))(&ground, splash->turn);
     }
-    ((s32 (*)(void *)) (*((s32 *) 0x100A14)))(D_00161AB8);
+    ((s32 (*)(void *)) (*((s32 *) 0x100A14)))(btlFlareTexList);
     ((void (*)(s32)) (*((s32 *) 0x100A24)))(0);
     ((void (*)(s32)) (*((s32 *) 0x10062C)))(1);
-    quad[0].color = (D_001655E8.light[0] + D_001655E8.light[1]) + D_001655E8.light[2];
+    quad[0].color = (envStageParam.light[0] + envStageParam.light[1]) + envStageParam.light[2];
     quad[0].y = (quad[1].y = (quad[2].y = (quad[3].y = 0.01f)));
     quad[0].u = (quad[0].v = (quad[1].u = (quad[2].v = 0.0f)));
     quad[1].v = (quad[2].u = (quad[3].u = (quad[3].v = 1.0f)));

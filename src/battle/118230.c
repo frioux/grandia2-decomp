@@ -8,18 +8,18 @@ typedef struct {
     u8 pad4C[0x208];
 } Unit00118230;
 
-extern s32 D_16CC30[];
-extern void *D_16CC60[];
+extern s32 btlUnitSpheresValid[];
+extern void *btlUnitSpheres[];
 extern Unit00118230 btlUnits[];
-extern s32 D_00164ED0;
-extern void func_001181D8(s32, s32 *);
-extern void *func_0010F410(s32);
+extern s32 modelNodeHook;
+extern void ModelTreeCountNodes(s32, s32 *);
+extern void *BattleAlloc(s32);
 
-void func_00118230(void) {
+void UnitPartsInit(void) {
     s32 i;
     s32 j;
     s32 count;
-    s32 *loaded = D_16CC30;
+    s32 *loaded = btlUnitSpheresValid;
     Unit00118230 *unit;
 
     for (j = 0; j < 12; j++) {
@@ -29,11 +29,11 @@ void func_00118230(void) {
     for (i = 0; i < 12; i++, unit++) {
         if (unit->used != 0) {
             count = 0;
-            func_001181D8(unit->root, &count);
-            D_16CC60[i] = func_0010F410((count + 1) * 16);
+            ModelTreeCountNodes(unit->root, &count);
+            btlUnitSpheres[i] = BattleAlloc((count + 1) * 16);
         } else {
-            D_16CC60[i] = NULL;
+            btlUnitSpheres[i] = NULL;
         }
     }
-    D_00164ED0 = -1;
+    modelNodeHook = -1;
 }

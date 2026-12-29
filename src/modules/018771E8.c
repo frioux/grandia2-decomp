@@ -29,5 +29,5 @@ void func_018771E8(s32 a0) {
         }
         break;
     }
-    func_00117C88(M(s32, v4, 0xc), 0, -5);
+    ModelTreeScrollUv(M(s32, v4, 0xc), 0, -5);
 }

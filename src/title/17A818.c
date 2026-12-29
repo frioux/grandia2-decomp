@@ -12,8 +12,8 @@ typedef struct {
 
 extern u32 gCardState;
 extern Card17A818 *gCardPorts;
-extern s32 D_00187CB8;
-extern s32 D_0018EF8C;
+extern s32 gCardScreenPhase;
+extern s32 gCardLampFrames;
 extern Card17A818 *CardGetPort(s32);
 extern void CardFileName(s32, u8 *);
 
@@ -22,7 +22,7 @@ void CardUpdate(s32 port, s32 index) {
     Card17A818 *card;
     s32 value;
 
-    D_0018EF8C++;
+    gCardLampFrames++;
     card = CardGetPort(port);
     switch (gCardState) {
     case 2:
@@ -38,7 +38,7 @@ __asm__ volatile("" : : : "$2");
             } else {
                 **(s32 **)0x104010 = 1;
             }
-            D_0018EF8C = 0;
+            gCardLampFrames = 0;
         }
         break;
     case 1:
@@ -51,7 +51,7 @@ __asm__ volatile("" : : : "$2");
         break;
     }
     value = **(s32 **)0x104010;
-    if ((u32)(value - 1) < 2 && D_0018EF8C >= 0xF) {
+    if ((u32)(value - 1) < 2 && gCardLampFrames >= 0xF) {
         **(s32 **)0x104010 = 0;
     }
     switch (gCardState) {
@@ -75,8 +75,8 @@ __asm__ volatile("" : : : "$2");
         }
         break;
     case 6:
-        if (D_00187CB8 == 1) {
-            D_00187CB8 = 2;
+        if (gCardScreenPhase == 1) {
+            gCardScreenPhase = 2;
         }
         break;
     }

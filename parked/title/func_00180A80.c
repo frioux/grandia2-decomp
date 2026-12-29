@@ -22,9 +22,9 @@ typedef struct  {
     f32 unk14;
     f32 unk18;
 } Window;
-extern void func_00180640();
+extern void MenuDrawWindowDivider();
 
-void func_00180A80(Moving *m) {
+void MenuMovingWindowDrawDivider(Moving *m) {
     Window w;
     if (m->frames != 0) {
         m->frames--;
@@ -35,5 +35,5 @@ void func_00180A80(Moving *m) {
     do {
     }
     while (0);
-    func_00180640(&w, m);
+    MenuDrawWindowDivider(&w, m);
 }

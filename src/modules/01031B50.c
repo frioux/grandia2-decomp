@@ -73,7 +73,7 @@ void func_01031B50(s32 a0, s32 a1) {
         case 99:
         case 100:
         default:
-            func_0014E698(a0, a1);
+            BtlChrStateSetHandler(a0, a1);
         }
         break;
     case 166:
@@ -83,6 +83,6 @@ void func_01031B50(s32 a0, s32 a1) {
         M(s32, a0, 0xe8) = func_01043FF0;
         break;
     default:
-        func_0014E698(a0, a1);
+        BtlChrStateSetHandler(a0, a1);
     }
 }

@@ -31,10 +31,10 @@ typedef union {
                 unsigned int sign:1 __attribute__((packed));
         } bits;
 } FLO_union_type;
-extern fp_number_type D_010103C0;
+extern fp_number_type __thenan_df_m100;
 
-FLO_type D_0100E818(fp_number_type *src);
-void D_0100E948(FLO_union_type *src, fp_number_type *dst);
+FLO_type __pack_d_m100(fp_number_type *src);
+void __unpack_d_m100(FLO_union_type *src, fp_number_type *dst);
 int __fpcmp_parts_d(fp_number_type *a, fp_number_type *b);
 
 static inline int isnan(fp_number_type *x) {
@@ -50,7 +50,7 @@ static inline int iszero(fp_number_type *x) {
 }
 
 static inline fp_number_type *nan(void) {
-        return &D_010103C0;
+        return &__thenan_df_m100;
 }
 
 
@@ -204,9 +204,9 @@ static inline fp_number_type *fpdiv_parts(fp_number_type *a, fp_number_type *b) 
 FLO_type func_0100EF90(FLO_type arg_a, FLO_type arg_b) {
         fp_number_type a;
         fp_number_type b;
-        D_0100E948((FLO_union_type *)&arg_a, &a);
-        D_0100E948((FLO_union_type *)&arg_b, &b);
-        return D_0100E818(fpdiv_parts(&a, &b));
+        __unpack_d_m100((FLO_union_type *)&arg_a, &a);
+        __unpack_d_m100((FLO_union_type *)&arg_b, &b);
+        return __pack_d_m100(fpdiv_parts(&a, &b));
 }
 
 

@@ -23,9 +23,9 @@ extern volatile s32 _sceCdCbSema;
 extern volatile s32 _sceCdNCmdBusy;
 extern volatile s32 _sceCdCbCmd;
 extern sceSifClientData _sceCdNCmdClient;
-extern u32 D_01146840[];
-extern ReadBuf D_01146900;
-extern s32 D_01146C80;
+extern u32 _sceCdReadIntrData[];
+extern ReadBuf _sceCdReadArgs;
+extern s32 _sceCdReadPos;
 s32 _sceCdCheckNCmd(s32);
 s32 sceCdNCmdDiskReady(void);
 void _sceCdAlignReadBuffer(s32);
@@ -45,14 +45,14 @@ s32 sceCdRead(u32 lsn, u32 sectors, void *buf, sceCdRMode *mode) {
     if (_sceCdCheckNCmd(4) == 0) {
         return 0;
     }
-    D_01146900.lsn = lsn;
-    D_01146900.sectors = sectors;
-    D_01146900.buf = buf;
-    D_01146900.mode.trycount = mode->trycount;
-    D_01146900.mode.spindlctrl = mode->spindlctrl;
-    D_01146900.mode.datapattern = mode->datapattern;
-    D_01146900.intr = D_01146840;
-    D_01146900.pos = &D_01146C80;
+    _sceCdReadArgs.lsn = lsn;
+    _sceCdReadArgs.sectors = sectors;
+    _sceCdReadArgs.buf = buf;
+    _sceCdReadArgs.mode.trycount = mode->trycount;
+    _sceCdReadArgs.mode.spindlctrl = mode->spindlctrl;
+    _sceCdReadArgs.mode.datapattern = mode->datapattern;
+    _sceCdReadArgs.intr = _sceCdReadIntrData;
+    _sceCdReadArgs.pos = &_sceCdReadPos;
     switch (mode->datapattern) {
     case 0:
         size = sectors * 0x800;
@@ -67,17 +67,17 @@ s32 sceCdRead(u32 lsn, u32 sectors, void *buf, sceCdRMode *mode) {
         size = sectors * 0x800;
         break;
     }
-    D_01146C80 = 0;
+    _sceCdReadPos = 0;
     sceSifWriteBackDCache(buf, size);
-    sceSifWriteBackDCache(D_01146840, 0x90);
-    sceSifWriteBackDCache(&D_01146900, 0x18);
-    sceSifWriteBackDCache(&D_01146C80, 4);
+    sceSifWriteBackDCache(_sceCdReadIntrData, 0x90);
+    sceSifWriteBackDCache(&_sceCdReadArgs, 0x18);
+    sceSifWriteBackDCache(&_sceCdReadPos, 4);
     if (_sceCdDebug > 0) {
         printf(D_00400390);
     }
     _sceCdCbCmd = 1;
     _sceCdNCmdBusy = 1;
-    if (sceSifCallRpc(&_sceCdNCmdClient, 1, 1, &D_01146900, 0x18, NULL, 0, _sceCdAlignReadBuffer, D_01146840) < 0) {
+    if (sceSifCallRpc(&_sceCdNCmdClient, 1, 1, &_sceCdReadArgs, 0x18, NULL, 0, _sceCdAlignReadBuffer, _sceCdReadIntrData) < 0) {
         _sceCdCbCmd = 0;
         _sceCdNCmdBusy = 0;
         SignalSema(_sceCdNCmdSema);

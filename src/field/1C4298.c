@@ -2,7 +2,7 @@
 #include "field_draw.h"
 
 extern MovingWindow *gMovingWindows;
-extern NJS_TEXANIM D_00238370[];
+extern NJS_TEXANIM gShopTextAnim[];
 extern NJS_TEXLIST gMenuTexList;
 extern NJS_TEXLIST gMenuTextTexList;
 extern NJS_TEXANIM gMenuArrowAnim;
@@ -15,16 +15,16 @@ void ShopDrawConfirm(s32 line) {
     x = gMovingWindows[3].window.x;
     y = gMovingWindows[3].window.y;
     sprite.tlist = &gMenuTextTexList;
-    sprite.tanim = D_00238370;
+    sprite.tanim = gShopTextAnim;
     sprite.p.y = y;
     sprite.ang = 0;
     sprite.sx = 1.0f;
     sprite.sy = 1.0f;
     sprite.p.x = x + 24.0f;
-    D_00238370[9].texid = 25;
+    gShopTextAnim[9].texid = 25;
     sprite.p.z = 0.0f;
     DrawSprite2D(&sprite, 9, -16.0f, 0x22);
-    D_00238370[9].texid++;
+    gShopTextAnim[9].texid++;
     sprite.p.y = y + 24.0f;
     DrawSprite2D(&sprite, 9, -16.0f, 0x22);
     sprite.sx = 0.75f;

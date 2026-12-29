@@ -29,15 +29,15 @@ void func_010E1758(s32 a0) {
     case 0:
         switch (M(s32, a0, 0x54)) {
         case 0:
-            if (!func_00158A78(a0)) return;
-            M(s32, a0, 0x118) = func_0010F410(12);
+            if (!BtlEnemyMoveBegin(a0)) return;
+            M(s32, a0, 0x118) = BattleAlloc(12);
             v4 = M(s32, a0, 0x118);
             M(s32, v4, 0x8) = 1;
             CameraStart(0, 64, a0, func_010E23B8);
             M(s32, a0, 0x54)++;
         case 1:
             func_010E1E48(a0);
-            func_0010C1B0(a0);
+            BtlUnitTurnToTarget(a0);
             if (!(M(s32, v4, 0x8))) {
                 M(s32, a0, 0x50)++;
                 M(s32, a0, 0x54) = 0;
@@ -53,7 +53,7 @@ void func_010E1758(s32 a0) {
             M(s32, a0, 0x30) = M(s32, a0, 0x34) = M(s32, v8, 0x54);
             M(f32, a0, 0x38) = M(f32, a0, 0x40) = 0.0f;
             M(f32, a0, 0x44) = (((f32)((u32)(M(s32, M(s32, a0, 0x28), 0x4)))) - 1.0f);
-            func_0010C908(a0, func_0010C130(a0, 3, 0));
+            BtlMotionSetTime(a0, BtlMotionKeyTime(a0, 3, 0));
             M(Block12, a0, 140) = M(Block12, a0, 128);
             M(s32, a0, 0x54)++;
         case 1:
@@ -77,7 +77,7 @@ void func_010E1758(s32 a0) {
             M(s32, a0, 0x54)++;
         case 1:
             if (KeyListFind(a0, 1, 0)) {
-                func_0011DEB0(a0, func_010E2080);
+                BtlUnitHitAreaTargets(a0, func_010E2080);
                 PtclBtlDustSpawn(128, M(f32, a0, 0x80), M(f32, a0, 0x88), 0);
             }
             if (M(f32, a0, 0x38) == M(f32, a0, 0x40)) {
@@ -108,11 +108,11 @@ void func_010E1758(s32 a0) {
         M(f32, a0, 0x38) = M(f32, a0, 0x40) = 0.0f;
         M(f32, a0, 0x44) = (((f32)((u32)(M(s32, M(s32, a0, 0x28), 0x4)))) - 1.0f);
         if (*(s32 *)(*(s32 *)gSpecialBattlePtr) < 101) {
-            func_0010C988(((u8 *)v20), 1);
+            BtlFindOpenSpots(((u8 *)v20), 1);
             M(f32, a0, 0x8c) = v20[0];
             M(f32, a0, 0x94) = v20[1];
         }
-        func_00158C98(a0);
+        BtlEnemyStartRecovery(a0);
         func_010E2000(a0);
         break;
     }

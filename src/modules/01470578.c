@@ -21,8 +21,8 @@ void func_01470578(s32 a0) {
     v8 = M(s32, a0, 0x14);
     switch (M(s32, a0, 0x8)) {
     case 0:
-        PanelSetValue(4, 18, 1);
-        func_001332E0(0);
+        IpPanelSetMode(4, 18, 1);
+        IpGaugeSetShown(0);
         M(s32, v8, 0x8) = 1;
         M(s32, v8, 0xc) = 0;
         M(s32, a0, 0xc) = 0;
@@ -31,8 +31,8 @@ void func_01470578(s32 a0) {
         func_014702F0(a0, v8);
         if (M(s32, a0, 0xc) < 33) {
             vC = (1.0f - (((f32)(M(s32, a0, 0xc))) / 32.0f));
-            func_0010D370(v4, 7, vC);
-            func_0010D370(v4, 1, 1.0f);
+            BtlUnitsSetSpeed(v4, 7, vC);
+            BtlUnitsSetSpeed(v4, 1, 1.0f);
         } else if (!(M(s32, v8, 0x8))) {
             M(s32, a0, 0x8)++;
             M(s32, a0, 0xc) = 0;
@@ -43,10 +43,10 @@ void func_01470578(s32 a0) {
         break;
     case 2:
         if (M(s32, a0, 0xc) == 32) {
-            func_0015E388(*(s32 *)v4, 5);
-            func_00114D80();
+            UnitEffectSetState(*(s32 *)v4, 5);
+            BtlMovieInit();
         } else if (M(s32, a0, 0xc) == 80) {
-            func_00114FF0(D_01471928, 2);
+            BtlMoviePlay(D_01471928, 2);
             ((s32 (*)(s32, s32))(M(s32, *(s32 *)(*(s32 *)(*(s32 *)btlMoviePlayerPtr)), 0x28)))(*(s32 *)(*(s32 *)btlMoviePlayerPtr), 1);
             movSetSizeCallback(*(s32 *)(*(s32 *)btlMoviePlayerPtr), func_014712A8, a0);
             M(s32, a0, 0x8)++;
@@ -72,7 +72,7 @@ void func_01470578(s32 a0) {
             movSetVertexColor(*(s32 *)(*(s32 *)btlMoviePlayerPtr), 1, 0.0f, 1.0f, 1.0f, 1.0f);
             movSetVertexColor(*(s32 *)(*(s32 *)btlMoviePlayerPtr), 2, 0.0f, 1.0f, 1.0f, 1.0f);
             movSetVertexColor(*(s32 *)(*(s32 *)btlMoviePlayerPtr), 3, 0.0f, 1.0f, 1.0f, 1.0f);
-            func_00256BB0(*(s32 *)(*(s32 *)btlMoviePlayerPtr), 1);
+            movSetVisible(*(s32 *)(*(s32 *)btlMoviePlayerPtr), 1);
             ((s32 (*)(s32, s32))(M(s32, *(s32 *)(*(s32 *)(*(s32 *)btlMoviePlayerPtr)), 0x28)))(*(s32 *)(*(s32 *)btlMoviePlayerPtr), 0);
             M(s32, v4, 0x50)++;
             M(s32, v4, 0x54) = 0;
@@ -90,21 +90,21 @@ void func_01470578(s32 a0) {
             movSetVertexColor(*(s32 *)(*(s32 *)btlMoviePlayerPtr), 1, (vC * vC), 1.0f, 1.0f, 1.0f);
             movSetVertexColor(*(s32 *)(*(s32 *)btlMoviePlayerPtr), 2, (vC * vC), 1.0f, 1.0f, 1.0f);
             movSetVertexColor(*(s32 *)(*(s32 *)btlMoviePlayerPtr), 3, (vC * vC), 1.0f, 1.0f, 1.0f);
-            func_0010D370(v4, 1, (1.0f - vC));
+            BtlUnitsSetSpeed(v4, 1, (1.0f - vC));
         } else if (M(s32, a0, 0xc) == 64) {
             movSetVertexColor(*(s32 *)(*(s32 *)btlMoviePlayerPtr), 0, 1.0f, 1.0f, 1.0f, 1.0f);
             movSetVertexColor(*(s32 *)(*(s32 *)btlMoviePlayerPtr), 1, 1.0f, 1.0f, 1.0f, 1.0f);
             movSetVertexColor(*(s32 *)(*(s32 *)btlMoviePlayerPtr), 2, 1.0f, 1.0f, 1.0f, 1.0f);
             movSetVertexColor(*(s32 *)(*(s32 *)btlMoviePlayerPtr), 3, 1.0f, 1.0f, 1.0f, 1.0f);
-            func_0010D370(v4, 1, 0.0f);
-            func_0012BD10(0.0f, 0.0f, 0.0f);
-            func_0012B4D0(0);
+            BtlUnitsSetSpeed(v4, 1, 0.0f);
+            EnvSkySetColor(0.0f, 0.0f, 0.0f);
+            EnvStageSetFlags(0);
         } else if (!(*(s32 *)(*(s32 *)btlMoviePlayerPtr))) {
-            func_00114E50();
+            BtlMovieExit();
             M(s32, v4, 0x50)++;
             M(s32, v4, 0x54) = 0;
-            func_0012BD10(1.0f, 1.0f, 1.0f);
-            func_00126978(0, 0.0f, 0.0f, 0.0f, 0.0f, 0);
+            EnvSkySetColor(1.0f, 1.0f, 1.0f);
+            BtlCamShakeStart(0, 0.0f, 0.0f, 0.0f, 0.0f, 0);
             M(s32, a0, 0xc) = 0;
             M(s32, a0, 0x8)++;
         }
@@ -114,8 +114,8 @@ void func_01470578(s32 a0) {
             CameraStart(1, 96, 0, 0);
         }
         if (!((M(s32, a0, 0xc) < 65) || !(M(s32, a0, 0xc) < 97))) {
-            func_0010D370(v4, 7, (((f32)((M(s32, a0, 0xc)) - 64)) / 32.0f));
-            func_0010D370(v4, 2, 1.0f);
+            BtlUnitsSetSpeed(v4, 7, (((f32)((M(s32, a0, 0xc)) - 64)) / 32.0f));
+            BtlUnitsSetSpeed(v4, 2, 1.0f);
         }
         if (M(s32, a0, 0xc) == 96) {
             *(s32 *)a0 = 0;

@@ -22,26 +22,26 @@ typedef struct {
     u8 unk1B0[0x14];
 } Trail;
 
-extern Trail *D_00170938[12];
-extern void *func_0010F410(s32 size);
+extern Trail *unitEffects[12];
+extern void *BattleAlloc(s32 size);
 extern void BattleFree(void *block);
-extern void func_00121848(s32 handle);
-extern s32 func_001217A0(s32 mask);
-extern void func_00121B18(s32 handle, f32 a, f32 b, f32 c, f32 d);
-extern void func_00121B68(s32 handle, f32 a, f32 b);
+extern void EnvLightFree(s32 handle);
+extern s32 EnvLightAlloc(s32 mask);
+extern void EnvLightSetColor(s32 handle, f32 a, f32 b, f32 c, f32 d);
+extern void EnvLightSetRange(s32 handle, f32 a, f32 b);
 
-void func_0015E388(s32 slot, s32 command) {
+void UnitEffectSetState(s32 slot, s32 command) {
     Trail *trail;
     Vec *point;
     s32 i;
 
-    if (D_00170938[slot] != 0) {
-        trail = D_00170938[slot];
+    if (unitEffects[slot] != 0) {
+        trail = unitEffects[slot];
         if (command == 1) {
             if (trail->state == command) {
                 return;
             }
-            func_00121848(trail->handle);
+            EnvLightFree(trail->handle);
             if (trail->model != 0) {
                 mReleaseTexture(trail->texture);
                 BattleFree(trail->model);
@@ -53,7 +53,7 @@ void func_0015E388(s32 slot, s32 command) {
         if (command != 1) {
             return;
         }
-        trail = D_00170938[slot] = func_0010F410(sizeof(Trail));
+        trail = unitEffects[slot] = BattleAlloc(sizeof(Trail));
     }
     trail->state = command;
     trail->unk8 = 0;
@@ -63,9 +63,9 @@ void func_0015E388(s32 slot, s32 command) {
         trail->unk14 = 0;
         trail->unk1A0 = 0;
         trail->unk19C = 0;
-        trail->handle = func_001217A0((0xFFFF - (command << slot)) | 0x10000);
-        func_00121B18(trail->handle, 1.0f, 2.0f, 2.0f, 1.5f);
-        func_00121B68(trail->handle, 128.0f, 512.0f);
+        trail->handle = EnvLightAlloc((0xFFFF - (command << slot)) | 0x10000);
+        EnvLightSetColor(trail->handle, 1.0f, 2.0f, 2.0f, 1.5f);
+        EnvLightSetRange(trail->handle, 128.0f, 512.0f);
         point = trail->points;
         for (i = 0; i < 32; i++, point++) {
             point->y = 320.0f;

@@ -1,6 +1,6 @@
 #include "common.h"
 
-void func_00227170(u8 *p, s8 value) {
+void ChrObjSetAlphaGuest(u8 *p, s8 value) {
     *(s8 *)(p + 0x36) = value;
 }
 
@@ -9,7 +9,7 @@ typedef struct {
     u8 unk36;
 } S227178_arg0;
 
-void func_00227178(S227178_arg0 *arg0, s32 *arg1) {
+void ChrObjGetAlphaGuest(S227178_arg0 *arg0, s32 *arg1) {
     *arg1 = (s32) arg0->unk36;
 }
 

@@ -4,7 +4,7 @@
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
 extern u8 btlMoviePlayerPtr[];
-extern u8 D_00108364[];
+extern u8 btlCamMotionPtr[];
 extern u8 D_016A11B8[];
 extern s32 func_016A00D0(s32, s32);
 extern s32 func_016A0370(s32);
@@ -25,8 +25,8 @@ void func_016A0400(s32 a0) {
     case 1:
         func_016A00D0(a0, v4);
         if (M(s32, a0, 0xc) < 33) {
-            func_0010D370(v8, 7, (1.0f - (((f32)(M(s32, a0, 0xc))) / 32.0f)));
-            func_0010D370(v8, 1, 1.0f);
+            BtlUnitsSetSpeed(v8, 7, (1.0f - (((f32)(M(s32, a0, 0xc))) / 32.0f)));
+            BtlUnitsSetSpeed(v8, 1, 1.0f);
         } else if (!(M(s32, v4, 0x10))) {
             M(s32, a0, 0x8)++;
             M(s32, a0, 0xc) = 0;
@@ -35,10 +35,10 @@ void func_016A0400(s32 a0) {
         break;
     case 2:
         if (M(s32, a0, 0xc) == 32) {
-            func_0015E388(*(s32 *)v8, 5);
-            func_00114D80();
+            UnitEffectSetState(*(s32 *)v8, 5);
+            BtlMovieInit();
         } else if (M(s32, a0, 0xc) == 80) {
-            func_00114FF0(D_016A11B8, 2);
+            BtlMoviePlay(D_016A11B8, 2);
             ((s32 (*)(s32, s32))(M(s32, *(s32 *)(*(s32 *)(*(s32 *)btlMoviePlayerPtr)), 0x28)))(*(s32 *)(*(s32 *)btlMoviePlayerPtr), 1);
             movSetSizeCallback(*(s32 *)(*(s32 *)btlMoviePlayerPtr), func_016A0C98, a0);
             M(s32, a0, 0x8)++;
@@ -63,7 +63,7 @@ void func_016A0400(s32 a0) {
             movSetVertexColor(*(s32 *)(*(s32 *)btlMoviePlayerPtr), 1, 1.0f, 1.0f, 1.0f, 1.0f);
             movSetVertexColor(*(s32 *)(*(s32 *)btlMoviePlayerPtr), 2, 1.0f, 1.0f, 1.0f, 1.0f);
             movSetVertexColor(*(s32 *)(*(s32 *)btlMoviePlayerPtr), 3, 1.0f, 1.0f, 1.0f, 1.0f);
-            func_00256BB0(*(s32 *)(*(s32 *)btlMoviePlayerPtr), 1);
+            movSetVisible(*(s32 *)(*(s32 *)btlMoviePlayerPtr), 1);
             SePlayEx(0x677, 1, 64, 0);
             SePlayEx(0x678, 1, 192, 0);
             M(s32, v4, 0x14)++;
@@ -75,15 +75,15 @@ void func_016A0400(s32 a0) {
     case 6:
         if (M(s32, v4, 0x14) >= 3) {
             if (M(s32, a0, 0xc) == 1) {
-                func_00125CE0(M(s32, v4, 0x8), M(s32, v4, 0xc), 0);
-                M(f32, *(s32 *)D_00108364, 0x10) = M(f32, v4, 0x18);
-                M(f32, *(s32 *)D_00108364, 0x14) = -5e+01f;
-                M(f32, *(s32 *)D_00108364, 0x18) = M(f32, v4, 0x1c);
-                M(f32, *(s32 *)D_00108364, 0x1c) = -1e+03f;
-                M(s32, *(s32 *)D_00108364, 0x28) = M(s32, v4, 0x20);
+                BtlCamMotionStart(M(s32, v4, 0x8), M(s32, v4, 0xc), 0);
+                M(f32, *(s32 *)btlCamMotionPtr, 0x10) = M(f32, v4, 0x18);
+                M(f32, *(s32 *)btlCamMotionPtr, 0x14) = -5e+01f;
+                M(f32, *(s32 *)btlCamMotionPtr, 0x18) = M(f32, v4, 0x1c);
+                M(f32, *(s32 *)btlCamMotionPtr, 0x1c) = -1e+03f;
+                M(s32, *(s32 *)btlCamMotionPtr, 0x28) = M(s32, v4, 0x20);
             } else if (M(s32, a0, 0xc) >= 2) {
-                func_0010D370(v8, 7, 0.0f);
-                func_0010D370(v8, 2, 1.0f);
+                BtlUnitsSetSpeed(v8, 7, 0.0f);
+                BtlUnitsSetSpeed(v8, 2, 1.0f);
                 if (M(s32, a0, 0x8) == 6) {
                     M(s32, a0, 0x8)++;
                 }
@@ -92,7 +92,7 @@ void func_016A0400(s32 a0) {
         break;
     case 7:
         if (!(*(s32 *)(*(s32 *)btlMoviePlayerPtr))) {
-            func_00114E50();
+            BtlMovieExit();
             M(s32, v8, 0x50)++;
             M(s32, v8, 0x54) = 0;
             M(s32, a0, 0xc) = 0;
@@ -104,11 +104,11 @@ void func_016A0400(s32 a0) {
             CameraStart(1, 96, 0, 0);
         }
         if (((M(s32, a0, 0xc) >= 65) && (M(s32, a0, 0xc) < 97))) {
-            func_0010D370(v8, 7, (((f32)((M(s32, a0, 0xc)) - 64)) / 32.0f));
-            func_0010D370(v8, 2, 1.0f);
+            BtlUnitsSetSpeed(v8, 7, (((f32)((M(s32, a0, 0xc)) - 64)) / 32.0f));
+            BtlUnitsSetSpeed(v8, 2, 1.0f);
         }
         if (M(s32, a0, 0xc) >= 97) {
-            func_0011DEB0(v8, 0);
+            BtlUnitHitAreaTargets(v8, 0);
             *(s32 *)a0 = 0;
             M(s32, v8, 0x50)++;
             M(s32, v8, 0x54) = 0;

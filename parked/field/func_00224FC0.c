@@ -19,12 +19,12 @@ typedef struct  {
 extern s16 gFldLensFlareMask;
 extern s16 gFldLensFlareLevel;
 extern f32 D_0023B200;
-extern f32 D_0023B204;
-extern f32 D_0023B208;
-extern f32 D_0023B20C;
+extern f32 gFldLensFlareDefaultDistance;
+extern f32 gFldLensFlareDistance;
+extern f32 gFldLensFlareAngle;
 extern S224FC0Flare gFldLensFlareColors[8];
 
-void func_00224FC0(void) {
+void FldLensFlareDraw(void) {
     S224FC0Vertex quad[4];
     f32 sine;
     f32 cosine;
@@ -33,9 +33,9 @@ void func_00224FC0(void) {
     s32 i;
     S224FC0Flare *flare;
     if (gFldLensFlareMask != 0) {
-        sine = ((f32 (*)(s32)) (*((s32 *) 0x100598)))(((-D_0023B20C) * 65536.0) / 360.0);
-        cosine = ((f32 (*)(s32)) (*((s32 *) 0x100A44)))(((-D_0023B20C) * 65536.0) / 360.0);
-        scale = (D_0023B208 / D_0023B204) * D_0023B200;
+        sine = ((f32 (*)(s32)) (*((s32 *) 0x100598)))(((-gFldLensFlareAngle) * 65536.0) / 360.0);
+        cosine = ((f32 (*)(s32)) (*((s32 *) 0x100A44)))(((-gFldLensFlareAngle) * 65536.0) / 360.0);
+        scale = (gFldLensFlareDistance / gFldLensFlareDefaultDistance) * D_0023B200;
         quad[0].z = 4.0f;
         quad[0].s = 0.0f;
         quad[0].t = 0.0f;

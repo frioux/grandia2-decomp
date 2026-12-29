@@ -22,7 +22,7 @@ typedef struct  {
     MessageBox box;
 } Message;
 extern Message *gMessage;
-extern u8 D_170418[];
+extern u8 gMessageTextures[];
 extern void TextRender(u8 *, s32, s32);
 extern void BattleFree(void *);
 extern void func_0013D898(MessageBox *);
@@ -60,7 +60,7 @@ void MessageUpdate(void) {
         case 1:
             if ((++message->wait) >= 4) {
             if (message->length < 0x15) {
-                ((void (*)(u8 *)) (*((s32 *) 0x100A14)))(D_170418);
+                ((void (*)(u8 *)) (*((s32 *) 0x100A14)))(gMessageTextures);
                 TextRender(message->text, 0, message->length | 0x100);
             } else {
                 if (message->hasTexture == 0) {
@@ -125,7 +125,7 @@ void MessageDraw(void) {
         return;
     }
     if (message->length < 0x15) {
-        ((void (*)(void *)) (*((s32 *) 0x100A14)))(D_170418);
+        ((void (*)(void *)) (*((s32 *) 0x100A14)))(gMessageTextures);
     } else {
         ((void (*)(void *)) (*((s32 *) 0x100A14)))(&message->texlist);
     }

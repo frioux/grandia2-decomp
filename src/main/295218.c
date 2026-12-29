@@ -2,12 +2,12 @@
 #include "common.h"
 
 extern s32 _sceCdCbCmd;
-extern s32 D_1146C80;
+extern s32 _sceCdReadPos;
 
 s32 sceCdGetReadPos(void) {
     s32 *new_var;
     if (_sceCdCbCmd == 1) {
-        new_var = (u8 *) (((s32) (new_var = &D_1146C80)) | 0x20000000);
+        new_var = (u8 *) (((s32) (new_var = &_sceCdReadPos)) | 0x20000000);
         return *new_var;
     }
     return 0;

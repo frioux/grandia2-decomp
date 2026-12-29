@@ -43,7 +43,7 @@ void func_01023B78(s32 a0) {
         v20[0] = v20[1] = M(f32, vC, 0x8);
         *(s32 *)&v20[2] = 0;
         *(s32 *)&v20[3] = 0;
-        func_001191E8(((u8 *)v20), D_01029800, M(f32, vC, 0xc), M(f32, vC, 0x10), M(f32, vC, 0x14), 0.0f);
+        BtlSpriteDraw3d(((u8 *)v20), D_01029800, M(f32, vC, 0xc), M(f32, vC, 0x10), M(f32, vC, 0x14), 0.0f);
     }
     njQuadTextureEnd();
     njColorBlendingMode(0, 8);

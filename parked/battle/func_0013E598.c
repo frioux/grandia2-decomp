@@ -53,15 +53,15 @@ typedef struct  {
 } Bags;
 extern u8 btlOptions[];
 extern u8 *gItems;
-extern SpellBook *D_00161AF4;
-extern TrickBook *D_00161AFC;
+extern SpellBook *btlEggSpells;
+extern TrickBook *btlChrSkills;
 extern s32 gSpecialBattle;
 extern s8 D_00164FD9[];
 extern s8 D_0016503D[];
 extern s8 D_001650A1[];
 extern s8 D_00165231[];
-extern Menu *D_001703C0;
-extern s32 D_001703C8;
+extern Menu *btlUnitInfo;
+extern s32 btlSelectMenuMemory;
 
 void func_0013E598(void) {
     Menu *m;
@@ -81,11 +81,11 @@ void func_0013E598(void) {
     s32 i_n10;
     u32 i_n8;
     s32 i_n7;
-    m = D_001703C0;
+    m = btlUnitInfo;
     for (i = 4; i >= 0; i--) {
         m->counts[i] = 0;
     }
-    if (D_001703C8 == 0) {
+    if (btlSelectMenuMemory == 0) {
         for (learned = m->actor->learned, i_n1 = 5; i_n1 >= 0; i_n1--) {
             if ((*(learned++)) > 0) {
                 m->counts[4]++;
@@ -117,7 +117,7 @@ void func_0013E598(void) {
     } else {
         kind = ((ActorKind *) m->actor)->kind;
         if (kind >= 700) {
-            spell = D_00161AF4[kind - 700].spells;
+            spell = btlEggSpells[kind - 700].spells;
             for (i = 5; i >= 0; i--, spell++) {
                 if (spell->id > 0) {
                     m->counts[1]++;
@@ -134,10 +134,10 @@ void func_0013E598(void) {
                 }
             }
         }
-        trick = D_00161AFC[*m->actor->record].tricks;
+        trick = btlChrSkills[*m->actor->record].tricks;
         points = (btlOptions[0x42C] << 8) + btlOptions[0x42D];
         if (((u32) (gSpecialBattle - 0x65)) < 5) {
-            trick = D_00161AFC[(gSpecialBattle < 0x68) ? (gSpecialBattle - 93) : (gSpecialBattle - 92)].tricks;
+            trick = btlChrSkills[(gSpecialBattle < 0x68) ? (gSpecialBattle - 93) : (gSpecialBattle - 92)].tricks;
         }
         for (i = 5; i >= 0; i--, trick++) {
             if ((trick->id > 0) && ((points >= trick->cost) || (trick->free > 0))) {

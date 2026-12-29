@@ -106,23 +106,23 @@ typedef struct {
 
 extern Actor btlUnits[];
 extern Item *gItems;
-extern Creature *D_00161B00;
+extern Creature *btlChrParams;
 extern Save btlOptions;
-extern s32 D_00164ACC;
-extern s32 D_00164AD8[];
-extern f32 D_00166168[];
-extern void func_0011A2C8(Actor *, s32);
-extern void func_0011A370(Actor *);
-extern void func_0011A400(s32);
-extern void func_0010C1B0(Actor *);
-extern f32 func_0010C130(Actor *, s32, s32);
-extern void func_001555C8(Actor *);
-extern void func_0015E058(void);
+extern s32 btlEnemiesLeft;
+extern s32 btlUnitHeldItem[];
+extern f32 btlUnitItemRecoveryCut[];
+extern void BtlUnitSetState(Actor *, s32);
+extern void BtlSchedActStart(Actor *);
+extern void BtlSchedActFinish(s32);
+extern void BtlUnitTurnToTarget(Actor *);
+extern f32 BtlMotionKeyTime(Actor *, s32, s32);
+extern void PartyCastMotionLoad(Actor *);
+extern void EffectAdvanceStep(void);
 extern s32 KeyListFind(Actor *, s32, s32);
 extern void EffectLoad(s32, Actor *, f32);
 extern void MessageShow(u8 *, s32, s32);
 extern void SoundSetVolume(s32, s32, s32);
-extern void *func_0010F410(s32);
+extern void *BattleAlloc(s32);
 extern void BattleFree(void *);
 
 #define ANGLE(x, z) ((s32)((double)atan2f(x, z) * 65536.0 / 6.283185307179586))
@@ -144,12 +144,12 @@ static inline void SetMotion(Actor *actor, Motion *motion, s32 flags, f32 start)
 
 static inline void Return(Actor *actor, Data *data) {
     actor->unkC0 = 1;
-    actor->wait = D_00161B00[data->kind - 1].speed * 0.0001f - D_00166168[actor->index];
+    actor->wait = btlChrParams[data->kind - 1].speed * 0.0001f - btlUnitItemRecoveryCut[actor->index];
     actor->previous = actor->position;
-    func_0011A2C8(actor, 0x80);
+    BtlUnitSetState(actor, 0x80);
 }
 
-void func_00154CE8(Actor *actor) {
+void BtlChrStateItem(Actor *actor) {
     Data *data = actor->data;
     Work *work = actor->work;
     Actor *target = &btlUnits[actor->target];
@@ -158,9 +158,9 @@ void func_00154CE8(Actor *actor) {
 
     switch (actor->state) {
         case 0:
-            if (D_00164ACC <= 0) {
+            if (btlEnemiesLeft <= 0) {
                 actor->previous = actor->position;
-                func_0011A2C8(actor, 0x83);
+                BtlUnitSetState(actor, 0x83);
                 return;
             }
             if (actor->step == 0) {
@@ -188,7 +188,7 @@ void func_00154CE8(Actor *actor) {
                     SetMotion(actor, m, flags, 0.0f);
                 }
             }
-            func_0010C1B0(actor);
+            BtlUnitTurnToTarget(actor);
             if (actor->wait <= 0.0f) {
                 actor->rate = 0.0f;
                 actor->wait = 0.0f;
@@ -203,7 +203,7 @@ void func_00154CE8(Actor *actor) {
 
                         actor->motion = arg1;
                         actor->unk30 = arg2;
-                        D_00164AD8[actor->index] = 0;
+                        btlUnitHeldItem[actor->index] = 0;
                         frames = arg1->frames;
                         actor->unk34 = arg2;
                         actor->last = 0.0f;
@@ -211,12 +211,12 @@ void func_00154CE8(Actor *actor) {
                         actor->end = (f32)frames - 1.0f;
                     }
                     actor->unkC0 = 1;
-                    actor->wait = D_00161B00[data->kind - 1].speed * 0.0001f - D_00166168[actor->index];
+                    actor->wait = btlChrParams[data->kind - 1].speed * 0.0001f - btlUnitItemRecoveryCut[actor->index];
                     actor->previous = actor->position;
-                    func_0011A2C8(actor, 0x80);
+                    BtlUnitSetState(actor, 0x80);
                     return;
                 }
-                func_0011A370(actor);
+                BtlSchedActStart(actor);
                 MessageShow(gItems[actor->item].name, 0x12, 0xB4);
                 SoundSetVolume(0x7E, 0xE0, 0xF5);
                 actor->step = 0;
@@ -228,13 +228,13 @@ void func_00154CE8(Actor *actor) {
             switch (actor->step) {
                 case 0:
                     actor->unk4C = 0;
-                    work = func_0010F410(0xC);
+                    work = BattleAlloc(0xC);
                     work->running = 1;
                     actor->work = work;
                     actor->step++;
                 case 1:
-                    func_0010C1B0(actor);
-                    func_001555C8(actor);
+                    BtlUnitTurnToTarget(actor);
+                    PartyCastMotionLoad(actor);
                     if (actor->frame == actor->last && actor->motion == data->cast) {
                         {
                             Motion *m = data->hold;
@@ -254,12 +254,12 @@ void func_00154CE8(Actor *actor) {
             if (actor->step == 0) {
                 old = actor->unk30;
                 actor->unk30 = work->flags;
-                key = func_0010C130(actor, 3, 0);
+                key = BtlMotionKeyTime(actor, 3, 0);
                 actor->unk30 = old;
                 EffectLoad(((Skill *)((u8 *)gItems + gItems[actor->item].skill))->unkA, actor, key);
                 actor->step++;
             }
-            func_0010C1B0(actor);
+            BtlUnitTurnToTarget(actor);
             break;
         case 3:
             switch (actor->step) {
@@ -274,7 +274,7 @@ void func_00154CE8(Actor *actor) {
                     actor->last = actor->end;
                 case 1:
                     if (KeyListFind(actor, 3, 0)) {
-                        func_0015E058();
+                        EffectAdvanceStep();
                         actor->step++;
                     }
                     break;
@@ -284,14 +284,14 @@ void func_00154CE8(Actor *actor) {
             BattleFree(work->motion);
             BattleFree((void *)work->flags);
             BattleFree(actor->work);
-            if (D_00164AD8[actor->index] > 0) {
+            if (btlUnitHeldItem[actor->index] > 0) {
                 Skill *skill = (Skill *)((u8 *)gItems + gItems[actor->item].skill);
                 if (skill->keep < 100) {
                     if (syRand() * (1.0f / 32768.0f) >= skill->keep * 0.01f) {
                         btlOptions.counts[actor->item]++;
                     }
                 }
-                D_00164AD8[actor->index] = 0;
+                btlUnitHeldItem[actor->index] = 0;
             }
             {
                 Motion *m = data->idle;
@@ -300,10 +300,10 @@ void func_00154CE8(Actor *actor) {
                 SetMotion(actor, m, flags, 0.0f);
             }
             actor->unkC0 = 1;
-            actor->wait = D_00161B00[data->kind - 1].speed * 0.0001f - D_00166168[actor->index];
+            actor->wait = btlChrParams[data->kind - 1].speed * 0.0001f - btlUnitItemRecoveryCut[actor->index];
             actor->previous = actor->position;
-            func_0011A2C8(actor, 0x80);
-            func_0011A400(actor->index);
+            BtlUnitSetState(actor, 0x80);
+            BtlSchedActFinish(actor->index);
             SoundSetVolume(0x7E, 0xFF, 0xF5);
             break;
         case 5:

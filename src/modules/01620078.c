@@ -52,7 +52,7 @@ void func_01620078(s32 a0) {
             SePlayHeld(0x647, 0);
         }
         if (M(s32, a0, 0xc) == M(s32, v8, 0xd8)) {
-            func_0011CE28(M(s32, a0, 0x18), M(s32, v8, 0x114), 0);
+            BtlHitResolve(M(s32, a0, 0x18), M(s32, v8, 0x114), 0);
             if (M(s32, v8, 0x118) != -1) {
                 sdStop(M(s32, v8, 0x118));
             }

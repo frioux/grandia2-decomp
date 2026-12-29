@@ -1,10 +1,10 @@
 #include "common.h"
 #include "battle.h"
 
-extern f32 D_0016D940[];
+extern f32 envSkyColor[];
 
-void func_0012BD10(f32 x, f32 y, f32 z) {
-    D_0016D940[1] = x;
-    D_0016D940[2] = y;
-    D_0016D940[3] = z;
+void EnvSkySetColor(f32 x, f32 y, f32 z) {
+    envSkyColor[1] = x;
+    envSkyColor[2] = y;
+    envSkyColor[3] = z;
 }

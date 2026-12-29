@@ -15,7 +15,7 @@ typedef struct {
 extern TextState gMsgWindow;
 extern u8 gMsgWideFont; /* wide font */
 extern s32 gTextWork;
-extern s32 D_00236E7C;
+extern s32 gTextSideBitmap;
 
 s32 FontIsHalfWidth(s32 code);
 void TextUploadRect(Line *line);
@@ -31,7 +31,7 @@ s32 TextDrawLine(Line *line) {
     u16 code;
 
     TextFill(gTextWork, 0, line->width * 0x30);
-    TextFill(D_00236E7C, 0, 0x600);
+    TextFill(gTextSideBitmap, 0, 0x600);
     do {
 
         if (text[1] >= 0xF0) {

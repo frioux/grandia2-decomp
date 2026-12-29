@@ -1,24 +1,24 @@
 #include "common.h"
 #include "slots.h"
 
-extern s32 D_0018F10C;
-extern s32 D_0018F118;
-extern s32 D_0018F11C;
-extern s32 func_00179BA8(void);
-extern s32 func_00178E28(void);
-extern s32 func_00179ED8(void);
+extern s32 gTitleAfsState;
+extern s32 gTitleAfsReadBuffer;
+extern s32 gTitleAfsReadSectors;
+extern s32 TitleSoftResetRequested(void);
+extern s32 TitleSoftReset(void);
+extern s32 TitleRetryWait(void);
 
-s32 func_00185008(s32 arg0) {
+s32 TitleAfsGetState(s32 arg0) {
     s32 one = 1; /* matching quirk */
 
-    D_0018F10C = (*(s32 (**)())afsGetStateSlot)(arg0);
-    if (func_00179BA8() == one) {
-        func_00178E28();
+    gTitleAfsState = (*(s32 (**)())afsGetStateSlot)(arg0);
+    if (TitleSoftResetRequested() == one) {
+        TitleSoftReset();
     }
-    if (D_0018F10C == 1 || D_0018F10C == 4) {
-        func_00179ED8();
-        (*(s32 (**)(s32, s32, s32))afsReadSlot)(arg0, D_0018F11C, D_0018F118);
+    if (gTitleAfsState == 1 || gTitleAfsState == 4) {
+        TitleRetryWait();
+        (*(s32 (**)(s32, s32, s32))afsReadSlot)(arg0, gTitleAfsReadSectors, gTitleAfsReadBuffer);
         return 2;
     }
-    return D_0018F10C;
+    return gTitleAfsState;
 }

@@ -1,6 +1,6 @@
 #include "common.h"
 
-extern s32 D_00401888;
+extern s32 movVisible;
 
 void func_00256958(void) {
 }
@@ -65,8 +65,8 @@ void func_002569F0(void) {
 void func_002569F8(void) {
 }
 
-s32 func_00256A00(void) {
-    return D_00401888;
+s32 movIsVisible(void) {
+    return movVisible;
 }
 
 void func_00256A10(void) {

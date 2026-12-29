@@ -11,16 +11,16 @@ typedef struct {
     Label row;
 } Labels;
 
-extern Labels D_00237EA8;
-extern s32 D_002372A0;
+extern Labels gMenuColumnCell;
+extern s32 gMenuCellColumnCount;
 
 void MenuDrawTextCell(f32 x, f32 y, Label *label, s32 arg);
 
 void MenuDrawCellColumn(s32 x, s32 y) {
-    Label label = D_00237EA8.row;
+    Label label = gMenuColumnCell.row;
     s32 i;
 
-    for (i = 0; i < D_002372A0; i++) {
+    for (i = 0; i < gMenuCellColumnCount; i++) {
         MenuDrawTextCell(x, i * 0x18 + y, &label, 0);
         label.glyph++;
     }

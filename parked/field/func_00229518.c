@@ -3,7 +3,7 @@
 #include "common.h"
 #include "slots.h"
 
-extern s32 D_00239E28;
+extern s32 gFieldDisplay;
 extern void *gFieldWorkBuffer;
 extern void *gParticleEmitterList;
 extern f32 D_00239E14;
@@ -82,10 +82,10 @@ void func_00229518(void) {
     u8 *temp_v0_2;
     u8 *temp_v0_3;
     temp_s6 = *((s32 *) (((u8 *) gParticleEmitterList) + 0));
-    temp_f25 = *((f32 *) (((u8 *) (&D_00239E28)) + 0x14));
-    temp_f24 = *((f32 *) (((u8 *) (&D_00239E28)) + 0x2C));
-    temp_f23 = *((f32 *) (((u8 *) (&D_00239E28)) + 4));
-    temp_f22 = *((f32 *) (((u8 *) (&D_00239E28)) + 0x10));
+    temp_f25 = *((f32 *) (((u8 *) (&gFieldDisplay)) + 0x14));
+    temp_f24 = *((f32 *) (((u8 *) (&gFieldDisplay)) + 0x2C));
+    temp_f23 = *((f32 *) (((u8 *) (&gFieldDisplay)) + 4));
+    temp_f22 = *((f32 *) (((u8 *) (&gFieldDisplay)) + 0x10));
     temp_f26 = D_00239E14;
     sp2C = 1.0f;
     sp20 = 0;

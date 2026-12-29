@@ -74,7 +74,7 @@ void func_016B0F90(s32 a0) {
             M(s32, v8, 0x50)++;
             M(s32, v8, 0x54) = 0;
             CameraStart(1, 128, 0, 0);
-            func_0011DEB0(v8, 0);
+            BtlUnitHitAreaTargets(v8, 0);
             M(s32, a0, 0xc) = 0;
             M(s32, a0, 0x8)++;
         }

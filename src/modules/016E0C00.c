@@ -35,7 +35,7 @@ void func_016E0C00(s32 a0) {
             break;
         case 2:
             CameraStart(0, 96, v8, func_016E2768);
-            func_0015E388(*(s32 *)v8, 5);
+            UnitEffectSetState(*(s32 *)v8, 5);
             break;
         }
         M(s32, v8, 0x50)++;
@@ -48,8 +48,8 @@ void func_016E0C00(s32 a0) {
     case 2:
         func_016E0868(a0, v4);
         if (!(!(M(s32, a0, 0xc) < 33) || (M(s32, v4, 0x96f8) != 2))) {
-            func_0010D370(v8, 7, (1.0f - (((f32)(M(s32, a0, 0xc))) / 32.0f)));
-            func_0010D370(v8, 2, 1.0f);
+            BtlUnitsSetSpeed(v8, 7, (1.0f - (((f32)(M(s32, a0, 0xc))) / 32.0f)));
+            BtlUnitsSetSpeed(v8, 2, 1.0f);
         }
         if (!((*(s32 *)v4 || (M(s32, a0, 0xc) < 65)) || (M(s32, a0, 0x8) != 2))) {
             M(s32, a0, 0x24) = func_016E1EF0;
@@ -100,8 +100,8 @@ void func_016E0C00(s32 a0) {
         break;
     case 5:
         if (!((M(s32, v4, 0x96f8) != 2) || !(M(s32, a0, 0xc) < 33))) {
-            func_0010D370(v8, 7, (((f32)(M(s32, a0, 0xc))) / 32.0f));
-            func_0010D370(v8, 2, 1.0f);
+            BtlUnitsSetSpeed(v8, 7, (((f32)(M(s32, a0, 0xc))) / 32.0f));
+            BtlUnitsSetSpeed(v8, 2, 1.0f);
         } else if (M(s32, a0, 0xc) == 64) {
             M(s32, a0, 0x24) = 0;
             func_016E07D0(a0, v4);

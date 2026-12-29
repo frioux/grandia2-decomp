@@ -22,11 +22,11 @@ typedef struct {
 
 extern u8 gMsgBoxKind;    /* kind of the open box */
 extern u8 *gMsgCursor;   /* the byte being read */
-extern u8 D_00236E8C;
+extern u8 gMsgTextPage;
 extern u8 gMsgFastForward;
 extern u16 gMsgCharDelay;   /* text speed, frames a step */
-extern u16 D_00237292;
-extern u8 D_002397C8[];
+extern u16 gTextFlags;
+extern u8 gTextTexList[];
 
 /* MsgReadChar only uses the first; the call here passes both. */
 s32 MsgReadChar(u16 *c, u16 *next);
@@ -56,22 +56,22 @@ void MsgLayout(void) {
     if (gMsgBoxKind == 1) {
         layer = 0;
     }
-    layer += D_00236E8C;
+    layer += gMsgTextPage;
     do {
         length = MsgReadChar(pc, pn);
         if (c < 0x20) {
             if (c != 0x17 && c != 0x1F && c != 0x1A) {
-                if (D_00237292 & 1) {
+                if (gTextFlags & 1) {
                     MsgBoxTextClear();
                 }
             }
             MsgPageCode(c, next);
-            D_00237292 &= ~1;
+            gTextFlags &= ~1;
         } else {
             u8 color = gMsgTextColor;
 
-            D_00237292 |= 1;
-            draw.surface = D_002397C8;
+            gTextFlags |= 1;
+            draw.surface = gTextTexList;
             draw.layer = layer;
             if (gMsgFastForward || (gWin.flags & 0x3000)) {
                 gMsgCursor -= length;
@@ -79,7 +79,7 @@ void MsgLayout(void) {
                 gMsgCursor = TextDrawPage(&draw, 0);
             } else if ((gWin.flags & WIN_CHOICE) || (gWin.flags & WIN_EVENT)) {
                 if (gWin.flags & WIN_EVENT) {
-                    if (D_00236E8C) {
+                    if (gMsgTextPage) {
                         draw.layer = 2;
                     } else {
                         draw.layer = 3;
@@ -112,6 +112,6 @@ void MsgLayout(void) {
         gWin.flags |= WIN_HIGHLIGHT;
     }
     if (c != 5 && !(gWin.flags & WIN_EVENT)) {
-        D_00236E8C ^= 1;
+        gMsgTextPage ^= 1;
     }
 }

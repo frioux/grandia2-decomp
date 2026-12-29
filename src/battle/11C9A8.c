@@ -2,12 +2,12 @@
 #include "battle.h"
 #include "slots.h"
 
-extern void func_0011A2C8(void *, s32);
-extern void func_0012F5B8(s32, f32);
+extern void BtlUnitSetState(void *, s32);
+extern void FxTraceStopAll(s32, f32);
 extern s32 btlActingUnit[];
-extern s32 D_001661B0;
+extern s32 btlUnitCryDelay;
 
-void func_0011C9A8(void *arg0, s32 arg1, s32 arg2, f32 fparg0) {
+void BtlUnitHitReact(void *arg0, s32 arg1, s32 arg2, f32 fparg0) {
     f32 var_f12;
     f32 var_f1;
     s32 temp_a1;
@@ -24,12 +24,12 @@ void func_0011C9A8(void *arg0, s32 arg1, s32 arg2, f32 fparg0) {
     if (btlActingUnit[0] < 0xC) {
         *((s32 *) (((u8 *) arg0) + 0x60)) = (s32) ((*((s32 *) (((u8 *) arg0) + 0x60))) | 8);
     }
-    func_0012F5B8(*((s32 *) (((u8 *) arg0) + 0)), var_f12);
+    FxTraceStopAll(*((s32 *) (((u8 *) arg0) + 0)), var_f12);
     temp_a1 = *((s32 *) (((u8 *) arg0) + 0));
     *((s32 *) (((u8 *) arg0) + 0x60)) = (s32) ((*((s32 *) (((u8 *) arg0) + 0x60))) & 0xFFFFFFFE);
     *((f32 *) (((u8 *) arg0) + 0xC)) = 1.0f;
     if (temp_a1 < 4) {
-        *((s32 *) ((temp_a1 * 4) + ((u8 *) (&D_001661B0)))) = 0;
+        *((s32 *) ((temp_a1 * 4) + ((u8 *) (&btlUnitCryDelay)))) = 0;
     }
     if ((*((s32 *) (((u8 *) arg0) + 0x1C0))) & 4) {
         if ((*((s32 *) (((u8 *) arg0) + 0x48))) == 0x42) {
@@ -49,7 +49,7 @@ void func_0011C9A8(void *arg0, s32 arg1, s32 arg2, f32 fparg0) {
         *((s32 *) (((u8 *) arg0) + 0xDC)) = *((s32 *) (((u8 *) arg0) + 0x48));
         *((s32 *) (((u8 *) arg0) + 0xE0)) = (s32) (*((s32 *) (((u8 *) arg0) + 0x50)));
     }
-    func_0011A2C8(arg0, arg2);
+    BtlUnitSetState(arg0, arg2);
 }
 
 typedef struct {
@@ -75,16 +75,16 @@ typedef struct {
 } Unit0011CB08;
 
 extern f32 *UnitPartPosition(s32, s32);
-extern void func_0011F6F0(s32, s32, f32 *, s32);
-extern void func_001205C0(s32, f32 *, s32);
-extern void func_001206A8(Unit0011CB08 *, s32, f32, f32, f32);
-extern void func_00117848(s32, s32, s32, s32);
+extern void FxHitSpawn(s32, s32, f32 *, s32);
+extern void SparkSpawn(s32, f32 *, s32);
+extern void FxAfterimageSnapshot(Unit0011CB08 *, s32, f32, f32, f32);
+extern void BtlFadeStart(s32, s32, s32, s32);
 extern void DamageGaugeAdd(s32, f32 *);
 extern void BtlHudDamageNumSpawn(s32, f32 *, s32);
 extern s32 SePlay(s32, f32 *);
 
 /* The sparks, mark and sound of one hit. */
-void func_0011CB08(Reaction0011CB08 *hit) {
+void BtlHitShowEffect(Reaction0011CB08 *hit) {
     Unit0011CB08 *unit = (Unit0011CB08 *)hit->unit;
     f32 at[3];
 
@@ -92,10 +92,10 @@ void func_0011CB08(Reaction0011CB08 *hit) {
     at[1] = UnitPartPosition(unit->id, 1)[1];
     at[2] = unit->z + unit->radius * 0.5f * njCos(hit->facing);
     if (hit->flags & 0x400) {
-        func_0011F6F0(3, unit->id, at, hit->facing);
-        func_001205C0(8, at, hit->facing);
+        FxHitSpawn(3, unit->id, at, hit->facing);
+        SparkSpawn(8, at, hit->facing);
         if (hit->unkC >= 0) {
-            func_00117848(1, 0xC00080FF, 0x80FF, 0x10);
+            BtlFadeStart(1, 0xC00080FF, 0x80FF, 0x10);
         }
     } else {
         if (hit->unkC >= 0) {
@@ -104,19 +104,19 @@ void func_0011CB08(Reaction0011CB08 *hit) {
             DamageGaugeAdd(0, (f32 *)unit);
         }
         if (hit->action != 0x45) {
-            func_0011F6F0(1, unit->id, at, hit->facing);
+            FxHitSpawn(1, unit->id, at, hit->facing);
             if (!(unit->flags8 & 0x20)) {
-                func_001206A8(unit, 0, 1.0f, 0.0f, 0.0f);
+                FxAfterimageSnapshot(unit, 0, 1.0f, 0.0f, 0.0f);
             }
         }
         if (hit->unk3C >= 0) {
-            func_001205C0(hit->unk3C + 2, at, hit->facing);
+            SparkSpawn(hit->unk3C + 2, at, hit->facing);
         } else {
-            func_001205C0(1, at, hit->facing);
+            SparkSpawn(1, at, hit->facing);
         }
         if (hit->flags & 0x200) {
             SePlay(0x19, &unit->x);
-            func_00117848(1, 0xC0FF0000, 0xFF0000, 0x10);
+            BtlFadeStart(1, 0xC0FF0000, 0xFF0000, 0x10);
         }
     }
     if (hit->unkC >= 0) {

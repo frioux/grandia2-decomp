@@ -2,9 +2,9 @@
 #include "common.h"
 
 extern void dptofp(s32);
-extern s32 func_0029DCB8();
+extern s32 strtod();
 
 void strtof(void) {
-    dptofp(func_0029DCB8());
+    dptofp(strtod());
     NO_TAIL_CALL();
 }

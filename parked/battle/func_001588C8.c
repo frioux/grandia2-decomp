@@ -52,11 +52,11 @@ typedef struct {
     ActorData *data;
 } Actor;
 
-extern void func_0012D148(Actor *);
-extern void func_0010C1B0(Actor *);
-extern void func_0011A2C8(void *object, s32 command);
+extern void FxCastAuraStart(Actor *);
+extern void BtlUnitTurnToTarget(Actor *);
+extern void BtlUnitSetState(void *object, s32 command);
 
-void func_001588C8(Actor *actor) {
+void ActionEnemyChargeMove(Actor *actor) {
     ActorData *data = actor->data;
     Skill *skill;
 
@@ -83,15 +83,15 @@ void func_001588C8(Actor *actor) {
             actor->marks2 = data->afterMarks;
             actor->frame = actor->last = 0.0f;
             actor->end = motion->frames - 1.0f;
-            func_0012D148(actor);
+            FxCastAuraStart(actor);
         }
         actor->step++;
     case 1:
-        func_0010C1B0(actor);
+        BtlUnitTurnToTarget(actor);
         if (actor->charge <= 0.0f) {
             actor->rate = 0.0f;
             actor->charge = 0.0f;
-            func_0011A2C8(actor, 0xA5);
+            BtlUnitSetState(actor, 0xA5);
         }
         break;
     }

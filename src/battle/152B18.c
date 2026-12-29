@@ -37,11 +37,11 @@ typedef struct  {
     u8 unk124[0x130];
 } Actor;
 extern Actor btlUnits[];
-extern f32 D_00166088[];
-extern s32 D_001660B8[];
+extern f32 btlUnitCounterChance[];
+extern s32 btlUnitPendingReflect[];
 extern s32 btlActingUnit;
-extern void func_0011E278(Actor *, s32, s32);
-extern void func_0011E418(Actor *);
+extern void BtlUnitChangeHp(Actor *, s32, s32);
+extern void BtlUnitStateResume(Actor *);
 extern void ShakeOffset(Actor *, f32, f32, f32);
 
 static inline void SetMotion(Actor *actor, Anim *anim, s32 flags, f32 start) {
@@ -58,17 +58,17 @@ static inline void SetMotion(Actor *actor, Anim *anim, s32 flags, f32 start) {
     actor->last = (f32)frames - 1.0f;
 }
 
-void func_00152B18(Actor *actor) {
+void BtlChrStateHitGuard(Actor *actor) {
     Record *record = actor->record;
     if (actor->state == 0) {
         switch (actor->step) {
             case 0:
-                if (D_001660B8[actor->index] > 0) {
-                if (((D_00166088[actor->index] > 0.0f) && (D_00166088[actor->index] >= (((s32 (*)(void)) (*((s32 *) 0x101970)))() * 0.000030517578f))) && (btlActingUnit == 0xC)) {
-                    s32 mark = D_001660B8[actor->index];
-                    func_0011E278(&btlUnits[mark >> 16], (s32) ((mark & 0xFFFF) * 0.1f), 1);
+                if (btlUnitPendingReflect[actor->index] > 0) {
+                if (((btlUnitCounterChance[actor->index] > 0.0f) && (btlUnitCounterChance[actor->index] >= (((s32 (*)(void)) (*((s32 *) 0x101970)))() * 0.000030517578f))) && (btlActingUnit == 0xC)) {
+                    s32 mark = btlUnitPendingReflect[actor->index];
+                    BtlUnitChangeHp(&btlUnits[mark >> 16], (s32) ((mark & 0xFFFF) * 0.1f), 1);
                 }
-                D_001660B8[actor->index] = 0;
+                btlUnitPendingReflect[actor->index] = 0;
             }
                 SetMotion(actor, record->anim, record->loop, 0.0f);
                 actor->step++;
@@ -86,7 +86,7 @@ void func_00152B18(Actor *actor) {
                 break;
             case 2:
                 if (actor->frame == actor->end) {
-                func_0011E418(actor);
+                BtlUnitStateResume(actor);
             }
                 break;
         }

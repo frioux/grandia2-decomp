@@ -5,9 +5,9 @@
 
 extern u8 btlUnitsPtr[];
 extern u8 gSpecialBattlePtr[];
-extern s32 func_019F3FD8(s32);
-extern s32 func_019F4360(s32);
-extern s32 func_019F4440(s32);
+extern s32 BtlMod19FMovePay(s32);
+extern s32 BtlMod19FMoveRelease(s32);
+extern s32 BtlMod19FMoveFinish(s32);
 extern s32 func_019F9EF8(s32);
 extern s32 func_019FA5C0(s32);
 extern s32 func_019FB100();
@@ -31,13 +31,13 @@ void func_019FA7B0(s32 a0) {
     case 0:
         switch (M(s32, a0, 0x54)) {
         case 0:
-            if (!(func_019F3FD8(a0))) return;
+            if (!(BtlMod19FMovePay(a0))) return;
             CameraStart(0, 64, a0, func_019FC430);
-            M(s32, a0, 0x118) = func_0010F410(0x39c);
+            M(s32, a0, 0x118) = BattleAlloc(0x39c);
             v4 = M(s32, a0, 0x118);
             M(s32, v4, 0x394) = 0;
             M(s32, v4, 0x5c) = 0;
-            func_00123488(0, 1, 32, 0.25f);
+            BtlLightFadeStart(0, 1, 32, 0.25f);
             vC = 0;
             while (vC < 4) {
                 if (M(s32, (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)btlUnitsPtr))[vC]), 0x48) >= 64) {
@@ -57,7 +57,7 @@ void func_019FA7B0(s32 a0) {
             M(s32, v4, 0x398) = 1;
             M(s32, a0, 0x54)++;
         case 1:
-            func_0010C460(a0, 32, 0x100);
+            BtlUnitTurnToTargetAt(a0, 32, 0x100);
             func_019F9EF8(a0);
             if (!(M(s32, v4, 0x398))) {
                 M(s32, a0, 0x50)++;
@@ -103,7 +103,7 @@ void func_019FA7B0(s32 a0) {
             break;
         case 4:
             if (!(M(s32, v4, 0x5c))) {
-                func_0010C908(a0, (M(f32, a0, 0x44) + 0.5f));
+                BtlMotionSetTime(a0, (M(f32, a0, 0x44) + 0.5f));
                 M(f32, a0, 0x44) = (((f32)((u32)(M(s32, M(s32, a0, 0x28), 0x4)))) - 1.0f);
                 M(f32, a0, 0x40) = M(f32, a0, 0x44);
                 M(s32, a0, 0x34) = 0;
@@ -135,14 +135,14 @@ void func_019FA7B0(s32 a0) {
     case 2:
         if (M(s32, a0, 0x4c) >= 4) {
             if (*(s32 *)(*(s32 *)gSpecialBattlePtr) < 101) {
-                func_0010C988(((u8 *)v10), 1);
+                BtlFindOpenSpots(((u8 *)v10), 1);
                 M(f32, a0, 0x8c) = v10[0];
                 M(f32, a0, 0x94) = v10[1];
             }
             M(s32, a0, 0xc0) = 1;
             M(f32, a0, 0xc8) = (((f32)(((struct { u8 pad[0x104]; struct { s16 a; u8 p[58]; } e[1]; } *)v8)->e[M(s32, a0, 0x74)].a)) * 0.0001f);
-            func_019F4440(a0);
-            func_019F4360(a0);
+            BtlMod19FMoveFinish(a0);
+            BtlMod19FMoveRelease(a0);
             func_019FA5C0(a0);
         }
         return;

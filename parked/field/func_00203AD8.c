@@ -110,7 +110,7 @@ Ring *PartTexFindFree(void);
 #define TURNS(d) ((s32)((double)(d) * 65536.0 / 360.0))
 
 /* Sets up the particle emitters from a map's descriptions of them. */
-void func_00203AD8(Desc *descs, s32 n) {
+void ParticleEmitterLoad(Desc *descs, s32 n) {
     s32 i, j;
 
     ParticleEmitterSetCount(n);

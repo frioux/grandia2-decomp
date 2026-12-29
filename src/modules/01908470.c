@@ -28,20 +28,20 @@ void func_01908470(s32 a0) {
             M(s32, v8, 0x4) = 0;
             *(s32 *)v8 = 0;
             M(s32, a0, 0x104) = 0;
-            func_00121848(M(s32, v8, 0x8));
+            EnvLightFree(M(s32, v8, 0x8));
             M(s32, v8, 0x8) = -1;
         }
         EnvShadowSetLightBlend(M(f32, v8, 0x4));
         M(f32, M(s32, v4, 0xc), 0x20) = M(f32, M(s32, v4, 0xc), 0x28) = (((1.0f - M(f32, v8, 0x4)) * 0.5f) + 1.0f);
         break;
     }
-    func_00117C88(M(s32, v4, 0xc), 0, 5);
+    ModelTreeScrollUv(M(s32, v4, 0xc), 0, 5);
     vC = UnitPartPosition(*(s32 *)a0, 71);
     M(f32, M(s32, v4, 0xc), 0x8) = (*(f32 *)vC - (njSin(M(s32, a0, 0xa8)) * 2e+02f));
     M(f32, M(s32, v4, 0xc), 0xc) = (M(f32, vC, 0x4) - 1.3e+02f);
     M(f32, M(s32, v4, 0xc), 0x10) = (M(f32, vC, 0x8) - (njCos(M(s32, a0, 0xa8)) * 2e+02f));
     M(s32, M(s32, v4, 0xc), 0x18) = M(s32, a0, 0xa8);
     if (M(s32, v8, 0x8) >= 0) {
-        func_00121AB0(M(s32, v8, 0x8), (M(f32, v8, 0x4) * (((((f32)(syRand())) / 32768.0f) * 0.4f) + 0.6f)));
+        EnvLightSetIntensity(M(s32, v8, 0x8), (M(f32, v8, 0x4) * (((((f32)(syRand())) / 32768.0f) * 0.4f) + 0.6f)));
     }
 }

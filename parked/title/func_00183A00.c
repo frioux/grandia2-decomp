@@ -33,16 +33,16 @@ typedef struct  {
     s32 data;
 } Dma183A00;
 extern Sound183A00 titleSndManager;
-extern s32 func_00185190();
-extern File183A00 *func_00185168();
-extern u8 *func_00185278(s32);
+extern s32 TitleGdFsChangeDirRetry();
+extern File183A00 *TitleGdFsOpen();
+extern u8 *TitleHeapAlloc(s32);
 
-s32 func_00183A00(void) {
+s32 SoundInit(void) {
     File183A00 *file;
     s32 i;
     s32 j;
-    func_00185190(STR_0018EE10);
-    file = func_00185168(STR_0018EE18, 0);
+    TitleGdFsChangeDirRetry(STR_0018EE10);
+    file = TitleGdFsOpen(STR_0018EE18, 0);
     if (file != ((void *) 0)) {
         s32 unused[4];
         Dma183A00 dma;
@@ -62,8 +62,8 @@ s32 func_00183A00(void) {
         }
     }
     titleSndManager.unk0 = 0;
-    titleSndManager.buffer = func_00185278(0x1B00);
-    titleSndManager.voices = (Voice183A00 *) func_00185278(0x800);
+    titleSndManager.buffer = TitleHeapAlloc(0x1B00);
+    titleSndManager.voices = (Voice183A00 *) TitleHeapAlloc(0x800);
     titleSndManager.volume = 0x40;
     for (j = 0; j < 0x100; j++) {
         Voice183A00 *voice = &titleSndManager.voices[j];

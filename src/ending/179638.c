@@ -8,14 +8,14 @@ typedef struct {
     s32 unkC;
     s32 unk10;
 } Status17FC98;
-extern u8 D_0017FC98[];
+extern u8 gEndingTexMemList[];
 
-s32 func_00179638(s32 a) {
+s32 EndingLoadTexture(s32 a) {
     s32 tries = 0;
     Status17FC98 *p;
     s32 result;
 
-    (*(s32 (**)(u8 *, s32))func_002590A8Slot)(D_0017FC98, 0x80);
+    (*(s32 (**)(u8 *, s32))func_002590A8Slot)(gEndingTexMemList, 0x80);
     p = func_00259440();
     do {
         result = njLoadTexture(a);
@@ -49,34 +49,34 @@ typedef struct {
     s32 count;
 } SpriteList;
 
-extern EndingSprite D_00181E98[];
-extern SpriteEntry D_00182738[];
-extern SpriteList D_0017FC40;
-extern u8 *D_00182870;
-void func_0017A5D8(void *, u16, s32);
-s32 func_00179638(s32);
+extern EndingSprite endingTextTexInfos[];
+extern SpriteEntry endingTextTexNames[];
+extern SpriteList endingTextTexList;
+extern u8 *gTextWork;
+void TextFill(void *, u16, s32);
+s32 EndingLoadTexture(s32);
 
-void func_001796F8(void) {
+void EndingInitTextTextures(void) {
     s32 i;
-    SpriteEntry *e = D_00182738;
+    SpriteEntry *e = endingTextTexNames;
     EndingSprite *p;
 
-    func_0017A5D8(D_00182870, 0, 0x20000);
-    p = D_00181E98;
+    TextFill(gTextWork, 0, 0x20000);
+    p = endingTextTexInfos;
     for (i = 0; i < 0x18; i++, e++, p++) {
-        (*(s32 (**)(EndingSprite *, u8 *, s32, s32, s32))njSetTextureInfoSlot)(p, D_00182870, 0x8902, 0x200, 0x20);
+        (*(s32 (**)(EndingSprite *, u8 *, s32, s32, s32))njSetTextureInfoSlot)(p, gTextWork, 0x8902, 0x200, 0x20);
         /* matching quirk: no effect on the values, but it decides the saved registers */
         e++;
         e--;
         (*(void (**)(SpriteEntry *, EndingSprite *, s32, s32))njSetTextureNameSlot)(e, p, i + 0x89000000, 0x40800000);
     }
-    D_0017FC40.entries = D_00182738;
+    endingTextTexList.entries = endingTextTexNames;
     /* matching quirk: the list is stored twice */
     {
-        SpriteList *l = &D_0017FC40;
-        l->entries = D_00182738;
+        SpriteList *l = &endingTextTexList;
+        l->entries = endingTextTexNames;
     }
-    D_0017FC40.count = 0x18;
-    func_00179638((s32)&D_0017FC40);
+    endingTextTexList.count = 0x18;
+    EndingLoadTexture((s32)&endingTextTexList);
     NO_TAIL_CALL();
 }

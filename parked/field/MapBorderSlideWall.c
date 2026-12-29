@@ -16,7 +16,7 @@ typedef struct BorderWall {
 } BorderWall;
 extern f32 D_00246DE8[];
 
-s32 func_001DF588(f32 *, VuVec3 *, VuVec3 *, f32, f32);
+s32 MapCollPushCircle(f32 *, VuVec3 *, VuVec3 *, f32, f32);
 
 s32 MapBorderSlideWall(BorderWall *w, VuVec3 *v, VuVec3 *pos, f32 r) {
     f32 dx;
@@ -64,7 +64,7 @@ s32 MapBorderSlideWall(BorderWall *w, VuVec3 *v, VuVec3 *pos, f32 r) {
         *(p++) = px + (dx * t);
         *(p++) = 0.0f;
         *p = pz + (dz * t);
-        return func_001DF588(p - 2, v, pos, 0.0f, r);
+        return MapCollPushCircle(p - 2, v, pos, 0.0f, r);
     }
     s = __builtin_fabsf((nx * rx) + (nz * rz));
     d = s - r;

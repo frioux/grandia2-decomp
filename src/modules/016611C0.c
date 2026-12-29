@@ -69,7 +69,7 @@ void func_016611C0(s32 a0) {
             M(s32, v4, 0x44)++;
             M(s32, v4, 0x9c4)++;
             SePlayHeld(0x661, 0);
-            func_0011DEB0(M(s32, a0, 0x18), 0);
+            BtlUnitHitAreaTargets(M(s32, a0, 0x18), 0);
             break;
         case 0x168:
             M(s32, a0, 0x8)++;

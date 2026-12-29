@@ -1,6 +1,6 @@
 #include "common.h"
 #include "slots.h"
 
-void func_0010DF48(void) {
+void BtlDrawPolygon2D(void) {
     (*(void (**)(void))njDrawPolygon2DSlot)();
 }

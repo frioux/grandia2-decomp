@@ -3,6 +3,6 @@
 
 extern s32 btlTargetMenu;
 
-void func_001392C0(void) {
+void BtlTargetMenuInit(void) {
     btlTargetMenu = 0;
 }

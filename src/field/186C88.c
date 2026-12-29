@@ -130,7 +130,7 @@ typedef struct {
 extern s32 gDebugItem; /* the item shown */
 extern ItemView gDebugItemView;
 extern s8 D_00246600;
-extern u8 *mapModelTable; /* the item file */
+extern u8 *gItemTable; /* the item file */
 extern NJS_TEXLIST gMenuTextTexList;
 
 void MenuDrawWindow(MenuWindow *window, s32 style);
@@ -190,7 +190,7 @@ void DebugItemCountsDraw(void) {
     NJS_TEXANIM anim[] = {{0x100, 0x18, 0, 0, 0, 0, 0xFF, 0xC0, 0, 0}};
     MenuWindow window = {1, 0x240, 0x18, 32.0f, 408.0f, 1.0f, -32.0f};
     s32 line = 12;
-    Item *item = (Item *)mapModelTable;
+    Item *item = (Item *)gItemTable;
     SaveStatus *save = gSaveData;
 
     item += gDebugItem;
@@ -209,7 +209,7 @@ void DebugItemCountsDraw(void) {
     DebugPrintf(0x160009, STR_0023E188, item->equip);
     DebugPrintf(0x16000A, STR_0023E1A0, item->use);
     if (gDebugItemView.use == 0) {
-        EquipData *equip = (EquipData *)(mapModelTable + item->equip);
+        EquipData *equip = (EquipData *)(gItemTable + item->equip);
 
         DebugColor(0xFFC0C000);
         DebugPuts((line++) | 0x20000, STR_0023E1B8);
@@ -243,7 +243,7 @@ void DebugItemCountsDraw(void) {
         }
     }
     if (gDebugItemView.use != 0) {
-        UseData *use = (UseData *)(mapModelTable + item->use);
+        UseData *use = (UseData *)(gItemTable + item->use);
 
         DebugColor(0xFFC0C000);
         DebugPuts((line++) | 0x20000, STR_0023E380);

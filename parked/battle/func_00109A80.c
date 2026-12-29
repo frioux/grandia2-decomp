@@ -48,10 +48,10 @@ typedef struct  {
 } Stats00109A80;
 extern volatile u32 btlFlags;
 extern s32 btlStartMode;
-extern Request00109A80 *D_00161804;
+extern Request00109A80 *btlHandoff;
 extern u8 btlOptions[];
-extern u8 D_00164F74[];
-extern Setup00109A80 D_001655C8;
+extern u8 btlItemCounts[];
+extern Setup00109A80 btlStageSetup;
 extern u8 D_001655D8[];
 extern u8 D_001655DC[];
 extern s32 D_001656E0;
@@ -61,9 +61,9 @@ extern Stats00109A80 D_00161C3C[];
 extern char D_00166218[];
 extern s32 D_00161AD8;
 extern char D_00161AE0[];
-extern u8 *D_00161AF4;
-extern u8 *D_00161AFC;
-extern s32 func_00144890(char *name, void *buffer);
+extern u8 *btlEggSpells;
+extern u8 *btlChrSkills;
+extern s32 BtlFileLoad(char *name, void *buffer);
 extern s32 UtilReadInt();
 extern void UtilReadWord(char **cursor, char *out);
 
@@ -84,49 +84,49 @@ void func_00109A80(void) {
     D_001656E0 = 0;
     D_001657B0 = 0;
     if (btlStartMode != 0) {
-        *((Save00109A80 *) btlOptions) = *D_00161804->save;
+        *((Save00109A80 *) btlOptions) = *btlHandoff->save;
         for (i_b = 0; i_b < 4; i_b++) {
-            D_001655C8.unk10[i_b] = 0;
+            btlStageSetup.unk10[i_b] = 0;
         }
         for (i = 0; i < 8; i++) {
-            D_001655C8.unk14[i] = 0;
+            btlStageSetup.unk14[i] = 0;
         }
-        for (i = 0; i < D_00161804->allyCount; i++) {
-            D_001655D8[i] = D_00161804->allies[i].id;
+        for (i = 0; i < btlHandoff->allyCount; i++) {
+            D_001655D8[i] = btlHandoff->allies[i].id;
         }
         n = 0;
-        for (i = 0; i < D_00161804->groupCount; i++) {
-            for (j_b = 0; j_b < D_00161804->groups[i].count; j_b++) {
-                if (D_00161804->groups[i].id >= 0xC9) {
-                    D_00161804->groups[i].id -= 100;
+        for (i = 0; i < btlHandoff->groupCount; i++) {
+            for (j_b = 0; j_b < btlHandoff->groups[i].count; j_b++) {
+                if (btlHandoff->groups[i].id >= 0xC9) {
+                    btlHandoff->groups[i].id -= 100;
                     D_001656E0 = 1;
                 }
-                switch (D_00161804->groups[i].id) {
+                switch (btlHandoff->groups[i].id) {
                     case 0x6A:
-                        D_00161804->groups[i].id = 0x11;
+                        btlHandoff->groups[i].id = 0x11;
                         D_001657AC = 1;
                         D_001657B0 = 0x2F;
                         break;
                     case 0x6B:
-                        D_00161804->groups[i].id = 0x3A;
+                        btlHandoff->groups[i].id = 0x3A;
                         D_001657AC = 1;
                         break;
                     case 0x6C:
-                        D_00161804->groups[i].id = 0x1A;
+                        btlHandoff->groups[i].id = 0x1A;
                         D_001657AC = 1;
                         break;
                 }
-                D_001655DC[n] = D_00161804->groups[i].id;
+                D_001655DC[n] = btlHandoff->groups[i].id;
                 n++;
             }
         }
         btlFlags = 0x240000;
-        D_001655C8.pace = (btlOptions[0x53E] & 0x30) >> 4;
-        D_001655C8.count = D_00161804->count;
-        D_001655C8.kind = btlOptions[0x42A];
+        btlStageSetup.pace = (btlOptions[0x53E] & 0x30) >> 4;
+        btlStageSetup.count = btlHandoff->count;
+        btlStageSetup.kind = btlOptions[0x42A];
     } else {
         file = (*((char *(**)(s32)) memAllocSlot))(0x2000);
-        if (!func_00144890(D_00166218, file)) {
+        if (!BtlFileLoad(D_00166218, file)) {
             memFree(file);
             return;
         }
@@ -136,9 +136,9 @@ void func_00109A80(void) {
         D_00161AD8 = UtilReadInt(&cursor, 0);
         UtilReadWord(&cursor, D_00161AE0);
         UtilReadInt(&cursor, 1);
-        D_001655C8.count = UtilReadInt(&cursor, 1);
-        D_001655C8.kind = UtilReadInt(&cursor, 1);
-        D_001655C8.pace = UtilReadInt(&cursor, 1);
+        btlStageSetup.count = UtilReadInt(&cursor, 1);
+        btlStageSetup.kind = UtilReadInt(&cursor, 1);
+        btlStageSetup.pace = UtilReadInt(&cursor, 1);
         btlFlags = 0x40000;
         if (UtilReadInt(&cursor, 1)) {
             btlFlags |= 0x200000;
@@ -154,19 +154,19 @@ void func_00109A80(void) {
         }
         UtilReadInt(&cursor, 1);
         UtilReadInt(&cursor, 1);
-        D_001655C8.unk14[0] = UtilReadInt(&cursor, 1);
-        D_001655C8.unk14[1] = UtilReadInt(&cursor, 1);
-        D_001655C8.unk14[2] = UtilReadInt(&cursor, 1);
-        D_001655C8.unk14[3] = UtilReadInt(&cursor, 1);
-        D_001655C8.unk14[4] = UtilReadInt(&cursor, 1);
-        D_001655C8.unk14[5] = UtilReadInt(&cursor, 1);
-        D_001655C8.unk14[6] = UtilReadInt(&cursor, 1);
-        D_001655C8.unk14[7] = UtilReadInt(&cursor, 1);
+        btlStageSetup.unk14[0] = UtilReadInt(&cursor, 1);
+        btlStageSetup.unk14[1] = UtilReadInt(&cursor, 1);
+        btlStageSetup.unk14[2] = UtilReadInt(&cursor, 1);
+        btlStageSetup.unk14[3] = UtilReadInt(&cursor, 1);
+        btlStageSetup.unk14[4] = UtilReadInt(&cursor, 1);
+        btlStageSetup.unk14[5] = UtilReadInt(&cursor, 1);
+        btlStageSetup.unk14[6] = UtilReadInt(&cursor, 1);
+        btlStageSetup.unk14[7] = UtilReadInt(&cursor, 1);
         UtilReadInt(&cursor, 1);
-        D_001655C8.unk10[0] = UtilReadInt(&cursor, 1);
-        D_001655C8.unk10[1] = UtilReadInt(&cursor, 1);
-        D_001655C8.unk10[2] = UtilReadInt(&cursor, 1);
-        D_001655C8.unk10[3] = UtilReadInt(&cursor, 1);
+        btlStageSetup.unk10[0] = UtilReadInt(&cursor, 1);
+        btlStageSetup.unk10[1] = UtilReadInt(&cursor, 1);
+        btlStageSetup.unk10[2] = UtilReadInt(&cursor, 1);
+        btlStageSetup.unk10[3] = UtilReadInt(&cursor, 1);
         UtilReadInt(&cursor, 1);
         for (i = 0; i < 4; i++) {
             stats = &D_00161C3C[i];
@@ -185,7 +185,7 @@ void func_00109A80(void) {
             UtilReadInt(&cursor, 1);
         }
         UtilReadInt(&cursor, 1);
-        out = D_00161AFC + 0x18;
+        out = btlChrSkills + 0x18;
         for (i = 1; i < 14; i++) {
             for (j = 0; j < 6; j++) {
                 out[0] = UtilReadInt(&cursor, 0);
@@ -195,7 +195,7 @@ void func_00109A80(void) {
             UtilReadInt(&cursor, 1);
         }
         UtilReadInt(&cursor, 1);
-        out = D_00161AF4 + 0x48;
+        out = btlEggSpells + 0x48;
         for (i = 1; i < 5; i++) {
             UtilReadInt(&cursor, 1);
             for (k = 0; k < 3; k++) {
@@ -219,7 +219,7 @@ void func_00109A80(void) {
             do {
                 key = UtilReadInt(&cursor, 0);
                 id = UtilReadInt(&cursor, 1);
-                D_00164F74[key] = id;
+                btlItemCounts[key] = id;
             }
             while (key != 0);
         } else {
@@ -238,5 +238,5 @@ void func_00109A80(void) {
         *((s32 *) (btlOptions + 0x1C)) = 0;
         *((s32 *) (btlOptions + 0x65C)) = 0;
     }
-    D_001655C8.unkC = 0;
+    btlStageSetup.unkC = 0;
 }

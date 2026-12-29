@@ -17,7 +17,7 @@ typedef struct  {
 extern s32 gMenuMemberCount;
 extern s32 gMenuMembers[];
 extern s32 gMenuMemberStates[];
-extern u8 *D_0023A398;
+extern u8 *gMsgFaceData;
 extern Sheet msgFaceTexList;
 extern Texlist D_002398A0[];
 
@@ -54,7 +54,7 @@ void MenuLoadFaceTextures(s32 kind) {
     }
     while (0);
     p += 4;
-    p = D_0023A398;
+    p = gMsgFaceData;
     p += (*((s32 *) p)) + 4;
     if (kind != 2) {
         s32 *row = gMenuMemberStates;
@@ -94,7 +94,7 @@ void MenuLoadFaceTextures(s32 kind) {
                 used++;
                 if (row[-1] >= 5) {
                     n = 0;
-                    p = D_0023A398;
+                    p = gMsgFaceData;
                     p += 4;
                     p += (*((s32 *) p)) + 4;
                     p += 4;

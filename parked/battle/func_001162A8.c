@@ -18,20 +18,20 @@ typedef struct  {
     s32 color;
     s32 uv;
 } Quad001162A8;
-extern Shatter001162A8 D_16CBF0;
-extern u8 D_0016CBE8[];
-extern void func_0010B0B0(Quad001162A8 *, s32);
-extern void func_0010DEB8(Quad001162A8 *, f32, s32, u32);
-extern void func_0010B130(Quad001162A8 *);
+extern Shatter001162A8 btlScreenFxKind;
+extern u8 btlScreenFxTexList[];
+extern void BtlKeyListAlloc8(Quad001162A8 *, s32);
+extern void BtlDrawTriangle2D(Quad001162A8 *, f32, s32, u32);
+extern void BtlKeyListFree8(Quad001162A8 *);
 
-void func_001162A8(void) {
+void FrameEffectSlideDraw(void) {
     Quad001162A8 quad;
     Quad001162A8 wide;
     f32 *v;
-    Shatter001162A8 *state = &D_16CBF0;
+    Shatter001162A8 *state = &btlScreenFxKind;
     f32 *p;
     s32 i;
-    (*((void (**)(void *)) njSetTextureSlot))(D_0016CBE8);
+    (*((void (**)(void *)) njSetTextureSlot))(btlScreenFxTexList);
     (*((void (**)(s32)) njSetTextureNumSlot))(0);
     switch (state->state) {
         case 0:
@@ -41,7 +41,7 @@ void func_001162A8(void) {
             state->dy = 0.0f;
             state->state++;
         case 1:
-            func_0010B0B0(&quad, 4);
+            BtlKeyListAlloc8(&quad, 4);
             p = (f32 *) quad.position;
             p[0] = 0.0f;
             p[1] = 0.0f;
@@ -64,17 +64,17 @@ void func_001162A8(void) {
             for (i = 0; i < 4; i++) {
             ((u32 *) quad.color)[i] = 0xFFFFFFFF;
         }
-            func_0010DEB8(&quad, -3.0f, 2, 0x80000022);
-            func_0010B130(&quad);
+            BtlDrawTriangle2D(&quad, -3.0f, 2, 0x80000022);
+            BtlKeyListFree8(&quad);
             state->frame = 0;
             state->state++;
             break;
         case 2:
             state->dy += state->frame * 0.25f;
             state->dx += state->frame * 0.0625f;
-            (*((void (**)(void *)) njSetTextureSlot))(D_0016CBE8);
+            (*((void (**)(void *)) njSetTextureSlot))(btlScreenFxTexList);
             njSetTextureNum(0);
-            func_0010B0B0(&wide, 5);
+            BtlKeyListAlloc8(&wide, 5);
             for (i = 0; i < 5; i++) {
             ((u32 *) wide.color)[i] = ~(state->frame << 26);
         }
@@ -105,7 +105,7 @@ void func_001162A8(void) {
             ((Uv001162A8 *) wide.uv)[3].v = 240;
             ((Uv001162A8 *) wide.uv)[4].u = 95;
             ((Uv001162A8 *) wide.uv)[4].v = 0;
-            func_0010DEB8(&wide, -3.0f, 4, 0x80000062);
+            BtlDrawTriangle2D(&wide, -3.0f, 4, 0x80000062);
             p = (f32 *) wide.position;
             p[0] = 260.0f;
             p[1] = 480.0f;
@@ -133,8 +133,8 @@ void func_001162A8(void) {
             ((Uv001162A8 *) wide.uv)[3].v = 0;
             ((Uv001162A8 *) wide.uv)[4].u = 160;
             ((Uv001162A8 *) wide.uv)[4].v = 240;
-            func_0010DEB8(&wide, -3.0f, 4, 0x80000062);
-            func_0010B130(&wide);
+            BtlDrawTriangle2D(&wide, -3.0f, 4, 0x80000062);
+            BtlKeyListFree8(&wide);
             if ((++state->frame) >= 0x40) {
             state->state = 0;
         }

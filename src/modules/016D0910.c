@@ -29,8 +29,8 @@ void func_016D0910(s32 a0) {
     case 1:
         func_016D0608(a0, v4);
         if (!(M(s32, v4, 0x14) || !(M(s32, a0, 0xc) < 33))) {
-            func_0010D370(0, 7, (1.0f - (((f32)(M(s32, a0, 0xc))) / 32.0f)));
-            func_0010D370(M(s32, a0, 0x18), 3, 1.0f);
+            BtlUnitsSetSpeed(0, 7, (1.0f - (((f32)(M(s32, a0, 0xc))) / 32.0f)));
+            BtlUnitsSetSpeed(M(s32, a0, 0x18), 3, 1.0f);
         } else if (!(*(s32 *)v4)) {
             M(s32, a0, 0x24) = func_016D10C8;
             func_016D24B0(v4);
@@ -95,17 +95,17 @@ void func_016D0910(s32 a0) {
         break;
     case 35:
         if (M(s32, a0, 0xc) >= 100) {
-            func_0011DEB0(M(s32, a0, 0x18), 0);
+            BtlUnitHitAreaTargets(M(s32, a0, 0x18), 0);
             M(s32, a0, 0x8)++;
             M(s32, a0, 0xc) = 0;
         }
         break;
     case 36:
         if (!(M(s32, v4, 0x14) || !(M(s32, a0, 0xc) < 32))) {
-            func_0010D370(0, 7, (((f32)(M(s32, a0, 0xc))) / 32.0f));
-            func_0010D370(M(s32, a0, 0x18), 3, 1.0f);
+            BtlUnitsSetSpeed(0, 7, (((f32)(M(s32, a0, 0xc))) / 32.0f));
+            BtlUnitsSetSpeed(M(s32, a0, 0x18), 3, 1.0f);
         } else {
-            func_0010D370(0, 7, 1.0f);
+            BtlUnitsSetSpeed(0, 7, 1.0f);
             M(s32, a0, 0x24) = 0;
             M(s32, a0, 0x8) = 48;
             M(s32, a0, 0xc) = 0;

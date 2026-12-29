@@ -28,13 +28,13 @@ typedef struct {
 } Actor;
 
 extern Actor btlUnits[];
-extern Actor D_00162468[];
-extern s32 D_00164AC8;
-extern s32 D_00164ACC;
-extern s32 D_00164AD0;
-extern s32 D_00164AD4;
+extern Actor btlEnemyUnits[];
+extern s32 btlPartyLeft;
+extern s32 btlEnemiesLeft;
+extern s32 btlPartyCountAtStart;
+extern s32 btlEnemyCountAtStart;
 
-Pattern *func_00156910(Actor *actor) {
+Pattern *AiEnemySelectActionSet(Actor *actor) {
     Pattern *pattern;
     s32 i;
 
@@ -47,7 +47,7 @@ Pattern *func_00156910(Actor *actor) {
             Actor *other;
             s32 j;
 
-            for (j = 0, other = D_00162468; j < 8; j++, other++) {
+            for (j = 0, other = btlEnemyUnits; j < 8; j++, other++) {
                 if (other->state >= 0x40 && other->hp < other->max_hp / 2) {
                     return pattern;
                 }
@@ -55,7 +55,7 @@ Pattern *func_00156910(Actor *actor) {
             break;
         }
         case 3:
-            if (D_00164ACC < D_00164AD4) {
+            if (btlEnemiesLeft < btlEnemyCountAtStart) {
                 return pattern;
             }
             break;
@@ -63,7 +63,7 @@ Pattern *func_00156910(Actor *actor) {
             Actor *other;
             s32 j;
 
-            for (j = 0, other = D_00162468; j < 8; j++, other++) {
+            for (j = 0, other = btlEnemyUnits; j < 8; j++, other++) {
                 if (other->state >= 0x40 && other->ailments & ~0x80) {
                     return pattern;
                 }
@@ -74,7 +74,7 @@ Pattern *func_00156910(Actor *actor) {
             Actor *other;
             s32 j;
 
-            for (j = 0, other = D_00162468; j < 8; j++, other++) {
+            for (j = 0, other = btlEnemyUnits; j < 8; j++, other++) {
                 if (other->state >= 0x40 && (other->stats[0] < 0 || other->stats[1] < 0 || other->stats[2] < 0 || other->stats[3] < 0)) {
                     return pattern;
                 }
@@ -113,7 +113,7 @@ Pattern *func_00156910(Actor *actor) {
             break;
         }
         case 11:
-            if (D_00164AC8 < D_00164AD0) {
+            if (btlPartyLeft < btlPartyCountAtStart) {
                 return pattern;
             }
             break;

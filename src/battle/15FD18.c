@@ -2,11 +2,11 @@
 #include "common.h"
 #include "battle.h"
 
-extern s32 func_0015FAC8();
+extern s32 ModuleLink();
 extern void (**D_001661C0)(void);
 
 s32 ModuleEntry(void) {
-    s32 r = func_0015FAC8();
+    s32 r = ModuleLink();
     __asm__("");
     return r;
 }

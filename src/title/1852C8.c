@@ -1,15 +1,15 @@
 #include "common.h"
-extern s8 D_0018CA5A;
-extern s8 D_0018CA58;
+extern s8 gTitleDebugPrintFlags;
+extern s8 gTitleDebugMode;
 
-s32 func_001852C8(void) {
-    return D_0018CA5A;
+s32 TitleGetDebugPrintFlags(void) {
+    return gTitleDebugPrintFlags;
 }
 
-void func_001852D8(s8 value) {
-    D_0018CA5A = value;
+void TitleSetDebugPrintFlags(s8 value) {
+    gTitleDebugPrintFlags = value;
 }
 
-s8 func_001852E8(void) {
-    return D_0018CA58;
+s8 TitleIsDebugMode(void) {
+    return gTitleDebugMode;
 }

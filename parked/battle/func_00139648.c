@@ -26,7 +26,7 @@ typedef struct  {
 } Targets;
 extern Actor btlUnits[];
 extern volatile s32 btlUnitMask;
-extern s32 func_00159610(Actor *actor, s32 kind, s32 flags);
+extern s32 AiPickTarget(Actor *actor, s32 kind, s32 flags);
 extern Targets *btlTargetMenu;
 extern f32 (*njSqrtSlot)(f32);
 extern Targets *btlTargetMenu;
@@ -71,7 +71,7 @@ void func_00139648(s32 kind, s32 mode, s32 unused, s32 first, s32 last) {
         case 6:
         case 15:
             btlTargetMenu->count = 14;
-            btlTargetMenu->actor->target = func_00159610(btlTargetMenu->actor, 0, 0x1004);
+            btlTargetMenu->actor->target = AiPickTarget(btlTargetMenu->actor, 0, 0x1004);
             btlUnitMask = 0;
             for (first = (kind == 15) ? (0) : (4); first < 12; first++) {
             if (new_var[first].state >= 0x40) {

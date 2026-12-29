@@ -65,12 +65,12 @@ typedef struct  {
 void DrawSprite2D(NJS_SPRITE *sprite, s32 n, f32 pri, u32 attr);
 void ScreenUnscalePoint(void *a, void *b, NJS_POINT2 *out);
 s32 SplitDigits(s32 value, u8 *digits);
-extern void *D_0018C7D0;
-extern void *D_0018C7D8;
+extern void *gMenuBackgroundUv;
+extern void *gMenuBackground;
 extern NJS_TEXANIM D_0018A3D8[8][16];
-extern void *func_00185278(s32 size);
+extern void *TitleHeapAlloc(s32 size);
 
-void func_001826E0(void) {
+void MenuBackgroundAlloc(void) {
     s32 i;
     s32 j;
     void *block;
@@ -78,8 +78,8 @@ void func_001826E0(void) {
     s32 h;
     w = 16;
     h = 16;
-    D_0018C7D0 = (block = func_00185278(0x20));
-    D_0018C7D8 = (block = func_00185278(0x74));
+    gMenuBackgroundUv = (block = TitleHeapAlloc(0x20));
+    gMenuBackground = (block = TitleHeapAlloc(0x74));
     for (i = 0; i < 8; i++) {
         for (j = 0; j < 16; j++) {
             D_0018A3D8[i][j].sx = w;

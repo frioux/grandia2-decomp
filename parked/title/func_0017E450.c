@@ -1,9 +1,9 @@
 /* Parked: score 320. */
 #include "common.h"
 
-extern u16 *D_0018BA9C;
+extern u16 *gFontCodeTable;
 
-s32 func_0017E450(u16 *out, u16 *text) {
+s32 FontSjisFromCode(u16 *out, u16 *text) {
     u16 c = *text;
     u16 index;
     u16 code;
@@ -15,7 +15,7 @@ s32 func_0017E450(u16 *out, u16 *text) {
     } else {
         index = c - 0x20;
     }
-    code = (*out = D_0018BA9C[index]);
+    code = (*out = gFontCodeTable[index]);
     if (code <= 0x889E) {
         kind = 2;
     } else {

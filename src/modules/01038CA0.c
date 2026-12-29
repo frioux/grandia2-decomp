@@ -18,7 +18,7 @@ void func_01038CA0(s32 a0) {
     f32 v14;
     v4 = M(s32, a0, 0x118);
     if ((0.0f < M(f32, v4, 0x40)) && (0.0f < M(f32, v4, 0x44))) {
-        v8 = func_0010F410(96);
+        v8 = BattleAlloc(96);
         njColorBlendingMode(0, 8);
         njColorBlendingMode(1, 10);
         njSetTexture(v4 + 8);

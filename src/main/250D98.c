@@ -18,11 +18,11 @@ void sysSystemExit(void) {
     sySetImask(0xF);
 }
 
-extern s32 D_002AF384;
-extern s32 D_002AF388;
+extern s32 sysDebugMode;
+extern s32 sysDemoMode;
 extern s32 sysProgramNumber;
 extern s32 sysVmsWarningEnabled;
-extern s32 D_002AF4C8;
+extern s32 sysIniLoadProgram;
 extern void sysChangeDir(const char *);
 extern void *gdFsOpen(const char *, s32);
 extern void gdFsGetFileSize(void *, s32 *);
@@ -66,13 +66,13 @@ void sysIniReadSettings(void) {
             if (strstr(line, STR_003FA9C0) != 0) {
                 sscanf(line, STR_003FA9D0, &sysProgramNumber);
             } else if (strstr(line, STR_003FA9E8) != 0) {
-                sscanf(line, STR_003FA9F8, &D_002AF4C8);
+                sscanf(line, STR_003FA9F8, &sysIniLoadProgram);
             } else if (strstr(line, STR_003FAA10) != 0) {
-                sscanf(line, STR_003FAA20, &D_002AF384);
+                sscanf(line, STR_003FAA20, &sysDebugMode);
             } else if (strstr(line, STR_003FAA30) != 0) {
                 sscanf(line, STR_003FAA40, &sysVmsWarningEnabled);
             } else if (strstr(line, STR_003FAA50) != 0) {
-                sscanf(line, STR_003FAA58, &D_002AF388);
+                sscanf(line, STR_003FAA58, &sysDemoMode);
             }
         }
     }

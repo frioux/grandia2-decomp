@@ -42,11 +42,11 @@ struct ActorData {
     u8 unk54[0x34];
     s32 unk88;
 };
-extern s32 D_001660B8[];
+extern s32 btlUnitPendingReflect[];
 extern void ShakeOffset(Actor *actor, f32 x, f32 y, f32 z);
-extern void func_0011A2C8(void *object, s32 command);
+extern void BtlUnitSetState(void *object, s32 command);
 
-void func_00150C58(Actor *actor) {
+void BtlChrStateHitBlocked(Actor *actor) {
     u32 new_var;
     struct ActorData *data = actor->data;
     if (actor->delay == 0) {
@@ -54,7 +54,7 @@ void func_00150C58(Actor *actor) {
             case 0: {
                 Motion *motion = data->motion;
                 s32 events = data->unk88;
-                D_001660B8[actor->index] = 0;
+                btlUnitPendingReflect[actor->index] = 0;
                 new_var = motion->frames;
                 actor->motion = motion;
                 actor->unk34 = events;
@@ -82,7 +82,7 @@ void func_00150C58(Actor *actor) {
             case 2:
                 if (actor->frame == actor->last) {
                 actor->speed = 0;
-                func_0011A2C8(actor, 0x40);
+                BtlUnitSetState(actor, 0x40);
             }
                 break;
         }

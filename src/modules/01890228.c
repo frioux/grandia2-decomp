@@ -14,7 +14,7 @@ void func_01890228(s32 a0) {
         if (*(s32 *)(*(s32 *)btlActingUnitPtr) == 12) {
             if (0.0f <= M(f32, a0, 0x108)) {
                 if (68.0f <= M(f32, a0, 0x108)) {
-                    func_00136A68(*(s32 *)a0);
+                    BtlHudComboPopupAdd(*(s32 *)a0);
                     M(f32, a0, 0x108) = -1.0f;
                 }
                 M(f32, a0, 0x108) = (M(f32, a0, 0x108) + 1.0f);
@@ -25,7 +25,7 @@ void func_01890228(s32 a0) {
             }
         }
         if (!((M(s32, a0, 0x1c0)) & 6) && (M(s32, a0, 0x4c) >= 68)) {
-            func_0011E418(a0);
+            BtlUnitStateResume(a0);
         }
     }
 }

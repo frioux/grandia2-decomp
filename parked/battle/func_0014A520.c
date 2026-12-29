@@ -106,36 +106,36 @@ typedef struct {
     u8 unk32[0x1E];
 } Kind;
 
-extern Kind *D_00161B00;
+extern Kind *btlChrParams;
 extern Skill *D_00161B10;
-extern f32 D_00165E48[];
-extern s32 D_00165E78[];
-extern f32 D_00165EA8[];
-extern f32 D_00165ED8[];
-extern s32 D_00165F08[];
+extern f32 btlUnitKnockbackScale[];
+extern s32 btlUnitSpTakeBonus[];
+extern f32 btlUnitHpDrainRate[];
+extern f32 btlUnitMpDrainRate[];
+extern s32 btlUnitSpAttackBonus[];
 extern s32 D_00165F38[];
 extern s32 D_00165F68[];
 extern s32 D_00165F98[];
-extern s32 D_00165FC8[];
-extern f32 D_00165FF8[];
-extern f32 D_00166028[];
-extern f32 D_00166058[];
-extern f32 D_00166088[];
-extern s32 D_001660B8[];
-extern f32 D_001660E8[];
-extern f32 D_00166118[];
-extern f32 D_00166128[];
-extern f32 D_00166138[];
-extern f32 D_00166148[];
-extern f32 D_00166158[];
-extern f32 D_00166168[];
+extern s32 btlUnitDamageIgnore[];
+extern f32 btlUnitHpRegen[];
+extern f32 btlUnitSpCostRate[];
+extern f32 btlUnitMpCostRate[];
+extern f32 btlUnitCounterChance[];
+extern s32 btlUnitPendingReflect[];
+extern f32 btlUnitMpRegen[];
+extern f32 btlUnitEvadeCounterChance[];
+extern f32 btlUnitTargetDraw[];
+extern f32 btlUnitMpAbsorb[];
+extern f32 btlUnitCastBonus[];
+extern f32 btlUnitRecoveryBonus[];
+extern f32 btlUnitItemRecoveryCut[];
 extern s32 D_00166178[];
 extern s32 D_00166188[];
 extern s32 D_00166198[];
 extern u8 *gItems;
-extern void func_0014A140(Actor *, Sheet *, s32);
+extern void BtlUnitAbilityApply(Actor *, Sheet *, s32);
 
-void func_0014A520(Actor *actor, Sheet *sheet, Level *level) {
+void ActorCalcPartySheet(Actor *actor, Sheet *sheet, Level *level) {
     Gear *gear;
     Skill *skill;
     Kind *kind;
@@ -160,32 +160,32 @@ void func_0014A520(Actor *actor, Sheet *sheet, Level *level) {
     sheet->unk120 = 2;
     sheet->status[0] = sheet->status[1] = sheet->status[2] = sheet->status[3] = sheet->status[4] = sheet->status[5] = sheet->status[6] = sheet->status[7] = 0;
     sheet->unkC0 = 0;
-    kind = &D_00161B00[actor->data->kind - 1];
+    kind = &btlChrParams[actor->data->kind - 1];
     sheet->evade = (100 - kind->evade) / 100.0f;
     sheet->unkD4 = kind->unk2F;
     sheet->unkD8 = kind->unk30;
-    D_00165E78[actor->index] = 0;
-    D_00165E48[actor->index] = 1.0f;
-    D_00165F08[actor->index] = 0;
-    D_00165EA8[actor->index] = 0;
-    D_00165ED8[actor->index] = 0;
+    btlUnitSpTakeBonus[actor->index] = 0;
+    btlUnitKnockbackScale[actor->index] = 1.0f;
+    btlUnitSpAttackBonus[actor->index] = 0;
+    btlUnitHpDrainRate[actor->index] = 0;
+    btlUnitMpDrainRate[actor->index] = 0;
     D_00165F38[actor->index] = 0;
     D_00165F68[actor->index] = 0;
-    D_00165FC8[actor->index] = 0;
+    btlUnitDamageIgnore[actor->index] = 0;
     D_00165F98[actor->index] = 0;
-    D_001660B8[actor->index] = 0;
-    D_00166028[actor->index] = 1.0f;
-    D_00166058[actor->index] = 1.0f;
-    D_00165FF8[actor->index] = 0;
-    D_00166088[actor->index] = 0;
-    D_001660E8[actor->index] = 0;
-    D_00166118[actor->index] = 0;
+    btlUnitPendingReflect[actor->index] = 0;
+    btlUnitSpCostRate[actor->index] = 1.0f;
+    btlUnitMpCostRate[actor->index] = 1.0f;
+    btlUnitHpRegen[actor->index] = 0;
+    btlUnitCounterChance[actor->index] = 0;
+    btlUnitMpRegen[actor->index] = 0;
+    btlUnitEvadeCounterChance[actor->index] = 0;
     D_00166178[actor->index] = 0;
-    D_00166128[actor->index] = 0;
-    D_00166138[actor->index] = 0;
-    D_00166188[actor->index] = D_00166148[actor->index] = 0;
-    D_00166158[actor->index] = 0;
-    D_00166168[actor->index] = 0;
+    btlUnitTargetDraw[actor->index] = 0;
+    btlUnitMpAbsorb[actor->index] = 0;
+    D_00166188[actor->index] = btlUnitCastBonus[actor->index] = 0;
+    btlUnitRecoveryBonus[actor->index] = 0;
+    btlUnitItemRecoveryCut[actor->index] = 0;
     D_00166198[actor->index] = 0;
     for (i = 0; i < 5; i++) {
         if (sheet->items[i] > 0) {
@@ -211,7 +211,7 @@ void func_0014A520(Actor *actor, Sheet *sheet, Level *level) {
             sheet->status[6] += gear->status[6];
             sheet->status[7] += gear->status[7];
             if (gear->ability != 0) {
-                func_0014A140(actor, sheet, gear->ability);
+                BtlUnitAbilityApply(actor, sheet, gear->ability);
             }
         }
     }
@@ -251,31 +251,31 @@ void func_0014A520(Actor *actor, Sheet *sheet, Level *level) {
                 sheet->unkD8 += sheet->levels[i_n1] * 15;
                 break;
             case 12:
-                D_00166118[actor->index] += sheet->levels[i_n1] * 0.2f;
+                btlUnitEvadeCounterChance[actor->index] += sheet->levels[i_n1] * 0.2f;
                 break;
             case 13:
-                D_00165E48[actor->index] -= sheet->levels[i_n1] * 0.1f;
-                if (D_00165E48[actor->index] < 0.0f) {
-                    D_00165E48[actor->index] = 0.0f;
+                btlUnitKnockbackScale[actor->index] -= sheet->levels[i_n1] * 0.1f;
+                if (btlUnitKnockbackScale[actor->index] < 0.0f) {
+                    btlUnitKnockbackScale[actor->index] = 0.0f;
                 }
                 break;
             case 14:
-                D_00165E78[actor->index] += sheet->levels[i_n1];
+                btlUnitSpTakeBonus[actor->index] += sheet->levels[i_n1];
                 break;
             case 15:
-                D_00166128[actor->index] += sheet->levels[i_n1] * 0.2f;
+                btlUnitTargetDraw[actor->index] += sheet->levels[i_n1] * 0.2f;
                 break;
             case 16:
-                D_00166138[actor->index] += sheet->levels[i_n1] * 0.01f;
+                btlUnitMpAbsorb[actor->index] += sheet->levels[i_n1] * 0.01f;
                 break;
             case 17:
-                D_00166148[actor->index] += sheet->levels[i_n1] * 0.05f;
+                btlUnitCastBonus[actor->index] += sheet->levels[i_n1] * 0.05f;
                 break;
             case 18:
-                D_00166158[actor->index] += sheet->levels[i_n1] * 0.05f;
+                btlUnitRecoveryBonus[actor->index] += sheet->levels[i_n1] * 0.05f;
                 break;
             case 19:
-                D_00166168[actor->index] += sheet->levels[i_n1] * 0.1f;
+                btlUnitItemRecoveryCut[actor->index] += sheet->levels[i_n1] * 0.1f;
                 break;
             case 20:
                 sheet->unkC0 += sheet->levels[i_n1];

@@ -64,20 +64,20 @@ typedef struct  {
     u8 unk124[0x130];
 } Actor;
 extern Actor btlUnits[];
-extern s32 func_00158A78(Actor *);
-extern void *func_0010F410(s32);
-extern void func_0010C1B0(Actor *);
+extern s32 BtlEnemyMoveBegin(Actor *);
+extern void *BattleAlloc(s32);
+extern void BtlUnitTurnToTarget(Actor *);
 extern void func_00159540(Actor *);
-extern f32 func_0010C130(Actor *, s32, s32);
+extern f32 BtlMotionKeyTime(Actor *, s32, s32);
 extern void EffectLoad(s32, Actor *, f32);
 extern s32 KeyListFind(Actor *, s32, s32 *);
-extern void func_0015E058(void);
+extern void EffectAdvanceStep(void);
 extern void BattleFree(void *);
-extern void func_0011A2C8(Actor *, s32);
-extern void func_0011A400(s32);
+extern void BtlUnitSetState(Actor *, s32);
+extern void BtlSchedActFinish(s32);
 extern void SoundSetVolume(s32, s32, s32);
 
-void func_00159168(Actor *actor) {
+void ActionEnemyCastMove(Actor *actor) {
     Work *work = actor->work;
     ActorData *data = actor->data;
     Actor *target = btlUnits;
@@ -86,15 +86,15 @@ void func_00159168(Actor *actor) {
         case 0:
             switch (actor->step) {
             case 0:
-                if (func_00158A78(actor) == 0) {
+                if (BtlEnemyMoveBegin(actor) == 0) {
                 break;
             }
-                work = func_0010F410(0x10);
+                work = BattleAlloc(0x10);
                 work->pending = 1;
                 actor->work = work;
                 actor->step++;
             case 1:
-                func_0010C1B0(actor);
+                BtlUnitTurnToTarget(actor);
                 func_00159540(actor);
                 if (work->pending == 0) {
                 actor->step = 0;
@@ -108,7 +108,7 @@ void func_00159168(Actor *actor) {
             s32 old = actor->unk30;
             f32 frame;
             actor->unk30 = work->unk8;
-            frame = func_0010C130(actor, 3, 0);
+            frame = BtlMotionKeyTime(actor, 3, 0);
             actor->unk30 = old;
             EffectLoad(actor->move, actor, frame);
             if (actor->target != actor->index) {
@@ -134,7 +134,7 @@ void func_00159168(Actor *actor) {
                 actor->step++;
             case 1:
                 if (KeyListFind(actor, 3, 0) != 0) {
-                func_0015E058();
+                EffectAdvanceStep();
             }
                 do {
             }
@@ -161,8 +161,8 @@ void func_00159168(Actor *actor) {
             actor->unkC0 = 1;
             actor->charge = data->skills[actor->skill].time * 0.0001f;
             actor->goal = actor->position;
-            func_0011A2C8(actor, 0x80);
-            func_0011A400(actor->index);
+            BtlUnitSetState(actor, 0x80);
+            BtlSchedActFinish(actor->index);
             do {
             SoundSetVolume(0x7E, 0xFF, 0xF5);
         }

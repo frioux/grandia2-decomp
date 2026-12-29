@@ -3,11 +3,11 @@
 
 extern void *_impure_ptr;
 
-void func_0029BA28(s32 arg0) {
+void srand(s32 arg0) {
     *(s32 *)((u8 *)(_impure_ptr) + 0x58) = arg0;
 }
 
-s32 func_0029BA38(void) {
+s32 rand(void) {
     s32 temp_v1;
 
     temp_v1 = (*(s32 *)((u8 *)(_impure_ptr) + 0x58) * 0x41C64E6D) + 0x3039;

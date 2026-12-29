@@ -30,21 +30,21 @@ extern void ShopCardsPreset(u32 preset);
 extern u8 *gTextWork;
 extern u8 *gTextTexInfo;
 extern s32 gMenuFrame;
-extern s8 D_00238488;
+extern s8 gShopOpenStep;
 extern NJS_TEXLIST gMenuTextTexList;
 extern TexName gMenuTextTexNames[];
 extern u8 *gMenuPartyChanges;
 extern u8 *gMovingWindows;
 extern u8 *gShopCards;
 extern u8 *gMenuItemLists;
-extern u8 *D_00246C10;
+extern u8 *gShopWorkBlock;
 
 /* the steps of opening the shop, one a frame; true when it is open */
 s32 ShopOpenStep(void) {
     s32 i;
     u8 *p;
 
-    switch (D_00238488) {
+    switch (gShopOpenStep) {
     case 2:
         MenuFreeTextures(0x10);
         gMenuFrame = 0;
@@ -69,18 +69,18 @@ s32 ShopOpenStep(void) {
         gMenuTextTexList.textures = gMenuTextTexNames;
         gMenuTextTexList.count = 0x1C;
         MenuLoadTexture(&gMenuTextTexList);
-        D_00238488 += 1;
+        gShopOpenStep += 1;
         break;
     case 3:
         MenuBackgroundInit(1);
         MenuLoadFaceTextures(1);
-        D_00238488++;
+        gShopOpenStep++;
         break;
     case 4:
-        D_00246C10 = FieldHeapAlloc(0x1680);
-        sysMemset(D_00246C10, 0, 0x1680);
+        gShopWorkBlock = FieldHeapAlloc(0x1680);
+        sysMemset(gShopWorkBlock, 0, 0x1680);
         sysMemset(&gShopCursor, 0, 0x30);
-        p = D_00246C10;
+        p = gShopWorkBlock;
         gMenuItemLists = p;
         p += 0x1400;
         gMenuPartyChanges = p;
@@ -88,18 +88,18 @@ s32 ShopOpenStep(void) {
         gMovingWindows = p;
         p += 0x140;
         gShopCards = p;
-        D_00238488++;
+        gShopOpenStep++;
         break;
     case 5:
         ShopCardsPreset(0);
         ShopWindowsPreset(0);
     case 0:
     case 1:
-        D_00238488++;
+        gShopOpenStep++;
         break;
     }
-    if (D_00238488 == 6) {
-        D_00238488 = 0;
+    if (gShopOpenStep == 6) {
+        gShopOpenStep = 0;
         return 1;
     }
     return 0;

@@ -7,8 +7,8 @@ s32 dpdiv(s64, s32);
 f32 dptofp(s32);
 s32 thVec4DotToW();
 s32 thVec4LengthSqToW(f32 *);
-s32 func_00271430(f32 *);
-s32 func_00271468(f32 *, f32 *);
+s32 thVec4LengthSqToWCopy(f32 *);
+s32 thVec4DotToWCopy(f32 *, f32 *);
 s32 sqrt(s32);
 extern f32 D_002E82A0;
 extern f32 D_002E8320;
@@ -264,7 +264,7 @@ void func_002714B0(void *arg0) {
     sp24 = sp10C;
     sp28 = sp110;
     sp2C = 0.0f;
-    func_00271430(&sp20);
+    thVec4LengthSqToWCopy(&sp20);
     temp_f24 = *((f32 *) (((s8 *) var_s5) + 0));
     temp_s5 = var_s5 + 4;
     __extendsfdf2(sp2C);
@@ -408,7 +408,7 @@ void func_002714B0(void *arg0) {
     sp74 = sp10C;
     sp78 = sp110;
     sp7C = 0.0f;
-    func_00271430(&sp70);
+    thVec4LengthSqToWCopy(&sp70);
     temp_f21_2 = -(((f32) var_f21) / temp_f22);
     temp_f24_3 = *((f32 *) (((s8 *) temp_s6) + 0));
     temp_s6_2 = temp_s6 + 4;
@@ -438,7 +438,7 @@ void func_002714B0(void *arg0) {
     spA4 = sp10C;
     spA8 = sp110;
     spAC = 0.0f;
-    func_00271468(&sp90, &spA0);
+    thVec4DotToWCopy(&sp90, &spA0);
     temp_f20_3 = -spAC;
     if (temp_f20_3 <= 0.0f) {
         goto block_14;

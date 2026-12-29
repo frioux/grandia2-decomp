@@ -1,7 +1,7 @@
 #include "common.h"
 #include "slots.h"
 
-void func_0010AF20(void *arg0, s32 arg1) {
+void BtlSortListAlloc(void *arg0, s32 arg1) {
     s32 temp_v0;
 
     (*(s32 *)((u8 *)(arg0) + 0)) = memAlloc(arg1 * 8);

@@ -2,7 +2,7 @@
 #include "field_border.h"
 #include "field_debug.h"
 
-extern s32 D_00236BC8;
+extern s32 gDebugShowMapWalls;
 extern s32 MapWallGetCount(void);
 extern s32 MapWallGet(s32);
 
@@ -10,7 +10,7 @@ void DebugDrawMapWalls(void) {
     s32 count;
     s32 i;
 
-    if (D_00236BC8 != 0) {
+    if (gDebugShowMapWalls != 0) {
         count = MapWallGetCount();
         for (i = 0; i < count; i++) {
             s32 *entry = (s32 *)MapWallGet(i);
@@ -63,10 +63,10 @@ typedef struct {
     u8 *parts; /* 0x2C: the model pointers, then every 0x10 */
 } Character;
 
-extern s32 D_00236BE0; /* row */
-extern f32 D_00236BE4[]; /* scale */
-extern s32 D_00236BE8; /* cursor line */
-extern s32 D_00236BEC; /* character shown */
+extern s32 gDebugChrCursor; /* row */
+extern f32 gDebugChrScale[]; /* scale */
+extern s32 gDebugChrCursorLine; /* cursor line */
+extern s32 gDebugChrIndex; /* character shown */
 extern s32 ChrTenantGetCount(void);
 extern Character *ChrTenantGetChecked(s32);
 
@@ -84,42 +84,42 @@ void DebugCharacterPage(void) {
     count = ChrTenantGetCount();
     if (gFieldPad->held & 0x200) {
         if (gFieldPad->pressed & 0x10) {
-            D_00236BE0 -= 1;
+            gDebugChrCursor -= 1;
         }
         if ((pressed = gFieldPad->pressed) & 0x20) {
-            D_00236BE0 += 1;
+            gDebugChrCursor += 1;
         }
-        if (D_00236BE0 >= 2) {
-            D_00236BE0 = 0;
+        if (gDebugChrCursor >= 2) {
+            gDebugChrCursor = 0;
         }
-        if (D_00236BE0 < 0) {
-            D_00236BE0 = 1;
+        if (gDebugChrCursor < 0) {
+            gDebugChrCursor = 1;
         }
-        switch (D_00236BE0) {
+        switch (gDebugChrCursor) {
         case 0:
-            D_00236BE8 = 0;
+            gDebugChrCursorLine = 0;
             if (pressed & 0x40) {
-                D_00236BEC -= 1;
+                gDebugChrIndex -= 1;
             }
             if (pressed & 0x80) {
-                D_00236BEC += 1;
+                gDebugChrIndex += 1;
             }
-            if (D_00236BEC >= count) {
-                D_00236BEC = count - 1;
+            if (gDebugChrIndex >= count) {
+                gDebugChrIndex = count - 1;
             }
-            if (D_00236BEC < 0) {
-                D_00236BEC = 0;
+            if (gDebugChrIndex < 0) {
+                gDebugChrIndex = 0;
             }
             break;
         case 1:
-            D_00236BE8 = 0x11;
+            gDebugChrCursorLine = 0x11;
             if (pressed & 0x40) {
                 changed = 1;
-                D_00236BE4[0] -= 0.1f;
+                gDebugChrScale[0] -= 0.1f;
             }
             if (pressed & 0x80) {
                 changed = 1;
-                D_00236BE4[0] += 0.1f;
+                gDebugChrScale[0] += 0.1f;
             }
             break;
         }
@@ -129,30 +129,30 @@ void DebugCharacterPage(void) {
             if (character->flags & 0x10) {
                 Model *body = character->model;
 
-                body->scale[0] = D_00236BE4[0];
+                body->scale[0] = gDebugChrScale[0];
                 body->flags &= ~4;
-                body->scale[1] = D_00236BE4[0];
-                body->scale[2] = D_00236BE4[0];
+                body->scale[1] = gDebugChrScale[0];
+                body->scale[2] = gDebugChrScale[0];
                 if (character->parts != NULL) {
                     for (k = 0; k < 3; k++) {
                         model = *(Model **)(character->parts + 0x2C + k * 0x10);
                         if (model != NULL) {
-                            model->scale[0] = D_00236BE4[0];
+                            model->scale[0] = gDebugChrScale[0];
                             model->flags &= ~4;
-                            model->scale[1] = D_00236BE4[0];
-                            model->scale[2] = D_00236BE4[0];
+                            model->scale[1] = gDebugChrScale[0];
+                            model->scale[2] = gDebugChrScale[0];
                         }
                     }
                 }
             }
         }
     }
-    character = ChrTenantGetChecked(D_00236BEC);
+    character = ChrTenantGetChecked(gDebugChrIndex);
     motion = (Motion *)character->parts;
     njPrint(0xA0002, STR_0023EF18);
-    njPrintC((D_00236BE8 + 5) | 0x10000, STR_0023EF28);
+    njPrintC((gDebugChrCursorLine + 5) | 0x10000, STR_0023EF28);
     njPrint(0xA0003, STR_0023EF30, count);
-    njPrint(0x20005, STR_0023EF40, D_00236BEC);
+    njPrint(0x20005, STR_0023EF40, gDebugChrIndex);
     if (character != NULL) {
         njPrint(0x20006, STR_0023EF50, character->id);
         njPrint(0x20007, STR_0023EF60, character->unk4);
@@ -174,7 +174,7 @@ void DebugCharacterPage(void) {
         if (motion != NULL) {
             njPrint(0x20015, STR_0023F070, motion->unk8);
         }
-        njPrint(0x20016, STR_0023F080, D_00236BE4[0]);
+        njPrint(0x20016, STR_0023F080, gDebugChrScale[0]);
         if (character->parts != NULL) {
             for (i = 0; i < 4; i++) {
                 njPrint((i + 0x17) | 0x20000, STR_0023F090, i, *(u8 *)((s32)character->parts + (i << 4) + 0x19));

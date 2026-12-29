@@ -25,9 +25,9 @@ void func_010000C8(s32 a0, s32 a1) {
             M(s32, a0, 0xe8) = func_0100B918;
             break;
         default:
-            func_0014E698(a0, a1);
+            BtlChrStateSetHandler(a0, a1);
         }
         return;
     }
-    func_0014E698(a0, a1);
+    BtlChrStateSetHandler(a0, a1);
 }

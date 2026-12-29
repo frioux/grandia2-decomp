@@ -9,15 +9,15 @@ extern u16 D_0017FACC;
 extern u16 D_0017FACE;
 extern u8 D_0017FAD0;
 extern u16 D_0017FAD2;
-extern u16 *D_00182870;
-extern u16 *D_00182874;
+extern u16 *gTextWork;
+extern u16 *gTextTileMap;
 extern u16 *D_00182878;
-extern u8 *D_0018287C;
-extern u8 D_0018288C;
-extern s32 D_00183184;
+extern u8 *gFontGlyphs;
+extern u8 gTextColor;
+extern s32 gTextMapSelect;
 extern u16 *D_00183188;
 
-void func_0017A638(u16 code, s32 stride, s32 x, s32 y) {
+void FontDrawGlyph(u16 code, s32 stride, s32 x, s32 y) {
     Target17A638 target;
     int new_var;
     u8 *glyph;
@@ -34,7 +34,7 @@ void func_0017A638(u16 code, s32 stride, s32 x, s32 y) {
     s32 new_var2;
     s32 more;
     u8 bits;
-    D_00183184 = 0;
+    gTextMapSelect = 0;
     if (code == 0x20) {
         width = 0xC;
         total = 0x120;
@@ -43,7 +43,7 @@ void func_0017A638(u16 code, s32 stride, s32 x, s32 y) {
         total = 0x240;
     }
     D_0017FACC = 0;
-    switch (D_0018288C & 0xF) {
+    switch (gTextColor & 0xF) {
         case 0:
             D_0017FACC = 6;
             break;
@@ -82,7 +82,7 @@ void func_0017A638(u16 code, s32 stride, s32 x, s32 y) {
             break;
     }
     D_0017FACE = 0;
-    switch (D_0018288C & 0xF0) {
+    switch (gTextColor & 0xF0) {
         case 0x00:
             D_0017FACE = 6;
             break;
@@ -121,9 +121,9 @@ void func_0017A638(u16 code, s32 stride, s32 x, s32 y) {
             break;
     }
     if (code >= 0x100) {
-        glyph = (D_0018287C + (((code & 0xFF) - 0x20) * (total >> 3))) + (((total >> 3) * 0xD0) * (((code & 0xF00) >> 8) + 1));
+        glyph = (gFontGlyphs + (((code & 0xFF) - 0x20) * (total >> 3))) + (((total >> 3) * 0xD0) * (((code & 0xF00) >> 8) + 1));
     } else {
-        glyph = D_0018287C + ((code - 0x20) * (total >> 3));
+        glyph = gFontGlyphs + ((code - 0x20) * (total >> 3));
     }
     column = 0;
     pixels = 0;
@@ -134,16 +134,16 @@ void func_0017A638(u16 code, s32 stride, s32 x, s32 y) {
         limit = D_00183188;
         dst = (base + y) + x;
     } else
-        if (D_00183184 == 1) {
+        if (gTextMapSelect == 1) {
         do {
         }
         while (0);
-        base = D_00182874;
+        base = gTextTileMap;
         limit = D_00182878;
         dst = (base + y) + x;
     } else {
-        base = D_00182870;
-        limit = D_00182874;
+        base = gTextWork;
+        limit = gTextTileMap;
         dst = (base + y) + x;
     }
     new_var2 = stride;
@@ -172,7 +172,7 @@ void func_0017A638(u16 code, s32 stride, s32 x, s32 y) {
                     new_var = -1;
                     switch (D_0017FAD0) {
                         case 1:
-                            if ((edge >= D_00182870) && (edge < D_00183188)) {
+                            if ((edge >= gTextWork) && (edge < D_00183188)) {
                             *edge = 0xF000;
                             if (dst[-1] != D_0017FACC) {
                                 dst[new_var] = 0xF000;
@@ -188,7 +188,7 @@ void func_0017A638(u16 code, s32 stride, s32 x, s32 y) {
                             }
                         }
                         case 0:
-                            if ((shadow >= D_00182870) && (shadow < D_00183188)) {
+                            if ((shadow >= gTextWork) && (shadow < D_00183188)) {
                             *shadow = 0xF000;
                         }
                             break;

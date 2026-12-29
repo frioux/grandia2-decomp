@@ -2,10 +2,10 @@
 #include "field_debug.h"
 #include "slots.h"
 
-extern s16 D_00236C46;
+extern s16 gDebugCamScriptMode;
 extern s16 gDebugCamScriptCount; /* entries */
 extern s16 gDebugCamScriptTop; /* first one shown */
-extern s16 D_00236C52; /* the one picked */
+extern s16 gDebugCamScriptPicked; /* the one picked */
 extern s8 gDebugCamScriptMarks[];
 extern s32 DebugCamScriptNthCommand(s32);
 extern s32 DebugCamScriptFormatCommand(char *, s32);
@@ -27,7 +27,7 @@ void DebugCamScriptListDraw(void) {
 
         (*(void (**)(char *, const char *, ...))sprintfSlot)(line, STR_0023F398, n + 1);
         entry = DebugCamScriptFormatCommand(line + 4, entry);
-        if (D_00236C46 == 2 && n == D_00236C52) {
+        if (gDebugCamScriptMode == 2 && n == gDebugCamScriptPicked) {
             njPrintColor(0xFFC04040);
             njPrint((i + 9) | 0x10000, line);
             njPrintColor(0xFFC0C0C0);
@@ -41,8 +41,8 @@ void DebugCamScriptListDraw(void) {
     }
 }
 
-extern s16 D_00236C56;
-extern s32 *D_00246720;
+extern s16 gDebugCamScriptArgCount;
+extern s32 *gDebugCamScriptCommand;
 extern s8 gScriptArgKinds[];
 extern void CamScriptFormatArg(char *, s32, s32);
 
@@ -50,13 +50,13 @@ extern void CamScriptFormatArg(char *, s32, s32);
 void DebugCamScriptArgsDraw(void) {
     char line[64];
     char value[16];
-    s32 *values = D_00246720;
+    s32 *values = gDebugCamScriptCommand;
     s32 i;
 
-    for (i = 0; i < D_00236C56; i++) {
+    for (i = 0; i < gDebugCamScriptArgCount; i++) {
         (*(void (**)(char *, const char *, ...))sprintfSlot)(line, STR_0023F3A0, i + 1);
         CamScriptFormatArg(value, values[i + 1], gScriptArgKinds[i]);
-        (*(void (**)(char *, char *))func_0029C1D0Slot)(line, value);
+        (*(void (**)(char *, char *))strcatSlot)(line, value);
         njPrint((i + 0x18) | 0x30000, line);
     }
 }

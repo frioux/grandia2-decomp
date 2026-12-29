@@ -28,13 +28,13 @@ typedef struct {
     u8 pad4[0x1C];
 } Unk16F0F8;
 
-extern Unk16E9D8 D_0016E9D8[];
+extern Unk16E9D8 fxCastAuras[];
 extern Unk16EA98 D_0016EA98[];
-extern f32 D_00165D70[];
-extern Unk16F098 D_0016F098[];
-extern Unk16F0F8 D_0016F0F8[];
+extern f32 fxStatusIconAlpha[];
+extern Unk16F098 fxFailLabels[];
+extern Unk16F0F8 fxStoredDamageMarks[];
 
-void UnitEffectsReset(void) {
+void FxUnitInit(void) {
     s32 i;
     s32 j;
     Unk16EA98 *row;
@@ -43,8 +43,8 @@ void UnitEffectsReset(void) {
     Unk16F0F8 *slot;
 
     for (i = 0; i < 12; i++) {
-        D_0016E9D8[i].state = 0;
-        D_0016E9D8[i].data = NULL;
+        fxCastAuras[i].state = 0;
+        fxCastAuras[i].data = NULL;
     }
     row = D_0016EA98;
     entry = row->e;
@@ -59,13 +59,13 @@ void UnitEffectsReset(void) {
         row->last.unk0 = 0;
     }
     for (i = 0; i < 12; i++) {
-        D_00165D70[i] = 1.0f;
+        fxStatusIconAlpha[i] = 1.0f;
     }
-    anim = D_0016F098;
+    anim = fxFailLabels;
     for (i = 0; i < 12; i++) {
         (anim++)->unk0 = -1;
     }
-    slot = D_0016F0F8;
+    slot = fxStoredDamageMarks;
     for (i = 0; i < 12; i++) {
         (slot++)->unk0 = 0;
     }

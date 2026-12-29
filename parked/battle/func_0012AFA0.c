@@ -1,4 +1,4 @@
-/* Parked: score 2725. Loads a battle's stage; D_001655C8 is kept in another register and the stack differs. */
+/* Parked: score 2725. Loads a battle's stage; btlStageSetup is kept in another register and the stack differs. */
 #include "common.h"
 #include "slots.h"
 
@@ -29,28 +29,28 @@ typedef struct  {
 typedef struct  {
     s32 words[11];
 } Object0012AFA0;
-extern Setup0012AFA0 D_001655C8;
+extern Setup0012AFA0 btlStageSetup;
 extern s32 btlStartMode;
-extern s32 *D_00161878;
-extern Camera0012AFA0 D_001655E8;
-extern Stage0012AFA0 D_0016D8E8;
+extern s32 *btlWorkBuffer;
+extern Camera0012AFA0 envStageParam;
+extern Stage0012AFA0 envStage;
 extern s32 gSpecialBattle;
-extern s32 D_00161884;
-extern s32 D_00165D48;
-extern s32 D_00161AA0;
-extern s32 D_00161AA4;
-extern s32 D_00161AA8;
+extern s32 btlAbortStatus;
+extern s32 effectTableMisses;
+extern s32 btlFogColor;
+extern s32 btlFogNear;
+extern s32 btlFogFar;
 extern s32 ArchiveRead();
 extern u8 *PackEntry();
-extern void *func_0010F410();
-extern void *func_0010F748(s32 **stream);
+extern void *BattleAlloc();
+extern void *BtlChunkUnpackAlloc(s32 **stream);
 extern s32 EffectTableFind();
-extern void func_0012ABE0(void);
+extern void EnvStageBoundsInit(void);
 extern void func_00128FB0(void);
-extern void func_0012BB50(void);
-extern void func_0012BC50(void);
+extern void EnvSkyLoad(void);
+extern void EnvSkyInit(void);
 
-void func_0012AFA0(void) {
+void EnvStageLoad(void) {
     struct  {
         s32 first[4];
         s32 *cursor;
@@ -64,38 +64,38 @@ void func_0012AFA0(void) {
     u32 j;
     s32 n;
     s32 n_b;
-    if (D_001655C8.set <= 0) {
-        D_001655C8.set = 1;
+    if (btlStageSetup.set <= 0) {
+        btlStageSetup.set = 1;
     }
     if (btlStartMode == 0) {
-        if (!ArchiveRead(7, D_001655C8.set, D_00161878)) {
+        if (!ArchiveRead(7, btlStageSetup.set, btlWorkBuffer)) {
             return;
         }
     }
-    entry = PackEntry(D_00161878, 0);
-    D_001655E8 = *((Camera0012AFA0 *) (entry + (D_001655C8.view * 0x58)));
+    entry = PackEntry(btlWorkBuffer, 0);
+    envStageParam = *((Camera0012AFA0 *) (entry + (btlStageSetup.view * 0x58)));
     for (n_b = 0; n_b < 2; n_b++) {
-        work.cursor = (s32 *) (PackEntry(D_00161878, n_b + 1, j) + 8);
-        D_0016D8E8.lists[n_b].count = *work.cursor;
-        D_0016D8E8.lists[n_b].items = func_0010F410((*work.cursor) * (sizeof(Item0012AFA0)), 0);
+        work.cursor = (s32 *) (PackEntry(btlWorkBuffer, n_b + 1, j) + 8);
+        envStage.lists[n_b].count = *work.cursor;
+        envStage.lists[n_b].items = BattleAlloc((*work.cursor) * (sizeof(Item0012AFA0)), 0);
         work.cursor++;
-        for (j = 0; j < D_0016D8E8.lists[n_b].count; j++) {
-            D_0016D8E8.lists[n_b].items[j].unk8 = *(work.cursor++);
+        for (j = 0; j < envStage.lists[n_b].count; j++) {
+            envStage.lists[n_b].items[j].unk8 = *(work.cursor++);
         }
-        D_0016D8E8.textures[n_b] = func_0010F748(&work.cursor);
+        envStage.textures[n_b] = BtlChunkUnpackAlloc(&work.cursor);
     }
     if ((btlStartMode == 0) || (gSpecialBattle < 0x65)) {
-        if (!ArchiveRead(8, D_001655C8.set, D_00161878)) {
+        if (!ArchiveRead(8, btlStageSetup.set, btlWorkBuffer)) {
             return;
         }
-        D_0016D8E8.modelCount = *D_00161878;
-        D_0016D8E8.models = func_0010F410((*D_00161878) * 0xC);
-        objects = (*((Object0012AFA0 *(**)(s32)) memAllocSlot))((*D_00161878) * (sizeof(Object0012AFA0)));
+        envStage.modelCount = *btlWorkBuffer;
+        envStage.models = BattleAlloc((*btlWorkBuffer) * 0xC);
+        objects = (*((Object0012AFA0 *(**)(s32)) memAllocSlot))((*btlWorkBuffer) * (sizeof(Object0012AFA0)));
         object = objects;
         {
-            u8 *model = D_0016D8E8.models;
-            for (i = 0; i < D_0016D8E8.modelCount; i++) {
-                (*((s32 (**)(Object0012AFA0 *, u8 *, s32, s32, s32)) njSetTextureInfoSlot))(object, PackEntry(D_00161878, i), 0, 0, 0);
+            u8 *model = envStage.models;
+            for (i = 0; i < envStage.modelCount; i++) {
+                (*((s32 (**)(Object0012AFA0 *, u8 *, s32, s32, s32)) njSetTextureInfoSlot))(object, PackEntry(btlWorkBuffer, i), 0, 0, 0);
                 found = (*((u32 *(**)(s32 *, s32 *, s32)) njLoadPvrHeaderSlot))(work.first, work.second, object->words[0]);
                 if (found != 0) {
                     found[-2] |= 0x8000;
@@ -106,25 +106,25 @@ void func_0012AFA0(void) {
             }
         }
         (*((s32 (**)(void *)) memFreeSlot))(objects);
-        (*((s32 (**)(void *)) njLoadTextureSlot))(&D_0016D8E8.models);
+        (*((s32 (**)(void *)) njLoadTextureSlot))(&envStage.models);
     }
-    func_0012BB50();
-    if (D_00161884 >= 0) {
-        D_00165D48 = 0;
+    EnvSkyLoad();
+    if (btlAbortStatus >= 0) {
+        effectTableMisses = 0;
         for (n = 0; n < 2; n++) {
-            for (j = 0; j < D_0016D8E8.lists[n].count; j++) {
+            for (j = 0; j < envStage.lists[n].count; j++) {
                 do {
                 }
                 while (0);
-                D_0016D8E8.lists[n].items[j].unk8 = EffectTableFind(D_0016D8E8.lists[n].items[j].unk8, n);
+                envStage.lists[n].items[j].unk8 = EffectTableFind(envStage.lists[n].items[j].unk8, n);
             }
         }
-        func_0012ABE0();
+        EnvStageBoundsInit();
         func_00128FB0();
-        func_0012BC50();
-        D_0016D8E8.ready = 1;
-        D_00161AA0 = D_001655E8.words[8];
-        D_00161AA4 = D_001655E8.words[9];
-        D_00161AA8 = D_001655E8.words[10];
+        EnvSkyInit();
+        envStage.ready = 1;
+        btlFogColor = envStageParam.words[8];
+        btlFogNear = envStageParam.words[9];
+        btlFogFar = envStageParam.words[10];
     }
 }

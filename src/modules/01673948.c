@@ -25,6 +25,6 @@ void func_01673948(s32 a0, s32 a1, s32 a2, s32 a3) {
     M(Block12, v10, 24) = *(Block12 *)a2;
     M(Block12, v10, 36) = *(Block12 *)a1;
     M(Block12, v10, 48) = *(Block12 *)a3;
-    M(s32, v10, 0x14) = PointTrailCreate((v10 + 24), 0, 24, 4, 0.0f, 3e+01f);
-    func_00130518(M(s32, v10, 0x14), 0xffa0a0ff, 0x6010e0);
+    M(s32, v10, 0x14) = FxTrailCreate((v10 + 24), 0, 24, 4, 0.0f, 3e+01f);
+    PointTrailSetColors(M(s32, v10, 0x14), 0xffa0a0ff, 0x6010e0);
 }

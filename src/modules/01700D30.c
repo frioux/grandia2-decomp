@@ -29,31 +29,31 @@ void func_01700D30(s32 a0, s32 a1) {
             } else {
                 SePlayHeld(0x7a3, (v8 + 16));
                 SePlayHeld(0x7a4, (v8 + 16));
-                M(s32, v8, 0x24) = func_001217A0((((1 << (*(s32 *)v8)) ^ 0xffff) | 0x10000));
-                M(s32, v8, 0x28) = func_001217A0((((1 << (*(s32 *)v8)) ^ 0xffff) | 0x10000));
-                func_00121A68(M(s32, v8, 0x24), (M(f32, v8, 0x10) + (M(f32, v8, 0x1c) * njCos(M(s32, v8, 0xc)))), M(f32, v8, 0x14), (M(f32, v8, 0x18) + (M(f32, v8, 0x1c) * njSin(M(s32, v8, 0xc)))));
-                func_00121A68(M(s32, v8, 0x28), (M(f32, v8, 0x10) + (M(f32, v8, 0x1c) * njCos(((M(s32, v8, 0xc)) + 0x8000)))), M(f32, v8, 0x14), (M(f32, v8, 0x18) + (M(f32, v8, 0x1c) * njSin(((M(s32, v8, 0xc)) + 0x8000)))));
-                func_00121AB0(M(s32, v8, 0x24), 1.0f);
-                func_00121AB0(M(s32, v8, 0x28), 1.0f);
+                M(s32, v8, 0x24) = EnvLightAlloc((((1 << (*(s32 *)v8)) ^ 0xffff) | 0x10000));
+                M(s32, v8, 0x28) = EnvLightAlloc((((1 << (*(s32 *)v8)) ^ 0xffff) | 0x10000));
+                EnvLightSetPosition(M(s32, v8, 0x24), (M(f32, v8, 0x10) + (M(f32, v8, 0x1c) * njCos(M(s32, v8, 0xc)))), M(f32, v8, 0x14), (M(f32, v8, 0x18) + (M(f32, v8, 0x1c) * njSin(M(s32, v8, 0xc)))));
+                EnvLightSetPosition(M(s32, v8, 0x28), (M(f32, v8, 0x10) + (M(f32, v8, 0x1c) * njCos(((M(s32, v8, 0xc)) + 0x8000)))), M(f32, v8, 0x14), (M(f32, v8, 0x18) + (M(f32, v8, 0x1c) * njSin(((M(s32, v8, 0xc)) + 0x8000)))));
+                EnvLightSetIntensity(M(s32, v8, 0x24), 1.0f);
+                EnvLightSetIntensity(M(s32, v8, 0x28), 1.0f);
                 if (!(M(s32, a1, 0x168))) {
-                    func_00121B18(M(s32, v8, 0x24), 1.0f, 0.3f, 1.0f, 0.6f);
-                    func_00121B18(M(s32, v8, 0x28), 1.0f, 0.3f, 1.0f, 0.6f);
+                    EnvLightSetColor(M(s32, v8, 0x24), 1.0f, 0.3f, 1.0f, 0.6f);
+                    EnvLightSetColor(M(s32, v8, 0x28), 1.0f, 0.3f, 1.0f, 0.6f);
                 } else {
-                    func_00121B18(M(s32, v8, 0x24), 1.0f, 0.2f, -0.1f, 1.8f);
-                    func_00121B18(M(s32, v8, 0x28), 1.0f, 0.2f, -0.1f, 1.8f);
+                    EnvLightSetColor(M(s32, v8, 0x24), 1.0f, 0.2f, -0.1f, 1.8f);
+                    EnvLightSetColor(M(s32, v8, 0x28), 1.0f, 0.2f, -0.1f, 1.8f);
                 }
-                func_00121B68(M(s32, v8, 0x24), (M(f32, v8, 0x1c) * 2.0f), (M(f32, v8, 0x1c) * 2.5f));
-                func_00121B68(M(s32, v8, 0x28), (M(f32, v8, 0x1c) * 2.0f), (M(f32, v8, 0x1c) * 2.5f));
+                EnvLightSetRange(M(s32, v8, 0x24), (M(f32, v8, 0x1c) * 2.0f), (M(f32, v8, 0x1c) * 2.5f));
+                EnvLightSetRange(M(s32, v8, 0x28), (M(f32, v8, 0x1c) * 2.0f), (M(f32, v8, 0x1c) * 2.5f));
                 M(s32, v8, 0x4) = 2;
             }
             break;
         case 2:
             M(s32, v8, 0xc) = ((M(s32, v8, 0xc)) + 0x444);
             v28 = (((M(s32, v8, 0xc)) + (M(s32, v8, 0xc))) & 0xffff);
-            func_00121AB0(M(s32, v8, 0x24), (((((f32)(syRand())) / 32768.0f) * 0.25f) + 0.75f));
-            func_00121AB0(M(s32, v8, 0x28), (((((f32)(syRand())) / 32768.0f) * 0.25f) + 0.75f));
-            func_00121A68(M(s32, v8, 0x24), (M(f32, v8, 0x10) + (M(f32, v8, 0x1c) * njCos(v28))), M(f32, v8, 0x14), (M(f32, v8, 0x18) + (M(f32, v8, 0x1c) * njSin(v28))));
-            func_00121A68(M(s32, v8, 0x28), (M(f32, v8, 0x10) + (M(f32, v8, 0x1c) * njCos((v28 + 0x8000)))), M(f32, v8, 0x14), (M(f32, v8, 0x18) + (M(f32, v8, 0x1c) * njSin((v28 + 0x8000)))));
+            EnvLightSetIntensity(M(s32, v8, 0x24), (((((f32)(syRand())) / 32768.0f) * 0.25f) + 0.75f));
+            EnvLightSetIntensity(M(s32, v8, 0x28), (((((f32)(syRand())) / 32768.0f) * 0.25f) + 0.75f));
+            EnvLightSetPosition(M(s32, v8, 0x24), (M(f32, v8, 0x10) + (M(f32, v8, 0x1c) * njCos(v28))), M(f32, v8, 0x14), (M(f32, v8, 0x18) + (M(f32, v8, 0x1c) * njSin(v28))));
+            EnvLightSetPosition(M(s32, v8, 0x28), (M(f32, v8, 0x10) + (M(f32, v8, 0x1c) * njCos((v28 + 0x8000)))), M(f32, v8, 0x14), (M(f32, v8, 0x18) + (M(f32, v8, 0x1c) * njSin((v28 + 0x8000)))));
             v20 = 0;
             v10 = (v8 + 44);
             v14 = (v8 + 0x142c);
@@ -100,10 +100,10 @@ void func_01700D30(s32 a0, s32 a1) {
             }
             M(s32, v8, 0xc) = ((M(s32, v8, 0xc)) + 0x444);
             v28 = (((M(s32, v8, 0xc)) + (M(s32, v8, 0xc))) & 0xffff);
-            func_00121AB0(M(s32, v8, 0x24), M(f32, v8, 0x20));
-            func_00121AB0(M(s32, v8, 0x28), M(f32, v8, 0x20));
-            func_00121A68(M(s32, v8, 0x24), (M(f32, v8, 0x10) + (M(f32, v8, 0x1c) * njCos(v28))), M(f32, v8, 0x14), (M(f32, v8, 0x18) + (M(f32, v8, 0x1c) * njSin(v28))));
-            func_00121A68(M(s32, v8, 0x28), (M(f32, v8, 0x10) + (M(f32, v8, 0x1c) * njCos((v28 + 0x8000)))), M(f32, v8, 0x14), (M(f32, v8, 0x18) + (M(f32, v8, 0x1c) * njSin((v28 + 0x8000)))));
+            EnvLightSetIntensity(M(s32, v8, 0x24), M(f32, v8, 0x20));
+            EnvLightSetIntensity(M(s32, v8, 0x28), M(f32, v8, 0x20));
+            EnvLightSetPosition(M(s32, v8, 0x24), (M(f32, v8, 0x10) + (M(f32, v8, 0x1c) * njCos(v28))), M(f32, v8, 0x14), (M(f32, v8, 0x18) + (M(f32, v8, 0x1c) * njSin(v28))));
+            EnvLightSetPosition(M(s32, v8, 0x28), (M(f32, v8, 0x10) + (M(f32, v8, 0x1c) * njCos((v28 + 0x8000)))), M(f32, v8, 0x14), (M(f32, v8, 0x18) + (M(f32, v8, 0x1c) * njSin((v28 + 0x8000)))));
             v1C = 0;
             v10 = (v8 + 44);
             v14 = (v8 + 0x142c);
@@ -123,8 +123,8 @@ void func_01700D30(s32 a0, s32 a1) {
             }
             if (v1C == 128) {
                 M(s32, v8, 0x4) = 0;
-                func_00121848(M(s32, v8, 0x24));
-                func_00121848(M(s32, v8, 0x28));
+                EnvLightFree(M(s32, v8, 0x24));
+                EnvLightFree(M(s32, v8, 0x28));
             }
             break;
         }
@@ -132,7 +132,7 @@ void func_01700D30(s32 a0, s32 a1) {
     }
     if (v18 == M(s32, a1, 0x160)) {
         CameraStart(1, 96, 0, 0);
-        func_0011DEB0(M(s32, a0, 0x18), 0);
+        BtlUnitHitAreaTargets(M(s32, a0, 0x18), 0);
         M(s32, a0, 0xc) = 0;
         M(s32, a0, 0x8)++;
     }

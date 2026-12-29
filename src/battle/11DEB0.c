@@ -25,11 +25,11 @@ extern Unit0011DEB0 btlUnits[];
 extern s32 btlActingUnit;
 extern s32 D_00164ECC;
 extern u32 btlUnitMask;
-extern void func_0011CE28(Move0011DEB0 *, Unit0011DEB0 *, s32);
-extern void func_0011E0F0(Unit0011DEB0 *, s32);
+extern void BtlHitResolve(Move0011DEB0 *, Unit0011DEB0 *, s32);
+extern void BtlUnitSetReactionHandler(Unit0011DEB0 *, s32);
 
 /* Applies a move to every unit in the fight, each struck from its own side. */
-void func_0011DEB0(Move0011DEB0 *move, s32 value) {
+void BtlUnitHitAreaTargets(Move0011DEB0 *move, s32 value) {
     Unit0011DEB0 *unit = btlUnits;
     u32 bit;
     f32 x;
@@ -63,15 +63,15 @@ void func_0011DEB0(Move0011DEB0 *move, s32 value) {
         if (btlUnitMask & bit) {
             if (unit->id == target) {
                 if (x == 0.0f && z == 0.0f) {
-                    func_0011CE28(move, unit, (s32)(atan2f(-unit->x, -unit->z) * 65536.0 / 6.283184));
+                    BtlHitResolve(move, unit, (s32)(atan2f(-unit->x, -unit->z) * 65536.0 / 6.283184));
                 } else {
-                    func_0011CE28(move, unit, move->facing + 0x8000);
+                    BtlHitResolve(move, unit, move->facing + 0x8000);
                 }
             } else {
-                func_0011CE28(move, unit, (s32)(atan2f(x - unit->x, z - unit->z) * 65536.0 / 6.283184));
+                BtlHitResolve(move, unit, (s32)(atan2f(x - unit->x, z - unit->z) * 65536.0 / 6.283184));
             }
             if (value != 0 && !(unit->flags & 4)) {
-                func_0011E0F0(unit, value);
+                BtlUnitSetReactionHandler(unit, value);
             }
             target = move->target;
         }

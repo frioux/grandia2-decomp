@@ -4,10 +4,10 @@
 
 extern SoundWork titleSndManager;
 
-extern void func_00184410(s32, s32, s32);
-extern void func_00183880(s32, s32);
+extern void SoundSetVolume(s32, s32, s32);
+extern void SoundLimitSet(s32, s32);
 
-void func_00184488(s32 bank, s32 volume, s32 time) {
+void SoundSetBankVolume(s32 bank, s32 volume, s32 time) {
     s32 i;
     SoundStatus status;
     Voice *voice;
@@ -18,8 +18,8 @@ void func_00184488(s32 bank, s32 volume, s32 time) {
         mSdGetStatus(voice->handle, &status);
         if (status.bank == bank) {
             voice->volume = volume;
-            func_00184410(voice->handle, volume, time);
+            SoundSetVolume(voice->handle, volume, time);
         }
     }
-    func_00183880(bank, volume);
+    SoundLimitSet(bank, volume);
 }

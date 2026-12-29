@@ -4,7 +4,7 @@ typedef struct {
     s32 v[8];
 } Ranks;
 
-extern Ranks D_002400F8;
+extern Ranks gMenuSortRankTable;
 
 /* bubble sorts `values` upwards */
 void MenuSortInts(s32 count, s32 *values) {
@@ -41,7 +41,7 @@ void MenuSortInts(s32 count, s32 *values) {
 
 /* Bubble sorts `order` by the rank of each value. */
 void MenuSortByRank(s32 count, s32 *order) {
-    Ranks rank = D_002400F8;
+    Ranks rank = gMenuSortRankTable;
     s32 n = count - 1;
     s32 last = -1;
     s32 i;

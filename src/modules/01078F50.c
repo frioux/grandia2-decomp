@@ -23,7 +23,7 @@ void func_01078F50(s32 a0) {
             njSetConstantMaterial(((u8 *)&v10));
         }
         njSetTexture(M(s32, a0, 0x24));
-        v20 = func_00122150((v4 + 76), a0);
+        v20 = EnvLightPickNearest((v4 + 76), a0);
         njPushMatrixEx();
         njTranslate(0, M(f32, v4, 0x4c), M(f32, v4, 0x50), M(f32, v4, 0x54));
         njRotateY(0, M(s32, v4, 0x5c));

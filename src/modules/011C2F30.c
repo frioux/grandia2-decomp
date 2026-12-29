@@ -52,7 +52,7 @@ void func_011C2F30(s32 a0, s32 a1) {
         }
         break;
     case 2:
-        func_0011DEB0(a0, 0);
+        BtlUnitHitAreaTargets(a0, 0);
         M(s32, a1, 0x1a4)++;
     case 3:
         if (!((func_011C33C0(a0, a1)) + (func_011C3890(a0, a1)))) {

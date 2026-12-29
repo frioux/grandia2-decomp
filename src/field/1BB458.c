@@ -8,10 +8,10 @@ typedef struct {
     u16 x;
     u16 y;
 } Arrow;
-extern Arrow D_00236DB0;
-extern s32 D_00246A80;
+extern Arrow gMsgArrow;
+extern s32 gMsgPageCursorFrame;
 extern NJS_TEXLIST gMenuTexList;
-extern NJS_TEXANIM D_002421B8;
+extern NJS_TEXANIM gMsgUiPartsAnim;
 
 /* the blinking arrow under a finished page of text */
 void MsgDrawPageCursor(void) {
@@ -32,20 +32,20 @@ void MsgDrawPageCursor(void) {
     if (!(gWin.flags & WIN_PAGE_DONE)) {
         return;
     }
-    if (D_00236DB0.state == 0) {
+    if (gMsgArrow.state == 0) {
         return;
     }
     sprite.tlist = &gMenuTexList;
-    sprite.tanim = &D_002421B8;
+    sprite.tanim = &gMsgUiPartsAnim;
     sprite.ang = 0;
     sprite.sx = 1.0f;
     sprite.sy = 1.0f;
     sprite.p.z = 0.0f;
-    sprite.p.x = D_00236DB0.x;
-    sprite.p.y = D_00236DB0.y;
-    D_00246A80++;
-    if (D_00246A80 >= 13) {
-        D_00246A80 = 0;
+    sprite.p.x = gMsgArrow.x;
+    sprite.p.y = gMsgArrow.y;
+    gMsgPageCursorFrame++;
+    if (gMsgPageCursorFrame >= 13) {
+        gMsgPageCursorFrame = 0;
     }
-    DrawSprite2D(&sprite, D_00246A80 >> 2, -1.0f, 0x22);
+    DrawSprite2D(&sprite, gMsgPageCursorFrame >> 2, -1.0f, 0x22);
 }

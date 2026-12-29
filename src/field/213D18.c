@@ -24,7 +24,7 @@ void *CamScrGet(s32 arg0) {
 }
 
 extern s32 camScrState;
-extern s32 D_00249318;
+extern s32 gCamScrStartId;
 extern void EvtSystemFlagSet(s32, s32, s32);
 extern s32 ScriptFlagTestBit(s32, s32, s32);
 extern void *CamScrGet(s32);
@@ -44,7 +44,7 @@ void CamScrUpdate(void) {
         EvtSystemFlagSet(0x18, 0, 1);
         EvtSystemFlagSet(0x18, 1, 0);
         {
-            void *script = CamScrGet(D_00249318);
+            void *script = CamScrGet(gCamScrStartId);
 
             camScrState = CamScrExec(camScrState, (u8 *)&camField, script);
         }
@@ -76,7 +76,7 @@ void CamScrUpdate(void) {
 }
 
 
-s32 func_00213F20(void) {
+s32 CamScrStateGet(void) {
     return camScrState;
 }
 

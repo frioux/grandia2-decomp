@@ -75,15 +75,15 @@ typedef struct  {
     s32 sign;
 } Counter180D38;
 extern s32 FldIntToDigits();
-extern s32 func_0017DD98();
-extern void func_00181A08(NJS_SPRITE *sprite, s32 n, f32 pri, u32 attr);
+extern s32 FldIntToDigitsN();
+extern void DrawSprite2D(NJS_SPRITE *sprite, s32 n, f32 pri, u32 attr);
 extern NJS_TEXANIM D_0018CF60;
 extern NJS_TEXANIM D_0018CF78;
 extern NJS_TEXLIST D_00187C38;
-extern NJS_TEXLIST titleTexList;
-extern NJS_TEXANIM D_0018D130;
+extern NJS_TEXLIST titleCardTexList;
+extern NJS_TEXANIM gMenuDigitAnim;
 
-void func_00180D38(NJS_SPRITE *sprite, Counter180D38 *item) {
+void DrawNumberEx(NJS_SPRITE *sprite, Counter180D38 *item) {
     u8 digits[16];
     NJS_SPRITE copy;
     NJS_TEXLIST *oldList;
@@ -131,7 +131,7 @@ void func_00180D38(NJS_SPRITE *sprite, Counter180D38 *item) {
         t->u1 = 0xB4;
         sprite->tanim = t;
         sprite->p.y += 8.0f;
-        func_00181A08(sprite, 0, item->pri, 0x22);
+        DrawSprite2D(sprite, 0, item->pri, 0x22);
         sprite->p.y -= 8.0f;
         sprite->p.x += 12.0f;
     }
@@ -147,13 +147,13 @@ void func_00180D38(NJS_SPRITE *sprite, Counter180D38 *item) {
             break;
         case 1:
         case 2:
-            n = func_0017DD98(item->value, p, item->width);
+            n = FldIntToDigitsN(item->value, p, item->width);
             break;
     }
     i = item->width - n;
     if (item->kind == 2) {
         for (n = i; n > 0; n--) {
-            func_00181A08(sprite, 0, item->pri, 0x22);
+            DrawSprite2D(sprite, 0, item->pri, 0x22);
             sprite->p.x += 12.0f;
         }
     } else {
@@ -169,11 +169,11 @@ void func_00180D38(NJS_SPRITE *sprite, Counter180D38 *item) {
             copy.sx = 1.0f;
             copy.sy = 1.0f;
             copy.ang = 0;
-            copy.tlist = &titleTexList;
-            copy.tanim = &D_0018D130;
-            func_00181A08(&copy, *p, item->pri, 0x22);
+            copy.tlist = &titleCardTexList;
+            copy.tanim = &gMenuDigitAnim;
+            DrawSprite2D(&copy, *p, item->pri, 0x22);
         } else {
-            func_00181A08(sprite, 0, item->pri, 0x22);
+            DrawSprite2D(sprite, 0, item->pri, 0x22);
         }
         p++;
         sprite->p.x += 12.0f;
@@ -181,13 +181,13 @@ void func_00180D38(NJS_SPRITE *sprite, Counter180D38 *item) {
     if (item->sign == 1) {
         sprite->tanim->u1 = 0x78;
         sprite->tanim->u2 = 0x84;
-        func_00181A08(sprite, 0, item->pri, 0x22);
+        DrawSprite2D(sprite, 0, item->pri, 0x22);
         sprite->p.x += 12.0f;
     } else
         if (item->sign == 2) {
         sprite->tanim->u1 = 0x84;
         sprite->tanim->u2 = 0x90;
-        func_00181A08(sprite, 0, item->pri, 0x22);
+        DrawSprite2D(sprite, 0, item->pri, 0x22);
         sprite->p.x += 12.0f;
     }
     sprite->tanim = oldAnim;

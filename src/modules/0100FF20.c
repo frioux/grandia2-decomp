@@ -34,7 +34,7 @@ typedef union {
 extern fp_number_type __thenan_sf;
 
 FLO_type __pack_f(fp_number_type *src);
-void D_0100F620(FLO_union_type *src, fp_number_type *dst);
+void __unpack_f_m100(FLO_union_type *src, fp_number_type *dst);
 int __fpcmp_parts_f(fp_number_type *a, fp_number_type *b);
 
 static inline int isnan(fp_number_type *x) {
@@ -189,7 +189,7 @@ static inline fp_number_type *fpdiv_parts(fp_number_type *a, fp_number_type *b) 
 SItype func_0100FF20(FLO_type arg_a) {
         fp_number_type a;
         SItype tmp;
-        D_0100F620((FLO_union_type *)&arg_a, &a);
+        __unpack_f_m100((FLO_union_type *)&arg_a, &a);
         if (iszero(&a)) {
                 return 0;
         }

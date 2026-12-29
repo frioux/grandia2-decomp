@@ -55,13 +55,13 @@ typedef struct  {
 extern s32 btlPhase;
 extern Flags btlOptions;
 extern Reward btlReward;
-extern Screen *D_001708FC;
+extern Screen *btlResult;
 extern Unit btlUnits[];
-extern Level *D_00161B08;
-extern void PanelSetValue(s32, s32, s32);
-extern void *func_0010F410(s32);
+extern Level *gLevelTables;
+extern void IpPanelSetMode(s32, s32, s32);
+extern void *BattleAlloc(s32);
 
-void func_00147D30(s32 arg) {
+void ResultOpen(s32 arg) {
     Screen *screen;
     Unit *unit;
     Box *box;
@@ -69,7 +69,7 @@ void func_00147D30(s32 arg) {
     Box *box3;
     s32 i;
     btlPhase = 2;
-    PanelSetValue(4, 0x12, 1);
+    IpPanelSetMode(4, 0x12, 1);
     if (btlOptions.doubleBonus > 0) {
         btlReward.bonus *= 2;
     }
@@ -82,8 +82,8 @@ void func_00147D30(s32 arg) {
     if (btlOptions.doubleGold > 0) {
         btlReward.gold *= 2;
     }
-    D_001708FC = func_0010F410(0x178);
-    screen = D_001708FC;
+    btlResult = BattleAlloc(0x178);
+    screen = btlResult;
     screen->unkC = arg;
     screen->state = 0;
     screen->experience = btlReward.experience;
@@ -101,7 +101,7 @@ void func_00147D30(s32 arg) {
                 screen->left[i] = 0;
             } else {
                 s32 record = (*btlUnits[i].record) - 1;
-                screen->left[i] = D_00161B08[(record * 0x63) + unit->level].experience - unit->experience;
+                screen->left[i] = gLevelTables[(record * 0x63) + unit->level].experience - unit->experience;
             }
         } else {
             screen->left[i] = 0;

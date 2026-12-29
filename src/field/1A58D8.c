@@ -1,10 +1,10 @@
 #include "common.h"
 #include "field_pad.h"
 
-extern s32 D_246868;
+extern s32 gMenuOptionValues;
 
 void MenuOptionSet(s32 arg0, s32 arg1) {
-    *((s32 *) ((arg0 * 4) + ((u8 *) (&D_246868)))) = arg1;
+    *((s32 *) ((arg0 * 4) + ((u8 *) (&gMenuOptionValues)))) = arg1;
 }
 
 extern s32 gDebugPage;
@@ -36,7 +36,7 @@ extern s32 gMenuMemberCount;
 extern s32 gMenuMembers[];
 extern s32 gMenuRedrawFlags;
 extern u16 gMenuPage;
-extern u8 *mapModelTable;
+extern u8 *gItemTable;
 extern s32 gMenuListTop;
 extern s32 gMenuEntryListCounts[];
 
@@ -52,7 +52,7 @@ void MenuItemPageInput(void) {
     s32 page = gMenuState.page;
     s32 row = gMenuState.row;
     s32 who = gMenuState.who;
-    ItemEntry *entry = (ItemEntry *) mapModelTable;
+    ItemEntry *entry = (ItemEntry *) gItemTable;
     s32 result;
     u16 mode;
     entry += gMenuEntryLists[(page << 8) + row];
@@ -157,7 +157,7 @@ void MenuItemPageInput(void) {
             if ((entry->unk48 != 0xFFFFFFFF) && (((entry->kind == 1) || (entry->kind == 3)) || (entry->kind == 0xD))) {
                 ItemData *data;
                 MsgPlaySound(2);
-                data = (ItemData *) (mapModelTable + entry->unk48);
+                data = (ItemData *) (gItemTable + entry->unk48);
                 if (data->unk1 == 3) {
                     gMenuPage = 0x110;
                 } else

@@ -29,8 +29,8 @@ typedef struct TriList {
 
 extern TriList *gMapPolyList;
 
-void func_00232C68(void *, s32, f32);
-void func_00232F68(Vec3 *, Vec4 *, Vec4 *, u32);
+void DbgDrawSphere(void *, s32, f32);
+void DbgDrawTriangle(Vec3 *, Vec4 *, Vec4 *, u32);
 
 /* Debug drawing of the listed triangles and three lines. */
 void MapPolyDebugDraw(void *a, void *b, void *c, f32 la, f32 lb) {
@@ -47,9 +47,9 @@ void MapPolyDebugDraw(void *a, void *b, void *c, f32 la, f32 lb) {
         v.x = t->p0.x + t->e2.x;
         v.y = t->p0.y + t->e2.y;
         v.z = t->p0.z + t->e2.z;
-        func_00232F68(&t->p0, &u, &v, 0xFF606060);
+        DbgDrawTriangle(&t->p0, &u, &v, 0xFF606060);
     }
-    func_00232C68(a, 0xFFC00000, la);
-    func_00232C68(b, 0xFF00C0C0, lb);
-    func_00232C68(c, 0xFF0000C0, lb);
+    DbgDrawSphere(a, 0xFFC00000, la);
+    DbgDrawSphere(b, 0xFF00C0C0, lb);
+    DbgDrawSphere(c, 0xFF0000C0, lb);
 }

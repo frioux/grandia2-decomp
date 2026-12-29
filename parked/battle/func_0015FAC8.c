@@ -49,12 +49,12 @@ typedef struct {
 } Rel;
 
 extern u8 D_0016C248[];
-extern s32 func_0015F8C8(u8 *p, s32 offset);
-extern s32 func_0015F938(s32 value, s32 bits);
+extern s32 UtilReadU32LE(u8 *p, s32 offset);
+extern s32 UtilSignExtend(s32 value, s32 bits);
 extern s32 ModuleRelocate(u8 *text, Rel rel, s32 low);
 
 /* Relocates a module in place and returns its entry point. */
-void *func_0015FAC8(u8 *file) {
+void *ModuleLink(u8 *file) {
     ElfHeader *elf = (ElfHeader *)file;
     ElfSection *section;
     u8 *text;
@@ -85,7 +85,7 @@ void *func_0015FAC8(u8 *file) {
 
                     for (n = j + 1; n < section->size / section->entsize; n++) {
                         if (rels[n * 8 + 4] == 6) {
-                            low = func_0015F938(func_0015F8C8(text, ((Rel *)rels)[n].offset) & 0xFFFF, 0x10);
+                            low = UtilSignExtend(UtilReadU32LE(text, ((Rel *)rels)[n].offset) & 0xFFFF, 0x10);
                             break;
                         }
                     }

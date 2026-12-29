@@ -51,7 +51,7 @@ void func_01640078(s32 a0) {
             M(s32, M(s32, a0, 0x18), 0x54) = 0;
         }
         if (M(s32, a0, 0xc) == M(s32, v8, 0x4c)) {
-            func_0011DEB0(M(s32, a0, 0x18), 0);
+            BtlUnitHitAreaTargets(M(s32, a0, 0x18), 0);
             SePlayHeld(0x656, 0);
             if (M(s32, v8, 0xc80) != -1) {
                 sdStop(M(s32, v8, 0xc80));

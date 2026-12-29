@@ -17,7 +17,7 @@ extern Unit15A538 D_00161B18_[] asm("btlUnits");
 
 /* Picks at random one of the units from `from` up to `to` whose flags under
  * `mask` equal `value`. */
-void func_0015A538(s32 *choice, s32 from, s32 to, u32 mask, s32 value) {
+void AiPickByAilment(s32 *choice, s32 from, s32 to, u32 mask, s32 value) {
     f32 r = (f32)syRand() * 3.0517578125e-05f;
     s32 count = 0;
     s32 i;

@@ -43,7 +43,7 @@ void func_017C0228(s32 a0) {
         M(s32, a0, 0x8)++;
     case 4:
         M(s32, M(s32, v8, 0x8), 0x18) = ((M(s32, M(s32, v8, 0x8), 0x18)) + 0x200);
-        func_00117C88(M(s32, v8, 0x8), 4, -2);
+        ModelTreeScrollUv(M(s32, v8, 0x8), 4, -2);
         if (M(s32, a0, 0xc) < 32) {
             if (M(f32, v8, 0x4) < 1.0f) {
                 M(f32, v8, 0x4) = (M(f32, v8, 0x4) + 0.05f);
@@ -60,7 +60,7 @@ void func_017C0228(s32 a0) {
                 M(s32, M(s32, a0, 0x18), 0x50)++;
                 M(s32, M(s32, a0, 0x18), 0x54) = 0;
             } else if (M(s32, a0, 0xc) == 223) {
-                func_0011DEB0(M(s32, a0, 0x18), 0);
+                BtlUnitHitAreaTargets(M(s32, a0, 0x18), 0);
             }
         } else if (M(s32, a0, 0xc) < 0x100) {
             if (0.0f < M(f32, v8, 0x4)) {

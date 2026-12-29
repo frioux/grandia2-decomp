@@ -21,7 +21,7 @@ void FieldFatalError(s32 code) {
         if (!(pad->held & 0x606) && (pad->pressed & 8)) {
             FieldSoftReset();
         }
-        func_0025F2C8(&first, &second);
+        syMallocStat(&first, &second);
         if (ScriptFlagTestBit(0x19, 6, 1) != 0) {
             (*(void (**)(s32, char *, s32)) njPrintSlot)(0x20014, STR_00244488, first);
             (*(void (**)(s32, char *, s32)) njPrintSlot)(0x20015, STR_002444A0, second);

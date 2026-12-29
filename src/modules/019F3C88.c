@@ -29,14 +29,14 @@ void func_019F3C88(s32 a0) {
     v14 = (njCos(v8) * 1e+02f);
     v18 = 0;
     v1C = 69;
-    func_0010D8F0(a0, ((u8 *)&v10), 1);
+    BtlUnitCalcModelPoints(a0, ((u8 *)&v10), 1);
     M(f32, v4, 0x4) = v10;
     M(f32, v4, 0x8) = v14;
     M(f32, v4, 0xc) = v18;
     v10 = 0.0f;
     v14 = 0.0f;
     v18 = 0.0f;
-    func_0010D8F0(a0, ((u8 *)&v10), 1);
+    BtlUnitCalcModelPoints(a0, ((u8 *)&v10), 1);
     v20 = (M(f32, v4, 0x4) - v10);
     v24 = (M(f32, v4, 0x8) - v14);
     v28 = (M(f32, v4, 0xc) - v18);

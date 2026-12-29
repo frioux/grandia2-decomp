@@ -1,11 +1,11 @@
 #include "common.h"
 #include "field_obj.h"
 
-void func_001F5070(u8 *p, s8 value) {
+void ChrObjSetAlphaMoveCmd(u8 *p, s8 value) {
     *(s8 *)(p + 0x36) = value;
 }
 
-void func_001F5078(FieldObj2 *node, s32 *value) {
+void ChrObjGetAlphaMoveCmd(FieldObj2 *node, s32 *value) {
     *value = node->unk36;
 }
 

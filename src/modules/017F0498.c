@@ -61,11 +61,11 @@ void func_017F0498(s32 a0) {
         M(s32, a0, 0x8)++;
     case 4:
         if (!(func_017F4088((v8 + 32)))) {
-            M(s32, v8, 0x4) = func_001217A0(0x50000);
-            func_00121A68(M(s32, v8, 0x4), M(f32, vC, 0x80), 1.6e+02f, M(f32, vC, 0x88));
-            func_00121B18(M(s32, v8, 0x4), 1.0f, 0.4f, 0.6f, 1.0f);
-            func_00121B68(M(s32, v8, 0x4), 3.2e+02f, 6.4e+02f);
-            func_00121AB0(M(s32, v8, 0x4), 1.0f);
+            M(s32, v8, 0x4) = EnvLightAlloc(0x50000);
+            EnvLightSetPosition(M(s32, v8, 0x4), M(f32, vC, 0x80), 1.6e+02f, M(f32, vC, 0x88));
+            EnvLightSetColor(M(s32, v8, 0x4), 1.0f, 0.4f, 0.6f, 1.0f);
+            EnvLightSetRange(M(s32, v8, 0x4), 3.2e+02f, 6.4e+02f);
+            EnvLightSetIntensity(M(s32, v8, 0x4), 1.0f);
             M(f32, M(s32, v8, 0x8), 0x8) = M(f32, M(s32, v8, 0xc), 0x8) = M(f32, M(s32, v8, 0x10), 0x8) = M(f32, vC, 0x80);
             M(f32, M(s32, v8, 0x8), 0xc) = M(f32, M(s32, v8, 0xc), 0xc) = M(f32, M(s32, v8, 0x10), 0xc) = 0.0f;
             M(f32, M(s32, v8, 0x8), 0x10) = M(f32, M(s32, v8, 0xc), 0x10) = M(f32, M(s32, v8, 0x10), 0x10) = M(f32, vC, 0x88);
@@ -90,7 +90,7 @@ void func_017F0498(s32 a0) {
         if (M(s32, a0, 0xc) >= 128) {
             M(s32, a0, 0xc) = -1;
             M(s32, a0, 0x8)++;
-            func_00121848(M(s32, v8, 0x4));
+            EnvLightFree(M(s32, v8, 0x4));
         } else if (M(s32, a0, 0xc) == 96) {
             M(s32, M(s32, a0, 0x18), 0x50)++;
             M(s32, M(s32, a0, 0x18), 0x54) = 0;
@@ -100,7 +100,7 @@ void func_017F0498(s32 a0) {
         if (M(s32, a0, 0xc) < 32) {
             *(s32 *)v8 = 2;
         } else {
-            func_0011CE28(M(s32, a0, 0x18), vC, ((M(s32, M(s32, a0, 0x18), 0xa8)) + 0x8000));
+            BtlHitResolve(M(s32, a0, 0x18), vC, ((M(s32, M(s32, a0, 0x18), 0xa8)) + 0x8000));
             *(s32 *)v8 = 0;
             func_017F03C0(v8);
             BattleFree(M(s32, a0, 0x14));

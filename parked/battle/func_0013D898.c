@@ -27,7 +27,7 @@ typedef struct  {
     f32 u1;
     f32 v1;
 } Quad;
-extern u8 D_00161AB8[];
+extern u8 btlFlareTexList[];
 extern u32 __fixunssfsi(f32);
 
 inline static u32 Fade(u32 color, f32 alpha) {
@@ -72,7 +72,7 @@ void func_0013D898(Window *window) {
         vertex[3].color = Fade(window->colors[3], window->alpha);
     }
     ((void (*)(Vertex *, s32, s32)) (*((s32 *) 0x1005E4)))(vertex, 4, 1);
-    ((void (*)(void *)) (*((s32 *) 0x100A14)))(D_00161AB8);
+    ((void (*)(void *)) (*((s32 *) 0x100A14)))(btlFlareTexList);
     ((void (*)(s32)) (*((s32 *) 0x100884)))(1);
     do {
     }

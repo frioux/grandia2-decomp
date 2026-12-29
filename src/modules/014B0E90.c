@@ -63,7 +63,7 @@ void func_014B0E90(s32 a0, s32 a1)
   }
   else
   {
-    func_0010C048(a0, 138, 0);
+    UtilFillWords(a0, 138, 0);
   }
 }
 

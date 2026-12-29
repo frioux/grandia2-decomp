@@ -137,7 +137,7 @@ void func_01673BB0(s32 a0, s32 a1) {
     } else if (M(s32, a1, 0x4) == 2) {
         M(s32, a1, 0x8)++;
         if (M(s32, a1, 0x8) >= 24) {
-            func_001304C8(M(s32, a1, 0x14));
+            PointTrailFree(M(s32, a1, 0x14));
             *(s32 *)a1 = 0;
         }
         if (((((f32)(syRand())) / 32768.0f) < 0.2f)) {

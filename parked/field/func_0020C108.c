@@ -49,7 +49,7 @@ typedef struct  {
     s32 unk4;
 } S20C108Pair;
 extern S20C108File *gFieldWorkBuffer;
-extern S20C108File *D_00248130;
+extern S20C108File *gFieldPartyChunks;
 extern S20C108Anim D_0023A118[2];
 extern S20C108Pair D_0023A8B0[];
 extern s32 D_0023A34C;
@@ -64,13 +64,13 @@ extern s32 FieldGdFsRead(s32, s32, void *);
 extern s32 TexChunksLoadFree(void *, s32);
 extern void *FieldHeapAlloc(s32);
 extern s32 FileChunkParse(void *, s32, S20C108File *);
-extern s32 func_00234278(void *, s32);
-extern S20C108Model *VuMtxMul(void *, s32);
-extern void *func_00209E78(s32);
-extern S20C108Model *func_00209950(S20C108Model *);
+extern s32 TexListCreate(void *, s32);
+extern S20C108Model *MdlPoolAddModel(void *, s32);
+extern void *MdlPoolAllocQwords(s32);
+extern S20C108Model *ChrModelCreate(S20C108Model *);
 extern s32 PartyMemberInit(S20C108Object *, S20C108Model *);
 
-void func_0020C108(void) {
+void FieldPartyExtraModelsLoad(void) {
     s32 i;
     S20C108Anim *anim;
     void *heap;
@@ -86,7 +86,7 @@ void func_0020C108(void) {
     void *lights;
     S20C108Model *finished;
     S20C108Object *object;
-    D_00248130 = gFieldWorkBuffer;
+    gFieldPartyChunks = gFieldWorkBuffer;
     for (i = 0; i < 2; i++) {
         anim = &D_0023A118[i];
         MdlPoolSelect(anim);
@@ -118,25 +118,25 @@ void func_0020C108(void) {
         }
         (*((s32 (**)(s32)) gdFsCloseSlot))(reader);
         slot = 0;
-        FileChunkParse(data, size, D_00248130);
+        FileChunkParse(data, size, gFieldPartyChunks);
         texture = 0;
         lights = 0;
-        for (n = 0; n < D_00248130->count; n++) {
-            S20C108Chunk *chunk = &D_00248130->chunks[n];
+        for (n = 0; n < gFieldPartyChunks->count; n++) {
+            S20C108Chunk *chunk = &gFieldPartyChunks->chunks[n];
             if (chunk->magic == 0x4C584947) {
                 lights = chunk->data;
                 if (i == 1) {
-                    texture = func_00234278(lights, 1);
+                    texture = TexListCreate(lights, 1);
                 }
             } else
                 if (chunk->magic == 0x4D434A4E) {
-                model = VuMtxMul(chunk->data, texture);
+                model = MdlPoolAddModel(chunk->data, texture);
                 if (i == 0) {
                     model->flags8 = 0;
                 }
                 model->unk18 = lights;
-                model->slots = func_00209E78(0x20);
-                model->unk10 = func_00209E78(0x20);
+                model->slots = MdlPoolAllocQwords(0x20);
+                model->unk10 = MdlPoolAllocQwords(0x20);
                 texture = 0;
             } else {
                 do {
@@ -168,7 +168,7 @@ void func_0020C108(void) {
         model->slots[16].unkC = 0;
         model->slots[16].data = 0;
         model->slots[16].unk8 = 0;
-        finished = func_00209950(model);
+        finished = ChrModelCreate(model);
         object = &D_00248698[i];
         PartyMemberInit(object, finished);
         finished->unk54 = 0;

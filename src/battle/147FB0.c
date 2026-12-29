@@ -19,7 +19,7 @@ typedef struct  {
     u8 *cursor;
     s32 count;
 } Screen147FB0;
-extern Screen147FB0 *D_001708FC;
+extern Screen147FB0 *btlResult;
 extern Item147FB0 *gItems;
 extern Results147FB0 btlReward;
 extern u8 D_0016AB40[5][0x12];
@@ -27,7 +27,7 @@ extern void TextRender(void *, s32, s32);
 
 void ResultListsDraw(void) {
     s32 header[0xc];
-    Screen147FB0 *screen = D_001708FC;
+    Screen147FB0 *screen = btlResult;
     void *image;
     u8 *line;
     s32 i;

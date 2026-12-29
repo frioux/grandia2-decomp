@@ -1,63 +1,63 @@
 #include "common.h"
 #include "field_debug.h"
 
-extern s32 D_002364F4;
-extern char *D_002364F8[];
-extern s32 D_00236520;
-extern s32 D_00236524;
-extern char D_0023C508[]; /* the cursor mark */
-extern void func_001FBB58(s32);
+extern s32 gDebugProgramCursor;
+extern char *gDebugProgramNames[];
+extern s32 gDebugProgramIndex;
+extern s32 gDebugProgramArg;
+extern char gDebugProgramCursorMark[]; /* the cursor mark */
+extern void FieldCallProgram(s32);
 
 void DebugProgramCallPage(void) {
     if (gFieldPad->held & 0x200) {
         if (gFieldPad->pressed & 0x10) {
-            D_002364F4 -= 1;
+            gDebugProgramCursor -= 1;
         }
         if (gFieldPad->pressed & 0x20) {
-            D_002364F4 += 1;
+            gDebugProgramCursor += 1;
         }
-        if (D_002364F4 >= 2) {
-            D_002364F4 = 0;
+        if (gDebugProgramCursor >= 2) {
+            gDebugProgramCursor = 0;
         }
-        if (D_002364F4 < 0) {
-            D_002364F4 = 1;
+        if (gDebugProgramCursor < 0) {
+            gDebugProgramCursor = 1;
         }
-        switch (D_002364F4) {
+        switch (gDebugProgramCursor) {
         case 0:
             if (gFieldPad->pressed & 0x40) {
-                D_00236520 -= 1;
+                gDebugProgramIndex -= 1;
             }
             if (gFieldPad->pressed & 0x80) {
-                D_00236520 += 1;
+                gDebugProgramIndex += 1;
             }
-            if (D_00236520 > 0) {
-                D_00236520 = 0;
+            if (gDebugProgramIndex > 0) {
+                gDebugProgramIndex = 0;
             }
-            if (D_00236520 < 0) {
-                D_00236520 = 0;
+            if (gDebugProgramIndex < 0) {
+                gDebugProgramIndex = 0;
             }
             if (gFieldPad->pressed & 2) {
-                if (D_00236520 == 0) {
-                    func_001FBB58(D_00236524);
+                if (gDebugProgramIndex == 0) {
+                    FieldCallProgram(gDebugProgramArg);
                 }
             }
             break;
         case 1:
-            if (D_00236520 == 0) {
+            if (gDebugProgramIndex == 0) {
                 if (gFieldPad->pressed & 0x40) {
-                    D_00236524 -= 1;
+                    gDebugProgramArg -= 1;
                 }
                 if (gFieldPad->pressed & 0x80) {
-                    D_00236524 += 1;
+                    gDebugProgramArg += 1;
                 }
             }
             break;
         }
     }
     njPrintC(0xA0002, STR_0023C718);
-    njPrintC((D_002364F4 + 4) | 0x10000, D_0023C508);
-    njPrint(0x20004, STR_0023C728, D_002364F8[D_00236520]);
-    if (D_00236520 == 0) {
-        njPrint(0x20005, STR_0023C740, D_00236524);
+    njPrintC((gDebugProgramCursor + 4) | 0x10000, gDebugProgramCursorMark);
+    njPrint(0x20004, STR_0023C728, gDebugProgramNames[gDebugProgramIndex]);
+    if (gDebugProgramIndex == 0) {
+        njPrint(0x20005, STR_0023C740, gDebugProgramArg);
     }
 }

@@ -32,11 +32,11 @@ typedef struct {
 } List1D3E98;
 
 extern List1D3E98 *chrTenants;
-extern u8 D_0023980C;
+extern u8 gDebugDispFlags;
 extern u8 D_0023AF11;
 extern s32 ScriptFlagsGet(s32 a, s32 b);
-extern void func_00217190(s32 model);
-extern void func_0021BA88(s32 model, u32 flag, f32 alpha);
+extern void ChrModelDraw(s32 model);
+extern void ShadowDrawModelOnGround(s32 model, u32 flag, f32 alpha);
 
 /* draw the objects' models, blinking every other frame */
 void ChrTenantDrawPass(void) {
@@ -46,7 +46,7 @@ void ChrTenantDrawPass(void) {
     s32 j;
     Obj1D3E98 *objs;
 
-    if (!(D_0023980C & 2)) {
+    if (!(gDebugDispFlags & 2)) {
         return;
     }
     frame = ScriptFlagsGet(0x18, 0xC0) >> 6;
@@ -68,10 +68,10 @@ void ChrTenantDrawPass(void) {
             if (o->model == 0) {
                 continue;
             }
-            func_00217190(o->model);
+            ChrModelDraw(o->model);
             if (o->flags & 8) {
                 njControl3D(0x2400);
-                func_0021BA88(o->model, o->mode < 1U, o->alpha);
+                ShadowDrawModelOnGround(o->model, o->mode < 1U, o->alpha);
                 njControl3D(0);
             }
         } else if (o->slots != 0) {
@@ -80,10 +80,10 @@ void ChrTenantDrawPass(void) {
                     s32 model = o->slots->slot[j].handle;
 
                     if (model != 0) {
-                        func_00217190(model);
+                        ChrModelDraw(model);
                         if (o->flags & 8) {
                             njControl3D(0x2400);
-                            func_0021BA88(model, o->mode < 1U, o->alpha);
+                            ShadowDrawModelOnGround(model, o->mode < 1U, o->alpha);
                             njControl3D(0);
                         }
                     }

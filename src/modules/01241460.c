@@ -117,7 +117,7 @@ void func_01241460(s32 a0, s32 a1, s32 a2, s32 a3)
         s32 v;
       } *) v10)->v)
       {
-        func_0011CE28(a0, v40, (s32) ((((double) atan2f(((struct 
+        BtlHitResolve(a0, v40, (s32) ((((double) atan2f(((struct 
         {
           u8 pad[0x80];
           f32 v;

@@ -1,12 +1,12 @@
 #include "common.h"
 
 extern void MsgRequest(u16, s32);
-extern u16 D_00237190;
+extern u16 gPartyPickMessage;
 
 void PartyPickRunMessage(void) {
-    if (D_00237190 != 0) {
-        MsgRequest(D_00237190, 0);
-        D_00237190 = 0;
+    if (gPartyPickMessage != 0) {
+        MsgRequest(gPartyPickMessage, 0);
+        gPartyPickMessage = 0;
     }
 }
 
@@ -30,8 +30,8 @@ typedef struct {
     s32 member[4];
 } Screen;
 
-extern u8 D_00237128[];
-extern s8 D_0023718C;
+extern u8 gPartyPickSlots[];
+extern s8 gPartyPickMotionsStarted;
 
 Actor *ChrTenantFindById(u8 index);
 Party *FldCamConfigGet();
@@ -49,16 +49,16 @@ void PartyPickAnimate(Screen *screen) {
     s32 i;
     Party *party;
 
-    if (D_0023718C == 0) {
+    if (gPartyPickMotionsStarted == 0) {
         state = 0;
-        D_0023718C++;
+        gPartyPickMotionsStarted++;
     } else {
         state = 1;
     }
     party = FldCamConfigGet();
     for (i = 0; i < 4; i++) {
         s32 who = screen->member[i];
-        u8 *slot = D_00237128 + who;
+        u8 *slot = gPartyPickSlots + who;
         Actor *actor = ChrTenantFindById(party->member[*slot].index);
 
         if (actor != 0) {

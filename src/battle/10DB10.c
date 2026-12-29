@@ -6,17 +6,17 @@ typedef struct Node0010DB10 {
     struct Node0010DB10 *next;
 } Node0010DB10;
 
-Node0010DB10 *func_0010DB10(Node0010DB10 *node, s32 *count) {
+Node0010DB10 *ModelNodeGet(Node0010DB10 *node, s32 *count) {
     Node0010DB10 *found;
 
     if (--*count < 0) {
         return node;
     }
     if (node->child != 0) {
-        found = func_0010DB10(node->child, count);
+        found = ModelNodeGet(node->child, count);
     }
     if (*count >= 0 && node->next != 0) {
-        found = func_0010DB10(node->next, count);
+        found = ModelNodeGet(node->next, count);
     }
     return found;
 }

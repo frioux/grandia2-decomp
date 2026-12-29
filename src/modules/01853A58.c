@@ -14,8 +14,8 @@ void func_01853A58(s32 a0) {
     *(s32 *)v4 = 1;
     M(s32, v4, 0x4) = 0;
     M(s32, v4, 0x8) = 0;
-    func_0011BA80(a0, 25, 0);
-    func_0011BA80(a0, 32, 0);
+    BtlUnitPartDispSet(a0, 25, 0);
+    BtlUnitPartDispSet(a0, 32, 0);
     vC = UnitPartPosition(*(s32 *)a0, 32);
     M(f32, v4, 0xc) = *(f32 *)vC;
     M(f32, v4, 0x10) = M(f32, vC, 0x4);

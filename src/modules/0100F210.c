@@ -34,8 +34,8 @@ typedef union {
 extern fp_number_type __thenan_df;
 
 FLO_type __pack_d(fp_number_type *src);
-void D_0100E948(FLO_union_type *src, fp_number_type *dst);
-int D_0100F0F8(fp_number_type *a, fp_number_type *b);
+void __unpack_d_m100(FLO_union_type *src, fp_number_type *dst);
+int __fpcmp_parts_d_m100(fp_number_type *a, fp_number_type *b);
 
 
 
@@ -54,9 +54,9 @@ int D_0100F0F8(fp_number_type *a, fp_number_type *b);
 SItype func_0100F210(FLO_type arg_a, FLO_type arg_b) {
         fp_number_type a;
         fp_number_type b;
-        D_0100E948((FLO_union_type *)&arg_a, &a);
-        D_0100E948((FLO_union_type *)&arg_b, &b);
-        return D_0100F0F8(&a, &b);
+        __unpack_d_m100((FLO_union_type *)&arg_a, &a);
+        __unpack_d_m100((FLO_union_type *)&arg_b, &b);
+        return __fpcmp_parts_d_m100(&a, &b);
 }
 
 

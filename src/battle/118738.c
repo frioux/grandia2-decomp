@@ -18,7 +18,7 @@ typedef struct {
 extern Unit00118738 btlUnits[];
 extern Sphere00118738 *UnitPartPosition(s32, s32);
 
-f32 func_00118738(s32 unit) {
+f32 BtlUnitBottom(s32 unit) {
     Sphere00118738 *s;
     f32 top;
 

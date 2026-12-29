@@ -12,16 +12,16 @@ typedef struct {
     s32 count;
 } Quad;
 
-extern void func_0010AF20(Quad *, s32);
-extern void func_0010AF88(Quad *);
-extern void func_0010DEB8(Quad *, s32, s32, f32);
-extern void func_0012A790(f32, f32, f32);
+extern void BtlSortListAlloc(Quad *, s32);
+extern void BtlSortListFree(Quad *);
+extern void BtlDrawTriangle2D(Quad *, s32, s32, f32);
+extern void DbgBtlDrawUnitMap(f32, f32, f32);
 
 void IpPanelDraw(void) {
     Quad quad;
     s32 i;
 
-    func_0010AF20(&quad, 4);
+    BtlSortListAlloc(&quad, 4);
     for (i = 0; i < 4; i++) {
         ((s32 *)quad.color)[i] = 0x40C0C0C0;
     }
@@ -33,7 +33,7 @@ void IpPanelDraw(void) {
     quad.pos[2].y = 65.5f;
     quad.pos[3].x = 574.5f;
     quad.pos[3].y = 190.5f;
-    func_0010DEB8(&quad, 2, 0x62, -2.8f);
-    func_0010AF88(&quad);
-    func_0012A790(512.0f, 128.0f, 0.0625f);
+    BtlDrawTriangle2D(&quad, 2, 0x62, -2.8f);
+    BtlSortListFree(&quad);
+    DbgBtlDrawUnitMap(512.0f, 128.0f, 0.0625f);
 }

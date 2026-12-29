@@ -23,11 +23,11 @@ void func_013D43E8(s32 a0) {
     case 0:
         switch (M(s32, a0, 0x54)) {
         case 0:
-            if (!(func_00158A78(a0))) {
+            if (!(BtlEnemyMoveBegin(a0))) {
                 return;
             } else {
                 M(s32, a0, 0x4c) = 0;
-                M(s32, a0, 0x118) = func_0010F410(0x5cc);
+                M(s32, a0, 0x118) = BattleAlloc(0x5cc);
                 v4 = M(s32, a0, 0x118);
                 M(s32, v4, 0x64) = 1;
                 M(f32, v4, 0x68) = ((f32)(((struct { u8 pad[0x100]; struct { s16 a; u8 p[58]; } e[1]; } *)v8)->e[M(s32, a0, 0x74)].a));
@@ -36,7 +36,7 @@ void func_013D43E8(s32 a0) {
             }
         case 1:
             func_013D3D68(a0);
-            func_0010C1B0(a0);
+            BtlUnitTurnToTarget(a0);
             if (!((M(s32, a0, 0x4c) < 65) || M(s32, v4, 0x64))) {
                 CameraStart(0, 160, a0, func_013D58B0);
                 M(s32, a0, 0x50)++;
@@ -72,8 +72,8 @@ void func_013D43E8(s32 a0) {
         case 0:
             M(f32, v4, 0x6c) = (M(f32, v4, 0x6c) + 0.5f);
             if (M(f32, v4, 0x6c) == 1.0f) {
-                func_0011DEB0(a0, 0);
-                func_00117848(1, 0xffc000c0, 0xc000c0, 32);
+                BtlUnitHitAreaTargets(a0, 0);
+                BtlFadeStart(1, 0xffc000c0, 0xc000c0, 32);
                 M(s32, a0, 0x54)++;
                 SePlayHeld(0x667, 0);
             }
@@ -97,7 +97,7 @@ void func_013D43E8(s32 a0) {
                 M(f32, a0, 0x38) = M(f32, a0, 0x40) = 0.0f;
                 M(f32, a0, 0x44) = (((f32)((u32)(M(s32, M(s32, a0, 0x28), 0x4)))) - 1.0f);
                 M(Block12, a0, 140) = M(Block12, a0, 128);
-                func_00158C98(a0);
+                BtlEnemyStartRecovery(a0);
                 CameraStart(1, 64, 0, 0);
                 njReleaseTexture((v4 + 92));
                 njReleaseTexture((v4 + 48));

@@ -3,7 +3,7 @@
 #include "slots.h"
 
 extern s32 D_0023A34C;
-extern char D_0023FFB0[];
+extern char gSndFieldBankName[];
 
 s32 FieldGdFsOpen(char *name, s32 arg);
 s32 FieldGdFsRead(s32 file, s32 sectors, void *buffer);
@@ -13,7 +13,7 @@ void FieldHeapFree(void *buffer);
 void SndLoadFieldBank(void) {
     s32 position;
     s32 sectors;
-    s32 file = FieldGdFsOpen(D_0023FFB0, D_0023A34C);
+    s32 file = FieldGdFsOpen(gSndFieldBankName, D_0023A34C);
     s16 *buffer;
 
     gdFsGetFileSize(file, &position);

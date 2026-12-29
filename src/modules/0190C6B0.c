@@ -44,7 +44,7 @@ void func_0190C6B0(s32 a0) {
             M(f32, M(s32, v4, 0xc), 0xc) = M(f32, v8, 0x4);
             M(f32, M(s32, v4, 0xc), 0x10) = M(f32, v8, 0x8);
             M(s32, M(s32, v4, 0xc), 0x18) = M(s32, v8, 0x1c);
-            if (!(func_00122150(v8, a0))) {
+            if (!(EnvLightPickNearest(v8, a0))) {
                 njCnkEasyDrawObject(M(s32, v4, 0xc));
             } else {
                 njCnkEasyMultiDrawObject(M(s32, v4, 0xc));

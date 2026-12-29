@@ -4,7 +4,7 @@
 
 extern SoundWork titleSndManager;
 
-s32 func_001849A0(void) {
+s32 SoundGetStreamSound(void) {
     s32 i;
     SoundStatus status;
 
@@ -17,7 +17,7 @@ s32 func_001849A0(void) {
     }
 }
 
-s32 func_00184A60(void) {
+s32 SoundGetStreamSlot(void) {
     s32 i;
     SoundStatus status;
 

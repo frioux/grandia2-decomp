@@ -45,8 +45,8 @@ void func_01761038(s32 a0) {
     case 2:
         func_01760D20(a0, v4);
         if (((M(s32, a0, 0xc) < 33) && (M(s32, v4, 0x428) == 2))) {
-            func_0010D370(v8, 7, (1.0f - (((f32)(M(s32, a0, 0xc))) / 32.0f)));
-            func_0010D370(v8, 2, 1.0f);
+            BtlUnitsSetSpeed(v8, 7, (1.0f - (((f32)(M(s32, a0, 0xc))) / 32.0f)));
+            BtlUnitsSetSpeed(v8, 2, 1.0f);
         }
         if (!(M(s32, v4, 0x3e8)) && (M(s32, a0, 0xc) >= 65) && (M(s32, a0, 0x8) == 2)) {
             M(s32, a0, 0x24) = func_017619A0;
@@ -64,8 +64,8 @@ void func_01761038(s32 a0) {
         break;
     case 4:
         if (((M(s32, v4, 0x428) == 2) && (M(s32, a0, 0xc) < 33))) {
-            func_0010D370(v8, 7, (((f32)(M(s32, a0, 0xc))) / 32.0f));
-            func_0010D370(v8, 2, 1.0f);
+            BtlUnitsSetSpeed(v8, 7, (((f32)(M(s32, a0, 0xc))) / 32.0f));
+            BtlUnitsSetSpeed(v8, 2, 1.0f);
         } else if (M(s32, a0, 0xc) == 64) {
             M(s32, a0, 0x24) = 0;
             func_01760FB0(a0);

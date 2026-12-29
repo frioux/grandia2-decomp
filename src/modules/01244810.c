@@ -23,10 +23,10 @@ void func_01244810(s32 a0) {
     case 0:
         switch (M(s32, a0, 0x54)) {
         case 0:
-            if (!(func_00158A78(a0))) {
+            if (!(BtlEnemyMoveBegin(a0))) {
                 return;
             } else {
-                M(s32, a0, 0x118) = func_0010F410(0xcc8);
+                M(s32, a0, 0x118) = BattleAlloc(0xcc8);
                 v4 = M(s32, a0, 0x118);
                 M(s32, v4, 0x14c) = M(s32, a0, 0x58);
                 M(f32, v4, 0x150) = ((f32)(M(s16, v8, 0x1f0)));
@@ -36,7 +36,7 @@ void func_01244810(s32 a0) {
                 M(s32, a0, 0x54)++;
             }
         case 1:
-            func_0010C1B0(a0);
+            BtlUnitTurnToTarget(a0);
             func_01244210(a0);
             if (!(M(s32, v4, 0x144))) {
                 M(s32, a0, 0x50)++;
@@ -86,11 +86,11 @@ void func_01244810(s32 a0) {
             M(f32, a0, 0x38) = M(f32, a0, 0x40) = 0.0f;
             M(f32, a0, 0x44) = (((f32)((u32)(M(s32, M(s32, a0, 0x28), 0x4)))) - 1.0f);
             if (*(s32 *)(*(s32 *)gSpecialBattlePtr) < 101) {
-                func_0010C988(((u8 *)v10), 1);
+                BtlFindOpenSpots(((u8 *)v10), 1);
                 M(f32, a0, 0x8c) = v10[0];
                 M(f32, a0, 0x94) = v10[1];
             }
-            func_00158C98(a0);
+            BtlEnemyStartRecovery(a0);
             func_01244658(a0);
             break;
         }

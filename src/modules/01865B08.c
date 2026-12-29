@@ -3,7 +3,7 @@
 
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
-extern u8 D_00108310[];
+extern u8 btlEnemiesLeftPtr[];
 extern u8 btlActingUnitPtr[];
 extern u8 btlRewardPtr[];
 extern s32 func_01865788(s32);
@@ -24,7 +24,7 @@ void func_01865B08(s32 a0) {
     case 0:
         switch (M(s32, a0, 0x54)) {
         case 0:
-            M(s32, a0, 0x118) = func_0010F410(0x858);
+            M(s32, a0, 0x118) = BattleAlloc(0x858);
             v8 = M(s32, a0, 0x118);
             M(s32, v8, 0x1c) = 0;
             v10 = (v8 + 76);
@@ -35,11 +35,11 @@ void func_01865B08(s32 a0) {
                 v10 = (v10 + 32);
             }
             SePlay(21, (a0 + 128));
-            func_0011A370(a0);
+            BtlSchedActStart(a0);
             *(s32 *)(*(s32 *)btlActingUnitPtr) = *(s32 *)a0;
             CameraStart(2, 64, a0, 0);
             SoundSetVolume(126, 128, 240);
-            func_001332E0(0);
+            IpGaugeSetShown(0);
             M(s32, a0, 0x28) = M(s32, v4, 0x38);
             M(s32, a0, 0x2c) = M(s32, v4, 0x4c);
             M(s32, a0, 0x30) = M(s32, a0, 0x34) = M(s32, v4, 0x60);
@@ -62,7 +62,7 @@ void func_01865B08(s32 a0) {
     case 1:
         switch (M(s32, a0, 0x54)) {
         case 0:
-            func_00131F40(((M(s32, a0, 0x250)) & 0xffff), (a0 + 128));
+            BtlEnemyDrop(((M(s32, a0, 0x250)) & 0xffff), (a0 + 128));
             if ((((M(s32, a0, 0x250)) & 0xffff) < 3)) {
                 M(s32, *(s32 *)btlRewardPtr, 0x4) = ((M(s32, *(s32 *)btlRewardPtr, 0x4)) + (M(s32, v4, 0xb8)));
             }
@@ -78,32 +78,32 @@ void func_01865B08(s32 a0) {
             M(s32, a0, 0x54)++;
         case 1:
             if (M(s32, a0, 0x4c) < 32) {
-                func_0010D370(a0, 7, (1.0f - (((f32)(M(s32, a0, 0x4c))) / 32.0f)));
-                func_0010D370(a0, 1, 1.0f);
+                BtlUnitsSetSpeed(a0, 7, (1.0f - (((f32)(M(s32, a0, 0x4c))) / 32.0f)));
+                BtlUnitsSetSpeed(a0, 1, 1.0f);
             } else {
-                func_0010D370(a0, 7, 0.0f);
-                func_0010D370(a0, 1, 1.0f);
+                BtlUnitsSetSpeed(a0, 7, 0.0f);
+                BtlUnitsSetSpeed(a0, 1, 1.0f);
                 M(s32, a0, 0x54)++;
             }
             break;
         case 2:
             if (!(M(s32, v8, 0x1c))) {
                 CameraStart(7, 0, 0, 0);
-                func_0010D370(a0, 7, 1.0f);
-                func_0010D370(a0, 1, 0.0f);
+                BtlUnitsSetSpeed(a0, 7, 1.0f);
+                BtlUnitsSetSpeed(a0, 1, 0.0f);
                 M(s32, a0, 0x4c) = 0;
                 M(s32, a0, 0x54)++;
             }
             break;
         case 3:
             if (M(s32, a0, 0x4c) == 96) {
-                func_00117848(1, 0xffc0c0c0, 0xc0c0c0, 128);
-                if (!((*(s32 *)(*(s32 *)D_00108310) <= 0) || (*(s32 *)(*(s32 *)btlActingUnitPtr) != 12))) {
+                BtlFadeStart(1, 0xffc0c0c0, 0xc0c0c0, 128);
+                if (!((*(s32 *)(*(s32 *)btlEnemiesLeftPtr) <= 0) || (*(s32 *)(*(s32 *)btlActingUnitPtr) != 12))) {
                     CameraStart(1, 128, 0, 0);
                 }
-                func_0011A2C8(a0, 1);
+                BtlUnitSetState(a0, 1);
                 func_01865A80(a0);
-                func_0011A400(*(s32 *)a0);
+                BtlSchedActFinish(*(s32 *)a0);
                 return;
             }
             break;

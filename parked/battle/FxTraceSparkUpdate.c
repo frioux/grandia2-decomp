@@ -20,11 +20,11 @@ typedef struct {
     s32 count;
 } Trail00130550;
 
-extern Trail00130550 *D_0016F2E8[] asm("D_0016F2E8");
+extern Trail00130550 *pointTrails[] asm("pointTrails");
 
 #define Notify (*(void (**)(Vec00130550 *))njUnitVectorSlot)
 
-void FxTraceSparkUpdate(void) {
+void FxTrailUpdate(void) {
     Trail00130550 *e;
     Vec00130550 *v;
     f32 x, y, z;
@@ -32,7 +32,7 @@ void FxTraceSparkUpdate(void) {
     s32 i;
 
     for (i = 0; i < 16; i++) {
-        e = D_0016F2E8[i];
+        e = pointTrails[i];
         if (e != 0) {
             v = &e->points[e->index].pos;
             x = -v->x;

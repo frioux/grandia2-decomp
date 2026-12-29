@@ -43,7 +43,7 @@ void func_0100D1C0(s32 a0) {
         if (1.0f < M(f32, v4, 0x74)) {
             M(f32, v4, 0x74) = 1.0f;
         }
-        func_00121AB0(M(s32, v4, 0x70), M(f32, v4, 0x74));
+        EnvLightSetIntensity(M(s32, v4, 0x70), M(f32, v4, 0x74));
     }
     if (M(s32, v4, 0xe4) > 0) {
         switch (M(s32, v4, 0xe4)) {
@@ -61,10 +61,10 @@ void func_0100D1C0(s32 a0) {
             if (M(f32, v4, 0xe8) <= 0.0f) {
                 M(s32, v4, 0xe8) = 0;
                 M(s32, v4, 0xe4) = 0;
-                func_00121848(M(s32, v4, 0x70));
+                EnvLightFree(M(s32, v4, 0x70));
                 M(s32, v4, 0x70) = -1;
             } else {
-                func_00121AB0(M(s32, v4, 0x70), M(f32, v4, 0xe8));
+                EnvLightSetIntensity(M(s32, v4, 0x70), M(f32, v4, 0xe8));
             }
             vC = (v4 + 236);
             v8 = 0;
@@ -75,7 +75,7 @@ void func_0100D1C0(s32 a0) {
             }
             break;
         }
-        func_00117C88(M(s32, v4, 0xc), 0, 4);
+        ModelTreeScrollUv(M(s32, v4, 0xc), 0, 4);
     }
     if (!(((M(s32, v4, 0x6c) <= 0) || !(0.0f < M(f32, v4, 0xf0))) || !(M(s32, v4, 0xe4) < 3))) {
         v10 = (((f32)(M(s32, v4, 0x6c))) * 0.33f);

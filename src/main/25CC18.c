@@ -8,7 +8,7 @@ extern s32 thDrawFrameCallback;
 extern char D_003FCEE0[];
 extern char D_003FCEF0[];
 extern char D_003FCF08[];
-extern s32 D_002E717C;
+extern s32 thFadeColor;
 extern s32 njFogColor;
 
 void njSetCurrentMotion(void) {
@@ -39,8 +39,8 @@ void njSetEasyLightIntensity(void) {
     scePrintf(D_003FCF08);
 }
 
-void func_0025CC88(s32 value) {
-    D_002E717C = value;
+void thSetFadeColor(s32 value) {
+    thFadeColor = value;
 }
 
 void njSetFogColor(u32 arg0) {

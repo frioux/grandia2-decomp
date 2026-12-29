@@ -1,7 +1,7 @@
 #include "common.h"
 
 extern void scePadInit(s32);
-extern void func_0027D0C8(s32, s32, s32 *);
+extern void scePadPortOpen(s32, s32, s32 *);
 extern void memset(s32 *, s32, s32);
 extern s32 D_40D408;
 extern s32 pdPeripherals;
@@ -41,7 +41,7 @@ void pdInitPeripheral(void) {
         var_s0 += 30;
         *((s32 *) (((u8 *) var_s1) + 4)) = 0xFFFFF;
         *((s32 *) (((u8 *) var_s1) + 0x24)) = 0;
-        func_0027D0C8(temp_a0, 0, temp_a2);
+        scePadPortOpen(temp_a0, 0, temp_a2);
         var_s1 += 13;
     }
     while (var_s2 < 4);

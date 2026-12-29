@@ -8,7 +8,7 @@ typedef struct  {
 extern volatile s32 gsSwapBothFields;
 extern Tag D_00420180[];
 
-u64 func_0025FF88();
+u64 gsGetZbufPage();
 void vifDirectBegin(void);
 void vifDirectAddQwords(void *, s32);
 void vifDirectEnd(void);
@@ -31,7 +31,7 @@ void func_0025FCF8(void) {
     while (0);
     p->data = 0;
     p++;
-    p->data = func_0025FF88(count) | (((u64) 0x9D00) << 17);
+    p->data = gsGetZbufPage(count) | (((u64) 0x9D00) << 17);
     p->reg = 0x4E;
     p++;
     p->data = 0x30000;

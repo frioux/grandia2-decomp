@@ -22,7 +22,7 @@ typedef struct  {
 extern Move15AB38 *gPartyMoves;
 extern Unit15AB38 btlUnits[];
 
-s32 func_0015AB38(f32 ratio) {
+s32 AiFindWoundedAlly(f32 ratio) {
     s32 taken[4];
     Unit15AB38 *unit = btlUnits;
     s32 found = 0;

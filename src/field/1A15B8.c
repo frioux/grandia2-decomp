@@ -10,10 +10,10 @@ extern void MenuSetupShopLabels();
 extern void EvtMsgTileGridClear();
 extern s32 ScriptFlagsGet(s32, s32);
 extern s32 gScreenScaleIndex;
-extern s32 D_0023A354;
+extern s32 gFieldMenuDir;
 
 void MenuTextReset(void) {
-    gdFsSetDir(D_0023A354);
+    gdFsSetDir(gFieldMenuDir);
     gScreenScaleIndex = 3;
     EvtMsgTileGridClear();
     if (!((EvtScnrFlagGet(0x8DF) == 0) || (ScriptFlagsGet(0x1A, 7) == 2)))

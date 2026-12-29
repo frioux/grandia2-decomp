@@ -1,15 +1,15 @@
 #include "common.h"
 #include "slots.h"
 
-extern s32 D_16C330;
+extern s32 btlPoolBlocks;
 
-void func_0010F3B0(void) {
+void BattlePoolFreeAll(void) {
     s32 *var_s0;
     s32 temp_v0;
     s32 var_s1;
 
     var_s1 = 0x1FF;
-    var_s0 = &D_16C330;
+    var_s0 = &btlPoolBlocks;
     do {
         temp_v0 = *var_s0;
         var_s1 -= 1;

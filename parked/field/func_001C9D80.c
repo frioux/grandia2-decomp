@@ -36,14 +36,14 @@ typedef struct {
     s32 pointsC;
 } Pack1C9D80;
 
-extern Item1C9D80 *mapModelTable;
+extern Item1C9D80 *gItemTable;
 extern Pack1C9D80 *gSaveData;
-extern Set1C9D80 *D_0023A378;
-extern Skill1C9D80 *D_0023A384;
+extern Set1C9D80 *gSetSkillBookTable;
+extern Skill1C9D80 *gSetSkillTable;
 
 /* learn a skill's next level, paid in the skill's currency */
 s32 SkillBookLearnMagic(s16 id, s16 slot) {
-    Item1C9D80 *items = mapModelTable;
+    Item1C9D80 *items = gItemTable;
     Pack1C9D80 *pack = gSaveData;
     Set1C9D80 *sets;
     Skill1C9D80 *skills;
@@ -56,8 +56,8 @@ s32 SkillBookLearnMagic(s16 id, s16 slot) {
 
     item = &items[id];
     cost = item->book;
-    sets = D_0023A378;
-    skills = D_0023A384;
+    sets = gSetSkillBookTable;
+    skills = gSetSkillTable;
     if (cost == 0xFFFFFFFF) {
         return -1;
     }

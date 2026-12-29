@@ -17,13 +17,13 @@ typedef struct  {
     s32 *state;
 } Pad;
 extern Pad padPeripheral;
-extern u8 D_002E4ED8;
-extern s32 D_002AF388;
+extern u8 padPortIds;
+extern s32 sysDemoMode;
 extern s32 D_002AF4BC;
 extern Pad *padRepeatLast;
 extern s32 padRepeatDelay;
 extern s32 padRepeatInterval;
-extern s32 D_002E4F30;
+extern s32 padRepeatTimer;
 extern u32 D_002E4F34;
 extern Pad *pdGetPeripheral(u8);
 extern void syBtExit(void);
@@ -36,14 +36,14 @@ Pad *padGetPeripheral(Pad *owner) {
     s32 kind;
     extra[0] = 0;
     extra[1] = 0;
-    if (D_002AF388 != 0) {
-        pad = pdGetPeripheral(D_002E4ED8);
+    if (sysDemoMode != 0) {
+        pad = pdGetPeripheral(padPortIds);
         if ((pad->pressed & 0x60E) == 0x60E) {
             syBtExit();
         }
     } else {
         s64 bad;
-        pad = pdGetPeripheral(D_002E4ED8);
+        pad = pdGetPeripheral(padPortIds);
         {
             s32 one = 1;
             u32 missing = (pad->flags & 0xF06FE) ^ 0xF06FE;
@@ -88,16 +88,16 @@ Pad *padGetPeripheral(Pad *owner) {
     padPeripheral.pressed |= extra[1];
     if (owner != 0) {
         if (padRepeatLast != owner) {
-            D_002E4F30 = padRepeatDelay;
+            padRepeatTimer = padRepeatDelay;
             D_002E4F34 = 0;
         }
         if ((padPeripheral.pressed != 0) && ((D_002E4F34 & 0xF0) == (padPeripheral.pressed & 0xF0))) {
-            if ((--D_002E4F30) == 0) {
+            if ((--padRepeatTimer) == 0) {
                 padPeripheral.repeat = D_002E4F34 & 0xF0;
-                D_002E4F30 = padRepeatInterval;
+                padRepeatTimer = padRepeatInterval;
             }
         } else {
-            D_002E4F30 = padRepeatDelay;
+            padRepeatTimer = padRepeatDelay;
         }
         D_002E4F34 = padPeripheral.pressed & 0xF0;
     }

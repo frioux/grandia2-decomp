@@ -4,8 +4,8 @@ extern void FieldHeapFree(s32);
 extern s32 gFieldCacheMap;
 extern s32 gFieldCacheState;
 extern s32 gFieldCache;
-extern s32 D_00239500;
-extern s32 D_00239508;
+extern s32 gFieldTenantKeptFile;
+extern s32 gFieldObjKeptFile;
 
 void FieldMapCacheFree(void) {
     if (gFieldCacheState != 0) {
@@ -17,12 +17,12 @@ void FieldMapCacheFree(void) {
 }
 
 void FieldMapFreeKeptFiles(void) {
-    if (D_00239508 != 0) {
-        FieldHeapFree(D_00239508);
-        D_00239508 = 0;
+    if (gFieldObjKeptFile != 0) {
+        FieldHeapFree(gFieldObjKeptFile);
+        gFieldObjKeptFile = 0;
     }
-    if (D_00239500 != 0) {
-        FieldHeapFree(D_00239500);
-        D_00239500 = 0;
+    if (gFieldTenantKeptFile != 0) {
+        FieldHeapFree(gFieldTenantKeptFile);
+        gFieldTenantKeptFile = 0;
     }
 }

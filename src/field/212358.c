@@ -6,7 +6,7 @@ typedef struct  {
     f32 distance;
     f32 width;
 } S239E28;
-extern S239E28 D_00239E28;
+extern S239E28 gFieldDisplay;
 
 void CamSetFov(FieldCamera *cam, f32 degrees) {
     f32 value;
@@ -20,13 +20,13 @@ void CamSetFov(FieldCamera *cam, f32 degrees) {
         degrees = 140.0f;
     }
     angle = (degrees * 65536.0) / 360.0;
-    width = D_00239E28.width * 0.5f;
-    distance = D_00239E28.distance;
+    width = gFieldDisplay.width * 0.5f;
+    distance = gFieldDisplay.distance;
     value = cam->dist;
     width *= ((f32 (*)(s32)) (*((s32 *) 0x100A60)))(0x4000 - (angle >> 1));
     cam->fov = angle;
     value = (value / distance) * width;
-    D_00239E28.distance = width;
+    gFieldDisplay.distance = width;
     cam->dist = value;
     ((void (*)(s32)) (*((s32 *) 0x1009EC)))(angle);
     ((void (*)(s32 *, s32)) (*((s32 *) 0x100960)))((s32 *) cam->eye, angle);

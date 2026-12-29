@@ -9,12 +9,12 @@ typedef struct {
     s32 unk10;
 } S249298;
 
-extern S249298 D_00249298;
+extern S249298 gCamScaledScreen;
 extern f32 D_00239E14;
 
-void func_00213A38(S249298 *src, f32 scale) {
-    D_00249298 = *src;
+void CamSetScreenScaled(S249298 *src, f32 scale) {
+    gCamScaledScreen = *src;
     D_00239E14 = scale;
-    D_00249298.unk4 *= scale;
-    (*(void (**)(S249298 *))njSetScreenSlot)(&D_00249298);
+    gCamScaledScreen.unk4 *= scale;
+    (*(void (**)(S249298 *))njSetScreenSlot)(&gCamScaledScreen);
 }

@@ -6,7 +6,7 @@ void LightGetIntensity(FieldLight *light, f32 *a, f32 *b) {
     *b = light->unk3C[1];
 }
 
-void func_00178288(FieldLight *light, f32 a, f32 b) {
+void LightSetSpotAngles(FieldLight *light, f32 a, f32 b) {
     light->unk34[0] = a;
     light->unk34[1] = b;
 }

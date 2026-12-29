@@ -21,7 +21,7 @@ void func_011C2C18(s32 a0, s32 a1) {
                 M(s32, a1, 0x1a8) = 0;
                 M(s32, a1, 0x1a4)++;
             } else if (M(s32, a1, 0x164) == 160) {
-                func_0010C908(a0, (M(f32, a0, 0x44) + 0.5f));
+                BtlMotionSetTime(a0, (M(f32, a0, 0x44) + 0.5f));
                 M(f32, a0, 0x44) = (((f32)((u32)(M(s32, M(s32, a0, 0x28), 0x4)))) - 1.0f);
                 M(f32, a0, 0x40) = M(f32, a0, 0x44);
                 M(s32, a0, 0x34) = 0;

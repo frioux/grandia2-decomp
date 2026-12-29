@@ -7,7 +7,7 @@ typedef struct  {
 } Sprite;
 extern u64 thPacketBuffer[];
 extern void th_alphablend(void *);
-extern u64 func_0025FF88();
+extern u64 gsGetZbufPage();
 extern void vifDirectSend();
 
 void thEntrySendGsState(s32 *mode, Sprite *sprite, s32 half) {
@@ -49,6 +49,6 @@ void thEntrySendGsState(s32 *mode, Sprite *sprite, s32 half) {
         blend = 1;
     }
     packet[(count * 2) + 1] = 0x4E;
-    packet[count * 2] = (func_0025FF88() | (blend << 32)) | 0x3A000000;
+    packet[count * 2] = (gsGetZbufPage() | (blend << 32)) | 0x3A000000;
     vifDirectSend(packet, count + 1, count);
 }

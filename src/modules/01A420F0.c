@@ -4,7 +4,7 @@
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
 extern u8 btlActingUnitPtr[];
-extern u8 D_00108374[];
+extern u8 btlAbortStatusPtr[];
 extern s32 func_01A41C88(s32);
 extern s32 func_01A42038(s32);
 extern s32 func_01A42A18(s32);
@@ -24,7 +24,7 @@ void func_01A420F0(s32 a0) {
     case 0:
         switch (M(s32, a0, 0x54)) {
         case 0:
-            M(s32, a0, 0x118) = func_0010F410(0x860);
+            M(s32, a0, 0x118) = BattleAlloc(0x860);
             v8 = M(s32, a0, 0x118);
             M(s32, v8, 0x24) = 0;
             v10 = (v8 + 84);
@@ -34,13 +34,13 @@ void func_01A420F0(s32 a0) {
                 vC = (vC + 1);
                 v10 = (v10 + 32);
             }
-            func_0011A370(a0);
+            BtlSchedActStart(a0);
             *(s32 *)(*(s32 *)btlActingUnitPtr) = *(s32 *)a0;
             M(s32, a0, 0x58) = 0;
             CameraStart(3, 0x100, a0, 0);
             SoundSetVolume(126, 128, 240);
-            PanelSetValue(4, 18, 1);
-            func_001332E0(0);
+            IpPanelSetMode(4, 18, 1);
+            IpGaugeSetShown(0);
             M(s32, a0, 0x28) = M(s32, v4, 0x38);
             M(s32, a0, 0x2c) = M(s32, v4, 0x4c);
             M(s32, a0, 0x30) = M(s32, a0, 0x34) = M(s32, v4, 0x60);
@@ -53,7 +53,7 @@ void func_01A420F0(s32 a0) {
             M(s32, a0, 0x4c) = 0;
             M(s32, a0, 0x54)++;
         case 1:
-            func_0010C460(a0, 32, 0x200);
+            BtlUnitTurnToTargetAt(a0, 32, 0x200);
             func_01A41C88(a0);
             if (!(!(M(f32, a0, 0x38) == M(f32, a0, 0x40)) || (M(s32, a0, 0x28) != M(s32, v4, 0x38)))) {
                 M(s32, a0, 0x28) = M(s32, v4, 0x28);
@@ -78,11 +78,11 @@ void func_01A420F0(s32 a0) {
         case 2:
             if (M(s32, a0, 0x4c) < 33) {
                 if (M(s32, a0, 0x4c) < 32) {
-                    func_0010D370(a0, 7, (1.0f - (((f32)(M(s32, a0, 0x4c))) / 32.0f)));
-                    func_0010D370(a0, 1, 1.0f);
+                    BtlUnitsSetSpeed(a0, 7, (1.0f - (((f32)(M(s32, a0, 0x4c))) / 32.0f)));
+                    BtlUnitsSetSpeed(a0, 1, 1.0f);
                 } else {
-                    func_0010D370(a0, 7, 0.0f);
-                    func_0010D370(a0, 1, 1.0f);
+                    BtlUnitsSetSpeed(a0, 7, 0.0f);
+                    BtlUnitsSetSpeed(a0, 1, 1.0f);
                 }
             }
             if (KeyListFind(a0, 3, 0)) {
@@ -121,19 +121,19 @@ void func_01A420F0(s32 a0) {
             }
             if (!(M(s32, v8, 0x24))) {
                 CameraStart(7, 0, 0, 0);
-                func_0010D370(a0, 7, 1.0f);
-                func_0010D370(a0, 1, 0.0f);
+                BtlUnitsSetSpeed(a0, 7, 1.0f);
+                BtlUnitsSetSpeed(a0, 1, 0.0f);
                 M(s32, a0, 0x4c) = 0;
                 M(s32, a0, 0x54)++;
             }
             break;
         case 3:
             if (M(s32, a0, 0x4c) == 172) {
-                func_00117848(1, 0xffc0c0c0, -0x1000000, 160);
+                BtlFadeStart(1, 0xffc0c0c0, -0x1000000, 160);
             } else if (M(s32, a0, 0x4c) == 0x154) {
-                func_0011A2C8(a0, 1);
+                BtlUnitSetState(a0, 1);
                 func_01A42038(a0);
-                *(s32 *)(*(s32 *)D_00108374) = 1;
+                *(s32 *)(*(s32 *)btlAbortStatusPtr) = 1;
                 return;
             }
             break;

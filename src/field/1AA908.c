@@ -17,7 +17,7 @@ typedef struct {
 extern Pad *gFieldPad;
 extern u8 D_00236CD1;
 extern u8 gMsgWindow;
-extern Allowed D_00236DB8;
+extern Allowed gMenuTutorialAllowed;
 extern s32 gMenuState[][6]; /* the cursor rows of each screen */
 extern u16 gMenuPage;
 
@@ -62,16 +62,16 @@ void MenuTutorialFilterInput(void) {
             s32 mask;
 
             EvtScnrFlagSet(0x8DB, 0);
-            mask = D_00236DB8.buttons | ((D_00236DB8.directions & 0xF) << 8) | ((D_00236DB8.directions & 0xF0) << 0xC);
+            mask = gMenuTutorialAllowed.buttons | ((gMenuTutorialAllowed.directions & 0xF) << 8) | ((gMenuTutorialAllowed.directions & 0xF0) << 0xC);
             if (gFieldPad->pressed & mask) {
                 gFieldPad->pressed &= ~mask;
                 EvtScnrFlagSet(0x8DB, 1);
             }
         }
         if (EvtScnrFlagGet(0x8DD) != 0 && (gFieldPad->pressed & 4)) {
-            if (D_00236DB8.screen == gMenuPage) {
-                if (D_00236DB8.screen == 0xFFFF) {
-                    if (D_00236DB8.row[0] == gMenuWheelPages[D_00237938.choice]) {
+            if (gMenuTutorialAllowed.screen == gMenuPage) {
+                if (gMenuTutorialAllowed.screen == 0xFFFF) {
+                    if (gMenuTutorialAllowed.row[0] == gMenuWheelPages[gMenuWheel.choice]) {
                         EvtScnrFlagSet(0x8DA, 1);
                         gFieldPad->pressed &= 4;
                     } else {
@@ -80,8 +80,8 @@ void MenuTutorialFilterInput(void) {
                     }
                 } else {
                     for (i = 0; i < 4; i++) {
-                        if (D_00236DB8.slot[i] != -1) {
-                            if (gMenuState[D_00236DB8.screen >> 12][D_00236DB8.slot[i]] == D_00236DB8.row[i]) {
+                        if (gMenuTutorialAllowed.slot[i] != -1) {
+                            if (gMenuState[gMenuTutorialAllowed.screen >> 12][gMenuTutorialAllowed.slot[i]] == gMenuTutorialAllowed.row[i]) {
                                 EvtScnrFlagSet(0x8DA, 1);
                             } else {
                                 EvtScnrFlagSet(0x8DB, 1);
@@ -101,8 +101,8 @@ void MenuTutorialFilterInput(void) {
         }
         if (EvtScnrFlagGet(0x8DA) != 0) {
             for (i = 0; i < 4; i++) {
-                D_00236DB8.slot[i] = -1;
-                D_00236DB8.row[i] = -1;
+                gMenuTutorialAllowed.slot[i] = -1;
+                gMenuTutorialAllowed.row[i] = -1;
             }
             EvtScnrFlagSet(0x8DD, 0);
         }

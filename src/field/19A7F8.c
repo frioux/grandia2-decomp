@@ -9,7 +9,7 @@ void ObjSetFlags(FieldModel *model, s32 bits, s32 on) {
     model->flags &= ~bits;
 }
 
-void func_0019A820(FieldModel *model, s32 bits, s32 on) {
+void ObjSetMotionFlags(FieldModel *model, s32 bits, s32 on) {
     if (on != 0) {
         model->motion |= bits;
         return;

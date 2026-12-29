@@ -6,84 +6,84 @@ extern s8 D_002397E8;
 extern s8 gFieldMenuOpen;
 extern s8 D_00246600;
 
-void func_00188CE8(void) {
+void MenuOpenFlagsClear(void) {
     D_00246600 = 0;
     D_002397E8 = 0;
     gFieldMenuOpen = 0;
     D_00236B7D = 0;
 }
 
-extern s32 D_00246634;
-extern s32 D_00246638;
-extern s32 D_0024663C;
-extern s32 D_002397F8;
-extern char *D_00236B80[];
-extern void func_00212F98(f32);
-extern f32 func_00212FA8(void);
-extern void func_00213000(f32);
-extern f32 func_00213010(void);
+extern s32 gDebugPeripheralCursor;
+extern s32 gDebugPeripheralRunMode;
+extern s32 gDebugPeripheralCursorLine;
+extern s32 gFieldRunMode;
+extern char *gDebugRunModeNames[];
+extern void CamTiltFramesSet(f32);
+extern f32 CamTiltFramesGet(void);
+extern void CamTurnSpeedSet(f32);
+extern f32 CamTurnSpeedGet(void);
 
 void DebugPeripheralPage(void) {
     f32 value;
 
     if (gFieldPad->held & 0x200) {
         if (gFieldPad->pressed & 0x10) {
-            D_00246634 -= 1;
+            gDebugPeripheralCursor -= 1;
         }
         if (gFieldPad->pressed & 0x20) {
-            D_00246634 += 1;
+            gDebugPeripheralCursor += 1;
         }
-        if (D_00246634 >= 3) {
-            D_00246634 = 0;
+        if (gDebugPeripheralCursor >= 3) {
+            gDebugPeripheralCursor = 0;
         }
-        if (D_00246634 < 0) {
-            D_00246634 = 2;
+        if (gDebugPeripheralCursor < 0) {
+            gDebugPeripheralCursor = 2;
         }
-        switch (D_00246634) {
+        switch (gDebugPeripheralCursor) {
         case 0:
-            D_0024663C = 0;
-            D_00246638 = D_002397F8;
+            gDebugPeripheralCursorLine = 0;
+            gDebugPeripheralRunMode = gFieldRunMode;
             if (gFieldPad->pressed & 0x40) {
-                D_00246638 -= 1;
+                gDebugPeripheralRunMode -= 1;
             }
             if (gFieldPad->pressed & 0x80) {
-                D_00246638 += 1;
+                gDebugPeripheralRunMode += 1;
             }
-            if (D_00246638 < 0) {
-                D_00246638 = 0;
+            if (gDebugPeripheralRunMode < 0) {
+                gDebugPeripheralRunMode = 0;
             }
-            if (D_00246638 >= 3) {
-                D_00246638 = 2;
+            if (gDebugPeripheralRunMode >= 3) {
+                gDebugPeripheralRunMode = 2;
             }
-            D_002397F8 = D_00246638;
+            gFieldRunMode = gDebugPeripheralRunMode;
             break;
         case 1:
-            D_0024663C = D_00246634;
-            value = func_00213010();
+            gDebugPeripheralCursorLine = gDebugPeripheralCursor;
+            value = CamTurnSpeedGet();
             if (gFieldPad->pressed & 0x40) {
                 value -= 0.1f;
             }
             if (gFieldPad->pressed & 0x80) {
                 value += 0.1f;
             }
-            func_00213000(value);
+            CamTurnSpeedSet(value);
             break;
         case 2:
-            D_0024663C = D_00246634;
-            value = func_00212FA8();
+            gDebugPeripheralCursorLine = gDebugPeripheralCursor;
+            value = CamTiltFramesGet();
             if (gFieldPad->pressed & 0x40) {
                 value -= 1.0f;
             }
             if (gFieldPad->pressed & 0x80) {
                 value += 1.0f;
             }
-            func_00212F98(value);
+            CamTiltFramesSet(value);
             break;
         }
     }
     njPrintC(0x50003, STR_0023E988);
-    njPrintC((D_0024663C + 4) | 0x10000, STR_0023E998);
-    njPrint(0x50004, STR_0023E9A0, D_00236B80[D_002397F8]);
-    njPrint(0x50005, STR_0023E9C0, func_00213010());
-    njPrint(0x50006, STR_0023E9E0, func_00212FA8());
+    njPrintC((gDebugPeripheralCursorLine + 4) | 0x10000, STR_0023E998);
+    njPrint(0x50004, STR_0023E9A0, gDebugRunModeNames[gFieldRunMode]);
+    njPrint(0x50005, STR_0023E9C0, CamTurnSpeedGet());
+    njPrint(0x50006, STR_0023E9E0, CamTiltFramesGet());
 }

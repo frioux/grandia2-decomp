@@ -17,7 +17,7 @@ typedef struct {
 } Args160AD0;
 
 
-void func_00299368(s32 a, s32 b, s32 c, s64 d) {
+void __make_dp(s32 a, s32 b, s32 c, s64 d) {
     Args160AD0 args;
 
     args.a = a;

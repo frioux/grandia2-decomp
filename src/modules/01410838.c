@@ -17,7 +17,7 @@ void func_01410838(s32 a0, s32 a1) {
     vC = (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)btlUnitsPtr))[M(s32, a0, 0x58)]);
     M(s32, a1, 0x1dc) = 28;
     M(s32, a1, 0x1e0) = 29;
-    func_0010C048((a1 + 0x17c), 24, 0);
+    UtilFillWords((a1 + 0x17c), 24, 0);
     v10 = (a1 + 0x1e4);
     v14 = (a1 + 0x4284);
     v18 = 0;
@@ -37,9 +37,9 @@ void func_01410838(s32 a0, s32 a1) {
         M(f32, v10, 0x38) = 1.0f;
         M(f32, v10, 0x3c) = 0.3f;
         M(s32, v10, 0x204c) = 1;
-        func_0010C048((v10 + 64), 128, 0);
-        func_0010C048((v10 + 0x24c), 0x500, 0);
-        func_0010C048((v10 + 0x164c), 0x280, 0);
+        UtilFillWords((v10 + 64), 128, 0);
+        UtilFillWords((v10 + 0x24c), 0x500, 0);
+        UtilFillWords((v10 + 0x164c), 0x280, 0);
         v10 = (v10 + 0x2050);
         v18 = (v18 + 1);
     }

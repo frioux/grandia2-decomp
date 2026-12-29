@@ -14,8 +14,8 @@ typedef struct  {
     u8 pad8C[0x1C];
     s32 angle;
 } Actor0012A0C8;
-extern s32 D_00165CB8[];
-extern f32 D_16D7F8[];
+extern s32 btlUnitTurnRate[];
+extern f32 btlUnitDustDistance[];
 extern s32 BtlPathAvoidHeading();
 extern void PtclBtlDustSpawn(s32, Actor0012A0C8 *, f32, f32);
 extern void ActorPushApart(Actor0012A0C8 *, f32 *, f32 *);
@@ -37,7 +37,7 @@ s32 BtlUnitMoveToward(Actor0012A0C8 *actor, f32 *target, s32 flags, f32 speed, f
         njPopMatrixEx();
         return 1;
     }
-    turn = ((s32) (D_00165CB8[actor->id] * speed)) + 0x100;
+    turn = ((s32) (btlUnitTurnRate[actor->id] * speed)) + 0x100;
     if (heading > 0xFFFF) {
         heading -= 0x1F40;
     }
@@ -61,7 +61,7 @@ s32 BtlUnitMoveToward(Actor0012A0C8 *actor, f32 *target, s32 flags, f32 speed, f
         }
     }
     if ((!(actor->flags & 2)) && (actor->y <= 0.0f)) {
-        f32 *step = &D_16D7F8[actor->id];
+        f32 *step = &btlUnitDustDistance[actor->id];
         *step -= speed;
         if ((*step) < 0.0f) {
             if (actor->flags2 & 1) {

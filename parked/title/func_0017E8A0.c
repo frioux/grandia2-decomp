@@ -24,7 +24,7 @@ extern u16 D_00187B76;
 extern s32 titleTextWork;
 extern s32 D_0018BA94;
 
-void func_0017E8A0(Rect17E8A0 *r) {
+void TextUploadRect(Rect17E8A0 *r) {
     Box17E8A0 rect;
     s32 w = r->w;
     s32 rem = w % 32;

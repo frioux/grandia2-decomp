@@ -58,11 +58,11 @@ typedef struct  {
 extern SoundWork endingSndManager;
 extern char D_00183080[];
 extern char D_00183088[];
-extern void func_0017B438(char *);
-extern FileInfo *func_0017B410(char *, s32);
-extern void *func_0017D180(s32);
+extern void EndingGdFsChangeDirRetry(char *);
+extern FileInfo *EndingGdFsOpen(char *, s32);
+extern void *EndingHeapAlloc(s32);
 
-s32 func_0017BEB0(void) {
+s32 SoundInit(void) {
     s32 pad[4];
     SdBankRequest request;
     s32 sector;
@@ -71,8 +71,8 @@ s32 func_0017BEB0(void) {
     s32 i;
     s32 j;
     SoundSlot *slot;
-    func_0017B438(D_00183080);
-    file = func_0017B410(D_00183088, 0);
+    EndingGdFsChangeDirRetry(D_00183080);
+    file = EndingGdFsOpen(D_00183088, 0);
     if (file != 0) {
         (*((void (**)(FileInfo *, s32 *)) gdFsGetFileSizeSlot))(file, &sector);
         (*((void (**)(FileInfo *, s32 *)) gdFsGetFileSctSizeSlot))(file, &size);
@@ -90,8 +90,8 @@ s32 func_0017BEB0(void) {
     } else {
         endingSndManager.voiceCount = 0;
     }
-    endingSndManager.voices = func_0017D180(0x1B00);
-    endingSndManager.slots = func_0017D180(0x800);
+    endingSndManager.voices = EndingHeapAlloc(0x1B00);
+    endingSndManager.slots = EndingHeapAlloc(0x800);
     endingSndManager.slotCount = 0x40;
     for (i = 0; i < 0x100; i++) {
         slot = &endingSndManager.slots[i];

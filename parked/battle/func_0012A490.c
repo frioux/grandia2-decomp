@@ -29,11 +29,11 @@ typedef struct  {
     u8 unk250[4];
 } Actor;
 extern Actor btlUnits[];
-extern u8 *D_00161B00;
+extern u8 *btlChrParams;
 extern s32 btlActingUnit;
 extern void BtlUnitMoveToward(Actor *self, f32 *position, s32 mode, s32 i, f32 speed, f32 height);
 
-void func_0012A490(Actor *self) {
+void BtlUnitApproachTarget(Actor *self) {
     f32 scale = 0.01f;
     s32 target = self->target;
     f32 *position = (f32 *) (((u8 *) (&btlUnits[target])) + 0x80);
@@ -46,7 +46,7 @@ void func_0012A490(Actor *self) {
     radius = self->radius;
     radius += btlUnits[target].radius;
     if (self->id < 4) {
-        Kind *kind = ((Kind *) D_00161B00) + ((*self->kind) - 1);
+        Kind *kind = ((Kind *) btlChrParams) + ((*self->kind) - 1);
         if (self->command == 0x86) {
             height = kind->heightAlt;
         } else {

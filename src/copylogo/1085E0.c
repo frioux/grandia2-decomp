@@ -18,7 +18,7 @@ void FadeStart(s8 mode, f32 step) {
         (*(void (**)(s8))njFadeEnableSlot)(mode);
         gFadeMode = 0;
         gFadeLevel = 1.0f;
-        func_0025CC88(0xFF000000);
+        thSetFadeColor(0xFF000000);
         thSetFadeAlpha(gFadeLevel);
     }
 }

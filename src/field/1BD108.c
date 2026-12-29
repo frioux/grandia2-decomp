@@ -12,18 +12,18 @@ typedef struct {
     u8 unk4[0x20];
     u8 count[0x400];
 } SaveItems;
-extern s32 D_0023A3A4;
+extern s32 gFieldProgramArg;
 extern SaveItems *gSaveData;
-extern Item *mapModelTable;
+extern Item *gItemTable;
 extern s8 gDebugEnabled;
-extern s32 func_002068D8(void);
+extern s32 FieldIniAllItemsGet(void);
 
 void DebugGiveAllItems(void) {
     SaveItems *save = gSaveData;
-    Item *item = mapModelTable;
+    Item *item = gItemTable;
     s32 i;
 
-    if (!(D_0023A3A4 & 1) && gDebugEnabled == 1 && func_002068D8() != 0) {
+    if (!(gFieldProgramArg & 1) && gDebugEnabled == 1 && FieldIniAllItemsGet() != 0) {
         item++;
         i = 1;
         do {

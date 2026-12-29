@@ -158,8 +158,8 @@ void func_014909D8(s32 a0) {
         return;
     }
     if (0.0f < M(f32, v4, 0x28)) {
-        func_00117C88(M(s32, v4, 0x40), -8, -16);
-        func_00117C88(M(s32, v4, 0x48), -16, -8);
+        ModelTreeScrollUv(M(s32, v4, 0x40), -8, -16);
+        ModelTreeScrollUv(M(s32, v4, 0x48), -16, -8);
     }
     if (M(s32, a0, 0x8) < 7) {
         if (!(!((M(s32, a0, 0xc)) & 1) || (M(s32, a0, 0x8) < 2))) {

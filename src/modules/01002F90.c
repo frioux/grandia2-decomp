@@ -26,7 +26,7 @@ void func_01002F90(s32 a0) {
         M(f32, M(s32, v4, 0x118), 0xc) = M(f32, v8, 0xc);
         M(f32, M(s32, v4, 0x118), 0x10) = M(f32, v8, 0x10);
         M(s32, M(s32, v4, 0x118), 0x18) = M(s32, v8, 0x1c);
-        if (!(func_00122150((v8 + 8), a0))) {
+        if (!(EnvLightPickNearest((v8 + 8), a0))) {
             njCnkEasyDrawMotion(M(s32, v4, 0x118), M(s32, v8, 0x20), M(f32, v8, 0x24));
             DrawViewSet(0);
         } else {
@@ -54,7 +54,7 @@ void func_01002F90(s32 a0) {
                 } else {
                     njSetQuadTexture(((struct { u8 pad[24]; struct { s32 a; } e[1]; } *)v8)->e[v30].a, (((func_0100FFB0(((M(f32, v8, 0x8) * 4.27819e+09f) * ((struct { u8 pad[16]; struct { f32 a; } e[1]; } *)v8)->e[v30].a))) & (-0x1000000)) + 0xffffff));
                 }
-                func_001191E8(((u8 *)v10), D_01010170, *(f32 *)v34, M(f32, v34, 0x4), M(f32, v34, 0x8), 0.29411763f);
+                BtlSpriteDraw3d(((u8 *)v10), D_01010170, *(f32 *)v34, M(f32, v34, 0x4), M(f32, v34, 0x8), 0.29411763f);
             }
             v30 = (v30 + 1);
         }

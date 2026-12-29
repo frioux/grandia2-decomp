@@ -45,8 +45,8 @@ void func_01820998(s32 a0, s32 a1) {
         M(s32, v8, 0x30) = M(s32, a0, 0x58);
         M(s32, v8, 0x34) = M(s32, a0, 0x48);
         M(s32, v8, 0x38) = M(s32, a0, 0x74);
-        M(s32, v8, 0x3c) = PointTrailCreate((v8 + 12), (v8 + 4), 5, 3, 3.0f, 0.0f);
-        (*(s32 (**)(s32, s32, s32))func_00130518Slot)(M(s32, v8, 0x3c), -0x7f010000, 0xff0000);
+        M(s32, v8, 0x3c) = FxTrailCreate((v8 + 12), (v8 + 4), 5, 3, 3.0f, 0.0f);
+        (*(s32 (**)(s32, s32, s32))PointTrailSetColorsSlot)(M(s32, v8, 0x3c), -0x7f010000, 0xff0000);
         M(s32, v8, 0x40) = a1;
     }
 }

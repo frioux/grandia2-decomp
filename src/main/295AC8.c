@@ -13,7 +13,7 @@ extern volatile s32 _sceCdCbSema;
 extern volatile s32 _sceCdNCmdBusy;
 extern volatile s32 _sceCdCbCmd;
 extern sceSifClientData _sceCdNCmdClient;
-extern s32 D_011474D0;
+extern s32 _sceCdSeekLsn;
 s32 _sceCdCheckNCmd(s32);
 s32 sceCdNCmdDiskReady(void);
 void _sceCdGenericCallback(s32 *);
@@ -28,11 +28,11 @@ s32 sceCdSeek(u32 lsn) {
     if (_sceCdCheckNCmd(9) == 0) {
         return 0;
     }
-    D_011474D0 = lsn;
-    sceSifWriteBackDCache(&D_011474D0, 4);
+    _sceCdSeekLsn = lsn;
+    sceSifWriteBackDCache(&_sceCdSeekLsn, 4);
     _sceCdCbCmd = 4;
     _sceCdNCmdBusy = 1;
-    if (sceSifCallRpc(&_sceCdNCmdClient, 5, 1, &D_011474D0, 4, NULL, 0, _sceCdGenericCallback, &_sceCdCbCmd) < 0) {
+    if (sceSifCallRpc(&_sceCdNCmdClient, 5, 1, &_sceCdSeekLsn, 4, NULL, 0, _sceCdGenericCallback, &_sceCdCbCmd) < 0) {
         _sceCdCbCmd = 0;
         _sceCdNCmdBusy = 0;
         SignalSema(_sceCdNCmdSema);

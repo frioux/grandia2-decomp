@@ -78,7 +78,7 @@ void func_014938E8(s32 a0, s32 a1)
           {
             u8 b[0x254];
           } *) (*((s32 *) btlUnitsPtr)))[vC]));
-          func_0011CE28(((struct 
+          BtlHitResolve(((struct 
           {
             u8 pad[0x18];
             s32 v;

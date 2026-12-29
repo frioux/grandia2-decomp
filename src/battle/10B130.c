@@ -7,7 +7,7 @@ typedef struct {
     void *order;
 } List0010B130;
 
-void func_0010B130(List0010B130 *list) {
+void BtlKeyListFree8(List0010B130 *list) {
     memFree(list->items);
     memFree(list->keys);
     memFree(list->order);

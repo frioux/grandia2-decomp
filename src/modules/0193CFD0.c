@@ -16,7 +16,7 @@ void func_0193CFD0(s32 a0) {
     M(f32, v8, 0x4) = ((njSin(((M(s32, v8, 0x8)) * 0x155)) * 2.0f) + 0.5f);
     M(s32, v8, 0x8)++;
     if (*(f32 *)v8 <= 0.0f) {
-        func_00121848(M(s32, v8, 0xc));
+        EnvLightFree(M(s32, v8, 0xc));
         EnvShadowSetLightBlend(0.0f);
         vC = 0;
         while (vC < 4) {
@@ -24,7 +24,7 @@ void func_0193CFD0(s32 a0) {
             vC = (vC + 1);
         }
     } else {
-        func_00121AB0(M(s32, v8, 0xc), (*(f32 *)v8 * (((((f32)(syRand())) / 32768.0f) * 0.2f) + 0.8f)));
+        EnvLightSetIntensity(M(s32, v8, 0xc), (*(f32 *)v8 * (((((f32)(syRand())) / 32768.0f) * 0.2f) + 0.8f)));
         EnvShadowSetLightBlend(*(f32 *)v8);
     }
 }

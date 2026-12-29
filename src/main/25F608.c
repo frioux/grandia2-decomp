@@ -1,6 +1,6 @@
 #include "common.h"
 
-extern s32 func_0029BA38();
+extern s32 rand();
 
 void func_0025F608(void) {
 }
@@ -21,11 +21,11 @@ void func_0025F630(void) {
 }
 
 s32 syRand(void) {
-    return func_0029BA38() & 0x7FFF;
+    return rand() & 0x7FFF;
 }
 
 extern void *memset(void *, s32, u32);
-void func_0025F658(void *p) {
+void dbgMouseRead(void *p) {
     memset(p, 0, 6);
 }
 
@@ -41,10 +41,10 @@ extern void gsMemInit(void);
 extern s32 gsMemAlloc(s32);
 extern s32 gsMemAllocTexture(s32, s32, s32);
 extern void gsMemMarkPermanent(void);
-extern void func_00285720(void);
+extern void sceGsResetPath(void);
 extern void dbgUiInit(s32, s32, s32, s32);
 extern void dbgPointerInit(s32, s32, s32, s32);
-extern s32 func_0029A3E8(char *);
+extern s32 malloc(char *);
 extern void func_0029A410(s32);
 extern void iopDelay(void);
 extern void printf(const char *, ...);
@@ -63,7 +63,7 @@ void sysInitHardware(void) {
     *(volatile s32 *)0x10000000 = 0;
     *(volatile s32 *)0x10000800 = 0;
     ChangeThreadPriority(GetThreadId(), 2);
-    func_00285720();
+    sceGsResetPath();
     dmaReset();
     vifInit();
     gsSwapThreadInit();
@@ -82,7 +82,7 @@ void sysInitHardware(void) {
     iopDelay();
     iopDelay();
     printf(D_003FD530);
-    for (work = 0x2000000; (h = func_0029A3E8((char *) work)) == 0; work -= 0x400) {
+    for (work = 0x2000000; (h = malloc((char *) work)) == 0; work -= 0x400) {
     }
     func_0029A410(h);
     printf(D_003FD550, work);

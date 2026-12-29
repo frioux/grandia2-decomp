@@ -26,7 +26,7 @@ extern s32 mapPolyHitFlags;
 s32 func_001D3E08(void);
 Obj *ChrTenantGetChecked(s32);
 Chr *PartyMemberGet(s32);
-s32 func_001DF588(f32 *, VuVec3 *, VuVec3 *, f32, f32);
+s32 MapCollPushCircle(f32 *, VuVec3 *, VuVec3 *, f32, f32);
 
 s32 func_001DE358(VuVec3 *v, VuVec3 *pos, f32 r) {
     s32 n;
@@ -57,7 +57,7 @@ s32 func_001DE358(VuVec3 *v, VuVec3 *pos, f32 r) {
             dz = m->pos[2] - pos->z;
             if (!(200.0f < __builtin_fabsf(dy))) {
                 if (2.0f < __builtin_fabsf((dz * dz) + (dx * dx))) {
-                    hit = func_001DF588(m->pos, v, pos, 40.0f, r);
+                    hit = MapCollPushCircle(m->pos, v, pos, 40.0f, r);
                     if (hit) {
                         mapPolyHitFlags |= 4;
                     }
@@ -86,7 +86,7 @@ s32 func_001DE358(VuVec3 *v, VuVec3 *pos, f32 r) {
         if (!(2.0f < __builtin_fabsf((dx * dx) + (dz * dz)))) {
             break;
         }
-        hit = func_001DF588(m->pos, v, pos, 40.0f, r);
+        hit = MapCollPushCircle(m->pos, v, pos, 40.0f, r);
         if (hit) {
             mapPolyHitFlags |= 4;
         }

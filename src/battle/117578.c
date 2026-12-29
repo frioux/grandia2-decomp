@@ -8,7 +8,7 @@ typedef struct {
 
 #define DRAW(p) ((*(void (**)(Point00117578 *))njDrawQuadTextureExSlot)(p))
 
-void func_00117578(Point00117578 *p, s32 flags) {
+void BtlDrawSpriteTurnedOutlined(Point00117578 *p, s32 flags) {
     DRAW(p);
     if (flags & 1) {
         p->x += 1.0f;

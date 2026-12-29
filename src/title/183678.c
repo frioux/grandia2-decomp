@@ -2,7 +2,7 @@
 
 extern s32 titleSndManager;
 
-s32 func_00183678(s32 arg0) {
+s32 SoundGetEmitter(s32 arg0) {
     if ((arg0 < 0) || (arg0 >= *(s32 *)((u8 *)(&titleSndManager) + 0))) {
         return 0;
     }

@@ -74,8 +74,8 @@ void func_01550398(s32 a0) {
             }
         } else if (M(s32, a0, 0xc) == 72) {
             SePlayHeld(0x5e8, 0);
-            func_00117848(1, 0xe0f0f0c0, 0x804000, 32);
-            func_0011DEB0(M(s32, a0, 0x18), 0);
+            BtlFadeStart(1, 0xe0f0f0c0, 0x804000, 32);
+            BtlUnitHitAreaTargets(M(s32, a0, 0x18), 0);
         } else if (M(s32, a0, 0xc) >= 160) {
             CameraStart(1, 64, 0, 0);
             M(s32, a0, 0x24) = 0;

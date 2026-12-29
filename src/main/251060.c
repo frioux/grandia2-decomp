@@ -7,7 +7,7 @@ extern u32 D_002E4F38;
 extern u32 padRepeatLast;
 extern s32 padRepeatDelay;
 extern s32 padRepeatInterval;
-extern s32 D_002E4F30;
+extern s32 padRepeatTimer;
 extern s32 D_002E4F34;
 
 void padRepeatInit(void) {
@@ -27,6 +27,6 @@ void padRepeatSet(s32 arg0, s32 arg1) {
     padRepeatLast = 0xFFFFFFFF;
     padRepeatDelay = arg0;
     padRepeatInterval = arg1;
-    D_002E4F30 = arg0;
+    padRepeatTimer = arg0;
     D_002E4F34 = 0;
 }

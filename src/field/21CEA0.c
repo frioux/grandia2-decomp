@@ -7,15 +7,15 @@ typedef struct {
     f32 z;
 } S21CF70;
 
-extern S21CF70 D_0023B060[6];
-extern u8 D_0023B0C0[];
+extern S21CF70 gDbgAxesVerts[6];
+extern u8 gDbgAxesLines[];
 
-void func_0021CEA0(f32 size) {
-    D_0023B060[0].x = size * -1.0;
-    D_0023B060[1].x = size;
-    D_0023B060[2].y = size * -1.0;
-    D_0023B060[3].y = size;
-    D_0023B060[4].z = size * -1.0;
-    D_0023B060[5].z = size;
-    njDrawLine3D(D_0023B0C0, 3, 0);
+void DbgDrawAxes(f32 size) {
+    gDbgAxesVerts[0].x = size * -1.0;
+    gDbgAxesVerts[1].x = size;
+    gDbgAxesVerts[2].y = size * -1.0;
+    gDbgAxesVerts[3].y = size;
+    gDbgAxesVerts[4].z = size * -1.0;
+    gDbgAxesVerts[5].z = size;
+    njDrawLine3D(gDbgAxesLines, 3, 0);
 }

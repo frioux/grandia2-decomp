@@ -16,10 +16,10 @@ typedef struct {
     f32 uv[4];
 } Quad00124C80;
 
-extern f32 D_00161AAC;
-extern View00124C80 D_001655E8;
-extern Vec3f D_00164B80;
-extern u8 D_00161AB8[];
+extern f32 btlFlareStrength;
+extern View00124C80 envStageParam;
+extern Vec3f btlLightSunPosition;
+extern u8 btlFlareTexList[];
 extern void UtilWorldToScreen(s32, Vec3f *, f32 *);
 extern void EnvFlareDrawSprite(s32, f32 *, f32, f32, f32);
 
@@ -31,10 +31,10 @@ void EnvFlareDraw(void) {
     f32 alpha;
     f32 scale;
 
-    if (D_00161AAC <= 0.0f || D_001655E8.level <= 0.0f) {
+    if (btlFlareStrength <= 0.0f || envStageParam.level <= 0.0f) {
         return;
     }
-    UtilWorldToScreen(0, &D_00164B80, screen);
+    UtilWorldToScreen(0, &btlLightSunPosition, screen);
     scale = njSqrt((screen[0] - 320.0f) * (screen[0] - 320.0f) + (screen[1] - 240.0f) * (screen[1] - 240.0f)) / 200.0f;
     if (screen[0] < 0.0f) {
         screen[0] = 0.0f - screen[0];
@@ -56,12 +56,12 @@ void EnvFlareDraw(void) {
     if (256.0f < screen[0]) {
         alpha = 0.0f;
     } else {
-        alpha = (256.0f - screen[0]) * 0.00390625f * D_001655E8.level * D_00161AAC;
+        alpha = (256.0f - screen[0]) * 0.00390625f * envStageParam.level * btlFlareStrength;
     }
     if (0.0f < alpha) {
         njColorBlendingMode(0, 8);
         njColorBlendingMode(1, 10);
-        (*(void (**)(u8 *))njSetTextureSlot)(D_00161AB8);
+        (*(void (**)(u8 *))njSetTextureSlot)(btlFlareTexList);
         njQuadTextureStart(1);
         quad.uv[0] = quad.uv[1] = 0.0f;
         quad.uv[2] = quad.uv[3] = 0.99609375f;

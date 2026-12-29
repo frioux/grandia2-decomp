@@ -34,11 +34,11 @@ typedef struct  {
     s32 unk8;
     s32 count;
 } Lines;
-extern s16 D_00236C5E;
-extern s16 D_00236C60;
-extern Move D_00236C68;
-extern Move D_00236C78;
-extern char D_0023F390[];
+extern s16 gDebugMoveCursorLine;
+extern s16 gDebugMoveTarget;
+extern Move gDebugMoveChr;
+extern Move gDebugMoveParty;
+extern char gDebugEditCursorMark[];
 extern Character *ChrTenantFindById(s32);
 extern s32 FldObjMoveTo(Character *, f32 *, s32, f32);
 extern s32 FldObjMoveToDirect(Object *, f32 *, s32, f32);
@@ -54,13 +54,13 @@ void DebugCharacterMovePage(void) {
     if (FieldGetState() != 2) {
         return;
     }
-    if (D_00236C60 == 0) {
-        move = &D_00236C68;
+    if (gDebugMoveTarget == 0) {
+        move = &gDebugMoveChr;
         ((s32 (*)()) (*((s32 *) 0x100810)))(0x30005, STR_0023F608);
         character = ChrTenantFindById(move->id);
         found = character != ((void *) 0);
     } else {
-        move = &D_00236C78;
+        move = &gDebugMoveParty;
         ((s32 (*)()) (*((s32 *) 0x100810)))(0x30005, STR_0023F620);
         object = PartyGetMemberById(move->id);
         found = object != ((void *) 0);
@@ -76,7 +76,7 @@ void DebugCharacterMovePage(void) {
         ((s32 (*)(s32, const char *, ...)) (*((s32 *) 0x100810)))(0x3000B, STR_0023F6A8);
     }
     ((s32 (*)(s32, const char *, ...)) (*((s32 *) 0x100810)))(0x3000C, STR_0023F6B0, move->angle);
-    ((s32 (*)(s32, const char *)) (*((s32 *) 0x100818)))(D_00236C5E | 0x20000, D_0023F390);
+    ((s32 (*)(s32, const char *)) (*((s32 *) 0x100818)))(gDebugMoveCursorLine | 0x20000, gDebugEditCursorMark);
     {
         Lines lines;
         f32 points[6][3];
@@ -110,23 +110,23 @@ void DebugCharacterMovePage(void) {
     }
     if (gFieldPad->held & 0x200) {
         if (gFieldPad->pressed & 0x10) {
-            D_00236C5E -= 1;
-            if (D_00236C5E < 5) {
-                D_00236C5E = 12;
+            gDebugMoveCursorLine -= 1;
+            if (gDebugMoveCursorLine < 5) {
+                gDebugMoveCursorLine = 12;
             }
         } else
             if (gFieldPad->pressed & 0x20) {
-            D_00236C5E += 1;
-            if (D_00236C5E >= 13) {
-                D_00236C5E = 5;
+            gDebugMoveCursorLine += 1;
+            if (gDebugMoveCursorLine >= 13) {
+                gDebugMoveCursorLine = 5;
             }
         }
-        switch ((s16) (D_00236C5E - 5)) {
+        switch ((s16) (gDebugMoveCursorLine - 5)) {
             case 0:
                 if (gFieldPad->pressed & 0xC0) {
-                D_00236C60 += 1;
-                if (D_00236C60 >= 2) {
-                    D_00236C60 = 0;
+                gDebugMoveTarget += 1;
+                if (gDebugMoveTarget >= 2) {
+                    gDebugMoveTarget = 0;
                 }
             }
                 break;
@@ -147,7 +147,7 @@ void DebugCharacterMovePage(void) {
             case 2:
             case 3:
             case 4: {
-                s32 axis = D_00236C5E - 7;
+                s32 axis = gDebugMoveCursorLine - 7;
                 if (gFieldPad->pressed & 0x40) {
                     if (gFieldPad->pressed & 0x10000) {
                         move->pos[axis] -= 100;
@@ -193,7 +193,7 @@ void DebugCharacterMovePage(void) {
                 pos[2] = move->pos[2];
                 frames = move->frames;
                 if ((gFieldPad->pressed & 0x80) || (gFieldPad->held & 2)) {
-                    if (D_00236C60 == 0) {
+                    if (gDebugMoveTarget == 0) {
                         if (frames == 0.0f) {
                             character->model->position[0] = pos[0];
                             character->model->position[1] = pos[1];
@@ -228,7 +228,7 @@ void DebugCharacterMovePage(void) {
             }
                 if (gFieldPad->pressed & 2) {
                 if (found == 1) {
-                    if (D_00236C60 == 0) {
+                    if (gDebugMoveTarget == 0) {
                         character->angle = (move->angle * 65536.0) / 360.0;
                     } else {
                         object->angle = (move->angle * 65536.0) / 360.0;

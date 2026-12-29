@@ -19,8 +19,8 @@ typedef struct {
     Vec3 pos;
 } Unk16D2C8;
 
-extern Unk16D2C8 D_0016D2C8[];
-extern void func_00121848(s32);
+extern Unk16D2C8 fxHitSlots[];
+extern void EnvLightFree(s32);
 extern void BattleFree(void *);
 
 /* Frees what a slot holds before it is used again. */
@@ -28,7 +28,7 @@ extern void BattleFree(void *);
     do { \
         if ((e)->type != 0) { \
             if ((e)->handle >= 0) { \
-                func_00121848((e)->handle); \
+                EnvLightFree((e)->handle); \
             } \
             if ((e)->work != NULL) { \
                 BattleFree((e)->work); \
@@ -36,8 +36,8 @@ extern void BattleFree(void *);
         } \
     } while (0)
 
-void func_0011F6F0(s32 type, s32 slot, Vec3 *pos, s32 arg3) {
-    Unk16D2C8 *e = &D_0016D2C8[slot];
+void FxHitSpawn(s32 type, s32 slot, Vec3 *pos, s32 arg3) {
+    Unk16D2C8 *e = &fxHitSlots[slot];
     RELEASE_EFFECT(e);
     e->type = type;
     e->handle = -1;

@@ -7,7 +7,7 @@ typedef struct {
 } Obj10C130;
 
 /* Walks tagged, length-prefixed records to the one with this tag. */
-f32 func_0010C130(Obj10C130 *o, s32 tag, s16 **out) {
+f32 BtlMotionKeyTime(Obj10C130 *o, s32 tag, s16 **out) {
     s16 *p = o->records;
     f32 result;
     u16 id;

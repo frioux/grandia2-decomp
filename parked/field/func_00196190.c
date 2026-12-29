@@ -141,8 +141,8 @@ typedef struct  {
 } FieldPad;
 extern MsgState gMsgState;
 extern MsgWindow gMsgWindow;
-extern MsgChannel D_00236D28[11];
-extern MsgBox D_00236CD0[2];
+extern MsgChannel gMsgChannels[11];
+extern MsgBox gMsgBoxes[2];
 extern MsgPortrait gMsgPortraits[3];
 
 s32 EvtScnrFlagGet(s32 flag);

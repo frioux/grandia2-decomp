@@ -11,13 +11,13 @@ typedef struct {
     u8 pad4[0x38];
 } CardEntry;
 
-extern s32 D_002372A8;
+extern s32 gMenuCardSaveEmpty;
 extern s32 gMenuState[];
-extern s32 D_00238730[];
+extern s32 gMenuCardSlotTexts[];
 extern s32 gMenuCardText[];
 extern u8 gMenuTextTexList[];
 extern u16 gMenuPage;
-extern CardEntry *D_0023A390;
+extern CardEntry *gMenuSaveList;
 
 void TextDrawSjis(s32 text, u8 *window, s32 line, s32 flags);
 void TextDrawSjisProportional(s32 text, u8 *window, s32 line, s32 flags);
@@ -27,7 +27,7 @@ u8 *McGetWork(s32 id);
 
 /* Names the memory card slot the page is for. */
 void MenuDrawCardMessage(s32 slot) {
-    TextDrawSjisProportional(D_00238730[slot], gMenuTextTexList, 10, 0x80);
+    TextDrawSjisProportional(gMenuCardSlotTexts[slot], gMenuTextTexList, 10, 0x80);
 }
 
 /* The texts of the memory card pages, 0xE000 to 0xE810. */
@@ -56,19 +56,19 @@ void MenuCardSetupText(void) {
         break;
     case 0xE010:
     case 0xE011:
-        if (D_0023A390[row].state == 0) {
+        if (gMenuSaveList[row].state == 0) {
             TextDrawSjisProportional(gMenuCardText[6], gMenuTextTexList, 6, 0x200);
-            D_002372A8 = 1;
+            gMenuCardSaveEmpty = 1;
         } else if (card->free < 0x82) {
             TextDrawSjisProportional(gMenuCardText[14], gMenuTextTexList, 6, 0x200);
             gMenuPage = (gMenuPage | 2) & 0xF00F;
         } else {
             TextDrawSjisProportional(gMenuCardText[5], gMenuTextTexList, 6, 0x200);
-            D_002372A8 = 0;
+            gMenuCardSaveEmpty = 0;
         }
         break;
     case 0xE800:
-        MenuDrawEntryName(&D_0023A390[row], card);
+        MenuDrawEntryName(&gMenuSaveList[row], card);
         TextDrawSjisProportional(gMenuCardText[8], gMenuTextTexList, 8, 0x80);
         TextDrawSjisProportional(gMenuCardText[2], gMenuTextTexList, 12, 0x40);
         TextDrawSjisProportional(gMenuCardText[1], gMenuTextTexList, 9, 0x80);

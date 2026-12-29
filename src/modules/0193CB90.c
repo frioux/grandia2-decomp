@@ -31,13 +31,13 @@ void func_0193CB90(s32 a0) {
     v14 = 0.103f;
     v18 = 100.701f;
     v1C = 55;
-    func_0010D8F0(a0, ((u8 *)&v10), 1);
+    BtlUnitCalcModelPoints(a0, ((u8 *)&v10), 1);
     M(f32, v8, 0x10) = v10;
     M(f32, v8, 0x14) = v14;
     M(f32, v8, 0x18) = v18;
     if (M(s32, v8, 0xc) >= 0) {
-        func_00121A68(M(s32, v8, 0xc), M(f32, v8, 0x10), M(f32, v8, 0x14), M(f32, v8, 0x18));
-        func_00121AB0(M(s32, v8, 0xc), (M(f32, v8, 0x4) * 0.8f));
+        EnvLightSetPosition(M(s32, v8, 0xc), M(f32, v8, 0x10), M(f32, v8, 0x14), M(f32, v8, 0x18));
+        EnvLightSetIntensity(M(s32, v8, 0xc), (M(f32, v8, 0x4) * 0.8f));
     }
     M(s32, v8, 0x8)++;
 }

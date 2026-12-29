@@ -63,8 +63,8 @@ extern Actor btlUnits[];
 extern Pad btlPads;
 extern Flags btlOptions;
 extern s32 gSpecialBattle;
-extern void func_00126508(void);
-extern void func_0013A110(void);
+extern void BtlCamViewInput(void);
+extern void BtlCmdMenuInput(void);
 extern void BtlCmdMenuPointCamCb(void);
 extern void CameraStart(s32, s32, s32, void (*)(void));
 
@@ -102,7 +102,7 @@ static inline void Turn(s32 *remaining, s32 *angle) {
     }
 }
 
-void CommandWindowUpdate(void) {
+void BtlCmdMenuUpdate(void) {
     s32 i;
 
     if (btlTargetMenu == 0) {
@@ -118,7 +118,7 @@ void CommandWindowUpdate(void) {
         if (btlPads.held & 0x200) {
             if (btlOptions.options == 0x11) {
                 btlOptions.options &= 0xEF;
-                func_00126508();
+                BtlCamViewInput();
             } else {
                 btlOptions.options = 0x11;
             }
@@ -137,11 +137,11 @@ void CommandWindowUpdate(void) {
             if (i < 4 && !(btlOptions.options & 0xF)) {
                 return;
             }
-            func_00126508();
+            BtlCamViewInput();
             return;
         }
     } else {
-        func_0013A110();
+        BtlCmdMenuInput();
         if (btlTargetMenu == 0) {
             return;
         }

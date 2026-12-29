@@ -17,7 +17,7 @@ s32 func_016A0000(s32 a0) {
     s32 pad24;
     s32 pad28;
     s32 pad2C;
-    M(s32, a0, 0x14) = func_0010F410(36);
+    M(s32, a0, 0x14) = BattleAlloc(36);
     v4 = M(s32, a0, 0x14);
     M(s32, v4, 0x18) = 0;
     M(s32, v4, 0x1c) = 0;

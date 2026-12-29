@@ -13,22 +13,22 @@ typedef struct {
 } Unk161B78;
 
 extern Unk161B78 D_00161B78[12];
-extern Unk1702E0 *D_00170370[12];
+extern Unk1702E0 *btlHudMissMarkers[12];
 extern void BattleFree(void *block);
 
-void func_00138B98(void) {
+void BtlHudMissMarkersUpdate(void) {
     s32 i;
     Unk1702E0 *p;
 
     for (i = 0; i < 12; i++) {
-        p = D_00170370[i];
+        p = btlHudMissMarkers[i];
         if (p != 0) {
             switch (p->state) {
             case 0:
                 if (p->timer == 2) {
                     if (D_00161B78[i].flags & 1) {
                         BattleFree(p);
-                        D_00170370[i] = 0;
+                        btlHudMissMarkers[i] = 0;
                         continue;
                     }
                 } else if (p->timer >= 0x18) {
@@ -45,7 +45,7 @@ void func_00138B98(void) {
             case 2:
                 if (p->timer >= 0x40) {
                     BattleFree(p);
-                    D_00170370[i] = 0;
+                    btlHudMissMarkers[i] = 0;
                     continue;
                 }
                 break;

@@ -3,29 +3,29 @@
 
 /* sets `var` from a value of "ON" or "OFF" */
 #define FLAG(var, skip)                               \
-    text = func_001854A8(func_001852F8(text + skip), &word); \
+    text = IniReadWord(IniSkipAssign(text + skip), &word); \
     if (strncmp(word, STR_0018EE50, 2) == 0) {    \
         var = 1;                                      \
     }                                                 \
     if (strncmp(word, STR_0018EE58, 3) == 0) {    \
         var = 0;                                      \
     }                                                 \
-    text = func_00185510(text)
+    text = IniLineEnd(text)
 
-extern s32 D_00187C28;
-extern s32 D_00187CB0;
-extern s8 D_0018CA58;
+extern s32 gTitleDebugMenu;
+extern s32 gTitleIniDirectory;
+extern s8 gTitleDebugMode;
 extern s8 D_0018CA59;
-extern s8 D_0018CA5A;
-extern s32 func_001850A8();
-extern s32 func_00185168();
-extern s8 *func_00185278();
-extern void func_001852A0();
-extern s8 *func_001852F8(s8 *);
-extern s8 *func_001854A8(s8 *, s8 **);
-extern s8 *func_00185510(s8 *);
+extern s8 gTitleDebugPrintFlags;
+extern s32 TitleGdFsRead();
+extern s32 TitleGdFsOpen();
+extern s8 *TitleHeapAlloc();
+extern void TitleHeapFree();
+extern s8 *IniSkipAssign(s8 *);
+extern s8 *IniReadWord(s8 *, s8 **);
+extern s8 *IniLineEnd(s8 *);
 
-void func_00185548(void) {
+void TitleLoadIni(void) {
     s32 size;
     s32 sectors;
     s8 *word;
@@ -36,16 +36,16 @@ void func_00185548(void) {
     s32 result;
 
     do {
-        file = func_00185168(STR_0018EE20, D_00187CB0);
+        file = TitleGdFsOpen(STR_0018EE20, gTitleIniDirectory);
         if (file == 0) {
             return;
         }
         (*(s32 (**)(s32, s32 *))gdFsGetFileSizeSlot)(file, &size);
         gdFsGetFileSctSize(file, &sectors);
         if (buf == NULL) {
-            buf = func_00185278(sectors << 11);
+            buf = TitleHeapAlloc(sectors << 11);
         }
-        result = func_001850A8(file, sectors, buf);
+        result = TitleGdFsRead(file, sectors, buf);
         (*(s32 (**)(s32))gdFsCloseSlot)(file);
     } while (result != 0);
     end = buf + size;
@@ -74,13 +74,13 @@ void func_00185548(void) {
             break;
         default:
             if (strncmp(text, STR_0018EE40, 0xF) == 0) {
-                FLAG(D_0018CA58, 0xF);
+                FLAG(gTitleDebugMode, 0xF);
             } else if (strncmp(text, STR_0018EE60, 0xA) == 0) {
                 FLAG(D_0018CA59, 0xA);
             } else if (strncmp(text, STR_0018EE70, 5) == 0) {
-                FLAG(D_00187C28, 5);
+                FLAG(gTitleDebugMenu, 5);
             } else if (strncmp(text, STR_0018EE78, 9) == 0) {
-                FLAG(D_0018CA5A, 9);
+                FLAG(gTitleDebugPrintFlags, 9);
             } else {
                 while (*text++ != '\n') {
                 }
@@ -88,5 +88,5 @@ void func_00185548(void) {
             break;
         }
     }
-    func_001852A0(buf);
+    TitleHeapFree(buf);
 }

@@ -11,16 +11,16 @@ typedef struct  {
     s32 unk18;
     u8 *unk1C;
 } Info;
-extern u8 D_00187C50[];
+extern u8 titleCardTextTexList[];
 extern u8 D_0018CDB8[];
-extern void func_0017EF48();
-extern void func_0017EB20();
+extern void TextRenderSjisString();
+extern void TextDrawSjisProportional();
 
-void func_0017BD20(u8 *entry) {
-    Info info = {D_00187C50, 0, 0x200, 0x18, 0, 0, 0x200, entry + 0xC};
+void CardDrawSaveName(u8 *entry) {
+    Info info = {titleCardTextTexList, 0, 0x200, 0x18, 0, 0, 0x200, entry + 0xC};
     if ((*info.unk1C) != 0) {
-        func_0017EF48(&info, 0x20, entry);
+        TextRenderSjisString(&info, 0x20, entry);
     } else {
-        func_0017EB20(D_0018CDB8, D_00187C50, 0, 0x200, entry);
+        TextDrawSjisProportional(D_0018CDB8, titleCardTextTexList, 0, 0x200, entry);
     }
 }

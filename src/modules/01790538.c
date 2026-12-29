@@ -27,8 +27,8 @@ void func_01790538(s32 a0) {
     case 1:
         func_01790240(a0);
         if (M(s32, a0, 0xc) < 33) {
-            func_0010D370(0, 7, (1.0f - (((f32)(M(s32, a0, 0xc))) / 32.0f)));
-            func_0010D370(M(s32, a0, 0x18), 3, 1.0f);
+            BtlUnitsSetSpeed(0, 7, (1.0f - (((f32)(M(s32, a0, 0xc))) / 32.0f)));
+            BtlUnitsSetSpeed(M(s32, a0, 0x18), 3, 1.0f);
         } else if (!(M(s32, v4, 0x68))) {
             M(s32, M(s32, a0, 0x18), 0x50)++;
             M(s32, M(s32, a0, 0x18), 0x54) = 0;
@@ -59,10 +59,10 @@ void func_01790538(s32 a0) {
         break;
     case 5:
         if (M(s32, a0, 0xc) < 32) {
-            func_0010D370(0, 7, (((f32)(M(s32, a0, 0xc))) / 32.0f));
-            func_0010D370(M(s32, a0, 0x18), 3, 1.0f);
+            BtlUnitsSetSpeed(0, 7, (((f32)(M(s32, a0, 0xc))) / 32.0f));
+            BtlUnitsSetSpeed(M(s32, a0, 0x18), 3, 1.0f);
         } else {
-            func_0010D370(0, 7, 1.0f);
+            BtlUnitsSetSpeed(0, 7, 1.0f);
             M(s32, a0, 0x8)++;
             M(s32, a0, 0xc) = 0;
         }

@@ -14,12 +14,12 @@ typedef struct {
     f32 unk18;
 } Background;
 
-extern char *D_00236C08[];
-extern char *D_00236C10[];
-extern char *D_00236C18[];
-extern s32 D_00236C20; /* row */
-extern s32 D_00236C24; /* cursor line */
-extern s32 D_00236C28; /* background shown */
+extern char *gDebugBgLoadedNames[];
+extern char *gDebugBgLoadActionNames[];
+extern char *gDebugBgBit1Names[];
+extern s32 gDebugBgCursor; /* row */
+extern s32 gDebugBgCursorLine; /* cursor line */
+extern s32 gDebugBgIndex; /* background shown */
 extern s32 FldBgGetCount(void);
 extern Background *FldBgGet(s32);
 extern void FldBgLoadTextures(s32);
@@ -31,43 +31,43 @@ void DebugBgPage(void) {
     Background *bg;
 
     count = FldBgGetCount();
-    bg = FldBgGet(D_00236C28);
+    bg = FldBgGet(gDebugBgIndex);
     if (gFieldPad->held & 0x200) {
         if (!(gFieldPad->held & 2)) {
             if (gFieldPad->pressed & 0x10) {
-                D_00236C20 -= 1;
+                gDebugBgCursor -= 1;
             }
             if (gFieldPad->pressed & 0x20) {
-                D_00236C20 += 1;
+                gDebugBgCursor += 1;
             }
         }
-        if (D_00236C20 >= 7) {
-            D_00236C20 = 0;
+        if (gDebugBgCursor >= 7) {
+            gDebugBgCursor = 0;
         }
-        if (D_00236C20 < 0) {
-            D_00236C20 = 6;
+        if (gDebugBgCursor < 0) {
+            gDebugBgCursor = 6;
         }
         if (bg == NULL) {
-            D_00236C20 = 4;
+            gDebugBgCursor = 4;
         }
-        switch (D_00236C20) {
+        switch (gDebugBgCursor) {
         case 0:
-            D_00236C24 = 0;
+            gDebugBgCursorLine = 0;
             if (gFieldPad->pressed & 0x40) {
-                D_00236C28 -= 1;
+                gDebugBgIndex -= 1;
             }
             if (gFieldPad->pressed & 0x80) {
-                D_00236C28 += 1;
+                gDebugBgIndex += 1;
             }
-            if (D_00236C28 >= count) {
-                D_00236C28 = count - 1;
+            if (gDebugBgIndex >= count) {
+                gDebugBgIndex = count - 1;
             }
-            if (D_00236C28 < 0) {
-                D_00236C28 = 0;
+            if (gDebugBgIndex < 0) {
+                gDebugBgIndex = 0;
             }
             break;
         case 1:
-            D_00236C24 = 1;
+            gDebugBgCursorLine = 1;
             if (gFieldPad->pressed & 2) {
                 if (bg->flags & 1) {
                     FldBgReleaseTextures(bg->id);
@@ -77,7 +77,7 @@ void DebugBgPage(void) {
             }
             break;
         case 2:
-            D_00236C24 = 2;
+            gDebugBgCursorLine = 2;
             if (gFieldPad->pressed & 0xC0) {
                 bg->flags ^= 2;
             }
@@ -85,7 +85,7 @@ void DebugBgPage(void) {
         case 3: {
             f32 value = bg->unk8;
 
-            D_00236C24 = 4;
+            gDebugBgCursorLine = 4;
             if (gFieldPad->pressed & 0x40) {
                 value -= value * 0.125f;
             }
@@ -98,7 +98,7 @@ void DebugBgPage(void) {
         case 4: {
             f32 value = bg->unkC;
 
-            D_00236C24 = 5;
+            gDebugBgCursorLine = 5;
             if (gFieldPad->pressed & 0x40) {
                 value -= 0.1f;
             }
@@ -109,7 +109,7 @@ void DebugBgPage(void) {
             break;
         }
         case 5:
-            D_00236C24 = 6;
+            gDebugBgCursorLine = 6;
             if (gFieldPad->held & 0x10000) {
                 f32 x = bg->unk14;
                 f32 y = bg->unk18;
@@ -131,7 +131,7 @@ void DebugBgPage(void) {
             }
             break;
         case 6:
-            D_00236C24 = 7;
+            gDebugBgCursorLine = 7;
             if (gFieldPad->held & 0x80) {
                 bg->unk10 += 1.0f;
             }
@@ -141,15 +141,15 @@ void DebugBgPage(void) {
             break;
         }
     }
-    bg = FldBgGet(D_00236C28);
+    bg = FldBgGet(gDebugBgIndex);
     njPrint(0xA0002, STR_0023F208);
-    njPrintC((D_00236C24 + 5) | 0x10000, STR_0023F218);
+    njPrintC((gDebugBgCursorLine + 5) | 0x10000, STR_0023F218);
     njPrint(0xA0003, STR_0023F220, count);
-    njPrint(0x20005, STR_0023F230, D_00236C28);
+    njPrint(0x20005, STR_0023F230, gDebugBgIndex);
     if (bg != NULL) {
         njPrint(0xF0005, STR_0023F240, bg->id);
-        njPrint(0x20006, STR_0023F250, D_00236C08[bg->flags & 1], D_00236C10[bg->flags & 1]);
-        njPrint(0x20007, STR_0023F260, D_00236C18[DebugFlagBit(bg->flags, 1)]);
+        njPrint(0x20006, STR_0023F250, gDebugBgLoadedNames[bg->flags & 1], gDebugBgLoadActionNames[bg->flags & 1]);
+        njPrint(0x20007, STR_0023F260, gDebugBgBit1Names[DebugFlagBit(bg->flags, 1)]);
         njPrint(0x20008, STR_0023F270, (s8)bg->flags);
         njPrint(0x20009, STR_0023F280, bg->unk8);
         njPrint(0x2000A, STR_0023F290, bg->unkC);

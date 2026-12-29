@@ -9,7 +9,7 @@ void ObjSetFlagsC(void *arg0, s32 arg1, s32 arg2) {
     *((u16 *) (((u8 *) arg0) + 0x32)) = (u16) ((*((u16 *) (((u8 *) arg0) + 0x32))) & (~arg1));
 }
 
-void func_0018A730(void *arg0, s32 arg1, s32 arg2) {
+void ObjSetMotionFlagsC(void *arg0, s32 arg1, s32 arg2) {
     if (arg2 != 0) {
         *((u16 *) (((u8 *) arg0) + 0x38)) = (u16) ((*((u16 *) (((u8 *) arg0) + 0x38))) | arg1);
         return;
@@ -82,11 +82,11 @@ typedef struct {
     s16 unk38;
 } EventData;
 
-extern char *D_00236B90[];
-extern s32 D_00236BB8;
-extern s32 D_00236BBC;
-extern s32 D_00246640;
-extern s32 D_00246644;
+extern char *gDebugOccKindNames[];
+extern s32 gDebugOccCursor;
+extern s32 gDebugOccIndex;
+extern s32 gDebugOccCursorColumn;
+extern s32 gDebugOccCursorLine;
 
 s32 OccGetCount(void);
 Occasion *OccGet(s32 index);
@@ -104,68 +104,68 @@ void ObjGetScaleD(s32 node, Vector *out);
 
 void DebugOccPage(void) {
     s32 count = OccGetCount();
-    Occasion *occasion = OccGet(D_00236BBC);
+    Occasion *occasion = OccGet(gDebugOccIndex);
     Vector position;
     Vector followed;
 
     if (count <= 0) {
         return;
     }
-    if (D_00236BBC >= count) {
-        D_00236BBC = count - 1;
+    if (gDebugOccIndex >= count) {
+        gDebugOccIndex = count - 1;
     }
     if (gFieldPad->held & 0x200) {
-        if ((gFieldPad->pressed & 0x10) && D_00236BB8 > 0) {
-            D_00236BB8--;
-            if (D_00236BB8 < 0) {
-                D_00236BB8 = 2;
+        if ((gFieldPad->pressed & 0x10) && gDebugOccCursor > 0) {
+            gDebugOccCursor--;
+            if (gDebugOccCursor < 0) {
+                gDebugOccCursor = 2;
             }
         } else if (gFieldPad->pressed & 0x20) {
-            D_00236BB8++;
-            if (D_00236BB8 >= 3) {
-                D_00236BB8 = 0;
+            gDebugOccCursor++;
+            if (gDebugOccCursor >= 3) {
+                gDebugOccCursor = 0;
             }
         }
     }
     if (gFieldPad->held & 0x200) {
-        switch (D_00236BB8) {
+        switch (gDebugOccCursor) {
         case 0:
             if (gFieldPad->pressed & 0x40) {
-                D_00236BBC--;
-                if (D_00236BBC < 0) {
-                    D_00236BBC = 0;
+                gDebugOccIndex--;
+                if (gDebugOccIndex < 0) {
+                    gDebugOccIndex = 0;
                 }
             }
             if (gFieldPad->pressed & 0x80) {
-                D_00236BBC++;
-                if (D_00236BBC >= count) {
-                    D_00236BBC = count - 1;
+                gDebugOccIndex++;
+                if (gDebugOccIndex >= count) {
+                    gDebugOccIndex = count - 1;
                 }
             }
-            D_00246640 = 1;
-            D_00246644 = 4;
+            gDebugOccCursorColumn = 1;
+            gDebugOccCursorLine = 4;
             break;
         case 1:
             if (gFieldPad->held & 0x82) {
-                OccWake(D_00236BBC);
+                OccWake(gDebugOccIndex);
             } else if (gFieldPad->held & 0x40) {
-                OccSleep(D_00236BBC);
+                OccSleep(gDebugOccIndex);
             }
-            D_00246640 = 1;
-            D_00246644 = 5;
+            gDebugOccCursorColumn = 1;
+            gDebugOccCursorLine = 5;
             break;
         case 2:
             if (gFieldPad->held & 2) {
-                OccStopLoop(D_00236BBC);
+                OccStopLoop(gDebugOccIndex);
             }
-            D_00246640 = 1;
-            D_00246644 = 6;
+            gDebugOccCursorColumn = 1;
+            gDebugOccCursorLine = 6;
             break;
         }
     }
     njPrint(0xA0002, STR_0023EAC0, OccGetCount() - 1);
-    njPrintC((D_00246640 << 16) | D_00246644, STR_0023EAD0);
-    njPrint(0x20004, STR_0023EAD8, D_00236BBC);
+    njPrintC((gDebugOccCursorColumn << 16) | gDebugOccCursorLine, STR_0023EAD0);
+    njPrint(0x20004, STR_0023EAD8, gDebugOccIndex);
     njPrint(0x20003, STR_0023EAE8, (occasion->id >> 13) & 3);
     njPrint(0xE0003, STR_0023EAF8, (occasion->id >> 8) & 0x1F);
     njPrint(0x160003, STR_0023EB00, (u8)occasion->id);
@@ -182,7 +182,7 @@ void DebugOccPage(void) {
     njPrint(0x20007, STR_0023EB50, occasion->kind);
     njPrint(0x20008, STR_0023EB60, occasion->unk1A);
     njPrint(0x20009, STR_0023EB70, occasion->unk1C);
-    njPrint(0x160004, STR_0023EB80, D_00236B90[occasion->type]);
+    njPrint(0x160004, STR_0023EB80, gDebugOccKindNames[occasion->type]);
     njPrint(0x160005, STR_0023EB90, occasion->unk0);
     if (occasion->flags & 1) {
         njPrintC(0x160006, STR_0023EBA0);

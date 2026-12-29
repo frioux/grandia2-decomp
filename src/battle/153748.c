@@ -19,11 +19,11 @@ typedef struct {
 extern s32 ArchiveReadAsync(s32 archive, s32 entry, void *buffer);
 extern u8 *PackEntry(s32 *pack, s32 i);
 extern void *PackEntryCopy(s32 *pack, s32 i);
-extern void *func_0010F748(u8 **stream);
+extern void *BtlChunkUnpackAlloc(u8 **stream);
 extern void BattleFree(void *block);
 extern s32 *btlReadBuffer;
 
-void func_00153748(BattleObject *object) {
+void PartyItemMotionLoad(BattleObject *object) {
     LoadWork *work = object->work;
     s32 *record = object->record;
     u8 *stream;
@@ -31,7 +31,7 @@ void func_00153748(BattleObject *object) {
     if (work->state == 1) {
         if (ArchiveReadAsync(4, (*record - 1) * 16 | 4, 0) != 0) {
             stream = PackEntry(btlReadBuffer, 0);
-            work->unk0 = func_0010F748(&stream);
+            work->unk0 = BtlChunkUnpackAlloc(&stream);
             work->unk4 = PackEntryCopy(btlReadBuffer, 1);
             BattleFree(btlReadBuffer);
             work->state = 0;

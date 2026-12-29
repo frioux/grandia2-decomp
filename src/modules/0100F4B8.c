@@ -34,7 +34,7 @@ typedef union {
 extern fp_number_type __thenan_df;
 
 FLO_type __pack_d(fp_number_type *src);
-void D_0100E948(FLO_union_type *src, fp_number_type *dst);
+void __unpack_d_m100(FLO_union_type *src, fp_number_type *dst);
 int __fpcmp_parts_d(fp_number_type *a, fp_number_type *b);
 
 
@@ -56,15 +56,15 @@ int __fpcmp_parts_d(fp_number_type *a, fp_number_type *b);
 
 
 
-extern float D_01010080(fp_class_type, unsigned int, int, USItype);
+extern float __make_fp_m100(fp_class_type, unsigned int, int, USItype);
 
 float func_0100F4B8(double arg_a) {
         fp_number_type in;
         USItype sffraction;
-        D_0100E948((FLO_union_type *)&arg_a, &in);
+        __unpack_d_m100((FLO_union_type *)&arg_a, &in);
         sffraction = in.fraction.ll >> 30;
         if (in.fraction.ll & 0x3fffffff) {
                 sffraction |= 1;
         }
-        return D_01010080(in.class, in.sign, in.normal_exp, sffraction);
+        return __make_fp_m100(in.class, in.sign, in.normal_exp, sffraction);
 }

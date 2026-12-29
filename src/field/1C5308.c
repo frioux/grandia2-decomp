@@ -8,7 +8,7 @@ extern s32 gShopListTop;
 extern s32 gMenuFrame;
 extern NJS_TEXLIST gMenuTexList;
 extern NJS_TEXLIST gMenuTextTexList;
-extern NJS_TEXANIM D_00238370[];
+extern NJS_TEXANIM gShopTextAnim[];
 extern NJS_TEXANIM gMenuArrowAnim;
 extern f32 fabsf(f32 x);
 extern void MenuDrawHighlightBar(s32 w, s32 h, f32 x, f32 y);
@@ -31,7 +31,7 @@ void ShopDrawSellList(s32 unused, s16 focus) {
     selected = gShopCursor.sellSelected;
     panel = gMovingWindows;
     sprite.tlist = &gMenuTextTexList;
-    sprite.tanim = D_00238370;
+    sprite.tanim = gShopTextAnim;
     sprite.ang = 0;
     sprite.sx = 1.0f;
     sprite.sy = 1.0f;

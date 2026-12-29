@@ -9,7 +9,7 @@ s32 func_01450000(s32 a0) {
     s32 v4;
     s32 v8;
     s32 vC;
-    M(s32, a0, 0x14) = func_0010F410(0x148c);
+    M(s32, a0, 0x14) = BattleAlloc(0x148c);
     v4 = M(s32, a0, 0x14);
     vC = (v4 + 0x2f8);
     v8 = 0;

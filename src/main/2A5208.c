@@ -3,7 +3,7 @@
 
 void _print(s8 *);
 
-void func_002A5208(u32 value) {
+void _scePrintHex(u32 value) {
     s8 text[16];
     s8 *p;
     s32 i, digit;

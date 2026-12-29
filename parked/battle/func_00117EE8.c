@@ -3,7 +3,7 @@
 #include "slots.h"
 
 /* Shakes every vertex of a model about where it rests. */
-void func_00117EE8(s32 *part, s32 *rest, f32 width, f32 height, f32 depth) {
+void ModelVlistJitter(s32 *part, s32 *rest, f32 width, f32 height, f32 depth) {
     s32 header;
     f32 *to;
     f32 *from;

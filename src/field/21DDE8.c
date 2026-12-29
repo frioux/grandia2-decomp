@@ -1,6 +1,6 @@
 #include "common.h"
 
-void func_0021DDE8(u8 *p, s8 value) {
+void ChrObjSetAlphaPartTex(u8 *p, s8 value) {
     *(s8 *)(p + 0x36) = value;
 }
 
@@ -9,7 +9,7 @@ typedef struct {
     u8 unk36;
 } S21DDF0_arg0;
 
-void func_0021DDF0(S21DDF0_arg0 *arg0, s32 *arg1) {
+void ChrObjGetAlphaPartTex(S21DDF0_arg0 *arg0, s32 *arg1) {
     *arg1 = (s32) arg0->unk36;
 }
 

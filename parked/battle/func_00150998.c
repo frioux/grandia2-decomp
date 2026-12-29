@@ -42,7 +42,7 @@ extern f32 btlCameraShot[];
 extern s32 btlActingUnit;
 extern void BtlUnitMoveToward(Object *object, f32 *position, s32 a, f32 speed, f32 range);
 
-void func_00150998(Object *object) {
+void ActionPartyEscapeFollow(Object *object) {
     Record *record = object->record;
     u32 *motion;
     f32 length;

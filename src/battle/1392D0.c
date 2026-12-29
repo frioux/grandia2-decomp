@@ -4,7 +4,7 @@
 extern s32 D_001703AC;
 extern s32 D_001703B4;
 
-void func_001392D0(void) {
+void BtlTargetMenuRelease(void) {
     njReleaseTexture(D_001703AC);
     njReleaseTexture(D_001703B4);
 }
@@ -51,17 +51,17 @@ typedef struct  {
     u8 options;
 } Flags;
 extern Actor btlUnits[];
-extern Actor D_00162468[];
+extern Actor btlEnemyUnits[];
 extern Flags btlOptions;
 extern s32 D_001657AC;
-extern Window *func_0010F410(s32);
-extern void func_00141518(Actor *, s32);
-extern void func_00133300(s32);
+extern Window *BattleAlloc(s32);
+extern void BtlCaptionShow(Actor *, s32);
+extern void IpGaugeSetActor(s32);
 extern void SePlay(s32, s32);
-extern void func_00126508(void);
+extern void BtlCamViewInput(void);
 extern Window *btlTargetMenu;
 
-void CommandWindowOpen(Actor *actor) {
+void BtlCmdMenuOpen(Actor *actor) {
     Window *w;
     s32 rank;
     s32 i;
@@ -70,7 +70,7 @@ void CommandWindowOpen(Actor *actor) {
     Actor *unit;
     s32 *counter;
     if (btlTargetMenu == 0) {
-        w = func_0010F410(0xF8);
+        w = BattleAlloc(0xF8);
         w->state = 0x10;
         w->unk2C = -0.5f;
         w->unk30 = 420.0f;
@@ -88,7 +88,7 @@ void CommandWindowOpen(Actor *actor) {
         if (D_001657AC != 0) {
             w->quiet = 0;
         } else {
-            for (j = 0, enemy = D_00162468; j < 8; j++, enemy++) {
+            for (j = 0, enemy = btlEnemyUnits; j < 8; j++, enemy++) {
                 if ((enemy->state >= 0x40) && (enemy->record->unkA9 > 0)) {
                     break;
                 }
@@ -112,13 +112,13 @@ void CommandWindowOpen(Actor *actor) {
             }
         }
         btlTargetMenu->unk78 = 0;
-        func_00141518(actor, btlTargetMenu->counters[actor->index]);
-        func_00133300(actor->index);
+        BtlCaptionShow(actor, btlTargetMenu->counters[actor->index]);
+        IpGaugeSetActor(actor->index);
         btlTargetMenu->unk3C = 2;
         SePlay(0x10, 0);
         if (btlOptions.options & 0xF) {
             btlOptions.options &= 0xEF;
         }
-        func_00126508();
+        BtlCamViewInput();
     }
 }

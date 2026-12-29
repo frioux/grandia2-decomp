@@ -42,14 +42,14 @@ typedef struct {
     s32 points;
 } Save;
 
-extern Item *mapModelTable;
+extern Item *gItemTable;
 extern Member *gMembers;
-extern Entry *D_0023A37C;
-extern Set *D_0023A374;
+extern Entry *gSkillTable;
+extern Set *gSkillBookTable;
 extern Save *gSaveData;
 extern u16 gMenuPage;
 extern u8 gMsgTextColor;
-extern s32 D_002388E0[];
+extern s32 gMenuEmptySkillTexts[];
 extern s32 gMenuTextTexList;
 
 void TextDrawSjisProportional(s32 file, void *slot, s32 offset, s32 size);
@@ -57,10 +57,10 @@ void TextDrawSjisProportional(s32 file, void *slot, s32 offset, s32 size);
 void MenuDrawSlotEntry(s32 id, s32 index, s32 line, s32 member) {
     Save *save = gSaveData;
     Member *m = gMembers;
-    Set *set = D_0023A374;
-    Entry *entry = D_0023A37C;
-    Item *item = mapModelTable;
-    u8 *base = (u8 *) mapModelTable;
+    Set *set = gSkillBookTable;
+    Entry *entry = gSkillTable;
+    Item *item = gItemTable;
+    u8 *base = (u8 *) gItemTable;
     s32 total;
     s32 i;
 
@@ -113,7 +113,7 @@ void MenuDrawSlotEntry(s32 id, s32 index, s32 line, s32 member) {
             if (gMenuPage == 0x1100) {
                 gMsgTextColor = 0xE;
             }
-            TextDrawSjisProportional(D_002388E0[0], &gMenuTextTexList, line, 0x100);
+            TextDrawSjisProportional(gMenuEmptySkillTexts[0], &gMenuTextTexList, line, 0x100);
         } else {
             TextRender r;
     
@@ -128,20 +128,20 @@ void MenuDrawSlotEntry(s32 id, s32 index, s32 line, s32 member) {
             TextRenderSjisString(&r, 0x12);
         }
     } else {
-        TextDrawSjisProportional(D_002388E0[1], &gMenuTextTexList, line, 0x100);
+        TextDrawSjisProportional(gMenuEmptySkillTexts[1], &gMenuTextTexList, line, 0x100);
     }
     gMsgTextColor = 0xF;
 }
 
-extern s32 D_002388E4;
-extern s32 D_002388EC;
+extern s32 gMenuNoHelpText;
+extern s32 gMenuLockedSkillHelpText;
 extern s32 gMenuHeadingTexList;
 
 void MenuDrawSlotSkillHelp(s32 id, s32 index)
 {
-  Item *item = mapModelTable;
-  Set *set = D_0023A374;
-  Entry *entry = D_0023A37C;
+  Item *item = gItemTable;
+  Set *set = gSkillBookTable;
+  Entry *entry = gSkillTable;
   u8 *base = (u8 *) item;
   Link *next;
   s32 total;
@@ -151,7 +151,7 @@ void MenuDrawSlotSkillHelp(s32 id, s32 index)
     item += id;
     if (item->link != 0xFFFFFFFF)
     {
-      next = (Link *) ((u8 *) mapModelTable + item->link);
+      next = (Link *) ((u8 *) gItemTable + item->link);
     }
     set += next->set;
     total = 0;
@@ -171,7 +171,7 @@ void MenuDrawSlotSkillHelp(s32 id, s32 index)
   {
     if ((id != (-1)) && (total < set->skill[index].limit))
     {
-      TextDrawSjisProportional(D_002388EC, &gMenuHeadingTexList, 0, 0x200);
+      TextDrawSjisProportional(gMenuLockedSkillHelpText, &gMenuHeadingTexList, 0, 0x200);
     }
     else
     {
@@ -189,6 +189,6 @@ void MenuDrawSlotSkillHelp(s32 id, s32 index)
   }
   else
   {
-    TextDrawSjisProportional(D_002388E4, &gMenuHeadingTexList, 0, 0x200);
+    TextDrawSjisProportional(gMenuNoHelpText, &gMenuHeadingTexList, 0, 0x200);
   }
 }

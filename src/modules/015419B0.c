@@ -43,7 +43,7 @@ void func_015419B0(s32 a0, s32 a1) {
         M(s32, a1, 0x4) = 0;
         break;
     case 2:
-        func_00126978(120, 0.0f, 1.0f, 0.0f, 0.0f, 1);
+        BtlCamShakeStart(120, 0.0f, 1.0f, 0.0f, 0.0f, 1);
         M(s32, a1, 0x8)++;
     case 3:
         v14 = (M(s32, a1, 0x4) < 31 ? ((njCos((((M(s32, a1, 0x4)) * 0x8000) / 30)) * -0.5f) + 0.5f) : 1.0f);

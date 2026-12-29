@@ -2,9 +2,9 @@
 #include "field_evtarea.h"
 
 extern s32 occsTable;
-extern s32 D_00247190;
-extern s32 D_00247194;
-extern s32 D_00247198;
+extern s32 gOccsBufferBase;
+extern s32 gOccsBufferTop;
+extern s32 gOccsBufferEnd;
 
 void EvtAreaGetPosOccs(EvtArea *area, f32 *pos) {
     pos[0] = area->pos[0];
@@ -32,9 +32,9 @@ void EvtAreaClearMoveOccs(EvtArea *area) {
 }
 
 s32 OccsInit(s32 arg0) {
-    D_00247190 = arg0;
+    gOccsBufferBase = arg0;
     occsTable = arg0;
-    D_00247194 = arg0;
-    D_00247198 = arg0 + 0x9800;
+    gOccsBufferTop = arg0;
+    gOccsBufferEnd = arg0 + 0x9800;
     return arg0 + 0x9800;
 }

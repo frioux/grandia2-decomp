@@ -109,7 +109,7 @@ s32 MovieUpdate(void) {
             stop = 1;
         }
         if (pad0->pressed & 0x10) {
-            (*(void (**)(s32, u32))func_00250730Slot)(0, 0xFFFFFFFFu);
+            (*(void (**)(s32, u32))sysDiscErrorStubSlot)(0, 0xFFFFFFFFu);
         }
         if (pad0->repeat & 0x40) {
             gMovieVolume--;
@@ -152,7 +152,7 @@ s32 MovieUpdate(void) {
             frames = minutes * 6000 + seconds * 100 + centis;
             extra = (*(s32 (**)(Player *))func_002569A8_2Slot)(gMoviePlayer);
         }
-        (*(void (**)(s32, s32 *))func_0025F2C8Slot)(gMovieHeapStats, gMovieHeapFree);
+        (*(void (**)(s32, s32 *))syMallocStatSlot)(gMovieHeapStats, gMovieHeapFree);
         (*(void (**)(char *, char *, s32))sprintfSlot)(gMovieDebugText, STR_0010C890, **(s32 **)0x104018);
         (*(void (**)(s32, char *))njPrintCSlot)(0x20001, gMovieDebugText);
         (*(void (**)(char *, char *, s32, s32))sprintfSlot)(gMovieDebugText, STR_0010C8A8, D_0010CBA0, D_0010CBB8);

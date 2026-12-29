@@ -30,9 +30,9 @@ typedef struct  {
     u8 pad0[0x38];
     s16 steps[0x1A];
 } Skill1C6DE8;
-extern s8 *D_0023A380;
+extern s8 *gMemberSkillTable;
 extern Purse1C6DE8 *gMenuPartyChanges;
-extern Skill1C6DE8 *D_0023A37C;
+extern Skill1C6DE8 *gSkillTable;
 extern s32 gMenuMemberCount;
 extern s32 gMenuMembers[];
 extern void ItemEffectAddToMember(s32 who, Gain1C6DE8 *gain);
@@ -43,7 +43,7 @@ void ItemEffectApply(Effect1C6DE8 *e, s32 who) {
     Skill1C6DE8 *list;
     s32 i;
     s32 j;
-    set = D_0023A380;
+    set = gMemberSkillTable;
     (*((s32 (**)()) memsetSlot))(&gain, 0, 0x22);
     if (e->base != 0) {
         e->power = (e->power * ((e->base + e->spread) * 0.01f)) * (((((f32) syRand()) * 0.000030517578125f) * 0.2f) + 0.9f);
@@ -120,7 +120,7 @@ void ItemEffectApply(Effect1C6DE8 *e, s32 who) {
                 for (i = 0; i < 4; i++) {
                     Pair1C6DE8 *pair = &((Pair1C6DE8 *)set)[i];
 
-                    list = D_0023A37C;
+                    list = gSkillTable;
                     list += pair->who;
                     for (j = 0; j < pair->count; j++) {
                         gMenuPartyChanges->unk8 += list->steps[j];

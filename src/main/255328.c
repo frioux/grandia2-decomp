@@ -48,7 +48,7 @@ extern Work *gdFsWork;
 extern char D_003FAC70[];
 extern char *strcpy(char *, const char *);
 extern s32 strcmp(const char *, const char *);
-extern char *func_0029C1D0(char *, const char *);
+extern char *strcat(char *, const char *);
 extern s32 fsOpen(char *path);
 extern s32 fsFind(char *path, Info *info);
 extern s32 fsAvailable(s32 handle, void *info);
@@ -77,7 +77,7 @@ File *gdFsOpen(const char *name, Dir *dir) {
     } else {
         path[0] = 0;
     }
-    func_0029C1D0(path, name);
+    strcat(path, name);
     while ((gdFsWork->files[i].handle = fsOpen(path)) < 0) {
         iopBusyWait();
         iopUpdate();

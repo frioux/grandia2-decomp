@@ -29,7 +29,7 @@ void func_010522E0(s32 a0) {
         } else if (0.0f < M(f32, v8, 0x24)) {
             M(f32, v8, 0x24) = (M(f32, v8, 0x24) - 0.125f);
             if (M(f32, v8, 0x24) <= 0.0f) {
-                func_001304C8(M(s32, v8, 0x20));
+                PointTrailFree(M(s32, v8, 0x20));
             }
         } else {
             M(f32, v8, 0x8) = (M(f32, v8, 0x8) + M(f32, v8, 0x14));

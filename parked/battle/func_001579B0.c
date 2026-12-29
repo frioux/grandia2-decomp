@@ -46,17 +46,17 @@ typedef struct  {
     s32 turns;
 } Actor;
 extern Actor btlUnits[];
-extern s32 D_001660B8[];
-extern f32 D_00166088[];
+extern s32 btlUnitPendingReflect[];
+extern f32 btlUnitCounterChance[];
 extern s32 btlActingUnit;
-extern void func_0012A5B0(Actor *, s32, s32, f32);
+extern void BtlUnitMoveDir(Actor *, s32, s32, f32);
 extern s32 KeyListFind(Actor *, s32, s32 *);
-extern void func_0011A2C8(Actor *, s32);
-extern void func_0011E278(Actor *, s32, s32);
+extern void BtlUnitSetState(Actor *, s32);
+extern void BtlUnitChangeHp(Actor *, s32, s32);
 extern void ShakeOffset(Actor *actor, f32 x, f32 y, f32 z);
-extern void func_00136A68(s32);
+extern void BtlHudComboPopupAdd(s32);
 
-void func_001579B0(Actor *actor) {
+void BtlEnemyStateHit(Actor *actor) {
     ActorData *data = actor->data;
     f32 wobble;
     s32 temp_new;
@@ -67,18 +67,18 @@ void func_001579B0(Actor *actor) {
             case 2:
             case 3:
                 if (actor->push > 0.0f) {
-                func_0012A5B0(actor, actor->angle + 0x8000, 3, actor->push);
+                BtlUnitMoveDir(actor, actor->angle + 0x8000, 3, actor->push);
                 actor->push -= 1.0f;
             }
                 break;
             case 0:
-                if (D_001660B8[actor->index] > 0) {
-                if (D_00166088[actor->index] > 0.0f) {
-                    if ((D_00166088[actor->index] >= (((f32) ((s32 (*)(void)) (*((s32 *) 0x101970)))()) * 0.000030517578f)) && (btlActingUnit == 0xC)) {
-                        func_0011E278(&btlUnits[D_001660B8[actor->index] >> 16], (s32) (((f32) (D_001660B8[actor->index] & 0xFFFF)) * 0.1f), 1);
+                if (btlUnitPendingReflect[actor->index] > 0) {
+                if (btlUnitCounterChance[actor->index] > 0.0f) {
+                    if ((btlUnitCounterChance[actor->index] >= (((f32) ((s32 (*)(void)) (*((s32 *) 0x101970)))()) * 0.000030517578f)) && (btlActingUnit == 0xC)) {
+                        BtlUnitChangeHp(&btlUnits[btlUnitPendingReflect[actor->index] >> 16], (s32) (((f32) (btlUnitPendingReflect[actor->index] & 0xFFFF)) * 0.1f), 1);
                     }
                 }
-                D_001660B8[actor->index] = 0;
+                btlUnitPendingReflect[actor->index] = 0;
             }
                 actor->timer = 1;
                 actor->motion = data->motion;
@@ -118,7 +118,7 @@ void func_001579B0(Actor *actor) {
                     actor->step = 0;
                     actor->delay++;
                 }
-                func_0011A2C8(actor, 0x40);
+                BtlUnitSetState(actor, 0x40);
             }
         }
             break;
@@ -129,13 +129,13 @@ void func_001579B0(Actor *actor) {
                 actor->wait = 0.0f;
             case 1:
                 if (actor->push > 0.0f) {
-                func_0012A5B0(actor, actor->angle + 0x8000, 3, actor->push);
+                BtlUnitMoveDir(actor, actor->angle + 0x8000, 3, actor->push);
                 actor->push -= 1.0f;
             }
                 if (btlActingUnit == 0xC) {
                 if (actor->wait >= 0.0f) {
                     if (actor->wait >= 68.0f) {
-                        func_00136A68(actor->index);
+                        BtlHudComboPopupAdd(actor->index);
                         actor->wait = -1.0f;
                     }
                     actor->wait += 1.0f;
@@ -145,7 +145,7 @@ void func_001579B0(Actor *actor) {
                 }
             }
                 if (!(actor->status & 6)) {
-                func_0011A2C8(actor, 0x40);
+                BtlUnitSetState(actor, 0x40);
             }
                 break;
         }

@@ -1,13 +1,13 @@
 #include "common.h"
 #include "field_msg.h"
 
-extern u8 D_00236DFB;  /* window state the script waits on */
+extern u8 gMsgScriptWaitState;  /* window state the script waits on */
 extern u8 gMsgBoxKind;  /* kind of the open box */
-extern u8 D_00236E0A;  /* forced box */
+extern u8 gMsgForcedBox;  /* forced box */
 extern u8 *gMsgCursor; /* command or character being read */
 extern u8 gMsgFastForward;  /* fast-forwarding */
 extern u16 gMsgCharDelay; /* frames per character */
-extern u8 D_00236E9A;
+extern u8 gMsgAutoAdvanceState;
 
 /* Declared as returning values here: the calls were compiled that way. */
 s32 MsgBoxSetup(u8 kind, u8 *left, u8 *top, u8 *right, u8 *bottom, u8 face,
@@ -22,13 +22,13 @@ s32 MsgSkipPage(void) {
 
     gMsgFastForward = 0;
     gMsgCharDelay = 1;
-    D_00236E9A = 0;
+    gMsgAutoAdvanceState = 0;
     gWin.flags &= 0xF3FF;
     if (gWin.flags & WIN_CHOICE) {
         gWin.choiceText = gMsgCursor;
         gMsgCursor--;
         c = *gMsgCursor++;
-        D_00236DFB = 0;
+        gMsgScriptWaitState = 0;
         gWin.choiceCount = c >> 5;
         gWin.rect[0] = rect[0];
         gWin.rect[1] = rect[1];
@@ -38,16 +38,16 @@ s32 MsgSkipPage(void) {
         }
         gMsgCursor = p;
     } else {
-        if (D_00236E0A == 0) {
+        if (gMsgForcedBox == 0) {
             MsgBoxSetup(gMsgBoxKind - 1, &rect[0], &rect[1], &rect[2], &rect[3], 0, 0, &rect[4]);
         } else {
             p = gMsgCursor;
-            MsgBoxSetup(D_00236E0A, &rect[0], &rect[1], &rect[2], &rect[3],
+            MsgBoxSetup(gMsgForcedBox, &rect[0], &rect[1], &rect[2], &rect[3],
                           p[1] >> 5, p[0] | ((p[1] & 0x1F) << 8), &rect[4]);
         }
         MsgWindowOpen(rect[0], rect[1], rect[2], rect[3], gMsgCursor);
         p = gMsgCursor;
-        D_00236DFB = 0;
+        gMsgScriptWaitState = 0;
         while (*p++ != 0x17 || *p != 0) {
         }
         p++;

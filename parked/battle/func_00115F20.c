@@ -19,19 +19,19 @@ typedef struct  {
     s32 state;
     s32 started;
 } Unk16CBF0;
-extern Unk16CBF0 D_16CBF0;
-extern u8 D_16CBE8[];
-extern void func_0010B0B0(Sprite00115F20 *, s32);
-extern void func_0010B130(Sprite00115F20 *);
-extern void func_0010DEB8(Sprite00115F20 *, s32, s32, f32);
+extern Unk16CBF0 btlScreenFxKind;
+extern u8 btlScreenFxTexList[];
+extern void BtlKeyListAlloc8(Sprite00115F20 *, s32);
+extern void BtlKeyListFree8(Sprite00115F20 *);
+extern void BtlDrawTriangle2D(Sprite00115F20 *, s32, s32, f32);
 
-void func_00115F20(void) {
+void FrameEffectTestBlurDraw(void) {
     Sprite00115F20 sprite;
     Vec00115F20 *pos;
     s32 i;
     Unk16CBF0 *state;
-    state = &D_16CBF0;
-    func_0010B0B0(&sprite, 4);
+    state = &btlScreenFxKind;
+    BtlKeyListAlloc8(&sprite, 4);
     pos = (Vec00115F20 *) sprite.pos;
     pos[0].x = 0.0f;
     pos[0].y = 0.0f;
@@ -51,13 +51,13 @@ void func_00115F20(void) {
     ((Uv00115F20 *) sprite.uv)[2].v = 240;
     ((Uv00115F20 *) sprite.uv)[3].u = 160;
     ((Uv00115F20 *) sprite.uv)[3].v = 240;
-    ((void (*)(void *)) (*((s32 *) 0x100A14)))(D_16CBE8);
+    ((void (*)(void *)) (*((s32 *) 0x100A14)))(btlScreenFxTexList);
     ((void (*)(s32)) (*((s32 *) 0x100A24)))(0);
     if (state->started != 0) {
         for (i = 0; i < 4; i++) {
             ((u32 *) sprite.color)[i] = 0x80FFFFFF;
         }
-        func_0010DEB8(&sprite, 2, 0x80000062, -3.0f);
+        BtlDrawTriangle2D(&sprite, 2, 0x80000062, -3.0f);
     } else {
         state->started = 1;
     }
@@ -74,6 +74,6 @@ void func_00115F20(void) {
     pos[2].y = 480.0f;
     pos[3].x = 640.0f;
     pos[3].y = 480.0f;
-    func_0010DEB8(&sprite, 2, 0x80000022, -3.0f);
-    func_0010B130(&sprite);
+    BtlDrawTriangle2D(&sprite, 2, 0x80000022, -3.0f);
+    BtlKeyListFree8(&sprite);
 }

@@ -5,7 +5,7 @@ extern s32 *gMenuEntryLists;
 extern s32 gMenuTextTexList;
 extern s32 gMenuHeadingTexList;
 extern u8 gFieldMenuOpen;
-extern u8 *mapModelTable;
+extern u8 *gItemTable;
 
 void MenuDrawItemDescription(s32 arg0, s32 arg1);
 
@@ -15,7 +15,7 @@ void MenuDrawListedItemDescription(s32 bank, s32 index) {
 
 void MenuDrawItemHelp(s32 row, s32 page) {
     TextRender r;
-    u8 *entry = mapModelTable;
+    u8 *entry = gItemTable;
 
     entry += row * 0x50;
     if (gFieldMenuOpen != 0 && page == 0) {

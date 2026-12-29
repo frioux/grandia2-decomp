@@ -27,11 +27,11 @@ typedef struct  {
     f32 uv[6];
 } Quad001191E8;
 extern f32 D_00165728;
-extern f32 D_00165738[];
-extern f32 func_0015F768(f32 *a, f32 *b);
-extern void func_0010D310(f32 *v);
+extern f32 btlCameraView[];
+extern f32 MtxDot4(f32 *a, f32 *b);
+extern void UtilVecNormalize(f32 *v);
 
-void func_001191E8(Sprite001191E8 *sprite, Frame001191E8 *frame, f32 x, f32 y, f32 z, f32 depth) {
+void BtlSpriteDraw3d(Sprite001191E8 *sprite, Frame001191E8 *frame, f32 x, f32 y, f32 z, f32 depth) {
     f32 rect[4];
     f32 uv[4];
     f32 screen[4];
@@ -41,7 +41,7 @@ void func_001191E8(Sprite001191E8 *sprite, Frame001191E8 *frame, f32 x, f32 y, f
     f32 distance;
     f32 facing;
     f32 scale;
-    camera = D_00165738;
+    camera = btlCameraView;
     rect[0] = x - (*(camera++));
     rect[1] = y - (*(camera++));
     rect[2] = z - (*(camera++));
@@ -50,10 +50,10 @@ void func_001191E8(Sprite001191E8 *sprite, Frame001191E8 *frame, f32 x, f32 y, f
     uv[2] = *(camera++);
     rect[3] = 0.0f;
     uv[3] = 0.0f;
-    distance = sqrtf(func_0015F768(rect, rect));
-    func_0010D310(rect);
-    func_0010D310(uv);
-    facing = func_0015F768(rect, uv);
+    distance = sqrtf(MtxDot4(rect, rect));
+    UtilVecNormalize(rect);
+    UtilVecNormalize(uv);
+    facing = MtxDot4(rect, uv);
     if (facing <= 0.0f) {
         return;
     }

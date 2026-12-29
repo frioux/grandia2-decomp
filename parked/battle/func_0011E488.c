@@ -164,9 +164,9 @@ typedef struct {
 } Hit0011E488;
 
 extern volatile s32 btlFlags;
-extern Move0011E488 *D_00161B00;
+extern Move0011E488 *btlChrParams;
 extern s32 btlActingUnit;
-extern f32 D_001656D0;
+extern f32 btlChar3Gauge;
 extern s32 D_00165F38[];
 extern s32 D_00165F68[];
 extern s32 D_00165F98[];
@@ -185,7 +185,7 @@ extern Skill0011E488 *gPartyMoves;
         if (!(hit->flags & 0x1000)) {                                   \
             hit->flags |= 0x2000;                                       \
             if (attacker->models->id == 3) {                            \
-                D_001656D0 += RANDF() * base + base;                    \
+                btlChar3Gauge += RANDF() * base + base;                    \
                 attacker = hit->attacker;                               \
             }                                                           \
         }                                                               \
@@ -194,7 +194,7 @@ extern Skill0011E488 *gPartyMoves;
     }
 
 /* Works out what one hit of an action does. */
-void func_0011E488(Hit0011E488 *hit) {
+void BtlHitCalc(Hit0011E488 *hit) {
     Unit0011E488 *attacker;
     Unit0011E488 *target;
     Vital0011E488 *offence;
@@ -263,7 +263,7 @@ void func_0011E488(Hit0011E488 *hit) {
                     hit->flags |= 0x2000;
                     if (attacker->models->id == 3) {
                         guard2 = RANDF() * 5.0f + 5.0f;
-                        D_001656D0 += guard2;
+                        btlChar3Gauge += guard2;
                         attacker = hit->attacker;
                     }
                 }
@@ -274,7 +274,7 @@ void func_0011E488(Hit0011E488 *hit) {
             hit->stats[1] = -D_00165F98[attacker->id];
             damage = ((f32) offence->strength * 5.0f + (f32) offence->weapon * D_00167630[offence->buffs[0] + 5] - guard)
                      * ((100.0f - damage) * 0.01f);
-            move = &D_00161B00[attacker->models->id - 1];
+            move = &btlChrParams[attacker->models->id - 1];
             if (attacker->state == 0x86) {
                 hit->push = move->push_big + D_00166188[attacker->id];
                 damage *= 1.5f;

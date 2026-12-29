@@ -1,7 +1,7 @@
 /* Parked: score 230. */
 #include "common.h"
 
-s32 func_00117B58(u8 *p) {
+s32 ChunkPListSize(u8 *p) {
     s32 size = 0;
     s16 code;
     s32 count;

@@ -24,7 +24,7 @@ typedef struct {
 
 extern Actor btlUnits[];
 
-void func_00159F08(Pick *pick, s32 from, s32 to) {
+void AiPickNearestTwo(Pick *pick, s32 from, s32 to) {
     f32 best[2];
     Actor *actor;
     f32 distance;

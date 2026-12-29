@@ -54,7 +54,7 @@ typedef struct {
     u8 pad69[3];
 } Member;
 
-extern s32 D_00246630; /* member shown */
+extern s32 gDebugStatusMember; /* member shown */
 extern Member *gMembers;
 
 /* prints one party member's saved data */
@@ -63,7 +63,7 @@ void DebugMemberStatsDraw(void) {
     s32 line = 0x14;
     s32 i;
 
-    member += D_00246630;
+    member += gDebugStatusMember;
 
     njPrint(0x30004, STR_0023E5D0, member->unk12);
     njPrint(0x170004, STR_0023E5E0, member->unk68);

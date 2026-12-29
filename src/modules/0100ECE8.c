@@ -43,10 +43,10 @@ static __inline__ int fp_isinf(fp_number_type *x) {
 static __inline__ int fp_iszero(fp_number_type *x) {
     return x->class == CLASS_ZERO;
 }
-extern fp_number_type D_010103C0;
-void D_0100E948(FLO_union_type *, fp_number_type *);
-FLO_type D_0100E818(fp_number_type *);
-UDItype D_010100F0(UDItype, UDItype) __attribute__((const));
+extern fp_number_type __thenan_df_m100;
+void __unpack_d_m100(FLO_union_type *, fp_number_type *);
+FLO_type __pack_d_m100(fp_number_type *);
+UDItype __muldi3_m100(UDItype, UDItype) __attribute__((const));
 static __inline__ fp_number_type *_fpmul_parts(fp_number_type *a, fp_number_type *b, fp_number_type *tmp) {
     fractype low = 0;
     fractype high = 0;
@@ -61,13 +61,13 @@ static __inline__ fp_number_type *_fpmul_parts(fp_number_type *a, fp_number_type
     }
     if (fp_isinf(a)) {
         if (fp_iszero(b))
-            return &D_010103C0;
+            return &__thenan_df_m100;
         a->sign = a->sign != b->sign;
         return a;
     }
     if (fp_isinf(b)) {
         if (fp_iszero(a)) {
-            return &D_010103C0;
+            return &__thenan_df_m100;
         }
         b->sign = a->sign != b->sign;
         return b;
@@ -86,10 +86,10 @@ static __inline__ fp_number_type *_fpmul_parts(fp_number_type *a, fp_number_type
         UDItype nh = a->fraction.ll >> 32;
         UDItype ml = b->fraction.ll & 0xffffffff;
         UDItype mh = b->fraction.ll >> 32;
-        UDItype pp_ll = D_010100F0(ml, nl);
-        UDItype pp_hl = D_010100F0(mh, nl);
-        UDItype pp_lh = D_010100F0(ml, nh);
-        UDItype pp_hh = D_010100F0(mh, nh);
+        UDItype pp_ll = __muldi3_m100(ml, nl);
+        UDItype pp_hl = __muldi3_m100(mh, nl);
+        UDItype pp_lh = __muldi3_m100(ml, nh);
+        UDItype pp_hh = __muldi3_m100(mh, nh);
         UDItype res2 = 0;
         UDItype res0 = 0;
         UDItype ps_hh__ = pp_hl + pp_lh;
@@ -140,10 +140,10 @@ FLO_type func_0100ECE8(FLO_type arg_a, FLO_type arg_b) {
     fp_number_type tmp;
     fp_number_type *res;
 
-    D_0100E948((FLO_union_type *)&arg_a, &a);
-    D_0100E948((FLO_union_type *)&arg_b, &b);
+    __unpack_d_m100((FLO_union_type *)&arg_a, &a);
+    __unpack_d_m100((FLO_union_type *)&arg_b, &b);
 
     res = _fpmul_parts(&a, &b, &tmp);
 
-    return D_0100E818(res);
+    return __pack_d_m100(res);
 }

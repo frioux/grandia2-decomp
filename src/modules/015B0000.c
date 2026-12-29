@@ -8,7 +8,7 @@ extern s32 func_015B1448(s32, s32);
 
 s32 func_015B0000(s32 a0) {
     s32 v4;
-    M(s32, a0, 0x14) = func_0010F410(0xcb8);
+    M(s32, a0, 0x14) = BattleAlloc(0xcb8);
     v4 = M(s32, a0, 0x14);
     func_015B1448(v4, a0);
     return func_015B0078;

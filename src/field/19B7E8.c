@@ -6,10 +6,10 @@ typedef struct {
     f32 frame;
 } Model;
 
-extern s32 D_00237154; /* step of the gesture */
-extern s32 D_00237158; /* frames into the step */
-extern PartEvent D_00237050[];
-extern PartEvent D_00237098[];
+extern s32 gPartyPickMotionDStep; /* step of the gesture */
+extern s32 gPartyPickMotionDFrames; /* frames into the step */
+extern PartEvent gPartyPickMotionDEvents2[];
+extern PartEvent gPartyPickMotionDEvents3[];
 
 void ObjSetMotion(Model *model, s32 motion, f32 blend);
 s32 ChrMotIsEnd(Model *model);
@@ -20,40 +20,40 @@ void PartyPickMotionD(s32 step, Model *model, s32 other) {
     f32 b;
 
     if (step == 0) {
-        D_00237154 = D_00237158 = 0;
+        gPartyPickMotionDStep = gPartyPickMotionDFrames = 0;
     }
-    switch (D_00237154) {
+    switch (gPartyPickMotionDStep) {
     case 0:
-        if (D_00237158 == 0) {
+        if (gPartyPickMotionDFrames == 0) {
             ObjSetMotion(model, 1, 0.0f);
         }
-        D_00237158++;
+        gPartyPickMotionDFrames++;
         FadeGet(&a, &b);
         if (b == 0.0f) {
-            D_00237158 = 0;
-            D_00237154++;
+            gPartyPickMotionDFrames = 0;
+            gPartyPickMotionDStep++;
         }
         break;
     case 1:
-        if (D_00237158 == 0) {
+        if (gPartyPickMotionDFrames == 0) {
             ObjSetMotion(model, 2, 0.0f);
         }
-        MotionPartEventsRun(D_00237050, model->frame, model, other);
+        MotionPartEventsRun(gPartyPickMotionDEvents2, model->frame, model, other);
         if (!ChrMotIsEnd(model)) {
-            D_00237158++;
+            gPartyPickMotionDFrames++;
             break;
         }
-        D_00237158 = 0;
-        D_00237154++;
+        gPartyPickMotionDFrames = 0;
+        gPartyPickMotionDStep++;
     case 2:
-        if (D_00237158 == 0) {
+        if (gPartyPickMotionDFrames == 0) {
             ObjSetMotion(model, 3, 0.0f);
         }
-        MotionPartEventsRun(D_00237098, model->frame, model, other);
+        MotionPartEventsRun(gPartyPickMotionDEvents3, model->frame, model, other);
         if (!ChrMotIsEnd(model)) {
-            D_00237158++;
+            gPartyPickMotionDFrames++;
         } else {
-            D_00237158 = 0;
+            gPartyPickMotionDFrames = 0;
         }
         break;
     }

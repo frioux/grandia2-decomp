@@ -4,9 +4,9 @@
 
 extern SndManager gSndManager;
 
-extern s32 D_002467DC; /* sound number of the background sound; 0: none */
-extern s32 D_002467E0; /* its handle */
-extern s32 D_002467E4; /* its volume */
+extern s32 gSndAmbientNumber; /* sound number of the background sound; 0: none */
+extern s32 gSndAmbientHandle; /* its handle */
+extern s32 gSndAmbientVolume; /* its volume */
 
 
 /* Stops the sounds of the map and remembers the background sound. */
@@ -23,10 +23,10 @@ void SndSaveAmbientAndStop(void) {
             if (status.state > 0) {
                 if ((s8)status.type == 4) {
                     if ((s8)status.unk2 == 0xE && found == 0) {
-                        D_002467E0 = i;
+                        gSndAmbientHandle = i;
                         found = 1;
-                        D_002467DC = slot->sound;
-                        D_002467E4 = (status.unk4 >> 8) - 1;
+                        gSndAmbientNumber = slot->sound;
+                        gSndAmbientVolume = (status.unk4 >> 8) - 1;
                     }
                 } else {
                     if (!(gSndManager.slots[i].flags & 1)) {
@@ -39,6 +39,6 @@ void SndSaveAmbientAndStop(void) {
         }
     }
     if (found == 0) {
-        D_002467DC = 0;
+        gSndAmbientNumber = 0;
     }
 }

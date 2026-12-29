@@ -24,12 +24,12 @@ void func_01872FB8(s32 a0) {
         switch (M(s32, a0, 0x54)) {
         case 0:
             if (!(func_018737D0(a0))) return;
-            M(s32, a0, 0x118) = func_0010F410(12);
+            M(s32, a0, 0x118) = BattleAlloc(12);
             v4 = M(s32, a0, 0x118);
             M(s32, v4, 0x8) = 1;
             M(s32, a0, 0x54)++;
         case 1:
-            func_0010C460(a0, 32, 0x100);
+            BtlUnitTurnToTargetAt(a0, 32, 0x100);
             func_01873678(a0);
             if (!(M(s32, v4, 0x8))) {
                 M(s32, a0, 0x50)++;
@@ -43,7 +43,7 @@ void func_01872FB8(s32 a0) {
         case 0:
             v10 = M(s32, a0, 0x30);
             M(s32, a0, 0x30) = M(s32, v4, 0x4);
-            v14 = func_0010C130(a0, 3, 0);
+            v14 = BtlMotionKeyTime(a0, 3, 0);
             M(s32, a0, 0x30) = v10;
             EffectLoad(M(s32, a0, 0x78), a0, v14);
             if (M(s32, a0, 0x58) != *(s32 *)a0) {
@@ -65,7 +65,7 @@ void func_01872FB8(s32 a0) {
             M(s32, a0, 0x54)++;
         case 1:
             if (KeyListFind(a0, 3, 0)) {
-                func_0015E058();
+                EffectAdvanceStep();
                 M(s32, a0, 0x54)++;
             }
             break;
@@ -74,7 +74,7 @@ void func_01872FB8(s32 a0) {
     case 3:
         switch (M(s32, a0, 0x54)) {
         case 0:
-            func_0010C908(a0, (M(f32, a0, 0x44) + 0.5f));
+            BtlMotionSetTime(a0, (M(f32, a0, 0x44) + 0.5f));
             M(f32, a0, 0x44) = (((f32)((u32)(M(s32, M(s32, a0, 0x28), 0x4)))) - 1.0f);
             M(f32, a0, 0x40) = M(f32, a0, 0x44);
             M(s32, a0, 0x34) = 0;
@@ -91,7 +91,7 @@ void func_01872FB8(s32 a0) {
             M(Block12, a0, 140) = M(Block12, a0, 128);
             M(s32, a0, 0xc0) = 1;
             M(f32, a0, 0xc8) = (((f32)(((struct { u8 pad[0x104]; struct { s16 a; u8 p[58]; } e[1]; } *)v8)->e[M(s32, a0, 0x74)].a)) * 0.0001f);
-            func_0011A400(*(s32 *)a0);
+            BtlSchedActFinish(*(s32 *)a0);
             SoundSetVolume(126, 255, 245);
             func_01873B58(a0);
             BattleFree(*(s32 *)v4);

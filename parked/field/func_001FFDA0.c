@@ -15,11 +15,11 @@ typedef struct {
 } FieldModel;
 
 extern void MdlPoolSelect(void *);
-extern s32 func_00234278(void *);
-extern FieldModel *VuMtxMul(void *);
+extern s32 TexListCreate(void *);
+extern FieldModel *MdlPoolAddModel(void *);
 extern void func_001FFF00(FieldChunk *, FieldChunk *);
 
-s32 func_001FFDA0(void *context, s32 *list) {
+s32 FieldMapPoolSetup(void *context, s32 *list) {
     FieldChunk *chunk = (FieldChunk *) (list + 1);
     void *texlist = NULL;
     FieldModel *model;
@@ -32,10 +32,10 @@ s32 func_001FFDA0(void *context, s32 *list) {
             chunk++;
         } else if (chunk->tag == 0x4C584947) {
             texlist = chunk->data;
-            func_00234278(texlist);
+            TexListCreate(texlist);
             chunk++;
         } else if (chunk->tag == 0x4D434A4E) {
-            model = VuMtxMul(chunk->data);
+            model = MdlPoolAddModel(chunk->data);
             chunk++;
             model->texlist = texlist;
             texlist = NULL;

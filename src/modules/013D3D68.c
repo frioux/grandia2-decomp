@@ -29,15 +29,15 @@ void func_013D3D68(s32 a0) {
         break;
     case 3:
         vA8 = PackEntry(*(s32 *)(*(s32 *)btlReadBufferPtr), 0);
-        *(s32 *)vA0 = func_0010F748(((u8 *)&vA8));
+        *(s32 *)vA0 = BtlChunkUnpackAlloc(((u8 *)&vA8));
         M(s32, vA0, 0x4) = PackEntryCopy(*(s32 *)(*(s32 *)btlReadBufferPtr), 1);
         M(s32, vA0, 0x64)++;
         break;
     case 4:
         vA8 = PackEntry(*(s32 *)(*(s32 *)btlReadBufferPtr), 4);
-        M(s32, vA0, 0xc) = func_0010F748(((u8 *)&vA8));
+        M(s32, vA0, 0xc) = BtlChunkUnpackAlloc(((u8 *)&vA8));
         vA8 = PackEntry(*(s32 *)(*(s32 *)btlReadBufferPtr), 6);
-        M(s32, vA0, 0x8) = func_0010F748(((u8 *)&vA8));
+        M(s32, vA0, 0x8) = BtlChunkUnpackAlloc(((u8 *)&vA8));
         *(s32 *)(M(s32, vA0, 0x8)) = ((*(s32 *)(M(s32, vA0, 0x8))) & 0xfffffff8);
         M(s32, vA0, 0x64)++;
         break;

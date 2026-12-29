@@ -4,7 +4,7 @@
 
 extern SoundWork titleSndManager;
 
-void func_001845C0(void) {
+void SoundStopAll(void) {
     SoundSlot *slot;
     s32 i;
     SoundStatus status;

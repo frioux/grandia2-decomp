@@ -23,7 +23,7 @@ typedef struct {
 
 extern void *PackEntry(void *, s32);
 
-void func_0010F878(void *pack, TextureList0010F878 *list) {
+void BtlTexListLoadPack(void *pack, TextureList0010F878 *list) {
     Header0010F878 header;
     s32 magic;
     Image0010F878 *image;

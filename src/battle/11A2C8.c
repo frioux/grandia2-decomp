@@ -23,10 +23,10 @@ struct Unit0011A2C8 {
     Funcs0011A2C8 *ai;
 };
 
-extern void func_0011BA20(s32);
-extern void func_0012F5B8(s32);
+extern void BtlUnitPartDispClear(s32);
+extern void FxTraceStopAll(s32);
 
-void func_0011A2C8(Unit0011A2C8 *unit, s32 state) {
+void BtlUnitSetState(Unit0011A2C8 *unit, s32 state) {
     unit->state = state;
     unit->unk54 = 0;
     unit->unk50 = 0;
@@ -38,8 +38,8 @@ void func_0011A2C8(Unit0011A2C8 *unit, s32 state) {
         unit->ai->change(unit, state);
     }
     if (state != 0x40) {
-        func_0011BA20(unit->id);
+        BtlUnitPartDispClear(unit->id);
     }
     unit->flags &= ~2;
-    func_0012F5B8(unit->id);
+    FxTraceStopAll(unit->id);
 }

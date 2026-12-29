@@ -32,12 +32,12 @@ typedef struct {
     f32 unk34;
 } Unk16D6E8;
 
-extern Unk16D6E8 D_0016D6E8;
+extern Unk16D6E8 fxAfterimageSnap;
 
-void func_001206A8(Unk1206A8 *p, s32 mode, f32 a, f32 b, f32 c) {
-    Unk16D6E8 *s = &D_0016D6E8;
+void FxAfterimageSnapshot(Unk1206A8 *p, s32 mode, f32 a, f32 b, f32 c) {
+    Unk16D6E8 *s = &fxAfterimageSnap;
 
-    D_0016D6E8.unk0 = 1.0f;
+    fxAfterimageSnap.unk0 = 1.0f;
     s->unk8 = p->unk28;
     s->unkC = p->unk38;
     s->owner = p;

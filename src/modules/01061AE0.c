@@ -58,7 +58,7 @@ void func_01061AE0(s32 a0) {
             if (((struct { u8 pad[56]; struct { f32 a; } e[1]; } *)v4)->e[v10].a < 0.0f) continue;
             if (M(f32, v4, 0x34) >= (((struct { u8 pad[56]; struct { f32 a; } e[1]; } *)v4)->e[v10].a - v14)) {
                 SePlayHeld(0x382, (vC + 128));
-                func_0011CE28(a0, vC, ((s32)((((double)(atan2f((M(f32, a0, 0x80) - M(f32, vC, 0x80)), (M(f32, a0, 0x88) - M(f32, vC, 0x88))))) * 65536.0) / 6.283184)));
+                BtlHitResolve(a0, vC, ((s32)((((double)(atan2f((M(f32, a0, 0x80) - M(f32, vC, 0x80)), (M(f32, a0, 0x88) - M(f32, vC, 0x88))))) * 65536.0) / 6.283184)));
                 ((struct { u8 pad[56]; struct { f32 a; } e[1]; } *)v4)->e[v10].a = -1.0f;
             }
         }
@@ -97,8 +97,8 @@ void func_01061AE0(s32 a0) {
             M(f32, v4, 0x14) = (M(f32, a0, 0x88) + (njCos(((M(s32, a0, 0xa8)) + 0x800)) * 525.0f));
             M(f32, v4, 0x10) = M(f32, vC, 0x4);
             M(s32, v4, 0x8) = 24;
-            func_0010D370(0, 7, 0.0f);
-            func_0010D370(a0, 1, 1.0f);
+            BtlUnitsSetSpeed(0, 7, 0.0f);
+            BtlUnitsSetSpeed(a0, 1, 1.0f);
         }
         M(s32, v4, 0x1c) = ((s32)((((double)(atan2f((*(f32 *)vC - M(f32, v4, 0xc)), (M(f32, vC, 0x8) - M(f32, v4, 0x14))))) * 65536.0) / 6.283184));
         M(f32, v4, 0xc) = (M(f32, v4, 0xc) + (njSin(M(s32, v4, 0x1c)) * 15.0f));
@@ -123,7 +123,7 @@ void func_01061AE0(s32 a0) {
             M(f32, v4, 0x24) = (M(f32, v4, 0x24) - 3.125f);
             M(f32, v4, 0x2c) = (M(f32, v4, 0x2c) - 8.125f);
         } else {
-            func_0010D790(M(s32, a0, 0x20), M(s32, v10, 0x2c));
+            ModelToggleNodeHidden(M(s32, a0, 0x20), M(s32, v10, 0x2c));
             *(s32 *)v4 = 0;
         }
         break;

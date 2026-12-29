@@ -18,20 +18,20 @@ typedef struct {
 
 extern s32 gMenuState[];
 extern s32 gMenuMembers[];
-extern s32 D_0023877C;
-extern s32 D_002387CC;
-extern s32 D_002387D0;
-extern s32 D_00238800;
-extern s32 D_00238818[];
-extern s32 D_002387A0[];
-extern s32 D_002387D4;
-extern s32 D_00238828[];
-extern s32 D_002388F0;
+extern s32 gMenuSkillScreenNameText;
+extern s32 gMenuSkillTitleText;
+extern s32 gMenuSkillBookTitleText;
+extern s32 gMenuSkillBookTexts;
+extern s32 gMenuEquipTexts[];
+extern s32 gMenuStatTexts[];
+extern s32 gMenuEquipTitleText;
+extern s32 gMenuEquipSlotTexts[];
+extern s32 gMenuEquipChangeText;
 extern u8 gMsgTextColor; /* text colour */
 extern u8 gMenuTextTexList[];
 extern u16 gMenuPage;
 extern Member *gMembers;
-extern Row *D_0023A380;
+extern Row *gMemberSkillTable;
 
 void TextDrawSjisProportional(s32 text, u8 *window, s32 line, s32 flags);
 void TextDrawSjis(s32 text, u8 *window, s32 line, s32 flags);
@@ -52,14 +52,14 @@ void MenuSkillSetupText(void) {
     s32 index = gMenuState[0x1C / 4];
     s32 member = gMenuMembers[gMenuState[0x18 / 4]];
     Member *m = gMembers;
-    Row *row = D_0023A380;
+    Row *row = gMemberSkillTable;
 
     m += member;
     row += member + 1;
     switch (gMenuPage) {
     case 0x1000:
-        TextDrawSjisProportional(D_0023877C, gMenuTextTexList, 0, 0x100);
-        TextDrawSjisProportional(D_002387CC, gMenuTextTexList, 1, 0x100);
+        TextDrawSjisProportional(gMenuSkillScreenNameText, gMenuTextTexList, 0, 0x100);
+        TextDrawSjisProportional(gMenuSkillTitleText, gMenuTextTexList, 1, 0x100);
         MenuDrawHelp();
         break;
     case 0x1100:
@@ -70,16 +70,16 @@ void MenuSkillSetupText(void) {
             MenuDrawSkills(member, 3);
             MenuDrawSkillName(row->slots[index].unk0, row->slots[index].unk2);
         }
-        TextDrawSjisProportional(D_00238800, gMenuTextTexList, 1, 0x100);
+        TextDrawSjisProportional(gMenuSkillBookTexts, gMenuTextTexList, 1, 0x100);
         MenuDrawItemName(m->item[5], 2);
         break;
     case 0x1110:
-        TextDrawSjisProportional(D_002387D0, gMenuTextTexList, 1, 0x100);
+        TextDrawSjisProportional(gMenuSkillBookTitleText, gMenuTextTexList, 1, 0x100);
         MenuDrawSlotEntry(m->item[5], index - 6, 2, member);
         MenuDrawSlotSkillHelp(m->item[5], index - 6);
         break;
     case 0x1120:
-        TextDrawSjisProportional(D_002387D0, gMenuTextTexList, 1, 0x100);
+        TextDrawSjisProportional(gMenuSkillBookTitleText, gMenuTextTexList, 1, 0x100);
         MenuDrawSlotEntry(m->item[5], index - 6, 2, member);
         MenuDrawSlotSkillHelp(m->item[5], index - 6);
         break;
@@ -102,21 +102,21 @@ void MenuEquipSetupText(void) {
     m += member;
     switch (gMenuPage) {
     case 0x2000:
-        TextDrawSjisProportional(D_00238818[0], gMenuTextTexList, 0, 0x40);
-        TextDrawSjisProportional(D_002387D4, gMenuTextTexList, 6, 0x100);
+        TextDrawSjisProportional(gMenuEquipTexts[0], gMenuTextTexList, 0, 0x40);
+        TextDrawSjisProportional(gMenuEquipTitleText, gMenuTextTexList, 6, 0x100);
         MenuDrawHelp();
         MenuDrawEquipment(member, 0xE);
         break;
     case 0x2100:
         for (i = 0; i < 4; i++) {
-            TextDrawSjisProportional(D_002387A0[i + 6], gMenuTextTexList, i + 1, 0x40);
+            TextDrawSjisProportional(gMenuStatTexts[i + 6], gMenuTextTexList, i + 1, 0x40);
         }
         for (i = 0; i < 6; i++) {
             gMsgTextColor = 0xC;
-            TextDrawSjisProportional(D_00238828[i], gMenuTextTexList, i + 8, 0x100);
+            TextDrawSjisProportional(gMenuEquipSlotTexts[i], gMenuTextTexList, i + 8, 0x100);
         }
         gMsgTextColor = 0xF;
-        TextDrawSjis(D_00238818[1], gMenuTextTexList, 6, 0x100);
+        TextDrawSjis(gMenuEquipTexts[1], gMenuTextTexList, 6, 0x100);
         MenuDrawEquipment(member, 0xE);
         MenuBuildItemLists(member + 1);
         switch (slot) {
@@ -141,9 +141,9 @@ void MenuEquipSetupText(void) {
         }
         break;
     case 0x2200:
-        TextDrawSjisProportional(D_002388F0, gMenuTextTexList, 5, 0x40);
+        TextDrawSjisProportional(gMenuEquipChangeText, gMenuTextTexList, 5, 0x40);
         for (i = 0; i < 4; i++) {
-            TextDrawSjisProportional(D_002387A0[i + 6], gMenuTextTexList, i + 1, 0x40);
+            TextDrawSjisProportional(gMenuStatTexts[i + 6], gMenuTextTexList, i + 1, 0x40);
         }
         switch (slot) {
         case 0:

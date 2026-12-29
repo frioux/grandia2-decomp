@@ -36,10 +36,10 @@ typedef struct {
     f32 w;
 } LightVector;
 
-extern DebugLightKind D_00236660[];
-extern char *D_00236688[];
-extern s32 D_00236690;
-extern s32 D_00236694;
+extern DebugLightKind gDebugLightKinds[];
+extern char *gDebugLightSwitchNames[];
+extern s32 gDebugLightPageCursor;
+extern s32 gDebugLightIndex;
 extern f32 D_00236698;
 extern f32 D_0023669C;
 extern f32 D_002366A0;
@@ -48,9 +48,9 @@ extern f32 D_002366A8;
 extern f32 D_002366AC;
 extern s32 D_002366B0;
 extern f32 D_002366B4;
-extern s32 D_00239824;
-extern s32 D_00245960;
-extern s32 D_00245964;
+extern s32 gCamFollowId;
+extern s32 gDebugLightPitch;
+extern s32 gDebugLightYaw;
 extern DebugLight *gDebugLight;
 
 f32 VuVecDot(LightVector *a, LightVector *b);
@@ -74,10 +74,10 @@ void DebugLightPage(void) {
 
     func_00218398(&D_00236698, &D_0023669C, &D_002366A0);
     func_00218348(&D_002366A4, &D_002366A8, &D_002366AC);
-    if (D_00236694 >= FldPointLightGetCount()) {
-        D_00236694 = FldPointLightGetCount();
+    if (gDebugLightIndex >= FldPointLightGetCount()) {
+        gDebugLightIndex = FldPointLightGetCount();
     }
-    gDebugLight = FldPointLightGet(D_00236694);
+    gDebugLight = FldPointLightGet(gDebugLightIndex);
     {
         f32 y = -gDebugLight->dy;
         f32 x = gDebugLight->dx;
@@ -85,8 +85,8 @@ void DebugLightPage(void) {
         f32 z = -gDebugLight->dz;
 
         if (abs(y) > 0.999999f) {
-            D_00245960 = 0x4000;
-            D_00245964 = 0;
+            gDebugLightPitch = 0x4000;
+            gDebugLightYaw = 0;
         } else {
             f32 scale;
 
@@ -96,27 +96,27 @@ void DebugLightPage(void) {
             v[1].w = 0.0f;
             scale = InvSqrt(VuVecDot(&v[1], &v[1]));
             if (z < 0.0f) {
-                D_00245964 = RADIANS_TO_ANGLE(asinf(x * scale));
+                gDebugLightYaw = RADIANS_TO_ANGLE(asinf(x * scale));
             } else if (mx < 0.0f) {
-                D_00245964 = 0x8000 - RADIANS_TO_ANGLE(asinf(x * scale));
+                gDebugLightYaw = 0x8000 - RADIANS_TO_ANGLE(asinf(x * scale));
             } else {
-                D_00245964 = -0x8000 - RADIANS_TO_ANGLE(asinf(x * scale));
+                gDebugLightYaw = -0x8000 - RADIANS_TO_ANGLE(asinf(x * scale));
             }
-            D_00245960 = RADIANS_TO_ANGLE(asinf(y));
+            gDebugLightPitch = RADIANS_TO_ANGLE(asinf(y));
         }
     }
     if (gFieldPad->held & 0x200) {
         if (gFieldPad->pressed & 0x10) {
-            if (--D_00236690 < 0) {
-                D_00236690 = 0x27;
+            if (--gDebugLightPageCursor < 0) {
+                gDebugLightPageCursor = 0x27;
             }
         }
         if (gFieldPad->pressed & 0x20) {
-            if (++D_00236690 >= 0x28) {
-                D_00236690 = 0;
+            if (++gDebugLightPageCursor >= 0x28) {
+                gDebugLightPageCursor = 0;
             }
         }
-        switch (D_00236690) {
+        switch (gDebugLightPageCursor) {
         case 0:
             {
                 s32 count = FldPointLightGetCount();
@@ -132,21 +132,21 @@ void DebugLightPage(void) {
                 if (gFieldPad->pressed & 0x80) {
                     FldPointLightSetCount(++count);
                 }
-                if (D_00236694 >= count) {
-                    D_00236694 = count - 1;
+                if (gDebugLightIndex >= count) {
+                    gDebugLightIndex = count - 1;
                 }
             }
             break;
         case 1:
             if (gFieldPad->pressed & 0x40) {
-                if (--D_00236694 < 0) {
-                    D_00236694 = 0;
+                if (--gDebugLightIndex < 0) {
+                    gDebugLightIndex = 0;
                 }
             }
             if (gFieldPad->pressed & 0x80) {
-                D_00236694++;
-                if (D_00236694 >= FldPointLightGetCount()) {
-                    D_00236694 = FldPointLightGetCount() - 1;
+                gDebugLightIndex++;
+                if (gDebugLightIndex >= FldPointLightGetCount()) {
+                    gDebugLightIndex = FldPointLightGetCount() - 1;
                 }
             }
             {
@@ -156,8 +156,8 @@ void DebugLightPage(void) {
                 f32 z = -gDebugLight->dz;
 
                 if (fabsf(y) > 0.999999f) {
-                    D_00245960 = 0x4000;
-                    D_00245964 = 0;
+                    gDebugLightPitch = 0x4000;
+                    gDebugLightYaw = 0;
                 } else {
                     f32 scale;
 
@@ -167,20 +167,20 @@ void DebugLightPage(void) {
                     v[1].w = 0.0f;
                     scale = InvSqrt(VuVecDot(&v[1], &v[1]));
                     if (z < 0.0f) {
-                        D_00245964 = RADIANS_TO_ANGLE(asinf(x * scale));
+                        gDebugLightYaw = RADIANS_TO_ANGLE(asinf(x * scale));
                     } else if (mx < 0.0f) {
-                        D_00245964 = 0x8000 - RADIANS_TO_ANGLE(asinf(x * scale));
+                        gDebugLightYaw = 0x8000 - RADIANS_TO_ANGLE(asinf(x * scale));
                     } else {
-                        D_00245964 = -0x8000 - RADIANS_TO_ANGLE(asinf(x * scale));
+                        gDebugLightYaw = -0x8000 - RADIANS_TO_ANGLE(asinf(x * scale));
                     }
-                    D_00245960 = RADIANS_TO_ANGLE(asinf(y));
+                    gDebugLightPitch = RADIANS_TO_ANGLE(asinf(y));
                 }
             }
             break;
         case 2:
             for (i = 0; i < 8; i++) {
-                if (D_00236660[i].value == gDebugLight->kind) {
-                    name = D_00236660[i].name;
+                if (gDebugLightKinds[i].value == gDebugLight->kind) {
+                    name = gDebugLightKinds[i].name;
                     break;
                 }
             }
@@ -190,7 +190,7 @@ void DebugLightPage(void) {
                 } else {
                     i = 0;
                 }
-                gDebugLight->kind = D_00236660[i].value;
+                gDebugLight->kind = gDebugLightKinds[i].value;
             }
             if (gFieldPad->pressed & 0x80) {
                 if (i >= 5) {
@@ -198,7 +198,7 @@ void DebugLightPage(void) {
                 } else {
                     i++;
                 }
-                gDebugLight->kind = D_00236660[i].value;
+                gDebugLight->kind = gDebugLightKinds[i].value;
             }
             break;
         case 3:
@@ -217,24 +217,24 @@ void DebugLightPage(void) {
             break;
         case 5:
             if (gFieldPad->held & 0x40) {
-                D_00245960 -= 0xB6;
-                if (D_00245960 < -0x4000) {
-                    D_00245960 = -0x4000;
+                gDebugLightPitch -= 0xB6;
+                if (gDebugLightPitch < -0x4000) {
+                    gDebugLightPitch = -0x4000;
                 }
             }
             if (gFieldPad->held & 0x80) {
-                D_00245960 += 0xB6;
-                if (D_00245960 > 0x4000) {
-                    D_00245960 = 0x4000;
+                gDebugLightPitch += 0xB6;
+                if (gDebugLightPitch > 0x4000) {
+                    gDebugLightPitch = 0x4000;
                 }
             }
             break;
         case 6:
             if (gFieldPad->held & 0x40) {
-                D_00245964 -= 0xB6;
+                gDebugLightYaw -= 0xB6;
             }
             if (gFieldPad->held & 0x80) {
-                D_00245964 += 0xB6;
+                gDebugLightYaw += 0xB6;
             }
             break;
         case 7:
@@ -343,10 +343,10 @@ void DebugLightPage(void) {
             break;
         case 26:
             if (gFieldPad->held & 0x40) {
-                D_00239824--;
+                gCamFollowId--;
             }
             if (gFieldPad->held & 0x80) {
-                D_00239824++;
+                gCamFollowId++;
             }
             break;
         case 30:
@@ -424,14 +424,14 @@ void DebugLightPage(void) {
         f32 y;
         f32 z;
 
-        if (D_00245960 >= 0x4000) {
+        if (gDebugLightPitch >= 0x4000) {
             x = 0.0f;
             y = -1.0f;
             z = 0.0f;
         } else {
-            x = njSin(D_00245964) * njCos(D_00245960);
-            z = njCos(D_00245964) * njCos(D_00245960);
-            y = -njTan(D_00245960) * njSqrt(x * x + z * z);
+            x = njSin(gDebugLightYaw) * njCos(gDebugLightPitch);
+            z = njCos(gDebugLightYaw) * njCos(gDebugLightPitch);
+            y = -njTan(gDebugLightPitch) * njSqrt(x * x + z * z);
         }
         gDebugLight->dx = x;
         gDebugLight->dy = y;
@@ -443,26 +443,26 @@ void DebugLightPage(void) {
     func_0025DD80(D_002366B4);
     func_00218380(D_00236698, D_0023669C, D_002366A0);
     func_00218330(D_002366A4, D_002366A8, D_002366AC);
-    if (D_00236690 < 0x15) {
-        DebugPuts((D_00236690 + 4) | 0x10000, STR_0023CF60);
+    if (gDebugLightPageCursor < 0x15) {
+        DebugPuts((gDebugLightPageCursor + 4) | 0x10000, STR_0023CF60);
     } else {
-        DebugPuts((D_00236690 - 0x10) | 0x160000, STR_0023CF60);
+        DebugPuts((gDebugLightPageCursor - 0x10) | 0x160000, STR_0023CF60);
     }
     DebugPuts(0xA0002, STR_0023CF68);
     DebugPrintf(0x20004, STR_0023CF70, FldPointLightGetCount());
-    DebugPrintf(0x20005, STR_0023CF80, D_00236694);
+    DebugPrintf(0x20005, STR_0023CF80, gDebugLightIndex);
     DebugPrintf(0xF0005, STR_0023CF90, gDebugLight->number);
     for (i = 0; i < 8; i++) {
-        if (D_00236660[i].value == gDebugLight->kind) {
-            name = D_00236660[i].name;
+        if (gDebugLightKinds[i].value == gDebugLight->kind) {
+            name = gDebugLightKinds[i].name;
             break;
         }
     }
     DebugPrintf(0x20006, STR_0023CFA0, name);
-    DebugPrintf(0x20007, STR_0023CFB0, D_00236688[gDebugLight->flags & 1]);
-    DebugPrintf(0x20008, STR_0023CFC0, D_00236688[gDebugLight->specular > 0.0f]);
-    DebugPrintf(0x20009, STR_0023CFD0, ANGLE(D_00245960));
-    DebugPrintf(0x2000A, STR_0023CFE0, ANGLE(D_00245964));
+    DebugPrintf(0x20007, STR_0023CFB0, gDebugLightSwitchNames[gDebugLight->flags & 1]);
+    DebugPrintf(0x20008, STR_0023CFC0, gDebugLightSwitchNames[gDebugLight->specular > 0.0f]);
+    DebugPrintf(0x20009, STR_0023CFD0, ANGLE(gDebugLightPitch));
+    DebugPrintf(0x2000A, STR_0023CFE0, ANGLE(gDebugLightYaw));
     DebugPrintf(0x2000B, STR_0023CFF0, gDebugLight->px);
     DebugPrintf(0x2000C, STR_0023D000, gDebugLight->py);
     DebugPrintf(0x2000D, STR_0023D010, gDebugLight->pz);
@@ -476,7 +476,7 @@ void DebugLightPage(void) {
     DebugPrintf(0x20015, STR_0023D0C8, gDebugLight->outer);
     DebugPrintf(0x20016, STR_0023D0E0, gDebugLight->near);
     DebugPrintf(0x20017, STR_0023D0F8, gDebugLight->far);
-    DebugPrintf(0x170009, STR_0023D110, D_00239824);
+    DebugPrintf(0x170009, STR_0023D110, gCamFollowId);
     DebugPrintf(0x17000E, STR_0023D120, D_002366B4);
     DebugPuts(0x170010, STR_0023D138);
     DebugPrintf(0x170011, STR_0023D148, D_002366A4);

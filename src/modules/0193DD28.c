@@ -6,11 +6,11 @@
 typedef struct { s32 w[3]; } Block12;
 
 extern u8 btlUnitsPtr[];
-extern u8 D_00108374[];
-extern u8 D_0010839C[];
-extern s32 func_019346C0(s32);
-extern s32 func_01934A48(s32);
-extern s32 func_01934B28(s32);
+extern u8 btlAbortStatusPtr[];
+extern u8 fxStatusIconAlphaPtr[];
+extern s32 BtlMod193MovePay(s32);
+extern s32 BtlMod193MoveRelease(s32);
+extern s32 BtlMod193MoveFinish(s32);
 extern s32 func_0193D8E0(s32);
 extern s32 func_0193DBE8(s32);
 extern s32 func_0193F848();
@@ -38,12 +38,12 @@ void func_0193DD28(s32 a0) {
             if (M(s32, ((*(s32 *)btlUnitsPtr) + 0xba4), 0x48) < 64) {
                 M(s32, a0, 0xc0) = 1;
                 M(f32, a0, 0xc8) = (((f32)(((struct { u8 pad[0x104]; struct { s16 a; u8 p[58]; } e[1]; } *)v8)->e[M(s32, a0, 0x74)].a)) * 0.0001f);
-                func_01934A48(a0);
+                BtlMod193MoveRelease(a0);
                 return;
             }
-            if (!(func_019346C0(a0))) return;
+            if (!(BtlMod193MovePay(a0))) return;
             CameraStart(0, 64, a0, func_01940400);
-            M(s32, a0, 0x118) = func_0010F410(60);
+            M(s32, a0, 0x118) = BattleAlloc(60);
             v4 = M(s32, a0, 0x118);
             M(s32, v4, 0x30) = 0;
             M(s32, v4, 0x34) = 0;
@@ -60,12 +60,12 @@ void func_0193DD28(s32 a0) {
             M(s32, a0, 0x4c) = 0;
             M(s32, a0, 0x54)++;
         case 1:
-            func_0010C460(a0, 32, 0x100);
+            BtlUnitTurnToTargetAt(a0, 32, 0x100);
             func_0193D8E0(a0);
             if (M(s32, a0, 0x4c) < 33) {
-                func_0010D370(0, 7, (1.0f - (((f32)(M(s32, a0, 0x4c))) / 32.0f)));
-                func_0010D370(a0, 1, 1.0f);
-                *(f32 *)((u8 *)&((struct { u8 b[4]; } *)(*(s32 *)D_0010839C))[*(s32 *)a0]) = (1.0f - (((f32)(M(s32, a0, 0x4c))) / 32.0f));
+                BtlUnitsSetSpeed(0, 7, (1.0f - (((f32)(M(s32, a0, 0x4c))) / 32.0f)));
+                BtlUnitsSetSpeed(a0, 1, 1.0f);
+                *(f32 *)((u8 *)&((struct { u8 b[4]; } *)(*(s32 *)fxStatusIconAlphaPtr))[*(s32 *)a0]) = (1.0f - (((f32)(M(s32, a0, 0x4c))) / 32.0f));
             } else if (!(M(s32, v4, 0x38) || (M(s32, a0, 0x4c) < 113))) {
                 M(s32, a0, 0x50)++;
                 M(s32, a0, 0x54) = 0;
@@ -94,7 +94,7 @@ void func_0193DD28(s32 a0) {
             }
             break;
         case 2:
-            func_0012A5B0(a0, M(s32, a0, 0xa8), 2e+01f, 0);
+            BtlUnitMoveDir(a0, M(s32, a0, 0xa8), 2e+01f, 0);
             if (M(s32, a0, 0x4c) >= 9) {
                 CameraStart(0, 0, a0, func_019404D0);
                 M(s32, a0, 0x50)++;
@@ -106,7 +106,7 @@ void func_0193DD28(s32 a0) {
     case 2:
         switch (M(s32, a0, 0x54)) {
         case 0:
-            func_0010D370(a0, 2, 1.0f);
+            BtlUnitsSetSpeed(a0, 2, 1.0f);
             M(s32, a0, 0xa8) = ((s32)((((double)(atan2f(M(f32, vC, 0x80), M(f32, vC, 0x88)))) * 65536.0) / 6.283184));
             M(f32, a0, 0x80) = (M(f32, vC, 0x80) - ((njSin(M(s32, a0, 0xa8)) * 2e+01f) * 9.0f));
             M(f32, a0, 0x88) = (M(f32, vC, 0x88) - ((njCos(M(s32, a0, 0xa8)) * 2e+01f) * 9.0f));
@@ -120,7 +120,7 @@ void func_0193DD28(s32 a0) {
             M(s32, a0, 0x4c) = 0;
             M(s32, a0, 0x54)++;
         case 1:
-            func_0012A5B0(a0, M(s32, a0, 0xa8), 2e+01f, 0);
+            BtlUnitMoveDir(a0, M(s32, a0, 0xa8), 2e+01f, 0);
             if (M(s32, a0, 0x4c) >= 8) {
                 M(s32, a0, 0x54)++;
             }
@@ -227,7 +227,7 @@ void func_0193DD28(s32 a0) {
                     M(s32, a0, 0x108) = 0;
                 }
                 M(s32, vC, 0x60) = ((M(s32, vC, 0x60)) & 0xfffffffb);
-                func_0011E0F0(vC, func_0193FF60);
+                BtlUnitSetReactionHandler(vC, func_0193FF60);
                 CameraStart(0, 48, a0, func_019407F0);
                 M(s32, a0, 0x54)++;
                 M(s32, a0, 0x4c) = 0;
@@ -276,7 +276,7 @@ void func_0193DD28(s32 a0) {
                 UnitHitReaction(vC, (((M(s32, a0, 0xa8)) + 0x8000) & 0xffff), 0.0f, 2);
                 UnitHitReaction(vC, (((M(s32, a0, 0xa8)) + 0x8000) & 0xffff), 0.0f, 2);
                 UnitHitReaction(vC, (((M(s32, a0, 0xa8)) + 0x8000) & 0xffff), 0.0f, 3);
-                func_0011E0F0(vC, func_01940278);
+                BtlUnitSetReactionHandler(vC, func_01940278);
                 CameraStart(0, 48, a0, func_019408C0);
                 M(s32, a0, 0x54)++;
                 M(s32, a0, 0x4c) = 0;
@@ -287,9 +287,9 @@ void func_0193DD28(s32 a0) {
             if (M(s32, v10, 0x14) == 1) {
                 if (M(s32, a0, 0x4c) == 48) {
                     SoundSetVolume(126, 0, 230);
-                    (*(s32 (**)(s32, s32, s32, s32))func_00117848Slot)(1, 0, -0x1000000, 120);
+                    (*(s32 (**)(s32, s32, s32, s32))BtlFadeStartSlot)(1, 0, -0x1000000, 120);
                 } else if (M(s32, a0, 0x4c) == 176) {
-                    *(s32 *)(*(s32 *)D_00108374) = 1;
+                    *(s32 *)(*(s32 *)btlAbortStatusPtr) = 1;
                     M(s32, a0, 0x104) = 0;
                     func_0193DBE8(a0);
                     M(s32, a0, 0x50) = 16;
@@ -307,14 +307,14 @@ void func_0193DD28(s32 a0) {
                     v10 = M(s32, a0, 0x11c);
                     if (M(s32, v10, 0x14) == 1) {
                         UnitHitReaction(vC, (((M(s32, a0, 0xa8)) + 0x8000) & 0xffff), 0.0f, 3);
-                        func_0011A2C8(vC, 66);
+                        BtlUnitSetState(vC, 66);
                     } else {
                         if (0.0f < M(f32, a0, 0x108)) {
                             M(s32, vC, 0x60) = ((M(s32, vC, 0x60)) | 4);
                         }
-                        func_0011CE28(a0, vC, ((M(s32, a0, 0xa8)) + 0x8000));
+                        BtlHitResolve(a0, vC, ((M(s32, a0, 0xa8)) + 0x8000));
                     }
-                    func_00126978(30, 5.0f, 0.0f, 5.0f, 0.0f, 0);
+                    BtlCamShakeStart(30, 5.0f, 0.0f, 5.0f, 0.0f, 0);
                     M(s32, v4, 0x34) = 1;
                 }
             } else if (M(f32, a0, 0x38) == M(f32, a0, 0x40)) {
@@ -351,13 +351,13 @@ void func_0193DD28(s32 a0) {
         break;
     case 6:
         if (M(s32, a0, 0x4c) < 32) {
-            func_0010D370(0, 7, (((f32)(M(s32, a0, 0x4c))) / 32.0f));
-            func_0010D370(a0, 3, 1.0f);
-            *(f32 *)((u8 *)&((struct { u8 b[4]; } *)(*(s32 *)D_0010839C))[*(s32 *)a0]) = (((f32)(M(s32, a0, 0x4c))) / 32.0f);
+            BtlUnitsSetSpeed(0, 7, (((f32)(M(s32, a0, 0x4c))) / 32.0f));
+            BtlUnitsSetSpeed(a0, 3, 1.0f);
+            *(f32 *)((u8 *)&((struct { u8 b[4]; } *)(*(s32 *)fxStatusIconAlphaPtr))[*(s32 *)a0]) = (((f32)(M(s32, a0, 0x4c))) / 32.0f);
         } else {
             M(s32, a0, 0x104) = 0;
-            func_0010D370(0, 7, 1.0f);
-            *(f32 *)((u8 *)&((struct { u8 b[4]; } *)(*(s32 *)D_0010839C))[*(s32 *)a0]) = 1.0f;
+            BtlUnitsSetSpeed(0, 7, 1.0f);
+            *(f32 *)((u8 *)&((struct { u8 b[4]; } *)(*(s32 *)fxStatusIconAlphaPtr))[*(s32 *)a0]) = 1.0f;
             M(s32, a0, 0x50)++;
             M(s32, a0, 0x54) = 0;
             M(s32, a0, 0x4c) = 0;
@@ -368,8 +368,8 @@ void func_0193DD28(s32 a0) {
             M(Block12, a0, 140) = M(Block12, a0, 128);
             M(s32, a0, 0xc0) = 1;
             M(f32, a0, 0xc8) = (((f32)(((struct { u8 pad[0x104]; struct { s16 a; u8 p[58]; } e[1]; } *)v8)->e[M(s32, a0, 0x74)].a)) * 0.0001f);
-            func_01934B28(a0);
-            func_01934A48(a0);
+            BtlMod193MoveFinish(a0);
+            BtlMod193MoveRelease(a0);
             func_0193DBE8(a0);
         }
         return;

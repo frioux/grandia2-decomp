@@ -102,7 +102,7 @@ struct CameraShot {
 extern CameraShot btlCameraShot;
 extern BattleCamera btlCamera;
 
-void func_001167F0(u8 *glyph, u16 *pixels, s32 offset, s32 width, f32 stride) {
+void TextGlyphBlit(u8 *glyph, u16 *pixels, s32 offset, s32 width, f32 stride) {
     u16 *shadow;
     s32 row;
     s32 n;

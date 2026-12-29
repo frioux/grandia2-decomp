@@ -34,12 +34,12 @@ typedef struct  {
     s32 pitch;
     char *text;
 } TextDraw;
-extern Quad D_001828A0[24];
-extern s32 D_00182890;
-extern u8 D_0018288C;
-extern u8 D_0017FC40[];
+extern Quad gEndingLineQuads[24];
+extern s32 gEndingLineNumber;
+extern u8 gTextColor;
+extern u8 endingTextTexList[];
 extern s32 EvtMsgGetLine(s32, char *);
-extern void func_0017A190();
+extern void TextRenderString();
 
 inline static void setY(Quad *q, f32 top, f32 bottom) {
     q->y0 = top;
@@ -55,25 +55,25 @@ inline static void setColor(Quad *q, u32 color) {
     q->color3 = color;
 }
 
-s32 func_0017D650(void) {
+s32 EndingNextLine(void) {
     char text[0x30];
     TextDraw draw;
     Quad *q;
     s32 lines;
     (*((void (**)(void *, s32, s32)) memsetSlot))(text, 0, 0x30);
-    lines = EvtMsgGetLine(D_00182890, text);
+    lines = EvtMsgGetLine(gEndingLineNumber, text);
     if (lines != 0) {
-        draw.image = D_0017FC40;
-        draw.line = D_00182890 % 24;
-        D_0018288C = 0xF;
+        draw.image = endingTextTexList;
+        draw.line = gEndingLineNumber % 24;
+        gTextColor = 0xF;
         draw.height = 24;
         draw.pitch = 0x200;
         draw.width = 0x200;
         draw.x = 0;
         draw.y = 0;
         draw.text = text;
-        func_0017A190(&draw, lines);
-        q = D_001828A0;
+        TextRenderString(&draw, lines);
+        q = gEndingLineQuads;
         q += draw.line;
         setY(q, 480.0f, 512.0f);
         setColor(q, 0xFFFFFF);

@@ -7,19 +7,19 @@ typedef struct  {
     s32 code;
     char *name;
 } CodeName;
-extern s32 D_002458D8[];
-extern s32 D_002458F0[];
-extern s32 D_0024591C;
-extern s32 D_00245920;
-extern s32 D_00245924;
-extern s32 D_00245928;
-extern s32 D_0024592C;
-extern s32 D_00245930;
-extern CodeName D_00236598[];
-extern CodeName D_002365E8[];
-extern CodeName D_00236608[];
-extern s32 D_00239814;
-extern char *func_00179D28(s32, CodeName *, s32);
+extern s32 gDebugDriveStatusHistory[];
+extern s32 gDebugFileStatHistory[];
+extern s32 gDebugSysStat;
+extern s32 gDebugReadStat;
+extern s32 gDebugReadTransStat;
+extern s32 gDebugReadSectors;
+extern s32 gDebugReadFileSize;
+extern s32 gDebugDiscLoopIndex;
+extern CodeName gDebugDriveStatusNames[];
+extern CodeName gDebugFileStatNames[];
+extern CodeName gDebugTransStatNames[];
+extern s32 gFieldVSyncTotal;
+extern char *DebugNameOfCode(s32, CodeName *, s32);
 
 void DebugDiscStatusPage(void) {
     s32 status;
@@ -27,63 +27,63 @@ void DebugDiscStatusPage(void) {
     char *name;
     njPrint(0xA0002, STR_0023CA08);
     status = gdFsGetDrvStat();
-    if (D_002458D8[0] != status) {
-        for (D_00245930 = 3; D_00245930 >= 0; D_00245930--) {
-            D_002458D8[D_00245930 + 1] = D_002458D8[D_00245930];
+    if (gDebugDriveStatusHistory[0] != status) {
+        for (gDebugDiscLoopIndex = 3; gDebugDiscLoopIndex >= 0; gDebugDiscLoopIndex--) {
+            gDebugDriveStatusHistory[gDebugDiscLoopIndex + 1] = gDebugDriveStatusHistory[gDebugDiscLoopIndex];
         }
-        D_002458D8[0] = status;
+        gDebugDriveStatusHistory[0] = status;
     }
     njPrintC(0x20005, STR_0023CA18);
-    for (D_00245930 = 0; D_00245930 < 5; D_00245930++) {
-        char *text = func_00179D28(D_002458D8[D_00245930], D_00236598, 10);
+    for (gDebugDiscLoopIndex = 0; gDebugDiscLoopIndex < 5; gDebugDiscLoopIndex++) {
+        char *text = DebugNameOfCode(gDebugDriveStatusHistory[gDebugDiscLoopIndex], gDebugDriveStatusNames, 10);
 
         if (text != 0) {
-            njPrintC((((D_00245930 * 8) + 5) << 16) | 6, text);
+            njPrintC((((gDebugDiscLoopIndex * 8) + 5) << 16) | 6, text);
         }
     }
-    D_0024591C = gdFsGetStat(gdFsGetSysHn());
-    if (D_002458F0[0] != D_0024591C) {
-        for (D_00245930 = 3; D_00245930 >= 0; D_00245930--) {
-            D_002458F0[D_00245930 + 1] = D_002458F0[D_00245930];
+    gDebugSysStat = gdFsGetStat(gdFsGetSysHn());
+    if (gDebugFileStatHistory[0] != gDebugSysStat) {
+        for (gDebugDiscLoopIndex = 3; gDebugDiscLoopIndex >= 0; gDebugDiscLoopIndex--) {
+            gDebugFileStatHistory[gDebugDiscLoopIndex + 1] = gDebugFileStatHistory[gDebugDiscLoopIndex];
         }
-        D_002458F0[0] = D_0024591C;
+        gDebugFileStatHistory[0] = gDebugSysStat;
     }
     njPrintC(0x20007, STR_0023CA28);
-    for (D_00245930 = 0; D_00245930 < 5; D_00245930++) {
-        char *text = func_00179D28(D_002458F0[D_00245930], D_002365E8, 4);
+    for (gDebugDiscLoopIndex = 0; gDebugDiscLoopIndex < 5; gDebugDiscLoopIndex++) {
+        char *text = DebugNameOfCode(gDebugFileStatHistory[gDebugDiscLoopIndex], gDebugFileStatNames, 4);
 
         if (text != 0) {
-            njPrintC((((D_00245930 * 10) + 5) << 16) | 8, text);
+            njPrintC((((gDebugDiscLoopIndex * 10) + 5) << 16) | 8, text);
         }
     }
     file = gdFsGetReadingFile();
     njPrintC(0x20009, STR_0023CA38);
     if (file != 0) {
-        D_00245920 = gdFsGetStat(file);
-        name = func_00179D28(D_00245920, D_002365E8, 4);
+        gDebugReadStat = gdFsGetStat(file);
+        name = DebugNameOfCode(gDebugReadStat, gDebugFileStatNames, 4);
         if (name != 0) {
             njPrintC(0x140009, name);
         } else {
-            njPrintD(0x140009, D_00245920, 4);
+            njPrintD(0x140009, gDebugReadStat, 4);
         }
-        D_00245924 = func_00255098(file);
-        D_00245928 = gdFsGetNumRd(file);
-        gdFsGetFileSize(file, &D_0024592C);
-        D_00245928 = gdFsGetNumRd(file);
+        gDebugReadTransStat = gdFsGetTransStat(file);
+        gDebugReadSectors = gdFsGetNumRd(file);
+        gdFsGetFileSize(file, &gDebugReadFileSize);
+        gDebugReadSectors = gdFsGetNumRd(file);
     } else {
         njPrintC(0x140009, STR_0023CA50);
     }
     njPrintC(0x2000A, STR_0023CA58);
-    name = func_00179D28(D_00245924, D_00236608, 4);
+    name = DebugNameOfCode(gDebugReadTransStat, gDebugTransStatNames, 4);
     if (name != 0) {
         njPrintC(0x1B000A, name);
     } else {
-        njPrintD(0x1B000A, D_00245924, 4);
+        njPrintD(0x1B000A, gDebugReadTransStat, 4);
     }
-    njPrint(0x2000B, STR_0023CA70, D_00245928);
-    njPrint(0x2000C, STR_0023CA80, D_0024592C);
-    if ((D_00239814 % 150) == 0) {
-        func_00255678(D_00239814);
+    njPrint(0x2000B, STR_0023CA70, gDebugReadSectors);
+    njPrint(0x2000C, STR_0023CA80, gDebugReadFileSize);
+    if ((gFieldVSyncTotal % 150) == 0) {
+        func_00255678(gFieldVSyncTotal);
     }
 }
 
@@ -101,7 +101,7 @@ extern char *gDebugOutIn[];
 extern s32 sEffectCursor;
 extern s32 sEffectCursorLine;
 extern s32 gBackColor;
-extern char D_0023C168[]; /* the cursor */
+extern char gDebugLineCursorMark[]; /* the cursor */
 
 Wipe *WipeGet(void);
 void FogOn(void);
@@ -465,7 +465,7 @@ void DebugEffectPage(void) {
     FadeSet(fadeColor, fadeRate);
     FogSetRange(fogNear, fogNearStep, fogFar, fogFarStep);
     FogSetColor(fogColor);
-    DebugPuts((sEffectCursorLine + 5) | 0x10000, D_0023C168);
+    DebugPuts((sEffectCursorLine + 5) | 0x10000, gDebugLineCursorMark);
     DebugPuts(0x20005, STR_0023CAA0);
     DebugPrintf(0x20006, STR_0023CAB0, fadeR / 255.0f);
     DebugPrintf(0x20007, STR_0023CAC8, fadeG / 255.0f);

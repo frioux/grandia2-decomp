@@ -40,14 +40,14 @@ typedef struct {
     s32 points;
 } Save;
 
-extern Entry *D_0023A37C;
-extern Row *D_0023A380;
+extern Entry *gSkillTable;
+extern Row *gMemberSkillTable;
 extern Save *gSaveData;
 extern u16 gMenuPage;
 extern u8 gMsgTextColor; /* text colour */
-extern s32 D_002388E0[];
+extern s32 gMenuEmptySkillTexts[];
 extern s32 gMenuTextTexList;
-extern s32 D_002388EC;
+extern s32 gMenuLockedSkillHelpText;
 extern s32 gMenuHeadingTexList;
 
 void MenuDrawItemName(s16 item, s32 row);
@@ -70,11 +70,11 @@ void MenuDrawEquipment(s32 member, s32 row) {
 /* Draws the name of entry `index`, or a placeholder while variable 8 does not
  * pass the comparison with `value`. */
 void MenuDrawSkillName(s32 index, u16 value) {
-    Entry *entry = D_0023A37C;
+    Entry *entry = gSkillTable;
 
     entry += index;
     if (ScriptVarCompare(1, 8, value, 4) != 0) {
-        TextDrawSjisProportional(D_002388EC, &gMenuHeadingTexList, 0, 0x200);
+        TextDrawSjisProportional(gMenuLockedSkillHelpText, &gMenuHeadingTexList, 0, 0x200);
     } else {
         TextRender r;
 
@@ -93,13 +93,13 @@ void MenuDrawSkillName(s32 index, u16 value) {
 /* Lists the six skills of `member` from text line `line` on, greying the ones
  * whose next rank costs more than the points held. */
 void MenuDrawSkills(s32 member, s32 line) {
-    Row *row = D_0023A380;
+    Row *row = gMemberSkillTable;
     Save *save = gSaveData;
     s32 i;
 
     row += member + 1;
     for (i = 0; i < 6; i++) {
-        Entry *entry = D_0023A37C;
+        Entry *entry = gSkillTable;
 
         entry += row->slot[i].entry;
         if (gMenuPage == 0x4010) {
@@ -116,9 +116,9 @@ void MenuDrawSkills(s32 member, s32 line) {
             gMsgTextColor = 0xE;
         }
         if (row->slot[i].entry == 0 || ScriptVarCompare(1, 8, row->slot[i].value, 4) != 0) {
-            TextDrawSjisProportional(D_002388E0[1], &gMenuTextTexList, line++, 0x100);
+            TextDrawSjisProportional(gMenuEmptySkillTexts[1], &gMenuTextTexList, line++, 0x100);
         } else if (row->slot[i].rank == 0) {
-            TextDrawSjisProportional(D_002388E0[0], &gMenuTextTexList, line++, 0x100);
+            TextDrawSjisProportional(gMenuEmptySkillTexts[0], &gMenuTextTexList, line++, 0x100);
         } else {
             MenuDrawSlotEntry(-1, row->slot[i].entry, line++, member);
         }

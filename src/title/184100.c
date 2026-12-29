@@ -3,9 +3,9 @@
 #include "sound_slots.h"
 
 extern SoundWork titleSndManager;
-extern void func_00184410(s32, s32, s32);
+extern void SoundSetVolume(s32, s32, s32);
 
-s32 func_00184100(s32 handle, s32 sound) {
+s32 SoundStartInSlot(s32 handle, s32 sound) {
     SdStreamRequest request = { handle, sound, 0, 0 };
     s32 error;
 
@@ -13,7 +13,7 @@ s32 func_00184100(s32 handle, s32 sound) {
     if (error != 0) {
         return error;
     }
-    func_00184410(handle, 0xFF, 0);
+    SoundSetVolume(handle, 0xFF, 0);
     titleSndManager.slots[handle].used = 1;
     titleSndManager.slots[handle].sound = sound;
     return handle;

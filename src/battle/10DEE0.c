@@ -13,7 +13,7 @@ typedef struct {
     u32 count;
 } CoordList;
 
-void func_0010DEE0(CoordList *list, s32 arg1, s32 arg2) {
+void BtlDrawTriangle2DAspect(CoordList *list, s32 arg1, s32 arg2) {
     TexCoord *c = list->coords;
     u32 n = list->count;
     u32 i;

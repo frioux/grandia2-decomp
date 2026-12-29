@@ -45,7 +45,7 @@ void func_01441B38(s32 a0) {
         M(s32, *(s32 *)btlCameraShotPtr, 0x10) = v4;
         CameraStart(0, 128, v8, func_014432E0);
         M(f32, v4, 0x300) = M(f32, v8, 0x80);
-        M(f32, v4, 0x304) = (func_00118688(*(s32 *)v8) + 32.0f);
+        M(f32, v4, 0x304) = (BtlUnitTop(*(s32 *)v8) + 32.0f);
         M(f32, v4, 0x308) = M(f32, v8, 0x88);
         M(f32, v4, 0x30c) = -0.3f;
         M(f32, v4, 0x320) = M(f32, v4, 0x338) = M(f32, v4, 0x33c) = 0.0f;
@@ -71,10 +71,10 @@ void func_01441B38(s32 a0) {
         break;
     case 2:
         M(s32, a0, 0xc) = 0;
-        M(s32, v4, 0x31c) = func_001217A0(0x70000);
-        func_00121A68(M(s32, v4, 0x31c), M(f32, v4, 0x300), M(f32, v4, 0x304), M(f32, v4, 0x308));
-        func_00121B18(M(s32, v4, 0x31c), 1.0f, 5.0f, 2.0f, 0.8f);
-        func_00125098(M(s32, v4, 0x31c));
+        M(s32, v4, 0x31c) = EnvLightAlloc(0x70000);
+        EnvLightSetPosition(M(s32, v4, 0x31c), M(f32, v4, 0x300), M(f32, v4, 0x304), M(f32, v4, 0x308));
+        EnvLightSetColor(M(s32, v4, 0x31c), 1.0f, 5.0f, 2.0f, 0.8f);
+        EnvShadowSetLightSlot(M(s32, v4, 0x31c));
         SePlayHeld(0x578, (v4 + 0x300));
         M(s32, a0, 0x8)++;
     case 3:
@@ -106,13 +106,13 @@ void func_01441B38(s32 a0) {
         M(f32, v4, 0x300) = (M(f32, v4, 0x300) + M(f32, v4, 0x310));
         M(f32, v4, 0x304) = (M(f32, v4, 0x304) + M(f32, v4, 0x314));
         M(f32, v4, 0x308) = (M(f32, v4, 0x308) + M(f32, v4, 0x318));
-        func_00121A68(M(s32, v4, 0x31c), M(f32, v4, 0x300), M(f32, v4, 0x304), M(f32, v4, 0x308));
+        EnvLightSetPosition(M(s32, v4, 0x31c), M(f32, v4, 0x300), M(f32, v4, 0x304), M(f32, v4, 0x308));
         vC = (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)btlUnitsPtr))[M(s32, v4, 0x330)]);
         M(f32, v4, 0x334) = (M(f32, v4, 0x334) - 2e+01f);
         if (M(f32, v4, 0x334) <= 0.0f) {
             M(s32, a0, 0x8) = 16;
             SePlayHeld(0x57a, (vC + 128));
-            func_0011CE28(v8, vC, ((M(s32, v8, 0xa8)) + 0x8000));
+            BtlHitResolve(v8, vC, ((M(s32, v8, 0xa8)) + 0x8000));
         }
         M(f32, v4, 0x320) = (((((f32)(syRand())) / 32768.0f) * 0.25f) + 0.75f);
         if (!((M(s32, a0, 0xc)) & 3)) {
@@ -164,10 +164,10 @@ void func_01441B38(s32 a0) {
             }
         }
         vC = (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)btlUnitsPtr))[M(s32, v4, 0x330)]);
-        func_00121A68(M(s32, v4, 0x31c), M(f32, vC, 0x80), (M(f32, vC, 0x84) + M(f32, M(s32, M(s32, vC, 0x20), 0x2c), 0xc)), M(f32, vC, 0x88));
+        EnvLightSetPosition(M(s32, v4, 0x31c), M(f32, vC, 0x80), (M(f32, vC, 0x84) + M(f32, M(s32, M(s32, vC, 0x20), 0x2c), 0xc)), M(f32, vC, 0x88));
         break;
     case 18:
-        func_00121848(M(s32, v4, 0x31c));
+        EnvLightFree(M(s32, v4, 0x31c));
         *(s32 *)a0 = 0;
         M(s32, a0, 0x24) = 0;
         M(s32, M(s32, a0, 0x18), 0x50)++;
@@ -178,8 +178,8 @@ void func_01441B38(s32 a0) {
         break;
     }
     if (*(s32 *)a0) {
-        func_00121AB0(M(s32, v4, 0x31c), M(f32, v4, 0x320));
-        func_00121B68(M(s32, v4, 0x31c), 128.0f, ((M(f32, v4, 0x320) * 128.0f) + 3.2e+02f));
+        EnvLightSetIntensity(M(s32, v4, 0x31c), M(f32, v4, 0x320));
+        EnvLightSetRange(M(s32, v4, 0x31c), 128.0f, ((M(f32, v4, 0x320) * 128.0f) + 3.2e+02f));
         v10 = (v4 + 0x350);
         vC = 0;
         while (vC < 128) {

@@ -6,9 +6,9 @@
 typedef struct { s32 w[3]; } Block12;
 
 extern u8 btlUnitsPtr[];
-extern s32 func_019F3FD8(s32);
-extern s32 func_019F4360(s32);
-extern s32 func_019F4440(s32);
+extern s32 BtlMod19FMovePay(s32);
+extern s32 BtlMod19FMoveRelease(s32);
+extern s32 BtlMod19FMoveFinish(s32);
 extern s32 func_019FFDC0(s32);
 extern s32 func_01A000C0(s32);
 extern s32 func_01A009C8();
@@ -35,9 +35,9 @@ void func_01A00160(s32 a0) {
     case 0:
         switch (M(s32, a0, 0x54)) {
         case 0:
-            if (!(func_019F3FD8(a0))) break;
+            if (!(BtlMod19FMovePay(a0))) break;
             CameraStart(0, 64, a0, func_01A02600);
-            M(s32, a0, 0x118) = func_0010F410(0x268);
+            M(s32, a0, 0x118) = BattleAlloc(0x268);
             vC = M(s32, a0, 0x118);
             M(s32, vC, 0x34) = 0;
             M(s32, vC, 0x5c) = 0;
@@ -50,7 +50,7 @@ void func_01A00160(s32 a0) {
             M(s32, a0, 0x4c) = 0;
             M(s32, a0, 0x54)++;
         case 1:
-            func_0010C460(v4, 32, 0x100);
+            BtlUnitTurnToTargetAt(v4, 32, 0x100);
             M(s32, a0, 0xa8) = M(s32, v4, 0xa8);
             func_019FFDC0(a0);
             if (!(M(s32, vC, 0x264))) {
@@ -93,9 +93,9 @@ void func_01A00160(s32 a0) {
             SePlayHeld(0x73b, 0);
             M(s32, vC, 0x5c) = 0;
             func_01A018B8(a0);
-            func_0011DEB0(v4, 0);
+            BtlUnitHitAreaTargets(v4, 0);
             CameraStart(0, 64, a0, func_01A027E8);
-            func_00126978(20, 4e+01f, 2e+01f, 3e+01f, 15.0f, 0);
+            BtlCamShakeStart(20, 4e+01f, 2e+01f, 3e+01f, 15.0f, 0);
             M(s32, a0, 0x54)++;
         case 4:
             if (M(f32, vC, 0x34) <= 0.0f) {
@@ -125,8 +125,8 @@ void func_01A00160(s32 a0) {
             v10 = M(s32, v4, 0x120);
             M(s32, v4, 0xc0) = 1;
             M(f32, v4, 0xc8) = (((f32)(((struct { u8 pad[0x104]; struct { s16 a; u8 p[58]; } e[1]; } *)v10)->e[M(s32, v4, 0x74)].a)) * 0.0001f);
-            func_019F4440(a0);
-            func_019F4360(a0);
+            BtlMod19FMoveFinish(a0);
+            BtlMod19FMoveRelease(a0);
             func_01A000C0(a0);
         }
         M(Block12, v4, 128) = M(Block12, v4, 140);

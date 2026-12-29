@@ -57,11 +57,11 @@ extern f32 D_0017FBB4[];
 extern s32 D_0017FBB8;
 extern Work183BC8 endingSndManager;
 extern s32 SoundAllocSlot();
-extern void func_0017C898();
+extern void SoundSetVolume();
 extern s32 SoundGetStreamSlot(void);
 extern void MtxTransformFull();
 
-void func_0017C078(void) {
+void SoundUpdateEmitters(void) {
     Stream183BC8 request;
     PlayAt183BC8 at;
     Status183BC8 status;
@@ -109,7 +109,7 @@ void func_0017C078(void) {
             if (((s32 (*)(Stream183BC8 *)) (*((s32 *) 0x102220)))(&request) != 0) {
                 continue;
             }
-            func_0017C898(voice->handle, voice->volume, 0);
+            SoundSetVolume(voice->handle, voice->volume, 0);
             endingSndManager.slots[handle].used = 1;
             endingSndManager.slots[handle].unk1 = 1;
             endingSndManager.slots[handle].sound = voice->sound;
@@ -180,10 +180,10 @@ void func_0017C078(void) {
         handle = SoundGetStreamSlot();
         (*((s32 (**)(s32, Status183BC8 *)) sdGetStatusSlot))(handle, &query);
         *((s32 *) 0x18F108) = (query.position >> 8) - 1;
-        func_0017C898(handle, 0xE6, 0xF5);
+        SoundSetVolume(handle, 0xE6, 0xF5);
     } else
         if (D_0017FBB8 == 1) {
-        func_0017C898(SoundGetStreamSlot(), *((s32 *) 0x18F108));
+        SoundSetVolume(SoundGetStreamSlot(), *((s32 *) 0x18F108));
     }
     D_0017FBB8 = 0;
 }

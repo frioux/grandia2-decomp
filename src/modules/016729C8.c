@@ -27,7 +27,7 @@ void func_016729C8(s32 a0) {
     case 2:
         M(f32, vC, 0x20) = (M(f32, vC, 0x20) + 0.125f);
         if (1.0f <= M(f32, vC, 0x20)) {
-            func_0011CE28(M(s32, a0, 0x18), (((M(s32, M(s32, a0, 0x18), 0x58)) * 0x254) + (*(s32 *)btlUnitsPtr)), ((M(s32, M(s32, a0, 0x18), 0xa8)) + 0x8000));
+            BtlHitResolve(M(s32, a0, 0x18), (((M(s32, M(s32, a0, 0x18), 0x58)) * 0x254) + (*(s32 *)btlUnitsPtr)), ((M(s32, M(s32, a0, 0x18), 0xa8)) + 0x8000));
             M(f32, vC, 0x20) = 1.0f;
             (*(s32 *)vC)++;
         }

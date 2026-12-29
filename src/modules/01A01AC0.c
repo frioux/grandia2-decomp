@@ -29,7 +29,7 @@ void func_01A01AC0(s32 a0) {
         M(f32, v8, 0x24) = (M(f32, v8, 0x14) - 0.1f);
         M(f32, v8, 0x24) = (M(f32, v8, 0x24) * M(f32, v8, 0x24));
         if (M(s32, v8, 0x8) >= 240) {
-            func_00126978(40, 2e+01f, 0.0f, 15.0f, 0.0f, 0);
+            BtlCamShakeStart(40, 2e+01f, 0.0f, 15.0f, 0.0f, 0);
             M(s32, v8, 0x4)++;
         }
         break;
@@ -38,7 +38,7 @@ void func_01A01AC0(s32 a0) {
         *(f32 *)v8 = (*(f32 *)v8 - 0.03125f);
         M(f32, v8, 0x24) = *(f32 *)v8;
         if (*(f32 *)v8 <= 0.0f) {
-            func_00121848(M(s32, v8, 0x20));
+            EnvLightFree(M(s32, v8, 0x20));
             M(s32, v8, 0x20) = -1;
             EnvShadowSetLightBlend(0.0f);
             M(s32, v8, 0x4) = 0;
@@ -57,16 +57,16 @@ void func_01A01AC0(s32 a0) {
     }
     M(s32, v8, 0x8)++;
     if (M(s32, v8, 0x20) >= 0) {
-        func_00121AB0(M(s32, v8, 0x20), M(f32, v8, 0x24));
+        EnvLightSetIntensity(M(s32, v8, 0x20), M(f32, v8, 0x24));
     }
     vC = 1;
     v10 = 0;
     while (v10 < 12) {
         if (((*(s32 *)(*(s32 *)btlUnitMaskPtr)) & vC)) {
             if (((M(s32, ((v10 * 0x254) + (*(s32 *)btlUnitsPtr)), 0x60)) & 4)) {
-                func_0012A5B0(((v10 * 0x254) + (*(s32 *)btlUnitsPtr)), M(s32, a0, 0xa8), 0.5f, 3);
+                BtlUnitMoveDir(((v10 * 0x254) + (*(s32 *)btlUnitsPtr)), M(s32, a0, 0xa8), 0.5f, 3);
             } else {
-                func_0012A5B0(((v10 * 0x254) + (*(s32 *)btlUnitsPtr)), M(s32, a0, 0xa8), 1.5f, 3);
+                BtlUnitMoveDir(((v10 * 0x254) + (*(s32 *)btlUnitsPtr)), M(s32, a0, 0xa8), 1.5f, 3);
             }
         }
         v10 = (v10 + 1);

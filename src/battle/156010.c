@@ -42,10 +42,10 @@ extern void VoicePlayStream(s32 sound);
 extern s32 ArchiveReadAsync(s32 archive, s32 entry, void *buffer);
 extern u8 *PackEntry(s32 *pack, s32 i);
 extern void *PackEntryCopy(s32 *pack, s32 i);
-extern void *func_0010F748(u8 **stream);
+extern void *BtlChunkUnpackAlloc(u8 **stream);
 extern void BattleFree(void *block);
 
-void func_00156010(Object *object) {
+void BtlChrMoveLoadUpdate(Object *object) {
     LoadWork *work = (LoadWork *)object->work;
     s32 *record = object->record;
     u8 *stream;
@@ -77,7 +77,7 @@ void func_00156010(Object *object) {
         break;
     case 3:
         stream = PackEntry(btlReadBuffer, 0);
-        work->unk0 = func_0010F748(&stream);
+        work->unk0 = BtlChunkUnpackAlloc(&stream);
         work->unk4 = PackEntryCopy(btlReadBuffer, 1);
         BattleFree(btlReadBuffer);
         work->step++;
@@ -139,10 +139,10 @@ typedef struct  {
     s16 delay;
     u8 unk22[0x4A];
 } CastMove;
-extern s32 D_00164ACC;
-extern void func_0011A2C8(Caster *, s32);
-extern void func_0012D148(Caster *);
-extern void func_0010C1B0(Caster *);
+extern s32 btlEnemiesLeft;
+extern void BtlUnitSetState(Caster *, s32);
+extern void FxCastAuraStart(Caster *);
+extern void BtlUnitTurnToTarget(Caster *);
 
 static inline void SetMotion(Caster *actor, Motion *motion, s32 flags, f32 start) {
     u32 frames = motion->frames;
@@ -157,11 +157,11 @@ static inline void SetMotion(Caster *actor, Motion *motion, s32 flags, f32 start
     actor->end = ((f32) frames) - 1.0f;
 }
 
-void func_00156218(Caster *actor) {
+void BtlChrStateSpecialCast(Caster *actor) {
     CastData *data = actor->data;
-    if (D_00164ACC <= 0) {
+    if (btlEnemiesLeft <= 0) {
         actor->goal = actor->position;
-        func_0011A2C8(actor, 0x83);
+        BtlUnitSetState(actor, 0x83);
         return;
     }
     if (actor->step == 0) {
@@ -184,17 +184,17 @@ void func_00156218(Caster *actor) {
                 break;
         }
         SetMotion(actor, data->start, data->startArg, 0.0f);
-        func_0012D148(actor);
+        FxCastAuraStart(actor);
         actor->step++;
     } else
         if ((actor->frame == actor->last) && (actor->motion == data->start)) {
         SetMotion(actor, data->wait, data->waitArg, 0.0f);
     }
-    func_0010C1B0(actor);
+    BtlUnitTurnToTarget(actor);
     if (actor->charge <= 0.0f) {
         actor->rate = 0.0f;
         actor->charge = 0.0f;
-        func_0011A2C8(actor, 0xA2);
+        BtlUnitSetState(actor, 0xA2);
         NO_TAIL_CALL();
     }
 }
@@ -246,10 +246,10 @@ typedef struct {
     u32 flags;
 } PartyObject;
 
-extern f32 D_00166028[];
-extern f32 D_00166158[];
-extern void func_00123488(PartyObject *object, s32 b, s32 c, f32 d);
-extern void func_0011A370(PartyObject *object);
+extern f32 btlUnitSpCostRate[];
+extern f32 btlUnitRecoveryBonus[];
+extern void BtlLightFadeStart(PartyObject *object, s32 b, s32 c, f32 d);
+extern void BtlSchedActStart(PartyObject *object);
 extern void MessageShow(u8 *text, s32 length, s32 frames);
 extern void SoundSetVolume(s32 handle, s32 volume, s32 time);
 
@@ -272,27 +272,27 @@ static inline void SetReady(PartyObject *object, Motion *animation, void *motion
 s32 ActionPartyMoveBegin(PartyObject *object) {
     PartyMove *move = &((PartyMove *)gPartyMoves)[object->move];
 
-    if (D_00164ACC <= 0) {
+    if (btlEnemiesLeft <= 0) {
         object->position = object->home;
-        func_0011A2C8((Caster *)object, 0x83);
+        BtlUnitSetState((Caster *)object, 0x83);
         return 0;
     }
     if ((object->flags & 0x40) && object->move != 0x65) {
         object->unkC0 = 1;
-        object->time = move->recovery * 0.0001f - D_00166158[object->actor];
-        func_0011A2C8((Caster *)object, 0x80);
+        object->time = move->recovery * 0.0001f - btlUnitRecoveryBonus[object->actor];
+        BtlUnitSetState((Caster *)object, 0x80);
         object->position = object->home;
         return 0;
     }
-    object->mp -= (s32)floorf(move->cost * D_00166028[object->actor] + 0.001f);
+    object->mp -= (s32)floorf(move->cost * btlUnitSpCostRate[object->actor] + 0.001f);
     if (object->mp < 0) {
         object->mp = 0;
     } else if (object->maxMp < object->mp) {
         object->mp = object->maxMp;
     }
-    func_0011A370(object);
+    BtlSchedActStart(object);
     MessageShow(move->name, 0x12, 0xB4);
-    func_00123488(object, 1, 0x20, 0.25f);
+    BtlLightFadeStart(object, 1, 0x20, 0.25f);
     SoundSetVolume(0x7E, 0xE0, 0xF5);
     if (object->animation != object->data->ready && object->animation != object->data->act) {
         SetReady(object, object->data->ready, object->data->readyMotion, 0.0f);

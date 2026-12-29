@@ -53,24 +53,24 @@ typedef struct {
     u8 unk108[0x14C];
 } Actor;
 
-extern Victory *D_001708FC;
+extern Victory *btlResult;
 extern Spoils btlReward;
 extern Totals btlOptions;
-extern s32 D_00161818;
+extern s32 btlPadPressed;
 extern s32 btlFrameCount;
-extern s32 D_00161884;
+extern s32 btlAbortStatus;
 extern s32 D_001661A8;
 extern Actor btlUnits[];
 extern char D_0016ABA0[];
 extern char D_0016ABC8[];
 extern char D_0016ABF0[];
 extern void ResultListsDraw(void);
-extern void func_00148148(void);
-extern void func_00148158(void);
-extern s32 func_00148210(s32 *, s32);
-extern void func_00148288(s32);
-extern void func_001331D8(s32);
-extern void func_00117848(s32, s32, u32, s32);
+extern void ResultClearPending(void);
+extern void BtlResultExit(void);
+extern s32 BtlResultCountStep(s32 *, s32);
+extern void BtlResultExpStep(s32);
+extern void BtlHudSetVisible(s32);
+extern void BtlFadeStart(s32, s32, u32, s32);
 extern s32 SePlay(s32, s32);
 extern void SoundSetVolume(s32, s32, s32);
 extern void MusicPlayStream(s32);
@@ -96,8 +96,8 @@ static inline s32 HasDrop(s32 first, u32 count) {
     return i < 8;
 }
 
-void func_00148470(void) {
-    Victory *win = D_001708FC;
+void BtlResultUpdate(void) {
+    Victory *win = btlResult;
     s32 i;
 
     if (win == 0) {
@@ -110,9 +110,9 @@ void func_00148470(void) {
             win->timer = 0x40;
             win->state++;
         case 1:
-            func_00148148();
+            ResultClearPending();
             if (--win->timer <= 0 && win->unk8 == 0) {
-                func_001331D8(0);
+                BtlHudSetVisible(0);
                 win->timer = 0x40;
                 win->state++;
             }
@@ -135,7 +135,7 @@ void func_00148470(void) {
                 if (--win->timer < 0 && btlReward.drops[0].count > 0) {
                     SePlay(9, 0);
                 }
-            } else if (D_00161818 & 4) {
+            } else if (btlPadPressed & 4) {
                 SePlay(2, 0);
                 win->timer = 0x20;
                 win->state++;
@@ -155,24 +155,24 @@ void func_00148470(void) {
                     win->unkB0 = win->unk18 = t * 2048.0f + 48.0f;
                 }
             } else {
-                ADD_CLAMP(btlOptions.money, func_00148210(&win->money, btlReward.money), 9999999);
-                ADD_CLAMP(btlOptions.skill, func_00148210(&win->skill, btlReward.skill), 99999);
-                ADD_CLAMP(btlOptions.magic, func_00148210(&win->magic, btlReward.magic), 99999);
-                func_00148288(func_00148210(&win->exp, btlReward.exp));
+                ADD_CLAMP(btlOptions.money, BtlResultCountStep(&win->money, btlReward.money), 9999999);
+                ADD_CLAMP(btlOptions.skill, BtlResultCountStep(&win->skill, btlReward.skill), 99999);
+                ADD_CLAMP(btlOptions.magic, BtlResultCountStep(&win->magic, btlReward.magic), 99999);
+                BtlResultExpStep(BtlResultCountStep(&win->exp, btlReward.exp));
                 if (!(btlFrameCount & 3) && (win->money > 0 || win->skill > 0 || win->magic > 0 || win->exp > 0)) {
                     SePlay(0xC, 0);
                 }
-                if (D_00161818 & 4) {
+                if (btlPadPressed & 4) {
                     ADD_CLAMP(btlOptions.money, win->money, 9999999);
                     win->money = 0;
                     ADD_CLAMP(btlOptions.skill, win->skill, 99999);
                     win->skill = 0;
                     ADD_CLAMP(btlOptions.magic, win->magic, 99999);
                     win->magic = 0;
-                    func_00148288(win->exp);
+                    BtlResultExpStep(win->exp);
                     win->exp = 0;
                     SePlay(2, 0);
-                    func_00117848(1, 0, 0xFF000000, 0x40);
+                    BtlFadeStart(1, 0, 0xFF000000, 0x40);
                     SoundSetVolume(0x7E, 0, 0xDC);
                     win->timer = 0x48;
                     win->state++;
@@ -208,7 +208,7 @@ void func_00148470(void) {
             win->state++;
         case 0x11:
             if (win->timer <= 0) {
-                if (D_00161818 & 4) {
+                if (btlPadPressed & 4) {
                     SePlay(2, 0);
                     win->state++;
                 }
@@ -226,7 +226,7 @@ void func_00148470(void) {
             win->state++;
         case 0x13:
             if (win->timer <= 0) {
-                if (D_00161818 & 4) {
+                if (btlPadPressed & 4) {
                     SePlay(2, 0);
                     win->state++;
                 }
@@ -240,7 +240,7 @@ void func_00148470(void) {
             win->state++;
         case 0x15:
             if (win->timer <= 0) {
-                if (D_00161818 & 4) {
+                if (btlPadPressed & 4) {
                     SePlay(2, 0);
                     MessageClose();
                     SoundSetVolume(0x7E, 0, 0xC8);
@@ -262,8 +262,8 @@ void func_00148470(void) {
         case 0x21:
             if (--win->timer <= 0) {
                 sdStop(0x7E);
-                func_00148158();
-                D_00161884 = 1;
+                BtlResultExit();
+                btlAbortStatus = 1;
                 return;
             }
             break;

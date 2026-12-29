@@ -23,12 +23,12 @@ typedef struct  {
     u8 pad34[0x2C];
     f32 angle;
 } S21BD60;
-extern S239E58Model *D_00239E58;
-extern s32 D_0023B058;
+extern S239E58Model *gShadowModel;
+extern s32 gShadowYaw;
 extern f32 MapPolyGroundHeight(f32 *);
-extern s32 func_00214B68(f32 *, f32);
+extern s32 ViewRadiusTest(f32 *, f32);
 
-void func_0021BD60(S21BD60 *obj, f32 size) {
+void ShadowDrawObj(S21BD60 *obj, f32 size) {
     S239E58Model *model;
     f32 zero[3];
     f32 scale;
@@ -36,7 +36,7 @@ void func_0021BD60(S21BD60 *obj, f32 size) {
     if (obj == 0) {
         return;
     }
-    model = D_00239E58;
+    model = gShadowModel;
     model->x = obj->x;
     model->flags &= ~1;
     model->flags &= ~2;
@@ -47,7 +47,7 @@ void func_0021BD60(S21BD60 *obj, f32 size) {
         f32 ground = MapPolyGroundHeight(&obj->x);
         model->y -= obj->y - ground;
     }
-    model->unk18 = D_0023B058 + 0x8000;
+    model->unk18 = gShadowYaw + 0x8000;
     ((s32 (*)(void)) (*((s32 *) 0x10080C)))();
     ((s32 (*)(void)) (*((s32 *) 0x10087C)))();
     ((void (*)(s32, f32 *)) (*((s32 *) 0x100A88)))(0, &model->x);
@@ -58,7 +58,7 @@ void func_0021BD60(S21BD60 *obj, f32 size) {
     zero[0] = 0.0f;
     zero[1] = 0.0f;
     zero[2] = 0.0f;
-    visible = func_00214B68(&model->x, obj->angle);
+    visible = ViewRadiusTest(&model->x, obj->angle);
     model->sx = scale;
     model->sy = 1.0f;
     model->sz = scale;
@@ -85,11 +85,11 @@ typedef struct  {
 } S239840;
 extern u8 D_0023980B;
 extern S239840 gParty;
-extern s32 D_00239E5C;
+extern s32 gShadowMode;
 extern S21BF10Member *PartyMemberGet(s32);
-extern void func_0021B808(S21BF10Body *, f32);
+extern void ShadowDrawModel(S21BF10Body *, f32);
 
-void func_0021BF10(void) {
+void ShadowDrawParty(void) {
     S21BF10Member *member;
     S239E58Model *model;
     s32 i;
@@ -101,14 +101,14 @@ void func_0021BF10(void) {
         if (member == 0) {
             continue;
         }
-        model = D_00239E58;
+        model = gShadowModel;
         if (!(member->flags & 1)) {
             continue;
         }
         if (!(member->flags & 8)) {
             continue;
         }
-        switch (D_00239E5C) {
+        switch (gShadowMode) {
             case 0:
                 break;
             case 1: {
@@ -124,13 +124,13 @@ void func_0021BF10(void) {
                 ((void (*)(s32, f32 *)) (*((s32 *) 0x100A88)))(0, &model->x);
                 ((void (*)(s32, s32, s32, s32)) (*((s32 *) 0x100920)))(0, model->unk14, model->unk18, model->unk1C);
                 ((void (*)(s32, f32, f32, f32)) (*((s32 *) 0x100938)))(0, model->sx, model->sy, model->sz);
-                func_00214B68(((u8 *) member->body) + 0x54, 120.0f);
+                ViewRadiusTest(((u8 *) member->body) + 0x54, 120.0f);
                 ((s32 (*)(void)) (*((s32 *) 0x10080C)))();
                 ((void (*)(S239E58Model *)) (*((s32 *) 0x1004A4)))(model);
                 break;
             }
             case 2:
-                func_0021B808(member->body, 40.0f);
+                ShadowDrawModel(member->body, 40.0f);
                 break;
         }
     }

@@ -122,18 +122,18 @@ extern Model *D_001703B0;
 extern void *D_001703B4;
 extern Model *D_001703B8;
 extern Unit btlUnits[];
-extern u8 D_00161AC0[];
-extern void *D_00161AD4;
+extern u8 btlFxTexList[];
+extern void *btlMenuTextures;
 extern u8 D_001689A0[];
 extern Glyph D_00168A58[];
-extern u8 D_00165738[];
-extern f32 func_00118688(s32);
+extern u8 btlCameraView[];
+extern f32 BtlUnitTop(s32);
 extern void DrawViewSet(s32);
 extern void func_0013C110(void);
 extern void func_0013CB10(void);
-extern void func_0010E170(View *);
-extern void func_0010DFD8(Sprite *, s32, s32, f32);
-extern void func_00118B08(Scale *, Glyph *, f32, f32, f32);
+extern void BtlSetScreen(View *);
+extern void BtlDrawSprite2D(Sprite *, s32, s32, f32);
+extern void BtlSpriteDraw(Scale *, Glyph *, f32, f32, f32);
 
 #define DrawModel (*(void (**)(Model *))njCnkEasyDrawObjectSlot)
 #define SetBank (*(void (**)(s32))njTextureFilterModeSlot)
@@ -198,7 +198,7 @@ void func_0013B598(void) {
         njCnkSetEasyLightIntensity(0.0f, 1.0f);
         njCnkSetEasyLight(1.0f, 0.0f, 0.0f);
         model->x = unit->position.x + unit->offset.x;
-        model->y = func_00118688(unit->id);
+        model->y = BtlUnitTop(unit->id);
         model->z = unit->position.z + unit->offset.z;
         t = btlTargetMenu->timer & 0x1F;
         if (t < 8.0f) {
@@ -239,7 +239,7 @@ void func_0013B598(void) {
     view.height = 480.0f;
     view.x = btlTargetMenu->window.x;
     view.y = btlTargetMenu->window.y;
-    func_0010E170(&view);
+    BtlSetScreen(&view);
     (*(void (**)(Object *))njInitCameraSlot)(&object);
     (*(void (**)(Object *, s32))njSetCameraAngleSlot)(&object, 0x6000);
     (*(void (**)(Object *, f32, f32, f32))njTranslateCameraPositionSlot)(&object, 0.0f, 0.0f, 16.0f);
@@ -250,7 +250,7 @@ void func_0013B598(void) {
         (*(void (**)(Object *, s32))njRollCameraInterestSlot)(&object, 0x8000);
     }
     (*(void (**)(Object *))njSetCameraSlot)(&object);
-    sprite.texture = D_00161AD4;
+    sprite.texture = btlMenuTextures;
     sprite.frames = D_001689A0;
     sprite.sx = 1.0f;
     sprite.y = 3.0f;
@@ -290,9 +290,9 @@ void func_0013B598(void) {
             sprite.sx = t + 16.0f;
             sprite.sy = t + 16.0f;
             if (i_n1 == 7 && btlTargetMenu->noEscape != 0) {
-                func_0010DFD8(&sprite, 8, 0x32, -1.6f);
+                BtlDrawSprite2D(&sprite, 8, 0x32, -1.6f);
             } else {
-                func_0010DFD8(&sprite, i_n1, 0x32, -1.6f);
+                BtlDrawSprite2D(&sprite, i_n1, 0x32, -1.6f);
                 if (i_n1 < 4) {
                     sprite.y = 3.0f;
                 } else {
@@ -340,18 +340,18 @@ void func_0013B598(void) {
     full.height = 480.0f;
     full.x = 320.0f;
     full.y = 240.0f;
-    func_0010E170(&full);
+    BtlSetScreen(&full);
     njPopMatrixEx();
-    (*(void (**)(u8 *))njSetCameraSlot)(D_00165738);
+    (*(void (**)(u8 *))njSetCameraSlot)(btlCameraView);
     if (btlTargetMenu->timer >= 16) {
         njQuadTextureStart(1);
-        njSetTexture(D_00161AC0);
+        njSetTexture(btlFxTexList);
         njSetQuadTexture(3, 0xFFFFFFFF);
         scale.sy = 1.0f;
         scale.sx = 1.0f;
         scale.unk8 = 0;
         scale.unkC = 0;
-        func_00118B08(&scale, &D_00168A58[btlTargetMenu->selected], btlTargetMenu->window.x + 64.0f, btlTargetMenu->window.y + 56.0f, 0.625f);
+        BtlSpriteDraw(&scale, &D_00168A58[btlTargetMenu->selected], btlTargetMenu->window.x + 64.0f, btlTargetMenu->window.y + 56.0f, 0.625f);
         njQuadTextureEnd();
         njColorBlendingMode(0, 8);
         njColorBlendingMode(1, 10);

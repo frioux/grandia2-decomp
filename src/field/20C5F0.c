@@ -2,15 +2,15 @@
 #include "slots.h"
 
 extern s32 gFieldWorkBuffer;
-extern s32 D_0023A8E8;
+extern s32 gFieldPartyLoadPhase;
 extern s32 D_0023A34C;
-extern s32 D_00248130;
-extern void *D_00239E58;
-extern s32 D_00239E5C;
+extern s32 gFieldPartyChunks;
+extern void *gShadowModel;
+extern s32 gShadowMode;
 extern char D_00244E90[];
 extern u8 D_248700[];
 extern s32 FieldPartyLoadStep(void);
-extern void func_0020C108(void);
+extern void FieldPartyExtraModelsLoad(void);
 extern void FieldAfsLoadPartitionRetry(s32, char *, u8 *, s32);
 extern s32 FieldAfsOpenRetry(s32, s32);
 extern void FieldAfsReadStart(s32, s32, s32);
@@ -24,16 +24,16 @@ s32 FieldPartyLoad(void) {
     s32 size;
     s32 data;
 
-    D_00248130 = gFieldWorkBuffer;
-    switch (D_0023A8E8) {
+    gFieldPartyChunks = gFieldWorkBuffer;
+    switch (gFieldPartyLoadPhase) {
     case 0:
         if (FieldPartyLoadStep() == 0) {
             break;
         }
-        D_0023A8E8++;
+        gFieldPartyLoadPhase++;
     case 1:
-        func_0020C108();
-        D_0023A8E8++;
+        FieldPartyExtraModelsLoad();
+        gFieldPartyLoadPhase++;
         break;
     case 2:
         gdFsSetDir(D_0023A34C);
@@ -47,7 +47,7 @@ s32 FieldPartyLoad(void) {
         (*(void (**)(s32))afsCloseSlot)(file);
         TexChunksLoad(data, size << 11);
         (*(void (**)(s32))memFreeSlot)(data);
-        D_0023A8E8++;
+        gFieldPartyLoadPhase++;
         break;
     case 3:
         file = FieldAfsOpenRetry(0x82, 1);
@@ -57,10 +57,10 @@ s32 FieldPartyLoad(void) {
         while (FieldAfsGetState(file) != 3) {
         }
         (*(void (**)(s32))afsCloseSlot)(file);
-        FileChunkParse(data, size << 11, D_00248130);
-        D_0023A8E8 = 0;
-        D_00239E5C = 2;
-        D_00239E58 = ((void **) D_00248130)[2];
+        FileChunkParse(data, size << 11, gFieldPartyChunks);
+        gFieldPartyLoadPhase = 0;
+        gShadowMode = 2;
+        gShadowModel = ((void **) gFieldPartyChunks)[2];
         return 1;
     }
     return 0;

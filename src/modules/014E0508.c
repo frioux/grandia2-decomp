@@ -71,13 +71,13 @@ void func_014E0508(s32 a0) {
         break;
     case 35:
         if (M(s32, a0, 0xc) >= 80) {
-            func_0011DEB0(M(s32, a0, 0x18), 0);
+            BtlUnitHitAreaTargets(M(s32, a0, 0x18), 0);
             M(s32, a0, 0x8)++;
             M(s32, a0, 0xc) = 0;
         }
         break;
     case 36:
-        func_0010D370(0, 7, 1.0f);
+        BtlUnitsSetSpeed(0, 7, 1.0f);
         M(s32, a0, 0x24) = 0;
         M(s32, a0, 0x8) = 48;
         M(s32, a0, 0xc) = 0;

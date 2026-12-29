@@ -33,13 +33,13 @@ void func_01054F60(s32 a0) {
         case 0:
             if (!ActionPartyMoveBegin(a0)) return;
             CameraStart(4, 64, a0, 0);
-            M(s32, a0, 0x118) = func_0010F410(12);
+            M(s32, a0, 0x118) = BattleAlloc(12);
             v4 = M(s32, a0, 0x118);
             M(s32, v4, 0x8) = 1;
             M(s32, a0, 0x4c) = 0;
             M(s32, a0, 0x54)++;
         case 1:
-            func_0010C1B0(a0);
+            BtlUnitTurnToTarget(a0);
             func_01054CE0(a0);
             if (!(!(M(f32, a0, 0x38) == M(f32, a0, 0x40)) || (M(s32, a0, 0x28) != M(s32, v8, 0x40)))) {
                 M(s32, a0, 0x28) = M(s32, v8, 0x44);
@@ -48,8 +48,8 @@ void func_01054F60(s32 a0) {
                 M(f32, a0, 0x44) = (((f32)((u32)(M(s32, M(s32, a0, 0x28), 0x4)))) - 1.0f);
             }
             if (M(s32, a0, 0x4c) < 33) {
-                func_0010D370(0, 7, (1.0f - (((f32)(M(s32, a0, 0x4c))) / 32.0f)));
-                func_0010D370(a0, 3, 1.0f);
+                BtlUnitsSetSpeed(0, 7, (1.0f - (((f32)(M(s32, a0, 0x4c))) / 32.0f)));
+                BtlUnitsSetSpeed(a0, 3, 1.0f);
             } else if (!(M(s32, v4, 0x8) || (M(s32, a0, 0x28) != M(s32, v8, 0x44)))) {
                 M(s32, a0, 0x50)++;
                 M(s32, a0, 0x54) = 0;
@@ -70,7 +70,7 @@ void func_01054F60(s32 a0) {
             M(s32, a0, 0x34) = 0;
             M(s32, a0, 0x54)++;
         case 1:
-            func_0010C1B0(a0);
+            BtlUnitTurnToTarget(a0);
             if (KeyListFind(a0, 3, 0)) {
                 M(s32, a0, 0x54)++;
             }
@@ -82,11 +82,11 @@ void func_01054F60(s32 a0) {
             M(s32, a0, 0x30) = M(s32, a0, 0x34) = M(s32, v8, 0x74);
             M(f32, a0, 0x38) = M(f32, a0, 0x40) = 0.0f;
             M(f32, a0, 0x44) = (((f32)((u32)(M(s32, M(s32, a0, 0x28), 0x4)))) - 1.0f);
-            func_0012ECA0(a0, 12, 2);
+            FxAfterimageStart(a0, 12, 2);
             v10[0] = v10[1] = v10[2] = v20 = v24 = v28 = 0.0f;
             *(s32 *)&v10[3] = 27;
             v2C = 28;
-            func_0012F400(a0, 0, ((u8 *)v10), 8, 8);
+            FxTraceStart(a0, 0, ((u8 *)v10), 8, 8);
             M(s32, a0, 0x54)++;
         case 3:
             if (BtlUnitMoveToward(a0, (vC + 128), ((((f32)(M(s32, a0, 0x15c))) * 9.6f) * (*(s32 *)(*(s32 *)btlActingUnitPtr) == 12 ? M(f32, a0, 0x24c) : 0.01f)), 2.7e+02f, 0)) {
@@ -106,7 +106,7 @@ void func_01054F60(s32 a0) {
             M(f32, a0, 0x44) = (((f32)((u32)(M(s32, M(s32, a0, 0x28), 0x4)))) - 1.0f);
             M(f32, a0, 0x40) = M(f32, a0, 0x44);
             M(s32, a0, 0x34) = 0;
-            func_0010C908(a0, (func_0010C130(a0, 3, 0) + 0.5f));
+            BtlMotionSetTime(a0, (BtlMotionKeyTime(a0, 3, 0) + 0.5f));
             if (2.2e+02f < njSqrt((((M(f32, vC, 0x80) - M(f32, a0, 0x80)) * (M(f32, vC, 0x80) - M(f32, a0, 0x80))) + ((M(f32, vC, 0x88) - M(f32, a0, 0x88)) * (M(f32, vC, 0x88) - M(f32, a0, 0x88)))))) {
                 M(f32, a0, 0x108) = ((((f32)(M(s32, a0, 0x15c))) * 9.6f) * (*(s32 *)(*(s32 *)btlActingUnitPtr) == 12 ? M(f32, a0, 0x24c) : 0.01f));
                 if (12.0f < M(f32, a0, 0x108)) {
@@ -141,12 +141,12 @@ void func_01054F60(s32 a0) {
                 SePlayHeld(0x36b, 0);
             }
             if (KeyListFind(a0, 1, 0)) {
-                func_0011CE28(a0, vC, ((M(s32, a0, 0xa8)) + 0x8000));
+                BtlHitResolve(a0, vC, ((M(s32, a0, 0xa8)) + 0x8000));
                 M(s32, a0, 0x54)++;
             }
             break;
         case 7:
-            func_0012A5B0(a0, ((M(s32, a0, 0xa8)) + 0x8000), 2.0f, 3);
+            BtlUnitMoveDir(a0, ((M(s32, a0, 0xa8)) + 0x8000), 2.0f, 3);
         case 5:
             if (KeyListFind(a0, 3, 0)) {
                 M(s32, a0, 0x54)++;
@@ -156,12 +156,12 @@ void func_01054F60(s32 a0) {
         case 8:
             if (KeyListFind(a0, 3, 0)) {
                 M(s32, a0, 0x54) = 7;
-                func_0012ED98(a0);
-                func_0012F5B8(*(s32 *)a0);
+                FxAfterimageStop(a0);
+                FxTraceStopAll(*(s32 *)a0);
             }
             if (M(f32, a0, 0x38) == M(f32, a0, 0x40)) {
-                func_0012ED98(a0);
-                func_0012F5B8(*(s32 *)a0);
+                FxAfterimageStop(a0);
+                FxTraceStopAll(*(s32 *)a0);
                 M(s32, a0, 0x28) = M(s32, v8, 0x38);
                 M(s32, a0, 0x30) = M(s32, a0, 0x34) = M(s32, v8, 0x70);
                 M(f32, a0, 0x38) = M(f32, a0, 0x40) = 0.0f;
@@ -175,12 +175,12 @@ void func_01054F60(s32 a0) {
         break;
     case 3:
         if (M(s32, a0, 0x4c) < 32) {
-            func_0010D370(0, 7, (((f32)(M(s32, a0, 0x4c))) / 32.0f));
-            func_0010D370(a0, 3, 1.0f);
+            BtlUnitsSetSpeed(0, 7, (((f32)(M(s32, a0, 0x4c))) / 32.0f));
+            BtlUnitsSetSpeed(a0, 3, 1.0f);
         } else {
             M(s32, a0, 0x104) = 0;
             CameraStart(1, 64, 0, 0);
-            func_0010D370(0, 7, 1.0f);
+            BtlUnitsSetSpeed(0, 7, 1.0f);
             M(s32, a0, 0x50)++;
             M(s32, a0, 0x54) = 0;
             M(s32, a0, 0x4c) = 0;
@@ -189,11 +189,11 @@ void func_01054F60(s32 a0) {
     case 4:
         if (M(s32, a0, 0x4c) >= 3) {
             if (*(s32 *)(*(s32 *)gSpecialBattlePtr) < 101) {
-                func_0010C988(((u8 *)v40), 1);
+                BtlFindOpenSpots(((u8 *)v40), 1);
                 M(f32, a0, 0x8c) = v40[0];
                 M(f32, a0, 0x94) = v40[1];
             }
-            func_00156718(a0);
+            BtlChrStartRecovery(a0);
             func_01054EE0(a0);
             break;
         }

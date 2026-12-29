@@ -77,21 +77,21 @@ typedef struct {
 } Vec2;
 
 extern Actor btlUnits[];
-extern Creature *D_00161B00;
-extern f32 D_00166118[];
-extern f32 D_00164E98[];
+extern Creature *btlChrParams;
+extern f32 btlUnitEvadeCounterChance[];
+extern f32 btlUnitBlend[];
 extern s32 gSpecialBattle;
-extern f32 func_0010C130(Actor *, s32, s32);
-extern void func_0010C908(Actor *, f32);
-extern s32 func_0010C748(Actor *);
-extern void func_0010C988(Vec2 *, s32);
-extern void func_0011CE28(Actor *, Actor *, s32);
-extern void func_0011E418(Actor *);
-extern void func_001206A8(Actor *, s32, f32, f32, f32);
+extern f32 BtlMotionKeyTime(Actor *, s32, s32);
+extern void BtlMotionSetTime(Actor *, f32);
+extern s32 BtlUnitAttackReaches(Actor *);
+extern void BtlFindOpenSpots(Vec2 *, s32);
+extern void BtlHitResolve(Actor *, Actor *, s32);
+extern void BtlUnitStateResume(Actor *);
+extern void FxAfterimageSnapshot(Actor *, s32, f32, f32, f32);
 extern void BtlUnitMoveClamped(Actor *, f32, f32);
-extern s32 func_0012A5B0(Actor *, s32, s32, f32);
+extern s32 BtlUnitMoveDir(Actor *, s32, s32, f32);
 extern void PtclBtlDustSpawn(s32, s32, f32, f32);
-extern void func_00138B18(Actor *);
+extern void BtlHudLabelMarkShow(Actor *);
 extern s32 KeyListFind(Actor *, s32, s32);
 extern s32 SePlay(s32, Vec3 *);
 
@@ -117,7 +117,7 @@ static inline void SetMotion(Actor *actor, Motion *motion, s32 flags, f32 start)
 #define HEADING() \
     (actor->angle = ANGLE(TARGET->position.x - actor->position.x, TARGET->position.z - actor->position.z))
 
-void func_00151EE8(Actor *actor) {
+void BtlChrStateEvade(Actor *actor) {
     Data *data = actor->data;
     Actor *other;
     f32 first;
@@ -145,7 +145,7 @@ void func_00151EE8(Actor *actor) {
                         actor->side = -20.0f;
                     }
                     actor->home = actor->position;
-                    func_00138B18(actor);
+                    BtlHudLabelMarkShow(actor);
                     {
                         Motion *arg1 = data->walk;
                         s32 arg2 = data->walkFlags;
@@ -154,7 +154,7 @@ void func_00151EE8(Actor *actor) {
                         SetMotion(actor, arg1, arg2, 0.0f);
                     }
                     if (actor->options & 0x100) {
-                        func_001206A8(actor, 0, 1.0f, 1.0f, 1.0f);
+                        FxAfterimageSnapshot(actor, 0, 1.0f, 1.0f, 1.0f);
                         SePlay(0x1B, &actor->position);
                         actor->step = 0;
                         actor->state++;
@@ -162,7 +162,7 @@ void func_00151EE8(Actor *actor) {
                         break;
                     }
                     SePlay(0x1A, &actor->position);
-                    if (D_00166118[actor->index] > 0.0f && Random() <= D_00166118[actor->index]) {
+                    if (btlUnitEvadeCounterChance[actor->index] > 0.0f && Random() <= btlUnitEvadeCounterChance[actor->index]) {
                         {
                             Motion *arg1 = data->dodge;
                             s32 arg2 = data->dodgeFlags;
@@ -173,7 +173,7 @@ void func_00151EE8(Actor *actor) {
                         actor->unk34 = 0;
                         actor->last = actor->end;
                         if (data->kind == 5) {
-                            func_0010C908(actor, func_0010C130(actor, 4, 0));
+                            BtlMotionSetTime(actor, BtlMotionKeyTime(actor, 4, 0));
                         }
                     }
                     actor->step++;
@@ -183,15 +183,15 @@ void func_00151EE8(Actor *actor) {
                         if (actor->time < 6 && !(actor->time & 1)) {
                             PtclBtlDustSpawn(2, 0, actor->position.x, actor->position.z);
                         }
-                        func_0012A5B0(actor, actor->angle + 0x4000, 3, actor->side * (1.0f - njSin(actor->time << 10)));
+                        BtlUnitMoveDir(actor, actor->angle + 0x4000, 3, actor->side * (1.0f - njSin(actor->time << 10)));
                         if (actor->time < 4) {
-                            D_00164E98[actor->index] = (4 - actor->time) * 0.25f;
+                            btlUnitBlend[actor->index] = (4 - actor->time) * 0.25f;
                             if (actor->time == 1) {
                                 Vec3 saved;
 
                                 saved = actor->position;
                                 actor->position = actor->home;
-                                func_001206A8(actor, 0, 0.0f, 0.2f, 0.5f);
+                                FxAfterimageSnapshot(actor, 0, 0.0f, 0.2f, 0.5f);
                                 actor->position = saved;
                             }
                         }
@@ -201,21 +201,21 @@ void func_00151EE8(Actor *actor) {
                             old = actor->action;
                             actor->action = 0x85;
                             actor->victim = actor->target;
-                            if (func_0010C748(actor)) {
+                            if (BtlUnitAttackReaches(actor)) {
                                 other = &btlUnits[actor->victim];
                                 other->flags |= 1;
-                                func_0011CE28(actor, other, (actor->angle - 0x8000) & 0xFFFF);
+                                BtlHitResolve(actor, other, (actor->angle - 0x8000) & 0xFFFF);
                             }
                             actor->action = old;
                             actor->step++;
                         }
                     } else if (actor->time >= 0x20) {
-                        func_0011E418(actor);
+                        BtlUnitStateResume(actor);
                     }
                     break;
                 case 2:
                     if (actor->frame == actor->last || KeyListFind(actor, 4, 0)) {
-                        func_0011E418(actor);
+                        BtlUnitStateResume(actor);
                     }
                     break;
             }
@@ -228,12 +228,12 @@ void func_00151EE8(Actor *actor) {
                     }
                     break;
                 case 1:
-                    if (D_00166118[actor->index] > 0.0f && Random() <= D_00166118[actor->index]) {
+                    if (btlUnitEvadeCounterChance[actor->index] > 0.0f && Random() <= btlUnitEvadeCounterChance[actor->index]) {
                         SetMotion(actor, data->pounce, data->pounceFlags, 0.0f);
                         actor->unk34 = 0;
                         actor->last = actor->end;
                         HEADING();
-                        far = njSqrt((TARGET->position.x - actor->position.x) * (TARGET->position.x - actor->position.x) + (TARGET->position.z - actor->position.z) * (TARGET->position.z - actor->position.z)) + (D_00161B00[data->kind - 1].reach + actor->radius + TARGET->radius);
+                        far = njSqrt((TARGET->position.x - actor->position.x) * (TARGET->position.x - actor->position.x) + (TARGET->position.z - actor->position.z) * (TARGET->position.z - actor->position.z)) + (btlChrParams[data->kind - 1].reach + actor->radius + TARGET->radius);
                         njPushMatrixEx();
                         far *= 0.05f;
                         for (i = 19; i >= 0; i--) {
@@ -244,7 +244,7 @@ void func_00151EE8(Actor *actor) {
                         if (gSpecialBattle <= 100) {
                             Vec2 home;
 
-                            func_0010C988(&home, 1);
+                            BtlFindOpenSpots(&home, 1);
                             actor->previous.x = home.x;
                             actor->previous.z = home.z;
                         }
@@ -257,21 +257,21 @@ void func_00151EE8(Actor *actor) {
                 case 2:
                     if (actor->time >= 2) {
                         if (actor->motion != data->walk) {
-                            func_0010C908(actor, 8.0f);
+                            BtlMotionSetTime(actor, 8.0f);
                         }
-                        func_001206A8(actor, 0, 1.0f, 1.0f, 1.0f);
+                        FxAfterimageSnapshot(actor, 0, 1.0f, 1.0f, 1.0f);
                         actor->time = 0;
                         actor->step++;
                     }
                     break;
                 case 3:
-                    func_0012A5B0(actor, 0, 3, 0.0f);
+                    BtlUnitMoveDir(actor, 0, 3, 0.0f);
                     HEADING();
                     actor->fade += 0.0625f;
                     if (actor->fade > 1.0f) {
                         actor->fade = 1.0f;
                         if (actor->motion == data->walk) {
-                            func_0011E418(actor);
+                            BtlUnitStateResume(actor);
                         } else {
                             actor->flags &= ~8;
                             actor->step++;
@@ -284,10 +284,10 @@ void func_00151EE8(Actor *actor) {
                         old = actor->action;
                         actor->action = 0x86;
                         actor->victim = actor->target;
-                        if (func_0010C748(actor)) {
+                        if (BtlUnitAttackReaches(actor)) {
                             other = &btlUnits[actor->victim];
                             other->flags |= 1;
-                            func_0011CE28(actor, other, (actor->angle - 0x8000) & 0xFFFF);
+                            BtlHitResolve(actor, other, (actor->angle - 0x8000) & 0xFFFF);
                         }
                         actor->action = old;
                         actor->step++;
@@ -295,7 +295,7 @@ void func_00151EE8(Actor *actor) {
                     break;
                 case 5:
                     if (actor->frame == actor->last) {
-                        func_0011E418(actor);
+                        BtlUnitStateResume(actor);
                     }
                     break;
             }

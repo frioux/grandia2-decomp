@@ -28,8 +28,8 @@ void func_01036358(s32 a0) {
     M(f32, v8, 0x14) = (M(f32, v8, 0x14) * 4e+01f);
     M(f32, v8, 0x18) = (M(f32, v8, 0x18) * 4e+01f);
     M(f32, v8, 0x1c) = (M(f32, v8, 0x1c) * 4e+01f);
-    M(s32, v8, 0x28) = PointTrailCreate((v8 + 8), v8, 32, 4, 1e+01f, 0.0f);
-    func_00130518(M(s32, v8, 0x28), 0xc0ffffff, 0xff0000);
+    M(s32, v8, 0x28) = FxTrailCreate((v8 + 8), v8, 32, 4, 1e+01f, 0.0f);
+    PointTrailSetColors(M(s32, v8, 0x28), 0xc0ffffff, 0xff0000);
     vC = ((M(s32, a0, 0x11c)) + 0x1c0);
     v10 = 0;
     while (v10 < 4) {

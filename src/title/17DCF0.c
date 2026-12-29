@@ -23,7 +23,7 @@ s32 FldIntToDigits(s32 value, s8 *digits) {
     return n;
 }
 
-s32 func_0017DD98(s32 value, s8 *digits, u8 width) {
+s32 FldIntToDigitsN(s32 value, s8 *digits, u8 width) {
     u8 n = 0;
     u32 i;
 

@@ -11,7 +11,7 @@ typedef struct {
     State *state;
 } Decoder;
 
-void func_002884B8(Decoder *d, s64 value) {
+void sceMpegSetDefaultPtsGap(Decoder *d, s64 value) {
     State *state = d->state;
 
     state->unk70 = 1;

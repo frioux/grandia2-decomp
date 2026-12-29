@@ -51,10 +51,10 @@ extern s32 gMenuMemberCount;
 extern s32 gMenuRedrawFlags;
 extern u16 gMenuPage;
 extern Member *gMembers;
-extern u8 *mapModelTable;
-extern u8 *D_0023A374;
-extern Skill *D_0023A37C;
-extern EntryList *D_0023A380;
+extern u8 *gItemTable;
+extern u8 *gSkillBookTable;
+extern Skill *gSkillTable;
+extern EntryList *gMemberSkillTable;
 
 void MsgPlaySound(s32 sound);
 s32 ScriptVarCompare(s32 a, s32 b, u16 var, s32 op);
@@ -75,9 +75,9 @@ void MenuSkillPageInput(void) {
     s32 index = gMenuMembers[who];
     s32 target = gMenuMembers[other];
     Member *member = &gMembers[index];
-    EntryList *list = &D_0023A380[index + 1];
-    Skill *skill = (*(volatile __typeof__(D_0023A37C) *) &(D_0023A37C));
-    Entry *table = (Entry *) (*(volatile __typeof__(D_0023A374) *) &(D_0023A374));
+    EntryList *list = &gMemberSkillTable[index + 1];
+    Skill *skill = (*(volatile __typeof__(gSkillTable) *) &(gSkillTable));
+    Entry *table = (Entry *) (*(volatile __typeof__(gSkillBookTable) *) &(gSkillBookTable));
     ItemExtra *extra;
     s32 oldRow = row;
     s32 next;
@@ -87,8 +87,8 @@ void MenuSkillPageInput(void) {
     } while (0);
     if ((member->item != 0) && (row >= 6)) {
         do {
-            if (((Item *) mapModelTable)[member->item].offset != 0xFFFFFFFF) {
-                extra = (ItemExtra *) (mapModelTable + ((Item *) mapModelTable)[member->item].offset);
+            if (((Item *) gItemTable)[member->item].offset != 0xFFFFFFFF) {
+                extra = (ItemExtra *) (gItemTable + ((Item *) gItemTable)[member->item].offset);
                 table += extra->kind * 18;
                 skill += table[row - 6].flag;
             }
@@ -214,7 +214,7 @@ void MenuSkillPageInput(void) {
                 MsgPlaySound(4);
             }
             if (member->item != 0) {
-                skill = D_0023A37C;
+                skill = gSkillTable;
                 skill += table[row - 6].flag;
             }
         }
@@ -260,17 +260,17 @@ void MenuSkillPageInput(void) {
                 MenuWindowPlaceOffside(2, 2, 2);
                 MenuWindowSlide(1, 2, 1);
                 MenuWindowSlide(2, 3, 1);
-                list = &D_0023A380[index + 1];
+                list = &gMemberSkillTable[index + 1];
                 if (member->item != 0) {
-                    if (((Item *) mapModelTable)[member->item].offset != 0xFFFFFFFF) {
+                    if (((Item *) gItemTable)[member->item].offset != 0xFFFFFFFF) {
                         row = 6;
                         do {
                         } while (0);
-                        extra = (ItemExtra *) (mapModelTable + ((Item *) mapModelTable)[member->item].offset);
+                        extra = (ItemExtra *) (gItemTable + ((Item *) gItemTable)[member->item].offset);
                         do {
                         } while (0);
-                        skill = D_0023A37C;
-                        table = ((Entry *) D_0023A374) + (extra->kind * 18);
+                        skill = gSkillTable;
+                        table = ((Entry *) gSkillBookTable) + (extra->kind * 18);
                         skill += table[0].flag;
                     }
                 }

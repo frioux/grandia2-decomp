@@ -34,9 +34,9 @@ typedef struct Obj {
     Geo *geo;
 } Obj;
 
-extern Tri *D_00238DF0;
+extern Tri *gMapPolyBoxTriangle;
 
-s32 func_001DB8F8(u8 *);
+s32 CollTypeSize(u8 *);
 void MapPolyAdd(Tri *);
 s32 func_001DF0C8(Vec4 *, Tri *, f32);
 s32 func_001DF268(Vec4 *, Tri *, f32);
@@ -45,7 +45,7 @@ s32 func_001DF268(Vec4 *, Tri *, f32);
  * moves on the disc, and the registers differ from there on. */
 
 /* Adds the triangles of a model's strips that a sphere above pos reaches. */
-void func_001DC430(Obj *o, f32 *pos, f32 r) {
+void MapCollFigureGather(Obj *o, f32 *pos, f32 r) {
     Vec4 at;
     s32 skip;
     s16 *end;
@@ -57,7 +57,7 @@ void func_001DC430(Obj *o, f32 *pos, f32 r) {
 
     verts = o->geo->verts;
     cmd = o->geo->cmds;
-    stride = func_001DB8F8(verts) >> 2;
+    stride = CollTypeSize(verts) >> 2;
     verts += 8;
     at.x = pos[0];
     at.y = pos[1] + r;
@@ -114,19 +114,19 @@ void func_001DC430(Obj *o, f32 *pos, f32 r) {
                     x = p0[0];
                     y = p0[1];
                     z = p0[2];
-                    D_00238DF0->p0.z = z;
-                    D_00238DF0->p0.x = x;
-                    D_00238DF0->p0.y = y;
-                    D_00238DF0->e1.x = p1[0] - x;
-                    D_00238DF0->e1.y = p1[1] - y;
-                    D_00238DF0->e1.z = p1[2] - z;
-                    D_00238DF0->e2.x = p2[0] - x;
-                    D_00238DF0->e2.y = p2[1] - y;
-                    D_00238DF0->e2.z = p2[2] - z;
-                    if (func_001DF0C8(&at, D_00238DF0, r) && func_001DF268(&at, D_00238DF0, r)) {
-                        D_00238DF0->attr = (s32)o;
-                        D_00238DF0->unk34 = 30.0f;
-                        MapPolyAdd(D_00238DF0);
+                    gMapPolyBoxTriangle->p0.z = z;
+                    gMapPolyBoxTriangle->p0.x = x;
+                    gMapPolyBoxTriangle->p0.y = y;
+                    gMapPolyBoxTriangle->e1.x = p1[0] - x;
+                    gMapPolyBoxTriangle->e1.y = p1[1] - y;
+                    gMapPolyBoxTriangle->e1.z = p1[2] - z;
+                    gMapPolyBoxTriangle->e2.x = p2[0] - x;
+                    gMapPolyBoxTriangle->e2.y = p2[1] - y;
+                    gMapPolyBoxTriangle->e2.z = p2[2] - z;
+                    if (func_001DF0C8(&at, gMapPolyBoxTriangle, r) && func_001DF268(&at, gMapPolyBoxTriangle, r)) {
+                        gMapPolyBoxTriangle->attr = (s32)o;
+                        gMapPolyBoxTriangle->unk34 = 30.0f;
+                        MapPolyAdd(gMapPolyBoxTriangle);
                     }
                     cmd += step + extra;
                     if (0.0f < sign) {

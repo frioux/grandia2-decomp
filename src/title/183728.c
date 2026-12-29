@@ -5,7 +5,7 @@
 extern s8 *D_0018C9BC;
 extern SoundWork titleSndManager;
 
-s32 func_00183728(s32 i) {
+s32 SoundIsSlotFree(s32 i) {
     if (i < 0) {
         return 0;
     }
@@ -15,7 +15,7 @@ s32 func_00183728(s32 i) {
     return D_0018C9BC[i * 8] == 0;
 }
 
-void func_00183760(void) {
+void SoundUpdateSlots(void) {
     s32 i;
     SoundStatus status;
 

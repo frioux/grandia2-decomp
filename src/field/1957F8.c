@@ -11,18 +11,18 @@ typedef struct {
     u16 time;
 } MsgCursor;
 
-extern MsgCursor D_00236DB0;
+extern MsgCursor gMsgArrow;
 
 void MsgSetColor(s8 value) {
     gMsgTextColor = value;
 }
 
 void MsgCursorSet(u8 kind, u16 x, u16 y) {
-    D_00236DB0.kind = kind;
-    D_00236DB0.x = x;
-    D_00236DB0.y = y;
-    D_00236DB0.frame = 0;
-    D_00236DB0.time = 0;
+    gMsgArrow.kind = kind;
+    gMsgArrow.x = x;
+    gMsgArrow.y = y;
+    gMsgArrow.frame = 0;
+    gMsgArrow.time = 0;
 }
 
 #define NAME_SIZE 0x12
@@ -36,8 +36,8 @@ typedef struct {
     u8 b[3];
 } ChoiceTail;
 
-extern Item *mapModelTable;
-extern ChoiceTail D_0023FCE0;
+extern Item *gItemTable;
+extern ChoiceTail gMsgBuiltTail;
 extern u8 *gMsgBuiltBuffer; /* buffer for messages built in memory */
 extern u16 gMsgAutoCloseTimer; /* frames until the message closes itself */
 extern FieldPad *gFieldPad;
@@ -60,7 +60,7 @@ void MsgItemChoice(s16 item0, s16 item1, s16 item2) {
     u16 head = 0x8017;
     u16 next = 0x17;
     u8 box = 2;
-    ChoiceTail tail = D_0023FCE0;
+    ChoiceTail tail = gMsgBuiltTail;
     char label[11] = STR_0023FCE8;
     u16 size;
     s32 i;
@@ -88,12 +88,12 @@ void MsgItemChoice(s16 item0, s16 item1, s16 item2) {
     for (i = 0; i < 3; i++) {
         if (items[i] != 0) {
             j = 0;
-            if (mapModelTable[items[i]].name[0] == 0x20) {
-                while (((++j) < 0x12) && (mapModelTable[items[i]].name[j] == 0x20)) {
+            if (gItemTable[items[i]].name[0] == 0x20) {
+                while (((++j) < 0x12) && (gItemTable[items[i]].name[j] == 0x20)) {
                 }
             }
             for (; j < 0x12; j++) {
-                text[i][length[i]++] = mapModelTable[items[i]].name[j];
+                text[i][length[i]++] = gItemTable[items[i]].name[j];
                 count[i]++;
             }
         }

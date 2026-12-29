@@ -1,7 +1,7 @@
 /* Parked: score 650. The constants of the opcode tests are hoisted here. */
 #include "common.h"
 
-void func_00117D18(u16 *cmd, s16 du, s16 dv) {
+void ModelPlistScrollUv(u16 *cmd, s16 du, s16 dv) {
     u16 word;
     s32 op;
     s16 *p;

@@ -22,25 +22,25 @@ void func_01877D70(s32 a0) {
     case 2:
         if (ArchiveReadAsync(0, 0, 0)) {
             v8 = PackEntry(*(s32 *)(*(s32 *)btlReadBufferPtr), 0);
-            *(s32 *)v4 = func_0010F748(((u8 *)&v8));
+            *(s32 *)v4 = BtlChunkUnpackAlloc(((u8 *)&v8));
             M(s32, v4, 0x4) = PackEntryCopy(*(s32 *)(*(s32 *)btlReadBufferPtr), 1);
             M(s32, v4, 0x15e8)++;
         }
         break;
     case 3:
         vC = PackEntry(*(s32 *)(*(s32 *)btlReadBufferPtr), 3);
-        M(s32, v4, 0x8) = func_0010F748(((u8 *)&vC));
-        M(s32, v4, 0xc) = func_0010F748(((u8 *)&vC));
+        M(s32, v4, 0x8) = BtlChunkUnpackAlloc(((u8 *)&vC));
+        M(s32, v4, 0xc) = BtlChunkUnpackAlloc(((u8 *)&vC));
         *(s32 *)(M(s32, v4, 0xc)) = ((*(s32 *)(M(s32, v4, 0xc))) & 0xfffffff8);
         vC = PackEntry(*(s32 *)(*(s32 *)btlReadBufferPtr), 4);
-        M(s32, v4, 0x10) = func_0010F748(((u8 *)&vC));
-        M(s32, v4, 0x14) = func_0010F748(((u8 *)&vC));
+        M(s32, v4, 0x10) = BtlChunkUnpackAlloc(((u8 *)&vC));
+        M(s32, v4, 0x14) = BtlChunkUnpackAlloc(((u8 *)&vC));
         *(s32 *)(M(s32, v4, 0x14)) = ((*(s32 *)(M(s32, v4, 0x14))) & 0xfffffff8);
         vC = PackEntry(*(s32 *)(*(s32 *)btlReadBufferPtr), 5);
-        M(s32, v4, 0x18) = func_0010F748(((u8 *)&vC));
+        M(s32, v4, 0x18) = BtlChunkUnpackAlloc(((u8 *)&vC));
         *(s32 *)(M(s32, v4, 0x18)) = ((*(s32 *)(M(s32, v4, 0x18))) & 0xfffffff8);
-        func_0010F878(*(s32 *)(*(s32 *)btlReadBufferPtr), M(s32, v4, 0x8));
-        func_0010F878(*(s32 *)(*(s32 *)btlReadBufferPtr), M(s32, v4, 0x10));
+        BtlTexListLoadPack(*(s32 *)(*(s32 *)btlReadBufferPtr), M(s32, v4, 0x8));
+        BtlTexListLoadPack(*(s32 *)(*(s32 *)btlReadBufferPtr), M(s32, v4, 0x10));
         M(s32, v4, 0x15e8)++;
         break;
     case 4:

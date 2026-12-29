@@ -22,7 +22,7 @@ void func_01180C30(s32 a0) {
     v10 = (M(f32, v4, 0x34) - 1.0f);
     v14 = v18 = v1C = 0.0f;
     njSetConstantMaterial(((u8 *)&v10));
-    if (!(func_00122150((v4 + 24), a0))) {
+    if (!(EnvLightPickNearest((v4 + 24), a0))) {
         njCnkEasyDrawObject(M(s32, v4, 0x8));
         DrawViewSet(0);
     } else {

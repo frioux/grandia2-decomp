@@ -16,7 +16,7 @@ s32 func_01470000(s32 a0) {
     f32 v18;
     f32 v1C;
     f32 v20;
-    M(s32, a0, 0x14) = func_0010F410(48);
+    M(s32, a0, 0x14) = BattleAlloc(48);
     v4 = M(s32, a0, 0x14);
     goto L134;
     v10 = 0;

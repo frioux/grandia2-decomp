@@ -1,4 +1,4 @@
-// Parked: score 3085. Register allocation differs throughout. func_0017F7A8 is the same code.
+// Parked: score 3085. Register allocation differs throughout. FontDrawGlyphSecond is the same code.
 #include "common.h"
 
 extern u16 D_00187B70;
@@ -6,14 +6,14 @@ extern u16 D_00187B72;
 extern u8 D_00187B74;
 extern u16 D_00187B76;
 extern u16 *titleTextWork;
-extern u16 *D_0018BA90;
+extern u16 *gTextTileMap;
 extern u16 *D_0018BA94;
-extern u8 *D_0018BA98;
-extern u8 D_0018BAA8;
-extern s32 D_0018EFA0;
+extern u8 *gFontGlyphs;
+extern u8 gTextColor;
+extern s32 gTextMapSelect;
 extern u16 *D_0018EFA4;
 
-void func_0017F220(u16 code, s32 stride, s32 x, s32 y) {
+void FontDrawGlyph(u16 code, s32 stride, s32 x, s32 y) {
     volatile s32 keep[8];
     s32 size;
     s32 cols;
@@ -28,7 +28,7 @@ void func_0017F220(u16 code, s32 stride, s32 x, s32 y) {
     s32 i;
     u8 bits;
     s32 temp_new;
-    D_0018EFA0 = 0;
+    gTextMapSelect = 0;
     if (code == 0x20) {
         do {
             cols = 0xC;
@@ -43,7 +43,7 @@ void func_0017F220(u16 code, s32 stride, s32 x, s32 y) {
         size = 0x240;
     }
     D_00187B70 = 0;
-    switch (D_0018BAA8 & 0xF) {
+    switch (gTextColor & 0xF) {
         case 0:
             D_00187B70 = 6;
             break;
@@ -82,7 +82,7 @@ void func_0017F220(u16 code, s32 stride, s32 x, s32 y) {
             break;
     }
     D_00187B72 = 0;
-    switch (D_0018BAA8 & 0xF0) {
+    switch (gTextColor & 0xF0) {
         case 0:
             D_00187B72 = 6;
             break;
@@ -123,9 +123,9 @@ void func_0017F220(u16 code, s32 stride, s32 x, s32 y) {
     if (code >= 0x100) {
         u16 wide = 0xD0;
         s32 bytes = size >> 3;
-        glyph = (D_0018BA98 + (((code & 0xFF) - 0x20) * bytes)) + ((((code & 0xF00) >> 8) + 1) * (bytes * wide));
+        glyph = (gFontGlyphs + (((code & 0xFF) - 0x20) * bytes)) + ((((code & 0xF00) >> 8) + 1) * (bytes * wide));
     } else {
-        glyph = D_0018BA98 + ((code - 0x20) * (size >> 3));
+        glyph = gFontGlyphs + ((code - 0x20) * (size >> 3));
     }
     n = 0;
     col = 0;
@@ -139,14 +139,14 @@ void func_0017F220(u16 code, s32 stride, s32 x, s32 y) {
         dst = (base + temp_new) + x;
         limit = D_0018EFA4;
     } else
-        if (D_0018EFA0 == 1) {
-        base = D_0018BA90;
+        if (gTextMapSelect == 1) {
+        base = gTextTileMap;
         dst = (base + temp_new) + x;
         limit = D_0018BA94;
     } else {
         base = titleTextWork;
         dst = (base + temp_new) + x;
-        limit = D_0018BA90;
+        limit = gTextTileMap;
     }
     switch (D_00187B74) {
         case 0:

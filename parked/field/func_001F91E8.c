@@ -13,18 +13,18 @@ typedef struct {
 } RtcDate;
 
 extern void FieldVSyncInstall(void);
-extern void func_001F8CF8(void);
+extern void FieldGdFsDirsLoad(void);
 extern void func_001F8DF8(void);
 extern void FieldDrawInit(void);
-extern void func_001F9128(void);
+extern void FieldCommonTexLoad(void);
 extern void FieldSetState(s32);
 extern void TexSystemInit(s32);
 extern s32 D_00239370;
-extern s32 D_00239420;
-extern u8 D_0023980E;
+extern s32 gFieldTextureBuffer;
+extern u8 gDebugPrintSize;
 
 /* the field's start: sets everything up and enters state 0 */
-void func_001F91E8(void) {
+void FieldSystemInit(void) {
     RtcDate date;
     s32 seed;
 
@@ -165,9 +165,9 @@ void func_001F91E8(void) {
     (*(void (**)(s32)) func_0029BA28_2Slot)(seed);
     FieldDrawInit();
     FieldSetState(0);
-    TexSystemInit(D_00239420);
+    TexSystemInit(gFieldTextureBuffer);
     njInitPrint(0, 0, 0);
-    njPrintSize((s8) D_0023980E);
-    func_001F8CF8();
-    func_001F9128();
+    njPrintSize((s8) gDebugPrintSize);
+    FieldGdFsDirsLoad();
+    FieldCommonTexLoad();
 }

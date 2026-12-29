@@ -2,6 +2,6 @@
 
 extern void FieldMapSetup(void);
 
-void func_001FFD98(void) {
+void FieldMapResetup(void) {
     FieldMapSetup();
 }

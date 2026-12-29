@@ -1,10 +1,10 @@
 #include "common.h"
 #include "field_draw.h"
 
-extern void func_0017FDE8(MenuWindow *window, s32 style);
+extern void MenuDrawWindow(MenuWindow *window, s32 style);
 
 /* one frame of a sliding window: move it, fade it by its style, draw it */
-void func_00180470(MovingWindow *moving, s32 style) {
+void MenuMovingWindowDraw(MovingWindow *moving, s32 style) {
     MenuWindow window;
     f32 x;
     f32 y;
@@ -41,7 +41,7 @@ void func_00180470(MovingWindow *moving, s32 style) {
     }
     window.pri = moving->window.pri;
     if (window.alpha != 0.0f && !(x >= 640.0f) && !(y >= 480.0f)) {
-        func_0017FDE8(&window, style);
+        MenuDrawWindow(&window, style);
         window.alpha = 1.0f;
     }
 }

@@ -66,8 +66,8 @@ s32 func_018737D0(s32 a0) {
         M(s32, v4, 0x144) = M(s32, v4, 0x140);
     }
     if (!(M(s8, vC, 0x1f))) {
-        func_00123488(v4, 1, 32, 0.25f);
-        func_0011A370(a0);
+        BtlLightFadeStart(v4, 1, 32, 0.25f);
+        BtlSchedActStart(a0);
         MessageShow(vC, 18, 180);
         SoundSetVolume(126, 224, 245);
     }

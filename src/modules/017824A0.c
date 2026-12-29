@@ -28,7 +28,7 @@ void func_017824A0(s32 a0) {
             sdStop(M(s32, v8, 0x34));
             *(s32 *)v8 = 0;
         } else if (M(s32, v8, 0x8) == 224) {
-            (*(s32 (**)(s32, s32, u32, s32))func_00117848Slot)(1, 0xffc040, 0xffffffc0, 128);
+            (*(s32 (**)(s32, s32, u32, s32))BtlFadeStartSlot)(1, 0xffc040, 0xffffffc0, 128);
         }
         break;
     }

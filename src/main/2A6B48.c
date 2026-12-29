@@ -3,6 +3,6 @@
 
 extern u8 _sceSifCmdData[];
 
-u8 *func_002A6B48(void) {
+u8 *sceSifGetDataTable(void) {
     return _sceSifCmdData;
 }

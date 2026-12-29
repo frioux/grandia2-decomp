@@ -39,16 +39,16 @@ typedef struct  {
 } Flags;
 extern Flags btlOptions;
 extern Unit btlUnits[];
-extern Menu *D_00170420;
-extern void *func_0010F410(s32);
+extern Menu *menuTactics;
+extern void *BattleAlloc(s32);
 
-void func_00143348(void) {
+void MenuTacticsOpen(void) {
     Menu *menu;
     Box *box;
     s32 count;
     s32 i;
-    D_00170420 = func_0010F410(0xA4);
-    menu = D_00170420;
+    menuTactics = BattleAlloc(0xA4);
+    menu = menuTactics;
     menu->unk8 = 0xFF;
     menu->unk14 = 1;
     menu->state = 0;

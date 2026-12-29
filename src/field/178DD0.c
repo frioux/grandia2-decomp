@@ -3,7 +3,7 @@
 
 extern s32 gDebugMode;
 extern s32 gDebugTopCursor;
-extern char D_0023BE60[]; /* the cursor mark */
+extern char gDebugCursorMark[]; /* the cursor mark */
 extern s32 gDebugMenu1Cursor;
 extern s32 gDebugMenu2Cursor;
 
@@ -27,7 +27,7 @@ s32 DebugTopMenu(void) {
             gDebugTopCursor = 6;
         }
     }
-    njPrintC((gDebugTopCursor + 4) | 0x20000, D_0023BE60);
+    njPrintC((gDebugTopCursor + 4) | 0x20000, gDebugCursorMark);
     njPrintC(0x20002, STR_0023BE68);
     njPrintC(0x30004, STR_0023BE78);
     njPrintC(0x30005, STR_0023BE88);
@@ -55,7 +55,7 @@ s32 DebugMenu1(void) {
             gDebugMenu1Cursor = 15;
         }
     }
-    njPrintC((gDebugMenu1Cursor + 4) | 0x20000, D_0023BE60);
+    njPrintC((gDebugMenu1Cursor + 4) | 0x20000, gDebugCursorMark);
     njPrintC(0x20002, STR_0023BEE0);
     njPrintC(0x30004, STR_0023BEF8);
     njPrintC(0x30005, STR_0023BF00);
@@ -92,7 +92,7 @@ s32 DebugMenu2(void) {
             gDebugMenu2Cursor = 17;
         }
     }
-    njPrintC((gDebugMenu2Cursor + 4) | 0x20000, D_0023BE60);
+    njPrintC((gDebugMenu2Cursor + 4) | 0x20000, gDebugCursorMark);
     njPrintC(0x20002, STR_0023BFA0);
     njPrintC(0x30004, STR_0023BFB8);
     njPrintC(0x30005, STR_0023BFC0);
