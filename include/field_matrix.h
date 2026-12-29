@@ -8,6 +8,9 @@
 /* a point of four f32s by the whole matrix; in and out may be the same */
 void MtxTransformFull(void *in, void *out);
 
+/* as MtxTransformFull without the fourth, but it stores nothing (looks unintended) */
+void MtxTransformInPlace(f32 *v);
+
 s32 MtxLoad(f32 *matrix);
 /* puts a point transformed by the matrix in its last row: a translation */
 void MtxSetTranslationVec(f32 *pos);

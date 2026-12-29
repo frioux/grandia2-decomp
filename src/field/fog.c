@@ -5,6 +5,7 @@
 #include "common.h"
 #include "field_parts.h"
 #include "field_msg.h"
+#include "ninja.h"
 #include "slots.h"
 #include "field_map.h"
 #include "field_pad.h"
@@ -13,13 +14,6 @@
 
 #pragma cc 991111-01
 #define fabsf __builtin_fabsf
-
-typedef struct {
-    f32 x;
-    f32 y;
-    f32 z;
-    s32 color;
-} FadeVertex;
 
 typedef struct {
     s32 level;
@@ -264,7 +258,7 @@ void FadeGet(s32 *color, f32 *level) {
 }
 
 void ScreenFadeDraw(ScreenFade *fade) {
-    FadeVertex *v;
+    NJS_POLYGON_VTX *v;
     s32 color;
     f32 z;
 
@@ -283,30 +277,31 @@ void ScreenFadeDraw(ScreenFade *fade) {
     v[0].x = 0.0f;
     v[0].y = 0.0f;
     v[0].z = z;
-    v[0].color = color;
+    v[0].col = color;
     v[1].x = 0.0f;
     v[1].y = 480.0f;
     v[1].z = z;
-    v[1].color = color;
+    v[1].col = color;
     v[2].x = 640.0f;
     v[2].y = 0.0f;
     v[2].z = z;
-    v[2].color = color;
+    v[2].col = color;
     v[3].x = 640.0f;
     v[3].y = 480.0f;
     v[3].z = z;
-    v[3].color = color;
+    v[3].col = color;
     if (((FadeAlphaBytes *) &gScreenFadeAlpha)->level == 0xFF) {
-        (*(void (**)(FadeVertex *, s32, s32)) njDrawPolygonSlot)(v, 4, 0);
+        (*(void (**)(NJS_POLYGON_VTX *, s32, s32)) njDrawPolygonSlot)(v, 4, 0);
     } else {
         njColorBlendingMode(0, 8);
         njColorBlendingMode(1, 6);
-        (*(void (**)(FadeVertex *, s32, s32)) njDrawPolygonSlot)(v, 4, 1);
+        (*(void (**)(NJS_POLYGON_VTX *, s32, s32)) njDrawPolygonSlot)(v, 4, 1);
     }
 }
 
-s32 func_00222690(s32 arg0) {
-    D_0023B180 = 0x64;
-    D_0023B25C = arg0;
-    return arg0 + 0xFA0;
+/* nothing calls it or reads what it sets */
+s32 func_00222690(s32 value) {
+    D_0023B180 = 100;
+    D_0023B25C = value;
+    return value + 4000;
 }

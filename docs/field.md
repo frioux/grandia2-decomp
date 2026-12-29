@@ -102,7 +102,7 @@ reverse, `...BackwardStart`, `...Backward`.
 | `map_wall_build` | 203138-2033F8 | the extra walls |
 | `fld_treasure_place` | 2033F8-203778 | the treasure boxes and their models |
 | `snd_emitter_load` | 203778-203AD8 | the sound emitters |
-| `particle_load` | 203AD8-203F50 | particle emitters and particles |
+| `particle_load` | 203AD8-203F50 | particle emitters, the winds that blow on them, drawing the particles |
 | `cam_config_load` | 203F50-2041E0 | camera settings, sound distance and footstep sounds |
 | `map_entrance` | 2041E0-2042E0 | the list of entrances and finding one |
 
@@ -157,7 +157,7 @@ The module files of `src/field/` from `save` on, in address order.
 | 20D4D0–20E020 | `fld_obj` | the map's objects: models, textures, motions, drawing | `mdl_pool`, `chr_model`, `field_matrix`, `mdl_model`, `clip`, `mdl_pool_clear` |
 | 20E020–20ED88 | `obj_res` | treasure models and the pool they are loaded into | `field_read`, `field_heap`, `field_tex`, `field_matrix`, `mdl_model`, `mdl_pool`, `file_chunk` |
 | 20ED88–214270 | `camera` | the camera: its scripts, following, the player's turning, tilting and zooming, the matrices for the renderer | `field_matrix`, `field_vars`, `chr_model` |
-| 214270–2148C0 | `field_matrix` | matrix and vector maths on VU0, sine and square root helpers |  |
+| 214270–2148C0 | `field_matrix` | the matrix functions the program adds to the Ninja library's, sine and square root helpers; some only print that they are missing |  |
 | 2148C0–215080 | `view_frustum` | which spheres and points are on screen | `field_matrix`, `dbg_draw` |
 | 215080–217D08 | `chr_model` | character models: node placement and lights, motions, drawing a tree | `field_matrix`, `model_draw`, `point_light` |
 | 217D08–21A548 | `point_light` | the map's lights, their changes with the time of day, lighting a model with those near it | `chr_model`, `field_matrix`, `part_tex`, `field_heap` |
@@ -168,12 +168,12 @@ The module files of `src/field/` from `save` on, in address order.
 | 21EC18–21EED8 | `node_matrix` | the matrix of one node of a model (alone: built with the old assembler) | `field_matrix`, `chr_model` |
 | 21EED8–221788 | `backdrop` | pictures behind a map, in eight sizes, each cut into the textures it needs | `field_read`, `field_matrix`, `field_tex`, `field_heap`, `file_chunk`, `fog` |
 | 221788–2226B0 | `fog` | fog, screen fades and dimming, the screen saver | `field_matrix`, `field_vars`, `wipe` |
-| 2226B0–225498 | `rain` | rain and the ground it lands on, the lens flare | `field_heap`, `camera` |
+| 2226B0–225498 | `rain` | rain (drops, and splashes on the model triangles near the camera), the lens flare | `field_heap`, `camera`, `field_matrix` |
 | 225498–2263A8 | `sky` | loads a map's sky and draws it behind the scene | `field_read`, `field_matrix`, `field_tex`, `field_heap`, `file_chunk`, `fog` |
-| 2263A8–228058 | `guest` | a guest character that follows the party | `field_matrix`, `chr_model`, `party` |
-| 228058–229AF8 | `particle` | particle emitters and particles | `field_matrix`, `dbg_draw`, `field_vars`, `fog` |
+| 2263A8–228058 | `guest` | the bird that goes with the party: landing on the leader and taking off | `field_matrix`, `chr_model`, `party` |
+| 228058–229AF8 | `particle` | particle emitters, the winds that blow on them, drawing the particles | `field_matrix`, `dbg_draw`, `field_vars`, `fog` |
 | 229AF8–22A930 | `wipe` | screen wipes between scenes | `field_heap`, `field_vars` |
-| 22A930–22E208 | `mini_game` | the pulling mini game: player against rival, gauges, sounds | `field_matrix`, `camera`, `chr_model`, `party`, `wipe` |
+| 22A930–22E208 | `mini_game` | the arm wrestling mini game: player against rival, gauges, sounds | `field_matrix`, `camera`, `chr_model`, `party`, `wipe` |
 | 22E208–231A28 | `lane_game` | the lane mini game: a runner, targets, a thing that falls on the runner, the score | `field_matrix`, `chr_model`, `camera`, `fld_obj`, `party`, `point_light` |
 | 231A28–233048 | `dbg_draw` | debug drawing of boxes, lines, spheres, cylinders and digits | `field_matrix`, `chr_model` |
 | 233048–2333A0 | `file_chunk` | splits a chunked file and fixes up its pointers |  |

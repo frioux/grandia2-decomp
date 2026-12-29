@@ -4,14 +4,8 @@
 #include "field_gph.h"
 #include "field_light.h"
 #include "field_party.h"
+#include "field_screen.h"
 #include "field_tenant.h"
-
-typedef struct {
-    s32 on;
-    f32 amount;
-    f32 haze;
-    s32 color;
-} ScreenFadeRecord;
 
 typedef struct {
     f32 x;
@@ -34,13 +28,6 @@ typedef struct {
     f32 angles[2];
 } LightSave;
 
-void FadeGet(s32 *, f32 *);
-void FogGetColor(s32 *);
-void FogGetRange(f32 *, f32 *, f32 *, f32 *);
-ScreenFadeRecord *ScreenFadeGetRecord(s32);
-void FadeSet(s32, f32);
-void FogSetColor(s32);
-void FogSetRange(f32, f32, f32, f32);
 void *FldObjGet(s32);
 s32 ChrModelSwapTexture(void *, s32, s32);
 void OccEnd(struct OccEntry *);
@@ -57,7 +44,7 @@ void OccFogFadeForwardStart(OccEntry *o) {
     f32 range[4];
     f32 z[4];
     s32 c;
-    ScreenFadeRecord *h;
+    ScreenFade *h;
 
     switch (s->mode) {
     case 0:
@@ -72,13 +59,13 @@ void OccFogFadeForwardStart(OccEntry *o) {
         break;
     case 2:
         h = ScreenFadeGetRecord(1);
-        h->on = 1;
-        range[0] = h->amount;
+        h->active = 1;
+        range[0] = h->level;
         range[1] = 0;
         z[0] = 0;
         z[1] = 0;
-        h->haze = s->haze;
-        c = h->color;
+        h->z = s->haze;
+        c = h->rgb;
         break;
     }
     o->timer = s->time;
@@ -107,7 +94,7 @@ void OccFogFadeForward(OccEntry *o) {
     s32 cr, cg, cb;
     f32 range[4];
     f32 z[4];
-    ScreenFadeRecord *h;
+    ScreenFade *h;
 
     s->count++;
     r = (f32)s->count / (f32)s->time;
@@ -139,11 +126,11 @@ void OccFogFadeForward(OccEntry *o) {
     case 2:
         h = ScreenFadeGetRecord(1);
         if (s->count == s->time) {
-            h->color = s->color;
-            h->amount = s->range[0];
+            h->rgb = s->color;
+            h->level = s->range[0];
         } else {
-            h->amount = range[0];
-            h->color = s->color;
+            h->level = range[0];
+            h->rgb = s->color;
         }
         break;
     }

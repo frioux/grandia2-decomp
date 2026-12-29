@@ -1589,6 +1589,7 @@
 #define atan2fSlot 0x10190C
 #define atan2f (*(f32 (**)(f32, f32))atan2fSlot)
 #define atanfSlot 0x101910
+#define atanf (*(f32 (**)(f32))atanfSlot)
 #define atof_3Slot 0x101914
 #define atoi_3Slot 0x101918
 #define func_0029A030_3Slot 0x10191C

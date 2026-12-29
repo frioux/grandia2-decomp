@@ -1,5 +1,6 @@
 /* Occasion handlers: state sets, movies and backgrounds. */
 #include "common.h"
+#include "field_screen.h"
 #include "field_occ.h"
 #include "field_map.h"
 
@@ -12,10 +13,6 @@ extern u8 *gSaveTimeOfDayPtr;
 extern s32 gFieldInputLock;
 s32 EvtFlagSetByType(s16, s16, s32);
 void PartyTrailRefill(void);
-void FogSetColor(s32);
-void FogSetRange(f32, f32, f32, f32);
-void FogGetColor(s32 *);
-void FogGetRange(f32 *, f32 *, f32 *, f32 *);
 void MiniGameStart(void);
 void LaneGameStart(void);
 PartyState *PartyGetState(void);

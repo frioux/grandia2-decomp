@@ -131,7 +131,7 @@ extern s32 gCamScrStartId;
 extern CamScrTable *camScrTable;
 extern s32 ScriptFlagTestBit(s32, s32, s32);
 
-f32 CamScrArgFloat(s32 arg0);
+f32 CamScrArgFloat(s32 word);
 void CamScrSetMove(FieldCamera *camera, s32 axis, s32 value);
 void CamScrSetPos(FieldCamera *camera, s32 axis, s32 value);
 void CamScrSetTurn(FieldCamera *camera, s32 axis, s32 value);
@@ -447,8 +447,8 @@ u32 CamScrExec(u32 state, FieldCamera *camera, s32 *script) {
     return ret;
 }
 
-f32 CamScrArgFloat(s32 arg0) {
-    return (*(f32 *)&arg0);
+f32 CamScrArgFloat(s32 word) {
+    return (*(f32 *) &word);
 }
 
 void CamScrSetMove(FieldCamera *camera, s32 axis, s32 value) {
@@ -916,10 +916,10 @@ void CamScrPathStart(CamScrPath *path, s16 id) {
     path->active = 1;
 }
 
-void CamScrSaveCamera(s32 arg0) {
+void CamScrSaveCamera(s32 which) {
     FieldCamera *dst;
 
-    switch (arg0) {
+    switch (which) {
     case 0:
         dst = &D_248F98;
         break;

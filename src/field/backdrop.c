@@ -7,6 +7,7 @@
 #include "field_matrix.h"
 #include "field_parts.h"
 #include "field_msg.h"
+#include "field_screen.h"
 #include "slots.h"
 #include "field_chunk.h"
 #include "field_heap.h"
@@ -72,7 +73,6 @@ extern u8 gFldBgKindFrameCounts[]; /* the textures of each kind */
 extern s32 gFldBgReadStep;
 extern s32 gFldBgRead;
 
-extern s32 FogIsOn(void);
 extern void TexMapIdAdd(u32 id);
 
 Bg *FldBgGet(s32 index);
