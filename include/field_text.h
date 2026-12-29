@@ -1,5 +1,5 @@
 /*
- * The request the field's text drawing takes (func_0019FE38 and its
+ * The request the field's text drawing takes (TextDrawProportional and its
  * neighbours): where to draw, in which texture, and the text. Names are
  * inferred from the callers.
  */
@@ -34,5 +34,8 @@ typedef struct {
 #define TEXT_STRIDE 0x200
 
 void TextUploadRect(TextRect *rect);
+void TextDrawString(TextRender *render, s32 length);
+void TextDrawProportional(TextRender *render, s32 length);
+void TextDrawTwoColumns(TextRender *render, s32 length);
 
 #endif

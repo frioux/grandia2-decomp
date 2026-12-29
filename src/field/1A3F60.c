@@ -4,7 +4,6 @@
 extern s32 D_002397E0;
 extern s32 D_002388E4;
 
-void func_0019FE38(TextRender *render, s32 length);
 void TextDrawSjisProportional(s32 file, void *slot, s32 offset, s32 size);
 
 typedef struct {
@@ -33,7 +32,7 @@ void MenuDrawEntryName(u8 *entry) {
     r.stride = 0x200;
     r.text = entry + 0xC;
     if (entry[0xC] != 0) {
-        func_0019FE38(&r, 0x20);
+        TextDrawProportional(&r, 0x20);
     } else {
         TextDrawSjisProportional(D_002388E4, &D_002397E0, 0, 0x200);
     }
@@ -62,7 +61,7 @@ void MenuDrawItemName(s32 item, s32 page) {
     r.y = 0;
     r.stride = 0x100;
     r.text = e;
-    func_0019FE38(&r, 0x12);
+    TextDrawProportional(&r, 0x12);
     D_00236DF9 = 0xF;
 }
 

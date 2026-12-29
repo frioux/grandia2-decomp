@@ -27,7 +27,6 @@ extern u8 *D_0023A388;
 extern s32 *D_00246C0C;
 extern void TextDrawSjis(s32 file, void *list, s32 page, s32 size);
 extern void TextDrawSjisProportional(s32 file, void *list, s32 page, s32 size);
-extern void func_0019FE38(TextRender *render, s32 length);
 extern void MenuDrawItemName(s32 item, s32 page);
 extern void MenuDrawItemDescription(s32 item, s32 page);
 extern void func_001C2A88(void);
@@ -96,7 +95,7 @@ void func_001C2C08(s32 screen) {
         render.y = 0;
         for (i = 0; i < 5; i++, render.page++) {
             render.text = ((ShopNames *)shop)->names[i];
-            func_0019FE38(&render, 8);
+            TextDrawProportional(&render, 8);
         }
         TextDrawSjisProportional(D_002388F8[9], &D_002397D8, 0x14, 0x80);
         TextDrawSjisProportional(D_002388F8[10], &D_002397D8, 0, 0x200);
@@ -112,7 +111,7 @@ void func_001C2C08(s32 screen) {
         render.y = 0;
         for (i = 0; i < 5; i++, render.page++) {
             render.text = ((ShopNames *)shop)->names[i];
-            func_0019FE38(&render, 8);
+            TextDrawProportional(&render, 8);
         }
         func_001C3DC0(D_00238268, category);
         MenuDrawItemName(D_00246C0C[(category << 8) + selected], 9);
@@ -131,7 +130,7 @@ void func_001C2C08(s32 screen) {
         render.y = 0;
         for (i = 0; i < 5; i++, render.page++) {
             render.text = ((ShopNames *)shop)->names[i];
-            func_0019FE38(&render, 8);
+            TextDrawProportional(&render, 8);
         }
         if (first) {
             TextDrawSjisProportional(D_002388F8[11], &D_002397D8, 0x19, 0x40);

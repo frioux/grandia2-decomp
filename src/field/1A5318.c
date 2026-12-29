@@ -45,7 +45,6 @@ extern u8 D_00236DF9;
 extern s32 D_002388E0[];
 extern s32 D_002397D8;
 
-void func_0019FE38(TextRender *render, s32 length);
 void TextDrawSjisProportional(s32 file, void *slot, s32 offset, s32 size);
 
 void MenuDrawSetSkill(s32 id, s32 index, s32 line) {
@@ -106,7 +105,7 @@ void MenuDrawSetSkill(s32 id, s32 index, s32 line) {
             r.y = 0;
             r.stride = 0x100;
             r.text = entry;
-            func_0019FE38(&r, 0x12);
+            TextDrawProportional(&r, 0x12);
         }
     } else {
         TextDrawSjisProportional(D_002388E0[0], &D_002397D8, line, 0x100);

@@ -20,7 +20,7 @@ typedef struct {
 
 void MsgPortraitUpload(s32 slot, u8 face);
 s32 func_00193500(s32 face, char *name);
-void func_0019FBF8(TextRender *render, s32 length);
+void TextDrawString(TextRender *render, s32 length);
 
 /* Puts `face` in portrait slot `index`; renders its name plate on the left. */
 void MsgPortraitShow(u16 index, u8 face, u8 side) {
@@ -61,7 +61,7 @@ void MsgPortraitShow(u16 index, u8 face, u8 side) {
             render.y = 0;
             render.text = name;
             D_00236DF9 = 0xF;
-            func_0019FBF8(&render, length);
+            TextDrawString(&render, length);
             D_00236DF9 = 0xF;
             D_00237292 &= ~2;
         }
