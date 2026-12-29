@@ -289,3 +289,27 @@ void dbgMenuLayout(s32 *x, s32 b, s32 *y, DbgMenu *m) {
         }
     }
 }
+
+/* opens a hidden window for the menu and its submenus and binds them to a parent */
+void dbgMenuAttach(s32 window, s32 x, s32 y, s32 w, s32 top, DbgMenu *m, s32 mode) {
+    s32 h;
+    s32 i;
+
+    m->type = mode;
+    h = top;
+    dbgMenuMeasure((u32 *)&w, (u32 *)&h, (u32 *)&top, m);
+    m->box = dbgWindowOpen(x, y, w, h, 4, 0);
+    m->dx = x;
+    m->dy = y;
+    m->width = w;
+    m->height = h;
+    m->top = top;
+    m->window = (DbgWindow *)window;
+    *(u16 *)&m->unk38 = 0;
+    for (i = 0; i < m->count; i++) {
+        if (m->items[i] & 0x10) {
+            dbgMenuAttach((s32)m->box, w - 1, (top + i) + (top != 0), 0, 0, m->submenus[i], 2);
+            *(u16 *)&m->submenus[i]->unk38 = ((*(u16 *)&m->unk38 & 0xF) + (i << 8)) + 1;
+        }
+    }
+}
