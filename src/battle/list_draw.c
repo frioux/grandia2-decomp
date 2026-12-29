@@ -274,7 +274,7 @@ void BtlUnitInfoDraw(void) {
         number.y0 = name->y + 12.0f - 8.0f;
         if (SEL.kind == 0) {
             if (SEL.page != 4) {
-                BtlDrawNumber(btlOptions.counts[w->PICKED], 2, &number, btlListDigitUv, NAME_SCALE);
+                BtlDrawNumber(btlSaveStatus.counts[w->PICKED], 2, &number, btlListDigitUv, NAME_SCALE);
             }
             if (w->PICKED >= 0x2BD && w->PICKED < 0x2C7) {
                 EggSpells *egg = &btlEggSpells[w->PICKED - 0x2BC];
@@ -308,7 +308,7 @@ void BtlUnitInfoDraw(void) {
             end = LEFT <= 5 ? LEFT + i : i + 6;
             if (SEL.kind == 0) {
                 for (; i < end; i++, item++) {
-                    if (SEL.page != 4 && btlOptions.counts[*item] >= 2) {
+                    if (SEL.page != 4 && btlSaveStatus.counts[*item] >= 2) {
                         const Uv *uv = &btlListDigitUv[25];
                         f32 off = btlListDigitUv[24].v1;
 
@@ -320,7 +320,7 @@ void BtlUnitInfoDraw(void) {
                         DrawRect(&number, LIST_SCALE);
                         number.y0 += off;
                         number.x0 = list->x + 4.0f + 24.0f + 212.0f;
-                        BtlDrawNumber(btlOptions.counts[*item], 2, &number, btlListDigitUv, LIST_SCALE);
+                        BtlDrawNumber(btlSaveStatus.counts[*item], 2, &number, btlListDigitUv, LIST_SCALE);
                     }
                     number.y0 += 28.0f;
                 }

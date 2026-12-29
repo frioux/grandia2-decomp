@@ -19,7 +19,7 @@ typedef struct {
 extern Actor btlUnits[];
 
 /* The push on an actor from the others that overlap it. */
-void ActorPushApart(Actor *self, f32 *pushX, f32 *pushZ) {
+void BtlUnitPushApart(Actor *self, f32 *pushX, f32 *pushZ) {
     Actor *actor = btlUnits;
     s32 i;
     *pushX = *pushZ = 0.0f;

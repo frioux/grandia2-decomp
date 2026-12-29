@@ -80,6 +80,8 @@ def scope_of(path):
         name = parts[2] if parts[1] == "mod" else parts[1]
         return "battle" if name == "modules" else name
     if parts[0] == "include":
+        if parts[-1].startswith("btl_"):
+            return "battle"
         return next((s for s in rename.OVERLAYS if parts[-1].startswith(s)), None)
     return None
 

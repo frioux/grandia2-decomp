@@ -117,7 +117,7 @@ extern ChrTrail *gPartyTrail;
 extern f32 gMemberPartPosition[];
 extern void FldObjMoveToDirect(FieldActor *m, void *to, s32 flags, f32 time);
 extern void FldObjMoveVelocityDirect(FieldActor *m, void *to, s32 flags, f32 time);
-extern void FldMoveCmdLightMove(NJS_VECTOR *position, f32 time);
+extern void FldMoveCmdCameraMove(NJS_VECTOR *position, f32 time);
 extern f32 ChrModelMotionLastFrame(FieldActorModel *model, s32 motion);
 extern s32 ChrMotIsEnd(FieldActorModel *model);
 extern f32 fldMoveJumpVelX;
@@ -1953,7 +1953,7 @@ void PartyMemberUpdateModel(FieldActor *m, s32 order) {
                     at.y = model->pos[1] + 180.0f;
                     at.z = model->pos[2];
                     CamLockSet(0, 1);
-                    FldMoveCmdLightMove(&at, 5.0f);
+                    FldMoveCmdCameraMove(&at, 5.0f);
                 }
             } else {
                 ObjSetMotionNumberPartyModel(model, 5);
@@ -2011,7 +2011,7 @@ void PartyMemberUpdateModel(FieldActor *m, s32 order) {
                     at.y += model->pos[1] + 180.0f;
                     at.z += model->pos[2];
                     CamLockSet(0, 1);
-                    FldMoveCmdLightMove(&at, 5.0f);
+                    FldMoveCmdCameraMove(&at, 5.0f);
                 }
                 break;
             }

@@ -25,7 +25,7 @@ void FldRainStart(void *);
 void FldRainGetSetup(RainSetup *, f32 *);
 void FldRainSetSetup(RainSetup *, s32);
 void FldRainUpdate(void);
-void FldRainSetFlags(void *, s32);
+void FldRainSetLook(void *, s32);
 void FldRainFree(void);
 
 /* fades models to an alpha, holds it and fades on; notes where each starts and ends */
@@ -295,7 +295,7 @@ void OccRainForward(OccEntry *o) {
             FldRainSetSetup(&setup, 0x2000);
         }
         if (o->flags & OCC_OPTION_1) {
-            FldRainSetFlags(s->flags, 0xFFFF);
+            FldRainSetLook(s->flags, 0xFFFF);
         }
         break;
     case OCC_RAIN_STOP:
@@ -314,7 +314,7 @@ void OccRainForward(OccEntry *o) {
         setup.v[13] = s->fall;
         FldRainSetSetup(&setup, 0xFFFF);
         if (o->flags & OCC_OPTION_1) {
-            FldRainSetFlags(o->params.rain.flags, 0xFFFF);
+            FldRainSetLook(o->params.rain.flags, 0xFFFF);
         }
         break;
     }
