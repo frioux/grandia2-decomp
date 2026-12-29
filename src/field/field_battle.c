@@ -3,96 +3,31 @@
 #include "slots.h"
 #include "field_read.h"
 #include "field_heap.h"
-
-typedef struct {
-    s32 pad0;
-    u8 *model;
-    u8 *motion;
-} Model;
-
-typedef struct {
-    u8 unk0[0x3C];
-    Model *info;
-} Body;
-
-typedef struct {
-    u8 unk0[0x2];
-    s16 id;
-    u8 unk4[0x20];
-    Body *body;
-} Actor;
+#include "field_tenant.h"
+#include "field_party.h"
+#include "field_mdlpool.h"
+#include "field_light.h"
+#include "field_map.h"
+#include "field_camera.h"
+#include "field_save.h"
 
 typedef struct {
     s32 id;
-    void *model;
-    const u8 *motion;
+    NJS_OBJECT *tree;
+    TexList *textures;
 } BattleMember;
 
+/* one kind of enemy: its model and the motions its other forms need */
 typedef struct {
     s32 id;
     s32 count;
-    void *model;
-    void *motion;
-    void *extra1Model;
-    void *extra1Motion;
-    void *extra2Model;
-    void *extra2Motion;
+    NJS_OBJECT *tree;
+    TexList *textures;
+    void *motion1;
+    void *shape1;
+    void *motion2;
+    void *shape2;
 } BattleGroup;
-
-/* what the field hands the battle overlay: FieldBattleParamsFill fills it */
-typedef struct {
-    s32 memberCount;
-    BattleMember members[4];
-    s32 groupCount;
-    BattleGroup groups[4];
-    s32 unkB8;
-    s32 sounds[0x46];
-    void *unk1D4;
-    void *unk1D8;
-    s32 unk1DC;
-    s32 result;
-    s32 data[9];
-    void *save;
-    s32 unk20C;
-    s32 unk210;
-    s32 unk214[3];
-    void *files;
-    s32 unk224;
-} BattleParams;
-
-/* one of the four kinds of monster an encounter brings */
-typedef struct {
-    s16 id;
-    u8 unk2[0x2];
-    u8 count;
-    u8 unk5[0x3];
-    Body *body;
-    u8 unkC[0x4];
-} MonsterEntry;
-
-typedef struct {
-    s16 id;
-    u8 unk2[0x6];
-    s16 flag;
-    u8 unkA[0xA];
-    MonsterEntry entries[4];
-} MonsterGroup;
-
-/* the field's record of the monsters that were met */
-typedef struct {
-    u8 unk0[0x8];
-    u16 flags;
-    u8 unkA[0x2];
-    s32 enemy;
-    u8 unk10[0x3C];
-    MonsterGroup *group;
-} Encounter;
-
-typedef struct {
-    u8 unk0[0x10];
-    s32 battles;
-    s32 wins;
-} SaveData;
 
 typedef struct {
     f32 x;
@@ -100,38 +35,52 @@ typedef struct {
     f32 z;
 } Vec;
 
+/* What the field hands the battle overlay; FieldBattleParamsFill fills it.
+ * The overlay's view of it is BtlHandoff (include/btl_handoff.h). */
 typedef struct {
-    u8 unk0[0x10];
-    Vec position;
-    u8 unk1C[0x20];
-    f32 zoom;
-} Camera;
+    s32 memberCount;
+    BattleMember members[4];
+    s32 groupCount;
+    BattleGroup groups[4];
+    TexList *commonTextures;    /* of the treasure pool's models */
+    NJS_OBJECT *commonTrees[70]; /* by model number */
+    TexList *faceTextures;
+    TexList *menuTextures;
+    s32 formation;
+    s32 result;
+    void *tables[9];            /* the members', items' and skills' tables */
+    SaveStatus *save;
+    s32 sky;
+    void *font;
+    s32 mapBattle[3];           /* MapConfig's */
+    void *buffer;
+    void *fontMargins;
+} BattleParams;
 
 /* the name orders the registers of FieldStateBattle */
 extern void *gBattleBuffer;
 extern s32 EvtScnrFlagGet(s32);
-extern Actor *PartyMemberGet(s32);
-extern u8 *FldCamConfigGet(void);
-extern Model *FldTreasureModelFindById(s32);
-extern Model *ChrModelFindMotion(Body *, s32);
+extern FieldActor *PartyMemberGet(s32);
+extern MapConfig *FldCamConfigGet(void);
+extern PoolModel *FldTreasureModelFindById(s32);
+extern ChrMotionEntry *ChrModelFindMotion(ChrModel *, s32);
 extern s32 FldSkyParamsGet(void);
 extern BattleParams *gBattleParams;
-extern s32 gFontGlyphData;
-extern s32 gFontGlyphMargins;
-extern u8 msgFaceTexList[];
-extern u8 gMenuTexList[];
-extern SaveData *gSaveData;
-extern s32 gMemberStartTable;
-extern s32 gMembers;
-extern s32 gMemberLevelTable;
-extern s32 gItemTable;
-extern s32 gSkillBookTable;
-extern s32 gSetSkillBookTable;
-extern s32 gSkillTable;
-extern s32 gMemberSkillTable;
-extern s32 gSetSkillTable;
+extern void *gFontGlyphData;
+extern void *gFontGlyphMargins;
+extern TexList msgFaceTexList;
+extern TexList gMenuTexList;
+extern u8 *gMemberStartTable;
+extern u8 *gMembers;
+extern u8 *gMemberLevelTable;
+extern u8 *gItemTable;
+extern u8 *gSkillBookTable;
+extern u8 *gSetSkillBookTable;
+extern u8 *gSkillTable;
+extern u8 *gMemberSkillTable;
+extern u8 *gSetSkillTable;
 extern void FieldSetState(s32);
-extern Encounter *gBattleEncounter;
+extern TenantChr *gBattleEncounter;
 extern char gBattleProgramFileName[];
 extern s32 gFieldProgramDir;
 extern s32 gBattleProgramFile;
@@ -192,15 +141,13 @@ extern void OccRotToVecStub(Vec *, Vec *);
 extern void OccVecToRotStub(Vec *, Vec *);
 extern void FldMoveCmdFadeColor(s32, s32);
 extern void FieldDraw(void);
-extern s32 CamScrExec(s32, u8 *, s32);
-extern Camera *FldPointLightFindById(s32);
+extern s32 CamScrExec(s32, FieldCamera *, s32);
 extern void FadeSet(u32, f32);
 extern s32 gFieldBattleTransitionKind;
 extern s32 gFieldDrawSuppressed;
 extern s32 gFieldBattleTransitionFrame;
 extern s32 gBattleTransitionCamScript;
 extern s32 gBattleTransitionCamScriptAlt;
-extern u8 camField[];
 extern f32 gBattleTransitionSavedAngle[2];
 extern f32 gBattleTransitionSavedColor;
 extern f32 gBattleTransitionSavedColorAlt;
@@ -216,10 +163,10 @@ void FieldBattleParamsFree(void) {
 void FieldBattleStub(void) {
 }
 
-/* fills the block the battle overlay is given */
-void FieldBattleParamsFill(Encounter *encounter) {
-    MonsterGroup *group;
-    MonsterEntry *entry;
+/* fills the block the battle overlay is given, for the fight with `enemy` */
+void FieldBattleParamsFill(TenantChr *enemy) {
+    TenantRecord *record;
+    TenantPart *part;
     s32 groups;
     s32 count;
     s32 i;
@@ -227,84 +174,84 @@ void FieldBattleParamsFill(Encounter *encounter) {
     count = 0;
     gBattleParams->memberCount = 4;
     for (i = 0; i < 4; i++) {
-        Actor *actor = PartyMemberGet(i);
+        FieldActor *actor = PartyMemberGet(i);
 
-        if (actor != 0 && EvtScnrFlagGet((u16)(actor->id + 0x84F)) == 0) {
-            gBattleParams->members[count].id = actor->id;
-            gBattleParams->members[count].model = actor->body->info->model;
-            gBattleParams->members[count].motion = actor->body->info->motion;
+        if (actor != 0 && EvtScnrFlagGet((u16)(actor->chrNo + 0x84F)) == 0) {
+            gBattleParams->members[count].id = actor->chrNo;
+            gBattleParams->members[count].tree = actor->model->source->tree;
+            gBattleParams->members[count].textures = actor->model->source->textures;
             count++;
         }
     }
     gBattleParams->memberCount = count;
-    group = encounter->group;
-    gBattleParams->unk1DC = group->id;
+    record = enemy->record;
+    gBattleParams->formation = record->formation;
     gBattleParams->groupCount = 4;
     groups = 0;
-    for (i = 0, entry = group->entries; i < 4; i++, entry++) {
-        Body *body = entry->body;
-        Model *part;
+    for (i = 0, part = record->parts; i < 4; i++, part++) {
+        ChrModel *model = part->model;
+        ChrMotionEntry *entry;
         BattleGroup *to;
 
-        if (body != 0) {
+        if (model != 0) {
             to = &gBattleParams->groups[i];
-            to->id = entry->id;
-            to->count = entry->count;
-            to->model = body->info->model;
-            to->motion = body->info->motion;
-            part = ChrModelFindMotion(body, 1);
-            to->extra1Model = part->model;
-            to->extra1Motion = part->motion;
-            part = ChrModelFindMotion(body, 2);
-            to->extra2Model = 0;
-            to->extra2Motion = 0;
-            if (part != 0 || (part = ChrModelFindMotion(body, 3)) != 0) {
-                to->extra2Model = part->model;
-                to->extra2Motion = part->motion;
+            to->id = (s16)part->motion;
+            to->count = part->curType;
+            to->tree = model->source->tree;
+            to->textures = model->source->textures;
+            entry = ChrModelFindMotion(model, 1);
+            to->motion1 = entry->motion;
+            to->shape1 = entry->shape;
+            entry = ChrModelFindMotion(model, 2);
+            to->motion2 = 0;
+            to->shape2 = 0;
+            if (entry != 0 || (entry = ChrModelFindMotion(model, 3)) != 0) {
+                to->motion2 = entry->motion;
+                to->shape2 = entry->shape;
             }
             groups++;
         }
     }
     gBattleParams->groupCount = groups;
-    gBattleParams->unkB8 = FldTreasureModelFindById(1)->motion;
-    for (i = 0; i < 0x46; i++) {
-        Model *sound = FldTreasureModelFindById(i);
+    gBattleParams->commonTextures = FldTreasureModelFindById(1)->textures;
+    for (i = 0; i < 70; i++) {
+        PoolModel *common = FldTreasureModelFindById(i);
 
-        if (sound == 0) {
-            gBattleParams->sounds[i] = 0;
+        if (common == 0) {
+            gBattleParams->commonTrees[i] = 0;
         } else {
-            gBattleParams->sounds[i] = sound->model;
+            gBattleParams->commonTrees[i] = common->tree;
         }
     }
 
-    gBattleParams->unk1D4 = msgFaceTexList;
-    gBattleParams->unk1D8 = gMenuTexList;
-    gBattleParams->data[0] = gMemberStartTable;
-    gBattleParams->data[1] = gMembers;
-    gBattleParams->data[2] = gMemberLevelTable;
-    gBattleParams->data[3] = gItemTable;
-    gBattleParams->data[4] = gSkillBookTable;
-    gBattleParams->data[5] = gSetSkillBookTable;
-    gBattleParams->data[6] = gSkillTable;
-    gBattleParams->data[7] = gMemberSkillTable;
-    gBattleParams->data[8] = gSetSkillTable;
+    gBattleParams->faceTextures = &msgFaceTexList;
+    gBattleParams->menuTextures = &gMenuTexList;
+    gBattleParams->tables[0] = gMemberStartTable;
+    gBattleParams->tables[1] = gMembers;
+    gBattleParams->tables[2] = gMemberLevelTable;
+    gBattleParams->tables[3] = gItemTable;
+    gBattleParams->tables[4] = gSkillBookTable;
+    gBattleParams->tables[5] = gSetSkillBookTable;
+    gBattleParams->tables[6] = gSkillTable;
+    gBattleParams->tables[7] = gMemberSkillTable;
+    gBattleParams->tables[8] = gSetSkillTable;
     gBattleParams->save = gSaveData;
-    gBattleParams->unk20C = FldSkyParamsGet();
-    gBattleParams->unk210 = gFontGlyphData;
+    gBattleParams->sky = FldSkyParamsGet();
+    gBattleParams->font = gFontGlyphData;
     {
-        s32 *from = (s32 *) (FldCamConfigGet() + 0x34);
+        s32 *from = FldCamConfigGet()->battle;
 
         for (i = 0; i < 3; i++) {
-            gBattleParams->unk214[i] = from[i];
+            gBattleParams->mapBattle[i] = from[i];
         }
     }
-    gBattleParams->unk224 = gFontGlyphMargins;
+    gBattleParams->fontMargins = gFontGlyphMargins;
 }
 
-void FieldBattleStart(s32 arg0) {
+void FieldBattleStart(TenantChr *enemy) {
     FieldSetState(3);
-    FieldBattleParamsFill(arg0);
-    gBattleEncounter = arg0;
+    FieldBattleParamsFill(enemy);
+    gBattleEncounter = enemy;
 }
 
 static inline void ClearTo(s32 *word, s32 *end) {
@@ -348,7 +295,7 @@ void FieldBattleLoadTick(void) {
             gdFsReqRd32(gBattleProgramFile, gBattleProgramSectors, 0x108000);
         }
     } else if (step == 1) {
-        s32 file = gBattleParams->unk1DC;
+        s32 file = gBattleParams->formation;
 
         gBattleDataRead = FieldReadStart(7, file ? file : step, FieldHeapAlloc);
         gBattleLoadStep++;
@@ -378,8 +325,8 @@ void FieldStateBattle(void) {
         FieldBattleProgramLoad();
         syMallocStat(&gFieldHeapFreeBeforeBattle, &gFieldHeapLargestBeforeBattle);
         FldBgReset();
-        if (++gSaveData->battles > 9999998) {
-            gSaveData->battles = 9999999;
+        if (++gSaveData->encounters > 9999998) {
+            gSaveData->encounters = 9999999;
         }
         MenuFreeTextures(6);
         FieldMapFreeKeptFiles();
@@ -423,7 +370,7 @@ void FieldStateBattle(void) {
         }
         SndFree(SndGetStreamHandle());
         gChrTenantIconShown = 0;
-        gBattleParams->files = gBattleBuffer;
+        gBattleParams->buffer = gBattleBuffer;
         gBattleLoadStep = 0;
         gFieldBattleCounter = 0;
         gFieldBattleStep++;
@@ -479,9 +426,9 @@ void FieldStateBattle(void) {
         gFieldBattleStep++;
         break;
         case 4: {
-            s32 enemy;
+            s32 survivor;
             s32 count;
-            MonsterGroup *group;
+            TenantRecord *record;
 
             i = 0;
             (*(void (**)(s32, s32)) func_002510C0_4Slot)(0xF, 6);
@@ -490,35 +437,35 @@ void FieldStateBattle(void) {
             MenuTextReset();
             MenuLoadFaceTextures(0);
             gdFsSetDir(gFieldMapDir);
-            enemy = 0;
-            group = gBattleEncounter->group;
+            survivor = 0;
+            record = gBattleEncounter->record;
             gFieldBattleCounter = 0;
             for (; i < gBattleParams->groupCount; i++) {
-                if (group->entries[i].body != 0 && (count = gBattleParams->groups[i].count) > 0) {
-                    enemy = (s32)group->entries[i].body;
+                if (record->parts[i].model != 0 && (count = gBattleParams->groups[i].count) > 0) {
+                    survivor = (s32)record->parts[i].model;
                     break;
                 }
             }
-            if (enemy == 0) {
-                gBattleEncounter->flags &= ~1;
+            if (survivor == 0) {
+                gBattleEncounter->flags &= ~TENANT_SHOWN;
             } else {
-                gBattleEncounter->enemy = enemy;
+                gBattleEncounter->model = (ChrModel *)survivor;
             }
             for (i = 0; i < gBattleParams->groupCount; i++) {
-                if (group->entries[i].body != 0) {
+                if (record->parts[i].model != 0) {
                     count = gBattleParams->groups[i].count;
 
-                    group->entries[i].count = count;
+                    record->parts[i].curType = count;
                     gFieldBattleCounter += count;
 
                 }
             }
             if (gFieldBattleCounter == 0) {
-                gBattleEncounter->flags &= ~3;
+                gBattleEncounter->flags &= ~(TENANT_SHOWN | TENANT_ACTIVE);
                 /* matching quirk: the do/while */
                 do {
-                    s16 id = group->flag;
-                    u16 flag = group->flag;
+                    s16 id = record->flagId;
+                    u16 flag = record->flagId;
                     if (id != 0) {
                         if (id <= 1000) {
                             EvtScnrFlagSet((u16)(flag + 0xF80), 1);
@@ -528,8 +475,9 @@ void FieldStateBattle(void) {
                     }
                 } while (0);
             } else {
-                if (++gSaveData->wins > 9999998) {
-                    gSaveData->wins = 9999999;
+                /* enemies are left: the party ran */
+                if (++gSaveData->escapes > 9999998) {
+                    gSaveData->escapes = 9999999;
                 }
             }
             gFieldBattleStep++;
@@ -559,8 +507,8 @@ void FieldStateBattle(void) {
 
 /* loads a program to 0x108000, runs it with the battle's parameters and goes
    to the title program when its answer says so */
-s32 FieldRunProgram(s32 arg0) {
-    u32 (*program)(s32, u8 *) = (u32 (*)(s32, u8 *)) 0x108000;
+s32 FieldRunProgram(s32 which) {
+    u32 (*program)(s32, BattleParams *) = (u32 (*)(s32, BattleParams *)) 0x108000;
     s32 info[2];
     s32 file = FieldGdFsOpen(gFieldRunProgramFileName, gFieldProgramDir);
     u32 result;
@@ -573,7 +521,7 @@ s32 FieldRunProgram(s32 arg0) {
         ClearTo((s32 *) ((info[1] << 11) + (s32) program), (s32 *) 0x178000);
         FlushCache(0);
         FlushCache(2);
-        result = program(arg0 | 0x8000, gBattleParams);
+        result = program(which | 0x8000, gBattleParams);
         FieldVSyncInstall();
         switch ((result >> 16) & 0xFFF) {
         case 0:
@@ -587,24 +535,26 @@ s32 FieldRunProgram(s32 arg0) {
     }
 }
 
-void FieldCallProgram(s32 arg0) {
+void FieldCallProgram(s32 which) {
     MenuFreeTextures(0x10);
-    FieldRunProgram(arg0);
+    FieldRunProgram(which);
     MenuSetupStatusLabels();
 }
 
-/* the effect between the field and a battle, one of five chosen by
-   gFieldBattleTransitionKind; 1 when it has finished */
+/* The effect between the field and a battle, chosen by
+   gFieldBattleTransitionKind: a camera script (0, 1), the sun swinging round
+   (2) or light 1 flaring (3) while the screen fades, or else the zoom of
+   field_transition.c. 1 when it has finished. */
 s32 FieldBattleTransitionTick(void) {
     Vec offset;
     Vec angle;
-    Camera *camera;
+    FieldLight *light;
 
     if (gFieldBattleTransitionKind < 4) {
         FieldDraw();
         switch (gFieldBattleTransitionKind) {
         case 0:
-            gBattleTransitionCamScript = CamScrExec(gBattleTransitionCamScript, camField, 0);
+            gBattleTransitionCamScript = CamScrExec(gBattleTransitionCamScript, &camField, 0);
             if (gFieldBattleTransitionFrame == 15) {
                 FadeSet(0, 0.0f);
                 FldMoveCmdFadeLevel(30, 1.0f);
@@ -617,7 +567,7 @@ s32 FieldBattleTransitionTick(void) {
             }
             break;
         case 1:
-            gBattleTransitionCamScriptAlt = CamScrExec(gBattleTransitionCamScriptAlt, camField, 0);
+            gBattleTransitionCamScriptAlt = CamScrExec(gBattleTransitionCamScriptAlt, &camField, 0);
             if (gFieldBattleTransitionFrame == 15) {
                 FadeSet(0, 0.0f);
                 FldMoveCmdFadeLevel(30, 1.0f);
@@ -630,22 +580,22 @@ s32 FieldBattleTransitionTick(void) {
             }
             break;
         case 2:
-            camera = FldPointLightFindById(2);
-            offset.x = -camera->position.x;
-            offset.y = -camera->position.y;
-            offset.z = -camera->position.z;
+            light = FldPointLightFindById(2);
+            offset.x = -light->direction[0];
+            offset.y = -light->direction[1];
+            offset.z = -light->direction[2];
             OccRotToVecStub(&offset, &angle);
             if (gFieldBattleTransitionFrame == 0) {
                 gBattleTransitionSavedAngle[0] = angle.x;
                 gBattleTransitionSavedAngle[1] = angle.y;
-                gBattleTransitionSavedColor = camera->zoom;
+                gBattleTransitionSavedColor = light->intensity[0];
             }
-            camera->zoom += 0.07f;
+            light->intensity[0] += 0.07f;
             angle.y += gFieldBattleTransitionFrame * 3;
             OccVecToRotStub(&angle, &offset);
-            camera->position.x = offset.x;
-            camera->position.y = offset.y;
-            camera->position.z = offset.z;
+            light->direction[0] = offset.x;
+            light->direction[1] = offset.y;
+            light->direction[2] = offset.z;
             if (gFieldBattleTransitionFrame == 15) {
                 FadeSet(0xFFFFFF, 0.0f);
                 FldMoveCmdFadeLevel(30, 1.0f);
@@ -656,20 +606,20 @@ s32 FieldBattleTransitionTick(void) {
             gFieldBattleTransitionFrame++;
             if (gFieldBattleTransitionFrame > 60) {
                 OccVecToRotStub((Vec *) gBattleTransitionSavedAngle, &offset);
-                camera->position.x = offset.x;
+                light->direction[0] = offset.x;
                 gFieldBattleTransitionFrame = 0;
-                camera->position.y = offset.y;
-                camera->position.z = offset.z;
-                camera->zoom = gBattleTransitionSavedColor;
+                light->direction[1] = offset.y;
+                light->direction[2] = offset.z;
+                light->intensity[0] = gBattleTransitionSavedColor;
                 return 1;
             }
             break;
         case 3:
-            camera = FldPointLightFindById(1);
+            light = FldPointLightFindById(1);
             if (gFieldBattleTransitionFrame == 0) {
-                gBattleTransitionSavedColorAlt = camera->zoom;
+                gBattleTransitionSavedColorAlt = light->intensity[0];
             }
-            camera->zoom += 0.08f;
+            light->intensity[0] += 0.08f;
             if (gFieldBattleTransitionFrame == 15) {
                 FadeSet(0xFFFFFF, 0.0f);
                 FldMoveCmdFadeLevel(30, 1.0f);
@@ -680,7 +630,7 @@ s32 FieldBattleTransitionTick(void) {
             gFieldBattleTransitionFrame++;
             if (gFieldBattleTransitionFrame > 60) {
                 gFieldBattleTransitionFrame = 0;
-                camera->zoom = gBattleTransitionSavedColorAlt;
+                light->intensity[0] = gBattleTransitionSavedColorAlt;
                 return 1;
             }
             break;

@@ -2,16 +2,9 @@
 #include "common.h"
 #include "slots.h"
 #include "field_stream.h"
+#include "card.h"
 
-typedef struct {
-    u16 unk0;
-    u8 unk2;
-    u8 unk3;
-    u8 unk4;
-    u8 unk5;
-    u8 unk6;
-    u8 unk7;
-} Stamp;
+typedef CardDate Stamp; /* what mcSaveStart is declared with in slots.h */
 
 extern s32 gMcInitResult;
 extern volatile s32 gMcMountArea;
@@ -39,7 +32,7 @@ extern void TextDrawSjisProportional(s8 *, u8 *, s32, s32);
 void McCallbacksInit(void);
 s32 McWorkReset(s32 slot);
 s32 McEventCallback(s32 slot, s32 command, s32 value);
-s32 McProgressCallback(s32 slot, s32 arg1, s32 a, s32 b);
+s32 McProgressCallback(s32 slot, s32 what, s32 done, s32 total);
 
 void McInit(void) {
     (*(s32 (**)(u8 *, s32, s32)) memsetSlot)(gMcWork, 0, 0xB8);
@@ -56,27 +49,27 @@ FieldStream *McGetWork(s32 slot) {
     return &gMcWork[slot];
 }
 
-s32 McRead(s32 arg0, s32 arg1, s32 arg2) {
+s32 McRead(s32 slot, s32 name, s32 data) {
     s32 size = (*(s32 (**)(void))mcGetFileSizeSlot)();
     s32 result = -1;
 
     if (size > 0) {
-        result = mcReadStart(arg0, arg1, arg2, size);
+        result = mcReadStart(slot, name, data, size);
     }
     return result;
 }
 
 void McSaveStartDated(s32 a, s32 b, s32 c, s32 d) {
-    Stamp stamp;
-    Stamp copy;
-    (*((void (**)(Stamp *)) syRtcGetDateSlot))(&stamp);
-    copy.unk2 = stamp.unk2;
-    copy.unk3 = stamp.unk3;
-    copy.unk4 = stamp.unk4;
-    copy.unk5 = stamp.unk5;
-    copy.unk6 = stamp.unk6;
-    copy.unk7 = stamp.unk7;
-    copy.unk0 = stamp.unk0;
+    CardDate stamp;
+    CardDate copy;
+    syRtcGetDate(&stamp);
+    copy.month = stamp.month;
+    copy.day = stamp.day;
+    copy.hour = stamp.hour;
+    copy.minute = stamp.minute;
+    copy.second = stamp.second;
+    copy.pad7 = stamp.pad7;
+    copy.year = stamp.year;
     mcSaveStart(a, b, c, d, &copy, 0x80000000);
 }
 
@@ -116,9 +109,9 @@ s32 McUnmount(s32 slot) {
 s32 McWorkReset(s32 slot) {
     FieldStream *stream = &gMcWork[slot];
 
-    stream->unk8 = 0;
-    stream->unkC = 0;
-    stream->unk10 = 0;
+    stream->progress = 0;
+    stream->total = 0;
+    stream->working = 0;
     stream->command = 0;
     stream->done = 0;
     stream->buffer = NULL;
@@ -163,19 +156,19 @@ char *McErrorString(s32 code) {
     }
 }
 
-s32 *McOperationName(s32 arg0) {
-    switch (arg0) {
-    case 1:
+s32 *McOperationName(s32 operation) {
+    switch (operation) {
+    case MC_DONE_MOUNT:
         return STR_00244960;
-    case 2:
+    case MC_DONE_REMOVED:
         return STR_00244970;
-    case 3:
+    case MC_DONE_FORMAT:
         return STR_00244980;
     case 7:
         return STR_00244990;
-    case 11:
+    case MC_DONE_READ:
         return STR_002449A0;
-    case 12:
+    case MC_DONE_SAVE:
         return STR_002449B0;
     default:
         return STR_002449C0;
@@ -196,7 +189,7 @@ s32 McEventCallback(s32 slot, s32 command, s32 value) {
         stream->bufferSize = (value << 9) + 0x20;
         stream->sectors = value;
         break;
-    case 1:
+    case MC_DONE_MOUNT:
         if (value == 0) {
             stream->command = command;
             if (mcGetDiskInfo(slot, stream->status) == 0) {
@@ -205,7 +198,7 @@ s32 McEventCallback(s32 slot, s32 command, s32 value) {
             stream->value = 0;
         }
         break;
-    case 2:
+    case MC_DONE_REMOVED:
         if (stream->buffer != NULL) {
             stream->buffer = NULL;
         }
@@ -217,16 +210,16 @@ s32 McEventCallback(s32 slot, s32 command, s32 value) {
         stream->value = value;
         break;
     }
-    stream->unk10 = 0;
+    stream->working = 0;
     return 0;
 }
 
-s32 McProgressCallback(s32 slot, s32 arg1, s32 a, s32 b) {
+s32 McProgressCallback(s32 slot, s32 what, s32 done, s32 total) {
     FieldStream *stream = &gMcWork[slot];
 
-    stream->unk8 = b >= a ? a : b;
-    stream->unkC = b;
-    stream->unk10 = arg1;
+    stream->progress = total >= done ? done : total;
+    stream->total = total;
+    stream->working = what;
     return 0;
 }
 
