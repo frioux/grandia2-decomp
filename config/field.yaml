@@ -651,7 +651,7 @@ segments:
       - [0x053EF0, c, 1CBEF0]
       - [0x053F68, c, 1CBF68]
       - [0x054380, c, 1CC380]
-      - [0x054400, asm, 1CC400]
+      - [0x054400, c, 1CC400]
       - [0x054AD0, c, 1CCAD0]
       - [0x054B18, c, 1CCB18]
       - [0x054CA8, c, 1CCCA8]
