@@ -7,6 +7,7 @@
 #include "btl_draw.h"
 #include "btl_files.h"
 #include "btl_unit.h"
+#include "btl_move.h"
 
 /* the kinds of a chunk of points */
 #define CHUNK_POINTS 0x29           /* place and normal */
@@ -20,8 +21,6 @@
 #define DIRECTION(x, z) ANGLE_OF(atan2f(x, z))
 
 extern void ModelCalcBounds(NJS_OBJECT *model, f32 *min, f32 *max);
-extern void BtlUnitMoveStateInit(void);
-extern void BtlPathDebugDraw(void);
 extern u8 btlDebugFlags;
 extern char D_00167BF8[];
 

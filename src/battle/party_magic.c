@@ -75,7 +75,6 @@ extern void EffectAdvanceStep(void);
 extern s32 BtlMotionEventFind(Actor *, s32, s32 *);
 extern void EffectLoad(s32, Actor *, f32);
 extern void MessageShow(u8 *, s32, s32);
-extern void BattleFree(void *);
 extern s32 *btlReadBuffer;
 extern Move *gPartyMoves;
 extern f32 btlUnitMpCostRate[];

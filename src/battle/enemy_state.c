@@ -7,6 +7,7 @@
 #include "btl_hit.h"
 #include "btl_sound.h"
 #include "btl_fx.h"
+#include "btl_move.h"
 
 #undef ANGLE
 #define ANGLE(x, z) ((s32)((double)atan2f(x, z) * 65536.0 / 6.283184))
@@ -35,7 +36,6 @@ extern s32 AiPickTarget(Actor *, s32, s32);
 extern void BtlMotionSetTime(Actor *, f32);
 extern f32 BtlMotionKeyTime(Actor *, s32, s32);
 extern s32 BtlUnitMoveToward(Actor *, ActorVec *, s32, f32, f32);
-extern s32 BtlUnitMoveDir(Actor *, s32, s32, f32);
 extern s32 BtlUnitTurnToTarget(Actor *);
 extern void AiEnemyChooseCommand(Actor *, s32);
 extern s32 btlHitStoredDamage;

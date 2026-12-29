@@ -11,13 +11,14 @@ modules (`BTL_*`), which is something else.
 | 108000–108450 | (assembly) | start-up stub |
 | 108450–109770 | `btl_main` | main function, set up, vertical blank, fog, loading, the frame loop, exit |
 | 109770–10AE68 | `btl_setup` | freeing memory, the battle's set up, party and enemy records, results, level ups |
-| 10AE68–10BAF0 | `btl_util` | sort and key lists, colour conversion, segment intersection |
+| 10AE68–10BAF0 | `btl_util` | lists of points for drawing, colours, lines and circles on the ground |
 | 10BAF0–10C048 | `btl_number` | numbers drawn with digit sprites |
 | 10C048–10D310 | `btl_unit_util` | motion events and times, turning, attack reach, open spots, area targets |
 | 10D310–10D8F0 | `model_util` | vector length, how solid units are drawn, a model's bounds, swapping and hiding nodes |
 | 10D8F0–10DC80 | `model_points` | a unit's model points, finding nodes, texture numbers |
 | 10DC80–10E350 | `btl_draw` | 2D drawing, projecting a point |
 | 10E350–10E890 | `dbg_menu` | the debug menu's cursor and toggles |
+| 10E890–10F378 | `export_table` | the table that the loaded programs call the battle through |
 | 10F378–10F648 | `battle_pool` | the battle's own memory pool |
 | 10F648–10FA90 | `btl_pack` | POF0 relocation, chunk files, texture lists, pack entries |
 | 10FA90–110C30 | `btl_sound` | the sounds: loading the banks, playing effects, music and voices, the listener at the camera, and the debug page that plays them by number |
@@ -42,6 +43,7 @@ modules (`BTL_*`), which is something else.
 | 125068–1259E8 | `env_shadow` | ground shadows |
 | 1259E8–128328 | `camera` | the camera's shots, the move between views, the shake (`include/btl_camera.h`) |
 | 128328–128FB0 | `dbg_camera` | debug menu: the camera's page |
+| 128FB0–12A910 | `unit_move` | walking: round the units in the way, up to a target, in a direction; what the debug menu draws of it |
 | 12A910–12BB50 | `env_stage` | the stage: loading, its textures, what of it the camera sees, drawing it |
 | 12BB50–12C1D8 | `env_sky` | the sky |
 | 12C1D8–12D040 | `fx_dust` | dust from the ground: single puffs, rings and sprays |

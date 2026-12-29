@@ -1,5 +1,6 @@
-/* Writes the table at 0x108050 that the loaded programs call through
-   (docs/battle-modules.md): functions, then pointers to variables. */
+/* Writes the table at 0x108050 that the loaded programs call the battle through
+ * (docs/battle-modules.md): functions, then pointers to variables. Only the
+ * addresses matter here, so nothing has its type. */
 #include "common.h"
 
 extern void ArchiveRead(void);
@@ -299,31 +300,32 @@ void ExportTableInit(void) {
     *calls++ = BtlCamShakeSetMoviePos;
     *calls++ = BtlHudComboPopupAdd;
     *calls++ = BtlChrStartRecovery;
+    *calls++ = BtlEnemyStartRecovery;
+    *calls++ = SoundSetVolume;
+    *calls++ = SePlay;
+    *calls++ = BankLoadAsync;
+    *calls++ = ModelNodeGet;
+    *calls++ = ModelTexIdAdd;
+    *calls++ = SePlayEx;
+    *calls++ = VoicePlayStream;
+    *calls++ = VoicePlayStored;
+    *calls++ = ArchiveReadAsync;
+    *calls++ = ArchiveRead;
+
     vars = btlExportVarTable;
     vars += 3;
     *vars++ = btlVblankCount;
-    *calls++ = BtlEnemyStartRecovery;
     *vars++ = btlFrameCount;
-    *calls++ = SoundSetVolume;
     *vars++ = gItems;
-    *calls++ = SePlay;
     vars += 1;
     *vars++ = gPartyMoves;
-    *calls++ = BankLoadAsync;
     *vars++ = btlOptions;
-    *calls++ = ModelNodeGet;
     *vars++ = btlStageSetup;
-    *calls++ = ModelTexIdAdd;
     *vars++ = btlUnits;
-    *calls++ = SePlayEx;
     vars += 2;
     *vars++ = btlParty;
-    *calls++ = VoicePlayStream;
     *vars++ = btlEnemies;
-    *calls++ = VoicePlayStored;
     *vars++ = btlPartyLeft;
-    calls[0] = ArchiveReadAsync;
-    calls[1] = ArchiveRead;
     *vars++ = btlEnemiesLeft;
     *vars++ = btlCameraShot;
     *vars++ = btlMoviePlayer;
@@ -363,5 +365,5 @@ void ExportTableInit(void) {
     *vars++ = btlMoveVoices;
     *vars++ = btlUnitMpCostRate;
     *vars++ = btlUnitCastBonus;
-    vars[0] = btlFxTexList;
+    *vars++ = btlFxTexList;
 }

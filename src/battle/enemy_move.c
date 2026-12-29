@@ -6,6 +6,8 @@
 #include "btl_env.h"
 #include "btl_sound.h"
 #include "btl_files.h"
+#include "btl_fx.h"
+#include "btl_move.h"
 
 typedef struct {
     f32 x;
@@ -56,11 +58,8 @@ typedef struct {
     s32 pending;
 } LoadWork;
 
-extern void FxCastAuraStart(Actor *);
 extern void BtlUnitTurnToTarget(Actor *);
 extern void MessageShow(u8 *text, s32 length, s32 frames);
-extern s32 BtlUnitApproachTarget(Actor *);
-extern void FxFailLabelShow(Actor *, f32);
 extern s32 BtlMotionEventFind(Actor *, s32, s32 *);
 extern s32 BtlUnitAttackReaches(Actor *);
 extern void UnitHitReaction(Actor *, s32, s32, f32);
@@ -69,7 +68,6 @@ extern void BtlFindOpenSpots(Point *, s32);
 extern f32 BtlMotionKeyTime(Actor *, s32, s32);
 extern void EffectLoad(s32, Actor *, f32);
 extern void EffectAdvanceStep(void);
-extern void BattleFree(void *);
 extern void *btlReadBuffer;
 
 void EnemyCastMotionLoad(Actor *actor);

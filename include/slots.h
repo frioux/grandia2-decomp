@@ -507,6 +507,7 @@
 #define njDrawTriangle2DSlot 0x100648
 #define njDrawTriangle2D ((void (*)(void *, s32, f32, u32))*(s32 *)njDrawTriangle2DSlot)
 #define njDrawTriangle3DSlot 0x10064C
+#define njDrawTriangle3D ((void (*)(void *, s32, u32))*(s32 *)njDrawTriangle3DSlot)
 #define thSetFadeAlphaSlot 0x100650
 #define thSetFadeAlpha ((void (*)(f32))*(s32 *)thSetFadeAlphaSlot)
 #define func_00258FB8Slot 0x100654

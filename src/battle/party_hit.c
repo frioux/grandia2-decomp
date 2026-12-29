@@ -8,6 +8,7 @@
 #include "btl_hit.h"
 #include "btl_sound.h"
 #include "btl_camera.h"
+#include "btl_move.h"
 
 #define SIN(a) (njSin(a))
 #define COS(a) (njCos(a))
@@ -72,7 +73,6 @@ extern s32 btlUnitPendingReflect[];
 extern void ShakeOffset(Actor *actor, f32 x, f32 y, f32 z);
 extern s32 btlCharacterCries[];
 extern f32 btlUnitCounterChance[];
-extern s32 BtlUnitMoveDir(Actor *, s32, s32, f32);
 extern s32 BtlMotionEventFind(Actor *, s32, s32 *);
 extern void BtlHudComboPopupAdd(s32 index);
 extern Item *gItems;
@@ -93,7 +93,6 @@ extern f32 btlUnitEvadeCounterChance[];
 extern s32 BtlUnitAttackReaches(Actor *);
 extern void BtlFindOpenSpots(ActorVec *, s32);
 extern void FxAfterimageSnapshot(Actor *, s32, f32, f32, f32);
-extern void BtlUnitMoveClamped(Actor *, f32, f32);
 extern void PtclBtlDustSpawn(s32, s32, f32, f32);
 extern void BtlHudLabelMarkShow(Actor *);
 extern s32 AiPickTarget(Actor *, s32, s32);

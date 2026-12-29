@@ -7,6 +7,8 @@
 #include "btl_pad.h"
 #include "btl_sound.h"
 #include "btl_fx.h"
+#include "btl_move.h"
+#include "btl_unit.h"
 
 #define ANGLE(x, z) ((s32)((double)atan2f(x, z) * 65536.0 / 6.283184))
 #define RESET_MODEL(model)                                                                                             \
@@ -205,8 +207,6 @@ typedef struct {
 
 extern s32 btlActingUnit;
 extern s32 btlCameraFacingYaw;
-extern s32 BtlUnitMoveToward(Actor *, ActorVec *, s32, f32, f32);
-extern s32 BtlUnitMoveDir(Actor *, s32, s32, f32);
 extern s32 btlVictoryVariant;
 extern Arena btlCameraShot;
 extern s32 btlSpellPortraitStep;
@@ -214,15 +214,12 @@ extern f32 BtlMotionKeyTime(Actor *, s32, s32);
 extern void CameraStart(s32, s32, void *, void (*)(void));
 extern void BtlCamProcCircleBehind(void);
 extern void ResultOpen(s32);
-extern Point *UnitPartPosition(s32, s32);
 extern s32 BtlMotionEventFind(Actor *, s32, s32 *);
 extern Model *ModelNodeGet(void *, s32 *);
 extern void BtlUnitCalcModelPoints(Actor *, Point *, s32);
-extern void BtlUnitPartDispSet(Actor *, s32, s32);
 extern BtlTexList *btlVictoryPropTexList;
 /* an array of one pointer here: as a plain pointer VictoryMotionLoad orders its loads differently */
 extern s32 *btlReadBuffer[];
-extern Party btlParty[];
 extern void *btlExitBank;
 extern TexName btlResultPortraitTexNames[];
 extern BtlTexList btlResultPortraitTexList;
