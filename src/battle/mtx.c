@@ -114,7 +114,7 @@ void MtxRotateVec(s32 *args) {
     MtxRotateXYZ(args[0], args[1], args[2]);
 }
 
-void func_0015F6B8(s32 x, s32 y, s32 z) {
+void MtxRotateXYZForward(s32 x, s32 y, s32 z) {
     MtxRotateXYZ(x, y, z);
 }
 

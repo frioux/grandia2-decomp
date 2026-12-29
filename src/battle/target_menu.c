@@ -135,7 +135,7 @@ void BtlCmdMenuOpen(Actor *actor) {
     }
 }
 
-void func_001395F8(s32 cost) {
+void BtlTargetMenuSetCost(s32 cost) {
     CmdMenu *menu = *(CmdMenu **)0x1703A0;
 
     if (menu != 0) {
