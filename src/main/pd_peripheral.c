@@ -1,8 +1,5 @@
 /* The controllers (pd): setting them up, reading them and their actuators. */
-/* pd_pad.h gives callers a byte port; the definition takes a word */
-#define pdGetPeripheral pdGetPeripheralByByte
 #include "pd_pad.h"
-#undef pdGetPeripheral
 
 typedef struct {
     s16 state;

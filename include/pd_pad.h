@@ -25,7 +25,7 @@ typedef struct {
     PeripheralInfo *info;
 } Peripheral; /* size 0x34 */
 
-extern Peripheral *pdGetPeripheral(u8 port);
+extern Peripheral *pdGetPeripheral(u32 port);
 extern Peripheral *padGetPeripheral(void *owner);
 
 #endif
