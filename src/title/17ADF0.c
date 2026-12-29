@@ -11,18 +11,8 @@ typedef struct  {
     u8 unk35;
     u8 unk36[6];
 } Slot17ADF0;
-extern s32 D_00187C28;
 extern Slot17ADF0 *D_0018BA80;
 
-void CardClearFileList(void) {
-    Slot17ADF0 *new_var;
-    new_var = D_0018BA80;
-    if (D_00187C28 != 0) {
-        (*((s32 (**)(void *, s32, s32)) memsetSlot))(new_var, 0, 0x564);
-        return;
-    }
-    (*((s32 (**)()) memsetSlot))(new_var, 0, 0x258);
-}
 typedef struct  {
     u8 unk0[0x10];
     s32 time;
