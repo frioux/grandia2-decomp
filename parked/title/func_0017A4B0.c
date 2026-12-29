@@ -48,7 +48,7 @@ s32 func_0017A4B0(s32 port, s32 op, s32 arg) {
         break;
     default:
         card->result = arg;
-        (*(s32 (**)(s32, void *))0x10023C)(port, card->unk14);
+        ((s32 (*)(s32, void *)) (*((s32 *) 0x10023C)))(port, card->unk14);
         break;
     }
     card->unk10 = 0;

@@ -116,7 +116,7 @@ void func_0017C078(void) {
             request.sound = voice->sound;
             request.unk8 = 0;
             request.unkC = 0;
-            if ((*(s32 (**)(Stream183BC8 *))0x102220)(&request) != 0) {
+            if (((s32 (*)(Stream183BC8 *)) (*((s32 *) 0x102220)))(&request) != 0) {
                 continue;
             }
             func_0017C898(voice->handle, voice->volume, 0);
