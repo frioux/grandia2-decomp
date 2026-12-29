@@ -1,5 +1,3 @@
-/* score 545 */
-/* 955: the order list node allocator; register allocation and the end of the loop differ. */
 #include "common.h"
 
 typedef struct Node {
@@ -31,7 +29,7 @@ Node *entry_strip_header(Node *tail) {
         }
     }
     if (thStripNodeCount >= 0x708) {
-        scePrintf(D_003FDDC8, thStripNodeOverflow);
+        scePrintf(D_003FDDC8, thStripNodeCount, thStripNodeOverflow);
         thStripNodeOverflow++;
         return node;
     }
@@ -47,23 +45,18 @@ Node *entry_strip_header(Node *tail) {
     }
     for (; node < end; node++) {
         if (!(node->flags & 1)) {
-            do {
-                if (spare != 0) {
-                    thStripNodeFreeHint = node;
-                    return spare;
-                }
-            }
-            while (0);
-            node->flags = 1;
-            node->next = 0;
-            do {
+            if (spare == 0) {
+                node->flags = 1;
+                node->next = 0;
                 node->unk24 = -1;
+                if (tail != 0) {
+                    tail->next = node;
+                }
+                spare = node;
+            } else {
+                thStripNodeFreeHint = node;
+                return spare;
             }
-            while (0);
-            if (tail != 0) {
-                tail->next = node;
-            }
-            spare = node;
         }
     }
     if (spare != 0) {
