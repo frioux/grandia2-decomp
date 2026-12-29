@@ -8,6 +8,15 @@
 #define CARD_SAVES 10       /* the save files looked for */
 #define CARD_DEBUG_SAVES 23 /* and with the debug switch */
 
+/* what mcGetDiskInfo fills in; the two sizes are shown halved */
+typedef struct {
+    u8 pad0[0x22];
+    u16 totalClusters; /* inferred: the second figure of the screen's "a / b" */
+    u8 pad24[2];
+    u16 freeClusters;  /* inferred: compared with the room a save needs */
+    u8 pad28[0x10];
+} CardDiskInfo; /* 0x38 bytes */
+
 /* what the screen keeps of each port; the card library fills it */
 typedef struct {
     s16 connected;
@@ -16,7 +25,7 @@ typedef struct {
     s32 progress;    /* the running operation's, out of */
     s32 progressMax;
     s32 operation;
-    u8 diskInfo[0x38]; /* what mcGetDiskInfo fills in */
+    CardDiskInfo diskInfo;
     s32 ready;         /* mounted */
     s32 workArea;      /* the mount's */
     u32 workSize;
@@ -75,5 +84,27 @@ typedef struct {
     u8 second;
     u8 pad7;
 } CardDate;
+
+/* CardSummary.state (and a port's result), besides 0 for a save */
+#define CARD_MSG_UNREADABLE 1
+#define CARD_MSG_FAILED 2
+#define CARD_ERR_NO_CARD 0xFFFFFF01     /* -255 */
+#define CARD_ERR_DISCONNECTED 0xFFFFFF03 /* -253 */
+
+/* gCardScreenPhase */
+enum {
+    CARD_PHASE_IDLE,        /* 0: the player moves about the screen */
+    CARD_PHASE_CHECK,       /* waiting for the card */
+    CARD_PHASE_READ,        /* reading the files one by one */
+    CARD_PHASE_LISTED,
+    CARD_PHASE_DRAW,
+    CARD_PHASE_SHOWN,
+    CARD_PHASE_LOAD,        /* the player chose to load */
+    CARD_PHASE_CHANGE_PORT
+};
+
+/* what the player is being asked, in the low bits of D_00187B64 */
+#define CARD_MODE_BROWSE 0xE800  /* choosing a file */
+#define CARD_MODE_CONFIRM 0xE810 /* yes or no, to loading it */
 
 #endif

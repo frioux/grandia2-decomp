@@ -122,7 +122,7 @@ s32 CardClearPort(s32 port) {
     card->formatted = 0;
     clear = (s32 (*)(void *, s32, s32))*(s32 *)memsetSlot; /* matching quirk: memset read through an s32 */
     card->workArea = 0;
-    clear(card->diskInfo, 0, 0x38);
+    clear(&card->diskInfo, 0, sizeof(CardDiskInfo));
 }
 
 char *CardErrorName(s32 code) {
@@ -204,7 +204,7 @@ s32 CardOperationCallback(s32 port, s32 operation, s32 result) {
     case CARD_OP_CONNECTED:
         if (result == 0) {
             card->connected = operation;
-            if ((*(s32 (**)(s32, void *))mcGetDiskInfoSlot)(port, card->diskInfo) == 0) {
+            if ((*(s32 (**)(s32, void *))mcGetDiskInfoSlot)(port, &card->diskInfo) == 0) {
                 card->formatted = operation;
             } else {
                 card->formatted = 0;
@@ -224,7 +224,7 @@ s32 CardOperationCallback(s32 port, s32 operation, s32 result) {
         break;
     default:
         card->result = result;
-        ((s32 (*)(s32, void *))*(s32 *)mcGetDiskInfoSlot)(port, card->diskInfo);
+        ((s32 (*)(s32, void *))*(s32 *)mcGetDiskInfoSlot)(port, &card->diskInfo);
         break;
     }
     card->operation = 0;

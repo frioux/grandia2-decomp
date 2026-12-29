@@ -1,5 +1,7 @@
+/* Numbers to digits, most significant first; the number drawing's helpers. */
 #include "common.h"
 
+/* all the digits of a number, without its sign; returns how many */
 s32 FldIntToDigits(s32 value, s8 *digits) {
     u8 n = 0;
     s32 started = 0;
@@ -23,6 +25,7 @@ s32 FldIntToDigits(s32 value, s8 *digits) {
     return n;
 }
 
+/* the last `width` digits, without leading zeros; returns how many */
 s32 FldIntToDigitsN(s32 value, s8 *digits, u8 width) {
     u8 n = 0;
     u32 i;

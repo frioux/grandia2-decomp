@@ -344,11 +344,11 @@ s32 CardFormat(s32 port, s32 x, s32 y) {
     return gCardState = CARD_FORMATTING;
 }
 
-u8 *CardPortInfo(s32 port) {
+CardDiskInfo *CardPortInfo(s32 port) {
     /* the original frame has 16 bytes of locals */
     s32 unused[4] __attribute__((unused));
 
-    return CardGetPort(port)->diskInfo;
+    return &CardGetPort(port)->diskInfo;
 }
 
 s32 CardGetState(void) {
