@@ -1,8 +1,16 @@
+/* Shop: the windows of each page and the member cards' models. */
 #include "common.h"
 #include "field_draw.h"
+#include "field_shop.h"
+
+typedef struct {
+    u8 unk0[0x44];
+    f32 x;
+} Frame;
 
 extern MovingWindow *gMovingWindows;
 extern MenuWindow gShopWindowPlaces[];
+extern Frame gShopCardFrame;
 
 static inline void SetWindow(MenuWindow *window, s32 width, s32 height, f32 x, f32 y) {
     window->width = width;
@@ -123,5 +131,96 @@ void ShopWindowsPreset(u32 preset) {
             }
         }
         break;
+    }
+}
+
+/* the same for the four cards: finishes the last slide, then starts one */
+void ShopCardsPreset(u32 preset) {
+    ShopCard *card = gShopCards;
+    f32 left;
+    s32 i;
+
+    for (i = 0; i < 4; card++, i++) {
+        while (card->frames != 0) {
+            card->x += card->dx;
+            card->y += card->dy;
+            card->frames--;
+        }
+    }
+    card = gShopCards;
+    switch (preset) {
+    case 0:
+        for (i = 0; i < 4; i++, card++) {
+            card->index = i;
+            card->state = 1;
+            card->frames = 0;
+            left = gShopCardFrame.x + 24.0f;
+            card->y = 480.0f;
+            card->x = left + i * 144;
+        }
+        break;
+    case 16:
+        for (i = 0; i < 4; i++, card++) {
+            card->frames = 8;
+            card->dx = 0.0f;
+            card->dy = -15.0f;
+        }
+        break;
+    case 17:
+        for (i = 0; i < 4; i++, card++) {
+            card->frames = 8;
+            card->dx = 0.0f;
+            card->dy = 15.0f;
+        }
+        break;
+    case 32:
+        for (i = 0; i < 4; i++, card++) {
+            card->frames = 8;
+            card->dy = 0.0f;
+            card->dx = 12.0f - i * 3.0f;
+        }
+        break;
+    case 33:
+        for (i = 0; i < 4; i++, card++) {
+            card->frames = 8;
+            card->dy = 0.0f;
+            card->dx = -(12.0f - i * 3.0f);
+        }
+        break;
+    case 48:
+        for (i = 0; i < 4; i++, card++) {
+            card->frames = 8;
+            card->dx = 0.0f;
+            card->dy = -24.0f;
+        }
+        break;
+    case 49:
+        for (i = 0; i < 4; i++, card++) {
+            card->frames = 8;
+            card->dx = 0.0f;
+            card->dy = 24.0f;
+        }
+        break;
+    case 50:
+        for (i = 0; i < 4; i++, card++) {
+            card->frames = 8;
+            card->dx = -(12.0f - i * 3.0f);
+            card->dy = 24.0f;
+        }
+        break;
+    }
+}
+
+/* moves the sliding cards on a frame */
+void ShopCardsStep(void) {
+    ShopCard *card = gShopCards;
+    s32 i;
+
+    for (i = 0; i < 4; i++, card++) {
+        if (card->frames != 0) {
+            card->frames--;
+            card->x += card->dx;
+            card->y += card->dy;
+        }
     }
 }

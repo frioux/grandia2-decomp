@@ -27,7 +27,7 @@ typedef struct FieldActor {
     s8 df;
     u8 padB;
     s16 timer;
-    s16 unkE;
+    s16 stepFrames; /* since its last footstep sound */
     f32 speed;
     f32 vector[3];
     s32 direction; /* 0x10000 is a turn */

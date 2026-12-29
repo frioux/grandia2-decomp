@@ -24,7 +24,6 @@ extern NJS_TEXLIST gMenuTextTexList;
 extern NJS_TEXNAME gMenuTextTexNames[];
 extern u8 *gMenuPartyChanges;
 extern u8 *gMovingWindows;
-extern u8 *gShopCards;
 extern u8 *gMenuItemLists;
 extern u8 *gShopWorkBlock;
 

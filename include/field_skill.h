@@ -42,11 +42,17 @@ typedef struct {
     s16 sp;
     s16 stat[6];  /* str, sta, agi, run, mgp, mrg */
     s8 resist[5]; /* fire, wind, earth, thunder, ice */
-    u8 unk2B[9];
+    s8 boost[8];  /* what it adds to each kind of skill's strength */
+    u8 unk33;
     s16 cost[5]; /* what each next rank costs */
     s16 rankPercent;
     u8 help[0x28];  /* the line about it */
 } SetSkillEffect;
+
+/* by kind of skill, what the worn set skills add to its strength */
+typedef struct {
+    s32 v[8];
+} SkillBonus;
 
 /* a record of the skill file, the magic and special skills */
 typedef struct {
@@ -56,9 +62,15 @@ typedef struct {
     s16 cost;    /* what using it takes */
     s8 pointKind; /* which of the two point totals its ranks are bought with */
     s8 kind;
-    u8 unk18[0x20];
+    s16 power;
+    s16 base;
+    u8 unk1C[0x14];
+    u8 status;    /* a bit for each ailment it cures */
+    u8 unk31[5];
+    u8 effect;
+    u8 unk37;
     s16 price[5]; /* what each next rank costs */
-    u8 unk42[2];
+    s16 spread;
     u8 help[0x28]; /* the line about it */
 } SkillRecord; /* 0x6C */
 

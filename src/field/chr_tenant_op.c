@@ -71,8 +71,8 @@ s32 ChrTenantOpDisappear(void *ctl, TenantChr *c) {
         c->flags = ClearBit(ClearBit((u16)c->flags, TENANT_SHOWN), TENANT_SOLID);
         c->state = 0;
         if (c->record != 0) {
-            c->record->senses = ClearBit(c->record->senses, TENANT_SENSE_HEARING);
-            c->record->senses = ClearBit(c->record->senses, TENANT_SENSE_SIGHT);
+            c->record->senses = ClearBit((u8) c->record->senses, TENANT_SENSE_HEARING);
+            c->record->senses = ClearBit((u8) c->record->senses, TENANT_SENSE_SIGHT);
         }
         return 0;
     } else {

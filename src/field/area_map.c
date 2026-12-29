@@ -1,28 +1,33 @@
+/* The area map: its input, marker and drawing. */
 #include "common.h"
 #include "field_draw.h"
 #include "slots.h"
+#include "field_pad.h"
+#include "field_vec.h"
+
+#define njSetConstantMaterialFn ((void (*)(Argb *))*(s32 *)njSetConstantMaterialSlot)
 
 typedef struct {
     f32 x;
     f32 y;
     f32 toX;
     f32 toY;
-} Scroll1C60A0;
-
-extern s32 gAreaMapShown;
-extern Scroll1C60A0 gMenuScroll;
-extern void FadeGet(f32 *a, f32 *b);
-extern s32 AreaMapInput(void);
-extern void AreaMapDraw(void);
+} Scroll;
 
 typedef struct {
-    f32 x, y, z;
-    f32 u, v;
+    f32 x;
+    f32 y;
+    f32 z;
+    f32 u;
+    f32 v;
     u32 col;
 } Vertex;
 
 typedef struct {
-    f32 a, r, g, b;
+    f32 a;
+    f32 r;
+    f32 g;
+    f32 b;
 } Argb;
 
 typedef struct {
@@ -37,6 +42,17 @@ typedef struct {
     NJS_TEXANIM anim[2];
 } Anims;
 
+extern void MenuFreeTextures();
+extern void FieldHeapFree();
+extern s8 gTextEdgeStyle;
+extern u8 *gAreaMapLinks;
+extern s8 gFieldAreaMapOpen;
+extern s32 gAreaMapShown;
+extern s32 gAreaMapWork;
+extern s32 *gAreaMapPlaceOpen;
+extern s32 *gAreaMapPlaceList;
+extern Scroll gMenuScroll;
+extern void FadeGet(f32 *a, f32 *b);
 extern Anims gAreaMapAnims;
 extern NJS_TEXLIST *gMenuTextTexList[];
 extern NJS_TEXLIST *gMenuTexList[];
@@ -52,12 +68,29 @@ extern Spot gAreaMapSpots[];
 extern s32 gAreaMapSelected;
 extern s32 gAreaMapChosen;
 extern s32 gAreaMapPlaceCount;
-extern s32 *gAreaMapPlaceList;
 extern u16 gFieldMap;
 extern s32 ScriptVarRead(s32 arg0, s32 var);
-extern s32 AreaMapStepToward(f32 *pos, f32 *to, s32 step);
+extern s8 gDebugEnabled;
+extern s32 gFieldPlayFrames;
+extern s32 gAreaMapPlaceSides[];
+extern void MsgPlaySound(s32 id);
+extern void MsgRequest(u16 id, s32 arg1);
 
-#define njSetConstantMaterialFn ((void (*)(Argb *))*(s32 *)njSetConstantMaterialSlot)
+s32 AreaMapInput(void);
+void AreaMapDraw(void);
+s32 AreaMapStepToward(f32 *pos, f32 *to, s32 step);
+
+/* frees what the map took and closes it */
+void AreaMapClose(void) {
+    gAreaMapShown = 0;
+    gFieldAreaMapOpen = 0;
+    gTextEdgeStyle = 0;
+    FieldHeapFree(gAreaMapWork);
+    FieldHeapFree(gAreaMapPlaceOpen);
+    FieldHeapFree(gAreaMapPlaceList);
+    FieldHeapFree(gAreaMapLinks);
+    MenuFreeTextures(1);
+}
 
 /* slide the view toward its target and draw it */
 void AreaMapUpdate(void) {
@@ -121,8 +154,7 @@ void AreaMapUpdate(void) {
     }
 }
 
-/* draws the picture of places: the map, the place markers and the cursor's
- * trail */
+/* draws the map, the markers of its places and the cursor with its trail */
 void AreaMapDraw(void) {
     NJS_SPRITE sprite;
     Anims anims = gAreaMapAnims;
@@ -220,4 +252,121 @@ void AreaMapDraw(void) {
         }
     }
     njControl3D(0);
+}
+
+/* the pad: moves the cursor from place to place and picks one */
+s32 AreaMapInput(void) {
+    f32 unused[24];
+    s32 last = gAreaMapSelected;
+    u32 pressed;
+    s32 dir;
+    s32 off;
+    s32 i;
+    s32 k;
+    s32 j;
+    s32 count;
+    s32 *list;
+    s32 *open;
+    s32 next;
+
+    if (gAreaMapChosen != 1) {
+        if (gDebugEnabled == 1) {
+            if (gFieldPad->held & 0x200) {
+                return 1;
+            }
+        }
+        if (gFieldPlayFrames >= 10) {
+            goto input;
+        }
+        return 1;
+    found:
+        MsgPlaySound(2);
+        MsgRequest(*(u16 *)&gAreaMapSelected - 0xFFF, 0);
+        gAreaMapChosen = 1;
+        gAreaMapCursorAlpha = 1.0f;
+        goto done;
+    input:
+        pressed = gFieldPad->pressed;
+        if (pressed & 4) {
+            count = gAreaMapPlaceCount;
+            list = gAreaMapPlaceList;
+            open = gAreaMapPlaceOpen;
+            for (j = 0; j < count; list++, j++) {
+                if (*list == gAreaMapSelected && open[j] != 0) {
+                    goto found;
+                }
+            }
+        done:
+            if (gAreaMapChosen == 1) {
+                goto out;
+            }
+            goto fail;
+        } else {
+            dir = 0;
+            if (pressed & 0x10) {
+                dir = 1;
+            }
+            if (pressed & 0x20) {
+                dir = 2;
+            }
+            if (pressed & 0x40) {
+                dir = 3;
+            }
+            if (pressed & 0x80) {
+                dir = 4;
+            }
+            if (dir == 0) {
+                goto out;
+            }
+            open = gAreaMapPlaceOpen;
+            for (k = 0; k < 4; k++) {
+                list = gAreaMapPlaceList;
+                next = gAreaMapLinks[(dir * 4 + gAreaMapSelected * 16) + ((ScriptVarRead(1, 0x102) << 7) + k) - 4];
+                if (next == 0xFF) {
+                    break;
+                }
+                next--;
+                for (j = 0; j < gAreaMapPlaceCount; j++, list++) {
+                    if (*list == next && open[j] != 0) {
+                        gAreaMapSelected = next;
+                        k = 4;
+                        off = gAreaMapPlaceSides[j] * 6;
+                        break;
+                    }
+                }
+            }
+            if (last == gAreaMapSelected) {
+            fail:
+                MsgPlaySound(4);
+                return 1;
+            }
+            gAreaMapCursor.target.x = gAreaMapSpots[ScriptVarRead(1, 0x102) & 0xF][gAreaMapSelected][0] - gMenuScroll.x - 0.0f + off;
+            gAreaMapCursor.target.y = gAreaMapSpots[ScriptVarRead(1, 0x102) & 0xF][gAreaMapSelected][1] - gMenuScroll.y - 80.0f;
+            MsgPlaySound(1);
+            gAreaMapCursorSettled = 0;
+            gAreaMapCursorPhase = 0;
+        }
+    }
+out:
+    return 1;
+}
+
+/* step a point on the ground toward another; 1 when it is there */
+s32 AreaMapStepToward(f32 *pos, f32 *to, s32 step) {
+    f32 v[4];
+    f32 n;
+
+    v[0] = to[0] - pos[0];
+    v[1] = 0;
+    v[3] = 0;
+    v[2] = to[1] - pos[1];
+    n = InvSqrt(VuVecDot(v, v));
+    if (sqrtf(VuVecDot(v, v)) > step) {
+        pos[0] += v[0] * n * step;
+        pos[1] += v[2] * n * step;
+        return 0;
+    }
+    pos[0] += v[0];
+    pos[1] += v[2];
+    return 1;
 }

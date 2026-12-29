@@ -64,4 +64,29 @@ typedef struct {
 extern MenuPointer gMenuTutorialArrows[8];
 extern const s8 gMenuWheelPages[]; /* by MenuWheel.choice */
 
+/* what a menu page has given or taken but not yet shown: it is moved into the
+ * totals and the members' figures a little a frame (MenuApplyPartyChanges) */
+typedef struct {
+    s16 maxHp;
+    s16 maxMp;
+    s16 maxSp;
+    s16 hp;
+    s16 mp;
+    s16 sp;
+    s16 stat[6];
+    u8 pad18;
+    u8 shown;
+    u8 pad1A[2];
+} MemberGain;
+
+typedef struct {
+    u16 flags; /* 0x80: something is left to move */
+    s32 gold;
+    s32 skillPoints;
+    s32 magicPoints;
+    MemberGain gain[7]; /* by character */
+} MenuPartyChanges;
+
+extern MenuPartyChanges *gMenuPartyChanges;
+
 #endif
