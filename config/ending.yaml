@@ -35,7 +35,8 @@ segments:
     vram: 0x00178000
     subalign: null
     subsegments:
-      - [0x000000, asm, 178000]
+      - [0x000000, pad]
+      - [0x000008, asm, 178008]
       - [0x000040, c, 178040]
       - [0x000068, c, 178068]
       - [0x0000F8, c, 1780F8]
