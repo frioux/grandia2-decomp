@@ -1,6 +1,5 @@
-#pragma cc 991111-01
-/* score 635. Float registers and a copy of the wall pointer differ. */
 #include "common.h"
+#pragma cc 991111-01
 
 typedef struct VuVec3 {
     f32 x;
@@ -16,8 +15,9 @@ typedef struct BorderWall {
 } BorderWall;
 extern f32 D_00246DE8[];
 
-s32 func_001DF588(f32 *, VuVec3 *, VuVec3 *, f32, f32);
+s32 func_001DF588(f32 *, f32, VuVec3 *, VuVec3 *, f32);
 
+/* Keeps a circle of radius r moving by v from pos on its side of a wall. */
 s32 MapBorderSlideWall(BorderWall *w, VuVec3 *v, VuVec3 *pos, f32 r) {
     f32 dx;
     f32 dz;
@@ -36,11 +36,13 @@ s32 MapBorderSlideWall(BorderWall *w, VuVec3 *v, VuVec3 *pos, f32 r) {
     f32 b;
     f32 vx;
     f32 vz;
+    f32 *p;
     dz = w->dz;
     dx = w->dx;
-    px = w->p0->x;
+    p = (f32 *)w->p0;
+    px = p[0];
     rx = pos->x - px;
-    pz = w->p0->z;
+    pz = p[2];
     rz = pos->z - pz;
     nx = -dz;
     nz = dx;
@@ -54,21 +56,28 @@ s32 MapBorderSlideWall(BorderWall *w, VuVec3 *v, VuVec3 *pos, f32 r) {
     ex = vx + rx;
     ez = vz + rz;
     t = (ex * nx) + (ez * nz);
-    if (!(t <= r)) {
+    if (r < t) {
         return 0;
     }
     t = w->len;
     s = (ex * dx) + (ez * dz);
-    if ((t < s) || (s < 0.0f)) {
-        f32 *p = D_00246DE8;
-        *(p++) = px + (dx * t);
-        *(p++) = 0.0f;
-        *p = pz + (dz * t);
-        return func_001DF588(p - 2, v, pos, 0.0f, r);
+    if (t < s) {
+        p = D_00246DE8;
+        *p++ = px + dx * t;
+        *p++ = 0.0f;
+        *p = pz + dz * t;
+        return func_001DF588(p - 2, 0.0f, v, pos, r);
+    }
+    if (s < 0.0f) {
+        p = D_00246DE8;
+        *p++ = px + dx * t;
+        *p++ = 0.0f;
+        *p = pz + dz * t;
+        return func_001DF588(p - 2, 0.0f, v, pos, r);
     }
     s = __builtin_fabsf((nx * rx) + (nz * rz));
     d = s - r;
-    do {
+    do { /* matching quirk */
         if (d > 0.0f) {
             s = __builtin_fabsf((nx * vx) + (nz * vz));
             if (__builtin_fabsf(s) < 0.001f) {
@@ -96,7 +105,6 @@ s32 MapBorderSlideWall(BorderWall *w, VuVec3 *v, VuVec3 *pos, f32 r) {
             v->z = a;
             v->x = b;
         }
-    }
-    while (0);
+    } while (0);
     return 1;
 }

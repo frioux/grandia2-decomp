@@ -1,4 +1,4 @@
-/* score 1035. The float registers are numbered differently. */
+/* score 80. The loads of v at the end come after both products on the disc. */
 #include "common.h"
 #include "slots.h"
 
@@ -8,13 +8,15 @@ f32 InvSqrt(f32);
 void func_00232C68(f32 *, u32, f32);
 
 /* Keeps a circle of radius r moving by v from pos out of another circle. */
-s32 func_001DF588(f32 *c, f32 *v, f32 *pos, f32 radius, f32 r) {
-    f32 ox, oz, x, z, d, sum, gap, vx, vz, vy, s, k, tx, tz;
+s32 func_001DF588(f32 *c, f32 radius, f32 *v, f32 *pos, f32 r) {
+    f32 tx, ox, oz, x, z, d, sum, gap, vx, vz, vy, t, k;
 
     ox = pos[0];
     oz = pos[2];
-    x = v[0] + ox;
-    z = v[2] + oz;
+    x = v[0];
+    z = v[2];
+    x += ox;
+    z += oz;
     ox -= c[0];
     x -= c[0];
     z -= c[2];
@@ -26,45 +28,50 @@ s32 func_001DF588(f32 *c, f32 *v, f32 *pos, f32 radius, f32 r) {
         return 1;
     }
     sum = radius + r;
-    k = gap = sum - d;
-    if (k < 0.0f) {
+    t = sum - d;
+    gap = t;
+    if (gap < 0.0f) {
         return 0;
     }
     vx = v[0];
+    vy = v[1];
     vz = v[2];
     if (vx * ox + vz * oz > 0.0f) {
         return 0;
     }
-    vy = v[1];
-    if (x * vx + z * vz < 0.0f) {
-        k = d;
-        k = gap / k;
-        v[1] = vy + 0.0f;
-        z *= k;
-        x *= k;
-        v[2] = vz + z;
-        v[0] = vx + x;
+    t = x * vx + z * vz;
+    if (t < 0.0f) {
+        t = gap / d;
+        vy += 0.0f;
+        v[1] = vy;
+        x *= t;
+        z *= t;
+        vx += x;
+        vz += z;
+        v[0] = vx;
+        v[2] = vz;
     } else {
-        tx = vx;
+        k = vx;
         vx = -vz;
-        vz = tx;
-        s = vz * vz + vx * vx;
-        if (s < 0.001f) {
+        vz = k;
+        t = vx * vx + vz * vz;
+        if (t < 0.001f) {
             v[0] = 0.0f;
             v[2] = 0.0f;
             return 1;
         }
-        s = InvSqrt(s);
-        k = (x * vx + z * vz) * s;
+        t = InvSqrt(t);
+        tx = x * vx + z * vz;
+        k = tx * t;
         if (k > 0.0f) {
-            s = s * (sum - k);
+            t = t * (sum - k);
         } else {
-            s = -s * (sum + k);
+            t = -t * (sum + k);
         }
-        vz *= s;
-        vx *= s;
-        v[0] += vx;
+        vz *= t;
+        vx *= t;
         v[2] += vz;
+        v[0] += vx;
     }
     if (gMapCollFlags != 0) {
         func_00232C68(c, 0xFFC0C000, r);
