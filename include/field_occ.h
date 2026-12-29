@@ -31,8 +31,7 @@ typedef struct OccMapJump {
     s16 fade;           /* OCC_FADE_*, with OCC_OPTION_1; else black */
     s16 fadeTime;
     s16 walkDir;        /* 0 stays, 1 to 8 by eighths, 9 to (x, z) */
-    u8 unkA;            /* goes to the save data with the jump */
-    u8 padB;
+    u16 unkA;           /* its low byte goes to the save data with the jump */
     f32 x;
     f32 z;
     s8 guestAttached;   /* its animation is played out too */
@@ -212,11 +211,15 @@ typedef struct OccCamHide {
 
 typedef struct OccPlaySe {
     s16 se;
+    s16 unk2;           /* set by the map; the handler does not read it */
 } OccPlaySe;
 
 typedef struct OccCamScript {
-    s16 mode;
+    s16 mode;           /* 0 starts the script */
     s16 script;
+    f32 pos[3];         /* the map sets these; the handler does not read them */
+    f32 at[3];
+    s16 extra[4];
 } OccCamScript;
 
 typedef struct OccShake {
@@ -350,6 +353,7 @@ typedef struct OccPartTexAttach {
     s16 owner;
     s16 bone;
     s16 prop;
+    s16 unkA;
 } OccPartTexAttach;
 
 #define OCC_ATTACH_ON 0
@@ -357,7 +361,7 @@ typedef struct OccPartTexAttach {
 
 typedef struct OccScript {
     u16 msg;
-    u8 pad2[2];
+    u16 unk2;           /* always 1; the handler does not read it */
     f32 pos[3];         /* the leader turns to it, with OCC_OPTION_1 */
 } OccScript;
 
@@ -635,11 +639,11 @@ typedef struct OccFrameAnim {
 
 typedef struct OccRain {
     s32 action;     /* OCC_RAIN_* */
-    u8 setup[4];    /* what FldRainStart reads */
-    f32 values[8];  /* of the rain's setup */
+    f32 setup;      /* the first of the rain's setup, which FldRainStart reads */
+    f32 values[8];  /* and the rest of it */
     f32 fall;
     s32 preroll;    /* frames run before it is first seen */
-    u8 flags[4];
+    s32 flags[6];
 } OccRain;
 
 #define OCC_RAIN_START 0
@@ -706,11 +710,46 @@ typedef union OccParams {
 #define OCC_OPTION_3 0x400
 #define OCC_OPTION_4 0x800
 
-/* an occasion's states, in the order it goes through them */
-/* OccEntry.kind: the handler; the ones the code singles out */
+/* OccEntry.kind: which handlers it has */
+#define OCC_KIND_SCRIPT 0
 #define OCC_KIND_MAP_JUMP 1
+#define OCC_KIND_MOVE 2
+#define OCC_KIND_ROTATE 3
+#define OCC_KIND_SCALE 4
+#define OCC_KIND_SWITCH 5
+#define OCC_KIND_ALPHA 6
+#define OCC_KIND_MOTION 7
+#define OCC_KIND_MOTION_CTRL 8
+#define OCC_KIND_PART_FLIP 9
+#define OCC_KIND_PATH 10
+#define OCC_KIND_PART_PAIR 11
 #define OCC_KIND_TRAP 12
+#define OCC_KIND_CAM_HIDE 13
+#define OCC_KIND_CAM_SCRIPT 14
+#define OCC_KIND_SHAKE 15
+#define OCC_KIND_SOUND 16
+#define OCC_KIND_OBJ_PARAM 17
+#define OCC_KIND_CHR_FLAG 18
+#define OCC_KIND_LADDER 19
+#define OCC_KIND_CHR_MOVE 20
+#define OCC_KIND_FOG_FADE 21
+#define OCC_KIND_FRAME_ANIM 22
+#define OCC_KIND_LIGHT 23
+#define OCC_KIND_UV_SCROLL 24
+#define OCC_KIND_ATTACH 25
+#define OCC_KIND_STATE_SET 26
+#define OCC_KIND_MOVIE 27
+#define OCC_KIND_BG 28
+#define OCC_KIND_ALPHA_PULSE 29
+#define OCC_KIND_PART_COLLAPSE 30
+#define OCC_KIND_WIPE 31
+#define OCC_KIND_RAIN 32
+#define OCC_KIND_MOTION_TIMED 33
+#define OCC_KIND_CHR_FLAGS 35
+#define OCC_KIND_LENS_FLARE 36
 
+
+/* an occasion's states, in the order it goes through them */
 #define OCC_STATE_ASLEEP 0
 #define OCC_STATE_WOKEN 1       /* its condition is still to be checked */
 #define OCC_STATE_STARTING 2

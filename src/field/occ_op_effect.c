@@ -285,7 +285,7 @@ void OccRainForward(OccEntry *o) {
 
     switch (o->params.rain.action) {
     case OCC_RAIN_START:
-        FldRainStart(o->params.rain.setup);
+        FldRainStart(&o->params.rain.setup);
         if (s->preroll > 0) {
             FldRainGetSetup(&setup, extra);
             v = setup.v[13];
