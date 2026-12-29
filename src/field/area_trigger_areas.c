@@ -1,20 +1,23 @@
+/* The box push's test against the areas a box may stand in. It sits apart from
+ * the rest of area_trigger.c while the two sphere and corner tests between
+ * them are still assembly. */
 #include "common.h"
 #include "field_evtarea.h"
+#include "field_parts.h"
 #include "slots.h"
 
-typedef f32 Vec4[4];
-extern Vec4 *gFieldWorkBuffer;
-extern Vec4 gEvtAreaBoxCorners[8];
+typedef f32 Corner[4];
+extern Corner *gFieldWorkBuffer;
+extern Corner gEvtAreaBoxCorners[8];
+extern EvtArea *gAreaTriggerArea;
 extern void MtxTranslate(f32 x, f32 y, f32 z);
 extern void MtxRotateVec(s32 *rot);
 extern void MtxScaleV(f32 *scale);
-extern void MtxTransformFull(f32 *v, f32 *out);
-extern EvtArea *gAreaTriggerArea;
 
 /* whether all eight corners of the box, moved by `at`, lie in areas of target 5 */
 s32 AreaTriggerBoxInsideAreas(f32 *at, EvtArea *area) {
     f32 v[4];
-    Vec4 *points = gFieldWorkBuffer;
+    Corner *points = gFieldWorkBuffer;
     s32 flag = (s8) area->flags;
     f32 *out = points[0];
     s32 turned;
@@ -72,7 +75,7 @@ s32 AreaTriggerBoxInsideAreas(f32 *at, EvtArea *area) {
             v[1] += *q++;
             v[2] += *q++;
         }
-        MtxTransformFull(v, out);
+        MtxTransformFull((FieldVec4 *)v, (FieldVec4 *)out);
         out += 4;
     }
     n = EvtAreaGetCount();

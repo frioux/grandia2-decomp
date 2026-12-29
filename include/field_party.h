@@ -27,7 +27,7 @@ typedef struct FieldActorModel {
     void *work;  /* +0x3C */
     f32 frame;   /* +0x40 */
     f32 motSpeed;
-    u8 pad48[0xC];
+    f32 moved[3]; /* how far it was last moved */
     f32 unk54;
     f32 yaw;
     s32 unk5C;
