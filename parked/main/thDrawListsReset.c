@@ -1,4 +1,5 @@
-/* levers best, score 45. */
+/* score 135: the order the address high halves are loaded in (the buffer pointer's
+   comes last on the disc). */
 #include "common.h"
 
 extern s32 thCurrentScreenPacket;
@@ -14,7 +15,7 @@ extern s32 thLightPacketCount;
 extern s32 thLightSetPacketCount;
 extern s32 thColorPacketCount;
 extern s32 thPolyVtxBufferUsed;
-extern s32 D_00B8FFEC;
+extern s32 thDrawEntryCount;
 extern s32 thOpaqueEntryCount;
 extern s32 thTransEntryCount;
 extern s32 thModifierEntryCount;
@@ -22,26 +23,22 @@ extern u8 thPolyPool[];
 extern u8 *thPolyPoolPtr;
 
 void thDrawListsReset(void) {
-    int new_var;
-    int new_var2;
     thCurrentScreenPacket = 0;
     thPolygonEntryCount = 0;
     thOpaquePolygonCount = 0;
     thTransPolygonCount = 0;
     thFrontPolygonCount = 0;
     thPolyPoolPtr = thPolyPool;
+    thCurrentEasyLightPacket = 0;
     thCurrentLightPacket = 0;
-    new_var = new_var2;
     thScreenPacketCount = 0;
     thEasyLightPacketCount = 0;
     thLightPacketCount = 0;
     thLightSetPacketCount = 0;
     thColorPacketCount = 0;
     thPolyVtxBufferUsed = 0;
-    new_var2 = 0;
-    D_00B8FFEC = new_var2;
-    thOpaqueEntryCount = new_var2;
-    thTransEntryCount = new_var2;
-    thCurrentEasyLightPacket = 0;
-    thModifierEntryCount = new_var;
+    thDrawEntryCount = 0;
+    thOpaqueEntryCount = 0;
+    thTransEntryCount = 0;
+    thModifierEntryCount = 0;
 }

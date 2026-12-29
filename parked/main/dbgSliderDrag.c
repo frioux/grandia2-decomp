@@ -1,4 +1,4 @@
-/* score 45: the registers of the maximum and the span are swapped. */
+/* score 40: the maximum and the slider length are loaded in the other order. */
 #include "common.h"
 /* G: 8 */
 
@@ -37,11 +37,14 @@ extern Pad dbgPointer;
 extern s32 dbgCellWidth;
 extern s32 dbgCellHeight;
 
-inline static s32 Scale(s32 at, s32 lo, s32 hi, u32 range) {
+static __inline__ s32 Scale(Slider *s, s32 at, u32 range) {
+    s32 lo = s->min;
+    s32 hi = s->max;
     s32 span = hi - lo;
-    f32 t = ((f32) at) / ((f32) range);
+    f32 t = ((f32)at) / ((f32)range);
+
     t *= span;
-    return ((s32) ((t >= 0.0f) ? (t + 0.5f) : (t - 0.5f))) + lo;
+    return ((s32)((t >= 0.0f) ? (t + 0.5f) : (t - 0.5f))) + lo;
 }
 
 void dbgSliderDrag(Slider *s) {
@@ -53,9 +56,9 @@ void dbgSliderDrag(Slider *s) {
     old = s->value;
     do {
         if (s->flags & 0x10) {
-            s->value = Scale(((dbgPointer.y / dbgCellHeight) - s->owner->y) - s->y, s->min, s->max, s->height - 1);
+            s->value = Scale(s, ((dbgPointer.y / dbgCellHeight) - s->owner->y) - s->y, s->height - 1);
         } else {
-            s->value = Scale(((dbgPointer.x / dbgCellWidth) - s->owner->x) - s->x, s->min, s->max, s->width - 1);
+            s->value = Scale(s, ((dbgPointer.x / dbgCellWidth) - s->owner->x) - s->x, s->width - 1);
         }
     }
     while (0);
