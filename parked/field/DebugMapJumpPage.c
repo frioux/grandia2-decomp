@@ -1,5 +1,7 @@
-/* PARKED at score 1205: the reload registers rotate over one register fewer than on the disc; with another
- * letter sum in the name of gFieldMap (gcse's hash) its address gets s7 as on the disc: 1050 */
+/* PARKED at score 1025: a0/v1 and v0/v1 of a few reloads from the prints on, the -1 of
+ * `n / 8` in the first list (the disc shares the loop's), and s7/s8 exchanged. The
+ * last depends on the letters of gFieldMap's name (gcse's hash) and on the size of
+ * the function. `none` makes the reloads of the head of the function right. */
 #pragma oldas
 #include "common.h"
 #include "field_debug.h"
@@ -349,13 +351,15 @@ void DebugMapJumpPage(void) {
         case 0: {
             s32 n = 0;
             s32 index = 0;
+            s32 none;
             s32 last = 0;
             s32 found;
             D_002458C4 = 0;
             D_002458C8 = 0;
+            none = -1;
             do {
                 found = FieldMapListGet(index);
-                if (found != (-1)) {
+                if (found != none) {
                     s32 id = FieldMapListGet(index);
                     if ((last & 0xFF00) != (id & 0xFF00)) {
                         last = id;
@@ -371,7 +375,7 @@ void DebugMapJumpPage(void) {
                     }
                 }
                 index++;
-            } while (found != (-1));
+            } while (found != none);
             njPrintColor(0xFFC0C0C0);
             break;
         }
