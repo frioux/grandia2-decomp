@@ -471,10 +471,11 @@ s32 OccCondCheck(OccCond *condition) {
         s32 i;
 
         for (i = 0; i < 2; i++) {
-            /* matching quirk: a term is condition->terms[i], but no spelling of
-               that gives the game's code: it is read through a pointer two bytes
-               short of it, and the increment and decrement, which emit nothing,
-               give the two walking pointers its registers */
+            /* matching quirk: indexing condition->terms[i] walks a pointer two
+               bytes further on than the game's, and no spelling tried avoids
+               that; so a term is read through a pointer two bytes short of it.
+               The increment and decrement emit nothing and give the two
+               walking pointers the game's registers. */
             FlagAt *test = (FlagAt *)((u8 *)condition + i * sizeof(OccCondTerm));
             u16 expected = test->expected;
             s32 value = EvtFlagGetByType(test->group, test->number);
