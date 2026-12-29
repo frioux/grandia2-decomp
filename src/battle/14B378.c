@@ -1,7 +1,6 @@
-/* Parked: score 1415. Sets up a member's sheet from its level table; the special-battle index select and register allocation differ. */
 #include "common.h"
 
-typedef struct  {
+typedef struct {
     s32 exp;
     u8 unk4[2];
     u8 unk6[2];
@@ -9,7 +8,7 @@ typedef struct  {
     u8 unkA[2];
     u8 unkC[0x44];
 } Record;
-typedef struct  {
+typedef struct {
     s32 exp;
     u16 hp;
     u16 mp;
@@ -18,9 +17,9 @@ typedef struct  {
     u8 skill;
     u8 unk17;
 } Level;
-typedef struct  {
+typedef struct {
     u8 unk0[0x12];
-    u8 level;
+    s8 level;
     u8 unk13;
     s32 exp;
     s32 next;
@@ -38,12 +37,12 @@ typedef struct  {
     u8 unk67;
     u8 unk69[3];
 } Sheet;
-typedef struct  {
+typedef struct {
     s32 id;
     u8 unk4[0xC];
     Sheet *sheet;
 } Member;
-typedef struct  {
+typedef struct {
     u8 unk0[0x70];
     f32 speed;
     u8 unk74[0xB8];
@@ -51,7 +50,7 @@ typedef struct  {
     u8 unk130[0x30];
     s32 bonus[6];
 } Actor;
-typedef struct  {
+typedef struct {
     s32 exp;
     s16 gains[6];
     u8 unk10[0x2C];
@@ -60,7 +59,7 @@ typedef struct  {
 } Kind;
 extern Sheet *D_00161B04;
 extern Kind *D_00161B00;
-extern Level (*D_00161B08)[99];
+extern Level *D_00161B08;
 extern s32 btlStartMode;
 extern s32 gSpecialBattle;
 extern Sheet *func_0010F410(s32);
@@ -68,21 +67,26 @@ extern Sheet *func_0010F410(s32);
 void func_0014B378(Actor *actor, Member *member) {
     Sheet *sheet;
     Level *row;
-    int new_var;
+    s32 i;
     s32 exp;
     actor->speed = D_00161B00[member->id - 1].speed;
-    if ((((u32) (gSpecialBattle - 0x65)) < 5) || (btlStartMode == 0)) {
+    if ((((u32)(gSpecialBattle - 0x65)) < 5) || (btlStartMode == 0)) {
         sheet = func_0010F410(0x6C);
         member->sheet = sheet;
-        if (((u32) (gSpecialBattle - 0x65)) < 5) {
-            Kind *special = &D_00161B00[(gSpecialBattle >= 0x68) ? (gSpecialBattle - 0x5D) : (gSpecialBattle - 0x5E)];
-            actor->exp = special->exp;
-            actor->bonus[0] = special->gains[0];
-            actor->bonus[1] = special->gains[1];
-            actor->bonus[2] = special->gains[2];
-            actor->bonus[3] = special->gains[3];
-            actor->bonus[4] = special->gains[4];
-            actor->bonus[5] = special->gains[5];
+        if (((u32)(gSpecialBattle - 0x65)) < 5) {
+            s32 n;
+
+            n = gSpecialBattle - 0x5E;
+            if (gSpecialBattle >= 0x68) {
+                n++;
+            }
+            actor->exp = D_00161B00[n].exp;
+            actor->bonus[0] = D_00161B00[n].gains[0];
+            actor->bonus[1] = D_00161B00[n].gains[1];
+            actor->bonus[2] = D_00161B00[n].gains[2];
+            actor->bonus[3] = D_00161B00[n].gains[3];
+            actor->bonus[4] = D_00161B00[n].gains[4];
+            actor->bonus[5] = D_00161B00[n].gains[5];
         }
         exp = actor->exp;
         sheet->level = 0;
@@ -92,20 +96,19 @@ void func_0014B378(Actor *actor, Member *member) {
         sheet->mp = 0;
         sheet->sp = 0;
         sheet->stats[0] = 0;
-        new_var = 1;
-        sheet->stats[new_var] = 0;
+        sheet->stats[1] = 0;
         sheet->stats[2] = 0;
         sheet->stats[3] = 0;
         sheet->stats[4] = 0;
         sheet->stats[5] = 0;
-        row = D_00161B08[member->id - new_var];
-        while (exp >= row->exp) {
+        row = D_00161B08 + (member->id - 1) * 99;
+        while (sheet->exp >= row->exp) {
             row++;
             sheet->level++;
         }
-        sheet->next = row->exp - exp;
-        row = D_00161B08[member->id - new_var];
-        for (exp = sheet->level; exp > 0; exp--) {
+        sheet->next = row->exp - sheet->exp;
+        row = D_00161B08 + (member->id - 1) * 99;
+        for (i = sheet->level; i > 0; i--) {
             sheet->hp += row->hp;
             sheet->mp += row->mp;
             sheet->sp += row->sp;
