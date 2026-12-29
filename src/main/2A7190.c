@@ -51,6 +51,7 @@ void sceSifWriteBackDCache(void *address, s32 size) {
         "bgtz $10, 3b\n"
         "addiu $8, $8, 0x200\n"
         "4:\n"
-        ".set reorder\n"
+        "jr $31\n"
+        "nop\n"
         : : );
 }
