@@ -455,11 +455,20 @@ three orders you doubt.
 | `lhu` of a field that is elsewhere read as a word | store the `s32` field in the `u16` (0x204EA8): the load is in the word's alias set |
 | vertices written through a pointer that moves | `*p++ = x;`, with the colour as `*(s32 *)p = color; p++;` (0x2212E0, 0x221550) |
 | `mov.s` copies of a value just loaded, and the same difference computed again later | no locals at all: `line->from.x` written out at each use. Redundancy elimination keeps the loads, but not what was computed from them (0x224570) |
+| one store, load or compare a place too early or late, among stores of zero | the type of every field, enumerated: `s32`, `f32`, `void *` and each kind of struct pointer are alias sets of their own, even for `sw zero` (0x209740, 0x209EE0) |
+| loads hoisted out of a loop that stores something else, where the disc leaves them below it | the store is through a union (`NJS_COLOR`), which conflicts with every type (0x232880) |
+| a store keeps its place among struct copies of another type | the same: a union member (0x232880) |
+| a bit written with `lw`, `and`, `or`, `sw` in another order than a bit field gives | a word read, changed and written: `*p = (*p & ~1) \| (on != 0);` (0x205468) |
+| a register that seems to be a fourth argument | the constant of a store that merely sits in `a3`: count the callee's arguments first (0x206218) |
+| the same address computed twice, base first, for two members of an array's last entry | the array is a member of a struct: `list->entries[n].id`, not `list[n].id` (0x209950, 0x216C98) |
+| a loop constant (0x400) hoisted where ours hoists another | the constant goes through a variable: `large = 0x400; scale = large;` (0x21AE98). The compiler's `.loop` dump lists which constants it moves and how long each lives |
+| the high half of an address kept in a saved register from before it is needed | a value read there and never used: `f32 lastX = D_0023AF00;`. The load goes, the address stays (0x213360) |
+| `mov.s` after the constant it is compared with, ours before | the variable is one that a later part of the function uses too, so it is allocated across blocks (0x213360: the distance and the length are one variable) |
+| one temporary in `a1`, ours in `a2`, nothing else | a variable of a later loop used for the count of the first (0x209950) |
+| the third of three components read straight from the stack, the first two through a pointer | walk one pointer all the way, `*p++`, `*p++`, `*p`; for `at[0]`, `at[1]` after a step the compiler makes a new address (0x219428) |
+| a counter allocated too late | the same ending written out in each arm (`node = node->next; i++;`): the copies count as uses, and are merged only after allocation (0x21C850) |
 
-Left open, with what is known: `func_0021C850` differs in one priority,
-`func_00209740` in where one compare is scheduled, `func_00205468` in when the
-pointer of a slot is loaded, `func_00213360` only in which addresses get the
-saved registers. Their parked files say more.
+Nothing of the field program from 0x204A00 up is still in assembly.
 
 ### Large functions of the battle (0x136000 to the end)
 

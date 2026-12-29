@@ -1,23 +1,28 @@
-/* score 1525 - same size, register allocation and instruction order differ */
 #include "common.h"
+#include "ninja.h"
+#include "slots.h"
 
-typedef struct  {
-    f32 x;
-    f32 y;
-    f32 z;
-} Vec;
-typedef struct  {
-    Vec *verts;
-    s32 *colors;
-    s32 unk8;
-    s32 type;
-} S23BA80;
-extern s32 D_002499F0[8];
-extern Vec D_00249930[8];
-extern Vec D_00249990[8];
-extern S23BA80 D_0023BA80;
+extern NJS_COLOR D_002499F0[8];
+extern NJS_VECTOR D_00249930[8];
+extern NJS_VECTOR D_00249990[8];
 
-void DbgDrawBox(Vec *center, Vec *size, s32 color) {
+/* NJS_POINT3COL, with a count that no other store passes */
+typedef union {
+    s32 count;
+    f32 f;
+} PointCount;
+
+typedef struct {
+    NJS_VECTOR *p;
+    NJS_COLOR *col;
+    void *tex;
+    PointCount num;
+} PointList;
+
+extern PointList D_0023BA80;
+
+/* draws the edges of a box: two faces, then the lines between them */
+void DbgDrawBox(NJS_VECTOR *center, NJS_VECTOR *size, s32 color) {
     f32 hx;
     f32 hy;
     f32 hz;
@@ -28,14 +33,14 @@ void DbgDrawBox(Vec *center, Vec *size, s32 color) {
     f32 z0;
     f32 z1;
     s32 i;
-    Vec unused[2];
+    NJS_VECTOR unused[2];
 
-    for (i = 7; i >= 0; i--) {
-        D_002499F0[i] = color;
+    for (i = 0; i < 8; i++) {
+        D_002499F0[i].color = color;
     }
+    hx = size->x * 0.5f;
     hy = size->y * 0.5f;
     hz = size->z * 0.5f;
-    hx = size->x * 0.5f;
     x0 = center->x - hx;
     x1 = center->x + hx;
     y0 = center->y - hy;
@@ -70,16 +75,16 @@ void DbgDrawBox(Vec *center, Vec *size, s32 color) {
     D_00249990[1] = D_00249930[1];
     D_00249990[2] = D_00249930[3];
     D_00249990[3] = D_00249930[2];
+    D_0023BA80.num.count = 5;
     D_00249990[4] = D_00249930[0];
-    D_0023BA80.type = 5;
-    ((void (*)(S23BA80 *, s32, s32)) (*((s32 *) 0x1005D8)))(&D_0023BA80, 4, 2);
+    (*(void (**)(NJS_POINT3COL *, s32, s32)) njDrawLine3DSlot)((NJS_POINT3COL *) &D_0023BA80, 4, 2);
     D_00249990[0] = D_00249930[4];
     D_00249990[1] = D_00249930[5];
     D_00249990[2] = D_00249930[7];
     D_00249990[3] = D_00249930[6];
+    D_0023BA80.num.count = 5;
     D_00249990[4] = D_00249930[4];
-    D_0023BA80.type = 5;
-    ((void (*)(S23BA80 *, s32, s32)) (*((s32 *) 0x1005D8)))(&D_0023BA80, 4, 2);
+    (*(void (**)(NJS_POINT3COL *, s32, s32)) njDrawLine3DSlot)((NJS_POINT3COL *) &D_0023BA80, 4, 2);
     D_00249990[0] = D_00249930[0];
     D_00249990[1] = D_00249930[4];
     D_00249990[2] = D_00249930[1];
@@ -87,7 +92,7 @@ void DbgDrawBox(Vec *center, Vec *size, s32 color) {
     D_00249990[4] = D_00249930[2];
     D_00249990[5] = D_00249930[6];
     D_00249990[6] = D_00249930[3];
+    D_0023BA80.num.count = 8;
     D_00249990[7] = D_00249930[7];
-    D_0023BA80.type = 8;
-    ((void (*)(S23BA80 *, s32, s32)) (*((s32 *) 0x1005D8)))(&D_0023BA80, 4, 0);
+    (*(void (**)(NJS_POINT3COL *, s32, s32)) njDrawLine3DSlot)((NJS_POINT3COL *) &D_0023BA80, 4, 0);
 }
