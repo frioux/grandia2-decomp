@@ -44,7 +44,7 @@ extern void BtlUnitPartDispSet(Actor *, s32, s32);
 extern void IpGaugeSetShown(s32);
 extern void BtlFadeStart(s32, s32, s32, s32);
 extern void BtlCamProcGameOver(void);
-extern s32 BtlMotionEventFind(Actor *, s32, s32);
+extern s32 BtlMotionEventFind(Actor *, s32, s32 *);
 extern void ShakeOffset(Actor *, f32, f32, f32);
 extern f32 *UnitPartPosition(s32, s32);
 extern void SoundSetVolume(s32, s32, s32);

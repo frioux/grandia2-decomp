@@ -12,7 +12,7 @@ extern void BtlUnitChangeHp(Actor *, s32, s32);
 extern void ShakeOffset(Actor *, f32, f32, f32);
 extern s32 BtlUnitMoveDir(Actor *, s32, s32, f32);
 extern void BtlUnitSetState(Actor *, s32);
-extern s32 BtlMotionEventFind(Actor *, s32, s32);
+extern s32 BtlMotionEventFind(Actor *, s32, s32 *);
 
 /* A party member knocked down: cry out, shake, slide back, and get up. */
 void BtlChrStateHitLight(Actor *actor) {

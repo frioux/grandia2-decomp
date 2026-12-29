@@ -131,7 +131,7 @@ typedef struct  {
 extern s32 btlEnemiesLeft;
 extern void BtlUnitSetState(Actor *, s32);
 extern void FxCastAuraStart(Caster *);
-extern void BtlUnitTurnToTarget(Caster *);
+extern s32 BtlUnitTurnToTarget(Actor *);
 
 void BtlChrStateSpecialCast(Caster *actor) {
     CastData *data = actor->data;

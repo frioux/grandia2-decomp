@@ -1,13 +1,14 @@
 #include "common.h"
+#include "btl_actor.h"
 #include "slots.h"
 
 extern s32 btlActingUnit;
 extern s32 btlHitStoredDamage;
 extern s32 btlUnitCryDelay;
-extern s32 SePlay(s32, void *);
-extern void BtlUnitSetState(void *, s32);
-extern void BtlUnitChangeHp(void *, s32, s32);
-extern void BtlUnitStateResume(void *);
+extern s32 SePlay(s32, ActorVec *);
+extern void BtlUnitSetState(Actor *, s32);
+extern void BtlUnitChangeHp(Actor *, s32, s32);
+extern void BtlUnitStateResume(Actor *);
 
 void BtlChrStateHitRecover(void *arg0) {
     s32 *temp_a2;

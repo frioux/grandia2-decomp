@@ -60,7 +60,7 @@ extern void BtlUnitMoveClamped(Actor *, f32, f32);
 extern s32 BtlUnitMoveDir(Actor *, s32, s32, f32);
 extern void PtclBtlDustSpawn(s32, s32, f32, f32);
 extern void BtlHudLabelMarkShow(Actor *);
-extern s32 BtlMotionEventFind(Actor *, s32, s32);
+extern s32 BtlMotionEventFind(Actor *, s32, s32 *);
 extern s32 SePlay(s32, ActorVec *);
 
 #define SIN(a) (((f32 (*)(s32)) * (s32 *)njSinSlot)(a))

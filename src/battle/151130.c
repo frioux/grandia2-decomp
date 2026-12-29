@@ -27,10 +27,10 @@ extern s32 btlUnitCryDelay[];
 extern s32 btlActingUnit;
 extern Actor btlUnits[];
 
-extern s32 SePlay(s32 sound, Vec3 *position);
+extern s32 SePlay(s32, ActorVec *);
 extern void BtlUnitChangeHp(Actor *, s32, s32);
 extern s32 BtlUnitMoveDir(Actor *, s32, s32, f32);
-extern s32 BtlMotionEventFind(Actor *actor, s32 key, s32 *value);
+extern s32 BtlMotionEventFind(Actor *, s32, s32 *);
 extern void BtlUnitSetState(Actor *, s32);
 extern void BtlHudComboPopupAdd(s32 index);
 extern void ShakeOffset(Actor *actor, f32 x, f32 y, f32 z);

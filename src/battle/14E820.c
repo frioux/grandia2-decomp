@@ -39,9 +39,9 @@ extern f32 btlAverageSpeed;
 extern void BtlUnitSetState(Actor *, s32);
 extern void BtlSchedActStart(Actor *actor);
 extern s32 AiPickTarget(Actor *, s32, s32);
-extern s32 BtlUnitMoveToward(Actor *actor, Vec3 *goal, s32 flags, f32 step, f32 near);
+extern s32 BtlUnitMoveToward(Actor *, ActorVec *, s32, f32, f32);
 extern s32 BtlUnitMoveDir(Actor *, s32, s32, f32);
-extern void BtlUnitTurnToTarget(Actor *actor);
+extern s32 BtlUnitTurnToTarget(Actor *);
 extern void AiPartyChooseCommand(Actor *actor);
 
 /* Closes on the target, then readies the blow. */

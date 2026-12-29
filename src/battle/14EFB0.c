@@ -21,7 +21,7 @@ extern Actor btlUnits[];
 extern s32 btlActingUnit;
 extern s32 btlCameraFacingYaw;
 extern void FxTraceStopAll(s32);
-extern s32 BtlUnitMoveToward(Actor *, Vec *, s32, f32, f32);
+extern s32 BtlUnitMoveToward(Actor *, ActorVec *, s32, f32, f32);
 extern s32 BtlUnitMoveDir(Actor *, s32, s32, f32);
 void ActionPartyVictoryFollow(Actor *actor) {
     ActorData *data = ((ActorData *)actor->data);

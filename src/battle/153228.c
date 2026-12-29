@@ -53,7 +53,7 @@ extern void BtlCamProcUseItem(void);
 extern Work *BattleAlloc(s32 size);
 extern void PartyItemMotionLoad(Actor *actor);
 extern void PartyItemWeaponLoad(Actor *actor);
-extern s32 BtlMotionEventFind(Actor *actor, s32 key, s32 *value);
+extern s32 BtlMotionEventFind(Actor *, s32, s32 *);
 extern u8 *PackEntry();
 extern void *BtlChunkUnpackAlloc(u8 **stream);
 extern void BattleFree(void *block);

@@ -46,7 +46,7 @@ extern s32 btlEnemiesLeft;
 extern s32 btlActingUnit;
 extern s32 btlUnitSpAttackBonus[];
 extern s32 gSpecialBattle;
-extern void BtlUnitTurnToTarget(Actor *);
+extern s32 BtlUnitTurnToTarget(Actor *);
 extern s32 BtlUnitAttackReaches(Actor *);
 extern void BtlFindOpenSpots(Vec2 *, s32);
 extern void BtlUnitSetState(Actor *, s32);
@@ -56,8 +56,8 @@ extern void BtlUnitMoveClamped(Actor *, f32, f32);
 extern s32 BtlUnitApproachTarget(Actor *);
 extern s32 BtlUnitMoveDir(Actor *, s32, s32, f32);
 extern void FxFailLabelShow(Actor *, f32);
-extern s32 BtlMotionEventFind(Actor *, s32, s32);
-extern s32 SePlay(s32, Vec3 *);
+extern s32 BtlMotionEventFind(Actor *, s32, s32 *);
+extern s32 SePlay(s32, ActorVec *);
 
 #define ANGLE(x, z) ((s32)((double)atan2f(x, z) * 65536.0 / 6.283184))
 

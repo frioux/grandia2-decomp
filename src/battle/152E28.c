@@ -26,7 +26,7 @@ extern s32 btlPhase;
 extern s32 AiPickTarget(Actor *, s32, s32);
 extern f32 BtlMotionKeyTime(Actor *, s32, s32);
 extern void BtlMotionSetTime(Actor *, f32);
-extern void BtlUnitTurnToTarget(Actor *);
+extern s32 BtlUnitTurnToTarget(Actor *);
 extern void BtlUnitSetState(Actor *, s32);
 
 void BtlChrStateDefend(Actor *actor) {
