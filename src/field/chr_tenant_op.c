@@ -120,7 +120,6 @@ s32 ChrTenantOpFidget(s32 unused, TenantChr *c, s32 mode, s32 n) {
     s32 angle;
     s32 flip;
 
-    /* matching quirk: the amounts are set before the switch */
     s32 on = 8;
     s32 height = 16;
     s32 frames = 16;
