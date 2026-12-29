@@ -1189,7 +1189,7 @@ void ChrTenantUpdateChain(TenantChr *o) {
             }
             continue;
         }
-        ChrTrailGet(trail, at + link->unk5);
+        ChrTrailGet(trail, at + link->gap);
         half = m->radius * 0.5f;
         if (half > 200.0f) {
             half = 200.0f;
@@ -1200,28 +1200,28 @@ void ChrTenantUpdateChain(TenantChr *o) {
                 continue;
             }
             {
-                s32 speed = link->unk2;
+                s32 drift = link->drift;
                 f32 d;
                 f32 want;
 
-                gap = link->unk5;
+                gap = link->gap;
                 d = ChrTrailSumDist(trail, at, at + gap);
                 want = prevHalf + half + 120.0f;
                 ChrTrailSumDist(trail, at + gap - 1, at + gap);
                 if (spring) {
                     if (d > want + 100.0f) {
-                        speed = 1;
+                        drift = 1;
                     }
                     if (d < want - 100.0f) {
-                        speed = 2;
+                        drift = 2;
                     }
                     if (__builtin_fabsf(d - want) < 30.0f) {
-                        speed = 0;
+                        drift = 0;
                     }
-                    if (speed == 1) {
+                    if (drift == 1) {
                         gap--;
                     }
-                    if (speed == 2) {
+                    if (drift == 2) {
                         gap++;
                     }
                 } else {
@@ -1229,14 +1229,14 @@ void ChrTenantUpdateChain(TenantChr *o) {
                         gap--;
                     }
                 }
-                link->unk2 = speed;
+                link->drift = drift;
                 if (gap < 0) {
                     gap = 0;
                 }
-                link->unk5 = gap;
+                link->gap = gap;
             }
         } else {
-            gap = link->unk5;
+            gap = link->gap;
         }
         at += gap;
         {
@@ -1536,7 +1536,7 @@ void ChrTenantSlotsMoveAdd42(TenantChr *o, s32 a, s32 b, f32 x, f32 y) {
         TenantRecord *s = (TenantRecord *)o->record;
         for (i = 0; i < 4; i++) {
             if (s->parts[i].model != 0) {
-                s->parts[i].unkC = FldMoveCmdModelGlow(s->parts[i].model, x, y, a, b);
+                s->parts[i].moveCmd = FldMoveCmdModelGlow(s->parts[i].model, x, y, a, b);
             }
         }
     }
@@ -1550,7 +1550,7 @@ void ChrTenantSlotsMoveCancel(TenantChr *o) {
         TenantRecord *s = (TenantRecord *)o->record;
         for (i = 0; i < 4; i++) {
             if (s->parts[i].model != 0) {
-                FldMoveCmdGlobalCancel(s->parts[i].unkC);
+                FldMoveCmdGlobalCancel(s->parts[i].moveCmd);
             }
         }
     }

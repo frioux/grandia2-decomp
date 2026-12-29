@@ -142,7 +142,7 @@ void ChrTenantSetupModels(s32 kind, TenantChr *o, TenantDef *src) {
     set->soundWait = h->soundWait;
     set->soundWaitRange = h->soundWaitRange;
     set->sound = h->sound;
-    set->unk10 = h->unkC;
+    set->alertSound = h->unkC;
     if (h->soundWait == 0) {
         wait = 0;
     } else {
@@ -170,13 +170,13 @@ void ChrTenantSetupModels(s32 kind, TenantChr *o, TenantDef *src) {
             if (kind == 0) {
                 l->model = ChrTenantModelCreate(ls->id);
             }
-            l->unk5 = 0;
+            l->gap = 0;
             n++;
-            l->unk2 = 0;
+            l->drift = 0;
         } else {
             l->model = 0;
             l->curType = 0;
-            l->unkC = -1;
+            l->moveCmd = -1;
         }
     }
     if (kind != 1) {

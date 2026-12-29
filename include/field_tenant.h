@@ -39,13 +39,13 @@ typedef struct ChrTenantTrack {
 /* one of the models of a tenant that is a chain of them */
 typedef struct TenantPart {
     u16 motion;
-    u8 unk2;
+    u8 drift;           /* 1: closing up, 2: dropping back */
     u8 type;            /* 0: none; for a monster, how many came */
     u8 curType;         /* and how many are left */
-    s8 unk5;
+    s8 gap;             /* how many points of the trail behind the one before */
     u8 pad6[2];
     FieldActorModel *model;
-    s16 unkC;           /* -1 without a model; never read */
+    s16 moveCmd;        /* its fade or glow command; -1 without a model */
 } TenantPart;
 
 /* The rest of a tenant with TENANT_HAS_PARTS. */
@@ -59,7 +59,7 @@ typedef struct TenantRecord {
     s16 soundWait;      /* frames between its sounds, */
     s16 soundWaitRange; /* plus up to this many */
     u16 sound;
-    u16 unk10;          /* from the first TenantDefPart; never read */
+    u16 alertSound;     /* played when it notices the leader; from the first TenantDefPart */
     s16 soundTimer;
     TenantPart parts[4];
     s32 trail;          /* the parts follow it along this, when there are two or more */
@@ -143,7 +143,7 @@ typedef struct TenantChr {
     f32 speed;
     f32 vel[3];
     s32 dir;            /* 0x10000 is a turn */
-    f32 unk28[3];
+    f32 jump[3];        /* of a jump: the step along the ground and what is left of the rise */
     s32 turnStep;
     f32 from[3];
     s8 set;             /* which of the areas and sets of scripts */

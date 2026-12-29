@@ -29,8 +29,7 @@ The pieces not listed are still grouped by address or still assembly.
 | `menu_set_skill_page` | 1B2CB8-1B40B0 | menu: the page for setting special skills |
 | `menu_tactics_page` | 1B40B0-1B49E8 | menu: the tactics page |
 | `menu_options_page` | 1B49E8-1B52A0 | menu: the options page, the play time and faces shared by pages |
-| `menu_card_windows` | 1B52A0-1B5D18 | menu: the windows of the memory card page |
-| `menu_card_page` | 1B5D18-1B6FB0 | menu: the memory card page, and drawing whichever page is shown |
+| `menu_card_page` | 1B52A0-1B6FB0 | menu: the memory card page and its windows, and drawing whichever page is shown |
 | `field_compass` | 1B6FB0-1B7E90 | the compass, which points at the chosen one of the map's places, and number digits |
 | `evt_msg_tiles` | 1B7E90-1B89F8 | the grid of tiles the frames of event messages are drawn from |
 | `menu_common` | 1B89F8-1B97F0 | what the menu pages share: background, description, totals, help, portraits and faces |
@@ -43,7 +42,14 @@ The pieces not listed are still grouped by address or still assembly.
 | `menu_window` | 1BF028-1BFE08 | the menu's windows: adding, drawing and sliding them |
 | `menu_window_2` | 1C0000-1C01C8 | sliding the menu's windows in and out |
 | `menu_wheel` | 1C01C8-1C1398 | the menu's wheel of pages and the tutorial that drives it |
-| `member_recalc` | 1C9288-1C9B80 | working out a member's figures |
+| `shop` | 1C1398-1C3388 | the shops: opening and closing one, its input, its lists and its text |
+| `shop_windows` | 1C3388-1C39D8 | shop: the windows of each page and the member cards |
+| `shop_pages` | 1C3DC0-1C55C8 | shop: drawing its pages |
+| `shop_trade` | 1C55C8-1C58C0 | shop: drawing the sell pages, and buying and selling |
+| `area_map` | 1C6040-1C6DE8 | the area map: its input, marker and drawing |
+| `item_use` | 1C6DE8-1C8878 | using items and skills from the menu, and applying what the menu changed |
+| `member_equip` | 1C8878-1C9B80 | what a member wears, and working out the figures that come of it |
+| `skill_book` | 1C9B80-1CA240 | skill books, the levels of skills and magic, and what worn items take off their cost |
 | `party_move` | 1CA240-1CEE68 | the party on the map: its own light, vector and node helpers, then moving, ladders and member models |
 | `chr_trail` | 1CEE68-1CF8A8 | the trail of places the leader has been, which the others follow |
 | `area_trigger` | 1CF8A8-1D22F0 | area triggers: the boxes that start events, with this file's helpers |

@@ -25,34 +25,32 @@ typedef struct {
  * only that orders the stores as on the disc */
 typedef struct {
     u8 unk0[0x2];
-    u16 kind;
-    s32 status;
+    u16 id;
+    s32 flags;
     u8 unk8[0x2A];
-    u16 flags;
+    u16 attr;
     u8 unk34[0x20];
-    f32 unk54;
-    f32 unk58;
-    s32 unk5C;
-    f32 unk60;
+    f32 centreX;
+    f32 centreY;
+    s32 centreZ;
+    f32 radius;
 } NewMemberModel;
 
 typedef struct {
     s16 unk0;
-    u16 kind;
-    s8 state;
-    u8 unk5;
-    u16 unk6;
-    u16 unk8;
-    u8 unkA;
+    u16 chrNo;
+    s8 status;
+    u8 status2;
+    u16 mode;
+    u16 attr;
+    u8 df;
     u8 unkB[0x5];
-    f32 unk10;
-    f32 unk14;
-    f32 unk18;
-    f32 unk1C;
-    void *unk20;
+    f32 speed;
+    f32 vector[3];
+    void *direction;
     NewMemberModel *model;
-    void *unk28;
-    void *unk2C;
+    void *onTarget;
+    void *moves;
 } NewMember;
 
 typedef struct {
@@ -779,28 +777,28 @@ void func_001CBB68(FieldActor *actor, s32 heading, s32 turn) {
 
 /* set a member and its model to the standing state */
 void PartyMemberInit(NewMember *o, NewMemberModel *model) {
-    o->state = 1;
-    o->unk5 = 0;
-    o->unkA = 0;
-    o->unk14 = 0;
-    o->unk18 = 0;
-    o->unk1C = 0;
-    o->unk10 = 0;
-    model->unk54 = 0;
+    o->status = 1;
+    o->status2 = 0;
+    o->df = 0;
+    o->vector[0] = 0;
+    o->vector[1] = 0;
+    o->vector[2] = 0;
+    o->speed = 0;
+    model->centreX = 0;
     o->model = model;
-    o->unk6 = 0;
-    o->unk20 = 0;
-    o->unk2C = 0;
-    o->unk28 = 0;
-    model->unk5C = 0;
+    o->mode = 0;
+    o->direction = 0;
+    o->moves = 0;
+    o->onTarget = 0;
+    model->centreZ = 0;
     o->unk0 = 0x14;
-    o->unk8 = 0x48F;
-    model->unk60 = model->unk58 = 90.0f;
-    ObjSetMotionPartyModel(model, 1, model->unk54);
-    model->flags = (model->flags & 0xFFE7) | 0x400;
-    o->kind = model->kind;
-    o->model->status &= ~2;
-    o->model->status &= ~1;
+    o->attr = 0x48F;
+    model->radius = model->centreY = 90.0f;
+    ObjSetMotionPartyModel(model, 1, model->centreX);
+    model->attr = (model->attr & 0xFFE7) | 0x400;
+    o->chrNo = model->id;
+    o->model->flags &= ~2;
+    o->model->flags &= ~1;
 }
 
 static inline void Release(FldMoveCmd *node) {
@@ -856,7 +854,7 @@ void PartyModelsSetup(void) {
             o->mode = 0;
             o->attr = 0x48F;
             do {
-                o->unkE = 0;
+                o->stepFrames = 0;
             } while (0);
             m->frame = 0;
             m->motion = 1;
@@ -1332,7 +1330,7 @@ void PartyMemberStepSound(FieldActor *o) {
         return;
     }
     speed = o->speed;
-    step = o->unkE;
+    step = o->stepFrames;
     if (!(speed < 0.1f)) {
         limit = 0xC;
         if (speed < 11.99f) {
@@ -1359,7 +1357,7 @@ void PartyMemberStepSound(FieldActor *o) {
             step = 0;
         }
         step++;
-        o->unkE = step;
+        o->stepFrames = step;
     }
 }
 
@@ -1973,7 +1971,7 @@ void PartyMemberUpdateModel(FieldActor *m, s32 order) {
         break;
     case 5:
         if (m->timer == 0) {
-            m->unkE = 10;
+            m->stepFrames = 10;
             if (gLadderDirection == 0) {
                 ObjSetMotionPartyModel(m->model, 9, gLadderUpStartFrames[m->chrNo]);
             } else {

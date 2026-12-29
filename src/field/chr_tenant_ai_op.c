@@ -648,7 +648,7 @@ void ChrTenantAiSetMode(TenantChr *o, s32 mode) {
     o->wait = 0;
     if (state == 2 && o->record != 0) {
         ChrTenantSlotsMoveAdd42(o, 0x110000, -1, 0.0f, 0.1f);
-        ChrTenantSoundPlayAt(o->record->unk10, o->model->pos);
+        ChrTenantSoundPlayAt(o->record->alertSound, o->model->pos);
     }
 }
 
@@ -882,9 +882,9 @@ s32 ChrTenantOpWalkAway(ChrTenantTrack *track, TenantChr *o, s32 mode, s32 arg3)
 
     if (o->state != 4) {
         o->state = 4;
-        o->unk28[0] = 0;
-        o->unk28[2] = 0;
-        o->vel[1] = o->unk28[1] = (arg3 << 1) + 0x40;
+        o->jump[0] = 0;
+        o->jump[2] = 0;
+        o->vel[1] = o->jump[1] = (arg3 << 1) + 0x40;
         motion = mode;
         switch (motion) {
         case 7:
@@ -913,7 +913,7 @@ s32 ChrTenantOpWalkAway(ChrTenantTrack *track, TenantChr *o, s32 mode, s32 arg3)
         if (__builtin_fabsf(d[1]) > t) {
             v[1] = o->vel[1];
             y = o->model->pos[1];
-            n = o->unk28[1] / t;
+            n = o->jump[1] / t;
             while (v[1] > 16.333334f) {
                 y += v[1];
                 v[1] -= 16.333334f;
@@ -930,28 +930,28 @@ s32 ChrTenantOpWalkAway(ChrTenantTrack *track, TenantChr *o, s32 mode, s32 arg3)
                 v[0] -= k * 16.333334f;
             }
             if (d[1] > 0) {
-                o->unk28[0] = len / (n + k - 1.0f);
+                o->jump[0] = len / (n + k - 1.0f);
             } else {
-                o->unk28[0] = len / (n + k - 1.0f);
+                o->jump[0] = len / (n + k - 1.0f);
             }
         } else {
-            n = o->unk28[1] / t * 2.0f;
-            o->unk28[0] = len / n;
+            n = o->jump[1] / t * 2.0f;
+            o->jump[0] = len / n;
         }
-        o->unk28[0] = __builtin_fabsf(o->unk28[0]);
+        o->jump[0] = __builtin_fabsf(o->jump[0]);
         o->flags = (o->flags & 0xFBFF) | 0x2000;
     } else {
         o->flags |= 0x400;
     }
     if (o->flags & 0x2000) {
-        r = ChrTenantMoveToward(o, o->from, __builtin_fabsf(o->unk28[0]), 1);
+        r = ChrTenantMoveToward(o, o->from, __builtin_fabsf(o->jump[0]), 1);
         if (r == 0) {
             r = 1;
             o->flags = (o->flags & 0xDFFF) | 0x400;
             o->aiFlags &= 0xFFFD;
         }
     } else {
-        r = ChrTenantMoveToward(o, o->from, __builtin_fabsf(o->unk28[0]), 1);
+        r = ChrTenantMoveToward(o, o->from, __builtin_fabsf(o->jump[0]), 1);
     }
     o->turnStep = o->dir * 360.0 / 65536.0;
     return r;
@@ -1162,9 +1162,9 @@ s32 ChrTenantOpHopToLeader(ChrTenantTrack *track, TenantChr *o, s32 range, s32 a
         FieldActor *t = PartyMemberGet(0);
 
         o->state = 8;
-        o->unk28[0] = 0.0f;
-        o->unk28[2] = 0.0f;
-        o->vel[1] = o->unk28[1] = (arg3 << 1) + 0x40;
+        o->jump[0] = 0.0f;
+        o->jump[2] = 0.0f;
+        o->vel[1] = o->jump[1] = (arg3 << 1) + 0x40;
         m = o->model;
         v[0] = t->model->pos[0] - m->pos[0];
         v[1] = t->model->pos[1] - m->pos[1];
@@ -1263,9 +1263,9 @@ s32 ChrTenantOpWalkRandomNear(ChrTenantTrack *track, TenantChr *o, s32 range, s3
 
         m = o->model;
         o->state = 0xA;
-        o->unk28[0] = 0;
-        o->unk28[2] = 0;
-        o->vel[1] = o->unk28[1] = (arg3 << 1) + 0x40;
+        o->jump[0] = 0;
+        o->jump[2] = 0;
+        o->vel[1] = o->jump[1] = (arg3 << 1) + 0x40;
         a = 180 - (s32)(m->ang[1] * 360.0 / 65536.0);
         r2 = syRand() % 90 - 44;
         o->turnStep = a - r2;
