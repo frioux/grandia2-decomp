@@ -33,7 +33,7 @@ typedef struct {
     s16 count;
     s16 growTime;
     s16 fadeTime;
-    u16 unk12[3];
+    u16 winds[3];   /* the winds that blow on it, 0xFFFF for none */
     s16 life;
     s16 lifeRange;
     s16 size;
@@ -49,7 +49,10 @@ typedef struct {
     s32 yawRange;
     f32 radius;
     f32 rate;
-    f32 unk5C[4];
+    f32 alpha;
+    f32 startScale; /* of a particle's size, growing to 1 over growTime */
+    f32 endAlpha;   /* reached over the last fadeTime frames */
+    f32 shadowY;
     EmitterParent *parent;
     s32 texture;
     s16 frames;
@@ -61,8 +64,8 @@ typedef struct {
 typedef struct {
     s16 id;
     s16 number;     /* from the map's record */
-    s16 unk4;
-    s16 kind;
+    s16 unk4;       /* from the map's record; never read */
+    s16 kind;       /* 0: moves the particles, else speeds them up */
     s32 time;
     f32 power;
     f32 powerSwing;

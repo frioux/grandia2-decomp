@@ -9,11 +9,19 @@
 typedef struct Chunk {
     s32 tag;
     s32 size;
-    s32 id;
+    s32 id;             /* the first word of its data */
 } Chunk;
+
+/* the data of a MIXL chunk: the model and the numbers of the motions after it */
+typedef struct {
+    u8 model;
+    u8 unk1;            /* never read here */
+    u8 numbers[1];
+} MotionIndex;
 
 PoolModel *MdlPoolGetModel(s32);
 
+#define CHUNK_DATA(c) ((void *)&(c)->id)
 #define NEXT(c) ((Chunk *)((u8 *)(c) + (c)->size + 8))
 
 /* Takes the motions of one scene chunk into the second motion lists of the
@@ -39,9 +47,9 @@ void MdlFileLoadTables(s32 id, u8 *data, s32 size, s32 shared) {
     while (c->tag != TAG('G', 'P', 'H', 'D')) {
 
         if (c->tag == TAG('M', 'I', 'X', 'L')) {
-            s32 which = *(u8 *)&c->id;
+            s32 which = ((MotionIndex *)CHUNK_DATA(c))->model;
 
-            index = (u8 *)c + 0xA;
+            index = ((MotionIndex *)CHUNK_DATA(c))->numbers;
             n = 0;
             table = 0;
             if (shared && (which & 0x80)) {
@@ -57,17 +65,17 @@ void MdlFileLoadTables(s32 id, u8 *data, s32 size, s32 shared) {
             if (c->tag == TAG('N', 'M', 'D', 'M')) {
                 e = 0;
                 if (table != 0) {
-                    u8 *entries = (u8 *)table->motions2;
+                    ChrMotionEntry *entries = table->motions2;
                     s32 offset = n * sizeof(ChrMotionEntry);
                     u8 *from = index + n;
                     s32 which;
 
-                    e = (ChrMotionEntry *)(entries + offset);
+                    e = (ChrMotionEntry *)((s32)entries + offset);
                     which = *from;
                     e->shape = 0;
                     n++;
                     e->number = which;
-                    e->motion = (ChrMotion *)((u8 *)c + 8);
+                    e->motion = CHUNK_DATA(c);
                 }
                 c = NEXT(c);
             }
@@ -76,7 +84,7 @@ void MdlFileLoadTables(s32 id, u8 *data, s32 size, s32 shared) {
             }
             if (c->tag == TAG('N', 'S', 'S', 'M')) {
                 if (e != 0) {
-                    e->shape = (ChrMotion *)((u8 *)c + 8);
+                    e->shape = CHUNK_DATA(c);
                 }
                 c = NEXT(c);
             }

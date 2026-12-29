@@ -31,7 +31,7 @@ typedef struct OccMapJump {
     s16 fade;           /* OCC_FADE_*, with OCC_OPTION_1; else black */
     s16 fadeTime;
     s16 walkDir;        /* 0 stays, 1 to 8 by eighths, 9 to (x, z) */
-    u16 unkA;           /* its low byte goes to the save data with the jump */
+    u16 compassZone;    /* its low byte is stored as SaveStatus.compassZone */
     f32 x;
     f32 z;
     s8 guestAttached;   /* its animation is played out too */
@@ -244,7 +244,7 @@ typedef struct OccSound {
     f32 pos[3];
     u8 padC[4];
     s16 se;
-    s16 unk12;
+    s16 unk12;          /* never read */
     u16 mode;
 } OccSound;
 
@@ -312,7 +312,7 @@ typedef struct OccFogFade {
     s16 to[3];
     s16 time;
     u16 haze;
-    s16 unkE;
+    s16 unkE;           /* never read */
     f32 range[2];
     f32 z[2];
     f32 colorStep[3];
@@ -326,14 +326,14 @@ typedef struct OccFogFade {
 } OccFogFade;
 
 typedef struct OccMisc {
-    s16 unk0;
-    s16 unk2;
+    s16 unk0;           /* never read */
+    s16 unk2;           /* never read */
     u32 op;
-    u32 unk8;
-    s32 unkC;
+    u32 unk8;           /* never read */
+    s32 unkC;           /* never read */
     u8 pad10[4];
-    s32 unk14;
-    s32 unk18;
+    s32 unk14;          /* never read */
+    s32 unk18;          /* never read */
     s16 wait;
 } OccMisc;
 
@@ -341,7 +341,7 @@ typedef struct OccUvScroll {
     s16 id;         /* the model */
     s16 part;       /* 0 to 0: all of its parts */
     s16 last;
-    s16 unk6;
+    s16 unk6;           /* never read */
     f32 u;          /* 0, 0 stops the scrolling */
     f32 v;
 } OccUvScroll;
@@ -353,7 +353,7 @@ typedef struct OccPartTexAttach {
     s16 owner;
     s16 bone;
     s16 prop;
-    s16 unkA;
+    s16 unkA;           /* never read */
 } OccPartTexAttach;
 
 #define OCC_ATTACH_ON 0
@@ -509,39 +509,39 @@ typedef struct OccScreenFx {
     u8 effect;
     u8 noHold;
     s16 time;
-    s16 unk4;
+    s16 unk4;           /* never read */
     u8 pad6[2];
-    f32 unk8;
-    f32 unkC;
+    f32 unk8;           /* never read */
+    f32 unkC;           /* never read */
 } OccScreenFx;
 
 typedef struct OccMapEffect {
     f32 pos[3];
     u8 padC[4];
-    u8 unk10;
+    u8 unk10;           /* never read */
     u8 pad11;
     u8 effect;
     u8 pad13;
     s16 id;
     s16 part;
-    s16 unk18;
-    s16 unk1A;
+    s16 unk18;          /* never read */
+    s16 unk1A;          /* never read */
 } OccMapEffect;
 
 typedef struct OccCameraSetPos {
     f32 pos[3];
     u8 padC[4];
-    s32 unk10;
-    s32 unk14;
-    s32 unk18;
-    f32 unk1C;
+    s32 unk10;          /* never read */
+    s32 unk14;          /* never read */
+    s32 unk18;          /* never read */
+    f32 unk1C;          /* never read */
     f32 fov;
-    u8 unk24;
+    u8 unk24;           /* never read */
 } OccCameraSetPos;
 
 typedef struct OccMapReload {
-    u8 unk0;
-    u8 unk1;
+    u8 unk0;            /* never read */
+    u8 unk1;            /* never read */
 } OccMapReload;
 
 typedef struct OccVibrate {
@@ -566,7 +566,7 @@ typedef struct OccChrTurn {
     u16 otherId;
     f32 speed;
     f32 angle;
-    u8 unk10;
+    u8 unk10;           /* never read */
 } OccChrTurn;
 
 typedef struct OccChrLook {
@@ -577,7 +577,7 @@ typedef struct OccChrLook {
     u16 id;
     u16 otherId;
     f32 speed;
-    f32 unkC;
+    f32 unkC;           /* never read */
     f32 angle;
 } OccChrLook;
 

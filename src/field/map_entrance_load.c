@@ -11,11 +11,11 @@ typedef struct {
     u16 pad2;
     f32 pos[3];
     f32 angle;
-    f32 unk14;
-    u16 unk18;
+    f32 unk14;          /* copied to EntryPoint.unk10, never read */
+    u16 arrival;
     u16 flags;
-    u16 unk1C;
-    u16 unk1E;
+    u16 walkFrames;
+    u16 fadeFrames;
 } EntranceRecord;
 
 EntryPoint *MapEntranceGet(s32);
@@ -34,12 +34,12 @@ void MapEntranceLoad(EntranceRecord *records, s32 count) {
         to->pos[1] = from->pos[1];
         to->flag = from->flags & 1;
         to->pos[2] = from->pos[2];
-        to->unk14 = from->unk18;
+        to->arrival = from->arrival;
         to->unk10 = from->unk14;
-        to->unk16 = from->unk1E;
+        to->fadeFrames = from->fadeFrames;
         to->angle = from->angle;
         angle = from->angle;
-        to->unk18 = from->unk1C;
+        to->walkFrames = from->walkFrames;
         angle -= floorf(angle / 360.0f) * 360.0f;
         if (angle < 0.0f) {
             angle += 360.0f;
