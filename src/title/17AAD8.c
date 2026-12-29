@@ -1,4 +1,3 @@
-// Parked: score 500. Prologue order and the registers of the file pointer differ.
 #include "common.h"
 
 typedef struct  {
@@ -26,21 +25,21 @@ extern char *D_0018C86C;
 extern char *D_0018C870;
 extern char *D_0018C874;
 extern char *D_0018C878;
-extern volatile unsigned long long CardDrawMessage();
+extern s32 CardDrawMessage();
 extern void func_0017EB20();
 extern void func_0017EF48();
 
 void func_0017AAD8(s32 which, s32 row) {
     Line17AAD8 line;
-    File17AAD8 *file = &D_0018BA80[which];
-    char *new_var;
+    File17AAD8 *file = D_0018BA80;
     s32 y = (row & 0xF) + 4;
     s32 kind = which & 0xF000;
+    file = D_0018BA80; /* matching quirk */
+    file += which;
     line.tex = D_00187C50;
     line.row = y;
     line.width = 0x200;
     line.height = 0x18;
-    new_var = (char *) (&D_0018BA80[which]);
     line.x = 0;
     line.y = 0;
     line.maxWidth = 0x200;
@@ -78,7 +77,6 @@ void func_0017AAD8(s32 which, s32 row) {
         default:
             line.width = 0x1B0;
             line.text = ((char *) file) + 0xC;
-            line.text = new_var + 0xC;
             func_0017EF48(&line, 0x20);
             break;
     }

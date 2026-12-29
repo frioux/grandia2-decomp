@@ -1,28 +1,12 @@
-// Parked: score 857.
 #include "common.h"
+#include "ninja.h"
+#include "field_draw.h"
 #include "slots.h"
 
-typedef struct  {
-    f32 x0;
-    f32 y0;
-    f32 x1;
-    f32 y1;
-    f32 x2;
-    f32 y2;
-    f32 x3;
-    f32 y3;
-    u32 color0;
-    u32 color1;
-    u32 color2;
-    u32 color3;
-    s16 u0;
-    s16 v0;
-    s16 u1;
-    s16 v1;
-    s16 u2;
-    s16 v2;
-    s16 u3;
-    s16 v3;
+typedef struct {
+    NJS_POINT2 pos[4];
+    NJS_COLOR col[4];
+    NJS_COLOR uv[4];
 } Quad;
 typedef struct  {
     void *image;
@@ -41,24 +25,9 @@ extern u8 D_0017FC40[];
 extern s32 EvtMsgGetLine(s32, char *);
 extern void func_0017A190();
 
-inline static void setY(Quad *q, f32 top, f32 bottom) {
-    q->y0 = top;
-    q->y1 = top;
-    q->y2 = bottom;
-    q->y3 = bottom;
-}
-
-inline static void setColor(Quad *q, u32 color) {
-    q->color0 = color;
-    q->color1 = color;
-    q->color2 = color;
-    q->color3 = color;
-}
-
 s32 func_0017D650(void) {
     char text[0x30];
     TextDraw draw;
-    Quad *q;
     s32 lines;
     (*((void (**)(void *, s32, s32)) memsetSlot))(text, 0, 0x30);
     lines = EvtMsgGetLine(D_00182890, text);
@@ -67,16 +36,20 @@ s32 func_0017D650(void) {
         draw.line = D_00182890 % 24;
         D_0018288C = 0xF;
         draw.height = 24;
-        draw.pitch = 0x200;
         draw.width = 0x200;
+        draw.pitch = 0x200;
         draw.x = 0;
         draw.y = 0;
         draw.text = text;
         func_0017A190(&draw, lines);
-        q = D_001828A0;
-        q += draw.line;
-        setY(q, 480.0f, 512.0f);
-        setColor(q, 0xFFFFFF);
+        D_001828A0[draw.line].pos[0].y = 480.0f;
+        D_001828A0[draw.line].pos[1].y = 480.0f;
+        D_001828A0[draw.line].pos[2].y = 512.0f;
+        D_001828A0[draw.line].pos[3].y = 512.0f;
+        D_001828A0[draw.line].col[0].color = 0xFFFFFF;
+        D_001828A0[draw.line].col[1].color = 0xFFFFFF;
+        D_001828A0[draw.line].col[2].color = 0xFFFFFF;
+        D_001828A0[draw.line].col[3].color = 0xFFFFFF;
         return 1;
     }
     return 0;

@@ -22,6 +22,9 @@ typedef union {
     struct {
         u8 b, g, r, a;
     } argb;
+    struct {
+        s16 u, v;
+    } tex;
 } NJS_COLOR;
 
 /* a list of coloured points for the drawing functions */
