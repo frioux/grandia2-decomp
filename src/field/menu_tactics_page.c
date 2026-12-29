@@ -63,7 +63,7 @@ void MenuTacticsDrawWindows(void) {
     sprite.p.z = 0.0f;
     sprite.sy = 1.0f;
     sprite.ang = 0;
-    if (window->window.unk0 != 0) {
+    if (window->window.state != 0) {
         MenuDrawHighlightBar(window->window.x + 96.0f, window->window.y + (cursor * 40), 128, 32);
         if (gMenuPage == 0x6000) {
             for (i = 0; i < 5; i++) {
@@ -140,7 +140,7 @@ void MenuTacticsDrawChoices(s32 chosen) {
         MenuDrawScreenIcon(6, 32.0f, 40.0f);
         MenuDrawTextCell(anims.anim, 1, 70.0f, 44.0f);
     }
-    if (window[1].window.unk0 == 1 || window[1].frames != 0) {
+    if (window[1].window.state == 1 || window[1].frames != 0) {
         for (j = 0; j < 2; j++) {
             for (i = 0; i < 4; i++) {
                 if (current == j * 4 + i && (chosen == 0x11 || chosen == 0x20)) {

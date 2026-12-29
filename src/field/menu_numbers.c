@@ -296,7 +296,7 @@ static inline void ClearWindows(void) {
     s32 i;
 
     for (i = 0; i < 4; i++, window++) {
-        window->unk0 = 0;
+        window->state = 0;
     }
 }
 

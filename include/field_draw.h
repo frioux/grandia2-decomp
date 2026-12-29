@@ -69,7 +69,7 @@ extern s32 gScreenScaleIndex;
 
 /* a window of the field menu, drawn by MenuDrawWindow */
 typedef struct {
-    s32 unk0;
+    s32 state; /* 0 closed, 1 opening, 2 closing, 3 held */
     s32 width;
     s32 height;
     f32 x;
