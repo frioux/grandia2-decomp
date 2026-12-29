@@ -100,8 +100,8 @@ extern void VoicePlayStored(void);
 void PartyCastMotionLoad(Actor *object);
 
 static inline void Return(Actor *actor, MemberData *data) {
-    actor->unkC0 = 1;
-    actor->charge = btlChrParams[data->character - 1].magicRecovery * 0.0001f - btlUnitItemRecoveryCut[actor->index];
+    actor->turnPhase = 1;
+    actor->charge = btlChrParams[data->character - 1].skillWait * 0.0001f - btlUnitItemRecoveryCut[actor->index];
     actor->goal = actor->position;
     BtlUnitSetState(actor, 0x80);
 }
@@ -122,13 +122,13 @@ void BtlChrStateItem(Actor *actor) {
         }
         if (actor->step == 0) {
             LocalSkill *skill = (LocalSkill *)((u8 *)gItems + gItems[actor->command].skill);
-            if (actor->sheetLevel >= 10) {
+            if (actor->sheet.unkC0 >= 10) {
                 actor->charge = 0.0f;
-                actor->unkD4 = 1.0f;
-            } else if (actor->sheetLevel >= 5) {
+                actor->delayScale = 1.0f;
+            } else if (actor->sheet.unkC0 >= 5) {
                 actor->rate = 1.0f / skill->fast;
             } else {
-                actor->rate = 1.0f / ((skill->slow - skill->fast) * ((5 - actor->sheetLevel) * 0.2f) + skill->fast);
+                actor->rate = 1.0f / ((skill->slow - skill->fast) * ((5 - actor->sheet.unkC0) * 0.2f) + skill->fast);
             }
             SET_MOTION(actor, data->motions[2], data->events[2], 0.0f);
             actor->step++;
@@ -141,12 +141,12 @@ void BtlChrStateItem(Actor *actor) {
             actor->charge = 0.0f;
             {
                 LocalSkill *skill = (LocalSkill *)((u8 *)gItems + gItems[actor->command].skill);
-                if ((skill->flags & 0x80) && skill->type == 1 && !(target->status & 0x80)) {
+                if ((skill->flags & 0x80) && skill->type == 1 && !(target->sheet.status & 0x80)) {
                     btlOptions.counts[actor->command]++;
                     btlUnitHeldItem[actor->index] = 0;
                     SET_MOTION(actor, data->motions[0], data->events[0], 0.0f);
-                    actor->unkC0 = 1;
-                    actor->charge = btlChrParams[data->character - 1].magicRecovery * 0.0001f - btlUnitItemRecoveryCut[actor->index];
+                    actor->turnPhase = 1;
+                    actor->charge = btlChrParams[data->character - 1].skillWait * 0.0001f - btlUnitItemRecoveryCut[actor->index];
                     actor->goal = actor->position;
                     BtlUnitSetState(actor, 0x80);
                     return;
@@ -225,8 +225,8 @@ void BtlChrStateItem(Actor *actor) {
             btlUnitHeldItem[actor->index] = 0;
         }
         SET_MOTION(actor, data->motions[0], data->events[0], 0.0f);
-        actor->unkC0 = 1;
-        actor->charge = btlChrParams[data->character - 1].magicRecovery * 0.0001f - btlUnitItemRecoveryCut[actor->index];
+        actor->turnPhase = 1;
+        actor->charge = btlChrParams[data->character - 1].skillWait * 0.0001f - btlUnitItemRecoveryCut[actor->index];
         actor->goal = actor->position;
         BtlUnitSetState(actor, 0x80);
         BtlSchedActFinish(actor->index);
@@ -273,25 +273,25 @@ void BtlChrStateMagic(Actor *actor) {
             kind = actor->command;
             move = &gPartyMoves[kind];
             if (kind < 5) {
-                penalty = (5 - actor->elementLevels[0]) * 0.08f;
+                penalty = (5 - actor->sheet.elementLevels[0]) * 0.08f;
             } else if (kind < 10) {
-                penalty = (5 - actor->elementLevels[1]) * 0.08f;
+                penalty = (5 - actor->sheet.elementLevels[1]) * 0.08f;
             } else if (kind < 16) {
-                penalty = (5 - actor->elementLevels[5]) * 0.08f;
+                penalty = (5 - actor->sheet.elementLevels[5]) * 0.08f;
             } else if (kind < 21) {
-                penalty = (5 - actor->elementLevels[2]) * 0.08f;
+                penalty = (5 - actor->sheet.elementLevels[2]) * 0.08f;
             } else if (kind < 25) {
-                penalty = (5 - actor->elementLevels[6]) * 0.08f;
+                penalty = (5 - actor->sheet.elementLevels[6]) * 0.08f;
             } else if (kind < 30) {
-                penalty = (5 - actor->elementLevels[3]) * 0.08f;
+                penalty = (5 - actor->sheet.elementLevels[3]) * 0.08f;
             } else if (kind < 36) {
-                penalty = (5 - actor->elementLevels[7]) * 0.08f;
+                penalty = (5 - actor->sheet.elementLevels[7]) * 0.08f;
             } else {
-                penalty = (5 - actor->elementLevels[4]) * 0.08f;
+                penalty = (5 - actor->sheet.elementLevels[4]) * 0.08f;
             }
             if (penalty < -0.39f && actor->level >= 5) {
                 actor->charge = 0.0f;
-                actor->unkD4 = 1.0f;
+                actor->delayScale = 1.0f;
             } else {
                 if (penalty < 0.0f) {
                     penalty = 0.0f;
@@ -311,9 +311,9 @@ void BtlChrStateMagic(Actor *actor) {
             move = &gPartyMoves[actor->command];
             actor->rate = 0.0f;
             actor->charge = 0.0f;
-            if (actor->points < (s32)floorf(move->cost * btlUnitMpCostRate[actor->index] + 0.001f) || (actor->status & 0x20) ||
-                ((move->flags & 0x80) && move->type == 1 && !(target->status & 0x80))) {
-                actor->unkC0 = 1;
+            if (actor->sheet.mp < (s32)floorf(move->cost * btlUnitMpCostRate[actor->index] + 0.001f) || (actor->sheet.status & 0x20) ||
+                ((move->flags & 0x80) && move->type == 1 && !(target->sheet.status & 0x80))) {
+                actor->turnPhase = 1;
                 actor->charge = move->speed * 0.0001f - btlUnitCastBonus[actor->index];
                 actor->goal = actor->position;
                 BtlUnitSetState(actor, 0x80);
@@ -323,11 +323,11 @@ void BtlChrStateMagic(Actor *actor) {
             MessageShow(gPartyMoves[actor->command].name, 0x12, 0xB4);
             SoundSetVolume(0x7E, 0xE0, 0xF5);
             UnitEffectSetState(actor->index, 2);
-            actor->points -= (s32)floorf(move->cost * btlUnitMpCostRate[actor->index] + 0.001f);
-            if (actor->points < 0) {
-                actor->points = 0;
-            } else if (actor->points > actor->maxPoints) {
-                actor->points = actor->maxPoints;
+            actor->sheet.mp -= (s32)floorf(move->cost * btlUnitMpCostRate[actor->index] + 0.001f);
+            if (actor->sheet.mp < 0) {
+                actor->sheet.mp = 0;
+            } else if (actor->sheet.mp > actor->sheet.maxMp) {
+                actor->sheet.mp = actor->sheet.maxMp;
             }
             actor->step = 0;
             actor->state++;
@@ -400,7 +400,7 @@ void BtlChrStateMagic(Actor *actor) {
         BattleFree(work->events);
         BattleFree(actor->work);
         SET_MOTION(actor, data->motions[0], data->events[0], 0.0f);
-        actor->unkC0 = 1;
+        actor->turnPhase = 1;
         actor->charge = gPartyMoves[actor->command].speed * 0.0001f - btlUnitCastBonus[actor->index];
         actor->goal = actor->position;
         BtlUnitSetState(actor, 0x80);

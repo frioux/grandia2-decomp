@@ -2,6 +2,7 @@
 #include "common.h"
 #include "btl_caption.h"
 #include "slots.h"
+#include "btl_actor.h"
 
 typedef struct {
     f32 x0;

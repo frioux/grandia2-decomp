@@ -102,27 +102,27 @@ void BtlResultExpStep(s32 amount) {
     for (i = 0, unit = btlUnits; i < 4; i++, unit++) {
         Level *next;
 
-        if (unit->life > 0 && unit->health > 0) {
-            s32 level = unit->unk128;
+        if (unit->life > 0 && unit->sheet.hp > 0) {
+            s32 level = unit->sheet.level;
 
             next = &gLevelTables[level + (*(s32 *)btlUnits[i].data - 1) * 0x63];
-            unit->unk12C += amount;
-            if (unit->unk12C < 0) {
-                unit->unk12C = 0;
-            } else if (unit->unk12C > 9999999) {
-                unit->unk12C = 9999999;
+            unit->sheet.experience += amount;
+            if (unit->sheet.experience < 0) {
+                unit->sheet.experience = 0;
+            } else if (unit->sheet.experience > 9999999) {
+                unit->sheet.experience = 9999999;
             }
             if (level < 0x63) {
                 screen->left[i] -= amount;
-                while (unit->unk128 < 0x63 && unit->unk12C >= next->experience) {
+                while (unit->sheet.level < 0x63 && unit->sheet.experience >= next->experience) {
                     next++;
-                    unit->unk128++;
+                    unit->sheet.level++;
                 }
                 if (screen->left[i] <= 0) {
                     SePlay(0xD, 0);
                     screen->flash[i] = 0x40;
-                    if (unit->unk128 < 0x63) {
-                        screen->left[i] = next->experience - unit->unk12C;
+                    if (unit->sheet.level < 0x63) {
+                        screen->left[i] = next->experience - unit->sheet.experience;
                     } else {
                         screen->left[i] = 0;
                     }
@@ -513,7 +513,7 @@ void BtlResultDraw(void) {
         for (i = 0; i < 4; i++) {
             if (btlUnits[i].life > 0) {
                 small.y0 = y + 124.0f;
-                BtlDrawNumber(btlUnits[i].unk12C, -7, &small, btlResultDigitUv, SCALE);
+                BtlDrawNumber(btlUnits[i].sheet.experience, -7, &small, btlResultDigitUv, SCALE);
                 small.y0 = y + 152.0f;
                 BtlDrawNumber(w->left[i], -7, &small, btlResultDigitUv, SCALE);
                 small.x0 += 112.0f;
@@ -555,7 +555,7 @@ void BtlResultDraw(void) {
             SetQuad(2, 0xFFFFFFFF);
             BtlSpriteDraw(
                 &scale, &D_0016AF18[*(s32 *)btlUnits[i].data + 4], x + 104.0f + i * 112.0f, y + 24.0f - 24.0f, SCALE);
-            if (btlUnits[i].health <= 0) {
+            if (btlUnits[i].sheet.hp <= 0) {
                 njSetTexture(btlMenuTexList);
                 SetQuad(i, 0xFF808080);
             } else {
@@ -589,7 +589,7 @@ void BtlResultDraw(void) {
             }
             njSetTexture(btlFxTexList);
             SetQuad(0, 0xFFF0D020);
-            count = UtilSplitDigits(btlUnits[i].unk128, digits);
+            count = UtilSplitDigits(btlUnits[i].sheet.level, digits);
             if (w->flash[i] > 48) {
                 scale.sx = scale.sy = 2.0f;
             } else if (w->flash[i] > 16) {
@@ -646,12 +646,12 @@ void BtlResultDraw(void) {
         y = w->boxes[1].y;
         SetQuad(4, 0xFFFFFFFF);
         for (i = 0; i < 4 && btlReward.drops[i * 2].count != 0; i++) {
-            BtlSpriteDraw(&scale, &btlItemIconGlyph[gItems[btlReward.drops[i * 2].item].icon], x + 32.0f - 24.0f,
+            BtlSpriteDraw(&scale, &btlItemIconGlyph[gItems[btlReward.drops[i * 2].item].kind], x + 32.0f - 24.0f,
                 y + 48.0f + i * 32.0f, SCALE);
             if (btlReward.drops[i * 2 + 1].count == 0) {
                 break;
             }
-            BtlSpriteDraw(&scale, &btlItemIconGlyph[gItems[btlReward.drops[i * 2 + 1].item].icon], x + 32.0f - 24.0f + 272.0f,
+            BtlSpriteDraw(&scale, &btlItemIconGlyph[gItems[btlReward.drops[i * 2 + 1].item].kind], x + 32.0f - 24.0f + 272.0f,
                 y + 48.0f + i * 32.0f, SCALE);
         }
     }

@@ -17,7 +17,7 @@ ActionSet *AiEnemySelectActionSet(Actor *actor) {
     ActionSet *pattern;
     s32 i;
 
-    for (i = 0, pattern = &((EnemyData *)actor->data)->patterns[3]; i < 3; i++, pattern--) {
+    for (i = 0, pattern = &((EnemyData *)actor->data)->template.patterns[3]; i < 3; i++, pattern--) {
         actor->level = 3 - i;
         switch ((s8)pattern->condition) {
         case 1:
@@ -27,7 +27,7 @@ ActionSet *AiEnemySelectActionSet(Actor *actor) {
             s32 j;
 
             for (j = 0, other = btlEnemyUnits; j < 8; j++, other++) {
-                if (other->life >= 0x40 && other->health < other->maxHealth / 2) {
+                if (other->life >= 0x40 && other->sheet.hp < other->sheet.maxHp / 2) {
                     return pattern;
                 }
             }
@@ -43,7 +43,7 @@ ActionSet *AiEnemySelectActionSet(Actor *actor) {
             s32 j;
 
             for (j = 0, other = btlEnemyUnits; j < 8; j++, other++) {
-                if (other->life >= 0x40 && other->status & ~0x80) {
+                if (other->life >= 0x40 && other->sheet.status & ~0x80) {
                     return pattern;
                 }
             }
@@ -54,29 +54,29 @@ ActionSet *AiEnemySelectActionSet(Actor *actor) {
             s32 j;
 
             for (j = 0, other = btlEnemyUnits; j < 8; j++, other++) {
-                if (other->life >= 0x40 && (other->boosts[0] < 0 || other->boosts[1] < 0 || other->boosts[2] < 0 || other->boosts[3] < 0)) {
+                if (other->life >= 0x40 && (other->sheet.boosts[0] < 0 || other->sheet.boosts[1] < 0 || other->sheet.boosts[2] < 0 || other->sheet.boosts[3] < 0)) {
                     return pattern;
                 }
             }
             break;
         }
         case 6:
-            if (actor->health < actor->maxHealth / 2) {
+            if (actor->sheet.hp < actor->sheet.maxHp / 2) {
                 return pattern;
             }
             break;
         case 7:
-            if (actor->status & ~0x80) {
+            if (actor->sheet.status & ~0x80) {
                 return pattern;
             }
             break;
         case 8:
-            if (actor->boosts[0] < 0 || actor->boosts[1] < 0 || actor->boosts[2] < 0 || actor->boosts[3] < 0) {
+            if (actor->sheet.boosts[0] < 0 || actor->sheet.boosts[1] < 0 || actor->sheet.boosts[2] < 0 || actor->sheet.boosts[3] < 0) {
                 return pattern;
             }
             break;
         case 9:
-            if (actor->boosts[0] > 0 || actor->boosts[1] > 0 || actor->boosts[2] > 0 || actor->boosts[3] > 0) {
+            if (actor->sheet.boosts[0] > 0 || actor->sheet.boosts[1] > 0 || actor->sheet.boosts[2] > 0 || actor->sheet.boosts[3] > 0) {
                 return pattern;
             }
             break;
@@ -85,7 +85,7 @@ ActionSet *AiEnemySelectActionSet(Actor *actor) {
             s32 j;
 
             for (j = 0, other = btlUnits; j < 4; j++, other++) {
-                if (other->life >= 3 && other->health < other->maxHealth / 2) {
+                if (other->life >= 3 && other->sheet.hp < other->sheet.maxHp / 2) {
                     return pattern;
                 }
             }
@@ -101,7 +101,7 @@ ActionSet *AiEnemySelectActionSet(Actor *actor) {
             s32 j;
 
             for (j = 0, other = btlUnits; j < 4; j++, other++) {
-                if (other->life >= 3 && other->status & ~0x80) {
+                if (other->life >= 3 && other->sheet.status & ~0x80) {
                     return pattern;
                 }
             }
@@ -112,7 +112,7 @@ ActionSet *AiEnemySelectActionSet(Actor *actor) {
             s32 j;
 
             for (j = 0, other = btlUnits; j < 4; j++, other++) {
-                if (other->life >= 3 && (other->boosts[0] < 0 || other->boosts[1] < 0 || other->boosts[2] < 0 || other->boosts[3] < 0)) {
+                if (other->life >= 3 && (other->sheet.boosts[0] < 0 || other->sheet.boosts[1] < 0 || other->sheet.boosts[2] < 0 || other->sheet.boosts[3] < 0)) {
                     return pattern;
                 }
             }
@@ -123,7 +123,7 @@ ActionSet *AiEnemySelectActionSet(Actor *actor) {
             s32 j;
 
             for (j = 0, other = btlUnits; j < 4; j++, other++) {
-                if (other->life >= 3 && (other->boosts[0] > 0 || other->boosts[1] > 0 || other->boosts[2] > 0 || other->boosts[3] > 0)) {
+                if (other->life >= 3 && (other->sheet.boosts[0] > 0 || other->sheet.boosts[1] > 0 || other->sheet.boosts[2] > 0 || other->sheet.boosts[3] > 0)) {
                     return pattern;
                 }
             }
@@ -137,7 +137,7 @@ ActionSet *AiEnemySelectActionSet(Actor *actor) {
 
 void AiEnemyChooseCommand(Actor *actor, s32 opening) {
     ActionSet *pattern;
-    Skill *skill;
+    EnemySkill *skill;
     f32 roll;
     s32 total;
     s32 i;
@@ -146,14 +146,14 @@ void AiEnemyChooseCommand(Actor *actor, s32 opening) {
     }
     if (dbgAiActionSet < 4) {
         actor->level = dbgAiActionSet;
-        pattern = &((EnemyData *)actor->data)->patterns[dbgAiActionSet];
+        pattern = &((EnemyData *)actor->data)->template.patterns[dbgAiActionSet];
     } else
         if (opening == 1) {
         actor->level = 3;
-        pattern = &((EnemyData *)actor->data)->patterns[3];
+        pattern = &((EnemyData *)actor->data)->template.patterns[3];
         if (pattern->condition != 0xF) {
             actor->level = 0;
-            pattern = &((EnemyData *)actor->data)->patterns[0];
+            pattern = &((EnemyData *)actor->data)->template.patterns[0];
         }
     } else {
         pattern = AiEnemySelectActionSet(actor);
@@ -177,19 +177,19 @@ void AiEnemyChooseCommand(Actor *actor, s32 opening) {
         actor->skill = i;
     }
     skill = &((EnemyData *)actor->data)->skills[actor->skill];
-    if ((((skill->cost > 0) && ((actor->points < skill->cost) || (actor->status & 0x20))) || ((skill->cost2 > 0) && ((actor->points2 < skill->cost2) || (actor->status & 0x40)))) || (actor->skill >= 5)) {
+    if ((((skill->cost > 0) && ((actor->sheet.mp < skill->cost) || (actor->sheet.status & 0x20))) || ((skill->cost2 > 0) && ((actor->sheet.sp < skill->cost2) || (actor->sheet.status & 0x40)))) || (actor->skill >= 5)) {
         actor->skill = 0;
         skill = &((EnemyData *)actor->data)->skills[0];
     }
     actor->command = skill->move;
-    if (actor->status & 8) {
+    if (actor->sheet.status & 8) {
         do {
             actor->target = AiPickTarget(actor, 2, 1);
         }
         while (actor->target == actor->index);
         return;
     }
-    switch (skill->kind) {
+    switch (skill->area) {
         case 8:
         case 10:
         case 12:

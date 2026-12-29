@@ -67,7 +67,7 @@ void AiPartyChooseCommand(Actor *actor) {
         AiTacticScripted(actor);
         return;
     }
-    if (actor->status & 8) {
+    if (actor->sheet.status & 8) {
         do {
             actor->target = AiPickTarget(actor, 2, 1);
         } while (actor->target == actor->index);
@@ -85,12 +85,12 @@ void AiPartyChooseCommand(Actor *actor) {
     }
     low = btlOptions.options & 0xF;
     if (low == 0) {
-        if (actor->tactics == 0) {
+        if (actor->sheet.tactics == 0) {
             BtlSchedActStart(actor);
             BtlUnitSetState(actor, 0x81);
             return;
         }
-        mode = actor->tactics;
+        mode = actor->sheet.tactics;
     } else {
         mode = low;
     }
@@ -167,9 +167,9 @@ s32 AiFindWoundedAlly(f32 ratio) {
         }
     }
     for (i = 0, unit = btlUnits; i < 4; i++, unit++) {
-        if (unit->life >= 0x40 && (f32)unit->health / unit->maxHealth <= ratio && taken[i] == 0) {
-            if (unit->health < lowest) {
-                lowest = unit->health;
+        if (unit->life >= 0x40 && (f32)unit->sheet.hp / unit->sheet.maxHp <= ratio && taken[i] == 0) {
+            if (unit->sheet.hp < lowest) {
+                lowest = unit->sheet.hp;
                 best = i;
             }
             found++;
@@ -204,7 +204,7 @@ s32 AiFindAilingAlly(s32 mask) {
         }
     }
     for (i = 0, actor = btlUnits; i < 4; i++, actor++) {
-        if (((actor->life != 0) && (actor->status & mask)) && (covered[i] == 0)) {
+        if (((actor->life != 0) && (actor->sheet.status & mask)) && (covered[i] == 0)) {
             count++;
             if ((((f32) syRand()) * 0.000030517578125f) <= (1.0f / count)) {
                 pick = i;
@@ -228,7 +228,7 @@ s32 AiFindMostAiling(void) {
         if (btlUnits[i].life >= 0x40) {
 
             for (bit = 1; bit < 0x80; bit *= 2) {
-                if (btlUnits[i].status & bit) {
+                if (btlUnits[i].sheet.status & bit) {
                     actor = btlUnits;
                     for (j = 0; j < 4; j++, actor++) {
                         if (actor->life == 0xA0 && actor->target < 4) {
@@ -293,13 +293,13 @@ s32 AiPickBuffTarget(s32 which) {
         if (unit->life >= 0x40) {
             value = Random() * 0.5f + bonus[i];
             if (which & 1) {
-                value += unit->boosts[0];
+                value += unit->sheet.boosts[0];
             } else if (which & 2) {
-                value += unit->boosts[1];
+                value += unit->sheet.boosts[1];
             } else if (which & 4) {
-                value += unit->boosts[2];
+                value += unit->sheet.boosts[2];
             } else if (which & 8) {
-                value += unit->boosts[3];
+                value += unit->sheet.boosts[3];
             }
             if (which & 0x10 ? best < value : value < best) {
                 pick = i;
@@ -342,28 +342,28 @@ s32 AiBuffShortfall(s32 which, s32 limit) {
     for (i = 0, unit = btlUnits; i < 4; i++, unit++) {
         if (unit->life >= 0x40) {
             if (which & 1) {
-                s32 left = unit->boosts[0] + bonus[0][i] - limit;
+                s32 left = unit->sheet.boosts[0] + bonus[0][i] - limit;
 
                 if (left < 0) {
                     short_of -= left;
                 }
             }
             if (which & 2) {
-                s32 left = unit->boosts[1] + bonus[1][i] - limit;
+                s32 left = unit->sheet.boosts[1] + bonus[1][i] - limit;
 
                 if (left < 0) {
                     short_of -= left;
                 }
             }
             if (which & 4) {
-                s32 left = unit->boosts[2] + bonus[2][i] - limit;
+                s32 left = unit->sheet.boosts[2] + bonus[2][i] - limit;
 
                 if (left < 0) {
                     short_of -= left;
                 }
             }
             if (which & 8) {
-                s32 left = unit->boosts[3] + bonus[3][i] - limit;
+                s32 left = unit->sheet.boosts[3] + bonus[3][i] - limit;
 
                 if (left < 0) {
                     short_of -= left;
@@ -385,16 +385,16 @@ f32 AiMeanParamChange(s32 mask) {
         if (enemy->life >= 0x40) {
             count++;
             if (mask & 1) {
-                total += enemy->boosts[0];
+                total += enemy->sheet.boosts[0];
             }
             if (mask & 2) {
-                total += enemy->boosts[1];
+                total += enemy->sheet.boosts[1];
             }
             if (mask & 4) {
-                total += enemy->boosts[2];
+                total += enemy->sheet.boosts[2];
             }
             if (mask & 8) {
-                total += enemy->boosts[3];
+                total += enemy->sheet.boosts[3];
             }
         }
     }
@@ -412,15 +412,15 @@ s32 AiPickHealSpell(Actor *actor, s32 type) {
     s32 level;
     s32 i;
 
-    if (!(actor->status & 0x20) && actor->egg >= 700 && !(actor->options & 0x800)) {
-        choices = btlEggSpells + (actor->egg * 18 - 700 * 18);
+    if (!(actor->sheet.status & 0x20) && actor->sheet.egg >= 700 && !(actor->options & 0x800)) {
+        choices = btlEggSpells + (actor->sheet.egg * 18 - 700 * 18);
         best = 0;
         chosen = 0;
         for (i = 0; i < 18; i++) {
             if (choices[i].level > 0) {
                 move = &gPartyMoves[choices[i].move];
                 if (move->type == 1 &&
-                    actor->points >= (s32)floorf(move->cost * btlUnitMpCostRate[actor->index] + 0.001f) &&
+                    actor->sheet.mp >= (s32)floorf(move->cost * btlUnitMpCostRate[actor->index] + 0.001f) &&
                     (type != 0 || move->kind == 1) && (type != 1 || move->kind != type) && best < move->weight) {
                     chosen = choices[i].move;
                     best = move->weight;
@@ -441,11 +441,11 @@ s32 AiSelectSpell(Actor *actor, s32 move) {
     Choice *choices;
     s32 i;
 
-    if (!(actor->status & 0x20) && actor->egg >= 700 && !(actor->options & 0x800)) {
-        choices = btlEggSpells + (actor->egg * 18 - 700 * 18);
+    if (!(actor->sheet.status & 0x20) && actor->sheet.egg >= 700 && !(actor->options & 0x800)) {
+        choices = btlEggSpells + (actor->sheet.egg * 18 - 700 * 18);
         for (i = 0; i < 18; i++) {
             if (choices[i].move == move && choices[i].level > 0 &&
-                actor->points >= (s32)floorf(gPartyMoves[choices[i].move].cost * btlUnitMpCostRate[actor->index] + 0.001f)) {
+                actor->sheet.mp >= (s32)floorf(gPartyMoves[choices[i].move].cost * btlUnitMpCostRate[actor->index] + 0.001f)) {
                 actor->command = choices[i].move;
                 actor->level = choices[i].level;
                 return 1;
@@ -459,14 +459,14 @@ s32 AiTryRandomSkill(Actor *actor) {
     s32 i;
 
     actor->command = 0;
-    if (!(actor->status & 0x40)) {
+    if (!(actor->sheet.status & 0x40)) {
         Choice *choices = btlChrSkills[*((s32 *)actor->data)];
         s32 *usable = aiSkillUse[*((s32 *)actor->data)].flags;
         s32 count = 0;
 
         for (i = 0; i < 6; i++, choices++, usable++) {
             if ((*usable & 0x10) && choices->level > 0) {
-                if (actor->points2 >= (s32)floorf(gPartyMoves[choices->move].cost * btlUnitSpCostRate[actor->index] + 0.001f)) {
+                if (actor->sheet.sp >= (s32)floorf(gPartyMoves[choices->move].cost * btlUnitSpCostRate[actor->index] + 0.001f)) {
                     count++;
                     if ((f32)syRand() * 0.000030517578125f <= 1.0f / count) {
                         actor->command = choices->move;
@@ -491,8 +491,8 @@ s32 AiTryRandomSkill(Actor *actor) {
 s32 AiTrySkill(Actor *actor, s32 slot, s32 target) {
     Choice *choice = &btlChrSkills[*((s32 *)actor->data)][slot];
 
-    if (!(actor->status & 0x40) && choice->level > 0) {
-        if (actor->points2 >= (s32)floorf(gPartyMoves[choice->move].cost * btlUnitSpCostRate[actor->index] + 0.001f)) {
+    if (!(actor->sheet.status & 0x40) && choice->level > 0) {
+        if (actor->sheet.sp >= (s32)floorf(gPartyMoves[choice->move].cost * btlUnitSpCostRate[actor->index] + 0.001f)) {
             actor->command = choice->move;
             actor->level = choice->level;
             actor->target = target;
@@ -535,7 +535,7 @@ s32 AiTryOffenseSpell(Actor *actor, s32 category) {
     s32 level = 0;
     s32 i;
 
-    if (!(actor->status & 0x20) && actor->egg >= 700 && !(actor->options & 0x800)) {
+    if (!(actor->sheet.status & 0x20) && actor->sheet.egg >= 700 && !(actor->options & 0x800)) {
         switch (category) {
         case 1:
             ids[0] = 0x1B;
@@ -606,7 +606,7 @@ s32 AiUseSupportSpell(Actor *actor, s32 category) {
     f32 roll;
     s32 count;
     s32 i;
-    if (((actor->status & 0x20) || (actor->egg < 700)) || (actor->options & 0x800)) {
+    if (((actor->sheet.status & 0x20) || (actor->sheet.egg < 700)) || (actor->options & 0x800)) {
         return 0;
     }
     {
@@ -679,7 +679,7 @@ s32 AiUseSupportSpell(Actor *actor, s32 category) {
     switch (category) {
     case 1: {
         actor->target = AiPickTarget(actor, 0, 7);
-        if (gPartyMoves[actor->command].status & btlUnits[actor->target].ailmentResist) {
+        if (gPartyMoves[actor->command].status & btlUnits[actor->target].sheet.immunity) {
             return;
         }
         break;
@@ -688,22 +688,22 @@ s32 AiUseSupportSpell(Actor *actor, s32 category) {
         actor->target = AiPickTarget(actor, 0, 4);
         switch (actor->command) {
         case 0x1D:
-            if (btlUnits[actor->target].boosts[0] < (-4)) {
+            if (btlUnits[actor->target].sheet.boosts[0] < (-4)) {
                 return 0;
             }
             break;
         case 0x13:
-            if (btlUnits[actor->target].boosts[1] < (-4)) {
+            if (btlUnits[actor->target].sheet.boosts[1] < (-4)) {
                 return 0;
             }
             break;
         case 0x26:
-            if (btlUnits[actor->target].boosts[2] < (-4)) {
+            if (btlUnits[actor->target].sheet.boosts[2] < (-4)) {
                 return 0;
             }
             break;
         case 0x27:
-            if (btlUnits[actor->target].boosts[3] < (-4)) {
+            if (btlUnits[actor->target].sheet.boosts[3] < (-4)) {
                 return 0;
             }
             break;
@@ -711,12 +711,12 @@ s32 AiUseSupportSpell(Actor *actor, s32 category) {
         break;
     default:
         if (actor->command == 0x12) {
-            if (btlUnits[actor->index].boosts[1] >= 5) {
+            if (btlUnits[actor->index].sheet.boosts[1] >= 5) {
                 return 0;
             }
             actor->target = actor->index;
         } else if (actor->command == 8) {
-            if (btlUnits[actor->index].boosts[3] >= 5) {
+            if (btlUnits[actor->index].sheet.boosts[3] >= 5) {
                 return 0;
             }
             actor->target = actor->index;
@@ -757,10 +757,10 @@ s32 AiUseSupportSpell(Actor *actor, s32 category) {
             }
             actor->target = j;
             if (actor->command == 0x18) {
-                if (btlUnits[j].boosts[0] >= 5) {
+                if (btlUnits[j].sheet.boosts[0] >= 5) {
                     return 0;
                 }
-            } else if (btlUnits[j].boosts[2] >= 5) {
+            } else if (btlUnits[j].sheet.boosts[2] >= 5) {
                 return 0;
             }
         }

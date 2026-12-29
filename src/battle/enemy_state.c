@@ -75,7 +75,7 @@ void BtlEnemyStateWait(Actor *actor) {
     case 0:
         switch (actor->step) {
         case 0:
-            actor->rate = actor->agility / btlAverageSpeed / (btlPartyLeft * 60.0f + 240.0f);
+            actor->rate = actor->sheet.agility / btlAverageSpeed / (btlPartyLeft * 60.0f + 240.0f);
             if (actor->target >= 4 || target->life < 0x40) {
                 actor->target = AiPickTarget(actor, 0, 0x1004);
                 target = &btlUnits[actor->target];
@@ -93,7 +93,7 @@ void BtlEnemyStateWait(Actor *actor) {
             actor->timer--;
             if (!(actor->charge <= 0.0f || actor->timer <= 0)) {
                 if (!BtlUnitMoveToward(actor, &actor->goal, 3,
-                        actor->moveSpeed * 9.6f * (btlActingUnit == 0xC ? actor->paceScale : 0.01f), 10.0f)) {
+                        actor->sheet.moveSpeed * 9.6f * (btlActingUnit == 0xC ? actor->sheet.paceScale : 0.01f), 10.0f)) {
                     return;
                 }
             }
@@ -108,7 +108,7 @@ void BtlEnemyStateWait(Actor *actor) {
         case 0:
             SET_MOTION_SHAPE(actor, data->motions[0], data->shapes[0], data->events[0], 0.0f);
             BtlMotionSetTime(actor, floorf(((f32)actor->motion->frames - 2.0f) * (syRand() / 32768.0f)));
-            actor->rate = actor->agility / btlAverageSpeed / (btlPartyLeft * 60.0f + 240.0f);
+            actor->rate = actor->sheet.agility / btlAverageSpeed / (btlPartyLeft * 60.0f + 240.0f);
             actor->time = 0;
             actor->step++;
         case 1:
@@ -134,25 +134,25 @@ void BtlEnemyStateWait(Actor *actor) {
                     AiEnemyChooseCommand(actor, 0);
                 }
                 if (actor->charge <= 0.0f) {
-                    Skill *skill;
+                    EnemySkill *skill;
 
                     actor->goal = actor->position;
-                    actor->timer = actor->patience;
+                    actor->timer = actor->sheet.patience;
                     actor->flags &= 0xFFFFFFEF;
-                    actor->unkC0 = 2;
+                    actor->turnPhase = 2;
                     actor->charge = 1.0f;
                     actor->rate = 0.0f;
                     skill = &data->skills[actor->skill];
-                    if ((skill->cost > 0 && (skill->cost > actor->points || (actor->status & 0x20))) ||
-                        (skill->cost2 > 0 && (skill->cost2 > actor->points2 || (actor->status & 0x40)))) {
+                    if ((skill->cost > 0 && (skill->cost > actor->sheet.mp || (actor->sheet.status & 0x20))) ||
+                        (skill->cost2 > 0 && (skill->cost2 > actor->sheet.sp || (actor->sheet.status & 0x40)))) {
                         actor->skill = 0;
                         skill = &data->skills[actor->skill];
                         do {
                             actor->target = AiPickTarget(actor, 2, 1);
                         } while (actor->target == actor->index);
                     }
-                    if (!(actor->status & 8)) {
-                        switch ((s8)(skill->kind - 1)) {
+                    if (!(actor->sheet.status & 8)) {
+                        switch ((s8)(skill->area - 1)) {
                         case 7:
                         case 9:
                         case 11:
@@ -192,7 +192,7 @@ void BtlEnemyStateHitRecover(Actor *actor) {
         switch (actor->step) {
         case 0:
             actor->speed = 0.5f;
-            if (actor->status & 6) {
+            if (actor->sheet.status & 6) {
                 if (btlActingUnit < 0xC) {
                     actor->flags |= 8;
                 }
@@ -292,7 +292,7 @@ void BtlEnemyStateHit(Actor *actor) {
                     actor->step++;
                 }
             } else if (actor->time + actor->end * 2.0f >= 68.0f) {
-                if (actor->status & 6) {
+                if (actor->sheet.status & 6) {
                     actor->state++;
                     actor->step = 0;
                 } else {
@@ -305,7 +305,7 @@ void BtlEnemyStateHit(Actor *actor) {
     case 1:
         switch (actor->step) {
         case 0:
-            actor->keep.v.wait = 0.0f;
+            actor->vars[0] = 0.0f;
             actor->step++;
         case 1:
             if (actor->push > 0.0f) {
@@ -313,19 +313,19 @@ void BtlEnemyStateHit(Actor *actor) {
                 actor->push -= 1.0f;
             }
             if (btlActingUnit == 0xC) {
-                if (actor->keep.v.wait >= 0.0f) {
-                    if (actor->keep.v.wait >= 68.0f) {
+                if (actor->vars[0] >= 0.0f) {
+                    if (actor->vars[0] >= 68.0f) {
                         BtlHudComboPopupAdd(actor->index);
-                        actor->keep.v.wait = -1.0f;
+                        actor->vars[0] = -1.0f;
                     }
-                    actor->keep.v.wait += 1.0f;
+                    actor->vars[0] += 1.0f;
                 }
-                actor->turns--;
-                if (actor->turns <= 0) {
-                    actor->status &= ~6;
+                actor->sheet.ailmentTimer--;
+                if (actor->sheet.ailmentTimer <= 0) {
+                    actor->sheet.status &= ~6;
                 }
             }
-            if (!(actor->status & 6)) {
+            if (!(actor->sheet.status & 6)) {
                 BtlUnitSetState(actor, 0x40);
             }
             break;
@@ -387,15 +387,15 @@ void BtlEnemyStateDie(Actor *actor) {
                     CameraStart(1, 0x80, 0, 0);
                 }
                 BtlUnitSetState(actor, 1);
-                BtlEnemyDrop(actor->unk250, &actor->position.x);
+                BtlEnemyDrop(actor->sheet.unk12C, &actor->position.x);
                 {
-                    s32 voice = (u16)actor->unk250;
+                    s32 voice = (u16)actor->sheet.unk12C;
 
                     if (voice < 3) {
                         btlReward.money += data->bonus;
                     }
                 }
-                actor->unk250 = 3;
+                actor->sheet.unk12C = 3;
                 btlReward.experience += data->experience;
                 btlReward.skill += data->coins;
                 btlReward.magic += data->gold;
@@ -420,7 +420,7 @@ void BtlEnemyStateEvade(Actor *actor) {
     case 0:
         switch (actor->step) {
         case 0:
-            actor->angle = FACE(actor, actor->unk5C);
+            actor->angle = FACE(actor, actor->attacker);
             left = SIN(actor->angle + 0x4000) * 100.0f + actor->position.x;
             left *= left;
             z = COS(actor->angle + 0x4000) * 100.0f + actor->position.z;
@@ -430,13 +430,13 @@ void BtlEnemyStateEvade(Actor *actor) {
             z = COS(actor->angle - 0x4000) * 100.0f + actor->position.z;
             right += z * z;
             if (left < right) {
-                actor->keep.v.side = 20.0f;
+                actor->vars[3] = 20.0f;
             } else {
-                actor->keep.v.side = -20.0f;
+                actor->vars[3] = -20.0f;
             }
             BtlHudLabelMarkShow(actor);
             SET_MOTION_SHAPE(actor, data->motions[0], data->shapes[0], data->events[0], 0.0f);
-            actor->keep.origin = actor->position;
+            *(ActorVec *)actor->vars = actor->position;
             actor->time = 0;
             if (actor->options & 0x100) {
                 FxAfterimageSnapshot(actor, 0, 1.0f, 1.0f, 1.0f);
@@ -452,13 +452,13 @@ void BtlEnemyStateEvade(Actor *actor) {
             if (actor->time < 6 && !(actor->time & 1)) {
                 PtclBtlDustSpawn(2, 0, actor->position.x, actor->position.z);
             }
-            actor->angle = FACE(actor, actor->unk5C);
-            BtlUnitMoveDir(actor, actor->angle + 0x4000, 3, actor->keep.v.side * (1.0f - SIN(actor->time * 0x400)));
+            actor->angle = FACE(actor, actor->attacker);
+            BtlUnitMoveDir(actor, actor->angle + 0x4000, 3, actor->vars[3] * (1.0f - SIN(actor->time * 0x400)));
             if (actor->time < 4) {
                 btlUnitBlend[actor->index] = (4 - actor->time) * 0.25f;
                 if (actor->time == 1) {
                     point = actor->position;
-                    actor->position = actor->keep.origin;
+                    actor->position = *(ActorVec *)actor->vars;
                     FxAfterimageSnapshot(actor, 0, 0.0f, 0.2f, 0.5f);
                     actor->position = point;
                 }
@@ -489,7 +489,7 @@ void BtlEnemyStateEvade(Actor *actor) {
             }
             actor->position.x = actor->goal.x;
             actor->position.z = actor->goal.z;
-            actor->angle = FACE(actor, actor->unk5C);
+            actor->angle = FACE(actor, actor->attacker);
             actor->time = 0;
             actor->step++;
         case 2:
@@ -501,7 +501,7 @@ void BtlEnemyStateEvade(Actor *actor) {
             break;
         case 3:
             BtlUnitMoveDir(actor, 0, 3, 0.0f);
-            actor->angle = FACE(actor, actor->unk5C);
+            actor->angle = FACE(actor, actor->attacker);
             actor->fade += 0.0625f;
             if (actor->fade > 1.0f) {
                 actor->fade = 1.0f;

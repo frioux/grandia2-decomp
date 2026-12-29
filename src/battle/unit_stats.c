@@ -4,29 +4,9 @@
 #include "btl_actor.h"
 #include "btl_handoff.h"
 #include "slots.h"
+#include "btl_env.h"
 
 #define SLOT(type, address) ((type)*(s32 *)(address))
-
-typedef struct {
-    s32 unk0;
-    u32 frames;
-} PartyMotion;
-
-/* a party member's record, btlParty[] */
-typedef struct {
-    s32 id;
-    u8 unk4[4];
-    s32 unk8;
-    u8 unkC[4];
-    PartyRecord *sheet;     /* +0x10 */
-    void (*setup)(Actor *actor, s32 command);
-    u8 unk18[8];
-    u8 sound[0x18];
-    PartyMotion *motion;    /* +0x38 */
-    u8 unk3C[0x34];
-    s32 motionFlags;
-    u8 unk74[0x6C];
-} PartyMember;
 
 /* one level's gain, gLevelTables[(id - 1) * 99 + level] */
 typedef struct {
@@ -101,11 +81,6 @@ typedef struct {
     Point party[4];
 } Formation;
 
-typedef struct {
-    u8 unk0[0x10];
-    u8 party[4];
-} Encounter;
-
 extern f32 btlUnitKnockbackScale[];
 extern s32 btlUnitSpTakeBonus[];
 extern f32 btlUnitHpDrainRate[];
@@ -133,26 +108,24 @@ extern s32 btlUnitSchool4StunBonus[];
 extern u8 *gItems;
 extern s32 btlStartMode;
 extern s32 gSpecialBattle;
-extern Encounter btlStageSetup;
-extern Actor btlUnits[];
 extern s32 btlPartyLeft;
 extern s32 btlPartyCountAtStart;
 extern s32 btlUnitHeldItem[];
-extern s32 btlUnitCallbacks[];
+extern void (*btlUnitCallbacks[])();
 extern ChrParam *btlChrParams;
 extern SpecialSkill *gSkills;
 extern SkillLevels *btlSkillLevels;
-extern PartyRecord *btlChrRecords;
-extern PartyMember btlParty[];
+extern SaveMember *btlChrRecords;
+extern MemberData btlParty[];
 extern Level *gLevelTables;
 extern void *BattleAlloc(s32);
 
-void BtlUnitAbilityApply(Actor *actor, ActorSheet *sheet, s32 ability);
-void ActorCalcPartySheet(Actor *actor, ActorSheet *sheet, PartyRecord *record);
-void PartySheetInit(Actor *actor, PartyMember *member);
-void ActorLoadStats(Actor *unit, PartyMember *source);
+void BtlUnitAbilityApply(Actor *actor, UnitSheet *sheet, s32 ability);
+void ActorCalcPartySheet(Actor *actor, UnitSheet *sheet, SaveMember *record);
+void PartySheetInit(Actor *actor, MemberData *member);
+void ActorLoadStats(Actor *unit, MemberData *source);
 
-void BtlUnitAbilityApply(Actor *actor, ActorSheet *sheet, s32 ability) {
+void BtlUnitAbilityApply(Actor *actor, UnitSheet *sheet, s32 ability) {
     if (ability < 0x1F) {
         return;
     }
@@ -175,11 +148,11 @@ void BtlUnitAbilityApply(Actor *actor, ActorSheet *sheet, s32 ability) {
         }
     } else if (ability < 0x4C) {
         actor->options |= 0x100;
-        sheet->unk1F8 += (ability - 0x46) * 5;
-        sheet->unk1FC += (ability - 0x46) * 15;
+        sheet->evadeRate += (ability - 0x46) * 5;
+        sheet->evadeRateMoving += (ability - 0x46) * 15;
     } else if (ability < 0x51) {
-        sheet->unk1F8 += (ability - 0x4B) * 5;
-        sheet->unk1FC += (ability - 0x4B) * 15;
+        sheet->evadeRate += (ability - 0x4B) * 5;
+        sheet->evadeRateMoving += (ability - 0x4B) * 15;
     } else if (ability < 0x56) {
         btlUnitKnockbackScale[actor->index] -= (ability - 0x50) * 0.2f;
         if (btlUnitKnockbackScale[actor->index] < 0.0f) {
@@ -208,16 +181,16 @@ void BtlUnitAbilityApply(Actor *actor, ActorSheet *sheet, s32 ability) {
     } else {
         switch (ability) {
         case 0x74:
-            sheet->combo++;
+            sheet->comboLength++;
             break;
         case 0x75:
-            sheet->combo += 2;
+            sheet->comboLength += 2;
             break;
         case 0x76:
             actor->options |= 0x200;
             break;
         case 0x77:
-            sheet->evade = 0.0f;
+            sheet->pushScale = 0.0f;
             break;
         case 0x79:
             actor->options |= 0x400;
@@ -229,7 +202,7 @@ void BtlUnitAbilityApply(Actor *actor, ActorSheet *sheet, s32 ability) {
     }
 }
 
-void ActorCalcPartySheet(Actor *actor, ActorSheet *sheet, PartyRecord *record) {
+void ActorCalcPartySheet(Actor *actor, UnitSheet *sheet, SaveMember *record) {
     Gear *gear;
     SpecialSkill *skill;
     ChrParam *param;
@@ -237,25 +210,25 @@ void ActorCalcPartySheet(Actor *actor, ActorSheet *sheet, PartyRecord *record) {
     s32 scale;
 
     actor->options &= 0xFF;
-    sheet->maxHealth = record->maxHp;
-    sheet->maxPoints = record->stat20;
-    sheet->maxPoints2 = record->stat24;
-    sheet->unk150 = record->stat28;
-    sheet->attack = record->stat2A;
-    sheet->agility = record->stat2C;
-    sheet->moveSpeed = record->stat2E;
-    sheet->unk148 = record->stat30;
-    sheet->attackSpeed = record->stat32;
+    sheet->maxHp = record->maxHp;
+    sheet->maxMp = record->maxMp;
+    sheet->maxSp = record->maxSp;
+    sheet->attack = record->str;
+    sheet->defense = record->sta;
+    sheet->agility = record->agi;
+    sheet->moveSpeed = record->run;
+    sheet->magic = record->mgp;
+    sheet->magicDefense = record->mrg;
     sheet->resist[0] = sheet->resist[1] = sheet->resist[2] = sheet->resist[3] = sheet->resist[4] = 0;
-    sheet->ailmentResist = 0;
+    sheet->immunity = 0;
     sheet->elementLevels[0] = sheet->elementLevels[1] = sheet->elementLevels[2] = sheet->elementLevels[3] = sheet->elementLevels[4] = sheet->elementLevels[5] =
         sheet->elementLevels[6] = sheet->elementLevels[7] = 0;
-    sheet->combo = 2;
-    sheet->sheetLevel = 0;
+    sheet->comboLength = 2;
+    sheet->unkC0 = 0;
     param = &btlChrParams[((MemberData *)actor->data)->character - 1];
-    sheet->evade = (100 - param->evade) / 100.0f;
-    sheet->unk1F8 = param->unk2F;
-    sheet->unk1FC = param->unk30;
+    sheet->pushScale = (100 - param->steadiness) / 100.0f;
+    sheet->evadeRate = param->evadeRate;
+    sheet->evadeRateMoving = param->evadeRateMoving;
     btlUnitKnockbackScale[actor->index] = 1.0f;
     btlUnitSpTakeBonus[actor->index] = 0;
     btlUnitHpDrainRate[actor->index] = 0.0f;
@@ -284,10 +257,10 @@ void ActorCalcPartySheet(Actor *actor, ActorSheet *sheet, PartyRecord *record) {
         s32 i;
 
         for (i = 0; i < 5; i++) {
-            if (sheet->held[i] > 0) {
-                gear = (Gear *)(gItems + ((Item *)gItems)[sheet->held[i]].data);
-                sheet->unk150 += gear->unk150;
-                sheet->attack += gear->attack;
+            if (sheet->equip[i] > 0) {
+                gear = (Gear *)(gItems + ((Item *)gItems)[sheet->equip[i]].data);
+                sheet->attack += gear->unk150;
+                sheet->defense += gear->attack;
                 sheet->agility += gear->agility;
                 sheet->moveSpeed += gear->moveSpeed;
                 if (i > 0) {
@@ -296,7 +269,7 @@ void ActorCalcPartySheet(Actor *actor, ActorSheet *sheet, PartyRecord *record) {
                     sheet->resist[2] += gear->elements[2];
                     sheet->resist[3] += gear->elements[3];
                     sheet->resist[4] += gear->elements[4];
-                    sheet->ailmentResist |= gear->attributes;
+                    sheet->immunity |= gear->attributes;
                 }
                 sheet->elementLevels[0] += gear->status[0];
                 sheet->elementLevels[1] += gear->status[1];
@@ -323,16 +296,16 @@ void ActorCalcPartySheet(Actor *actor, ActorSheet *sheet, PartyRecord *record) {
                 for (j = sheet->skillLevels[i] - 1; j > 0; j--) {
                     mult <<= 1;
                 }
-                sheet->maxHealth += skill->maxHealth * mult;
+                sheet->maxHp += skill->maxHealth * mult;
                 scale = (skill->growth * (sheet->skillLevels[i] - 1) + 100) / 100;
-                sheet->maxPoints += skill->maxPoints * scale;
-                sheet->maxPoints2 += skill->maxPoints2 * scale;
-                sheet->unk150 += skill->unk150 * scale;
-                sheet->attack += skill->attack * scale;
+                sheet->maxMp += skill->maxPoints * scale;
+                sheet->maxSp += skill->maxPoints2 * scale;
+                sheet->attack += skill->unk150 * scale;
+                sheet->defense += skill->attack * scale;
                 sheet->agility += skill->agility * scale;
                 sheet->moveSpeed += skill->moveSpeed * scale;
-                sheet->unk148 += skill->unk148 * scale;
-                sheet->attackSpeed += skill->attackSpeed * scale;
+                sheet->magic += skill->unk148 * scale;
+                sheet->magicDefense += skill->attackSpeed * scale;
                 sheet->resist[0] += skill->elements[0] * scale;
                 sheet->resist[1] += skill->elements[1] * scale;
                 sheet->resist[2] += skill->elements[2] * scale;
@@ -349,8 +322,8 @@ void ActorCalcPartySheet(Actor *actor, ActorSheet *sheet, PartyRecord *record) {
                 if (skill->effect != 0) {
                     switch (skill->effect) {
                     case 11:
-                        sheet->unk1F8 += sheet->skillLevels[i] * 5;
-                        sheet->unk1FC += sheet->skillLevels[i] * 15;
+                        sheet->evadeRate += sheet->skillLevels[i] * 5;
+                        sheet->evadeRateMoving += sheet->skillLevels[i] * 15;
                         break;
                     case 12:
                         btlUnitEvadeCounterChance[actor->index] += sheet->skillLevels[i] * 0.2f;
@@ -380,7 +353,7 @@ void ActorCalcPartySheet(Actor *actor, ActorSheet *sheet, PartyRecord *record) {
                         btlUnitItemRecoveryCut[actor->index] += sheet->skillLevels[i] * 0.1f;
                         break;
                     case 20:
-                        sheet->sheetLevel += sheet->skillLevels[i];
+                        sheet->unkC0 += sheet->skillLevels[i];
                         break;
                     case 21:
                         btlUnitDropBonus[actor->index] += sheet->skillLevels[i] * 2;
@@ -396,20 +369,20 @@ void ActorCalcPartySheet(Actor *actor, ActorSheet *sheet, PartyRecord *record) {
             }
         }
     }
-    if (sheet->maxHealth >= 10000) {
-        sheet->maxHealth = 9999;
+    if (sheet->maxHp >= 10000) {
+        sheet->maxHp = 9999;
     }
-    if (sheet->maxPoints >= 1000) {
-        sheet->maxPoints = 999;
+    if (sheet->maxMp >= 1000) {
+        sheet->maxMp = 999;
     }
-    if (sheet->maxPoints2 >= 1000) {
-        sheet->maxPoints2 = 999;
-    }
-    if (sheet->unk150 >= 1000) {
-        sheet->unk150 = 999;
+    if (sheet->maxSp >= 1000) {
+        sheet->maxSp = 999;
     }
     if (sheet->attack >= 1000) {
         sheet->attack = 999;
+    }
+    if (sheet->defense >= 1000) {
+        sheet->defense = 999;
     }
     if (sheet->agility >= 1000) {
         sheet->agility = 999;
@@ -417,11 +390,11 @@ void ActorCalcPartySheet(Actor *actor, ActorSheet *sheet, PartyRecord *record) {
     if (sheet->moveSpeed >= 1000) {
         sheet->moveSpeed = 999;
     }
-    if (sheet->unk148 >= 1000) {
-        sheet->unk148 = 999;
+    if (sheet->magic >= 1000) {
+        sheet->magic = 999;
     }
-    if (sheet->attackSpeed >= 1000) {
-        sheet->attackSpeed = 999;
+    if (sheet->magicDefense >= 1000) {
+        sheet->magicDefense = 999;
     }
     {
         s32 i;
@@ -445,15 +418,15 @@ void ActorCalcPartySheet(Actor *actor, ActorSheet *sheet, PartyRecord *record) {
     }
 }
 
-void PartySheetInit(Actor *actor, PartyMember *member) {
-    PartyRecord *sheet;
+void PartySheetInit(Actor *actor, MemberData *member) {
+    SaveMember *sheet;
     Level *row;
     s32 i;
     s32 exp;
-    actor->radius = btlChrParams[member->id - 1].radius;
+    actor->radius = btlChrParams[member->character - 1].radius;
     if ((((u32)(gSpecialBattle - 0x65)) < 5) || (btlStartMode == 0)) {
-        sheet = BattleAlloc(sizeof(PartyRecord));
-        member->sheet = sheet;
+        sheet = BattleAlloc(sizeof(SaveMember));
+        member->record = sheet;
         if (((u32)(gSpecialBattle - 0x65)) < 5) {
             s32 n;
 
@@ -461,83 +434,83 @@ void PartySheetInit(Actor *actor, PartyMember *member) {
             if (gSpecialBattle >= 0x68) {
                 n++;
             }
-            actor->unk12C = btlChrParams[n].experience;
-            actor->held[0] = btlChrParams[n].gains[0];
-            actor->held[1] = btlChrParams[n].gains[1];
-            actor->held[2] = btlChrParams[n].gains[2];
-            actor->held[3] = btlChrParams[n].gains[3];
-            actor->item = btlChrParams[n].gains[4];
-            actor->egg = btlChrParams[n].gains[5];
+            actor->sheet.experience = btlChrParams[n].experience;
+            actor->sheet.equip[0] = btlChrParams[n].equip[0];
+            actor->sheet.equip[1] = btlChrParams[n].equip[1];
+            actor->sheet.equip[2] = btlChrParams[n].equip[2];
+            actor->sheet.equip[3] = btlChrParams[n].equip[3];
+            actor->sheet.equip[4] = btlChrParams[n].equip[4];
+            actor->sheet.egg = btlChrParams[n].equip[5];
         }
-        exp = actor->unk12C;
+        exp = actor->sheet.experience;
         sheet->level = 0;
-        sheet->unk4C = 0;
-        sheet->experience = exp;
+        sheet->skillMax = 0;
+        sheet->exp = exp;
         sheet->maxHp = 0;
-        sheet->stat20 = 0;
-        sheet->stat24 = 0;
-        sheet->stat28 = 0;
-        sheet->stat2A = 0;
-        sheet->stat2C = 0;
-        sheet->stat2E = 0;
-        sheet->stat30 = 0;
-        sheet->stat32 = 0;
-        row = gLevelTables + (member->id - 1) * 99;
-        while (sheet->experience >= row->exp) {
+        sheet->maxMp = 0;
+        sheet->maxSp = 0;
+        sheet->str = 0;
+        sheet->sta = 0;
+        sheet->agi = 0;
+        sheet->run = 0;
+        sheet->mgp = 0;
+        sheet->mrg = 0;
+        row = gLevelTables + (member->character - 1) * 99;
+        while (sheet->exp >= row->exp) {
             row++;
             sheet->level++;
         }
-        sheet->toNext = row->exp - sheet->experience;
-        row = gLevelTables + (member->id - 1) * 99;
+        sheet->nextExp = row->exp - sheet->exp;
+        row = gLevelTables + (member->character - 1) * 99;
         for (i = sheet->level; i > 0; i--) {
             sheet->maxHp += row->hp;
-            sheet->stat20 += row->mp;
-            sheet->stat24 += row->sp;
-            sheet->stat28 += row->stats[0];
-            sheet->stat2A += row->stats[1];
-            sheet->stat2C += row->stats[2];
-            sheet->stat2E += row->stats[3];
-            sheet->stat30 += row->stats[4];
-            sheet->stat32 += row->stats[5];
-            sheet->unk4C += row->skill;
+            sheet->maxMp += row->mp;
+            sheet->maxSp += row->sp;
+            sheet->str += row->stats[0];
+            sheet->sta += row->stats[1];
+            sheet->agi += row->stats[2];
+            sheet->run += row->stats[3];
+            sheet->mgp += row->stats[4];
+            sheet->mrg += row->stats[5];
+            sheet->skillMax += row->skill;
             row++;
         }
         sheet->hp = sheet->maxHp;
-        sheet->stat22 = sheet->stat20;
-        sheet->stat26 = sheet->stat24;
-        sheet->state = 0;
-        sheet->tactics = 0;
+        sheet->mp = sheet->maxMp;
+        sheet->sp = sheet->maxSp;
+        sheet->status = 0;
+        sheet->ai = 0;
     } else {
-        member->sheet = &btlChrRecords[member->id - 1];
+        member->record = &btlChrRecords[member->character - 1];
     }
 }
 
-void ActorLoadStats(Actor *unit, PartyMember *source) {
-    ActorSheet *stats = (ActorSheet *)&unit->name;
-    PartyRecord *data = source->sheet;
-    ChrParam *kind = &btlChrParams[source->id - 1];
+void ActorLoadStats(Actor *unit, MemberData *source) {
+    UnitSheet *stats = &unit->sheet;
+    SaveMember *data = source->record;
+    ChrParam *kind = &btlChrParams[source->character - 1];
     s32 i;
 
-    stats->unk1F0 = kind->unk26;
-    stats->unk1F4 = kind->unk28;
+    stats->hitDelay = kind->hitDelay;
+    stats->castHitDelay = kind->castHitDelay;
     stats->patience = kind->patience;
-    stats->unk204 = kind->unk32;
-    stats->drops[0] = kind->drops[0];
-    stats->drops[1] = kind->drops[1];
-    stats->drops[2] = kind->drops[2];
-    stats->drops[3] = kind->drops[3];
+    stats->locks = kind->locks;
+    stats->ailmentTime = kind->ailmentTime;
+    stats->poisonPeriod = kind->poisonPeriod;
+    stats->mpRegenPeriod = kind->mpRegenPeriod;
+    stats->hpRegenPeriod = kind->hpRegenPeriod;
     stats->name = data;
     if (btlStartMode != 0 && (u32)(gSpecialBattle - 0x65) >= 5) {
-        stats->held[0] = data->stat40[0];
-        stats->held[1] = data->stat40[1];
-        stats->held[2] = data->stat40[2];
-        stats->held[3] = data->stat40[3];
-        stats->item = data->stat40[4];
-        stats->egg = data->stat40[5];
+        stats->equip[0] = data->equip[0];
+        stats->equip[1] = data->equip[1];
+        stats->equip[2] = data->equip[2];
+        stats->equip[3] = data->equip[3];
+        stats->equip[4] = data->equip[4];
+        stats->egg = data->equip[5];
         for (i = 0; i < 6; i++) {
-            if (data->skills[i] != 0) {
-                s32 skill = data->skills[i];
-                Step *step = &btlSkillLevels[skill - 50].steps[data->skillLevels[i]];
+            if (data->skillItem[i] != 0) {
+                s32 skill = data->skillItem[i];
+                Step *step = &btlSkillLevels[skill - 50].steps[data->skillNo[i]];
 
                 stats->skills[i] = step->skill;
                 stats->skillLevels[i] = step->level;
@@ -545,24 +518,24 @@ void ActorLoadStats(Actor *unit, PartyMember *source) {
         }
     }
     ActorCalcPartySheet(unit, stats, data);
-    stats->unk128 = data->level;
-    stats->unk12C = data->experience;
-    stats->health = data->hp;
-    stats->points = data->stat22;
-    stats->points2 = data->stat26;
-    stats->status = data->state;
-    stats->tactics = data->tactics;
+    stats->level = data->level;
+    stats->experience = data->exp;
+    stats->hp = data->hp;
+    stats->mp = data->mp;
+    stats->sp = data->sp;
+    stats->status = data->status;
+    stats->tactics = data->ai;
     stats->boosts[0] = 0;
     stats->boosts[1] = 0;
     stats->boosts[2] = 0;
     stats->boosts[3] = 0;
-    stats->turns = 0;
-    stats->unk21C = 0;
-    stats->unk220 = SLOT(s32 (*)(void), 0x101970)() * 0.000030517578f * 100.0f;
-    stats->unk224 = 0;
-    stats->unk228 = 0;
-    stats->roll1 = SLOT(s32 (*)(void), 0x101970)() * 0.000030517578f * 100.0f;
-    stats->roll2 = SLOT(s32 (*)(void), 0x101970)() * 0.000030517578f * 100.0f;
+    stats->ailmentTimer = 0;
+    stats->confusionTimer = 0;
+    stats->poisonTimer = SLOT(s32 (*)(void), 0x101970)() * 0.000030517578f * 100.0f;
+    stats->unk100 = 0;
+    stats->unk104 = 0;
+    stats->hpRegenTimer = SLOT(s32 (*)(void), 0x101970)() * 0.000030517578f * 100.0f;
+    stats->mpRegenTimer = SLOT(s32 (*)(void), 0x101970)() * 0.000030517578f * 100.0f;
     stats->paceScale = 0.01f;
 }
 
@@ -583,7 +556,7 @@ void BtlPartyCreate(Formation *formation) {
         for (slot = 0, actor = btlUnits; slot < 12; slot++, actor++) {
             actor->index = slot;
             actor->life = 0;
-            actor->unk4 = 0;
+            actor->owner = 0;
         }
     }
     count = 0;
@@ -593,10 +566,10 @@ void BtlPartyCreate(Formation *formation) {
         for (slot = 0; slot < 4; slot++) {
             if (btlStageSetup.party[slot]) {
                 Actor *actor = &btlUnits[count];
-                PartyMember *record = btlParty;
+                MemberData *record = btlParty;
 
                 for (j = 0; j < 4; j++, record++) {
-                    if (record->id == btlStageSetup.party[slot]) {
+                    if (record->character == btlStageSetup.party[slot]) {
                         break;
                     }
                 }
@@ -606,21 +579,9 @@ void BtlPartyCreate(Formation *formation) {
                 actor->visible = 5;
                 actor->data = &btlParty[j];
                 PartySheetInit(actor, record);
-                {
-                    PartyMotion *motion = record->motion;
-                    s32 flags = record->motionFlags;
-                    u8 *sound = record->sound;
-                    s32 a = record->unk8;
-                    u32 frames = motion->frames;
-
-                    actor->keys = a;
-                    ((u8 *)actor->texture) = sound;
-                    actor->nextEvents = flags;
-                    actor->events = flags;
-                    actor->motion = motion;
-                    actor->frame = actor->last = 0.0f;
-                    actor->end = (f32)frames - 1.0f;
-                }
+                actor->model = record->model;
+                actor->texture = &record->textures;
+                SET_MOTION(actor, record->motions[0], record->events[0], 0.0f);
                 actor->speed = 0.5f;
                 actor->shape = 0;
                 actor->frame = 0.0f;
@@ -629,28 +590,28 @@ void BtlPartyCreate(Formation *formation) {
                 actor->life = 0x80;
                 actor->step = 0;
                 actor->state = 0;
-                actor->unk100 = 0;
+                actor->drawState = 0;
                 actor->draw = 0;
-                record->setup(actor, 0x80);
+                record->setState(actor, 0x80);
                 actor->state = 1;
-                actor->unkEC = 0;
+                actor->reaction = 0;
                 btlUnitCallbacks[actor->index] = 0;
-                actor->unkF0 = 0;
-                actor->unkF4 = 0;
-                actor->unkF8 = 0;
-                actor->unkFC = 0;
+                actor->beforeUpdate = 0;
+                actor->afterUpdate = 0;
+                actor->beforeDraw = 0;
+                actor->afterDraw = 0;
                 actor->queued = 0x80;
                 actor->nextStep = 0;
-                actor->unkAC = 0;
-                actor->unkA4 = 0;
+                actor->angleZ = 0;
+                actor->angleX = 0;
                 actor->angle = 0;
                 actor->turning = 0;
                 actor->scale[0] = actor->scale[1] = actor->scale[2] = 1.0f;
-                actor->offset.x = actor->offset.y = actor->offset.z = actor->unk1C = 0.0f;
+                actor->light[0] = actor->light[1] = actor->light[2] = actor->light[3] = 0.0f;
                 actor->fade = 1.0f;
-                actor->unkC0 = 0;
-                actor->unkD0 = 0.0f;
-                actor->unkD4 = 1.0f;
+                actor->turnPhase = 0;
+                actor->delay = 0.0f;
+                actor->delayScale = 1.0f;
                 actor->halted = 0;
                 actor->time = 0;
                 actor->flags = 0;
@@ -669,15 +630,15 @@ void BtlPartyCreate(Formation *formation) {
         s32 i;
 
         for (i = 0, actor = btlUnits; i < 4; i++, actor++) {
-            if (actor->life > 0 && actor->health <= 0) {
-                actor->health = 0;
-                actor->status = 0x80;
+            if (actor->life > 0 && actor->sheet.hp <= 0) {
+                actor->sheet.hp = 0;
+                actor->sheet.status = 0x80;
                 actor->life = 2;
                 actor->step = 0;
                 actor->state = 0;
-                actor->unk100 = 0;
+                actor->drawState = 0;
                 actor->draw = 0;
-                ((PartyMember *)actor->data)->setup(actor, 2);
+                ((MemberData *)actor->data)->setState(actor, 2);
                 actor->state = 2;
                 actor->charge = 1.0f;
                 actor->angle = (s32)(syRand() * (1.0f / 32768.0f) * 65536.0f);
@@ -714,13 +675,13 @@ void BtlPartyCreate(Formation *formation) {
     total = 0;
     for (turn = 0, unit = btlUnits; turn < btlPartyLeft; unit++) {
         if (unit->life >= 0x40) {
-            total += ((PartyMember *)unit->data)->sheet->stat2C;
+            total += ((MemberData *)unit->data)->record->agi;
             order[turn++] = unit->index;
         }
     }
     for (turn = 0; turn < btlPartyLeft; turn++) {
         unit = &btlUnits[order[turn]];
-        weight[turn] = (f32)((PartyMember *)unit->data)->sheet->stat2C / (f32)total * (syRand() * (1.0f / 32768.0f));
+        weight[turn] = (f32)((MemberData *)unit->data)->record->agi / (f32)total * (syRand() * (1.0f / 32768.0f));
     }
     {
         s32 j;
@@ -739,20 +700,20 @@ void BtlPartyCreate(Formation *formation) {
     for (turn = 0; turn < btlPartyLeft; turn++) {
         unit = &btlUnits[order[turn]];
         unit->charge = (turn + 0.5f) * 0.25f;
-        unit->unkC4 = 200.0f - unit->charge * 200.0f;
+        unit->gaugePlace = 200.0f - unit->charge * 200.0f;
     }
 }
 
 void ActorLoadEnemyStats(Actor *actor, EnemyData *kind) {
-    EnemyTemplate *template = &kind->stats;
-    ActorSheet *sheet = (ActorSheet *)&actor->name;
+    EnemyTemplate *template = &kind->template;
+    UnitSheet *sheet = &actor->sheet;
     sheet->name = template;
-    sheet->unk128 = template->element;
-    sheet->maxHealth = (sheet->health = template->health);
-    sheet->maxPoints = (sheet->points = template->points);
-    sheet->maxPoints2 = (sheet->points2 = template->points2);
-    sheet->attackSpeed = template->attackSpeed;
-    sheet->attack = template->attack;
+    sheet->level = template->level;
+    sheet->maxHp = (sheet->hp = template->maxHp);
+    sheet->maxMp = (sheet->mp = template->maxMp);
+    sheet->maxSp = (sheet->sp = template->maxSp);
+    sheet->magicDefense = template->magicDefense;
+    sheet->defense = template->defense;
     sheet->agility = template->agility;
     sheet->moveSpeed = template->moveSpeed;
     sheet->resist[0] = template->resist[0];
@@ -760,16 +721,16 @@ void ActorLoadEnemyStats(Actor *actor, EnemyData *kind) {
     sheet->resist[2] = template->resist[2];
     sheet->resist[3] = template->resist[3];
     sheet->resist[4] = template->resist[4];
-    sheet->ailmentResist = template->ailmentResist;
+    sheet->immunity = template->immunity;
     sheet->status = 0;
-    sheet->evade = (100 - template->evade) / 100.0f;
-    sheet->unk1F0 = template->unk2A;
-    sheet->unk1F4 = template->unk2C;
-    sheet->unk1F8 = template->unk2E;
-    sheet->unk1FC = template->unk2F;
+    sheet->pushScale = (100 - template->steadiness) / 100.0f;
+    sheet->hitDelay = template->hitDelay;
+    sheet->castHitDelay = template->castHitDelay;
+    sheet->evadeRate = template->evadeRate;
+    sheet->evadeRateMoving = template->evadeRateMoving;
     sheet->patience = template->patience;
-    sheet->unk204 = template->unk37;
-    sheet->combo = 1;
+    sheet->locks = template->locks;
+    sheet->comboLength = 1;
     btlUnitKnockbackScale[actor->index] = 1.0f;
     btlUnitSpTakeBonus[actor->index] = 0;
     btlUnitHpDrainRate[actor->index] = 0.0f;
@@ -792,16 +753,16 @@ void ActorLoadEnemyStats(Actor *actor, EnemyData *kind) {
     sheet->boosts[1] = 0;
     sheet->boosts[2] = 0;
     sheet->boosts[3] = 0;
-    sheet->turns = 0;
-    sheet->unk21C = 0;
-    sheet->unk220 = 0;
-    sheet->unk224 = 0;
-    sheet->unk228 = 0;
-    sheet->roll1 = (s32)((((s32 (*)(void)) * (s32 *)syRandSlot)() * 0.000030517578f) * 100.0f);
-    sheet->roll2 = (s32)((((s32 (*)(void)) * (s32 *)syRandSlot)() * 0.000030517578f) * 100.0f);
-    sheet->drops[0] = template->drops[0];
-    sheet->drops[1] = template->drops[1];
-    sheet->drops[2] = template->drops[2];
-    sheet->drops[3] = template->drops[3];
+    sheet->ailmentTimer = 0;
+    sheet->confusionTimer = 0;
+    sheet->poisonTimer = 0;
+    sheet->unk100 = 0;
+    sheet->unk104 = 0;
+    sheet->hpRegenTimer = (s32)((((s32 (*)(void)) * (s32 *)syRandSlot)() * 0.000030517578f) * 100.0f);
+    sheet->mpRegenTimer = (s32)((((s32 (*)(void)) * (s32 *)syRandSlot)() * 0.000030517578f) * 100.0f);
+    sheet->ailmentTime = template->ailmentTime;
+    sheet->poisonPeriod = template->poisonPeriod;
+    sheet->mpRegenPeriod = template->mpRegenPeriod;
+    sheet->hpRegenPeriod = template->hpRegenPeriod;
     sheet->paceScale = 0.01f;
 }

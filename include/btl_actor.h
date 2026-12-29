@@ -1,8 +1,10 @@
-/* A unit in battle as its state machines see it. */
+/* The twelve units of a battle: four members of the party, eight enemies. */
 #ifndef BTL_ACTOR_H
 #define BTL_ACTOR_H
 
 #include "common.h"
+#include "ninja.h"
+#include "btl_data.h"
 #include "btl_motion.h"
 
 /* the angle of a direction, a whole turn being 0x10000 */
@@ -11,75 +13,134 @@
 /* a square root with the function's address read as a word */
 #define SQRT(x) (((f32 (*)(f32))*(s32 *)njSqrtSlot)(x))
 
-typedef struct {
-    f32 x, y, z;
-} ActorVec;
+typedef NJS_VECTOR ActorVec;
 
-/* a unit's sheet of numbers: the end of Actor, also handled on its own by the
- * functions that work it out (offsets here are within Actor, from +0x124) */
-#define UNIT_SHEET_FIELDS \
-    void *name;             /* +0x124: an enemy's EnemyTemplate or a member's \
-                             * PartyRecord, each of which starts with it */ \
-    s32 unk128;             /* a member's level */ \
-    s32 unk12C;             /* a member's experience */ \
-    s32 maxHealth;          /* +0x130 */ \
-    s32 health; \
-    s32 maxPoints;          /* +0x138 */ \
-    s32 points; \
-    s32 maxPoints2;         /* +0x140 */ \
-    s32 points2; \
-    s32 unk148; \
-    s32 attackSpeed;        /* +0x14C */ \
-    s32 unk150; \
-    s32 attack;             /* +0x154 */ \
-    s32 agility;            /* +0x158 */ \
-    s32 moveSpeed; \
-    s32 held[4];            /* +0x160: items carried into the fight; the six \
-                             * from here on are what is equipped */ \
-    s32 item;               /* +0x170: worn, an index in gItems */ \
-    s32 egg;                /* +0x174: from 700, the egg whose spells it casts */ \
-    s32 skills[6];          /* +0x178: a member's equipped special skills */ \
-    s32 skillLevels[6];     /* +0x190 */ \
-    s32 resist[5];          /* +0x1A8: to each element */ \
-    s32 ailmentResist;      /* +0x1BC */ \
-    s32 status;             /* +0x1C0 */ \
-    s32 elementLevels[8];   /* +0x1C4 */ \
-    s32 sheetLevel;         /* +0x1E4 */ \
-    s32 tactics;            /* +0x1E8: how it fights on its own; 0: takes orders */ \
-    f32 evade;              /* +0x1EC */ \
-    s32 unk1F0; \
-    s32 unk1F4; \
-    s32 unk1F8; \
-    s32 unk1FC; \
-    s32 patience;           /* +0x200 */ \
-    s32 unk204; \
-    s32 boosts[4];          /* +0x208: the stat changes shown over it */ \
-    s32 turns;              /* +0x218: left of a bad status */ \
-    s32 unk21C; \
-    s32 unk220; \
-    s32 unk224; \
-    s32 unk228; \
-    s32 roll1;              /* +0x22C */ \
-    s32 roll2; \
-    s32 drops[4];           /* +0x234 */ \
-    s32 combo;              /* +0x244 */ \
-    s32 repeat; \
-    f32 paceScale;         /* +0x24C */ \
-    s32 unk250;
+/* UnitSheet.status and the ailments of moves */
+#define AIL_POISON 0x01
+#define AIL_SLEEP 0x02
+#define AIL_PARALYSIS 0x04
+#define AIL_CONFUSION 0x08
+#define AIL_PLAGUE 0x10     /* poison that spreads to the other ailments */
+#define AIL_MAGIC_BLOCK 0x20
+#define AIL_SKILL_BLOCK 0x40
+#define AIL_DOWN 0x80       /* out of the fight */
+#define AIL_CURES 0x10000   /* with ailments given to UnitStatusApply: end them */
 
+/* the numbers a unit fights with */
 typedef struct {
-    UNIT_SHEET_FIELDS
-} ActorSheet;
+    void *name;             /* +0x0: the SaveMember or EnemyTemplate, whose name comes first */
+    s32 level;
+    s32 experience;         /* +0x8 */
+    s32 maxHp;              /* +0xC */
+    s32 hp;
+    s32 maxMp;              /* +0x14 */
+    s32 mp;
+    s32 maxSp;              /* +0x1C */
+    s32 sp;
+    s32 magic;              /* +0x24 */
+    s32 magicDefense;
+    s32 attack;             /* +0x2C */
+    s32 defense;
+    s32 agility;            /* +0x34 */
+    s32 moveSpeed;
+    s32 equip[5];           /* +0x3C: weapon, clothes, cap, boots, accessory */
+    s32 egg;                /* +0x50: from 700, the egg whose spells it casts */
+    s32 skills[6];          /* +0x54 */
+    s32 skillLevels[6];     /* +0x6C */
+    s32 resist[5];          /* +0x84: to each element, in tens of percent */
+    s32 immunity;           /* +0x98: to these ailments */
+    s32 status;             /* +0x9C: AIL_... */
+    s32 elementLevels[8];   /* +0xA0: of its magic */
+    s32 unkC0;              /* raised by skill 20 */
+    s32 tactics;            /* +0xC4: how it fights on its own; 0: takes orders */
+    f32 pushScale;          /* +0xC8: how far blows push it */
+    s32 hitDelay;           /* +0xCC: frames its gauge stops when hit */
+    s32 castHitDelay;       /* +0xD0: the same as it prepares an action */
+    s32 evadeRate;          /* +0xD4: in percent */
+    s32 evadeRateMoving;    /* +0xD8 */
+    s32 patience;           /* +0xDC: frames it runs after a target */
+    s32 locks;              /* +0xE0: bits 0 to 3 boosts that cannot change,
+                             * 0x10: its preparation cannot be stopped */
+    s32 boosts[4];          /* +0xE4: -5 to 5: attack, defence, action, move */
+    s32 ailmentTimer;       /* +0xF4: until sleep or paralysis ends */
+    s32 confusionTimer;
+    s32 poisonTimer;        /* +0xFC */
+    s32 unk100;
+    s32 unk104;
+    s32 hpRegenTimer;       /* +0x108 */
+    s32 mpRegenTimer;
+    s32 ailmentTime;        /* +0x110: what the timers start from */
+    s32 poisonPeriod;
+    s32 mpRegenPeriod;      /* +0x118 */
+    s32 hpRegenPeriod;
+    s32 comboLength;        /* +0x120: blows of a combo */
+    s32 comboLeft;
+    f32 paceScale;          /* +0x128: by the boost of movement */
+    s32 unk12C;
+} UnitSheet; /* 0x130 */
+
+/* Actor.life, set by BtlUnitSetState: what the unit is doing */
+#define UNIT_NONE 0
+#define UNIT_LEFT 1         /* an enemy that is gone */
+#define UNIT_DOWN 2
+#define UNIT_IN_FIGHT 0x40  /* from here on */
+#define UNIT_HIT 0x41
+#define UNIT_KNOCKED_DOWN 0x42
+#define UNIT_GUARDED 0x43
+#define UNIT_EVADE 0x44
+#define UNIT_REACTION 0x7F  /* runs `reaction` */
+#define UNIT_WAIT 0x80      /* from here on it moves by its own will */
+#define UNIT_COMMAND 0x81   /* the player chooses what it does */
+#define UNIT_GATHER 0x82    /* the fight is won: to the one who struck last */
+#define UNIT_REJOICE 0x83
+#define UNIT_DEFEND 0x84
+#define UNIT_COMBO 0x85
+#define UNIT_CRITICAL 0x86
+#define UNIT_CAST 0xA0      /* a spell */
+#define UNIT_MOVE 0xA2      /* a member's own skill */
+#define UNIT_ITEM 0xA3
+#define UNIT_SKILL 0xA5     /* an enemy's */
+#define UNIT_RAGE 0xA6
+#define UNIT_RAGE_ENDS 0xA7
+
+/* Actor.visible */
+#define UNIT_SHOWN 1
+#define UNIT_AFTERIMAGE 2
+#define UNIT_SHADOW 4
+#define UNIT_STAYS_LIT 0x10
+#define UNIT_NO_SNAPSHOT 0x20
+
+/* Actor.flags */
+#define UNIT_OPEN 1         /* a blow does more */
+#define UNIT_GUARDING 4
+#define UNIT_ACTIVE 8       /* moves although another unit acts */
+#define UNIT_ON_THE_WAY 0x10 /* to another place, waiting for its turn */
+
+/* Actor.options: from equipment and skills */
+#define OPTION_NO_TURN 2    /* blows do not turn it */
+#define OPTION_WARP 0x100   /* evades by a warp */
+#define OPTION_STEADY 0x400 /* blows do not halt it */
+#define OPTION_NO_MAGIC 0x800 /* spells do nothing to it */
+
+/* Actor.turnPhase */
+#define TURN_WAITING 0      /* for the next command */
+#define TURN_PUSHED 1       /* moving back to the start of the gauge */
+#define TURN_PREPARING 2    /* from the command to the action */
+
+#define BATTLE_UNITS 12
+#define PARTY_UNITS 4
+#define NO_UNIT 12          /* btlActingUnit: nobody */
+#define NO_SKILL 5          /* Actor.skill: an enemy that has not chosen */
 
 /* btlUnits: 4 members, 8 enemies. `data` depends on which it is. */
 typedef struct Actor {
     s32 index;              /* +0x0 */
-    s32 unk4;
-    s32 visible;            /* +0x8: bit 0 */
-    f32 fade;               /* +0xC */
-    ActorVec offset;        /* +0x10 */
-    f32 unk1C;
-    void *keys;             /* +0x20 */
+    s32 owner;              /* +0x4: the enemy it is a part of: that one draws it, and
+                             * it falls with it. 0: none */
+    s32 visible;            /* +0x8: UNIT_SHOWN... */
+    f32 fade;               /* +0xC: 1 solid */
+    f32 light[4];           /* +0x10: light of its own, alpha first; every frame */
+    NJS_OBJECT *model;      /* +0x20 */
     void *texture;
     Motion *motion;         /* +0x28 */
     Motion *shape;
@@ -89,169 +150,99 @@ typedef struct Actor {
     f32 speed;
     f32 last;               /* +0x40 */
     f32 end;
-    s32 life;               /* +0x48: below 0x40 it is out of the fight */
+    s32 life;               /* +0x48: UNIT_... */
     s32 time;
     s32 state;              /* +0x50 */
     s32 step;
     s32 target;             /* +0x58 */
-    s32 unk5C;
-    u32 flags;              /* +0x60 */
-    u32 options;
+    s32 attacker;
+    u32 flags;              /* +0x60: UNIT_OPEN... */
+    u32 options;            /* +0x64: OPTION_... */
     f32 push;               /* +0x68 */
     s32 timer;
     f32 radius;             /* +0x70 */
-    s32 skill;
-    s32 command;            /* +0x78 */
-    s32 level;
+    s32 skill;              /* +0x74: an enemy's */
+    s32 command;            /* +0x78: a member's: in gPartyMoves or gItems */
+    s32 level;              /* +0x7C: of the move */
     ActorVec position;      /* +0x80 */
     ActorVec goal;          /* +0x8C */
     ActorVec shake;         /* +0x98 */
-    s32 unkA4;
-    s32 angle;              /* +0xA8 */
-    s32 unkAC;
+    s32 angleX;             /* +0xA4 */
+    s32 angle;              /* +0xA8: about the vertical */
+    s32 angleZ;
     s32 turning;            /* +0xB0 */
     f32 scale[3];           /* +0xB4 */
-    s32 unkC0;
-    f32 unkC4;
-    f32 charge;             /* +0xC8: the wait for its turn */
+    s32 turnPhase;          /* +0xC0: TURN_... */
+    f32 gaugePlace;         /* +0xC4: of its mark on the turn gauge */
+    f32 charge;             /* +0xC8: the wait for its turn, 1 to 0 */
     f32 rate;
-    f32 unkD0;
-    f32 unkD4;
-    s32 halted;             /* +0xD8 */
+    f32 delay;              /* +0xD0: how far blows have pushed it back */
+    f32 delayScale;         /* +0xD4: less with each blow */
+    s32 halted;             /* +0xD8: frames its gauge stands still */
     s32 queued;             /* +0xDC: the state it goes to next */
     s32 nextStep;           /* +0xE0 */
     f32 resume;             /* +0xE4 */
-    s32 unkE8;
-    s32 unkEC;
-    s32 unkF0;
-    s32 unkF4;
-    s32 unkF8;
-    s32 unkFC;
-    s32 unk100;
+    void (*update)();       /* +0xE8: of its state */
+    void (*reaction)();     /* +0xEC */
+    void (*beforeUpdate)(); /* +0xF0 */
+    void (*afterUpdate)();
+    void (*beforeDraw)();   /* +0xF8 */
+    void (*afterDraw)();
+    void (*drawState)();    /* +0x100: these two only while the state lasts */
     void (*draw)();         /* +0x104 */
-    union {                 /* +0x108: what the state needs to remember */
-        struct { f32 wait, brake, unk110, side; } v;
-        ActorVec origin;
-    } keep;
+    f32 vars[4];            /* +0x108: what the state needs to remember */
     void *work;             /* +0x118 */
     s32 *unk11C;
-    void *data;             /* +0x120 */
-    UNIT_SHEET_FIELDS
-} Actor;
+    void *data;             /* +0x120: MemberData or EnemyData */
+    UnitSheet sheet;        /* +0x124 */
+} Actor; /* 0x254 */
 
-/* one of an enemy's sets of actions to choose between */
+/* `data` of a party member (units 0 to 3; btlParty): its motions stay loaded */
 typedef struct {
-    s8 condition;           /* when this set applies */
-    s8 weight[5];
-} ActionSet;
-
-/* an enemy's skill */
-typedef struct {
-    u8 unk0[0x12];
-    s16 cost;               /* +0x12: of Actor.points */
-    s16 cost2;              /* of Actor.points2 */
-    s8 targets;             /* +0x16 */
-    s8 area;                /* +0x17 */
-    u8 unk18[6];
-    s8 kind;                /* +0x1E: of the enemy skill, the shape of the area it covers */
-    s8 keep;                /* +0x1F */
-    s16 reach;              /* +0x20 */
-    s16 radius;
-    s16 range;              /* +0x24 */
-    s16 time;               /* +0x26 */
-    s16 wait;               /* +0x28 */
-    s8 move;                /* +0x2A: the motion it is cast with */
-    u8 unk2B[7];
-    s8 element;             /* +0x32 */
-    s8 strength;
-    u8 unk34[8];
-} Skill;
-
-/* an enemy's figures, as its data holds them */
-typedef struct {
-    u8 unk0[0x16];
-    s8 element;             /* +0x16 */
-    u8 unk17;
-    s32 health;             /* +0x18 */
-    s16 points;             /* +0x1C */
-    s16 points2;
-    s16 attack;
-    s16 agility;
-    s16 moveSpeed;
-    s16 attackSpeed;        /* +0x26 */
-    s16 patience;
-    s16 unk2A;
-    s16 unk2C;
-    s8 unk2E;
-    s8 unk2F;
-    s8 resist[5];           /* +0x30 */
-    u8 ailmentResist;
-    s8 evade;               /* +0x36: percent */
-    s8 unk37;
-    s16 drops[4];           /* +0x38 */
-    u8 unk40[4];
-    u8 ability;             /* +0x44 */
-} EnemyTemplate;
-
-/* `data` of an enemy (unit 4 and up): its motions are stand, run, call, act, end */
-typedef struct {
-    s32 kind;
-    u8 unk4[0x24];
-    Motion *motions[5];     /* +0x28 */
-    Motion *shapes[5];
-    void *events[5];        /* +0x50 */
-    EnemyTemplate stats;    /* +0x64 */
-    s32 experience;         /* +0xAC: what beating it gives */
-    s32 coins;
-    s32 gold;
-    s32 bonus;              /* money, one time in three */
-    u8 unkBC[8];
-    ActionSet patterns[4];  /* +0xC4 */
-    Skill skills[1];        /* +0xDC */
-} EnemyData;
-
-/* `data` of a party member (units 0 to 3) */
-typedef struct {
-    s32 character;          /* 1 and up */
-    u8 unk4[0xC];
-    s32 sheetKind;          /* +0x10: for ActorCalcPartySheet */
-    u8 unk14[0x24];
+    s32 character;          /* from 1; 0 for a free record */
+    s32 index;
+    NJS_OBJECT *model;      /* +0x8 */
+    void *module;           /* +0xC: its code */
+    SaveMember *record;     /* +0x10 */
+    void (*setState)(Actor *unit, s32 state); /* +0x14 */
+    void (*setup)();        /* +0x18 */
+    void (*start)();        /* +0x1C */
+    BtlTexList textures;    /* +0x20 */
+    void *weapon;           /* +0x28 */
+    void *secondWeapon;
+    void *weaponNow;        /* +0x30 */
+    void *secondWeaponNow;
     Motion *motions[14];    /* +0x38 */
     void *events[14];       /* +0x70 */
-} MemberData;
+    BtlTexName names[4];   /* +0xA8 */
+    BtlTexList *weaponTextures; /* +0xD8 */
+    BtlTexList *secondWeaponTextures;
+} MemberData; /* 0xE0 */
 
-/* a character's fixed figures, btlChrParams[character - 1]; a recovery is the
- * wait after that action, in ten-thousandths of a charge */
+/* `data` of an enemy (units 4 to 11; btlEnemies): its motions are stand, run,
+ * hit, knocked down, fall */
 typedef struct {
-    s32 experience;         /* +0x00 */
-    s16 gains[6];           /* +0x04 */
-    s16 patience;           /* +0x10 */
-    u8 unk12[2];
-    s16 comboRecovery;      /* +0x14 */
-    u8 unk16[4];
-    s16 criticalRecovery;   /* +0x1A */
-    s16 magicRecovery;      /* +0x1C */
-    s16 itemRecovery;       /* +0x1E */
-    s16 defendRecovery;     /* +0x20 */
-    s16 moveRecovery;       /* +0x22 */
-    u8 unk24[2];
-    s16 unk26;              /* to Actor unk1F0 */
-    s16 unk28;              /* to Actor unk1F4 */
-    u8 comboGain;           /* +0x2A: points a combo's hit earns */
-    u8 criticalGain;        /* +0x2B */
-    u8 unk2C[3];
-    u8 unk2F;               /* to Actor unk1F8 */
-    u8 unk30;               /* to Actor unk1FC */
-    u8 evade;               /* +0x31: percent */
-    u8 unk32;               /* to Actor unk204 */
-    u8 unk33;
-    s16 drops[4];           /* +0x34 */
-    s16 radius;             /* +0x3C */
-    u8 unk3E[2];
-    s16 comboReach;         /* +0x40 */
-    u8 unk42[2];
-    s16 criticalReach;      /* +0x44 */
-    u8 unk46[0xA];
-} ChrParam;
+    s32 kind;               /* from 1; 0 for a free record */
+    s32 index;
+    NJS_OBJECT *model;      /* +0x8 */
+    BtlTexList *textures;
+    void *module;           /* +0x10: its code */
+    void (*setState)(Actor *unit, s32 state); /* +0x14 */
+    void (*setup)();        /* +0x18 */
+    void (*start)();        /* +0x1C */
+    void (*cleanup)();      /* +0x20 */
+    u8 unk24[4];
+    Motion *motions[5];     /* +0x28 */
+    Motion *shapes[5];      /* +0x3C */
+    void *events[5];        /* +0x50 */
+    EnemyTemplate template; /* +0x64 */
+    EnemySkill skills[5];   /* +0xDC */
+} EnemyData; /* 0x208 */
+
+#define MEMBER(unit) ((MemberData *)(unit)->data)
+#define ENEMY(unit) ((EnemyData *)(unit)->data)
+
+extern Actor btlUnits[];
+extern u32 btlUnitMask;     /* a bit for each unit in the fight */
 
 #endif

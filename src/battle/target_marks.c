@@ -2,6 +2,7 @@
 #include "common.h"
 #include "btl_cmd_menu.h"
 #include "slots.h"
+#include "btl_actor.h"
 
 #define Begin (*(void (**)(void))njPushMatrixExSlot)
 #define SetDepth (*(void (**)(s32))njDrawPolygon3DExStartSlot)

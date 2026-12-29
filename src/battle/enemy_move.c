@@ -84,7 +84,7 @@ void EnemyCastMotionLoad(Actor *actor);
 
 void ActionEnemyChargeMove(Actor *actor) {
     EnemyData *data = actor->data;
-    Skill *skill;
+    EnemySkill *skill;
 
     switch (actor->step) {
     case 0:
@@ -114,14 +114,14 @@ s32 BtlEnemyMoveBegin(Actor *object) {
     LocalEnemyData *can = ((EnemyData *)object->data);
     EnemyMove *move = &can->moves[object->skill];
 
-    if (move->cost > 0 && (object->points < move->cost || (object->status & 0x20))) {
+    if (move->cost > 0 && (object->sheet.mp < move->cost || (object->sheet.status & 0x20))) {
         goto fail;
     }
-    if (move->cost2 > 0 && (object->points2 < move->cost2 || (object->status & 0x40))) {
+    if (move->cost2 > 0 && (object->sheet.sp < move->cost2 || (object->sheet.status & 0x40))) {
     fail:
         can = 0;
     }
-    if (!(object->status & 8)) {
+    if (!(object->sheet.status & 8)) {
         switch ((s8)(move->targets - 1)) {
         case 7:
             if (object->target != object->index) {
@@ -147,23 +147,23 @@ s32 BtlEnemyMoveBegin(Actor *object) {
         }
     }
     if (can == 0) {
-        object->unkC0 = 1;
+        object->turnPhase = 1;
         object->charge = move->recovery * 0.0001f;
         object->goal = object->position;
         BtlUnitSetState(object, 0x80);
         return 0;
     }
-    object->points -= move->cost;
-    if (object->points < 0) {
-        object->points = 0;
-    } else if (object->maxPoints < object->points) {
-        object->points = object->maxPoints;
+    object->sheet.mp -= move->cost;
+    if (object->sheet.mp < 0) {
+        object->sheet.mp = 0;
+    } else if (object->sheet.maxMp < object->sheet.mp) {
+        object->sheet.mp = object->sheet.maxMp;
     }
-    object->points2 -= move->cost2;
-    if (object->points2 < 0) {
-        object->points2 = 0;
-    } else if (object->maxPoints2 < object->points2) {
-        object->points2 = object->maxPoints2;
+    object->sheet.sp -= move->cost2;
+    if (object->sheet.sp < 0) {
+        object->sheet.sp = 0;
+    } else if (object->sheet.maxSp < object->sheet.sp) {
+        object->sheet.sp = object->sheet.maxSp;
     }
     if (move->unnamed == 0) {
         BtlLightFadeStart(object, 1, 0x20, 0.25f);
@@ -179,7 +179,7 @@ void BtlEnemyStartRecovery(Actor *object) {
 
     BtlUnitSetState(object, 0x80);
     record += object->skill * 0x3C;
-    object->unkC0 = 1;
+    object->turnPhase = 1;
     object->charge = *(s16 *)(record + 0x104) * 0.0001f;
     BtlLightFadeStart((Actor *)0, 0x10, 0x20, 0.0f);
     SoundSetVolume(0x7E, 0xFF, 0xF5);
@@ -218,11 +218,11 @@ void ActionEnemyMeleeMove(Actor *actor) {
         case 3:
             BtlUnitTurnToTarget(actor);
             if (BtlMotionEventFind(actor, 3, 0) && BtlUnitAttackReaches(actor)) {
-                Skill *skill = &data->skills[actor->skill];
+                EnemySkill *skill = &data->skills[actor->skill];
                 s32 angle = ANGLE(actor->position.x - target->position.x, actor->position.z - target->position.z);
 
-                if (skill->strength > 0) {
-                    UnitHitReaction(target, angle, ((skill->element + 1) << 8) | 3, 0.0f);
+                if (skill->attackPower > 0) {
+                    UnitHitReaction(target, angle, ((skill->attackType + 1) << 8) | 3, 0.0f);
                 } else {
                     UnitHitReaction(target, angle, 3, 0.0f);
                 }
@@ -235,7 +235,7 @@ void ActionEnemyMeleeMove(Actor *actor) {
                 actor->flags &= 0xFFFFFFFE;
                 actor->state++;
                 actor->step = 0;
-                actor->unkC0 = 1;
+                actor->turnPhase = 1;
                 actor->charge = data->skills[actor->skill].wait * 0.0001f;
                 actor->step = 1;
             }
@@ -327,7 +327,7 @@ void ActionEnemyCastMove(Actor *actor) {
         BattleFree(work->events);
         BattleFree(actor->work);
         SET_MOTION_SHAPE(actor, data->motions[0], data->shapes[0], data->events[0], 0.0f);
-        actor->unkC0 = 1;
+        actor->turnPhase = 1;
         actor->charge = data->skills[actor->skill].wait * 0.0001f;
         actor->goal = actor->position;
         BtlUnitSetState(actor, 0x80);

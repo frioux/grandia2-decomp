@@ -281,7 +281,7 @@ void BtlCmdMenuInput(void) {
             Actor *actor;
 
             actor = btlTargetMenu->actor;
-            actor->unkC0 = 1;
+            actor->turnPhase = 1;
             actor->charge = 1.0f;
             BtlUnitSetState(actor, 0x80);
             BtlTargetMenuSetState(0);
@@ -349,7 +349,7 @@ void BtlCmdMenuInput(void) {
             BtlTargetMenuSetState(0x10);
             break;
         case 1:
-            if ((btlOptionFlags & 0xF) || btlTargetMenu->actor->tactics != 0) {
+            if ((btlOptionFlags & 0xF) || btlTargetMenu->actor->sheet.tactics != 0) {
                 AiPartyChooseCommand(btlTargetMenu->actor);
                 BtlTargetMenuSetState(0);
             } else {
@@ -432,8 +432,8 @@ void BtlCmdMenuInput(void) {
             actor = btlTargetMenu->actor;
             actor->goal.x = btlTargetMenu->spots[btlTargetMenu->spot].x;
             actor->goal.z = btlTargetMenu->spots[btlTargetMenu->spot].z;
-            actor->unkC0 = 1;
-            actor->charge = btlChrParams[((MemberData *)actor->data)->character - 1].moveRecovery * 0.0001f;
+            actor->turnPhase = 1;
+            actor->charge = btlChrParams[((MemberData *)actor->data)->character - 1].evadeWait * 0.0001f;
             actor->flags |= 0x10;
             BtlUnitSetState(actor, 0x80);
             BtlTargetMenuSetState(0);
@@ -504,7 +504,7 @@ void BtlCmdMenuUpdate(void) {
                 btlOptions.tactics &= 0xEF;
             }
             for (i = 0; i < 4; i++, actor++) {
-                if (actor->life >= 0x40 && actor->tactics == 0) {
+                if (actor->life >= 0x40 && actor->sheet.tactics == 0) {
                     break;
                 }
             }

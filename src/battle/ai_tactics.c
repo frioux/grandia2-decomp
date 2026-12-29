@@ -65,7 +65,7 @@ void AiCriticalNearestToAct(Actor *object) {
     for (i = 4; i < 12; i++) {
         if (actors[i - 4].life >= 0x40) {
             position = actors[i - 4].charge;
-            if (actors[i - 4].unkC0 == 2) {
+            if (actors[i - 4].turnPhase == 2) {
                 position = 1.0f - position;
             }
             if (position < best) {
@@ -78,7 +78,7 @@ void AiCriticalNearestToAct(Actor *object) {
 }
 
 s32 AiTryDefend(Actor *object) {
-    if ((f32)object->health / (f32)object->maxHealth <= 0.1f) {
+    if ((f32)object->sheet.hp / (f32)object->sheet.maxHp <= 0.1f) {
         object->target = AiPickTarget(object, 0, 4);
         BtlUnitSetState(object, 0x84);
         return 1;
@@ -156,7 +156,7 @@ void AiTacticSupport(Actor *actor) {
             return;
         }
     }
-    if (!(actor->boosts[0] < 2 && AiBuffShortfall(0xF, 5) > btlPartyLeft * 15)) {
+    if (!(actor->sheet.boosts[0] < 2 && AiBuffShortfall(0xF, 5) > btlPartyLeft * 15)) {
         f32 roll = Random();
 
         if (roll < 0.6f) {
@@ -174,7 +174,7 @@ void AiTacticSupport(Actor *actor) {
             return;
         }
     }
-    if (actor->boosts[1] == 0) {
+    if (actor->sheet.boosts[1] == 0) {
         for (i = 0; i < 4; i++) {
             if (btlUnits[i].life == 0xA0 && btlUnits[i].command == 0x12) {
                 break;
@@ -240,7 +240,7 @@ void AiTacticHealer(Actor *actor) {
         BtlUnitSetState(actor, 0xA0);
         return;
     }
-    if ((f32)actor->health / actor->maxHealth <= 0.3f) {
+    if ((f32)actor->sheet.hp / actor->sheet.maxHp <= 0.3f) {
         if (Random() < 0.7f) {
             goto defend;
         }
@@ -269,8 +269,8 @@ void AiTacticHealer(Actor *actor) {
             actor->goal.x = spot[0];
             actor->goal.z = spot[1];
         }
-        actor->unkC0 = 1;
-        actor->charge = btlChrParams[*((s32 *)actor->data) - 1].moveRecovery * 0.0001f;
+        actor->turnPhase = 1;
+        actor->charge = btlChrParams[*((s32 *)actor->data) - 1].evadeWait * 0.0001f;
         actor->flags |= 0x10;
         BtlUnitSetState(actor, 0x80);
         return;
@@ -322,14 +322,14 @@ void AiTacticOffense(Actor *actor) {
     if (AiTryHeal(actor, 1, 0.3f) != 0) {
         return;
     }
-    if ((f32)actor->health / actor->maxHealth <= 0.1f) {
+    if ((f32)actor->sheet.hp / actor->sheet.maxHp <= 0.1f) {
         if (gSpecialBattle < 101) {
             BtlFindOpenSpots(spot, 1);
             actor->goal.x = spot[0];
             actor->goal.z = spot[1];
         }
-        actor->unkC0 = 1;
-        actor->charge = btlChrParams[*((s32 *)actor->data) - 1].moveRecovery * 0.0001f;
+        actor->turnPhase = 1;
+        actor->charge = btlChrParams[*((s32 *)actor->data) - 1].evadeWait * 0.0001f;
         actor->flags |= 0x10;
         BtlUnitSetState(actor, 0x80);
         return;
@@ -344,7 +344,7 @@ void AiTacticOffense(Actor *actor) {
             best = 0.0f;
             for (i = 4, enemy = btlEnemyUnits; i < 12; i++, enemy++) {
                 if (enemy->life >= 0x40) {
-                    f32 value = enemy->unk128 + Random() * 0.5f;
+                    f32 value = enemy->sheet.level + Random() * 0.5f;
 
                     if (best <= value) {
                         actor->target = i;
@@ -416,8 +416,8 @@ void AiTacticOffense(Actor *actor) {
                 actor->goal.x = spot[0];
                 actor->goal.z = spot[1];
             }
-            actor->unkC0 = 1;
-            actor->charge = btlChrParams[*((s32 *)actor->data) - 1].moveRecovery * 0.0001f;
+            actor->turnPhase = 1;
+            actor->charge = btlChrParams[*((s32 *)actor->data) - 1].evadeWait * 0.0001f;
             actor->flags |= 0x10;
             BtlUnitSetState(actor, 0x80);
         }
@@ -443,8 +443,8 @@ void AiTacticSaving(Actor *actor) {
         actor->goal.x = spot[0];
         actor->goal.z = spot[1];
     }
-    actor->unkC0 = 1;
-    actor->charge = btlChrParams[*((s32 *)actor->data) - 1].moveRecovery * 0.0001f;
+    actor->turnPhase = 1;
+    actor->charge = btlChrParams[*((s32 *)actor->data) - 1].evadeWait * 0.0001f;
     actor->flags |= 0x10;
     BtlUnitSetState(actor, 0x80);
 }
@@ -561,7 +561,7 @@ void AiTacticScripted(Actor *actor) {
         BtlUnitSetState(actor, 0xA0);
         return;
     }
-    if (Random() < 0.3f && !(actor->status & 0x40) && actor->points2 > 0) {
+    if (Random() < 0.3f && !(actor->sheet.status & 0x40) && actor->sheet.sp > 0) {
         Choice *choice = &btlChrSkills[*((s32 *)actor->data)].last;
 
         if (choice->level > 0) {

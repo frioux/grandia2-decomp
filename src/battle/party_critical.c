@@ -86,9 +86,9 @@ void ActionPartyCritical(Actor *actor) {
                 SET_MOTION(actor, data->ready, data->readyEvents, 0.0f);
             }
             if (actor->charge <= 0.0f) {
-                if (actor->target < 4 && !(actor->status & 8)) {
-                    actor->unkC0 = 1;
-                    actor->charge = btlChrParams[data->kind - 1].criticalRecovery * 0.0001f;
+                if (actor->target < 4 && !(actor->sheet.status & 8)) {
+                    actor->turnPhase = 1;
+                    actor->charge = btlChrParams[data->kind - 1].criticalWait * 0.0001f;
                     BtlUnitSetState(actor, 0x80);
                     actor->goal = actor->position;
                 } else {
@@ -105,7 +105,7 @@ void ActionPartyCritical(Actor *actor) {
         case 0:
             actor->time = 0x100;
             if (actor->options & 0x200) {
-                if (Distance(target, actor) > actor->radius + target->radius + btlChrParams[data->kind - 1].criticalReach) {
+                if (Distance(target, actor) > actor->radius + target->radius + btlChrParams[data->kind - 1].skillReach) {
                     FxAfterimageSnapshot(actor, 0, 1.0f, 1.0f, 1.0f);
                     SePlay(0x1B, &actor->position);
                     actor->fade = 0.0f;
@@ -120,7 +120,7 @@ void ActionPartyCritical(Actor *actor) {
                     actor->angle =
                         ANGLE(target->position.x - actor->position.x, target->position.z - actor->position.z);
                     step =
-                        Distance(target, actor) - (actor->radius + target->radius + btlChrParams[data->kind - 1].criticalReach);
+                        Distance(target, actor) - (actor->radius + target->radius + btlChrParams[data->kind - 1].skillReach);
                     njPushMatrixEx();
                     step *= 0.1f;
                     for (i = 9; i >= 0; i--) {
@@ -135,7 +135,7 @@ void ActionPartyCritical(Actor *actor) {
                     actor->step++;
                 }
                 if (--actor->timer <= 0) {
-                    FxFailLabelShow(actor, btlChrParams[data->kind - 1].criticalRecovery * 0.0001f);
+                    FxFailLabelShow(actor, btlChrParams[data->kind - 1].criticalWait * 0.0001f);
                 }
             }
             break;
@@ -145,12 +145,12 @@ void ActionPartyCritical(Actor *actor) {
             SET_MOTION(actor, data->strike, data->strikeEvents, 0.0f);
             actor->nextEvents = 0;
             actor->last = actor->end;
-            actor->keep.v.wait = actor->moveSpeed * 9.6f * (btlActingUnit == 0xC ? actor->paceScale : 0.01f);
-            if (actor->keep.v.wait > 12.0f) {
-                actor->keep.v.wait = 12.0f;
+            actor->vars[0] = actor->sheet.moveSpeed * 9.6f * (btlActingUnit == 0xC ? actor->sheet.paceScale : 0.01f);
+            if (actor->vars[0] > 12.0f) {
+                actor->vars[0] = 12.0f;
             }
             actor->step++;
-            actor->keep.v.brake = actor->keep.v.wait * 0.03125f;
+            actor->vars[1] = actor->vars[0] * 0.03125f;
         case 3:
             if (actor->fade < 1.0f) {
                 actor->fade += 0.0625f;
@@ -159,27 +159,27 @@ void ActionPartyCritical(Actor *actor) {
                 }
             }
             BtlUnitTurnToTarget(actor);
-            BtlUnitMoveDir(actor, actor->angle, 3, actor->keep.v.wait);
-            actor->keep.v.wait -= actor->keep.v.brake;
-            if (actor->keep.v.wait < 0.0f) {
-                actor->keep.v.wait = 0.0f;
+            BtlUnitMoveDir(actor, actor->angle, 3, actor->vars[0]);
+            actor->vars[0] -= actor->vars[1];
+            if (actor->vars[0] < 0.0f) {
+                actor->vars[0] = 0.0f;
             }
             if (BtlMotionEventFind(actor, 1, 0)) {
                 if (BtlUnitAttackReaches(actor)) {
                     BtlHitResolve(actor, target,
                         ANGLE(actor->position.x - target->position.x, actor->position.z - target->position.z));
-                    actor->points2 += btlChrParams[data->kind - 1].criticalGain + btlUnitSpAttackBonus[actor->index];
-                    if (actor->points2 < 0) {
-                        actor->points2 = 0;
-                    } else if (actor->points2 > actor->maxPoints2) {
-                        actor->points2 = actor->maxPoints2;
+                    actor->sheet.sp += btlChrParams[data->kind - 1].criticalSp + btlUnitSpAttackBonus[actor->index];
+                    if (actor->sheet.sp < 0) {
+                        actor->sheet.sp = 0;
+                    } else if (actor->sheet.sp > actor->sheet.maxSp) {
+                        actor->sheet.sp = actor->sheet.maxSp;
                     }
                 }
                 actor->flags &= ~1;
                 actor->step = 0;
                 actor->state++;
-                actor->unkC0 = 1;
-                actor->charge = btlChrParams[data->kind - 1].criticalRecovery * 0.0001f;
+                actor->turnPhase = 1;
+                actor->charge = btlChrParams[data->kind - 1].criticalWait * 0.0001f;
                 actor->step = 1;
             }
             break;
