@@ -18,7 +18,7 @@ pragma, it has a module of its own.
 
 | Module | Addresses | What it does |
 | --- | --- | --- |
-| `chr_tenant_op` | 1D8F60-1D9AA8 | the script operations on a tenant (a monster or person living on the map): appear, hide, turn, senses, flags |
+| `chr_tenant_op` | 1D8F60-1D9AA8 | the script operations on a tenant (a monster or person living on the map): senses, appearing and disappearing, turning, an icon, a fidget, flags, sounds, starting objects |
 | `chr_tenant_move` | 1D9AA8-1DA3B0 | moving a tenant towards a point, turning to the player, walking up to talk |
 | `chr_head_icons` | 1DA3B0-1DAA18 | the icons drawn over characters' heads |
 | `chr_tenant_ai` | 1DAA18-1DB7F8 | tenants' senses, the areas they keep to, and their sounds |
@@ -70,7 +70,7 @@ records, which hold the same things kind by kind.
 | `occ_op_timed` | 1F1600-1F1F00 | handlers: timed motions, character flags, lens flares |
 | `occ_op_math` | 1F1F00-1F2408 | a tween's point, easing, angle wrapping, flags over a part tree, random spread |
 | `occs` | 1F2408-1F3510 | the second kind of object: conditions on event flags and areas that wake lists of commands |
-| `fld_math` | 1F3510-1F3AE8 | yaw between points |
+| `fld_math` | 1F3510-1F3AE8 | turning a vector about Y, the heading from one place to another, and between a direction and its pitch and heading |
 
 A handler comes as `...ForwardStart`, `...Forward` and, where it can run in
 reverse, `...BackwardStart`, `...Backward`.
@@ -79,7 +79,7 @@ reverse, `...BackwardStart`, `...Backward`.
 
 | Module | Addresses | What it does |
 | --- | --- | --- |
-| `fld_treasure` | 1F3AE8-1F42A8 | treasure boxes: the list, opening, restoring the opened ones |
+| `fld_treasure` | 1F3AE8-1F42A8 | treasure: the list, the boxes' idle movement, taking them, restoring the opened ones |
 | `fld_move_cmd` | 1F42A8-1F5AF0 | the move commands' copies of the vector and object helpers, and setting up the command pool |
 | `fld_contact` | 1F5AF0-1F6940 | touching a monster (which starts a battle and decides who is surprised), talking, using a treasure switch |
 | `fld_move_cmd_update` | 1F6940-1F7F28 | allocating, queueing and running commands: moving a character, the screen fade, the party, the camera, a model's colour (`include/field_movecmd.h`) |
@@ -118,10 +118,10 @@ reverse, `...BackwardStart`, `...Backward`.
 
 | Module | Addresses | What it does |
 | --- | --- | --- |
-| `snd_cue` | 1F7F28-1F80E0 | sounds played at points of a motion |
+| `snd_cue` | 1F7F28-1F80E0 | the cue lists of a model's motion: finding one and playing it (sounds, waking objects) |
 | `field_main` | 1F80E0-1F84D8 | `FieldMain`'s frame loop, soft reset, shutdown, fatal error |
-| `field_boot` | 1F84D8-1F95E8 | memory layout, directories, the Ninja library, common files |
-| `field_state` | 1F95E8-1FADA8 | the field's states: playing a frame, changing map, drawing |
+| `field_boot` | 1F84D8-1F95E8 | memory layout, directories, the Ninja library, common files, the boot state's steps and shutting the field down |
+| `field_state` | 1F95E8-1FADA8 | the field's states: playing a frame, changing map, drawing; its copies of the light setters |
 | `field_battle` | 1FADA8-1FBF90 | filling in the battle's parameters, loading `BATTLE.BIN`, running it and applying the result; running the other programs |
 | `field_transition` | 1FBF90-1FC7B0 | the screen transition into a battle |
 | `field_map` | 1FC7B0-1FD858 | the map list, camera settings, a memory arena, requesting and loading maps |
@@ -210,6 +210,9 @@ that way. This is what places the file boundaries above.
 | `field_party.h` | `FieldActor`, a member as the field walks it about; `Party`; `PartyTrail`, where the leader has been |
 | `field_light.h` | `FieldLight`, a light of the map |
 | `field_map.h` | `MapConfig`, what a map sets for the camera, the battle and the times of day (`MapTimeSetting`: ambient light, sun, fog) |
+| `field_particle.h` | the map's particle emitters and the winds on them |
+| `field_movecmd.h` | the move commands |
+| `field_tenant.h`, `field_treasure.h` | tenants; treasure |
 | `field_tex.h`, `field_chunk.h` | the loaded textures; files made of chunks |
 | `field_heap.h`, `field_read.h` | the arenas and the heap; reading files |
 
