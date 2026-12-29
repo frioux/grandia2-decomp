@@ -36,9 +36,9 @@ FieldNode *ModelTreeCopy(NJS_OBJECT *src) {
     f32 y;
     f32 z;
 
-    head = MdlPoolAllocPart();
+    head = MdlPoolAllocNode();
     node = head;
-    for (;; src = src->sibling, node->next = MdlPoolAllocPart(), node = node->next) {
+    for (;; src = src->sibling, node->next = MdlPoolAllocNode(), node = node->next) {
         node->flags = 1;
         node->part = 0;
         node->state = src->evalflags;
@@ -204,7 +204,7 @@ ChrModel *ChrModelCreate(PoolModel *source) {
 }
 
 FieldNode *ChrModelCloneParts(FieldNode *source) {
-    FieldNode *first = MdlPoolAllocPart();
+    FieldNode *first = MdlPoolAllocNode();
     FieldNode *node = first;
 
     for (;;) {
@@ -229,7 +229,7 @@ FieldNode *ChrModelCloneParts(FieldNode *source) {
             break;
         }
         source = source->next;
-        node->next = MdlPoolAllocPart();
+        node->next = MdlPoolAllocNode();
         node = node->next;
     }
     return first;

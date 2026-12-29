@@ -58,9 +58,9 @@ extern Node *entry_strip_header(Node *);
 extern void thStripGenerate(Node *, s32, f32, s16 *, s32);
 extern void scePrintf(const char *format, ...);
 extern Vertex *njVertexBuffer;
-extern s32 D_002E6C14;
-extern s32 D_002E706C;
-extern s32 D_002E7070;
+extern s32 thVlistVertexTotal;
+extern s32 thVlistVertexCount;
+extern s32 thVlistClippedCount;
 extern u32 cnkMorphVertices;
 extern s32 njCnkMotion;
 extern s32 thCnkDrawType;
@@ -223,11 +223,11 @@ s32 thCnkVlistDraw(s16 *list, s32 shape, s32 transform) {
         count = *list++;
         data = (f32 *)list;
         if (!(head & 0x8000)) {
-            D_002E7070 = 0;
-            D_002E706C = 0;
+            thVlistClippedCount = 0;
+            thVlistVertexCount = 0;
         }
         head &= ~0x8000;
-        D_002E6C14 += count;
+        thVlistVertexTotal += count;
         v = buffer + offset;
         type = head & 0xFF;
         switch (type) {
@@ -389,9 +389,9 @@ s32 thCnkVlistDraw(s16 *list, s32 shape, s32 transform) {
             scePrintf(D_003FD778, list - 4, start, type, njCnkMotion, shape, thCnkDrawType);
             break;
         }
-        D_002E7070 += clipped;
+        thVlistClippedCount += clipped;
         if ((head & 0xFF00) == 0x200 || type != 0x2C) {
-            D_002E706C += count;
+            thVlistVertexCount += count;
         }
         list += size * 2 - 2;
     }

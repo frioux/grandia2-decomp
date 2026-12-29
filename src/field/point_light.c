@@ -234,7 +234,7 @@ void FldPointLightApplyTime(void) {
     f32 z;
 
     time = *gSaveTimeOfDayPtr;
-    times = FldCamConfigGet()->times;
+    times = MapConfigGet()->times;
     if (times == NULL) {
         return;
     }

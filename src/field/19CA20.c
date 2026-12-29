@@ -12,7 +12,7 @@ extern s32 gSndBackgroundDucked;
 extern s32 gSndSoundControl;
 extern s32 gSndEmittersEnabled;
 
-Entry *FldCamConfigGet(void);
+Entry *MapConfigGet(void);
 
 /* takes up the sound settings of the map's camera config */
 s32 SndApplyMapSettings(void) {
@@ -21,7 +21,7 @@ s32 SndApplyMapSettings(void) {
     s32 value;
 
     gSndEmittersEnabled = 1;
-    entry = FldCamConfigGet();
+    entry = MapConfigGet();
     value = entry->soundControl;
     gSndSoundControl = value;
     sdControl(1, &gSndSoundControl);
