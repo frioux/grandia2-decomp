@@ -34,7 +34,7 @@ extern void DrawSprite2D(NJS_SPRITE *, s32, f32, u32);
 #define njSetConstantMaterialFn (*(void (**)(Argb *))njSetConstantMaterialSlot)
 
 /* takes a free entry of the four at D_00187B78 and fills it; returns its number */
-s32 func_0017FD70(s32 arg0, s32 arg1, s32 arg2, f32 fparg0) {
+s32 func_0017FD70(s32 used, s32 value4, s32 value8, f32 value18) {
     TableEntry *entry;
     s32 i;
     s32 found;
@@ -60,13 +60,13 @@ take:
     if (found == 0) {
         return 0;
     }
-    entry->used = arg0;
-    entry->unk4 = arg1;
-    entry->unk8 = arg2;
+    entry->used = used;
+    entry->unk4 = value4;
+    entry->unk8 = value8;
     entry->unk10 = 1024.0f;
     entry->unk14 = 0;
     entry->unkC = 1024.0f;
-    entry->unk18 = fparg0;
+    entry->unk18 = value18;
     return i;
 }
 

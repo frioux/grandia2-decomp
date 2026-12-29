@@ -52,7 +52,7 @@ void DrawScrollScaledSpriteY(ScrollWords *src) {
     (*(void (**)(ScrollWords *))njDrawScrollSlot)(&prim);
 }
 
-void DrawTriangle2DScaled(NJS_POINT2COL *shape, s32 arg1, s32 arg2) {
+void DrawTriangle2DScaled(NJS_POINT2COL *shape, s32 num, s32 attr) {
     NJS_POINT2 *point = shape->p;
     u32 i;
 
@@ -66,10 +66,10 @@ void DrawTriangle2DScaled(NJS_POINT2COL *shape, s32 arg1, s32 arg2) {
         point->y = y;
         point->x = x;
     }
-    (*(void (**)(NJS_POINT2COL *, s32, s32))njDrawTriangle2DSlot)(shape, arg1, arg2);
+    (*(void (**)(NJS_POINT2COL *, s32, s32))njDrawTriangle2DSlot)(shape, num, attr);
 }
 
-void DrawTriangle2DScaledSpriteY(NJS_POINT2COL *shape, s32 arg1, s32 arg2) {
+void DrawTriangle2DScaledSpriteY(NJS_POINT2COL *shape, s32 num, s32 attr) {
     NJS_POINT2 *point = shape->p;
     u32 i;
 
@@ -83,7 +83,7 @@ void DrawTriangle2DScaledSpriteY(NJS_POINT2COL *shape, s32 arg1, s32 arg2) {
         point->y = y;
         point->x = x;
     }
-    (*(void (**)(NJS_POINT2COL *, s32, s32))njDrawTriangle2DSlot)(shape, arg1, arg2);
+    (*(void (**)(NJS_POINT2COL *, s32, s32))njDrawTriangle2DSlot)(shape, num, attr);
 }
 
 /* draws a strip of two triangles, scaled for the screen mode and moved by dx;
@@ -127,7 +127,7 @@ void DrawTriangle2DOutlineScaled(NJS_POINT2COL *shape, s32 shadow, f32 pri, f32 
     shape->p = old;
 }
 
-void DrawPolygon2DScaled(NJS_POINT2COL *shape, s32 arg1, s32 arg2) {
+void DrawPolygon2DScaled(NJS_POINT2COL *shape, s32 num, s32 attr) {
     NJS_POINT2 *point = shape->p;
     u32 i;
 
@@ -141,10 +141,10 @@ void DrawPolygon2DScaled(NJS_POINT2COL *shape, s32 arg1, s32 arg2) {
         point->y = y;
         point->x = x;
     }
-    (*(void (**)(NJS_POINT2COL *, s32, s32))njDrawPolygon2DSlot)(shape, arg1, arg2);
+    (*(void (**)(NJS_POINT2COL *, s32, s32))njDrawPolygon2DSlot)(shape, num, attr);
 }
 
-void DrawPolygon2DScaledSpriteY(NJS_POINT2COL *shape, s32 arg1, s32 arg2) {
+void DrawPolygon2DScaledSpriteY(NJS_POINT2COL *shape, s32 num, s32 attr) {
     NJS_POINT2 *point = shape->p;
     u32 i;
 
@@ -158,7 +158,7 @@ void DrawPolygon2DScaledSpriteY(NJS_POINT2COL *shape, s32 arg1, s32 arg2) {
         point->y = y;
         point->x = x;
     }
-    (*(void (**)(NJS_POINT2COL *, s32, s32))njDrawPolygon2DSlot)(shape, arg1, arg2);
+    (*(void (**)(NJS_POINT2COL *, s32, s32))njDrawPolygon2DSlot)(shape, num, attr);
 }
 
 /* njDrawSprite2D through a copy, so the caller's sprite is left alone */

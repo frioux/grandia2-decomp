@@ -19,7 +19,7 @@ extern void func_001097D8(void);
 extern void StaffRollDraw(void);
 
 /* creates the player for a picture of the given format and starts the file */
-void MovieStart(s32 name, s32 arg1, u8 stereo, u8 format) {
+void MovieStart(s32 name, s32 option, u8 stereo, u8 format) {
     f32 x;
     f32 y;
     f32 width;
@@ -27,7 +27,7 @@ void MovieStart(s32 name, s32 arg1, u8 stereo, u8 format) {
 
     (*(void (**)(char *, s32))scePrintfSlot)(STR_0010C840, name);
     (*(void (**)(void *, s32, s32))memsetSlot)(&gMoviePlayerParams, 0, 0x24);
-    gMoviePlayerParams.unk20 = arg1;
+    gMoviePlayerParams.unk20 = option;
     if (stereo == 0) {
         gMoviePlayerParams.type = 1;
     } else {
