@@ -1,60 +1,80 @@
+/* A party member using an item or a skill that loads its own files. */
 #include "common.h"
 #include "btl_actor.h"
 #include "btl_motion.h"
 #include "slots.h"
+#include "battle.h"
 
 typedef struct {
     f32 x;
     f32 y;
     f32 z;
 } Vec3;
+
 typedef struct {
     Motion *motion;
     void *events;
     s32 sound;
     s32 busy;
 } Work;
+
 typedef struct {
     u8 unk0[4];
     u32 unk4;
 } Model;
+
 typedef struct {
     s32 character;
     u8 unk4[4];
     void *unk8;
     u8 unkC[0x1C];
     void *unk28;
-    u8 unk2C[4];
+    u8 unk2C[0x4];
     void *unk30;
-    u8 unk34[4];
+    u8 unk34[0x4];
     Motion *motion;
     u8 unk3C[0x34];
     void *events;
     u8 unk74[0x64];
     Model *model;
 } ActorData;
+
 typedef struct {
     u8 unk0[0x3E];
     s8 kind;
     u8 unk3F[0x11];
 } Item;
+
 typedef struct {
     u8 unk0[0x1E];
     s16 weight;
     u8 unk20[0x30];
 } CharacterStats;
+
+typedef struct {
+    void *unk0;
+    void *unk4;
+    s32 unk8;
+    s32 state;
+} LoadWork;
+
+/* A battle object as far as its loading routines use it. */
+typedef struct {
+    s32 unk0;
+    s32 unk4;
+    s32 move;
+    s32 state;
+} LoadWork_153748;
+
 extern Item *gItems;
 extern CharacterStats *btlChrParams;
 extern s32 *btlReadBuffer;
 extern void BtlSchedActStart(Actor *actor);
 extern void MessageShow(u8 *text, s32 length, s32 frames);
 extern void CameraStart(s32 a, s32 b, Actor *actor, void (*f)(void));
-extern void BtlCamProcUseItem(void);
 extern Work *BattleAlloc(s32 size);
-extern void PartyItemMotionLoad(Actor *actor);
-extern void PartyItemWeaponLoad(Actor *actor);
 extern s32 BtlMotionEventFind(Actor *, s32, s32 *);
-extern u8 *PackEntry();
+extern u8 *PackEntry(s32 *pack, s32 i);
 extern void *BtlChunkUnpackAlloc(u8 **stream);
 extern void BattleFree(void *block);
 extern void BtlUnitPartDispClear(s32 index);
@@ -63,6 +83,12 @@ extern void BtlChunkUnpack(u8 **stream, void *model);
 extern void ModelTexIdAdd(void *model, u32 data);
 extern void BtlUnitSetState(Actor *, s32);
 extern void BtlSchedActFinish(s32 index);
+extern s32 ArchiveReadAsync(s32 archive, s32 entry, void *buffer);
+extern void *PackEntryCopy(s32 *pack, s32 i);
+
+void BtlCamProcUseItem(void *arg0, void *arg1);
+void PartyItemMotionLoad(Actor *object);
+void PartyItemWeaponLoad(Actor *object);
 
 void ActionPartyUseItem(Actor *actor) {
     Work *work = ((Work *)actor->work);
@@ -178,5 +204,54 @@ void ActionPartyUseItem(Actor *actor) {
             break;
         }
         break;
+    }
+}
+
+void PartyItemMotionLoad(Actor *object) {
+    LoadWork_153748 *work = object->work;
+    s32 *record = ((s32 *)object->data);
+    u8 *stream;
+
+    if (work->state == 1) {
+        if (ArchiveReadAsync(4, (*record - 1) * 16 | 4, 0) != 0) {
+            stream = PackEntry(btlReadBuffer, 0);
+            work->unk0 = BtlChunkUnpackAlloc(&stream);
+            work->unk4 = PackEntryCopy(btlReadBuffer, 1);
+            BattleFree(btlReadBuffer);
+            work->state = 0;
+        }
+    }
+}
+
+static inline s32 PartyEntry(s32 character, s32 i) {
+    return (character - 1) * 16 + i;
+}
+
+void PartyItemWeaponLoad(Actor *object) {
+    LoadWork_153748 *work = object->work;
+    s32 *record = ((s32 *)object->data);
+
+    if (work->state == 1) {
+        s32 extra = 5;
+
+        if (ArchiveReadAsync(4, ((*record - 1) << 4) + (work->move + extra), 0) != 0) {
+            work->state = 0;
+        }
+    }
+}
+
+void BtlCamProcUseItem(void *arg0, void *arg1) {
+    f32 new_var;
+    void *temp_v1;
+    if ((*((s32 *) (((u8 *) arg1) + 8))) == 0) {
+        temp_v1 = *((void **) (((u8 *) arg1) + 0xC));
+        *((s32 *) (((u8 *) arg0) + 0x4C)) = 0x3C00;
+        *((s32 *) (((u8 *) arg0) + 0x54)) = 0;
+        *((f32 *) (((u8 *) arg0) + 0x34)) = (f32) (*((f32 *) (((u8 *) temp_v1) + 0x80)));
+        *((f32 *) (((u8 *) arg0) + 0x38)) = 80.0f;
+        new_var = (f32) (*((f32 *) (((u8 *) temp_v1) + 0x88)));
+        *((s32 *) (((u8 *) arg1) + 8)) = (s32) ((*((s32 *) (((u8 *) arg1) + 8))) + 1);
+        *((f32 *) (((u8 *) arg0) + 0x58)) = 180.0f;
+        *((f32 *) (((u8 *) arg0) + 0x3C)) = new_var;
     }
 }

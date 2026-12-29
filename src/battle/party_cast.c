@@ -1,7 +1,8 @@
+/* A party member's skills and spells: casting and moving in. */
+#pragma oldas
 #include "common.h"
 #include "btl_actor.h"
 #include "btl_motion.h"
-#pragma oldas
 #include "battle.h"
 #include "slots.h"
 
@@ -28,6 +29,115 @@ typedef struct {
     s32 step;
 } LoadWork;
 
+typedef struct {
+    f32 x;
+    f32 y;
+    f32 z;
+} Vec;
+
+typedef struct {
+    u8 unk0[0x3C];
+    Motion *charge;
+    Motion *start;
+    Motion *wait;
+    u8 unk48[0x2C];
+    void *chargeArg;
+    void *startArg;
+    void *waitArg;
+} CastData;
+
+typedef struct {
+    u8 unk0[0x28];
+    Motion *motion;
+    Motion *shape;
+    void *events;
+    void *nextEvents;
+    f32 frame;
+    f32 speed;
+    f32 last;
+    f32 end;
+    u8 unk48[0xC];
+    s32 step;
+    u8 unk58[0x20];
+    s32 move;
+    s32 pattern;
+    Vec position;
+    Vec goal;
+    u8 unk98[0x30];
+    f32 charge;
+    f32 rate;
+    u8 unkD0[0x50];
+    CastData *data;
+} Caster;
+
+typedef struct {
+    u8 unk0[0x1E];
+    s16 time;
+    s16 delay;
+    u8 unk22[0x4A];
+} CastMove;
+
+/* A record of the party's moves (SYS.AFS:7). */
+typedef struct {
+    u8 unk0[2];
+    u8 name[0x12];
+    s16 cost;
+    u8 unk16[0xC];
+    s16 recovery;
+    u8 unk24[0x48];
+} PartyMove;
+
+typedef struct {
+    u8 unk0[0x40];
+    Motion *ready;
+    Motion *act;
+    u8 unk48[0x30];
+    void *readyEvents;
+} LocalMemberData;
+
+typedef struct {
+    s32 actor;
+    u8 unk4[0x24];
+    Motion *motion;
+    Motion *shape;
+    void *events;
+    void *nextEvents;
+    f32 frame;
+    f32 speed;
+    f32 last;
+    f32 end;
+    u8 unk48[0x30];
+    s32 move;
+    u8 unk7C[0x4];
+    Vec home;
+    Vec position;
+    u8 unk98[0x28];
+    s32 unkC0;
+    s32 unkC4;
+    f32 time;
+    u8 unkCC[0x54];
+    LocalMemberData *data;
+    u8 unk124[0x1C];
+    s32 maxMp;
+    s32 mp;
+    u8 unk148[0x78];
+    u32 flags;
+} PartyObject;
+
+typedef struct {
+    u8 unk0[0x22];
+    s16 distance;
+    u8 unk24[0x48];
+} Unk161AF0;
+
+typedef struct {
+    u8 unk0[0x74];
+    s32 variant;
+    u8 unk78[0x70];
+    void (*handler)(void);
+    void (*previous)(void);
+} Actor1567C8;
+
 extern ActorLines *btlMoveVoices;
 extern Move *gPartyMoves;
 extern void *btlReadBuffer;
@@ -37,6 +147,27 @@ extern u8 *PackEntry(s32 *pack, s32 i);
 extern void *PackEntryCopy(s32 *pack, s32 i);
 extern void *BtlChunkUnpackAlloc(u8 **stream);
 extern void BattleFree(void *block);
+extern s32 btlEnemiesLeft;
+extern void BtlUnitSetState(Actor *, s32);
+extern void FxCastAuraStart(Caster *);
+extern s32 BtlUnitTurnToTarget(Actor *);
+extern f32 btlUnitSpCostRate[];
+extern f32 btlUnitRecoveryBonus[];
+extern void BtlLightFadeStart(PartyObject *object, s32 b, s32 c, f32 d);
+extern void BtlSchedActStart(PartyObject *object);
+extern void MessageShow(u8 *text, s32 length, s32 frames);
+extern void SoundSetVolume(s32 handle, s32 volume, s32 time);
+extern void BtlSchedActFinish(s32 actor);
+extern void BtlEnemyStateNone(void);
+extern void BtlEnemyStateWait(void);
+extern void BtlEnemyStateHitRecover(void);
+extern void BtlEnemyStateHitBlocked(void);
+extern void BtlEnemyStateHit(void);
+extern void BtlEnemyStateDie(void);
+extern void BtlEnemyStateEvade(void);
+extern void ActionEnemyChargeMove(void);
+extern void ActionEnemyMeleeMove(void);
+extern void ActionEnemyCastMove(void);
 
 void BtlChrMoveLoadUpdate(Actor *object) {
     LoadWork *work = (LoadWork *)((LineWork *)object->work);
@@ -84,55 +215,6 @@ void BtlChrMoveLoadUpdate(Actor *object) {
     }
 }
 
-typedef struct  {
-    f32 x;
-    f32 y;
-    f32 z;
-} Vec;
-typedef struct  {
-    u8 unk0[0x3C];
-    Motion *charge;
-    Motion *start;
-    Motion *wait;
-    u8 unk48[0x2C];
-    void *chargeArg;
-    void *startArg;
-    void *waitArg;
-} CastData;
-typedef struct  {
-    u8 unk0[0x28];
-    Motion *motion;
-    Motion *shape;
-    void *events;
-    void *nextEvents;
-    f32 frame;
-    f32 speed;
-    f32 last;
-    f32 end;
-    u8 unk48[0xC];
-    s32 step;
-    u8 unk58[0x20];
-    s32 move;
-    s32 pattern;
-    Vec position;
-    Vec goal;
-    u8 unk98[0x30];
-    f32 charge;
-    f32 rate;
-    u8 unkD0[0x50];
-    CastData *data;
-} Caster;
-typedef struct  {
-    u8 unk0[0x1E];
-    s16 time;
-    s16 delay;
-    u8 unk22[0x4A];
-} CastMove;
-extern s32 btlEnemiesLeft;
-extern void BtlUnitSetState(Actor *, s32);
-extern void FxCastAuraStart(Caster *);
-extern s32 BtlUnitTurnToTarget(Actor *);
-
 void BtlChrStateSpecialCast(Caster *actor) {
     CastData *data = actor->data;
     if (btlEnemiesLeft <= 0) {
@@ -175,60 +257,6 @@ void BtlChrStateSpecialCast(Caster *actor) {
     }
 }
 
-/* A record of the party's moves (SYS.AFS:7). */
-typedef struct {
-    u8 unk0[2];
-    u8 name[0x12];
-    s16 cost;
-    u8 unk16[0xC];
-    s16 recovery;
-    u8 unk24[0x48];
-} PartyMove;
-
-typedef struct {
-    u8 unk0[0x40];
-    Motion *ready;
-    Motion *act;
-    u8 unk48[0x30];
-    void *readyEvents;
-} LocalMemberData;
-
-typedef struct {
-    s32 actor;
-    u8 unk4[0x24];
-    Motion *motion;
-    Motion *shape;
-    void *events;
-    void *nextEvents;
-    f32 frame;
-    f32 speed;
-    f32 last;
-    f32 end;
-    u8 unk48[0x30];
-    s32 move;
-    u8 unk7C[4];
-    Vec home;
-    Vec position;
-    u8 unk98[0x28];
-    s32 unkC0;
-    s32 unkC4;
-    f32 time;
-    u8 unkCC[0x54];
-    LocalMemberData *data;
-    u8 unk124[0x1C];
-    s32 maxMp;
-    s32 mp;
-    u8 unk148[0x78];
-    u32 flags;
-} PartyObject;
-
-extern f32 btlUnitSpCostRate[];
-extern f32 btlUnitRecoveryBonus[];
-extern void BtlLightFadeStart(PartyObject *object, s32 b, s32 c, f32 d);
-extern void BtlSchedActStart(PartyObject *object);
-extern void MessageShow(u8 *text, s32 length, s32 frames);
-extern void SoundSetVolume(s32 handle, s32 volume, s32 time);
-
 /* Starts a party move that the member's module performs: pays for it and calls
  * out its name. */
 s32 ActionPartyMoveBegin(PartyObject *object) {
@@ -260,4 +288,56 @@ s32 ActionPartyMoveBegin(PartyObject *object) {
         SET_MOTION(object, object->data->ready, object->data->readyEvents, 0.0f);
     }
     return 1;
+}
+
+void BtlChrStartRecovery(Actor *object) {
+    BtlUnitSetState(object, 0x80);
+    object->unkC0 = 1;
+    object->charge = ((Unk161AF0 *)gPartyMoves)[object->command].distance * 0.0001f - btlUnitRecoveryBonus[object->index];
+    BtlLightFadeStart((PartyObject *)0, 0x10, 0x20, 0.0f);
+    SoundSetVolume(0x7E, 0xFF, 0xF5);
+    BtlSchedActFinish(object->index);
+}
+
+/* Picks the per-frame handler for an action number. */
+void ActionSetHandler(Actor1567C8 *actor, s32 action) {
+    switch (action) {
+    case 2:
+        actor->handler = BtlEnemyStateDie;
+        break;
+    case 0x40:
+        actor->handler = BtlEnemyStateHitRecover;
+        break;
+    case 0x45:
+        actor->handler = BtlEnemyStateHitBlocked;
+        break;
+    case 0x41:
+        actor->handler = BtlEnemyStateHit;
+        break;
+    case 0x42:
+        actor->handler = BtlEnemyStateHit;
+        break;
+    case 0x44:
+        actor->handler = BtlEnemyStateEvade;
+        break;
+    case 0x7F:
+        actor->handler = actor->previous;
+        break;
+    case 0x80:
+        actor->handler = BtlEnemyStateWait;
+        break;
+    case 0xA4:
+        actor->handler = ActionEnemyChargeMove;
+        break;
+    case 0xA5:
+        if (actor->variant == 0) {
+            actor->handler = ActionEnemyMeleeMove;
+        } else {
+            actor->handler = ActionEnemyCastMove;
+        }
+        break;
+    default:
+        actor->handler = BtlEnemyStateNone;
+        break;
+    }
 }

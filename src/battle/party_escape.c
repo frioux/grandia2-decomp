@@ -1,13 +1,15 @@
+/* Running from a battle. */
 #include "common.h"
 #include "btl_actor.h"
 #include "btl_motion.h"
 
-typedef struct  {
+typedef struct {
     f32 x;
     f32 y;
     f32 z;
 } Vec;
-typedef struct  {
+
+typedef struct {
     s32 record;
     u8 unk4[0x38];
     Motion *charge;
@@ -18,12 +20,14 @@ typedef struct  {
     void *startArg;
     void *waitArg;
 } ActorData;
-typedef struct  {
+
+typedef struct {
     u8 unk0[0x20];
     f32 x;
-    u8 unk24[4];
+    u8 unk24[0x4];
     f32 z;
 } View;
+
 extern Actor btlUnits[];
 extern s32 btlEnemiesLeft;
 extern s32 btlPhase;
@@ -35,7 +39,6 @@ extern u8 btlEscapeMessages[][0x28];
 extern s32 BtlUnitTurnToTarget(Actor *);
 extern void BtlSchedActStart(Actor *);
 extern void CameraStart(s32, s32, Actor *, void (*)());
-extern void BtlCamProcHold(void);
 extern void SoundSetVolume(s32, s32, s32);
 extern void MessageShow(u8 *, s32, s32);
 extern void MessageClose(void);
@@ -46,6 +49,8 @@ extern s32 BtlUnitMoveToward(Actor *, ActorVec *, s32, f32, f32);
 extern void FxTraceStopAll(s32);
 extern void IpGaugeSetShown(s32);
 extern void BtlFadeStart(s32, s32, s32, s32);
+
+void BtlCamProcHold(void);
 
 void ActionPartyEscape(Actor *actor) {
     ActorData *data = ((ActorData *)actor->data);
@@ -136,4 +141,30 @@ void ActionPartyEscape(Actor *actor) {
         }
             break;
     }
+}
+
+/* A party member runs to where the camera looks. */
+void ActionPartyEscapeFollow(Actor *actor) {
+    MemberData *data = actor->data;
+
+    switch (actor->state) {
+    case 0:
+        switch (actor->step) {
+        case 0:
+            SET_MOTION(actor, data->motions[1], data->events[1], 0.0f);
+            actor->time = 0;
+            actor->goal.x = btlCameraShot.x;
+            actor->goal.y = 0.0f;
+            actor->goal.z = btlCameraShot.z;
+            actor->step++;
+        case 1:
+            BtlUnitMoveToward(actor, &actor->goal, 2,
+                actor->moveSpeed * 9.6f * (btlActingUnit == 0xC ? actor->paceScale : 0.01f), 10.0f);
+            break;
+        }
+        break;
+    }
+}
+
+void BtlCamProcHold(void) {
 }

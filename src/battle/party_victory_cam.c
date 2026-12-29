@@ -1,22 +1,29 @@
+/* The victory camera, alone for its compiler (cc 991111). */
+#pragma cc 991111-01
 #include "common.h"
 #include "btl_actor.h"
-#pragma cc 991111-01
 #include "slots.h"
+
+#define Sin ((f32 (*)(s32)) * (s32 *)njSinSlot)
+#define Cos ((f32 (*)(s32)) * (s32 *)njCosSlot)
 
 typedef struct {
     f32 x;
     f32 y;
     f32 z;
 } Vec;
+
 typedef struct {
-    u8 unk0[8];
+    u8 unk0[0x8];
     s32 time;
 } Clip;
+
 typedef struct {
-    u8 unk0[8];
+    u8 unk0[0x8];
     s32 done;
     Actor *actor;
 } Track;
+
 typedef struct {
     u8 unk0[0xC];
     Vec from;
@@ -32,8 +39,6 @@ typedef struct {
     s32 roll;
     f32 size;
 } View;
-#define Sin ((f32 (*)(s32)) * (s32 *)njSinSlot)
-#define Cos ((f32 (*)(s32)) * (s32 *)njCosSlot)
 
 extern s32 btlCameraFacingYaw;
 
