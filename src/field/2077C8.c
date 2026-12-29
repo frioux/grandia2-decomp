@@ -13,7 +13,7 @@ void NoteLogClear(void) {
         temp_a0 = var_s1;
         var_s1 += 8;
         (*((s32 (**)(s32 *, s32 *)) 0x1019AC))(temp_a0, &D_00244D58);
-  do { var_s0 -= 1; } while (0);
+  do { var_s0 -= 1; } while (0); /* matching quirk */
     }
     while (var_s0 >= 0);
 }

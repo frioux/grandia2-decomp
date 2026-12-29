@@ -67,7 +67,7 @@ typedef struct  {
 } S23BAD0;
 
 s32 func_00233BC8(s32 arg0) {
-    int new_var;
+    int new_var; /* matching quirk */
     s32 i;
     new_var = ((S23BAD0 *) &D_0023BAD0)->count;
     for (i = 0; i < new_var; i++) {

@@ -5,7 +5,7 @@ extern s32 *D_00239ED4;
 void func_0020DEB8(void) {
     s32 temp_a1;
     s32 var_a0;
-    u8 *new_var;
+    u8 *new_var; /* matching quirk */
     void *temp_v0;
     temp_a1 = *D_00239ED4;
     var_a0 = 0;

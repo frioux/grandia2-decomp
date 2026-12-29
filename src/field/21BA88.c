@@ -40,7 +40,7 @@ extern s32 func_00214B68(f32 *, f32);
 extern f32 func_001DD530(f32 *);
 
 void func_0021BA88(S21B808 *obj, s32 useGround, f32 radius) {
-    float new_var;
+    float new_var; /* matching quirk */
     S21B808Model *model;
     S21B808Part *part;
     s32 index;

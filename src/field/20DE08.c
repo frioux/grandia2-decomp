@@ -12,7 +12,7 @@ typedef struct {
 void func_0020DE08(void) {
         s32 temp_s0;
         s32 var_s1;
-        S20DE08_new_var *new_var;
+        S20DE08_new_var *new_var; /* matching quirk */
         if (D_0023980C & 4) {
                 var_s1 = 0;
                 {

@@ -42,7 +42,7 @@ void func_002189B8(void) {
     f32 x;
     f32 y;
     f32 z;
-    short new_var;
+    short new_var; /* matching quirk */
     index = *D_00236E44;
     base = *((S2189B8Setting **) (func_001FCDD8() + 0x4C));
     if (base == 0) {

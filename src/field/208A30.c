@@ -15,7 +15,7 @@ u32 func_00208A30(S208A30_arg0 *arg0, s32 arg1) {
     var_a2 = temp_v1;
     if (temp_v1 & 0x1F) {
         temp_v1_2 = temp_v1 & 0xFFFFFFE0;
-  do { var_a2 = temp_v1_2 + 0x20; } while (0);
+  do { var_a2 = temp_v1_2 + 0x20; } while (0); /* matching quirk */
     }
     temp_v1 = var_a2 + arg1;
     temp_v1_2 = temp_v1;

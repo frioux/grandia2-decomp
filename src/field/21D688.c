@@ -13,7 +13,7 @@ typedef struct {
 
 void func_0021D688(S21D688_arg0 *arg0, f32 fparg0, f32 fparg1, f32 fparg2) {
     f32 temp_f1;
-    f32 new_var;
+    f32 new_var; /* matching quirk */
     f32 temp_f2;
     temp_f1 = fparg0 - (arg0->unk8);
     new_var = arg0->unkC;

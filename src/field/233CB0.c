@@ -125,8 +125,8 @@ typedef struct  {
 s32 func_00234088(u8 *p, s32 size) {
     u8 *end = p + size;
     void *buf;
-    void (**new_var2)(void *, u8 *);
-    void **new_var;
+    void (**new_var2)(void *, u8 *); /* matching quirk */
+    void **new_var; /* matching quirk */
     while ((p < end) && (((S234188 *) p)->tag != 0)) {
         new_var2 = (void (**)(void *, u8 *)) 0x103E30;
         buf = p;
@@ -148,10 +148,10 @@ s32 func_00234088(u8 *p, s32 size) {
 }
 
 s32 func_00234188(u8 *p, s32 size) {
-    S234188 *new_var;
+    S234188 *new_var; /* matching quirk */
     u8 *end = p + size;
     void *buf;
-    int new_var2;
+    int new_var2; /* matching quirk */
     while ((p < end) && (((S234188 *) p)->tag != 0)) {
         if (p) {
             new_var = (S234188 *) p;

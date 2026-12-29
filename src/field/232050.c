@@ -23,7 +23,7 @@ void func_00232078(u8 *p, s32 size) {
     s32 n = ((u32) p) & 3;
     u32 *w;
     u32 *end;
-    s32 new_var;
+    s32 new_var; /* matching quirk */
     s32 words;
     if (n > 0) {
         for (new_var = 0; new_var < n; new_var++) {

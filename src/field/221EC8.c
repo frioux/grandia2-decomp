@@ -21,7 +21,7 @@ extern S221DB0 *func_00221DB0(void);
 
 void func_00221EC8(void) {
     S221DB0 *e;
-    int new_var;
+    int new_var; /* matching quirk */
     D_0023B258++;
     new_var = gFieldPad->flags;
     new_var = gFieldPad->turn | new_var;

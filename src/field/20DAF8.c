@@ -7,7 +7,7 @@ extern s32 D_00239ED8;
 extern s32 D_248B58;
 
 s32 func_0020DAF8(s32 arg0) {
-    s32 *new_var;
+    s32 *new_var; /* matching quirk */
     D_00239ED4 = &D_248B58;
     new_var = ((u8 *) (&D_248B58)) + (-0x74A8);
     new_var = &D_248B58;

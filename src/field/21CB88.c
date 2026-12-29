@@ -33,7 +33,7 @@ void func_0021CBD8(f32 *center, f32 *radius, f32 *other, f32 size) {
     f32 diff[4];
     f32 len;
     f32 r;
-    float new_var;
+    float new_var; /* matching quirk */
     f32 sum;
     r = *radius;
     if (size == 0.0f) {
@@ -53,7 +53,7 @@ void func_0021CBD8(f32 *center, f32 *radius, f32 *other, f32 size) {
     *radius = sum;
     if (__builtin_fabsf(len) > 0.001f) {
         new_var = (sum - size) / len;
-  do { } while (0);
+  do { } while (0); /* matching quirk */
         func_0021C5C0(new_var, diff);
         func_0021C500(center, other, diff);
     }

@@ -22,5 +22,5 @@ void func_0022FA70(S22FA70_arg0 *arg0, S22FA70_arg1 *arg1) {
         arg1->unk0 = (f32) (arg0->unk8);
         *((f32 *) ((u8 *) arg1 + 4)) = (f32) (arg0->unkC);
     }
-    while (0);
+    while (0); /* matching quirk */
 }

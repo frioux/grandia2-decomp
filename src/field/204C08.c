@@ -71,7 +71,7 @@ void McUpdate(s32 slot, s32 file) {
                 D_0024738C = 0;
             }
         }
-        while (0);
+        while (0); /* matching quirk */
             break;
         case 1:
         case 6:
@@ -98,7 +98,7 @@ void McUpdate(s32 slot, s32 file) {
                 D_002395C4 = 1;
             }
         }
-        while (0);
+        while (0); /* matching quirk */
             break;
         case 1:
             SaveFileName(file, name);

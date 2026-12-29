@@ -3,7 +3,7 @@
 extern s32 *D_00239ED4;
 
 s32 func_0020DD80(s32 arg0) {
-    u8 *new_var;
+    u8 *new_var; /* matching quirk */
     if (arg0 < 0) {
         return 0;
     }

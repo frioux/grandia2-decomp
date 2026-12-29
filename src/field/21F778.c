@@ -78,7 +78,7 @@ void func_0021F8C8(s32 id) {
     S21F8C8 *e;
     s32 *p;
     s32 j;
-    s32 new_var2;
+    s32 new_var2; /* matching quirk */
     while (i < n) {
         new_var2 = i++;
         e = (S21F8C8 *) func_0021F700(new_var2);

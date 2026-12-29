@@ -46,7 +46,7 @@ void func_0021B808(S21B808 *obj) {
     f32 v[4];
     f32 half;
     s32 visible;
-    f32 new_var2;
+    f32 new_var2; /* matching quirk */
     if (obj == 0) {
         return;
     }

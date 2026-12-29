@@ -47,12 +47,12 @@ void func_002288A8(void) {
 void func_00228980(s32 arg0, s32 arg1) {
     s16 *var_s2;
     s16 temp_a0;
-    int new_var2;
+    int new_var2; /* matching quirk */
     s32 temp_s4;
     s32 temp_v0;
     s32 temp_v0_2;
     s32 var_s0;
-    int new_var3;
+    int new_var3; /* matching quirk */
     s32 var_s1;
     temp_v0 = func_002287B0();
     if ((temp_v0 != 0)) {

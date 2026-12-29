@@ -33,7 +33,7 @@ s32 func_00206628(s32 arg0, s32 x, s32 y) {
 }
 
 s32 func_002066E8(void) {
-    volatile unsigned int new_var;
+    volatile unsigned int new_var; /* matching quirk */
     ;
     return (long long) (func_00204360() + 0x14);
 }

@@ -147,7 +147,7 @@ void func_002178F0(s32 arg) {
                 }
             }
         }
-        while (0);
+        while (0); /* matching quirk */
         D_0023AF60 = node->unk3C;
         D_0023AF64 = node->unk40;
         if (((u16) D_0023AF1C) & 0x80) {
@@ -168,7 +168,7 @@ void func_002178F0(s32 arg) {
                         }
                     }
                 }
-                while (0);
+                while (0); /* matching quirk */
             }
         }
         if (saved != 0) {
