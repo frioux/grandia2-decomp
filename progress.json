@@ -141,14 +141,14 @@
   {
    "name": "BATTLE.BIN",
    "functions": 672,
-   "matched_functions": 667,
+   "matched_functions": 670,
    "code": 364152,
-   "matched_code": 359080,
+   "matched_code": 364096,
    "game": {
     "functions": 635,
-    "matched_functions": 632,
+    "matched_functions": 635,
     "code": 357384,
-    "matched_code": 352368
+    "matched_code": 357384
    },
    "libraries": {
     "libgcc": {
@@ -325,6 +325,10 @@
   },
   {
    "name": "Title, movie, ending and logo programs matched (all but their start-up code)",
+   "done": true
+  },
+  {
+   "name": "BATTLE.BIN matched (all but its start-up code)",
    "done": true
   },
   {
