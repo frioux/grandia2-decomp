@@ -1,5 +1,6 @@
 /* Cursors, arrows, icons, highlight bars and boxes of the menus. */
 #include "common.h"
+#include "field_menu.h"
 #include "field_draw.h"
 #include "field_msg.h"
 #include "field_menu_state.h"
@@ -13,19 +14,6 @@ typedef struct {
     u16 x;
     u16 y;
 } Arrow;
-
-typedef struct {
-    u16 kind;
-    u16 x;
-    u16 y;
-    s8 bob;
-    s8 unk7;
-    u8 unk8[0x4];
-    s8 always;
-    u8 unkD;
-    s16 event;
-    s16 value;
-} MenuPointer;
 
 /* the cursors as one array, six words to a screen */
 typedef struct {
@@ -75,7 +63,6 @@ extern Arrow gMsgArrow;
 extern s32 gMsgPageCursorFrame;
 extern NJS_TEXLIST gMenuTexList;
 extern NJS_TEXANIM gMsgUiPartsAnim;
-extern MenuPointer gMenuTutorialArrows[8];
 extern NJS_TEXANIM gMenuPointerAnim[];
 extern u16 gMenuPage;
 extern volatile s32 gMenuFrame;

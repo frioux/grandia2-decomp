@@ -7,7 +7,7 @@
 
 typedef struct {
     s32 state;  /* 0x10 while the wheel is open */
-    s32 unk4;
+    s32 frames; /* since it opened, until it has dropped into view */
     s32 page;   /* which half of the wheel and which side of it, 0-3 */
     s32 choice; /* 0-7 */
     f32 x;
@@ -16,10 +16,10 @@ typedef struct {
     s32 spin;  /* angle, 0x10000 to the turn */
     s32 base;  /* angle */
     s32 turn;  /* angle */
-    s32 unk28; /* angle */
-    f32 unk2C;
-    f32 unk30;
-    f32 unk34;
+    s32 angle;
+    f32 pulse;   /* the chosen icon's swelling, 0 to 0.8; below 0 it waits */
+    f32 centreX; /* where the wheel is */
+    f32 centreY;
 } MenuWheel;
 
 /* where MenuDrawMemberFace and the skill rows draw */
@@ -43,6 +43,25 @@ typedef struct {
 } MenuNumber;
 
 extern MenuWheel gMenuWheel;
+
+/* the tutorial's pointers: one stands at a place of a page, or at a choice of
+ * the wheel */
+typedef struct {
+    u16 kind; /* which way it points; 0xFFFF for none */
+    u16 x;
+    u16 y;
+    s8 bob; /* 0: up and down; 1: side to side */
+    s8 unk7;
+    s8 unk8; /* 0: shown on the wheel */
+    u8 pad9;
+    s16 choice; /* the wheel's */
+    s8 always;
+    u8 unkD;
+    s16 event; /* the page it shows on */
+    s16 value;
+} MenuPointer;
+
+extern MenuPointer gMenuTutorialArrows[8];
 extern const s8 gMenuWheelPages[]; /* by MenuWheel.choice */
 
 #endif
