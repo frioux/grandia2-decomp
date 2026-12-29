@@ -134,14 +134,14 @@
   },
   {
    "name": "BATTLE.BIN",
-   "functions": 803,
+   "functions": 673,
    "matched_functions": 486,
-   "code": 364676,
+   "code": 364156,
    "matched_code": 161652,
    "game": {
-    "functions": 768,
+    "functions": 638,
     "matched_functions": 451,
-    "code": 357964,
+    "code": 357444,
     "matched_code": 154940
    },
    "libraries": {
