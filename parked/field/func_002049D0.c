@@ -1,28 +1,28 @@
+/* score 135. Only the first character differs: the disc loads it into c and copies it to ch, here the other way round. */
 #include "common.h"
 
 extern s32 D_002372A0;
 extern u8 D_002372A4;
 extern u8 gMenuTextTexList[];
-extern void TextDrawSjisProportional(u8 *, u8 *, s32, s32);
+extern void TextDrawSjisProportional(s8 *, u8 *, s32, s32);
 
 /* draws a menu text line by line, putting the chosen number at each "%d" */
 s32 func_002049D0(u8 *text) {
-    u8 line[0x40];
-    u8 *out = line;
+    s8 line[0x40];
+    s8 *out = line;
     s32 lines = 0;
-    s32 next = 1;
     u8 c;
+    u8 ch;
 
-    for (c = *text; c != 0; c = *text) {
-        if ((s8) c == '\n') {
+    for (c = ch = *text; ch != 0; ch = c = *text) {
+        if ((s8)ch == '\n') {
             *out = 0;
             TextDrawSjisProportional(line, gMenuTextTexList, lines, 0x200);
             text++;
+            lines++;
             out = line;
-            lines = next;
-            next = lines + 1;
         } else {
-            if ((s8) c == '%' && text[1] == 'd') {
+            if ((s8)ch == '%' && ((s8 *)text)[1] == 'd') {
                 text += 2;
                 *out = D_002372A4 + '1';
             } else {
@@ -34,6 +34,7 @@ s32 func_002049D0(u8 *text) {
     }
     *out = 0;
     TextDrawSjisProportional(line, gMenuTextTexList, lines, 0x200);
-    D_002372A0 = next;
-    return next;
+    lines++;
+    D_002372A0 = lines;
+    return lines;
 }
