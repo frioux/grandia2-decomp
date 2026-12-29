@@ -18,7 +18,10 @@ extern ChrTenantAreaTable *chrTenantAreas;
 
 /* The tenant's record in the map. */
 typedef struct TenantRecord {
-    u8 unk0[0x7];
+    u8 unk0[0x2];
+    s16 range;      /* how far it sees */
+    s16 fov;        /* and how wide, in degrees */
+    u8 unk6;
     u8 senses;      /* TENANT_SENSE_* */
     s16 flagId;     /* the scenario flag that keeps it hidden */
 } TenantRecord;
@@ -34,11 +37,19 @@ typedef struct TenantPlaces {
     } p[6];
 } TenantPlaces;
 
+/* The motions of one way of behaving, by the AI's state. */
+typedef struct TenantMotionSet {
+    s32 motion[5];
+} TenantMotionSet;
+
 /* A townsperson. */
 typedef struct TenantChr {
-    u8 unk0[0x8];
+    u8 unk0[0x2];
+    s16 no;
+    u16 aiState;
+    u16 aiFlags;
     s16 flags;
-    u16 flags2;
+    u16 flags2;      /* the flags put aside while a command runs */
     FieldActorModel *model;
     u8 unk10[0x4];
     f32 speed;
@@ -47,16 +58,17 @@ typedef struct TenantChr {
     u8 unk28[0xC];
     s32 turnStep;
     f32 from[3];
-    u8 unk44[0x1];
+    s8 style;         /* which of the motion sets */
     s8 state;         /* which command is under way */
     s8 opDone;
     u8 unk47[0x1];
     s16 wait;         /* frames left of the command */
     u8 unk4A[0x2];
     TenantRecord *record;
-    u8 unk50[0x50];
+    TenantMotionSet motionSets[4];
     TenantPlaces *places;
-    u8 unkA4[0x10];
+    u8 unkA4[0xC];
+    f32 radius;
     s32 area;
 } TenantChr;
 
