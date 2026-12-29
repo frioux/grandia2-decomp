@@ -15,7 +15,6 @@ modules (`BTL_*`), which is something else.
 | 10BAF0–10C048 | `btl_number` | numbers drawn with digit sprites |
 | 10C048–10D310 | `btl_unit_util` | motion events and times, turning, attack reach, open spots, area targets |
 | 10D310–10D898 | `model_util` | vector length, unit speeds, model bounds, swapping and hiding nodes |
-| 10D898–10D8F0 | `10D898` | hides a tree of nodes; alone, built without the first scheduling pass |
 | 10D8F0–10DC80 | `model_points` | a unit's model points, finding nodes, texture numbers |
 | 10DC80–10E350 | `btl_draw` | 2D drawing, projecting a point |
 | 10E350–10E890 | `dbg_menu` | the debug menu's cursor and toggles |
@@ -25,8 +24,10 @@ modules (`BTL_*`), which is something else.
 | 110C30–111BD8 | `dbg_env` | debug menu, ENV: its menu, fog and light, and the next fight (ENCOUNT) |
 | 111BD8–113F48 | `dbg_units` | debug menu, CHAR: moving the units about, their numbers, the enemies' attacks |
 | 113F48–114D80 | `dbg_switch` | debug menu, SWITCH: the switches, the tests, the grid over the screen and the textures in memory |
+| 114D80–1158A0 | `movie` | movies over the picture, by the main executable's movie library, and the debug page for them |
+| 1158A0–1166F0 | `screen_fx` | effects on the whole screen, drawn with a copy of the last picture; the battle uses the blur, the debug menu tries three more |
 | 1166F0–1173A0 | `btl_font` | the font: loading, decoding glyphs, rendering text |
-| 117628–117828 | `text_width` | measuring and fitting a line |
+| 1173A0–117828 | `btl_text` | clearing a line's texture, outlined quads, the width of a text and where a line breaks |
 | 117828–117B18 | `btl_fade` | the screen fade |
 | 117B18–1181D8 | `model_uv` | copying vertex and polygon lists, scrolling texture coordinates, jitter |
 | 1182E8–118B08 | `unit_parts` | separately posed parts and their spheres, drawing a tree with a hook |

@@ -1,14 +1,74 @@
-/* Measuring a line of text and fitting it to a width. */
+/* Text on the screen: clearing the textures that lines are drawn into, drawing
+ * a quad four times for an outline, measuring lines. */
 #include "common.h"
+#include "slots.h"
+#include "btl_text.h"
 
 typedef struct {
-    u8 left;
-    u8 width;
-} GlyphSpan;
+    f32 x0, y0;
+    f32 x1, y1;
+} TextQuad;
 
-extern GlyphSpan *btlFontSpans;
+void BtlTextClear(s32 texture, s32 flags) {
+    void *image;
+    s32 wide = flags & TEXT_WIDE;
+    TextureRect rect;
 
-/* two bytes a glyph: its left edge and its width */
+    if (wide) {
+        image = (void *)memAlloc(0x8000);
+        UtilFillWords(image, 0x2000, 0);
+    } else {
+        image = (void *)memAlloc(0x4000);
+        UtilFillWords(image, 0x1000, 0);
+    }
+    if (wide) {
+        rect.width = 512;
+        rect.stride = 512;
+    } else {
+        rect.width = 256;
+        rect.stride = 256;
+    }
+    rect.unk8 = 0;
+    rect.height = 32;
+    rect.unkC = 0;
+    rect.unk10 = 0;
+    rect.unk14 = 0;
+    njReLoadRectangleTexturePartNum(texture, image, 0x40000000, &rect);
+    memFree(image);
+}
+
+/* Draws a quad, and with flag 1 three more, each a pixel off the last. */
+void BtlDrawQuadTextureOutlined(TextQuad *quad, s32 flags, f32 z) {
+    njDrawQuadTexture(quad, z);
+    if (flags & 1) {
+        quad->x0 += 1.0f;
+        quad->x1 += 1.0f;
+        njDrawQuadTexture(quad, z);
+        quad->y0 += 1.0f;
+        quad->y1 += 1.0f;
+        njDrawQuadTexture(quad, z);
+        quad->x0 -= 1.0f;
+        quad->x1 -= 1.0f;
+        njDrawQuadTexture(quad, z);
+        quad->y0 -= 1.0f;
+        quad->y1 -= 1.0f;
+    }
+}
+
+/* The same for a quad given by a corner and two edges. */
+void BtlDrawSpriteTurnedOutlined(NJS_POINT2 *quad, s32 flags) {
+    njDrawQuadTextureEx(quad);
+    if (flags & 1) {
+        quad->x += 1.0f;
+        njDrawQuadTextureEx(quad);
+        quad->y += 1.0f;
+        njDrawQuadTextureEx(quad);
+        quad->x -= 1.0f;
+        njDrawQuadTextureEx(quad);
+        quad->y -= 1.0f;
+    }
+}
+
 /* Width of a line of text, without the spaces it starts with. */
 s32 TextWidth(u8 *text, s32 length) {
     s32 width = 0;
@@ -33,7 +93,6 @@ s32 TextWidth(u8 *text, s32 length) {
     return text[-1] >= 0xF0 ? width : width + 3;
 }
 
-/* two bytes a glyph: its left edge and its width */
 /* Length of the first line of text that is at most `limit` wide. */
 s32 TextLineFit(u8 *text, s32 length, s32 limit) {
     s32 count = 0;

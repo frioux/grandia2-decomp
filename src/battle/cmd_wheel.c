@@ -11,7 +11,6 @@
 #define njCnkSetGaMultiLightSpecularIntensityFn                                                                        \
     njCnkSetGaMultiLightSpecularIntensity
 #define DrawModel ((void (*)(NJS_OBJECT *)) * (s32 *)njCnkEasyDrawObjectSlot)
-#define SetBank ((void (*)(s32)) * (s32 *)njTextureFilterModeSlot)
 
 typedef struct {
     f32 x;
@@ -166,7 +165,7 @@ void CommandWheelDraw(void) {
         DrawModel(model);
         DrawViewSet(0);
     }
-    SetBank(0);
+    njTextureFilterMode(0);
     if (btlTargetMenu->ring.phase != 0) {
         if (btlTargetMenu->areaKind == 0) {
             TargetCircleDraw();
@@ -274,7 +273,7 @@ void CommandWheelDraw(void) {
     func_0025E0B8(0);
     njCnkSetGaMultiLightMatrices();
     ((void (*)(void *)) * (s32 *)njCnkGaMultiDrawObjectSlot)(D_001703A4);
-    SetBank(0);
+    njTextureFilterMode(0);
     full.distance = 500.0f;
     full.width = 640.0f;
     full.height = 480.0f;

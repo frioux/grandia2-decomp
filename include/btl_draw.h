@@ -6,6 +6,18 @@
 #include "common.h"
 #include "ninja.h"
 
+typedef struct {
+    f32 x, y;
+} NJS_POINT2;
+
+/* coloured points on the screen; tex counts in pixels of the texture */
+typedef struct {
+    NJS_POINT2 *p;
+    NJS_COLOR *col;
+    NJS_COLOR *tex;
+    s32 num;
+} NJS_POINT2COL;
+
 /* SpriteStyle.flags */
 #define SPRITE_FLIP_X 1
 #define SPRITE_FLIP_Y 2
@@ -61,6 +73,12 @@ typedef struct {
     u32 color;
 } BtlTexVertex;
 
+/* a texture as it is before it is loaded (NJS_TEXINFO) */
+typedef struct {
+    void *file;
+    s32 unk4[10];
+} TextureInfo;
+
 /* A texture in Ninja's memory */
 typedef struct {
     u8 unk0[0xC];
@@ -83,6 +101,25 @@ typedef struct {
 #define LOADED_TEXTURES (**(LoadedTexture ***)0x1020BC)
 #define LOADED_TEXTURE_COUNT (**(u32 **)0x1020C0)
 #define NO_TEXTURE 0x1000
+
+#define SCREEN_POINT(points, i, px, py) \
+    (points)[i].x = (px); \
+    (points)[i].y = (py)
+#define SCREEN_TEX(texs, i, tu, tv) \
+    (texs)[i].tex.u = (tu); \
+    (texs)[i].tex.v = (tv)
+
+/* Lists of points: each with a colour, and in the "key lists" with a place in
+ * the texture. The 12 ones are for points in the world. */
+extern void BtlSortListAlloc(NJS_POINT2COL *list, s32 num);
+extern void BtlSortListFree(NJS_POINT2COL *list);
+extern void BtlKeyListAlloc8(NJS_POINT2COL *list, s32 num);
+extern void BtlKeyListFree8(NJS_POINT2COL *list);
+extern void BtlSortListAlloc12(NJS_POINT3COL *list, s32 num);
+extern void BtlSortListFree12(NJS_POINT3COL *list);
+extern void BtlKeyListAlloc12(NJS_POINT3COL *list, s32 num);
+extern void BtlKeyListFree12(NJS_POINT3COL *list);
+extern void BtlDrawTriangle2D(NJS_POINT2COL *list, s32 num, f32 z, u32 mode);
 
 extern void BtlSpriteDraw(SpriteStyle *style, const SpriteFrame *frame, f32 x, f32 y, f32 z);
 extern void BtlSpriteDrawStrip(SpriteStyle *style, const SpriteFrame *frame, f32 x, f32 y, f32 z);

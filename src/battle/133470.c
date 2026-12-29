@@ -62,7 +62,6 @@ extern f32 fabsf(f32);
 
 #define SetTexture (*(void (**)(void *))njSetTextureSlot)
 #define SetBlendColour (*(void (**)(u32))njSetQuadTextureColorSlot)
-#define SetBlend (*(void (**)(s32))njTextureFilterModeSlot)
 #define DrawQuad (*(void (**)(TexQuad *, f32))njDrawQuadTextureSlot)
 
 /* the line the bar is drawn on; it slides in and out with the gauge */
@@ -126,7 +125,7 @@ void IpTurnBarDraw(void) {
     BtlSpriteDraw(&style, &btlIpBarSprites[2], 312.0f, BAR_Y, 0.3875969f);
     if (btlIpGauge.flash > 0.0f) {
         njQuadTextureEnd();
-        SetBlend(1);
+        njTextureFilterMode(1);
         njQuadTextureStart(1);
         njSetQuadTexture(5, 0xFFFFFFFF);
         style.scaleX = style.scaleY = btlIpGauge.flash * btlIpGauge.flash * 4.0f + 1.0f;
@@ -138,7 +137,7 @@ void IpTurnBarDraw(void) {
         SetBlendColour(0xFFFFFFFF);
         style.scaleX = style.scaleY = 1.0f;
         njQuadTextureEnd();
-        SetBlend(0);
+        njTextureFilterMode(0);
         njQuadTextureStart(1);
     }
     for (unit = btlUnits, i = 0; i < 12; i++, unit++) {

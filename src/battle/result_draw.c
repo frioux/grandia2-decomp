@@ -89,7 +89,28 @@ extern s32 UtilSplitDigits(s32, s32 *);
 extern void ResultListsDraw(void);
 extern void ResultClearPending(void);
 extern void BtlResultExit(void);
-extern s32 BtlResultCountStep(s32 *left, s32 rate);
+
+/* How much of what is `left` to count out goes in this frame, of a total. */
+s32 BtlResultCountStep(s32 *left, s32 rate) {
+    s32 n = *left;
+    s32 step;
+
+    if (n <= 0) {
+        return 0;
+    }
+    step = rate / 100;
+    if (step >= 10) {
+        step = step / 10 * 10;
+        step++;
+    } else if (step <= 0) {
+        step = 1;
+    }
+    if (step > n) {
+        step = n;
+    }
+    *left = n - step;
+    return step;
+}
 
 void BtlResultExpStep(s32 amount) {
     ResultScreen *screen = btlResult;

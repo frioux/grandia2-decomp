@@ -4,32 +4,9 @@
 #include "btl_draw.h"
 #include "btl_camera.h"
 
-#define DRAW (*(void (**)(Sprite0010E198 *, s32, f32, s32))njDrawTriangle2DSlot)
-
 typedef struct {
     f32 m[29];
 } Unk0010DD88;
-
-typedef struct {
-    f32 u;
-    f32 v;
-} TexCoord;
-
-typedef struct {
-    TexCoord *coords;
-    s32 unk4;
-    s32 unk8;
-    u32 count;
-} CoordList;
-
-typedef struct {
-    f32 x;
-    f32 y;
-} Vec0010E198;
-
-typedef struct {
-    Vec0010E198 *pos;
-} Sprite0010E198;
 
 extern s32 btlTextureMemory;
 
@@ -60,50 +37,47 @@ void BtlDrawScrollAspect(Unk0010DD88 *src) {
     NO_TAIL_CALL();
 }
 
-void BtlDrawTriangle2D(void) {
-    (*(void (**)(void))njDrawTriangle2DSlot)();
+void BtlDrawTriangle2D(NJS_POINT2COL *list, s32 num, f32 z, u32 mode) {
+    njDrawTriangle2D(list, num, z, mode);
 }
 
-void BtlDrawTriangle2DAspect(CoordList *list, s32 arg1, s32 arg2) {
-    TexCoord *c = list->coords;
-    u32 n = list->count;
+void BtlDrawTriangle2DAspect(NJS_POINT2COL *list, s32 num, f32 z, u32 mode) {
+    NJS_POINT2 *p = list->p;
+    u32 count = list->num;
     u32 i;
 
-    for (i = 0; i < n; i++) {
-        c->v *= 0.91f;
-        c++;
+    for (i = 0; i < count; i++) {
+        p->y *= PIXEL_ASPECT;
+        p++;
     }
-    (*(void (**)(CoordList *, s32, s32))njDrawTriangle2DSlot)(list, arg1, arg2);
-    NO_TAIL_CALL();
+    njDrawTriangle2D(list, num, z, mode);
 }
 
-void BtlDrawPolygon2D(void) {
-    (*(void (**)(void))njDrawPolygon2DSlot)();
+void BtlDrawPolygon2D(NJS_POINT2COL *list, s32 num, f32 z, u32 mode) {
+    njDrawPolygon2D(list, num, z, mode);
 }
 
-void BtlDrawPolygon2DAspect(CoordList *list, s32 arg1, s32 arg2) {
-    TexCoord *c = list->coords;
-    u32 n = list->count;
+void BtlDrawPolygon2DAspect(NJS_POINT2COL *list, s32 num, f32 z, u32 mode) {
+    NJS_POINT2 *p = list->p;
+    u32 count = list->num;
     u32 i;
 
-    for (i = 0; i < n; i++) {
-        c->v *= 0.91f;
-        c++;
+    for (i = 0; i < count; i++) {
+        p->y *= PIXEL_ASPECT;
+        p++;
     }
-    (*(void (**)(CoordList *, s32, s32))njDrawPolygon2DSlot)(list, arg1, arg2);
-    NO_TAIL_CALL();
+    njDrawPolygon2D(list, num, z, mode);
 }
 
-void BtlDrawSprite2D(void) {
-    (*(void (**)(void))njDrawSprite2DSlot)();
+void BtlDrawSprite2D(BtlSprite *sprite, s32 n, f32 z, u32 mode) {
+    njDrawSprite2D(sprite, n, z, mode);
 }
 
-void BtlDrawSprite2DAspect(BtlSprite *p, s32 arg1, s32 arg2) {
-    BtlSprite copy = *p;
+void BtlDrawSprite2DAspect(BtlSprite *sprite, s32 n, f32 z, u32 mode) {
+    BtlSprite copy = *sprite;
 
-    copy.sy *= 0.91f;
-    (*(void (**)(BtlSprite *, s32, s32))njDrawSprite2DSlot)(&copy, arg1, arg2);
-    NO_TAIL_CALL();
+    copy.sy *= PIXEL_ASPECT;
+    njDrawSprite2D(&copy, n, z, mode);
 }
 
 void UtilWorldToScreen(s32 matrix, NJS_VECTOR *point, f32 *out) {
@@ -127,14 +101,14 @@ void BtlSetScreen(void) {
     (*(void (**)(void))njSetScreenSlot)();
 }
 
-void BtlDrawQuadOutlined(Sprite0010E198 *sprite, s32 outline, f32 z, f32 dx) {
-    Vec0010E198 pos[4];
-    Vec0010E198 *saved;
+void BtlDrawQuadOutlined(NJS_POINT2COL *quad, s32 outline, f32 z, f32 dx) {
+    NJS_POINT2 pos[4];
+    NJS_POINT2 *saved;
     s32 i;
-    Vec0010E198 *d;
-    Vec0010E198 *src;
+    NJS_POINT2 *d;
+    NJS_POINT2 *src;
 
-    saved = sprite->pos;
+    saved = quad->p;
     d = pos;
     src = saved;
     for (i = 3; i >= 0; i--) {
@@ -143,32 +117,32 @@ void BtlDrawQuadOutlined(Sprite0010E198 *sprite, s32 outline, f32 z, f32 dx) {
         src++;
         d++;
     }
-    sprite->pos = pos;
+    quad->p = pos;
     d = pos;
     for (i = 1; i >= 0; i--) {
         d->x += dx;
         d++;
     }
-    DRAW(sprite, 2, z, 0x80000062);
+    njDrawTriangle2D(quad, 2, z, 0x80000062);
     if (outline != 0) {
         d = pos;
         for (i = 3; i >= 0; i--) {
             d->x += 1.0f;
             d++;
         }
-        DRAW(sprite, 2, z, 0x80000062);
+        njDrawTriangle2D(quad, 2, z, 0x80000062);
         d = pos;
         for (i = 3; i >= 0; i--) {
             d->y += 1.0f;
             d++;
         }
-        DRAW(sprite, 2, z, 0x80000062);
+        njDrawTriangle2D(quad, 2, z, 0x80000062);
         d = pos;
         for (i = 3; i >= 0; i--) {
             d->x -= 1.0f;
             d++;
         }
-        DRAW(sprite, 2, z, 0x80000062);
+        njDrawTriangle2D(quad, 2, z, 0x80000062);
     }
-    sprite->pos = saved;
+    quad->p = saved;
 }

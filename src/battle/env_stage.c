@@ -16,12 +16,6 @@
 #define CHUNK_WORDS(chunk) (*(chunk) >> 16)
 
 /* the textures of the main program */
-/* a texture as it is before it is loaded (NJS_TEXINFO) */
-typedef struct {
-    void *file;
-    s32 unk4[10];
-} TextureInfo;
-
 #define ANGLE_OF(radians) ((s32)((radians) * 65536.0 / 6.283184))
 #define DIRECTION(x, z) ANGLE_OF(atan2f(x, z))
 

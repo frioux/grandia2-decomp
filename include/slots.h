@@ -144,7 +144,7 @@
 #define func_00254E78Slot 0x1001F8
 #define func_00254E80Slot 0x1001FC
 #define mcAnalyzeSaveImageSlot 0x100200
-#define mcAnalyzeSaveImage ((s32 (*)(Info *, s32))*(s32 *)mcAnalyzeSaveImageSlot)
+#define mcAnalyzeSaveImage ((s32 (*)(void *, s32))*(s32 *)mcAnalyzeSaveImageSlot)
 #define buCalcBackupFileSizeSlot 0x100204
 #define func_002529E8_2Slot 0x100208
 #define func_002529F0_2Slot 0x10020C
@@ -186,7 +186,7 @@
 #define func_00253528_2Slot 0x100278
 #define func_00253530_2Slot 0x10027C
 #define func_00253538Slot 0x100280
-#define func_00253538 ((s32 (*)(s32, char *, s32, s32, Color *, u32))*(s32 *)func_00253538Slot)
+#define func_00253538 ((s32 (*)(s32, char *, s32, s32, void *, u32))*(s32 *)func_00253538Slot)
 #define mcSaveStartSlot 0x100284
 #define mcSaveStart ((s32 (*)(s32, s32, s32, s32, Stamp *, u32))*(s32 *)mcSaveStartSlot)
 #define func_002544A8_2Slot 0x100288
@@ -365,7 +365,7 @@
 #define njCnkMotionScaleSlot 0x1004B4
 #define njCnkMotionTransformSlot 0x1004B8
 #define njCnkMotionTransformXYZSlot 0x1004BC
-#define njCnkMotionTransformXYZ ((s32 (*)(s32, Unk1187E0 *, s32))*(s32 *)njCnkMotionTransformXYZSlot)
+#define njCnkMotionTransformXYZ ((s32 (*)(s32, void *, s32))*(s32 *)njCnkMotionTransformXYZSlot)
 #define njCnkMotionTransformZXYSlot 0x1004C0
 #define njCnkMotionTranslateSlot 0x1004C4
 #define njCnkPreLightModelSlot 0x1004C8
@@ -466,7 +466,7 @@
 #define njDrawPolygonSlot 0x1005E4
 #define njDrawPolygon ((void (*)(void *, s32, s32))*(s32 *)njDrawPolygonSlot)
 #define njDrawPolygon2DSlot 0x1005E8
-#define njDrawPolygon2D ((void (*)(NJS_POINT2COL *, s32, f32, u32))*(s32 *)njDrawPolygon2DSlot)
+#define njDrawPolygon2D ((void (*)(void *, s32, f32, u32))*(s32 *)njDrawPolygon2DSlot)
 #define njDrawPolygon3DSlot 0x1005EC
 #define njDrawPolygon3DExSlot 0x1005F0
 #define njDrawPolygon3DExEndSlot 0x1005F4
@@ -481,7 +481,7 @@
 #define njDrawShapeMotionSlot 0x10060C
 #define njDrawShapeMotionLinkSlot 0x100610
 #define njDrawSprite2DSlot 0x100614
-#define njDrawSprite2D ((void (*)(NJS_SPRITE *, s32, f32, u32))*(s32 *)njDrawSprite2DSlot)
+#define njDrawSprite2D ((void (*)(void *, s32, f32, u32))*(s32 *)njDrawSprite2DSlot)
 #define njDrawSprite3DSlot 0x100618
 #define njDrawSprite3D ((void (*)(void *, s32, s32))*(s32 *)njDrawSprite3DSlot)
 #define njDrawTextureSlot 0x10061C
@@ -499,7 +499,7 @@
 #define func_00258EE8 ((void (*)(void *, s32, s32, s32))*(s32 *)func_00258EE8Slot)
 #define njDrawTextureNumSlot 0x100644
 #define njDrawTriangle2DSlot 0x100648
-#define njDrawTriangle2D ((void (*)(Shape *, s32, s32))*(s32 *)njDrawTriangle2DSlot)
+#define njDrawTriangle2D ((void (*)(void *, s32, f32, u32))*(s32 *)njDrawTriangle2DSlot)
 #define njDrawTriangle3DSlot 0x10064C
 #define thSetFadeAlphaSlot 0x100650
 #define thSetFadeAlpha ((void (*)(f32))*(s32 *)thSetFadeAlphaSlot)
@@ -557,9 +557,9 @@
 #define njGetPlaneNormal2Slot 0x1006E0
 #define njGetSystemAttrSlot 0x1006E4
 #define sysPerfStatsGetSlot 0x1006E8
-#define sysPerfStatsGet ((void (*)(DmaTimes *))*(s32 *)sysPerfStatsGetSlot)
+#define sysPerfStatsGet ((void (*)(void *))*(s32 *)sysPerfStatsGetSlot)
 #define thTexSlotSetFormatSlot 0x1006EC
-#define thTexSlotSetFormat ((s32 (*)(S233D00 *, s32 *))*(s32 *)thTexSlotSetFormatSlot)
+#define thTexSlotSetFormat ((s32 (*)(void *, s32 *))*(s32 *)thTexSlotSetFormatSlot)
 #define njGetTextureLoadStatusSlot 0x1006F0
 #define njGetTextureLoadStatus ((Status17FC98 * (*)(void))*(s32 *)njGetTextureLoadStatusSlot)
 #define njGetTextureNumSlot 0x1006F4
@@ -612,7 +612,7 @@
 #define thTexLoadIsDone ((s32 (*)(void))*(s32 *)thTexLoadIsDoneSlot)
 #define njLoadTextureNumSlot 0x100784
 #define njLoadTexturePartLowSlot 0x100788
-#define njLoadTexturePartLow ((s32 (*)(S233D00 *, void *, s32, s32))*(s32 *)njLoadTexturePartLowSlot)
+#define njLoadTexturePartLow ((s32 (*)(void *, void *, s32, s32))*(s32 *)njLoadTexturePartLowSlot)
 #define njLoadTexturePvmFileSlot 0x10078C
 #define njLoadTexturePvmMemorySlot 0x100790
 #define njLoadTextureReqSlot 0x100794
@@ -714,6 +714,7 @@
 #define njReleaseTextureNumGSlot 0x1008BC
 #define njReleaseTextureNumG ((void (*)(void))*(s32 *)njReleaseTextureNumGSlot)
 #define njReLoadRectangleTexturePartNumSlot 0x1008C0
+#define njReLoadRectangleTexturePartNum ((void (*)(s32, void *, s32, void *))*(s32 *)njReLoadRectangleTexturePartNumSlot)
 #define func_0025B508Slot 0x1008C4
 #define njReLoadTextureNumSlot 0x1008C8
 #define njReLoadTextureNum ((s32 (*)())*(s32 *)njReLoadTextureNumSlot)
@@ -773,7 +774,7 @@
 #define CamFollowRequest ((void (*)(s32))*(s32 *)CamFollowRequestSlot)
 #define njSetCnkBlendModeSlot 0x10096C
 #define njSetCnkMotionSlot 0x100970
-#define njSetCnkMotion ((void (*)(S21EAC8Motion *, f32))*(s32 *)njSetCnkMotionSlot)
+#define njSetCnkMotion ((void (*)(void *, f32))*(s32 *)njSetCnkMotionSlot)
 #define njCnkNextMotionNodeSlot 0x100974
 #define njCnkNextMotionNode ((void (*)(void))*(s32 *)njCnkNextMotionNodeSlot)
 #define njSetColorClampSlot 0x100978
@@ -822,7 +823,7 @@
 #define njSetQuadTextureGSlot 0x1009FC
 #define func_0025D158Slot 0x100A00
 #define njSetScreenSlot 0x100A04
-#define njSetScreen ((void (*)(DebugScreen *))*(s32 *)njSetScreenSlot)
+#define njSetScreen ((void (*)(void *))*(s32 *)njSetScreenSlot)
 #define njSetScreenDistSlot 0x100A08
 #define njSetSizeYUV420Slot 0x100A0C
 #define njSetSystemAttrSlot 0x100A10
@@ -838,7 +839,7 @@
 #define njSetTextureNumGSlot 0x100A28
 #define njSetTextureNumG ((void (*)(s32))*(s32 *)njSetTextureNumGSlot)
 #define func_0025D3F8Slot 0x100A2C
-#define func_0025D3F8 ((void (*)(S233D00 *))*(s32 *)func_0025D3F8Slot)
+#define func_0025D3F8 ((void (*)(void *))*(s32 *)func_0025D3F8Slot)
 #define njSetTexturePathSlot 0x100A30
 #define njSetUserLightSlot 0x100A34
 #define njSetVertexBufferSlot 0x100A38
@@ -859,7 +860,7 @@
 #define njTan ((f32 (*)(s32))*(s32 *)njTanSlot)
 #define njTextureClampSlot 0x100A64
 #define njTextureFilterModeSlot 0x100A68
-#define njTextureFilterMode ((s32 (*)(s32))*(s32 *)njTextureFilterModeSlot)
+#define njTextureFilterMode ((void (*)(s32))*(s32 *)njTextureFilterModeSlot)
 #define njTextureFlipSlot 0x100A6C
 #define njTextureShadingModeSlot 0x100A70
 #define njTranslateSlot 0x100A74
@@ -1536,12 +1537,12 @@
 #define func_0025F2F0_2Slot 0x1017C0
 #define func_0025F2F8_2Slot 0x1017C4
 #define syRtcDateToCountSlot 0x1017C8
-#define syRtcDateToCount ((void (*)(Clock *, s32 *))*(s32 *)syRtcDateToCountSlot)
+#define syRtcDateToCount ((void (*)(void *, s32 *))*(s32 *)syRtcDateToCountSlot)
 #define func_0025F378_2Slot 0x1017CC
 #define syRtcFinishSlot 0x1017D0
 #define syRtcFinish ((void (*)(void))*(s32 *)syRtcFinishSlot)
 #define syRtcGetDateSlot 0x1017D4
-#define syRtcGetDate ((void (*)(Color *))*(s32 *)syRtcGetDateSlot)
+#define syRtcGetDate ((void (*)(void *))*(s32 *)syRtcGetDateSlot)
 #define func_0025F508_2Slot 0x1017D8
 #define func_0025F510_2Slot 0x1017DC
 #define func_0025F518_2Slot 0x1017E0

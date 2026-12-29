@@ -325,7 +325,7 @@ void BtlLoad(void) {
     color.r = (color.g = (color.b = (color.a = 1.0f)));
     njSetConstantMaterial(&color);
     ((void (*)(s32)) (*(s32 *)njSuperSampleModeSlot))(0);
-    ((void (*)(s32)) (*(s32 *)njTextureFilterModeSlot))(0);
+    njTextureFilterMode(0);
     ((void (*)(s32)) (*(s32 *)njTextureClampSlot))(3);
     CamFollowRequest(0x80);
     njSetBorderColor(0);
@@ -542,7 +542,7 @@ s32 BtlMainLoop(void) {
         btlPads[1].released = pad->released;
     }
     njFogEnable();
-    ((void (*)(s32)) *(s32 *)njTextureFilterModeSlot)(1);
+    njTextureFilterMode(1);
     BtlDraw();
     FxTraceDraw();
     ScreenEffectDraw();
@@ -555,7 +555,7 @@ s32 BtlMainLoop(void) {
     EnvSkyDraw();
     EnvFlareDraw();
     BtlScreenFxDraw();
-    ((void (*)(s32)) *(s32 *)njTextureFilterModeSlot)(0);
+    njTextureFilterMode(0);
     CommandWheelDraw();
     BtlMenuDraw();
     BtlHudDraw();

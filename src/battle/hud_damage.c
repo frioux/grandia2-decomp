@@ -77,5 +77,5 @@ void BtlHudDmgDraw(void) {
     njSetTexture(btlMenuTextures);
     BtlHudStatusIconsDraw();
     (*(s32 (**)(void))njQuadTextureEndSlot)();
-    (*(void (**)(s32))njTextureFilterModeSlot)(0);
+    njTextureFilterMode(0);
 }

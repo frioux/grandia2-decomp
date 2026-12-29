@@ -32,7 +32,8 @@ typedef struct {
     u8 unk1EC[0x1C];
     SaveStatus *save;       /* +0x208 */
     BtlTexList *sky;        /* +0x20C: the picture of the field's sky */
-    u8 unk210[0x10];
+    u8 *font;               /* +0x210 */
+    u8 unk214[0xC];
     void *buffer;           /* +0x220: the program's work buffer */
 } BtlHandoff;
 
