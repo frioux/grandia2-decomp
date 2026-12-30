@@ -17,8 +17,7 @@ void memset(void *, s32, s32);
 s32 scePadPortOpen(s32 port, s32 slot, ScePadData *area) {
     ScePadData *p;
     s32 i;
-    s32 *actBuf;
-    ScePadPort *entry;
+    ScePadActBuf *actBuf;
     s32 temp_new;
 
     if ((u32) area & 0x3F) {
@@ -51,13 +50,13 @@ s32 scePadPortOpen(s32 port, s32 slot, ScePadData *area) {
         return 0;
     }
     temp_new = D_1140880 + (slot << 6);
-    actBuf = (s32 *) (temp_new + (port << 8));
+    actBuf = (ScePadActBuf *) (temp_new + (port << 8));
     _scePadPortTable[port][slot].open = 1;
-    *actBuf = 0;
-    _scePadPortTable[port][slot].dmaId = 0;
+    actBuf->count = 0;
     _scePadPortTable[port][slot].iopAddr = (u8 *) _scePadRpcBuf.port.iopAddr;
+    _scePadPortTable[port][slot].dmaId = 0;
     _scePadPortTable[port][slot].padArea = area;
-    _scePadPortTable[port][slot].actBuf = (ScePadActBuf *) actBuf;
+    _scePadPortTable[port][slot].actBuf = actBuf;
     do {
     } while (0);
     return _scePadRpcBuf.port.result;
