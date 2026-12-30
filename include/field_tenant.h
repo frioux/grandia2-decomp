@@ -113,6 +113,12 @@ typedef struct TenantDefPart {
     u16 unkC;
 } TenantDefPart;
 
+/* a tenant's place and scripts in the map's tables */
+typedef struct TenantDefSlot {
+    s16 place;
+    s16 link[4];
+} TenantDefSlot;
+
 typedef struct TenantDef {
     u16 id;
     u16 kind;
@@ -127,7 +133,7 @@ typedef struct TenantDef {
     u8 unk16;
     u8 pad17;
     TenantDefPart parts[4];
-    u8 pad50[0x28];     /* the numbers of its areas and scripts */
+    TenantDefSlot slots[4]; /* its areas and scripts */
 } TenantDef;
 
 /* A townsperson or monster that lives on the map. */

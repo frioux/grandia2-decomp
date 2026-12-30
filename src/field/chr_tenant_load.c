@@ -2,6 +2,7 @@
 #include "common.h"
 #include "slots.h"
 #include "field_tenant.h"
+#include "field_obj.h"
 
 /* sections of the map data block (docs/map-loading.md) */
 typedef struct {
@@ -17,6 +18,8 @@ extern s32 MdlPoolGetModel();
 extern void ModelCalcBounds();
 s32 EvtScnrFlagGet(s32, s32);
 s32 ChrTrailPoolAlloc(void);
+void ChrObjSetMotionMapLoad(FieldObj2 *, s16, f32);
+void *ChrTenantModelSetAlloc(void);
 #include "field_trail.h"
 
 /* reads the map's tenant areas */
@@ -189,4 +192,106 @@ void ChrTenantSetupModels(s32 kind, TenantChr *o, TenantDef *src) {
             }
         }
     }
+}
+
+/* Sets up an enemy from its description in the map. */
+void ChrTenantSetupRecord(TenantChr *o, TenantDef *d) {
+    TenantDefSlot *slots = d->slots;
+    FieldActorModel *m;
+    s32 i;
+    s32 j;
+
+    o->kind = 0x15;
+    o->no = d->id;
+    o->aiState = 0;
+    o->dir = (double)d->turn * 65536.0 / 360.0;
+    o->speed = 0.0f;
+    o->model = 0;
+    o->vel[0] = 0.0f;
+    o->vel[1] = 0.0f;
+    o->vel[2] = 0.0f;
+    o->area = 0;
+    o->moves = 0;
+    o->message = d->unk6;
+    ChrTenantSetFlagsFromDef(o, d);
+    o->record = 0;
+    o->aiFlags = 0;
+    for (i = 0; i < 4; i++) {
+        o->areas[i] = ChrTenantAreaGet(slots[i].place);
+    }
+    for (i = 0; i < 4; i++) {
+        for (j = 0;; j++) {
+            if (j >= 5) {
+                break;
+            }
+            __asm__("" : : "r"(j), "r"(j)); /* j in $s0, as the disc */
+            o->scripts[i][j] = ChrTenantTrackGet(slots[i].link[j]);
+        }
+    }
+    if (o->flags & TENANT_HAS_PARTS) {
+        TenantRecord *made = ChrTenantModelSetAlloc();
+
+        o->record = made;
+        ChrTenantSetupModels(0, o, d);
+        m = made->parts[0].model;
+    } else {
+        m = ChrTenantModelCreate(d->model);
+    }
+    if (m != 0) {
+        f32 *q;
+        TenantRecord *set;
+
+        m->ang[1] = o->dir + 0x8000;
+        o->model = m;
+        do {
+            m->unk0 = 0;
+            m->id = d->id + 1000;
+            m->ang[1] = o->dir + 0x8000;
+            if (o->flags2 & TENANT2_STANCE) {
+                ChrObjSetMotionMapLoad((FieldObj2 *) m, 4, 0.0f);
+            } else {
+                ChrObjSetMotionMapLoad((FieldObj2 *) m, 1, 0.0f);
+            }
+            set = o->record;
+            q = o->areas[0]->home;
+            m->pos[0] = q[0];
+            m->pos[1] = q[1];
+            m->pos[2] = q[2];
+        } while (0);
+        if (set != 0) {
+            for (i = 1; i < 4; i++) {
+                FieldActorModel *part = set->parts[i].model;
+
+                if (part != 0) {
+                    part->pos[0] = m->pos[0];
+                    part->pos[1] = m->pos[1];
+                    part->pos[2] = m->pos[2];
+                }
+            }
+            __asm__("" : : : "memory");
+            if (set->trail != 0) {
+                ChrTrailFill((ChrTrail *) set->trail, (TrailPos *) m->pos, o->aiState);
+            }
+        }
+    }
+    o->set = 0;
+    o->state = 0;
+    o->pc = 0;
+    o->wait = 0;
+    if (o->flags & TENANT_HAS_PARTS) {
+        f32 reach = m->radius * 0.5f;
+
+        o->radius = reach;
+        if (100.0f < reach) {
+            o->radius = 100.0f;
+        }
+        if (reach < 40.0f) {
+            o->radius = 40.0f;
+        }
+    } else {
+        o->radius = 40.0f;
+    }
+    o->vel[0] = 0.0f;
+    o->vel[1] = 0.0f;
+    o->vel[2] = 0.0f;
 }
