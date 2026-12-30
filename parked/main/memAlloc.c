@@ -1,4 +1,7 @@
-/* score 60 (2026-12-29): permuter/dead-probe rotation of the three loop temporaries; total still v0. */
+/* score 20 (2026-12-30): the size parameter is reassigned (not a separate total) so it stays in $s0 as the
+ * disc does; the permuter's dead i-assignment in the gap expression and the do/while wrapper rotate the
+ * loop temporaries. What remains: in the first loop the address add writes $v0 for the block pointer where
+ * the disc reuses $a3, and the last loop's loaded block size is in $t0 instead of $v1. */
 #include "common.h"
 
 typedef struct {
@@ -20,18 +23,7 @@ void *memAlloc(s32 size) {
 
     data = malloc(size);
     if (data != 0) {
-for (i = 0; i < 0x400; i++) {
- if (syMallocBlocks[i].data == 0) {
-                s32 total = (size & 0xFFFFFFF0U) + 0x10;
-                if (!syMallocFreeSize) {}
-
-                syMallocUsedSize += total;
-                syMallocFreeSize -= total;
-                syMallocBlocks[i].data = data;
-                syMallocBlocks[i].size = total;
-                break;
-            }
-        }
+  do { for (i = 0; i < 0x400; i++) { if (syMallocBlocks[i].data == 0) { size = (size & 0xFFFFFFF0U) + 0x10; syMallocUsedSize += size; syMallocFreeSize -= size; syMallocBlocks[i].data = data; syMallocBlocks[i].size = size; break; } } } while (0);
         if (i >= 0x400) {
             scePrintf(STR_003FD498);
         }
@@ -59,7 +51,7 @@ for (i = 0; i < 0x400; i++) {
                 break;
             }
             scePrintf(STR_003FD4E8, syMallocBlocks[next].data, syMallocBlocks[next].size,
-                      last != 0x400 ? lowest - prev - syMallocBlocks[last].size : lowest - prev, total);
+                      last != 0x400 ? lowest - prev - (i = syMallocBlocks[last].size) : lowest - prev, total);
             total += syMallocBlocks[next].size;
             prev = lowest;
         }
@@ -67,5 +59,4 @@ for (i = 0; i < 0x400; i++) {
         }
     }
     return (void *) data;
-#undef i
 }
