@@ -231,7 +231,7 @@ segments:
       - [0x040358, c, dbg_window]
       - [0x041150, c, dbg_cursor]
       - [0x041640, c, dbg_widget]
-      - [0x042A78, asm, 292A78]
+      - [0x042BC8, asm, 292BC8]
       - [0x042CB0, c, dbg_widget_create]
       - [0x043470, c, dbg_menu]
       - [0x044258, asm, 294258]

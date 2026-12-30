@@ -382,3 +382,65 @@ void dbgWidgetEnable(DbgWidget *w) {
 void dbgWidgetDisable(DbgWidget *w) {
     w->enabled = 0;
 }
+
+/* An image label's picture. It shares the scroll slot (offset 28) with a
+ * list's slider: a widget without text and with something there is measured
+ * by the picture's size. */
+typedef struct DbgImage {
+    s32 unk0;
+    s32 width;
+    s32 height;
+} DbgImage;
+
+/* Compute a widget's natural width and height: the text's length (a text box
+ * a fixed 0x18), the picture's size, or a slider's minimums. */
+void dbgWidgetMeasure(u32 *w, u32 *h, DbgWidget *item) {
+    u32 rows = 0;
+    u32 columns = 0;
+    if (item->text != 0) {
+        rows = 1;
+        if (item->type == 3) {
+            columns = 0x18;
+        } else {
+            columns = strlen(item->text);
+        }
+    } else
+        if (item->scroll != 0) {
+        columns = ((DbgImage *)item->scroll)->width + 8;
+        rows = ((DbgImage *)item->scroll)->height + 8;
+    }
+    if (item->type == 2) {
+        columns++;
+        if (item->text == 0) {
+            rows = 1;
+            columns = 1;
+        }
+    } else
+        if (item->type == 5) {
+        if (item->flags & 0x10) {
+            rows = 1;
+            *h = ((*h) != 0) ? (*h) : (rows);
+            columns = (*h) * 6;
+            *w = (columns < (*w)) ? (*w) : (columns);
+        } else {
+            /* Both arms the same: the branch makes the allocation put
+             * columns in a2, as the disc has it. */
+            if (item->text) {
+                columns = 1;
+            } else {
+                columns = 1;
+            }
+            {
+                u32 t = *w;
+                if ((item->flags & 0x10) >= t) {
+                    t = columns;
+                }
+                *w = t;
+            }
+            rows = (*w) * 6;
+            *h = (rows < (*h)) ? (*h) : (rows);
+        }
+    }
+    *w = (columns < (*w)) ? (*w) : (columns);
+    *h = (rows < (*h)) ? (*h) : (rows);
+}
