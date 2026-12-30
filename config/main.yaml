@@ -233,7 +233,6 @@ segments:
       - [0x041640, c, dbg_widget]
       - [0x042CB0, c, dbg_widget_create]
       - [0x043470, c, dbg_menu]
-      - [0x044258, asm, 294258]
       - [0x0443A0, c, dbg_menu_popup]
       - [0x044610, c, libcdvd_common]
       - [0x044D20, c, libcdvd_search]

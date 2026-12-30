@@ -48,7 +48,8 @@ typedef struct DbgMenu {
     u32 type;
     struct DbgMenu **submenus;
     void (*chosen)(struct DbgMenu *);
-    s32 unk38;
+    s16 unk38;
+    s16 unk3A;
     s32 timer;
     s32 selected;
     s32 buttons; /* the pointer buttons that opened it */
@@ -106,7 +107,8 @@ extern s32 dbgWindowLayers[];
 DbgWidget *dbgWidgetCreate();
 void dbgWidgetMeasure(u32 *w, u32 *h, DbgWidget *widget);
 void dbgMenuAttach(s32, s32, s32, s32, s32, DbgMenu *, s32);
-s32 dbgMenuAlloc(s32, s32, s32, s32, s32, s32, s32, s32);
+s32 dbgMenuAlloc(char *title, u8 **labels, s32 *items, s32 count, s32 width, s32 height, s32 type,
+                 void (*chosen)(DbgMenu *));
 u64 *dbgBoxSetup(u64 *p);
 DbgWidget *dbgButtonCreate(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g, s32 h, s32 i);
 u64 *dbgCursorDraw(u64 *p, s32 x, s32 y);

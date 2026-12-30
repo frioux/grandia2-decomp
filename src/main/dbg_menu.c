@@ -313,3 +313,33 @@ void dbgMenuAttach(s32 window, s32 x, s32 y, s32 w, s32 top, DbgMenu *m, s32 mod
         }
     }
 }
+/* takes a free menu slot (box == 0), fills it in and returns it */
+s32 dbgMenuAlloc(char *title, u8 **labels, s32 *items, s32 count, s32 width, s32 height, s32 type,
+                 void (*chosen)(DbgMenu *)) {
+    u32 w;
+    u32 *wp;
+    u32 h;
+    s32 i;
+
+    for (i = 0x7F; i >= 0 && dbgMenus[i].box != 0; i--) {}
+    w = width;
+    h = height;
+    dbgMenus[i].type = type;
+    dbgMenus[i].title = title;
+    dbgMenus[i].labels = labels;
+    dbgMenus[i].items = items;
+    dbgMenus[i].count = count;
+    dbgMenus[i].window = 0;
+    dbgMenus[i].submenus = 0;
+    wp = &w;
+    dbgMenuMeasure(wp, &h, (u32 *)&height, &dbgMenus[i]);
+    dbgMenus[i].dx = 0;
+    dbgMenus[i].dy = 0;
+    dbgMenus[i].width = w;
+    dbgMenus[i].box = (DbgWindow *)0xFFFFFFFF;
+    dbgMenus[i].height = h;
+    dbgMenus[i].top = 1;
+    dbgMenus[i].chosen = chosen;
+    dbgMenus[i].unk38 = 0;
+    return (s32)&dbgMenus[i];
+}
