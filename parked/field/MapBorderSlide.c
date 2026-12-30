@@ -15,7 +15,13 @@
  * compare-zero copy read the holder instead of lastz, and lastx/lastz land in $f21/$f22
  * swapped (B-shape plus the dead copy, lastx = x first, is score 175). What is still missing:
  * a way to keep the holder un-folded AND make cse hand the canonical to lastz after the first
- * copy, as the disc does. */
+ * copy, as the disc does.
+ *
+ * 2026-12-30: z = 0.0f; lastz = z; lastx = lastz; z = x; gives the disc's chain (lastz in $f21
+ * copied from a holder, lastx in $f22 from lastz, the compare zero $f23 from lastz) at score 40,
+ * but the holder is z's $f3 and x/z land swapped ($f2/$f3); adding x = 0.0f restores x/z but cse
+ * then stars every copy from one holder (195). The disc's holder is a third temp $f1 (x=$f3,
+ * z=$f2). Fresh locals h1/h2 are folded away before regmove (392 bytes). */
 #include "common.h"
 
 typedef struct VuVec3 {
