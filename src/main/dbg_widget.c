@@ -444,3 +444,26 @@ void dbgWidgetMeasure(u32 *w, u32 *h, DbgWidget *item) {
     *w = (columns < (*w)) ? (*w) : (columns);
     *h = (rows < (*h)) ? (*h) : (rows);
 }
+/* Take a free widget slot, searching from the end of the array, and fill it
+ * in.  The window pointer marks a slot as in use. */
+DbgWidget *dbgWidgetCreate(s32 window, s32 x, s32 y, s32 w, s32 h, s32 text, s32 scroll, s32 action) {
+    s32 i;
+
+    for (i = 0x7F; i >= 0 && dbgWidgets[i].window != 0; i--) {
+    }
+
+    dbgWidgets[i].x = x;
+    dbgWidgets[i].y = y;
+    dbgWidgets[i].w = w;
+    dbgWidgets[i].h = h;
+    dbgWidgets[i].flags = 0;
+    dbgWidgets[i].line = 0;
+    dbgWidgets[i].enabled = 1;
+    dbgWidgets[i].window = window;
+    dbgWidgets[i].text = text;
+    dbgWidgets[i].scroll = scroll;
+    dbgWidgets[i].action = action;
+    dbgWidgets[i].type = 0;
+    dbgWidgetMeasure(&dbgWidgets[i].w, &dbgWidgets[i].h, &dbgWidgets[i]);
+    return &dbgWidgets[i];
+}
