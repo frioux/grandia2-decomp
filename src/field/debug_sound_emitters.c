@@ -1,6 +1,6 @@
-/* PARKED at score 45, registers only. In the last loop the read of y shares a pointer (loop.c's
- * combined givs) with the colour, on the disc with the write of y; v0 and v1 are
- * exchanged with that. The first loop's `*q++` walk is what gives its two pointers. */
+/*
+ * Draws every sound emitter's shape in the debug view.
+ */
 #include "common.h"
 #include "slots.h"
 
@@ -85,6 +85,7 @@ void DebugSoundEmittersDraw(void) {
     f32 sine;
     f32 cosine;
     f32 *q;
+    f32 *p;
     Vertex *v;
     f32 x;
     f32 y;
@@ -185,6 +186,7 @@ void DebugSoundEmittersDraw(void) {
                 v++;
             }
             q = (f32 *) D_00246560;
+            p = (f32 *) D_00246560;
             v = D_00246560;
             for (i = 0; i < 17; i++) {
                 x = v->x;
@@ -198,11 +200,11 @@ void DebugSoundEmittersDraw(void) {
                 v->x = x * (scale * z) + centreX;
                 q++;
                 *q = y * (scale * z * aspect) + centreY;
-                q++;
+                p += 3;
+                *(u32 *) p = 0xFF0000C0;
                 v->z = z;
-                q++;
-                *(u32 *) q = 0xFF0000C0;
-                q++;
+                q += 3;
+                p += 1;
                 v++;
             }
             njDrawPolygon(D_00246560, i, 0);
