@@ -90,3 +90,29 @@ void sceSifRegisterRpc(Server *server, u32 command, void *function, void *buffer
     }
     __asm__ volatile("ei");
 }
+
+Server *sceSifRemoveRpc(Server *server, Queue *queue) {
+    Server *next = queue->link;
+    Server *cur;
+    Server *at;
+
+    disable();
+    at = next;
+    if (next == server) {
+        queue->link = at->link;
+    } else {
+        while (at != 0) {
+            Server *link = at->link;
+
+            next = link;
+            cur = next;
+            if (link == server) {
+                at->link = server->link;
+                break;
+            }
+            at = cur;
+        }
+    }
+    __asm__ volatile("ei");
+    return at;
+}
