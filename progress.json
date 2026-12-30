@@ -3,9 +3,9 @@
   {
    "name": "SLUS_201.94",
    "functions": 2351,
-   "matched_functions": 2336,
+   "matched_functions": 2337,
    "code": 370988,
-   "matched_code": 346964,
+   "matched_code": 347088,
    "game": {
     "functions": 1530,
     "matched_functions": 1518,
@@ -15,9 +15,9 @@
    "libraries": {
     "libkernl, SIF and fileio": {
      "functions": 140,
-     "matched_functions": 139,
+     "matched_functions": 140,
      "code": 20024,
-     "matched_code": 19900
+     "matched_code": 20024
     },
     "newlib libc": {
      "functions": 115,
