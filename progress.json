@@ -3,14 +3,14 @@
   {
    "name": "SLUS_201.94",
    "functions": 2351,
-   "matched_functions": 2335,
+   "matched_functions": 2336,
    "code": 370988,
-   "matched_code": 346640,
+   "matched_code": 346964,
    "game": {
     "functions": 1530,
-    "matched_functions": 1517,
+    "matched_functions": 1518,
     "code": 196224,
-    "matched_code": 173540
+    "matched_code": 173864
    },
    "libraries": {
     "libkernl, SIF and fileio": {
