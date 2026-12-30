@@ -1,4 +1,5 @@
-/* PARKED at score 230: only registers. On the disc p is in a1 and ax is allocated
+/* PARKED at score 210 (permuter: loading ex through a temp, then ey, from p++
+ * shifts a few float registers). On the disc p is in a1 and ax is allocated
  * after bz. Both come right if the last arm has a few more instructions that use p
  * and vanish before allocation; `p = position;` there gives the registers of p but
  * leaves a copy. Not found by every order of the statements and declarations. */
@@ -11,7 +12,7 @@ extern f32 gCamFieldEye[3]; /* where the sounds are heard from */
 /* The point of a track nearest the listener, relative to `position`. */
 void SndEmitterTrackPosition(SndEmitter *emitter, f32 *position) {
     f32 *p;
-    f32 px, py, pz;
+    f32 px, py, pz, new_var;
     f32 ax, ay, az;
     f32 length, inverse, t;
     f32 bx, by, bz;
@@ -31,8 +32,9 @@ void SndEmitterTrackPosition(SndEmitter *emitter, f32 *position) {
     by += position[1];
     bz += position[2];
     p = gCamFieldEye;
-    ex = *p++;
-    ey = *p++;
+    new_var = *(p++);
+    ex = new_var;
+    ey = *(p++);
     ez = *p;
     ex -= ax;
     ey -= ay;
