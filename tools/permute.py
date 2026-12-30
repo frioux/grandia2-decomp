@@ -45,10 +45,39 @@ import vendor  # noqa: E402
 ROOT = core.ROOT
 
 
+def strip_other_fns(source, keep):
+    """Keep `keep` and every inline helper (its body must stay to be inlined);
+    other function definitions become prototypes."""
+    result = ""
+    remain = source
+    pattern = re.compile(r"^.*\s+\**(\w+)\(.*\)\s*?{", re.M)
+    while True:
+        fn = pattern.search(remain)
+        if fn is None:
+            result += remain
+            break
+        name = fn.group(1)
+        decl = remain[:fn.end()].rsplit("\n", 1)[-1]
+        level, i = 1, fn.end()
+        while level:
+            if remain[i] == "{":
+                level += 1
+            elif remain[i] == "}":
+                level -= 1
+            i += 1
+        if name == keep:
+            result += "\n\n" + remain[:i] + "\n\n"
+        elif name.startswith("PERM") or "inline" in decl:
+            result += remain[:i]
+        else:
+            result += remain[:fn.end() - 1].rstrip() + ";"
+        remain = remain[i:]
+    return result
+
+
 def setup(binary, func, path):
     """Write the permuter directory; returns it."""
     vendor.use()
-    from strip_other_fns import strip_other_fns
     text = Path(path).read_text()
     if func not in core.definitions(text):
         sys.exit(f"{func}: not defined in {path}")
