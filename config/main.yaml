@@ -102,7 +102,6 @@ segments:
       - [0x016490, c, th_sprite3d]
       - [0x016E48, c, th_polygon3d]
       - [0x017CE0, c, th_draw_entry]
-      - [0x018280, asm, 268280]
       - [0x018310, c, th_cnk_model]
       - [0x0188B0, c, th_matrix]
       - [0x0194E8, c, th_pools]

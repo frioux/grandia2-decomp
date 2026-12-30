@@ -166,3 +166,43 @@ void thCnkStripEntries(void) {
         entry->count = 1;
     }
 }
+
+/* The strip flag is the 0x8000 bit of the word that follows a 0x40..0x7F
+ * list entry; walk the list to the end. */
+s32 thCnkPlistHasStripFlag80(NJS_CNK_MODEL *model) {
+    s16 *p;
+    s32 head;
+    s32 word;
+    short new_var;
+
+    new_var = 0;
+    p = model->plist;
+    if (p != 0) {
+        head = *p;
+        if (head != NJD_ENDOFF) {
+            word = head;
+            do {
+                head &= 0xFF;
+                if (head < NJD_TINYOFF) {
+                    p += 1;
+                } else {
+                    if (head < NJD_MATOFF) {
+                        p += 2;
+                    } else {
+                        p += 1;
+                        if (head >= NJD_STRIPOFF && (word & 0x8000)) {
+                            return 1;
+                        }
+                        p = (p + *p) + 1;
+                    }
+                    do {
+                    } while (new_var);
+                }
+                word = *(u16 *)p;
+                head = word << 16;
+                head = head >> 16;
+            } while (head != NJD_ENDOFF);
+        }
+    }
+    return new_var;
+}
