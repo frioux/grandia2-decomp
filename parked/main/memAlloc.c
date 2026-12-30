@@ -1,4 +1,4 @@
-/* score 70: the offset of the block (a3) and the rounded size (s0) sit in other registers. */
+/* score 60 (2026-12-29): permuter/dead-probe rotation of the three loop temporaries; total still v0. */
 #include "common.h"
 
 typedef struct {
@@ -23,6 +23,7 @@ void *memAlloc(s32 size) {
 for (i = 0; i < 0x400; i++) {
  if (syMallocBlocks[i].data == 0) {
                 s32 total = (size & 0xFFFFFFF0U) + 0x10;
+                if (!syMallocFreeSize) {}
 
                 syMallocUsedSize += total;
                 syMallocFreeSize -= total;
