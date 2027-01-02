@@ -94,7 +94,7 @@ segments:
       - [0x0136C8, c, th_motion_key]
       - [0x013FF8, c, th_draw_frame_start]
       - [0x0140D0, c, th_entry_draw]
-      - [0x014568, asm, 264568]
+      - [0x014568, c, th_entry_draw_model]
       - [0x015658, c, th_entry_sort]
       - [0x015C50, c, th_vertex_packet]
       - [0x016490, c, th_sprite3d]
