@@ -1,62 +1,47 @@
-/* score 2539 (1624 bytes, disc 1616); was 4271 (1628 bytes).
+/* The renderer: binding a texture, uploading it first if need be.
  *
- * Found:
- *  - thTexBoundClut is not volatile (volatile duplicates the `addiu` of &t->gbix
- *    into a branch delay slot).
- *  - The smaller of `left` and the rows is a u32-returning static inline; that
- *    gives the disc's slt/movz on a copy of `left`.
- *  - csa is a constant 0 that got no register (the disc reloads it and shifts
- *    it), so it is set where not every path reaches it. Setting it in the
- *    upload loop does that; the real place is unknown.
- *  - TEX0: reg first, then lo.w[0] as tbp|tbw|psm|tw|th, then the `flags & 1`
- *    test, then lo.w[1] with the 4 (tcc) or'ed last.
- * Left:
- *  - The disc computes `y += rows` and `qwc -= len` before vifDirectSend; here
- *    sched1 sinks them past it. A `do {} while (0)` around the send stops that
- *    but costs more elsewhere (score about 5000).
- *  - `return;` under `flags & 4` fills its delay slot with `ld ra`; the disc
- *    has `flush = 1` there.
- *  - One extra reload around the TEX0 words; stack slots of the flags&4, dbw
- *    and w temporaries are rotated; several spill reloads use other registers.
- * Ruled out: #pragma nosched (12000+); other spots for `y += rows`, a `for`
- * with it as the increment; u32 len/y/qwc; levers' further gains change
- * behaviour. The permuter reached 2443 only with a variable holding the shift
- * count 30 and `h` holding the 0x3F mask, at 1632 bytes; not kept.
+ * What the match depends on:
+ *  - thTexRowsByteSize takes the number of rows too: min(left, rows) stays in
+ *    its argument register. That moved `y += rows`, `qwc -= len` before the send.
+ *  - Register qwords store the address first, then the value; the upload's GIF
+ *    tag stores the value first.
+ *  - `flush = 1` comes before the test of `flags & 4` (it fills the delay slot).
+ *  - TEX0's high word ends in `csa << 24` with csa just set to 0: combine folds
+ *    it away last, which groups the other terms as on the disc. Likewise
+ *    `(th & 3) << 30` last in the low word.
+ *  - csa = 0 stands in both branches that recognise a paletted format. Set in
+ *    one place it is moved next to its use and takes another register.
  */
-#include "common.h"
+/* The renderer: making a texture the one the GS draws with. */
+#include "th_render.h"
 
-typedef struct  {
+typedef struct {
     u32 id;
-    u8 pad4[0x14];
+    u8 unk4[0x14];
     u16 gbix;
-    u16 format;
-    s32 group;
-    u8 pad20[0x14];
-    s32 loaded;
+    u16 format; /* the high byte is the PVR category */
+    s32 type;
+    u8 unk20[0x14];
+    s32 loaded; /* its address in GS memory, 0 if it has to be uploaded */
 } Tex;
-typedef struct  {
-    s32 unk0;
+
+typedef struct {
+    u32 id;
     void *data;
     s32 size;
-} Image;
-typedef struct  {
-    union  {
-        u64 d;
-        u32 w[2];
-    } lo;
-    u64 reg;
-} Qword;
+} ThTexBuffer;
+
 extern u32 thTexBoundId;
-extern s32 thTexWorkGsAddr;
 extern u32 thTexBoundClut;
+extern s32 thTexWorkGsAddr;
 extern s32 njTexClamp;
 extern s32 njTexShadingMode;
-extern s32 thTexTypeToPsm();
-extern Image *thTexBufferFind(u32);
+extern s32 thTexTypeToPsm(s32);
+extern ThTexBuffer *thTexBufferFind(u32);
 extern s32 thTexWidth(void *);
 extern s32 thTexHeight(void *);
-extern u32 thTexRowsByteSize(Tex *);
-extern void vifDirectSend(Qword *, s32);
+extern u32 thTexRowsByteSize(Tex *, s32);
+extern void vifDirectSend(ThQword *, s32);
 extern void vifDirectBegin(void);
 extern void vifDirectSetCount(s32);
 extern void vifDirectEnd(void);
@@ -65,19 +50,23 @@ extern void vifAddRefTag(void *, s32);
 extern void vifAddCntTag(void);
 extern s32 thTex_Get_ClutPt(s32, s32);
 extern void thPaletteUpload(s32, s32);
-extern void th_alphablend(Qword *);
+extern void th_alphablend(ThQword *);
 
-static inline u32 imin(s32 a, s32 b) {
-    if (a < b) return a;
-    return b;
-}
-#define PUT(value, address) \
-    pkt[n].lo.d = (value);   \
-    pkt[n].reg = (address);  \
+/* write one quadword of the packet; PUTR stores the address first */
+#define PUT(V, A)        \
+    pkt[n].d[0] = (V);   \
+    pkt[n].d[1] = (A);   \
+    n++
+#define PUTR(V, A)       \
+    pkt[n].d[1] = (A);   \
+    pkt[n].d[0] = (V);   \
     n++
 
-s32 thTexBind(Tex *t, Qword *pkt, s32 *pos, u32 clut, s32 flags) {
-    Image *img;
+/* Put a texture's registers in pkt and send it, first uploading the texture if
+ * it is not in GS memory. flags: 1 always modulate (TFX 0),
+ * 2 bilinear filter, 4 only upload. Returns 0 if there is no such texture. */
+s32 thTexBind(Tex *t, ThQword *pkt, s32 *pos, u32 clut, s32 flags) {
+    ThTexBuffer *img;
     s32 n;
     s32 tw;
     s32 th;
@@ -99,7 +88,7 @@ s32 thTexBind(Tex *t, Qword *pkt, s32 *pos, u32 clut, s32 flags) {
     s32 wmt;
 
     n = *pos;
-    psm = thTexTypeToPsm(t->group);
+    psm = thTexTypeToPsm(t->type);
     tfx = 0;
     clutBits = 0;
     if (t->loaded == 0) {
@@ -143,18 +132,15 @@ s32 thTexBind(Tex *t, Qword *pkt, s32 *pos, u32 clut, s32 flags) {
         while (qwc > 0) {
             s32 len;
 
-            csa = 0;
             PUT(0x1000000000000004, 0xE);
-            pkt[n].lo.d = ((u64)dbw << 16) | ((u64)psm << 24) | ((u64)(u32)dbp << 32) | ((u64)dbw << 48) | ((u64)psm << 56);
-            pkt[n].reg = 0x50;
-            n++;
-            PUT(((u64)y << 16) | ((u64)y << 48), 0x51);
-            PUT((u64)w | ((u64)imin(left, rows) << 32), 0x52);
-            PUT(0, 0x53);
-            len = (thTexRowsByteSize(t) + 15) >> 4;
+            PUTR(((u64)dbw << 16) | ((u64)psm << 24) | ((u64)(u32)dbp << 32) | ((u64)dbw << 48) | ((u64)psm << 56), 0x50);
+            PUTR(((u64)y << 16) | ((u64)y << 48), 0x51);
+            PUTR((u64)w | ((u64)(u32)(left < rows ? left : rows) << 32), 0x52);
+            PUTR(0, 0x53);
+            len = (thTexRowsByteSize(t, left < rows ? left : rows) + 15) >> 4;
             y += rows;
-            pkt[n].lo.d = (len | 0x8000) | ((u64)0x8000 << 44);
-            pkt[n].reg = 0;
+            pkt[n].d[0] = (len | 0x8000) | ((u64)0x8000 << 44);
+            pkt[n].d[1] = 0;
             qwc -= len;
             vifDirectSend(pkt, n + 1);
             n = 0;
@@ -167,18 +153,20 @@ s32 thTexBind(Tex *t, Qword *pkt, s32 *pos, u32 clut, s32 flags) {
             vifAddCntTag();
             data += len * 16;
         }
+        flush = 1;
         if (flags & 4) {
             return;
         }
-        flush = 1;
     }
     paletted = 0;
     if ((t->format & 0x7F00) == 0x500 || (t->format & 0x7F00) == 0x600) {
         psm = 0x14;
         paletted = 1;
+        csa = 0;
     } else if ((t->format & 0x7F00) == 0x700 || (t->format & 0x7F00) == 0x800) {
         psm = 0x13;
         paletted = 1;
+        csa = 0;
     }
     if (paletted) {
         s32 cbp;
@@ -189,13 +177,15 @@ s32 thTexBind(Tex *t, Qword *pkt, s32 *pos, u32 clut, s32 flags) {
         flush = 1;
         cbp = thTex_Get_ClutPt(psm, clut);
         thPaletteUpload(psm, clut);
-        clutBits = (cbp << 5) | ((csa << 24) | 0x20000000);
+        clutBits = (cbp << 5) | ((csa << 24) | (1 << 29));
     }
     nloop = 7;
-    if (!flush) nloop = 6;
-    PUT((nloop | 0x8000) | ((u64)0x8000 << 45), 0xE);
+    if (!flush) {
+        nloop = 6;
+    }
+    PUTR((nloop | 0x8000) | ((u64)0x8000 << 45), 0xE);
     if (flush) {
-        PUT(0, 0x3F);
+        PUTR(0, 0x3F);
     }
     th_alphablend(&pkt[n++]);
     if (njTexShadingMode == 3 || njTexShadingMode == 1) {
@@ -203,12 +193,13 @@ s32 thTexBind(Tex *t, Qword *pkt, s32 *pos, u32 clut, s32 flags) {
     } else if (njTexShadingMode == 0 || njTexShadingMode == 2) {
         tfx = 0;
     }
-    pkt[n].reg = 6;
-    pkt[n].lo.w[0] = dbp | ((dbw & 0x3F) << 14) | ((psm & 0x3F) << 20) | ((tw & 0xF) << 26) | (th << 30);
+    csa = 0;
     if (flags & 1) {
         tfx = 0;
     }
-    pkt[n].lo.w[1] = ((th >> 2) & 3) | (tfx << 3) | clutBits | 4;
+    pkt[n].d[1] = 6;
+    pkt[n].w[1] = ((th >> 2) & 3) | (1 << 2) | (tfx << 3) | clutBits | (csa << 24);
+    pkt[n].w[0] = dbp | ((dbw & 0x3F) << 14) | ((psm & 0x3F) << 20) | ((tw & 0xF) << 26) | ((th & 3) << 30);
     n++;
     if (flags & 2) {
         min = 1;
@@ -217,17 +208,15 @@ s32 thTexBind(Tex *t, Qword *pkt, s32 *pos, u32 clut, s32 flags) {
         min = 0;
         mag = 0;
     }
-    pkt[n].lo.w[0] = 1 | (mag << 5) | (min << 6);
-    pkt[n].lo.w[1] = 0;
-    pkt[n].reg = 0x14;
+    pkt[n].w[0] = 1 | (mag << 5) | (min << 6);
+    pkt[n].d[1] = 0x14;
+    pkt[n].w[1] = 0;
     n++;
-    pkt[n].reg = 0x3B;
-    pkt[n].lo.w[1] = 0x80;
-    pkt[n].lo.w[0] = 0;
+    pkt[n].d[1] = 0x3B;
+    pkt[n].w[1] = 0x80;
+    pkt[n].w[0] = 0;
     n++;
-    pkt[n].reg = 0x49;
-    pkt[n].lo.d = 0;
-    n++;
+    PUTR(0, 0x49);
     if (njTexClamp == 3) {
         wms = 1;
         wmt = 1;
@@ -241,9 +230,9 @@ s32 thTexBind(Tex *t, Qword *pkt, s32 *pos, u32 clut, s32 flags) {
         wms = 0;
         wmt = 0;
     }
-    pkt[n].lo.w[0] = wms | (wmt << 2);
-    pkt[n].lo.w[1] = 0;
-    pkt[n].reg = 8;
+    pkt[n].w[0] = wms | (wmt << 2);
+    pkt[n].w[1] = 0;
+    pkt[n].d[1] = 8;
     vifDirectSend(pkt, n + 1);
     *pos = 0;
     return 1;

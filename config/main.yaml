@@ -124,7 +124,7 @@ segments:
       - [0x022630, c, th_tex_buffer]
       - [0x022B68, c, th_tex_load]
       - [0x0233B0, c, th_tex_image]
-      - [0x023E40, asm, 273E40]
+      - [0x023E40, c, th_tex_bind]
       - [0x024490, c, th_palette]
       - [0x0245D8, c, th_tex_debug]
       - [0x024B18, c, iop]
