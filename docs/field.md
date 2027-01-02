@@ -189,7 +189,7 @@ Start-up, the debug menu, messages and text, sound, and the field menu.
 | 1781D8–178DD0 | `debug_light_test` | a light circling the leader |
 | 178DD0–179D28 | `debug_menu` | the debug menus |
 | 179D28–17B0D8 | `debug_camera_page` | the camera page |
-| 17B0D8–17BA88 | `debug_perf_page`, `debug_program_page` | performance; calling up the other programs |
+| 17B0D8–17C798 | `debug_pages` | performance; calling up the other programs; jumping to a map |
 | 17C798–17CC48 | `debug_disp_page` | switches for what is drawn |
 | 17CC48–17ED68 | `debug_system_pages` | disc, effects, party, errors, the Ninja library's menu, frame times |
 | 17ED68–181510 | `debug_light_page`, `debug_sound_page` | editing lights; sounds |

@@ -1,18 +1,6 @@
-/* PARKED: DebugMapJumpPage at score 555 (3340 bytes, disc 3340, .rodata matches).
- * DebugPerformancePage and DebugProgramCallPage, above it, score 0: the three are
- * one original file (the cursor mark STR_0023C508 is a literal the performance
- * page emits and the other two reuse). In one file the literals' numbering is
- * right without NUMBER_STRINGS (the function alone scored 710).
- *
- * What is left in DebugMapJumpPage: which register reload takes for some spilled
- * `lui`s (v0/v1/a0/a2), one -1 in the first list (`n / 8` should share s4, the
- * loop's) and the operand registers of the second list's id compare.
- *
- * Ruled out here: plain njPrint for the D_00236534 print (1120), -1 for `none`
- * (1205), `while (found != -1)` alone (1085), without `#pragma oldas` (1055),
- * NUMBER_STRINGS 0-700, swapping the compare's operands (565), structs for the
- * variables. Reload's spill registers are v0/v1/a2; the disc also uses a0, which
- * with -1 in place of `none` would explain the head of the function. */
+/* The debug menu's performance, program call and map jump pages. The three are
+ * one original file: the cursor mark is a literal the performance page emits and
+ * the other two reuse. */
 #pragma oldas
 #include "common.h"
 #include "field_debug.h"
@@ -270,13 +258,15 @@ char *NoteLogNameGet(s32 value);
 
 void DebugMapJumpPage(void) {
     s32 showStep = 0;
-    if (gFieldPad->held & 0x200) {
-        if (!(gFieldPad->held & 0x10000)) {
+    s32 pressed;
+    s32 id;
+    if (gFieldPad->held & PAD_Y) {
+        if (!(gFieldPad->held & PAD_TRIGGER_R)) {
             if (D_00236534 != 2) {
-                if (gFieldPad->pressed & 0x10) {
+                if (gFieldPad->pressed & PAD_UP) {
                     D_00236528--;
                 }
-                if (gFieldPad->pressed & 0x20) {
+                if (gFieldPad->pressed & PAD_DOWN) {
                     D_00236528++;
                 }
                 if (D_00236528 >= 6) {
@@ -288,10 +278,11 @@ void DebugMapJumpPage(void) {
             }
             if (D_00236528 == 0) {
                 D_00236530 = 0;
-                if (gFieldPad->pressed & 0x40) {
+                pressed = gFieldPad->pressed;
+                if (pressed & PAD_LEFT) {
                     D_00236534--;
                 }
-                if (gFieldPad->pressed & 0x80) {
+                if (pressed & PAD_RIGHT) {
                     D_00236534++;
                 }
                 if (D_00236534 >= 3) {
@@ -313,12 +304,12 @@ void DebugMapJumpPage(void) {
                 break;
             }
             D_00236530 = 3;
-            if (gFieldPad->held & 0x10000) {
+            if (gFieldPad->held & PAD_TRIGGER_R) {
                 showStep++;
-                if (gFieldPad->pressed & 0x40) {
+                if (gFieldPad->pressed & PAD_LEFT) {
                     D_002458D4 <<= 4;
                 }
-                if (gFieldPad->pressed & 0x80) {
+                if (gFieldPad->pressed & PAD_RIGHT) {
                     D_002458D4 >>= 4;
                 }
                 if (D_002458D4 <= 0) {
@@ -327,20 +318,20 @@ void DebugMapJumpPage(void) {
                 if (D_002458D4 >= 0x1001) {
                     D_002458D4 = 0x1000;
                 }
-                if (gFieldPad->pressed & 0x10) {
+                if (gFieldPad->pressed & PAD_UP) {
                     D_002458D0 += D_002458D4;
                 }
-                if (gFieldPad->pressed & 0x20) {
+                if (gFieldPad->pressed & PAD_DOWN) {
                     D_002458D0 -= D_002458D4;
                 }
                 D_002458D0 = (u16) D_002458D0;
             } else {
                 s32 moved = 0;
-                if (gFieldPad->pressed & 0x80) {
+                if (gFieldPad->pressed & PAD_RIGHT) {
                     moved = 1;
                     D_0023653C++;
                 }
-                if (gFieldPad->pressed & 0x40) {
+                if (gFieldPad->pressed & PAD_LEFT) {
                     moved++;
                     D_0023653C--;
                 }
@@ -361,12 +352,12 @@ void DebugMapJumpPage(void) {
             switch (D_00236528) {
             case 1:
                 D_00236530 = 1;
-                if (gFieldPad->held & 0x10000) {
+                if (gFieldPad->held & PAD_TRIGGER_R) {
                     showStep++;
-                    if (gFieldPad->pressed & 0x40) {
+                    if (gFieldPad->pressed & PAD_LEFT) {
                         D_002458D4 <<= 4;
                     }
-                    if (gFieldPad->pressed & 0x80) {
+                    if (gFieldPad->pressed & PAD_RIGHT) {
                         D_002458D4 >>= 4;
                     }
                     if (D_002458D4 <= 0) {
@@ -375,19 +366,19 @@ void DebugMapJumpPage(void) {
                     if (D_002458D4 >= 0x1001) {
                         D_002458D4 = 0x1000;
                     }
-                    if (gFieldPad->pressed & 0x10) {
+                    if (gFieldPad->pressed & PAD_UP) {
                         D_00245894 += D_002458D4;
                     }
-                    if (gFieldPad->pressed & 0x20) {
+                    if (gFieldPad->pressed & PAD_DOWN) {
                         D_00245894 -= D_002458D4;
                     }
                     D_00245894 = (u16) D_00245894;
                 } else {
                     D_00245890 = FieldMapListNearestIndex(D_00245894);
-                    if (gFieldPad->pressed & 0x80) {
+                    if (gFieldPad->pressed & PAD_RIGHT) {
                         D_00245890++;
                     }
-                    if (gFieldPad->pressed & 0x40) {
+                    if (gFieldPad->pressed & PAD_LEFT) {
                         D_00245890--;
                     }
                     if (D_00245890 < 0) {
@@ -403,10 +394,10 @@ void DebugMapJumpPage(void) {
                 u8 *flag = gSaveTimeOfDayPtr;
                 s32 value = *flag;
                 D_00236530 = 4;
-                if (gFieldPad->pressed & 0x80) {
+                if (gFieldPad->pressed & PAD_RIGHT) {
                     value++;
                 }
-                if (gFieldPad->pressed & 0x40) {
+                if (gFieldPad->pressed & PAD_LEFT) {
                     value--;
                 }
                 if (value >= 4) {
@@ -431,21 +422,21 @@ void DebugMapJumpPage(void) {
         case 1:
             if (D_00236528 == 1) {
                 D_00236530 = 1;
-                if (gFieldPad->held & 0x10000) {
+                if (gFieldPad->held & PAD_TRIGGER_R) {
                     showStep++;
-                    if (gFieldPad->pressed & 0x40) {
+                    if (gFieldPad->pressed & PAD_LEFT) {
                         D_00245894 -= 0x100;
                     }
-                    if (gFieldPad->pressed & 0x80) {
+                    if (gFieldPad->pressed & PAD_RIGHT) {
                         D_00245894 += 0x100;
                     }
                     D_00245894 = (u16) D_00245894;
                 } else {
                     D_00245890 = FieldMapListNearestIndex(D_00245894);
-                    if (gFieldPad->pressed & 0x80) {
+                    if (gFieldPad->pressed & PAD_RIGHT) {
                         D_00245890++;
                     }
-                    if (gFieldPad->pressed & 0x40) {
+                    if (gFieldPad->pressed & PAD_LEFT) {
                         D_00245890--;
                     }
                     if (D_00245890 < 0) {
@@ -468,17 +459,17 @@ void DebugMapJumpPage(void) {
         case 2:
             if (D_00236538 == (-1)) {
                 D_00236528 = 0;
-                if (gFieldPad->pressed & 0x20) {
+                if (gFieldPad->pressed & PAD_DOWN) {
                     D_00236528 = 1;
                     D_00236538 = 0;
                 }
             } else {
                 D_00236528 = 1;
                 D_00236530 = 0x32;
-                if (gFieldPad->pressed & 0x400) {
+                if (gFieldPad->pressed & PAD_X) {
                     D_0023652C--;
                 }
-                if (gFieldPad->pressed & 0x10000) {
+                if (gFieldPad->pressed & PAD_TRIGGER_R) {
                     D_0023652C++;
                 }
                 if (D_0023652C < 0) {
@@ -488,23 +479,23 @@ void DebugMapJumpPage(void) {
                     D_0023652C = 2;
                 }
                 if (D_0023652C != 2) {
-                    if (gFieldPad->pressed & 0x40) {
+                    if (gFieldPad->pressed & PAD_LEFT) {
                         D_00236538--;
                     }
-                    if (gFieldPad->pressed & 0x80) {
+                    if (gFieldPad->pressed & PAD_RIGHT) {
                         D_00236538++;
                     }
-                    if (gFieldPad->pressed & 0x10) {
+                    if (gFieldPad->pressed & PAD_UP) {
                         D_00236538 -= 8;
                     }
-                    if (gFieldPad->pressed & 0x20) {
+                    if (gFieldPad->pressed & PAD_DOWN) {
                         D_00236538 += 8;
                     }
                 } else {
-                    if (gFieldPad->pressed & 0x80) {
+                    if (gFieldPad->pressed & PAD_RIGHT) {
                         D_002458C0++;
                     }
-                    if (gFieldPad->pressed & 0x40) {
+                    if (gFieldPad->pressed & PAD_LEFT) {
                         D_002458C0--;
                     }
                     if (D_002458C0 < 0) {
@@ -534,10 +525,10 @@ void DebugMapJumpPage(void) {
         }
     }
     do {
-        if (gFieldPad->off & 0x200) {
+        if (gFieldPad->off & PAD_Y) {
             break;
         }
-        if (!(gFieldPad->pressed & 2)) {
+        if (!(gFieldPad->pressed & PAD_B)) {
             break;
         }
         if (FieldGetState() == 1) {
@@ -558,7 +549,7 @@ void DebugMapJumpPage(void) {
     njPrint(0xA0002, STR_0023C750);
     njPrintC((D_00236530 + 5) | 0x10000, STR_0023C508);
     njPrint(0x20004, STR_0023C760, gFieldMap);
-    (*((s32(**)(s32, const char *, ...)) njPrintSlot))(0x20005, STR_0023C778, D_00236534);
+    njPrint(0x20005, STR_0023C778, D_00236534);
     if (showStep) {
         s32 digits = 0;
         s32 rest = D_002458D4;
@@ -585,16 +576,14 @@ void DebugMapJumpPage(void) {
         case 0: {
             s32 n = 0;
             s32 index = 0;
-            s32 none;
             s32 last = 0;
             s32 found;
             D_002458C4 = 0;
             D_002458C8 = 0;
-            none = -1;
             do {
                 found = FieldMapListGet(index);
-                if (found != none) {
-                    s32 id = FieldMapListGet(index);
+                if (found != (-1)) {
+                    id = FieldMapListGet(index);
                     if ((last & 0xFF00) != (id & 0xFF00)) {
                         last = id;
                         if (n == D_00236538) {
@@ -609,7 +598,7 @@ void DebugMapJumpPage(void) {
                     }
                 }
                 index++;
-            } while (found != none);
+            } while (found != (-1));
             njPrintColor(0xFFC0C0C0);
             break;
         }
@@ -622,8 +611,8 @@ void DebugMapJumpPage(void) {
             do {
                 found = FieldMapListGet(index);
                 if (found != (-1)) {
-                    s32 id = FieldMapListGet(index);
-                    if ((id & 0xFF00) == (D_002458C4 & 0xFF00)) {
+                    id = FieldMapListGet(index);
+                    if ((D_002458C4 & 0xFF00) == (id & 0xFF00)) {
                         if (n == D_00236538) {
                             njPrintColor(0xFFC00000);
                             D_00245894 = id;
