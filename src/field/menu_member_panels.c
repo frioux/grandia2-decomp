@@ -1,12 +1,4 @@
-/* Parked: score 290. Only the prologue differs: the disc keeps the lui of D_00240F80 in v0 and poly.num's
- * 4 in v1, and computes &tex into v1 after the 4 is stored; we get v0 and v1 the other way round.
- * The do/while(0) around poly.num = num is a scheduling lever, not believed to be original (without it
- * the best is 466, with num = 4 / poly.tex / anim / poly.col / poly.p / poly.num and i, index set in the for).
- * Ruled out, none better: all statement orders; num as s32/u32/u8/s16 or a plain 4; declaration
- * initialisers for anim and num; an inline InitPoly (worse: arguments are evaluated first); compiler
- * cc 991111; #pragma nosched (far worse); empty do/while(0) barriers (310); 9 min of permuter.
- * From the cc1 dumps: the store of num follows the anim copy in the source, and the 4 must be born
- * before that copy in sched1 while &tex is born after the store. */
+/* The menu: a panel for each party member. */
 #include "common.h"
 #include "field_draw.h"
 #include "slots.h"
@@ -57,7 +49,7 @@ typedef struct {
     f32 b;
 } Argb;
 
-extern NJS_TEXANIM D_00240F80;
+extern NJS_TEXANIM gMenuPanelFaceAnim;
 extern Panel gMenuMemberPanels[];
 extern NJS_TEXLIST msgFaceTexList;
 extern NJS_TEXLIST gMenuTexList;
@@ -74,6 +66,7 @@ extern void MenuDrawGradientBox(Gradient *gradient);
 extern void MenuDrawNumber(s32 value, NJS_SPRITE *sprite, f32 pri, s32 arg2, u8 digits);
 extern void MemberRecalcStats(Chara *chara, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 
+/* each member's panel: the face, hit points, magic and skill points, and the element icons */
 void MenuDrawMemberPanels(void) {
     Chara chara;
     NJS_SPRITE sprite;
@@ -88,31 +81,26 @@ void MenuDrawMemberPanels(void) {
     s32 i;
     s32 index;
     f32 pri = -16.0f;
-    s32 num;
     s32 member;
     Record *record;
-    index = 0;
-    i = 0;
-    num = 4;
-    anim = D_00240F80;
-    do {
-        poly.num = num;
-    } while (0);
+
+    anim = gMenuPanelFaceAnim;
+    poly.num = 4;
     poly.col = colors;
     poly.p = points;
     poly.tex = tex;
     panel = gMenuMemberPanels;
     material.a = 1.0f;
-    material.r = (material.g = (material.b = 1.0f));
-    (*(void (**)(Argb *))njSetConstantMaterialSlot)(&material);
+    material.r = material.g = material.b = 1.0f;
+    njSetConstantMaterial((f32 *)&material);
     sprite.tlist = &gMenuTexList;
     sprite.ang = 0;
     sprite.sx = 1.0f;
     sprite.sy = 1.0f;
     sprite.p.z = 0.0f;
-    for (; i < gMenuMemberCount; i++, index++, panel++) {
+    for (i = 0, index = 0; i < gMenuMemberCount; i++, index++, panel++) {
         member = gMenuMembers[index];
-        ((s32 (*)(void *, void *, s32)) (*((s32 *) 0x1019A0)))(&chara, &gMembers[member], 0x6C);
+        memcpy(&chara, &gMembers[member], sizeof(Chara));
         MemberRecalcStats(&chara, 0, 0, 0, 3);
         sprite.tlist = &msgFaceTexList;
         sprite.tanim = &anim;
@@ -167,8 +155,7 @@ void MenuDrawMemberPanels(void) {
         } else {
             if (chara.status & 0x10) {
                 DrawSprite2D(&sprite, 4, pri, 0x22);
-            } else
-                if (chara.status & 1) {
+            } else if (chara.status & 1) {
                 DrawSprite2D(&sprite, 0, pri, 0x22);
             }
             sprite.p.x += 24.0f;

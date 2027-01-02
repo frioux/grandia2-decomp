@@ -4810,3 +4810,5 @@ gSaveSystemFlags6Ptr = 0x00236E58; // type:u32 the same for byte 6
 SetSkillBookLevelUp = 0x001C9D80; // raises a rank in an item's book of set skills (gSetSkillBookTable, gSetSkillTable), paid with the points of the skill's kind
 gMenuResistIconOrder = 0x00240E38; // type:u32 five icon numbers MenuDrawMemberElements copies to draw the five resistances in display order
 gMenuWindowPlaces = 0x002423B0; // type:u32 the places (width, height, x, y) MenuWindowsSetup gives each menu page's windows, like gShopWindowPlaces
+gShopFaceAnim = 0x00242870; // type:u32 the cell ShopDrawMemberCards copies and draws each member's face with (msgFaceTexList, texid = the member's place)
+gMenuPanelFaceAnim = 0x00240F80; // type:u32 the 64x64 sprite cell MenuDrawMemberPanels copies and draws each member's face with (texid set per member)

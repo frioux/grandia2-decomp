@@ -9408,3 +9408,5 @@ all D_01140880 _scePadActBuf [2][4] table of 64-byte ScePadActBuf blocks; scePad
 all D_003FEB50 _scePadAlignErrorStr printed by scePadPortOpen when the buffer address is not 64-byte aligned
 all D_003FEB80 _scePadOpenErrorStr printed by scePadPortOpen when the port is already open
 field D_002423B0 gMenuWindowPlaces the places (width, height, x, y) MenuWindowsSetup gives each menu page's windows; like gShopWindowPlaces
+field D_00242870 gShopFaceAnim the cell ShopDrawMemberCards copies and draws each member's face with (msgFaceTexList, texid = the member's place)
+field D_00240F80 gMenuPanelFaceAnim the 64x64 sprite cell MenuDrawMemberPanels copies and draws each member's face with (texid set per member)
