@@ -1,14 +1,25 @@
-/* Parked: score 115. Opens the picture of places, a step a frame. In the last loop the disc loads
- * the count of places a second time, before the loop, although nothing changed it (volatile here).
- * On the disc j is cleared before the test of the count, here behind it. Left over: the count's
- * address should get $a0 and the selected place $a2, and two float registers follow. From the
- * dumps: the address is a pseudo with no register that reload rebuilds in a free register and
- * inherits into the loop's head; $a0 holds the selected place here, so it takes $a1. Reload would
- * evict that if j (in $a1) were live at the count's load, but the first scheduling pass puts
- * `j = 0` after it wherever it is written (cleared before the test: 220). A walking copy of `open`
- * set ahead of the loop moves the place off $a0 but gives m $a2 (675). A plain for loop has both
- * loads up to the second cse pass, which makes the second a copy (625). Also no good: inline
- * search helpers, a second name for the count, do-while barriers round `j = 0`, levers, permuter. */
+/* Parked: score 70. Opens the picture of places, a step a frame. Only registers and the place of one
+ * load differ, all in the block before the last loop.
+ * - The disc loads the count of places twice, for the test and again before the loop, although nothing
+ *   changed it (volatile here). A plain for loop has both loads up to the second cse pass, which makes
+ *   the second a copy (635). Without volatile the two loads also survive if the variable tested is set
+ *   again before the loop: `if (places > 0) { places = 0; do ...` (80 with an empty do-while in front
+ *   of the test). The dead store is dropped, but cse no longer knows a register with the count.
+ * - Left over: gAreaMapSelected should be in $a2 and is in $a0. Everything else follows: reload hands
+ *   out $v1, $a0, $a3, $v1 in turn for the addresses of the selected place, the count, the list and
+ *   `open`, and takes $a1 when $a0 is busy. The selected place is allocated after the walking copy of
+ *   `open` ($a0) and j ($a1), so it gets $a2 if it conflicts with both: the copy of `open` would have
+ *   to be made before the last use of the selected place, its copy to $v1. loop.c emits the hoisted
+ *   load first and the walking pointer after it. In the for loop the tested count is live there too
+ *   and sits in $a0, which is why that one has $a2 right.
+ * - The do-while round the test is a barrier to the first scheduling pass, so the count is loaded after
+ *   the two pointers (the disc loads it before them). Without it the count is loaded in the right place
+ *   but the score is 115.
+ * No good: an explicit walking copy of `open` (the count takes $a2, 675), inline search helpers that
+ * return the index, with every order of arguments, or that do it all, outer loops that always break
+ * (520), gAreaMapPlaceCount volatile everywhere (265), `open` and `list` also used for the blocks of
+ * case 2 (they have the same registers there; no change), 16000 combinations of statement orders and do-while
+ * barriers, levers, permuter. */
 #include "common.h"
 #include "field_draw.h"
 #include "slots.h"
@@ -159,6 +170,7 @@ s32 AreaMapOpen(void) {
             s32 *open;
             s32 j;
             s32 m;
+            s32 places;
 
             list = gAreaMapPlaceList;
             open = gAreaMapPlaceOpen;
@@ -223,9 +235,23 @@ s32 AreaMapOpen(void) {
             gAreaMapCursorPhase = 0;
             gAreaMapCursor.base.x = gAreaMapCursor.target.x = gAreaMapCursor.trail[0].x = (gAreaMapSpots[ScriptVarRead(1, 0x102) & 0xF][gAreaMapSelected][0] - gMenuScroll.x) - zero;
             gAreaMapCursor.base.y = gAreaMapCursor.target.y = gAreaMapCursor.trail[0].y = (gAreaMapSpots[ScriptVarRead(1, 0x102) & 0xF][gAreaMapSelected][1] - gMenuScroll.y) - 80.0f;
-            list = gAreaMapPlaceList;
             open = gAreaMapPlaceOpen;
-            if (gAreaMapPlaceCount > 0) { m = *(volatile s32 *) &gAreaMapPlaceCount; j = 0; do { do { if (*list == gAreaMapSelected && open[j] != 0) { gAreaMapCursor.target.x = gAreaMapCursor.base.x = gAreaMapCursor.trail[0].x = gAreaMapCursor.trail[0].x + gAreaMapPlaceSides[j] * 6; break; } list++; j++; } while (j < m); } while (0); }
+            list = gAreaMapPlaceList;
+            j = 0;
+            places = gAreaMapPlaceCount;
+            do {
+                if (places > 0) {
+                    m = *(volatile s32 *) &gAreaMapPlaceCount;
+                    do {
+                        if (*list == gAreaMapSelected && open[j] != 0) {
+                            gAreaMapCursor.target.x = gAreaMapCursor.base.x = gAreaMapCursor.trail[0].x = gAreaMapCursor.trail[0].x + gAreaMapPlaceSides[j] * 6;
+                            break;
+                        }
+                        list++;
+                        j++;
+                    } while (j < m);
+                }
+            } while (0);
         for (i = 1; i < 16; i++) {
             gAreaMapCursor.trail[i].x = gAreaMapCursor.trail[0].x;
             gAreaMapCursor.trail[i].y = gAreaMapCursor.trail[0].y;
