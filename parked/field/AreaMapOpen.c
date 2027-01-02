@@ -1,9 +1,14 @@
 /* Parked: score 115. Opens the picture of places, a step a frame. In the last loop the disc loads
  * the count of places a second time, before the loop, although nothing changed it (volatile here).
- * On the disc j is cleared before the test of the count, here behind it: cleared before, it is allocated
- * after the count (125). The count's address should get $a0 and the selected place $a2, and the two
- * float registers of the y before it follow. A plain for loop has both loads up to the second cse pass,
- * which makes the second a copy (625). */
+ * On the disc j is cleared before the test of the count, here behind it. Left over: the count's
+ * address should get $a0 and the selected place $a2, and two float registers follow. From the
+ * dumps: the address is a pseudo with no register that reload rebuilds in a free register and
+ * inherits into the loop's head; $a0 holds the selected place here, so it takes $a1. Reload would
+ * evict that if j (in $a1) were live at the count's load, but the first scheduling pass puts
+ * `j = 0` after it wherever it is written (cleared before the test: 220). A walking copy of `open`
+ * set ahead of the loop moves the place off $a0 but gives m $a2 (675). A plain for loop has both
+ * loads up to the second cse pass, which makes the second a copy (625). Also no good: inline
+ * search helpers, a second name for the count, do-while barriers round `j = 0`, levers, permuter. */
 #include "common.h"
 #include "field_draw.h"
 #include "slots.h"
