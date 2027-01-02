@@ -1,4 +1,13 @@
-/* score 375: the flags of the mesh and of the material sit in each other's register (a1 and a0), and the packet address is made after the 64-bit tag in the last loop. */
+/* score 320. Left: in the three strip loops the primitive's type (disc v1) and the "n < 70" test
+   (disc v0) sit in each other's register; the inline helper's slot folds into the packet address; in the
+   last (box) loop the disc makes the packet address before the 64-bit tag, here it is the other way.
+   Found: the tag is written by an inline function: its own mode/flags locals put those in the disc's
+   registers. One helper per slot (d[4] and d[2] written literally) gives the disc's address form but
+   scores 405 (a lower score does not show it). A macro with mode and kind local to its block is the
+   same 405; with them at function level (375) mode and flags swap. Ruled out for the v0/v1 pair:
+   declaration and statement order, other spellings of the prim choice and of n, bitfields, n computed
+   by a helper, levers (4000), permuter (12000). For the box loop: casts through u64 * break the loop
+   (j not reversed); a Packet * local or an inline store helper changes nothing or scores worse. */
 #include "common.h"
 
 typedef struct {
@@ -128,24 +137,21 @@ extern void thEntryDrawPrimitive(Model *, s32);
 #define SG(c) ((c) << 16 >> 24)
 #define SB(c) ((c) << 24 >> 24)
 #define C 0.00392157f
-/* The tag of a strip piece of at most 70 vertices. */
-#define TAG(slot) { \
-    n = left; \
-    if (left >= 70) { \
-        n = 70; \
-    } \
-    kind = mesh->prim; \
-    kind &= 7; \
-    flags = mesh->flags; \
-    other = kind | 8; \
-    kind |= 0x18; \
-    prim = flags & 2 ? kind : other; \
-    if (flags & 4) { \
-        prim |= 0x40; \
-    } \
-    mode = m->flags & 2; \
-    thEntryDrawPacket.d[slot] = (n | 0x8000) | (1UL << 46) \
-        | (mode ? (u64)(prim | 0x20) << 47 : (u64)prim << 47) | (3UL << 60); }
+/* Write the GIF tag of a strip piece of n vertices into the packet. */
+static inline void setStripTag(Model *m, Mesh *mesh, s32 n, s32 slot) {
+    s32 prim;
+    s32 kind = mesh->prim & 7;
+    s32 flags = mesh->flags;
+    s32 other = kind | 8;
+
+    kind |= 0x18;
+    prim = flags & 2 ? kind : other;
+    if (flags & 4) {
+        prim |= 0x40;
+    }
+    thEntryDrawPacket.d[slot] = (n | 0x8000) | (1UL << 46)
+        | (m->flags & 2 ? (u64)(prim | 0x20) << 47 : (u64)prim << 47) | (3UL << 60);
+}
 
 /* Draw one queued entry: its lights, matrix and colours, then its strips. */
 void thEntryDraw(Model *m, s32 clip) {
@@ -158,11 +164,6 @@ void thEntryDraw(Model *m, s32 clip) {
     s32 j;
     s32 left;
     s32 n;
-    s32 prim;
-    s32 kind;
-    s32 other;
-    s32 mode;
-    s32 flags;
     f32 *p;
     u32 c0, c1, c2;
     s32 c3;
@@ -402,7 +403,11 @@ void thEntryDraw(Model *m, s32 clip) {
             thEntryDrawPacket.i[6] = lit;
             thEntryDrawPacket.d[5] = 0x412;
             while (left > 0) {
-                TAG(4);
+                n = left;
+                if (left >= 70) {
+                    n = 70;
+                }
+                setStripTag(m, mesh, n, 4);
                 SEND_STRIP(3, v, n * 3);
                 left += 3 - n;
                 v += n * 0x30 - 0x90;
@@ -425,7 +430,11 @@ void thEntryDraw(Model *m, s32 clip) {
             thEntryDrawPacket.f[2] = sign;
             thEntryDrawPacket.d[3] = 0x412;
             while (left > 0) {
-                TAG(2);
+                n = left;
+                if (left >= 70) {
+                    n = 70;
+                }
+                setStripTag(m, mesh, n, 2);
                 SEND_STRIP(2, v, n * 3);
                 left += 3 - n;
                 v += n * 0x30 - 0x90;
@@ -448,7 +457,11 @@ void thEntryDraw(Model *m, s32 clip) {
             thEntryDrawPacket.f[2] = sign;
             thEntryDrawPacket.d[3] = 0x412;
             while (left > 0) {
-                TAG(2);
+                n = left;
+                if (left >= 70) {
+                    n = 70;
+                }
+                setStripTag(m, mesh, n, 2);
                 SEND_STRIP(2, data, n * 2);
                 left += 3 - n;
                 data += (n - 3) * 0x20;
