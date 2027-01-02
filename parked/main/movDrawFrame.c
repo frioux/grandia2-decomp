@@ -1,4 +1,15 @@
-/* score 2890: the disc keeps the address of the packet buffer out of registers in the loops and has three saved registers and two stack slots more; order of the 0x14 packet. */
+/* score 1630: same frame, saved registers and size (2444) as the disc; left are
+ * registers, the loads of movDrawColor (the disc takes them all, after the first,
+ * from one base register) and the head of the column loop.
+ * What closes most of the gap: pointers to movDrawColor and its rows next to
+ * direct indexing. Their pseudos add the pressure that spills j+1 and keeps the
+ * packet buffer's address out of a register. The disc saves s5-s7 without using
+ * them, so there the pointers' loads were presumably folded into the base
+ * register; no form found does that.
+ * Ruled out: inline SEND/VEC/colour/PUT helpers, block-local n, cursor-style
+ * PUT/VEC, other j loops, cc 991111, nosched, G: 8, row pointers declared in one
+ * place. Permuter results below 1170 with rows read through these pointers
+ * changed behaviour (a lost p++, colour read before it was set): check any. */
 #include "common.h"
 
 typedef union {
@@ -42,12 +53,17 @@ extern void vifAddCntTag(void);
 /* Upload the decoded picture in columns of 16 pixels and draw each as a sprite. */
 void movDrawFrame(u8 *image, s32 width, s32 height) {
     Qword *p;
+    s32 (*color)[4];
+    s32 *row0;
+    s32 *row1;
+    s32 *row2;
+    s32 *row3;
     s32 columns = width >> 4;
     s32 rows = height >> 4;
     s32 z;
     s32 i, j, k;
     s32 n;
-    u64 test;
+    u64 tex1;
     u32 base;
     u32 bw;
     u32 psm;
@@ -90,6 +106,7 @@ void movDrawFrame(u8 *image, s32 width, s32 height) {
         p->reg.address = 0x47;
         p++;
     }
+    tex1 = 0x60;
     PUT(1, 0x1A);
     switch (movBlendMode) {
     default:
@@ -105,7 +122,7 @@ void movDrawFrame(u8 *image, s32 width, s32 height) {
         PUT(0x44, 0x42);
         break;
     }
-    PUT(0x60, 0x14);
+    PUT(tex1, 0x14);
     n = p - movDrawPacket;
     vifAddFlusha();
     vifDirectBegin();
@@ -132,29 +149,34 @@ void movDrawFrame(u8 *image, s32 width, s32 height) {
                 image += 0x400;
                 vifAddCntTag();
             }
+            color = movDrawColor;
             p = movDrawPacket;
             PUT(2 | (1UL << 60), 0xE);
             PUT(0, 0x3F);
             PUT((u64)base | ((u64)bw << 14) | ((u64)psm << 20) | (10UL << 26) | (10UL << 30) | (1UL << 34), 6);
             PUT((0xC0AE4000UL << 32) | 1, 0x413413413413UL);
             VEC(movFloatToFixed4(0.5f), 8, 0, 0);
-            VEC(movDrawColor[0][0], movDrawColor[0][1], movDrawColor[0][2], movDrawColor[0][3]);
+            row1 = color[1];
+            row0 = color[0];
+            VEC(movDrawColor[0][0], row0[1], color[0][2], color[0][3]);
+            row2 = color[2];
             VEC(movFloatToFixed4(left + i * 16.0f * sx), movFloatToFixed4(top + j * 16 * sy * rows), z, 0);
             VEC(movFloatToFixed4(EDGE), 8, 0, 0);
-            VEC(movDrawColor[1][0], movDrawColor[1][1], movDrawColor[1][2], movDrawColor[1][3]);
+            VEC(color[1][0], color[1][1], row1[2], movDrawColor[1][3]);
             x = left + i * 16.0f * sx;
             VEC(movFloatToFixed4(x + sx * 16.0f), movFloatToFixed4(y = top + j * 16 * sy * rows), z, 0);
             VEC(movFloatToFixed4(0.5f), rows << 8, 0, 0);
-            VEC(movDrawColor[2][0], movDrawColor[2][1], movDrawColor[2][2], movDrawColor[2][3]);
+            VEC(movDrawColor[2][0], movDrawColor[2][1], row2[2], movDrawColor[2][3]);
+            row3 = color[3];
             VEC(movFloatToFixed4(x), movFloatToFixed4(y) + movFloatToFixed4(sy * 16.0f * rows), z, 0);
             VEC(movFloatToFixed4(EDGE), rows << 8, 0, 0);
-            VEC(movDrawColor[3][0], movDrawColor[3][1], movDrawColor[3][2], movDrawColor[3][3]);
+            VEC(color[3][0], movDrawColor[3][1], color[3][2], row3[3]);
             VEC(movFloatToFixed4(left + i * 16.0f * sx + sx * 16.0f), movFloatToFixed4(top + j * 16 * sy * rows) + movFloatToFixed4(sy * 16.0f * rows), z, 0);
             SEND();
         }
     }
     p = movDrawPacket;
     PUT(1 | 0x8000 | (1UL << 60), 0xE);
-    PUT(0, 0x7F);
+    PUTR(0, 0x7F);
     SEND();
 }
