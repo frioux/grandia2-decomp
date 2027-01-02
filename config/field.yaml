@@ -144,7 +144,7 @@ segments:
       - [0x062A18, c, chr_tenant_ai]
       - [0x0637F8, c, map_wall]
       - [0x0638F8, c, map_coll]
-      - [0x065DC8, asm, 1DDDC8]
+      - [0x065DC8, c, map_border_slide]
       - [0x065F58, c, map_coll_resolve]
       - [0x066358, asm, 1DE358]
       - [0x066580, c, map_coll_poly]

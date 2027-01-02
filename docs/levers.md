@@ -696,6 +696,7 @@ the first group before anything else.
 | stores to a structure after a call leave in another order and the scheduler will not move them | the buffer read beside them is a union, whose members alias everything: read it through a plain struct, and give the fields the pointer types that make the right stores alias (`scePadPortOpen`, 220 to 0) |
 | a value stays in an argument register where the disc frees it | a message printed on that path takes the value as an argument (`__th_PolygonEntry`, 220 to 0) |
 | hand-translated assembly: a pointer's register priority is too low and a tail is scheduled another way | write every load and pointer step of the original sequence, dead ones included, as a matching sibling block has them; the compiler drops them but the scheduler and allocator have counted them (`func_002714B0`, 375 to 0) |
+| a zero (or other constant) holder is in an unexpected float register, or saved registers are one off | an unused float test before the initialisation (`if (x < 0.0f) { x = -x; }` on a value nothing reads): it leaves no code, but its constant lives in several blocks until `jump2`, so the global allocation places it (`MapBorderSlide`, 10 to 0) |
 
 `tools/fast/check.py` takes many files at once (thousands a run, about 600 a second without `--diff`):
 write every combination to a file of its own in `build/` and sort the scores when `variants.py`, which
