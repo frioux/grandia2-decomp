@@ -106,7 +106,7 @@ segments:
       - [0x019700, c, th_draw_init]
       - [0x019A60, asm, 269A60]
       - [0x019B50, c, th_heap]
-      - [0x01A400, asm, 26A400]
+      - [0x01A400, c, th_draw_fade]
       - [0x01A638, c, th_draw_frame]
       - [0x01A9A0, c, th_depth]
       - [0x01ABA0, c, th_polygon_entry]
