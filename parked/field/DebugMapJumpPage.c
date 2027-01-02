@@ -1,8 +1,21 @@
-/* PARKED at score 1025: a0/v1 and v0/v1 of a few reloads from the prints on, the -1 of
- * `n / 8` in the first list (the disc shares the loop's), and s7/s8 exchanged. The
- * last depends on the letters of gFieldMap's name (gcse's hash) and on the size of
- * the function; with other names for the globals the score is 555.
- * `none` makes the reloads of the head of the function right. */
+/* PARKED at score 710 (3340 bytes, disc 3340, .rodata matches). NUMBER_STRINGS
+ * (110 to 118 behave alike: the function's literals are numbered further into the
+ * original file) puts s7/s8 right. What is left is which register reload takes for
+ * some spilled `lui`s (a0/v1/a2/v0), one -1 in the first list (`n / 8` should share
+ * s4, the loop's) and the operand registers of the second list's id compare.
+ *
+ * Found:
+ * - the cursor mark as a literal (STR_0023C508, shared with DebugProgramCallPage,
+ *   so the same original file) scores 590 at any number, but emits the string in
+ *   this file's .rodata: needs the two functions in one file.
+ * - with that literal, plain njPrint for the D_00236534 print (instead of the s32
+ *   cast) makes the reloads from there on right (score 1155, 4 bytes short).
+ * - -1 in place of `none` makes `n / 8` share s4 but loses the a0 reload
+ *   register at the head (reload's spill set is a2/v0/v1, the disc's has a0 too;
+ *   with `none` it comes from reloading that -1). `while (found != -1)` with
+ *   `if (found != none)` gives the disc's size (920 with literal and njPrint).
+ * Ruled out: structs for the variables, s32-returning calls elsewhere, other forms
+ * of the list index expression, head condition forms, the names of the globals. */
 #pragma oldas
 #include "common.h"
 #include "field_debug.h"
@@ -35,6 +48,10 @@ s32 FieldMapListGet(s32 index);
 s32 FieldMapListNearestIndex(s32 map);
 char *NoteLogNameGet(s32 value);
 
+NUMBER_STRINGS(STRINGS_50("p0") STRINGS_50("p1") STRINGS_10("p2"))
+NUMBER_STRINGS(STRINGS_50("p0")
+               STRINGS_50("p1")
+               STRINGS_10("p2"))
 void DebugMapJumpPage(void) {
     s32 showStep = 0;
     if (gFieldPad->held & 0x200) {
