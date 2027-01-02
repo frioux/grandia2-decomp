@@ -1,4 +1,16 @@
-/* score 710: r0 and r5 sit in each other's saved register (s5 and s4), and the end of the spot light is scheduled another way. */
+/* score 710: r0 and r5 sit in each other's saved register (s5 and s4), and the end of the spot light is scheduled another way.
+ * The two are independent. Registers: four more references to r5 (probe: four
+ * volatile stores through r5 at `done`) give exactly the disc's allocation
+ * everywhere, leaving only the spot tail; one more reference to r0 moves it to
+ * s3, three fewer to s7. No effect on the registers: where r0 is loaded at the
+ * top, splitting r5's steps (+4 +4 +4, -4 -4), building r5 or r3 another way,
+ * pre-decrement stores, a temporary for either flag word. Copying the tail or
+ * the shine block into both arms is not merged again by cross-jumping.
+ * Tail: the disc reloads fr1 before fr7 = F(r5), and loads fr4 = F(r5) before
+ * fr6. Every dependency-keeping order of the tail's statements tried (about
+ * 5000, with operand swaps, fr0 = fr11 first, reads through r1) gave nothing
+ * better. Not yet tried: reading cc1's -dg/-dR dumps for the priorities of r0
+ * and r5 and of the tail's insns. */
 #include "common.h"
 
 /* The registers this routine keeps between calls. */
