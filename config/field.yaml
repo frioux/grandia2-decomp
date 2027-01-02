@@ -114,7 +114,6 @@ segments:
       - [0x03FE90, c, evt_msg_tiles]
       - [0x0409F8, c, menu_common]
       - [0x0417F0, c, menu_figures]
-      - [0x041E58, asm, 1B9E58]
       - [0x042118, c, menu_rows]
       - [0x043458, c, menu_marks]
       - [0x0443B0, c, menu_load]

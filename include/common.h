@@ -18,6 +18,10 @@ typedef int s128 __attribute__((mode(TI)));    /* 128 bits, as sq stores */
  * it the compiler jumps. */
 #define NO_TAIL_CALL() __asm__("")
 
+/* Keeps the scheduler from moving code across this point. A matching device
+ * for the few places where no plain source has been found to order it so. */
+#define SCHED_BARRIER() __asm__("")
+
 /* For a file that begins in the middle of an original one. The compiler numbers
  * a file's string literals, and which registers the addresses of globals get
  * can depend on the numbers. Before the first function,

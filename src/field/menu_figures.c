@@ -198,3 +198,71 @@ void MenuDrawMemberAilments(SaveMember *member, f32 x, f32 y) {
         DrawSprite2D(&sprite, 6, -16.0f, 0x22);
     }
 }
+
+#define ABS(x) ((x) < 0 ? -(x) : (x))
+
+typedef struct {
+    u8 unk0[0x59];
+    s8 resist[5];
+    u8 elements;
+} Fighter;
+
+typedef struct {
+    s8 icon[5];
+} ResistOrder;
+
+extern ResistOrder D_00240E38;
+extern NJS_TEXANIM gMenuSkillIconAnim[];
+extern NJS_TEXANIM gMenuSmallLabelAnim[];
+extern NJS_TEXANIM gMenuSmallDigitAnim[];
+
+/* a row of seven element icons and, under it, five signed resistances */
+void MenuDrawMemberElements(Fighter *fighter, f32 x, f32 y) {
+    NJS_SPRITE sprite;
+    ResistOrder order = D_00240E38;
+    s8 *icon;
+    s32 i;
+
+    sprite.tlist = &gMenuTexList;
+    sprite.sx = 1.0f;
+    sprite.sy = 1.0f;
+    sprite.tanim = gMenuElementIconAnim;
+    sprite.ang = 0;
+    sprite.p.z = 0.0f;
+    for (i = 0; i < 7; i++) {
+        sprite.p.x = (x + (i * 36)) + 12.0f;
+        sprite.p.y = y;
+        if ((fighter->elements >> i) & 1) {
+            DrawSprite2D(&sprite, i, MENU_SPRITE_PRI, MENU_SPRITE_ATTR);
+        } else {
+            sprite.p.x += 4.0f;
+            sprite.p.y = y + 4.0f;
+            DrawSprite2D(&sprite, i + 8, MENU_SPRITE_PRI, MENU_SPRITE_ATTR);
+        }
+    }
+    for (i = 0; i < 5; i++) {
+        sprite.tanim = gMenuSkillIconAnim;
+        icon = &order.icon[i];
+        sprite.p.y = y + 24.0f;
+        sprite.p.x = ((x + (i * 48)) + 8.0f) + 12.0f;
+        if (fighter->resist[i] == 0) {
+            SCHED_BARRIER();
+            DrawSprite2D(&sprite, *icon + 17, MENU_SPRITE_PRI, MENU_SPRITE_ATTR);
+        } else {
+            SCHED_BARRIER();
+            DrawSprite2D(&sprite, *icon, MENU_SPRITE_PRI, MENU_SPRITE_ATTR);
+            sprite.p.x += 24.0f;
+            if (ABS(fighter->resist[i]) >= 10) {
+                SCHED_BARRIER();
+                sprite.tanim = gMenuSmallLabelAnim;
+                sprite.p.y += 6.0f;
+                DrawSprite2D(&sprite, 1, MENU_SPRITE_PRI, MENU_SPRITE_ATTR);
+            } else {
+                SCHED_BARRIER();
+                sprite.tanim = gMenuSmallDigitAnim;
+                sprite.p.y += 6.0f;
+                MenuDrawNumber(ABS(fighter->resist[i]), &sprite, MENU_SPRITE_PRI, 1, 1);
+            }
+        }
+    }
+}
