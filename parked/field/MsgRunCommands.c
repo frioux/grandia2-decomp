@@ -1,13 +1,19 @@
-/* PARKED at score 1905 (7036 bytes, as the disc). The dispatch, frame and every
- * case are in place. What differs: (1) the last test of gMsgScriptDone (48
- * places, t0 for v0). gcse moves its %hi to every edge into the test as soon as
- * any path to the test has a loop (each of the six loops does it alone); on the
- * disc it is left where it is, although gcse did run (gMsgCursor's %hi is in
- * s7). (2) %hi of gMembers (0x0E, 0x0F sub 7, 0x16 sub 2) is in reload registers
- * (a3, t1) on the disc, so it was one pseudo that got no register. (3) In case
- * 0x06 ours copies the byte. loop.c cannot be what shares the %hi: it leaves
- * every loop alone that contains a switch with a table. Tried: every main loop form, volatile, constant
- * addresses, array declarations, nosched, no gcse (far worse). */
+/* PARKED at score 1495 (7036 bytes, as the disc; .rodata matches). All that is
+ * left is which registers reload and the allocator pick.
+ * (1) The last gMsgScriptDone test: its %hi is rematerialised by reload on the
+ * disc too, only in v0 with the byte in v1 (ours t0 and v0); the delay-slot
+ * copies of it and two beql in case 0x05 follow. (2) %hi(gMembers) in 0x0F sub 7
+ * and 0x16 sub 2 is t0, disc t1. (3) Register choice in the index arithmetic of
+ * 0x16 sub 0x10/0x13 and one index in the 0x14 SndSetVolume arm.
+ * Reload hands out spill registers round-robin over the whole function, so
+ * these move together. Storing .id first in 0x16 sub 0x13 gets the store order
+ * and (2) right but scores worse (2315) while (1) is wrong; with that and two
+ * dead loads into i at the top (gTextWork, then gMsgScriptDone) it is 625, all
+ * of it (1): the right source probably has two more uses of such a global.
+ * Learnt: ChrTenantFindByMessage takes one argument; 0x07 needs a default that
+ * returns; `m = gMembers` early gives gcse one %hi for it. Tried: permuter
+ * (nothing), every main loop form, volatile, constant addresses, array
+ * declarations, field and prototype types, store orders, nosched, no gcse. */
 #include "common.h"
 #include "slots.h"
 
@@ -292,7 +298,7 @@ void MemberEquip(Member *m, s32 a, u16 b, s32 c);
 void MemberRecalcStats(Member *m, s32 a, s32 b, s32 c, s32 d);
 s32 ChrTenantSetArea(s32 a, u8 b);
 s32 ChrTenantFindById(u8 a);
-s32 ChrTenantFindByMessage(u16 a, u8 b);
+s32 ChrTenantFindByMessage(s32 id);
 u8 *OccFindById(s32 id);
 void OccWakeById(s16 id);
 void OccMapJumpRequest(s32 id, u16 a, u16 b);
@@ -322,6 +328,7 @@ void MsgRunCommands(void) {
     SdStatus stream;
     MsgCamera *camera = &gMsgTransition;
     thread = syTmrGetCount();
+    m = gMembers;
     gEvtScnrCondition = 1;
     do {
         switch (*(gMsgCursor++)) {
@@ -401,11 +408,8 @@ void MsgRunCommands(void) {
         case 0x06: {
             s32 found;
             gMsgCursor = EvtScnrReadU16(gMsgCursor, &w[0]);
-            {
-                u8 c = *(gMsgCursor++);
-                b[0] = c;
-                found = ChrTenantFindByMessage(w[0], c);
-            }
+            b[0] = *(gMsgCursor++);
+            found = ChrTenantFindByMessage(w[0]);
             if (found != 0) {
                 ChrTenantSetArea(found, b[0]);
             }
@@ -455,6 +459,8 @@ void MsgRunCommands(void) {
             case 7:
                 gFieldExit = 1;
                 gFieldNextProgram = 2;
+                return;
+            default:
                 return;
             }
             break;
@@ -807,7 +813,8 @@ void MsgRunCommands(void) {
                 gSaveData->unk4 = D_0023A3C4[0];
                 gSaveData->unk8 = D_0023A3C4[1];
                 gSaveData->unkC = D_0023A3C4[2];
-                m = &gMembers[b[0] + 6];
+                m = gMembers;
+                m += b[0] + 6;
                 for (i = 0; i < 6; i++) {
                     m->unk4D[i] = 0;
                     m->unk53[i] = 0;
