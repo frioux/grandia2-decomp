@@ -1,4 +1,4 @@
-/* score 220: at the end the disc has the address of the entry before the load of the front and opaque counts; the registers of the count follow. */
+/* The renderer: entering a polygon into the front, opaque or transparent list. */
 #include "common.h"
 
 typedef struct {
@@ -359,7 +359,7 @@ void __th_PolygonEntry(Tex *tex, s32 type, void *data, s32 count, s32 flags) {
     if (type == 5 || type == 7) {
         ENTRY.list = 2;
         if (thFrontPolygonCount >= 50) {
-            scePrintf(STR_003FDF18);
+            scePrintf(STR_003FDF18, thFrontPolygonCount);
             thFrontPolygonCount--;
         }
         thFrontPolygonList[thFrontPolygonCount++] = &ENTRY;
@@ -374,7 +374,7 @@ void __th_PolygonEntry(Tex *tex, s32 type, void *data, s32 count, s32 flags) {
     } else {
         ENTRY.list = 0;
         if (thOpaquePolygonCount >= 50) {
-            scePrintf(STR_003FDF78);
+            scePrintf(STR_003FDF78, thOpaquePolygonCount);
             thOpaquePolygonCount--;
         }
         thOpaquePolygonList[thOpaquePolygonCount++] = &ENTRY;
