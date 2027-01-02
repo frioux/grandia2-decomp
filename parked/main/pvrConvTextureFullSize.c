@@ -1,4 +1,20 @@
-/* score 537: stack slots only: the disc has two more spill slots, both unused. */
+/* score 187: code and frame size (496) match; only spill-slot numbers differ.
+ *
+ * `blue` is a probe, not source: it is read in the VQ case without having been
+ * set there. It costs one more spill slot, which gives the disc's frame (without
+ * it: 537, frame 480), but it is loaded from the stack where the disc takes
+ * sp+2. A valid form, `u8 *red = &r;` in the block loop and passed to its call,
+ * scores 298.
+ *
+ * The disc has two unused 4-byte spill slots between that of the y*w index
+ * temporaries and that of gcse's x+1, and the (u8)format temporary in the last
+ * slot. The order of gcse's temporaries follows its hash table (size from the
+ * insn count, hash from register numbers): dead `h = N;` statements and unused
+ * locals reorder them without changing code (best 528 without `blue`, 179 with).
+ * Ruled out, none of them adding a slot: declaration counts alone, operand and
+ * statement rewrites, temporaries for repeated expressions, inline helpers for
+ * the unpack call, PixelTo16 through pointers, PUT_PIXEL and the 32-bit read,
+ * unused pointers to r, g, b, a, and about 20 minutes of the permuter. */
 #include "common.h"
 
 typedef struct {
@@ -84,6 +100,7 @@ s32 pvrConvTextureFullSize(Texture *tex, u16 *book, u8 *data, u8 *out, u32 size,
     u8 a;
     Color *p;
     u16 *q;
+    u8 *blue;
 
     psm = thTexTypeToPsm(tex->group);
     pos = 0;
@@ -156,6 +173,7 @@ RET
                     src += 4;
                 }
             }
+        blue = &b;
         case 0x100:
         case 0x900:
         case 0xD00:
@@ -305,7 +323,7 @@ if ((format & 0x7F00) == 0xD00) {
                 for (x = 0; x < C4; x += 4) {
                     for (K = 0; K < 4; K++) {
                         if (pos >= size) {
-                            pvrUnpackColor16(book[*src * 4 + K], &r, &g, &b, &a, format);
+                            pvrUnpackColor16(book[*src * 4 + K], &r, &g, blue, &a, format);
                             switch (psm) {
                             case 0:
                                 switch (K) {
