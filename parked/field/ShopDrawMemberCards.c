@@ -1,9 +1,18 @@
-/* Score 900: the picture's address and the frame counter's hold swapped registers. The disc has the
-   constant address of memcpySlot in a register (1490 here when written so): then slot + 1 must be
-   computed before the second memcpy, while source still holds its register, and that needs k = 0
-   to come after it in the first scheduling pass (a block boundary before the loop over k that gcse
-   still sees and the scheduler does not).
-   The variable for i + 1 that did it in ShopDrawBuyEquipPage does not here (2703 placings). */
+/* Score 405: only registers and order differ.
+   - `next = slot + 1` taken in the card's own path (latch `slot = next`) gets the code right:
+     slot + 24 computed and stored before the loop over k (900 before).
+   - Left: slot is in s6 for s5 and index * 4 in s7 for s8, k in s0 for s4 (so 24 and
+     gMenuFrame's address move too), before/after in s5/s4 for s7/s6, slot + 24 is computed
+     after the second memcpy's arguments, and two lui use other registers.
+   - 430: the same with k = 0 in a do-while, `next = slot + 1` at the loop's top, and a second
+     `next = slot + 1` in an else of ItemCanMemberUse (a third use of slot, which ranks it
+     above before/after): only the placing of slot + 1, the tail's `slot += 24` and the
+     registers of two lui differ. k = 0 must come before the second memcpy in the first
+     scheduling pass and slot + 1 before that call's `li a2` to get reload's a2.
+   - The permuter reaches 310 with a dead condition that reads slot once more (not kept): one
+     more use of slot does rank it above before/after.
+   - Ruled out: card = slot copies, index instead of a pointer, inline helpers for the arrows,
+     do {} while (0) blocks, s16 before/after. */
 #include "common.h"
 #include "field_draw.h"
 
@@ -55,15 +64,6 @@ extern s32 ItemCanMemberUse(s32 member, s32 item);
 extern s32 MemberEquip(Chara *chara, s32 slot, s32 item, s32 arg3);
 extern void MemberRecalcStats(Chara *chara, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 
-inline static s32 ItemIndex(s32 category, s32 selected) {
-    return (category << 8) + selected;
-}
-
-inline static s32 OtherIndex(s32 selected, s32 category) {
-    return (category << 8) + selected;
-}
-extern s32 D_001019A0;
-
 void ShopDrawMemberCards(void) {
     NJS_SPRITE sprite;
     NJS_TEXANIM anim = D_00242870;
@@ -73,6 +73,7 @@ void ShopDrawMemberCards(void) {
     s32 k;
     s32 index; s32 sel; s32 cat;
     s32 member;
+    MemberSlot *next;
     s32 before;
     s32 after;
     sprite.ang = 0;
@@ -80,7 +81,7 @@ void ShopDrawMemberCards(void) {
     sprite.sy = 1.0f;
     sprite.p.z = 0.0f;
     ShopCardsStep();
-    for (i = 0; i < gMenuMemberCount; slot++, i++) {
+    for (i = 0; i < gMenuMemberCount; slot = next, i++) {
         sprite.p.x = slot->x;
         member = gMenuMembers[i];
         sprite.tlist = &msgFaceTexList;
@@ -99,12 +100,13 @@ void ShopDrawMemberCards(void) {
             index = (cat << 8) + sel;
             if (ItemCanMemberUse(member, gMenuItemLists[index]) != 0) {
                 Chara *source = &gMembers[member];
-                ((s32 (*)(void *, void *, s32)) D_001019A0)(&chara[0], source, 0x6C);
-                ((s32 (*)(void *, void *, s32)) D_001019A0)(&chara[1], source, 0x6C);
+                (*(s32 (**)(void *, void *, s32))memcpySlot)(&chara[0], source, 0x6C);
+                (*(s32 (**)(void *, void *, s32))memcpySlot)(&chara[1], source, 0x6C);
                 MemberRecalcStats(&chara[0], 0, 0, 0, 3);
                 MemberRecalcStats(&chara[1], 0, 0, 0, 3);
                 MemberEquip(&chara[0], -1, 0, 3);
                 MemberEquip(&chara[1], -1, *((s16 *) (&gMenuItemLists[index])), 0);
+                next = slot + 1; /* matching quirk */
                 for (k = 0; k < 4; k++) {
                     switch (k) {
                         case 0:
@@ -135,7 +137,9 @@ void ShopDrawMemberCards(void) {
                     }
                     sprite.p.x += 24.0f;
                 }
+                continue;
             }
         }
+        next = slot + 1;
     }
 }
