@@ -1,4 +1,11 @@
-/* score 1500: the order of the stores and the frame, which has two more saved registers. */
+/* score 1375 (224 bytes, disc 240): the disc saves four registers (s0-s3), ours two; the
+ * extra ones hold the %hi of thPacketBuffer and of the scissor globals and the address
+ * of the second quadword, so the disc keeps more values live at once. Ruled out, all
+ * 1395 or worse: statement orders, one packet pointer or indexed access, helpers taking
+ * and returning a pointer or an s32 *, the whole packet in one inline helper, building
+ * the second quadword as a single u64. Writing the quadwords through two inline helpers
+ * that return the next index, with the globals stored early, is the closest so far;
+ * clipTop is permuter residue. */
 #include "common.h"
 
 typedef union {
@@ -12,24 +19,43 @@ extern u16 D_00845990;
 extern u16 D_00845992;
 extern void vifDirectSend();
 
+static inline s32 put(s32 n, u64 value, u64 reg) {
+    GsPacked *p = &thPacketBuffer[n];
+    p->d[0] = value;
+    p->d[1] = reg;
+    return n + 1;
+}
+
+static inline s32 put2(s32 n, u32 x0, u32 x1, u32 y0, u32 y1, u64 reg) {
+    u32 *p = (u32 *)&thPacketBuffer[n];
+    p[0] = (x1 << 16) | x0;
+    p[1] = (y1 << 16) | y0;
+    *(u64 *)&p[2] = reg;
+    return n + 1;
+}
+
 void thSetScissor(u16 x0, u16 x1, u16 y0, u16 y1) {
-    GsPacked *packet = thPacketBuffer;
-    GsPacked *rect = packet + 1;
+    s32 clipTop;
     s32 top = y0 - 0x10;
     s32 bottom = y1 - 0x10;
     u32 left = x0;
     u32 right = x1;
+    s32 n = 0;
 
+    D_00845992 = y1;
+    D_0084598E = y0;
+    D_00845990 = x1;
     if (top < 0) {
         top = 0;
     }
+    clipTop = top >= 0x1C0;
     if (bottom < 0) {
         bottom = 0;
     }
     if (left >= 0x280) {
         left = 0x27F;
     }
-    if (top >= 0x1C0) {
+    if (clipTop) {
         top = 0x1BF;
     }
     if (bottom >= 0x1C0) {
@@ -38,14 +64,8 @@ void thSetScissor(u16 x0, u16 x1, u16 y0, u16 y1) {
     if (right >= 0x280) {
         right = 0x27F;
     }
-    packet[0].d[0] = 0x1000000000008001;
-    packet[0].d[1] = 0xE;
-    rect->w[1] = (bottom << 16) | top;
-    rect->w[0] = (right << 16) | left;
-    rect->d[1] = 0x40;
-    D_0084598E = y0;
     D_0084598C = x0;
-    D_00845992 = y1;
-    D_00845990 = x1;
-    vifDirectSend(packet, 2);
+    n = put(n, 0x1000000000008001, 0xE);
+    n = put2(n, left, right, top, bottom, 0x40);
+    vifDirectSend(thPacketBuffer, n);
 }
