@@ -704,6 +704,7 @@ the first group before anything else.
 | a value loaded right after a call is in v1 where ours has v0 | the call returns a value that is not used: correct its prototype (`MsgRunCommands`, `SndPlay`) |
 | hoisted addresses get each other's saved registers, or the wrong ones are spilled | the pseudos are numbered in the order of gcse's hash table, whose size is `(insns / 4) * 2 + 1`, counting what cse left. Pad the function with pairs of `da = db + 1; db = da + 1;` and watch the score cycle: if some pad gives 0 the source is right but for its instruction count, so look for a form that changes the count, such as a field read once into a local (`DebugMapJumpPage`, 555 to 0) |
 | a function's literals and hoisted string addresses are off, and a literal it uses is emitted by an earlier function | they are one original file: put the functions together and the numbering is right without `NUMBER_STRINGS` (`debug_pages.c`) |
+| too few saved registers, `%hi`s that should be live together are not, and stores of parameters to globals come out in another order | store the parameters before the code that computes from them: a store that is a value's last use is scheduled earlier, because it frees a register. The `.sched` table and the lengths in the `.lreg` dump show which stores moved (`thSetScissor`, 1375 to 0) |
 
 `tools/fast/check.py` takes many files at once (thousands a run, about 600 a second without `--diff`):
 write every combination to a file of its own in `build/` and sort the scores when `variants.py`, which
