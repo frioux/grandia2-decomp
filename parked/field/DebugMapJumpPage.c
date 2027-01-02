@@ -1,25 +1,246 @@
-/* PARKED at score 710 (3340 bytes, disc 3340, .rodata matches). NUMBER_STRINGS
- * (110 to 118 behave alike: the function's literals are numbered further into the
- * original file) puts s7/s8 right. What is left is which register reload takes for
- * some spilled `lui`s (a0/v1/a2/v0), one -1 in the first list (`n / 8` should share
- * s4, the loop's) and the operand registers of the second list's id compare.
+/* PARKED: DebugMapJumpPage at score 555 (3340 bytes, disc 3340, .rodata matches).
+ * DebugPerformancePage and DebugProgramCallPage, above it, score 0: the three are
+ * one original file (the cursor mark STR_0023C508 is a literal the performance
+ * page emits and the other two reuse). In one file the literals' numbering is
+ * right without NUMBER_STRINGS (the function alone scored 710).
  *
- * Found:
- * - the cursor mark as a literal (STR_0023C508, shared with DebugProgramCallPage,
- *   so the same original file) scores 590 at any number, but emits the string in
- *   this file's .rodata: needs the two functions in one file.
- * - with that literal, plain njPrint for the D_00236534 print (instead of the s32
- *   cast) makes the reloads from there on right (score 1155, 4 bytes short).
- * - -1 in place of `none` makes `n / 8` share s4 but loses the a0 reload
- *   register at the head (reload's spill set is a2/v0/v1, the disc's has a0 too;
- *   with `none` it comes from reloading that -1). `while (found != -1)` with
- *   `if (found != none)` gives the disc's size (920 with literal and njPrint).
- * Ruled out: structs for the variables, s32-returning calls elsewhere, other forms
- * of the list index expression, head condition forms, the names of the globals. */
+ * What is left in DebugMapJumpPage: which register reload takes for some spilled
+ * `lui`s (v0/v1/a0/a2), one -1 in the first list (`n / 8` should share s4, the
+ * loop's) and the operand registers of the second list's id compare.
+ *
+ * Ruled out here: plain njPrint for the D_00236534 print (1120), -1 for `none`
+ * (1205), `while (found != -1)` alone (1085), without `#pragma oldas` (1055),
+ * NUMBER_STRINGS 0-700, swapping the compare's operands (565), structs for the
+ * variables. Reload's spill registers are v0/v1/a2; the disc also uses a0, which
+ * with -1 in place of `none` would explain the head of the function. */
 #pragma oldas
 #include "common.h"
 #include "field_debug.h"
 #include "slots.h"
+
+#define POLYGON_LISTS 5 /* opaque, opaque modifier, translucent, translucent modifier, punch-through */
+#define sysGetPerfStats (*(void (**)(PerfStats *))sysPerfStatsGetSlot)
+#define gsTextureMemory (*(u32 (**)(s32))njCalcTextureSlot) /* 0: free, 1: largest free block, 2: all */
+#define PERF_LINES 4
+#define PERF_CORNERS 9
+
+typedef struct {
+    s32 nativeSize;
+    s32 nativeUsed;
+    s32 nativePeak;
+    s32 listSize[POLYGON_LISTS];
+    s32 listUsed[POLYGON_LISTS];
+    s32 taTime; /* ms */
+    s32 renderTime;
+} PerfStats;
+
+extern PerfStats gPerfStats;
+extern s32 gPerfCorner;
+extern s8 gPerfShow;
+extern s8 gFixed30Fps;
+extern s32 gLibVersion;
+extern s32 gDrawVertices;
+extern s32 gDrawPolygons;
+extern s32 gDrawObjects;
+extern s32 gDrawParts;
+extern s32 sPerfCursor;
+extern s32 sPerfCursorLine;
+extern char *gDebugOffOn[];
+extern char *gDebugCornerNames[];
+
+char *FieldMapVersionString(void);
+void ProfileSetOn(s32 on);
+s32 ProfileIsOn(void);
+
+/* The PERFORMANCE page: versions, switches, what was drawn and memory use. */
+void DebugPerformancePage(void) {
+    s32 memTotal;
+    s32 memBlock;
+    u32 texFree;
+    u32 texTotal;
+    u32 texBlock;
+    u32 pressed;
+    s32 on;
+
+    if (gFieldPad->held & PAD_Y) {
+        if (gFieldPad->pressed & PAD_UP) {
+            sPerfCursor--;
+        }
+        pressed = gFieldPad->pressed;
+        if (pressed & PAD_DOWN) {
+            sPerfCursor++;
+        }
+        if (sPerfCursor >= PERF_LINES) {
+            sPerfCursor = 0;
+        }
+        if (sPerfCursor < 0) {
+            sPerfCursor = PERF_LINES - 1;
+        }
+        switch (sPerfCursor) {
+        case 0:
+            sPerfCursorLine = 0;
+            if (pressed & (PAD_LEFT | PAD_RIGHT)) {
+                if (gPerfShow == 1) {
+                    gPerfShow = 0;
+                } else {
+                    gPerfShow = 1;
+                }
+            }
+            break;
+        case 1:
+            sPerfCursorLine = 1;
+            if (pressed & PAD_LEFT) {
+                gPerfCorner--;
+            }
+            if (pressed & PAD_RIGHT) {
+                gPerfCorner++;
+            }
+            if (gPerfCorner >= PERF_CORNERS) {
+                gPerfCorner = 0;
+            }
+            if (gPerfCorner < 0) {
+                gPerfCorner = PERF_CORNERS - 1;
+            }
+            break;
+        case 2:
+            sPerfCursorLine = 2;
+            if (pressed & (PAD_LEFT | PAD_RIGHT)) {
+                if (gFixed30Fps == 1) {
+                    gFixed30Fps = 0;
+                } else {
+                    gFixed30Fps = 1;
+                }
+            }
+            break;
+        case 3:
+            sPerfCursorLine = 3;
+            if (pressed & (PAD_LEFT | PAD_RIGHT)) {
+                if (ProfileIsOn() != 0) {
+                    ProfileSetOn(0);
+                } else {
+                    ProfileSetOn(1);
+                }
+            }
+            break;
+        default:
+            sPerfCursorLine = 0;
+            break;
+        }
+    }
+    sysGetPerfStats(&gPerfStats);
+    DebugPrintf(0xA0002, STR_0023C480);
+    DebugPrintf(0x1A0003, STR_0023C490, STR_0023C4A0);
+    DebugPrintf(0x1A0004, STR_0023C4A8, gLibVersion);
+    DebugPrintf(0x1A0005, STR_0023C4B8, STR_0023C4C8);
+    DebugPrintf(0x1A0006, STR_0023C4D8, STR_0023C4E8);
+    DebugPrintf(0x1A0007, STR_0023C4F8, FieldMapVersionString());
+    DebugPuts((sPerfCursorLine + 4) | 0x10000, STR_0023C508);
+    on = gPerfShow & 1;
+    DebugPrintf(0x20004, STR_0023C510, gDebugOffOn[on]);
+    DebugPuts(0x20005, STR_0023C520);
+    DebugPuts(0xA0005, gDebugCornerNames[gPerfCorner]);
+    on = gFixed30Fps & 1;
+    DebugPrintf(0x20006, STR_0023C530, gDebugOffOn[on]);
+    on = ProfileIsOn() & 1;
+    DebugPrintf(0x20007, STR_0023C548, gDebugOffOn[on]);
+    DebugPrintf(0x20008, STR_0023C560);
+    DebugPrintf(0x20009, STR_0023C570, gDrawObjects);
+    DebugPrintf(0x2000A, STR_0023C580, gDrawParts);
+    DebugPrintf(0x2000B, STR_0023C590, gDrawVertices);
+    DebugPrintf(0x2000C, STR_0023C5A8, gDrawPolygons);
+    gDrawVertices = 0;
+    gDrawPolygons = 0;
+    gDrawParts = 0;
+    gDrawObjects = 0;
+    syMallocStat(&memTotal, &memBlock);
+    DebugPuts(0x180009, STR_0023C5C0);
+    DebugPrintf(0x18000A, STR_0023C5D0, memTotal);
+    DebugPrintf(0x18000B, STR_0023C5E0, memBlock);
+    texFree = gsTextureMemory(0);
+    texTotal = gsTextureMemory(2);
+    texBlock = gsTextureMemory(1);
+    DebugPuts(0x18000D, STR_0023C5F0);
+    DebugPrintf(0x18000E, STR_0023C600, texFree, texTotal);
+    DebugPrintf(0x18000F, STR_0023C618, texBlock);
+    DebugPrintf(0x180010, STR_0023C630, (f32)texFree / (f32)texTotal * 100.0f);
+    DebugPuts(0x180011, STR_0023C640);
+    DebugPrintf(0x180012, STR_0023C648, gPerfStats.taTime);
+    DebugPrintf(0x180013, STR_0023C658, gPerfStats.renderTime);
+    DebugPuts(0x2000D, STR_0023C668);
+    DebugPrintf(0x2000E, STR_0023C678, gPerfStats.nativeUsed, gPerfStats.nativeSize);
+    DebugPrintf(0x2000F, STR_0023C690, gPerfStats.nativePeak);
+    DebugPuts(0x20011, STR_0023C6A0);
+    DebugPrintf(0x20012, STR_0023C6B8, gPerfStats.listUsed[0], gPerfStats.listSize[0]);
+    DebugPrintf(0x20013, STR_0023C6C8, gPerfStats.listUsed[1], gPerfStats.listSize[1]);
+    DebugPrintf(0x20014, STR_0023C6D8, gPerfStats.listUsed[2], gPerfStats.listSize[2]);
+    DebugPrintf(0x20015, STR_0023C6E8, gPerfStats.listUsed[3], gPerfStats.listSize[3]);
+    DebugPrintf(0x20016, STR_0023C6F8, gPerfStats.listUsed[4], gPerfStats.listSize[4]);
+}
+
+extern s32 gDebugProgramCursor;
+extern char *gDebugProgramNames[];
+extern s32 gDebugProgramIndex;
+extern s32 gDebugProgramArg;
+
+extern void FieldCallProgram(s32);
+
+/* the text of gDebugProgramNames, which the original file defines here */
+static const char programName0[] = STR_0023C708;
+static const char programName1[] = STR_0023C710;
+
+void DebugProgramCallPage(void) {
+    if (gFieldPad->held & PAD_Y) {
+        if (gFieldPad->pressed & PAD_UP) {
+            gDebugProgramCursor -= 1;
+        }
+        if (gFieldPad->pressed & PAD_DOWN) {
+            gDebugProgramCursor += 1;
+        }
+        if (gDebugProgramCursor >= 2) {
+            gDebugProgramCursor = 0;
+        }
+        if (gDebugProgramCursor < 0) {
+            gDebugProgramCursor = 1;
+        }
+        switch (gDebugProgramCursor) {
+        case 0:
+            if (gFieldPad->pressed & PAD_LEFT) {
+                gDebugProgramIndex -= 1;
+            }
+            if (gFieldPad->pressed & PAD_RIGHT) {
+                gDebugProgramIndex += 1;
+            }
+            if (gDebugProgramIndex > 0) {
+                gDebugProgramIndex = 0;
+            }
+            if (gDebugProgramIndex < 0) {
+                gDebugProgramIndex = 0;
+            }
+            if (gFieldPad->pressed & PAD_B) {
+                if (gDebugProgramIndex == 0) {
+                    FieldCallProgram(gDebugProgramArg);
+                }
+            }
+            break;
+        case 1:
+            if (gDebugProgramIndex == 0) {
+                if (gFieldPad->pressed & PAD_LEFT) {
+                    gDebugProgramArg -= 1;
+                }
+                if (gFieldPad->pressed & PAD_RIGHT) {
+                    gDebugProgramArg += 1;
+                }
+            }
+            break;
+        }
+    }
+    njPrintC(0xA0002, STR_0023C718);
+    njPrintC((gDebugProgramCursor + 4) | 0x10000, STR_0023C508);
+    njPrint(0x20004, STR_0023C728, gDebugProgramNames[gDebugProgramIndex]);
+    if (gDebugProgramIndex == 0) {
+        njPrint(0x20005, STR_0023C740, gDebugProgramArg);
+    }
+}
 
 extern s32 D_00236528;
 extern s32 D_0023652C;
@@ -31,7 +252,6 @@ extern s32 D_00236540[];
 extern u8 *gSaveTimeOfDayPtr;
 extern s32 D_00239ED0;
 extern s32 *fldModelTable;
-extern char gDebugProgramCursorMark[];
 extern s32 D_00245890;
 extern s32 D_00245894;
 extern s32 D_002458C0;
@@ -48,10 +268,6 @@ s32 FieldMapListGet(s32 index);
 s32 FieldMapListNearestIndex(s32 map);
 char *NoteLogNameGet(s32 value);
 
-NUMBER_STRINGS(STRINGS_50("p0") STRINGS_50("p1") STRINGS_10("p2"))
-NUMBER_STRINGS(STRINGS_50("p0")
-               STRINGS_50("p1")
-               STRINGS_10("p2"))
 void DebugMapJumpPage(void) {
     s32 showStep = 0;
     if (gFieldPad->held & 0x200) {
@@ -340,7 +556,7 @@ void DebugMapJumpPage(void) {
         }
     } while (0);
     njPrint(0xA0002, STR_0023C750);
-    njPrintC((D_00236530 + 5) | 0x10000, gDebugProgramCursorMark);
+    njPrintC((D_00236530 + 5) | 0x10000, STR_0023C508);
     njPrint(0x20004, STR_0023C760, gFieldMap);
     (*((s32(**)(s32, const char *, ...)) njPrintSlot))(0x20005, STR_0023C778, D_00236534);
     if (showStep) {
