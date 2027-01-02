@@ -1,39 +1,23 @@
-/* Parked: score 70. Opens the picture of places, a step a frame. Only registers and the place of one
- * load differ, all in the block before the last loop.
- * - ScriptVarRead returns u32 (its definition): with that gAreaMapSelected is s32, as its siblings have
- *   it. With s32 on both the score is 380 worse.
- * - The disc loads the count of places twice, for the test and again before the loop, although nothing
- *   changed it. A plain for loop, or an s32 `places`, makes the second a copy (cse2). With an s64
- *   `places` both loads stay, each in its place. That is a device, like the volatile load it replaces.
- * - The do-while round the test is a barrier to the first scheduling pass and only makes the score look
- *   better (70 against 335): the count is then loaded after the two pointers, which gives the address
- *   registers after it the disc's order. WITHOUT it every load is where the disc has it, and all that is
- *   wrong follows from the two things below. Experiment without it.
- * - 1. gAreaMapSelected must be in $a2 and is in $a0. An explicit `s32 *at = open;` walking copy, with
- *   `k = j * 4` computed between the two tests and used for gAreaMapPlaceSides, gives it $a2 and the
- *   loop its registers (330 without the barrier).
- * - 2. $f1 and $f2 are exchanged for the cursor's y, and the register for the list's address differs.
- *   Both are right when the first scheduling pass has one more load in that block, between the loads of
- *   the count and the list: `list` then falls behind `j = 0` ($a1 is taken) and `open` between the two
- *   subtractions. A dead load of any other global there (a volatile read, as a test) also puts the
- *   selected place in $a2, because the dead value takes $a0: one integer load explains 1 and 2. A float
- *   only explains 2. But it may not be in the final code, nor clobber $a0, which still holds the count's
- *   address for the second load. What that load was is open: the
- *   dead loads tried in plain C were all gone before that pass.
- * - The count is not one s32 local that lost its register and is reloaded from the global at its two
- *   uses: here only a pseudo used in a single basic block gets a REG_EQUIV note for memory (all 45 in
- *   the .lreg dump), and the guard and the loop are two blocks. Forced out of its register (-ffixed on
- *   the saved ones) such a local goes to the stack. Read between the x and the y and used as the bound
- *   only, it gives 295 without any device, but sits in $s4 and the second load is missing.
- * No good: each global read in this block also read into a local at the top of the function, of case 6
- * or before the loop, alone, in pairs and in threes (identical code); 440 pairs of ways to write the x
- * and y; the count or the selected place as a struct member, union, array or bit-field, with the
- * cursor as a union and the loads on either side of its stores (the second load is always a copy);
- * equal arms on a test of any global here; padding gcse's table (0 to 63 pairs, no change), the
- * aliases D_00246C24 and D_00246C20[1] for the count, unused tests on the count, the selected place and the cursor before the loop, equal
- * arms round each statement (170 at best, with the bound a copy), volatile pointers (235), real outer
- * loops (410), other widths for j, the bound and the selected place, a variable for the selected
- * place, `n` for *list (225), levers, permuter (from the barrier-free forms: 170 and 210). */
+/* score 0, but NOT plausible source: x, the two tests in front of the last loop and the 64 bits of
+ * `places` are stand-ins for code that is not known. Opens the picture of places, a step a frame.
+ * - ScriptVarRead returns u32 (its definition): with that gAreaMapSelected is s32, as its siblings have it.
+ * - The tests: their arms set only what is set again before it is read, so they leave nothing in the code,
+ *   but they are branches while registers are given out (see movDrawFrame in parked/main). What the
+ *   disc needs from them:
+ *   - a float read with the count, the list and `open` and used inside the guard only (x): one more load
+ *     there for the first scheduling pass, which gives $f1/$f2 and the addresses' registers;
+ *   - an integer calculation inside the guard, after the second load of the count: its temporaries
+ *     keep the selected place out of $a0;
+ *   - enough code in the arms: with less, two addresses of case 5 exchange $s6 and $s7 (30).
+ *   Arbitrary: the float can be the cursor's alpha, blue or trail[1].y, many arms do, and apart from the
+ *   last point gAreaMapShown, D_00246C28 and open[selected] do as well as gAreaMapChosen.
+ * - The disc loads the count twice, for the guard and after it, although nothing changed it. With an s32
+ *   `places` the second is a copy of the first (290 at best, in 18000 forms with such tests). With an s64
+ *   the two are different expressions to cse and both stay.
+ * - Without tests: 335, or 70 with a do-while(0) round the guard, a barrier that only hides the reasons.
+ * No good: globals read into locals at the top, folded aliases of the count, the count or the selected
+ * place as a struct member, union, array or bit-field, equal arms (170), a count kept in one local (295),
+ * padding gcse's table, levers, permuter. */
 #include "common.h"
 #include "field_draw.h"
 #include "slots.h"
@@ -183,7 +167,9 @@ s32 AreaMapOpen(void) {
             s32 *list;
             s32 *open;
             s32 j;
+            s32 m;
             s64 places; /* 64 bits: see above */
+            f32 x;
 
             list = gAreaMapPlaceList;
             open = gAreaMapPlaceOpen;
@@ -248,22 +234,32 @@ s32 AreaMapOpen(void) {
             gAreaMapCursorPhase = 0;
             gAreaMapCursor.base.x = gAreaMapCursor.target.x = gAreaMapCursor.trail[0].x = (gAreaMapSpots[ScriptVarRead(1, 0x102) & 0xF][gAreaMapSelected][0] - gMenuScroll.x) - zero;
             gAreaMapCursor.base.y = gAreaMapCursor.target.y = gAreaMapCursor.trail[0].y = (gAreaMapSpots[ScriptVarRead(1, 0x102) & 0xF][gAreaMapSelected][1] - gMenuScroll.y) - 80.0f;
-            open = gAreaMapPlaceOpen;
-            list = gAreaMapPlaceList;
-            j = 0;
+            x = gAreaMapCursorAlpha;
             places = gAreaMapPlaceCount;
-            do {
-                if (places > 0) {
-                    do {
-                        if (*list == gAreaMapSelected && open[j] != 0) {
-                            gAreaMapCursor.target.x = gAreaMapCursor.base.x = gAreaMapCursor.trail[0].x = gAreaMapCursor.trail[0].x + gAreaMapPlaceSides[j] * 6;
-                            break;
-                        }
-                        list++;
-                        j++;
-                    } while (j < gAreaMapPlaceCount);
+            list = gAreaMapPlaceList;
+            open = gAreaMapPlaceOpen;
+            j = 0;
+            if (places > 0) {
+                m = gAreaMapPlaceCount;
+                if (x > 0.0f) {
+                    i = 0;
+                    n = 1;
+                    places = 0;
                 }
-            } while (0);
+                if (gAreaMapChosen % 4 > 1) {
+                    i = m * 2 + 1;
+                    n = i * 3;
+                    places = n - 4;
+                }
+                do {
+                    if (*list == gAreaMapSelected && open[j] != 0) {
+                        gAreaMapCursor.target.x = gAreaMapCursor.base.x = gAreaMapCursor.trail[0].x = gAreaMapCursor.trail[0].x + gAreaMapPlaceSides[j] * 6;
+                        break;
+                    }
+                    list++;
+                    j++;
+                } while (j < m);
+            }
         for (i = 1; i < 16; i++) {
             gAreaMapCursor.trail[i].x = gAreaMapCursor.trail[0].x;
             gAreaMapCursor.trail[i].y = gAreaMapCursor.trail[0].y;
