@@ -5,7 +5,9 @@
  * and returning a pointer or an s32 *, the whole packet in one inline helper, building
  * the second quadword as a single u64. Writing the quadwords through two inline helpers
  * that return the next index, with the globals stored early, is the closest so far;
- * clipTop is permuter residue. */
+ * clipTop is permuter residue. Also tried the th_packet.c style (PUT and
+ * thPacketBuffer[n++] on a Qword): 1955 at best with
+ * levers, 1415 after 6 minutes of permuter, nosched far worse. */
 #include "common.h"
 
 typedef union {
