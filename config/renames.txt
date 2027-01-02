@@ -9410,3 +9410,7 @@ all D_003FEB80 _scePadOpenErrorStr printed by scePadPortOpen when the port is al
 field D_002423B0 gMenuWindowPlaces the places (width, height, x, y) MenuWindowsSetup gives each menu page's windows; like gShopWindowPlaces
 field D_00242870 gShopFaceAnim the cell ShopDrawMemberCards copies and draws each member's face with (msgFaceTexList, texid = the member's place)
 field D_00240F80 gMenuPanelFaceAnim the 64x64 sprite cell MenuDrawMemberPanels copies and draws each member's face with (texid set per member)
+field D_00238625 gAreaMapOpenStep s8 step of AreaMapOpen's state machine (0-7, reset when done); only use; sits among the area map's data, same idiom as gShopOpenStep
+field D_00246C28 gAreaMapPlaceNameCount zeroed with gAreaMapPlaceCount and incremented per place name drawn; only use is as the index into gAreaMapPlaceSides; only used by AreaMapOpen
+field D_00246C50 gAreaMapReads holds the FieldReadStart handle of the neighbour table (partition 0xA3 file 0); indexed by step - 2 as an array; 16 bytes free to gAreaMapPlaceSides; cf. gFieldMapReads
+field gAreaMapPlaceSides gAreaMapPlaceNameLengths existing name looks wrong: it holds MsgTextCopy's result (character count) for each place name; AreaMapOpen and AreaMapInput move the cursor by 6 per unit (quarter glyph per character)

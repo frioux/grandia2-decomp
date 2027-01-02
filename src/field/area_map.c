@@ -72,7 +72,7 @@ extern u16 gFieldMap;
 extern s32 ScriptVarRead(s32 arg0, s32 var);
 extern s8 gDebugEnabled;
 extern s32 gFieldPlayFrames;
-extern s32 gAreaMapPlaceSides[];
+extern s32 gAreaMapPlaceNameLengths[];
 extern void MsgPlaySound(s32 id);
 extern void MsgRequest(u16 id, s32 arg1);
 
@@ -330,7 +330,7 @@ s32 AreaMapInput(void) {
                     if (*list == next && open[j] != 0) {
                         gAreaMapSelected = next;
                         k = 4;
-                        off = gAreaMapPlaceSides[j] * 6;
+                        off = gAreaMapPlaceNameLengths[j] * 6;
                         break;
                     }
                 }

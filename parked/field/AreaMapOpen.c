@@ -1,48 +1,23 @@
-/* score 0, but NOT plausible source: x, the two tests in front of the last loop and the 64 bits of
- * `places` are stand-ins for code that is not known. Opens the picture of places, a step a frame.
- * - ScriptVarRead returns u32 (its definition): with that gAreaMapSelected is s32, as its siblings have it.
- * - The tests: their arms set only what is set again before it is read, so they leave nothing in the code,
- *   but they are branches while registers are given out (see movDrawFrame in parked/main). What the
- *   disc needs from them:
- *   - a float read with the count, the list and `open` and used inside the guard only (x): one more load
- *     there for the first scheduling pass, which gives $f1/$f2 and the addresses' registers;
- *   - an integer calculation inside the guard, after the second load of the count: its temporaries
- *     keep the selected place out of $a0;
- *   - enough code in the arms: with less, two addresses of case 5 exchange $s6 and $s7 (30).
- *   Arbitrary: the float can be the cursor's alpha, blue or trail[1].y, many arms do, and apart from the
- *   last point gAreaMapShown, D_00246C28 and open[selected] do as well as gAreaMapChosen.
- * - The disc loads the count twice, for the guard and after it, although nothing changed it. With an s32
- *   `places` the second is a copy of the first (290 at best, in 18000 forms with such tests). With an s64
- *   the two are different expressions to cse and both stay.
- * - Without tests: 335, or 70 with a do-while(0) round the guard, a barrier that only hides the reasons.
- * No good: globals read into locals at the top, folded aliases of the count, the count or the selected
- * place as a struct member, union, array or bit-field, equal arms (170), a count kept in one local (295),
- * padding gcse's table, levers, permuter. */
+/*
+ * Score 0, but partly stand-in: what the original had in three places is unknown.
+ * They are marked STAND-IN below: `x`, the two tests in front of the search for
+ * the selected place, and the 64 bits of `places`.
+ * - The disc loads the place count twice (for the guard and after it) though
+ *   nothing changed it. With a 32-bit `places` the second load becomes a copy.
+ * - The tests set only what is set again before it is read, so they leave no
+ *   code, but they are branches while registers are given out (see movDrawFrame
+ *   in parked/main): the float read `x` gives the float and address registers,
+ *   the arithmetic keeps the selected place out of $a0, and with less code in
+ *   the arms two addresses of step 5 exchange registers.
+ * Without the tests the best score was 70, with a do-while(0) round the guard.
+ */
 #include "common.h"
 #include "field_draw.h"
+#include "field_text.h"
+#include "field_heap.h"
+#include "field_read.h"
 #include "slots.h"
 
-typedef struct {
-    void *texture;
-    s32 page;
-    s32 width;
-    s32 height;
-    s32 x;
-    s32 y;
-    s32 stride;
-    void *text;
-} TextRender;
-
-typedef struct {
-    void *filename;
-    u32 attr;
-    u32 texaddr;
-} TexName;
-
-typedef struct {
-    TexName *textures;
-    u32 count;
-} TexList;
 typedef f32 Spot[8][2];
 
 typedef struct {
@@ -58,7 +33,54 @@ typedef struct {
     NJS_POINT2 base;
 } Cursor;
 
-extern s8 D_00238625;
+/* the steps of opening the map, one a frame */
+enum {
+    OPEN_SETUP,        /* state and buffers */
+    OPEN_REQUEST,      /* ask for the neighbour table */
+    OPEN_RECEIVE,      /* wait for it and copy it out of the read buffer */
+    OPEN_IDLE_3,
+    OPEN_IDLE_4,
+    OPEN_TEXTURES,     /* textures for the place names */
+    OPEN_NAMES,        /* draw the names and place the cursor */
+    OPEN_DONE
+};
+
+#define PLACE_COUNT 8           /* places a map can have */
+#define PLACE_LIST_SIZE 0x40
+#define TRAIL_LENGTH 16
+#define NAME_BUFFER_SIZE 0x50
+#define NAME_CLEAR_SIZE 0x40    /* how much of it is cleared first */
+
+/* where the neighbour table is: partition and file number */
+#define LINKS_PARTITION 0xA3
+#define LINKS_FILE 0
+#define COPY_BLOCK_SHIFT 5      /* njMemCopy32 counts 32-byte blocks */
+
+/* script variables */
+#define VAR_MAP 0x102           /* low 4 bits: which map */
+#define VAR_PLACE 0x104         /* the place the party is at */
+
+/* two bits a place, high bits first: known, then open */
+#define PLACE_KNOWN(i) ((gSaveSystemFlags6Ptr[(i) / 4] >> (7 - (((i) * 2) & 7))) & 1)
+#define PLACE_OPEN(i) ((gSaveSystemFlags6Ptr[(i) / 4] >> (7 - ((((i) * 2) + 1) & 7))) & 1)
+
+#define NAME_TEXTURE_INDEX 0x8A100000
+#define NAME_WIDTH 0x200
+#define NAME_HEIGHT 0x20
+#define GLYPH_SIZE 0x18
+#define HIGHLIGHT_PAGE 8        /* the highlighted names follow the plain ones */
+
+/* gMsgTextColor values for the names */
+#define NAME_COLOR_OPEN 0xF
+#define NAME_COLOR_CLOSED 0xE
+#define NAME_COLOR_HIGHLIGHT 0x3F
+
+#define CURSOR_HEIGHT 80.0f     /* the cursor stands this far above its place */
+
+/* message number of the name of place i */
+#define MSG_PLACE_NAME(i) (0xE001 + (i))
+
+extern s8 gAreaMapOpenStep;
 extern s32 gFieldMenuDir;
 extern f32 gAreaMapCursorAlpha;
 extern f32 gAreaMapCursorRed;
@@ -71,205 +93,213 @@ extern Spot gAreaMapSpots[];
 extern u8 gTextEdgeStyle;
 extern u8 *gSaveSystemFlags6Ptr;
 extern u8 gMsgTextColor;
-extern s32 gTextWork;
-extern struct Info { u8 pad[0x2C]; } *gTextTexInfo;
-extern TexName gMenuTextTexNames[];
-extern TexList gMenuTextTexList;
+extern u8 *gTextWork;
+extern NJS_TEXINFO *gTextTexInfo;
+extern NJS_TEXNAME gMenuTextTexNames[];
+extern NJS_TEXLIST gMenuTextTexList;
 extern s32 *gAreaMapPlaceList;
 extern s32 *gAreaMapPlaceOpen;
 extern s32 *gAreaMapWork;
 extern s32 gAreaMapPlaceCount;
-extern s32 D_00246C28;
+extern s32 gAreaMapPlaceNameCount;
 extern s32 gAreaMapSelected;
 extern s32 gAreaMapShown;
 extern Scroll gMenuScroll;
 extern s32 gAreaMapChosen;
-extern s32 D_00246C50[];
-extern s32 gAreaMapPlaceSides[];
-extern void *FieldHeapAlloc(s32 size);
-extern void FieldHeapFree(void *block);
-extern u8 FieldReadStart(s32 partition, s32 file, void *(*alloc)(s32));
-extern s32 FieldReadState(s32 read);
-extern s32 FieldReadSectors(s32 read);
-extern void *FieldReadData(s32 read);
-extern s32 FieldReadFree(s32 read);
+extern s32 gAreaMapReads[];
+extern s32 gAreaMapPlaceNameLengths[];
 extern u32 ScriptVarRead(u8 width, u16 offset);
 extern s32 MsgTextCopy(u16 id, u8 *out, s32 boxed);
-extern void TextRenderSjisString();
-extern s32 MenuLoadTexture(TexList *list);
+extern s32 MenuLoadTexture(NJS_TEXLIST *list);
 extern void MenuScreenFade(s32 flag);
 
+/* Opens the area map, the picture of places to travel to: called once a frame,
+ * true when it is open. */
 s32 AreaMapOpen(void) {
-    u8 before[0x40];
-    s32 count = 0;
-    f32 zero;
+    u8 unused[0x40]; /* never used, but the frame has room for it */
+    s32 highlighted = 0; /* highlighted names drawn */
     s32 i;
-    s32 n;
-    switch (D_00238625) {
-        case 0:
+    s32 length;
+
+    switch (gAreaMapOpenStep) {
+        /* reset the cursor and view, allocate the lists */
+        case OPEN_SETUP:
             gdFsSetDir(gFieldMenuDir);
             gAreaMapChosen = 0;
             gAreaMapShown = 1;
             gAreaMapCursorAlpha = 0.5f;
-            gAreaMapCursorRed = gMenuScroll.x = gMenuScroll.y = 0.0f;
+            gMenuScroll.x = gMenuScroll.y = 0.0f;
+            gAreaMapCursorRed = 0.0f;
             gAreaMapCursorGreen = 0.0f;
             gAreaMapCursorBlue = 1.0f;
-            gAreaMapPlaceList = FieldHeapAlloc(0x40);
-            gAreaMapPlaceOpen = FieldHeapAlloc(0x40);
-            gAreaMapWork = FieldHeapAlloc(0x40);
-            (*(void (**)(s32 *, s32, s32))memsetSlot)(gAreaMapPlaceList, 0, 0x40);
-            (*(void (**)(s32 *, s32, s32))memsetSlot)(gAreaMapPlaceOpen, 0, 0x40);
-            (*(s32 (**)(s32 *, s32, s32))memsetSlot)(gAreaMapWork, 0, 0x40);
-            gAreaMapPlaceCount = D_00246C28 = 0;
-            gAreaMapSelected = ScriptVarRead(1, 0x104);
+            gAreaMapPlaceList = FieldHeapAlloc(PLACE_LIST_SIZE);
+            gAreaMapPlaceOpen = FieldHeapAlloc(PLACE_LIST_SIZE);
+            gAreaMapWork = FieldHeapAlloc(PLACE_LIST_SIZE);
+            memset(gAreaMapPlaceList, 0, PLACE_LIST_SIZE);
+            memset(gAreaMapPlaceOpen, 0, PLACE_LIST_SIZE);
+            memset(gAreaMapWork, 0, PLACE_LIST_SIZE);
+            gAreaMapPlaceCount = gAreaMapPlaceNameCount = 0;
+            gAreaMapSelected = ScriptVarRead(1, VAR_PLACE);
             gTextEdgeStyle = 1;
-            D_00238625++;
+            gAreaMapOpenStep++;
             break;
-        case 1:
-            D_00246C50[0] = FieldReadStart(0xA3, 0, FieldHeapAlloc);
-            D_00238625++;
+        /* ask for the table of neighbouring places */
+        case OPEN_REQUEST:
+            gAreaMapReads[0] = FieldReadStart(LINKS_PARTITION, LINKS_FILE, FieldHeapAlloc);
+            gAreaMapOpenStep++;
             break;
-        case 2: {
-            s32 read = D_00246C50[D_00238625 - 2];
+        /* once read, keep a copy sized in whole sectors */
+        case OPEN_RECEIVE: {
+            s32 read = gAreaMapReads[gAreaMapOpenStep - OPEN_RECEIVE];
             s32 size;
             void *copy;
             void *data;
-            if (FieldReadState(read) != 2) {
+            if (FieldReadState(read) != FIELD_READ_DONE) {
                 break;
             }
-            size = FieldReadSectors(read) << 11;
+            size = FieldReadSectors(read) << SECTOR_SHIFT;
             copy = FieldHeapAlloc(size);
             data = FieldReadData(read);
-            (*(void (**)(s32 *, void *, s32))njMemCopy32Slot)(copy, data, size >> 5);
+            njMemCopy32(copy, data, size >> COPY_BLOCK_SHIFT);
             FieldHeapFree(data);
             gAreaMapLinks = copy;
             FieldReadFree(read);
-            D_00238625++;
+            gAreaMapOpenStep++;
             break;
         }
-        case 3:
-            D_00238625++;
+        /* two frames with nothing to do */
+        case OPEN_IDLE_3:
+            gAreaMapOpenStep++;
             break;
-        case 4:
-            D_00238625++;
+        case OPEN_IDLE_4:
+            gAreaMapOpenStep++;
             break;
-        case 5:
-            for (i = 0; i < 16; i++) {
-            (*(s32 (**)(u8 *, s32, s32, s32, s32))njSetTextureInfoSlot)(&gTextTexInfo[i], gTextWork, 0x8902, 0x200, 0x20);
-            (*(s32 (**)(TexName *, u8 *, u32, s32))njSetTextureNameSlot)(&gMenuTextTexNames[i], &gTextTexInfo[i], 0x8A100000 + i, 0x40800000);
-        }
+        /* a plain and a highlighted name texture per place */
+        case OPEN_TEXTURES:
+            for (i = 0; i < PLACE_COUNT * 2; i++) {
+                njSetTextureInfo(&gTextTexInfo[i], gTextWork, MENU_TEXFMT, NAME_WIDTH, NAME_HEIGHT);
+                njSetTextureName(&gMenuTextTexNames[i], &gTextTexInfo[i], NAME_TEXTURE_INDEX + i, TEXATTR_MEMORY);
+            }
             gMenuTextTexList.textures = gMenuTextTexNames;
-            gMenuTextTexList.count = 16;
+            gMenuTextTexList.nbTexture = PLACE_COUNT * 2;
             MenuLoadTexture(&gMenuTextTexList);
-            D_00238625++;
+            gAreaMapOpenStep++;
             break;
-        case 6: {
+        /* draw each known name twice, plain and highlighted, then put the
+         * cursor over the selected place */
+        case OPEN_NAMES: {
             s32 *list;
             s32 *open;
             s32 j;
-            s32 m;
-            s64 places; /* 64 bits: see above */
-            f32 x;
+            s32 placeCount;
+            s64 places; /* STAND-IN: 64 bits, see above */
+            f32 x;      /* STAND-IN */
 
             list = gAreaMapPlaceList;
             open = gAreaMapPlaceOpen;
-            for (i = 0; i < 8; i++) {
-            if ((gSaveSystemFlags6Ptr[i / 4] >> (7 - ((i * 2) & 7))) & 1) {
-                u8 buf[0x50];
-                TextRender render;
-                u8 after[0x40];
-                *list++ = i;
-                if ((gSaveSystemFlags6Ptr[i / 4] >> (7 - (((i * 2) + 1) & 7))) & 1) {
-                    *open++ = 1;
-                    gMsgTextColor = 0xF;
-                } else {
-                    *open++ = 0;
-                    gMsgTextColor = 0xE;
+            for (i = 0; i < PLACE_COUNT; i++) {
+                if (PLACE_KNOWN(i)) {
+                    u8 name[NAME_BUFFER_SIZE];
+                    TextRender render;
+                    u8 unused[0x40]; /* as above */
+
+                    *list++ = i;
+                    if (PLACE_OPEN(i)) {
+                        *open++ = 1;
+                        gMsgTextColor = NAME_COLOR_OPEN;
+                    } else {
+                        *open++ = 0;
+                        gMsgTextColor = NAME_COLOR_CLOSED;
+                    }
+                    memset(name, 0, NAME_CLEAR_SIZE);
+                    length = MsgTextCopy(MSG_PLACE_NAME(i), name, 1);
+                    gAreaMapPlaceNameLengths[gAreaMapPlaceNameCount] = length;
+                    render.page = gAreaMapPlaceCount;
+                    render.width = length * GLYPH_SIZE;
+                    render.texture = &gMenuTextTexList;
+                    render.stride = TEXT_STRIDE;
+                    render.height = GLYPH_SIZE;
+                    render.x = 0;
+                    render.y = 0;
+                    render.text = name;
+                    TextRenderSjisString(&render, length);
+                    gAreaMapPlaceCount++;
+                    gAreaMapPlaceNameCount++;
                 }
-                (*(void (**)(s32 *, s32, s32))memsetSlot)(buf, 0, 0x40);
-                n = MsgTextCopy(i - 0x1FFF, buf, 1);
-                gAreaMapPlaceSides[D_00246C28] = n;
-                render.page = gAreaMapPlaceCount;
-                render.width = n * 0x18;
-                render.texture = &gMenuTextTexList;
-                render.stride = 0x200;
-                render.height = 0x18;
-                render.x = 0;
-                render.y = 0;
-                render.text = buf;
-                TextRenderSjisString(&render, n);
-                gAreaMapPlaceCount++;
-                D_00246C28++;
             }
-        }
-            for (i = 0; i < 8; i++) {
-            if ((gSaveSystemFlags6Ptr[i / 4] >> (7 - ((i * 2) & 7))) & 1) {
-                u8 buf[0x50];
-                TextRender render;
-                u8 after[0x40];
-                gMsgTextColor = 0x3F;
-                (*(void (**)(s32 *, s32, s32))memsetSlot)(buf, 0, 0x40);
-                n = MsgTextCopy(i - 0x1FFF, buf, 1);
-{
-                render.texture = &gMenuTextTexList;
-                render.page = count;
-                render.page += 8;
-                render.width = n * 0x18;
-                render.height = 0x18;
-                render.x = 0;
-                render.y = 0;
-                render.stride = 0x200;
-                render.text = buf;
-                TextRenderSjisString(&render, n);
-                n = count; n++; count = n;
-}
+            for (i = 0; i < PLACE_COUNT; i++) {
+                if (PLACE_KNOWN(i)) {
+                    u8 name[NAME_BUFFER_SIZE];
+                    TextRender render;
+                    u8 unused[0x40]; /* as above */
+
+                    gMsgTextColor = NAME_COLOR_HIGHLIGHT;
+                    memset(name, 0, NAME_CLEAR_SIZE);
+                    length = MsgTextCopy(MSG_PLACE_NAME(i), name, 1);
+                    render.texture = &gMenuTextTexList;
+                    render.page = highlighted;
+                    render.page += HIGHLIGHT_PAGE;
+                    render.width = length * GLYPH_SIZE;
+                    render.height = GLYPH_SIZE;
+                    render.x = 0;
+                    render.y = 0;
+                    render.stride = TEXT_STRIDE;
+                    render.text = name;
+                    TextRenderSjisString(&render, length);
+                    /* highlighted++, which compiles differently in any shorter form */
+                    length = highlighted;
+                    length++;
+                    highlighted = length;
+                }
             }
-        }
-            gMsgTextColor = 0xF;
-            zero = 0.0f;
-            gMenuScroll.y = zero;
-            gMenuScroll.x = zero;
-            gMenuScroll.toY = zero;
-            gMenuScroll.toX = zero;
+            gMsgTextColor = NAME_COLOR_OPEN;
+            gMenuScroll.toX = gMenuScroll.toY = gMenuScroll.x = gMenuScroll.y = 0.0f;
             gAreaMapCursorPhase = 0;
-            gAreaMapCursor.base.x = gAreaMapCursor.target.x = gAreaMapCursor.trail[0].x = (gAreaMapSpots[ScriptVarRead(1, 0x102) & 0xF][gAreaMapSelected][0] - gMenuScroll.x) - zero;
-            gAreaMapCursor.base.y = gAreaMapCursor.target.y = gAreaMapCursor.trail[0].y = (gAreaMapSpots[ScriptVarRead(1, 0x102) & 0xF][gAreaMapSelected][1] - gMenuScroll.y) - 80.0f;
-            x = gAreaMapCursorAlpha;
+            gAreaMapCursor.base.x = gAreaMapCursor.target.x = gAreaMapCursor.trail[0].x =
+                (gAreaMapSpots[ScriptVarRead(1, VAR_MAP) & 0xF][gAreaMapSelected][0] - gMenuScroll.x) - 0.0f;
+            gAreaMapCursor.base.y = gAreaMapCursor.target.y = gAreaMapCursor.trail[0].y =
+                (gAreaMapSpots[ScriptVarRead(1, VAR_MAP) & 0xF][gAreaMapSelected][1] - gMenuScroll.y) - CURSOR_HEIGHT;
+            x = gAreaMapCursorAlpha; /* STAND-IN */
             places = gAreaMapPlaceCount;
             list = gAreaMapPlaceList;
             open = gAreaMapPlaceOpen;
             j = 0;
             if (places > 0) {
-                m = gAreaMapPlaceCount;
+                placeCount = gAreaMapPlaceCount;
+                /* STAND-IN: dead test */
                 if (x > 0.0f) {
                     i = 0;
-                    n = 1;
+                    length = 1;
                     places = 0;
                 }
+                /* STAND-IN: dead test */
                 if (gAreaMapChosen % 4 > 1) {
-                    i = m * 2 + 1;
-                    n = i * 3;
-                    places = n - 4;
+                    i = placeCount * 2 + 1;
+                    length = i * 3;
+                    places = length - 4;
                 }
+                /* if the selected place is open, move the cursor right by a quarter
+                 * of a glyph for each character of its name */
                 do {
                     if (*list == gAreaMapSelected && open[j] != 0) {
-                        gAreaMapCursor.target.x = gAreaMapCursor.base.x = gAreaMapCursor.trail[0].x = gAreaMapCursor.trail[0].x + gAreaMapPlaceSides[j] * 6;
+                        gAreaMapCursor.target.x = gAreaMapCursor.base.x = gAreaMapCursor.trail[0].x =
+                            gAreaMapCursor.trail[0].x + gAreaMapPlaceNameLengths[j] * (GLYPH_SIZE / 4);
                         break;
                     }
                     list++;
                     j++;
-                } while (j < m);
+                } while (j < placeCount);
             }
-        for (i = 1; i < 16; i++) {
-            gAreaMapCursor.trail[i].x = gAreaMapCursor.trail[0].x;
-            gAreaMapCursor.trail[i].y = gAreaMapCursor.trail[0].y;
-        }
-            D_00238625++;
+            for (i = 1; i < TRAIL_LENGTH; i++) {
+                gAreaMapCursor.trail[i].x = gAreaMapCursor.trail[0].x;
+                gAreaMapCursor.trail[i].y = gAreaMapCursor.trail[0].y;
+            }
+            gAreaMapOpenStep++;
             break;
         }
     }
-    if (D_00238625 == 7) {
-        D_00238625 = 0;
+    if (gAreaMapOpenStep == OPEN_DONE) {
+        gAreaMapOpenStep = OPEN_SETUP;
         MenuScreenFade(0);
         return 1;
     }

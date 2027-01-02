@@ -4072,7 +4072,6 @@ gAreaMapPlaceCount = 0x00246C24; // type:u32 [body] number of places listed
 gAreaMapSelected = 0x00246C2C; // type:u32 [body] place the cursor has selected
 gAreaMapShown = 0x00246C30; // type:u32 [body] places shown on the area map
 gAreaMapChosen = 0x00246C48; // type:u32 [body] place chosen, result of the area map
-gAreaMapPlaceSides = 0x00246C60; // type:u32 [body] side per place used by the area map drawing
 gPartyLeaderPosition = 0x00246C88; // type:u32 [body] return buffer of PartyLeaderGetPosition
 gChrLadderMotionPos = 0x00246C98; // type:u32 [body] node position work vector of the ladder root motion function
 gPartyMotionNodePos = 0x00246CF0; // type:u32 [body] node position work of PartyDrawPass, height read back from it
@@ -4812,3 +4811,7 @@ gMenuResistIconOrder = 0x00240E38; // type:u32 five icon numbers MenuDrawMemberE
 gMenuWindowPlaces = 0x002423B0; // type:u32 the places (width, height, x, y) MenuWindowsSetup gives each menu page's windows, like gShopWindowPlaces
 gShopFaceAnim = 0x00242870; // type:u32 the cell ShopDrawMemberCards copies and draws each member's face with (msgFaceTexList, texid = the member's place)
 gMenuPanelFaceAnim = 0x00240F80; // type:u32 the 64x64 sprite cell MenuDrawMemberPanels copies and draws each member's face with (texid set per member)
+gAreaMapOpenStep = 0x00238625; // type:u32 s8 step of AreaMapOpen's state machine (0-7, reset when done), only use, sits among the area map's data, same idiom as gShopOpenStep
+gAreaMapPlaceNameCount = 0x00246C28; // type:u32 zeroed with gAreaMapPlaceCount and incremented per place name drawn, only use is as the index into gAreaMapPlaceSides, only used by AreaMapOpen
+gAreaMapReads = 0x00246C50; // type:u32 holds the FieldReadStart handle of the neighbour table (partition 0xA3 file 0), indexed by step - 2 as an array, 16 bytes free to gAreaMapPlaceSides, cf. gFieldMapReads
+gAreaMapPlaceNameLengths = 0x00246C60; // type:u32 existing name looks wrong, it holds MsgTextCopy's result (character count) for each place name, AreaMapOpen and AreaMapInput move the cursor by 6 per unit (quarter glyph per character)
