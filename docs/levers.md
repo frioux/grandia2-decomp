@@ -700,6 +700,8 @@ the first group before anything else.
 | saved registers and spills all differ, and a `lui` of a global used once is in another temporary (a1, a2, a3: the reload sequence) | the pointer is also set from that global at its declaration, and set again where it is used: the dead first load still makes gcse share the address. Drop any explicit `next` pointer first; spill slots follow the declaration order (`ShopDrawMemberCards`, 405 to 0) |
 | a constant stored to an integer field before a slot call is scheduled too late, or exchanges registers with a neighbouring `lui` | read the slot as `*(s32 *)Slot` (the `slots.h` macro), not `*(void (**)())Slot`: the integer store may alias the first and not the second, which changes its priority in the first scheduling pass; the reverse when the constant is too early (`MenuDrawMemberPanels`, 466 to 0) |
 | a test below its body, reached by a jump, that ours moves up or copies to the front | the test needs two ways in, or `cygnus_merge_blocks` moves it to the jump: an inline that sets one variable on both paths (`flag = a; if (flag) flag = b; return flag;`) as the `while` condition (`MapCollSlideChrs`, 815 to 0) |
+| the `%hi` of a global tested at the bottom of a big loop is rebuilt in an odd register, with copies in delay slots, where the disc has a plain `lui v0; lbu v1` | gcse's PRE moved it because an inner loop always reaches the test (the `.gcse` dump has "copying expression" lines for that `high`). An exit test ahead of it that is constant but only folds after gcse stops the move: a local that is never set, `if (stop \|\| gDone) break;` (`MsgRunCommands`, 1495 to 0) |
+| a value loaded right after a call is in v1 where ours has v0 | the call returns a value that is not used: correct its prototype (`MsgRunCommands`, `SndPlay`) |
 
 `tools/fast/check.py` takes many files at once (thousands a run, about 600 a second without `--diff`):
 write every combination to a file of its own in `build/` and sort the scores when `variants.py`, which
@@ -707,3 +709,7 @@ prints only the best, hides the ones that get one thing right.
 
 `tools/permute.py` loses the body of a `static inline` in some files (`MenuWindowsSetup`): score its best
 with `check.py` before believing it.
+
+`cc1` is not stripped: a gdb breakpoint on `allocate_reload_reg` printing `last_spill_reg` and `spill_regs`
+shows every reload choice in order, and the "Spilling for insn" and "Spilling reg" lines of the `.greg`
+dump show which registers were freed (`MsgRunCommands`).

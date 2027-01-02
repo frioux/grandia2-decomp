@@ -1,160 +1,16 @@
-/* PARKED at score 1495 (7036 bytes, as the disc; .rodata matches). All that is
- * left is which registers reload and the allocator pick.
- * (1) The last gMsgScriptDone test: its %hi is rematerialised by reload on the
- * disc too, only in v0 with the byte in v1 (ours t0 and v0); the delay-slot
- * copies of it and two beql in case 0x05 follow. (2) %hi(gMembers) in 0x0F sub 7
- * and 0x16 sub 2 is t0, disc t1. (3) Register choice in the index arithmetic of
- * 0x16 sub 0x10/0x13 and one index in the 0x14 SndSetVolume arm.
- * Reload hands out spill registers round-robin over the whole function, so
- * these move together. Storing .id first in 0x16 sub 0x13 gets the store order
- * and (2) right but scores worse (2315) while (1) is wrong; with that and two
- * dead loads into i at the top (gTextWork, then gMsgScriptDone) it is 625, all
- * of it (1): the right source probably has two more uses of such a global.
- * Learnt: ChrTenantFindByMessage takes one argument; 0x07 needs a default that
- * returns; `m = gMembers` early gives gcse one %hi for it. Tried: permuter
- * (nothing), every main loop form, volatile, constant addresses, array
- * declarations, field and prototype types, store orders, nosched, no gcse. */
+/* Runs the message script's commands until one of them has to wait.
+ *
+ * `stop` is never set, but the test of it is needed: gcse's first pass sees a
+ * way from every inner loop to the exit that skips the gMsgScriptDone test,
+ * and so leaves that address where it is used. Without it the address is moved
+ * into all the arms, gets no register, and reload picks another one. The
+ * original must have had some such test, constant after gcse; what it was is
+ * not known. `m` starts out as gMembers (dead) for the same kind of reason.
+ * SndPlay returns a value: that keeps v0 busy for the statement after it. */
 #include "common.h"
+#include "field_msg.h"
 #include "slots.h"
 
-typedef struct {
-    s32 handle;
-    s8 state;
-    s8 type;
-    u8 attr;
-    s8 sample;
-    s16 voice;
-    s16 bank;
-    s16 volume;
-    s16 unkE;
-    s16 pan;
-    s16 unk12;
-    s16 left;
-    s16 right;
-    s32 base;
-    s32 fadeIndex;
-    s32 sound;
-    s32 gain;
-    s32 target;
-    s32 duration;
-    s32 position;
-    s32 pitch;
-    s32 doppler;
-    u8 unk3C[0x24];
-    s32 core;
-    s32 userVolume;
-} SdHandle;
-typedef struct {
-    s8 type;
-    u8 attr;
-    s8 bank;
-    u8 sample;
-    union {
-        u32 key;
-        struct {
-            u16 duration;
-            s16 volume;
-        } s;
-    } u;
-} SdSound;
-typedef struct {
-    s8 state;
-    s8 type;
-    u8 unk2;
-    u8 result;
-    s32 unk4;
-    s32 unk8;
-    s32 position;
-} SdStatus;
-extern SdSound *sdSoundTable;
-extern SdHandle *sdFindHandle(s32 handle);
-
-typedef struct {
-    u16 id;
-    u8 flags;
-    u8 savedPortrait;
-    u8 savedWait;
-    u8 savedColor;
-    u8 unk6;
-    u8 forcedBox;
-    u8 *script;
-} MsgState;
-typedef struct {
-    u8 state;
-    u8 unk1;
-    u16 flags;
-    u16 x;
-    u16 line;
-    u8 rect[4];
-    u8 prevX;
-    u8 prevLine;
-    u8 hasHighlight;
-    u8 choice;
-    u8 choiceCount;
-    u8 pad11[3];
-    f32 timer;
-    u8 *text;
-    u8 *scriptReturn[2];
-    u8 *choiceText;
-} MsgWindow;
-typedef struct {
-    u8 kind;
-    u8 flags;
-    u8 unk2;
-    u8 left;
-    u8 top;
-    u8 right;
-    u8 bottom;
-    u8 pad7;
-    u16 width;
-    u8 speed;
-    u8 padB;
-} MsgBox;
-typedef struct {
-    u8 face;
-    u8 state;
-    u8 side;
-    u8 unk3;
-    u8 loaded;
-    u8 named;
-    u16 nameLength;
-} MsgPortrait;
-typedef struct {
-    s32 handle;
-    s32 sound;
-    s32 unk8;
-} MsgChannel;
-typedef struct {
-    s8 used;
-    u8 flags;
-    s16 sound;
-    s8 unk4;
-    u8 pad5[3];
-} SndSlot;
-typedef struct {
-    s32 unk0;
-    s32 unk4;
-    s32 count;
-    SndSlot *slots;
-} SndManager;
-typedef struct {
-    u8 pad0[8];
-    s32 held;
-    s32 unkC;
-    s32 pressed;
-} FieldPad;
-extern MsgState gMsgState;
-extern MsgWindow gMsgWindow;
-extern MsgChannel gMsgChannels[11];
-extern MsgBox gMsgBoxes[2];
-extern MsgPortrait gMsgPortraits[3];
-
-s32 EvtScnrFlagGet(s32 flag);
-SndManager *SndGetManager(void);
-s32 SndAlloc(s16 sound);
-void SndPlay(s32 handle, s16 sound);
-void SndSetVolume(s32 handle, s32 volume, s32 time);
-void SndFree(s32 handle);
 typedef struct {
     u8 pad0[0x1C];
     u16 hpMax;
@@ -322,15 +178,15 @@ void MsgRunCommands(void) {
     u32 value[0x4C];
     SdStatus status;
     s32 thread;
-    Member *m;
+    Member *m = gMembers;
     s32 i;
+    s32 stop = 0;
     Member record;
     SdStatus stream;
     MsgCamera *camera = &gMsgTransition;
     thread = syTmrGetCount();
-    m = gMembers;
     gEvtScnrCondition = 1;
-    do {
+    while (1) {
         switch (*(gMsgCursor++)) {
         case 0x03: {
             u8 *p = gMsgCursor;
@@ -389,7 +245,7 @@ void MsgRunCommands(void) {
                 return;
             case 2: {
                 u8 *actor = OccFindById(gMsgActorBank + b[1]);
-                if ((actor != ((void *) 0)) && ((*((u16 *) (actor + 0x16))) & 0x10)) {
+                if ((actor != NULL) && ((*((u16 *) (actor + 0x16))) & 0x10)) {
                     gMsgCursor -= 3;
                     return;
                 }
@@ -397,7 +253,7 @@ void MsgRunCommands(void) {
             }
             case 3: {
                 s8 *busy = OccsFindById(gMsgActorBank + b[1]);
-                if ((busy != ((void *) 0)) && ((*busy) != 0)) {
+                if ((busy != NULL) && ((*busy) != 0)) {
                     gMsgCursor -= 3;
                     return;
                 }
@@ -541,7 +397,7 @@ void MsgRunCommands(void) {
                 gMsgCursor += 2;
             }
             for (i = 0, m = gMembers; i < 7; i++, m++) {
-                (*((void *(**)(void *, void *, s32)) memcpySlot))(&record, m, sizeof(Member));
+                sysMemcpy(&record, m, sizeof(Member));
                 MemberRecalcStats(&record, 0, 0, 0, 3);
                 if (b[0] < 2) {
                     m->hp = record.hpMax;
@@ -675,7 +531,7 @@ void MsgRunCommands(void) {
                 MsgPlayChannelSound(b[0], w[0], b[2]);
                 break;
             case 1:
-                gMsgChannels[b[0]].handle = ((s32 (*)(u16)) SndAlloc)(w[0]);
+                gMsgChannels[b[0]].handle = SndAlloc(w[0]);
                 if (gMsgChannels[b[0]].handle < 0) {
                     gMsgCursor -= 6;
                     return;
@@ -684,7 +540,7 @@ void MsgRunCommands(void) {
                 gMsgSoundWaitHandle = gMsgChannels[b[0]].handle;
                 return;
             case 2:
-                sdGetStatus(gMsgChannels[b[0]].handle, &status);
+                sdGetStatusFn(gMsgChannels[b[0]].handle, &status);
                 if (status.state == 1) {
                     gMsgSoundWait = 1;
                     gMsgCursor -= 6;
@@ -694,7 +550,7 @@ void MsgRunCommands(void) {
                 if (gMsgChannels[b[0]].sound != w[0]) {
                     if (status.state == 2) {
                         gMsgChannels[b[0]].sound = w[0];
-                        ((void (*)(s32, u16)) SndPlay)(gMsgChannels[b[0]].handle, w[0]);
+                        SndPlay(gMsgChannels[b[0]].handle, w[0]);
                         SndSetVolume(gMsgChannels[b[0]].handle, b[2], 0);
                     }
                 } else if (gMsgState.id == 0x1000) {
@@ -744,7 +600,7 @@ void MsgRunCommands(void) {
                 gMsgCursor = EvtScnrReadU16(gMsgCursor, &w[0]);
                 b[1] = w[0];
                 ScriptVarWrite(0, 0x11C, b[1]);
-                (*((void *(**)(void *, s32, s32)) memsetSlot))(gPartyInitBuffer, 0, 0x1000);
+                sysMemset(gPartyInitBuffer, 0, 0x1000);
                 {
                     u8 *p = gPartyInitBuffer;
                     D_0023A3B4 = p;
@@ -757,12 +613,10 @@ void MsgRunCommands(void) {
                     p += 0x18;
                     D_0023A3C4 = (s32 *) p;
                 }
-                (*((void *(**)(void *, void *, s32)) memcpySlot))(D_0023A3B4, gSaveData->vars, 0x400);
-                (*((void *(**)(void *, void *, s32)) memcpySlot))(
-                    D_0023A3B8, gMemberSkillTable + ((b[1] * 0x18) + 0xA8), 0x18);
-                (*((void *(**)(void *, void *, s32)) memcpySlot))(D_0023A3BC, gSkillBookTable + 0x1F8, 0x90);
-                (*((void *(**)(void *, void *, s32)) memcpySlot))(D_0023A3C0, gSetSkillBookTable + 0xD8,
-                                                                  0x18);
+                sysMemcpy(D_0023A3B4, gSaveData->vars, 0x400);
+                sysMemcpy(D_0023A3B8, gMemberSkillTable + ((b[1] * 0x18) + 0xA8), 0x18);
+                sysMemcpy(D_0023A3BC, gSkillBookTable + 0x1F8, 0x90);
+                sysMemcpy(D_0023A3C0, gSetSkillBookTable + 0xD8, 0x18);
                 D_0023A3C4[0] = gSaveData->unk4;
                 D_0023A3C4[1] = gSaveData->unk8;
                 D_0023A3C4[2] = gSaveData->unkC;
@@ -804,12 +658,10 @@ void MsgRunCommands(void) {
                 break;
             case 0x02: {
                 b[0] = ScriptVarRead(0, 0x11C);
-                (*((void *(**)(void *, void *, s32)) memcpySlot))(gSaveData->vars, D_0023A3B4, 0x400);
-                (*((void *(**)(void *, void *, s32)) memcpySlot))(gMemberSkillTable + ((b[0] * 0x18) + 0xA8),
-                                                                  D_0023A3B8, 0x18);
-                (*((void *(**)(void *, void *, s32)) memcpySlot))(gSkillBookTable + 0x1F8, D_0023A3BC, 0x90);
-                (*((void *(**)(void *, void *, s32)) memcpySlot))(gSetSkillBookTable + 0xD8, D_0023A3C0,
-                                                                  0x18);
+                sysMemcpy(gSaveData->vars, D_0023A3B4, 0x400);
+                sysMemcpy(gMemberSkillTable + ((b[0] * 0x18) + 0xA8), D_0023A3B8, 0x18);
+                sysMemcpy(gSkillBookTable + 0x1F8, D_0023A3BC, 0x90);
+                sysMemcpy(gSetSkillBookTable + 0xD8, D_0023A3C0, 0x18);
                 gSaveData->unk4 = D_0023A3C4[0];
                 gSaveData->unk8 = D_0023A3C4[1];
                 gSaveData->unkC = D_0023A3C4[2];
@@ -862,8 +714,8 @@ void MsgRunCommands(void) {
             case 0x13:
                 b[1] = *(gMsgCursor++);
                 if (b[1] < 8) {
-                    gMenuTutorialArrows[b[1]].unk8 = -1;
                     gMenuTutorialArrows[b[1]].id = 0xFFFF;
+                    gMenuTutorialArrows[b[1]].unk8 = -1;
                     gMenuTutorialArrows[b[1]].unkC = -1;
                     gMenuTutorialArrows[b[1]].state = -1;
                 }
@@ -934,7 +786,7 @@ void MsgRunCommands(void) {
             }
             gMsgCursor = EvtScnrReadU16(gMsgCursor, &w[0]);
             if (gMsgChannels[b[0]].handle != (-1)) {
-                sdGetStatus(gMsgChannels[b[0]].handle, &stream);
+                sdGetStatusFn(gMsgChannels[b[0]].handle, &stream);
                 if (EvtScnrFlagGet(0x8CA)) {
                     if (((f32) (stream.position * 1.2)) < w[0]) {
                         if (stream.state != 0) {
@@ -987,7 +839,10 @@ void MsgRunCommands(void) {
             MsgSkipPage(0x10);
             return;
         }
-    } while (!gMsgScriptDone);
-    (*((s32(**)(s32)) syTmrCountToMicroSlot))(syTmrDiffCount(thread, syTmrGetCount()));
+        if (stop || gMsgScriptDone) {
+            break;
+        }
+    }
+    syTmrCountToMicro(syTmrDiffCount(thread, syTmrGetCount()));
 }
 
