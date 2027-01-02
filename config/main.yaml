@@ -215,7 +215,6 @@ segments:
       - [0x038E18, c, libmpeg_sequence]
       - [0x0396C8, pad]
       - [0x0396D0, c, libmpeg_mc]
-      - [0x03A0B8, asm, 28A0B8]
       - [0x03A4D8, c, libmpeg_mcput]
       - [0x03B438, c, libmpeg_slice]
       - [0x03C6A8, c, libmpeg_ipu]

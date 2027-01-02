@@ -38,13 +38,74 @@ extern f32 gCamDistance;
 f32 InvSqrt(f32);
 s32 SndSlotAlloc(void);
 s32 SndGetStreamHandle(void);
-void SndEmitterTrackPosition(SndEmitter *emitter, f32 *position);
 void NoteLogAdd(s32 code, char *note);
 s32 SndLimitGet(s32 type);
 
 void SndEmitterCylinderPosition(SndEmitter *emitter, f32 *position);
 s32 SndEmitterSetVolume(s32 handle, s32 sound);
 s32 SndAssign(s32 handle, s32 sound);
+
+/* The point of a track nearest the listener, relative to `position`. */
+void SndEmitterTrackPosition(SndEmitter *emitter, f32 *position) {
+    f32 *p;
+    f32 ax, ay, az;
+    f32 bx, by, bz;
+    f32 ex, ey, ez;
+    f32 dx, dy, dz;
+    f32 length, inverse, t;
+
+    p = position;
+    ax = emitter->from[0];
+    ay = emitter->from[1];
+    az = emitter->from[2];
+    ax += *p++;
+    ay += *p++;
+    az += *p;
+    p = emitter->to;
+    bx = *p++;
+    by = *p++;
+    bz = *p;
+    p = position;
+    bx += *p++;
+    by += *p++;
+    bz += *p;
+    p = gCamFieldEye;
+    ex = *p++;
+    ey = *p++;
+    ez = *p;
+    ex -= ax;
+    ey -= ay;
+    ez -= az;
+    dx = bx - ax;
+    dy = by - ay;
+    dz = bz - az;
+    length = sqrtf(dx * dx + dy * dy + dz * dz);
+    inverse = 1.0f / length;
+    dx *= inverse;
+    dy *= inverse;
+    dz *= inverse;
+    t = dx * ex + dy * ey + dz * ez;
+    if (t < 0.0f) {
+        position[0] = ax;
+        position[1] = ay;
+        position[2] = az;
+    } else if (length < t) {
+        position[0] = bx;
+        position[1] = by;
+        position[2] = bz;
+    } else {
+        dx *= t;
+        dy *= t;
+        dz *= t;
+        dx += ax;
+        dy += ay;
+        dz += az;
+        p = position;
+        *p++ = dx;
+        *p++ = dy;
+        *p++ = dz;
+    }
+}
 
 /* The point of a cylinder nearest the listener, relative to `position`. */
 void SndEmitterCylinderPosition(SndEmitter *emitter, f32 *position) {

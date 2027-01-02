@@ -156,3 +156,114 @@ void _formPredictions(s32 bx, s32 by, s32 mbType, s32 motionType, s32 *pmv, s32 
         }
     }
 }
+
+typedef struct {
+    u8 *dst;
+    s32 x;
+    s32 rows0;
+    s32 rows1;
+    s32 stride;
+    u8 *src0;
+    u8 *src1;
+} PredArg;
+typedef void (*PredFunc)(void *);
+extern u8 *_sceMpegSprPred;
+extern PredFunc _sceMpegPredYFuncs[];
+extern PredFunc _sceMpegPredCFuncs[];
+
+/* Queue one prediction for the current macroblock: the blocks of src to fetch
+ * and the arguments and routines that build the luma and chroma from them. */
+void _formPrediction(s32 src, s32 sfield, s32 dfield, s32 yoff, s32 h, s32 x, s32 y, s32 dx, s32 dy, s32 fieldFlag, s32 avg) {
+    s32 n = _sceMpegMbSlots.slot[_sceMpegMbSlots.cur].predCount;
+    PredArg *l = (PredArg *)&_sceMpegMbSlots.slot[_sceMpegMbSlots.cur].predArgA[n];
+    PredArg *c = (PredArg *)&_sceMpegMbSlots.slot[_sceMpegMbSlots.cur].predArgB[n];
+    u8 *pred = _sceMpegSprPred;
+    s32 xh, yh, lumaFunc;
+    s32 xx, yy, bx, by, mb;
+    s32 cbx, cby;
+    s32 yoff2, h2, cdx, cdy; /* the chroma plane's offset, height and vector */
+    u8 *buf;
+
+    xx = (dx >> 1) + x;
+    if (fieldFlag) {
+        yy = ((dy >> 1) << 1) + sfield + yoff + y;
+    } else {
+        yy = (dy >> 1) + sfield + yoff + y;
+    }
+    bx = xx >> 4;
+    by = yy >> 4;
+    mb = bx * ((SceMpegPicture *)src)->mbHeight + by;
+    yy -= by << 4;
+    xh = dx & 1;
+    yh = dy & 1;
+    l->x = xx - (bx << 4);
+    l->dst = pred + ((dfield + yoff) << 5);
+
+    if (yh) {
+        if (yy + (h << fieldFlag) >= 16) {
+            l->rows0 = (16 >> fieldFlag) - (yy >> fieldFlag) - 1;
+            l->rows1 = h - l->rows0;
+        } else {
+            l->rows0 = h;
+            l->rows1 = 0;
+        }
+    } else {
+        if (yy + (h << fieldFlag) > 16) {
+            l->rows0 = (16 >> fieldFlag) - (yy >> fieldFlag);
+            l->rows1 = h - l->rows0;
+        } else {
+            l->rows0 = h;
+            l->rows1 = 0;
+        }
+    }
+
+    buf = _sceMpegMbSlots.slot[_sceMpegMbSlots.cur].predBuf + n * 0x600;
+    l->src0 = buf + (yy << 4);
+    l->src1 = buf + ((yy << 4) + 0x300);
+    l->stride = 16 << fieldFlag;
+    lumaFunc = (avg << 2) | (xh << 1) | yh;
+    cdx = dx / 2;
+    yoff2 = yoff >> 1;
+    xx = (cdx >> 1) + (x >> 1);
+    cdy = dy / 2;
+    h2 = h >> 1;
+    if (fieldFlag) {
+        yy = ((cdy >> 1) << 1) + sfield + yoff2 + (y >> 1);
+    } else {
+        yy = (cdy >> 1) + sfield + yoff2 + (y >> 1);
+    }
+    cbx = xx >> 3;
+    cby = yy >> 3;
+    yy -= cby << 3;
+    xh = cdx & 1;
+    yh = cdy & 1;
+    c->x = xx - (cbx << 3);
+    c->dst = pred + (((dfield + yoff2) << 4) + 0x200);
+
+    if (yh) {
+        if (yy + (h2 << fieldFlag) >= 8) {
+            c->rows0 = (8 >> fieldFlag) - (yy >> fieldFlag) - 1;
+            c->rows1 = h2 - c->rows0;
+        } else {
+            c->rows0 = h2;
+            c->rows1 = 0;
+        }
+    } else {
+        if (yy + (h2 << fieldFlag) > 8) {
+            c->rows0 = (8 >> fieldFlag) - (yy >> fieldFlag);
+            c->rows1 = h2 - c->rows0;
+        } else {
+            c->rows0 = h2;
+            c->rows1 = 0;
+        }
+    }
+
+    c->src0 = buf + ((cbx - bx) * 2 + (cby - by)) * 0x180 + ((yy << 3) + 0x100);
+    c->src1 = buf + ((cbx - bx) * 2 + (cby - by)) * 0x180 + ((yy << 3) + 0x400);
+    c->stride = 8 << fieldFlag;
+    _sceMpegMbSlots.slot[_sceMpegMbSlots.cur].predSrcA[n] = (u8 *)((SceMpegPicture *)src)->addr + mb * 0x180;
+    _sceMpegMbSlots.slot[_sceMpegMbSlots.cur].predFuncA[n] = _sceMpegPredYFuncs[lumaFunc];
+    _sceMpegMbSlots.slot[_sceMpegMbSlots.cur].predSrcB[n] = (u8 *)((SceMpegPicture *)src)->addr + (mb + ((SceMpegPicture *)src)->mbHeight) * 0x180;
+    _sceMpegMbSlots.slot[_sceMpegMbSlots.cur].predFuncB[n] = _sceMpegPredCFuncs[(avg << 2) | (xh << 1) | yh];
+    _sceMpegMbSlots.slot[_sceMpegMbSlots.cur].predCount++;
+}

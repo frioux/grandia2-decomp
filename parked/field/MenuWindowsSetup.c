@@ -1,5 +1,9 @@
 /* Parked: score 60. Order and code are the disc's; in the loop v1 and a0 are swapped (the entry's index
- * should get its register before the table's address) and -32.0f is in $f2 for $f0. */
+ * should get its register before the table's address) and -32.0f is in $f2 for $f0.
+ * Without the second pri store the float is in $f0 but the `li 2` moves (score 110); v1/a0 stay swapped.
+ * No change to the swap from: inline helpers (entry pointer, index, all 24 argument orders, whole-window
+ * open), direct stores, table declarations (const, sized, 2D, byte array, in a struct), loop forms, types of
+ * first/count/i, statement orders, levers, permuter (10 min from this, 8 min from the 110 form). */
 #include "common.h"
 
 typedef struct  {
