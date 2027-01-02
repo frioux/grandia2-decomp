@@ -3,14 +3,14 @@
   {
    "name": "SLUS_201.94",
    "functions": 2351,
-   "matched_functions": 2342,
+   "matched_functions": 2349,
    "code": 370988,
-   "matched_code": 353284,
+   "matched_code": 364212,
    "game": {
     "functions": 1530,
-    "matched_functions": 1522,
+    "matched_functions": 1528,
     "code": 196224,
-    "matched_code": 179004
+    "matched_code": 189448
    },
    "libraries": {
     "libkernl, SIF and fileio": {
@@ -75,9 +75,9 @@
     },
     "libpad": {
      "functions": 30,
-     "matched_functions": 29,
+     "matched_functions": 30,
      "code": 4972,
-     "matched_code": 4488
+     "matched_code": 4972
     },
     "libmc": {
      "functions": 24,
@@ -108,14 +108,14 @@
   {
    "name": "FIELD.BIN",
    "functions": 3458,
-   "matched_functions": 3450,
+   "matched_functions": 3457,
    "code": 772692,
-   "matched_code": 756468,
+   "matched_code": 770772,
    "game": {
     "functions": 3423,
-    "matched_functions": 3415,
+    "matched_functions": 3422,
     "code": 765956,
-    "matched_code": 749732
+    "matched_code": 764036
    },
    "libraries": {
     "libgcc": {
