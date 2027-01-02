@@ -5,7 +5,11 @@
  * a1/a3/a0 swapped among the address copies and the two address adds in the
  * other order. 720 orders of the six stores, every placement of the pointer
  * assignments, pointer/flat-address forms, types and declarations scored 240
- * or worse; the permuter's `new_var = &r->port` took 240 -> 220. */
+ * or worse; the permuter's `new_var = &r->port` took 240 -> 220.
+ * 2027-01-01, nothing under 220: hill climbs over address forms, entry and
+ * buffer pointers and store orders (best 240); an inline helper for the entry
+ * (580); #pragma nosched (1590), so the file is scheduled; cc 991111 and
+ * nobuiltin change nothing here; 10 min of permuter and levers, nothing. */
 #include "common.h"
 
 typedef struct _sif_rpc_data {
