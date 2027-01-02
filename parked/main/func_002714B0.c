@@ -1,16 +1,15 @@
-/* score 710: r0 and r5 sit in each other's saved register (s5 and s4), and the end of the spot light is scheduled another way.
- * The two are independent. Registers: four more references to r5 (probe: four
- * volatile stores through r5 at `done`) give exactly the disc's allocation
- * everywhere, leaving only the spot tail; one more reference to r0 moves it to
- * s3, three fewer to s7. No effect on the registers: where r0 is loaded at the
- * top, splitting r5's steps (+4 +4 +4, -4 -4), building r5 or r3 another way,
- * pre-decrement stores, a temporary for either flag word. Copying the tail or
- * the shine block into both arms is not merged again by cross-jumping.
- * Tail: the disc reloads fr1 before fr7 = F(r5), and loads fr4 = F(r5) before
- * fr6. Every dependency-keeping order of the tail's statements tried (about
- * 5000, with operand swaps, fr0 = fr11 first, reads through r1) gave nothing
- * better. Not yet tried: reading cc1's -dg/-dR dumps for the priorities of r0
- * and r5 and of the tail's insns. */
+/* score 375: every register is the disc's; only the end of the spot light is scheduled another way.
+ * From cc1's dumps (-da): global alloc ranks by log2(refs)*refs/length, and
+ * sched1 doubles the length of pointers set from constant addresses, so r5
+ * needs 42 references against r0's 17 (36 without help). An `r5 += 4` undone by
+ * `r5 -= 4` with a use of r5 nearby adds two and leaves the code alone. The
+ * read of fr5 below is a natural one (post-increment load, then the stores
+ * pre-decrement); the two bare pairs, before the switch and after the last
+ * store, are stand-ins for whatever the source did. The two empty
+ * do-while statements in the tail are also found by search, not source.
+ * Tail: sched2 ranks the reload of fr1 below the load fr7 = F(r5), and the
+ * load of fr6 above fr4 = F(r5); the disc has both the other way, as if the
+ * chain from `r5 -= 4` were shorter or a dependence were missing. */
 #include "common.h"
 
 /* The registers this routine keeps between calls. */
@@ -69,9 +68,6 @@ extern double sqrt(double);
     } else { \
         r >>= 1; \
     }
-#define FR7 fr7 = F(r5);
-#define GO r5 += 0xC;
-#define TAIL fr5 = fr4; r5 -= 4; fr11 = F(r5); r5 -= 8; fr7 = F(r5);
 #define INVERSE_ROOT(fr) fr = 1.0 / sqrt(fr)
 
 /* Light one vertex: `regs` has its place and normal, the tables the lights. */
@@ -309,6 +305,7 @@ shine:
     default:
         fr0 *= fr0;
     }
+    r5 += 4; r5 -= 4;
     fr4 = F(r1 - 0x30);
     fr5 = F(r1 - 0x20);
     fr6 = F(r1 - 0x10);
@@ -320,7 +317,8 @@ shine:
     LOAD(fr4, r5);
     fr15 += fr0 * fr5;
     fr11 += fr0 * fr6;
-    fr5 = F(r5);
+    LOAD(fr5, r5);
+    r5 -= 4;
     fr5 += fr0 * fr4;
     F(r5) = fr5;
     r5 -= 4;
@@ -329,6 +327,7 @@ shine:
     F(r5) = fr15;
     r5 -= 4;
     F(r5) = fr7;
+    r5 += 4; r5 -= 4;
     goto light;
 spots:
     t = (u32)r2 >> 31;
@@ -390,18 +389,24 @@ spots:
                 fr11 *= fr15 * fr7;
             }
             fr4 = F(r4 + 0x48);
-            fr1 += fr11 * fr4;
-            r1 = r4 + 0x5C;
-            FR7
-            fr5 = F(r4 + 0x4C);
-            GO
-            fr2 += fr11 * fr5;
-            fr4 = F(r5);
-            fr6 = F(r4 + 0x50);
-            fr0 = fr11 * fr7;
-            fr3 += fr11 * fr6;
-            TAIL
+            fr7 = F(r5);
             spot = r4 + 0x60;
+            do { } while (0);
+            r5 += 0xC;
+            do { } while (0);
+            fr1 += fr11 * fr4;
+            fr5 = F(r4 + 0x4C);
+            fr4 = F(r5);
+            r1 = r4 + 0x5C;
+            fr6 = F(r4 + 0x50);
+            fr2 += fr11 * fr5;
+            fr0 = fr11 * fr7;
+            r5 -= 4;
+            fr3 += fr11 * fr6;
+            fr11 = F(r5);
+            r5 -= 8;
+            fr5 = fr4;
+            fr7 = F(r5);
         }
     } else {
         spot = r4 + 0x60;
