@@ -9398,3 +9398,9 @@ movie D_0010BC84 gMovieRegisters pointer to the six hardware registers that are 
 title D_00187B30 gCardSpareBuffer part of gCardBuffers after gCardSaveImage; set, never read
 title D_00187B34 gCardSpareBuffer2 the part after that; set, never read
 title MenuTableAdd MenuWindowAdd takes a free MenuWindow of gMenuWindowSlots, same body as the field's MenuWindowAdd
+field D_00240E38 gMenuResistIconOrder five icon numbers MenuDrawMemberElements copies to draw the five resistances in display order
+all D_0084598C thScissorX0 thSetScissor stores its x0 argument here
+all D_0084598E thScissorY0 thSetScissor stores its y0 argument here
+all D_00845990 thScissorX1 thSetScissor stores its x1 argument here
+all D_00845992 thScissorY1 thSetScissor stores its y1 argument here
+all D_002E8460 thTexBoundClut thTexBind stores its clut argument there beside thTexBoundId and returns early when both are unchanged

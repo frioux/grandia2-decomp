@@ -211,7 +211,7 @@ typedef struct {
     s8 icon[5];
 } ResistOrder;
 
-extern ResistOrder D_00240E38;
+extern ResistOrder gMenuResistIconOrder;
 extern NJS_TEXANIM gMenuSkillIconAnim[];
 extern NJS_TEXANIM gMenuSmallLabelAnim[];
 extern NJS_TEXANIM gMenuSmallDigitAnim[];
@@ -219,7 +219,7 @@ extern NJS_TEXANIM gMenuSmallDigitAnim[];
 /* a row of seven element icons and, under it, five signed resistances */
 void MenuDrawMemberElements(Fighter *fighter, f32 x, f32 y) {
     NJS_SPRITE sprite;
-    ResistOrder order = D_00240E38;
+    ResistOrder order = gMenuResistIconOrder;
     s8 *icon;
     s32 i;
 

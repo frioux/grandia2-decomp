@@ -1,7 +1,7 @@
 /* score 2539 (1624 bytes, disc 1616); was 4271 (1628 bytes).
  *
  * Found:
- *  - D_002E8460 is not volatile (volatile duplicates the `addiu` of &t->gbix
+ *  - thTexBoundClut is not volatile (volatile duplicates the `addiu` of &t->gbix
  *    into a branch delay slot).
  *  - The smaller of `left` and the rows is a u32-returning static inline; that
  *    gives the disc's slt/movz on a copy of `left`.
@@ -48,7 +48,7 @@ typedef struct  {
 } Qword;
 extern u32 thTexBoundId;
 extern s32 thTexWorkGsAddr;
-extern u32 D_002E8460;
+extern u32 thTexBoundClut;
 extern s32 njTexClamp;
 extern s32 njTexShadingMode;
 extern s32 thTexTypeToPsm();
@@ -110,8 +110,8 @@ s32 thTexBind(Tex *t, Qword *pkt, s32 *pos, u32 clut, s32 flags) {
     }
     if (thTexBoundId == t->id) {
         if (clut != -1) {
-            if (D_002E8460 != clut) {
-                D_002E8460 = clut;
+            if (thTexBoundClut != clut) {
+                thTexBoundClut = clut;
             } else {
                 return 1;
             }
@@ -120,7 +120,7 @@ s32 thTexBind(Tex *t, Qword *pkt, s32 *pos, u32 clut, s32 flags) {
         }
     } else {
         thTexBoundId = t->id;
-        D_002E8460 = clut;
+        thTexBoundClut = clut;
     }
     w = thTexWidth(&t->gbix);
     h = thTexHeight(&t->gbix);

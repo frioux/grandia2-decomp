@@ -15,10 +15,10 @@ typedef union {
     u32 w[4];
 } GsPacked;
 extern GsPacked thPacketBuffer[];
-extern u16 D_0084598C;
-extern u16 D_0084598E;
-extern u16 D_00845990;
-extern u16 D_00845992;
+extern u16 thScissorX0;
+extern u16 thScissorY0;
+extern u16 thScissorX1;
+extern u16 thScissorY1;
 extern void vifDirectSend();
 
 static inline s32 put(s32 n, u64 value, u64 reg) {
@@ -44,9 +44,9 @@ void thSetScissor(u16 x0, u16 x1, u16 y0, u16 y1) {
     u32 right = x1;
     s32 n = 0;
 
-    D_00845992 = y1;
-    D_0084598E = y0;
-    D_00845990 = x1;
+    thScissorY1 = y1;
+    thScissorY0 = y0;
+    thScissorX1 = x1;
     if (top < 0) {
         top = 0;
     }
@@ -66,7 +66,7 @@ void thSetScissor(u16 x0, u16 x1, u16 y0, u16 y1) {
     if (right >= 0x280) {
         right = 0x27F;
     }
-    D_0084598C = x0;
+    thScissorX0 = x0;
     n = put(n, 0x1000000000008001, 0xE);
     n = put2(n, left, right, top, bottom, 0x40);
     vifDirectSend(thPacketBuffer, n);
