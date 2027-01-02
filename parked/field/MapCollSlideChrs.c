@@ -3,7 +3,16 @@
  * duplicate_loop_exit_test (jump.c) leaves a test with a nested loop note, a label or a call in it,
  * but a later jump pass then moves the test up, as it does for plain gotos. A second jump to the
  * test's label keeps it below (seen with a live one); every second jump that leaves no code
- * was gone before that pass. */
+ * was gone before that pass.
+ * Also tried (all still move the test up, 815 unless noted): the test as a flag variable or `for`
+ * with a flag step; an inline test or whole per-object body (an early `return` instead of `while`
+ * gives 805, as does `if (..) goto body`, but both swap s4/s5); `||`/`&&`/`?:` conditions (labels,
+ * 1100+); do {} while (0) in the condition; redundant checks of o, its flags or i in the body that
+ * cse removes (the test still moves); goto forms with loops or a switch around the test; `continue`
+ * under a never-true condition that only nonzero-bits could prove (stays a real loop, 600+ bytes).
+ * The permuter (8 minutes, -j 2) found no zero. In the -da dumps, with a loop note in the
+ * condition the test is still below the body after the first jump pass and moves in the one after
+ * cse: a second reference to its label has to last through that. */
 #include "common.h"
 
 typedef struct VuVec3 {

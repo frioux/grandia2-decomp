@@ -1,12 +1,15 @@
-/* parked score 190 (2026-12-29): levers gave 355 (empty_loop do-while), permute
- * 355->200->190. Shape is now right: 320 bytes, all 8 s-regs saved, and the y
- * access goes through the same s4+s7 addu as the disc. Remaining differences
- * are register/offset assignment: the disc's two copy pointers are z-biased
- * (s0/s1 = base+20, loads/stores at -8/-4/0), while gcc biases the source copy
- * pointer to x (base+12, z at +8); the countdown and call pointer copies sit
- * in s2/s3 vs the disc's s3/s2. Field orders x,y,z and y,z,x single collapse
- * to a compact 288-byte loop; z,z,y,x (dup store, above) keeps the 320-byte
- * shape. permute 374k iters from 200 found only the do-while(0) nudge (190). */
+/* parked score 155: 320 bytes, all 8 s-regs, y through the same s4+s7 addu as
+ * the disc, and now the destination copy pointer is z-biased as on the disc
+ * (do-while plus an empty `if` on the destination z, which leaves a second
+ * address giv for z; doubled stores or self-assignments of it do the same).
+ * Open: the source copy pointer is still x-biased (loads at 0/8 instead of
+ * -8/0), and with it the offset/call-pointer registers s2/s4 are exchanged.
+ * Without a second z reference the loop collapses to 288 bytes (x,y,z) or
+ * keeps 320 with both pointers x-biased (z,y,x: 400). Ruled out for the source
+ * side (some 30k variants): field orders, extra/dup/self statements, temps,
+ * array/pointer/cast address forms (all normalise to the same code), inline
+ * copy helpers, struct copy, loop forms and counter types, identical if arms,
+ * integer-mode reads; one 9 min permute (-j 2) from 155 found nothing. */
 #include "common.h"
 
 typedef struct  {
@@ -40,7 +43,13 @@ void njCnkSetGaMultiLightMatrices(void) {
         if (njCnkGaMultiLightSwitch[i] != 0) {
             njCalcPoint(0, &D_002E75E4[i], &D_002E7614[i]);
         } else {
-  do { D_002E7614[i].z = D_002E75E4[i].z; D_002E7614[i].z = D_002E75E4[i].z; D_002E7614[i].y = D_002E75E4[i].y; D_002E7614[i].x = D_002E75E4[i].x; } while (0);
+            do {
+                D_002E7614[i].x = D_002E75E4[i].x;
+                if (D_002E7614[i].z != 0.0f) {
+                }
+                D_002E7614[i].y = D_002E75E4[i].y;
+                D_002E7614[i].z = D_002E75E4[i].z;
+            } while (0);
         }
     }
 }
