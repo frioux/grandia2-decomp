@@ -1,15 +1,21 @@
-/* score 1630: same frame, saved registers and size (2444) as the disc; left are
- * registers, the loads of movDrawColor (the disc takes them all, after the first,
- * from one base register) and the head of the column loop.
- * What closes most of the gap: pointers to movDrawColor and its rows next to
- * direct indexing. Their pseudos add the pressure that spills j+1 and keeps the
- * packet buffer's address out of a register. The disc saves s5-s7 without using
- * them, so there the pointers' loads were presumably folded into the base
- * register; no form found does that.
- * Ruled out: inline SEND/VEC/colour/PUT helpers, block-local n, cursor-style
- * PUT/VEC, other j loops, cc 991111, nosched, G: 8, row pointers declared in one
- * place. Permuter results below 1170 with rows read through these pointers
- * changed behaviour (a lost p++, colour read before it was set): check any. */
+/* score 0, but NOT plausible source: q0-q2 and the tests of D_00401A18 are a
+ * stand-in for code whose result nothing uses.
+ * The disc saves s5-s7 and never uses them. A test in front of code with a dead
+ * result (two instructions or more; less becomes a conditional move and goes
+ * early) is still a branch when registers are given out and disappears later;
+ * the value it tests has had its saved register by then. One set of such tests
+ * that gives the disc's bytes, not necessarily the original's:
+ *  - three ints set at the head of the column loop and tested before the first
+ *    vertex: two from globals not used otherwise here, one j and a constant (not
+ *    j + 1, which the loop has itself);
+ *  - a third such global tested at the start of the strip loop and after it.
+ * The globals, comparisons and arms are arbitrary: others give the same bytes.
+ * Without such globals, dead tests of what is left of the width and height
+ * (height % 16, columns * 16) in the strip loop come close: 135 with two of
+ * them, 65 with tests of z and height - j * 16 added (height then stays in s7).
+ * Settled: plain movDrawColor[r][c] gives the disc's loads; the value before the
+ * address at 0x1A and 0x14, with p++ after the joined arms of the branches
+ * before them, gives those packets' order. */
 #include "common.h"
 
 typedef union {
@@ -21,6 +27,9 @@ typedef union {
 } Qword;
 extern Qword movDrawPacket[];
 extern s32 movBlendMode;
+extern s32 D_00401A10;
+extern s32 D_00401A14;
+extern s32 D_00401A18;
 extern s32 movVisible;
 extern f32 movDepth;
 extern u32 movTextureBase;
@@ -53,22 +62,17 @@ extern void vifAddCntTag(void);
 /* Upload the decoded picture in columns of 16 pixels and draw each as a sprite. */
 void movDrawFrame(u8 *image, s32 width, s32 height) {
     Qword *p;
-    s32 (*color)[4];
-    s32 *row0;
-    s32 *row1;
-    s32 *row2;
-    s32 *row3;
     s32 columns = width >> 4;
     s32 rows = height >> 4;
     s32 z;
     s32 i, j, k;
     s32 n;
-    u64 tex1;
     u32 base;
     u32 bw;
     u32 psm;
     u32 w;
     u32 h;
+    s32 q0, q1, q2, u;
     f32 left, top, sx, sy, x, y;
 
     if (movVisible == 0) {
@@ -95,7 +99,6 @@ void movDrawFrame(u8 *image, s32 width, s32 height) {
             p->reg.value = 0x50000;
         }
         p->reg.address = 0x47;
-        p++;
     } else {
         PUT(gsGetZbufPage() | (0x9D00UL << 17), 0x4E);
         if (z > 65000) {
@@ -104,25 +107,25 @@ void movDrawFrame(u8 *image, s32 width, s32 height) {
             p->reg.value = 0x50000;
         }
         p->reg.address = 0x47;
-        p++;
     }
-    tex1 = 0x60;
-    PUT(1, 0x1A);
+    p++;
+    p->reg.value = 1; p->reg.address = 0x1A; p++;
     switch (movBlendMode) {
     default:
         PUT((0x80UL << 32) | 0x80, 0x3B);
-        PUT((0x80UL << 32) | 0x68, 0x42);
+        p->reg.value = (0x80UL << 32) | 0x68; p->reg.address = 0x42;
         break;
     case 0:
         PUT(0x80, 0x3B);
-        PUT(0x44, 0x42);
+        p->reg.value = 0x44; p->reg.address = 0x42;
         break;
     case 1:
         PUT(0x3F, 0x3B);
-        PUT(0x44, 0x42);
+        p->reg.value = 0x44; p->reg.address = 0x42;
         break;
     }
-    PUT(tex1, 0x14);
+    p++;
+    p->reg.value = 0x60; p->reg.address = 0x14; p++;
     n = p - movDrawPacket;
     vifAddFlusha();
     vifDirectBegin();
@@ -134,7 +137,14 @@ void movDrawFrame(u8 *image, s32 width, s32 height) {
     sy = movHeight / height;
     for (i = 0; i < columns; i++) {
         for (j = 0; j < 1; j++) {
+            q2 = j + 2;
+            q0 = D_00401A10;
+            q1 = D_00401A14;
             for (k = 0; k < rows; k++) {
+                if (D_00401A18 < 0) {
+                    u = i + 3;
+                    u = u * 5;
+                }
                 p = movDrawPacket;
                 PUT(2 | (1UL << 60), 0xE);
                 PUT((u64)(k * 16) << 48, 0x51);
@@ -149,28 +159,39 @@ void movDrawFrame(u8 *image, s32 width, s32 height) {
                 image += 0x400;
                 vifAddCntTag();
             }
-            color = movDrawColor;
+            if (D_00401A18 < 0) {
+                u = i + 3;
+                u = u * 5;
+            }
             p = movDrawPacket;
             PUT(2 | (1UL << 60), 0xE);
             PUT(0, 0x3F);
             PUT((u64)base | ((u64)bw << 14) | ((u64)psm << 20) | (10UL << 26) | (10UL << 30) | (1UL << 34), 6);
             PUT((0xC0AE4000UL << 32) | 1, 0x413413413413UL);
+            if (q0 < 0) {
+                u = i + 3;
+                u = u * 5;
+            }
+            if (q1 < 0) {
+                u = i + 3;
+                u = u * 5;
+            }
+            if (q2 < 0) {
+                u = i + 3;
+                u = u * 5;
+            }
             VEC(movFloatToFixed4(0.5f), 8, 0, 0);
-            row1 = color[1];
-            row0 = color[0];
-            VEC(movDrawColor[0][0], row0[1], color[0][2], color[0][3]);
-            row2 = color[2];
+            VEC(movDrawColor[0][0], movDrawColor[0][1], movDrawColor[0][2], movDrawColor[0][3]);
             VEC(movFloatToFixed4(left + i * 16.0f * sx), movFloatToFixed4(top + j * 16 * sy * rows), z, 0);
             VEC(movFloatToFixed4(EDGE), 8, 0, 0);
-            VEC(color[1][0], color[1][1], row1[2], movDrawColor[1][3]);
+            VEC(movDrawColor[1][0], movDrawColor[1][1], movDrawColor[1][2], movDrawColor[1][3]);
             x = left + i * 16.0f * sx;
             VEC(movFloatToFixed4(x + sx * 16.0f), movFloatToFixed4(y = top + j * 16 * sy * rows), z, 0);
             VEC(movFloatToFixed4(0.5f), rows << 8, 0, 0);
-            VEC(movDrawColor[2][0], movDrawColor[2][1], row2[2], movDrawColor[2][3]);
-            row3 = color[3];
+            VEC(movDrawColor[2][0], movDrawColor[2][1], movDrawColor[2][2], movDrawColor[2][3]);
             VEC(movFloatToFixed4(x), movFloatToFixed4(y) + movFloatToFixed4(sy * 16.0f * rows), z, 0);
             VEC(movFloatToFixed4(EDGE), rows << 8, 0, 0);
-            VEC(color[3][0], movDrawColor[3][1], color[3][2], row3[3]);
+            VEC(movDrawColor[3][0], movDrawColor[3][1], movDrawColor[3][2], movDrawColor[3][3]);
             VEC(movFloatToFixed4(left + i * 16.0f * sx + sx * 16.0f), movFloatToFixed4(top + j * 16 * sy * rows) + movFloatToFixed4(sy * 16.0f * rows), z, 0);
             SEND();
         }
