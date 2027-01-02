@@ -1,15 +1,7 @@
-/* score 375: every register is the disc's; only the end of the spot light is scheduled another way.
- * From cc1's dumps (-da): global alloc ranks by log2(refs)*refs/length, and
- * sched1 doubles the length of pointers set from constant addresses, so r5
- * needs 42 references against r0's 17 (36 without help). An `r5 += 4` undone by
- * `r5 -= 4` with a use of r5 nearby adds two and leaves the code alone. The
- * read of fr5 below is a natural one (post-increment load, then the stores
- * pre-decrement); the two bare pairs, before the switch and after the last
- * store, are stand-ins for whatever the source did. The two empty
- * do-while statements in the tail are also found by search, not source.
- * Tail: sched2 ranks the reload of fr1 below the load fr7 = F(r5), and the
- * load of fr6 above fr4 = F(r5); the disc has both the other way, as if the
- * chain from `r5 -= 4` were shorter or a dependence were missing. */
+/* The spot light's tail walks the tables as the specular part above does (post
+ * increment loads, then pre-decrement), but where that part stores the sums
+ * back it loads them again: the dead loads are what make r5 and the order of
+ * the tail come out. */
 #include "common.h"
 
 /* The registers this routine keeps between calls. */
@@ -305,7 +297,6 @@ shine:
     default:
         fr0 *= fr0;
     }
-    r5 += 4; r5 -= 4;
     fr4 = F(r1 - 0x30);
     fr5 = F(r1 - 0x20);
     fr6 = F(r1 - 0x10);
@@ -327,7 +318,6 @@ shine:
     F(r5) = fr15;
     r5 -= 4;
     F(r5) = fr7;
-    r5 += 4; r5 -= 4;
     goto light;
 spots:
     t = (u32)r2 >> 31;
@@ -374,39 +364,41 @@ spots:
             r1 = r4 + 0x60;
             spot = r1;
         } else {
-            fr7 = F(r4 + 0x40);
-            r1 = r4 + 0x44;
+            r1 = r4 + 0x40;
+            LOAD(fr7, r1);
             if (!(fr0 < fr7)) {
                 fr0 -= fr5;
                 fr7 = F(r1 - 0x2C);
                 fr11 *= fr0 * fr7;
             }
-            fr7 = F(r4 + 0x44);
-            r1 = r4 + 0x48;
+            LOAD(fr7, r1);
             if (!(fr7 < fr15)) {
                 fr15 -= fr4;
                 fr7 = F(r1 - 0x2C);
                 fr11 *= fr15 * fr7;
             }
-            fr4 = F(r4 + 0x48);
-            fr7 = F(r5);
-            spot = r4 + 0x60;
-            do { } while (0);
-            r5 += 0xC;
-            do { } while (0);
+            LOAD(fr4, r1);
+            LOAD(fr5, r1);
+            LOAD(fr6, r1);
             fr1 += fr11 * fr4;
-            fr5 = F(r4 + 0x4C);
-            fr4 = F(r5);
-            r1 = r4 + 0x5C;
-            fr6 = F(r4 + 0x50);
             fr2 += fr11 * fr5;
-            fr0 = fr11 * fr7;
-            r5 -= 4;
             fr3 += fr11 * fr6;
+            LOAD(fr7, r5);
+            fr0 = fr11 * fr7;
+            LOAD(fr15, r5);
+            LOAD(fr11, r5);
+            LOAD(fr4, r5);
+            r1 += 8;
+            /* the stores of the specular part, as loads */
+            r5 -= 4;
+            fr5 = F(r5);
+            r5 -= 4;
             fr11 = F(r5);
-            r5 -= 8;
-            fr5 = fr4;
+            r5 -= 4;
+            fr15 = F(r5);
+            r5 -= 4;
             fr7 = F(r5);
+            spot = r1 + 4;
         }
     } else {
         spot = r4 + 0x60;
