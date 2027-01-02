@@ -3168,3 +3168,6 @@ thScissorX0 = 0x0084598C; // type:u32 thSetScissor stores its x0 argument here
 thScissorY0 = 0x0084598E; // type:u32 thSetScissor stores its y0 argument here
 thScissorX1 = 0x00845990; // type:u32 thSetScissor stores its x1 argument here
 thScissorY1 = 0x00845992; // type:u32 thSetScissor stores its y1 argument here
+_scePadAlignErrorStr = 0x003FEB50; // type:u32 printed by scePadPortOpen when the buffer address is not 64-byte aligned
+_scePadOpenErrorStr = 0x003FEB80; // type:u32 printed by scePadPortOpen when the port is already open
+_scePadActBuf = 0x01140880; // type:u32 [2][4] table of 64-byte ScePadActBuf blocks, scePadPortOpen stores each entry's address in _scePadPortTable[port][slot].actBuf

@@ -147,7 +147,6 @@ segments:
       - [0x02C128, c, audio_dec]
       - [0x02C218, c, libdma]
       - [0x02CD38, c, libpad_init]
-      - [0x02D0C8, asm, 27D0C8]
       - [0x02D2B0, c, libpad]
       - [0x02E0E0, c, s_cos]
       - [0x02E1E8, c, s_sin]

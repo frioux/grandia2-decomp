@@ -47,7 +47,7 @@ typedef struct ScePadActBuf {
 typedef struct ScePadPort {
     ScePadData *padArea;
     ScePadActBuf *actBuf;
-    u8 *iopAddr;
+    ScePadActBuf *iopAddr;
     s32 dmaId;
     s32 open;
     s32 unk14;

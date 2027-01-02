@@ -27,7 +27,7 @@ void _scePadSendActDirect(s32 port, s32 slot) {
     sceSifDmaData dma[16];
     s32 *buf;
     s32 id;
-    u8 *dst;
+    ScePadActBuf *dst;
 
     buf = &_scePadPortTable[port][slot].actBuf->count;
     if (SifDmaStat(_scePadPortTable[port][slot].dmaId) >= 0) {
@@ -37,7 +37,7 @@ void _scePadSendActDirect(s32 port, s32 slot) {
         return;
     }
     (*buf)++;
-    dst = _scePadPortTable[port][slot].iopAddr + ((*buf & 1) << 5);
+    dst = _scePadPortTable[port][slot].iopAddr + (*buf & 1);
     InvalidDCache(buf, (u8 *)buf + 0x20);
     dma[0].data = (u32)buf;
     dma[0].addr = (u32)dst;
@@ -114,4 +114,66 @@ s32 scePadEnd(void) {
         _scePadInitDone = 0;
     }
     return _scePadRpcBuf.port.result;
+}
+
+/* The request that opens a port, and the IOP's reply in the same buffer. */
+typedef struct ScePadOpenCmd {
+    s32 command;
+    s32 port;
+    s32 slot;
+    s32 result;
+    void *padArea;
+    void *iopAddr;
+} ScePadOpenCmd;
+
+extern ScePadActBuf _scePadActBuf[2][4][2]; /* 64 bytes a pad, a cache line; the first half is used */
+extern char _scePadAlignErrorStr[];
+extern char _scePadOpenErrorStr[];
+
+void *memset(void *, s32, u32);
+
+s32 scePadPortOpen(s32 port, s32 slot, void *addr) {
+    ScePadData *p;
+    ScePadActBuf *act;
+    ScePadOpenCmd *r;
+    s32 i;
+
+    if ((u32)addr & 0x3F) {
+        if (_scePadDebugPrint != 0) {
+            printf(_scePadAlignErrorStr, addr);
+        }
+        return 0;
+    }
+    if (_scePadPortTable[port][slot].open == 1) {
+        if (_scePadDebugPrint != 0) {
+            printf(_scePadOpenErrorStr, port, slot);
+        }
+        return 0;
+    }
+    p = addr;
+    for (i = 0; i < 2; i++) {
+        p->frame = 0;
+        p->state = 5;
+        p->reqState = 2;
+        p->buttonDataReady = 0;
+        memset(p->data, 0xFF, 0x20);
+        p->length = 0;
+        p++;
+    }
+    r = (ScePadOpenCmd *)&_scePadRpcBuf;
+    r->command = 1;
+    r->port = port;
+    r->slot = slot;
+    r->padArea = addr;
+    if (sceSifCallRpc(_scePadClient, 1, 0, r, 0x80, r, 0x80, 0, 0) < 0) {
+        return 0;
+    }
+    act = _scePadActBuf[port][slot];
+    _scePadPortTable[port][slot].open = 1;
+    _scePadPortTable[port][slot].iopAddr = r->iopAddr;
+    _scePadPortTable[port][slot].padArea = addr;
+    _scePadPortTable[port][slot].actBuf = act;
+    act->count = 0;
+    _scePadPortTable[port][slot].dmaId = 0;
+    return r->result;
 }
