@@ -13,10 +13,19 @@
  *   `k = j * 4` computed between the two tests and used for gAreaMapPlaceSides, gives it $a2 and the
  *   loop its registers (330 without the barrier).
  * - 2. $f1 and $f2 are exchanged for the cursor's y, and the register for the list's address differs.
- *   Both are right when the first scheduling pass has one more load in that block, ahead of `list`
- *   (seen with `m = gAreaMapPlaceCount` there, 275). What that load was, gone by the end, is open.
- * No good: padding gcse's table (0 to 63 pairs, no change), the aliases D_00246C24 and D_00246C20[1]
- * for the count, unused tests on the count, the selected place and the cursor before the loop, equal
+ *   Both are right when the first scheduling pass has one more load in that block, between the loads of
+ *   the count and the list: `list` then falls behind `j = 0` ($a1 is taken) and `open` between the two
+ *   subtractions. A dead load of any other global there (a volatile read, as a test) also puts the
+ *   selected place in $a2, because the dead value takes $a0: one integer load explains 1 and 2. A float
+ *   only explains 2. But it may not be in the final code, nor clobber $a0, which still holds the count's
+ *   address for the second load. What that load was is open: the
+ *   dead loads tried in plain C were all gone before that pass.
+ * No good: each global read in this block also read into a local at the top of the function, of case 6
+ * or before the loop, alone, in pairs and in threes (identical code); 440 pairs of ways to write the x
+ * and y; the count or the selected place as a struct member, union, array or bit-field, with the
+ * cursor as a union and the loads on either side of its stores (the second load is always a copy);
+ * equal arms on a test of any global here; padding gcse's table (0 to 63 pairs, no change), the
+ * aliases D_00246C24 and D_00246C20[1] for the count, unused tests on the count, the selected place and the cursor before the loop, equal
  * arms round each statement (170 at best, with the bound a copy), volatile pointers (235), real outer
  * loops (410), other widths for j, the bound and the selected place, a variable for the selected
  * place, `n` for *list (225), levers, permuter (from the barrier-free forms: 170 and 210). */
