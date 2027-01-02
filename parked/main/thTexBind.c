@@ -1,4 +1,28 @@
-/* score 4271: the smaller of `left` and the rows is taken on a copy of `left`; the flush and packet registers and the order of the stack slots differ. */
+/* score 2539 (1624 bytes, disc 1616); was 4271 (1628 bytes).
+ *
+ * Found:
+ *  - D_002E8460 is not volatile (volatile duplicates the `addiu` of &t->gbix
+ *    into a branch delay slot).
+ *  - The smaller of `left` and the rows is a u32-returning static inline; that
+ *    gives the disc's slt/movz on a copy of `left`.
+ *  - csa is a constant 0 that got no register (the disc reloads it and shifts
+ *    it), so it is set where not every path reaches it. Setting it in the
+ *    upload loop does that; the real place is unknown.
+ *  - TEX0: reg first, then lo.w[0] as tbp|tbw|psm|tw|th, then the `flags & 1`
+ *    test, then lo.w[1] with the 4 (tcc) or'ed last.
+ * Left:
+ *  - The disc computes `y += rows` and `qwc -= len` before vifDirectSend; here
+ *    sched1 sinks them past it. A `do {} while (0)` around the send stops that
+ *    but costs more elsewhere (score about 5000).
+ *  - `return;` under `flags & 4` fills its delay slot with `ld ra`; the disc
+ *    has `flush = 1` there.
+ *  - One extra reload around the TEX0 words; stack slots of the flags&4, dbw
+ *    and w temporaries are rotated; several spill reloads use other registers.
+ * Ruled out: #pragma nosched (12000+); other spots for `y += rows`, a `for`
+ * with it as the increment; u32 len/y/qwc; levers' further gains change
+ * behaviour. The permuter reached 2443 only with a variable holding the shift
+ * count 30 and `h` holding the 0x3F mask, at 1632 bytes; not kept.
+ */
 #include "common.h"
 
 typedef struct  {
@@ -24,7 +48,7 @@ typedef struct  {
 } Qword;
 extern u32 thTexBoundId;
 extern s32 thTexWorkGsAddr;
-extern volatile u32 D_002E8460;
+extern u32 D_002E8460;
 extern s32 njTexClamp;
 extern s32 njTexShadingMode;
 extern s32 thTexTypeToPsm();
@@ -43,6 +67,10 @@ extern s32 thTex_Get_ClutPt(s32, s32);
 extern void thPaletteUpload(s32, s32);
 extern void th_alphablend(Qword *);
 
+static inline u32 imin(s32 a, s32 b) {
+    if (a < b) return a;
+    return b;
+}
 #define PUT(value, address) \
     pkt[n].lo.d = (value);   \
     pkt[n].reg = (address);  \
@@ -56,7 +84,7 @@ s32 thTexBind(Tex *t, Qword *pkt, s32 *pos, u32 clut, s32 flags) {
     s32 psm;
     s32 dbw;
     s32 dbp;
-    s32 csa = 0;
+    s32 csa;
     s32 tfx;
     s32 clutBits;
     s32 w;
@@ -71,7 +99,6 @@ s32 thTexBind(Tex *t, Qword *pkt, s32 *pos, u32 clut, s32 flags) {
     s32 wmt;
 
     n = *pos;
-    csa = 0;
     psm = thTexTypeToPsm(t->group);
     tfx = 0;
     clutBits = 0;
@@ -116,14 +143,13 @@ s32 thTexBind(Tex *t, Qword *pkt, s32 *pos, u32 clut, s32 flags) {
         while (qwc > 0) {
             s32 len;
 
+            csa = 0;
             PUT(0x1000000000000004, 0xE);
-                        pkt[n].lo.d = ((u64)dbw << 16) | ((u64)psm << 24) | ((u64)(u32)dbp << 32) | ((u64)dbw << 48) | ((u64)psm << 56);
-pkt[n].reg = 0x50;
-n++;
+            pkt[n].lo.d = ((u64)dbw << 16) | ((u64)psm << 24) | ((u64)(u32)dbp << 32) | ((u64)dbw << 48) | ((u64)psm << 56);
+            pkt[n].reg = 0x50;
+            n++;
             PUT(((u64)y << 16) | ((u64)y << 48), 0x51);
-            h = left;
-            if (!(h < rows)) h = rows;
-            PUT((u64)w | ((u64)h << 32), 0x52);
+            PUT((u64)w | ((u64)imin(left, rows) << 32), 0x52);
             PUT(0, 0x53);
             len = (thTexRowsByteSize(t) + 15) >> 4;
             y += rows;
@@ -163,7 +189,7 @@ n++;
         flush = 1;
         cbp = thTex_Get_ClutPt(psm, clut);
         thPaletteUpload(psm, clut);
-        clutBits = (cbp << 5) | 0x20000000 | (csa << 24);
+        clutBits = (cbp << 5) | ((csa << 24) | 0x20000000);
     }
     nloop = 7;
     if (!flush) nloop = 6;
@@ -177,12 +203,12 @@ n++;
     } else if (njTexShadingMode == 0 || njTexShadingMode == 2) {
         tfx = 0;
     }
+    pkt[n].reg = 6;
+    pkt[n].lo.w[0] = dbp | ((dbw & 0x3F) << 14) | ((psm & 0x3F) << 20) | ((tw & 0xF) << 26) | (th << 30);
     if (flags & 1) {
         tfx = 0;
     }
-    pkt[n].lo.w[0] = ((dbp | (th << 30)) | (((psm & 0x3F) << 20) | ((dbw & 0x3F) << 14))) | ((tw & 0xF) << 26);
-    pkt[n].lo.w[1] = (((th >> 2) & 3) | ((tfx << 3) | 4)) | clutBits;
-    pkt[n].reg = 6;
+    pkt[n].lo.w[1] = ((th >> 2) & 3) | (tfx << 3) | clutBits | 4;
     n++;
     if (flags & 2) {
         min = 1;
@@ -220,6 +246,5 @@ n++;
     pkt[n].reg = 8;
     vifDirectSend(pkt, n + 1);
     *pos = 0;
-bound:
     return 1;
 }
