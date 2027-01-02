@@ -20,6 +20,11 @@
  *   only explains 2. But it may not be in the final code, nor clobber $a0, which still holds the count's
  *   address for the second load. What that load was is open: the
  *   dead loads tried in plain C were all gone before that pass.
+ * - The count is not one s32 local that lost its register and is reloaded from the global at its two
+ *   uses: here only a pseudo used in a single basic block gets a REG_EQUIV note for memory (all 45 in
+ *   the .lreg dump), and the guard and the loop are two blocks. Forced out of its register (-ffixed on
+ *   the saved ones) such a local goes to the stack. Read between the x and the y and used as the bound
+ *   only, it gives 295 without any device, but sits in $s4 and the second load is missing.
  * No good: each global read in this block also read into a local at the top of the function, of case 6
  * or before the loop, alone, in pairs and in threes (identical code); 440 pairs of ways to write the x
  * and y; the count or the selected place as a struct member, union, array or bit-field, with the
