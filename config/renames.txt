@@ -9407,3 +9407,4 @@ all D_002E8460 thTexBoundClut thTexBind stores its clut argument there beside th
 all D_01140880 _scePadActBuf [2][4] table of 64-byte ScePadActBuf blocks; scePadPortOpen stores each entry's address in _scePadPortTable[port][slot].actBuf
 all D_003FEB50 _scePadAlignErrorStr printed by scePadPortOpen when the buffer address is not 64-byte aligned
 all D_003FEB80 _scePadOpenErrorStr printed by scePadPortOpen when the port is already open
+field D_002423B0 gMenuWindowPlaces the places (width, height, x, y) MenuWindowsSetup gives each menu page's windows; like gShopWindowPlaces

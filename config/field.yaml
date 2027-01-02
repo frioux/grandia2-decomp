@@ -121,7 +121,6 @@ segments:
       - [0x045798, asm, 1BD798]
       - [0x045D68, c, menu_scaled]
       - [0x047028, c, menu_window]
-      - [0x047E08, asm, 1BFE08]
       - [0x048000, c, menu_window_2]
       - [0x0481C8, c, menu_wheel]
       - [0x049398, c, shop]

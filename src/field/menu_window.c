@@ -323,3 +323,72 @@ void MenuMovingWindowsClear(void) {
         window->window.state = 0;
     }
 }
+
+extern u16 gMenuPage;
+extern const MenuWindow gMenuWindowPlaces[]; /* where each page's windows go */
+
+/* closes the moving windows, then opens those of the current page in their places */
+void MenuWindowsSetup(void) {
+    MovingWindow *panel = gMovingWindows;
+    s32 first = 0;
+    s32 count = 0;
+    s32 i;
+    for (i = 0; i < 8; i++, panel++) {
+        panel->window.state = 0;
+    }
+    if (gMenuPage == 0xFFFF) {
+        return;
+    }
+    panel = gMovingWindows;
+    switch (gMenuPage & 0xF000) {
+        case 0x6000:
+            first += 3;
+        case 0x5000:
+            first += 3;
+        case 0x4000:
+            first += 2;
+        case 0x3000:
+            first += 5;
+        case 0x2000:
+            first += 3;
+        case 0x1000:
+            first += 1;
+        case 0:
+            break;
+    }
+    switch (gMenuPage & 0xF000) {
+        case 0:
+            count = 1;
+            break;
+        case 0x1000:
+            count = 3;
+            break;
+        case 0x2000:
+            count = 5;
+            break;
+        case 0x3000:
+            count = 2;
+            break;
+        case 0x4000:
+            count = 3;
+            break;
+        case 0x5000:
+            count = 3;
+            break;
+        case 0x6000:
+            count = 2;
+            break;
+    }
+    for (i = 0; i < count; i++, panel++) {
+        panel->window.state = 2;
+        panel->window.alpha = 0.0f;
+        panel->window.pri = -32.0f;
+        panel->window.width = gMenuWindowPlaces[first + i].width;
+        panel->window.height = gMenuWindowPlaces[first + i].height;
+        panel->window.x = gMenuWindowPlaces[first + i].x;
+        panel->window.y = gMenuWindowPlaces[first + i].y;
+        panel->dx = 0.0f;
+        panel->dy = 0.0f;
+        panel->frames = 0;
+    }
+}
