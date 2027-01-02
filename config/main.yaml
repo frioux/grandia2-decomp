@@ -75,7 +75,6 @@ segments:
       - [0x00D840, c, 25D840]
       - [0x00D900, c, nj_user]
       - [0x00DC70, c, nj_ga_light]
-      - [0x00DE00, asm, 25DE00]
       - [0x00DF40, c, nj_ga_spot]
       - [0x00E348, c, pd_peripheral]
       - [0x00EC90, c, sy_stubs]

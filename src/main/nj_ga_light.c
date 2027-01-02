@@ -1,5 +1,6 @@
 /* Ninja GA: parallel and point lights. */
 #include "common.h"
+#include "ninja.h"
 
 extern void scePrintf(const char *format, ...);
 extern f32 njCnkGaMultiAmbientR;
@@ -126,4 +127,35 @@ void njCnkSetGaMultiLightColor(s32 n, f32 r, f32 g, f32 b) {
     njCnkGaMultiLightColorR[n - 1] = r;
     njCnkGaMultiLightColorG[n - 1] = g;
     njCnkGaMultiLightColorB[n - 1] = b;
+}
+
+extern s32 njCnkGaMultiLightSwitch[];
+extern NJS_VECTOR njCnkGaMultiLightVector;
+extern NJS_VECTOR njCnkGaMultiLightViewVector;
+extern NJS_POINT3 njCnkGaMultiLightPoint[];
+extern NJS_POINT3 thGaLightPos[];
+extern void njCalcVector(NJS_MATRIX *, NJS_VECTOR *, NJS_VECTOR *);
+extern void njCalcPoint(NJS_MATRIX *, NJS_VECTOR *, NJS_VECTOR *);
+
+/* puts the lights into view space; light 0 is the parallel one */
+void njCnkSetGaMultiLightMatrices(void) {
+    s32 i;
+    NJS_VECTOR unused;
+
+    if (njCnkGaMultiLightSwitch[0] != 0) {
+        njCalcVector(0, &njCnkGaMultiLightVector, &njCnkGaMultiLightViewVector);
+    } else {
+        njCnkGaMultiLightViewVector.x = njCnkGaMultiLightVector.x;
+        njCnkGaMultiLightViewVector.y = njCnkGaMultiLightVector.y;
+        njCnkGaMultiLightViewVector.z = njCnkGaMultiLightVector.z;
+    }
+    for (i = 1; i < 4; i++) {
+        if (njCnkGaMultiLightSwitch[i] != 0) {
+            njCalcPoint(0, &njCnkGaMultiLightPoint[i - 1], &thGaLightPos[i - 1]);
+        } else {
+            thGaLightPos[i - 1].x = njCnkGaMultiLightPoint[i - 1].x;
+            thGaLightPos[i - 1].y = njCnkGaMultiLightPoint[i - 1].y;
+            thGaLightPos[i - 1].z = njCnkGaMultiLightPoint[i - 1].z;
+        }
+    }
 }
