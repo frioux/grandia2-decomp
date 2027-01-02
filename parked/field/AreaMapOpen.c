@@ -1,25 +1,25 @@
 /* Parked: score 70. Opens the picture of places, a step a frame. Only registers and the place of one
  * load differ, all in the block before the last loop.
+ * - ScriptVarRead returns u32 (its definition): with that gAreaMapSelected is s32, as its siblings have
+ *   it. With s32 on both the score is 380 worse.
  * - The disc loads the count of places twice, for the test and again before the loop, although nothing
- *   changed it (volatile here). A plain for loop has both loads up to the second cse pass, which makes
- *   the second a copy (635). Without volatile the two loads also survive if the variable tested is set
- *   again before the loop: `if (places > 0) { places = 0; do ...` (80 with an empty do-while in front
- *   of the test). The dead store is dropped, but cse no longer knows a register with the count.
- * - Left over: gAreaMapSelected should be in $a2 and is in $a0. Everything else follows: reload hands
- *   out $v1, $a0, $a3, $v1 in turn for the addresses of the selected place, the count, the list and
- *   `open`, and takes $a1 when $a0 is busy. The selected place is allocated after the walking copy of
- *   `open` ($a0) and j ($a1), so it gets $a2 if it conflicts with both: the copy of `open` would have
- *   to be made before the last use of the selected place, its copy to $v1. loop.c emits the hoisted
- *   load first and the walking pointer after it. In the for loop the tested count is live there too
- *   and sits in $a0, which is why that one has $a2 right.
- * - The do-while round the test is a barrier to the first scheduling pass, so the count is loaded after
- *   the two pointers (the disc loads it before them). Without it the count is loaded in the right place
- *   but the score is 115.
- * No good: an explicit walking copy of `open` (the count takes $a2, 675), inline search helpers that
- * return the index, with every order of arguments, or that do it all, outer loops that always break
- * (520), gAreaMapPlaceCount volatile everywhere (265), `open` and `list` also used for the blocks of
- * case 2 (they have the same registers there; no change), 16000 combinations of statement orders and do-while
- * barriers, levers, permuter. */
+ *   changed it. A plain for loop, or an s32 `places`, makes the second a copy (cse2). With an s64
+ *   `places` both loads stay, each in its place. That is a device, like the volatile load it replaces.
+ * - The do-while round the test is a barrier to the first scheduling pass and only makes the score look
+ *   better (70 against 335): the count is then loaded after the two pointers, which gives the address
+ *   registers after it the disc's order. WITHOUT it every load is where the disc has it, and all that is
+ *   wrong follows from the two things below. Experiment without it.
+ * - 1. gAreaMapSelected must be in $a2 and is in $a0. An explicit `s32 *at = open;` walking copy, with
+ *   `k = j * 4` computed between the two tests and used for gAreaMapPlaceSides, gives it $a2 and the
+ *   loop its registers (330 without the barrier).
+ * - 2. $f1 and $f2 are exchanged for the cursor's y, and the register for the list's address differs.
+ *   Both are right when the first scheduling pass has one more load in that block, ahead of `list`
+ *   (seen with `m = gAreaMapPlaceCount` there, 275). What that load was, gone by the end, is open.
+ * No good: padding gcse's table (0 to 63 pairs, no change), the aliases D_00246C24 and D_00246C20[1]
+ * for the count, unused tests on the count, the selected place and the cursor before the loop, equal
+ * arms round each statement (170 at best, with the bound a copy), volatile pointers (235), real outer
+ * loops (410), other widths for j, the bound and the selected place, a variable for the selected
+ * place, `n` for *list (225), levers, permuter (from the barrier-free forms: 170 and 210). */
 #include "common.h"
 #include "field_draw.h"
 #include "slots.h"
@@ -82,7 +82,7 @@ extern s32 *gAreaMapPlaceOpen;
 extern s32 *gAreaMapWork;
 extern s32 gAreaMapPlaceCount;
 extern s32 D_00246C28;
-extern u32 gAreaMapSelected;
+extern s32 gAreaMapSelected;
 extern s32 gAreaMapShown;
 extern Scroll gMenuScroll;
 extern s32 gAreaMapChosen;
@@ -90,16 +90,16 @@ extern s32 D_00246C50[];
 extern s32 gAreaMapPlaceSides[];
 extern void *FieldHeapAlloc(s32 size);
 extern void FieldHeapFree(void *block);
-extern s32 FieldReadStart(s32 partition, s32 file, void *(*alloc)(s32));
+extern u8 FieldReadStart(s32 partition, s32 file, void *(*alloc)(s32));
 extern s32 FieldReadState(s32 read);
 extern s32 FieldReadSectors(s32 read);
 extern void *FieldReadData(s32 read);
 extern s32 FieldReadFree(s32 read);
-extern s32 ScriptVarRead(s32 arg0, s32 var);
+extern u32 ScriptVarRead(u8 width, u16 offset);
 extern s32 MsgTextCopy(u16 id, u8 *out, s32 boxed);
 extern void TextRenderSjisString();
 extern s32 MenuLoadTexture(TexList *list);
-extern s32 MenuScreenFade(s32 flag);
+extern void MenuScreenFade(s32 flag);
 
 s32 AreaMapOpen(void) {
     u8 before[0x40];
@@ -169,8 +169,7 @@ s32 AreaMapOpen(void) {
             s32 *list;
             s32 *open;
             s32 j;
-            s32 m;
-            s32 places;
+            s64 places; /* 64 bits: see above */
 
             list = gAreaMapPlaceList;
             open = gAreaMapPlaceOpen;
@@ -241,7 +240,6 @@ s32 AreaMapOpen(void) {
             places = gAreaMapPlaceCount;
             do {
                 if (places > 0) {
-                    m = *(volatile s32 *) &gAreaMapPlaceCount;
                     do {
                         if (*list == gAreaMapSelected && open[j] != 0) {
                             gAreaMapCursor.target.x = gAreaMapCursor.base.x = gAreaMapCursor.trail[0].x = gAreaMapCursor.trail[0].x + gAreaMapPlaceSides[j] * 6;
@@ -249,7 +247,7 @@ s32 AreaMapOpen(void) {
                         }
                         list++;
                         j++;
-                    } while (j < m);
+                    } while (j < gAreaMapPlaceCount);
                 }
             } while (0);
         for (i = 1; i < 16; i++) {
